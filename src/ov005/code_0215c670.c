@@ -182,7 +182,7 @@ void UpdateDogState1129(struct DogObject *dog) {
         scale = GetDogScale(dog);
         scale2 = GetDogScale(dog);
         scaleSquared = MUL_FIXED12_ROUNDED(scale2, scale);
-        if (MeasureSquaredDistanceToLine(&dog->mUnk_360, &lineStart, &lineEnd) <
+        if (MeasureSquaredDistanceToLine(&dog->mTailTipPos, &lineStart, &lineEnd) <
             MUL_FIXED12_ROUNDED(scaleSquared, 0x802)) {
             dog->mTailAimPoint = lineStart;
             dog->mStep = 0;

@@ -66,43 +66,43 @@ void UpdateDogState752(struct DogObject *dog) {
 
     dog->mHeadTwistAngle = 0x8000;
     changeState = PickRandomBelow_inline(0x32) == 0;
-    UpdateDogState752To760(dog, 1, 0xc, &dog->mUnk_324[1], changeState, 0x2e7);
+    UpdateDogState752To760(dog, 1, 0xc, &dog->mFootPos[1], changeState, 0x2e7);
 }
 
 void UpdateDogState753(struct DogObject *dog) {
     dog->mHeadTwistAngle = 0x8000;
-    UpdateDogState752To760(dog, 0, 0xd, &dog->mUnk_30c[0], IsDogAnimAtEnd(dog), 0x2e6);
+    UpdateDogState752To760(dog, 0, 0xd, &dog->mHandPos[0], IsDogAnimAtEnd(dog), 0x2e6);
 }
 
 void UpdateDogState754(struct DogObject *dog) {
     dog->mHeadTwistAngle = 0x8000;
-    UpdateDogState752To760(dog, 1, 0xd, &dog->mUnk_30c[1], IsDogAnimAtEnd(dog), 0x2e7);
+    UpdateDogState752To760(dog, 1, 0xd, &dog->mHandPos[1], IsDogAnimAtEnd(dog), 0x2e7);
 }
 
 void UpdateDogState755(struct DogObject *dog) {
     dog->mHeadTwistAngle = 0x8000;
-    UpdateDogState752To760(dog, 0, 0xd, &dog->mUnk_324[0], IsDogAnimAtEnd(dog), 0x2e6);
+    UpdateDogState752To760(dog, 0, 0xd, &dog->mFootPos[0], IsDogAnimAtEnd(dog), 0x2e6);
 }
 
 void UpdateDogState756(struct DogObject *dog) {
     dog->mHeadTwistAngle = 0x8000;
-    UpdateDogState752To760(dog, 1, 0xd, &dog->mUnk_324[1], IsDogAnimAtEnd(dog), 0x2e7);
+    UpdateDogState752To760(dog, 1, 0xd, &dog->mFootPos[1], IsDogAnimAtEnd(dog), 0x2e7);
 }
 
 void UpdateDogState757(struct DogObject *dog) {
-    UpdateDogState752To760(dog, 0, 0xd, &dog->mUnk_30c[0], IsDogAnimFrameAtLeast(dog, 0x1c), 0x2ea);
+    UpdateDogState752To760(dog, 0, 0xd, &dog->mHandPos[0], IsDogAnimFrameAtLeast(dog, 0x1c), 0x2ea);
 }
 
 void UpdateDogState758(struct DogObject *dog) {
-    UpdateDogState752To760(dog, 1, 0xd, &dog->mUnk_30c[1], IsDogAnimFrameAtLeast(dog, 0x1c), 0x2eb);
+    UpdateDogState752To760(dog, 1, 0xd, &dog->mHandPos[1], IsDogAnimFrameAtLeast(dog, 0x1c), 0x2eb);
 }
 
 void UpdateDogState759(struct DogObject *dog) {
-    UpdateDogState752To760(dog, 0, 0xd, &dog->mUnk_324[0], IsDogAnimFrameAtLeast(dog, 0x22), 0x2ea);
+    UpdateDogState752To760(dog, 0, 0xd, &dog->mFootPos[0], IsDogAnimFrameAtLeast(dog, 0x22), 0x2ea);
 }
 
 void UpdateDogState760(struct DogObject *dog) {
-    UpdateDogState752To760(dog, 1, 0xd, &dog->mUnk_324[1], IsDogAnimFrameAtLeast(dog, 0x22), 0x2eb);
+    UpdateDogState752To760(dog, 1, 0xd, &dog->mFootPos[1], IsDogAnimFrameAtLeast(dog, 0x22), 0x2eb);
 }
 
 void UpdateDogState761(struct DogObject *dog) {

@@ -57,7 +57,7 @@ void UpdateBathEmitter45(struct Unk02081174 *emitter) {
     MtxFx43 jointMtx;
 
     dog = GetDogObject(gBathEmitters->mDogIndex);
-    if (func_02027418(dog) == 2) {
+    if (GetDogBreedTailKind(dog) == 2) {
         GetDogJointWorldMtx(dog, &jointMtx, 0x1c);
     } else {
         GetDogJointWorldMtx(dog, &jointMtx, 0x1b);
@@ -170,9 +170,9 @@ void UpdateBathEmitter26(struct Unk02081174 *emitter) {
 
     dog = GetDogObject(gBathEmitters->mDogIndex);
     if (gBathEmitters->mFacesLeft != 0) {
-        func_020275a4(dog, &pos);
+        GetDogLeftFootPos(dog, &pos);
     } else {
-        func_02027590(dog, &pos);
+        GetDogRightFootPos(dog, &pos);
     }
     size = GetDogScale(dog);
     pos.z += MUL_FIXED12_ROUNDED(size, 0x4cd);
@@ -193,7 +193,7 @@ void UpdateBathEmitter36(struct Unk02081174 *emitter) {
 
     dog = GetDogObject(gBathEmitters->mDogIndex);
     bathEmitters = gBathEmitters;
-    func_020275e0(dog, &pos);
+    GetDogWaistPos(dog, &pos);
     emitter->mUnk_20.x = pos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
     emitter->mUnk_20.y = pos.y + emitter->mUnk_18->mHeader->mPositionOffset.y;
     emitter->mUnk_20.z = pos.z + emitter->mUnk_18->mHeader->mPositionOffset.z;

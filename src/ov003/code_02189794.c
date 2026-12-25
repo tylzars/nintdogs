@@ -275,7 +275,7 @@ void UpdateDogFocusTouch(struct DogObject *dog) {
     scale = GetDogScale(dog);
     scale2 = GetDogScale(dog);
     scaleSquared = MUL_FIXED12_ROUNDED(scale2, scale);
-    if (IsTouchHeldNear(gDogFieldControl, &dog->mUnk_378, MUL_FIXED12_ROUNDED(scaleSquared, 0x1004)) == 0) {
+    if (IsTouchHeldNear(gDogFieldControl, &dog->mHeadTopPos, MUL_FIXED12_ROUNDED(scaleSquared, 0x1004)) == 0) {
         dog->mCounters.mUnk_1c++;
     } else {
         dog->mCounters.mUnk_1c = 0;

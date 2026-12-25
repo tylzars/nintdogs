@@ -19,7 +19,7 @@ BOOL SetDogStateByLookHeight(struct DogObject *dog) {
             band = 0;
             lookY = dog->mLookTargetPos.y;
             if (lookY <= MulFixedRoundedWide_inline(baseY, 0x2008)) {
-                band = lookY > dog->mUnk_384.y + baseY ? 4 : lookY > dog->mUnk_2c4.y ? 5 : 6;
+                band = lookY > dog->mChestOffsetPos.y + baseY ? 4 : lookY > dog->mChestPos.y ? 5 : 6;
             }
             switch (band) {
                 case 0:
@@ -40,7 +40,7 @@ BOOL SetDogStateByLookHeight(struct DogObject *dog) {
             band = 0;
             lookY = dog->mLookTargetPos.y;
             if (lookY <= MulFixedRoundedWide_inline(baseY, 0x2008)) {
-                band = lookY > dog->mUnk_384.y + baseY ? 4 : lookY > dog->mUnk_2c4.y ? 5 : 6;
+                band = lookY > dog->mChestOffsetPos.y + baseY ? 4 : lookY > dog->mChestPos.y ? 5 : 6;
             }
             switch (band) {
                 case 0:
@@ -61,7 +61,7 @@ BOOL SetDogStateByLookHeight(struct DogObject *dog) {
             band = 0;
             lookY = dog->mLookTargetPos.y;
             if (lookY <= MulFixedRoundedWide_inline(baseY, 0x2008)) {
-                band = lookY > dog->mUnk_384.y + baseY ? 4 : lookY > dog->mUnk_2c4.y ? 5 : 6;
+                band = lookY > dog->mChestOffsetPos.y + baseY ? 4 : lookY > dog->mChestPos.y ? 5 : 6;
             }
             switch (band) {
                 case 0:
@@ -121,7 +121,7 @@ static inline BOOL SetDogCondition1Or3LookState(struct DogObject *dog) {
     band = 0;
     lookY = dog->mLookTargetPos.y;
     if (lookY <= MulFixedRoundedWide_inline(baseY, 0x2008)) {
-        band = lookY > dog->mUnk_384.y + baseY ? 4 : lookY > dog->mUnk_2c4.y ? 5 : 6;
+        band = lookY > dog->mChestOffsetPos.y + baseY ? 4 : lookY > dog->mChestPos.y ? 5 : 6;
     }
     switch (band) {
         case 0:

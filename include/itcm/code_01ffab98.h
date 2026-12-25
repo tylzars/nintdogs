@@ -4,15 +4,15 @@
 #include "matrix_4x3_basic_2.h"
 
 struct NNSG3dRS;
-struct Unk01ffada4_108;
+struct DogFrontLegLengths;
 struct Unk01ffada4_109;
 
-struct Unk01ffada4_108 {
+struct DogFrontLegLengths {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
 };
 
-extern struct Unk01ffada4_108 data_02139b98[2];
+extern struct DogFrontLegLengths data_02139b98[2];
 
 void StoreDogRightHandPos(struct NNSG3dRS *model, MtxFx43 *jointMtx);
 void StoreDogLeftHandPos(struct NNSG3dRS *model, MtxFx43 *jointMtx);

@@ -102,7 +102,7 @@ void UpdateDogState1162(struct DogObject *dog) {
     }
     UpdateDogRoadLookAtCamera(dog);
     if (dog->mStateFrames == 0x50 && IsRoadLoaded() != 0) {
-        CreateRoadEffect(&dog->mUnk_348[1], GetDogScale(dog));
+        CreateRoadEffect(&dog->mWaistTailOffsetPos[1], GetDogScale(dog));
     }
     if (dog->mStateFrames == 0x50 && IsTakeWalkActive() != 0 && dog->mAction == 0x4f) {
         ClearDogAction(dog);

@@ -52,7 +52,7 @@ void HitDogsWithRope(struct ItemObject *item) {
             pointPos++;
             for (point = 1; point <= 9; point++) {
                 dogRadius = GetDogCollisionRadius(dog);
-                func_020275e0(dog, &dogPos);
+                GetDogWaistPos(dog, &dogPos);
                 sphere = &pointSphere;
                 *sphere = *pointPos;
                 if (DoSpheresOverlap(&dogPos, dogRadius, sphere, 0x800) != 0) {

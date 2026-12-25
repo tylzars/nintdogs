@@ -46,11 +46,11 @@ BOOL SetDogStateByHeldItem(struct DogObject *dog, s32 stateSet) {
             }
             return TRUE;
         }
-        if (IsNearHeldStateLine(dog, &dog->mUnk_360, &itemPos, &linePoint, 0x802)) {
+        if (IsNearHeldStateLine(dog, &dog->mTailTipPos, &itemPos, &linePoint, 0x802)) {
             SetDogState(dog, 0x469);
             return TRUE;
         }
-        if (IsNearHeldStateLine(dog, &dog->mUnk_348[0], &itemPos, &linePoint, 0x802)) {
+        if (IsNearHeldStateLine(dog, &dog->mWaistTailOffsetPos[0], &itemPos, &linePoint, 0x802)) {
             switch (stateSet) {
                 case 1:
                     SetDogState(dog, 0x467);
@@ -68,7 +68,7 @@ BOOL SetDogStateByHeldItem(struct DogObject *dog, s32 stateSet) {
             }
             return TRUE;
         }
-        if (IsNearHeldStateLine(dog, &dog->mUnk_384, &itemPos, &linePoint, 0x802)) {
+        if (IsNearHeldStateLine(dog, &dog->mChestOffsetPos, &itemPos, &linePoint, 0x802)) {
             switch (stateSet) {
                 case 1:
                     SetDogState(dog, 0x467);

@@ -58,7 +58,7 @@ void UpdateBathEmitter55(struct Unk02081174 *emitter) {
     Vec3 axis;
 
     dog = GetDogObject(gBathEmitters->mDogIndex);
-    func_020275e0(dog, &center);
+    GetDogWaistPos(dog, &center);
     GetDogModelMtx(dog, &dogMtx);
     axisY = dogMtx.mRows[2].y;
     axis.x = dogMtx.mRows[2].x;

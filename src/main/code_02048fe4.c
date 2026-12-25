@@ -145,9 +145,9 @@ s32 UpdateDogBesideTarget(struct DogObject *dog, s32 *lookHeight, s32 skipsRange
         *lookHeight = (&dog->mLookTargetPos)->y;
         SetDogLookTargetPair(dog);
         GetDogBodyPoint(other, &dog->mLookTargetPos, amount);
-        func_02027608(other, &otherPoint);
-        x = otherPoint.x - dog->mUnk_2c4.x;
-        z = otherPoint.z - dog->mUnk_2c4.z;
+        GetDogChestPos(other, &otherPoint);
+        x = otherPoint.x - dog->mChestPos.x;
+        z = otherPoint.z - dog->mChestPos.z;
         if (amount == 1) {
             amount = MulFixedRounded_inline(GetDogScale(other), -0x600);
         } else {

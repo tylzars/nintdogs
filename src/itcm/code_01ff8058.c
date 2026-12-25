@@ -13,7 +13,7 @@
 #include "itcm/code_01ff8aa0.h"
 #include "sin_cos_table.h"
 
-void func_01ff8a30(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
+void PoseDogTail3Joint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
     struct DogObject *dog;
     s32 x;
     s32 y;
@@ -29,10 +29,10 @@ void func_01ff8a30(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
         jointMtx->mRows[3].y = y;
         jointMtx->mRows[3].z = z;
     }
-    if (func_02027418(dog) != 2) {
+    if (GetDogBreedTailKind(dog) != 2) {
         return;
     }
-    TransformMtxTranslation(jointMtx, &dog->mWorldMtx, &dog->mUnk_360);
+    TransformMtxTranslation(jointMtx, &dog->mWorldMtx, &dog->mTailTipPos);
 }
 
 BOOL TryNormalizeVec3(Vec3 *vec) {

@@ -295,7 +295,7 @@ void UpdateDogState661(struct DogObject *dog) {
         GetDogFrontAxis(other, &frontAxis);
         GetDogSideAxis(other, &sideAxis);
         GetDogPos(other, &otherPos);
-        func_02027608(other, &dog->mMoveTargetPos);
+        GetDogChestPos(other, &dog->mMoveTargetPos);
         GetDogHeadPos(other, &dog->mLookTargetPos);
         AddScaledVec3(0x5000, &frontAxis, &dog->mPos, &dog->mFaceTargetPos);
         if (sideAxis.x * (otherPos.x - dog->mPos.x) + sideAxis.z * (otherPos.z - dog->mPos.z) > 0) {

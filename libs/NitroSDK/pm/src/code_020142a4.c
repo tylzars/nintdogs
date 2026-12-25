@@ -4728,9 +4728,9 @@ void PoseDogChestJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
             ConcatMtx43(jointMtx, &dog->mWorldMtx, jointMtx);
             posZ = jointMtx->mRows[3].z;
             posY = jointMtx->mRows[3].y;
-            dog->mUnk_2c4.x = jointMtx->mRows[3].x;
-            dog->mUnk_2c4.y = posY;
-            dog->mUnk_2c4.z = posZ;
+            dog->mChestPos.x = jointMtx->mRows[3].x;
+            dog->mChestPos.y = posY;
+            dog->mChestPos.z = posZ;
             xAxisZ = jointMtx->mRows[0].z;
             xAxisY = jointMtx->mRows[0].y;
             xAxis.x = jointMtx->mRows[0].x;
@@ -4741,7 +4741,7 @@ void PoseDogChestJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
             yAxis.x = jointMtx->mRows[1].x;
             yAxis.y = yAxisY;
             yAxis.z = yAxisZ;
-            VEC_Subtract(&dog->mUnk_39c, &dog->mUnk_2c4, &toTarget);
+            VEC_Subtract(&dog->mChestLookPos, &dog->mChestPos, &toTarget);
             xAxisPtr = &xAxis;
             AddScaledVec3(0x400, &toTarget, xAxisPtr, xAxisPtr);
             turnStep = dog->mLookTurnState;
@@ -4851,10 +4851,10 @@ void PoseDogChestJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
         dog->mAimSideAxis.z = aimSideZ;
         worldZ = worldMtx.mRows[3].z;
         worldY = worldMtx.mRows[3].y;
-        dog->mUnk_2c4.x = worldMtx.mRows[3].x;
-        dog->mUnk_2c4.y = worldY;
-        dog->mUnk_2c4.z = worldZ;
-        TransformPoint(&pointOffset, &worldMtx, &dog->mUnk_384);
+        dog->mChestPos.x = worldMtx.mRows[3].x;
+        dog->mChestPos.y = worldY;
+        dog->mChestPos.z = worldZ;
+        TransformPoint(&pointOffset, &worldMtx, &dog->mChestOffsetPos);
         turnStep2 = dog->mLookTurnState;
         switch (turnStep2) {
             case 0:
@@ -4977,7 +4977,7 @@ void PoseDogNeckJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
             yAxis.x = jointMtx->mRows[1].x;
             yAxis.y = yAxisY;
             yAxis.z = yAxisZ;
-            VEC_Subtract(&dog->mUnk_3a8, &dog->mNeckPos, &toTarget);
+            VEC_Subtract(&dog->mNeckLookPos, &dog->mNeckPos, &toTarget);
             turnStep = dog->mLookTurnState;
             switch (turnStep) {
                 case 0:
@@ -5270,8 +5270,8 @@ void PoseDogHeadJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
         dog->mHeadPos.y = worldY;
         dog->mHeadPos.z = worldZ;
         TransformPoint(&breedOffset, &worldMtx, &dog->mUnk_2e8);
-        TransformPoint(&pointOffset1, &worldMtx, &dog->mUnk_36c);
-        TransformPoint(&pointOffset2, &worldMtx, &dog->mUnk_378);
+        TransformPoint(&pointOffset1, &worldMtx, &dog->mHeadFrontPos);
+        TransformPoint(&pointOffset2, &worldMtx, &dog->mHeadTopPos);
     }
 }
 
@@ -5396,12 +5396,12 @@ void PoseDogEarJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx, s32 side) 
             zAxis3.x = jointMtx->mRows[2].x;
             zAxis3.y = zAxis3Y;
             zAxis3.z = zAxis3Z;
-            boneLength = MulFixedRounded_inline(data_0213aa1c[dog->mSaveData->mBreed].mUnk_08, GetDogScale(dog));
+            boneLength = MulFixedRounded_inline(data_0213aa1c[dog->mSaveData->mBreed].mEarBoneLength, GetDogScale(dog));
             ComputeMiddleJointPos(
                 &dog->mEarDragBendPoints[side], jointPos3.x, jointPos3.y, jointPos3.z, dog->mEarDragPoints[side].x,
                 dog->mEarDragPoints[side].y, dog->mEarDragPoints[side].z,
-                MulFixedRounded_inline(data_0213aa1c[dog->mSaveData->mBreed].mUnk_08, GetDogScale(dog)), boneLength,
-                yAxis3.x, yAxis3.y, yAxis3.z);
+                MulFixedRounded_inline(data_0213aa1c[dog->mSaveData->mBreed].mEarBoneLength, GetDogScale(dog)),
+                boneLength, yAxis3.x, yAxis3.y, yAxis3.z);
             VEC_Subtract(&dog->mEarDragBendPoints[side], &jointPos3, &boneDir);
             TryNormalizeVec3(&boneDir);
             VEC_CrossProduct(&zAxis3, &boneDir, &yAxis3);
@@ -5436,15 +5436,15 @@ void PoseDogEarJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx, s32 side) 
         default:
             return;
         case 1:
-            pointOffset.x = data_0213aa1c[breed].mUnk_08;
+            pointOffset.x = data_0213aa1c[breed].mEarBoneLength;
             pointOffset.y = 0;
             pointOffset.z = 0;
             ConcatMtx43(jointMtx, &dog->mWorldMtx, &worldMtx);
             TransformPoint(&pointOffset, &worldMtx, &dog->mTouchPoints[side]);
             return;
     }
-    sideOffset.x = -data_0213aa1c[breed].mUnk_08;
-    offsetLength = data_0213aa1c[dog->mSaveData->mBreed].mUnk_08;
+    sideOffset.x = -data_0213aa1c[breed].mEarBoneLength;
+    offsetLength = data_0213aa1c[dog->mSaveData->mBreed].mEarBoneLength;
     sideOffset.z = 0;
     sideOffset.y = offsetLength;
     ConcatMtx43(jointMtx, &dog->mWorldMtx, &worldMtx2);
@@ -5503,7 +5503,7 @@ void PoseDogEarEndJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx, s32 sid
     if (data_0213aa1c[(s32) dog->mSaveData->mBreed].mUnk_11 != 0) {
         return;
     }
-    touchOffset.x = data_0213aa1c[dog->mSaveData->mBreed].mUnk_08;
+    touchOffset.x = data_0213aa1c[dog->mSaveData->mBreed].mEarBoneLength;
     touchOffset.y = 0;
     touchOffset.z = 0;
     ConcatMtx43(jointMtx, &dog->mWorldMtx, &worldMtx);
@@ -5527,7 +5527,7 @@ void PoseDogRightEarEndJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
 }
 
 void StoreDogMouthJointMtx(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
-    MI_Copy48B(jointMtx, &((struct DogObject *) data_027c0b64)->mUnk_52c);
+    MI_Copy48B(jointMtx, &((struct DogObject *) data_027c0b64)->mMouthJointMtx);
 }
 
 void PoseDogWaistJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
@@ -5568,10 +5568,10 @@ void PoseDogWaistJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
         ConcatMtx43(jointMtx, &dog->mWorldMtx, &worldMtx);
         worldZ = worldMtx.mRows[3].z;
         worldY = worldMtx.mRows[3].y;
-        dog->mUnk_33c.x = worldMtx.mRows[3].x;
-        dog->mUnk_33c.y = worldY;
-        dog->mUnk_33c.z = worldZ;
-        TransformPoint(&pointOffset, &worldMtx, &dog->mUnk_348[0]);
+        dog->mWaistPos.x = worldMtx.mRows[3].x;
+        dog->mWaistPos.y = worldY;
+        dog->mWaistPos.z = worldZ;
+        TransformPoint(&pointOffset, &worldMtx, &dog->mWaistTailOffsetPos[0]);
     }
 }
 
@@ -5579,7 +5579,7 @@ void StoreDogLeftFootPos(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
     struct DogObject *dog;
 
     dog = (struct DogObject *) data_027c0b64;
-    TransformMtxTranslation(jointMtx, &dog->mWorldMtx, &dog->mUnk_324[0]);
+    TransformMtxTranslation(jointMtx, &dog->mWorldMtx, &dog->mFootPos[0]);
 }
 
 void StoreDogRightFootPos(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
@@ -5588,7 +5588,7 @@ void StoreDogRightFootPos(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
 
     dog = (struct DogObject *) data_027c0b64;
     pointIndex = 1;
-    TransformMtxTranslation(jointMtx, &dog->mWorldMtx, &dog->mUnk_324[pointIndex]);
+    TransformMtxTranslation(jointMtx, &dog->mWorldMtx, &dog->mFootPos[pointIndex]);
 }
 
 void SwingDogTailJoint(struct DogObject *dog, MtxFx43 *jointMtx, s32 chainIndex) {
@@ -5655,7 +5655,7 @@ void PoseDogTail1Joint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
     if (reachMode == 0) {
         SwingDogTailJoint(dog, jointMtx, 0);
     } else {
-        boneLength = MUL_FIXED12_ROUNDED_S64(data_0213aa1c[dog->mSaveData->mBreed].mUnk_0c, GetDogScale(dog));
+        boneLength = MUL_FIXED12_ROUNDED_S64(data_0213aa1c[dog->mSaveData->mBreed].mTailBoneLength, GetDogScale(dog));
         ConcatMtx43(jointMtx, &dog->mWorldMtx, jointMtx);
         posZ = jointMtx->mRows[3].z;
         posY = jointMtx->mRows[3].y;
@@ -5707,10 +5707,10 @@ void PoseDogTail1Joint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
         MtxFx43 worldMtx;
 
         ConcatMtx43(jointMtx, &dog->mWorldMtx, &worldMtx);
-        TransformPoint(&pointOffset, &worldMtx, &dog->mUnk_348[1]);
+        TransformPoint(&pointOffset, &worldMtx, &dog->mWaistTailOffsetPos[1]);
     }
-    if (func_02027418(dog) == 0) {
-        TransformMtxTranslation(jointMtx, &dog->mWorldMtx, &dog->mUnk_360);
+    if (GetDogBreedTailKind(dog) == 0) {
+        TransformMtxTranslation(jointMtx, &dog->mWorldMtx, &dog->mTailTipPos);
     }
     dog->mTailBaseHeight = dog->mModelObject.mModelMtx.mRows[3].y +
                            DOT3_FIXED12(jointMtx->mRows[3].x, dog->mModelObject.mModelMtx.mRows[0].y,
@@ -5778,10 +5778,10 @@ void PoseDogTail2Joint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
     jointMtx->mRows[3].y = savedY;
     jointMtx->mRows[3].z = savedZ;
     MI_Copy48B(jointMtx, &dog->mTail2JointMtx);
-    if (func_02027418(dog) != 1) {
+    if (GetDogBreedTailKind(dog) != 1) {
         return;
     }
-    TransformMtxTranslation(jointMtx, &dog->mWorldMtx, &dog->mUnk_360);
+    TransformMtxTranslation(jointMtx, &dog->mWorldMtx, &dog->mTailTipPos);
 }
 
 #pragma section ITCM end

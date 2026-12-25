@@ -2249,7 +2249,7 @@ void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
         SetModelNodeCallback(&dog->mModelObject, 0x12, PoseDogWaistJoint);
         SetModelNodeCallback(&dog->mModelObject, 0x16, StoreDogLeftFootPos);
         SetModelNodeCallback(&dog->mModelObject, 0x1a, StoreDogRightFootPos);
-        switch (data_0213aa1c[dog->mSaveData->mBreed].mUnk_13) {
+        switch (data_0213aa1c[dog->mSaveData->mBreed].mTailKind) {
             case 0:
                 SetModelNodeCallback(&dog->mModelObject, 0x1b, PoseDogTail1Joint);
                 break;
@@ -2260,7 +2260,7 @@ void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
             case 2:
                 SetModelNodeCallback(&dog->mModelObject, 0x1b, PoseDogTail1Joint);
                 SetModelNodeCallback(&dog->mModelObject, 0x1c, PoseDogTail2Joint);
-                SetModelNodeCallback(&dog->mModelObject, 0x1d, func_01ff8a30);
+                SetModelNodeCallback(&dog->mModelObject, 0x1d, PoseDogTail3Joint);
                 break;
         }
         dog->mModelObject.mModelFlags |= 4;
@@ -2398,9 +2398,9 @@ void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
         dog->mFaceTargetPos.x = 0;
         dog->mFaceTargetPos.y = 0;
         dog->mFaceTargetPos.z = 0;
-        dog->mUnk_348[1].x = 0;
-        dog->mUnk_348[1].y = 0;
-        dog->mUnk_348[1].z = 0;
+        dog->mWaistTailOffsetPos[1].x = 0;
+        dog->mWaistTailOffsetPos[1].y = 0;
+        dog->mWaistTailOffsetPos[1].z = 0;
         dog->mPos.x = 0;
         dog->mPos.y = 0;
         dog->mPos.z = 0;
@@ -2416,9 +2416,9 @@ void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
         dog->mCollisionPos.x = 0;
         dog->mCollisionPos.y = 0;
         dog->mCollisionPos.z = 0;
-        dog->mUnk_2c4.x = 0;
-        dog->mUnk_2c4.y = 0;
-        dog->mUnk_2c4.z = 0;
+        dog->mChestPos.x = 0;
+        dog->mChestPos.y = 0;
+        dog->mChestPos.z = 0;
         dog->mNeckPos.x = 0;
         dog->mNeckPos.y = 0;
         dog->mNeckPos.z = 0;
@@ -2428,36 +2428,36 @@ void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
         dog->mUnk_2e8.x = 0;
         dog->mUnk_2e8.y = 0;
         dog->mUnk_2e8.z = 0;
-        dog->mUnk_33c.x = 0;
-        dog->mUnk_33c.y = 0;
-        dog->mUnk_33c.z = 0;
-        dog->mUnk_348[0].x = 0;
-        dog->mUnk_348[0].y = 0;
-        dog->mUnk_348[0].z = 0;
-        dog->mUnk_360.x = 0;
-        dog->mUnk_360.y = 0;
-        dog->mUnk_360.z = 0;
-        dog->mUnk_36c.x = 0;
-        dog->mUnk_36c.y = 0;
-        dog->mUnk_36c.z = 0;
-        dog->mUnk_378.x = 0;
-        dog->mUnk_378.y = 0;
-        dog->mUnk_378.z = 0;
-        dog->mUnk_384.x = 0;
-        dog->mUnk_384.y = 0;
-        dog->mUnk_384.z = 0;
+        dog->mWaistPos.x = 0;
+        dog->mWaistPos.y = 0;
+        dog->mWaistPos.z = 0;
+        dog->mWaistTailOffsetPos[0].x = 0;
+        dog->mWaistTailOffsetPos[0].y = 0;
+        dog->mWaistTailOffsetPos[0].z = 0;
+        dog->mTailTipPos.x = 0;
+        dog->mTailTipPos.y = 0;
+        dog->mTailTipPos.z = 0;
+        dog->mHeadFrontPos.x = 0;
+        dog->mHeadFrontPos.y = 0;
+        dog->mHeadFrontPos.z = 0;
+        dog->mHeadTopPos.x = 0;
+        dog->mHeadTopPos.y = 0;
+        dog->mHeadTopPos.z = 0;
+        dog->mChestOffsetPos.x = 0;
+        dog->mChestOffsetPos.y = 0;
+        dog->mChestOffsetPos.z = 0;
         dog->mEventVector.x = 0;
         dog->mEventVector.y = 0;
         dog->mEventVector.z = 0;
         dog->mOrientTarget.x = 0;
         dog->mOrientTarget.y = 0;
         dog->mOrientTarget.z = 0;
-        dog->mUnk_39c.x = 0;
-        dog->mUnk_39c.y = 0;
-        dog->mUnk_39c.z = 0;
-        dog->mUnk_3a8.x = 0;
-        dog->mUnk_3a8.y = 0;
-        dog->mUnk_3a8.z = 0;
+        dog->mChestLookPos.x = 0;
+        dog->mChestLookPos.y = 0;
+        dog->mChestLookPos.z = 0;
+        dog->mNeckLookPos.x = 0;
+        dog->mNeckLookPos.y = 0;
+        dog->mNeckLookPos.z = 0;
         dog->mLookTargetPos.x = 0;
         dog->mLookTargetPos.y = 0;
         dog->mLookTargetPos.z = 0;
@@ -2505,7 +2505,7 @@ void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
         MTX_Identity43_(&dog->mChestJointMtx);
         MTX_Identity43_(&dog->mNeckJointMtx);
         MTX_Identity43_(&dog->mHeadJointMtx);
-        MTX_Identity43_(&dog->mUnk_52c);
+        MTX_Identity43_(&dog->mMouthJointMtx);
         MTX_Identity43_(&dog->mWaistJointMtx);
         for (side = 0; side < 2; side++) {
             dog->mEarDragModes[side] = 0;
@@ -2516,12 +2516,12 @@ void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
             dog->mTouchPoints[side].x = 0;
             dog->mTouchPoints[side].y = 0;
             dog->mTouchPoints[side].z = 0;
-            dog->mUnk_30c[side].x = 0;
-            dog->mUnk_30c[side].y = 0;
-            dog->mUnk_30c[side].z = 0;
-            dog->mUnk_324[side].x = 0;
-            dog->mUnk_324[side].y = 0;
-            dog->mUnk_324[side].z = 0;
+            dog->mHandPos[side].x = 0;
+            dog->mHandPos[side].y = 0;
+            dog->mHandPos[side].z = 0;
+            dog->mFootPos[side].x = 0;
+            dog->mFootPos[side].y = 0;
+            dog->mFootPos[side].z = 0;
             dog->mEarDragPoints[side].x = 0;
             dog->mEarDragPoints[side].y = 0;
             dog->mEarDragPoints[side].z = 0;
@@ -3054,7 +3054,7 @@ void UpdateDogShadow(struct Unk0203e3b4 *shadow) {
             shadow->mUnk_00.mModelMtx = dog->mModelObject.mModelMtx;
         }
         shadowPos = &shadow->mUnk_00.mPos;
-        *shadowPos = dog->mUnk_33c;
+        *shadowPos = dog->mWaistPos;
         pushPtr = &push;
         *pushPtr = dog->mPushOffset;
         VEC_Add(shadowPos, pushPtr, shadowPos);
@@ -3189,7 +3189,7 @@ void (*data_02139ea8[25])(struct DogObject *) = {
     SetDogLookTargetAhead,
 };
 s32 data_02139d18[7] = {0x24000, 0x24000, 0x24000, 0x24000, 0x48000, 0x48000, 0x4000};
-struct Unk01ffada4_108 data_02139b98[2] = {{0x73b, 0x5b6}, {0x37b, 0x35a}};
+struct DogFrontLegLengths data_02139b98[2] = {{0x73b, 0x5b6}, {0x37b, 0x35a}};
 s16 gDogStartStats[8] = {0x2710, 0, 0, 0x7d0, 0x3e8, 0, 0, 0x1f40};
 struct Unk01ffb34cF data_02139f84[20] = {
     {615, 20, 1, 0}, {0, 10, 1, 0},  {53, 10, 1, 0}, {49, 10, 1, 0}, {40, 60, 1, 0}, {46, 60, 1, 0}, {45, 100, 1, 0},
@@ -7340,10 +7340,10 @@ void SetDogLookTargetPair(struct DogObject *dog) {
     MtxFx43 nodeMtx;
 
     if ((dog->mConditionKind == 2 || dog->mState == 0x4ec) && ((value = dog->mLookTurnState) == 0 || value == 4)) {
-        AddScaledVec3(0x8000, &dog->mFrontAxis, &dog->mLookTargetPos, &dog->mUnk_3a8);
-        frontPoint = &dog->mUnk_3a8;
+        AddScaledVec3(0x8000, &dog->mFrontAxis, &dog->mLookTargetPos, &dog->mNeckLookPos);
+        frontPoint = &dog->mNeckLookPos;
         AddScaledVec3(-0x8000, &dog->mUpAxis, frontPoint, frontPoint);
-        dog->mUnk_39c = dog->mUnk_3a8;
+        dog->mChestLookPos = dog->mNeckLookPos;
         return;
     }
     GetDogJointMtx(dog, &nodeMtx, 0xb);
@@ -7360,11 +7360,11 @@ void SetDogLookTargetPair(struct DogObject *dog) {
     axisY.x = row1X;
     axisY.y = row1Y;
     axisY.z = row1Z;
-    AddScaledVec3(0x800, &axisX, &dog->mLookTargetPos, &dog->mUnk_3a8);
-    plusPoint = &dog->mUnk_3a8;
+    AddScaledVec3(0x800, &axisX, &dog->mLookTargetPos, &dog->mNeckLookPos);
+    plusPoint = &dog->mNeckLookPos;
     AddScaledVec3(0x400, &axisY, plusPoint, plusPoint);
-    AddScaledVec3(-0x800, &axisX, &dog->mLookTargetPos, &dog->mUnk_39c);
-    minusPoint = &dog->mUnk_39c;
+    AddScaledVec3(-0x800, &axisX, &dog->mLookTargetPos, &dog->mChestLookPos);
+    minusPoint = &dog->mChestLookPos;
     AddScaledVec3(-0x400, &axisY, minusPoint, minusPoint);
 }
 
@@ -11483,7 +11483,7 @@ BOOL TryFocusTouchedDog(struct DogObject *dog, s32 stateBase) {
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0 && gDogManager->mFocusDogIndex == -1) {
         pressScale = dog->mSaveData->mScale;
         pressSquared = MUL_FIXED12_ROUNDED(pressScale, pressScale);
-        if (IsTouchPressedNear(gDogFieldControl, &dog->mUnk_36c, MUL_FIXED12_ROUNDED(pressSquared, 0x19a)) != 0) {
+        if (IsTouchPressedNear(gDogFieldControl, &dog->mHeadFrontPos, MUL_FIXED12_ROUNDED(pressSquared, 0x19a)) != 0) {
             pressDogIndex = dog->mDogIndex;
             pressManager = gDogManager;
             if (pressManager->mFocusDogIndex == -1) {
@@ -11596,8 +11596,8 @@ BOOL TryStartDogTouchState(struct DogObject *dog, s32 stateBase, s32 pressMask, 
                 if ((pressMask & 1) != 0 && quadrant != 3) {
                     scale1 = dog->mSaveData->mScale;
                     squared1 = MUL_FIXED12_ROUNDED(scale1, scale1);
-                    if (IsTouchPressedNear(gDogFieldControl, &dog->mUnk_36c, MUL_FIXED12_ROUNDED(squared1, 0x19a)) !=
-                        0) {
+                    if (IsTouchPressedNear(gDogFieldControl, &dog->mHeadFrontPos,
+                                           MUL_FIXED12_ROUNDED(squared1, 0x19a)) != 0) {
                         ApplyDogTouchEffect(dog);
                         dog->mState = stateBase + 0x146;
                         return TRUE;
@@ -11626,7 +11626,7 @@ BOOL TryStartDogTouchState(struct DogObject *dog, s32 stateBase, s32 pressMask, 
                 if ((pressMask & 8) != 0 && turnSide != 2 && turnSide != 3) {
                     scale4 = dog->mSaveData->mScale;
                     squared4 = MUL_FIXED12_ROUNDED(scale4, scale4);
-                    if (IsTouchPressedNear(gDogFieldControl, &dog->mUnk_30c[0], MUL_FIXED12_ROUNDED(squared4, 0x334)) !=
+                    if (IsTouchPressedNear(gDogFieldControl, &dog->mHandPos[0], MUL_FIXED12_ROUNDED(squared4, 0x334)) !=
                         0) {
                         ApplyDogTouchEffect(dog);
                         dog->mState = stateBase + 0x185;
@@ -11636,7 +11636,7 @@ BOOL TryStartDogTouchState(struct DogObject *dog, s32 stateBase, s32 pressMask, 
                 if ((pressMask & 0x10) != 0 && turnSide != 1 && turnSide != 3) {
                     scale5 = dog->mSaveData->mScale;
                     squared5 = MUL_FIXED12_ROUNDED(scale5, scale5);
-                    if (IsTouchPressedNear(gDogFieldControl, &dog->mUnk_30c[1], MUL_FIXED12_ROUNDED(squared5, 0x334)) !=
+                    if (IsTouchPressedNear(gDogFieldControl, &dog->mHandPos[1], MUL_FIXED12_ROUNDED(squared5, 0x334)) !=
                         0) {
                         ApplyDogTouchEffect(dog);
                         dog->mState = stateBase + 0x18e;
@@ -11646,7 +11646,7 @@ BOOL TryStartDogTouchState(struct DogObject *dog, s32 stateBase, s32 pressMask, 
                 if ((pressMask & 0x20) != 0 && quadrant != 2 && quadrant != 0) {
                     scale6 = dog->mSaveData->mScale;
                     squared6 = MUL_FIXED12_ROUNDED(scale6, scale6);
-                    if (IsTouchPressedNear(gDogFieldControl, &dog->mUnk_324[0], MUL_FIXED12_ROUNDED(squared6, 0x19a)) !=
+                    if (IsTouchPressedNear(gDogFieldControl, &dog->mFootPos[0], MUL_FIXED12_ROUNDED(squared6, 0x19a)) !=
                         0) {
                         ApplyDogTouchEffect(dog);
                         dog->mState = stateBase + 0x1ab;
@@ -11656,7 +11656,7 @@ BOOL TryStartDogTouchState(struct DogObject *dog, s32 stateBase, s32 pressMask, 
                 if ((pressMask & 0x40) != 0 && quadrant != 1 && quadrant != 0) {
                     scale7 = dog->mSaveData->mScale;
                     squared7 = MUL_FIXED12_ROUNDED(scale7, scale7);
-                    if (IsTouchPressedNear(gDogFieldControl, &dog->mUnk_324[1], MUL_FIXED12_ROUNDED(squared7, 0x19a)) !=
+                    if (IsTouchPressedNear(gDogFieldControl, &dog->mFootPos[1], MUL_FIXED12_ROUNDED(squared7, 0x19a)) !=
                         0) {
                         ApplyDogTouchEffect(dog);
                         dog->mState = stateBase + 0x1b4;
@@ -11666,7 +11666,7 @@ BOOL TryStartDogTouchState(struct DogObject *dog, s32 stateBase, s32 pressMask, 
                 if ((pressMask & 0x80) != 0 && quadrant != 0) {
                     scale8 = dog->mSaveData->mScale;
                     squared8 = MUL_FIXED12_ROUNDED(scale8, scale8);
-                    if (IsTouchPressedNear(gDogFieldControl, &dog->mUnk_360, MUL_FIXED12_ROUNDED(squared8, 0x802)) !=
+                    if (IsTouchPressedNear(gDogFieldControl, &dog->mTailTipPos, MUL_FIXED12_ROUNDED(squared8, 0x802)) !=
                         0) {
                         ApplyDogTouchEffect(dog);
                         dog->mState = 0x1c6;
@@ -11676,8 +11676,8 @@ BOOL TryStartDogTouchState(struct DogObject *dog, s32 stateBase, s32 pressMask, 
                 if ((pressMask & 0x100) != 0 && turnSide != 0) {
                     scale9 = dog->mSaveData->mScale;
                     squared9 = MUL_FIXED12_ROUNDED(scale9, scale9);
-                    if (IsTouchPressedNear(gDogFieldControl, &dog->mUnk_348[1], MUL_FIXED12_ROUNDED(squared9, 0x334)) !=
-                        0) {
+                    if (IsTouchPressedNear(gDogFieldControl, &dog->mWaistTailOffsetPos[1],
+                                           MUL_FIXED12_ROUNDED(squared9, 0x334)) != 0) {
                         ApplyDogTouchEffect(dog);
                         dog->mState = 0x1c7;
                         return TRUE;
@@ -11688,7 +11688,7 @@ BOOL TryStartDogTouchState(struct DogObject *dog, s32 stateBase, s32 pressMask, 
                 if ((holdMask & 1) != 0) {
                     scale10 = dog->mSaveData->mScale;
                     squared10 = MUL_FIXED12_ROUNDED(scale10, scale10);
-                    if (IsTouchHeldNear(gDogFieldControl, &dog->mUnk_378, MUL_FIXED12_ROUNDED(squared10, 0x1004)) !=
+                    if (IsTouchHeldNear(gDogFieldControl, &dog->mHeadTopPos, MUL_FIXED12_ROUNDED(squared10, 0x1004)) !=
                         0) {
                         dog->mStep = 0;
                         dog->mTapCount = 0;
@@ -11699,8 +11699,8 @@ BOOL TryStartDogTouchState(struct DogObject *dog, s32 stateBase, s32 pressMask, 
                 if ((holdMask & 2) != 0) {
                     scale11 = dog->mSaveData->mScale;
                     squared11 = MUL_FIXED12_ROUNDED(scale11, scale11);
-                    if (IsTouchHeldNear(gDogFieldControl, &dog->mUnk_384, MUL_FIXED12_ROUNDED(squared11, 0x14d2)) !=
-                        0) {
+                    if (IsTouchHeldNear(gDogFieldControl, &dog->mChestOffsetPos,
+                                        MUL_FIXED12_ROUNDED(squared11, 0x14d2)) != 0) {
                         dog->mStep = 0;
                         dog->mTapCount = 0;
                         dog->mState = stateBase + 0xfe;
@@ -11710,8 +11710,8 @@ BOOL TryStartDogTouchState(struct DogObject *dog, s32 stateBase, s32 pressMask, 
                 if ((holdMask & 4) != 0) {
                     scale12 = dog->mSaveData->mScale;
                     squared12 = MUL_FIXED12_ROUNDED(scale12, scale12);
-                    if (IsTouchHeldNear(gDogFieldControl, &dog->mUnk_348, MUL_FIXED12_ROUNDED(squared12, 0x14d2)) !=
-                        0) {
+                    if (IsTouchHeldNear(gDogFieldControl, &dog->mWaistTailOffsetPos,
+                                        MUL_FIXED12_ROUNDED(squared12, 0x14d2)) != 0) {
                         dog->mStep = 0;
                         dog->mTapCount = 0;
                         dog->mState = stateBase + 0x107;
@@ -11749,20 +11749,21 @@ static inline BOOL IsSelectedFocusDog_inline(s32 dogIndex) {
 
 BOOL TryStartDogBodyTouchState(struct DogObject *dog) {
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0 && IsSelectedFocusDog_inline(dog->mDogIndex)) {
-        if (IsTouchPressedNear(gDogFieldControl, &dog->mUnk_378, MulBySquare_inline(dog->mSaveData->mScale, 0x1004)) !=
-                0 ||
-            IsTouchPressedNear(gDogFieldControl, &dog->mUnk_384, MulBySquare_inline(dog->mSaveData->mScale, 0x14d2)) !=
-                0) {
+        if (IsTouchPressedNear(gDogFieldControl, &dog->mHeadTopPos,
+                               MulBySquare_inline(dog->mSaveData->mScale, 0x1004)) != 0 ||
+            IsTouchPressedNear(gDogFieldControl, &dog->mChestOffsetPos,
+                               MulBySquare_inline(dog->mSaveData->mScale, 0x14d2)) != 0) {
             dog->mState = dog->mEventValue + 0x220;
             return TRUE;
         }
-        if (IsTouchHeldNear(gDogFieldControl, dog->mUnk_348, MulBySquare_inline(dog->mSaveData->mScale, 0x14d2)) != 0 ||
-            IsTouchPressedNear(gDogFieldControl, &dog->mUnk_324[0],
+        if (IsTouchHeldNear(gDogFieldControl, dog->mWaistTailOffsetPos,
+                            MulBySquare_inline(dog->mSaveData->mScale, 0x14d2)) != 0 ||
+            IsTouchPressedNear(gDogFieldControl, &dog->mFootPos[0],
                                MulBySquare_inline(dog->mSaveData->mScale, 0x19a)) != 0 ||
-            IsTouchPressedNear(gDogFieldControl, &dog->mUnk_324[1],
+            IsTouchPressedNear(gDogFieldControl, &dog->mFootPos[1],
                                MulBySquare_inline(dog->mSaveData->mScale, 0x19a)) != 0 ||
-            IsTouchPressedNear(gDogFieldControl, &dog->mUnk_360, MulBySquare_inline(dog->mSaveData->mScale, 0x802)) !=
-                0) {
+            IsTouchPressedNear(gDogFieldControl, &dog->mTailTipPos,
+                               MulBySquare_inline(dog->mSaveData->mScale, 0x802)) != 0) {
             dog->mState = 0x217;
             return TRUE;
         }
@@ -11772,18 +11773,18 @@ BOOL TryStartDogBodyTouchState(struct DogObject *dog) {
 
 BOOL TryStartDogSideTouchState(struct DogObject *dog) {
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0 && IsSelectedFocusDog_inline(dog->mDogIndex)) {
-        if (IsTouchPressedNear(gDogFieldControl, &(&dog->mUnk_30c[0])[dog->mEventValue],
+        if (IsTouchPressedNear(gDogFieldControl, &(&dog->mHandPos[0])[dog->mEventValue],
                                MulBySquare_inline(dog->mSaveData->mScale, 0x334)) != 0) {
             dog->mState = dog->mEventValue + 0x21c;
             return TRUE;
         }
-        if (IsTouchPressedNear(gDogFieldControl, &(&dog->mUnk_324[0])[dog->mEventValue],
+        if (IsTouchPressedNear(gDogFieldControl, &(&dog->mFootPos[0])[dog->mEventValue],
                                MulBySquare_inline(dog->mSaveData->mScale, 0x19a)) != 0) {
             dog->mState = dog->mEventValue + 0x21e;
             return TRUE;
         }
-        if (IsTouchPressedNear(gDogFieldControl, &dog->mUnk_360, MulBySquare_inline(dog->mSaveData->mScale, 0x802)) !=
-            0) {
+        if (IsTouchPressedNear(gDogFieldControl, &dog->mTailTipPos,
+                               MulBySquare_inline(dog->mSaveData->mScale, 0x802)) != 0) {
             dog->mState = dog->mEventValue + 0x213;
             return TRUE;
         }
@@ -12814,32 +12815,32 @@ void GetDogNeckPos(struct DogObject *dog, Vec3 *outPos) {
     *outPos = dog->mNeckPos;
 }
 
-void func_02027608(struct DogObject *dog, Vec3 *outPos) {
-    *outPos = dog->mUnk_2c4;
+void GetDogChestPos(struct DogObject *dog, Vec3 *outPos) {
+    *outPos = dog->mChestPos;
 }
 
-void func_020275f4(struct DogObject *dog, Vec3 *outPos) {
-    *outPos = dog->mUnk_348[0];
+void GetDogWaistOffsetPos(struct DogObject *dog, Vec3 *outPos) {
+    *outPos = dog->mWaistTailOffsetPos[0];
 }
 
-void func_020275e0(struct DogObject *dog, Vec3 *outPos) {
-    *outPos = dog->mUnk_33c;
+void GetDogWaistPos(struct DogObject *dog, Vec3 *outPos) {
+    *outPos = dog->mWaistPos;
 }
 
-void func_020275cc(struct DogObject *dog, Vec3 *outPos) {
-    *outPos = dog->mUnk_348[1];
+void GetDogTailOffsetPos(struct DogObject *dog, Vec3 *outPos) {
+    *outPos = dog->mWaistTailOffsetPos[1];
 }
 
-void func_020275b8(struct DogObject *dog, Vec3 *outPos) {
-    *outPos = dog->mUnk_36c;
+void GetDogHeadFrontPos(struct DogObject *dog, Vec3 *outPos) {
+    *outPos = dog->mHeadFrontPos;
 }
 
-void func_020275a4(struct DogObject *dog, Vec3 *outPos) {
-    *outPos = dog->mUnk_324[0];
+void GetDogLeftFootPos(struct DogObject *dog, Vec3 *outPos) {
+    *outPos = dog->mFootPos[0];
 }
 
-void func_02027590(struct DogObject *dog, Vec3 *outPos) {
-    *outPos = dog->mUnk_324[1];
+void GetDogRightFootPos(struct DogObject *dog, Vec3 *outPos) {
+    *outPos = dog->mFootPos[1];
 }
 
 void GetDogModelMtx(struct DogObject *dog, MtxFx43 *outMtx) {
@@ -12917,8 +12918,8 @@ s32 func_02027438(struct DogObject *dog) {
     return data_0213aa1c[dog->mSaveData->mBreed].mUnk_54;
 }
 
-s32 func_02027418(struct DogObject *dog) {
-    return data_0213aa1c[dog->mSaveData->mBreed].mUnk_13;
+s32 GetDogBreedTailKind(struct DogObject *dog) {
+    return data_0213aa1c[dog->mSaveData->mBreed].mTailKind;
 }
 
 s32 GetDogBrushType(struct DogObject *dog) {
@@ -12936,7 +12937,7 @@ s32 GetDogBrushType(struct DogObject *dog) {
 void GetDogJointMtx(struct DogObject *dog, MtxFx43 *outMtx, s32 joint) {
     switch (joint) {
         case 0x11:
-            MI_Copy48B(&dog->mUnk_52c, outMtx);
+            MI_Copy48B(&dog->mMouthJointMtx, outMtx);
             return;
         case 0xc:
             MI_Copy48B(&dog->mHeadJointMtx, outMtx);
@@ -13097,17 +13098,19 @@ s32 GetDogTouchedSpot(void *object) {
     dog = object;
     dogSize = dog->mSaveData->mScale;
     sizeSquared = MUL_FIXED12_ROUNDED(dogSize, dogSize);
-    if (IsTouchHeldNear(gDogFieldControl, &dog->mUnk_378, MUL_FIXED12_ROUNDED(sizeSquared, 0x1004)) != 0) {
+    if (IsTouchHeldNear(gDogFieldControl, &dog->mHeadTopPos, MUL_FIXED12_ROUNDED(sizeSquared, 0x1004)) != 0) {
         return 1;
     }
     dogSize = dog->mSaveData->mScale;
     sizeSquared = MUL_FIXED12_ROUNDED(dogSize, dogSize);
-    if (IsTouchHeldNear(gDogFieldControl, &dog->mUnk_384, MUL_FIXED12_ROUNDED(sizeSquared, 0x14d2)) != 0) {
+    if (IsTouchHeldNear(gDogFieldControl, &dog->mChestOffsetPos, MUL_FIXED12_ROUNDED(sizeSquared, 0x14d2)) != 0) {
         return 2;
     }
     dogSize = dog->mSaveData->mScale;
     sizeSquared = MUL_FIXED12_ROUNDED(dogSize, dogSize);
-    return IsTouchHeldNear(gDogFieldControl, dog->mUnk_348, MUL_FIXED12_ROUNDED(sizeSquared, 0x14d2)) != 0 ? 3 : 0;
+    return IsTouchHeldNear(gDogFieldControl, dog->mWaistTailOffsetPos, MUL_FIXED12_ROUNDED(sizeSquared, 0x14d2)) != 0
+               ? 3
+               : 0;
 }
 
 BOOL func_02026de0(struct DogObject *dog) {
@@ -13236,7 +13239,7 @@ void func_02026b58(struct DogObject *dog) {
     dog->mDecayFactor = 0x668;
 }
 
-void func_02026af8(struct DogObject *dog) {
+void SetDogHohukAMotion(struct DogObject *dog) {
     s32 speedScale;
 
     speedScale = dog->mSaveData->mBodySize;
@@ -16805,7 +16808,7 @@ void UpdateDog(void *object) {
             case 0x10:
                 if (dog->mCounters.mUnk_00 > 0xa && dog->mAnimFrameIndex < 0x1c) {
                     if (dog->mAimModes[0] != 6) {
-                        dog->mAimPoints[0] = dog->mUnk_30c[0];
+                        dog->mAimPoints[0] = dog->mHandPos[0];
                     }
                     dog->mAimModes[0] = 6;
                 } else {
@@ -16813,7 +16816,7 @@ void UpdateDog(void *object) {
                 }
                 if (dog->mCounters.mUnk_00 > 0xa && dog->mAnimFrameIndex >= 0x1e) {
                     if (dog->mAimModes[1] != 6) {
-                        dog->mAimPoints[1] = dog->mUnk_30c[1];
+                        dog->mAimPoints[1] = dog->mHandPos[1];
                     }
                     dog->mAimModes[1] = 6;
                 } else {
@@ -16823,7 +16826,7 @@ void UpdateDog(void *object) {
             case 0x11:
                 if (dog->mCounters.mUnk_00 > 0xa && dog->mAnimFrameIndex < 0x12) {
                     if (dog->mAimModes[0] != 6) {
-                        dog->mAimPoints[0] = dog->mUnk_30c[0];
+                        dog->mAimPoints[0] = dog->mHandPos[0];
                     }
                     dog->mAimModes[0] = 6;
                 } else {
@@ -16831,7 +16834,7 @@ void UpdateDog(void *object) {
                 }
                 if (dog->mCounters.mUnk_00 > 0xa && dog->mAnimFrameIndex >= 0x14) {
                     if (dog->mAimModes[1] != 6) {
-                        dog->mAimPoints[1] = dog->mUnk_30c[1];
+                        dog->mAimPoints[1] = dog->mHandPos[1];
                     }
                     dog->mAimModes[1] = 6;
                 } else {
@@ -16841,7 +16844,7 @@ void UpdateDog(void *object) {
             case 0x12:
                 if (dog->mCounters.mUnk_00 > 0xa && dog->mAnimFrameIndex >= 0 && dog->mAnimFrameIndex < 6) {
                     if (dog->mAimModes[0] != 7) {
-                        dog->mAimPoints[0] = dog->mUnk_30c[0];
+                        dog->mAimPoints[0] = dog->mHandPos[0];
                     }
                     dog->mAimModes[0] = 7;
                 } else {
@@ -16849,7 +16852,7 @@ void UpdateDog(void *object) {
                 }
                 if (dog->mCounters.mUnk_00 > 0xa && dog->mAnimFrameIndex >= 0xf && dog->mAnimFrameIndex < 0x15) {
                     if (dog->mAimModes[1] != 7) {
-                        dog->mAimPoints[1] = dog->mUnk_30c[1];
+                        dog->mAimPoints[1] = dog->mHandPos[1];
                     }
                     dog->mAimModes[1] = 7;
                 } else {
@@ -17263,7 +17266,7 @@ void UpdateDog(void *object) {
                                     startFrame = -1;
                                 }
                                 dog->mPrevTailPoseIndex = dog->mTailPoseIndex;
-                                tableIndex = data_0213aa1c[dog->mSaveData->mBreed].mUnk_14;
+                                tableIndex = data_0213aa1c[dog->mSaveData->mBreed].mTailPoseColumn;
                                 dog->mTailPoseIndex = layerResourceId < 0x267u
                                                           ? data_0212c9dc[layerResourceId].mTailPoseIndices[tableIndex]
                                                           : 0;
@@ -17785,7 +17788,7 @@ void StoreDogLeftHandPos(struct NNSG3dRS *model, MtxFx43 *jointMtx) {
     struct DogObject *dog;
 
     dog = (struct DogObject *) data_027c0b64;
-    TransformMtxTranslation(jointMtx, &dog->mWorldMtx, &dog->mUnk_30c[0]);
+    TransformMtxTranslation(jointMtx, &dog->mWorldMtx, &dog->mHandPos[0]);
 }
 
 void StoreDogRightHandPos(struct NNSG3dRS *model, MtxFx43 *jointMtx) {
@@ -17794,7 +17797,7 @@ void StoreDogRightHandPos(struct NNSG3dRS *model, MtxFx43 *jointMtx) {
 
     dog = (struct DogObject *) data_027c0b64;
     chain = 1;
-    TransformMtxTranslation(jointMtx, &dog->mWorldMtx, &dog->mUnk_30c[chain]);
+    TransformMtxTranslation(jointMtx, &dog->mWorldMtx, &dog->mHandPos[chain]);
 }
 
 #pragma section ITCM end

@@ -51,7 +51,7 @@ void EnterDogState1012(struct DogObject *dog) {
 void EnterDogState1013(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x150;
     dog->mLookMode = 0xa;
-    func_02026af8(dog);
+    SetDogHohukAMotion(dog);
     func_02025ba0(dog);
 }
 

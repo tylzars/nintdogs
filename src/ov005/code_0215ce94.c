@@ -195,7 +195,7 @@ void UpdateDogState1127(struct DogObject *dog) {
             AddDogStat(dog, 1, -0xa);
         }
     }
-    UpdateDogBrushCounters(dog, &dog->mUnk_384, 0x802, dog->mUnk_348, 0x802);
+    UpdateDogBrushCounters(dog, &dog->mChestOffsetPos, 0x802, dog->mWaistTailOffsetPos, 0x802);
     if (UpdateDogBrushFace(dog, 0x3c, 0xc, 0) == 0) {
         SetDogFaceForCondition0(dog);
     }

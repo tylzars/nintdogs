@@ -17,4 +17,4 @@ s32 InvertUnlessZero(s32 value);
 s32 DivideUnlessZero(s32 dividend, s32 divisor);
 void FlattenDirection(Vec3 *vec);
 BOOL TryNormalizeVec3(Vec3 *vec);
-void func_01ff8a30(struct NNSG3dRS *renderState, MtxFx43 *jointMtx);
+void PoseDogTail3Joint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx);

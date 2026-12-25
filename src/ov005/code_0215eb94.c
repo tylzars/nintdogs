@@ -23,16 +23,16 @@ BOOL IsHeldItemRubbingDog(struct DogObject *dog) {
     nearItem = FALSE;
     if (state >= 0x451 && state <= 0x46a) {
         if (GetHeldStateItemLine(&itemPos, &linePoint) != 0) {
-            if (IsNearState1130Line(dog, dog->mUnk_348, &itemPos, &linePoint,
-                                    data_0213aa1c[dog->mSaveData->mBreed].mUnk_60)) {
+            if (IsNearState1130Line(dog, dog->mWaistTailOffsetPos, &itemPos, &linePoint,
+                                    data_0213aa1c[dog->mSaveData->mBreed].mWaistRubRadiusSquared)) {
                 nearItem = TRUE;
             }
-            if (IsNearState1130Line(dog, &dog->mUnk_384, &itemPos, &linePoint,
-                                    data_0213aa1c[dog->mSaveData->mBreed].mUnk_5c)) {
+            if (IsNearState1130Line(dog, &dog->mChestOffsetPos, &itemPos, &linePoint,
+                                    data_0213aa1c[dog->mSaveData->mBreed].mChestRubRadiusSquared)) {
                 nearItem = TRUE;
             }
             if (IsNearState1130Line(dog, &dog->mHeadPos, &itemPos, &linePoint,
-                                    data_0213aa1c[dog->mSaveData->mBreed].mUnk_58)) {
+                                    data_0213aa1c[dog->mSaveData->mBreed].mHeadRubRadiusSquared)) {
                 nearItem = TRUE;
             }
         }

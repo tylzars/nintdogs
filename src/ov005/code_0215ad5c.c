@@ -234,7 +234,7 @@ void UpdateDogState1089(struct DogObject *dog) {
     } else {
         dog->mHeadTwistAngle = 0xc00;
     }
-    UpdateDogState1089To1091(dog, &dog->mUnk_378, 0x1004);
+    UpdateDogState1089To1091(dog, &dog->mHeadTopPos, 0x1004);
 }
 
 void UpdateDogState1090(struct DogObject *dog) {
@@ -258,9 +258,9 @@ void UpdateDogState1090(struct DogObject *dog) {
     cameraSide.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     cameraSide.y = sideY;
     cameraSide.z = sideZ;
-    GetTouchPointFacingCamera(control, &toTouch, &dog->mUnk_384);
+    GetTouchPointFacingCamera(control, &toTouch, &dog->mChestOffsetPos);
     toTouchPtr = &toTouch;
-    VEC_Subtract(toTouchPtr, &dog->mUnk_384, toTouchPtr);
+    VEC_Subtract(toTouchPtr, &dog->mChestOffsetPos, toTouchPtr);
     AddScaledVec3(0x7000, &toTouch, &cameraPos, &dog->mLookTargetPos);
     dog->mLookTargetPos.y += 0x8000;
     if (VEC_DotProduct(&toTouch, &cameraSide) > 0) {
@@ -292,7 +292,7 @@ void UpdateDogState1090(struct DogObject *dog) {
                 break;
         }
     }
-    UpdateDogState1089To1091(dog, &dog->mUnk_384, 0x2008);
+    UpdateDogState1089To1091(dog, &dog->mChestOffsetPos, 0x2008);
 }
 
 void UpdateDogState1091(struct DogObject *dog) {
@@ -317,9 +317,9 @@ void UpdateDogState1091(struct DogObject *dog) {
     cameraSide.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     cameraSide.y = sideY;
     cameraSide.z = sideZ;
-    GetTouchPointFacingCamera(control, &toTouch, &dog->mUnk_2c4);
+    GetTouchPointFacingCamera(control, &toTouch, &dog->mChestPos);
     toTouchPtr = &toTouch;
-    VEC_Subtract(toTouchPtr, &dog->mUnk_2c4, toTouchPtr);
+    VEC_Subtract(toTouchPtr, &dog->mChestPos, toTouchPtr);
     cameraPosPtr = &cameraPos;
     lookTarget = &dog->mLookTargetPos;
     *cameraPosPtr = data_02159e94->mUnk_1c->mCamera.mPos;
@@ -360,5 +360,5 @@ void UpdateDogState1091(struct DogObject *dog) {
                 break;
         }
     }
-    UpdateDogState1089To1091(dog, dog->mUnk_348, 0x14d2);
+    UpdateDogState1089To1091(dog, dog->mWaistTailOffsetPos, 0x14d2);
 }

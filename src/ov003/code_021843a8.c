@@ -75,7 +75,7 @@ void UpdateDogSideHoldByCameraX(struct DogObject *dog, s32 pose, s32 side) {
         xAxis.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
         xAxis.y = xAxisY;
         xAxis.z = xAxisZ;
-        VEC_Subtract(&dog->mUnk_33c, &dog->mUnk_30c[(s16) side], &offset);
+        VEC_Subtract(&dog->mWaistPos, &dog->mHandPos[(s16) side], &offset);
         passesDotTest = side != 0 ? IsDotPositive(&xAxis, &offset) == 0 : IsDotPositive(&xAxis, &offset);
         if (passesDotTest != 0) {
             SetDogNextAnim(dog, 0, (s16) (0x83 - side));

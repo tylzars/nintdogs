@@ -165,11 +165,11 @@ void CollideAgilityBarB(struct AgilityObstacle *obstacle) {
                     break;
                 case 1:
                     pointRadius = MulFixedRounded_inline(GetDogScale(dog), 0xccd);
-                    func_02027608(dog, &point);
+                    GetDogChestPos(dog, &point);
                     break;
                 case 2:
                     pointRadius = MulFixedRounded_inline(GetDogScale(dog), 0xccd);
-                    func_020275cc(dog, &point);
+                    GetDogTailOffsetPos(dog, &point);
                     break;
             }
             SetVec3_inline(&barAxis, swayMtx->mRows[1].x, swayMtx->mRows[1].y, swayMtx->mRows[1].z);

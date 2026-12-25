@@ -16,12 +16,12 @@ BOOL UpdateDogRubFace(struct DogObject *dog, s32 pose, s32 mouthLeaveRange, s32 
 void UpdateDogTapCameraReset(struct DogObject *dog, BOOL skipTaps);
 
 static inline void UpdateDogTouch569(struct DogObject *dog) {
-    if (IsTouchHeldNear(gDogFieldControl, &dog->mUnk_378,
+    if (IsTouchHeldNear(gDogFieldControl, &dog->mHeadTopPos,
                         MUL_FIXED12_ROUNDED(GetDogScaleSquared_inline(dog), 0x1004)) != 0 ||
-        IsTouchHeldNear(gDogFieldControl, &dog->mUnk_384,
+        IsTouchHeldNear(gDogFieldControl, &dog->mChestOffsetPos,
                         MUL_FIXED12_ROUNDED(GetDogScaleSquared_inline(dog), 0x14d2)) != 0 ||
-        IsTouchHeldNear(gDogFieldControl, dog->mUnk_348, MUL_FIXED12_ROUNDED(GetDogScaleSquared_inline(dog), 0x14d2)) !=
-            0) {
+        IsTouchHeldNear(gDogFieldControl, dog->mWaistTailOffsetPos,
+                        MUL_FIXED12_ROUNDED(GetDogScaleSquared_inline(dog), 0x14d2)) != 0) {
         dog->mCounters.mUnk_1c = 0;
         dog->mCounters.mUnk_1e = 1;
     } else {
@@ -46,11 +46,11 @@ static inline void UpdateDogUntilAnimEnd569(struct DogObject *dog, s32 nextState
 }
 
 static inline void UpdateSideMoveDogTouch(struct DogObject *dog) {
-    if (IsTouchHeldNear(gDogFieldControl, &dog->mUnk_378,
+    if (IsTouchHeldNear(gDogFieldControl, &dog->mHeadTopPos,
                         MulFixedRoundedWide_inline(GetDogScaleSquared_inline(dog), 0x1004)) != 0 ||
-        IsTouchHeldNear(gDogFieldControl, &dog->mUnk_384,
+        IsTouchHeldNear(gDogFieldControl, &dog->mChestOffsetPos,
                         MulFixedRoundedWide_inline(GetDogScaleSquared_inline(dog), 0x14d2)) != 0 ||
-        IsTouchHeldNear(gDogFieldControl, dog->mUnk_348,
+        IsTouchHeldNear(gDogFieldControl, dog->mWaistTailOffsetPos,
                         MulFixedRoundedWide_inline(GetDogScaleSquared_inline(dog), 0x14d2)) != 0) {
         dog->mCounters.mUnk_1c = 0;
         dog->mCounters.mUnk_1e = 1;

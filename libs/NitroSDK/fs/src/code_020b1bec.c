@@ -138,8 +138,8 @@ BOOL PushOutOfDogBody(void *dog, void *point, s32 radius, void *push) {
     s32 size;
     s32 size2;
 
-    func_020275e0(dog, &bodyPosA);
-    func_02027608(dog, &bodyPosB);
+    GetDogWaistPos(dog, &bodyPosA);
+    GetDogChestPos(dog, &bodyPosB);
     VEC_Add(&bodyPosA, &bodyPosB, &center);
     center.x >>= 1;
     center.y >>= 1;

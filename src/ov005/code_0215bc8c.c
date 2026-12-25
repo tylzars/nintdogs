@@ -53,7 +53,7 @@ BOOL SetDogStateByTouchPoint(struct DogObject *dog, s32 testNearPoints) {
             sizeA = GetDogScale(dog);
             sizeB = GetDogScale(dog);
             sizeSquared = MUL_FIXED12_ROUNDED(sizeB, sizeA);
-            if (MeasureSquaredDistanceToLine(&dog->mUnk_378, &lineStart, &lineEnd) <
+            if (MeasureSquaredDistanceToLine(&dog->mHeadTopPos, &lineStart, &lineEnd) <
                 MUL_FIXED12_ROUNDED(sizeSquared, 0x1004)) {
                 dog->mStep = 0;
                 SetDogState(dog, 0x447);
@@ -62,7 +62,7 @@ BOOL SetDogStateByTouchPoint(struct DogObject *dog, s32 testNearPoints) {
             sizeA = GetDogScale(dog);
             sizeB = GetDogScale(dog);
             sizeSquared = MUL_FIXED12_ROUNDED(sizeB, sizeA);
-            if (MeasureSquaredDistanceToLine(&dog->mUnk_384, &lineStart, &lineEnd) <
+            if (MeasureSquaredDistanceToLine(&dog->mChestOffsetPos, &lineStart, &lineEnd) <
                 MUL_FIXED12_ROUNDED(sizeSquared, 0x14d2)) {
                 dog->mStep = 0;
                 SetDogState(dog, 0x444);
@@ -71,7 +71,7 @@ BOOL SetDogStateByTouchPoint(struct DogObject *dog, s32 testNearPoints) {
             sizeA = GetDogScale(dog);
             sizeB = GetDogScale(dog);
             sizeSquared = MUL_FIXED12_ROUNDED(sizeB, sizeA);
-            if (MeasureSquaredDistanceToLine(dog->mUnk_348, &lineStart, &lineEnd) <
+            if (MeasureSquaredDistanceToLine(dog->mWaistTailOffsetPos, &lineStart, &lineEnd) <
                 MUL_FIXED12_ROUNDED(sizeSquared, 0x14d2)) {
                 dog->mStep = 0;
                 SetDogState(dog, 0x445);
@@ -81,7 +81,7 @@ BOOL SetDogStateByTouchPoint(struct DogObject *dog, s32 testNearPoints) {
                 sizeA = GetDogScale(dog);
                 sizeB = GetDogScale(dog);
                 sizeSquared = MUL_FIXED12_ROUNDED(sizeB, sizeA);
-                if (MeasureSquaredDistanceToLine(&dog->mUnk_348[1], &lineStart, &lineEnd) <
+                if (MeasureSquaredDistanceToLine(&dog->mWaistTailOffsetPos[1], &lineStart, &lineEnd) <
                     MUL_FIXED12_ROUNDED(sizeSquared, 0x334)) {
                     SetDogState(dog, 0x446);
                     return TRUE;
@@ -152,7 +152,7 @@ BOOL SetDogStateByTouchPoint(struct DogObject *dog, s32 testNearPoints) {
             sizeA = GetDogScale(dog);
             sizeB = GetDogScale(dog);
             sizeSquared = MUL_FIXED12_ROUNDED(sizeB, sizeA);
-            if (IsTouchHeldNear(gDogFieldControl, &dog->mUnk_378, MUL_FIXED12_ROUNDED(sizeSquared, 0x1004)) != 0) {
+            if (IsTouchHeldNear(gDogFieldControl, &dog->mHeadTopPos, MUL_FIXED12_ROUNDED(sizeSquared, 0x1004)) != 0) {
                 dog->mStep = 0;
                 if (IsTouchPointItemCategory9State3(data_02159e94->mUnk_7a) != 0) {
                     SetDogState(dog, 0x447);
@@ -164,7 +164,8 @@ BOOL SetDogStateByTouchPoint(struct DogObject *dog, s32 testNearPoints) {
             sizeA = GetDogScale(dog);
             sizeB = GetDogScale(dog);
             sizeSquared = MUL_FIXED12_ROUNDED(sizeB, sizeA);
-            if (IsTouchHeldNear(gDogFieldControl, &dog->mUnk_384, MUL_FIXED12_ROUNDED(sizeSquared, 0x14d2)) != 0) {
+            if (IsTouchHeldNear(gDogFieldControl, &dog->mChestOffsetPos, MUL_FIXED12_ROUNDED(sizeSquared, 0x14d2)) !=
+                0) {
                 dog->mStep = 0;
                 SetDogState(dog, 0x442);
                 return TRUE;
@@ -172,7 +173,8 @@ BOOL SetDogStateByTouchPoint(struct DogObject *dog, s32 testNearPoints) {
             sizeA = GetDogScale(dog);
             sizeB = GetDogScale(dog);
             sizeSquared = MUL_FIXED12_ROUNDED(sizeB, sizeA);
-            if (IsTouchHeldNear(gDogFieldControl, dog->mUnk_348, MUL_FIXED12_ROUNDED(sizeSquared, 0x14d2)) != 0) {
+            if (IsTouchHeldNear(gDogFieldControl, dog->mWaistTailOffsetPos, MUL_FIXED12_ROUNDED(sizeSquared, 0x14d2)) !=
+                0) {
                 dog->mStep = 0;
                 SetDogState(dog, 0x443);
                 return TRUE;
@@ -181,7 +183,8 @@ BOOL SetDogStateByTouchPoint(struct DogObject *dog, s32 testNearPoints) {
                 sizeA = GetDogScale(dog);
                 sizeB = GetDogScale(dog);
                 sizeSquared = MUL_FIXED12_ROUNDED(sizeB, sizeA);
-                if (IsTouchHeldNear(gDogFieldControl, &dog->mUnk_360, MUL_FIXED12_ROUNDED(sizeSquared, 0x334)) != 0) {
+                if (IsTouchHeldNear(gDogFieldControl, &dog->mTailTipPos, MUL_FIXED12_ROUNDED(sizeSquared, 0x334)) !=
+                    0) {
                     SetDogState(dog, 0x450);
                     return TRUE;
                 }

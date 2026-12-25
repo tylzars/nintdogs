@@ -72,7 +72,7 @@ void UpdateDogState1092(struct DogObject *dog) {
     if (dog->mStateFrames > 0xc8) {
         SetDogState(dog, 0x448);
     }
-    UpdateDogState1092To1094(dog, &dog->mUnk_384, 0x2008);
+    UpdateDogState1092To1094(dog, &dog->mChestOffsetPos, 0x2008);
 }
 
 void UpdateDogState1093(struct DogObject *dog) {
@@ -97,11 +97,11 @@ void UpdateDogState1093(struct DogObject *dog) {
                 break;
         }
     }
-    UpdateDogState1092To1094(dog, dog->mUnk_348, 0x14d2);
+    UpdateDogState1092To1094(dog, dog->mWaistTailOffsetPos, 0x14d2);
 }
 
 void UpdateDogState1094(struct DogObject *dog) {
-    UpdateDogState1092To1094(dog, &dog->mUnk_360, 0x802);
+    UpdateDogState1092To1094(dog, &dog->mTailTipPos, 0x802);
 }
 
 static inline s32 IsSpongeItemInUse_inline(struct ItemObject *item) {
@@ -268,7 +268,7 @@ void UpdateDogState1104(struct DogObject *dog) {
     s16 itemIndex;
     s32 stat5;
 
-    GetTouchPointFacingCamera(gDogFieldControl, &dog->mTailAimPoint, &dog->mUnk_360);
+    GetTouchPointFacingCamera(gDogFieldControl, &dog->mTailAimPoint, &dog->mTailTipPos);
     dog->mLookTargetPos = data_02159e94->mUnk_1c->mCamera.mPos;
     if (dog->mNextAnimIds[0] == 0x15c && IsDogAnimAtEnd(dog) != 0) {
         SetDogNextAnim(dog, 0, 0x15d);
@@ -276,7 +276,7 @@ void UpdateDogState1104(struct DogObject *dog) {
     scale = GetDogScale(dog);
     scale2 = GetDogScale(dog);
     scaleSquared = MUL_FIXED12_ROUNDED(scale2, scale);
-    if (IsTouchHeldNear(gDogFieldControl, &dog->mUnk_360, MUL_FIXED12_ROUNDED(scaleSquared, 0x802)) != 0) {
+    if (IsTouchHeldNear(gDogFieldControl, &dog->mTailTipPos, MUL_FIXED12_ROUNDED(scaleSquared, 0x802)) != 0) {
         dog->mStateValue4 = 0;
         dog->mStateValue5++;
         dog->mStateValue6 += GetAbsValue_inline(data_02159e94->mUnk_94);

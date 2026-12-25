@@ -171,11 +171,11 @@ void CollideAgilityHurdleA(struct AgilityObstacle *obstacle) {
                 break;
             case 1:
                 pointRadius = MUL_FIXED12_ROUNDED(GetDogScale(dog), 0xccd);
-                func_02027608(dog, &point);
+                GetDogChestPos(dog, &point);
                 break;
             case 2:
                 pointRadius = MUL_FIXED12_ROUNDED(GetDogScale(dog), 0xccd);
-                func_020275cc(dog, &point);
+                GetDogTailOffsetPos(dog, &point);
                 break;
         }
         barMtx = &hurdle->mBar->mModelMtx.mRows[0];

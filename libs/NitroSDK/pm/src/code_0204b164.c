@@ -137,7 +137,7 @@ void UpdateDogState641(struct DogObject *dog) {
             func_02025ba0(dog);
         }
     } else {
-        dog->mLookTargetPos = dog->mUnk_360;
+        dog->mLookTargetPos = dog->mTailTipPos;
         if (dog->mSwingKind == 7) {
             dog->mMoveTargetPos.x = dog->mPos.x + (dog->mSideAxis.x - (dog->mFrontAxis.x << 1));
             dog->mMoveTargetPos.y = dog->mPos.y;

@@ -2825,11 +2825,11 @@ void UpdateDogState923(struct DogObject *dog) {
 }
 
 void UpdateDogState548(struct DogObject *dog) {
-    if (IsTouchHeldNear(gDogFieldControl, &dog->mUnk_378,
+    if (IsTouchHeldNear(gDogFieldControl, &dog->mHeadTopPos,
                         MUL_FIXED12_ROUNDED_S64(GetDogState548ScaleSquared_inline(dog), 0x1004)) != 0 ||
-        IsTouchHeldNear(gDogFieldControl, &dog->mUnk_384,
+        IsTouchHeldNear(gDogFieldControl, &dog->mChestOffsetPos,
                         MUL_FIXED12_ROUNDED_S64(GetDogState548ScaleSquared_inline(dog), 0x14d2)) != 0 ||
-        IsTouchHeldNear(gDogFieldControl, dog->mUnk_348,
+        IsTouchHeldNear(gDogFieldControl, dog->mWaistTailOffsetPos,
                         MUL_FIXED12_ROUNDED_S64(GetDogState548ScaleSquared_inline(dog), 0x14d2)) != 0) {
         dog->mCounters.mUnk_1c = 0;
         dog->mCounters.mUnk_1e = 1;
@@ -2869,7 +2869,7 @@ void UpdateDogState932To935(struct DogObject *dog) {
     s32 heldLevel;
 
     isDoingTrick = IsDogDoingTrick(dog, 0x23);
-    dog->mLookTargetPos = dog->mUnk_360;
+    dog->mLookTargetPos = dog->mTailTipPos;
     if (dog->mSwingKind == 7) {
         dog->mMoveTargetPos.x = dog->mPos.x + (dog->mSideAxis.x - (dog->mFrontAxis.x << 1));
         dog->mMoveTargetPos.y = dog->mPos.y;
@@ -3175,7 +3175,7 @@ BOOL UpdateDogState936To938(struct DogObject *dog) {
         }
     }
     if (dog->mState == 0x3a8) {
-        VEC_Subtract(&anchorPos, &dog->mUnk_2c4, &pointOffset);
+        VEC_Subtract(&anchorPos, &dog->mChestPos, &pointOffset);
         offsetZ = pointOffset.z;
         offsetSq = MUL_FIXED12_ROUNDED_S64(pointOffset.x, pointOffset.x) +
                    MUL_FIXED12_ROUNDED_S64(pointOffset.y, pointOffset.y) + MUL_FIXED12_ROUNDED_S64(offsetZ, offsetZ);

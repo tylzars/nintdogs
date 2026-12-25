@@ -90,7 +90,7 @@ static inline s32 IsTouchHeldNearDogPoint_inline(struct DogObject *dog) {
     firstScale = GetDogScale(dog);
     secondScale = GetDogScale(dog);
     scaleSquared = MUL_FIXED12_ROUNDED(secondScale, firstScale);
-    return IsTouchHeldNear(gDogFieldControl, &dog->mUnk_360, MUL_FIXED12_ROUNDED(scaleSquared, 0x802));
+    return IsTouchHeldNear(gDogFieldControl, &dog->mTailTipPos, MUL_FIXED12_ROUNDED(scaleSquared, 0x802));
 }
 
 static inline s32 PickDogSideByLookTurn_inline(struct DogObject *dog) {
@@ -159,8 +159,8 @@ void UpdateDogState454(struct DogObject *dog) {
     u16 roll;
     struct TailAimOffset offset;
 
-    GetTouchPointFacingCamera(gDogFieldControl, &dog->mTailAimPoint, &dog->mUnk_360);
-    VEC_Subtract(&dog->mTailAimPoint, dog->mUnk_348, &offset.mOffset);
+    GetTouchPointFacingCamera(gDogFieldControl, &dog->mTailAimPoint, &dog->mTailTipPos);
+    VEC_Subtract(&dog->mTailAimPoint, dog->mWaistTailOffsetPos, &offset.mOffset);
     offsetZ = offset.mOffset.z;
     offsetX = offset.mOffset.x;
     offsetY = offset.mOffset.y;
@@ -169,7 +169,7 @@ void UpdateDogState454(struct DogObject *dog) {
     scale = GetDogScale(dog);
     minDistance = MUL_FIXED12_ROUNDED(scale, 0x19a0);
     if (distanceSquared < MUL_FIXED12_ROUNDED(minDistance, minDistance)) {
-        AddScaledVec3(FX_Div(minDistance, FX_Sqrt(distanceSquared)), &offset.mOffset, dog->mUnk_348,
+        AddScaledVec3(FX_Div(minDistance, FX_Sqrt(distanceSquared)), &offset.mOffset, dog->mWaistTailOffsetPos,
                       &dog->mTailAimPoint);
     }
     dog->mLookTargetPos = dog->mTailAimPoint;

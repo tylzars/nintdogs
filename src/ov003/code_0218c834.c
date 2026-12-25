@@ -2505,7 +2505,7 @@ void UpdateDogState1010(struct DogObject *dog) {
                              MulFixedRoundedWide_inline(velocity.y, flightFrames);
                 if (predictedY > dog->mHeadPos.y << 1) {
                     SetDogState(dog, 0x3f3);
-                } else if (predictedY < dog->mUnk_2c4.y) {
+                } else if (predictedY < dog->mChestPos.y) {
                     SetDogState(dog, 0x3f4);
                 }
             }
@@ -3226,7 +3226,7 @@ static inline BOOL IsTouchHeldNearDog_inline(struct DogObject *dog) {
     scale = GetDogScale(dog);
     otherScale = GetDogScale(dog);
     squaredScale = MUL_FIXED12_ROUNDED(otherScale, scale);
-    return IsTouchHeldNear(gDogFieldControl, &dog->mUnk_378, MUL_FIXED12_ROUNDED(squaredScale, 0x1004));
+    return IsTouchHeldNear(gDogFieldControl, &dog->mHeadTopPos, MUL_FIXED12_ROUNDED(squaredScale, 0x1004));
 }
 
 static inline s32 GetState1044TouchDrag_inline(void) {
@@ -3392,7 +3392,7 @@ void UpdateDogHoldItemState(struct DogObject *dog, s32 hops) {
     TurnDogToCamera(dog);
     lookTarget = &dog->mLookTargetPos;
     *(lookTarget) = data_02159e94->mUnk_9c;
-    VEC_Subtract(lookTarget, &dog->mUnk_2c4, &toTouch);
+    VEC_Subtract(lookTarget, &dog->mChestPos, &toTouch);
     rightAxis.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     rightAxis.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
     rightAxis.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
@@ -3405,7 +3405,7 @@ void UpdateDogHoldItemState(struct DogObject *dog, s32 hops) {
     ScaleDogHoldVector_inline(&rightAxis, VEC_DotProduct(&rightAxis, &toTouch), &rightPart);
     ScaleDogHoldVector_inline(&upAxis, VEC_DotProduct(&upAxis, &toTouch), &upPart);
     ScaleDogHoldVector_inline(&backAxis, VEC_DotProduct(&backAxis, &toTouch), &backPart);
-    AddScaledVec3(0x2008, &rightPart, &dog->mUnk_2c4, &dog->mLookTargetPos);
+    AddScaledVec3(0x2008, &rightPart, &dog->mChestPos, &dog->mLookTargetPos);
     lookTargetPtr = &dog->mLookTargetPos;
     AddScaledVec3(0x300c, &upPart, lookTargetPtr, lookTargetPtr);
     lookTargetAgain = &dog->mLookTargetPos;
@@ -3540,7 +3540,7 @@ void UpdateDogTugItemState(struct DogObject *dog, s32 randomSubAnim, s32 jumps, 
     }
     lookTarget = &dog->mLookTargetPos;
     *lookTarget = endPos;
-    VEC_Subtract(lookTarget, &dog->mUnk_2c4, &toEnd);
+    VEC_Subtract(lookTarget, &dog->mChestPos, &toEnd);
     rightAxis.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     rightAxis.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
     rightAxis.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
@@ -3562,7 +3562,7 @@ void UpdateDogTugItemState(struct DogObject *dog, s32 randomSubAnim, s32 jumps, 
     backPart.x = MUL_FIXED12_ROUNDED(backAxis.x, backDot);
     backPart.y = MUL_FIXED12_ROUNDED(backAxis.y, backDot);
     backPart.z = MUL_FIXED12_ROUNDED(backAxis.z, backDot);
-    AddScaledVec3(0x2008, &rightPart, &dog->mUnk_2c4, &dog->mLookTargetPos);
+    AddScaledVec3(0x2008, &rightPart, &dog->mChestPos, &dog->mLookTargetPos);
     lookTargetPtr = &dog->mLookTargetPos;
     AddScaledVec3(0x300c, &upPart, lookTargetPtr, lookTargetPtr);
     lookTargetAgain = &dog->mLookTargetPos;
@@ -3932,7 +3932,7 @@ void UpdateDogTouchedAtBowlState(struct DogObject *dog) {
     scale = GetDogScale(dog);
     otherScale = GetDogScale(dog);
     squaredScale = MUL_FIXED12_ROUNDED(otherScale, scale);
-    if (IsTouchHeldNear(gDogFieldControl, &dog->mUnk_378, MUL_FIXED12_ROUNDED(squaredScale, 0x1004)) == 0) {
+    if (IsTouchHeldNear(gDogFieldControl, &dog->mHeadTopPos, MUL_FIXED12_ROUNDED(squaredScale, 0x1004)) == 0) {
         dog->mStep++;
     } else {
         dog->mStep = 0;
@@ -4580,7 +4580,7 @@ void UpdateDogFollowQueueState(struct DogObject *dog) {
 
     targetDog = GetDogTargetDog(dog);
     if (targetDog) {
-        func_020275cc(targetDog, &dog->mMoveTargetPos);
+        GetDogTailOffsetPos(targetDog, &dog->mMoveTargetPos);
         GetDogFrontAxis(targetDog, &frontAxis);
         AddScaledVec3(-(GetDogScale(targetDog) << 2), &frontAxis, &dog->mMoveTargetPos, &dog->mMoveTargetPos);
         SetDogFaceTargetAhead(dog);

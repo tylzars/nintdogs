@@ -218,9 +218,9 @@ void UpdateLead(struct Unkov004_0216d678 *lead) {
         }
         lead->mUnk_d8 = lead->mUnk_a0 * 9;
         GetDogHeadPos(dog, &bodyPoints[0]);
-        func_02027608(dog, &bodyPoints[1]);
-        func_020275f4(dog, &bodyPoints[2]);
-        func_020275e0(dog, &bodyPoints[3]);
+        GetDogChestPos(dog, &bodyPoints[1]);
+        GetDogWaistOffsetPos(dog, &bodyPoints[2]);
+        GetDogWaistPos(dog, &bodyPoints[3]);
         radii[0] = MulFixedRounded_inline(GetDogScale(dog), 0xd00);
         radii[1] = MulFixedRounded_inline(GetDogScale(dog), 0xb00);
         radii[2] = MulFixedRounded_inline(GetDogScale(dog), 0xe00);

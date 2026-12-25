@@ -44,9 +44,9 @@ void UpdateDogSmellAtDog(struct DogObject *dog, void *other, s32 usesSecondPoint
         return;
     }
     if (usesSecondPoint) {
-        func_020275cc(other, &dog->mLookTargetPos);
+        GetDogTailOffsetPos(other, &dog->mLookTargetPos);
     } else {
-        func_020275b8(other, &dog->mLookTargetPos);
+        GetDogHeadFrontPos(other, &dog->mLookTargetPos);
     }
     switch (moveKind) {
         case DOG_OTE_WALK:

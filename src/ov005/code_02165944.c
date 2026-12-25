@@ -90,7 +90,7 @@ void UpdateBrushEmitter55(struct Unk02081174 *emitter) {
     dog = GetDogObject(GetBrushItemWork_inline(gBrushItem)->mUnk_00);
     if (dog != NULL) {
         GetDogNeckPos(dog, &startPos);
-        func_020275cc(dog, &endPos);
+        GetDogTailOffsetPos(dog, &endPos);
         startPos.z += MUL_FIXED12_ROUNDED(GetDogScale(dog), 0x99a);
         endPos.z += MUL_FIXED12_ROUNDED(GetDogScale(dog), 0x99a);
         SPLUtil_SetCylinderEmitterDir(emitter, &startPos, &endPos);
