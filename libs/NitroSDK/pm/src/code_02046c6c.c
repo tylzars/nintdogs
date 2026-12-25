@@ -138,7 +138,7 @@ BOOL UpdateDogState717To727(struct DogObject *dog, s32 canInterrupt) {
             func_020275cc(targetDog, &dog->mFaceTargetPos);
         }
         func_02037130(dog, 0x300);
-        distanceSquared = func_02009bc0(&dog->mFaceTargetPos, &dog->mHeadPos);
+        distanceSquared = MeasureSquaredFloorDistance(&dog->mFaceTargetPos, &dog->mHeadPos);
         if (dog->mLookMode == 5) {
             dog->mLookTargetPos = dog->mFaceTargetPos;
         }

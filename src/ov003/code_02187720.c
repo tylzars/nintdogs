@@ -176,7 +176,7 @@ void func_ov003_021877e0(struct DogObject *a0, s32 a1) {
             PlayDogEventSound(&a0->mSound, -2, 0);
         }
         if (a0->mStateValue == 0x28) {
-            func_0200925c(a0, 0x77, 3);
+            DeleteDogEmitterByResource(a0, 0x77, 3);
             func_0203e5ac(a0, 2, 0x14);
         }
         v2 = a0->mStateValue == 0;
@@ -206,7 +206,7 @@ void func_ov003_021877e0(struct DogObject *a0, s32 a1) {
                 v8->mCount += 0x32;
             }
             StopDogPetOrTouchEffect();
-            func_020093f8(a0, 0x77, 3, 0, 1);
+            CreateDogSizedEmitter(a0, 0x77, 3, 0, 1);
             func_0203e5ac(a0, 2, 0xd);
             a0->mStateValue = 0x5a;
             v2 = 0;
@@ -218,7 +218,7 @@ void func_ov003_021877e0(struct DogObject *a0, s32 a1) {
         return;
     }
     StopDogPetOrTouchEffect();
-    func_0200925c(a0, 0x77, 3);
+    DeleteDogEmitterByResource(a0, 0x77, 3);
     func_0203e5e8(a0, (s16) (a1 + 0xec));
 }
 

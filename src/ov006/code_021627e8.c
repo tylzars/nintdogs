@@ -57,20 +57,23 @@ s32 CreateAgilityObjects(s32 *heap) {
             data_ov006_02164260->mObstacles[kindIndex][i] = HeapAlloc(heap, 0x30);
             switch (kindIndex) {
                 case 0:
-                    InitAgilityHurdleA(data_ov006_02164260->mObstacles[kindIndex][i], heap, func_0200c488(rowKind, i));
+                    InitAgilityHurdleA(data_ov006_02164260->mObstacles[kindIndex][i], heap,
+                                       GetMapToolEntry(rowKind, i));
                     break;
                 case 1:
-                    InitAgilityHurdleB(data_ov006_02164260->mObstacles[kindIndex][i], heap, func_0200c488(rowKind, i));
+                    InitAgilityHurdleB(data_ov006_02164260->mObstacles[kindIndex][i], heap,
+                                       GetMapToolEntry(rowKind, i));
                     break;
                 case 2:
-                    func_ov006_021625d0(data_ov006_02164260->mObstacles[kindIndex][i], heap, func_0200c488(rowKind, i));
+                    func_ov006_021625d0(data_ov006_02164260->mObstacles[kindIndex][i], heap,
+                                        GetMapToolEntry(rowKind, i));
                     break;
                 case 3:
-                    InitAgilitySeesaw(data_ov006_02164260->mObstacles[kindIndex][i], heap, func_0200c488(rowKind, i),
+                    InitAgilitySeesaw(data_ov006_02164260->mObstacles[kindIndex][i], heap, GetMapToolEntry(rowKind, i),
                                       i);
                     break;
                 case 4:
-                    InitAgilityBarB(data_ov006_02164260->mObstacles[kindIndex][i], heap, func_0200c488(rowKind, i));
+                    InitAgilityBarB(data_ov006_02164260->mObstacles[kindIndex][i], heap, GetMapToolEntry(rowKind, i));
                     break;
             }
         }

@@ -371,7 +371,7 @@ void UpdateDogState263(struct DogObject *dog) {
     depthAxis.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
     depthAxis.y = depthY;
     depthAxis.z = depthZ;
-    facing = func_02009dec(&depthAxis, &dog->mFrontAxis, &dog->mSideAxis);
+    facing = GetFrontOrSideSector(&depthAxis, &dog->mFrontAxis, &dog->mSideAxis);
     switch (facing) {
         case 1:
             func_0203e5ac(dog, 0, 0x1e1);

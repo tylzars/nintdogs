@@ -372,7 +372,7 @@ void FaceCameraOrbitToMapToolEntry(void) {
     Vec3 eye;
     Vec3 origin;
 
-    entry = func_0200c488(0xd, 0);
+    entry = GetMapToolEntry(0xd, 0);
     eye.x = -entry->mUnk_08.x;
     eye.y = -entry->mUnk_08.y;
     eye.z = -entry->mUnk_08.z;

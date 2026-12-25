@@ -126,7 +126,7 @@ void UpdateLead(struct Unkov004_0216d678 *lead) {
                           &raisedPoint, &raisedPoint);
             SetVec3_inline(&topPlanePoint, 0, 0, lead->mUnk_a8.z);
             SetVec3_inline(&topPlaneNormal, 0, 0, 0x1000);
-            func_0200b634(&raisedPoint, &cameraPos, &raisedPoint, &topPlanePoint, &topPlaneNormal);
+            ComputeLinePlanePoint(&raisedPoint, &cameraPos, &raisedPoint, &topPlanePoint, &topPlaneNormal);
             limit = raisedPoint.y - 0xccd;
             if (lead->mUnk_a8.y > limit) {
                 lead->mUnk_a8.y += (limit - lead->mUnk_a8.y) / 10;
@@ -142,8 +142,8 @@ void UpdateLead(struct Unkov004_0216d678 *lead) {
             AddScaledVec3(-xValue, &cameraSide, &highEdge, &highEdge);
             SetVec3_inline(&edgePlanePoint, 0, 0, lead->mUnk_a8.z);
             SetVec3_inline(&edgePlaneNormal, 0, 0, 0x1000);
-            func_0200b634(&lowEdge, &eyePos, &lowEdge, &edgePlanePoint, &edgePlaneNormal);
-            func_0200b634(&highEdge, &eyePos, &highEdge, &edgePlanePoint, &edgePlaneNormal);
+            ComputeLinePlanePoint(&lowEdge, &eyePos, &lowEdge, &edgePlanePoint, &edgePlaneNormal);
+            ComputeLinePlanePoint(&highEdge, &eyePos, &highEdge, &edgePlanePoint, &edgePlaneNormal);
             limit = highEdge.x - 0xccd;
             if (lead->mUnk_a8.x > limit) {
                 lead->mUnk_a8.x += (limit - lead->mUnk_a8.x) / 10;

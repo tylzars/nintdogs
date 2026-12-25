@@ -41,7 +41,7 @@ void UpdateDogTouchMoveCounters(struct DogObject *dog, Vec3 *point, s32 factor) 
         if (item && GetShowerSprayLine(item, &lineStart, &lineEnd) != 0) {
             sizeA = func_02028120(dog);
             sizeB = func_02028120(dog);
-            if (func_0200b890(point, &lineStart, &lineEnd) <
+            if (MeasureSquaredDistanceToLine(point, &lineStart, &lineEnd) <
                 MulFixedRounded_inline(MulFixedRounded_inline(sizeB, sizeA), factor)) {
                 dog->mCounters.mUnk_1c = 0;
             }
@@ -102,7 +102,7 @@ BOOL UpdateDogLookAndTouch(struct DogObject *dog) {
             case 5:
                 target = GetDogWanderPoint();
                 if (target != NULL) {
-                    func_0200c0d8(target, &dog->mLookTargetPos);
+                    GetWanderPointPos(target, &dog->mLookTargetPos);
                 }
                 if (PickRandomBelow_inline(0x64) == 0) {
                     dog->mLookMode = 0;

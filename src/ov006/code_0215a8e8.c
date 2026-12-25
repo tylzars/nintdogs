@@ -18,7 +18,7 @@ static inline BOOL GetAgilityBarBPath(struct Unkov006_0215e870 *obstacle, struct
     struct Unkov006_0215e870 *placement;
 
     if (obstacle != NULL) {
-        placement = func_0200c488(obstacle->mUnk_30, (s16) obstacle->mUnk_2c);
+        placement = GetMapToolEntry(obstacle->mUnk_30, (s16) obstacle->mUnk_2c);
         *outPlacement = placement;
         if (placement != NULL) {
             *outPath = &gMapToolData->mUnk_18[(s16) placement->mUnk_20];
@@ -104,8 +104,8 @@ void UpdateDogState1262(struct DogObject *dog) {
                 if (dog->mStep >= 3 && dog->mStep < path->mUnk_02 - 3) {
                     touchPos = gDogManager->mTouchPos;
                     if ((data_02159e94->mUnk_82.mFlags & 1) != 0 &&
-                        func_0200b270(&touchPos, &placement->mUnk_08, SIN_OF_ANGLE(placement->mUnk_04),
-                                      COS_OF_ANGLE(placement->mUnk_04), 0xa000, 0x32000) == 0) {
+                        IsPointInTurnedRect(&touchPos, &placement->mUnk_08, SIN_OF_ANGLE(placement->mUnk_04),
+                                            COS_OF_ANGLE(placement->mUnk_04), 0xa000, 0x32000) == 0) {
                         dog->mStateValue2 = 1;
                     } else if (PickRandomBelow_inline(100) == 0) {
                         if ((stamina < 5000 && stamina + 4000 < PickRandomBelow_inline(10000)) ||
@@ -139,8 +139,8 @@ void UpdateDogState1262(struct DogObject *dog) {
                     func_02037e08(dog, 1);
                 }
                 if (dog->mStateFrames > 100 &&
-                    func_0200b270(&dog->mPos, &placement->mUnk_08, SIN_OF_ANGLE(placement->mUnk_04),
-                                  COS_OF_ANGLE(placement->mUnk_04), 0xf000, 0x32000) == 0) {
+                    IsPointInTurnedRect(&dog->mPos, &placement->mUnk_08, SIN_OF_ANGLE(placement->mUnk_04),
+                                        COS_OF_ANGLE(placement->mUnk_04), 0xf000, 0x32000) == 0) {
                     isOutside = 1;
                 }
                 if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
@@ -196,7 +196,7 @@ void UpdateDogState1262(struct DogObject *dog) {
                     gateEnd.z -= gateDirZ;
                     gateStart.x += gateDirX;
                     gateStart.z += gateDirZ;
-                    if (func_0200b4c0(&gateStart, &gateEnd, &dog->mPos, &prevPos) != 0) {
+                    if (DoesFloorSegmentCross(&gateStart, &gateEnd, &dog->mPos, &prevPos) != 0) {
                         barBit = 1 << j;
                         if (dog->mStateValue3 > barBit || (dog->mStateValue3 & barBit) != 0 ||
                             ((j & 1) != 0 ? -side : side) > 0) {

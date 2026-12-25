@@ -327,7 +327,7 @@ MtxFx43 *GetAgilitySeesawMtx(s32 index) {
     s32 pivotZ;
     s32 pivotY;
 
-    placement = func_0200c488(AGILITY_KIND_SEESAW, index);
+    placement = GetMapToolEntry(AGILITY_KIND_SEESAW, index);
     seesaw = data_ov006_02164260->mObstacles[3][index]->mWork;
     mtx = &seesaw->mBoardMtx;
     seesaw->mBoardMtx = seesaw->mBoard->mModelMtx;
@@ -342,7 +342,7 @@ MtxFx43 *GetAgilitySeesawMtx(s32 index) {
 s32 IsAgilitySeesawTippedOver(s32 index) {
     struct AgilitySeesaw *seesaw;
 
-    func_0200c488(AGILITY_KIND_SEESAW, index);
+    GetMapToolEntry(AGILITY_KIND_SEESAW, index);
     seesaw = data_ov006_02164260->mObstacles[3][index]->mWork;
     return seesaw->mAtMinTilt;
 }

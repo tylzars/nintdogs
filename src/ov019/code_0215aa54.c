@@ -1313,7 +1313,7 @@ void UpdateDominoState1(struct TestItem *item) {
     front.y = frontY;
     front.z = frontZ;
     VEC_Subtract(&item->mPos, &cameraPos, &fromCamera);
-    if (func_02009ea8(&front, &fromCamera) != 0) {
+    if (IsDotPositive(&front, &fromCamera) != 0) {
         item->mDominoWork->mFallAnglePerFrame = TEST_DOMINO_FALL_SPEED;
     } else {
         item->mDominoWork->mFallAnglePerFrame = TEST_DOMINO_FALL_SPEED_BACK;
@@ -1500,14 +1500,17 @@ void UpdateDominoState6(struct TestItem *item) {
         if (other != NULL) {
             otherRight = other->mDominoWork->mRightTopPos;
         }
-        if (func_0200b0bc(&otherTop, axisX, negAxisZ, axisZ, axisX, cornerAX, cornerAZ, cornerBX, cornerBZ) != 0 ||
-            func_0200b0bc(&otherLeft, axisX, negAxisZ, axisZ, axisX, cornerAX, cornerAZ, cornerBX, cornerBZ) != 0 ||
-            func_0200b0bc(&otherRight, axisX, negAxisZ, axisZ, axisX, cornerAX, cornerAZ, cornerBX, cornerBZ) != 0) {
+        if (IsPointBetweenCorners(&otherTop, axisX, negAxisZ, axisZ, axisX, cornerAX, cornerAZ, cornerBX, cornerBZ) !=
+                0 ||
+            IsPointBetweenCorners(&otherLeft, axisX, negAxisZ, axisZ, axisX, cornerAX, cornerAZ, cornerBX, cornerBZ) !=
+                0 ||
+            IsPointBetweenCorners(&otherRight, axisX, negAxisZ, axisZ, axisX, cornerAX, cornerAZ, cornerBX, cornerBZ) !=
+                0) {
             item->mDominoWork->mUnk_00 = 1;
             SetVec3_inline(&otherFront, other->mModelMtx.mRows[2].x, other->mModelMtx.mRows[2].y,
                            other->mModelMtx.mRows[2].z);
             VEC_Subtract(&other->mPos, &item->mPos, &fromSelf);
-            if (func_02009ea8(&otherFront, &fromSelf) != 0) {
+            if (IsDotPositive(&otherFront, &fromSelf) != 0) {
                 other->mDominoWork->mFallAnglePerFrame = TEST_DOMINO_FALL_SPEED;
             } else {
                 other->mDominoWork->mFallAnglePerFrame = TEST_DOMINO_FALL_SPEED_BACK;
@@ -2592,7 +2595,7 @@ void GetTouchFloorPoint(struct TestRoomControl *control, Vec3 *out) {
     planeNormal.x = 0;
     planeNormal.y = 0x1000;
     planeNormal.z = 0;
-    func_0200b634(out, &control->mCameraPos, &control->mTouchPoint, &planePoint, &planeNormal);
+    ComputeLinePlanePoint(out, &control->mCameraPos, &control->mTouchPoint, &planePoint, &planeNormal);
 }
 
 static inline s32 IsTouchDown_inline(struct TestRoomControl *control) {
@@ -2611,7 +2614,7 @@ BOOL IsTouchNearPoint(struct TestRoomControl *control, Vec3 *point, s32 maxDista
 
     if (control && IsTouchDown_inline(control)) {
         CopyTouchPoint_inline(control, &touchPoint);
-        if (func_0200b890(point, &control->mCameraPos, &touchPoint) < maxDistanceSq) {
+        if (MeasureSquaredDistanceToLine(point, &control->mCameraPos, &touchPoint) < maxDistanceSq) {
             return TRUE;
         }
     }

@@ -7,8 +7,8 @@
 struct Unk02081174;
 struct DogObject;
 
-extern void (*data_021384a4[])(struct Unk02081174 *);
-extern void (*data_02138510[])(struct Unk02081174 *);
+extern void (*gDogEmitter16Callbacks[])(struct Unk02081174 *);
+extern void (*gDogEmitter15Callbacks[])(struct Unk02081174 *);
 
 void func_ov003_0215c368(struct DogObject *a0);
 void func_ov003_0215c4e8(struct DogObject *a0);

@@ -306,7 +306,7 @@ void UpdateShowerItemState3(struct ItemObject *item) {
         splashNormal.z = 0x1000;
         func_02027658(dog, &splashPlanePos);
         splashPlanePos.z += MulFixedRounded_inline(gShowerSplashOffset, func_02028120(dog));
-        func_0200b634(&splashPos, sprayStart, sprayEnd, &splashPlanePos, &splashNormal);
+        ComputeLinePlanePoint(&splashPos, sprayStart, sprayEnd, &splashPlanePos, &splashNormal);
         work->mSplashEmitter->mUnk_1c &= ~2;
         splash = work->mSplashEmitter;
         splash->mUnk_20.x = splashPos.x + splash->mUnk_18->mHeader->mPositionOffset.x;

@@ -80,7 +80,7 @@ void func_ov003_0216d300(struct DogObject *a0) {
         default:
             return;
         case 0x3a:
-            func_020093f8(a0, 0x6a, 3, 0, 1);
+            CreateDogSizedEmitter(a0, 0x6a, 3, 0, 1);
             func_02028174(a0);
             a0->mSaveData->mUnk_70 = 0x3a;
             func_02027ed0(a0, 5, 0xfffff448);
@@ -95,7 +95,7 @@ void func_ov003_0216d300(struct DogObject *a0) {
             func_02027b28(a0, -0x12c);
             return;
         case 0x3b:
-            func_020093f8(a0, 0x6b, 3, 0, 1);
+            CreateDogSizedEmitter(a0, 0x6b, 3, 0, 1);
             func_02028174(a0);
             a0->mSaveData->mUnk_70 = 0x3b;
             func_02027f30(a0, 5, 0);

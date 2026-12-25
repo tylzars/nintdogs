@@ -126,7 +126,7 @@ void func_ov006_02163980(struct DogObject *a0) {
     a0->mIsDecayForced = 1;
     func_02025ba0(a0);
     v1 = func_02036188(a0);
-    if (v1 && (v2 = func_0200c488(v1->mUnk_30, (s16) v1->mUnk_2c))) {
+    if (v1 && (v2 = GetMapToolEntry(v1->mUnk_30, (s16) v1->mUnk_2c))) {
         a0->mMoveTargetPos = v2->mUnk_08;
         v3 = a0->mMoveTargetPos.x;
         a0->mMoveTargetPos.x = v3 + (v3 - a0->mPos.x) * 0xa;
@@ -146,7 +146,7 @@ void func_ov006_021638d8(struct DogObject *a0) {
     a0->mIsDecayForced = 1;
     func_02025ba0(a0);
     v1 = func_02036188(a0);
-    if (v1 && (v2 = func_0200c488(v1->mUnk_30, (s16) v1->mUnk_2c))) {
+    if (v1 && (v2 = GetMapToolEntry(v1->mUnk_30, (s16) v1->mUnk_2c))) {
         a0->mMoveTargetPos = v2->mUnk_08;
         v3 = a0->mMoveTargetPos.x;
         a0->mMoveTargetPos.x = v3 + (v3 - a0->mPos.x) * 0xa;
@@ -166,7 +166,7 @@ void func_ov006_02163830(struct DogObject *a0) {
     a0->mIsDecayForced = 1;
     func_02025ba0(a0);
     v1 = func_02036188(a0);
-    if (v1 && (v2 = func_0200c488(v1->mUnk_30, (s16) v1->mUnk_2c))) {
+    if (v1 && (v2 = GetMapToolEntry(v1->mUnk_30, (s16) v1->mUnk_2c))) {
         a0->mMoveTargetPos = v2->mUnk_08;
         v3 = a0->mMoveTargetPos.x;
         a0->mMoveTargetPos.x = v3 + (v3 - a0->mPos.x) * 0xa;

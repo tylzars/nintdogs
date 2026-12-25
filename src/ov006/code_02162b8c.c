@@ -360,7 +360,7 @@ void func_ov006_02162b8c(void) {
         gAgiMap->mUnk_66[v1][1] = -1;
     }
     for (v4 = 0; v4 < v5; v4++) {
-        v14 = func_0200c488(9, (s16) v4);
+        v14 = GetMapToolEntry(9, (s16) v4);
         for (v13 = 0; v13 < 2; v13++) {
             v15 = 0;
             v16 = 0;
@@ -370,7 +370,7 @@ void func_ov006_02162b8c(void) {
             v17 = (&v14->mUnk_20)[v16];
             if (v17 >= 0) {
                 v18 = v14->mUnk_30;
-                v20 = func_0200c488(v18, (s16) v14->mUnk_2c);
+                v20 = GetMapToolEntry(v18, (s16) v14->mUnk_2c);
                 v21 = -1;
                 gAgiMap->mUnk_66[gAgiMap->mUnk_00][v13] = v17;
                 gAgiMap->mUnk_11a[gAgiMap->mUnk_00][v13] = GetAgiMapNumberCell(v17);

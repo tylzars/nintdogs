@@ -301,7 +301,8 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
                 planeNormal.x = 0;
                 planeNormal.y = 0x1000;
                 planeNormal.z = 0;
-                func_0200b634(&camera->mTarget, &control->mCameraPos, &control->mTouchPoint, &origin, &planeNormal);
+                ComputeLinePlanePoint(&camera->mTarget, &control->mCameraPos, &control->mTouchPoint, &origin,
+                                      &planeNormal);
             }
             heldKeys = gKeyState.mDown;
             if ((u16) (heldKeys & 0x40) != 0) {

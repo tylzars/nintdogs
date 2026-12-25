@@ -19,7 +19,7 @@ static inline BOOL GetAgilitySeesawPath(struct Unkov006_0215e870 *obstacle, stru
                                         struct Unk0200cfc8Z **outPath) {
     struct Unkov006_0215e870 *placement;
     if (obstacle != NULL) {
-        placement = func_0200c488(obstacle->mUnk_30, (s16) obstacle->mUnk_2c);
+        placement = GetMapToolEntry(obstacle->mUnk_30, (s16) obstacle->mUnk_2c);
         *outPlacement = placement;
         if (placement != NULL) {
             *outPath = &gMapToolData->mUnk_18[(s16) placement->mUnk_20];
@@ -83,7 +83,7 @@ void UpdateDogState1260(struct DogObject *dog) {
     if (hasPath) {
         seesawIndex = (s16) obstacle->mUnk_2c;
         for (i = 0; i < gMapToolData->mUnk_20[8].mUnk_02; i++) {
-            seesawRow = func_0200c488(8, i);
+            seesawRow = GetMapToolEntry(8, i);
             if (seesawRow != NULL) {
                 rowIndex = seesawRow->mUnk_20;
                 if (obstacle->mUnk_2c == rowIndex) {
@@ -101,7 +101,7 @@ void UpdateDogState1260(struct DogObject *dog) {
                             if (dog->mStateValue > 0x3e8 - stamina && dog->mStateValue < 0x4b0 - stamina) {
                                 dog->mStateValue = 0x4b0 - stamina;
                             }
-                            if (func_02009f28(&boardAxis, &toTouch) != 0) {
+                            if (IsFloorDotPositive(&boardAxis, &toTouch) != 0) {
                                 isTouchAlongBoard = 1;
                             } else {
                                 isTouchAcross = 1;
@@ -128,8 +128,8 @@ void UpdateDogState1260(struct DogObject *dog) {
                         }
                         raised = *pointPos;
                         raised.y += 0xa000;
-                        func_02009f80(pointPos, &raised, 0x2000, offset, boardMtx, seesawRow->mUnk_14.y,
-                                      seesawRow->mUnk_14.x, seesawRow->mUnk_14.z, 1);
+                        CollideWithOrientedBox(pointPos, &raised, 0x2000, offset, boardMtx, seesawRow->mUnk_14.y,
+                                               seesawRow->mUnk_14.x, seesawRow->mUnk_14.z, 1);
                         VEC_Add(pointPos, offset, &target);
                         if (pointIndex == dog->mStep) {
                             dog->mMoveTargetPos = target;

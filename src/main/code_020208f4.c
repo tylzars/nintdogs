@@ -863,13 +863,13 @@ void ResetDogManager(void) {
     if (gFieldSetup->mUnk_00 != 3) {
         return;
     }
-    firstEntry = func_0200c488(0, 0);
+    firstEntry = GetMapToolEntry(0, 0);
     if (firstEntry != NULL) {
         gDogManager->mTouchPos = firstEntry->mUnk_08;
     }
     entryCount = gMapToolData->mUnk_20[9].mUnk_02;
     for (entryIndex = 0; entryIndex < entryCount; entryIndex++) {
-        entry = func_0200c488(9, entryIndex);
+        entry = GetMapToolEntry(9, entryIndex);
         if (entry != NULL && entry->mUnk_28 != 0) {
             gDogManager->mObstacleCount = entry->mUnk_20 + 1;
         }
@@ -1526,7 +1526,7 @@ void CreateFieldControlAndWanderPoint(NNSFndHeapHandle heap, struct GroupNode *n
         return;
     }
     manager = gDogManager;
-    manager->mWanderPoint = func_0200c360(heap, node);
+    manager->mWanderPoint = CreateWanderPoint(heap, node);
     func_020ca4f4(node, &gDogManager->mWanderPoint->mUnk_00);
 }
 
@@ -2099,7 +2099,7 @@ static inline struct Trick *GetSavedDogTrick_inline(struct DogObject *dog, s32 t
 }
 
 static inline void PlaceDogAtMapEntry_inline(struct DogObject *dog, s32 group, s32 index) {
-    struct Unkov006_0215e870 *entry = func_0200c488(group, index);
+    struct Unkov006_0215e870 *entry = GetMapToolEntry(group, index);
 
     if (entry != NULL) {
         dog->mPos = entry->mUnk_08;
@@ -2573,7 +2573,7 @@ void func_0203ec80(struct Unk020c7c48W *a0, s32 a1) {
         v5->mTouchStillLongFrames = 0;
         v5->mTouchStillFrames = 0;
         v5->mUnk_aa = 0;
-        func_02009b0c(v5);
+        ResetDogEmitterSlots(v5);
         RefreshTrickVoiceMasks(v5);
         for (i = 0; i < 3; i++) {
             v5->mDogReactionLevels[i] = 0x1388;
@@ -4183,7 +4183,7 @@ void func_0203b0dc(struct DogObject *a0) {
             return;
         }
         v2 = a0->mDogIndex;
-        func_02081208(func_0203b0dc_inline2(), 0x33, data_02138444[v2]);
+        func_02081208(func_0203b0dc_inline2(), 0x33, gDogEmitter51Callbacks[v2]);
         return;
     }
     a0->mCounters.mUnk_0a = (v1 + 1) * 0x28 + PickRandomBelow_inline(0xd);
@@ -4255,9 +4255,9 @@ void func_0203aa00(struct DogObject *a0) {
         a0->mCounters.mUnk_10 = v1 - 1;
         v2 = a0->mCounters.mUnk_10;
         if (v2 == 0x12) {
-            func_020093f8(a0, 0x6e, 5, 0, 0);
+            CreateDogSizedEmitter(a0, 0x6e, 5, 0, 0);
         } else if (v2 == 0) {
-            func_0200925c(a0, 0x6e, 5);
+            DeleteDogEmitterByResource(a0, 0x6e, 5);
         }
     }
     if (a0->mTargetId == 0xa && (a0->mCounters.mUnk_02 = a0->mCounters.mUnk_02 + 1) >= 0x3c) {
@@ -5161,17 +5161,17 @@ void func_020387f0(struct DogObject *a0, s32 *a1, s32 *a2, s32 *a3, s32 a4, s32 
         }
         if (a7 & 0x10) {
             for (i = 0; i < gMapToolData->mUnk_20[10].mUnk_02; i++) {
-                v5 = func_0200c488(10, i);
+                v5 = GetMapToolEntry(10, i);
                 func_02039294(&b1, &a0->mPos, &v5->mUnk_08, v2, v3, v1, a6, 8);
             }
         } else if (a7 & 0x20) {
             for (i = 0; i < gMapToolData->mUnk_20[10].mUnk_02; i++) {
-                v5 = func_0200c488(10, i);
+                v5 = GetMapToolEntry(10, i);
                 func_02039294(&b1, &a0->mPos, &v5->mUnk_08, v2, v3, v1, a6, 3);
             }
         } else if (a7 & 0x40) {
             for (i = 0; i < gMapToolData->mUnk_20[10].mUnk_02; i++) {
-                v5 = func_0200c488(10, i);
+                v5 = GetMapToolEntry(10, i);
                 func_02039294(&b1, &a0->mPos, &v5->mUnk_08, v2, v3, v1, a6, 2);
             }
         }
@@ -5995,7 +5995,7 @@ void func_02036b54(struct DogObject *a0, s32 a1) {
             }
             if (v6) {
                 b0 = v6->mPos;
-                v7 = func_02009bc0(&a0->mPos, &b0);
+                v7 = MeasureSquaredFloorDistance(&a0->mPos, &b0);
                 if (v7 < v3) {
                     v3 = v7;
                     v1 = v6;
@@ -6017,7 +6017,7 @@ void func_0203688c(void *a0, Vec3 *a1, Vec3 *a2) {
     s32 v4;
 
     v1 = a0;
-    v2 = func_02009bc0(a1, &v1->mPos);
+    v2 = MeasureSquaredFloorDistance(a1, &v1->mPos);
     v3 = MUL_FIXED12_ROUNDED(gField->mUnk_0c, gField->mUnk_0c);
     if (v1->mStep == 0) {
         v4 = MUL_FIXED12_ROUNDED(gField->mUnk_0c, 0xcd0);
@@ -6028,7 +6028,7 @@ void func_0203688c(void *a0, Vec3 *a1, Vec3 *a2) {
             v1->mMoveTargetPos.x = MUL_FIXED12_ROUNDED(v1->mMoveTargetPos.x, -0x1806);
             v1->mMoveTargetPos.z = MUL_FIXED12_ROUNDED(v1->mMoveTargetPos.z, -0x1806);
         }
-        if (func_02009bc0(&v1->mMoveTargetPos, a1) < MUL_FIXED12_ROUNDED(v3, 0x401)) {
+        if (MeasureSquaredFloorDistance(&v1->mMoveTargetPos, a1) < MUL_FIXED12_ROUNDED(v3, 0x401)) {
             v1->mStateValue = 1 - v1->mStateValue;
         }
         VEC_Add(&v1->mPos, &v1->mFrontAxis, &v1->mFaceTargetPos);
@@ -6058,7 +6058,7 @@ s32 func_02036874(void *a0, void *a1) {
     struct DogObject *v1;
 
     v1 = a0;
-    return func_02009bc0(a1, &v1->mUnk_2e8);
+    return MeasureSquaredFloorDistance(a1, &v1->mUnk_2e8);
 }
 
 s32 func_02036768(struct DogObject *a0, struct ItemObject *a1, Vec3 *a2, Vec3 *a3, s16 *a4) {
@@ -6095,7 +6095,7 @@ s32 func_02036768(struct DogObject *a0, struct ItemObject *a1, Vec3 *a2, Vec3 *a
             *a3 = *a2;
             break;
     }
-    return func_02009bc0(a3, &a0->mUnk_2e8);
+    return MeasureSquaredFloorDistance(a3, &a0->mUnk_2e8);
 }
 
 void func_0203647c(struct DogObject *a0) {
@@ -6122,7 +6122,7 @@ void func_0203647c(struct DogObject *a0) {
     if (a0->mLookMode >= 0xa) {
         a0->mLookSide = 0;
     } else {
-        a0->mLookSide = func_02009dec(&b48, &a0->mFrontAxis, &a0->mSideAxis);
+        a0->mLookSide = GetFrontOrSideSector(&b48, &a0->mFrontAxis, &a0->mSideAxis);
     }
     v4 = a0->mLookSide;
     switch (v4) {
@@ -6138,7 +6138,7 @@ void func_0203647c(struct DogObject *a0) {
                     a0->mLookTurnState = 6;
                     return;
                 case 4:
-                    if (func_02009d24(&b60, &a0->mFrontAxis, &a0->mSideAxis) == 0) {
+                    if (GetFourWaySector(&b60, &a0->mFrontAxis, &a0->mSideAxis) == 0) {
                         a0->mLookTurnState = 0;
                     }
                     return;
@@ -6172,7 +6172,7 @@ void func_0203647c(struct DogObject *a0) {
                     a0->mLookTurnState = 1;
                     return;
                 case 6:
-                    if (func_02009d24(&b60, &a0->mFrontAxis, &a0->mSideAxis) == 0) {
+                    if (GetFourWaySector(&b60, &a0->mFrontAxis, &a0->mSideAxis) == 0) {
                         a0->mLookTurnState = 4;
                     }
                     return;
@@ -6197,7 +6197,7 @@ void func_0203647c(struct DogObject *a0) {
                     }
                     return;
                 case 5:
-                    if (func_02009d24(&b60, &a0->mFrontAxis, &a0->mSideAxis) == 0) {
+                    if (GetFourWaySector(&b60, &a0->mFrontAxis, &a0->mSideAxis) == 0) {
                         a0->mLookTurnState = 4;
                     }
                     return;
@@ -6320,11 +6320,11 @@ struct ItemObject *func_020361ac(struct DogObject *a0) {
 }
 
 struct Unkov006_0215e870 *func_02036188(struct DogObject *a0) {
-    return func_0200c488(9, (s16) (a0->mTargetId - 0x2d));
+    return GetMapToolEntry(9, (s16) (a0->mTargetId - 0x2d));
 }
 
 struct Unkov006_0215e870 *func_02036164(struct DogObject *a0) {
-    return func_0200c488(0xb, (s16) (a0->mTargetId - 0xd));
+    return GetMapToolEntry(0xb, (s16) (a0->mTargetId - 0xd));
 }
 
 s32 func_0203614c(struct DogObject *a0) {
@@ -6419,7 +6419,7 @@ void func_02035e18(void *a0, s32 *a1, BOOL a2, BOOL a3) {
         }
         b1 = v2->mHeadPos;
         b2 = v2->mVelocity;
-        v3 = func_02009bc0(&b1, &v1->mPos) - 0xa000 -
+        v3 = MeasureSquaredFloorDistance(&b1, &v1->mPos) - 0xa000 -
              (MUL_FIXED12_ROUNDED(b2.x, b2.x) + MUL_FIXED12_ROUNDED(b2.y, b2.y) + MUL_FIXED12_ROUNDED(b2.z, b2.z)) *
                  10000;
         if (v1->mCurrentKind == 0 && v1->mConditionKind == 2) {
@@ -6464,7 +6464,7 @@ void func_02035c9c(void *a0, s32 *a1, BOOL a2, BOOL a3) {
             continue;
         }
         b1 = v2->mMotion.mPos;
-        v4 = func_02009bc0(&b1, &v1->mPos) - func_02038620(v1, v2);
+        v4 = MeasureSquaredFloorDistance(&b1, &v1->mPos) - func_02038620(v1, v2);
         if (v4 < *a1) {
             if (!a2 || func_02036114_inline(v1, i + 3)) {
                 *a1 = v4;
@@ -6485,11 +6485,11 @@ void func_02035b44(void *a0, s32 *a1, BOOL a2, BOOL a3) {
 
     v1 = a0;
     for (i = 0; i < gMapToolData->mUnk_20[11].mUnk_02; i++) {
-        v2 = func_0200c488(0xb, i);
+        v2 = GetMapToolEntry(0xb, i);
         if (v2 == 0) {
             continue;
         }
-        v3 = func_02009bc0(&v2->mUnk_08, &v1->mPos);
+        v3 = MeasureSquaredFloorDistance(&v2->mUnk_08, &v1->mPos);
         if (v1->mCurrentKind == 1 && v1->mSaveData->mStats[3] == 10000) {
             v3 -= 0x3e8000;
         } else {
@@ -6536,10 +6536,10 @@ void func_02035978(struct DogObject *a0, BOOL a1) {
         func_02035c9c(a0, &b0, 1, a1);
         func_02035b44(a0, &b0, 1, a1);
         v3 = gDogManager->mWanderPoint;
-        if (v3 != 0 && func_0200c0ec(v3) == 1) {
+        if (v3 != 0 && IsWanderPointActive(v3) == 1) {
             v4 = data_02139e0c[6][a0->mCurrentKind];
-            func_0200c0d8(v3, &b4);
-            v5 = func_02009bc0(&b4, &a0->mPos) - v4 * (v4 << 0xe);
+            GetWanderPointPos(v3, &b4);
+            v5 = MeasureSquaredFloorDistance(&b4, &a0->mPos) - v4 * (v4 << 0xe);
             if (v5 < b0) {
                 if (func_02036114_inline(a0, 0xb)) {
                     b0 = v5;
@@ -6614,10 +6614,10 @@ void func_02035780(struct DogObject *a0) {
         func_02035c9c(a0, &b0, 0, 1);
         func_02035b44(a0, &b0, 0, 1);
         v2 = gDogManager->mWanderPoint;
-        if (v2 != 0 && func_0200c0ec(v2) == 1) {
+        if (v2 != 0 && IsWanderPointActive(v2) == 1) {
             v3 = data_02139e0c[6][a0->mCurrentKind];
-            func_0200c0d8(v2, &b4);
-            v4 = func_02009bc0(&b4, &a0->mPos) - v3 * (v3 << 0xe);
+            GetWanderPointPos(v2, &b4);
+            v4 = MeasureSquaredFloorDistance(&b4, &a0->mPos) - v3 * (v3 << 0xe);
             if (v4 < b0) {
                 b0 = v4;
                 a0->mTargetId = 0xb;
@@ -7172,7 +7172,7 @@ s32 func_02034430(void *a0, struct ItemObject *a1, s32 a2) {
     func_020a5c2c(&b0);
     v1 = &b12;
     *v1 = a1->mMotion.mPos;
-    v2 = func_02009bc0(&b0, v1);
+    v2 = MeasureSquaredFloorDistance(&b0, v1);
     v3 = v0->mSaveData->mStats[9] * 0x52u + 0x3c000;
     v4 = a2 != 0 ? v3 - 0x32000 : v3 + 0x8000;
     v5 = MUL_FIXED12_ROUNDED(v4, v4);
@@ -7198,7 +7198,7 @@ s32 func_02034208(struct DogObject *a0) {
         func_020a5c2c(&b0);
         v5 = &b12;
         *v5 = v4->mMotion.mPos;
-        if (func_02009bc0(&b0, v5) > 0x17c4000 || v4->mStatus.mFreeFrames < 0x28) {
+        if (MeasureSquaredFloorDistance(&b0, v5) > 0x17c4000 || v4->mStatus.mFreeFrames < 0x28) {
             if (v2 < 0xbb8) {
                 return v2 + 0x1f4 > PickRandomBelow_inline(0x1388);
             }
@@ -7225,7 +7225,7 @@ s32 func_02033ff0(struct DogObject *a0) {
         func_020a5c2c(&b0);
         v5 = &b12;
         *v5 = v4->mMotion.mPos;
-        if (func_02009bc0(&b0, v5) > 0x900000 || v4->mStatus.mFreeFrames < 0x28) {
+        if (MeasureSquaredFloorDistance(&b0, v5) > 0x900000 || v4->mStatus.mFreeFrames < 0x28) {
             if (v2 < 0x3e8) {
                 return v2 + 0x1f4 > PickRandomBelow_inline(0x1388);
             }
@@ -10896,7 +10896,7 @@ void func_0202ba94(struct DogObject *a0) {
     a0->mVelocity.x >>= 3;
     a0->mVelocity.y = 0x668;
     a0->mVelocity.z >>= 3;
-    if (func_02009f28(&a0->mVelocity, &a0->mSideAxis) != 0) {
+    if (IsFloorDotPositive(&a0->mVelocity, &a0->mSideAxis) != 0) {
         func_0202ba94_inline(a0, 0x410);
         return;
     }
@@ -10951,7 +10951,7 @@ void func_0202b904(struct DogObject *a0) {
     v1 = &b0;
     *v1 = a0->mEventVector;
     VEC_Subtract(v1, &a0->mPos, v1);
-    v2 = func_02009f28(&b0, &a0->mSideAxis);
+    v2 = IsFloorDotPositive(&b0, &a0->mSideAxis);
     if (v2 == 0) {
         v3 = 1;
     } else {
@@ -11007,7 +11007,7 @@ void func_0202b090(struct DogObject *a0) {
     }
     b0 = a0->mEventVector;
     VEC_Subtract(&a0->mPos, &b0, &b0);
-    switch (func_02009c1c(&b0, &a0->mFrontAxis, &a0->mSideAxis)) {
+    switch (GetEightWaySector(&b0, &a0->mFrontAxis, &a0->mSideAxis)) {
         case 0:
             if (PickRandomBelow_inline(3) == 0) {
                 func_0202b090_inline3(a0, 0x266, 0x268, 0x26a);
@@ -11110,7 +11110,7 @@ s32 func_0202afd4(struct DogObject *a0) {
 }
 
 void func_0202afa0(struct DogObject *a0, Vec3 *a1) {
-    if (func_02009ea8(&a0->mSideAxis, a1) != 0) {
+    if (IsDotPositive(&a0->mSideAxis, a1) != 0) {
         a0->mState = 0x497;
     } else {
         a0->mState = 0x498;
@@ -11181,7 +11181,7 @@ void func_0202a9cc(struct DogObject *a0) {
                     b12.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
                     b12.y = v5;
                     b12.z = v6;
-                    if (func_02009f28(v3, &b12) != 0) {
+                    if (IsFloorDotPositive(v3, &b12) != 0) {
                         a0->mState = 0x49e;
                     }
                     break;
@@ -11248,7 +11248,7 @@ void func_0202a9cc(struct DogObject *a0) {
                                 a0->mState = 0x492;
                             }
                         } else {
-                            v25 = func_02009d24(&b0, &a0->mFrontAxis, &a0->mSideAxis);
+                            v25 = GetFourWaySector(&b0, &a0->mFrontAxis, &a0->mSideAxis);
                             if (data_02159e94->mUnk_94 > 0xc && ((v26 = a0->mState) < 0x480 || v26 > 0x48b)) {
                                 func_ov004_0216a5a4(a0);
                                 a0->mState = 0x4b8;
@@ -11260,10 +11260,10 @@ void func_0202a9cc(struct DogObject *a0) {
                     case 1:
                     case 2:
                     case 3:
-                        a0->mState = func_02009d24(&b0, &a0->mFrontAxis, &a0->mSideAxis) + 0x493;
+                        a0->mState = GetFourWaySector(&b0, &a0->mFrontAxis, &a0->mSideAxis) + 0x493;
                         break;
                     default:
-                        if (func_02009ea8(&a0->mSideAxis, &b0) != 0) {
+                        if (IsDotPositive(&a0->mSideAxis, &b0) != 0) {
                             a0->mState = 0x497;
                         } else {
                             a0->mState = 0x498;
@@ -11272,7 +11272,7 @@ void func_0202a9cc(struct DogObject *a0) {
                 }
             }
         }
-        func_02009220(a0);
+        DeleteAllDogEmitters(a0);
     }
     a0->mPendingEventKind = 0;
 }
@@ -11357,7 +11357,7 @@ s32 func_0202a688(struct DogObject *a0) {
                 return 1;
         }
     } else {
-        if (func_02009f28(&a0->mVelocity, &a0->mSideAxis) != 0) {
+        if (IsFloorDotPositive(&a0->mVelocity, &a0->mSideAxis) != 0) {
             v5 = 1;
             a0->mState = 0x434;
         } else {
@@ -11518,7 +11518,7 @@ s32 func_0202a350(struct DogObject *a0) {
     b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
     b0.y = v1;
     b0.z = v2;
-    return func_02009f28(&b0, &a0->mSideAxis) != 0 ? 1 : 2;
+    return IsFloorDotPositive(&b0, &a0->mSideAxis) != 0 ? 1 : 2;
 }
 
 s32 func_0202a308(struct DogObject *a0) {
@@ -11531,7 +11531,7 @@ s32 func_0202a308(struct DogObject *a0) {
     b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
     b0.y = v1;
     b0.z = v2;
-    return func_02009dec(&b0, &a0->mFrontAxis, &a0->mSideAxis);
+    return GetFrontOrSideSector(&b0, &a0->mFrontAxis, &a0->mSideAxis);
 }
 
 void func_0202a0bc(void *a0) {
@@ -11590,8 +11590,8 @@ s32 func_020298c0(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
                 b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
                 b0.y = v4;
                 b0.z = v5;
-                v2 = func_02009dec(&b0, &a0->mFrontAxis, &a0->mSideAxis);
-                v3 = func_02009d24(&b0, &a0->mFrontAxis, &a0->mSideAxis);
+                v2 = GetFrontOrSideSector(&b0, &a0->mFrontAxis, &a0->mSideAxis);
+                v3 = GetFourWaySector(&b0, &a0->mFrontAxis, &a0->mSideAxis);
             }
             if (a2 != 0) {
                 if ((a2 & 1) != 0 && v3 != 3) {
@@ -14038,11 +14038,11 @@ void UpdateDogCollisions(void) {
         }
         if (dog->mCollisionMask & 2) {
             for (k = 0; k < gMapToolData->mUnk_20[6].mUnk_02; k++) {
-                collider = func_0200c488(6, k);
+                collider = GetMapToolEntry(6, k);
                 if (collider && collider->mUnk_20 == 1) {
-                    if (func_0200a638(&dog->mPos, &dog->mPrevPos, dog->mCollisionRadius, &dog->mPushOffset,
-                                      &collider->mUnk_08, collider->mUnk_04, collider->mUnk_14.y, collider->mUnk_14.x,
-                                      collider->mUnk_14.z)) {
+                    if (ClampIntoTurnedBox(&dog->mPos, &dog->mPrevPos, dog->mCollisionRadius, &dog->mPushOffset,
+                                           &collider->mUnk_08, collider->mUnk_04, collider->mUnk_14.y,
+                                           collider->mUnk_14.x, collider->mUnk_14.z)) {
                         dog->mCollisionFlags |= 0x20000000;
                     }
                 }
@@ -14055,11 +14055,11 @@ void UpdateDogCollisions(void) {
             center.y += dog->mCollisionRadius;
             prevCenter.y += dog->mCollisionRadius;
             for (k = 0; k < gMapToolData->mUnk_20[6].mUnk_02; k++) {
-                collider = func_0200c488(6, k);
+                collider = GetMapToolEntry(6, k);
                 if (collider && collider->mUnk_20 == 0) {
-                    if (func_0200aa64(&center, &prevCenter, dog->mCollisionRadius, &dog->mPushOffset,
-                                      &collider->mUnk_08, collider->mUnk_04, collider->mUnk_14.y, collider->mUnk_14.x,
-                                      collider->mUnk_14.z)) {
+                    if (CollideWithTurnedBox(&center, &prevCenter, dog->mCollisionRadius, &dog->mPushOffset,
+                                             &collider->mUnk_08, collider->mUnk_04, collider->mUnk_14.y,
+                                             collider->mUnk_14.x, collider->mUnk_14.z)) {
                         dog->mCollisionFlags |= 0x20000000;
                     }
                 }
@@ -14070,7 +14070,7 @@ void UpdateDogCollisions(void) {
 
             sphereTestCenter.y += dog->mCollisionRadius;
             for (k = 0; k < gMapToolData->mUnk_20[7].mUnk_02; k++) {
-                collider = func_0200c488(7, k);
+                collider = GetMapToolEntry(7, k);
                 if (!collider) {
                     continue;
                 }
@@ -14107,14 +14107,14 @@ void UpdateDogCollisions(void) {
             prevSeesawTestCenter.y += dog->mCollisionRadius;
             dog->mEventValue = -1;
             for (seesawIndex = 0; seesawIndex < gMapToolData->mUnk_20[8].mUnk_02; seesawIndex++) {
-                seesaw = func_0200c488(8, seesawIndex);
+                seesaw = GetMapToolEntry(8, seesawIndex);
                 if (!seesaw) {
                     continue;
                 }
                 seesawMtx = GetAgilitySeesawMtx((s16) seesaw->mUnk_20);
-                switch (func_02009f80(&seesawTestCenter, &prevSeesawTestCenter, dog->mCollisionRadius,
-                                      &dog->mPushOffset, seesawMtx, seesaw->mUnk_14.y, seesaw->mUnk_14.x,
-                                      seesaw->mUnk_14.z, dog->mState == 0x4ec ? 1 : 0)) {
+                switch (CollideWithOrientedBox(&seesawTestCenter, &prevSeesawTestCenter, dog->mCollisionRadius,
+                                               &dog->mPushOffset, seesawMtx, seesaw->mUnk_14.y, seesaw->mUnk_14.x,
+                                               seesaw->mUnk_14.z, dog->mState == 0x4ec ? 1 : 0)) {
                     case 1:
                         dog->mCollisionFlags |= 0x20000000;
                         dog->mCollisionFlags |= 0x40000000;
@@ -15091,16 +15091,16 @@ void StartDogPetEffect(void *object, s32 dogIndex, s32 kind, s32 slot, s32 withE
     StopDogEffects();
     switch (kind) {
         case 0:
-            func_02081208(GetEffectSplManager_inline(gEffects), 0x6c, data_02138498[dog->mDogIndex]);
-            func_02081208(GetEffectSplManager_inline(gEffects), 0x6d, data_02138474[dog->mDogIndex]);
+            func_02081208(GetEffectSplManager_inline(gEffects), 0x6c, gEmitter108Point0Callbacks[dog->mDogIndex]);
+            func_02081208(GetEffectSplManager_inline(gEffects), 0x6d, gEmitter109Point0Callbacks[dog->mDogIndex]);
             break;
         case 1:
-            func_02081208(GetEffectSplManager_inline(gEffects), 0x6c, data_0213848c[dog->mDogIndex]);
-            func_02081208(GetEffectSplManager_inline(gEffects), 0x6d, data_02138468[dog->mDogIndex]);
+            func_02081208(GetEffectSplManager_inline(gEffects), 0x6c, gEmitter108Point1Callbacks[dog->mDogIndex]);
+            func_02081208(GetEffectSplManager_inline(gEffects), 0x6d, gEmitter109Point1Callbacks[dog->mDogIndex]);
             break;
         case 2:
-            func_02081208(GetEffectSplManager_inline(gEffects), 0x6c, data_02138480[dog->mDogIndex]);
-            func_02081208(GetEffectSplManager_inline(gEffects), 0x6d, data_0213845c[dog->mDogIndex]);
+            func_02081208(GetEffectSplManager_inline(gEffects), 0x6c, gEmitter108Point2Callbacks[dog->mDogIndex]);
+            func_02081208(GetEffectSplManager_inline(gEffects), 0x6d, gEmitter109Point2Callbacks[dog->mDogIndex]);
             break;
     }
     PlayCommonSound(0x42);
@@ -16729,7 +16729,7 @@ void UpdateDog(void *object) {
     dog->mIsFirstPush = TRUE;
     if (data_0213a1a4[dog->mPendingEventKind]) {
         if (IsDogFreeForEvent_inline(dog)) {
-            func_02009220(object);
+            DeleteAllDogEmitters(object);
             data_0213a1a4[dog->mPendingEventKind](dog);
             RemoveFrontDog(gDogFieldControl, dog->mDogIndex);
             ResetCameraWithoutFrontDog_inline();
@@ -17481,7 +17481,7 @@ void UpdateDog(void *object) {
     dog->mCollisionPos.x = (dog->mNeckPos.x + dog->mPos.x) >> 1;
     dog->mCollisionPos.y = dog->mPos.y + dog->mCollisionRadius;
     dog->mCollisionPos.z = (dog->mNeckPos.z + dog->mPos.z) >> 1;
-    func_02009688(object);
+    UpdateDogEmitters(object);
     prevSwayKind = (dog->mSaveData->mStats[7] >> 9) + 0xb;
     func_020ca78c(object, (u16) (prevSwayKind | prevSwayKind << 5 | prevSwayKind << 10));
     if (object) {
@@ -17667,9 +17667,10 @@ void PoseDogFrontLegUpperJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 ch
         upperBase = data_02139b98[func_02027458(dog)].mUnk_00;
         upperScale = upperSize;
         lowerProduct = (s64) lowerBase * lowerSize + 0x800;
-        func_0200baac(&dog->mAimBendPoints[chain], worldPos.x, worldPos.y, worldPos.z, dog->mAimPoints[chain].x,
-                      dog->mAimPoints[chain].y, dog->mAimPoints[chain].z, MUL_FIXED12_ROUNDED(upperBase, upperScale),
-                      lowerProduct >> 12, -yAxis.x, -yAxis.y, -yAxis.z);
+        ComputeMiddleJointPos(&dog->mAimBendPoints[chain], worldPos.x, worldPos.y, worldPos.z, dog->mAimPoints[chain].x,
+                              dog->mAimPoints[chain].y, dog->mAimPoints[chain].z,
+                              MUL_FIXED12_ROUNDED(upperBase, upperScale), lowerProduct >> 12, -yAxis.x, -yAxis.y,
+                              -yAxis.z);
         VEC_Subtract(&dog->mAimBendPoints[chain], &worldPos, &boneDir);
         TryNormalizeVec3(&boneDir);
         VEC_CrossProduct(&zAxis, &boneDir, &yAxis);

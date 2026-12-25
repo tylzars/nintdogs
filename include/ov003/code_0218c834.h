@@ -62,7 +62,7 @@ void func_ov003_0218e144(struct DogObject *a0);
 void func_ov003_0218e244(struct DogObject *a0);
 void func_ov003_0218e25c(struct DogObject *a0);
 
-extern void (*data_02138450[])(struct Unk02081174 *);
+extern void (*gDogFloorEmitterCallbacks[])(struct Unk02081174 *);
 
 void func_ov003_0218e274(struct DogObject *a0, const s16 *a1, s32 a2);
 

@@ -33,13 +33,13 @@ static inline void StartDogOverheadEffect_inline(struct DogObject *dog) {
     emitPos = &above;
     above.mUnk_00.y = above.mUnk_00.y + MUL_FIXED12_ROUNDED_S64(scale, 0x1ccd);
     dog->mEventVector = emitPos->mUnk_00;
-    func_020093f8(dog, 0x4f, 0, emitPos, 1);
-    func_020093f8(dog, 0x49, 0, &above, 1);
-    func_020093f8(dog, 0x4a, 0, &above, 1);
-    func_020093f8(dog, 0x4b, 0, &above, 1);
-    func_020093f8(dog, 0x4c, 0, &above, 1);
-    func_020093f8(dog, 0x4d, 0, &above, 1);
-    func_020093f8(dog, 0x4e, 0, &above, 1);
+    CreateDogSizedEmitter(dog, 0x4f, 0, emitPos, 1);
+    CreateDogSizedEmitter(dog, 0x49, 0, &above, 1);
+    CreateDogSizedEmitter(dog, 0x4a, 0, &above, 1);
+    CreateDogSizedEmitter(dog, 0x4b, 0, &above, 1);
+    CreateDogSizedEmitter(dog, 0x4c, 0, &above, 1);
+    CreateDogSizedEmitter(dog, 0x4d, 0, &above, 1);
+    CreateDogSizedEmitter(dog, 0x4e, 0, &above, 1);
     ClearDogTrickCandidate(dog);
     PlayCommonSound(0x45);
 }

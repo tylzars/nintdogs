@@ -27,13 +27,13 @@ void func_ov003_0215fe78(struct DogObject *a0) {
     v2 = &b4;
     b4.mUnk_00.y += MUL_FIXED12_ROUNDED_S64(v1, 0x1ccd);
     a0->mEventVector = v2->mUnk_00;
-    func_020093f8(a0, 0x4f, 0, v2, 1);
-    func_020093f8(a0, 0x49, 0, &b4, 1);
-    func_020093f8(a0, 0x4a, 0, &b4, 1);
-    func_020093f8(a0, 0x4b, 0, &b4, 1);
-    func_020093f8(a0, 0x4c, 0, &b4, 1);
-    func_020093f8(a0, 0x4d, 0, &b4, 1);
-    func_020093f8(a0, 0x4e, 0, &b4, 1);
+    CreateDogSizedEmitter(a0, 0x4f, 0, v2, 1);
+    CreateDogSizedEmitter(a0, 0x49, 0, &b4, 1);
+    CreateDogSizedEmitter(a0, 0x4a, 0, &b4, 1);
+    CreateDogSizedEmitter(a0, 0x4b, 0, &b4, 1);
+    CreateDogSizedEmitter(a0, 0x4c, 0, &b4, 1);
+    CreateDogSizedEmitter(a0, 0x4d, 0, &b4, 1);
+    CreateDogSizedEmitter(a0, 0x4e, 0, &b4, 1);
     ClearDogTrickCandidate(a0);
     PlayCommonSound(0x45);
 }

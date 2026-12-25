@@ -748,7 +748,7 @@ void func_020b3b60(struct Unk020b8774B *a0, s32 a1, s32 a2) {
     MtxFx43 b0;
     MtxFx43 b48;
 
-    v1 = func_0200c488(0xf, a1);
+    v1 = GetMapToolEntry(0xf, a1);
     a0->mUnk_00 = v1->mUnk_08;
     v2 = FX_SinCosTable_;
     v3 = v1->mUnk_02 >> 4 << 1;
@@ -963,7 +963,7 @@ void func_020b34c8(struct Unk020b8774B *a0, s32 a1) {
         func_020c2c3c(&b24, 0x1e000);
         AddScaledVec3(0x800, &b24, &b12, &a0->mUnk_0c);
     } else {
-        a0->mUnk_0c = ((struct Unkov006_0215e870 *) func_0200c488(0, 0))->mUnk_08;
+        a0->mUnk_0c = ((struct Unkov006_0215e870 *) GetMapToolEntry(0, 0))->mUnk_08;
     }
     a0->mUnk_00 = a0->mUnk_0c;
     a0->mUnk_00.y += data_0213ecbc;

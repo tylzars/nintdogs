@@ -59,6 +59,6 @@ static inline s32 IsNearState1130Line(struct DogObject *dog, void *point, Vec3 *
 
     sizeA = func_02028120(dog);
     sizeB = func_02028120(dog);
-    return func_0200b890(point, lineStart, lineEnd) <
+    return MeasureSquaredDistanceToLine(point, lineStart, lineEnd) <
            MulFixedRoundedWide_inline(MUL_FIXED12_ROUNDED_S64(sizeB, sizeA), factor);
 }

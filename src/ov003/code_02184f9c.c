@@ -180,7 +180,7 @@ void func_ov003_02184f9c(struct DogObject *a0, s32 a1) {
         VEC_Subtract(&a0->mPos, &a0->mTouchPoints[2] + (s16) a1, &b12);
         v3 = func_02028120(a0);
         b12.y += MUL_FIXED12_ROUNDED(v3, 0x1c00);
-        if (func_02009ea8(&b0, &b12) != 0) {
+        if (IsDotPositive(&b0, &b12) != 0) {
             v4 = a0->mTurnKind;
             switch (v4) {
                 case 0:

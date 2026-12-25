@@ -281,7 +281,7 @@ void func_ov003_0216c0e8(struct DogObject *a0) {
     SetDogTrotMotion(a0);
     func_02025ba0(a0);
     a0->mUnk_948 |= 1;
-    v1 = func_0200c488(9, 0);
+    v1 = GetMapToolEntry(9, 0);
     if (v1 == 0) {
         return;
     }

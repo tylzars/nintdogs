@@ -87,24 +87,24 @@ struct Unk0215a070 *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 
 #include "code_0208e824.h"
 
 static inline void StartDogSurroundEffect_inline(struct DogObject *dog) {
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x3f, data_021384e0[dog->mDogIndex]);
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x40, data_021384e0[dog->mDogIndex]);
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x41, data_021384e0[dog->mDogIndex]);
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x42, data_021384c8[dog->mDogIndex]);
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x43, data_021384c8[dog->mDogIndex]);
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x44, data_021384c8[dog->mDogIndex]);
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x45, data_021384b0[dog->mDogIndex]);
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x46, data_021384b0[dog->mDogIndex]);
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x47, data_021384b0[dog->mDogIndex]);
+    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x3f, gAboveDogEmitterCallbacks[dog->mDogIndex]);
+    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x40, gAboveDogEmitterCallbacks[dog->mDogIndex]);
+    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x41, gAboveDogEmitterCallbacks[dog->mDogIndex]);
+    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x42, gLeftOfDogEmitterCallbacks[dog->mDogIndex]);
+    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x43, gLeftOfDogEmitterCallbacks[dog->mDogIndex]);
+    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x44, gLeftOfDogEmitterCallbacks[dog->mDogIndex]);
+    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x45, gRightOfDogEmitterCallbacks[dog->mDogIndex]);
+    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x46, gRightOfDogEmitterCallbacks[dog->mDogIndex]);
+    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x47, gRightOfDogEmitterCallbacks[dog->mDogIndex]);
     ClearDogTrickCandidate(dog);
     PlayCommonSound(0x51);
 }
 
 static inline void StartDogActionCameraEffect_inline(struct DogObject *dog, s32 pose) {
     func_0202d6e0(dog, pose);
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x73, data_021384e0[dog->mDogIndex]);
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x72, data_021384e0[dog->mDogIndex]);
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x74, data_021384e0[dog->mDogIndex]);
+    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x73, gAboveDogEmitterCallbacks[dog->mDogIndex]);
+    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x72, gAboveDogEmitterCallbacks[dog->mDogIndex]);
+    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x74, gAboveDogEmitterCallbacks[dog->mDogIndex]);
     ClearDogTrickCandidate(dog);
     PlayCommonSound(0x51);
 }

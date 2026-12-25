@@ -350,7 +350,7 @@ s32 func_ov005_02162878(void *a0, void *a1) {
     for (v3 = 0; v3 < 6; v3++) {
         GetBathPartSphere(v2, func_ov005_021629c0(v3, gBath->mUnk_28), &b4, &b0);
         v5 = MUL_FIXED12_ROUNDED(b0, b0);
-        if (func_0200b890(&b4, a0, a1) < v5) {
+        if (MeasureSquaredDistanceToLine(&b4, a0, a1) < v5) {
             v1 |= 1 << v3;
         }
     }

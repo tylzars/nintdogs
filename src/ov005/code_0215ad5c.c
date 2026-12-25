@@ -279,7 +279,7 @@ void func_ov005_0215af78(struct DogObject *a0) {
         v11 = 0;
     }
     if (v11 != 0 && a0->mStateFrames > 0x64) {
-        v12 = func_02009dec(&b24, &a0->mFrontAxis, &a0->mSideAxis);
+        v12 = GetFrontOrSideSector(&b24, &a0->mFrontAxis, &a0->mSideAxis);
         switch (v12) {
             case 1:
                 func_0203e5ac(a0, 0, 0x19e);
@@ -341,7 +341,7 @@ void func_ov005_0215ad5c(struct DogObject *a0) {
         v13 = 0;
     }
     if (v13 != 0 && a0->mStateFrames > 0x64) {
-        v14 = func_02009dec(&b12, &a0->mFrontAxis, &a0->mSideAxis);
+        v14 = GetFrontOrSideSector(&b12, &a0->mFrontAxis, &a0->mSideAxis);
         switch (v14) {
             case 1:
                 func_0203e5ac(a0, 0, 0x1e1);

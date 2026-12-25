@@ -68,7 +68,7 @@ void func_ov005_0215e288(struct DogObject *a0, Vec3 *a1, s32 a2, Vec3 *a3, s32 a
             v11 = func_02028120(a0);
             v12 = func_02028120(a0);
             v13 = MUL_FIXED12_ROUNDED(v12, v11);
-            if (func_0200b890(a1, &b0, &b12) < MUL_FIXED12_ROUNDED(v13, a2)) {
+            if (MeasureSquaredDistanceToLine(a1, &b0, &b12) < MUL_FIXED12_ROUNDED(v13, a2)) {
                 a0->mCounters.mUnk_1c = 0;
             }
         }
@@ -76,7 +76,7 @@ void func_ov005_0215e288(struct DogObject *a0, Vec3 *a1, s32 a2, Vec3 *a3, s32 a
             v14 = func_02028120(a0);
             v15 = func_02028120(a0);
             v16 = MUL_FIXED12_ROUNDED(v15, v14);
-            if (func_0200b890(a3, &b0, &b12) < MUL_FIXED12_ROUNDED(v16, a4)) {
+            if (MeasureSquaredDistanceToLine(a3, &b0, &b12) < MUL_FIXED12_ROUNDED(v16, a4)) {
                 a0->mCounters.mUnk_1c = 0;
             }
         }

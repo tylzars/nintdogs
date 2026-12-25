@@ -298,7 +298,7 @@ void func_020bd3bc(struct Unk020bd200 *a0, struct Unk020b8774B *a1) {
     MtxFx43 b24;
     MtxFx43 b72;
 
-    v1 = func_0200c488(0, 0);
+    v1 = GetMapToolEntry(0, 0);
     v2 = FX_SinCosTable_;
     v3 = v1->mUnk_02 >> 4 << 1;
     v4 = v1->mUnk_04;

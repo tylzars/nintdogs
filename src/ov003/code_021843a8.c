@@ -76,7 +76,7 @@ void func_ov003_02184c74(struct DogObject *a0, s32 a1, s32 a2) {
         b0.y = v1;
         b0.z = v2;
         VEC_Subtract(&a0->mUnk_33c, &a0->mUnk_30c[(s16) a2], &b12);
-        v3 = a2 != 0 ? func_02009ea8(&b0, &b12) == 0 : func_02009ea8(&b0, &b12);
+        v3 = a2 != 0 ? IsDotPositive(&b0, &b12) == 0 : IsDotPositive(&b0, &b12);
         if (v3 != 0) {
             func_0203e5ac(a0, 0, (s16) (0x83 - a2));
             return;

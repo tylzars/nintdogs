@@ -106,7 +106,7 @@ static inline BOOL func_ov006_0215f7d8_inline11(struct Unkov006_0215e870 *a0) {
     struct Unkov006_0215e870 *v1;
 
     if (a0 != 0) {
-        v1 = func_0200c488(a0->mUnk_30, (s16) a0->mUnk_2c);
+        v1 = GetMapToolEntry(a0->mUnk_30, (s16) a0->mUnk_2c);
         if (v1 != 0 && &gMapToolData->mUnk_18[(s16) v1->mUnk_20] != 0) {
             return TRUE;
         }
@@ -178,7 +178,7 @@ void func_ov006_0215f7d8(void) {
         }
     }
     for (i = 0; i < gMapToolData->mUnk_20[9].mUnk_02; i++) {
-        v4 = func_0200c488(9, i);
+        v4 = GetMapToolEntry(9, i);
         if (v4) {
             v7 = func_02027e3c(v2, data_ov006_02163e40[v4->mUnk_30]) << 9;
             gDogManager->mUnk_a4[i] -= 0xa000;
@@ -188,7 +188,7 @@ void func_ov006_0215f7d8(void) {
                 gDogManager->mUnk_a4[i] = 0x4000;
             }
             if (func_ov006_0215f7d8_inline4(gDogFieldControl, v4, 1)) {
-                s32 v13 = func_02009bc0(&gDogManager->mTouchPos, &v4->mUnk_08);
+                s32 v13 = MeasureSquaredFloorDistance(&gDogManager->mTouchPos, &v4->mUnk_08);
                 if (v13 < v1) {
                     v1 = v13;
                     func_ov006_0215f7d8_inline5(&v4->mUnk_08, 0);
@@ -219,7 +219,7 @@ void func_ov006_0215f7d8(void) {
                 Vec3 b100 = {0, 0, 0};
 
                 for (j = 0; j < gMapToolData->mUnk_20[8].mUnk_02; j++) {
-                    struct Unkov006_0215e870 *v14 = func_0200c488(8, j);
+                    struct Unkov006_0215e870 *v14 = GetMapToolEntry(8, j);
                     if (v14 && v5->mUnk_2c == v14->mUnk_20) {
                         v6 = GetAgilitySeesawMtx((s16) v14->mUnk_20);
                         SetVec3_inline(&b88, v6->mRows[1].x, v6->mRows[1].y, v6->mRows[1].z);
@@ -227,8 +227,8 @@ void func_ov006_0215f7d8(void) {
                         b76 = b64;
                         b76.y = 0xa000;
                         b64.y = 0;
-                        if (func_02009f80(&b64, &b76, 0x2000, &b100, v6, v14->mUnk_14.y, v14->mUnk_14.x, v14->mUnk_14.z,
-                                          1)) {
+                        if (CollideWithOrientedBox(&b64, &b76, 0x2000, &b100, v6, v14->mUnk_14.y, v14->mUnk_14.x,
+                                                   v14->mUnk_14.z, 1)) {
                             b100.y -= 0x1c00;
                         }
                         VEC_Add(&b64, &b100, &gDogManager->mTouchNearPos);
@@ -283,12 +283,12 @@ void func_ov006_0215f524(struct DogObject *a0, s32 *a1, s32 a2, s32 a3) {
     Vec3 b0;
 
     for (v2 = 0; v2 < gMapToolData->mUnk_20[9].mUnk_02; v2++) {
-        v1 = func_0200c488(9, v2);
+        v1 = GetMapToolEntry(9, v2);
         if (v1 == 0) {
             continue;
         }
         VEC_Subtract(&v1->mUnk_08, &a0->mPos, &b0);
-        if (func_02009f28(&a0->mFrontAxis, &b0) == 0) {
+        if (IsFloorDotPositive(&a0->mFrontAxis, &b0) == 0) {
             continue;
         }
         v4 = MUL_FIXED12_ROUNDED(b0.x, b0.x) + MUL_FIXED12_ROUNDED(b0.z, b0.z);
@@ -365,7 +365,7 @@ s32 func_ov006_0215f240(void *a0) {
 
     v1 = func_02036188(a0);
     if (v1 != 0) {
-        v2 = func_0200c488(v1->mUnk_30, (s16) v1->mUnk_2c);
+        v2 = GetMapToolEntry(v1->mUnk_30, (s16) v1->mUnk_2c);
         if (v2 != 0) {
             v3 = func_02027e3c(a0, 0);
             if (*v2 == 2) {
@@ -429,11 +429,11 @@ void func_ov006_0215f010(struct DogObject *a0) {
     v1 = 0;
     v3 = 0x384000;
     for (v2 = 0; v2 < gMapToolData->mUnk_20[11].mUnk_02; v2++) {
-        v6 = func_0200c488(0xb, v2);
+        v6 = GetMapToolEntry(0xb, v2);
         if (v6 != 0) {
             VEC_Subtract(&v6->mUnk_08, &a0->mPos, &b0);
             VEC_Subtract(&gDogManager->mTouchPos, &a0->mPos, &b12);
-            if (func_02009f28(&b0, &b12) != 0) {
+            if (IsFloorDotPositive(&b0, &b12) != 0) {
                 v7 = b0.z;
                 v8 = b0.x;
                 v9 = (s64) v7 * v7;
@@ -525,7 +525,7 @@ void func_ov006_0215ead0(struct DogObject *a0) {
     a0->mTargetId = -1;
     func_ov006_0215f524(a0, &b0, 1, 1);
     v2 = &gDogManager->mTouchPos;
-    if (v2 != 0 && (v3 = func_02009bc0(v2, &a0->mPos) - ((s32 *) v2)[9]) < b0) {
+    if (v2 != 0 && (v3 = MeasureSquaredFloorDistance(v2, &a0->mPos) - ((s32 *) v2)[9]) < b0) {
         if (func_02036114(a0, 0xc) != 0) {
             b0 = v3;
             func_02035fcc(a0, 0xc);
@@ -545,7 +545,7 @@ void func_ov006_0215ead0(struct DogObject *a0) {
         v12 = data_02159e94->mUnk_50;
         v7 = func_02027e3c(a0, v5) + (v12 * 3 >> 0xf);
         v5 = (enum func_ov006_0215ead0_enum) GetAgilityObstacleRadius(v4->mUnk_30, v5);
-        v9 = func_02009bc0(&v4->mUnk_08, &a0->mPos);
+        v9 = MeasureSquaredFloorDistance(&v4->mUnk_08, &a0->mPos);
     } else if (v10 != 0) {
         a0->mMoveTargetPos = *v10;
         v11 = data_02159e94->mUnk_50;
@@ -588,7 +588,7 @@ void func_ov006_0215ead0(struct DogObject *a0) {
         return;
     }
     v18 = func_ov006_0215ead0_inline3(v4, a0->mPartnerDogIndex);
-    v20 = func_0200c488(9, (s16) v4->mUnk_3c);
+    v20 = GetMapToolEntry(9, (s16) v4->mUnk_3c);
     v21 = -1;
     if (v20 != 0) {
         v21 = func_ov006_0215ead0_inline3(v20, a0->mPartnerDogIndex);
@@ -644,13 +644,13 @@ s32 func_ov006_0215e870(struct DogObject *a0, struct Unkov006_0215e870 *a1, s32 
     s32 v11;
     s32 v12;
 
-    v3 = func_0200c488(9, (s16) a1->mUnk_3c);
+    v3 = GetMapToolEntry(9, (s16) a1->mUnk_3c);
     v2 = a1->mUnk_20;
     if (a0->mPartnerDogIndex > v2 && (v4 = a1->mUnk_24) >= 0) {
         v2 = v4;
     }
     v5 = a1->mUnk_20;
-    v6 = func_0200c488(9, (s16) a1->mUnk_3c);
+    v6 = GetMapToolEntry(9, (s16) a1->mUnk_3c);
     v7 = -1;
     if (v6 != 0) {
         v7 = v6->mUnk_20;
@@ -874,7 +874,7 @@ void func_ov006_0215e148(struct DogObject *a0) {
 static inline s32 func_ov006_0215dc14_inline(struct Unkov006_0215e870 *a0, struct Unk0200cfc8Z **a1) {
     struct Unkov006_0215e870 *v4;
 
-    if (a0 != 0 && (v4 = func_0200c488(a0->mUnk_30, (s16) a0->mUnk_2c)) != 0 &&
+    if (a0 != 0 && (v4 = GetMapToolEntry(a0->mUnk_30, (s16) a0->mUnk_2c)) != 0 &&
         (*a1 = &gMapToolData->mUnk_18[(s16) v4->mUnk_20]) != 0) {
         return 1;
     }
@@ -952,7 +952,7 @@ void func_ov006_0215dc14(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
                 }
                 if (func_020325d0(a0) != 0) {
                     VEC_Subtract(v8, &a0->mPos, &b0);
-                    if (func_02009f28(&b0, &a0->mFrontAxis) == 0) {
+                    if (IsFloorDotPositive(&b0, &a0->mFrontAxis) == 0) {
                         return;
                     }
                     func_0203e5ac(a0, 0, 0x167);
@@ -985,7 +985,7 @@ void func_ov006_0215dc14(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
                     a0->mStateValue2 = 0;
                     return;
                 }
-                v14 = func_02009bc0(v8, &a0->mPos);
+                v14 = MeasureSquaredFloorDistance(v8, &a0->mPos);
                 if (v14 <= func_02028114(a0) * 0xa9) {
                     return;
                 }
@@ -1047,7 +1047,7 @@ void func_ov006_0215d798(struct DogObject *a0) {
     v5 = 0;
     v6 = 0x2710000;
     if (v2 != 0) {
-        v7 = func_0200c488(v2->mUnk_30, (s16) v2->mUnk_2c);
+        v7 = GetMapToolEntry(v2->mUnk_30, (s16) v2->mUnk_2c);
         if (v7 != 0) {
             v8 = (v7->mUnk_04 >> 4) * 2;
             v9 = FX_SinCosTable_[v8];
@@ -1082,13 +1082,13 @@ void func_ov006_0215d798(struct DogObject *a0) {
             b20.y = 0;
             b32.y = 0;
             VEC_Subtract(&v7->mUnk_08, &a0->mPos, &b44);
-            v34 = func_02009d24(&b44, &b20, &b32);
-            if ((v34 == 0 || v34 == 3) && ((v35 = func_02009d24(&a0->mFrontAxis, &b20, &b32)) == 0 || v35 == 3)) {
+            v34 = GetFourWaySector(&b44, &b20, &b32);
+            if ((v34 == 0 || v34 == 3) && ((v35 = GetFourWaySector(&a0->mFrontAxis, &b20, &b32)) == 0 || v35 == 3)) {
                 v5 = 1;
             }
         }
         if ((data_02159e94->mUnk_82.mFlags & 1) != 0) {
-            v6 = func_02009bc0(&a0->mMoveTargetPos, &a0->mPos);
+            v6 = MeasureSquaredFloorDistance(&a0->mMoveTargetPos, &a0->mPos);
             a0->mMoveTargetPos = gDogManager->mTouchPos;
             func_0203910c(a0);
             func_02037130(a0, 0x310);
@@ -1097,7 +1097,7 @@ void func_ov006_0215d798(struct DogObject *a0) {
             v6 = func_02037130(a0, 0x310);
         }
         func_02037c00(a0, func_02027e3c(a0, 0));
-        v1 = func_02009bc0(&v2->mUnk_08, &a0->mPos);
+        v1 = MeasureSquaredFloorDistance(&v2->mUnk_08, &a0->mPos);
     }
     if (v6 < func_02028114(a0) << 4) {
         v38 = func_02027e3c(a0, 0);
@@ -1163,7 +1163,7 @@ void func_ov006_0215d188(struct DogObject *a0) {
 
     v1 = 0;
     v2 = func_02036188(a0);
-    if (v2 && (v5 = v4 = func_0200c488(v2->mUnk_30, (s16) v2->mUnk_2c)) != 0 &&
+    if (v2 && (v5 = v4 = GetMapToolEntry(v2->mUnk_30, (s16) v2->mUnk_2c)) != 0 &&
         &gMapToolData->mUnk_18[(s16) v4->mUnk_20] != 0) {
         v6 = 1;
     } else {
@@ -1222,7 +1222,7 @@ void func_ov006_0215d188(struct DogObject *a0) {
             b76[v20].mUnk_00.z += (v15 << 3) + v16 * b56[v20];
             b100[v20].mUnk_00.x += (v16 << 3) + v15 * b56[v20];
             b100[v20].mUnk_00.z += v16 * b56[v20] - (v15 << 3);
-            if (func_0200b4c0(&b76[(long) v20], &b100[(long) v20], &a0->mPos, &b124) != 0) {
+            if (DoesFloorSegmentCross(&b76[(long) v20], &b100[(long) v20], &a0->mPos, &b124) != 0) {
                 v40 = MUL_FIXED12_ROUNDED(v15, a0->mPosChange.x) + MUL_FIXED12_ROUNDED(v16, a0->mPosChange.z);
                 v40 = v40 > 0 ? 1 : 0;
                 if (data_02159e74->mUnk_00 == 0 || (v11 == 0 && v40 != 0) || (v11 == 1 && v40 == 0)) {
@@ -1377,11 +1377,11 @@ void func_ov006_0215cdc8(struct DogObject *a0) {
         b0.y = v1;
         b12.y = v1;
         VEC_Subtract(v10, &a0->mPos, &b24);
-        if (func_02009d24(&b24, &b0, &b12) == 0) {
+        if (GetFourWaySector(&b24, &b0, &b12) == 0) {
             v5 = 1;
         }
         if ((data_02159e94->mUnk_82.mFlags & 1) != 0) {
-            v1 = func_02009bc0(&a0->mMoveTargetPos, &a0->mPos);
+            v1 = MeasureSquaredFloorDistance(&a0->mMoveTargetPos, &a0->mPos);
             a0->mMoveTargetPos = gDogManager->mTouchPos;
             func_0203910c(a0);
             func_02037130(a0, 0x310);
@@ -1407,7 +1407,7 @@ static inline BOOL func_ov006_0215c720_inline(struct Unkov006_0215e870 *a0, stru
     struct Unkov006_0215e870 *v1;
 
     if (a0 != 0) {
-        v1 = func_0200c488(a0->mUnk_30, (s16) a0->mUnk_2c);
+        v1 = GetMapToolEntry(a0->mUnk_30, (s16) a0->mUnk_2c);
         *a1 = v1;
         if (v1 != 0) {
             *a2 = &gMapToolData->mUnk_18[(s16) v1->mUnk_20];
@@ -1681,11 +1681,11 @@ void func_ov006_0215c4a4(struct DogObject *a0) {
             b0.y = v1;
             b12.y = v1;
             VEC_Subtract(v10, &a0->mPos, &b24);
-            if (func_02009d24(&b24, &b0, &b12) == 0) {
+            if (GetFourWaySector(&b24, &b0, &b12) == 0) {
                 v5 = 1;
             }
             if ((data_02159e94->mUnk_82.mFlags & 1) != 0) {
-                v1 = func_02009bc0(&a0->mMoveTargetPos, &a0->mPos);
+                v1 = MeasureSquaredFloorDistance(&a0->mMoveTargetPos, &a0->mPos);
                 a0->mMoveTargetPos = gDogManager->mTouchPos;
                 func_0203910c(a0);
                 func_02037130(a0, 0x310);

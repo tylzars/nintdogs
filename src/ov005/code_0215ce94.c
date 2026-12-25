@@ -290,7 +290,7 @@ void UpdateDogState1130(struct DogObject *dog) {
                 cameraCopy->mPos = touchInput2->mUnk_1c->mUnk_00.mPos;
                 SetVec3_inline(&cameraFront, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
                                NNS_G3dGlb.mCameraMtx.mRows[2].z);
-                func_0200b634(&planePoint, cameraCopy, &itemPos, &jointPosA, &cameraFront);
+                ComputeLinePlanePoint(&planePoint, cameraCopy, &itemPos, &jointPosA, &cameraFront);
                 if (IsNearState1130Line(dog, &jointPosB, &itemPos, &planePoint, 0x2008)) {
                     VEC_Subtract(&planePoint, &jointPosA, &toItem);
                     size = func_02028120(dog);

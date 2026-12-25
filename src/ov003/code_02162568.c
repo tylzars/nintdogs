@@ -340,7 +340,7 @@ void func_ov003_021625f8(struct DogObject *a0) {
     s32 v9;
 
     if (gFieldSetup->mUnk_00 == 1 || gFieldSetup->mUnk_00 == 4) {
-        v1 = func_0200c488(0, 0);
+        v1 = GetMapToolEntry(0, 0);
         if (v1 != 0) {
             a0->mMoveTargetPos = v1->mUnk_08;
         }

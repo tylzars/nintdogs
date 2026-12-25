@@ -247,7 +247,7 @@ void UpdateAgilityHurdleA(struct AgilityObstacle *obstacle) {
 s32 IsAgilityHurdleAKnockedDown(s32 index) {
     struct AgilityHurdleA *hurdle;
 
-    func_0200c488(AGILITY_KIND_HURDLE_A, index);
+    GetMapToolEntry(AGILITY_KIND_HURDLE_A, index);
     hurdle = data_ov006_02164260->mObstacles[0][index]->mWork;
     return hurdle->mKnockedDown;
 }
@@ -304,7 +304,7 @@ s32 GetAgilityTimeLimit(void) {
     void *dog;
     s32 dogClass;
 
-    limits = func_0200c488(0x11, 0);
+    limits = GetMapToolEntry(0x11, 0);
     dog = GetDogObject(gDogManager->mOwnDogIndex);
     if (limits && dog != NULL) {
         dogClass = func_02038060(dog);

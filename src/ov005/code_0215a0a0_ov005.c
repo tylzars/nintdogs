@@ -87,7 +87,7 @@ void func_ov005_0215aabc(struct DogObject *a0) {
         b0.mUnk_00.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
         b0.mUnk_00.y = v1;
         b0.mUnk_00.z = v2;
-        v3 = func_02009dec(&b0.mUnk_00, &a0->mFrontAxis, &a0->mSideAxis);
+        v3 = GetFrontOrSideSector(&b0.mUnk_00, &a0->mFrontAxis, &a0->mSideAxis);
         switch (v3) {
             case 1:
                 func_0203e5e8(a0, 0x44b);

@@ -1278,7 +1278,7 @@ void EnterDogState599(struct DogObject *dogArg) {
     mode = gFieldSetup->mUnk_00;
     if (mode == 0xc || mode == 0x8003) {
         entryIndex = PickRandomBelow_inline(gMapToolData->mUnk_20[0xb].mUnk_02);
-        entry = func_0200c488(0xb, entryIndex);
+        entry = GetMapToolEntry(0xb, entryIndex);
         if (entry != NULL) {
             dogArg->mMoveTargetPos = entry->mUnk_08;
         }
@@ -1729,7 +1729,7 @@ void EnterDogState1145(struct DogObject *object) {
     object->mNextAnimIds[0] = 0x13;
     SetDogRunAMotion(object);
     func_02025ba0(object);
-    entry = func_0200c488(0xc, 0);
+    entry = GetMapToolEntry(0xc, 0);
     if (entry != NULL) {
         object->mPos = entry->mUnk_08;
         object->mFrontAxis.x = FX_SinCosTable_[entry->mUnk_04 >> 4 << 1];
@@ -4791,13 +4791,13 @@ void PoseDogChestJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
                     }
                     break;
                 case 1:
-                    if (func_02009ea8(&dog->mSideAxis, &xAxis) != 0) {
+                    if (IsDotPositive(&dog->mSideAxis, &xAxis) != 0) {
                         sidePtr1 = &xAxis;
                         AddScaledVec3(func_02028120(dog) << 3, &dog->mSideAxis, sidePtr1, sidePtr1);
                     }
                     break;
                 case 2:
-                    if (func_02009ea8(&dog->mSideAxis, &xAxis) == 0) {
+                    if (IsDotPositive(&dog->mSideAxis, &xAxis) == 0) {
                         sidePtr2 = &xAxis;
                         AddScaledVec3(-(func_02028120(dog) << 3), &dog->mSideAxis, sidePtr2, sidePtr2);
                     }
@@ -5025,13 +5025,13 @@ void PoseDogNeckJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
                     }
                     break;
                 case 1:
-                    if (func_02009ea8(&dog->mSideAxis, &toTarget) != 0) {
+                    if (IsDotPositive(&dog->mSideAxis, &toTarget) != 0) {
                         sidePtr1 = &toTarget;
                         AddScaledVec3(func_02028120(dog) << 3, &dog->mSideAxis, sidePtr1, sidePtr1);
                     }
                     break;
                 case 2:
-                    if (func_02009ea8(&dog->mSideAxis, &toTarget) == 0) {
+                    if (IsDotPositive(&dog->mSideAxis, &toTarget) == 0) {
                         sidePtr2 = &toTarget;
                         AddScaledVec3(-(func_02028120(dog) << 3), &dog->mSideAxis, sidePtr2, sidePtr2);
                     }
@@ -5397,10 +5397,11 @@ void PoseDogEarJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx, s32 side) 
             zAxis3.y = zAxis3Y;
             zAxis3.z = zAxis3Z;
             boneLength = MulFixedRounded_inline(data_0213aa1c[dog->mSaveData->mBreed].mUnk_08, func_02028120(dog));
-            func_0200baac(&dog->mEarDragBendPoints[side], jointPos3.x, jointPos3.y, jointPos3.z, dog->mEarDragPoints[side].x,
-                          dog->mEarDragPoints[side].y, dog->mEarDragPoints[side].z,
-                          MulFixedRounded_inline(data_0213aa1c[dog->mSaveData->mBreed].mUnk_08, func_02028120(dog)),
-                          boneLength, yAxis3.x, yAxis3.y, yAxis3.z);
+            ComputeMiddleJointPos(
+                &dog->mEarDragBendPoints[side], jointPos3.x, jointPos3.y, jointPos3.z, dog->mEarDragPoints[side].x,
+                dog->mEarDragPoints[side].y, dog->mEarDragPoints[side].z,
+                MulFixedRounded_inline(data_0213aa1c[dog->mSaveData->mBreed].mUnk_08, func_02028120(dog)), boneLength,
+                yAxis3.x, yAxis3.y, yAxis3.z);
             VEC_Subtract(&dog->mEarDragBendPoints[side], &jointPos3, &boneDir);
             TryNormalizeVec3(&boneDir);
             VEC_CrossProduct(&zAxis3, &boneDir, &yAxis3);
@@ -5672,8 +5673,9 @@ void PoseDogTail1Joint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
         zAxis.x = jointMtx->mRows[2].x;
         zAxis.y = zAxisY;
         zAxis.z = zAxisZ;
-        func_0200baac(&dog->mTailBendPoint, jointPos.x, jointPos.y, jointPos.z, dog->mTailAimPoint.x, dog->mTailAimPoint.y,
-                      dog->mTailAimPoint.z, boneLength, boneLength, yAxis.x, yAxis.y, yAxis.z);
+        ComputeMiddleJointPos(&dog->mTailBendPoint, jointPos.x, jointPos.y, jointPos.z, dog->mTailAimPoint.x,
+                              dog->mTailAimPoint.y, dog->mTailAimPoint.z, boneLength, boneLength, yAxis.x, yAxis.y,
+                              yAxis.z);
         VEC_Subtract(&dog->mTailBendPoint, &jointPos, &boneDir);
         TryNormalizeVec3(&boneDir);
         VEC_CrossProduct(&zAxis, &boneDir, &yAxis);

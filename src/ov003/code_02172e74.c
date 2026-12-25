@@ -33,7 +33,7 @@ void UpdateDogState15(struct DogObject *dog) {
             case 5:
                 source = GetDogWanderPoint();
                 if (source != NULL) {
-                    func_0200c0d8(source, &dog->mLookTargetPos);
+                    GetWanderPointPos(source, &dog->mLookTargetPos);
                 }
                 if (PickRandomBelow_inline(0x64) == 0) {
                     dog->mLookMode = 0;

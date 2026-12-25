@@ -68,13 +68,13 @@ struct Unk0213b3e0 {
     /* 7 */ s8 mUnk_07;
 };
 
-extern void (*data_02138444[])(struct Unk02081174 *);
-extern void (*data_0213845c[])(struct Unk02081174 *);
-extern void (*data_02138468[])(struct Unk02081174 *);
-extern void (*data_02138474[])(struct Unk02081174 *);
-extern void (*data_02138480[])(struct Unk02081174 *);
-extern void (*data_0213848c[])(struct Unk02081174 *);
-extern void (*data_02138498[])(struct Unk02081174 *);
+extern void (*gDogEmitter51Callbacks[])(struct Unk02081174 *);
+extern void (*gEmitter109Point2Callbacks[])(struct Unk02081174 *);
+extern void (*gEmitter109Point1Callbacks[])(struct Unk02081174 *);
+extern void (*gEmitter109Point0Callbacks[])(struct Unk02081174 *);
+extern void (*gEmitter108Point2Callbacks[])(struct Unk02081174 *);
+extern void (*gEmitter108Point1Callbacks[])(struct Unk02081174 *);
+extern void (*gEmitter108Point0Callbacks[])(struct Unk02081174 *);
 extern struct Unk02023674B data_0213851c[2];
 extern struct Unk02023674B data_02138530[2];
 extern struct Unk02023674B data_02138544[2];
@@ -210,17 +210,17 @@ void func_02007c78(struct Unk0214d758 *a0, s32 a1);
 void func_02007d14(struct Unk0214d758 *a0);
 void func_02007d78(struct Unk0214d758 *a0);
 
-extern void (*data_02138450[])(struct Unk02081174 *);
+extern void (*gDogFloorEmitterCallbacks[])(struct Unk02081174 *);
 
-extern Vec3 data_021384bc;
-extern Vec3 data_021384d4;
-extern Vec3 data_021384ec;
-extern void (*data_021384c8[])(struct Unk02081174 *);
-extern void (*data_021384e0[])(struct Unk02081174 *);
+extern Vec3 gEmitterRightOffset;
+extern Vec3 gEmitterLeftOffset;
+extern Vec3 gEmitterAboveOffset;
+extern void (*gLeftOfDogEmitterCallbacks[])(struct Unk02081174 *);
+extern void (*gAboveDogEmitterCallbacks[])(struct Unk02081174 *);
 
-extern void (*data_021384a4[])(struct Unk02081174 *);
-extern void (*data_021384b0[])(struct Unk02081174 *);
-extern void (*data_021384f8[])(struct Unk02081174 *);
+extern void (*gDogEmitter16Callbacks[])(struct Unk02081174 *);
+extern void (*gRightOfDogEmitterCallbacks[])(struct Unk02081174 *);
+extern void (*gEmitter50Point1Callbacks[])(struct Unk02081174 *);
 
 #include "code_02002e40.h"
 #include "code_02005e68.h"
@@ -1281,7 +1281,7 @@ struct Unk0215a070 {
     /* 38 */ MtxFx43 *mRenderStateViewMatrix;
 };
 
-extern void (*data_02138504[])(struct Unk02081174 *);
+extern void (*gEmitter50Point0Callbacks[])(struct Unk02081174 *);
 extern struct Unk02111fc4 *gEffects;
 
 static inline s32 IsDogChasingTarget_inline(struct DogObject *dog, s32 state, s32 targetId) {

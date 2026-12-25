@@ -5,9 +5,9 @@
 struct Unk02081174;
 struct DogObject;
 
-extern void (*data_021384b0[])(struct Unk02081174 *);
-extern void (*data_021384c8[])(struct Unk02081174 *);
-extern void (*data_021384e0[])(struct Unk02081174 *);
+extern void (*gRightOfDogEmitterCallbacks[])(struct Unk02081174 *);
+extern void (*gLeftOfDogEmitterCallbacks[])(struct Unk02081174 *);
+extern void (*gAboveDogEmitterCallbacks[])(struct Unk02081174 *);
 
 void func_ov003_0215a0a0(struct DogObject *a0);
 void func_ov003_0215a1a4(struct DogObject *a0);

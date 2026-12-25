@@ -34,7 +34,7 @@ s32 func_0204fd10(struct DogObject *a0, struct DogObject *a1) {
 
     func_02027644(a1, &b0);
     VEC_Subtract(&b0, &a0->mPos, &b0);
-    switch (func_02009c1c(&b0, &a0->mFrontAxis, &a0->mSideAxis)) {
+    switch (GetEightWaySector(&b0, &a0->mFrontAxis, &a0->mSideAxis)) {
         case 0:
         case 4:
             switch (func_0202daec(a0)) {

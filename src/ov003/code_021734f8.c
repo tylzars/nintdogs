@@ -1112,7 +1112,7 @@ void func_ov003_02179cf4(struct DogObject *a0, s32 a1) {
             case 0:
                 func_02027658(v1, &b0);
                 func_02027644(v1, &a0->mLookTargetPos);
-                v2 = func_02009bc0(&b0, &a0->mPos);
+                v2 = MeasureSquaredFloorDistance(&b0, &a0->mPos);
                 v3 = gField->mUnk_0c;
                 v4 = MUL_FIXED12_ROUNDED(v3, v3);
                 if (a0->mStep != 0) {
@@ -3293,7 +3293,7 @@ void func_ov003_0217432c(struct DogObject *a0) {
         v1 = GetDogTouchedSpot(a0);
     }
     if (a0->mDogIndex == func_020a5d54() && a0->mDogIndex == GetFocusDogIndex()) {
-        func_0200cdd4(a0);
+        RequestEventForTouchingDogs(a0);
     }
     func_02035780(a0);
     func_ov003_0218a0f0(a0, v1);

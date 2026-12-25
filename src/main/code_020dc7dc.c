@@ -701,8 +701,8 @@ void UpdateFieldControl(struct Unk0203b934_108 *control) {
             GetTouchPointFacingCamera(control, &frontPoint, &planeOffset);
             AddScaledVec3(pixelScale * -0x7f, &side, &leftEdge, &leftEdge);
             AddScaledVec3(pixelScale * 0x80, &side, &rightEdge, &rightEdge);
-            func_0200b634(&leftLimit, &viewDir, &leftEdge, &planeOffset, &forward);
-            func_0200b634(&rightLimit, &viewDir, &rightEdge, &planeOffset, &forward);
+            ComputeLinePlanePoint(&leftLimit, &viewDir, &leftEdge, &planeOffset, &forward);
+            ComputeLinePlanePoint(&rightLimit, &viewDir, &rightEdge, &planeOffset, &forward);
             for (i = 0; i < 3; i++) {
                 control->mUnk_d0[i] = frontPoint;
             }

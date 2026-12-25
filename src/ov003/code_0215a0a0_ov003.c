@@ -16,15 +16,15 @@ void func_ov003_0215a9e8(struct DogObject *a0) {
     func_020264e4(a0);
     func_02025594(a0);
     func_0202d6e0(a0, 8);
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x3f, data_021384e0[a0->mDogIndex]);
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x40, data_021384e0[a0->mDogIndex]);
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x41, data_021384e0[a0->mDogIndex]);
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x42, data_021384c8[a0->mDogIndex]);
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x43, data_021384c8[a0->mDogIndex]);
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x44, data_021384c8[a0->mDogIndex]);
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x45, data_021384b0[a0->mDogIndex]);
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x46, data_021384b0[a0->mDogIndex]);
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x47, data_021384b0[a0->mDogIndex]);
+    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x3f, gAboveDogEmitterCallbacks[a0->mDogIndex]);
+    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x40, gAboveDogEmitterCallbacks[a0->mDogIndex]);
+    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x41, gAboveDogEmitterCallbacks[a0->mDogIndex]);
+    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x42, gLeftOfDogEmitterCallbacks[a0->mDogIndex]);
+    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x43, gLeftOfDogEmitterCallbacks[a0->mDogIndex]);
+    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x44, gLeftOfDogEmitterCallbacks[a0->mDogIndex]);
+    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x45, gRightOfDogEmitterCallbacks[a0->mDogIndex]);
+    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x46, gRightOfDogEmitterCallbacks[a0->mDogIndex]);
+    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x47, gRightOfDogEmitterCallbacks[a0->mDogIndex]);
     ClearDogTrickCandidate(a0);
     PlayCommonSound(0x51);
 }

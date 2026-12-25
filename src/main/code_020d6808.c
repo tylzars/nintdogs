@@ -383,7 +383,7 @@ void LoadFieldColFile(NNSFndHeapHandle heap, s32 mapIndex, s32 level) {
             snprintf(path, 0x40, "MapData/%s_tool.dmp", colName);
             break;
     }
-    func_0200c4d4(LoadFileToHeap(heap, path));
+    SetMapToolData(LoadFileToHeap(heap, path));
 }
 
 static inline const struct Unk02130fb0 *GetFieldMapEntry(s32 index) {

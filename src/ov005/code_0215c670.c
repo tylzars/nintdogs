@@ -88,7 +88,7 @@ void func_ov005_0215c9ac(struct DogObject *a0) {
         v12 = func_02028120(a0);
         v13 = func_02028120(a0);
         v14 = MUL_FIXED12_ROUNDED(v13, v12);
-        if (func_0200b890(a0->mTouchPoints, &b0, &b12) < MUL_FIXED12_ROUNDED(v14, 0x4ce)) {
+        if (MeasureSquaredDistanceToLine(a0->mTouchPoints, &b0, &b12) < MUL_FIXED12_ROUNDED(v14, 0x4ce)) {
             v15 = a0->mEarDragPoints;
             *v15 = b0;
             VEC_Subtract(v15, &a0->mHeadPos, &b24);
@@ -179,7 +179,7 @@ void func_ov005_0215c684(struct DogObject *a0) {
         v11 = func_02028120(a0);
         v12 = func_02028120(a0);
         v13 = MUL_FIXED12_ROUNDED(v12, v11);
-        if (func_0200b890(&a0->mUnk_360, &b0, &b12) < MUL_FIXED12_ROUNDED(v13, 0x802)) {
+        if (MeasureSquaredDistanceToLine(&a0->mUnk_360, &b0, &b12) < MUL_FIXED12_ROUNDED(v13, 0x802)) {
             a0->mTailAimPoint = b0;
             a0->mStep = 0;
         }

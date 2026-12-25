@@ -1205,7 +1205,7 @@ void func_ov004_0216836c(struct DogObject *a0) {
     u16 v8;
 
     v1 = func_0202f9b4(a0);
-    v2 = func_0200c488(0, 0);
+    v2 = GetMapToolEntry(0, 0);
     if (a0->mNextAnimIds[1] == 0xb && func_02035264(a0, 1) != 0) {
         func_0203e5ac(a0, 1, 0);
     }
@@ -1815,7 +1815,7 @@ void func_ov004_021666dc(struct DogObject *a0) {
     } else if (v6 != 0) {
         func_ov004_021666dc_inline3(a0);
     } else {
-        if (func_0200cf10(a0) != 0) {
+        if (IsDogAtMoveTarget(a0) != 0) {
             func_0203e5e8(a0, 0x4bf);
             return;
         }
@@ -1955,7 +1955,7 @@ void func_ov004_02166090(struct DogObject *a0) {
             func_ov004_0216a2dc(a0);
         }
     } else {
-        if (func_0200ce3c(a0) != 0) {
+        if (IsDogNearMoveTarget(a0) != 0) {
             return;
         }
         func_0203e5e8(a0, 0x4bd);
@@ -2295,7 +2295,7 @@ void func_ov004_02165004(struct DogObject *a0) {
                 a0->mStateValue = 0;
             }
             v5 = gEffects ? gEffects->mUnk_00 : 0;
-            func_02081208(v5, 0x65, data_02138450[a0->mDogIndex]);
+            func_02081208(v5, 0x65, gDogFloorEmitterCallbacks[a0->mDogIndex]);
             PlayDogEventSound(&a0->mSound, -2, 0);
         }
     }
@@ -2491,8 +2491,8 @@ void func_ov004_02164850(struct DogObject *a0, s32 a1) {
 
         v2 = func_02028120(a0);
         v6 = MUL_FIXED12_ROUNDED_S64(v2, 0x133);
-        a0->mStep = func_02009434(a0, 0x2e, 2, 1, 4, 0, &b20.mUnk_00[a1], 0, 0);
-        a0->mStateValue = func_02009434(a0, 0x2f, 2, 1, 4, 0, &b20.mUnk_00[a1], 0, 0);
+        a0->mStep = CreateDogEmitter(a0, 0x2e, 2, 1, 4, 0, &b20.mUnk_00[a1], 0, 0);
+        a0->mStateValue = CreateDogEmitter(a0, 0x2f, 2, 1, 4, 0, &b20.mUnk_00[a1], 0, 0);
         for (v7 = 0; v7 < 2; v7++) {
             v8 = a0->mEmitters[(&a0->mStep)[v7]];
             v8->mUnk_50 = v6;
@@ -2515,8 +2515,8 @@ void func_ov004_02164850(struct DogObject *a0, s32 a1) {
         a0->mUnk_b7 = 0;
     }
     if (a0->mStateFrames == a0->mStateValue2 - 0x32) {
-        func_0200925c(a0, 0x2e, 4);
-        func_0200925c(a0, 0x2f, 4);
+        DeleteDogEmitterByResource(a0, 0x2e, 4);
+        DeleteDogEmitterByResource(a0, 0x2f, 4);
     }
     if (a0->mStateFrames != a0->mStateValue2) {
         return;

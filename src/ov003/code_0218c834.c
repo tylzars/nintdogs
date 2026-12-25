@@ -1077,9 +1077,9 @@ void func_ov003_02195b4c(struct DogObject *a0) {
     s32 v1;
     struct Unk020b89fc *v2;
 
-    v1 = func_0200ccc4(a0);
+    v1 = MoveDogTowardCamera(a0);
     func_02037c80(a0, func_02027eb8(a0, 4));
-    func_0200cdd4(a0);
+    RequestEventForTouchingDogs(a0);
     if (func_ov003_02195e78(a0) != 0) {
         return;
     }
@@ -1098,9 +1098,9 @@ void func_ov003_02195a9c(struct DogObject *a0) {
     s32 v1;
     struct Unk020b89fc *v2;
 
-    v1 = func_0200ccc4(a0);
+    v1 = MoveDogTowardCamera(a0);
     func_02037c80(a0, func_02027eb8(a0, 4));
-    func_0200cdd4(a0);
+    RequestEventForTouchingDogs(a0);
     if (func_ov003_02195e78(a0) != 0) {
         return;
     }
@@ -1119,9 +1119,9 @@ void func_ov003_021959ec(struct DogObject *a0) {
     s32 v1;
     struct Unk020b89fc *v2;
 
-    v1 = func_0200ccc4(a0);
+    v1 = MoveDogTowardCamera(a0);
     func_02037c80(a0, func_02027eb8(a0, 4));
-    func_0200cdd4(a0);
+    RequestEventForTouchingDogs(a0);
     if (func_ov003_02195e78(a0) != 0) {
         return;
     }
@@ -1140,9 +1140,9 @@ void func_ov003_0219593c(struct DogObject *a0) {
     s32 v1;
     struct Unk020b89fc *v2;
 
-    v1 = func_0200ccc4(a0);
+    v1 = MoveDogTowardCamera(a0);
     func_02037c80(a0, func_02027eb8(a0, 4));
-    func_0200cdd4(a0);
+    RequestEventForTouchingDogs(a0);
     if (func_ov003_02195e78(a0) != 0) {
         return;
     }
@@ -1161,9 +1161,9 @@ void func_ov003_0219588c(struct DogObject *a0) {
     s32 v1;
     struct Unk020b89fc *v2;
 
-    v1 = func_0200ccc4(a0);
+    v1 = MoveDogTowardCamera(a0);
     func_02037c80(a0, func_02027eb8(a0, 4));
-    func_0200cdd4(a0);
+    RequestEventForTouchingDogs(a0);
     if (func_ov003_02195e78(a0) != 0) {
         return;
     }
@@ -1182,9 +1182,9 @@ void func_ov003_021957dc(struct DogObject *a0) {
     s32 v1;
     struct Unk020b89fc *v2;
 
-    v1 = func_0200ccc4(a0);
+    v1 = MoveDogTowardCamera(a0);
     func_02037c80(a0, func_02027eb8(a0, 4));
-    func_0200cdd4(a0);
+    RequestEventForTouchingDogs(a0);
     if (func_ov003_02195e78(a0) != 0) {
         return;
     }
@@ -1285,7 +1285,7 @@ void func_ov003_0219532c(struct DogObject *a0) {
         func_ov003_02198408(a0);
         return;
     }
-    if (func_0200cf10(a0) != 0) {
+    if (IsDogAtMoveTarget(a0) != 0) {
         func_0203e5e8(a0, 0x3c6);
         return;
     }
@@ -1354,7 +1354,7 @@ void func_ov003_021950a8(struct DogObject *a0) {
         func_ov003_02198408(a0);
         return;
     }
-    if (func_0200ce3c(a0) != 0) {
+    if (IsDogNearMoveTarget(a0) != 0) {
         return;
     }
     if (v1 && (v9 = v1->mStatus.mCategory) <= 1) {
@@ -1447,7 +1447,7 @@ void func_ov003_02194c60(struct DogObject *a0) {
         (*v15) = v3->mMotion.mPos;
         VEC_Subtract(v15, &a0->mPos, &b84);
         VEC_Subtract(&b0, &a0->mPos, &b96);
-        v1 = func_02009f28(&b84, &b96) == 0;
+        v1 = IsFloorDotPositive(&b84, &b96) == 0;
         v2 = b108.y < 0x800;
         if (v3->mStatus.mState != 3) {
             a0->mStep++;
@@ -2392,7 +2392,7 @@ void func_ov003_0219219c(struct DogObject *a0) {
         func_02037130(a0, 0x392);
         VEC_Subtract(&a0->mLookTargetPos, &a0->mPos, &b0);
         VEC_Subtract(&a0->mFaceTargetPos, &a0->mPos, &b12);
-        if (func_02009f28(&b0, &b12) == 0) {
+        if (IsFloorDotPositive(&b0, &b12) == 0) {
             v1 = 1;
         }
         v3 = a0->mLookTargetPos.y < 0x800;
@@ -2471,7 +2471,7 @@ void func_ov003_02191cf4(struct DogObject *a0) {
         }
         VEC_Subtract(&b12, &a0->mPos, &b24);
         VEC_Subtract(&b0, &a0->mPos, &b36);
-        v5 = func_02009f28(&b24, &b36);
+        v5 = IsFloorDotPositive(&b24, &b36);
         if (v5 == 0) {
             v1 = 1;
         } else {
@@ -2648,8 +2648,8 @@ void func_ov003_0219178c(struct DogObject *a0) {
         return;
     }
     if (v1 == 0x32) {
-        func_0200925c(a0, 0x6a, 3);
-        func_0200925c(a0, 0x6b, 3);
+        DeleteDogEmitterByResource(a0, 0x6a, 3);
+        DeleteDogEmitterByResource(a0, 0x6b, 3);
         func_0203e5ac(a0, 2, 0x14);
         a0->mWinkKind = 4;
         RewardDogCommandedTrick(a0, 0);
@@ -2851,7 +2851,7 @@ void func_ov003_021908d0(struct DogObject *a0, s32 a1, s32 a2) {
             a0->mFaceTargetPos = *(v3);
             func_02039128(a0);
             func_02037130(a0, a2);
-            v2 = func_02009bc0(v3, &a0->mPos);
+            v2 = MeasureSquaredFloorDistance(v3, &a0->mPos);
         }
     }
     if (func_02028714(a0, 0, 1) != 0) {
@@ -3191,7 +3191,7 @@ void func_ov003_0218fd04(struct DogObject *a0) {
 void func_ov003_0218fc44(struct DogObject *a0) {
     s32 v1;
 
-    func_0200ccc4(a0);
+    MoveDogTowardCamera(a0);
     if (func_ov003_02195e78(a0) != 0) {
         return;
     }
@@ -3698,7 +3698,7 @@ void func_ov003_0218e274(struct DogObject *a0, const s16 *a1, s32 a2) {
                 v14 = v10 - 0x35;
                 switch (v14) {
                     case 0:
-                        func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x65, data_02138450[a0->mDogIndex]);
+                        func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x65, gDogFloorEmitterCallbacks[a0->mDogIndex]);
                         func_02027ed0(a0, 0, 0x50);
                         func_02027ed0(a0, 3, -0x1e);
                         func_02027ed0(a0, 1, -0x32);
@@ -3722,7 +3722,7 @@ void func_ov003_0218e274(struct DogObject *a0, const s16 *a1, s32 a2) {
                         }
                         break;
                     case 1:
-                        func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x68, data_02138450[a0->mDogIndex]);
+                        func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x68, gDogFloorEmitterCallbacks[a0->mDogIndex]);
                         func_02027ed0(a0, 0, 0x5a);
                         func_02027ed0(a0, 3, -0x1e);
                         func_02027ed0(a0, 1, -0x32);
@@ -3746,7 +3746,7 @@ void func_ov003_0218e274(struct DogObject *a0, const s16 *a1, s32 a2) {
                         }
                         break;
                     case 2:
-                        func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x67, data_02138450[a0->mDogIndex]);
+                        func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x67, gDogFloorEmitterCallbacks[a0->mDogIndex]);
                         func_02027ed0(a0, 0, 0x64);
                         func_02027ed0(a0, 3, -0x1e);
                         func_02027ed0(a0, 1, -0x32);
@@ -3768,7 +3768,7 @@ void func_ov003_0218e274(struct DogObject *a0, const s16 *a1, s32 a2) {
                         }
                         break;
                     case 3:
-                        func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x66, data_02138450[a0->mDogIndex]);
+                        func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x66, gDogFloorEmitterCallbacks[a0->mDogIndex]);
                         func_02027ed0(a0, 0, 0x32);
                         func_02027ed0(a0, 4, -0x14);
                         func_02027ed0(a0, 1, -0x32);
@@ -3791,7 +3791,7 @@ void func_ov003_0218e274(struct DogObject *a0, const s16 *a1, s32 a2) {
                         }
                         break;
                     case 4:
-                        func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x69, data_02138450[a0->mDogIndex]);
+                        func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x69, gDogFloorEmitterCallbacks[a0->mDogIndex]);
                         func_02027ed0(a0, 0, 0x3c);
                         func_02027ed0(a0, 4, -0x14);
                         func_02027ed0(a0, 1, -0x32);
@@ -3910,7 +3910,7 @@ void func_ov003_0218ded0(struct DogObject *a0) {
     *v6 = data_02159e94->mUnk_1c->mUnk_00.mPos;
     AddScaledVec3(0x3000, &b12, v6, v7);
     a0->mLookTargetPos.y += b12.y * 3 - 0x5000;
-    if (func_02009ea8(&b12, &b0) != 0) {
+    if (IsDotPositive(&b12, &b0) != 0) {
         a0->mHeadTwistAngle = 0xf400;
     } else {
         a0->mHeadTwistAngle = 0xc00;
@@ -4348,7 +4348,7 @@ void func_ov003_0218d07c(struct DogObject *a0) {
         b0.y = v7;
         b0.z = v8;
         AddScaledVec3(-0x23000, &b12, v3, v3);
-        if (func_02009f28(&a0->mPos, &b0) != 0) {
+        if (IsFloorDotPositive(&a0->mPos, &b0) != 0) {
             v9 = &a0->mMoveTargetPos;
             AddScaledVec3(0xf000, &b0, v9, v9);
         } else {
@@ -4524,7 +4524,7 @@ void func_ov003_0218c9d4(struct DogObject *a0) {
     s32 v5;
     struct Unkov003_02198844B b0;
 
-    v1 = func_0200c488(0xe, 0);
+    v1 = GetMapToolEntry(0xe, 0);
     if (v1 != 0) {
         v2 = gMapToolData;
         v3 = v2->mUnk_18 + (s16) v1->mUnk_20;

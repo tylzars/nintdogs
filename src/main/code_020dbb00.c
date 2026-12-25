@@ -153,7 +153,7 @@ void GetTouchPointFacingCamera(struct Unk0203b934_108 *control, void *out, void 
     struct Unk021555f4 *camera;
 
     camera = control->mUnk_1c;
-    func_0200b634(out, &camera->mUnk_00.mPos, &control->mUnk_9c, planePoint, &camera->mUnk_00.mForward);
+    ComputeLinePlanePoint(out, &camera->mUnk_00.mPos, &control->mUnk_9c, planePoint, &camera->mUnk_00.mForward);
 }
 
 void GetTouchPointAtHeight(struct Unk0203b934_108 *control, void *out, void *planePoint) {
@@ -162,11 +162,11 @@ void GetTouchPointAtHeight(struct Unk0203b934_108 *control, void *out, void *pla
     normal.x = 0;
     normal.y = 0x1000;
     normal.z = 0;
-    func_0200b634(out, &control->mUnk_1c->mUnk_00.mPos, &control->mUnk_9c, planePoint, &normal);
+    ComputeLinePlanePoint(out, &control->mUnk_1c->mUnk_00.mPos, &control->mUnk_9c, planePoint, &normal);
 }
 
 void GetTouchPointOnPlane(struct Unk0203b934_108 *control, void *out, void *planePoint, void *normal) {
-    func_0200b634(out, &control->mUnk_1c->mUnk_00.mPos, &control->mUnk_9c, planePoint, normal);
+    ComputeLinePlanePoint(out, &control->mUnk_1c->mUnk_00.mPos, &control->mUnk_9c, planePoint, normal);
 }
 
 BOOL IsTouchHeldNear(struct Unk0203b934_108 *control, void *point, s32 radiusSquared) {
@@ -176,7 +176,7 @@ BOOL IsTouchHeldNear(struct Unk0203b934_108 *control, void *point, s32 radiusSqu
     fieldControl = data_02159e94;
     if ((fieldControl->mUnk_82.mFlags & 1) != 0) {
         touchPos = fieldControl->mUnk_9c;
-        if (func_0200b890(point, &control->mUnk_1c->mUnk_00.mPos, &touchPos) < radiusSquared) {
+        if (MeasureSquaredDistanceToLine(point, &control->mUnk_1c->mUnk_00.mPos, &touchPos) < radiusSquared) {
             return 1;
         }
     }
@@ -190,7 +190,7 @@ BOOL IsTouchPressedNear(struct Unk0203b934_108 *control, void *point, s32 radius
     fieldControl = data_02159e94;
     if ((fieldControl->mUnk_82.mFlags & 2) != 0) {
         touchPos = fieldControl->mUnk_9c;
-        if (func_0200b890(point, &control->mUnk_1c->mUnk_00.mPos, &touchPos) < radiusSquared) {
+        if (MeasureSquaredDistanceToLine(point, &control->mUnk_1c->mUnk_00.mPos, &touchPos) < radiusSquared) {
             return 1;
         }
     }

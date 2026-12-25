@@ -260,7 +260,7 @@ void UpdateAgilityHurdleB(struct AgilityObstacle *obstacle) {
 s32 IsAgilityHurdleBKnockedDown(s32 index, s32 barIndex) {
     struct AgilityHurdleB *hurdle;
 
-    func_0200c488(AGILITY_KIND_HURDLE_B, index);
+    GetMapToolEntry(AGILITY_KIND_HURDLE_B, index);
     hurdle = data_ov006_02164260->mObstacles[1][index]->mWork;
     return hurdle->mKnockedDown[barIndex];
 }
