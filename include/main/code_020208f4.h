@@ -385,41 +385,41 @@ void ProcessDogEvent9(struct DogObject *dog);
 void ProcessDogEvent8(struct DogObject *dog);
 void ProcessDogEvent7(struct DogObject *dog);
 void ResetDogLook(struct DogObject *dog);
-s32 ClearDogOtherActionEx(struct DogObject *dog, s32 pose, s32 giveState);
-s32 ClearDogOtherAction(struct DogObject *dog, s32 pose);
-s32 SetDogTouchActionState(struct DogObject *dog, s32 pose);
+BOOL ClearDogOtherActionEx(struct DogObject *dog, s32 pose, s32 giveState);
+BOOL ClearDogOtherAction(struct DogObject *dog, s32 pose);
+BOOL SetDogTouchActionState(struct DogObject *dog, s32 pose);
 
-s32 SetDogPoseActionState(struct DogObject *dogArg, s32 pose);
-s32 SetDogSubPoseActionState(struct DogObject *dogArg, s32 subPose);
+BOOL SetDogPoseActionState(struct DogObject *dogArg, s32 pose);
+BOOL SetDogSubPoseActionState(struct DogObject *dogArg, s32 subPose);
 
 extern s16 data_0213a100[][9];
 extern s16 data_0213a36c[][9];
 
-s32 SetDogActionState(struct DogObject *dogArg, s32 subPose, struct ItemObject *item, s32 apply);
+BOOL SetDogActionState(struct DogObject *dogArg, s32 subPose, struct ItemObject *item, s32 apply);
 void AdvanceDogAction13(struct DogObject *dog);
-s32 func_0202d6c0(struct DogObject *dog);
+BOOL func_0202d6c0(struct DogObject *dog);
 void RequestDogActionCamera(struct DogObject *dog, s32 pose);
 void RequestDogPoseCamera(struct DogObject *dog, s32 pose);
-s32 SetDogActionTransition(void *dogArg, s32 isNinePose, s32 curPose, u32 commandIndex, u8 variant, s32 apply);
+BOOL SetDogActionTransition(void *dogArg, s32 isNinePose, s32 curPose, u32 commandIndex, u8 variant, s32 apply);
 
 extern s32 data_02139dd0[15];
 
 s32 GetDogAnimPose(struct DogObject *dog);
 s32 GetDogAnimSubPose(struct DogObject *dog);
-s32 SetDogSwipeState(void *dogArg, s32 pose);
-s32 ShouldDogFollowSwipe(struct DogObject *dog);
-s32 func_0202df7c(void *dogArg);
-s32 func_0202dfb0(struct DogObject *dog);
-s32 func_0202dfe4(struct DogObject *dog);
+BOOL SetDogSwipeState(void *dogArg, s32 pose);
+BOOL ShouldDogFollowSwipe(struct DogObject *dog);
+BOOL func_0202df7c(void *dogArg);
+BOOL func_0202dfb0(struct DogObject *dog);
+BOOL func_0202dfe4(struct DogObject *dog);
 s32 GetSwipeSector(s32 pose, u32 angle);
 
 BOOL PickDogSwipeState(struct DogObject *dog, s32 pose, u32 angle);
 
 extern u16 data_02139a9c[];
 
-s32 SetDogRubState(struct DogObject *dog, s32 pose, u32 rubFrames);
-s32 PickDogCondition45RubState(struct DogObject *dog, s32 pose);
-s32 PickDogRubState(struct DogObject *dog, s32 pose);
+BOOL SetDogRubState(struct DogObject *dog, s32 pose, u32 rubFrames);
+BOOL PickDogCondition45RubState(struct DogObject *dog, s32 pose);
+BOOL PickDogRubState(struct DogObject *dog, s32 pose);
 
 struct Unk02135154;
 struct Unk02135154B;
@@ -442,34 +442,34 @@ void TurnDogWideRightOfCamera(void *dogArg);
 void TurnDogLeftOfCamera(void *dogArg);
 void TurnDogRightOfCamera(void *dogArg);
 s32 TurnDogToCamera(void *dogArg);
-s32 func_0202f6e8(struct DogObject *dog);
-s32 PickDogTargetState(struct DogObject *dog);
-s32 SetDogState599(struct DogObject *dog);
+BOOL func_0202f6e8(struct DogObject *dog);
+BOOL PickDogTargetState(struct DogObject *dog);
+BOOL SetDogState599(struct DogObject *dog);
 void *GetOtherDog(struct DogObject *dog);
 void PickDogConditionStateForMode(void *dog);
 s32 PickDogConditionState(void *dog);
 s32 PickDogSubPoseConditionState(void *dogArg, s32 subPose);
 
-s32 PickTimedRandomState(struct DogObject *dog, s32 subPose);
+BOOL PickTimedRandomState(struct DogObject *dog, s32 subPose);
 
-s32 PickHighStat2RandomState(struct DogObject *dog, s32 subPose);
+BOOL PickHighStat2RandomState(struct DogObject *dog, s32 subPose);
 
-s32 PickCondition5RandomState(struct DogObject *dog, s32 subPose);
+BOOL PickCondition5RandomState(struct DogObject *dog, s32 subPose);
 
-s32 PickCondition4RandomState(struct DogObject *dog, s32 subPose);
-s32 PickCondition3RandomState(struct DogObject *dog, s32 subPose);
+BOOL PickCondition4RandomState(struct DogObject *dog, s32 subPose);
+BOOL PickCondition3RandomState(struct DogObject *dog, s32 subPose);
 
-s32 PickMaxStat3RandomState(struct DogObject *dog, s32 subPose);
+BOOL PickMaxStat3RandomState(struct DogObject *dog, s32 subPose);
 
-s32 PickLowStat7RandomState(struct DogObject *dog, s32 subPose);
+BOOL PickLowStat7RandomState(struct DogObject *dog, s32 subPose);
 
-s32 PickNormalRandomState(struct DogObject *dog, s32 subPose);
+BOOL PickNormalRandomState(struct DogObject *dog, s32 subPose);
 
-s32 IsDogAgainstObstacle(struct DogObject *dog);
-s32 IsDogOnFloor(struct DogObject *dog);
-s32 IsDogAtBoundary(struct DogObject *dog);
+BOOL IsDogAgainstObstacle(struct DogObject *dog);
+BOOL IsDogOnFloor(struct DogObject *dog);
+BOOL IsDogAtBoundary(struct DogObject *dog);
 s32 FindCollidingDogAhead(struct DogObject *dog);
-s32 IsDogCollidingWithDog(struct DogObject *dog, s32 otherIndex);
+BOOL IsDogCollidingWithDog(struct DogObject *dog, s32 otherIndex);
 
 void GetDogBodyPoint(struct DogObject *dog, Vec3 *outPos, s32 point);
 
@@ -484,14 +484,14 @@ s32 func_02033eb8(struct DogObject *dog);
 s32 GetDogKeepsGripBit(struct DogObject *dog);
 s32 GetDogAbsentBit(struct DogObject *dog);
 s32 GetDogCameraSkipBit(struct DogObject *dog);
-s32 IsDogInCatchState1001(struct DogObject *dog);
-s32 IsDogInHighCatch(struct DogObject *dog);
-s32 RollDogHighCatch(struct DogObject *dog);
-s32 RollDogCatch(struct DogObject *dog);
+BOOL IsDogInCatchState1001(struct DogObject *dog);
+BOOL IsDogInHighCatch(struct DogObject *dog);
+BOOL RollDogHighCatch(struct DogObject *dog);
+BOOL RollDogCatch(struct DogObject *dog);
 
-s32 IsItemFarFromCamera(void *dogArg, struct ItemObject *item, s32 shortRange);
+BOOL IsItemFarFromCamera(void *dogArg, struct ItemObject *item, s32 shortRange);
 
-s32 IsDogInCatchWindow(struct DogObject *dog);
+BOOL IsDogInCatchWindow(struct DogObject *dog);
 
 struct Unk02139b78;
 
@@ -502,7 +502,7 @@ struct Unk02139b78 {
 
 extern struct Unk02139b78 data_02139b78[];
 
-s32 IsDogSkippingItemContact(struct DogObject *dog);
+BOOL IsDogSkippingItemContact(struct DogObject *dog);
 BOOL IsDogJustLanded(struct DogObject *dog);
 BOOL IsDogJumpState(struct DogObject *dog);
 BOOL IsDogRunOrJumpState(struct DogObject *dog);

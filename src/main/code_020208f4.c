@@ -7046,7 +7046,7 @@ BOOL IsDogJustLanded(struct DogObject *dog) {
     return FALSE;
 }
 
-s32 IsDogSkippingItemContact(struct DogObject *dog) {
+BOOL IsDogSkippingItemContact(struct DogObject *dog) {
     s32 state;
     struct ItemObject *item;
     s32 category;
@@ -7070,7 +7070,7 @@ s32 IsDogSkippingItemContact(struct DogObject *dog) {
     return FALSE;
 }
 
-static inline s32 IsCatchAnimAtEnd(const struct DogObject *dog) {
+static inline BOOL IsCatchAnimAtEnd(const struct DogObject *dog) {
     struct NsbcaAnim *anim;
 
     if (dog->mAnimIds[0] == dog->mNextAnimIds[0] && (anim = dog->mModelObject.mNsbcaAnims)) {
@@ -7085,21 +7085,21 @@ static inline s32 IsCatchAnimAtEnd(const struct DogObject *dog) {
     return FALSE;
 }
 
-static inline s32 IsCatchAnimFrameFrom(struct DogObject *dog, s32 frame) {
+static inline BOOL IsCatchAnimFrameFrom(struct DogObject *dog, s32 frame) {
     if (dog->mAnimIds[0] == dog->mNextAnimIds[0] && dog->mAnimFrameIndex >= frame) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline s32 IsCatchAnimFrameUntil(struct DogObject *dog, s32 frame) {
+static inline BOOL IsCatchAnimFrameUntil(struct DogObject *dog, s32 frame) {
     if (dog->mAnimIds[0] == dog->mNextAnimIds[0] && dog->mAnimFrameIndex <= frame) {
         return TRUE;
     }
     return FALSE;
 }
 
-s32 IsDogInCatchWindow(struct DogObject *dog) {
+BOOL IsDogInCatchWindow(struct DogObject *dog) {
     s32 inWindow;
 
     switch (dog->mState) {
@@ -7176,7 +7176,7 @@ s32 IsDogInCatchWindow(struct DogObject *dog) {
     }
 }
 
-s32 IsItemFarFromCamera(void *dogArg, struct ItemObject *item, s32 shortRange) {
+BOOL IsItemFarFromCamera(void *dogArg, struct ItemObject *item, s32 shortRange) {
     struct DogObject *dog;
     Vec3 *itemPosPtr;
     s32 distanceSq;
@@ -7203,7 +7203,7 @@ s32 IsItemFarFromCamera(void *dogArg, struct ItemObject *item, s32 shortRange) {
     return FALSE;
 }
 
-s32 RollDogCatch(struct DogObject *dog) {
+BOOL RollDogCatch(struct DogObject *dog) {
     s32 stat11;
     struct ItemObject *item;
     Vec3 *itemPosPtr;
@@ -7230,7 +7230,7 @@ s32 RollDogCatch(struct DogObject *dog) {
     return FALSE;
 }
 
-s32 RollDogHighCatch(struct DogObject *dog) {
+BOOL RollDogHighCatch(struct DogObject *dog) {
     s32 stat10;
     struct ItemObject *item;
     Vec3 *itemPosPtr;
@@ -7257,7 +7257,7 @@ s32 RollDogHighCatch(struct DogObject *dog) {
     return FALSE;
 }
 
-s32 IsDogInHighCatch(struct DogObject *dog) {
+BOOL IsDogInHighCatch(struct DogObject *dog) {
     switch (dog->mState) {
         case 0x3e3:
         case 0x3e4:
@@ -7282,7 +7282,7 @@ s32 IsDogInHighCatch(struct DogObject *dog) {
     }
 }
 
-s32 IsDogInCatchState1001(struct DogObject *dog) {
+BOOL IsDogInCatchState1001(struct DogObject *dog) {
     if (dog->mState == 0x3e9) {
         if (dog->mAnimIds[0] == dog->mNextAnimIds[0] && dog->mAnimFrameIndex >= 1) {
             return TRUE;
@@ -7888,7 +7888,7 @@ void GetDogBodyPoint(struct DogObject *dog, Vec3 *outPos, s32 point) {
     }
 }
 
-s32 IsDogCollidingWithDog(struct DogObject *dog, s32 otherIndex) {
+BOOL IsDogCollidingWithDog(struct DogObject *dog, s32 otherIndex) {
     s32 result;
 
     if (otherIndex < 0) {
@@ -7909,7 +7909,7 @@ static inline s32 DotProductXz(s32 x, s32 z, const s32 *axisX, const s32 *axisZ)
     return MUL_FIXED12_ROUNDED(x, *axisX) + MUL_FIXED12_ROUNDED(z, *axisZ);
 }
 
-static inline s32 HasDogCollisionBit(struct DogObject *dog, s32 i) {
+static inline BOOL HasDogCollisionBit(struct DogObject *dog, s32 i) {
     if (i < 0) {
         return FALSE;
     }
@@ -7948,19 +7948,19 @@ s32 FindCollidingDogAhead(struct DogObject *dog) {
     return -1;
 }
 
-s32 IsDogAtBoundary(struct DogObject *dog) {
+BOOL IsDogAtBoundary(struct DogObject *dog) {
     return (dog->mCollisionFlags & 0x80000000) != 0;
 }
 
-s32 IsDogOnFloor(struct DogObject *dog) {
+BOOL IsDogOnFloor(struct DogObject *dog) {
     return (dog->mCollisionFlags & 0x40000000) != 0;
 }
 
-s32 IsDogAgainstObstacle(struct DogObject *dog) {
+BOOL IsDogAgainstObstacle(struct DogObject *dog) {
     return (dog->mCollisionFlags & 0x20000000) != 0;
 }
 
-s32 PickNormalRandomState(struct DogObject *dog, s32 subPose) {
+BOOL PickNormalRandomState(struct DogObject *dog, s32 subPose) {
     u16 roll0;
     u16 roll2;
     u16 roll3;
@@ -8181,7 +8181,7 @@ s32 PickNormalRandomState(struct DogObject *dog, s32 subPose) {
     return FALSE;
 }
 
-s32 PickLowStat7RandomState(struct DogObject *dog, s32 subPose) {
+BOOL PickLowStat7RandomState(struct DogObject *dog, s32 subPose) {
     switch (subPose) {
         case 0:
             switch (PickRandomBelow_inline(8)) {
@@ -8379,7 +8379,7 @@ s32 PickLowStat7RandomState(struct DogObject *dog, s32 subPose) {
     return FALSE;
 }
 
-s32 PickMaxStat3RandomState(struct DogObject *dog, s32 subPose) {
+BOOL PickMaxStat3RandomState(struct DogObject *dog, s32 subPose) {
     switch (subPose) {
         case 0:
             switch (PickRandomBelow_inline(6)) {
@@ -8469,7 +8469,7 @@ s32 PickMaxStat3RandomState(struct DogObject *dog, s32 subPose) {
     return FALSE;
 }
 
-s32 PickCondition3RandomState(struct DogObject *dog, s32 subPose) {
+BOOL PickCondition3RandomState(struct DogObject *dog, s32 subPose) {
     switch (subPose) {
         case 0:
             switch (PickRandomBelow_inline(0x64)) {
@@ -8615,7 +8615,7 @@ s32 PickCondition3RandomState(struct DogObject *dog, s32 subPose) {
     return FALSE;
 }
 
-s32 PickCondition4RandomState(struct DogObject *dog, s32 subPose) {
+BOOL PickCondition4RandomState(struct DogObject *dog, s32 subPose) {
     switch (subPose) {
         case 0:
             switch (PickRandomBelow_inline(5)) {
@@ -8726,7 +8726,7 @@ s32 PickCondition4RandomState(struct DogObject *dog, s32 subPose) {
     return FALSE;
 }
 
-s32 PickCondition5RandomState(struct DogObject *dog, s32 subPose) {
+BOOL PickCondition5RandomState(struct DogObject *dog, s32 subPose) {
     switch (subPose) {
         case 0:
             switch (PickRandomBelow_inline(0xc)) {
@@ -8906,7 +8906,7 @@ s32 PickCondition5RandomState(struct DogObject *dog, s32 subPose) {
     return FALSE;
 }
 
-s32 PickHighStat2RandomState(struct DogObject *dog, s32 subPose) {
+BOOL PickHighStat2RandomState(struct DogObject *dog, s32 subPose) {
     u16 roll0;
     u16 roll1;
     u16 roll4;
@@ -9105,7 +9105,7 @@ s32 PickHighStat2RandomState(struct DogObject *dog, s32 subPose) {
     return FALSE;
 }
 
-s32 PickTimedRandomState(struct DogObject *dog, s32 subPose) {
+BOOL PickTimedRandomState(struct DogObject *dog, s32 subPose) {
     switch (subPose) {
         case 0:
             switch (PickRandomBelow_inline(7)) {
@@ -9339,12 +9339,12 @@ void *GetOtherDog(struct DogObject *dog) {
     return NULL;
 }
 
-s32 SetDogState599(struct DogObject *dog) {
+BOOL SetDogState599(struct DogObject *dog) {
     dog->mState = 0x257;
     return TRUE;
 }
 
-s32 PickDogTargetState(struct DogObject *dog) {
+BOOL PickDogTargetState(struct DogObject *dog) {
     s32 animId;
     s32 choice;
     s32 forced;
@@ -9399,7 +9399,7 @@ s32 PickDogTargetState(struct DogObject *dog) {
     }
 }
 
-s32 func_0202f6e8(struct DogObject *dog) {
+BOOL func_0202f6e8(struct DogObject *dog) {
     s32 command;
     u16 roll;
 
@@ -9591,7 +9591,7 @@ static inline BOOL func_0202818c_inline2(struct DogObject *a0) {
     return 1;
 }
 
-s32 PickDogRubState(struct DogObject *dog, s32 pose) {
+BOOL PickDogRubState(struct DogObject *dog, s32 pose) {
     if (gFieldSetup->mUnk_00 == 0x11 && dog->mSaveData->mUnk_72 == 4) {
         return FALSE;
     }
@@ -9649,7 +9649,7 @@ s32 PickDogRubState(struct DogObject *dog, s32 pose) {
     return FALSE;
 }
 
-s32 PickDogCondition45RubState(struct DogObject *dog, s32 pose) {
+BOOL PickDogCondition45RubState(struct DogObject *dog, s32 pose) {
     if (gFieldSetup->mUnk_00 == 0x11 && dog->mSaveData->mUnk_72 == 4) {
         return FALSE;
     }
@@ -9696,7 +9696,7 @@ s32 PickDogCondition45RubState(struct DogObject *dog, s32 pose) {
     return FALSE;
 }
 
-s32 SetDogRubState(struct DogObject *dog, s32 pose, u32 rubFrames) {
+BOOL SetDogRubState(struct DogObject *dog, s32 pose, u32 rubFrames) {
     s32 condition;
 
     condition = dog->mConditionKind;
@@ -10026,18 +10026,18 @@ s32 GetSwipeSector(s32 pose, u32 angle) {
     }
 }
 
-s32 func_0202dfe4(struct DogObject *dog) {
+BOOL func_0202dfe4(struct DogObject *dog) {
     return dog->mCurrentKind >= 5;
 }
 
-s32 func_0202dfb0(struct DogObject *dog) {
+BOOL func_0202dfb0(struct DogObject *dog) {
     if (gFieldSetup->mUnk_00 == 0x11 && dog->mSaveData->mUnk_72 == 2) {
         return TRUE;
     }
     return FALSE;
 }
 
-s32 func_0202df7c(void *dogArg) {
+BOOL func_0202df7c(void *dogArg) {
     struct DogObject *dog = dogArg;
 
     if (gFieldSetup->mUnk_00 == 0x11 && dog->mSaveData->mUnk_72 == 4) {
@@ -10046,14 +10046,14 @@ s32 func_0202df7c(void *dogArg) {
     return FALSE;
 }
 
-static inline s32 RollPercent(u32 percent) {
+static inline BOOL RollPercent(u32 percent) {
     if (PickRandomBelow_inline(0x64) < percent) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline s32 RollFollowSwipeByCondition(struct DogObject *dog) {
+static inline BOOL RollFollowSwipeByCondition(struct DogObject *dog) {
     switch (dog->mConditionKind) {
         case 0:
         case 1:
@@ -10084,7 +10084,7 @@ static inline s32 RollFollowSwipeByCondition(struct DogObject *dog) {
     return FALSE;
 }
 
-static inline s32 IsMode11Settle4Dog_inline(struct DogObject *a0) {
+static inline BOOL IsMode11Settle4Dog_inline(struct DogObject *a0) {
     s32 v1;
 
     v1 = 0;
@@ -10094,7 +10094,7 @@ static inline s32 IsMode11Settle4Dog_inline(struct DogObject *a0) {
     return v1;
 }
 
-s32 ShouldDogFollowSwipe(struct DogObject *dog) {
+BOOL ShouldDogFollowSwipe(struct DogObject *dog) {
     s32 passed;
 
     if (IsMode11Settle4Dog_inline(dog)) {
@@ -10110,7 +10110,7 @@ s32 ShouldDogFollowSwipe(struct DogObject *dog) {
     return RollFollowSwipeByCondition(dog);
 }
 
-static inline s32 GetSwipeAngle(u16 *outAngle) {
+static inline BOOL GetSwipeAngle(u16 *outAngle) {
     s32 moveX = data_02159e94->mUnk_94;
     s32 moveY = data_02159e94->mUnk_98;
 
@@ -10121,7 +10121,7 @@ static inline s32 GetSwipeAngle(u16 *outAngle) {
     return TRUE;
 }
 
-s32 SetDogSwipeState(void *dogArg, s32 pose) {
+BOOL SetDogSwipeState(void *dogArg, s32 pose) {
     struct DogObject *dog = dogArg;
     u16 angle;
     s32 sector;
@@ -10148,7 +10148,7 @@ s32 GetDogAnimPose(struct DogObject *dog) {
     return (s16) data_02139dd0[data_0213b3e0[dog->mNextAnimIds[0]].mUnk_07];
 }
 
-static inline s32 IsSubPoseCameraDog(s32 dogIndex) {
+static inline BOOL IsSubPoseCameraDog(s32 dogIndex) {
     s32 result = 1;
 
     if (dogIndex != func_020a5d54() && dogIndex != gDogManager->mFocusDogIndex) {
@@ -10165,7 +10165,7 @@ static inline void func_02028af4_inline(struct DogObject *a0) {
     a0->mIsTrickCommanded = 0;
 }
 
-static inline s32 IsPoseActionActive(const struct DogObject *dog) {
+static inline BOOL IsPoseActionActive(const struct DogObject *dog) {
     if (dog->mAction >= 4 && dog->mAction <= 8) {
         return TRUE;
     }
@@ -10181,7 +10181,7 @@ static inline s32 IsPoseActionActive(const struct DogObject *dog) {
     return FALSE;
 }
 
-static inline s32 CanReplaceAction(const struct DogObject *dog) {
+static inline BOOL CanReplaceAction(const struct DogObject *dog) {
     if (IsPoseActionActive(dog)) {
         return FALSE;
     }
@@ -10247,7 +10247,7 @@ static inline void RequestSubPoseCamera(struct DogObject *dog, s32 pose) {
     }
 }
 
-s32 SetDogActionTransition(void *dogArg, s32 isNinePose, s32 curPose, u32 commandIndex, u8 variant, s32 apply) {
+BOOL SetDogActionTransition(void *dogArg, s32 isNinePose, s32 curPose, u32 commandIndex, u8 variant, s32 apply) {
     struct Unk02023674B *entry;
     s16 group;
     s32 found;
@@ -10379,7 +10379,7 @@ void RequestDogActionCamera(struct DogObject *dog, s32 pose) {
     }
 }
 
-s32 func_0202d6c0(struct DogObject *dog) {
+BOOL func_0202d6c0(struct DogObject *dog) {
     s32 command;
 
     command = dog->mAction;
@@ -10420,7 +10420,7 @@ void AdvanceDogAction13(struct DogObject *dog) {
     }
 }
 
-s32 SetDogActionState(struct DogObject *dogArg, s32 subPose, struct ItemObject *item, s32 apply) {
+BOOL SetDogActionState(struct DogObject *dogArg, s32 subPose, struct ItemObject *item, s32 apply) {
     struct DogObject *dog = dogArg;
     s32 hasEntry;
 
@@ -10511,7 +10511,7 @@ static inline s16 GetPoseTableState(s16 table[][9], s32 group, s32 column) {
     return table[(s16) group][column];
 }
 
-static inline s32 TrySetDogState(struct DogObject *dog, s16 state) {
+static inline BOOL TrySetDogState(struct DogObject *dog, s16 state) {
     if (state != -1) {
         dog->mState = state;
         return TRUE;
@@ -10519,7 +10519,7 @@ static inline s32 TrySetDogState(struct DogObject *dog, s16 state) {
     return FALSE;
 }
 
-s32 SetDogSubPoseActionState(struct DogObject *dogArg, s32 subPose) {
+BOOL SetDogSubPoseActionState(struct DogObject *dogArg, s32 subPose) {
     struct DogObject *dog = dogArg;
     s32 hasEntry;
 
@@ -10571,7 +10571,7 @@ s32 SetDogSubPoseActionState(struct DogObject *dogArg, s32 subPose) {
     return FALSE;
 }
 
-s32 SetDogPoseActionState(struct DogObject *dogArg, s32 pose) {
+BOOL SetDogPoseActionState(struct DogObject *dogArg, s32 pose) {
     struct DogObject *dog = dogArg;
     s32 hasEntry;
 
@@ -10678,7 +10678,7 @@ static inline s32 func_02028af4_inline3(const struct DogObject *a0) {
     return a0->mAction > 0xc && a0->mAction < 0x6f;
 }
 
-s32 SetDogTouchActionState(struct DogObject *dog, s32 pose) {
+BOOL SetDogTouchActionState(struct DogObject *dog, s32 pose) {
     if (dog->mCounters.mUnk_12 != 0) {
         return FALSE;
     }
@@ -10709,7 +10709,7 @@ s32 SetDogTouchActionState(struct DogObject *dog, s32 pose) {
     }
 }
 
-s32 ClearDogOtherAction(struct DogObject *dog, s32 pose) {
+BOOL ClearDogOtherAction(struct DogObject *dog, s32 pose) {
     if (dog->mCounters.mUnk_12 != 0) {
         return FALSE;
     }
@@ -10734,7 +10734,7 @@ s32 ClearDogOtherAction(struct DogObject *dog, s32 pose) {
     }
 }
 
-s32 ClearDogOtherActionEx(struct DogObject *dog, s32 pose, s32 giveState) {
+BOOL ClearDogOtherActionEx(struct DogObject *dog, s32 pose, s32 giveState) {
     if (dog->mCounters.mUnk_12 != 0) {
         return FALSE;
     }
