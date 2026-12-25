@@ -3,7 +3,7 @@
 ## Result
 | Code | Compiler | Flags | Proof |
 | --- | --- | --- | --- |
-| Game code (`src/`, `libs/NitroSDK/pm/` but for its `power_` files, `libs/NitroSDK/fs/` but for `code_020867a8.c`) | 1.2/sp2p3 | `-O4,p -inline on,noauto -avoid_byte strb` | 2078 overlay functions return, pad their frame and switch as 1.2/b56 to sp2p3 do; 3024 of 3247 byte stores are `swpb`; 1.2/b56 loses 127 functions that match |
+| Game code (`src/`) | 1.2/sp2p3 | `-O4,p -inline on,noauto -avoid_byte strb` | 2078 overlay functions return, pad their frame and switch as 1.2/b56 to sp2p3 do; 3024 of 3247 byte stores are `swpb`; 1.2/b56 loses 127 functions that match |
 | Single files named in tools/project.py | 1.2/b56 | as the folder they are in | each gains matching functions and loses none; struct arguments are copied without moving `sp` |
 | NitroSDK | 1.2/base | `-O4,p -inline on,noauto` | 292 of 292 functions that tell builds apart (1.2/b56 283, 1.2/sp3 67) |
 | NitroSystem | 1.2/base | `-O4,p -inline on,noauto` | 211 of 211 (1.2/b56 179, 1.2/sp3 23) |
@@ -22,7 +22,7 @@
 
 ## Where Each Begins
 - Main module: `swpb` byte stores from 0x020054dc to 0x0205a750 (game code), `strb` from 0x0205ad2c to 0x020888e0 (libraries). After that
-  the two alternate file by file; tools/project.py names the files whose folder says otherwise.
+  the two alternate file by file; game code is in `src/`, library code in `libs/`.
 
 ## Not Separated
 - Game code: 1.2/base, sp2 and sp2p3 match the same functions; sp2p3 is in use.

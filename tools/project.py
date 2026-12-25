@@ -74,25 +74,8 @@ DECOMP_ME_COMPILER = DECOMP_ME_IDS.get(MWCC_VERSION)  # None: no decomp.me id (D
 # installed version (folders under tools/mwccarm/).
 PATH_COMPILERS = {
     "libs/": "1.2/base",
-    # Game code in library folders and library code in src/, told apart by its byte stores (docs/compiler.md).
-    "libs/NitroSDK/pm/": "1.2/sp2p3",
-    "libs/NitroSDK/fs/": "1.2/sp2p3",
-    "libs/NitroSDK/pm/src/power_": "1.2/base",
+    # Library code in src/, told apart by its byte stores (docs/compiler.md).
     # Files that copy struct arguments without moving sp (docs/compiler.md).
-    "libs/NitroSDK/fs/src/directory_path_lookup.c": "1.2/base",
-    "libs/NitroSDK/init/src/autoload_callback.c": "1.2/sp2p3",
-    "libs/NitroSDK/init/src/backward_decompress_and_autoload.s": "1.2/sp2p3",
-    "libs/NitroSDK/init/src/cp15_init.s": "1.2/sp2p3",
-    "libs/NitroSDK/init/src/init_cpu_clear32.s": "1.2/sp2p3",
-    "libs/NitroSDK/init/src/program_entry.s": "1.2/sp2p3",
-    "libs/NitroSDK/init/src/startup_hook.c": "1.2/sp2p3",
-    "libs/NitroSDK/os/src/bios_calls.s": "1.2/sp2p3",
-    "libs/NitroSDK/pm/src/power_management_commands.c": "1.2/sp2p3",
-    "libs/NitroSDK/pm/src/power_off_and_amplifier.c": "1.2/sp2p3",
-    "libs/NitroSDK/pm/src/power_register_read.c": "1.2/sp2p3",
-    "libs/NitroSDK/pm/src/power_register_write.c": "1.2/sp2p3",
-    "libs/NitroSDK/pm/src/power_register_write_async.c": "1.2/sp2p3",
-    "libs/NitroSDK/pm/src/sleep_callback_add_delete.c": "1.2/base",
     "libs/NitroSystem/g2d/src/aligned_text_draw.c": "1.2/b56",
     "libs/NitroSystem/g2d/src/layout_rect_hit_test.c": "1.2/b56",
     "libs/msl/src/float_trap_dispatch.c": "1.2/b56",
@@ -119,24 +102,7 @@ PATH_COMPILERS = {
 # Flags from CC_FLAGS that sources under these paths must not get.
 PATH_DROP_FLAGS = {
     "libs/": ["-avoid_byte strb"],
-    # Game code in library folders and library code in src/, told apart by its byte stores (docs/compiler.md).
-    "libs/NitroSDK/pm/": [],
-    "libs/NitroSDK/fs/": [],
-    "libs/NitroSDK/pm/src/power_": ["-avoid_byte strb"],
-    "libs/NitroSDK/fs/src/directory_path_lookup.c": ["-avoid_byte strb"],
-    "libs/NitroSDK/init/src/autoload_callback.c": [],
-    "libs/NitroSDK/init/src/backward_decompress_and_autoload.s": [],
-    "libs/NitroSDK/init/src/cp15_init.s": [],
-    "libs/NitroSDK/init/src/init_cpu_clear32.s": [],
-    "libs/NitroSDK/init/src/program_entry.s": [],
-    "libs/NitroSDK/init/src/startup_hook.c": [],
-    "libs/NitroSDK/os/src/bios_calls.s": [],
-    "libs/NitroSDK/pm/src/power_management_commands.c": [],
-    "libs/NitroSDK/pm/src/power_off_and_amplifier.c": [],
-    "libs/NitroSDK/pm/src/power_register_read.c": [],
-    "libs/NitroSDK/pm/src/power_register_write.c": [],
-    "libs/NitroSDK/pm/src/power_register_write_async.c": [],
-    "libs/NitroSDK/pm/src/sleep_callback_add_delete.c": ["-avoid_byte strb"],
+    # Library code in src/, told apart by its byte stores (docs/compiler.md).
     "src/Wireless/scan_data_ggid.c": ["-avoid_byte strb"],
     "src/Wireless/scan_game_info_match.c": ["-avoid_byte strb"],
 }
