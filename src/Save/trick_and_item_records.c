@@ -9,6 +9,9 @@
 #include "Save/save_block_loading.h"
 #include "Item/item_table.h"
 #include "Dog/dog_manager_and_behavior.h"
+#include "Dog/State/dog_state_other_dog.h"
+#include "Dog/dog_focus_and_breed_data.h"
+#include "Dog/dog_loading.h"
 #include "Text/keyboard_request_text.h"
 #include "real_time_clock_requests.h"
 #define WALK_REST_SECONDS 0x708

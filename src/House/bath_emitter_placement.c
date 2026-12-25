@@ -1,5 +1,8 @@
 #include "House/bath_emitter_placement.h"
 #include "Dog/dog_manager_and_behavior.h"
+#include "Dog/State/dog_state_other_dog.h"
+#include "Dog/dog_focus_and_breed_data.h"
+#include "Dog/dog_loading.h"
 #include "particle_draw_vram_alloc.h"
 #include "House/bath_rinse_marks.h"
 #include "House/bath_wash_and_rinse.h"

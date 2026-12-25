@@ -1,5 +1,8 @@
 #include "Walk/walk_map_states.h"
 #include "Dog/dog_manager_and_behavior.h"
+#include "Dog/State/dog_state_other_dog.h"
+#include "Dog/dog_focus_and_breed_data.h"
+#include "Dog/dog_loading.h"
 #include "Field/field_state_entry.h"
 #include "Field/field_item_load_request.h"
 #include "House/home_field_states.h"

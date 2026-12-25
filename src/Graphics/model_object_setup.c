@@ -1,5 +1,8 @@
 #include "System/game_heap_helpers.h"
 #include "Dog/dog_manager_and_behavior.h"
+#include "Dog/State/dog_state_other_dog.h"
+#include "Dog/dog_focus_and_breed_data.h"
+#include "Dog/dog_loading.h"
 #include "draw_command_search.h"
 #include "all_materials_set.h"
 #include "material_poly_attr_mask.h"

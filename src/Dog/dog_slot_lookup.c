@@ -1,5 +1,8 @@
 #include "Dog/dog_slot_lookup.h"
 #include "Dog/dog_manager_and_behavior.h"
+#include "Dog/State/dog_state_other_dog.h"
+#include "Dog/dog_focus_and_breed_data.h"
+#include "Dog/dog_loading.h"
 #include "Input/mic_sample_buffer.h"
 #include "Trick/voice_recognizer.h"
 #include "Save/walk_hotel_friend_records.h"

@@ -1,4 +1,7 @@
 #include "Dog/dog_manager_and_behavior.h"
+#include "Dog/State/dog_state_other_dog.h"
+#include "Dog/dog_focus_and_breed_data.h"
+#include "Dog/dog_loading.h"
 #include "Camera/field_camera_control.h"
 #include "Wireless/pictochat_scan.h"
 #include "Wireless/block_p2p_transfer.h"

@@ -1,5 +1,8 @@
 #include "Dog/Enter/dog_enter_head_shake.h"
 #include "Dog/dog_manager_and_behavior.h"
+#include "Dog/State/dog_state_other_dog.h"
+#include "Dog/dog_focus_and_breed_data.h"
+#include "Dog/dog_loading.h"
 #include "System/clock_and_touch.h"
 
 void EnterDogHeadShakeStand(struct DogObject *dog) {

@@ -1,5 +1,8 @@
 #include "Menu/owner_info_cells.h"
 #include "Dog/dog_manager_and_behavior.h"
+#include "Dog/State/dog_state_other_dog.h"
+#include "Dog/dog_focus_and_breed_data.h"
+#include "Dog/dog_loading.h"
 #include "Graphics/cell_state_and_picking.h"
 #include "Graphics/cell_layout_geometry.h"
 #include "Menu/owner_info_scene.h"

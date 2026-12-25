@@ -10,6 +10,9 @@
 #include "sin_cos_table.h"
 #include "Graphics/model_node_commands.h"
 #include "Dog/dog_manager_and_behavior.h"
+#include "Dog/State/dog_state_other_dog.h"
+#include "Dog/dog_focus_and_breed_data.h"
+#include "Dog/dog_loading.h"
 #include "vector_add_subtract_dot.h"
 #include "Item/item_object_init.h"
 

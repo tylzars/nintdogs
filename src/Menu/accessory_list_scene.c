@@ -1,5 +1,8 @@
 #include "Menu/accessory_list_scene.h"
 #include "Dog/dog_manager_and_behavior.h"
+#include "Dog/State/dog_state_other_dog.h"
+#include "Dog/dog_focus_and_breed_data.h"
+#include "Dog/dog_loading.h"
 #include "Dog/dog_slot_lookup.h"
 #include "Text/text_box_drawing.h"
 #include "Menu/kept_button_slides.h"

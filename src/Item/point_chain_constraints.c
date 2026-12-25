@@ -1,4 +1,7 @@
 #include "Dog/dog_manager_and_behavior.h"
+#include "Dog/State/dog_state_other_dog.h"
+#include "Dog/dog_focus_and_breed_data.h"
+#include "Dog/dog_loading.h"
 #include "fixed_divide_and_inverse.h"
 #include "vector_length_and_normalize.h"
 #include "vector_add_subtract_dot.h"

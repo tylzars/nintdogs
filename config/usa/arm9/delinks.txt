@@ -348,9 +348,24 @@ src/Dog/State/dog_state_pose_changes.c:
 // provisional: file name and boundaries
 src/Dog/dog_manager_and_behavior.c:
     complete
-    .text       start:0x020208f4 end:0x02045414
+    .text       start:0x020208f4 end:0x020436d8
     .data       start:0x02139a3c end:0x0213c70c
     .itcm       start:0x01ffab98 end:0x01ffdb38
+
+// provisional: file name and boundaries
+src/Dog/dog_loading.c:
+    complete
+    .text       start:0x020436d8 end:0x020446b0
+
+// provisional: file name and boundaries
+src/Dog/dog_focus_and_breed_data.c:
+    complete
+    .text       start:0x020446b0 end:0x020449dc
+
+// provisional: file name and boundaries
+src/Dog/State/dog_state_other_dog.c:
+    complete
+    .text       start:0x020449dc end:0x02045414
 
 // provisional: file name and boundaries
 src/Dog/State/dog_state_reply_end.c:

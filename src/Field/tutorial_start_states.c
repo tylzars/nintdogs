@@ -1,4 +1,7 @@
 #include "Dog/dog_manager_and_behavior.h"
+#include "Dog/State/dog_state_other_dog.h"
+#include "Dog/dog_focus_and_breed_data.h"
+#include "Dog/dog_loading.h"
 #include "Save/owner_profile_settings.h"
 #include "Save/trick_and_item_records.h"
 #include "Field/field_state_control.h"

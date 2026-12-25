@@ -1,5 +1,8 @@
 #include "Save/new_game_defaults.h"
 #include "Dog/dog_manager_and_behavior.h"
+#include "Dog/State/dog_state_other_dog.h"
+#include "Dog/dog_focus_and_breed_data.h"
+#include "Dog/dog_loading.h"
 #include "mac_address_getter.h"
 #include "owner_info_getter.h"
 #include "Dog/dog_breed_table.h"

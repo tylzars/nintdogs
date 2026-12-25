@@ -1,6 +1,9 @@
 #pragma once
 
 #include "Dog/dog_manager_and_behavior.h"
+#include "Dog/State/dog_state_other_dog.h"
+#include "Dog/dog_focus_and_breed_data.h"
+#include "Dog/dog_loading.h"
 
 // state frames after which a dog at its view spot walks off toward the edge
 #define DOG_VIEW_SPOT_FRAME_LIMIT 0x258

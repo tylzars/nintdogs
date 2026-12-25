@@ -1,6 +1,9 @@
 #include "Dog/dog_music_cue_actions.h"
 #include "System/clock_and_touch.h"
 #include "Dog/dog_manager_and_behavior.h"
+#include "Dog/State/dog_state_other_dog.h"
+#include "Dog/dog_focus_and_breed_data.h"
+#include "Dog/dog_loading.h"
 #include "Dog/dog_sound_reactions.h"
 #include "Sound/music_and_jingles.h"
 

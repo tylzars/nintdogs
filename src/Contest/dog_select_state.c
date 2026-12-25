@@ -9,6 +9,9 @@
 #include "Field/field_loading.h"
 #include "Menu/console_scene_switching.h"
 #include "Dog/dog_manager_and_behavior.h"
+#include "Dog/State/dog_state_other_dog.h"
+#include "Dog/dog_focus_and_breed_data.h"
+#include "Dog/dog_loading.h"
 
 struct DogSelectRefusalMessage gDogSelectRefusalMessages[7] = {{0x44f, 0}, {0x450, 0}, {0x451, 0}, {0x453, 0},
                                                                {0x451, 1}, {0x451, 2}, {0x451, 3}};

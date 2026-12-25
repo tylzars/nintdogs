@@ -1,5 +1,8 @@
 #include "Dog/State/dog_state_smell_dog.h"
 #include "Dog/dog_manager_and_behavior.h"
+#include "Dog/State/dog_state_other_dog.h"
+#include "Dog/dog_focus_and_breed_data.h"
+#include "Dog/dog_loading.h"
 #include "fixed_arctangent.h"
 #include "System/vector_matrix_math.h"
 #include "sin_cos_table.h"

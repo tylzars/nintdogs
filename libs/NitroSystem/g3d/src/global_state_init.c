@@ -1,6 +1,9 @@
 #include "global_state_init.h"
 #include "current_matrix_read.h"
 #include "Dog/dog_manager_and_behavior.h"
+#include "Dog/State/dog_state_other_dog.h"
+#include "Dog/dog_focus_and_breed_data.h"
+#include "Dog/dog_loading.h"
 #include "matrix_3x3_scale_axis.h"
 #include "global_camera_base_transform.h"
 

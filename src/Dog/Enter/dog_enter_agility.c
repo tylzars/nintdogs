@@ -2,6 +2,9 @@
 #include "Dog/dog_particle_emitters.h"
 #include "Field/wander_box_geometry.h"
 #include "Dog/dog_manager_and_behavior.h"
+#include "Dog/State/dog_state_other_dog.h"
+#include "Dog/dog_focus_and_breed_data.h"
+#include "Dog/dog_loading.h"
 #include "System/clock_and_touch.h"
 
 void EnterDogAgilityReady(struct DogObject *dog) {
