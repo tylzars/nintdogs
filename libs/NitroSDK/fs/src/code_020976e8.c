@@ -27,7 +27,7 @@ void func_02097c7c(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, u8 a5) {
     func_02097cdc(a0, a1, a2, a3, a4, a5, 0);
 }
 
-void func_02097b58(s32 a0, struct Unk02097a2c *a1, u32 a2, u32 a3, s32 a4) {
+void func_02097b58(s32 a0, struct WaveData *a1, u32 a2, u32 a3, s32 a4) {
     u32 v1;
     s8 *v2;
     u32 v3;
@@ -45,7 +45,7 @@ void func_02097b58(s32 a0, struct Unk02097a2c *a1, u32 a2, u32 a3, s32 a4) {
     v1 = data_0213d1ac;
     v2 = (s8 *) a0 + 0xc;
     v3 = v1 / 0x28;
-    v4 = a1->mUnk_0c;
+    v4 = a1->mSamples;
     v5 = a2 / v3;
     v6 = v5 * v3;
     if (a2 >= a3) {
@@ -79,7 +79,7 @@ void func_02097b58(s32 a0, struct Unk02097a2c *a1, u32 a2, u32 a3, s32 a4) {
     } while (v6 < v7);
 }
 
-s32 func_02097ac0(s32 a0, s32 a1, s32 a2, const struct Unk02097a2c *a3) {
+s32 func_02097ac0(s32 a0, s32 a1, s32 a2, const struct WaveData *a3) {
     NNSSndArcBankInfo *v1;
     SNDBankData *v2;
     SNDInstData b0;
@@ -101,7 +101,7 @@ s32 func_02097ac0(s32 a0, s32 a1, s32 a2, const struct Unk02097a2c *a3) {
     return 1;
 }
 
-void func_02097a2c(struct Unk02097a2c *a0, s32 a1, u8 a2, s32 a3, s32 a4, s32 a5) {
+void func_02097a2c(struct WaveData *a0, s32 a1, u8 a2, s32 a3, s32 a4, s32 a5) {
     s32 v1;
     u32 v2;
 
@@ -123,12 +123,12 @@ void func_02097a2c(struct Unk02097a2c *a0, s32 a1, u8 a2, s32 a3, s32 a4, s32 a5
             v2 >>= 1;
             break;
     }
-    a0->mUnk_00 = a1;
-    a0->mUnk_01 = a2;
-    a0->mUnk_02 = a3;
-    a0->mUnk_04 = 0xffb0ff / a3;
-    a0->mUnk_06 = v1;
-    a0->mUnk_08 = v2;
+    a0->mFormat = a1;
+    a0->mIsLoop = a2;
+    a0->mRate = a3;
+    a0->mTimerPeriod = 0xffb0ff / a3;
+    a0->mLoopStart = v1;
+    a0->mLoopLength = v2;
     func_0208022c(a0, (v2 << 2) + 0xc);
 }
 

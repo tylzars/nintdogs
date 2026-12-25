@@ -1050,10 +1050,10 @@ s32 LoadField(void *args) {
             eventKind = soundSetup->mUnk_1a;
             switch (eventKind) {
                 case 2:
-                    func_020893f8(1);
+                    StartScreenSound(1);
                     break;
                 case 3:
-                    func_020893f8(2);
+                    StartScreenSound(2);
                     break;
             }
             break;

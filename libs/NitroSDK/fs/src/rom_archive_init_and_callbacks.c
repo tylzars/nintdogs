@@ -12,9 +12,9 @@ char gRomArchiveLabel[4] = "rom";
 u32 LoadArchive(FSArchive *arc, u8 *base, u32 fat, u32 fatSize, u32 fnt, u32 fntSize, FS_ARCHIVE_READ_FUNC read,
                 FS_ARCHIVE_WRITE_FUNC write);
 u32 fsi_default_dma_no;
-s32 func_02088610(FSArchive *a0, void *a1, u32 a2, u32 a3);
+s32 ReadDummyCallback(FSArchive *a0, void *a1, u32 a2, u32 a3);
 void CARD_Init(void);
-s32 func_020886a8(FSArchive *a0, const void *a1, u32 a2, u32 a3);
+s32 WriteDummyCallback(FSArchive *a0, const void *a1, u32 a2, u32 a3);
 u32 fsi_card_lock_id;
 FSResult FSi_ReadRomCallback(FSArchive *archive, void *dst, u32 src, u32 len);
 extern char gRomArchiveLabel[4];
@@ -46,7 +46,7 @@ void FSi_InitRom(u32 dmaNo) {
         fsi_ovt7.mData = -1;
         fsi_ovt7.mSize = 0;
         SetArchiveProc(&fsi_arc_rom, FSi_EmptyArchiveProc, -1);
-        LoadArchive(&fsi_arc_rom, 0, 0, 0, 0, 0, func_02088610, func_020886a8);
+        LoadArchive(&fsi_arc_rom, 0, 0, 0, 0, 0, ReadDummyCallback, WriteDummyCallback);
     } else {
         const CARDRomRegion *const v1 = GetNameTableRegion();
         const CARDRomRegion *const v2 = GetFileTableRegion();
@@ -55,7 +55,7 @@ void FSi_InitRom(u32 dmaNo) {
             return;
         }
         LoadArchive(&fsi_arc_rom, 0, v2->mOffset, v2->mLength, v1->mOffset, v1->mLength, FSi_ReadRomCallback,
-                    func_020886a8);
+                    WriteDummyCallback);
     }
 }
 
@@ -66,7 +66,7 @@ u32 SetDefaultFsDma(u32 dmaNo) {
 
     enabled = OS_DisableInterrupts();
     prevDmaNo = fsi_default_dma_no;
-    wasRunning = func_02087354(&fsi_arc_rom);
+    wasRunning = SuspendArchive(&fsi_arc_rom);
     fsi_default_dma_no = dmaNo;
     if (wasRunning != 0) {
         ResumeArchive(&fsi_arc_rom);

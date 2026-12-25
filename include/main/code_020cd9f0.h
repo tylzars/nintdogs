@@ -15,7 +15,7 @@ struct Unk020ce1d4;
 struct OptionSettings;
 struct DogSaveData;
 struct Unk02131554;
-struct Unk02154228;
+struct VoiceClip;
 
 struct Unk020cdfd4Z {
     /* 000 */ s32 pad_00[1];
@@ -47,8 +47,8 @@ s32 func_020cdf80(void);
 void func_020cdfd4(s32 a0);
 void func_020ce03c(struct DogSaveData *a0, s32 a1);
 struct DogSaveData *func_020ce084(s32 a0);
-void func_020ce0a8(struct Unk02154228 *a0);
-void func_020ce0e8(struct Unk02154228 *a0);
+void func_020ce0a8(struct VoiceClip *a0);
+void func_020ce0e8(struct VoiceClip *a0);
 void func_020ce118(struct Unk020ce174 *a0);
 struct Unk020ce154B *func_020ce154(s32 a0);
 void func_020ce174(struct Unk020ce174 *a0);

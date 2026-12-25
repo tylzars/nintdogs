@@ -1,7 +1,7 @@
 #include "file_command_handlers.h"
 
-void func_02087034(SyncReadParam *a0, void *a1, u32 a2);
-s32 func_020870e4(FSFile *a0, u32 a1);
+void CopyArchiveTableBytes(SyncReadParam *a0, void *a1, u32 a2);
+s32 TranslateCommand(FSFile *a0, u32 a1);
 
 s32 OpenFileFastCommand(FSFile *file) {
     u32 fatEntry[2];
@@ -15,11 +15,11 @@ s32 OpenFileFastCommand(FSFile *file) {
     }
     readParam.mArc = arc;
     readParam.mPos = arc->mFat + entryOffset;
-    func_02087034(&readParam, fatEntry, 8);
+    CopyArchiveTableBytes(&readParam, fatEntry, 8);
     file->mArg.w.mUnk_00 = fatEntry[0];
     file->mArg.w.mUnk_04 = fatEntry[1];
     file->mArg.w.mUnk_08 = fileId;
-    return func_020870e4(file, 7);
+    return TranslateCommand(file, 7);
 }
 
 s32 OpenFileDirectCommand(FSFile *file) {

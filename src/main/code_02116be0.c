@@ -162,11 +162,11 @@ void PlayRecordFromArm(struct ItemObject *item) {
                         if (player->mIsSoundPaused == 0) {
                             return;
                         }
-                        func_0208c550(0);
+                        PauseRecordSound(0);
                         player->mIsSoundPaused = FALSE;
                         return;
                     }
-                    func_02088fdc((s16) soundPos);
+                    StartVoiceRecording((s16) soundPos);
                     return;
                 }
             }
@@ -174,21 +174,21 @@ void PlayRecordFromArm(struct ItemObject *item) {
                 func_0208cdac(item->mStatus.mKind, (s16) soundPos);
                 return;
             }
-            func_02088fdc((s16) soundPos);
+            StartVoiceRecording((s16) soundPos);
             return;
         }
         if (player->mUseSeqSound != 0) {
-            func_0208ca3c();
+            StopRecordSoundNow();
             return;
         }
-        func_02088f38();
+        StopVoiceRecording();
         return;
     }
     if (player->mUseSeqSound != 0) {
-        func_0208ca3c();
+        StopRecordSoundNow();
         return;
     }
-    func_02088f38();
+    StopVoiceRecording();
 }
 
 // queues the graphics of the player once the 2D item scene is up

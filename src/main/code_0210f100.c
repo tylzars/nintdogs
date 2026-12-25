@@ -214,7 +214,8 @@ void UpdateDrivingCar(struct ItemObject *item) {
     if (work->mUnk_34 != 0) {
         velZ = item->mMotion.mVelocity.z;
         velX = item->mMotion.mVelocity.x;
-        func_0208b3dc(&item->mSound, 0xb, FX_Sqrt(MUL_FIXED12_ROUNDED(velX, velX) + MUL_FIXED12_ROUNDED(velZ, velZ)));
+        PlayItemSoundLoopValue(&item->mSound, 0xb,
+                               FX_Sqrt(MUL_FIXED12_ROUNDED(velX, velX) + MUL_FIXED12_ROUNDED(velZ, velZ)));
         work->mUnk_38 = 0xb;
     }
     position = &item->mMotion.mPos;
@@ -244,7 +245,7 @@ void UpdateDrivingCar(struct ItemObject *item) {
         if (soundSpeed <= 0) {
             soundSpeed = -soundSpeed;
         }
-        func_0208b3dc(player, sound, soundSpeed);
+        PlayItemSoundLoopValue(player, sound, soundSpeed);
     }
     func_020aff08(item, item->mRadius, NULL, NULL, func_020b1d6c(item->mStatus.mActiveFrames, item->mRadius),
                   BounceCarOffDog, SnapCarToFloor, NULL, (s32(*)()) BounceCarOffWall, NopGrabCar);

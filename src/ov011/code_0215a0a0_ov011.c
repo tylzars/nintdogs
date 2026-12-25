@@ -100,8 +100,8 @@ struct DogViewer *CreateDogViewer(struct Unk0207d42cB **heap) {
     viewer->mViewInputEnabled = TRUE;
     viewer->mTailAngleRow = 0;
     viewer->mTailJointIndex = 0;
-    func_0208a664(&viewer->mSound, 0, &viewer->mDog);
-    func_02089640(viewer->mSoundSetId);
+    InitDogSound(&viewer->mSound, 0, &viewer->mDog);
+    LoadAreaSound(viewer->mSoundSetId);
     return viewer;
 }
 
@@ -175,11 +175,11 @@ void *CreateDogViewerView3d(struct Unk0207d42cB **heap) {
         if (soundSlot < DOG_VIEWER_ALL_SOUND_SLOTS && slot != soundSlot) {
             slotAnim = 0;
         }
-        func_0208aa80(sound, slot, slotAnim, 0);
+        SetDogSoundAnim(sound, slot, slotAnim, 0);
     }
-    func_02089e1c(&gDogViewer->mSound);
+    ReleaseDogSound(&gDogViewer->mSound);
     dogViewer = gDogViewer;
-    func_0208a664(&dogViewer->mSound, 0, &dogViewer->mDog);
+    InitDogSound(&dogViewer->mSound, 0, &dogViewer->mDog);
     return view3d;
 }
 
@@ -232,7 +232,7 @@ static inline void SetDogViewerSoundAnim(s32 a0) {
         if (gDogViewer->mSoundSlot < DOG_VIEWER_ALL_SOUND_SLOTS && v3 != gDogViewer->mSoundSlot) {
             v4 = 0;
         }
-        func_0208aa80(v1, v3, v4, a0);
+        SetDogSoundAnim(v1, v3, v4, a0);
     }
 }
 
@@ -241,7 +241,7 @@ void UpdateDogViewer(void) {
     u16 prevAnim;
     u16 breed;
     s16 *angle;
-    const struct Unk0212c9dc *animInfo;
+    const struct DogAnimData *animInfo;
     struct DogViewerModel *model;
     struct NsbcaAnim *modelAnim;
     s32 i;
@@ -269,8 +269,8 @@ void UpdateDogViewer(void) {
                 gDogViewer->mDog.mVariant = 0;
             }
             StartDogArcLoad(loader, gDogViewer->mDog.mBreed, gDogViewer->mDog.mVariant);
-            func_02089e1c(&gDogViewer->mSound);
-            func_0208a664(&gDogViewer->mSound, 0, &gDogViewer->mDog);
+            ReleaseDogSound(&gDogViewer->mSound);
+            InitDogSound(&gDogViewer->mSound, 0, &gDogViewer->mDog);
             SetDogViewerSoundAnim(0);
         }
     }
@@ -281,7 +281,7 @@ void UpdateDogViewer(void) {
         gDogViewer->mPaused ^= 1;
     }
     if (gDogViewer->mPrevSoundSetId != gDogViewer->mSoundSetId) {
-        func_02089640(gDogViewer->mSoundSetId);
+        LoadAreaSound(gDogViewer->mSoundSetId);
         gDogViewer->mPrevSoundSetId = gDogViewer->mSoundSetId;
     }
     if (gDogViewer->mViewInputEnabled == 0) {
@@ -337,12 +337,12 @@ void UpdateDogViewer(void) {
     }
     if (loader->mUnk_94 != NULL && prevAnim != gDogViewer->mAnimIndex) {
         animInfo = &data_0212c9dc[gDogViewer->mAnimIndex];
-        if (animInfo->mUnk_06 == 0) {
+        if (animInfo->mIsInArchive == 0) {
             RequestDogAnim(gDogViewer->mDogLoader, 0, gDogViewer->mAnimIndex);
         } else {
             model = gDogViewer->mDogLoader->mUnk_94;
             modelAnim = model->mModelObject.mNsbcaAnims;
-            snprintf(path, 0x40, gKeepNsbcaPathFormat, animInfo->mUnk_00);
+            snprintf(path, 0x40, gKeepNsbcaPathFormat, animInfo->mFileName);
             func_020ca7c8(&model->mModelObject, FindDogKeepEntry(path));
             SetDogViewerSoundAnim(0);
             modelAnim->mUnk_14.mUnk_00 = 0;
@@ -357,7 +357,7 @@ void UpdateDogViewer(void) {
         for (i = 0; i < DOG_VIEWER_SOUND_SLOT_COUNT; i++) {
             frames[i] = anims->mUnk_14.mFrameIndex;
         }
-        func_0208a824(&gDogViewer->mSound, NULL, frames, gDogViewer->mUnk_86e);
+        UpdateDogAnimSound(&gDogViewer->mSound, NULL, frames, gDogViewer->mUnk_86e);
     }
 }
 

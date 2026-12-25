@@ -7,15 +7,15 @@
 
 struct Unk020978b8B;
 struct Unk020ca3a8;
-struct Unk02154228;
+struct VoiceClip;
 struct NNSSndSeqPlayer;
-struct Unk0215422c;
+struct SoundWork;
 
-struct Unk02154228 {
+struct VoiceClip {
     /* 0000 */ s32 pad_00[3];
-    /* 000c */ struct Unk020978b8B mUnk_0c;
+    /* 000c */ struct Unk020978b8B mDecoderState;
     /* 0010 */ s32 pad_10[5000];
-    /* 4e30 */ s16 mUnk_4e30;
+    /* 4e30 */ s16 mIsRecorded;
     /* 4e32 */ u8 pad_4e32[0x6];
 };
 
@@ -24,94 +24,94 @@ struct SndHeapLevels {
     /* a */ u16 mTopLevel;
 };
 
-struct Unk0215422c {
-    /* 00 */ NNSSndHeap *mUnk_00;
-    /* 04 */ NNSSndHeap *mUnk_04;
+struct SoundWork {
+    /* 00 */ NNSSndHeap *mHeap;
+    /* 04 */ NNSSndHeap *mSubHeap;
     /* 08 */ struct SndHeapLevels mUnk_08;
-    /* 14 */ s16 mUnk_14;
-    /* 16 */ s16 mUnk_16;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ struct NNSSndSeqPlayer *mUnk_20;
-    /* 24 */ s16 mUnk_24;
+    /* 14 */ s16 mBaseHeapLevel;
+    /* 16 */ s16 mSeqHeapLevel;
+    /* 18 */ u16 mAreaId;
+    /* 1a */ u16 mAnimTrackIndex;
+    /* 1c */ s32 mIsMuted;
+    /* 20 */ struct NNSSndSeqPlayer *mScreenOffPlayer;
+    /* 24 */ s16 mScreenOffDogIndex;
     /* 26 */ u8 pad_26[0x2];
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ u16 mUnk_3c;
-    /* 3e */ s16 mUnk_3e;
+    /* 28 */ s32 mIsVoiceRecorded;
+    /* 2c */ s32 mIsRecordingVoice;
+    /* 30 */ s32 mUsePartnerVoice;
+    /* 34 */ s32 mIsVoiceErased;
+    /* 38 */ s32 mIsChimeLocked;
+    /* 3c */ u16 mChimeFrames;
+    /* 3e */ s16 mScreenSoundKind;
     /* 40 */ s32 mUnk_40;
 };
 
-extern struct Unk02154228 *data_02154224;
-extern struct Unk02154228 *data_02154228;
-extern struct Unk0215422c data_0215422c;
+extern struct VoiceClip *gPartnerVoice;
+extern struct VoiceClip *gVoice;
+extern struct SoundWork gSoundWork;
 
-s32 func_02088dd0(void);
-void func_02088df0(void);
-s32 func_02088e24(void);
-s32 func_02088e78(void);
-s32 func_02088ecc(void);
+BOOL TryLockChime(void);
+void StopPartnerVoice(void);
+BOOL PlayMessageVoice(void);
+BOOL PlayFriendInfoVoice(void);
+s32 IsVoiceRecorded(void);
 
 #include "code_02070c3c.h"
 #include "data_02129424.h"
 #include "data_0212941c.h"
 
-struct Unk02097a2c;
-struct Unk02154300;
+struct WaveData;
+struct ItemSoundWork;
 struct Unk0215433c;
 struct Unk02154350;
 
-struct Unk02097a2c {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s8 mUnk_0c[5];
+struct WaveData {
+    /* 0 */ u8 mFormat;
+    /* 1 */ u8 mIsLoop;
+    /* 2 */ u16 mRate;
+    /* 4 */ u16 mTimerPeriod;
+    /* 6 */ u16 mLoopStart;
+    /* 8 */ s32 mLoopLength;
+    /* c */ s8 mSamples[5];
 };
 
-struct Unk02154300 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ s16 mUnk_04;
+struct ItemSoundWork {
+    /* 00 */ s16 mRecordKind;
+    /* 02 */ s16 mPianoInstrument;
+    /* 04 */ s16 mSetupKind;
     /* 06 */ s16 mUnk_06;
-    /* 08 */ struct NNSSndSeqPlayer *mUnk_08;
-    /* 0c */ struct NNSSndSeqPlayer *mUnk_0c;
-    /* 10 */ struct Unk02097a2c *mUnk_10;
-    /* 14 */ Vec3 mUnk_14;
+    /* 08 */ struct NNSSndSeqPlayer *mPosPlayer;
+    /* 0c */ struct NNSSndSeqPlayer *mVariablePosPlayer;
+    /* 10 */ struct WaveData *mMicBuffer;
+    /* 14 */ Vec3 mPos;
     /* 20 */ s32 pad_20[1];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ u32 mUnk_2c;
+    /* 24 */ s32 mIsHeldSoundOn;
+    /* 28 */ s32 mHeldValue;
+    /* 2c */ u32 mHeldFrames;
 };
 
-extern struct Unk02097a2c *data_021542fc;
-extern struct Unk02154300 data_02154300;
+extern struct WaveData *gVoiceWave;
+extern struct ItemSoundWork gItemSoundWork;
 
-void func_02088ee4(void);
-void func_02088f38(void);
-s32 func_02088f64(void);
-struct Unk0215422c *func_02088f90(void);
-struct Unk02154228 *func_02088fa4(void);
-void func_02088fdc(s32 a0);
-s32 func_02089050(void);
-s32 func_02089098(void);
-void func_020890f8(void);
-void func_02089150(s32 a0);
-void func_0208920c(s32 a0);
-s32 func_02089240(void);
-void func_02089248(void);
-s32 func_0208927c(s32 a0);
-s32 func_02089348(s32 a0);
-void func_02089388(void);
-void func_020893f8(s32 a0);
-void func_02089640(s32 a0);
-void func_02089a24(s32 a0, void *a1);
+void EraseVoice(void);
+void StopVoiceRecording(void);
+s32 GetActiveVoice(void);
+struct SoundWork *UsePartnerVoice(void);
+struct VoiceClip *GetChangedVoice(void);
+void StartVoiceRecording(s32 position);
+BOOL IsScreenOffSoundPlaying(void);
+s32 PlayScreenOffDogSound(void);
+void UnmuteSound(void);
+void MuteSound(s32 fadeFrames);
+void StopBackgroundSounds(s32 fadeFrames);
+s32 NopSound(void);
+void ResetSoundSubHeap(void);
+BOOL RestoreSoundHeapLevel(s32 level);
+s32 SaveSoundHeapLevel(s32 level);
+void UpdateSound(void);
+void StartScreenSound(s32 kind);
+void LoadAreaSound(s32 areaId);
+void LoadSoundGroup(s32 groupNo, void *heap);
 
 #include "code_02071e20.h"
 
@@ -119,103 +119,103 @@ struct Unk0207d42cB;
 struct Unk02089ccc;
 struct DogSoundEmitter;
 struct SoundEmitter;
-struct Unk021544dc;
+struct TuneRecorder;
 
-struct Unk021544dc {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ struct Unk0204474c mUnk_04[16];
-    /* 44 */ struct Unk0204474c mUnk_44[16];
-    /* 84 */ s32 mUnk_84;
-    /* 88 */ s16 mUnk_88;
-    /* 8a */ s16 mUnk_8a;
-    /* 8c */ s32 mUnk_8c;
-    /* 90 */ s32 mUnk_90;
-    /* 94 */ s32 mUnk_94;
-    /* 98 */ s32 mUnk_98;
+struct TuneRecorder {
+    /* 00 */ s16 mDogIndex;
+    /* 02 */ s16 mPrevDogIndex;
+    /* 04 */ struct Unk0204474c mNotes[16];
+    /* 44 */ struct Unk0204474c mLastNotes[16];
+    /* 84 */ s32 mGapFrames;
+    /* 88 */ s16 mNoteCount;
+    /* 8a */ s16 mShortGapCount;
+    /* 8c */ s32 mIsRecording;
+    /* 90 */ s32 mPendingFrames;
+    /* 94 */ s32 mIsTunePending;
+    /* 98 */ s32 mIsUnrecognizedTune;
 };
 
-extern const s16 data_02129378[];
-extern u16 data_0213ce90;
-extern NNSSndArc data_02154270;
+extern const s16 gDogAnimVolumes[];
+extern u16 gDogTrackMask;
+extern NNSSndArc gSoundArc;
 
-void func_02089a4c(struct Unk0207d42cB **a0);
+void InitSound(struct Unk0207d42cB **parentHeap);
 
 struct DogSaveData;
-struct Unk0208a824B;
-struct Unk0208a824C;
-struct Unk021293b0;
-struct Unk0212c9dc;
+struct AnimSoundTrack;
+struct AnimSoundEvent;
+struct DogVoiceRow;
+struct DogAnimData;
 
-struct Unk0208a824C {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
+struct AnimSoundEvent {
+    /* 0 */ s32 mSoundIndex;
+    /* 4 */ s32 mEventFrameIndex;
 };
 
-struct Unk0208a824B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ struct Unk0208a824C mUnk_04[];
+struct AnimSoundTrack {
+    /* 0 */ s32 mCount;
+    /* 4 */ struct AnimSoundEvent mEvents[];
 };
 
-struct Unk021293b0 {
-    /* 0 */ u8 mUnk_00[4];
+struct DogVoiceRow {
+    /* 0 */ u8 mVoices[4];
 };
 
-struct Unk0212c9dc {
-    /* 0 */ char *mUnk_00;
+struct DogAnimData {
+    /* 0 */ char *mFileName;
     /* 4 */ u8 mUnk_04;
     /* 5 */ u8 mUnk_05;
-    /* 6 */ u8 mUnk_06;
+    /* 6 */ u8 mIsInArchive;
     /* 7 */ u8 pad_07;
-    /* 8 */ u8 mUnk_08[4];
-    /* c */ const struct Unk0208a824B *mUnk_0c[3];
+    /* 8 */ u8 mTailPoseIndices[4];
+    /* c */ const struct AnimSoundTrack *mSoundTracks[3];
 };
 
-extern const u8 data_0212938c[];
-extern const struct Unk021293b0 data_021293b0[];
+extern const u8 gDogSoundSets[];
+extern const struct DogVoiceRow gDogBreedVoices[];
 
 #include "data_02129424.h"
 #include "data_0212941c.h"
 #include "code_02070c3c.h"
 
-extern u16 data_0213ce94;
+extern u16 gItemTrackMask;
 
-struct Unk0208bad4D;
-struct Unk0208c298;
+struct ItemSoundKind;
+struct SoundScale;
 
-struct Unk0208c298 {
-    /* 0 */ s8 mUnk_00;
-    /* 1 */ s8 mUnk_01;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ s16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
+struct SoundScale {
+    /* 0 */ s8 mVolumeShift;
+    /* 1 */ s8 mPitchShift;
+    /* 2 */ s16 mVolumeBase;
+    /* 4 */ s16 mPitchBase;
+    /* 6 */ u16 mMinValue;
 };
 
-struct Unk0208bad4D {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ struct Unk0208c298 mUnk_08[];
+struct ItemSoundKind {
+    /* 0 */ u8 mGroupNo;
+    /* 1 */ u8 mSeqArcNo;
+    /* 2 */ s16 mSeqNo;
+    /* 4 */ s32 mRecordLength;
+    /* 8 */ struct SoundScale mScales[];
 };
 
-struct Unk02091784;
-struct Unk02091784B;
+struct MusicBoxData;
+struct MusicBoxNote;
 
-struct Unk02091784B {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ s16 mUnk_04;
+struct MusicBoxNote {
+    /* 0 */ u16 mDuration;
+    /* 2 */ s16 mKey;
+    /* 4 */ s16 mVolume;
     /* 6 */ s16 mUnk_06;
 };
 
-struct Unk02091784 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ struct Unk02091784B mUnk_04[1];
+struct MusicBoxData {
+    /* 0 */ s32 mNoteCount;
+    /* 4 */ struct MusicBoxNote mNotes[1];
 };
 
-extern const s32 data_02129374;
-extern u8 data_0213ce98[];
+extern const s32 gKeepSoundAreaMask;
+extern u8 gPitchCentPath[];
 
 extern struct Unk0215433c data_0215433c;
 extern struct Unk02154350 data_02154350;

@@ -100,5 +100,5 @@ s32 UpdateField(void) {
     if (keyBits == 0) {
         return keyBits;
     }
-    return func_02089240();
+    return NopSound();
 }

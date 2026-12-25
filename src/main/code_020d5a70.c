@@ -97,7 +97,7 @@ void InitGame(void) {
     InitSaveSystem(heap);
     CreateSleepState(heap);
     InitMicRecognizer(heap);
-    func_02089a4c(heap);
+    InitSound(heap);
     func_02006074(heap, gDbgfontNcgrPath, gDbgfontNclrPath);
     func_02065194(0x14);
     NNS_G3dGeUseFastDma(1);

@@ -7,7 +7,7 @@ extern FSArchive fsi_arc_rom;
 BOOL FS_CloseFile(FSFile *file);
 void InitFile(FSFile *file);
 u32 OpenFileDirect(FSFile *file, FSArchive *arc, u32 start, u32 end, u32 fileId);
-s32 func_02087e70(FSFile *a0, void *a1, s32 a2);
+s32 FS_ReadFile(FSFile *a0, void *a1, s32 a2);
 u32 OpenFileFast(FSFile *file, FSFileID fileId);
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 extern OverlayTableImage fsi_ovt7;
@@ -65,7 +65,7 @@ u32 LoadOverlayInfoCore(FSOverlayInfo *info, u32 selector, u32 index, FSArchive 
     if (OpenFileDirect(&file, arc, v0 + off, v0 + v1, -1) == 0) {
         return 0;
     }
-    if (func_02087e70(&file, info, 0x20) != 0x20) {
+    if (FS_ReadFile(&file, info, 0x20) != 0x20) {
         FS_CloseFile(&file);
         return 0;
     }
@@ -126,7 +126,7 @@ u32 LoadOverlayImage(FSOverlayInfo *info) {
     }
     binarySize = FSi_GetOverlayBinarySize(info);
     FS_ClearOverlayImage(info);
-    if (binarySize != func_02087e70(&file, info->mRamAddress, binarySize)) {
+    if (binarySize != FS_ReadFile(&file, info->mRamAddress, binarySize)) {
         FS_CloseFile(&file);
         return 0;
     }

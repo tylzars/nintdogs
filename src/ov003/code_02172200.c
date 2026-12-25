@@ -43,7 +43,7 @@ s32 func_ov003_021729a4(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
         a0->mWinkKind = 4;
         v6 = a0->mStateValue;
         if (v6 == 0x54 || v6 == 0x48 || v6 == 0x3c) {
-            func_0208a2b4(&a0->mSound, -2, 0);
+            PlayDogEventSound(&a0->mSound, -2, 0);
         }
         if (a0->mStateValue == 0x28) {
             func_0200925c(a0, 0x12, 3);

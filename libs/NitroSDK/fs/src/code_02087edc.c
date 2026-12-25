@@ -4,28 +4,28 @@
 #include "code_020879f4.h"
 #include "sound_archive_open_and_lookup.h"
 
-BOOL func_02087edc(FSFile *a0) {
-    s32 v1;
-    u32 v2;
-    s32 v3;
-    s32 v4;
+BOOL FS_WaitAsync(FSFile *file) {
+    s32 needsRun;
+    u32 enabled;
+    s32 isBusy;
+    s32 isStillBusy;
 
-    v1 = 0;
-    v2 = OS_DisableInterrupts();
-    v3 = (a0->mStat & 1) != 0;
-    if (v3 != 0) {
-        v1 = a0->mArc->mList.mNext != a0;
-        if (v1 != 0) {
-            a0->mStat |= 4;
+    needsRun = 0;
+    enabled = OS_DisableInterrupts();
+    isBusy = (file->mStat & 1) != 0;
+    if (isBusy != 0) {
+        needsRun = file->mArc->mList.mNext != file;
+        if (needsRun != 0) {
+            file->mStat |= 4;
         }
         do {
-            SleepThread(&a0->mQueue);
-            v4 = (a0->mStat & 1) != 0;
-        } while (v4 != 0);
+            SleepThread(&file->mQueue);
+            isStillBusy = (file->mStat & 1) != 0;
+        } while (isStillBusy != 0);
     }
-    OS_RestoreInterrupts(v2);
-    if (v1 != 0) {
-        return FSi_ExecuteSyncCommand(a0);
+    OS_RestoreInterrupts(enabled);
+    if (needsRun != 0) {
+        return FSi_ExecuteSyncCommand(file);
     }
-    return a0->mError == 0;
+    return file->mError == 0;
 }

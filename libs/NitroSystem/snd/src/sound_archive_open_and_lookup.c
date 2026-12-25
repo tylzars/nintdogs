@@ -2,7 +2,7 @@
 
 NNSSndArc *sCurrent;
 u32 SeekFile(FSFile *file, s32 offset, s32 mode);
-s32 func_02087e70(FSFile *a0, void *a1, s32 a2);
+s32 FS_ReadFile(FSFile *a0, void *a1, s32 a2);
 
 NNSSndArcSeqInfo *ArcGetSeqInfo(s32 seqNo) {
     NNSSndArc *arc = sCurrent;
@@ -156,7 +156,7 @@ s32 ArcReadFile(u32 fileId, void *buffer, u32 size, u32 offset) {
     if (SeekFile(&arc->mFile, entry->mOffset + offset, 0) == 0) {
         return -1;
     }
-    return func_02087e70(&arc->mFile, buffer, size);
+    return FS_ReadFile(&arc->mFile, buffer, size);
 }
 
 void *ArcGetFileAddress(u32 fileId) {

@@ -300,11 +300,11 @@ void RunScreenOffLoop(void) {
                     func_0208feac();
                     break;
                 case 2:
-                    func_02089098();
+                    PlayScreenOffDogSound();
                     break;
             }
             wakeReason = 0;
-            if (func_02089050() == 0) {
+            if (IsScreenOffSoundPlaying() == 0) {
                 DisableLcd();
                 isLcdOn = 0;
             }
@@ -387,7 +387,7 @@ void UpdateSleep(void) {
             setup = gFieldSetup;
             kind = setup != NULL ? setup->mUnk_00 : 0xfff;
             delayFrames = kind == 0 ? 0xb4 : 0x3c;
-            func_02089150(delayFrames);
+            MuteSound(delayFrames);
             system = data_0214d750;
             func_020cd624(&gSleepState->mSleepStamp, &system->mUnk_1c, &system->mUnk_2c);
             if (gDogManager == NULL) {
@@ -427,7 +427,7 @@ void UpdateSleep(void) {
             if (gDogManager != NULL) {
                 SetupDogsAfterSleep();
             }
-            func_020890f8();
+            UnmuteSound();
             return;
     }
 }

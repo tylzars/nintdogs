@@ -226,9 +226,9 @@ void func_020a74b8(struct ItemObject *a0) {
         v21 = func_020a5fcc();
         if (v21 != 0 && func_020a74b8_inline2(a0->mStatus.mKind) && a0->mItemIndex == 0) {
             ComputeViewPos(v21, &a0->mMotion.mPos, &b4);
-            func_0208ad24(&a0->mSound, &b4);
+            UpdateItemSound(&a0->mSound, &b4);
         } else {
-            func_0208ad24(&a0->mSound, 0);
+            UpdateItemSound(&a0->mSound, 0);
         }
     }
     a0->mContactFlags = 0;
@@ -335,7 +335,7 @@ void func_020a72f0(struct Unk020a72f0 *a0) {
     a0->mUnk_190.mUnk_74[1] = 0;
     a0->mUnk_190.mUnk_74[2] = 0;
     a0->mUnk_190.mUnk_84 = 0;
-    func_0208abf8(&a0->mUnk_190);
+    ReleaseItemSound(&a0->mUnk_190);
     v4 = a0->mUnk_190B.mUnk_50[0];
     if (!v4) {
         return;

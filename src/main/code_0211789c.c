@@ -111,7 +111,7 @@ void UpdateMBoxAnim(struct ItemObject *item) {
     if (angleDelta < -0x80000) {
         angleDelta += 0x100000;
     }
-    func_0208b3dc(&item->mSound, 0, angleDelta >> 5);
+    PlayItemSoundLoopValue(&item->mSound, 0, angleDelta >> 5);
     work->mPrevHandleAngle = work->mHandleAngle;
 }
 
@@ -282,5 +282,5 @@ void UpdateMBoxState(struct ItemObject *item) {
 }
 
 void UpdateMBoxSound(struct ItemObject *item) {
-    func_0208ad24(&item->mSound, NULL);
+    UpdateItemSound(&item->mSound, NULL);
 }

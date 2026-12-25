@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-void func_020886fc(void *a0);
+void OnRomReadDone(void *arc);

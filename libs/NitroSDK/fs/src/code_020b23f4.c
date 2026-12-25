@@ -122,7 +122,7 @@ void func_020b27dc(struct ItemObject *a0) {
         return;
     }
     func_020afbf4(a0);
-    func_0208b9c8(&a0->mSound, 5);
+    PlayItemSound(&a0->mSound, 5);
 }
 
 void func_020b2748(struct ItemObject *a0, s32 a1) {
@@ -139,7 +139,7 @@ void func_020b2748(struct ItemObject *a0, s32 a1) {
         return;
     }
     func_020afbf4(a0);
-    func_0208b9c8(&a0->mSound, 5);
+    PlayItemSound(&a0->mSound, 5);
 }
 
 void func_020b26f0(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
@@ -178,7 +178,7 @@ void func_020b257c(struct ItemObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5
     func_020afbc4(a0);
     v5 = a6;
     if (v5 >= 0) {
-        v5 = func_0208b948(&a0->mSound, a6, VEC_Mag(&a0->mMotion.mVelocity));
+        v5 = PlayItemSoundValue(&a0->mSound, a6, VEC_Mag(&a0->mMotion.mVelocity));
     }
     SetAllDogOnceFlags(v5);
 }

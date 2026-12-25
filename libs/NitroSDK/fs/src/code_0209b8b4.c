@@ -131,7 +131,7 @@ void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
                         AddItem(&itemKey, (s16) scene->mQuantity);
                     }
                     OrderInterior(itemKey.mUnk_02);
-                    func_0208920c(0x1e);
+                    StopBackgroundSounds(0x1e);
                     params->mExitRequested = TRUE;
                     scene->mState = -1;
                     return;

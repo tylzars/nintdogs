@@ -62,7 +62,7 @@ void func_02096eac(struct Unk02158ac4 *a0, s32 a1, s32 a2) {
 
     func_02094d24(a0, a1);
     data_02154608 = NNS_FndAllocFromExpHeapEx(data_021545e0, 0xbb8c, 4);
-    data_0215465c = (s16 *) &data_02154608->mUnk_0c;
+    data_0215465c = (s16 *) &data_02154608->mSamples;
     func_02070efc(&data_0215460c);
     for (i = 0; i < 3; i++) {
         func_02094c80(&data_02154664[i]);
@@ -324,7 +324,7 @@ u32 data_02154640;
 s16 *data_0215461c;
 s16 *data_02154618;
 s16 *data_0215462c;
-struct Unk02097a2c *data_02154608;
+struct WaveData *data_02154608;
 struct NNSSndSeqPlayer *data_0215460c;
 
 s16 *data_02154604;

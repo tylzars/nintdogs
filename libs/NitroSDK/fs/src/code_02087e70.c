@@ -5,10 +5,10 @@
 #include "code_02087f84.h"
 #include "sound_archive_open_and_lookup.h"
 
-void func_02087e80(void *a0, void *a1, s32 a2) {
-    ReadFileCore(a0, a1, a2, 1);
+void FS_ReadFileAsync(void *file, void *dst, s32 length) {
+    ReadFileCore(file, dst, length, 1);
 }
 
-s32 func_02087e70(FSFile *a0, void *a1, s32 a2) {
-    return ReadFileCore(a0, a1, a2, 0);
+s32 FS_ReadFile(FSFile *file, void *dst, s32 length) {
+    return ReadFileCore(file, dst, length, 0);
 }

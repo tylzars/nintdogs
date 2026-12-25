@@ -133,10 +133,10 @@ s32 RunField(void *args) {
     result = modeWork->mUnk_18;
     if (gFieldSetup->mUnk_00 == 0x8003) {
         func_02003c90(0x5a);
-        func_0208920c(0x5a);
+        StopBackgroundSounds(0x5a);
     } else {
         func_02003c90(0x1e);
-        func_0208920c(0x1e);
+        StopBackgroundSounds(0x1e);
     }
     kind = gFieldSetup->mUnk_00;
     switch (kind) {
@@ -218,7 +218,7 @@ void ReleaseColorSelectDogs(void) {
             ClearDogPointer((s8) index);
         }
     }
-    func_02089dd0();
+    RestoreAreaHeapLevel();
 }
 
 void MoveDogToHotel(s32 dogIndex) {
@@ -367,7 +367,7 @@ void ReleaseHotelSelectDogs(void) {
             ClearDogPointer((s8) index);
         }
     }
-    func_02089dd0();
+    RestoreAreaHeapLevel();
 }
 
 s32 NopCardRemoval(void) {
@@ -396,7 +396,7 @@ void UpdateFrameStart(void) {
 
 void UpdateBeforeVBlank(void) {
     UpdateMessageWindow();
-    func_02089388();
+    UpdateSound();
     if (gBlockExchange != NULL) {
         UpdateBlockExchange();
     }

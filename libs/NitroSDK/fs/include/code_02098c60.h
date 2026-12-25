@@ -3,15 +3,15 @@
 #include "types.h"
 #include "code_020976e8.h"
 
-struct Unk02097a2c;
-struct Unk02154228;
+struct WaveData;
+struct VoiceClip;
 struct Unk021545d8;
 
 extern u32 data_0213d1a8;
 extern s8 *data_02154e20;
 extern struct Unk020978b8B data_02154e24;
 extern s8 *data_02154e28;
-extern struct Unk02097a2c *data_02154e2c;
+extern struct WaveData *data_02154e2c;
 extern s32 data_02154e30;
 extern s32 data_02154e34;
 extern s32 data_02154e38;
@@ -31,6 +31,6 @@ void func_02098c60(u32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_02098e24(void);
 void func_02099120(void);
 void func_02099164(void);
-void func_020992dc(struct Unk02097a2c *a0, struct Unk02154228 *a1, s32 a2, s32 a3);
+void func_020992dc(struct WaveData *a0, struct VoiceClip *a1, s32 a2, s32 a3);
 void func_02099544(s32 a0);
 void func_02099630(void);

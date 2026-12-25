@@ -619,4 +619,4 @@ extern char data_021429cc[];
 extern char data_021429dc[];
 extern char data_021429ec[];
 extern char data_021429fc[];
-extern const struct Unk0212c9dc data_0212c9dc[];
+extern const struct DogAnimData data_0212c9dc[];

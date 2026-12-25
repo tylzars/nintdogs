@@ -163,7 +163,7 @@ void UpdateRecycleGroupSceneMain(struct RecycleGroupScene *scene) {
             if (gConsole->mKeepPressDone != 1) {
                 return;
             }
-            func_0208920c(0x1e);
+            StopBackgroundSounds(0x1e);
             params->mExitRequested = TRUE;
             return;
     }

@@ -187,7 +187,7 @@ void ApplyNetPartnerData(struct Unk020e4538 *work) {
     u8 *address;
     s32 senderKind;
     struct Unk020c8d14 *profile;
-    struct Unk02154228 *voice;
+    struct VoiceClip *voice;
     s32 trickIndex;
     struct DogSaveData *dogData;
     struct Unk020e565c *data;
@@ -209,15 +209,15 @@ void ApplyNetPartnerData(struct Unk020e4538 *work) {
     }
     func_020cd9f0(GetNetDataOwnerProfile(data_02159e74->mUnk_1c));
     data = data_02159e74->mUnk_1c;
-    if (data->mUnk_26b8.mUnk_4e30 != 0) {
-        voice = data_02154224;
+    if (data->mUnk_26b8.mIsRecorded != 0) {
+        voice = gPartnerVoice;
         SetLastProfileId(&GetNetDataOwnerProfile(data)->mUnk_00.mUnk_00);
         CopyNetDataVoice(voice, data);
-        func_02088f90();
+        UsePartnerVoice();
     }
     args = work->mUnk_1c;
     if (args) {
-        args->mUnk_04 = data->mUnk_26b8.mUnk_4e30;
+        args->mUnk_04 = data->mUnk_26b8.mIsRecorded;
     }
     profile = &GetNetDataOwnerProfile(data_02159e74->mUnk_1c)->mUnk_00.mUnk_00;
     address = GetNetDataMacAddress(data_02159e74->mUnk_1c);

@@ -246,7 +246,7 @@ s32 func_020c83b8(struct Unk02159e0c *a0, u16 a1, s32 a2, s32 a3) {
         if (FS_OpenFile(&v8->mUnk_00, b16) != 0) {
             v14 = v8->mUnk_00.mProp.w.mUnk_08 - v8->mUnk_00.mProp.w.mUnk_04;
             v15 = func_02003850(a0->mUnk_28, ((v14 + 0xf) & ~0xf) + 0x60, 0x10);
-            func_02087e80(&v8->mUnk_00, v15 + 0x60, v14);
+            FS_ReadFileAsync(&v8->mUnk_00, v15 + 0x60, v14);
             v8->mUnk_48 = (FSArchive *) v15;
             v2 = 1;
         }

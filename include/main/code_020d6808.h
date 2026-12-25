@@ -207,7 +207,7 @@ struct Unk020e565c {
     /* 2150 */ u8 pad_2150[0x4c0];
     /* 2610 */ struct Unk020e85f4B mUnk_2610;
     /* 2614 */ struct FriendProfile mUnk_2614;
-    /* 26b8 */ struct Unk02154228 mUnk_26b8;
+    /* 26b8 */ struct VoiceClip mUnk_26b8;
     /* 74f0 */ s16 mUnk_74f0;
     /* 74f2 */ u8 mUnk_74f2[0x4];
 };

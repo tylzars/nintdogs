@@ -1,38 +1,40 @@
 #include "code_02088380.h"
 
-void func_020883c8(FSFile *a0) {
-    FSFile *v1;
-    FSFile *v2;
+// Takes the file out of the list it is in
+void RemoveFileLink(FSFile *file) {
+    FSFile *prev;
+    FSFile *next;
 
-    v1 = a0->mLink.mPrev;
-    v2 = a0->mLink.mNext;
-    if (v1) {
-        v1->mLink.mNext = v2;
+    prev = file->mLink.mPrev;
+    next = file->mLink.mNext;
+    if (prev) {
+        prev->mLink.mNext = next;
     }
-    if (v2) {
-        v2->mLink.mPrev = v1;
+    if (next) {
+        next->mLink.mPrev = prev;
     }
-    a0->mLink.mPrev = 0;
-    a0->mLink.mNext = a0->mLink.mPrev;
+    file->mLink.mPrev = 0;
+    file->mLink.mNext = file->mLink.mPrev;
 }
 
-void func_02088380(FSFile *a0, FSFile *a1) {
-    FSFile *v1;
-    FSFile *v2;
-    FSFile *v3;
+// Moves the file to the end of the list
+void AppendFileLink(FSFile *file, FSFile *list) {
+    FSFile *prev;
+    FSFile *next;
+    FSFile *node;
 
-    v1 = a0->mLink.mPrev;
-    v2 = a0->mLink.mNext;
-    if (v1) {
-        v1->mLink.mNext = v2;
+    prev = file->mLink.mPrev;
+    next = file->mLink.mNext;
+    if (prev) {
+        prev->mLink.mNext = next;
     }
-    if (v2) {
-        v2->mLink.mPrev = v1;
+    if (next) {
+        next->mLink.mPrev = prev;
     }
-    for (v3 = a1->mLink.mNext; v3; v3 = v3->mLink.mNext) {
-        a1 = v3;
+    for (node = list->mLink.mNext; node; node = node->mLink.mNext) {
+        list = node;
     }
-    a1->mLink.mNext = a0;
-    a0->mLink.mPrev = a1;
-    a0->mLink.mNext = 0;
+    list->mLink.mNext = file;
+    file->mLink.mPrev = list;
+    file->mLink.mNext = 0;
 }

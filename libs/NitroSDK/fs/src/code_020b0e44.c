@@ -119,7 +119,7 @@ void func_020b15c0(struct ItemObject *a0, Vec3 *a1, s32 a2) {
     if (v5 <= 0) {
         v5 = -v5;
     }
-    func_0208b948(&a0->mSound, 2, v5 + v4);
+    PlayItemSoundValue(&a0->mSound, 2, v5 + v4);
 }
 
 void func_020b1428(struct ItemObject *a0, Vec3 *a1, s32 a2, s32 a3, s32 a4) {
@@ -162,7 +162,7 @@ void func_020b1428(struct ItemObject *a0, Vec3 *a1, s32 a2, s32 a3, s32 a4) {
         if (v2 <= 0) {
             v2 = -v2;
         }
-        func_0208b948(&a0->mSound, 0, v2);
+        PlayItemSoundValue(&a0->mSound, 0, v2);
     }
     v3 = a0->mMotion.mVelocity.y;
     v4 = v3 > 0 ? v3 : -v3;
@@ -230,7 +230,7 @@ void func_020b1314(struct ItemObject *a0, Vec3 *a1, s32 a2, s32 a3, s32 a4) {
     if (v8 <= 0) {
         v8 = -v8;
     }
-    func_0208b948(v9, 0, v8);
+    PlayItemSoundValue(v9, 0, v8);
 }
 
 void func_020b114c(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2, s32 a3, s32 a4, s32 a5) {
@@ -290,7 +290,7 @@ void func_020b114c(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2, s32
             if (v7 <= 0) {
                 v7 = -v7;
             }
-            func_0208b948(v8, 0, v7);
+            PlayItemSoundValue(v8, 0, v7);
         }
         v9 = a0->mMotion.mVelocity.y;
         a0->mMotion.mVelocity.y = -MUL_FIXED12_ROUNDED(v9, a3);
@@ -321,7 +321,7 @@ void func_020b103c(struct ItemObject *a0, Vec3 *a1, s32 a2, s32 a3) {
     }
     v3 = v2 + v1;
     if (a3 >= 0) {
-        func_0208b948(&a0->mSound, 1, v3);
+        PlayItemSoundValue(&a0->mSound, 1, v3);
     }
     v4 = &a0->mMotion.mPos;
     v5 = a2 - 0x400;

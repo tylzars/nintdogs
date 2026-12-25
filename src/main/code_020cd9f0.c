@@ -43,11 +43,11 @@ void func_020ce118(struct Unk020ce174 *a0) {
     v1->mDirtyFlags |= 1;
 }
 
-void func_020ce0e8(struct Unk02154228 *a0) {
+void func_020ce0e8(struct VoiceClip *a0) {
     MIi_CpuCopy16(&gSaveData->mUnk_14dc->mUnk_04, a0, 0x4e38);
 }
 
-void func_020ce0a8(struct Unk02154228 *a0) {
+void func_020ce0a8(struct VoiceClip *a0) {
     struct Unk020ce0a8 *v1;
 
     v1 = gSaveData->mUnk_14dc;

@@ -151,8 +151,8 @@ static inline s32 func_02091e84_inline(void) {
     s32 v2;
 
     if (func_020969e4() != -0xb) {
-        if (data_0215422c.mUnk_40 == 0 && (v2 = data_0215422c.mUnk_3e) != 1 && v2 != 2 &&
-            (v2 = data_02154300.mUnk_06) != 0x3e && v2 != 0x3f) {
+        if (gSoundWork.mUnk_40 == 0 && (v2 = gSoundWork.mScreenSoundKind) != 1 && v2 != 2 &&
+            (v2 = gItemSoundWork.mUnk_06) != 0x3e && v2 != 0x3f) {
             return 1;
         }
     }
@@ -222,7 +222,7 @@ s32 func_02091c0c(s32 a0) {
     s32 v4;
 
     v2 = &data_0214d750->mUnk_1c;
-    v1 = data_0215422c.mUnk_18;
+    v1 = gSoundWork.mAreaId;
     if (v1 == 0x18) {
         v3 = &data_0212baec[func_0208ee68()];
     } else {
@@ -260,7 +260,7 @@ s32 func_02091c0c(s32 a0) {
 s32 func_02091bb8(void) {
     s32 v1;
 
-    v1 = data_0215422c.mUnk_18;
+    v1 = gSoundWork.mAreaId;
     if (v1 != 0x18) {
         return data_02129424[v1].mUnk_02;
     }

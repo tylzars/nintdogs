@@ -5,34 +5,34 @@
 FSArchive *arc_list;
 FileCommandData gCurrentDirectory;
 
-void func_02087670(FSArchive *a0) {
-    u32 v1;
-    FSArchive *v2;
-    FSArchive *v3;
-    FSArchive *v4;
+void FS_ReleaseArchiveName(FSArchive *arc) {
+    u32 enabled;
+    FSArchive *next;
+    FSArchive *prev;
+    FSArchive *firstArc;
 
-    if (a0->mName == 0) {
+    if (arc->mName == 0) {
         return;
     }
-    v1 = OS_DisableInterrupts();
-    v2 = a0->mNext;
-    if (v2) {
-        v2->mPrev = a0->mPrev;
+    enabled = OS_DisableInterrupts();
+    next = arc->mNext;
+    if (next) {
+        next->mPrev = arc->mPrev;
     }
-    v3 = a0->mPrev;
-    if (v3) {
-        v3->mNext = a0->mNext;
+    prev = arc->mPrev;
+    if (prev) {
+        prev->mNext = arc->mNext;
     }
-    a0->mName = 0;
-    a0->mPrev = 0;
-    a0->mNext = a0->mPrev;
-    a0->mFlag &= ~1;
-    if (gCurrentDirectory.h.mArc == a0) {
+    arc->mName = 0;
+    arc->mPrev = NULL;
+    arc->mNext = arc->mPrev;
+    arc->mFlag &= ~1;
+    if (gCurrentDirectory.h.mArc == arc) {
         gCurrentDirectory.h.mPos = 0;
-        v4 = arc_list;
+        firstArc = arc_list;
         gCurrentDirectory.h.mIndex = 0;
-        gCurrentDirectory.h.mArc = v4;
+        gCurrentDirectory.h.mArc = firstArc;
         gCurrentDirectory.h.mOwnId = 0;
     }
-    OS_RestoreInterrupts(v1);
+    OS_RestoreInterrupts(enabled);
 }

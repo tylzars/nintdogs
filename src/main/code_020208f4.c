@@ -2826,9 +2826,9 @@ void func_0203ec80(struct Unk020c7c48W *a0, s32 a1) {
                 }
                 break;
         }
-        func_0208a664(&v5->mSound, v5->mDogIndex, v5->mSaveData);
+        InitDogSound(&v5->mSound, v5->mDogIndex, v5->mSaveData);
         for (i = 0; i < 3; i++) {
-            func_0208aa80(&v5->mSound, i, 0, 0);
+            SetDogSoundAnim(&v5->mSound, i, 0, 0);
         }
         gDogManager->mDogs[a0->mUnk_78] = v5;
         if (gFieldSetup->mUnk_00 != 8 && gFieldSetup->mUnk_00 != 0x10 && v5->mSaveData->mWornItemId != -1) {
@@ -2980,7 +2980,7 @@ void func_0203e5f0(struct DogObject *a0) {
         func_02115428(a0->mDogIndex);
     }
     func_02094e54(a0->mDogIndex, 0);
-    func_02089e1c(&a0->mSound);
+    ReleaseDogSound(&a0->mSound);
 }
 
 void func_0203e5e8(struct DogObject *a0, s32 a1) {
@@ -16506,7 +16506,7 @@ static inline void SetDogAnimSounds_inline(struct DogObject *dog, u32 animSlot, 
         if (channel == -1) {
             break;
         }
-        func_0208aa80(&dog->mSound, channel, resourceId, frameStep < 0);
+        SetDogSoundAnim(&dog->mSound, channel, resourceId, frameStep < 0);
     }
 }
 
@@ -16725,7 +16725,7 @@ void UpdateDog(void *object) {
     s32 sourceLayer;
     s32 resourceId;
     s32 variantOffset;
-    const struct Unk0212c9dc *resourceEntry;
+    const struct DogAnimData *resourceEntry;
     struct Unk020c7c48W *loader;
 
     prevSwayKind = dog->mSwingKind;
@@ -17197,11 +17197,11 @@ void UpdateDog(void *object) {
                         }
                     }
                 }
-                if (!(gDogManager->mIsAnimLoading && resourceId != 0x267 && resourceEntry->mUnk_06 == 0)) {
+                if (!(gDogManager->mIsAnimLoading && resourceId != 0x267 && resourceEntry->mIsInArchive == 0)) {
                     if (resourceId == 0x267) {
                         dog->mAnimLoadStates[j] = 3;
-                    } else if (resourceEntry->mUnk_06) {
-                        snprintf(fileName, 0x80, "%s.nsbca", resourceEntry->mUnk_00);
+                    } else if (resourceEntry->mIsInArchive) {
+                        snprintf(fileName, 0x80, "%s.nsbca", resourceEntry->mFileName);
                         dog->mAnimResources[j] = FindDogKeepEntry(fileName);
                         dog->mAnimLoadStates[j] = 2;
                     } else {
@@ -17259,8 +17259,9 @@ void UpdateDog(void *object) {
                                 }
                                 dog->mPrevTailPoseIndex = dog->mTailPoseIndex;
                                 tableIndex = data_0213aa1c[dog->mSaveData->mBreed].mUnk_14;
-                                dog->mTailPoseIndex =
-                                    layerResourceId < 0x267u ? data_0212c9dc[layerResourceId].mUnk_08[tableIndex] : 0;
+                                dog->mTailPoseIndex = layerResourceId < 0x267u
+                                                          ? data_0212c9dc[layerResourceId].mTailPoseIndices[tableIndex]
+                                                          : 0;
                                 dog->mCounters.mUnk_00 = 0;
                                 break;
                             case 2:
@@ -17506,7 +17507,7 @@ void UpdateDog(void *object) {
         for (i = 0; i < 3; i++) {
             animFrames[i] = dog->mModelObject.mNsbcaAnims[gDogSoundAnimLayers[i]].mUnk_14.mFrameIndex;
         }
-        func_0208a824(&dog->mSound, &dog->mSoundPos, animFrames, (u16) dog->mCurrentKind);
+        UpdateDogAnimSound(&dog->mSound, &dog->mSoundPos, animFrames, (u16) dog->mCurrentKind);
     }
     UpdateModelAnims(object);
 }

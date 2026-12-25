@@ -3,4 +3,4 @@
 #include "types.h"
 #include "sound_archive_open_and_lookup.h"
 
-BOOL func_02087edc(FSFile *a0);
+BOOL FS_WaitAsync(FSFile *file);

@@ -1268,7 +1268,7 @@ char data_0214298c[] = "necomaneL_st_c";
 
 char data_021429fc[] = "LA_L_switch_dL";
 
-const struct Unk0212c9dc data_0212c9dc[615] = {
+const struct DogAnimData data_0212c9dc[615] = {
     {data_02141260, 0, 0, 0, 0, {0, 0, 0, 0}, {0, 0, 0}},
     {data_02141340, 0, 0, 0, 0, {0, 0, 0, 0}, {&data_0212a588, &data_0212a610, &data_0212a9f0}},
     {data_02141818, 0, 0, 0, 0, {0, 0, 0, 0}, {&data_0212a588, &data_0212a610, &data_0212a9f0}},

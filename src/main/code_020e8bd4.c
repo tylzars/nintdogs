@@ -204,7 +204,7 @@ void UpdateVoiceMessageFieldState(struct Unk0203b934_108 *control) {
                     }
                     control->mUnk_2a = 1;
                     OpenMessageWindow(2, 0xcfc, NULL, GetVoiceMessageInsert, NULL);
-                    func_02088e24();
+                    PlayMessageVoice();
                     return;
                 case 1:
                     if (gMessageWindow->mIsClosed == 0) {
@@ -212,7 +212,7 @@ void UpdateVoiceMessageFieldState(struct Unk0203b934_108 *control) {
                     }
                     RequestFieldState(control, 2);
                     StartFieldLeave(control, 0);
-                    func_02088df0();
+                    StopPartnerVoice();
                     return;
             }
             break;

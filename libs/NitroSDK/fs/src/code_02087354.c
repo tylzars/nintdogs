@@ -5,22 +5,22 @@
 #include "code_0207f3ec.h"
 #include "code_02087670.h"
 
-s32 func_02087354(FSArchive *a0) {
-    s32 v1;
-    s32 v3;
+BOOL SuspendArchive(FSArchive *arc) {
+    s32 enabled;
+    s32 wasRunning;
 
-    v1 = OS_DisableInterrupts();
-    v3 = !HasArchiveFlag_inline(a0, 8);
-    if (v3 != 0) {
-        if (HasArchiveFlag_inline(a0, 0x10)) {
-            a0->mFlag |= 0x40;
+    enabled = OS_DisableInterrupts();
+    wasRunning = !HasArchiveFlag_inline(arc, 8);
+    if (wasRunning != 0) {
+        if (HasArchiveFlag_inline(arc, 0x10)) {
+            arc->mFlag |= 0x40;
             do {
-                SleepThread(&a0->mStatQ);
-            } while (HasArchiveFlag_inline(a0, 0x40));
+                SleepThread(&arc->mStatQ);
+            } while (HasArchiveFlag_inline(arc, 0x40));
         } else {
-            a0->mFlag |= 8;
+            arc->mFlag |= 8;
         }
     }
-    OS_RestoreInterrupts(v1);
-    return v3;
+    OS_RestoreInterrupts(enabled);
+    return wasRunning;
 }

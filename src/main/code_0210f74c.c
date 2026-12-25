@@ -279,7 +279,7 @@ void BounceCarOffDog(struct ItemObject *item, Vec3 *push) {
                         } else {
                             work->mSpinTurn = -0x4cd;
                         }
-                        func_0208b9c8(&item->mSound, 0xa);
+                        PlayItemSound(&item->mSound, 0xa);
                         work->mUnk_38 = 0xa;
                     } else if (impact < 0x59a) {
                         func_020b19f8(item, dog, 3);
@@ -289,7 +289,7 @@ void BounceCarOffDog(struct ItemObject *item, Vec3 *push) {
                         } else {
                             work->mSpinTurn = -0x800;
                         }
-                        func_0208b9c8(&item->mSound, 9);
+                        PlayItemSound(&item->mSound, 9);
                         work->mUnk_38 = 9;
                     } else {
                         func_020b19f8(item, dog, 4);
@@ -299,7 +299,7 @@ void BounceCarOffDog(struct ItemObject *item, Vec3 *push) {
                         } else {
                             work->mSpinTurn = -0xccd;
                         }
-                        func_0208b9c8(&item->mSound, 8);
+                        PlayItemSound(&item->mSound, 8);
                         work->mUnk_38 = 8;
                     }
                 }

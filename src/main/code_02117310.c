@@ -155,7 +155,7 @@ void InitRecordItem(struct ItemObject *item, struct Unk0207d42cB **heap, s32 dis
     player->mUseSeqSound = TRUE;
     player->mIsDisplayPending = FALSE;
     player->mSoundPosCount = 0x7f;
-    player->mSoundLength = func_0208c660(item->mStatus.mKind);
+    player->mSoundLength = GetRecordLength(item->mStatus.mKind);
     soundPos = data_02154350.mUnk_3c >> 8;
     if (soundPos > 0) {
         player->mIsDiscSpinning = TRUE;

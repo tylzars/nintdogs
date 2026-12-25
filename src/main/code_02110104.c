@@ -235,5 +235,5 @@ void UpdateHeliFlight(struct ItemObject *item) {
     height = FX_Div(item->mMotion.mPos.y, HELI_HEIGHT_MAX);
     item->mStatus.mShadowScale = 0x7d0 - MUL_FIXED12_ROUNDED_S64(height, 0x3e8);
     SetItemScale_inline(item->mShadow, item->mStatus.mShadowScale);
-    func_0208b3dc(&item->mSound, 4, work->mRotorPerFrame);
+    PlayItemSoundLoopValue(&item->mSound, 4, work->mRotorPerFrame);
 }

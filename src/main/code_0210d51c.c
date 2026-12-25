@@ -58,5 +58,5 @@ void BounceBalloonOffWall(struct ItemObject *item, Vec3 *push) {
     if (work->mUnk_14 != 0) {
         return;
     }
-    func_0208b948(&item->mSound, 1, MUL_FIXED12_ROUNDED(scaled, scale));
+    PlayItemSoundValue(&item->mSound, 1, MUL_FIXED12_ROUNDED(scaled, scale));
 }

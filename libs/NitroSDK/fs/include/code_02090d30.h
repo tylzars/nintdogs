@@ -5,11 +5,11 @@
 #include "code_02088dd0.h"
 #include "code_02089c24.h"
 
-struct Unk021544dc;
+struct TuneRecorder;
 struct DogObject;
 struct DogSoundEmitter;
 struct Unk0204474c;
-struct Unk021544dc *func_02091590(void);
+struct TuneRecorder *func_02091590(void);
 void func_02091578(void);
 void func_0209150c(struct DogObject *a0, s32 a1);
 s32 func_020914bc(void *a0, s32 a1);
@@ -28,7 +28,7 @@ s32 func_02090d30(struct DogObject *a0);
 #include "data_0212941c.h"
 
 struct NNSSndSeqPlayer;
-struct Unk02091784;
+struct MusicBoxData;
 struct Unk02091f0cZ;
 struct Unk0212baec;
 struct Unk02154578;
@@ -48,7 +48,7 @@ struct Unk0212baec {
 };
 
 struct Unk02154578 {
-    /* 00 */ struct Unk02091784 *mUnk_00;
+    /* 00 */ struct MusicBoxData *mUnk_00;
     /* 04 */ s16 mUnk_04;
     /* 06 */ u8 pad_06[0x2];
     /* 08 */ struct NNSSndSeqPlayer *mUnk_08;

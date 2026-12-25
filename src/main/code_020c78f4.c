@@ -158,7 +158,7 @@ BOOL StartDogArcLoad(struct Unk020c7c48W *loader, s32 breed, s32 variant) {
     if (FS_OpenFile(&loader->mUnk_04, path) != 0) {
         size = loader->mUnk_04.mProp.w.mUnk_08 - loader->mUnk_04.mProp.w.mUnk_04;
         block = func_02003850(loader->mUnk_6c, ((size + 0xf) & ~0xf) + 0x60, 0x10);
-        func_02087e80(&loader->mUnk_04, block + 0x60, size);
+        FS_ReadFileAsync(&loader->mUnk_04, block + 0x60, size);
         loader->mUnk_84 = (FSArchive *) block;
         loader->mUnk_7a = breed;
         loader->mUnk_7c = variant;
@@ -224,7 +224,7 @@ void *LoadFileToHeap(struct Unk0207d42cB **heap, char *path) {
     if (FS_OpenFile(&file.mUnk_00, path) != 0) {
         size = (file.mUnk_00.mProp.w.mUnk_08 - file.mUnk_00.mProp.w.mUnk_04);
         data = func_020038a8(heap, size);
-        func_02087e70(&file.mUnk_00, data, size);
+        FS_ReadFile(&file.mUnk_00, data, size);
         FS_CloseFile(&file.mUnk_00);
     }
     return data;
@@ -244,7 +244,7 @@ FSArchive *LoadArchiveToHeap(void *heap, void *mountName, char *path) {
         block = func_02003850(heap, ((size + 0xf) & ~0xf) + 0x60, 0x10);
         if (block != NULL) {
             header = (NNSiFndArchiveHeader *) (block + 0x60);
-            if (size == func_02087e70(&file.mUnk_00, header, size) &&
+            if (size == FS_ReadFile(&file.mUnk_00, header, size) &&
                 ArchiveLoadFromMemory(block, mountName, header) != 0) {
                 archive = (FSArchive *) block;
             }

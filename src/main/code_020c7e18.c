@@ -46,7 +46,7 @@ FSFileID data_02158ad4[0x267];
 
 void func_020c82a0(void) {
     u16 v1;
-    const struct Unk0212c9dc *v3;
+    const struct DogAnimData *v3;
     FSFileID *v4;
     char b0[132];
 
@@ -56,8 +56,8 @@ void func_020c82a0(void) {
     for (v1 = 0; v1 < 0x267; v1++) {
         v4 = &data_02158ad4[v1];
         v3 = &data_0212c9dc[v1];
-        if (v3->mUnk_06 == 0) {
-            snprintf(b0, 0x80, "/Dog/Anm/Load/%s.nsbca", v3->mUnk_00);
+        if (v3->mIsInArchive == 0) {
+            snprintf(b0, 0x80, "/Dog/Anm/Load/%s.nsbca", v3->mFileName);
             ConvertPathToFileID(v4, b0);
         }
     }

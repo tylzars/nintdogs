@@ -134,7 +134,7 @@ void func_020ae5b4(struct ItemObject *a0) {
             v1->mUnk_00[0] = b0;
             if (IsTouchPressedNear(v2, v1->mUnk_00, 0x4000) != 0) {
                 func_020afbf4(a0);
-                func_0208b9c8(&a0->mSound, 5);
+                PlayItemSound(&a0->mSound, 5);
             }
         } else {
             GetTouchPointFacingCamera(v2, v1, &b0);
@@ -145,7 +145,7 @@ void func_020ae5b4(struct ItemObject *a0) {
             v1->mUnk_84[0].y = 0;
             v1->mUnk_84[0].z = 0;
             if ((data_02159e94->mUnk_82.mFlags & 2) != 0) {
-                func_0208b9c8(&a0->mSound, 5);
+                PlayItemSound(&a0->mSound, 5);
             }
         }
     }
@@ -174,10 +174,10 @@ void func_020ae5b4(struct ItemObject *a0) {
     }
     v6 = a0->mWork;
     if (v6->mUnk_00[5].y < 0x1000 && v6->mUnk_84[5].y < 0) {
-        func_0208b948(&a0->mSound, 0, VEC_Mag(&v6->mUnk_84[5]));
+        PlayItemSoundValue(&a0->mSound, 0, VEC_Mag(&v6->mUnk_84[5]));
     }
     if (v6->mUnk_00[5].y > 0x5000 && (v7 = VEC_Mag(&v6->mUnk_84[5])) > 0x1000) {
-        func_0208b948(&a0->mSound, 6, v7);
+        PlayItemSoundValue(&a0->mSound, 6, v7);
     }
     a0->mMotion.mPos = v1->mUnk_00[10];
 }
@@ -727,8 +727,8 @@ void func_020ad578(struct ItemObject *a0) {
     ConcatMtx43(&a0->mMotion.mRotation, &b84, &a0->mMotion.mRotation);
     func_020a8df4(a0);
     v2->mUnk_08 = 2;
-    func_0208a56c(GetDogSoundEmitter(v1), 0x21);
-    func_0208b9c8(&a0->mSound, 3);
+    PlayDogSound(GetDogSoundEmitter(v1), 0x21);
+    PlayItemSound(&a0->mSound, 3);
 }
 
 void func_020ad4c8(struct ItemObject *a0) {
@@ -1381,7 +1381,7 @@ s32 func_020ac014(struct ItemObject *a0) {
             MulFixedRounded_inline(data_0213ea74, FX_Div(func_020ac014_inline3(v18, v19), v2->mUnk_14->mUnk_08));
     }
     v2->mUnk_08 = 0;
-    SetAllDogOnceFlags(func_0208b948(&a0->mSound, 4, VEC_Mag(&a0->mMotion.mVelocity)));
+    SetAllDogOnceFlags(PlayItemSoundValue(&a0->mSound, 4, VEC_Mag(&a0->mMotion.mVelocity)));
     return func_020afbc4(a0);
 }
 
@@ -2147,14 +2147,14 @@ void func_020aa73c(struct ItemObject *a0, u8 *a1, u8 *a2) {
         v3 = a0->mWork;
         if (a0->mStatus.mState == 1) {
             func_020bd030(v3, 2, &b0);
-            func_0208b948(&a0->mSound, 0, VEC_Mag(&b0));
+            PlayItemSoundValue(&a0->mSound, 0, VEC_Mag(&b0));
         }
     }
     if (func_020bcaf0(v1, data_0213e9f8, func_020b1d6c(a0->mStatus.mActiveFrames, 0x1000)) != 0) {
         v4 = a0->mWork;
         if (a0->mStatus.mState == 1) {
             func_020bd030(v4, 2, &b12);
-            func_0208b948(&a0->mSound, 1, VEC_Mag(&b12));
+            PlayItemSoundValue(&a0->mSound, 1, VEC_Mag(&b12));
         }
     }
     func_020bcdf0(v1, 0);
@@ -2196,7 +2196,7 @@ void func_020aa550(struct ItemObject *a0) {
         v6 = a0->mWork;
         if (a0->mStatus.mState == 1) {
             func_020bd030(v6, 2, &b0);
-            func_0208b948(&a0->mSound, 2, VEC_Mag(&b0));
+            PlayItemSoundValue(&a0->mSound, 2, VEC_Mag(&b0));
         }
     }
     for (v2 = 0; v2 < 3; v2++) {
@@ -2291,6 +2291,6 @@ void func_020aa218(struct ItemObject *a0) {
         func_020bd018(v2, 3, b32);
         func_020bd010(v2, 1);
     }
-    func_0208b948(&a0->mSound, 4, VEC_Mag((Vec3 *) b32));
+    PlayItemSoundValue(&a0->mSound, 4, VEC_Mag((Vec3 *) b32));
     SetAllDogOnceFlags(func_020afbc4(a0));
 }

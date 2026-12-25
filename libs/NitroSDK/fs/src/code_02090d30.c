@@ -57,7 +57,7 @@ s32 func_020915a8(s32 a0, s32 a1) {
     struct Unk0204474c *v2;
     s16 v1;
 
-    v7 = data_021544dc.mUnk_44;
+    v7 = data_021544dc.mLastNotes;
     v1 = 0;
     v2 = GetDogTrickPatternEntry(a0, a1);
     for (v3 = 0; v3 < 0x10; v3++) {
@@ -84,14 +84,14 @@ s32 func_020915a8(s32 a0, s32 a1) {
     return 1;
 }
 
-struct Unk021544dc *func_02091590(void) {
-    data_021544dc.mUnk_00 = -1;
-    data_021544dc.mUnk_02 = -1;
+struct TuneRecorder *func_02091590(void) {
+    data_021544dc.mDogIndex = -1;
+    data_021544dc.mPrevDogIndex = -1;
     return &data_021544dc;
 }
 
 struct Unk0204474c *data_021544d8;
-struct Unk021544dc data_021544dc;
+struct TuneRecorder data_021544dc;
 
 void func_02091578(void) {
     func_02091d1c(0x4f, 2, 0);
@@ -215,94 +215,94 @@ void func_020911e8(struct DogSoundEmitter *a0) {
 }
 
 void func_02091170(void) {
-    struct Unk021544dc *v2;
+    struct TuneRecorder *v2;
     struct Unk0204474c *v3;
     s16 v1;
 
     v2 = &data_021544dc;
-    v3 = data_021544dc.mUnk_04;
-    v2->mUnk_84 = 0;
-    v2->mUnk_88 = 0;
-    v2->mUnk_8a = 0;
+    v3 = data_021544dc.mNotes;
+    v2->mGapFrames = 0;
+    v2->mNoteCount = 0;
+    v2->mShortGapCount = 0;
     for (v1 = 0; v1 < 0x10; v1++) {
         v3[v1].mUnk_00 = 0xffff;
         v3[v1].mUnk_02 = -1;
     }
-    v2->mUnk_8c = 0;
-    v2->mUnk_90 = 0;
-    v2->mUnk_94 = 0;
-    v2->mUnk_98 = 0;
+    v2->mIsRecording = 0;
+    v2->mPendingFrames = 0;
+    v2->mIsTunePending = 0;
+    v2->mIsUnrecognizedTune = 0;
 }
 
 void func_0209114c(void) {
-    struct Unk021544dc *v1;
+    struct TuneRecorder *v1;
 
     v1 = &data_021544dc;
-    if (v1->mUnk_8c != 0) {
-        v1->mUnk_8c = 0;
-        v1->mUnk_02 = -1;
+    if (v1->mIsRecording != 0) {
+        v1->mIsRecording = 0;
+        v1->mPrevDogIndex = -1;
     }
 }
 
 void func_02091138(s16 a0) {
-    data_021544dc.mUnk_94 = 0;
+    data_021544dc.mIsTunePending = 0;
 }
 
 void func_02090fbc(s32 a0, s32 a1) {
-    struct Unk021544dc *v1;
+    struct TuneRecorder *v1;
     s32 v2;
     struct Unk0204474c *v3;
-    struct Unk021544dc *v4;
+    struct TuneRecorder *v4;
     s32 v5;
     s32 v6;
 
     v1 = &data_021544dc;
-    v2 = v1->mUnk_02;
-    v1->mUnk_00 = a1;
-    v3 = data_021544dc.mUnk_04;
-    if (a1 != v2 && v1->mUnk_8c != 0) {
-        v1->mUnk_8c = 0;
-        v1->mUnk_02 = -1;
+    v2 = v1->mPrevDogIndex;
+    v1->mDogIndex = a1;
+    v3 = data_021544dc.mNotes;
+    if (a1 != v2 && v1->mIsRecording != 0) {
+        v1->mIsRecording = 0;
+        v1->mPrevDogIndex = -1;
     }
-    if (v1->mUnk_8c == 0 && func_020969e4() != -0xb) {
+    if (v1->mIsRecording == 0 && func_020969e4() != -0xb) {
         func_02091170();
         v4 = &data_021544dc;
-        v4->mUnk_8c = 1;
-        v4->mUnk_98 = 0;
+        v4->mIsRecording = 1;
+        v4->mIsUnrecognizedTune = 0;
     }
-    if (v1->mUnk_8c != 0) {
-        v5 = v1->mUnk_84;
+    if (v1->mIsRecording != 0) {
+        v5 = v1->mGapFrames;
         if (v5 == 0xffff) {
             func_02091170();
         } else {
-            v6 = v1->mUnk_88;
+            v6 = v1->mNoteCount;
             if (v6 < 0x10) {
                 if (v6 == 0) {
                     v3[v6].mUnk_00 = 0x1e;
-                    v3[v1->mUnk_88].mUnk_02 = a0;
-                    v1->mUnk_84 = 0;
-                    v1->mUnk_88++;
-                    v1->mUnk_94 = 1;
+                    v3[v1->mNoteCount].mUnk_02 = a0;
+                    v1->mGapFrames = 0;
+                    v1->mNoteCount++;
+                    v1->mIsTunePending = 1;
                 } else if (v5 < 0xf) {
                     v3[v6 - 1].mUnk_00 = v5;
-                    v3[v1->mUnk_88].mUnk_02 = a0;
-                    v1->mUnk_84 = 0;
-                    v1->mUnk_8a++;
-                    if (v1->mUnk_8a > 1) {
-                        v1->mUnk_94 = 0;
+                    v3[v1->mNoteCount].mUnk_02 = a0;
+                    v1->mGapFrames = 0;
+                    v1->mShortGapCount++;
+                    if (v1->mShortGapCount > 1) {
+                        v1->mIsTunePending = 0;
                     }
                 } else {
                     v3[v6].mUnk_00 = v5;
-                    v3[v1->mUnk_88].mUnk_02 = a0;
-                    v1->mUnk_84 = 0;
-                    v1->mUnk_88++;
+                    v3[v1->mNoteCount].mUnk_02 = a0;
+                    v1->mGapFrames = 0;
+                    v1->mNoteCount++;
                 }
             } else if (v6 >= 0x10) {
-                v1->mUnk_84 = 0;
+                v1->mGapFrames = 0;
             }
         }
     }
-    v1->mUnk_02 = a1;
+    v1->mPrevDogIndex = a1;
 }
 
 static inline s16 func_02090da0_inline(s32 a0, s32 a1) {
@@ -317,70 +317,70 @@ static inline s16 func_02090da0_inline(s32 a0, s32 a1) {
 }
 
 static inline void func_02090da0_inline2(void) {
-    struct Unk021544dc *v1;
+    struct TuneRecorder *v1;
 
     v1 = &data_021544dc;
-    if (v1->mUnk_8c != 0) {
-        v1->mUnk_8c = 0;
-        v1->mUnk_02 = -1;
+    if (v1->mIsRecording != 0) {
+        v1->mIsRecording = 0;
+        v1->mPrevDogIndex = -1;
     }
 }
 
 void func_02090e7c(void) {
-    struct Unk021544dc *v1;
+    struct TuneRecorder *v1;
     s16 v2;
     u32 v3;
     s16 v4;
 
     v1 = &data_021544dc;
-    if (v1->mUnk_8c != 0) {
-        v1->mUnk_84++;
-        if (v1->mUnk_84 > 0x78) {
-            MIi_CpuCopyFast(v1->mUnk_04, v1->mUnk_44, 0x40);
-            v2 = v1->mUnk_00;
+    if (v1->mIsRecording != 0) {
+        v1->mGapFrames++;
+        if (v1->mGapFrames > 0x78) {
+            MIi_CpuCopyFast(v1->mNotes, v1->mLastNotes, 0x40);
+            v2 = v1->mDogIndex;
             v3 = GetLearnedPatternTrickMask(GetDogObject(v2));
             v4 = func_02090da0_inline(v3, v2);
-            v1->mUnk_84 = 0xffff;
+            v1->mGapFrames = 0xffff;
             func_02090da0_inline2();
             if (v4 == -1) {
-                v1->mUnk_98 = 1;
+                v1->mIsUnrecognizedTune = 1;
             } else {
-                v1->mUnk_98 = 0;
+                v1->mIsUnrecognizedTune = 0;
             }
-            v1->mUnk_90 = 0;
+            v1->mPendingFrames = 0;
         }
-        if (v1->mUnk_94 == 0) {
+        if (v1->mIsTunePending == 0) {
             return;
         }
-        if (v1->mUnk_88 >= 0x10) {
-            v1->mUnk_94 = 0;
-            v1->mUnk_98 = 0;
+        if (v1->mNoteCount >= 0x10) {
+            v1->mIsTunePending = 0;
+            v1->mIsUnrecognizedTune = 0;
         }
     } else {
-        if (v1->mUnk_94 == 0) {
+        if (v1->mIsTunePending == 0) {
             return;
         }
-        v1->mUnk_90++;
-        if (v1->mUnk_90 > 0x12c) {
-            v1->mUnk_94 = 0;
-            v1->mUnk_98 = 0;
+        v1->mPendingFrames++;
+        if (v1->mPendingFrames > 0x12c) {
+            v1->mIsTunePending = 0;
+            v1->mIsUnrecognizedTune = 0;
         }
     }
 }
 
 s32 func_02090da0(s32 a0, s32 a1) {
-    struct Unk021544dc *v1;
+    struct TuneRecorder *v1;
     s16 v2;
     struct Unk0204474c *v3;
 
     v1 = &data_021544dc;
     func_02090da0_inline2();
-    v3 = data_021544dc.mUnk_44;
-    if (v1->mUnk_94 == 0) {
+    v3 = data_021544dc.mLastNotes;
+    if (v1->mIsTunePending == 0) {
         return -3;
     }
-    v1->mUnk_94 = 0;
-    if (v3->mUnk_02 != -1 && v1->mUnk_8a <= 1) {
+    v1->mIsTunePending = 0;
+    if (v3->mUnk_02 != -1 && v1->mShortGapCount <= 1) {
         v2 = func_02090da0_inline(a0, a1);
         if (v2 == -1) {
             return -2;
@@ -391,14 +391,15 @@ s32 func_02090da0(s32 a0, s32 a1) {
 }
 
 struct Unk0204474c *func_02090d94(void) {
-    return data_021544dc.mUnk_44;
+    return data_021544dc.mLastNotes;
 }
 
 s32 func_02090d30(struct DogObject *a0) {
-    struct Unk021544dc *v1;
+    struct TuneRecorder *v1;
 
     v1 = &data_021544dc;
-    if (v1->mUnk_94 != 0 && v1->mUnk_98 != 0 && func_02027050(a0) != 0 && data_02154300.mUnk_06 == 0x4f) {
+    if (v1->mIsTunePending != 0 && v1->mIsUnrecognizedTune != 0 && func_02027050(a0) != 0 &&
+        gItemSoundWork.mUnk_06 == 0x4f) {
         return 1;
     }
     return 0;

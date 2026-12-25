@@ -6,267 +6,268 @@
 #include "sound_archive_open_and_lookup.h"
 #include "code_02086f9c.h"
 
-u8 data_0213ce50[] = ":/";
+u8 gArchivePathDelimiter[] = ":/";
 
-s32 func_02086d84(FSFile *a0) {
-    struct FSDirEntry *v1;
-    s32 v3;
-    u8 b0;
-    u16 b2;
-    SyncReadParam b4;
+s32 ReadNextDirectoryItem(FSFile *file) {
+    struct FSDirEntry *entry;
+    s32 nameLength;
+    u8 lengthBuf;
+    u16 dirId;
+    SyncReadParam readParam;
 
-    v1 = a0->mArg.e.mEntry;
-    b4.mArc = a0->mArc;
-    b4.mPos = a0->mProp.h.mPos;
-    func_02087034(&b4, &b0, 1);
-    v1->mUnk_10 = b0 & FS_NAME_MAX;
-    v1->mUnk_0c = (b0 >> 7) & 1;
-    v3 = v1->mUnk_10;
-    if (v3 == 0) {
+    entry = file->mArg.e.mEntry;
+    readParam.mArc = file->mArc;
+    readParam.mPos = file->mProp.h.mPos;
+    CopyArchiveTableBytes(&readParam, &lengthBuf, 1);
+    entry->mUnk_10 = lengthBuf & FS_NAME_MAX;
+    entry->mUnk_0c = (lengthBuf >> 7) & 1;
+    nameLength = entry->mUnk_10;
+    if (nameLength == 0) {
         return ARCHIVE_RESULT_FAILED;
     }
-    if (a0->mArg.e.mSkipString != 0) {
-        b4.mPos += v3;
+    if (file->mArg.e.mSkipString != 0) {
+        readParam.mPos += nameLength;
     } else {
-        func_02087034(&b4, v1->mUnk_14, v3);
-        v1->mUnk_14[v1->mUnk_10] = 0;
+        CopyArchiveTableBytes(&readParam, entry->mUnk_14, nameLength);
+        entry->mUnk_14[entry->mUnk_10] = 0;
     }
-    if (v1->mUnk_0c != 0) {
-        func_02087034(&b4, &b2, 2);
-        v1->mUnk_00.h.mArc = a0->mArc;
-        v1->mUnk_00.h.mOwnId = b2 & 0xfff;
-        v1->mUnk_00.h.mIndex = 0;
-        v1->mUnk_00.h.mPos = 0;
+    if (entry->mUnk_0c != 0) {
+        CopyArchiveTableBytes(&readParam, &dirId, 2);
+        entry->mUnk_00.h.mArc = file->mArc;
+        entry->mUnk_00.h.mOwnId = dirId & 0xfff;
+        entry->mUnk_00.h.mIndex = 0;
+        entry->mUnk_00.h.mPos = 0;
     } else {
-        v1->mUnk_00.d.mId.mArc = a0->mArc;
-        v1->mUnk_00.d.mId.mFileId = a0->mProp.h.mIndex;
-        a0->mProp.h.mIndex++;
+        entry->mUnk_00.d.mId.mArc = file->mArc;
+        entry->mUnk_00.d.mId.mFileId = file->mProp.h.mIndex;
+        file->mProp.h.mIndex++;
     }
-    a0->mProp.h.mPos = b4.mPos;
+    file->mProp.h.mPos = readParam.mPos;
     return ARCHIVE_RESULT_SUCCESS;
 }
 
-static inline int func_02086b68_inline(u32 a0) {
-    int v1;
+static inline int IsPathNameChar_inline(u32 nameChar) {
+    int result;
 
-    v1 = 0;
-    if (a0 != 0 && a0 != '/' && a0 != '\\') {
-        v1 = 1;
+    result = 0;
+    if (nameChar != 0 && nameChar != '/' && nameChar != '\\') {
+        result = 1;
     }
-    return v1;
+    return result;
 }
 
-s32 func_02086b68(FSFile *v1) {
-    u32 v2;
-    struct FSDirEntry v3;
-    const u8 *v4;
-    u32 v5;
-    s32 v6;
-    u32 v7;
-    FileCommandData *v8;
+s32 FindEntryByPath(FSFile *file) {
+    u32 findDirectory;
+    struct FSDirEntry entry;
+    const u8 *path;
+    u32 value;
+    s32 nameLength;
+    u32 firstChar;
+    FileCommandData *result;
 
-    v2 = v1->mFindDirectory;
-    v4 = v1->mPath;
-    func_020870e4(v1, ARCHIVE_COMMAND_MOVE_DIR_CURSOR);
-    for (v7 = *v4; v7 != 0; v4 += (*v4 != 0) ? 1 : 0, v7 = *v4) {
-        for (v6 = 0; v5 = v4[v6], func_02086b68_inline(v5); v6++) {
+    findDirectory = file->mFindDirectory;
+    path = file->mPath;
+    TranslateCommand(file, ARCHIVE_COMMAND_MOVE_DIR_CURSOR);
+    for (firstChar = *path; firstChar != 0; path += (*path != 0) ? 1 : 0, firstChar = *path) {
+        for (nameLength = 0; value = path[nameLength], IsPathNameChar_inline(value); nameLength++) {
         }
-        if (v5 != 0 || v2 != 0) {
-            v5 = 1;
+        if (value != 0 || findDirectory != 0) {
+            value = 1;
         }
-        if (v6 == 0) {
+        if (nameLength == 0) {
             return ARCHIVE_RESULT_FAILED;
         }
-        if (v7 == '.') {
-            if (v6 == 1) {
-                v4 += 1;
+        if (firstChar == '.') {
+            if (nameLength == 1) {
+                path += 1;
                 continue;
             }
-            if ((v6 == 2) & (v4[1] == '.')) {
-                if (v1->mProp.h.mOwnId != 0) {
-                    SetFileDirectoryByNumber(v1, v1->mParentId);
+            if ((nameLength == 2) & (path[1] == '.')) {
+                if (file->mProp.h.mOwnId != 0) {
+                    SetFileDirectoryByNumber(file, file->mParentId);
                 }
-                v4 += 2;
+                path += 2;
                 continue;
             }
         }
-        if (v6 > FS_NAME_MAX) {
+        if (nameLength > FS_NAME_MAX) {
             return ARCHIVE_RESULT_FAILED;
         }
-        v1->mArg.e.mEntry = &v3;
-        v1->mArg.e.mSkipString = 0;
+        file->mArg.e.mEntry = &entry;
+        file->mArg.e.mSkipString = 0;
         do {
-            if (func_020870e4(v1, ARCHIVE_COMMAND_LIST_DIR_ENTRY) != ARCHIVE_RESULT_SUCCESS) {
+            if (TranslateCommand(file, ARCHIVE_COMMAND_LIST_DIR_ENTRY) != ARCHIVE_RESULT_SUCCESS) {
                 return ARCHIVE_RESULT_FAILED;
             }
-        } while (v5 != v3.mUnk_0c || v6 != v3.mUnk_10 || func_02086f9c(v4, v3.mUnk_14, v6) != 0);
-        if (v5 != 0) {
-            v1->mArg = v3.mUnk_00;
-            v4 += v6;
-            func_020870e4(v1, ARCHIVE_COMMAND_MOVE_DIR_CURSOR);
+        } while (value != entry.mUnk_0c || nameLength != entry.mUnk_10 ||
+                 FSi_StrNICmp(path, entry.mUnk_14, nameLength) != 0);
+        if (value != 0) {
+            file->mArg = entry.mUnk_00;
+            path += nameLength;
+            TranslateCommand(file, ARCHIVE_COMMAND_MOVE_DIR_CURSOR);
         } else {
-            if (v2 != 0) {
+            if (findDirectory != 0) {
                 return ARCHIVE_RESULT_FAILED;
             }
-            v8 = v1->mResult;
-            v8->d.mId = v3.mUnk_00.d.mId;
+            result = file->mResult;
+            result->d.mId = entry.mUnk_00.d.mId;
             return ARCHIVE_RESULT_SUCCESS;
         }
     }
-    if (v2 == 0) {
+    if (findDirectory == 0) {
         return ARCHIVE_RESULT_FAILED;
     }
-    *v1->mResult = v1->mProp;
+    *file->mResult = file->mProp;
     return ARCHIVE_RESULT_SUCCESS;
 }
 
 enum func_020867a8_enum { func_020867a8_enum_0 };
 
-static inline s32 func_020867a8_inline(FSFile *a0) {
-    return (a0->mStat & FILE_STAT_IS_DIRECTORY) ? 1 : 0;
+static inline s32 IsFileDirectory_inline(FSFile *file) {
+    return (file->mStat & FILE_STAT_IS_DIRECTORY) ? 1 : 0;
 }
 
-static inline s32 func_020867a8_inline2(u32 a0) {
-    if (a0 <= 0xff) {
+static inline s32 GetArchiveNameLength_inline(u32 name) {
+    if (name <= 0xff) {
         return 1;
     }
-    if (a0 <= 0xff00) {
+    if (name <= 0xff00) {
         return 2;
     }
     return 3;
 }
 
-s32 func_020867a8(FSFile *a0) {
-    FSArchive *v2;
-    FileCommandData *v1;
-    u32 v5;
-    u32 v4;
-    u32 v6;
-    u32 v7;
-    u32 v9;
-    s32 v8;
-    u8 *v16;
-    u32 v17;
-    struct FSDirEntry b4;
-    FSFile b152;
+s32 BuildFullPath(FSFile *file) {
+    FSArchive *arc;
+    FileCommandData *arg;
+    u32 dirId;
+    u32 fileId;
+    u32 i;
+    u32 dirCount;
+    u32 childId;
+    s32 pathLength;
+    u8 *buf;
+    u32 pos;
+    struct FSDirEntry entry;
+    FSFile dirFile;
 
-    v1 = &a0->mArg;
-    v2 = a0->mArc;
-    InitFile(&b152);
-    b152.mArc = a0->mArc;
-    if (func_020867a8_inline(a0)) {
-        v5 = a0->mProp.h.mOwnId;
-        v4 = FS_NO_DIR;
+    arg = &file->mArg;
+    arc = file->mArc;
+    InitFile(&dirFile);
+    dirFile.mArc = file->mArc;
+    if (IsFileDirectory_inline(file)) {
+        dirId = file->mProp.h.mOwnId;
+        fileId = FS_NO_DIR;
     } else {
-        v4 = a0->mProp.w.mUnk_00;
-        if (v1->b.mTotalLen != 0) {
-            v5 = v1->b.mDirId;
+        fileId = file->mProp.w.mUnk_00;
+        if (arg->b.mTotalLen != 0) {
+            dirId = arg->b.mDirId;
         } else {
-            v6 = 0;
-            v7 = 0;
-            v5 = FS_NO_DIR;
+            i = 0;
+            dirCount = 0;
+            dirId = FS_NO_DIR;
             do {
-                SetFileDirectoryByNumber(&b152, v6);
-                if (v6 == 0) {
-                    v7 = b152.mParentId;
+                SetFileDirectoryByNumber(&dirFile, i);
+                if (i == 0) {
+                    dirCount = dirFile.mParentId;
                 }
-                b152.mArg.e.mEntry = &b4;
-                b152.mArg.e.mSkipString = 1;
-                while (func_020870e4(&b152, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == 0) {
-                    if (b4.mUnk_0c == 0 && b4.mUnk_00.d.mId.mFileId == v4) {
-                        v5 = b152.mProp.h.mOwnId;
+                dirFile.mArg.e.mEntry = &entry;
+                dirFile.mArg.e.mSkipString = 1;
+                while (TranslateCommand(&dirFile, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == ARCHIVE_RESULT_SUCCESS) {
+                    if (entry.mUnk_0c == 0 && entry.mUnk_00.d.mId.mFileId == fileId) {
+                        dirId = dirFile.mProp.h.mOwnId;
                         break;
                     }
                 }
-            } while (v5 == FS_NO_DIR && ++v6 < v7);
+            } while (dirId == FS_NO_DIR && ++i < dirCount);
         }
     }
-    if (v5 == FS_NO_DIR) {
-        v1->b.mTotalLen = 0;
+    if (dirId == FS_NO_DIR) {
+        arg->b.mTotalLen = 0;
         return ARCHIVE_RESULT_FAILED;
     }
-    if (v1->b.mTotalLen == 0) {
-        v8 = 0;
-        if (v2->mName <= 0xff) {
-            v8 += 1;
-        } else if (v2->mName <= 0xff00) {
-            v8 += 2;
+    if (arg->b.mTotalLen == 0) {
+        pathLength = 0;
+        if (arc->mName <= 0xff) {
+            pathLength += 1;
+        } else if (arc->mName <= 0xff00) {
+            pathLength += 2;
         } else {
-            v8 += 3;
+            pathLength += 3;
         }
-        v8 += 2;
-        if (v4 != FS_NO_DIR) {
-            v8 += b4.mUnk_10;
+        pathLength += 2;
+        if (fileId != FS_NO_DIR) {
+            pathLength += entry.mUnk_10;
         }
-        v9 = v5;
-        if (v5 != 0) {
-            SetFileDirectoryByNumber(&b152, v5);
+        childId = dirId;
+        if (dirId != 0) {
+            SetFileDirectoryByNumber(&dirFile, dirId);
             do {
-                SetFileDirectoryByNumber(&b152, b152.mParentId);
-                b152.mArg.e.mEntry = &b4;
-                b152.mArg.e.mSkipString = 1;
-                while (func_020870e4(&b152, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == 0) {
-                    if (b4.mUnk_0c != 0 && b4.mUnk_00.h.mOwnId == v9) {
-                        v8 += b4.mUnk_10 + 1;
+                SetFileDirectoryByNumber(&dirFile, dirFile.mParentId);
+                dirFile.mArg.e.mEntry = &entry;
+                dirFile.mArg.e.mSkipString = 1;
+                while (TranslateCommand(&dirFile, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == ARCHIVE_RESULT_SUCCESS) {
+                    if (entry.mUnk_0c != 0 && entry.mUnk_00.h.mOwnId == childId) {
+                        pathLength += entry.mUnk_10 + 1;
                         break;
                     }
                 }
-                v9 = b152.mProp.h.mOwnId;
-            } while (v9 != 0);
+                childId = dirFile.mProp.h.mOwnId;
+            } while (childId != 0);
         }
-        v1->b.mTotalLen = v8 + 1;
-        v1->b.mDirId = v5;
+        arg->b.mTotalLen = pathLength + 1;
+        arg->b.mDirId = dirId;
     }
-    v16 = v1->b.mBuf;
-    if (v16 == 0) {
+    buf = arg->b.mBuf;
+    if (buf == NULL) {
         return ARCHIVE_RESULT_SUCCESS;
     }
-    v17 = v1->b.mTotalLen;
-    if (v1->b.mBufLen < v17) {
+    pos = arg->b.mTotalLen;
+    if (arg->b.mBufLen < pos) {
         return ARCHIVE_RESULT_FAILED;
     }
     {
-        enum func_020867a8_enum v10 = func_020867a8_enum_0;
-        s32 v11 = func_020867a8_inline2(v2->mName);
+        enum func_020867a8_enum offset = func_020867a8_enum_0;
+        s32 nameSize = GetArchiveNameLength_inline(arc->mName);
 
-        MI_CpuCopy8(v2, v16, v11);
-        MI_CpuCopy8(data_0213ce50, v16 + (v10 + v11), 2);
+        MI_CpuCopy8(arc, buf, nameSize);
+        MI_CpuCopy8(gArchivePathDelimiter, buf + (offset + nameSize), 2);
     }
-    SetFileDirectoryByNumber(&b152, v5);
-    if (v4 != FS_NO_DIR) {
-        b152.mArg.e.mEntry = &b4;
-        b152.mArg.e.mSkipString = 0;
-        while (func_020870e4(&b152, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == 0) {
-            if (b4.mUnk_0c == 0 && b4.mUnk_00.d.mId.mFileId == v4) {
+    SetFileDirectoryByNumber(&dirFile, dirId);
+    if (fileId != FS_NO_DIR) {
+        dirFile.mArg.e.mEntry = &entry;
+        dirFile.mArg.e.mSkipString = 0;
+        while (TranslateCommand(&dirFile, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == ARCHIVE_RESULT_SUCCESS) {
+            if (entry.mUnk_0c == 0 && entry.mUnk_00.d.mId.mFileId == fileId) {
                 break;
             }
         }
         {
-            u32 v12 = b4.mUnk_10 + 1;
+            u32 entryLength = entry.mUnk_10 + 1;
 
-            MI_CpuCopy8(b4.mUnk_14, v16 + v17 - v12, v12);
-            v17 -= v12;
+            MI_CpuCopy8(entry.mUnk_14, buf + pos - entryLength, entryLength);
+            pos -= entryLength;
         }
     } else {
-        (v16 + v17)[-1] = 0;
-        v17--;
+        (buf + pos)[-1] = 0;
+        pos--;
     }
-    while (v5 != 0) {
-        SetFileDirectoryByNumber(&b152, b152.mParentId);
-        b152.mArg.e.mEntry = &b4;
-        b152.mArg.e.mSkipString = 0;
-        (v16 + v17)[-1] = '/';
-        v17--;
-        while (func_020870e4(&b152, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == 0) {
-            if (b4.mUnk_0c != 0 && b4.mUnk_00.h.mOwnId == v5) {
-                u32 v13 = b4.mUnk_10;
+    while (dirId != 0) {
+        SetFileDirectoryByNumber(&dirFile, dirFile.mParentId);
+        dirFile.mArg.e.mEntry = &entry;
+        dirFile.mArg.e.mSkipString = 0;
+        (buf + pos)[-1] = '/';
+        pos--;
+        while (TranslateCommand(&dirFile, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == ARCHIVE_RESULT_SUCCESS) {
+            if (entry.mUnk_0c != 0 && entry.mUnk_00.h.mOwnId == dirId) {
+                u32 dirNameLength = entry.mUnk_10;
 
-                MI_CpuCopy8(b4.mUnk_14, v16 + v17 - v13, v13);
-                v17 -= v13;
+                MI_CpuCopy8(entry.mUnk_14, buf + pos - dirNameLength, dirNameLength);
+                pos -= dirNameLength;
                 break;
             }
         }
-        v5 = b152.mProp.h.mOwnId;
+        dirId = dirFile.mProp.h.mOwnId;
     }
     return ARCHIVE_RESULT_SUCCESS;
 }

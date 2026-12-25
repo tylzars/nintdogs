@@ -1865,7 +1865,7 @@ void func_ov003_021937f4(struct DogObject *a0) {
         }
     }
     SetRandomDogSubAnimOrAngle(a0, TRUE);
-    func_0208a418(&a0->mSound, 0x27);
+    PlayDogSoundLoop(&a0->mSound, 0x27);
     func_02028714(a0, 0, 1);
     a0->mUnk_488++;
     if (func_ov003_0218d07c_inline2(a0, v1) != 0) {
@@ -2644,7 +2644,7 @@ void func_ov003_0219178c(struct DogObject *a0) {
 
     v1 = a0->mStateFrames;
     if (v1 == 6 || v1 == 0x12 || v1 == 0x1e) {
-        func_0208a2b4(&a0->mSound, GetDogEventValue(a0), 0);
+        PlayDogEventSound(&a0->mSound, GetDogEventValue(a0), 0);
         return;
     }
     if (v1 == 0x32) {
@@ -3448,7 +3448,7 @@ void func_ov003_0218f30c(struct DogObject *a0, s32 a1) {
             a0->mHeadTwistAngle = 0xfc00;
             break;
     }
-    func_0208a418(&a0->mSound, 0x27);
+    PlayDogSoundLoop(&a0->mSound, 0x27);
     (a0->mUnk_48c)--;
     if (func_ov003_02195e78(a0) != 0) {
         return;
@@ -3600,7 +3600,7 @@ void func_ov003_0218ed04(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
         a0->mVelocity.z += (b0.z >> 6);
     }
     SetRandomDogSubAnimOrAngle(a0, a1);
-    func_0208a418(&a0->mSound, 0x27);
+    PlayDogSoundLoop(&a0->mSound, 0x27);
     a0->mUnk_48c--;
     if (func_ov003_02195e78(a0) != 0) {
         return;
@@ -3817,7 +3817,7 @@ void func_ov003_0218e274(struct DogObject *a0, const s16 *a1, s32 a2) {
                         }
                         break;
                 }
-                func_0208a2b4(&a0->mSound, v10, v11);
+                PlayDogEventSound(&a0->mSound, v10, v11);
                 func_020abaa4(v2, v11);
             }
         }
@@ -4274,8 +4274,8 @@ void func_ov003_0218d378(struct DogObject *a0) {
         a0->mPendingEventKind = 0;
     }
     if (a0->mStateFrames > 1 && a0->mStep == 0 && a0->mPos.y == 0) {
-        func_0208a56c(GetDogSoundEmitter(a0), 0x44);
-        func_0208a56c(GetDogSoundEmitter(a0), 0x43);
+        PlayDogSound(GetDogSoundEmitter(a0), 0x44);
+        PlayDogSound(GetDogSoundEmitter(a0), 0x43);
         a0->mStep = 1;
     }
     if (a0->mStateFrames <= 0x3c) {
@@ -4292,8 +4292,8 @@ void func_ov003_0218d2dc(struct DogObject *a0) {
         a0->mPendingEventKind = 0;
     }
     if (a0->mStateFrames > 1 && a0->mStep == 0 && a0->mPos.y == 0) {
-        func_0208a56c(GetDogSoundEmitter(a0), 0x44);
-        func_0208a56c(GetDogSoundEmitter(a0), 0x43);
+        PlayDogSound(GetDogSoundEmitter(a0), 0x44);
+        PlayDogSound(GetDogSoundEmitter(a0), 0x43);
         a0->mStep = 1;
     }
     if (a0->mStateFrames <= 0x3c) {
@@ -4447,7 +4447,7 @@ void func_ov003_0218cbd4(struct DogObject *a0) {
         case 0x110:
             a0->mPendingEventKind = 0;
             if (func_0203547c(a0, (s16) a0->mStep) != 0) {
-                func_0208a53c(&a0->mSound, a0->mStateValue, a0->mEventValue);
+                PlayDogSoundPitch(&a0->mSound, a0->mStateValue, a0->mEventValue);
                 func_02027f7c(a0, 2, 0x32);
             }
             if (func_0203535c(a0) != 0) {

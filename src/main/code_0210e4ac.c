@@ -264,7 +264,7 @@ void BurstBubble(struct ItemObject *item) {
     func_02081208(particles, 0x14, PlaceBubbleBurstEmitter);
     work->mPresent = 0;
     ComputeViewPos(func_020a5fcc(), &item->mMotion.mPos, &viewPos);
-    func_0208b908(&item->mSound, 7, &viewPos);
+    PlayItemSoundAt(&item->mSound, 7, &viewPos);
     func_020afc24(item);
 }
 
@@ -319,7 +319,7 @@ void BlowBubble(struct ItemObject *item) {
     bubble = GetBubbleItem(found);
     GetBubbleWork(bubble)->mLaunchRequested = 1;
     work->mSpawnTimer = 6;
-    func_0208b9c8(&item->mSound, 6);
+    PlayItemSound(&item->mSound, 6);
 }
 
 void UpdateBubbleState2(struct ItemObject *item) {
@@ -335,7 +335,7 @@ void UpdateBubbleState2(struct ItemObject *item) {
     if (item->mItemIndex == 0) {
         func_020a80bc(item, &item->mMotion.mPos, 0x4010);
         if (IsTouchHeldNear(camera, &item->mMotion.mPos, 0x333) != 0) {
-            func_0208b9c8(&item->mSound, 5);
+            PlayItemSound(&item->mSound, 5);
             func_020afbf4(item);
         }
         BlowBubble(item);
@@ -377,7 +377,7 @@ void UpdateBubbleState3(struct ItemObject *item) {
         func_020a80bc(item, &target, 0x4010);
         GetTouchPointFacingCamera(camera, &item->mMotion.mPos, &target);
         if (data_02159e94->mUnk_82.mFlags & 2) {
-            func_0208b9c8(&item->mSound, 5);
+            PlayItemSound(&item->mSound, 5);
         }
         BlowBubble(item);
         item->mStatus.mMoveLevel = 0;

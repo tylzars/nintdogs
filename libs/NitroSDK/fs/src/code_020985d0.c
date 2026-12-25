@@ -15,7 +15,7 @@ void func_02098bac(u32 a0, s32 a1, s32 a2) {
     SNDInstData *v3;
     SNDInstData b8;
 
-    func_02097a2c((struct Unk02097a2c *) a0, 2, 0, 0x1f40, 0, data_0213d1ac);
+    func_02097a2c((struct WaveData *) a0, 2, 0, 0x1f40, 0, data_0213d1ac);
     v1 = ArcGetBankInfo(a1);
     if (!v1) {
         return;
@@ -55,7 +55,7 @@ static inline void func_020986c8_inline(void *a0, s32 a1, s32 a2, s32 a3) {
 }
 
 void func_020986c8(void *a0, s32 a1, s32 a2, s32 a3, u32 a4) {
-    struct Unk02097a2c *v1;
+    struct WaveData *v1;
     u32 v7;
     u8 v8;
     s8 *v12;
@@ -89,18 +89,18 @@ void func_020986c8(void *a0, s32 a1, s32 a2, s32 a3, u32 a4) {
     v13 = v7 >> 3;
     while (v9 < data_0213d1ac && data_0213d1ac - v9 >= v7) {
         func_020977a0(v12++, b64, 2, &b60);
-        v1->mUnk_0c[v10++] = b64[0] >> 8;
-        v1->mUnk_0c[v10++] = b64[1] >> 8;
+        v1->mSamples[v10++] = b64[0] >> 8;
+        v1->mSamples[v10++] = b64[1] >> 8;
         v9 += 2;
         if ((u32) v10 >= v7 - v11) {
             v11 = 0;
             v22 = 0;
             v23 = 0;
-            v24 = *(v1->mUnk_0c + v10 - 1);
+            v24 = *(v1->mSamples + v10 - 1);
             while (v11 < v13 && v23 == 0 && data_0213d1ac - v9 >= v7) {
                 func_020977a0(v12++, b64, 2, &b60);
                 v25 = b64[0] >> 8;
-                v1->mUnk_0c[v10] = v25;
+                v1->mSamples[v10] = v25;
                 v10++;
                 if ((v24 >= 0 && v25 < 0) || (v24 < 0 && v25 >= 0)) {
                     v23 = 1;
@@ -108,7 +108,7 @@ void func_020986c8(void *a0, s32 a1, s32 a2, s32 a3, u32 a4) {
                 v26 = v25;
                 v25 = b64[1] >> 8;
                 if (v23 == 0) {
-                    v1->mUnk_0c[v10] = v25;
+                    v1->mSamples[v10] = v25;
                     v10++;
                     if ((v26 >= 0 && v25 < 0) || (v26 < 0 && v25 >= 0)) {
                         v23 = 1;
@@ -123,24 +123,24 @@ void func_020986c8(void *a0, s32 a1, s32 a2, s32 a3, u32 a4) {
             func_02097a2c(v1, 0, 1, 0x1f40, 0, v10);
             v27 = 0;
             for (v28 = 0; v28 < v10; v28++) {
-                v29 = v1->mUnk_0c[v28];
+                v29 = v1->mSamples[v28];
                 if (v27 < ABS(v29)) {
                     v27 = ABS(v29);
                 }
             }
             if (v27 <= 0x20) {
-                MI_CpuFill8(v1->mUnk_0c, 0, v10);
+                MI_CpuFill8(v1->mSamples, 0, v10);
             }
             func_020986c8_inline(v1, a2, a3, v8++);
-            v35 = (u8 *) &v1->mUnk_0c[v10];
+            v35 = (u8 *) &v1->mSamples[v10];
             v36 = 4 - ((u32) v35 & 3);
             if (v36 == 4) {
                 v36 = 0;
             }
             v10 = 0;
-            v1 = (struct Unk02097a2c *) (v36 + (u32) v35);
+            v1 = (struct WaveData *) (v36 + (u32) v35);
             if (v22 != 0) {
-                v1->mUnk_0c[v10++] = v25;
+                v1->mSamples[v10++] = v25;
                 v11--;
             }
             if (v8 >= 0x64) {
@@ -151,8 +151,8 @@ void func_020986c8(void *a0, s32 a1, s32 a2, s32 a3, u32 a4) {
     }
     while (v9 < data_0213d1ac) {
         func_020977a0(v12++, b68, 2, &b60);
-        v1->mUnk_0c[v10] = b68[0] >> 8;
-        v1->mUnk_0c[v10 + 1] = b68[1] >> 8;
+        v1->mSamples[v10] = b68[0] >> 8;
+        v1->mSamples[v10 + 1] = b68[1] >> 8;
         v9 += 2;
         v10 += 2;
     }

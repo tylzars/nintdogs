@@ -1955,8 +1955,8 @@ void UpdateDogState1035(struct DogObject *dog) {
 void UpdateDogState1040(struct DogObject *dog) {
     IncrementDogTrickHeldFrames(dog);
     if (dog->mStateFrames > 1 && dog->mStep == 0 && dog->mPos.y == 0) {
-        func_0208a56c(GetDogSoundEmitter(dog), 0x44);
-        func_0208a56c(GetDogSoundEmitter(dog), 0x43);
+        PlayDogSound(GetDogSoundEmitter(dog), 0x44);
+        PlayDogSound(GetDogSoundEmitter(dog), 0x43);
         dog->mStep = 1;
     }
     if (dog->mStateFrames <= 0x3c) {
@@ -1971,8 +1971,8 @@ void UpdateDogState1040(struct DogObject *dog) {
 void UpdateDogState1041(struct DogObject *dog) {
     IncrementDogTrickHeldFrames(dog);
     if (dog->mStateFrames > 1 && dog->mStep == 0 && dog->mPos.y == 0) {
-        func_0208a56c(GetDogSoundEmitter(dog), 0x44);
-        func_0208a56c(GetDogSoundEmitter(dog), 0x43);
+        PlayDogSound(GetDogSoundEmitter(dog), 0x44);
+        PlayDogSound(GetDogSoundEmitter(dog), 0x43);
         dog->mStep = 1;
     }
     if (dog->mStateFrames <= 0x3c) {

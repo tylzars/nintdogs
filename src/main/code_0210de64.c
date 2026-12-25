@@ -110,7 +110,7 @@ void func_0210de64(struct ItemObject *a0) {
     } else {
         func_0210de64_inline(a0, 0x14, PlaceBubbleBurstEmitter);
         ComputeViewPos(func_020a5fcc(), &a0->mMotion.mPos, &b0);
-        func_0208b908(&a0->mSound, 7, &b0);
+        PlayItemSoundAt(&a0->mSound, 7, &b0);
         func_020afc24(a0);
         return;
     }

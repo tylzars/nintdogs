@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-s32 func_02087354();
+BOOL SuspendArchive();

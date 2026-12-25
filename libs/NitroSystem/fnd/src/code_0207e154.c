@@ -60,6 +60,6 @@ s32 ArchiveLoadFromMemory(void *archive, char *name, NNSiFndArchiveHeader *heade
                     v2->mUnk_04 - 8, 0, 0) != 0) {
         return 1;
     }
-    func_02087670(&v9->mUnk_00);
+    FS_ReleaseArchiveName(&v9->mUnk_00);
     return 0;
 }

@@ -46,7 +46,7 @@ struct Unk020cd974 {
 
 struct Unk020ce0a8 {
     /* 0000 */ u8 pad_00[0x4];
-    /* 0004 */ struct Unk02154228 mUnk_04;
+    /* 0004 */ struct VoiceClip mUnk_04;
     /* 4e3c */ u8 pad_4e3c[0x6];
     /* 4e42 */ u16 mDirtyFlags;
 };

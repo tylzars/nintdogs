@@ -17,7 +17,7 @@ void FatDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
 void SymbolDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
 u32 SeekFile(FSFile *file, s32 offset, s32 mode);
 void *NNS_SndHeapAlloc(NNSSndHeap *heap, u32 size, NNSSndHeapDisposeCallback callback, void *data1, u32 data2);
-s32 func_02087e70(FSFile *a0, void *a1, s32 a2);
+s32 FS_ReadFile(FSFile *a0, void *a1, s32 a2);
 
 BOOL InitHeap(NNSSndHeap *heap, void *handle) {
     NNS_FndInitList(&heap->mSectionList, 12);
@@ -68,7 +68,7 @@ BOOL ArcSetup(NNSSndArc *arc, NNSSndHeap *heap, BOOL symbolLoadFlag) {
     if (SeekFile(&arc->mFile, 0, 0) == 0) {
         return FALSE;
     }
-    if (func_02087e70(&arc->mFile, arc, 0x30) != 0x30) {
+    if (FS_ReadFile(&arc->mFile, arc, 0x30) != 0x30) {
         return FALSE;
     }
     if (heap != NULL) {
@@ -79,7 +79,7 @@ BOOL ArcSetup(NNSSndArc *arc, NNSSndHeap *heap, BOOL symbolLoadFlag) {
         if (SeekFile(&arc->mFile, arc->mHeader.mInfoOffset, 0) == 0) {
             return FALSE;
         }
-        bytesRead = func_02087e70(&arc->mFile, arc->mInfo, arc->mHeader.mInfoSize);
+        bytesRead = FS_ReadFile(&arc->mFile, arc->mInfo, arc->mHeader.mInfoSize);
         if (bytesRead != arc->mHeader.mInfoSize) {
             return FALSE;
         }
@@ -90,7 +90,7 @@ BOOL ArcSetup(NNSSndArc *arc, NNSSndHeap *heap, BOOL symbolLoadFlag) {
         if (SeekFile(&arc->mFile, arc->mHeader.mFatOffset, 0) == 0) {
             return FALSE;
         }
-        bytesRead = func_02087e70(&arc->mFile, arc->mFat, arc->mHeader.mFatSize);
+        bytesRead = FS_ReadFile(&arc->mFile, arc->mFat, arc->mHeader.mFatSize);
         if (bytesRead != arc->mHeader.mFatSize) {
             return FALSE;
         }
@@ -102,7 +102,7 @@ BOOL ArcSetup(NNSSndArc *arc, NNSSndHeap *heap, BOOL symbolLoadFlag) {
             if (SeekFile(&arc->mFile, arc->mHeader.mSymbolDataOffset, 0) == 0) {
                 return FALSE;
             }
-            bytesRead = func_02087e70(&arc->mFile, arc->mSymbol, arc->mHeader.mSymbolDataSize);
+            bytesRead = FS_ReadFile(&arc->mFile, arc->mSymbol, arc->mHeader.mSymbolDataSize);
             if (bytesRead != arc->mHeader.mSymbolDataSize) {
                 return FALSE;
             }

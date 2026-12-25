@@ -40,7 +40,7 @@
 struct Unk0214a098 data_0214a098 = {{-1, 0, 0x19a, 0, 0, 0x334}};
 
 void func_0211374c(struct ItemObject *a0) {
-    func_0208ad24(&a0->mSound, 0);
+    UpdateItemSound(&a0->mSound, 0);
 }
 
 s32 func_02113740(struct ItemObject *a0) {

@@ -297,8 +297,8 @@ BOOL RequestDogAnim(struct Unk020c7c48W *loader, s16 layer, s32 animId) {
             }
         }
         OpenFileFastWrapper(&buffer->mUnk_5000, data_02158ad4[animId]);
-        func_02087e80(&buffer->mUnk_5000, buffer,
-                      buffer->mUnk_5000.mProp.w.mUnk_08 - buffer->mUnk_5000.mProp.w.mUnk_04);
+        FS_ReadFileAsync(&buffer->mUnk_5000, buffer,
+                         buffer->mUnk_5000.mProp.w.mUnk_08 - buffer->mUnk_5000.mProp.w.mUnk_04);
         buffer->mUnk_5044 = animId;
     }
     slot->mUnk_02 = 1;

@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-s32 func_02086f9c(const u8 *a0, u8 *a1, s32 a2);
+s32 FSi_StrNICmp(const u8 *str1, u8 *str2, s32 length);

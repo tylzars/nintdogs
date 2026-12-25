@@ -223,7 +223,7 @@ void func_ov005_021639d8(struct ItemObject *a0) {
         a0->mMotion.mPos.y = MUL_FIXED12_ROUNDED(data_ov005_02165f14, v5);
     }
     if ((data_02159e94->mUnk_82.mFlags & 2) != 0) {
-        func_0208b9c8(&a0->mSound, 5);
+        PlayItemSound(&a0->mSound, 5);
     }
     b36 = data_ov005_02165f2c;
     func_020a7fdc(a0, &a0->mMotion.mRotation);
@@ -260,7 +260,7 @@ void func_ov005_021639d8(struct ItemObject *a0) {
                 v21 = data_02159e94;
                 v22 = v21->mUnk_98;
                 v23 = v21->mUnk_94;
-                func_0208b3dc(&a0->mSound, 6, v23 * v23 + v22 * v22);
+                PlayItemSoundLoopValue(&a0->mSound, 6, v23 * v23 + v22 * v22);
                 return;
             }
             v24 = v1->mUnk_04;

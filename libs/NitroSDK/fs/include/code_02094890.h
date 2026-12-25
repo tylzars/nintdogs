@@ -92,14 +92,14 @@ extern struct Unk02094bb8 data_0215483c[];
 
 struct NNSSndSeqPlayer;
 
-struct Unk02097a2c;
+struct WaveData;
 
 extern s32 data_0213d178;
 extern s8 data_021545e4;
 extern u8 data_021545e8;
 extern s8 data_021545ec;
 extern s16 data_02154600;
-extern struct Unk02097a2c *data_02154608;
+extern struct WaveData *data_02154608;
 extern struct NNSSndSeqPlayer *data_0215460c;
 extern s32 data_02154638;
 extern u32 data_0215464c;

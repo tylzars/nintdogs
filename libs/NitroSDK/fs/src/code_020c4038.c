@@ -123,7 +123,7 @@ void func_020c4938(struct ItemObject *a0) {
             v8->mUnk_14.mFrameIndex = 0x1000;
             v2->mUnk_0c = 0x1000;
             v3->mUnk_04 = 0;
-            func_0208b39c(&v1->mSound);
+            StartItemMicRecording(&v1->mSound);
             return;
         case 1:
             v4 = v1->mMotion.mRotation.mRows[0].z;
@@ -220,9 +220,9 @@ void func_020c471c(struct ItemObject *a0) {
     v11 = a0->mModelObject.mNsbcaAnims;
     v11->mUnk_14.mFrameIndex = 0;
     v10->mUnk_0c = 0;
-    func_0208b9c8(&a0->mSound, 8);
+    PlayItemSound(&a0->mSound, 8);
     v1->mUnk_04 = 0x1;
-    func_0208b340(&a0->mSound);
+    PlayItemMicRecording(&a0->mSound);
 }
 
 void func_020c45c0(struct ItemObject *a0) {
@@ -425,5 +425,5 @@ void func_020c4038(struct ItemObject *a0) {
         v1->mUnk_08 = 0;
     }
     v1->mUnk_04 /= 5;
-    func_0208bad4(&a0->mSound, a0->mStatus.mKind);
+    SetupItemSound(&a0->mSound, a0->mStatus.mKind);
 }

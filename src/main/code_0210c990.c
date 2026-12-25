@@ -117,7 +117,7 @@ void UpdateBalloonInflation(struct ItemObject *item) {
                 BurstBalloon(item);
             }
         }
-        func_0208b5c4(&item->mSound, 7);
+        PlayItemSoundLoop(&item->mSound, 7);
         work->mUnk_0c = 0;
     } else {
         work->mUnk_0c++;
@@ -129,7 +129,7 @@ void UpdateBalloonInflation(struct ItemObject *item) {
                 if (shrunk < BALLOON_SCALE_MIN) {
                     item->mModelObject.mScale.x = BALLOON_SCALE_MIN;
                 } else {
-                    func_0208b3dc(&item->mSound, 8, shrunk);
+                    PlayItemSoundLoopValue(&item->mSound, 8, shrunk);
                 }
             }
             work->mUnk_04 = 0;
@@ -185,7 +185,7 @@ void UpdateBalloonInView(struct ItemObject *item) {
     scale = item->mModelObject.mScale.x;
     if (IsTouchPressedNear(camera, &item->mMotion.mPos, MUL_FIXED12_ROUNDED(scale, 0x166c)) != 0) {
         func_020afbf4(item);
-        func_0208b9c8(&item->mSound, 5);
+        PlayItemSound(&item->mSound, 5);
     }
     UpdateBalloonInflation(item);
 }
@@ -243,7 +243,7 @@ void UpdateHeldBalloon(struct ItemObject *item) {
             item->mMotion.mVelocity.y = -0x802;
         }
         func_020afbc4(item);
-        SetAllDogOnceFlags(func_0208b948(&item->mSound, 4, VEC_Mag(&item->mMotion.mVelocity)));
+        SetAllDogOnceFlags(PlayItemSoundValue(&item->mSound, 4, VEC_Mag(&item->mMotion.mVelocity)));
     } else {
         UpdateBalloonInflation(item);
     }

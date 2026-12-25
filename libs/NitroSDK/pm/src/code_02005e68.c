@@ -86,13 +86,13 @@ void func_02006074(void *a0, char *a1, char *a2) {
     FS_OpenFile(&b0, a1);
     v1 = (b0.mProp.p.mUnk_08 - b0.mProp.p.mUnk_04);
     v2 = func_020038a8(a0, v1);
-    func_02087e70(&b0, v2, v1);
+    FS_ReadFile(&b0, v2, v1);
     FS_CloseFile(&b0);
     data_0214cf5c = func_02006b9c(v2);
     FS_OpenFile(&b0, a2);
     v3 = (b0.mProp.p.mUnk_08 - b0.mProp.p.mUnk_04);
     v4 = func_020038a8(a0, v3);
-    func_02087e70(&b0, v4, v3);
+    FS_ReadFile(&b0, v4, v3);
     FS_CloseFile(&b0);
     data_0214cf58 = func_02006b68(v4);
 }

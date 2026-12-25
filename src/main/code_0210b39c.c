@@ -418,7 +418,7 @@ void func_0210c014(struct ItemObject *a0) {
                     v24 = v1->mWindAmount;
                     v25 = v1->mWindTurnLength >> 5;
                     if (v24 / v25 > v6 / v25) {
-                        func_0208b948(&a0->mSound, 4, v24 - v6);
+                        PlayItemSoundValue(&a0->mSound, 4, v24 - v6);
                     }
                 }
                 v1->mPrevTouchAngle = v13;

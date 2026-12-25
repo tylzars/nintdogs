@@ -10,8 +10,8 @@ struct FSDirEntry {
     /* 14 */ u8 mUnk_14[0x80];
 };
 
-extern u8 data_0213ce50[];
+extern u8 gArchivePathDelimiter[];
 
-s32 func_020867a8(FSFile *a0);
-s32 func_02086b68(FSFile *a0);
-s32 func_02086d84(FSFile *a0);
+s32 BuildFullPath(FSFile *file);
+s32 FindEntryByPath(FSFile *a0);
+s32 ReadNextDirectoryItem(FSFile *file);

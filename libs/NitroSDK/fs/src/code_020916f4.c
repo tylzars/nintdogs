@@ -54,7 +54,7 @@ void func_02091b4c(void) {
     }
 }
 
-void func_02091aa8(struct Unk02091784 *a0, s32 a1) {
+void func_02091aa8(struct MusicBoxData *a0, s32 a1) {
     struct Unk02154578 *v1;
     FSFile b0;
     char b68[0x80];
@@ -65,7 +65,7 @@ void func_02091aa8(struct Unk02091784 *a0, s32 a1) {
     if (FS_OpenFile(&b0, b68) == 0) {
         return;
     }
-    func_02087e70(&b0, a0, b0.mProp.w.mUnk_08 - b0.mProp.w.mUnk_04);
+    FS_ReadFile(&b0, a0, b0.mProp.w.mUnk_08 - b0.mProp.w.mUnk_04);
     v1->mUnk_00 = a0;
     v1->mUnk_04 = a1;
     v1->mUnk_34 = 1;
@@ -76,8 +76,8 @@ void func_02091aa8(struct Unk02091784 *a0, s32 a1) {
 
 void func_02091784(s32 a0) {
     struct Unk02154578 *v1;
-    struct Unk02091784 *v2;
-    struct Unk02091784B *v3;
+    struct MusicBoxData *v2;
+    struct MusicBoxNote *v3;
     s32 v4;
     s32 *v5;
     s32 *v6;
@@ -106,11 +106,11 @@ void func_02091784(s32 a0) {
     v8 = &v1->mUnk_3c;
     v9 = &v1->mUnk_40;
     if (a0 > 0) {
-        v3 = &v2->mUnk_04[*v6];
-        while (*v5 >= v3->mUnk_00 << 5) {
+        v3 = &v2->mNotes[*v6];
+        while (*v5 >= v3->mDuration << 5) {
             NNS_SndArcPlayerStartSeqArc(v7, 0x1e, v11);
-            NNS_SndPlayerSetVolume(v7, v3->mUnk_04);
-            NNS_SndPlayerWriteVariable(v7, 4, v3->mUnk_02);
+            NNS_SndPlayerSetVolume(v7, v3->mVolume);
+            NNS_SndPlayerWriteVariable(v7, 4, v3->mKey);
             NNS_SndPlayerWriteVariable(v7, 2, v3->mUnk_06);
             *v8 = 0;
             if (*v9 != 0) {
@@ -118,12 +118,12 @@ void func_02091784(s32 a0) {
             } else {
                 *v9 = 1;
             }
-            *v5 -= v3->mUnk_00 << 5;
+            *v5 -= v3->mDuration << 5;
             (*v6)++;
-            if (*v6 >= v2->mUnk_00) {
+            if (*v6 >= v2->mNoteCount) {
                 *v6 = 0;
             }
-            v3 = &v2->mUnk_04[*v6];
+            v3 = &v2->mNotes[*v6];
         }
         if (*v9 == 0) {
             *v8 += 0xf;
@@ -144,12 +144,12 @@ void func_02091784(s32 a0) {
             if (*v6 > 0) {
                 v10 = *v6 - 1;
             } else {
-                v10 = v2->mUnk_00 - 1;
+                v10 = v2->mNoteCount - 1;
             }
-            v3 = &v2->mUnk_04[v10];
+            v3 = &v2->mNotes[v10];
             NNS_SndArcPlayerStartSeqArc(v7, 0x1e, v11);
-            NNS_SndPlayerSetVolume(v7, v3->mUnk_04);
-            NNS_SndPlayerWriteVariable(v7, 4, v3->mUnk_02);
+            NNS_SndPlayerSetVolume(v7, v3->mVolume);
+            NNS_SndPlayerWriteVariable(v7, 4, v3->mKey);
             NNS_SndPlayerWriteVariable(v7, 2, v3->mUnk_06);
             *v8 = 0;
             if (*v9 != 0) {
@@ -157,7 +157,7 @@ void func_02091784(s32 a0) {
             } else {
                 *v9 = 1;
             }
-            *v5 += v3->mUnk_00 << 5;
+            *v5 += v3->mDuration << 5;
             *v6 = v10;
         }
         if (*v9 == 0) {

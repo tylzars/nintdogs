@@ -3203,7 +3203,7 @@ s32 func_ov003_021747b4(struct DogObject *a0) {
             break;
     }
     a0->mUnk_48c++;
-    func_0208a418(&a0->mSound, 0x26);
+    PlayDogSoundLoop(&a0->mSound, 0x26);
     a0->mUnk_b9 = 2;
     if (func_02026de0(a0) != 0) {
         func_0202fa5c(a0);
@@ -3568,9 +3568,9 @@ s32 func_ov003_021734f8(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s3
         v3 = a0->mUnk_48c > data_02139e0c[2][a0->mCurrentKind] * 0x12c;
     }
     if (a2 == 2 && a0->mStateValue != 0x64) {
-        func_0208a3cc(&a0->mSound, 0x25, 1);
+        PlayDogSoundLoopValue(&a0->mSound, 0x25, 1);
     } else {
-        func_0208a3cc(&a0->mSound, 0x25, 0);
+        PlayDogSoundLoopValue(&a0->mSound, 0x25, 0);
     }
     if (v5 == 0 || func_ov003_021734f8_inline(v5)) {
         func_0202fa5c(a0);

@@ -134,7 +134,7 @@ void EnterBalloonInView(struct ItemObject *item) {
     item->mMotion.mRotation.mRows[2].z = down.z;
     item->mStatus.mReactionOverride = 0;
     func_020a7470(item);
-    func_0208bad4(&item->mSound, item->mStatus.mKind);
+    SetupItemSound(&item->mSound, item->mStatus.mKind);
 }
 
 void EnterBalloonState(struct ItemObject *item) {
@@ -177,7 +177,7 @@ void BurstBalloon(struct ItemObject *item) {
 
     work = item->mWork;
     ComputeViewPos(func_020a5fcc(), &item->mMotion.mPos, &viewPos);
-    func_0208b8ac(&item->mSound, 6, item->mModelObject.mScale.x, &viewPos);
+    PlayItemSoundValueAt(&item->mSound, 6, item->mModelObject.mScale.x, &viewPos);
     work->mUnk_14 = 1;
     gBalloonBurstScale = item->mModelObject.mScale.x;
     gBalloonBurstPos.mPos = item->mMotion.mPos;
@@ -324,7 +324,7 @@ void BounceBalloonOffDog(struct ItemObject *item, Vec3 *contact) {
     if (work->mUnk_14 != 0) {
         return;
     }
-    func_0208b948(&item->mSound, 2, volume);
+    PlayItemSoundValue(&item->mSound, 2, volume);
 }
 
 void BounceBalloonOnFloor(struct ItemObject *item, Vec3 *push) {
@@ -347,5 +347,5 @@ void BounceBalloonOnFloor(struct ItemObject *item, Vec3 *push) {
     }
     velY = item->mMotion.mVelocity.y;
     scale = item->mModelObject.mScale.x;
-    func_0208b948(&item->mSound, 0, MUL_FIXED12_ROUNDED(velY, scale));
+    PlayItemSoundValue(&item->mSound, 0, MUL_FIXED12_ROUNDED(velY, scale));
 }

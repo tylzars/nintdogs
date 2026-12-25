@@ -13,7 +13,7 @@ struct Unk020e85f4B;
 struct NetPartnerData;
 struct NetPlayModeWork;
 struct Unk020e565c;
-struct Unk02154228;
+struct VoiceClip;
 struct NetPlayModeWork {
     /* 0 */ u8 pad_00[0x4];
     /* 4 */ u16 mState;
@@ -31,7 +31,7 @@ struct Unk020dc008 *CreateNetPlayModeWork(struct Unk0207d42cB **heap);
 void UpdateNetPlayModeWork(struct NetPlayModeWork *work);
 void NopNetPlayModeWork(void);
 void ResetNetPartnerData(struct NetPartnerData *partner);
-void CopyNetDataVoice(struct Unk02154228 *voice, struct Unk020e565c *data);
+void CopyNetDataVoice(struct VoiceClip *voice, struct Unk020e565c *data);
 u8 *GetNetDataMacAddress(struct Unk020e565c *data);
 struct FriendProfile *GetNetDataOwnerProfile(struct Unk020e565c *data);
 struct Unk020e85f4B *GetNetDataItem(struct Unk020e565c *data);

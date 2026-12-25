@@ -249,7 +249,7 @@ void UpdateShowerItemState3(struct ItemObject *item) {
             MulFixedRounded_inline(gShowerHitRadius, func_02028120(GetDogObject(GetShowerWork(item)->mDogIndex)));
     }
     if ((data_02159e94->mUnk_82.mFlags & 2) != 0) {
-        func_0208b9c8(&item->mSound, 5);
+        PlayItemSound(&item->mSound, 5);
     }
     penX = data_02159e94->mUnk_86;
     penY = data_02159e94->mUnk_88 + 0x60 << 0xc;
@@ -296,7 +296,7 @@ void UpdateShowerItemState3(struct ItemObject *item) {
             work->mWaterAlpha = 0x1f;
         }
         SetShowerWaterAlpha(item, work->mWaterAlpha);
-        func_0208b5c4(&item->mSound, 6);
+        PlayItemSoundLoop(&item->mSound, 6);
         if (hitParts == 0) {
             work->mSplashEmitter->mUnk_1c |= 2;
             return;

@@ -2,8 +2,8 @@
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
-FSFile *func_02087ad8(FSArchive *a0);
-void func_02087a3c(FSFile *a0);
+FSFile *NextCommand(FSArchive *a0);
+void FSi_ExecuteAsyncCommand(FSFile *a0);
 
 u32 ResumeArchive(FSArchive *arc) {
     FSFile *nextFile;
@@ -15,11 +15,11 @@ u32 ResumeArchive(FSArchive *arc) {
     wasRunning = ((arc->mFlag & 8) ? 1 : 0) == 0;
     if (wasRunning == 0) {
         arc->mFlag &= ~8;
-        nextFile = func_02087ad8(arc);
+        nextFile = NextCommand(arc);
     }
     OS_RestoreInterrupts(enabled);
     if (nextFile != 0) {
-        func_02087a3c(nextFile);
+        FSi_ExecuteAsyncCommand(nextFile);
     }
     return wasRunning;
 }

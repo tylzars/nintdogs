@@ -74,7 +74,7 @@ static inline void SetDogViewerModelSoundAnim(s32 a0) {
         if (v6 < DOG_VIEWER_ALL_SOUND_SLOTS && v4 != v6) {
             v5 = 0;
         }
-        func_0208aa80(v3, v4, v5, a0);
+        SetDogSoundAnim(v3, v4, v5, a0);
         v4++;
     } while (v4 < DOG_VIEWER_SOUND_SLOT_COUNT);
 }

@@ -11,92 +11,92 @@
 #include "code_02086f2c.h"
 #include "file_command_handlers.h"
 
-s32 (*const data_02129310[9])(FSFile *file) = {ReadAtFilePosition,  WriteAtFilePosition,   SetFileDirectory,
-                                               func_02086d84,       func_02086b68,         func_020867a8,
-                                               OpenFileFastCommand, OpenFileDirectCommand, func_020866fc};
+s32 (*const gFileCommandHandlers[9])(FSFile *file) = {ReadAtFilePosition,    WriteAtFilePosition,   SetFileDirectory,
+                                                      ReadNextDirectoryItem, FindEntryByPath,       BuildFullPath,
+                                                      OpenFileFastCommand,   OpenFileDirectCommand, func_020866fc};
 
-void func_02087274(FSFile *a0, FSResult a1) {
-    u32 v1;
+void FSi_ReleaseCommand(FSFile *file, FSResult result) {
+    u32 enabled;
 
-    v1 = OS_DisableInterrupts();
-    func_020883c8(a0);
-    a0->mStat &= ~0xf;
-    a0->mError = a1;
-    WakeupThread(&a0->mQueue);
-    OS_RestoreInterrupts(v1);
+    enabled = OS_DisableInterrupts();
+    RemoveFileLink(file);
+    file->mStat &= ~(FILE_STAT_BUSY | FS_FILE_CANCEL_REQUESTED | FILE_STAT_SYNC | FILE_STAT_ASYNC);
+    file->mError = result;
+    WakeupThread(&file->mQueue);
+    OS_RestoreInterrupts(enabled);
 }
 
-s32 func_020870e4(FSFile *v1, u32 v2) {
-    s32 v3;
-    FSArchive *v4;
-    u32 v5;
-    u32 v6;
+s32 TranslateCommand(FSFile *file, u32 command) {
+    s32 result;
+    FSArchive *arc;
+    u32 commandBit;
+    u32 enabled;
 
-    v4 = v1->mArc;
-    v5 = 1 << v2;
-    if (((v1->mStat & FILE_STAT_SYNC) ? 1 : 0) != 0) {
-        v4->mFlag |= FS_ARCHIVE_SYNC_BUSY;
+    arc = file->mArc;
+    commandBit = 1 << command;
+    if (((file->mStat & FILE_STAT_SYNC) ? 1 : 0) != 0) {
+        arc->mFlag |= FS_ARCHIVE_SYNC_BUSY;
     } else {
-        v4->mFlag |= FS_ARCHIVE_ASYNC_BUSY;
+        arc->mFlag |= FS_ARCHIVE_ASYNC_BUSY;
     }
-    if (v4->mProcFlag & v5) {
-        v3 = v4->mProc(v1, v2);
-        switch (v3) {
-            case 0:
-            case 1:
+    if (arc->mProcFlag & commandBit) {
+        result = arc->mProc(file, command);
+        switch (result) {
+            case ARCHIVE_RESULT_SUCCESS:
+            case ARCHIVE_RESULT_FAILED:
             case 4:
-                v1->mError = v3;
+                file->mError = result;
                 break;
-            case 8:
-                v4->mProcFlag &= ~v5;
-                v3 = 7;
+            case ARCHIVE_RESULT_NOT_HANDLED:
+                arc->mProcFlag &= ~commandBit;
+                result = ARCHIVE_RESULT_USE_DEFAULT;
                 break;
         }
     } else {
-        v3 = 7;
+        result = ARCHIVE_RESULT_USE_DEFAULT;
     }
-    if (v3 == 7) {
-        v3 = data_02129310[v2](v1);
+    if (result == ARCHIVE_RESULT_USE_DEFAULT) {
+        result = gFileCommandHandlers[command](file);
     }
-    if (v3 == ARCHIVE_RESULT_RUNNING_IN_BACKGROUND) {
-        if (((v1->mStat & FILE_STAT_SYNC) ? 1 : 0) != 0) {
-            v6 = OS_DisableInterrupts();
-            while (((v4->mFlag & FS_ARCHIVE_SYNC_BUSY) ? 1 : 0) != 0) {
-                SleepThread(&v4->mSyncQ);
+    if (result == ARCHIVE_RESULT_RUNNING_IN_BACKGROUND) {
+        if (((file->mStat & FILE_STAT_SYNC) ? 1 : 0) != 0) {
+            enabled = OS_DisableInterrupts();
+            while (((arc->mFlag & FS_ARCHIVE_SYNC_BUSY) ? 1 : 0) != 0) {
+                SleepThread(&arc->mSyncQ);
             }
-            v3 = v1->mError;
-            OS_RestoreInterrupts(v6);
+            result = file->mError;
+            OS_RestoreInterrupts(enabled);
         }
-    } else if (((v1->mStat & FILE_STAT_SYNC) ? 1 : 0) != 0) {
-        v4->mFlag &= ~FS_ARCHIVE_SYNC_BUSY;
-        v1->mError = v3;
+    } else if (((file->mStat & FILE_STAT_SYNC) ? 1 : 0) != 0) {
+        arc->mFlag &= ~FS_ARCHIVE_SYNC_BUSY;
+        file->mError = result;
     } else {
-        v4->mFlag &= ~FS_ARCHIVE_ASYNC_BUSY;
-        func_02087274(v1, v3);
+        arc->mFlag &= ~FS_ARCHIVE_ASYNC_BUSY;
+        FSi_ReleaseCommand(file, result);
     }
-    return v3;
+    return result;
 }
 
-void func_02087034(SyncReadParam *v1, void *v2, u32 v3) {
-    FSArchive *v4;
-    s32 v5;
-    u32 v6;
+void CopyArchiveTableBytes(SyncReadParam *param, void *dst, u32 length) {
+    FSArchive *arc;
+    s32 result;
+    u32 enabled;
 
-    v4 = v1->mArc;
-    v4->mFlag |= FS_ARCHIVE_SYNC_BUSY;
-    v5 = v4->mTable(v4, v2, v1->mPos, v3);
-    switch (v5) {
-        case 0:
-        case 1:
-            v4->mFlag &= ~FS_ARCHIVE_SYNC_BUSY;
+    arc = param->mArc;
+    arc->mFlag |= FS_ARCHIVE_SYNC_BUSY;
+    result = arc->mTable(arc, dst, param->mPos, length);
+    switch (result) {
+        case ARCHIVE_RESULT_SUCCESS:
+        case ARCHIVE_RESULT_FAILED:
+            arc->mFlag &= ~FS_ARCHIVE_SYNC_BUSY;
             break;
         case ARCHIVE_RESULT_RUNNING_IN_BACKGROUND:
-            v6 = OS_DisableInterrupts();
-            while (((v4->mFlag & FS_ARCHIVE_SYNC_BUSY) ? 1 : 0) != 0) {
-                SleepThread(&v4->mSyncQ);
+            enabled = OS_DisableInterrupts();
+            while (((arc->mFlag & FS_ARCHIVE_SYNC_BUSY) ? 1 : 0) != 0) {
+                SleepThread(&arc->mSyncQ);
             }
-            OS_RestoreInterrupts(v6);
+            OS_RestoreInterrupts(enabled);
             break;
     }
-    v1->mPos += v3;
+    param->mPos += length;
 }

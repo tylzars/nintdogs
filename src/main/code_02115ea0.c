@@ -49,7 +49,7 @@ static inline void PlayRecordArmNoise(struct ItemObject *item) {
     if (player->mState == RECORD_STATE_IDLE || player->mState == RECORD_STATE_DRAG_SLIDER) {
         soundPos = data_02154350.mUnk_3c >> 8;
         if (player->mArmAngle > 0x17d2 && soundPos == -1) {
-            func_0208c4fc();
+            PlayRecordEndNoise();
         }
     }
 }
@@ -146,12 +146,12 @@ void UpdateRecordPlayer(struct ItemObject *item) {
         if (player->mArmAngle > 0xb6) {
             player->mDiscAngle += player->mDiscAnglePerFrame;
             if (player->mIsDiscSpinning == 0) {
-                func_0208b9c8(&item->mSound, 0);
+                PlayItemSound(&item->mSound, 0);
             }
             player->mIsDiscSpinning = TRUE;
         } else {
             if (player->mIsDiscSpinning != 0) {
-                func_0208b9c8(&item->mSound, 1);
+                PlayItemSound(&item->mSound, 1);
             }
             player->mIsDiscSpinning = FALSE;
         }
@@ -206,10 +206,10 @@ void UpdateRecordPlayer(struct ItemObject *item) {
                 player->mPrevState = player->mState;
                 player->mState = RECORD_STATE_DRAG_ARM;
                 if (player->mUseSeqSound != 0) {
-                    func_0208c550(1);
+                    PauseRecordSound(1);
                     player->mIsSoundPaused = TRUE;
                 } else {
-                    func_02088f38();
+                    StopVoiceRecording();
                 }
             } else if ((data_02159e94->mUnk_82.mFlags & 1) && IsTouchOnRecordDisc(x, y, &centerX, &centerY)) {
                 player->mGrabArmAngle = player->mArmAngle;
@@ -219,10 +219,10 @@ void UpdateRecordPlayer(struct ItemObject *item) {
                 player->mPrevState = player->mState;
                 player->mState = RECORD_STATE_DRAG_DISC;
                 if (player->mUseSeqSound != 0) {
-                    func_0208c550(1);
+                    PauseRecordSound(1);
                     player->mIsSoundPaused = TRUE;
                 } else {
-                    func_02088f38();
+                    StopVoiceRecording();
                 }
             } else if ((data_02159e94->mUnk_82.mFlags & 1) && IsTouchOnRecordSlider(item, x >> 12, y >> 12, 1)) {
                 player->mGrabSpeedSliderOffset = player->mSpeedSliderOffset;
@@ -254,13 +254,13 @@ void UpdateRecordPlayer(struct ItemObject *item) {
                 player->mUseSeqSound = FALSE;
                 player->mCells[8].mVisible = 0;
                 player->mCells[9].mVisible = 1;
-                func_0208b9c8(&item->mSound, 0xd);
+                PlayItemSound(&item->mSound, 0xd);
             }
             if (button == 1) {
                 player->mUseSeqSound = TRUE;
                 player->mCells[8].mVisible = 1;
                 player->mCells[9].mVisible = 0;
-                func_0208b9c8(&item->mSound, 0xc);
+                PlayItemSound(&item->mSound, 0xc);
             }
             if (button != 2) {
                 return;
@@ -270,7 +270,7 @@ void UpdateRecordPlayer(struct ItemObject *item) {
             player->mCells[8].mVisible = 1;
             player->mCells[9].mVisible = 1;
             player->mCells[10].mVisible = 0;
-            func_0208b9c8(&item->mSound, 0xe);
+            PlayItemSound(&item->mSound, 0xe);
             return;
         case RECORD_STATE_DRAG_ARM:
             if (!(data_02159e94->mUnk_82.mFlags & 1)) {
@@ -334,9 +334,9 @@ void UpdateRecordPlayer(struct ItemObject *item) {
                 }
                 if ((dragStep > 0 ? dragStep : -dragStep) > 0x200) {
                     if (player->mArmAngle >= RECORD_ARM_ANGLE_PLAY_START && player->mArmAngle <= RECORD_ARM_ANGLE_MAX) {
-                        func_0208c3e0(dragStep, 1);
+                        PlayRecordScratchSound(dragStep, 1);
                     } else {
-                        func_0208c3e0(dragStep, 0);
+                        PlayRecordScratchSound(dragStep, 0);
                     }
                 }
                 player->mDiscAngle = discAngle;
@@ -350,7 +350,7 @@ void UpdateRecordPlayer(struct ItemObject *item) {
             if (!(data_02159e94->mUnk_82.mFlags & 1)) {
                 player->mPrevState = player->mState;
                 player->mState = RECORD_STATE_IDLE;
-                func_0208c67c(0);
+                SetRecordModulation(0);
                 return;
             }
             if (IsTouchOnRecordSlider(item, x >> 12, y >> 12, 4)) {
@@ -359,20 +359,20 @@ void UpdateRecordPlayer(struct ItemObject *item) {
                 if ((player->mSpeedSliderOffset > 0 ? player->mSpeedSliderOffset : -player->mSpeedSliderOffset) <= 4) {
                     player->mSpeedSliderOffset = 0;
                     if (prevOffset != 0) {
-                        func_0208b9c8(&item->mSound, 2);
+                        PlayItemSound(&item->mSound, 2);
                     }
                 }
                 if (player->mSpeedSliderOffset < player->mSpeedSliderMin) {
                     player->mSpeedSliderOffset = player->mSpeedSliderMin;
                 }
                 if (player->mSpeedSliderOffset == player->mSpeedSliderMin && prevOffset != player->mSpeedSliderMin) {
-                    func_0208b9c8(&item->mSound, 2);
+                    PlayItemSound(&item->mSound, 2);
                 }
                 if (player->mSpeedSliderOffset > player->mSpeedSliderMax) {
                     player->mSpeedSliderOffset = player->mSpeedSliderMax;
                 }
                 if (player->mSpeedSliderOffset == player->mSpeedSliderMax && prevOffset != player->mSpeedSliderMax) {
-                    func_0208b9c8(&item->mSound, 2);
+                    PlayItemSound(&item->mSound, 2);
                 }
                 player->mCells[0].mShiftY = player->mSpeedSliderOffset;
                 speed = -player->mSpeedSliderOffset * 100 / ((player->mSpeedSliderMax - player->mSpeedSliderMin) >> 1);
@@ -384,7 +384,7 @@ void UpdateRecordPlayer(struct ItemObject *item) {
                 }
                 data_02154350.mUnk_32 = speed;
                 player->mDiscAnglePerFrame = (speed + 0x100) * 0x400 / 0x100;
-                func_0208c67c(player->mGrabTouchX - (x >> 12));
+                SetRecordModulation(player->mGrabTouchX - (x >> 12));
                 return;
             }
             player->mPrevState = player->mState;
@@ -395,7 +395,7 @@ void UpdateRecordPlayer(struct ItemObject *item) {
                 return;
             }
             if (gMessageWindow->mChoice == 0) {
-                func_02088ee4();
+                EraseVoice();
             }
             player->mCells[10].mVisible = 1;
             if (player->mUseSeqSound != 0) {

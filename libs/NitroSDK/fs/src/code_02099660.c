@@ -176,13 +176,13 @@ s32 func_02099844(s32 a0) {
     return a0 * 0x1f40 + 0xc;
 }
 
-void func_020997f0(struct Unk02097a2c *a0) {
+void func_020997f0(struct WaveData *a0) {
     if (!a0) {
         return;
     }
     data_02154ef4 = 1;
     data_02154ef8 = 0;
-    data_02154efc = a0->mUnk_0c;
+    data_02154efc = a0->mSamples;
     data_02154ef0 = 0;
 }
 
@@ -227,7 +227,7 @@ void func_020996c8(void) {
     }
 }
 
-void func_02099670(struct Unk02097a2c *a0, s32 a1, s32 a2) {
+void func_02099670(struct WaveData *a0, s32 a1, s32 a2) {
     func_02097a2c(a0, 0, 0, 0x1f40, 0, data_02154ef8);
     func_02097ac0(a1, a2, 0x3c, a0);
 }

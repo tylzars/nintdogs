@@ -66,7 +66,7 @@ void BounceHeliOnFloor(struct ItemObject *item, Vec3 *pushVec, MtxFx43 *rotation
         if (fallSpeed <= 0) {
             fallSpeed = -fallSpeed;
         }
-        func_0208b948(&item->mSound, 0, fallSpeed);
+        PlayItemSoundValue(&item->mSound, 0, fallSpeed);
         speedY = item->mMotion.mVelocity.y;
         item->mMotion.mVelocity.y = -MUL_FIXED12_ROUNDED(speedY, 0x668);
         speedX = item->mMotion.mVelocity.x;

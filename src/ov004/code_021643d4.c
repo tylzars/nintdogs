@@ -2296,7 +2296,7 @@ void func_ov004_02165004(struct DogObject *a0) {
             }
             v5 = gEffects ? gEffects->mUnk_00 : 0;
             func_02081208(v5, 0x65, data_02138450[a0->mDogIndex]);
-            func_0208a2b4(&a0->mSound, -2, 0);
+            PlayDogEventSound(&a0->mSound, -2, 0);
         }
     }
     v7 = func_ov004_02164ee0_inline(a0, 0);
@@ -2398,7 +2398,7 @@ void func_ov004_02164d44(struct DogObject *a0) {
 
 void func_ov004_02164d14(struct DogObject *a0) {
     if (a0->mStateFrames == 0x13) {
-        func_0208a56c(GetDogSoundEmitter(a0), 0);
+        PlayDogSound(GetDogSoundEmitter(a0), 0);
     }
     func_ov004_02164d44(a0);
 }
@@ -2408,9 +2408,9 @@ void func_ov004_02164ccc(struct DogObject *a0) {
 
     v1 = a0->mStateFrames;
     if (v1 == 0x14) {
-        func_0208a56c(GetDogSoundEmitter(a0), 1);
+        PlayDogSound(GetDogSoundEmitter(a0), 1);
     } else if (v1 == 0x20) {
-        func_0208a56c(GetDogSoundEmitter(a0), 0);
+        PlayDogSound(GetDogSoundEmitter(a0), 0);
     }
     func_ov004_02164d44(a0);
 }
@@ -2420,9 +2420,9 @@ void func_ov004_02164c84(struct DogObject *a0) {
 
     v1 = a0->mStateFrames;
     if (v1 == 0x14) {
-        func_0208a56c(GetDogSoundEmitter(a0), 1);
+        PlayDogSound(GetDogSoundEmitter(a0), 1);
     } else if (v1 == 0x23) {
-        func_0208a56c(GetDogSoundEmitter(a0), 0);
+        PlayDogSound(GetDogSoundEmitter(a0), 0);
     }
     func_ov004_02164d44(a0);
 }

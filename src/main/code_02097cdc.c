@@ -167,7 +167,7 @@ void func_02097cdc(struct Unk02097cdcB *a0, s32 a1, s32 a2, s32 a3, u32 a4, u8 a
                 }
             }
             while (v63 < a4) {
-                func_02097a2c((struct Unk02097a2c *) v6, a6, a5, 0x1f40, 0, b236[v15 - 1] - b184[v15 - 1]);
+                func_02097a2c((struct WaveData *) v6, a6, a5, 0x1f40, 0, b236[v15 - 1] - b184[v15 - 1]);
                 v77 = ArcGetBankInfo(a2);
                 if (v77) {
                     v78 = ArcGetFileAddress(v77->mFileId);
@@ -214,7 +214,7 @@ void func_02097cdc(struct Unk02097cdcB *a0, s32 a1, s32 a2, s32 a3, u32 a4, u8 a
                 func_020985d0(v12, 0, 0x14, 0, 0xff, 1);
             }
         }
-        func_02097a2c((struct Unk02097a2c *) v6, a6, a5, 0x1f40, 0, b236[v15 - 1] - b184[v15 - 1]);
+        func_02097a2c((struct WaveData *) v6, a6, a5, 0x1f40, 0, b236[v15 - 1] - b184[v15 - 1]);
         v77 = ArcGetBankInfo(a2);
         if (v77) {
             v78 = ArcGetFileAddress(v77->mFileId);

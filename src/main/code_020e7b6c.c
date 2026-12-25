@@ -45,7 +45,7 @@ struct SaveScreen *gSaveScreen;
 void UpdateSaveScreen(void) {
     struct SaveScreen *screen;
     s32 state;
-    struct Unk02154228 *voice;
+    struct VoiceClip *voice;
     struct MessageWindow *window;
     s32 choice;
 
@@ -53,7 +53,7 @@ void UpdateSaveScreen(void) {
     state = screen->mState;
     switch (state) {
         case SAVE_SCREEN_WAIT:
-            voice = func_02088fa4();
+            voice = GetChangedVoice();
             if (func_02003a00() == 0) {
                 return;
             }
@@ -112,7 +112,7 @@ void UploadSaveScreen(void) {
 s32 RunSaveScreen(void) {
     struct SaveScreen *screen;
     s32 state;
-    struct Unk02154228 *voice;
+    struct VoiceClip *voice;
     struct MessageWindow *window;
     s32 choice;
     struct SaveScreen *endScreen;
@@ -125,7 +125,7 @@ s32 RunSaveScreen(void) {
         state = screen->mState;
         switch (state) {
             case SAVE_SCREEN_WAIT:
-                voice = func_02088fa4();
+                voice = GetChangedVoice();
                 if (func_02003a00() != 0 && gMessageWindow->mState == 2) {
                     screen->mState = SAVE_SCREEN_SAVING;
                     screen->mStateFrames = 0;

@@ -3,73 +3,73 @@
 #include "code_020637b4.h"
 #include "code_02065194.h"
 
-void func_020887d8(FSOverlayInfo *v1) {
-    struct Unk0214dfb0B *v2;
-    struct Unk0214dfb0B *v3;
-    struct Unk0214dfb0B *v4;
-    struct Unk0214dfb0B *v5;
-    struct Unk0214dfb0B *v6;
-    struct Unk0214dfb0B *v7;
-    u32 v8;
-    u32 v9;
-    u32 v10;
-    u32 v11;
-    u32 v12;
-    u32 v13;
-    u32 v14;
+void FS_EndOverlay(FSOverlayInfo *info) {
+    struct Unk0214dfb0B *keptPrev;
+    struct Unk0214dfb0B *head;
+    struct Unk0214dfb0B *entry;
+    struct Unk0214dfb0B *next;
+    struct Unk0214dfb0B *removedHead;
+    struct Unk0214dfb0B *removedTail;
+    u32 start;
+    u32 end;
+    u32 bssEnd;
+    u32 totalSize;
+    u32 enabled;
+    u32 destructor;
+    u32 object;
 
     for (;;) {
-        v8 = (u32) v1->mRamAddress;
-        v11 = v1->mRamSize + v1->mBssSize;
-        v9 = v8 + v1->mRamSize;
-        v10 = v9 + (v11 - v1->mRamSize);
-        v6 = 0;
-        v7 = 0;
-        v12 = OS_DisableInterrupts();
-        v2 = 0;
-        v3 = data_0214dfb0;
-        v4 = v3;
-        if (v3 != 0) {
+        start = (u32) info->mRamAddress;
+        totalSize = info->mRamSize + info->mBssSize;
+        end = start + info->mRamSize;
+        bssEnd = end + (totalSize - info->mRamSize);
+        removedHead = 0;
+        removedTail = 0;
+        enabled = OS_DisableInterrupts();
+        keptPrev = 0;
+        head = data_0214dfb0;
+        entry = head;
+        if (head != 0) {
             do {
-                v13 = (u32) v4->mUnk_04;
-                v5 = v4->mUnk_00;
-                v14 = v4->mUnk_08;
-                if ((v13 >= v8 && v13 < v9) || (v14 >= v9 && v14 < v10)) {
-                    if (v7 != 0) {
-                        v7->mUnk_00 = v4;
+                destructor = (u32) entry->mUnk_04;
+                next = entry->mUnk_00;
+                object = entry->mUnk_08;
+                if ((destructor >= start && destructor < end) || (object >= end && object < bssEnd)) {
+                    if (removedTail != 0) {
+                        removedTail->mUnk_00 = entry;
                     } else {
-                        v6 = v4;
+                        removedHead = entry;
                     }
-                    if (v3 == v4) {
-                        data_0214dfb0 = v5;
-                        v3 = v5;
+                    if (head == entry) {
+                        data_0214dfb0 = next;
+                        head = next;
                     }
-                    v4->mUnk_00 = 0;
-                    v7 = v4;
-                    if (v2 != 0) {
-                        v2->mUnk_00 = v5;
+                    entry->mUnk_00 = 0;
+                    removedTail = entry;
+                    if (keptPrev != 0) {
+                        keptPrev->mUnk_00 = next;
                     }
                 } else {
-                    v2 = v4;
+                    keptPrev = entry;
                 }
-                v4 = v5;
-            } while (v4 != 0);
+                entry = next;
+            } while (entry != 0);
         }
-        OS_RestoreInterrupts(v12);
-        if (v6 == 0) {
+        OS_RestoreInterrupts(enabled);
+        if (removedHead == 0) {
             return;
         }
         do {
-            v5 = v6->mUnk_00;
-            if (v6->mUnk_04 != 0) {
-                v6->mUnk_04(v6->mUnk_08);
+            next = removedHead->mUnk_00;
+            if (removedHead->mUnk_04 != 0) {
+                removedHead->mUnk_04(removedHead->mUnk_08);
             }
-            v6 = v5;
-        } while (v6 != 0);
+            removedHead = next;
+        } while (removedHead != 0);
     }
 }
 
-u32 func_020887bc(FSOverlayInfo *a0) {
-    func_020887d8(a0);
+u32 FS_UnloadOverlayImage(FSOverlayInfo *info) {
+    FS_EndOverlay(info);
     return (u32) (1);
 }

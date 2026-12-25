@@ -40,327 +40,330 @@
 struct Unk0215433c data_0215433c;
 struct Unk02154350 data_02154350;
 
-const struct Unk0208bad4D data_0212b92c = {93,
-                                           29,
-                                           8,
-                                           -1,
-                                           {{3, 2, 0, 0, 400},
-                                            {4, 3, 0, 0, 600},
-                                            {4, 3, 0, 0, 600},
-                                            {-1, -1, 0, 0, 0},
-                                            {4, 2, 20, 0, 0},
-                                            {4, 2, 20, 0, 0},
-                                            {4, 2, 20, 0, 0},
-                                            {4, 2, 20, 0, 0},
-                                            {-1, -1, 0, 0, 0},
-                                            {-1, -1, 0, 0, 0},
-                                            {-1, -1, 0, 0, 0},
-                                            {4, 4, 20, 0, 200}}};
+const struct ItemSoundKind data_0212b92c = {93,
+                                            29,
+                                            8,
+                                            -1,
+                                            {{3, 2, 0, 0, 400},
+                                             {4, 3, 0, 0, 600},
+                                             {4, 3, 0, 0, 600},
+                                             {-1, -1, 0, 0, 0},
+                                             {4, 2, 20, 0, 0},
+                                             {4, 2, 20, 0, 0},
+                                             {4, 2, 20, 0, 0},
+                                             {4, 2, 20, 0, 0},
+                                             {-1, -1, 0, 0, 0},
+                                             {-1, -1, 0, 0, 0},
+                                             {-1, -1, 0, 0, 0},
+                                             {4, 4, 20, 0, 200}}};
 
-const struct Unk0208bad4D data_0212b994 = {93,
-                                           29,
-                                           26,
-                                           -1,
-                                           {{3, 2, 0, 0, 400},
-                                            {4, 3, 0, 0, 600},
-                                            {4, 3, 0, 0, 600},
-                                            {-1, -1, 0, 0, 0},
-                                            {4, 2, 20, 0, 0},
-                                            {4, 2, 20, 0, 0},
-                                            {4, 2, 20, 0, 0},
-                                            {4, 2, 20, 0, 0},
-                                            {-1, -1, 0, 0, 0},
-                                            {-1, -1, 0, 0, 0},
-                                            {-1, -1, 0, 0, 0},
-                                            {4, 4, 20, 0, 200}}};
+const struct ItemSoundKind data_0212b994 = {93,
+                                            29,
+                                            26,
+                                            -1,
+                                            {{3, 2, 0, 0, 400},
+                                             {4, 3, 0, 0, 600},
+                                             {4, 3, 0, 0, 600},
+                                             {-1, -1, 0, 0, 0},
+                                             {4, 2, 20, 0, 0},
+                                             {4, 2, 20, 0, 0},
+                                             {4, 2, 20, 0, 0},
+                                             {4, 2, 20, 0, 0},
+                                             {-1, -1, 0, 0, 0},
+                                             {-1, -1, 0, 0, 0},
+                                             {-1, -1, 0, 0, 0},
+                                             {4, 4, 20, 0, 200}}};
 
-const struct Unk0208bad4D data_0212b9fc = {93,
-                                           29,
-                                           32,
-                                           -1,
-                                           {{3, 2, 0, 0, 400},
-                                            {4, 3, 0, 0, 600},
-                                            {4, 3, 0, 0, 600},
-                                            {-1, -1, 0, 0, 0},
-                                            {4, 2, 20, 0, 0},
-                                            {4, 2, 20, 0, 0},
-                                            {4, 2, 20, 0, 0},
-                                            {4, 2, 20, 0, 0},
-                                            {-1, -1, 0, 0, 0},
-                                            {-1, -1, 0, 0, 0},
-                                            {-1, -1, 0, 0, 0},
-                                            {4, 4, 20, 0, 200}}};
+const struct ItemSoundKind data_0212b9fc = {93,
+                                            29,
+                                            32,
+                                            -1,
+                                            {{3, 2, 0, 0, 400},
+                                             {4, 3, 0, 0, 600},
+                                             {4, 3, 0, 0, 600},
+                                             {-1, -1, 0, 0, 0},
+                                             {4, 2, 20, 0, 0},
+                                             {4, 2, 20, 0, 0},
+                                             {4, 2, 20, 0, 0},
+                                             {4, 2, 20, 0, 0},
+                                             {-1, -1, 0, 0, 0},
+                                             {-1, -1, 0, 0, 0},
+                                             {-1, -1, 0, 0, 0},
+                                             {4, 4, 20, 0, 200}}};
 
-const struct Unk0208bad4D data_0212b8dc = {87,
-                                           23,
-                                           131,
-                                           -1,
-                                           {{4, 3, 0, 0, 100},
-                                            {4, 3, 0, 0, 100},
-                                            {4, 3, 0, 0, 100},
-                                            {-1, -1, 0, 0, 0},
-                                            {6, 4, 0, 0, 0},
-                                            {0, 0, 0, 0, 0},
-                                            {5, 3, -20, -250, 0},
-                                            {-1, -1, 0, 0, 0},
-                                            {5, 3, -20, -150, 0}}};
+const struct ItemSoundKind data_0212b8dc = {87,
+                                            23,
+                                            131,
+                                            -1,
+                                            {{4, 3, 0, 0, 100},
+                                             {4, 3, 0, 0, 100},
+                                             {4, 3, 0, 0, 100},
+                                             {-1, -1, 0, 0, 0},
+                                             {6, 4, 0, 0, 0},
+                                             {0, 0, 0, 0, 0},
+                                             {5, 3, -20, -250, 0},
+                                             {-1, -1, 0, 0, 0},
+                                             {5, 3, -20, -150, 0}}};
 
-const struct Unk0208bad4D data_0212b7bc = {106,
-                                           40,
-                                           127,
-                                           -1,
-                                           {{3, 2, 0, 0, 0},
-                                            {3, 2, 0, 0, 0},
-                                            {3, 2, 0, 0, 0},
-                                            {-1, -1, 0, 0, 0},
-                                            {6, 4, 0, 0, 0},
-                                            {0, 0, 0, 0, 0},
-                                            {3, 3, 0, 0, 0},
-                                            {5, 4, 20, 0, 10}}};
+const struct ItemSoundKind data_0212b7bc = {106,
+                                            40,
+                                            127,
+                                            -1,
+                                            {{3, 2, 0, 0, 0},
+                                             {3, 2, 0, 0, 0},
+                                             {3, 2, 0, 0, 0},
+                                             {-1, -1, 0, 0, 0},
+                                             {6, 4, 0, 0, 0},
+                                             {0, 0, 0, 0, 0},
+                                             {3, 3, 0, 0, 0},
+                                             {5, 4, 20, 0, 10}}};
 
-const struct Unk0208bad4D data_0212b804 = {103,
-                                           37,
-                                           127,
-                                           -1,
-                                           {{3, 2, 0, 0, 0},
-                                            {3, 2, 0, 0, 0},
-                                            {3, 2, 0, 0, 0},
-                                            {-1, -1, 0, 0, 0},
-                                            {6, 4, 0, 0, 0},
-                                            {0, 0, 0, 0, 0},
-                                            {3, 3, 0, 0, 0},
-                                            {5, 4, 20, 0, 10}}};
+const struct ItemSoundKind data_0212b804 = {103,
+                                            37,
+                                            127,
+                                            -1,
+                                            {{3, 2, 0, 0, 0},
+                                             {3, 2, 0, 0, 0},
+                                             {3, 2, 0, 0, 0},
+                                             {-1, -1, 0, 0, 0},
+                                             {6, 4, 0, 0, 0},
+                                             {0, 0, 0, 0, 0},
+                                             {3, 3, 0, 0, 0},
+                                             {5, 4, 20, 0, 10}}};
 
-const struct Unk0208bad4D data_0212b84c = {104,
-                                           38,
-                                           127,
-                                           -1,
-                                           {{3, 2, 0, 0, 0},
-                                            {3, 2, 0, 0, 0},
-                                            {3, 2, 0, 0, 0},
-                                            {-1, -1, 0, 0, 0},
-                                            {6, 4, 0, 0, 0},
-                                            {0, 0, 0, 0, 0},
-                                            {3, 3, 0, 0, 0},
-                                            {5, 4, 20, 0, 10}}};
+const struct ItemSoundKind data_0212b84c = {104,
+                                            38,
+                                            127,
+                                            -1,
+                                            {{3, 2, 0, 0, 0},
+                                             {3, 2, 0, 0, 0},
+                                             {3, 2, 0, 0, 0},
+                                             {-1, -1, 0, 0, 0},
+                                             {6, 4, 0, 0, 0},
+                                             {0, 0, 0, 0, 0},
+                                             {3, 3, 0, 0, 0},
+                                             {5, 4, 20, 0, 10}}};
 
-const struct Unk0208bad4D data_0212b894 = {105,
-                                           39,
-                                           127,
-                                           -1,
-                                           {{3, 2, 0, 0, 0},
-                                            {3, 2, 0, 0, 0},
-                                            {3, 2, 0, 0, 0},
-                                            {-1, -1, 0, 0, 0},
-                                            {6, 4, 0, 0, 0},
-                                            {0, 0, 0, 0, 0},
-                                            {3, 3, 0, 0, 0},
-                                            {5, 4, 20, 0, 10}}};
+const struct ItemSoundKind data_0212b894 = {105,
+                                            39,
+                                            127,
+                                            -1,
+                                            {{3, 2, 0, 0, 0},
+                                             {3, 2, 0, 0, 0},
+                                             {3, 2, 0, 0, 0},
+                                             {-1, -1, 0, 0, 0},
+                                             {6, 4, 0, 0, 0},
+                                             {0, 0, 0, 0, 0},
+                                             {3, 3, 0, 0, 0},
+                                             {5, 4, 20, 0, 10}}};
 
-const struct Unk0208bad4D data_0212b6bc = {108,
-                                           42,
-                                           127,
-                                           -1,
-                                           {{5, 5, -100, -200, 400},
-                                            {4, 3, 0, 0, 0},
-                                            {5, 3, -10, 0, 10},
-                                            {-1, -1, 0, 0, 0},
-                                            {6, 4, 0, 0, 0},
-                                            {-1, -1, 0, 0, 0},
-                                            {3, 4, 0, 0, 0}}};
+const struct ItemSoundKind data_0212b6bc = {108,
+                                            42,
+                                            127,
+                                            -1,
+                                            {{5, 5, -100, -200, 400},
+                                             {4, 3, 0, 0, 0},
+                                             {5, 3, -10, 0, 10},
+                                             {-1, -1, 0, 0, 0},
+                                             {6, 4, 0, 0, 0},
+                                             {-1, -1, 0, 0, 0},
+                                             {3, 4, 0, 0, 0}}};
 
-const struct Unk0208bad4D data_0212b6fc = {109,
-                                           43,
-                                           127,
-                                           -1,
-                                           {{4, 3, 0, 0, 0},
-                                            {4, 3, 0, 0, 0},
-                                            {4, 3, 0, 0, 0},
-                                            {-1, -1, 0, 0, 0},
-                                            {6, 3, 0, 0, 0},
-                                            {-1, -1, 0, 0, 0},
-                                            {6, 4, 60, 0, 10}}};
+const struct ItemSoundKind data_0212b6fc = {109,
+                                            43,
+                                            127,
+                                            -1,
+                                            {{4, 3, 0, 0, 0},
+                                             {4, 3, 0, 0, 0},
+                                             {4, 3, 0, 0, 0},
+                                             {-1, -1, 0, 0, 0},
+                                             {6, 3, 0, 0, 0},
+                                             {-1, -1, 0, 0, 0},
+                                             {6, 4, 60, 0, 10}}};
 
-const struct Unk0208bad4D data_0212b73c = {110,
-                                           44,
-                                           127,
-                                           -1,
-                                           {{4, 3, 0, 0, 0},
-                                            {4, 3, 0, 0, 0},
-                                            {4, 3, 0, 0, 0},
-                                            {-1, -1, 0, 0, 0},
-                                            {6, 4, 0, 0, 0},
-                                            {-1, -1, 0, 0, 0},
-                                            {-1, -1, 0, 0, 0}}};
+const struct ItemSoundKind data_0212b73c = {110,
+                                            44,
+                                            127,
+                                            -1,
+                                            {{4, 3, 0, 0, 0},
+                                             {4, 3, 0, 0, 0},
+                                             {4, 3, 0, 0, 0},
+                                             {-1, -1, 0, 0, 0},
+                                             {6, 4, 0, 0, 0},
+                                             {-1, -1, 0, 0, 0},
+                                             {-1, -1, 0, 0, 0}}};
 
-const struct Unk0208bad4D data_0212b77c = {89,
-                                           25,
-                                           127,
-                                           -1,
-                                           {{4, 3, 0, 0, 100},
-                                            {4, 3, 0, 0, 100},
-                                            {4, 3, 0, 0, 100},
-                                            {-1, -1, 0, 0, 0},
-                                            {6, 4, 0, 0, 0},
-                                            {0, 0, 0, 0, 0},
-                                            {4, 4, 30, 0, 10}}};
+const struct ItemSoundKind data_0212b77c = {89,
+                                            25,
+                                            127,
+                                            -1,
+                                            {{4, 3, 0, 0, 100},
+                                             {4, 3, 0, 0, 100},
+                                             {4, 3, 0, 0, 100},
+                                             {-1, -1, 0, 0, 0},
+                                             {6, 4, 0, 0, 0},
+                                             {0, 0, 0, 0, 0},
+                                             {4, 4, 30, 0, 10}}};
 
-const struct Unk0208bad4D data_0212b5fc = {
+const struct ItemSoundKind data_0212b5fc = {
     2, 92, 127, -1, {{5, 2, 0, 0, 100}, {5, 3, 0, 0, 100}, {6, 3, 0, 0, 500}, {-1, -1, 0, 0, 0}, {6, 4, 0, 0, 0}}};
 
-const struct Unk0208bad4D data_0212b68c = {
+const struct ItemSoundKind data_0212b68c = {
     86, 22, 127, -1, {{5, 2, 0, 0, 100}, {5, 3, 0, 0, 100}, {6, 3, 0, 0, 500}, {-1, -1, 0, 0, 0}, {6, 4, 0, 0, 0}}};
 
-const struct Unk0208bad4D data_0212b65c = {
+const struct ItemSoundKind data_0212b65c = {
     1, 91, 127, -1, {{5, 2, 0, 0, 100}, {5, 3, 0, 0, 100}, {6, 3, 0, 0, 500}, {-1, -1, 0, 0, 0}, {6, 4, 0, 0, 0}}};
 
-const struct Unk0208bad4D data_0212b62c = {
+const struct ItemSoundKind data_0212b62c = {
     88, 24, 127, -1, {{5, 6, 0, 0, 100}, {5, 6, 0, 0, 100}, {5, 6, 0, 0, 500}, {-1, -1, 0, 0, 0}, {6, 4, 0, 0, 0}}};
 
-const struct Unk0208bad4D data_0212affc = {
+const struct ItemSoundKind data_0212affc = {
     107, 41, 126, -1, {{3, 2, 0, 0, 100}, {3, 2, 0, 0, 100}, {3, 2, 0, 0, 500}, {-1, -1, 0, 0, 0}, {5, 4, 10, 0, 20}}};
 
-const struct Unk0208bad4D data_0212b5cc = {
+const struct ItemSoundKind data_0212b5cc = {
     12, 102, 127, -1, {{5, 2, 0, 0, 100}, {5, 3, 0, 0, 100}, {6, 3, 0, 0, 500}, {-1, -1, 0, 0, 0}, {6, 4, 0, 0, 0}}};
 
-const struct Unk0208bad4D data_0212b59c = {
+const struct ItemSoundKind data_0212b59c = {
     5, 95, 127, -1, {{5, 2, 0, 0, 100}, {5, 3, 0, 0, 100}, {6, 3, 0, 0, 500}, {-1, -1, 0, 0, 0}, {6, 4, 0, 0, 0}}};
 
-const struct Unk0208bad4D data_0212b0bc = {
+const struct ItemSoundKind data_0212b0bc = {
     17, 107, 127, -1, {{5, 2, 0, 0, 100}, {5, 3, 0, 0, 100}, {6, 3, 0, 0, 500}, {-1, -1, 0, 0, 0}, {6, 4, 0, 0, 0}}};
 
-const struct Unk0208bad4D data_0212b0ec = {
+const struct ItemSoundKind data_0212b0ec = {
     18, 108, 127, -1, {{5, 2, 0, 0, 100}, {5, 3, 0, 0, 100}, {6, 3, 0, 0, 500}, {-1, -1, 0, 0, 0}, {6, 4, 0, 0, 0}}};
 
-const struct Unk0208bad4D data_0212b50c = {
+const struct ItemSoundKind data_0212b50c = {
     3, 93, 127, -1, {{5, 2, 0, 0, 100}, {5, 3, 0, 0, 100}, {6, 3, 0, 0, 500}, {-1, -1, 0, 0, 0}, {6, 4, 0, 0, 0}}};
 
-const struct Unk0208bad4D data_0212b11c = {
+const struct ItemSoundKind data_0212b11c = {
     9, 99, 127, -1, {{5, 2, 0, 0, 100}, {5, 4, 0, 0, 100}, {6, 3, 0, 0, 500}, {-1, -1, 0, 0, 0}, {6, 4, 0, 0, 0}}};
 
-const struct Unk0208bad4D data_0212b14c = {
+const struct ItemSoundKind data_0212b14c = {
     91, 27, 127, -1, {{3, 2, 0, 0, 0}, {3, 2, 0, 0, 0}, {3, 2, 0, 0, 0}, {-1, -1, 0, 0, 0}, {4, 3, 0, 0, 0}}};
 
-const struct Unk0208bad4D data_0212b17c = {
+const struct ItemSoundKind data_0212b17c = {
     4, 94, 127, -1, {{5, 2, 0, 0, 100}, {5, 3, 0, 0, 100}, {6, 3, 0, 0, 500}, {-1, -1, 0, 0, 0}, {6, 4, 0, 0, 0}}};
 
-const struct Unk0208bad4D data_0212b1ac = {
+const struct ItemSoundKind data_0212b1ac = {
     23, 113, 127, -1, {{3, 2, 0, 0, 0}, {3, 2, 0, 0, 0}, {3, 2, 0, 0, 0}, {-1, -1, 0, 0, 0}, {4, 3, 0, 0, 0}}};
 
-const struct Unk0208bad4D data_0212b1dc = {
+const struct ItemSoundKind data_0212b1dc = {
     24, 114, 127, -1, {{3, 2, 0, 0, 0}, {3, 2, 0, 0, 0}, {3, 2, 0, 0, 0}, {-1, -1, 0, 0, 0}, {4, 3, 0, 0, 0}}};
 
-const struct Unk0208bad4D data_0212b20c = {
+const struct ItemSoundKind data_0212b20c = {
     91, 27, 127, -1, {{3, 2, 0, 0, 0}, {3, 2, 0, 0, 0}, {3, 2, 0, 0, 0}, {-1, -1, 0, 0, 0}, {4, 3, 0, 0, 0}}};
 
-const struct Unk0208bad4D data_0212b23c = {
+const struct ItemSoundKind data_0212b23c = {
     10, 100, 127, -1, {{5, 2, 0, 0, 100}, {5, 4, 0, 0, 100}, {6, 3, 0, 0, 500}, {-1, -1, 0, 0, 0}, {6, 4, 0, 0, 0}}};
 
-const struct Unk0208bad4D data_0212b38c = {
+const struct ItemSoundKind data_0212b38c = {
     8, 98, 127, -1, {{5, 2, 0, 0, 100}, {5, 3, 0, 0, 100}, {6, 3, 0, 0, 500}, {-1, -1, 0, 0, 0}, {6, 4, 0, 0, 0}}};
 
-const struct Unk0208bad4D data_0212b26c = {
+const struct ItemSoundKind data_0212b26c = {
     111, 45, 127, -1, {{5, 2, 0, 0, 100}, {5, 3, 0, 0, 100}, {6, 3, 0, 0, 500}, {-1, -1, 0, 0, 0}, {6, 4, 0, 0, 0}}};
 
-const struct Unk0208bad4D data_0212b29c = {
+const struct ItemSoundKind data_0212b29c = {
     92, 28, 33, -1, {{4, 2, 0, 0, 100}, {3, 2, 0, 0, 0}, {6, 3, -10, 0, 800}, {-1, -1, 0, 0, 0}, {4, 2, 40, 0, 0}}};
 
-const struct Unk0208bad4D data_0212b2cc = {
+const struct ItemSoundKind data_0212b2cc = {
     112, 46, 134, -1, {{5, 2, 0, 0, 100}, {5, 3, 0, 0, 100}, {6, 3, 0, 0, 500}, {-1, -1, 0, 0, 0}, {6, 4, 0, 0, 0}}};
 
-const struct Unk0208bad4D data_0212b2fc = {
+const struct ItemSoundKind data_0212b2fc = {
     1, 91, 127, -1, {{3, 2, 0, 0, 0}, {3, 2, 0, 0, 0}, {3, 2, 0, 0, 0}, {-1, -1, 0, 0, 0}, {4, 3, 0, 0, 0}}};
 
-const struct Unk0208bad4D data_0212b32c = {
+const struct ItemSoundKind data_0212b32c = {
     11, 101, 127, -1, {{5, 2, 0, 0, 100}, {5, 4, 0, 0, 100}, {6, 3, 0, 0, 500}, {-1, -1, 0, 0, 0}, {6, 4, 0, 0, 0}}};
 
-const struct Unk0208bad4D data_0212b35c = {
+const struct ItemSoundKind data_0212b35c = {
     113, 47, 127, -1, {{3, 2, 0, 0, 0}, {3, 2, 0, 0, 0}, {3, 2, 0, 0, 0}, {-1, -1, 0, 0, 0}, {4, 3, 0, 0, 0}}};
 
-const struct Unk0208bad4D data_0212b3bc = {
+const struct ItemSoundKind data_0212b3bc = {
     92, 28, 127, -1, {{4, 2, 0, 0, 100}, {3, 2, 0, 0, 0}, {6, 3, -10, 0, 800}, {-1, -1, 0, 0, 0}, {4, 3, 40, 0, 0}}};
 
-const struct Unk0208bad4D data_0212b3ec = {
+const struct ItemSoundKind data_0212b3ec = {
     16, 106, 127, -1, {{5, 2, 0, 0, 100}, {5, 3, 0, 0, 100}, {6, 3, 0, 0, 500}, {-1, -1, 0, 0, 0}, {6, 4, 0, 0, 0}}};
 
-const struct Unk0208bad4D data_0212b41c = {
+const struct ItemSoundKind data_0212b41c = {
     0, 90, 127, -1, {{5, 2, 0, 0, 100}, {5, 4, 0, 0, 100}, {6, 3, 0, 0, 500}, {-1, -1, 0, 0, 0}, {6, 4, 0, 0, 0}}};
 
-const struct Unk0208bad4D data_0212b44c = {
+const struct ItemSoundKind data_0212b44c = {
     83, 20, 127, -1, {{5, 2, 0, 0, 100}, {5, 3, 0, 0, 100}, {6, 3, 0, 0, 500}, {-1, -1, 0, 0, 0}, {6, 4, 0, 0, 0}}};
 
-const struct Unk0208bad4D data_0212b47c = {
+const struct ItemSoundKind data_0212b47c = {
     84, 21, 127, -1, {{5, 2, 0, 0, 100}, {5, 3, 0, 0, 100}, {6, 3, 0, 0, 500}, {-1, -1, 0, 0, 0}, {6, 4, 0, 0, 0}}};
 
-const struct Unk0208bad4D data_0212b4ac = {
+const struct ItemSoundKind data_0212b4ac = {
     22, 112, 127, -1, {{3, 2, 0, 0, 0}, {3, 2, 0, 0, 0}, {3, 2, 0, 0, 0}, {-1, -1, 0, 0, 0}, {4, 3, 0, 0, 0}}};
 
-const struct Unk0208bad4D data_0212b4dc = {
+const struct ItemSoundKind data_0212b4dc = {
     85, 89, 127, -1, {{5, 2, 0, 0, 100}, {5, 4, 0, 0, 100}, {6, 3, 0, 0, 500}, {-1, -1, 0, 0, 0}, {6, 4, 0, 0, 0}}};
 
-const struct Unk0208bad4D data_0212b53c = {
+const struct ItemSoundKind data_0212b53c = {
     6, 96, 127, -1, {{5, 2, 0, 0, 100}, {5, 3, 0, 0, 100}, {6, 3, 0, 0, 500}, {-1, -1, 0, 0, 0}, {6, 4, 0, 0, 0}}};
 
-const struct Unk0208bad4D data_0212b56c = {
+const struct ItemSoundKind data_0212b56c = {
     14, 104, 127, -1, {{5, 2, 0, 0, 100}, {5, 3, 0, 0, 100}, {6, 3, 0, 0, 500}, {-1, -1, 0, 0, 0}, {6, 4, 0, 0, 0}}};
 
-const struct Unk0208bad4D data_0212b08c = {
+const struct ItemSoundKind data_0212b08c = {
     15, 105, 127, -1, {{5, 2, 0, 0, 100}, {5, 3, 0, 0, 100}, {6, 3, 0, 0, 500}, {-1, -1, 0, 0, 0}, {6, 4, 0, 0, 0}}};
 
-const struct Unk0208bad4D data_0212b02c = {
+const struct ItemSoundKind data_0212b02c = {
     7, 97, 127, -1, {{5, 2, 0, 0, 100}, {5, 4, 0, 0, 100}, {6, 3, 0, 0, 500}, {-1, -1, 0, 0, 0}, {6, 4, 0, 0, 0}}};
 
-const struct Unk0208bad4D data_0212b05c = {
+const struct ItemSoundKind data_0212b05c = {
     13, 103, 127, -1, {{5, 2, 0, 0, 100}, {5, 3, 0, 0, 100}, {6, 3, 0, 0, 500}, {-1, -1, 0, 0, 0}, {6, 4, 0, 0, 0}}};
 
-const struct Unk0208bad4D data_0212afd4 = {
+const struct ItemSoundKind data_0212afd4 = {
     26, 116, -1, -1, {{5, 2, 0, 0, 100}, {5, 3, 0, 0, 100}, {6, 3, 0, 0, 500}, {-1, -1, 0, 0, 0}}};
 
-const struct Unk0208bad4D data_0212af94 = {19, 109, 127, -1, {{5, 2, 0, 0, 100}, {5, 3, 0, 0, 100}, {6, 3, 0, 0, 500}}};
+const struct ItemSoundKind data_0212af94 = {
+    19, 109, 127, -1, {{5, 2, 0, 0, 100}, {5, 3, 0, 0, 100}, {6, 3, 0, 0, 500}}};
 
-const struct Unk0208bad4D data_0212af74 = {20, 110, 127, -1, {{5, 2, 0, 0, 100}, {5, 3, 0, 0, 100}, {6, 3, 0, 0, 500}}};
+const struct ItemSoundKind data_0212af74 = {
+    20, 110, 127, -1, {{5, 2, 0, 0, 100}, {5, 3, 0, 0, 100}, {6, 3, 0, 0, 500}}};
 
-const struct Unk0208bad4D data_0212afb4 = {21, 111, 127, -1, {{5, 2, 0, 0, 100}, {5, 3, 0, 0, 100}, {6, 3, 0, 0, 500}}};
+const struct ItemSoundKind data_0212afb4 = {
+    21, 111, 127, -1, {{5, 2, 0, 0, 100}, {5, 3, 0, 0, 100}, {6, 3, 0, 0, 500}}};
 
-const struct Unk0208bad4D data_0212af54 = {95, 30, 127, -1, {{1, 0, 10, 0, 20}}};
+const struct ItemSoundKind data_0212af54 = {95, 30, 127, -1, {{1, 0, 10, 0, 20}}};
 
-const struct Unk0208bad4D data_0212af64 = {94, 30, 127, -1, {{1, 0, 10, 0, 20}}};
+const struct ItemSoundKind data_0212af64 = {94, 30, 127, -1, {{1, 0, 10, 0, 20}}};
 
-const struct Unk0208bad4D data_0212aedc = {114, 48, 12, 0x1d10};
+const struct ItemSoundKind data_0212aedc = {114, 48, 12, 0x1d10};
 
-const struct Unk0208bad4D data_0212af04 = {114, 48, 61, 0x1d10};
+const struct ItemSoundKind data_0212af04 = {114, 48, 61, 0x1d10};
 
-const struct Unk0208bad4D data_0212aefc = {114, 48, 18, 0x1248};
+const struct ItemSoundKind data_0212aefc = {114, 48, 18, 0x1248};
 
-const struct Unk0208bad4D data_0212af44 = {114, 48, 22, 0x1f68};
+const struct ItemSoundKind data_0212af44 = {114, 48, 22, 0x1f68};
 
-const struct Unk0208bad4D data_0212af1c = {114, 48, 19, 0x1d88};
+const struct ItemSoundKind data_0212af1c = {114, 48, 19, 0x1d88};
 
-const struct Unk0208bad4D data_0212aeec = {114, 48, 14, 0x1fa4};
+const struct ItemSoundKind data_0212aeec = {114, 48, 14, 0x1fa4};
 
-const struct Unk0208bad4D data_0212af34 = {114, 48, 16, 0x2184};
+const struct ItemSoundKind data_0212af34 = {114, 48, 16, 0x2184};
 
-const struct Unk0208bad4D data_0212af14 = {115, 48, 63, 0x12c};
+const struct ItemSoundKind data_0212af14 = {115, 48, 63, 0x12c};
 
-const struct Unk0208bad4D data_0212af3c = {114, 48, 59, 0x1a7c};
+const struct ItemSoundKind data_0212af3c = {114, 48, 59, 0x1a7c};
 
-const struct Unk0208bad4D data_0212aed4 = {114, 48, 60, 0x1194};
+const struct ItemSoundKind data_0212aed4 = {114, 48, 60, 0x1194};
 
-const struct Unk0208bad4D data_0212af0c = {97, 31, 127, -1};
+const struct ItemSoundKind data_0212af0c = {97, 31, 127, -1};
 
-const struct Unk0208bad4D data_0212aec4 = {114, 48, 9, 0xf3c};
+const struct ItemSoundKind data_0212aec4 = {114, 48, 9, 0xf3c};
 
-const struct Unk0208bad4D data_0212af4c = {90, 26, 138, -1};
+const struct ItemSoundKind data_0212af4c = {90, 26, 138, -1};
 
-const struct Unk0208bad4D data_0212af2c = {114, 48, 10, 0x1860};
+const struct ItemSoundKind data_0212af2c = {114, 48, 10, 0x1860};
 
-const struct Unk0208bad4D data_0212af24 = {114, 48, 58, 0x297c};
+const struct ItemSoundKind data_0212af24 = {114, 48, 58, 0x297c};
 
-const struct Unk0208bad4D data_0212aef4 = {114, 48, 11, 0x1770};
+const struct ItemSoundKind data_0212aef4 = {114, 48, 11, 0x1770};
 
-const struct Unk0208bad4D data_0212aee4 = {114, 48, 15, 0x24cc};
+const struct ItemSoundKind data_0212aee4 = {114, 48, 15, 0x24cc};
 
-const struct Unk0208bad4D data_0212aecc = {114, 48, 13, 0x1554};
+const struct ItemSoundKind data_0212aecc = {114, 48, 13, 0x1554};
 
 const s16 data_0212ba64[64] = {0x8b, 0x8b, 0x8b, 0x8b, 0x8b, 0x8b, 0x8b, 0x8b, 0x8b, 0x8b, 0x8b, 0x8b, 0x8b,
                                0x8b, 0x8b, 0x8b, 0x8c, 0x88, 0x81, 0x8a, 0x82, 0x8e, 0x89, 0x89, 0x89, 0x89,
@@ -370,21 +373,21 @@ const s16 data_0212ba64[64] = {0x8b, 0x8b, 0x8b, 0x8b, 0x8b, 0x8b, 0x8b, 0x8b, 0
 
 void func_0208e7a4(s32 a0) {
     s32 v4;
-    struct Unk0215422c *v1;
+    struct SoundWork *v1;
     struct Unk0215433c *v3;
     NNSSndHeap *v2;
 
-    v1 = &data_0215422c;
-    v2 = v1->mUnk_04;
+    v1 = &gSoundWork;
+    v2 = v1->mSubHeap;
     v3 = &data_0215433c;
     if (a0 == -1) {
         return;
     }
-    v4 = v1->mUnk_16;
+    v4 = v1->mSeqHeapLevel;
     if (v4 != -1) {
         func_020721a0(v2, v4);
     }
-    v1->mUnk_16 = NNS_SndHeapSaveState(v2);
+    v1->mSeqHeapLevel = NNS_SndHeapSaveState(v2);
     func_02073034(a0, v2);
     NNS_SndArcPlayerStartSeq(&v3->mUnk_00, a0);
     v3->mUnk_0c = 1;
@@ -392,23 +395,23 @@ void func_0208e7a4(s32 a0) {
 
 void func_0208e718(s32 a0) {
     s32 v5;
-    struct Unk0215422c *v2;
+    struct SoundWork *v2;
     struct Unk0215433c *v4;
     s32 v1;
     NNSSndHeap *v3;
 
     v1 = data_0212ba64[a0];
-    v2 = &data_0215422c;
-    v3 = v2->mUnk_04;
+    v2 = &gSoundWork;
+    v3 = v2->mSubHeap;
     v4 = &data_0215433c;
     if (v1 == -1) {
         return;
     }
-    v5 = v2->mUnk_16;
+    v5 = v2->mSeqHeapLevel;
     if (v5 != -1) {
         func_020721a0(v3, v5);
     }
-    v2->mUnk_16 = NNS_SndHeapSaveState(v3);
+    v2->mSeqHeapLevel = NNS_SndHeapSaveState(v3);
     func_02073034(v1, v3);
     NNS_SndArcPlayerStartSeq(&v4->mUnk_00, v1);
     v4->mUnk_0c = 1;
@@ -603,7 +606,7 @@ static inline s32 func_0208df98_inline(s32 a0) {
     struct NNSSndSeqPlayer *v3;
 
     v1 = &data_02154350;
-    v2 = func_0208c9ac(a0);
+    v2 = StopRecordSound(a0);
     v3 = v1->mUnk_00;
     data_02154330.mUnk_08 = -1;
     if (v3 && v2 == 0) {
@@ -635,7 +638,7 @@ s32 func_0208e084(s32 a0, s32 a1, s32 a2) {
 
     v1 = &data_02154350;
     v2 = &data_02154330;
-    if (a0 == 5 && data_0215422c.mUnk_40 != 0) {
+    if (a0 == 5 && gSoundWork.mUnk_40 != 0) {
         return 0;
     }
     if (v1->mUnk_00 != 0) {
@@ -651,12 +654,12 @@ s32 func_0208e084(s32 a0, s32 a1, s32 a2) {
             func_02070f88(&v1->mUnk_00, 0);
         }
     }
-    func_0208927c(2);
-    func_02073034(a0, data_0215422c.mUnk_00);
-    func_02089348(3);
+    RestoreSoundHeapLevel(2);
+    func_02073034(a0, gSoundWork.mHeap);
+    SaveSoundHeapLevel(3);
     v1->mUnk_0c = a1;
     NNS_SndArcPlayerStartSeq(&v1->mUnk_00, a0);
-    if (data_0215422c.mUnk_1c != 0) {
+    if (gSoundWork.mIsMuted != 0) {
         func_0208d540_inline(0, 0);
     } else {
         NNS_SndPlayerMoveVolume(&v1->mUnk_00, a1, a2);
@@ -696,10 +699,10 @@ s32 func_0208e084(s32 a0, s32 a1, s32 a2) {
 s32 func_0208e00c(void) {
     s32 v1;
 
-    v1 = data_02129424[data_0215422c.mUnk_18].mUnk_03;
-    func_0208927c(2);
-    func_02073034(v1, data_0215422c.mUnk_00);
-    func_02089348(3);
+    v1 = data_02129424[gSoundWork.mAreaId].mUnk_03;
+    RestoreSoundHeapLevel(2);
+    func_02073034(v1, gSoundWork.mHeap);
+    SaveSoundHeapLevel(3);
     data_02154350.mUnk_0c = 0x5a;
     NNS_SndArcPlayerStartSeq(&data_02154350.mUnk_00, v1);
     NNS_SndPlayerMoveVolume(&data_02154350.mUnk_00, 0x5a, 0);
@@ -740,7 +743,7 @@ s32 func_0208dae8(s16 a0) {
         switch (a0) {
             case 1:
                 data_02154330.mUnk_08 = a0;
-                data_0215422c.mUnk_40 = 1;
+                gSoundWork.mUnk_40 = 1;
                 v3 = v1->mUnk_00;
                 if (v3 != 0 || v1->mUnk_04 != 0) {
                     if (v3 != 0) {
@@ -798,14 +801,14 @@ void func_0208d984(void) {
     s32 v2;
 
     v1 = &data_02154350;
-    v2 = data_0215422c.mUnk_18;
-    if (data_0215422c.mUnk_1c == 0) {
+    v2 = gSoundWork.mAreaId;
+    if (gSoundWork.mIsMuted == 0) {
         func_0208ff8c(7);
     }
-    if (data_0215422c.mUnk_3e == 3) {
+    if (gSoundWork.mScreenSoundKind == 3) {
         return;
     }
-    if (data_0215422c.mUnk_1c != 0) {
+    if (gSoundWork.mIsMuted != 0) {
         return;
     }
     if (v2 == 0x1d) {
@@ -814,7 +817,7 @@ void func_0208d984(void) {
     if (v2 == 0x1e) {
         return;
     }
-    if (data_02154300.mUnk_00 == 0x64) {
+    if (gItemSoundWork.mRecordKind == 0x64) {
         return;
     }
     func_0208d540_inline(0x3c, 0x1e);
@@ -828,14 +831,14 @@ void func_0208d820(void) {
     s32 v2;
 
     v1 = &data_02154350;
-    v2 = data_0215422c.mUnk_18;
-    if (data_0215422c.mUnk_1c == 0) {
+    v2 = gSoundWork.mAreaId;
+    if (gSoundWork.mIsMuted == 0) {
         func_0208ff8c(8);
     }
-    if (data_0215422c.mUnk_3e == 3) {
+    if (gSoundWork.mScreenSoundKind == 3) {
         return;
     }
-    if (data_0215422c.mUnk_1c != 0) {
+    if (gSoundWork.mIsMuted != 0) {
         return;
     }
     if (v2 == 0x1d) {
@@ -844,7 +847,7 @@ void func_0208d820(void) {
     if (v2 == 0x1e) {
         return;
     }
-    if (data_02154300.mUnk_00 == 0x64) {
+    if (gItemSoundWork.mRecordKind == 0x64) {
         return;
     }
     func_0208d540_inline(0x64, 0x3c);
@@ -924,7 +927,7 @@ void func_0208d540(void) {
         func_0208d540_inline2(0x64, 0x3c);
         v2->mUnk_108 = 0;
     }
-    func_0208c6f8();
+    UpdateRecordSound();
 }
 
 s32 func_0208d438(s32 a0, s32 a1) {
@@ -944,17 +947,17 @@ s32 func_0208d438(s32 a0, s32 a1) {
             v2->mUnk_10 = 0;
         case 0x1d:
         case 0x1e:
-            v4 = data_0215422c.mUnk_04;
-            if (data_0215422c.mUnk_18 != 0x18) {
-                func_02089248();
+            v4 = gSoundWork.mSubHeap;
+            if (gSoundWork.mAreaId != 0x18) {
+                ResetSoundSubHeap();
             }
             func_02073034(a0, v4);
             break;
         default:
-            v5 = data_0215422c.mUnk_00;
-            func_0208927c(3);
+            v5 = gSoundWork.mHeap;
+            RestoreSoundHeapLevel(3);
             func_02073034(a0, v5);
-            func_02089348(4);
+            SaveSoundHeapLevel(4);
             break;
     }
     NNS_SndArcPlayerStartSeq(&v2->mUnk_00, a0);
@@ -1017,13 +1020,13 @@ void func_0208d0b4(Vec3 *a0) {
     if (v1->mUnk_2c == 0) {
         return;
     }
-    v3 = data_02129424[data_0215422c.mUnk_18].mUnk_04;
-    v4 = data_02129424[data_0215422c.mUnk_18].mUnk_05;
+    v3 = data_02129424[gSoundWork.mAreaId].mUnk_04;
+    v4 = data_02129424[gSoundWork.mAreaId].mUnk_05;
     if (v1->mUnk_28 != 0) {
         NNS_SndArcPlayerStartSeq(v2, v1->mUnk_26);
         SetTrackVolume_inline(v2, 0xffff, 0x7f);
         v1->mUnk_22 = 0x7f;
-        if (data_0215422c.mUnk_1c != 0) {
+        if (gSoundWork.mIsMuted != 0) {
             func_0208d540_inline2(0, 0);
         } else {
             v1->mUnk_24 = 0x64;
@@ -1031,7 +1034,7 @@ void func_0208d0b4(Vec3 *a0) {
         v1->mUnk_28 = 0;
     }
     if (*v2) {
-        v5 = a0 ? func_02089c5c(a0) : 0;
+        v5 = a0 ? ComputeSoundDistance(a0) : 0;
         if ((u32) v5 <= v3) {
             v6 = 0x7f;
         } else if ((u32) v5 >= v4) {
@@ -1043,7 +1046,7 @@ void func_0208d0b4(Vec3 *a0) {
         if (!a0) {
             return;
         }
-        func_02070d7c(v2, 0xffff, func_02089c24(a0));
+        func_02070d7c(v2, 0xffff, ComputeSoundPan(a0));
         return;
     }
     v1->mUnk_2c = 0;
@@ -1126,7 +1129,7 @@ void func_0208cdac(s32 a0, s32 a1) {
     void *v6;
 
     v1 = &data_02154350;
-    v2 = data_0213cf48[a0]->mUnk_02;
+    v2 = data_0213cf48[a0]->mSeqNo;
     v3 = 0;
     v1->mUnk_36 = v3;
     v1->mUnk_34 = a1;
@@ -1159,7 +1162,7 @@ void func_0208cdac(s32 a0, s32 a1) {
         }
     }
     func_02070f88(&v1->mUnk_08, 0);
-    func_0208cab8(a0, a1, 0x7f);
+    StartRecordSound(a0, a1, 0x7f);
 }
 
 static inline s32 func_0208cc84_inline2(s32 a0, s32 a1) {
@@ -1200,10 +1203,10 @@ s32 func_0208cc84(void) {
 
     v1 = &data_02154350;
     v2 = v1->mUnk_0c;
-    v3 = data_02154300.mUnk_00;
+    v3 = gItemSoundWork.mRecordKind;
     v1->mUnk_36 = 1;
-    v4 = func_0208cab8(v3, 0, v2);
-    if (data_0215422c.mUnk_1c != 0) {
+    v4 = StartRecordSound(v3, 0, v2);
+    if (gSoundWork.mIsMuted != 0) {
         func_0208d540_inline(0, 0);
     } else if (v4 != 0) {
         if (IsItemMusicActive_inline() != 0) {

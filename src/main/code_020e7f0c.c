@@ -74,7 +74,7 @@ void InitSaveScreen(void) {
     func_020066f0(2, func_02006724);
     LoadSceneDirArchive(heap, 0);
     func_020cbea0(heap, 1);
-    if (func_02088fa4() != NULL) {
+    if (GetChangedVoice() != NULL) {
         LoadSaveBlock(heap, 3, 0);
     }
     display = CreateSaveScreenDisplay(heap);

@@ -10,76 +10,76 @@
 #include "sound_archive_open_and_lookup.h"
 #include "code_02087670.h"
 
-static inline s32 func_02087880_inline2(FSFile *a0, u32 a1) {
-    return (a0->mStat & a1) ? 1 : 0;
+static inline s32 HasFileStat_inline(FSFile *file, u32 mask) {
+    return (file->mStat & mask) ? 1 : 0;
 }
 
-u32 func_02087880(FSFile *a0, u32 a1) {
-    FSArchive *v1;
-    u32 v2;
-    u32 v3;
+u32 SendArchiveCommand(FSFile *file, u32 command) {
+    FSArchive *arc;
+    u32 commandBit;
+    u32 enabled;
 
-    v1 = a0->mArc;
-    a0->mCommand = a1;
-    a0->mError = 2;
-    v2 = 1 << a1;
-    a0->mStat |= FILE_STAT_BUSY;
-    v3 = OS_DisableInterrupts();
-    if (v1->mFlag & ARCHIVE_FLAG_UNLOADING) {
-        func_02087274(a0, ARCHIVE_RESULT_CANCELED);
-        OS_RestoreInterrupts(v3);
+    arc = file->mArc;
+    file->mCommand = command;
+    file->mError = ARCHIVE_RESULT_PENDING;
+    commandBit = 1 << command;
+    file->mStat |= FILE_STAT_BUSY;
+    enabled = OS_DisableInterrupts();
+    if (arc->mFlag & ARCHIVE_FLAG_UNLOADING) {
+        FSi_ReleaseCommand(file, ARCHIVE_RESULT_CANCELED);
+        OS_RestoreInterrupts(enabled);
         return 0;
     }
-    if (v2 & ARCHIVE_SYNC_COMMAND_BITS_MASK) {
-        a0->mStat |= FILE_STAT_SYNC;
+    if (commandBit & ARCHIVE_SYNC_COMMAND_BITS_MASK) {
+        file->mStat |= FILE_STAT_SYNC;
     }
-    func_02088380(a0, (FSFile *) &v1->mList);
-    if (!HasArchiveFlag_inline(v1, FS_ARCHIVE_STOPPED) && !HasArchiveFlag_inline(v1, ARCHIVE_FLAG_RUNNING)) {
-        v1->mFlag |= ARCHIVE_FLAG_RUNNING;
-        OS_RestoreInterrupts(v3);
-        if (v1->mProcFlag & (1 << ARCHIVE_COMMAND_START_RUN)) {
-            v1->mProc(a0, ARCHIVE_COMMAND_START_RUN);
+    AppendFileLink(file, (FSFile *) &arc->mList);
+    if (!HasArchiveFlag_inline(arc, FS_ARCHIVE_STOPPED) && !HasArchiveFlag_inline(arc, ARCHIVE_FLAG_RUNNING)) {
+        arc->mFlag |= ARCHIVE_FLAG_RUNNING;
+        OS_RestoreInterrupts(enabled);
+        if (arc->mProcFlag & (1 << ARCHIVE_COMMAND_START_RUN)) {
+            arc->mProc(file, ARCHIVE_COMMAND_START_RUN);
         }
-        if (!func_02087880_inline2(a0, FILE_STAT_SYNC)) {
-            func_02087a3c(a0);
+        if (!HasFileStat_inline(file, FILE_STAT_SYNC)) {
+            FSi_ExecuteAsyncCommand(file);
             return 1;
         }
     } else {
-        if (!func_02087880_inline2(a0, FILE_STAT_SYNC)) {
-            OS_RestoreInterrupts(v3);
+        if (!HasFileStat_inline(file, FILE_STAT_SYNC)) {
+            OS_RestoreInterrupts(enabled);
             return 1;
         }
         do {
-            SleepThread(&a0->mQueue);
-        } while (a0 != v1->mList.mNext);
-        OS_RestoreInterrupts(v3);
+            SleepThread(&file->mQueue);
+        } while (file != arc->mList.mNext);
+        OS_RestoreInterrupts(enabled);
     }
-    return FSi_ExecuteSyncCommand(a0);
+    return FSi_ExecuteSyncCommand(file);
 }
 
-void func_020877f0(FSArchive *a0, s32 a1) {
-    s32 v1;
-    FSFile *v2;
-    u32 v3;
-    FSFile *v4;
-    FSFile *v5;
+void NotifyArchiveAsyncEnd(FSArchive *arc, s32 result) {
+    s32 isAsync;
+    FSFile *waitingFile;
+    u32 enabled;
+    FSFile *file;
+    FSFile *nextFile;
 
-    v1 = (a0->mFlag & FS_ARCHIVE_ASYNC_BUSY) != 0;
-    if (v1 != 0) {
-        v4 = a0->mList.mNext;
-        a0->mFlag &= ~FS_ARCHIVE_ASYNC_BUSY;
-        func_02087274(v4, a1);
-        v5 = func_02087ad8(a0);
-        if (!v5) {
+    isAsync = (arc->mFlag & FS_ARCHIVE_ASYNC_BUSY) != 0;
+    if (isAsync != 0) {
+        file = arc->mList.mNext;
+        arc->mFlag &= ~FS_ARCHIVE_ASYNC_BUSY;
+        FSi_ReleaseCommand(file, result);
+        nextFile = NextCommand(arc);
+        if (!nextFile) {
             return;
         }
-        func_02087a3c(v5);
+        FSi_ExecuteAsyncCommand(nextFile);
         return;
     }
-    v2 = a0->mList.mNext;
-    v3 = OS_DisableInterrupts();
-    v2->mError = a1;
-    a0->mFlag &= ~FS_ARCHIVE_SYNC_BUSY;
-    WakeupThread(&a0->mSyncQ);
-    OS_RestoreInterrupts(v3);
+    waitingFile = arc->mList.mNext;
+    enabled = OS_DisableInterrupts();
+    waitingFile->mError = result;
+    arc->mFlag &= ~FS_ARCHIVE_SYNC_BUSY;
+    WakeupThread(&arc->mSyncQ);
+    OS_RestoreInterrupts(enabled);
 }

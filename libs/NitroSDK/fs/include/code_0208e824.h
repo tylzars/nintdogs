@@ -56,12 +56,12 @@ s32 func_0208e824(s32 a0);
 struct DogObject;
 struct Unk0204474c;
 struct DogSoundEmitter;
-struct Unk021544dc;
+struct TuneRecorder;
 
 extern s16 data_0213ceb8;
 extern s16 data_0213cebc;
 extern struct Unk0204474c *data_021544d8;
-extern struct Unk021544dc data_021544dc;
+extern struct TuneRecorder data_021544dc;
 
 void func_02090988(void);
 s32 func_02090ac0(void);

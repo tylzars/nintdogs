@@ -96,7 +96,7 @@ void func_02113e44(struct ItemObject *a0, s32 *a1) {
     }
     v1->mUnk_2b8 = 0;
     v1->mUnk_00 = 0;
-    func_0208aa98((s16) v1->mUnk_00);
+    SetPianoInstrument((s16) v1->mUnk_00);
     v1->mUnk_08 = -1;
 }
 
@@ -200,23 +200,23 @@ void func_02113938(struct ItemObject *a0) {
         switch (v9) {
             case 0:
                 v1->mUnk_00 = 0;
-                func_0208aa98((s16) v1->mUnk_00);
+                SetPianoInstrument((s16) v1->mUnk_00);
                 return;
             case 1:
                 v1->mUnk_00 = 1;
-                func_0208aa98((s16) v1->mUnk_00);
+                SetPianoInstrument((s16) v1->mUnk_00);
                 return;
             case 2:
                 v1->mUnk_00 = 2;
-                func_0208aa98((s16) v1->mUnk_00);
+                SetPianoInstrument((s16) v1->mUnk_00);
                 return;
             case 3:
                 v1->mUnk_00 = 3;
-                func_0208aa98((s16) v1->mUnk_00);
+                SetPianoInstrument((s16) v1->mUnk_00);
                 return;
             case 4:
                 v1->mUnk_00 = 4;
-                func_0208aa98((s16) v1->mUnk_00);
+                SetPianoInstrument((s16) v1->mUnk_00);
                 return;
             default:
                 if (v8 == 0x1a) {
@@ -306,7 +306,7 @@ void func_02113938(struct ItemObject *a0) {
         if ((u16) (v14 & 0x40) != 0 || (u16) (v14 & 0x400) != 0) {
             v15 += 0xd;
         }
-        func_0208b5c4(&a0->mSound, b52[v10 + v15]);
+        PlayItemSoundLoop(&a0->mSound, b52[v10 + v15]);
         v1->mUnk_38[b0[v10]].mVisible = 0;
         v1->mUnk_04 = v8;
         a0->mStatus.mMoveLevel = 0x1f40000;

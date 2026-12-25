@@ -434,7 +434,7 @@ void InitRandomDog(struct DogSaveData *dog, s32 *seed, s32 breed) {
         dog->mDriftStats[copyIndex] = dog->mDriftStatBases[copyIndex];
     }
     dog->mDriftStats[10] = GetDogTopDriftStatIndex(dog);
-    dog->mUnk_66 = func_0208a7b8(dog->mBreed, 0);
+    dog->mUnk_66 = PickDogBreedVoice(dog->mBreed, 0);
     dog->mDiscDogClass = 1;
     dog->mAgilityClass = 0;
     dog->mDogShowClass = 1;

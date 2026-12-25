@@ -407,13 +407,13 @@ void UpdateBrushItemState3(struct ItemObject *item) {
         item->mMotion.mPos.y = MUL_FIXED12_ROUNDED(clampHeight, clampDogSize);
     }
     if ((data_02159e94->mUnk_82.mFlags & 2) != 0) {
-        func_0208b9c8(&item->mSound, 5);
+        PlayItemSound(&item->mSound, 5);
     }
     if (IsHeldItemRubbingDog(dog) != 0) {
         touch = data_02159e94;
         moveY = touch->mUnk_98;
         moveX = touch->mUnk_94;
-        func_0208b3dc(&item->mSound, 6, moveX * moveX + moveY * moveY);
+        PlayItemSoundLoopValue(&item->mSound, 6, moveX * moveX + moveY * moveY);
         AddBrushedDogStat7(item, dog);
     }
     SetBrushItemRot(item);

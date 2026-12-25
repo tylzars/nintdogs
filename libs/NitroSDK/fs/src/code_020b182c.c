@@ -158,5 +158,5 @@ void func_020b182c(struct ItemObject *a0, Vec3 *a1, s32 a2) {
     if (v6 <= 0) {
         v6 = -v6;
     }
-    func_0208b948(&a0->mSound, 2, v6 + v7);
+    PlayItemSoundValue(&a0->mSound, 2, v6 + v7);
 }

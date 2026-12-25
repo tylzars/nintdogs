@@ -120,7 +120,7 @@ void func_020c38e4(struct ItemObject *a0) {
             v4 = data_02159e94;
             v5 = v4->mUnk_98;
             v6 = v4->mUnk_94;
-            func_0208b7b0(&a0->mSound, v2->mUnk_08, v6 * v6 + v5 * v5);
+            PlayItemSoundLoopVariable(&a0->mSound, v2->mUnk_08, v6 * v6 + v5 * v5);
             break;
         case 0:
         default:

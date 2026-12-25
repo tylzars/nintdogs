@@ -144,7 +144,7 @@ void InitShopScreen(s32 shopKind) {
             RequestRecycleGroupScene();
             break;
     }
-    func_020893f8(3);
+    StartScreenSound(3);
     func_020058f0();
 }
 

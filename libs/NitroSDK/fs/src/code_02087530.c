@@ -5,42 +5,42 @@
 #include "code_02087034.h"
 #include "code_02087354.h"
 
-static inline s32 func_02087530_inline(FSArchive *a0) {
-    return (a0->mFlag & 2) ? 1 : 0;
+static inline s32 IsArchiveLoaded_inline(FSArchive *arc) {
+    return (arc->mFlag & 2) ? 1 : 0;
 }
 
-s32 func_02087530(FSArchive *a0) {
-    u32 v1;
-    FSFile *v4;
-    FSFile *v5;
-    s32 v3;
+BOOL FS_UnloadArchive(FSArchive *arc) {
+    u32 enabled;
+    FSFile *file;
+    FSFile *nextFile;
+    s32 suspendedHere;
 
-    v1 = OS_DisableInterrupts();
-    if (func_02087530_inline(a0)) {
-        a0->mFlag;
-        v3 = func_02087354(a0);
-        a0->mFlag |= 0x80;
-        v4 = a0->mList.mNext;
-        if (v4) {
+    enabled = OS_DisableInterrupts();
+    if (IsArchiveLoaded_inline(arc)) {
+        arc->mFlag;
+        suspendedHere = SuspendArchive(arc);
+        arc->mFlag |= 0x80;
+        file = arc->mList.mNext;
+        if (file) {
             do {
-                v5 = v4->mLink.mNext;
-                func_02087274(v4, 3);
-                v4 = v5;
-            } while (v5 != 0);
+                nextFile = file->mLink.mNext;
+                FSi_ReleaseCommand(file, 3);
+                file = nextFile;
+            } while (nextFile != NULL);
         }
-        a0->mList.mNext = 0;
-        if (v3 != 0) {
-            ResumeArchive(a0);
+        arc->mList.mNext = NULL;
+        if (suspendedHere != 0) {
+            ResumeArchive(arc);
         }
-        a0->mBase = 0;
-        a0->mFat = 0;
-        a0->mFatSize = 0;
-        a0->mFnt = 0;
-        a0->mFntSize = 0;
-        a0->mFntBak = 0;
-        a0->mFatBak = a0->mFntBak;
-        a0->mFlag &= ~0xa2;
+        arc->mBase = NULL;
+        arc->mFat = 0;
+        arc->mFatSize = 0;
+        arc->mFnt = 0;
+        arc->mFntSize = 0;
+        arc->mFntBak = 0;
+        arc->mFatBak = arc->mFntBak;
+        arc->mFlag &= ~0xa2;
     }
-    OS_RestoreInterrupts(v1);
-    return 1;
+    OS_RestoreInterrupts(enabled);
+    return TRUE;
 }

@@ -236,7 +236,7 @@ void UpdateFriendInfoSceneMain(struct FriendInfoScene *scene) {
             if (enterDone != 0) {
                 scene->mNextState = FRIEND_INFO_STATE_MAIN;
                 if (IsLastProfileId(&func_020cd9cc(*friendIndex)->mUnk_00.mUnk_00) != 0) {
-                    func_02088e78();
+                    PlayFriendInfoVoice();
                 }
             }
             break;
@@ -294,7 +294,7 @@ void UpdateFriendInfoSceneMain(struct FriendInfoScene *scene) {
             }
             if (fadeOutDone != 0) {
                 RequestFriendListScene();
-                func_02088df0();
+                StopPartnerVoice();
                 if (scene->mErasePending != 0) {
                     func_020cd974(*friendIndex);
                 }

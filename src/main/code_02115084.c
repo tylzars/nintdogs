@@ -20,7 +20,7 @@
 struct Unk0215a078B *data_0215a078;
 
 void func_02115c08(struct ItemObject *a0) {
-    func_0208ad24(&a0->mSound, 0);
+    UpdateItemSound(&a0->mSound, 0);
 }
 
 void func_02115b38(struct Unk021153a0 *a0, s32 a1, s32 a2) {

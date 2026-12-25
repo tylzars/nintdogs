@@ -232,7 +232,7 @@ void BuildNetData(struct Unk020e565c *data, s32 dogIndex, struct Unk020e85f4B *i
         func_020cdee8(friendDog, GetDog(friendIndex));
         friendDog++;
     }
-    MIi_CpuCopy16(data_02154228, &data->mUnk_26b8, 0x4e38);
+    MIi_CpuCopy16(gVoice, &data->mUnk_26b8, 0x4e38);
     data->mUnk_74f0 = 2;
     OS_GetMacAddress(data->mUnk_74f2);
 }
@@ -253,7 +253,7 @@ u8 *GetNetDataMacAddress(struct Unk020e565c *data) {
     return data->mUnk_74f2;
 }
 
-void CopyNetDataVoice(struct Unk02154228 *voice, struct Unk020e565c *data) {
+void CopyNetDataVoice(struct VoiceClip *voice, struct Unk020e565c *data) {
     MIi_CpuCopy16(&data->mUnk_26b8, voice, 0x4e38);
 }
 

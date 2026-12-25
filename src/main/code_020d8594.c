@@ -395,7 +395,7 @@ void ApplySaveData(struct BootScreen *screen) {
     if (TryFinishInteriorOrder() != 0) {
         RequestInteriorNotice();
     }
-    func_020ce0e8(data_02154228);
+    func_020ce0e8(gVoice);
     func_02096e4c(GetMicGain());
     if (IsBacklightAutoOffEnabled() != 0) {
         gSleepState->mFlags |= SLEEP_FLAG_BACKLIGHT_AUTO_OFF;
@@ -1826,9 +1826,9 @@ struct Unk02159e78B *CreateField(struct Unk0207d42cB **heap, s32 fieldKind, s32 
     field = func_020038a8(heap, 0x2c);
     InitField(field, fieldKind, dogClass);
     if (gFieldSetup->mUnk_00 == 0xd && HasAnyDog() == 0) {
-        func_020893f8(0);
+        StartScreenSound(0);
     } else {
-        func_02089640(field->mUnk_06);
+        LoadAreaSound(field->mUnk_06);
     }
     gField = field;
     return field;

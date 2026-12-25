@@ -212,7 +212,7 @@ void func_020a9ae4(struct ItemObject *a0) {
                 return;
             }
             func_020afbf4(a0);
-            func_0208b9c8(&a0->mSound, 5);
+            PlayItemSound(&a0->mSound, 5);
             return;
         case 3:
             func_020aa218(a0);
@@ -238,7 +238,7 @@ void func_020a9ae4(struct ItemObject *a0) {
                     return;
                 case 2:
                     func_020afbf4(a0);
-                    func_0208b9c8(&a0->mSound, 6);
+                    PlayItemSound(&a0->mSound, 6);
                     return;
             }
             break;
@@ -260,7 +260,7 @@ void func_020a9ae4(struct ItemObject *a0) {
                     return;
                 case 2:
                     func_020afbf4(a0);
-                    func_0208b9c8(&a0->mSound, 6);
+                    PlayItemSound(&a0->mSound, 6);
                     return;
             }
             break;

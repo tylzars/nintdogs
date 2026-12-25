@@ -138,10 +138,10 @@ void func_02090988(void) {
     u32 v4;
     s16 v7;
 
-    v3 = data_0215422c.mUnk_00;
+    v3 = gSoundWork.mHeap;
     v1 = data_0214d750;
     v2 = &v1->mUnk_2c;
-    func_0208927c(0);
+    RestoreSoundHeapLevel(0);
     func_0207306c(0x1c, v3);
     v4 = v2->mSecond + (v1->mUnk_2c.mHour + v2->mMinute);
     NNS_SndArcPlayerStartSeqArc(&data_02154464, 0x12, 0);
@@ -177,7 +177,7 @@ static inline s32 func_020907d0_inline(struct Unk0215449c *v1, s32 a0, s32 a1) {
         v1->mUnk_00[v2] = a0;
         v1->mUnk_08[v2] = a1;
         v1->mUnk_10[v2] = 0x7f;
-        if (data_0215422c.mUnk_1c != 0) {
+        if (gSoundWork.mIsMuted != 0) {
             NNS_SndPlayerMoveVolume(&v1->mUnk_28[v2], 0, 0);
         }
     }
@@ -230,7 +230,7 @@ s32 func_020906e8(s32 a0, s32 a1, s32 a2, s32 a3) {
         v1->mUnk_08[v2] = a1;
         v1->mUnk_1a |= 1 << v2;
         v1->mUnk_10[v2] = a2;
-        if (data_0215422c.mUnk_1c != 0) {
+        if (gSoundWork.mIsMuted != 0) {
             NNS_SndPlayerMoveVolume(&v1->mUnk_28[v2], 0, 0);
         }
     }
@@ -260,7 +260,7 @@ s32 func_02090578(s32 a0, s32 a1, s32 a2, s32 a3) {
         v1->mUnk_1c |= v3;
         v1->mUnk_1e |= v3;
         v1->mUnk_10[v2] = a2;
-        if (data_0215422c.mUnk_1c != 0) {
+        if (gSoundWork.mIsMuted != 0) {
             NNS_SndPlayerMoveVolume(&v1->mUnk_28[v2], 0, 0);
         }
     }
@@ -356,7 +356,7 @@ s32 func_0208ff8c(s32 a0) {
             }
             break;
         case 0x7b:
-            if (func_02088dd0() == 0) {
+            if (TryLockChime() == 0) {
                 return -1;
             }
             break;
@@ -387,7 +387,7 @@ s32 func_0208ff8c(s32 a0) {
             if (func_02070c3c(&data_02154464) == 0x41) {
                 return -1;
             }
-            if (data_0215422c.mUnk_40 != 0) {
+            if (gSoundWork.mUnk_40 != 0) {
                 func_02070f18(0x38, 0xd, 0);
                 func_02070f18(0x43, 5, 0);
             }
@@ -400,7 +400,7 @@ s32 func_0208ff8c(s32 a0) {
             }
             break;
         case 0x43:
-            if (data_0215422c.mUnk_18 == 0x1e) {
+            if (gSoundWork.mAreaId == 0x1e) {
                 func_0208dd94(0x32, 0x3c);
                 data_02154350.mUnk_10 = 0x32;
             }
@@ -426,7 +426,7 @@ s32 func_0208ff8c(s32 a0) {
 }
 
 void func_0208ff28(s32 a0, s32 a1) {
-    if (a0 == 0x43 && data_0215422c.mUnk_18 == 0x1e) {
+    if (a0 == 0x43 && gSoundWork.mAreaId == 0x1e) {
         func_0208dd94(0x64, 0x3c);
         data_02154350.mUnk_10 = 0x64;
     }
@@ -479,10 +479,10 @@ s32 func_0208fda4(s32 a0) {
 }
 
 void func_0208fd18(s32 a0, s32 a1) {
-    const struct Unk0208bad4D *v1;
+    const struct ItemSoundKind *v1;
 
-    if (a0 == 0 && (v1 = data_0213cf48[a1]) && a1 != data_02154300.mUnk_00) {
-        if (v1->mUnk_01 == 0x30 && func_0208c9ac(0x1e) != 0) {
+    if (a0 == 0 && (v1 = data_0213cf48[a1]) && a1 != gItemSoundWork.mRecordKind) {
+        if (v1->mSeqArcNo == 0x30 && StopRecordSound(0x1e) != 0) {
             NNS_SndArcPlayerStartSeqArc(&data_02154350.mUnk_08, 0x30, 9);
         }
         data_02154350.mUnk_36 = 1;
@@ -528,14 +528,14 @@ s32 func_0208fb70(struct NNSSndSeqPlayer **a0, s32 a1, s32 a2, Vec3 *a3) {
     s32 v3;
     s32 v4;
 
-    v1 = data_02129424[data_0215422c.mUnk_18].mUnk_04;
-    v2 = data_02129424[data_0215422c.mUnk_18].mUnk_05;
+    v1 = data_02129424[gSoundWork.mAreaId].mUnk_04;
+    v2 = data_02129424[gSoundWork.mAreaId].mUnk_05;
     NNS_SndArcPlayerStartSeqArc(a0, a1, a2);
     if (a1 == 49 && a2 == 3) {
         func_020907d0(49, 5);
     }
     if (*a0) {
-        v3 = func_02089c5c(a3);
+        v3 = ComputeSoundDistance(a3);
         if ((u32) v3 <= v1) {
             v4 = 127;
         } else if ((u32) v3 < v2) {
@@ -547,7 +547,7 @@ s32 func_0208fb70(struct NNSSndSeqPlayer **a0, s32 a1, s32 a2, Vec3 *a3) {
         if (a1 != 50) {
             NNS_SndPlayerSetVolume(a0, v4);
         }
-        func_02070d7c(a0, data_0213ceb0, func_02089c24(a3));
+        func_02070d7c(a0, data_0213ceb0, ComputeSoundPan(a3));
     }
     return 1;
 }
@@ -569,7 +569,7 @@ s32 func_0208f8d0(s32 a0, s32 a1, s32 a2) {
             switch (a1) {
                 case 9:
                     v3 = 10;
-                    switch (data_0215422c.mUnk_18) {
+                    switch (gSoundWork.mAreaId) {
                         case 8:
                             v3 = 3;
                             break;
@@ -595,7 +595,7 @@ s32 func_0208f8d0(s32 a0, s32 a1, s32 a2) {
                     break;
                 case 10:
                     v3 = 10;
-                    switch (data_0215422c.mUnk_18) {
+                    switch (gSoundWork.mAreaId) {
                         case 8:
                             v3 = 3;
                             break;
@@ -629,8 +629,8 @@ s32 func_0208f8d0(s32 a0, s32 a1, s32 a2) {
                             break;
                         }
                     }
-                    a2 -= VEC_Distance(&data_02154300.mUnk_14, v4) >> 16;
-                    switch (data_0215422c.mUnk_18) {
+                    a2 -= VEC_Distance(&gItemSoundWork.mPos, v4) >> 16;
+                    switch (gSoundWork.mAreaId) {
                         case 8:
                             v3 = 2;
                             break;
@@ -699,21 +699,21 @@ s32 func_0208f6b0(struct NNSSndSeqPlayer **a0, s32 a1, s32 a2, s32 a3, Vec3 *a4)
                 break;
         }
         if (v1 != -1) {
-            v9 = data_0215422c.mUnk_18;
+            v9 = gSoundWork.mAreaId;
             v2 = data_02129424[v9].mUnk_05;
-            v3 = func_02089c5c(a4);
+            v3 = ComputeSoundDistance(a4);
             v4 = data_02129424[v9].mUnk_04;
             if ((u32) v3 <= v4) {
-                v2 = func_0208c298(v1, a2, a3);
+                v2 = ComputeSoundVolume(v1, a2, a3);
             } else if ((u32) v3 < v2) {
-                v2 = (v2 - v3) * func_0208c298(v1, a2, a3) / (v2 - v4);
+                v2 = (v2 - v3) * ComputeSoundVolume(v1, a2, a3) / (v2 - v4);
             } else {
                 func_02070f88(a0, 0);
                 return 0;
             }
-            func_02070dac(a0, data_0213ceb0, func_0208c250(v1, a2, a3));
+            func_02070dac(a0, data_0213ceb0, ComputeSoundPitch(v1, a2, a3));
             NNS_SndPlayerSetVolume(a0, v2);
-            func_02070d7c(a0, data_0213ceb0, func_02089c24(a4));
+            func_02070d7c(a0, data_0213ceb0, ComputeSoundPan(a4));
         }
     }
     return 1;
@@ -735,9 +735,9 @@ s32 func_0208f588(s32 a0, s32 a1, Vec3 *a2) {
     if (v1 != -1) {
         v7 = &data_0215449c.mUnk_28[v1];
         if (*v7) {
-            v9 = data_0215422c.mUnk_18;
+            v9 = gSoundWork.mAreaId;
             v2 = data_02129424[v9].mUnk_05;
-            v3 = func_02089c5c(a2);
+            v3 = ComputeSoundDistance(a2);
             v4 = data_02129424[v9].mUnk_04;
             if (v3 <= v4) {
                 v5 = 127;
@@ -751,7 +751,7 @@ s32 func_0208f588(s32 a0, s32 a1, Vec3 *a2) {
                 return -1;
             }
             NNS_SndPlayerSetVolume(v7, v5);
-            func_02070d7c(v7, data_0213ceb0, func_02089c24(a2));
+            func_02070d7c(v7, data_0213ceb0, ComputeSoundPan(a2));
         }
     }
     return v1;
@@ -760,7 +760,7 @@ s32 func_0208f588(s32 a0, s32 a1, Vec3 *a2) {
 static inline void func_0208f350_inline(s32 a0) {
     s32 v1;
 
-    v1 = data_02129424[data_0215422c.mUnk_18].mUnk_01;
+    v1 = data_02129424[gSoundWork.mAreaId].mUnk_01;
     if (v1 == 0xff) {
         return;
     }
@@ -788,7 +788,7 @@ static inline s32 func_0208f350_inline2(s32 a0) {
 s32 func_0208f350(s32 a0) {
     s32 v1;
 
-    v1 = data_02129424[data_0215422c.mUnk_18].mUnk_01;
+    v1 = data_02129424[gSoundWork.mAreaId].mUnk_01;
     if (v1 >= 61 && v1 <= 65) {
         switch (a0) {
             case 10:
@@ -811,9 +811,9 @@ s32 func_0208f350(s32 a0) {
                 }
                 break;
             case 5:
-                func_0208927c(2);
-                func_02089a24(72, data_0215422c.mUnk_00);
-                func_02089348(2);
+                RestoreSoundHeapLevel(2);
+                LoadSoundGroup(72, gSoundWork.mHeap);
+                SaveSoundHeapLevel(2);
                 break;
             case 7:
                 func_0208f350_inline(6);
@@ -836,7 +836,7 @@ s32 func_0208f350(s32 a0) {
 s32 func_0208f2fc(s32 a0, s32 a1, s32 a2) {
     s32 v1;
 
-    v1 = data_02129424[data_0215422c.mUnk_18].mUnk_01;
+    v1 = data_02129424[gSoundWork.mAreaId].mUnk_01;
     if (v1 == 0xff) {
         return -1;
     }
@@ -846,7 +846,7 @@ s32 func_0208f2fc(s32 a0, s32 a1, s32 a2) {
 s32 func_0208f2a4(s32 a0) {
     s32 v1;
 
-    v1 = data_02129424[data_0215422c.mUnk_18].mUnk_01;
+    v1 = data_02129424[gSoundWork.mAreaId].mUnk_01;
     if (v1 == 0xff) {
         return -1;
     }
@@ -856,7 +856,7 @@ s32 func_0208f2a4(s32 a0) {
 void func_0208f250(s32 a0, s32 a1) {
     s32 v1;
 
-    v1 = data_02129424[data_0215422c.mUnk_18].mUnk_01;
+    v1 = data_02129424[gSoundWork.mAreaId].mUnk_01;
     if (v1 == 0xff) {
         return;
     }
@@ -866,7 +866,7 @@ void func_0208f250(s32 a0, s32 a1) {
 s32 func_0208f1fc(s32 a0, s32 a1, s32 a2) {
     s32 v1;
 
-    v1 = data_02129424[data_0215422c.mUnk_18].mUnk_01;
+    v1 = data_02129424[gSoundWork.mAreaId].mUnk_01;
     if (v1 == 0xff) {
         return -1;
     }
@@ -888,7 +888,7 @@ s32 func_0208f0e4(s32 a0, void *a1) {
     s32 v2;
     struct Unk0215449c *v3;
 
-    v1 = data_02129424[data_0215422c.mUnk_18].mUnk_01;
+    v1 = data_02129424[gSoundWork.mAreaId].mUnk_01;
     if (func_0208f0e4_inline()) {
         return -1;
     }
@@ -910,7 +910,7 @@ u16 data_0213ceb0 = 0xf;
 s32 func_0208f08c(s32 a0, s32 a1) {
     s32 v1;
 
-    v1 = data_02129424[data_0215422c.mUnk_18].mUnk_01;
+    v1 = data_02129424[gSoundWork.mAreaId].mUnk_01;
     if (v1 == 0xff) {
         return -1;
     }
@@ -920,7 +920,7 @@ s32 func_0208f08c(s32 a0, s32 a1) {
 s32 func_0208f034(s32 a0, Vec3 *a1) {
     s32 v1;
 
-    v1 = data_02129424[data_0215422c.mUnk_18].mUnk_01;
+    v1 = data_02129424[gSoundWork.mAreaId].mUnk_01;
     if (v1 == 0xff) {
         return -1;
     }
@@ -930,7 +930,7 @@ s32 func_0208f034(s32 a0, Vec3 *a1) {
 s32 func_0208efe4(s32 a0) {
     s32 v1;
 
-    v1 = data_02129424[data_0215422c.mUnk_18].mUnk_01;
+    v1 = data_02129424[gSoundWork.mAreaId].mUnk_01;
     if (v1 == 0xff) {
         return -1;
     }
@@ -973,7 +973,7 @@ void func_0208eea4(s32 a0, s32 a1) {
         v1->mUnk_14 = 1;
         return;
     }
-    if (a0 == 0xd && data_0215422c.mUnk_40 == 0) {
+    if (a0 == 0xd && gSoundWork.mUnk_40 == 0) {
         return;
     }
     v1->mUnk_14 = 0;
@@ -1012,7 +1012,7 @@ void func_0208ed84(s32 a0, s32 a1) {
             NNS_SndArcPlayerStartSeq(v4, v3);
         }
     }
-    if (data_0215422c.mUnk_1c == 0) {
+    if (gSoundWork.mIsMuted == 0) {
         return;
     }
     v5 = &data_0215446c.mUnk_08;
@@ -1148,7 +1148,7 @@ s32 func_0208e824(s32 a0) {
     u16 v7;
     u32 v4;
 
-    if (func_020969e4() != -0xb && data_0215422c.mUnk_1c == 0) {
+    if (func_020969e4() != -0xb && gSoundWork.mIsMuted == 0) {
         v2 = &data_0215446c;
         for (v6 = 0; v6 < 2; v6++) {
             v7 = 1 << v6;

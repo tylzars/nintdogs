@@ -504,7 +504,7 @@ void UpdateShopSceneMain(struct ShopScene *scene) {
                 default:
                     return;
                 case 0:
-                    func_0208920c(0x1e);
+                    StopBackgroundSounds(0x1e);
                     params->mExitRequested = TRUE;
                     scene->mState = -1;
                     return;
@@ -527,7 +527,7 @@ void UpdateShopSceneMain(struct ShopScene *scene) {
                     RequestKennelTopScene();
                     return;
                 default:
-                    func_0208920c(0x1e);
+                    StopBackgroundSounds(0x1e);
                     params->mExitRequested = TRUE;
                     return;
             }

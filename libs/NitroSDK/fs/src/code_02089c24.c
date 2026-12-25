@@ -56,595 +56,599 @@
 #include "data_02129424.h"
 #include "code_020142a4.h"
 
-struct Unk02097a2c *data_021542fc;
-struct Unk02154300 data_02154300;
+struct WaveData *gVoiceWave;
+struct ItemSoundWork gItemSoundWork;
 
-s32 func_0208cab8(s32 a0, s32 a1, s32 a2) {
-    const struct Unk0208bad4D *v1;
-    struct Unk02154350 *v2;
-    struct Unk02097a2c *v3;
-    s16 v4;
-    NNSSndSeqPlayer **v5;
+s32 StartRecordSound(s32 kind, s32 position, s32 volume) {
+    const struct ItemSoundKind *soundKind;
+    struct Unk02154350 *work;
+    struct WaveData *wave;
+    s16 i;
+    NNSSndSeqPlayer **noiseHandle;
 
-    v1 = data_0213cf48[a0];
-    v2 = &data_02154350;
-    if (a1 < 0) {
-        a1 = 0;
-    } else if (a1 > 0x7f) {
-        a1 = 0x7f;
+    soundKind = data_0213cf48[kind];
+    work = &data_02154350;
+    if (position < 0) {
+        position = 0;
+    } else if (position > 0x7f) {
+        position = 0x7f;
     }
-    for (v4 = 0; v4 < 3; v4++) {
-        (&v2->mUnk_12)[v4] = -1;
+    for (i = 0; i < 3; i++) {
+        (&work->mUnk_12)[i] = -1;
     }
-    if (v1 && v1->mUnk_01 == 0x30) {
-        v2->mUnk_30 = a1;
-        v2->mUnk_3c = (a1 * v1->mUnk_04 << 8) / 0x7f;
+    if (soundKind && soundKind->mSeqArcNo == 0x30) {
+        work->mUnk_30 = position;
+        work->mUnk_3c = (position * soundKind->mRecordLength << 8) / 0x7f;
         func_020907d0(0x30, 4);
-        if (a0 == 0x64) {
-            v3 = data_021542fc;
-            MI_CpuFill8(v3, 0, 0x9c4c);
-            func_02098c60((u32) v3, (s32) data_02154228, 0x5d, 0, a1);
+        if (kind == 0x64) {
+            wave = gVoiceWave;
+            MI_CpuFill8(wave, 0, 0x9c4c);
+            func_02098c60((u32) wave, (s32) gVoice, 0x5d, 0, position);
         } else {
-            v5 = &data_02154350.mUnk_08;
-            NNS_SndArcPlayerStartSeqArc(v5, 0x30, 6);
-            NNS_SndPlayerMoveVolume(v5, 0x7f, 0);
-            NNS_SndPlayerMoveVolume(v5, 0x5f, 0x12c);
+            noiseHandle = &data_02154350.mUnk_08;
+            NNS_SndArcPlayerStartSeqArc(noiseHandle, 0x30, 6);
+            NNS_SndPlayerMoveVolume(noiseHandle, 0x7f, 0);
+            NNS_SndPlayerMoveVolume(noiseHandle, 0x5f, 0x12c);
         }
-        NNS_SndArcPlayerStartSeq(&v2->mUnk_00, v1->mUnk_02);
-        NNS_SndPlayerWriteVariable(&v2->mUnk_00, 0xf, v2->mUnk_30);
-        NNS_SndPlayerMoveVolume(&v2->mUnk_00, a2, 0);
-        SetTrackVolume_inline(&v2->mUnk_00, 0xffff, 0x7f);
-        v2->mUnk_40 = 1;
-        v2->mUnk_0c = a2;
+        NNS_SndArcPlayerStartSeq(&work->mUnk_00, soundKind->mSeqNo);
+        NNS_SndPlayerWriteVariable(&work->mUnk_00, 0xf, work->mUnk_30);
+        NNS_SndPlayerMoveVolume(&work->mUnk_00, volume, 0);
+        SetTrackVolume_inline(&work->mUnk_00, 0xffff, 0x7f);
+        work->mUnk_40 = 1;
+        work->mUnk_0c = volume;
     }
     return 1;
 }
 
-void func_0208ca4c(s32 a0) {
-    s32 v1;
+void StartVoiceRecordSound(s32 position) {
+    s32 scaled;
 
-    v1 = (s16) a0 * (s16) 0x12c;
-    data_02154350.mUnk_30 = a0;
-    data_02154350.mUnk_3c = (v1 << 8) / 0x7f;
+    scaled = (s16) position * (s16) 0x12c;
+    data_02154350.mUnk_30 = position;
+    data_02154350.mUnk_3c = (scaled << 8) / 0x7f;
     NNS_SndArcPlayerStartSeq(&data_02154350.mUnk_00, 0x40);
     NNS_SndPlayerWriteVariable(&data_02154350.mUnk_00, 0xf, data_02154350.mUnk_30);
     data_02154350.mUnk_40 = 1;
 }
 
-void func_0208ca3c(void) {
-    func_0208c9ac(0);
+void StopRecordSoundNow(void) {
+    StopRecordSound(0);
 }
 
-s32 func_0208c9ac(s32 a0) {
-    struct Unk02154350 *v1;
-    struct NNSSndSeqPlayer **v2;
+s32 StopRecordSound(s32 fadeFrames) {
+    struct Unk02154350 *work;
+    struct NNSSndSeqPlayer **noiseHandle;
 
-    v1 = &data_02154350;
-    v2 = &data_02154350.mUnk_08;
-    if (v1->mUnk_40 != 0) {
-        v1->mUnk_40 = 0;
-        v1->mUnk_34 = -1;
-        v1->mUnk_3c = -1;
-        v1->mUnk_38 = 0;
-        v1->mUnk_44 = 0;
-        if (*v2 != 0) {
-            func_02070f88(v2, a0);
+    work = &data_02154350;
+    noiseHandle = &data_02154350.mUnk_08;
+    if (work->mUnk_40 != 0) {
+        work->mUnk_40 = 0;
+        work->mUnk_34 = -1;
+        work->mUnk_3c = -1;
+        work->mUnk_38 = 0;
+        work->mUnk_44 = 0;
+        if (*noiseHandle != NULL) {
+            func_02070f88(noiseHandle, fadeFrames);
         }
-        if (v1->mUnk_00) {
-            func_02070f88(&v1->mUnk_00, a0);
+        if (work->mUnk_00) {
+            func_02070f88(&work->mUnk_00, fadeFrames);
             return 1;
         }
     }
     return 0;
 }
 
-void func_0208c6f8(void) {
-    s32 v1;
-    struct Unk02154350 *v3;
-    struct NNSSndSeqPlayer **v4;
-    const struct Unk0208bad4D *v2;
-    s32 v5;
-    s16 *v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    struct Unk02154350 *v10;
-    s16 b0;
+void UpdateRecordSound(void) {
+    s32 kind;
+    struct Unk02154350 *work;
+    struct NNSSndSeqPlayer **noiseHandle;
+    const struct ItemSoundKind *soundKind;
+    s32 speed;
+    s16 *pitchTable;
+    s32 beat;
+    s32 lengthPos;
+    s32 step;
+    struct Unk02154350 *beatWork;
+    s16 beatVar;
 
-    v1 = data_02154300.mUnk_00;
-    v2 = 0;
-    v3 = &data_02154350;
-    v4 = &data_02154350.mUnk_08;
-    if (v1 != -1) {
-        v2 = data_0213cf48[v1];
+    kind = gItemSoundWork.mRecordKind;
+    soundKind = NULL;
+    work = &data_02154350;
+    noiseHandle = &data_02154350.mUnk_08;
+    if (kind != -1) {
+        soundKind = data_0213cf48[kind];
     }
-    if (v2 && v2->mUnk_01 == 0x30) {
-        if (v3->mUnk_00) {
-            if (v3->mUnk_40 != 0) {
-                b0 = -1;
-                v5 = v3->mUnk_32 + 0x100;
-                v6 = data_02154350.mUnk_54;
-                func_02070cec(&v3->mUnk_00, v5);
-                func_02070dac(&v3->mUnk_00, 0xffff, v6[v3->mUnk_32 + 0x64]);
-                if (v3->mUnk_4c == 0) {
-                    func_02070dac(v4, 0xffff, v3->mUnk_32 << 1);
+    if (soundKind && soundKind->mSeqArcNo == 0x30) {
+        if (work->mUnk_00) {
+            if (work->mUnk_40 != 0) {
+                beatVar = -1;
+                speed = work->mUnk_32 + 0x100;
+                pitchTable = data_02154350.mUnk_54;
+                func_02070cec(&work->mUnk_00, speed);
+                func_02070dac(&work->mUnk_00, 0xffff, pitchTable[work->mUnk_32 + 0x64]);
+                if (work->mUnk_4c == 0) {
+                    func_02070dac(noiseHandle, 0xffff, work->mUnk_32 << 1);
                 }
-                NNS_SndPlayerReadVariable(&v3->mUnk_00, 3, &b0);
-                v7 = b0;
-                if (v7 > 0 && v7 != v3->mUnk_34) {
-                    v8 = v7 * v2->mUnk_04;
-                    v3->mUnk_3c = (v8 << 8) / 0x7f;
-                    v3->mUnk_34 = v7;
-                    if (v2->mUnk_02 == 0x16 && b0 == 0x3b) {
+                NNS_SndPlayerReadVariable(&work->mUnk_00, 3, &beatVar);
+                beat = beatVar;
+                if (beat > 0 && beat != work->mUnk_34) {
+                    lengthPos = beat * soundKind->mRecordLength;
+                    work->mUnk_3c = (lengthPos << 8) / 0x7f;
+                    work->mUnk_34 = beat;
+                    if (soundKind->mSeqNo == 0x16 && beatVar == 0x3b) {
                         func_02091578();
                     }
                 } else {
-                    v9 = v5 << 8;
-                    v3->mUnk_3c += v9 / 0x100;
+                    step = speed << 8;
+                    work->mUnk_3c += step / 0x100;
                 }
-                v10 = &data_02154350;
-                if (data_02154300.mUnk_00 == 0x5a) {
+                beatWork = &data_02154350;
+                if (gItemSoundWork.mRecordKind == 0x5a) {
                     func_0208e664();
                 } else {
-                    func_020920d4(&v10->mUnk_00, &v10->mUnk_12);
+                    func_020920d4(&beatWork->mUnk_00, &beatWork->mUnk_12);
                 }
             }
-            if (data_02154300.mUnk_00 == 0x64) {
+            if (gItemSoundWork.mRecordKind == 0x64) {
                 func_02098e24();
             }
-        } else if (v3->mUnk_38 == 0 && v3->mUnk_40 != 0) {
-            func_02070f88(v4, 0x3c);
-            v3->mUnk_3c = -1;
-            v3->mUnk_4c = 0;
+        } else if (work->mUnk_38 == 0 && work->mUnk_40 != 0) {
+            func_02070f88(noiseHandle, 0x3c);
+            work->mUnk_3c = -1;
+            work->mUnk_4c = 0;
         }
     }
-    if (v3->mUnk_44 != 0) {
-        if (v3->mUnk_48 == 0) {
-            func_02070f88(v4, 0);
-            v3->mUnk_44 = 0;
+    if (work->mUnk_44 != 0) {
+        if (work->mUnk_48 == 0) {
+            func_02070f88(noiseHandle, 0);
+            work->mUnk_44 = 0;
         }
-        if (*v4 != 0) {
-            func_02070dac(v4, 0xffff, v3->mUnk_32 << 1);
+        if (*noiseHandle != NULL) {
+            func_02070dac(noiseHandle, 0xffff, work->mUnk_32 << 1);
         }
-        v3->mUnk_48 = 0;
-    } else if (!v3->mUnk_00 && v3->mUnk_40 != 0 && (u32) (v3->mUnk_38 = v3->mUnk_38 + 1) > 0x1e) {
+        work->mUnk_48 = 0;
+    } else if (!work->mUnk_00 && work->mUnk_40 != 0 && (u32) (work->mUnk_38 = work->mUnk_38 + 1) > 0x1e) {
         func_0208cc84();
-        v3->mUnk_38 = 0;
+        work->mUnk_38 = 0;
     }
-    if (v3->mUnk_4c == 0) {
+    if (work->mUnk_4c == 0) {
         return;
     }
-    if (*v4 == 0 || v3->mUnk_50 == 0) {
-        func_02070f88(v4, 0);
-        v3->mUnk_4c = 0;
+    if (*noiseHandle == NULL || work->mUnk_50 == 0) {
+        func_02070f88(noiseHandle, 0);
+        work->mUnk_4c = 0;
     }
-    v3->mUnk_50 = 0;
+    work->mUnk_50 = 0;
 }
 
-void func_0208c67c(s32 a0) {
-    struct Unk02154350 *v1;
-    s32 v2;
-    s32 v3;
+void SetRecordModulation(s32 penDelta) {
+    struct Unk02154350 *work;
+    s32 speed;
+    s32 depth;
 
-    v1 = &data_02154350;
-    v2 = a0;
-    if (v1->mUnk_40 == 0) {
+    work = &data_02154350;
+    speed = penDelta;
+    if (work->mUnk_40 == 0) {
         return;
     }
-    if (v2 >= 0) {
-        v3 = v2 * 7;
+    if (speed >= 0) {
+        depth = speed * 7;
     } else {
-        v2 = -v2;
-        v3 = v2 * 7;
+        speed = -speed;
+        depth = speed * 7;
     }
-    if (v2 > 0x1e) {
-        v2 = 0xff;
+    if (speed > 0x1e) {
+        speed = 0xff;
     }
-    if (v3 > 0xff) {
-        v3 = 0xff;
+    if (depth > 0xff) {
+        depth = 0xff;
     }
-    func_02070d1c(&v1->mUnk_00, 0xffff, v2);
-    func_02070d4c(&v1->mUnk_00, 0xffff, v3);
+    func_02070d1c(&work->mUnk_00, 0xffff, speed);
+    func_02070d4c(&work->mUnk_00, 0xffff, depth);
 }
 
-s32 func_0208c660(s32 a0) {
-    const struct Unk0208bad4D *v1;
+s32 GetRecordLength(s32 kind) {
+    const struct ItemSoundKind *soundKind;
 
-    v1 = data_0213cf48[a0];
-    return v1 ? v1->mUnk_04 : -1;
+    soundKind = data_0213cf48[kind];
+    return soundKind ? soundKind->mRecordLength : -1;
 }
 
-void func_0208c550(s32 a0) {
-    struct Unk02154350 *v1;
-    NNSSndSeqPlayer **v2;
+void PauseRecordSound(s32 pause) {
+    struct Unk02154350 *work;
+    NNSSndSeqPlayer **noiseHandle;
 
-    v1 = &data_02154350;
-    if (v1->mUnk_34 == 0x7f) {
-        v1->mUnk_58 = v1->mUnk_34;
+    work = &data_02154350;
+    if (work->mUnk_34 == 0x7f) {
+        work->mUnk_58 = work->mUnk_34;
         return;
     }
-    if (v1->mUnk_00) {
-        if (data_02154300.mUnk_00 == 0x64) {
-            if (a0 != 0) {
-                v1->mUnk_58 = v1->mUnk_34;
-                func_0208c9ac(0);
+    if (work->mUnk_00) {
+        if (gItemSoundWork.mRecordKind == 0x64) {
+            if (pause != 0) {
+                work->mUnk_58 = work->mUnk_34;
+                StopRecordSound(0);
             }
         } else {
-            func_02070f08(&v1->mUnk_00, a0);
+            func_02070f08(&work->mUnk_00, pause);
         }
-    } else if (a0 == 0 && data_02154300.mUnk_00 == 0x64) {
-        func_0208cdac(0x64, v1->mUnk_58);
+    } else if (pause == 0 && gItemSoundWork.mRecordKind == 0x64) {
+        func_0208cdac(0x64, work->mUnk_58);
     }
-    if (a0 != 0) {
-        func_02070f88(&v1->mUnk_08, 0);
+    if (pause != 0) {
+        func_02070f88(&work->mUnk_08, 0);
         return;
     }
-    func_02070f88(&v1->mUnk_08, 0);
-    v2 = &data_02154350.mUnk_08;
-    NNS_SndArcPlayerStartSeqArc(v2, 0x30, 6);
-    NNS_SndPlayerMoveVolume(v2, 0x7f, 0);
-    NNS_SndPlayerMoveVolume(v2, 0x5f, 0x12c);
+    func_02070f88(&work->mUnk_08, 0);
+    noiseHandle = &data_02154350.mUnk_08;
+    NNS_SndArcPlayerStartSeqArc(noiseHandle, 0x30, 6);
+    NNS_SndPlayerMoveVolume(noiseHandle, 0x7f, 0);
+    NNS_SndPlayerMoveVolume(noiseHandle, 0x5f, 0x12c);
 }
 
-void func_0208c4fc(void) {
-    struct Unk02154350 *v1;
-    struct NNSSndSeqPlayer **v2;
+// Call each frame while the needle rests past the end of the record
+void PlayRecordEndNoise(void) {
+    struct Unk02154350 *work;
+    struct NNSSndSeqPlayer **noiseHandle;
 
-    v1 = &data_02154350;
-    v2 = &data_02154350.mUnk_08;
-    if (v1->mUnk_44 == 0) {
-        NNS_SndArcPlayerStartSeqArc(v2, 0x30, 7);
-        v1->mUnk_40 = 0;
-        v1->mUnk_44 = 1;
-        v1->mUnk_4c = 0;
-        v1->mUnk_38 = 0;
+    work = &data_02154350;
+    noiseHandle = &data_02154350.mUnk_08;
+    if (work->mUnk_44 == 0) {
+        NNS_SndArcPlayerStartSeqArc(noiseHandle, 0x30, 7);
+        work->mUnk_40 = 0;
+        work->mUnk_44 = 1;
+        work->mUnk_4c = 0;
+        work->mUnk_38 = 0;
     }
-    v1->mUnk_48 = 1;
+    work->mUnk_48 = 1;
 }
 
-void func_0208c3e0(s32 a0, s32 a1) {
-    s32 v1;
-    struct Unk02154350 *v2;
-    struct NNSSndSeqPlayer **v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+// Plays the sound of a record turned by hand
+void PlayRecordScratchSound(s32 delta, s32 isOnRecord) {
+    s32 speed;
+    struct Unk02154350 *work;
+    struct NNSSndSeqPlayer **noiseHandle;
+    s32 maxSpeed;
+    s32 baseVolume;
+    s32 pitchShift;
+    s32 volumeShift;
+    s32 volume;
 
-    v1 = a0;
-    v2 = &data_02154350;
-    v3 = &data_02154350.mUnk_08;
-    if (a1 != 0) {
-        if (v2->mUnk_00) {
-            func_02070f88(&v2->mUnk_00, 0);
+    speed = delta;
+    work = &data_02154350;
+    noiseHandle = &data_02154350.mUnk_08;
+    if (isOnRecord != 0) {
+        if (work->mUnk_00) {
+            func_02070f88(&work->mUnk_00, 0);
         }
-        if (v2->mUnk_4c == 0) {
-            NNS_SndArcPlayerStartSeqArc(v3, 0x30, 8);
-            v2->mUnk_4c = 1;
+        if (work->mUnk_4c == 0) {
+            NNS_SndArcPlayerStartSeqArc(noiseHandle, 0x30, 8);
+            work->mUnk_4c = 1;
         }
-        v4 = 0x2710;
-        v5 = 0x28;
-        v6 = 2;
-        v7 = 6;
+        maxSpeed = 0x2710;
+        baseVolume = 0x28;
+        pitchShift = 2;
+        volumeShift = 6;
     } else {
-        if (*v3 == 0) {
-            if (v1 > 0) {
-                NNS_SndArcPlayerStartSeqArc(v3, 0x30, 0xa);
-            } else if (v1 < 0) {
-                NNS_SndArcPlayerStartSeqArc(v3, 0x30, 0xb);
+        if (*noiseHandle == NULL) {
+            if (speed > 0) {
+                NNS_SndArcPlayerStartSeqArc(noiseHandle, 0x30, 0xa);
+            } else if (speed < 0) {
+                NNS_SndArcPlayerStartSeqArc(noiseHandle, 0x30, 0xb);
             }
         }
-        v4 = 0x2710;
-        v5 = 0xa;
-        v6 = 3;
-        v7 = 6;
+        maxSpeed = 0x2710;
+        baseVolume = 0xa;
+        pitchShift = 3;
+        volumeShift = 6;
     }
-    if (*v3 != 0) {
-        if (v1 < 0) {
-            v1 = -v1;
+    if (*noiseHandle != NULL) {
+        if (speed < 0) {
+            speed = -speed;
         }
-        if (v1 > v4) {
-            v1 = v4;
+        if (speed > maxSpeed) {
+            speed = maxSpeed;
         }
-        func_02070dac(v3, 0xffff, v1 >> v6);
-        v8 = v5 + (v1 >> v7);
-        if (v8 > 0x7f) {
-            v8 = 0x7f;
+        func_02070dac(noiseHandle, 0xffff, speed >> pitchShift);
+        volume = baseVolume + (speed >> volumeShift);
+        if (volume > 0x7f) {
+            volume = 0x7f;
         }
-        NNS_SndPlayerMoveVolume(v3, v8, 0);
+        NNS_SndPlayerMoveVolume(noiseHandle, volume, 0);
     }
-    v2->mUnk_50 = 1;
+    work->mUnk_50 = 1;
 }
 
-static inline void func_0208c2e4_inline(NNSSndSeqPlayer **a0, u32 a1, s32 a2) {
-    struct Unk02154350 *v1;
+static inline void MixSetTrackVolume_inline(NNSSndSeqPlayer **handle, u32 trackMask, s32 volume) {
+    struct Unk02154350 *work;
     s16 i;
-    s32 v2;
+    s32 fixedVolume;
 
-    v1 = &data_02154350;
-    NNS_SndPlayerSetTrackVolume(a0, a1, a2);
-    v2 = a2 << 0xc;
+    work = &data_02154350;
+    NNS_SndPlayerSetTrackVolume(handle, trackMask, volume);
+    fixedVolume = volume << 0xc;
     for (i = 0; i < 0x10; i++) {
-        if ((u16) (1 << i) & a1) {
-            v1->mUnk_5c[i] = v2;
+        if ((u16) (1 << i) & trackMask) {
+            work->mUnk_5c[i] = fixedVolume;
         }
     }
 }
 
-void func_0208c2e4(s32 a0) {
-    s32 v1;
-    struct Unk02154350 *v3;
-    s32 v2;
+// Fades between two sets of music tracks by one dog stat
+void SetMusicTrackMix(s32 statValue) {
+    s32 lowVolume;
+    struct Unk02154350 *work;
+    s32 highVolume;
 
-    v1 = 0x2328 - a0 >> 5;
-    v2 = a0 - 0x1388 >> 5;
-    v3 = &data_02154350;
-    if (v1 > 0x7f) {
-        v1 = 0x7f;
-    } else if (v1 < 0) {
-        v1 = 0;
+    lowVolume = 0x2328 - statValue >> 5;
+    highVolume = statValue - 0x1388 >> 5;
+    work = &data_02154350;
+    if (lowVolume > 0x7f) {
+        lowVolume = 0x7f;
+    } else if (lowVolume < 0) {
+        lowVolume = 0;
     }
-    if (v2 > 0x7f) {
-        v2 = 0x7f;
-    } else if (v2 < 0) {
-        v2 = 0;
+    if (highVolume > 0x7f) {
+        highVolume = 0x7f;
+    } else if (highVolume < 0) {
+        highVolume = 0;
     }
-    func_0208c2e4_inline(&v3->mUnk_00, 0x3ec, v1);
-    func_0208c2e4_inline(&v3->mUnk_00, 0x400, v2);
+    MixSetTrackVolume_inline(&work->mUnk_00, 0x3ec, lowVolume);
+    MixSetTrackVolume_inline(&work->mUnk_00, 0x400, highVolume);
 }
 
-s32 func_0208c298(s32 a0, s32 a1, s32 a2) {
-    const struct Unk0208c298 *v1;
-    s32 v3;
-    enum func_0208c298_enum { func_0208c298_enum_0 } z;
+s32 ComputeSoundVolume(s32 kind, s32 soundIndex, s32 value) {
+    const struct SoundScale *scale;
+    s32 volume;
+    enum func_0208c298_enum { func_0208c298_enum_0 } zero;
 
-    z = func_0208c298_enum_0;
-    v1 = &data_0213cf48[a0]->mUnk_08[a1];
-    v3 = z;
-    if (a2 > v1->mUnk_06) {
-        v3 = v1->mUnk_02 + (a2 >> v1->mUnk_00);
-        if (v3 > 0x7f) {
+    zero = func_0208c298_enum_0;
+    scale = &data_0213cf48[kind]->mScales[soundIndex];
+    volume = zero;
+    if (value > scale->mMinValue) {
+        volume = scale->mVolumeBase + (value >> scale->mVolumeShift);
+        if (volume > 0x7f) {
             return 0x7f;
         }
-        if (v3 < 0) {
-            v3 = z;
+        if (volume < 0) {
+            volume = zero;
         }
     }
-    return v3;
+    return volume;
 }
 
-static inline s32 func_0208c250_inline(s32 x, s32 v1, s32 v2) {
-    if (x > v2) {
-        return v2;
+static inline s32 ClampValue_inline(s32 value, s32 min, s32 max) {
+    if (value > max) {
+        return max;
     }
-    if (x < v1) {
-        x = v1;
+    if (value < min) {
+        value = min;
     }
-    return x;
+    return value;
 }
 
-s32 func_0208c250(s32 a0, s32 a1, s32 a2) {
-    const struct Unk0208c298 *v1;
+s32 ComputeSoundPitch(s32 kind, s32 soundIndex, s32 value) {
+    const struct SoundScale *scale;
 
-    v1 = &data_0213cf48[a0]->mUnk_08[a1];
-    return func_0208c250_inline(v1->mUnk_04 + (a2 >> v1->mUnk_01), -0x8000, 0x7fff);
+    scale = &data_0213cf48[kind]->mScales[soundIndex];
+    return ClampValue_inline(scale->mPitchBase + (value >> scale->mPitchShift), -0x8000, 0x7fff);
 }
 
-void func_0208c198(struct SoundEmitter *a0) {
-    struct Unk02154300 *v1;
-    s32 v2;
-    s32 v3;
+// Loops the held item sound for a few more frames while its value is over 30
+void UpdateHeldSound(struct SoundEmitter *emitter) {
+    struct ItemSoundWork *work;
+    s32 slot;
+    s32 value;
 
-    v1 = &data_02154300;
-    if (v1->mUnk_24 == 0) {
+    work = &gItemSoundWork;
+    if (work->mIsHeldSoundOn == 0) {
         return;
     }
-    v2 = func_0208b5c4(a0, 6);
-    v3 = 0;
-    if (v2 != -1) {
-        v3 = v1->mUnk_28;
-        if (v3 < 0) {
-            v3 = -v3;
+    slot = PlayItemSoundLoop(emitter, 6);
+    value = 0;
+    if (slot != -1) {
+        value = work->mHeldValue;
+        if (value < 0) {
+            value = -value;
         }
-        a0->mRequestValues[v2] = v3;
-        a0->mRequestValueFlags |= (1 << v2);
+        emitter->mRequestValues[slot] = value;
+        emitter->mRequestValueFlags |= (1 << slot);
     }
-    if (v3 > 0x1e) {
-        v1->mUnk_2c++;
-        if (v1->mUnk_2c > 5) {
-            v1->mUnk_24 = 0;
-            v1->mUnk_28 = 0;
-            v1->mUnk_2c = 0;
+    if (value > 0x1e) {
+        work->mHeldFrames++;
+        if (work->mHeldFrames > 5) {
+            work->mIsHeldSoundOn = 0;
+            work->mHeldValue = 0;
+            work->mHeldFrames = 0;
         }
     } else {
-        v1->mUnk_24 = 0;
-        v1->mUnk_28 = 0;
-        v1->mUnk_2c = 0;
+        work->mIsHeldSoundOn = 0;
+        work->mHeldValue = 0;
+        work->mHeldFrames = 0;
     }
 }
 
-struct Unk02154300 *func_0208c130(void) {
-    func_02070efc(&data_02154300.mUnk_08);
-    func_02070efc(&data_02154300.mUnk_0c);
-    data_02154300.mUnk_00 = -1;
-    data_02154300.mUnk_02 = 0;
-    data_02154300.mUnk_04 = -1;
-    data_02154300.mUnk_06 = -1;
-    data_02154300.mUnk_10 = 0;
-    data_02154300.mUnk_14.x = 0;
-    data_02154300.mUnk_14.y = 0;
-    data_02154300.mUnk_14.z = 0;
-    data_02154300.mUnk_24 = 0;
-    data_02154300.mUnk_28 = 0;
-    data_02154300.mUnk_2c = 0;
-    return &data_02154300;
+struct ItemSoundWork *InitItemSound(void) {
+    func_02070efc(&gItemSoundWork.mPosPlayer);
+    func_02070efc(&gItemSoundWork.mVariablePosPlayer);
+    gItemSoundWork.mRecordKind = -1;
+    gItemSoundWork.mPianoInstrument = 0;
+    gItemSoundWork.mSetupKind = -1;
+    gItemSoundWork.mUnk_06 = -1;
+    gItemSoundWork.mMicBuffer = NULL;
+    gItemSoundWork.mPos.x = 0;
+    gItemSoundWork.mPos.y = 0;
+    gItemSoundWork.mPos.z = 0;
+    gItemSoundWork.mIsHeldSoundOn = 0;
+    gItemSoundWork.mHeldValue = 0;
+    gItemSoundWork.mHeldFrames = 0;
+    return &gItemSoundWork;
 }
 
-u8 data_0213ce98[] = "/Audio/PitchCent.tbl";
+u8 gPitchCentPath[] = "/Audio/PitchCent.tbl";
 
-static inline void func_0208bad4_inline(struct Unk02154350 *a0) {
-    a0->mUnk_32 = 0;
-    a0->mUnk_3c = -1;
+static inline void ResetRecordState_inline(struct Unk02154350 *work) {
+    work->mUnk_32 = 0;
+    work->mUnk_3c = -1;
 }
 
-s32 func_0208bad4(struct SoundEmitter *a0, s32 a1) {
-    const struct Unk0208bad4D *v1;
-    struct Unk02154300 *v2;
-    struct Unk02154350 *v3;
-    s16 v4;
-    s32 v7;
-    void *v8;
-    u32 v10;
-    s16 *v11;
-    s32 v12;
-    void *v13;
-    void *v14;
-    void *v15;
-    void *v16;
-    NNSSndSeqPlayer **v27;
-    s32 v18;
-    s32 v19;
-    u32 v20;
-    void *v21;
-    s32 v22;
-    s32 v23;
-    void *v24;
-    s32 v25;
-    s16 v26;
-    void *v17;
-    u32 v29;
-    FSFile b12;
-    enum { func_0208bad4_enum } v30;
+BOOL SetupItemSound(struct SoundEmitter *emitter, s32 kind) {
+    const struct ItemSoundKind *soundKind;
+    struct ItemSoundWork *itemWork;
+    struct Unk02154350 *work;
+    s16 i;
+    s32 recordSeqNo;
+    void *heap;
+    u32 tableSize;
+    s16 *pitchTable;
+    s32 recordCase;
+    void *voiceBuffer1;
+    void *voiceBuffer2;
+    void *voiceBuffer3;
+    void *voiceBuffer4;
+    NNSSndSeqPlayer **handle;
+    s32 seqNo;
+    s32 isWithoutVoice;
+    u32 areaId;
+    void *voiceBuffer5;
+    s32 boxCase;
+    s32 boxIndex;
+    void *boxVoiceBuffer;
+    s32 seqCase;
+    s16 slot;
+    void *subHeap;
+    u32 offset;
+    FSFile pitchFile;
+    enum { func_0208bad4_enum } pitchPath;
 
-    v1 = data_0213cf48[a1];
-    v2 = &data_02154300;
-    a0->mKind = a1;
-    v2->mUnk_06 = a1;
-    data_0215422c.mUnk_16 = -1;
-    if (v1) {
-        v3 = &data_02154350;
-        if (a1 != v2->mUnk_00) {
-            for (v4 = 0; v4 < 3; v4++) {
-                a0->mRequestValues[v4] = 0;
-                a0->mPitches[v4] = 0;
-                a0->mVolumes[v4] = 0;
+    soundKind = data_0213cf48[kind];
+    itemWork = &gItemSoundWork;
+    emitter->mKind = kind;
+    itemWork->mUnk_06 = kind;
+    gSoundWork.mSeqHeapLevel = -1;
+    if (soundKind) {
+        work = &data_02154350;
+        if (kind != itemWork->mRecordKind) {
+            for (i = 0; i < 3; i++) {
+                emitter->mRequestValues[i] = 0;
+                emitter->mPitches[i] = 0;
+                emitter->mVolumes[i] = 0;
             }
-            if (v1->mUnk_01 == 0x30) {
-                v7 = v1->mUnk_02;
-                v8 = data_0215422c.mUnk_00;
-                v30 = (s32) data_0213ce98;
-                func_0208927c(2);
-                func_0208bad4_inline(&data_02154350);
-                data_02154300.mUnk_00 = a1;
-                v3->mUnk_58 = -1;
-                InitFile(&b12);
-                if (FS_OpenFile(&b12, (char *) v30) != 0) {
-                    v10 = b12.mProp.w.mUnk_08 - b12.mProp.w.mUnk_04;
-                    v11 = NNS_SndHeapAlloc(v8, v10, 0, 0, 0);
-                    func_02087e70(&b12, v11, v10);
-                    FS_CloseFile(&b12);
-                    data_02154350.mUnk_54 = v11;
+            if (soundKind->mSeqArcNo == 0x30) {
+                recordSeqNo = soundKind->mSeqNo;
+                heap = gSoundWork.mHeap;
+                pitchPath = (s32) gPitchCentPath;
+                RestoreSoundHeapLevel(2);
+                ResetRecordState_inline(&data_02154350);
+                gItemSoundWork.mRecordKind = kind;
+                work->mUnk_58 = -1;
+                InitFile(&pitchFile);
+                if (FS_OpenFile(&pitchFile, (char *) pitchPath) != 0) {
+                    tableSize = pitchFile.mProp.w.mUnk_08 - pitchFile.mProp.w.mUnk_04;
+                    pitchTable = NNS_SndHeapAlloc(heap, tableSize, 0, 0, 0);
+                    FS_ReadFile(&pitchFile, pitchTable, tableSize);
+                    FS_CloseFile(&pitchFile);
+                    data_02154350.mUnk_54 = pitchTable;
                 }
-                func_0207306c(v1->mUnk_00, v8);
-                if (v7 != 0xff) {
-                    func_02073034(v1->mUnk_02, v8);
-                    v12 = v7 - 0x3a;
-                    switch (v12) {
+                func_0207306c(soundKind->mGroupNo, heap);
+                if (recordSeqNo != 0xff) {
+                    func_02073034(soundKind->mSeqNo, heap);
+                    recordCase = recordSeqNo - 0x3a;
+                    switch (recordCase) {
                         case 5:
-                            data_021542fc = NNS_SndHeapAlloc(v8, 0x9c4c, 0, 0, 0);
+                            gVoiceWave = NNS_SndHeapAlloc(heap, 0x9c4c, 0, 0, 0);
                             func_02099630();
                             break;
                         case 0:
-                            v13 = NNS_SndHeapAlloc(v8, 0x13c40, 0, 0, 0);
-                            func_02097cac(v13, func_02088f64(), 0x21, 0, 0xa, 0);
+                            voiceBuffer1 = NNS_SndHeapAlloc(heap, 0x13c40, 0, 0, 0);
+                            func_02097cac(voiceBuffer1, GetActiveVoice(), 0x21, 0, 0xa, 0);
                             break;
                         case 1:
-                            v14 = NNS_SndHeapAlloc(v8, 0x13c40, 0, 0, 0);
-                            func_02097cac(v14, func_02088f64(), 0x22, 0, 0xa, 0);
+                            voiceBuffer2 = NNS_SndHeapAlloc(heap, 0x13c40, 0, 0, 0);
+                            func_02097cac(voiceBuffer2, GetActiveVoice(), 0x22, 0, 0xa, 0);
                             break;
                         case 2:
-                            v15 = NNS_SndHeapAlloc(v8, 0x13c40, 0, 0, 0);
-                            func_02097cac(v15, func_02088f64(), 0x23, 0, 0xa, 0);
+                            voiceBuffer3 = NNS_SndHeapAlloc(heap, 0x13c40, 0, 0, 0);
+                            func_02097cac(voiceBuffer3, GetActiveVoice(), 0x23, 0, 0xa, 0);
                             break;
                         case 3:
-                            v16 = NNS_SndHeapAlloc(v8, 0x13c40, 0, 0, 0);
-                            func_02097cac(v16, func_02088f64(), 0x24, 0, 0xa, 0);
+                            voiceBuffer4 = NNS_SndHeapAlloc(heap, 0x13c40, 0, 0, 0);
+                            func_02097cac(voiceBuffer4, GetActiveVoice(), 0x24, 0, 0xa, 0);
                             break;
                     }
                 }
-                func_02089348(3);
+                SaveSoundHeapLevel(3);
             } else {
-                v17 = data_0215422c.mUnk_04;
-                if (a1 == 0x33 && func_02088ecc() == 0 && data_0215422c.mUnk_30 == 0) {
-                    v1 = data_0213cf48[52];
+                subHeap = gSoundWork.mSubHeap;
+                if (kind == 0x33 && IsVoiceRecorded() == 0 && gSoundWork.mUsePartnerVoice == 0) {
+                    soundKind = data_0213cf48[52];
                 }
-                v18 = v1->mUnk_02;
-                if (v2->mUnk_04 == a1 && v2->mUnk_08 != 0) {
-                    func_0208e7a4(v18);
+                seqNo = soundKind->mSeqNo;
+                if (itemWork->mSetupKind == kind && itemWork->mPosPlayer != NULL) {
+                    func_0208e7a4(seqNo);
                 } else {
-                    v19 = 0;
-                    v20 = data_0215422c.mUnk_18;
-                    if (v20 > 0x16 || (data_02129374 & (1 << v20)) == 0) {
-                        func_02089248();
+                    isWithoutVoice = 0;
+                    areaId = gSoundWork.mAreaId;
+                    if (areaId > 0x16 || (gKeepSoundAreaMask & (1 << areaId)) == 0) {
+                        ResetSoundSubHeap();
                     }
-                    if (v1->mUnk_00 != 0xff) {
-                        if (a1 == 0x49 && func_02088ecc() == 0 && data_0215422c.mUnk_30 == 0) {
-                            func_0207306c(0x60, v17);
-                            v19 = 1;
+                    if (soundKind->mGroupNo != 0xff) {
+                        if (kind == 0x49 && IsVoiceRecorded() == 0 && gSoundWork.mUsePartnerVoice == 0) {
+                            func_0207306c(0x60, subHeap);
+                            isWithoutVoice = 1;
                         } else {
-                            func_0207306c(v1->mUnk_00, v17);
+                            func_0207306c(soundKind->mGroupNo, subHeap);
                         }
                     }
-                    if (a1 == 0x4d) {
-                        v2->mUnk_10 = NNS_SndHeapAlloc(v17, func_02099844(5), 0, 0, 0);
+                    if (kind == 0x4d) {
+                        itemWork->mMicBuffer = NNS_SndHeapAlloc(subHeap, func_02099844(5), 0, 0, 0);
                     } else {
-                        v2->mUnk_10 = 0;
-                        if (v1->mUnk_01 == 0x1e) {
+                        itemWork->mMicBuffer = NULL;
+                        if (soundKind->mSeqArcNo == 0x1e) {
                             func_0208deb4(0x28, 0x3c);
-                            v22 = a1 - 0x46;
-                            switch (v22) {
+                            boxCase = kind - 0x46;
+                            switch (boxCase) {
                                 case 0:
                                 case 2:
                                 default:
-                                    v23 = 0;
+                                    boxIndex = 0;
                                     break;
                                 case 1:
-                                    v23 = 1;
+                                    boxIndex = 1;
                                     break;
                                 case 4:
-                                    v23 = 2;
+                                    boxIndex = 2;
                                     break;
                                 case 3:
-                                    if (v19 != 0) {
-                                        v23 = 4;
+                                    if (isWithoutVoice != 0) {
+                                        boxIndex = 4;
                                     } else {
-                                        v23 = 3;
-                                        v24 = NNS_SndHeapAlloc(v17, 0xa8c0, 0, 0, 0);
-                                        func_020986c8(v24, func_02088f64(), 0x49, 0, 0xc8);
+                                        boxIndex = 3;
+                                        boxVoiceBuffer = NNS_SndHeapAlloc(subHeap, 0xa8c0, 0, 0, 0);
+                                        func_020986c8(boxVoiceBuffer, GetActiveVoice(), 0x49, 0, 0xc8);
                                     }
                                     break;
                             }
-                            func_02091aa8(NNS_SndHeapAlloc(v17, func_02091694(v23), 0, 0, 0), v23);
-                        } else if (a1 == 0x33 && (func_02088ecc() != 0 || data_0215422c.mUnk_30 != 0)) {
-                            v21 = NNS_SndHeapAlloc(v17, 0xa000, 0, 0, 0);
-                            func_02097c7c(v21, func_02088f64(), 0x92, 0, 0xa, 0);
+                            func_02091aa8(NNS_SndHeapAlloc(subHeap, func_02091694(boxIndex), 0, 0, 0), boxIndex);
+                        } else if (kind == 0x33 && (IsVoiceRecorded() != 0 || gSoundWork.mUsePartnerVoice != 0)) {
+                            voiceBuffer5 = NNS_SndHeapAlloc(subHeap, 0xa000, 0, 0, 0);
+                            func_02097c7c(voiceBuffer5, GetActiveVoice(), 0x92, 0, 0xa, 0);
                         }
                     }
-                    if (v18 != -1) {
-                        v25 = v1->mUnk_02;
-                        switch (v25) {
+                    if (seqNo != -1) {
+                        seqCase = soundKind->mSeqNo;
+                        switch (seqCase) {
                             case 8:
                             case 0x1a:
                             case 0x20:
                             case 0x21:
                             case 0x7e:
-                                func_02073034(v18, v17);
+                                func_02073034(seqNo, subHeap);
                                 func_0208e7a4(0x7f);
                                 break;
                             default:
-                                if ((data_02129374 & (1 << v20)) == 0) {
-                                    func_0208e7a4(v18);
+                                if ((gKeepSoundAreaMask & (1 << areaId)) == 0) {
+                                    func_0208e7a4(seqNo);
                                 }
                                 break;
                         }
@@ -653,198 +657,201 @@ s32 func_0208bad4(struct SoundEmitter *a0, s32 a1) {
             }
         } else {
             func_0208deb4(0x7f, 0x1e);
-            v3->mUnk_58 = -1;
+            work->mUnk_58 = -1;
         }
-        a0->mPlayerCount = 3;
-        v26 = 0;
-        if (a0->mPlayerCount > 0) {
-            v27 = a0->mPlayers;
+        emitter->mPlayerCount = 3;
+        slot = 0;
+        if (emitter->mPlayerCount > 0) {
+            handle = emitter->mPlayers;
             do {
-                func_02070efc(v27);
-                a0->mSoundIndices[v26] = 0;
-                a0->mSeqArcNos[v26] = v1->mUnk_01;
-                v26++;
-                v27++;
-            } while (v26 < a0->mPlayerCount);
+                func_02070efc(handle);
+                emitter->mSoundIndices[slot] = 0;
+                emitter->mSeqArcNos[slot] = soundKind->mSeqArcNo;
+                slot++;
+                handle++;
+            } while (slot < emitter->mPlayerCount);
         }
-        a0->mLoopFlags = 0;
-        a0->mRefreshFlags = 0;
-        a0->mStartFlags = 0;
-        a0->mUnk_0a = 0;
-        a0->mRequestValueFlags = 0;
-        v29 = a1 - 0x3e;
-        v2->mUnk_04 = a1;
-        if (v29 <= 1) {
+        emitter->mLoopFlags = 0;
+        emitter->mRefreshFlags = 0;
+        emitter->mStartFlags = 0;
+        emitter->mUnk_0a = 0;
+        emitter->mRequestValueFlags = 0;
+        offset = kind - 0x3e;
+        itemWork->mSetupKind = kind;
+        if (offset <= 1) {
             data_0215433c.mUnk_10 = 1;
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-const s32 data_02129374 = 0x7fff00;
+const s32 gKeepSoundAreaMask = 0x7fff00;
 
-s32 func_0208b9c8(struct SoundEmitter *a0, s32 a1) {
-    s16 v2;
-    s32 v3;
-    u16 v4;
+s32 PlayItemSound(struct SoundEmitter *emitter, s32 soundIndex) {
+    s16 i;
+    s32 slot;
+    u16 slotBit;
 
     if (func_020969e4() != -0xb && func_0208fe1c() == 0) {
-        for (v2 = 0; v2 < a0->mPlayerCount; v2++) {
-            if (a0->mPlayers[v2] != 0 && a1 == a0->mSoundIndices[v2]) {
+        for (i = 0; i < emitter->mPlayerCount; i++) {
+            if (emitter->mPlayers[i] != NULL && soundIndex == emitter->mSoundIndices[i]) {
                 return -1;
             }
         }
-        v3 = func_02089d60(a0);
-        if (v3 != -1) {
-            a0->mSoundIndices[v3] = a1;
-            v4 = 1 << v3;
-            a0->mStartFlags |= v4;
-            a0->mRequestValues[v3] = 0;
-            a0->mRequestValueFlags &= ~v4;
+        slot = AllocEmitterPlayer(emitter);
+        if (slot != -1) {
+            emitter->mSoundIndices[slot] = soundIndex;
+            slotBit = 1 << slot;
+            emitter->mStartFlags |= slotBit;
+            emitter->mRequestValues[slot] = 0;
+            emitter->mRequestValueFlags &= ~slotBit;
         }
-        if (a0->mKind == 0x64 && a1 == 0xe && func_02088ecc() != 0) {
-            func_0208b9c8(a0, 0xf);
+        if (emitter->mKind == 0x64 && soundIndex == 0xe && IsVoiceRecorded() != 0) {
+            PlayItemSound(emitter, 0xf);
         }
-        return v3;
+        return slot;
     }
     return -1;
 }
 
-s32 func_0208b948(struct SoundEmitter *a0, s32 a1, s32 a2) {
-    s32 v1;
+s32 PlayItemSoundValue(struct SoundEmitter *emitter, s32 soundIndex, s32 value) {
+    s32 slot;
 
-    v1 = func_0208b9c8(a0, a1);
-    if (v1 != -1) {
-        a0->mRequestValues[v1] = a2;
-        a0->mRequestValueFlags |= (1 << v1);
+    slot = PlayItemSound(emitter, soundIndex);
+    if (slot != -1) {
+        emitter->mRequestValues[slot] = value;
+        emitter->mRequestValueFlags |= (1 << slot);
     }
-    if (data_02154350.mUnk_04 == 0 && a0->mKind == 0x4b && a1 == 0) {
+    if (data_02154350.mUnk_04 == NULL && emitter->mKind == 0x4b && soundIndex == 0) {
         func_0208d310(0x7e);
     }
-    return v1;
+    return slot;
 }
 
-s32 func_0208b908(struct SoundEmitter *a0, s32 a1, void *a2) {
+s32 PlayItemSoundAt(struct SoundEmitter *emitter, s32 soundIndex, Vec3 *pos) {
     if (func_020969e4() == -0xb) {
         return -1;
     }
-    return func_0208fc74(a0->mSeqArcNos[0], a1, a2);
+    return func_0208fc74(emitter->mSeqArcNos[0], soundIndex, pos);
 }
 
-s32 func_0208b8ac(struct SoundEmitter *a0, s32 a1, s32 a2, void *a3) {
+s32 PlayItemSoundValueAt(struct SoundEmitter *emitter, s32 soundIndex, s32 value, Vec3 *pos) {
     if (func_020969e4() == -0xb) {
         return -1;
     }
-    return func_0208f6b0(&data_02154300.mUnk_08, a0->mSeqArcNos[0], a1, a2, a3);
+    return func_0208f6b0(&gItemSoundWork.mPosPlayer, emitter->mSeqArcNos[0], soundIndex, value, pos);
 }
 
-s32 func_0208b81c(struct SoundEmitter *a0, s16 a1, void *a2) {
-    s32 v1;
-    void *v2;
+s32 PlayItemSoundVariableAt(struct SoundEmitter *emitter, s16 variable, Vec3 *pos) {
+    s32 result;
+    void *handle;
 
-    v1 = 0;
+    result = 0;
     if (func_020969e4() != -0xb) {
-        v2 = &data_02154300.mUnk_0c;
-        v1 = data_0215422c.mUnk_18 == 0x1f ? func_0208fb70(v2, a0->mSeqArcNos[0], 9, a2)
-                                           : func_0208fb70(v2, a0->mSeqArcNos[0], 8, a2);
-        NNS_SndPlayerWriteVariable(v2, 0, a1);
+        handle = &gItemSoundWork.mVariablePosPlayer;
+        result = gSoundWork.mAreaId == 0x1f ? func_0208fb70(handle, emitter->mSeqArcNos[0], 9, pos)
+                                            : func_0208fb70(handle, emitter->mSeqArcNos[0], 8, pos);
+        NNS_SndPlayerWriteVariable(handle, 0, variable);
     }
-    return v1;
+    return result;
 }
 
-s32 func_0208b7b0(struct SoundEmitter *a0, s16 a1, s32 a2) {
-    s32 v1;
+s32 PlayItemSoundLoopVariable(struct SoundEmitter *emitter, s16 variable, s32 value) {
+    s32 slot;
 
-    v1 = -1;
-    if (func_020969e4() != -0xb && (v1 = func_0208b3dc(a0, 7, a2)) != -1) {
-        NNS_SndPlayerWriteVariable(&a0->mPlayers[v1], 0, a1);
+    slot = -1;
+    if (func_020969e4() != -0xb && (slot = PlayItemSoundLoopValue(emitter, 7, value)) != -1) {
+        NNS_SndPlayerWriteVariable(&emitter->mPlayers[slot], 0, variable);
     }
-    return v1;
+    return slot;
 }
 
-s32 func_0208b5c4(struct SoundEmitter *a0, s32 a1) {
-    void *v11;
-    s32 v10;
-    s16 v9;
-    s32 v8;
-    u16 v5;
-    s16 v3;
-    s32 v6;
-    s32 v1;
+// The loop stops unless this is called again each frame
+s32 PlayItemSoundLoop(struct SoundEmitter *emitter, s32 soundIndex) {
+    void *dog;
+    s32 singingDog;
+    s16 dogIndex;
+    s32 instrument;
+    u16 slotBit;
+    s16 i;
+    s32 slot;
+    s32 seqNo;
 
-    v1 = data_0213cf48[a0->mKind]->mUnk_02;
+    seqNo = data_0213cf48[emitter->mKind]->mSeqNo;
     if (func_0208fe1c() != 0) {
         return -1;
     }
-    for (v3 = 0; v3 < a0->mPlayerCount; v3++) {
-        v5 = 1 << v3;
-        if ((a0->mLoopFlags & v5) != 0 && a1 == a0->mSoundIndices[v3] && a0->mPlayers[v3] != 0) {
-            a0->mRefreshFlags |= v5;
-            return v3;
+    for (i = 0; i < emitter->mPlayerCount; i++) {
+        slotBit = 1 << i;
+        if ((emitter->mLoopFlags & slotBit) != 0 && soundIndex == emitter->mSoundIndices[i] &&
+            emitter->mPlayers[i] != NULL) {
+            emitter->mRefreshFlags |= slotBit;
+            return i;
         }
     }
-    v6 = func_02089d60(a0);
-    if (v6 != -1) {
-        a0->mSoundIndices[v6] = a1;
-        v5 = 1 << v6;
-        a0->mLoopFlags |= v5;
-        a0->mRefreshFlags |= v5;
-        a0->mStartFlags |= v5;
-        a0->mRequestValues[v6] = 0;
-        a0->mRequestValueFlags &= ~v5;
-        if (a0->mSeqArcNos[v6] == 0x1f && (v8 = data_02154300.mUnk_02) != 4 && v8 != 5) {
-            v10 = func_020a5d54();
-            for (v9 = 0; v9 < 3; v9++) {
-                v11 = GetDogObject(v9);
-                if (v11 != 0) {
-                    if (v10 == -1) {
-                        func_0209150c(v11, a1);
-                    } else if (func_02027050(v11) != 0 && v10 == v9) {
-                        func_0209150c(v11, a1);
-                        func_02090fbc(a1, v9);
+    slot = AllocEmitterPlayer(emitter);
+    if (slot != -1) {
+        emitter->mSoundIndices[slot] = soundIndex;
+        slotBit = 1 << slot;
+        emitter->mLoopFlags |= slotBit;
+        emitter->mRefreshFlags |= slotBit;
+        emitter->mStartFlags |= slotBit;
+        emitter->mRequestValues[slot] = 0;
+        emitter->mRequestValueFlags &= ~slotBit;
+        if (emitter->mSeqArcNos[slot] == 0x1f && (instrument = gItemSoundWork.mPianoInstrument) != 4 &&
+            instrument != 5) {
+            singingDog = func_020a5d54();
+            for (dogIndex = 0; dogIndex < 3; dogIndex++) {
+                dog = GetDogObject(dogIndex);
+                if (dog != NULL) {
+                    if (singingDog == -1) {
+                        func_0209150c(dog, soundIndex);
+                    } else if (func_02027050(dog) != 0 && singingDog == dogIndex) {
+                        func_0209150c(dog, soundIndex);
+                        func_02090fbc(soundIndex, dogIndex);
                     }
                 }
             }
         }
     }
-    if (data_02154350.mUnk_04 == 0 && (v1 == 8 || v1 == 0x1a || v1 == 0x20)) {
-        func_0208d310(v1);
+    if (data_02154350.mUnk_04 == NULL && (seqNo == 8 || seqNo == 0x1a || seqNo == 0x20)) {
+        func_0208d310(seqNo);
     }
-    return v6;
+    return slot;
 }
 
-s32 func_0208b3dc(struct SoundEmitter *a0, s32 a1, s32 a2) {
-    struct Unk02154300 *v7;
-    const struct Unk0208bad4D *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    struct Unk02154350 *v6;
-    s32 v1;
-    struct NNSSndSeqPlayer **v8;
+s32 PlayItemSoundLoopValue(struct SoundEmitter *emitter, s32 soundIndex, s32 value) {
+    struct ItemSoundWork *itemWork;
+    const struct ItemSoundKind *soundKind;
+    s32 seqNo;
+    s32 valueCopy;
+    s32 seqArcNo;
+    struct Unk02154350 *work;
+    s32 slot;
+    struct NNSSndSeqPlayer **musicHandle;
 
-    v1 = -1;
-    v2 = data_0213cf48[a0->mKind];
-    v3 = v2->mUnk_02;
-    v4 = a2;
-    v5 = v2->mUnk_01;
-    v6 = &data_02154350;
-    v7 = &data_02154300;
-    if (v3 != v1) {
-        v8 = &data_02154350.mUnk_04;
-        switch (v3) {
+    slot = -1;
+    soundKind = data_0213cf48[emitter->mKind];
+    seqNo = soundKind->mSeqNo;
+    valueCopy = value;
+    seqArcNo = soundKind->mSeqArcNo;
+    work = &data_02154350;
+    itemWork = &gItemSoundWork;
+    if (seqNo != slot) {
+        musicHandle = &data_02154350.mUnk_04;
+        switch (seqNo) {
             case 0x21:
-                if (v4 == 0) {
-                    if (*v8 && v6->mUnk_22 != 0x40) {
+                if (valueCopy == 0) {
+                    if (*musicHandle && work->mUnk_22 != 0x40) {
                         func_0208cfcc(0x40, 0x3c);
                         func_0208cf44(0xe6);
                     }
                     return -1;
                 }
-                if (!*v8) {
+                if (!*musicHandle) {
                     func_0208d310(0x21);
-                } else if (v6->mUnk_22 != 0x7f && v4 != 0) {
+                } else if (work->mUnk_22 != 0x7f && valueCopy != 0) {
                     func_0208cfcc(0x7f, 0x1e);
                     func_0208cf44(0x100);
                 }
@@ -852,10 +859,10 @@ s32 func_0208b3dc(struct SoundEmitter *a0, s32 a1, s32 a2) {
             case 8:
             case 0x1a:
             case 0x20:
-                if ((u32) (a1 - 4) <= 1) {
-                    if (!*v8) {
-                        func_0208d310(v3);
-                    } else if (v6->mUnk_22 != 0x7f && v4 != 0) {
+                if ((u32) (soundIndex - 4) <= 1) {
+                    if (!*musicHandle) {
+                        func_0208d310(seqNo);
+                    } else if (work->mUnk_22 != 0x7f && valueCopy != 0) {
                         func_0208cfcc(0x7f, 0x1e);
                         func_0208cf44(0x100);
                     }
@@ -863,116 +870,117 @@ s32 func_0208b3dc(struct SoundEmitter *a0, s32 a1, s32 a2) {
                 break;
         }
     }
-    if (v5 == 0x1e) {
-        func_02091784(v4);
+    if (seqArcNo == 0x1e) {
+        func_02091784(valueCopy);
     }
-    if (v5 == 0x19 && a1 == 6) {
-        v7->mUnk_24 = 1;
-        v7->mUnk_28 = v4;
-        v7->mUnk_2c = 0;
+    if (seqArcNo == 0x19 && soundIndex == 6) {
+        itemWork->mIsHeldSoundOn = 1;
+        itemWork->mHeldValue = valueCopy;
+        itemWork->mHeldFrames = 0;
     } else {
-        v1 = func_0208b5c4(a0, a1);
+        slot = PlayItemSoundLoop(emitter, soundIndex);
     }
-    if (v1 == -1) {
+    if (slot == -1) {
         return -1;
     }
-    if (v4 < 0) {
-        v4 = -v4;
+    if (valueCopy < 0) {
+        valueCopy = -valueCopy;
     }
-    a0->mRequestValues[v1] = v4;
-    a0->mRequestValueFlags |= (1 << v1);
-    return v1;
+    emitter->mRequestValues[slot] = valueCopy;
+    emitter->mRequestValueFlags |= (1 << slot);
+    return slot;
 }
 
-s32 func_0208b39c(struct SoundEmitter *a0) {
-    struct Unk02097a2c *v1;
+BOOL StartItemMicRecording(struct SoundEmitter *emitter) {
+    struct WaveData *buffer;
 
-    v1 = data_02154300.mUnk_10;
-    if (v1 == 0) {
-        return 0;
+    buffer = gItemSoundWork.mMicBuffer;
+    if (buffer == NULL) {
+        return FALSE;
     }
-    func_02089d38(a0, a0->mSeqArcNos[0], 7);
-    func_020997f0(v1);
-    return 1;
+    StopItemSound(emitter, emitter->mSeqArcNos[0], 7);
+    func_020997f0(buffer);
+    return TRUE;
 }
 
-s32 func_0208b340(struct SoundEmitter *a0) {
-    struct Unk02097a2c *v1;
+BOOL PlayItemMicRecording(struct SoundEmitter *emitter) {
+    struct WaveData *buffer;
 
-    v1 = data_02154300.mUnk_10;
-    if (v1 == 0) {
-        return 0;
+    buffer = gItemSoundWork.mMicBuffer;
+    if (buffer == NULL) {
+        return FALSE;
     }
     func_020997dc();
-    func_02099670(v1, 0x5a, 0);
-    func_0208b9c8(a0, 7);
-    return 1;
+    func_02099670(buffer, 0x5a, 0);
+    PlayItemSound(emitter, 7);
+    return TRUE;
 }
 
-u16 data_0213ce94 = 0xf;
+u16 gItemTrackMask = 0xf;
 
-static inline s32 func_0208ad24_inline(s32 a0, s32 a1, s32 a2) {
-    const struct Unk0208c298 *v1;
-    s32 v2;
+static inline s32 ComputeSoundPitch_inline(s32 kind, s32 soundIndex, s32 value) {
+    const struct SoundScale *scale;
+    s32 pitch;
 
-    v1 = &(data_0213cf48[a0])->mUnk_08[a1];
-    v2 = v1->mUnk_04 + (a2 >> v1->mUnk_01);
-    if (v2 > 0x7fff) {
+    scale = &(data_0213cf48[kind])->mScales[soundIndex];
+    pitch = scale->mPitchBase + (value >> scale->mPitchShift);
+    if (pitch > 0x7fff) {
         return 0x7fff;
     }
-    if (v2 < -0x8000) {
-        v2 = -0x8000;
+    if (pitch < -0x8000) {
+        pitch = -0x8000;
     }
-    return v2;
+    return pitch;
 }
 
-static inline NNSSndSeqPlayer **func_0208ad24_inline2(struct SoundEmitter *a0, s32 i, s32 a2) {
-    s32 v1 = a0->mRequestValues[i];
-    s32 v2 = func_0208b9c8(a0, a2);
+static inline NNSSndSeqPlayer **ReplaceLoopSound_inline(struct SoundEmitter *emitter, s32 i, s32 soundIndex) {
+    s32 value = emitter->mRequestValues[i];
+    s32 slot = PlayItemSound(emitter, soundIndex);
 
-    if (v2 != -1) {
-        a0->mRequestValues[v2] = v1;
-        a0->mRequestValueFlags |= 1 << v2;
+    if (slot != -1) {
+        emitter->mRequestValues[slot] = value;
+        emitter->mRequestValueFlags |= 1 << slot;
     }
-    return &a0->mPlayers[i];
+    return &emitter->mPlayers[i];
 }
 
-void func_0208ad24(struct SoundEmitter *a0, Vec3 *a1) {
-    const struct Unk0208bad4D *v1;
-    s32 v2;
-    s16 v8;
-    u32 v9;
-    s16 v7;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    u16 v6;
+void UpdateItemSound(struct SoundEmitter *emitter, Vec3 *pos) {
+    const struct ItemSoundKind *soundKind;
+    s32 volume;
+    s16 soundIndex;
+    u32 distance;
+    s16 seqArcNo;
+    s32 nearDistance;
+    s32 farDistance;
+    s32 hasDistance;
+    u16 slotBit;
     s16 i;
-    NNSSndSeqPlayer **v10;
+    NNSSndSeqPlayer **handle;
 
-    v1 = data_0213cf48[a0->mKind];
-    if (a1 != 0) {
-        data_02154300.mUnk_14 = *a1;
+    soundKind = data_0213cf48[emitter->mKind];
+    if (pos != NULL) {
+        gItemSoundWork.mPos = *pos;
     }
-    if (v1 != 0 && v1->mUnk_01 != 0xff) {
-        v3 = data_02129424[data_0215422c.mUnk_18].mUnk_04;
-        v4 = data_02129424[data_0215422c.mUnk_18].mUnk_05;
-        v5 = 0;
-        func_0208c198(a0);
-        for (i = 0; i < a0->mPlayerCount; i++) {
-            v7 = a0->mSeqArcNos[i];
-            v8 = a0->mSoundIndices[i];
-            v10 = &a0->mPlayers[i];
-            v6 = 1 << i;
-            if (a0->mLoopFlags != 0 && (a0->mLoopFlags & v6) != 0 && (a0->mRefreshFlags & v6) == 0) {
-                func_02070f88(v10, 0);
-                a0->mLoopFlags &= ~v6;
-                a0->mRequestValueFlags &= ~v6;
-                if (a0->mKind >= 0x40 && a0->mKind <= 0x42) {
-                    if (v8 == 4) {
-                        v10 = func_0208ad24_inline2(a0, i, 6);
-                    } else if (v8 == 5) {
-                        v10 = func_0208ad24_inline2(a0, i, 7);
+    if (soundKind != NULL && soundKind->mSeqArcNo != 0xff) {
+        nearDistance = data_02129424[gSoundWork.mAreaId].mUnk_04;
+        farDistance = data_02129424[gSoundWork.mAreaId].mUnk_05;
+        hasDistance = 0;
+        UpdateHeldSound(emitter);
+        for (i = 0; i < emitter->mPlayerCount; i++) {
+            seqArcNo = emitter->mSeqArcNos[i];
+            soundIndex = emitter->mSoundIndices[i];
+            handle = &emitter->mPlayers[i];
+            slotBit = 1 << i;
+            if (emitter->mLoopFlags != 0 && (emitter->mLoopFlags & slotBit) != 0 &&
+                (emitter->mRefreshFlags & slotBit) == 0) {
+                func_02070f88(handle, 0);
+                emitter->mLoopFlags &= ~slotBit;
+                emitter->mRequestValueFlags &= ~slotBit;
+                if (emitter->mKind >= 0x40 && emitter->mKind <= 0x42) {
+                    if (soundIndex == 4) {
+                        handle = ReplaceLoopSound_inline(emitter, i, 6);
+                    } else if (soundIndex == 5) {
+                        handle = ReplaceLoopSound_inline(emitter, i, 7);
                     }
                     if (data_02154350.mUnk_22 != 0xf0) {
                         func_0208cfcc(0x50, 0x3c);
@@ -980,639 +988,652 @@ void func_0208ad24(struct SoundEmitter *a0, Vec3 *a1) {
                     }
                 }
             }
-            if (a0->mStartFlags & v6) {
-                if (v5 == 0) {
-                    if (a1 == 0) {
-                        v9 = 0;
+            if (emitter->mStartFlags & slotBit) {
+                if (hasDistance == 0) {
+                    if (pos == NULL) {
+                        distance = 0;
                     } else {
-                        v9 = func_02089c5c(a1);
+                        distance = ComputeSoundDistance(pos);
                     }
-                    v5 = 1;
+                    hasDistance = 1;
                 }
-                if (v9 < v4) {
-                    if (v7 == 0x1f) {
-                        NNS_SndArcPlayerStartSeqArc(v10, data_02154300.mUnk_02 + 0x1f, 0);
-                        NNS_SndPlayerWriteVariable(v10, 4, v8);
+                if (distance < farDistance) {
+                    if (seqArcNo == 0x1f) {
+                        NNS_SndArcPlayerStartSeqArc(handle, gItemSoundWork.mPianoInstrument + 0x1f, 0);
+                        NNS_SndPlayerWriteVariable(handle, 4, soundIndex);
                     } else {
-                        if (v8 == 0 || v8 == 3) {
-                            func_02089d38(a0, a0->mSeqArcNos[0], 4);
+                        if (soundIndex == 0 || soundIndex == 3) {
+                            StopItemSound(emitter, emitter->mSeqArcNos[0], 4);
                         }
-                        NNS_SndArcPlayerStartSeqArc(v10, v7, v8);
+                        NNS_SndArcPlayerStartSeqArc(handle, seqArcNo, soundIndex);
                     }
-                    if (a0->mRequestValueFlags & v6) {
-                        a0->mVolumes[i] = func_0208c298(a0->mKind, a0->mSoundIndices[i], a0->mRequestValues[i]);
-                        a0->mPitches[i] = func_0208ad24_inline(a0->mKind, a0->mSoundIndices[i], a0->mRequestValues[i]);
+                    if (emitter->mRequestValueFlags & slotBit) {
+                        emitter->mVolumes[i] =
+                            ComputeSoundVolume(emitter->mKind, emitter->mSoundIndices[i], emitter->mRequestValues[i]);
+                        emitter->mPitches[i] = ComputeSoundPitch_inline(emitter->mKind, emitter->mSoundIndices[i],
+                                                                        emitter->mRequestValues[i]);
                     }
                 }
-                a0->mStartFlags ^= v6;
+                emitter->mStartFlags ^= slotBit;
             }
-            if (*v10 != 0) {
-                if (v5 == 0) {
-                    if (a1 == 0) {
-                        v9 = 0;
+            if (*handle != NULL) {
+                if (hasDistance == 0) {
+                    if (pos == NULL) {
+                        distance = 0;
                     } else {
-                        v9 = func_02089c5c(a1);
+                        distance = ComputeSoundDistance(pos);
                     }
-                    v5 = 1;
+                    hasDistance = 1;
                 }
-                if (v9 <= v3) {
-                    if (a0->mRequestValueFlags & v6) {
-                        if (a0->mLoopFlags != 0 && (a0->mLoopFlags & v6) != 0 && (a0->mRefreshFlags & v6) != 0) {
-                            v2 = func_0208c298(a0->mKind, a0->mSoundIndices[i], a0->mRequestValues[i]);
+                if (distance <= nearDistance) {
+                    if (emitter->mRequestValueFlags & slotBit) {
+                        if (emitter->mLoopFlags != 0 && (emitter->mLoopFlags & slotBit) != 0 &&
+                            (emitter->mRefreshFlags & slotBit) != 0) {
+                            volume = ComputeSoundVolume(emitter->mKind, emitter->mSoundIndices[i],
+                                                        emitter->mRequestValues[i]);
                         } else {
-                            v2 = a0->mVolumes[i];
+                            volume = emitter->mVolumes[i];
                         }
                     } else {
-                        v2 = 0x7f;
+                        volume = 0x7f;
                     }
-                } else if (v9 < v4) {
-                    if (a0->mRequestValueFlags & v6) {
-                        s32 v13;
-                        if (a0->mLoopFlags != 0 && (a0->mLoopFlags & v6) != 0 && (a0->mRefreshFlags & v6) != 0) {
-                            v13 = func_0208c298(a0->mKind, a0->mSoundIndices[i], a0->mRequestValues[i]);
+                } else if (distance < farDistance) {
+                    if (emitter->mRequestValueFlags & slotBit) {
+                        s32 baseVolume;
+                        if (emitter->mLoopFlags != 0 && (emitter->mLoopFlags & slotBit) != 0 &&
+                            (emitter->mRefreshFlags & slotBit) != 0) {
+                            baseVolume = ComputeSoundVolume(emitter->mKind, emitter->mSoundIndices[i],
+                                                            emitter->mRequestValues[i]);
                         } else {
-                            v13 = a0->mVolumes[i];
+                            baseVolume = emitter->mVolumes[i];
                         }
-                        v2 = v13 * (s32) (v4 - v9) / (v4 - v3);
+                        volume = baseVolume * (s32) (farDistance - distance) / (farDistance - nearDistance);
                     } else {
-                        v2 = (s32) (v4 - v9) * 0x7f / (v4 - v3);
+                        volume = (s32) (farDistance - distance) * 0x7f / (farDistance - nearDistance);
                     }
                 } else {
-                    v2 = 0;
-                    func_02070f88(v10, v2);
-                    if (a0->mLoopFlags & v6) {
-                        a0->mLoopFlags ^= v6;
+                    volume = 0;
+                    func_02070f88(handle, volume);
+                    if (emitter->mLoopFlags & slotBit) {
+                        emitter->mLoopFlags ^= slotBit;
                     }
                 }
-                NNS_SndPlayerSetVolume(v10, v2);
-                if (a1 != 0) {
-                    func_02070d7c(v10, data_0213ce94, func_02089c24(a1));
+                NNS_SndPlayerSetVolume(handle, volume);
+                if (pos != NULL) {
+                    func_02070d7c(handle, gItemTrackMask, ComputeSoundPan(pos));
                 }
-                if (a0->mRequestValueFlags & v6) {
-                    s32 v14;
-                    if (a0->mLoopFlags != 0 && (a0->mLoopFlags & v6) != 0 && (a0->mRefreshFlags & v6) != 0) {
-                        v14 = func_0208ad24_inline(a0->mKind, a0->mSoundIndices[i], a0->mRequestValues[i]);
+                if (emitter->mRequestValueFlags & slotBit) {
+                    s32 pitch;
+                    if (emitter->mLoopFlags != 0 && (emitter->mLoopFlags & slotBit) != 0 &&
+                        (emitter->mRefreshFlags & slotBit) != 0) {
+                        pitch = ComputeSoundPitch_inline(emitter->mKind, emitter->mSoundIndices[i],
+                                                         emitter->mRequestValues[i]);
                     } else {
-                        v14 = a0->mPitches[i];
+                        pitch = emitter->mPitches[i];
                     }
-                    func_02070dac(v10, data_0213ce94, v14);
+                    func_02070dac(handle, gItemTrackMask, pitch);
                 }
             }
-            if ((a0->mUnk_0a & v6) && *v10 == 0) {
-                a0->mUnk_0a ^= v6;
+            if ((emitter->mUnk_0a & slotBit) && *handle == NULL) {
+                emitter->mUnk_0a ^= slotBit;
             }
         }
-        a0->mRefreshFlags = 0;
+        emitter->mRefreshFlags = 0;
     }
-    if (a0->mKind == 0x4f) {
+    if (emitter->mKind == 0x4f) {
         func_02090e7c();
     }
-    func_0208d0b4(a1);
+    func_0208d0b4(pos);
     func_02091710();
-    if (data_02154300.mUnk_10 == 0) {
+    if (gItemSoundWork.mMicBuffer == NULL) {
         return;
     }
     func_020996c8();
 }
 
-const u8 data_0212938c[36] = {0x1d, 1,   0x1e, 2,   0x1f, 3,   0x20, 4,    0x21, 5,    0x22, 6,
+const u8 gDogSoundSets[36] = {0x1d, 1,   0x1e, 2,   0x1f, 3,   0x20, 4,    0x21, 5,    0x22, 6,
                               0x23, 7,   0x24, 8,   0x25, 9,   0x26, 0xa,  0x27, 0xb,  0x28, 0xc,
                               0x29, 0xd, 0x2a, 0xe, 0x2b, 0xf, 0x2c, 0x10, 0x2d, 0x11, 0,    0};
-const struct Unk021293b0 data_021293b0[25] = {
+const struct DogVoiceRow gDogBreedVoices[25] = {
     {{0, 2, 0xa, 7}},    {{5, 2, 1, 0xc}},    {{3, 0x10, 0xf, 0xb}}, {{6, 8, 9, 4}},      {{0xa, 2, 8, 0xb}},
     {{8, 0xf, 0x10, 0}}, {{9, 1, 0xd, 7}},    {{9, 6, 0xa, 4}},      {{2, 3, 0xa, 0x10}}, {{4, 5, 0xc, 0}},
     {{5, 0xb, 3, 0xd}},  {{0xf, 0x10, 7, 0}}, {{0xc, 1, 0xf, 3}},    {{5, 6, 7, 9}},      {{2, 9, 0xf, 6}},
     {{0, 1, 2, 3}},      {{0, 1, 2, 3}},      {{0x10, 8, 9, 4}},     {{0, 1, 0xa, 0xb}},  {{0, 5, 0xc, 6}},
     {{4, 8, 0xb, 0xd}},  {{1, 5, 0xc, 6}},    {{0, 1, 2, 3}},        {{0, 1, 2, 3}},      {{0, 1, 2, 3}}};
 
-void func_0208abf8(struct DogSoundEmitter *a0) {
-    s16 v1;
-    struct Unk02154300 *const v4 = &data_02154300;
-    u16 v7;
-    NNSSndSeqPlayer **v2;
+void ReleaseItemSound(struct DogSoundEmitter *emitter) {
+    s16 i;
+    struct ItemSoundWork *const work = &gItemSoundWork;
+    u16 slotBit;
+    NNSSndSeqPlayer **handle;
 
-    v1 = 0;
-    if (a0->mUnk_00 > 0) {
-        v2 = a0->mUnk_18;
+    i = 0;
+    if (emitter->mUnk_00 > 0) {
+        handle = emitter->mUnk_18;
         do {
-            v7 = 1 << v1;
-            if (v2) {
-                func_02070f88(v2, 0);
-                a0->mUnk_06 &= ~v7;
-                a0->mUnk_04 &= ~v7;
-                a0->mUnk_26 &= ~v7;
+            slotBit = 1 << i;
+            if (handle) {
+                func_02070f88(handle, 0);
+                emitter->mUnk_06 &= ~slotBit;
+                emitter->mUnk_04 &= ~slotBit;
+                emitter->mUnk_26 &= ~slotBit;
             }
-            v1++;
-            v2++;
-        } while (v1 < a0->mUnk_00);
+            i++;
+            handle++;
+        } while (i < emitter->mUnk_00);
     }
     func_0208d26c(0);
     func_020916f4();
-    if (data_0215422c.mUnk_2c != 0) {
-        func_02088f38();
+    if (gSoundWork.mIsRecordingVoice != 0) {
+        StopVoiceRecording();
     } else if (data_02154350.mUnk_40 == 0) {
-        data_02154300.mUnk_00 = -1;
+        gItemSoundWork.mRecordKind = -1;
     } else {
         func_0208deb4(0x41, 0x5a);
     }
-    v4->mUnk_10 = 0;
-    v4->mUnk_24 = 0;
-    v4->mUnk_28 = 0;
-    v4->mUnk_2c = 0;
-    data_02154300.mUnk_06 = -1;
+    work->mMicBuffer = NULL;
+    work->mIsHeldSoundOn = 0;
+    work->mHeldValue = 0;
+    work->mHeldFrames = 0;
+    gItemSoundWork.mUnk_06 = -1;
     func_02091138(-1);
-    func_02089ccc(a0);
+    ReleaseEmitterPlayers(emitter);
 }
 
-void func_0208aa98(s32 a0) {
-    struct DogObject *v8;
-    s16 v7;
-    s16 v5;
-    struct Unk02097cdcB *v4;
-    s32 v3;
-    NNSSndHeap *v2;
-    s32 v1;
+void SetPianoInstrument(s32 instrument) {
+    struct DogObject *dog;
+    s16 dogIndex;
+    s16 i;
+    struct Unk02097cdcB *voiceBuffer;
+    s32 groupNo;
+    NNSSndHeap *subHeap;
+    s32 set;
 
-    v1 = a0;
-    v2 = data_0215422c.mUnk_04;
-    if (v1 == 4 && func_02088ecc() == 0 && data_0215422c.mUnk_30 == 0) {
-        v1 = 5;
+    set = instrument;
+    subHeap = gSoundWork.mSubHeap;
+    if (set == 4 && IsVoiceRecorded() == 0 && gSoundWork.mUsePartnerVoice == 0) {
+        set = 5;
     }
-    v3 = data_02129414[v1];
-    data_02154300.mUnk_02 = v1;
-    func_02089248();
-    func_0207306c(v3, v2);
-    if (v3 == 0x65) {
-        v4 = NNS_SndHeapAlloc(data_0215422c.mUnk_04, 0x13950, 0, 0, 0);
-        func_02097cac(v4, func_02088f64(), 0x4e, 0, 0xd, 1);
-        func_02098bac(func_02088f64(), 0x4e, 1);
+    groupNo = data_02129414[set];
+    gItemSoundWork.mPianoInstrument = set;
+    ResetSoundSubHeap();
+    func_0207306c(groupNo, subHeap);
+    if (groupNo == 0x65) {
+        voiceBuffer = NNS_SndHeapAlloc(gSoundWork.mSubHeap, 0x13950, 0, 0, 0);
+        func_02097cac(voiceBuffer, GetActiveVoice(), 0x4e, 0, 0xd, 1);
+        func_02098bac(GetActiveVoice(), 0x4e, 1);
     }
-    for (v5 = 0; v5 < 6; v5++) {
-        func_02090454(v5 + 0x1f, 1, 0);
+    for (i = 0; i < 6; i++) {
+        func_02090454(i + 0x1f, 1, 0);
     }
-    func_020907d0(v1 + 0x1f, 1);
+    func_020907d0(set + 0x1f, 1);
     func_0209114c();
-    for (v7 = 0; v7 < 3; v7++) {
-        v8 = GetDogObject(v7);
-        if (v8 != 0 && func_02035250(v8) == 0 && func_02027050(v8) == 0) {
-            func_02091e84(v8);
+    for (dogIndex = 0; dogIndex < 3; dogIndex++) {
+        dog = GetDogObject(dogIndex);
+        if (dog != NULL && func_02035250(dog) == 0 && func_02027050(dog) == 0) {
+            func_02091e84(dog);
         }
     }
 }
 
-void func_0208aa80(struct DogSoundEmitter *a0, s32 a1, s32 a2, s32 a3) {
-    a0->mUnk_50[a1] = a2;
-    a0->mUnk_68[a1] = -0x80000001;
-    a0->mUnk_74[a1] = a3;
+void SetDogSoundAnim(struct DogSoundEmitter *emitter, s32 track, s32 animId, s32 isReversed) {
+    emitter->mUnk_50[track] = animId;
+    emitter->mUnk_68[track] = -0x80000001;
+    emitter->mUnk_74[track] = isReversed;
 }
 
-void func_0208a824(struct DogSoundEmitter *a0, Vec3 *a1, s32 *a2, s32 a3) {
-    s32 v1;
-    const struct Unk0208a824B *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+// Plays the sound events of one animation track, a different track each frame
+void UpdateDogAnimSound(struct DogSoundEmitter *emitter, Vec3 *pos, s32 *animFrames, s32 volumeIndex) {
+    s32 track;
+    const struct AnimSoundTrack *soundTrack;
+    s32 prevFrame;
+    s32 eventIndex;
+    s32 lastIndex;
 
-    v1 = data_0215422c.mUnk_1a;
-    a0->mUnk_26 = a3;
+    track = gSoundWork.mAnimTrackIndex;
+    emitter->mUnk_26 = volumeIndex;
     {
-        const struct Unk0212c9dc *v6 = &data_0212c9dc[(u16) a0->mUnk_50[v1]];
+        const struct DogAnimData *animData = &data_0212c9dc[(u16) emitter->mUnk_50[track]];
 
-        v2 = v6->mUnk_0c[v1];
+        soundTrack = animData->mSoundTracks[track];
     }
-    if (v2) {
-        v3 = a0->mUnk_68[v1];
-        if (v3 == -0x80000001) {
-            if (a0->mUnk_74[v1] == 0) {
-                v4 = 0;
-                if (a2[v1] > v2->mUnk_04[0].mUnk_04) {
-                    v5 = v2->mUnk_00 - 1;
+    if (soundTrack) {
+        prevFrame = emitter->mUnk_68[track];
+        if (prevFrame == -0x80000001) {
+            if (emitter->mUnk_74[track] == 0) {
+                eventIndex = 0;
+                if (animFrames[track] > soundTrack->mEvents[0].mEventFrameIndex) {
+                    lastIndex = soundTrack->mCount - 1;
                     do {
-                        v4++;
-                    } while (v4 <= v5 && a2[v1] > v2->mUnk_04[v4].mUnk_04);
+                        eventIndex++;
+                    } while (eventIndex <= lastIndex &&
+                             animFrames[track] > soundTrack->mEvents[eventIndex].mEventFrameIndex);
                 }
             } else {
-                v4 = v2->mUnk_00 - 1;
-                if (a2[v1] < v2->mUnk_04[v4].mUnk_04) {
+                eventIndex = soundTrack->mCount - 1;
+                if (animFrames[track] < soundTrack->mEvents[eventIndex].mEventFrameIndex) {
                     do {
-                        v4--;
-                    } while (v4 >= 0 && a2[v1] < v2->mUnk_04[v4].mUnk_04);
+                        eventIndex--;
+                    } while (eventIndex >= 0 && animFrames[track] < soundTrack->mEvents[eventIndex].mEventFrameIndex);
                 }
             }
         } else {
-            v4 = a0->mUnk_5c[v1];
-            if (a0->mUnk_74[v1] == 0) {
-                if (a2[v1] < v3 && v4 != 0) {
-                    while (v4 < v2->mUnk_00) {
-                        func_0208a56c(a0, v2->mUnk_04[v4].mUnk_00);
-                        v4++;
+            eventIndex = emitter->mUnk_5c[track];
+            if (emitter->mUnk_74[track] == 0) {
+                if (animFrames[track] < prevFrame && eventIndex != 0) {
+                    while (eventIndex < soundTrack->mCount) {
+                        PlayDogSound(emitter, soundTrack->mEvents[eventIndex].mSoundIndex);
+                        eventIndex++;
                     }
-                    v4 = 0;
+                    eventIndex = 0;
                 }
-                if (v4 < v2->mUnk_00) {
-                    if (a2[v1] > v2->mUnk_04[v4].mUnk_04) {
+                if (eventIndex < soundTrack->mCount) {
+                    if (animFrames[track] > soundTrack->mEvents[eventIndex].mEventFrameIndex) {
                         do {
-                            func_0208a56c(a0, v2->mUnk_04[v4].mUnk_00);
-                            v4++;
-                        } while (v4 <= v2->mUnk_00 - 1 && a2[v1] > v2->mUnk_04[v4].mUnk_04);
+                            PlayDogSound(emitter, soundTrack->mEvents[eventIndex].mSoundIndex);
+                            eventIndex++;
+                        } while (eventIndex <= soundTrack->mCount - 1 &&
+                                 animFrames[track] > soundTrack->mEvents[eventIndex].mEventFrameIndex);
                     }
                 }
             } else {
-                if (a2[v1] > v3 && v4 != v2->mUnk_00 - 1) {
-                    while (v4 >= 0) {
-                        func_0208a56c(a0, v2->mUnk_04[v4].mUnk_00);
-                        v4--;
+                if (animFrames[track] > prevFrame && eventIndex != soundTrack->mCount - 1) {
+                    while (eventIndex >= 0) {
+                        PlayDogSound(emitter, soundTrack->mEvents[eventIndex].mSoundIndex);
+                        eventIndex--;
                     }
-                    v4 = v2->mUnk_00 - 1;
+                    eventIndex = soundTrack->mCount - 1;
                 }
-                if (v4 >= 0) {
-                    if (a2[v1] < v2->mUnk_04[v4].mUnk_04) {
+                if (eventIndex >= 0) {
+                    if (animFrames[track] < soundTrack->mEvents[eventIndex].mEventFrameIndex) {
                         do {
-                            func_0208a56c(a0, v2->mUnk_04[v4].mUnk_00);
-                            v4--;
-                        } while (v4 >= 0 && a2[v1] < v2->mUnk_04[v4].mUnk_04);
+                            PlayDogSound(emitter, soundTrack->mEvents[eventIndex].mSoundIndex);
+                            eventIndex--;
+                        } while (eventIndex >= 0 &&
+                                 animFrames[track] < soundTrack->mEvents[eventIndex].mEventFrameIndex);
                     }
                 }
             }
         }
-        a0->mUnk_5c[v1] = v4;
-        a0->mUnk_68[v1] = a2[v1];
+        emitter->mUnk_5c[track] = eventIndex;
+        emitter->mUnk_68[track] = animFrames[track];
     }
-    func_020911e8(a0);
-    func_02089e28(a0, a1);
+    func_020911e8(emitter);
+    UpdateDogSound(emitter, pos);
 }
 
-s32 func_0208a7b8(s32 a0) {
-    struct Unk0214d750B *v1;
-    struct RTCTime *v2;
+// Picks one of the 4 voices of a breed by the clock
+s32 PickDogBreedVoice(s32 breed) {
+    struct Unk0214d750B *clock;
+    struct RTCTime *time;
 
-    v1 = data_0214d750;
-    v2 = &v1->mUnk_2c;
-    return data_021293b0[a0]
-        .mUnk_00[(s16) (u16) ((u32) ((v2->mSecond + (v1->mUnk_2c.mHour + v2->mMinute)) * 0x10dcd + 1 << 0x10) >> 0x1e)];
+    clock = data_0214d750;
+    time = &clock->mUnk_2c;
+    return gDogBreedVoices[breed].mVoices[(
+        s16) (u16) ((u32) ((time->mSecond + (clock->mUnk_2c.mHour + time->mMinute)) * 0x10dcd + 1 << 0x10) >> 0x1e)];
 }
 
-void func_0208a664(void *a0, s32 a1, struct DogSaveData *a2) {
-    struct DogSoundEmitter *v9;
-    const u8 *v2;
-    s16 v6;
+void InitDogSound(void *emitterData, s32 dogIndex, struct DogSaveData *saveData) {
+    struct DogSoundEmitter *emitter;
+    const u8 *soundSet;
+    s16 i;
 
-    v9 = a0;
-    v9->mUnk_24 = a1;
-    v9->mUnk_80 = -1;
-    v9->mUnk_84 = 0;
-    v9->mUnk_88 = 0;
-    v9->mUnk_8a = 0x10;
-    v9->mUnk_2a = 0;
-    v2 = &data_0212938c[a2->mUnk_66 << 1];
-    for (v6 = 0; v6 < 3; v6++) {
-        v9->mUnk_50[v6] = 0;
-        v9->mUnk_68[v6] = -0x80000001;
-        v9->mUnk_5c[v6] = 0;
-        v9->mUnk_74[v6] = 0;
+    emitter = emitterData;
+    emitter->mUnk_24 = dogIndex;
+    emitter->mUnk_80 = -1;
+    emitter->mUnk_84 = 0;
+    emitter->mUnk_88 = 0;
+    emitter->mUnk_8a = 0x10;
+    emitter->mUnk_2a = 0;
+    soundSet = &gDogSoundSets[saveData->mUnk_66 << 1];
+    for (i = 0; i < 3; i++) {
+        emitter->mUnk_50[i] = 0;
+        emitter->mUnk_68[i] = -0x80000001;
+        emitter->mUnk_5c[i] = 0;
+        emitter->mUnk_74[i] = 0;
     }
-    for (v6 = 0; v6 < 3; v6++) {
-        v9->mUnk_38[v6] = 0;
-        v9->mUnk_2c[v6] = 0;
+    for (i = 0; i < 3; i++) {
+        emitter->mUnk_38[i] = 0;
+        emitter->mUnk_2c[i] = 0;
     }
-    func_0207306c(v2[0], data_0215422c.mUnk_00);
-    func_02089348(2);
-    func_02070b98(a1, a2->mDriftStats[10]);
-    func_02070b98(a1 + 4, 0x1000 - a2->mScale << 0xb >> 0x10);
-    v9->mUnk_00 = 3;
-    for (v6 = 0; v6 < v9->mUnk_00; v6++) {
-        func_02070efc(&v9->mUnk_18[v6]);
-        v9->mUnk_12[v6] = 0;
-        v9->mUnk_0c[v6] = v2[1];
+    func_0207306c(soundSet[0], gSoundWork.mHeap);
+    SaveSoundHeapLevel(2);
+    func_02070b98(dogIndex, saveData->mDriftStats[10]);
+    func_02070b98(dogIndex + 4, 0x1000 - saveData->mScale << 0xb >> 0x10);
+    emitter->mUnk_00 = 3;
+    for (i = 0; i < emitter->mUnk_00; i++) {
+        func_02070efc(&emitter->mUnk_18[i]);
+        emitter->mUnk_12[i] = 0;
+        emitter->mUnk_0c[i] = soundSet[1];
     }
-    v9->mUnk_04 = 0;
-    v9->mUnk_06 = 0;
-    v9->mUnk_08 = 0;
-    v9->mUnk_0a = 0;
-    v9->mUnk_44.x = 0;
-    v9->mUnk_44.y = 0;
-    v9->mUnk_44.z = 0;
+    emitter->mUnk_04 = 0;
+    emitter->mUnk_06 = 0;
+    emitter->mUnk_08 = 0;
+    emitter->mUnk_0a = 0;
+    emitter->mUnk_44.x = 0;
+    emitter->mUnk_44.y = 0;
+    emitter->mUnk_44.z = 0;
 }
 
-const s16 data_02129378[10] = {0x78, 0x7f, 0x6e, 0x64, 0x5f, 0x64, 0x69, 0x5a, 0x5f, 0};
-u16 data_0213ce90 = 0xf;
+const s16 gDogAnimVolumes[10] = {0x78, 0x7f, 0x6e, 0x64, 0x5f, 0x64, 0x69, 0x5a, 0x5f, 0};
+u16 gDogTrackMask = 0xf;
 
-s32 func_0208a56c(struct DogSoundEmitter *a0, s32 a1) {
-    s32 v2;
-    s16 v3;
-    u16 v4;
+s32 PlayDogSound(struct DogSoundEmitter *emitter, s32 soundIndex) {
+    s32 slot;
+    s16 i;
+    u16 slotBit;
 
     if (func_020969e4() != -0xb) {
-        v2 = 0xff;
-        for (v3 = 0; v3 < a0->mUnk_00; v3++) {
-            if (a0->mUnk_18[v3] != 0 && a1 == a0->mUnk_12[v3]) {
-                v2 = v3;
-                func_02070f88(&a0->mUnk_18[v3], 0);
+        slot = 0xff;
+        for (i = 0; i < emitter->mUnk_00; i++) {
+            if (emitter->mUnk_18[i] != NULL && soundIndex == emitter->mUnk_12[i]) {
+                slot = i;
+                func_02070f88(&emitter->mUnk_18[i], 0);
                 break;
             }
         }
-        if (v2 == 0xff) {
-            v2 = func_02089d60(a0);
+        if (slot == 0xff) {
+            slot = AllocEmitterPlayer(emitter);
         }
-        if (v2 != -1) {
-            a0->mUnk_12[v2] = a1;
-            v4 = 1 << v2;
-            a0->mUnk_08 |= v4;
-            a0->mUnk_2c[v2] = 0;
-            a0->mUnk_38[v2] = 0;
-            a0->mUnk_2a &= ~v4;
+        if (slot != -1) {
+            emitter->mUnk_12[slot] = soundIndex;
+            slotBit = 1 << slot;
+            emitter->mUnk_08 |= slotBit;
+            emitter->mUnk_2c[slot] = 0;
+            emitter->mUnk_38[slot] = 0;
+            emitter->mUnk_2a &= ~slotBit;
         }
-        return v2;
+        return slot;
     }
     return -1;
 }
 
-s32 func_0208a53c(struct DogSoundEmitter *a0, s32 a1, s32 a2) {
-    s32 v1;
+s32 PlayDogSoundPitch(struct DogSoundEmitter *emitter, s32 soundIndex, s32 pitch) {
+    s32 slot;
 
-    v1 = func_0208a56c(a0, a1);
-    if (v1 != -1) {
-        a0->mUnk_38[v1] = a2;
+    slot = PlayDogSound(emitter, soundIndex);
+    if (slot != -1) {
+        emitter->mUnk_38[slot] = pitch;
     }
-    return v1;
+    return slot;
 }
 
-s32 func_0208a418(struct DogSoundEmitter *a0, s32 a1) {
-    s16 v2;
-    u16 v4;
-    s32 v5;
+s32 PlayDogSoundLoop(struct DogSoundEmitter *emitter, s32 soundIndex) {
+    s16 i;
+    u16 slotBit;
+    s32 slot;
 
     if (func_020969e4() != -0xb) {
-        for (v2 = 0; v2 < a0->mUnk_00; v2++) {
-            v4 = 1 << v2;
-            if ((a0->mUnk_04 & v4) != 0 && a1 == a0->mUnk_12[v2] && a0->mUnk_18[v2] != 0) {
-                a0->mUnk_06 |= v4;
-                return v2;
+        for (i = 0; i < emitter->mUnk_00; i++) {
+            slotBit = 1 << i;
+            if ((emitter->mUnk_04 & slotBit) != 0 && soundIndex == emitter->mUnk_12[i] && emitter->mUnk_18[i] != NULL) {
+                emitter->mUnk_06 |= slotBit;
+                return i;
             }
         }
-        v5 = func_02089d60(a0);
-        if (v5 == -1) {
-            return v5;
+        slot = AllocEmitterPlayer(emitter);
+        if (slot == -1) {
+            return slot;
         }
-        a0->mUnk_12[v5] = a1;
-        v4 = 1 << v5;
-        a0->mUnk_04 |= v4;
-        a0->mUnk_06 |= v4;
-        a0->mUnk_08 |= v4;
-        a0->mUnk_2c[v5] = 0;
-        a0->mUnk_38[v5] = 0;
-        a0->mUnk_2a &= ~v4;
-        return v5;
+        emitter->mUnk_12[slot] = soundIndex;
+        slotBit = 1 << slot;
+        emitter->mUnk_04 |= slotBit;
+        emitter->mUnk_06 |= slotBit;
+        emitter->mUnk_08 |= slotBit;
+        emitter->mUnk_2c[slot] = 0;
+        emitter->mUnk_38[slot] = 0;
+        emitter->mUnk_2a &= ~slotBit;
+        return slot;
     }
     return -1;
 }
 
-s32 func_0208a3cc(struct DogSoundEmitter *a0, s32 a1, s32 a2) {
-    s32 v1;
+s32 PlayDogSoundLoopValue(struct DogSoundEmitter *emitter, s32 soundIndex, s32 value) {
+    s32 slot;
 
-    v1 = func_0208a418(a0, a1);
-    if (v1 == -1) {
-        return v1;
+    slot = PlayDogSoundLoop(emitter, soundIndex);
+    if (slot == -1) {
+        return slot;
     }
-    a0->mUnk_2c[v1] = a2;
-    a0->mUnk_2a |= (1 << v1);
-    return v1;
+    emitter->mUnk_2c[slot] = value;
+    emitter->mUnk_2a |= (1 << slot);
+    return slot;
 }
 
-s32 func_0208a2b4(struct DogSoundEmitter *a0, s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+s32 PlayDogEventSound(struct DogSoundEmitter *emitter, s32 eventValue, s32 value) {
+    s32 hasValue;
+    s32 soundIndex;
+    s32 slot;
 
-    a0->mUnk_28 = a1;
-    v1 = 0;
-    switch (a1) {
+    emitter->mUnk_28 = eventValue;
+    hasValue = 0;
+    switch (eventValue) {
         case -2:
-            v2 = 0x30;
+            soundIndex = 0x30;
             break;
         case 0x35:
-            v2 = 0x31;
-            v1 = 1;
+            soundIndex = 0x31;
+            hasValue = 1;
             break;
         case 0x36:
         case 0x37:
-            v2 = 0x32;
-            v1 = 1;
+            soundIndex = 0x32;
+            hasValue = 1;
             break;
         case 0x38:
         case 0x39:
-            v2 = 0x35;
-            v1 = 1;
+            soundIndex = 0x35;
+            hasValue = 1;
             break;
         case 0x3a:
-            v2 = 0x33;
+            soundIndex = 0x33;
             break;
         case 0x3b:
-            v2 = 0x34;
+            soundIndex = 0x34;
             break;
         default:
             return -1;
     }
-    if (v2 == -1) {
+    if (soundIndex == -1) {
         return -1;
     }
-    if (v1 != 0) {
-        v3 = func_0208a56c(a0, v2);
-        if (v3 == -1) {
-            return v3;
+    if (hasValue != 0) {
+        slot = PlayDogSound(emitter, soundIndex);
+        if (slot == -1) {
+            return slot;
         }
-        a0->mUnk_2c[v3] = a2;
-        a0->mUnk_2a |= (1 << v3);
-        return v3;
+        emitter->mUnk_2c[slot] = value;
+        emitter->mUnk_2a |= (1 << slot);
+        return slot;
     }
-    return func_0208a56c(a0, v2);
+    return PlayDogSound(emitter, soundIndex);
 }
 
-void func_02089e28(struct DogSoundEmitter *a0, Vec3 *a1) {
-    s32 v10;
-    s32 v11;
-    u32 v6;
-    u16 v9;
-    s16 v7;
-    NNSSndSeqPlayer **v8;
-    s32 v1;
-    s16 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v12;
+void UpdateDogSound(struct DogSoundEmitter *emitter, Vec3 *pos) {
+    s32 soundIndex;
+    s32 volume;
+    u32 distance;
+    u16 slotBit;
+    s16 i;
+    NNSSndSeqPlayer **handle;
+    s32 focusDog;
+    s16 variable;
+    s32 nearDistance;
+    s32 farDistance;
+    s32 hasDistance;
+    s32 state;
 
-    v3 = data_02129424[data_0215422c.mUnk_18].mUnk_04;
-    v4 = data_02129424[data_0215422c.mUnk_18].mUnk_05;
-    v5 = 0;
-    v12 = func_020969e4();
-    if (a1) {
-        a0->mUnk_44 = *a1;
+    nearDistance = data_02129424[gSoundWork.mAreaId].mUnk_04;
+    farDistance = data_02129424[gSoundWork.mAreaId].mUnk_05;
+    hasDistance = 0;
+    state = func_020969e4();
+    if (pos) {
+        emitter->mUnk_44 = *pos;
     }
-    for (v7 = 0; v7 < a0->mUnk_00; v7++) {
-        v8 = &a0->mUnk_18[v7];
-        v10 = a0->mUnk_12[v7];
-        v9 = 1 << v7;
-        if (v12 == -0xb) {
-            func_02070f88(v8, 0xa);
-            a0->mUnk_04 &= ~v9;
-            a0->mUnk_2a &= ~v9;
+    for (i = 0; i < emitter->mUnk_00; i++) {
+        handle = &emitter->mUnk_18[i];
+        soundIndex = emitter->mUnk_12[i];
+        slotBit = 1 << i;
+        if (state == -0xb) {
+            func_02070f88(handle, 0xa);
+            emitter->mUnk_04 &= ~slotBit;
+            emitter->mUnk_2a &= ~slotBit;
         } else {
-            if (a0->mUnk_04 != 0 && (a0->mUnk_04 & v9) && !(a0->mUnk_06 & v9)) {
-                func_02070f88(v8, 0);
-                a0->mUnk_04 &= ~v9;
-                a0->mUnk_2a &= ~v9;
+            if (emitter->mUnk_04 != 0 && (emitter->mUnk_04 & slotBit) && !(emitter->mUnk_06 & slotBit)) {
+                func_02070f88(handle, 0);
+                emitter->mUnk_04 &= ~slotBit;
+                emitter->mUnk_2a &= ~slotBit;
             }
-            if (a0->mUnk_08 & v9) {
-                s16 v13 = a0->mUnk_24;
-                if (v5 == 0) {
-                    v6 = func_02089c5c(a1);
-                    v5 = 1;
+            if (emitter->mUnk_08 & slotBit) {
+                s16 dogIndex = emitter->mUnk_24;
+                if (hasDistance == 0) {
+                    distance = ComputeSoundDistance(pos);
+                    hasDistance = 1;
                 }
-                if (v6 < (u32) v4) {
-                    if (a0->mUnk_12[v7] >= 0x44) {
-                        NNS_SndArcPlayerStartSeqArc(v8, a0->mUnk_0c[v7], v10);
+                if (distance < (u32) farDistance) {
+                    if (emitter->mUnk_12[i] >= 0x44) {
+                        NNS_SndArcPlayerStartSeqArc(handle, emitter->mUnk_0c[i], soundIndex);
                     } else {
-                        NNS_SndArcPlayerStartSeqArcEx(v8, v13, -1, -1, a0->mUnk_0c[v7], v10);
-                        if (a0->mUnk_38[v7] != 0) {
-                            func_02070dac(v8, data_0213ce90, a0->mUnk_38[v7]);
+                        NNS_SndArcPlayerStartSeqArcEx(handle, dogIndex, -1, -1, emitter->mUnk_0c[i], soundIndex);
+                        if (emitter->mUnk_38[i] != 0) {
+                            func_02070dac(handle, gDogTrackMask, emitter->mUnk_38[i]);
                         }
                     }
-                    NNS_SndPlayerWriteVariable(v8, 8, v13);
+                    NNS_SndPlayerWriteVariable(handle, 8, dogIndex);
                 }
-                a0->mUnk_08 ^= v9;
+                emitter->mUnk_08 ^= slotBit;
             }
         }
-        if (*v8 != 0) {
-            v1 = -1;
+        if (*handle != NULL) {
+            focusDog = -1;
             if (gDogManager) {
-                v1 = GetFocusDogIndex();
+                focusDog = GetFocusDogIndex();
             }
-            if ((1 << v10) & 0x0e460007) {
-                v11 = data_02129378[a0->mUnk_26];
+            if ((1 << soundIndex) & 0x0e460007) {
+                volume = gDogAnimVolumes[emitter->mUnk_26];
             } else {
-                v11 = 0x7f;
+                volume = 0x7f;
             }
-            if (v1 != -1 && a0->mUnk_24 != v1) {
-                v11 >>= 1;
+            if (focusDog != -1 && emitter->mUnk_24 != focusDog) {
+                volume >>= 1;
             }
-            if (v5 == 0) {
-                v6 = func_02089c5c(a1);
-                v5 = 1;
+            if (hasDistance == 0) {
+                distance = ComputeSoundDistance(pos);
+                hasDistance = 1;
             }
-            if (v6 > v3) {
-                if (v6 < v4) {
-                    v11 = v11 * (s32) (v4 - v6) / (v4 - v3);
+            if (distance > nearDistance) {
+                if (distance < farDistance) {
+                    volume = volume * (s32) (farDistance - distance) / (farDistance - nearDistance);
                 } else {
-                    v11 = 0;
-                    func_02070f88(v8, v11);
-                    if (a0->mUnk_04 & v9) {
-                        a0->mUnk_04 ^= v9;
+                    volume = 0;
+                    func_02070f88(handle, volume);
+                    if (emitter->mUnk_04 & slotBit) {
+                        emitter->mUnk_04 ^= slotBit;
                     }
                 }
             }
-            if (a0->mUnk_2a & v9) {
-                switch (v10) {
+            if (emitter->mUnk_2a & slotBit) {
+                switch (soundIndex) {
                     case 0x25:
-                        if (a0->mUnk_2c[v7] == 0) {
-                            NNS_SndPlayerWriteVariable(v8, 7, 0x5a);
+                        if (emitter->mUnk_2c[i] == 0) {
+                            NNS_SndPlayerWriteVariable(handle, 7, 0x5a);
                         } else {
-                            NNS_SndPlayerWriteVariable(v8, 7, 0x7f);
+                            NNS_SndPlayerWriteVariable(handle, 7, 0x7f);
                         }
                         break;
                     case 0x31:
                     case 0x32:
                     case 0x35:
-                        v2 = (a0->mUnk_2c[v7] >> 5) + 0x40;
-                        if (v2 > 0x7f) {
-                            v2 = 0x7f;
+                        variable = (emitter->mUnk_2c[i] >> 5) + 0x40;
+                        if (variable > 0x7f) {
+                            variable = 0x7f;
                         }
-                        NNS_SndPlayerWriteVariable(v8, 0xd, v2);
+                        NNS_SndPlayerWriteVariable(handle, 0xd, variable);
                         break;
                 }
             }
-            if (v10 >= 0x29 && v10 <= 0x2e && v11 < 0x1e) {
-                func_02070f88(v8, 0);
+            if (soundIndex >= 0x29 && soundIndex <= 0x2e && volume < 0x1e) {
+                func_02070f88(handle, 0);
             } else {
-                NNS_SndPlayerSetVolume(v8, v11);
-                func_02070d7c(v8, data_0213ce90, func_02089c24(a1));
+                NNS_SndPlayerSetVolume(handle, volume);
+                func_02070d7c(handle, gDogTrackMask, ComputeSoundPan(pos));
             }
         }
-        if ((a0->mUnk_0a & v9) && *v8 == 0) {
-            a0->mUnk_0a &= ~v9;
-            a0->mUnk_2a &= ~v9;
+        if ((emitter->mUnk_0a & slotBit) && *handle == NULL) {
+            emitter->mUnk_0a &= ~slotBit;
+            emitter->mUnk_2a &= ~slotBit;
         }
     }
-    a0->mUnk_06 = 0;
+    emitter->mUnk_06 = 0;
     if (data_02154350.mUnk_100 == 0) {
         return;
     }
-    func_0208c2e4(func_02027f68(GetDogObject(a0->mUnk_24), 7));
+    SetMusicTrackMix(func_02027f68(GetDogObject(emitter->mUnk_24), 7));
 }
 
-void func_02089e1c(struct DogSoundEmitter *a0) {
-    func_02089ccc(a0);
+void ReleaseDogSound(struct DogSoundEmitter *emitter) {
+    ReleaseEmitterPlayers(emitter);
 }
 
-void func_02089dd0(void) {
-    if ((u16) (data_0215422c.mUnk_18 + 0xffe3) > 1) {
+void RestoreAreaHeapLevel(void) {
+    if ((u16) (gSoundWork.mAreaId + 0xffe3) > 1) {
         return;
     }
-    func_0208927c(3);
+    RestoreSoundHeapLevel(3);
 }
 
-s32 func_02089d60(void *a0) {
-    struct DogSoundEmitter *v5;
-    s16 v2;
-    u16 v3;
+s32 AllocEmitterPlayer(void *emitterData) {
+    struct DogSoundEmitter *emitter;
+    s16 i;
+    u16 slotBit;
 
-    v5 = a0;
-    for (v2 = 0; v2 < v5->mUnk_00; v2++) {
-        v3 = 1 << v2;
-        if (v5->mUnk_18[v2] == 0 && (v5->mUnk_0a & v3) == 0) {
-            v5->mUnk_0a |= v3;
-            return v2;
+    emitter = emitterData;
+    for (i = 0; i < emitter->mUnk_00; i++) {
+        slotBit = 1 << i;
+        if (emitter->mUnk_18[i] == NULL && (emitter->mUnk_0a & slotBit) == 0) {
+            emitter->mUnk_0a |= slotBit;
+            return i;
         }
     }
     return -1;
 }
 
-s32 func_02089d38(struct SoundEmitter *a0, s32 a1, s32 a2) {
-    func_02070f18(a1, a2, 0);
+s32 StopItemSound(struct SoundEmitter *emitter, s32 seqArcNo, s32 index) {
+    func_02070f18(seqArcNo, index, 0);
     return -1;
 }
 
-void func_02089ccc(struct DogSoundEmitter *a0) {
-    s16 v1;
-    NNSSndSeqPlayer **v2;
+void ReleaseEmitterPlayers(struct DogSoundEmitter *emitter) {
+    s16 i;
+    NNSSndSeqPlayer **handle;
 
-    v1 = 0;
-    if (a0->mUnk_00 > 0) {
-        v2 = a0->mUnk_18;
+    i = 0;
+    if (emitter->mUnk_00 > 0) {
+        handle = emitter->mUnk_18;
         do {
-            if (*v2 != 0) {
-                func_02070f88(v2, 0);
+            if (*handle != NULL) {
+                func_02070f88(handle, 0);
             }
-            v1++;
-            v2++;
-        } while (v1 < a0->mUnk_00);
+            i++;
+            handle++;
+        } while (i < emitter->mUnk_00);
     }
-    a0->mUnk_00 = 0;
+    emitter->mUnk_00 = 0;
 }
 
-static inline s32 func_02089c5c_inline(s32 a0) {
-    return a0 >> 0xc;
+static inline s32 DropFractionBits_inline(s32 value) {
+    return value >> 0xc;
 }
 
-s32 func_02089c5c(Vec3 *a0) {
-    s32 v1;
-    s32 v2;
+s32 ComputeSoundDistance(Vec3 *pos) {
+    s32 x;
+    s32 z;
 
-    if (a0) {
-        v1 = func_02089c5c_inline(a0->x);
-        v2 = func_02089c5c_inline(a0->z);
+    if (pos) {
+        x = DropFractionBits_inline(pos->x);
+        z = DropFractionBits_inline(pos->z);
         reg_CP_SQRTCNT = 0;
-        *(vu32 *) &reg_CP_SQRT_PARAM = v1 * v1 + v2 * v2;
+        *(vu32 *) &reg_CP_SQRT_PARAM = x * x + z * z;
         while ((reg_CP_SQRTCNT & REG_CP_SQRTCNT_BUSY_MASK) != 0) {
         }
         while ((reg_CP_SQRTCNT & REG_CP_SQRTCNT_BUSY_MASK) != 0) {
@@ -1624,20 +1645,20 @@ s32 func_02089c5c(Vec3 *a0) {
 
 enum func_02089c24_inline_enum { func_02089c24_inline_enum_0, func_02089c24_inline_enum_1 };
 
-s32 func_02089c24(Vec3 *a0) {
-    s32 v1;
-    enum func_02089c24_inline_enum a;
+s32 ComputeSoundPan(Vec3 *pos) {
+    s32 pan;
+    enum func_02089c24_inline_enum minPan;
 
-    if (a0) {
-        a = (enum func_02089c24_inline_enum)((s8) (-0x80));
-        v1 = -(a0->x >> 0xa);
-        if (v1 < -0x80) {
-            return a;
+    if (pos) {
+        minPan = (enum func_02089c24_inline_enum)((s8) (-0x80));
+        pan = -(pos->x >> 0xa);
+        if (pan < -0x80) {
+            return minPan;
         }
-        if (v1 > 0x7f) {
-            v1 = 0x7f;
+        if (pan > 0x7f) {
+            pan = 0x7f;
         }
-        return v1;
+        return pan;
     }
     return 0;
 }

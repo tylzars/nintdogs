@@ -23,7 +23,7 @@ u32 data_0213d1ac = 0x9c40;
 s8 *data_02154e20;
 struct Unk020978b8B data_02154e24;
 s8 *data_02154e28;
-struct Unk02097a2c *data_02154e2c;
+struct WaveData *data_02154e2c;
 s32 data_02154e30;
 s32 data_02154e34;
 s32 data_02154e38;
@@ -76,7 +76,7 @@ static inline s32 func_02098c60_inline(u32 a0) {
     return 0;
 }
 
-void func_020992dc(struct Unk02097a2c *a0, struct Unk02154228 *a1, s32 a2, s32 a3) {
+void func_020992dc(struct WaveData *a0, struct VoiceClip *a1, s32 a2, s32 a3) {
     u32 i;
     s8 *p;
     s8 *q;
@@ -90,8 +90,8 @@ void func_020992dc(struct Unk02097a2c *a0, struct Unk02154228 *a1, s32 a2, s32 a
     if (!a1) {
         return;
     }
-    p = a0->mUnk_0c;
-    q = (s8 *) &a1->mUnk_0c;
+    p = a0->mSamples;
+    q = (s8 *) &a1->mDecoderState;
     func_02099544((s32) a1);
     v1 = a2 & ~1;
     data_02154e48 = 1;
@@ -244,14 +244,14 @@ void func_02098c60(u32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     if (v8 >= data_0213d1ac) {
         v8 = data_0213d1ac;
     }
-    func_02097b58(a1, (struct Unk02097a2c *) a0, v5, v8, 0);
+    func_02097b58(a1, (struct WaveData *) a0, v5, v8, 0);
     data_0213d1a8 = v7 + 2;
     if (data_0213d1a8 >= 0x28) {
         data_0213d1a8 = 0x28;
     }
     data_02154e34 = data_0213d1a8 * (data_0213d1ac / 0x28) - (a4 & ~1);
     data_02154e30 = a1;
-    data_02154e2c = (struct Unk02097a2c *) a0;
-    func_02097a2c((struct Unk02097a2c *) a0, 0, 0, 0x1f40, 0, data_0213d1ac / 0x64 * 0x64 - (a4 & ~1));
+    data_02154e2c = (struct WaveData *) a0;
+    func_02097a2c((struct WaveData *) a0, 0, 0, 0x1f40, 0, data_0213d1ac / 0x64 * 0x64 - (a4 & ~1));
     func_02098c60_inline2(a0, a2, a3, 0x3c);
 }

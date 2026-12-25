@@ -199,7 +199,7 @@ void InitTrainingScreen(s32 category) {
     SetConsoleMainOamBuffer(mainOam);
     SetConsoleSubOamBuffer(subOam);
     InitTrainingBook(heap, (s16) category);
-    func_020893f8(4);
+    StartScreenSound(4);
     func_020058f0();
 }
 

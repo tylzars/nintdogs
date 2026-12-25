@@ -56,140 +56,141 @@
 #include "code_02071988.h"
 #include "code_02072190.h"
 
-NNSSndArc data_02154270;
+NNSSndArc gSoundArc;
 
 enum func_02089c24_inline_enum { func_02089c24_inline_enum_0, func_02089c24_inline_enum_1 };
 
-static inline void func_02089a4c_inline(s32 a0) {
-    struct SndHeapLevels *v1;
-    void *v2;
+static inline void SaveHeapLevel_inline(s32 level) {
+    struct SndHeapLevels *levels;
+    void *heap;
 
-    v2 = data_0215422c.mUnk_00;
-    v1 = &data_0215422c.mUnk_08;
-    v1->mStateLevels[a0] = NNS_SndHeapSaveState(v2);
-    v1->mTopLevel = a0;
+    heap = gSoundWork.mHeap;
+    levels = &gSoundWork.mUnk_08;
+    levels->mStateLevels[level] = NNS_SndHeapSaveState(heap);
+    levels->mTopLevel = level;
 }
 
-void func_02089a4c(struct Unk0207d42cB **a0) {
-    NNSSndHeap *v1;
-    void *v2;
-    s16 v3;
-    struct Unk0215422c *v4;
+void InitSound(struct Unk0207d42cB **parentHeap) {
+    NNSSndHeap *heapBuffer;
+    void *subHeapBuffer;
+    s16 i;
+    struct SoundWork *work;
 
-    v4 = &data_0215422c;
-    v1 = func_020038a8(a0, 0xa0000);
-    v2 = func_020038a8(a0, 0x1b800);
+    work = &gSoundWork;
+    heapBuffer = func_020038a8(parentHeap, 0xa0000);
+    subHeapBuffer = func_020038a8(parentHeap, 0x1b800);
     NNS_SndInit();
-    v4->mUnk_00 = NNS_SndHeapCreate(v1, 0xa0000);
-    v4->mUnk_04 = NNS_SndHeapCreate(v2, 0x1b800);
-    ArcInit(&data_02154270, "/Audio/sound_data.sdat", v4->mUnk_00, 0);
-    NNS_SndArcPlayerSetup(v4->mUnk_00);
-    data_02154228 = NNS_SndHeapAlloc(v1, 0x4e38, 0, 0, 0);
-    data_02154224 = NNS_SndHeapAlloc(v1, 0x4e38, 0, 0, 0);
-    func_02072340(v4->mUnk_04);
-    ArcInit(&data_02154270, "/Audio/sound_data.sdat", v4->mUnk_04, 0);
-    NNS_SndArcPlayerSetup(v4->mUnk_04);
-    v4->mUnk_14 = NNS_SndHeapSaveState(v4->mUnk_04);
-    v4->mUnk_16 = -1;
-    for (v3 = 0; v3 < 5; v3++) {
-        v4->mUnk_08.mStateLevels[v3] = -1;
+    work->mHeap = NNS_SndHeapCreate(heapBuffer, 0xa0000);
+    work->mSubHeap = NNS_SndHeapCreate(subHeapBuffer, 0x1b800);
+    ArcInit(&gSoundArc, "/Audio/sound_data.sdat", work->mHeap, 0);
+    NNS_SndArcPlayerSetup(work->mHeap);
+    gVoice = NNS_SndHeapAlloc(heapBuffer, 0x4e38, 0, 0, 0);
+    gPartnerVoice = NNS_SndHeapAlloc(heapBuffer, 0x4e38, 0, 0, 0);
+    func_02072340(work->mSubHeap);
+    ArcInit(&gSoundArc, "/Audio/sound_data.sdat", work->mSubHeap, 0);
+    NNS_SndArcPlayerSetup(work->mSubHeap);
+    work->mBaseHeapLevel = NNS_SndHeapSaveState(work->mSubHeap);
+    work->mSeqHeapLevel = -1;
+    for (i = 0; i < 5; i++) {
+        work->mUnk_08.mStateLevels[i] = -1;
     }
-    v4->mUnk_18 = 0;
-    v4->mUnk_1a = 0;
-    v4->mUnk_1c = 0;
-    func_02070efc(&v4->mUnk_20);
-    v4->mUnk_24 = 0;
-    v4->mUnk_28 = 0;
-    v4->mUnk_2c = 0;
-    v4->mUnk_30 = 0;
-    v4->mUnk_34 = 0;
-    v4->mUnk_38 = 0;
-    v4->mUnk_3c = 0;
-    data_0215422c.mUnk_3e = -1;
-    data_0215422c.mUnk_40 = 0;
+    work->mAreaId = 0;
+    work->mAnimTrackIndex = 0;
+    work->mIsMuted = 0;
+    func_02070efc(&work->mScreenOffPlayer);
+    work->mScreenOffDogIndex = 0;
+    work->mIsVoiceRecorded = 0;
+    work->mIsRecordingVoice = 0;
+    work->mUsePartnerVoice = 0;
+    work->mIsVoiceErased = 0;
+    work->mIsChimeLocked = 0;
+    work->mChimeFrames = 0;
+    gSoundWork.mScreenSoundKind = -1;
+    gSoundWork.mUnk_40 = 0;
     func_0208e408();
     func_02090c1c();
-    func_0208c130();
+    InitItemSound();
     func_02091590();
     func_02091b4c();
     func_020927e0();
-    func_0207306c(0x1b, v4->mUnk_00);
-    func_02089a4c_inline(0);
+    func_0207306c(0x1b, work->mHeap);
+    SaveHeapLevel_inline(0);
 }
 
-static inline void func_02089348_inline(s32 a0) {
-    struct SndHeapLevels *v1;
-    void *v2;
+static inline void SoundSaveHeapLevel_inline(s32 level) {
+    struct SndHeapLevels *levels;
+    void *heap;
 
-    v2 = data_0215422c.mUnk_00;
-    v1 = &data_0215422c.mUnk_08;
-    v1->mStateLevels[a0] = NNS_SndHeapSaveState(v2);
-    v1->mTopLevel = a0;
+    heap = gSoundWork.mHeap;
+    levels = &gSoundWork.mUnk_08;
+    levels->mStateLevels[level] = NNS_SndHeapSaveState(heap);
+    levels->mTopLevel = level;
 }
 
-void func_02089a24(s32 a0, void *a1) {
-    if (a0 == 0xff) {
+void LoadSoundGroup(s32 groupNo, void *heap) {
+    if (groupNo == 0xff) {
         return;
     }
-    func_0207306c(a0, a1);
+    func_0207306c(groupNo, heap);
 }
 
-void func_02089640(s32 a0) {
-    s32 v1;
-    s32 v2;
-    void *v3;
-    NNSSndHeap *v4;
+// Loads the sound groups of an area; a few areas also start music here
+void LoadAreaSound(s32 areaId) {
+    s32 areaBit;
+    s32 groupNo;
+    void *heap;
+    NNSSndHeap *subHeap;
 
-    v2 = data_02129424[a0].mUnk_00;
-    v1 = 1 << a0;
-    v3 = data_0215422c.mUnk_00;
-    v4 = data_0215422c.mUnk_04;
+    groupNo = data_02129424[areaId].mUnk_00;
+    areaBit = 1 << areaId;
+    heap = gSoundWork.mHeap;
+    subHeap = gSoundWork.mSubHeap;
     func_02071988(0);
-    data_0215422c.mUnk_18 = a0;
-    func_02070b98(7, (s16) a0);
-    func_020721a0(data_0215422c.mUnk_04, data_0215422c.mUnk_14);
-    data_0215422c.mUnk_16 = -1;
+    gSoundWork.mAreaId = areaId;
+    func_02070b98(7, (s16) areaId);
+    func_020721a0(gSoundWork.mSubHeap, gSoundWork.mBaseHeapLevel);
+    gSoundWork.mSeqHeapLevel = -1;
     func_0208fd08(0x64);
-    data_02154300.mUnk_00 = -1;
-    data_02154300.mUnk_06 = -1;
-    data_0215422c.mUnk_3e = -1;
+    gItemSoundWork.mRecordKind = -1;
+    gItemSoundWork.mUnk_06 = -1;
+    gSoundWork.mScreenSoundKind = -1;
     data_02154350.mUnk_10c = 0;
-    func_0208927c(0);
-    if ((u32) a0 <= 0x16 && (v1 & 0x7fff00) != 0) {
-        if (v2 != 0xff) {
-            func_0207306c(v2, v4);
+    RestoreSoundHeapLevel(0);
+    if ((u32) areaId <= 0x16 && (areaBit & 0x7fff00) != 0) {
+        if (groupNo != 0xff) {
+            func_0207306c(groupNo, subHeap);
         }
-        if ((v1 & 0x1f00) != 0 || (v1 & 0x7c0000) != 0) {
-            func_0207306c(0x37, v3);
-        } else if ((v1 & 0x3e000) != 0) {
-            if (data_0215422c.mUnk_40 != 0) {
+        if ((areaBit & 0x1f00) != 0 || (areaBit & 0x7c0000) != 0) {
+            func_0207306c(0x37, heap);
+        } else if ((areaBit & 0x3e000) != 0) {
+            if (gSoundWork.mUnk_40 != 0) {
                 func_0208e084(0x26, 0x7f, 0);
-                func_0207306c(0x3d, v3);
+                func_0207306c(0x3d, heap);
             } else {
-                func_0207306c(0x37, v3);
+                func_0207306c(0x37, heap);
             }
         }
     } else {
-        if (a0 == 0x18) {
-            func_0207306c(0x4a, v4);
+        if (areaId == 0x18) {
+            func_0207306c(0x4a, subHeap);
             func_0208efcc();
         }
-        if (v2 != 0xff) {
-            func_0207306c(v2, v3);
+        if (groupNo != 0xff) {
+            func_0207306c(groupNo, heap);
         }
     }
-    if (a0 == 0x1c) {
-        func_020719e8(NNS_SndHeapAlloc(v3, 0x1400, 0, 0, 0), 0x1400, 0, 0x7d00, 0x3f);
-    } else if ((v1 & 0x42100) != 0 || a0 == 6) {
-        func_020719e8(NNS_SndHeapAlloc(v3, 0xc00, 0, 0, 0), 0xc00, 0, 0x7d00, 0x32);
-    } else if ((v1 & 0x3e000) != 0) {
-        func_020719e8(NNS_SndHeapAlloc(v3, 0x1800, 0, 0, 0), 0x1800, 0, 0x7d00, 0x37);
-    } else if ((v1 & 0x7c0000) != 0) {
-        func_020719e8(NNS_SndHeapAlloc(v3, 0x1000, 0, 0, 0), 0x1000, 0, 0x7d00, 0x3c);
+    if (areaId == 0x1c) {
+        func_020719e8(NNS_SndHeapAlloc(heap, 0x1400, NULL, NULL, 0), 0x1400, 0, 0x7d00, 0x3f);
+    } else if ((areaBit & 0x42100) != 0 || areaId == 6) {
+        func_020719e8(NNS_SndHeapAlloc(heap, 0xc00, NULL, NULL, 0), 0xc00, 0, 0x7d00, 0x32);
+    } else if ((areaBit & 0x3e000) != 0) {
+        func_020719e8(NNS_SndHeapAlloc(heap, 0x1800, NULL, NULL, 0), 0x1800, 0, 0x7d00, 0x37);
+    } else if ((areaBit & 0x7c0000) != 0) {
+        func_020719e8(NNS_SndHeapAlloc(heap, 0x1000, NULL, NULL, 0), 0x1000, 0, 0x7d00, 0x3c);
     }
-    func_02089348_inline(1);
-    func_0208eea4(a0, 1);
-    switch (a0) {
+    SoundSaveHeapLevel_inline(1);
+    func_0208eea4(areaId, 1);
+    switch (areaId) {
         case 0x1c:
             func_0208e084(0x1c, 0x7f, 0);
             break;
@@ -213,60 +214,61 @@ void func_02089640(s32 a0) {
         case 6:
         case 7:
         case 0x1f:
-            data_0215422c.mUnk_40 = 0;
+            gSoundWork.mUnk_40 = 0;
             break;
         case 0x18:
-            data_0215422c.mUnk_40 = 1;
+            gSoundWork.mUnk_40 = 1;
             break;
     }
 }
 
-void func_020893f8(s32 a0) {
-    u32 v2;
+// Sets up the sound of one of five screens, chosen by kind
+void StartScreenSound(s32 kind) {
+    u32 hour;
 
-    data_0215422c.mUnk_3e = a0;
+    gSoundWork.mScreenSoundKind = kind;
     func_0208fd08(0x64);
-    data_02154300.mUnk_00 = -1;
-    data_02154300.mUnk_06 = -1;
+    gItemSoundWork.mRecordKind = -1;
+    gItemSoundWork.mUnk_06 = -1;
     data_02154350.mUnk_10c = 0;
-    switch (a0) {
+    switch (kind) {
         case 0:
-            func_0208927c(0);
-            data_0215422c.mUnk_18 = 0x1d;
+            RestoreSoundHeapLevel(0);
+            gSoundWork.mAreaId = 0x1d;
             func_0208e084(0x7d, 0x7f, 0);
             return;
         case 1:
-            func_0207306c(0x50, data_0215422c.mUnk_00);
+            func_0207306c(0x50, gSoundWork.mHeap);
             func_02070b98(9, -1);
             data_0215433c.mUnk_10 = 1;
             return;
         case 2:
-            func_0207306c(0x51, data_0215422c.mUnk_00);
+            func_0207306c(0x51, gSoundWork.mHeap);
             func_02070b98(9, -1);
             data_0215433c.mUnk_10 = 1;
             return;
         case 3:
-            v2 = data_0214d750->mUnk_2c.mHour;
-            func_020721a0(data_0215422c.mUnk_04, data_0215422c.mUnk_14);
-            data_0215422c.mUnk_16 = -1;
+            hour = data_0214d750->mUnk_2c.mHour;
+            func_020721a0(gSoundWork.mSubHeap, gSoundWork.mBaseHeapLevel);
+            gSoundWork.mSeqHeapLevel = -1;
             func_0208fd08(0x64);
-            func_0208927c(0);
-            func_0207306c(0x4f, data_0215422c.mUnk_00);
-            func_02089348_inline(1);
+            RestoreSoundHeapLevel(0);
+            func_0207306c(0x4f, gSoundWork.mHeap);
+            SoundSaveHeapLevel_inline(1);
             func_0208e084(0x17, 0x7f, 0x12c);
-            if (v2 >= 7 && v2 <= 0x13) {
+            if (hour >= 7 && hour <= 0x13) {
                 func_020906e8(0x44, 0, 0x7f, 0x3c);
                 return;
             }
             func_020906e8(0x44, 1, 0x7f, 0x3c);
             return;
         case 4:
-            func_020721a0(data_0215422c.mUnk_04, data_0215422c.mUnk_14);
-            data_0215422c.mUnk_16 = -1;
+            func_020721a0(gSoundWork.mSubHeap, gSoundWork.mBaseHeapLevel);
+            gSoundWork.mSeqHeapLevel = -1;
             func_0208fd08(0x64);
-            func_0208927c(0);
-            func_0207306c(0x52, data_0215422c.mUnk_00);
-            func_02089348_inline(1);
+            RestoreSoundHeapLevel(0);
+            func_0207306c(0x52, gSoundWork.mHeap);
+            SoundSaveHeapLevel_inline(1);
             func_020907d0(0x47, 0);
             func_0208e084(0x27, 0x7f, 0);
             return;
@@ -275,215 +277,218 @@ void func_020893f8(s32 a0) {
     }
 }
 
-void func_02089388(void) {
-    struct Unk0215422c *v1;
+void UpdateSound(void) {
+    struct SoundWork *work;
 
-    v1 = &data_0215422c;
+    work = &gSoundWork;
     func_0208d540();
     func_02090ac0();
     func_02091f0c();
-    v1->mUnk_1a++;
-    if (v1->mUnk_1a >= 3) {
-        v1->mUnk_1a = 0;
+    work->mAnimTrackIndex++;
+    if (work->mAnimTrackIndex >= 3) {
+        work->mAnimTrackIndex = 0;
     }
-    if (v1->mUnk_38 != 0 && (u32) (v1->mUnk_3c = v1->mUnk_3c + 1) > 0xe10) {
-        v1->mUnk_3c = 0;
-        v1->mUnk_38 = 0;
+    if (work->mIsChimeLocked != 0 && (u32) (work->mChimeFrames = work->mChimeFrames + 1) > 0xe10) {
+        work->mChimeFrames = 0;
+        work->mIsChimeLocked = 0;
     }
     NNS_SndMain();
 }
 
-s32 func_02089348(s32 a0) {
-    func_02089348_inline(a0);
+s32 SaveSoundHeapLevel(s32 level) {
+    SoundSaveHeapLevel_inline(level);
     return 1;
 }
 
-s32 func_0208927c(s32 a0) {
-    struct Unk0215422c *v3;
-    s16 *v1;
-    s32 v2;
+// Loads the newest sound heap state saved at or below the level
+BOOL RestoreSoundHeapLevel(s32 level) {
+    struct SoundWork *work;
+    s16 *levels;
+    s32 i;
 
-    v3 = &data_0215422c;
-    v1 = data_0215422c.mUnk_08.mStateLevels;
-    for (; a0 >= 0; a0--) {
-        if (v1[a0] != -1) {
-            func_020721a0(v3->mUnk_00, v1[a0]);
-            for (v2 = 0; v2 < a0; v2++) {
-                if (v1[v2] > v1[a0]) {
-                    v1[v2] = -1;
+    work = &gSoundWork;
+    levels = gSoundWork.mUnk_08.mStateLevels;
+    for (; level >= 0; level--) {
+        if (levels[level] != -1) {
+            func_020721a0(work->mHeap, levels[level]);
+            for (i = 0; i < level; i++) {
+                if (levels[i] > levels[level]) {
+                    levels[i] = -1;
                 }
             }
-            for (v2 = a0 + 1; v2 < 5; v2++) {
-                if (v1[v2] > v1[a0]) {
-                    v1[v2] = -1;
+            for (i = level + 1; i < 5; i++) {
+                if (levels[i] > levels[level]) {
+                    levels[i] = -1;
                 }
             }
-            return 1;
+            return TRUE;
         }
     }
+    return FALSE;
+}
+
+void ResetSoundSubHeap(void) {
+    func_020721a0(gSoundWork.mSubHeap, gSoundWork.mBaseHeapLevel);
+    gSoundWork.mSeqHeapLevel = -1;
+}
+
+s32 NopSound(void) {
     return 0;
 }
 
-void func_02089248(void) {
-    func_020721a0(data_0215422c.mUnk_04, data_0215422c.mUnk_14);
-    data_0215422c.mUnk_16 = -1;
+void StopBackgroundSounds(s32 fadeFrames) {
+    func_020903bc(fadeFrames);
+    func_0208df98(fadeFrames);
+    func_0208d26c(fadeFrames);
+    func_0208ecc4(fadeFrames);
+    func_02071988(fadeFrames);
 }
 
-s32 func_02089240(void) {
-    return 0;
-}
-
-void func_0208920c(s32 a0) {
-    func_020903bc(a0);
-    func_0208df98(a0);
-    func_0208d26c(a0);
-    func_0208ecc4(a0);
-    func_02071988(a0);
-}
-
-void func_02089150(s32 a0) {
-    s16 v1;
-    void *v2;
+void MuteSound(s32 fadeFrames) {
+    s16 i;
+    void *dog;
 
     if (gDogManager) {
-        for (v1 = 0; v1 < 3; v1++) {
-            v2 = GetDogObject(v1);
-            if (v2 != 0) {
-                data_02154350.mUnk_20 = GetDogSoundEmitter(v2)->mUnk_0c[0];
-                data_0215422c.mUnk_24 = v1;
+        for (i = 0; i < 3; i++) {
+            dog = GetDogObject(i);
+            if (dog != NULL) {
+                data_02154350.mUnk_20 = GetDogSoundEmitter(dog)->mUnk_0c[0];
+                gSoundWork.mScreenOffDogIndex = i;
                 break;
             }
         }
     }
     data_02154350.mUnk_10 = data_02154350.mUnk_0e;
-    func_0208dd94(0, a0);
-    func_0208cf5c(0, a0);
-    func_0208ed44(0, a0);
-    func_020902d0(a0);
-    data_0215422c.mUnk_1c = 1;
+    func_0208dd94(0, fadeFrames);
+    func_0208cf5c(0, fadeFrames);
+    func_0208ed44(0, fadeFrames);
+    func_020902d0(fadeFrames);
+    gSoundWork.mIsMuted = 1;
 }
 
-void func_020890f8(void) {
+void UnmuteSound(void) {
     func_0208dd94(data_02154350.mUnk_10, 0x3c);
     func_0208cf5c(0x64, 0x3c);
     func_0208ed44(0x7f, 0x3c);
     func_0209026c(0x3c);
-    data_0215422c.mUnk_1c = 0;
+    gSoundWork.mIsMuted = 0;
 }
 
-s32 func_02089098(void) {
-    NNSSndSeqPlayer **v1;
-    s32 v2;
+// Plays the sound of a dog while the screens are off
+s32 PlayScreenOffDogSound(void) {
+    NNSSndSeqPlayer **handle;
+    s32 player;
 
-    v1 = &data_0215422c.mUnk_20;
-    v2 = (s32) *v1;
-    if (v2 != 0) {
-        return v2;
+    handle = &gSoundWork.mScreenOffPlayer;
+    player = (s32) *handle;
+    if (player != 0) {
+        return player;
     }
     func_0208dd94(0, 0);
-    NNS_SndArcPlayerStartSeqArc(v1, data_02154350.mUnk_20, 0x14);
-    return NNS_SndPlayerWriteVariable(v1, 8, data_0215422c.mUnk_24);
+    NNS_SndArcPlayerStartSeqArc(handle, data_02154350.mUnk_20, 0x14);
+    return NNS_SndPlayerWriteVariable(handle, 8, gSoundWork.mScreenOffDogIndex);
 }
 
-s32 func_02089050(void) {
-    if (func_0208fe68() != 0 || data_0215422c.mUnk_20 != 0) {
-        return 1;
+BOOL IsScreenOffSoundPlaying(void) {
+    if (func_0208fe68() != 0 || gSoundWork.mScreenOffPlayer != NULL) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_02088fdc(s32 a0) {
-    struct Unk02154228 *v1;
+void StartVoiceRecording(s32 position) {
+    struct VoiceClip *voice;
 
-    v1 = data_02154228;
-    v1->mUnk_4e30 = 1;
-    func_020992dc(data_021542fc, v1, a0, data_02154350.mUnk_32 + 0x100);
-    func_0208ca4c(a0);
-    data_0215422c.mUnk_28 = 1;
-    data_0215422c.mUnk_2c = 1;
-    data_0215422c.mUnk_30 = 0;
-    data_0215422c.mUnk_34 = 0;
+    voice = gVoice;
+    voice->mIsRecorded = 1;
+    func_020992dc(gVoiceWave, voice, position, data_02154350.mUnk_32 + 0x100);
+    StartVoiceRecordSound(position);
+    gSoundWork.mIsVoiceRecorded = 1;
+    gSoundWork.mIsRecordingVoice = 1;
+    gSoundWork.mUsePartnerVoice = 0;
+    gSoundWork.mIsVoiceErased = 0;
 }
 
-struct Unk02154228 *func_02088fa4(void) {
-    if (data_0215422c.mUnk_28 != 0 || data_0215422c.mUnk_34 != 0) {
-        return data_02154228;
+struct VoiceClip *GetChangedVoice(void) {
+    if (gSoundWork.mIsVoiceRecorded != 0 || gSoundWork.mIsVoiceErased != 0) {
+        return gVoice;
     }
-    return 0;
+    return NULL;
 }
 
-struct Unk0215422c *func_02088f90(void) {
-    data_0215422c.mUnk_30 = 1;
-    return &data_0215422c;
+struct SoundWork *UsePartnerVoice(void) {
+    gSoundWork.mUsePartnerVoice = 1;
+    return &gSoundWork;
 }
 
-s32 func_02088f64(void) {
-    return data_0215422c.mUnk_30 != 0 ? (s32) data_02154224 : (s32) data_02154228;
+s32 GetActiveVoice(void) {
+    return gSoundWork.mUsePartnerVoice != 0 ? (s32) gPartnerVoice : (s32) gVoice;
 }
 
-void func_02088f38(void) {
+void StopVoiceRecording(void) {
     func_02099120();
-    func_0208ca3c();
-    data_0215422c.mUnk_2c = 0;
+    StopRecordSoundNow();
+    gSoundWork.mIsRecordingVoice = 0;
 }
 
-void func_02088ee4(void) {
-    struct Unk02154228 *v1;
+void EraseVoice(void) {
+    struct VoiceClip *voice;
 
-    v1 = data_02154228;
-    MI_CpuFill8(v1, 0, 0x4e30);
-    v1->mUnk_4e30 = 0;
-    data_0215422c.mUnk_28 = 0;
-    data_0215422c.mUnk_2c = 0;
-    data_0215422c.mUnk_34 = 1;
+    voice = gVoice;
+    MI_CpuFill8(voice, 0, 0x4e30);
+    voice->mIsRecorded = 0;
+    gSoundWork.mIsVoiceRecorded = 0;
+    gSoundWork.mIsRecordingVoice = 0;
+    gSoundWork.mIsVoiceErased = 1;
     func_02099630();
 }
 
-struct Unk02154228 *data_02154224;
-struct Unk02154228 *data_02154228;
-struct Unk0215422c data_0215422c;
+struct VoiceClip *gPartnerVoice;
+struct VoiceClip *gVoice;
+struct SoundWork gSoundWork;
 
-s32 func_02088ecc(void) {
-    return data_02154228->mUnk_4e30;
+s32 IsVoiceRecorded(void) {
+    return gVoice->mIsRecorded;
 }
 
-s32 func_02088e78(void) {
-    struct Unk02154228 *v1;
+BOOL PlayFriendInfoVoice(void) {
+    struct VoiceClip *voice;
 
-    v1 = data_02154224;
-    if (v1->mUnk_4e30 == 0) {
-        return 0;
+    voice = gPartnerVoice;
+    if (voice->mIsRecorded == 0) {
+        return FALSE;
     }
-    func_02098bac((u32) v1, 0x39, 1);
+    func_02098bac((u32) voice, 0x39, 1);
     func_0208ff8c(0x7d);
-    return 1;
+    return TRUE;
 }
 
-s32 func_02088e24(void) {
-    struct Unk02154228 *v1;
+BOOL PlayMessageVoice(void) {
+    struct VoiceClip *voice;
 
-    v1 = data_02154224;
-    if (v1->mUnk_4e30 == 0) {
-        return 0;
+    voice = gPartnerVoice;
+    if (voice->mIsRecorded == 0) {
+        return FALSE;
     }
-    func_02098bac((u32) v1, 0x39, 1);
+    func_02098bac((u32) voice, 0x39, 1);
     func_0208ff8c(0x7e);
-    return 1;
+    return TRUE;
 }
 
-void func_02088df0(void) {
+void StopPartnerVoice(void) {
     func_02070f18(0x13, 0x7d, 0x3c);
     func_02070f18(0x13, 0x7e, 0x3c);
 }
 
-s32 func_02088dd0(void) {
-    s32 v1;
+// Returns FALSE for 3600 frames after it last returned TRUE
+BOOL TryLockChime(void) {
+    s32 isNewLock;
 
-    if (data_0215422c.mUnk_38 != 0) {
-        v1 = 0;
+    if (gSoundWork.mIsChimeLocked != 0) {
+        isNewLock = FALSE;
     } else {
-        v1 = 1;
-        data_0215422c.mUnk_38 = v1;
+        isNewLock = TRUE;
+        gSoundWork.mIsChimeLocked = isNewLock;
     }
-    return v1;
+    return isNewLock;
 }

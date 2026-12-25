@@ -97,7 +97,7 @@ void func_020b2274(struct ItemObject *a0) {
         return;
     }
     func_020afbf4(a0);
-    func_0208b9c8(&a0->mSound, 6);
+    PlayItemSound(&a0->mSound, 6);
 }
 
 s32 func_020b2188(Vec3 *a0, s32 a1, Vec3 *a2, s32 a3) {

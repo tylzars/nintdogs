@@ -120,7 +120,7 @@ void func_02114ddc(void) {
         v3 = &gDogAcce->mArcFiles[v1];
         if (IsFileOpen_inline(&v3->mUnk_00)) {
             CancelFile(&v3->mUnk_00);
-            func_02087edc(&v3->mUnk_00);
+            FS_WaitAsync(&v3->mUnk_00);
         }
         v5 = v3->mUnk_4c;
         if (v5 != 0) {
@@ -230,7 +230,7 @@ void func_0211493c(void) {
             v9->mUnk_48 = (s32) v7->mArcNames[v8->mRequests[v2].mVariant];
             snprintf(b136, 0x40, gDogAcceNarcPathFormat, v9->mUnk_48);
             if (FS_OpenFile(&v9->mUnk_00, b136)) {
-                func_02087e80(v9, v9->mUnk_44 + 0x60, v9->mUnk_00.mProp.w.mUnk_08 - v9->mUnk_00.mProp.w.mUnk_04);
+                FS_ReadFileAsync(v9, v9->mUnk_44 + 0x60, v9->mUnk_00.mProp.w.mUnk_08 - v9->mUnk_00.mProp.w.mUnk_04);
             }
             gDogAcce->mModels[v2].mModelName = v7->mModelNames[gDogAcce->mRequests[v2].mVariant];
             v5 = gDogAcce->mSlots;
