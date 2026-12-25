@@ -1,4 +1,4 @@
-#include "hash_digest_and_scan_match.h"
+#include "Wireless/scan_game_info_match.h"
 #include "card_common_init.h"
 #include "wireless_scan_and_connect.h"
 

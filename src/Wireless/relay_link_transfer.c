@@ -1,5 +1,5 @@
-#include "ov007/code_0215c0c0.h"
-#include "ov007/code_0215b578.h"
+#include "Wireless/relay_link_transfer.h"
+#include "Wireless/peer_link_control.h"
 #include "Text/debug_text_screen.h"
 #include "memory_copy_fill_and_search.h"
 #include "block_transfer_child_receive.h"
@@ -12,9 +12,9 @@
 #include "block_transfer_bitmap_math.h"
 #include "block_transfer_own_id.h"
 #include "tick_counter_timer_reservation.h"
-#include "code_020c0ec0.h"
-#include "ov007/code_0215a0a0_ov007.h"
-#include "file_archive_access.h"
+#include "Wireless/block_p2p_transfer.h"
+#include "Wireless/relay_p2p_link_replies.h"
+#include "Wireless/wireless_session_driver.h"
 
 u8 gRelayBlockUserId[32] = "NintendogsBlockData";
 s64 gRelayBlockRequestTick = 0;

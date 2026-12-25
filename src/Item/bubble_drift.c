@@ -10,7 +10,7 @@
 #include "Field/field_state_control.h"
 #include "Field/time_of_day_light.h"
 #include "Item/item_object_manager.h"
-#include "code_02080f80.h"
+#include "Wireless/scan_data_ggid.h"
 
 static inline void RecreateBubbleEmitter_inline(struct ItemObject *item, s32 resourceId,
                                                 void (*callback)(struct ParticleEmitter *)) {

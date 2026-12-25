@@ -15,7 +15,7 @@
 #include "character_data_unpack.h"
 #include "System/startup_and_heap_calls.h"
 #include "Field/field_items_and_touch.h"
-#include "code_02080f80.h"
+#include "Wireless/scan_data_ggid.h"
 #include "Graphics/oam_cell_loading.h"
 
 struct CompeLogo *gCompeLogo;

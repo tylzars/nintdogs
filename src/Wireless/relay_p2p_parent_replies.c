@@ -1,8 +1,8 @@
-#include "ov007/code_0215a9cc.h"
+#include "Wireless/relay_p2p_parent_replies.h"
 #include "indication_and_port_callbacks.h"
 #include "wireless_disconnect_request.h"
-#include "hash_digest_and_scan_match.h"
-#include "ov007/code_0215b578.h"
+#include "Wireless/scan_game_info_match.h"
+#include "Wireless/peer_link_control.h"
 
 void ReceiveP2pPowerOffReply(WirelessMessage *reply) {
     if (FinishWirelessPowerOff(reply)) {

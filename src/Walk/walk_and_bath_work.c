@@ -1,5 +1,5 @@
 #include "Walk/walk_and_bath_work.h"
-#include "main/code_020e42f4.h"
+#include "Wireless/net_connect_states.h"
 #include "System/game_heap_helpers.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "Field/field_state_control.h"

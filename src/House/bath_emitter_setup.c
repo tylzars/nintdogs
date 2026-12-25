@@ -8,7 +8,7 @@
 #include "House/bath_wash_and_rinse.h"
 #include "particle_child_scale_anim.h"
 #include "Field/time_of_day_light.h"
-#include "code_02080f80.h"
+#include "Wireless/scan_data_ggid.h"
 
 s32 gBathParticleScale = 0x1800;
 

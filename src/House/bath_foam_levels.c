@@ -1,7 +1,7 @@
 #include "House/bath_foam_levels.h"
 #include "fixed_divide_and_inverse.h"
 #include "House/bath_rinse_marks.h"
-#include "code_02080f80.h"
+#include "Wireless/scan_data_ggid.h"
 
 static inline void SetBathPartEmitter(struct ParticleEmitter *emitter, s32 part, s32 level, s32 intervalScale,
                                       s32 intervalBase) {

@@ -16,7 +16,7 @@
 #include "Item/item_object_init.h"
 #include "Field/field_items_and_touch.h"
 #include "Camera/show_and_meet_cameras.h"
-#include "code_02080f80.h"
+#include "Wireless/scan_data_ggid.h"
 
 s16 gSpongeMinStylusMove = 4;
 s32 gSpongePlaneOffset = 0x1000;

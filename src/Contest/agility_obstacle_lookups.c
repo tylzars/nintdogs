@@ -3,7 +3,7 @@
 #include "Field/wander_box_geometry.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "particle_child_scale_anim.h"
-#include "code_02080f80.h"
+#include "Wireless/scan_data_ggid.h"
 
 s32 GetAgilityObstacleRadius(s32 kind, BOOL isWide) {
     s32 radius;

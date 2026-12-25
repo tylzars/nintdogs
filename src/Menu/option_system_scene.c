@@ -8,7 +8,7 @@
 #include "Graphics/cell_layout_geometry.h"
 #include "Menu/option_system_fades.h"
 #include "Trick/voice_recognizer.h"
-#include "code_020c089c.h"
+#include "Wireless/pictochat_scan.h"
 #include "System/overlay_and_font_loading.h"
 #include "System/lid_sleep.h"
 #include "Menu/console_scene_switching.h"

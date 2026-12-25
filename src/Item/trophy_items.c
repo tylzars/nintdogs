@@ -17,7 +17,7 @@
 #include "Field/time_of_day_light.h"
 #include "Field/field_state_control.h"
 #include "Item/jerky_treat_item.h"
-#include "code_02080f80.h"
+#include "Wireless/scan_data_ggid.h"
 #include "System/clock_and_touch.h"
 
 struct TrophyHeldParams gTrophyHeldParams = {{-1, 0, 0x19a, 0, 0, 0x334}};

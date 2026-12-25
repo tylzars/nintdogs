@@ -1,7 +1,7 @@
 #include "particle_child_emission.h"
 #include "particle_child_scale_anim.h"
 #include "fixed_divide_and_inverse.h"
-#include "code_02080f80.h"
+#include "Wireless/scan_data_ggid.h"
 
 u32 gSplRandomState;
 

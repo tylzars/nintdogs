@@ -1,8 +1,8 @@
 #pragma once
 
 #include "DogCamera/agility_view_setup.h"
-#include "code_020bd6c4.h"
-#include "code_020bde30.h"
+#include "Wireless/wireless_event_receivers.h"
+#include "Wireless/wireless_request_replies.h"
 
 static inline u16 StartNextWirelessMeasure_inline(u16 channel) {
     s32 allowed;

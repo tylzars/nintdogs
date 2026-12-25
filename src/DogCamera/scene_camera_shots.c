@@ -2,7 +2,7 @@
 #include "DogCamera/camera_dog_search.h"
 #include "DogCamera/dog_camera_idle_modes.h"
 #include "Camera/camera_editor_view.h"
-#include "code_020c089c.h"
+#include "Wireless/pictochat_scan.h"
 
 void SetupAllDogsCamera(void *camera) {
     RequestDogCameraState(camera, DOG_CAMERA_STATE_ALL_DOGS, -1, CAMERA_BLEND_DEFAULT);

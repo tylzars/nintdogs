@@ -1,5 +1,5 @@
 #include "particle_emitter_update.h"
-#include "code_02080f80.h"
+#include "Wireless/scan_data_ggid.h"
 #include "particle_child_emission.h"
 #include "particle_emitter_axes.h"
 #include "particle_alpha_texture_anim.h"

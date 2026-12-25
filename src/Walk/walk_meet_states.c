@@ -3,7 +3,7 @@
 #include "Text/message_file_loading.h"
 #include "System/overlay_and_font_loading.h"
 #include "Field/field_state_control.h"
-#include "main/code_020e8aac.h"
+#include "Wireless/net_play_run.h"
 #include "Menu/kept_button_slides.h"
 #include "Walk/npc_dog_messages.h"
 #include "Walk/walk_map_route.h"

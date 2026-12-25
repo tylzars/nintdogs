@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Camera/camera_view_compositions.h"
-#include "code_020bf57c.h"
+#include "Wireless/wireless_link_setup.h"
 
 #define WIRELESS_LINK_CHILD 3
 #define WIRELESS_LINK_PARENT 2

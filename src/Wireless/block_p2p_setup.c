@@ -1,9 +1,9 @@
-#include "code_020c1b80.h"
+#include "Wireless/block_p2p_setup.h"
 #include "DogCamera/scene_camera_shots.h"
 #include "System/game_heap_helpers.h"
 #include "System/debug_monitor.h"
 #include "DogCamera/agility_view_setup.h"
-#include "code_020c0ec0.h"
+#include "Wireless/block_p2p_transfer.h"
 
 UserGameInfo gBlockGameInfo;
 const ParentParameter gBlockParentParam = {

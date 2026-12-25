@@ -6,7 +6,7 @@
 #include "Field/field_state_control.h"
 #include "Field/time_of_day_light.h"
 #include "global_camera_base_transform.h"
-#include "code_02080f80.h"
+#include "Wireless/scan_data_ggid.h"
 #define DOG_EMITTER_SLOT_COUNT 7
 
 void ResetDogEmitterSlots(void *owner) {

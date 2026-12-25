@@ -20,7 +20,7 @@
 #include "Menu/owner_icon_scene.h"
 #include "Menu/option_birthday_fades.h"
 #include "Menu/dog_report_scene.h"
-#include "main/code_021228f4.h"
+#include "Wireless/friend_info_scene.h"
 #include "Menu/best_records_setup.h"
 #include "Shop/recycle_group_scene.h"
 #include "Hotel/dog_hotel_top_scene.h"

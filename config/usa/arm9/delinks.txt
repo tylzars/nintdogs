@@ -2578,12 +2578,12 @@ libs/NitroSDK/os/src/vram_lock_init_and_release.c:
     .bss        start:0x0215418c end:0x021541a4
 
 // provisional: file name and boundaries
-libs/NitroSDK/os/src/hash_digest_and_scan_match.c:
+src/Wireless/scan_game_info_match.c:
     complete
     .text       start:0x02080ed4 end:0x02080f80
 
 // provisional: file name and boundaries
-libs/NitroSDK/os/src/code_02080f80.c:
+src/Wireless/scan_data_ggid.c:
     complete
     .text       start:0x02080f80 end:0x02081118
     .rodata     start:0x0212930c end:0x02129310
@@ -3403,49 +3403,49 @@ src/DogCamera/agility_view_setup.c:
     .text       start:0x020bd3bc end:0x020bd6c4
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020bd6c4.c:
+src/Wireless/wireless_event_receivers.c:
     complete
     .text       start:0x020bd6c4 end:0x020bde30
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020bde30.c:
+src/Wireless/wireless_request_replies.c:
     complete
     .text       start:0x020bde30 end:0x020be950
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020be950.c:
+src/Wireless/wireless_link_control.c:
     complete
     .text       start:0x020be950 end:0x020bf57c
     .rodata     start:0x0212c5b8 end:0x0212c5c8
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020bf57c.c:
+src/Wireless/wireless_link_setup.c:
     complete
     .text       start:0x020bf57c end:0x020bf6a8
     .bss        start:0x02155660 end:0x02155664
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/file_archive_access.c:
+src/Wireless/wireless_session_driver.c:
     complete
     .text       start:0x020bf6a8 end:0x020c089c
     .data       start:0x021402d0 end:0x02140b9c
     .bss        start:0x02155664 end:0x02156ea0
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020c089c.c:
+src/Wireless/pictochat_scan.c:
     complete
     .text       start:0x020c089c end:0x020c0ec0
     .bss        start:0x02156ea0 end:0x02156ec0
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020c0ec0.c:
+src/Wireless/block_p2p_transfer.c:
     complete
     .text       start:0x020c0ec0 end:0x020c1b80
     .data       start:0x02140b9c end:0x02140bbc
     .bss        start:0x02156ec0 end:0x02156f0c
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020c1b80.c:
+src/Wireless/block_p2p_setup.c:
     complete
     .text       start:0x020c1b80 end:0x020c1ce0
     .rodata     start:0x0212c5c8 end:0x0212c608
@@ -3817,7 +3817,7 @@ src/System/lid_sleep.c:
     .bss        start:0x02159e68 end:0x02159e70
 
 // provisional: file name and boundaries
-src/main/code_020d5698.c:
+src/Wireless/wireless_block_exchange.c:
     complete
     .text       start:0x020d5698 end:0x020d5a70
 
@@ -3942,7 +3942,7 @@ src/Contest/contest_select_state.c:
     .text       start:0x020e410c end:0x020e42f4
 
 // provisional: file name and boundaries
-src/main/code_020e42f4.c:
+src/Wireless/net_connect_states.c:
     complete
     .text       start:0x020e42f4 end:0x020e4d5c
     .data       start:0x021445d8 end:0x021445dc
@@ -3958,7 +3958,7 @@ src/House/bath_field_states.c:
     .text       start:0x020e4f5c end:0x020e5504
 
 // provisional: file name and boundaries
-src/main/code_020e5504.c:
+src/Wireless/net_play_data.c:
     complete
     .text       start:0x020e5504 end:0x020e5984
 
@@ -4014,12 +4014,12 @@ src/Menu/option_and_entry_states.c:
     .data       start:0x021445e0 end:0x021445e4
 
 // provisional: file name and boundaries
-src/main/code_020e8504.c:
+src/Wireless/net_item_exchange_states.c:
     complete
     .text       start:0x020e8504 end:0x020e8aac
 
 // provisional: file name and boundaries
-src/main/code_020e8aac.c:
+src/Wireless/net_play_run.c:
     complete
     .text       start:0x020e8aac end:0x020e8bd4
     .bss        start:0x02159eb0 end:0x02159eb4
@@ -4865,13 +4865,13 @@ src/Menu/dog_info_setup.c:
     .data       start:0x0214baa8 end:0x0214bbac
 
 // provisional: file name and boundaries
-src/main/code_021228f4.c:
+src/Wireless/friend_info_scene.c:
     complete
     .text       start:0x021228f4 end:0x021232d0
     .data       start:0x0214bbac end:0x0214bcbc
 
 // provisional: file name and boundaries
-src/main/code_021232d0.c:
+src/Wireless/friend_info_cells.c:
     complete
     .text       start:0x021232d0 end:0x0212356c
     .rodata     start:0x02131a58 end:0x02131a80

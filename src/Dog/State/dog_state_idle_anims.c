@@ -2,7 +2,7 @@
 #include "Dog/Choice/dog_pose_end_choice.h"
 #include "Dog/State/dog_state_piano_queue.h"
 #include "Field/time_of_day_light.h"
-#include "code_02080f80.h"
+#include "Wireless/scan_data_ggid.h"
 #include "Field/wander_box_geometry.h"
 
 static inline BOOL TryDogSubPoseAction_inline(struct DogObject *dog, s32 subPose) {

@@ -12,7 +12,7 @@
 #include "Item/brush_item.h"
 #include "Field/field_items_and_touch.h"
 #include "Camera/show_and_meet_cameras.h"
-#include "code_02080f80.h"
+#include "Wireless/scan_data_ggid.h"
 
 s32 gBrushBMinHeight = 0x4cd;
 s32 gBrushAMinHeight = 0x1c3;

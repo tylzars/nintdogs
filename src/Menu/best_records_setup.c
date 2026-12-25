@@ -5,7 +5,7 @@
 #include "Menu/item_group_scene.h"
 #include "Menu/console_file_lookup.h"
 #include "Graphics/cell_layout_geometry.h"
-#include "main/code_021232d0.h"
+#include "Wireless/friend_info_cells.h"
 #include "Menu/best_records_scene.h"
 #include "Menu/best_records_text.h"
 #include "Menu/best_records_cells.h"

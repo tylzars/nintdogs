@@ -16,7 +16,7 @@
 #include "Field/time_of_day_light.h"
 #include "House/bath_body_washing.h"
 #include "global_camera_base_transform.h"
-#include "code_02080f80.h"
+#include "Wireless/scan_data_ggid.h"
 
 const Vec3 gBathPoint6Offsets[22] = {{0, -532, 512}, {0, 123, 246},  {0, -492, 369}, {0, -492, 369}, {0, -410, 410},
                                      {0, -410, 512}, {0, -61, 336},  {0, 41, 651},   {0, -696, 614}, {0, 82, 573},

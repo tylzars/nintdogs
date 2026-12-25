@@ -9,7 +9,7 @@
 #include "card_pullout_callback_set.h"
 #include "geometry_display_list_send.h"
 #include "Sound/sound_setup_and_voices.h"
-#include "code_020c089c.h"
+#include "Wireless/pictochat_scan.h"
 #include "Input/mic_and_key_input.h"
 #include "System/game_file_loading.h"
 #include "Text/message_file_loading.h"

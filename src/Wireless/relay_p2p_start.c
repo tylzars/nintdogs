@@ -1,10 +1,10 @@
-#include "ov007/code_0215ceb4.h"
-#include "ov007/code_0215d0ec.h"
+#include "Wireless/relay_p2p_start.h"
+#include "Wireless/relay_screen.h"
 #include "System/game_heap_helpers.h"
 #include "System/debug_monitor.h"
 #include "block_transfer_session.h"
-#include "ov007/code_0215b578.h"
-#include "ov007/code_0215c0c0.h"
+#include "Wireless/peer_link_control.h"
+#include "Wireless/relay_link_transfer.h"
 
 static inline u32 ComputeRelayBitmapSize(s32 blockSize) {
     u32 size;

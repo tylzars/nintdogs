@@ -1,8 +1,8 @@
-#include "code_020c089c.h"
+#include "Wireless/pictochat_scan.h"
 #include "DogCamera/agility_view_setup.h"
-#include "code_020bd6c4.h"
-#include "code_020c0ec0.h"
-#include "hash_digest_and_scan_match.h"
+#include "Wireless/wireless_event_receivers.h"
+#include "Wireless/block_p2p_transfer.h"
+#include "Wireless/scan_game_info_match.h"
 
 #define PICTOCHAT_SCAN_OFF 0
 #define PICTOCHAT_SCAN_WAIT 1

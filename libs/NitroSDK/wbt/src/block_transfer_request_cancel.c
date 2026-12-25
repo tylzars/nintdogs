@@ -1,7 +1,7 @@
 #include "block_transfer_request_cancel.h"
 #include "block_transfer_state_accessors.h"
 #include "card_enable_and_result.h"
-#include "code_020c0ec0.h"
+#include "Wireless/block_p2p_transfer.h"
 
 u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);

@@ -1,7 +1,7 @@
 #pragma once
 
-#include "ov007/code_0215a0a0_ov007.h"
-#include "file_archive_access.h"
+#include "Wireless/relay_p2p_link_replies.h"
+#include "Wireless/wireless_session_driver.h"
 
 // MeasureNextP2pChannel found no further allowed channel.
 #define P2P_NO_MORE_CHANNELS 0x16

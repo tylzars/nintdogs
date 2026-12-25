@@ -14,7 +14,7 @@
 #include "Field/time_of_day_light.h"
 #include "System/clock_and_touch.h"
 #include "Field/field_items_and_touch.h"
-#include "code_02080f80.h"
+#include "Wireless/scan_data_ggid.h"
 
 s8 gAgilityObstacleSkills[8] = {0, 0, 0, 1, 2, 3, 0, 0};
 Vec3 gAgilityTouchPlanePoint = {0, 0x2000, 0};

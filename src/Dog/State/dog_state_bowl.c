@@ -8,7 +8,7 @@
 #include "vector_add_subtract_dot.h"
 #include "global_camera_base_transform.h"
 #include "Camera/field_camera_control.h"
-#include "code_02080f80.h"
+#include "Wireless/scan_data_ggid.h"
 #include "Field/wander_box_geometry.h"
 
 static inline void CreateDogBowlEmitter_inline(struct DogObject *dog, s32 resource) {

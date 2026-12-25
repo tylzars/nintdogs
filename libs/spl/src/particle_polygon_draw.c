@@ -7,7 +7,7 @@
 #include "particle_rotate_y.h"
 #include "sin_cos_table.h"
 #include "registers.h"
-#include "code_02080f80.h"
+#include "Wireless/scan_data_ggid.h"
 
 s32 (*gSplPlaneDrawFunctions[2])() = {
     (s32(*)()) SPLUtil_DrawXYPlane,

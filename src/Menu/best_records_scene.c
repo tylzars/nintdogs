@@ -1,5 +1,5 @@
 #include "Menu/best_records_scene.h"
-#include "main/code_021232d0.h"
+#include "Wireless/friend_info_cells.h"
 #include "System/debug_monitor.h"
 #include "Sound/sound_effect_players.h"
 #include "color_blend_and_background_affine.h"

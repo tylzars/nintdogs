@@ -26,7 +26,7 @@
 #include "Text/message_file_lookup.h"
 #include "Text/message_file_loading.h"
 #include "Save/save_block_loading.h"
-#include "main/code_020d5698.h"
+#include "Wireless/wireless_block_exchange.h"
 #include "Field/field_state_control.h"
 #include "Contest/contest_logo_and_end.h"
 #include "Contest/agility_ranking.h"
@@ -39,7 +39,7 @@
 #include "Menu/kept_button_slides.h"
 #include "Walk/walk_map_route.h"
 #include "System/system_globals_setup.h"
-#include "main/code_020e5504.h"
+#include "Wireless/net_play_data.h"
 #include "Walk/walk_run_states.h"
 #include "Field/wander_box_geometry.h"
 

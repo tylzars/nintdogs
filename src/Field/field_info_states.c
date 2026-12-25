@@ -5,7 +5,7 @@
 #include "System/frame_loop_and_fading.h"
 #include "Input/key_state_and_streams.h"
 #include "Dog/dog_manager_and_behavior.h"
-#include "code_020c089c.h"
+#include "Wireless/pictochat_scan.h"
 #include "color_blend_and_background_affine.h"
 #include "Save/owner_profile_settings.h"
 #include "Field/field_state_control.h"

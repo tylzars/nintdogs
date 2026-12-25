@@ -1,7 +1,7 @@
 #pragma once
 
 #include "block_transfer_replies.h"
-#include "code_020be950.h"
+#include "Wireless/wireless_link_control.h"
 
 #define BLOCK_PACKET_SIZE 0x200
 

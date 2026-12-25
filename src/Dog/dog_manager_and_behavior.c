@@ -58,7 +58,7 @@
 #include "vector_add_subtract_dot.h"
 #include "global_camera_base_transform.h"
 #include "Field/field_items_and_touch.h"
-#include "code_02080f80.h"
+#include "Wireless/scan_data_ggid.h"
 #include "Dog/State/dog_state_idle_anims.h"
 
 #define DOG_EFFECT_NONE 0

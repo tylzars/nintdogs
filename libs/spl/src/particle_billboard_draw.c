@@ -4,7 +4,7 @@
 #include "particle_child_emission.h"
 #include "geometry_matrix_commands.h"
 #include "sin_cos_table.h"
-#include "code_02080f80.h"
+#include "Wireless/scan_data_ggid.h"
 
 void SPLDraw_Billboard(struct SPLManager *mgr, ParticleInstance *ptcl) {
     Vec3 viewPos;

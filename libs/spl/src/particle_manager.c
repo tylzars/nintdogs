@@ -1,5 +1,5 @@
 #include "particle_manager.h"
-#include "code_02080f80.h"
+#include "Wireless/scan_data_ggid.h"
 #include "particle_texture_bind.h"
 #include "card_rom_backup_access.h"
 #include "texture_and_clear_image_loading.h"

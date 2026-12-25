@@ -23,7 +23,7 @@
 #include "model_draw_single_shape.h"
 #include "Field/field_items_and_touch.h"
 #include "Camera/show_and_meet_cameras.h"
-#include "code_02080f80.h"
+#include "Wireless/scan_data_ggid.h"
 #include "Field/wander_box_geometry.h"
 
 const u8 gShowerWaterInName[16] = "shwater_in";

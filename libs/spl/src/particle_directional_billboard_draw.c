@@ -7,7 +7,7 @@
 #include "particle_child_emission.h"
 #include "sin_cos_table.h"
 #include "registers.h"
-#include "code_02080f80.h"
+#include "Wireless/scan_data_ggid.h"
 
 static inline void ComputeBillboardScaleAndPos(struct SPLManager *mgr, ParticleInstance *ptcl, s32 *scaleX, s32 *scaleY,
                                                s32 baseScale, Vec3 *pos) {

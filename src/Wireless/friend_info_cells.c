@@ -1,8 +1,8 @@
-#include "main/code_021232d0.h"
+#include "Wireless/friend_info_cells.h"
 #include "Save/friend_contest_records.h"
 #include "Graphics/cell_state_and_picking.h"
 #include "Graphics/cell_layout_geometry.h"
-#include "main/code_021228f4.h"
+#include "Wireless/friend_info_scene.h"
 #include "Menu/cell_slide_start.h"
 #include "Save/walk_hotel_friend_records.h"
 

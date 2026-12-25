@@ -14,7 +14,7 @@
 #include "Item/item_object_manager.h"
 #include "Field/field_state_control.h"
 #include "vector_add_subtract_dot.h"
-#include "code_02080f80.h"
+#include "Wireless/scan_data_ggid.h"
 #include "Field/wander_box_geometry.h"
 #include "Dog/State/dog_state_spot_bring.h"
 #include "Dog/State/dog_state_idle_anims.h"

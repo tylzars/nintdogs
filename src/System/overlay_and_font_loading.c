@@ -6,7 +6,7 @@
 #include "Shop/shop_screen.h"
 #include "Trick/training_book_screen.h"
 #include "Title/warning_screen.h"
-#include "ov007/code_0215d0ec.h"
+#include "Wireless/relay_screen.h"
 #include "Tool/wink_viewer.h"
 #include "Title/nintendo_logo_screen.h"
 #include "Tool/voice_graph_screen.h"

@@ -1,6 +1,6 @@
 #include "Item/brush_item_emitters.h"
 #include "particle_child_scale_anim.h"
-#include "code_02080f80.h"
+#include "Wireless/scan_data_ggid.h"
 #include "particle_draw_vram_alloc.h"
 #include "Dog/dog_brush_rub_test.h"
 #include "Item/brush_item.h"

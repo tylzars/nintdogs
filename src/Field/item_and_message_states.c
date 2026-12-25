@@ -10,7 +10,7 @@
 #include "Field/field_state_control.h"
 #include "Field/field_state_entry.h"
 #include "Field/field_item_return.h"
-#include "main/code_020e8aac.h"
+#include "Wireless/net_play_run.h"
 #include "House/home_field_states.h"
 #include "Contest/agility_map_scene.h"
 #include "Walk/walk_map_route.h"

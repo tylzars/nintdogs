@@ -11,7 +11,7 @@
 #include "Field/field_state_control.h"
 #include "Field/time_of_day_light.h"
 #include "Field/field_items_and_touch.h"
-#include "code_02080f80.h"
+#include "Wireless/scan_data_ggid.h"
 
 const s32 gRoadSceneryScrollRates[3] = {0x19a, 0x214, 0};
 const s32 gRoadModelSpacings[3] = {0x28000, 0x50000, 0x50000};

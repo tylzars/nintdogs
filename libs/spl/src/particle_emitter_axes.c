@@ -1,7 +1,7 @@
 #include "particle_emitter_axes.h"
 #include "short_vector_cross_product.h"
 #include "short_vector_dot_product.h"
-#include "code_02080f80.h"
+#include "Wireless/scan_data_ggid.h"
 
 void SPLAnim_ChildAlpha(ParticleInstance *ptcl, ParticleResource *res, s32 lifeRate) {
     s32 scaledAlpha;

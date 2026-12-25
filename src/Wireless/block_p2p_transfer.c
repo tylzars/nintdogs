@@ -1,4 +1,4 @@
-#include "code_020c0ec0.h"
+#include "Wireless/block_p2p_transfer.h"
 #include "block_transfer_child_receive.h"
 #include "block_transfer_parent_receive.h"
 #include "block_transfer_parent_send.h"
@@ -8,7 +8,7 @@
 #include "block_transfer_download_progress.h"
 #include "block_transfer_bitmap_math.h"
 #include "block_transfer_own_id.h"
-#include "code_02080f80.h"
+#include "Wireless/scan_data_ggid.h"
 #include "DogCamera/agility_view_setup.h"
 #include "tick_counter_timer_reservation.h"
 

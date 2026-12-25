@@ -113,6 +113,8 @@ PATH_COMPILERS = {
     "src/Text/text_box_drawing.c": "1.2/b56",
     "src/Text/text_box_pool.c": "1.2/b56",
     "src/Trick/training_book_pages.c": "1.2/b56",
+    "src/Wireless/scan_data_ggid.c": "1.2/base",
+    "src/Wireless/scan_game_info_match.c": "1.2/base",
 }
 # Flags from CC_FLAGS that sources under these paths must not get.
 PATH_DROP_FLAGS = {
@@ -135,6 +137,8 @@ PATH_DROP_FLAGS = {
     "libs/NitroSDK/pm/src/power_register_write.c": [],
     "libs/NitroSDK/pm/src/power_register_write_async.c": [],
     "libs/NitroSDK/pm/src/sleep_callback_add_delete.c": ["-avoid_byte strb"],
+    "src/Wireless/scan_data_ggid.c": ["-avoid_byte strb"],
+    "src/Wireless/scan_game_info_match.c": ["-avoid_byte strb"],
 }
 # Flags added for sources under these paths. A game with Thumb code: "src/": ["-thumb"], with an empty list for an
 # ARM-only folder or file. An ARM function inside a Thumb file can be written between `#pragma thumb off` and

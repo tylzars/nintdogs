@@ -1,6 +1,6 @@
 #include "particle_emitter_init.h"
 #include "particle_child_scale_anim.h"
-#include "code_02080f80.h"
+#include "Wireless/scan_data_ggid.h"
 
 void SPLUtil_SetTextureNop(void) {}
 

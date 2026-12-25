@@ -17,7 +17,7 @@
 #include "Field/time_of_day_light.h"
 #include "global_camera_base_transform.h"
 #include "Field/field_items_and_touch.h"
-#include "code_02080f80.h"
+#include "Wireless/scan_data_ggid.h"
 
 s16 gBubbleBurstScale;
 struct BubbleBurstPos gBubbleBurstPos;

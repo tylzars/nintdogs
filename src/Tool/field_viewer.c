@@ -20,7 +20,7 @@
 #include "vram_bank_assign.h"
 #include "System/startup_and_heap_calls.h"
 #include "System/system_globals_setup.h"
-#include "code_02080f80.h"
+#include "Wireless/scan_data_ggid.h"
 
 const u8 gSkyMaterialName[16] = "VRsky_a";
 Vec3s16 gFieldViewerAxisNegX = {-4096, 0, 0};

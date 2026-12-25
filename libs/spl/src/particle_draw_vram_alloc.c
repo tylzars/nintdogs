@@ -1,6 +1,6 @@
 #include "particle_draw_vram_alloc.h"
 #include "vector_length_and_normalize.h"
-#include "code_02080f80.h"
+#include "Wireless/scan_data_ggid.h"
 #include "particle_emitter_init.h"
 #include "particle_texture_bind.h"
 #include "particle_polygon_draw.h"

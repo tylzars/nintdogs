@@ -1,8 +1,8 @@
 #include "Wireless/wireless_measure_start.h"
 #include "indication_and_port_callbacks.h"
 #include "wireless_disconnect_request.h"
-#include "code_02080f80.h"
-#include "hash_digest_and_scan_match.h"
+#include "Wireless/scan_data_ggid.h"
+#include "Wireless/scan_game_info_match.h"
 
 void ReceiveWirelessPowerOffReply(WirelessMessage *result) {
     if (FinishWirelessPowerOff(result)) {

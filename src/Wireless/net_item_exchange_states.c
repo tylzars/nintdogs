@@ -1,4 +1,4 @@
-#include "main/code_020e8504.h"
+#include "Wireless/net_item_exchange_states.h"
 #include "Menu/option_and_entry_states.h"
 #include "System/game_heap_helpers.h"
 #include "System/frame_loop_and_fading.h"

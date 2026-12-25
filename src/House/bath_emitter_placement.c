@@ -4,7 +4,7 @@
 #include "House/bath_rinse_marks.h"
 #include "House/bath_wash_and_rinse.h"
 #include "particle_child_scale_anim.h"
-#include "code_02080f80.h"
+#include "Wireless/scan_data_ggid.h"
 
 void UpdateBathEmitter21(struct ParticleEmitter *emitter) {
     void *dog;
