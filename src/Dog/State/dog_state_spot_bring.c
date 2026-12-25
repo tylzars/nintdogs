@@ -9,7 +9,7 @@
 #include "Field/field_state_control.h"
 #include "global_camera_base_transform.h"
 #include "code_0208e824.h"
-#include "code_020a7924.h"
+#include "Item/item_object_init.h"
 #include "code_02006fd8.h"
 #include "Dog/dog_particle_emitters.h"
 #include "Field/wander_box_geometry.h"

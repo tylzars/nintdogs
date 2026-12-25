@@ -96,13 +96,13 @@ src/Dog/Enter/dog_enter_brushing.c:
     .text       start:0x02163474 end:0x02163980
 
 // provisional: file name and boundaries
-src/ov005/code_02163980.c:
+src/Item/sponge_item.c:
     complete
     .text       start:0x02163980 end:0x02164100
     .data       start:0x02165f10 end:0x02165f38
 
 // provisional: file name and boundaries
-src/ov005/code_02164100.c:
+src/Item/shower_item.c:
     complete
     .text       start:0x02164100 end:0x02164b18
     .rodata     start:0x02165e48 end:0x02165e68
@@ -110,13 +110,13 @@ src/ov005/code_02164100.c:
     .bss        start:0x02165fa8 end:0x02165fac
 
 // provisional: file name and boundaries
-src/ov005/code_02164b18.c:
+src/Item/brush_item.c:
     complete
     .text       start:0x02164b18 end:0x02165944
     .data       start:0x02165f70 end:0x02165fa0
     .bss        start:0x02165fac end:0x02165fc0
 
 // provisional: file name and boundaries
-src/ov005/code_02165944.c:
+src/Item/brush_item_emitters.c:
     complete
     .text       start:0x02165944 end:0x02165ce8

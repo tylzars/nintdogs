@@ -3,9 +3,9 @@
 #include "DogCamera/camera_dog_search.h"
 #include "DogCamera/dog_camera_requests.h"
 #include "DogCamera/item_state_camera.h"
-#include "code_020bc788.h"
+#include "Item/point_chain_physics.h"
 #include "DogCamera/disc_contest_camera.h"
-#include "code_020c348c.h"
+#include "Item/pot_flight.h"
 #include "DogCamera/dog_camera_update.h"
 #include "Camera/show_and_meet_cameras.h"
 

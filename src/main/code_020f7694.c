@@ -1,6 +1,6 @@
 #include "main/code_020f7694.h"
 #include "main/code_020f7be8.h"
-#include "code_020aa218.h"
+#include "Item/flying_disc_items.h"
 #include "main/code_020f8248.h"
 #include "Contest/contest_panel_cues.h"
 #include "main/code_020f94a4.h"
@@ -10,7 +10,7 @@
 #include "main/code_020e5be4.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "Field/field_state_control.h"
-#include "code_020a60fc.h"
+#include "Item/item_object_manager.h"
 #include "Contest/dog_show_cues.h"
 
 #define SCRIPT_BRANCH_BREED 4

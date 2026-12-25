@@ -8,7 +8,7 @@
 #include "Graphics/model_anim_blending.h"
 #include "main/code_020c6858.h"
 #include "Graphics/material_animation_setup.h"
-#include "ov004/code_0216c22c.h"
+#include "Item/lead_and_collar.h"
 #include "vram_bank_assign.h"
 #include "Graphics/model_resource_slots.h"
 #include "main/code_020c8c80.h"

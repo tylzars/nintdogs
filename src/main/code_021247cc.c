@@ -1,5 +1,5 @@
 #include "main/code_021247cc.h"
-#include "code_020a7924.h"
+#include "Item/item_object_init.h"
 #include "main/code_020cd01c.h"
 #include "main/code_020cd76c.h"
 #include "Field/field_item_return.h"

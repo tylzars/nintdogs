@@ -2,7 +2,7 @@
 #include "Dog/Choice/dog_item_state_choice.h"
 #include "Dog/dog_chase_start_end.h"
 #include "itcm/code_01ff8058.h"
-#include "code_020af390.h"
+#include "Item/rope_segment_joints.h"
 #include "Field/field_state_control.h"
 #include "global_camera_base_transform.h"
 #include "Field/field_items_and_touch.h"

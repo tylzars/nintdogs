@@ -13,8 +13,8 @@
 #include "main/code_020f017c.h"
 #include "main/code_020f94a4.h"
 #include "main/code_020ee564.h"
-#include "main/data_021479ec.h"
-#include "main/code_020ff42c.h"
+#include "Item/item_table.h"
+#include "Item/item_icons_and_counts.h"
 
 #define NET_ITEM_WORK_RUNNING 0xa00
 #define WALK_MEET_WORK_RUNNING 0xd00

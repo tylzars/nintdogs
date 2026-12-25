@@ -1,6 +1,6 @@
 #include "Dog/Enter/dog_enter_follow_item.h"
 #include "vector_length_and_normalize.h"
-#include "code_020aa218.h"
+#include "Item/flying_disc_items.h"
 #include "Dog/Enter/dog_enter_idle_circling.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "Field/field_state_control.h"

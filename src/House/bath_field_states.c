@@ -5,7 +5,7 @@
 #include "main/code_020e42f4.h"
 #include "ov004/code_0215a0a0_ov004.h"
 #include "House/bath_body_washing.h"
-#include "ov005/code_02164b18.h"
+#include "Item/brush_item.h"
 #include "main/code_020d44f4.h"
 #include "main/code_020ee564.h"
 #include "code_02006fd8.h"

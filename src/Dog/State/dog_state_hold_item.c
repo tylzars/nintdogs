@@ -1,6 +1,6 @@
 #include "Dog/State/dog_state_hold_item.h"
 #include "Dog/State/dog_state_piano_queue.h"
-#include "code_020aa218.h"
+#include "Item/flying_disc_items.h"
 #include "itcm/code_01ff8058.h"
 #include "Field/field_state_control.h"
 #include "vector_add_subtract_dot.h"

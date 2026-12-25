@@ -11,7 +11,7 @@
 #include "House/bath_foam_levels.h"
 #include "House/bath_emitter_setup.h"
 #include "particle_draw_vram_alloc.h"
-#include "ov005/code_02165944.h"
+#include "Item/brush_item_emitters.h"
 #include "Field/field_state_control.h"
 #include "Field/time_of_day_light.h"
 #include "House/bath_body_washing.h"

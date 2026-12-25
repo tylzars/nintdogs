@@ -1,0 +1,179 @@
+#pragma once
+
+#include "main/data_021314d4.h"
+#include "Item/item_object_init.h"
+
+struct ModelLoader;
+struct NNSG3dRS;
+
+struct BowlWork {
+    /* 00 */ struct ModelObject *mContentsModel;
+    /* 04 */ s32 mFullServings;
+    /* 08 */ s32 mServings;
+    /* 0c */ s32 mScale;
+    /* 10 */ s32 mRadius;
+    /* 14 */ s32 mDogPushRadius[1];
+};
+
+struct DiscWork {
+    /* 00 */ s32 mSpinPerFrame;
+    /* 04 */ s32 mMinUpSlope;
+    /* 08 */ s16 mFlightMode;
+    /* 0a */ u8 pad_0a[0x2];
+    /* 0c */ s32 mGravity;
+    /* 10 */ s32 mThrowClass;
+    /* 14 */ struct DiscShape *mShape;
+};
+
+struct DiscShape {
+    /* 0 */ s32 mHalfHeight;
+    /* 4 */ s32 mShadowScale;
+    /* 8 */ s32 mRadius;
+    /* c */ s32 mGripLength;
+};
+
+extern const u8 gStringToyJoint03Name[];
+extern const u8 gStringToyJoint01Name[];
+extern const u8 gStringToyJoint02Name[];
+extern const u8 gStringToyJoint04Name[];
+extern const u8 gStringToyJoint05Name[];
+extern s32 gStringToyGravity;
+extern s32 gStringToyVelocityScale;
+extern s32 gStringToyFloorKeepScale;
+extern s32 gStringToyPointRadius;
+extern s32 gStringToyPushGain;
+
+extern s32 gDiscMoveLevelPerFrame;
+extern s16 gBowlItemKind;
+
+extern s32 gDiscTiltRange;
+extern s32 gDiscTiltScale;
+extern s32 gDiscFixedForwardScale;
+extern s32 gDiscFixedSideScale;
+extern s32 gDiscForwardScaleLow;
+extern s32 gDiscUpScaleLow;
+extern s32 gDiscSideScaleLow;
+extern s32 gDiscForwardScaleHigh;
+extern s32 gDiscSideScaleHigh;
+extern s32 gDiscSpinPerSpeed;
+extern s32 gDiscHardSwipe;
+extern s32 gDiscSoftSwipe;
+extern s32 gDiscFixedGravity;
+extern s32 gDiscSoftGravity;
+extern s32 gDiscHardGravity;
+extern s32 gDiscFixedUpScale;
+extern s32 gDiscUpScaleHigh;
+
+extern s32 gDiscFallDragRate;
+extern s32 gDiscRiseDragRate;
+extern s32 gDiscWallDragRate;
+extern s32 gDiscPitchPerSpeed;
+extern s32 gDiscBounceSpinScale;
+extern s32 gDiscCurvePerSpeed;
+extern s32 gDiscMaxLift;
+extern s32 gDiscLiftPerSpeed;
+extern s32 gDiscBounceScaleXZ;
+extern s32 gDiscBounceScaleY;
+extern s32 gDiscDefaultGravity;
+extern s16 gDiscLiftDisabled;
+extern s16 gDiscDragDisabled;
+extern s32 gDiscAirDragRate;
+extern s32 gDiscSpinDecayRate;
+
+extern s32 gDiscThrowMaxSwipeX;
+extern s32 gDiscNearFlatSpeedLow;
+extern s32 gDiscLeaningSpeedHigh;
+extern s32 gDiscLeaningSpeedLow;
+extern s32 gDiscFlatSpeedLow;
+extern s32 gDiscMidUpY;
+extern s32 gDiscTiltedUpY;
+extern s32 gDiscLeaningUpY;
+extern s32 gDiscNearFlatUpY;
+extern s32 gDiscThrowMinSpeed;
+extern s32 gDiscFlatSpeedHigh;
+extern s32 gDiscNearFlatSpeedHigh;
+extern struct DiscShape gDiscShapes[];
+
+extern s32 gThrowSwipeKneeOutput;
+extern s32 gThrowSwipeKnee;
+extern s32 gThrowSwipeMax;
+extern s32 gStringToyGrabRadius;
+extern s32 gStringToyDogHitSpeed;
+extern s32 gStringToyThrowForwardScale;
+extern s32 gStringToyThrowUpScale;
+extern s32 gStringToyThrowSideScale;
+extern s32 gStringToyDogRadius;
+
+void SetDiscShape(s32 shapeIndex, struct ItemObject *item);
+BOOL IsItemStillHigh(struct ItemObject *item);
+s32 GetRopeItemPoint1Height(struct ItemObject *item);
+BOOL IsDiscJToOItem(struct ItemObject *item);
+s32 RemapThrowSwipe(s32 input);
+void ClassifyDiscThrow(struct ItemObject *item, struct Motion *motion, Vec3 *upAxis, s32 swipeX, s32 swipeY);
+void InitFrisbeeAItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void InitFrisbeeBItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void InitFrisbeeCItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void InitFrisbeeDItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void InitFrisbeeEItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void InitFrisbeeFItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void InitFrisbeeHItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void InitFrisbeeIItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void InitFrisbeeJItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void InitFrisbeeKItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void InitFrisbeeLItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void InitFrisbeeMItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void InitFrisbeeNItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void InitFrisbeeOItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void InitFrisbeeGItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void NopRemoveFrisbeeItem(struct ItemObject *item);
+void StartDiscCatch(struct ItemObject *item);
+void EnterDiscState(struct ItemObject *item);
+void UpdateDiscGlide(struct ItemObject *item);
+void UpdateDiscDropped(struct ItemObject *item);
+void UpdateDiscBounced(struct ItemObject *item);
+void BounceDiscOffDog(struct ItemObject *item, Vec3 *push);
+void BounceDiscOnFloor(struct ItemObject *item, Vec3 *push);
+void BounceDiscOffWall(struct ItemObject *item, Vec3 *push);
+void CatchOrFreeDiscOnDogTouch(struct ItemObject *item, s32 dogIndex);
+s32 UpdateDiscDrag(struct ItemObject *item);
+void CollideDisc(struct ItemObject *item);
+void UpdateDiscState(struct ItemObject *item);
+s32 SkipFrisbeeDebugRows(s32 item, s32 row);
+void LoadBowlModels(struct ModelLoader *loader);
+void CreateBowlItem(struct ModelLoader *loader);
+void RegisterBowlItemCallbacks(s32 kind);
+s32 GetBowlServings(struct ItemObject *item);
+void ConsumeBowlServings(struct ItemObject *item, s32 amount);
+s32 GetBowlRadius(struct ItemObject *item);
+void InitBowlItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void RemoveBowlItem(struct ItemObject *item);
+void PlaceBowlOnFloor(struct ItemObject *item);
+void EnterBowlState(struct ItemObject *item);
+void BounceBowlOffDog(struct ItemObject *item, Vec3 *push);
+void BounceBowlOffWall(void *item, Vec3 *push);
+BOOL ComputeBowlEdgePush(Vec3 *pos, Vec3 *push);
+s32 MultiplyBowlValue(s32 first, s32 second);
+void UpdatePlacedBowl(struct ItemObject *item);
+void UpdateBowlState(struct ItemObject *item);
+void GetStringToyPlayerEndPos(struct ItemObject *item, Vec3 *outPos);
+void SetStringToyEnd0JointMtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx);
+void SetStringToyEnd1JointMtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx);
+void SetStringToySegment0Mtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx);
+void SetStringToySegment1Mtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx);
+void SetStringToySegment2Mtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx);
+void InitStringToyItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void NopRemoveStringItem(struct ItemObject *item);
+void EnterStringToyState(struct ItemObject *item);
+void UpdateStringToyPoints(struct ItemObject *item, Vec3 *startPin, Vec3 *endPin);
+void CollideStringToyWithDogs(struct ItemObject *item);
+void ComputeStringToyRotations(struct ItemObject *item);
+void UpdateStringToyDrag(struct ItemObject *item);
+
+static inline BOOL IsItemUnavailable_inline(struct ItemObject *item) {
+    s32 state;
+
+    state = item->mStatus.mState;
+    return state == ITEM_STATE_HIDDEN || state == ITEM_STATE_AWAIT_TOUCH
+               ? TRUE
+               : item->mStatus.mKind == ITEM_KIND_FOOD_A && GetBowlServings(item) == 0;
+}

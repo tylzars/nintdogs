@@ -1,10 +1,10 @@
 #include "code_0209a5a0.h"
 #include "main/code_020ce6d0.h"
 #include "main/code_020cf19c.h"
-#include "main/data_021479ec.h"
+#include "Item/item_table.h"
 #include "main/code_020ee564.h"
 #include "main/code_020fe530.h"
-#include "main/code_020ff42c.h"
+#include "Item/item_icons_and_counts.h"
 
 void NopSetupKennelTopSceneLeave(void) {}
 

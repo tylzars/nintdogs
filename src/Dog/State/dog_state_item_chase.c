@@ -5,7 +5,7 @@
 #include "registers.h"
 #include "itcm/code_01ff8058.h"
 #include "Field/field_state_control.h"
-#include "code_020a60fc.h"
+#include "Item/item_object_manager.h"
 #include "vector_add_subtract_dot.h"
 #include "global_camera_base_transform.h"
 #include "code_02006fd8.h"

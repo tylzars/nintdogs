@@ -2,11 +2,11 @@
 #include "Dog/dog_manager_and_behavior.h"
 #include "vector_length_and_normalize.h"
 #include "Camera/field_camera_control.h"
-#include "code_020a7ea0.h"
-#include "code_020a9624.h"
-#include "code_020af930.h"
+#include "Item/held_item_motion.h"
+#include "Item/item_drag_motion.h"
+#include "Item/item_state_requests.h"
 #include "Field/field_state_control.h"
-#include "code_020a60fc.h"
+#include "Item/item_object_manager.h"
 #include "Field/field_items_and_touch.h"
 
 BOOL DoesAnyDogReact(void) {

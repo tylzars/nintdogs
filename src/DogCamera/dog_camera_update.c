@@ -8,7 +8,7 @@
 #include "DogCamera/disc_contest_camera.h"
 #include "Camera/item_holder_camera.h"
 #include "Field/field_state_control.h"
-#include "code_020a60fc.h"
+#include "Item/item_object_manager.h"
 
 void UpdateDogCamera(struct DogCamera *camera, struct FieldCamera *fieldCamera) {
     s32 state;

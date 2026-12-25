@@ -4,7 +4,7 @@
 #include "vector_length_and_normalize.h"
 #include "vector_add_subtract_dot.h"
 #include "Camera/field_camera_control.h"
-#include "code_020a7924.h"
+#include "Item/item_object_init.h"
 #include "Camera/camera_spline_math.h"
 #include "Camera/camera_editor_view.h"
 #include "itcm/code_01ff8058.h"

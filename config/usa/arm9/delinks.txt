@@ -3180,24 +3180,24 @@ src/Camera/field_camera_creation.c:
     .data       start:0x0213e718 end:0x0213e71c
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020a60fc.c:
+src/Item/item_object_manager.c:
     complete
     .text       start:0x020a60fc end:0x020a6d78
     .bss        start:0x021555f8 end:0x021555fc
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020a6d78.c:
+src/Item/loaded_item_setup.c:
     complete
     .text       start:0x020a6d78 end:0x020a6ff8
     .data       start:0x0213e71c end:0x0213e8f0
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020a6ff8.c:
+src/Item/item_update_and_draw.c:
     complete
     .text       start:0x020a6ff8 end:0x020a7924
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020a7924.c:
+src/Item/item_object_init.c:
     complete
     .text       start:0x020a7924 end:0x020a7af4
 
@@ -3209,39 +3209,39 @@ src/DogCamera/camera_orbit.c:
     .bss        start:0x021555fc end:0x02155600
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020a7ea0.c:
+src/Item/held_item_motion.c:
     complete
     .text       start:0x020a7ea0 end:0x020a85bc
     .data       start:0x0213e900 end:0x0213e90c
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020a85bc.c:
+src/Item/held_item_swing.c:
     complete
     .text       start:0x020a85bc end:0x020a8a94
     .data       start:0x0213e90c end:0x0213e9d4
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020a8a94.c:
+src/Item/item_grip_position.c:
     complete
     .text       start:0x020a8a94 end:0x020a8df4
 
 // provisional: file name and boundaries
-src/main/code_020a8df4.c:
+src/Item/item_mouth_grip.c:
     complete
     .text       start:0x020a8df4 end:0x020a9624
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020a9624.c:
+src/Item/item_drag_motion.c:
     complete
     .text       start:0x020a9624 end:0x020a9a88
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020a9a88.c:
+src/Item/string_toy_item.c:
     complete
     .text       start:0x020a9a88 end:0x020aa218
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020aa218.c:
+src/Item/flying_disc_items.c:
     complete
     .text       start:0x020aa218 end:0x020ae350
     .rodata     start:0x0212bf6c end:0x0212bfbc
@@ -3249,56 +3249,56 @@ libs/NitroSDK/fs/src/code_020aa218.c:
     .bss        start:0x02155600 end:0x0215561c
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020ae350.c:
+src/Item/rope_item_updates.c:
     complete
     .text       start:0x020ae350 end:0x020ae7b8
 
 // provisional: file name and boundaries
-src/main/code_020ae7b8.c:
+src/Item/rope_item_physics.c:
     complete
     .text       start:0x020ae7b8 end:0x020af22c
     .data       start:0x0213ebb0 end:0x0213ebe4
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020af22c.c:
+src/Item/rope_item_layout.c:
     complete
     .text       start:0x020af22c end:0x020af390
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020af390.c:
+src/Item/rope_segment_joints.c:
     complete
     .text       start:0x020af390 end:0x020af930
     .rodata     start:0x0212bfbc end:0x0212c05c
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020af930.c:
+src/Item/item_state_requests.c:
     complete
     .text       start:0x020af930 end:0x020aff08
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020aff08.c:
+src/Item/item_collision.c:
     complete
     .text       start:0x020aff08 end:0x020b0180
 
 // provisional: file name and boundaries
-src/main/code_020b0180.c:
+src/Item/item_floor_contact.c:
     complete
     .text       start:0x020b0180 end:0x020b0e44
     .data       start:0x0213ebe4 end:0x0213ebfc
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020b0e44.c:
+src/Item/item_bounce_response.c:
     complete
     .text       start:0x020b0e44 end:0x020b182c
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020b182c.c:
+src/Item/item_dog_hit.c:
     complete
     .text       start:0x020b182c end:0x020b1bec
     .data       start:0x0213ebfc end:0x0213ec38
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020b1bec.c:
+src/Item/item_body_push.c:
     complete
     .text       start:0x020b1bec end:0x020b23f4
 
@@ -3382,12 +3382,12 @@ src/DogCamera/item_state_camera.c:
     .data       start:0x0213ef14 end:0x0213ef80
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020bc448.c:
+src/Item/point_chain_constraints.c:
     complete
     .text       start:0x020bc448 end:0x020bc788
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020bc788.c:
+src/Item/point_chain_physics.c:
     complete
     .text       start:0x020bc788 end:0x020bd278
 
@@ -3463,12 +3463,12 @@ src/DogCamera/disc_contest_camera.c:
     .data       start:0x02140bbc end:0x02140bcc
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020c260c.c:
+src/Item/item_box_opening.c:
     complete
     .text       start:0x020c260c end:0x020c27d0
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020c27d0.c:
+src/Item/item_box_item.c:
     complete
     .text       start:0x020c27d0 end:0x020c2b08
 
@@ -3479,23 +3479,23 @@ src/Camera/show_and_meet_cameras.c:
     .data       start:0x02140bcc end:0x02140c14
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020c348c.c:
+src/Item/pot_flight.c:
     complete
     .text       start:0x020c348c end:0x020c3b7c
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020c3b7c.c:
+src/Item/pot_entry_and_bounce.c:
     complete
     .text       start:0x020c3b7c end:0x020c4038
     .bss        start:0x02156f7c end:0x02156f80
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020c4038.c:
+src/Item/pot_item_setup.c:
     complete
     .text       start:0x020c4038 end:0x020c4408
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020c4408.c:
+src/Item/toy_bird_item.c:
     complete
     .text       start:0x020c4408 end:0x020c4be4
     .data       start:0x02140c14 end:0x02140c54
@@ -4349,7 +4349,7 @@ src/main/code_020ff1b4.c:
     .bss        start:0x0215a028 end:0x0215a02c
 
 // provisional: file name and boundaries
-src/main/code_020ff42c.c:
+src/Item/item_icons_and_counts.c:
     complete
     .text       start:0x020ff42c end:0x020ff908
     .data       start:0x021456ec end:0x02145714
@@ -4542,95 +4542,95 @@ src/Contest/agility_finish_panel.c:
     .data       start:0x02147998 end:0x021479ec
 
 // provisional: file name and boundaries
-src/main/code_0210b39c.c:
+src/Item/wind_up_toy_item.c:
     complete
     .text       start:0x0210b39c end:0x0210c990
     .rodata     start:0x02131664 end:0x02131674
     .data       start:0x02149f38 end:0x0214a008
 
 // provisional: file name and boundaries
-src/main/code_0210c990.c:
+src/Item/balloon_flight.c:
     complete
     .text       start:0x0210c990 end:0x0210d51c
     .data       start:0x0214a008 end:0x0214a014
 
 // provisional: file name and boundaries
-src/main/code_0210d51c.c:
+src/Item/balloon_wall_bounce.c:
     complete
     .text       start:0x0210d51c end:0x0210d5dc
 
 // provisional: file name and boundaries
-src/main/code_0210d5dc.c:
+src/Item/balloon_item.c:
     complete
     .text       start:0x0210d5dc end:0x0210de64
     .bss        start:0x0215a050 end:0x0215a060
 
 // provisional: file name and boundaries
-src/main/code_0210de64.c:
+src/Item/bubble_drift.c:
     complete
     .text       start:0x0210de64 end:0x0210e47c
 
 // provisional: file name and boundaries
-src/main/code_0210e47c.c:
+src/Item/bubble_wall_push.c:
     complete
     .text       start:0x0210e47c end:0x0210e4ac
 
 // provisional: file name and boundaries
-src/main/code_0210e4ac.c:
+src/Item/bubble_item.c:
     complete
     .text       start:0x0210e4ac end:0x0210f100
     .bss        start:0x0215a060 end:0x0215a070
 
 // provisional: file name and boundaries
-src/main/code_0210f100.c:
+src/Item/car_driving.c:
     complete
     .text       start:0x0210f100 end:0x0210f748
 
 // provisional: file name and boundaries
-src/main/code_0210f748.c:
+src/Item/car_grab_stub.c:
     complete
     .text       start:0x0210f748 end:0x0210f74c
 
 // provisional: file name and boundaries
-src/main/code_0210f74c.c:
+src/Item/car_item.c:
     complete
     .text       start:0x0210f74c end:0x02110104
 
 // provisional: file name and boundaries
-src/main/code_02110104.c:
+src/Item/heli_flight.c:
     complete
     .text       start:0x02110104 end:0x0211078c
 
 // provisional: file name and boundaries
-src/main/code_0211078c.c:
+src/Item/heli_item_bounces.c:
     complete
     .text       start:0x0211078c end:0x02110960
 
 // provisional: file name and boundaries
-src/main/code_02110960.c:
+src/Item/heli_item_setup.c:
     complete
     .text       start:0x02110960 end:0x02110abc
     .rodata     start:0x02131674 end:0x02131694
 
 // provisional: file name and boundaries
-src/main/code_02110abc.c:
+src/Item/toy_dog_swing.c:
     complete
     .text       start:0x02110abc end:0x021112e8
     .rodata     start:0x02131694 end:0x021316cc
 
 // provisional: file name and boundaries
-src/main/code_021112e8.c:
+src/Item/toy_dog_item.c:
     complete
     .text       start:0x021112e8 end:0x0211194c
     .data       start:0x0214a014 end:0x0214a084
 
 // provisional: file name and boundaries
-src/main/code_0211194c.c:
+src/Item/jerky_treat_item.c:
     complete
     .text       start:0x0211194c end:0x02111e28
 
 // provisional: file name and boundaries
-src/main/code_02111e28.c:
+src/Item/biscuit_treat_item.c:
     complete
     .text       start:0x02111e28 end:0x02111ea4
 
@@ -4644,40 +4644,40 @@ src/Field/time_of_day_light.c:
     .dtcm       start:0x027c0bb0 end:0x027c0be0
 
 // provisional: file name and boundaries
-src/main/code_02112af0.c:
+src/Item/trophy_items.c:
     complete
     .text       start:0x02112af0 end:0x02113334
     .data       start:0x0214a098 end:0x0214a0b0
 
 // provisional: file name and boundaries
-src/main/code_02113334.c:
+src/Item/ball_c_item.c:
     complete
     .text       start:0x02113334 end:0x02113760
 
 // provisional: file name and boundaries
-src/main/code_02113760.c:
+src/Item/piano_item.c:
     complete
     .text       start:0x02113760 end:0x02114048
     .data       start:0x0214a0b0 end:0x0214a200
 
 // provisional: file name and boundaries
-src/main/code_02114048.c:
+src/Item/ball_state_update.c:
     complete
     .text       start:0x02114048 end:0x02114198
     .data       start:0x0214a200 end:0x0214a218
 
 // provisional: file name and boundaries
-src/main/code_02114198.c:
+src/Item/ball_item_motion.c:
     complete
     .text       start:0x02114198 end:0x021143e8
 
 // provisional: file name and boundaries
-src/main/code_021143e8.c:
+src/Item/ball_item_setup.c:
     complete
     .text       start:0x021143e8 end:0x02114674
 
 // provisional: file name and boundaries
-src/main/code_02114674.c:
+src/Item/dog_accessory_models.c:
     complete
     .text       start:0x02114674 end:0x02115084
     .rodata     start:0x02131744 end:0x021317a8
@@ -4685,59 +4685,59 @@ src/main/code_02114674.c:
     .bss        start:0x0215a074 end:0x0215a078
 
 // provisional: file name and boundaries
-src/main/code_02115084.c:
+src/Item/worn_accessories.c:
     complete
     .text       start:0x02115084 end:0x02115c1c
     .bss        start:0x0215a078 end:0x0215a07c
 
 // provisional: file name and boundaries
-src/main/code_02115c1c.c:
+src/Item/record_player_display.c:
     complete
     .text       start:0x02115c1c end:0x02115ea0
     .rodata     start:0x021317b4 end:0x021317bc
 
 // provisional: file name and boundaries
-src/main/code_02115ea0.c:
+src/Item/record_player_controls.c:
     complete
     .text       start:0x02115ea0 end:0x02116be0
 
 // provisional: file name and boundaries
-src/main/code_02116be0.c:
+src/Item/record_disc_items.c:
     complete
     .text       start:0x02116be0 end:0x02117310
     .rodata     start:0x021317bc end:0x021317dc
 
 // provisional: file name and boundaries
-src/main/code_02117310.c:
+src/Item/record_item_setup.c:
     complete
     .text       start:0x02117310 end:0x0211789c
     .data       start:0x0214a25c end:0x0214a318
 
 // provisional: file name and boundaries
-src/main/code_0211789c.c:
+src/Item/music_box_item.c:
     complete
     .text       start:0x0211789c end:0x02117fdc
 
 // provisional: file name and boundaries
-src/main/code_02117fdc.c:
+src/Item/music_box_a_item.c:
     complete
     .text       start:0x02117fdc end:0x0211800c
 
 // provisional: file name and boundaries
-src/main/code_0211800c.c:
+src/Item/music_box_setup.c:
     complete
     .text       start:0x0211800c end:0x021181ac
     .rodata     start:0x021317dc end:0x021317fc
     .data       start:0x0214a318 end:0x0214a33c
 
 // provisional: file name and boundaries
-src/main/code_021181ac.c:
+src/Item/doll_swing.c:
     complete
     .text       start:0x021181ac end:0x02118a30
     .rodata     start:0x021317fc end:0x02131814
 
 // provisional: file name and boundaries
-src/main/code_02118a30.c:
+src/Item/physics_and_doll_items.c:
     complete
     .text       start:0x02118a30 end:0x0211a140
     .data       start:0x0214a33c end:0x0214b300
@@ -4775,7 +4775,7 @@ src/main/code_0211b6c8.c:
     .data       start:0x0214b3e4 end:0x0214b4f4
 
 // provisional: file name and boundaries
-src/main/code_0211c2b4.c:
+src/Item/ball_b_item.c:
     complete
     .text       start:0x0211c2b4 end:0x0211c830
     .data       start:0x0214b4f4 end:0x0214b50c
@@ -4901,7 +4901,7 @@ src/main/code_021247cc.c:
     .rodata     start:0x02131aa0 end:0x02131acc
 
 // provisional: file name and boundaries
-src/main/code_02124a64.c:
+src/Item/walk_road_items.c:
     complete
     .text       start:0x02124a64 end:0x02124d10
     .rodata     start:0x02131acc end:0x02131ad8
@@ -4968,7 +4968,7 @@ src/Dog/dog_reaction_tables.c:
     .data       start:0x02139014 end:0x021399d0
 
 // provisional: file name and boundaries
-src/main/data_02132260.c:
+src/Item/dog_accessory_table.c:
     complete
     .rodata     start:0x02132260 end:0x02134f14
     .data       start:0x0214bdc4 end:0x0214cba4
@@ -4980,13 +4980,13 @@ src/Dog/dog_breed_table.c:
     .data       start:0x02142a60 end:0x02142be8
 
 // provisional: file name and boundaries
-src/main/data_021304b0.c:
+src/Item/item_model_names.c:
     complete
     .rodata     start:0x021304b0 end:0x02130da4
     .data       start:0x02142c08 end:0x02143afc
 
 // provisional: file name and boundaries
-src/main/data_021479ec.c:
+src/Item/item_table.c:
     complete
     .data       start:0x021479ec end:0x02149f38
 
@@ -5007,7 +5007,7 @@ src/main/data_02131b24.c:
     .rodata     start:0x02131b24 end:0x02132260
 
 // provisional: file name and boundaries
-src/main/data_0212c05c.c:
+src/Item/item_dog_scale_limits.c:
     complete
     .rodata     start:0x0212c05c end:0x0212c5b8
 
@@ -5017,7 +5017,7 @@ src/main/data_021314d4.c:
     .rodata     start:0x021314d4 end:0x021315a4
 
 // provisional: file name and boundaries
-src/main/data_021317a8.c:
+src/Item/record_player_pivots.c:
     complete
     .rodata     start:0x021317a8 end:0x021317b4
 

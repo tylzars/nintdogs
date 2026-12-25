@@ -1,10 +1,10 @@
 #include "main/code_0211a140.h"
 #include "main/code_020ce6d0.h"
-#include "main/code_02118a30.h"
+#include "Item/physics_and_doll_items.h"
 #include "tick_counter_timer_reservation.h"
 #include "main/data_02131ad8.h"
 #include "main/data_02131b24.h"
-#include "code_020a7924.h"
+#include "Item/item_object_init.h"
 #include "main/data_021314d4.h"
 
 const struct ItemTierWeights gPickItemTierWeights[4] = {{0x32, 0x14, 5}, {0x23, 0x14, 5}, {0x14, 0x14, 5}, {0, 0, 0}};

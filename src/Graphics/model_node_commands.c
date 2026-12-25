@@ -7,7 +7,7 @@
 #include "registers.h"
 #include "Graphics/scene_node_objects.h"
 #include "Graphics/model_object_setup.h"
-#include "code_020a6ff8.h"
+#include "Item/item_update_and_draw.h"
 #include "joint_srt_send_basic.h"
 
 #define NODE_COMMAND_STORE_MTX 0x20

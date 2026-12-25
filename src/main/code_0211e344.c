@@ -18,7 +18,7 @@
 #include "vram_transfer_queue.h"
 #include "Dog/dog_anim_buffer_pool.h"
 #include "Field/field_info_states.h"
-#include "main/code_020ff42c.h"
+#include "Item/item_icons_and_counts.h"
 
 #define OWNER_INFO_CHOICE_ICON 0
 #define OWNER_INFO_CHOICE_BIRTH 2

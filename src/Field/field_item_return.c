@@ -1,12 +1,12 @@
 #include "Field/field_item_return.h"
-#include "code_020aa218.h"
+#include "Item/flying_disc_items.h"
 #include "main/code_020cf19c.h"
 #include "Field/field_item_load_request.h"
 #include "Field/field_item_menu_states.h"
 #include "main/code_020f94a4.h"
 #include "main/code_020ee564.h"
 #include "Dog/dog_manager_and_behavior.h"
-#include "code_020a60fc.h"
+#include "Item/item_object_manager.h"
 
 void AddItemById(s32 itemId, s32 count) {
     struct ItemKey key;

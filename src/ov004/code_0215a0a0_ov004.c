@@ -19,7 +19,7 @@
 #include "code_0208e824.h"
 #include "layout_rect_hit_test.h"
 #include "fixed_divide_and_inverse.h"
-#include "main/code_0210b39c.h"
+#include "Item/wind_up_toy_item.h"
 #include "main/code_0211a140.h"
 #include "Dog/Enter/dog_enter_walk_meet.h"
 #include "Graphics/cell_layout_drawing.h"

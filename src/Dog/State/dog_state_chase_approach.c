@@ -3,7 +3,7 @@
 #include "Dog/Choice/dog_circle_reply_choice.h"
 #include "vector_add_subtract_dot.h"
 #include "Dog/State/dog_state_smell_dog.h"
-#include "code_020a7924.h"
+#include "Item/item_object_init.h"
 
 void UpdateDogChaseWalk(struct DogObject *dog) {
     UpdateDogChase(dog, 0);

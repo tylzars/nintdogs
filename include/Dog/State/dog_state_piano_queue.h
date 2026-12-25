@@ -2,7 +2,7 @@
 
 #include "Dog/dog_manager_and_behavior.h"
 #include "Dog/State/dog_state_bite_refusal.h"
-#include "code_020a7924.h"
+#include "Item/item_object_init.h"
 #include "Dog/Choice/dog_item_state_choice.h"
 #include "code_02006fd8.h"
 

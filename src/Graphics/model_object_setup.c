@@ -5,7 +5,7 @@
 #include "material_poly_attr_mask.h"
 #include "Graphics/model_anim_blending.h"
 #include "Graphics/material_animation_setup.h"
-#include "code_020a6ff8.h"
+#include "Item/item_update_and_draw.h"
 #include "model_draw_single_shape.h"
 #include "model_material_set.h"
 

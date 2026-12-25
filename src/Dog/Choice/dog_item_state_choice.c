@@ -1,7 +1,7 @@
 #include "Dog/State/dog_state_piano_queue.h"
 #include "Dog/State/dog_state_item_chase.h"
 #include "Dog/State/dog_state_at_item.h"
-#include "code_020a6ff8.h"
+#include "Item/item_update_and_draw.h"
 #include "Dog/dog_chase_start_end.h"
 
 BOOL SetDogBringItemState(struct DogObject *dog, struct ItemObject *item) {

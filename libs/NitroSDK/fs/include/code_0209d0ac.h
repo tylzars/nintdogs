@@ -2,7 +2,7 @@
 
 #include "main/code_020c6858.h"
 #include "main/code_020f83fc.h"
-#include "main/data_021479ec.h"
+#include "Item/item_table.h"
 #include "code_0209fc40.h"
 
 struct ShopDetailScene;

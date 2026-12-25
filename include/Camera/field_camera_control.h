@@ -2,10 +2,10 @@
 
 #include "Graphics/scene_node_objects.h"
 #include "Camera/camera_editor.h"
-#include "code_020bc448.h"
+#include "Item/point_chain_constraints.h"
 #include "DogCamera/agility_view_setup.h"
 #include "DogCamera/scene_camera_shots.h"
-#include "code_020c27d0.h"
+#include "Item/item_box_item.h"
 
 // values of FieldCamera mControl and mNextControl
 #define FIELD_CAMERA_CONTROL_DOG 1

@@ -49,25 +49,25 @@ src/Dog/Enter/dog_enter_walk_poop.c:
     .text       start:0x0216c0c4 end:0x0216c22c
 
 // provisional: file name and boundaries
-src/ov004/code_0216c22c.c:
+src/Item/lead_and_collar.c:
     complete
     .text       start:0x0216c22c end:0x0216caec
     .data       start:0x0216e32c end:0x0216e3a0
     .bss        start:0x0216e3c4 end:0x0216e3e0
 
 // provisional: file name and boundaries
-src/ov004/code_0216caec.c:
+src/Item/lead_physics.c:
     complete
     .text       start:0x0216caec end:0x0216d62c
     .data       start:0x0216e3a0 end:0x0216e3c0
 
 // provisional: file name and boundaries
-src/ov004/code_0216d62c.c:
+src/Item/lead_reset.c:
     complete
     .text       start:0x0216d62c end:0x0216d79c
 
 // provisional: file name and boundaries
-src/ov004/code_0216d79c.c:
+src/Item/lead_segment_joints.c:
     complete
     .text       start:0x0216d79c end:0x0216ddbc
     .rodata     start:0x0216de24 end:0x0216dea4

@@ -5,7 +5,7 @@
 #include "code_0208e824.h"
 #include "Dog/dog_slot_lookup.h"
 #include "Camera/field_camera_control.h"
-#include "main/code_02115084.h"
+#include "Item/worn_accessories.h"
 #include "main/code_020ee564.h"
 #include "main/code_02101448.h"
 

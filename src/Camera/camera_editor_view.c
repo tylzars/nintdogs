@@ -1,6 +1,6 @@
 #include "Camera/camera_editor_view.h"
 #include "Camera/camera_editor.h"
-#include "code_020a7924.h"
+#include "Item/item_object_init.h"
 #include "Camera/camera_spline_math.h"
 
 void BlendCameraView(struct CameraView *result, struct CameraView *from, struct CameraView *goal, s32 posRatio,

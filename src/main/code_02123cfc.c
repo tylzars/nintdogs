@@ -8,7 +8,7 @@
 #include "main/code_020ece5c.h"
 #include "main/code_020f18dc.h"
 #include "main/code_020fea64.h"
-#include "main/code_020ff42c.h"
+#include "Item/item_icons_and_counts.h"
 #include "main/code_02124520.h"
 #include "ov001/code_0215ae1c.h"
 

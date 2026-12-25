@@ -5,7 +5,7 @@
 #include "main/code_020f94a4.h"
 #include "Dog/dog_anim_buffer_pool.h"
 #include "main/code_020ee564.h"
-#include "main/code_020ff42c.h"
+#include "Item/item_icons_and_counts.h"
 
 void QueueHomeClockImages(void) {
     s32 slot;

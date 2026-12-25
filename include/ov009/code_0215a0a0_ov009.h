@@ -1,7 +1,7 @@
 #pragma once
 
 #include "texture_size_and_key.h"
-#include "code_020a7924.h"
+#include "Item/item_object_init.h"
 
 struct NinlogoCamera {
     /* 00 */ s32 mFovSin;

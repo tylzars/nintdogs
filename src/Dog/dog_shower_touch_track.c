@@ -3,7 +3,7 @@
 #include "Field/wander_box_geometry.h"
 #include "itcm/code_01ff8058.h"
 #include "Dog/Choice/dog_bath_state_choice.h"
-#include "ov005/code_02164100.h"
+#include "Item/shower_item.h"
 #include "Field/field_items_and_touch.h"
 
 void UpdateDogTouchMoveCounters(struct DogObject *dog, Vec3 *point, s32 radiusScale) {

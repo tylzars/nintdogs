@@ -4,7 +4,7 @@
 #include "bounded_string_print.h"
 #include "main/code_020c6858.h"
 #include "Graphics/material_animation_setup.h"
-#include "main/code_02112af0.h"
+#include "Item/trophy_items.h"
 #include "tick_counter_timer_reservation.h"
 #include "fixed_divide_and_inverse.h"
 #include "ov004/code_0215a0a0_ov004.h"

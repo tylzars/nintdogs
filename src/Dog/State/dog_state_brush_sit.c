@@ -2,7 +2,7 @@
 #include "itcm/code_01ff8058.h"
 #include "Dog/dog_shower_touch_track.h"
 #include "Dog/Choice/dog_brush_state_choice.h"
-#include "ov005/code_02164b18.h"
+#include "Item/brush_item.h"
 #include "Camera/field_camera_control.h"
 #include "Field/field_items_and_touch.h"
 #include "code_02006fd8.h"

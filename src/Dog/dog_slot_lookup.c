@@ -5,7 +5,7 @@
 #include "main/code_020cd9f0.h"
 #include "main/code_020cf19c.h"
 #include "tick_counter_timer_reservation.h"
-#include "main/data_021479ec.h"
+#include "Item/item_table.h"
 #include "main/code_020fe530.h"
 
 #define MID_BAND_FRAMES_MAX 0xffff

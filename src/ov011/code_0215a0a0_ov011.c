@@ -18,7 +18,7 @@
 #include "ov011/code_0215ad84.h"
 #include "Dog/dog_breed_table.h"
 #include "Dog/dog_animation_table.h"
-#include "code_020a6ff8.h"
+#include "Item/item_update_and_draw.h"
 #include "vram_bank_assign.h"
 #include "code_02002e40.h"
 #include "main/code_020c8c80.h"

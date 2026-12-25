@@ -15,7 +15,7 @@
 #include "main/code_020d44f4.h"
 #include "Field/field_state_control.h"
 #include "main/code_0211b514.h"
-#include "main/code_020ff42c.h"
+#include "Item/item_icons_and_counts.h"
 
 #define OWNER_ICON_STATE_INPUT 1
 #define OWNER_ICON_STATE_BUTTON_PRESS 2

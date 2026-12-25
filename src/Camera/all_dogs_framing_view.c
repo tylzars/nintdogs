@@ -2,7 +2,7 @@
 #include "vector_length_and_normalize.h"
 #include "vector_cross_product.h"
 #include "vector_add_subtract_dot.h"
-#include "code_020a7924.h"
+#include "Item/item_object_init.h"
 #include "Camera/fixed_eye_dog_views.h"
 #include "Camera/camera_spline_math.h"
 #include "itcm/code_01ff8058.h"

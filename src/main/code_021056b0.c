@@ -11,7 +11,7 @@
 #include "sin_cos_table.h"
 #include "Dog/dog_anim_buffer_pool.h"
 #include "main/code_020ee564.h"
-#include "main/code_020ff42c.h"
+#include "Item/item_icons_and_counts.h"
 
 void UpdateHomeScene(struct HomeScene *home) {
     struct Console *console;

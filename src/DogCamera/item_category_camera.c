@@ -1,7 +1,7 @@
 #include "DogCamera/item_category_camera.h"
 #include "DogCamera/item_state_camera.h"
 #include "DogCamera/dog_camera_idle_modes.h"
-#include "code_020a60fc.h"
+#include "Item/item_object_manager.h"
 #include "Field/field_state_control.h"
 
 void RequestItemCategoryCamera(struct DogCamera *camera) {

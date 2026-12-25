@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Dog/dog_manager_and_behavior.h"
-#include "code_020aa218.h"
+#include "Item/flying_disc_items.h"
 
 void UpdateDogCatchBringRun(struct DogObject *dog);
 void UpdateDogCatchBringSit(struct DogObject *dog);

@@ -1,5 +1,5 @@
 #include "Dog/dog_brush_rub_test.h"
-#include "ov005/code_02164b18.h"
+#include "Item/brush_item.h"
 #include "Dog/dog_shower_touch_track.h"
 
 BOOL IsHeldItemRubbingDog(struct DogObject *dog) {

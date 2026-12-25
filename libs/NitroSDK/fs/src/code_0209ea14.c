@@ -16,7 +16,7 @@
 #include "main/code_020ee564.h"
 #include "Field/field_state_control.h"
 #include "ov000/code_0215a0a0_ov000.h"
-#include "main/code_020ff42c.h"
+#include "Item/item_icons_and_counts.h"
 #include "main/code_02101448.h"
 
 static inline void ShowDogColorSelectDogs(void) {

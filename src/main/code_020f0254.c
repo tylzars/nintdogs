@@ -11,7 +11,7 @@
 #include "main/code_020d44f4.h"
 #include "main/code_020ee564.h"
 #include "Field/field_state_control.h"
-#include "main/code_020ff42c.h"
+#include "Item/item_icons_and_counts.h"
 #include "main/code_02101448.h"
 
 #define ITEM_LIST_ROW_NONE (-1)

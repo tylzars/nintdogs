@@ -10,7 +10,7 @@
 #include "Contest/disc_contest_results.h"
 #include "main/code_020f94a4.h"
 #include "registers.h"
-#include "code_020a60fc.h"
+#include "Item/item_object_manager.h"
 #include "main/code_020d8594.h"
 #include "Field/field_mode_work.h"
 #include "main/code_020f83fc.h"

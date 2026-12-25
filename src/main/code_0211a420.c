@@ -9,11 +9,11 @@
 #include "main/code_020ed8a0.h"
 #include "sin_cos_table.h"
 #include "main/code_020ee564.h"
-#include "main/data_021479ec.h"
-#include "code_020a7924.h"
-#include "code_020a6ff8.h"
-#include "main/code_0211194c.h"
-#include "main/code_020ff42c.h"
+#include "Item/item_table.h"
+#include "Item/item_object_init.h"
+#include "Item/item_update_and_draw.h"
+#include "Item/jerky_treat_item.h"
+#include "Item/item_icons_and_counts.h"
 
 // no item is waiting to be loaded
 #define ITEM_VIEW_ITEM_NONE 0xffff

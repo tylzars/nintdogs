@@ -31,7 +31,7 @@
 #include "Field/item_and_message_states.h"
 #include "House/home_field_states.h"
 #include "main/code_020ea53c.h"
-#include "main/code_02112af0.h"
+#include "Item/trophy_items.h"
 #include "main/code_020f94a4.h"
 #include "Contest/dog_show_trick_result.h"
 #include "Contest/agility_map_numbers.h"
@@ -40,11 +40,11 @@
 #include "main/code_020d44f4.h"
 #include "Field/field_loading.h"
 #include "main/code_020ee564.h"
-#include "main/data_021479ec.h"
-#include "code_020a60fc.h"
+#include "Item/item_table.h"
+#include "Item/item_object_manager.h"
 #include "global_camera_base_transform.h"
 #include "Field/field_info_states.h"
-#include "main/code_020ff42c.h"
+#include "Item/item_icons_and_counts.h"
 
 #define FIELD_MESSAGE_ID_AFTER_COMPE 0xc82
 #define FIELD_MESSAGE_ID_INTERIOR_NOTICE 0xc84

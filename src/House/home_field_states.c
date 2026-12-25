@@ -17,9 +17,9 @@
 #include "Field/field_table.h"
 #include "main/code_020d44f4.h"
 #include "main/code_020ee564.h"
-#include "main/data_021479ec.h"
+#include "Item/item_table.h"
 #include "main/code_020cab80.h"
-#include "main/code_020ff42c.h"
+#include "Item/item_icons_and_counts.h"
 
 #pragma explicit_zero_data on
 u16 gEmptyNewItemText[2] = L"";

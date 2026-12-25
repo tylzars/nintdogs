@@ -3,7 +3,7 @@
 #include "code_020039b8.h"
 #include "Camera/field_camera_creation.h"
 #include "DogCamera/dog_camera_requests.h"
-#include "code_020c260c.h"
+#include "Item/item_box_opening.h"
 #include "main/code_020d0928.h"
 #include "main/code_020d2aa8.h"
 #include "Field/field_loading.h"
@@ -15,7 +15,7 @@
 #include "Contest/agility_map_scene.h"
 #include "ov004/code_0215a0a0_ov004.h"
 #include "main/code_020d44f4.h"
-#include "code_020a60fc.h"
+#include "Item/item_object_manager.h"
 
 #define KENNEL_WORK_PICK_DOG 0xf00
 #define KENNEL_WORK_SAVING 0xf01

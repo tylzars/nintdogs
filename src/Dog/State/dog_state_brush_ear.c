@@ -2,7 +2,7 @@
 #include "fixed_divide_and_inverse.h"
 #include "Dog/dog_shower_touch_track.h"
 #include "itcm/code_01ff8058.h"
-#include "ov005/code_02164b18.h"
+#include "Item/brush_item.h"
 #include "Camera/field_camera_control.h"
 #include "code_02006fd8.h"
 

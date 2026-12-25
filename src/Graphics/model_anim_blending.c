@@ -15,7 +15,7 @@
 #include "Graphics/material_animation_setup.h"
 #include "Graphics/model_object_setup.h"
 #include "model_draw_opcodes.h"
-#include "code_020a6ff8.h"
+#include "Item/item_update_and_draw.h"
 #include "joint_srt_send_basic.h"
 
 static inline s64 GetLengthSquared_inline(const Vec3 *vec) {

@@ -19,7 +19,7 @@
 #include "main/code_020c8c80.h"
 #include "main/code_020cd9f0.h"
 #include "Field/field_info_states.h"
-#include "main/code_020ff42c.h"
+#include "Item/item_icons_and_counts.h"
 
 struct SceneHandlers gFriendInfoSceneHandlers = {0,
                                                  'Info',

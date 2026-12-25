@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/data_021479ec.h"
+#include "Item/item_table.h"
 #include "code_0209fc40.h"
 
 #define ITEM_LIST_STATE_INPUT 0

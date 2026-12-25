@@ -4,7 +4,7 @@
 #include "mounted_archive_unmount.h"
 #include "file_open_read_and_seek.h"
 #include "frame_heap_state_record.h"
-#include "code_020a7924.h"
+#include "Item/item_object_init.h"
 #include "code_0200658c.h"
 
 struct ModelLoader *gModelLoader;

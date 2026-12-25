@@ -10,9 +10,9 @@
 #include "file_read_calls.h"
 #include "file_open_read_and_seek.h"
 #include "frame_heap_state_record.h"
-#include "main/data_021304b0.h"
+#include "Item/item_model_names.h"
 #include "file_command_dispatch.h"
-#include "code_020a7924.h"
+#include "Item/item_object_init.h"
 #include "reset_texture_matrix_translate.h"
 #include "Graphics/model_resource_slots.h"
 

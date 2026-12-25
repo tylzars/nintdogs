@@ -13,11 +13,11 @@
 #include "main/code_020f83fc.h"
 #include "main/code_020f94a4.h"
 #include "ov004/code_0215a0a0_ov004.h"
-#include "ov004/code_0216c22c.h"
+#include "Item/lead_and_collar.h"
 #include "Contest/agility_map_numbers.h"
 #include "registers.h"
 #include "main/code_020d44f4.h"
-#include "code_020a60fc.h"
+#include "Item/item_object_manager.h"
 #include "code_02002e40.h"
 
 void EnterNextFieldState(struct FieldControl *control) {

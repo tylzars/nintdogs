@@ -5,7 +5,7 @@
 #include "main/code_020ee564.h"
 #include "layout_label_position.h"
 #include "main/code_020cfe78.h"
-#include "main/code_020ff42c.h"
+#include "Item/item_icons_and_counts.h"
 
 u16 *GetHotelSelectTagText(s32 tag, s32 occurrence) {
     struct HotelSelectScene *view;

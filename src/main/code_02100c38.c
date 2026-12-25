@@ -2,7 +2,7 @@
 #include "Dog/dog_slot_lookup.h"
 #include "main/code_020ff908.h"
 #include "main/code_020ee564.h"
-#include "main/code_020ff42c.h"
+#include "Item/item_icons_and_counts.h"
 
 // Fills one row of the accessory list
 void SetupAccessoryRow(s32 row, s32 itemIndex) {

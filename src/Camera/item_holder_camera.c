@@ -3,7 +3,7 @@
 #include "DogCamera/camera_dog_search.h"
 #include "DogCamera/dog_camera_requests.h"
 #include "Field/field_state_control.h"
-#include "code_020a60fc.h"
+#include "Item/item_object_manager.h"
 #include "Camera/camera_editor.h"
 
 void SetupItemHolderCamera(void *camera) {

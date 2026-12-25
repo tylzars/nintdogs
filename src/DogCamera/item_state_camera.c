@@ -2,7 +2,7 @@
 #include "DogCamera/item_category_camera.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "Camera/field_camera_control.h"
-#include "code_020a60fc.h"
+#include "Item/item_object_manager.h"
 #include "DogCamera/camera_orbit.h"
 #include "DogCamera/camera_dog_search.h"
 #include "DogCamera/dog_camera_requests.h"

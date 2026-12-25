@@ -1,11 +1,11 @@
 #include "DogCamera/disc_contest_camera.h"
-#include "code_020aa218.h"
+#include "Item/flying_disc_items.h"
 #include "DogCamera/camera_orbit.h"
 #include "DogCamera/camera_dog_search.h"
 #include "DogCamera/dog_camera_requests.h"
 #include "Camera/camera_editor.h"
 #include "Field/field_state_control.h"
-#include "code_020a60fc.h"
+#include "Item/item_object_manager.h"
 #include "Dog/dog_manager_and_behavior.h"
 
 #define DISC_CAMERA_TIMER_UNSET -1

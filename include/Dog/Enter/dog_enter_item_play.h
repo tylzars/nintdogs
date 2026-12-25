@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Dog/dog_manager_and_behavior.h"
-#include "code_020a7924.h"
+#include "Item/item_object_init.h"
 
 void EnterDogWaitByItem(struct DogObject *dog);
 void EnterDogCatchSitDown(struct DogObject *dog);

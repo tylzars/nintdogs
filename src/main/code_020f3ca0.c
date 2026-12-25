@@ -6,9 +6,9 @@
 #include "registers.h"
 #include "Field/field_state_control.h"
 #include "main/code_020ee564.h"
-#include "main/data_021479ec.h"
-#include "code_020a60fc.h"
-#include "main/code_020ff42c.h"
+#include "Item/item_table.h"
+#include "Item/item_object_manager.h"
+#include "Item/item_icons_and_counts.h"
 
 u16 gKeepBackButtonCells[4] = {0x17, 0x18, 0xffff, 0};
 u16 gKeepItemCells[6] = {0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0xffff};

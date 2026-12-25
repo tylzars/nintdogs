@@ -2,7 +2,7 @@
 #include "main/code_020ff0dc.h"
 #include "Graphics/cell_state_and_picking.h"
 #include "Graphics/cell_layer_resources.h"
-#include "main/code_0210b39c.h"
+#include "Item/wind_up_toy_item.h"
 #include "main/code_020fadd4.h"
 #include "main/code_020ed274.h"
 

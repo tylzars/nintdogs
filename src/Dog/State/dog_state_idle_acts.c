@@ -9,7 +9,7 @@
 #include "vector_add_subtract_dot.h"
 #include "global_camera_base_transform.h"
 #include "Camera/field_camera_control.h"
-#include "code_020a7924.h"
+#include "Item/item_object_init.h"
 #include "code_02006fd8.h"
 
 void UpdateDogRubbableState(struct DogObject *dog, s32 pose, s32 touchMask, BOOL checkPenPos, BOOL setFace,

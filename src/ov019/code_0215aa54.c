@@ -19,7 +19,7 @@
 #include "vector_length_and_normalize.h"
 #include "matrix_transpose.h"
 #include "sin_cos_table.h"
-#include "code_020a6ff8.h"
+#include "Item/item_update_and_draw.h"
 #include "vram_bank_assign.h"
 #include "code_02002e40.h"
 #include "main/code_020c8c80.h"

@@ -1,7 +1,7 @@
 #include "Camera/camera_editor_view.h"
 #include "vector_length_and_normalize.h"
 #include "Camera/field_camera_control.h"
-#include "code_020a7924.h"
+#include "Item/item_object_init.h"
 #include "DogCamera/camera_dog_search.h"
 #include "DogCamera/dog_camera_idle_modes.h"
 #include "itcm/code_01ff8058.h"

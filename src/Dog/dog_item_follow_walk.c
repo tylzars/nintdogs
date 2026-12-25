@@ -2,7 +2,7 @@
 #include "itcm/code_01ff8058.h"
 #include "Dog/Choice/dog_item_state_choice.h"
 #include "fixed_divide_and_inverse.h"
-#include "code_020aa218.h"
+#include "Item/flying_disc_items.h"
 #include "vector_add_subtract_dot.h"
 #include "Dog/State/dog_state_idle_anims.h"
 #include "Dog/State/dog_state_spot_bring.h"

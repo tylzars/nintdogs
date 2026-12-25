@@ -1,5 +1,5 @@
 #include "Dog/Choice/dog_brush_state_choice.h"
-#include "ov005/code_02164b18.h"
+#include "Item/brush_item.h"
 
 // sitPose is where the dog sits: 1 facing front, 2 to the left, 3 to the right.
 BOOL SetDogStateByHeldItem(struct DogObject *dog, s32 sitPose) {
