@@ -8,8 +8,11 @@ void NopP2pIndication(void);
 void ReceiveP2pResetReply(WirelessMessage *reply);
 void ReceiveP2pMeasureReply(WirelessMessage *reply);
 void ReceiveP2pParentParamReply(WirelessMessage *reply);
-void ReceiveP2pStartParentReply(WirelessMessage *event);
+void ReceiveP2pStartParentReply(WirelessMessage *reply);
 void ReceiveP2pScanReply(WirelessMessage *reply);
+
+// MeasureNextP2pChannel found no further allowed channel.
+#define P2P_NO_MORE_CHANNELS 0x16
 
 static inline u16 MeasureNextP2pChannel(u16 first) {
     u16 channel;
@@ -28,7 +31,7 @@ static inline u16 MeasureNextP2pChannel(u16 first) {
         while (TRUE) {
             channel++;
             if (channel > 16) {
-                return 0x16;
+                return P2P_NO_MORE_CHANNELS;
             }
             if ((1 << channel - 1) & allowed) {
                 break;
@@ -46,4 +49,10 @@ static inline void SetP2pError(u16 error, u16 api) {
     gP2pWork->mHasError = TRUE;
     gP2pWork->mErrorCode = error;
     gP2pWork->mErrorApi = api;
+}
+
+static inline void RequestP2pReset_inline(void) {
+    if (!gP2pWork->mResetPending) {
+        gP2pWork->mResetPending = TRUE;
+    }
 }

@@ -22,18 +22,17 @@ struct EventMessageScreen *gEventMessageScreen;
 void NopEventMessageCallback(void) {}
 
 void *CreateEventMessageView3d(NNSFndHeapHandle heap) {
-    struct ModelRes *modelResource;
+    struct ModelRes *fieldRes;
     void *view;
     struct Camera *camera;
-    Vec3 *direction;
-    struct GroupNode *node;
-    struct View3dParams sceneParams;
+    struct GroupNode *group;
+    struct View3dParams viewParams;
 
     InitG3dManager(heap);
-    modelResource = FindOrAddModelRes(heap, LoadFieldModel(heap, 0));
+    fieldRes = FindOrAddModelRes(heap, LoadFieldModel(heap, 0));
     SetupModelResList();
-    InitView3dParams(&sceneParams);
-    view = CreateView3d(heap, &sceneParams);
+    InitView3dParams(&viewParams);
+    view = CreateView3d(heap, &viewParams);
     camera = GetView3dCamera(view);
     camera->mTarget.x = 0;
     camera->mTarget.y = 0x400;
@@ -42,10 +41,9 @@ void *CreateEventMessageView3d(NNSFndHeapHandle heap) {
     camera->mPos.y = 0x3000;
     camera->mPos.z = 0x7000;
     VEC_Subtract(&camera->mTarget, &camera->mPos, &camera->mForward);
-    direction = &camera->mForward;
-    NormalizeAndGetLength(direction, direction);
-    node = GetView3dNode(view, 0);
-    AddChildNode(node, CreateModelObject(heap, 0x88, modelResource));
+    NormalizeAndGetLength(&camera->mForward, &camera->mForward);
+    group = GetView3dNode(view, 0);
+    AddChildNode(group, CreateModelObject(heap, 0x88, fieldRes));
     return view;
 }
 
@@ -55,13 +53,13 @@ void InitEventMessageScreen(void) {
     struct EventMessageScreen *screen;
     s32 column;
     s32 row;
-    struct DebugMonitorParams heapParams;
+    struct DebugMonitorParams monitorParams;
     struct DisplaySettingsDesc displayParams;
 
     heap = GetHeap(GetCurrentHeapCall());
-    heapParams.mGroupId = 0xff;
-    heapParams.mUnk_02 = 0;
-    CreateDebugMonitor(heap, &heapParams);
+    monitorParams.mGroupId = 0xff;
+    monitorParams.mUnk_02 = 0;
+    CreateDebugMonitor(heap, &monitorParams);
     NopInitDebugMonitorCallbacks(heap, 4);
     SetDebugMonitorCallback(0, NopDebugMonitorCallback);
     SetDebugMonitorCallback(1, MeasureHeapUsage);
@@ -80,7 +78,7 @@ void InitEventMessageScreen(void) {
     display = CreateDisplaySettings(heap, &displayParams);
     SetBg0Record(&display->mMainBgRecords, 2, 0, 0, 1, 5, 1, 0);
     SetBg2RecordParams(&display->mMainBgRecords, 1, 0, 0, 0, 0x18, 1);
-    screen = HeapAlloc(heap, 0x99c);
+    screen = HeapAlloc(heap, sizeof(struct EventMessageScreen));
     screen->mSelectedChoice = -1;
     screen->mView3d = NULL;
     screen->mMessageFile = FindSceneDirFile("/event.bmg");
@@ -91,14 +89,14 @@ void InitEventMessageScreen(void) {
     gEventMessageScreen = screen;
     InitDisplayFromSettings(display);
     gEventMessageScreen->mView3d = CreateEventMessageView3d(heap);
-    GX_LoadBGPltt(gEventMessagePalette, 0, 0x20);
+    GX_LoadBGPltt(gEventMessagePalette, 0, sizeof(gEventMessagePalette));
     for (row = 0; row < 0x18; row++) {
         for (column = 0; column < 0x20; column++) {
             gEventMessageScreen->mScreenMap[row * 0x20 + column] = row * 0x20 + column;
         }
     }
-    DC_FlushRange(gEventMessageScreen->mScreenMap, 0x600);
-    GX_LoadBG2Scr(gEventMessageScreen->mScreenMap, 0, 0x600);
+    DC_FlushRange(gEventMessageScreen->mScreenMap, sizeof(gEventMessageScreen->mScreenMap));
+    GX_LoadBG2Scr(gEventMessageScreen->mScreenMap, 0, sizeof(gEventMessageScreen->mScreenMap));
     WaitIrqAndTurnOnDisplays();
 }
 
@@ -213,7 +211,7 @@ s32 RunEventMessageScreen(void) {
     running = TRUE;
     InitEventMessageScreen();
     StartFadeToClear(0x1e);
-    while (running != 0) {
+    while (running) {
         PrepareDisplayFrame();
         UpdateEventMessageScreen();
         if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & KEY_START) != 0) {

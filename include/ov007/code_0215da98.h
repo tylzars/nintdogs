@@ -26,7 +26,7 @@ struct RelayView {
     /* 64 */ struct CellLayout *mCellLayout;
 };
 
-extern void *gRelayArchiveName;
+extern char *gRelayArchiveName;
 extern struct RelayView *gRelayView;
 
 void InitRelayView(s32 *heap);

@@ -6,7 +6,7 @@
 #define SCAN_FOUND_FRAMES 0x12c
 
 extern s16 gScanFoundTimer;
-extern void **gScanScreenView3d;
+extern struct View3d **gScanScreenView3d;
 
 void InitScanScreen(void);
 void UpdateScanScreen(void);

@@ -31,38 +31,10 @@ void ResetJoyTestWireless(void) {
         case JOY_TEST_WIRELESS_IDLE:
             break;
         case JOY_TEST_WIRELESS_BUSY:
-            ReadWirelessStatusWrapper();
-            switch (GetWirelessState()) {
-                case WIRELESS_STATE_PARENT:
-                case WIRELESS_STATE_MP_PARENT:
-                case WIRELESS_STATE_MP_PARENT_KS:
-                case WIRELESS_STATE_SCAN:
-                case WIRELESS_STATE_CHILD:
-                case WIRELESS_STATE_MP_CHILD:
-                case WIRELESS_STATE_MP_CHILD_KS:
-                case WIRELESS_STATE_DCF_CHILD:
-                    gJoyTestWireless->mState = JOY_TEST_WIRELESS_BUSY;
-                    gJoyTestWireless->mTargetState = JOY_TEST_WIRELESS_IDLE;
-                    SetJoyTestResetPending();
-                    break;
-            }
+            RequestJoyTestWirelessReset();
             break;
         case JOY_TEST_WIRELESS_PARENT:
-            ReadWirelessStatusWrapper();
-            switch (GetWirelessState()) {
-                case WIRELESS_STATE_PARENT:
-                case WIRELESS_STATE_MP_PARENT:
-                case WIRELESS_STATE_MP_PARENT_KS:
-                case WIRELESS_STATE_SCAN:
-                case WIRELESS_STATE_CHILD:
-                case WIRELESS_STATE_MP_CHILD:
-                case WIRELESS_STATE_MP_CHILD_KS:
-                case WIRELESS_STATE_DCF_CHILD:
-                    gJoyTestWireless->mState = JOY_TEST_WIRELESS_BUSY;
-                    gJoyTestWireless->mTargetState = JOY_TEST_WIRELESS_IDLE;
-                    SetJoyTestResetPending();
-                    break;
-            }
+            RequestJoyTestWirelessReset();
             break;
     }
 }
@@ -164,7 +136,7 @@ void ReceiveJoyTestMeasureReply(WirelessMessage *reply) {
         gJoyTestWireless->mBestChannel = channel;
     }
     result = MeasureNextJoyTestChannel(channel + 1);
-    if (result == 0x16) {
+    if (result == JOY_TEST_NO_MORE_CHANNELS) {
         InitWirelessParentParam(gJoyTestWireless->mBestChannel, gJoyTestWireless->mParentParam);
         SetWirelessParentParam(ReceiveJoyTestParamReply, status);
         return;
@@ -224,7 +196,6 @@ void ReceiveJoyTestStartMpReply(WirelessMessage *reply) {
     s32 state;
     struct JoyTestWireless *wireless;
     s32 target;
-    struct JoyTestWireless *startedWireless;
     void (*callback)();
 
     if (!FinishWirelessStartMp(reply)) {
@@ -253,8 +224,7 @@ void ReceiveJoyTestStartMpReply(WirelessMessage *reply) {
             return;
         case JOY_TEST_WIRELESS_PARENT:
             wireless->mSendReady = TRUE;
-            startedWireless = gJoyTestWireless;
-            startedWireless->mState = startedWireless->mTargetState;
+            gJoyTestWireless->mState = gJoyTestWireless->mTargetState;
             callback = gJoyTestWireless->mEventCallback;
             if (callback == NULL) {
                 return;
@@ -279,8 +249,8 @@ void ReceiveJoyTestPortData(WirelessMessage *event) {
     s32 state;
     struct JoyTestWireless *wireless;
     void (*callback)();
-    struct JoyTestWireless *other;
-    void (*otherCallback)();
+    struct JoyTestWireless *lostWireless;
+    void (*lostCallback)();
 
     if (event->mResultCode != 0) {
         return;
@@ -304,15 +274,15 @@ void ReceiveJoyTestPortData(WirelessMessage *event) {
             callback(event->mAid, event->mData, event->mLength);
             return;
         case 9:
-            other = gJoyTestWireless;
-            if (other->mState != JOY_TEST_WIRELESS_PARENT) {
+            lostWireless = gJoyTestWireless;
+            if (lostWireless->mState != JOY_TEST_WIRELESS_PARENT) {
                 return;
             }
-            otherCallback = other->mReceiveCallback;
-            if (otherCallback == NULL) {
+            lostCallback = lostWireless->mReceiveCallback;
+            if (lostCallback == NULL) {
                 return;
             }
-            otherCallback(event->mAid, 0, 0);
+            lostCallback(event->mAid, 0, 0);
             return;
     }
 }
@@ -336,7 +306,7 @@ void InitJoyTestTransfer(s32 *heap, void *recvData, s32 recvSize) {
     s32 i;
 
     CreateJoyTestWireless(heap, (ParentParameter *) &gJoyTestParentParam);
-    transfer = HeapAlloc(heap, 0x120);
+    transfer = HeapAlloc(heap, sizeof(struct JoyTestTransfer));
     gJoyTestTransfer.mTransfer = transfer;
     transfer->mRecvData = recvData;
     gJoyTestTransfer.mTransfer->mRecvSize = recvSize;
@@ -381,16 +351,11 @@ BOOL StartJoyTestTransfer(void) {
 }
 
 void ResetJoyTestTransfer(void) {
-    struct JoyTestTransfer *transfer;
-    struct JoyTestTransfer *recvTransfer;
-
     CancelRequestForAids(0xffff);
     WBT_End();
     gJoyTestTransfer.mTransfer->mRequestState = JOY_TEST_REQUEST_NONE;
-    transfer = gJoyTestTransfer.mTransfer;
-    transfer->mSendDone = FALSE;
-    recvTransfer = gJoyTestTransfer.mTransfer;
-    recvTransfer->mRecvDone = FALSE;
+    gJoyTestTransfer.mTransfer->mSendDone = FALSE;
+    gJoyTestTransfer.mTransfer->mRecvDone = FALSE;
     ResetJoyTestWireless();
 }
 

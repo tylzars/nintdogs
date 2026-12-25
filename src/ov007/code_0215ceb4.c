@@ -32,7 +32,7 @@ void InitRelayP2p(void *heap, struct RelayRecord *recvData, s32 dataSize) {
     s32 i;
 
     InitP2p(heap, (ParentParameter *) &gP2pParentParam);
-    relay = HeapAlloc(heap, 0x134);
+    relay = HeapAlloc(heap, sizeof(struct RelayP2pWork));
     gRelayP2pWork = relay;
     relay->mRecvData = recvData;
     gRelayP2pWork->mBlockDataSize = dataSize;

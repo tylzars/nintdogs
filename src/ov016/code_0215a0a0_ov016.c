@@ -73,12 +73,12 @@ const u8 gGridEditorChars[0x400] = {
 void InitGridEditor(void) {
     NNSFndHeapHandle heap;
     struct GridEditor *editor;
-    struct DebugMonitorParams heapParams;
+    struct DebugMonitorParams monitorParams;
 
     heap = GetHeap(GetCurrentHeapCall());
-    heapParams.mGroupId = 0xff;
-    heapParams.mUnk_02 = 0;
-    CreateDebugMonitor(heap, &heapParams);
+    monitorParams.mGroupId = 0xff;
+    monitorParams.mUnk_02 = 0;
+    CreateDebugMonitor(heap, &monitorParams);
     NopInitDebugMonitorCallbacks(heap, 4);
     SetDebugMonitorCallback(0, NopDebugMonitorCallback);
     SetDebugMonitorCallback(1, MeasureHeapUsage);
@@ -86,12 +86,12 @@ void InitGridEditor(void) {
     SetDebugMonitorCallback(3, NopGridEditorCallback);
     InitDisplayFromSettings(CreateGridEditorDisplay(heap));
     reg_GX_POWCNT &= ~0x8000;
-    editor = HeapAlloc(heap, 0xe10);
+    editor = HeapAlloc(heap, sizeof(struct GridEditor));
     gGridEditor = editor;
     editor->mHeap = heap;
     gGridEditor->mWidth = 8;
     gGridEditor->mHeight = 8;
-    GX_LoadBG2Char(gGridEditorChars, 0, 0x400);
+    GX_LoadBG2Char(gGridEditorChars, 0, sizeof(gGridEditorChars));
     GX_LoadBGPltt(gGridEditorPalette, 0, 0x20);
     InitGridEditorMap();
     WaitIrqAndTurnOnDisplays();
@@ -111,13 +111,14 @@ void UpdateGridEditor(void) {
     enum GridTouchPos { GRID_TOUCH_POS_UNUSED } touchX, touchY;
 
     touch = &gTouchState;
-    if (IsGridEditorTouchDown(touch) != 0) {
+    if (IsGridEditorTouchDown(touch)) {
         touchX = touch->mX;
         touchY = touch->mY;
         tile = touchX / 8 - 8;
         row = touchY / 8 - 8;
         if (tile >= 0 && tile < gGridEditor->mWidth && row >= 0 && row < gGridEditor->mHeight) {
             if ((touch->mFlags & TOUCH_STATE_PRESSED) != 0) {
+// a drag fills from an empty cell and erases from a filled one
                 if (gGridEditor->mCells[row][tile] == 0) {
                     gGridEditor->mDragFill = TRUE;
                 } else {

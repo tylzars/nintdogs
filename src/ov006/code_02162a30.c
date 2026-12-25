@@ -48,9 +48,8 @@ s32 GetAgiMapNumberCell(s32 number) {
     }
 }
 
-struct AgiMap *SetAgiMapVisible(s32 isVisible) {
+struct AgiMap *SetAgiMapVisible(BOOL isVisible) {
     struct AgiMap *map;
-    struct AgiMap *mapReload;
 
     map = gAgiMap;
     if (!map->mVisible) {
@@ -61,9 +60,9 @@ struct AgiMap *SetAgiMapVisible(s32 isVisible) {
     } else if (!isVisible) {
         map->mGraphicsEnabled = FALSE;
     }
-    mapReload = gAgiMap;
-    mapReload->mVisible = isVisible;
-    return mapReload;
+    map = gAgiMap;
+    map->mVisible = isVisible;
+    return map;
 }
 
 struct AgiMap *gAgiMap;

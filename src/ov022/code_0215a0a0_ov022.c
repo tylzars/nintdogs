@@ -14,7 +14,7 @@
 #include "code_0206906c.h"
 
 #define ROAD_VIEWER_BLOCK_COUNT 4
-#define ROAD_VIEWER_BLOCK_MIN_Z -0xc8000
+#define ROAD_VIEWER_BLOCK_MIN_Z (-0xc8000)
 #define ROAD_VIEWER_BLOCKS_LENGTH 0x190000
 #define ROAD_VIEWER_BLOCK_LENGTH 0x64000
 s32 gRoadViewerBlockZPerFrame = -128;
@@ -49,8 +49,8 @@ struct OrbitCamera *CreateRoadViewerCamera(s32 *heap) {
     struct OrbitCamera *camera;
 
     camera = CreateOrbitCamera(heap);
-    camera->mCamera.mFovSin = FX_SinCosTable_[0x1c6];
-    camera->mCamera.mFovCos = FX_SinCosTable_[0x1c7];
+    camera->mCamera.mFovSin = SIN_OF_ANGLE(0xe30);
+    camera->mCamera.mFovCos = COS_OF_ANGLE(0xe30);
     camera->mCamera.mNear = 0x1000;
     camera->mCamera.mFar = 0x2bc000;
     camera->mCamera.mTarget.x = 0;
@@ -71,12 +71,9 @@ void UpdateRoadViewerRoad(struct ModelObject *road) {
 }
 
 void UpdateRoadViewerBlock(struct ModelObject *block) {
-    s32 *blockZ;
-
     block->mPos.z += gRoadViewerBlockZPerFrame;
-    blockZ = &block->mPos.z;
     if (block->mPos.z < ROAD_VIEWER_BLOCK_MIN_Z) {
-        *blockZ += ROAD_VIEWER_BLOCKS_LENGTH;
+        block->mPos.z += ROAD_VIEWER_BLOCKS_LENGTH;
     }
     UpdateModelAnims(block);
 }
@@ -107,7 +104,6 @@ struct View3d *CreateRoadViewerView3d(NNSFndHeapHandle heap) {
     struct ModelRes *emptyRes;
     struct ModelRes *roadRes;
     struct ModelRes *vrRes;
-    void *newView;
     struct GroupNode *groupNode;
     struct ModelObject *road;
     struct MatAnim *texAnim;
@@ -129,9 +125,8 @@ struct View3d *CreateRoadViewerView3d(NNSFndHeapHandle heap) {
     SetupModelResList();
     InitView3dParams(&params);
     params.mCameraCallback = (struct ObjectNode * (*) ()) CreateRoadViewerCamera;
-    newView = CreateView3d(heap, &params);
-    view = newView;
-    groupNode = GetView3dNode(newView, 0);
+    view = CreateView3d(heap, &params);
+    groupNode = GetView3dNode(view, 0);
     AddChildNode(groupNode, CreateModelObject(heap, sizeof(struct ModelObject), vrRes));
     road = CreateModelObject(heap, sizeof(struct ModelObject), roadRes);
     SetNodeUpdateCallback(&road->mNode, UpdateRoadViewerRoad);
@@ -173,7 +168,7 @@ void InitRoadViewer(void) {
     SetDebugMonitorCallback(2, MeasureVramUsage);
     SetDebugMonitorCallback(3, NopRoadViewerCallback3);
     settings = CreateRoadViewerDisplay(heap);
-    viewer = HeapAlloc(heap, 0x10);
+    viewer = HeapAlloc(heap, sizeof(struct RoadViewer));
     viewer->mView3d = NULL;
     viewer->mDog = NULL;
     viewer->mWaitAnm = NULL;
@@ -200,7 +195,7 @@ s32 RunRoadViewer(void) {
     running = TRUE;
     InitRoadViewer();
     StartFadeToClear(0x1e);
-    while (running != 0) {
+    while (running) {
         PrepareDisplayFrame();
         DrawView3d(gRoadViewer->mView3d);
         if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & KEY_START) != 0) {
@@ -217,6 +212,6 @@ s32 RunRoadViewer(void) {
     DisableAllBanksAndNullDisplaySettings();
     ClearVramTransferQueuePointer();
     ClearDebugMonitorPointer();
-    *(&gRoadViewer) = NULL;
+    gRoadViewer = NULL;
     return 0;
 }

@@ -12,10 +12,10 @@ struct EventMessageScreen {
     /* 00c */ struct MessageFile mMessages;
     /* 038 */ struct ScriptWindow mWindowState;
     /* 398 */ struct SizedTextCanvas *mTextChars;
-    /* 39c */ u16 mScreenMap[1];
+    /* 39c */ u16 mScreenMap[0x300];
 };
 
-extern u16 gEventMessagePalette[];
+extern u16 gEventMessagePalette[16];
 extern struct EventMessageScreen *gEventMessageScreen;
 
 void NopEventMessageCallback(void);

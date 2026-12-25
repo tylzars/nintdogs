@@ -6,6 +6,7 @@
 struct WirelessLinkEvent;
 
 #define BT_STATE_READY 0
+#define BT_STATE_RUN 1
 #define BT_STATE_ERROR 2
 #define RELAY_P2P_STATUS_HW_OFF 0
 #define RELAY_P2P_STATUS_HW_ON 1
@@ -14,6 +15,8 @@ struct WirelessLinkEvent;
 #define RELAY_P2P_STATUS_BUSY_BT 4
 #define RELAY_P2P_STATUS_ERROR 5
 #define RELAY_GGID 0x400058
+// The id of the block the two relay players exchange.
+#define RELAY_BLOCK_ID 0x438
 
 struct RelayBlockInfo {
     /* 0 */ s32 mBlockId;
@@ -79,7 +82,7 @@ void UpdateP2p(void);
 BOOL StartP2pHardware(void);
 BOOL StopP2pHardware(void);
 BOOL StartP2pAsChild(void);
-void DisconnectP2p(struct RelayP2pWork *unused1, struct RelayP2pWork *unused2, s32 zero);
+void DisconnectP2p(void);
 s32 GetP2pState(void);
 s32 GetP2pAid(void);
 BOOL IsP2pConnected(void);

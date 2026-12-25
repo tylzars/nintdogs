@@ -3,7 +3,7 @@
 #include "code_02071e20.h"
 
 struct ConsoleTestWork {
-    /* 00 */ struct View3d *mScene;
+    /* 00 */ struct View3d *mView3d;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mKind;
     /* 0c */ BOOL mTouching;
@@ -20,7 +20,7 @@ extern struct ConsoleTestWork *gConsoleTestWork;
 void NopConsoleTestCallback3(void);
 struct DisplaySettings *CreateConsoleTestDisplay(NNSFndHeapHandle heap);
 void InitConsoleTestWork(void *heap, s32 archiveKind);
-struct View3d *CreateConsoleTestScene(NNSFndHeapHandle heap);
+struct View3d *CreateConsoleTestView3d(NNSFndHeapHandle heap);
 void InitConsoleTestScreen(void);
 void UpdateConsoleTestWhileFading(void);
 void DrawConsoleTestWhileFading(void);

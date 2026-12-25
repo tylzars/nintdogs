@@ -10,8 +10,6 @@ struct WirelessSsid gP2pConnectSsid = {0};
 char *gP2pStateNames[6] = {"HW_OFF", "HW_ON", "PARENT", "CHILD", "BUSY", "ERROR"};
 
 void ReceiveP2pEndScanReply(WirelessMessage *reply) {
-    struct P2pWork *work;
-    s32 target;
     u16 result;
     u8 buffer[2];
     u16 connectResult;
@@ -19,19 +17,17 @@ void ReceiveP2pEndScanReply(WirelessMessage *reply) {
     if (!FinishWirelessStopScan(reply)) {
         return;
     }
-    work = gP2pWork;
-    target = work->mTargetState;
-    switch (target) {
+    switch (gP2pWork->mTargetState) {
         default:
             return;
         case P2P_STATE_HW_ON:
             PowerOffWireless(ReceiveP2pPowerOffReply, buffer);
             return;
         case P2P_STATE_PARENT:
-            work->mChannel = 0;
+            gP2pWork->mChannel = 0;
             gP2pWork->mMinBusyRatio = 0x65;
             result = MeasureNextP2pChannel(1);
-            if (result == 0x16) {
+            if (result == P2P_NO_MORE_CHANNELS) {
                 SetP2pError(result, WIRELESS_API_MEASURE_CHANNEL);
                 return;
             }
@@ -53,28 +49,24 @@ void ReceiveP2pEndScanReply(WirelessMessage *reply) {
 }
 
 void ReceiveP2pConnectReply(WirelessMessage *reply) {
-    s32 (*callback)();
     u16 result;
 
     if (FinishWirelessConnect(reply)) {
         switch (gP2pWork->mTargetState) {
             case P2P_STATE_HW_ON:
             case P2P_STATE_PARENT:
-                if (!gP2pWork->mResetPending) {
-                    gP2pWork->mResetPending = TRUE;
-                }
+                RequestP2pReset_inline();
                 return;
             case P2P_STATE_CHILD:
                 switch (reply->mReplyState) {
                     case 7:
-                        callback = gP2pWork->mEventCallback;
-                        if (callback != NULL) {
-                            callback(reply);
+                        if (gP2pWork->mEventCallback != NULL) {
+                            gP2pWork->mEventCallback(reply);
                         }
                         if (gP2pWork->mState == P2P_STATE_CHILD) {
                             return;
                         }
-                        result = SetPortCallback(5, (WirelessMessageCallback) ReceiveP2pData, NULL);
+                        result = SetPortCallback(5, ReceiveP2pData, NULL);
                         if (result != 0) {
                             return;
                         }
@@ -99,9 +91,7 @@ void ReceiveP2pConnectReply(WirelessMessage *reply) {
         }
     } else {
         if (gP2pWork->mAutoRole == 1) {
-            if (!gP2pWork->mResetPending) {
-                gP2pWork->mResetPending = TRUE;
-            }
+            RequestP2pReset_inline();
             return;
         }
         if (reply->mResultCode == 0xb) {
@@ -115,40 +105,26 @@ void ReceiveP2pConnectReply(WirelessMessage *reply) {
 }
 
 void ReceiveP2pStartMpReply(WirelessMessage *reply) {
-    s32 event;
-    struct P2pWork *work;
-    s32 target;
-    struct P2pWork *startedWork;
-    s32 (*callback)();
-
     if (!FinishWirelessStartMp(reply)) {
         return;
     }
-    event = reply->mState;
-    switch (event) {
+    switch (reply->mState) {
         case 0xa:
-            work = gP2pWork;
-            target = work->mTargetState;
-            switch (target) {
+            switch (gP2pWork->mTargetState) {
                 case P2P_STATE_PARENT:
                 case P2P_STATE_CHILD:
                     break;
                 default:
                     return;
                 case P2P_STATE_HW_ON:
-                    if (!work->mResetPending) {
-                        work->mResetPending = TRUE;
-                    }
+                    RequestP2pReset_inline();
                     return;
             }
-            work->mSendReady = TRUE;
-            startedWork = gP2pWork;
-            startedWork->mState = startedWork->mTargetState;
-            callback = gP2pWork->mEventCallback;
-            if (callback == NULL) {
-                return;
+            gP2pWork->mSendReady = TRUE;
+            gP2pWork->mState = gP2pWork->mTargetState;
+            if (gP2pWork->mEventCallback != NULL) {
+                gP2pWork->mEventCallback(reply);
             }
-            callback(reply);
             return;
         case 0xb:
             break;
@@ -158,78 +134,52 @@ void ReceiveP2pStartMpReply(WirelessMessage *reply) {
 }
 
 void ReceiveP2pSendReply(s32 result) {
-    s32 (*callback)();
-
     gP2pWork->mSendReady = TRUE;
-    callback = gP2pWork->mEventCallback;
-    if (callback == NULL) {
-        return;
+    if (gP2pWork->mEventCallback != NULL) {
+        gP2pWork->mEventCallback(result);
     }
-    callback(result);
 }
 
 void ReceiveP2pData(WirelessMessage *message) {
-    s32 event;
-    struct P2pWork *work;
-    s32 state;
-    s32 (*parentReceive)();
-    s32 (*childReceive)();
-    struct P2pWork *leaveWork;
-    s32 leaveState;
-    s32 (*parentLeave)();
-    s32 (*childLeave)();
-
     if (message->mResultCode != 0) {
         return;
     }
-    event = message->mState;
-    if (event == 7) {
+    if (message->mState == 7) {
         return;
     }
-    switch (event) {
+    switch (message->mState) {
         default:
             return;
         case 0x15:
-            work = gP2pWork;
-            state = work->mState;
-            switch (state) {
+            switch (gP2pWork->mState) {
                 default:
                     return;
                 case P2P_STATE_PARENT:
-                    parentReceive = work->mReceiveCallback;
-                    if (parentReceive == NULL) {
-                        return;
+                    if (gP2pWork->mReceiveCallback != NULL) {
+                        gP2pWork->mReceiveCallback(message->mAid, message->mData, message->mLength);
                     }
-                    parentReceive(message->mAid, message->mData, message->mLength);
                     return;
                 case P2P_STATE_CHILD:
-                    childReceive = work->mReceiveCallback;
-                    if (childReceive == NULL) {
-                        return;
+                    if (gP2pWork->mReceiveCallback != NULL) {
+                        gP2pWork->mReceiveCallback(0, message->mData, message->mLength);
                     }
-                    childReceive(0, message->mData, message->mLength);
                     return;
             }
             break;
         case 9:
-            leaveWork = gP2pWork;
-            leaveState = leaveWork->mState;
-            switch (leaveState) {
+// a station left: the receive callback gets no data
+            switch (gP2pWork->mState) {
                 default:
                     return;
                 case P2P_STATE_PARENT:
-                    parentLeave = leaveWork->mReceiveCallback;
-                    if (parentLeave == NULL) {
-                        return;
+                    if (gP2pWork->mReceiveCallback != NULL) {
+                        gP2pWork->mReceiveCallback(message->mAid, NULL, 0);
                     }
-                    parentLeave(message->mAid, 0, 0);
                     return;
                 case P2P_STATE_CHILD:
-                    childLeave = leaveWork->mReceiveCallback;
-                    if (childLeave == NULL) {
-                        return;
+                    if (gP2pWork->mReceiveCallback != NULL) {
+                        gP2pWork->mReceiveCallback(0, NULL, 0);
                     }
-                    childLeave(0, 0, 0);
                     return;
             }
             break;
@@ -259,7 +209,7 @@ u8 PrintP2pStatus(u8 line) {
         line += 2;
     } else {
         PrintDebugText(0, line, "WM not Initialized\n");
-        line += 1;
+        line++;
     }
     PrintDebugText(0, line, "%s", GetWirelessStateName());
     PrintDebugText(0, line + 2, "CUR:%s TAR:%s", gP2pStateNames[gP2pWork->mState],
@@ -272,7 +222,7 @@ u8 PrintP2pStatus(u8 line) {
     if (gP2pWork->mAutoRole == 1 && gP2pWork->mState == P2P_STATE_PARENT) {
         PrintDebugText(1, line, "BEACON:%2d PTN:%1d SEQ:%1d", gP2pWork->mBeaconCount, gP2pWork->mPatternIndex,
                        gP2pWork->mSequenceIndex);
-        line += 1;
+        line++;
     }
     return line;
 }

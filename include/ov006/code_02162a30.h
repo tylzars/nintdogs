@@ -5,4 +5,4 @@
 extern struct AgiMap *gAgiMap;
 
 s32 GetAgiMapNumberCell(s32 number);
-struct AgiMap *SetAgiMapVisible(s32 isVisible);
+struct AgiMap *SetAgiMapVisible(BOOL isVisible);

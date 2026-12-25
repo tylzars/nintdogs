@@ -102,16 +102,13 @@ void EnterDogAgilitySeesawApproach(struct DogObject *dog) {
 }
 
 void EnterDogAgilitySeesawCross(struct DogObject *dog) {
-    u8 *mask;
-
     dog->mNextAnimIds[0] = DOG_ANIM_WALK_A;
     dog->mIsDecayForced = TRUE;
     dog->mGravity = -0x290;
     SetDogWalkMotion(dog);
     SetDogCollision66Priority1(dog);
-    mask = &dog->mCollisionMask;
-    *mask = dog->mCollisionMask | DOG_COLLIDE_SEESAWS;
-    *mask = dog->mCollisionMask & ~DOG_COLLIDE_BOXES;
+    dog->mCollisionMask |= DOG_COLLIDE_SEESAWS;
+    dog->mCollisionMask &= ~DOG_COLLIDE_BOXES;
 }
 
 void EnterDogAgilitySeesawWait(struct DogObject *dog) {
@@ -140,10 +137,6 @@ void EnterDogAgilityBarBWait(struct DogObject *dog) {
 
 void InitAgiMap(s32 *heap) {
     FSArchive *archive;
-    struct AgiMap *objPaletteWork;
-    struct AgiMap *charWork;
-    struct AgiMap *bgPaletteWork;
-    struct AgiMap *screenWork;
     char path[64];
 
     gAgiMap = HeapAlloc(heap, 0x188);
@@ -161,14 +154,10 @@ void InitAgiMap(s32 *heap) {
     snprintf(path, 0x40, "%s:ag_map_bg.NSCR", gAgiMapPrefix);
     gAgiMap->mBgScreenMapFile = ArchiveFileGetAddress(path);
     ArchiveUnload(archive);
-    objPaletteWork = gAgiMap;
-    GetUnpackedPaletteData(objPaletteWork->mObjPaletteFile, &objPaletteWork->mObjPalette);
-    charWork = gAgiMap;
-    GetUnpackedCharData(charWork->mBgCharsFile, &charWork->mBgChars);
-    bgPaletteWork = gAgiMap;
-    GetUnpackedPaletteData(bgPaletteWork->mBgPaletteFile, &bgPaletteWork->mBgPalette);
-    screenWork = gAgiMap;
-    NNS_G2dGetUnpackedScreenData(screenWork->mBgScreenMapFile, &screenWork->mBgScreenMap);
+    GetUnpackedPaletteData(gAgiMap->mObjPaletteFile, &gAgiMap->mObjPalette);
+    GetUnpackedCharData(gAgiMap->mBgCharsFile, &gAgiMap->mBgChars);
+    GetUnpackedPaletteData(gAgiMap->mBgPaletteFile, &gAgiMap->mBgPalette);
+    NNS_G2dGetUnpackedScreenData(gAgiMap->mBgScreenMapFile, &gAgiMap->mBgScreenMap);
     gAgiMap->mMarkCount = 0;
     gAgiMap->mGraphicsEnabled = FALSE;
     gAgiMap->mVisible = FALSE;
@@ -197,10 +186,8 @@ void DrawAgiMap(void) {
     s32 screenY;
     s32 mark;
     s32 markSide;
-    BOOL isShown;
     struct AgiMap *numberMap;
     s32 icon;
-    BOOL iconShown;
     struct AgiMap *iconMap;
     struct CellState cell;
     Vec3 pos;
@@ -246,14 +233,13 @@ void DrawAgiMap(void) {
             DrawLayoutCell(dogMap->mObjCellData, dogMap->mCellLayout, gConsole->mSubOamBuffer, &cell, 0, 0x28);
         }
     }
-    if (gFieldWork->mCompeClass != CONTEST_CLASS_NONE && (mark = gAgiMap->mMarkCount - 1) >= 0) {
-        do {
+    if (gFieldWork->mCompeClass != CONTEST_CLASS_NONE) {
+        for (mark = gAgiMap->mMarkCount - 1; mark >= 0; mark--) {
             for (markSide = 0; markSide < 2; markSide++) {
                 numberMap = gAgiMap;
                 if (numberMap->mMarkOrders[mark][markSide] >= 0) {
                     if (mark == blinkMark && markSide == blinkSide) {
-                        isShown = ((numberMap->mBlinkFrames[mark] >> 4) & 1) == 0;
-                        cell.mVisible = isShown;
+                        cell.mVisible = ((numberMap->mBlinkFrames[mark] >> 4) & 1) == 0;
                     } else {
                         cell.mVisible = TRUE;
                     }
@@ -271,13 +257,11 @@ void DrawAgiMap(void) {
                                    numberMap->mNumberCells[mark][markSide]);
                 }
             }
-            mark--;
-        } while (mark >= 0);
+        }
     }
     for (icon = gAgiMap->mMarkCount - 1; icon >= 0; icon--) {
         if (icon == blinkMark) {
-            iconShown = ((gAgiMap->mBlinkFrames[icon] >> 4) & 1) == 0;
-            cell.mVisible = iconShown;
+            cell.mVisible = ((gAgiMap->mBlinkFrames[icon] >> 4) & 1) == 0;
         } else {
             cell.mVisible = TRUE;
         }
@@ -322,9 +306,9 @@ void SetupAgiMapMarks(void) {
     s32 count;
     s32 obstacleIndex;
     s32 side;
+    s32 orderSlot;
     struct MapToolEntry *obstacle;
     BOOL isAdded;
-    s32 orderSlot;
     s32 order;
     s32 kind;
     struct MapToolEntry *kindEntry;
@@ -382,6 +366,7 @@ void SetupAgiMapMarks(void) {
                         markKind = 4;
                         break;
                 }
+// one of eight directions, from the heading of the obstacle
                 gAgiMap->mMarkDirections[gAgiMap->mMarkCount] = (u32) (kindEntry->mRotY + 0xfa5 << 0x10) >> 0x1d;
                 gAgiMap->mIconCells[gAgiMap->mMarkCount] =
                     gAgiMapObstacleCells[markKind][gAgiMap->mMarkDirections[gAgiMap->mMarkCount]];

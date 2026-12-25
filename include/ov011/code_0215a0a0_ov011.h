@@ -55,10 +55,10 @@ extern char gKeepNsbcaPathFormat[];
 
 void RotateDogViewerTail2(struct NNSG3dRS *unused, MtxFx43 *jointMtx);
 void RotateDogViewerTail3(struct NNSG3dRS *unused, MtxFx43 *jointMtx);
-void SetupDogViewerModel(struct DogLoader *loader, s32 isUnload);
+void SetupDogViewerModel(struct DogLoader *loader, BOOL isUnload);
 struct DogViewer *CreateDogViewer(NNSFndHeapHandle heap);
 struct LightNode *CreateDogViewerLight(NNSFndHeapHandle heap, s32 lightIndex);
-void *CreateDogViewerView3d(NNSFndHeapHandle heap);
+struct View3d *CreateDogViewerView3d(NNSFndHeapHandle heap);
 void InitDogViewer(void);
 void UpdateDogViewer(void);
 void UploadDogViewerTex(void);

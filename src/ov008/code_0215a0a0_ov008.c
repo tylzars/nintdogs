@@ -19,13 +19,13 @@ void NopWinkViewerCallback(void) {}
 void UpdateWinkViewerCamera(struct OrbitCamera *camera) {
     if ((u16) (gKeyState.mDown & KEY_UP) != 0) {
         camera->mPitch += 0x100;
-        if (camera->mPitch == 0x4000) {
+        if (camera->mPitch == ANGLE_QUARTER_TURN) {
             camera->mPitch = 0x3f00;
         }
     }
     if ((u16) (gKeyState.mDown & KEY_DOWN) != 0) {
         camera->mPitch -= 0x100;
-        if (camera->mPitch == 0xc000) {
+        if (camera->mPitch == ANGLE_MINUS_QUARTER_TURN) {
             camera->mPitch = 0xc100;
         }
     }
@@ -51,8 +51,8 @@ struct OrbitCamera *CreateWinkViewerCamera(s32 *heap) {
 }
 
 void UpdateWinkViewerModel(struct ViewerDog *model) {
-    s32 oldAnmIndex;
-    s32 anmIndex;
+    s32 oldKind;
+    s32 kind;
     void *anm;
     s32 frontZ;
     s32 frontY;
@@ -61,28 +61,23 @@ void UpdateWinkViewerModel(struct ViewerDog *model) {
     s32 upY;
     s32 sideZ;
     s32 sideY;
-    Vec3 *front;
-    Vec3 *frontRef;
-    Vec3 *sideRef;
     Vec3 frontAxis;
     Vec3 upAxis;
     Vec3 sideAxis;
 
-    oldAnmIndex = model->mAnmKind;
+    oldKind = model->mAnmKind;
     if ((u16) (gKeyState.mPressed & KEY_UP) != 0) {
-        model->mAnmKind = oldAnmIndex + 1;
+        model->mAnmKind++;
     }
     if ((u16) (gKeyState.mPressed & KEY_DOWN) != 0) {
         model->mAnmKind--;
     }
-    anmIndex = model->mAnmKind;
-    if (oldAnmIndex != anmIndex) {
+    kind = model->mAnmKind;
+    if (oldKind != kind) {
         anm = NULL;
-        switch (anmIndex) {
-            default:
-                if (anmIndex == 2) {
-                    anm = gWinkViewer->mSitAnm;
-                }
+        switch (kind) {
+            case 2:
+                anm = gWinkViewer->mSitAnm;
                 break;
             case 0:
                 anm = gWinkViewer->mWaitAnm;
@@ -116,16 +111,13 @@ void UpdateWinkViewerModel(struct ViewerDog *model) {
     sideAxis.y = sideY;
     sideAxis.z = sideZ;
     if (turnKey >> 0x10 != 0) {
-        front = &frontAxis;
-        VEC_MultAdd(-0x200, &sideAxis, front, front);
+        VEC_MultAdd(-0x200, &sideAxis, &frontAxis, &frontAxis);
     }
     if ((u16) (gKeyState.mDown & KEY_R) != 0) {
-        frontRef = &frontAxis;
-        VEC_MultAdd(0x200, &sideAxis, frontRef, frontRef);
+        VEC_MultAdd(0x200, &sideAxis, &frontAxis, &frontAxis);
     }
     VEC_CrossProduct(&upAxis, &frontAxis, &sideAxis);
-    sideRef = &sideAxis;
-    NormalizeAndGetLength(sideRef, sideRef);
+    NormalizeAndGetLength(&sideAxis, &sideAxis);
     VEC_CrossProduct(&sideAxis, &upAxis, &frontAxis);
     model->mModelObject.mModelMtx.mRows[0].x = sideAxis.x;
     model->mModelObject.mModelMtx.mRows[0].y = sideAxis.y;
@@ -160,7 +152,7 @@ struct View3d *CreateWinkViewerView3d(NNSFndHeapHandle heap) {
     view = CreateView3d(heap, &view3dParams);
     rootNode = GetView3dNode(view, 0);
     AddChildNode(rootNode, CreateModelObject(heap, 0x88, fieldRes));
-    model = CreateModelObject(heap, 0x8c, emptyRes);
+    model = CreateModelObject(heap, sizeof(struct ViewerDog), emptyRes);
     model->mAnmKind = 0;
     gWinkViewer->mModel = model;
     AddChildNode(rootNode, &model->mModelObject.mNode);
@@ -175,39 +167,39 @@ struct View3d *CreateWinkViewerView3d(NNSFndHeapHandle heap) {
 
 void InitWinkViewer(void) {
     void *heap;
-    struct DisplaySettings *fade;
+    struct DisplaySettings *display;
     struct WinkViewer *viewer;
-    struct DebugMonitorParams brightness;
-    struct DisplaySettingsDesc fadeParams;
+    struct DebugMonitorParams monitorParams;
+    struct DisplaySettingsDesc displayParams;
 
     heap = GetHeap(GetCurrentHeapCall());
-    brightness.mGroupId = 0xff;
-    brightness.mUnk_02 = 0;
-    CreateDebugMonitor(heap, &brightness);
+    monitorParams.mGroupId = 0xff;
+    monitorParams.mUnk_02 = 0;
+    CreateDebugMonitor(heap, &monitorParams);
     NopInitDebugMonitorCallbacks(heap, 4);
     SetDebugMonitorCallback(0, NopDebugMonitorCallback);
     SetDebugMonitorCallback(1, MeasureHeapUsage);
     SetDebugMonitorCallback(2, MeasureVramUsage);
     SetDebugMonitorCallback(3, NopWinkViewerCallback);
-    InitDisplaySettingsDesc(&fadeParams);
-    fadeParams.mMainDisplayMask = DISPLAY_LAYER_BG0;
-    fadeParams.mDispMode = 1;
-    fadeParams.mBg0As = 1;
-    fadeParams.mMainBgMode = 0;
-    fadeParams.mBankForBG = VRAM_BANK_F;
-    fadeParams.mBankForTex = VRAM_BANK_A | VRAM_BANK_B | VRAM_BANK_C | VRAM_BANK_D;
-    fadeParams.mBankForTexPltt = VRAM_BANK_E;
-    fadeParams.mBankForOBJ = VRAM_BANK_G;
-    fade = CreateDisplaySettings(heap, &fadeParams);
-    SetBg0Record(&fade->mMainBgRecords, 1, 0, 0, 1, 5, 1, 0);
-    viewer = HeapAlloc(heap, 0x14);
+    InitDisplaySettingsDesc(&displayParams);
+    displayParams.mMainDisplayMask = DISPLAY_LAYER_BG0;
+    displayParams.mDispMode = 1;
+    displayParams.mBg0As = 1;
+    displayParams.mMainBgMode = 0;
+    displayParams.mBankForBG = VRAM_BANK_F;
+    displayParams.mBankForTex = VRAM_BANK_A | VRAM_BANK_B | VRAM_BANK_C | VRAM_BANK_D;
+    displayParams.mBankForTexPltt = VRAM_BANK_E;
+    displayParams.mBankForOBJ = VRAM_BANK_G;
+    display = CreateDisplaySettings(heap, &displayParams);
+    SetBg0Record(&display->mMainBgRecords, 1, 0, 0, 1, 5, 1, 0);
+    viewer = HeapAlloc(heap, sizeof(struct WinkViewer));
     viewer->mView3d = NULL;
     viewer->mModel = NULL;
     viewer->mWaitAnm = NULL;
     viewer->mWalkAnm = NULL;
     viewer->mSitAnm = NULL;
     gWinkViewer = viewer;
-    InitDisplayFromSettings(fade);
+    InitDisplayFromSettings(display);
     gWinkViewer->mView3d = CreateWinkViewerView3d(heap);
     WaitIrqAndTurnOnDisplays();
 }

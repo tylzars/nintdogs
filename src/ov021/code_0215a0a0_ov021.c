@@ -21,9 +21,9 @@ struct ObjTest *CreateObjTest(void *heap) {
     struct ObjTest *test;
     s32 i;
 
-    test = HeapAlloc(heap, 0x4c);
+    test = HeapAlloc(heap, sizeof(struct ObjTest));
     test->mSelectFlag = TRUE;
-    test->mLeadMode = 0;
+    test->mLeadMode = OBJ_TEST_LEAD_NONE;
     test->mOam = CreateOamBuffer(heap, 0x80);
     test->mCellBank = LoadNcerData(FindSceneDirFile(gClockNcerName));
     test->mChars = LoadNcgrData(FindSceneDirFile(gClockNcgrName));
@@ -40,13 +40,13 @@ struct ObjTest *CreateObjTest(void *heap) {
 void InitObjTest(void) {
     NNSFndHeapHandle heap;
     struct DisplaySettings *display;
-    struct DebugMonitorParams heapParams;
+    struct DebugMonitorParams monitorParams;
     struct DisplaySettingsDesc displayParams;
 
     heap = GetHeap(GetCurrentHeapCall());
-    heapParams.mGroupId = 0xff;
-    heapParams.mUnk_02 = 0;
-    CreateDebugMonitor(heap, &heapParams);
+    monitorParams.mGroupId = 0xff;
+    monitorParams.mUnk_02 = 0;
+    CreateDebugMonitor(heap, &monitorParams);
     NopInitDebugMonitorCallbacks(heap, 4);
     SetDebugMonitorCallback(0, NopDebugMonitorCallback);
     SetDebugMonitorCallback(1, MeasureHeapUsage);
@@ -79,11 +79,10 @@ void ComputeAverageMotion(struct ObjTestPoint *average, struct ObjTestPoint *new
     struct ObjTestPoint *point;
     s32 deltaX;
     s32 deltaY;
-    s32 divisor;
 
     movedCount = 0;
-    average->mX = movedCount;
-    average->mY = movedCount;
+    average->mX = 0;
+    average->mY = 0;
     for (i = 0; i < count; i++) {
         if (i > 0) {
             point = &history[(u32) i];
@@ -102,9 +101,8 @@ void ComputeAverageMotion(struct ObjTestPoint *average, struct ObjTestPoint *new
     if (movedCount <= 1) {
         return;
     }
-    divisor = TO_FIXED12(movedCount);
-    average->mX = FX_Div(average->mX, divisor);
-    average->mY = FX_Div(average->mY, divisor);
+    average->mX = FX_Div(average->mX, TO_FIXED12(movedCount));
+    average->mY = FX_Div(average->mY, TO_FIXED12(movedCount));
 }
 
 void UpdateObjTest(void) {
@@ -116,7 +114,7 @@ void UpdateObjTest(void) {
     s32 touchY;
 
     if ((u16) (gKeyState.mPressed & KEY_UP) != 0) {
-        gObjTest->mLeadMode = (gObjTest->mLeadMode + 1) % 3;
+        gObjTest->mLeadMode = (gObjTest->mLeadMode + 1) % OBJ_TEST_LEAD_COUNT;
     }
     if ((u16) (gKeyState.mPressed & KEY_SELECT) != 0) {
         if (gObjTest->mSelectFlag) {
@@ -157,16 +155,19 @@ void UpdateObjTest(void) {
     AddOamBufferCell(gObjTest->mOam, gObjTest->mCell, NULL, gObjTest->mPositions, 0, 0);
 }
 
-void UploadObjTestOam(void) {
+static inline void UploadObjTestOam_inline(void) {
     struct OamBuffer *oam;
 
     oam = gObjTest->mOam;
     GX_LoadOAM(oam->mEntries, 0, oam->mMaxEntries << 3);
 }
 
+void UploadObjTestOam(void) {
+    UploadObjTestOam_inline();
+}
+
 s32 RunObjTest(void) {
     BOOL running;
-    struct OamBuffer *oam;
 
     running = TRUE;
     InitObjTest();
@@ -178,13 +179,12 @@ s32 RunObjTest(void) {
             running = FALSE;
         }
         FinishDisplayFrame();
-        oam = gObjTest->mOam;
-        GX_LoadOAM(oam->mEntries, 0, oam->mMaxEntries << 3);
+        UploadObjTestOam_inline();
         RecordFrameTimes();
     }
     StartFadeToFadedNegative(0x3c);
     RunFramesUntilFaded(UpdateObjTest, UploadObjTestOam);
-    *(&gObjTest) = NULL;
+    gObjTest = NULL;
     DisableAllBanksAndNullDisplaySettings();
     ReleaseSceneDirArchive();
     ClearDebugMonitorPointer();

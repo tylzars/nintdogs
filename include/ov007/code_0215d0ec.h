@@ -8,7 +8,7 @@ struct RelayRecord {
 };
 
 struct RelayScreen {
-    /* 0 */ struct View3d *mScene;
+    /* 0 */ struct View3d *mView;
     /* 4 */ struct OamBuffer *mSubOam;
 };
 

@@ -15,10 +15,10 @@ void NopDogViewerCallback3(void) {}
 
 void UpdateDogViewerCamera(struct OrbitCamera *camera) {
     if (gDogViewer->mViewInputEnabled) {
-        if ((u16) (gKeyState.mDown & KEY_UP) != 0 && (camera->mPitch = camera->mPitch + 0x100) == 0x4000) {
+        if ((u16) (gKeyState.mDown & KEY_UP) != 0 && (camera->mPitch += 0x100) == ANGLE_QUARTER_TURN) {
             camera->mPitch = 0x3f00;
         }
-        if ((u16) (gKeyState.mDown & KEY_DOWN) != 0 && (camera->mPitch = camera->mPitch - 0x100) == 0xc000) {
+        if ((u16) (gKeyState.mDown & KEY_DOWN) != 0 && (camera->mPitch -= 0x100) == ANGLE_MINUS_QUARTER_TURN) {
             camera->mPitch = 0xc100;
         }
         if ((u16) (gKeyState.mDown & KEY_LEFT) != 0) {
@@ -72,12 +72,6 @@ void UpdateDogViewerModel(struct DogViewerModel *model) {
     struct AnimFrameState *playback;
     s32 frameStep;
     s32 repeatKeys;
-    s32 angleY;
-    s32 deltaY;
-    s32 rateY;
-    s32 angleZ;
-    s32 deltaZ;
-    s32 rateZ;
 
     anim = model->mModelObject.mNsbcaAnims;
     viewer = gDogViewer;
@@ -113,14 +107,8 @@ void UpdateDogViewerModel(struct DogViewerModel *model) {
         }
     }
     playback->mSpeed = frameStep;
-    angleY = model->mTailAngleY;
-    deltaY = -angleY;
-    rateY = model->mTailEaseRate;
-    model->mTailAngleY = angleY + MUL_FIXED12_ROUNDED(deltaY, rateY);
-    angleZ = model->mTailAngleZ;
-    deltaZ = -angleZ;
-    rateZ = model->mTailEaseRate;
-    model->mTailAngleZ = angleZ + MUL_FIXED12_ROUNDED(deltaZ, rateZ);
+    model->mTailAngleY += MUL_FIXED12_ROUNDED(-model->mTailAngleY, model->mTailEaseRate);
+    model->mTailAngleZ += MUL_FIXED12_ROUNDED(-model->mTailAngleZ, model->mTailEaseRate);
     model->mUpdateFrames++;
     model->mModelObject.mPos.y = -gDogViewerModelOffsetY;
     UpdateModelAnims(model);
@@ -128,15 +116,12 @@ void UpdateDogViewerModel(struct DogViewerModel *model) {
 
 void RotateDogViewerTailJoint(struct NNSG3dRS *unused, MtxFx43 *jointMtx, s32 joint) {
     s32 turnY;
-    void *ptr;
     struct DogViewerModel *model;
     u16 turnZ;
     s32 posX;
     s32 posY;
     s32 posZ;
     struct DogViewer *viewer;
-    const s16 *sinCosY;
-    const s16 *sinCosZ;
     Vec3 axisY;
     Vec3 axisZ;
     MtxFx43 rotY;
@@ -152,15 +137,12 @@ void RotateDogViewerTailJoint(struct NNSG3dRS *unused, MtxFx43 *jointMtx, s32 jo
     turnY = (u16) model->mTailAngleY;
     turnZ = model->mTailAngleZ + GetBreedTailAngle((s16) viewer->mDogLoader->mBreed, viewer->mTailAngleRow, joint);
     if (joint == 0) {
-        turnY = (u32) (turnY << 0x10 >> 1) >> 0x10;
+        turnY = (u16) ((s16) turnY >> 1);
     }
-    sinCosY = FX_SinCosTable_;
-    MTX_RotAxis43(&rotY, &axisY, sinCosY[turnY >> 4 << 1], sinCosY[(turnY >> 4 << 1) + 1]);
-    sinCosZ = FX_SinCosTable_;
-    MTX_RotAxis43(&rotZ, &axisZ, sinCosZ[turnZ >> 4 << 1], sinCosZ[(turnZ >> 4 << 1) + 1]);
-    ptr = jointMtx;
-    MTX_Concat43(ptr, &rotZ, ptr);
-    MTX_Concat43(ptr, &rotY, ptr);
+    MTX_RotAxis43(&rotY, &axisY, SIN_OF_ANGLE(turnY), COS_OF_ANGLE(turnY));
+    MTX_RotAxis43(&rotZ, &axisZ, SIN_OF_ANGLE(turnZ), COS_OF_ANGLE(turnZ));
+    MTX_Concat43(jointMtx, &rotZ, jointMtx);
+    MTX_Concat43(jointMtx, &rotY, jointMtx);
     jointMtx->mRows[3].x = posX;
     jointMtx->mRows[3].y = posY;
     jointMtx->mRows[3].z = posZ;

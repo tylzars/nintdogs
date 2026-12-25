@@ -50,18 +50,16 @@ struct DisplaySettings *CreateConsoleTestDisplay(NNSFndHeapHandle heap) {
 
 void InitConsoleTestWork(void *heap, s32 archiveKind) {
     struct ConsoleTestWork *work;
-    s32 kind;
 
     LoadSceneDirArchive(heap, archiveKind);
-    work = HeapAlloc(heap, 0x24);
-    work->mScene = NULL;
+    work = HeapAlloc(heap, sizeof(struct ConsoleTestWork));
+    work->mView3d = NULL;
     work->mUnk_04 = 0;
     work->mKind = 0;
     work->mTouching = FALSE;
     work->mTouchX = 0;
     work->mTouchY = 0;
-    kind = work->mKind;
-    switch (kind) {
+    switch (work->mKind) {
         case 0:
             work->mConsole = CreateConsole(CONSOLE_MODE_MESSAGE_TEST, heap);
             break;
@@ -91,18 +89,17 @@ void InitConsoleTestWork(void *heap, s32 archiveKind) {
     gConsoleTestWork = work;
 }
 
-struct View3d *CreateConsoleTestScene(NNSFndHeapHandle heap) {
-    struct View3d *scene;
+struct View3d *CreateConsoleTestView3d(NNSFndHeapHandle heap) {
+    struct View3d *view;
     struct Camera *camera;
-    Vec3 *direction;
-    struct View3dParams sceneParams;
+    struct View3dParams viewParams;
 
     InitG3dManager(heap);
     LoadFieldModel(heap, 0);
     SetupModelResList();
-    InitView3dParams(&sceneParams);
-    scene = CreateView3d(heap, &sceneParams);
-    camera = GetView3dCamera(scene);
+    InitView3dParams(&viewParams);
+    view = CreateView3d(heap, &viewParams);
+    camera = GetView3dCamera(view);
     camera->mTarget.x = 0;
     camera->mTarget.y = 0x400;
     camera->mTarget.z = 0;
@@ -110,22 +107,19 @@ struct View3d *CreateConsoleTestScene(NNSFndHeapHandle heap) {
     camera->mPos.y = 0x3000;
     camera->mPos.z = 0x7000;
     VEC_Subtract(&camera->mTarget, &camera->mPos, &camera->mForward);
-    direction = &camera->mForward;
-    NormalizeAndGetLength(direction, direction);
-    return scene;
+    NormalizeAndGetLength(&camera->mForward, &camera->mForward);
+    return view;
 }
 
 void InitConsoleTestScreen(void) {
     NNSFndHeapHandle heap;
     struct DisplaySettings *display;
-    s32 kind;
-    s32 shownKind;
-    struct DebugMonitorParams heapGroup;
+    struct DebugMonitorParams monitorParams;
 
     heap = GetHeap(GetCurrentHeapCall());
-    heapGroup.mGroupId = 0xff;
-    heapGroup.mUnk_02 = 0;
-    CreateDebugMonitor(heap, &heapGroup);
+    monitorParams.mGroupId = 0xff;
+    monitorParams.mUnk_02 = 0;
+    CreateDebugMonitor(heap, &monitorParams);
     NopInitDebugMonitorCallbacks(heap, 4);
     SetDebugMonitorCallback(0, NopDebugMonitorCallback);
     SetDebugMonitorCallback(1, MeasureHeapUsage);
@@ -137,10 +131,9 @@ void InitConsoleTestScreen(void) {
         LoadMessageFile(heap, MESSAGE_FILE_WALKING);
     }
     InitDisplayFromSettings(display);
-    gConsoleTestWork->mScene = CreateConsoleTestScene(heap);
+    gConsoleTestWork->mView3d = CreateConsoleTestView3d(heap);
     UploadMessageWindow();
-    kind = gConsoleTestWork->mKind;
-    switch (kind) {
+    switch (gConsoleTestWork->mKind) {
         case 0:
             RequestTestScene();
             break;
@@ -164,8 +157,7 @@ void InitConsoleTestScreen(void) {
             break;
     }
     WaitIrqAndTurnOnDisplays();
-    shownKind = gConsoleTestWork->mKind;
-    switch (shownKind) {
+    switch (gConsoleTestWork->mKind) {
         case 3:
         case 4:
             reg_GX_POWCNT &= ~0x8000;
@@ -182,7 +174,7 @@ void InitConsoleTestScreen(void) {
 }
 
 static inline void UpdateConsoleTestObjects(void) {
-    DrawView3d(gConsoleTestWork->mScene);
+    DrawView3d(gConsoleTestWork->mView3d);
     ResetOamBuffer_inline(gConsoleTestWork->mMainOam);
     ResetOamBuffer_inline(gConsoleTestWork->mSubOam);
     UpdateConsole();

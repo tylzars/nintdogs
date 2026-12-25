@@ -13,9 +13,6 @@ void ReceiveP2pPowerOffReply(WirelessMessage *reply) {
 void NopP2pIndication(void) {}
 
 void ReceiveP2pResetReply(WirelessMessage *reply) {
-    s32 (*callback)();
-    struct P2pWork *work;
-    s32 target;
     u16 measureResult;
     ScanParam *scanParam;
     u8 buffer[2];
@@ -24,23 +21,20 @@ void ReceiveP2pResetReply(WirelessMessage *reply) {
     if (!FinishWirelessReset(reply)) {
         return;
     }
-    callback = gP2pWork->mEventCallback;
-    if (callback != NULL) {
-        callback(reply);
+    if (gP2pWork->mEventCallback != NULL) {
+        gP2pWork->mEventCallback(reply);
     }
-    work = gP2pWork;
-    target = work->mTargetState;
-    switch (target) {
+    switch (gP2pWork->mTargetState) {
         default:
             return;
         case P2P_STATE_HW_ON:
             PowerOffWireless(ReceiveP2pPowerOffReply, buffer);
             return;
         case P2P_STATE_PARENT:
-            work->mChannel = 0;
+            gP2pWork->mChannel = 0;
             gP2pWork->mMinBusyRatio = 0x65;
             measureResult = MeasureNextP2pChannel(1);
-            if (measureResult == 0x16) {
+            if (measureResult == P2P_NO_MORE_CHANNELS) {
                 SetP2pError(measureResult, WIRELESS_API_MEASURE_CHANNEL);
                 return;
             }
@@ -50,7 +44,7 @@ void ReceiveP2pResetReply(WirelessMessage *reply) {
             SetP2pError(measureResult, WIRELESS_API_MEASURE_CHANNEL);
             return;
         case P2P_STATE_CHILD:
-            gP2pWork->mChannel = GetWirelessNextChannel(work->mChannel);
+            gP2pWork->mChannel = GetWirelessNextChannel(gP2pWork->mChannel);
             SetWirelessScanParam(gP2pWork->mChannel);
             if (gP2pWork->mAutoRole == 1) {
                 scanParam = GetWirelessScanParam();
@@ -67,32 +61,27 @@ void ReceiveP2pResetReply(WirelessMessage *reply) {
 void ReceiveP2pMeasureReply(WirelessMessage *reply) {
     s32 error;
     u32 busyRatio;
-    struct P2pWork *work;
     s32 channel;
     u16 result;
-    struct P2pWork *failWork;
-    struct P2pWork *startWork;
     ParentParameter *parentParam;
     s32 errorApi;
     u16 buffer[3];
 
     error = reply->mResultCode;
-    if (error != NULL) {
+    if (error != 0) {
         errorApi = reply->mCommand;
         SetP2pError(error, errorApi);
         return;
     }
     busyRatio = reply->mBusyRatio;
-    work = gP2pWork;
     channel = reply->mReplyState;
-    if (work->mMinBusyRatio > busyRatio) {
-        work->mMinBusyRatio = busyRatio;
+    if (gP2pWork->mMinBusyRatio > busyRatio) {
+        gP2pWork->mMinBusyRatio = busyRatio;
         gP2pWork->mChannel = channel;
     }
     result = MeasureNextP2pChannel(channel + 1);
-    if (result == 0x16) {
-        startWork = gP2pWork;
-        InitWirelessParentParam(startWork->mChannel, startWork->mParentParam);
+    if (result == P2P_NO_MORE_CHANNELS) {
+        InitWirelessParentParam(gP2pWork->mChannel, gP2pWork->mParentParam);
         if (gP2pWork->mAutoRole == 1) {
             parentParam = GetWirelessParentParam();
             parentParam->mBeaconPeriod = PickWirelessBeaconPeriod();
@@ -103,13 +92,7 @@ void ReceiveP2pMeasureReply(WirelessMessage *reply) {
     if (result == 2) {
         return;
     }
-    failWork = gP2pWork;
-    if (failWork->mHasError == TRUE) {
-        return;
-    }
-    failWork->mHasError = TRUE;
-    gP2pWork->mErrorCode = result;
-    gP2pWork->mErrorApi = WIRELESS_API_MEASURE_CHANNEL;
+    SetP2pError(result, WIRELESS_API_MEASURE_CHANNEL);
 }
 
 void ReceiveP2pParentParamReply(WirelessMessage *reply) {
@@ -122,23 +105,21 @@ void ReceiveP2pParentParamReply(WirelessMessage *reply) {
     StartWirelessParent(ReceiveP2pStartParentReply, buffer);
 }
 
-void ReceiveP2pStartParentReply(WirelessMessage *event) {
+void ReceiveP2pStartParentReply(WirelessMessage *reply) {
     u16 result;
     s32 disconnectResult;
 
-    if (!FinishWirelessStartParent(event)) {
+    if (!FinishWirelessStartParent(reply)) {
         return;
     }
-    switch (event->mReplyState) {
+    switch (reply->mReplyState) {
         case 0:
             switch (gP2pWork->mTargetState) {
                 case P2P_STATE_HW_ON:
-                    if (!gP2pWork->mResetPending) {
-                        gP2pWork->mResetPending = TRUE;
-                    }
+                    RequestP2pReset_inline();
                     break;
                 case P2P_STATE_PARENT:
-                    result = SetPortCallback(5, (WirelessMessageCallback) ReceiveP2pData, NULL);
+                    result = SetPortCallback(5, ReceiveP2pData, NULL);
                     if (result != 0) {
                         return;
                     }
@@ -146,32 +127,25 @@ void ReceiveP2pStartParentReply(WirelessMessage *event) {
                                     gP2pWork->mSendBuffer, gP2pWork->mSendBufferSize, 0, &result);
                     break;
                 case P2P_STATE_CHILD:
-                    if (!gP2pWork->mResetPending) {
-                        gP2pWork->mResetPending = TRUE;
-                    }
+                    RequestP2pReset_inline();
                     break;
             }
             break;
         case 2:
             break;
         case 7:
-            if (gP2pWork->mChildFilterCallback != NULL && gP2pWork->mChildFilterCallback(event) == 0) {
-                disconnectResult = WM_Disconnect(NULL, event->mChildAid);
+            if (gP2pWork->mChildFilterCallback != NULL && gP2pWork->mChildFilterCallback(reply) == FALSE) {
+                disconnectResult = WM_Disconnect(NULL, reply->mChildAid);
                 if (disconnectResult == 2) {
                     return;
                 }
-                if (gP2pWork->mHasError == TRUE) {
-                    return;
-                }
-                gP2pWork->mHasError = TRUE;
-                gP2pWork->mErrorCode = disconnectResult;
-                gP2pWork->mErrorApi = WIRELESS_API_DISCONNECT;
+                SetP2pError(disconnectResult, WIRELESS_API_DISCONNECT);
                 return;
             }
             if (gP2pWork->mEventCallback != NULL) {
-                gP2pWork->mEventCallback(event);
+                gP2pWork->mEventCallback(reply);
             }
-            AddWirelessChild(event->mChildAid);
+            AddWirelessChild(reply->mChildAid);
             break;
         case 9:
             if (gP2pWork->mAutoRole == 0) {
@@ -180,12 +154,7 @@ void ReceiveP2pStartParentReply(WirelessMessage *event) {
             if (GetWirelessChildMask() != 0) {
                 return;
             }
-            if (gP2pWork->mHasError == TRUE) {
-                return;
-            }
-            gP2pWork->mHasError = TRUE;
-            gP2pWork->mErrorCode = 0x14;
-            gP2pWork->mErrorApi = WIRELESS_API_START_PARENT;
+            SetP2pError(0x14, WIRELESS_API_START_PARENT);
             break;
     }
 }
@@ -194,7 +163,7 @@ static inline BOOL TrySwitchP2pToParent(void) {
     u8 buffer[2];
 
     if (gP2pWork->mAutoRole != 0) {
-        gP2pWork->mScanCount = gP2pWork->mScanCount + 1;
+        gP2pWork->mScanCount++;
         if (gP2pWork->mScanCount > gP2pWork->mScanLimit) {
             gP2pWork->mScanCount = 0;
             gP2pWork->mTargetState = P2P_STATE_PARENT;
@@ -220,7 +189,6 @@ static inline void ScanNextP2pChannel(u16 *result) {
 }
 
 void ReceiveP2pScanReply(WirelessMessage *reply) {
-    s32 (*filter)();
     u8 buffer[2];
     u16 result;
     u8 endBuffer[2];
@@ -234,9 +202,7 @@ void ReceiveP2pScanReply(WirelessMessage *reply) {
         default:
             return;
         case P2P_STATE_HW_ON:
-            if (!gP2pWork->mResetPending) {
-                gP2pWork->mResetPending = TRUE;
-            }
+            RequestP2pReset_inline();
             return;
         case P2P_STATE_PARENT:
             StopWirelessScan(ReceiveP2pEndScanReply, buffer);
@@ -250,8 +216,8 @@ void ReceiveP2pScanReply(WirelessMessage *reply) {
                         gP2pWork->mGameFoundCallback(GetWirelessScanResult());
                     }
                     if (IsWirelessScanGgidMatch(RELAY_GGID) && (GetWirelessScanResult()->mAttribute & 1) != 0) {
-                        filter = gP2pWork->mParentFilterCallback;
-                        if (filter != NULL && filter(reply) == 0) {
+                        if (gP2pWork->mParentFilterCallback != NULL &&
+                            gP2pWork->mParentFilterCallback(reply) == FALSE) {
                             if (TrySwitchP2pToParent()) {
                                 return;
                             }

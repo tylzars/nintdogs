@@ -15,6 +15,9 @@
 
 struct RelayView *gRelayView;
 
+// The most the eight digit cells are given.
+#define RELAY_COUNT_MAX 99999999
+
 static inline struct LayoutCell *GetRelayLayoutEntry(struct CellLayout *layout, s32 index) {
     struct LayoutCell *entries = layout->mCells;
     return &entries[index];
@@ -51,7 +54,7 @@ void InitRelayView(s32 *heap) {
     char path[64];
 
     LoadArchiveToHeap(heap, gRelayArchiveName, "2D/Relay2D.narc");
-    view = HeapAlloc(heap, 0x68);
+    view = HeapAlloc(heap, sizeof(struct RelayView));
     gRelayView = view;
     view->mHeap = heap;
     snprintf(path, 0x40, "%s:JPRelay_d.bncl", gRelayArchiveName);
@@ -128,110 +131,74 @@ void InitRelayView(s32 *heap) {
     reg_G2S_DB_BLDCNT = 0;
 }
 
-void *gRelayArchiveName = "NRL";
+char *gRelayArchiveName = "NRL";
 
 s32 UpdateRelayView(void) {
-    struct RelayView *view;
-    struct RelayView *wrapView;
-    struct RelayView *firstView;
-    struct RelayView *animView;
-    s32 frame;
-    s32 anim;
-    struct RelayView *secondView;
-    struct RelayView *countView;
     s32 i;
-    struct RelayView *clampView;
-    struct RelayView *maxView;
     s32 gainedZero;
     s32 gained;
-    struct RelayView *digitView;
-    s32 value;
-    s32 digit;
-    struct RelayView *minView;
-    struct RelayView *limitView;
+    s32 gainedDigit;
     s32 countZero;
     s32 count;
-    struct RelayView *countDigitView;
-    s32 countValue;
     s32 countDigit;
-    struct RelayView *statusView;
-    struct RelayView *offView;
-    struct RelayView *onView;
     struct CellState sprite = {1, 1, 0, 0, 0};
 
-    view = gRelayView;
-    view->mAnimFrames++;
-    wrapView = gRelayView;
-    if (wrapView->mAnimFrames > 0x7530) {
-        wrapView->mAnimFrames = 0;
+    gRelayView->mAnimFrames++;
+    if (gRelayView->mAnimFrames > 30000) {
+        gRelayView->mAnimFrames = 0;
     }
-    firstView = gRelayView;
-    sprite.mOffsetX = firstView->mCell0PosX;
-    sprite.mOffsetY = firstView->mCell0PosY;
-    DrawLayoutCell(firstView->mCells, firstView->mCellLayout, GetRelayOam(), &sprite, 0, 0);
-    animView = gRelayView;
-    sprite.mOffsetX = animView->mAnimPosX;
-    sprite.mOffsetY = animView->mAnimPosY;
-    frame = animView->mAnimFrames;
-    anim = frame / 9;
-    DrawLayoutCell(animView->mCells, animView->mCellLayout, GetRelayOam(), &sprite, 0, anim % 3 + 2);
-    secondView = gRelayView;
-    sprite.mOffsetX = secondView->mCell1PosX;
-    sprite.mOffsetY = secondView->mCell1PosY;
-    DrawLayoutCell(secondView->mCells, secondView->mCellLayout, GetRelayOam(), &sprite, 0, 1);
-    countView = gRelayView;
-    if (countView->mCount < GetRelayCount()) {
-        countView->mGainedTotal += GetRelayCount() - countView->mCount;
+    sprite.mOffsetX = gRelayView->mCell0PosX;
+    sprite.mOffsetY = gRelayView->mCell0PosY;
+    DrawLayoutCell(gRelayView->mCells, gRelayView->mCellLayout, GetRelayOam(), &sprite, 0, 0);
+    sprite.mOffsetX = gRelayView->mAnimPosX;
+    sprite.mOffsetY = gRelayView->mAnimPosY;
+    DrawLayoutCell(gRelayView->mCells, gRelayView->mCellLayout, GetRelayOam(), &sprite, 0,
+                   gRelayView->mAnimFrames / 9 % 3 + 2);
+    sprite.mOffsetX = gRelayView->mCell1PosX;
+    sprite.mOffsetY = gRelayView->mCell1PosY;
+    DrawLayoutCell(gRelayView->mCells, gRelayView->mCellLayout, GetRelayOam(), &sprite, 0, 1);
+    if (gRelayView->mCount < GetRelayCount()) {
+        gRelayView->mGainedTotal += GetRelayCount() - gRelayView->mCount;
     }
-    clampView = gRelayView;
-    if (clampView->mGainedTotal < 0) {
-        clampView->mGainedTotal = 0;
+    if (gRelayView->mGainedTotal < 0) {
+        gRelayView->mGainedTotal = 0;
     }
-    maxView = gRelayView;
-    if (maxView->mGainedTotal > 0x5f5e0ff) {
-        maxView->mGainedTotal = 0x5f5e0ff;
+    if (gRelayView->mGainedTotal > RELAY_COUNT_MAX) {
+        gRelayView->mGainedTotal = RELAY_COUNT_MAX;
     }
     gained = gRelayView->mGainedTotal;
     for (i = 0, gainedZero = 0; i < 8; i++) {
-        digitView = gRelayView;
-        value = gained;
-        sprite.mOffsetX = digitView->mGainedDigitPos[i].mX;
-        digit = gained % 0xa;
-        sprite.mOffsetY = digitView->mGainedDigitPos[i].mY;
-        gained = value / 0xa;
+        sprite.mOffsetX = gRelayView->mGainedDigitPos[i].mX;
+        gainedDigit = gained % 10;
+        sprite.mOffsetY = gRelayView->mGainedDigitPos[i].mY;
+        gained /= 10;
         if (i < 7) {
-            DrawLayoutCell(digitView->mCells, digitView->mCellLayout, GetRelayOam(), &sprite, gainedZero, digit + 0x15);
+            DrawLayoutCell(gRelayView->mCells, gRelayView->mCellLayout, GetRelayOam(), &sprite, gainedZero,
+                           gainedDigit + 0x15);
         }
     }
     gRelayView->mCount = GetRelayCount();
-    minView = gRelayView;
-    if (minView->mCount < 0) {
-        minView->mCount = 0;
+    if (gRelayView->mCount < 0) {
+        gRelayView->mCount = 0;
     }
-    limitView = gRelayView;
-    if (limitView->mCount > 0x5f5e0ff) {
-        limitView->mCount = 0x5f5e0ff;
+    if (gRelayView->mCount > RELAY_COUNT_MAX) {
+        gRelayView->mCount = RELAY_COUNT_MAX;
     }
     count = gRelayView->mCount;
     for (i = 0, countZero = 0; i < 8; i++) {
-        countDigitView = gRelayView;
-        countValue = count;
-        sprite.mOffsetX = countDigitView->mCountDigitPos[i].mX;
-        countDigit = count % 0xa;
-        sprite.mOffsetY = countDigitView->mCountDigitPos[i].mY;
-        count = countValue / 0xa;
+        sprite.mOffsetX = gRelayView->mCountDigitPos[i].mX;
+        countDigit = count % 10;
+        sprite.mOffsetY = gRelayView->mCountDigitPos[i].mY;
+        count /= 10;
         if (i < 7) {
-            DrawLayoutCell(countDigitView->mCells, countDigitView->mCellLayout, GetRelayOam(), &sprite, countZero,
+            DrawLayoutCell(gRelayView->mCells, gRelayView->mCellLayout, GetRelayOam(), &sprite, countZero,
                            countDigit + 0x15);
         }
     }
-    statusView = gRelayView;
-    sprite.mOffsetX = statusView->mStatusPosX;
-    sprite.mOffsetY = statusView->mStatusPosY;
+    sprite.mOffsetX = gRelayView->mStatusPosX;
+    sprite.mOffsetY = gRelayView->mStatusPosY;
     if (!ReturnFalseSaveData()) {
-        offView = gRelayView;
-        return DrawLayoutCell(offView->mCells, offView->mCellLayout, GetRelayOam(), &sprite, 0, 0x1f);
+        return DrawLayoutCell(gRelayView->mCells, gRelayView->mCellLayout, GetRelayOam(), &sprite, 0, 0x1f);
     }
-    onView = gRelayView;
-    return DrawLayoutCell(onView->mCells, onView->mCellLayout, GetRelayOam(), &sprite, 0, 0x20);
+    return DrawLayoutCell(gRelayView->mCells, gRelayView->mCellLayout, GetRelayOam(), &sprite, 0, 0x20);
 }

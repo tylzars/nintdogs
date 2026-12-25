@@ -25,12 +25,16 @@ struct NinlogoWork *gNinlogoWork;
 
 void NopNinlogoCallback4(void) {}
 
-void NopNinlogoCallback3(void) {
-    u16 slot;
+static inline void NopNinlogoEntries_inline(void) {
+    u16 j;
 
-    for (slot = 0; slot < 2; slot++) {
-        GetDebugMonitorEntry(slot);
+    for (j = 0; j < 2; j++) {
+        GetDebugMonitorEntry(j);
     }
+}
+
+void NopNinlogoCallback3(void) {
+    NopNinlogoEntries_inline();
 }
 
 void ComputeNinlogoCameraVectors(struct NinlogoCamera *camera) {
@@ -60,6 +64,7 @@ void ComputeNinlogoCameraVectors(struct NinlogoCamera *camera) {
     vectors[0].y += vectors[1].y;
     vectors[0].z = FROM_FIXED12(vectors[0].z * cosYaw + vectors[1].z);
     sine = FX_SinCosTable_[upIndex];
+// the up vector leans from the y axis by the up angle, along the yaw
     vectors[2].x = MulFixedRounded_inline(sine, cosYaw);
     vectors[2].y = FX_SinCosTable_[upIndex + 1];
     vectors[2].z = -MulFixedRounded_inline(sine, sinYaw);
@@ -69,7 +74,7 @@ struct NinlogoWork *CreateNinlogoWork(s32 *heap) {
     struct NinlogoWork *work;
     s32 i;
 
-    work = HeapAlloc(heap, 0x100);
+    work = HeapAlloc(heap, sizeof(struct NinlogoWork));
     work->mUnk_00[0] = 0;
     work->mUnk_04 = 0;
     work->mCamera.mFovSin = 0x800;
@@ -148,25 +153,18 @@ s32 InitNinlogoScreen(void) {
     NNSG3dResDictEntryHeader *modelEntry;
     s32 i;
     NNSG3dResMdl *model;
-    void *zero;
     NNSG3dAnmObj *anm;
     s32 entry;
-    s32 entryCount;
-    s32 entryOffset;
-    s32 entryEnd;
-    struct NinlogoWork *work;
-    struct NinlogoWork *winkWork;
-    struct NinlogoWork *drawWork;
-    struct DebugMonitorParams heapGroup;
-    u8 allocWork[16];
-    u8 name[16];
+    struct DebugMonitorParams monitorParams;
+    u8 allocator[16];
+    u8 nodeName[16];
     struct DisplaySettingsDesc params;
     enum { NINLOGO_RES_FILE_NONE } resFile;
 
     heap = GetHeap(GetCurrentHeapCall());
-    heapGroup.mGroupId = 0xff;
-    heapGroup.mUnk_02 = 0;
-    CreateDebugMonitor(heap, &heapGroup);
+    monitorParams.mGroupId = 0xff;
+    monitorParams.mUnk_02 = 0;
+    CreateDebugMonitor(heap, &monitorParams);
     NopInitDebugMonitorCallbacks(heap, 5);
     SetDebugMonitorCallback(0, NopDebugMonitorCallback);
     SetDebugMonitorCallback(1, MeasureHeapUsage);
@@ -209,68 +207,57 @@ s32 InitNinlogoScreen(void) {
     gNinlogoWork->mJointAnmData[2] = LoadDogAnm(heap, DOG_ANM_FILE_EAT_A);
     gNinlogoWork->mWinkAnmData = FindDogKeepEntry("wink_a.nsbtp");
     NNS_G3dRenderObjInit(&gNinlogoWork->mRenderObj, model);
-    snprintf(name, 0x10, "chest");
-    NNS_G3dGetResDictIdxByName(&model->mNodeInfo, name);
+    snprintf(nodeName, sizeof(nodeName), "chest");
+    NNS_G3dGetResDictIdxByName(&model->mNodeInfo, nodeName);
     WalkModelSbcTree(model, 0, 0);
-    InitHeapAllocator(allocWork, heap, 4);
-    zero = NULL;
+    InitHeapAllocator(allocator, heap, 4);
     for (i = 0; i < 3; i++) {
-        gNinlogoWork->mJointAnms[i] = AllocAnmObj(allocWork, gNinlogoWork->mJointAnmData[0], model);
-        NNS_G3dAnmObjInit(gNinlogoWork->mJointAnms[i], gNinlogoWork->mJointAnmData[i], model, zero);
-        entry = 0;
+        gNinlogoWork->mJointAnms[i] = AllocAnmObj(allocator, gNinlogoWork->mJointAnmData[0], model);
+        NNS_G3dAnmObjInit(gNinlogoWork->mJointAnms[i], gNinlogoWork->mJointAnmData[i], model, NULL);
         anm = gNinlogoWork->mJointAnms[i];
-        entryCount = anm->mNumMapData;
-        if (entryCount > 0) {
-            do {
-                entryOffset = entry - 0xa;
-                switch (entryOffset) {
-                    case 0:
-                    case 1:
-                    case 2:
-                    case 3:
-                    case 4:
-                    case 5:
-                    case 6:
-                    case 7:
-                        if (i != 2) {
-                            anm->mMapData[entry] &= ~0x100;
-                        }
-                        break;
-                    case 8:
-                    case 9:
-                    case 0xa:
-                    case 0xb:
-                    case 0xc:
-                    case 0xd:
-                    case 0xe:
-                    case 0xf:
-                    case 0x10:
-                    case 0x11:
-                    case 0x12:
-                    case 0x13:
-                        if (i != 1) {
-                            anm->mMapData[entry] &= ~0x100;
-                        }
-                        break;
-                    default:
-                        if (i != 0) {
-                            anm->mMapData[entry] &= ~0x100;
-                        }
-                        break;
-                }
-                entry++;
-                entryEnd = anm->mNumMapData;
-            } while (entry < entryEnd);
+        for (entry = 0; entry < anm->mNumMapData; entry++) {
+            switch (entry) {
+                case 0xa:
+                case 0xb:
+                case 0xc:
+                case 0xd:
+                case 0xe:
+                case 0xf:
+                case 0x10:
+                case 0x11:
+                    if (i != 2) {
+                        anm->mMapData[entry] &= ~0x100;
+                    }
+                    break;
+                case 0x12:
+                case 0x13:
+                case 0x14:
+                case 0x15:
+                case 0x16:
+                case 0x17:
+                case 0x18:
+                case 0x19:
+                case 0x1a:
+                case 0x1b:
+                case 0x1c:
+                case 0x1d:
+                    if (i != 1) {
+                        anm->mMapData[entry] &= ~0x100;
+                    }
+                    break;
+                default:
+                    if (i != 0) {
+                        anm->mMapData[entry] &= ~0x100;
+                    }
+                    break;
+            }
         }
-        work = gNinlogoWork;
-        NNS_G3dRenderObjAddAnmObj(&work->mRenderObj, work->mJointAnms[i]);
+        NNS_G3dRenderObjAddAnmObj(&gNinlogoWork->mRenderObj, gNinlogoWork->mJointAnms[i]);
     }
-    gNinlogoWork->mWinkAnm = AllocAnmObj(allocWork, gNinlogoWork->mWinkAnmData, model);
-    winkWork = gNinlogoWork;
-    NNS_G3dAnmObjInit(winkWork->mWinkAnm, winkWork->mWinkAnmData, model,
+    gNinlogoWork->mWinkAnm = AllocAnmObj(allocator, gNinlogoWork->mWinkAnmData, model);
+    NNS_G3dAnmObjInit(gNinlogoWork->mWinkAnm, gNinlogoWork->mWinkAnmData, model,
                       NNS_G3dGetTex((NNSG3dResFileHeader *) resFile));
-    drawWork = gNinlogoWork;
-    NNS_G3dRenderObjAddAnmObj(&drawWork->mRenderObj, drawWork->mWinkAnm);
+    NNS_G3dRenderObjAddAnmObj(&gNinlogoWork->mRenderObj, gNinlogoWork->mWinkAnm);
     GX_LoadBGPltt(gNinlogoWork->mPalette->mRawData, 0, 0x200);
     GX_LoadBG2Char(gNinlogoWork->mChars->mRawData, 0, 0x8000);
     GX_LoadBG2Scr(gNinlogoWork->mScreenMap, 0, 0x800);
@@ -296,15 +283,14 @@ void UpdateNinlogoCameraKeys(struct NinlogoCamera *camera) {
     if ((u16) (gKeyState.mDown & KEY_RIGHT) != 0) {
         camera->mYaw += 0x100;
     }
-    if ((u16) (gKeyState.mDown & KEY_L) != 0 && (camera->mDistance = camera->mDistance + 0x100) > 0x18000) {
+    if ((u16) (gKeyState.mDown & KEY_L) != 0 && (camera->mDistance += 0x100) > 0x18000) {
         camera->mDistance = 0x18000;
     }
-    if ((u16) (gKeyState.mDown & KEY_R) == 0) {
-        return;
-    }
-    camera->mDistance -= 0x100;
-    if (camera->mDistance < 0x4000) {
-        camera->mDistance = 0x4000;
+    if ((u16) (gKeyState.mDown & KEY_R) != 0) {
+        camera->mDistance -= 0x100;
+        if (camera->mDistance < 0x4000) {
+            camera->mDistance = 0x4000;
+        }
     }
 }
 
@@ -319,14 +305,6 @@ static inline void ClearNinlogoVector(Vec3 *vector) {
 
 static inline s32 GetNinlogoFrameCount(struct NinlogoAnmView *anm) {
     return anm->mFrameCount;
-}
-
-static inline void NopNinlogoEntries_inline(void) {
-    u16 j;
-
-    for (j = 0; j < 2; j++) {
-        GetDebugMonitorEntry(j);
-    }
 }
 
 void UpdateNinlogoScreen(void) {
@@ -379,7 +357,7 @@ s32 RunNinlogoScreen(void) {
     running = TRUE;
     InitNinlogoScreen();
     StartWipeToClear();
-    while (running != 0) {
+    while (running) {
         PrepareDisplayFrame();
         UpdateNinlogoScreen();
         if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & KEY_START) != 0) {

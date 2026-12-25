@@ -9,10 +9,11 @@
 #define GRID_TILE_NUMBER 8
 #define GRID_SIZE_MAX 0x10
 
+// The first cell is at tile (8, 8) of the screen map; the run counts stand above and left of it.
 struct GridEditor {
     /* 000 */ NNSFndHeapHandle mHeap;
     /* 004 */ u16 mScreenMap[0x600];
-    /* c04 */ u8 mCells[16][16];
+    /* c04 */ u8 mCells[GRID_SIZE_MAX][GRID_SIZE_MAX];
     /* d04 */ s32 mWidth;
     /* d08 */ s32 mHeight;
     /* d0c */ u8 mColumnRunCounts[8][16];
@@ -20,8 +21,8 @@ struct GridEditor {
     /* e0c */ BOOL mDragFill;
 };
 
-extern const u16 gGridEditorPalette[];
-extern const u8 gGridEditorChars[];
+extern const u16 gGridEditorPalette[12];
+extern const u8 gGridEditorChars[0x400];
 extern struct GridEditor *gGridEditor;
 
 void InitGridEditor(void);

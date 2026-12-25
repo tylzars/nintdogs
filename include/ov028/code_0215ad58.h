@@ -11,6 +11,8 @@ struct NetData;
 #define JOY_TEST_WIRELESS_IDLE 1
 #define JOY_TEST_WIRELESS_PARENT 2
 #define JOY_TEST_WIRELESS_BUSY 3
+// MeasureNextJoyTestChannel has passed the last channel
+#define JOY_TEST_NO_MORE_CHANNELS 0x16
 
 struct JoyTestTransfer {
     /* 000 */ s32 mRequestState;
@@ -75,6 +77,24 @@ static inline void SetJoyTestResetPending(void) {
     }
 }
 
+static inline void RequestJoyTestWirelessReset(void) {
+    ReadWirelessStatusWrapper();
+    switch (GetWirelessState()) {
+        case WIRELESS_STATE_PARENT:
+        case WIRELESS_STATE_MP_PARENT:
+        case WIRELESS_STATE_MP_PARENT_KS:
+        case WIRELESS_STATE_SCAN:
+        case WIRELESS_STATE_CHILD:
+        case WIRELESS_STATE_MP_CHILD:
+        case WIRELESS_STATE_MP_CHILD_KS:
+        case WIRELESS_STATE_DCF_CHILD:
+            gJoyTestWireless->mState = JOY_TEST_WIRELESS_BUSY;
+            gJoyTestWireless->mTargetState = JOY_TEST_WIRELESS_IDLE;
+            SetJoyTestResetPending();
+            break;
+    }
+}
+
 // measure the next allowed channel from this one on
 static inline u16 MeasureNextJoyTestChannel(u16 channel) {
     s32 allowedMask;
@@ -90,7 +110,7 @@ static inline u16 MeasureNextJoyTestChannel(u16 channel) {
     while (((1 << (channel - 1)) & allowedMask) == 0) {
         channel++;
         if (channel > 0x10) {
-            return 0x16;
+            return JOY_TEST_NO_MORE_CHANNELS;
         }
     }
     StartWirelessMeasureChannel((void (*)()) ReceiveJoyTestMeasureReply, channel, &status);
@@ -103,7 +123,7 @@ static inline void StartJoyTestChannelMeasure_inline(void) {
     gJoyTestWireless->mBestChannel = 0;
     gJoyTestWireless->mBestBusyRatio = 0x65;
     result = MeasureNextJoyTestChannel(1);
-    if (result == 0x16) {
+    if (result == JOY_TEST_NO_MORE_CHANNELS) {
         SetJoyTestError(result, 0x1e);
         return;
     }

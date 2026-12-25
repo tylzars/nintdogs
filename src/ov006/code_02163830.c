@@ -116,62 +116,39 @@ void EnterDogAgilityHurdleApproach(struct DogObject *dog) {
     SetDogWideCollisionPriority1(dog);
 }
 
-void EnterDogAgilityHurdleShortLeap(struct DogObject *dog) {
-    struct MapToolEntry *obstacle;
-    struct MapToolEntry *kindEntry;
-    s32 x;
-    s32 z;
+// Sets the move target far beyond the hurdle of the dog's course entry, on the line from the dog through it.
+static inline void AimPastAgilityHurdle_inline(struct DogObject *dog) {
+    struct MapToolEntry *entry;
+    struct MapToolEntry *hurdle;
 
-    dog->mNextAnimIds[0] = DOG_ANIM_HOP_H;
+    entry = GetDogTargetGroup9Entry(dog);
+    if (entry != NULL && (hurdle = GetMapToolEntry(entry->mKind, (s16) entry->mKindIndex)) != NULL) {
+        dog->mMoveTargetPos = hurdle->mPos;
+        dog->mMoveTargetPos.x += (dog->mMoveTargetPos.x - dog->mPos.x) * 0xa;
+        dog->mMoveTargetPos.z += (dog->mMoveTargetPos.z - dog->mPos.z) * 0xa;
+    }
+}
+
+void EnterDogAgilityHurdleShortLeap(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x13e;
     dog->mIsDecayForced = TRUE;
     SetDogWideCollisionPriority1(dog);
-    obstacle = GetDogTargetGroup9Entry(dog);
-    if (obstacle != NULL && (kindEntry = GetMapToolEntry(obstacle->mKind, (s16) obstacle->mKindIndex)) != NULL) {
-        dog->mMoveTargetPos = kindEntry->mPos;
-        x = dog->mMoveTargetPos.x;
-        dog->mMoveTargetPos.x = x + (x - dog->mPos.x) * 0xa;
-        z = dog->mMoveTargetPos.z;
-        dog->mMoveTargetPos.z = z + (z - dog->mPos.z) * 0xa;
-    }
-    dog->mCollisionMask &= ~DOG_COLLIDE_SPHERES;
+    AimPastAgilityHurdle_inline(dog);
+    dog->mCollisionMask &= ~4;
 }
 
 void EnterDogAgilityHurdleMidLeap(struct DogObject *dog) {
-    struct MapToolEntry *obstacle;
-    struct MapToolEntry *kindEntry;
-    s32 x;
-    s32 z;
-
     dog->mNextAnimIds[0] = PickDogJumpBOrCAnim();
     dog->mIsDecayForced = TRUE;
     SetDogWideCollisionPriority1(dog);
-    obstacle = GetDogTargetGroup9Entry(dog);
-    if (obstacle != NULL && (kindEntry = GetMapToolEntry(obstacle->mKind, (s16) obstacle->mKindIndex)) != NULL) {
-        dog->mMoveTargetPos = kindEntry->mPos;
-        x = dog->mMoveTargetPos.x;
-        dog->mMoveTargetPos.x = x + (x - dog->mPos.x) * 0xa;
-        z = dog->mMoveTargetPos.z;
-        dog->mMoveTargetPos.z = z + (z - dog->mPos.z) * 0xa;
-    }
+    AimPastAgilityHurdle_inline(dog);
     dog->mCollisionMask &= ~DOG_COLLIDE_SPHERES;
 }
 
 void EnterDogAgilityHurdleLongLeap(struct DogObject *dog) {
-    struct MapToolEntry *obstacle;
-    struct MapToolEntry *kindEntry;
-    s32 x;
-    s32 z;
-
     dog->mNextAnimIds[0] = PickDogJumpDOrEAnim();
     dog->mIsDecayForced = TRUE;
     SetDogWideCollisionPriority1(dog);
-    obstacle = GetDogTargetGroup9Entry(dog);
-    if (obstacle != NULL && (kindEntry = GetMapToolEntry(obstacle->mKind, (s16) obstacle->mKindIndex)) != NULL) {
-        dog->mMoveTargetPos = kindEntry->mPos;
-        x = dog->mMoveTargetPos.x;
-        dog->mMoveTargetPos.x = x + (x - dog->mPos.x) * 0xa;
-        z = dog->mMoveTargetPos.z;
-        dog->mMoveTargetPos.z = z + (z - dog->mPos.z) * 0xa;
-    }
+    AimPastAgilityHurdle_inline(dog);
     dog->mCollisionMask &= ~DOG_COLLIDE_SPHERES;
 }

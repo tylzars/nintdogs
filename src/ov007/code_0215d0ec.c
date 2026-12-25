@@ -24,6 +24,7 @@
 #include "registers.h"
 #include "code_02080f80.h"
 #include "code_02073acc.h"
+
 #include "main/code_020dc7dc.h"
 #include "code_0206906c.h"
 #define RELAY_STATE_WAIT_OFF 0
@@ -80,34 +81,34 @@ void InitRelayScreen(void) {
     void *heap;
     struct DisplaySettings *display;
     struct RelayScreen *screen;
-    void *scene;
+    void *view;
     struct Camera *camera;
     Vec3 *target;
     Vec3 *position;
     Vec3 *direction;
     struct OamBuffer *oam;
-    struct DebugMonitorParams heapGroup;
+    struct DebugMonitorParams monitorParams;
     volatile u32 fill;
-    struct View3dParams sceneParams;
+    struct View3dParams viewParams;
 
     heap = GetHeap(GetCurrentHeapCall());
-    heapGroup.mGroupId = 0xff;
-    heapGroup.mUnk_02 = 0;
-    CreateDebugMonitor(heap, &heapGroup);
+    monitorParams.mGroupId = 0xff;
+    monitorParams.mUnk_02 = 0;
+    CreateDebugMonitor(heap, &monitorParams);
     NopInitDebugMonitorCallbacks(heap, 4);
     SetDebugMonitorCallback(0, NopDebugMonitorCallback);
     InitRelayRecords(heap);
     display = CreateRelayDisplay(heap);
-    screen = HeapAlloc(heap, 8);
-    screen->mScene = NULL;
+    screen = HeapAlloc(heap, sizeof(struct RelayScreen));
+    screen->mView = NULL;
     gRelayScreen = screen;
     InitDisplayFromSettings(display);
     reg_GX_POWCNT |= 0x8000;
     InitG3dManager(heap);
     SetupModelResList();
-    InitView3dParams(&sceneParams);
-    scene = CreateView3d(heap, &sceneParams);
-    camera = GetView3dCamera(scene);
+    InitView3dParams(&viewParams);
+    view = CreateView3d(heap, &viewParams);
+    camera = GetView3dCamera(view);
     target = &camera->mTarget;
     camera->mTarget.x = 0;
     target->y = 0x400;
@@ -119,7 +120,7 @@ void InitRelayScreen(void) {
     VEC_Subtract(target, position, &camera->mForward);
     direction = &camera->mForward;
     NormalizeAndGetLength(direction, direction);
-    gRelayScreen->mScene = scene;
+    gRelayScreen->mView = view;
     UploadMessageWindow();
     gRelayScreen->mSubOam = CreateOamBuffer(heap, 0x80);
     oam = gRelayScreen->mSubOam;
@@ -150,7 +151,7 @@ void RunRelayScreen(void) {
     StartFadeToClear(0x1e);
     for (;;) {
         PrepareDisplayFrame();
-        DrawView3d(gRelayScreen->mScene);
+        DrawView3d(gRelayScreen->mView);
         UpdateRelayScreen();
         UpdateRelayView();
         FinishDisplayFrame();
@@ -178,12 +179,12 @@ void InitRelayRecords(NNSFndHeapHandle heap) {
     struct RelayRecord *received;
     s16 i;
     BOOL empty;
-    struct ParticleEmitter *npcFile;
+    void *npcFile;
 
-    gRelayRecord = HeapAlloc(heap, 0x74f8);
-    received = HeapAlloc(heap, 0x74f8);
+    gRelayRecord = HeapAlloc(heap, sizeof(struct RelayRecord));
+    received = HeapAlloc(heap, sizeof(struct RelayRecord));
     gRelayRecvRecord = received;
-    InitRelayP2p(heap, received, 0x74f8);
+    InitRelayP2p(heap, received, sizeof(struct RelayRecord));
     gRelayExchangeCount = 0;
     NopInitRelayRecords(gRelayRecord);
     empty = TRUE;
@@ -197,7 +198,7 @@ void InitRelayRecords(NNSFndHeapHandle heap) {
         return;
     }
     npcFile = LoadFileToHeap(heap, gUtadaNetName);
-    MIi_CpuCopy16(npcFile, gRelayRecord, 0x74f8);
+    MIi_CpuCopy16(npcFile, gRelayRecord, sizeof(struct RelayRecord));
 }
 
 void SetRelayState(s32 state) {
@@ -214,7 +215,7 @@ void SetRelayState(s32 state) {
             break;
         case RELAY_STATE_EXCHANGE:
             func_ov007_0215cf78(NULL);
-            SetRelaySendData(gRelayRecord, 0x74f8);
+            SetRelaySendData(gRelayRecord, sizeof(struct RelayRecord));
             gRelayExchangeStep = RELAY_EXCHANGE_STEP_START;
             break;
         case RELAY_STATE_FINISH:
@@ -237,7 +238,6 @@ void UpdateRelayExchange(void) {
     u32 interrupts;
     BOOL done;
     BOOL disconnected;
-    s32 step;
     BOOL combo;
     s32 keys;
     s32 error;
@@ -246,14 +246,14 @@ void UpdateRelayExchange(void) {
     done = IsRelayTransferDone();
     disconnected = HasRelayDisconnectError();
     OS_RestoreInterrupts(interrupts);
-    step = gRelayExchangeStep;
-    switch (step) {
+    switch (gRelayExchangeStep) {
         case RELAY_EXCHANGE_STEP_START:
             if (StartRelayP2p()) {
                 gRelayExchangeStep = RELAY_EXCHANGE_STEP_CONNECT;
             }
             break;
         case RELAY_EXCHANGE_STEP_CONNECT:
+// the hidden button combination
             combo = FALSE;
             if ((u16) (gKeyState.mPressed & KEY_L) != 0) {
                 keys = gKeyState.mDown;
@@ -305,7 +305,7 @@ void UpdateRelayExchange(void) {
 void UpdateRelayFinish(void) {
     if (GetRelayP2pStatus() == RELAY_P2P_STATUS_HW_ON) {
         if (!ReturnFalseSaveData()) {
-            MIi_CpuCopy16(gRelayRecvRecord, gRelayRecord, 0x74f8);
+            MIi_CpuCopy16(gRelayRecvRecord, gRelayRecord, sizeof(struct RelayRecord));
             NopRelayReceivedRecord(gRelayRecvRecord);
         }
         NopUpdateRelayFinish();
@@ -342,10 +342,8 @@ void UpdateRelayScreen(void) {
         case RELAY_STATE_RESTART:
             if (GetRelayP2pStatus() == RELAY_P2P_STATUS_HW_ON) {
                 SetRelayState(RELAY_STATE_WAIT_OFF);
-            } else {
-                if (HasRelayDisconnectError()) {
-                    StopRelayP2p();
-                }
+            } else if (HasRelayDisconnectError()) {
+                StopRelayP2p();
             }
             break;
     }
@@ -353,7 +351,7 @@ void UpdateRelayScreen(void) {
         PrintRelayP2pStatus(3);
     }
     if ((u16) (gKeyState.mDown & KEY_L) != 0 && (u16) (gKeyState.mPressed & KEY_START) != 0) {
-        gRelayDebugVisible = gRelayDebugVisible == FALSE;
+        gRelayDebugVisible = !gRelayDebugVisible;
     }
     IsRelayPictActive();
     UpdateRelayP2p();

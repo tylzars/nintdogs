@@ -27,6 +27,10 @@ void *gFieldViewerView3d;
 s32 gFieldViewerEffectId;
 struct FieldViewer *gFieldViewer;
 
+static inline s32 PackSkyColor_inline(const struct SkyColor *color) {
+    return color->mRed | (color->mGreen << 5) | (color->mBlue << 0xa);
+}
+
 void SetFieldViewerSkyColors(NNSG3dRS *renderState) {
     NNSG3dResMdl *model;
     s32 emission;
@@ -37,20 +41,16 @@ void SetFieldViewerSkyColors(NNSG3dRS *renderState) {
         NNS_G3dGetResDictIdxByName(&((NNSG3dResMat *) ((u8 *) model + model->mOfsMat))->mDict, gSkyMaterialName)) {
         return;
     }
-    emission = (u16) (gSkyEmissionColor.mRed | (gSkyEmissionColor.mGreen << 5) | (gSkyEmissionColor.mBlue << 0xa))
-               << 0x10;
-    specular = gSkySpecularColor.mRed | (gSkySpecularColor.mGreen << 5) | (gSkySpecularColor.mBlue << 0xa);
+    emission = (u16) PackSkyColor_inline(&gSkyEmissionColor) << 0x10;
+    specular = PackSkyColor_inline(&gSkySpecularColor);
     renderState->mMatAnmResult->mPrmMatColor0 =
-        ((u16) (gSkyAmbientColor.mRed | (gSkyAmbientColor.mGreen << 5) | (gSkyAmbientColor.mBlue << 0xa)) << 0x10) +
-        (u16) (gSkyDiffuseColor.mRed | (gSkyDiffuseColor.mGreen << 5) | (gSkyDiffuseColor.mBlue << 0xa));
+        ((u16) PackSkyColor_inline(&gSkyAmbientColor) << 0x10) + (u16) PackSkyColor_inline(&gSkyDiffuseColor);
     renderState->mMatAnmResult->mPrmMatColor1 = emission + (u16) specular;
 }
 
 void NopFieldViewerCallback3(void) {}
 
 void UpdateFieldViewerDog(struct ViewerDog *dog) {
-    Vec3 *shiftedPtr;
-    Vec3 *pos;
     struct ViewerDog *target;
     s32 forwardZ;
     s32 forwardY;
@@ -58,7 +58,6 @@ void UpdateFieldViewerDog(struct ViewerDog *dog) {
     s32 upY;
     s32 sideZ;
     s32 sideY;
-    Vec3 *forwardPtr;
     Vec3 toTarget;
     Vec3 shifted;
     Vec3 forward;
@@ -67,12 +66,11 @@ void UpdateFieldViewerDog(struct ViewerDog *dog) {
     Vec3 facing;
 
     if (gFieldViewerFollowTarget != NULL) {
-        shiftedPtr = &shifted;
-        *shiftedPtr = gFieldViewerFollowOffset;
-        VEC_Add(&dog->mModelObject.mPos, shiftedPtr, shiftedPtr);
+// eases the dog toward its place beside the target
+        shifted = gFieldViewerFollowOffset;
+        VEC_Add(&dog->mModelObject.mPos, &shifted, &shifted);
         VEC_Subtract(&gFieldViewerFollowTarget->mModelObject.mPos, &shifted, &toTarget);
-        pos = &dog->mModelObject.mPos;
-        AddScaledVec3(0x40, &toTarget, pos, pos);
+        AddScaledVec3(0x40, &toTarget, &dog->mModelObject.mPos, &dog->mModelObject.mPos);
     }
     target = gFieldViewerFollowTarget;
     if (target != NULL) {
@@ -93,9 +91,8 @@ void UpdateFieldViewerDog(struct ViewerDog *dog) {
         side.z = sideZ;
         VEC_Subtract(&target->mModelObject.mPos, &dog->mModelObject.mPos, &facing);
         if (facing.x != 0 || facing.y != 0 || facing.z != 0) {
-            forwardPtr = &forward;
-            *forwardPtr = facing;
-            NormalizeAndGetLength(forwardPtr, forwardPtr);
+            forward = facing;
+            NormalizeAndGetLength(&forward, &forward);
             VEC_CrossProduct(&upDir, &forward, &side);
         }
         dog->mModelObject.mModelMtx.mRows[0].x = side.x;
@@ -116,7 +113,6 @@ void *CreateFieldViewerView3d(NNSFndHeapHandle heap) {
     struct ModelRes *emptyRes;
     void *view3d;
     struct Camera *camera;
-    Vec3 *forward;
     struct GroupNode *group;
     struct ModelObject *field;
     struct ViewerDog *dog;
@@ -144,13 +140,12 @@ void *CreateFieldViewerView3d(NNSFndHeapHandle heap) {
     camera->mPos.y = 0x3000;
     camera->mPos.z = 0x7000;
     VEC_Subtract(&camera->mTarget, &camera->mPos, &camera->mForward);
-    forward = &camera->mForward;
-    NormalizeAndGetLength(forward, forward);
+    NormalizeAndGetLength(&camera->mForward, &camera->mForward);
     group = GetView3dNode(gFieldViewerView3d, 0);
     field = CreateModelObject(heap, 0x88, fieldRes);
     NNS_G3dRenderObjSetCallBack(&field->mModel->mRenderObj, SetFieldViewerSkyColors, NULL, 4, 2);
     AddChildNode(group, &field->mNode);
-    dog = CreateModelObject(heap, 0x8c, emptyRes);
+    dog = CreateModelObject(heap, sizeof(struct ViewerDog), emptyRes);
     dog->mAnmKind = 1;
     gFieldViewer->mDog = dog;
     AddChildNode(group, &dog->mModelObject.mNode);
@@ -160,10 +155,8 @@ void *CreateFieldViewerView3d(NNSFndHeapHandle heap) {
     animKind = dog->mAnmKind;
     anim = NULL;
     switch (animKind) {
-        default:
-            if (animKind == 2) {
-                anim = gFieldViewer->mSitAnm;
-            }
+        case 2:
+            anim = gFieldViewer->mSitAnm;
             break;
         case 0:
             anim = gFieldViewer->mWaitAnm;
@@ -181,13 +174,13 @@ void InitFieldViewer(void) {
     void *heap;
     struct DisplaySettings *display;
     struct FieldViewer *viewer;
-    struct DebugMonitorParams heapParams;
+    struct DebugMonitorParams monitorParams;
     struct DisplaySettingsDesc displayParams;
 
     heap = GetHeap(GetCurrentHeapCall());
-    heapParams.mGroupId = 0xff;
-    heapParams.mUnk_02 = 0;
-    CreateDebugMonitor(heap, &heapParams);
+    monitorParams.mGroupId = 0xff;
+    monitorParams.mUnk_02 = 0;
+    CreateDebugMonitor(heap, &monitorParams);
     NopInitDebugMonitorCallbacks(heap, 4);
     SetDebugMonitorCallback(0, NopDebugMonitorCallback);
     SetDebugMonitorCallback(1, MeasureHeapUsage);
@@ -204,7 +197,7 @@ void InitFieldViewer(void) {
     displayParams.mBankForOBJ = VRAM_BANK_G;
     display = CreateDisplaySettings(heap, &displayParams);
     SetBg0Record(&display->mMainBgRecords, 1, 0, 0, 1, 5, 1, 0);
-    viewer = HeapAlloc(heap, 0x14);
+    viewer = HeapAlloc(heap, sizeof(struct FieldViewer));
     viewer->mView3d = NULL;
     viewer->mDog = NULL;
     viewer->mWaitAnm = NULL;
@@ -270,10 +263,8 @@ void UpdateFieldViewer(void) {
         if ((u16) (gKeyState.mDown & KEY_DOWN) != 0) {
             pitch = -0x100;
         }
-        MTX_RotAxis43(&pitchMtx, &camera->mSide, FX_SinCosTable_[(u16) pitch >> 4 << 1],
-                      FX_SinCosTable_[((u16) pitch >> 4 << 1) + 1]);
-        MTX_RotAxis43(&yawMtx, &yAxis, FX_SinCosTable_[(u16) yaw >> 4 << 1],
-                      FX_SinCosTable_[((u16) yaw >> 4 << 1) + 1]);
+        MTX_RotAxis43(&pitchMtx, &camera->mSide, SIN_OF_ANGLE((u16) pitch), COS_OF_ANGLE((u16) pitch));
+        MTX_RotAxis43(&yawMtx, &yAxis, SIN_OF_ANGLE((u16) yaw), COS_OF_ANGLE((u16) yaw));
     }
     TransformPoint(&camera->mSide, &yawMtx, &camera->mSide);
     TransformPoint(&camera->mUp, &pitchMtx, &camera->mUp);
@@ -358,7 +349,7 @@ s32 RunFieldViewer(void) {
     ReleaseG3dManager();
     DisableAllBanksAndNullDisplaySettings();
     ClearDebugMonitorPointer();
-    *(&gFieldViewer) = NULL;
+    gFieldViewer = NULL;
     ReleaseEffectHeap();
     return 0;
 }

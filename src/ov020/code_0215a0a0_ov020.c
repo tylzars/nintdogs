@@ -17,10 +17,10 @@ void NopAccessoryViewerCallback3(void) {}
 void UpdateAccessoryViewerCamera(struct OrbitCamera *camera) {
     s32 heldKeys;
 
-    if ((u16) (gKeyState.mDown & KEY_UP) != 0 && (camera->mPitch = camera->mPitch + 0x100) == 0x4000) {
+    if ((u16) (gKeyState.mDown & KEY_UP) != 0 && (camera->mPitch += 0x100) == 0x4000) {
         camera->mPitch = 0x3f00;
     }
-    if ((u16) (gKeyState.mDown & KEY_DOWN) != 0 && (camera->mPitch = camera->mPitch - 0x100) == 0xc000) {
+    if ((u16) (gKeyState.mDown & KEY_DOWN) != 0 && (camera->mPitch -= 0x100) == 0xc000) {
         camera->mPitch = 0xc100;
     }
     if ((u16) (gKeyState.mDown & KEY_LEFT) != 0) {
@@ -31,7 +31,7 @@ void UpdateAccessoryViewerCamera(struct OrbitCamera *camera) {
     }
     heldKeys = gKeyState.mDown;
     if ((u16) (heldKeys & KEY_X) != 0) {
-        camera->mDistance -= 0x199u;
+        camera->mDistance -= 0x199;
         if (camera->mDistance < 0x1000) {
             camera->mDistance = 0x1000;
         }
@@ -79,8 +79,8 @@ struct View3d *CreateAccessoryViewerView3d(NNSFndHeapHandle heap) {
     params.mCameraCallback = (struct ObjectNode * (*) ()) CreateAccessoryViewerCamera;
     view3d = CreateView3d(heap, &params);
     group = GetView3dNode(view3d, 0);
-    AddChildNode(group, CreateModelObject(heap, 0x88, fieldRes));
-    dog = CreateModelObject(heap, 0x8c, emptyRes);
+    AddChildNode(group, CreateModelObject(heap, sizeof(struct ModelObject), fieldRes));
+    dog = CreateModelObject(heap, sizeof(struct ViewerDog), emptyRes);
     dog->mAnmKind = 0;
     gAccessoryViewer->mDog = dog;
     AddChildNode(group, &dog->mModelObject.mNode);
@@ -98,13 +98,13 @@ void InitAccessoryViewer(void) {
     void *heap;
     struct DisplaySettings *display;
     struct AccessoryViewer *viewer;
-    struct DebugMonitorParams heapParams;
+    struct DebugMonitorParams monitorParams;
     struct DisplaySettingsDesc displayParams;
 
     heap = GetHeap(GetCurrentHeapCall());
-    heapParams.mGroupId = 0xff;
-    heapParams.mUnk_02 = 0;
-    CreateDebugMonitor(heap, &heapParams);
+    monitorParams.mGroupId = 0xff;
+    monitorParams.mUnk_02 = 0;
+    CreateDebugMonitor(heap, &monitorParams);
     NopInitDebugMonitorCallbacks(heap, 4);
     SetDebugMonitorCallback(0, NopDebugMonitorCallback);
     SetDebugMonitorCallback(1, MeasureHeapUsage);
@@ -121,7 +121,7 @@ void InitAccessoryViewer(void) {
     displayParams.mBankForOBJ = VRAM_BANK_G;
     display = CreateDisplaySettings(heap, &displayParams);
     SetBg0Record(&display->mMainBgRecords, 1, 0, 0, 1, 5, 1, 0);
-    viewer = HeapAlloc(heap, 0x14);
+    viewer = HeapAlloc(heap, sizeof(struct AccessoryViewer));
     viewer->mView3d = NULL;
     viewer->mDog = NULL;
     viewer->mWaitAnm = NULL;
@@ -140,16 +140,16 @@ void UpdateAccessoryViewerWhileFading(void) {
 void NopDrawAccessoryViewerWhileFading(void) {}
 
 s32 RunAccessoryViewer(void) {
-    BOOL isRunning;
+    BOOL running;
 
-    isRunning = TRUE;
+    running = TRUE;
     InitAccessoryViewer();
     StartFadeToClear(0x1e);
-    while (isRunning) {
+    while (running) {
         PrepareDisplayFrame();
         DrawView3d(gAccessoryViewer->mView3d);
         if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & KEY_START) != 0) {
-            isRunning = FALSE;
+            running = FALSE;
         }
         FinishDisplayFrame();
         RecordFrameTimes();

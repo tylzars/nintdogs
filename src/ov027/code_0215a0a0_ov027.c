@@ -24,19 +24,18 @@ struct CompeTextScreen *gCompeTextScreen;
 
 void NopCompeTextCallback(void) {}
 
-void *CreateCompeTextView3d(NNSFndHeapHandle heap) {
-    struct ModelRes *modelResource;
-    void *view;
+struct View3d *CreateCompeTextView3d(NNSFndHeapHandle heap) {
+    struct ModelRes *fieldRes;
+    struct View3d *view;
     struct Camera *camera;
-    Vec3 *direction;
     struct GroupNode *node;
-    struct View3dParams sceneParams;
+    struct View3dParams viewParams;
 
     InitG3dManager(heap);
-    modelResource = FindOrAddModelRes(heap, LoadFieldModel(heap, 0));
+    fieldRes = FindOrAddModelRes(heap, LoadFieldModel(heap, 0));
     SetupModelResList();
-    InitView3dParams(&sceneParams);
-    view = CreateView3d(heap, &sceneParams);
+    InitView3dParams(&viewParams);
+    view = CreateView3d(heap, &viewParams);
     camera = GetView3dCamera(view);
     camera->mTarget.x = 0;
     camera->mTarget.y = 0x400;
@@ -45,10 +44,9 @@ void *CreateCompeTextView3d(NNSFndHeapHandle heap) {
     camera->mPos.y = 0x3000;
     camera->mPos.z = 0x7000;
     VEC_Subtract(&camera->mTarget, &camera->mPos, &camera->mForward);
-    direction = &camera->mForward;
-    NormalizeAndGetLength(direction, direction);
+    NormalizeAndGetLength(&camera->mForward, &camera->mForward);
     node = GetView3dNode(view, 0);
-    AddChildNode(node, CreateModelObject(heap, 0x88, modelResource));
+    AddChildNode(node, CreateModelObject(heap, sizeof(struct ModelObject), fieldRes));
     return view;
 }
 
@@ -56,18 +54,18 @@ void InitCompeTextScreen(void) {
     s32 entry;
     s32 column;
     s32 row;
-    struct SizedTextCanvas *textChars;
+    struct SizedTextCanvas *canvas;
     void *heap;
     struct DisplaySettings *display;
     struct CompeTextScreen *screen;
     vu16 fill;
-    struct DebugMonitorParams heapParams;
+    struct DebugMonitorParams monitorParams;
     struct DisplaySettingsDesc displayParams;
 
     heap = GetHeap(GetCurrentHeapCall());
-    heapParams.mGroupId = 0xff;
-    heapParams.mUnk_02 = 0;
-    CreateDebugMonitor(heap, &heapParams);
+    monitorParams.mGroupId = 0xff;
+    monitorParams.mUnk_02 = 0;
+    CreateDebugMonitor(heap, &monitorParams);
     NopInitDebugMonitorCallbacks(heap, 4);
     SetDebugMonitorCallback(0, NopDebugMonitorCallback);
     SetDebugMonitorCallback(1, MeasureHeapUsage);
@@ -86,12 +84,12 @@ void InitCompeTextScreen(void) {
     display = CreateDisplaySettings(heap, &displayParams);
     SetBg0Record(&display->mMainBgRecords, 2, 0, 0, 1, 5, 1, 0);
     SetBg2RecordParams(&display->mMainBgRecords, 1, 0, 0, 0, 0x18, 1);
-    screen = HeapAlloc(heap, 0x608);
+    screen = HeapAlloc(heap, sizeof(struct CompeTextScreen));
     screen->mView3d = NULL;
     screen->mTextChars = CreateTextCanvas(heap, 0x20, 0x18, 0);
-    textChars = screen->mTextChars;
+    canvas = screen->mTextChars;
     fill = 0;
-    MIi_CpuClear16(fill, textChars->mCanvas.mCharBase, textChars->mCharSize);
+    MIi_CpuClear16(fill, canvas->mCanvas.mCharBase, canvas->mCharSize);
     for (row = 0; row < 0x18; row++) {
         for (column = 0; column < 0x20; column++) {
             entry = column + row * 0x20;
@@ -101,9 +99,9 @@ void InitCompeTextScreen(void) {
     gCompeTextScreen = screen;
     InitDisplayFromSettings(display);
     gCompeTextScreen->mView3d = CreateCompeTextView3d(heap);
-    GX_LoadBGPltt(gCompeTextPalette, 0, 0x20);
-    DC_FlushRange(gCompeTextScreen->mScreenMap, 0x600);
-    GX_LoadBG2Scr(gCompeTextScreen->mScreenMap, 0, 0x600);
+    GX_LoadBGPltt(gCompeTextPalette, 0, sizeof(gCompeTextPalette));
+    DC_FlushRange(gCompeTextScreen->mScreenMap, sizeof(gCompeTextScreen->mScreenMap));
+    GX_LoadBG2Scr(gCompeTextScreen->mScreenMap, 0, sizeof(gCompeTextScreen->mScreenMap));
     WaitIrqAndTurnOnDisplays();
 }
 
@@ -113,35 +111,38 @@ void UpdateCompeTextScreen(void) {
     DrawView3d(gCompeTextScreen->mView3d);
     {
         struct {
-            struct TextAnchor mUnk_00;
-            struct TextAnchor mUnk_02;
+            struct TextAnchor mX;
+            struct TextAnchor mY;
         } specs;
 
-        specs.mUnk_00 = gCompeTextSpecX;
-        specs.mUnk_02 = gCompeTextSpecY;
-        DrawTaggedTextProportional(drawRecord, gFont, gCompeTextScreen->mTextChars, specs.mUnk_00, specs.mUnk_02, 1, 1,
+        specs.mX = gCompeTextSpecX;
+        specs.mY = gCompeTextSpecY;
+        DrawTaggedTextProportional(drawRecord, gFont, gCompeTextScreen->mTextChars, specs.mX, specs.mY, 1, 1,
                                    GetMessageTextById(gMessageFiles->mMessages[9], 0x27d8, 0), 1, 0);
     }
 }
 
-void UploadCompeText(void) {
-    struct SizedTextCanvas *textChars;
+static inline void UploadCompeText_inline(void) {
+    struct SizedTextCanvas *canvas;
 
-    textChars = gCompeTextScreen->mTextChars;
-    DC_FlushRange(textChars->mCanvas.mCharBase, textChars->mCharSize);
+    canvas = gCompeTextScreen->mTextChars;
+    DC_FlushRange(canvas->mCanvas.mCharBase, canvas->mCharSize);
     UploadTextCanvas(gCompeTextScreen->mTextChars, 0, 0);
+}
+
+void UploadCompeText(void) {
+    UploadCompeText_inline();
 }
 
 // screen of the compe archive that shows one fixed message
 s32 RunCompeTextScreen(void) {
     BOOL running;
     u8 drawRecord[24];
-    struct SizedTextCanvas *textChars;
 
     running = TRUE;
     InitCompeTextScreen();
     StartFadeToClear(0x1e);
-    while (running != 0) {
+    while (running) {
         PrepareDisplayFrame();
         DrawView3d(gCompeTextScreen->mView3d);
         {
@@ -155,9 +156,7 @@ s32 RunCompeTextScreen(void) {
             running = FALSE;
         }
         FinishDisplayFrame();
-        textChars = gCompeTextScreen->mTextChars;
-        DC_FlushRange(textChars->mCanvas.mCharBase, textChars->mCharSize);
-        UploadTextCanvas(gCompeTextScreen->mTextChars, 0, 0);
+        UploadCompeText_inline();
         RecordFrameTimes();
     }
     StartFadeToFadedNegative(0x3c);
@@ -166,6 +165,6 @@ s32 RunCompeTextScreen(void) {
     DisableAllBanksAndNullDisplaySettings();
     ClearDebugMonitorPointer();
     ReleaseSceneDirArchive();
-    *(&gCompeTextScreen) = NULL;
+    gCompeTextScreen = NULL;
     return 0;
 }

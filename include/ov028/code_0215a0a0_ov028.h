@@ -25,6 +25,7 @@ struct WirelessLinkEvent;
 #define JOY_TEST_STATUS_REQUESTED 4
 #define JOY_TEST_STATUS_ERROR 5
 #define JOY_TEST_DATA_SIZE 0x74f8
+#define JOY_TEST_BLOCK_ID 0x438
 // request state after a follow-up request was refused; 1 (TRUE) means a request is out
 #define JOY_TEST_REQUEST_REFUSED 2
 

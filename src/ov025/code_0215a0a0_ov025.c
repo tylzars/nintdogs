@@ -21,30 +21,27 @@ struct View3d **gSurechigaiTestView3d;
 
 void InitSurechigaiTest(void) {
     void *heap;
-    s32 *recvData;
     struct DisplaySettings *display;
     struct View3d **viewSlot;
     void *view;
     struct Camera *camera;
     Vec3 *target;
     Vec3 *position;
-    Vec3 *direction;
-    struct DebugMonitorParams heapParams;
+    struct DebugMonitorParams monitorParams;
     struct DisplaySettingsDesc displayParams;
     struct View3dParams viewParams;
 
     heap = GetHeap(GetCurrentHeapCall());
-    heapParams.mGroupId = 0xff;
-    heapParams.mUnk_02 = 0;
-    CreateDebugMonitor(heap, &heapParams);
+    monitorParams.mGroupId = 0xff;
+    monitorParams.mUnk_02 = 0;
+    CreateDebugMonitor(heap, &monitorParams);
     NopInitDebugMonitorCallbacks(heap, 4);
     SetDebugMonitorCallback(1, NopDebugMonitorCallback);
     SetDebugMonitorCallback(2, MeasureHeapUsage);
     SetDebugMonitorCallback(3, MeasureVramUsage);
     gSurechigaiTestSendData = HeapAlloc(heap, SURECHIGAI_TEST_DATA_SIZE);
-    recvData = HeapAlloc(heap, SURECHIGAI_TEST_DATA_SIZE);
-    gSurechigaiTestRecvData = recvData;
-    InitBlockP2p(heap, recvData, SURECHIGAI_TEST_DATA_SIZE);
+    gSurechigaiTestRecvData = HeapAlloc(heap, SURECHIGAI_TEST_DATA_SIZE);
+    InitBlockP2p(heap, gSurechigaiTestRecvData, SURECHIGAI_TEST_DATA_SIZE);
     InitDisplaySettingsDesc(&displayParams);
     displayParams.mMainDisplayMask = DISPLAY_LAYER_BG0;
     displayParams.mDispMode = 1;
@@ -66,7 +63,7 @@ void InitSurechigaiTest(void) {
     view = CreateView3d(heap, &viewParams);
     camera = GetView3dCamera(view);
     target = &camera->mTarget;
-    camera->mTarget.x = 0;
+    target->x = 0;
     target->y = 0x400;
     target->z = 0;
     camera->mPos.x = 0;
@@ -74,16 +71,19 @@ void InitSurechigaiTest(void) {
     position->y = 0x3000;
     position->z = 0x7000;
     VEC_Subtract(target, position, &camera->mForward);
-    direction = &camera->mForward;
-    NormalizeAndGetLength(direction, direction);
+    NormalizeAndGetLength(&camera->mForward, &camera->mForward);
     *gSurechigaiTestView3d = view;
     WaitIrqAndTurnOnDisplays();
 }
 
-void UpdateSurechigaiTestScreen(void) {
+static inline void UpdateSurechigaiTestScreen_inline(void) {
     DrawView3d(*gSurechigaiTestView3d);
     UpdateSurechigaiTestState();
     UpdateBlockP2p();
+}
+
+void UpdateSurechigaiTestScreen(void) {
+    UpdateSurechigaiTestScreen_inline();
 }
 
 void NopSurechigaiTestUpload(void) {}
@@ -95,12 +95,11 @@ s32 RunSurechigaiTest(void) {
     running = TRUE;
     InitSurechigaiTest();
     StartFadeToClear(0x1e);
-    while (running != 0) {
+    while (running) {
         PrepareDisplayFrame();
-        DrawView3d(*gSurechigaiTestView3d);
-        UpdateSurechigaiTestState();
-        UpdateBlockP2p();
-        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & KEY_START) != 0 && (u16) (gKeyState.mDown & KEY_SELECT) != 0) {
+        UpdateSurechigaiTestScreen_inline();
+        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & KEY_START) != 0 &&
+            (u16) (gKeyState.mDown & KEY_SELECT) != 0) {
             running = FALSE;
         }
         FinishDisplayFrame();
@@ -117,10 +116,6 @@ s32 RunSurechigaiTest(void) {
 }
 
 void SetSurechigaiTestState(s32 state) {
-    s32 sendCount;
-    void *buffer;
-    s32 bufferAddress;
-
     gSurechigaiTestState = state;
     switch (state) {
         case SURECHIGAI_TEST_STATE_OFF:
@@ -133,12 +128,9 @@ void SetSurechigaiTestState(s32 state) {
             StopBlockP2p();
             return;
         case SURECHIGAI_TEST_STATE_EXCHANGE:
-            sendCount = gSurechigaiTestSendCount + 1;
-            buffer = gSurechigaiTestSendData;
-            gSurechigaiTestSendCount = sendCount;
-            sprintf(buffer, "S%2d SURECHIGAI-test\n", gSurechigaiTestSendCount, sendCount);
-            bufferAddress = (s32) gSurechigaiTestSendData;
-            sprintf((char *) (bufferAddress + 0x74f5), "S%2d\n", gSurechigaiTestSendCount, bufferAddress);
+            gSurechigaiTestSendCount++;
+            sprintf((char *) gSurechigaiTestSendData, "S%2d SURECHIGAI-test\n", gSurechigaiTestSendCount);
+            sprintf((char *) gSurechigaiTestSendData + SURECHIGAI_TEST_TAIL_OFFSET, "S%2d\n", gSurechigaiTestSendCount);
             func_020c1b28(NULL);
             SetBlockP2pSendData(gSurechigaiTestSendData, SURECHIGAI_TEST_DATA_SIZE);
             gSurechigaiTestStep = SURECHIGAI_TEST_STEP_START;
@@ -213,8 +205,6 @@ void UpdateSurechigaiTestExchange(void) {
 
 BOOL UpdateSurechigaiTestState(void) {
     s32 state;
-    BOOL doneNeedsReset;
-    BOOL canceledNeedsReset;
 
     state = gSurechigaiTestState;
     switch (state) {
@@ -237,8 +227,7 @@ BOOL UpdateSurechigaiTestState(void) {
                     SetSurechigaiTestState(SURECHIGAI_TEST_STATE_OFF);
                 }
             } else {
-                doneNeedsReset = IsBlockP2pLinkError20_inline();
-                if (doneNeedsReset) {
+                if (IsBlockP2pLinkError20_inline()) {
                     StopBlockP2p();
                 }
             }
@@ -249,8 +238,7 @@ BOOL UpdateSurechigaiTestState(void) {
                     SetSurechigaiTestState(SURECHIGAI_TEST_STATE_OFF);
                 }
             } else {
-                canceledNeedsReset = IsBlockP2pLinkError20_inline();
-                if (canceledNeedsReset) {
+                if (IsBlockP2pLinkError20_inline()) {
                     StopBlockP2p();
                 }
             }

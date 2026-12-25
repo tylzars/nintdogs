@@ -11,7 +11,7 @@ void CreateJoyTestWireless(s32 *heap, ParentParameter *parentParam) {
     u32 recvSize;
     u32 parentRecvSize;
 
-    wireless = HeapAlloc(heap, 0x3c);
+    wireless = HeapAlloc(heap, sizeof(struct JoyTestWireless));
     gJoyTestWireless = wireless;
     wireless->mState = JOY_TEST_WIRELESS_STOPPED;
     gJoyTestWireless->mParentParam = parentParam;
@@ -35,24 +35,6 @@ void CreateJoyTestWireless(s32 *heap, ParentParameter *parentParam) {
     gJoyTestWireless->mBestChannel = 0;
     gJoyTestWireless->mResetPending = FALSE;
     ResetWirelessState();
-}
-
-static inline void RequestJoyTestWirelessReset(void) {
-    ReadWirelessStatusWrapper();
-    switch (GetWirelessState()) {
-        case WIRELESS_STATE_PARENT:
-        case WIRELESS_STATE_MP_PARENT:
-        case WIRELESS_STATE_MP_PARENT_KS:
-        case WIRELESS_STATE_SCAN:
-        case WIRELESS_STATE_CHILD:
-        case WIRELESS_STATE_MP_CHILD:
-        case WIRELESS_STATE_MP_CHILD_KS:
-        case WIRELESS_STATE_DCF_CHILD:
-            gJoyTestWireless->mState = JOY_TEST_WIRELESS_BUSY;
-            gJoyTestWireless->mTargetState = JOY_TEST_WIRELESS_IDLE;
-            SetJoyTestResetPending();
-            break;
-    }
 }
 
 void ReleaseJoyTestWireless(void) {

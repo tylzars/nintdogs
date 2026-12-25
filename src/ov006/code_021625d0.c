@@ -20,7 +20,7 @@ void ReleaseAgilityObjects(void) {
     gAgilityObjects = NULL;
 }
 
-void AddAgilityObjectsToView(struct DogObject *view) {
+void AddAgilityObjectsToView(void *view) {
     AddView3dNode(view, &gAgilityObjects->mRootNode);
 }
 
@@ -32,25 +32,20 @@ void InitAgilityObstacle(struct AgilityObstacle *obstacle) {
 }
 
 void UpdateAgilityObstacle(struct AgilityObstacle *obstacle) {
-    s32 (*update)();
-
-    update = obstacle->mUpdateCallback;
-    if (update == NULL) {
-        return;
+    if (obstacle->mUpdateCallback != NULL) {
+        obstacle->mUpdateCallback(obstacle);
     }
-    update(obstacle);
 }
 
 void InitAgilityTunnel(struct AgilityObstacle *obstacle, s32 *heap, struct MapToolEntry *placement) {
     struct ModelObject **modelPtr;
-    s32 sinIndex;
     char path[64];
 
     InitAgilityObstacle(obstacle);
     obstacle->mUpdateCallback = (s32(*)()) NopUpdateAgilityTunnel;
     obstacle->mUnk_1c = 0;
     obstacle->mPlacement = placement;
-    obstacle->mWork = HeapAlloc(heap, 4);
+    obstacle->mWork = HeapAlloc(heap, sizeof(struct ModelObject *));
     modelPtr = obstacle->mWork;
     if (modelPtr == NULL) {
         return;
@@ -58,11 +53,10 @@ void InitAgilityTunnel(struct AgilityObstacle *obstacle, s32 *heap, struct MapTo
     snprintf(path, 0x40, "%s:Ag_Tunnnel_a.nsbmd", gAgilityTunnelPrefix);
     *modelPtr = CreateModelObject(heap, 0x88, FindOrAddModelRes(heap, ArchiveFileGetAddress(path)));
     SetModelEmission(*modelPtr, 0x39ce);
-    SetModelDiffuse(*modelPtr, 0x7fff);
+    SetModelDiffuse(*modelPtr, COLOR15_WHITE);
     SetModelLightFlags(*modelPtr, 3);
     AddChildNode(&gAgilityObjects->mRootNode, &(*modelPtr)->mNode);
     (*modelPtr)->mPos = placement->mPos;
     (*modelPtr)->mScale = placement->mScale;
-    sinIndex = placement->mRotY >> 4 << 1;
-    MTX_RotY43_(&(*modelPtr)->mModelMtx, FX_SinCosTable_[sinIndex], FX_SinCosTable_[sinIndex + 1]);
+    MTX_RotY43_(&(*modelPtr)->mModelMtx, SIN_OF_ANGLE(placement->mRotY), COS_OF_ANGLE(placement->mRotY));
 }

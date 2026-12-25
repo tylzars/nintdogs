@@ -17,9 +17,6 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
     struct Camera *camera;
     s32 fovSin;
     s32 fovCos;
-    BOOL isDown;
-    BOOL isPressed;
-    BOOL isReleased;
     struct TouchState *touch;
     s32 screenX;
     s32 screenY;
@@ -33,47 +30,24 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
     s32 tanFov;
     s32 halfHeight;
     s32 pixelSize;
-    Vec3 *touchPosUp;
-    Vec3 *touchPosBack;
     BOOL isKeyPressed;
-    s32 prevKind;
     s16 i;
     struct TestItem *item;
-    s32 itemKind;
     struct TestItem *ball;
     s32 touchX;
     s32 push;
     Vec3 *camPos;
-    Vec3 *flatPtr;
-    Vec3 *forwardPtr;
-    Vec3 *sidePtr;
     struct TestItem *rope;
     s16 index;
     struct TestItem *domino;
-    s32 mode;
     s32 pickedMode;
     struct TestItem *droppedDomino;
     BOOL isTouchPressed;
     s32 modeNow;
     s32 heldKeys;
-    u32 angleX;
-    u32 angleXNow;
     s32 turnKeys;
-    const s16 *sinCosX;
-    s32 indexX;
-    const s16 *sinCosY;
-    s32 indexY;
-    const s16 *sinCosZ;
-    s32 indexZ;
-    MtxFx43 *orbitMtx;
-    MtxFx43 *orbitMtxY;
-    MtxFx43 *orbitMtxX;
-    MtxFx43 *orbitMtxZ;
-    MtxFx43 *orbitMtxEnd;
     s32 posZ;
     s32 posY;
-    Vec3 *forwardNorm;
-    Vec3 *sideNorm;
     struct TestItem *stick;
     struct TestItem *assemblyBase;
     Vec3 rightDir;
@@ -106,12 +80,9 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
         fovCos = camera->mFovCos;
     }
     control->mSelectedDogIndex = GetSelectedDogIndex();
-    isDown = (gTouchState.mFlags & TOUCH_STATE_DOWN) != 0;
-    control->mTouchDown = isDown;
-    isPressed = (gTouchState.mFlags & TOUCH_STATE_PRESSED) != 0;
-    control->mTouchPressed = isPressed;
-    isReleased = (gTouchState.mFlags & TOUCH_STATE_RELEASED) != 0;
-    control->mTouchReleased = isReleased;
+    control->mTouchDown = (gTouchState.mFlags & TOUCH_STATE_DOWN) != 0;
+    control->mTouchPressed = (gTouchState.mFlags & TOUCH_STATE_PRESSED) != 0;
+    control->mTouchReleased = (gTouchState.mFlags & TOUCH_STATE_RELEASED) != 0;
     if (control->mTouchDown) {
         touch = &gTouchState;
         screenX = touch->mX - 0x7f;
@@ -154,14 +125,11 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
     halfHeight = MUL_FIXED12_ROUNDED(depth, tanFov);
     pixelSize = MUL_FIXED12_ROUNDED(halfHeight, 0x2b);
     AddScaledVec3(pixelSize * control->mTouchX, &rightDir, &control->mCameraPos, &control->mTouchPoint);
-    touchPosUp = &control->mTouchPoint;
-    AddScaledVec3(pixelSize * control->mTouchY, &upDir, touchPosUp, touchPosUp);
-    touchPosBack = &control->mTouchPoint;
-    AddScaledVec3(-depth, &backDir, touchPosBack, touchPosBack);
+    AddScaledVec3(pixelSize * control->mTouchY, &upDir, &control->mTouchPoint, &control->mTouchPoint);
+    AddScaledVec3(-depth, &backDir, &control->mTouchPoint, &control->mTouchPoint);
     isKeyPressed = FALSE;
     if ((u16) (gKeyState.mPressed & KEY_A) != 0) {
-        prevKind = control->mItemKind;
-        switch (prevKind) {
+        switch (control->mItemKind) {
             case TEST_ITEM_BALL:
                 control->mItemKind = TEST_ITEM_DOMINO;
                 break;
@@ -180,8 +148,7 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
         }
         isKeyPressed = TRUE;
     }
-    itemKind = control->mItemKind;
-    switch (itemKind) {
+    switch (control->mItemKind) {
         case TEST_ITEM_BALL:
             ball = GetTestItem(0);
             if (ball == NULL) {
@@ -215,7 +182,6 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
             worldUp.y = 0x1000;
             worldUp.z = 0;
             AddScaledVec3(push << 4, &flatForward, camPos, camPos);
-            flatPtr = &flatForward;
             if (camera->mPos.z < -0x15ff8) {
                 camera->mPos.z = -0x15ff8;
             }
@@ -228,16 +194,14 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
             if (camera->mPos.x > 0x15ff8) {
                 camera->mPos.x = 0x15ff8;
             }
-            AddScaledVec3(-(control->mTouchX << 4 >> 4), &flatSide, flatPtr, flatPtr);
+            AddScaledVec3(-(control->mTouchX << 4 >> 4), &flatSide, &flatForward, &flatForward);
             TryNormalizeVec3(&flatForward);
             AddScaledVec3(0x8000, &flatForward, &camera->mPos, &camera->mTarget);
             camera->mTarget.y = 0x4010;
             VEC_Subtract(&camera->mTarget, &camera->mPos, &camera->mForward);
             VEC_CrossProduct(&worldUp, &camera->mForward, &camera->mSide);
-            forwardPtr = &camera->mForward;
-            NormalizeAndGetLength(forwardPtr, forwardPtr);
-            sidePtr = &camera->mSide;
-            NormalizeAndGetLength(sidePtr, sidePtr);
+            NormalizeAndGetLength(&camera->mForward, &camera->mForward);
+            NormalizeAndGetLength(&camera->mSide, &camera->mSide);
             return;
         case TEST_ITEM_ROPE:
             rope = GetTestItem(0);
@@ -254,7 +218,7 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
             return;
         case TEST_ITEM_DOMINO:
             if (isKeyPressed) {
-                for (index = 0; index < 0x32; index++) {
+                for (index = 0; index < TEST_ITEM_COUNT; index++) {
                     domino = GetTestItem(index);
                     SetTestItemControlIndex(domino, control->mIndex);
                     RequestTestItemKind(domino, TEST_ITEM_DOMINO);
@@ -264,8 +228,7 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
             if ((u16) (gKeyState.mPressed & KEY_X) != 0) {
                 control->mDominoMode++;
             }
-            mode = control->mDominoMode;
-            if (mode < 1 || mode > 3) {
+            if (control->mDominoMode < 1 || control->mDominoMode > 3) {
                 control->mDominoMode = 1;
             }
             pickedMode = control->mDominoMode;
@@ -300,12 +263,11 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
             } else if ((u16) (heldKeys & KEY_DOWN) != 0) {
                 control->mCameraAngleX += 0x100;
             }
-            angleX = control->mCameraAngleX;
-            if (angleX > 0x8000 && angleX < 0xd000) {
+// the camera looks down: the pitch stays between 0xd000 and 0xf800
+            if (control->mCameraAngleX > ANGLE_HALF_TURN && control->mCameraAngleX < 0xd000) {
                 control->mCameraAngleX = 0xd000;
             }
-            angleXNow = control->mCameraAngleX;
-            if (angleXNow > 0x8000 && angleXNow > 0xf800) {
+            if (control->mCameraAngleX > ANGLE_HALF_TURN && control->mCameraAngleX > 0xf800) {
                 control->mCameraAngleX = 0xf800;
             }
             turnKeys = gKeyState.mDown;
@@ -315,25 +277,14 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
                 control->mCameraAngleY += 0x100;
             }
             MTX_Identity43_(&mtx);
-            sinCosX = FX_SinCosTable_;
-            indexX = control->mCameraAngleX >> 4 << 1;
-            MTX_RotX43_(&rotXMtx, sinCosX[indexX], sinCosX[indexX + 1]);
-            sinCosY = FX_SinCosTable_;
-            indexY = control->mCameraAngleY >> 4 << 1;
-            MTX_RotY43_(&rotYMtx, sinCosY[indexY], sinCosY[indexY + 1]);
-            sinCosZ = FX_SinCosTable_;
-            indexZ = control->mCameraAngleZ >> 4 << 1;
-            MTX_RotZ43_(&rotZMtx, sinCosZ[indexZ], sinCosZ[indexZ + 1]);
-            orbitMtx = &mtx;
-            ApplyTransToMtx43(orbitMtx, orbitMtx, camera->mTarget.x, camera->mTarget.y, camera->mTarget.z);
-            orbitMtxY = &mtx;
-            ConcatMtx43(&rotYMtx, orbitMtxY, orbitMtxY);
-            orbitMtxX = &mtx;
-            ConcatMtx43(&rotXMtx, orbitMtxX, orbitMtxX);
-            orbitMtxZ = &mtx;
-            ConcatMtx43(&rotZMtx, orbitMtxZ, orbitMtxZ);
-            orbitMtxEnd = &mtx;
-            ApplyTransToMtx43(orbitMtxEnd, orbitMtxEnd, 0, 0, 0x8000);
+            MTX_RotX43_(&rotXMtx, SIN_OF_ANGLE(control->mCameraAngleX), COS_OF_ANGLE(control->mCameraAngleX));
+            MTX_RotY43_(&rotYMtx, SIN_OF_ANGLE(control->mCameraAngleY), COS_OF_ANGLE(control->mCameraAngleY));
+            MTX_RotZ43_(&rotZMtx, SIN_OF_ANGLE(control->mCameraAngleZ), COS_OF_ANGLE(control->mCameraAngleZ));
+            ApplyTransToMtx43(&mtx, &mtx, camera->mTarget.x, camera->mTarget.y, camera->mTarget.z);
+            ConcatMtx43(&rotYMtx, &mtx, &mtx);
+            ConcatMtx43(&rotXMtx, &mtx, &mtx);
+            ConcatMtx43(&rotZMtx, &mtx, &mtx);
+            ApplyTransToMtx43(&mtx, &mtx, 0, 0, 0x8000);
             posZ = mtx.mRows[3].z;
             posY = mtx.mRows[3].y;
             camera->mPos.x = mtx.mRows[3].x;
@@ -344,10 +295,8 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
             yAxis.z = 0;
             yAxis.y = 0x1000;
             VEC_CrossProduct(&yAxis, &camera->mForward, &camera->mSide);
-            forwardNorm = &camera->mForward;
-            NormalizeAndGetLength(forwardNorm, forwardNorm);
-            sideNorm = &camera->mSide;
-            NormalizeAndGetLength(sideNorm, sideNorm);
+            NormalizeAndGetLength(&camera->mForward, &camera->mForward);
+            NormalizeAndGetLength(&camera->mSide, &camera->mSide);
             return;
         case TEST_ITEM_STICK:
             stick = GetTestItem(0);

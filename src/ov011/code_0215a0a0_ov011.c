@@ -35,11 +35,11 @@ void RotateDogViewerTail3(struct NNSG3dRS *unused, MtxFx43 *jointMtx) {
     RotateDogViewerTailJoint(unused, jointMtx, 2);
 }
 
-void SetupDogViewerModel(struct DogLoader *loader, s32 isUnload) {
+void SetupDogViewerModel(struct DogLoader *loader, BOOL isUnload) {
     struct DogViewerModel *model;
     NNSFndHeapHandle heap;
 
-    if (isUnload != 0) {
+    if (isUnload) {
         return;
     }
     model = loader->mModelObject;
@@ -68,12 +68,12 @@ struct DogViewer *CreateDogViewer(NNSFndHeapHandle heap) {
     struct DogViewer *viewer;
     u16 zero;
 
-    viewer = HeapAlloc(heap, 0x908);
+    viewer = HeapAlloc(heap, sizeof(struct DogViewer));
     viewer->mView3d = NULL;
-    viewer->mDogLoader = CreateDogLoader(heap, NULL, 0xa4, 0);
+    viewer->mDogLoader = CreateDogLoader(heap, NULL, sizeof(struct DogViewerModel), 0);
     viewer->mDogLoader->mModelCallback = (s32(*)()) SetupDogViewerModel;
     zero = 0;
-    MIi_CpuClear16(*(u16 *) &zero, &viewer->mDog, 0x85c);
+    MIi_CpuClear16(*(u16 *) &zero, &viewer->mDog, sizeof(viewer->mDog));
     viewer->mDog.mBreed = 0;
     viewer->mDog.mScale = 0x1000;
     viewer->mDog.mBodySize = 0x1000;
@@ -95,10 +95,10 @@ struct DogViewer *CreateDogViewer(NNSFndHeapHandle heap) {
 struct LightNode *CreateDogViewerLight(NNSFndHeapHandle heap, s32 lightIndex) {
     struct LightNode *light;
 
-    light = HeapAlloc(heap, 0x30);
+    light = HeapAlloc(heap, sizeof(struct LightNode));
     InitLight(light, lightIndex);
     if (lightIndex == 0) {
-        light->mColor = 0x7fff;
+        light->mColor = COLOR15_WHITE;
         light->mDirX = 0;
         light->mDirY = -0x1000;
         light->mDirZ = 0;
@@ -116,20 +116,31 @@ struct LightNode *CreateDogViewerLight(NNSFndHeapHandle heap, s32 lightIndex) {
     return light;
 }
 
-void *CreateDogViewerView3d(NNSFndHeapHandle heap) {
-    struct ModelObject *shadow;
-    struct DogViewer *soundViewer;
+static inline void SetDogViewerSoundAnim(s32 isReversed) {
     struct DogSoundEmitter *sound;
-    s32 soundSlot;
+    s32 animIndex;
+    s32 slot;
+    s32 slotAnim;
+
+    animIndex = gDogViewer->mAnimIndex;
+    sound = &gDogViewer->mSound;
+    for (slot = 0; slot < DOG_VIEWER_SOUND_SLOT_COUNT; slot++) {
+        slotAnim = animIndex;
+        if (gDogViewer->mSoundSlot < DOG_VIEWER_ALL_SOUND_SLOTS && slot != gDogViewer->mSoundSlot) {
+            slotAnim = 0;
+        }
+        SetDogSoundAnim(sound, slot, slotAnim, isReversed);
+    }
+}
+
+struct View3d *CreateDogViewerView3d(NNSFndHeapHandle heap) {
+    struct ModelObject *shadow;
     struct ModelRes *fieldRes;
     struct DogViewer *viewer;
     struct ModelRes *shadowRes;
     struct DogViewer *dogViewer;
     struct GroupNode *group;
     void *view3d;
-    s32 anim;
-    s32 slot;
-    s32 slotAnim;
     struct View3dParams params;
 
     InitG3dManager(heap);
@@ -153,17 +164,7 @@ void *CreateDogViewerView3d(NNSFndHeapHandle heap) {
     AddDogLoaderToView(gDogViewer->mDogLoader, view3d);
     viewer = gDogViewer;
     LoadDogArcAndWait(viewer->mDogLoader, viewer->mDog.mBreed, 0);
-    soundViewer = gDogViewer;
-    sound = &soundViewer->mSound;
-    anim = soundViewer->mAnimIndex;
-    for (slot = 0; slot < 3; slot++) {
-        slotAnim = anim;
-        soundSlot = gDogViewer->mSoundSlot;
-        if (soundSlot < DOG_VIEWER_ALL_SOUND_SLOTS && slot != soundSlot) {
-            slotAnim = 0;
-        }
-        SetDogSoundAnim(sound, slot, slotAnim, 0);
-    }
+    SetDogViewerSoundAnim(0);
     ReleaseDogSound(&gDogViewer->mSound);
     dogViewer = gDogViewer;
     InitDogSound(&dogViewer->mSound, 0, &dogViewer->mDog);
@@ -173,13 +174,13 @@ void *CreateDogViewerView3d(NNSFndHeapHandle heap) {
 void InitDogViewer(void) {
     NNSFndHeapHandle heap;
     struct DisplaySettings *display;
-    struct DebugMonitorParams heapParams;
+    struct DebugMonitorParams monitorParams;
     struct DisplaySettingsDesc displayParams;
 
     heap = GetHeap(GetCurrentHeapCall());
-    heapParams.mGroupId = 0xff;
-    heapParams.mUnk_02 = 0;
-    CreateDebugMonitor(heap, &heapParams);
+    monitorParams.mGroupId = 0xff;
+    monitorParams.mUnk_02 = 0;
+    CreateDebugMonitor(heap, &monitorParams);
     NopInitDebugMonitorCallbacks(heap, 4);
     SetDebugMonitorCallback(0, NopDebugMonitorCallback);
     SetDebugMonitorCallback(1, MeasureHeapUsage);
@@ -204,23 +205,6 @@ void InitDogViewer(void) {
     gDogViewer->mView3d = CreateDogViewerView3d(heap);
     WaitIrqAndTurnOnDisplays();
     SetKeyRepeat(0xf03, 0x1e, 2);
-}
-
-static inline void SetDogViewerSoundAnim(s32 isReversed) {
-    struct DogSoundEmitter *sound;
-    s32 animIndex;
-    s32 slot;
-    s32 slotAnim;
-
-    animIndex = gDogViewer->mAnimIndex;
-    sound = &gDogViewer->mSound;
-    for (slot = 0; slot < DOG_VIEWER_SOUND_SLOT_COUNT; slot++) {
-        slotAnim = animIndex;
-        if (gDogViewer->mSoundSlot < DOG_VIEWER_ALL_SOUND_SLOTS && slot != gDogViewer->mSoundSlot) {
-            slotAnim = 0;
-        }
-        SetDogSoundAnim(sound, slot, slotAnim, isReversed);
-    }
 }
 
 void UpdateDogViewer(void) {
@@ -324,12 +308,12 @@ void UpdateDogViewer(void) {
     }
     if (loader->mModelObject != NULL && prevAnim != gDogViewer->mAnimIndex) {
         animInfo = &gDogAnimData[gDogViewer->mAnimIndex];
-        if (animInfo->mIsInArchive == 0) {
+        if (!animInfo->mIsInArchive) {
             RequestDogAnim(gDogViewer->mDogLoader, 0, gDogViewer->mAnimIndex);
         } else {
             model = gDogViewer->mDogLoader->mModelObject;
             modelAnim = model->mModelObject.mNsbcaAnims;
-            snprintf(path, 0x40, gKeepNsbcaPathFormat, animInfo->mFileName);
+            snprintf(path, sizeof(path), gKeepNsbcaPathFormat, animInfo->mFileName);
             SetModelNsbcaAnim(&model->mModelObject, FindDogKeepEntry(path));
             SetDogViewerSoundAnim(0);
             modelAnim->mFrameState.mPlayMode = 0;
@@ -375,7 +359,7 @@ s32 RunDogViewer(void) {
     ClearDogAnmBufferPoolPointer();
     DisableAllBanksAndNullDisplaySettings();
     ClearDebugMonitorPointer();
-    *(&gDogViewer) = NULL;
+    gDogViewer = NULL;
     SetKeyRepeat(0, 0, 0);
     return 0;
 }

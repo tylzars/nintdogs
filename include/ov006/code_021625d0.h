@@ -2,7 +2,6 @@
 
 #include "main/code_020ca3a8.h"
 
-struct DogObject;
 struct MapToolEntry;
 
 struct AgilityObstacle {
@@ -19,7 +18,7 @@ extern char *gAgilityTunnelPrefix;
 
 void NopUpdateAgilityObjects(void);
 void ReleaseAgilityObjects(void);
-void AddAgilityObjectsToView(struct DogObject *view);
+void AddAgilityObjectsToView(void *view);
 void InitAgilityObstacle(struct AgilityObstacle *obstacle);
 void UpdateAgilityObstacle(struct AgilityObstacle *obstacle);
 void InitAgilityTunnel(struct AgilityObstacle *obstacle, s32 *heap, struct MapToolEntry *placement);

@@ -14,6 +14,8 @@
 #define SURECHIGAI_TEST_STEP_RECEIVE 2
 #define SURECHIGAI_TEST_STEP_DONE 3
 #define SURECHIGAI_TEST_DATA_SIZE 0x74f8
+// a second copy of the send count goes at the end of the data
+#define SURECHIGAI_TEST_TAIL_OFFSET 0x74f5
 
 extern s16 gSurechigaiTestSendCount;
 extern s16 gSurechigaiTestState;

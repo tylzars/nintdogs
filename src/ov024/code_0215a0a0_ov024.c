@@ -10,25 +10,24 @@
 #include "code_0206906c.h"
 
 s16 gScanFoundTimer;
-void **gScanScreenView3d;
+struct View3d **gScanScreenView3d;
 
 void InitScanScreen(void) {
     void *heap;
     struct DisplaySettings *display;
-    void **viewSlot;
-    void *view;
+    struct View3d **viewSlot;
+    struct View3d *view;
     struct Camera *camera;
     Vec3 *target;
     Vec3 *position;
-    Vec3 *direction;
-    struct DebugMonitorParams heapParams;
+    struct DebugMonitorParams monitorParams;
     struct DisplaySettingsDesc displayParams;
     struct View3dParams viewParams;
 
     heap = GetHeap(GetCurrentHeapCall());
-    heapParams.mGroupId = 0xff;
-    heapParams.mUnk_02 = 0;
-    CreateDebugMonitor(heap, &heapParams);
+    monitorParams.mGroupId = 0xff;
+    monitorParams.mUnk_02 = 0;
+    CreateDebugMonitor(heap, &monitorParams);
     NopInitDebugMonitorCallbacks(heap, 4);
     SetDebugMonitorCallback(1, NopDebugMonitorCallback);
     SetDebugMonitorCallback(2, MeasureHeapUsage);
@@ -45,7 +44,7 @@ void InitScanScreen(void) {
     displayParams.mBankForOBJ = VRAM_BANK_G;
     display = CreateDisplaySettings(heap, &displayParams);
     SetBg0Record(&display->mMainBgRecords, 1, 0, 0, 1, 5, 1, 0);
-    viewSlot = HeapAlloc(heap, 4);
+    viewSlot = HeapAlloc(heap, sizeof(struct View3d *));
     *viewSlot = NULL;
     gScanScreenView3d = viewSlot;
     InitDisplayFromSettings(display);
@@ -55,7 +54,7 @@ void InitScanScreen(void) {
     view = CreateView3d(heap, &viewParams);
     camera = GetView3dCamera(view);
     target = &camera->mTarget;
-    camera->mTarget.x = 0;
+    target->x = 0;
     target->y = 0x400;
     target->z = 0;
     camera->mPos.x = 0;
@@ -63,8 +62,7 @@ void InitScanScreen(void) {
     position->y = 0x3000;
     position->z = 0x7000;
     VEC_Subtract(target, position, &camera->mForward);
-    direction = &camera->mForward;
-    NormalizeAndGetLength(direction, direction);
+    NormalizeAndGetLength(&camera->mForward, &camera->mForward);
     *gScanScreenView3d = view;
     WaitIrqAndTurnOnDisplays();
 }
@@ -122,7 +120,8 @@ s32 RunScanScreen(void) {
             gScanFoundTimer = timer;
         }
         UpdatePictoChatScan(timer);
-        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & KEY_START) != 0 && (u16) (gKeyState.mDown & KEY_SELECT) != 0) {
+        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & KEY_START) != 0 &&
+            (u16) (gKeyState.mDown & KEY_SELECT) != 0) {
             running = FALSE;
         }
         FinishDisplayFrame();

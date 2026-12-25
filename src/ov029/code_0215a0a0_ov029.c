@@ -53,7 +53,7 @@ void CreateCompeKind5Screen(void *heap, s32 archiveIndex) {
     LoadMessageFile(heap, MESSAGE_FILE_DOGSHOW);
     LoadMessageFile(heap, MESSAGE_FILE_AGILITY);
     LoadSceneDirArchive(heap, archiveIndex);
-    screen = HeapAlloc(heap, 0x20);
+    screen = HeapAlloc(heap, sizeof(struct CompeKind5Screen));
     screen->mUnk_00 = 0;
     screen->mUnk_04 = 0;
     screen->mUnk_08 = 0;
@@ -70,12 +70,12 @@ void CreateCompeKind5Screen(void *heap, s32 archiveIndex) {
 void InitCompeKind5Screen(void) {
     void *heap;
     struct DisplaySettings *display;
-    struct DebugMonitorParams heapParams;
+    struct DebugMonitorParams monitorParams;
 
     heap = GetHeap(GetCurrentHeapCall());
-    heapParams.mGroupId = 0xff;
-    heapParams.mUnk_02 = 0;
-    CreateDebugMonitor(heap, &heapParams);
+    monitorParams.mGroupId = 0xff;
+    monitorParams.mUnk_02 = 0;
+    CreateDebugMonitor(heap, &monitorParams);
     NopInitDebugMonitorCallbacks(heap, 4);
     SetDebugMonitorCallback(0, NopDebugMonitorCallback);
     SetDebugMonitorCallback(1, MeasureHeapUsage);
@@ -90,13 +90,17 @@ void InitCompeKind5Screen(void) {
     reg_GX_POWCNT &= ~0x8000;
 }
 
-void UpdateCompeKind5Screen(void) {
+static inline void UpdateCompeKind5Screen_inline(void) {
     ResetOamBuffer_inline(gCompeKind5Screen->mMainOam);
     ResetOamBuffer_inline(gCompeKind5Screen->mSubOam);
     UpdateConsole();
 }
 
-void UploadCompeKind5Screen(void) {
+void UpdateCompeKind5Screen(void) {
+    UpdateCompeKind5Screen_inline();
+}
+
+static inline void UploadCompeKind5Screen_inline(void) {
     struct OamBuffer *mainOam;
     struct OamBuffer *subOam;
 
@@ -109,31 +113,25 @@ void UploadCompeKind5Screen(void) {
     UpdateConsoleAfterTransfer();
 }
 
+void UploadCompeKind5Screen(void) {
+    UploadCompeKind5Screen_inline();
+}
+
 // screen of the compe archive that runs a console made with kind 5
 s32 RunCompeKind5Screen(void) {
     BOOL running;
-    struct OamBuffer *mainOam;
-    struct OamBuffer *subOam;
 
     running = TRUE;
     InitCompeKind5Screen();
     StartFadeToClear(0x1e);
     while (running) {
         PrepareDisplayFrame();
-        ResetOamBuffer_inline(gCompeKind5Screen->mMainOam);
-        ResetOamBuffer_inline(gCompeKind5Screen->mSubOam);
-        UpdateConsole();
+        UpdateCompeKind5Screen_inline();
         if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & KEY_START) != 0) {
             running = FALSE;
         }
         FinishDisplayFrame();
-        mainOam = gCompeKind5Screen->mMainOam;
-        GX_LoadOAM(mainOam->mEntries, 0, mainOam->mMaxEntries << 3);
-        subOam = gCompeKind5Screen->mSubOam;
-        GXS_LoadOAM(subOam->mEntries, 0, subOam->mMaxEntries << 3);
-        UpdateConsoleBeforeTransfer();
-        NNS_GfdDoVramTransfer();
-        UpdateConsoleAfterTransfer();
+        UploadCompeKind5Screen_inline();
         RecordFrameTimes();
     }
     StartFadeToFadedNegative(0x3c);
@@ -145,6 +143,6 @@ s32 RunCompeKind5Screen(void) {
     ClearMessageFiles();
     DisableAllBanksAndNullDisplaySettings();
     ClearDebugMonitorPointer();
-    *(&gCompeKind5Screen) = NULL;
+    gCompeKind5Screen = NULL;
     return 0;
 }

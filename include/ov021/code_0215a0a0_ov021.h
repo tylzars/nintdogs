@@ -4,8 +4,10 @@
 #include "cell_data_unpack.h"
 
 // lead modes: draw ahead of the touch by the last move or by the average of the recent ones
+#define OBJ_TEST_LEAD_NONE 0
 #define OBJ_TEST_LEAD_LAST 1
 #define OBJ_TEST_LEAD_AVERAGE 2
+#define OBJ_TEST_LEAD_COUNT 3
 #define OBJ_TEST_HISTORY_COUNT 5
 
 struct ObjTestPoint {

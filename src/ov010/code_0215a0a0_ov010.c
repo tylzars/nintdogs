@@ -9,7 +9,7 @@
 
 void UploadSlotGraph(void) {
     DC_StoreAll();
-    GX_LoadBG2Char(gSlotGraphView->mPixels, 0, 0x6000);
+    GX_LoadBG2Char(gSlotGraphView->mPixels, 0, sizeof(gSlotGraphView->mPixels));
 }
 
 s32 RunSlotGraphScreen(void) {
@@ -26,7 +26,7 @@ s32 RunSlotGraphScreen(void) {
         }
         FinishDisplayFrame();
         DC_StoreAll();
-        GX_LoadBG2Char(gSlotGraphView->mPixels, 0, 0x6000);
+        GX_LoadBG2Char(gSlotGraphView->mPixels, 0, sizeof(gSlotGraphView->mPixels));
         RecordFrameTimes();
     }
     StartFadeToFadedNegative(0x3c);

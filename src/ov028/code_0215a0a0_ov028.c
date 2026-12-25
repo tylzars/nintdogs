@@ -91,10 +91,7 @@ BOOL IsJoyTestExchangeDone(void) {
     struct JoyTestTransfer *transfer;
 
     transfer = gJoyTestTransfer.mTransfer;
-    if (transfer->mSendDone == TRUE && transfer->mRecvDone == TRUE) {
-        return TRUE;
-    }
-    return FALSE;
+    return transfer->mSendDone == TRUE && transfer->mRecvDone == TRUE;
 }
 
 void ReceiveJoyTestPacket(s32 aid, u8 *data, s32 size) {
@@ -132,7 +129,7 @@ void ReceiveJoyTestWirelessEvent(struct WirelessLinkEvent *event) {
                 gJoyTestTransfer.mTransfer->mRecvBuffers[i] = NULL;
             }
             gJoyTestTransfer.mTransfer->mRecvBuffers[1] = gJoyTestTransfer.mTransfer->mRecvData;
-            WBT_RegisterBlock(&gJoyTestTransfer.mTransfer->mSendBlockInfo, 0x438, gJoyTestBlockDataName,
+            WBT_RegisterBlock(&gJoyTestTransfer.mTransfer->mSendBlockInfo, JOY_TEST_BLOCK_ID, gJoyTestBlockDataName,
                               gJoyTestTransfer.mTransfer->mSendData, gJoyTestTransfer.mTransfer->mSendSize, 0);
             if (event->mParentState != 7) {
                 return;
@@ -168,7 +165,6 @@ void ReceiveJoyTestBlockReply(WBTCommand *message) {
     s32 aid;
     s32 command;
     struct JoyTestTransfer *transfer;
-    struct JoyTestTransfer *dataTransfer;
     struct JoyTestBlockInfo *info;
 
     aid = WBT_AidbitmapToAid(message->mPeerBmp);
@@ -195,10 +191,10 @@ void ReceiveJoyTestBlockReply(WBTCommand *message) {
             if (message->mTargetBmp != 0) {
                 return;
             }
-            dataTransfer = gJoyTestTransfer.mTransfer;
-            info = dataTransfer->mBlockInfos[aid];
-            if (!TryRequestBlockData(dataTransfer->mTargetBitmap, info->mBlockId, dataTransfer->mRecvBuffers,
-                                     info->mBlockSize, dataTransfer->mPacketBitmaps, (u32) ReceiveJoyTestBlockReply)) {
+            transfer = gJoyTestTransfer.mTransfer;
+            info = transfer->mBlockInfos[aid];
+            if (!TryRequestBlockData(transfer->mTargetBitmap, info->mBlockId, transfer->mRecvBuffers, info->mBlockSize,
+                                     transfer->mPacketBitmaps, (u32) ReceiveJoyTestBlockReply)) {
                 gJoyTestTransfer.mTransfer->mRequestState = JOY_TEST_REQUEST_REFUSED;
                 return;
             }
@@ -235,31 +231,28 @@ void NopJoyTest(s32 unused) {}
 
 void InitJoyTest(void) {
     void *heap;
-    void *recvData;
     struct DisplaySettings *display;
     struct JoyTestWork *viewSlot;
-    void *view;
+    struct View3d *view;
     struct Camera *camera;
     Vec3 *target;
     Vec3 *position;
-    Vec3 *direction;
-    struct DebugMonitorParams heapParams;
+    struct DebugMonitorParams monitorParams;
     struct DisplaySettingsDesc displayParams;
     struct View3dParams viewParams;
 
     heap = GetHeap(GetCurrentHeapCall());
-    heapParams.mGroupId = 0xff;
-    heapParams.mUnk_02 = 0;
-    CreateDebugMonitor(heap, &heapParams);
+    monitorParams.mGroupId = 0xff;
+    monitorParams.mUnk_02 = 0;
+    CreateDebugMonitor(heap, &monitorParams);
     NopInitDebugMonitorCallbacks(heap, 4);
     SetDebugMonitorCallback(1, NopDebugMonitorCallback);
     SetDebugMonitorCallback(2, MeasureHeapUsage);
     SetDebugMonitorCallback(3, MeasureVramUsage);
     gJoyTestSendData = HeapAlloc(heap, JOY_TEST_DATA_SIZE);
-    recvData = HeapAlloc(heap, JOY_TEST_DATA_SIZE);
-    gJoyTestRecvData = recvData;
-    InitJoyTestTransfer(heap, recvData, JOY_TEST_DATA_SIZE);
-    BuildJoyTestNetData(*(&gJoyTestSendData), 0);
+    gJoyTestRecvData = HeapAlloc(heap, JOY_TEST_DATA_SIZE);
+    InitJoyTestTransfer(heap, gJoyTestRecvData, JOY_TEST_DATA_SIZE);
+    BuildJoyTestNetData(gJoyTestSendData, 0);
     InitDisplaySettingsDesc(&displayParams);
     displayParams.mMainDisplayMask = DISPLAY_LAYER_BG0;
     displayParams.mDispMode = 1;
@@ -271,7 +264,7 @@ void InitJoyTest(void) {
     displayParams.mBankForOBJ = VRAM_BANK_G;
     display = CreateDisplaySettings(heap, &displayParams);
     SetBg0Record(&display->mMainBgRecords, 1, 0, 0, 1, 5, 1, 0);
-    viewSlot = HeapAlloc(heap, 4);
+    viewSlot = HeapAlloc(heap, sizeof(struct JoyTestWork));
     viewSlot->mView3d = NULL;
     *(&gJoyTestView3d) = viewSlot;
     InitDisplayFromSettings(display);
@@ -281,7 +274,7 @@ void InitJoyTest(void) {
     view = CreateView3d(heap, &viewParams);
     camera = GetView3dCamera(view);
     target = &camera->mTarget;
-    camera->mTarget.x = 0;
+    target->x = 0;
     target->y = 0x400;
     target->z = 0;
     camera->mPos.x = 0;
@@ -289,16 +282,19 @@ void InitJoyTest(void) {
     position->y = 0x3000;
     position->z = 0x7000;
     VEC_Subtract(target, position, &camera->mForward);
-    direction = &camera->mForward;
-    NormalizeAndGetLength(direction, direction);
+    NormalizeAndGetLength(&camera->mForward, &camera->mForward);
     gJoyTestView3d->mView3d = view;
     WaitIrqAndTurnOnDisplays();
 }
 
-void UpdateJoyTestScreen(void) {
+static inline void UpdateJoyTestScreen_inline(void) {
     DrawView3d(gJoyTestView3d->mView3d);
     UpdateJoyTestState();
     UpdateJoyTestTransfer();
+}
+
+void UpdateJoyTestScreen(void) {
+    UpdateJoyTestScreen_inline();
 }
 
 void NopJoyTestUpload(void) {}
@@ -311,10 +307,9 @@ s32 RunJoyTest(void) {
     StartFadeToClear(0x1e);
     while (running) {
         PrepareDisplayFrame();
-        DrawView3d(gJoyTestView3d->mView3d);
-        UpdateJoyTestState();
-        UpdateJoyTestTransfer();
-        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & KEY_START) != 0 && (u16) (gKeyState.mDown & KEY_SELECT) != 0) {
+        UpdateJoyTestScreen_inline();
+        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & KEY_START) != 0 &&
+            (u16) (gKeyState.mDown & KEY_SELECT) != 0) {
             running = FALSE;
         }
         FinishDisplayFrame();

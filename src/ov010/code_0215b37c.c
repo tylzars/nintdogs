@@ -25,9 +25,9 @@ struct SlotGraphView *CreateSlotGraphView(NNSFndHeapHandle heap) {
     s32 slot;
     struct VoicePattern *records;
 
-    view = HeapAlloc(heap, 0xb164);
-    MI_DmaFill32(3, view->mPixels, 0x11111111, 0x6000);
-    RunDmaFill16(3, view->mPalette, 0xffff, 0x20);
+    view = HeapAlloc(heap, sizeof(struct SlotGraphView));
+    MI_DmaFill32(3, view->mPixels, 0x11111111, sizeof(view->mPixels));
+    RunDmaFill16(3, view->mPalette, 0xffff, sizeof(view->mPalette));
     view->mPalette[1] = 0xffff;
     view->mPalette[2] = 0;
     view->mPalette[3] = 0x1f;
@@ -43,7 +43,7 @@ struct SlotGraphView *CreateSlotGraphView(NNSFndHeapHandle heap) {
     view->mPalette[13] = 0x8220;
     view->mPalette[14] = 0x8410;
     view->mPalette[15] = 0x4210;
-    RunDmaFill16(3, view->mScreenMap, 0, 0x600);
+    RunDmaFill16(3, view->mScreenMap, 0, sizeof(view->mScreenMap));
     for (row = 0; row < 0x18; row++) {
         for (col = 0; col < 0x20; col++) {
             tile = col + row * 0x20;
@@ -60,7 +60,7 @@ struct SlotGraphView *CreateSlotGraphView(NNSFndHeapHandle heap) {
     view->mPenExtraHeight = 1;
     records = view->mSlotRecords[0];
     for (table = 0; table < 3; table++) {
-        for (entry = 0; entry < 0x14; entry++) {
+        for (entry = 0; entry < SLOT_GRAPH_SLOT_COUNT; entry++) {
             GetDogTrickVoice(&records[entry], table, entry);
         }
         AttachVoicePatterns(table, records);
@@ -69,9 +69,9 @@ struct SlotGraphView *CreateSlotGraphView(NNSFndHeapHandle heap) {
         } else {
             SetOrToggleVoiceEntryBits(table, -0xc0000001, FALSE);
         }
-        records += 0x14;
+        records += SLOT_GRAPH_SLOT_COUNT;
     }
-    for (slot = 0; slot < 0x14; slot++) {
+    for (slot = 0; slot < SLOT_GRAPH_SLOT_COUNT; slot++) {
         view->mSlotUpper[slot] = GetEntryUpperEnvelope(slot, 0);
         view->mSlotLower[slot] = GetEntryLowerEnvelope(slot, 0);
     }
@@ -90,13 +90,13 @@ void InitSlotGraphScreen(void) {
     struct DisplaySettings *display;
     s16 i;
     s16 j;
-    struct DebugMonitorParams heapGroup;
+    struct DebugMonitorParams monitorParams;
     struct DisplaySettingsDesc params;
 
     heap = GetHeap(GetCurrentHeapCall());
-    heapGroup.mGroupId = 0xff;
-    heapGroup.mUnk_02 = 0;
-    CreateDebugMonitor(heap, &heapGroup);
+    monitorParams.mGroupId = 0xff;
+    monitorParams.mUnk_02 = 0;
+    CreateDebugMonitor(heap, &monitorParams);
     NopInitDebugMonitorCallbacks(heap, 4);
     SetDebugMonitorCallback(3, NopDebugMonitorCallback);
     SetDebugMonitorCallback(1, MeasureHeapUsage);
@@ -122,9 +122,9 @@ void InitSlotGraphScreen(void) {
     gSlotGraphView = CreateSlotGraphView(heap);
     InitDisplayFromSettings(display);
     DC_StoreAll();
-    GX_LoadBGPltt(gSlotGraphView->mPalette, 0, 0x20);
-    GX_LoadBG2Char(gSlotGraphView->mPixels, 0, 0x6000);
-    GX_LoadBG2Scr(gSlotGraphView->mScreenMap, 0, 0x600);
+    GX_LoadBGPltt(gSlotGraphView->mPalette, 0, sizeof(gSlotGraphView->mPalette));
+    GX_LoadBG2Char(gSlotGraphView->mPixels, 0, sizeof(gSlotGraphView->mPixels));
+    GX_LoadBG2Scr(gSlotGraphView->mScreenMap, 0, sizeof(gSlotGraphView->mScreenMap));
     reg_GX_POWCNT &= ~0x8000;
     WaitIrqAndTurnOnDisplays();
 }
@@ -148,7 +148,7 @@ static inline void SetSlotGraphPixel(s32 x, s32 y) {
         (gSlotGraphView->mColor << (pixelX << 2));
 }
 
-void DrawSlotGraphPen(s32 x, s32 y, s32 filled, BOOL drawLeft, BOOL drawTop) {
+void DrawSlotGraphPen(s32 x, s32 y, BOOL filled, BOOL drawLeft, BOOL drawTop) {
     s32 extraHeight;
     s32 width;
     s32 extraWidth;
@@ -195,7 +195,7 @@ void DrawSlotGraphPen(s32 x, s32 y, s32 filled, BOOL drawLeft, BOOL drawTop) {
     if (bottom > 0xbf) {
         bottom = 0xbf;
     }
-    if (filled != 0) {
+    if (filled) {
         for (i = left; i <= right; i++) {
             for (j = top; j <= bottom; j++) {
                 SetSlotGraphPixel(i, j);

@@ -28,8 +28,6 @@ char *gBtStateNames[3] = {"eBtState_Ready", "eBtState_Run", "eBtState_Error"};
 
 void StopRelayP2p(void) {
     s32 i;
-    struct RelayP2pWork *relay;
-    struct RelayP2pWork *relayAgain;
 
     CancelRequestForAids(0xffff);
     WBT_End();
@@ -39,24 +37,17 @@ void StopRelayP2p(void) {
     }
     gRelayP2pWork->mSendDone = FALSE;
     gRelayP2pWork->mRecvDone = FALSE;
-    relay = gRelayP2pWork;
-    relay->mRecvUserByte = 0;
-    relayAgain = gRelayP2pWork;
-    relayAgain->mSentUserByte = 0;
-    DisconnectP2p(relayAgain, relay, 0);
+    gRelayP2pWork->mRecvUserByte = 0;
+    gRelayP2pWork->mSentUserByte = 0;
+    DisconnectP2p();
 }
 
 void UpdateRelayP2p(void) {
-    struct RelayP2pWork *relay;
-    s32 timer;
-
-    relay = gRelayP2pWork;
-    if (relay == NULL) {
+    if (gRelayP2pWork == NULL) {
         return;
     }
-    timer = relay->mPictTimer;
-    if (timer > 0) {
-        relay->mPictTimer = timer - 1;
+    if (gRelayP2pWork->mPictTimer > 0) {
+        gRelayP2pWork->mPictTimer--;
     }
     UpdateP2p();
 }
@@ -95,19 +86,10 @@ s32 GetRelayP2pStatus(void) {
 }
 
 BOOL IsRelayPictActive(void) {
-    struct RelayP2pWork *relay;
-    BOOL active;
-
-    relay = gRelayP2pWork;
-    if (relay == NULL) {
+    if (gRelayP2pWork == NULL) {
         return FALSE;
     }
-    if (relay->mPictTimer > 0) {
-        active = TRUE;
-    } else {
-        active = FALSE;
-    }
-    return active;
+    return gRelayP2pWork->mPictTimer > 0;
 }
 
 BOOL IsRelayP2pChild(void) {
@@ -115,31 +97,21 @@ BOOL IsRelayP2pChild(void) {
 }
 
 BOOL StartRelayBlockTransfer(void) {
-    struct RelayP2pWork *relay;
-    s32 started;
-
     if (!IsP2pConnected()) {
         return FALSE;
     }
-    relay = gRelayP2pWork;
-    if (relay->mBtState != BT_STATE_READY) {
+    if (gRelayP2pWork->mBtState != BT_STATE_READY) {
         return FALSE;
     }
-    if (TryRequestBlockCount(relay->mTargetBitmap, (u32) ReceiveRelayBlockMessage)) {
-// TRUE is also the run state.
-        started = TRUE;
-        gRelayP2pWork->mBtState = started;
-    } else {
-        started = FALSE;
+    if (TryRequestBlockCount(gRelayP2pWork->mTargetBitmap, (u32) ReceiveRelayBlockMessage)) {
+        gRelayP2pWork->mBtState = BT_STATE_RUN;
+        return TRUE;
     }
-    return started;
+    return FALSE;
 }
 
 BOOL IsRelayTransferDone(void) {
-    struct RelayP2pWork *relay;
-
-    relay = gRelayP2pWork;
-    if (relay->mSendDone == TRUE && relay->mRecvDone == TRUE) {
+    if (gRelayP2pWork->mSendDone == TRUE && gRelayP2pWork->mRecvDone == TRUE) {
         return TRUE;
     }
     return FALSE;
@@ -215,8 +187,8 @@ void ReceiveRelayEvent(struct WirelessLinkEvent *event) {
             relay = gRelayP2pWork;
             relay->mRecvBuffers[1] = relay->mRecvData;
             relay = gRelayP2pWork;
-            WBT_RegisterBlock(&relay->mBlockInfoList, 0x438, gRelayBlockUserId, relay->mSendData, relay->mSendDataSize,
-                              0);
+            WBT_RegisterBlock(&relay->mBlockInfoList, RELAY_BLOCK_ID, gRelayBlockUserId, relay->mSendData,
+                              relay->mSendDataSize, 0);
             if (event->mParentState != 7) {
                 return;
             }
@@ -233,14 +205,15 @@ void ReceiveRelayEvent(struct WirelessLinkEvent *event) {
             relay = gRelayP2pWork;
             relay->mRecvBuffers[0] = relay->mRecvData;
             relay = gRelayP2pWork;
-            WBT_RegisterBlock(&relay->mBlockInfoList, 0x438, gRelayBlockUserId, relay->mSendData, relay->mSendDataSize,
-                              0);
+            WBT_RegisterBlock(&relay->mBlockInfoList, RELAY_BLOCK_ID, gRelayBlockUserId, relay->mSendData,
+                              relay->mSendDataSize, 0);
             WBT_SetOwnAid(GetP2pAid());
             return;
         case WIRELESS_API_RESET:
             CancelRequestForAids(0xffff);
             WBT_End();
             gRelayP2pWork->mBtState = BT_STATE_READY;
+// falls through
         case WIRELESS_API_START_MP:
             if (event->mMpState != 0xa) {
                 return;
@@ -270,11 +243,7 @@ void ReceiveRelayBlockMessage(WBTCommand *message) {
     s32 aid;
     s32 event;
     s32 userData;
-    struct RelayP2pWork *nodeRelay;
-    struct RelayP2pWork *dataRelay;
     struct RelayBlockInfo *info;
-    struct RelayP2pWork *doneRelay;
-    s32 userValue;
 
     aid = WBT_AidbitmapToAid(message->mPeerBmp);
     event = message->mEvent;
@@ -301,8 +270,7 @@ void ReceiveRelayBlockMessage(WBTCommand *message) {
             if (message->mTargetBmp != 0) {
                 return;
             }
-            nodeRelay = gRelayP2pWork;
-            if (!TryRequestBlockNode(nodeRelay->mTargetBitmap, 0, nodeRelay->mBlockInfos,
+            if (!TryRequestBlockNode(gRelayP2pWork->mTargetBitmap, 0, gRelayP2pWork->mBlockInfos,
                                      (u32) ReceiveRelayBlockMessage)) {
                 gRelayP2pWork->mBtState = BT_STATE_ERROR;
             }
@@ -311,10 +279,9 @@ void ReceiveRelayBlockMessage(WBTCommand *message) {
             if (message->mTargetBmp != 0) {
                 return;
             }
-            dataRelay = gRelayP2pWork;
-            info = dataRelay->mBlockInfos[aid];
-            if (!TryRequestBlockData(dataRelay->mTargetBitmap, info->mBlockId, dataRelay->mRecvBuffers,
-                                     info->mBlockSize, dataRelay->mRecvBitmaps, (u32) ReceiveRelayBlockMessage)) {
+            info = gRelayP2pWork->mBlockInfos[aid];
+            if (!TryRequestBlockData(gRelayP2pWork->mTargetBitmap, info->mBlockId, gRelayP2pWork->mRecvBuffers,
+                                     info->mBlockSize, gRelayP2pWork->mRecvBitmaps, (u32) ReceiveRelayBlockMessage)) {
                 gRelayP2pWork->mBtState = BT_STATE_ERROR;
                 return;
             }
@@ -328,31 +295,17 @@ void ReceiveRelayBlockMessage(WBTCommand *message) {
             gRelayP2pWork->mRecvDone = TRUE;
             return;
         case BLOCK_EVENT_BYTE_SENT:
-            doneRelay = gRelayP2pWork;
-            userValue = doneRelay->mOutgoingUserByte;
-            switch (userValue) {
+            switch (gRelayP2pWork->mOutgoingUserByte) {
                 case 1:
-                    doneRelay->mSentUserByte = 1;
+                    gRelayP2pWork->mSentUserByte = 1;
                     break;
                 case 2:
-                    doneRelay->mSentUserByte = 2;
+                    gRelayP2pWork->mSentUserByte = 2;
                     break;
             }
             return;
         case BLOCK_EVENT_RESET:
             gRelayP2pWork->mBtState = BT_STATE_READY;
-            return;
-        case 0:
-        case 1:
-        case 2:
-        case 4:
-        case 6:
-        case 9:
-        case 0xc:
-        case 0xd:
-        case 0xe:
-        case 0xf:
-        default:
             return;
     }
 }
@@ -360,12 +313,12 @@ void ReceiveRelayBlockMessage(WBTCommand *message) {
 u8 PrintRelayParentData(u8 line) {
     s32 aid;
     s32 i;
-    struct RelayP2pWork *relay;
     s32 received;
     s32 total;
     s32 blockSize;
 
-    if (WBT_GetCurrentDownloadProgress(0x438, WBT_AidbitmapToAid(gRelayP2pWork->mTargetBitmap), &received, &total)) {
+    if (WBT_GetCurrentDownloadProgress(RELAY_BLOCK_ID, WBT_AidbitmapToAid(gRelayP2pWork->mTargetBitmap), &received,
+                                       &total)) {
         PrintDebugText(1, line, "DLProg:  %d / %d", received, total);
         line++;
     }
@@ -379,8 +332,7 @@ u8 PrintRelayParentData(u8 line) {
             }
             PrintDebugText(0xf, line, "...");
             for (i = 0; i < 0xa; i++) {
-                relay = gRelayP2pWork;
-                blockSize = relay->mBlockInfos[WBT_AidbitmapToAid(relay->mTargetBitmap)]->mBlockSize;
+                blockSize = gRelayP2pWork->mBlockInfos[WBT_AidbitmapToAid(gRelayP2pWork->mTargetBitmap)]->mBlockSize;
                 PrintDebugText(i + 0x12, line, "%c", *(gRelayP2pWork->mRecvBuffers[aid] + i + blockSize - 0xa));
             }
             line++;
@@ -392,12 +344,12 @@ u8 PrintRelayParentData(u8 line) {
 u8 PrintRelayChildData(u8 line) {
     s32 aid;
     s32 i;
-    struct RelayP2pWork *relay;
     s32 received;
     s32 total;
     s32 blockSize;
 
-    if (WBT_GetCurrentDownloadProgress(0x438, WBT_AidbitmapToAid(gRelayP2pWork->mTargetBitmap), &received, &total)) {
+    if (WBT_GetCurrentDownloadProgress(RELAY_BLOCK_ID, WBT_AidbitmapToAid(gRelayP2pWork->mTargetBitmap), &received,
+                                       &total)) {
         PrintDebugText(1, line, "DLProg:  %d / %d", received, total);
         line++;
     }
@@ -411,8 +363,7 @@ u8 PrintRelayChildData(u8 line) {
             }
             PrintDebugText(0xf, line, "...");
             for (i = 0; i < 0xa; i++) {
-                relay = gRelayP2pWork;
-                blockSize = relay->mBlockInfos[WBT_AidbitmapToAid(relay->mTargetBitmap)]->mBlockSize;
+                blockSize = gRelayP2pWork->mBlockInfos[WBT_AidbitmapToAid(gRelayP2pWork->mTargetBitmap)]->mBlockSize;
                 PrintDebugText(i + 0x12, line, "%c", *(gRelayP2pWork->mRecvBuffers[aid] + i + blockSize - 0xa));
             }
             line++;
@@ -456,7 +407,7 @@ void InitP2p(s32 *heap, ParentParameter *parentParam) {
     u32 recvSize;
     u32 otherSize;
 
-    work = HeapAlloc(heap, 0x5c);
+    work = HeapAlloc(heap, sizeof(struct P2pWork));
     gP2pWork = work;
     work->mState = P2P_STATE_HW_OFF;
     gP2pWork->mParentParam = parentParam;
@@ -487,52 +438,39 @@ void InitP2p(s32 *heap, ParentParameter *parentParam) {
 }
 
 void UpdateP2p(void) {
-    BOOL request;
-    struct P2pWork *work;
-    struct P2pWork *timerWork;
-    struct P2pWork *expiredWork;
-    struct P2pWork *turnWork;
-    struct P2pWork *patternWork;
-    struct P2pWork *resetWork;
     u8 buffer[4];
+    BOOL request;
 
     request = gP2pWork->mResetPending;
-    if (request != 0 && request == TRUE && ResetWireless(ReceiveP2pResetReply, buffer) != 0) {
+    if (request != 0 && request == TRUE && ResetWireless(ReceiveP2pResetReply, buffer)) {
         gP2pWork->mState = P2P_STATE_BUSY;
     }
     gP2pWork->mResetPending = FALSE;
-    work = gP2pWork;
-    if (work->mAutoRole != 1) {
+    if (gP2pWork->mAutoRole != 1) {
         return;
     }
-    if (work->mState != P2P_STATE_PARENT) {
+    if (gP2pWork->mState != P2P_STATE_PARENT) {
         return;
     }
     if (GetWirelessChildMask() != 0) {
         return;
     }
-    timerWork = gP2pWork;
-    timerWork->mParentTimer -= 0x10;
-    expiredWork = gP2pWork;
-    if (expiredWork->mParentTimer >= 0) {
+// a parent no child has joined may turn into a child, by the current pattern
+    gP2pWork->mParentTimer -= 0x10;
+    if (gP2pWork->mParentTimer >= 0) {
         return;
     }
-    expiredWork->mSequenceIndex++;
-    turnWork = gP2pWork;
-    if (turnWork->mSequenceIndex >= 4) {
-        turnWork->mSequenceIndex = 0;
+    gP2pWork->mSequenceIndex++;
+    if (gP2pWork->mSequenceIndex >= 4) {
+        gP2pWork->mSequenceIndex = 0;
         gP2pWork->mPatternIndex = OS_GetTick() & 3;
     }
-    patternWork = gP2pWork;
-    if (gP2pParentPatterns[patternWork->mPatternIndex].mKeepParent[patternWork->mSequenceIndex] != 0) {
-        patternWork->mParentTimer = 0x384;
+    if (gP2pParentPatterns[gP2pWork->mPatternIndex].mKeepParent[gP2pWork->mSequenceIndex] != 0) {
+        gP2pWork->mParentTimer = 0x384;
         return;
     }
-    patternWork->mTargetState = P2P_STATE_CHILD;
-    resetWork = gP2pWork;
-    if (!resetWork->mResetPending) {
-        resetWork->mResetPending = TRUE;
-    }
+    gP2pWork->mTargetState = P2P_STATE_CHILD;
+    RequestP2pReset_inline();
 }
 
 BOOL StartP2pHardware(void) {
@@ -583,67 +521,42 @@ BOOL StartP2pAsChild(void) {
     return TRUE;
 }
 
-void DisconnectP2p(struct RelayP2pWork *unused1, struct RelayP2pWork *unused2, s32 zero) {
-    s32 state;
-    s32 wmState;
-    struct P2pWork *resetWork;
-    s32 connectedState;
-    struct P2pWork *busyWork;
+// Resets the link when the library is doing anything that a reset ends.
+static inline void ResetP2pToHardwareOn_inline(void) {
+    ReadWirelessStatusWrapper();
+    switch (GetWirelessState()) {
+        case WIRELESS_STATE_IDLE:
+        case WIRELESS_STATE_PARENT:
+        case WIRELESS_STATE_MP_PARENT:
+        case WIRELESS_STATE_MP_PARENT_KS:
+        case WIRELESS_STATE_SCAN:
+        case WIRELESS_STATE_CHILD:
+        case WIRELESS_STATE_MP_CHILD:
+        case WIRELESS_STATE_MP_CHILD_KS:
+        case WIRELESS_STATE_DCF_CHILD:
+            gP2pWork->mState = P2P_STATE_BUSY;
+            gP2pWork->mTargetState = P2P_STATE_HW_ON;
+            RequestP2pReset_inline();
+            break;
+    }
+}
 
+void DisconnectP2p(void) {
     if (gP2pWork->mHasError) {
         gP2pWork->mHasError = FALSE;
         gP2pWork->mErrorCode = 0;
         gP2pWork->mErrorApi = 0;
     }
-    state = gP2pWork->mState;
-    switch (state) {
+    switch (gP2pWork->mState) {
         case P2P_STATE_HW_OFF:
         case P2P_STATE_HW_ON:
             break;
         case P2P_STATE_BUSY:
-            ReadWirelessStatusWrapper();
-            wmState = GetWirelessState();
-            switch (wmState) {
-                case WIRELESS_STATE_IDLE:
-                case WIRELESS_STATE_PARENT:
-                case WIRELESS_STATE_MP_PARENT:
-                case WIRELESS_STATE_MP_PARENT_KS:
-                case WIRELESS_STATE_SCAN:
-                case WIRELESS_STATE_CHILD:
-                case WIRELESS_STATE_MP_CHILD:
-                case WIRELESS_STATE_MP_CHILD_KS:
-                case WIRELESS_STATE_DCF_CHILD:
-                    gP2pWork->mState = P2P_STATE_BUSY;
-                    gP2pWork->mTargetState = P2P_STATE_HW_ON;
-                    resetWork = gP2pWork;
-                    if (!resetWork->mResetPending) {
-                        resetWork->mResetPending = TRUE;
-                    }
-                    break;
-            }
+            ResetP2pToHardwareOn_inline();
             break;
         case P2P_STATE_PARENT:
         case P2P_STATE_CHILD:
-            ReadWirelessStatusWrapper();
-            connectedState = GetWirelessState();
-            switch (connectedState) {
-                case WIRELESS_STATE_IDLE:
-                case WIRELESS_STATE_PARENT:
-                case WIRELESS_STATE_MP_PARENT:
-                case WIRELESS_STATE_MP_PARENT_KS:
-                case WIRELESS_STATE_SCAN:
-                case WIRELESS_STATE_CHILD:
-                case WIRELESS_STATE_MP_CHILD:
-                case WIRELESS_STATE_MP_CHILD_KS:
-                case WIRELESS_STATE_DCF_CHILD:
-                    gP2pWork->mState = P2P_STATE_BUSY;
-                    gP2pWork->mTargetState = P2P_STATE_HW_ON;
-                    busyWork = gP2pWork;
-                    if (!busyWork->mResetPending) {
-                        busyWork->mResetPending = TRUE;
-                    }
-                    break;
-            }
+            ResetP2pToHardwareOn_inline();
             break;
     }
 }
@@ -792,7 +705,7 @@ void ReceiveP2pPowerOnReply(WirelessMessage *reply) {
             gP2pWork->mChannel = 0;
             gP2pWork->mMinBusyRatio = 0x65;
             measureResult = MeasureNextP2pChannel(1);
-            if (measureResult == 0x16) {
+            if (measureResult == P2P_NO_MORE_CHANNELS) {
                 SetP2pError(measureResult, WIRELESS_API_MEASURE_CHANNEL);
                 return;
             }
