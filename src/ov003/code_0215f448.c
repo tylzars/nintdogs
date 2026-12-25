@@ -1,13 +1,14 @@
 #include "ov003/code_0215f448.h"
 #include "ov003/code_0215b7e4.h"
 #include "main/code_02111ea4.h"
+#include "code_02006fd8.h"
 
 void EnterDogLessonNotYetBellyUpRight(struct DogObject *dog) {
     s32 dogScale;
     struct DogEmitterPos *posPtr;
     struct DogEmitterPos emitterPos;
 
-    dog->mNextAnimIds[0] = 0x1ed;
+    dog->mNextAnimIds[0] = DOG_ANIM_BOW_AOMR_B;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
@@ -29,7 +30,7 @@ void EnterDogLessonNotYetBellyUpRight(struct DogObject *dog) {
 }
 
 void EnterDogLessonFailedStand(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1ee;
+    dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + DOG_ANIM_WHATL_ST_A;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
@@ -38,7 +39,7 @@ void EnterDogLessonFailedStand(struct DogObject *dog) {
 }
 
 void EnterDogLessonFailedSit(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1f0;
+    dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + DOG_ANIM_WHATL_ST_B;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
     SetDogCollision160Priority2(dog);
@@ -47,8 +48,8 @@ void EnterDogLessonFailedSit(struct DogObject *dog) {
 }
 
 void EnterDogLessonFailedSitLeft(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x28;
-    dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + 0x4d;
+    dog->mNextAnimIds[0] = DOG_ANIM_SITL_B;
+    dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + DOG_SUB_ANIM_WHATL_ST_B;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
     SetDogCollision160Priority2(dog);
@@ -57,8 +58,8 @@ void EnterDogLessonFailedSitLeft(struct DogObject *dog) {
 }
 
 void EnterDogLessonFailedSitRight(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x29;
-    dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + 0x4d;
+    dog->mNextAnimIds[0] = DOG_ANIM_SITR_B;
+    dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + DOG_SUB_ANIM_WHATL_ST_B;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
     SetDogCollision160Priority2(dog);
@@ -67,8 +68,8 @@ void EnterDogLessonFailedSitRight(struct DogObject *dog) {
 }
 
 void EnterDogLessonFailedDown(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x4c;
-    dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + 0x49;
+    dog->mNextAnimIds[0] = DOG_ANIM_DOWN_A_QUICK_BLEND;
+    dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + DOG_SUB_ANIM_WHATL_ST_A;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);

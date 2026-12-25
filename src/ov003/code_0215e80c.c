@@ -1,9 +1,10 @@
 #include "ov003/code_0215e80c.h"
 #include "main/code_02111ea4.h"
+#include "code_02006fd8.h"
 
 void EnterDogLessonFailedDownLeft(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x4d;
-    dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + 0x49;
+    dog->mNextAnimIds[0] = DOG_ANIM_DOWNL_A;
+    dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + DOG_SUB_ANIM_WHATL_ST_A;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
@@ -12,8 +13,8 @@ void EnterDogLessonFailedDownLeft(struct DogObject *dog) {
 }
 
 void EnterDogLessonFailedDownRight(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x4e;
-    dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + 0x49;
+    dog->mNextAnimIds[0] = DOG_ANIM_DOWNR_A;
+    dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + DOG_SUB_ANIM_WHATL_ST_A;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
@@ -22,7 +23,7 @@ void EnterDogLessonFailedDownRight(struct DogObject *dog) {
 }
 
 void EnterDogLessonFailedLieLeft(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1f2;
+    dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + DOG_ANIM_WHATL_ST_C;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
@@ -31,7 +32,7 @@ void EnterDogLessonFailedLieLeft(struct DogObject *dog) {
 }
 
 void EnterDogLessonFailedLieRight(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1f4;
+    dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + DOG_ANIM_WHATR_ST_C;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
@@ -40,8 +41,8 @@ void EnterDogLessonFailedLieRight(struct DogObject *dog) {
 }
 
 void EnterDogLessonFailedSleepLeftA(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x6a;
-    dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + 0x51;
+    dog->mNextAnimIds[0] = DOG_ANIM_SLEEPL_A;
+    dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + DOG_SUB_ANIM_WHATL_ST_C;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
@@ -50,8 +51,8 @@ void EnterDogLessonFailedSleepLeftA(struct DogObject *dog) {
 }
 
 void EnterDogLessonFailedSleepRightA(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x6b;
-    dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + 0x55;
+    dog->mNextAnimIds[0] = DOG_ANIM_SLEEPR_A;
+    dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + DOG_SUB_ANIM_WHATR_ST_C;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);

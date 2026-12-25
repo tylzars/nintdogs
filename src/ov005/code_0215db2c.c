@@ -109,23 +109,24 @@ BOOL UpdateDogBrushFace(struct DogObject *dog, s32 anim3Range, s32 pickRange, s3
     moveTimer = dog->mCounters.mTouchMoveLevel;
     isFaceSet = FALSE;
     if (moveTimer > 0x3c) {
-        SetDogNextAnim(dog, 3, (s16) (gDogBreedParams[dog->mSaveData->mBreed].mEarType + 2));
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR,
+                       (s16) (gDogBreedParams[dog->mSaveData->mBreed].mEarType + DOG_EAR_ANIM_EARL_A));
         dog->mWinkKind = 4;
         mouthAnimId = dog->mNextAnimIds[2];
         switch (mouthAnimId) {
-            case 4:
-            case 0x12:
-            case 0x14:
-            case 0x15:
+            case DOG_MOUTH_ANIM_MOUTH_B:
+            case DOG_MOUTH_ANIM_MOUTH_C:
+            case DOG_MOUTH_ANIM_MOUTH_D:
+            case DOG_MOUTH_ANIM_MOUTH_E:
                 seedPtr = &gDogManager->mRandomSeed;
                 seed = *seedPtr * 0x10dcd + 1;
                 *seedPtr = seed;
                 if ((u16) ((u32) (anim3Range * (u16) seed) >> 0x10) == 0) {
-                    SetDogNextAnim(dog, 2, 3);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 3);
                 }
                 break;
-            case 0:
-            case 3:
+            case DOG_MOUTH_ANIM_NONE:
+            case DOG_MOUTH_ANIM_WAIT_A:
                 if (IsDogLayerAnimFrameAtLeast(dog, 2, 0xa)) {
                     seedPtr2 = &gDogManager->mRandomSeed;
                     seed2 = *seedPtr2 * 0x10dcd + 1;
@@ -133,16 +134,16 @@ BOOL UpdateDogBrushFace(struct DogObject *dog, s32 anim3Range, s32 pickRange, s3
                     pick = pickBase + (u16) ((u32) (pickRange * (u16) seed2) >> 0x10);
                     switch (pick) {
                         case 0:
-                            SetDogNextAnim(dog, 2, 0x15);
+                            SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 0x15);
                             break;
                         case 1:
-                            SetDogNextAnim(dog, 2, 0x12);
+                            SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 0x12);
                             break;
                         case 2:
-                            SetDogNextAnim(dog, 2, 0x14);
+                            SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 0x14);
                             break;
                         default:
-                            SetDogNextAnim(dog, 2, 4);
+                            SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 4);
                             break;
                     }
                 }
@@ -150,7 +151,7 @@ BOOL UpdateDogBrushFace(struct DogObject *dog, s32 anim3Range, s32 pickRange, s3
         }
         isFaceSet = TRUE;
     } else if (moveTimer > 0x14) {
-        SetDogNextAnim(dog, 2, 4);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 4);
         dog->mWinkKind = 4;
         isFaceSet = TRUE;
     }

@@ -5,6 +5,10 @@
 #include "screen_data_unpack.h"
 #include "code_02085d14.h"
 
+#define ANIM_SLOT_IDLE 0
+#define ANIM_SLOT_READING 1
+#define ANIM_SLOT_READY 2
+
 struct DogObject;
 
 struct DogAnmBuffer {

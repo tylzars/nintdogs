@@ -1,6 +1,7 @@
 #include "code_0204d5d4.h"
 #include "main/code_020208f4.h"
 #include "itcm/code_01ff8058.h"
+#include "code_02006fd8.h"
 
 void UpdateDogCircleDog(struct DogObject *dog, void *other, BOOL canSendEvent) {
     s32 step;
@@ -58,10 +59,10 @@ void UpdateDogCircleDog(struct DogObject *dog, void *other, BOOL canSendEvent) {
             if (MUL_FIXED12_ROUNDED(xOffset, xOffset) + MUL_FIXED12_ROUNDED(zOffset, zOffset) >
                 GetDogBodySize(dog) * 0x19) {
                 dog->mStep = 1;
-                SetDogNextAnim(dog, 0, 0x11f);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x11f);
             } else {
                 dog->mStep = 2;
-                SetDogNextAnim(dog, 0, 0x11e);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x11e);
             }
             dog->mLookMode = 0;
             SetDogTurnMotion200DecayCD0(dog);
@@ -73,22 +74,22 @@ void UpdateDogCircleDog(struct DogObject *dog, void *other, BOOL canSendEvent) {
                 *condition2Seed = condition2Next;
                 switch (condition2Roll) {
                     case 0:
-                        SetDogNextAnim(dog, 1, 0x3a);
+                        SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0x3a);
                         return;
                     case 1:
-                        SetDogNextAnim(dog, 1, 0x3b);
+                        SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0x3b);
                         return;
                     case 2:
-                        SetDogNextAnim(dog, 1, 0x3c);
+                        SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0x3c);
                         return;
                     case 3:
-                        SetDogNextAnim(dog, 1, 0x3d);
+                        SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0x3d);
                         return;
                     case 4:
-                        SetDogNextAnim(dog, 1, 0x3e);
+                        SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0x3e);
                         return;
                     case 5:
-                        SetDogNextAnim(dog, 1, 0x3f);
+                        SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0x3f);
                         return;
                     default:
                         break;
@@ -100,22 +101,22 @@ void UpdateDogCircleDog(struct DogObject *dog, void *other, BOOL canSendEvent) {
                 *elseSeed = elseNext;
                 switch (elseRoll) {
                     case 0:
-                        SetDogNextAnim(dog, 1, 0x3a);
+                        SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0x3a);
                         return;
                     case 1:
-                        SetDogNextAnim(dog, 1, 0x3d);
+                        SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0x3d);
                         return;
                     case 2:
-                        SetDogNextAnim(dog, 1, 0x3e);
+                        SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0x3e);
                         return;
                     case 3:
-                        SetDogNextAnim(dog, 1, 0x3f);
+                        SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0x3f);
                         return;
                     case 4:
-                        SetDogNextAnim(dog, 1, 0x40);
+                        SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0x40);
                         return;
                     case 5:
-                        SetDogNextAnim(dog, 1, 0x41);
+                        SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0x41);
                         return;
                     default:
                         break;
@@ -130,8 +131,8 @@ void UpdateDogCircleDog(struct DogObject *dog, void *other, BOOL canSendEvent) {
             SetDogFaceTargetAhead(dog);
             UpdateDogWalkToTarget(dog, 0x300);
             if (IsDogAnimAtEnd(dog)) {
-                SetDogNextAnim(dog, 0, 0x13);
-                SetDogNextAnim(dog, 1, 0);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x13);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0);
                 SetDogRunAMotion(dog);
                 SetDogWideCollisionPriority1(dog);
                 dog->mLookMode = 7;

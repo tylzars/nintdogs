@@ -13,9 +13,12 @@
 #include "main/code_020c9180.h"
 #include "ov005/code_02160ecc.h"
 #include "ov005/code_0215f638.h"
+#include "code_02006fd8.h"
+#include "code_02077618.h"
+#include "code_020780c4.h"
 
 void EnterDogBrushTail(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x21c;
+    dog->mNextAnimIds[0] = DOG_ANIM_SITR_F;
     dog->mLookMode = 5;
     dog->mTailMode = TRUE;
     dog->mWinkKind = 2;
@@ -24,27 +27,27 @@ void EnterDogBrushTail(struct DogObject *dog) {
 }
 
 void EnterDogBathWaitA(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 1;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A_SLOW_BLEND;
     dog->mLookMode = 5;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
 }
 
 void EnterDogBathWaitB(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 7;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_B;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
 }
 
 void EnterDogBathWaitC(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 9;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_C_SLOW_BLEND;
     dog->mLookMode = 3;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
 }
 
 void EnterDogBathWaitE(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x113;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_E;
     dog->mWinkKind = 1;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
@@ -52,8 +55,8 @@ void EnterDogBathWaitE(struct DogObject *dog) {
 }
 
 void EnterDogBathTouchHead(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 1;
-    dog->mNextAnimIds[1] = 0x30;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A_SLOW_BLEND;
+    dog->mNextAnimIds[1] = DOG_SUB_ANIM_BOW_A_QUICK_BLEND;
     dog->mLookMode = 9;
     dog->mWinkKind = 3;
     SetDogSlowTurnMotion(dog);
@@ -61,8 +64,8 @@ void EnterDogBathTouchHead(struct DogObject *dog) {
 }
 
 void EnterDogBathTouchChest(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 1;
-    dog->mNextAnimIds[1] = 0x30;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A_SLOW_BLEND;
+    dog->mNextAnimIds[1] = DOG_SUB_ANIM_BOW_A_QUICK_BLEND;
     dog->mLookMode = 9;
     dog->mWinkKind = 3;
     SetDogSlowTurnMotion(dog);
@@ -70,8 +73,8 @@ void EnterDogBathTouchChest(struct DogObject *dog) {
 }
 
 void EnterDogBathTouchWaist(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 1;
-    dog->mNextAnimIds[1] = 0x30;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A_SLOW_BLEND;
+    dog->mNextAnimIds[1] = DOG_SUB_ANIM_BOW_A_QUICK_BLEND;
     dog->mLookMode = 9;
     dog->mWinkKind = 3;
     SetDogTurnMotion(dog);
@@ -79,7 +82,7 @@ void EnterDogBathTouchWaist(struct DogObject *dog) {
 }
 
 void EnterDogBathShowerChest(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 1;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A_SLOW_BLEND;
     dog->mLookMode = 9;
     dog->mWinkKind = 2;
     SetDogSlowTurnMotion(dog);
@@ -87,8 +90,8 @@ void EnterDogBathShowerChest(struct DogObject *dog) {
 }
 
 void EnterDogBathShowerWaist(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 1;
-    dog->mNextAnimIds[2] = 4;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A_SLOW_BLEND;
+    dog->mNextAnimIds[2] = DOG_MOUTH_ANIM_MOUTH_B;
     dog->mLookMode = 9;
     dog->mWinkKind = 4;
     SetDogTurnMotion(dog);
@@ -96,8 +99,8 @@ void EnterDogBathShowerWaist(struct DogObject *dog) {
 }
 
 void EnterDogBathShowerTail(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 9;
-    dog->mNextAnimIds[2] = 4;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_C_SLOW_BLEND;
+    dog->mNextAnimIds[2] = DOG_MOUTH_ANIM_MOUTH_B;
     dog->mLookMode = 3;
     dog->mSwingKind = 1;
     SetDogTurnMotion(dog);
@@ -105,7 +108,7 @@ void EnterDogBathShowerTail(struct DogObject *dog) {
 }
 
 void EnterDogBathWaitAHeadShake(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
     dog->mNextAnimIds[1] = PickDogHeadShakeOrWaitSubAnim(dog);
     dog->mWinkKind = 4;
     SetDogSlowTurnMotion(dog);
@@ -113,7 +116,7 @@ void EnterDogBathWaitAHeadShake(struct DogObject *dog) {
 }
 
 void EnterDogBathShowerYawnA(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x11a;
+    dog->mNextAnimIds[0] = DOG_ANIM_AKUB_A;
     dog->mNextAnimIds[3] = GetDogBreedEarAnimId(dog);
     dog->mWinkKind = 4;
     SetDogSlowTurnMotion(dog);
@@ -121,38 +124,38 @@ void EnterDogBathShowerYawnA(struct DogObject *dog) {
 }
 
 void EnterDogBathWaitLeftPaw(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x1a0;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_ALH;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
 }
 
 void EnterDogBathWaitRightPaw(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x1a1;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_ARH;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
 }
 
 void EnterDogBathWaitLeftFoot(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x1a8;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_ALL;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
 }
 
 void EnterDogBathWaitRightFoot(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x1a9;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_ARL;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
 }
 
 void EnterDogBathWaitAra(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x1e4;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_ARA_OTHER_SOUND;
     dog->mWinkKind = 1;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
 }
 
 void EnterDogBathEarDragLeft(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 1;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A_SLOW_BLEND;
     dog->mEarDragModes[0] = GetDogBreedEarDragMode(dog);
     dog->mWinkKind = 1;
     SetDogSlowTurnMotion(dog);
@@ -160,7 +163,7 @@ void EnterDogBathEarDragLeft(struct DogObject *dog) {
 }
 
 void EnterDogBathEarDragRight(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 1;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A_SLOW_BLEND;
     dog->mEarDragModes[1] = GetDogBreedEarDragMode(dog);
     dog->mWinkKind = 1;
     SetDogSlowTurnMotion(dog);
@@ -168,7 +171,7 @@ void EnterDogBathEarDragRight(struct DogObject *dog) {
 }
 
 void EnterDogBathTouchTail(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x15c;
+    dog->mNextAnimIds[0] = DOG_ANIM_RES_ST_A;
     dog->mLookMode = 5;
     dog->mTailMode = TRUE;
     dog->mWinkKind = 2;

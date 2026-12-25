@@ -379,8 +379,8 @@ void UpdateDogAgilityReady(struct DogObject *dog) {
 }
 
 void UpdateDogAgilityDone(struct DogObject *dog) {
-    if (dog->mNextAnimIds[0] == 0x209 && IsDogAnimAtEnd(dog)) {
-        SetDogNextAnim(dog, 0, 0x28);
+    if (dog->mNextAnimIds[0] == DOG_ANIM_SITL_ST_B && IsDogAnimAtEnd(dog)) {
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x28);
     }
     SetDogFaceForCondition4(dog);
 }
@@ -685,29 +685,29 @@ void SetAgilityDogWaitAnim(struct DogObject *dog) {
             pick0 = PickRandomBelow_inline(8);
             switch (pick0) {
                 case 0:
-                    SetDogNextAnim(dog, 0, 0);
-                    SetDogNextAnim(dog, 3, 0);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);
                     SetDogTurnMotion(dog);
                     dog->mLookMode = 3;
                     dog->mWinkKind = 0;
                     return;
                 case 1:
-                    SetDogNextAnim(dog, 0, 0x154);
-                    SetDogNextAnim(dog, 3, 0);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x154);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);
                     SetDogTurnMotion(dog);
                     dog->mLookMode = 2;
                     dog->mWinkKind = 0;
                     return;
                 case 2:
-                    SetDogNextAnim(dog, 0, 0x155);
-                    SetDogNextAnim(dog, 3, 0);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x155);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);
                     SetDogTurnMotion(dog);
                     dog->mLookMode = 2;
                     dog->mWinkKind = 0;
                     return;
                 case 3:
-                    SetDogNextAnim(dog, 0, 0x111);
-                    SetDogNextAnim(dog, 3, GetDogBreedEarAnimId(dog));
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x111);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, GetDogBreedEarAnimId(dog));
                     SetDogTurnMotion(dog);
                     dog->mLookMode = 0;
                     dog->mWinkKind = 1;
@@ -718,29 +718,29 @@ void SetAgilityDogWaitAnim(struct DogObject *dog) {
             pick2 = PickRandomBelow_inline(8);
             switch (pick2) {
                 case 0:
-                    SetDogNextAnim(dog, 0, 0);
-                    SetDogNextAnim(dog, 3, 0);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);
                     SetDogTurnMotion(dog);
                     dog->mLookMode = 3;
                     dog->mWinkKind = 2;
                     return;
                 case 1:
-                    SetDogNextAnim(dog, 0, 0x162);
-                    SetDogNextAnim(dog, 3, GetDogBreedEarAnimId(dog));
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x162);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, GetDogBreedEarAnimId(dog));
                     SetDogTurnMotion(dog);
                     dog->mLookMode = 0;
                     dog->mWinkKind = 2;
                     return;
                 case 2:
-                    SetDogNextAnim(dog, 0, 6);
-                    SetDogNextAnim(dog, 3, 0);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 6);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);
                     SetDogTurnMotion(dog);
                     dog->mLookMode = 2;
                     dog->mWinkKind = 2;
                     return;
                 case 3:
-                    SetDogNextAnim(dog, 0, 0x155);
-                    SetDogNextAnim(dog, 3, 0);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x155);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);
                     SetDogTurnMotion(dog);
                     dog->mLookMode = 3;
                     dog->mWinkKind = 2;
@@ -751,29 +751,29 @@ void SetAgilityDogWaitAnim(struct DogObject *dog) {
             pick3 = PickRandomBelow_inline(8);
             switch (pick3) {
                 case 0:
-                    SetDogNextAnim(dog, 0, 0);
-                    SetDogNextAnim(dog, 3, 0);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);
                     SetDogTurnMotion(dog);
                     dog->mLookMode = 3;
                     dog->mWinkKind = 2;
                     return;
                 case 1:
-                    SetDogNextAnim(dog, 0, 0x162);
-                    SetDogNextAnim(dog, 3, GetDogBreedEarAnimId(dog));
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x162);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, GetDogBreedEarAnimId(dog));
                     SetDogTurnMotion(dog);
                     dog->mLookMode = 0;
                     dog->mWinkKind = 2;
                     return;
                 case 2:
-                    SetDogNextAnim(dog, 0, 0x163);
-                    SetDogNextAnim(dog, 3, GetDogBreedEarAnimId(dog));
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x163);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, GetDogBreedEarAnimId(dog));
                     SetDogTurnMotion(dog);
                     dog->mLookMode = 0;
                     dog->mWinkKind = 2;
                     return;
                 case 3:
-                    SetDogNextAnim(dog, 0, 6);
-                    SetDogNextAnim(dog, 3, 0);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 6);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);
                     SetDogTurnMotion(dog);
                     dog->mLookMode = 2;
                     dog->mWinkKind = 2;
@@ -784,29 +784,29 @@ void SetAgilityDogWaitAnim(struct DogObject *dog) {
             pick1 = PickRandomBelow_inline(8);
             switch (pick1) {
                 case 0:
-                    SetDogNextAnim(dog, 0, 0x84);
-                    SetDogNextAnim(dog, 3, 0);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x84);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);
                     SetDogTurnMotion(dog);
                     dog->mLookMode = 0;
                     dog->mWinkKind = 0;
                     return;
                 case 1:
-                    SetDogNextAnim(dog, 0, 0x111);
-                    SetDogNextAnim(dog, 3, GetDogBreedEarAnimId(dog));
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x111);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, GetDogBreedEarAnimId(dog));
                     SetDogTurnMotion(dog);
                     dog->mLookMode = 0;
                     dog->mWinkKind = 0;
                     return;
                 case 2:
-                    SetDogNextAnim(dog, 0, 6);
-                    SetDogNextAnim(dog, 3, 0);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 6);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);
                     SetDogTurnMotion(dog);
                     dog->mLookMode = 2;
                     dog->mWinkKind = 0;
                     return;
                 case 3:
-                    SetDogNextAnim(dog, 0, 0x8d);
-                    SetDogNextAnim(dog, 3, 0);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x8d);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);
                     SetDogTurnMotion(dog);
                     dog->mLookMode = 2;
                     dog->mWinkKind = 0;
@@ -817,22 +817,22 @@ void SetAgilityDogWaitAnim(struct DogObject *dog) {
             pick4 = PickRandomBelow_inline(8);
             switch (pick4) {
                 case 0:
-                    SetDogNextAnim(dog, 0, 0);
-                    SetDogNextAnim(dog, 3, 0);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);
                     SetDogTurnMotion(dog);
                     dog->mLookMode = 3;
                     dog->mWinkKind = 2;
                     return;
                 case 1:
-                    SetDogNextAnim(dog, 0, 6);
-                    SetDogNextAnim(dog, 3, 0);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 6);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);
                     SetDogTurnMotion(dog);
                     dog->mLookMode = 2;
                     dog->mWinkKind = 2;
                     return;
                 case 2:
-                    SetDogNextAnim(dog, 0, 0x84);
-                    SetDogNextAnim(dog, 3, 0);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x84);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);
                     SetDogTurnMotion(dog);
                     dog->mLookMode = 0;
                     dog->mWinkKind = 2;
@@ -903,7 +903,7 @@ void UpdateAgilityDogAtStart(struct DogObject *dog, s32 skillIndex, s32 nextStat
                     if ((gFieldControl->mTouch.mFlags & 2) != 0) {
                         dog->mStateValue += 0xc8;
                         if (animateTaps) {
-                            SetDogNextAnim(dog, 0, 0x11);
+                            SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x11);
                             SetDogWalkMotion(dog);
                         }
                         if (PickRandomBelow_inline(3) == 0) {
@@ -915,8 +915,8 @@ void UpdateAgilityDogAtStart(struct DogObject *dog, s32 skillIndex, s32 nextStat
                     }
                 }
                 if (dog->mStateValue + GetDogAgilitySkill(dog, skillIndex) > 0x3e8) {
-                    SetDogNextAnim(dog, 0, 0x11);
-                    SetDogNextAnim(dog, 1, 1);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x11);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 1);
                     SetDogWalkMotion(dog);
                     dog->mLookMode = 2;
                     dog->mStateValue2 = 3;
@@ -927,7 +927,7 @@ void UpdateAgilityDogAtStart(struct DogObject *dog, s32 skillIndex, s32 nextStat
                     if (!IsFloorDotPositive(&toPoint, &dog->mFrontAxis)) {
                         return;
                     }
-                    SetDogNextAnim(dog, 0, 0x167);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x167);
                     SetDogTurnMotion111DecayCD0(dog);
                     dog->mLookMode = 0;
                     dog->mWinkKind = 0;
@@ -943,7 +943,7 @@ void UpdateAgilityDogAtStart(struct DogObject *dog, s32 skillIndex, s32 nextStat
                 if ((gFieldControl->mTouch.mFlags & 1) == 0) {
                     return;
                 }
-                SetDogNextAnim(dog, 0, 0x12);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x12);
                 SetDogTrotMotion(dog);
                 dog->mStateValue2 = 1;
                 return;
@@ -952,7 +952,7 @@ void UpdateAgilityDogAtStart(struct DogObject *dog, s32 skillIndex, s32 nextStat
                 SetDogFaceTargetAhead(dog);
                 UpdateDogWalkToTarget(dog, 0x310);
                 if (isTouched) {
-                    SetDogNextAnim(dog, 0, 0x11);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x11);
                     SetDogWalkMotion(dog);
                     dog->mStateValue2 = 0;
                     return;
@@ -973,7 +973,7 @@ void UpdateAgilityDogAtStart(struct DogObject *dog, s32 skillIndex, s32 nextStat
                 if (!IsDogAnimAtEnd(dog)) {
                     return;
                 }
-                SetDogNextAnim(dog, 0, 0);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0);
                 SetDogTurnMotion(dog);
                 dog->mStateValue2 = 0;
                 return;
@@ -1028,13 +1028,13 @@ void UpdateDogAgilityHurdleApproach(struct DogObject *dog) {
                 s32 longRanges[6] = {0xa000, 0xa000, 0xa800, 0xa800, 0xb000, 0xb000};
 
                 giveUpRange = 0x110000;
-                reach = longRanges[dog->mBaseAnimId - 0x11];
+                reach = longRanges[dog->mBaseAnimId - DOG_ANIM_WALK_A];
                 leapRange = MUL_FIXED12_ROUNDED(reach, reach);
             } else {
                 s32 shortRanges[6] = {0x4000, 0x4000, 0x5000, 0x6000, 0x7000, 0x8000};
 
                 giveUpRange = 0xa9000;
-                reach = shortRanges[dog->mBaseAnimId - 0x11];
+                reach = shortRanges[dog->mBaseAnimId - DOG_ANIM_WALK_A];
                 leapRange = MUL_FIXED12_ROUNDED(reach, reach);
             }
             deltaX = dog->mPos.x - hurdle->mPos.x;
@@ -1314,7 +1314,7 @@ struct AgilityTunnelRangeTable gAgilityTunnelRanges = {{0x3000, 0x4000, 0x5000, 
 static inline s32 GetAgilityTunnelRange(struct DogObject *dog) {
     struct AgilityTunnelRangeTable ranges = gAgilityTunnelRanges;
 
-    return ranges.mRadii[dog->mBaseAnimId - 0x11];
+    return ranges.mRadii[dog->mBaseAnimId - DOG_ANIM_WALK_A];
 }
 
 void UpdateDogAgilityTunnelApproach(struct DogObject *dog) {
@@ -1520,11 +1520,11 @@ void UpdateDogAgilityTunnelInside(struct DogObject *dog) {
             currentStep = dog->mStep;
             if (currentStep <= 2 || currentStep >= path->mPointCount - 2 ||
                 dog->mStateValue + GetDogAgilitySkill(dog, 1) > 0x3e8) {
-                SetDogNextAnim(dog, 3, 0);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);
                 hasArrived = MoveAgilityDogToTunnelPoint(dog);
             } else {
-                SetDogNextAnim(dog, 0, 0x162);
-                SetDogNextAnim(dog, 3, GetDogBreedEarAnimId(dog));
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x162);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, GetDogBreedEarAnimId(dog));
                 SetDogTurnMotion(dog);
             }
         }
@@ -1645,7 +1645,7 @@ void UpdateDogAgilitySeesawApproach(struct DogObject *dog) {
             axisX = FX_SinCosTable_[sinIndex];
             axisZ = FX_SinCosTable_[sinIndex + 1];
             entryPos = &obstacle->mPos;
-            range = ranges.mRadii[dog->mBaseAnimId - 0x11];
+            range = ranges.mRadii[dog->mBaseAnimId - DOG_ANIM_WALK_A];
             enterRange = MUL_FIXED12_ROUNDED(range, range);
             dog->mMoveTargetPos = *entryPos;
             giveUpRange = 0x31000;

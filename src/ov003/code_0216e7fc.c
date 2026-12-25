@@ -7,7 +7,8 @@
 void UpdateDogTurningLessonFailedLieLeft(struct DogObject *dog) {
     u32 entryId;
 
-    if (!UpdateDogPoseAnim(dog, 0, 0x1f2, 0x1f3, 0x1fe, 0x1ff, 0x64)) {
+    if (!UpdateDogPoseAnim(dog, 0, DOG_ANIM_WHATL_ST_C, DOG_ANIM_WHATL_ST_C_COPY, DOG_ANIM_WHATL_C,
+                           DOG_ANIM_WHATL_C_COPY, 0x64)) {
         return;
     }
     entryId = dog->mLessonTrickId;
@@ -21,7 +22,8 @@ void UpdateDogTurningLessonFailedLieLeft(struct DogObject *dog) {
 void UpdateDogTurningLessonFailedLieRight(struct DogObject *dog) {
     u32 entryId;
 
-    if (!UpdateDogPoseAnim(dog, 0, 0x1f4, 0x1f5, 0x200, 0x201, 0x64)) {
+    if (!UpdateDogPoseAnim(dog, 0, DOG_ANIM_WHATR_ST_C, DOG_ANIM_WHATR_ST_C_COPY, DOG_ANIM_WHATR_C,
+                           DOG_ANIM_WHATR_C_COPY, 0x64)) {
         return;
     }
     entryId = dog->mLessonTrickId;
@@ -35,7 +37,8 @@ void UpdateDogTurningLessonFailedLieRight(struct DogObject *dog) {
 void UpdateDogTurningLessonFailedBellyUpLeft(struct DogObject *dog) {
     u32 entryId;
 
-    if (!UpdateDogPoseAnim(dog, 0, 0x1f6, 0x1f7, 0x202, 0x203, 0x64)) {
+    if (!UpdateDogPoseAnim(dog, 0, DOG_ANIM_WHATL_ST_D, DOG_ANIM_WHATL_ST_D_COPY, DOG_ANIM_WHATL_D,
+                           DOG_ANIM_WHATL_D_COPY, 0x64)) {
         return;
     }
     entryId = dog->mLessonTrickId;
@@ -49,7 +52,8 @@ void UpdateDogTurningLessonFailedBellyUpLeft(struct DogObject *dog) {
 void UpdateDogTurningLessonFailedBellyUpRight(struct DogObject *dog) {
     u32 entryId;
 
-    if (!UpdateDogPoseAnim(dog, 0, 0x1f8, 0x1f9, 0x204, 0x205, 0x64)) {
+    if (!UpdateDogPoseAnim(dog, 0, DOG_ANIM_WHATR_ST_D, DOG_ANIM_WHATR_ST_D_COPY, DOG_ANIM_WHATR_D,
+                           DOG_ANIM_WHATR_D_COPY, 0x64)) {
         return;
     }
     entryId = dog->mLessonTrickId;
@@ -63,7 +67,7 @@ void UpdateDogTurningLessonFailedBellyUpRight(struct DogObject *dog) {
 void UpdateDogTurningLessonOtherTrickStand(struct DogObject *dog) {
     struct Trick *record;
 
-    if (!UpdateDogPoseAnim(dog, 0, 0x1ee, 0x1ef, 0x1fa, 0x1fb, 0xa)) {
+    if (!UpdateDogPoseAnim(dog, 0, DOG_ANIM_WHATL_ST_A, DOG_ANIM_WHATR_ST_A, DOG_ANIM_WHATL_A, DOG_ANIM_WHATR_A, 0xa)) {
         return;
     }
     SetDogState(dog, DOG_STATE_UNTOUCHED_STAND);
@@ -77,7 +81,8 @@ void UpdateDogTurningLessonOtherTrickStand(struct DogObject *dog) {
 void UpdateDogTurningLessonOtherTrickStandA(struct DogObject *dog) {
     struct Trick *record;
 
-    if (!UpdateDogPoseAnim(dog, 1, 0x49, 0x4a, 0x4b, 0x4c, 0xa)) {
+    if (!UpdateDogPoseAnim(dog, 1, DOG_SUB_ANIM_WHATL_ST_A, DOG_SUB_ANIM_WHATR_ST_A, DOG_SUB_ANIM_WHATL_A,
+                           DOG_SUB_ANIM_WHATR_A, 0xa)) {
         return;
     }
     SetDogState(dog, DOG_STATE_UNTOUCHED_STAND_A);
@@ -91,7 +96,8 @@ void UpdateDogTurningLessonOtherTrickStandA(struct DogObject *dog) {
 void UpdateDogTurningLessonOtherTrickStandB(struct DogObject *dog) {
     struct Trick *record;
 
-    if (!UpdateDogPoseAnim(dog, 1, 0x49, 0x4a, 0x4b, 0x4c, 0xa)) {
+    if (!UpdateDogPoseAnim(dog, 1, DOG_SUB_ANIM_WHATL_ST_A, DOG_SUB_ANIM_WHATR_ST_A, DOG_SUB_ANIM_WHATL_A,
+                           DOG_SUB_ANIM_WHATR_A, 0xa)) {
         return;
     }
     SetDogState(dog, DOG_STATE_UNTOUCHED_STAND_B);
@@ -105,7 +111,7 @@ void UpdateDogTurningLessonOtherTrickStandB(struct DogObject *dog) {
 void UpdateDogTurningLessonOtherTrickSit(struct DogObject *dog) {
     struct Trick *record;
 
-    if (!UpdateDogPoseAnim(dog, 0, 0x1f0, 0x1f1, 0x1fc, 0x1fd, 0xa)) {
+    if (!UpdateDogPoseAnim(dog, 0, DOG_ANIM_WHATL_ST_B, DOG_ANIM_WHATR_ST_B, DOG_ANIM_WHATL_B, DOG_ANIM_WHATR_B, 0xa)) {
         return;
     }
     SetDogState(dog, DOG_STATE_UNTOUCHED_SIT);
@@ -119,7 +125,8 @@ void UpdateDogTurningLessonOtherTrickSit(struct DogObject *dog) {
 void UpdateDogTurningLessonOtherTrickDown(struct DogObject *dog) {
     struct Trick *record;
 
-    if (!UpdateDogPoseAnim(dog, 1, 0x49, 0x4a, 0x4b, 0x4c, 0xa)) {
+    if (!UpdateDogPoseAnim(dog, 1, DOG_SUB_ANIM_WHATL_ST_A, DOG_SUB_ANIM_WHATR_ST_A, DOG_SUB_ANIM_WHATL_A,
+                           DOG_SUB_ANIM_WHATR_A, 0xa)) {
         return;
     }
     SetDogState(dog, DOG_STATE_UNTOUCHED_DOWN);
@@ -133,7 +140,8 @@ void UpdateDogTurningLessonOtherTrickDown(struct DogObject *dog) {
 void UpdateDogTurningLessonOtherTrickLieLeft(struct DogObject *dog) {
     struct Trick *record;
 
-    if (!UpdateDogPoseAnim(dog, 0, 0x1f2, 0x1f3, 0x1fe, 0x1ff, 0xa)) {
+    if (!UpdateDogPoseAnim(dog, 0, DOG_ANIM_WHATL_ST_C, DOG_ANIM_WHATL_ST_C_COPY, DOG_ANIM_WHATL_C,
+                           DOG_ANIM_WHATL_C_COPY, 0xa)) {
         return;
     }
     SetDogState(dog, DOG_STATE_UNTOUCHED_LIE_LEFT);
@@ -147,7 +155,8 @@ void UpdateDogTurningLessonOtherTrickLieLeft(struct DogObject *dog) {
 void UpdateDogTurningLessonOtherTrickLieRight(struct DogObject *dog) {
     struct Trick *record;
 
-    if (!UpdateDogPoseAnim(dog, 0, 0x1f4, 0x1f5, 0x200, 0x201, 0xa)) {
+    if (!UpdateDogPoseAnim(dog, 0, DOG_ANIM_WHATR_ST_C, DOG_ANIM_WHATR_ST_C_COPY, DOG_ANIM_WHATR_C,
+                           DOG_ANIM_WHATR_C_COPY, 0xa)) {
         return;
     }
     SetDogState(dog, DOG_STATE_UNTOUCHED_LIE_RIGHT);
@@ -161,7 +170,8 @@ void UpdateDogTurningLessonOtherTrickLieRight(struct DogObject *dog) {
 void UpdateDogTurningLessonOtherTrickBellyUpLeft(struct DogObject *dog) {
     struct Trick *record;
 
-    if (!UpdateDogPoseAnim(dog, 0, 0x1f6, 0x1f7, 0x202, 0x203, 0xa)) {
+    if (!UpdateDogPoseAnim(dog, 0, DOG_ANIM_WHATL_ST_D, DOG_ANIM_WHATL_ST_D_COPY, DOG_ANIM_WHATL_D,
+                           DOG_ANIM_WHATL_D_COPY, 0xa)) {
         return;
     }
     SetDogState(dog, DOG_STATE_UNTOUCHED_BELLY_UP_LEFT);
@@ -175,7 +185,8 @@ void UpdateDogTurningLessonOtherTrickBellyUpLeft(struct DogObject *dog) {
 void UpdateDogTurningLessonOtherTrickBellyUpRight(struct DogObject *dog) {
     struct Trick *record;
 
-    if (!UpdateDogPoseAnim(dog, 0, 0x1f8, 0x1f9, 0x204, 0x205, 0xa)) {
+    if (!UpdateDogPoseAnim(dog, 0, DOG_ANIM_WHATR_ST_D, DOG_ANIM_WHATR_ST_D_COPY, DOG_ANIM_WHATR_D,
+                           DOG_ANIM_WHATR_D_COPY, 0xa)) {
         return;
     }
     SetDogState(dog, DOG_STATE_UNTOUCHED_BELLY_UP_RIGHT);

@@ -1,8 +1,9 @@
 #include "ov003/code_0215a0a0_ov003.h"
 #include "main/code_02111ea4.h"
+#include "code_02006fd8.h"
 
 void EnterDogTurningLessonFailedBellyUpRight(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1f8;
+    dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + DOG_ANIM_WHATR_ST_D;
     dog->mWinkKind = 2;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
@@ -30,7 +31,7 @@ void EnterDogTurningLessonFailedBellyUpRight(struct DogObject *dog) {
 }
 
 void EnterDogTurningLessonOtherTrickStand(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1ee;
+    dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + DOG_ANIM_WHATL_ST_A;
     dog->mWinkKind = 2;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
@@ -39,8 +40,8 @@ void EnterDogTurningLessonOtherTrickStand(struct DogObject *dog) {
 
 void EnterDogTurningLessonOtherTrickStandA(struct DogObject *dog) {
 
-    dog->mNextAnimIds[0] = 0x19;
-    dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + 0x49;
+    dog->mNextAnimIds[0] = DOG_ANIM_STAND_A;
+    dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + DOG_SUB_ANIM_WHATL_ST_A;
     dog->mWinkKind = 2;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
@@ -49,8 +50,8 @@ void EnterDogTurningLessonOtherTrickStandA(struct DogObject *dog) {
 
 void EnterDogTurningLessonOtherTrickStandB(struct DogObject *dog) {
 
-    dog->mNextAnimIds[0] = 0x1b;
-    dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + 0x49;
+    dog->mNextAnimIds[0] = DOG_ANIM_STAND_B;
+    dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + DOG_SUB_ANIM_WHATL_ST_A;
     dog->mWinkKind = 2;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
@@ -58,7 +59,7 @@ void EnterDogTurningLessonOtherTrickStandB(struct DogObject *dog) {
 }
 
 void EnterDogTurningLessonOtherTrickSit(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1f0;
+    dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + DOG_ANIM_WHATL_ST_B;
     dog->mWinkKind = 2;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
@@ -67,8 +68,8 @@ void EnterDogTurningLessonOtherTrickSit(struct DogObject *dog) {
 
 void EnterDogTurningLessonOtherTrickDown(struct DogObject *dog) {
 
-    dog->mNextAnimIds[0] = 0x4f;
-    dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + 0x49;
+    dog->mNextAnimIds[0] = DOG_ANIM_DOWN_A;
+    dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + DOG_SUB_ANIM_WHATL_ST_A;
     dog->mWinkKind = 2;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
@@ -76,7 +77,7 @@ void EnterDogTurningLessonOtherTrickDown(struct DogObject *dog) {
 }
 
 void EnterDogTurningLessonOtherTrickLieLeft(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1f2;
+    dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + DOG_ANIM_WHATL_ST_C;
     dog->mWinkKind = 2;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
@@ -84,7 +85,7 @@ void EnterDogTurningLessonOtherTrickLieLeft(struct DogObject *dog) {
 }
 
 void EnterDogTurningLessonOtherTrickLieRight(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1f4;
+    dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + DOG_ANIM_WHATR_ST_C;
     dog->mWinkKind = 2;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
@@ -92,7 +93,7 @@ void EnterDogTurningLessonOtherTrickLieRight(struct DogObject *dog) {
 }
 
 void EnterDogTurningLessonOtherTrickBellyUpLeft(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1f6;
+    dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + DOG_ANIM_WHATL_ST_D;
     dog->mWinkKind = 2;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
@@ -100,7 +101,7 @@ void EnterDogTurningLessonOtherTrickBellyUpLeft(struct DogObject *dog) {
 }
 
 void EnterDogTurningLessonOtherTrickBellyUpRight(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1f8;
+    dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + DOG_ANIM_WHATR_ST_D;
     dog->mWinkKind = 2;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);

@@ -183,8 +183,8 @@ void UpdateDogBrushTail(struct DogObject *dog) {
         }
     }
     dog->mLookTargetPos = gFieldControl->mCamera->mCamera.mPos;
-    if (dog->mNextAnimIds[0] == 0x21c && IsDogAnimAtEnd(dog)) {
-        SetDogNextAnim(dog, 0, 0x2f);
+    if (dog->mNextAnimIds[0] == DOG_ANIM_SITR_F && IsDogAnimAtEnd(dog)) {
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x2f);
     }
     control = gFieldControl;
     if ((control->mTouch.mFlags & 1) != 0) {

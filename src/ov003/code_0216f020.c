@@ -33,7 +33,7 @@ static inline void UpdateDogPoseState_inline(struct DogObject *dog, s32 learnedS
 
 static inline void UpdateDogLearnedPoseState_inline(struct DogObject *dog, s32 nextState) {
     if (IsDogLayerAnimAtEnd(dog, 1) != FALSE) {
-        SetDogNextAnim(dog, 1, 0);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0);
     }
     if (dog->mStateFrames <= 0x64) {
         return;
@@ -83,71 +83,76 @@ void UpdateDogTurningLessonLearnedBellyUpRight(struct DogObject *dog) {
 }
 
 void UpdateDogTurningLessonNotYetStand(struct DogObject *dog) {
-    UpdateDogPoseState_inline(dog, 0x119, -1, 0, 0);
+    UpdateDogPoseState_inline(dog, 0x119, DOG_ANIM_ID_UNSET, 0, 0);
 }
 
 void UpdateDogTurningLessonNotYetStandA(struct DogObject *dog) {
-    UpdateDogPoseState_inline(dog, 0x11a, -1, 0, 1);
+    UpdateDogPoseState_inline(dog, 0x11a, DOG_ANIM_ID_UNSET, 0, 1);
 }
 
 void UpdateDogTurningLessonNotYetStandB(struct DogObject *dog) {
-    UpdateDogPoseState_inline(dog, 0x11b, -1, 0, 2);
+    UpdateDogPoseState_inline(dog, 0x11b, DOG_ANIM_ID_UNSET, 0, 2);
 }
 
 void UpdateDogTurningLessonNotYetSit(struct DogObject *dog) {
-    UpdateDogPoseState_inline(dog, 0x11c, 0x2a, 0, 3);
+    UpdateDogPoseState_inline(dog, 0x11c, DOG_ANIM_SIT_A_SLOW_BLEND, 0, 3);
 }
 
 void UpdateDogTurningLessonNotYetDown(struct DogObject *dog) {
-    UpdateDogPoseState_inline(dog, 0x11d, -1, 0, 4);
+    UpdateDogPoseState_inline(dog, 0x11d, DOG_ANIM_ID_UNSET, 0, 4);
 }
 
 void UpdateDogTurningLessonNotYetLieLeft(struct DogObject *dog) {
-    UpdateDogPoseState_inline(dog, 0x11e, 0x70, 0xe000, 5);
+    UpdateDogPoseState_inline(dog, 0x11e, DOG_ANIM_LIEL_A, 0xe000, 5);
 }
 
 void UpdateDogTurningLessonNotYetLieRight(struct DogObject *dog) {
-    UpdateDogPoseState_inline(dog, 0x11f, 0x71, 0x2000, 6);
+    UpdateDogPoseState_inline(dog, 0x11f, DOG_ANIM_LIER_A, 0x2000, 6);
 }
 
 void UpdateDogTurningLessonNotYetBellyUpLeft(struct DogObject *dog) {
-    UpdateDogPoseState_inline(dog, 0x120, 0x18b, 0x8000, 7);
+    UpdateDogPoseState_inline(dog, 0x120, DOG_ANIM_AOML_A, 0x8000, 7);
 }
 
 void UpdateDogTurningLessonNotYetBellyUpRight(struct DogObject *dog) {
-    UpdateDogPoseState_inline(dog, 0x121, 0x18c, 0x8000, 8);
+    UpdateDogPoseState_inline(dog, 0x121, DOG_ANIM_AOMR_A, 0x8000, 8);
 }
 
 void UpdateDogTurningLessonFailedStand(struct DogObject *dog) {
-    if (UpdateDogPoseAnim(dog, 0, 0x1ee, 0x1ef, 0x1fa, 0x1fb, 0x64) == FALSE) {
+    if (UpdateDogPoseAnim(dog, 0, DOG_ANIM_WHATL_ST_A, DOG_ANIM_WHATR_ST_A, DOG_ANIM_WHATL_A, DOG_ANIM_WHATR_A, 0x64) ==
+        FALSE) {
         return;
     }
     SetDogPoseEndStateByTrick_inline(dog, 0);
 }
 
 void UpdateDogTurningLessonFailedStandA(struct DogObject *dog) {
-    if (UpdateDogPoseAnim(dog, 1, 0x49, 0x4a, 0x4b, 0x4c, 0x64) == FALSE) {
+    if (UpdateDogPoseAnim(dog, 1, DOG_SUB_ANIM_WHATL_ST_A, DOG_SUB_ANIM_WHATR_ST_A, DOG_SUB_ANIM_WHATL_A,
+                          DOG_SUB_ANIM_WHATR_A, 0x64) == FALSE) {
         return;
     }
     SetDogPoseEndStateByTrick_inline(dog, 1);
 }
 
 void UpdateDogTurningLessonFailedStandB(struct DogObject *dog) {
-    if (UpdateDogPoseAnim(dog, 1, 0x49, 0x4a, 0x4b, 0x4c, 0x64) == FALSE) {
+    if (UpdateDogPoseAnim(dog, 1, DOG_SUB_ANIM_WHATL_ST_A, DOG_SUB_ANIM_WHATR_ST_A, DOG_SUB_ANIM_WHATL_A,
+                          DOG_SUB_ANIM_WHATR_A, 0x64) == FALSE) {
         return;
     }
     SetDogPoseEndStateByTrick_inline(dog, 2);
 }
 
 void UpdateDogTurningLessonFailedSit(struct DogObject *dog) {
-    if (UpdateDogPoseAnim(dog, 0, 0x1f0, 0x1f1, 0x1fc, 0x1fd, 0x64) == FALSE) {
+    if (UpdateDogPoseAnim(dog, 0, DOG_ANIM_WHATL_ST_B, DOG_ANIM_WHATR_ST_B, DOG_ANIM_WHATL_B, DOG_ANIM_WHATR_B, 0x64) ==
+        FALSE) {
         return;
     }
     SetDogPoseEndStateByTrick_inline(dog, 3);
 }
 
 void UpdateDogTurningLessonFailedDown(struct DogObject *dog) {
-    if (UpdateDogPoseAnim(dog, 1, 0x49, 0x4a, 0x4b, 0x4c, 0x64) == FALSE) {
+    if (UpdateDogPoseAnim(dog, 1, DOG_SUB_ANIM_WHATL_ST_A, DOG_SUB_ANIM_WHATR_ST_A, DOG_SUB_ANIM_WHATL_A,
+                          DOG_SUB_ANIM_WHATR_A, 0x64) == FALSE) {
         return;
     }
     SetDogPoseEndStateByTrick_inline(dog, 4);

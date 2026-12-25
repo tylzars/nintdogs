@@ -49,14 +49,14 @@ void SetDogFollowUpAnims(struct DogObject *dog) {
     if (IsDogAnimAtEnd(dog)) {
         animId = dog->mNextAnimIds[0];
         switch (animId) {
-            case 0x15c:
-                SetDogNextAnim(dog, 0, 0x15d);
+            case DOG_ANIM_RES_ST_A:
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x15d);
                 break;
-            case 0x15e:
-                SetDogNextAnim(dog, 0, 0x15f);
+            case DOG_ANIM_LOOKL_ST_A:
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x15f);
                 break;
-            case 0x160:
-                SetDogNextAnim(dog, 0, 0x161);
+            case DOG_ANIM_LOOKR_ST_A:
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x161);
                 break;
         }
     }
@@ -67,14 +67,14 @@ void SetDogFollowUpAnims(struct DogObject *dog) {
     switch (layerAnimId) {
         default:
             return;
-        case 0x18:
-            SetDogNextAnim(dog, 1, 0x19);
+        case DOG_SUB_ANIM_RES_A:
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, DOG_SUB_ANIM_RES_A_COPY);
             return;
-        case 0x1a:
-            SetDogNextAnim(dog, 1, 0x1b);
+        case DOG_SUB_ANIM_LOOKL_A:
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, DOG_SUB_ANIM_LOOKL_A_COPY);
             return;
-        case 0x1c:
-            SetDogNextAnim(dog, 1, 0x1d);
+        case DOG_SUB_ANIM_LOOKR_A:
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, DOG_SUB_ANIM_LOOKR_A_COPY);
             return;
     }
 }
@@ -174,18 +174,18 @@ void UpdateDogTouchTail(struct DogObject *dog) {
     lookTurnState = dog->mLookTurnState;
     switch (lookTurnState) {
         default:
-            SetDogNextAnim(dog, 0, 0);
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0);
             break;
         case 1:
             animId = dog->mNextAnimIds[0];
-            if (animId != 0x15e && animId != 0x15f) {
-                SetDogNextAnim(dog, 0, 0x15e);
+            if (animId != DOG_ANIM_LOOKL_ST_A && animId != DOG_ANIM_LOOKL_A) {
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x15e);
             }
             break;
         case 2:
             otherAnimId = dog->mNextAnimIds[0];
-            if (otherAnimId != 0x160 && otherAnimId != 0x161) {
-                SetDogNextAnim(dog, 0, 0x160);
+            if (otherAnimId != DOG_ANIM_LOOKR_ST_A && otherAnimId != DOG_ANIM_LOOKR_A) {
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x160);
             }
             break;
     }
@@ -279,10 +279,10 @@ void UpdateDogCameraSideWait(struct DogObject *dog) {
     if (IsDogAnimFrameAtMost(dog, 6)) {
         animId = dog->mNextAnimIds[0];
         switch (animId) {
-            case 0x1e3:
+            case DOG_ANIM_WAIT_ALA_OTHER_SOUND:
                 TurnDogFrontAxis(dog, 0x23c);
                 break;
-            case 0x1e4:
+            case DOG_ANIM_WAIT_ARA_OTHER_SOUND:
                 TurnDogFrontAxis(dog, 0xfdc4);
                 break;
         }

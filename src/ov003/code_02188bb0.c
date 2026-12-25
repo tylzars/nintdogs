@@ -18,8 +18,8 @@ void UpdateDogFocusTouchHeadStand(struct DogObject *dog) {
 }
 
 void UpdateDogFocusTouchHeadStandA(struct DogObject *dog) {
-    if (dog->mNextAnimIds[0] != 0x91 && IsDogAnimAtEnd(dog)) {
-        SetDogNextAnim(dog, 0, 0x91);
+    if (dog->mNextAnimIds[0] != DOG_ANIM_UP_A && IsDogAnimAtEnd(dog)) {
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x91);
     }
     UpdateDogFocusTouch(dog);
 }
@@ -80,8 +80,9 @@ void UpdateDogUntouchedPose(struct DogObject *dog, s32 pose, s32 trickId, s32 tr
     dog->mCounters.mTouchMoveLevel = 0;
     UpdateDogPoseFace(dog, pose);
     if (dog->mAction == 4) {
-        SetDogNextAnim(dog, 3, (s16) (gDogBreedParams[dog->mSaveData->mBreed].mEarType + 8));
-        SetDogNextAnim(dog, 2, 0);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR,
+                       (s16) (gDogBreedParams[dog->mSaveData->mBreed].mEarType + DOG_EAR_ANIM_EARL_B));
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 0);
     }
     (dog->mStateCounter)++;
     if (IsDogDoingTrick(dog, 1)) {

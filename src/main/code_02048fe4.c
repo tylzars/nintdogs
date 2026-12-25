@@ -172,16 +172,16 @@ BOOL UpdateDogBesideTarget(struct DogObject *dog, s32 *lookHeight, BOOL skipsRan
         SetDogMoveTargetToPos(dog);
         UpdateDogWalkToTarget(dog, 0x300);
         switch (dog->mNextAnimIds[1]) {
-            case 34:
-            case 35:
-            case 36:
+            case DOG_SUB_ANIM_A_U_BITER:
+            case DOG_SUB_ANIM_A_U_BITEL:
+            case DOG_SUB_ANIM_BOW_A_COPY:
                 if (IsDogLayerAnimAtEnd(dog, 1)) {
-                    SetDogNextAnim(dog, 1, 0);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0);
                 }
                 break;
-            case 0:
+            case DOG_SUB_ANIM_NONE:
                 if (PickRandomBelow_inline(100) == 0) {
-                    SetDogNextAnim(dog, 1, (s16) (PickRandomBelow_inline(2) + 34));
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, (s16) (PickRandomBelow_inline(2) + DOG_SUB_ANIM_A_U_BITER));
                 }
                 break;
         }
@@ -197,9 +197,9 @@ BOOL UpdateDogBesideTarget(struct DogObject *dog, s32 *lookHeight, BOOL skipsRan
         if ((dog->mPosChange.x > 0 ? dog->mPosChange.x : -dog->mPosChange.x) +
                 (dog->mPosChange.z > 0 ? dog->mPosChange.z : -dog->mPosChange.z) >
             amount) {
-            SetDogNextAnim(dog, 0, movingAnim);
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, movingAnim);
         } else {
-            SetDogNextAnim(dog, 0, stillAnim);
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, stillAnim);
         }
     }
     dog->mWinkKind = PickDogBesideWinkKind_inline(other, dog->mStateFrames);

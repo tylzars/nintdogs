@@ -9,6 +9,7 @@
 #include "sin_cos_table.h"
 #include "ov006/code_02160088.h"
 #include "main/code_020dc7dc.h"
+#include "code_02006fd8.h"
 
 static inline BOOL GetAgilityBarBPath(struct MapToolEntry *obstacle, struct MapToolEntry **outPlacement,
                                       struct MapToolPath **outPath) {
@@ -103,7 +104,7 @@ void UpdateDogAgilityBarBWeave(struct DogObject *dog) {
                     } else if (PickRandomBelow_inline(100) == 0) {
                         if ((stamina < 5000 && stamina + 4000 < PickRandomBelow_inline(10000)) ||
                             (stamina >= 5000 && stamina + 45000 < PickRandomBelow_inline(50000))) {
-                            SetDogNextAnim(dog, 0, 8);
+                            SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 8);
                             StopDogMotion(dog);
                             dog->mStateValue2 = 2;
                         }
@@ -112,11 +113,11 @@ void UpdateDogAgilityBarBWeave(struct DogObject *dog) {
                 break;
             case 1:
                 switch (dog->mBaseAnimId) {
-                    case 0x11:
+                    case DOG_ANIM_WALK_A:
                         speed = 0x120;
                         break;
                     default:
-                        dog->mBaseAnimId = 0x12;
+                        dog->mBaseAnimId = DOG_ANIM_TROT_A;
                         speed = 0x140;
                         break;
                 }
@@ -142,11 +143,11 @@ void UpdateDogAgilityBarBWeave(struct DogObject *dog) {
                         dog->mLookTargetPos = gFieldControl->mCamera->mCamera.mPos;
                     }
                     if (dog->mStateValue > 200) {
-                        SetDogNextAnim(dog, 1, 6);
+                        SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 6);
                         dog->mWinkKind = 2;
                     }
                 } else {
-                    SetDogNextAnim(dog, 1, 0);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0);
                     dog->mWinkKind = 0;
                     dog->mStateValue = 0;
                 }
@@ -160,7 +161,7 @@ void UpdateDogAgilityBarBWeave(struct DogObject *dog) {
                     for (i = dog->mStep + 1; i < GetAgilityPathCount(path); i++) {
                         point = GetAgilityBarBPathPoint(path, obstacle, i);
                         if (IsTouchHeldNear(gDogFieldControl, point, 0x24000)) {
-                            SetDogNextAnim(dog, 0, 0x11);
+                            SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x11);
                             SetDogWalkMotion(dog);
                             dog->mStateValue2 = 0;
                             break;

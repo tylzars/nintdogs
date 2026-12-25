@@ -1,5 +1,6 @@
 #include "ov003/code_0216ae78.h"
 #include "main/code_020208f4.h"
+#include "code_02006fd8.h"
 
 static inline void EnterDogPoseToViewSpotCommon_inline(struct DogObject *dog, s32 animId) {
     dog->mNextAnimIds[0] = animId;
@@ -9,49 +10,49 @@ static inline void EnterDogPoseToViewSpotCommon_inline(struct DogObject *dog, s3
 }
 
 void EnterDogStandAToViewSpot(struct DogObject *dog) {
-    EnterDogPoseToViewSpotCommon_inline(dog, 0x214);
+    EnterDogPoseToViewSpotCommon_inline(dog, DOG_ANIM_STAND_ST_A_REVERSE);
 }
 
 void EnterDogStandLeftToViewSpot(struct DogObject *dog) {
-    EnterDogPoseToViewSpotCommon_inline(dog, 0x215);
+    EnterDogPoseToViewSpotCommon_inline(dog, DOG_ANIM_STANDL_ST_B);
 }
 
 void EnterDogStandRightToViewSpot(struct DogObject *dog) {
-    EnterDogPoseToViewSpotCommon_inline(dog, 0x216);
+    EnterDogPoseToViewSpotCommon_inline(dog, DOG_ANIM_STANDR_ST_B);
 }
 
 void EnterDogStandBToViewSpot(struct DogObject *dog) {
-    EnterDogPoseToViewSpotCommon_inline(dog, 0x218);
+    EnterDogPoseToViewSpotCommon_inline(dog, DOG_ANIM_STAND_ST_D_REVERSE);
 }
 
 void EnterDogSitToViewSpot(struct DogObject *dog) {
-    EnterDogPoseToViewSpotCommon_inline(dog, 0x21a);
+    EnterDogPoseToViewSpotCommon_inline(dog, DOG_ANIM_SIT_ST_A_IN_STAND_POSE_REVERSE);
 }
 
 void EnterDogDownToViewSpot(struct DogObject *dog) {
-    EnterDogPoseToViewSpotCommon_inline(dog, 0x22a);
+    EnterDogPoseToViewSpotCommon_inline(dog, DOG_ANIM_DOWN_ST_B);
 }
 
 void EnterDogLieLeftToViewSpot(struct DogObject *dog) {
-    EnterDogPoseToViewSpotCommon_inline(dog, 0x23c);
+    EnterDogPoseToViewSpotCommon_inline(dog, DOG_ANIM_LIEL_ST_A_IN_STAND_POSE_REVERSE);
 }
 
 void EnterDogLieRightToViewSpot(struct DogObject *dog) {
-    EnterDogPoseToViewSpotCommon_inline(dog, 0x23d);
+    EnterDogPoseToViewSpotCommon_inline(dog, DOG_ANIM_LIER_ST_A_IN_STAND_POSE_REVERSE);
 }
 
 void EnterDogBellyUpLeftToViewSpotB(struct DogObject *dog) {
-    EnterDogPoseToViewSpotCommon_inline(dog, 0x25e);
+    EnterDogPoseToViewSpotCommon_inline(dog, DOG_ANIM_AOML_ST_B);
 }
 
 void EnterDogBellyUpRightToViewSpotB(struct DogObject *dog) {
-    EnterDogPoseToViewSpotCommon_inline(dog, 0x25f);
+    EnterDogPoseToViewSpotCommon_inline(dog, DOG_ANIM_AOMR_ST_B);
 }
 
 void EnterDogBellyUpLeftToViewSpotC(struct DogObject *dog) {
-    EnterDogPoseToViewSpotCommon_inline(dog, 0x260);
+    EnterDogPoseToViewSpotCommon_inline(dog, DOG_ANIM_AOMR_ST_C_IN_STAND_POSE);
 }
 
 void EnterDogBellyUpRightToViewSpotC(struct DogObject *dog) {
-    EnterDogPoseToViewSpotCommon_inline(dog, 0x261);
+    EnterDogPoseToViewSpotCommon_inline(dog, DOG_ANIM_AOML_ST_C_IN_STAND_POSE);
 }

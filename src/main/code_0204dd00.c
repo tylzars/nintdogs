@@ -3,6 +3,7 @@
 #include "fixed_arctangent.h"
 #include "itcm/code_01ff8058.h"
 #include "sin_cos_table.h"
+#include "code_02006fd8.h"
 
 static inline s16 IsOtherDogOnMinusSide_inline(struct DogObject *dog, void *other) {
     Vec3 otherPos;
@@ -81,12 +82,12 @@ void UpdateDogSmellAtDog(struct DogObject *dog, void *other, BOOL usesSecondPoin
             AddScaledVec3(-0x4000, &otherFront, &dog->mPos, &dog->mFaceTargetPos);
             UpdateDogWalkToTarget(dog, 0x300);
             if (distanceSquared > GetDogBodySize(dog) * 25) {
-                SetDogNextAnim(dog, 0, 0x12);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x12);
                 dog->mStep = 0;
             } else if (distanceSquared <= nearSquared) {
                 dog->mStep = 1;
             } else {
-                SetDogNextAnim(dog, 0, 0x11);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x11);
                 dog->mStep = 0;
             }
             break;
@@ -103,48 +104,48 @@ void UpdateDogSmellAtDog(struct DogObject *dog, void *other, BOOL usesSecondPoin
         if (!dog->mTurnKind) {
             if (picksSmellBySide) {
                 if (!IsOtherDogOnMinusSide_inline(dog, other)) {
-                    SetDogNextAnim(dog, 0, 0x88);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x88);
                 } else {
-                    SetDogNextAnim(dog, 0, 0x89);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x89);
                 }
                 switch (heightLevel) {
                     case 2:
-                        SetDogNextAnim(dog, 1, 0x1f);
+                        SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0x1f);
                         break;
                     case 1:
-                        SetDogNextAnim(dog, 1, 0x20);
+                        SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0x20);
                         break;
                     case 0:
-                        SetDogNextAnim(dog, 1, 0x21);
+                        SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0x21);
                         break;
                 }
             } else {
                 switch (heightLevel) {
                     case 2:
-                        SetDogNextAnim(dog, 0, 0x85);
-                        SetDogNextAnim(dog, 1, 0);
+                        SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x85);
+                        SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0);
                         break;
                     case 1:
-                        SetDogNextAnim(dog, 0, 0x86);
-                        SetDogNextAnim(dog, 1, 0);
+                        SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x86);
+                        SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0);
                         break;
                     case 0:
-                        SetDogNextAnim(dog, 0, 0x87);
-                        SetDogNextAnim(dog, 1, 0);
+                        SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x87);
+                        SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0);
                         break;
                 }
             }
         } else {
-            SetDogNextAnim(dog, 0, 0x8a);
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x8a);
             switch (heightLevel) {
                 case 2:
-                    SetDogNextAnim(dog, 1, 0x1f);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0x1f);
                     break;
                 case 1:
-                    SetDogNextAnim(dog, 1, 0x20);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0x20);
                     break;
                 case 0:
-                    SetDogNextAnim(dog, 1, 0x21);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0x21);
                     break;
             }
         }
@@ -159,8 +160,8 @@ void UpdateDogSmellAtDog(struct DogObject *dog, void *other, BOOL usesSecondPoin
         if (targetDistanceSquared <= 0x6000) {
             return;
         }
-        SetDogNextAnim(dog, 0, 0x12);
-        SetDogNextAnim(dog, 1, 0);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x12);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0);
         SetDogTrotMotion(dog);
         dog->mLookMode = 7;
         dog->mStep = 0;
@@ -168,7 +169,7 @@ void UpdateDogSmellAtDog(struct DogObject *dog, void *other, BOOL usesSecondPoin
         if (targetDistanceSquared >= 0x3000) {
             return;
         }
-        SetDogNextAnim(dog, 0, 0);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0);
         SetDogTurnMotion(dog);
         dog->mStep = 1;
     }

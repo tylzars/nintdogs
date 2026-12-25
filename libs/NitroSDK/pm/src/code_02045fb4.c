@@ -22,7 +22,7 @@ void UpdateDogStepReplyRefuseState(struct DogObject *dog, s32 turnAngle, s32 tur
     Vec3 *push;
     Vec3 targetPush;
 
-    if (dog->mNextAnimIds[0] == 0x113) {
+    if (dog->mNextAnimIds[0] == DOG_ANIM_WAIT_E) {
         targetDog = GetDogTargetDog(dog);
         isAtEnd = FALSE;
         if (IsDogAnimFrame(dog, 6)) {
@@ -53,7 +53,7 @@ void UpdateDogStepReplyRefuseState(struct DogObject *dog, s32 turnAngle, s32 tur
     if (!IsDogAnimFrameAtLeast(dog, animStartFrame)) {
         return;
     }
-    SetDogNextAnim(dog, 0, 0x113);
+    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x113);
 }
 
 void UpdateDogStepReplyRefuseLeftA(struct DogObject *dog) {

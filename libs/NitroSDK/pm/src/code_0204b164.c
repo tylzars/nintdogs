@@ -52,13 +52,13 @@ void UpdateDogApproachedWait(struct DogObject *dog) {
             roll = PickRandomBelow_inline(0x78);
             switch (roll) {
                 case 0:
-                    SetDogNextAnim(dog, 0, 0);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0);
                     break;
                 case 1:
-                    SetDogNextAnim(dog, 0, 0x1a8);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x1a8);
                     break;
                 case 2:
-                    SetDogNextAnim(dog, 0, 0x1a9);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x1a9);
                     break;
             }
         }
@@ -126,9 +126,9 @@ void UpdateDogApproachedChaseTail(struct DogObject *dog) {
 
     other = GetDogTargetDog(dog);
     animId = dog->mNextAnimIds[0];
-    if (animId != 0x17) {
-        if (animId == 0x1e3 && IsDogAnimFrameAtLeast(dog, 0x1e)) {
-            SetDogNextAnim(dog, 0, 0x17);
+    if (animId != DOG_ANIM_RUN_B_COPY) {
+        if (animId == DOG_ANIM_WAIT_ALA_OTHER_SOUND && IsDogAnimFrameAtLeast(dog, 0x1e)) {
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, DOG_ANIM_RUN_B_COPY);
             dog->mLookMode = 5;
             dog->mSwingKind = 7;
             SetDogSlowRunBMotion(dog);
@@ -214,17 +214,17 @@ void UpdateDogCircleHopBack(struct DogObject *dog) {
     }
     animId = dog->mNextAnimIds[0];
     switch (animId) {
-        case 0x167:
+        case DOG_ANIM_HOPB_A:
             size = GetDogBodySize(dog);
             AddDogFrontVelocityBetweenFrames(dog, 9, 0x11, MUL_FIXED12_ROUNDED(size, -0x276));
             if (IsDogAnimAtEnd(dog)) {
-                SetDogNextAnim(dog, 0, 0x17e);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x17e);
                 SetDogTurnMotion(dog);
             }
             break;
-        case 0x17e:
+        case DOG_ANIM_CALL_ST:
             if (IsDogAnimAtEnd(dog)) {
-                SetDogNextAnim(dog, 0, 0x17f);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x17f);
                 StopDogMotion(dog);
             }
             break;

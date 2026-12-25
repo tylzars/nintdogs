@@ -4,6 +4,8 @@
 #include "ov003/code_02187360.h"
 #include "ov003/code_02189794.h"
 #include "main/code_020dc7dc.h"
+#include "ov003/code_0218c834.h"
+#include "code_02006fd8.h"
 
 static inline void UpdateDogNecomaneHold_inline(struct DogObject *dog, s32 pose, s32 nextState) {
     BOOL isPicked;
@@ -257,7 +259,7 @@ void UpdateDogTrickState(struct DogObject *dog, s32 pose, s32 trickId, s32 varia
     switch (step) {
         case 0:
             if (IsDogAnimFrameAtLeast(dog, startFrame)) {
-                SetDogNextAnim(dog, 0, startAnimId);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, startAnimId);
                 dog->mStep++;
             }
             break;
@@ -265,7 +267,7 @@ void UpdateDogTrickState(struct DogObject *dog, s32 pose, s32 trickId, s32 varia
             holdFrames = GetDogTrickHoldFrames(dog);
             dog->mStateValue++;
             if (dog->mStateValue > holdFrames || isOtherTrick) {
-                SetDogNextAnim(dog, 0, endAnimId);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, endAnimId);
                 dog->mStep++;
             }
             break;

@@ -2,6 +2,7 @@
 #include "code_0208cc84.h"
 #include "ov003/code_0215b7e4.h"
 #include "main/code_02111ea4.h"
+#include "code_02006fd8.h"
 
 static inline void EnterDogTurningLessonLearnedCommon_inline(struct DogObject *dog, s32 pose) {
     SetDogSlowTurnMotion(dog);
@@ -14,62 +15,62 @@ static inline void EnterDogTurningLessonLearnedCommon_inline(struct DogObject *d
 }
 
 void EnterDogTurningLessonLearnedStand(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0;
-    dog->mNextAnimIds[1] = 7;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
+    dog->mNextAnimIds[1] = DOG_SUB_ANIM_BOW_A;
     dog->mWinkKind = 4;
     EnterDogTurningLessonLearnedCommon_inline(dog, 0);
 }
 
 void EnterDogTurningLessonLearnedStandA(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x19;
-    dog->mNextAnimIds[1] = 7;
+    dog->mNextAnimIds[0] = DOG_ANIM_STAND_A;
+    dog->mNextAnimIds[1] = DOG_SUB_ANIM_BOW_A;
     dog->mWinkKind = 4;
     EnterDogTurningLessonLearnedCommon_inline(dog, 1);
 }
 
 void EnterDogTurningLessonLearnedStandB(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x1b;
-    dog->mNextAnimIds[1] = 7;
+    dog->mNextAnimIds[0] = DOG_ANIM_STAND_B;
+    dog->mNextAnimIds[1] = DOG_SUB_ANIM_BOW_A;
     dog->mWinkKind = 4;
     EnterDogTurningLessonLearnedCommon_inline(dog, 2);
 }
 
 void EnterDogTurningLessonLearnedSit(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x27;
-    dog->mNextAnimIds[1] = 7;
+    dog->mNextAnimIds[0] = DOG_ANIM_SIT_A;
+    dog->mNextAnimIds[1] = DOG_SUB_ANIM_BOW_A;
     dog->mWinkKind = 4;
     EnterDogTurningLessonLearnedCommon_inline(dog, 3);
 }
 
 void EnterDogTurningLessonLearnedDown(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x4f;
-    dog->mNextAnimIds[1] = 7;
+    dog->mNextAnimIds[0] = DOG_ANIM_DOWN_A;
+    dog->mNextAnimIds[1] = DOG_SUB_ANIM_BOW_A;
     dog->mWinkKind = 4;
     EnterDogTurningLessonLearnedCommon_inline(dog, 4);
 }
 
 void EnterDogTurningLessonLearnedLieLeft(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x70;
-    dog->mNextAnimIds[1] = 7;
+    dog->mNextAnimIds[0] = DOG_ANIM_LIEL_A;
+    dog->mNextAnimIds[1] = DOG_SUB_ANIM_BOW_A;
     dog->mWinkKind = 4;
     EnterDogTurningLessonLearnedCommon_inline(dog, 5);
 }
 
 void EnterDogTurningLessonLearnedLieRight(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x71;
-    dog->mNextAnimIds[1] = 7;
+    dog->mNextAnimIds[0] = DOG_ANIM_LIER_A;
+    dog->mNextAnimIds[1] = DOG_SUB_ANIM_BOW_A;
     dog->mWinkKind = 4;
     EnterDogTurningLessonLearnedCommon_inline(dog, 6);
 }
 
 void EnterDogTurningLessonLearnedBellyUpLeft(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x1e7;
+    dog->mNextAnimIds[0] = DOG_ANIM_BOW_AOML_C;
     dog->mWinkKind = 4;
     EnterDogTurningLessonLearnedCommon_inline(dog, 7);
 }
 
 void EnterDogTurningLessonLearnedBellyUpRight(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x1e8;
+    dog->mNextAnimIds[0] = DOG_ANIM_BOW_AOMR_C;
     dog->mWinkKind = 4;
     EnterDogTurningLessonLearnedCommon_inline(dog, 8);
 }
@@ -99,28 +100,28 @@ static inline void EnterDogTurningLessonNotYetCommon_inline(struct DogObject *do
 }
 
 void EnterDogTurningLessonNotYetStand(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0;
-    dog->mNextAnimIds[1] = 0x43;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
+    dog->mNextAnimIds[1] = DOG_SUB_ANIM_BOW_B;
     dog->mWinkKind = 4;
     EnterDogTurningLessonNotYetCommon_inline(dog, 0);
 }
 
 void EnterDogTurningLessonNotYetStandA(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x19;
-    dog->mNextAnimIds[1] = 1;
+    dog->mNextAnimIds[0] = DOG_ANIM_STAND_A;
+    dog->mNextAnimIds[1] = DOG_SUB_ANIM_BOW_B_SLOW_BLEND;
     dog->mWinkKind = 4;
     EnterDogTurningLessonNotYetCommon_inline(dog, 1);
 }
 
 void EnterDogTurningLessonNotYetStandB(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x1b;
-    dog->mNextAnimIds[1] = 1;
+    dog->mNextAnimIds[0] = DOG_ANIM_STAND_B;
+    dog->mNextAnimIds[1] = DOG_SUB_ANIM_BOW_B_SLOW_BLEND;
     dog->mWinkKind = 4;
     EnterDogTurningLessonNotYetCommon_inline(dog, 2);
 }
 
 void EnterDogTurningLessonNotYetSit(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x1e9;
+    dog->mNextAnimIds[0] = DOG_ANIM_BOW_SIT_B;
     dog->mWinkKind = 4;
     EnterDogTurningLessonNotYetCommon_inline(dog, 3);
 }

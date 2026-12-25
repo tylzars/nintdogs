@@ -59,7 +59,7 @@ static inline void UpdateDogAnimParticle_inline(struct DogObject *dog, BOOL isLe
     s32 slot;
     s32 scale;
 
-    if (dog->mNextAnimIds[0] == 0x113 && IsDogAnimFrame(dog, 0x13) && GetDogStat(dog, 7) >> 9 < 5 &&
+    if (dog->mNextAnimIds[0] == DOG_ANIM_WAIT_E && IsDogAnimFrame(dog, 0x13) && GetDogStat(dog, 7) >> 9 < 5 &&
         (slot = CreateDogSizedEmitter(dog, 0x3e, 2, NULL, 0)) != -1) {
         scale = GetDogScale(dog);
         dog->mEmitters[slot]->mRadius = MUL_FIXED12_ROUNDED_S64(scale, 0xe66);
@@ -86,15 +86,15 @@ void SetRandomDogSubAnimOrAngle(struct DogObject *dog, BOOL isRandom) {
             case 0:
             case 1:
             case 2:
-                SetDogNextAnim(dog, 1, 0x15);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0x15);
                 break;
             case 3:
             case 4:
             case 5:
-                SetDogNextAnim(dog, 1, 0x16);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0x16);
                 break;
             case 6:
-                SetDogNextAnim(dog, 1, 0x17);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0x17);
                 break;
             case 7:
                 dog->mHeadTwistAngle = 0;
@@ -107,7 +107,7 @@ void SetRandomDogSubAnimOrAngle(struct DogObject *dog, BOOL isRandom) {
                 break;
         }
     } else {
-        SetDogNextAnim(dog, 1, 0);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0);
         dog->mHeadTwistAngle = 0;
     }
 }
@@ -178,9 +178,9 @@ static inline void UpdateDogDirtParticle_inline(struct DogObject *dog) {
     if (level < 5) {
         animId = dog->mAnimIds[0];
         switch (animId) {
-            case 0xd:
-            case 0x3d:
-            case 0x5e:
+            case DOG_ANIM_WAITR_D:
+            case DOG_ANIM_SITR_E:
+            case DOG_ANIM_DOWNL_E:
                 if (IsDogAnimFrame(dog, 1) || IsDogAnimFrame(dog, 0xd)) {
                     if (PickRandomBelow_inline(0x64) < 0x64 - level * 0xf) {
                         CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0x32,
@@ -188,9 +188,9 @@ static inline void UpdateDogDirtParticle_inline(struct DogObject *dog) {
                     }
                 }
                 break;
-            case 0xc:
-            case 0x3c:
-            case 0x5f:
+            case DOG_ANIM_WAITL_D:
+            case DOG_ANIM_SITL_E:
+            case DOG_ANIM_DOWNR_E:
                 if (IsDogAnimFrame(dog, 1) || IsDogAnimFrame(dog, 0xd)) {
                     if (PickRandomBelow_inline(0x64) < 0x64 - level * 0xf) {
                         CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0x32,
@@ -333,7 +333,7 @@ void UpdateDogWaitC(struct DogObject *dog) {
     }
     heldItem = GetDogHeldItem(dog);
     if (heldItem != NULL) {
-        SetDogNextAnim(dog, 2, 1);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
             case 4:
@@ -373,9 +373,9 @@ void UpdateDogResA(struct DogObject *dog) {
     BOOL handled;
     BOOL reacted;
 
-    if (dog->mNextAnimIds[0] == 0x15c) {
+    if (dog->mNextAnimIds[0] == DOG_ANIM_RES_ST_A) {
         if (IsDogAnimAtEnd(dog)) {
-            SetDogNextAnim(dog, 0, 0x15d);
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x15d);
         }
     } else {
         jitterStep = GetDogScale(dog) >> 5;
@@ -413,7 +413,7 @@ void UpdateDogSitLeftC(struct DogObject *dog) {
     }
     heldItem = GetDogHeldItem(dog);
     if (heldItem != NULL) {
-        SetDogNextAnim(dog, 2, 1);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
             case 4:
@@ -464,7 +464,7 @@ void UpdateDogSitRightC(struct DogObject *dog) {
     }
     heldItem = GetDogHeldItem(dog);
     if (heldItem != NULL) {
-        SetDogNextAnim(dog, 2, 1);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
             case 4:
@@ -515,7 +515,7 @@ void UpdateDogSitLeftD(struct DogObject *dog) {
     }
     heldItem = GetDogHeldItem(dog);
     if (heldItem != NULL) {
-        SetDogNextAnim(dog, 2, 1);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
             case 4:
@@ -566,7 +566,7 @@ void UpdateDogSitRightD(struct DogObject *dog) {
     }
     heldItem = GetDogHeldItem(dog);
     if (heldItem != NULL) {
-        SetDogNextAnim(dog, 2, 1);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
             case 4:
@@ -617,7 +617,7 @@ void UpdateDogDownLeftF(struct DogObject *dog) {
     }
     heldItem = GetDogHeldItem(dog);
     if (heldItem != NULL) {
-        SetDogNextAnim(dog, 2, 1);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
             case 4:
@@ -668,7 +668,7 @@ void UpdateDogDownRightF(struct DogObject *dog) {
     }
     heldItem = GetDogHeldItem(dog);
     if (heldItem != NULL) {
-        SetDogNextAnim(dog, 2, 1);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
             case 4:
@@ -734,20 +734,20 @@ void UpdateDogSubAnimBySubPose(struct DogObject *dog, s32 subPose) {
 
     subAnim = dog->mNextAnimIds[1];
     switch (subAnim) {
-        case 1:
+        case DOG_SUB_ANIM_BOW_B_SLOW_BLEND:
         case 5:
-        case 6:
-        case 7:
-        case 0x44:
-        case 0x45:
-        case 0x46:
+        case DOG_SUB_ANIM_BOW_D:
+        case DOG_SUB_ANIM_BOW_A:
+        case DOG_SUB_ANIM_BOW_SIT_B:
+        case DOG_SUB_ANIM_BOW_LIEL_B:
+        case DOG_SUB_ANIM_BOW_LIER_B:
             if (IsDogLayerAnimAtEnd(dog, 1)) {
-                SetDogNextAnim(dog, 1, 0);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0);
             }
             break;
         default:
             step = dog->mStep;
-            newSubAnim = 0;
+            newSubAnim = DOG_SUB_ANIM_NONE;
             switch (step) {
                 case 0:
                     roll = PickRandomBelow_inline(0xa);
@@ -757,13 +757,13 @@ void UpdateDogSubAnimBySubPose(struct DogObject *dog, s32 subPose) {
                         case 2:
                             switch (subPose) {
                                 default:
-                                    newSubAnim = 9;
+                                    newSubAnim = DOG_SUB_ANIM_BOW_A_OTHER_SOUND;
                                     break;
                                 case 0xe:
-                                    newSubAnim = 0x48;
+                                    newSubAnim = DOG_SUB_ANIM_BOW_AOMR_B;
                                     break;
                                 case 0xd:
-                                    newSubAnim = 0x47;
+                                    newSubAnim = DOG_SUB_ANIM_BOW_AOML_B;
                                     break;
                             }
                             break;
@@ -774,28 +774,28 @@ void UpdateDogSubAnimBySubPose(struct DogObject *dog, s32 subPose) {
                                 case 5:
                                 case 6:
                                 default:
-                                    newSubAnim = 4;
+                                    newSubAnim = DOG_SUB_ANIM_BOW_B_SLOW_BLEND_COPY;
                                     break;
                                 case 1:
                                 case 2:
                                 case 3:
-                                    newSubAnim = 0x44;
+                                    newSubAnim = DOG_SUB_ANIM_BOW_SIT_B;
                                     break;
                                 case 7:
                                 case 9:
                                 case 0xb:
-                                    newSubAnim = 0x45;
+                                    newSubAnim = DOG_SUB_ANIM_BOW_LIEL_B;
                                     break;
                                 case 0xd:
-                                    newSubAnim = 0x47;
+                                    newSubAnim = DOG_SUB_ANIM_BOW_AOML_B;
                                     break;
                                 case 8:
                                 case 0xa:
                                 case 0xc:
-                                    newSubAnim = 0x46;
+                                    newSubAnim = DOG_SUB_ANIM_BOW_LIER_B;
                                     break;
                                 case 0xe:
-                                    newSubAnim = 0x48;
+                                    newSubAnim = DOG_SUB_ANIM_BOW_AOMR_B;
                                     break;
                             }
                             break;
@@ -806,60 +806,60 @@ void UpdateDogSubAnimBySubPose(struct DogObject *dog, s32 subPose) {
                                 case 5:
                                 case 6:
                                 default:
-                                    newSubAnim = 3;
+                                    newSubAnim = DOG_SUB_ANIM_BOW_B_SLOW_BLEND_OTHER_SOUND;
                                     break;
                                 case 1:
                                 case 2:
                                 case 3:
-                                    newSubAnim = 0x44;
+                                    newSubAnim = DOG_SUB_ANIM_BOW_SIT_B;
                                     break;
                                 case 7:
                                 case 9:
                                 case 0xb:
-                                    newSubAnim = 0x45;
+                                    newSubAnim = DOG_SUB_ANIM_BOW_LIEL_B;
                                     break;
                                 case 0xd:
-                                    newSubAnim = 0x47;
+                                    newSubAnim = DOG_SUB_ANIM_BOW_AOML_B;
                                     break;
                                 case 8:
                                 case 0xa:
                                 case 0xc:
-                                    newSubAnim = 0x46;
+                                    newSubAnim = DOG_SUB_ANIM_BOW_LIER_B;
                                     break;
                                 case 0xe:
-                                    newSubAnim = 0x48;
+                                    newSubAnim = DOG_SUB_ANIM_BOW_AOMR_B;
                                     break;
                             }
                             break;
-                        case 5:
+                        case DOG_SUB_ANIM_BOW_C:
                             switch (subPose) {
                                 case 0:
                                 case 4:
                                 case 5:
                                 case 6:
                                 default:
-                                    newSubAnim = 5;
+                                    newSubAnim = DOG_SUB_ANIM_BOW_C;
                                     break;
                                 case 1:
                                 case 2:
                                 case 3:
-                                    newSubAnim = 0x44;
+                                    newSubAnim = DOG_SUB_ANIM_BOW_SIT_B;
                                     break;
                                 case 7:
                                 case 9:
                                 case 0xb:
-                                    newSubAnim = 0x45;
+                                    newSubAnim = DOG_SUB_ANIM_BOW_LIEL_B;
                                     break;
                                 case 0xd:
-                                    newSubAnim = 0x47;
+                                    newSubAnim = DOG_SUB_ANIM_BOW_AOML_B;
                                     break;
                                 case 8:
                                 case 0xa:
                                 case 0xc:
-                                    newSubAnim = 0x46;
+                                    newSubAnim = DOG_SUB_ANIM_BOW_LIER_B;
                                     break;
                                 case 0xe:
-                                    newSubAnim = 0x48;
+                                    newSubAnim = DOG_SUB_ANIM_BOW_AOMR_B;
                                     break;
                             }
                             break;
@@ -878,35 +878,35 @@ void UpdateDogSubAnimBySubPose(struct DogObject *dog, s32 subPose) {
                                 case 5:
                                 case 6:
                                 default:
-                                    newSubAnim = 6;
+                                    newSubAnim = DOG_SUB_ANIM_BOW_D;
                                     break;
                                 case 1:
                                 case 2:
                                 case 3:
-                                    newSubAnim = 0x44;
+                                    newSubAnim = DOG_SUB_ANIM_BOW_SIT_B;
                                     break;
                                 case 7:
                                 case 9:
                                 case 0xb:
-                                    newSubAnim = 0x45;
+                                    newSubAnim = DOG_SUB_ANIM_BOW_LIEL_B;
                                     break;
                                 case 0xd:
-                                    newSubAnim = 0x47;
+                                    newSubAnim = DOG_SUB_ANIM_BOW_AOML_B;
                                     break;
                                 case 8:
                                 case 0xa:
                                 case 0xc:
-                                    newSubAnim = 0x46;
+                                    newSubAnim = DOG_SUB_ANIM_BOW_LIER_B;
                                     break;
                                 case 0xe:
-                                    newSubAnim = 0x48;
+                                    newSubAnim = DOG_SUB_ANIM_BOW_AOMR_B;
                                     break;
                             }
                             break;
                     }
                     break;
             }
-            SetDogNextAnim(dog, 1, newSubAnim);
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, newSubAnim);
             break;
     }
 }
@@ -1170,7 +1170,7 @@ BOOL TryDogHeldItemEvent(struct DogObject *dog) {
 
     heldItem = GetDogHeldItem(dog);
     if (heldItem != NULL) {
-        SetDogNextAnim(dog, 2, 1);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
             case 4:
@@ -1210,7 +1210,7 @@ void UpdateDogHopForwardToPrev(struct DogObject *dog) {
     }
     heldItem = GetDogHeldItem(dog);
     if (heldItem != NULL) {
-        SetDogNextAnim(dog, 2, 1);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
             case 4:
@@ -1258,7 +1258,7 @@ void UpdateDogHopBackToPrev(struct DogObject *dog) {
     }
     heldItem = GetDogHeldItem(dog);
     if (heldItem != NULL) {
-        SetDogNextAnim(dog, 2, 1);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
             case 4:
@@ -1306,7 +1306,7 @@ void UpdateDogHopLeftToPrev(struct DogObject *dog) {
     }
     heldItem = GetDogHeldItem(dog);
     if (heldItem != NULL) {
-        SetDogNextAnim(dog, 2, 1);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
             case 4:
@@ -1354,7 +1354,7 @@ void UpdateDogHopRightToPrev(struct DogObject *dog) {
     }
     heldItem = GetDogHeldItem(dog);
     if (heldItem != NULL) {
-        SetDogNextAnim(dog, 2, 1);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
             case 4:
@@ -1468,7 +1468,7 @@ void UpdateDogRunSlipA(struct DogObject *dog) {
     }
     heldItem = GetDogHeldItem(dog);
     if (heldItem != NULL) {
-        SetDogNextAnim(dog, 2, 1);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
             case 4:
@@ -1660,7 +1660,7 @@ void UpdateDogBumpedHopForward(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    dog->mNextAnimIds[0] = 0;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
     PickDogConditionState(dog);
 }
 
@@ -1673,7 +1673,7 @@ void UpdateDogBumpedHopBack(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    dog->mNextAnimIds[0] = 0;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
     PickDogConditionState(dog);
 }
 
@@ -1686,7 +1686,7 @@ void UpdateDogBumpedStepLeft(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    dog->mNextAnimIds[0] = 0;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
     PickDogConditionState(dog);
 }
 
@@ -1699,7 +1699,7 @@ void UpdateDogBumpedStepRight(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    dog->mNextAnimIds[0] = 0;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
     PickDogConditionState(dog);
 }
 
@@ -1712,7 +1712,7 @@ void UpdateDogBumpedResLeftB(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    dog->mNextAnimIds[0] = 0;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
     PickDogConditionState(dog);
 }
 
@@ -1725,7 +1725,7 @@ void UpdateDogBumpedResRightB(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    dog->mNextAnimIds[0] = 0;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
     PickDogConditionState(dog);
 }
 
@@ -1738,7 +1738,7 @@ void UpdateDogBumpedResLeftC(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    dog->mNextAnimIds[0] = 0;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
     PickDogConditionState(dog);
 }
 
@@ -1751,7 +1751,7 @@ void UpdateDogBumpedResRightC(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    dog->mNextAnimIds[0] = 0;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
     PickDogConditionState(dog);
 }
 
@@ -1802,7 +1802,7 @@ void UpdateDogEventResLeftC(struct DogObject *dog) {
     SetDogFaceByCondition(dog);
     heldItem = GetDogHeldItem(dog);
     if (heldItem != NULL) {
-        SetDogNextAnim(dog, 2, 1);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
             case 4:
@@ -1844,7 +1844,7 @@ void UpdateDogEventResRightC(struct DogObject *dog) {
     SetDogFaceByCondition(dog);
     heldItem = GetDogHeldItem(dog);
     if (heldItem != NULL) {
-        SetDogNextAnim(dog, 2, 1);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
             case 4:
@@ -2121,12 +2121,12 @@ void UpdateDogBackAwayFromSpotThreaten(struct DogObject *dog) {
     SetDogFaceTargetAhead(dog);
     distanceSquared = UpdateDogWalkToTarget(dog, 0x300);
     if (distanceSquared < GetDogBodySize(dog) * 9) {
-        SetDogNextAnim(dog, 0, 0x90);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x90);
         SetDogBackRunMotion(dog);
         dog->mLookMode = 2;
     } else {
-        SetDogNextAnim(dog, 0, 0x111);
-        SetDogNextAnim(dog, 3, GetDogBreedEarAnimId(dog));
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x111);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, GetDogBreedEarAnimId(dog));
         SetDogTurnMotion(dog);
         dog->mLookMode = 0;
         if (IsDogAnimAtEnd(dog)) {
@@ -2446,24 +2446,24 @@ void UpdateDogBringWait(struct DogObject *dog) {
         if (step < 0x3c) {
             dog->mStep = step + 1;
             if (dog->mStep == 0x3c) {
-                SetDogNextAnim(dog, 2, 0);
-                SetDogNextAnim(dog, 0, (s16) (PickRandomBelow_inline(3) + 0x9c));
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 0);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, (s16) (PickRandomBelow_inline(3) + DOG_ANIM_UP_M_EARLY_MIDWAY));
                 dog->mLookMode = 0;
                 dog->mStep++;
             }
         } else if (step == 0x3d) {
             if (IsDogAnimAtEnd(dog)) {
-                SetDogNextAnim(dog, 0, 0x9a);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x9a);
                 dog->mStep++;
             }
         } else if (step == 0x3e) {
             roll = PickRandomBelow_inline(0x12c);
             switch (roll) {
                 case 0:
-                    SetDogNextAnim(dog, 0, 0x95);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x95);
                     break;
                 case 1:
-                    SetDogNextAnim(dog, 0, 0x9a);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x9a);
                     break;
             }
         }
@@ -2513,14 +2513,14 @@ void UpdateDogHotelSelect(struct DogObject *dog) {
             dog->mLookMode = 7;
             dog->mLookTargetPos = gFieldControl->mCamera->mCamera.mPos;
             dog->mSwingKind = 1;
-            if (dog->mNextAnimIds[1] == 0x61) {
+            if (dog->mNextAnimIds[1] == DOG_SUB_ANIM_HOP_H) {
                 if (!IsDogLayerAnimAtEnd(dog, 1)) {
                     break;
                 }
-                SetDogNextAnim(dog, 1, 0);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0);
             } else {
                 if (PickRandomBelow_inline(0x64) == 0) {
-                    SetDogNextAnim(dog, 1, 0x61);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0x61);
                 }
             }
             break;

@@ -22,12 +22,12 @@ void UpdateDogCallReplyHopBack(struct DogObject *dog) {
         GetDogHeadPos(other, &dog->mFaceTargetPos);
         UpdateDogWalkToTarget(dog, 0x302);
     }
-    if (dog->mNextAnimIds[0] == 0x167) {
+    if (dog->mNextAnimIds[0] == DOG_ANIM_HOPB_A) {
         size = GetDogBodySize(dog);
         AddDogFrontVelocityBetweenFrames(dog, 9, 0x11, MUL_FIXED12_ROUNDED(size, -0x276));
         if (IsDogAnimAtEnd(dog)) {
-            SetDogNextAnim(dog, 0, 0x111);
-            SetDogNextAnim(dog, 3, GetDogBreedEarAnimId(dog));
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x111);
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, GetDogBreedEarAnimId(dog));
             SetDogTurnMotion(dog);
         }
     }
@@ -233,12 +233,12 @@ void UpdateDogFacingReplyHopBack(struct DogObject *dog) {
         GetDogHeadPos(other, &dog->mFaceTargetPos);
         UpdateDogWalkToTarget(dog, 0x302);
     }
-    if (dog->mNextAnimIds[0] == 0x167) {
+    if (dog->mNextAnimIds[0] == DOG_ANIM_HOPB_A) {
         size = GetDogBodySize(dog);
         AddDogFrontVelocityBetweenFrames(dog, 9, 0x11, MUL_FIXED12_ROUNDED(size, -0x276));
         if (IsDogAnimAtEnd(dog)) {
-            SetDogNextAnim(dog, 0, 0x111);
-            SetDogNextAnim(dog, 3, GetDogBreedEarAnimId(dog));
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x111);
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, GetDogBreedEarAnimId(dog));
             SetDogTurnMotion(dog);
         }
     }

@@ -288,49 +288,49 @@ void UpdateDogTouchChestDown(struct DogObject *dog) {
 void UpdateDogTouchChestLieLeft(struct DogObject *dog) {
     UpdateDogTouchPoint1State(dog, 5, 0x57);
     if (dog->mCounters.mTouchMoveLevel > 0x28) {
-        SetDogNextAnim(dog, 0, 0x72);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x72);
         return;
     }
     if (dog->mPrevState != DOG_STATE_TOUCH_WAIST_LIE_LEFT) {
         return;
     }
-    SetDogNextAnim(dog, 0, 0x74);
+    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x74);
 }
 
 void UpdateDogTouchChestLieRight(struct DogObject *dog) {
     UpdateDogTouchPoint1State(dog, 6, 0x2f);
     if (dog->mCounters.mTouchMoveLevel > 0x28) {
-        SetDogNextAnim(dog, 0, 0x73);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x73);
         return;
     }
     if (dog->mPrevState != DOG_STATE_TOUCH_WAIST_LIE_RIGHT) {
         return;
     }
-    SetDogNextAnim(dog, 0, 0x75);
+    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x75);
 }
 
 void UpdateDogTouchChestBellyUpLeft(struct DogObject *dog) {
     UpdateDogTouchPoint1State(dog, 7, 0x7f);
     if (dog->mCounters.mTouchMoveLevel > 0x1e) {
-        SetDogNextAnim(dog, 0, 0x18d);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x18d);
         return;
     }
     if (dog->mPrevState != DOG_STATE_TOUCH_WAIST_BELLY_UP_LEFT) {
         return;
     }
-    SetDogNextAnim(dog, 0, 0x18f);
+    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x18f);
 }
 
 void UpdateDogTouchChestBellyUpRight(struct DogObject *dog) {
     UpdateDogTouchPoint1State(dog, 8, 0x7f);
     if (dog->mCounters.mTouchMoveLevel > 0x1e) {
-        SetDogNextAnim(dog, 0, 0x18e);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x18e);
         return;
     }
     if (dog->mPrevState != DOG_STATE_TOUCH_WAIST_BELLY_UP_RIGHT) {
         return;
     }
-    SetDogNextAnim(dog, 0, 0x190);
+    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x190);
 }
 
 void UpdateDogTouchWaistStand(struct DogObject *dog) {
@@ -376,19 +376,19 @@ void UpdateDogTouchWaistStand(struct DogObject *dog) {
     facing = GetFrontOrSideSector(&depthAxis, &dog->mFrontAxis, &dog->mSideAxis);
     switch (facing) {
         case 1:
-            SetDogNextAnim(dog, 0, 0x1e1);
-            SetDogNextAnim(dog, 1, 0);
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x1e1);
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0);
             dog->mLookMode = 0;
             dog->mHeadTwistAngle = 0;
             return;
         case 2:
-            SetDogNextAnim(dog, 0, 0x1e2);
-            SetDogNextAnim(dog, 1, 0);
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x1e2);
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0);
             dog->mLookMode = 0;
             dog->mHeadTwistAngle = 0;
             return;
         default:
-            SetDogNextAnim(dog, 0, 0);
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0);
             return;
     }
 }

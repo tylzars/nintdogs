@@ -15,6 +15,8 @@
 #include "main/code_020c9180.h"
 #include "main/code_020ca670.h"
 #include "code_02075030.h"
+#include "code_020a6ff8.h"
+#include "code_0207a9f8.h"
 
 static inline s64 GetLengthSquared_inline(const Vec3 *vec) {
     s64 sum;
@@ -289,7 +291,7 @@ BOOL RequestDogAnim(struct DogLoader *loader, s16 layer, s32 animId) {
         FS_ReadFileAsync(&buffer->mFile, buffer, buffer->mFile.mProp.w.mUnk_08 - buffer->mFile.mProp.w.mUnk_04);
         buffer->mAnmId = animId;
     }
-    slot->mLoadState = 1;
+    slot->mLoadState = ANIM_SLOT_READING;
     slot->mBuffers[slot->mBufferIndex ^ 1] = buffer;
     buffer->mUseCount++;
     return TRUE;

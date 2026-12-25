@@ -11,7 +11,7 @@ void UpdateDogBesideAUStart(struct DogObject *dog) {
     s32 targetHeight;
 
     targetHeight = 0;
-    if (UpdateDogBesideTarget(dog, &targetHeight, TRUE, 0xb4, 0xb4, 0x29a)) {
+    if (UpdateDogBesideTarget(dog, &targetHeight, TRUE, DOG_ANIM_A_U_ST, 0xb4, 0x29a)) {
         return;
     }
     if (IsDogAnimFrameAtLeast(dog, 0x14)) {
@@ -40,7 +40,7 @@ void UpdateDogBesideAUSit(struct DogObject *dog) {
     s32 targetHeight;
 
     targetHeight = 0;
-    if (UpdateDogBesideTarget(dog, &targetHeight, FALSE, 0xb5, 0xb8, 0x29a)) {
+    if (UpdateDogBesideTarget(dog, &targetHeight, FALSE, DOG_ANIM_A_U_SIT_A, DOG_ANIM_A_U_SIT_B, 0x29a)) {
         return;
     }
     scale = GetDogScale(dog);
@@ -60,7 +60,7 @@ void UpdateDogBesideAUDown(struct DogObject *dog) {
     s32 targetHeight;
 
     targetHeight = 0;
-    if (UpdateDogBesideTarget(dog, &targetHeight, FALSE, 0xb6, 0xb9, 0x29b)) {
+    if (UpdateDogBesideTarget(dog, &targetHeight, FALSE, DOG_ANIM_A_U_DOWN_A, DOG_ANIM_A_U_DOWN_B, 0x29b)) {
         return;
     }
     scale = GetDogScale(dog);
@@ -75,7 +75,7 @@ void UpdateDogBesideAUWait(struct DogObject *dog) {
     s32 targetHeight;
 
     targetHeight = 0;
-    if (UpdateDogBesideTarget(dog, &targetHeight, FALSE, 0xb7, 0xba, 0x29c)) {
+    if (UpdateDogBesideTarget(dog, &targetHeight, FALSE, DOG_ANIM_A_U_WAIT_A, DOG_ANIM_A_U_WAIT_B, 0x29c)) {
         return;
     }
     scale = GetDogScale(dog);

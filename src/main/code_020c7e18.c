@@ -111,7 +111,7 @@ struct DogLoader *CreateDogLoader(void *heap, s32 *modelHeap, s32 objectSize, s3
     noBuffer = NULL;
     for (i = 0; i < 6; i++) {
         slot->mBufferIndex = 1;
-        slot->mLoadState = 0;
+        slot->mLoadState = ANIM_SLOT_IDLE;
         for (j = 0; j < 2; j++) {
             slot->mBuffers[j] = noBuffer;
         }

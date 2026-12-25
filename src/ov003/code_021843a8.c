@@ -16,7 +16,7 @@ void UpdateDogPawHeldSit(struct DogObject *dog, s32 side) {
 
     if (UpdateDogSideHold(dog, 3, side)) {
         if (gFieldControl->mTouchOffsetY < 0xa) {
-            SetDogNextAnim(dog, 0, (s16) (side + 0x1b8));
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, (s16) (side + DOG_ANIM_OTEL_B));
             if (dog->mStateFrames <= 0x1e) {
                 return;
             }
@@ -27,7 +27,7 @@ void UpdateDogPawHeldSit(struct DogObject *dog, s32 side) {
             SetSettledDogTrickCandidate(dog, 0xb, 2);
             return;
         }
-        SetDogNextAnim(dog, 0, (s16) (side + 0x1be));
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, (s16) (side + DOG_ANIM_OTEL_C_QUICK_BLEND));
         if (dog->mStateFrames <= 0x1e) {
             return;
         }
@@ -38,22 +38,22 @@ void UpdateDogPawHeldSit(struct DogObject *dog, s32 side) {
         SetSettledDogTrickCandidate(dog, 0xb, 4);
         return;
     }
-    animOffset = dog->mNextAnimIds[0] - 0x1b8;
+    animOffset = dog->mNextAnimIds[0] - DOG_ANIM_OTEL_B;
     switch (animOffset) {
         case 0:
-            SetDogNextAnim(dog, 0, 0x1ba);
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x1ba);
             dog->mAimModes[0] = 0;
             return;
         case 1:
-            SetDogNextAnim(dog, 0, 0x1bb);
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x1bb);
             dog->mAimModes[1] = 0;
             return;
         case 6:
-            SetDogNextAnim(dog, 0, 0x1c0);
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x1c0);
             dog->mAimModes[0] = 0;
             return;
         case 7:
-            SetDogNextAnim(dog, 0, 0x1c1);
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x1c1);
             dog->mAimModes[1] = 0;
             return;
     }
@@ -79,10 +79,10 @@ void UpdateDogSideHoldByCameraX(struct DogObject *dog, s32 pose, s32 side) {
         VEC_Subtract(&dog->mWaistPos, &dog->mHandPos[(s16) side], &offset);
         passesDotTest = side != 0 ? IsDotPositive(&xAxis, &offset) == 0 : IsDotPositive(&xAxis, &offset);
         if (passesDotTest) {
-            SetDogNextAnim(dog, 0, (s16) (0x83 - side));
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, (s16) (DOG_ANIM_LIER_BLH_QUICK_BLEND - side));
             return;
         }
-        SetDogNextAnim(dog, 0, (s16) (0x7f - side));
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, (s16) (DOG_ANIM_OTERLH_E - side));
         return;
     }
     SetDogState(dog, (s16) (pose + 0xec));

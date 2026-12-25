@@ -10,6 +10,8 @@
 #include "ov004/code_0216d62c.h"
 #include "ov004/code_0216d79c.h"
 #include "main/data_02132260.h"
+#include "code_020a6ff8.h"
+#include "code_02006fd8.h"
 
 struct Leads *gLeads;
 
@@ -226,26 +228,26 @@ void UpdateCollar(struct CollarObject *collar) {
 }
 
 void EnterDogWalkPoopLeftStartB(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x12c;
+    dog->mNextAnimIds[0] = DOG_ANIM_POOHL_ST_B;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
 void EnterDogWalkPoopRightStartB(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x12d;
+    dog->mNextAnimIds[0] = DOG_ANIM_POOHR_ST_B;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
 void EnterDogWalkPoopStartA(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x132;
+    dog->mNextAnimIds[0] = DOG_ANIM_POOH_ST_A;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
 void EnterDogWalkPoopLeftB(struct DogObject *dog) {
 
-    dog->mNextAnimIds[0] = 0x12e;
+    dog->mNextAnimIds[0] = DOG_ANIM_POOHL_B;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
     dog->mStateValue2 = PickRandomBelow_inline(0x65) + 0x64;
@@ -253,7 +255,7 @@ void EnterDogWalkPoopLeftB(struct DogObject *dog) {
 
 void EnterDogWalkPoopRightB(struct DogObject *dog) {
 
-    dog->mNextAnimIds[0] = 0x12f;
+    dog->mNextAnimIds[0] = DOG_ANIM_POOHR_B;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
     dog->mStateValue2 = PickRandomBelow_inline(0x65) + 0x64;

@@ -1,35 +1,36 @@
 #include "ov006/code_02163830.h"
 #include "code_02007de4.h"
 #include "main/code_020208f4.h"
+#include "code_02006fd8.h"
 
 void EnterDogAgilityReady(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x4c;
+    dog->mNextAnimIds[0] = DOG_ANIM_DOWN_A_QUICK_BLEND;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
 void EnterDogAgilityDone(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x209;
+    dog->mNextAnimIds[0] = DOG_ANIM_SITL_ST_B;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
 void EnterDogAgilityWanderWalk(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x11;
+    dog->mNextAnimIds[0] = DOG_ANIM_WALK_A;
     dog->mLookMode = 5;
     SetDogWalkMotion(dog);
     SetDogWideCollisionPriority1(dog);
 }
 
 void EnterDogAgilityWanderTrot(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x12;
+    dog->mNextAnimIds[0] = DOG_ANIM_TROT_A;
     dog->mLookMode = 5;
     SetDogTrotMotion(dog);
     SetDogWideCollisionPriority1(dog);
 }
 
 void EnterDogAgilityWanderRun(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x13;
+    dog->mNextAnimIds[0] = DOG_ANIM_RUN_A;
     dog->mLookMode = 5;
     SetDogRunAMotion(dog);
     SetDogWideCollisionPriority1(dog);
@@ -43,73 +44,73 @@ void EnterDogAgilityWanderSizeRun(struct DogObject *dog) {
 }
 
 void EnterDogAgilityWaitSmell(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x84;
+    dog->mNextAnimIds[0] = DOG_ANIM_SMELL_A;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
 void EnterDogAgilityWaitB(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 6;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_B_RANDOM_START;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
 void EnterDogAgilityWaitSmellForward(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x8b;
+    dog->mNextAnimIds[0] = DOG_ANIM_SMELL_B;
     SetDogTurnMotion111DecayB36(dog);
     SetDogWideCollisionPriority1(dog);
 }
 
 void EnterDogAgilityWaitDig(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x8d;
+    dog->mNextAnimIds[0] = DOG_ANIM_DIG_A;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
 void EnterDogAgilityRunWalk(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x11;
+    dog->mNextAnimIds[0] = DOG_ANIM_WALK_A;
     dog->mIsDecayForced = TRUE;
     SetDogWalkMotion(dog);
     SetDogWideCollisionPriority1(dog);
 }
 
 void EnterDogAgilityRunTrot(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x12;
+    dog->mNextAnimIds[0] = DOG_ANIM_TROT_A;
     dog->mIsDecayForced = TRUE;
     SetDogTrotMotion(dog);
     SetDogWideCollisionPriority1(dog);
 }
 
 void EnterDogAgilityRunRunA(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x13;
+    dog->mNextAnimIds[0] = DOG_ANIM_RUN_A;
     dog->mIsDecayForced = TRUE;
     SetDogRunAMotion(dog);
     SetDogWideCollisionPriority1(dog);
 }
 
 void EnterDogAgilityRunRunD(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x14;
+    dog->mNextAnimIds[0] = DOG_ANIM_RUN_D;
     dog->mIsDecayForced = TRUE;
     SetDogRunDMotion(dog);
     SetDogWideCollisionPriority1(dog);
 }
 
 void EnterDogAgilityRunRunB(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x15;
+    dog->mNextAnimIds[0] = DOG_ANIM_RUN_B;
     dog->mIsDecayForced = TRUE;
     SetDogRunBMotion(dog);
     SetDogWideCollisionPriority1(dog);
 }
 
 void EnterDogAgilityRunRunC(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x16;
+    dog->mNextAnimIds[0] = DOG_ANIM_RUN_C;
     dog->mIsDecayForced = TRUE;
     SetDogRunCMotion(dog);
     SetDogWideCollisionPriority1(dog);
 }
 
 void EnterDogAgilityHurdleApproach(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x12;
+    dog->mNextAnimIds[0] = DOG_ANIM_TROT_A;
     dog->mIsDecayForced = TRUE;
     SetDogTrotMotion(dog);
     SetDogWideCollisionPriority1(dog);
@@ -121,7 +122,7 @@ void EnterDogAgilityHurdleShortLeap(struct DogObject *dog) {
     s32 x;
     s32 z;
 
-    dog->mNextAnimIds[0] = 0x13e;
+    dog->mNextAnimIds[0] = DOG_ANIM_HOP_H;
     dog->mIsDecayForced = TRUE;
     SetDogWideCollisionPriority1(dog);
     obstacle = GetDogTargetGroup9Entry(dog);

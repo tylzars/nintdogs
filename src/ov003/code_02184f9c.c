@@ -13,11 +13,11 @@
 #include "code_02006fd8.h"
 
 void UpdateDogGiveLeftPawStand(struct DogObject *dog) {
-    UpdateDogTrickState(dog, 0, 0xa, 1, 0x1f7, 1, 0, 0x16, 0x1a4, 0x1a6);
+    UpdateDogTrickState(dog, 0, 0xa, 1, 0x1f7, 1, 0, 0x16, DOG_ANIM_OTEL_A_QUICK_BLEND, DOG_ANIM_OTEL_ST_A_REVERSE);
 }
 
 void UpdateDogGiveLeftPawStandA(struct DogObject *dog) {
-    UpdateDogTrickState(dog, 1, 0x11, 1, 0x17, 1, 0, 0x16, 0x1ac, 0x1ae);
+    UpdateDogTrickState(dog, 1, 0x11, 1, 0x17, 1, 0, 0x16, DOG_ANIM_OTEL_G, DOG_ANIM_OTEL_ST_G_REVERSE);
 }
 
 void UpdateDogGiveLeftPawStandBToStand(struct DogObject *dog) {
@@ -25,35 +25,35 @@ void UpdateDogGiveLeftPawStandBToStand(struct DogObject *dog) {
 }
 
 void UpdateDogGiveLeftPawSit(struct DogObject *dog) {
-    UpdateDogTrickState(dog, 3, 0xb, 1, 0x17, 1, 0, 0x16, 0x1b8, 0x1ba);
+    UpdateDogTrickState(dog, 3, 0xb, 1, 0x17, 1, 0, 0x16, DOG_ANIM_OTEL_B, DOG_ANIM_OTEL_ST_B_REVERSE_MIDWAY);
 }
 
 void UpdateDogGiveLeftPawDown(struct DogObject *dog) {
-    UpdateDogTrickState(dog, 4, 0xc, 1, 0x17, 1, 0, 0x16, 0x1c9, 0x1cb);
+    UpdateDogTrickState(dog, 4, 0xc, 1, 0x17, 1, 0, 0x16, DOG_ANIM_OTEL_D, DOG_ANIM_OTEL_ST_D_REVERSE);
 }
 
 void UpdateDogGiveLeftPawLieLeft(struct DogObject *dog) {
-    UpdateDogTrickState(dog, 5, 0xd, 1, 0x57, 1, 0, 0x25, 0x7f, 0x81);
+    UpdateDogTrickState(dog, 5, 0xd, 1, 0x57, 1, 0, 0x25, DOG_ANIM_OTERLH_E, DOG_ANIM_OTERLH_ST_E_REVERSE);
 }
 
 void UpdateDogGiveLeftPawLieRight(struct DogObject *dog) {
-    UpdateDogTrickState(dog, 6, 0xe, 1, 0x27, 1, 0, 0x25, 0x7f, 0x81);
+    UpdateDogTrickState(dog, 6, 0xe, 1, 0x27, 1, 0, 0x25, DOG_ANIM_OTERLH_E, DOG_ANIM_OTERLH_ST_E_REVERSE);
 }
 
 void UpdateDogGiveLeftPawBellyUpLeft(struct DogObject *dog) {
-    UpdateDogTrickState(dog, 7, 0xf, 1, 0x77, 1, 0, 0x29, 0x1d9, 0x1dd);
+    UpdateDogTrickState(dog, 7, 0xf, 1, 0x77, 1, 0, 0x29, DOG_ANIM_OTELLH_F, DOG_ANIM_OTELLH_ST_F_REVERSE);
 }
 
 void UpdateDogGiveLeftPawBellyUpRight(struct DogObject *dog) {
-    UpdateDogTrickState(dog, 8, 0x10, 1, 0x77, 1, 0, 0x29, 0x1db, 0x1df);
+    UpdateDogTrickState(dog, 8, 0x10, 1, 0x77, 1, 0, 0x29, DOG_ANIM_OTERLH_F, DOG_ANIM_OTERLH_ST_F_REVERSE);
 }
 
 void UpdateDogGiveRightPawStand(struct DogObject *dog) {
-    UpdateDogTrickState(dog, 0, 0xa, 2, 0x1ef, 1, 1, 0x16, 0x1a5, 0x1a7);
+    UpdateDogTrickState(dog, 0, 0xa, 2, 0x1ef, 1, 1, 0x16, DOG_ANIM_OTER_A_QUICK_BLEND, DOG_ANIM_OTER_ST_A_REVERSE);
 }
 
 void UpdateDogGiveRightPawStandA(struct DogObject *dog) {
-    UpdateDogTrickState(dog, 1, 0x11, 2, 0xf, 1, 1, 0x16, 0x1ad, 0x1af);
+    UpdateDogTrickState(dog, 1, 0x11, 2, 0xf, 1, 1, 0x16, DOG_ANIM_OTER_G, DOG_ANIM_OTER_ST_G_REVERSE);
 }
 
 void UpdateDogGiveRightPawStandBToStand(struct DogObject *dog) {
@@ -61,35 +61,36 @@ void UpdateDogGiveRightPawStandBToStand(struct DogObject *dog) {
 }
 
 void UpdateDogGiveRightPawSit(struct DogObject *dog) {
-    UpdateDogTrickState(dog, 3, 0xb, 2, 0xf, 1, 1, 0x16, 0x1b9, 0x1bb);
+    UpdateDogTrickState(dog, 3, 0xb, 2, 0xf, 1, 1, 0x16, DOG_ANIM_OTER_B, DOG_ANIM_OTER_ST_B_REVERSE_MIDWAY);
 }
 
 void UpdateDogGiveRightPawDown(struct DogObject *dog) {
-    UpdateDogTrickState(dog, 4, 0xc, 2, 0xf, 1, 1, 0x16, 0x1ca, 0x1cc);
+    UpdateDogTrickState(dog, 4, 0xc, 2, 0xf, 1, 1, 0x16, DOG_ANIM_OTER_D, DOG_ANIM_OTER_ST_D_REVERSE);
 }
 
 void UpdateDogGiveRightPawLieLeft(struct DogObject *dog) {
-    UpdateDogTrickState(dog, 5, 0xd, 1, 0x47, 1, 1, 0x25, 0x7e, 0x80);
+    UpdateDogTrickState(dog, 5, 0xd, 1, 0x47, 1, 1, 0x25, DOG_ANIM_OTELRH_E, DOG_ANIM_OTELRH_ST_E_REVERSE);
 }
 
 void UpdateDogGiveRightPawLieRight(struct DogObject *dog) {
-    UpdateDogTrickState(dog, 6, 0xe, 1, 0x2f, 1, 1, 0x25, 0x7e, 0x7e);
+    UpdateDogTrickState(dog, 6, 0xe, 1, 0x2f, 1, 1, 0x25, DOG_ANIM_OTELRH_E, 0x7e);
 }
 
 void UpdateDogGiveRightPawBellyUpLeft(struct DogObject *dog) {
-    UpdateDogTrickState(dog, 7, 0xf, 2, 0x6f, 1, 1, 0x29, 0x1da, 0x1de);
+    UpdateDogTrickState(dog, 7, 0xf, 2, 0x6f, 1, 1, 0x29, DOG_ANIM_OTELRH_F, DOG_ANIM_OTELRH_ST_F_REVERSE);
 }
 
 void UpdateDogGiveRightPawBellyUpRight(struct DogObject *dog) {
-    UpdateDogTrickState(dog, 8, 0x10, 2, 0x6f, 1, 1, 0x29, 0x1dc, 0x1e0);
+    UpdateDogTrickState(dog, 8, 0x10, 2, 0x6f, 1, 1, 0x29, DOG_ANIM_OTERRH_F, DOG_ANIM_OTERRH_ST_F_REVERSE);
 }
 
 void UpdateDogGiveLeftPawSitC(struct DogObject *dog) {
-    UpdateDogTrickState(dog, 3, 0xb, 3, 0x15, 4, 0, 0x21, 0x1be, 0x1c0);
+    UpdateDogTrickState(dog, 3, 0xb, 3, 0x15, 4, 0, 0x21, DOG_ANIM_OTEL_C_QUICK_BLEND,
+                        DOG_ANIM_OTEL_ST_C_REVERSE_MIDWAY);
 }
 
 void UpdateDogGiveRightPawSitC(struct DogObject *dog) {
-    UpdateDogTrickState(dog, 3, 0xb, 4, 0xb, 4, 1, 0x21, 0x1bf, 0x1c1);
+    UpdateDogTrickState(dog, 3, 0xb, 4, 0xb, 4, 1, 0x21, DOG_ANIM_OTER_C, DOG_ANIM_OTER_ST_C_REVERSE_MIDWAY);
 }
 
 BOOL UpdateDogSideHold(struct DogObject *dog, s32 pose, s32 side) {
@@ -184,15 +185,15 @@ void UpdateDogPawHeldStandA(struct DogObject *dog, s32 side) {
             turnKind = dog->mTurnKind;
             switch (turnKind) {
                 case 0:
-                    SetDogNextAnim(dog, 0, (s16) (side + 0x1ac));
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, (s16) (side + DOG_ANIM_OTEL_G));
                     break;
                 case 1:
                 case 3:
-                    SetDogNextAnim(dog, 0, 0x1d);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x1d);
                     break;
                 case 2:
                 case 4:
-                    SetDogNextAnim(dog, 0, 0x1e);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x1e);
                     break;
             }
             if (dog->mStateFrames <= 0x1e) {
@@ -205,17 +206,17 @@ void UpdateDogPawHeldStandA(struct DogObject *dog, s32 side) {
             SetSettledDogTrickCandidate(dog, 0x11, 2);
             return;
         }
-        if (dog->mNextAnimIds[0] == 0x1b) {
+        if (dog->mNextAnimIds[0] == DOG_ANIM_STAND_B) {
             return;
         }
-        SetDogNextAnim(dog, 0, (s16) (side + 0x1b0));
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, (s16) (side + DOG_ANIM_STANDL_ST_C));
         if (!IsDogAnimAtEnd(dog)) {
             return;
         }
-        SetDogNextAnim(dog, 0, 0x1b);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x1b);
         return;
     }
-    if (dog->mNextAnimIds[0] == 0x1b) {
+    if (dog->mNextAnimIds[0] == DOG_ANIM_STAND_B) {
         SetDogState(dog, DOG_STATE_UNTOUCHED_STAND_B);
         return;
     }

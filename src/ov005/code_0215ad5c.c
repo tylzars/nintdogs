@@ -157,17 +157,17 @@ void UpdateDogBathTouch(struct DogObject *dog, Vec3 *point, s32 radiusScale) {
     moveTimer2 = dog->mCounters.mTouchMoveLevel;
     if (moveTimer2 > 0x3c) {
         mouthAnimId = dog->mNextAnimIds[2];
-        if (mouthAnimId != 0 && mouthAnimId != 3) {
-            if (mouthAnimId == 4) {
+        if (mouthAnimId != DOG_MOUTH_ANIM_NONE && mouthAnimId != DOG_MOUTH_ANIM_WAIT_A) {
+            if (mouthAnimId == DOG_MOUTH_ANIM_MOUTH_B) {
                 if (PickRandomBelow_inline(0x3c) == 0) {
-                    SetDogNextAnim(dog, 2, 3);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 3);
                 }
             }
         } else if (IsDogLayerAnimFrameAtLeast(dog, 2, 0xa)) {
-            SetDogNextAnim(dog, 2, 4);
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 4);
         }
     } else if (moveTimer2 > 0x14) {
-        SetDogNextAnim(dog, 2, 4);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 4);
         dog->mWinkKind = 4;
         dog->mSwingKind = 9;
     }
@@ -283,13 +283,13 @@ void UpdateDogBathTouchChest(struct DogObject *dog) {
         sector = GetFrontOrSideSector(&cameraFront, &dog->mFrontAxis, &dog->mSideAxis);
         switch (sector) {
             case 1:
-                SetDogNextAnim(dog, 0, 0x19e);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x19e);
                 break;
             case 2:
-                SetDogNextAnim(dog, 0, 0x19f);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x19f);
                 break;
             default:
-                SetDogNextAnim(dog, 0, 1);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 1);
                 break;
         }
     }
@@ -345,19 +345,19 @@ void UpdateDogBathTouchWaist(struct DogObject *dog) {
         sector = GetFrontOrSideSector(&cameraFront, &dog->mFrontAxis, &dog->mSideAxis);
         switch (sector) {
             case 1:
-                SetDogNextAnim(dog, 0, 0x1e1);
-                SetDogNextAnim(dog, 1, 0);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x1e1);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0);
                 dog->mLookMode = 0;
                 dog->mHeadTwistAngle = 0;
                 break;
             case 2:
-                SetDogNextAnim(dog, 0, 0x1e2);
-                SetDogNextAnim(dog, 1, 0);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x1e2);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0);
                 dog->mLookMode = 0;
                 dog->mHeadTwistAngle = 0;
                 break;
             default:
-                SetDogNextAnim(dog, 0, 0);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0);
                 break;
         }
     }

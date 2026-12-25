@@ -4,7 +4,7 @@
 #include "code_02006fd8.h"
 
 void EnterDogFocusTouchHeadStand(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
     dog->mLookMode = 9;
     dog->mWinkKind = 4;
     SetDogSlowTurnMotion(dog);
@@ -17,8 +17,8 @@ void EnterDogFocusTouchHeadStandA(struct DogObject *dog) {
 
     animId = dog->mNextAnimIds[0];
     winkKind = &dog->mWinkKind;
-    if (animId == 0x99) {
-        animId = 0x91;
+    if (animId == DOG_ANIM_UP_H) {
+        animId = DOG_ANIM_UP_A;
     }
     dog->mNextAnimIds[0] = animId;
     dog->mLookMode = 9;
@@ -28,7 +28,7 @@ void EnterDogFocusTouchHeadStandA(struct DogObject *dog) {
 }
 
 void EnterDogFocusTouchHeadFrontStand(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
     dog->mNextAnimIds[1] = PickDogFungOrUpSubAnim(dog);
     dog->mWinkKind = 4;
     SetDogSlowTurnMotion(dog);
@@ -36,14 +36,14 @@ void EnterDogFocusTouchHeadFrontStand(struct DogObject *dog) {
 }
 
 void EnterDogFocusTouchHeadFrontStandA(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x9f;
+    dog->mNextAnimIds[0] = DOG_ANIM_UP_N;
     dog->mWinkKind = 4;
     SetDogSlowTurnMotion(dog);
     SetDogCollision100Priority2(dog);
 }
 
 void EnterDogUntouchedStand(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 1;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A_SLOW_BLEND;
     dog->mLookMode = 9;
     dog->mSwingKind = 9;
     SetDogSlowTurnMotion(dog);
@@ -61,15 +61,15 @@ static inline void EnterDogUntouchedStandVariant_inline(struct DogObject *dog, s
 }
 
 void EnterDogUntouchedStandA(struct DogObject *dog) {
-    EnterDogUntouchedStandVariant_inline(dog, 0x1a, 1);
+    EnterDogUntouchedStandVariant_inline(dog, DOG_ANIM_STAND_A_SLOW_BLEND, 1);
 }
 
 void EnterDogUntouchedStandB(struct DogObject *dog) {
-    EnterDogUntouchedStandVariant_inline(dog, 0x1c, 2);
+    EnterDogUntouchedStandVariant_inline(dog, DOG_ANIM_STAND_B_SLOW_BLEND, 2);
 }
 
 void EnterDogUntouchedSit(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x2a;
+    dog->mNextAnimIds[0] = DOG_ANIM_SIT_A_SLOW_BLEND;
     dog->mLookMode = 9;
     dog->mSwingKind = 9;
     SetDogSlowTurnMotion(dog);
@@ -90,15 +90,15 @@ static inline void EnterDogUntouchedDownOrLie_inline(struct DogObject *dog, s32 
 }
 
 void EnterDogUntouchedDown(struct DogObject *dog) {
-    EnterDogUntouchedDownOrLie_inline(dog, 0x4f, 4, 4);
+    EnterDogUntouchedDownOrLie_inline(dog, DOG_ANIM_DOWN_A, 4, 4);
 }
 
 void EnterDogUntouchedLieLeft(struct DogObject *dog) {
-    EnterDogUntouchedDownOrLie_inline(dog, 0x70, 5, 5);
+    EnterDogUntouchedDownOrLie_inline(dog, DOG_ANIM_LIEL_A, 5, 5);
 }
 
 void EnterDogUntouchedLieRight(struct DogObject *dog) {
-    EnterDogUntouchedDownOrLie_inline(dog, 0x71, 6, 6);
+    EnterDogUntouchedDownOrLie_inline(dog, DOG_ANIM_LIER_A, 6, 6);
 }
 
 static inline void EnterDogUntouchedBellyUp_inline(struct DogObject *dog, s32 animId, s32 trickId) {
@@ -118,16 +118,16 @@ static inline void EnterDogUntouchedBellyUp_inline(struct DogObject *dog, s32 an
 }
 
 void EnterDogUntouchedBellyUpLeft(struct DogObject *dog) {
-    EnterDogUntouchedBellyUp_inline(dog, 0x18b, 7);
+    EnterDogUntouchedBellyUp_inline(dog, DOG_ANIM_AOML_A, 7);
 }
 
 void EnterDogUntouchedBellyUpRight(struct DogObject *dog) {
-    EnterDogUntouchedBellyUp_inline(dog, 0x18c, 8);
+    EnterDogUntouchedBellyUp_inline(dog, DOG_ANIM_AOMR_A, 8);
 }
 
 static inline void EnterDogTouchStand_inline(struct DogObject *dog, s32 animId) {
     dog->mNextAnimIds[0] = animId;
-    dog->mNextAnimIds[1] = 0x30;
+    dog->mNextAnimIds[1] = DOG_SUB_ANIM_BOW_A_QUICK_BLEND;
     dog->mLookMode = 9;
     dog->mSwingKind = 9;
     dog->mWinkKind = 3;
@@ -137,12 +137,12 @@ static inline void EnterDogTouchStand_inline(struct DogObject *dog, s32 animId) 
 }
 
 void EnterDogTouchHeadStand(struct DogObject *dog) {
-    EnterDogTouchStand_inline(dog, 1);
+    EnterDogTouchStand_inline(dog, DOG_ANIM_WAIT_A_SLOW_BLEND);
 }
 
 static inline void EnterDogTouchTrickPose_inline(struct DogObject *dog, s32 animId, s32 trickId, s32 pose) {
     dog->mNextAnimIds[0] = animId;
-    dog->mNextAnimIds[1] = 0x30;
+    dog->mNextAnimIds[1] = DOG_SUB_ANIM_BOW_A_QUICK_BLEND;
     dog->mLookMode = 9;
     dog->mSwingKind = 9;
     dog->mWinkKind = 3;
@@ -153,7 +153,7 @@ static inline void EnterDogTouchTrickPose_inline(struct DogObject *dog, s32 anim
 }
 
 void EnterDogTouchHeadStandA(struct DogObject *dog) {
-    EnterDogTouchTrickPose_inline(dog, 0x1a, 9, 1);
+    EnterDogTouchTrickPose_inline(dog, DOG_ANIM_STAND_A_SLOW_BLEND, 9, 1);
 }
 
 static inline void EnterDogTouchStandBToStand_inline(struct DogObject *dog, s32 animId) {
@@ -166,12 +166,12 @@ static inline void EnterDogTouchStandBToStand_inline(struct DogObject *dog, s32 
 }
 
 void EnterDogTouchHeadStandBToStand(struct DogObject *dog) {
-    EnterDogTouchStandBToStand_inline(dog, 0x218);
+    EnterDogTouchStandBToStand_inline(dog, DOG_ANIM_STAND_ST_D_REVERSE);
 }
 
 static inline void EnterDogTouchSit_inline(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x2a;
-    dog->mNextAnimIds[1] = 0x30;
+    dog->mNextAnimIds[0] = DOG_ANIM_SIT_A_SLOW_BLEND;
+    dog->mNextAnimIds[1] = DOG_SUB_ANIM_BOW_A_QUICK_BLEND;
     dog->mLookMode = 9;
     dog->mSwingKind = 9;
     dog->mWinkKind = 3;
@@ -187,15 +187,15 @@ void EnterDogTouchHeadSit(struct DogObject *dog) {
 }
 
 void EnterDogTouchHeadDown(struct DogObject *dog) {
-    EnterDogTouchTrickPose_inline(dog, 0x4f, 4, 4);
+    EnterDogTouchTrickPose_inline(dog, DOG_ANIM_DOWN_A, 4, 4);
 }
 
 void EnterDogTouchHeadLieLeft(struct DogObject *dog) {
-    EnterDogTouchTrickPose_inline(dog, 0x70, 5, 5);
+    EnterDogTouchTrickPose_inline(dog, DOG_ANIM_LIEL_A, 5, 5);
 }
 
 void EnterDogTouchHeadLieRight(struct DogObject *dog) {
-    EnterDogTouchTrickPose_inline(dog, 0x71, 6, 6);
+    EnterDogTouchTrickPose_inline(dog, DOG_ANIM_LIER_A, 6, 6);
 }
 
 static inline void EnterDogTouchBellyUp_inline(struct DogObject *dog, s32 animId, s32 trickId, s32 pose) {
@@ -210,23 +210,23 @@ static inline void EnterDogTouchBellyUp_inline(struct DogObject *dog, s32 animId
 }
 
 void EnterDogTouchHeadBellyUpLeft(struct DogObject *dog) {
-    EnterDogTouchBellyUp_inline(dog, 0x18b, 7, 7);
+    EnterDogTouchBellyUp_inline(dog, DOG_ANIM_AOML_A, 7, 7);
 }
 
 void EnterDogTouchHeadBellyUpRight(struct DogObject *dog) {
-    EnterDogTouchBellyUp_inline(dog, 0x18c, 8, 8);
+    EnterDogTouchBellyUp_inline(dog, DOG_ANIM_AOMR_A, 8, 8);
 }
 
 void EnterDogTouchChestStand(struct DogObject *dog) {
-    EnterDogTouchStand_inline(dog, 1);
+    EnterDogTouchStand_inline(dog, DOG_ANIM_WAIT_A_SLOW_BLEND);
 }
 
 void EnterDogTouchChestStandA(struct DogObject *dog) {
-    EnterDogTouchTrickPose_inline(dog, 0x1a, 9, 1);
+    EnterDogTouchTrickPose_inline(dog, DOG_ANIM_STAND_A_SLOW_BLEND, 9, 1);
 }
 
 void EnterDogTouchChestStandBToStand(struct DogObject *dog) {
-    EnterDogTouchStandBToStand_inline(dog, 0x218);
+    EnterDogTouchStandBToStand_inline(dog, DOG_ANIM_STAND_ST_D_REVERSE);
 }
 
 void EnterDogTouchChestSit(struct DogObject *dog) {
@@ -234,5 +234,5 @@ void EnterDogTouchChestSit(struct DogObject *dog) {
 }
 
 void EnterDogTouchChestDown(struct DogObject *dog) {
-    EnterDogTouchTrickPose_inline(dog, 0x4f, 4, 4);
+    EnterDogTouchTrickPose_inline(dog, DOG_ANIM_DOWN_A, 4, 4);
 }

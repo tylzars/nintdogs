@@ -50,7 +50,7 @@ void UpdateDogLessonNotYetStand(struct DogObject *dog) {
     BOOL done;
     s32 state;
 
-    done = UpdateDogLessonPose(dog, DOG_STATE_LESSON_LEARNED_STAND, -1, 0);
+    done = UpdateDogLessonPose(dog, DOG_STATE_LESSON_LEARNED_STAND, DOG_ANIM_ID_UNSET, 0);
     state = dog->mState;
     if (state >= DOG_STATE_LESSON_LEARNED_STAND && state <= DOG_STATE_LESSON_LEARNED_BELLY_UP_RIGHT) {
         return;
@@ -66,7 +66,7 @@ void UpdateDogLessonNotYetSit(struct DogObject *dog) {
     BOOL done;
     s32 state;
 
-    done = UpdateDogLessonPose(dog, DOG_STATE_LESSON_LEARNED_SIT, 0x27, 0);
+    done = UpdateDogLessonPose(dog, DOG_STATE_LESSON_LEARNED_SIT, DOG_ANIM_SIT_A, 0);
     state = dog->mState;
     if (state >= DOG_STATE_LESSON_LEARNED_STAND && state <= DOG_STATE_LESSON_LEARNED_BELLY_UP_RIGHT) {
         return;
@@ -82,7 +82,7 @@ void UpdateDogLessonNotYetSitLeft(struct DogObject *dog) {
     BOOL done;
     s32 state;
 
-    done = UpdateDogLessonPose(dog, DOG_STATE_LESSON_LEARNED_SIT_LEFT, -1, 0);
+    done = UpdateDogLessonPose(dog, DOG_STATE_LESSON_LEARNED_SIT_LEFT, DOG_ANIM_ID_UNSET, 0);
     state = dog->mState;
     if (state >= DOG_STATE_LESSON_LEARNED_STAND && state <= DOG_STATE_LESSON_LEARNED_BELLY_UP_RIGHT) {
         return;
@@ -98,7 +98,7 @@ void UpdateDogLessonNotYetSitRight(struct DogObject *dog) {
     BOOL done;
     s32 state;
 
-    done = UpdateDogLessonPose(dog, DOG_STATE_LESSON_LEARNED_SIT_RIGHT, -1, 0);
+    done = UpdateDogLessonPose(dog, DOG_STATE_LESSON_LEARNED_SIT_RIGHT, DOG_ANIM_ID_UNSET, 0);
     state = dog->mState;
     if (state >= DOG_STATE_LESSON_LEARNED_STAND && state <= DOG_STATE_LESSON_LEARNED_BELLY_UP_RIGHT) {
         return;
@@ -114,7 +114,7 @@ void UpdateDogLessonNotYetDown(struct DogObject *dog) {
     BOOL done;
     s32 state;
 
-    done = UpdateDogLessonPose(dog, DOG_STATE_LESSON_LEARNED_DOWN, -1, 0);
+    done = UpdateDogLessonPose(dog, DOG_STATE_LESSON_LEARNED_DOWN, DOG_ANIM_ID_UNSET, 0);
     state = dog->mState;
     if (state >= DOG_STATE_LESSON_LEARNED_STAND && state <= DOG_STATE_LESSON_LEARNED_BELLY_UP_RIGHT) {
         return;
@@ -130,7 +130,7 @@ void UpdateDogLessonNotYetDownLeft(struct DogObject *dog) {
     BOOL done;
     s32 state;
 
-    done = UpdateDogLessonPose(dog, DOG_STATE_LESSON_LEARNED_DOWN_LEFT, -1, 0);
+    done = UpdateDogLessonPose(dog, DOG_STATE_LESSON_LEARNED_DOWN_LEFT, DOG_ANIM_ID_UNSET, 0);
     state = dog->mState;
     if (state >= DOG_STATE_LESSON_LEARNED_STAND && state <= DOG_STATE_LESSON_LEARNED_BELLY_UP_RIGHT) {
         return;
@@ -146,7 +146,7 @@ void UpdateDogLessonNotYetDownRight(struct DogObject *dog) {
     BOOL done;
     s32 state;
 
-    done = UpdateDogLessonPose(dog, DOG_STATE_LESSON_LEARNED_DOWN_RIGHT, -1, 0);
+    done = UpdateDogLessonPose(dog, DOG_STATE_LESSON_LEARNED_DOWN_RIGHT, DOG_ANIM_ID_UNSET, 0);
     state = dog->mState;
     if (state >= DOG_STATE_LESSON_LEARNED_STAND && state <= DOG_STATE_LESSON_LEARNED_BELLY_UP_RIGHT) {
         return;
@@ -162,7 +162,7 @@ void UpdateDogLessonNotYetLieLeft(struct DogObject *dog) {
     BOOL done;
     s32 state;
 
-    done = UpdateDogLessonPose(dog, DOG_STATE_LESSON_LEARNED_LIE_LEFT, 0x68, 0xe000);
+    done = UpdateDogLessonPose(dog, DOG_STATE_LESSON_LEARNED_LIE_LEFT, DOG_ANIM_LIEL_A_QUICK_BLEND, 0xe000);
     state = dog->mState;
     if (state >= DOG_STATE_LESSON_LEARNED_STAND && state <= DOG_STATE_LESSON_LEARNED_BELLY_UP_RIGHT) {
         return;
@@ -178,7 +178,7 @@ void UpdateDogLessonNotYetLieRight(struct DogObject *dog) {
     BOOL done;
     s32 state;
 
-    done = UpdateDogLessonPose(dog, DOG_STATE_LESSON_LEARNED_LIE_RIGHT, 0x69, 0x2000);
+    done = UpdateDogLessonPose(dog, DOG_STATE_LESSON_LEARNED_LIE_RIGHT, DOG_ANIM_LIER_A_QUICK_BLEND, 0x2000);
     state = dog->mState;
     if (state >= DOG_STATE_LESSON_LEARNED_STAND && state <= DOG_STATE_LESSON_LEARNED_BELLY_UP_RIGHT) {
         return;
@@ -194,7 +194,7 @@ void UpdateDogLessonNotYetSleepLeftA(struct DogObject *dog) {
     BOOL done;
     s32 state;
 
-    done = UpdateDogLessonPose(dog, DOG_STATE_LESSON_LEARNED_SLEEP_LEFT_A, -1, 0xe000);
+    done = UpdateDogLessonPose(dog, DOG_STATE_LESSON_LEARNED_SLEEP_LEFT_A, DOG_ANIM_ID_UNSET, 0xe000);
     state = dog->mState;
     if (state >= DOG_STATE_LESSON_LEARNED_STAND && state <= DOG_STATE_LESSON_LEARNED_BELLY_UP_RIGHT) {
         return;
@@ -210,7 +210,7 @@ void UpdateDogLessonNotYetSleepRightA(struct DogObject *dog) {
     BOOL done;
     s32 state;
 
-    done = UpdateDogLessonPose(dog, DOG_STATE_LESSON_LEARNED_SLEEP_RIGHT_A, -1, 0x2000);
+    done = UpdateDogLessonPose(dog, DOG_STATE_LESSON_LEARNED_SLEEP_RIGHT_A, DOG_ANIM_ID_UNSET, 0x2000);
     state = dog->mState;
     if (state >= DOG_STATE_LESSON_LEARNED_STAND && state <= DOG_STATE_LESSON_LEARNED_BELLY_UP_RIGHT) {
         return;
@@ -226,7 +226,7 @@ void UpdateDogLessonNotYetSleepLeftB(struct DogObject *dog) {
     BOOL done;
     s32 state;
 
-    done = UpdateDogLessonPose(dog, DOG_STATE_LESSON_LEARNED_SLEEP_LEFT_B, -1, 0xe000);
+    done = UpdateDogLessonPose(dog, DOG_STATE_LESSON_LEARNED_SLEEP_LEFT_B, DOG_ANIM_ID_UNSET, 0xe000);
     state = dog->mState;
     if (state >= DOG_STATE_LESSON_LEARNED_STAND && state <= DOG_STATE_LESSON_LEARNED_BELLY_UP_RIGHT) {
         return;

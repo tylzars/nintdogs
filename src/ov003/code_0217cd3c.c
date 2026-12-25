@@ -32,27 +32,29 @@ void UpdateDogFaceByCondition(struct DogObject *dog) {
     switch (condition) {
         case 5:
             dog->mWinkKind = 5;
-            PlayDogAnimWithVariants(dog, 2, 8, 0xa, 7, 0x64);
+            PlayDogAnimWithVariants(dog, 2, DOG_MOUTH_ANIM_BOW_D, DOG_MOUTH_ANIM_A_L_DOWN_BR, DOG_MOUTH_ANIM_BOW_C,
+                                    0x64);
             break;
         case 4:
             dog->mWinkKind = 2;
-            PlayDogAnimWithVariants(dog, 2, 8, 0xc, 9, 0x64);
+            PlayDogAnimWithVariants(dog, 2, DOG_MOUTH_ANIM_BOW_D, DOG_MOUTH_ANIM_MOUTH_C_OTHER_COPY,
+                                    DOG_MOUTH_ANIM_BOW_A, 0x64);
             break;
         case 3:
             dog->mWinkKind = 2;
-            PlayDogAnimWithVariants(dog, 2, 6, 7, 9, 0x64);
+            PlayDogAnimWithVariants(dog, 2, DOG_MOUTH_ANIM_BOW_B, DOG_MOUTH_ANIM_BOW_C, DOG_MOUTH_ANIM_BOW_A, 0x64);
             break;
         case 2:
             dog->mWinkKind = 1;
-            PlayDogAnimWithVariants(dog, 2, 6, 7, 9, 0x64);
+            PlayDogAnimWithVariants(dog, 2, DOG_MOUTH_ANIM_BOW_B, DOG_MOUTH_ANIM_BOW_C, DOG_MOUTH_ANIM_BOW_A, 0x64);
             break;
         case 1:
             dog->mWinkKind = 0;
-            PlayDogAnimWithVariants(dog, 2, 6, 7, 9, 0x64);
+            PlayDogAnimWithVariants(dog, 2, DOG_MOUTH_ANIM_BOW_B, DOG_MOUTH_ANIM_BOW_C, DOG_MOUTH_ANIM_BOW_A, 0x64);
             break;
         case 0:
             dog->mWinkKind = 0;
-            PlayDogAnimWithVariants(dog, 2, 6, 7, 9, 0x64);
+            PlayDogAnimWithVariants(dog, 2, DOG_MOUTH_ANIM_BOW_B, DOG_MOUTH_ANIM_BOW_C, DOG_MOUTH_ANIM_BOW_A, 0x64);
             break;
         default:
             break;

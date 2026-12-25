@@ -1,8 +1,9 @@
 #include "ov003/code_02169cd8.h"
 #include "main/code_020208f4.h"
+#include "code_02006fd8.h"
 
 void EnterDogTouchChestLieLeft(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x70;
+    dog->mNextAnimIds[0] = DOG_ANIM_LIEL_A;
     dog->mLookMode = 9;
     dog->mSwingKind = 9;
     dog->mWinkKind = 3;
@@ -13,7 +14,7 @@ void EnterDogTouchChestLieLeft(struct DogObject *dog) {
 }
 
 void EnterDogTouchChestLieRight(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x71;
+    dog->mNextAnimIds[0] = DOG_ANIM_LIER_A;
     dog->mLookMode = 9;
     dog->mSwingKind = 9;
     dog->mWinkKind = 3;
@@ -24,7 +25,7 @@ void EnterDogTouchChestLieRight(struct DogObject *dog) {
 }
 
 void EnterDogTouchChestBellyUpLeft(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x18b;
+    dog->mNextAnimIds[0] = DOG_ANIM_AOML_A;
     dog->mLookMode = 0x11;
     dog->mSwingKind = 9;
     dog->mWinkKind = 3;
@@ -35,7 +36,7 @@ void EnterDogTouchChestBellyUpLeft(struct DogObject *dog) {
 }
 
 void EnterDogTouchChestBellyUpRight(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x18c;
+    dog->mNextAnimIds[0] = DOG_ANIM_AOMR_A;
     dog->mLookMode = 0x11;
     dog->mSwingKind = 9;
     dog->mWinkKind = 3;
@@ -46,8 +47,8 @@ void EnterDogTouchChestBellyUpRight(struct DogObject *dog) {
 }
 
 void EnterDogTouchWaistStand(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 1;
-    dog->mNextAnimIds[1] = 0x30;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A_SLOW_BLEND;
+    dog->mNextAnimIds[1] = DOG_SUB_ANIM_BOW_A_QUICK_BLEND;
     dog->mLookMode = 9;
     dog->mSwingKind = 9;
     dog->mWinkKind = 3;
@@ -57,8 +58,8 @@ void EnterDogTouchWaistStand(struct DogObject *dog) {
 }
 
 void EnterDogTouchWaistStandA(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x1a;
-    dog->mNextAnimIds[1] = 0x30;
+    dog->mNextAnimIds[0] = DOG_ANIM_STAND_A_SLOW_BLEND;
+    dog->mNextAnimIds[1] = DOG_SUB_ANIM_BOW_A_QUICK_BLEND;
     dog->mLookMode = 9;
     dog->mSwingKind = 9;
     dog->mWinkKind = 3;
@@ -69,7 +70,7 @@ void EnterDogTouchWaistStandA(struct DogObject *dog) {
 }
 
 void EnterDogTouchWaistStandBToStand(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x218;
+    dog->mNextAnimIds[0] = DOG_ANIM_STAND_ST_D_REVERSE;
     dog->mSwingKind = 9;
     dog->mWinkKind = 4;
     SetDogSlowTurnMotion(dog);
@@ -78,8 +79,8 @@ void EnterDogTouchWaistStandBToStand(struct DogObject *dog) {
 }
 
 void EnterDogTouchWaistSit(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x2a;
-    dog->mNextAnimIds[1] = 0x30;
+    dog->mNextAnimIds[0] = DOG_ANIM_SIT_A_SLOW_BLEND;
+    dog->mNextAnimIds[1] = DOG_SUB_ANIM_BOW_A_QUICK_BLEND;
     dog->mLookMode = 9;
     dog->mSwingKind = 9;
     dog->mWinkKind = 3;
@@ -91,8 +92,8 @@ void EnterDogTouchWaistSit(struct DogObject *dog) {
 }
 
 void EnterDogTouchWaistDown(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x4f;
-    dog->mNextAnimIds[1] = 0x30;
+    dog->mNextAnimIds[0] = DOG_ANIM_DOWN_A;
+    dog->mNextAnimIds[1] = DOG_SUB_ANIM_BOW_A_QUICK_BLEND;
     dog->mLookMode = 9;
     dog->mSwingKind = 9;
     dog->mWinkKind = 3;
@@ -103,7 +104,7 @@ void EnterDogTouchWaistDown(struct DogObject *dog) {
 }
 
 void EnterDogTouchWaistLieLeft(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x70;
+    dog->mNextAnimIds[0] = DOG_ANIM_LIEL_A;
     dog->mSwingKind = 9;
     dog->mWinkKind = 3;
     SetDogSlowTurnMotion(dog);
@@ -113,7 +114,7 @@ void EnterDogTouchWaistLieLeft(struct DogObject *dog) {
 }
 
 void EnterDogTouchWaistLieRight(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x71;
+    dog->mNextAnimIds[0] = DOG_ANIM_LIER_A;
     dog->mSwingKind = 9;
     dog->mWinkKind = 3;
     SetDogSlowTurnMotion(dog);
@@ -123,7 +124,7 @@ void EnterDogTouchWaistLieRight(struct DogObject *dog) {
 }
 
 void EnterDogTouchWaistBellyUpLeft(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x18b;
+    dog->mNextAnimIds[0] = DOG_ANIM_AOML_A;
     dog->mSwingKind = 9;
     dog->mWinkKind = 3;
     SetDogSlowTurnMotion(dog);
@@ -133,7 +134,7 @@ void EnterDogTouchWaistBellyUpLeft(struct DogObject *dog) {
 }
 
 void EnterDogTouchWaistBellyUpRight(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x18c;
+    dog->mNextAnimIds[0] = DOG_ANIM_AOMR_A;
     dog->mSwingKind = 9;
     dog->mWinkKind = 3;
     SetDogSlowTurnMotion(dog);
@@ -143,7 +144,7 @@ void EnterDogTouchWaistBellyUpRight(struct DogObject *dog) {
 }
 
 void EnterDogEatFromTouchStand(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 1;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A_SLOW_BLEND;
     dog->mLookMode = 9;
     dog->mSwingKind = 9;
     SetDogSlowTurnMotion(dog);
@@ -152,7 +153,7 @@ void EnterDogEatFromTouchStand(struct DogObject *dog) {
 }
 
 void EnterDogEatFromTouchStandA(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x1a;
+    dog->mNextAnimIds[0] = DOG_ANIM_STAND_A_SLOW_BLEND;
     dog->mSwingKind = 9;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
@@ -160,7 +161,7 @@ void EnterDogEatFromTouchStandA(struct DogObject *dog) {
 }
 
 void EnterDogEatFromTouchStandB(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x1c;
+    dog->mNextAnimIds[0] = DOG_ANIM_STAND_B_SLOW_BLEND;
     dog->mSwingKind = 9;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
@@ -168,7 +169,7 @@ void EnterDogEatFromTouchStandB(struct DogObject *dog) {
 }
 
 void EnterDogEatFromTouchSit(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x2a;
+    dog->mNextAnimIds[0] = DOG_ANIM_SIT_A_SLOW_BLEND;
     dog->mLookMode = 9;
     dog->mSwingKind = 9;
     SetDogSlowTurnMotion(dog);
@@ -177,7 +178,7 @@ void EnterDogEatFromTouchSit(struct DogObject *dog) {
 }
 
 void EnterDogEatFromTouchDown(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x4f;
+    dog->mNextAnimIds[0] = DOG_ANIM_DOWN_A;
     dog->mLookMode = 9;
     dog->mSwingKind = 9;
     SetDogSlowTurnMotion(dog);
@@ -186,7 +187,7 @@ void EnterDogEatFromTouchDown(struct DogObject *dog) {
 }
 
 void EnterDogEatFromTouchLieLeft(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x70;
+    dog->mNextAnimIds[0] = DOG_ANIM_LIEL_A;
     dog->mLookMode = 9;
     dog->mSwingKind = 9;
     SetDogSlowTurnMotion(dog);
@@ -195,7 +196,7 @@ void EnterDogEatFromTouchLieLeft(struct DogObject *dog) {
 }
 
 void EnterDogEatFromTouchLieRight(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x71;
+    dog->mNextAnimIds[0] = DOG_ANIM_LIER_A;
     dog->mLookMode = 9;
     dog->mSwingKind = 9;
     SetDogSlowTurnMotion(dog);
@@ -204,7 +205,7 @@ void EnterDogEatFromTouchLieRight(struct DogObject *dog) {
 }
 
 void EnterDogEatFromTouchBellyUpLeft(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x18b;
+    dog->mNextAnimIds[0] = DOG_ANIM_AOML_A;
     dog->mLookMode = 9;
     dog->mSwingKind = 9;
     SetDogSlowTurnMotion(dog);
@@ -213,7 +214,7 @@ void EnterDogEatFromTouchBellyUpLeft(struct DogObject *dog) {
 }
 
 void EnterDogEatFromTouchBellyUpRight(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x18c;
+    dog->mNextAnimIds[0] = DOG_ANIM_AOMR_A;
     dog->mLookMode = 9;
     dog->mSwingKind = 9;
     SetDogSlowTurnMotion(dog);

@@ -1,15 +1,17 @@
 #include "ov003/code_0216e3b0.h"
 #include "main/code_020208f4.h"
 #include "main/code_020f83fc.h"
+#include "main/code_020dbb00.h"
+#include "code_02006fd8.h"
 
 void EnterDogTargetPlacedItem(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
 void EnterDogTargetHeldItem(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
     dog->mItemGripFlags |= 1;
@@ -18,8 +20,8 @@ void EnterDogTargetHeldItem(struct DogObject *dog) {
 void EnterDogBringItemWalk(struct DogObject *dog) {
     s32 fieldMode;
 
-    dog->mNextAnimIds[0] = 0x11;
-    dog->mNextAnimIds[2] = 1;
+    dog->mNextAnimIds[0] = DOG_ANIM_WALK_A;
+    dog->mNextAnimIds[2] = DOG_MOUTH_ANIM_MOUTH_A_STILL;
     dog->mLookMode = 5;
     dog->mSwingKind = 1;
     SetDogWalkMotion(dog);
@@ -36,8 +38,8 @@ void EnterDogBringItemWalk(struct DogObject *dog) {
 void EnterDogBringItemTrot(struct DogObject *dog) {
     s32 fieldMode;
 
-    dog->mNextAnimIds[0] = 0x12;
-    dog->mNextAnimIds[2] = 1;
+    dog->mNextAnimIds[0] = DOG_ANIM_TROT_A;
+    dog->mNextAnimIds[2] = DOG_MOUTH_ANIM_MOUTH_A_STILL;
     dog->mLookMode = 5;
     dog->mSwingKind = 1;
     SetDogTrotMotion(dog);
@@ -54,8 +56,8 @@ void EnterDogBringItemTrot(struct DogObject *dog) {
 void EnterDogBringItemRunA(struct DogObject *dog) {
     s32 fieldMode;
 
-    dog->mNextAnimIds[0] = 0x13;
-    dog->mNextAnimIds[2] = 1;
+    dog->mNextAnimIds[0] = DOG_ANIM_RUN_A;
+    dog->mNextAnimIds[2] = DOG_MOUTH_ANIM_MOUTH_A_STILL;
     dog->mLookMode = 5;
     dog->mSwingKind = 1;
     SetDogRunAMotion(dog);
@@ -72,8 +74,8 @@ void EnterDogBringItemRunA(struct DogObject *dog) {
 void EnterDogBringItemRunD(struct DogObject *dog) {
     s32 fieldMode;
 
-    dog->mNextAnimIds[0] = 0x14;
-    dog->mNextAnimIds[2] = 1;
+    dog->mNextAnimIds[0] = DOG_ANIM_RUN_D;
+    dog->mNextAnimIds[2] = DOG_MOUTH_ANIM_MOUTH_A_STILL;
     dog->mLookMode = 5;
     dog->mSwingKind = 1;
     SetDogRunDMotion(dog);
@@ -90,8 +92,8 @@ void EnterDogBringItemRunD(struct DogObject *dog) {
 void EnterDogBringItemRunB(struct DogObject *dog) {
     s32 fieldMode;
 
-    dog->mNextAnimIds[0] = 0x15;
-    dog->mNextAnimIds[2] = 1;
+    dog->mNextAnimIds[0] = DOG_ANIM_RUN_B;
+    dog->mNextAnimIds[2] = DOG_MOUTH_ANIM_MOUTH_A_STILL;
     dog->mLookMode = 5;
     dog->mSwingKind = 1;
     SetDogRunBMotion(dog);
@@ -108,8 +110,8 @@ void EnterDogBringItemRunB(struct DogObject *dog) {
 void EnterDogBringItemRunC(struct DogObject *dog) {
     s32 fieldMode;
 
-    dog->mNextAnimIds[0] = 0x16;
-    dog->mNextAnimIds[2] = 1;
+    dog->mNextAnimIds[0] = DOG_ANIM_RUN_C;
+    dog->mNextAnimIds[2] = DOG_MOUTH_ANIM_MOUTH_A_STILL;
     dog->mLookMode = 5;
     dog->mSwingKind = 1;
     SetDogRunCMotion(dog);
@@ -124,7 +126,7 @@ void EnterDogBringItemRunC(struct DogObject *dog) {
 }
 
 void EnterDogChaseItemWalk(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x11;
+    dog->mNextAnimIds[0] = DOG_ANIM_WALK_A;
     dog->mLookMode = 5;
     dog->mSwingKind = 1;
     SetDogWalkMotion(dog);
@@ -133,7 +135,7 @@ void EnterDogChaseItemWalk(struct DogObject *dog) {
 }
 
 void EnterDogChaseItemTrot(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x12;
+    dog->mNextAnimIds[0] = DOG_ANIM_TROT_A;
     dog->mLookMode = 5;
     dog->mSwingKind = 1;
     SetDogTrotMotion(dog);
@@ -142,7 +144,7 @@ void EnterDogChaseItemTrot(struct DogObject *dog) {
 }
 
 void EnterDogChaseItemRunA(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x13;
+    dog->mNextAnimIds[0] = DOG_ANIM_RUN_A;
     dog->mLookMode = 5;
     dog->mSwingKind = 1;
     SetDogRunAMotion(dog);
@@ -151,7 +153,7 @@ void EnterDogChaseItemRunA(struct DogObject *dog) {
 }
 
 void EnterDogChaseItemRunD(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x14;
+    dog->mNextAnimIds[0] = DOG_ANIM_RUN_D;
     dog->mLookMode = 5;
     dog->mSwingKind = 1;
     SetDogRunDMotion(dog);

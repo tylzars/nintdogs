@@ -32,13 +32,13 @@ static inline void UpdateDogTrickBellyUpK_inline(struct DogObject *dog, s32 angl
     animId = dog->mNextAnimIds[0];
     isEndAnimStarted = FALSE;
     switch (animId) {
-        case 0x191:
-        case 0x192:
+        case DOG_ANIM_AOML_K:
+        case DOG_ANIM_AOMR_K:
             if (IsDogAnimAtEnd(dog)) {
-                SetDogNextAnim(dog, 0, 0x193);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x193);
             }
             break;
-        case 0x193:
+        case DOG_ANIM_WAIT_A_QUICKEST_BLEND:
             if (IsDogAnimFrameAtLeast(dog, 1)) {
                 isEndAnimStarted = TRUE;
             }

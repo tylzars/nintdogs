@@ -1254,7 +1254,7 @@ void UpdateDogChaseItemState(struct DogObject *dog) {
         if (item->mStatus.mFreeFrames > 0xfa || distanceSq < GetDogSkill(dog, 1) * 0x19a + 0x384000) {
             SetDogBaseAnimByScore(dog, GetDogSkill(dog, 1));
         } else {
-            dog->mBaseAnimId = 0x11;
+            dog->mBaseAnimId = DOG_ANIM_WALK_A;
         }
     }
     if (TryStartDogAction(dog, 0, TRUE)) {
@@ -1653,30 +1653,30 @@ void UpdateDogCallPartner(struct DogObject *dog) {
         GetDogHeadPos(otherDog, &dog->mLookTargetPos);
         animId = dog->mNextAnimIds[0];
         switch (animId) {
-            case 0x17e:
+            case DOG_ANIM_CALL_ST:
                 SetDogMoveTargetToPos(dog);
                 dog->mFaceTargetPos = dog->mLookTargetPos;
                 if (IsDogAnimFrameAtMost(dog, 0xd)) {
                     UpdateDogWalkToTarget(dog, 0x300);
                 }
                 if (IsDogAnimAtEnd(dog)) {
-                    SetDogNextAnim(dog, 0, 0x17f);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x17f);
                 }
                 break;
-            case 0x17f:
+            case DOG_ANIM_CALL_A:
                 if (PickRandomBelow_inline(0x14) == 0) {
-                    SetDogNextAnim(dog, 0, 0x182);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x182);
                     SetDogTurnMotion200(dog);
                 }
                 break;
-            case 0x182:
+            case DOG_ANIM_CALL_D:
                 SetDogMoveTargetToPos(dog);
                 dog->mFaceTargetPos = dog->mLookTargetPos;
                 if (IsDogAnimFrameAtLeast(dog, 0x14) && IsDogAnimFrameAtMost(dog, 0x28)) {
                     UpdateDogWalkToTarget(dog, 0x300);
                 }
                 if (IsDogAnimAtEnd(dog)) {
-                    SetDogNextAnim(dog, 0, 0x17f);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x17f);
                     SetDogTurnMotion1C0DecayCD0(dog);
                 }
                 break;
@@ -2467,7 +2467,7 @@ void UpdateDogCatchSit(struct DogObject *dog) {
         if (itemState == 3) {
             dog->mFaceTargetPos = cameraPos;
         } else {
-            if (dog->mNextAnimIds[2] != 1) {
+            if (dog->mNextAnimIds[2] != DOG_MOUTH_ANIM_MOUTH_A_STILL) {
                 velocity = item->mMotion.mVelocity;
                 VEC_Subtract(&dog->mHeadPos, &itemPos, &toJoint);
                 deltaZ = toJoint.z;
@@ -2493,7 +2493,7 @@ void UpdateDogCatchSit(struct DogObject *dog) {
                 }
             }
             dog->mFaceTargetPos = itemPos;
-            SetDogNextAnim(dog, 2, 1);
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 1);
             isItemLow = itemPos.y < 0x800;
         }
         UpdateDogWalkToTarget(dog, 0x392);
@@ -2638,7 +2638,7 @@ void UpdateDogEatTreat(struct DogObject *dog) {
     if (stateFrames == 0x32) {
         DeleteDogEmitterByResource(dog, 0x6a, 3);
         DeleteDogEmitterByResource(dog, 0x6b, 3);
-        SetDogNextAnim(dog, 2, 0x14);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 0x14);
         dog->mWinkKind = 4;
         RewardDogCommandedTrick(dog, 0);
         return;
@@ -2934,8 +2934,8 @@ void UpdateDogNearItemWalkBackward(struct DogObject *dog) {
                 dog->mStep = 0;
                 speedSize = GetDogBodySize(dog);
                 dog->mSpeed = MUL_FIXED12_ROUNDED(speedSize, -0x4c);
-                SetDogNextAnim(dog, 0, 0x8e);
-                SetDogNextAnim(dog, 1, 0);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x8e);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0);
                 dog->mLookMode = 2;
                 dog->mPushPriority = 1;
             }
@@ -2945,8 +2945,8 @@ void UpdateDogNearItemWalkBackward(struct DogObject *dog) {
             if (frontDistanceSquared > MUL_FIXED12_ROUNDED_S64(farRange, farSize)) {
                 dog->mStep = 1;
                 dog->mSpeed = 0;
-                SetDogNextAnim(dog, 0, 0);
-                SetDogNextAnim(dog, 1, 1);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 1);
                 dog->mLookMode = 0;
                 dog->mPushPriority = 2;
             }
@@ -2998,7 +2998,7 @@ void UpdateDogNearItemWalkPull(struct DogObject *dog) {
             farSize = GetDogBodySize(dog);
             if (frontDistanceSquared > MUL_FIXED12_ROUNDED(farRange, farSize)) {
                 dog->mStep = 0;
-                SetDogNextAnim(dog, 0, 0x11);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x11);
                 SetDogWalkMotion(dog);
                 dog->mPushPriority = 1;
             }
@@ -3007,7 +3007,7 @@ void UpdateDogNearItemWalkPull(struct DogObject *dog) {
             nearSize = GetDogBodySize(dog);
             if (frontDistanceSquared < MUL_FIXED12_ROUNDED(nearRange, nearSize)) {
                 dog->mStep = 1;
-                SetDogNextAnim(dog, 0, 0);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0);
                 SetDogTurnMotion(dog);
                 dog->mPushPriority = 2;
             }
@@ -3057,7 +3057,7 @@ void UpdateDogFollowItemState(struct DogObject *dog, s32 nearAnimId) {
             farSize = GetDogBodySize(dog);
             if (frontDistanceSquared > MUL_FIXED12_ROUNDED(farRange, farSize)) {
                 dog->mStep = 0;
-                SetDogNextAnim(dog, 0, 0x11);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x11);
                 SetDogWalkMotion(dog);
                 dog->mPushPriority = 1;
             }
@@ -3066,7 +3066,7 @@ void UpdateDogFollowItemState(struct DogObject *dog, s32 nearAnimId) {
             nearSize = GetDogBodySize(dog);
             if (frontDistanceSquared < MUL_FIXED12_ROUNDED(nearRange, nearSize)) {
                 dog->mStep = 1;
-                SetDogNextAnim(dog, 0, nearAnimId);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, nearAnimId);
                 SetDogTurnMotion(dog);
                 dog->mPushPriority = 2;
             }
@@ -3100,11 +3100,11 @@ void UpdateDogFollowItemState(struct DogObject *dog, s32 nearAnimId) {
 u16 gDogKindHoldFrameCounts[10] = {0xb4, 0xb4, 0x3c, 0x78, 0x3c, 0xf0, 0xf0, 0xb4, 0xb4, 0};
 
 void UpdateDogNearItemWalkHopRight(struct DogObject *dog) {
-    UpdateDogFollowItemState(dog, 0x154);
+    UpdateDogFollowItemState(dog, DOG_ANIM_HOPR_E);
 }
 
 void UpdateDogNearItemWalkHopLeft(struct DogObject *dog) {
-    UpdateDogFollowItemState(dog, 0x155);
+    UpdateDogFollowItemState(dog, DOG_ANIM_HOPL_E);
 }
 
 // Walks around the target item.
@@ -3296,10 +3296,10 @@ void UpdateDogBringItemAwaitTouch(struct DogObject *dog) {
                 StartDogPetEffect(dog, dog->mDogIndex, 0, -1, FALSE);
             }
         } else if (dog->mStep == 0) {
-            SetDogNextAnim(dog, 1, 0x30);
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0x30);
             dog->mWinkKind = 3;
         } else {
-            SetDogNextAnim(dog, 1, 0);
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0);
             dog->mWinkKind = 0;
         }
     }
@@ -4147,8 +4147,8 @@ void UpdateDogRopeItemState(struct DogObject *dog, BOOL skipsEvent33, s32 waitAn
         AddScaledVec3(TO_FIXED12(-0xe - (s16) GetFrontDogOrder(gDogFieldControl, dog->mDogIndex) * 6), &backAxis,
                       &dog->mFaceTargetPos, &dog->mMoveTargetPos);
         UpdateDogWalkToTarget(dog, 0x392);
-        if (waitAnimId != -1 && dog->mMoveState == 0) {
-            SetDogNextAnim(dog, 0, waitAnimId);
+        if (waitAnimId != DOG_ANIM_ID_UNSET && dog->mMoveState == 0) {
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, waitAnimId);
             SetDogTurnMotion(dog);
             dog->mSwingKind = 1;
             dog->mStep++;
@@ -4164,7 +4164,7 @@ void UpdateDogRopeItemState(struct DogObject *dog, BOOL skipsEvent33, s32 waitAn
             GetRopeItemPoint1Pos(item, &dog->mLookTargetPos);
         }
     }
-    if (waitAnimId == -1 && dog->mPendingEventKind == 0x20) {
+    if (waitAnimId == DOG_ANIM_ID_UNSET && dog->mPendingEventKind == 0x20) {
         dog->mPendingEventKind = 0;
     }
     dog->mStateCounter++;
@@ -4172,7 +4172,7 @@ void UpdateDogRopeItemState(struct DogObject *dog, BOOL skipsEvent33, s32 waitAn
         RemoveDogFromFrontRow(dog);
         return;
     }
-    if (waitAnimId != -1 && dog->mPendingEventKind == 0x20) {
+    if (waitAnimId != DOG_ANIM_ID_UNSET && dog->mPendingEventKind == 0x20) {
         ProcessDogEvent32(dog);
         dog->mPendingEventKind = 0;
         return;
@@ -4183,7 +4183,7 @@ void UpdateDogRopeItemState(struct DogObject *dog, BOOL skipsEvent33, s32 waitAn
         RemoveDogFromFrontRow(dog);
         return;
     }
-    if (waitAnimId != -1 && !skipsEvent33) {
+    if (waitAnimId != DOG_ANIM_ID_UNSET && !skipsEvent33) {
         return;
     }
     if (!IsDogAnimAtEnd(dog)) {
@@ -4193,11 +4193,11 @@ void UpdateDogRopeItemState(struct DogObject *dog, BOOL skipsEvent33, s32 waitAn
 }
 
 void UpdateDogRopeItemRunHopRight(struct DogObject *dog) {
-    UpdateDogRopeItemState(dog, FALSE, 0x171);
+    UpdateDogRopeItemState(dog, FALSE, DOG_ANIM_HOPR_E_TURNING);
 }
 
 void UpdateDogRopeItemRunHopLeft(struct DogObject *dog) {
-    UpdateDogRopeItemState(dog, FALSE, 0x172);
+    UpdateDogRopeItemState(dog, FALSE, DOG_ANIM_HOPL_E_TURNING);
 }
 
 struct DogQueueGaitTable gDogQueueGaitLevels = {{{0, 0, 1, 2, 3}}};
@@ -4232,7 +4232,7 @@ void UpdateDogRopeItemJumpA(struct DogObject *dog) {
     velocityZ = dog->mVelocity.z;
     otherFactor = dog->mCurrentDecayFactor;
     dog->mVelocity.z = MUL_FIXED12_ROUNDED(velocityZ, otherFactor);
-    UpdateDogRopeItemState(dog, FALSE, -1);
+    UpdateDogRopeItemState(dog, FALSE, DOG_ANIM_ID_UNSET);
 }
 
 void UpdateDogRopeItemHopH(struct DogObject *dog) {
@@ -4247,19 +4247,19 @@ void UpdateDogRopeItemHopH(struct DogObject *dog) {
     velocityZ = dog->mVelocity.z;
     otherFactor = dog->mCurrentDecayFactor;
     dog->mVelocity.z = MUL_FIXED12_ROUNDED(velocityZ, otherFactor);
-    UpdateDogRopeItemState(dog, FALSE, -1);
+    UpdateDogRopeItemState(dog, FALSE, DOG_ANIM_ID_UNSET);
 }
 
 void UpdateDogRopeItemHopA(struct DogObject *dog) {
-    UpdateDogRopeItemState(dog, FALSE, -1);
+    UpdateDogRopeItemState(dog, FALSE, DOG_ANIM_ID_UNSET);
 }
 
 void UpdateDogRopeItemHopSide(struct DogObject *dog) {
-    UpdateDogRopeItemState(dog, FALSE, -1);
+    UpdateDogRopeItemState(dog, FALSE, DOG_ANIM_ID_UNSET);
 }
 
 void UpdateDogRopeItemCrawlStart(struct DogObject *dog) {
-    UpdateDogRopeItemState(dog, FALSE, -1);
+    UpdateDogRopeItemState(dog, FALSE, DOG_ANIM_ID_UNSET);
 }
 
 void UpdateDogRopeItemSlipA(struct DogObject *dog) {
@@ -4309,11 +4309,11 @@ void UpdateDogRopeItemSlipEnd(struct DogObject *dog) {
 }
 
 void UpdateDogRopeItemStepLeft(struct DogObject *dog) {
-    UpdateDogRopeItemState(dog, TRUE, 0x171);
+    UpdateDogRopeItemState(dog, TRUE, DOG_ANIM_HOPR_E_TURNING);
 }
 
 void UpdateDogRopeItemStepRight(struct DogObject *dog) {
-    UpdateDogRopeItemState(dog, TRUE, 0x172);
+    UpdateDogRopeItemState(dog, TRUE, DOG_ANIM_HOPL_E_TURNING);
 }
 
 void UpdateDogRopeItemRunToCamera(struct DogObject *dog) {
@@ -4405,7 +4405,7 @@ void UpdateDogSitSingNotes(struct DogObject *dog) {
     }
     animId = dog->mNextAnimIds[0];
     switch (animId) {
-        case 0x14d:
+        case DOG_ANIM_SIT_A_QUICK_BLEND:
             if (dog->mPendingEventKind == 0x22) {
                 dog->mStateValue = PickRandomBelow_inline(0x1388) - GetDogDriftStatFrom5(dog, 2) >> 7;
                 dog->mStep = dog->mStateValue;
@@ -4418,33 +4418,33 @@ void UpdateDogSitSingNotes(struct DogObject *dog) {
             if (timer > 0 && (dog->mStep = timer - 1) == 0) {
                 roll = dog->mStateValue;
                 if (roll < 0xa) {
-                    SetDogNextAnim(dog, 0, 0x10e);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x10e);
                     dog->mLookMode = 0;
                     dog->mStep = 5;
                     dog->mStateValue = 0x11;
                 } else if (roll < 0x14) {
-                    SetDogNextAnim(dog, 0, 0x10f);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x10f);
                     dog->mLookMode = 0;
                     dog->mStep = 0xa;
                     dog->mStateValue = 0x11;
                 } else {
-                    SetDogNextAnim(dog, 0, 0x110);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x110);
                     dog->mLookMode = 0;
                     dog->mStep = 0xf;
                     dog->mStateValue = 0x12;
                 }
             }
             break;
-        case 0x10e:
-        case 0x10f:
-        case 0x110:
+        case DOG_ANIM_BOW_F:
+        case DOG_ANIM_BOW_G:
+        case DOG_ANIM_BOW_H:
             dog->mPendingEventKind = 0;
             if (IsDogAnimFrame(dog, (s16) dog->mStep)) {
                 PlayDogSoundPitch(&dog->mSound, dog->mStateValue, dog->mEventValue);
                 AddDogDriftStatFrom5(dog, 2, 0x32);
             }
             if (IsDogAnimAtEnd(dog)) {
-                SetDogNextAnim(dog, 0, 0x14d);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x14d);
                 dog->mLookMode = 5;
                 dog->mStep = 0;
                 dog->mStateValue = 0;

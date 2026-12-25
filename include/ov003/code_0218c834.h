@@ -187,7 +187,7 @@ static inline BOOL TryDogHeldItemEvent_inline(struct DogObject *dog) {
 
     item = GetDogHeldItem(dog);
     if (item != NULL) {
-        SetDogNextAnim(dog, 2, 1);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 1);
         itemState = item->mStatus.mState;
         switch (itemState) {
             case 4:
@@ -212,7 +212,7 @@ static inline void UpdateDogTimedPoseWaitState_inline(struct DogObject *dog, s32
     BOOL timedOut;
 
     if (dog->mStateFrames == 0x50) {
-        SetDogNextAnim(dog, 1, 0);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0);
     }
     timedOut = dog->mStateFrames > 0x64;
     UpdateDogPoseWaitState(dog, pose, touchMask, FALSE, timedOut);

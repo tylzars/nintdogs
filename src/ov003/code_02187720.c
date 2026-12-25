@@ -92,13 +92,13 @@ void UpdateDogTouchWaistLieLeft(struct DogObject *dog) {
     VEC_Subtract(offsetPtr, &dog->mChestPos, offsetPtr);
     UpdateDogTouchedPose(dog, 5, 0x57, dog->mWaistTailOffsetPos, 0x14d2, 2);
     if (dog->mCounters.mTouchMoveLevel > 0x28) {
-        SetDogNextAnim(dog, 0, 0x74);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x74);
         return;
     }
     if (dog->mPrevState != DOG_STATE_TOUCH_CHEST_LIE_LEFT) {
         return;
     }
-    SetDogNextAnim(dog, 0, 0x72);
+    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x72);
 }
 
 void UpdateDogTouchWaistLieRight(struct DogObject *dog) {
@@ -110,13 +110,13 @@ void UpdateDogTouchWaistLieRight(struct DogObject *dog) {
     VEC_Subtract(offsetPtr, &dog->mChestPos, offsetPtr);
     UpdateDogTouchedPose(dog, 6, 0x2f, dog->mWaistTailOffsetPos, 0x14d2, 2);
     if (dog->mCounters.mTouchMoveLevel > 0x28) {
-        SetDogNextAnim(dog, 0, 0x75);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x75);
         return;
     }
     if (dog->mPrevState != DOG_STATE_TOUCH_CHEST_LIE_RIGHT) {
         return;
     }
-    SetDogNextAnim(dog, 0, 0x73);
+    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x73);
 }
 
 void UpdateDogTouchWaistBellyUpLeft(struct DogObject *dog) {
@@ -128,13 +128,13 @@ void UpdateDogTouchWaistBellyUpLeft(struct DogObject *dog) {
     VEC_Subtract(offsetPtr, &dog->mChestPos, offsetPtr);
     UpdateDogTouchedPose(dog, 7, 0x7f, dog->mWaistTailOffsetPos, 0x14d2, 2);
     if (dog->mCounters.mTouchMoveLevel > 0x1e) {
-        SetDogNextAnim(dog, 0, 0x18f);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x18f);
         return;
     }
     if (dog->mPrevState != DOG_STATE_TOUCH_CHEST_BELLY_UP_LEFT) {
         return;
     }
-    SetDogNextAnim(dog, 0, 0x18d);
+    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x18d);
 }
 
 void UpdateDogTouchWaistBellyUpRight(struct DogObject *dog) {
@@ -146,13 +146,13 @@ void UpdateDogTouchWaistBellyUpRight(struct DogObject *dog) {
     VEC_Subtract(offsetPtr, &dog->mChestPos, offsetPtr);
     UpdateDogTouchedPose(dog, 8, 0x7f, dog->mWaistTailOffsetPos, 0x14d2, 2);
     if (dog->mCounters.mTouchMoveLevel > 0x1e) {
-        SetDogNextAnim(dog, 0, 0x190);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x190);
         return;
     }
     if (dog->mPrevState != DOG_STATE_TOUCH_CHEST_BELLY_UP_RIGHT) {
         return;
     }
-    SetDogNextAnim(dog, 0, 0x18e);
+    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x18e);
 }
 
 void UpdateDogEatFromTouch(struct DogObject *dog, s32 pose) {
@@ -174,7 +174,7 @@ void UpdateDogEatFromTouch(struct DogObject *dog, s32 pose) {
         }
         if (dog->mStateValue == 0x28) {
             DeleteDogEmitterByResource(dog, 0x77, 3);
-            SetDogNextAnim(dog, 2, 0x14);
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 0x14);
         }
         isDone = dog->mStateValue == 0;
     } else {
@@ -204,7 +204,7 @@ void UpdateDogEatFromTouch(struct DogObject *dog, s32 pose) {
             }
             StopDogPetOrTouchEffect();
             CreateDogSizedEmitter(dog, 0x77, 3, NULL, 1);
-            SetDogNextAnim(dog, 2, 0xd);
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 0xd);
             dog->mStateValue = 0x5a;
             isDone = 0;
         } else if ((gFieldControl->mTouch.mFlags & 1) == 0) {

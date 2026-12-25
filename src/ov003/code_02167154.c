@@ -1,9 +1,10 @@
 #include "ov003/code_02167154.h"
 #include "main/code_020208f4.h"
 #include "code_020a54c0.h"
+#include "code_02006fd8.h"
 
 void EnterDogRightPawHeldLieRight(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x71;
+    dog->mNextAnimIds[0] = DOG_ANIM_LIER_A;
     dog->mAimModes[1] = 3;
     SetDogTurnMotion120(dog);
     SetDogWideCollisionPriority3(dog);
@@ -11,7 +12,7 @@ void EnterDogRightPawHeldLieRight(struct DogObject *dog) {
 }
 
 void EnterDogRightPawHeldBellyUpLeft(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x1da;
+    dog->mNextAnimIds[0] = DOG_ANIM_OTELRH_F;
     dog->mAimModes[1] = 3;
     SetDogTurnMotion120(dog);
     SetDogWideCollisionPriority3(dog);
@@ -19,7 +20,7 @@ void EnterDogRightPawHeldBellyUpLeft(struct DogObject *dog) {
 }
 
 void EnterDogRightPawHeldBellyUpRight(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x1dc;
+    dog->mNextAnimIds[0] = DOG_ANIM_OTERRH_F;
     dog->mAimModes[1] = 3;
     SetDogTurnMotion120(dog);
     SetDogWideCollisionPriority3(dog);
@@ -27,7 +28,7 @@ void EnterDogRightPawHeldBellyUpRight(struct DogObject *dog) {
 }
 
 void EnterDogTouchLeftFootStand(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x1a8;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_ALL;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     SetSettledDogTrickCandidate(dog, 0x12, 1);
@@ -35,14 +36,14 @@ void EnterDogTouchLeftFootStand(struct DogObject *dog) {
 }
 
 void EnterDogTouchLeftFootStandA(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x19;
+    dog->mNextAnimIds[0] = DOG_ANIM_STAND_A;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     RequestDogPoseCamera(dog, 1);
 }
 
 void EnterDogTouchLeftFootStandBToStand(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x218;
+    dog->mNextAnimIds[0] = DOG_ANIM_STAND_ST_D_REVERSE;
     dog->mSwingKind = 9;
     dog->mWinkKind = 4;
     SetDogSlowTurnMotion(dog);
@@ -51,28 +52,28 @@ void EnterDogTouchLeftFootStandBToStand(struct DogObject *dog) {
 }
 
 void EnterDogTouchLeftFootSit(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x27;
+    dog->mNextAnimIds[0] = DOG_ANIM_SIT_A;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     RequestDogPoseCamera(dog, 3);
 }
 
 void EnterDogTouchLeftFootDown(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x4f;
+    dog->mNextAnimIds[0] = DOG_ANIM_DOWN_A;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     RequestDogPoseCamera(dog, 4);
 }
 
 void EnterDogTouchLeftFootLieLeft(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x70;
+    dog->mNextAnimIds[0] = DOG_ANIM_LIEL_A;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     RequestDogPoseCamera(dog, 5);
 }
 
 void EnterDogTouchLeftFootLieRight(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x1d0;
+    dog->mNextAnimIds[0] = DOG_ANIM_LIER_ALL;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     SetSettledDogTrickCandidate(dog, 0x14, 1);
@@ -80,7 +81,7 @@ void EnterDogTouchLeftFootLieRight(struct DogObject *dog) {
 }
 
 void EnterDogTouchLeftFootBellyUpLeft(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x1d3;
+    dog->mNextAnimIds[0] = DOG_ANIM_AOML_L_IN_AOM_L_POSE;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     SetSettledDogTrickCandidate(dog, 0x15, 1);
@@ -88,7 +89,7 @@ void EnterDogTouchLeftFootBellyUpLeft(struct DogObject *dog) {
 }
 
 void EnterDogTouchLeftFootBellyUpRight(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x1d4;
+    dog->mNextAnimIds[0] = DOG_ANIM_AOMR_L_IN_AOM_R_POSE;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     SetSettledDogTrickCandidate(dog, 0x16, 1);
@@ -96,7 +97,7 @@ void EnterDogTouchLeftFootBellyUpRight(struct DogObject *dog) {
 }
 
 void EnterDogTouchRightFootStand(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x1a9;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_ARL;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     SetSettledDogTrickCandidate(dog, 0x12, 2);
@@ -104,14 +105,14 @@ void EnterDogTouchRightFootStand(struct DogObject *dog) {
 }
 
 void EnterDogTouchRightFootStandA(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x19;
+    dog->mNextAnimIds[0] = DOG_ANIM_STAND_A;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     RequestDogPoseCamera(dog, 1);
 }
 
 void EnterDogTouchRightFootStandBToStand(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x218;
+    dog->mNextAnimIds[0] = DOG_ANIM_STAND_ST_D_REVERSE;
     dog->mSwingKind = 9;
     dog->mWinkKind = 4;
     SetDogSlowTurnMotion(dog);
@@ -120,21 +121,21 @@ void EnterDogTouchRightFootStandBToStand(struct DogObject *dog) {
 }
 
 void EnterDogTouchRightFootSit(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x27;
+    dog->mNextAnimIds[0] = DOG_ANIM_SIT_A;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     RequestDogPoseCamera(dog, 3);
 }
 
 void EnterDogTouchRightFootDown(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x4f;
+    dog->mNextAnimIds[0] = DOG_ANIM_DOWN_A;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     RequestDogPoseCamera(dog, 4);
 }
 
 void EnterDogTouchRightFootLieLeft(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x1ce;
+    dog->mNextAnimIds[0] = DOG_ANIM_LIEL_ARL;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     SetSettledDogTrickCandidate(dog, 0x13, 1);
@@ -142,14 +143,14 @@ void EnterDogTouchRightFootLieLeft(struct DogObject *dog) {
 }
 
 void EnterDogTouchRightFootLieRight(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x71;
+    dog->mNextAnimIds[0] = DOG_ANIM_LIER_A;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     RequestDogPoseCamera(dog, 6);
 }
 
 void EnterDogTouchRightFootBellyUpLeft(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x1d3;
+    dog->mNextAnimIds[0] = DOG_ANIM_AOML_L_IN_AOM_L_POSE;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     SetSettledDogTrickCandidate(dog, 0x15, 1);
@@ -157,7 +158,7 @@ void EnterDogTouchRightFootBellyUpLeft(struct DogObject *dog) {
 }
 
 void EnterDogTouchRightFootBellyUpRight(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x1d4;
+    dog->mNextAnimIds[0] = DOG_ANIM_AOMR_L_IN_AOM_R_POSE;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     SetSettledDogTrickCandidate(dog, 0x16, 1);
@@ -165,8 +166,8 @@ void EnterDogTouchRightFootBellyUpRight(struct DogObject *dog) {
 }
 
 void EnterDogSettleBowStand(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0;
-    dog->mNextAnimIds[1] = 0x43;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
+    dog->mNextAnimIds[1] = DOG_SUB_ANIM_BOW_B;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     RequestDogPoseCamera(dog, 0);
@@ -174,8 +175,8 @@ void EnterDogSettleBowStand(struct DogObject *dog) {
 }
 
 void EnterDogSettleBowStandA(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x19;
-    dog->mNextAnimIds[1] = 1;
+    dog->mNextAnimIds[0] = DOG_ANIM_STAND_A;
+    dog->mNextAnimIds[1] = DOG_SUB_ANIM_BOW_B_SLOW_BLEND;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     RequestDogPoseCamera(dog, 1);
@@ -183,8 +184,8 @@ void EnterDogSettleBowStandA(struct DogObject *dog) {
 }
 
 void EnterDogSettleBowStandB(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x1b;
-    dog->mNextAnimIds[1] = 1;
+    dog->mNextAnimIds[0] = DOG_ANIM_STAND_B;
+    dog->mNextAnimIds[1] = DOG_SUB_ANIM_BOW_B_SLOW_BLEND;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     RequestDogPoseCamera(dog, 2);
@@ -192,7 +193,7 @@ void EnterDogSettleBowStandB(struct DogObject *dog) {
 }
 
 void EnterDogSettleBowSit(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x1e9;
+    dog->mNextAnimIds[0] = DOG_ANIM_BOW_SIT_B;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     RequestDogPoseCamera(dog, 3);
@@ -200,8 +201,8 @@ void EnterDogSettleBowSit(struct DogObject *dog) {
 }
 
 void EnterDogSettleBowDown(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x4f;
-    dog->mNextAnimIds[1] = 0x43;
+    dog->mNextAnimIds[0] = DOG_ANIM_DOWN_A;
+    dog->mNextAnimIds[1] = DOG_SUB_ANIM_BOW_B;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     RequestDogPoseCamera(dog, 4);
@@ -209,7 +210,7 @@ void EnterDogSettleBowDown(struct DogObject *dog) {
 }
 
 void EnterDogSettleBowLieLeft(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x1ea;
+    dog->mNextAnimIds[0] = DOG_ANIM_BOW_LIEL_B;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     RequestDogPoseCamera(dog, 5);
@@ -217,7 +218,7 @@ void EnterDogSettleBowLieLeft(struct DogObject *dog) {
 }
 
 void EnterDogSettleBowLieRight(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x1eb;
+    dog->mNextAnimIds[0] = DOG_ANIM_BOW_LIER_B;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     RequestDogPoseCamera(dog, 6);
@@ -225,7 +226,7 @@ void EnterDogSettleBowLieRight(struct DogObject *dog) {
 }
 
 void EnterDogSettleBowBellyUpLeft(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x1ec;
+    dog->mNextAnimIds[0] = DOG_ANIM_BOW_AOML_B;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     RequestDogPoseCamera(dog, 7);
@@ -233,7 +234,7 @@ void EnterDogSettleBowBellyUpLeft(struct DogObject *dog) {
 }
 
 void EnterDogSettleBowBellyUpRight(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x1ed;
+    dog->mNextAnimIds[0] = DOG_ANIM_BOW_AOMR_B;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     RequestDogPoseCamera(dog, 8);
@@ -241,7 +242,7 @@ void EnterDogSettleBowBellyUpRight(struct DogObject *dog) {
 }
 
 void EnterDogTouchTail(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x15c;
+    dog->mNextAnimIds[0] = DOG_ANIM_RES_ST_A;
     dog->mLookMode = 6;
     dog->mTailMode = TRUE;
     dog->mWinkKind = 1;
@@ -257,13 +258,13 @@ static inline void SetupDogWaitByCameraSide_inline(struct DogObject *dog) {
     side = GetDogTurnSideToCamera(dog);
     switch (side) {
         case 1:
-            animId = 0x1e3;
+            animId = DOG_ANIM_WAIT_ALA_OTHER_SOUND;
             break;
         case 2:
-            animId = 0x1e4;
+            animId = DOG_ANIM_WAIT_ARA_OTHER_SOUND;
             break;
         default:
-            animId = 0;
+            animId = DOG_ANIM_WAIT_A;
             break;
     }
     dog->mNextAnimIds[0] = animId;
@@ -279,7 +280,7 @@ void EnterDogCameraSideWait(struct DogObject *dog) {
 }
 
 void EnterDogTrickHandstandStart(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x125;
+    dog->mNextAnimIds[0] = DOG_ANIM_SAKA_ST_A;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     if (!IsSelectedOrFocusDog(dog)) {
@@ -290,7 +291,7 @@ void EnterDogTrickHandstandStart(struct DogObject *dog) {
 }
 
 void EnterDogTrickHandstand(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x126;
+    dog->mNextAnimIds[0] = DOG_ANIM_SAKA_A;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     SetSettledDogTrickCandidate(dog, 0x1c, 1);
@@ -302,14 +303,14 @@ void EnterDogTrickHandstand(struct DogObject *dog) {
 }
 
 void EnterDogTrickHandstandEnd(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x127;
+    dog->mNextAnimIds[0] = DOG_ANIM_SAKA_ST_A_REVERSE;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     RequestDogPoseCamera(dog, 0);
 }
 
 void EnterDogTrickStandTurnLeft(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x1d;
+    dog->mNextAnimIds[0] = DOG_ANIM_STANDL_E;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     SetSettledDogTrickCandidate(dog, 0x1d, 1);
@@ -317,7 +318,7 @@ void EnterDogTrickStandTurnLeft(struct DogObject *dog) {
 }
 
 void EnterDogTrickStandTurnRight(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x1e;
+    dog->mNextAnimIds[0] = DOG_ANIM_STANDR_E;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     SetSettledDogTrickCandidate(dog, 0x1d, 2);
@@ -325,7 +326,7 @@ void EnterDogTrickStandTurnRight(struct DogObject *dog) {
 }
 
 void EnterDogTrickStandD(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x1f;
+    dog->mNextAnimIds[0] = DOG_ANIM_STAND_D;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     SetSettledDogTrickCandidate(dog, 0x1e, 1);
@@ -333,7 +334,7 @@ void EnterDogTrickStandD(struct DogObject *dog) {
 }
 
 void EnterDogTrickBellyUpMToRight(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x128;
+    dog->mNextAnimIds[0] = DOG_ANIM_AOM_M_IN_AOM_L_POSE_REVERSE;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     if (dog->mCandidateTrickIdU != 0x1f) {
@@ -343,7 +344,7 @@ void EnterDogTrickBellyUpMToRight(struct DogObject *dog) {
 }
 
 void EnterDogTrickBellyUpMToLeft(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x129;
+    dog->mNextAnimIds[0] = DOG_ANIM_AOM_M;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     if (dog->mCandidateTrickIdU != 0x1f) {
@@ -353,7 +354,7 @@ void EnterDogTrickBellyUpMToLeft(struct DogObject *dog) {
 }
 
 void EnterDogTrickBellyUpLeftI(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x12a;
+    dog->mNextAnimIds[0] = DOG_ANIM_AOML_I;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     SetSettledDogTrickCandidate(dog, 0x20, 1);
@@ -361,7 +362,7 @@ void EnterDogTrickBellyUpLeftI(struct DogObject *dog) {
 }
 
 void EnterDogTrickBellyUpRightI(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x12b;
+    dog->mNextAnimIds[0] = DOG_ANIM_AOMR_I;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     SetSettledDogTrickCandidate(dog, 0x20, 2);
@@ -369,7 +370,7 @@ void EnterDogTrickBellyUpRightI(struct DogObject *dog) {
 }
 
 void EnterDogTrickBellyUpLeftK(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x191;
+    dog->mNextAnimIds[0] = DOG_ANIM_AOML_K;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     SetSettledDogTrickCandidate(dog, 0x21, 1);
@@ -377,7 +378,7 @@ void EnterDogTrickBellyUpLeftK(struct DogObject *dog) {
 }
 
 void EnterDogTrickBellyUpRightK(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x192;
+    dog->mNextAnimIds[0] = DOG_ANIM_AOMR_K;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     SetSettledDogTrickCandidate(dog, 0x21, 2);
@@ -385,7 +386,7 @@ void EnterDogTrickBellyUpRightK(struct DogObject *dog) {
 }
 
 void EnterDogTrickJumpF(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x145;
+    dog->mNextAnimIds[0] = DOG_ANIM_JUMP_F;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     SetSettledDogTrickCandidate(dog, 0x22, 1);

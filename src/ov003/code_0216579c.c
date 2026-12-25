@@ -2,15 +2,16 @@
 #include "main/code_020208f4.h"
 #include "fixed_divide_and_square_root.h"
 #include "itcm/code_01ff8058.h"
+#include "code_02006fd8.h"
 
 void EnterDogToViewSpotPickGait(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
 void EnterDogToViewSpotWalk(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x11;
+    dog->mNextAnimIds[0] = DOG_ANIM_WALK_A;
     dog->mLookMode = 7;
     dog->mSwingKind = 1;
     SetDogWalkMotion(dog);
@@ -18,7 +19,7 @@ void EnterDogToViewSpotWalk(struct DogObject *dog) {
 }
 
 void EnterDogToViewSpotWalkB(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x10;
+    dog->mNextAnimIds[0] = DOG_ANIM_WALK_B;
     dog->mLookMode = 5;
     dog->mWinkKind = 2;
     SetDogSpeed39Motion(dog);
@@ -26,7 +27,7 @@ void EnterDogToViewSpotWalkB(struct DogObject *dog) {
 }
 
 void EnterDogToViewSpotTrot(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x12;
+    dog->mNextAnimIds[0] = DOG_ANIM_TROT_A;
     dog->mLookMode = 7;
     dog->mSwingKind = 1;
     SetDogTrotMotion(dog);
@@ -34,7 +35,7 @@ void EnterDogToViewSpotTrot(struct DogObject *dog) {
 }
 
 void EnterDogToViewSpotRun(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x13;
+    dog->mNextAnimIds[0] = DOG_ANIM_RUN_A;
     dog->mLookMode = 7;
     dog->mSwingKind = 1;
     SetDogRunAMotion(dog);
@@ -57,7 +58,7 @@ void EnterDogToEdgeWalk(struct DogObject *dog) {
     s32 targetX;
     s32 targetZ;
 
-    dog->mNextAnimIds[0] = 0x11;
+    dog->mNextAnimIds[0] = DOG_ANIM_WALK_A;
     dog->mLookMode = 5;
     dog->mSwingKind = 1;
     SetDogWalkMotion(dog);
@@ -83,7 +84,7 @@ void EnterDogToEdgeWalkB(struct DogObject *dog) {
     s32 targetX;
     s32 targetZ;
 
-    dog->mNextAnimIds[0] = 0x10;
+    dog->mNextAnimIds[0] = DOG_ANIM_WALK_B;
     dog->mLookMode = 5;
     dog->mWinkKind = 2;
     SetDogSpeed39Motion(dog);
@@ -109,7 +110,7 @@ void EnterDogToEdgeTrot(struct DogObject *dog) {
     s32 targetX;
     s32 targetZ;
 
-    dog->mNextAnimIds[0] = 0x12;
+    dog->mNextAnimIds[0] = DOG_ANIM_TROT_A;
     dog->mLookMode = 5;
     dog->mSwingKind = 1;
     SetDogTrotMotion(dog);
@@ -135,7 +136,7 @@ void EnterDogToEdgeRun(struct DogObject *dog) {
     s32 targetX;
     s32 targetZ;
 
-    dog->mNextAnimIds[0] = 0x13;
+    dog->mNextAnimIds[0] = DOG_ANIM_RUN_A;
     dog->mLookMode = 5;
     dog->mSwingKind = 1;
     SetDogRunAMotion(dog);

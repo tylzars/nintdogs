@@ -1,17 +1,18 @@
 #include "ov003/code_02161888.h"
 #include "code_0208cc84.h"
 #include "main/code_02111ea4.h"
+#include "code_02006fd8.h"
 
 void EnterDogWaitAfterLearning(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 8;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_C;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
 void EnterDogLessonLearnedStand(struct DogObject *dog) {
 
-    dog->mNextAnimIds[0] = 0;
-    dog->mNextAnimIds[1] = 7;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
+    dog->mNextAnimIds[1] = DOG_SUB_ANIM_BOW_A;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
@@ -24,8 +25,8 @@ void EnterDogLessonLearnedStand(struct DogObject *dog) {
 
 void EnterDogLessonLearnedSit(struct DogObject *dog) {
 
-    dog->mNextAnimIds[0] = 0x27;
-    dog->mNextAnimIds[1] = 7;
+    dog->mNextAnimIds[0] = DOG_ANIM_SIT_A;
+    dog->mNextAnimIds[1] = DOG_SUB_ANIM_BOW_A;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
     SetDogCollision160Priority2(dog);
@@ -38,8 +39,8 @@ void EnterDogLessonLearnedSit(struct DogObject *dog) {
 
 void EnterDogLessonLearnedSitLeft(struct DogObject *dog) {
 
-    dog->mNextAnimIds[0] = 0x28;
-    dog->mNextAnimIds[1] = 7;
+    dog->mNextAnimIds[0] = DOG_ANIM_SITL_B;
+    dog->mNextAnimIds[1] = DOG_SUB_ANIM_BOW_A;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
     SetDogCollision160Priority2(dog);
@@ -52,8 +53,8 @@ void EnterDogLessonLearnedSitLeft(struct DogObject *dog) {
 
 void EnterDogLessonLearnedSitRight(struct DogObject *dog) {
 
-    dog->mNextAnimIds[0] = 0x29;
-    dog->mNextAnimIds[1] = 7;
+    dog->mNextAnimIds[0] = DOG_ANIM_SITR_B;
+    dog->mNextAnimIds[1] = DOG_SUB_ANIM_BOW_A;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
     SetDogCollision160Priority2(dog);
@@ -66,8 +67,8 @@ void EnterDogLessonLearnedSitRight(struct DogObject *dog) {
 
 void EnterDogLessonLearnedDown(struct DogObject *dog) {
 
-    dog->mNextAnimIds[0] = 0x4c;
-    dog->mNextAnimIds[1] = 7;
+    dog->mNextAnimIds[0] = DOG_ANIM_DOWN_A_QUICK_BLEND;
+    dog->mNextAnimIds[1] = DOG_SUB_ANIM_BOW_A;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
@@ -80,8 +81,8 @@ void EnterDogLessonLearnedDown(struct DogObject *dog) {
 
 void EnterDogLessonLearnedDownLeft(struct DogObject *dog) {
 
-    dog->mNextAnimIds[0] = 0x4d;
-    dog->mNextAnimIds[1] = 7;
+    dog->mNextAnimIds[0] = DOG_ANIM_DOWNL_A;
+    dog->mNextAnimIds[1] = DOG_SUB_ANIM_BOW_A;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
@@ -94,8 +95,8 @@ void EnterDogLessonLearnedDownLeft(struct DogObject *dog) {
 
 void EnterDogLessonLearnedDownRight(struct DogObject *dog) {
 
-    dog->mNextAnimIds[0] = 0x4e;
-    dog->mNextAnimIds[1] = 7;
+    dog->mNextAnimIds[0] = DOG_ANIM_DOWNR_A;
+    dog->mNextAnimIds[1] = DOG_SUB_ANIM_BOW_A;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
@@ -108,8 +109,8 @@ void EnterDogLessonLearnedDownRight(struct DogObject *dog) {
 
 void EnterDogLessonLearnedLieLeft(struct DogObject *dog) {
 
-    dog->mNextAnimIds[0] = 0x68;
-    dog->mNextAnimIds[1] = 7;
+    dog->mNextAnimIds[0] = DOG_ANIM_LIEL_A_QUICK_BLEND;
+    dog->mNextAnimIds[1] = DOG_SUB_ANIM_BOW_A;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
@@ -122,8 +123,8 @@ void EnterDogLessonLearnedLieLeft(struct DogObject *dog) {
 
 void EnterDogLessonLearnedLieRight(struct DogObject *dog) {
 
-    dog->mNextAnimIds[0] = 0x69;
-    dog->mNextAnimIds[1] = 7;
+    dog->mNextAnimIds[0] = DOG_ANIM_LIER_A_QUICK_BLEND;
+    dog->mNextAnimIds[1] = DOG_SUB_ANIM_BOW_A;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
@@ -136,8 +137,8 @@ void EnterDogLessonLearnedLieRight(struct DogObject *dog) {
 
 void EnterDogLessonLearnedSleepLeftA(struct DogObject *dog) {
 
-    dog->mNextAnimIds[0] = 0x6a;
-    dog->mNextAnimIds[1] = 7;
+    dog->mNextAnimIds[0] = DOG_ANIM_SLEEPL_A;
+    dog->mNextAnimIds[1] = DOG_SUB_ANIM_BOW_A;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
@@ -150,8 +151,8 @@ void EnterDogLessonLearnedSleepLeftA(struct DogObject *dog) {
 
 void EnterDogLessonLearnedSleepRightA(struct DogObject *dog) {
 
-    dog->mNextAnimIds[0] = 0x6b;
-    dog->mNextAnimIds[1] = 7;
+    dog->mNextAnimIds[0] = DOG_ANIM_SLEEPR_A;
+    dog->mNextAnimIds[1] = DOG_SUB_ANIM_BOW_A;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);

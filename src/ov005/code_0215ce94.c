@@ -132,41 +132,41 @@ void UpdateDogBrushBody(struct DogObject *dog) {
         (dog->mCounters.mTouchMoveLevel - 0xa) * MUL_FIXED12_ROUNDED(size, 0x40) + dog->mLookTargetPos.y;
     animId = dog->mNextAnimIds[0];
     switch (animId) {
-        case 0x2d:
+        case DOG_ANIM_SIT_A_SLOWER_BLEND:
             if (PickRandomBelow_inline(0x2710) < dog->mCounters.mTouchMoveLevel) {
                 roll = PickRandomBelow_inline(8);
                 switch (roll) {
                     case 0:
                     case 1:
-                        SetDogNextAnim(dog, 0, 0x1b6);
+                        SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x1b6);
                         break;
                     case 2:
                     case 3:
-                        SetDogNextAnim(dog, 0, 0x1b7);
+                        SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x1b7);
                         break;
                     case 4:
-                        SetDogNextAnim(dog, 0, 0x1bc);
+                        SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x1bc);
                         break;
                     case 5:
-                        SetDogNextAnim(dog, 0, 0x1bd);
+                        SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x1bd);
                         break;
                     case 6:
-                        SetDogNextAnim(dog, 0, 0xcf);
+                        SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0xcf);
                         break;
                     case 7:
-                        SetDogNextAnim(dog, 0, 0xd0);
+                        SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0xd0);
                         break;
                 }
             }
             break;
-        case 0xcf:
-        case 0xd0:
-        case 0x1b6:
-        case 0x1b7:
-        case 0x1bc:
-        case 0x1bd:
+        case DOG_ANIM_A_L_SIT_BL:
+        case DOG_ANIM_A_L_SIT_BR:
+        case DOG_ANIM_OTEL_ST_B:
+        case DOG_ANIM_OTER_ST_B:
+        case DOG_ANIM_OTEL_ST_C:
+        case DOG_ANIM_OTER_ST_C:
             if (IsDogAnimAtEnd(dog)) {
-                SetDogNextAnim(dog, 0, 0x2d);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x2d);
             }
             break;
     }
@@ -300,20 +300,20 @@ void UpdateDogBrushAimLeftPaw(struct DogObject *dog) {
                     if (touchY > 0x1e) {
                         dog->mStep = 2;
                         dog->mLookMode = 0;
-                        SetDogNextAnim(dog, 0, 0x1c4);
+                        SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x1c4);
                         animSet = TRUE;
                     } else if (touchY > -0x14) {
                         dog->mStep = 1;
                         if (step <= 1) {
                             dog->mLookMode = 0;
-                            SetDogNextAnim(dog, 0, 0x1c3);
+                            SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x1c3);
                             animSet = TRUE;
                         }
                     } else {
                         dog->mStep = 0;
                         dog->mLookMode = 5;
                         dog->mLookTargetPos = itemPos;
-                        SetDogNextAnim(dog, 0, 0x2d);
+                        SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x2d);
                         animSet = TRUE;
                     }
                 }

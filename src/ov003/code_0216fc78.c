@@ -14,7 +14,8 @@ static inline void RequestDogTrickAction_inline(struct DogObject *dog) {
 }
 
 void UpdateDogLessonFailedBellyUpRight(struct DogObject *dog) {
-    if (!UpdateDogPoseAnim(dog, 0, 0x1f8, 0x1f9, 0x204, 0x205, 0x64)) {
+    if (!UpdateDogPoseAnim(dog, 0, DOG_ANIM_WHATR_ST_D, DOG_ANIM_WHATR_ST_D_COPY, DOG_ANIM_WHATR_D,
+                           DOG_ANIM_WHATR_D_COPY, 0x64)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
@@ -22,7 +23,7 @@ void UpdateDogLessonFailedBellyUpRight(struct DogObject *dog) {
 }
 
 void UpdateDogLessonOtherTrickStand(struct DogObject *dog) {
-    if (!UpdateDogPoseAnim(dog, 0, 0x1ee, 0x1ef, 0x1fa, 0x1fb, 0xa)) {
+    if (!UpdateDogPoseAnim(dog, 0, DOG_ANIM_WHATL_ST_A, DOG_ANIM_WHATR_ST_A, DOG_ANIM_WHATL_A, DOG_ANIM_WHATR_A, 0xa)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
@@ -31,7 +32,7 @@ void UpdateDogLessonOtherTrickStand(struct DogObject *dog) {
 }
 
 void UpdateDogLessonOtherTrickSit(struct DogObject *dog) {
-    if (!UpdateDogPoseAnim(dog, 0, 0x1f0, 0x1f1, 0x1fc, 0x1fd, 0xa)) {
+    if (!UpdateDogPoseAnim(dog, 0, DOG_ANIM_WHATL_ST_B, DOG_ANIM_WHATR_ST_B, DOG_ANIM_WHATL_B, DOG_ANIM_WHATR_B, 0xa)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
@@ -40,7 +41,8 @@ void UpdateDogLessonOtherTrickSit(struct DogObject *dog) {
 }
 
 void UpdateDogLessonOtherTrickSitLeft(struct DogObject *dog) {
-    if (!UpdateDogPoseAnim(dog, 1, 0x4d, 0x4e, 0x4f, 0x50, 0xa)) {
+    if (!UpdateDogPoseAnim(dog, 1, DOG_SUB_ANIM_WHATL_ST_B, DOG_SUB_ANIM_WHATR_ST_B, DOG_SUB_ANIM_WHATL_B,
+                           DOG_SUB_ANIM_WHATR_B, 0xa)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
@@ -49,7 +51,8 @@ void UpdateDogLessonOtherTrickSitLeft(struct DogObject *dog) {
 }
 
 void UpdateDogLessonOtherTrickSitRight(struct DogObject *dog) {
-    if (!UpdateDogPoseAnim(dog, 1, 0x4d, 0x4e, 0x4f, 0x50, 0xa)) {
+    if (!UpdateDogPoseAnim(dog, 1, DOG_SUB_ANIM_WHATL_ST_B, DOG_SUB_ANIM_WHATR_ST_B, DOG_SUB_ANIM_WHATL_B,
+                           DOG_SUB_ANIM_WHATR_B, 0xa)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
@@ -58,7 +61,8 @@ void UpdateDogLessonOtherTrickSitRight(struct DogObject *dog) {
 }
 
 void UpdateDogLessonOtherTrickDown(struct DogObject *dog) {
-    if (!UpdateDogPoseAnim(dog, 1, 0x49, 0x4a, 0x4b, 0x4c, 0xa)) {
+    if (!UpdateDogPoseAnim(dog, 1, DOG_SUB_ANIM_WHATL_ST_A, DOG_SUB_ANIM_WHATR_ST_A, DOG_SUB_ANIM_WHATL_A,
+                           DOG_SUB_ANIM_WHATR_A, 0xa)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
@@ -67,7 +71,8 @@ void UpdateDogLessonOtherTrickDown(struct DogObject *dog) {
 }
 
 void UpdateDogLessonOtherTrickDownLeft(struct DogObject *dog) {
-    if (!UpdateDogPoseAnim(dog, 1, 0x49, 0x4a, 0x4b, 0x4c, 0xa)) {
+    if (!UpdateDogPoseAnim(dog, 1, DOG_SUB_ANIM_WHATL_ST_A, DOG_SUB_ANIM_WHATR_ST_A, DOG_SUB_ANIM_WHATL_A,
+                           DOG_SUB_ANIM_WHATR_A, 0xa)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
@@ -76,7 +81,8 @@ void UpdateDogLessonOtherTrickDownLeft(struct DogObject *dog) {
 }
 
 void UpdateDogLessonOtherTrickDownRight(struct DogObject *dog) {
-    if (!UpdateDogPoseAnim(dog, 1, 0x49, 0x4a, 0x4b, 0x4c, 0xa)) {
+    if (!UpdateDogPoseAnim(dog, 1, DOG_SUB_ANIM_WHATL_ST_A, DOG_SUB_ANIM_WHATR_ST_A, DOG_SUB_ANIM_WHATL_A,
+                           DOG_SUB_ANIM_WHATR_A, 0xa)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
@@ -85,7 +91,8 @@ void UpdateDogLessonOtherTrickDownRight(struct DogObject *dog) {
 }
 
 void UpdateDogLessonOtherTrickLieLeft(struct DogObject *dog) {
-    if (!UpdateDogPoseAnim(dog, 0, 0x1f2, 0x1f3, 0x1fe, 0x1ff, 0xa)) {
+    if (!UpdateDogPoseAnim(dog, 0, DOG_ANIM_WHATL_ST_C, DOG_ANIM_WHATL_ST_C_COPY, DOG_ANIM_WHATL_C,
+                           DOG_ANIM_WHATL_C_COPY, 0xa)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
@@ -94,7 +101,8 @@ void UpdateDogLessonOtherTrickLieLeft(struct DogObject *dog) {
 }
 
 void UpdateDogLessonOtherTrickLieRight(struct DogObject *dog) {
-    if (!UpdateDogPoseAnim(dog, 0, 0x1f4, 0x1f5, 0x200, 0x201, 0xa)) {
+    if (!UpdateDogPoseAnim(dog, 0, DOG_ANIM_WHATR_ST_C, DOG_ANIM_WHATR_ST_C_COPY, DOG_ANIM_WHATR_C,
+                           DOG_ANIM_WHATR_C_COPY, 0xa)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
@@ -103,7 +111,8 @@ void UpdateDogLessonOtherTrickLieRight(struct DogObject *dog) {
 }
 
 void UpdateDogLessonOtherTrickSleepLeftA(struct DogObject *dog) {
-    if (!UpdateDogPoseAnim(dog, 1, 0x51, 0x52, 0x53, 0x54, 0xa)) {
+    if (!UpdateDogPoseAnim(dog, 1, DOG_SUB_ANIM_WHATL_ST_C, DOG_SUB_ANIM_WHATL_ST_C_COPY, DOG_SUB_ANIM_WHATL_C,
+                           DOG_SUB_ANIM_WHATL_C_COPY, 0xa)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
@@ -112,7 +121,8 @@ void UpdateDogLessonOtherTrickSleepLeftA(struct DogObject *dog) {
 }
 
 void UpdateDogLessonOtherTrickSleepRightA(struct DogObject *dog) {
-    if (!UpdateDogPoseAnim(dog, 1, 0x55, 0x56, 0x57, 0x58, 0xa)) {
+    if (!UpdateDogPoseAnim(dog, 1, DOG_SUB_ANIM_WHATR_ST_C, DOG_SUB_ANIM_WHATR_ST_C_COPY, DOG_SUB_ANIM_WHATR_C,
+                           DOG_SUB_ANIM_WHATR_C_COPY, 0xa)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
@@ -121,7 +131,8 @@ void UpdateDogLessonOtherTrickSleepRightA(struct DogObject *dog) {
 }
 
 void UpdateDogLessonOtherTrickSleepLeftB(struct DogObject *dog) {
-    if (!UpdateDogPoseAnim(dog, 1, 0x51, 0x52, 0x53, 0x54, 0xa)) {
+    if (!UpdateDogPoseAnim(dog, 1, DOG_SUB_ANIM_WHATL_ST_C, DOG_SUB_ANIM_WHATL_ST_C_COPY, DOG_SUB_ANIM_WHATL_C,
+                           DOG_SUB_ANIM_WHATL_C_COPY, 0xa)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
@@ -130,7 +141,8 @@ void UpdateDogLessonOtherTrickSleepLeftB(struct DogObject *dog) {
 }
 
 void UpdateDogLessonOtherTrickSleepRightB(struct DogObject *dog) {
-    if (!UpdateDogPoseAnim(dog, 1, 0x55, 0x56, 0x57, 0x58, 0xa)) {
+    if (!UpdateDogPoseAnim(dog, 1, DOG_SUB_ANIM_WHATR_ST_C, DOG_SUB_ANIM_WHATR_ST_C_COPY, DOG_SUB_ANIM_WHATR_C,
+                           DOG_SUB_ANIM_WHATR_C_COPY, 0xa)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
@@ -139,7 +151,8 @@ void UpdateDogLessonOtherTrickSleepRightB(struct DogObject *dog) {
 }
 
 void UpdateDogLessonOtherTrickBellyUpLeft(struct DogObject *dog) {
-    if (!UpdateDogPoseAnim(dog, 0, 0x1f6, 0x1f7, 0x202, 0x203, 0xa)) {
+    if (!UpdateDogPoseAnim(dog, 0, DOG_ANIM_WHATL_ST_D, DOG_ANIM_WHATL_ST_D_COPY, DOG_ANIM_WHATL_D,
+                           DOG_ANIM_WHATL_D_COPY, 0xa)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
@@ -148,7 +161,8 @@ void UpdateDogLessonOtherTrickBellyUpLeft(struct DogObject *dog) {
 }
 
 void UpdateDogLessonOtherTrickBellyUpRight(struct DogObject *dog) {
-    if (!UpdateDogPoseAnim(dog, 0, 0x1f8, 0x1f9, 0x204, 0x205, 0xa)) {
+    if (!UpdateDogPoseAnim(dog, 0, DOG_ANIM_WHATR_ST_D, DOG_ANIM_WHATR_ST_D_COPY, DOG_ANIM_WHATR_D,
+                           DOG_ANIM_WHATR_D_COPY, 0xa)) {
         return;
     }
     RequestDogCameraView2_inline(dog);

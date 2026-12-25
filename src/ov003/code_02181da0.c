@@ -11,7 +11,7 @@ void UpdateDogMoveAsideState(struct DogObject *dog) {
     dog->mLookTargetPos = gFieldControl->mCamera->mCamera.mPos;
     if (dog->mMoveState == 0) {
         SetDogMoveTargetToPos(dog);
-        SetDogNextAnim(dog, 0, 0);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0);
         SetDogTurnMotionA0(dog);
     }
     UpdateDogWalkToTarget(dog, 0x300);

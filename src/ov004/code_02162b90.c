@@ -3,6 +3,7 @@
 #include "code_020681f8.h"
 #include "main/code_0211c830.h"
 #include "main/code_0211e104.h"
+#include "code_02006fd8.h"
 
 void UpdateDogWalkPoopEndPoopC(struct DogObject *dog) {
     dog->mEventValue = 0;
@@ -40,7 +41,7 @@ void UpdateDogWalkPulledAheadRefuseA(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogNextAnim(dog, 0, 0x138);
+    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x138);
     PickDogConditionStateForMode(dog);
 }
 
@@ -68,7 +69,7 @@ void UpdateDogWalkPulledLeftRefuseA(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogNextAnim(dog, 0, 0x138);
+    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x138);
     PickDogConditionStateForMode(dog);
 }
 
@@ -96,7 +97,7 @@ void UpdateDogWalkPulledRightRefuseA(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogNextAnim(dog, 0, 0x138);
+    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x138);
     PickDogConditionStateForMode(dog);
 }
 
@@ -121,7 +122,7 @@ void UpdateDogWalkPulledBackHop(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogNextAnim(dog, 0, 0x138);
+    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x138);
     PickDogConditionStateForMode(dog);
 }
 
@@ -146,7 +147,7 @@ void UpdateDogWalkPulledAheadRefuseB(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogNextAnim(dog, 0, 0x138);
+    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x138);
     PickDogConditionStateForMode(dog);
 }
 
@@ -174,7 +175,7 @@ void UpdateDogWalkPulledLeftRefuseB(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogNextAnim(dog, 0, 0x138);
+    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x138);
     PickDogConditionStateForMode(dog);
 }
 
@@ -202,7 +203,7 @@ void UpdateDogWalkPulledRightRefuseB(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogNextAnim(dog, 0, 0x138);
+    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x138);
     PickDogConditionStateForMode(dog);
 }
 
@@ -227,7 +228,7 @@ void UpdateDogWalkPulledBackRefuseB(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogNextAnim(dog, 0, 0x138);
+    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x138);
     PickDogConditionStateForMode(dog);
 }
 

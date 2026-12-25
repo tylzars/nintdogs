@@ -217,13 +217,14 @@ void UpdateDogEarDragState(struct DogObject *dog, s16 earIndex) {
     if (dog->mCounters.mTouchMoveLevel != 0) {
         dog->mWinkKind = 2;
         dog->mLookTargetPos = dog->mFaceTargetPos;
-        SetDogNextAnim(dog, 2, 4);
-        SetDogNextAnim(dog, 3, (s16) (gDogBreedParams[dog->mSaveData->mBreed].mEarType + 2));
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 4);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR,
+                       (s16) (gDogBreedParams[dog->mSaveData->mBreed].mEarType + DOG_EAR_ANIM_EARL_A));
     } else {
         dog->mWinkKind = 0;
         dog->mLookTargetPos = gFieldControl->mCamera->mCamera.mPos;
-        SetDogNextAnim(dog, 2, 0);
-        SetDogNextAnim(dog, 3, 0);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 0);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);
     }
     scale2 = GetDogScale(dog);
     scale3 = GetDogScale(dog);
@@ -267,8 +268,8 @@ void UpdateDogBathTouchTail(struct DogObject *dog) {
 
     GetTouchPointFacingCamera(gDogFieldControl, &dog->mTailAimPoint, &dog->mTailTipPos);
     dog->mLookTargetPos = gFieldControl->mCamera->mCamera.mPos;
-    if (dog->mNextAnimIds[0] == 0x15c && IsDogAnimAtEnd(dog)) {
-        SetDogNextAnim(dog, 0, 0x15d);
+    if (dog->mNextAnimIds[0] == DOG_ANIM_RES_ST_A && IsDogAnimAtEnd(dog)) {
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x15d);
     }
     scale = GetDogScale(dog);
     scale2 = GetDogScale(dog);

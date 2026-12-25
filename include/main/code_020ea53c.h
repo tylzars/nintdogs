@@ -1,6 +1,7 @@
 #pragma once
 
 #include "main/code_020208f4.h"
+#include "code_02006fd8.h"
 
 struct FieldControl;
 
@@ -39,7 +40,7 @@ void UpdateTrickNamedFieldState(struct FieldControl *control);
 
 static inline BOOL UpdateDogLearnedPose_inline(struct DogObject *dog, s32 state) {
     if (IsDogLayerAnimAtEnd(dog, 1) != 0) {
-        SetDogNextAnim(dog, 1, 0);
+        SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0);
     }
     if (dog->mStateFrames > 0x64) {
         if (IsMode11Settle4Dog(dog) != 0) {

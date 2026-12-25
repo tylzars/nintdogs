@@ -31,13 +31,13 @@ void UpdateDogLoader(struct DogLoader *loader) {
 
     slot = loader->mAnmSlots;
     for (i = 0; i < 6; i++) {
-        if (slot->mLoadState == 1) {
+        if (slot->mLoadState == ANIM_SLOT_READING) {
             file = &slot->mBuffers[slot->mBufferIndex ^ 1]->mFile;
             if (!IsFileReadBusy(file)) {
                 if (IsFileOpen(file)) {
                     FS_CloseFile(file);
                 }
-                slot->mLoadState = 2;
+                slot->mLoadState = ANIM_SLOT_READY;
             }
         }
         slot++;
@@ -48,7 +48,7 @@ void UpdateDogLoader(struct DogLoader *loader) {
             FinishDogArcLoad(loader);
             return;
         case 2:
-            if (loader->mAnmSlots[0].mLoadState == 2) {
+            if (loader->mAnmSlots[0].mLoadState == ANIM_SLOT_READY) {
                 loader->mState = 3;
             }
             return;
@@ -143,16 +143,16 @@ BOOL StartDogArcLoad(struct DogLoader *loader, s32 breed, s32 variant) {
 }
 
 BOOL IsNextDogAnmLoaded(struct DogLoader *loader, s32 slot) {
-    return loader->mAnmSlots[(s16) slot].mLoadState == 2;
+    return loader->mAnmSlots[(s16) slot].mLoadState == ANIM_SLOT_READY;
 }
 
 void SwapDogAnimBuffer(struct DogLoader *loader, s32 slot) {
     struct DogAnmSlot *entry;
 
     entry = &loader->mAnmSlots[(s16) slot];
-    if (entry->mLoadState == 2) {
+    if (entry->mLoadState == ANIM_SLOT_READY) {
         entry->mBufferIndex ^= 1;
-        entry->mLoadState = 0;
+        entry->mLoadState = ANIM_SLOT_IDLE;
     }
 }
 

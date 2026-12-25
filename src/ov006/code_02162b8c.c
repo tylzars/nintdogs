@@ -15,6 +15,7 @@
 #include "registers.h"
 #include "main/code_020dc7dc.h"
 #include "main/code_020ee564.h"
+#include "code_02006fd8.h"
 
 const s8 gAgiMapNumberOffsets[5][8][2][2] = {{{{0, -10}, {0, 10}},
                                               {{0, -10}, {0, 10}},
@@ -64,21 +65,21 @@ const u8 gAgiMapObstacleCells[5][8] = {{0, 1, 2, 3, 0, 1, 2, 3},
 void *gAgiMapPrefix = "NAM";
 
 void EnterDogAgilityHurdleWait(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
     dog->mWinkKind = 2;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority1(dog);
 }
 
 void EnterDogAgilityTunnelApproach(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x12;
+    dog->mNextAnimIds[0] = DOG_ANIM_TROT_A;
     dog->mIsDecayForced = TRUE;
     SetDogTrotMotion(dog);
     SetDogWideCollisionPriority1(dog);
 }
 
 void EnterDogAgilityTunnelInside(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x11;
+    dog->mNextAnimIds[0] = DOG_ANIM_WALK_A;
     dog->mSwingKind = 6;
     SetDogWalkMotion(dog);
     SetDogWideCollisionPriority1(dog);
@@ -87,14 +88,14 @@ void EnterDogAgilityTunnelInside(struct DogObject *dog) {
 }
 
 void EnterDogAgilityTunnelWait(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
     dog->mWinkKind = 2;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority1(dog);
 }
 
 void EnterDogAgilitySeesawApproach(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x12;
+    dog->mNextAnimIds[0] = DOG_ANIM_TROT_A;
     dog->mIsDecayForced = TRUE;
     SetDogTrotMotion(dog);
     SetDogWideCollisionPriority1(dog);
@@ -103,7 +104,7 @@ void EnterDogAgilitySeesawApproach(struct DogObject *dog) {
 void EnterDogAgilitySeesawCross(struct DogObject *dog) {
     u8 *mask;
 
-    dog->mNextAnimIds[0] = 0x11;
+    dog->mNextAnimIds[0] = DOG_ANIM_WALK_A;
     dog->mIsDecayForced = TRUE;
     dog->mGravity = -0x290;
     SetDogWalkMotion(dog);
@@ -114,7 +115,7 @@ void EnterDogAgilitySeesawCross(struct DogObject *dog) {
 }
 
 void EnterDogAgilitySeesawWait(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
     dog->mWinkKind = 2;
     dog->mIsDecayForced = TRUE;
     SetDogTurnMotion(dog);
@@ -122,7 +123,7 @@ void EnterDogAgilitySeesawWait(struct DogObject *dog) {
 }
 
 void EnterDogAgilityBarBWeave(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0x11;
+    dog->mNextAnimIds[0] = DOG_ANIM_WALK_A;
     dog->mLookMode = 5;
     SetDogWalkMotion(dog);
     AgilitySetDogCollision100Priority1(dog);
@@ -131,7 +132,7 @@ void EnterDogAgilityBarBWeave(struct DogObject *dog) {
 }
 
 void EnterDogAgilityBarBWait(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = 0;
+    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
     dog->mWinkKind = 2;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority1(dog);

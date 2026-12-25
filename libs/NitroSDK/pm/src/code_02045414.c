@@ -273,17 +273,17 @@ void UpdateDogPairPlayWaitBackOffCall(struct DogObject *dog) {
     }
     animId = dog->mNextAnimIds[0];
     switch (animId) {
-        case 0x167:
+        case DOG_ANIM_HOPB_A:
             bodySize = GetDogBodySize(dog);
             AddDogFrontVelocityBetweenFrames(dog, 9, 0x11, MUL_FIXED12_ROUNDED(bodySize, -0x276));
             if (IsDogAnimAtEnd(dog)) {
-                SetDogNextAnim(dog, 0, 0x17e);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x17e);
                 SetDogTurnMotion(dog);
             }
             break;
-        case 0x17e:
+        case DOG_ANIM_CALL_ST:
             if (IsDogAnimAtEnd(dog)) {
-                SetDogNextAnim(dog, 0, 0x17f);
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x17f);
                 StopDogMotion(dog);
             }
             break;

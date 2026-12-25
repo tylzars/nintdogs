@@ -11,47 +11,47 @@ void SetDogRandomGesture(struct DogObject *dog) {
     roll = PickRandomBelow_inline(8);
     switch (roll) {
         case 0:
-            SetDogNextAnim(dog, 0, 0x17f);
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x17f);
             SetDogTurnMotion180DecayCD0(dog);
             dog->mStateValue2 = 1;
             return;
         case 1:
-            SetDogNextAnim(dog, 0, 0x180);
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x180);
             SetDogTurnMotion180DecayCD0(dog);
             dog->mStateValue2 = 2;
             return;
         case 2:
-            SetDogNextAnim(dog, 0, 0x182);
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x182);
             SetDogTurnMotion200(dog);
             dog->mStateValue2 = 3;
             return;
         case 3:
-            SetDogNextAnim(dog, 0, 0x183);
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x183);
             SetDogTurnMotion180DecayCD0(dog);
             dog->mStateValue2 = 4;
             return;
         case 4:
-            SetDogNextAnim(dog, 0, 0x184);
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x184);
             SetDogTurnMotion180DecayCD0(dog);
             dog->mStateValue2 = 5;
             return;
         case 5:
-            SetDogNextAnim(dog, 0, 0x165);
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x165);
             SetDogTurnMotion200(dog);
             dog->mStateValue2 = 6;
             return;
         case 6:
-            SetDogNextAnim(dog, 0, 0x168);
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x168);
             SetDogTurnMotion180DecayCD0(dog);
             dog->mStateValue2 = 7;
             return;
         case 7:
-            SetDogNextAnim(dog, 0, 0x169);
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x169);
             SetDogTurnMotion180DecayCD0(dog);
             dog->mStateValue2 = 8;
             return;
         case 8:
-            SetDogNextAnim(dog, 0, 0x181);
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x181);
             SetDogTurnMotion180DecayCD0(dog);
             dog->mStateValue2 = 9;
             return;
@@ -182,11 +182,11 @@ void UpdateDogFacingGesture(struct DogObject *dog, void *other) {
                 default:
                     return;
                 case 0:
-                    SetDogNextAnim(dog, 0, 0xa7);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0xa7);
                     dog->mStep = 1;
                     return;
                 case 1:
-                    SetDogNextAnim(dog, 0, 0xa8);
+                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0xa8);
                     dog->mStep = 2;
                     return;
             }
@@ -201,7 +201,7 @@ void UpdateDogFacingGesture(struct DogObject *dog, void *other) {
             if (!IsDogAnimAtEnd(dog)) {
                 return;
             }
-            SetDogNextAnim(dog, 0, 8);
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 8);
             dog->mStep = 0;
             dog->mStateValue++;
             return;
@@ -215,7 +215,7 @@ void UpdateDogFacingGesture(struct DogObject *dog, void *other) {
             if (!IsDogAnimAtEnd(dog)) {
                 return;
             }
-            SetDogNextAnim(dog, 0, 8);
+            SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 8);
             dog->mStep = 0;
             dog->mStateValue++;
             return;
@@ -231,14 +231,14 @@ BOOL TryStartDogRunSlip(struct DogObject *dog) {
     s32 lastTurnKind;
 
     frames = dog->mStateFrames;
-    if (frames > 0xa && frames < 0x1e && (animId = dog->mNextAnimIds[0]) >= 0x14 && animId <= 0x16 &&
+    if (frames > 0xa && frames < 0x1e && (animId = dog->mNextAnimIds[0]) >= 0x14 && animId <= DOG_ANIM_RUN_C &&
         ((prevState = dog->mPrevState) < 0x25e || prevState > DOG_STATE_RUN_SLIP_C)) {
         if (PickRandomBelow_inline(0x78) == 0) {
             SetDogState(dog, DOG_STATE_RUN_SLIP_A);
             return TRUE;
         }
     }
-    if (dog->mStateFrames > 0x64 && (animId2 = dog->mNextAnimIds[0]) >= 0x14 && animId2 <= 0x16 &&
+    if (dog->mStateFrames > 0x64 && (animId2 = dog->mNextAnimIds[0]) >= 0x14 && animId2 <= DOG_ANIM_RUN_C &&
         (turnKind = dog->mTurnKind) >= 1 && turnKind <= 2 && (lastTurnKind = dog->mStateValue) >= 3 &&
         lastTurnKind <= 4) {
         if (PickRandomBelow_inline(6) == 0) {
