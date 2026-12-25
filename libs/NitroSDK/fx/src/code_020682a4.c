@@ -12,38 +12,38 @@ const s16 FX_AtanTable_[128] = {
     0xb80, 0xb92, 0xba4, 0xbb6, 0xbc8, 0xbd9, 0xbeb, 0xbfc, 0xc0d, 0xc1e, 0xc2f, 0xc3f, 0xc50, 0xc60, 0xc71, 0xc81};
 
 s32 FX_Atan2(s32 y, s32 x) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+    s32 smaller;
+    s32 baseAngle;
+    s32 isAdded;
+    s32 larger;
 
     if (y > 0) {
         if (x > 0) {
             if (x > y) {
-                v1 = y;
-                v4 = x;
-                v2 = 0;
-                v3 = 1;
+                smaller = y;
+                larger = x;
+                baseAngle = 0;
+                isAdded = 1;
             } else if (x < y) {
-                v1 = x;
-                v4 = y;
-                v2 = 0x1922;
-                v3 = 0;
+                smaller = x;
+                larger = y;
+                baseAngle = 0x1922;
+                isAdded = 0;
             } else {
                 return 0xc91;
             }
         } else if (x < 0) {
             x = -x;
             if (x < y) {
-                v1 = x;
-                v4 = y;
-                v2 = 0x1922;
-                v3 = 1;
+                smaller = x;
+                larger = y;
+                baseAngle = 0x1922;
+                isAdded = 1;
             } else if (x > y) {
-                v1 = y;
-                v4 = x;
-                v2 = 0x3244;
-                v3 = 0;
+                smaller = y;
+                larger = x;
+                baseAngle = 0x3244;
+                isAdded = 0;
             } else {
                 return 0x25b3;
             }
@@ -55,29 +55,29 @@ s32 FX_Atan2(s32 y, s32 x) {
         if (x < 0) {
             x = -x;
             if (x > y) {
-                v1 = y;
-                v4 = x;
-                v2 = 0xffffcdbc;
-                v3 = 1;
+                smaller = y;
+                larger = x;
+                baseAngle = 0xffffcdbc;
+                isAdded = 1;
             } else if (x < y) {
-                v1 = x;
-                v4 = y;
-                v2 = 0xffffe6de;
-                v3 = 0;
+                smaller = x;
+                larger = y;
+                baseAngle = 0xffffe6de;
+                isAdded = 0;
             } else {
                 return 0xffffda4d;
             }
         } else if (x > 0) {
             if (x < y) {
-                v1 = x;
-                v4 = y;
-                v2 = 0xffffe6de;
-                v3 = 1;
+                smaller = x;
+                larger = y;
+                baseAngle = 0xffffe6de;
+                isAdded = 1;
             } else if (x > y) {
-                v2 = 0;
-                v1 = y;
-                v4 = x;
-                v3 = v2;
+                baseAngle = 0;
+                smaller = y;
+                larger = x;
+                isAdded = baseAngle;
             } else {
                 return -0xc91;
             }
@@ -87,11 +87,11 @@ s32 FX_Atan2(s32 y, s32 x) {
     } else {
         return x >= 0 ? 0 : 0x3244;
     }
-    if (v4 == 0) {
+    if (larger == 0) {
         return 0;
     }
-    if (v3 != 0) {
-        return (s16) (v2 + FX_AtanTable_[FX_Div(v1, v4) >> 5]);
+    if (isAdded != 0) {
+        return (s16) (baseAngle + FX_AtanTable_[FX_Div(smaller, larger) >> 5]);
     }
-    return (s16) (v2 - FX_AtanTable_[FX_Div(v1, v4) >> 5]);
+    return (s16) (baseAngle - FX_AtanTable_[FX_Div(smaller, larger) >> 5]);
 }

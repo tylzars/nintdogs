@@ -139,8 +139,8 @@ void EnterToyBirdState(struct ItemObject *ptr) {
 }
 
 void BounceToyBirdOffDog(struct ItemObject *item, Vec3 *push) {
-    struct ToyBirdWork *v1 = item->mWork;
-    BounceItemOffDog(item, push, v1->mPhysicsParams->mMotionParams[3]);
+    struct ToyBirdWork *work = item->mWork;
+    BounceItemOffDog(item, push, work->mPhysicsParams->mMotionParams[3]);
 }
 
 void BounceToyBirdOnFloor(struct ItemObject *item, Vec3 *normal, struct RestRotation *rotation) {
@@ -151,8 +151,8 @@ void BounceToyBirdOnFloor(struct ItemObject *item, Vec3 *normal, struct RestRota
 }
 
 void BounceToyBirdOffWall(struct ItemObject *item, Vec3 *normal) {
-    struct ItemPhysicsParams **v1 = item->mWork;
-    BounceItemOffWall(item, normal, (*v1)->mMotionParams[2], 0);
+    struct ItemPhysicsParams **work = item->mWork;
+    BounceItemOffWall(item, normal, (*work)->mMotionParams[2], 0);
 }
 
 void CatchOrFreeToyBird(struct ItemObject *item, s32 dogIndex) {

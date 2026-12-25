@@ -7,14 +7,14 @@ void CARD_Enable(s32 enable) {
 }
 
 s32 CARDi_WaitAsync(void) {
-    CARDiCommon *const v1 = &gAccessState;
-    u32 v2 = OS_DisableInterrupts();
+    CARDiCommon *const common = &gAccessState;
+    u32 enabled = OS_DisableInterrupts();
 
-    while ((v1->mFlag & 4) != 0) {
-        SleepThread(&v1->mBusyQ);
+    while ((common->mFlag & 4) != 0) {
+        SleepThread(&common->mBusyQ);
     }
-    OS_RestoreInterrupts(v2);
-    return v1->mCmd->mResult == 0;
+    OS_RestoreInterrupts(enabled);
+    return common->mCmd->mResult == 0;
 }
 
 s32 CARDi_TryWaitAsync(void) {

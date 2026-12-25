@@ -36,14 +36,14 @@ void InitCartridge(void) {
 }
 
 void CTRDGi_InitModuleInfo(void) {
-    CTRDGLockByProc v1;
-    CTRDGLockByProc v2;
+    CTRDGLockByProc procLock;
+    CTRDGLockByProc savedAccessCycle;
     s32 i;
-    u32 v6;
+    u32 savedIrqMask;
     s32 x;
-    u16 v5;
-    CTRDGModuleInfo *v3;
-    CartridgeHeaderBuffer *v4;
+    u16 savedIme;
+    CTRDGModuleInfo *moduleInfo;
+    CartridgeHeaderBuffer *headerCopy;
 
     if (gModuleInfoInitStarted != 0) {
         return;
@@ -52,25 +52,25 @@ void CTRDGi_InitModuleInfo(void) {
     if ((reg_OS_PAUSE & 1) == 0) {
         return;
     }
-    v6 = OS_SetIrqMask(0x40000);
-    v5 = reg_OS_IME;
+    savedIrqMask = OS_SetIrqMask(0x40000);
+    savedIme = reg_OS_IME;
     reg_OS_IME = 1;
-    CTRDGi_LockByProcessor(CTRDGi_Work[1], &v1);
+    CTRDGi_LockByProcessor(CTRDGi_Work[1], &procLock);
     x = (reg_MI_EXMEMCNT & 0x8000) >> 15;
-    CTRDGi_ChangeLatestAccessCycle(&v2);
+    CTRDGi_ChangeLatestAccessCycle(&savedAccessCycle);
     reg_MI_EXMEMCNT &= ~0x8000;
     MI_DmaCopy16(1, ((CartridgeHeaderBuffer *) HW_CTRDG_ROM)->mUnk_80, (u8 *) (&gCartridgeHeaderCopy) + 0x80, 0x40);
     reg_MI_EXMEMCNT = reg_MI_EXMEMCNT & ~0x8000 | x << 15;
-    CTRDGi_RestoreAccessCycle(&v2);
-    CTRDGi_UnlockByProcessor(CTRDGi_Work[1], &v1);
-    v3 = &SYSTEM_WORK_PTR->mCartridgeModuleInfo;
-    v4 = &gCartridgeHeaderCopy;
-    v3->mIdHalfword = v4->mIdHalfword;
+    CTRDGi_RestoreAccessCycle(&savedAccessCycle);
+    CTRDGi_UnlockByProcessor(CTRDGi_Work[1], &procLock);
+    moduleInfo = &SYSTEM_WORK_PTR->mCartridgeModuleInfo;
+    headerCopy = &gCartridgeHeaderCopy;
+    moduleInfo->mIdHalfword = headerCopy->mIdHalfword;
     for (i = 0; i < 3; i++) {
-        SYSTEM_WORK_PTR->mCartridgeModuleInfo.mExLsiId[i] = v4->mExLsiId[i];
+        SYSTEM_WORK_PTR->mCartridgeModuleInfo.mExLsiId[i] = headerCopy->mExLsiId[i];
     }
-    v3->mMakerCode = v4->mMakerCode;
-    v3->mIdWord = v4->mIdWord;
+    moduleInfo->mMakerCode = headerCopy->mMakerCode;
+    moduleInfo->mIdWord = headerCopy->mIdWord;
     MIi_CpuCopy32((const void *) (HW_BIOS + 0x20), gCartridgeHeaderCopy.mBiosBytes, 0x9c);
     DC_FlushAll();
     CTRDGi_SendtoPxi((u32) (&gCartridgeHeaderCopy) - 0x2000000 >> 5 << 6 | 1);
@@ -78,6 +78,6 @@ void CTRDGi_InitModuleInfo(void) {
         WaitByLoop(1);
     }
     reg_OS_IME;
-    reg_OS_IME = v5;
-    OS_SetIrqMask(v6);
+    reg_OS_IME = savedIme;
+    OS_SetIrqMask(savedIrqMask);
 }

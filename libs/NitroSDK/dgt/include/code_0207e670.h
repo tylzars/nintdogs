@@ -26,4 +26,4 @@ void OS_WaitIrq(s32 clear, s32 irqFlags);
 s32 DGT_Hash2Reset(DGTHash2Context *ctx);
 s32 DGT_Hash2GetDigest(DGTHash2Context *ctx, u8 *digest);
 s32 DGT_Hash2SetSource(DGTHash2Context *ctx, const u8 *input, u32 length);
-void HashMessageBlock(DGTHash2Context *a0);
+void HashMessageBlock(DGTHash2Context *ctx);

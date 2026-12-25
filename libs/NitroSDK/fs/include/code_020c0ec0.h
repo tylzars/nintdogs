@@ -50,7 +50,7 @@ extern s64 gBlockRequestTick;
 extern BOOL gBlockP2pPeerActive[];
 
 void ReleaseBlockP2p(void);
-void func_020c1b28(struct BlockP2pWork *a0);
+void func_020c1b28(struct BlockP2pWork *work);
 void SetBlockP2pSendData(s32 *data, s32 size);
 BOOL StartBlockP2p(void);
 void StopBlockP2p(void);

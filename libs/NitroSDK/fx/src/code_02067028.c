@@ -1,87 +1,87 @@
 #include "code_02067028.h"
 
 void MTX_Concat43(const MtxFx43 *lhs, const MtxFx43 *rhs, MtxFx43 *result) {
-    MtxFx43 v1;
-    MtxFx43 *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+    MtxFx43 resultBuffer;
+    MtxFx43 *output;
+    s32 rowElement0;
+    s32 rowElement1;
+    s32 rowElement2;
+    s32 columnElement0;
+    s32 columnElement1;
+    s32 columnElement2;
 
-    v2 = result;
-    if (v2 == rhs) {
-        v2 = &v1;
+    output = result;
+    if (output == rhs) {
+        output = &resultBuffer;
     }
-    v3 = lhs->mRows[0].x;
-    v4 = lhs->mRows[0].y;
-    v5 = lhs->mRows[0].z;
-    v2->mRows[0].x = (s32) DOT3_Q12(v3, rhs->mRows[0].x, v4, rhs->mRows[1].x, v5, rhs->mRows[2].x);
-    v2->mRows[0].y = (s32) DOT3_Q12(v3, rhs->mRows[0].y, v4, rhs->mRows[1].y, v5, rhs->mRows[2].y);
-    v6 = rhs->mRows[0].z;
-    v7 = rhs->mRows[1].z;
-    v8 = rhs->mRows[2].z;
-    v2->mRows[0].z = (s32) DOT3_Q12(v3, v6, v4, v7, v5, v8);
-    v3 = lhs->mRows[1].x;
-    v4 = lhs->mRows[1].y;
-    v5 = lhs->mRows[1].z;
-    v2->mRows[1].z = (s32) DOT3_Q12(v3, v6, v4, v7, v5, v8);
-    v2->mRows[1].y = (s32) DOT3_Q12(v3, rhs->mRows[0].y, v4, rhs->mRows[1].y, v5, rhs->mRows[2].y);
-    v6 = rhs->mRows[0].x;
-    v7 = rhs->mRows[1].x;
-    v8 = rhs->mRows[2].x;
-    v2->mRows[1].x = (s32) DOT3_Q12(v3, v6, v4, v7, v5, v8);
-    v3 = lhs->mRows[2].x;
-    v4 = lhs->mRows[2].y;
-    v5 = lhs->mRows[2].z;
-    v2->mRows[2].x = (s32) DOT3_Q12(v3, v6, v4, v7, v5, v8);
-    v2->mRows[2].y = (s32) DOT3_Q12(v3, rhs->mRows[0].y, v4, rhs->mRows[1].y, v5, rhs->mRows[2].y);
-    v6 = rhs->mRows[0].z;
-    v7 = rhs->mRows[1].z;
-    v8 = rhs->mRows[2].z;
-    v2->mRows[2].z = (s32) DOT3_Q12(v3, v6, v4, v7, v5, v8);
-    v3 = lhs->mRows[3].x;
-    v4 = lhs->mRows[3].y;
-    v5 = lhs->mRows[3].z;
-    v2->mRows[3].z = (s32) (DOT3_Q12(v3, v6, v4, v7, v5, v8) + rhs->mRows[3].z);
-    v2->mRows[3].y = (s32) (DOT3_Q12(v3, rhs->mRows[0].y, v4, rhs->mRows[1].y, v5, rhs->mRows[2].y) + rhs->mRows[3].y);
-    v2->mRows[3].x = (s32) (DOT3_Q12(v3, rhs->mRows[0].x, v4, rhs->mRows[1].x, v5, rhs->mRows[2].x) + rhs->mRows[3].x);
-    if (v2 == &v1) {
-        *result = v1;
+    rowElement0 = lhs->mRows[0].x;
+    rowElement1 = lhs->mRows[0].y;
+    rowElement2 = lhs->mRows[0].z;
+    output->mRows[0].x = (s32) DOT3_Q12(rowElement0, rhs->mRows[0].x, rowElement1, rhs->mRows[1].x, rowElement2, rhs->mRows[2].x);
+    output->mRows[0].y = (s32) DOT3_Q12(rowElement0, rhs->mRows[0].y, rowElement1, rhs->mRows[1].y, rowElement2, rhs->mRows[2].y);
+    columnElement0 = rhs->mRows[0].z;
+    columnElement1 = rhs->mRows[1].z;
+    columnElement2 = rhs->mRows[2].z;
+    output->mRows[0].z = (s32) DOT3_Q12(rowElement0, columnElement0, rowElement1, columnElement1, rowElement2, columnElement2);
+    rowElement0 = lhs->mRows[1].x;
+    rowElement1 = lhs->mRows[1].y;
+    rowElement2 = lhs->mRows[1].z;
+    output->mRows[1].z = (s32) DOT3_Q12(rowElement0, columnElement0, rowElement1, columnElement1, rowElement2, columnElement2);
+    output->mRows[1].y = (s32) DOT3_Q12(rowElement0, rhs->mRows[0].y, rowElement1, rhs->mRows[1].y, rowElement2, rhs->mRows[2].y);
+    columnElement0 = rhs->mRows[0].x;
+    columnElement1 = rhs->mRows[1].x;
+    columnElement2 = rhs->mRows[2].x;
+    output->mRows[1].x = (s32) DOT3_Q12(rowElement0, columnElement0, rowElement1, columnElement1, rowElement2, columnElement2);
+    rowElement0 = lhs->mRows[2].x;
+    rowElement1 = lhs->mRows[2].y;
+    rowElement2 = lhs->mRows[2].z;
+    output->mRows[2].x = (s32) DOT3_Q12(rowElement0, columnElement0, rowElement1, columnElement1, rowElement2, columnElement2);
+    output->mRows[2].y = (s32) DOT3_Q12(rowElement0, rhs->mRows[0].y, rowElement1, rhs->mRows[1].y, rowElement2, rhs->mRows[2].y);
+    columnElement0 = rhs->mRows[0].z;
+    columnElement1 = rhs->mRows[1].z;
+    columnElement2 = rhs->mRows[2].z;
+    output->mRows[2].z = (s32) DOT3_Q12(rowElement0, columnElement0, rowElement1, columnElement1, rowElement2, columnElement2);
+    rowElement0 = lhs->mRows[3].x;
+    rowElement1 = lhs->mRows[3].y;
+    rowElement2 = lhs->mRows[3].z;
+    output->mRows[3].z = (s32) (DOT3_Q12(rowElement0, columnElement0, rowElement1, columnElement1, rowElement2, columnElement2) + rhs->mRows[3].z);
+    output->mRows[3].y = (s32) (DOT3_Q12(rowElement0, rhs->mRows[0].y, rowElement1, rhs->mRows[1].y, rowElement2, rhs->mRows[2].y) + rhs->mRows[3].y);
+    output->mRows[3].x = (s32) (DOT3_Q12(rowElement0, rhs->mRows[0].x, rowElement1, rhs->mRows[1].x, rowElement2, rhs->mRows[2].x) + rhs->mRows[3].x);
+    if (output == &resultBuffer) {
+        *result = resultBuffer;
     }
 }
 
 void MTX_MultVec43(Vec3 *vec, const MtxFx43 *mtx, Vec3 *dst) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
+    s32 vecY;
+    s32 vecX;
+    s32 row1X;
+    s32 vecZ;
+    s32 row0X;
+    s32 row2X;
+    s32 row1Y;
+    s32 row0Y;
+    s32 row2Y;
+    s32 row1Z;
+    s32 row0Z;
+    s32 row2Z;
 
-    v1 = vec->y;
-    v2 = vec->x;
-    v3 = mtx->mRows[1].x;
-    v4 = vec->z;
-    v5 = mtx->mRows[0].x;
-    v6 = mtx->mRows[2].x;
-    dst->x = (s32) ((((s64) v2 * v5 + (s64) v1 * v3) + (s64) v4 * v6) >> 12);
+    vecY = vec->y;
+    vecX = vec->x;
+    row1X = mtx->mRows[1].x;
+    vecZ = vec->z;
+    row0X = mtx->mRows[0].x;
+    row2X = mtx->mRows[2].x;
+    dst->x = (s32) ((((s64) vecX * row0X + (s64) vecY * row1X) + (s64) vecZ * row2X) >> 12);
     dst->x += mtx->mRows[3].x;
-    v7 = mtx->mRows[1].y;
-    v8 = mtx->mRows[0].y;
-    v9 = mtx->mRows[2].y;
-    dst->y = (s32) ((((s64) v2 * v8 + (s64) v1 * v7) + (s64) v4 * v9) >> 12);
+    row1Y = mtx->mRows[1].y;
+    row0Y = mtx->mRows[0].y;
+    row2Y = mtx->mRows[2].y;
+    dst->y = (s32) ((((s64) vecX * row0Y + (s64) vecY * row1Y) + (s64) vecZ * row2Y) >> 12);
     dst->y += mtx->mRows[3].y;
-    v10 = mtx->mRows[1].z;
-    v11 = mtx->mRows[0].z;
-    v12 = mtx->mRows[2].z;
-    dst->z = (s32) ((((s64) v2 * v11 + (s64) v1 * v10) + (s64) v4 * v12) >> 12);
+    row1Z = mtx->mRows[1].z;
+    row0Z = mtx->mRows[0].z;
+    row2Z = mtx->mRows[2].z;
+    dst->z = (s32) ((((s64) vecX * row0Z + (s64) vecY * row1Z) + (s64) vecZ * row2Z) >> 12);
     dst->z += mtx->mRows[3].z;
 }

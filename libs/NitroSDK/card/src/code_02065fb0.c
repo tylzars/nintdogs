@@ -10,20 +10,20 @@
 #include "code_02066588.h"
 
 void CARDi_OnReadCard(void) {
-    s32 v1;
-    u8 *v2;
-    enum { SOURCE_OFFSET_ZERO } v3;
+    s32 len;
+    u8 *dst;
+    enum { SOURCE_OFFSET_ZERO } src;
 
     MI_StopDma(gAccessState.mDma);
-    v3 = gAccessState.mSrc;
-    v2 = gAccessState.mDst;
-    v1 = gAccessState.mLen;
-    v1 -= ROM_READ_PAGE_SIZE;
-    v2 += ROM_READ_PAGE_SIZE;
-    gAccessState.mSrc = v3 + ROM_READ_PAGE_SIZE;
-    gAccessState.mDst = v2;
-    gAccessState.mLen = v1;
-    if (v1 == 0) {
+    src = gAccessState.mSrc;
+    dst = gAccessState.mDst;
+    len = gAccessState.mLen;
+    len -= ROM_READ_PAGE_SIZE;
+    dst += ROM_READ_PAGE_SIZE;
+    gAccessState.mSrc = src + ROM_READ_PAGE_SIZE;
+    gAccessState.mDst = dst;
+    gAccessState.mLen = len;
+    if (len == 0) {
         OS_DisableIrqMask(CARD_IRQ_MASK);
         OS_ResetRequestIrqMask(CARD_IRQ_MASK);
         FinishCardRomRead();
@@ -50,42 +50,42 @@ static inline s32 DoesCardDmaTouchTcm(u32 dst, u32 len) {
 }
 
 s32 CARDi_TryReadCardDma(RomStat *romStat) {
-    CARDiCommon *const v1 = &gAccessState;
-    u32 v3;
-    s32 v4 = 0;
-    s32 v5 = 0;
-    s32 v6 = 0;
-    u32 v2 = (u32) v1->mDst;
-    enum { DST_AND_DMA_OK = 1 } v7 = 0;
-    u32 v11;
+    CARDiCommon *const common = &gAccessState;
+    u32 len;
+    s32 useDma = 0;
+    s32 dmaAligned = 0;
+    s32 dmaUsable = 0;
+    u32 dst = (u32) common->mDst;
+    enum { DST_AND_DMA_OK = 1 } dstAndChannelOk = 0;
+    u32 enabled;
 
-    if ((v2 & 3) == 0 && v1->mDma <= ROM_CARD_LAST_DMA_CHANNEL) {
-        v7 = DST_AND_DMA_OK;
+    if ((dst & 3) == 0 && common->mDma <= ROM_CARD_LAST_DMA_CHANNEL) {
+        dstAndChannelOk = DST_AND_DMA_OK;
     }
-    if (v7 != 0) {
-        v3 = v1->mLen;
-        if (DoesCardDmaTouchTcm(v2, v3) == 0) {
-            v6 = 1;
+    if (dstAndChannelOk != 0) {
+        len = common->mLen;
+        if (DoesCardDmaTouchTcm(dst, len) == 0) {
+            dmaUsable = 1;
         }
     }
-    if (v6 != 0 && ((v1->mSrc | v1->mLen) & (ROM_READ_PAGE_SIZE - 1)) == 0) {
-        v5 = 1;
+    if (dmaUsable != 0 && ((common->mSrc | common->mLen) & (ROM_READ_PAGE_SIZE - 1)) == 0) {
+        dmaAligned = 1;
     }
-    if (v5 != 0 && v1->mLen != 0) {
-        v4 = 1;
+    if (dmaAligned != 0 && common->mLen != 0) {
+        useDma = 1;
     }
     romStat->mCtrl = (*(volatile s32 *) 0x27ffe60 & ~0x7000000) | 0xa1000000;
-    if (v4 != 0) {
-        v11 = OS_DisableInterrupts();
-        DC_StoreRange(v1->mDst, v1->mLen);
-        DC_InvalidateRange(v1->mDst, v1->mLen);
-        IC_InvalidateRange(v1->mDst, v1->mLen);
+    if (useDma != 0) {
+        enabled = OS_DisableInterrupts();
+        DC_StoreRange(common->mDst, common->mLen);
+        DC_InvalidateRange(common->mDst, common->mLen);
+        IC_InvalidateRange(common->mDst, common->mLen);
         OS_SetIrqFunction(CARD_IRQ_MASK, (void (*)(u32)) CARDi_OnReadCard);
         OS_ResetRequestIrqMask(CARD_IRQ_MASK);
         OS_EnableIrqMask(CARD_IRQ_MASK);
         DC_WaitWriteBufferEmpty();
-        OS_RestoreInterrupts(v11);
+        OS_RestoreInterrupts(enabled);
         SetCardDma();
     }
-    return v4;
+    return useDma;
 }

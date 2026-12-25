@@ -28,22 +28,22 @@ void OSi_IrqTimer3(void) {
 }
 
 void OS_WaitIrq(s32 clear, s32 irqFlags) {
-    u32 v1 = OS_DisableInterrupts();
-    struct IrqCheckView *v3;
-    u32 *v2;
+    u32 enabled = OS_DisableInterrupts();
+    struct IrqCheckView *dtcm;
+    u32 *pendingFlags;
 
     if (clear != 0) {
         ((struct IrqCheckView *) HW_DTCM)->mCheckFlags &= ~irqFlags;
     }
-    OS_RestoreInterrupts(v1);
-    v3 = (struct IrqCheckView *) HW_DTCM;
-    if ((irqFlags & v3->mCheckFlags) != 0) {
+    OS_RestoreInterrupts(enabled);
+    dtcm = (struct IrqCheckView *) HW_DTCM;
+    if ((irqFlags & dtcm->mCheckFlags) != 0) {
         return;
     }
-    v2 = &v3->mCheckFlags;
+    pendingFlags = &dtcm->mCheckFlags;
     do {
         SleepThread(&OSi_IrqThreadQueue.mThreadMask);
-    } while ((irqFlags & *v2) == 0);
+    } while ((irqFlags & *pendingFlags) == 0);
 }
 
 s32 DGT_Hash2Reset(DGTHash2Context *ctx) {
@@ -64,8 +64,8 @@ s32 DGT_Hash2Reset(DGTHash2Context *ctx) {
 }
 
 s32 DGT_Hash2GetDigest(DGTHash2Context *ctx, u8 *digest) {
-    s32 v2;
-    s32 v5;
+    s32 clearIndex;
+    s32 digestIndex;
 
     if (!ctx || !digest) {
         return 1;
@@ -75,15 +75,15 @@ s32 DGT_Hash2GetDigest(DGTHash2Context *ctx, u8 *digest) {
     }
     if (ctx->mFinished == 0) {
         FinishHashMessage(ctx);
-        for (v2 = 0; v2 < 0x40; v2++) {
-            ctx->mMessageBlock[v2] = 0;
+        for (clearIndex = 0; clearIndex < 0x40; clearIndex++) {
+            ctx->mMessageBlock[clearIndex] = 0;
         }
         ctx->mBitCountLow = 0;
         ctx->mBitCountHigh = 0;
         ctx->mFinished = 1;
     }
-    for (v5 = 0; v5 < 0x14; v5++) {
-        digest[v5] = ctx->mWords[v5 >> 2] >> (3 - (v5 & 3) << 3);
+    for (digestIndex = 0; digestIndex < 0x14; digestIndex++) {
+        digest[digestIndex] = ctx->mWords[digestIndex >> 2] >> (3 - (digestIndex & 3) << 3);
     }
     return 0;
 }
@@ -119,106 +119,106 @@ s32 DGT_Hash2SetSource(DGTHash2Context *ctx, const u8 *input, u32 length) {
     return 0;
 }
 
-void HashMessageBlock(DGTHash2Context *a0) {
-    s32 v1 = DGTi_OverlayTableMode;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v10;
-    u32 v12;
-    u32 v13;
-    u32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 *v2;
-    s32 v18;
-    s32 v20;
-    s32 v21;
-    s32 v22;
-    s32 v23;
-    s32 v25;
-    s32 v26;
-    s32 v27;
-    s32 v29;
-    s32 v30;
-    s32 v31;
-    s32 v33;
-    s32 v34;
-    s32 v35;
-    struct HashRoundConstants b8 = {0x5a827999, 0x6ed9eba1, -1894007588, -899497514};
-    s32 b24[81];
+void HashMessageBlock(DGTHash2Context *ctx) {
+    s32 shouldZeroWords = DGTi_OverlayTableMode;
+    s32 savedWord6;
+    s32 savedWord14;
+    s32 loadIndex;
+    s32 expandIndex;
+    u32 mixedWord;
+    u32 hashA;
+    u32 hashB;
+    s32 hashC;
+    s32 hashD;
+    s32 hashE;
+    s32 *blockWords;
+    s32 firstRound;
+    s32 scheduleWord;
+    s32 firstSum;
+    s32 secondConstant;
+    s32 secondRound;
+    s32 secondSum;
+    s32 thirdConstant;
+    s32 thirdRound;
+    s32 thirdSum;
+    s32 fourthConstant;
+    s32 fourthRound;
+    s32 fourthSum;
+    s32 fourthNextHashA;
+    s32 nextHashA;
+    struct HashRoundConstants roundConstants = {0x5a827999, 0x6ed9eba1, -1894007588, -899497514};
+    s32 schedule[81];
 
-    v2 = (s32 *) a0->mMessageBlock;
-    if (v1 != 0) {
-        v3 = v2[6];
-        v4 = v2[14];
-        v2[6] = 0;
-        v2[14] = 0;
+    blockWords = (s32 *) ctx->mMessageBlock;
+    if (shouldZeroWords != 0) {
+        savedWord6 = blockWords[6];
+        savedWord14 = blockWords[14];
+        blockWords[6] = 0;
+        blockWords[14] = 0;
     }
-    for (v5 = 0; v5 < 0x10; v5++) {
-        b24[v5] = a0->mMessageBlock[v5 * 4] << 0x18;
-        b24[v5] |= a0->mMessageBlock[v5 * 4 + 1] << 0x10;
-        b24[v5] |= a0->mMessageBlock[v5 * 4 + 2] << 8;
-        b24[v5] |= a0->mMessageBlock[v5 * 4 + 3];
+    for (loadIndex = 0; loadIndex < 0x10; loadIndex++) {
+        schedule[loadIndex] = ctx->mMessageBlock[loadIndex * 4] << 0x18;
+        schedule[loadIndex] |= ctx->mMessageBlock[loadIndex * 4 + 1] << 0x10;
+        schedule[loadIndex] |= ctx->mMessageBlock[loadIndex * 4 + 2] << 8;
+        schedule[loadIndex] |= ctx->mMessageBlock[loadIndex * 4 + 3];
     }
-    for (v10 = 0x10; v10 < 0x50; v10++) {
-        v12 = b24[v10 - 0x10] ^ (b24[v10 - 0xe] ^ (b24[v10 - 3] ^ b24[v10 - 8]));
-        b24[v10] = (v12 << 1) | (v12 >> 0x1f);
+    for (expandIndex = 0x10; expandIndex < 0x50; expandIndex++) {
+        mixedWord = schedule[expandIndex - 0x10] ^ (schedule[expandIndex - 0xe] ^ (schedule[expandIndex - 3] ^ schedule[expandIndex - 8]));
+        schedule[expandIndex] = (mixedWord << 1) | (mixedWord >> 0x1f);
     }
-    v13 = a0->mWords[0];
-    v14 = a0->mWords[1];
-    v15 = a0->mWords[2];
-    v16 = a0->mWords[3];
-    v17 = a0->mWords[4];
-    for (v18 = 0; v18 < 0x14; v18++) {
-        v20 = b24[v18];
-        v21 = v20 + (v17 + (((v13 << 5) | (v13 >> 0x1b)) + ((v14 & v15) | (~v14 & v16))));
-        v35 = b8.mFirstRoundsConstant + v21;
-        v17 = v16;
-        v16 = v15;
-        v15 = (v14 << 0x1e) | (v14 >> 2);
-        v14 = v13;
-        v13 = v35;
+    hashA = ctx->mWords[0];
+    hashB = ctx->mWords[1];
+    hashC = ctx->mWords[2];
+    hashD = ctx->mWords[3];
+    hashE = ctx->mWords[4];
+    for (firstRound = 0; firstRound < 0x14; firstRound++) {
+        scheduleWord = schedule[firstRound];
+        firstSum = scheduleWord + (hashE + (((hashA << 5) | (hashA >> 0x1b)) + ((hashB & hashC) | (~hashB & hashD))));
+        nextHashA = roundConstants.mFirstRoundsConstant + firstSum;
+        hashE = hashD;
+        hashD = hashC;
+        hashC = (hashB << 0x1e) | (hashB >> 2);
+        hashB = hashA;
+        hashA = nextHashA;
     }
-    v22 = b8.mSecondRoundsConstant;
-    for (v23 = 0x14; v23 < 0x28; v23++) {
-        v25 = b24[v23] + (v17 + (((v13 << 5) | (v13 >> 0x1b)) + (v16 ^ (v14 ^ v15))));
-        v35 = v22 + v25;
-        v17 = v16;
-        v16 = v15;
-        v15 = (v14 << 0x1e) | (v14 >> 2);
-        v14 = v13;
-        v13 = v35;
+    secondConstant = roundConstants.mSecondRoundsConstant;
+    for (secondRound = 0x14; secondRound < 0x28; secondRound++) {
+        secondSum = schedule[secondRound] + (hashE + (((hashA << 5) | (hashA >> 0x1b)) + (hashD ^ (hashB ^ hashC))));
+        nextHashA = secondConstant + secondSum;
+        hashE = hashD;
+        hashD = hashC;
+        hashC = (hashB << 0x1e) | (hashB >> 2);
+        hashB = hashA;
+        hashA = nextHashA;
     }
-    v26 = b8.mThirdRoundsConstant;
-    for (v27 = 0x28; v27 < 0x3c; v27++) {
-        v29 = b24[v27] + (v17 + (((v13 << 5) | (v13 >> 0x1b)) + ((v15 & v16) | (v14 & (v15 | v16)))));
-        v35 = v26 + v29;
-        v17 = v16;
-        v16 = v15;
-        v15 = (v14 << 0x1e) | (v14 >> 2);
-        v14 = v13;
-        v13 = v35;
+    thirdConstant = roundConstants.mThirdRoundsConstant;
+    for (thirdRound = 0x28; thirdRound < 0x3c; thirdRound++) {
+        thirdSum = schedule[thirdRound] + (hashE + (((hashA << 5) | (hashA >> 0x1b)) + ((hashC & hashD) | (hashB & (hashC | hashD)))));
+        nextHashA = thirdConstant + thirdSum;
+        hashE = hashD;
+        hashD = hashC;
+        hashC = (hashB << 0x1e) | (hashB >> 2);
+        hashB = hashA;
+        hashA = nextHashA;
     }
-    v30 = b8.mFourthRoundsConstant;
-    for (v31 = 0x3c; v31 < 0x50; v31++) {
-        v33 = b24[v31] + (v17 + (((v13 << 5) | (v13 >> 0x1b)) + (v16 ^ (v14 ^ v15))));
-        v34 = v30 + v33;
-        v17 = v16;
-        v16 = v15;
-        v15 = (v14 << 0x1e) | (v14 >> 2);
-        v14 = v13;
-        v13 = v34;
+    fourthConstant = roundConstants.mFourthRoundsConstant;
+    for (fourthRound = 0x3c; fourthRound < 0x50; fourthRound++) {
+        fourthSum = schedule[fourthRound] + (hashE + (((hashA << 5) | (hashA >> 0x1b)) + (hashD ^ (hashB ^ hashC))));
+        fourthNextHashA = fourthConstant + fourthSum;
+        hashE = hashD;
+        hashD = hashC;
+        hashC = (hashB << 0x1e) | (hashB >> 2);
+        hashB = hashA;
+        hashA = fourthNextHashA;
     }
-    a0->mWords[0] += v34;
-    a0->mWords[1] += v14;
-    a0->mWords[2] += v15;
-    a0->mWords[3] += v16;
-    a0->mWords[4] += v17;
-    a0->mBufferLen = 0;
+    ctx->mWords[0] += fourthNextHashA;
+    ctx->mWords[1] += hashB;
+    ctx->mWords[2] += hashC;
+    ctx->mWords[3] += hashD;
+    ctx->mWords[4] += hashE;
+    ctx->mBufferLen = 0;
     if (DGTi_OverlayTableMode != 0) {
-        v2[6] = v3;
-        v2[14] = v4;
+        blockWords[6] = savedWord6;
+        blockWords[14] = savedWord14;
     }
 }

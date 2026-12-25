@@ -452,7 +452,7 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
     s32 fileKind;
     s32 messageFile;
     void *dog;
-    s32 v30;
+    s32 dogKind;
     u16 *infoText;
     s32 labelKind;
     s32 messageId;
@@ -589,9 +589,9 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
             {{0x23be, 0x23c8}, {0x23bf, 0x23c9}, {0x23c0, 0x23ca}, {0x23c1, 0x23cb}, {0x23c2, 0x23cc}}};
 
         dog = GetDogObject(*dogIndex);
-        v30 = GetDogKind(dog);
+        dogKind = GetDogKind(dog);
         infoText = GetMessageTextById(
-            gMessageFiles->mMessages[8], messageIds.mMessageIds[v30][GetDogSex(dog)],
+            gMessageFiles->mMessages[8], messageIds.mMessageIds[dogKind][GetDogSex(dog)],
             (((struct DogMessageVariants *) dogIndex)->mVariants[((struct DogMessageVariants *) dogIndex)->mDogIndex]));
     } else {
         infoText = CopyConsoleMessage(2, messageFile, item->mMessageId, 1);

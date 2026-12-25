@@ -5,7 +5,7 @@
 
 extern u16 gFieldCameraDebugSlot;
 
-s32 PlaceFieldItem(s32 a0, s32 kind, s32 state);
+s32 PlaceFieldItem(s32 controlIndex, s32 kind, s32 state);
 void PrintItemDebug(void);
 struct FieldCamera *GetFieldCamera(void);
 struct FieldCamera *CreateFieldCamera(NNSFndHeapHandle heap);

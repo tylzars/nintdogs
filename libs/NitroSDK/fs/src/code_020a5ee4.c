@@ -7,7 +7,7 @@
 
 u16 gFieldCameraDebugSlot = 6;
 
-s32 PlaceFieldItem(s32 a0, s32 kind, s32 state) {
+s32 PlaceFieldItem(s32 controlIndex, s32 kind, s32 state) {
     s32 index;
     struct ItemObject *item;
 
@@ -16,7 +16,7 @@ s32 PlaceFieldItem(s32 a0, s32 kind, s32 state) {
     if (item == NULL) {
         return -1;
     }
-    item->mStatus.mControlIndex = a0;
+    item->mStatus.mControlIndex = controlIndex;
     item->mStatus.mPlacedFrames = 0;
     RequestItemState(item, state, -1, -1);
     return index;

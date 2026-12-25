@@ -69,8 +69,8 @@ void EnterPotState(struct ItemObject *item) {
 }
 
 void BouncePotOffDog(struct ItemObject *item, Vec3 *push) {
-    struct PotWork *v1 = item->mWork;
-    BounceItemOffDog(item, push, v1->mUnk_00->mMotionParams[3]);
+    struct PotWork *work = item->mWork;
+    BounceItemOffDog(item, push, work->mUnk_00->mMotionParams[3]);
 }
 
 // A pot that falls onto the floor breaks and pays its money.

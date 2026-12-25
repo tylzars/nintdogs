@@ -58,13 +58,13 @@ void FSi_InitRom(u32 dmaNo) {
         SetArchiveProc(&fsi_arc_rom, FSi_EmptyArchiveProc, -1);
         LoadArchive(&fsi_arc_rom, NULL, 0, 0, 0, 0, ReadDummyCallback, WriteDummyCallback);
     } else {
-        const CARDRomRegion *const v1 = GetNameTableRegion();
-        const CARDRomRegion *const v2 = GetFileTableRegion();
+        const CARDRomRegion *const nameTableRegion = GetNameTableRegion();
+        const CARDRomRegion *const fileTableRegion = GetFileTableRegion();
         SetArchiveProc(&fsi_arc_rom, FSi_RomArchiveProc, 0x602);
-        if (v1->mOffset == -1 || v1->mOffset == 0 || v2->mOffset == -1 || v2->mOffset == 0) {
+        if (nameTableRegion->mOffset == -1 || nameTableRegion->mOffset == 0 || fileTableRegion->mOffset == -1 || fileTableRegion->mOffset == 0) {
             return;
         }
-        LoadArchive(&fsi_arc_rom, NULL, v2->mOffset, v2->mLength, v1->mOffset, v1->mLength, FSi_ReadRomCallback,
+        LoadArchive(&fsi_arc_rom, NULL, fileTableRegion->mOffset, fileTableRegion->mLength, nameTableRegion->mOffset, nameTableRegion->mLength, FSi_ReadRomCallback,
                     WriteDummyCallback);
     }
 }

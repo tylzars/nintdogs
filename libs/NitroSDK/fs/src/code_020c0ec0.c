@@ -38,8 +38,8 @@ void ReleaseBlockP2p(void) {
     gBlockP2p = NULL;
 }
 
-void func_020c1b28(struct BlockP2pWork *a0) {
-    gBlockP2p->mUnk_00[0] = a0;
+void func_020c1b28(struct BlockP2pWork *work) {
+    gBlockP2p->mUnk_00[0] = work;
 }
 
 void SetBlockP2pSendData(s32 *data, s32 size) {

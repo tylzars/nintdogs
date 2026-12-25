@@ -16,21 +16,21 @@ extern u32 fsi_digest_key_len;
 
 u32 fsi_digest_key_len = 0x40;
 
-BOOL FSi_CompareDigest(const OverlayDigest *a0, const u8 *a1, u32 a2) {
-    u8 b0[0x14];
-    u8 b20[0x40];
+BOOL FSi_CompareDigest(const OverlayDigest *expected, const u8 *data, u32 size) {
+    u8 hmac[0x14];
+    u8 key[0x40];
     u32 i;
-    const u32 *v1;
+    const u32 *hmacWords;
 
-    MI_CpuFill8(b0, 0, sizeof(b0));
-    MI_CpuCopy8(fsi_digest_key_ptr, b20, fsi_digest_key_len);
-    DGT_Hash2CalcHmac(b0, a1, a2, b20, fsi_digest_key_len);
-    v1 = (const u32 *) b0;
+    MI_CpuFill8(hmac, 0, sizeof(hmac));
+    MI_CpuCopy8(fsi_digest_key_ptr, key, fsi_digest_key_len);
+    DGT_Hash2CalcHmac(hmac, data, size, key, fsi_digest_key_len);
+    hmacWords = (const u32 *) hmac;
     for (i = 0; i < 0x14; i += 4) {
-        if (*v1 != *(const u32 *) &a0->mHash[i]) {
+        if (*hmacWords != *(const u32 *) &expected->mHash[i]) {
             break;
         }
-        v1++;
+        hmacWords++;
     }
     return i == 0x14;
 }

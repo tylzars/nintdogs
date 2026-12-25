@@ -13,26 +13,26 @@ CARDiCommon gAccessState;
 s32 gCardEnabled;
 
 void CARDi_InitCommon(void) {
-    CARDiCommon *const v1 = &gAccessState;
-    s32 v5;
-    volatile u32 b8;
+    CARDiCommon *const common = &gAccessState;
+    s32 savedRegion;
+    volatile u32 clearValue;
 
     gAccessState.mLockOwner = CARD_OWNER_NONE;
     gAccessState.mLockRef = 0;
-    b8 = 0;
+    clearValue = 0;
     gAccessState.mLockTarget = 0;
     gAccessState.mCmd = &gRequestBlock;
-    MIi_CpuClearFast(b8, &gRequestBlock, 0x40);
+    MIi_CpuClearFast(clearValue, &gRequestBlock, 0x40);
     DC_FlushRange(&gRequestBlock, 0x40);
-    v5 = GetProtectionRegion2();
+    savedRegion = GetProtectionRegion2();
     OS_SetProtectionRegion2(0);
     MI_CpuCopy8((void *) (*(vu16 *) 0x27ffc40 == 2 ? 0x23fe940 : 0x27ffe00), gRomHeaderCopy, 0x160);
-    OS_SetProtectionRegion2(v5);
-    v1->mLockQueue = 0;
-    v1->mBusyQ = 0;
-    v1->mPriority = ACCESS_TASK_THREAD_PRIORITY;
-    CreateThread(&v1->mThread, CARDi_TaskThread, 0, gAccessState.mThreadStack + 0x400, 0x400, v1->mPriority);
-    OS_WakeupThreadDirect(&v1->mThread);
+    OS_SetProtectionRegion2(savedRegion);
+    common->mLockQueue = 0;
+    common->mBusyQ = 0;
+    common->mPriority = ACCESS_TASK_THREAD_PRIORITY;
+    CreateThread(&common->mThread, CARDi_TaskThread, 0, gAccessState.mThreadStack + 0x400, 0x400, common->mPriority);
+    OS_WakeupThreadDirect(&common->mThread);
     PXI_SetFifoRecvCallback(CARD_PXI_TAG, CARDi_OnFifoRecv);
     if (*(vu16 *) 0x27ffc40 == 2) {
         return;

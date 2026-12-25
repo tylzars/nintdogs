@@ -50,22 +50,22 @@ BOOL LoadOverlayInfoCore(FSOverlayInfo *info, u32 selector, u32 index, FSArchive
     FSFile file;
     FSFileID id;
     u32 off;
-    u32 v0;
-    u32 v1;
+    u32 tableOffset;
+    u32 tableLength;
 
     if (selector == 0) {
-        v0 = ovt9Offset;
-        v1 = ovt9Length;
+        tableOffset = ovt9Offset;
+        tableLength = ovt9Length;
     } else {
-        v0 = ovt7Offset;
-        v1 = ovt7Length;
+        tableOffset = ovt7Offset;
+        tableLength = ovt7Length;
     }
     off = index << 5;
-    if (off >= v1) {
+    if (off >= tableLength) {
         return FALSE;
     }
     InitFile(&file);
-    if (!OpenFileDirect(&file, arc, v0 + off, v0 + v1, -1)) {
+    if (!OpenFileDirect(&file, arc, tableOffset + off, tableOffset + tableLength, -1)) {
         return FALSE;
     }
     if (FS_ReadFile(&file, info, 0x20) != 0x20) {

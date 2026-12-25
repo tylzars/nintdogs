@@ -227,12 +227,12 @@ void UpdateRopeMoveLevel(struct ItemObject *item) {
     s32 absY;
     s32 sumXY;
     s32 isDragged;
-    struct RopeItemWork *v5;
+    struct RopeItemWork *work;
     Vec3 velocity;
 
     GetFieldControl(item->mStatus.mControlIndex);
-    v5 = item->mWork;
-    velocity = v5->mVelocities[5];
+    work = item->mWork;
+    velocity = work->mVelocities[5];
     velX = velocity.x;
     if (velX > 0x2000) {
         isFast = TRUE;
@@ -1528,10 +1528,10 @@ void RegisterBowlItemCallbacks(s32 kind) {
 }
 
 s32 GetBowlServings(struct ItemObject *item) {
-    struct BowlWork *v1;
+    struct BowlWork *work;
 
-    v1 = item->mWork;
-    return v1->mServings;
+    work = item->mWork;
+    return work->mServings;
 }
 
 void ConsumeBowlServings(struct ItemObject *item, s32 amount) {

@@ -18,7 +18,7 @@
 
 u16 gTrickListRowCellIds[4] = {0x16, 9, 0xf, 0};
 
-u16 *GetTrickListTagText(s32 tag, s32 a1) {
+u16 *GetTrickListTagText(s32 tag, s32 occurrence) {
     void *text;
     void *dog;
     struct TrickListSceneView *scene;
@@ -322,7 +322,7 @@ void UpdateTrickListSceneLeave(void) {
     }
 }
 
-u16 *GetHotelSelectTagText(s32 tag, s32 a1) {
+u16 *GetHotelSelectTagText(s32 tag, s32 occurrence) {
     struct HotelSelectScene *view;
     u16 *name;
     s32 source;

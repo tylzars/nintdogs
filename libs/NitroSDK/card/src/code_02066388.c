@@ -5,12 +5,12 @@
 #include "code_0207f3ec.h"
 
 s32 CARDi_Request(CARDiCommon *common, s32 reqType, s32 retryCount) {
-    s32 v1;
-    CardCommandArg *v2;
-    s32 v3;
-    s32 v4;
+    s32 triesRemaining;
+    CardCommandArg *commandArg;
+    s32 enabled;
+    s32 result;
 
-    v1 = retryCount;
+    triesRemaining = retryCount;
     if ((common->mFlag & 2) == 0) {
         common->mFlag |= 2;
         while (PXI_IsCallbackReady(0xb, 1) == 0) {
@@ -26,20 +26,20 @@ s32 CARDi_Request(CARDiCommon *common, s32 reqType, s32 retryCount) {
         while (PXI_SendWordByFifo(0xb, reqType, 1) < 0) {
         }
         if (reqType == 0) {
-            v2 = common->mCmd;
-            while (PXI_SendWordByFifo(0xb, (u32) v2, 1) < 0) {
+            commandArg = common->mCmd;
+            while (PXI_SendWordByFifo(0xb, (u32) commandArg, 1) < 0) {
             }
         }
-        v3 = OS_DisableInterrupts();
+        enabled = OS_DisableInterrupts();
         while ((common->mFlag & 0x20) != 0) {
             SleepThread(0);
         }
-        OS_RestoreInterrupts((u32) v3);
-        v4 = common->mCmd->mResult;
-        if (v4 != 4) {
+        OS_RestoreInterrupts((u32) enabled);
+        result = common->mCmd->mResult;
+        if (result != 4) {
             break;
         }
-        v1--;
-    } while (v1 > 0);
-    return v4 == 0;
+        triesRemaining--;
+    } while (triesRemaining > 0);
+    return result == 0;
 }

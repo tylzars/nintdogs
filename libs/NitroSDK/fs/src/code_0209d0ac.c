@@ -75,7 +75,7 @@ const struct ShopListFileNames gShopListFileNames[5] = {{gShopBg00Obj00NclrName,
                                                         {gShopObj01NclrName, gShopBg01NclrName, gShopBg01NcgrName}};
 
 void InitShopScene(struct ShopScene *scene) {
-    s32 v1;
+    s32 trainerPoints;
     struct ShopParams *params;
     const struct ShopListFileNames *fileNames;
     s32 shopKind;
@@ -106,11 +106,11 @@ void InitShopScene(struct ShopScene *scene) {
     s32 reformRow;
     struct Console *console;
 
-    v1 = GetTrainerPoints();
+    trainerPoints = GetTrainerPoints();
     params = &scene->mShopParams;
     fileNames = &gShopListFileNames[scene->mShopParams.mShopKind];
     if (params->mPriceRollRequested) {
-        RollShopPriceRates(v1);
+        RollShopPriceRates(trainerPoints);
         params->mPriceRollRequested = FALSE;
     }
     shopKind = params->mShopKind;
@@ -124,10 +124,10 @@ void InitShopScene(struct ShopScene *scene) {
     } else {
         switch (shopKind) {
             case 0:
-                itemMask = v1 >= 0x2710 ? 7 : v1 >= 0x12c ? 3 : 1;
+                itemMask = trainerPoints >= 0x2710 ? 7 : trainerPoints >= 0x12c ? 3 : 1;
                 break;
             case 1:
-                itemMask = v1 >= 0x2710 ? 0x3f : v1 >= 0x12c ? 0x1b : 1;
+                itemMask = trainerPoints >= 0x2710 ? 0x3f : trainerPoints >= 0x12c ? 0x1b : 1;
                 break;
         }
         scene->mItemCount = CollectShopItems(scene->mItems, 0x46, itemMask);

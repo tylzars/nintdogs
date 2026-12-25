@@ -14,8 +14,8 @@
 #include "main/code_02118a30.h"
 
 void BouncePotOffWall(struct ItemObject *item, Vec3 *normal) {
-    struct ItemPhysicsParams **v1 = item->mWork;
-    BounceItemOffWall(item, normal, (*v1)->mMotionParams[2], 0);
+    struct ItemPhysicsParams **work = item->mWork;
+    BounceItemOffWall(item, normal, (*work)->mMotionParams[2], 0);
 }
 
 void CatchOrFreePot(struct ItemObject *item, s32 dogIndex) {
