@@ -3,7 +3,7 @@
 #include "types.h"
 #include "code_0206dc00.h"
 
-s32 StoreReceivedChunk(Unk0206dc00C *a, s32 b, void *c);
-s32 WBTi_FindBitmapIndex(Unk0206dc00C *bitmap);
-void MarkChunkReceived(Unk0206dc00C *a, s32 b);
-s32 IsChunkReceived(Unk0206dc00C *a, s32 b);
+s32 StoreReceivedChunk(WBTPacketBitmap *a, s32 b, void *c);
+s32 WBTi_FindBitmapIndex(WBTPacketBitmap *bitmap);
+void MarkChunkReceived(WBTPacketBitmap *a, s32 b);
+s32 IsChunkReceived(WBTPacketBitmap *a, s32 b);

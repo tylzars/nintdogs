@@ -350,7 +350,7 @@ void RestoreSoundVolumes(s32 frames) {
 s32 PlayCommonSound(s32 index) {
     switch (index) {
         case 0x73:
-            gMusic.mUnk_36 = 1;
+            gMusic.mIsReactionLimited = 1;
             break;
         case 0x4d:
             if (GetSndSeqArcIndex(&gCommonSoundHandle) == 0x13) {
@@ -364,12 +364,12 @@ s32 PlayCommonSound(s32 index) {
             break;
         case 0x28:
         case 0x44:
-            if (GetSndSeqNo(&gJingle.mUnk_00) == 0x1e) {
+            if (GetSndSeqNo(&gJingle.mJingleHandle) == 0x1e) {
                 return -1;
             }
             break;
         case 0x40:
-            if (GetSndSeqNo(&gJingle.mUnk_00) == 0x1f) {
+            if (GetSndSeqNo(&gJingle.mJingleHandle) == 0x1f) {
                 return -1;
             }
             break;
@@ -404,7 +404,7 @@ s32 PlayCommonSound(s32 index) {
         case 0x43:
             if (gSoundWork.mAreaId == 0x1e) {
                 MoveMusicPercentEx(0x32, 0x3c);
-                gMusic.mUnk_10 = 0x32;
+                gMusic.mUnmutePercent = 0x32;
             }
             break;
         case 6:
@@ -430,7 +430,7 @@ s32 PlayCommonSound(s32 index) {
 void StopCommonSound(s32 index, s32 frames) {
     if (index == 0x43 && gSoundWork.mAreaId == 0x1e) {
         MoveMusicPercentEx(0x64, 0x3c);
-        gMusic.mUnk_10 = 0x64;
+        gMusic.mUnmutePercent = 0x64;
     }
     func_02070f18(SEQ_ARC_COMMON, index, frames);
 }
@@ -485,9 +485,9 @@ void PlayItemPickSound(s32 itemType, s32 itemKind) {
 
     if (itemType == 0 && (soundKind = gItemSoundKinds[itemKind]) && itemKind != gItemSoundWork.mRecordKind) {
         if (soundKind->mSeqArcNo == 0x30 && StopRecordSound(0x1e) != 0) {
-            NNS_SndArcPlayerStartSeqArc(&gMusic.mUnk_08, 0x30, 9);
+            NNS_SndArcPlayerStartSeqArc(&gMusic.mRecordNoiseHandle, 0x30, 9);
         }
-        gMusic.mUnk_36 = 1;
+        gMusic.mIsReactionLimited = 1;
     }
     PlayCommonSound(0x21);
 }
@@ -808,7 +808,7 @@ s32 PlayAreaSound(s32 index) {
                 }
                 break;
             case 9:
-                if (GetSndSeqNo(&gMusic.mUnk_00) != 45) {
+                if (GetSndSeqNo(&gMusic.mMusicHandle) != 45) {
                     StopAreaSound_inline(6);
                     PlayMusic(43);
                 }
@@ -820,7 +820,7 @@ s32 PlayAreaSound(s32 index) {
                 break;
             case 7:
                 StopAreaSound_inline(6);
-                if (GetSndSeqNo(&gMusic.mUnk_00) == 45) {
+                if (GetSndSeqNo(&gMusic.mMusicHandle) == 45) {
                     return -1;
                 }
                 PlaySound(seqArcNo, 9);

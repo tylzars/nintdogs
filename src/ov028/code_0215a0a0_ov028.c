@@ -180,15 +180,15 @@ void ReceiveJoyTestWirelessEvent(struct WirelessLinkEvent *event) {
     }
 }
 
-void ReceiveJoyTestBlockReply(Unk0206dc00E *message) {
+void ReceiveJoyTestBlockReply(WBTCommand *message) {
     s32 aid;
     s32 command;
     struct JoyTestTransfer *transfer;
     struct JoyTestTransfer *dataTransfer;
     struct JoyTestBlockInfo *info;
 
-    aid = WBT_AidbitmapToAid(message->mUnk_0a);
-    command = message->mUnk_04;
+    aid = WBT_AidbitmapToAid(message->mPeerBmp);
+    command = message->mEvent;
     switch (command) {
         case 8:
             if (message->mUnk_14.a.mUnk_14 < 0x3e8) {
@@ -198,7 +198,7 @@ void ReceiveJoyTestBlockReply(Unk0206dc00E *message) {
             gJoyTestTransfer.mTransfer->mSendDone = TRUE;
             return;
         case 3:
-            if (message->mUnk_08 != 0) {
+            if (message->mTargetBmp != 0) {
                 return;
             }
             transfer = gJoyTestTransfer.mTransfer;
@@ -208,7 +208,7 @@ void ReceiveJoyTestBlockReply(Unk0206dc00E *message) {
             }
             return;
         case 7:
-            if (message->mUnk_08 != 0) {
+            if (message->mTargetBmp != 0) {
                 return;
             }
             dataTransfer = gJoyTestTransfer.mTransfer;
@@ -222,7 +222,7 @@ void ReceiveJoyTestBlockReply(Unk0206dc00E *message) {
             gJoyTestDataRequestTick = OS_GetTick();
             return;
         case 5:
-            if (message->mUnk_08 != 0) {
+            if (message->mTargetBmp != 0) {
                 return;
             }
             gJoyTestTransfer.mTransfer->mRequestState = JOY_TEST_REQUEST_NONE;

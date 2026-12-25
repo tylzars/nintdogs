@@ -27,7 +27,7 @@ extern s32 gBlockP2pPeerActive[];
 #define BLOCK_STATUS_ERROR 5
 u8 PrintBlockP2pChildData(u8 line);
 u8 PrintBlockP2pParentData(u8 line);
-void ReceiveBlockP2pMessage(Unk0206dc00E *message);
+void ReceiveBlockP2pMessage(WBTCommand *message);
 void StartPictoChatTimer(void);
 void ReceiveBlockP2pEvent(struct WirelessLinkEvent *event);
 void ReceiveBlockP2pData(s32 aid, u8 *data, s32 size);

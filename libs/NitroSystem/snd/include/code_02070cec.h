@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct NNSSndSeqPlayer;
-struct Unk02154350;
+struct MusicWork;
 
 void func_02070cec(struct NNSSndSeqPlayer **a0, s32 a1);
 void func_02070d1c(struct NNSSndSeqPlayer **a0, s32 a1, s32 a2);

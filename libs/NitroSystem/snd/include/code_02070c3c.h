@@ -3,60 +3,60 @@
 #include "types.h"
 
 struct NNSSndSeqPlayer;
-struct Unk0215433c;
-struct Unk02154350;
+struct JingleWork;
+struct MusicWork;
 
-struct Unk0215433c {
-    /* 00 */ struct NNSSndSeqPlayer *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+struct JingleWork {
+    /* 00 */ struct NNSSndSeqPlayer *mJingleHandle;
+    /* 04 */ s32 mMusicDivisor;
+    /* 08 */ s32 mRestoreFrameCount;
+    /* 0c */ s32 mIsRestorePending;
     /* 10 */ s32 mUnk_10;
 };
 
-struct Unk02154350 {
-    /* 000 */ struct NNSSndSeqPlayer *mUnk_00;
-    /* 004 */ struct NNSSndSeqPlayer *mUnk_04;
-    /* 008 */ struct NNSSndSeqPlayer *mUnk_08;
-    /* 00c */ s16 mUnk_0c;
-    /* 00e */ u16 mUnk_0e;
-    /* 010 */ u16 mUnk_10;
-    /* 012 */ s16 mUnk_12;
+struct MusicWork {
+    /* 000 */ struct NNSSndSeqPlayer *mMusicHandle;
+    /* 004 */ struct NNSSndSeqPlayer *mItemMusicHandle;
+    /* 008 */ struct NNSSndSeqPlayer *mRecordNoiseHandle;
+    /* 00c */ s16 mMusicVolume;
+    /* 00e */ u16 mMusicVolumePercent;
+    /* 010 */ u16 mUnmutePercent;
+    /* 012 */ s16 mLastSeqVariables;
     /* 014 */ s32 pad_14[1];
-    /* 018 */ u16 mUnk_18;
-    /* 01a */ u16 mUnk_1a;
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ s16 mUnk_20;
-    /* 022 */ s16 mUnk_22;
-    /* 024 */ u16 mUnk_24;
-    /* 026 */ s16 mUnk_26;
-    /* 028 */ u16 mUnk_28;
+    /* 018 */ u16 mFadeFrames;
+    /* 01a */ u16 mFadeFrameCount;
+    /* 01c */ s32 mIsFading;
+    /* 020 */ s16 mScreenOffSeqArcNo;
+    /* 022 */ s16 mItemMusicVolume;
+    /* 024 */ u16 mItemMusicPercent;
+    /* 026 */ s16 mItemMusicSeqNo;
+    /* 028 */ u16 mIsItemMusicPending;
     /* 02a */ u8 pad_2a[0x2];
-    /* 02c */ s32 mUnk_2c;
-    /* 030 */ s16 mUnk_30;
-    /* 032 */ s16 mUnk_32;
-    /* 034 */ s16 mUnk_34;
-    /* 036 */ u16 mUnk_36;
-    /* 038 */ u16 mUnk_38;
+    /* 02c */ s32 mIsItemMusicOn;
+    /* 030 */ s16 mRecordStartPos;
+    /* 032 */ s16 mSpeedOffset;
+    /* 034 */ s16 mRecordSeqPos;
+    /* 036 */ u16 mIsReactionLimited;
+    /* 038 */ u16 mSilentFrames;
     /* 03a */ u8 pad_3a[0x2];
-    /* 03c */ s32 mUnk_3c;
-    /* 040 */ s32 mUnk_40;
-    /* 044 */ s32 mUnk_44;
-    /* 048 */ s32 mUnk_48;
-    /* 04c */ s32 mUnk_4c;
-    /* 050 */ s32 mUnk_50;
-    /* 054 */ s16 *mUnk_54;
-    /* 058 */ s16 mUnk_58;
+    /* 03c */ s32 mRecordPlayPos;
+    /* 040 */ s32 mIsRecordPlaying;
+    /* 044 */ s32 mIsEndNoiseOn;
+    /* 048 */ s32 mIsEndNoiseRequested;
+    /* 04c */ s32 mIsScratching;
+    /* 050 */ s32 mIsScratchRequested;
+    /* 054 */ s16 *mPitchCentTable;
+    /* 058 */ s16 mPausedSeqPos;
     /* 05a */ u8 pad_5a[0x2];
-    /* 05c */ s32 mUnk_5c[16];
-    /* 09c */ s32 mUnk_9c[16];
-    /* 0dc */ s16 mUnk_dc[16];
-    /* 0fc */ u16 mUnk_fc;
+    /* 05c */ s32 mTrackVolumes[16];
+    /* 09c */ s32 mTrackVolumesPerFrame[16];
+    /* 0dc */ s16 mTrackVolumeTargets[16];
+    /* 0fc */ u16 mMovingTrackMask;
     /* 0fe */ u8 pad_fe[0x2];
-    /* 100 */ s32 mUnk_100;
+    /* 100 */ s32 mIsTrackMixOn;
     /* 104 */ s32 mUnk_104;
-    /* 108 */ s32 mUnk_108;
-    /* 10c */ s32 mUnk_10c;
+    /* 108 */ s32 mIsLoweredForVoice;
+    /* 10c */ s32 mIsLoweredForMessage;
 };
 
 s32 GetSndSeqArcIndex(struct NNSSndSeqPlayer **handle);

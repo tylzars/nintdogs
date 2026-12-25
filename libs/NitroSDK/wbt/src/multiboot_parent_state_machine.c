@@ -3,11 +3,11 @@
 
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 
-s32 IsChunkReceived(Unk0206dc00C *a, s32 b) {
+s32 IsChunkReceived(WBTPacketBitmap *a, s32 b) {
     u32 *p;
     u32 w;
 
-    p = a->mUnk_14;
+    p = a->mBitmap;
     w = p[b >> 5];
     if (w & (1 << (b & 31))) {
         return 1;
@@ -15,13 +15,13 @@ s32 IsChunkReceived(Unk0206dc00C *a, s32 b) {
     return 0;
 }
 
-void MarkChunkReceived(Unk0206dc00C *a, s32 b) {
-    a->mUnk_10 += 1;
-    a->mUnk_0c = b;
-    a->mUnk_14[b >> 5] |= 1 << (b & 31);
+void MarkChunkReceived(WBTPacketBitmap *a, s32 b) {
+    a->mCount += 1;
+    a->mCurrent = b;
+    a->mBitmap[b >> 5] |= 1 << (b & 31);
 }
 
-s32 WBTi_FindBitmapIndex(Unk0206dc00C *bitmap) {
+s32 WBTi_FindBitmapIndex(WBTPacketBitmap *bitmap) {
     s32 i;
     s32 j;
     s32 k;
@@ -29,12 +29,12 @@ s32 WBTi_FindBitmapIndex(Unk0206dc00C *bitmap) {
     s32 n;
     u32 *base;
 
-    i = bitmap->mUnk_0c + 1;
-    n = bitmap->mUnk_04;
+    i = bitmap->mCurrent + 1;
+    n = bitmap->mTotal;
     if (i >= n) {
         i = 0;
     }
-    base = bitmap->mUnk_14;
+    base = bitmap->mBitmap;
     p = base + (i >> 5);
     j = i;
     k = i & 31;
@@ -56,22 +56,22 @@ s32 WBTi_FindBitmapIndex(Unk0206dc00C *bitmap) {
                 break;
             }
         } else {
-            bitmap->mUnk_08 = i;
+            bitmap->mPickedChunkIndex = i;
             return i;
         }
     }
     return -1;
 }
 
-s32 StoreReceivedChunk(Unk0206dc00C *a, s32 b, void *c) {
+s32 StoreReceivedChunk(WBTPacketBitmap *a, s32 b, void *c) {
     s32 s;
     u8 *d;
     s32 r;
     s = WBT_GetPeerPacketLength();
-    d = a->mUnk_18;
-    if (b < a->mUnk_04) {
-        if (b == a->mUnk_04 - 1) {
-            r = a->mUnk_00 % s;
+    d = a->mBuffer;
+    if (b < a->mTotal) {
+        if (b == a->mTotal - 1) {
+            r = a->mLength % s;
             if (r != 0) {
                 MI_CpuCopy8(c, d + b * s, r);
             } else {

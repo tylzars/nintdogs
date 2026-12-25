@@ -17,7 +17,7 @@ void UpdateMusic(void);
 #include "data_02129424.h"
 #include "data_0212941c.h"
 
-struct Unk0215433c;
+struct JingleWork;
 
 void RestoreMusicForMessage(void);
 void LowerMusicForMessage(void);
@@ -36,7 +36,7 @@ BOOL PlayMusic(s32 seqNo);
 #include "code_02089c24.h"
 
 struct NNSSndSeqPlayer;
-struct Unk02154350;
+struct MusicWork;
 struct AmbientSound;
 struct SoundPool;
 

@@ -6830,8 +6830,8 @@ GXi_DmaId kind:data(any) addr:0x0213cadc
 gPrevSentChunkIndex kind:data(any) addr:0x0213cae0
 gLastSentBlockId kind:data(any) addr:0x0213cae4
 gLastSentChunkIndex kind:data(any) addr:0x0213cae8
-data_0213caec kind:data(any) addr:0x0213caec
-data_0213caf0 kind:data(any) addr:0x0213caf0
+gLastReplyIndex kind:data(any) addr:0x0213caec
+gOwnIndex kind:data(any) addr:0x0213caf0
 NNS_G3dAnmFmtNum kind:data(any) addr:0x0213caf4
 NNS_G3dFuncAnmVisNsBvaDefault kind:data(any) addr:0x0213caf8
 data_0213cafc kind:data(any) addr:0x0213cafc
@@ -10509,9 +10509,9 @@ gRtcInitialized kind:bss addr:0x0214f54c
 rtcWork kind:bss addr:0x0214f550
 gBlockTransferSetupFlag kind:bss addr:0x0214f574
 gRequestId kind:bss addr:0x0214f578
-data_0214f57c kind:bss addr:0x0214f57c
-data_0214f580 kind:bss addr:0x0214f580
-data_0214f584 kind:bss addr:0x0214f584
+gReceiveChunkSize kind:bss addr:0x0214f57c
+gSendChunkSize kind:bss addr:0x0214f580
+gBlockListHead kind:bss addr:0x0214f584
 gBlockTransfer kind:bss addr:0x0214f588
 sCurDriverInfo kind:bss addr:0x0214fddc
 sDriverInfoFirstFlag kind:bss addr:0x0214fde0

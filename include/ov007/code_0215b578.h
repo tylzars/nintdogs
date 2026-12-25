@@ -88,7 +88,7 @@ extern s32 gRelayAidReceiving[];
 
 u8 PrintRelayChildData(u8 line);
 u8 PrintRelayParentData(u8 line);
-void ReceiveRelayBlockMessage(Unk0206dc00E *message);
+void ReceiveRelayBlockMessage(WBTCommand *message);
 void StartRelayPictTimer(void);
 BOOL ShouldAcceptRelayParent(void);
 void ReceiveRelayEvent(struct WirelessLinkEvent *event);

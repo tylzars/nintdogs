@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-extern s32 data_0213caec;
+extern s32 gLastReplyIndex;
 extern u32 gBlockTransferSetupFlag;
 
 s32 WBT_End(void);

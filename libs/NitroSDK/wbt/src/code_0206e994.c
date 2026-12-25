@@ -2,75 +2,75 @@
 #include "code_020652a4.h"
 #include "code_0206dc00.h"
 
-void WBTi_NotifySystemCallback(Unk0206dc00F *transfer, s32 event, s32 entryIndex, u16 result) {
-    Unk0206dc00D *v1;
-    Unk0206dc00E *v2;
+void WBTi_NotifySystemCallback(BlockTransfer *transfer, s32 event, s32 entryIndex, u16 result) {
+    BlockTransferEntry *v1;
+    WBTCommand *v2;
     u32 v3;
-    void (*v4)(Unk0206dc00E *a);
+    void (*v4)(WBTCommand *a);
 
-    v1 = &transfer->mUnk_1d4[entryIndex];
-    v2 = &transfer->mUnk_138;
-    if (event != 0xd && v1->mUnk_02 == v1->mUnk_03) {
+    v1 = &transfer->mEntries[entryIndex];
+    v2 = &transfer->mCallbackRecord;
+    if (event != 0xd && v1->mRequestId == v1->mLastCallbackId) {
         return;
     }
-    v2->mUnk_00 = 0xc;
-    v2->mUnk_0a = 1 << entryIndex;
-    v1->mUnk_03 = v1->mUnk_02;
-    v2->mUnk_0d = v1->mUnk_02;
-    v2->mUnk_0e = result;
+    v2->mCommand = 0xc;
+    v2->mPeerBmp = 1 << entryIndex;
+    v1->mLastCallbackId = v1->mRequestId;
+    v2->mPeerCmdCounter = v1->mRequestId;
+    v2->mResult = result;
     switch (event) {
         case 8:
-            v2->mUnk_14.a.mUnk_14 = v1->mUnk_10;
+            v2->mUnk_14.a.mUnk_14 = v1->mBlockId;
             break;
         case 2:
-            v2->mUnk_14.b.mUnk_14 = v1->mUnk_0a;
-            v2->mUnk_14.b.mUnk_16 = v1->mUnk_06;
-            v2->mUnk_14.b.mUnk_18 = v1->mUnk_04;
+            v2->mUnk_14.b.mUnk_14 = v1->mBlockCount;
+            v2->mUnk_14.b.mPeerPacketSize = v1->mPacketSendChunkSize;
+            v2->mUnk_14.b.mUnk_18 = v1->mPacketReceiveChunkSize;
             break;
         case 0xa:
-            v3 = v1->mUnk_0d;
+            v3 = v1->mByteCount;
             if (v3 > 9) {
-                v2->mUnk_14.c.mUnk_1d = 0;
+                v2->mUnk_14.c.mSize = 0;
             } else {
-                v2->mUnk_14.c.mUnk_1d = v3;
-                MI_CpuCopy8(v1->mUnk_20, v2->mUnk_14.c.mUnk_14, v2->mUnk_14.c.mUnk_1d);
+                v2->mUnk_14.c.mSize = v3;
+                MI_CpuCopy8(v1->mPayload, v2->mUnk_14.c.mUnk_14, v2->mUnk_14.c.mSize);
             }
             break;
         case 12:
         case 14:
             break;
     }
-    v2->mUnk_04 = event;
-    v4 = v2->mUnk_10.mUnk_cb;
+    v2->mEvent = event;
+    v4 = v2->mCallback.mUnk_cb;
     if (v4 == 0) {
         return;
     }
     v4(v2);
 }
 
-void WBTi_NotifyCompletionCallback(Unk0206dc00F *transfer, s32 event, s32 entryIndex) {
+void WBTi_NotifyCompletionCallback(BlockTransfer *transfer, s32 event, s32 entryIndex) {
     u16 v1;
-    Unk0206dc00D *v2;
+    BlockTransferEntry *v2;
     s32 v3;
     s32 v4;
-    void (*v5)(Unk0206dc00E *a);
+    void (*v5)(WBTCommand *a);
 
-    v2 = &transfer->mUnk_1d4[entryIndex];
+    v2 = &transfer->mEntries[entryIndex];
     v1 = 1 << entryIndex;
-    transfer->mUnk_00.mUnk_0a = v1;
-    v3 = v2->mUnk_02;
-    if (transfer->mUnk_00.mUnk_0c != v3) {
+    transfer->mCurrentRequest.mPeerBmp = v1;
+    v3 = v2->mRequestId;
+    if (transfer->mCurrentRequest.mMyCmdCounter != v3) {
         return;
     }
-    transfer->mUnk_00.mUnk_0d = v3;
-    v4 = transfer->mUnk_00.mUnk_08;
+    transfer->mCurrentRequest.mPeerCmdCounter = v3;
+    v4 = transfer->mCurrentRequest.mTargetBmp;
     if ((v4 & v1) != 0) {
-        transfer->mUnk_00.mUnk_08 = v4 & ~v1;
+        transfer->mCurrentRequest.mTargetBmp = v4 & ~v1;
         switch (event) {
             case 3:
-                transfer->mUnk_00.mUnk_14.b.mUnk_14 = v2->mUnk_0a;
-                transfer->mUnk_00.mUnk_14.b.mUnk_16 = v2->mUnk_06;
-                transfer->mUnk_00.mUnk_14.b.mUnk_18 = v2->mUnk_04;
+                transfer->mCurrentRequest.mUnk_14.b.mUnk_14 = v2->mBlockCount;
+                transfer->mCurrentRequest.mUnk_14.b.mPeerPacketSize = v2->mPacketSendChunkSize;
+                transfer->mCurrentRequest.mUnk_14.b.mUnk_18 = v2->mPacketReceiveChunkSize;
                 break;
             case 0:
             case 1:
@@ -85,13 +85,13 @@ void WBTi_NotifyCompletionCallback(Unk0206dc00F *transfer, s32 event, s32 entryI
             case 11:
                 break;
         }
-        transfer->mUnk_00.mUnk_04 = event;
-        v5 = transfer->mUnk_00.mUnk_10.mUnk_cb;
+        transfer->mCurrentRequest.mEvent = event;
+        v5 = transfer->mCurrentRequest.mCallback.mUnk_cb;
         if (v5 != 0) {
-            v5(&transfer->mUnk_00);
+            v5(&transfer->mCurrentRequest);
         }
     }
-    if (transfer->mUnk_00.mUnk_08 == 0) {
-        transfer->mUnk_00.mUnk_00 = 0;
+    if (transfer->mCurrentRequest.mTargetBmp == 0) {
+        transfer->mCurrentRequest.mCommand = 0;
     }
 }

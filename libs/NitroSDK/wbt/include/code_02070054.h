@@ -3,18 +3,18 @@
 #include "types.h"
 #include "code_0206dc00.h"
 
-extern WBTBlockInfoList *data_0214f584;
+extern WBTBlockInfoList *gBlockListHead;
 
 void SetBlockListHead(WBTBlockInfoList *head);
 WBTBlockInfoList *GetBlockListHead(void);
 
-s32 TrySetNextRequest(Unk0206dc00E *a);
+s32 TrySetNextRequest(WBTCommand *a);
 
-extern s16 data_0214f57c;
-extern s16 data_0214f580;
-extern Unk0206dc00F gBlockTransfer;
+extern s16 gReceiveChunkSize;
+extern s16 gSendChunkSize;
+extern BlockTransfer gBlockTransfer;
 
-Unk0206dc00E *GetNextRequestAddress(void);
+WBTCommand *GetNextRequestAddress(void);
 void *GetBlockTransfer(void);
 void SetSendChunkSize(s32 chunkSize);
 void SetReceiveChunkSize(s32 chunkSize);

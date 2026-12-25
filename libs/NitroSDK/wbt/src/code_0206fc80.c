@@ -9,27 +9,27 @@ s32 CancelRequestForAids(u16 targetBitmap) {
     u32 s;
     s32 i;
     s32 r;
-    Unk0206dc00F *c;
+    BlockTransfer *c;
     u16 m;
 
     r = 0;
     s = OS_DisableInterrupts();
     if (gBlockTransferSetupFlag == 1) {
         c = GetBlockTransfer();
-        if (c->mUnk_00.mUnk_00 != 0) {
+        if (c->mCurrentRequest.mCommand != 0) {
             for (i = 0; i < 16; i++) {
                 m = 1 << i;
-                if (targetBitmap & (c->mUnk_00.mUnk_08 & m)) {
-                    c->mUnk_00.mUnk_08 &= ~m;
+                if (targetBitmap & (c->mCurrentRequest.mTargetBmp & m)) {
+                    c->mCurrentRequest.mTargetBmp &= ~m;
                     r = 1;
-                    c->mUnk_00.mUnk_04 = 16;
-                    c->mUnk_00.mUnk_0a = m;
-                    if (c->mUnk_00.mUnk_10.mUnk_cb != 0) {
-                        c->mUnk_00.mUnk_10.mUnk_cb(&c->mUnk_00);
+                    c->mCurrentRequest.mEvent = 16;
+                    c->mCurrentRequest.mPeerBmp = m;
+                    if (c->mCurrentRequest.mCallback.mUnk_cb != 0) {
+                        c->mCurrentRequest.mCallback.mUnk_cb(&c->mCurrentRequest);
                     }
                 }
             }
-            c->mUnk_00.mUnk_00 = 0;
+            c->mCurrentRequest.mCommand = 0;
         }
     }
     OS_RestoreInterrupts(s);

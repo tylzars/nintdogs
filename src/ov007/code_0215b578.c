@@ -282,7 +282,7 @@ void StartRelayPictTimer(void) {
     gRelayP2pWork->mPictTimer = 0x3c;
 }
 
-void ReceiveRelayBlockMessage(Unk0206dc00E *message) {
+void ReceiveRelayBlockMessage(WBTCommand *message) {
     s32 aid;
     s32 event;
     s32 userData;
@@ -292,8 +292,8 @@ void ReceiveRelayBlockMessage(Unk0206dc00E *message) {
     struct RelayP2pWork *doneRelay;
     s32 userValue;
 
-    aid = WBT_AidbitmapToAid(message->mUnk_0a);
-    event = message->mUnk_04;
+    aid = WBT_AidbitmapToAid(message->mPeerBmp);
+    event = message->mEvent;
     switch (event) {
         case 0xa:
             userData = message->mUnk_14.c.mUnk_14[0];
@@ -314,7 +314,7 @@ void ReceiveRelayBlockMessage(Unk0206dc00E *message) {
             gRelayP2pWork->mSendDone = TRUE;
             return;
         case 3:
-            if (message->mUnk_08 != 0) {
+            if (message->mTargetBmp != 0) {
                 return;
             }
             nodeRelay = gRelayP2pWork;
@@ -324,7 +324,7 @@ void ReceiveRelayBlockMessage(Unk0206dc00E *message) {
             }
             return;
         case 7:
-            if (message->mUnk_08 != 0) {
+            if (message->mTargetBmp != 0) {
                 return;
             }
             dataRelay = gRelayP2pWork;
@@ -337,7 +337,7 @@ void ReceiveRelayBlockMessage(Unk0206dc00E *message) {
             gRelayBlockRequestTick = OS_GetTick();
             return;
         case 5:
-            if (message->mUnk_08 != 0) {
+            if (message->mTargetBmp != 0) {
                 return;
             }
             gRelayP2pWork->mBtState = BT_STATE_READY;

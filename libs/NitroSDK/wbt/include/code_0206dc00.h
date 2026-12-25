@@ -2,100 +2,100 @@
 
 #include "types.h"
 
-typedef struct Unk0206dc00C {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u32 *mUnk_14;
-    /* 18 */ u8 *mUnk_18;
-} Unk0206dc00C;
+typedef struct WBTPacketBitmap {
+    /* 00 */ s32 mLength;
+    /* 04 */ s32 mTotal;
+    /* 08 */ s32 mPickedChunkIndex;
+    /* 0c */ s32 mCurrent;
+    /* 10 */ s32 mCount;
+    /* 14 */ u32 *mBitmap;
+    /* 18 */ u8 *mBuffer;
+} WBTPacketBitmap;
 
 typedef struct Unk0206dc00 {
-    /* 00 */ Unk0206dc00C mUnk_00;
+    /* 00 */ WBTPacketBitmap mUnk_00;
     /* 1c */ u32 mUnk_1c[10];
 } Unk0206dc00;
 
-typedef struct Unk0206dc00D {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
+typedef struct BlockTransferEntry {
+    /* 00 */ u8 mState;
+    /* 01 */ u8 mPacketKind;
+    /* 02 */ u8 mRequestId;
+    /* 03 */ u8 mLastCallbackId;
+    /* 04 */ s16 mPacketReceiveChunkSize;
+    /* 06 */ s16 mPacketSendChunkSize;
+    /* 08 */ u16 mIndexMask;
+    /* 0a */ s16 mBlockCount;
     /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 mUnk_0d;
+    /* 0d */ u8 mByteCount;
     /* 0e */ u8 mUnk_0e[2];
-    /* 10 */ u32 mUnk_10;
-    /* 14 */ u32 mUnk_14;
+    /* 10 */ u32 mBlockId;
+    /* 14 */ u32 mChunkIndex;
     /* 18 */ u8 mUnk_18[8];
-    /* 20 */ void *mUnk_20;
-    /* 24 */ Unk0206dc00 mUnk_24;
-} Unk0206dc00D;
+    /* 20 */ void *mPayload;
+    /* 24 */ Unk0206dc00 mReceive;
+} BlockTransferEntry;
 
-typedef struct Unk0206dc00E {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 mUnk_0d;
-    /* 0e */ u16 mUnk_0e;
+typedef struct WBTCommand {
+    /* 00 */ s32 mCommand;
+    /* 04 */ s32 mEvent;
+    /* 08 */ u16 mTargetBmp;
+    /* 0a */ u16 mPeerBmp;
+    /* 0c */ u8 mMyCmdCounter;
+    /* 0d */ u8 mPeerCmdCounter;
+    /* 0e */ u16 mResult;
     /* 10 */ union {
-        void (*mUnk_cb)(struct Unk0206dc00E *a);
+        void (*mUnk_cb)(struct WBTCommand *a);
         u32 mUnk_w;
-    } mUnk_10;
+    } mCallback;
     /* 14 */ union {
         struct {
             u32 mUnk_14;
             u32 mUnk_18;
             void *mUnk_1c;
-            s16 mUnk_20;
+            s16 mOwnPacketSize;
         } a;
         struct {
             s16 mUnk_14;
-            s16 mUnk_16;
+            s16 mPeerPacketSize;
             s16 mUnk_18;
         } b;
         struct {
             u8 mUnk_14[9];
-            u8 mUnk_1d;
+            u8 mSize;
         } c;
         struct {
             u32 mUnk_14;
             u32 mUnk_18;
             u8 *mUnk_1c[16];
-            void *mUnk_5c[16];
+            void *mPacketBitmap[16];
         } d;
     } mUnk_14;
-} Unk0206dc00E;
+} WBTCommand;
 
-typedef struct Unk0206dc00F {
-    /* 000 */ Unk0206dc00E mUnk_00;
-    /* 09c */ Unk0206dc00E mUnk_9c;
-    /* 138 */ Unk0206dc00E mUnk_138;
-    /* 1d4 */ Unk0206dc00D mUnk_1d4[16];
-} Unk0206dc00F;
+typedef struct BlockTransfer {
+    /* 000 */ WBTCommand mCurrentRequest;
+    /* 09c */ WBTCommand mNextRequest;
+    /* 138 */ WBTCommand mCallbackRecord;
+    /* 1d4 */ BlockTransferEntry mEntries[16];
+} BlockTransfer;
 
 typedef struct WBTBlockInfoList {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 mUnk_08[32];
-    /* 28 */ struct WBTBlockInfoList *mUnk_28;
-    /* 2c */ u8 *mUnk_2c;
-    /* 30 */ u16 mUnk_30;
-    /* 32 */ u16 mUnk_32;
+    /* 00 */ u32 mId;
+    /* 04 */ s32 mBlockSize;
+    /* 08 */ u8 mUserId[32];
+    /* 28 */ struct WBTBlockInfoList *mNext;
+    /* 2c */ u8 *mDataPtr;
+    /* 30 */ u16 mPermissionBmp;
+    /* 32 */ u16 mBlockType;
 } WBTBlockInfoList;
 
-s32 WBTi_SwitchNextCommand(Unk0206dc00F *transfer, void *buffer, s32 unused);
-s32 WBTi_CheckRequest(Unk0206dc00F *transfer, u8 *buffer, s32 bufferSize);
-s32 ReplyToBlockNodeRequestAlways(Unk0206dc00F *a, s32 b, u8 *c, s32 d);
-s32 ReplyToBlockNodeRequest(Unk0206dc00F *a, s32 b, u8 *c, s32 d);
-s32 ReplyToBlockDataRequest(Unk0206dc00F *a, s32 b, u8 *c, s32 d);
-s32 ReplyToBytesPacket(Unk0206dc00F *a, s32 b, u8 *c, s32 d);
-s32 ReplyToNoMissingChunk(Unk0206dc00F *a, s32 b, u8 *c, s32 d);
-s32 ReplyToBlockCountRequest(Unk0206dc00F *a, s32 b, u8 *c, s32 d);
-s32 WBT_CallPacketRecvHook(Unk0206dc00F *transfer, s32 entryIndex, u8 *cursor, s32 packetSize);
+s32 WBTi_SwitchNextCommand(BlockTransfer *transfer, void *buffer, s32 unused);
+s32 WBTi_CheckRequest(BlockTransfer *transfer, u8 *buffer, s32 bufferSize);
+s32 ReplyToBlockNodeRequestAlways(BlockTransfer *a, s32 b, u8 *c, s32 d);
+s32 ReplyToBlockNodeRequest(BlockTransfer *a, s32 b, u8 *c, s32 d);
+s32 ReplyToBlockDataRequest(BlockTransfer *a, s32 b, u8 *c, s32 d);
+s32 ReplyToBytesPacket(BlockTransfer *a, s32 b, u8 *c, s32 d);
+s32 ReplyToNoMissingChunk(BlockTransfer *a, s32 b, u8 *c, s32 d);
+s32 ReplyToBlockCountRequest(BlockTransfer *a, s32 b, u8 *c, s32 d);
+s32 WBT_CallPacketRecvHook(BlockTransfer *transfer, s32 entryIndex, u8 *cursor, s32 packetSize);

@@ -154,7 +154,7 @@ void LoadAreaSound(s32 areaId) {
     gItemSoundWork.mRecordKind = -1;
     gItemSoundWork.mItemKind = -1;
     gSoundWork.mScreenSoundKind = -1;
-    gMusic.mUnk_10c = 0;
+    gMusic.mIsLoweredForMessage = 0;
     RestoreSoundHeapLevel(0);
     if ((u32) areaId <= 0x16 && (areaBit & 0x7fff00) != 0) {
         if (groupNo != 0xff) {
@@ -230,7 +230,7 @@ void StartScreenSound(s32 kind) {
     SetTalkVolumePercent(0x64);
     gItemSoundWork.mRecordKind = -1;
     gItemSoundWork.mItemKind = -1;
-    gMusic.mUnk_10c = 0;
+    gMusic.mIsLoweredForMessage = 0;
     switch (kind) {
         case 0:
             RestoreSoundHeapLevel(0);
@@ -352,13 +352,13 @@ void MuteSound(s32 fadeFrames) {
         for (i = 0; i < 3; i++) {
             dog = GetDogObject(i);
             if (dog != NULL) {
-                gMusic.mUnk_20 = GetDogSoundEmitter(dog)->mSeqArcNos[0];
+                gMusic.mScreenOffSeqArcNo = GetDogSoundEmitter(dog)->mSeqArcNos[0];
                 gSoundWork.mScreenOffDogIndex = i;
                 break;
             }
         }
     }
-    gMusic.mUnk_10 = gMusic.mUnk_0e;
+    gMusic.mUnmutePercent = gMusic.mMusicVolumePercent;
     MoveMusicPercentEx(0, fadeFrames);
     MoveItemMusicPercent(0, fadeFrames);
     MoveAmbientVolume(0, fadeFrames);
@@ -367,7 +367,7 @@ void MuteSound(s32 fadeFrames) {
 }
 
 void UnmuteSound(void) {
-    MoveMusicPercentEx(gMusic.mUnk_10, 0x3c);
+    MoveMusicPercentEx(gMusic.mUnmutePercent, 0x3c);
     MoveItemMusicPercent(0x64, 0x3c);
     MoveAmbientVolume(0x7f, 0x3c);
     RestoreSoundVolumes(0x3c);
@@ -385,7 +385,7 @@ s32 PlayScreenOffDogSound(void) {
         return player;
     }
     MoveMusicPercentEx(0, 0);
-    NNS_SndArcPlayerStartSeqArc(handle, gMusic.mUnk_20, 0x14);
+    NNS_SndArcPlayerStartSeqArc(handle, gMusic.mScreenOffSeqArcNo, 0x14);
     return NNS_SndPlayerWriteVariable(handle, 8, gSoundWork.mScreenOffDogIndex);
 }
 
@@ -401,7 +401,7 @@ void StartVoiceRecording(s32 position) {
 
     voice = gVoice;
     voice->mIsRecorded = 1;
-    StartVoiceClipRecording(gVoiceWave, voice, position, gMusic.mUnk_32 + 0x100);
+    StartVoiceClipRecording(gVoiceWave, voice, position, gMusic.mSpeedOffset + 0x100);
     StartVoiceRecordSound(position);
     gSoundWork.mIsVoiceRecorded = 1;
     gSoundWork.mIsRecordingVoice = 1;

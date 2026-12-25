@@ -21,13 +21,13 @@ s32 PickSendChunkIndex(u32 a, s32 b) {
         return b;
     }
     while (n != 0) {
-        if (n->mUnk_00 == a) {
+        if (n->mId == a) {
             if (a == gLastSentBlockId) {
                 j = 0;
                 while (b == gPrevSentChunkIndex || b == gLastSentChunkIndex) {
                     b++;
                     s = WBT_GetOwnPacketLength();
-                    if (b > (n->mUnk_04 + s - 1) / WBT_GetOwnPacketLength() - 1) {
+                    if (b > (n->mBlockSize + s - 1) / WBT_GetOwnPacketLength() - 1) {
                         b = 0;
                     }
                     j++;
@@ -41,7 +41,7 @@ s32 PickSendChunkIndex(u32 a, s32 b) {
             gPrevSentChunkIndex = b;
             return b;
         }
-        n = n->mUnk_28;
+        n = n->mNext;
     }
     return -1;
 }

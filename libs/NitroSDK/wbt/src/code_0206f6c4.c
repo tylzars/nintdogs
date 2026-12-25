@@ -5,7 +5,7 @@
 #include "code_0206fff8.h"
 #include "code_02070054.h"
 
-s32 data_0213caec = 1;
+s32 gLastReplyIndex = 1;
 
 s32 BuildParentPacketUnchecked(u8 *a0, s32 a1) {
     void *v1;
@@ -22,7 +22,7 @@ s32 BuildParentPacketUnchecked(u8 *a0, s32 a1) {
     s32 v12;
 
     v1 = GetBlockTransfer();
-    v2 = data_0213caec;
+    v2 = gLastReplyIndex;
     do {
         v2++;
         if (v2 > 0xf) {
@@ -30,25 +30,25 @@ s32 BuildParentPacketUnchecked(u8 *a0, s32 a1) {
         }
         v3 = ReplyToBytesPacket(v1, v2, a0, a1);
         if (v3 != 0) {
-            data_0213caec = v2;
+            gLastReplyIndex = v2;
             return v3;
         }
         v4 = ReplyToBlockCountRequest(v1, v2, a0, a1);
         if (v4 != 0) {
-            data_0213caec = v2;
+            gLastReplyIndex = v2;
             return v4;
         }
         v5 = ReplyToBlockNodeRequest(v1, v2, a0, a1);
         if (v5 != 0) {
-            data_0213caec = v2;
+            gLastReplyIndex = v2;
             return v5;
         }
         v6 = ReplyToNoMissingChunk(v1, v2, a0, a1);
         if (v6 != 0) {
-            data_0213caec = v2;
+            gLastReplyIndex = v2;
             return v6;
         }
-    } while (v2 != data_0213caec);
+    } while (v2 != gLastReplyIndex);
     v7 = WBTi_CheckRequest(v1, a0, a1);
     if (v7 != 0) {
         return v7;
@@ -57,7 +57,7 @@ s32 BuildParentPacketUnchecked(u8 *a0, s32 a1) {
     if (v8 != 0) {
         return v8;
     }
-    v9 = data_0213caec;
+    v9 = gLastReplyIndex;
     do {
         v9++;
         if (v9 > 0xf) {
@@ -65,10 +65,10 @@ s32 BuildParentPacketUnchecked(u8 *a0, s32 a1) {
         }
         v10 = ReplyToBlockDataRequest(v1, v9, a0, a1);
         if (v10 != 0) {
-            data_0213caec = v9;
+            gLastReplyIndex = v9;
             return v10;
         }
-    } while (v9 != data_0213caec);
+    } while (v9 != gLastReplyIndex);
     for (v11 = 1; v11 < 0x10; v11++) {
         v12 = ReplyToBlockNodeRequestAlways(v1, v11, a0, a1);
         if (v12 != 0) {
@@ -121,27 +121,27 @@ void BuildChildPacketUnchecked(u8 *a0, s32 a1) {
 }
 
 static inline void ResetBlockTransferState(void (*callback)()) {
-    Unk0206dc00F *transfer;
+    BlockTransfer *transfer;
     s32 i;
     s32 zero;
-    Unk0206dc00E request;
+    WBTCommand request;
 
     transfer = GetBlockTransfer();
     i = 0;
-    transfer->mUnk_00.mUnk_00 = i;
-    transfer->mUnk_00.mUnk_08 = i;
-    transfer->mUnk_00.mUnk_0a = i;
-    transfer->mUnk_00.mUnk_10.mUnk_w = i;
-    transfer->mUnk_138.mUnk_00 = i;
-    transfer->mUnk_138.mUnk_08 = i;
-    transfer->mUnk_138.mUnk_0a = i;
-    transfer->mUnk_138.mUnk_10.mUnk_cb = callback;
+    transfer->mCurrentRequest.mCommand = i;
+    transfer->mCurrentRequest.mTargetBmp = i;
+    transfer->mCurrentRequest.mPeerBmp = i;
+    transfer->mCurrentRequest.mCallback.mUnk_w = i;
+    transfer->mCallbackRecord.mCommand = i;
+    transfer->mCallbackRecord.mTargetBmp = i;
+    transfer->mCallbackRecord.mPeerBmp = i;
+    transfer->mCallbackRecord.mCallback.mUnk_cb = callback;
     zero = 0;
     do {
-        transfer->mUnk_1d4[i].mUnk_03 = zero;
+        transfer->mEntries[i].mLastCallbackId = zero;
         i++;
     } while (i < 0x10);
-    request.mUnk_00 = zero;
+    request.mCommand = zero;
     TrySetNextRequest(&request);
     ResetRequestId();
 }

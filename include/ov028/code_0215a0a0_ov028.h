@@ -104,7 +104,7 @@ void NopJoyTestUpload(void);
 void UpdateJoyTestScreen(void);
 void InitJoyTest(void);
 void NopJoyTest(s32 a0);
-void ReceiveJoyTestBlockReply(Unk0206dc00E *message);
+void ReceiveJoyTestBlockReply(WBTCommand *message);
 void ReceiveJoyTestWirelessEvent(struct WirelessLinkEvent *event);
 void ReceiveJoyTestPacket(s32 aid, u8 *data, s32 size);
 BOOL IsJoyTestExchangeDone(void);

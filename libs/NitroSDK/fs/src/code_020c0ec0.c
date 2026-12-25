@@ -287,12 +287,12 @@ void StartPictoChatTimer(void) {
 }
 
 // Requests the block list and data of the other side step by step.
-void ReceiveBlockP2pMessage(Unk0206dc00E *message) {
+void ReceiveBlockP2pMessage(WBTCommand *message) {
     s32 aid;
     WBTBlockInfoList *node;
 
-    aid = WBT_AidbitmapToAid(message->mUnk_0a);
-    switch (message->mUnk_04) {
+    aid = WBT_AidbitmapToAid(message->mPeerBmp);
+    switch (message->mEvent) {
         case BLOCK_EVENT_USER_BYTE:
             switch (message->mUnk_14.c.mUnk_14[0]) {
                 case 1:
@@ -315,7 +315,7 @@ void ReceiveBlockP2pMessage(Unk0206dc00E *message) {
                 gBlockP2p->mBlockCount = message->mUnk_14.b.mUnk_14;
                 gBlockP2p->mBlockIndex = 0;
             }
-            if (message->mUnk_08 != 0) {
+            if (message->mTargetBmp != 0) {
                 return;
             }
             if (TryRequestBlockNode(gBlockP2p->mTargetMask, 0, gBlockP2p->mNodeBuffers, (u32) ReceiveBlockP2pMessage) ==
@@ -324,7 +324,7 @@ void ReceiveBlockP2pMessage(Unk0206dc00E *message) {
             }
             return;
         case BLOCK_EVENT_BLOCK_NODE:
-            if (message->mUnk_08 != 0) {
+            if (message->mTargetBmp != 0) {
                 return;
             }
             if (IsWirelessListedParent() != 0 &&
@@ -341,7 +341,7 @@ void ReceiveBlockP2pMessage(Unk0206dc00E *message) {
                 return;
             }
             node = gBlockP2p->mNodeBuffers[aid];
-            if (TryRequestBlockData(gBlockP2p->mTargetMask, node->mUnk_00, gBlockP2p->mDataBuffers, node->mUnk_04,
+            if (TryRequestBlockData(gBlockP2p->mTargetMask, node->mId, gBlockP2p->mDataBuffers, node->mBlockSize,
                                     gBlockP2p->mPacketBitmaps, (u32) ReceiveBlockP2pMessage) == 0) {
                 gBlockP2p->mRequestState = BLOCK_BT_ERROR;
                 return;
@@ -349,7 +349,7 @@ void ReceiveBlockP2pMessage(Unk0206dc00E *message) {
             gBlockRequestTick = OS_GetTick();
             return;
         case BLOCK_EVENT_BLOCK_DATA:
-            if (message->mUnk_08 != 0) {
+            if (message->mTargetBmp != 0) {
                 return;
             }
             gBlockP2p->mRequestState = BLOCK_BT_READY;

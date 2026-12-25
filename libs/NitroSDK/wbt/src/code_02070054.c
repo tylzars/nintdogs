@@ -5,36 +5,36 @@
 
 u8 gRequestId;
 
-s16 data_0214f580;
-s16 data_0214f57c;
-Unk0206dc00F gBlockTransfer;
+s16 gSendChunkSize;
+s16 gReceiveChunkSize;
+BlockTransfer gBlockTransfer;
 
 void ResetRequestId(void) {
     gRequestId = 0;
 }
 
 s16 WBT_GetPeerPacketLength(void) {
-    return data_0214f57c;
+    return gReceiveChunkSize;
 }
 
 s16 WBT_GetOwnPacketLength(void) {
-    return data_0214f580;
+    return gSendChunkSize;
 }
 
 void SetReceiveChunkSize(s32 chunkSize) {
-    data_0214f57c = chunkSize;
+    gReceiveChunkSize = chunkSize;
 }
 
 void SetSendChunkSize(s32 chunkSize) {
-    data_0214f580 = chunkSize;
+    gSendChunkSize = chunkSize;
 }
 
 void *GetBlockTransfer(void) {
     return &gBlockTransfer;
 }
 
-Unk0206dc00E *GetNextRequestAddress(void) {
-    return &gBlockTransfer.mUnk_9c;
+WBTCommand *GetNextRequestAddress(void) {
+    return &gBlockTransfer.mNextRequest;
 }
 
 u32 OS_DisableInterrupts(void);
@@ -42,9 +42,9 @@ extern u32 gBlockTransferSetupFlag;
 u32 OS_RestoreInterrupts(u32 a);
 void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
 
-s32 TrySetNextRequest(Unk0206dc00E *a) {
+s32 TrySetNextRequest(WBTCommand *a) {
     u32 s;
-    Unk0206dc00E *p;
+    WBTCommand *p;
 
     s = OS_DisableInterrupts();
     if (gBlockTransferSetupFlag != 1) {
@@ -52,21 +52,21 @@ s32 TrySetNextRequest(Unk0206dc00E *a) {
         return 0;
     }
     p = GetNextRequestAddress();
-    if (p == 0 || p->mUnk_00 != 0) {
+    if (p == 0 || p->mCommand != 0) {
         OS_RestoreInterrupts(s);
         return 0;
     }
-    MIi_CpuCopy32(a, &gBlockTransfer.mUnk_9c, 156);
+    MIi_CpuCopy32(a, &gBlockTransfer.mNextRequest, 156);
     OS_RestoreInterrupts(s);
     return 1;
 }
 
-WBTBlockInfoList *data_0214f584;
+WBTBlockInfoList *gBlockListHead;
 
 WBTBlockInfoList *GetBlockListHead(void) {
-    return data_0214f584;
+    return gBlockListHead;
 }
 
 void SetBlockListHead(WBTBlockInfoList *head) {
-    data_0214f584 = head;
+    gBlockListHead = head;
 }

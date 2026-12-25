@@ -7,10 +7,10 @@ WBTBlockInfoList *FindBlockById(u32 a) {
 
     n = GetBlockListHead();
     while (n != 0) {
-        if (n->mUnk_00 == a) {
+        if (n->mId == a) {
             return n;
         }
-        n = n->mUnk_28;
+        n = n->mNext;
     }
     return 0;
 }

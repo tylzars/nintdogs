@@ -62,8 +62,8 @@ s32 IsVoiceRecorded(void);
 
 struct WaveData;
 struct ItemSoundWork;
-struct Unk0215433c;
-struct Unk02154350;
+struct JingleWork;
+struct MusicWork;
 
 struct WaveData {
     /* 0 */ u8 mFormat;
@@ -215,26 +215,26 @@ struct MusicBoxData {
 extern const s32 gKeepSoundAreaMask;
 extern u8 gPitchCentPath[];
 
-extern struct Unk0215433c gJingle;
-extern struct Unk02154350 gMusic;
+extern struct JingleWork gJingle;
+extern struct MusicWork gMusic;
 
 #include "code_02070ddc.h"
 
 static inline void SetTrackVolume_inline(struct NNSSndSeqPlayer **handle, u32 tracks, s32 volume) {
-    struct Unk02154350 *sound;
+    struct MusicWork *sound;
     s16 i;
 
     sound = &gMusic;
     NNS_SndPlayerSetTrackVolume(handle, tracks, volume);
     for (i = 0; i < 0x10; i++) {
         if ((u16) (1 << i) & tracks) {
-            sound->mUnk_5c[i] = volume << 0xc;
+            sound->mTrackVolumes[i] = volume << 0xc;
         }
     }
 }
 
 static inline s32 IsItemMusicActive_inline(void) {
-    if (gMusic.mUnk_04 != 0 || gMusic.mUnk_2c != 0) {
+    if (gMusic.mItemMusicHandle != 0 || gMusic.mIsItemMusicOn != 0) {
         return 1;
     }
     return 0;

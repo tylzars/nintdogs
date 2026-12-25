@@ -21,34 +21,34 @@ u8 *WBTi_GetPacketBuffer(u32 blockIdOrPosition, s32 chunkIndex) {
                 return (u8 *) n + chunkIndex * WBT_GetOwnPacketLength();
             }
             i++;
-            n = n->mUnk_28;
+            n = n->mNext;
         }
         return 0;
     }
     while (n != 0) {
-        if (n->mUnk_00 == blockIdOrPosition) {
-            q = n->mUnk_2c;
+        if (n->mId == blockIdOrPosition) {
+            q = n->mDataPtr;
             return q + chunkIndex * WBT_GetOwnPacketLength();
         }
-        n = n->mUnk_28;
+        n = n->mNext;
     }
     return 0;
 }
 
-void WBTi_InitBitmap(Unk0206dc00C *bitmap, s32 size, u32 *chunkBitmap, u8 *buffer) {
+void WBTi_InitBitmap(WBTPacketBitmap *bitmap, s32 size, u32 *chunkBitmap, u8 *buffer) {
     s32 s;
     s32 t;
     s32 q;
 
     s = WBT_GetPeerPacketLength();
-    bitmap->mUnk_00 = size;
-    bitmap->mUnk_08 = 0;
-    bitmap->mUnk_0c = 0;
-    bitmap->mUnk_10 = 0;
+    bitmap->mLength = size;
+    bitmap->mPickedChunkIndex = 0;
+    bitmap->mCurrent = 0;
+    bitmap->mCount = 0;
     t = (size % s != 0) ? 1 : 0;
     q = size / s;
-    bitmap->mUnk_04 = q + t;
-    bitmap->mUnk_14 = chunkBitmap;
-    bitmap->mUnk_18 = buffer;
+    bitmap->mTotal = q + t;
+    bitmap->mBitmap = chunkBitmap;
+    bitmap->mBuffer = buffer;
     MI_CpuFill8(chunkBitmap, 0, WBT_CalcPacketbitmapSize(size));
 }
