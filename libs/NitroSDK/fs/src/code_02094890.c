@@ -200,34 +200,22 @@ struct Unk02094bb8 *func_02094890(struct Unk021545d8 *a0, struct Unk02154664B *a
     }
     v14 = v3->mUnk_80;
     v15 = 0;
-    v16 = 0;
-    if (v14 > 0) {
-        do {
-            if (v3->mUnk_00[v16].mUnk_08 != 0) {
-                v15++;
-                v3->mUnk_00[v16].mUnk_0c = v3->mUnk_00[v16].mUnk_08 + v3->mUnk_00[v16].mUnk_04 / 8;
+    for (v16 = 0; v16 < v14; v16++) {
+        if (v3->mUnk_00[v16].mUnk_08 != 0) {
+            v15++;
+            v3->mUnk_00[v16].mUnk_0c = v3->mUnk_00[v16].mUnk_08 + v3->mUnk_00[v16].mUnk_04 / 8;
+        }
+        v14 = v3->mUnk_80;
+    }
+    for (v17 = 0; v17 < v14 - 1; v17++) {
+        for (v18 = v17; v18 < v14; v18++) {
+            if (v3->mUnk_00[v17].mUnk_0c < v3->mUnk_00[v18].mUnk_0c) {
+                b0 = v3->mUnk_00[v17];
+                v3->mUnk_00[v17] = v3->mUnk_00[v18];
+                v3->mUnk_00[v18] = b0;
             }
             v14 = v3->mUnk_80;
-            v16++;
-        } while (v16 < v14);
-    }
-    v17 = 0;
-    if (v14 - 1 > 0) {
-        do {
-            v18 = v17;
-            if (v17 < v14) {
-                do {
-                    if (v3->mUnk_00[v17].mUnk_0c < v3->mUnk_00[v18].mUnk_0c) {
-                        b0 = v3->mUnk_00[v17];
-                        v3->mUnk_00[v17] = v3->mUnk_00[v18];
-                        v3->mUnk_00[v18] = b0;
-                    }
-                    v14 = v3->mUnk_80;
-                    v18++;
-                } while (v18 < v14);
-            }
-            v17++;
-        } while (v17 < v14 - 1);
+        }
     }
     v3->mUnk_80 = v15;
     if (v15 == 0 || (v19 = v3->mUnk_00[0].mUnk_0c) < a1->mUnk_04 + 0x4800) {

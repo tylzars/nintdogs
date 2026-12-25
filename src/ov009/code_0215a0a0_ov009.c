@@ -227,10 +227,9 @@ s32 InitNinlogoScreen(void) {
     NNS_G3dGetResDictIdxByName(&model->mNodeInfo, name);
     WalkModelSbcTree(model, 0, 0);
     func_02003908(allocWork, heap, 4);
-    i = 0;
     allocator = allocWork;
     zero = 0;
-    do {
+    for (i = 0; i < 3; i++) {
         gNinlogoWork->mJointAnms[i] = func_02077f34(allocator, gNinlogoWork->mJointAnmData[0], model);
         NNS_G3dAnmObjInit(gNinlogoWork->mJointAnms[i], gNinlogoWork->mJointAnmData[i], model, zero);
         entry = 0;
@@ -280,8 +279,7 @@ s32 InitNinlogoScreen(void) {
         }
         work = gNinlogoWork;
         NNS_G3dRenderObjAddAnmObj(&work->mRenderObj, work->mJointAnms[i]);
-        i++;
-    } while (i < 3);
+    }
     gNinlogoWork->mWinkAnm = func_02077f34(allocWork, gNinlogoWork->mWinkAnmData, model);
     winkWork = gNinlogoWork;
     NNS_G3dAnmObjInit(winkWork->mWinkAnm, winkWork->mWinkAnmData, model,

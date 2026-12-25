@@ -258,21 +258,16 @@ void func_02104c88(void) {}
 
 void func_02104b50(void) {
     s32 v1;
-    s32 v2;
     s32 v3;
-    s32 v4;
 
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
         func_02102bc0(0, data_02146358, 0);
         func_02102bc0(0, data_02146364, 0);
         func_02102aec(0, data_02146358, 1);
         func_02102aec(0, data_02146364, 0);
-        v3 = 0;
-        v4 = 0;
-        do {
-            func_02102c14(v4, (u16) (v3 + 4), v4);
-            v3++;
-        } while (v3 < 0xa);
+        for (v3 = 0; v3 < 0xa; v3++) {
+            func_02102c14(0, (u16) (v3 + 4), 0);
+        }
         func_02102c14(0, 0xe, 0);
         return;
     }
@@ -280,12 +275,9 @@ void func_02104b50(void) {
     func_02102bc0(0, data_02146364, 1);
     func_02102aec(0, data_02146358, 1);
     func_02102aec(0, data_02146364, 0);
-    v1 = 0;
-    v2 = 0;
-    do {
-        func_02102c14(v2, (u16) (v1 + 4), v2);
-        v1++;
-    } while (v1 < 0xa);
+    for (v1 = 0; v1 < 0xa; v1++) {
+        func_02102c14(0, (u16) (v1 + 4), 0);
+    }
     func_02102c14(0, 0xe, 0);
 }
 
@@ -296,11 +288,9 @@ void func_02104ab8(void) {
     func_02102bc0(0, data_02146364, 1);
     func_02102aec(0, data_02146358, 1);
     func_02102aec(0, data_02146364, 0);
-    v1 = 0;
-    do {
+    for (v1 = 0; v1 < 0xa; v1++) {
         func_02102c14(0, (u16) (v1 + 4), 0);
-        v1++;
-    } while (v1 < 0xa);
+    }
     func_02102c14(0, 0xe, 0);
 }
 
@@ -317,11 +307,9 @@ void func_021049f0(void) {
     func_02102bc0(0, data_02146364, 0);
     func_02102aec(0, data_02146358, 1);
     func_02102aec(0, data_02146364, 0);
-    v1 = 0;
-    do {
+    for (v1 = 0; v1 < 0xa; v1++) {
         func_02102c14(0, (u16) (v1 + 4), 0);
-        v1++;
-    } while (v1 < 0xa);
+    }
     func_02102c14(0, 0xe, 0);
     data_0215a008->mCloseDone = 1;
 }

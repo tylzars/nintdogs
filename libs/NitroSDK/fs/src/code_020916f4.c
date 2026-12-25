@@ -107,25 +107,23 @@ void func_02091784(s32 a0) {
     v9 = &v1->mUnk_40;
     if (a0 > 0) {
         v3 = &v2->mUnk_04[*v6];
-        if (*v5 >= v3->mUnk_00 << 5) {
-            do {
-                NNS_SndArcPlayerStartSeqArc(v7, 0x1e, v11);
-                NNS_SndPlayerSetVolume(v7, v3->mUnk_04);
-                NNS_SndPlayerWriteVariable(v7, 4, v3->mUnk_02);
-                NNS_SndPlayerWriteVariable(v7, 2, v3->mUnk_06);
-                *v8 = 0;
-                if (*v9 != 0) {
-                    *v9 = 0;
-                } else {
-                    *v9 = 1;
-                }
-                *v5 -= v3->mUnk_00 << 5;
-                (*v6)++;
-                if (*v6 >= v2->mUnk_00) {
-                    *v6 = 0;
-                }
-                v3 = &v2->mUnk_04[*v6];
-            } while (*v5 >= v3->mUnk_00 << 5);
+        while (*v5 >= v3->mUnk_00 << 5) {
+            NNS_SndArcPlayerStartSeqArc(v7, 0x1e, v11);
+            NNS_SndPlayerSetVolume(v7, v3->mUnk_04);
+            NNS_SndPlayerWriteVariable(v7, 4, v3->mUnk_02);
+            NNS_SndPlayerWriteVariable(v7, 2, v3->mUnk_06);
+            *v8 = 0;
+            if (*v9 != 0) {
+                *v9 = 0;
+            } else {
+                *v9 = 1;
+            }
+            *v5 -= v3->mUnk_00 << 5;
+            (*v6)++;
+            if (*v6 >= v2->mUnk_00) {
+                *v6 = 0;
+            }
+            v3 = &v2->mUnk_04[*v6];
         }
         if (*v9 == 0) {
             *v8 += 0xf;
@@ -142,27 +140,25 @@ void func_02091784(s32 a0) {
         }
         func_02070d7c(v7, 0xffff, *v8);
     } else if (a0 < 0) {
-        if (*v5 <= 0) {
-            do {
-                if (*v6 > 0) {
-                    v10 = *v6 - 1;
-                } else {
-                    v10 = v2->mUnk_00 - 1;
-                }
-                v3 = &v2->mUnk_04[v10];
-                NNS_SndArcPlayerStartSeqArc(v7, 0x1e, v11);
-                NNS_SndPlayerSetVolume(v7, v3->mUnk_04);
-                NNS_SndPlayerWriteVariable(v7, 4, v3->mUnk_02);
-                NNS_SndPlayerWriteVariable(v7, 2, v3->mUnk_06);
-                *v8 = 0;
-                if (*v9 != 0) {
-                    *v9 = 0;
-                } else {
-                    *v9 = 1;
-                }
-                *v5 += v3->mUnk_00 << 5;
-                *v6 = v10;
-            } while (*v5 <= 0);
+        while (*v5 <= 0) {
+            if (*v6 > 0) {
+                v10 = *v6 - 1;
+            } else {
+                v10 = v2->mUnk_00 - 1;
+            }
+            v3 = &v2->mUnk_04[v10];
+            NNS_SndArcPlayerStartSeqArc(v7, 0x1e, v11);
+            NNS_SndPlayerSetVolume(v7, v3->mUnk_04);
+            NNS_SndPlayerWriteVariable(v7, 4, v3->mUnk_02);
+            NNS_SndPlayerWriteVariable(v7, 2, v3->mUnk_06);
+            *v8 = 0;
+            if (*v9 != 0) {
+                *v9 = 0;
+            } else {
+                *v9 = 1;
+            }
+            *v5 += v3->mUnk_00 << 5;
+            *v6 = v10;
         }
         if (*v9 == 0) {
             *v8 -= 0xf;

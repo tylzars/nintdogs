@@ -56,8 +56,7 @@ void func_020c7c48(struct Unk020c7c48W *a0) {
     void *v9;
 
     v1 = a0->mUnk_c0;
-    v2 = 0;
-    do {
+    for (v2 = 0; v2 < 6; v2++) {
         if (v1->mUnk_02 == 1) {
             v3 = &v1->mUnk_04[v1->mUnk_00 ^ 1]->mUnk_5000;
             if (func_020c7c48_inline(v3) == 0) {
@@ -67,9 +66,8 @@ void func_020c7c48(struct Unk020c7c48W *a0) {
                 v1->mUnk_02 = 2;
             }
         }
-        v2++;
         v1++;
-    } while (v2 < 6);
+    }
     v6 = a0->mUnk_00;
     switch (v6) {
         case 1:

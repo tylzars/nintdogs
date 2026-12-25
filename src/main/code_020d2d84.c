@@ -352,8 +352,7 @@ void func_020d385c(s32 a0, s32 a1) {
     struct MessageWindow *v18;
     void *v19;
 
-    v1 = 0;
-    do {
+    for (v1 = 0; v1 < 4; v1++) {
         if (a0 == 0) {
             v15 = gMessageWindow;
             v3 = v15;
@@ -382,8 +381,7 @@ void func_020d385c(s32 a0, s32 a1) {
             v7 = (s16) (a0 * (((v10 & 0x7c00) << 6 >> 0x10) - (v14 >> 0x10)) / a1 + (v14 >> 0x10));
         }
         v3->mUnk_1c[v1 + 9] = v5 | (v6 << 5) | (v7 << 0xa);
-        v1++;
-    } while (v1 < 4);
+    }
     v18 = gMessageWindow;
     v19 = v18->mUnk_1c;
     if (v18->mUnk_74 != 0) {

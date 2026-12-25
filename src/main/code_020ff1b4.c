@@ -160,15 +160,13 @@ struct ObjRecord *func_020ff5e8(s32 a0, s32 a1, s32 a2, NNSG2dBinaryFileHeader *
 
     v1 = &gConsole->mLayers[a0];
     v2 = v1->mIcons;
-    v3 = 0;
-    do {
+    for (v3 = 0; v3 < 0x12; v3++) {
         v4 = v2;
         if (v2->mTransferPending == 0) {
             break;
         }
-        v3++;
         v2++;
-    } while (v3 < 0x12);
+    }
     v5 = &((struct Unk020fbde0 *) a3)->mUnk_08[a6];
     data_0215a02c = v5;
     v6 = v5->mUnk_04;
@@ -198,13 +196,11 @@ struct ItemEntry *func_020ff59c(s32 a0, s32 a1) {
     struct ItemEntry *v1;
 
     v1 = data_021482b8;
-    if (v1->mCategory != -1) {
-        do {
-            if (v1->mId == a1 && v1->mKind == a0) {
-                return v1;
-            }
-            v1++;
-        } while (v1->mCategory != -1);
+    while (v1->mCategory != -1) {
+        if (v1->mId == a1 && v1->mKind == a0) {
+            return v1;
+        }
+        v1++;
     }
     return 0;
 }
@@ -321,16 +317,14 @@ void func_020ff2b4(void) {
         return;
     }
     v2 = &v1->mArchives;
-    v3 = 0;
-    do {
+    for (v3 = 0; v3 < 0xa; v3++) {
         if (v2->mMountName != 0) {
             ArchiveUnload(v2->mArchive);
             b0 = 0;
             MIi_CpuClear16(b0, v2, 0x10);
         }
-        v3++;
         v2++;
-    } while (v3 < 0xa);
+    }
     NNS_FndFreeByStateToFrmHeap(data_0215a028->mHeap, 0x434e535f);
     data_0215a028->mHeapStateRecorded = 0;
 }

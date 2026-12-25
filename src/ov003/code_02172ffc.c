@@ -13,20 +13,14 @@ void func_ov003_021733f4(struct DogObject *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
 
     v1 = 1;
     v2 = func_02028114(a0);
     v3 = func_0202507c(a0, 5, 0x11, MUL_FIXED12_ROUNDED_S64(v2, -0x276));
-    v4 = 1;
-    v5 = 0;
-    v6 = 1;
     if (v3 != 0) {
         v1 = 0;
     }
-    if (func_ov003_021734f8(a0, 0x3b0, 0, 0x300, v4, v5, v6, v1, 0) != 0) {
+    if (func_ov003_021734f8(a0, 0x3b0, 0, 0x300, 1, 0, 1, v1, 0) != 0) {
         return;
     }
     if (func_0203535c(a0) == 0) {

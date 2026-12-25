@@ -61,7 +61,6 @@ void MarkWalkItemReached(struct ItemObject *item) {
 
 void UpdateBestRecordsRankCells(struct BestRecordsSceneView *scene) {
     s32 hideRow;
-    s32 hidden;
     s32 i;
     const u8 *recordNumber;
     const struct RankCellIds *cells;
@@ -70,30 +69,25 @@ void UpdateBestRecordsRankCells(struct BestRecordsSceneView *scene) {
     s32 place;
 
     cells = gBestRecordsRankCellIds;
-    hideRow = 0;
-    hidden = 0;
-    do {
+    for (hideRow = 0; hideRow < 4; hideRow++) {
         for (i = 0; i < 3; i++) {
-            func_02102c14(2, cells->mIds[i], hidden);
+            func_02102c14(2, cells->mIds[i], 0);
         }
-        hideRow++;
         cells++;
-    } while (hideRow < 4);
+    }
     if ((u32) (scene->mState - BEST_RECORDS_STATE_OPEN_OBJ) > 2) {
         return;
     }
     recordNumber = gBestRecordsRecordNumbers;
     rowCells = gBestRecordsRankCellIds;
-    row = 0;
-    do {
+    for (row = 0; row < 4; row++) {
         place = func_020cd92c(scene->mKind, *recordNumber)->mPlace;
         if (place >= 1 && place <= 3) {
             func_02102c14(2, rowCells->mIds[place - 1], TRUE);
         }
-        row++;
         recordNumber++;
         rowCells++;
-    } while (row < 4);
+    }
 }
 
 void UpdateBestRecordsCells(void *work) {

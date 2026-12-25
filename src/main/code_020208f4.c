@@ -2911,7 +2911,6 @@ void func_0203e860(struct DogObject *a0) {
 void func_0203e6b8(struct DogObject *a0) {
     s32 v1;
     s16 v2;
-    s32 v3;
     struct DogObject *v4;
     s16 v5;
     struct Unk02027f7cD *v6;
@@ -2927,14 +2926,11 @@ void func_0203e6b8(struct DogObject *a0) {
     if (v1 == 0xc) {
         return;
     }
-    v2 = 0;
-    v3 = 0;
-    do {
+    for (v2 = 0; v2 < 3; v2++) {
         v4 = func_020208f4_inline(v2);
         if (v2 != a0->mDogIndex && v4 != 0) {
-            v5 = 0;
             v6 = a0->mSaveData->mUnk_650;
-            do {
+            for (v5 = 0; v5 < 0x10; v5++) {
                 if (v6 != 0) {
                     v8 = &v4->mSaveData->mUnk_640B;
                     if (v6->mUnk_00.mUnk_00.mUnk_00 == v4->mSaveData->mUnk_640B.mUnk_00.mUnk_00 &&
@@ -2949,40 +2945,34 @@ void func_0203e6b8(struct DogObject *a0) {
                         v6->mUnk_10[2] = v9->mUnk_2c.mHour;
                         v6->mUnk_10[1] = v11->mMinute;
                         v6->mUnk_10[0] = v11->mSecond;
-                        v6->mUnk_10[6] = v3;
-                        v6->mUnk_10[7] = v3;
+                        v6->mUnk_10[6] = 0;
+                        v6->mUnk_10[7] = 0;
                         v6->mUnk_0e = a0->mDogReactionLevels[v2];
                         a0->mSaveDataPending = 1;
                         break;
                     }
                 }
-                v5++;
                 v6++;
-            } while (v5 < 0x10);
+            }
         }
-        v2++;
-    } while (v2 < 3);
+    }
 }
 
 void func_0203e5f0(struct DogObject *a0) {
     s8 v1;
     struct Unk020c7c48W *v2;
-    s32 v3;
 
-    v1 = 0;
     v2 = gDogManager->mDogLoaders[a0->mDogIndex];
-    v3 = 0;
-    do {
+    for (v1 = 0; v1 < 4; v1++) {
         if (a0->mUnk_ba[v1] != 0) {
             func_020c7a6c(v2, v1);
-            a0->mUnk_ba[v1] = v3;
+            a0->mUnk_ba[v1] = 0;
         }
         if (a0->mUnk_c2[v1] == 1) {
             gDogManager->mUnk_11 = a0->mDogIndex;
             gDogManager->mUnk_12 = v1;
         }
-        v1++;
-    } while (v1 < 4);
+    }
     if (func_021156d0() != 0) {
         func_02115428(a0->mDogIndex);
     }
@@ -5996,9 +5986,8 @@ void func_02036b54(struct DogObject *a0, s32 a1) {
     Vec3 b0;
 
     v1 = 0;
-    v2 = 0;
     v3 = 0x10000000;
-    do {
+    for (v2 = 0; v2 < 3; v2++) {
         if (v2 != a0->mDogIndex) {
             if (v2 < 0 || v2 >= 3) {
                 v6 = 0;
@@ -6014,8 +6003,7 @@ void func_02036b54(struct DogObject *a0, s32 a1) {
                 }
             }
         }
-        v2++;
-    } while (v2 < 3);
+    }
     if (v1) {
         a0->mUnk_89 = v1->mDogIndex;
     } else {
@@ -7394,15 +7382,13 @@ s32 func_02033bf4(void) {
     s32 v7;
 
     v1 = 0;
-    v3 = 0;
-    do {
+    for (v3 = 0; v3 < 3; v3++) {
         v6 = func_020208f4_inline(v3);
         if (v6 != 0) {
             v7 = v6->mSaveData->mUnk_08;
             v1 += MUL_FIXED12_ROUNDED(v7, 0x1004);
         }
-        v3++;
-    } while (v3 < 3);
+    }
     return v1 << 1;
 }
 
@@ -17260,14 +17246,12 @@ void func_01ffb34c(void *a0) {
                                     v37 = data_02139b68[j][v45->mAnimIds[j]].mUnk_05;
                                 } else {
                                     v38 = data_02139aa8[data_02139b78[j].mUnk_00];
-                                    if (v38 != -1) {
-                                        do {
-                                            if (v45->mUnk_17c[data_02139a84[v38]]) {
-                                                v39 = data_02139a84[v38];
-                                                break;
-                                            }
-                                            v38 = data_02139aa8[v38];
-                                        } while (v38 != -1);
+                                    while (v38 != -1) {
+                                        if (v45->mUnk_17c[data_02139a84[v38]]) {
+                                            v39 = data_02139a84[v38];
+                                            break;
+                                        }
+                                        v38 = data_02139aa8[v38];
                                     }
                                     v31 = v45->mUnk_17c[v39];
                                     v32 = v45->mUnk_172[v39];

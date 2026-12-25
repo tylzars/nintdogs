@@ -18,15 +18,13 @@ char *memchr(const char *source, s32 value, s32 total) {
     s32 v2;
 
     v1 = value & 0xff;
-    if (total != 0) {
-        do {
-            v2 = *(s32 *) source;
-            source++;
-            if ((v2 & 0xff) == v1) {
-                return (char *) (source - 1);
-            }
-            total--;
-        } while (total != 0);
+    while (total != 0) {
+        v2 = *(s32 *) source;
+        source++;
+        if ((v2 & 0xff) == v1) {
+            return (char *) (source - 1);
+        }
+        total--;
     }
     return 0;
 }

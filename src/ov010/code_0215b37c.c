@@ -31,11 +31,8 @@ struct SlotGraphView *CreateSlotGraphView(struct Unk0207d42cB **heap) {
     s32 col;
     s32 tile;
     s16 table;
-    s32 zero;
     s16 entry;
     s32 slot;
-    s32 upperVariant;
-    s32 lowerVariant;
     struct Unk02093bc4 *records;
 
     view = func_020038a8(heap, 0xb164);
@@ -58,47 +55,36 @@ struct SlotGraphView *CreateSlotGraphView(struct Unk0207d42cB **heap) {
     view->mUnk_6018[15] = 0x4210;
     func_0206c6d8(3, view->mScreenMap, 0, 0x600);
     for (row = 0; row < 0x18; row++) {
-        col = 0;
-        do {
+        for (col = 0; col < 0x20; col++) {
             tile = col + row * 0x20;
             view->mScreenMap[tile] = tile;
-            col++;
-        } while (col < 0x20);
+        }
     }
-    table = 0;
-    view->mUnk_6638 = table;
-    view->mUnk_663c = table;
+    view->mUnk_6638 = 0;
+    view->mUnk_663c = 0;
     view->mUnk_00[0] = -1;
     view->mUnk_04 = -1;
-    view->mPenSize = table;
+    view->mPenSize = 0;
     view->mColor = 2;
     view->mPenExtraWidth = 1;
     view->mPenExtraHeight = 1;
     records = view->mSlotRecords[0];
-    zero = 0;
-    do {
-        entry = 0;
-        do {
+    for (table = 0; table < 3; table++) {
+        for (entry = 0; entry < 0x14; entry++) {
             func_020cf9d8(&records[entry], table, entry);
-            entry++;
-        } while (entry < 0x14);
+        }
         func_02094e54(table, records);
         if (table == 0) {
             func_02095800(table, 0xfffff, 1);
         } else {
-            func_02095800(table, -0xc0000001, zero);
+            func_02095800(table, -0xc0000001, 0);
         }
-        table++;
         records += 0x14;
-    } while (table < 3);
-    slot = 0;
-    upperVariant = 0;
-    lowerVariant = 0;
-    do {
-        view->mSlotUpper[slot] = func_020998c8(slot, upperVariant);
-        view->mSlotLower[slot] = func_020998a8(slot, lowerVariant);
-        slot++;
-    } while (slot < 0x14);
+    }
+    for (slot = 0; slot < 0x14; slot++) {
+        view->mSlotUpper[slot] = func_020998c8(slot, 0);
+        view->mSlotLower[slot] = func_020998a8(slot, 0);
+    }
     view->mShowSlotCurves = TRUE;
     view->mShowCurrentCurves = TRUE;
     view->mSelectedSlot = 0;

@@ -59,7 +59,6 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
     Vec3 *v33;
     struct Unkov019_0215b1dc *v34;
     s16 v35;
-    s32 v36;
     struct Unkov019_0215b1dc *v37;
     s32 v38;
     s32 v39;
@@ -265,15 +264,12 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
             return;
         case 7:
             if (v22 != 0) {
-                v35 = 0;
-                v36 = 0;
-                do {
+                for (v35 = 0; v35 < 0x32; v35++) {
                     v37 = func_ov019_0215b3e4(v35);
                     func_ov019_0215ae5c(v37, a0->mUnk_1c);
                     func_ov019_0215b1d4(v37, 7);
-                    func_ov019_0215b1cc(v37, v36);
-                    v35++;
-                } while (v35 < 0x32);
+                    func_ov019_0215b1cc(v37, 0);
+                }
             }
             if ((u16) (gKeyState.mPressed & 0x400) != 0) {
                 a0->mUnk_28 = a0->mUnk_28 + 1;

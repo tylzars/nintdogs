@@ -19,14 +19,12 @@
 void func_020ce1a0(struct Unk020cd6bc *a0, s32 a1, s32 a2, u8 *a3) {
     s16 v1;
 
-    v1 = 0;
-    do {
+    for (v1 = 0; v1 < 6; v1++) {
         if (*a3 != a0->mUnk_08[v1]) {
             return;
         }
-        v1++;
         a3++;
-    } while (v1 < 6);
+    }
 }
 
 void func_020ce174(void *a0) {

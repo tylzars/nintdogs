@@ -77,12 +77,6 @@ void InitHotelSelectScene(struct HotelSelectScene *scene) {
     BOOL isEmpty;
     u16 rowId;
     struct DogName *homeName;
-    s32 homeButtonY;
-    s32 homeIconY;
-    s32 homeNameY;
-    s32 hotelButtonY;
-    s32 hotelIconY;
-    s32 hotelNameY;
     s32 homeX;
     s32 homeRow;
     s32 hotelX;
@@ -90,11 +84,9 @@ void InitHotelSelectScene(struct HotelSelectScene *scene) {
     u16 *firstHeading;
     u16 *secondHeading;
     s32 homeSlot;
-    s32 homeClear;
     struct Unk020cf098 *homeDog;
     struct DogName *hotelName;
     s32 hotelSlot;
-    s32 hotelClear;
     struct Unk020cf098 *hotelDog;
     u8 homeFill[2];
     u8 hotelFill[2];
@@ -131,23 +123,14 @@ void InitHotelSelectScene(struct HotelSelectScene *scene) {
         row++;
         startOffset += 0x40;
     } while (row < 5);
-    row = 0;
-    do {
+    for (row = 0; row < 8; row++) {
         rowId = row;
         scene->mHomeDogCells[row].mButtonCellId = rowId;
         scene->mHomeDogCells[row].mIconCellId = row + 8;
         scene->mHomeDogCells[row].mNameCellId = row + 0x10;
         scene->mHomeDogCells[row].mNameLabelId = rowId;
-        row++;
-    } while (row < 8);
-    row = 0;
-    homeButtonY = 0;
-    homeIconY = 0;
-    homeNameY = 0;
-    hotelButtonY = 0;
-    hotelIconY = 0;
-    hotelNameY = 0;
-    do {
+    }
+    for (row = 0; row < 5; row++) {
         if (row % 2 == 0) {
             homeX = -scene->mRowSlides[row].mOffsetX;
             if (homeX < -0x80) {
@@ -156,9 +139,9 @@ void InitHotelSelectScene(struct HotelSelectScene *scene) {
                 homeX = 0x80;
             }
             homeRow = row / 2;
-            func_02102df4(2, scene->mHomeDogCells[homeRow].mButtonCellId, (s16) homeX, homeButtonY);
-            func_02102df4(2, scene->mHomeDogCells[homeRow].mIconCellId, (s16) homeX, homeIconY);
-            func_02102df4(2, scene->mHomeDogCells[homeRow].mNameCellId, (s16) homeX, homeNameY);
+            func_02102df4(2, scene->mHomeDogCells[homeRow].mButtonCellId, (s16) homeX, 0);
+            func_02102df4(2, scene->mHomeDogCells[homeRow].mIconCellId, (s16) homeX, 0);
+            func_02102df4(2, scene->mHomeDogCells[homeRow].mNameCellId, (s16) homeX, 0);
         }
         hotelX = scene->mRowSlides[row].mOffsetX;
         if (hotelX < -0x80) {
@@ -166,11 +149,10 @@ void InitHotelSelectScene(struct HotelSelectScene *scene) {
         } else if (hotelX > 0x80) {
             hotelX = 0x80;
         }
-        func_02102df4(2, scene->mHotelDogCells[row].mButtonCellId, (s16) hotelX, hotelButtonY);
-        func_02102df4(2, scene->mHotelDogCells[row].mIconCellId, (s16) hotelX, hotelIconY);
-        func_02102df4(2, scene->mHotelDogCells[row].mNameCellId, (s16) hotelX, hotelNameY);
-        row++;
-    } while (row < 5);
+        func_02102df4(2, scene->mHotelDogCells[row].mButtonCellId, (s16) hotelX, 0);
+        func_02102df4(2, scene->mHotelDogCells[row].mIconCellId, (s16) hotelX, 0);
+        func_02102df4(2, scene->mHotelDogCells[row].mNameCellId, (s16) hotelX, 0);
+    }
     for (row = scene->mHomeDogCount; row < 3; row++) {
         func_02102c14(2, scene->mHomeDogCells[row].mButtonCellId, FALSE);
         func_02102c14(2, scene->mHomeDogCells[row].mIconCellId, FALSE);
@@ -225,35 +207,29 @@ void InitHotelSelectScene(struct HotelSelectScene *scene) {
     SetupHotelSelectDogs(scene);
     ResetKeepButtons();
     SetKeepTouchEnabled(FALSE);
-    homeSlot = 0;
     homeName = scene->mHomeDogNames;
     gConsole->mLayers[0].mBgImage.mUnk_20 = 3;
-    homeClear = 0;
-    do {
+    for (homeSlot = 0; homeSlot < 3; homeSlot++) {
         homeDog = func_0209a238(homeSlot);
         if (homeDog != NULL) {
             MIi_CpuCopy16(&homeDog->mUnk_78, homeName, 0x10);
         } else {
-            *(u16 *) homeFill = homeClear;
+            *(u16 *) homeFill = 0;
             MIi_CpuClear16(*(u16 *) homeFill, homeName, 0x10);
         }
-        homeSlot++;
         homeName++;
-    } while (homeSlot < 3);
+    }
     hotelName = scene->mHotelDogNames;
-    hotelSlot = 0;
-    hotelClear = 0;
-    do {
+    for (hotelSlot = 0; hotelSlot < 5; hotelSlot++) {
         hotelDog = func_0209a128(hotelSlot);
         if (hotelDog != NULL) {
             MIi_CpuCopy16(hotelDog->mUnk_78, hotelName, 0x10);
         } else {
-            *(u16 *) hotelFill = hotelClear;
+            *(u16 *) hotelFill = 0;
             MIi_CpuClear16(*(u16 *) hotelFill, hotelName, 0x10);
         }
-        hotelSlot++;
         hotelName++;
-    } while (hotelSlot < 5);
+    }
 }
 
 void NopUpdateHotelSelectScene(void) {}

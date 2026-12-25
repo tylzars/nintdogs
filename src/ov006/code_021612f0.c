@@ -190,7 +190,6 @@ void func_ov006_021613b4(struct Unkov006_02160774_109 *a0) {
     v3 = v1->mUnk_5c;
     v1->mUnk_00 = v1->mUnk_00 + 1;
     v4 = &v3->mModelMtx;
-    v5 = 0;
     v6 = v4->mRows[0].z;
     v7 = v4->mRows[0].y;
     b0.x = v4->mRows[0].x;
@@ -206,12 +205,11 @@ void func_ov006_021613b4(struct Unkov006_02160774_109 *a0) {
     b24.x = v4->mRows[2].x;
     b24.y = v11;
     b24.z = v10;
-    do {
+    for (v5 = 0; v5 < 3; v5++) {
         if (func_01ffdb08(v5) != 0) {
             v2 = func_01ffdb08(v5);
         }
-        v5++;
-    } while (v5 < 3);
+    }
     if (v2 != 0) {
         v1->mUnk_18 = v1->mUnk_18 + 1;
         if ((v1->mUnk_18 & 7) == 0) {

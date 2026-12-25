@@ -15,8 +15,6 @@
 s32 func_ov003_021729a4(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
-    s32 v3;
-    s32 v4;
     s32 v5;
     s32 v6;
     s32 v9;
@@ -31,15 +29,13 @@ s32 func_ov003_021729a4(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
     if (a2 == -1) {
         if (func_02035264(a0, 1) != 0) {
             a0->mStep = 1;
-            v4 = 0;
-            a0->mWinkKind = v4;
-            func_0203e5ac(a0, 1, v4);
+            a0->mWinkKind = 0;
+            func_0203e5ac(a0, 1, 0);
         }
     } else if (func_0203535c(a0) != 0) {
         a0->mStep = 1;
-        v3 = 0;
-        a0->mWinkKind = v3;
-        func_0203e5ac(a0, v3, a2);
+        a0->mWinkKind = 0;
+        func_0203e5ac(a0, 0, a2);
     }
     v5 = a0->mUnk_468;
     if (v5 > 0) {

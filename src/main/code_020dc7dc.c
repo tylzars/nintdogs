@@ -297,15 +297,13 @@ void func_020de73c(struct Unk0203b934_108 *a0) {
     struct ItemObject *v6;
     s32 v7;
 
-    v1 = 0;
-    a0->mUnk_24 = v1;
-    do {
+    a0->mUnk_24 = 0;
+    for (v1 = 0; v1 < 3; v1++) {
         if (func_01ffdb08(v1) != 0 && func_02026fc8() != 0) {
             a0->mUnk_24 = 1;
             return;
         }
-        v1++;
-    } while (v1 < 3);
+    }
     for (v2 = 0; v2 < 3; v2++) {
         v3 = func_01ffdb08(v2);
         if (v3 != 0 && func_02026ff0(v3) != 0) {

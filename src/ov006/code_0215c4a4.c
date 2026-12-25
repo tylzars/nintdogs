@@ -426,28 +426,24 @@ void func_ov006_0215f010(struct DogObject *a0) {
     Vec3 b12;
 
     v1 = 0;
-    v2 = 0;
     v3 = 0x384000;
-    if (data_0214da7c->mUnk_20[11].mUnk_02 > 0) {
-        do {
-            v6 = func_0200c488(0xb, v2);
-            if (v6 != 0) {
-                VEC_Subtract(&v6->mUnk_08, &a0->mPos, &b0);
-                VEC_Subtract(&gDogManager->mUnk_74, &a0->mPos, &b12);
-                if (func_02009f28(&b0, &b12) != 0) {
-                    v7 = b0.z;
-                    v8 = b0.x;
-                    v9 = (s64) v7 * v7;
-                    v10 = (s64) v8 * v8;
-                    v11 = (s32) ((v10 + 0x800) >> 12) + (s32) ((v9 + 0x800) >> 12);
-                    if (v11 < v3) {
-                        v3 = v11;
-                        v1 = v6;
-                    }
+    for (v2 = 0; v2 < data_0214da7c->mUnk_20[11].mUnk_02; v2++) {
+        v6 = func_0200c488(0xb, v2);
+        if (v6 != 0) {
+            VEC_Subtract(&v6->mUnk_08, &a0->mPos, &b0);
+            VEC_Subtract(&gDogManager->mUnk_74, &a0->mPos, &b12);
+            if (func_02009f28(&b0, &b12) != 0) {
+                v7 = b0.z;
+                v8 = b0.x;
+                v9 = (s64) v7 * v7;
+                v10 = (s64) v8 * v8;
+                v11 = (s32) ((v10 + 0x800) >> 12) + (s32) ((v9 + 0x800) >> 12);
+                if (v11 < v3) {
+                    v3 = v11;
+                    v1 = v6;
                 }
             }
-            v2++;
-        } while (v2 < data_0214da7c->mUnk_20[11].mUnk_02);
+        }
     }
     if (v1 == 0) {
         return;
@@ -665,12 +661,8 @@ s32 func_ov006_0215e870(struct DogObject *a0, struct Unkov006_0215e870 *a1, s32 
         func_020a58e4();
     }
     if (a2 == 0) {
-        v9 = 0;
-        if (data_0214da7c->mUnk_20[9].mUnk_02 > 0) {
-            do {
-                gDogManager->mUnk_a4[v9] = 0;
-                v9++;
-            } while (v9 < data_0214da7c->mUnk_20[9].mUnk_02);
+        for (v9 = 0; v9 < data_0214da7c->mUnk_20[9].mUnk_02; v9++) {
+            gDogManager->mUnk_a4[v9] = 0;
         }
         gDogManager->mUnk_98 = 0;
         func_02035fd8(a0);
@@ -1466,7 +1458,6 @@ void func_ov006_0215c720(struct DogObject *a0) {
     s32 v16;
     s16 v10;
     Vec3 *v11;
-    s32 v12;
     s32 v13;
     s32 v14;
     s32 v15;
@@ -1496,7 +1487,6 @@ void func_ov006_0215c720(struct DogObject *a0) {
         v10 = 0;
         if (func_ov006_0215c720_inline3(v8) > 0) {
             v11 = &b44;
-            v12 = 0x9000;
             do {
                 v14 = func_ov006_0215c720_inline4(v8, v10);
                 v13 = v8->mUnk_02;
@@ -1514,7 +1504,7 @@ void func_ov006_0215c720(struct DogObject *a0) {
                 if (v10 == v17) {
                     b20 = *v11;
                 }
-                if (func_020dc448(data_0214da80, v11, v12) != 0) {
+                if (func_020dc448(data_0214da80, v11, 0x9000) != 0) {
                     v18 = data_02159e94;
                     v3 = 1;
                     if ((v18->mUnk_82.mFlags & 2) != 0) {

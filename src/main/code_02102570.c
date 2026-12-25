@@ -126,13 +126,9 @@ void func_02102aec(s32 a0, u16 *a1, s32 a2) {
         v5 = v3->mCellLayout->mUnk_08[v8].mUnk_04;
         v4 = GetLayoutEntryRecordCount(v3->mImages, v5);
         v6 = GetLayoutEntryFirstRecord(GetCellNceData(&gConsole->mLayers[a0].mImages), v5);
-        v7 = 0;
-        if (v4 > 0) {
-            do {
-                v7++;
-                v6->mAttr2 = ComputeCellPaletteAttr(v2, v6);
-                v6++;
-            } while (v7 < v4);
+        for (v7 = 0; v7 < v4; v7++) {
+            v6->mAttr2 = ComputeCellPaletteAttr(v2, v6);
+            v6++;
         }
     } while (*++v1 != 0xffff);
 }
@@ -297,36 +293,30 @@ void func_021026b4(void) {
 }
 
 void func_02102640(void) {
-    s32 v2;
     s32 v3;
     s32 v1;
     struct CellState *v4;
 
-    v1 = 0;
-    v2 = 0;
-    do {
+    for (v1 = 0; v1 < 4; v1++) {
         v4 = gConsole->mCellStates[v1];
         for (v3 = 0; v3 < 0x80; v3++, v4++) {
-            v4->mOffsetX = v2;
-            v4->mOffsetY = v2;
-            v4->mShiftX = v2;
-            v4->mShiftY = v2;
+            v4->mOffsetX = 0;
+            v4->mOffsetY = 0;
+            v4->mShiftX = 0;
+            v4->mShiftY = 0;
         }
-        v1++;
-    } while (v1 < 4);
+    }
 }
 
 struct CellState *func_02102608(s32 a0, s16 a1) {
     s32 v1;
     struct CellState *v2;
 
-    v1 = 0;
     v2 = gConsole->mCellStates[a0];
-    do {
-        v1++;
+    for (v1 = 0; v1 < 0x80; v1++) {
         v2->mPriority = a1;
         v2++;
-    } while (v1 < 0x80);
+    }
     return v2;
 }
 

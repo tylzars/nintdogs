@@ -226,13 +226,11 @@ void func_020e565c(struct Unk020e565c *a0, s32 a1, struct Unk020e85f4B *a2) {
     } while (v1 < 0x14);
     func_020e565c_inline(a0, a2);
     func_020cf170(&a0->mUnk_2614.mUnk_00);
-    v5 = 0;
     v6 = a0->mUnk_2614.mUnk_68;
-    do {
+    for (v5 = 0; v5 < 3; v5++) {
         func_020cdee8(v6, func_020d049c(v5));
-        v5++;
         v6++;
-    } while (v5 < 3);
+    }
     MIi_CpuCopy16(data_02154228, &a0->mUnk_26b8, 0x4e38);
     a0->mUnk_74f0 = 2;
     OS_GetMacAddress(a0->mUnk_74f2);
@@ -474,12 +472,10 @@ void func_020e4f5c(struct Unk020e4f08 *a0) {
             a0->mUnk_04 = 1;
             a0->mUnk_0c = 1;
             a0->mUnk_18 = 0xe;
-            v5 = 0;
-            do {
+            for (v5 = 0; v5 < 2; v5++) {
                 func_ov004_0215a948(v5, &b0, &b4);
                 func_020e4f5c_inline(v5, b0, b4);
-                v5++;
-            } while (v5 < 2);
+            }
             func_020d9c28(-1);
             return;
         case 4:

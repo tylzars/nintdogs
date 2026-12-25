@@ -51,55 +51,32 @@ struct PanelHandlers data_02145068 = {func_020fb6e4, func_020fb6e0, func_020fb6d
 void func_020fb770(struct Unk020fb66c *a0) {
     struct Unk020fb770 *v1;
     s32 v2;
-    s32 v3;
     s32 v4;
-    s32 v5;
     s32 v6;
-    s32 v7;
     s32 v8;
-    s32 v9;
-    s32 v10;
     s32 v11;
-    s32 v12;
     s32 v13;
     s32 v14;
-    s32 v15;
     s32 v16;
     s32 v17;
 
     v1 = &a0->mUnk_144;
-    v2 = 0;
-    v3 = 0;
-    do {
-        func_02102c14(v3, (u16) v2, v3);
-        v2++;
-    } while (v2 < 0xa);
-    v4 = 0;
-    v5 = 0;
-    do {
-        func_02102c14(v5, (u16) (v4 + 0xa), v5);
-        v4++;
-    } while (v4 < 0xa);
-    v6 = 0;
-    v7 = 0;
-    do {
-        func_02102c14(v7, (u16) (v6 + 0x1b), 1);
-        v6++;
-    } while (v6 < 3);
-    v8 = 0;
-    v9 = 0;
-    v10 = 0;
-    do {
-        func_02102c14(v9, (u16) (v8 + 0x20), 1);
-        func_02102c14(v10, (u16) (v8 + 0x14), v10);
-        v8++;
-    } while (v8 < 3);
-    v11 = 0;
-    v12 = 0;
-    do {
-        func_02102c14(v12, (u16) (v11 + 0x23), 1);
-        v11++;
-    } while (v11 < 3);
+    for (v2 = 0; v2 < 0xa; v2++) {
+        func_02102c14(0, (u16) v2, 0);
+    }
+    for (v4 = 0; v4 < 0xa; v4++) {
+        func_02102c14(0, (u16) (v4 + 0xa), 0);
+    }
+    for (v6 = 0; v6 < 3; v6++) {
+        func_02102c14(0, (u16) (v6 + 0x1b), 1);
+    }
+    for (v8 = 0; v8 < 3; v8++) {
+        func_02102c14(0, (u16) (v8 + 0x20), 1);
+        func_02102c14(0, (u16) (v8 + 0x14), 0);
+    }
+    for (v11 = 0; v11 < 3; v11++) {
+        func_02102c14(0, (u16) (v11 + 0x23), 1);
+    }
     if (a0->mUnk_a4 == 0xa) {
         func_02102c14(0, 0x1e, 1);
         func_02102c14(0, 0x1f, 0);
@@ -117,12 +94,9 @@ void func_020fb770(struct Unk020fb66c *a0) {
     func_020ecc78(&a0->mUnk_04, v1->mUnk_04);
     v13 = v1->mUnk_00;
     if (v13 == 3 || v13 == 0) {
-        v14 = 0;
-        v15 = 0;
-        do {
-            func_02102c14(v15, (u16) (v14 + 0x17), v15);
-            v14++;
-        } while (v14 < 2);
+        for (v14 = 0; v14 < 2; v14++) {
+            func_02102c14(0, (u16) (v14 + 0x17), 0);
+        }
         func_02102c14(0, 0x1a, 0);
         func_02102c14(0, 0x19, 0);
     } else {

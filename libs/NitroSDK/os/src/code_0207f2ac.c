@@ -23,10 +23,8 @@ void OS_InitLock(void) {
     SYSTEM_WORK->mLockInit.mLockFlag = 0;
     OS_LockByWord(0x7e, &SYSTEM_WORK->mLockInit, 0);
     lockWord = &SYSTEM_WORK->mLockInit;
-    if (lockWord->mExtension != 0) {
-        do {
-            OSi_WaitByLoop();
-        } while (lockWord->mExtension != 0);
+    while (lockWord->mExtension != 0) {
+        OSi_WaitByLoop();
     }
     SYSTEM_WORK->mLockIdFlagMain[0] = 0xffffffff;
     SYSTEM_WORK->mLockIdFlagMain[1] = 0xffff0000;

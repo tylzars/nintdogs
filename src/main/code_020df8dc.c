@@ -523,16 +523,14 @@ u16 *func_020df8dc(s32 a0, s32 a1) {
         case 0x30002:
             switch (a1) {
                 case 0:
-                    v3 = 0;
                     v4 = data_02159e7c->mUnk_20;
-                    do {
+                    for (v3 = 0; v3 < 3; v3++) {
                         if ((v4->mUnk_00 & 4) != 0) {
                             v2 = v3;
                             break;
                         }
-                        v3++;
                         v4++;
-                    } while (v3 < 3);
+                    }
                     break;
                 case 1:
                     v5 = data_02159e7c;

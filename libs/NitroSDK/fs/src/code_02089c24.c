@@ -493,7 +493,6 @@ s32 func_0208bad4(struct SoundEmitter *a0, s32 a1) {
     struct Unk02154300 *v2;
     struct Unk02154350 *v3;
     s16 v4;
-    s32 v5;
     s32 v7;
     void *v8;
     u32 v10;
@@ -514,7 +513,6 @@ s32 func_0208bad4(struct SoundEmitter *a0, s32 a1) {
     s32 v25;
     s16 v26;
     void *v17;
-    s32 v28;
     u32 v29;
     FSFile b12;
     enum { func_0208bad4_enum } v30;
@@ -527,14 +525,11 @@ s32 func_0208bad4(struct SoundEmitter *a0, s32 a1) {
     if (v1) {
         v3 = &data_02154350;
         if (a1 != v2->mUnk_00) {
-            v4 = 0;
-            v5 = 0;
-            do {
-                a0->mRequestValues[v4] = v5;
-                a0->mPitches[v4] = v5;
-                a0->mVolumes[v4] = v5;
-                v4++;
-            } while (v4 < 3);
+            for (v4 = 0; v4 < 3; v4++) {
+                a0->mRequestValues[v4] = 0;
+                a0->mPitches[v4] = 0;
+                a0->mVolumes[v4] = 0;
+            }
             if (v1->mUnk_01 == 0x30) {
                 v7 = v1->mUnk_02;
                 v8 = data_0215422c.mUnk_00;
@@ -664,10 +659,9 @@ s32 func_0208bad4(struct SoundEmitter *a0, s32 a1) {
         v26 = 0;
         if (a0->mPlayerCount > 0) {
             v27 = a0->mPlayers;
-            v28 = 0;
             do {
                 func_02070efc(v27);
-                a0->mSoundIndices[v26] = v28;
+                a0->mSoundIndices[v26] = 0;
                 a0->mSeqArcNos[v26] = v1->mUnk_01;
                 v26++;
                 v27++;
@@ -1094,18 +1088,16 @@ const struct Unk021293b0 data_021293b0[25] = {
 void func_0208abf8(struct DogSoundEmitter *a0) {
     s16 v1;
     struct Unk02154300 *const v4 = &data_02154300;
-    s32 v3;
     u16 v7;
     NNSSndSeqPlayer **v2;
 
     v1 = 0;
     if (a0->mUnk_00 > 0) {
         v2 = a0->mUnk_18;
-        v3 = 0;
         do {
             v7 = 1 << v1;
             if (v2) {
-                func_02070f88(v2, v3);
+                func_02070f88(v2, 0);
                 a0->mUnk_06 &= ~v7;
                 a0->mUnk_04 &= ~v7;
                 a0->mUnk_26 &= ~v7;
@@ -1135,7 +1127,6 @@ void func_0208abf8(struct DogSoundEmitter *a0) {
 void func_0208aa98(s32 a0) {
     struct DogObject *v8;
     s16 v7;
-    s32 v6;
     s16 v5;
     struct Unk02097cdcB *v4;
     s32 v3;
@@ -1156,12 +1147,9 @@ void func_0208aa98(s32 a0) {
         func_02097cac(v4, func_02088f64(), 0x4e, 0, 0xd, 1);
         func_02098bac(func_02088f64(), 0x4e, 1);
     }
-    v5 = 0;
-    v6 = 0;
-    do {
-        func_02090454(v5 + 0x1f, 1, v6);
-        v5++;
-    } while (v5 < 6);
+    for (v5 = 0; v5 < 6; v5++) {
+        func_02090454(v5 + 0x1f, 1, 0);
+    }
     func_020907d0(v1 + 0x1f, 1);
     func_0209114c();
     for (v7 = 0; v7 < 3; v7++) {
@@ -1597,15 +1585,13 @@ s32 func_02089d38(struct SoundEmitter *a0, s32 a1, s32 a2) {
 void func_02089ccc(struct DogSoundEmitter *a0) {
     s16 v1;
     NNSSndSeqPlayer **v2;
-    s32 v3;
 
     v1 = 0;
     if (a0->mUnk_00 > 0) {
         v2 = a0->mUnk_18;
-        v3 = 0;
         do {
             if (*v2 != 0) {
-                func_02070f88(v2, v3);
+                func_02070f88(v2, 0);
             }
             v1++;
             v2++;

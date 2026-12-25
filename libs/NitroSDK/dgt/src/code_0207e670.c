@@ -66,7 +66,6 @@ s32 DGT_Hash2Reset(DGTHash2Context *ctx) {
 
 s32 DGT_Hash2GetDigest(DGTHash2Context *ctx, u8 *digest) {
     s32 v2;
-    s32 v3;
     s32 v5;
 
     if (!ctx || !digest) {
@@ -77,14 +76,11 @@ s32 DGT_Hash2GetDigest(DGTHash2Context *ctx, u8 *digest) {
     }
     if (ctx->mUnk_60 == 0) {
         func_0207e524(ctx);
-        v2 = 0;
-        v3 = 0;
-        do {
-            ctx->mMessageBlock[v2] = v3;
-            v2++;
-        } while (v2 < 0x40);
-        ctx->mBitCountLow = v3;
-        ctx->mBitCountHigh = v3;
+        for (v2 = 0; v2 < 0x40; v2++) {
+            ctx->mMessageBlock[v2] = 0;
+        }
+        ctx->mBitCountLow = 0;
+        ctx->mBitCountHigh = 0;
         ctx->mUnk_60 = 1;
     }
     for (v5 = 0; v5 < 0x14; v5++) {
@@ -176,10 +172,8 @@ void HashMessageBlock(DGTHash2Context *a0) {
     v15 = a0->mWords[2];
     v16 = a0->mWords[3];
     v17 = a0->mWords[4];
-    v18 = 0;
-    do {
+    for (v18 = 0; v18 < 0x14; v18++) {
         v20 = b24[v18];
-        v18++;
         v21 = v20 + (v17 + (((v13 << 5) | (v13 >> 0x1b)) + ((v14 & v15) | (~v14 & v16))));
         v35 = b8.mUnk_00.mUnk_00 + v21;
         v17 = v16;
@@ -187,31 +181,27 @@ void HashMessageBlock(DGTHash2Context *a0) {
         v15 = (v14 << 0x1e) | (v14 >> 2);
         v14 = v13;
         v13 = v35;
-    } while (v18 < 0x14);
+    }
     v22 = b8.mUnk_00.mUnk_04;
-    v23 = 0x14;
-    do {
+    for (v23 = 0x14; v23 < 0x28; v23++) {
         v25 = b24[v23] + (v17 + (((v13 << 5) | (v13 >> 0x1b)) + (v16 ^ (v14 ^ v15))));
         v35 = v22 + v25;
-        v23++;
         v17 = v16;
         v16 = v15;
         v15 = (v14 << 0x1e) | (v14 >> 2);
         v14 = v13;
         v13 = v35;
-    } while (v23 < 0x28);
+    }
     v26 = b8.mUnk_00.mUnk_08;
-    v27 = 0x28;
-    do {
+    for (v27 = 0x28; v27 < 0x3c; v27++) {
         v29 = b24[v27] + (v17 + (((v13 << 5) | (v13 >> 0x1b)) + ((v15 & v16) | (v14 & (v15 | v16)))));
         v35 = v26 + v29;
-        v27++;
         v17 = v16;
         v16 = v15;
         v15 = (v14 << 0x1e) | (v14 >> 2);
         v14 = v13;
         v13 = v35;
-    } while (v27 < 0x3c);
+    }
     v30 = b8.mUnk_00.mUnk_0c;
     for (v31 = 0x3c; v31 < 0x50; v31++) {
         v33 = b24[v31] + (v17 + (((v13 << 5) | (v13 >> 0x1b)) + (v16 ^ (v14 ^ v15))));

@@ -105,15 +105,13 @@ void func_02111c54(struct ItemObject *a0) {
             func_020a7470(a0);
             return;
         case 3:
-            v8 = 0;
-            a0->mStatus.mMoveLevel = v8;
-            do {
+            a0->mStatus.mMoveLevel = 0;
+            for (v8 = 0; v8 < 3; v8++) {
                 v9 = func_01ffdb08(v8);
                 if (v9 != 0) {
                     func_02029008(v9, 0x4b, 1);
                 }
-                v8++;
-            } while (v8 < 3);
+            }
             return;
         default:
             return;

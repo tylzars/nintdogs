@@ -165,15 +165,13 @@ void PrintObjTextBox(s32 layer, struct TextBox *boxes, s32 key, struct Unk020861
     if (callback == 0) {
         insertFunc = GetScriptTagTextWrapper;
     }
-    i = 0;
-    do {
+    for (i = 0; i < 0x18; i++) {
         if (box->mLayer == layer && box->mUsed != 0 && box->mIsObj != 0 && key == box->mUnk_18B.mKey) {
             found = i;
             break;
         }
-        i++;
         box++;
-    } while (i < 0x18);
+    }
     if (found < 0) {
         return;
     }
@@ -271,24 +269,20 @@ void ClearTextBoxChars(void) {
 void ResetTextBoxes(void) {
     s32 i;
     struct TextBox *box;
-    s32 zero;
     struct TextBoxPool *pool;
 
-    i = 0;
-    gTextBoxPool->mObjCount = i;
-    gTextBoxPool->mObjCount = i;
+    gTextBoxPool->mObjCount = 0;
+    gTextBoxPool->mObjCount = 0;
     box = &gTextBoxPool->mBoxes;
-    zero = 0;
-    do {
-        box->mUsed = zero;
-        box->mIsObj = zero;
-        box->mWidth = zero;
-        box->mHeight = zero;
-        box->mCharSize = zero;
+    for (i = 0; i < 0x18; i++) {
+        box->mUsed = 0;
+        box->mIsObj = 0;
+        box->mWidth = 0;
+        box->mHeight = 0;
+        box->mCharSize = 0;
         ClearMemory16(&box->mData, 0x1a0);
-        i++;
         box++;
-    } while (i < 0x18);
+    }
     pool = gTextBoxPool;
     pool->mUnk_6b18.mUnk_830 = pool->mCharBuffer;
 }

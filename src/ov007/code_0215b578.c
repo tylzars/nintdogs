@@ -44,26 +44,22 @@ char *gBtStateNames[3] = {"eBtState_Ready", "eBtState_Run", "eBtState_Error"};
 
 void StopRelayP2p(void) {
     s32 i;
-    s32 zero;
     struct RelayP2pWork *relay;
     struct RelayP2pWork *relayAgain;
 
     CancelRequestForAids(0xffff);
     WBT_End();
-    i = 0;
-    gRelayP2pWork->mBtState = i;
-    zero = 0;
-    do {
-        gRelayAidReceiving[i] = zero;
-        i++;
-    } while (i < 0x10);
-    gRelayP2pWork->mSendDone = zero;
-    gRelayP2pWork->mRecvDone = zero;
+    gRelayP2pWork->mBtState = 0;
+    for (i = 0; i < 0x10; i++) {
+        gRelayAidReceiving[i] = 0;
+    }
+    gRelayP2pWork->mSendDone = 0;
+    gRelayP2pWork->mRecvDone = 0;
     relay = gRelayP2pWork;
-    relay->mUnk_124 = zero;
+    relay->mUnk_124 = 0;
     relayAgain = gRelayP2pWork;
-    relayAgain->mUnk_128 = zero;
-    DisconnectP2p(relayAgain, relay, zero);
+    relayAgain->mUnk_128 = 0;
+    DisconnectP2p(relayAgain, relay, 0);
 }
 
 void UpdateRelayP2p(void) {

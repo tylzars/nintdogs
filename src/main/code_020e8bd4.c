@@ -313,18 +313,16 @@ u16 *func_020e90bc(s32 a0, s32 a1) {
     void *v8;
 
     v1 = 0;
-    v3 = 0;
     v4 = data_02159e7c->mUnk_20;
     v5 = -1;
-    do {
+    for (v3 = 0; v3 < 3; v3++) {
         v6 = v4->mUnk_00;
         if ((v6 & 1) != 0 && (v6 & 2) != 0) {
             v5 = v3;
             break;
         }
-        v3++;
         v4++;
-    } while (v3 < 3);
+    }
     if (a0 != 0x30000) {
         if (a0 == 0x30002) {
             v8 = 0;
@@ -369,16 +367,14 @@ void func_020e8c40(struct Unk0203b934_108 *a0) {
 
     v1 = -1;
     v2 = data_02159e7c->mUnk_20;
-    v3 = 0;
-    do {
+    for (v3 = 0; v3 < 3; v3++) {
         v4 = v2->mUnk_00;
         if ((v4 & 1) != 0 && (v4 & 2) != 0) {
             v1 = v3;
             break;
         }
-        v3++;
         v2++;
-    } while (v3 < 3);
+    }
     v5 = a0->mUnk_2e;
     switch (v5) {
         default:

@@ -872,19 +872,15 @@ void func_ov019_0215d830(struct Unkov019_0215b1dc *a0, s32 *a1) {
 
     a0->mUnk_acC = func_020038a8(a1, 0x150);
     if (a0->mUnk_acC) {
-        v1 = 0;
-        do {
+        for (v1 = 0; v1 < 2; v1++) {
             SetVec3_inline(&a0->mUnk_acC->mUnk_00[v1], 0, 0, -0x8000);
             SetVec3_inline(&a0->mUnk_acC->mUnk_18[v1], 0, 0, 0);
-            v1++;
-        } while (v1 < 2);
-        v2 = 0;
-        do {
+        }
+        for (v2 = 0; v2 < 8; v2++) {
             SetVec3_inline(&a0->mUnk_acC->mUnk_30[v2], 0, 0, -(s32) ((u32) v2 << 0xc));
             a0->mUnk_acC->mUnk_90[v2] = a0->mUnk_acC->mUnk_30[v2];
             SetVec3_inline(&a0->mUnk_acC->mUnk_f0[v2], 0, 0, 0);
-            v2++;
-        } while (v2 < 8);
+        }
     }
     v3 = func_ov019_0215ad78(a0);
     if (v3) {
@@ -1144,14 +1140,12 @@ void func_ov019_0215cd9c(struct Unkov019_0215b1dc *a0, s32 *a1) {
     v1 = a0;
     v1->mUnk_acB = func_020038a8(a1, 0x3c);
     if (v1->mUnk_acB != 0) {
-        v2 = 0;
-        v1->mUnk_acB->mUnk_00 = v2;
-        v1->mUnk_acB->mUnk_04 = v2;
-        v1->mUnk_acB->mUnk_06 = v2;
-        do {
+        v1->mUnk_acB->mUnk_00 = 0;
+        v1->mUnk_acB->mUnk_04 = 0;
+        v1->mUnk_acB->mUnk_06 = 0;
+        for (v2 = 0; v2 < 8; v2++) {
             v1->mUnk_acB->mUnk_08[v2] = -1;
-            v2++;
-        } while (v2 < 8);
+        }
         SetVec3_inline(&v1->mUnk_acB->mUnk_18, 0, 0, 0);
         SetVec3_inline(&v1->mUnk_acB->mUnk_24, 0, 0, 0);
         SetVec3_inline(&v1->mUnk_acB->mUnk_30, 0, 0, 0);
@@ -2244,8 +2238,7 @@ struct Unkov019_0215b1dc *func_ov019_0215b1dc(s32 *a0, s32 a1) {
         b4[10] = v4;
         b4[11] = v3;
         func_020ca530(&v2->mUnk_00, 0xff);
-        v7 = 0;
-        do {
+        for (v7 = 0; v7 < 0xc; v7++) {
             v2->mUnk_78[v7] = 0;
             v2->mUnk_78[v7] = func_020caa6c(a0, 0x88, b4[v7]);
             v10 = v2->mUnk_78[v7];
@@ -2258,8 +2251,7 @@ struct Unkov019_0215b1dc *func_ov019_0215b1dc(s32 *a0, s32 a1) {
                 v12 = v2->mUnk_78[v7];
                 v12->mNode.mListFlags = v12->mNode.mListFlags | 1;
             }
-            v7++;
-        } while (v7 < 0xc);
+        }
         v2->mUnk_a8 = 0;
         v2->mUnk_a8 = func_020caa6c(a0, 0x88, data_ov019_0215f6a0);
         v13 = v2->mUnk_a8;
@@ -2338,12 +2330,10 @@ void func_ov019_0215ae78(struct Unkov019_0215b1dc *a0) {
     a0->mUnk_28 = 0xe;
     data_ov019_0215f5b8[a0->mUnk_24](a0);
     v4 = func_ov019_0215ad78(a0);
-    v5 = 0;
-    do {
+    for (v5 = 0; v5 < 0xc; v5++) {
         v6 = a0->mUnk_78[v5];
-        v5++;
         v6->mNode.mListFlags = v6->mNode.mListFlags | 1;
-    } while (v5 < 0xc);
+    }
     if (v4) {
         v4->mNode.mListFlags = v4->mNode.mListFlags & ~1;
         v4->mPos = a0->mUnk_3c;

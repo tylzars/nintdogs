@@ -214,17 +214,15 @@ void func_020996c8(void) {
         data_02154ef0 = 1;
     }
     v4 = 0;
-    if (v4 < v3) {
-        do {
-            v7 = v1->mUnk_06[v4] * 0x96 / 100;
-            v4++;
-            if (v7 > 0x7ff0) {
-                v7 = 0x7ff0;
-            } else if (v7 < -0x7ff0) {
-                v7 = -0x7ff0;
-            }
-            *data_02154efc++ = v7 >> 8;
-        } while (v4 < v3);
+    while (v4 < v3) {
+        v7 = v1->mUnk_06[v4] * 0x96 / 100;
+        v4++;
+        if (v7 > 0x7ff0) {
+            v7 = 0x7ff0;
+        } else if (v7 < -0x7ff0) {
+            v7 = -0x7ff0;
+        }
+        *data_02154efc++ = v7 >> 8;
     }
     v9 = data_02154ef0;
     data_02154ef8 += v3;

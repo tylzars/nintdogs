@@ -17,11 +17,9 @@ s32 func_020aff08(struct ItemObject *a0, s32 a1, void *a2, void *a3, s32 a4, voi
     s32 v3;
     u8 *v4;
     u8 *v5;
-    s32 v7;
     void *v8;
     s32 v9;
     Vec3 *v11;
-    s32 v12;
     void *v13;
     s32 v15;
     Vec3 *v16;
@@ -38,7 +36,6 @@ s32 func_020aff08(struct ItemObject *a0, s32 a1, void *a2, void *a3, s32 a4, voi
     v4 = a2;
     v5 = a3;
     if (v3 != 0 && v3 != 2 && v3 != 6 && v3 != 8) {
-        v7 = 0;
         for (v6 = 0; v6 < 3; v6++) {
             v8 = func_01ffdb08(v6);
             v9 = a0->mStatus.mHolderIndex;
@@ -54,9 +51,9 @@ s32 func_020aff08(struct ItemObject *a0, s32 a1, void *a2, void *a3, s32 a4, voi
                     v2 = 1;
                 }
                 if (a0->mStatus.mState == 4 || a0->mNextState == 4) {
-                    b12.x = v7;
-                    b12.y = v7;
-                    b12.z = v7;
+                    b12.x = 0;
+                    b12.y = 0;
+                    b12.z = 0;
                 }
             }
         }
@@ -66,10 +63,9 @@ s32 func_020aff08(struct ItemObject *a0, s32 a1, void *a2, void *a3, s32 a4, voi
     }
     if (a0->mStatus.mState == 1 && a0->mNextState != 4) {
         v11 = (Vec3 *) &b24.x;
-        v12 = 0;
-        v11->x = v12;
-        v11->y = v12;
-        v11->z = v12;
+        v11->x = 0;
+        v11->y = 0;
+        v11->z = 0;
         if (a7 != 0) {
             v13 = b36;
             if (func_020b0180(a0, v4, v5, v11, v13) != 0) {

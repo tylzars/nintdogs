@@ -188,18 +188,15 @@ void func_02115554(void) {
     s16 v1;
     struct Unk021153a0 *v2;
     struct Unk021153a0 *v3;
-    s32 v4;
     struct Unk021153a0 *v5;
     struct Unk0215a078B *v6;
     s32 v7;
     struct Unk021153a0 *v8;
 
     func_0211493c();
-    v1 = 0;
     v2 = 0;
     v3 = 0;
-    v4 = 0;
-    do {
+    for (v1 = 0; v1 < 3; v1++) {
         if (func_01ffdb08(v1) == 0 && (v5 = data_0215a078->mUnk_08[v1])) {
             func_02115b04(v5);
             data_0215a078->mUnk_08[v1] = v2;
@@ -208,7 +205,7 @@ void func_02115554(void) {
         if (!v6->mUnk_08[v1]) {
             v7 = v6->mUnk_00[v1];
             if (v7 != 0 && v7 == 2) {
-                v6->mUnk_00[v1] = v4;
+                v6->mUnk_00[v1] = 0;
                 v8 = data_0215a078->mUnk_08[v1];
                 if (v8) {
                     func_02115b04(v8);
@@ -217,8 +214,7 @@ void func_02115554(void) {
                 func_02114698(v1);
             }
         }
-        v1++;
-    } while (v1 < 3);
+    }
 }
 
 void func_02115548(void) {

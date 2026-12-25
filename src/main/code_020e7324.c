@@ -102,16 +102,12 @@ void func_020e79d4(struct DogShowModeWork *a0, s32 a1, s32 a2) {
         for (v8 = 0; v8 < 0x10; v8++) {
             b0[v8] = 4;
         }
-        v9 = 0;
-        if (v1 > 0) {
-            do {
-                v10 = v2[v9];
-                if (v10 != v3 && (v3 != 2 || v10 != 1)) {
-                    b0[v7] = v10;
-                    v7++;
-                }
-                v9++;
-            } while (v9 < v1);
+        for (v9 = 0; v9 < v1; v9++) {
+            v10 = v2[v9];
+            if (v10 != v3 && (v3 != 2 || v10 != 1)) {
+                b0[v7] = v10;
+                v7++;
+            }
         }
         if (v7 > 0) {
             v11 = func_020e79d4_inline(&v4, v7);
@@ -297,8 +293,7 @@ void func_020e74d8(struct DogShowModeWork *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
             v7 = 0x3e8;
             RequestDsTrickResult(2, v1->mUnk_02, a4);
             v8 = &a0->mFreeTricks[0];
-            v9 = 0;
-            do {
+            for (v9 = 0; v9 < 3; v9++) {
                 v10 = v8->mUnk_00;
                 if (v10 == a2 && v8->mUnk_02 == a3) {
                     v4 = v9;
@@ -315,9 +310,8 @@ void func_020e74d8(struct DogShowModeWork *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
                         v7 = v11;
                     }
                 }
-                v9++;
                 v8++;
-            } while (v9 < 3);
+            }
             if (v4 >= 0) {
                 return;
             }
@@ -340,7 +334,6 @@ void func_020e7324(struct DogShowModeWork *a0, s32 a1) {
     s32 v10;
     s32 v12;
     s16 v4;
-    s32 v5;
     s16 v8;
     s32 v7;
     s32 v9;
@@ -353,9 +346,7 @@ void func_020e7324(struct DogShowModeWork *a0, s32 a1) {
     v1 = a1 << 1;
     v2 = a0->mJudges;
     v3 = v1 / 3;
-    v4 = 0;
-    v5 = 0;
-    do {
+    for (v4 = 0; v4 < 3; v4++) {
         v6 = &v2->mRoundPoints[a0->mRoundIndex];
         switch (v4) {
             case 0:
@@ -394,8 +385,7 @@ void func_020e7324(struct DogShowModeWork *a0, s32 a1) {
         }
         v2++;
         if (*v6 < 0) {
-            *v6 = v5;
+            *v6 = 0;
         }
-        v4++;
-    } while (v4 < 3);
+    }
 }

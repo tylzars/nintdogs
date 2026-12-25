@@ -28,16 +28,12 @@
 
 void func_020cfe48(struct Unk020cf098 *a0, s32 a1) {
     s16 v1;
-    s32 v2;
 
-    v1 = 0;
-    v2 = 0;
-    do {
+    for (v1 = 0; v1 < 8; v1++) {
         if (v1 != a1) {
-            a0->mUnk_7e8[v1] = v2;
+            a0->mUnk_7e8[v1] = 0;
         }
-        v1++;
-    } while (v1 < 8);
+    }
 }
 
 s32 func_020cfe34(struct Unk020cf098 *a0) {
@@ -84,32 +80,28 @@ s32 func_020cfcd4(struct Unk020cf098 *a0, struct RTCDate *a1, struct RTCTime *a2
                 v2 = 0;
             } else {
                 v3 = 0;
-                v4 = 0;
                 v5 = a0->mUnk_90;
-                do {
+                for (v4 = 0; v4 < 0x14; v4++) {
                     v6 = v5->mUnk_28[0];
                     v5++;
                     if (v6 != 0) {
                         v3++;
                     }
-                    v4++;
-                } while (v4 < 0x14);
+                }
                 if (v3 >= 0xf) {
                     v2 = 1;
                 }
             }
         } else {
             v7 = 0;
-            v8 = 0;
             v9 = a0->mUnk_90;
-            do {
+            for (v8 = 0; v8 < 0x14; v8++) {
                 v10 = v9->mUnk_28[0];
                 v9++;
                 if (v10 != 0) {
                     v7++;
                 }
-                v8++;
-            } while (v8 < 0x14);
+            }
             if (v7 >= 0xf) {
                 v2 = 1;
             }

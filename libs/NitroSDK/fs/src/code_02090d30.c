@@ -220,16 +220,14 @@ void func_02091170(void) {
     s16 v1;
 
     v2 = &data_021544dc;
-    v1 = 0;
     v3 = data_021544dc.mUnk_04;
-    v2->mUnk_84 = v1;
-    v2->mUnk_88 = v1;
-    v2->mUnk_8a = v1;
-    do {
+    v2->mUnk_84 = 0;
+    v2->mUnk_88 = 0;
+    v2->mUnk_8a = 0;
+    for (v1 = 0; v1 < 0x10; v1++) {
         v3[v1].mUnk_00 = 0xffff;
         v3[v1].mUnk_02 = -1;
-        v1++;
-    } while (v1 < 0x10);
+    }
     v2->mUnk_8c = 0;
     v2->mUnk_90 = 0;
     v2->mUnk_94 = 0;

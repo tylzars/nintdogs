@@ -126,7 +126,6 @@ enum func_020d2c64_enum { func_020d2c64_enum_0 };
 struct MessageWindow *func_020d2c64(s32 a0, s32 a1, s32 a2, u16 *(*a3)(s32, s32), s32 a4) {
     struct MessageWindow *v1;
     enum func_020d2c64_enum v2;
-    s32 v3;
 
     if (gMessageWindow->mState == 2) {
         if (gMessageWindow->mState == 2) {
@@ -135,18 +134,17 @@ struct MessageWindow *func_020d2c64(s32 a0, s32 a1, s32 a2, u16 *(*a3)(s32, s32)
         }
     }
     v2 = func_020d2c64_enum_0;
-    v3 = -1;
     gMessageWindow->mUnk_76 = (u16) a4;
     gMessageWindow->mFileIndex = a0;
     gMessageWindow->mMessageId = a1;
     gMessageWindow->mUnk_80 = a2;
     gMessageWindow->mUnk_84 = a3;
     gMessageWindow->mMessages = 0;
-    gMessageWindow->mUnk_94 = v3;
-    gMessageWindow->mUnk_96 = v3;
+    gMessageWindow->mUnk_94 = -1;
+    gMessageWindow->mUnk_96 = -1;
     gMessageWindow->mUnk_98 = v2;
-    gMessageWindow->mChoice = v3;
-    gMessageWindow->mUnk_9c = v3;
+    gMessageWindow->mChoice = -1;
+    gMessageWindow->mUnk_9c = -1;
     gMessageWindow->mUnk_a0 = v2;
     v1 = gMessageWindow;
     v1->mIsClosed = 0;
@@ -420,24 +418,18 @@ void func_020d2394(struct Unk020cf098 *a0, s32 *a1, s32 a2) {
     a0->mUnk_64e = 0;
     a0->mUnk_06 = -1;
     func_020444b8(&a0->mUnk_08, &a0->mUnk_0c, a1, a0->mUnk_00);
-    v3 = 0;
-    do {
+    for (v3 = 0; v3 < 4; v3++) {
         v4 = func_02044384(a1, a0->mUnk_00, v3);
         a0->mUnk_10[v3] = v4;
-        v3++;
-    } while (v3 < 4);
-    v6 = 0;
-    do {
+    }
+    for (v6 = 0; v6 < 0x12; v6++) {
         v7 = func_02044340(a1, a0->mUnk_00, v6);
         a0->mUnk_18[v6] = v7;
-        v6++;
-    } while (v6 < 0x12);
+    }
     func_02044158(a1, a0->mUnk_00, a0->mUnk_03, a0->mUnk_3c, &a0->mUnk_74);
-    v9 = 0;
-    do {
+    for (v9 = 0; v9 < 0xa; v9++) {
         a0->mUnk_50[v9] = a0->mUnk_3c[v9];
-        v9++;
-    } while (v9 < 0xa);
+    }
     a0->mUnk_50[10] = func_020419ec(a0);
     a0->mUnk_66 = func_0208a7b8(a0->mUnk_00, 0);
     a0->mUnk_68 = 1;

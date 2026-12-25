@@ -106,12 +106,10 @@ void InitCompeTextScreen(void) {
     fill = 0;
     MIi_CpuClear16(fill, textChars->mUnk_00.mUnk_00, textChars->mUnk_10);
     for (row = 0; row < 0x18; row++) {
-        column = 0;
-        do {
+        for (column = 0; column < 0x20; column++) {
             entry = column + row * 0x20;
             screen->mScreenMap[entry] = entry;
-            column++;
-        } while (column < 0x20);
+        }
     }
     gCompeTextScreen = screen;
     func_020042d8(display);

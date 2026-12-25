@@ -70,12 +70,10 @@ const SNDCommand *SND_RecvCommandReply(u32 flags) {
     SNDCommand *tail;
     s32 i;
     if (flags & 1) {
-        if (sFinishedTag == SNDi_GetFinishedCommandTag()) {
-            do {
-                OS_RestoreInterrupts(enabled);
-                OS_SpinWait(100);
-                enabled = OS_DisableInterrupts();
-            } while (sFinishedTag == SNDi_GetFinishedCommandTag());
+        while (sFinishedTag == SNDi_GetFinishedCommandTag()) {
+            OS_RestoreInterrupts(enabled);
+            OS_SpinWait(100);
+            enabled = OS_DisableInterrupts();
         }
     } else {
         if (sFinishedTag == SNDi_GetFinishedCommandTag()) {
@@ -182,12 +180,10 @@ BOOL SND_FlushCommand(u32 flags) {
             OS_RestoreInterrupts(enabled);
             return FALSE;
         }
-        if (PXI_SendWordByFifo(7, (u32) sReserveList, 0) < 0) {
-            do {
-                OS_RestoreInterrupts(enabled);
-                OS_SpinWait(100);
-                enabled = OS_DisableInterrupts();
-            } while (PXI_SendWordByFifo(7, (u32) sReserveList, 0) < 0);
+        while (PXI_SendWordByFifo(7, (u32) sReserveList, 0) < 0) {
+            OS_RestoreInterrupts(enabled);
+            OS_SpinWait(100);
+            enabled = OS_DisableInterrupts();
         }
     }
     if (flags & 2) {

@@ -53,16 +53,14 @@ void func_020c82a0(void) {
     if (data_02158ad0 != 0) {
         return;
     }
-    v1 = 0;
-    do {
+    for (v1 = 0; v1 < 0x267; v1++) {
         v4 = &data_02158ad4[v1];
         v3 = &data_0212c9dc[v1];
         if (v3->mUnk_06 == 0) {
             snprintf(b0, 0x80, "/Dog/Anm/Load/%s.nsbca", v3->mUnk_00);
             ConvertPathToFileID(v4, b0);
         }
-        v1++;
-    } while (v1 < 0x267);
+    }
     data_02158ad0 = 1;
 }
 
@@ -71,28 +69,22 @@ void func_020c829c(void) {}
 void func_020c81b8(struct Unk0207d42cB **a0, s32 a1) {
     struct Unk02158accB *v1;
     s16 v2;
-    s32 v3;
     struct Unk02158accB *v4;
     struct Unk02158accB *v6;
 
     v1 = func_020038a8(a0, 8);
     v1->mUnk_00 = (a1 << 2) + 1;
     v1->mUnk_04 = func_020038a8(a0, (v1->mUnk_00 * sizeof(struct Unk02158accB)));
-    v2 = 0;
-    if (v1->mUnk_00 > 0) {
-        v3 = 0;
-        do {
-            v4 = v1->mUnk_04;
-            v6 = &v4[v2];
-            {
-                vu32 b0 = 0;
-                MIi_CpuClearFast(b0, v6, 0x5000);
-            }
-            InitFile(&v6->mUnk_5000);
-            v6->mUnk_5044 = 0xffff;
-            v6->mUnk_5046 = v3;
-            v2++;
-        } while (v2 < v1->mUnk_00);
+    for (v2 = 0; v2 < v1->mUnk_00; v2++) {
+        v4 = v1->mUnk_04;
+        v6 = &v4[v2];
+        {
+            vu32 b0 = 0;
+            MIi_CpuClearFast(b0, v6, 0x5000);
+        }
+        InitFile(&v6->mUnk_5000);
+        v6->mUnk_5044 = 0xffff;
+        v6->mUnk_5046 = 0;
     }
     data_02158acc = v1;
     func_020066f0(0xc, func_020c829c);
@@ -107,7 +99,6 @@ struct Unk020c7c48W *func_020c8068(void *a0, s32 *a1, s32 a2, s32 a3) {
     struct Unk020c7c48W *v1;
     s16 v2;
     struct Unk02158accB *v4;
-    s32 v5;
     s32 v6;
     void *v8;
     struct Unk020c7c48 *v3;
@@ -133,25 +124,20 @@ struct Unk020c7c48W *func_020c8068(void *a0, s32 *a1, s32 a2, s32 a3) {
     v1->mUnk_90 = 0;
     v1->mUnk_94 = 0;
     func_020ca2bc(&v1->mUnk_98);
-    v2 = 0;
-    v1->mUnk_b0 = v2;
-    v1->mUnk_b4 = v2;
-    v1->mUnk_b8 = v2;
-    v1->mUnk_bc = v2;
+    v1->mUnk_b0 = 0;
+    v1->mUnk_b4 = 0;
+    v1->mUnk_b8 = 0;
+    v1->mUnk_bc = 0;
     v3 = v1->mUnk_c0;
     v4 = 0;
-    v5 = 0;
-    do {
+    for (v2 = 0; v2 < 6; v2++) {
         v3->mUnk_00 = 1;
-        v6 = 0;
-        v3->mUnk_02 = v5;
-        do {
+        v3->mUnk_02 = 0;
+        for (v6 = 0; v6 < 2; v6++) {
             v3->mUnk_04[v6] = v4;
-            v6++;
-        } while (v6 < 2);
-        v2++;
+        }
         v3++;
-    } while (v2 < 6);
+    }
     v8 = v1->mUnk_70;
     if (v1->mUnk_6c != v8) {
         NNS_FndRecordStateForFrmHeap((NNSFndHeapHandle) v8, 0x44464357);

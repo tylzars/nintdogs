@@ -61,23 +61,14 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
     s32 dogIndex;
     s32 dogCount;
     s32 box;
-    s32 newLine;
     s32 zero1;
-    s32 zero2;
     s32 zero3;
-    s32 zero4;
-    s32 zero5;
-    s32 zero6;
-    s32 zero7;
     s32 zero8;
-    s32 zero9;
-    s32 zeroLayer;
     s32 boxId;
     s32 dog;
     s32 secondFirstChar;
     struct Unk020cb9f8 *messages;
     s32 markIndex;
-    s32 zeroFlag;
     void *record;
     struct Unk020c7c48W *icon;
     s32 cellId;
@@ -87,15 +78,10 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
     s32 endX;
     s32 endY;
     s32 cellIndex;
-    s32 hidden;
     s32 index;
-    s32 startX;
-    s32 startY;
     s32 rowIndex;
-    s32 zeroValue;
     s32 shift;
     s32 rowNumber;
-    s32 startOffset;
     u16 commentLine[14];
     u16 secondLine[15];
 
@@ -127,20 +113,12 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
                 dogCount++;
             }
         }
-        newLine = 0xa;
         zero1 = NULL;
-        zero2 = 0;
         zero3 = NULL;
-        zero4 = 0;
-        zero5 = 0;
-        zero6 = 0;
-        zero7 = 0;
         zero8 = 0;
-        zero9 = 0;
         for (box = 0; box < 7; box++) {
-            zeroLayer = 0;
-            FindOrCreateObjTextBox(zeroLayer, buttonImages, buttonLayout, boxIds[box], zeroLayer);
-            ClearTextBoxByKey(zero9, boxIds[box]);
+            FindOrCreateObjTextBox(0, buttonImages, buttonLayout, boxIds[box], 0);
+            ClearTextBoxByKey(0, boxIds[box]);
             boxId = boxIds[box];
             switch (boxId) {
                 case 0x10:
@@ -148,30 +126,30 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
                 case 0x12:
                     dog = dogSlots[box];
                     if (dog != -1) {
-                        PrintTextBox(zero7, labelLayout, boxIds[box], labelIds[box], func_020280e4(func_01ffdb08(dog)));
+                        PrintTextBox(0, labelLayout, boxIds[box], labelIds[box], func_020280e4(func_01ffdb08(dog)));
                     }
                     break;
                 case 0x13:
-                    PrintTextBox(zero6, labelLayout, boxId, labelIds[box], scene->mProfile.mNickName);
+                    PrintTextBox(0, labelLayout, boxId, labelIds[box], scene->mProfile.mNickName);
                     break;
                 case 0x14:
                     MIi_CpuCopy16(scene->mProfile.mComment, commentLine, 0x1a);
-                    commentLine[13] = newLine;
+                    commentLine[13] = 0xa;
                     MIi_CpuCopy16(scene->mProfile.mUnk_3c, secondLine, 0x1a);
                     secondFirstChar = secondLine[0];
                     secondLine[13] = 0;
                     if (secondFirstChar == 0) {
                         commentLine[13] = 0;
                     }
-                    PrintTextBox(zero5, labelLayout, boxIds[box], labelIds[box], commentLine);
+                    PrintTextBox(0, labelLayout, boxIds[box], labelIds[box], commentLine);
                     break;
                 case 0x15:
                     messages = data_02159e30->mUnk_30;
-                    PrintTextBox(zero4, labelLayout, boxIds[box], labelIds[box],
+                    PrintTextBox(0, labelLayout, boxIds[box], labelIds[box],
                                  func_020cbbe8(messages, func_020ce888(scene->mProfile.mUnk_08) + 0x2f45, zero3));
                     break;
                 case 0x3a:
-                    PrintTextBox(zero2, labelLayout, boxIds[box], labelIds[box],
+                    PrintTextBox(0, labelLayout, boxIds[box], labelIds[box],
                                  func_020cbbe8(data_02159e30->mUnk_30, 0x2f78, zero1));
                     break;
             }
@@ -180,14 +158,12 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
     func_020ff5e8(2, 7, 0xa, scene->mIconImage.mCellLayout, scene->mIconImage.mNceData, scene->mIconImage.mPalette, 0,
                   0);
     markIndex = 0;
-    zeroFlag = 0;
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
         record = func_01ffdb08((s16) dogIndex);
         if (record != NULL) {
             icon = func_020449ac(func_020276f8(record));
             cellId = gOwnerInfoDogCellIds[markIndex];
-            func_020ff5e8(2, cellId, func_02102cd0(2, cellId), icon->mUnk_88, icon->mUnk_8c, icon->mUnk_90, zeroFlag,
-                          zeroFlag);
+            func_020ff5e8(2, cellId, func_02102cd0(2, cellId), icon->mUnk_88, icon->mUnk_8c, icon->mUnk_90, 0, 0);
             markIndex++;
         }
     }
@@ -197,90 +173,75 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
     {
         u8 rectPairs[4][2] = {{0, 0}, {2, 0x3c}, {1, 0x3d}, {3, 0x3e}};
 
-        row = 0;
-        do {
+        for (row = 0; row < 4; row++) {
             bottomY = func_0210303c(2, rectPairs[row][1]);
             shiftY = bottomY - func_0210303c(2, rectPairs[row][0]) << 0xc;
             scene->mButtonShiftY[row] = shiftY;
-            row++;
-        } while (row < 4);
+        }
     }
     endX = func_0210306c(2, 0x41);
     scene->mIconShiftX = endX - func_0210306c(2, 7) << 0xc;
     endY = func_0210303c(2, 0x41);
     scene->mIconShiftY = endY - func_0210303c(2, 7) << 0xc;
-    cellIndex = 0;
-    hidden = 0;
-    do {
-        func_02102c14(2, (u16) cellIndex, hidden);
-        cellIndex++;
-    } while (cellIndex < 0x43);
+    for (cellIndex = 0; cellIndex < 0x43; cellIndex++) {
+        func_02102c14(2, (u16) cellIndex, 0);
+    }
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
     LoadConsoleSubBg(0x13, "/fs_ownerInfo_bg.NCLR", "/fs_ownerInfo_bg.NCGR", "/fs_ownerInfo_bg.NSCR",
                      "/fs_option_bg.NSCR");
     if (gConsole->mPrevScene != 0xf) {
         if (request->mShowInfoPage != 0) {
-            index = 0;
-            scene->mState = index;
-            scene->mSlideY = index;
+            scene->mState = 0;
+            scene->mSlideY = 0;
             scene->mBlendLevel = 0x10000;
-            scene->mIconOffsetX = index;
-            scene->mIconOffsetY = index;
-            startX = 0;
-            startY = 0;
-            do {
+            scene->mIconOffsetX = 0;
+            scene->mIconOffsetY = 0;
+            for (index = 0; index < 4; index++) {
                 if (index == 0) {
                     scene->mButtonOffsets[index].mX = -0x100000;
                 } else {
-                    scene->mButtonOffsets[index].mX = startX;
+                    scene->mButtonOffsets[index].mX = 0;
                 }
-                scene->mButtonOffsets[index].mY = startY;
-                index++;
-            } while (index < 4);
-            scene->mPageSlideY = startY;
-            scene->mEditButtonSlideX = startY;
+                scene->mButtonOffsets[index].mY = 0;
+            }
+            scene->mPageSlideY = 0;
+            scene->mEditButtonSlideX = 0;
             scene->mEditCellsSlideX = -0x100000;
             scene->mInfoBgLoaded = 1;
             func_02003d80(0x14);
         } else {
             scene->mState = 6;
-            rowIndex = 0;
-            scene->mSlideY = rowIndex;
+            scene->mSlideY = 0;
             scene->mBlendLevel = 0x10000;
             scene->mIconOffsetX = scene->mIconShiftX;
             scene->mIconOffsetY = scene->mIconShiftY;
-            zeroValue = 0;
-            do {
-                scene->mButtonOffsets[rowIndex].mX = zeroValue;
+            for (rowIndex = 0; rowIndex < 4; rowIndex++) {
+                scene->mButtonOffsets[rowIndex].mX = 0;
                 shift = scene->mButtonShiftY[rowIndex];
                 scene->mButtonOffsets[rowIndex].mY = shift;
-                rowIndex++;
-            } while (rowIndex < 4);
+            }
             scene->mPageSlideY = 0x50000;
             scene->mEditButtonSlideX = 0x3c000;
-            scene->mEditCellsSlideX = zeroValue;
-            scene->mInfoBgLoaded = zeroValue;
+            scene->mEditCellsSlideX = 0;
+            scene->mInfoBgLoaded = 0;
             LoadConsoleSubScreenMap(0x13, "fs_ownerEdit_bg.NSCR", 1);
             func_02003d80(0x14);
         }
     } else {
-        rowNumber = 0;
-        scene->mState = rowNumber;
+        scene->mState = 0;
         scene->mSlideY = 0xb4000;
-        scene->mBlendLevel = rowNumber;
-        scene->mIconOffsetX = rowNumber;
+        scene->mBlendLevel = 0;
+        scene->mIconOffsetX = 0;
         scene->mIconOffsetY = 0xb4000;
-        startOffset = 0;
-        do {
+        for (rowNumber = 0; rowNumber < 4; rowNumber++) {
             if (rowNumber == 0) {
                 scene->mButtonOffsets[rowNumber].mX = -0x100000;
             } else {
-                scene->mButtonOffsets[rowNumber].mX = startOffset;
+                scene->mButtonOffsets[rowNumber].mX = 0;
             }
             scene->mButtonOffsets[rowNumber].mY = 0xb4000;
-            rowNumber++;
-        } while (rowNumber < 4);
+        }
         scene->mPageSlideY = 0xb4000;
         scene->mEditButtonSlideX = 0x3c000;
         scene->mUnk_48 = 0;

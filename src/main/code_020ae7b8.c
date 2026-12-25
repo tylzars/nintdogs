@@ -27,14 +27,10 @@ void func_020af02c(struct ItemObject *a0) {
     s16 v10;
     s16 v2;
     struct Unk020aef68B *v3;
-    s32 v4;
-    s32 v5;
-    s32 v7;
     s32 v8;
     void *v9;
     s32 v14;
     Vec3 *v15;
-    s32 v16;
     s32 v17;
     s32 v18;
     s32 v19;
@@ -43,31 +39,25 @@ void func_020af02c(struct ItemObject *a0) {
     Vec3 b48;
 
     v1 = a0;
-    v2 = 0;
     v3 = a0->mWork;
-    v4 = 0x21;
-    v5 = 1;
-    v7 = 0;
     v8 = 0x800;
-    do {
+    for (v2 = 0; v2 < 3; v2++) {
         Vec3 *v13;
         Vec3 *v11;
         Vec3 *v12;
         v9 = func_01ffdb08(v2);
         if (v2 != v1->mStatus.mHolderIndex && v9 != 0 && func_02034c74(v9) != 0) {
-            v10 = 1;
             v11 = v3->mUnk_84;
             v11++;
             v12 = v11;
             v13 = v3->mUnk_00;
             v13++;
-            do {
+            for (v10 = 1; v10 <= 9; v10++) {
                 v14 = func_02027528(v9);
                 func_020275e0(v9, &b24);
                 v15 = &b36;
-                v16 = 0x800;
                 *v15 = *v13;
-                if (func_020b2188(&b24, v14, v15, v16) != 0) {
+                if (func_020b2188(&b24, v14, v15, 0x800) != 0) {
                     v17 = v11->x;
                     v13[11].x = MUL_FIXED12_ROUNDED(v17, 0x800);
                     v18 = v11->y;
@@ -75,24 +65,22 @@ void func_020af02c(struct ItemObject *a0) {
                     v19 = v11->z;
                     v13[11].z = MUL_FIXED12_ROUNDED(v19, 0x800);
                     func_02027540(v9, &b48);
-                    b48.y = v7;
+                    b48.y = 0;
                     b48.x = b48.x >> 2;
                     b48.z = b48.z >> 2;
                     VEC_Add(v12, &b48, &b48);
                     if (VEC_Mag(&b48) > data_0213ebb4) {
-                        func_0202706c(v9, v4);
+                        func_0202706c(v9, 0x21);
                         func_020274b8(v9, &b48);
-                        v3->mUnk_118[v2] = v5;
+                        v3->mUnk_118[v2] = 1;
                     }
                 }
                 v13++;
                 v11++;
                 v12++;
-                v10++;
-            } while (v10 <= 9);
+            }
         }
-        v2++;
-    } while (v2 < 3);
+    }
 }
 
 static inline s32 func_020aef68_inline(Vec3 *a0, Vec3 *a1) {
@@ -108,23 +96,19 @@ void func_020aef68(struct ItemObject *a0) {
     struct Unk020aef68B *v1;
     s32 v3;
     s16 v4;
-    s32 v5;
     void *v6;
 
     v1 = a0->mWork;
     v3 = func_020aef68_inline(v1->mUnk_00, v1->mUnk_84);
     if (v1->mUnk_108 == 0 && v3 != 0) {
-        v4 = 0;
-        v5 = 0;
-        do {
+        for (v4 = 0; v4 < 3; v4++) {
             v6 = func_01ffdb08(v4);
             if (v4 != a0->mStatus.mHolderIndex && v6 != 0) {
                 func_0202706c(v6, 0x20);
-                v1->mUnk_10c[v4] = v5;
-                v1->mUnk_118[v4] = v5;
+                v1->mUnk_10c[v4] = 0;
+                v1->mUnk_118[v4] = 0;
             }
-            v4++;
-        } while (v4 < 3);
+        }
     }
     v1->mUnk_108 = v3;
 }
@@ -140,22 +124,19 @@ void func_020aedfc(struct ItemObject *a0) {
     s32 v9;
     s32 v10;
     s16 v11;
-    s32 v12;
     void *v13;
     Vec3 b4;
 
     v1 = a0->mWork;
-    v2 = 0;
     v3 = 0;
-    do {
+    for (v2 = 0; v2 <= 3; v2++) {
         v5 = func_01ffdb08(v2);
         if (v5 != 0 && func_02034c44(v5) != 0) {
             if (v1->mUnk_10c[v2] == 0 && v1->mUnk_118[v2] == 0) {
                 func_02027658(v5, &b4);
-                v6 = 0;
                 v7 = v1->mUnk_00;
                 v8 = v1->mUnk_84;
-                do {
+                for (v6 = 0; v6 < 0xb; v6++) {
                     v9 = b4.x - v7->x;
                     if (v9 <= 0) {
                         v9 = -v9;
@@ -170,27 +151,22 @@ void func_020aedfc(struct ItemObject *a0) {
                             break;
                         }
                     }
-                    v6++;
                     v7++;
                     v8++;
-                } while (v6 < 0xb);
+                }
             }
         }
-        v2++;
-    } while (v2 <= 3);
-    v11 = 0;
-    v12 = 0;
-    do {
+    }
+    for (v11 = 0; v11 <= 3; v11++) {
         v13 = func_01ffdb08(v11);
         if (v13 != 0 && func_02034be4(v13) != 0) {
             if (v1->mUnk_10c[v11] == 1 && v1->mUnk_118[v11] == 0) {
                 func_02028184(v13);
             }
-            v1->mUnk_118[v11] = v12;
-            v1->mUnk_10c[v11] = v12;
+            v1->mUnk_118[v11] = 0;
+            v1->mUnk_10c[v11] = 0;
         }
-        v11++;
-    } while (v11 <= 3);
+    }
 }
 
 s32 data_0213ebb8[11] = {0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000};

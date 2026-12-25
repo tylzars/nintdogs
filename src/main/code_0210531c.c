@@ -98,14 +98,12 @@ void ResetHomeButtons(void) {
     ResetButton(&scene->mUnk_90);
     selectButton = scene->mDogSelectButtons;
     resultButton = scene->mUnk_180;
-    slot = 0;
-    do {
+    for (slot = 0; slot < 3; slot++) {
         ResetButton(selectButton);
         ResetButton(resultButton);
-        slot++;
         selectButton++;
         resultButton++;
-    } while (slot < 3);
+    }
     SetKeepTouchEnabled(1);
 }
 

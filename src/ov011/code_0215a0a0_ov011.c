@@ -135,7 +135,6 @@ void *func_ov011_0215a8cc(struct Unk0207d42cB **a0) {
     struct Unkov011_0215b3c4B *v6;
     struct Unk020ca3a8 *v2;
     struct Unkov011_0215b3c4B *v14;
-    s32 v11;
     struct Unk020c9f38 *v4;
     void *v3;
     s32 v10;
@@ -164,20 +163,17 @@ void *func_ov011_0215a8cc(struct Unk0207d42cB **a0) {
     func_020c8050(data_ov011_0215b3c4->mUnk_04, v3);
     v6 = data_ov011_0215b3c4;
     func_020c7fa4(v6->mUnk_04, v6->mUnk_08.mUnk_00, 0);
-    v7 = 0;
     v8 = data_ov011_0215b3c4;
     v9 = &v8->mUnk_87c;
     v10 = v8->mUnk_864;
-    v11 = 0;
-    do {
+    for (v7 = 0; v7 < 3; v7++) {
         v12 = v10;
         v13 = data_ov011_0215b3c4->mUnk_866;
         if (v13 < 3 && v7 != v13) {
             v12 = 0;
         }
-        func_0208aa80(v9, v7, v12, v11);
-        v7++;
-    } while (v7 < 3);
+        func_0208aa80(v9, v7, v12, 0);
+    }
     func_02089e1c(&data_ov011_0215b3c4->mUnk_87c);
     v14 = data_ov011_0215b3c4;
     func_0208a664(&v14->mUnk_87c, 0, &v14->mUnk_08);

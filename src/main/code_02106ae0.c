@@ -51,7 +51,6 @@ void QueueHomeClockImages(void) {
     s32 v7;
     s32 v8;
     s32 v9;
-    s32 v10;
     s32 v11;
     s32 v12;
     s32 v13;
@@ -89,12 +88,9 @@ void QueueHomeClockImages(void) {
     func_02102c14(2, 0x12, 0);
     func_02102c14(2, 0x13, 0);
     func_020ff5e8(2, 0x10, v7, v5->mCellLayout, v5->mImages, v6, 0, 1);
-    v9 = 0;
-    v10 = 0;
-    do {
-        func_020ff5e8(2, (u16) (v9 + 0x15), v8, v5->mCellLayout, v5->mImages, v6, (u16) (v9 + 2), v10);
-        v9++;
-    } while (v9 < 0xa);
+    for (v9 = 0; v9 < 0xa; v9++) {
+        func_020ff5e8(2, (u16) (v9 + 0x15), v8, v5->mCellLayout, v5->mImages, v6, (u16) (v9 + 2), 0);
+    }
     func_020ff5e8(2, 0x2b, v8, v5->mCellLayout, v5->mImages, v6, 0xd, 0);
     func_020ff5e8(2, 0x26, v8, v5->mCellLayout, v5->mImages, v6, 0xc, 0);
 }

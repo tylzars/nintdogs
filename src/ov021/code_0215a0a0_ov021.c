@@ -88,25 +88,21 @@ void ComputeAverageMotion(struct ObjTestPoint *average, struct ObjTestPoint *new
 
     movedCount = 0;
     average->mX = movedCount;
-    i = 0;
     average->mY = movedCount;
-    if (count > 0) {
-        do {
-            if (i > 0) {
-                point = &history[(u32) i];
-                deltaX = point[-1].mX - history[i].mX;
-                deltaY = point[-1].mY - point->mY;
-            } else {
-                deltaX = newest->mX - history[0].mX;
-                deltaY = newest->mY - history[0].mY;
-            }
-            if (MUL_FIXED12_ROUNDED(deltaX, deltaX) + MUL_FIXED12_ROUNDED(deltaY, deltaY) > 0x1000) {
-                movedCount++;
-                average->mX = average->mX + deltaX;
-                average->mY = average->mY + deltaY;
-            }
-            i++;
-        } while (i < count);
+    for (i = 0; i < count; i++) {
+        if (i > 0) {
+            point = &history[(u32) i];
+            deltaX = point[-1].mX - history[i].mX;
+            deltaY = point[-1].mY - point->mY;
+        } else {
+            deltaX = newest->mX - history[0].mX;
+            deltaY = newest->mY - history[0].mY;
+        }
+        if (MUL_FIXED12_ROUNDED(deltaX, deltaX) + MUL_FIXED12_ROUNDED(deltaY, deltaY) > 0x1000) {
+            movedCount++;
+            average->mX = average->mX + deltaX;
+            average->mY = average->mY + deltaY;
+        }
     }
     if (movedCount <= 1) {
         return;

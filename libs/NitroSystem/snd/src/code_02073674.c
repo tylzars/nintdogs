@@ -16,8 +16,7 @@ void func_02073674(void) {
     s32 v5;
 
     v1 = data_021508e8;
-    v2 = 0;
-    do {
+    for (v2 = 0; v2 < 4; v2++) {
         if (v1->mActiveFlag != 0) {
             if (v1->mFinishCounter == 0) {
                 func_020735dc(v1);
@@ -42,7 +41,6 @@ void func_02073674(void) {
                 }
             }
         }
-        v2++;
         v1++;
-    } while (v2 < 4);
+    }
 }

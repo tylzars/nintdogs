@@ -54,7 +54,6 @@ void func_020fd940(struct Unk020fd7f4 *a0) {
 
 void func_020fd7f4(struct Unk020fd7f4 *a0) {
     s32 v1;
-    s32 v2;
     s32 v3;
     s32 v6;
     s32 v4;
@@ -67,11 +66,9 @@ void func_020fd7f4(struct Unk020fd7f4 *a0) {
 
     a0->mUnk_32 = 1;
     FillBgTextBox(0, a0->mUnk_10, 0);
-    v1 = 0;
-    v2 = 0;
     v3 = 0;
     v4 = 2;
-    do {
+    for (v1 = 0; v1 < 2; v1++) {
         v5 = v1 * 0xd;
         v6 = 0;
         v7 = 2;
@@ -81,13 +78,12 @@ void func_020fd7f4(struct Unk020fd7f4 *a0) {
                 v1 = 2;
                 break;
             }
-            PrintBgTextBoxChar(v2, a0->mUnk_10, v7, v8, data_02145394[v5], 1);
+            PrintBgTextBoxChar(0, a0->mUnk_10, v7, v8, data_02145394[v5], 1);
             v6++;
             v5++;
             v7 += 0x10;
         } while (v6 < 0xd);
-        v1++;
-    } while (v1 < 2);
+    }
     v10 = a0->mUnk_30;
     v11 = a0->mUnk_874 - 2;
     if (v10 >= v11) {

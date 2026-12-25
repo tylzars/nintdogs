@@ -103,14 +103,12 @@ void func_02070f18(s32 a0, s32 a1, s32 a2) {
     struct NNSSndSeqPlayer *v1;
 
     v1 = sSeqPlayer;
-    v2 = 0;
-    do {
+    for (v2 = 0; v2 < 0x10; v2++) {
         if (v1->mStatus != 0 && v1->mSeqType == 2 && v1->mSeqNo == a0 && v1->mSeqArcIndex == a1) {
             NNSi_SndPlayerStopSeq(v1, a2);
         }
-        v2++;
         v1++;
-    } while (v2 < 0x10);
+    }
 }
 
 void func_02070f08(struct NNSSndSeqPlayer **a0, s32 a1) {

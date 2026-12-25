@@ -52,26 +52,12 @@ void UpdateHotelSelectSceneEnter(struct HotelSelectScene *scene) {
     s32 allArrived;
     s32 x;
     s32 rowX;
-    s32 b0;
-    s32 b1;
-    s32 b2;
-    s32 b3;
-    s32 b4;
-    s32 b5;
-    s32 arrived;
 
     allArrived = 1;
     if (!func_02101ff4()) {
         return;
     }
     func_02101fd8();
-    b0 = 0;
-    b1 = 0;
-    b2 = 0;
-    b3 = 0;
-    b4 = 0;
-    b5 = 0;
-    arrived = 1;
     for (i = 0; i < 5; i++) {
         if (scene->mRowSlides[i].mIsDone == 0) {
             scene->mRowSlides[i].mOffsetX -= 0x10;
@@ -82,9 +68,9 @@ void UpdateHotelSelectSceneEnter(struct HotelSelectScene *scene) {
                 } else if (x > 0x80) {
                     x = 0x80;
                 }
-                func_02102df4(2, scene->mHomeDogCells[i / 2].mButtonCellId, x, b0);
-                func_02102df4(2, scene->mHomeDogCells[i / 2].mIconCellId, x, b1);
-                func_02102df4(2, scene->mHomeDogCells[i / 2].mNameCellId, x, b2);
+                func_02102df4(2, scene->mHomeDogCells[i / 2].mButtonCellId, x, 0);
+                func_02102df4(2, scene->mHomeDogCells[i / 2].mIconCellId, x, 0);
+                func_02102df4(2, scene->mHomeDogCells[i / 2].mNameCellId, x, 0);
             }
             rowX = scene->mRowSlides[i].mOffsetX;
             if (rowX < -0x80) {
@@ -92,11 +78,11 @@ void UpdateHotelSelectSceneEnter(struct HotelSelectScene *scene) {
             } else if (rowX > 0x80) {
                 rowX = 0x80;
             }
-            func_02102df4(2, scene->mHotelDogCells[i].mButtonCellId, rowX, b3);
-            func_02102df4(2, scene->mHotelDogCells[i].mIconCellId, rowX, b4);
-            func_02102df4(2, scene->mHotelDogCells[i].mNameCellId, rowX, b5);
+            func_02102df4(2, scene->mHotelDogCells[i].mButtonCellId, rowX, 0);
+            func_02102df4(2, scene->mHotelDogCells[i].mIconCellId, rowX, 0);
+            func_02102df4(2, scene->mHotelDogCells[i].mNameCellId, rowX, 0);
             if (scene->mRowSlides[i].mOffsetX == 0) {
-                scene->mRowSlides[i].mIsDone = arrived;
+                scene->mRowSlides[i].mIsDone = 1;
             }
         }
         allArrived &= scene->mRowSlides[i].mIsDone;

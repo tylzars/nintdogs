@@ -37,7 +37,6 @@ void func_020e70f8(struct DogShowModeWork *a0, s32 a1) {
     s16 v9;
     s16 v8;
     s16 *v7;
-    s32 v6;
     s32 v5;
     s16 v3;
     struct DsJudge *v2;
@@ -46,10 +45,8 @@ void func_020e70f8(struct DogShowModeWork *a0, s32 a1) {
     v1 = a1 << 2;
     v2 = a0->mJudges;
     v3 = v1 / 5;
-    v4 = 0;
     v5 = 0;
-    v6 = 0;
-    do {
+    for (v4 = 0; v4 < 3; v4++) {
         v7 = &v2->mRoundPoints[a0->mRoundIndex];
         switch (v4) {
             case 0:
@@ -96,10 +93,9 @@ void func_020e70f8(struct DogShowModeWork *a0, s32 a1) {
         }
         v2++;
         if (*v7 < 0) {
-            *v7 = v6;
+            *v7 = 0;
         }
-        v4++;
-    } while (v4 < 3);
+    }
 }
 
 void func_020e6fb0(struct DogShowModeWork *a0) {

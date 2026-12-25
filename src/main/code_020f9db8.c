@@ -77,31 +77,25 @@ void InitScriptSlide(struct Unk020f4f70 *script) {
     struct Unk020ecc60 *slide;
     s32 clearCount;
     s32 count;
-    s32 offsetY;
     struct Unk020ecc60 *entry;
     s32 objectId;
 
     entry = &script->mUnk_f0;
-    clearCount = 0;
-    do {
-        clearCount++;
+    for (clearCount = 0; clearCount < 0x14; clearCount++) {
         entry->mUnk_04 = 0xffff;
         entry++;
-    } while (clearCount < 0x14);
+    }
     nextId = gScriptSlideObjectIds;
     slide = &script->mUnk_f0;
-    count = 0;
-    offsetY = 0;
-    do {
+    for (count = 0; count < 0x14; count++) {
         objectId = *nextId;
         if (objectId == 0xffff) {
             break;
         }
-        func_020ecc60(2, slide, objectId, 0x100, offsetY);
-        count++;
+        func_020ecc60(2, slide, objectId, 0x100, 0);
         slide++;
         nextId++;
-    } while (count < 0x14);
+    }
     script->mSlideLevel = 0;
     PlaceSlidingCells(2, &script->mUnk_f0, script->mSlideLevel, 0x10);
 }
@@ -457,14 +451,10 @@ void ClearScriptText(void) {
 
 void func_020fa2b0(s32 a0) {
     s32 i;
-    s32 visible;
 
-    i = 0;
-    visible = 0;
-    do {
-        func_02102c14(2, (u16) (i + 5), visible);
-        i++;
-    } while (i < 2);
+    for (i = 0; i < 2; i++) {
+        func_02102c14(2, (u16) (i + 5), 0);
+    }
     switch (a0) {
         default:
             return;
@@ -490,7 +480,6 @@ void InitScriptScene(struct Unk020f4f70 *state) {
     s32 objectShown;
     s32 i;
     struct Unk020f9f54 *params;
-    s32 visible;
     s32 line;
     volatile u16 b4;
     volatile u16 b6;
@@ -548,12 +537,9 @@ void InitScriptScene(struct Unk020f4f70 *state) {
         LoadConsoleSubBg(9, "/script.NCLR", "/bg_script.NCGR", "", "/bg_script.NSCR");
     }
     objectShown = state->mUnk_08;
-    i = 0;
-    visible = 0;
-    do {
-        func_02102c14(2, (u16) (i + 5), visible);
-        i++;
-    } while (i < 2);
+    for (i = 0; i < 2; i++) {
+        func_02102c14(2, (u16) (i + 5), 0);
+    }
     switch (objectShown) {
         case 1:
             func_02102c14(2, 5, 1);

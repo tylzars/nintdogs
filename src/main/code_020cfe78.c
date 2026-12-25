@@ -68,8 +68,6 @@ void func_020d084c(s32 a0, s32 a1, s32 a2) {
 void func_020d0718(void) {
     u16 v4;
     u16 v7;
-    s32 v2;
-    s32 v6;
     u16 v8;
     u16 v1;
     u16 v5;
@@ -77,24 +75,18 @@ void func_020d0718(void) {
 
     func_020d084c(0, 0, 0);
     func_020d087c(6, 0, 0);
-    v1 = 0;
-    v2 = 0;
-    do {
-        func_020d087c(1, v1, v2);
-        v1++;
-    } while (v1 < 3);
+    for (v1 = 0; v1 < 3; v1++) {
+        func_020d087c(1, v1, 0);
+    }
     for (v3 = 0; v3 < 3; v3++) {
         for (v4 = 0; v4 < 0x14; v4++) {
             func_020d087c(2, v3, v4);
         }
     }
     func_020d087c(3, 0, 0);
-    v5 = 0;
-    v6 = 0;
-    do {
-        func_020d087c(4, v5, v6);
-        v5++;
-    } while (v5 < 5);
+    for (v5 = 0; v5 < 5; v5++) {
+        func_020d087c(4, v5, 0);
+    }
     for (v7 = 0; v7 < 5; v7++) {
         for (v8 = 0; v8 < 0x14; v8++) {
             func_020d087c(5, v7, v8);
@@ -331,16 +323,14 @@ struct Unk020cf098 *func_020d0174(struct Unk020cf098 *a0, u16 *a1) {
     for (v1 = 0; v1 < 8; v1++) {
         a0->mUnk_78[v1] = 0;
     }
-    v2 = 0;
-    do {
+    for (v2 = 0; v2 < 7; v2++) {
         v4 = *a1;
         if (v4 == 0) {
             return a0;
         }
         a0->mUnk_78[v2] = v4;
-        v2++;
         a1++;
-    } while (v2 < 7);
+    }
     return a0;
 }
 
@@ -352,16 +342,14 @@ void func_020d0108(struct Unk020208f4K *a0, u16 *a1) {
     for (v1 = 0; v1 < 0xb; v1++) {
         a0->mUnk_12[v1] = 0;
     }
-    v2 = 0;
-    do {
+    for (v2 = 0; v2 < 0xa; v2++) {
         v4 = *a1;
         if (v4 == 0) {
             return;
         }
         a0->mUnk_12[v2] = v4;
-        v2++;
         a1++;
-    } while (v2 < 0xa);
+    }
 }
 
 void func_020d00dc(struct Unk020cf098 *a0, s32 a1, s32 a2) {
@@ -455,9 +443,8 @@ s32 func_020cfe78(struct Unk020cf098 *a0, struct Unk020cf098 *a1) {
     }
     if (v2 > 0) {
         v5 = 0;
-        v6 = 0;
         v7 = (u16) ((u32) ((u16) v2 * (u16) (v3 * 0x10dcd + 1)) >> 0x10);
-        do {
+        for (v6 = 0; v6 < 8; v6++) {
             if (a1->mUnk_7e8[v6] != 0 && a0->mUnk_7e8[v6] == 0) {
                 if (v5 == v7) {
                     v1 = v6;
@@ -465,8 +452,7 @@ s32 func_020cfe78(struct Unk020cf098 *a0, struct Unk020cf098 *a1) {
                 }
                 v5++;
             }
-            v6++;
-        } while (v6 < 8);
+        }
         a0->mUnk_7e8[v1] = a1->mUnk_7e8[v1];
     }
     return v1;

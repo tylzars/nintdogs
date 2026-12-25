@@ -80,27 +80,21 @@ void InitDsJudge(struct DsJudgeScreen *screen) {
     InitSlideByOffset(&screen->mUnk_e8, 0, data_02147260, 2, 0, -0x40, 8);
     InitSlideByOffset(&screen->mUnk_108, 0, data_02147284, 3, 0x80, 0, 8);
     slide = &screen->mUnk_a8;
-    index = 0;
-    do {
+    for (index = 0; index < 4; index++) {
         PlaceSlideOut(slide);
-        index++;
         slide++;
-    } while (index < 4);
+    }
 }
 
 void AdvanceDsJudge(struct DsJudgeScreen *screen) {
-    s32 eased;
     s32 index;
     struct CellSlide *slide;
 
     slide = &screen->mUnk_a8;
-    index = 0;
-    eased = 0;
-    do {
-        UpdateSlide(slide, eased);
-        index++;
+    for (index = 0; index < 4; index++) {
+        UpdateSlide(slide, 0);
         slide++;
-    } while (index < 4);
+    }
 }
 
 void NopSetupDsJudgeMain(void) {}
@@ -116,9 +110,8 @@ void AdvanceDsJudgeOpen(struct DsJudgeScreen *screen, s32 a1) {
     struct Unk02108a98B *values;
     u32 fourthValue;
 
-    row = 0;
     values = &screen->mUnk_174;
-    do {
+    for (row = 0; row < 3; row++) {
         if (screen->mStateFrames == row * 0x28) {
             StartSlideIn((&(&screen->mUnk_a8)[row]));
             switch (row) {
@@ -133,8 +126,7 @@ void AdvanceDsJudgeOpen(struct DsJudgeScreen *screen, s32 a1) {
                     break;
             }
         }
-        row++;
-    } while (row < 3);
+    }
     if (screen->mStateFrames == 0x8c) {
         StartSlideIn(&screen->mUnk_108);
         fourthValue = values->mUnk_0c;

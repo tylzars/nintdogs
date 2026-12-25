@@ -81,17 +81,10 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
     Unk02085d14 *v7;
     struct Unk020fbde0 *v8;
     struct Unk02085ce8 *v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
     s32 v14;
     s32 v15;
-    s32 v16;
-    s32 v17;
     void *v18;
     s32 v19;
-    s32 v20;
-    s32 v21;
     struct Console *v22;
     s32 v23;
     struct ClockState *v24;
@@ -125,46 +118,33 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
     v7 = func_021032b0(2);
     v8 = func_021032d0(2);
     v10 = func_02103290(2);
-    v9 = 0;
-    v11 = 0;
-    v12 = 0;
-    v13 = 0;
-    do {
-        v14 = FindOrCreateObjTextBox(v11, v7, v8, v9 + 0xa, gConsole->mUnk_4844);
-        FillObjTextBox(v14, v12);
-        SetObjTextBoxPalette(v13, v14, 0xe);
-        v9++;
-    } while (v9 < 3);
-    v15 = 0;
-    v16 = 0;
-    v17 = 0;
-    do {
+    for (v9 = 0; v9 < 3; v9++) {
+        v14 = FindOrCreateObjTextBox(0, v7, v8, v9 + 0xa, gConsole->mUnk_4844);
+        FillObjTextBox(v14, 0);
+        SetObjTextBoxPalette(0, v14, 0xe);
+    }
+    for (v15 = 0; v15 < 3; v15++) {
         v18 = GetDogName((s16) v15);
         if (v18 != 0) {
             if (func_02106e6c(v15) != 0) {
-                PrintTextBox(v17, v10, v15 + 0xa, v15 + 3, v18);
+                PrintTextBox(0, v10, v15 + 0xa, v15 + 3, v18);
             } else {
-                PrintTextBox(v16, v10, v15 + 0xa, v15, v18);
+                PrintTextBox(0, v10, v15 + 0xa, v15, v18);
             }
         }
-        v15++;
-    } while (v15 < 3);
-    v19 = 0;
-    v20 = 0;
-    v21 = 0;
-    do {
+    }
+    for (v19 = 0; v19 < 3; v19++) {
         if (func_01ffdb08((s16) v19) != 0) {
             func_02102bc0(2, gClockDogCellLists[v19], 1);
-            func_02102bc0(2, gClockNoDogCellLists[v19], v21);
+            func_02102bc0(2, gClockNoDogCellLists[v19], 0);
             if (func_02106e6c(v19) != 0) {
                 func_02102d24(2, (u16) (v19 + 4), 2);
             }
         } else {
-            func_02102bc0(2, gClockDogCellLists[v19], v20);
+            func_02102bc0(2, gClockDogCellLists[v19], 0);
             func_02102bc0(2, gClockNoDogCellLists[v19], 1);
         }
-        v19++;
-    } while (v19 < 3);
+    }
     v22 = gConsole;
     v23 = v22->mClock.mNow.mDateHour.mYear;
     v24 = &v22->mClock;
@@ -205,7 +185,6 @@ void UpdateHomeClockScene(struct HomeClockScene *clock) {
     s32 selected;
     s32 index;
     struct SelectedDogFlags *flags;
-    s32 zero;
     struct SelectedDogFlags selectedDogs;
 
     time = &gConsole->mClock;
@@ -220,13 +199,10 @@ void UpdateHomeClockScene(struct HomeClockScene *clock) {
     }
     func_020fc27c(2, 0x11, 0x12, 0xffff);
     selected = func_020a5d54();
-    index = 0;
     flags = &selectedDogs;
-    zero = 0;
-    do {
-        flags->mUnk_00[index] = zero;
-        index++;
-    } while (index < 3);
+    for (index = 0; index < 3; index++) {
+        flags->mUnk_00[index] = 0;
+    }
     if (selected >= 0 && selected < 3) {
         flags->mUnk_00[selected] = 1;
     }

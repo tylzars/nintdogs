@@ -1214,17 +1214,15 @@ s32 func_020b2c40(Vec3 *a0) {
     v1 = 0;
     a0->x = v1;
     a0->y = v1;
-    v2 = 0;
     a0->z = v1;
-    do {
+    for (v2 = 0; v2 < 3; v2++) {
         v4 = func_01ffdb08(v2);
         if (v4 != 0 && func_02033edc(v4) == 0) {
             func_02027658(v4, &b0);
             VEC_Add(&b0, a0, a0);
             v1++;
         }
-        v2++;
-    } while (v2 < 3);
+    }
     if (v1 > 0) {
         v5 = FX_Inv(v1 << 0xc);
         v6 = a0->x;

@@ -34,17 +34,12 @@ void UpdateOwnerInfoSceneCells(struct OwnerInfoScene *scene) {
     u8 *cellIdPtr;
     s32 cell;
     s32 unused1;
-    s32 zeroX;
     s32 dogCount;
     u32 secondCell;
     u32 firstCell;
     s32 unused2;
-    s32 zero1;
-    s32 zero2;
-    s32 zero3;
     struct DogObject *dog;
     s32 unused3;
-    s32 zeroY;
 
     for (index = 0; index < 4; index++) {
         for (cell = 0; cell < gOwnerInfoButtonCellCounts[index]; cell++) {
@@ -53,10 +48,9 @@ void UpdateOwnerInfoSceneCells(struct OwnerInfoScene *scene) {
                           scene->mButtonOffsets[index].mY << 4 >> 0x10);
         }
     }
-    zeroX = 0;
     for (index = 0; index < 0xb; index++) {
         func_02102c14(2, gOwnerInfoPageCellIds[index], 1);
-        func_02102ecc(2, gOwnerInfoPageCellIds[index], zeroX, scene->mPageSlideY << 4 >> 0x10);
+        func_02102ecc(2, gOwnerInfoPageCellIds[index], 0, scene->mPageSlideY << 4 >> 0x10);
     }
     dogCount = 0;
     for (index = 0; index < 3; index++) {
@@ -68,19 +62,16 @@ void UpdateOwnerInfoSceneCells(struct OwnerInfoScene *scene) {
         func_02102ecc(2, firstCell, dogCount, scene->mPageSlideY << 4 >> 0x10);
         func_02102ecc(2, secondCell, dogCount, scene->mPageSlideY << 4 >> 0x10);
     }
-    zero1 = 0;
-    zero2 = 0;
-    zero3 = 0;
     for (index = 0; index < 3; index++) {
         dog = func_01ffdb08((s16) index);
         if (dog != NULL) {
             func_02102c14(2, gOwnerInfoDogCellIds[dogCount], 1);
-            func_02102ecc(2, gOwnerInfoDogCellIds[dogCount], zero1, scene->mPageSlideY << 4 >> 0x10);
+            func_02102ecc(2, gOwnerInfoDogCellIds[dogCount], 0, scene->mPageSlideY << 4 >> 0x10);
             if (func_020280f0(dog) == 0) {
                 func_02102c14(2, gOwnerInfoDogMarkCells[dogCount].mFirstCellId, 1);
-                func_02102c14(2, gOwnerInfoDogMarkCells[dogCount].mSecondCellId, zero3);
+                func_02102c14(2, gOwnerInfoDogMarkCells[dogCount].mSecondCellId, 0);
             } else {
-                func_02102c14(2, gOwnerInfoDogMarkCells[dogCount].mFirstCellId, zero2);
+                func_02102c14(2, gOwnerInfoDogMarkCells[dogCount].mFirstCellId, 0);
                 func_02102c14(2, gOwnerInfoDogMarkCells[dogCount].mSecondCellId, 1);
             }
             dogCount++;
@@ -92,9 +83,8 @@ void UpdateOwnerInfoSceneCells(struct OwnerInfoScene *scene) {
     cellIdPtr = (u8 *) &gOwnerInfoEditButtonCellId;
     func_02102c14(2, *cellIdPtr, 1);
     func_02102ecc(2, *cellIdPtr, scene->mEditButtonSlideX << 4 >> 0x10, 0);
-    zeroY = 0;
     for (index = 0; index < 2; index++) {
         func_02102c14(2, gOwnerInfoEditSlideCellIds[index], 1);
-        func_02102ecc(2, gOwnerInfoEditSlideCellIds[index], scene->mEditCellsSlideX << 4 >> 0x10, zeroY);
+        func_02102ecc(2, gOwnerInfoEditSlideCellIds[index], scene->mEditCellsSlideX << 4 >> 0x10, 0);
     }
 }

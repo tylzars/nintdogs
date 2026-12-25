@@ -152,23 +152,21 @@ void UpdateOpeningSceneLeave(struct Unk020f6becZ *frames) {
 struct Unk020f66a4 *ResetScriptMessage(struct Unk020f66a4 *player) {
     u32 index;
 
-    index = 0;
-    player->mEnabled = index;
-    player->mUnk_04 = index;
-    player->mUnk_08 = index;
-    player->mFinished = index;
-    player->mUnk_10 = index;
-    player->mUnk_14 = index;
-    player->mUnk_18 = index;
-    player->mTalkKind = index;
-    player->mMessageFileIndex = index;
-    player->mUnk_24 = index;
-    player->mUnk_34 = index;
+    player->mEnabled = 0;
+    player->mUnk_04 = 0;
+    player->mUnk_08 = 0;
+    player->mFinished = 0;
+    player->mUnk_10 = 0;
+    player->mUnk_14 = 0;
+    player->mUnk_18 = 0;
+    player->mTalkKind = 0;
+    player->mMessageFileIndex = 0;
+    player->mUnk_24 = 0;
+    player->mUnk_34 = 0;
     player->mUnk_38 = -1;
-    do {
+    for (index = 0; index < 3; index++) {
         player->mUnk_28[index] = -1;
-        index++;
-    } while (index < 3);
+    }
     return player;
 }
 

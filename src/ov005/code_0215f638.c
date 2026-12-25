@@ -190,9 +190,8 @@ void func_ov005_0215f7cc(void) {
     struct Unk02111fc4 *v18;
     struct Unk0215a070 *v19;
 
-    v1 = 0;
     v2 = 0;
-    do {
+    for (v1 = 0; v1 < 0xb; v1++) {
         v3 = (&data_ov005_02165fa0->mUnk_0c)[v1];
         if (v3 != 0) {
             v4 = data_0215a070;
@@ -200,11 +199,9 @@ void func_ov005_0215f7cc(void) {
             SPLManager_DeleteEmitter(v5, v3);
             (&data_ov005_02165fa0->mUnk_0c)[v1] = v2;
         }
-        v1++;
-    } while (v1 < 0xb);
-    v6 = 0;
+    }
     v7 = 0;
-    do {
+    for (v6 = 0; v6 < 4; v6++) {
         v8 = (&data_ov005_02165fa0->mUnk_38)[v6];
         if (v8 != 0) {
             v9 = data_0215a070;
@@ -212,8 +209,7 @@ void func_ov005_0215f7cc(void) {
             SPLManager_DeleteEmitter(v10, v8);
             (&data_ov005_02165fa0->mUnk_38)[v6] = v7;
         }
-        v6++;
-    } while (v6 < 4);
+    }
     v11 = data_ov005_02165fa0->mUnk_48;
     if (v11 != 0) {
         v12 = data_0215a070;

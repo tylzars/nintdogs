@@ -68,40 +68,34 @@ s32 FindOrCreateObjTextBox(s32 layer, Unk02085d14 *cells, struct Unk020fbde0 *ce
 
     found = -1;
     pool = gTextBoxPool;
-    count = 0;
     boxes = &pool->mBoxes;
     box = boxes;
-    do {
+    for (count = 0; count < 0x18; count++) {
         if (box->mLayer == layer && box->mIsObj != 0 && box->mData.mKey == cellEntry) {
             found = count;
             break;
         }
-        count++;
         box++;
-    } while (count < 0x18);
+    }
     if (found < 0) {
         freeBox = &pool->mBoxes;
         found = -1;
-        count = 0;
-        do {
+        for (count = 0; count < 0x18; count++) {
             if (freeBox->mUsed == 0) {
                 found = count;
                 break;
             }
-            count++;
             freeBox++;
-        } while (count < 0x18);
+        }
         InitObjTextBox(&boxes[found], cells, cellLayout, cellEntry, layer, vramBase);
         count = 0;
-        i = 0;
         freeBox = &gTextBoxPool->mBoxes;
-        do {
+        for (i = 0; i < 0x18; i++) {
             if (freeBox->mUsed != 0 && freeBox->mIsObj != 0) {
                 count += freeBox->mData.mUnk_0c;
             }
-            i++;
             freeBox++;
-        } while (i < 0x18);
+        }
     }
     return found;
 }
@@ -138,32 +132,26 @@ s32 FindObjTextBox(s32 layer, s32 key) {
 void QueueObjTextBoxUploads(void) {
     s32 i;
     struct TextBox *box;
-    s32 subDone;
-    s32 mainDone;
     struct BgTextBoxData *parts;
     s32 layer;
 
-    i = 0;
     box = &gTextBoxPool->mBoxes;
-    subDone = 0;
-    mainDone = 0;
-    do {
+    for (i = 0; i < 0x18; i++) {
         parts = &box->mData;
         if (box->mUsed != 0 && box->mIsObj != 0 && parts->mUploadPending != 0) {
             layer = box->mLayer;
             if (layer != 0) {
                 if (layer == 1 && gConsole->mLayers[0].mTransferPending == 0) {
                     NNS_GfdRegisterNewVramTransferTask(0x13, parts->mVramOffset, box->mChars, box->mCharSize);
-                    parts->mUploadPending = mainDone;
+                    parts->mUploadPending = 0;
                 }
             } else if (gConsole->mLayers[2].mTransferPending == 0) {
                 NNS_GfdRegisterNewVramTransferTask(0x23, parts->mVramOffset, box->mChars, box->mCharSize);
-                parts->mUploadPending = subDone;
+                parts->mUploadPending = 0;
             }
         }
-        i++;
         box++;
-    } while (i < 0x18);
+    }
 }
 
 s32 CountObjTextBoxTiles(void) {
@@ -172,15 +160,13 @@ s32 CountObjTextBoxTiles(void) {
     struct TextBox *box;
 
     tiles = 0;
-    i = 0;
     box = &gTextBoxPool->mBoxes;
-    do {
+    for (i = 0; i < 0x18; i++) {
         if (box->mUsed != 0 && box->mIsObj != 0) {
             tiles += box->mData.mUnk_0c;
         }
-        i++;
         box++;
-    } while (i < 0x18);
+    }
     return tiles;
 }
 
@@ -203,9 +189,8 @@ s32 CreateBgTextBox(s32 layer, s32 key, u16 *screenMap, u16 col, u16 row, u16 wi
     struct BgTextBoxData *parts;
 
     found = -1;
-    i = 0;
     box = &gTextBoxPool->mBoxes;
-    do {
+    for (i = 0; i < 0x18; i++) {
         if (box->mUsed == 0) {
             box->mUsed = 1;
             found = i;
@@ -223,9 +208,8 @@ s32 CreateBgTextBox(s32 layer, s32 key, u16 *screenMap, u16 col, u16 row, u16 wi
             InitBgTextBoxMap(layer, box);
             break;
         }
-        i++;
         box++;
-    } while (i < 0x18);
+    }
     return found;
 }
 
@@ -297,23 +281,19 @@ void FillBgTextBox(s32 layer, s32 boxIndex, s32 color) {
 void QueueBgTextBoxUploads(void) {
     s32 i;
     struct TextBox *box;
-    s32 done;
     struct BgTextBoxData *parts;
 
-    i = 0;
     box = &gTextBoxPool->mBoxes;
-    done = 0;
-    do {
+    for (i = 0; i < 0x18; i++) {
         if (box->mUsed != 0 && box->mIsObj == 0) {
             parts = &box->mData;
             if (parts->mBgUploadPending != 0) {
-                parts->mBgUploadPending = done;
+                parts->mBgUploadPending = 0;
                 func_02103688(parts->mKey, box->mChars, parts->mTileStart << 5, box->mCharSize);
             }
         }
-        i++;
         box++;
-    } while (i < 0x18);
+    }
 }
 
 void ClearTextBoxByKey(s32 layer, s32 key) {

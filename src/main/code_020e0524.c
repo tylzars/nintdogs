@@ -445,15 +445,13 @@ void func_020e0524(struct Unk0203b934_108 *a0) {
             a0->mUnk_7c = a0->mUnk_7e;
             a0->mUnk_7e = -1;
             func_020df848(a0);
-            v12 = 0;
-            a0->mUnk_70 = v12;
-            do {
+            a0->mUnk_70 = 0;
+            for (v12 = 0; v12 < 3; v12++) {
                 v13 = func_01ffdb08(v12);
                 if (v13 != 0) {
                     func_02026fb8(v13);
                 }
-                v12++;
-            } while (v12 < 3);
+            }
             return;
         case 4:
             v21 = IsOneScreenFadeItem(a0->mUnk_7c);

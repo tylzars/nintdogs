@@ -110,8 +110,6 @@ void func_020e7d70(void) {
 }
 
 s32 func_020e7b6c(void) {
-    s32 v1;
-    s32 v2;
     struct Unk02159eacB *v3;
     s32 v4;
     struct Unk02154228 *v5;
@@ -121,8 +119,6 @@ s32 func_020e7b6c(void) {
 
     func_020e7f0c();
     func_02003de8(0x1e);
-    v1 = 0x43;
-    v2 = 0x1e;
     do {
         func_0200412c();
         v3 = data_02159eac;
@@ -152,7 +148,7 @@ s32 func_020e7b6c(void) {
                 v3->mUnk_00 = 4;
                 v3->mUnk_02 = 0;
                 func_020d2c64(0, 0x4c5, 0, 0, 0);
-                func_0208ff28(v1, v2);
+                func_0208ff28(0x43, 0x1e);
                 break;
             case 4:
                 v6 = gMessageWindow;

@@ -157,9 +157,7 @@ void func_020f45a8(struct KeepState *a0) {
 
 void HideKeepCells(struct KeepState *a0) {
     s32 subIndex;
-    s32 subOff;
     s32 mainIndex;
-    s32 mainOff;
 
     func_02102c14(3, 0x19, 0);
     func_02102c14(3, 0x1a, 0);
@@ -185,12 +183,9 @@ void HideKeepCells(struct KeepState *a0) {
     func_02102c14(3, 0x18, 0);
     func_02102c14(3, 0x24, 0);
     func_02102c14(3, 0x25, 0);
-    subIndex = 0;
-    subOff = 0;
-    do {
-        func_02102c14(3, (u16) (subIndex + 0xd), subOff);
-        subIndex++;
-    } while (subIndex < 0xa);
+    for (subIndex = 0; subIndex < 0xa; subIndex++) {
+        func_02102c14(3, (u16) (subIndex + 0xd), 0);
+    }
     func_02102c14(1, 0x1f, 0);
     func_02102c14(1, 0x20, 0);
     func_02102c14(1, 0x22, 0);
@@ -198,12 +193,9 @@ void HideKeepCells(struct KeepState *a0) {
     func_02102c14(1, 0x18, 0);
     func_02102c14(1, 0x24, 0);
     func_02102c14(1, 0x25, 0);
-    mainIndex = 0;
-    mainOff = 0;
-    do {
-        func_02102c14(1, (u16) (mainIndex + 0xd), mainOff);
-        mainIndex++;
-    } while (mainIndex < 0xa);
+    for (mainIndex = 0; mainIndex < 0xa; mainIndex++) {
+        func_02102c14(1, (u16) (mainIndex + 0xd), 0);
+    }
 }
 
 struct CellState *ShowKeepNumber(u32 value) {
@@ -221,22 +213,16 @@ struct CellState *ShowKeepNumber(u32 value) {
     u16 sourceCells[10] = {0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16};
 
     divisor = 1;
-    index = 0;
-    do {
+    for (index = 0; index < 9; index++) {
         func_02102c14(3, digitCells[index], divisor);
-        index++;
-    } while (index < 9);
+    }
     func_02102c14(3, 0xb, 1);
     func_02102c14(3, 0xc, 1);
     func_02102c14(3, 0xa, 1);
     digitCount = func_0209afe4(value, 9);
-    digitIndex = 0;
-    if (digitCount > 0) {
-        do {
-            func_02103240(3, digitCells[digitIndex], func_02103268(3, sourceCells[value / divisor % 10]));
-            divisor *= 0xa;
-            digitIndex++;
-        } while (digitIndex < digitCount);
+    for (digitIndex = 0; digitIndex < digitCount; digitIndex++) {
+        func_02103240(3, digitCells[digitIndex], func_02103268(3, sourceCells[value / divisor % 10]));
+        divisor *= 0xa;
     }
     padIndex = digitCount;
     if (digitCount < 9) {
@@ -249,12 +235,8 @@ struct CellState *ShowKeepNumber(u32 value) {
     if (digitCount < 3) {
         digitCount = 3;
     }
-    hideIndex = digitCount;
-    if (digitCount < 9) {
-        do {
-            func_02102c14(3, digitCells[hideIndex], 0);
-            hideIndex++;
-        } while (hideIndex < 9);
+    for (hideIndex = digitCount; hideIndex < 9; hideIndex++) {
+        func_02102c14(3, digitCells[hideIndex], 0);
     }
     func_02102c14(3, 0xc, 0);
     if (value < 0x186a0) {
@@ -262,11 +244,9 @@ struct CellState *ShowKeepNumber(u32 value) {
     }
     rightX = func_0210306c(3, 9);
     shift = rightX - func_0210306c(3, digitCells[digitCount - 1]);
-    moveIndex = 0;
-    do {
+    for (moveIndex = 0; moveIndex < 9; moveIndex++) {
         func_02102df4(3, digitCells[moveIndex], (s16) shift, 0);
-        moveIndex++;
-    } while (moveIndex < 9);
+    }
     func_02102df4(3, 0xb, (s16) shift, 0);
     func_02102df4(3, 0xc, (s16) shift, 0);
     func_02102df4(3, 0xa, (s16) shift, 0);

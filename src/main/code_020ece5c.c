@@ -39,25 +39,19 @@ s32 FormatDecimal(u32 value, u16 *text) {
 
     rest = value;
     digitCount = 1;
-    loopCount = 0;
-    do {
+    for (loopCount = 0; loopCount < 0xa; loopCount++) {
         quotientInput = rest;
         rest = quotientInput / 0xa;
         if (rest == 0) {
             break;
         }
-        loopCount++;
         digitCount++;
-    } while (loopCount < 0xa);
-    written = 0;
-    if (digitCount > 0) {
-        do {
-            digit = value % 0xa;
-            value /= 0xa;
-            end = &text[digitCount];
-            (end - written)[-1] = (u16) digit + 0x30;
-            written++;
-        } while (written < digitCount);
+    }
+    for (written = 0; written < digitCount; written++) {
+        digit = value % 0xa;
+        value /= 0xa;
+        end = &text[digitCount];
+        (end - written)[-1] = (u16) digit + 0x30;
     }
     text[digitCount] = 0;
     return digitCount;
@@ -74,40 +68,34 @@ s32 FormatDecimalWithPoint(u32 value, u16 *out, s32 decimals) {
 
     rest = value;
     digitCount = 1;
-    loopCount = 0;
-    do {
+    for (loopCount = 0; loopCount < 0xa; loopCount++) {
         quotientInput = rest;
         rest = quotientInput / 0xa;
         if (rest == 0) {
             break;
         }
-        loopCount++;
         digitCount++;
-    } while (loopCount < 0xa);
+    }
     if (value == 0) {
         digitCount = decimals + 1;
     } else if (digitCount <= decimals) {
         digitCount += decimals - digitCount + 1;
     }
     pos = digitCount;
-    written = 0;
-    if (digitCount > 0) {
-        do {
-            remaining = value;
-            out[pos] = (u16) (value % 0xa) + 0x30;
-            value = remaining / 0xa;
+    for (written = 0; written < digitCount; written++) {
+        remaining = value;
+        out[pos] = (u16) (value % 0xa) + 0x30;
+        value = remaining / 0xa;
+        pos--;
+        decimals--;
+        if (decimals == 0) {
+            out[pos] = 0x2e;
             pos--;
-            decimals--;
-            if (decimals == 0) {
-                out[pos] = 0x2e;
-                pos--;
-                if (value == 0) {
-                    written = digitCount;
-                    out[pos] = 0x30;
-                }
+            if (value == 0) {
+                written = digitCount;
+                out[pos] = 0x30;
             }
-            written++;
-        } while (written < digitCount);
+        }
     }
     (out + 1)[digitCount] = 0;
     return digitCount + 1;

@@ -119,8 +119,7 @@ s32 func_020e1be0(struct Unk020d9b88 *a0, s32 a1) {
     v1 += 3;
     v2 = 1;
     v3 = 0;
-    v4 = 3;
-    do {
+    for (v4 = 3; v4 >= 1; v4--) {
         v5 = v1->mUnk_04;
         if (a1 < v5) {
             v2 = v1->mUnk_00 + 1;
@@ -131,9 +130,8 @@ s32 func_020e1be0(struct Unk020d9b88 *a0, s32 a1) {
             v3 = 1;
             break;
         }
-        v4--;
         v1--;
-    } while (v4 >= 1);
+    }
     a0->mUnk_04 = v2;
     a0->mUnk_06 = 0;
     a0->mUnk_08 = a1;

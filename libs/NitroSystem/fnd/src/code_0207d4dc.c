@@ -44,13 +44,11 @@ u32 NNS_FndResizeForMBlockExpHeap(NNSFndHeapHandle heap, void *memBlock, u32 siz
     if (size > oldSize) {
         freeBlock = expHeap->mMbFreeList.mHead;
         blockEnd = oldSize + ((u32) (blockHead + 1));
-        if (freeBlock != 0) {
-            do {
-                if ((u32) freeBlock == blockEnd) {
-                    break;
-                }
-                freeBlock = freeBlock->mMBHeadNext;
-            } while (freeBlock != 0);
+        while (freeBlock != 0) {
+            if ((u32) freeBlock == blockEnd) {
+                break;
+            }
+            freeBlock = freeBlock->mMBHeadNext;
         }
         if (freeBlock == 0 || size > oldSize + 0x10 + freeBlock->mBlockSize) {
             return 0;

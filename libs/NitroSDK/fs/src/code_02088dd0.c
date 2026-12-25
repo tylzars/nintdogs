@@ -222,15 +222,13 @@ void func_02089640(s32 a0) {
 }
 
 void func_020893f8(s32 a0) {
-    s32 v1;
     u32 v2;
 
     data_0215422c.mUnk_3e = a0;
     func_0208fd08(0x64);
-    v1 = 0;
     data_02154300.mUnk_00 = -1;
     data_02154300.mUnk_06 = -1;
-    data_02154350.mUnk_10c = v1;
+    data_02154350.mUnk_10c = 0;
     switch (a0) {
         case 0:
             func_0208927c(0);

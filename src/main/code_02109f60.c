@@ -114,21 +114,16 @@ void NopDigitalClockSetupMain(void) {}
 
 void AdvanceDigitalClockMain(void) {
     s32 i;
-    s32 setScreen;
     s32 j;
-    s32 clearScreen;
 
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
         func_02102bc0(0, gDigitalClockPal1Cells, 0);
         func_02102bc0(0, gDigitalClockPal0Cells, 0);
         func_02102aec(0, gDigitalClockPal1Cells, 1);
         func_02102aec(0, gDigitalClockPal0Cells, 0);
-        j = 0;
-        clearScreen = 0;
-        do {
-            func_02102c14(clearScreen, (u16) (j + 2), clearScreen);
-            j++;
-        } while (j < 0xa);
+        for (j = 0; j < 0xa; j++) {
+            func_02102c14(0, (u16) (j + 2), 0);
+        }
         func_02102c14(0, 0xc, 0);
         func_02102c14(0, 0xd, 0);
         return;
@@ -137,12 +132,9 @@ void AdvanceDigitalClockMain(void) {
     func_02102bc0(0, gDigitalClockPal0Cells, 1);
     func_02102aec(0, gDigitalClockPal1Cells, 1);
     func_02102aec(0, gDigitalClockPal0Cells, 0);
-    i = 0;
-    setScreen = 0;
-    do {
-        func_02102c14(setScreen, (u16) (i + 2), setScreen);
-        i++;
-    } while (i < 0xa);
+    for (i = 0; i < 0xa; i++) {
+        func_02102c14(0, (u16) (i + 2), 0);
+    }
     func_02102c14(0, 0xc, 0);
     func_02102c14(0, 0xd, 0);
 }
@@ -154,11 +146,9 @@ void SetupDigitalClockOpen(void) {
     func_02102bc0(0, gDigitalClockPal0Cells, 1);
     func_02102aec(0, gDigitalClockPal1Cells, 1);
     func_02102aec(0, gDigitalClockPal0Cells, 0);
-    i = 0;
-    do {
+    for (i = 0; i < 0xa; i++) {
         func_02102c14(0, (u16) (i + 2), 0);
-        i++;
-    } while (i < 0xa);
+    }
     func_02102c14(0, 0xc, 0);
     func_02102c14(0, 0xd, 0);
 }
@@ -176,11 +166,9 @@ void AdvanceDigitalClockClose(void) {
     func_02102bc0(0, gDigitalClockPal0Cells, 0);
     func_02102aec(0, gDigitalClockPal1Cells, 1);
     func_02102aec(0, gDigitalClockPal0Cells, 0);
-    i = 0;
-    do {
+    for (i = 0; i < 0xa; i++) {
         func_02102c14(0, (u16) (i + 2), 0);
-        i++;
-    } while (i < 0xa);
+    }
     func_02102c14(0, 0xc, 0);
     func_02102c14(0, 0xd, 0);
     data_0215a008->mCloseDone = 1;

@@ -138,7 +138,6 @@ void func_020d467c(void *a0) {
     struct Unk02007344 *v23;
     struct Unk02007344 *v21;
     struct MessageWindow *v1;
-    s32 v19;
     s16 v18;
     s32 v20;
     struct Unk02007344 *v16;
@@ -169,10 +168,9 @@ void func_020d467c(void *a0) {
     func_02073978(v2, &v1->mUnk_00);
     v1->mUnk_18 = func_02006b68(v3);
     MIi_CpuCopy16(OFFSET_PTR(void, v1->mUnk_18->mRawData, 0x1c0), v1->mUnk_1c, 0x40);
-    v4 = 0;
     v5 = &v1->mUnk_04;
     v6 = b138;
-    do {
+    for (v4 = 0; v4 < 5; v4++) {
         NNS_G2dGetUnpackedScreenData(func_020d467c_inline(v6, data_02143cf0[v4]), v5);
         if (v4 == 4) {
             v7 = (&v1->mUnk_04)[v4];
@@ -180,37 +178,29 @@ void func_020d467c(void *a0) {
                 ((u16 *) v7->mUnk_0c)[v8] += 0xc0;
             }
         }
-        v4++;
         v5++;
-    } while (v4 < 5);
+    }
     v11 = 0;
-    v12 = 0;
     v13 = (u16 *) v1->mUnk_04->mUnk_0c;
-    do {
-        v14 = 0;
-        do {
+    for (v12 = 0; v12 < 0xa; v12++) {
+        for (v14 = 0; v14 < 0x12; v14++) {
             (v13 + ((v12 + 5) << 5) + v14)[7] = v11 | 0xe000;
             v11++;
-            v14++;
-        } while (v14 < 0x12);
-        v12++;
-    } while (v12 < 0xa);
+        }
+    }
     v16 = func_020073e4(a0, 0x12, 0xa, 0);
     b4 = 0xffff;
     MIi_CpuClear16(b4, v16->mUnk_00.mUnk_00, v16->mUnk_10);
     v17 = data_02130f94;
     v1->mUnk_5c = v16;
-    v18 = 0;
-    v19 = 0;
-    do {
+    for (v18 = 0; v18 < 2; v18++) {
         v20 = *v17;
-        v21 = func_020073e4(a0, 8, 2, v19);
+        v21 = func_020073e4(a0, 8, 2, 0);
         b6 = v20 | ((v20 << 0xc) | (v20 << 8) | (v20 << 4));
         MIi_CpuClear16(b6, v21->mUnk_00.mUnk_00, v21->mUnk_10);
         (&v1->mUnk_60)[v18] = v21;
-        v18++;
         v17++;
-    } while (v18 < 2);
+    }
     v23 = func_020073e4(a0, 0x10, 2, 0);
     v24 = data_02130f94[0];
     b8 = v24 | ((v24 << 0xc) | (v24 << 8) | (v24 << 4));

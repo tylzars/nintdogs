@@ -57,7 +57,6 @@
 void func_02113e44(struct ItemObject *a0, s32 *a1) {
     struct Unk02113760B *v1;
     s32 v2;
-    s32 v3;
     char b0[68];
 
     func_020a7924(a0, 0x4f);
@@ -87,17 +86,16 @@ void func_02113e44(struct ItemObject *a0, s32 *a1) {
     func_02073978(v1->mUnk_1c, &v1->mUnk_2c);
     func_020739e8(v1->mUnk_20, &v1->mUnk_30);
     NNS_G2dGetUnpackedScreenData(v1->mUnk_24, &v1->mUnk_34);
-    v3 = 0;
     for (v2 = 0; v2 < 0x28; v2++) {
         v1->mUnk_38[v2].mVisible = 1;
-        v1->mUnk_38[v2].mOffsetX = v3;
-        v1->mUnk_38[v2].mOffsetY = v3;
-        v1->mUnk_38[v2].mShiftX = v3;
-        v1->mUnk_38[v2].mShiftY = v3;
+        v1->mUnk_38[v2].mOffsetX = 0;
+        v1->mUnk_38[v2].mOffsetY = 0;
+        v1->mUnk_38[v2].mShiftX = 0;
+        v1->mUnk_38[v2].mShiftY = 0;
         v1->mUnk_38[v2].mPriority = 1;
     }
-    v1->mUnk_2b8 = v3;
-    v1->mUnk_00 = v3;
+    v1->mUnk_2b8 = 0;
+    v1->mUnk_00 = 0;
     func_0208aa98((s16) v1->mUnk_00);
     v1->mUnk_08 = -1;
 }
@@ -143,12 +141,10 @@ void func_02113938(struct ItemObject *a0) {
 
     func_02044980(a0->mStatus.mUnk_10);
     v1 = a0->mWork;
-    v2 = 0;
     a0->mMotion.mPos = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
-    do {
+    for (v2 = 0; v2 < 0x28; v2++) {
         v1->mUnk_38[v2].mVisible = 1;
-        v2++;
-    } while (v2 < 0x28);
+    }
     v1->mUnk_38[36].mVisible = 0;
     v1->mUnk_38[37].mVisible = 0;
     v1->mUnk_38[38].mVisible = 0;
@@ -225,17 +221,13 @@ void func_02113938(struct ItemObject *a0) {
             default:
                 if (v8 == 0x1a) {
                     v16 = 0;
-                    v17 = (s8) v1->mUnk_08 + 1;
-                    if (v17 < 3) {
-                        do {
-                            if (func_01ffdb08((s16) v17) != 0 && func_02033edc(func_01ffdb08((s16) (s32) v17)) == 0) {
-                                v1->mUnk_08 = v17;
-                                v16 = 1;
-                                v17 = 3;
-                                func_0208ff8c(0x4f);
-                            }
-                            v17++;
-                        } while (v17 < 3);
+                    for (v17 = (s8) v1->mUnk_08 + 1; v17 < 3; v17++) {
+                        if (func_01ffdb08((s16) v17) != 0 && func_02033edc(func_01ffdb08((s16) (s32) v17)) == 0) {
+                            v1->mUnk_08 = v17;
+                            v16 = 1;
+                            v17 = 3;
+                            func_0208ff8c(0x4f);
+                        }
                     }
                     if (v16 != 0) {
                         return;

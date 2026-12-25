@@ -125,16 +125,14 @@ void ApplyItemPhysicsParams(s32 tableIndex, struct ItemObject *item) {
     item->mRadius = params->mUnk_1c;
     item->mHalfExtents = params->mUnk_20;
     item->mHitRadius = params->mUnk_1c;
-    index = 0;
     item->mGripLength = params->mUnk_2c;
     item->mGripThickness = params->mUnk_14;
     item->mStatus.mShadowScale = params->mUnk_18;
     item->mUprightAxis = params->mUnk_60;
     item->mGripOffsetKind = params->mUnk_64;
     item->mHoldKind = params->mUnk_68;
-    do {
+    for (index = 0; index < 6; index++) {
         value = params->mUnk_30[index];
         item->mFaceWeights[index] = value;
-        index++;
-    } while (index < 6);
+    }
 }

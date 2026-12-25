@@ -175,9 +175,7 @@ s32 func_020cbf5c(struct Unk020cbf5c *a0) {
     s32 v3;
     s32 v4;
     s32 v5;
-    s32 v6;
     s32 v7;
-    s32 v8;
 
     v1 = 0;
     a0->mUnk_02 = v1;
@@ -205,16 +203,11 @@ s32 func_020cbf5c(struct Unk020cbf5c *a0) {
         case 3:
             if (a0->mUnk_44 != 0) {
                 a0->mUnk_00 = 1;
-                v5 = 0;
                 a0->mUnk_08 = a0->mUnk_08 & ~1;
                 a0->mUnk_08 = a0->mUnk_08 & ~2;
                 a0->mUnk_02 = 2;
-                if (a0->mUnk_58 > 0) {
-                    v6 = 0;
-                    do {
-                        a0->mUnk_5a[v5] = v6;
-                        v5++;
-                    } while (v5 < a0->mUnk_58);
+                for (v5 = 0; v5 < a0->mUnk_58; v5++) {
+                    a0->mUnk_5a[v5] = 0;
                 }
                 a0->mUnk_58 = 0;
                 a0->mUnk_04 = data_02130da4[5];
@@ -242,18 +235,13 @@ s32 func_020cbf5c(struct Unk020cbf5c *a0) {
             a0->mUnk_0a = a0->mUnk_0a - 1;
             if (a0->mUnk_0a <= 0) {
                 a0->mUnk_00 = 1;
-                v7 = 0;
-                a0->mUnk_08 = v7;
+                a0->mUnk_08 = 0;
                 a0->mUnk_1a = 1;
                 a0->mUnk_0c = 0x1e;
                 a0->mUnk_04 = data_02130da4[5];
                 a0->mUnk_02 = 2;
-                if (a0->mUnk_58 > 0) {
-                    v8 = 0;
-                    do {
-                        a0->mUnk_5a[v7] = v8;
-                        v7++;
-                    } while (v7 < a0->mUnk_58);
+                for (v7 = 0; v7 < a0->mUnk_58; v7++) {
+                    a0->mUnk_5a[v7] = 0;
                 }
                 a0->mUnk_58 = 0;
             }

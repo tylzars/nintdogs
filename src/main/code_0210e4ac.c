@@ -68,12 +68,8 @@ s32 func_0210f094(struct ItemObject *a0) {
 void func_0210efa4(struct Unk02159e0c *a0) {
     s16 v2;
     s32 v1;
-    s32 v5;
     s32 v6;
-    s32 v7;
-    s32 v8;
     struct ItemObject *v9;
-    s32 v10;
     struct ItemObject *v11;
 
     v1 = func_020a6d60(0x45);
@@ -81,23 +77,19 @@ void func_0210efa4(struct Unk02159e0c *a0) {
     if (v1 <= 0) {
         return;
     }
-    v5 = 0;
     v6 = 0;
-    v7 = 0;
-    v8 = 0xa;
     do {
         v9 = a0->mUnk_1a8[v2].mUnk_08;
-        v9->mStatus.mUnk_10 = v7;
+        v9->mStatus.mUnk_10 = 0;
         func_0210ee70(v9, a0->mUnk_28);
         if (v2 == 0) {
-            func_020ca7a0(&v9->mModelObject, v8);
-            v10 = 0;
+            func_020ca7a0(&v9->mModelObject, 0xa);
             v9->mShadow = 0;
-            v9->mStatus.mReactionOverride = v10;
+            v9->mStatus.mReactionOverride = 0;
         } else {
             v11 = (&a0->mUnk_1a8[v1] - 1)[(u32) v2].mUnk_08;
             func_020a78ac(v9, v11);
-            NNS_G3dMdlSetMdlAlpha(v11->mModelObject.mModel->mUnk_04.mResMdl, v5, 8);
+            NNS_G3dMdlSetMdlAlpha(v11->mModelObject.mModel->mUnk_04.mResMdl, 0, 8);
             func_020ca7ac(&v11->mModelObject, 8);
         }
         func_020a67c0(v9);

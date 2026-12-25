@@ -185,19 +185,17 @@ BOOL RecycleRegion(NNSiFndExpHeapHead *expHeap, const NNSiMemRegion *region) {
     merged = *region;
     prev = 0;
     block = expHeap->mMbFreeList.mHead;
-    if (block != 0) {
-        do {
-            if ((void *) block < region->mStart) {
-                prev = block;
-            } else {
-                if ((void *) block == region->mEnd) {
-                    merged.mEnd = (void *) (block->mBlockSize + ((u32) (block + 1)));
-                    RemoveMBlock(&expHeap->mMbFreeList, block);
-                }
-                break;
+    while (block != 0) {
+        if ((void *) block < region->mStart) {
+            prev = block;
+        } else {
+            if ((void *) block == region->mEnd) {
+                merged.mEnd = (void *) (block->mBlockSize + ((u32) (block + 1)));
+                RemoveMBlock(&expHeap->mMbFreeList, block);
             }
-            block = block->mMBHeadNext;
-        } while (block != 0);
+            break;
+        }
+        block = block->mMBHeadNext;
     }
     if (prev != 0) {
         u32 end = prev->mBlockSize + ((u32) (prev + 1));

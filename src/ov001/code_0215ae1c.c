@@ -146,16 +146,12 @@ struct Unkov001_0215ba74 *UpdateTrainingPageButtons(void) {
 
 void UpdateTrainingCategoryCells(void) {
     s32 category;
-    s32 hidden;
     s32 cell;
     struct Unkov001_0215c540 *book;
     struct Unkov001_0215c540 *current;
 
-    category = 0;
-    hidden = 0;
-    do {
-        cell = 0;
-        do {
+    for (category = 0; category < 6; category++) {
+        for (cell = 0; cell < 2; cell++) {
             book = gTrainingBook;
             if (book->mUnk_00 == category) {
                 book->mUnk_c034[gTrainingCategoryCells[(u32) category][cell]].mVisible = 1;
@@ -175,12 +171,10 @@ void UpdateTrainingCategoryCells(void) {
                     current->mUnk_c034[gTrainingCategoryCells[(u32) category][cell]].mShiftX = current->mUnk_1c >> 0xc;
                 }
             } else {
-                book->mUnk_c034[gTrainingCategoryCells[(u32) category][cell]].mVisible = hidden;
+                book->mUnk_c034[gTrainingCategoryCells[(u32) category][cell]].mVisible = 0;
             }
-            cell++;
-        } while (cell < 2);
-        category++;
-    } while (category < 6);
+        }
+    }
 }
 
 static inline void *LoadTrainingSubFile(struct Unk0207d42cB **heap, char *name) {

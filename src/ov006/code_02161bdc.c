@@ -251,10 +251,8 @@ void func_ov006_02161c90(struct Unkov006_02160774_109 *a0) {
     s32 v21;
     s32 v22;
     s32 v23;
-    s32 v24;
     s32 v25;
     s32 v26;
-    s32 v27;
     Vec3 *v28;
     Vec3 *v29;
     Vec3 b16;
@@ -262,13 +260,12 @@ void func_ov006_02161c90(struct Unkov006_02160774_109 *a0) {
     Vec3 b40;
 
     v1 = a0->mUnk_2c;
-    v2 = 0;
     v3 = data_ov006_021640e0;
     v4 = v1;
     v5 = v1->mUnk_64;
     v6 = 0;
     v7 = 0;
-    do {
+    for (v2 = 0; v2 < 8; v2++) {
         v8 = v3->mRows[0].z;
         v9 = v3->mRows[0].y;
         b16.x = v3->mRows[0].x;
@@ -309,9 +306,8 @@ void func_ov006_02161c90(struct Unkov006_02160774_109 *a0) {
                 v23 = -v23;
             }
             if (v23 < 8) {
-                v24 = 0;
-                b28.x = v24;
-                v5->x = v24;
+                b28.x = 0;
+                v5->x = 0;
             }
         }
         v25 = b28.z;
@@ -324,9 +320,8 @@ void func_ov006_02161c90(struct Unkov006_02160774_109 *a0) {
                 v26 = -v26;
             }
             if (v26 < 8) {
-                v27 = 0;
-                v5->z = v27;
-                b28.z = v27;
+                v5->z = 0;
+                b28.z = 0;
             }
         }
         if (((v4->mUnk_00 - v2) & 0x3f) == 0) {
@@ -337,7 +332,6 @@ void func_ov006_02161c90(struct Unkov006_02160774_109 *a0) {
             VEC_Normalize(v29, v29);
             VEC_CrossProduct(&b16, &b28, &b40);
         }
-        v2++;
         v3->mRows[0].x = b16.x;
         v3->mRows[0].y = b16.y;
         v5++;
@@ -349,7 +343,7 @@ void func_ov006_02161c90(struct Unkov006_02160774_109 *a0) {
         v3->mRows[2].y = b40.y;
         v3->mRows[2].z = b40.z;
         v3++;
-    } while (v2 < 8);
+    }
 }
 
 void func_ov006_02161c64(struct Unkov006_02160774_109 *a0) {

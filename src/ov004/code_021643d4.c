@@ -2493,12 +2493,10 @@ void func_ov004_02164850(struct DogObject *a0, s32 a1) {
         v6 = MUL_FIXED12_ROUNDED_S64(v2, 0x133);
         a0->mStep = func_02009434(a0, 0x2e, 2, 1, 4, 0, &b20.mUnk_00[a1], 0, 0);
         a0->mUnk_468 = func_02009434(a0, 0x2f, 2, 1, 4, 0, &b20.mUnk_00[a1], 0, 0);
-        v7 = 0;
-        do {
+        for (v7 = 0; v7 < 2; v7++) {
             v8 = a0->mUnk_8fc[(&a0->mStep)[v7]];
-            v7++;
             v8->mUnk_50 = v6;
-        } while (v7 < 2);
+        }
     }
     if (a0->mStateFrames == 0x3c && IsTakeWalkActive() != 0 && a0->mUnk_f0 == 0x4e) {
         func_02029248(a0);

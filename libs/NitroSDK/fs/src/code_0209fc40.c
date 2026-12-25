@@ -50,7 +50,6 @@ void UpdateScrollListSettle(struct ScrollList *list) {
     s32 shiftY;
     s32 shift;
     s32 slot;
-    s32 shiftX;
     s32 cellIndex;
 
     func_02102c14(2, (u16) list->mBarLayout.mFirstCell, 1);
@@ -86,14 +85,9 @@ void UpdateScrollListSettle(struct ScrollList *list) {
     if (list->mSlotCount <= 0) {
         return;
     }
-    shiftX = 0;
     do {
-        cellIndex = 0;
-        if (list->mRowCellCount > 0) {
-            do {
-                func_02102ecc(2, (u16) (slot + list->mRowCells[cellIndex]), shiftX, list->mShiftY);
-                cellIndex++;
-            } while (cellIndex < list->mRowCellCount);
+        for (cellIndex = 0; cellIndex < list->mRowCellCount; cellIndex++) {
+            func_02102ecc(2, (u16) (slot + list->mRowCells[cellIndex]), 0, list->mShiftY);
         }
         slot++;
     } while (slot < list->mSlotCount);
@@ -119,12 +113,8 @@ void InitScrollList(struct ScrollList *list, void (*drawRow)(s32, s32), struct S
     list->mBarLayout = *barLayout;
     zero = 0;
     MIi_CpuClear16(zero, list->mRowCells, 0x20);
-    cellNumber = 0;
-    if (rowCellCount > 0) {
-        do {
-            list->mRowCells[cellNumber] = rowCells[cellNumber];
-            cellNumber++;
-        } while (cellNumber < rowCellCount);
+    for (cellNumber = 0; cellNumber < rowCellCount; cellNumber++) {
+        list->mRowCells[cellNumber] = rowCells[cellNumber];
     }
     list->mRowCellCount = rowCellCount;
     list->mSlotCount = slotCount;
@@ -151,15 +141,11 @@ void InitScrollList(struct ScrollList *list, void (*drawRow)(s32, s32), struct S
     shiftY = knobY - func_0210303c(2, knobCell);
     func_02102ecc(2, knobCell, 0, shiftY);
     func_02102ecc(2, (u16) (firstCell + 8), 0, shiftY);
-    slot = 0;
-    if (list->mSlotCount > 0) {
-        do {
-            itemIndex = list->mScroll - 1 + slot;
-            if (itemIndex >= 0 && itemIndex < list->mItemCount) {
-                list->mDrawRowCallback(slot, itemIndex);
-            }
-            slot++;
-        } while (slot < list->mSlotCount);
+    for (slot = 0; slot < list->mSlotCount; slot++) {
+        itemIndex = list->mScroll - 1 + slot;
+        if (itemIndex >= 0 && itemIndex < list->mItemCount) {
+            list->mDrawRowCallback(slot, itemIndex);
+        }
     }
     func_02102c14(2, (u16) (list->mBarLayout.mFirstCell + 1), 0);
     func_02102c14(2, (u16) (list->mBarLayout.mFirstCell + 2), 0);
@@ -255,29 +241,27 @@ void SetScrollListItemCount(struct ScrollList *list, s32 itemCount) {
     s32 copyIndex;
     u16 rowCells[16] = {0};
 
-    if (list->mTopSlot != 0) {
-        do {
-            for (cellIndex = 0; cellIndex < list->mRowCellCount; cellIndex++) {
-                cell = list->mRowCells[cellIndex];
-                slotCount = list->mSlotCount;
-                firstY = func_0210303c(2, cell);
-                for (slot = 0; slot < slotCount - 1; slot++) {
-                    x = func_0210306c(2, (u16) (cell + slot));
-                    func_02102e30(2, cell + slot, x, func_0210303c(2, (u16) (cell + slot + 1)));
-                }
-                lastCell = cell + slotCount - 1;
-                x = func_0210306c(2, (u16) lastCell);
-                func_02102e30(2, lastCell, x, firstY);
+    while (list->mTopSlot != 0) {
+        for (cellIndex = 0; cellIndex < list->mRowCellCount; cellIndex++) {
+            cell = list->mRowCells[cellIndex];
+            slotCount = list->mSlotCount;
+            firstY = func_0210303c(2, cell);
+            for (slot = 0; slot < slotCount - 1; slot++) {
+                x = func_0210306c(2, (u16) (cell + slot));
+                func_02102e30(2, cell + slot, x, func_0210303c(2, (u16) (cell + slot + 1)));
             }
-            list->mTopSlot--;
-            if (list->mTopSlot < 0) {
-                list->mTopSlot = list->mSlotCount - 1;
-            }
-            scroll = list->mScroll;
-            if (scroll - 1 >= 0 && scroll - list->mSlotCount < list->mScrollGoal) {
-                list->mDrawRowCallback(list->mTopSlot, scroll - 1);
-            }
-        } while (list->mTopSlot != 0);
+            lastCell = cell + slotCount - 1;
+            x = func_0210306c(2, (u16) lastCell);
+            func_02102e30(2, lastCell, x, firstY);
+        }
+        list->mTopSlot--;
+        if (list->mTopSlot < 0) {
+            list->mTopSlot = list->mSlotCount - 1;
+        }
+        scroll = list->mScroll;
+        if (scroll - 1 >= 0 && scroll - list->mSlotCount < list->mScrollGoal) {
+            list->mDrawRowCallback(list->mTopSlot, scroll - 1);
+        }
     }
     for (copyIndex = 0; copyIndex < list->mRowCellCount; copyIndex++) {
         rowCells[copyIndex] = list->mRowCells[copyIndex];

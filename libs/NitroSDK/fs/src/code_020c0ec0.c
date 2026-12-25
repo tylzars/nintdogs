@@ -43,19 +43,15 @@ void func_020c1b0c(s32 *a0, s32 a1) {
 
 s32 func_020c1a70(void) {
     s32 v1;
-    s32 v2;
 
     WBT_End();
-    v1 = 0;
-    v2 = 0;
-    do {
-        data_02156ecc[v1] = v2;
-        v1++;
-    } while (v1 < 0x10);
-    data_02156ec0->mUnk_10c = v2;
-    data_02156ec0->mUnk_110 = v2;
-    data_02156ec0->mUnk_124 = v2;
-    data_02156ec0->mUnk_128 = v2;
+    for (v1 = 0; v1 < 0x10; v1++) {
+        data_02156ecc[v1] = 0;
+    }
+    data_02156ec0->mUnk_10c = 0;
+    data_02156ec0->mUnk_110 = 0;
+    data_02156ec0->mUnk_124 = 0;
+    data_02156ec0->mUnk_128 = 0;
     func_020bed10(func_020c1388);
     func_020bed24(func_020c16b0);
     func_020becfc(func_020c136c);
@@ -65,21 +61,17 @@ s32 func_020c1a70(void) {
 
 s32 func_020c19f4(void) {
     s32 v1;
-    s32 v2;
 
     CancelRequestForAids(0xffff);
     WBT_End();
-    v1 = 0;
-    data_02156ec0->mUnk_04 = v1;
-    v2 = 0;
-    do {
-        data_02156ecc[v1] = v2;
-        v1++;
-    } while (v1 < 0x10);
-    data_02156ec0->mUnk_10c = v2;
-    data_02156ec0->mUnk_110 = v2;
-    data_02156ec0->mUnk_124 = v2;
-    data_02156ec0->mUnk_128 = v2;
+    data_02156ec0->mUnk_04 = 0;
+    for (v1 = 0; v1 < 0x10; v1++) {
+        data_02156ecc[v1] = 0;
+    }
+    data_02156ec0->mUnk_10c = 0;
+    data_02156ec0->mUnk_110 = 0;
+    data_02156ec0->mUnk_124 = 0;
+    data_02156ec0->mUnk_128 = 0;
     func_020bef34();
 }
 

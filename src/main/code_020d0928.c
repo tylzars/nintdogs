@@ -235,19 +235,15 @@ s32 func_020d0928(s32 a0) {
     struct SaveArea *v4;
     struct SaveArea *v5;
     u16 v6;
-    s32 v7;
     struct SaveArea *v8;
     u16 v11;
-    s32 v10;
     u16 v9;
     struct SaveArea *v12;
     struct SaveArea *v13;
     struct SaveArea *v14;
     u16 v15;
-    s32 v16;
     struct SaveArea *v17;
     u32 v18;
-    s32 v19;
     u16 v20;
     struct SaveArea *v21;
     u32 v22;
@@ -273,26 +269,20 @@ s32 func_020d0928(s32 a0) {
             v1 = 1;
         }
     }
-    v6 = 0;
-    v7 = 0;
-    do {
+    for (v6 = 0; v6 < 3; v6++) {
         v8 = func_020d28d8(1, v6);
         if (v8->mBuffers[0] != 0 && (a0 != 0 || v8->mUnk_0c != data_02159e3c)) {
-            func_020d18ac(v8, v7, v7);
+            func_020d18ac(v8, 0, 0);
         }
-        v6++;
-    } while (v6 < 3);
-    v9 = 0;
-    v10 = 0;
-    do {
+    }
+    for (v9 = 0; v9 < 3; v9++) {
         for (v11 = 0; v11 < 0x14; v11++) {
             v12 = func_020d28d8(2, v9);
             if (v12->mBuffers[0] != 0 && (a0 != 0 || v12->mUnk_0c != data_02159e3c)) {
-                func_020d18ac(v12, v11, v10);
+                func_020d18ac(v12, v11, 0);
             }
         }
-        v9++;
-    } while (v9 < 3);
+    }
     v13 = func_020d28d8(6, 0);
     if (v13->mBuffers[0] != 0 && (a0 != 0 || v13->mUnk_0c != data_02159e3c)) {
         func_020d18ac(v13, 0, 0);
@@ -301,22 +291,18 @@ s32 func_020d0928(s32 a0) {
     if (v14->mBuffers[0] != 0 && (a0 != 0 || v14->mUnk_0c != data_02159e3c)) {
         func_020d18ac(v14, 0, 0);
     }
-    v15 = 0;
-    v16 = 0;
-    do {
+    for (v15 = 0; v15 < 5; v15++) {
         v17 = func_020d28d8(4, v15);
         if (v17->mBuffers[0] != 0 && (a0 != 0 || v17->mUnk_0c != data_02159e3c)) {
-            func_020d18ac(v17, v16, v16);
+            func_020d18ac(v17, 0, 0);
         }
-        v15++;
-    } while (v15 < 5);
+    }
     v18 = 0;
-    v19 = 0;
     do {
         for (v20 = 0; v20 < 0x14; v20++) {
             v21 = func_020d28d8(5, v18);
             if (v21->mBuffers[0] != 0 && (a0 != 0 || v21->mUnk_0c != data_02159e3c)) {
-                func_020d18ac(v21, v20, v19);
+                func_020d18ac(v21, v20, 0);
             }
         }
         v22 = v18 + 1 << 0x10;

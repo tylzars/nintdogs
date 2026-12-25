@@ -188,17 +188,15 @@ BOOL LoadConsoleMainBg(s32 archiveId, char *paletteName, char *charName, char *s
     layerBg->mChars = chars->mUnk_14;
     layerBg->mCharSize = chars->mUnk_10;
     layerBg->mPalette = func_02006b68(palette)->mRawData;
-    slot = 0;
     layerBg->mScreenMaps[2] = 0;
     layerBg->mScreenMaps[3] = 0;
-    do {
+    for (slot = 0; slot < 2; slot++) {
         if (NNS_G2dGetUnpackedScreenData(screenFiles[slot], &screenData) != 0) {
             screenFiles[slot] = (NNSG2dBinaryFileHeader *) (screenData + 0xc);
         }
         map = (u16 *) screenFiles[slot];
         layerBg->mScreenMaps[slot] = map;
-        slot++;
-    } while (slot < 2);
+    }
     layerBg->mTransferPending = 1;
     return 1;
 }

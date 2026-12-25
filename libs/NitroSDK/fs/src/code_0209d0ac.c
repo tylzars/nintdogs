@@ -130,8 +130,6 @@ void InitShopScene(struct ShopScene *scene) {
     const struct Unk0209e17cC *bgNames;
     char *screenName;
     s32 row;
-    s32 layer;
-    s32 textLayer;
     s32 prevScene;
     struct ScrollBarLayout *barLayoutPtr;
     s32 greetingKind;
@@ -139,20 +137,8 @@ void InitShopScene(struct ShopScene *scene) {
     s32 messageArg;
     s32 cellKind;
     s32 dogRow;
-    s32 v37;
-    s32 v38;
-    s32 v39;
-    s32 v40;
-    s32 v41;
     s32 itemRow;
-    s32 v43;
-    s32 v44;
-    s32 v45;
     s32 reformRow;
-    s32 v47;
-    s32 v48;
-    s32 v49;
-    s32 v50;
     struct Console *console;
 
     v1 = func_020ce8c4();
@@ -290,14 +276,10 @@ void InitShopScene(struct ShopScene *scene) {
     }
     SetConsoleMessageFile(2, 1, 8);
     ResetTextBoxes();
-    row = 0;
-    layer = 0;
-    textLayer = 0;
-    do {
-        FindOrCreateObjTextBox(layer, nceData, cellLayout, row + 0xa, layer);
-        ClearTextBoxByKey(textLayer, row + 0xa);
-        row++;
-    } while (row < 0xa);
+    for (row = 0; row < 0xa; row++) {
+        FindOrCreateObjTextBox(0, nceData, cellLayout, row + 0xa, 0);
+        ClearTextBoxByKey(0, row + 0xa);
+    }
     func_02102608(1, 1);
     func_02102608(0, 1);
     func_02102608(3, 1);
@@ -351,49 +333,31 @@ void InitShopScene(struct ShopScene *scene) {
     switch (cellKind) {
         case 4:
             scene->mPressCell = 0x2b;
-            dogRow = 0;
-            v37 = 0;
-            v38 = 0;
-            v39 = 0;
-            v40 = 0;
-            v41 = 0;
-            do {
-                func_02102c14(2, (u16) (dogRow + 0x14), v37);
-                func_02102c14(2, (u16) (dogRow + 0x1b), v38);
-                func_02102c14(2, (u16) (dogRow + 5), v39);
-                func_02102c14(2, (u16) (dogRow + 0xf), v40);
-                func_02102c14(2, (u16) (dogRow + 0x25), v41);
+            for (dogRow = 0; dogRow < 5; dogRow++) {
+                func_02102c14(2, (u16) (dogRow + 0x14), 0);
+                func_02102c14(2, (u16) (dogRow + 0x1b), 0);
+                func_02102c14(2, (u16) (dogRow + 5), 0);
+                func_02102c14(2, (u16) (dogRow + 0xf), 0);
+                func_02102c14(2, (u16) (dogRow + 0x25), 0);
                 func_02102df4(2, (u16) (dogRow + 0xa), 8, 0xb);
-                dogRow++;
-            } while (dogRow < 5);
+            }
             break;
         case 3:
             scene->mPressCell = 0x2a;
-            reformRow = 0;
-            v47 = 0;
-            v48 = 0;
-            v49 = 0;
-            v50 = 0;
-            do {
-                func_02102c14(2, (u16) (reformRow + 0x14), v47);
-                func_02102c14(2, (u16) (reformRow + 0x1b), v48);
-                func_02102c14(2, (u16) (reformRow + 0x20), v49);
-                func_02102c14(2, (u16) reformRow, v50);
-                reformRow++;
-            } while (reformRow < 5);
+            for (reformRow = 0; reformRow < 5; reformRow++) {
+                func_02102c14(2, (u16) (reformRow + 0x14), 0);
+                func_02102c14(2, (u16) (reformRow + 0x1b), 0);
+                func_02102c14(2, (u16) (reformRow + 0x20), 0);
+                func_02102c14(2, (u16) reformRow, 0);
+            }
             break;
         default:
             scene->mPressCell = 0x2a;
-            itemRow = 0;
-            v43 = 0;
-            v44 = 0;
-            v45 = 0;
-            do {
-                func_02102c14(2, (u16) (itemRow + 0x20), v43);
-                func_02102c14(2, (u16) itemRow, v44);
-                func_02102c14(2, (u16) (itemRow + 0x25), v45);
-                itemRow++;
-            } while (itemRow < 5);
+            for (itemRow = 0; itemRow < 5; itemRow++) {
+                func_02102c14(2, (u16) (itemRow + 0x20), 0);
+                func_02102c14(2, (u16) itemRow, 0);
+                func_02102c14(2, (u16) (itemRow + 0x25), 0);
+            }
             break;
     }
     ResetKeepButtons();
@@ -712,7 +676,6 @@ void UpdateShopSceneLeave(struct ShopScene *scene) {
 }
 
 u16 *GetShopMessageInsert(s32 insertCode, s32 variant) {
-    s32 zero;
     s32 shopKind;
     struct ItemEntry *item;
     u16 *text;
@@ -728,8 +691,7 @@ u16 *GetShopMessageInsert(s32 insertCode, s32 variant) {
                 case 0:
                 case 1:
                 case 2:
-                    zero = 0;
-                    text = CopyConsoleMessage(2, zero, item->mMessageId, zero);
+                    text = CopyConsoleMessage(2, 0, item->mMessageId, 0);
                     break;
                 case 3:
                 case 4:
@@ -824,8 +786,6 @@ void InitShopDetailQuantity(struct ShopDetailScene *scene, Unk02085d14 *nceData,
                             struct Unk02085ce8 *labelLayout) {
     s32 boxIndex;
     struct ShopParams *params;
-    s32 layer;
-    s32 textLayer;
     s32 found;
     s32 entryIndex;
     struct Unk0209d0acW *entry;
@@ -850,8 +810,7 @@ void InitShopDetailQuantity(struct ShopDetailScene *scene, Unk02085d14 *nceData,
     struct Unk0209d0acT quantityText;
 
     scene->mTextBoxes[0].mCell = 0xe;
-    boxIndex = 0;
-    scene->mTextBoxes[0].mLabel = boxIndex;
+    scene->mTextBoxes[0].mLabel = 0;
     scene->mTextBoxes[1].mCell = 0xf;
     scene->mTextBoxes[1].mLabel = 1;
     scene->mTextBoxes[2].mCell = 0x10;
@@ -867,13 +826,10 @@ void InitShopDetailQuantity(struct ShopDetailScene *scene, Unk02085d14 *nceData,
     scene->mTextBoxes[7].mCell = 0x15;
     scene->mTextBoxes[7].mLabel = 7;
     params = &scene->mShopParams;
-    layer = 0;
-    textLayer = 0;
-    do {
-        FindOrCreateObjTextBox(layer, nceData, cellLayout, scene->mTextBoxes[boxIndex].mCell, layer);
-        ClearTextBoxByKey(textLayer, scene->mTextBoxes[boxIndex].mCell);
-        boxIndex++;
-    } while (boxIndex < 8);
+    for (boxIndex = 0; boxIndex < 8; boxIndex++) {
+        FindOrCreateObjTextBox(0, nceData, cellLayout, scene->mTextBoxes[boxIndex].mCell, 0);
+        ClearTextBoxByKey(0, scene->mTextBoxes[boxIndex].mCell);
+    }
     PrintTextBox(0, labelLayout, scene->mTextBoxes[4].mCell, scene->mTextBoxes[4].mLabel,
                  CopyConsoleMessage(2, 1, 0x2328, 0));
     found = 0;

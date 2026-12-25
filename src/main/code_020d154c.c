@@ -180,34 +180,30 @@ void func_020d1db0(struct SaveArea *a0, s32 a1) {
             v5->mUnk_00.mUnk_11 = b12.mDay;
             v5->mUnk_00.mUnk_12 = b12.mMonth;
             v5->mUnk_00.mUnk_13 = b12.mYear;
-            v7 = 0;
             v5->mUnk_18 = data_021314ec;
             v8 = data_021314e0;
             v5->mUnk_1c = v8;
             v5->mUnk_1e = -1;
             v5->mUnk_20 = 0xffff;
-            v5->mUnk_22 = v7;
+            v5->mUnk_22 = 0;
             v5->mUnk_24 = 3;
-            v5->mUnk_25 = v7;
+            v5->mUnk_25 = 0;
             v5->mShowClock = 1;
-            v5->mUnk_27 = v7;
-            v5->mUnk_28 = v7;
-            v5->mUnk_29 = v7;
-            v5->pad_2b[0] = v7;
+            v5->mUnk_27 = 0;
+            v5->mUnk_28 = 0;
+            v5->mUnk_29 = 0;
+            v5->pad_2b[0] = 0;
             v9 = v3->mWalkData;
-            do {
+            for (v7 = 0; v7 < 4; v7++) {
                 v9[v7] = -1;
-                v7++;
-            } while (v7 < 4);
+            }
             v10 = (struct Unk020ce154B *) (v9 + 4);
-            v12 = 0;
-            do {
+            for (v12 = 0; v12 < 8; v12++) {
                 v10->mUnk_00 = -1;
                 v10->mUnk_02 = 0;
-                v12++;
                 v10->mUnk_04 = 0;
                 v10++;
-            } while (v12 < 8);
+            }
             for (v13 = 0; v13 < 3; v13++) {
                 for (v15 = 0; v15 < 4; v15++) {
                     v3->mContestRecords[v13][v15].mDogBreed = 0xffff;
@@ -226,27 +222,19 @@ void func_020d1db0(struct SaveArea *a0, s32 a1) {
             b6.mUnk_00 = 3;
             b6.mUnk_02 = v8;
             func_020cf19c(&b6, 2);
-            v20 = 0;
             v21 = data_021314dc;
-            if (v21 > 0) {
-                do {
-                    v23 = data_021314f0[v20];
-                    b6.mUnk_00 = 3;
-                    b6.mUnk_02 = v23;
-                    func_020cf19c(&b6, 1);
-                    v20++;
-                } while (v20 < v21);
+            for (v20 = 0; v20 < v21; v20++) {
+                v23 = data_021314f0[v20];
+                b6.mUnk_00 = 3;
+                b6.mUnk_02 = v23;
+                func_020cf19c(&b6, 1);
             }
-            v24 = 0;
             v25 = data_021314d4;
-            if (v25 > 0) {
-                do {
-                    v27 = data_021314f8[v24];
-                    b6.mUnk_00 = 4;
-                    b6.mUnk_02 = v27;
-                    func_020cf19c(&b6, 1);
-                    v24++;
-                } while (v24 < v25);
+            for (v24 = 0; v24 < v25; v24++) {
+                v27 = data_021314f8[v24];
+                b6.mUnk_00 = 4;
+                b6.mUnk_02 = v27;
+                func_020cf19c(&b6, 1);
             }
             v29 = v3->mUnk_568;
             v19 = 0;
@@ -363,19 +351,14 @@ void func_020d1b24(s32 a0) {
 void func_020d19f0(s32 a0) {
     u16 v4;
     u16 v7;
-    s32 v2;
-    s32 v6;
     u16 v8;
     u16 v1;
     u16 v5;
     u16 v3;
 
-    v1 = 0;
-    v2 = 0;
-    do {
-        func_020d1bc4(1, v1, v2);
-        v1++;
-    } while (v1 < 3);
+    for (v1 = 0; v1 < 3; v1++) {
+        func_020d1bc4(1, v1, 0);
+    }
     for (v3 = 0; v3 < 3; v3++) {
         for (v4 = 0; v4 < 0x14; v4++) {
             func_020d1bc4(2, v3, v4);
@@ -384,12 +367,9 @@ void func_020d19f0(s32 a0) {
     func_020d1bd4(0, 0, 0, a0);
     func_020d1bc4(6, 0, 0);
     func_020d1bc4(3, 0, 0);
-    v5 = 0;
-    v6 = 0;
-    do {
-        func_020d1bc4(4, v5, v6);
-        v5++;
-    } while (v5 < 5);
+    for (v5 = 0; v5 < 5; v5++) {
+        func_020d1bc4(4, v5, 0);
+    }
     for (v7 = 0; v7 < 5; v7++) {
         for (v8 = 0; v8 < 0x14; v8++) {
             func_020d1bc4(5, v7, v8);

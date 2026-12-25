@@ -96,7 +96,6 @@ void InitTrickListScene(struct TrickListScene *scene) {
     void *nceData;
     NNSG2dBinaryFileHeader *palette;
     s32 row;
-    s32 layer;
     void *dog;
     s32 index;
     s32 trick;
@@ -105,7 +104,6 @@ void InitTrickListScene(struct TrickListScene *scene) {
     u16 secondCell;
     u16 thirdCell;
     s32 hiddenCell;
-    s32 hidden;
     s32 messageArg;
     u16 cellIds[4];
 
@@ -135,28 +133,21 @@ void InitTrickListScene(struct TrickListScene *scene) {
     FindOrCreateObjTextBox(0, nceData, cellLayout, 0x15, 0);
     ClearTextBoxByKey(0, 0x15);
     PrintTextBoxMessage(0, labelLayout, 0x15, 0, data_02159e30->mUnk_0c, 0xf6e, NULL, GetTrickListTagText);
-    row = 0;
-    layer = 0;
-    do {
-        FindOrCreateObjTextBox(layer, nceData, cellLayout, row + 0x16, layer);
-        row++;
-    } while (row < 6);
+    for (row = 0; row < 6; row++) {
+        FindOrCreateObjTextBox(0, nceData, cellLayout, row + 0x16, 0);
+    }
     dog = func_01ffdb08((s16) params[0]);
-    index = 0;
-    do {
+    for (index = 0; index < 0xf; index++) {
         scene->mTrickIndices[index] = -1;
-        index++;
-    } while (index < 0xf);
-    trick = 0;
-    scene->mTrickCount = trick;
+    }
+    scene->mTrickCount = 0;
     count = &scene->mTrickCount;
-    do {
+    for (trick = 0; trick < 0x14; trick++) {
         if (func_02023778(dog, (s16) trick) == 2 && func_02024104(dog, (s16) (s32) trick)->mUnk_00 != 1) {
             scene->mTrickIndices[scene->mTrickCount] = trick;
             (*count)++;
         }
-        trick++;
-    } while (trick < 0x14);
+    }
     params[1] = 0;
     firstCell = *(const u16 *) &gTrickListRowCellIds[0];
     secondCell = *(const u16 *) &gTrickListRowCellIds[1];
@@ -171,12 +162,9 @@ void InitTrickListScene(struct TrickListScene *scene) {
                        params[1]);
     }
     if (func_020449c4((s16) params[0]) != 0) {
-        hiddenCell = 0;
-        hidden = 0;
-        do {
-            func_02102c14(2, (u16) (hiddenCell + 9), hidden);
-            hiddenCell++;
-        } while (hiddenCell < 6);
+        for (hiddenCell = 0; hiddenCell < 6; hiddenCell++) {
+            func_02102c14(2, (u16) (hiddenCell + 9), 0);
+        }
         scene->mState = TRICK_LIST_STATE_VIEW_ONLY;
         messageArg = 1;
     } else {

@@ -307,15 +307,13 @@ u16 *func_020cb2b0(struct Unk02085e88 *a0, u16 *a1, s32 *a2, s32 a3, u16 *(*a4)(
 
 s32 func_020cb244(struct Unk02085e88 *a0, u16 *a1, s32 a2, u16 *(*a3)(s32, s32)) {
     s32 v1;
-    s32 v3;
     s32 b8;
 
     v1 = 0;
     b8 = v1;
     if (a1) {
-        v3 = 0;
         do {
-            a1 = func_020cb2b0(a0, a1, &b8, a2, a3, v3);
+            a1 = func_020cb2b0(a0, a1, &b8, a2, a3, 0);
             if (v1 < b8) {
                 v1 = b8;
             }

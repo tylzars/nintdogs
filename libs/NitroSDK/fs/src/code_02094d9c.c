@@ -956,14 +956,10 @@ s32 func_02094e54(s32 a0, struct Unk02093bc4 *a1) {
     s32 v2;
     s32 v1;
     struct Unk02093bc4 *v3;
-    s32 v5;
-    s32 v6;
 
     v1 = 0;
     v2 = 0;
     v3 = a1;
-    v5 = 0;
-    v6 = 0;
     do {
         if (a1) {
             if (v3->mUnk_00 == 0 || v3->mUnk_02 != 0x100) {
@@ -971,12 +967,12 @@ s32 func_02094e54(s32 a0, struct Unk02093bc4 *a1) {
             }
             data_0215467c[a0]->mUnk_94[v2].mUnk_14 = v3;
             if (data_0215467c[a0]->mUnk_94[v2].mUnk_14->mUnk_00 != 0) {
-                data_0215467c[a0]->mUnk_94[v2].mUnk_00 = v6;
+                data_0215467c[a0]->mUnk_94[v2].mUnk_00 = 0;
                 data_0215467c[a0]->mUnk_94[v2].mUnk_04 = 1;
             }
         } else {
-            data_0215467c[a0]->mUnk_94[v2].mUnk_00 = v5;
-            data_0215467c[a0]->mUnk_94[v2].mUnk_04 = v5;
+            data_0215467c[a0]->mUnk_94[v2].mUnk_00 = 0;
+            data_0215467c[a0]->mUnk_94[v2].mUnk_04 = 0;
         }
         v3++;
         v2++;

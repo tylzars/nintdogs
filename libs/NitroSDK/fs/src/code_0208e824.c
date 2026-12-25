@@ -46,22 +46,18 @@ s32 func_02090c1c(void) {
     struct Unk0215449c *v1;
     struct Unk0215446c *v2;
     s16 v4;
-    s32 v5;
 
     v1 = &data_0215449c;
     v2 = &data_0215446c;
     func_02070efc(&data_02154464);
     func_02070efc(data_02154468);
     data_02154460 = 0x64;
-    v4 = 0;
-    v5 = 0;
-    do {
-        v1->mUnk_00[v4] = v5;
-        v1->mUnk_08[v4] = v5;
+    for (v4 = 0; v4 < 4; v4++) {
+        v1->mUnk_00[v4] = 0;
+        v1->mUnk_08[v4] = 0;
         v1->mUnk_10[v4] = 0x7f;
         func_02070efc(&v1->mUnk_28[v4]);
-        v4++;
-    } while (v4 < 4);
+    }
     v1->mUnk_18 = 0;
     v1->mUnk_1a = 0;
     v1->mUnk_1c = 0;
@@ -1048,14 +1044,12 @@ void func_0208ecc4(s32 a0) {
         func_02070f88(v1, a0);
     }
     v3 = v2->mUnk_0c;
-    v4 = 0;
-    do {
+    for (v4 = 0; v4 < 2; v4++) {
         if (v2->mUnk_0c[v4] != 0) {
             func_02070f88(v3, a0);
         }
-        v4++;
         v3++;
-    } while (v4 < 2);
+    }
     v2->mUnk_14 = -1;
 }
 

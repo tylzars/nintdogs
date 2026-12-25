@@ -39,7 +39,6 @@ u16 data_021445f4[2] = L"";
 void func_020ecdcc(struct NumberDisplay *a0, s32 a1, s32 a2, u16 a3, u16 a4, s32 a5, s32 a6, u16 a7) {
     s32 v1;
     s32 v2;
-    s32 v3;
 
     a0->mLayer = a1;
     a0->mFirstEntry = a3;
@@ -48,14 +47,11 @@ void func_020ecdcc(struct NumberDisplay *a0, s32 a1, s32 a2, u16 a3, u16 a4, s32
     a0->mUnk_20 = a5;
     v1 = a2;
     a0->mHideLeadingZeros = a6;
-    v2 = 0;
-    v3 = 0;
-    do {
+    for (v2 = 0; v2 < 0xa; v2++) {
         a0->mDigitCells[v2] = func_02103268(a1, (u16) v1);
-        func_02102c14(a1, (u16) (u32) v1, v3);
-        v2++;
+        func_02102c14(a1, (u16) (u32) v1, 0);
         v1++;
-    } while (v2 < 0xa);
+    }
     func_020ecc78(a0, a5);
 }
 
@@ -70,7 +66,6 @@ void func_020ecc78(struct NumberDisplay *a0, u32 a1) {
     u16 v8;
     s32 v9;
     s32 v10;
-    s32 v11;
     s32 v12;
 
     v1 = a0->mDigitCount;
@@ -102,9 +97,8 @@ void func_020ecc78(struct NumberDisplay *a0, u32 a1) {
     if (v1 <= 0) {
         return;
     }
-    v11 = 0;
     do {
-        func_02102df4(a0->mLayer, (u16) (a0->mFirstEntry + v10), v2, v11);
+        func_02102df4(a0->mLayer, (u16) (a0->mFirstEntry + v10), v2, 0);
         v12 = a0->mDigitCount;
         v10++;
     } while (v10 < v12);
@@ -177,8 +171,6 @@ struct Unk020ecb28 *func_020ecadc(struct Unk0207d42cB **a0) {
 s32 func_020ec9bc(void) {
     s32 v1;
     struct Unk0207d42cB **v2;
-    s32 v3;
-    s32 v4;
     struct Unk0200562c *v5;
     struct Unk020068b4Z b16;
     struct Unk02005e08 b20;
@@ -193,16 +185,14 @@ s32 func_020ec9bc(void) {
     func_020066f0(v1, func_020067c8);
     func_020066f0(2, func_02006724);
     func_02005e08(&b20);
-    v3 = 1;
-    b20.mUnk_02 = v3;
-    b20.mUnk_06 = v3;
+    b20.mUnk_02 = 1;
+    b20.mUnk_06 = 1;
     b20.mUnk_08 = 0;
     b20.mUnk_0a = 0;
     b20.mUnk_0e = 0xf;
     b20.mUnk_10 = 0x70;
-    v4 = 1;
     v5 = func_0200562c(v2, &b20);
-    func_020055fc(&v5->mUnk_2c, v4, 0, 0, v4, 5, v4, 0);
+    func_020055fc(&v5->mUnk_2c, 1, 0, 0, 1, 5, 1, 0);
     func_020042d8(v5);
     func_020058f0();
     func_020c0aec();
@@ -388,8 +378,6 @@ s32 func_020ec38c(struct Unk0203b934_108 *a0) {
     void *v3;
     u32 v4;
     s32 v5;
-    s32 v6;
-    s32 v7;
     s32 v8;
     s16 v9;
     void *v10;
@@ -406,20 +394,18 @@ s32 func_020ec38c(struct Unk0203b934_108 *a0) {
         v3 = func_01ffdb08(v1);
         v4 = func_02027dcc(v3);
         if (v4 == 0) {
-            v7 = 0;
-            a0->mUnk_118 = v7;
-            a0->mUnk_11a = v7;
-            a0->mUnk_11c = v7;
+            a0->mUnk_118 = 0;
+            a0->mUnk_11a = 0;
+            a0->mUnk_11c = 0;
             func_020decd0(a0, 0x12);
             func_020dec04(a0, v1);
             v1 = 1;
         } else if (v4 == 2) {
             a0->mUnk_118 = 3;
-            v6 = 0;
             a0->mUnk_11a = 2;
-            a0->mUnk_11c = v6;
+            a0->mUnk_11c = 0;
             a0->mUnk_2e = 2;
-            a0->mUnk_30 = v6;
+            a0->mUnk_30 = 0;
             a0->mUnk_100 = 0x13;
             v1 = 1;
         } else if (v4 >= 3 && v4 <= 4) {

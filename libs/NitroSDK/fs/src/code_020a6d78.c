@@ -67,7 +67,6 @@ void func_020a6df8(s16 a0) {
     s32 v14;
     s16 v16;
     s32 v15;
-    s32 v18;
     struct ItemObject *v19;
 
     switch (gItemManager->mUnk_22) {
@@ -78,15 +77,11 @@ void func_020a6df8(s16 a0) {
             v1 = 1;
             break;
     }
-    v2 = 0;
-    if (v1 > 0) {
-        do {
-            v3 = gItemManager->mUnk_28;
-            v4 = v3->mUnk_1a8[v2].mUnk_08;
-            v5 = func_020c8354(v3, v2);
-            v2++;
-            v4->mArcName = v5;
-        } while (v2 < v1);
+    for (v2 = 0; v2 < v1; v2++) {
+        v3 = gItemManager->mUnk_28;
+        v4 = v3->mUnk_1a8[v2].mUnk_08;
+        v5 = func_020c8354(v3, v2);
+        v4->mArcName = v5;
     }
     v6 = gItemManager;
     if (v6->mUnk_34 != 0) {
@@ -262,11 +257,10 @@ void func_020a6df8(s16 a0) {
     if (v15 <= 0) {
         return;
     }
-    v18 = 0;
     do {
         v19 = v9->mUnk_1a8[v16].mUnk_08;
         v13(v19, v9->mUnk_28);
-        v19->mStatus.mUnk_10 = v18;
+        v19->mStatus.mUnk_10 = 0;
         v19->mItemIndex = gItemManager->mItemCount;
         v16++;
         gItemManager->mItems[gItemManager->mItemCount] = v19;

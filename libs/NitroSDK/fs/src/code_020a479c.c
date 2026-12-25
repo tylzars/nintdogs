@@ -61,7 +61,6 @@ void InitFriendListScene(struct FriendListScene *scene) {
     void *nceData;
     NNSG2dBinaryFileHeader *palette;
     s32 row;
-    s32 layer;
     s32 record;
     s32 *count;
     struct FriendProfile *profile;
@@ -70,12 +69,7 @@ void InitFriendListScene(struct FriendListScene *scene) {
     s32 secondCell;
     s32 thirdCell;
     s16 rowX;
-    s32 zeroX;
-    s32 firstY;
-    s32 secondY;
-    s32 thirdY;
     s32 barCell;
-    s32 barY;
     s32 friendCount;
     s32 soundId;
     u16 cellIds[4];
@@ -97,24 +91,19 @@ void InitFriendListScene(struct FriendListScene *scene) {
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
     ResetTextBoxes();
-    row = 0;
-    layer = 0;
-    do {
-        FindOrCreateObjTextBox(layer, nceData, cellLayout, row + 0xc, layer);
-        row++;
-    } while (row < 6);
-    record = 0;
-    scene->mFriendCount = record;
+    for (row = 0; row < 6; row++) {
+        FindOrCreateObjTextBox(0, nceData, cellLayout, row + 0xc, 0);
+    }
+    scene->mFriendCount = 0;
     count = &scene->mFriendCount;
-    do {
+    for (record = 0; record < 0x32; record++) {
         profile = func_020cd9cc((s16) record);
         if (profile->mUnk_00.mUnk_00.mUnk_00 != 0 || profile->mUnk_00.mUnk_00.mUnk_04 != 0) {
             index = scene->mFriendCount;
             *count = *count + 1;
             scene->mFriendIndices[index] = record;
         }
-        record++;
-    } while (record < 0x32);
+    }
     if (gConsole->mPrevScene != 0x14) {
         *savedScroll = 0;
     }
@@ -130,30 +119,21 @@ void InitFriendListScene(struct FriendListScene *scene) {
         InitScrollList(&scene->mScrollList, func_020a5334, &barLayout, cellIds, 3, 6, 0x28, scene->mFriendCount,
                        *savedScroll);
     }
-    row = 0;
     scene->mBgScrollY = -0x80;
-    zeroX = 0;
-    firstY = 0;
-    secondY = 0;
-    thirdY = 0;
-    do {
+    for (row = 0; row < 4; row++) {
         if (scene->mFriendCount > row) {
             scene->mRowOffsetX[row] = -0x100 - row * 0x40;
         } else {
-            scene->mRowOffsetX[row] = zeroX;
+            scene->mRowOffsetX[row] = 0;
         }
         rowX = scene->mRowOffsetX[row];
-        func_02102df4(2, (u16) (row + 0xd), rowX, firstY);
-        func_02102df4(2, (u16) (row + 1), rowX, secondY);
-        func_02102df4(2, (u16) (row + 7), rowX, thirdY);
-        row++;
-    } while (row < 4);
-    barCell = 0;
-    barY = 0;
-    do {
-        func_02102df4(2, (u16) (barCell + 0x12), 0x100, barY);
-        barCell++;
-    } while (barCell < 9);
+        func_02102df4(2, (u16) (row + 0xd), rowX, 0);
+        func_02102df4(2, (u16) (row + 1), rowX, 0);
+        func_02102df4(2, (u16) (row + 7), rowX, 0);
+    }
+    for (barCell = 0; barCell < 9; barCell++) {
+        func_02102df4(2, (u16) (barCell + 0x12), 0x100, 0);
+    }
     func_020f97b8();
     func_020f9874();
     SetKeepTouchEnabled(FALSE);
@@ -197,14 +177,10 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
     s32 scaledFrames;
     s32 framesLeft;
     s32 row;
-    s32 zeroX;
     s32 unusedZero;
-    s32 secondY;
-    s32 thirdY;
     BOOL notArrived;
     BOOL arrived;
     s32 rowX;
-    s32 firstY;
     s32 clampedX;
     s16 offsetX;
     s32 isArrived;
@@ -214,9 +190,6 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
     s32 slot;
     s32 pressedSlot;
     s16 leaveX;
-    s32 leaveFirstY;
-    s32 leaveSecondY;
-    s32 leaveThirdY;
     s32 workValue;
     s32 workProduct;
     s32 pickedRow;
@@ -239,28 +212,24 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
             workValue = 0;
             row = 0;
             workProduct = 1;
-            zeroX = 0;
             unusedZero = 0;
-            secondY = 0;
-            thirdY = 0;
             notArrived = FALSE;
             arrived = TRUE;
             do {
                 rowX = scene->mRowOffsetX[row];
-                firstY = 0;
                 if (rowX < 0) {
                     scene->mRowOffsetX[row] = rowX + 0x10;
                 } else {
-                    scene->mRowOffsetX[row] = zeroX;
+                    scene->mRowOffsetX[row] = 0;
                 }
                 clampedX = scene->mRowOffsetX[row];
                 if (clampedX < -0x100) {
                     clampedX = -0x100;
                 }
                 offsetX = clampedX;
-                func_02102df4(2, (u16) (row + 0xd), offsetX, firstY);
-                func_02102df4(2, (u16) (row + 1), offsetX, secondY);
-                func_02102df4(2, (u16) (row + 7), offsetX, thirdY);
+                func_02102df4(2, (u16) (row + 0xd), offsetX, 0);
+                func_02102df4(2, (u16) (row + 1), offsetX, 0);
+                func_02102df4(2, (u16) (row + 7), offsetX, 0);
                 if (offsetX == 0) {
                     isArrived = arrived;
                 } else {
@@ -352,18 +321,13 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
             scene->mState = FRIEND_LIST_STATE_ROWS_OUT;
             return;
         case FRIEND_LIST_STATE_ROWS_OUT:
-            row = 0;
             scene->mRowOffsetX[0] = scene->mRowOffsetX[0] - 0x10;
             leaveX = scene->mRowOffsetX[0];
-            leaveFirstY = 0;
-            leaveSecondY = 0;
-            leaveThirdY = 0;
-            do {
-                func_02102df4(2, (u16) (row + 0xc), leaveX, leaveFirstY);
-                func_02102df4(2, (u16) row, leaveX, leaveSecondY);
-                func_02102df4(2, (u16) (row + 6), leaveX, leaveThirdY);
-                row++;
-            } while (row < 6);
+            for (row = 0; row < 6; row++) {
+                func_02102df4(2, (u16) (row + 0xc), leaveX, 0);
+                func_02102df4(2, (u16) row, leaveX, 0);
+                func_02102df4(2, (u16) (row + 6), leaveX, 0);
+            }
             OffsetFriendListScrollBar(-leaveX / 8);
             if (scene->mRowOffsetX[0] == -0x100) {
                 scene->mStateFrames = 0;

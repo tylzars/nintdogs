@@ -444,18 +444,16 @@ u16 *GetNpcMessageTagText(s32 tagId, s32 tagIndex) {
 
     text = NULL;
     info = data_02159e7c;
-    i = 0;
     entry = info->mUnk_20;
     flaggedIndex = -1;
-    do {
+    for (i = 0; i < 3; i++) {
         flags = entry->mUnk_00;
         if ((flags & 1) != 0 && (flags & 2) != 0) {
             flaggedIndex = i;
             break;
         }
-        i++;
         entry++;
-    } while (i < 3);
+    }
     v14 = tagId;
     switch (v14) {
         case 0x30002:

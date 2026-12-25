@@ -274,7 +274,6 @@ void func_020dc0fc(struct Unk0203b934_108 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
-    s32 v4;
 
     v1 = a0->mUnk_7c;
     if (a0->mUnk_78 == 0) {
@@ -292,14 +291,9 @@ void func_020dc0fc(struct Unk0203b934_108 *a0) {
             a0->mUnk_7a = func_020a6080(0, v1, 1);
             break;
         case 2:
-            v3 = 0;
-            a0->mUnk_7a = v3;
-            if (func_020a6d60(v1) > 0) {
-                v4 = 0;
-                do {
-                    func_020a6080(v4, v1, 2);
-                    v3++;
-                } while (v3 < func_020a6d60(v1));
+            a0->mUnk_7a = 0;
+            for (v3 = 0; v3 < func_020a6d60(v1); v3++) {
+                func_020a6080(0, v1, 2);
             }
             break;
         case 3:

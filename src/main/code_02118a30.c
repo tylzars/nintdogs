@@ -978,9 +978,8 @@ void func_02118ecc(void *a0, s32 *a1, s32 a2, s32 a3, s32 a4) {
     v9->mWork = func_020038a8(a1, 0x1e8);
     v2 = v9->mWork;
     if (a0 != 0) {
-        v3 = 0;
         v4 = &v9->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo;
-        do {
+        for (v3 = 0; v3 < 6; v3++) {
             v7 = data_0214a370[v3];
             b4[0] = 0;
             b4[1] = 0;
@@ -989,8 +988,7 @@ void func_02118ecc(void *a0, s32 *a1, s32 a2, s32 a3, s32 a4) {
             snprintf(b4, 0x10, v7);
             (&v2->mUnk_04)[v3] = NNS_G3dGetResDictIdxByName(v4, b4);
             func_020ca7d8(a0, (s16) (&v2->mUnk_04)[v3], func_021181ac);
-            v3++;
-        } while (v3 < 6);
+        }
     }
     v8 = v1;
     v2->mUnk_1e4 = &data_0214a388[a4];
@@ -1015,7 +1013,6 @@ void func_02118dd0(struct ItemObject *a0) {
     s32 v1;
     struct Unk0210c79c *v2;
     s32 v3;
-    s32 v4;
     struct ItemObject *v9;
     struct ItemObject *v10;
 
@@ -1028,12 +1025,9 @@ void func_02118dd0(struct ItemObject *a0) {
         case 2:
             v10 = a0;
             v2 = v10->mWork;
-            v3 = 0;
-            v4 = 0;
-            do {
-                v2->mUnk_1c[v3] = v4;
-                v3++;
-            } while (v3 < 6);
+            for (v3 = 0; v3 < 6; v3++) {
+                v2->mUnk_1c[v3] = 0;
+            }
             func_020a7470(a0);
             return;
         case 3:

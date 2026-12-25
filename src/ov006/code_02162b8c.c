@@ -212,7 +212,6 @@ void func_ov006_02163050(void) {
     s32 v8;
     s32 v7;
     struct Unk0203b934_108 *v9;
-    s32 v14;
     void *v15;
     struct Unk02159e78B *v16;
     struct Unkov006_02164264 *v17;
@@ -252,9 +251,7 @@ void func_ov006_02163050(void) {
             }
         }
     }
-    v4 = 0;
-    v14 = 0;
-    do {
+    for (v4 = 0; v4 < 3; v4++) {
         v15 = func_01ffdb08((s16) v4);
         if (v15 != 0) {
             func_02027658(v15, &b32);
@@ -263,14 +260,13 @@ void func_ov006_02163050(void) {
             v17 = data_ov006_02164264;
             v18 = b32.z * 0x64 / v16->mUnk_0c + 0x60;
             b16.mVisible = 1;
-            b16.mShiftX = v14;
-            b16.mShiftY = v14;
+            b16.mShiftX = 0;
+            b16.mShiftY = 0;
             b16.mPriority = 1;
             b16.mOffsetY = v18;
-            func_020fbe04(v17->mUnk_15c, v17->mUnk_158, gConsole->mSubOamBuffer, &b16, v14, 0x28);
+            func_020fbe04(v17->mUnk_15c, v17->mUnk_158, gConsole->mSubOamBuffer, &b16, 0, 0x28);
         }
-        v4++;
-    } while (v4 < 3);
+    }
     if (data_02159e74->mUnk_00 != 0 && (v19 = data_ov006_02164264->mUnk_00 - 1) >= 0) {
         do {
             for (v20 = 0; v20 < 2; v20++) {
@@ -299,11 +295,7 @@ void func_ov006_02163050(void) {
             v19--;
         } while (v19 >= 0);
     }
-    v28 = data_ov006_02164264->mUnk_00 - 1;
-    if (v28 < 0) {
-        return;
-    }
-    do {
+    for (v28 = data_ov006_02164264->mUnk_00 - 1; v28 >= 0; v28--) {
         if (v28 == v2) {
             v30 = ((data_ov006_02164264->mUnk_2a[v28] >> 4) & 1) == 0;
             b16.mVisible = v30;
@@ -317,8 +309,7 @@ void func_ov006_02163050(void) {
         b16.mShiftY = 0;
         b16.mPriority = 1;
         func_020fbe04(v31->mUnk_15c, v31->mUnk_158, gConsole->mSubOamBuffer, &b16, 0, v31->mUnk_106[v28]);
-        v28--;
-    } while (v28 >= 0);
+    }
 }
 
 void func_ov006_02162ef8(void) {

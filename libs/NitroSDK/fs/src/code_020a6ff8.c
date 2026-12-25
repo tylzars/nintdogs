@@ -283,14 +283,12 @@ s32 func_020a742c(struct ItemObject *a0, s32 a1, s32 a2, s32 a3) {
 }
 
 void func_020a7400(struct ItemObject *a0) {
-    s32 v1;
     if (a0->mNextState == a0->mStatus.mState) {
         a0->mNextState = 0;
         a0->mStatus.mNextHolderIndex = -1;
         a0->mStatus.mNextSecondHolderIndex = -1;
     }
-    v1 = 0;
-    a0->mStatus.mPlacedFrames = v1;
+    a0->mStatus.mPlacedFrames = 0;
 }
 
 s32 func_020a73dc(struct ItemObject *a0) {
@@ -383,13 +381,11 @@ s32 func_020a71f0(void *a0, struct ItemObject *a1) {
 
     v1 = 0;
     v2 = func_02028120(a0);
-    v3 = 0;
-    do {
+    for (v3 = 0; v3 < 4; v3++) {
         if (v2 > data_0212c170[a1->mStatus.mKind].mUnk_00[v3]) {
             v1 += 1 << v3;
         }
-        v3++;
-    } while (v3 < 4);
+    }
     return v1;
 }
 
@@ -456,7 +452,6 @@ void func_020a6ff8(struct Unk02159e0c *a0, void (*a1)()) {
     s16 v6;
     s32 v3;
     s16 v4;
-    s16 v8;
     struct ItemObject *v9;
 
     v2 = a1;
@@ -472,12 +467,11 @@ void func_020a6ff8(struct Unk02159e0c *a0, void (*a1)()) {
     while (a0->mUnk_1a8[v4].mUnk_00 != 0x5e) {
         v4++;
     }
-    v8 = 0;
     for (v6 = 0; v6 < v3; v6++) {
         v9 = a0->mUnk_1a8[v6].mUnk_08;
         v2(v9, a0->mUnk_28);
         func_020a78ac(v9, a0->mUnk_1a8[v4 + v6].mUnk_08);
-        v9->mStatus.mUnk_10 = v8;
+        v9->mStatus.mUnk_10 = 0;
         v9->mItemIndex = gItemManager->mItemCount;
         gItemManager->mItems[gItemManager->mItemCount] = v9;
         gItemManager->mItemCount++;

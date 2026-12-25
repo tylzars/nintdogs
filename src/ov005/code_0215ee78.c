@@ -5,9 +5,8 @@
 void func_ov005_0215ee78(s32 a0) {
     s16 v1;
 
-    v1 = 0;
     data_ov005_02165fa0->mUnk_70 = a0;
-    do {
+    for (v1 = 0; v1 < 6; v1++) {
         if ((a0 & (1 << v1)) != 0) {
             switch (v1) {
                 case 0:
@@ -26,8 +25,7 @@ void func_ov005_0215ee78(s32 a0) {
                     break;
             }
         }
-        v1++;
-    } while (v1 < 6);
+    }
 }
 
 struct Unkov005_02165fa0B *data_ov005_02165fa0;

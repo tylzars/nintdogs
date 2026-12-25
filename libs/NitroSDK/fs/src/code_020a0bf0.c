@@ -96,7 +96,6 @@ s32 GetScrollListRowAtKnob(struct ScrollList *list, s32 knobY) {
 
 BOOL AdvanceScrollListShift(struct ScrollList *list) {
     s32 slot;
-    s32 shiftX;
     s32 cellIndex;
     s32 done;
 
@@ -109,19 +108,10 @@ BOOL AdvanceScrollListShift(struct ScrollList *list) {
     } else if (list->mScrollGoal > list->mScroll) {
         list->mShiftY = -list->mShiftY;
     }
-    slot = 0;
-    if (list->mSlotCount > 0) {
-        shiftX = 0;
-        do {
-            cellIndex = 0;
-            if (list->mRowCellCount > 0) {
-                do {
-                    func_02102ecc(2, (u16) (slot + list->mRowCells[cellIndex]), shiftX, list->mShiftY);
-                    cellIndex++;
-                } while (cellIndex < list->mRowCellCount);
-            }
-            slot++;
-        } while (slot < list->mSlotCount);
+    for (slot = 0; slot < list->mSlotCount; slot++) {
+        for (cellIndex = 0; cellIndex < list->mRowCellCount; cellIndex++) {
+            func_02102ecc(2, (u16) (slot + list->mRowCells[cellIndex]), 0, list->mShiftY);
+        }
     }
     return done;
 }

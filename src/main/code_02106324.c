@@ -88,24 +88,15 @@ void InitHomeScene(struct HomeScene *homeScene) {
     struct Console *system;
     s32 count;
     s32 *hasDog;
-    s32 zero;
     s32 v13;
     Unk02085d14 *v11;
     struct Unk020fbde0 *v12;
     struct Unk02085ce8 *v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
     s32 v18;
-    s32 v20;
-    s32 v21;
-    s32 v22;
     void *v23;
     void *v24;
     struct Unk020cf098 *v25;
     s32 v26;
-    s32 v28;
-    s32 v29;
     s32 v30;
     struct TouchButton *v27;
     void *v31;
@@ -137,18 +128,15 @@ void InitHomeScene(struct HomeScene *homeScene) {
     }
     LoadConsoleSubBg(0x1b, "/fs_home_bg.NCLR", "/fs_home_bg.NCGR", "", "/fs_home_bg.NSCR");
     func_02102608(2, 2);
-    count = 0;
-    homeScene->mStateFrames = count;
-    homeScene->mScrolling = count;
-    homeScene->mScrollResetPending = count;
+    homeScene->mStateFrames = 0;
+    homeScene->mScrolling = 0;
+    homeScene->mScrollResetPending = 0;
     hasDog = homeScene->mHasDog;
-    zero = 0;
-    do {
-        count++;
-        *hasDog = zero;
+    for (count = 0; count < 3; count++) {
+        *hasDog = 0;
         hasDog++;
-    } while (count < 3);
-    unlock->mResult = zero;
+    }
+    unlock->mResult = 0;
     unlock->mUnlockLevel = func_020ce6b4();
     homeScene->mWindowResetPending = 1;
     InitHomeButtons(homeScene);
@@ -156,34 +144,24 @@ void InitHomeScene(struct HomeScene *homeScene) {
     v11 = func_021032b0(2);
     v12 = func_021032d0(2);
     v14 = func_02103290(2);
-    v13 = 0;
-    v15 = 0;
-    v16 = 0;
-    v17 = 0;
-    do {
-        v18 = FindOrCreateObjTextBox(v15, v11, v12, v13 + 0x17, gConsole->mUnk_4844);
-        FillObjTextBox(v18, v16);
-        SetObjTextBoxPalette(v17, v18, 0xe);
-        v13++;
-    } while (v13 < 3);
-    v13 = 0;
-    v20 = 0;
-    v21 = 0;
-    v22 = 0;
-    do {
+    for (v13 = 0; v13 < 3; v13++) {
+        v18 = FindOrCreateObjTextBox(0, v11, v12, v13 + 0x17, gConsole->mUnk_4844);
+        FillObjTextBox(v18, 0);
+        SetObjTextBoxPalette(0, v18, 0xe);
+    }
+    for (v13 = 0; v13 < 3; v13++) {
         v23 = func_01ffdb08((s16) v13);
         if (v23 != 0 && (v24 = func_020280e4(v23)) != 0) {
             v25 = func_0202816c(v23);
             if (v25->mUnk_640.mUnk_00 == 0xffff && v25->mUnk_640.mUnk_04 == 0xffff) {
-                PrintTextBox(v22, v14, v13 + 0x17, v13 + 3, v24);
+                PrintTextBox(0, v14, v13 + 0x17, v13 + 3, v24);
             } else if (func_020d0298(v25) != 0) {
-                PrintTextBox(v21, v14, v13 + 0x17, v13, v24);
+                PrintTextBox(0, v14, v13 + 0x17, v13, v24);
             } else {
-                PrintTextBox(v20, v14, v13 + 0x17, v13 + 6, v24);
+                PrintTextBox(0, v14, v13 + 0x17, v13 + 6, v24);
             }
         }
-        v13++;
-    } while (v13 < 3);
+    }
     InitSlide(&homeScene->mFirstDogSlide, 2, gFirstDogSlideCells, 3, 0x132, 0x98, 0x10);
     InitSlide(&homeScene->mSecondDogSlide, 2, gSecondDogSlideCells, 4, -0x32, 0x98, 0x10);
     InitSlide(&homeScene->mThirdDogSlide, 2, gThirdDogSlideCells, 5, 0x132, 0x4b, 0x10);
@@ -203,11 +181,8 @@ void InitHomeScene(struct HomeScene *homeScene) {
     func_02102c14(2, 9, 1);
     func_02102c14(2, 0xa, 0);
     ShowHomeDogCells(homeScene);
-    v26 = 0;
     v27 = homeScene->mUnk_180;
-    v28 = 0;
-    v29 = 0;
-    do {
+    for (v26 = 0; v26 < 3; v26++) {
         v30 = 0;
         v31 = func_01ffdb08((s16) v26);
         if (v31 != 0) {
@@ -221,14 +196,13 @@ void InitHomeScene(struct HomeScene *homeScene) {
             }
         }
         if (v30 != 0) {
-            func_02102c14(2, (u16) (v26 + 0x1a), v29);
+            func_02102c14(2, (u16) (v26 + 0x1a), 0);
         } else {
             HideButton(v27);
-            func_02102c14(2, (u16) (v26 + 0x17), v28);
+            func_02102c14(2, (u16) (v26 + 0x17), 0);
         }
-        v26++;
         v27++;
-    } while (v26 < 3);
+    }
     ResetKeepButtons();
     HideMoneyCounter();
     if (gConsole->mMode != 0) {
@@ -261,26 +235,18 @@ void InitHomeScene(struct HomeScene *homeScene) {
 
 void ShowHomeDogCells(struct HomeScene *home) {
     s32 slot;
-    s32 hideDogCells;
-    s32 noDog;
-    s32 hideNoDogCells;
 
-    slot = 0;
-    hideDogCells = 0;
-    noDog = 0;
-    hideNoDogCells = 0;
-    do {
+    for (slot = 0; slot < 3; slot++) {
         if (func_01ffdb08((s16) slot) != 0) {
             func_02102bc0(2, gDogCellLists[slot], 1);
-            func_02102bc0(2, gNoDogCellLists[slot], hideNoDogCells);
+            func_02102bc0(2, gNoDogCellLists[slot], 0);
             home->mHasDog[slot] = 1;
         } else {
-            func_02102bc0(2, gDogCellLists[slot], hideDogCells);
+            func_02102bc0(2, gDogCellLists[slot], 0);
             func_02102bc0(2, gNoDogCellLists[slot], 1);
-            home->mHasDog[slot] = noDog;
+            home->mHasDog[slot] = 0;
         }
-        slot++;
-    } while (slot < 3);
+    }
 }
 
 void UpdateSelectedDogMarks(s32 firstCell) {
@@ -288,26 +254,20 @@ void UpdateSelectedDogMarks(s32 firstCell) {
     s32 selected;
     s32 index;
     s32 *flags;
-    s32 zero;
     s32 slot;
     s32 selectedFlags[3];
 
     cell = firstCell;
     selected = func_020a5d54();
-    index = 0;
     flags = selectedFlags;
-    zero = 0;
-    do {
-        flags[index] = zero;
-        index++;
-    } while (index < 3);
+    for (index = 0; index < 3; index++) {
+        flags[index] = 0;
+    }
     if (selected >= 0 && selected < 3) {
         flags[selected] = 1;
     }
-    slot = 0;
-    do {
+    for (slot = 0; slot < 3; slot++) {
         func_02102c14(2, (u16) cell, selectedFlags[slot]);
-        slot++;
         cell++;
-    } while (slot < 3);
+    }
 }

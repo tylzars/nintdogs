@@ -430,24 +430,21 @@ void func_0208e664(void) {
         return;
     }
     v2 = &v1->mUnk_12;
-    v3 = 0;
-    do {
+    for (v3 = 0; v3 < 3; v3++) {
         v4 = (&v1->mUnk_12)[v3];
         NNS_SndPlayerReadVariable(&v1->mUnk_00, v3, v2);
         v5 = (&v1->mUnk_12)[v3];
         if (v4 != v5 && v5 > 0 && (v6 = func_01ffdb08(v3)) != 0) {
             func_0209150c(v6, (&v1->mUnk_12)[v3] + 0x3d);
         }
-        v3++;
         v2++;
-    } while (v3 < 3);
+    }
 }
 
 void func_0208e564(void *a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
     struct Unk02154350 *v2;
     s16 v4;
-    s32 v5;
     u32 v6;
     s32 v3;
     s32 v7;
@@ -460,9 +457,7 @@ void func_0208e564(void *a0, s32 a1, s32 a2, s32 a3) {
         return;
     }
     v3 = a2 << 0xc;
-    v4 = 0;
-    v5 = 0;
-    do {
+    for (v4 = 0; v4 < 0x10; v4++) {
         v6 = (u16) (1 << v4);
         v7 = v2->mUnk_5c[v4] >> 0xc;
         if ((a1 & v6) != 0) {
@@ -470,7 +465,7 @@ void func_0208e564(void *a0, s32 a1, s32 a2, s32 a3) {
                 NNS_SndPlayerSetTrackVolume(a0, v6, a2);
                 v2->mUnk_5c[v4] = v3;
                 v2->mUnk_fc = v2->mUnk_fc & ~v6;
-                v2->mUnk_9c[v4] = v5;
+                v2->mUnk_9c[v4] = 0;
                 NNS_SndPlayerSetTrackVolume(a0, v6, a2);
             } else {
                 v8 = v1;
@@ -479,8 +474,7 @@ void func_0208e564(void *a0, s32 a1, s32 a2, s32 a3) {
                 v2->mUnk_dc[v4] = a2;
             }
         }
-        v4++;
-    } while (v4 < 0x10);
+    }
 }
 
 void func_0208e408(void) {

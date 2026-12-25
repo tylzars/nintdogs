@@ -93,8 +93,7 @@ void func_020e6568(struct Unk020d9b88 *a0, s32 a1) {
             break;
     }
     v7 = a0->mUnk_18;
-    v8 = 0;
-    do {
+    for (v8 = 0; v8 < 4; v8++) {
         if (v8 > 0) {
             v7->mUnk_00 = v8;
             v7->mUnk_04 = v1;
@@ -110,9 +109,8 @@ void func_020e6568(struct Unk020d9b88 *a0, s32 a1) {
             }
             v1 -= v11;
         }
-        v8++;
         v7++;
-    } while (v8 < 4);
+    }
 }
 
 static inline void func_020e6438_inline(struct DsFreeTrick *a0) {

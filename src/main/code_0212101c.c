@@ -145,7 +145,6 @@ void InitOptionBirthScene(struct OptionBirthScene *sceneArg) {
     struct OptionBirthScene *sceneCopy;
     s32 field;
     s32 *savedChoice;
-    s32 zero;
     s32 direction;
     NNSG2dBinaryFileHeader *buttonRects;
     s32 boxIndex;
@@ -155,31 +154,22 @@ void InitOptionBirthScene(struct OptionBirthScene *sceneArg) {
     NNSG2dBinaryFileHeader *buttonPalette;
     const u8 *boxId;
     const u8 *labelId;
-    s32 zero1;
-    s32 zero2;
-    s32 zero3;
     s32 cellIndex;
-    s32 hidden;
 
     scene = sceneArg;
     sceneCopy = scene;
-    field = 0;
-    sceneCopy->mRepeatTimer = field;
-    sceneCopy->mState = field;
+    sceneCopy->mRepeatTimer = 0;
+    sceneCopy->mState = 0;
     sceneCopy->mNextState = sceneCopy->mState;
     sceneCopy->mSlideY = 0x64000;
-    sceneCopy->mBlendLevel = field;
+    sceneCopy->mBlendLevel = 0;
     sceneCopy->mArrowOffsetY = 0x1e000;
     savedChoice = &sceneCopy->mSavedChoice;
-    zero = 0;
-    do {
-        direction = 0;
-        do {
-            scene->mArrowPressed[field][direction] = zero;
-            direction++;
-        } while (direction < 2);
-        field++;
-    } while (field < 2);
+    for (field = 0; field < 2; field++) {
+        for (direction = 0; direction < 2; direction++) {
+            scene->mArrowPressed[field][direction] = 0;
+        }
+    }
     func_020cf170(&scene->mProfile);
     *savedChoice = -2;
     func_020ff1b4(0x15);
@@ -193,20 +183,15 @@ void InitOptionBirthScene(struct OptionBirthScene *sceneArg) {
     func_0210334c(2, buttonImages);
     func_021032f0(2, buttonPalette);
     ResetTextBoxes();
-    boxIndex = 0;
     boxId = gOptionBirthBoxIds;
     labelId = gOptionBirthLabelIds;
-    zero1 = 0;
-    zero2 = 0;
-    zero3 = 0;
-    do {
-        FindOrCreateObjTextBox(zero1, buttonImages, buttonLayout, *boxId, zero1);
-        ClearTextBoxByKey(zero2, *boxId);
-        PrintTextBox(zero3, labelLayout, *boxId, *labelId, func_020cbbe8(data_02159e30->mUnk_30, 0xc9, boxIndex));
+    for (boxIndex = 0; boxIndex < 2; boxIndex++) {
+        FindOrCreateObjTextBox(0, buttonImages, buttonLayout, *boxId, 0);
+        ClearTextBoxByKey(0, *boxId);
+        PrintTextBox(0, labelLayout, *boxId, *labelId, func_020cbbe8(data_02159e30->mUnk_30, 0xc9, boxIndex));
         boxId++;
         labelId++;
-        boxIndex++;
-    } while (boxIndex < 2);
+    }
     FindOrCreateObjTextBox(0, buttonImages, buttonLayout, 0x1e, 0);
     FindOrCreateObjTextBox(0, buttonImages, buttonLayout, 0x1f, 0);
     ClearTextBoxByKey(0, 0x1e);
@@ -217,12 +202,9 @@ void InitOptionBirthScene(struct OptionBirthScene *sceneArg) {
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
     LoadConsoleSubBg(0x15, "/fs_optionBirth_bg.NCLR", "/fs_optionBirth_bg.NCGR", "/fs_optionBirth_bg.NSCR",
                      "/fs_option_bg.NSCR");
-    cellIndex = 0;
-    hidden = 0;
-    do {
-        func_02102c14(2, (u16) cellIndex, hidden);
-        cellIndex++;
-    } while (cellIndex < 0x20);
+    for (cellIndex = 0; cellIndex < 0x20; cellIndex++) {
+        func_02102c14(2, (u16) cellIndex, 0);
+    }
     func_020f97b8();
     DrawOptionBirthScene(scene);
     func_0208ff8c(0x33);

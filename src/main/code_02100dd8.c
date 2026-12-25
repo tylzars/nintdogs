@@ -363,7 +363,6 @@ void func_021018d0(struct Unk021018d0Y *a0) {
     struct Unk0210165cZ *v15;
     s32 v6;
     struct TouchButton *v7;
-    s32 v8;
     s16 v9;
     s16 v10;
     s16 v11;
@@ -391,9 +390,8 @@ void func_021018d0(struct Unk021018d0Y *a0) {
     LoadConsoleSubBg(0xf, "/ht_dogSelect_bg_00.NCLR", "/ht_dogSelect_bg_00.NCGR", "", "/ht_dogSelect_bg_00.NSCR");
     v6 = 0;
     v7 = a0->mUnk_04;
-    v8 = 0;
     do {
-        InitButton(v7, 2, (u16) v6, 1, v8, 1, v8, v8, v8, 0xa, 0xa);
+        InitButton(v7, 2, (u16) v6, 1, 0, 1, 0, 0, 0, 0xa, 0xa);
         v6++;
         v7++;
     } while (v6 < 3);
@@ -438,14 +436,12 @@ void func_02101844(struct Unk021018d0Y *a0) {
         return;
     }
     v2 = a0->mUnk_04;
-    v3 = 0;
-    do {
+    for (v3 = 0; v3 < 3; v3++) {
         if (UpdateButton(v2) != 0 && func_01ffdb08((s16) v3) != 0) {
             v1->mUnk_04 = v3;
         }
-        v3++;
         v2++;
-    } while (v3 < 3);
+    }
 }
 
 void func_02101840(void) {}
@@ -534,9 +530,8 @@ s32 func_0210157c(struct Unk0210165cZ *a0) {
     s32 v3;
 
     v1 = 0;
-    v2 = 0;
     v3 = -1;
-    do {
+    for (v2 = 0; v2 < 3; v2++) {
         if (func_01ffdb08(v2) != 0) {
             if (v3 < 0) {
                 v1 = 1;
@@ -545,8 +540,7 @@ s32 func_0210157c(struct Unk0210165cZ *a0) {
                 v1 = 0;
             }
         }
-        v2++;
-    } while (v2 < 3);
+    }
     if (v1 != 0 && v3 >= 0) {
         a0->mUnk_04 = v3;
     }
@@ -675,10 +669,9 @@ void func_021010b8(struct Unk020ffcb4 *a0, s32 a1) {
 
     v1 = a0->mUnk_2c.mScroll;
     v2 = 0;
-    v3 = 0;
     v4 = &a0->mUnk_94[v1] - 1;
     v5 = -1;
-    do {
+    for (v3 = 0; v3 < 5; v3++) {
         v7 = (v1 - 1) + v3;
         if (v7 >= 0 && v7 < a0->mUnk_04) {
             v2 = v4;
@@ -687,9 +680,8 @@ void func_021010b8(struct Unk020ffcb4 *a0, s32 a1) {
                 break;
             }
         }
-        v3++;
         v4++;
-    } while (v3 < 5);
+    }
     if (v5 == -1) {
         return;
     }
@@ -761,14 +753,10 @@ s32 func_02100dd8(struct Unk020ffcb4 *a0, s32 a1) {
                 v14 = v2 + 1;
                 v15 = v3->mCount;
                 if (v15 <= v14) {
-                    v16 = 0;
-                    if (a0->mUnk_00 > 0) {
-                        do {
-                            if (v3->mId != a0->mUnk_954[func_0209a094(v16)]) {
-                                func_02103240(2, a1 + data_02131654[v16], func_02103268(2, 0x2a));
-                            }
-                            v16++;
-                        } while (v16 < a0->mUnk_00);
+                    for (v16 = 0; v16 < a0->mUnk_00; v16++) {
+                        if (v3->mId != a0->mUnk_954[func_0209a094(v16)]) {
+                            func_02103240(2, a1 + data_02131654[v16], func_02103268(2, 0x2a));
+                        }
                     }
                 }
                 if (v6 != -1) {

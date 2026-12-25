@@ -136,17 +136,15 @@ void UpdateConsoleSceneAndSubLayers(void) {
         QueueConsoleSubUploads((struct Unk020edfdc *) gConsole->mLayers);
         layer2 = &((struct Unk020edfdc *) gConsole->mLayers)->mUnk_528;
         icon = (struct IconSlot *) ((u8 *) layer2 + 0x48);
-        i = 0;
-        do {
+        for (i = 0; i < 0x12; i++) {
             if (icon->mTransferPending != 0) {
                 icon->mTransferPending = 0;
                 NNS_GfdRegisterNewVramTransferTask(0x23, (icon->mCharIndex << 7) + gConsole->mUnk_4844, icon->mChars,
                                                    icon->mCharSize);
                 NNS_GfdRegisterNewVramTransferTask(0x1e, icon->mPaletteIndex << 5, icon->mPalette, 0x20);
             }
-            i++;
             icon++;
-        } while (i < 0x12);
+        }
         QueueObjTextBoxUploads(0);
         QueueBgTextBoxUploads();
     }

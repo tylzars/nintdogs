@@ -78,17 +78,9 @@ void func_020fee80(struct Unk020fec8c *a0) {
     void *v5;
     NNSG2dBinaryFileHeader *v6;
     s32 v7;
-    s32 v8;
     s32 v9;
-    s32 v10;
     s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
     u16 v17;
-    s32 v18;
     s32 v19;
     u16 *v20;
 
@@ -108,34 +100,22 @@ void func_020fee80(struct Unk020fec8c *a0) {
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 5;
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     LoadConsoleSubBg(0xa, "/item_group_bg.NCLR", "/item_group_bg.NCGR", "", "/item_group_bg.NSCR");
-    v7 = 0;
-    v8 = 0;
-    do {
-        func_02102c14(2, (u16) (v7 + 0xe), v8);
-        v7++;
-    } while (v7 < 7);
+    for (v7 = 0; v7 < 7; v7++) {
+        func_02102c14(2, (u16) (v7 + 0xe), 0);
+    }
     SetConsoleMessageFile(2, 0, 3);
     ResetTextBoxes();
-    v9 = 0;
-    v10 = 0;
     v11 = 0;
-    v12 = 0;
-    v13 = 0;
-    v14 = 0;
-    v15 = 0xfa0;
-    v16 = 0xe;
-    do {
+    for (v9 = 0; v9 < 7; v9++) {
         v17 = v9;
-        v18 = 0;
-        v19 = FindOrCreateObjTextBox(v18, v5, v3, v17, v18);
-        v20 = CopyConsoleMessage(2, v12, v15, v9);
-        FillObjTextBox(v19, v13);
-        SetObjTextBoxPalette(v14, v19, v16);
+        v19 = FindOrCreateObjTextBox(0, v5, v3, v17, 0);
+        v20 = CopyConsoleMessage(2, 0, 0xfa0, v9);
+        FillObjTextBox(v19, 0);
+        SetObjTextBoxPalette(0, v19, 0xe);
         if (v20 != 0) {
-            PrintTextBox(v10, v4, v17, v17, v20);
+            PrintTextBox(0, v4, v17, v17, v20);
         }
-        v9++;
-    } while (v9 < 7);
+    }
     v1->mUnk_0c = -1;
     ResetKeepButtons();
     SetKeepTouchEnabled(0);

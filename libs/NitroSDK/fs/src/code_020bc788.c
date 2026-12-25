@@ -223,25 +223,21 @@ s32 func_020bcaf0(struct Unk020bcfb0 *a0, s32 a1, s32 a2) {
     u8 b20[16];
 
     v1 = 0;
-    i = 0;
-    if (a0->mUnk_00 > 0) {
-        do {
-            if (a0->mUnk_0c[i] != 1) {
-                b8.x = 0;
-                b8.y = 0;
-                b8.z = 0;
-                v3 = a0->mUnk_04;
-                v2 = (Vec3 *) b20;
-                v2->x = 0;
-                v2->y = 0;
-                v2->z = 0;
-                if (func_020b1bec(&v3[i], a1, a2, &b8, v2) != 0) {
-                    VEC_Add(&a0->mUnk_04[i], &b8, &a0->mUnk_04[i]);
-                    v1 = 1;
-                }
+    for (i = 0; i < a0->mUnk_00; i++) {
+        if (a0->mUnk_0c[i] != 1) {
+            b8.x = 0;
+            b8.y = 0;
+            b8.z = 0;
+            v3 = a0->mUnk_04;
+            v2 = (Vec3 *) b20;
+            v2->x = 0;
+            v2->y = 0;
+            v2->z = 0;
+            if (func_020b1bec(&v3[i], a1, a2, &b8, v2) != 0) {
+                VEC_Add(&a0->mUnk_04[i], &b8, &a0->mUnk_04[i]);
+                v1 = 1;
             }
-            i++;
-        } while (i < a0->mUnk_00);
+        }
     }
     return v1;
 }

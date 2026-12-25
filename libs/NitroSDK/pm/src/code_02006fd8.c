@@ -148,29 +148,25 @@ void func_02007c78(struct Unk0214d758 *a0, s32 a1) {
 
 void func_02007c18(struct Unk0214d758 *a0, s32 a1) {
     s32 v1;
-    s32 v2;
 
-    v1 = 0;
-    a0->mUnk_00 = v1;
-    a0->mUnk_02 = v1;
-    a0->mUnk_04 = v1;
-    a0->mUnk_06 = v1;
-    a0->mUnk_08 = v1;
+    a0->mUnk_00 = 0;
+    a0->mUnk_02 = 0;
+    a0->mUnk_04 = 0;
+    a0->mUnk_06 = 0;
+    a0->mUnk_08 = 0;
     a0->mUnk_0a = a1;
     a0->mUnk_0c = 0;
     a0->mUnk_10 = 0;
     a0->mUnk_14 = 0;
-    a0->mUnk_18 = v1;
-    a0->mUnk_1c = v1;
-    a0->mUnk_1e = v1;
-    a0->mUnk_20 = v1;
-    a0->mUnk_22 = v1;
-    v2 = 0;
-    do {
-        a0->mUnk_24[v1] = v2;
-        a0->mUnk_1a4[v1] = v2;
-        v1++;
-    } while (v1 < 0xc0);
+    a0->mUnk_18 = 0;
+    a0->mUnk_1c = 0;
+    a0->mUnk_1e = 0;
+    a0->mUnk_20 = 0;
+    a0->mUnk_22 = 0;
+    for (v1 = 0; v1 < 0xc0; v1++) {
+        a0->mUnk_24[v1] = 0;
+        a0->mUnk_1a4[v1] = 0;
+    }
 }
 
 void func_02007c00(void) {
@@ -295,7 +291,6 @@ static inline void func_02007614_inline2(s32 a0, s32 a1) {
 
 void func_0200776c(struct Unk0214d758 *a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
-    s32 v2;
 
     a0->mUnk_00 = 1;
     a0->mUnk_04 = 1;
@@ -319,20 +314,16 @@ void func_0200776c(struct Unk0214d758 *a0, s32 a1, s32 a2, s32 a3) {
     a0->mUnk_18 = 0xff000;
     a0->mUnk_1c = a1;
     a0->mUnk_1e = a2;
-    v1 = 0;
-    a0->mUnk_20 = v1;
-    a0->mUnk_22 = v1;
-    v2 = 0;
-    do {
-        a0->mUnk_24[v1] = v2;
-        a0->mUnk_1a4[v1] = v2;
-        v1++;
-    } while (v1 < 0xc0);
+    a0->mUnk_20 = 0;
+    a0->mUnk_22 = 0;
+    for (v1 = 0; v1 < 0xc0; v1++) {
+        a0->mUnk_24[v1] = 0;
+        a0->mUnk_1a4[v1] = 0;
+    }
 }
 
 void func_02007614(struct Unk0214d758 *a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
-    s32 v2;
 
     a0->mUnk_00 = 1;
     a0->mUnk_04 = 1;
@@ -348,8 +339,7 @@ void func_02007614(struct Unk0214d758 *a0, s32 a1, s32 a2, s32 a3) {
             a0->mUnk_24[v1] = 0;
             a0->mUnk_1a4[v1] = 0xff;
         }
-        v2 = 0;
-        a0->mUnk_20 = v2;
+        a0->mUnk_20 = 0;
         a0->mUnk_22 = 0xc0;
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x2000;
         func_02007614_inline(8, 1);
@@ -357,7 +347,7 @@ void func_02007614(struct Unk0214d758 *a0, s32 a1, s32 a2, s32 a3) {
         reg_G2S_DB_WINOUT = (reg_G2S_DB_WINOUT & ~0x3f) | 0x17;
         reg_G2S_DB_WIN0H = 0xff;
         reg_G2S_DB_WIN0V = 0xc0;
-        G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, func_02007d78_inline(), v2);
+        G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, func_02007d78_inline(), 0);
         a0->mUnk_10 = func_02007c78;
         a0->mUnk_14 = func_02007d14;
     }

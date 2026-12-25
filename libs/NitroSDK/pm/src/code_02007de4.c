@@ -1992,17 +1992,13 @@ void func_0200dec0(struct DogObject *a0) {
 void func_0200ddd8(struct DogObject *a0) {
     s16 v1;
 
-    v1 = 0;
-    if (data_0214da7c->mUnk_20[11].mUnk_02 > 0) {
-        do {
-            if (func_0200c488(0xb, v1) != 0) {
-                func_02035fcc(a0, (s16) (v1 + 0xd));
-                if (PickRandomBelow_inline(5) == 0) {
-                    break;
-                }
+    for (v1 = 0; v1 < data_0214da7c->mUnk_20[11].mUnk_02; v1++) {
+        if (func_0200c488(0xb, v1) != 0) {
+            func_02035fcc(a0, (s16) (v1 + 0xd));
+            if (PickRandomBelow_inline(5) == 0) {
+                break;
             }
-            v1++;
-        } while (v1 < data_0214da7c->mUnk_20[11].mUnk_02);
+        }
     }
     if (func_02036164(a0) != 0) {
         func_0202f6e8(a0);

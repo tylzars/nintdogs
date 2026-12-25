@@ -16,10 +16,8 @@ void LockResource(u32 lockId, u32 target) {
             OS_Terminate();
         }
     } else {
-        if (common->mLockOwner != -3) {
-            do {
-                SleepThread(&common->mLockQueue);
-            } while (common->mLockOwner != -3);
+        while (common->mLockOwner != -3) {
+            SleepThread(&common->mLockQueue);
         }
         common->mLockOwner = lockId;
         common->mLockTarget = target;

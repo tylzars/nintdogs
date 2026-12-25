@@ -168,20 +168,16 @@ void func_020a6920(s32 a0, s32 a1) {
 
 struct ItemManager *func_020a6854(s32 *a0) {
     s16 v1;
-    s32 v2;
 
     gItemManager = func_020038a8(a0, sizeof(struct ItemManager));
     gItemManager->mUnk_00[0] = OS_GetTick();
-    v1 = 0;
-    v2 = 0;
-    do {
+    for (v1 = 0; v1 < 7; v1++) {
         gItemManager->mItems[v1] = 0;
-        v1++;
-    } while (v1 < 7);
-    gItemManager->mItemCount = v2;
+    }
+    gItemManager->mItemCount = 0;
     gItemManager->mUnk_22 = -1;
-    gItemManager->mUnk_2c = v2;
-    gItemManager->mUnk_24 = v2;
+    gItemManager->mUnk_2c = 0;
+    gItemManager->mUnk_24 = 0;
     gItemManager->mUnk_28 = func_020c8b58(a0);
     gItemManager->mUnk_28->mUnk_2c = func_020a6920;
     func_020c8aa0(gItemManager->mUnk_28);
@@ -296,15 +292,13 @@ s32 func_020a6518(void) {
     struct ItemManager *v2;
     struct ItemObject *v3;
 
-    v1 = 0;
     v2 = gItemManager;
-    do {
+    for (v1 = 0; v1 < 7; v1++) {
         v3 = v1 < 0 || v2->mItemCount <= v1 ? 0 : v2->mItems[v1];
         if (v3 && (u16) (s16) (v3->mStatus.mState - 2) <= 1) {
             return 1;
         }
-        v1++;
-    } while (v1 < 7);
+    }
     return 0;
 }
 
@@ -315,9 +309,8 @@ s32 func_020a6468(void) {
     s32 v4;
     s32 v5;
 
-    v1 = 0;
     v2 = gItemManager;
-    do {
+    for (v1 = 0; v1 < 7; v1++) {
         if (v1 < 0 || v2->mItemCount <= v1) {
             v3 = 0;
         } else {
@@ -334,8 +327,7 @@ s32 func_020a6468(void) {
                 return 1;
             }
         }
-        v1++;
-    } while (v1 < 7);
+    }
     return 0;
 }
 

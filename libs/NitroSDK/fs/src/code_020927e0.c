@@ -23,10 +23,9 @@ void func_020928b4(void) {
 
     v1 = 1;
     v2 = data_0214d750;
-    v3 = 0;
     v4 = &v2->mUnk_2c;
     v5 = v4->mSecond + (v2->mUnk_2c.mHour + v4->mMinute);
-    do {
+    for (v3 = 0; v3 < 3; v3++) {
         v6 = func_01ffdb08(v3);
         if (v6 != 0 && func_02027530(v6)->mUnk_26 < 5) {
             v5 = v5 * 0x10dcd + 1;
@@ -35,8 +34,7 @@ void func_020928b4(void) {
             }
             func_02028ec4(v6, 0x31, v1 & 0xff);
         }
-        v3++;
-    } while (v3 < 3);
+    }
 }
 
 void func_0209281c(void) {
@@ -55,16 +53,14 @@ void func_0209281c(void) {
     } else if (v1 < 0x55) {
         v2 = 3;
     }
-    v3 = 0;
     v2 &= 0xff;
-    do {
+    for (v3 = 0; v3 < 3; v3++) {
         v5 = func_01ffdb08(v3);
         if (v5 != 0 && func_02027530(v5)->mUnk_26 < 5) {
             v4 = v2;
             func_02029008(v5, 0x5a, v4);
         }
-        v3++;
-    } while (v3 < 3);
+    }
 }
 
 void func_020927e0(void) {

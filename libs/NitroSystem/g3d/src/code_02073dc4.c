@@ -141,15 +141,11 @@ u32 NNS_G3dBindMdlSet(NNSG3dResMdlSet *a0, NNSG3dResTex *a1) {
     NNSG3dResMdl *v4;
 
     v2 = 1;
-    v1 = 0;
-    if (v1 < a0->mDict.mNumEntry) {
-        do {
-            v3 = OFFSET_PTR(NNSG3dResDictEntryHeader, &a0->mDict, a0->mDict.mOfsEntry);
-            v4 = OFFSET_PTR(NNSG3dResMdl, a0, *DICT_ENTRY(u32, v3, v1));
-            v2 &= NNS_G3dBindMdlTex(v4, a1);
-            v2 &= NNS_G3dBindMdlPltt(v4, a1);
-            v1++;
-        } while (v1 < a0->mDict.mNumEntry);
+    for (v1 = 0; v1 < a0->mDict.mNumEntry; v1++) {
+        v3 = OFFSET_PTR(NNSG3dResDictEntryHeader, &a0->mDict, a0->mDict.mOfsEntry);
+        v4 = OFFSET_PTR(NNSG3dResMdl, a0, *DICT_ENTRY(u32, v3, v1));
+        v2 &= NNS_G3dBindMdlTex(v4, a1);
+        v2 &= NNS_G3dBindMdlPltt(v4, a1);
     }
     return v2;
 }

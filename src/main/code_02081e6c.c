@@ -28,7 +28,6 @@ void func_02081e6c(struct Unk0215a070 *a0, struct Unk02081174 *a1, s32 a2) {
     s32 v16;
     s32 v17;
     s32 v22;
-    s32 v23;
     s32 v27;
     s32 v28;
     s32 v29;
@@ -36,7 +35,6 @@ void func_02081e6c(struct Unk0215a070 *a0, struct Unk02081174 *a1, s32 a2) {
     ParticleInstance *v36;
     ParticleInstance *v40;
     s32 v41;
-    s32 v43;
     s32 v44;
     s32 v4;
     void (*v49)(struct Unk02081174 *);
@@ -94,10 +92,9 @@ void func_02081e6c(struct Unk0215a070 *a0, struct Unk02081174 *a1, s32 a2) {
             for (v22 = 0; v22 < v4; v22++) {
                 b40[v22].mUnk_00(v13, v1, b32[b40[v22].mUnk_04]);
             }
-            v23 = 0;
-            b104.z = v23;
-            b104.y = v23;
-            b104.x = v23;
+            b104.z = 0;
+            b104.y = 0;
+            b104.x = 0;
             if (v16 != 0) {
                 v13->mOffset = a1->mUnk_20;
             }
@@ -154,48 +151,45 @@ void func_02081e6c(struct Unk0215a070 *a0, struct Unk02081174 *a1, s32 a2) {
         if (v3->mUseBehaviors == 0) {
             v6 = 0;
         }
-        if (v36) {
-            do {
-                v40 = v36->mNext;
-                b32[0] = (v36->mAge << 8) / v36->mLife;
-                for (v41 = 0; v41 < v34; v41++) {
-                    b72[v41].mUnk_00(v36, v1, b32[0]);
+        while (v36) {
+            v40 = v36->mNext;
+            b32[0] = (v36->mAge << 8) / v36->mLife;
+            for (v41 = 0; v41 < v34; v41++) {
+                b72[v41].mUnk_00(v36, v1, b32[0]);
+            }
+            b104.z = 0;
+            b104.y = 0;
+            b104.x = 0;
+            if (v3->mFollowEmitter != 0) {
+                v36->mOffset = a1->mUnk_20;
+            }
+            for (v44 = 0; v44 < v6; v44++) {
+                v1->mBehaviors[v44].mApply(v1->mBehaviors[v44].mData, v36, &b104);
+            }
+            v36->mAngle = v36->mAngle + v36->mAngleSpeed;
+            v36->mVelocity.x = v36->mVelocity.x * v7 >> 9;
+            v36->mVelocity.y = v36->mVelocity.y * v7 >> 9;
+            v36->mVelocity.z = v36->mVelocity.z * v7 >> 9;
+            v36->mVelocity.x = v36->mVelocity.x + b104.x;
+            v36->mVelocity.y = v36->mVelocity.y + b104.y;
+            v36->mVelocity.z = v36->mVelocity.z + b104.z;
+            v36->mEmitterPosition.x = v36->mEmitterPosition.x + (v36->mVelocity.x + a1->mUnk_2c.x);
+            v36->mEmitterPosition.y = v36->mEmitterPosition.y + (v36->mVelocity.y + a1->mUnk_2c.y);
+            v36->mEmitterPosition.z = v36->mEmitterPosition.z + (v36->mVelocity.z + a1->mUnk_2c.z);
+            if (a1->mUnk_18->mHeader->mFlags.mFixedChildPolygonId) {
+                v36->mPolygonId = a0->mPolygonIDFix;
+            } else {
+                v36->mPolygonId = a0->mPolygonIDCurrent;
+                a0->mPolygonIDCurrent++;
+                if (a0->mPolygonIDCurrent > a0->mPolygonIDMax) {
+                    a0->mPolygonIDCurrent = a0->mPolygonIDMin;
                 }
-                v43 = 0;
-                b104.z = v43;
-                b104.y = v43;
-                b104.x = v43;
-                if (v3->mFollowEmitter != 0) {
-                    v36->mOffset = a1->mUnk_20;
-                }
-                for (v44 = 0; v44 < v6; v44++) {
-                    v1->mBehaviors[v44].mApply(v1->mBehaviors[v44].mData, v36, &b104);
-                }
-                v36->mAngle = v36->mAngle + v36->mAngleSpeed;
-                v36->mVelocity.x = v36->mVelocity.x * v7 >> 9;
-                v36->mVelocity.y = v36->mVelocity.y * v7 >> 9;
-                v36->mVelocity.z = v36->mVelocity.z * v7 >> 9;
-                v36->mVelocity.x = v36->mVelocity.x + b104.x;
-                v36->mVelocity.y = v36->mVelocity.y + b104.y;
-                v36->mVelocity.z = v36->mVelocity.z + b104.z;
-                v36->mEmitterPosition.x = v36->mEmitterPosition.x + (v36->mVelocity.x + a1->mUnk_2c.x);
-                v36->mEmitterPosition.y = v36->mEmitterPosition.y + (v36->mVelocity.y + a1->mUnk_2c.y);
-                v36->mEmitterPosition.z = v36->mEmitterPosition.z + (v36->mVelocity.z + a1->mUnk_2c.z);
-                if (a1->mUnk_18->mHeader->mFlags.mFixedChildPolygonId) {
-                    v36->mPolygonId = a0->mPolygonIDFix;
-                } else {
-                    v36->mPolygonId = a0->mPolygonIDCurrent;
-                    a0->mPolygonIDCurrent++;
-                    if (a0->mPolygonIDCurrent > a0->mPolygonIDMax) {
-                        a0->mPolygonIDCurrent = a0->mPolygonIDMin;
-                    }
-                }
-                v36->mAge = v36->mAge + 1;
-                if (v36->mAge > v36->mLife) {
-                    SPLList_PushFront(&a0->mUnk_14, SPLList_Erase(&a1->mUnk_10, v36));
-                }
-                v36 = v40;
-            } while (v36);
+            }
+            v36->mAge = v36->mAge + 1;
+            if (v36->mAge > v36->mLife) {
+                SPLList_PushFront(&a0->mUnk_14, SPLList_Erase(&a1->mUnk_10, v36));
+            }
+            v36 = v40;
         }
     }
     a1->mUnk_38 = a1->mUnk_38 + 1;

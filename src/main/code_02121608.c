@@ -80,15 +80,9 @@ void InitDogReportScene(struct DogReportScene *scene) {
     const u8 *countBox;
     const u8 *entryLabel;
     const u8 *countLabel;
-    s32 zero1;
     s32 noInsert;
-    s32 zero2;
     s32 zero3;
     s32 zero4;
-    s32 zero5;
-    s32 zero6;
-    s32 zeroEntry;
-    s32 zeroCount;
     struct Unk020d0010 *entry;
     s32 messageId;
     s32 entryKind;
@@ -127,25 +121,18 @@ void InitDogReportScene(struct DogReportScene *scene) {
     func_0210334c(2, buttonImages);
     func_021032f0(2, buttonPalette);
     ResetTextBoxes();
-    entryIndex = 0;
     entryBox = gDogReportEntryBoxIds;
     countBox = gDogReportCountBoxIds;
     entryLabel = gDogReportEntryLabelIds;
     countLabel = gDogReportCountLabelIds;
-    zero1 = 0;
     noInsert = NULL;
-    zero2 = 0;
     zero3 = 0;
     zero4 = 0;
-    zero5 = 0;
-    zero6 = 0;
-    do {
-        zeroEntry = 0;
-        FindOrCreateObjTextBox(zeroEntry, buttonImages, buttonLayout, *entryBox, zeroEntry);
-        zeroCount = 0;
-        FindOrCreateObjTextBox(zeroCount, buttonImages, buttonLayout, *countBox, zeroCount);
-        ClearTextBoxByKey(zero5, *entryBox);
-        ClearTextBoxByKey(zero6, *countBox);
+    for (entryIndex = 0; entryIndex < 3; entryIndex++) {
+        FindOrCreateObjTextBox(0, buttonImages, buttonLayout, *entryBox, 0);
+        FindOrCreateObjTextBox(0, buttonImages, buttonLayout, *countBox, 0);
+        ClearTextBoxByKey(0, *entryBox);
+        ClearTextBoxByKey(0, *countBox);
         entry = entries[entryIndex];
         messageId = 0x586;
         entryKind = entry->mUnk_00;
@@ -166,18 +153,17 @@ void InitDogReportScene(struct DogReportScene *scene) {
                 messageId = 0x57f;
                 break;
         }
-        PrintTextBox(zero2, labelLayout, *entryBox, *entryLabel,
+        PrintTextBox(0, labelLayout, *entryBox, *entryLabel,
                      func_020cbbe8(data_02159e30->mUnk_04[0], messageId, noInsert));
         if (entry->mUnk_00 == 5 && (count = entry->mUnk_04) > 1) {
             FormatDecimal(count, digits);
-            PrintTextBox(zero1, labelLayout, *countBox, *countLabel, digits);
+            PrintTextBox(0, labelLayout, *countBox, *countLabel, digits);
         }
         entryBox++;
         countBox++;
         entryLabel++;
         countLabel++;
-        entryIndex++;
-    } while (entryIndex < 3);
+    }
     rankCells = gDogReportRankCellIds[0];
     row = 0;
     zero7 = 0;
@@ -191,18 +177,16 @@ void InitDogReportScene(struct DogReportScene *scene) {
                 func_02102c14(2, rankCells[rank], 0);
             }
         }
-        cellNumber = 0;
         countCell = gDogReportCountCellIds[row];
-        do {
+        for (cellNumber = 0; cellNumber < 2; cellNumber++) {
             rowKind = rowEntry->mUnk_00;
             if (rowKind != -1 && rowKind == 5 && rowEntry->mUnk_04 > 1) {
                 func_02102c14(2, *countCell, 1);
             } else {
                 func_02102c14(2, *countCell, 0);
             }
-            cellNumber++;
             countCell++;
-        } while (cellNumber < 2);
+        }
         rankCells += 3;
         nextRow = row + 1;
         row = nextRow;

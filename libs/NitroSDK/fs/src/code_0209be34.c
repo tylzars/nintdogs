@@ -49,23 +49,17 @@
 #include "screen_data_unpack.h"
 
 void InitShopDetailSingle(struct ShopDetailScene *scene, Unk02085d14 *nceData, struct Unk020fbde0 *cellLayout) {
-    s32 layer;
     s32 entryIndex;
-    s32 textLayer;
     s32 boxIndex;
     struct Unk0209cfb4Y boxes[5] = {{7, 0, 0}, {8, 1, 1}, {9, 2, 2}, {0xa, 3, 6}, {0xb, 4, 7}};
 
-    entryIndex = 0;
-    layer = 0;
-    textLayer = 0;
-    do {
+    for (entryIndex = 0; entryIndex < 5; entryIndex++) {
         boxIndex = boxes[entryIndex].mUnk_04;
         scene->mTextBoxes[boxIndex].mCell = boxes[entryIndex].mUnk_00;
         scene->mTextBoxes[boxIndex].mLabel = boxes[entryIndex].mUnk_02;
-        FindOrCreateObjTextBox(layer, nceData, cellLayout, scene->mTextBoxes[boxIndex].mCell, layer);
-        ClearTextBoxByKey(textLayer, scene->mTextBoxes[boxIndex].mCell);
-        entryIndex++;
-    } while (entryIndex < 5);
+        FindOrCreateObjTextBox(0, nceData, cellLayout, scene->mTextBoxes[boxIndex].mCell, 0);
+        ClearTextBoxByKey(0, scene->mTextBoxes[boxIndex].mCell);
+    }
     scene->mQuantity = 1;
     scene->mConfirmRect = 0;
     scene->mCancelRect = 1;

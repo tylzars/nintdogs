@@ -253,24 +253,22 @@ s32 func_020867a8(FSFile *a0) {
         (v16 + v17)[-1] = 0;
         v17--;
     }
-    if (v5 != 0) {
-        do {
-            SetFileDirectoryByNumber(&b152, b152.mParentId);
-            b152.mArg.e.mEntry = &b4;
-            b152.mArg.e.mSkipString = 0;
-            (v16 + v17)[-1] = '/';
-            v17--;
-            while (func_020870e4(&b152, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == 0) {
-                if (b4.mUnk_0c != 0 && b4.mUnk_00.h.mOwnId == v5) {
-                    u32 v13 = b4.mUnk_10;
+    while (v5 != 0) {
+        SetFileDirectoryByNumber(&b152, b152.mParentId);
+        b152.mArg.e.mEntry = &b4;
+        b152.mArg.e.mSkipString = 0;
+        (v16 + v17)[-1] = '/';
+        v17--;
+        while (func_020870e4(&b152, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == 0) {
+            if (b4.mUnk_0c != 0 && b4.mUnk_00.h.mOwnId == v5) {
+                u32 v13 = b4.mUnk_10;
 
-                    MI_CpuCopy8(b4.mUnk_14, v16 + v17 - v13, v13);
-                    v17 -= v13;
-                    break;
-                }
+                MI_CpuCopy8(b4.mUnk_14, v16 + v17 - v13, v13);
+                v17 -= v13;
+                break;
             }
-            v5 = b152.mProp.h.mOwnId;
-        } while (v5 != 0);
+        }
+        v5 = b152.mProp.h.mOwnId;
     }
     return ARCHIVE_RESULT_SUCCESS;
 }

@@ -196,19 +196,17 @@ void func_020ae4c0(struct ItemObject *a0) {
             return;
         case 3:
             func_020ae5b4(a0);
-            v2 = 0;
             v3 = a0->mWork;
-            b0.x = v2;
-            b0.y = v2;
-            b0.z = v2;
-            do {
+            b0.x = 0;
+            b0.y = 0;
+            b0.z = 0;
+            for (v2 = 0; v2 < 3; v2++) {
                 v6 = func_01ffdb08(v2);
                 if (v6 != 0 && func_020344e8(v6) != 0 && func_020b1ddc(v6, &v3->mUnk_00[10], 0x4000, &b0) != 0) {
                     func_020a742c(a0, 6, v2, -1);
                     return;
                 }
-                v2++;
-            } while (v2 < 3);
+            }
             return;
         case 6:
             func_020ae5b4(a0);
@@ -1717,12 +1715,11 @@ void func_020ab454(struct ItemObject *a0) {
 
     v1 = a0->mWork;
     v2 = 0;
-    v3 = 0;
     v4 = (Vec3 *) &b4.x;
     v4->x = 0;
     v4->y = 0;
     v4->z = 0;
-    do {
+    for (v3 = 0; v3 < 3; v3++) {
         v8 = func_01ffdb08(v3);
         if (v8 != 0 && func_02034b38(v8) == 0) {
             v9 = func_020b1f88(v8, &a0->mMotion.mPos.x, v1->mUnk_14[v3], &b4);
@@ -1736,8 +1733,7 @@ void func_020ab454(struct ItemObject *a0) {
                 v1->mUnk_14[v3] = v11;
             }
         }
-        v3++;
-    } while (v3 < 3);
+    }
     if (v2 != 0) {
         b4.y = 0;
         func_020ab798(a0, &b4);

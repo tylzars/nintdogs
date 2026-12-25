@@ -146,18 +146,12 @@ static inline struct Unk020c95fcV *func_020ca9b8_inline(struct ModelObject *a0) 
 
 void func_020ca9b8(struct ModelObject *a0, void *a1, s32 a2) {
     s16 v1;
-    s32 v2;
 
     a0->mNsbcaAnimCount = a2;
     a0->mNsbcaAnims = func_020c9720(a1, a2, &a0->mModel->mUnk_04);
-    v1 = 0;
     a0->mModel->mUnk_5c->mUnk_00 = a0->mNsbcaAnims;
-    if (a0->mNsbcaAnimCount > 0) {
-        v2 = 0;
-        do {
-            func_020ca9b8_inline(a0)[v1].mUnk_00 = v2;
-            v1++;
-        } while (v1 < a0->mNsbcaAnimCount);
+    for (v1 = 0; v1 < a0->mNsbcaAnimCount; v1++) {
+        func_020ca9b8_inline(a0)[v1].mUnk_00 = 0;
     }
     func_020ca864(a0, 0, a0->mNsbcaAnims);
 }
@@ -199,16 +193,10 @@ void func_020ca864(struct ModelObject *a0, s32 a1, struct Unk020c95fcV *a2) {
 
 void func_020ca7f0(struct ModelObject *a0, s32 a1, s32 a2) {
     s16 v1;
-    s32 v2;
 
-    v1 = 0;
     a0->mModel->mUnk_5c[(s16) a2].mUnk_00 = &func_020ca9b8_inline(a0)[(s16) a1];
-    if (a0->mNsbcaAnimCount > 0) {
-        v2 = 0;
-        do {
-            func_020ca9b8_inline(a0)[v1].mUnk_00 = v2;
-            v1++;
-        } while (v1 < a0->mNsbcaAnimCount);
+    for (v1 = 0; v1 < a0->mNsbcaAnimCount; v1++) {
+        func_020ca9b8_inline(a0)[v1].mUnk_00 = 0;
     }
     func_020ca864(a0, 0, a0->mNsbcaAnims);
 }

@@ -81,11 +81,9 @@ void FreeTail(NNSiFndHeapHead *heap) {
 
     frmHeap = FRM_HEAP_BODY(heap);
     state = frmHeap->mState;
-    if (state != 0) {
-        do {
-            state->mTailAllocator = heap->mHeapEnd;
-            state = state->mPrevState;
-        } while (state != 0);
+    while (state != 0) {
+        state->mTailAllocator = heap->mHeapEnd;
+        state = state->mPrevState;
     }
     frmHeap->mTailAllocator = heap->mHeapEnd;
 }

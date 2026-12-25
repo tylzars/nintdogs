@@ -42,18 +42,12 @@
 
 void InitRecycleGroupScene(struct RecycleGroupScene *scene) {
     s32 group;
-    s32 v16;
     s32 hiddenCell;
-    s32 layer;
     u16 *text;
-    s32 printLayer;
-    s32 messageId;
     u16 cell;
     NNSG2dBinaryFileHeader *palette;
     NNSG2dBinaryFileHeader *rects;
     void *cellLayout;
-    s32 messageFile;
-    s32 textLayer;
     s32 *greetingShown;
     void *labelLayout;
     void *nceData;
@@ -78,26 +72,16 @@ void InitRecycleGroupScene(struct RecycleGroupScene *scene) {
                       "/ht_shopUp_bg_02.NSCR");
     SetConsoleMessageFile(2, 0, 3);
     ResetTextBoxes();
-    group = 0;
-    messageFile = 0;
-    layer = 0;
-    textLayer = 0;
-    printLayer = 0;
-    messageId = 0xfa0;
-    do {
+    for (group = 0; group < 7; group++) {
         cell = group;
-        text = CopyConsoleMessage(2, messageFile, messageId, group);
-        FindOrCreateObjTextBox(layer, nceData, cellLayout, cell, layer);
-        ClearTextBoxByKey(textLayer, cell);
-        PrintTextBox(printLayer, labelLayout, cell, cell, text);
-        group++;
-    } while (group < 7);
-    hiddenCell = 0;
-    v16 = 0;
-    do {
-        func_02102c14(2, (u16) (hiddenCell + 0xe), v16);
-        hiddenCell++;
-    } while (hiddenCell < 7);
+        text = CopyConsoleMessage(2, 0, 0xfa0, group);
+        FindOrCreateObjTextBox(0, nceData, cellLayout, cell, 0);
+        ClearTextBoxByKey(0, cell);
+        PrintTextBox(0, labelLayout, cell, cell, text);
+    }
+    for (hiddenCell = 0; hiddenCell < 7; hiddenCell++) {
+        func_02102c14(2, (u16) (hiddenCell + 0xe), 0);
+    }
     ResetKeepButtons();
     ShowMoneyCounter();
     SetKeepTouchEnabled(0);

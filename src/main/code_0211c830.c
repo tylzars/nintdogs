@@ -611,42 +611,30 @@ void RequestRoadArea(s32 area) {
     gRoad->mUnk_12 = gRoadAreaModels[area].mAreaModelId;
     count = gRoadCopyCounts.mAreaModelCount;
     for (model = 0; model < 8; model++) {
-        copy = 0;
-        if ((s32) count > 0) {
-            do {
-                firstRoad = gRoad;
-                firstObject = firstRoad->mUnk_190[model].mUnk_00[copy];
-                if (firstObject != NULL) {
-                    func_020ca4b8(&firstRoad->mUnk_230, &firstObject->mNode);
-                }
-                copy++;
-            } while (copy < (s32) count);
+        for (copy = 0; copy < (s32) count; copy++) {
+            firstRoad = gRoad;
+            firstObject = firstRoad->mUnk_190[model].mUnk_00[copy];
+            if (firstObject != NULL) {
+                func_020ca4b8(&firstRoad->mUnk_230, &firstObject->mNode);
+            }
         }
     }
     for (model = 0; model < 8; model++) {
-        copy = 0;
-        if ((s32) count > 0) {
-            do {
-                secondRoad = gRoad;
-                if (model == gRoadAreaModels[secondRoad->mUnk_14].mAreaModelId &&
-                    (secondObject = secondRoad->mUnk_190[model].mUnk_00[copy]) != NULL) {
-                    func_020ca4f4(&secondRoad->mUnk_230, &secondObject->mNode);
-                }
-                copy++;
-            } while (copy < (s32) count);
+        for (copy = 0; copy < (s32) count; copy++) {
+            secondRoad = gRoad;
+            if (model == gRoadAreaModels[secondRoad->mUnk_14].mAreaModelId &&
+                (secondObject = secondRoad->mUnk_190[model].mUnk_00[copy]) != NULL) {
+                func_020ca4f4(&secondRoad->mUnk_230, &secondObject->mNode);
+            }
         }
     }
     for (model = 0; model < 8; model++) {
-        copy = 0;
-        if ((s32) count > 0) {
-            do {
-                thirdRoad = gRoad;
-                if (model != gRoadAreaModels[thirdRoad->mUnk_14].mAreaModelId &&
-                    (thirdObject = thirdRoad->mUnk_190[model].mUnk_00[copy]) != NULL) {
-                    func_020ca4f4(&thirdRoad->mUnk_230, &thirdObject->mNode);
-                }
-                copy++;
-            } while (copy < (s32) count);
+        for (copy = 0; copy < (s32) count; copy++) {
+            thirdRoad = gRoad;
+            if (model != gRoadAreaModels[thirdRoad->mUnk_14].mAreaModelId &&
+                (thirdObject = thirdRoad->mUnk_190[model].mUnk_00[copy]) != NULL) {
+                func_020ca4f4(&thirdRoad->mUnk_230, &thirdObject->mNode);
+            }
         }
     }
 }

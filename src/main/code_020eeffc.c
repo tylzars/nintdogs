@@ -146,13 +146,8 @@ void InitMapScene(struct MenuScene *work) {
     NNSG2dBinaryFileHeader *palette;
     s32 i;
     struct MapLabel *label;
-    s32 labelLayer;
     s32 unused1;
     s32 unused2;
-    s32 fillColor;
-    s32 paletteLayer;
-    s32 boxPalette;
-    s32 layer;
     s32 boxIndex;
     void *message;
 
@@ -170,26 +165,19 @@ void InitMapScene(struct MenuScene *work) {
     func_021032f0(2, palette);
     SetConsoleMessageFile(2, 0, 0);
     ResetTextBoxes();
-    i = 0;
     label = gMapLabels;
-    labelLayer = 0;
     unused1 = 0;
     unused2 = 0;
-    fillColor = 0;
-    paletteLayer = 0;
-    boxPalette = 0xe;
-    do {
-        layer = 0;
-        boxIndex = FindOrCreateObjTextBox(layer, cells, cellLayout, label->mCellEntry, layer);
+    for (i = 0; i < 5; i++) {
+        boxIndex = FindOrCreateObjTextBox(0, cells, cellLayout, label->mCellEntry, 0);
         message = CopyConsoleMessage(2, 0, label->mMessageId, 0);
-        FillObjTextBox(boxIndex, fillColor);
-        SetObjTextBoxPalette(paletteLayer, boxIndex, boxPalette);
+        FillObjTextBox(boxIndex, 0);
+        SetObjTextBoxPalette(0, boxIndex, 0xe);
         if (message) {
-            PrintTextBox(labelLayer, labelLayout, label->mCellEntry, label->mLabelIndex, message);
+            PrintTextBox(0, labelLayout, label->mCellEntry, label->mLabelIndex, message);
         }
-        i++;
         label++;
-    } while (i < 5);
+    }
     func_02102608(2, 2);
     ShowMoneyCounter();
     func_02102bc0(2, gMapAllButtonCells, 0);

@@ -126,8 +126,6 @@ void InitItemListScene(struct ItemListScene *scene) {
     NNSG2dBinaryFileHeader *labelLayout;
     void *cells;
     NNSG2dBinaryFileHeader *palette;
-    s32 layer;
-    s32 findLayer;
     s32 source;
     s32 startItemId;
     s32 startIndex;
@@ -157,14 +155,10 @@ void InitItemListScene(struct ItemListScene *scene) {
     ResetTextBoxes();
     FindOrCreateObjTextBox(0, cells, cellLayout, 6, 0);
     ClearTextBoxByKey(0, 6);
-    boxKey = 0;
-    layer = 0;
-    findLayer = 0;
-    do {
-        FindOrCreateObjTextBox(layer, cells, cellLayout, boxKey, layer);
-        ClearTextBoxByKey(findLayer, boxKey);
-        boxKey++;
-    } while (boxKey < 6);
+    for (boxKey = 0; boxKey < 6; boxKey++) {
+        FindOrCreateObjTextBox(0, cells, cellLayout, boxKey, 0);
+        ClearTextBoxByKey(0, boxKey);
+    }
     func_02102608(1, 1);
     func_02102608(0, 1);
     func_02102608(3, 1);

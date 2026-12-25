@@ -121,7 +121,6 @@ void InitRelayView(s32 *heap) {
         animEntry = entries + 2;
         secondEntry = entries + 1;
         statusEntry = entries + 31;
-        i = 0;
         ((struct RelayView *) current)->mUnk_10 = entries->mUnk_00.mPosition;
         gRelayView->mUnk_12 = entries->mUnk_02.mPosition;
         gRelayView->mAnimPosX = animEntry->mUnk_00.mPosition;
@@ -130,7 +129,7 @@ void InitRelayView(s32 *heap) {
         gRelayView->mUnk_1a = secondEntry->mUnk_02.mPosition;
         gRelayView->mStatusPosX = statusEntry->mUnk_00.mPosition;
         gRelayView->mStatusPosY = statusEntry->mUnk_02.mPosition;
-        do {
+        for (i = 0; i < 8; i++) {
             gainedIndex = gainedEntries[i];
             gRelayView->mGainedDigitPos[i].mX = GetRelayLayoutEntry(layoutFile, gainedIndex)->mUnk_00.mPosition;
             gRelayView->mGainedDigitPos[i].mY = GetRelayLayoutEntry(layoutFile, gainedIndex)->mUnk_02.mPosition;
@@ -138,8 +137,7 @@ void InitRelayView(s32 *heap) {
             gRelayView->mCountDigitPos[i].mX = GetRelayLayoutEntry(layoutFile, countIndex)->mUnk_00.mPosition;
             countView = gRelayView;
             countView->mCountDigitPos[i].mY = GetRelayLayoutEntry(layoutFile, countIndex)->mUnk_02.mPosition;
-            i++;
-        } while (i < 8);
+        }
     }
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 1;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 1;

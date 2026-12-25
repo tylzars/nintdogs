@@ -34,11 +34,9 @@ u32 RegisterArchiveName(FSArchive *arc, const char *name, s32 nameLen) {
             currentDirectory->h.mOwnId = result;
         } else {
             next = tail->mNext;
-            if (next != 0) {
-                do {
-                    tail = next;
-                    next = next->mNext;
-                } while (next != 0);
+            while (next != 0) {
+                tail = next;
+                next = next->mNext;
             }
             tail->mNext = arc;
             arc->mPrev = tail;

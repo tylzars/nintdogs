@@ -107,25 +107,21 @@ void func_02005dc0(struct Unk02005988 *a0, s32 a1) {
 
 struct Unk02005988 *func_02005d68(struct Unk02005988 *a0, s32 a1) {
     s32 v1;
-    s32 v2;
 
-    v1 = 0;
-    a0->mUnk_00 = v1;
-    a0->mUnk_02 = v1;
-    a0->mUnk_04 = v1;
+    a0->mUnk_00 = 0;
+    a0->mUnk_02 = 0;
+    a0->mUnk_04 = 0;
     a0->mUnk_06 = 1;
-    a0->mUnk_08 = v1;
-    a0->mUnk_0a = v1;
+    a0->mUnk_08 = 0;
+    a0->mUnk_0a = 0;
     a0->mUnk_0c = a1;
-    a0->mUnk_0e = v1;
+    a0->mUnk_0e = 0;
     a0->mUnk_10 = 0;
     a0->mUnk_14 = 0;
     a0->mUnk_18 = 0x10;
-    v2 = 0;
-    do {
-        a0->mUnk_1a[v1] = v2;
-        v1++;
-    } while (v1 < 0xc0);
+    for (v1 = 0; v1 < 0xc0; v1++) {
+        a0->mUnk_1a[v1] = 0;
+    }
     return a0;
 }
 
@@ -185,7 +181,6 @@ void func_02005a68(struct Unk02005988 *a0) {
     s32 v7;
     s32 v8;
     s32 v10;
-    s32 v12;
     s32 v13;
     s32 v14;
     s32 v15;
@@ -239,7 +234,6 @@ void func_02005a68(struct Unk02005988 *a0) {
             v10 = 1;
             v3 = 0;
             a0->mUnk_08 = a0->mUnk_08 + 1;
-            v12 = 0;
             for (; v3 < 0xc0; v3++) {
                 if (a0->mUnk_0c == 0) {
                     v13 = v3 / 8;
@@ -259,7 +253,7 @@ void func_02005a68(struct Unk02005988 *a0) {
                         v10 = 0;
                     }
                 } else {
-                    a0->mUnk_1a[v3] = v12;
+                    a0->mUnk_1a[v3] = 0;
                     v10 = 0;
                 }
                 if (a0->mUnk_06 == 0) {
@@ -281,7 +275,6 @@ void func_02005a68(struct Unk02005988 *a0) {
 
 void func_020059f8(struct Unk02005988 *a0) {
     s32 v1;
-    s32 v2;
 
     a0->mUnk_00 = 1;
     a0->mUnk_04 = 1;
@@ -289,20 +282,18 @@ void func_020059f8(struct Unk02005988 *a0) {
     a0->mUnk_0a = 0;
     a0->mUnk_10 = func_02005a68;
     a0->mUnk_0e = 5;
-    v2 = 0x10;
     if (a0->mUnk_0c == 0) {
         a0->mUnk_14 = func_02005de4;
     } else {
         a0->mUnk_14 = func_02005dc0;
     }
     for (v1 = 0; v1 < 0xc0; v1++) {
-        a0->mUnk_1a[v1] = v2;
+        a0->mUnk_1a[v1] = 0x10;
     }
 }
 
 void func_02005988(struct Unk02005988 *a0) {
     s32 v1;
-    s32 v2;
 
     a0->mUnk_00 = 1;
     a0->mUnk_04 = 3;
@@ -310,14 +301,13 @@ void func_02005988(struct Unk02005988 *a0) {
     a0->mUnk_08 = 0;
     a0->mUnk_0a = 0;
     a0->mUnk_10 = func_02005a68;
-    v2 = 0;
     if (a0->mUnk_0c == 0) {
         a0->mUnk_14 = func_02005de4;
     } else {
         a0->mUnk_14 = func_02005dc0;
     }
-    for (v1 = v2; v1 < 0xc0; v1++) {
-        a0->mUnk_1a[v1] = v2;
+    for (v1 = 0; v1 < 0xc0; v1++) {
+        a0->mUnk_1a[v1] = 0;
     }
 }
 

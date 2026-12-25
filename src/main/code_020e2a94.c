@@ -153,8 +153,7 @@ void func_020e32fc(struct Unk020d9b88 *a0, s32 a1) {
     b0 = OS_GetTick();
     func_020e1628(b4, 0x20, &b0);
     v1 = a0->mUnk_18;
-    v2 = 0;
-    do {
+    for (v2 = 0; v2 < 4; v2++) {
         if (v2 > 0) {
             v1->mUnk_00 = v2;
             v1->mUnk_02 = b4[v2];
@@ -178,9 +177,8 @@ void func_020e32fc(struct Unk020d9b88 *a0, s32 a1) {
             }
             v1->mUnk_08 = v1->mUnk_06;
         }
-        v2++;
         v1++;
-    } while (v2 < 4);
+    }
 }
 
 struct Unk020dc008 *func_020e328c(struct Unk0207d42cB **a0, s32 a1, struct Unk020d9b88 *a2) {

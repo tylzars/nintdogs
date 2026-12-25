@@ -210,23 +210,21 @@ s32 func_0209a9fc(struct ItemEntry *a0, s32 a1, s32 a2) {
     v3 = a2;
     v4 = 0;
     func_020ff4d4();
-    if (v1->mCategory != -1) {
-        do {
-            v6 = 0;
-            if (v3 == 4) {
-                for (v7 = 0; v7 < func_020d04f8(); v7++) {
-                    if (v1->mId == func_0209a9fc_inline(v7)->mUnk_06) {
-                        v6++;
-                    }
+    while (v1->mCategory != -1) {
+        v6 = 0;
+        if (v3 == 4) {
+            for (v7 = 0; v7 < func_020d04f8(); v7++) {
+                if (v1->mId == func_0209a9fc_inline(v7)->mUnk_06) {
+                    v6++;
                 }
             }
-            if (v1->mCategory == v3 && (v11 = v1->mCount) > v6 && v1->mShopBits != 0x80) {
-                *v2 = *v1;
-                v2++;
-                v4++;
-            }
-            v1++;
-        } while (v1->mCategory != -1);
+        }
+        if (v1->mCategory == v3 && (v11 = v1->mCount) > v6 && v1->mShopBits != 0x80) {
+            *v2 = *v1;
+            v2++;
+            v4++;
+        }
+        v1++;
     }
     return v4;
 }
@@ -245,26 +243,24 @@ s32 func_0209a868(struct ItemEntry *a0, s32 a1, s32 a2) {
     v3 = a2;
     v4 = 0;
     func_020ff4d4();
-    if (v1->mCategory != -1) {
-        do {
-            v6 = 0;
-            if (v3 == 4) {
-                for (v7 = 0; v7 < func_020d04f8(); v7++) {
-                    if (v1->mId == func_0209a9fc_inline(v7)->mUnk_06) {
-                        v6++;
-                    }
+    while (v1->mCategory != -1) {
+        v6 = 0;
+        if (v3 == 4) {
+            for (v7 = 0; v7 < func_020d04f8(); v7++) {
+                if (v1->mId == func_0209a9fc_inline(v7)->mUnk_06) {
+                    v6++;
                 }
             }
-            if (v1->mCategory == v3 && (v11 = v1->mCount) > v6 && v1->mShopBits != 0x80) {
-                *v2 = *v1;
-                if (v1->mCategory == 4) {
-                    v2->mCount = v2->mCount - v6;
-                }
-                v2++;
-                v4++;
+        }
+        if (v1->mCategory == v3 && (v11 = v1->mCount) > v6 && v1->mShopBits != 0x80) {
+            *v2 = *v1;
+            if (v1->mCategory == 4) {
+                v2->mCount = v2->mCount - v6;
             }
-            v1++;
-        } while (v1->mCategory != -1);
+            v2++;
+            v4++;
+        }
+        v1++;
     }
     return v4;
 }
@@ -285,27 +281,25 @@ s32 func_0209a64c(struct ItemEntry *a0, s32 a1, s32 a2) {
     v3 = a2;
     v4 = 0;
     func_020ff4d4();
-    if (v1->mCategory != -1) {
-        do {
-            v6 = 0;
-            if (v3 == 4) {
-                for (v7 = 0; v7 < func_020d04f8(); v7++) {
-                    if (v1->mId == func_0209a9fc_inline(v7)->mUnk_06) {
-                        v6++;
-                    }
+    while (v1->mCategory != -1) {
+        v6 = 0;
+        if (v3 == 4) {
+            for (v7 = 0; v7 < func_020d04f8(); v7++) {
+                if (v1->mId == func_0209a9fc_inline(v7)->mUnk_06) {
+                    v6++;
                 }
             }
-            if (v1->mCategory == v3 && (v11 = v1->mCount) > v6 &&
-                (v3 != 1 || ((v12 = v1->mId) != 0x3e && v12 != 0x3f && v12 != 0x3c && v12 != 0x3d && v12 != 0x65 &&
-                             v12 != 0x66 && v12 != 0x67 && v12 != 0x68 && v12 != 0x69 && v12 != 0x6a)) &&
-                (v3 != 5 || ((v13 = v1->mId) != 0 && v13 != 1 && v13 != 2 && v13 != 3 && v13 != 4 && v13 != 5 &&
-                             v13 != 6 && v13 != 7))) {
-                *v2 = *v1;
-                v2++;
-                v4++;
-            }
-            v1++;
-        } while (v1->mCategory != -1);
+        }
+        if (v1->mCategory == v3 && (v11 = v1->mCount) > v6 &&
+            (v3 != 1 || ((v12 = v1->mId) != 0x3e && v12 != 0x3f && v12 != 0x3c && v12 != 0x3d && v12 != 0x65 &&
+                         v12 != 0x66 && v12 != 0x67 && v12 != 0x68 && v12 != 0x69 && v12 != 0x6a)) &&
+            (v3 != 5 || ((v13 = v1->mId) != 0 && v13 != 1 && v13 != 2 && v13 != 3 && v13 != 4 && v13 != 5 && v13 != 6 &&
+                         v13 != 7))) {
+            *v2 = *v1;
+            v2++;
+            v4++;
+        }
+        v1++;
     }
     return v4;
 }

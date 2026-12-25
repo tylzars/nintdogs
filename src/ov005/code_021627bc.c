@@ -197,7 +197,6 @@ struct Unkov005_02165fa4 *func_ov005_02162d60(s32 *a0) {
     struct Unkov005_02165fa4 *v1;
     struct Unkov005_02165fa4 *v2;
     s16 v4;
-    s32 v5;
     FSArchive *v7;
     struct Unkov005_02165fa4 *v9;
     struct Unkov005_02165fa4 *v10;
@@ -212,13 +211,10 @@ struct Unkov005_02165fa4 *func_ov005_02162d60(s32 *a0) {
     data_ov005_02165fa4 = v2;
     func_020c9f18(v2);
     func_020ca4b0(&data_ov005_02165fa4->mUnk_00.mUnk_00, func_ov005_0216231c);
-    v4 = 0;
     data_ov005_02165fa4->mUnk_24 = -1;
-    v5 = 0;
-    do {
-        data_ov005_02165fa4->mUnk_60[v4] = v5;
-        v4++;
-    } while (v4 < 6);
+    for (v4 = 0; v4 < 6; v4++) {
+        data_ov005_02165fa4->mUnk_60[v4] = 0;
+    }
     func_ov005_021616d0(a0);
     v7 = func_020c78f4(a0, "EBI", "/Item/bath_steam.narc");
     snprintf(b0, 0x40, "%s:bath_steam.nsbmd", "EBI");
@@ -322,14 +318,12 @@ s32 func_ov005_0216297c(void) {
     s16 v1;
     struct Unkov005_02165fa4 *v2;
 
-    v1 = 0;
     v2 = data_ov005_02165fa4;
-    do {
+    for (v1 = 0; v1 < 6; v1++) {
         if (v2->mUnk_30[v1] < v2->mUnk_3c[v1]) {
             return 0;
         }
-        v1++;
-    } while (v1 < 6);
+    }
     return 1;
 }
 
@@ -357,15 +351,13 @@ s32 func_ov005_02162878(void *a0, void *a1) {
 
     v2 = func_01ffdb08(data_ov005_02165fa4->mUnk_24);
     v1 = 0;
-    v3 = 0;
-    do {
+    for (v3 = 0; v3 < 6; v3++) {
         func_ov005_02161768(v2, func_ov005_021629c0(v3, data_ov005_02165fa4->mUnk_28), &b4, &b0);
         v5 = MUL_FIXED12_ROUNDED(b0, b0);
         if (func_0200b890(&b4, a0, a1) < v5) {
             v1 |= 1 << v3;
         }
-        v3++;
-    } while (v3 < 6);
+    }
     return v1;
 }
 

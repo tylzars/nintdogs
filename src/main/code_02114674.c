@@ -133,17 +133,11 @@ void func_02114ddc(void) {
 
 void func_02114d44(void) {
     s32 v1;
-    s32 v3;
-    s32 v4;
 
-    v1 = 0;
-    v3 = 0;
-    v4 = 0;
-    do {
-        data_0215a074->mUnk_19c[v1] = data_0213cd70(0x800, v3, v3);
-        data_0215a074->mUnk_1a8[v1] = data_0213cd78(0x400, v4, v4);
-        v1++;
-    } while (v1 < 3);
+    for (v1 = 0; v1 < 3; v1++) {
+        data_0215a074->mUnk_19c[v1] = data_0213cd70(0x800, 0, 0);
+        data_0215a074->mUnk_1a8[v1] = data_0213cd78(0x400, 0, 0);
+    }
     data_0215a074->mUnk_1b4 = 1;
 }
 

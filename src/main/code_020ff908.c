@@ -91,18 +91,12 @@ void func_021005d8(struct Unk020ffcb4 *a0) {
     void *v6;
     NNSG2dBinaryFileHeader *v7;
     s32 v8;
-    s32 v9;
-    s32 v10;
     s32 v11;
     void *v12;
     s32 v21;
-    s32 v23;
-    s32 v24;
-    s32 v25;
     s32 v26;
     s32 v27;
     u16 *v22;
-    s32 v31;
     s32 v32;
     void *v33;
     struct Unk020c7c48W *v34;
@@ -140,14 +134,10 @@ void func_021005d8(struct Unk020ffcb4 *a0) {
     ResetTextBoxes();
     FindOrCreateObjTextBox(0, v6, v4, 0x18, 0);
     ClearTextBoxByKey(0, 0x18);
-    v8 = 0;
-    v9 = 0;
-    v10 = 0;
-    do {
-        FindOrCreateObjTextBox(v9, v6, v4, v8 + 0x13, v9);
-        ClearTextBoxByKey(v10, v8 + 0x13);
-        v8++;
-    } while (v8 < 5);
+    for (v8 = 0; v8 < 5; v8++) {
+        FindOrCreateObjTextBox(0, v6, v4, v8 + 0x13, 0);
+        ClearTextBoxByKey(0, v8 + 0x13);
+    }
     func_02102608(1, 1);
     func_02102608(0, 1);
     func_02102608(3, 1);
@@ -156,30 +146,25 @@ void func_021005d8(struct Unk020ffcb4 *a0) {
     func_02102dd4(2, 0x52, 1);
     func_02102dd4(2, 0x53, 1);
     a0->mUnk_04 = func_020ff42c(4, a0->mUnk_94, 0x46);
-    v11 = 0;
-    a0->mUnk_00 = v11;
-    do {
+    a0->mUnk_00 = 0;
+    for (v11 = 0; v11 < 3; v11++) {
         v12 = func_02099ff0(v11);
         if (v12 != 0) {
             a0->mUnk_00++;
         }
-        v11++;
-    } while (v11 < 3);
+    }
     {
         struct Unk021005d8C b38 = {{0x19, 0x2b, 0x3a, 0x1e, 0x30, 0x3f, 0x23, 0x35, 0x44}};
 
         v21 = 0;
         if (3 - a0->mUnk_00 > 0) {
             v22 = b38.mUnk_00;
-            v23 = 0;
-            v24 = 0;
-            v25 = 0;
             v26 = 0;
             do {
                 for (v27 = 0; v27 < 5; v27++) {
-                    func_02102c14(2, (u16) (v27 + v22[0]), v23);
-                    func_02102c14(2, (u16) (v27 + v22[1]), v24);
-                    func_02102c14(2, (u16) (v27 + v22[2]), v25);
+                    func_02102c14(2, (u16) (v27 + v22[0]), 0);
+                    func_02102c14(2, (u16) (v27 + v22[1]), 0);
+                    func_02102c14(2, (u16) (v27 + v22[2]), 0);
                 }
                 v21++;
                 v22 += 3;
@@ -192,20 +177,15 @@ void func_021005d8(struct Unk020ffcb4 *a0) {
         a0->mUnk_954[2] = -1;
         a0->mUnk_954[1] = a0->mUnk_954[2];
         a0->mUnk_954[0] = a0->mUnk_954[1];
-        v30 = 0;
-        if (a0->mUnk_00 > 0) {
-            v31 = 0;
-            do {
-                v32 = func_0209a094(v30);
-                v33 = func_02099ff0(v30);
-                if (v33 != 0) {
-                    v34 = func_020449ac(func_020276f8(v33));
-                    v35 = b32.mUnk_00[v30];
-                    func_020ff5e8(2, v35, func_02102cd0(2, v35), v34->mUnk_88, v34->mUnk_8c, v34->mUnk_90, v31, v31);
-                    a0->mUnk_954[v32] = func_020280c8(v33);
-                }
-                v30++;
-            } while (v30 < a0->mUnk_00);
+        for (v30 = 0; v30 < a0->mUnk_00; v30++) {
+            v32 = func_0209a094(v30);
+            v33 = func_02099ff0(v30);
+            if (v33 != 0) {
+                v34 = func_020449ac(func_020276f8(v33));
+                v35 = b32.mUnk_00[v30];
+                func_020ff5e8(2, v35, func_02102cd0(2, v35), v34->mUnk_88, v34->mUnk_8c, v34->mUnk_90, 0, 0);
+                a0->mUnk_954[v32] = func_020280c8(v33);
+            }
         }
     }
     for (v36 = 0; v36 < 3; v36++) {
@@ -282,9 +262,7 @@ void func_020ffcb4(struct Unk020ffcb4 *a0) {
     s32 v17;
     void *v19;
     s32 v20;
-    s32 v21;
     s32 v22;
-    s32 v23;
 
     v1 = a0->mUnk_28;
     v2 = &a0->mUnk_1c6c;
@@ -487,21 +465,15 @@ void func_020ffcb4(struct Unk020ffcb4 *a0) {
                 return;
             }
             func_020d1bc4(0, 0, 0);
-            v20 = 0;
-            v21 = 0;
-            do {
+            for (v20 = 0; v20 < 3; v20++) {
                 func_02041e98((s8) v20);
-                func_020d1bc4(1, (u16) (s16) v20, v21);
-                v20++;
-            } while (v20 < 3);
+                func_020d1bc4(1, (u16) (s16) v20, 0);
+            }
             func_020d08e8();
             func_020d0c6c(0, 0, 0, 1);
-            v22 = 0;
-            v23 = 0;
-            do {
-                func_020d0c6c(1, (u16) (s16) v22, v23, 1);
-                v22++;
-            } while (v22 < 3);
+            for (v22 = 0; v22 < 3; v22++) {
+                func_020d0c6c(1, (u16) (s16) v22, 0, 1);
+            }
             func_020d08c8();
             a0->mUnk_28 = 9;
             func_020d2c38();

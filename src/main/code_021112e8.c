@@ -65,9 +65,8 @@ void func_02111844(struct ItemObject *a0, s32 *a1) {
     a0->mWork = func_020038a8(a1, 0x234);
     v1 = a0->mWork;
     if (a0) {
-        v2 = 0;
         v3 = &a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo;
-        do {
+        for (v2 = 0; v2 < 7; v2++) {
             v6 = data_0214a068[v2];
             b0.mUnk_00 = 0;
             b0.mUnk_04 = 0;
@@ -76,8 +75,7 @@ void func_02111844(struct ItemObject *a0, s32 *a1) {
             snprintf(&b0, 0x10, v6);
             v1->mUnk_04[v2] = NNS_G3dGetResDictIdxByName(v3, &b0);
             func_020ca7d8(&a0->mModelObject, (s16) v1->mUnk_04[v2], func_02110abc);
-            v2++;
-        } while (v2 < 7);
+        }
     }
     v1->mUnk_00 = GetItemPhysicsParams(0x21);
     ApplyItemPhysicsParams(0x21, a0);
@@ -92,7 +90,6 @@ void func_02111798(struct ItemObject *a0) {
     s32 v1;
     struct Unk02110abcB *v2;
     s32 v3;
-    s32 v4;
     struct ItemObject *v5;
 
     v5 = a0;
@@ -103,12 +100,9 @@ void func_02111798(struct ItemObject *a0) {
             return;
         case 2:
             v2 = v5->mWork;
-            v3 = 0;
-            v4 = 0;
-            do {
-                v2->mUnk_20[v3] = v4;
-                v3++;
-            } while (v3 < 7);
+            for (v3 = 0; v3 < 7; v3++) {
+                v2->mUnk_20[v3] = 0;
+            }
             func_020a7470(a0);
             return;
         case 3:
