@@ -48,7 +48,7 @@ BOOL PickDogEvent7State(struct DogObject *dog) {
     }
 }
 
-static inline BOOL PickEvent8State636Or637(struct DogObject *dog, struct DogObject *otherDog) {
+static inline BOOL PickDogApproachedState(struct DogObject *dog, struct DogObject *otherDog) {
     s32 otherIndex;
     u16 roll;
 
@@ -89,7 +89,7 @@ BOOL PickDogEvent8State(struct DogObject *dog) {
         return FALSE;
     }
     if (IsDogKindReplaced(dog)) {
-        return PickEvent8State636Or637(dog, target);
+        return PickDogApproachedState(dog, target);
     } else {
         reaction = PickDogReaction(dog, target);
         switch (reaction) {
@@ -101,7 +101,7 @@ BOOL PickDogEvent8State(struct DogObject *dog) {
                 SetDogState(dog, 0x27e);
                 return TRUE;
             case 1:
-                return PickEvent8State636Or637(dog, target);
+                return PickDogApproachedState(dog, target);
             case 0:
                 secondReaction = PickDogReaction(dog, target);
                 switch (secondReaction) {
@@ -122,7 +122,7 @@ BOOL PickDogEvent8State(struct DogObject *dog) {
     return FALSE;
 }
 
-BOOL PickDogState632To633At180(struct DogObject *dog, struct DogObject *otherDog) {
+BOOL PickDogApproachDogNextAt180(struct DogObject *dog, struct DogObject *otherDog) {
     s32 otherState;
     s32 reaction;
     struct DogObject *target642;
@@ -185,7 +185,7 @@ BOOL PickDogState632To633At180(struct DogObject *dog, struct DogObject *otherDog
             break;
         case 0:
             FinishDogTarget(dog);
-            return SetDogState599(dog);
+            return SetDogRoamState(dog);
         case -1:
             switch (PickRandomBelow_inline(4)) {
                 case 0:

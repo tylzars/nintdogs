@@ -268,13 +268,13 @@ static inline void UpdateDogWalkToEdgeState_inline(struct DogObject *dog) {
         return;
     }
     if (distanceSq < GetDogBodySize(dog) << 6) {
-        SetDogState599(dog);
+        SetDogRoamState(dog);
         return;
     }
     if (dog->mStateFrames <= DOG_WALK_TO_EDGE_FRAME_LIMIT) {
         return;
     }
-    SetDogState599(dog);
+    SetDogRoamState(dog);
 }
 
 void UpdateDogState778(struct DogObject *dog) {
@@ -326,13 +326,13 @@ void UpdateDogState787(struct DogObject *dog) {
         return;
     }
     if (distanceSq < GetDogBodySize(dog) << 6) {
-        SetDogState599(dog);
+        SetDogRoamState(dog);
         return;
     }
     if (dog->mStateFrames <= DOG_WALK_TO_EDGE_FRAME_LIMIT) {
         return;
     }
-    SetDogState599(dog);
+    SetDogRoamState(dog);
 }
 
 void UpdateDogSubPoseWaitState(struct DogObject *dog, s32 subPose, s32 fallbackState) {
@@ -908,7 +908,7 @@ void UpdateDogState852(struct DogObject *dog) {
     if (SetDogActionState(dog, 0, GetDogHeldItem(dog), TRUE)) {
         return;
     }
-    SetDogState599(dog);
+    SetDogRoamState(dog);
 }
 
 void UpdateDogState853(struct DogObject *dog) {
@@ -919,7 +919,7 @@ void UpdateDogState853(struct DogObject *dog) {
         SetDogState(dog, 0x31f);
         return;
     }
-    SetDogState599(dog);
+    SetDogRoamState(dog);
 }
 
 void UpdateDogState854(struct DogObject *dog) {
@@ -949,7 +949,7 @@ void UpdateDogState854(struct DogObject *dog) {
     if (isDone == 0) {
         return;
     }
-    SetDogState599(dog);
+    SetDogRoamState(dog);
 }
 
 void UpdateDogState855(struct DogObject *dog) {
@@ -965,7 +965,7 @@ void UpdateDogState855(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x1e) != 0) {
         return;
     }
-    SetDogState599(dog);
+    SetDogRoamState(dog);
 }
 
 void UpdateDogState856(struct DogObject *dog) {
@@ -984,7 +984,7 @@ void UpdateDogState856(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState599(dog);
+    SetDogRoamState(dog);
 }
 
 void UpdateDogState857(struct DogObject *dog) {
@@ -1000,7 +1000,7 @@ void UpdateDogState857(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState599(dog);
+    SetDogRoamState(dog);
 }
 
 void UpdateDogState892(struct DogObject *dog) {

@@ -1,7 +1,7 @@
 #include "main/code_02050044.h"
 #include "main/code_020208f4.h"
 
-BOOL PickDogState673To716Next(struct DogObject *dog, struct DogObject *otherDog, s32 kind) {
+BOOL PickDogBesideReplyNext(struct DogObject *dog, struct DogObject *otherDog, s32 kind) {
     BOOL isHighReaction;
     u16 highRoll0;
     s32 highOffsetX4;

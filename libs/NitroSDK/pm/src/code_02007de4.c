@@ -1059,7 +1059,7 @@ void UpdateDogCondition3Down(struct DogObject *dog) {
     SetDogState(dog, 4);
 }
 
-void UpdateDogState598And599(void *object, BOOL setsState597) {
+void UpdateDogRoamWalk(void *object, BOOL setsState597) {
     struct DogObject *dog;
     s32 mode;
     struct DogManager *xManager;
@@ -1122,7 +1122,7 @@ void UpdateDogState598And599(void *object, BOOL setsState597) {
     PickDogConditionState(object);
 }
 
-void UpdateDogState597(struct DogObject *dog) {
+void UpdateDogRoamShake(struct DogObject *dog) {
     s32 step;
     s32 minFrames;
     BOOL handled;
@@ -1152,12 +1152,12 @@ void UpdateDogState597(struct DogObject *dog) {
     SetDogState(dog, 0x256);
 }
 
-void UpdateDogState598(struct DogObject *dog) {
-    UpdateDogState598And599(dog, TRUE);
+void UpdateDogRoamWalkB(struct DogObject *dog) {
+    UpdateDogRoamWalk(dog, TRUE);
 }
 
-void UpdateDogState599(struct DogObject *dog) {
-    UpdateDogState598And599(dog, FALSE);
+void UpdateDogRoam(struct DogObject *dog) {
+    UpdateDogRoamWalk(dog, FALSE);
 }
 
 BOOL TryDogHeldItemEvent(struct DogObject *dog) {
@@ -1189,7 +1189,7 @@ BOOL TryDogHeldItemEvent(struct DogObject *dog) {
     return FALSE;
 }
 
-void UpdateDogState600(struct DogObject *dog) {
+void UpdateDogHopForwardToPrev(struct DogObject *dog) {
     s32 scale;
     BOOL atAnimEnd;
     struct DogObject *otherDog;
@@ -1237,7 +1237,7 @@ void UpdateDogState600(struct DogObject *dog) {
     SetDogStateToPrev(dog);
 }
 
-void UpdateDogState601(struct DogObject *dog) {
+void UpdateDogHopBackToPrev(struct DogObject *dog) {
     s32 scale;
     BOOL atAnimEnd;
     struct DogObject *otherDog;
@@ -1285,7 +1285,7 @@ void UpdateDogState601(struct DogObject *dog) {
     SetDogStateToPrev(dog);
 }
 
-void UpdateDogState602(struct DogObject *dog) {
+void UpdateDogHopLeftToPrev(struct DogObject *dog) {
     s32 scale;
     BOOL atAnimEnd;
     struct DogObject *otherDog;
@@ -1333,7 +1333,7 @@ void UpdateDogState602(struct DogObject *dog) {
     SetDogStateToPrev(dog);
 }
 
-void UpdateDogState603(struct DogObject *dog) {
+void UpdateDogHopRightToPrev(struct DogObject *dog) {
     s32 scale;
     BOOL atAnimEnd;
     struct DogObject *otherDog;
@@ -1381,7 +1381,7 @@ void UpdateDogState603(struct DogObject *dog) {
     SetDogStateToPrev(dog);
 }
 
-void UpdateDogState604(struct DogObject *dog) {
+void UpdateDogStepLeftToPrev(struct DogObject *dog) {
     s32 scale;
     Vec3 *velocity;
     BOOL longEnough;
@@ -1410,7 +1410,7 @@ void UpdateDogState604(struct DogObject *dog) {
     SetDogStateToPrev(dog);
 }
 
-void UpdateDogState605(struct DogObject *dog) {
+void UpdateDogStepRightToPrev(struct DogObject *dog) {
     s32 scale;
     Vec3 *velocity;
     BOOL longEnough;
@@ -1439,7 +1439,7 @@ void UpdateDogState605(struct DogObject *dog) {
     SetDogStateToPrev(dog);
 }
 
-void UpdateDogState606(struct DogObject *dog) {
+void UpdateDogRunSlipA(struct DogObject *dog) {
     s32 scale;
     s32 middleScale;
     s32 lastScale;
@@ -1495,7 +1495,7 @@ void UpdateDogState606(struct DogObject *dog) {
     SetDogStateToPrev(dog);
 }
 
-void UpdateDogState607(struct DogObject *dog) {
+void UpdateDogRunSlipC(struct DogObject *dog) {
     s32 scale;
     s32 middleScale;
     s32 lastScale;
@@ -1526,7 +1526,7 @@ void UpdateDogState607(struct DogObject *dog) {
     SetDogStateToPrev(dog);
 }
 
-void UpdateDogState608(struct DogObject *dog) {
+void UpdateDogStopRunning(struct DogObject *dog) {
     s32 scale;
     s32 lastScale;
     BOOL handled;
@@ -1566,7 +1566,7 @@ void UpdateDogState608(struct DogObject *dog) {
     PickDogSubPoseConditionState(dog, 0);
 }
 
-void UpdateDogState609(struct DogObject *dog) {
+void UpdateDogGoToIdleDog(struct DogObject *dog) {
     s16 i;
     s32 touchedIndex;
     void *otherDog;
@@ -1598,7 +1598,7 @@ void UpdateDogState609(struct DogObject *dog) {
     PickDogConditionState(dog);
 }
 
-void UpdateDogState610(struct DogObject *dog) {
+void UpdateDogReturnToCenter(struct DogObject *dog) {
     dog->mCounters.mCondition4Frames++;
     dog->mMoveTargetPos.x = 0;
     dog->mMoveTargetPos.y = 0;
@@ -1614,7 +1614,7 @@ void UpdateDogState610(struct DogObject *dog) {
     PickDogConditionState(dog);
 }
 
-void UpdateDogState611(struct DogObject *dog) {
+void UpdateDogWander(struct DogObject *dog) {
     struct DogManager *xManager;
     s32 xSeed;
     s32 range;
@@ -1649,7 +1649,7 @@ void UpdateDogState611(struct DogObject *dog) {
     PickDogConditionState(dog);
 }
 
-void UpdateDogState612(struct DogObject *dog) {
+void UpdateDogBumpedHopForward(struct DogObject *dog) {
     s32 scale;
 
     scale = GetDogBodySize(dog);
@@ -1662,7 +1662,7 @@ void UpdateDogState612(struct DogObject *dog) {
     PickDogConditionState(dog);
 }
 
-void UpdateDogState613(struct DogObject *dog) {
+void UpdateDogBumpedHopBack(struct DogObject *dog) {
     s32 scale;
 
     scale = GetDogBodySize(dog);
@@ -1675,7 +1675,7 @@ void UpdateDogState613(struct DogObject *dog) {
     PickDogConditionState(dog);
 }
 
-void UpdateDogState614(struct DogObject *dog) {
+void UpdateDogBumpedStepLeft(struct DogObject *dog) {
     s32 scale;
 
     scale = GetDogBodySize(dog);
@@ -1688,7 +1688,7 @@ void UpdateDogState614(struct DogObject *dog) {
     PickDogConditionState(dog);
 }
 
-void UpdateDogState615(struct DogObject *dog) {
+void UpdateDogBumpedStepRight(struct DogObject *dog) {
     s32 scale;
 
     scale = GetDogBodySize(dog);
@@ -1701,7 +1701,7 @@ void UpdateDogState615(struct DogObject *dog) {
     PickDogConditionState(dog);
 }
 
-void UpdateDogState616(struct DogObject *dog) {
+void UpdateDogBumpedResLeftB(struct DogObject *dog) {
     s32 scale;
 
     scale = GetDogBodySize(dog);
@@ -1714,7 +1714,7 @@ void UpdateDogState616(struct DogObject *dog) {
     PickDogConditionState(dog);
 }
 
-void UpdateDogState617(struct DogObject *dog) {
+void UpdateDogBumpedResRightB(struct DogObject *dog) {
     s32 scale;
 
     scale = GetDogBodySize(dog);
@@ -1727,7 +1727,7 @@ void UpdateDogState617(struct DogObject *dog) {
     PickDogConditionState(dog);
 }
 
-void UpdateDogState618(struct DogObject *dog) {
+void UpdateDogBumpedResLeftC(struct DogObject *dog) {
     s32 scale;
 
     scale = GetDogBodySize(dog);
@@ -1740,7 +1740,7 @@ void UpdateDogState618(struct DogObject *dog) {
     PickDogConditionState(dog);
 }
 
-void UpdateDogState619(struct DogObject *dog) {
+void UpdateDogBumpedResRightC(struct DogObject *dog) {
     s32 scale;
 
     scale = GetDogBodySize(dog);
@@ -1974,7 +1974,7 @@ void UpdateDogState1131(struct DogObject *dog) {
         PickDogState1136To1139(dog);
         return;
     }
-    SetDogState599(dog);
+    SetDogRoamState(dog);
 }
 
 static inline void ClearDogTrick40Or41_inline(struct DogObject *dog) {
@@ -2307,7 +2307,7 @@ void UpdateDogState1145(struct DogObject *dog) {
     RequestCameraView(1, -1);
     viewPartAfter = &GetFieldCamera()->mDogCamera;
     viewPartAfter->mIsHeld = FALSE;
-    SetDogState599(dog);
+    SetDogRoamState(dog);
 }
 
 void UpdateDogState1146(struct DogObject *dog) {

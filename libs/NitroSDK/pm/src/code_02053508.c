@@ -3,7 +3,7 @@
 #include "code_020541ac.h"
 #include "code_02054b30.h"
 
-BOOL PickDogState632To633Next(struct DogObject *dog) {
+BOOL PickDogApproachDogNext(struct DogObject *dog) {
     u32 frames;
     struct DogObject *target;
 
@@ -15,21 +15,21 @@ BOOL PickDogState632To633Next(struct DogObject *dog) {
     }
     if (target == NULL) {
         FinishDogTarget(dog);
-        return SetDogState599(dog);
+        return SetDogRoamState(dog);
     }
     if (frames == 0xb4) {
-        return PickDogState632To633At180(dog, target);
+        return PickDogApproachDogNextAt180(dog, target);
     }
     if (frames == 0xfa) {
-        return PickDogState632To633At250(dog, target);
+        return PickDogApproachDogNextAt250(dog, target);
     }
     if (frames != 0x320) {
         return FALSE;
     }
-    return PickDogState632To633At800(dog, target);
+    return PickDogApproachDogNextAt800(dog, target);
 }
 
-BOOL PickDogState634Next(struct DogObject *dog) {
+BOOL PickDogApproachDogHopBackNext(struct DogObject *dog) {
     struct DogObject *target;
     s32 reaction;
 
@@ -40,7 +40,7 @@ BOOL PickDogState634Next(struct DogObject *dog) {
     }
     if (target == NULL) {
         FinishDogTarget(dog);
-        return SetDogState599(dog);
+        return SetDogRoamState(dog);
     }
     if (IsDogAnimAtEnd(target)) {
         reaction = PickDogPairReaction(dog, target);
@@ -48,9 +48,9 @@ BOOL PickDogState634Next(struct DogObject *dog) {
             case 1:
                 switch (PickRandomBelow_inline(2)) {
                     case 0:
-                        return TryStartDogPairState623_inline(dog, target);
+                        return TryStartDogPairChase_inline(dog, target);
                     case 1:
-                        return PickState656State717Or718(dog);
+                        return TryStartDogStepCallOrHop(dog);
                 }
                 break;
             case -1:
@@ -61,7 +61,7 @@ BOOL PickDogState634Next(struct DogObject *dog) {
                         RequestDogEvent(target, 0x11);
                         return TRUE;
                     case 1:
-                        return TryStartDogPairState627_inline(dog, target);
+                        return TryStartDogPairFlee_inline(dog, target);
                 }
                 break;
         }
@@ -135,7 +135,7 @@ BOOL PickDogEvent10State(struct DogObject *dog) {
     return FALSE;
 }
 
-BOOL PickDogState642Next(struct DogObject *dog, struct DogObject *otherDog) {
+BOOL PickDogCircleNext(struct DogObject *dog, struct DogObject *otherDog) {
     s32 otherState;
     s32 reaction;
     s32 reaction647;
@@ -146,7 +146,7 @@ BOOL PickDogState642Next(struct DogObject *dog, struct DogObject *otherDog) {
             reaction = PickDogPairReaction(dog, otherDog);
             switch (reaction) {
                 case 1:
-                    return PickState656State717Or718(dog);
+                    return TryStartDogStepCallOrHop(dog);
                 case 0:
                     FinishDogTarget(dog);
                     return PickDogConditionState(dog);
@@ -157,7 +157,7 @@ BOOL PickDogState642Next(struct DogObject *dog, struct DogObject *otherDog) {
                             RequestDogEvent(otherDog, 0x11);
                             return TRUE;
                         case 1:
-                            return TryStartDogPairState627_inline(dog, otherDog);
+                            return TryStartDogPairFlee_inline(dog, otherDog);
                     }
                     break;
             }
@@ -168,11 +168,11 @@ BOOL PickDogState642Next(struct DogObject *dog, struct DogObject *otherDog) {
                 case 1:
                     switch (PickRandomBelow_inline(4)) {
                         case 0:
-                            return TryStartDogPairState649_inline(dog);
+                            return TryStartDogPairCall_inline(dog);
                         case 1:
-                            return TryStartDogPairState655_inline(dog);
+                            return TryStartDogPairFacingHop_inline(dog);
                         case 2:
-                            return PickState656State717Or718(dog);
+                            return TryStartDogStepCallOrHop(dog);
                         case 3:
                             if ((GetDogPairActionMask() & 0x80) == 0) {
                                 return PickDogConditionState(dog);

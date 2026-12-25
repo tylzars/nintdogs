@@ -2,7 +2,7 @@
 #include "main/code_020208f4.h"
 #include "main/code_02057d5c.h"
 
-static inline BOOL PickCondition0State632(struct DogObject *dog) {
+static inline BOOL TryStartDogApproachDog(struct DogObject *dog) {
     struct DogObject *target;
 
     target = GetDogTargetDog(dog);
@@ -47,7 +47,7 @@ BOOL PickDogCondition0PairState(struct DogObject *dog, struct DogObject *other) 
         case 2:
             switch (PickRandomBelow_inline(4)) {
                 case 0:
-                    return PickCondition0State632(dog);
+                    return TryStartDogApproachDog(dog);
                 case 1:
                     target = GetDogTargetDog(dog);
                     if ((GetDogPairActionMask() & 8) == 0) {
@@ -59,7 +59,7 @@ BOOL PickDogCondition0PairState(struct DogObject *dog, struct DogObject *other) 
                     SetDogState(dog, 0x28f);
                     return TRUE;
                 case 2:
-                    return TryStartDogPairState661_inline(dog);
+                    return TryStartDogPairBeside_inline(dog);
                 case 3:
                     return SetCondition0State765(dog);
             }
@@ -67,9 +67,9 @@ BOOL PickDogCondition0PairState(struct DogObject *dog, struct DogObject *other) 
         case 1:
             switch (PickRandomBelow_inline(3)) {
                 case 0:
-                    return PickCondition0State632(dog);
+                    return TryStartDogApproachDog(dog);
                 case 1:
-                    return TryStartDogPairState661_inline(dog);
+                    return TryStartDogPairBeside_inline(dog);
                 case 2:
                     return PickDogCondition0OtherDogState(dog, other, 0);
             }
@@ -77,9 +77,9 @@ BOOL PickDogCondition0PairState(struct DogObject *dog, struct DogObject *other) 
         case 0:
             switch (PickRandomBelow_inline(3)) {
                 case 0:
-                    return PickCondition0State632(dog);
+                    return TryStartDogApproachDog(dog);
                 case 1:
-                    return TryStartDogPairState661_inline(dog);
+                    return TryStartDogPairBeside_inline(dog);
                 case 2:
                     return SetCondition0State765(dog);
             }

@@ -1,7 +1,7 @@
 #include "code_02050fb8.h"
 #include "main/code_020208f4.h"
 
-BOOL PickDogState656Next(struct DogObject *dog) {
+BOOL PickDogFacingHopFollowNext(struct DogObject *dog) {
     struct DogObject *target;
     s32 highKindReaction;
     s32 reaction;
@@ -13,14 +13,14 @@ BOOL PickDogState656Next(struct DogObject *dog) {
     }
     if (target == NULL) {
         FinishDogTarget(dog);
-        return SetDogState599(dog);
+        return SetDogRoamState(dog);
     }
     if (IsDogCollidingWithDog(dog, GetDogIndex(target))) {
         if (IsDogKindReplaced(target)) {
             highKindReaction = PickDogPairReaction(dog, target);
             switch (highKindReaction) {
                 case 1:
-                    return PickState656State717Or718(dog);
+                    return TryStartDogStepCallOrHop(dog);
                 case -1:
                 case 0:
                     FinishDogTarget(dog);
@@ -30,7 +30,7 @@ BOOL PickDogState656Next(struct DogObject *dog) {
             reaction = PickDogPairReaction(dog, target);
             switch (reaction) {
                 case 1:
-                    return PickState656State717Or718(dog);
+                    return TryStartDogStepCallOrHop(dog);
                 case 0:
                     FinishDogTarget(dog);
                     return PickDogConditionState(dog);
@@ -52,7 +52,7 @@ BOOL PickDogState656Next(struct DogObject *dog) {
     return FALSE;
 }
 
-BOOL IsDogState673To696(struct DogObject *dog) {
+BOOL IsDogBesideReplyStandOrSitState(struct DogObject *dog) {
     s32 state;
 
     state = dog->mState;

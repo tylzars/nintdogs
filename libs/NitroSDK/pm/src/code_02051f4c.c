@@ -41,7 +41,7 @@ BOOL PickDogEvent14State(struct DogObject *dog) {
                     SetDogState(dog, 0x293);
                     return TRUE;
                 case 1:
-                    return TryStartDogPairState649_inline(dog);
+                    return TryStartDogPairCall_inline(dog);
             }
             break;
         case 1:
@@ -62,7 +62,7 @@ BOOL PickDogEvent14State(struct DogObject *dog) {
     return FALSE;
 }
 
-BOOL PickDogState655NextAtValue1(struct DogObject *dog, struct DogObject *otherDog) {
+BOOL PickDogFacingHopNextAtValue1(struct DogObject *dog, struct DogObject *otherDog) {
     switch (otherDog->mState) {
         default:
             switch (PickDogPairReaction(dog, otherDog)) {

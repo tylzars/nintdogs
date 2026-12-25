@@ -29,12 +29,12 @@ BOOL TryEndDogSmellReply(struct DogObject *dog, struct DogObject *other, BOOL ne
         dog->mPendingEventKind = 0;
     } else if (other == NULL || (needsInviteState && IsDogInSmellInviteState_inline(other) == FALSE)) {
         FinishDogTarget(dog);
-        return SetDogState599(dog);
+        return SetDogRoamState(dog);
     }
     return FALSE;
 }
 
-void UpdateDogState636(struct DogObject *dog) {
+void UpdateDogApproachedWait(struct DogObject *dog) {
     struct DogObject *other;
     BOOL isOtherInviting;
     u16 roll;
@@ -65,7 +65,7 @@ void UpdateDogState636(struct DogObject *dog) {
     TryEndDogSmellReply(dog, other, TRUE);
 }
 
-void UpdateDogState637(struct DogObject *dog) {
+void UpdateDogApproachedRunAway(struct DogObject *dog) {
     struct DogObject *other;
     Vec3 otherPos;
 
@@ -84,10 +84,10 @@ void UpdateDogState637(struct DogObject *dog) {
         return;
     }
     FinishDogTarget(dog);
-    SetDogState599(dog);
+    SetDogRoamState(dog);
 }
 
-void UpdateDogState638(struct DogObject *dog) {
+void UpdateDogApproachedApproach(struct DogObject *dog) {
     struct DogObject *other;
 
     other = GetDogTargetDog(dog);
@@ -95,7 +95,7 @@ void UpdateDogState638(struct DogObject *dog) {
     TryEndDogSmellReply(dog, other, TRUE);
 }
 
-void UpdateDogState639(struct DogObject *dog) {
+void UpdateDogApproachedApproachSecondPoint(struct DogObject *dog) {
     struct DogObject *other;
 
     other = GetDogTargetDog(dog);
@@ -103,7 +103,7 @@ void UpdateDogState639(struct DogObject *dog) {
     TryEndDogSmellReply(dog, other, TRUE);
 }
 
-void UpdateDogState640(struct DogObject *dog) {
+void UpdateDogApproachedBite(struct DogObject *dog) {
     struct DogObject *other;
     s32 size;
 
@@ -118,7 +118,7 @@ void UpdateDogState640(struct DogObject *dog) {
     TryEndDogSmellReply(dog, other, TRUE);
 }
 
-void UpdateDogState641(struct DogObject *dog) {
+void UpdateDogApproachedChaseTail(struct DogObject *dog) {
     s32 animId;
     void *other;
 
@@ -154,10 +154,10 @@ void UpdateDogState641(struct DogObject *dog) {
         return;
     }
     FinishDogTarget(dog);
-    SetDogState599(dog);
+    SetDogRoamState(dog);
 }
 
-void UpdateDogState642(struct DogObject *dog) {
+void UpdateDogCircle(struct DogObject *dog) {
     struct DogObject *other;
     u32 frames;
     struct DogObject *otherDog;
@@ -181,9 +181,9 @@ void UpdateDogState642(struct DogObject *dog) {
         isDone = PickDogConditionState(dog);
     } else if (otherDog == NULL) {
         FinishDogTarget(dog);
-        isDone = SetDogState599(dog);
+        isDone = SetDogRoamState(dog);
     } else {
-        isDone = frames != 0x1f4 ? FALSE : PickDogState642Next(dog, otherDog);
+        isDone = frames != 0x1f4 ? FALSE : PickDogCircleNext(dog, otherDog);
     }
     if (isDone) {
         return;
@@ -198,7 +198,7 @@ void UpdateDogState642(struct DogObject *dog) {
     }
 }
 
-void UpdateDogState643(struct DogObject *dog) {
+void UpdateDogCircleHopBack(struct DogObject *dog) {
     struct DogObject *other;
     s32 animId;
     s32 size;
@@ -237,17 +237,17 @@ void UpdateDogState643(struct DogObject *dog) {
     } else if (other != NULL) {
         isDone = FALSE;
     } else {
-        SetDogState599(dog);
+        SetDogRoamState(dog);
         FinishDogTarget(dog);
         isDone = TRUE;
     }
     if (isDone) {
         return;
     }
-    PickDogState643Next(dog);
+    PickDogCircleHopBackNext(dog);
 }
 
-void UpdateDogState644(struct DogObject *dog) {
+void UpdateDogCircleRunAway(struct DogObject *dog) {
     struct DogObject *other;
     struct DogObject *otherDog;
     s32 reaction;
@@ -273,7 +273,7 @@ void UpdateDogState644(struct DogObject *dog) {
     }
     if (otherDog == NULL) {
         FinishDogTarget(dog);
-        SetDogState599(dog);
+        SetDogRoamState(dog);
         return;
     }
     if (!IsDogAnimAtEnd(otherDog)) {

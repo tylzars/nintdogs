@@ -4,16 +4,16 @@
 
 struct DogObject;
 
-void UpdateDogState662(struct DogObject *dog);
-void UpdateDogState663(struct DogObject *dog);
-void UpdateDogState664(struct DogObject *dog);
-void UpdateDogState665(struct DogObject *dog);
-void UpdateDogState666(struct DogObject *dog);
-void UpdateDogState667(struct DogObject *dog);
-void UpdateDogState668(struct DogObject *dog);
-void UpdateDogState669(struct DogObject *dog);
-void UpdateDogState670(struct DogObject *dog);
-void UpdateDogState671(struct DogObject *dog);
-void UpdateDogState672(struct DogObject *dog);
-void UpdateDogState673To716(struct DogObject *dog, s32 kind);
-void UpdateDogState673To716Ex(struct DogObject *dog, s32 kind, BOOL isDone);
+void UpdateDogBesideAUStart(struct DogObject *dog);
+void UpdateDogBesideAUSit(struct DogObject *dog);
+void UpdateDogBesideAUDown(struct DogObject *dog);
+void UpdateDogBesideAUWait(struct DogObject *dog);
+void UpdateDogBesideAUEndThenRoam(struct DogObject *dog);
+void UpdateDogBesideAUEndMidwayThenRoam(struct DogObject *dog);
+void UpdateDogBesideWaitThenRoam(struct DogObject *dog);
+void UpdateDogBesideHopThenRoam(struct DogObject *dog);
+void UpdateDogBesideAUEnd(struct DogObject *dog);
+void UpdateDogBesideAUEndMidway(struct DogObject *dog);
+void UpdateDogBesideWait(struct DogObject *dog);
+void UpdateDogBesideReply(struct DogObject *dog, s32 kind);
+void UpdateDogBesideReplyEx(struct DogObject *dog, s32 kind, BOOL isDone);

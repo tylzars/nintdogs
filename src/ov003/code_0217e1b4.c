@@ -1,14 +1,14 @@
 #include "ov003/code_0217e1b4.h"
 #include "main/code_020208f4.h"
 
-void UpdateDogState587(struct DogObject *dog) {
+void UpdateDogStandRightToViewSpot(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogStateByRandomLevel_inline(dog);
 }
 
-void UpdateDogState588(struct DogObject *dog) {
+void UpdateDogStandBToViewSpot(struct DogObject *dog) {
     s32 scale;
     s32 lateScale;
 
@@ -23,21 +23,21 @@ void UpdateDogState588(struct DogObject *dog) {
     SetDogStateByRandomLevel_inline(dog);
 }
 
-void UpdateDogState589(struct DogObject *dog) {
+void UpdateDogSitToViewSpot(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogStateByRandomLevel_inline(dog);
 }
 
-void UpdateDogState590(struct DogObject *dog) {
+void UpdateDogDownToViewSpot(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogStateByRandomLevel_inline(dog);
 }
 
-void UpdateDogState591(struct DogObject *dog) {
+void UpdateDogLieLeftToViewSpot(struct DogObject *dog) {
     s32 scale;
 
     scale = GetDogBodySize(dog);
@@ -48,7 +48,7 @@ void UpdateDogState591(struct DogObject *dog) {
     SetDogStateByRandomLevel_inline(dog);
 }
 
-void UpdateDogState592(struct DogObject *dog) {
+void UpdateDogLieRightToViewSpot(struct DogObject *dog) {
     s32 scale;
 
     scale = GetDogBodySize(dog);
@@ -59,7 +59,7 @@ void UpdateDogState592(struct DogObject *dog) {
     SetDogStateByRandomLevel_inline(dog);
 }
 
-void UpdateDogState593(struct DogObject *dog) {
+void UpdateDogBellyUpLeftToViewSpotB(struct DogObject *dog) {
     s32 scale;
     s32 laterSpeed;
     s32 earlyScale;
@@ -76,7 +76,7 @@ void UpdateDogState593(struct DogObject *dog) {
     SetDogStateByRandomLevel_inline(dog);
 }
 
-void UpdateDogState594(struct DogObject *dog) {
+void UpdateDogBellyUpRightToViewSpotB(struct DogObject *dog) {
     s32 scale;
     s32 laterSpeed;
     s32 earlyScale;
@@ -93,7 +93,7 @@ void UpdateDogState594(struct DogObject *dog) {
     SetDogStateByRandomLevel_inline(dog);
 }
 
-void UpdateDogState595(struct DogObject *dog) {
+void UpdateDogBellyUpLeftToViewSpotC(struct DogObject *dog) {
     s32 scale;
     s32 laterSpeed;
     s32 earlyScale;
@@ -110,7 +110,7 @@ void UpdateDogState595(struct DogObject *dog) {
     SetDogStateByRandomLevel_inline(dog);
 }
 
-void UpdateDogState596(struct DogObject *dog) {
+void UpdateDogBellyUpRightToViewSpotC(struct DogObject *dog) {
     s32 scale;
     s32 laterSpeed;
     s32 earlyScale;

@@ -107,7 +107,7 @@ void UpdateDogState761(struct DogObject *dog) {
         return;
     }
     FinishDogTarget(dog);
-    SetDogState599(dog);
+    SetDogRoamState(dog);
 }
 
 void UpdateDogState762(struct DogObject *dog) {
@@ -115,7 +115,7 @@ void UpdateDogState762(struct DogObject *dog) {
         return;
     }
     FinishDogTarget(dog);
-    SetDogState599(dog);
+    SetDogRoamState(dog);
 }
 
 void UpdateDogState763(struct DogObject *dog) {
@@ -200,7 +200,7 @@ void UpdateDogState765(struct DogObject *dog) {
     }
     if (partner == NULL) {
         FinishDogTarget(dog);
-        SetDogState599(dog);
+        SetDogRoamState(dog);
         return;
     }
     if (frames == 0x3c) {
@@ -231,7 +231,7 @@ void UpdateDogState766(struct DogObject *dog) {
         return;
     }
     FinishDogTarget(dog);
-    SetDogState599(dog);
+    SetDogRoamState(dog);
 }
 
 void UpdateDogState767(struct DogObject *dog) {
@@ -255,7 +255,7 @@ void UpdateDogState767(struct DogObject *dog) {
         return;
     }
     FinishDogTarget(dog);
-    SetDogState599(dog);
+    SetDogRoamState(dog);
 }
 
 void UpdateDogState768(struct DogObject *dog) {
@@ -300,5 +300,5 @@ void UpdateDogState768(struct DogObject *dog) {
         return;
     }
     FinishDogTarget(dog);
-    SetDogState599(dog);
+    SetDogRoamState(dog);
 }

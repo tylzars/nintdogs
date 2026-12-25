@@ -249,7 +249,7 @@ void EnterDogLieLeftToUntouchedSit(struct DogObject *dog) {
     RequestDogPoseCamera(dog, 3);
 }
 
-void EnterDogState576(struct DogObject *dog) {
+void EnterDogLieRightToUntouchedSit(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x23f;
     dog->mSwingKind = 9;
     dog->mWinkKind = 4;
@@ -258,7 +258,7 @@ void EnterDogState576(struct DogObject *dog) {
     RequestDogPoseCamera(dog, 3);
 }
 
-void EnterDogState577(struct DogObject *dog) {
+void EnterDogLieLeftToUntouchedDown(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x242;
     dog->mSwingKind = 9;
     dog->mWinkKind = 4;
@@ -267,7 +267,7 @@ void EnterDogState577(struct DogObject *dog) {
     RequestDogPoseCamera(dog, 4);
 }
 
-void EnterDogState578(struct DogObject *dog) {
+void EnterDogLieRightToUntouchedDown(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x243;
     dog->mSwingKind = 9;
     dog->mWinkKind = 4;
@@ -276,7 +276,7 @@ void EnterDogState578(struct DogObject *dog) {
     RequestDogPoseCamera(dog, 4);
 }
 
-void EnterDogState579(struct DogObject *dog) {
+void EnterDogLieLeftToUntouchedBellyUpLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x24c;
     dog->mSwingKind = 9;
     dog->mWinkKind = 4;
@@ -285,7 +285,7 @@ void EnterDogState579(struct DogObject *dog) {
     RequestDogPoseCamera(dog, 7);
 }
 
-void EnterDogState580(struct DogObject *dog) {
+void EnterDogLieRightToUntouchedBellyUpRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x24d;
     dog->mSwingKind = 9;
     dog->mWinkKind = 4;
@@ -294,7 +294,7 @@ void EnterDogState580(struct DogObject *dog) {
     RequestDogPoseCamera(dog, 8);
 }
 
-void EnterDogState581(struct DogObject *dog) {
+void EnterDogBellyUpRightToUntouchedStand(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x260;
     dog->mSwingKind = 9;
     dog->mWinkKind = 4;
@@ -303,7 +303,7 @@ void EnterDogState581(struct DogObject *dog) {
     RequestDogPoseCamera(dog, 0);
 }
 
-void EnterDogState582(struct DogObject *dog) {
+void EnterDogBellyUpLeftToUntouchedStand(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x261;
     dog->mSwingKind = 9;
     dog->mWinkKind = 4;
@@ -312,7 +312,7 @@ void EnterDogState582(struct DogObject *dog) {
     RequestDogPoseCamera(dog, 0);
 }
 
-void EnterDogState583(struct DogObject *dog) {
+void EnterDogBellyUpLeftToUntouchedLieLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x25c;
     dog->mSwingKind = 9;
     dog->mWinkKind = 4;
@@ -321,7 +321,7 @@ void EnterDogState583(struct DogObject *dog) {
     RequestDogPoseCamera(dog, 5);
 }
 
-void EnterDogState584(struct DogObject *dog) {
+void EnterDogBellyUpRightToUntouchedLieRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x25d;
     dog->mSwingKind = 9;
     dog->mWinkKind = 4;

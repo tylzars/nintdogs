@@ -4,4 +4,4 @@
 
 struct DogObject;
 
-BOOL PickDogState649Next(struct DogObject *dog, struct DogObject *otherDog);
+BOOL PickDogCallDogNext(struct DogObject *dog, struct DogObject *otherDog);

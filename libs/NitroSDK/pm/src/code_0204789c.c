@@ -2,77 +2,77 @@
 #include "main/code_020208f4.h"
 #include "code_02048360.h"
 
-void UpdateDogState673(struct DogObject *dog) {
-    UpdateDogState673To716(dog, 0);
+void UpdateDogBesideReplyWaitC(struct DogObject *dog) {
+    UpdateDogBesideReply(dog, 0);
 }
 
-static inline void UpdateDogState674AtRandom_inline(struct DogObject *dog, s32 kind) {
+static inline void UpdateDogBesideReplyAtRandom_inline(struct DogObject *dog, s32 kind) {
     BOOL isDone;
     isDone = PickRandomBelow_inline(0x32) == 0;
-    UpdateDogState673To716Ex(dog, kind, isDone);
+    UpdateDogBesideReplyEx(dog, kind, isDone);
 }
 
-void UpdateDogState674(struct DogObject *dog) {
-    UpdateDogState674AtRandom_inline(dog, 0);
+void UpdateDogBesideReplyWaitA(struct DogObject *dog) {
+    UpdateDogBesideReplyAtRandom_inline(dog, 0);
 }
 
-void UpdateDogState675(struct DogObject *dog) {
+void UpdateDogBesideReplyStepLeft(struct DogObject *dog) {
     s32 bodySize;
 
     bodySize = GetDogBodySize(dog);
     AddDogSideVelocity(dog, MUL_FIXED12_ROUNDED_S64(bodySize, 0x66));
-    UpdateDogState673To716Ex(dog, 0, IsDogAnimAtEnd(dog));
+    UpdateDogBesideReplyEx(dog, 0, IsDogAnimAtEnd(dog));
 }
 
-void UpdateDogState676(struct DogObject *dog) {
+void UpdateDogBesideReplyStepRight(struct DogObject *dog) {
     s32 bodySize;
 
     bodySize = GetDogBodySize(dog);
     AddDogSideVelocity(dog, -MUL_FIXED12_ROUNDED_S64(bodySize, 0x66));
-    UpdateDogState673To716Ex(dog, 0, IsDogAnimAtEnd(dog));
+    UpdateDogBesideReplyEx(dog, 0, IsDogAnimAtEnd(dog));
 }
 
-static inline void UpdateDogState677And687_inline(void *dog, s32 kind) {
+static inline void UpdateDogBesideReplyResLeft_inline(void *dog, s32 kind) {
     s32 bodySize;
 
     bodySize = GetDogBodySize(dog);
     AddDogSideVelocityUpToFrame(dog, 0xb, MUL_FIXED12_ROUNDED_S64(bodySize, 0x5d));
-    UpdateDogState673To716Ex(dog, kind, IsDogAnimAtEnd(dog));
+    UpdateDogBesideReplyEx(dog, kind, IsDogAnimAtEnd(dog));
 }
 
-static inline void UpdateDogState678And688_inline(void *dog, s32 kind) {
+static inline void UpdateDogBesideReplyResRight_inline(void *dog, s32 kind) {
     s32 bodySize;
 
     bodySize = GetDogBodySize(dog);
     AddDogSideVelocityUpToFrame(dog, 0xb, -MUL_FIXED12_ROUNDED_S64(bodySize, 0x5d));
-    UpdateDogState673To716Ex(dog, kind, IsDogAnimAtEnd(dog));
+    UpdateDogBesideReplyEx(dog, kind, IsDogAnimAtEnd(dog));
 }
 
-void UpdateDogState677(struct DogObject *dog) {
-    UpdateDogState677And687_inline(dog, 0);
+void UpdateDogBesideReplyResLeftB(struct DogObject *dog) {
+    UpdateDogBesideReplyResLeft_inline(dog, 0);
 }
 
-void UpdateDogState678(struct DogObject *dog) {
-    UpdateDogState678And688_inline(dog, 0);
+void UpdateDogBesideReplyResRightB(struct DogObject *dog) {
+    UpdateDogBesideReplyResRight_inline(dog, 0);
 }
 
-void UpdateDogState679(struct DogObject *dog) {
-    UpdateDogState673To716Ex(dog, 0, IsDogAnimAtEnd(dog));
+void UpdateDogBesideReplyRefuseLeft(struct DogObject *dog) {
+    UpdateDogBesideReplyEx(dog, 0, IsDogAnimAtEnd(dog));
 }
 
-void UpdateDogState680(struct DogObject *dog) {
-    UpdateDogState673To716Ex(dog, 0, IsDogAnimAtEnd(dog));
+void UpdateDogBesideReplyRefuseRight(struct DogObject *dog) {
+    UpdateDogBesideReplyEx(dog, 0, IsDogAnimAtEnd(dog));
 }
 
-void UpdateDogState681(struct DogObject *dog) {
-    UpdateDogState673To716Ex(dog, 0, IsDogAnimAtEnd(dog));
+void UpdateDogBesideReplyWaitE(struct DogObject *dog) {
+    UpdateDogBesideReplyEx(dog, 0, IsDogAnimAtEnd(dog));
 }
 
-void UpdateDogState682(struct DogObject *dog) {
-    UpdateDogState673To716Ex(dog, 0, IsDogAnimAtEnd(dog));
+void UpdateDogBesideReplyRefuseDown(struct DogObject *dog) {
+    UpdateDogBesideReplyEx(dog, 0, IsDogAnimAtEnd(dog));
 }
 
-void UpdateDogState683(struct DogObject *dog) {
+void UpdateDogBesideReplyTrotThenRoam(struct DogObject *dog) {
     s32 bodySize;
 
     bodySize = GetDogBodySize(dog);
@@ -80,44 +80,44 @@ void UpdateDogState683(struct DogObject *dog) {
     EndDogStateAtAnimEnd_inline(dog);
 }
 
-void UpdateDogState684(struct DogObject *dog) {
-    UpdateDogState673To716(dog, 1);
+void UpdateDogBesideReplySitStart(struct DogObject *dog) {
+    UpdateDogBesideReply(dog, 1);
 }
 
-void UpdateDogState685(struct DogObject *dog) {
-    UpdateDogState673To716(dog, 1);
+void UpdateDogBesideReplyALSitStart(struct DogObject *dog) {
+    UpdateDogBesideReply(dog, 1);
 }
 
-void UpdateDogState686(struct DogObject *dog) {
-    UpdateDogState674AtRandom_inline(dog, 1);
+void UpdateDogBesideReplyALSit(struct DogObject *dog) {
+    UpdateDogBesideReplyAtRandom_inline(dog, 1);
 }
 
-void UpdateDogState687(struct DogObject *dog) {
-    UpdateDogState677And687_inline(dog, 1);
+void UpdateDogBesideReplyResLeftC(struct DogObject *dog) {
+    UpdateDogBesideReplyResLeft_inline(dog, 1);
 }
 
-void UpdateDogState688(struct DogObject *dog) {
-    UpdateDogState678And688_inline(dog, 1);
+void UpdateDogBesideReplyResRightC(struct DogObject *dog) {
+    UpdateDogBesideReplyResRight_inline(dog, 1);
 }
 
-void UpdateDogState689(struct DogObject *dog) {
-    UpdateDogState674AtRandom_inline(dog, 1);
+void UpdateDogBesideReplyALSitBLeft(struct DogObject *dog) {
+    UpdateDogBesideReplyAtRandom_inline(dog, 1);
 }
 
-void UpdateDogState690(struct DogObject *dog) {
-    UpdateDogState674AtRandom_inline(dog, 1);
+void UpdateDogBesideReplyALSitBRight(struct DogObject *dog) {
+    UpdateDogBesideReplyAtRandom_inline(dog, 1);
 }
 
-void UpdateDogState691(struct DogObject *dog) {
-    UpdateDogState674AtRandom_inline(dog, 1);
+void UpdateDogBesideReplyALSitC(struct DogObject *dog) {
+    UpdateDogBesideReplyAtRandom_inline(dog, 1);
 }
 
-void UpdateDogState692(struct DogObject *dog) {
-    UpdateDogState674AtRandom_inline(dog, 1);
+void UpdateDogBesideReplyALSitCDoubleSpeed(struct DogObject *dog) {
+    UpdateDogBesideReplyAtRandom_inline(dog, 1);
 }
 
-static inline void UpdateDogState693And703_inline(void *dog, s32 firstFrame, s32 lastFrame, s32 nextFirstFrame,
-                                                  s32 nextLastFrame) {
+static inline void UpdateDogBesideReplyALEnd_inline(void *dog, s32 firstFrame, s32 lastFrame, s32 nextFirstFrame,
+                                                    s32 nextLastFrame) {
     s32 bodySize;
     s32 bodySize2;
 
@@ -129,15 +129,15 @@ static inline void UpdateDogState693And703_inline(void *dog, s32 firstFrame, s32
     EndDogStateAtAnimEnd_inline(dog);
 }
 
-void UpdateDogState693(struct DogObject *dog) {
-    UpdateDogState693And703_inline(dog, 0x11, 0x25, 0x2c, 0x46);
+void UpdateDogBesideReplyALSitEnd(struct DogObject *dog) {
+    UpdateDogBesideReplyALEnd_inline(dog, 0x11, 0x25, 0x2c, 0x46);
 }
 
-void UpdateDogState694(struct DogObject *dog) {
-    UpdateDogState673To716(dog, 4);
+void UpdateDogBesideReplyALSwitchCReverse(struct DogObject *dog) {
+    UpdateDogBesideReply(dog, 4);
 }
 
-void UpdateDogState695(struct DogObject *dog) {
+void UpdateDogBesideReplyALSwitchALeft(struct DogObject *dog) {
     s32 bodySize;
     s32 bodySize2;
 
@@ -146,10 +146,10 @@ void UpdateDogState695(struct DogObject *dog) {
         bodySize2 = GetDogBodySize(dog);
         AddDogSideVelocityBetweenFrames(dog, 0x17, 0x2c, MUL_FIXED12_ROUNDED_S64(bodySize2, 0xba));
     }
-    UpdateDogState673To716(dog, 7);
+    UpdateDogBesideReply(dog, 7);
 }
 
-void UpdateDogState696(struct DogObject *dog) {
+void UpdateDogBesideReplyALSwitchARight(struct DogObject *dog) {
     s32 bodySize;
     s32 bodySize2;
 
@@ -158,33 +158,33 @@ void UpdateDogState696(struct DogObject *dog) {
         bodySize2 = GetDogBodySize(dog);
         AddDogSideVelocityBetweenFrames(dog, 0x17, 0x2c, -MUL_FIXED12_ROUNDED_S64(bodySize2, 0xba));
     }
-    UpdateDogState673To716(dog, 8);
+    UpdateDogBesideReply(dog, 8);
 }
 
-void UpdateDogState697(struct DogObject *dog) {
-    UpdateDogState673To716(dog, 4);
+void UpdateDogBesideReplyALDownStart(struct DogObject *dog) {
+    UpdateDogBesideReply(dog, 4);
 }
 
-void UpdateDogState698(struct DogObject *dog) {
-    UpdateDogState674AtRandom_inline(dog, 4);
+void UpdateDogBesideReplyALDown(struct DogObject *dog) {
+    UpdateDogBesideReplyAtRandom_inline(dog, 4);
 }
 
-void UpdateDogState699(struct DogObject *dog) {
-    UpdateDogState674AtRandom_inline(dog, 4);
+void UpdateDogBesideReplyALDownBLeft(struct DogObject *dog) {
+    UpdateDogBesideReplyAtRandom_inline(dog, 4);
 }
 
-void UpdateDogState700(struct DogObject *dog) {
-    UpdateDogState674AtRandom_inline(dog, 4);
+void UpdateDogBesideReplyALDownBRight(struct DogObject *dog) {
+    UpdateDogBesideReplyAtRandom_inline(dog, 4);
 }
 
-void UpdateDogState701(struct DogObject *dog) {
-    UpdateDogState674AtRandom_inline(dog, 4);
+void UpdateDogBesideReplyALDownC(struct DogObject *dog) {
+    UpdateDogBesideReplyAtRandom_inline(dog, 4);
 }
 
 void UpdateDogState702(struct DogObject *dog) {
-    UpdateDogState674AtRandom_inline(dog, 4);
+    UpdateDogBesideReplyAtRandom_inline(dog, 4);
 }
 
 void UpdateDogState703(struct DogObject *dog) {
-    UpdateDogState693And703_inline(dog, 0x1a, 0x2e, 0x35, 0x4f);
+    UpdateDogBesideReplyALEnd_inline(dog, 0x1a, 0x2e, 0x35, 0x4f);
 }

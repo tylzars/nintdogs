@@ -8,7 +8,7 @@
 #include "itcm/code_01ff8058.h"
 #include "main/code_020517c0.h"
 
-void UpdateDogState654(struct DogObject *dog) {
+void UpdateDogCallReplyHopBack(struct DogObject *dog) {
     struct DogObject *other;
     s32 size;
     s32 otherState;
@@ -51,10 +51,10 @@ void UpdateDogState654(struct DogObject *dog) {
         }
     }
     FinishDogTarget(dog);
-    SetDogState599(dog);
+    SetDogRoamState(dog);
 }
 
-void UpdateDogState655(struct DogObject *dog) {
+void UpdateDogFacingHop(struct DogObject *dog) {
     struct DogObject *other;
     struct DogObject *otherDog;
     s32 gestureCount;
@@ -75,18 +75,18 @@ void UpdateDogState655(struct DogObject *dog) {
         PickDogConditionState(dog);
     } else if (otherDog == NULL) {
         FinishDogTarget(dog);
-        SetDogState599(dog);
+        SetDogRoamState(dog);
     } else {
         gestureCount = dog->mStateValue;
         if (gestureCount == 1) {
-            PickDogState655NextAtValue1(dog, otherDog);
+            PickDogFacingHopNextAtValue1(dog, otherDog);
         } else if (gestureCount >= 3) {
-            PickDogState655NextFromValue3(dog, otherDog);
+            PickDogFacingHopNextFromValue3(dog, otherDog);
         }
     }
 }
 
-void UpdateDogState656(struct DogObject *dog) {
+void UpdateDogFacingHopFollow(struct DogObject *dog) {
     struct DogObject *other;
     BOOL isDone;
 
@@ -106,17 +106,17 @@ void UpdateDogState656(struct DogObject *dog) {
     } else if (other != NULL) {
         isDone = FALSE;
     } else {
-        SetDogState599(dog);
+        SetDogRoamState(dog);
         FinishDogTarget(dog);
         isDone = TRUE;
     }
     if (isDone) {
         return;
     }
-    PickDogState656Next(dog);
+    PickDogFacingHopFollowNext(dog);
 }
 
-void UpdateDogState657(struct DogObject *dog) {
+void UpdateDogFacingReplyWait(struct DogObject *dog) {
     struct DogObject *other;
     s32 otherState;
     BOOL isInState655Or656;
@@ -145,10 +145,10 @@ void UpdateDogState657(struct DogObject *dog) {
         }
     }
     FinishDogTarget(dog);
-    SetDogState599(dog);
+    SetDogRoamState(dog);
 }
 
-void UpdateDogState658(struct DogObject *dog) {
+void UpdateDogFacingReplyKeepAway(struct DogObject *dog) {
     struct DogObject *other;
     s32 otherState;
     BOOL isInState655Or656;
@@ -184,10 +184,10 @@ void UpdateDogState658(struct DogObject *dog) {
         }
     }
     FinishDogTarget(dog);
-    SetDogState599(dog);
+    SetDogRoamState(dog);
 }
 
-void UpdateDogState659(struct DogObject *dog) {
+void UpdateDogFacingReplyHop(struct DogObject *dog) {
     struct DogObject *other;
     s32 otherState;
     BOOL isInState655Or656;
@@ -216,10 +216,10 @@ void UpdateDogState659(struct DogObject *dog) {
         }
     }
     FinishDogTarget(dog);
-    SetDogState599(dog);
+    SetDogRoamState(dog);
 }
 
-void UpdateDogState660(struct DogObject *dog) {
+void UpdateDogFacingReplyHopBack(struct DogObject *dog) {
     struct DogObject *other;
     s32 size;
     s32 otherState;
@@ -262,10 +262,10 @@ void UpdateDogState660(struct DogObject *dog) {
         }
     }
     FinishDogTarget(dog);
-    SetDogState599(dog);
+    SetDogRoamState(dog);
 }
 
-static inline BOOL IsWalkState673To716_inline(s32 state) {
+static inline BOOL IsDogBesideReplyState_inline(s32 state) {
     if (state == 0x2ab || state == 0x2b5 || state == 0x2bf) {
         return FALSE;
     }
@@ -275,7 +275,7 @@ static inline BOOL IsWalkState673To716_inline(s32 state) {
     return FALSE;
 }
 
-void UpdateDogState661(struct DogObject *dog) {
+void UpdateDogBesideApproach(struct DogObject *dog) {
     void *other;
     Vec3 *sideTarget;
     BOOL side;
@@ -330,16 +330,16 @@ void UpdateDogState661(struct DogObject *dog) {
         return;
     }
     otherDog = other;
-    if (other == NULL || IsWalkState673To716_inline(otherDog->mState) ||
-        (IsDogState661To665_inline(otherDog->mState) && GetDogTargetDog(other) == dog) || dog->mStateFrames > 0xc8) {
-        SetDogState599(dog);
+    if (other == NULL || IsDogBesideReplyState_inline(otherDog->mState) ||
+        (IsDogBesideAUState_inline(otherDog->mState) && GetDogTargetDog(other) == dog) || dog->mStateFrames > 0xc8) {
+        SetDogRoamState(dog);
         FinishDogTarget(dog);
         return;
     }
     if (!IsDogCollidingWithDog(dog, GetDogIndex(other))) {
         return;
     }
-    if (!IsDogState661To665_inline(otherDog->mState)) {
+    if (!IsDogBesideAUState_inline(otherDog->mState)) {
         SetDogTarget(other, (s16) (s32) dog->mDogIndex);
         RequestDogEvent(other, 0x10);
     }

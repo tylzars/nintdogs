@@ -39,7 +39,7 @@ BOOL TryStartDogPairPlayAt100(struct DogObject *dog, struct DogObject *other) {
                 case 1:
                     switch (PickRandomBelow_inline(3)) {
                         case 0:
-                            return TryStartDogPairState642_inline(dog);
+                            return TryStartDogPairCircle_inline(dog);
                         case 1:
                             return TryStartDogState717Or718_inline(dog);
                         case 2:
@@ -50,7 +50,7 @@ BOOL TryStartDogPairPlayAt100(struct DogObject *dog, struct DogObject *other) {
                 case -1:
                     switch (PickRandomBelow_inline(3)) {
                         case 0:
-                            return TryStartDogPairState642_inline(dog);
+                            return TryStartDogPairCircle_inline(dog);
                         case 1:
                             return TryStartDogState717Or718_inline(dog);
                         case 2:

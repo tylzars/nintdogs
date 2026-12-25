@@ -21,7 +21,7 @@ static inline BOOL RequestState655PartnerEvent(struct DogObject *dog, struct Dog
     return TRUE;
 }
 
-BOOL PickDogState655NextFromValue3(struct DogObject *dog, struct DogObject *otherDog) {
+BOOL PickDogFacingHopNextFromValue3(struct DogObject *dog, struct DogObject *otherDog) {
     s32 otherState;
     s32 reaction;
     s32 reaction659;
@@ -34,7 +34,7 @@ BOOL PickDogState655NextFromValue3(struct DogObject *dog, struct DogObject *othe
             reaction = PickDogPairReaction(dog, otherDog);
             switch (reaction) {
                 case 1:
-                    return PickState656State717Or718(dog);
+                    return TryStartDogStepCallOrHop(dog);
                 case 0:
                     FinishDogTarget(dog);
                     return PickDogConditionState(dog);
@@ -59,7 +59,7 @@ BOOL PickDogState655NextFromValue3(struct DogObject *dog, struct DogObject *othe
                             SetDogState(dog, 0x295);
                             return TRUE;
                         case 1:
-                            return PickState656State717Or718(dog);
+                            return TryStartDogStepCallOrHop(dog);
                         case 2:
                             return StartState655PairState(dog, otherDog, 0x26e, 0x17);
                     }
@@ -80,11 +80,11 @@ BOOL PickDogState655NextFromValue3(struct DogObject *dog, struct DogObject *othe
             reaction660 = PickDogPairReaction(dog, otherDog);
             switch (reaction660) {
                 case 1:
-                    return PickState656State717Or718(dog);
+                    return TryStartDogStepCallOrHop(dog);
                 case 0:
                     switch (PickRandomBelow_inline(2)) {
                         case 0:
-                            return PickState656State717Or718(dog);
+                            return TryStartDogStepCallOrHop(dog);
                         case 1:
                             return RequestState655PartnerEvent(dog, otherDog, 0x11);
                     }

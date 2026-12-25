@@ -23,22 +23,22 @@ BOOL StartRandomDogChase(struct DogObject *dog) {
     }
 }
 
-BOOL StartDogChaseState622(struct DogObject *dog) {
+BOOL StartDogChaseRun(struct DogObject *dog) {
     SetDogState(dog, 0x26e);
     return TRUE;
 }
 
-BOOL StartDogChaseState623(struct DogObject *dog) {
+BOOL StartDogChaseRunForSize(struct DogObject *dog) {
     SetDogState(dog, 0x26f);
     return TRUE;
 }
 
-BOOL StartDogFleeState626(struct DogObject *dog) {
+BOOL StartDogFleeRun(struct DogObject *dog) {
     SetDogState(dog, 0x272);
     return TRUE;
 }
 
-BOOL StartDogFleeState627(struct DogObject *dog) {
+BOOL StartDogFleeRunForSize(struct DogObject *dog) {
     SetDogState(dog, 0x273);
     return TRUE;
 }
@@ -80,7 +80,7 @@ BOOL TryEndDogChase(struct DogObject *dog, s32 chaseKind) {
     }
     if (other == NULL) {
         FinishDogTarget(dog);
-        return SetDogState599(dog);
+        return SetDogRoamState(dog);
     }
     if (frames == 0x1f4) {
         if (chaseKind <= 2) {

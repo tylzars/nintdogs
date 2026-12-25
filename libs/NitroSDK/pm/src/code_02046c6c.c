@@ -5,27 +5,27 @@
 #include "code_0204f8b0.h"
 
 void UpdateDogState704(struct DogObject *dog) {
-    UpdateDogState673To716(dog, 1);
+    UpdateDogBesideReply(dog, 1);
 }
 
 void UpdateDogState705(struct DogObject *dog) {
-    UpdateDogState673To716(dog, 7);
+    UpdateDogBesideReply(dog, 7);
 }
 
 void UpdateDogState706(struct DogObject *dog) {
-    UpdateDogState673To716(dog, 8);
+    UpdateDogBesideReply(dog, 8);
 }
 
 void UpdateDogState707(struct DogObject *dog) {
     BOOL isDone;
     isDone = PickRandomBelow_inline(0x32) == 0;
-    UpdateDogState673To716Ex(dog, 7, isDone);
+    UpdateDogBesideReplyEx(dog, 7, isDone);
 }
 
 void UpdateDogState708(struct DogObject *dog) {
     BOOL isDone;
     isDone = PickRandomBelow_inline(0x32) == 0;
-    UpdateDogState673To716Ex(dog, 7, isDone);
+    UpdateDogBesideReplyEx(dog, 7, isDone);
 }
 
 void UpdateDogState709(struct DogObject *dog) {
@@ -37,27 +37,27 @@ void UpdateDogState709(struct DogObject *dog) {
         bodySize2 = GetDogBodySize(dog);
         AddDogSideVelocityBetweenFrames(dog, 0x17, 0x2c, -MUL_FIXED12_ROUNDED(bodySize2, 0xba));
     }
-    UpdateDogState673To716(dog, 1);
+    UpdateDogBesideReply(dog, 1);
 }
 
 void UpdateDogState710(struct DogObject *dog) {
-    UpdateDogState673To716(dog, 4);
+    UpdateDogBesideReply(dog, 4);
 }
 
 void UpdateDogState711(struct DogObject *dog) {
-    UpdateDogState673To716(dog, 4);
+    UpdateDogBesideReply(dog, 4);
 }
 
 void UpdateDogState712(struct DogObject *dog) {
     BOOL isDone;
     isDone = PickRandomBelow_inline(0x32) == 0;
-    UpdateDogState673To716Ex(dog, 8, isDone);
+    UpdateDogBesideReplyEx(dog, 8, isDone);
 }
 
 void UpdateDogState713(struct DogObject *dog) {
     BOOL isDone;
     isDone = PickRandomBelow_inline(0x32) == 0;
-    UpdateDogState673To716Ex(dog, 8, isDone);
+    UpdateDogBesideReplyEx(dog, 8, isDone);
 }
 
 void UpdateDogState714(struct DogObject *dog) {
@@ -69,15 +69,15 @@ void UpdateDogState714(struct DogObject *dog) {
         bodySize2 = GetDogBodySize(dog);
         AddDogSideVelocityBetweenFrames(dog, 0x17, 0x2c, MUL_FIXED12_ROUNDED(bodySize2, 0xba));
     }
-    UpdateDogState673To716(dog, 1);
+    UpdateDogBesideReply(dog, 1);
 }
 
 void UpdateDogState715(struct DogObject *dog) {
-    UpdateDogState673To716(dog, 4);
+    UpdateDogBesideReply(dog, 4);
 }
 
 void UpdateDogState716(struct DogObject *dog) {
-    UpdateDogState673To716(dog, 4);
+    UpdateDogBesideReply(dog, 4);
 }
 
 static inline BOOL TryEndDogState719To727_inline(struct DogObject *dog) {
@@ -90,7 +90,7 @@ static inline BOOL TryEndDogState719To727_inline(struct DogObject *dog) {
     }
     if (targetDog == NULL) {
         FinishDogTarget(dog);
-        return SetDogState599(dog);
+        return SetDogRoamState(dog);
     }
     if (PickRandomBelow_inline(0x64) == 0) {
         if (IsDogKindReplaced(dog)) {
@@ -153,7 +153,7 @@ BOOL UpdateDogState717To727(struct DogObject *dog, BOOL canInterrupt) {
     }
     if (targetDog == NULL || (canInterrupt && (IsDogState729To764_inline(targetDog->mState) == FALSE ||
                                                distanceSquared > GetDogScale(dog) << 4))) {
-        return SetDogState599(dog);
+        return SetDogRoamState(dog);
     }
     if (canInterrupt && TryEndDogState719To727_inline(dog)) {
         return TRUE;

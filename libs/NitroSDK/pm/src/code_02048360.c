@@ -3,7 +3,7 @@
 #include "main/code_02048fe4.h"
 #include "main/code_02050044.h"
 
-void UpdateDogState662(struct DogObject *dog) {
+void UpdateDogBesideAUStart(struct DogObject *dog) {
     s32 scale;
     s32 scale2;
     s32 targetHeight;
@@ -32,7 +32,7 @@ void UpdateDogState662(struct DogObject *dog) {
     SetDogState(dog, 0x298);
 }
 
-void UpdateDogState663(struct DogObject *dog) {
+void UpdateDogBesideAUSit(struct DogObject *dog) {
     s32 scale;
     s32 scale2;
     s32 targetHeight;
@@ -53,7 +53,7 @@ void UpdateDogState663(struct DogObject *dog) {
     SetDogState(dog, 0x298);
 }
 
-void UpdateDogState664(struct DogObject *dog) {
+void UpdateDogBesideAUDown(struct DogObject *dog) {
     s32 scale;
     s32 targetHeight;
 
@@ -68,7 +68,7 @@ void UpdateDogState664(struct DogObject *dog) {
     SetDogState(dog, 0x297);
 }
 
-void UpdateDogState665(struct DogObject *dog) {
+void UpdateDogBesideAUWait(struct DogObject *dog) {
     s32 scale;
     s32 targetHeight;
 
@@ -83,7 +83,7 @@ void UpdateDogState665(struct DogObject *dog) {
     SetDogState(dog, 0x297);
 }
 
-void UpdateDogState666(struct DogObject *dog) {
+void UpdateDogBesideAUEndThenRoam(struct DogObject *dog) {
     s32 bodySize;
     s32 bodySize2;
 
@@ -95,7 +95,7 @@ void UpdateDogState666(struct DogObject *dog) {
     EndDogStateAtAnimEnd_inline(dog);
 }
 
-void UpdateDogState667(struct DogObject *dog) {
+void UpdateDogBesideAUEndMidwayThenRoam(struct DogObject *dog) {
     s32 bodySize;
 
     bodySize = GetDogBodySize(dog);
@@ -103,15 +103,15 @@ void UpdateDogState667(struct DogObject *dog) {
     EndDogStateAtAnimEnd_inline(dog);
 }
 
-void UpdateDogState668(struct DogObject *dog) {
+void UpdateDogBesideWaitThenRoam(struct DogObject *dog) {
     EndDogStateAtAnimEnd_inline(dog);
 }
 
-void UpdateDogState669(struct DogObject *dog) {
+void UpdateDogBesideHopThenRoam(struct DogObject *dog) {
     EndDogStateAtAnimEnd_inline(dog);
 }
 
-static inline void SetDogState717Or718AtAnimEnd_inline(struct DogObject *dog) {
+static inline void SetDogStepCallOrHopAtAnimEnd_inline(struct DogObject *dog) {
     struct DogObject *targetDog;
     u16 roll;
 
@@ -139,16 +139,16 @@ static inline void SetDogState717Or718AtAnimEnd_inline(struct DogObject *dog) {
     }
 }
 
-void UpdateDogState670(struct DogObject *dog) {
-    SetDogState717Or718AtAnimEnd_inline(dog);
+void UpdateDogBesideAUEnd(struct DogObject *dog) {
+    SetDogStepCallOrHopAtAnimEnd_inline(dog);
 }
 
-void UpdateDogState671(struct DogObject *dog) {
-    SetDogState717Or718AtAnimEnd_inline(dog);
+void UpdateDogBesideAUEndMidway(struct DogObject *dog) {
+    SetDogStepCallOrHopAtAnimEnd_inline(dog);
 }
 
-void UpdateDogState672(struct DogObject *dog) {
-    SetDogState717Or718AtAnimEnd_inline(dog);
+void UpdateDogBesideWait(struct DogObject *dog) {
+    SetDogStepCallOrHopAtAnimEnd_inline(dog);
 }
 
 static inline s32 PickDogWinkKind_inline(struct DogObject *dog, u32 frames) {
@@ -165,7 +165,7 @@ static inline s32 PickDogWinkKind_inline(struct DogObject *dog, u32 frames) {
     return 1;
 }
 
-static inline void SetDogState693Or703_inline(struct DogObject *dog, s32 kind) {
+static inline void SetDogBesideReplyEndState_inline(struct DogObject *dog, s32 kind) {
     switch (kind) {
         case 0:
         case 1:
@@ -185,14 +185,14 @@ static inline void SetDogState693Or703_inline(struct DogObject *dog, s32 kind) {
     }
 }
 
-void UpdateDogState673To716(struct DogObject *dog, s32 kind) {
+void UpdateDogBesideReply(struct DogObject *dog, s32 kind) {
     struct DogObject *targetDog;
 
     targetDog = GetDogTargetDog(dog);
     dog->mWinkKind = PickDogWinkKind_inline(dog, dog->mStateFrames);
     UpdateDogItemTarget(dog);
     if (TryStartDogAction(dog, 0xf, FALSE)) {
-        SetDogState693Or703_inline(dog, kind);
+        SetDogBesideReplyEndState_inline(dog, kind);
     } else {
         if (TrySetDogConditionState(dog, NULL)) {
             return;
@@ -200,26 +200,26 @@ void UpdateDogState673To716(struct DogObject *dog, s32 kind) {
         if (TryStartDogTargetState(dog, FALSE)) {
             return;
         }
-        if (targetDog == NULL || !IsDogState661To665_inline(targetDog->mState)) {
-            SetDogState693Or703_inline(dog, kind);
+        if (targetDog == NULL || !IsDogBesideAUState_inline(targetDog->mState)) {
+            SetDogBesideReplyEndState_inline(dog, kind);
         } else {
             if (!IsDogAnimAtEnd(dog)) {
                 return;
             }
-            PickDogState673To716Next(dog, targetDog, kind);
+            PickDogBesideReplyNext(dog, targetDog, kind);
             return;
         }
     }
 }
 
-void UpdateDogState673To716Ex(struct DogObject *dog, s32 kind, BOOL isDone) {
+void UpdateDogBesideReplyEx(struct DogObject *dog, s32 kind, BOOL isDone) {
     struct DogObject *targetDog;
 
     targetDog = GetDogTargetDog(dog);
     dog->mWinkKind = PickDogWinkKind_inline(dog, dog->mStateFrames);
     UpdateDogItemTarget(dog);
     if (TryStartDogAction(dog, 0xf, FALSE)) {
-        SetDogState693Or703_inline(dog, kind);
+        SetDogBesideReplyEndState_inline(dog, kind);
     } else {
         if (TrySetDogConditionState(dog, NULL)) {
             return;
@@ -227,13 +227,13 @@ void UpdateDogState673To716Ex(struct DogObject *dog, s32 kind, BOOL isDone) {
         if (TryStartDogTargetState(dog, FALSE)) {
             return;
         }
-        if (targetDog == NULL || !IsDogState661To665_inline(targetDog->mState)) {
-            SetDogState693Or703_inline(dog, kind);
+        if (targetDog == NULL || !IsDogBesideAUState_inline(targetDog->mState)) {
+            SetDogBesideReplyEndState_inline(dog, kind);
         } else {
             if (!isDone) {
                 return;
             }
-            PickDogState673To716Next(dog, targetDog, kind);
+            PickDogBesideReplyNext(dog, targetDog, kind);
             return;
         }
     }

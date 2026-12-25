@@ -35,20 +35,20 @@ BOOL PickDogCondition3To5PairState(struct DogObject *dog, struct DogObject *othe
                     SetDogState(dog, 0x28f);
                     return TRUE;
                 case 2:
-                    return TryStartDogPairState661_inline(dog);
+                    return TryStartDogPairBeside_inline(dog);
             }
             break;
         case 1:
             midRoll = PickRandomBelow_inline(2);
             switch (midRoll) {
                 case 0:
-                    return TryStartDogPairState661_inline(dog);
+                    return TryStartDogPairBeside_inline(dog);
                 case 1:
                     return PickDogCondition3To5OtherDogState(dog, otherDog, 0);
             }
             break;
         case 0:
-            return TryStartDogPairState661_inline(dog);
+            return TryStartDogPairBeside_inline(dog);
     }
     return FALSE;
 }

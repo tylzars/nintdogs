@@ -4,14 +4,14 @@
 #include "code_02056404.h"
 #include "code_02056b4c.h"
 
-static inline BOOL IsPairState661To665(s32 state) {
+static inline BOOL IsPairBesideAUState(s32 state) {
     if (state >= 0x295 && state <= 0x299) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL IsPairState673To716(s32 state) {
+static inline BOOL IsPairBesideReplyState(s32 state) {
     if (state == 0x2ab || state == 0x2b5 || state == 0x2bf) {
         return FALSE;
     }
@@ -36,52 +36,52 @@ static inline BOOL IsPairState729To764(s32 state) {
 }
 
 static inline BOOL IsStateGivingState770(s32 state) {
-    if (IsPairState661To665(state) || IsPairState673To716(state) || IsPairState717To727(state) ||
+    if (IsPairBesideAUState(state) || IsPairBesideReplyState(state) || IsPairState717To727(state) ||
         IsPairState729To764(state)) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL IsPairState632To635(s32 state) {
+static inline BOOL IsPairApproachDogState(s32 state) {
     if (state >= 0x278 && state <= 0x27b) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL IsPairState642To644(s32 state) {
+static inline BOOL IsPairCircleState(s32 state) {
     if (state >= 0x282 && state <= 0x284) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL IsPairState601To607(s32 state) {
+static inline BOOL IsPairHopStepOrSlipState(s32 state) {
     if (state >= 0x259 && state <= 0x25f) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL IsDogPairState642To644(struct DogObject *dog) {
-    if (IsPairState642To644(dog->mState)) {
+static inline BOOL IsDogPairCircleState(struct DogObject *dog) {
+    if (IsPairCircleState(dog->mState)) {
         return TRUE;
     }
-    if (IsPairState601To607(dog->mState) && IsPairState642To644(dog->mPrevState)) {
+    if (IsPairHopStepOrSlipState(dog->mState) && IsPairCircleState(dog->mPrevState)) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL IsPairState649To650(s32 state) {
+static inline BOOL IsPairCallDogState(s32 state) {
     if (state >= 0x289 && state <= 0x28a) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL IsPairState655To656(s32 state) {
+static inline BOOL IsPairFacingHopState(s32 state) {
     if (state >= 0x28f && state <= 0x290) {
         return TRUE;
     }
@@ -89,19 +89,19 @@ static inline BOOL IsPairState655To656(s32 state) {
 }
 
 static inline BOOL IsDogStateBlockingPick(struct DogObject *dog) {
-    if (IsPairState632To635(dog->mState)) {
+    if (IsPairApproachDogState(dog->mState)) {
         return TRUE;
     }
-    if (IsDogPairState642To644(dog)) {
+    if (IsDogPairCircleState(dog)) {
         return TRUE;
     }
-    if (IsPairState649To650(dog->mState)) {
+    if (IsPairCallDogState(dog->mState)) {
         return TRUE;
     }
-    if (IsPairState655To656(dog->mState)) {
+    if (IsPairFacingHopState(dog->mState)) {
         return TRUE;
     }
-    if (IsPairState661To665(dog->mState)) {
+    if (IsPairBesideAUState(dog->mState)) {
         return TRUE;
     }
     if (IsPairState717To727(dog->mState)) {

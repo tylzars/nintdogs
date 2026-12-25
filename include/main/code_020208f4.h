@@ -765,7 +765,7 @@ s32 PickDogSubPoseConditionState(void *dogArg, s32 subPose);
 s32 PickDogConditionState(void *dog);
 void PickDogConditionStateForMode(void *dog);
 void *GetOtherDog(struct DogObject *dog);
-BOOL SetDogState599(struct DogObject *dog);
+BOOL SetDogRoamState(struct DogObject *dog);
 BOOL PickDogTargetState(struct DogObject *dog);
 BOOL PickDogState1136To1139(struct DogObject *dog);
 s32 TurnDogToCamera(void *dogArg);
@@ -1101,7 +1101,7 @@ static inline s32 TryEndDogPairState_inline(struct DogObject *dog, struct DogObj
     if (otherDog) {
         return 0;
     }
-    SetDogState599(dog);
+    SetDogRoamState(dog);
     FinishDogTarget(dog);
     return 1;
 }
@@ -1143,7 +1143,7 @@ static inline s32 GetDogScaleSquared_inline(struct DogObject *dog) {
     return MUL_FIXED12_ROUNDED(scale2, scale);
 }
 
-static inline s32 TryStartDogPairState661_inline(struct DogObject *dog) {
+static inline s32 TryStartDogPairBeside_inline(struct DogObject *dog) {
     struct DogObject *target;
 
     target = GetDogTargetDog(dog);
@@ -1158,7 +1158,7 @@ static inline s32 TryStartDogPairState661_inline(struct DogObject *dog) {
     return 1;
 }
 
-static inline s32 TryStartDogPairState649_inline(struct DogObject *dog) {
+static inline s32 TryStartDogPairCall_inline(struct DogObject *dog) {
     struct DogObject *target;
 
     target = GetDogTargetDog(dog);
@@ -1172,7 +1172,7 @@ static inline s32 TryStartDogPairState649_inline(struct DogObject *dog) {
     return 1;
 }
 
-static inline s32 TryStartDogPairState655_inline(struct DogObject *dog) {
+static inline s32 TryStartDogPairFacingHop_inline(struct DogObject *dog) {
     struct DogObject *target;
 
     target = GetDogTargetDog(dog);
@@ -1186,7 +1186,7 @@ static inline s32 TryStartDogPairState655_inline(struct DogObject *dog) {
     return 1;
 }
 
-static inline s32 TryStartDogPairState642_inline(struct DogObject *dog) {
+static inline s32 TryStartDogPairCircle_inline(struct DogObject *dog) {
     struct DogObject *target;
 
     target = GetDogTargetDog(dog);
@@ -1231,7 +1231,7 @@ static inline void TurnDogCameraRelative_inline(struct DogObject *dog, s32 facin
     }
 }
 
-static inline s32 TryStartDogPairState623_inline(struct DogObject *dog, struct DogObject *otherDog) {
+static inline s32 TryStartDogPairChase_inline(struct DogObject *dog, struct DogObject *otherDog) {
     if ((GetDogPairActionMask() & 0x100) == 0) {
         return PickDogConditionState(dog);
     }
@@ -1245,7 +1245,7 @@ static inline s32 TryStartDogPairState623_inline(struct DogObject *dog, struct D
     return 1;
 }
 
-static inline s32 TryStartDogPairState627_inline(struct DogObject *dog, struct DogObject *otherDog) {
+static inline s32 TryStartDogPairFlee_inline(struct DogObject *dog, struct DogObject *otherDog) {
     if ((GetDogPairActionMask() & 0x100) == 0) {
         return PickDogConditionState(dog);
     }
@@ -1279,7 +1279,7 @@ static inline void EndDogStateAtAnimEnd_inline(struct DogObject *dog) {
         return;
     }
     FinishDogTarget(dog);
-    SetDogState599(dog);
+    SetDogRoamState(dog);
 }
 
 static inline s32 ScaleByDogSize(s32 value, void *dog) {
@@ -1289,14 +1289,14 @@ static inline s32 ScaleByDogSize(s32 value, void *dog) {
     return MUL_FIXED12_ROUNDED(scale, value);
 }
 
-static inline s32 IsDogState601To607_inline(s32 state) {
+static inline s32 IsDogHopStepOrSlipState_inline(s32 state) {
     if (state >= 0x259 && state <= 0x25f) {
         return 1;
     }
     return 0;
 }
 
-static inline s32 IsDogState661To665_inline(s32 state) {
+static inline s32 IsDogBesideAUState_inline(s32 state) {
     if (state >= 0x295 && state <= 0x299) {
         return 1;
     }
@@ -1313,7 +1313,7 @@ static inline u16 PickRandomBelow_inline(u16 limit) {
     return (u16) ((u32) (limit * (u16) seed) >> 0x10);
 }
 
-static inline BOOL PickState656State717Or718(struct DogObject *dog) {
+static inline BOOL TryStartDogStepCallOrHop(struct DogObject *dog) {
     struct DogObject *target;
 
     target = GetDogTargetDog(dog);
@@ -1348,7 +1348,7 @@ static inline s32 IsDogChasing_inline(struct DogObject *dog, s32 targetIndex) {
     if (IsDogChasingTarget_inline(dog, state, targetIndex)) {
         return 1;
     }
-    if (IsDogState601To607_inline(state)) {
+    if (IsDogHopStepOrSlipState_inline(state)) {
         if (IsDogChasingTarget_inline(dog, dog->mPrevState, targetIndex)) {
             return 1;
         }

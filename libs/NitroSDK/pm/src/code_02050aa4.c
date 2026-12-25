@@ -90,7 +90,7 @@ BOOL PickDogEvent16State(struct DogObject *dog) {
     }
 }
 
-BOOL PickDogState662To665At250(struct DogObject *dog, struct DogObject *otherDog, s32 fallbackState) {
+BOOL PickDogBesideAUNextAt250(struct DogObject *dog, struct DogObject *otherDog, s32 fallbackState) {
     BOOL isOtherHighReaction;
     s32 highPairReaction;
     s32 pairReaction;

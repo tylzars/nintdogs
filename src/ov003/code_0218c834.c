@@ -1000,16 +1000,16 @@ void UpdateDogState952(struct DogObject *dog) {
     item = GetItemOrNull_inline(gFieldControl->mItemIndex);
     if (item != NULL && !IsItemUnavailable_inline(item)) {
         if (item->mStatus.mCategory == 0 && (GetBowlServings(item) == 0 || GetDogStat(dog, 3) <= 0x12c)) {
-            SetDogState599(dog);
+            SetDogRoamState(dog);
         } else if (item->mStatus.mCategory == 1 && (GetBowlServings(item) == 0 || GetDogStat(dog, 4) <= 0x96)) {
-            SetDogState599(dog);
+            SetDogRoamState(dog);
         } else {
             SetDogTarget(dog, (s16) (item->mItemIndex + 3));
             TryPickDogTargetItemState(dog);
             dog->mStateCounter = 0;
         }
     } else {
-        SetDogState599(dog);
+        SetDogRoamState(dog);
     }
     ClearDogAction(dog);
 }
@@ -1049,7 +1049,7 @@ void UpdateDogState953(struct DogObject *dog) {
         SetDogState(dog, (s16) (GetDogScoreLevel(dog, GetDogSkill(dog, 4)) + 0x3ba));
         dog->mStateCounter = 0;
     } else {
-        SetDogState599(dog);
+        SetDogRoamState(dog);
     }
     ClearDogAction(dog);
 }
@@ -4551,7 +4551,7 @@ void UpdateDogLeadQueueState(struct DogObject *dog) {
     if (IsDogDoingTrick(dog, 0x4e)) {
         ClearDogAction(dog);
     }
-    SetDogState599(dog);
+    SetDogRoamState(dog);
 }
 
 void UpdateDogFollowQueueState(struct DogObject *dog) {
@@ -4581,5 +4581,5 @@ void UpdateDogFollowQueueState(struct DogObject *dog) {
     if (IsDogDoingTrick(dog, 0x4e)) {
         ClearDogAction(dog);
     }
-    SetDogState599(dog);
+    SetDogRoamState(dog);
 }

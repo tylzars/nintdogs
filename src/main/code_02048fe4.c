@@ -4,14 +4,14 @@
 #include "code_02050fb8.h"
 #include "itcm/code_01ff8058.h"
 
-static inline BOOL IsBesideState661To665_inline(s16 state) {
+static inline BOOL IsBesideAUState_inline(s16 state) {
     if (state >= 0x295 && state <= 0x299) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL IsBesideState673To716_inline(s16 state) {
+static inline BOOL IsBesideReplyState_inline(s16 state) {
     if (state == 0x2ab || state == 0x2b5 || state == 0x2bf) {
         return FALSE;
     }
@@ -31,7 +31,7 @@ static inline BOOL TryEndDogBesideState_inline(struct DogObject *dog, s32 nextSt
         return TRUE;
     }
     if (frames == 250) {
-        return PickDogState662To665At250(dog, other, nextState);
+        return PickDogBesideAUNextAt250(dog, other, nextState);
     }
     if (frames == 1000) {
         switch (PickDogPairReaction(dog, other)) {
@@ -205,8 +205,7 @@ BOOL UpdateDogBesideTarget(struct DogObject *dog, s32 *lookHeight, BOOL skipsRan
         SetDogState(dog, nextState);
         return TRUE;
     }
-    if (other == NULL ||
-        (!IsBesideState661To665_inline(other->mState) && !IsBesideState673To716_inline(other->mState))) {
+    if (other == NULL || (!IsBesideAUState_inline(other->mState) && !IsBesideReplyState_inline(other->mState))) {
         SetDogState(dog, nextState);
         return TRUE;
     }

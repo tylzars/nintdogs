@@ -11,7 +11,7 @@ BOOL PickDogCondition1PairState(struct DogObject *dog, struct DogObject *otherDo
         case 2:
             switch (PickRandomBelow_inline(3)) {
                 case 0:
-                    return TryStartDogPairState642_inline(dog);
+                    return TryStartDogPairCircle_inline(dog);
                 case 1:
                     target = GetDogTargetDog(dog);
                     if ((GetDogPairActionMask() & 4) == 0) {
@@ -31,7 +31,7 @@ BOOL PickDogCondition1PairState(struct DogObject *dog, struct DogObject *otherDo
         case 1:
             return PickDogCondition1Or2OtherDogState(dog, otherDog, 0);
         case 0:
-            return TryStartDogPairState642_inline(dog);
+            return TryStartDogPairCircle_inline(dog);
     }
     return FALSE;
 }
@@ -44,7 +44,7 @@ BOOL PickDogCondition2PairState(struct DogObject *dog, struct DogObject *otherDo
         case 2:
             switch (PickRandomBelow_inline(3)) {
                 case 0:
-                    return TryStartDogPairState642_inline(dog);
+                    return TryStartDogPairCircle_inline(dog);
                 case 1:
                     return TryStartDogState717Or718_inline(dog);
                 case 2:
@@ -58,7 +58,7 @@ BOOL PickDogCondition2PairState(struct DogObject *dog, struct DogObject *otherDo
         case 0:
             switch (PickRandomBelow_inline(3)) {
                 case 0:
-                    return TryStartDogPairState642_inline(dog);
+                    return TryStartDogPairCircle_inline(dog);
                 case 1:
                     return TryStartDogState717Or718_inline(dog);
                 case 2:

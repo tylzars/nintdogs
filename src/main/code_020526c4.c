@@ -1,7 +1,7 @@
 #include "main/code_020526c4.h"
 #include "main/code_020208f4.h"
 
-BOOL PickDogState649Next(struct DogObject *dog, struct DogObject *otherDog) {
+BOOL PickDogCallDogNext(struct DogObject *dog, struct DogObject *otherDog) {
     s32 otherState;
     s32 reaction;
     struct DogObject *target655;
@@ -27,7 +27,7 @@ BOOL PickDogState649Next(struct DogObject *dog, struct DogObject *otherDog) {
                             SetDogState(dog, 0x28f);
                             return TRUE;
                         case 1:
-                            return TryStartDogPairState661_inline(dog);
+                            return TryStartDogPairBeside_inline(dog);
                         case 2:
                             target717 = GetDogTargetDog(dog);
                             if ((GetDogPairActionMask() & 0x20) == 0) {
@@ -64,7 +64,7 @@ BOOL PickDogState649Next(struct DogObject *dog, struct DogObject *otherDog) {
                 case 1:
                     switch (PickRandomBelow_inline(2)) {
                         case 0:
-                            return TryStartDogPairState661_inline(dog);
+                            return TryStartDogPairBeside_inline(dog);
                         case 1:
                             return TryStartDogPairActionState_inline(dog, otherDog, 0x80, 0x26e, 0x17);
                     }

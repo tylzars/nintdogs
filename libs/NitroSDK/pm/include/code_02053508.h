@@ -4,8 +4,8 @@
 
 struct DogObject;
 
-BOOL PickDogState632To633Next(struct DogObject *dog);
-BOOL PickDogState634Next(struct DogObject *dog);
+BOOL PickDogApproachDogNext(struct DogObject *dog);
+BOOL PickDogApproachDogHopBackNext(struct DogObject *dog);
 BOOL SetDogEvent9State(struct DogObject *dog);
 BOOL PickDogEvent10State(struct DogObject *dog);
-BOOL PickDogState642Next(struct DogObject *dog, struct DogObject *otherDog);
+BOOL PickDogCircleNext(struct DogObject *dog, struct DogObject *otherDog);

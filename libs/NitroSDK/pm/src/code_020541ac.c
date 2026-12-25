@@ -1,7 +1,7 @@
 #include "code_020541ac.h"
 #include "main/code_020208f4.h"
 
-BOOL PickDogState632To633At250(struct DogObject *dog, struct DogObject *otherDog) {
+BOOL PickDogApproachDogNextAt250(struct DogObject *dog, struct DogObject *otherDog) {
     s32 otherState;
     s32 extraChoices;
     BOOL isState633Stepped;
@@ -43,7 +43,7 @@ BOOL PickDogState632To633At250(struct DogObject *dog, struct DogObject *otherDog
                     switch (PickRandomBelow_inline(extraChoices + 2)) {
                         case 0:
                             FinishDogTarget(dog);
-                            return SetDogState599(dog);
+                            return SetDogRoamState(dog);
                         case 1:
                             SetDogState(dog, 0x301);
                             SetDogTarget(otherDog, (s16) (s32) dog->mDogIndex);
@@ -67,18 +67,18 @@ BOOL PickDogState632To633At250(struct DogObject *dog, struct DogObject *otherDog
                 case 1:
                     switch (PickRandomBelow_inline(4)) {
                         case 0:
-                            return TryStartDogPairState642_inline(dog);
+                            return TryStartDogPairCircle_inline(dog);
                         case 1:
-                            return TryStartDogPairState649_inline(dog);
+                            return TryStartDogPairCall_inline(dog);
                         case 2:
-                            return TryStartDogPairState655_inline(dog);
+                            return TryStartDogPairFacingHop_inline(dog);
                         case 3:
-                            return TryStartDogPairState661_inline(dog);
+                            return TryStartDogPairBeside_inline(dog);
                     }
                     break;
                 case 0:
                     FinishDogTarget(dog);
-                    return SetDogState599(dog);
+                    return SetDogRoamState(dog);
                 case -1:
                     switch (PickRandomBelow_inline(4)) {
                         case 0:
@@ -105,12 +105,12 @@ BOOL PickDogState632To633At250(struct DogObject *dog, struct DogObject *otherDog
             return FALSE;
         case 0x281:
             FinishDogTarget(dog);
-            return SetDogState599(dog);
+            return SetDogRoamState(dog);
     }
     return FALSE;
 }
 
-BOOL PickDogState632To633At800(struct DogObject *dog, struct DogObject *otherDog) {
+BOOL PickDogApproachDogNextAt800(struct DogObject *dog, struct DogObject *otherDog) {
     s32 otherState;
     s32 reaction;
 
@@ -119,27 +119,27 @@ BOOL PickDogState632To633At800(struct DogObject *dog, struct DogObject *otherDog
         default:
             if (IsDogKindReplaced(otherDog)) {
                 FinishDogTarget(dog);
-                return SetDogState599(dog);
+                return SetDogRoamState(dog);
             }
             reaction = PickDogPairReaction(dog, otherDog);
             switch (reaction) {
                 case 1:
                     switch (PickRandomBelow_inline(5)) {
                         case 0:
-                            return TryStartDogPairState642_inline(dog);
+                            return TryStartDogPairCircle_inline(dog);
                         case 1:
-                            return TryStartDogPairState649_inline(dog);
+                            return TryStartDogPairCall_inline(dog);
                         case 2:
-                            return TryStartDogPairState655_inline(dog);
+                            return TryStartDogPairFacingHop_inline(dog);
                         case 3:
-                            return TryStartDogPairState661_inline(dog);
+                            return TryStartDogPairBeside_inline(dog);
                         case 4:
-                            return PickState656State717Or718(dog);
+                            return TryStartDogStepCallOrHop(dog);
                     }
                     break;
                 case 0:
                     FinishDogTarget(dog);
-                    return SetDogState599(dog);
+                    return SetDogRoamState(dog);
                 case -1:
                     switch (PickRandomBelow_inline(2)) {
                         case 0:

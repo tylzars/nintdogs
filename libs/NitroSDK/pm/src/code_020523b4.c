@@ -1,7 +1,7 @@
 #include "code_020523b4.h"
 #include "main/code_020208f4.h"
 
-BOOL PickDogState650Next(struct DogObject *dog) {
+BOOL PickDogCallDogFollowNext(struct DogObject *dog) {
     struct DogObject *target;
     s32 reaction;
 
@@ -12,16 +12,16 @@ BOOL PickDogState650Next(struct DogObject *dog) {
     }
     if (target == NULL) {
         FinishDogTarget(dog);
-        return SetDogState599(dog);
+        return SetDogRoamState(dog);
     }
     if (IsDogCollidingWithDog(dog, GetDogIndex(target))) {
         if (IsDogKindReplaced(target)) {
-            return PickState656State717Or718(dog);
+            return TryStartDogStepCallOrHop(dog);
         } else {
             reaction = PickDogPairReaction(dog, target);
             switch (reaction) {
                 case 1:
-                    return PickState656State717Or718(dog);
+                    return TryStartDogStepCallOrHop(dog);
                 case 0:
                     FinishDogTarget(dog);
                     return PickDogConditionState(dog);

@@ -2,12 +2,12 @@
 
 struct DogObject;
 
-void UpdateDogState645(struct DogObject *dog);
-void UpdateDogState646(struct DogObject *dog);
-void UpdateDogState647(struct DogObject *dog);
-void UpdateDogState648(struct DogObject *dog);
-void UpdateDogState649(struct DogObject *dog);
-void UpdateDogState650(struct DogObject *dog);
-void UpdateDogState651(struct DogObject *dog);
-void UpdateDogState652(struct DogObject *dog);
-void UpdateDogState653(struct DogObject *dog);
+void UpdateDogCircleReplyWait(struct DogObject *dog);
+void UpdateDogCircleReplyKeepAway(struct DogObject *dog);
+void UpdateDogCircleReplyCircle(struct DogObject *dog);
+void UpdateDogCircleReplyBite(struct DogObject *dog);
+void UpdateDogCallDog(struct DogObject *dog);
+void UpdateDogCallDogFollow(struct DogObject *dog);
+void UpdateDogCallReplyWait(struct DogObject *dog);
+void UpdateDogCallReplyKeepAway(struct DogObject *dog);
+void UpdateDogCallReplyCall(struct DogObject *dog);

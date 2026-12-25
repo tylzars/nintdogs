@@ -79,7 +79,7 @@ void UpdateDogState769(struct DogObject *dog) {
     if (!IsDogAnimFrameAtLeast(dog, 0x1a)) {
         return;
     }
-    SetDogState599(dog);
+    SetDogRoamState(dog);
 }
 
 void UpdateDogState770(struct DogObject *dog) {
@@ -101,7 +101,7 @@ void UpdateDogState770(struct DogObject *dog) {
     }
     if (partner == NULL) {
         dog->mOtherDogIndex = -1;
-        SetDogState599(dog);
+        SetDogRoamState(dog);
         return;
     }
     frames = dog->mStateFrames;
@@ -109,7 +109,7 @@ void UpdateDogState770(struct DogObject *dog) {
         return;
     }
     dog->mOtherDogIndex = -1;
-    SetDogState599(dog);
+    SetDogRoamState(dog);
 }
 
 void UpdateDogState771(struct DogObject *dog) {
@@ -126,7 +126,7 @@ void UpdateDogState771(struct DogObject *dog) {
     }
     if (partner == NULL) {
         dog->mOtherDogIndex = -1;
-        SetDogState599(dog);
+        SetDogRoamState(dog);
         return;
     }
     frames = dog->mStateFrames;
@@ -134,7 +134,7 @@ void UpdateDogState771(struct DogObject *dog) {
         return;
     }
     dog->mOtherDogIndex = -1;
-    SetDogState599(dog);
+    SetDogRoamState(dog);
 }
 
 void UpdateDogState772(struct DogObject *dog) {
@@ -382,13 +382,13 @@ void UpdateDogState776(struct DogObject *dog) {
                 }
                 break;
             default:
-                SetDogState599(dog);
+                SetDogRoamState(dog);
                 break;
         }
         ClearDogAction(dog);
         return;
     }
-    SetDogState599(dog);
+    SetDogRoamState(dog);
     ClearDogAction(dog);
 }
 
@@ -7389,7 +7389,7 @@ void GetDogBodyPoint(struct DogObject *dog, Vec3 *outPos, s32 point) {
             *outPos = dog->mHeadPos;
             axis = dog->mSideAxis;
             AddScaledVec3(size >> 1, &axis, outPos, outPos);
-            if (IsDogState673To696(dog)) {
+            if (IsDogBesideReplyStandOrSitState(dog)) {
                 axis = dog->mFrontAxis;
                 AddScaledVec3(-(size >> 3), &axis, outPos, outPos);
             }
@@ -7403,7 +7403,7 @@ void GetDogBodyPoint(struct DogObject *dog, Vec3 *outPos, s32 point) {
             *outPos = dog->mHeadPos;
             axis = dog->mSideAxis;
             AddScaledVec3(-(size >> 1), &axis, outPos, outPos);
-            if (IsDogState673To696(dog)) {
+            if (IsDogBesideReplyStandOrSitState(dog)) {
                 axis = dog->mFrontAxis;
                 AddScaledVec3(-(size >> 3), &axis, outPos, outPos);
             }
@@ -7463,7 +7463,7 @@ void GetDogBodyPoint(struct DogObject *dog, Vec3 *outPos, s32 point) {
             *outPos = dog->mNeckPos;
             axis = dog->mSideAxis;
             AddScaledVec3(size >> 1, &axis, outPos, outPos);
-            if (IsDogState673To696(dog)) {
+            if (IsDogBesideReplyStandOrSitState(dog)) {
                 axis = dog->mFrontAxis;
                 AddScaledVec3(-(size >> 2), &axis, outPos, outPos);
             }
@@ -7479,7 +7479,7 @@ void GetDogBodyPoint(struct DogObject *dog, Vec3 *outPos, s32 point) {
             *outPos = dog->mNeckPos;
             axis = dog->mSideAxis;
             AddScaledVec3(-(size >> 1), &axis, outPos, outPos);
-            if (IsDogState673To696(dog)) {
+            if (IsDogBesideReplyStandOrSitState(dog)) {
                 axis = dog->mFrontAxis;
                 AddScaledVec3(-(size >> 2), &axis, outPos, outPos);
             }
@@ -7573,7 +7573,7 @@ void GetDogBodyPoint(struct DogObject *dog, Vec3 *outPos, s32 point) {
             AddScaledVec3(0x1cd4, &axisX, outPos, outPos);
             AddScaledVec3(0x4ce, &axisY, outPos, outPos);
             AddScaledVec3(-0x4ce, &axisZ, outPos, outPos);
-            if (IsDogState673To696(dog)) {
+            if (IsDogBesideReplyStandOrSitState(dog)) {
                 outPos->y += MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0x1cd4);
             } else {
                 outPos->y += MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0x166c);
@@ -7601,7 +7601,7 @@ void GetDogBodyPoint(struct DogObject *dog, Vec3 *outPos, s32 point) {
             AddScaledVec3(0x1cd4, &axisX, outPos, outPos);
             AddScaledVec3(0x4ce, &axisY, outPos, outPos);
             AddScaledVec3(0x4ce, &axisZ, outPos, outPos);
-            if (IsDogState673To696(dog)) {
+            if (IsDogBesideReplyStandOrSitState(dog)) {
                 outPos->y += MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0x1cd4);
             } else {
                 outPos->y += MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0x166c);
@@ -9273,7 +9273,7 @@ void *GetOtherDog(struct DogObject *dog) {
     return NULL;
 }
 
-BOOL SetDogState599(struct DogObject *dog) {
+BOOL SetDogRoamState(struct DogObject *dog) {
     dog->mState = 0x257;
     return TRUE;
 }
@@ -10775,22 +10775,22 @@ void ProcessDogEvent20(struct DogObject *dog) {
 }
 
 void ProcessDogEvent21(struct DogObject *dog) {
-    StartDogChaseState622(dog);
+    StartDogChaseRun(dog);
     dog->mPendingEventKind = 0;
 }
 
 void ProcessDogEvent22(struct DogObject *dog) {
-    StartDogChaseState623(dog);
+    StartDogChaseRunForSize(dog);
     dog->mPendingEventKind = 0;
 }
 
 void ProcessDogEvent23(struct DogObject *dog) {
-    StartDogFleeState626(dog);
+    StartDogFleeRun(dog);
     dog->mPendingEventKind = 0;
 }
 
 void ProcessDogEvent24(struct DogObject *dog) {
-    StartDogFleeState627(dog);
+    StartDogFleeRunForSize(dog);
     dog->mPendingEventKind = 0;
 }
 

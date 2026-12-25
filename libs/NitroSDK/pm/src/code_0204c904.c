@@ -220,7 +220,7 @@ void UpdateDogFacingGesture(struct DogObject *dog, void *other) {
     }
 }
 
-BOOL TryStartDogState606Or607(struct DogObject *dog) {
+BOOL TryStartDogRunSlip(struct DogObject *dog) {
     u32 frames;
     s32 animId;
     s32 prevState;
@@ -262,7 +262,7 @@ static inline BOOL IsDogFleeing_inline(struct DogObject *dog) {
     if (IsDogFleeState_inline(state)) {
         return TRUE;
     }
-    if (IsDogState601To607_inline(state)) {
+    if (IsDogHopStepOrSlipState_inline(state)) {
         if (IsDogFleeState_inline(dog->mPrevState)) {
             return TRUE;
         }
