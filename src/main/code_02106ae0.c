@@ -66,7 +66,7 @@ void QueueHomeClockImages(void) {
         }
     }
     v5 = &gConsole->mClock3d;
-    v6 = func_02006b68(v5->mPalette);
+    v6 = LoadNclrData(v5->mPalette);
     if (IsClockStyleA() != 0) {
         v11 = GetCellPalette(2, 0x10);
         v12 = GetCellPalette(2, 0x11);

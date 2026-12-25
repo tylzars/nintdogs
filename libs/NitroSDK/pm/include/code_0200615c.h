@@ -94,11 +94,11 @@ struct Unk0214d750B {
     /* 3c */ TPData mUnk_3c;
 };
 
-extern void (*const data_02124d2c[])(void *, s32, u32);
-extern u8 data_02134f6c[];
-extern u8 data_02134f78[];
-extern NNSFndHeapHandle data_0214d62c;
-extern struct Unk0214d630 data_0214d630[];
+extern void (*const gLoadBgCharFunctions[])(void *, s32, u32);
+extern u8 gDefaultHeapTagName[];
+extern u8 gNoneTagName[];
+extern NNSFndHeapHandle gTaggedHeap;
+extern struct Unk0214d630 gHeapGroupTags[];
 extern struct Unk0214d670 data_0214d670[];
-extern struct Unk0214d750B *data_0214d750;
+extern struct Unk0214d750B *gClockAndTouch;
 void MIi_CpuClear32(u32 a0, void *a1, u32 a2);

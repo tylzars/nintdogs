@@ -85,7 +85,7 @@ void UpdateConsoleDateTime(void) {
     struct RTCTime *time;
 
     console = gConsole;
-    rtc = data_0214d750;
+    rtc = gClockAndTouch;
     dateTime = &console->mClock;
     date = &rtc->mUnk_1c;
     time = &rtc->mUnk_2c;
@@ -144,10 +144,10 @@ BOOL LoadConsoleSubBg(s32 archiveId, char *paletteName, char *charName, char *sc
     screenFiles[1] = FindConsoleFile(archiveId, screenName1);
     screenFiles[2] = FindConsoleFile(archiveId, screenName2);
     screenFiles[3] = 0;
-    chars = func_02006b9c(charFile);
+    chars = LoadNcgrData(charFile);
     layerBg->mChars = chars->mUnk_14;
     layerBg->mCharSize = chars->mUnk_10;
-    layerBg->mPalette = func_02006b68(palette)->mRawData;
+    layerBg->mPalette = LoadNclrData(palette)->mRawData;
     for (slot = 0; slot < 4; slot++) {
         if (screenFiles[slot] != 0) {
             if (NNS_G2dGetUnpackedScreenData(screenFiles[slot], &screenData) != 0) {
@@ -176,10 +176,10 @@ BOOL LoadConsoleMainBg(s32 archiveId, char *paletteName, char *charName, char *s
     charFile = FindConsoleFile(archiveId, charName);
     screenFiles[0] = FindConsoleFile(archiveId, screenName1);
     screenFiles[1] = FindConsoleFile(archiveId, screenName2);
-    chars = func_02006b9c(charFile);
+    chars = LoadNcgrData(charFile);
     layerBg->mChars = chars->mUnk_14;
     layerBg->mCharSize = chars->mUnk_10;
-    layerBg->mPalette = func_02006b68(palette)->mRawData;
+    layerBg->mPalette = LoadNclrData(palette)->mRawData;
     layerBg->mScreenMaps[2] = 0;
     layerBg->mScreenMaps[3] = 0;
     for (slot = 0; slot < 2; slot++) {

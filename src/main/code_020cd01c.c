@@ -122,7 +122,7 @@ s32 func_020cd6bc(struct Unk020cd6bc *a0) {
         b16.mHour = a0->mUnk_10;
         b16.mMinute = a0->mUnk_0f;
         b16.mSecond = a0->mUnk_0e;
-        v1 = func_020072f4(&b0) != 0 && func_020072c0(&b16) != 0;
+        v1 = IsRtcDateValid(&b0) != 0 && IsRtcTimeValid(&b16) != 0;
     }
     return v1;
 }

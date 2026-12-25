@@ -241,13 +241,13 @@ struct Unk02159e9cB *CreateCompeLogo(void *heap, s32 compeKind, s32 compeClass) 
     logo->mUnk_30 = 0;
     cellsExtension = "ncer";
     snprintf(path, 0x40, "/%s%02d.%s", GetCompeLogoFileStem(compeKind), fileNumber = compeClass - 1, cellsExtension);
-    logo->mUnk_08 = func_02006bd0(FindSceneDirFile(path));
+    logo->mUnk_08 = LoadNcerData(FindSceneDirFile(path));
     charsExtension = "ncgr";
     snprintf(path, 0x40, "/%s%02d.%s", GetCompeLogoFileStem(compeKind), fileNumber, charsExtension);
-    logo->mUnk_0c = func_02006b9c(FindSceneDirFile(path));
+    logo->mUnk_0c = LoadNcgrData(FindSceneDirFile(path));
     paletteExtension = "nclr";
     snprintf(path, 0x40, "/%s%02d.%s", GetCompeLogoFileStem(compeKind), fileNumber, paletteExtension);
-    logo->mUnk_10 = func_02006b68(FindSceneDirFile(path));
+    logo->mUnk_10 = LoadNclrData(FindSceneDirFile(path));
     logo->mUnk_14 = NNS_G2dGetCellDataByIdx(logo->mUnk_08, 0);
     logo->mUnk_18 = 0x80000;
     logo->mUnk_1c = 0x52000;
@@ -321,8 +321,8 @@ void UpdateCompeLogo(void) {
     firstPos[1] = gCompeLogo->mUnk_24 + gCompeLogo->mUnk_1c;
     secondPos[0] = gCompeLogo->mUnk_34 + gCompeLogo->mUnk_2c;
     secondPos[1] = gCompeLogo->mUnk_38 + gCompeLogo->mUnk_30;
-    func_02006c04(oam, gCompeLogo->mUnk_14, NULL, firstPos, 0, 0);
-    func_02006c04(oam, gCompeLogo->mUnk_28, NULL, secondPos, 0, 0);
+    AddOamBufferCell(oam, gCompeLogo->mUnk_14, NULL, firstPos, 0, 0);
+    AddOamBufferCell(oam, gCompeLogo->mUnk_28, NULL, secondPos, 0, 0);
 }
 
 void StartCompeLogo(void) {

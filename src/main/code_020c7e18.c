@@ -89,7 +89,7 @@ void CreateDogAnmBufferPool(NNSFndHeapHandle heap, s32 dogCount) {
         buffer->mUseCount = 0;
     }
     gDogAnmBufferPool = pool;
-    func_020066f0(0xc, NopDogAnmBufferCallback);
+    SetDebugMonitorCallback(0xc, NopDogAnmBufferCallback);
 }
 
 struct DogAnmBuffer **ClearDogAnmBufferPoolPointer(void) {
@@ -215,7 +215,7 @@ s32 FinishDogArcLoad(struct Unk020c7c48W *loader) {
     snprintf(path, 0x40, "%s:%s.nce.bncd", gDogArcMountName, code);
     loader->mUnk_8c = ArchiveFileGetAddress(path);
     snprintf(path, 0x40, "%s:%s.NCLR", gDogArcMountName, code);
-    loader->mUnk_90 = func_02006b68(ArchiveFileGetAddress(path));
+    loader->mUnk_90 = LoadNclrData(ArchiveFileGetAddress(path));
     ArchiveUnload(loader->mUnk_84);
     loader->mUnk_84 = NULL;
     loader->mUnk_b4 = 0;

@@ -154,7 +154,7 @@ void InitStartupLibraries(void) {
     RTC_Init();
     FS_Init(-1);
     SetDefaultFsDma(-1);
-    func_02006678();
+    InitTouchState();
 }
 
 // Reads every arena bound and drops the result.

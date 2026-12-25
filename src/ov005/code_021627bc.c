@@ -229,7 +229,7 @@ struct Unkov005_02165fa4 *InitBath(s32 *heap) {
     SetMatAnim(texAnim, gBath->mUnk_80);
     texAnim->mUnk_00 = 0;
     texAnim->mUnk_08 = 0x1000;
-    func_020066f0(0xb, (void (*)()) GetBathRootNode);
+    SetDebugMonitorCallback(0xb, (void (*)()) GetBathRootNode);
     return gBath;
 }
 

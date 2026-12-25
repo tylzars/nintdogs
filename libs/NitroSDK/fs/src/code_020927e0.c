@@ -22,7 +22,7 @@ void SetAllDogsRandomCueAction(void) {
     struct Unk0214d750B *clock;
 
     variant = 1;
-    clock = data_0214d750;
+    clock = gClockAndTouch;
     time = &clock->mUnk_2c;
     seed = time->mSecond + (clock->mUnk_2c.mHour + time->mMinute);
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {

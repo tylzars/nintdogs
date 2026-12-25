@@ -76,9 +76,9 @@ void UploadFieldFrame(void) {
     subOam = data_02159e74->mUnk_10;
     GXS_LoadOAM(subOam->mUnk_04, 0, subOam->mUnk_00 << 3);
     UpdateConsoleBeforeTransfer();
-    callback = data_0214d758.mUnk_14;
+    callback = gSubCircleWipe.mUnk_14;
     if (callback != NULL) {
-        callback(&data_0214d758);
+        callback(&gSubCircleWipe);
     }
     if (IsTakeWalkActive() != 0) {
         SetWalkMapBgScroll();
@@ -113,9 +113,9 @@ s32 RunField(void *args) {
         subOam = data_02159e74->mUnk_10;
         GXS_LoadOAM(subOam->mUnk_04, 0, subOam->mUnk_00 << 3);
         UpdateConsoleBeforeTransfer();
-        callback = data_0214d758.mUnk_14;
+        callback = gSubCircleWipe.mUnk_14;
         if (callback != NULL) {
-            callback(&data_0214d758);
+            callback(&gSubCircleWipe);
         }
         if (IsTakeWalkActive() != 0) {
             SetWalkMapBgScroll();
@@ -389,7 +389,7 @@ void UpdateFrameStart(void) {
             OS_WaitIrq(1, 1);
         }
     }
-    func_02007040();
+    UpdateClockAndTouch();
     UpdateKeysAndTouch();
     UpdateMicRecognizer();
 }

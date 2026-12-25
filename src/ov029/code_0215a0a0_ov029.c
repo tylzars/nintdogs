@@ -54,7 +54,7 @@ struct DisplaySettings *CreateCompeKind5Display(NNSFndHeapHandle heap) {
     displayParams.mBankForSubOBJ = 8;
     EnableMessageWindowPlanes(&displayParams);
     display = CreateDisplaySettings(heap, &displayParams);
-    func_020075b8(heap);
+    CreateVramTransferQueue(heap);
     SetMainObjVRamModeChar(display, 0x200010);
     SetBg0Record(&display->mMainBgRecords, 1, 0, 0, 0, 0, 1, 0);
     SetBg2RecordParams(&display->mSubBgRecords, 2, 0, 0, 0, 2, 1);
@@ -76,8 +76,8 @@ void CreateCompeKind5Screen(void *heap, s32 archiveIndex) {
     screen->mUnk_0c = 0;
     screen->mUnk_10 = 0;
     screen->mConsole = CreateConsole(5, heap);
-    screen->mMainOam = func_02006cb4(heap, 0x80);
-    screen->mSubOam = func_02006cb4(heap, 0x80);
+    screen->mMainOam = CreateOamBuffer(heap, 0x80);
+    screen->mSubOam = CreateOamBuffer(heap, 0x80);
     SetConsoleMainOamBuffer(screen->mMainOam);
     SetConsoleSubOamBuffer(screen->mSubOam);
     gCompeKind5Screen = screen;
@@ -91,12 +91,12 @@ void InitCompeKind5Screen(void) {
     heap = GetHeap(GetCurrentHeapCall());
     heapParams.mUnk_00 = 0xff;
     heapParams.mUnk_02 = 0;
-    func_020068b4(heap, &heapParams);
-    func_020068b0(heap, 4);
-    func_020066f0(0, func_02006890);
-    func_020066f0(1, func_020067c8);
-    func_020066f0(2, func_02006724);
-    func_020066f0(3, NopCompeKind5Callback);
+    CreateDebugMonitor(heap, &heapParams);
+    NopInitDebugMonitorCallbacks(heap, 4);
+    SetDebugMonitorCallback(0, NopDebugMonitorCallback);
+    SetDebugMonitorCallback(1, MeasureHeapUsage);
+    SetDebugMonitorCallback(2, MeasureVramUsage);
+    SetDebugMonitorCallback(3, NopCompeKind5Callback);
     display = CreateCompeKind5Display(heap);
     CreateCompeKind5Screen(heap, 3);
     InitDisplayFromSettings(display);
@@ -154,13 +154,13 @@ s32 RunCompeKind5Screen(void) {
     }
     StartFadeToFadedNegative(0x3c);
     RunFramesUntilFaded(UpdateCompeKind5Screen, UploadCompeKind5Screen);
-    func_020075a4();
+    ClearVramTransferQueuePointer();
     ReleaseConsole();
     ReleaseG3dManager();
     ReleaseSceneDirArchive();
     func_020cbd60();
     DisableAllBanksAndNullDisplaySettings();
-    func_02006894();
+    ClearDebugMonitorPointer();
     *(&gCompeKind5Screen) = NULL;
     return 0;
 }

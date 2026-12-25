@@ -127,5 +127,5 @@ void StopMicListening(void) {
 
 void UpdateKeysAndTouch(void) {
     ReadKeysIntoKeyState();
-    func_0200658c();
+    UpdateTouchState();
 }

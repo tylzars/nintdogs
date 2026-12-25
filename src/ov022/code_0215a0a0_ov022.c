@@ -178,12 +178,12 @@ void InitRoadViewer(void) {
     heap = GetHeap(GetCurrentHeapCall());
     monitorParams.mUnk_00 = 0xff;
     monitorParams.mUnk_02 = 0;
-    func_020068b4(heap, &monitorParams);
-    func_020068b0(heap, 4);
-    func_020066f0(0, func_02006890);
-    func_020066f0(1, func_020067c8);
-    func_020066f0(2, func_02006724);
-    func_020066f0(3, NopRoadViewerCallback3);
+    CreateDebugMonitor(heap, &monitorParams);
+    NopInitDebugMonitorCallbacks(heap, 4);
+    SetDebugMonitorCallback(0, NopDebugMonitorCallback);
+    SetDebugMonitorCallback(1, MeasureHeapUsage);
+    SetDebugMonitorCallback(2, MeasureVramUsage);
+    SetDebugMonitorCallback(3, NopRoadViewerCallback3);
     settings = CreateRoadViewerDisplay(heap);
     viewer = HeapAlloc(heap, 0x10);
     viewer->mView3d = NULL;
@@ -193,7 +193,7 @@ void InitRoadViewer(void) {
     gRoadViewer = viewer;
     InitDisplayFromSettings(settings);
     gRoadViewer->mView3d = CreateRoadViewerView3d(heap);
-    func_020075b8(heap);
+    CreateVramTransferQueue(heap);
     UploadMessageWindow();
     WaitIrqAndTurnOnDisplays();
 }
@@ -227,8 +227,8 @@ s32 RunRoadViewer(void) {
     ReleaseDogKeepArchive();
     ReleaseG3dManager();
     DisableAllBanksAndNullDisplaySettings();
-    func_020075a4();
-    func_02006894();
+    ClearVramTransferQueuePointer();
+    ClearDebugMonitorPointer();
     *(&gRoadViewer) = NULL;
     return 0;
 }

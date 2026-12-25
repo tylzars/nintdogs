@@ -119,12 +119,12 @@ void InitAccessoryViewer(void) {
     heap = GetHeap(GetCurrentHeapCall());
     heapParams.mUnk_00 = 0xff;
     heapParams.mUnk_02 = 0;
-    func_020068b4(heap, &heapParams);
-    func_020068b0(heap, 4);
-    func_020066f0(0, func_02006890);
-    func_020066f0(1, func_020067c8);
-    func_020066f0(2, func_02006724);
-    func_020066f0(3, NopAccessoryViewerCallback3);
+    CreateDebugMonitor(heap, &heapParams);
+    NopInitDebugMonitorCallbacks(heap, 4);
+    SetDebugMonitorCallback(0, NopDebugMonitorCallback);
+    SetDebugMonitorCallback(1, MeasureHeapUsage);
+    SetDebugMonitorCallback(2, MeasureVramUsage);
+    SetDebugMonitorCallback(3, NopAccessoryViewerCallback3);
     InitDisplaySettingsDesc(&displayParams);
     displayParams.mMainDisplayMask = 1;
     displayParams.mDispMode = 1;
@@ -174,7 +174,7 @@ s32 RunAccessoryViewer(void) {
     ReleaseDogKeepArchive();
     ReleaseG3dManager();
     DisableAllBanksAndNullDisplaySettings();
-    func_02006894();
+    ClearDebugMonitorPointer();
     gAccessoryViewer = NULL;
     return 0;
 }

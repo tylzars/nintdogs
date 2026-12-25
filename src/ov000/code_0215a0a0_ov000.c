@@ -71,7 +71,7 @@ struct DisplaySettings *CreateShopDisplay(NNSFndHeapHandle heap) {
     SetG3xSwapBits(display, 1, 1);
     SetBg0Record(&display->mMainBgRecords, 2, 0, 0, 1, 5, 1, 0);
     SetMessageWindowBgs(display);
-    func_020075b8(heap);
+    CreateVramTransferQueue(heap);
     return display;
 }
 
@@ -90,12 +90,12 @@ void InitShopScreen(s32 shopKind) {
     heap = GetHeap(GetCurrentHeapCall());
     heapGroup.mUnk_00 = 0xff;
     heapGroup.mUnk_02 = 0;
-    func_020068b4(heap, &heapGroup);
-    func_020068b0(heap, 4);
-    func_020066f0(0, func_02006890);
-    func_020066f0(1, func_020067c8);
-    func_020066f0(2, func_02006724);
-    func_020066f0(3, NopShopCallback3);
+    CreateDebugMonitor(heap, &heapGroup);
+    NopInitDebugMonitorCallbacks(heap, 4);
+    SetDebugMonitorCallback(0, NopDebugMonitorCallback);
+    SetDebugMonitorCallback(1, MeasureHeapUsage);
+    SetDebugMonitorCallback(2, MeasureVramUsage);
+    SetDebugMonitorCallback(3, NopShopCallback3);
     InitDisplayFromSettings(CreateShopDisplay(heap));
     reg_GX_POWCNT |= 0x8000;
     UploadMessageWindow();
@@ -117,7 +117,7 @@ void InitShopScreen(s32 shopKind) {
     position->z = 0x7000;
     VEC_Subtract(target, position, &camera->mForward);
     direction = &camera->mForward;
-    func_02006a20(direction, direction);
+    NormalizeAndGetLength(direction, direction);
     sceneAgain = gShopScene;
     gShopScene = sceneAgain;
     CreateItemView3d(heap, sceneAgain);
@@ -126,8 +126,8 @@ void InitShopScreen(s32 shopKind) {
     func_020cbea0(heap, 3);
     func_020cbea0(heap, 8);
     oam = HeapAlloc(heap, 8);
-    oam->mMainOam = func_02006cb4(heap, 0x80);
-    oam->mSubOam = func_02006cb4(heap, 0x80);
+    oam->mMainOam = CreateOamBuffer(heap, 0x80);
+    oam->mSubOam = CreateOamBuffer(heap, 0x80);
     gShopOamBuffers = oam;
     CreateConsole(9, heap);
     SetConsoleMainOamBuffer(gShopOamBuffers->mMainOam);
@@ -167,9 +167,9 @@ void DrawShopWhileFading(void) {
     subOam = gShopOamBuffers->mSubOam;
     GXS_LoadOAM(subOam->mUnk_04, 0, subOam->mUnk_00 << 3);
     UpdateConsoleBeforeTransfer();
-    callback = data_0214d758.mUnk_14;
+    callback = gSubCircleWipe.mUnk_14;
     if (callback != NULL) {
-        callback(&data_0214d758);
+        callback(&gSubCircleWipe);
     }
     NNS_GfdDoVramTransfer();
     UpdateConsoleAfterTransfer();
@@ -202,9 +202,9 @@ s32 RunShopScreen(s32 shopKind) {
         subOam = gShopOamBuffers->mSubOam;
         GXS_LoadOAM(subOam->mUnk_04, 0, subOam->mUnk_00 << 3);
         UpdateConsoleBeforeTransfer();
-        callback = data_0214d758.mUnk_14;
+        callback = gSubCircleWipe.mUnk_14;
         if (callback != NULL) {
-            callback(&data_0214d758);
+            callback(&gSubCircleWipe);
         }
         NNS_GfdDoVramTransfer();
         UpdateConsoleAfterTransfer();
@@ -213,10 +213,10 @@ s32 RunShopScreen(s32 shopKind) {
     StartFadeToFadedPositive(0x1e);
     RunFramesUntilFaded(UpdateShopWhileFading, DrawShopWhileFading);
     ReleaseItemView3d();
-    func_020075a4();
+    ClearVramTransferQueuePointer();
     ReleaseG3dManager();
     DisableAllBanksAndNullDisplaySettings();
-    func_02006894();
+    ClearDebugMonitorPointer();
     ReleaseSceneDirArchive();
     func_020cbd60();
     ResetTempSaveBlocksWrapper();

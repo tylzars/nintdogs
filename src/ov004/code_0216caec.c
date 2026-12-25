@@ -32,10 +32,10 @@
 #include "code_02074848.h"
 
 static inline BOOL TryNormalizeLeadVec3(Vec3 *vec) {
-    if (LENGTH_SQUARED(*vec) < data_02124d24) {
+    if (LENGTH_SQUARED(*vec) < gMinNormalizeLengthSquared) {
         return FALSE;
     }
-    return func_02006a20(vec, vec);
+    return NormalizeAndGetLength(vec, vec);
 }
 
 static inline void NegateLeadVec3(Vec3 *vec) {

@@ -87,9 +87,9 @@ void EnterTreatState(struct ItemObject *item) {
             upward.z = upZ;
             VEC_CrossProduct(&right, &upward, &look);
             rightVec = &right;
-            func_02006a20(rightVec, rightVec);
+            NormalizeAndGetLength(rightVec, rightVec);
             lookVec = &look;
-            func_02006a20(lookVec, lookVec);
+            NormalizeAndGetLength(lookVec, lookVec);
             VEC_CrossProduct(&look, &right, &upward);
             item->mMotion.mRotation.mRows[0].x = right.x;
             item->mMotion.mRotation.mRows[0].y = right.y;
@@ -180,9 +180,9 @@ void UpdateTreatFlight(struct ItemObject *item) {
     upward.z = upZ;
     VEC_CrossProduct(&right, &upward, &look);
     rightVec = &right;
-    func_02006a20(rightVec, rightVec);
+    NormalizeAndGetLength(rightVec, rightVec);
     lookVec = &look;
-    func_02006a20(lookVec, lookVec);
+    NormalizeAndGetLength(lookVec, lookVec);
     VEC_CrossProduct(&look, &right, &upward);
     item->mMotion.mRotation.mRows[0].x = right.x;
     item->mMotion.mRotation.mRows[0].y = right.y;

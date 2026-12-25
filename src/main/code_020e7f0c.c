@@ -67,18 +67,18 @@ void InitSaveScreen(void) {
     heap = GetHeap(GetCurrentHeapCall());
     displayArgs.mUnk_00 = 0xff;
     displayArgs.mUnk_02 = 0;
-    func_020068b4(heap, &displayArgs);
-    func_020068b0(heap, 4);
-    func_020066f0(0, func_02006890);
-    func_020066f0(1, func_020067c8);
-    func_020066f0(2, func_02006724);
+    CreateDebugMonitor(heap, &displayArgs);
+    NopInitDebugMonitorCallbacks(heap, 4);
+    SetDebugMonitorCallback(0, NopDebugMonitorCallback);
+    SetDebugMonitorCallback(1, MeasureHeapUsage);
+    SetDebugMonitorCallback(2, MeasureVramUsage);
     LoadSceneDirArchive(heap, 0);
     func_020cbea0(heap, 1);
     if (GetChangedVoice() != NULL) {
         LoadSaveBlock(heap, 3, 0);
     }
     display = CreateSaveScreenDisplay(heap);
-    func_020075b8(heap);
+    CreateVramTransferQueue(heap);
     screen = HeapAlloc(heap, 0x10);
     screen->mState = SAVE_SCREEN_WAIT;
     screen->mStateFrames = 0;

@@ -59,8 +59,8 @@ void DrawClockHands(s32 screen, s32 hourCell, s32 minuteCell, s32 secondCell) {
     u32 hourAngle;
     u16 hourHandAngle;
 
-    hourAngle = ((data_0214d750->mUnk_2c.mHour % 12) << 16) / 12;
-    time = &data_0214d750->mUnk_2c;
+    hourAngle = ((gClockAndTouch->mUnk_2c.mHour % 12) << 16) / 12;
+    time = &gClockAndTouch->mUnk_2c;
     secondAngle = ((time->mSecond << 16) / 60);
     minuteAngle = ((time->mMinute << 16) / 60);
     hourHandAngle = minuteAngle / 12 + hourAngle;
@@ -107,7 +107,7 @@ s32 DrawCellImage(Unk02085d14 *nceData, struct Unk02006cb4 *oamBuffer, LayoutAxi
         entry.mX += screenX;
         entry.mY += screenY;
         if (oamBuffer->mUnk_02 <= 0x78) {
-            func_02006c64(oamBuffer, &entry);
+            AddOamBufferEntry(oamBuffer, &entry);
         }
     }
     return objCount;

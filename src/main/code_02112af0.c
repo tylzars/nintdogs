@@ -137,9 +137,9 @@ void UpdateBallCFlight(struct ItemObject *item) {
     yAxis.z = yAxisZ;
     VEC_CrossProduct(&xAxis, &yAxis, &zAxis);
     xAxisPtr = &xAxis;
-    func_02006a20(xAxisPtr, xAxisPtr);
+    NormalizeAndGetLength(xAxisPtr, xAxisPtr);
     zAxisPtr = &zAxis;
-    func_02006a20(zAxisPtr, zAxisPtr);
+    NormalizeAndGetLength(zAxisPtr, zAxisPtr);
     VEC_CrossProduct(&zAxis, &xAxis, &yAxis);
     item->mMotion.mRotation.mRows[0].x = xAxis.x;
     item->mMotion.mRotation.mRows[0].y = xAxis.y;
@@ -375,9 +375,9 @@ void UpdateTrophyFlight(struct ItemObject *item) {
     yAxis.z = yAxisZ;
     VEC_CrossProduct(&xAxis, &yAxis, &zAxis);
     xAxisPtr = &xAxis;
-    func_02006a20(xAxisPtr, xAxisPtr);
+    NormalizeAndGetLength(xAxisPtr, xAxisPtr);
     zAxisPtr = &zAxis;
-    func_02006a20(zAxisPtr, zAxisPtr);
+    NormalizeAndGetLength(zAxisPtr, zAxisPtr);
     VEC_CrossProduct(&zAxis, &xAxis, &yAxis);
     item->mMotion.mRotation.mRows[0].x = xAxis.x;
     item->mMotion.mRotation.mRows[0].y = xAxis.y;
@@ -525,7 +525,7 @@ s32 ComputeTimeOfDay(s32 mode) {
     u32 hour;
     u32 minute;
 
-    clock = data_0214d750;
+    clock = gClockAndTouch;
     hour = clock->mUnk_2c.mHour;
     minute = clock->mUnk_2c.mMinute;
     switch (mode) {

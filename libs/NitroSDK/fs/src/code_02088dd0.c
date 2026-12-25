@@ -248,7 +248,7 @@ void StartScreenSound(s32 kind) {
             data_0215433c.mUnk_10 = 1;
             return;
         case 3:
-            hour = data_0214d750->mUnk_2c.mHour;
+            hour = gClockAndTouch->mUnk_2c.mHour;
             func_020721a0(gSoundWork.mSubHeap, gSoundWork.mBaseHeapLevel);
             gSoundWork.mSeqHeapLevel = -1;
             SetTalkVolumePercent(0x64);

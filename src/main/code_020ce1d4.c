@@ -53,7 +53,7 @@ s64 func_020ce618(void) {
     struct RTCTime b16;
 
     v1 = &gSaveData->mMainData->mUnk_60;
-    func_0200718c(&b0, &b16);
+    ReadRtcDateAndTime(&b0, &b16);
     return func_020cd01c(&v1->mUnk_00, &b0, &b16);
 }
 

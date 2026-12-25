@@ -21,6 +21,6 @@ struct EaseFunctions {
     /* 20 */ s32 (*mCubeOutIn)(s32);
 };
 
-extern struct EaseFunctions data_02134f84;
+extern struct EaseFunctions gEaseFunctions;
 
 void UpdateDogCamera(struct Unk020b89fc *camera, struct FieldCamera *fieldCamera);

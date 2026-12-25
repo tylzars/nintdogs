@@ -62,7 +62,7 @@ struct DisplaySettings *CreateConsoleTestDisplay(NNSFndHeapHandle heap) {
     params.mBankForSubOBJ = 8;
     EnableMessageWindowPlanes(&params);
     display = CreateDisplaySettings(heap, &params);
-    func_020075b8(heap);
+    CreateVramTransferQueue(heap);
     SetMainObjVRamModeChar(display, 0x200010);
     SetBg0Record(&display->mMainBgRecords, 1, 0, 0, 0, 0, 1, 0);
     SetBg2RecordParams(&display->mSubBgRecords, 2, 0, 0, 0, 2, 1);
@@ -106,8 +106,8 @@ void InitConsoleTestWork(void *heap, s32 archiveKind) {
             work->mConsole = CreateConsole(2, heap);
             break;
     }
-    work->mMainOam = func_02006cb4(heap, 0x80);
-    work->mSubOam = func_02006cb4(heap, 0x80);
+    work->mMainOam = CreateOamBuffer(heap, 0x80);
+    work->mSubOam = CreateOamBuffer(heap, 0x80);
     SetConsoleMainOamBuffer(work->mMainOam);
     SetConsoleSubOamBuffer(work->mSubOam);
     gConsoleTestWork = work;
@@ -133,7 +133,7 @@ struct View3d *CreateConsoleTestScene(NNSFndHeapHandle heap) {
     camera->mPos.z = 0x7000;
     VEC_Subtract(&camera->mTarget, &camera->mPos, &camera->mForward);
     direction = &camera->mForward;
-    func_02006a20(direction, direction);
+    NormalizeAndGetLength(direction, direction);
     return scene;
 }
 
@@ -147,12 +147,12 @@ void InitConsoleTestScreen(void) {
     heap = GetHeap(GetCurrentHeapCall());
     heapGroup.mUnk_00 = 0xff;
     heapGroup.mUnk_02 = 0;
-    func_020068b4(heap, &heapGroup);
-    func_020068b0(heap, 4);
-    func_020066f0(0, func_02006890);
-    func_020066f0(1, func_020067c8);
-    func_020066f0(2, func_02006724);
-    func_020066f0(3, NopConsoleTestCallback3);
+    CreateDebugMonitor(heap, &heapGroup);
+    NopInitDebugMonitorCallbacks(heap, 4);
+    SetDebugMonitorCallback(0, NopDebugMonitorCallback);
+    SetDebugMonitorCallback(1, MeasureHeapUsage);
+    SetDebugMonitorCallback(2, MeasureVramUsage);
+    SetDebugMonitorCallback(3, NopConsoleTestCallback3);
     display = CreateConsoleTestDisplay(heap);
     InitConsoleTestWork(heap, 2);
     if (gConsoleTestWork->mKind == 0) {
@@ -254,13 +254,13 @@ s32 RunConsoleTestScreen(void) {
     }
     StartFadeToFadedNegative(0x3c);
     RunFramesUntilFaded(UpdateConsoleTestWhileFading, DrawConsoleTestWhileFading);
-    func_020075a4();
+    ClearVramTransferQueuePointer();
     ReleaseConsole();
     ReleaseG3dManager();
     ReleaseSceneDirArchive();
     func_020cbd60();
     DisableAllBanksAndNullDisplaySettings();
-    func_02006894();
+    ClearDebugMonitorPointer();
     gConsoleTestWork = NULL;
     return 0;
 }

@@ -150,7 +150,7 @@ void OrderInterior(u16 interiorId) {
         return;
     }
     status->mUnk_20 = interiorId;
-    func_0200718c(&date, &time);
+    ReadRtcDateAndTime(&date, &time);
     rtcOffset = GetClockOffset();
     OS_GetOwnerInfo(&ownerInfo);
     status->mUnk_2c.mUnk_00 = rtcOffset & 0xffffffff;
@@ -176,7 +176,7 @@ BOOL TryFinishInteriorOrder(void) {
     registry = gSaveData->mMainData;
     status = &registry->mUnk_60;
     if (status->mUnk_20 != 0xffff) {
-        func_0200718c(&date, &time);
+        ReadRtcDateAndTime(&date, &time);
         if ((func_020cd01c(&status->mUnk_2c, &date, &time)) >= (INTERIOR_ORDER_SECONDS)) {
             status->mUnk_1c = status->mUnk_20;
             status->mUnk_20 = 0xffff;

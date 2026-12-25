@@ -124,7 +124,7 @@ void DrawSubScreenCaptureObjs(void) {
         for (x = 0, charCol = 0; x < 0x100; x += 0x40, charCol += 8) {
             obj.mUnk_00B = (y & 0xff) | 0xc0000c00 | (x & 0x1ff) << 0x10;
             obj.mCharAttr = (charCol + ((u32) charRow << 5) + 0x100) | 0xfc00;
-            func_02006c64(data_02159e74->mUnk_10, &obj);
+            AddOamBufferEntry(data_02159e74->mUnk_10, &obj);
         }
     }
 }
@@ -379,7 +379,7 @@ void ApplySaveData(struct BootScreen *screen) {
     for (i = 0; i < 3; i++) {
         dog = GetDog(i);
         if (dog->mBreed != 0xffff) {
-            func_0200718c(&date, &time);
+            ReadRtcDateAndTime(&date, &time);
             if (func_020cd6bc(&dog->mContestStamp) != 0) {
                 func_020cd01c(&dog->mContestStamp, &date, &time);
             }
@@ -508,27 +508,27 @@ void InitBootScreen(s32 *result) {
     heap = GetHeap(GetCurrentHeapCall());
     heapParams.mUnk_00 = 0xff;
     heapParams.mUnk_02 = 0;
-    func_020068b4(heap, &heapParams);
-    func_020068b0(heap, 4);
-    func_020066f0(0, func_02006890);
-    func_020066f0(1, func_020067c8);
-    func_020066f0(2, func_02006724);
+    CreateDebugMonitor(heap, &heapParams);
+    NopInitDebugMonitorCallbacks(heap, 4);
+    SetDebugMonitorCallback(0, NopDebugMonitorCallback);
+    SetDebugMonitorCallback(1, MeasureHeapUsage);
+    SetDebugMonitorCallback(2, MeasureVramUsage);
     LoadSceneDirArchive(heap, 0);
     func_020cbea0(heap, 1);
     display = CreateBootScreenDisplay(heap);
-    func_020075b8(heap);
+    CreateVramTransferQueue(heap);
     gBootScreen = CreateBootScreen(heap, result);
     charFile = FindSceneDirFile(gNinlogoNcgrName);
     plttFile = FindSceneDirFile(gNinlogoNclrName);
     screenFile = FindSceneDirFile(gNinlogoNscrName);
-    gBootScreen->mMainChars = func_02006b9c(charFile);
-    gBootScreen->mMainPalette = func_02006b68(plttFile);
+    gBootScreen->mMainChars = LoadNcgrData(charFile);
+    gBootScreen->mMainPalette = LoadNclrData(plttFile);
     NNS_G2dGetUnpackedScreenData(screenFile, &gBootScreen->mMainScreenMap);
     subCharFile = FindSceneDirFile(gNinlogoDNcgrName);
     subPlttFile = FindSceneDirFile(gNinlogoDNclrName);
     subScreenFile = FindSceneDirFile(gNinlogoDNscrName);
-    gBootScreen->mSubChars = func_02006b9c(subCharFile);
-    gBootScreen->mSubPalette = func_02006b68(subPlttFile);
+    gBootScreen->mSubChars = LoadNcgrData(subCharFile);
+    gBootScreen->mSubPalette = LoadNclrData(subPlttFile);
     NNS_G2dGetUnpackedScreenData(subScreenFile, &gBootScreen->mSubScreenMap);
     InitDisplayFromSettings(display);
     GX_LoadBG2Char(gBootScreen->mMainChars->mUnk_14, 0, 0x8000);
@@ -762,11 +762,11 @@ BOOL RunBootScreen(s32 *result) {
     }
     ResetTempSaveBlocks();
     ResetMessageWindow();
-    func_020075a4();
+    ClearVramTransferQueuePointer();
     func_020cbd60();
     ReleaseSceneDirArchive();
     DisableAllBanksAndNullDisplaySettings();
-    func_02006894();
+    ClearDebugMonitorPointer();
     gBootScreen = NULL;
     return noDogs;
 }

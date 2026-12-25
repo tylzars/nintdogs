@@ -778,7 +778,7 @@ extern NNSFndHeapHandle data_0214cd94;
 extern struct DisplaySettings *gDisplaySettings;
 extern struct BrightnessFade gSubBrightnessFade;
 extern struct BrightnessFade gMainBrightnessFade;
-extern struct Unk0214d758 data_0214d758;
+extern struct Unk0214d758 gSubCircleWipe;
 
 struct G3xParams {
     /* 0 */ u16 mClearColor;
@@ -869,7 +869,7 @@ extern NNSG2dPaletteData *gDebugFontPalette;
 extern struct Unk0214cf5cB *gDebugFontChars;
 extern struct KeyStream gKeyStream;
 extern struct TouchState gTouchState;
-extern struct Unk0214d628B *data_0214d628;
+extern struct Unk0214d628B *gDebugMonitor;
 
 #include "main/code_020cba04.h"
 

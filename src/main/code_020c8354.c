@@ -134,8 +134,8 @@ void UpdateModelLoader(struct Unk02159e0c *loader) {
                         NNS_G3dPlttSetPlttKey(tex, plttKey);
                         loader->mUnk_26c += texSize;
                         loader->mUnk_274 += plttSize;
-                        func_020074e0(tex);
-                        func_02007494(tex);
+                        QueueResTexTransfer(tex);
+                        QueueResPlttTransfer(tex);
                     }
                     mdlSet = NNS_G3dGetMdlSet(resFile);
                     if (tex != NULL) {

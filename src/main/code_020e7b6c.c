@@ -182,9 +182,9 @@ s32 RunSaveScreen(void) {
     ResetMessageWindow();
     ReleaseSceneDirArchive();
     func_020cbd60();
-    func_020075a4();
+    ClearVramTransferQueuePointer();
     DisableAllBanksAndNullDisplaySettings();
-    func_02006894();
+    ClearDebugMonitorPointer();
     if (gSaveScreen->mPowerOffRequested != 0) {
         PM_ForceToPowerOff();
     }

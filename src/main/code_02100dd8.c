@@ -92,7 +92,7 @@ void SetupKeepLayers(s32 archiveId, struct Console *console) {
         subPaletteLayer->mPalette = NULL;
         subPaletteLayer->mTransferPending = FALSE;
     } else {
-        subPaletteLayer->mPalette = func_02006b68(paletteFile)->mRawData;
+        subPaletteLayer->mPalette = LoadNclrData(paletteFile)->mRawData;
         subPaletteLayer->mTransferPending = TRUE;
     }
     SetLayerNceData(3, nceData);
@@ -108,7 +108,7 @@ void SetupKeepLayers(s32 archiveId, struct Console *console) {
         mainPaletteLayer->mPalette = NULL;
         mainPaletteLayer->mTransferPending = FALSE;
     } else {
-        mainPaletteLayer->mPalette = func_02006b68(paletteFile)->mRawData;
+        mainPaletteLayer->mPalette = LoadNclrData(paletteFile)->mRawData;
         mainPaletteLayer->mTransferPending = TRUE;
     }
     SetLayerNceData(1, nceData);
@@ -240,7 +240,7 @@ void RequestCircleShrinkWipe(s32 frameCount, s32 x, s32 y) {
 }
 
 BOOL IsCircleWipeDone(void) {
-    if (gConsole->mTextBoxPool.mUnk_6b18.mUnk_840.mRequest == 0 && data_0214d758.mUnk_04 == 2) {
+    if (gConsole->mTextBoxPool.mUnk_6b18.mUnk_840.mRequest == 0 && gSubCircleWipe.mUnk_04 == 2) {
         return TRUE;
     }
     return FALSE;
@@ -271,12 +271,12 @@ void ProcessCircleWipeRequest(struct CircleWipe *wipe) {
             break;
         case CIRCLE_WIPE_GROW:
             SetConsolePlanesVisible(2, 8, TRUE);
-            func_020075fc(wipe->mFrameCount, wipe->mCenterX, wipe->mCenterY);
+            StartGrowingSubCircleWipe(wipe->mFrameCount, wipe->mCenterX, wipe->mCenterY);
             wipe->mKind = 1;
             break;
         case CIRCLE_WIPE_SHRINK:
             SetConsolePlanesVisible(2, 8, TRUE);
-            func_020075e4(wipe->mFrameCount, wipe->mCenterX, wipe->mCenterY);
+            StartShrinkingSubCircleWipe(wipe->mFrameCount, wipe->mCenterX, wipe->mCenterY);
             wipe->mKind = 2;
             break;
         case CIRCLE_WIPE_END:

@@ -465,7 +465,7 @@ void UpdateMessageWindow(void) {
             }
             gMessageWindow->mUnk_8c = UpdateMessageWindowSlideIn;
             gMessageWindow->mUnk_90 = -(gMessageWindow->mUnk_6e * 8) / 15;
-            ease = data_02134f84.mSineInOut(FX_Div(gMessageWindow->mUnk_6e << 12, 0xf000));
+            ease = gEaseFunctions.mSineInOut(FX_Div(gMessageWindow->mUnk_6e << 12, 0xf000));
             gMessageWindow->mUnk_92 = (MUL_FIXED12_ROUNDED(ease, 0xc0000) >> 12) - 0xc0;
             break;
         case 2:
@@ -669,7 +669,7 @@ void UpdateMessageWindow(void) {
             }
             gMessageWindow->mUnk_8c = UpdateMessageWindowSlideOut;
             gMessageWindow->mUnk_90 = -8 - -(gMessageWindow->mUnk_6e * 8) / 15;
-            ease = data_02134f84.mSineInOut(FX_Div(gMessageWindow->mUnk_6e << 12, 0xf000));
+            ease = gEaseFunctions.mSineInOut(FX_Div(gMessageWindow->mUnk_6e << 12, 0xf000));
             gMessageWindow->mUnk_92 = MUL_FIXED12_ROUNDED(ease, 0xc0000) >> 12;
             break;
     }

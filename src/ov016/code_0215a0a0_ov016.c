@@ -82,12 +82,12 @@ void InitGridEditor(void) {
     heap = GetHeap(GetCurrentHeapCall());
     heapParams.mUnk_00 = 0xff;
     heapParams.mUnk_02 = 0;
-    func_020068b4(heap, &heapParams);
-    func_020068b0(heap, 4);
-    func_020066f0(0, func_02006890);
-    func_020066f0(1, func_020067c8);
-    func_020066f0(2, func_02006724);
-    func_020066f0(3, NopGridEditorCallback);
+    CreateDebugMonitor(heap, &heapParams);
+    NopInitDebugMonitorCallbacks(heap, 4);
+    SetDebugMonitorCallback(0, NopDebugMonitorCallback);
+    SetDebugMonitorCallback(1, MeasureHeapUsage);
+    SetDebugMonitorCallback(2, MeasureVramUsage);
+    SetDebugMonitorCallback(3, NopGridEditorCallback);
     InitDisplayFromSettings(CreateGridEditorDisplay(heap));
     reg_GX_POWCNT &= ~0x8000;
     editor = HeapAlloc(heap, 0xe10);
@@ -216,7 +216,7 @@ s32 RunGridEditor(void) {
     StartFadeToFadedNegative(0x3c);
     RunFramesUntilFaded(UpdateGridEditor, UploadGridEditorMap);
     DisableAllBanksAndNullDisplaySettings();
-    func_02006894();
+    ClearDebugMonitorPointer();
     return 0;
 }
 

@@ -2290,9 +2290,9 @@ void UpdateDogState1220(struct DogObject *dog) {
     if (item) {
         dog->mVelocity.x = 0;
         dog->mVelocity.z = 0;
-        if (IsDogAnimFrame(dog, data_02124d4c[dog->mStateValue]) != 0) {
+        if (IsDogAnimFrame(dog, gDogEffectFrames11[dog->mStateValue]) != 0) {
             dog->mStateValue++;
-            if (data_02124d4c[dog->mStateValue] == -1) {
+            if (gDogEffectFrames11[dog->mStateValue] == -1) {
                 dog->mStateValue = 0;
             }
             splManager = gEffects ? gEffects->mUnk_00 : NULL;

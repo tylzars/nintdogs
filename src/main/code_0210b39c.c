@@ -163,9 +163,9 @@ void StartWindUpToyFree(struct ItemObject *item) {
     top.z = topZ;
     VEC_CrossProduct(&side, &top, &front);
     sideAxis = &side;
-    func_02006a20(sideAxis, sideAxis);
+    NormalizeAndGetLength(sideAxis, sideAxis);
     frontAxis = &front;
-    func_02006a20(frontAxis, frontAxis);
+    NormalizeAndGetLength(frontAxis, frontAxis);
     VEC_CrossProduct(&front, &side, &top);
     item->mMotion.mRotation.mRows[0].x = side.x;
     item->mMotion.mRotation.mRows[0].y = side.y;
@@ -480,9 +480,9 @@ static inline void NormalizeItemRotation_inline(struct ItemObject *item) {
     top.z = topZ;
     VEC_CrossProduct(&side, &top, &front);
     sideAxis = &side;
-    func_02006a20(sideAxis, sideAxis);
+    NormalizeAndGetLength(sideAxis, sideAxis);
     frontAxis = &front;
-    func_02006a20(frontAxis, frontAxis);
+    NormalizeAndGetLength(frontAxis, frontAxis);
     VEC_CrossProduct(&front, &side, &top);
     item->mMotion.mRotation.mRows[0].x = side.x;
     item->mMotion.mRotation.mRows[0].y = side.y;

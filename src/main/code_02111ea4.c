@@ -53,7 +53,7 @@ void UpdateTimeOfDay(void) {
     u32 minute;
     s32 timeOfDay;
 
-    clock = data_0214d750;
+    clock = gClockAndTouch;
     hour = clock->mUnk_2c.mHour;
     gClockHour = hour;
     minute = clock->mUnk_2c.mMinute;

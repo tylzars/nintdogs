@@ -113,7 +113,7 @@ void UpdateFieldViewerDog(struct Unkov008_0215a444 *dog) {
         if (facing.x != 0 || facing.y != 0 || facing.z != 0) {
             forwardPtr = &forward;
             *forwardPtr = facing;
-            func_02006a20(forwardPtr, forwardPtr);
+            NormalizeAndGetLength(forwardPtr, forwardPtr);
             VEC_CrossProduct(&upDir, &forward, &side);
         }
         dog->mUnk_00.mModelMtx.mRows[0].x = side.x;
@@ -163,7 +163,7 @@ void *CreateFieldViewerView3d(NNSFndHeapHandle heap) {
     camera->mPos.z = 0x7000;
     VEC_Subtract(&camera->mTarget, &camera->mPos, &camera->mForward);
     forward = &camera->mForward;
-    func_02006a20(forward, forward);
+    NormalizeAndGetLength(forward, forward);
     group = GetView3dNode(gFieldViewerView3d, 0);
     field = CreateModelObject(heap, 0x88, fieldRes);
     NNS_G3dRenderObjSetCallBack(&field->mModel->mUnk_04, SetFieldViewerSkyColors, NULL, 4, 2);
@@ -205,12 +205,12 @@ void InitFieldViewer(void) {
     heap = GetHeap(GetCurrentHeapCall());
     heapParams.mUnk_00 = 0xff;
     heapParams.mUnk_02 = 0;
-    func_020068b4(heap, &heapParams);
-    func_020068b0(heap, 4);
-    func_020066f0(0, func_02006890);
-    func_020066f0(1, func_020067c8);
-    func_020066f0(2, func_02006724);
-    func_020066f0(3, NopFieldViewerCallback3);
+    CreateDebugMonitor(heap, &heapParams);
+    NopInitDebugMonitorCallbacks(heap, 4);
+    SetDebugMonitorCallback(0, NopDebugMonitorCallback);
+    SetDebugMonitorCallback(1, MeasureHeapUsage);
+    SetDebugMonitorCallback(2, MeasureVramUsage);
+    SetDebugMonitorCallback(3, NopFieldViewerCallback3);
     InitDisplaySettingsDesc(&displayParams);
     displayParams.mMainDisplayMask = 1;
     displayParams.mDispMode = 1;
@@ -375,7 +375,7 @@ s32 RunFieldViewer(void) {
     RunFramesUntilFaded(UpdateFieldViewer, NopDrawFieldViewerWhileFading);
     ReleaseG3dManager();
     DisableAllBanksAndNullDisplaySettings();
-    func_02006894();
+    ClearDebugMonitorPointer();
     *(&gFieldViewer) = NULL;
     ReleaseEffectHeap();
     return 0;

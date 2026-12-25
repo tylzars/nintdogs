@@ -315,7 +315,7 @@ void UpdateDogCamera(struct Unk020b89fc *camera, struct FieldCamera *fieldCamera
         camera->mUnk_50 = 0;
     } else {
         elapsed = CAMERA_EASE_FRAME_COUNT - easeTimer;
-        ratio = data_02134f84.mSineOut((elapsed << 0xc) / CAMERA_EASE_FRAME_COUNT);
+        ratio = gEaseFunctions.mSineOut((elapsed << 0xc) / CAMERA_EASE_FRAME_COUNT);
         goal.mUnk_0c.x = LerpFixed_inline(camera->mUnk_54.x, goal.mUnk_0c.x, ratio);
         goal.mUnk_0c.y = LerpFixed_inline(camera->mUnk_54.y, goal.mUnk_0c.y, ratio);
         goal.mUnk_0c.z = LerpFixed_inline(camera->mUnk_54.z, goal.mUnk_0c.z, ratio);

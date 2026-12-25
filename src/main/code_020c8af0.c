@@ -305,7 +305,7 @@ struct Unk02159e0c *CreateModelLoader(void *heap) {
     loader->mUnk_270 = 0;
     loader->mUnk_26c = 0;
     loader->mUnk_274 = 0;
-    func_020066f0(7, ReadModelHeapFreeSize);
+    SetDebugMonitorCallback(7, ReadModelHeapFreeSize);
     gModelLoader = loader;
     return loader;
 }

@@ -197,8 +197,8 @@ void ComputeLinearPathView(struct CameraPath *path) {
     path->mView.mUnk_18.x = LerpCameraFx32_inline(view->mUnk_18.x, nextView->mUnk_18.x, ratio);
     path->mView.mUnk_18.y = LerpCameraFx32_inline(view->mUnk_18.y, nextView->mUnk_18.y, ratio);
     path->mView.mUnk_18.z = LerpCameraFx32_inline(view->mUnk_18.z, nextView->mUnk_18.z, ratio);
-    if (LENGTH_SQUARED(path->mView.mUnk_18) >= data_02124d24) {
-        func_02006a20(&path->mView.mUnk_18, &path->mView.mUnk_18);
+    if (LENGTH_SQUARED(path->mView.mUnk_18) >= gMinNormalizeLengthSquared) {
+        NormalizeAndGetLength(&path->mView.mUnk_18, &path->mView.mUnk_18);
     }
     path->mView.mUnk_24 = LerpCameraFx32_inline(view->mUnk_24, nextView->mUnk_24, ratio);
 }
@@ -262,8 +262,8 @@ void ComputeHermitePathView(struct CameraPath *path) {
     view->mUnk_18.x = LerpCameraFx32_inline(key->mView.mUnk_18.x, nextKey->mView.mUnk_18.x, ratio);
     view->mUnk_18.y = LerpCameraFx32_inline(key->mView.mUnk_18.y, nextKey->mView.mUnk_18.y, ratio);
     view->mUnk_18.z = LerpCameraFx32_inline(key->mView.mUnk_18.z, nextKey->mView.mUnk_18.z, ratio);
-    if (LENGTH_SQUARED(view->mUnk_18) >= data_02124d24) {
-        func_02006a20(&view->mUnk_18, &view->mUnk_18);
+    if (LENGTH_SQUARED(view->mUnk_18) >= gMinNormalizeLengthSquared) {
+        NormalizeAndGetLength(&view->mUnk_18, &view->mUnk_18);
     }
     view->mUnk_24 = LerpCameraFx32_inline(key->mView.mUnk_24, nextKey->mView.mUnk_24, ratio);
 }
@@ -308,8 +308,8 @@ void ComputeBSplinePathView(struct CameraPath *path) {
                            &afterKey->mView.mUnk_0c, ratio, &view->mUnk_0c);
     InterpolateBSplineVec3(&prevKey->mView.mUnk_18, &key->mView.mUnk_18, &nextKey->mView.mUnk_18,
                            &afterKey->mView.mUnk_18, ratio, &view->mUnk_18);
-    if (LENGTH_SQUARED(view->mUnk_18) >= data_02124d24) {
-        func_02006a20(&view->mUnk_18, &view->mUnk_18);
+    if (LENGTH_SQUARED(view->mUnk_18) >= gMinNormalizeLengthSquared) {
+        NormalizeAndGetLength(&view->mUnk_18, &view->mUnk_18);
     }
     view->mUnk_24 = InterpolateBSpline(prevKey->mView.mUnk_24, key->mView.mUnk_24, nextKey->mView.mUnk_24,
                                        afterKey->mView.mUnk_24, ratio);
@@ -355,8 +355,8 @@ void ComputeCatmullRomPathView(struct CameraPath *path) {
                               &afterKey->mView.mUnk_0c, ratio, &view->mUnk_0c);
     InterpolateCatmullRomVec3(&prevKey->mView.mUnk_18, &key->mView.mUnk_18, &nextKey->mView.mUnk_18,
                               &afterKey->mView.mUnk_18, ratio, &view->mUnk_18);
-    if (LENGTH_SQUARED(view->mUnk_18) >= data_02124d24) {
-        func_02006a20(&view->mUnk_18, &view->mUnk_18);
+    if (LENGTH_SQUARED(view->mUnk_18) >= gMinNormalizeLengthSquared) {
+        NormalizeAndGetLength(&view->mUnk_18, &view->mUnk_18);
     }
     view->mUnk_24 = InterpolateCatmullRom(prevKey->mView.mUnk_24, key->mView.mUnk_24, nextKey->mView.mUnk_24,
                                           afterKey->mView.mUnk_24, ratio);

@@ -136,7 +136,7 @@ BOOL SetLayerPalette(s32 layer, NNSG2dBinaryFileHeader *paletteFile) {
 
     record = &gConsole->mLayers[layer];
     if (paletteFile != NULL) {
-        record->mPalette = func_02006b68(paletteFile)->mRawData;
+        record->mPalette = LoadNclrData(paletteFile)->mRawData;
         record->mTransferPending = TRUE;
         return TRUE;
     }

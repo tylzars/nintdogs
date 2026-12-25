@@ -133,7 +133,7 @@ struct ObjRecord *LoadCellImageEx(s32 archiveId, s32 screen, s32 cell, char *ste
     nceData = FindConsoleFile(archiveId, ncePath);
     paletteData = FindConsoleFile(archiveId, palettePath);
     if (cellLayout != NULL && nceData != NULL && paletteData != NULL) {
-        QueueCellImageUpload(screen, cell, cellPalette, cellLayout, nceData, func_02006b68(paletteData),
+        QueueCellImageUpload(screen, cell, cellPalette, cellLayout, nceData, LoadNclrData(paletteData),
                              (u16) sourceCell, (u16) paletteIndex);
         loaded = (struct ObjRecord *) 1;
     }

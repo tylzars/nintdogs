@@ -161,7 +161,7 @@ s32 GetDogSelectRefusal(s32 dogSlot) {
             if (IsDogSettledIn(save) == 0) {
                 refusal = 0;
             } else {
-                walkClock = data_0214d750;
+                walkClock = gClockAndTouch;
                 if (IsDogRestedForWalk(save, &walkClock->mUnk_1c, &walkClock->mUnk_2c) == 0) {
                     refusal = 1;
                 }
@@ -176,7 +176,7 @@ s32 GetDogSelectRefusal(s32 dogSlot) {
             if (IsDogSettledIn(save) == 0) {
                 refusal = 0;
             } else {
-                discClock = data_0214d750;
+                discClock = gClockAndTouch;
                 if (IsContestLimitReached(save, &discClock->mUnk_1c, &discClock->mUnk_2c) != 0) {
                     refusal = 2;
                 } else if (GetDogStat(dog, 3) == 0x2710) {
@@ -192,7 +192,7 @@ s32 GetDogSelectRefusal(s32 dogSlot) {
             if (IsDogSettledIn(save) == 0) {
                 refusal = 0;
             } else {
-                showClock = data_0214d750;
+                showClock = gClockAndTouch;
                 if (IsContestLimitReached(save, &showClock->mUnk_1c, &showClock->mUnk_2c) != 0) {
                     refusal = 2;
                 } else if (GetDogStat(dog, 3) == 0x2710) {
@@ -208,7 +208,7 @@ s32 GetDogSelectRefusal(s32 dogSlot) {
             if (IsDogSettledIn(save) == 0) {
                 refusal = 0;
             } else {
-                agilityClock = data_0214d750;
+                agilityClock = gClockAndTouch;
                 if (IsContestLimitReached(save, &agilityClock->mUnk_1c, &agilityClock->mUnk_2c) != 0) {
                     refusal = 2;
                 } else if (save->mAgilityClass <= 0) {

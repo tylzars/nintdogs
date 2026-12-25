@@ -332,7 +332,7 @@ void StartBrightnessWipeToFaded(struct BrightnessFade *fade) {
 void InitBrightnessFades(void) {
     InitBrightnessFade(&gMainBrightnessFade, 0);
     InitBrightnessFade(&gSubBrightnessFade, 1);
-    func_02007c00();
+    InitSubCircleWipe();
     GXx_SetMasterBrightness_(&reg_GX_MASTER_BRIGHT, gMainBrightnessFade.mBrightness);
     GXx_SetMasterBrightness_(&reg_GXS_DB_MASTER_BRIGHT, gSubBrightnessFade.mBrightness);
 }
@@ -1153,9 +1153,9 @@ s32 FinishDisplayFrame(void) {
     for (waitIndex = 0; waitIndex < gDisplaySettings->mDesc.mWaitIrqCount; waitIndex++) {
         OS_WaitIrq(1, 1);
     }
-    effectCallback = data_0214d758.mUnk_0c;
+    effectCallback = gSubCircleWipe.mUnk_0c;
     if (effectCallback != NULL) {
-        effectCallback(&data_0214d758);
+        effectCallback(&gSubCircleWipe);
     }
     gDisplaySettings->mWaitEndTick = OS_GetTick();
     mainBrightness = gMainBrightnessFade.mBrightness;
@@ -1658,8 +1658,8 @@ void HBlankIrqHandler(void) {
     if (gSubBrightnessFade.mHBlankCallback != NULL) {
         gSubBrightnessFade.mHBlankCallback(&gSubBrightnessFade, v1);
     }
-    if (data_0214d758.mUnk_10 != NULL) {
-        data_0214d758.mUnk_10(&data_0214d758, v1);
+    if (gSubCircleWipe.mUnk_10 != NULL) {
+        gSubCircleWipe.mUnk_10(&gSubCircleWipe, v1);
     }
     IRQ_CHECK_FLAGS |= 2;
 }

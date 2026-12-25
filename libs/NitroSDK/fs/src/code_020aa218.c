@@ -715,8 +715,8 @@ void StartDiscCatch(struct ItemObject *item) {
     forwardAxis.y = forwardY;
     forwardAxis.z = forwardZ;
     VEC_CrossProduct(&upAxis, &forwardAxis, &sideAxis);
-    if (LENGTH_SQUARED(sideAxis) >= data_02124d24) {
-        func_02006a20(&sideAxis, &sideAxis);
+    if (LENGTH_SQUARED(sideAxis) >= gMinNormalizeLengthSquared) {
+        NormalizeAndGetLength(&sideAxis, &sideAxis);
     }
     VEC_CrossProduct(&sideAxis, &upAxis, &forwardAxis);
     item->mMotion.mRotation.mRows[0].x = sideAxis.x;
@@ -857,14 +857,14 @@ void UpdateDiscGlide(struct ItemObject *item) {
     upAxis.y = temp2;
     upAxis.z = temp;
     AddScaledVec3(-gDiscPitchPerSpeed, &item->mMotion.mVelocity, &upAxis, &upAxis);
-    func_02006a20(&upAxis, &upAxis);
+    NormalizeAndGetLength(&upAxis, &upAxis);
     temp = FX_Sqrt(MUL_FIXED12_ROUNDED(upAxis.x, upAxis.x) + MUL_FIXED12_ROUNDED(upAxis.z, upAxis.z));
     temp2 = upAxis.y;
     if (temp > 0x199) {
         temp3 = FX_Div(temp2, temp);
         if (temp3 < disc->mMinUpSlope) {
             upAxis.y = MUL_FIXED12_ROUNDED(temp, disc->mMinUpSlope);
-            func_02006a20(&upAxis, &upAxis);
+            NormalizeAndGetLength(&upAxis, &upAxis);
         }
     }
     temp = item->mMotion.mRotation.mRows[0].z;
@@ -878,9 +878,9 @@ void UpdateDiscGlide(struct ItemObject *item) {
     forwardAxis.y = temp2;
     forwardAxis.z = temp;
     VEC_CrossProduct(&sideAxis, &upAxis, &forwardAxis);
-    func_02006a20(&forwardAxis, &forwardAxis);
+    NormalizeAndGetLength(&forwardAxis, &forwardAxis);
     VEC_CrossProduct(&upAxis, &forwardAxis, &sideAxis);
-    func_02006a20(&sideAxis, &sideAxis);
+    NormalizeAndGetLength(&sideAxis, &sideAxis);
     item->mMotion.mRotation.mRows[0].x = sideAxis.x;
     item->mMotion.mRotation.mRows[0].y = sideAxis.y;
     item->mMotion.mRotation.mRows[0].z = sideAxis.z;
@@ -957,7 +957,7 @@ void UpdateDiscDropped(struct ItemObject *item) {
     upAxis.z = upZ;
     AddScaledVec3(temp, &item->mMotion.mVelocity, upPtr, upPtr);
     upUnit = &upAxis;
-    func_02006a20(upUnit, upUnit);
+    NormalizeAndGetLength(upUnit, upUnit);
     flatZ = upAxis.z;
     flatX = upAxis.x;
     flatLength = FX_Sqrt(MUL_FIXED12_ROUNDED(flatX, flatX) + MUL_FIXED12_ROUNDED(flatZ, flatZ));
@@ -967,7 +967,7 @@ void UpdateDiscDropped(struct ItemObject *item) {
         if (temp < disc->mMinUpSlope) {
             raisedUp = &upAxis;
             upAxis.y = MUL_FIXED12_ROUNDED(flatLength, disc->mMinUpSlope);
-            func_02006a20(raisedUp, raisedUp);
+            NormalizeAndGetLength(raisedUp, raisedUp);
         }
     }
     sideZ = item->mMotion.mRotation.mRows[0].z;
@@ -982,10 +982,10 @@ void UpdateDiscDropped(struct ItemObject *item) {
     forwardAxis.z = forwardZ;
     VEC_CrossProduct(&sideAxis, &upAxis, &forwardAxis);
     forwardPtr = &forwardAxis;
-    func_02006a20(forwardPtr, forwardPtr);
+    NormalizeAndGetLength(forwardPtr, forwardPtr);
     VEC_CrossProduct(&upAxis, &forwardAxis, &sideAxis);
     sidePtr = &sideAxis;
-    func_02006a20(sidePtr, sidePtr);
+    NormalizeAndGetLength(sidePtr, sidePtr);
     item->mMotion.mRotation.mRows[0].x = sideAxis.x;
     item->mMotion.mRotation.mRows[0].y = sideAxis.y;
     item->mMotion.mRotation.mRows[0].z = sideAxis.z;
@@ -1078,7 +1078,7 @@ void UpdateDiscBounced(struct ItemObject *item) {
     upAxis.z = dampedZ;
     upAxis.x = dampedX;
     upUnit = &upAxis;
-    func_02006a20(upUnit, upUnit);
+    NormalizeAndGetLength(upUnit, upUnit);
     sideZ = item->mMotion.mRotation.mRows[0].z;
     sideY = item->mMotion.mRotation.mRows[0].y;
     sideAxis.x = item->mMotion.mRotation.mRows[0].x;
@@ -1091,10 +1091,10 @@ void UpdateDiscBounced(struct ItemObject *item) {
     forwardAxis.z = forwardZ;
     VEC_CrossProduct(&sideAxis, &upAxis, &forwardAxis);
     forwardPtr = &forwardAxis;
-    func_02006a20(forwardPtr, forwardPtr);
+    NormalizeAndGetLength(forwardPtr, forwardPtr);
     VEC_CrossProduct(&upAxis, &forwardAxis, &sideAxis);
     sidePtr = &sideAxis;
-    func_02006a20(sidePtr, sidePtr);
+    NormalizeAndGetLength(sidePtr, sidePtr);
     item->mMotion.mRotation.mRows[0].x = sideAxis.x;
     item->mMotion.mRotation.mRows[0].y = sideAxis.y;
     item->mMotion.mRotation.mRows[0].z = sideAxis.z;
@@ -1324,15 +1324,15 @@ s32 UpdateDiscDrag(struct ItemObject *item) {
         SetVec3_inline(&upAxis, 0, 0x1000, 0);
         AddScaledVec3(MulFixedRounded_inline(gDiscTiltScale, bank), &sideDir, &upAxis, &upAxis);
         AddScaledVec3(0x1000, &upDir, &upAxis, &upAxis);
-        func_02006a20(&upAxis, &upAxis);
+        NormalizeAndGetLength(&upAxis, &upAxis);
         SetVec3_inline(&sideAxis, item->mMotion.mRotation.mRows[0].x, item->mMotion.mRotation.mRows[0].y,
                        item->mMotion.mRotation.mRows[0].z);
         SetVec3_inline(&forwardAxis, item->mMotion.mRotation.mRows[2].x, item->mMotion.mRotation.mRows[2].y,
                        item->mMotion.mRotation.mRows[2].z);
         VEC_CrossProduct(&sideAxis, &upAxis, &forwardAxis);
-        func_02006a20(&forwardAxis, &forwardAxis);
+        NormalizeAndGetLength(&forwardAxis, &forwardAxis);
         VEC_CrossProduct(&upAxis, &forwardAxis, &sideAxis);
-        func_02006a20(&sideAxis, &sideAxis);
+        NormalizeAndGetLength(&sideAxis, &sideAxis);
         item->mMotion.mRotation.mRows[0].x = sideAxis.x;
         item->mMotion.mRotation.mRows[0].y = sideAxis.y;
         item->mMotion.mRotation.mRows[0].z = sideAxis.z;
@@ -1866,8 +1866,8 @@ void SetStringToyEnd0JointMtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
         func_020bd064(chain, 0, &endPos);
         func_020bd064(chain, 1, &nextPos);
         VEC_Subtract(&nextPos, &endPos, &endDir);
-        if (LENGTH_SQUARED(endDir) >= data_02124d24) {
-            func_02006a20(&endDir, &endDir);
+        if (LENGTH_SQUARED(endDir) >= gMinNormalizeLengthSquared) {
+            NormalizeAndGetLength(&endDir, &endDir);
         }
         AddScaledVec3(-0x666, &endDir, &endPos, &jointPos);
         MI_Copy48B(&chain->mSegmentMtx[0], outMtx);

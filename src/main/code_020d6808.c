@@ -102,7 +102,7 @@ void NopFieldEntryCallback(void) {
     u16 index;
 
     for (index = 0; index < 0x14; index++) {
-        func_020066c0(index);
+        GetDebugMonitorEntry(index);
     }
 }
 
@@ -161,8 +161,8 @@ struct Unk02159e74B *CreateFieldWork(void *heap, void *args) {
     }
     work->mUnk_04 = CreateFieldModeWork(heap, gFieldSetup->mUnk_00, work->mUnk_00, args);
     work->mUnk_08 = NULL;
-    work->mUnk_0c = func_02006cb4(heap, 0x80);
-    work->mUnk_10 = func_02006cb4(heap, 0x80);
+    work->mUnk_0c = CreateOamBuffer(heap, 0x80);
+    work->mUnk_10 = CreateOamBuffer(heap, 0x80);
     work->mUnk_14 = 0;
     if (gFieldSetup->mUnk_00 != 7) {
         work->mUnk_18 = NULL;
@@ -668,8 +668,8 @@ void ReleaseField(void) {
     ReleaseBlockExchange();
     ReleaseFieldDisplay();
     ClearDayColorsPointer();
-    func_020075a4();
-    func_02006894();
+    ClearVramTransferQueuePointer();
+    ClearDebugMonitorPointer();
     func_02003498();
     setup = gFieldSetup;
     data_02159e74 = NULL;
@@ -722,22 +722,22 @@ s32 LoadField(void *args) {
     }
     groupInfo.mUnk_00 = 8;
     groupInfo.mUnk_02 = 0;
-    func_020068b4(heap, &groupInfo);
-    func_020068b0(heap, 0x12);
-    func_020066f0(0, func_02006890);
-    func_020066f0(1, func_0200688c);
-    func_020066f0(2, NopFieldEntryCallback);
-    func_020066f0(3, func_020067c8);
-    func_020066f0(4, func_02006724);
-    func_020066f0(0xf, CompareOwnerMacCallback);
-    func_020066f0(0x11, NopFieldCallback);
-    func_020068ac(heap, 0x14);
+    CreateDebugMonitor(heap, &groupInfo);
+    NopInitDebugMonitorCallbacks(heap, 0x12);
+    SetDebugMonitorCallback(0, NopDebugMonitorCallback);
+    SetDebugMonitorCallback(1, NopFieldDebugMonitorCallback);
+    SetDebugMonitorCallback(2, NopFieldEntryCallback);
+    SetDebugMonitorCallback(3, MeasureHeapUsage);
+    SetDebugMonitorCallback(4, MeasureVramUsage);
+    SetDebugMonitorCallback(0xf, CompareOwnerMacCallback);
+    SetDebugMonitorCallback(0x11, NopFieldCallback);
+    NopInitDebugMonitorEntries(heap, 0x14);
     for (groupIndex = 0; groupIndex < 0x14; groupIndex++) {
-        func_020066c0(groupIndex);
+        GetDebugMonitorEntry(groupIndex);
     }
-    func_020068a8(heap, 0xa);
+    NopInitDebugMonitorGroups(heap, 0xa);
     for (tagIndex = 0; tagIndex < 0xa; tagIndex++) {
-        func_020066bc(tagIndex, gFieldTagNames[tagIndex], tagIndex);
+        NopSetDebugMonitorGroup(tagIndex, gFieldTagNames[tagIndex], tagIndex);
     }
     kind = gFieldSetup->mUnk_00;
     switch (kind) {
@@ -824,7 +824,7 @@ s32 LoadField(void *args) {
         CreateBlockExchange(heap, work->mUnk_1c, 0x74f8);
     }
     CreateDayColors(heap);
-    func_020075b8(heap);
+    CreateVramTransferQueue(heap);
     sceneSetup = gFieldSetup;
     sceneKind = sceneSetup->mUnk_00;
     switch (sceneKind) {

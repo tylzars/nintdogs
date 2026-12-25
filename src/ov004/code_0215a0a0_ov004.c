@@ -214,7 +214,7 @@ void InitWalkMap(void *heap) {
         }
     }
     if (gWalkRun->mUnk_00 != 0) {
-        gWalkMap->mUnk_36c4->mUnk_2305 = data_0214d750->mUnk_2c.mHour >> 2;
+        gWalkMap->mUnk_36c4->mUnk_2305 = gClockAndTouch->mUnk_2c.mHour >> 2;
         if (gWalkMap->mUnk_36c4->mUnk_2305 >= 6) {
             gWalkMap->mUnk_36c4->mUnk_2305 = 5;
         }

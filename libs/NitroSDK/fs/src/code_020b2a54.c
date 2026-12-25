@@ -408,7 +408,7 @@ void ComputeFieldView(struct Unk020b8774B *view, Vec3 *orbit) {
     inwardPtr = &inward;
     inward.z = -view->mUnk_00.z;
     reach = gCameraGroundTargetDistance;
-    func_02006a20(inwardPtr, inwardPtr);
+    NormalizeAndGetLength(inwardPtr, inwardPtr);
     eyeFlat.x = view->mUnk_00.x;
     eyeFlat.y = 0;
     eyeFlat.z = view->mUnk_00.z;
@@ -453,7 +453,7 @@ void ComputeAllDogsSizedView(struct Unk020b8774B *view, Vec3 *orbit, s32 aspect)
     inwardPtr = &inward;
     inward.z = -view->mUnk_00.z;
     reach = gCameraGroundTargetDistance;
-    func_02006a20(inwardPtr, inwardPtr);
+    NormalizeAndGetLength(inwardPtr, inwardPtr);
     eyeFlat.x = view->mUnk_00.x;
     eyeFlat.y = 0;
     eyeFlat.z = view->mUnk_00.z;
@@ -528,7 +528,7 @@ void ComputeDogSizedView(struct Unk020b8774B *view, Vec3 *orbit, s32 aspect, s32
     inwardPtr = &inward;
     inward.z = -view->mUnk_00.z;
     reach = gCameraGroundTargetDistance;
-    func_02006a20(inwardPtr, inwardPtr);
+    NormalizeAndGetLength(inwardPtr, inwardPtr);
     eyeX = view->mUnk_00.x;
     eyeFlat.y = 0;
     eyeFlat.x = eyeX;
@@ -832,7 +832,7 @@ void ComputeDogSizedView2(struct Unk020b8774B *view, Vec3 *orbit, s32 aspect, s3
     inwardPtr = &inward;
     inward.z = -view->mUnk_00.z;
     reach = gDogSizedView2Reach;
-    func_02006a20(inwardPtr, inwardPtr);
+    NormalizeAndGetLength(inwardPtr, inwardPtr);
     eyeX = view->mUnk_00.x;
     eyeFlat.y = 0;
     eyeFlat.x = eyeX;
@@ -876,7 +876,7 @@ void ComputeDogSizedNearView(struct Unk020b8774B *view, Vec3 *orbit, s32 aspect,
     inward.y = 0;
     inwardPtr = &inward;
     inward.z = -orbit->z;
-    func_02006a20(inwardPtr, inwardPtr);
+    NormalizeAndGetLength(inwardPtr, inwardPtr);
     eyeX = orbit->x;
     eyeFlat.y = 0;
     eyeFlat.x = eyeX;
@@ -889,7 +889,7 @@ void ComputeDogSizedNearView(struct Unk020b8774B *view, Vec3 *orbit, s32 aspect,
     inward2.y = 0;
     inwardPtr2 = &inward2;
     inward2.z = -orbit->z;
-    func_02006a20(inwardPtr2, inwardPtr2);
+    NormalizeAndGetLength(inwardPtr2, inwardPtr2);
     eyeX2 = orbit->x;
     eyeFlat2.y = 0;
     eyeFlat2.x = eyeX2;

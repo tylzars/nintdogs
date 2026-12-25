@@ -107,11 +107,14 @@
 #include "console_type_detection.h"
 #include "formatted_print_to_buffer_and_stream.h"
 
-struct Unk0214d758 data_0214d758;
+#define CIRCLE_WIPE_LINE_COUNT 0xc0
+#define CIRCLE_WIPE_MAX_RADIUS 0xff000
+#define VRAM_TRANSFER_TASK_COUNT 0x30
+struct Unk0214d758 gSubCircleWipe;
 
-NNSGfdVramTransferTask *data_0214d754;
+NNSGfdVramTransferTask *gVramTransferQueue;
 
-static inline s32 func_02007d78_inline(void) {
+static inline s32 GetSubWin0Planes_inline(void) {
     u8 b0[1];
     u8 b1[3];
 
@@ -120,515 +123,521 @@ static inline s32 func_02007d78_inline(void) {
     return (u32) (*(u8 *) b0 << 0x1b) >> 0x1b;
 }
 
-void func_02007d78(struct Unk0214d758 *a0) {
-    G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, func_02007d78_inline(), -8 - -(a0->mUnk_06 << 3) / a0->mUnk_08);
+void SetGrowingWipeBrightness(struct Unk0214d758 *wipe) {
+    G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, GetSubWin0Planes_inline(), -8 - -(wipe->mUnk_06 << 3) / wipe->mUnk_08);
 }
 
-void func_02007d14(struct Unk0214d758 *a0) {
-    G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, func_02007d78_inline(), -(a0->mUnk_06 << 3) / a0->mUnk_08);
+void SetShrinkingWipeBrightness(struct Unk0214d758 *wipe) {
+    G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, GetSubWin0Planes_inline(), -(wipe->mUnk_06 << 3) / wipe->mUnk_08);
 }
 
-void func_02007c78(struct Unk0214d758 *a0, s32 a1) {
-    s32 v1;
+// HBlank callback: sets the window edges of the next line.
+void SetCircleWipeWindowLine(struct Unk0214d758 *wipe, s32 line) {
+    s32 nextLine;
 
-    v1 = a1 + 1;
-    if (v1 >= 0xc0) {
-        v1 = 0;
+    nextLine = line + 1;
+    if (nextLine >= CIRCLE_WIPE_LINE_COUNT) {
+        nextLine = 0;
     }
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x2000;
-    reg_G2S_DB_WIN0H = (a0->mUnk_24[v1] << 8) & 0xff00 | (a0->mUnk_1a4[v1] & 0xff);
-    reg_G2S_DB_WIN0V = 0xc0;
-    if (a0->mUnk_1a4[v1] < 0xff) {
+    reg_G2S_DB_WIN0H = (wipe->mUnk_24[nextLine] << 8) & 0xff00 | (wipe->mUnk_1a4[nextLine] & 0xff);
+    reg_G2S_DB_WIN0V = CIRCLE_WIPE_LINE_COUNT;
+    if (wipe->mUnk_1a4[nextLine] < 0xff) {
         return;
     }
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x6000;
     reg_G2S_DB_WIN1H = 0xff00;
-    reg_G2S_DB_WIN1V = 0xc0;
+    reg_G2S_DB_WIN1V = CIRCLE_WIPE_LINE_COUNT;
 }
 
-void func_02007c18(struct Unk0214d758 *a0, s32 a1) {
-    s32 v1;
+void InitCircleWipe(struct Unk0214d758 *wipe, s32 useWindows) {
+    s32 index;
 
-    a0->mUnk_00 = 0;
-    a0->mUnk_02 = 0;
-    a0->mUnk_04 = 0;
-    a0->mUnk_06 = 0;
-    a0->mUnk_08 = 0;
-    a0->mUnk_0a = a1;
-    a0->mUnk_0c = 0;
-    a0->mUnk_10 = 0;
-    a0->mUnk_14 = 0;
-    a0->mUnk_18 = 0;
-    a0->mUnk_1c = 0;
-    a0->mUnk_1e = 0;
-    a0->mUnk_20 = 0;
-    a0->mUnk_22 = 0;
-    for (v1 = 0; v1 < 0xc0; v1++) {
-        a0->mUnk_24[v1] = 0;
-        a0->mUnk_1a4[v1] = 0;
+    wipe->mUnk_00 = 0;
+    wipe->mUnk_02 = 0;
+    wipe->mUnk_04 = 0;
+    wipe->mUnk_06 = 0;
+    wipe->mUnk_08 = 0;
+    wipe->mUnk_0a = useWindows;
+    wipe->mUnk_0c = NULL;
+    wipe->mUnk_10 = NULL;
+    wipe->mUnk_14 = NULL;
+    wipe->mUnk_18 = 0;
+    wipe->mUnk_1c = 0;
+    wipe->mUnk_1e = 0;
+    wipe->mUnk_20 = 0;
+    wipe->mUnk_22 = 0;
+    for (index = 0; index < CIRCLE_WIPE_LINE_COUNT; index++) {
+        wipe->mUnk_24[index] = 0;
+        wipe->mUnk_1a4[index] = 0;
     }
 }
 
-void func_02007c00(void) {
-    func_02007c18(&data_0214d758, 1);
+void InitSubCircleWipe(void) {
+    InitCircleWipe(&gSubCircleWipe, TRUE);
 }
 
-void func_02007a74(struct Unk0214d758 *a0) {
+void UpdateGrowingCircleWipe(struct Unk0214d758 *wipe) {
     s32 i;
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+    s32 radius;
+    s32 radiusSquared;
+    s32 pixelRadius;
+    s32 halfWidth;
 
-    if (a0->mUnk_04 == 0) {
+    if (wipe->mUnk_04 == 0) {
         return;
     }
-    if (a0->mUnk_04 != 1) {
+    if (wipe->mUnk_04 != 1) {
         return;
     }
-    a0->mUnk_06++;
-    if (a0->mUnk_06 <= a0->mUnk_08) {
-        v1 = a0->mUnk_18 * a0->mUnk_06 / a0->mUnk_08;
-        v2 = MUL_FIXED12_ROUNDED_S64(v1, v1);
-        v3 = v1 >> 12;
-        a0->mUnk_20 = a0->mUnk_1e - v3 < 0 ? 0 : a0->mUnk_1e - v3;
-        a0->mUnk_22 = a0->mUnk_1e + v3 >= 0xc0 ? 0xbf : a0->mUnk_1e + v3;
-        for (i = 0; i < 0xc0; i++) {
-            v4 = (i - a0->mUnk_1e) << 12;
-            v4 = v2 - MUL_FIXED12_ROUNDED_S64(v4, v4);
-            if (v4 > 0) {
-                v4 = FX_Sqrt(v4);
-                a0->mUnk_24[i] = a0->mUnk_1c - (v4 >> 12);
-                if (a0->mUnk_24[i] < 0) {
-                    a0->mUnk_24[i] = 0;
+    wipe->mUnk_06++;
+    if (wipe->mUnk_06 <= wipe->mUnk_08) {
+        radius = wipe->mUnk_18 * wipe->mUnk_06 / wipe->mUnk_08;
+        radiusSquared = MUL_FIXED12_ROUNDED_S64(radius, radius);
+        pixelRadius = radius >> 12;
+        wipe->mUnk_20 = wipe->mUnk_1e - pixelRadius < 0 ? 0 : wipe->mUnk_1e - pixelRadius;
+        wipe->mUnk_22 = wipe->mUnk_1e + pixelRadius >= CIRCLE_WIPE_LINE_COUNT ? 0xbf : wipe->mUnk_1e + pixelRadius;
+        for (i = 0; i < CIRCLE_WIPE_LINE_COUNT; i++) {
+            halfWidth = (i - wipe->mUnk_1e) << 12;
+            halfWidth = radiusSquared - MUL_FIXED12_ROUNDED_S64(halfWidth, halfWidth);
+            if (halfWidth > 0) {
+                halfWidth = FX_Sqrt(halfWidth);
+                wipe->mUnk_24[i] = wipe->mUnk_1c - (halfWidth >> 12);
+                if (wipe->mUnk_24[i] < 0) {
+                    wipe->mUnk_24[i] = 0;
                 }
-                a0->mUnk_1a4[i] = a0->mUnk_1c + (v4 >> 12);
-                if (a0->mUnk_1a4[i] >= 0x100) {
-                    a0->mUnk_1a4[i] = 0xff;
+                wipe->mUnk_1a4[i] = wipe->mUnk_1c + (halfWidth >> 12);
+                if (wipe->mUnk_1a4[i] >= 0x100) {
+                    wipe->mUnk_1a4[i] = 0xff;
                 }
             } else {
-                a0->mUnk_1a4[i] = a0->mUnk_1c;
-                a0->mUnk_24[i] = a0->mUnk_1a4[i];
+                wipe->mUnk_1a4[i] = wipe->mUnk_1c;
+                wipe->mUnk_24[i] = wipe->mUnk_1a4[i];
             }
         }
     } else {
-        a0->mUnk_04 = 2;
-        a0->mUnk_10 = 0;
-        a0->mUnk_14 = 0;
+        wipe->mUnk_04 = 2;
+        wipe->mUnk_10 = NULL;
+        wipe->mUnk_14 = NULL;
         reg_GXS_DB_DISPCNT &= ~0xe000;
         reg_G2S_DB_BLDCNT = 0;
         reg_GXS_DB_DISPCNT &= ~0x800;
     }
 }
 
-void func_020078e4(struct Unk0214d758 *a0) {
+void UpdateShrinkingCircleWipe(struct Unk0214d758 *wipe) {
     s32 i;
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+    s32 radius;
+    s32 radiusSquared;
+    s32 pixelRadius;
+    s32 halfWidth;
 
-    if (a0->mUnk_04 == 0) {
+    if (wipe->mUnk_04 == 0) {
         return;
     }
-    if (a0->mUnk_04 != 1) {
+    if (wipe->mUnk_04 != 1) {
         return;
     }
-    a0->mUnk_06++;
-    if (a0->mUnk_06 <= a0->mUnk_08) {
-        v1 = a0->mUnk_18 - a0->mUnk_18 * a0->mUnk_06 / a0->mUnk_08;
-        v2 = MUL_FIXED12_ROUNDED_S64(v1, v1);
-        v3 = v1 >> 12;
-        a0->mUnk_20 = a0->mUnk_1e - v3 < 0 ? 0 : a0->mUnk_1e - v3;
-        a0->mUnk_22 = a0->mUnk_1e + v3 >= 0xc0 ? 0xbf : a0->mUnk_1e + v3;
-        for (i = 0; i < 0xc0; i++) {
-            v4 = (i - a0->mUnk_1e) << 12;
-            v4 = v2 - MUL_FIXED12_ROUNDED_S64(v4, v4);
-            if (v4 > 0) {
-                v4 = FX_Sqrt(v4);
-                a0->mUnk_24[i] = a0->mUnk_1c - (v4 >> 12);
-                if (a0->mUnk_24[i] < 0) {
-                    a0->mUnk_24[i] = 0;
+    wipe->mUnk_06++;
+    if (wipe->mUnk_06 <= wipe->mUnk_08) {
+        radius = wipe->mUnk_18 - wipe->mUnk_18 * wipe->mUnk_06 / wipe->mUnk_08;
+        radiusSquared = MUL_FIXED12_ROUNDED_S64(radius, radius);
+        pixelRadius = radius >> 12;
+        wipe->mUnk_20 = wipe->mUnk_1e - pixelRadius < 0 ? 0 : wipe->mUnk_1e - pixelRadius;
+        wipe->mUnk_22 = wipe->mUnk_1e + pixelRadius >= CIRCLE_WIPE_LINE_COUNT ? 0xbf : wipe->mUnk_1e + pixelRadius;
+        for (i = 0; i < CIRCLE_WIPE_LINE_COUNT; i++) {
+            halfWidth = (i - wipe->mUnk_1e) << 12;
+            halfWidth = radiusSquared - MUL_FIXED12_ROUNDED_S64(halfWidth, halfWidth);
+            if (halfWidth > 0) {
+                halfWidth = FX_Sqrt(halfWidth);
+                wipe->mUnk_24[i] = wipe->mUnk_1c - (halfWidth >> 12);
+                if (wipe->mUnk_24[i] < 0) {
+                    wipe->mUnk_24[i] = 0;
                 }
-                a0->mUnk_1a4[i] = a0->mUnk_1c + (v4 >> 12);
-                if (a0->mUnk_1a4[i] >= 0x100) {
-                    a0->mUnk_1a4[i] = 0xff;
+                wipe->mUnk_1a4[i] = wipe->mUnk_1c + (halfWidth >> 12);
+                if (wipe->mUnk_1a4[i] >= 0x100) {
+                    wipe->mUnk_1a4[i] = 0xff;
                 }
             } else {
-                a0->mUnk_1a4[i] = a0->mUnk_1c;
-                a0->mUnk_24[i] = a0->mUnk_1a4[i];
+                wipe->mUnk_1a4[i] = wipe->mUnk_1c;
+                wipe->mUnk_24[i] = wipe->mUnk_1a4[i];
             }
         }
     } else {
-        a0->mUnk_04 = 2;
-        a0->mUnk_10 = 0;
-        a0->mUnk_14 = 0;
+        wipe->mUnk_04 = 2;
+        wipe->mUnk_10 = NULL;
+        wipe->mUnk_14 = NULL;
         reg_GXS_DB_DISPCNT &= ~0xe000;
         reg_G2S_DB_BLDCNT = 0;
         reg_GXS_DB_DISPCNT &= ~0x800;
     }
 }
 
-static inline void func_02007614_inline(s32 a0, s32 a1) {
-    u32 v1;
+static inline void SetSubWin0Planes_inline(s32 planes, s32 effect) {
+    u32 value;
 
-    v1 = (reg_G2S_DB_WININ & ~0x3f) | a0;
-    if (a1 != 0) {
-        v1 |= 0x20;
+    value = (reg_G2S_DB_WININ & ~0x3f) | planes;
+    if (effect != 0) {
+        value |= 0x20;
     }
-    reg_G2S_DB_WININ = v1;
+    reg_G2S_DB_WININ = value;
 }
 
-static inline void func_02007614_inline2(s32 a0, s32 a1) {
-    u32 v1;
+static inline void SetSubWin1Planes_inline(s32 planes, s32 effect) {
+    u32 value;
 
-    v1 = (reg_G2S_DB_WININ & ~0x3f00) | a0;
-    if (a1 != 0) {
-        v1 |= 0x2000;
+    value = (reg_G2S_DB_WININ & ~0x3f00) | planes;
+    if (effect != 0) {
+        value |= 0x2000;
     }
-    reg_G2S_DB_WININ = v1;
+    reg_G2S_DB_WININ = value;
 }
 
-void func_0200776c(struct Unk0214d758 *a0, s32 a1, s32 a2, s32 a3) {
-    s32 v1;
+// With windows on, planes 0x17 show inside the growing circle and planes 8 outside it.
+void StartGrowingCircleWipe(struct Unk0214d758 *wipe, s32 centerX, s32 centerY, s32 frameCount) {
+    s32 index;
 
-    a0->mUnk_00 = 1;
-    a0->mUnk_04 = 1;
-    a0->mUnk_06 = 0;
-    a0->mUnk_08 = a3;
-    a0->mUnk_0c = func_02007a74;
-    if (a0->mUnk_0a == 0) {
-        a0->mUnk_10 = 0;
-        a0->mUnk_14 = 0;
+    wipe->mUnk_00 = 1;
+    wipe->mUnk_04 = 1;
+    wipe->mUnk_06 = 0;
+    wipe->mUnk_08 = frameCount;
+    wipe->mUnk_0c = UpdateGrowingCircleWipe;
+    if (wipe->mUnk_0a == 0) {
+        wipe->mUnk_10 = NULL;
+        wipe->mUnk_14 = NULL;
     } else {
-        a0->mUnk_10 = func_02007c78;
-        a0->mUnk_14 = func_02007d78;
+        wipe->mUnk_10 = SetCircleWipeWindowLine;
+        wipe->mUnk_14 = SetGrowingWipeBrightness;
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x2000;
-        func_02007614_inline(0x17, 1);
-        func_02007614_inline2(0x1700, 1);
+        SetSubWin0Planes_inline(0x17, TRUE);
+        SetSubWin1Planes_inline(0x1700, TRUE);
         reg_G2S_DB_WINOUT = (reg_G2S_DB_WINOUT & ~0x3f) | 8;
-        reg_G2S_DB_WIN0H = (a1 << 8) & 0xff00 | (a1 & 0xff);
-        reg_G2S_DB_WIN0V = (a2 << 8) & 0xff00 | (a2 & 0xff);
-        G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, func_02007d78_inline(), -8);
+        reg_G2S_DB_WIN0H = (centerX << 8) & 0xff00 | (centerX & 0xff);
+        reg_G2S_DB_WIN0V = (centerY << 8) & 0xff00 | (centerY & 0xff);
+        G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, GetSubWin0Planes_inline(), -8);
     }
-    a0->mUnk_18 = 0xff000;
-    a0->mUnk_1c = a1;
-    a0->mUnk_1e = a2;
-    a0->mUnk_20 = 0;
-    a0->mUnk_22 = 0;
-    for (v1 = 0; v1 < 0xc0; v1++) {
-        a0->mUnk_24[v1] = 0;
-        a0->mUnk_1a4[v1] = 0;
+    wipe->mUnk_18 = CIRCLE_WIPE_MAX_RADIUS;
+    wipe->mUnk_1c = centerX;
+    wipe->mUnk_1e = centerY;
+    wipe->mUnk_20 = 0;
+    wipe->mUnk_22 = 0;
+    for (index = 0; index < CIRCLE_WIPE_LINE_COUNT; index++) {
+        wipe->mUnk_24[index] = 0;
+        wipe->mUnk_1a4[index] = 0;
     }
 }
 
-void func_02007614(struct Unk0214d758 *a0, s32 a1, s32 a2, s32 a3) {
-    s32 v1;
+// With windows on, planes 8 show inside the shrinking circle and planes 0x17 outside it.
+void StartShrinkingCircleWipe(struct Unk0214d758 *wipe, s32 centerX, s32 centerY, s32 frameCount) {
+    s32 index;
 
-    a0->mUnk_00 = 1;
-    a0->mUnk_04 = 1;
-    v1 = 0;
-    a0->mUnk_06 = v1;
-    a0->mUnk_08 = a3;
-    a0->mUnk_0c = func_020078e4;
-    if (a0->mUnk_0a == 0) {
-        a0->mUnk_10 = 0;
-        a0->mUnk_14 = 0;
+    wipe->mUnk_00 = 1;
+    wipe->mUnk_04 = 1;
+    index = 0;
+    wipe->mUnk_06 = index;
+    wipe->mUnk_08 = frameCount;
+    wipe->mUnk_0c = UpdateShrinkingCircleWipe;
+    if (wipe->mUnk_0a == 0) {
+        wipe->mUnk_10 = NULL;
+        wipe->mUnk_14 = NULL;
     } else {
-        for (v1 = 0; v1 < 0xc0; v1++) {
-            a0->mUnk_24[v1] = 0;
-            a0->mUnk_1a4[v1] = 0xff;
+        for (index = 0; index < CIRCLE_WIPE_LINE_COUNT; index++) {
+            wipe->mUnk_24[index] = 0;
+            wipe->mUnk_1a4[index] = 0xff;
         }
-        a0->mUnk_20 = 0;
-        a0->mUnk_22 = 0xc0;
+        wipe->mUnk_20 = 0;
+        wipe->mUnk_22 = CIRCLE_WIPE_LINE_COUNT;
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x2000;
-        func_02007614_inline(8, 1);
-        func_02007614_inline2(0x800, 1);
+        SetSubWin0Planes_inline(8, TRUE);
+        SetSubWin1Planes_inline(0x800, TRUE);
         reg_G2S_DB_WINOUT = (reg_G2S_DB_WINOUT & ~0x3f) | 0x17;
         reg_G2S_DB_WIN0H = 0xff;
-        reg_G2S_DB_WIN0V = 0xc0;
-        G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, func_02007d78_inline(), 0);
-        a0->mUnk_10 = func_02007c78;
-        a0->mUnk_14 = func_02007d14;
+        reg_G2S_DB_WIN0V = CIRCLE_WIPE_LINE_COUNT;
+        G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, GetSubWin0Planes_inline(), 0);
+        wipe->mUnk_10 = SetCircleWipeWindowLine;
+        wipe->mUnk_14 = SetShrinkingWipeBrightness;
     }
-    a0->mUnk_18 = 0xff000;
-    a0->mUnk_1c = a1;
-    a0->mUnk_1e = a2;
+    wipe->mUnk_18 = CIRCLE_WIPE_MAX_RADIUS;
+    wipe->mUnk_1c = centerX;
+    wipe->mUnk_1e = centerY;
 }
 
-void func_020075fc(s32 a0, s32 a1, s32 a2) {
-    func_0200776c(&data_0214d758, a1, a2, a0);
+void StartGrowingSubCircleWipe(s32 frameCount, s32 centerX, s32 centerY) {
+    StartGrowingCircleWipe(&gSubCircleWipe, centerX, centerY, frameCount);
 }
 
-void func_020075e4(s32 a0, s32 a1, s32 a2) {
-    func_02007614(&data_0214d758, a1, a2, a0);
+void StartShrinkingSubCircleWipe(s32 frameCount, s32 centerX, s32 centerY) {
+    StartShrinkingCircleWipe(&gSubCircleWipe, centerX, centerY, frameCount);
 }
 
-NNSGfdVramTransferTask **func_020075b8(NNSFndHeapHandle a0) {
-    NNSGfdVramTransferTask *v1;
+NNSGfdVramTransferTask **CreateVramTransferQueue(NNSFndHeapHandle heap) {
+    NNSGfdVramTransferTask *tasks;
 
-    v1 = HeapAlloc(a0, 0x300);
-    NNS_GfdInitVramTransferManager(v1, 0x30);
-    data_0214d754 = v1;
-    return &data_0214d754;
+    tasks = HeapAlloc(heap, 0x300);
+    NNS_GfdInitVramTransferManager(tasks, VRAM_TRANSFER_TASK_COUNT);
+    gVramTransferQueue = tasks;
+    return &gVramTransferQueue;
 }
 
-NNSGfdVramTransferTask **func_020075a4(void) {
-    data_0214d754 = 0;
-    return &data_0214d754;
+NNSGfdVramTransferTask **ClearVramTransferQueuePointer(void) {
+    gVramTransferQueue = NULL;
+    return &gVramTransferQueue;
 }
 
-s32 func_020074e0(NNSG3dResTex *a0) {
-    s32 v1;
-    u32 v2;
-    s32 v3;
-    s32 v4;
-    void *v5;
+BOOL QueueResTexTransfer(NNSG3dResTex *tex) {
+    s32 size;
+    u32 tex4x4Size;
+    s32 key;
+    s32 address;
+    void *plttIdx;
 
-    v1 = a0->mTexInfo.mSizeTex << 3;
-    if (v1 != 0) {
-        NNS_GfdRegisterNewVramTransferTask(0, (a0->mTexInfo.mVramKey & 0xffff) << 3, (u8 *) a0 + a0->mTexInfo.mOfsTex,
-                                           v1);
-        a0->mTexInfo.mFlag |= 1;
+    size = tex->mTexInfo.mSizeTex << 3;
+    if (size != 0) {
+        NNS_GfdRegisterNewVramTransferTask(0, (tex->mTexInfo.mVramKey & 0xffff) << 3,
+                                           (u8 *) tex + tex->mTexInfo.mOfsTex, size);
+        tex->mTexInfo.mFlag |= 1;
     }
-    v2 = a0->mTex4x4Info.mSizeTex << 3;
-    if (v2 != 0) {
-        v3 = a0->mTex4x4Info.mVramKey & 0xffff;
-        v4 = v3 << 3;
-        v5 = (u8 *) a0 + a0->mTex4x4Info.mOfsTexPlttIdx;
-        NNS_GfdRegisterNewVramTransferTask(0, v4, (u8 *) a0 + a0->mTex4x4Info.mOfsTex, v2);
+    tex4x4Size = tex->mTex4x4Info.mSizeTex << 3;
+    if (tex4x4Size != 0) {
+        key = tex->mTex4x4Info.mVramKey & 0xffff;
+        address = key << 3;
+        plttIdx = (u8 *) tex + tex->mTex4x4Info.mOfsTexPlttIdx;
+        NNS_GfdRegisterNewVramTransferTask(0, address, (u8 *) tex + tex->mTex4x4Info.mOfsTex, tex4x4Size);
         NNS_GfdRegisterNewVramTransferTask(
-            0, ((u32) (0x1ffff & (v3 << 3)) >> 1) + 0x20000 + ((u32) (v4 & 0x40000) >> 2), v5, v2 >> 1);
-        a0->mTex4x4Info.mFlag |= 1;
+            0, ((u32) (0x1ffff & (key << 3)) >> 1) + 0x20000 + ((u32) (address & 0x40000) >> 2), plttIdx,
+            tex4x4Size >> 1);
+        tex->mTex4x4Info.mFlag |= 1;
     }
-    return 1;
+    return TRUE;
 }
 
-s32 func_02007494(NNSG3dResTex *a0) {
-    NNS_GfdRegisterNewVramTransferTask(1, (a0->mPlttInfo.mVramKey & 0xffff) << 3,
-                                       (u8 *) a0 + a0->mPlttInfo.mOfsPlttData, a0->mPlttInfo.mSizePltt << 3);
-    a0->mPlttInfo.mFlag |= 1;
-    return 1;
+BOOL QueueResPlttTransfer(NNSG3dResTex *tex) {
+    NNS_GfdRegisterNewVramTransferTask(1, (tex->mPlttInfo.mVramKey & 0xffff) << 3,
+                                       (u8 *) tex + tex->mPlttInfo.mOfsPlttData, tex->mPlttInfo.mSizePltt << 3);
+    tex->mPlttInfo.mFlag |= 1;
+    return TRUE;
 }
 
-struct Unk02007344 *func_020073e4(NNSFndHeapHandle a0, s32 a1, s32 a2, s32 a3) {
-    u16 v1;
-    u16 v2;
-    u32 v3;
-    u8 *v4;
-    struct Unk02007344 *v5;
-    vu16 b8;
+struct Unk02007344 *CreateTextCanvas(NNSFndHeapHandle heap, s32 widthTiles, s32 heightTiles, s32 colorMode) {
+    u16 width;
+    u16 height;
+    u32 size;
+    u8 *chars;
+    struct Unk02007344 *canvas;
+    vu16 fill;
 
-    v1 = a1 << 3;
-    v2 = a2 << 3;
-    v3 = 0;
-    if (a3 != 0) {
-        if (a3 == 1) {
-            v3 = (u32) (v1 * v2 >> 1) << 1;
+    width = widthTiles << 3;
+    height = heightTiles << 3;
+    size = 0;
+    if (colorMode != 0) {
+        if (colorMode == 1) {
+            size = (u32) (width * height >> 1) << 1;
         }
     } else {
-        v3 = (v1 * v2 >> 2 << 1);
+        size = (width * height >> 2 << 1);
     }
-    v4 = HeapAlloc(a0, v3);
-    b8 = 0;
-    MIi_CpuClear16(b8, v4, v3);
-    v5 = HeapAlloc(a0, 0x14);
-    InitTextCanvas(&v5->mUnk_00, v4, v1, v2, a3, 0);
-    v5->mUnk_10 = v3;
-    return v5;
+    chars = HeapAlloc(heap, size);
+    fill = 0;
+    MIi_CpuClear16(fill, chars, size);
+    canvas = HeapAlloc(heap, sizeof(struct Unk02007344));
+    InitTextCanvas(&canvas->mUnk_00, chars, width, height, colorMode, 0);
+    canvas->mUnk_10 = size;
+    return canvas;
 }
 
-const s64 data_02124d24 = 0x10;
+const s64 gMinNormalizeLengthSquared = 0x10;
 
-void (*const data_02124d2c[4])(void *, s32, u32) = {GX_LoadBG0Char, GX_LoadBG1Char, GX_LoadBG2Char, GX_LoadBG3Char};
+void (*const gLoadBgCharFunctions[4])(void *, s32, u32) = {GX_LoadBG0Char, GX_LoadBG1Char, GX_LoadBG2Char,
+                                                           GX_LoadBG3Char};
 
-const s16 data_02124d4c[12] = {6, 0x12, 0x1e, 0x35, 0x40, 0x4d, 0x5a, 0x68, 0x75, 0x83, 0x91, -1};
+const s16 gDogEffectFrames11[12] = {6, 0x12, 0x1e, 0x35, 0x40, 0x4d, 0x5a, 0x68, 0x75, 0x83, 0x91, -1};
 
-const s16 data_02124d3c[8] = {0xf, 0x21, 0x33, 0x43, 0x53, 0x7b, 0x8d, -1};
+const s16 gDogEffectFrames7[8] = {0xf, 0x21, 0x33, 0x43, 0x53, 0x7b, 0x8d, -1};
 
-struct Unk0214d750B *data_0214d750;
+struct Unk0214d750B *gClockAndTouch;
 
-s32 func_02007344(struct Unk02007344 *a0, s32 a1, s32 a2) {
-    s32 v7;
-    s32 v1;
-    s32 v4;
-    u8 *v2;
-    s32 v3;
-    s32 v9;
-    s32 v6;
-    s32 v5;
-    void (*v8)(void *, s32, u32);
+s32 UploadTextCanvas(struct Unk02007344 *canvas, s32 tileX, s32 tileY) {
+    s32 row;
+    s32 tile;
+    s32 offset;
+    u8 *src;
+    s32 tileBytes;
+    s32 height;
+    s32 rowBytes;
+    s32 rowCount;
+    void (*load)(void *, s32, u32);
 
-    v1 = a1 + (a2 << 5);
-    v2 = a0->mUnk_00.mCharBase;
-    v3 = a0->mUnk_00.mUnk_08 == 0 ? 0x20 : 0x40;
-    v4 = v3 * v1;
-    v5 = a0->mUnk_00.mHeight >> 3;
-    v6 = a0->mUnk_10 / v5;
-    v7 = 0;
-    if (v5 <= 0) {
-        return v6;
+    tile = tileX + (tileY << 5);
+    src = canvas->mUnk_00.mCharBase;
+    tileBytes = canvas->mUnk_00.mUnk_08 == 0 ? 0x20 : 0x40;
+    offset = tileBytes * tile;
+    rowCount = canvas->mUnk_00.mHeight >> 3;
+    rowBytes = canvas->mUnk_10 / rowCount;
+    row = 0;
+    if (rowCount <= 0) {
+        return rowBytes;
     }
-    v8 = data_02124d2c[2];
+    load = gLoadBgCharFunctions[2];
     do {
-        v8(v2, v4, v6);
-        v9 = a0->mUnk_00.mHeight;
-        v7++;
-        v2 += (a0->mUnk_00.mWidth >> 3) * v3;
-        v4 += v3 << 5;
-    } while (v7 < v9 >> 3);
-    return v9;
+        load(src, offset, rowBytes);
+        height = canvas->mUnk_00.mHeight;
+        row++;
+        src += (canvas->mUnk_00.mWidth >> 3) * tileBytes;
+        offset += tileBytes << 5;
+    } while (row < height >> 3);
+    return height;
 }
 
-s32 func_020072f4(struct RTCDate *a0) {
-    u32 v1;
-    u32 v2;
+BOOL IsRtcDateValid(struct RTCDate *date) {
+    u32 month;
+    u32 day;
 
-    if (a0->mYear >= 0x64) {
-        return 0;
+    if (date->mYear >= 0x64) {
+        return FALSE;
     }
-    v1 = a0->mMonth;
-    if (v1 < 1 || v1 > 0xc) {
-        return 0;
+    month = date->mMonth;
+    if (month < 1 || month > 0xc) {
+        return FALSE;
     }
-    v2 = a0->mDay;
-    if (v2 < 1 || v2 > 0x1f) {
-        return 0;
+    day = date->mDay;
+    if (day < 1 || day > 0x1f) {
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-s32 func_020072c0(struct RTCTime *a0) {
-    if (a0->mHour >= 0x18) {
+BOOL IsRtcTimeValid(struct RTCTime *time) {
+    if (time->mHour >= 0x18) {
+        return FALSE;
+    }
+    if (time->mMinute >= 0x3c) {
         return 0;
     }
-    if (a0->mMinute >= 0x3c) {
-        return 0;
-    }
-    return a0->mSecond < 0x3c;
+    return time->mSecond < 0x3c;
 }
 
-static inline s32 func_020071e0_inline(struct RTCDate *a0) {
-    u32 v1;
-    u32 v2;
+static inline BOOL IsRtcDateValid_inline(struct RTCDate *date) {
+    u32 month;
+    u32 day;
 
-    if (a0->mYear >= 0x64) {
-        return 0;
+    if (date->mYear >= 0x64) {
+        return FALSE;
     }
-    v1 = a0->mMonth;
-    if (v1 < 1 || v1 > 0xc) {
-        return 0;
+    month = date->mMonth;
+    if (month < 1 || month > 0xc) {
+        return FALSE;
     }
-    v2 = a0->mDay;
-    if (v2 < 1 || v2 > 0x1f) {
-        return 0;
+    day = date->mDay;
+    if (day < 1 || day > 0x1f) {
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-static inline s32 func_020071e0_inline2(struct RTCTime *a0) {
-    if (a0->mHour >= 0x18) {
-        return 0;
+static inline BOOL IsRtcTimeValid_inline(struct RTCTime *time) {
+    if (time->mHour >= 0x18) {
+        return FALSE;
     }
-    if (a0->mMinute >= 0x3c) {
-        return 0;
+    if (time->mMinute >= 0x3c) {
+        return FALSE;
     }
-    if (a0->mSecond >= 0x3c) {
-        return 0;
+    if (time->mSecond >= 0x3c) {
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-void func_020071e0(RTCResult a0, void *a1) {
-    struct Unk0214d750B *v1 = a1;
+void StoreRtcReading(RTCResult result, void *arg) {
+    struct Unk0214d750B *clock = arg;
 
-    if (a0 != 0) {
+    if (result != RTC_RESULT_SUCCESS) {
         return;
     }
-    if (func_020071e0_inline(&v1->mUnk_00) == 0) {
+    if (IsRtcDateValid_inline(&clock->mUnk_00) == 0) {
         return;
     }
-    if (func_020071e0_inline2(&v1->mUnk_10) == 0) {
+    if (IsRtcTimeValid_inline(&clock->mUnk_10) == 0) {
         return;
     }
-    v1->mUnk_1c = v1->mUnk_00;
-    v1->mUnk_2c = v1->mUnk_10;
+    clock->mUnk_1c = clock->mUnk_00;
+    clock->mUnk_2c = clock->mUnk_10;
 }
 
-s32 func_0200718c(struct RTCDate *a0, struct RTCTime *a1) {
-    s32 v1;
+s32 ReadRtcDateAndTime(struct RTCDate *date, struct RTCTime *time) {
+    s32 result;
 
-    a0->mYear = 0;
-    a0->mMonth = 1;
-    a0->mDay = 1;
-    a0->mWeek = 0;
-    a1->mHour = 0;
-    a1->mMinute = 0;
-    a1->mSecond = 0;
-    while ((v1 = GetDateAndTime(a0, a1)) != 0) {
+    date->mYear = 0;
+    date->mMonth = 1;
+    date->mDay = 1;
+    date->mWeek = 0;
+    time->mHour = 0;
+    time->mMinute = 0;
+    time->mSecond = 0;
+    while ((result = GetDateAndTime(date, time)) != RTC_RESULT_SUCCESS) {
     }
-    return v1;
+    return result;
 }
 
-struct Unk0214d750B *func_020070b0(NNSFndHeapHandle a0) {
-    struct Unk0214d750B *v1;
-    struct RTCTime *v2;
-    TPCalibrateParam b0;
+struct Unk0214d750B *InitClockAndTouch(NNSFndHeapHandle heap) {
+    struct Unk0214d750B *clock;
+    struct RTCTime *time;
+    TPCalibrateParam calibration;
 
-    v1 = HeapAlloc(a0, 0x44);
+    clock = HeapAlloc(heap, sizeof(struct Unk0214d750B));
     TP_Init();
-    if (TP_GetUserInfo(&b0) != 0) {
-        TP_SetCalibrateParam(&b0);
+    if (TP_GetUserInfo(&calibration) != 0) {
+        TP_SetCalibrateParam(&calibration);
     }
     SendTouchCommand3(3, 0x1e);
     TP_WaitBusy(8);
     TP_CheckError(8);
-    v1->mUnk_00.mYear = 0;
-    v1->mUnk_00.mMonth = 1;
-    v1->mUnk_00.mDay = 1;
-    v1->mUnk_00.mWeek = 0;
-    v1->mUnk_10.mHour = 0;
-    v1->mUnk_10.mMinute = 0;
-    v1->mUnk_10.mSecond = 0;
-    v2 = &v1->mUnk_10;
-    while (GetDateAndTime(v1, v2) != 0) {
+    clock->mUnk_00.mYear = 0;
+    clock->mUnk_00.mMonth = 1;
+    clock->mUnk_00.mDay = 1;
+    clock->mUnk_00.mWeek = 0;
+    clock->mUnk_10.mHour = 0;
+    clock->mUnk_10.mMinute = 0;
+    clock->mUnk_10.mSecond = 0;
+    time = &clock->mUnk_10;
+    while (GetDateAndTime(clock, time) != RTC_RESULT_SUCCESS) {
     }
-    v1->mUnk_1c = v1->mUnk_00;
-    v1->mUnk_2c = v1->mUnk_10;
-    v1->mUnk_38 = 0;
-    v1->mUnk_3c.mX = 0;
-    v1->mUnk_3c.mY = 0;
-    v1->mUnk_3c.mTouch = 0;
-    v1->mUnk_3c.mValidity = 3;
-    data_0214d750 = v1;
-    return v1;
+    clock->mUnk_1c = clock->mUnk_00;
+    clock->mUnk_2c = clock->mUnk_10;
+    clock->mUnk_38 = 0;
+    clock->mUnk_3c.mX = 0;
+    clock->mUnk_3c.mY = 0;
+    clock->mUnk_3c.mTouch = 0;
+    clock->mUnk_3c.mValidity = 3;
+    gClockAndTouch = clock;
+    return clock;
 }
 
-s32 func_02007040(void) {
-    struct Unk0214d750B *v1;
-    struct Unk0214d750B *v4;
-    TPData b0;
+// Takes a touch sample and asks for the date and time, once per main loop pass.
+s32 UpdateClockAndTouch(void) {
+    struct Unk0214d750B *touchRecord;
+    struct Unk0214d750B *clock;
+    TPData sample;
 
     TP_RequestSamplingAsync();
-    if (TP_WaitCalibratedResult(&b0) == 0) {
-        v1 = data_0214d750;
-        v1->mUnk_3c = b0;
+    if (TP_WaitCalibratedResult(&sample) == 0) {
+        touchRecord = gClockAndTouch;
+        touchRecord->mUnk_3c = sample;
     }
-    v4 = data_0214d750;
-    return GetDateAndTimeAsync(v4, &v4->mUnk_10, func_020071e0, v4);
+    clock = gClockAndTouch;
+    return GetDateAndTimeAsync(clock, &clock->mUnk_10, StoreRtcReading, clock);
 }
 
-void func_02006fd8(TPData *a0, s32 a1) {
-    s32 v1;
-    struct Unk0214d750B *v3;
+void GetTouchData(TPData *samples, s32 count) {
+    s32 index;
+    struct Unk0214d750B *clock;
 
-    v1 = 0;
-    if (a1 <= 0) {
+    index = 0;
+    if (count <= 0) {
         return;
     }
-    v3 = data_0214d750;
+    clock = gClockAndTouch;
     do {
-        a0[v1] = v3->mUnk_3c;
-        v1++;
-    } while (v1 < a1);
+        samples[index] = clock->mUnk_3c;
+        index++;
+    } while (index < count);
 }

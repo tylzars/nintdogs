@@ -67,7 +67,7 @@ void InitSaveSystem(NNSFndHeapHandle heap) {
     s32 lockId;
 
     lockId = OS_GetLockID();
-    func_0200718c(&gBootDate, &gBootTime);
+    ReadRtcDateAndTime(&gBootDate, &gBootTime);
     gSaveLockId = lockId;
     CARD_IdentifyBackup(0x1202);
     InitSaveData(heap);

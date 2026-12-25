@@ -90,13 +90,13 @@ void LoadDebugFont(void *heap, char *charPath, char *palettePath) {
     charFile = HeapAlloc(heap, charSize);
     FS_ReadFile(&file, charFile, charSize);
     FS_CloseFile(&file);
-    gDebugFontChars = func_02006b9c(charFile);
+    gDebugFontChars = LoadNcgrData(charFile);
     FS_OpenFile(&file, palettePath);
     paletteSize = file.mProp.p.mUnk_08 - file.mProp.p.mUnk_04;
     paletteFile = HeapAlloc(heap, paletteSize);
     FS_ReadFile(&file, paletteFile, paletteSize);
     FS_CloseFile(&file);
-    gDebugFontPalette = func_02006b68(paletteFile);
+    gDebugFontPalette = LoadNclrData(paletteFile);
 }
 
 BOOL *EnableDebugText(void) {

@@ -58,7 +58,7 @@ void *CreateEventMessageView3d(NNSFndHeapHandle heap) {
     camera->mPos.z = 0x7000;
     VEC_Subtract(&camera->mTarget, &camera->mPos, &camera->mForward);
     direction = &camera->mForward;
-    func_02006a20(direction, direction);
+    NormalizeAndGetLength(direction, direction);
     node = GetView3dNode(view, 0);
     AddChildNode(node, CreateModelObject(heap, 0x88, modelResource));
     return view;
@@ -76,12 +76,12 @@ void InitEventMessageScreen(void) {
     heap = GetHeap(GetCurrentHeapCall());
     heapParams.mUnk_00 = 0xff;
     heapParams.mUnk_02 = 0;
-    func_020068b4(heap, &heapParams);
-    func_020068b0(heap, 4);
-    func_020066f0(0, func_02006890);
-    func_020066f0(1, func_020067c8);
-    func_020066f0(2, func_02006724);
-    func_020066f0(3, NopEventMessageCallback);
+    CreateDebugMonitor(heap, &heapParams);
+    NopInitDebugMonitorCallbacks(heap, 4);
+    SetDebugMonitorCallback(0, NopDebugMonitorCallback);
+    SetDebugMonitorCallback(1, MeasureHeapUsage);
+    SetDebugMonitorCallback(2, MeasureVramUsage);
+    SetDebugMonitorCallback(3, NopEventMessageCallback);
     LoadSceneDirArchive(heap, 3);
     InitDisplaySettingsDesc(&displayParams);
     displayParams.mMainDisplayMask = 5;
@@ -102,7 +102,7 @@ void InitEventMessageScreen(void) {
     func_020cbc38(&screen->mMessages, screen->mMessageFile);
     func_020cce14(&screen->mWindowState);
     func_020ccd00(&screen->mWindowState, &screen->mMessages, 0x13f5, 1);
-    screen->mTextChars = func_020073e4(heap, 0x20, 0x18, 0);
+    screen->mTextChars = CreateTextCanvas(heap, 0x20, 0x18, 0);
     gEventMessageScreen = screen;
     InitDisplayFromSettings(display);
     gEventMessageScreen->mView3d = CreateEventMessageView3d(heap);
@@ -218,7 +218,7 @@ void UploadEventMessageText(void) {
 
     textChars = gEventMessageScreen->mTextChars;
     func_0208022c(textChars->mUnk_00.mCharBase, textChars->mUnk_10);
-    func_02007344(gEventMessageScreen->mTextChars, 0, 0);
+    UploadTextCanvas(gEventMessageScreen->mTextChars, 0, 0);
 }
 
 s32 RunEventMessageScreen(void) {
@@ -237,14 +237,14 @@ s32 RunEventMessageScreen(void) {
         FinishDisplayFrame();
         textChars = gEventMessageScreen->mTextChars;
         func_0208022c(textChars->mUnk_00.mCharBase, textChars->mUnk_10);
-        func_02007344(gEventMessageScreen->mTextChars, 0, 0);
+        UploadTextCanvas(gEventMessageScreen->mTextChars, 0, 0);
         RecordFrameTimes();
     } while (running != 0);
     StartFadeToFadedNegative(0x3c);
     RunFramesUntilFaded(UpdateEventMessageScreen, UploadEventMessageText);
     ReleaseG3dManager();
     DisableAllBanksAndNullDisplaySettings();
-    func_02006894();
+    ClearDebugMonitorPointer();
     ReleaseSceneDirArchive();
     gEventMessageScreen = NULL;
     return 0;

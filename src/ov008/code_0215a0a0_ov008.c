@@ -137,7 +137,7 @@ void UpdateWinkViewerModel(struct Unkov008_0215a444 *model) {
     }
     VEC_CrossProduct(&upAxis, &frontAxis, &sideAxis);
     sideRef = &sideAxis;
-    func_02006a20(sideRef, sideRef);
+    NormalizeAndGetLength(sideRef, sideRef);
     VEC_CrossProduct(&sideAxis, &upAxis, &frontAxis);
     model->mUnk_00.mModelMtx.mRows[0].x = sideAxis.x;
     model->mUnk_00.mModelMtx.mRows[0].y = sideAxis.y;
@@ -195,12 +195,12 @@ void InitWinkViewer(void) {
     heap = GetHeap(GetCurrentHeapCall());
     brightness.mUnk_00 = 0xff;
     brightness.mUnk_02 = 0;
-    func_020068b4(heap, &brightness);
-    func_020068b0(heap, 4);
-    func_020066f0(0, func_02006890);
-    func_020066f0(1, func_020067c8);
-    func_020066f0(2, func_02006724);
-    func_020066f0(3, NopWinkViewerCallback);
+    CreateDebugMonitor(heap, &brightness);
+    NopInitDebugMonitorCallbacks(heap, 4);
+    SetDebugMonitorCallback(0, NopDebugMonitorCallback);
+    SetDebugMonitorCallback(1, MeasureHeapUsage);
+    SetDebugMonitorCallback(2, MeasureVramUsage);
+    SetDebugMonitorCallback(3, NopWinkViewerCallback);
     InitDisplaySettingsDesc(&fadeParams);
     fadeParams.mMainDisplayMask = 1;
     fadeParams.mDispMode = 1;
@@ -251,7 +251,7 @@ s32 RunWinkViewer(void) {
     ReleaseDogKeepArchive();
     ReleaseG3dManager();
     DisableAllBanksAndNullDisplaySettings();
-    func_02006894();
+    ClearDebugMonitorPointer();
     gWinkViewer = NULL;
     return 0;
 }

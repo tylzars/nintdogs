@@ -156,8 +156,8 @@ void ApplyCameraPullBack(struct Unk020b8774B *view, void *result) {
         return;
     }
     VEC_Subtract(&view->mUnk_0c, &view->mUnk_00, &viewDir);
-    if (GetVecLengthSquared_inline((Vec3 *) &viewDir) >= data_02124d24) {
-        func_02006a20(&viewDir, &viewDir);
+    if (GetVecLengthSquared_inline((Vec3 *) &viewDir) >= gMinNormalizeLengthSquared) {
+        NormalizeAndGetLength(&viewDir, &viewDir);
     }
     timer = gCameraPullBackTimer;
     AddScaledVec3(timer > 5 ? -((10 - timer) << 11) : -(timer << 11), &viewDir, &view->mUnk_00, result);

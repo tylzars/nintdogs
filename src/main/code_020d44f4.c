@@ -165,7 +165,7 @@ void InitMessageWindow(void *heap) {
     charFile = FindMessageWindowFile(charPath, "/ht_txt_system_00_01.NCGR");
     paletteFile = FindMessageWindowFile(palettePath, "/ht_txt_system_00.NCLR");
     GetUnpackedCharData(charFile, &window->mUnk_00);
-    window->mUnk_18 = func_02006b68(paletteFile);
+    window->mUnk_18 = LoadNclrData(paletteFile);
     MIi_CpuCopy16(OFFSET_PTR(void, window->mUnk_18->mRawData, 0x1c0), window->mUnk_1c, 0x40);
     screenSlot = &window->mUnk_04;
     pathBuffer = screenPath;
@@ -187,18 +187,18 @@ void InitMessageWindow(void *heap) {
             tile++;
         }
     }
-    textCanvas = func_020073e4(heap, 0x12, 0xa, 0);
+    textCanvas = CreateTextCanvas(heap, 0x12, 0xa, 0);
     textFill = 0xffff;
     MIi_CpuClear16(textFill, textCanvas->mUnk_00.mCharBase, textCanvas->mUnk_10);
     window->mUnk_5c = textCanvas;
     for (choiceIndex = 0; choiceIndex < 2; choiceIndex++) {
         choiceColor = gChoiceColorIndices[choiceIndex];
-        choiceCanvas = func_020073e4(heap, 8, 2, 0);
+        choiceCanvas = CreateTextCanvas(heap, 8, 2, 0);
         choiceFill = choiceColor | ((choiceColor << 0xc) | (choiceColor << 8) | (choiceColor << 4));
         MIi_CpuClear16(choiceFill, choiceCanvas->mUnk_00.mCharBase, choiceCanvas->mUnk_10);
         (&window->mUnk_60)[choiceIndex] = choiceCanvas;
     }
-    singleCanvas = func_020073e4(heap, 0x10, 2, 0);
+    singleCanvas = CreateTextCanvas(heap, 0x10, 2, 0);
     singleColor = gChoiceColorIndices[0];
     singleFill = singleColor | ((singleColor << 0xc) | (singleColor << 8) | (singleColor << 4));
     MIi_CpuClear16(singleFill, singleCanvas->mUnk_00.mCharBase, singleCanvas->mUnk_10);

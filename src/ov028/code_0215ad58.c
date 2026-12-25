@@ -365,7 +365,7 @@ void InitJoyTestTransfer(s32 *heap, void *recvData, s32 recvSize) {
             HeapAlloc(heap, GetJoyTestBitmapSize(gJoyTestTransfer.mTransfer->mRecvSize));
     }
     gJoyTestTransfer.mTransfer->mSendPacket = HeapAllocAligned(heap, 0x80, 0x20);
-    func_020066f0(0xb, NopJoyTestTransferCallback);
+    SetDebugMonitorCallback(0xb, NopJoyTestTransferCallback);
 }
 
 void *ReleaseJoyTestTransfer(void) {

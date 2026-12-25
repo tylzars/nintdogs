@@ -96,6 +96,6 @@ struct FieldCamera *CreateFieldCamera(NNSFndHeapHandle heap) {
     gFieldCamera->mPrevControl = 0;
     gFieldCamera->mUnk_80 = 0;
     CreateCameraOrbit(heap);
-    func_020066f0(gFieldCameraDebugSlot, PrintFieldCameraDebug);
+    SetDebugMonitorCallback(gFieldCameraDebugSlot, PrintFieldCameraDebug);
     return gFieldCamera;
 }

@@ -29,10 +29,10 @@ struct ObjTest *CreateObjTest(void *heap) {
     test = HeapAlloc(heap, 0x4c);
     test->mUnk_00 = 1;
     test->mUnk_04 = 0;
-    test->mOam = func_02006cb4(heap, 0x80);
-    test->mCellBank = func_02006bd0(FindSceneDirFile(gClockNcerName));
-    test->mChars = func_02006b9c(FindSceneDirFile(gClockNcgrName));
-    test->mPalette = func_02006b68(FindSceneDirFile(gClockNclrName));
+    test->mOam = CreateOamBuffer(heap, 0x80);
+    test->mCellBank = LoadNcerData(FindSceneDirFile(gClockNcerName));
+    test->mChars = LoadNcgrData(FindSceneDirFile(gClockNcgrName));
+    test->mPalette = LoadNclrData(FindSceneDirFile(gClockNclrName));
     test->mCell = NNS_G2dGetCellDataByIdx(test->mCellBank, 3);
     test->mPositions[0].mX = 0x80000;
     test->mPositions[0].mY = 0x60000;
@@ -51,12 +51,12 @@ void InitObjTest(void) {
     heap = GetHeap(GetCurrentHeapCall());
     heapParams.mUnk_00 = 0xff;
     heapParams.mUnk_02 = 0;
-    func_020068b4(heap, &heapParams);
-    func_020068b0(heap, 4);
-    func_020066f0(0, func_02006890);
-    func_020066f0(1, func_020067c8);
-    func_020066f0(2, func_02006724);
-    func_020066f0(3, NopObjTestCallback);
+    CreateDebugMonitor(heap, &heapParams);
+    NopInitDebugMonitorCallbacks(heap, 4);
+    SetDebugMonitorCallback(0, NopDebugMonitorCallback);
+    SetDebugMonitorCallback(1, MeasureHeapUsage);
+    SetDebugMonitorCallback(2, MeasureVramUsage);
+    SetDebugMonitorCallback(3, NopObjTestCallback);
     LoadSceneDirArchive(heap, 6);
     InitDisplaySettingsDesc(&displayParams);
     displayParams.mMainDisplayMask = 1;
@@ -159,7 +159,7 @@ void UpdateObjTest(void) {
         objTest->mPositions[1] = touchPos;
     }
     ResetOamBuffer_inline(gObjTest->mOam);
-    func_02006c04(gObjTest->mOam, gObjTest->mCell, 0, gObjTest->mPositions, 0, 0);
+    AddOamBufferCell(gObjTest->mOam, gObjTest->mCell, 0, gObjTest->mPositions, 0, 0);
 }
 
 void UploadObjTestOam(void) {
@@ -192,7 +192,7 @@ s32 RunObjTest(void) {
     *(&gObjTest) = NULL;
     DisableAllBanksAndNullDisplaySettings();
     ReleaseSceneDirArchive();
-    func_02006894();
+    ClearDebugMonitorPointer();
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
         reg_GX_POWCNT |= 0x8000;
     }

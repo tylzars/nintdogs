@@ -168,7 +168,7 @@ struct DisplaySettings *CreateTrainingDisplay(NNSFndHeapHandle heap) {
     SetSubObjVRamModeChar(display, 0x200010);
     reg_G2S_DB_BLDCNT = 0;
     reg_GXS_DB_DISPCNT &= ~0xe000;
-    func_020075b8(heap);
+    CreateVramTransferQueue(heap);
     return display;
 }
 
@@ -181,19 +181,19 @@ void InitTrainingScreen(s32 category) {
     heap = CreateFrmHeapFromMaxFree(GetHeap(GetCurrentHeapCall()));
     heapGroup.mUnk_00 = 0xff;
     heapGroup.mUnk_02 = 0;
-    func_020068b4(heap, &heapGroup);
-    func_020068b0(heap, 4);
-    func_020066f0(0, func_02006890);
-    func_020066f0(1, func_020067c8);
-    func_020066f0(2, func_02006724);
-    func_020066f0(3, NopTrainingCallback3);
+    CreateDebugMonitor(heap, &heapGroup);
+    NopInitDebugMonitorCallbacks(heap, 4);
+    SetDebugMonitorCallback(0, NopDebugMonitorCallback);
+    SetDebugMonitorCallback(1, MeasureHeapUsage);
+    SetDebugMonitorCallback(2, MeasureVramUsage);
+    SetDebugMonitorCallback(3, NopTrainingCallback3);
     InitDisplayFromSettings(CreateTrainingDisplay(heap));
     reg_GX_POWCNT |= 0x8000;
     func_020cbea0(heap, 0xa);
     func_020cbea0(heap, 0);
     CreateConsole(0xd, heap);
-    mainOam = func_02006cb4(heap, 0x80);
-    subOam = func_02006cb4(heap, 0x80);
+    mainOam = CreateOamBuffer(heap, 0x80);
+    subOam = CreateOamBuffer(heap, 0x80);
     ResetOamBuffer_inline(mainOam);
     ResetOamBuffer_inline(subOam);
     SetConsoleMainOamBuffer(mainOam);
@@ -236,9 +236,9 @@ s32 RunTrainingBook(s32 category) {
         RecordFrameTimes();
     }
     RunFramesUntilFaded(UpdateTrainingWhileFading, DrawTrainingWhileFading);
-    func_020075a4();
+    ClearVramTransferQueuePointer();
     DisableAllBanksAndNullDisplaySettings();
-    func_02006894();
+    ClearDebugMonitorPointer();
     func_020cbd60();
     HideKeepBackAndNumber();
     ReleaseConsole();

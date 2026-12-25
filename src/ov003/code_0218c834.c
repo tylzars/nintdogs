@@ -3867,11 +3867,11 @@ void UpdateDogBowlState(struct DogObject *dog, const s16 *eventFrames, s32 altDr
 }
 
 void UpdateDogState1053(struct DogObject *dog) {
-    UpdateDogBowlState(dog, data_02124d4c, TRUE);
+    UpdateDogBowlState(dog, gDogEffectFrames11, TRUE);
 }
 
 void UpdateDogState1054(struct DogObject *dog) {
-    UpdateDogBowlState(dog, data_02124d3c, FALSE);
+    UpdateDogBowlState(dog, gDogEffectFrames7, FALSE);
 }
 
 void UpdateDogState1055(struct DogObject *dog) {

@@ -57,11 +57,11 @@ void BlendPrevJointPose(const MtxFx43 *keptMtx, NNSG3dJntAnmResult *result, NNSG
     VEC_Subtract(&target, &start, &delta);
     AddScaledVec3(weight, &delta, &start, &rotation.mRows[1]);
     VEC_CrossProduct(&rotation.mRows[0], &rotation.mRows[1], &rotation.mRows[2]);
-    if (GetLengthSquared_inline(&rotation.mRows[0]) >= data_02124d24) {
-        func_02006a20(&rotation.mRows[0], &rotation.mRows[0]);
+    if (GetLengthSquared_inline(&rotation.mRows[0]) >= gMinNormalizeLengthSquared) {
+        NormalizeAndGetLength(&rotation.mRows[0], &rotation.mRows[0]);
     }
-    if (GetLengthSquared_inline(&rotation.mRows[2]) >= data_02124d24) {
-        func_02006a20(&rotation.mRows[2], &rotation.mRows[2]);
+    if (GetLengthSquared_inline(&rotation.mRows[2]) >= gMinNormalizeLengthSquared) {
+        NormalizeAndGetLength(&rotation.mRows[2], &rotation.mRows[2]);
     }
     VEC_CrossProduct(&rotation.mRows[2], &rotation.mRows[0], &rotation.mRows[1]);
     start = keptMtx->mRows[3];

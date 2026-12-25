@@ -24,7 +24,7 @@ void GetDragAxes(s32 control, Vec3 *pos, Vec3 *sideDir, Vec3 *upDir, Vec3 *forwa
     *cameraPtr = data_02159e94->mUnk_1c->mCamera.mPos;
     VEC_Subtract(pos, cameraPtr, forwardDir);
     forwardDir->y = 0;
-    func_02006a20(forwardDir, forwardDir);
+    NormalizeAndGetLength(forwardDir, forwardDir);
     upDir->x = 0;
     upDir->y = 0x1000;
     upDir->z = 0;
@@ -116,7 +116,7 @@ void SetDragVelocity(struct Unk0203b934_108 *control, void *pos, s32 sideFactor,
     VEC_Subtract(pos, cameraPtr, &forwardDir);
     forwardDir.y = 0;
     forwardPtr = &forwardDir;
-    func_02006a20(forwardPtr, forwardPtr);
+    NormalizeAndGetLength(forwardPtr, forwardPtr);
     SetUpAxis_inline(&upDir);
     GetCameraSideAxis_inline(&sideDir);
     GetClampedDragDelta(control, &deltaX, &deltaY);
@@ -138,7 +138,7 @@ void BounceVelocity(Vec3 *velocity, Vec3 *normal, s32 restitution, Vec3 *out) {
     Vec3 against;
     s32 dot;
 
-    if (LENGTH_SQUARED(*normal) < data_02124d24) {
+    if (LENGTH_SQUARED(*normal) < gMinNormalizeLengthSquared) {
         *out = *velocity;
     }
     against.x = -normal->x;

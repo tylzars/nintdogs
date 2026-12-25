@@ -161,7 +161,7 @@ void UpdateBalloonInView(struct ItemObject *item) {
     VEC_Subtract(&item->mMotion.mPos, eye, &toward);
     toward.y = 0;
     flat = &toward;
-    func_02006a20(flat, flat);
+    NormalizeAndGetLength(flat, flat);
     down.x = 0;
     down.z = 0;
     down.y = -0x1000;
@@ -214,7 +214,7 @@ void UpdateHeldBalloon(struct ItemObject *item) {
     VEC_Subtract(&item->mMotion.mPos, eye, &toward);
     toward.y = 0;
     flat = &toward;
-    func_02006a20(flat, flat);
+    NormalizeAndGetLength(flat, flat);
     down.x = 0;
     down.z = 0;
     down.y = -0x1000;
@@ -360,9 +360,9 @@ void UpdateBalloonFlight(struct ItemObject *item) {
             upAxis.z = upZ;
             VEC_CrossProduct(&side, &upAxis, &front);
             sideVec = &side;
-            func_02006a20(sideVec, sideVec);
+            NormalizeAndGetLength(sideVec, sideVec);
             frontVec = &front;
-            func_02006a20(frontVec, frontVec);
+            NormalizeAndGetLength(frontVec, frontVec);
             VEC_CrossProduct(&front, &side, &upAxis);
             item->mMotion.mRotation.mRows[0].x = side.x;
             item->mMotion.mRotation.mRows[0].y = side.y;

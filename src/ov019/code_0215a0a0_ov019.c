@@ -245,9 +245,9 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
             VEC_Subtract(&camera->mTarget, &camera->mPos, &camera->mForward);
             VEC_CrossProduct(&worldUp, &camera->mForward, &camera->mSide);
             forwardPtr = &camera->mForward;
-            func_02006a20(forwardPtr, forwardPtr);
+            NormalizeAndGetLength(forwardPtr, forwardPtr);
             sidePtr = &camera->mSide;
-            func_02006a20(sidePtr, sidePtr);
+            NormalizeAndGetLength(sidePtr, sidePtr);
             return;
         case TEST_ITEM_ROPE:
             rope = GetTestItem(0);
@@ -355,9 +355,9 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
             yAxis.y = 0x1000;
             VEC_CrossProduct(&yAxis, &camera->mForward, &camera->mSide);
             forwardNorm = &camera->mForward;
-            func_02006a20(forwardNorm, forwardNorm);
+            NormalizeAndGetLength(forwardNorm, forwardNorm);
             sideNorm = &camera->mSide;
-            func_02006a20(sideNorm, sideNorm);
+            NormalizeAndGetLength(sideNorm, sideNorm);
             return;
         case TEST_ITEM_STICK:
             stick = GetTestItem(0);

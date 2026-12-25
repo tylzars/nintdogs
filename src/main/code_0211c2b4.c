@@ -148,9 +148,9 @@ void UpdateBallBFlight(struct ItemObject *item) {
     rowY.z = rowYz;
     VEC_CrossProduct(&rowX, &rowY, &rowZ);
     rowXPtr = &rowX;
-    func_02006a20(rowXPtr, rowXPtr);
+    NormalizeAndGetLength(rowXPtr, rowXPtr);
     rowZPtr = &rowZ;
-    func_02006a20(rowZPtr, rowZPtr);
+    NormalizeAndGetLength(rowZPtr, rowZPtr);
     VEC_CrossProduct(&rowZ, &rowX, &rowY);
     item->mMotion.mRotation.mRows[0].x = rowX.x;
     item->mMotion.mRotation.mRows[0].y = rowX.y;

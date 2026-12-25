@@ -137,8 +137,8 @@ void func_020c4938(struct ItemObject *a0) {
             b12.y = v7;
             b12.z = v6;
             VEC_CrossProduct(&b0, &b12, &b24);
-            func_02006a20(&b0, &b0);
-            func_02006a20(&b24, &b24);
+            NormalizeAndGetLength(&b0, &b0);
+            NormalizeAndGetLength(&b24, &b24);
             VEC_CrossProduct(&b24, &b0, &b12);
             v1->mMotion.mRotation.mRows[0].x = b0.x;
             v1->mMotion.mRotation.mRows[0].y = b0.y;
@@ -255,9 +255,9 @@ void func_020c45c0(struct ItemObject *a0) {
     b36.z = v5;
     VEC_CrossProduct(&b24, &b36, &b48);
     v7 = &b24;
-    func_02006a20(v7, v7);
+    NormalizeAndGetLength(v7, v7);
     v8 = &b48;
-    func_02006a20(v8, v8);
+    NormalizeAndGetLength(v8, v8);
     VEC_CrossProduct(&b48, &b24, &b36);
     a0->mMotion.mRotation.mRows[0].x = b24.x;
     a0->mMotion.mRotation.mRows[0].y = b24.y;

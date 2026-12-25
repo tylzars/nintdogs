@@ -545,7 +545,7 @@ s32 LoadOwnerIconImage(NNSFndHeapHandle heap, s32 iconNo, struct DogIconImages *
     snprintf(path, 0x40, "%s:fs_%s.nce.bncd", mountName, code);
     image->mNceData = ArchiveFileGetAddress(path);
     snprintf(path, 0x40, "%s:fs_%s.NCLR", mountName, code);
-    image->mPalette = func_02006b68(ArchiveFileGetAddress(path));
+    image->mPalette = LoadNclrData(ArchiveFileGetAddress(path));
     return ArchiveUnload(archive);
 }
 
@@ -585,7 +585,7 @@ void LoadDogIconImage(NNSFndHeapHandle heap, s32 breed, s32 variant, struct DogI
     snprintf(path, 0x40, "%s:%s.nce.bncd", mountName, code);
     image->mNceData = ArchiveFileGetAddress(path);
     snprintf(path, 0x40, "%s:%s.NCLR", mountName, code);
-    image->mPalette = func_02006b68(ArchiveFileGetAddress(path));
+    image->mPalette = LoadNclrData(ArchiveFileGetAddress(path));
     ArchiveUnload(archive);
 }
 

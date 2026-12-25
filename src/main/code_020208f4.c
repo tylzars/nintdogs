@@ -943,7 +943,7 @@ struct DogManager *CreateDogManager(NNSFndHeapHandle heap) {
     LoadDogKeepArchive(heap);
     gDogManager->mUnk_7404 = LoadDogShadowModel(loaderHeap);
     gDogManager->mUnk_7418 = LoadDogTanModel(loaderHeap);
-    func_020066f0(5, NopDogManagerCallback);
+    SetDebugMonitorCallback(5, NopDogManagerCallback);
     return gDogManager;
 }
 
@@ -1724,7 +1724,7 @@ BOOL IsDogSleepTime(struct DogObject *dog) {
     s16 minutes;
     struct Unk02139a78 spans;
 
-    time = &data_0214d750->mUnk_2c;
+    time = &gClockAndTouch->mUnk_2c;
     saveData = dog->mSaveData;
     hours = time->mHour - saveData->mUnk_75;
     minutes = ComputeMinuteDiff(time, saveData);
@@ -1822,7 +1822,7 @@ void ApplyElapsedTimeToDog(struct DogObject *a0, s64 a1) {
     s32 v4;
 
     {
-        struct RTCTime *v5 = &data_0214d750->mUnk_2c;
+        struct RTCTime *v5 = &gClockAndTouch->mUnk_2c;
         struct DogSaveData *v6 = a0->mSaveData;
         s16 v7 = v5->mHour - v6->mUnk_75;
         s16 v8 = ComputeMinuteDiff(v5, v6);
@@ -2056,7 +2056,7 @@ void ResetDogBringDelay(struct DogObject *dog) {
 }
 
 static inline void SetRecordDateTime_inline(struct Unk02027f7cD *record) {
-    struct Unk0214d750B *clock = data_0214d750;
+    struct Unk0214d750B *clock = gClockAndTouch;
     struct RTCTime *time = &clock->mUnk_2c;
     struct RTCDate *date = &clock->mUnk_1c;
 
@@ -2940,7 +2940,7 @@ void SaveDogReactionLevels(struct DogObject *dog) {
                     if (record->mUnk_00.mUnk_00.mUnk_00 == otherDog->mSaveData->mUnk_640B.mUnk_00.mUnk_00 &&
                         record->mUnk_00.mUnk_00.mUnk_04 == ownerTag->mUnk_00.mUnk_04 &&
                         record->mUnk_00.mUnk_08 == ownerTag->mUnk_08 && record->mUnk_00.mUnk_0a == ownerTag->mUnk_0a) {
-                        clock = data_0214d750;
+                        clock = gClockAndTouch;
                         record->mUnk_10[5] = clock->mUnk_1c.mYear;
                         date = &clock->mUnk_1c;
                         record->mUnk_10[4] = date->mMonth;
@@ -4551,7 +4551,7 @@ void UpdateDogStatsPerMinute(struct DogObject *dog) {
             break;
     }
     {
-        struct RTCTime *time = &data_0214d750->mUnk_2c;
+        struct RTCTime *time = &gClockAndTouch->mUnk_2c;
         struct DogSaveData *save = dog->mSaveData;
         s16 hours = time->mHour - save->mUnk_75;
         s16 minutes = ComputeMinuteDiff(time, save);
@@ -14280,7 +14280,7 @@ void WriteNewTrickRecord(struct DogObject *dog) {
     dog->mEntrySavePending[slot] = TRUE;
     record->mCount = 1;
     record->mId = trickId;
-    clock = data_0214d750;
+    clock = gClockAndTouch;
     date = &clock->mUnk_1c;
     record->mUnk_0d = clock->mUnk_1c.mYear;
     record->mUnk_0c = date->mMonth;
@@ -14365,7 +14365,7 @@ static inline void StampTrickDate_inline(struct Trick *record) {
     struct RTCDate *date;
     struct RTCTime *time;
 
-    clock = data_0214d750;
+    clock = gClockAndTouch;
     date = &clock->mUnk_1c;
     record->mUnk_0d = clock->mUnk_1c.mYear;
     record->mUnk_0c = date->mMonth;

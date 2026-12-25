@@ -50,202 +50,211 @@
 #include "registers.h"
 #include "sin_cos_table.h"
 
-u8 data_02134f78[] = "NONE    ";
-struct EaseFunctions data_02134f84 = {func_02006fc0, func_02006f44, func_02006f88, func_02006e3c, func_02006dfc,
-                                      func_02006db4, func_02006ed8, func_02006e70, func_02006d24};
-u8 data_02134f6c[] = "UNKNOWN ";
-struct Unk0214d630 data_0214d630[8];
-NNSFndHeapHandle data_0214d62c;
+#define HEAP_GROUP_TAG_COUNT 8
+u8 gNoneTagName[] = "NONE    ";
+struct EaseFunctions gEaseFunctions = {EaseLinear, EaseSineIn,    EaseSineOut,        EaseSquare,   EaseSquareRoot,
+                                       EaseCube,   EaseSineInOut, EaseSineInOutByCos, EaseCubeOutIn};
+u8 gDefaultHeapTagName[] = "UNKNOWN ";
+struct Unk0214d630 gHeapGroupTags[HEAP_GROUP_TAG_COUNT];
+NNSFndHeapHandle gTaggedHeap;
 struct Unk0214d670 data_0214d670[7];
 
 struct TouchState gTouchState;
 
-s32 func_02006fc0(s32 a0) {
-    if (a0 <= 0) {
+#define EASE_ONE 0x1000
+#define EASE_HALF 0x800
+// Ease curves: each maps a progress of 0..EASE_ONE to a clamped value of the same range.
+s32 EaseLinear(s32 progress) {
+    if (progress <= 0) {
         return 0;
     }
-    if (a0 >= 0x1000) {
-        a0 = 0x1000;
+    if (progress >= EASE_ONE) {
+        progress = EASE_ONE;
     }
-    return a0;
+    return progress;
 }
 
-s32 func_02006f88(s32 a0) {
-    if (a0 <= 0) {
+s32 EaseSineOut(s32 progress) {
+    if (progress <= 0) {
         return 0;
     }
-    if (a0 >= 0x1000) {
-        return 0x1000;
+    if (progress >= EASE_ONE) {
+        return EASE_ONE;
     }
-    return SIN_OF_ANGLE((u16) (a0 << 2));
+    return SIN_OF_ANGLE((u16) (progress << 2));
 }
 
-s32 func_02006f44(s32 a0) {
-    if (a0 <= 0) {
+s32 EaseSineIn(s32 progress) {
+    if (progress <= 0) {
         return 0;
     }
-    if (a0 >= 0x1000) {
-        return 0x1000;
+    if (progress >= EASE_ONE) {
+        return EASE_ONE;
     }
-    return 0x1000 - FX_SinCosTable_[((u16) (a0 << 2) >> 4 << 1) + 1];
+    return EASE_ONE - FX_SinCosTable_[((u16) (progress << 2) >> 4 << 1) + 1];
 }
 
-s32 func_02006ed8(s32 a0) {
-    s32 v1;
+s32 EaseSineInOut(s32 progress) {
+    s32 sine;
 
-    if (a0 <= 0) {
+    if (progress <= 0) {
         return 0;
     }
-    if (a0 >= 0x1000) {
-        return 0x1000;
+    if (progress >= EASE_ONE) {
+        return EASE_ONE;
     }
-    v1 = SIN_OF_ANGLE((u16) ((a0 << 0xf >> 0xc) - 0x4000));
-    return MUL_FIXED12_ROUNDED(v1, 0x800) + 0x800;
+    sine = SIN_OF_ANGLE((u16) ((progress << 0xf >> 0xc) - 0x4000));
+    return MUL_FIXED12_ROUNDED(sine, EASE_HALF) + EASE_HALF;
 }
 
-s32 func_02006e70(s32 a0) {
-    s32 v1;
+s32 EaseSineInOutByCos(s32 progress) {
+    s32 cosine;
 
-    if (a0 <= 0) {
+    if (progress <= 0) {
         return 0;
     }
-    if (a0 >= 0x1000) {
-        return 0x1000;
+    if (progress >= EASE_ONE) {
+        return EASE_ONE;
     }
-    v1 = FX_SinCosTable_[((u16) (a0 << 3) >> 4 << 1) + 1];
-    return 0x800 - MUL_FIXED12_ROUNDED(v1, 0x800);
+    cosine = FX_SinCosTable_[((u16) (progress << 3) >> 4 << 1) + 1];
+    return EASE_HALF - MUL_FIXED12_ROUNDED(cosine, 0x800);
 }
 
-s32 func_02006e3c(s32 a0) {
-    if (a0 <= 0) {
+s32 EaseSquare(s32 progress) {
+    if (progress <= 0) {
         return 0;
     }
-    if (a0 >= 0x1000) {
-        return 0x1000;
+    if (progress >= EASE_ONE) {
+        return EASE_ONE;
     }
-    return MUL_FIXED12_ROUNDED(a0, a0);
+    return MUL_FIXED12_ROUNDED(progress, progress);
 }
 
-s32 func_02006dfc(s32 a0) {
-    if (a0 <= 0) {
+s32 EaseSquareRoot(s32 progress) {
+    if (progress <= 0) {
         return 0;
     }
-    if (a0 >= 0x1000) {
-        return 0x1000;
+    if (progress >= EASE_ONE) {
+        return EASE_ONE;
     }
-    return FX_Sqrt(a0);
+    return FX_Sqrt(progress);
 }
 
-s32 func_02006db4(s32 a0) {
-    s32 v1;
+s32 EaseCube(s32 progress) {
+    s32 squared;
 
-    if (a0 <= 0) {
+    if (progress <= 0) {
         return 0;
     }
-    if (a0 >= 0x1000) {
-        return 0x1000;
+    if (progress >= EASE_ONE) {
+        return EASE_ONE;
     }
-    v1 = MUL_FIXED12_ROUNDED(a0, a0);
-    return MUL_FIXED12_ROUNDED(a0, v1);
+    squared = MUL_FIXED12_ROUNDED(progress, progress);
+    return MUL_FIXED12_ROUNDED(progress, squared);
 }
 
-s32 func_02006d24(s32 a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+s32 EaseCubeOutIn(s32 progress) {
+    s32 fromMiddle;
+    s32 scaled;
+    s32 squared;
+    s32 cubed;
 
-    if (a0 <= 0) {
+    if (progress <= 0) {
         return 0;
     }
-    if (a0 >= 0x1000) {
-        return 0x1000;
+    if (progress >= EASE_ONE) {
+        return EASE_ONE;
     }
-    v1 = a0 - 0x800;
-    v2 = MUL_FIXED12_ROUNDED(v1, 0x2000);
-    v3 = MUL_FIXED12_ROUNDED(v2, v2);
-    v4 = MUL_FIXED12_ROUNDED(v3, v2);
-    return MUL_FIXED12_ROUNDED(v4, 0x800) + 0x800;
+    fromMiddle = progress - EASE_HALF;
+    scaled = MUL_FIXED12_ROUNDED(fromMiddle, 0x2000);
+    squared = MUL_FIXED12_ROUNDED(scaled, scaled);
+    cubed = MUL_FIXED12_ROUNDED(squared, scaled);
+    return MUL_FIXED12_ROUNDED(cubed, EASE_HALF) + EASE_HALF;
 }
 
-struct Unk02006cb4 *func_02006cb4(NNSFndHeapHandle a0, s32 a1) {
-    struct Unk02006cb4 *v1;
-    vu32 v2;
+#define OAM_BUFFER_CLEAR_VALUE 0xc0
+// An OAM buffer: entries are collected here and copied to OAM later.
+struct Unk02006cb4 *CreateOamBuffer(NNSFndHeapHandle heap, s32 maxEntries) {
+    struct Unk02006cb4 *buffer;
+    vu32 fill;
 
-    v1 = HeapAlloc(a0, 8);
-    if (v1) {
-        v1->mUnk_00 = a1;
-        v1->mUnk_02 = 0;
-        v1->mUnk_04 = HeapAlloc(a0, (a1 << 3));
-        v1->mUnk_02 = 0;
-        v2 = 0xc0;
-        MIi_CpuClear32(v2, v1->mUnk_04, v1->mUnk_00 << 3);
+    buffer = HeapAlloc(heap, sizeof(struct Unk02006cb4));
+    if (buffer) {
+        buffer->mUnk_00 = maxEntries;
+        buffer->mUnk_02 = 0;
+        buffer->mUnk_04 = HeapAlloc(heap, (maxEntries << 3));
+        buffer->mUnk_02 = 0;
+        fill = OAM_BUFFER_CLEAR_VALUE;
+        MIi_CpuClear32(fill, buffer->mUnk_04, buffer->mUnk_00 << 3);
     }
-    return v1;
+    return buffer;
 }
 
-void func_02006c64(struct Unk02006cb4 *a0, struct OamEntry *a1) {
-    u32 v1;
-    struct Unk02073accY *v2;
-    struct Unk02073accY *a;
+void AddOamBufferEntry(struct Unk02006cb4 *buffer, struct OamEntry *source) {
+    u32 used;
+    struct Unk02073accY *entries;
+    struct Unk02073accY *entry;
 
-    v1 = a0->mUnk_02;
-    if (v1 >= a0->mUnk_00) {
+    used = buffer->mUnk_02;
+    if (used >= buffer->mUnk_00) {
         return;
     }
-    v2 = a0->mUnk_04;
-    a = &v2[v1];
-    a->mUnk_00B = a1->mUnk_00B;
-    a->mUnk_04 = a1->mCharAttr;
-    a0->mUnk_02++;
+    entries = buffer->mUnk_04;
+    entry = &entries[used];
+    entry->mUnk_00B = source->mUnk_00B;
+    entry->mUnk_04 = source->mCharAttr;
+    buffer->mUnk_02++;
 }
 
-void func_02006c04(struct Unk02006cb4 *a0, void *a1, s32 *a2, void *a3, u16 a4, s32 a5) {
-    s32 v1;
+void AddOamBufferCell(struct Unk02006cb4 *buffer, void *cell, s32 *mtx, void *trans, u16 affineIndex,
+                      s32 doubleAffine) {
+    s32 used;
 
-    v1 = a0->mUnk_02;
-    a0->mUnk_02 += NNS_G2dMakeCellToOams(a0->mUnk_04 + v1, (u16) (a0->mUnk_00 - v1), a1, a2, a3, a4, a5);
+    used = buffer->mUnk_02;
+    buffer->mUnk_02 += NNS_G2dMakeCellToOams(buffer->mUnk_04 + used, (u16) (buffer->mUnk_00 - used), cell, mtx, trans,
+                                             affineIndex, doubleAffine);
 }
 
-NNSG2dCellDataBank *func_02006bd0(NNSG2dBinaryFileHeader *a0) {
-    NNSG2dCellDataBank *v1;
+NNSG2dCellDataBank *LoadNcerData(NNSG2dBinaryFileHeader *file) {
+    NNSG2dCellDataBank *bank;
 
-    v1 = (NNSG2dCellDataBank *) &((struct Unk02073a6cB *) FindPartByTag(a0, 0x4345424b))->mUnk_08;
-    if ((v1->mPCellDataArrayHead & 0xf000000) == 0) {
-        NNS_G2dUnpackNCE(v1);
+    bank = (NNSG2dCellDataBank *) &((struct Unk02073a6cB *) FindPartByTag(file, 0x4345424b))->mUnk_08;
+    if ((bank->mPCellDataArrayHead & 0xf000000) == 0) {
+        NNS_G2dUnpackNCE(bank);
     }
-    return v1;
+    return bank;
 }
 
-struct Unk0214cf5cB *func_02006b9c(NNSG2dBinaryFileHeader *a0) {
-    struct Unk0214cf5cB *v1;
+struct Unk0214cf5cB *LoadNcgrData(NNSG2dBinaryFileHeader *file) {
+    struct Unk0214cf5cB *charData;
 
-    v1 = &((struct Unk02073a6cB *) FindPartByTag(a0, 0x43484152))->mUnk_08;
-    if (((s32) v1->mUnk_14 & 0xf000000) == 0) {
-        NNS_G2dUnpackBGNCG(v1);
+    charData = &((struct Unk02073a6cB *) FindPartByTag(file, 0x43484152))->mUnk_08;
+    if (((s32) charData->mUnk_14 & 0xf000000) == 0) {
+        NNS_G2dUnpackBGNCG(charData);
     }
-    return v1;
+    return charData;
 }
 
-NNSG2dPaletteData *func_02006b68(NNSG2dBinaryFileHeader *a0) {
-    NNSG2dPaletteData *v1;
+NNSG2dPaletteData *LoadNclrData(NNSG2dBinaryFileHeader *file) {
+    NNSG2dPaletteData *paletteData;
 
-    v1 = (NNSG2dPaletteData *) &((struct Unk02073a6cB *) FindPartByTag(a0, 0x504c5454))->mUnk_08;
-    if (((s32) v1->mRawData & 0xf000000) == 0) {
-        NNS_G2dUnpackNCL(v1);
+    paletteData = (NNSG2dPaletteData *) &((struct Unk02073a6cB *) FindPartByTag(file, 0x504c5454))->mUnk_08;
+    if (((s32) paletteData->mRawData & 0xf000000) == 0) {
+        NNS_G2dUnpackNCL(paletteData);
     }
-    return v1;
+    return paletteData;
 }
 
-s32 func_02006a20(void *a0, void *a1) {
-    const Vec3 *v1 = a0;
-    Vec3 *v2 = a1;
+// Writes the unit vector of the source and returns the source length.
+s32 NormalizeAndGetLength(void *src, void *dst) {
+    const Vec3 *source = src;
+    Vec3 *dest = dst;
     s64 t;
-    s32 v;
+    s32 root;
 
-    t = (s64) v1->x * v1->x;
-    t += (s64) v1->y * v1->y;
-    t += (s64) v1->z * v1->z;
+    t = (s64) source->x * source->x;
+    t += (s64) source->y * source->y;
+    t += (s64) source->z * source->z;
     reg_CP_DIVCNT = 2;
     reg_CP_DIV_NUMER = (u64) 1 << 56;
     reg_CP_DIV_DENOM = t;
@@ -253,113 +262,115 @@ s32 func_02006a20(void *a0, void *a1) {
     reg_CP_SQRT_PARAM = t << 2;
     while (reg_CP_SQRTCNT & 0x8000) {
     }
-    v = reg_CP_SQRT_RESULT;
+    root = reg_CP_SQRT_RESULT;
     while (reg_CP_DIVCNT & 0x8000) {
     }
     t = reg_CP_DIV_RESULT;
-    t *= v;
-    v2->x = (s32) ((t * v1->x + ((s64) 1 << 44)) >> 45);
-    v2->y = (s32) ((t * v1->y + ((s64) 1 << 44)) >> 45);
-    v2->z = (s32) ((t * v1->z + ((s64) 1 << 44)) >> 45);
-    return (v + 1) >> 1;
+    t *= root;
+    dest->x = (s32) ((t * source->x + ((s64) 1 << 44)) >> 45);
+    dest->y = (s32) ((t * source->y + ((s64) 1 << 44)) >> 45);
+    dest->z = (s32) ((t * source->z + ((s64) 1 << 44)) >> 45);
+    return (root + 1) >> 1;
 }
 
-void func_02006984(void *a0) {
-    s32 v1;
+void InitHeapGroupTags(void *heap) {
+    s32 index;
 
-    data_0214d62c = a0;
-    for (v1 = 0; v1 < 8; v1++) {
-        data_0214d630[v1].mUnk_00 = data_02134f6c;
-        data_0214d630[v1].mUnk_04 = 0xff;
-        data_0214d630[v1].mUnk_06 = 0;
+    gTaggedHeap = heap;
+    for (index = 0; index < HEAP_GROUP_TAG_COUNT; index++) {
+        gHeapGroupTags[index].mUnk_00 = gDefaultHeapTagName;
+        gHeapGroupTags[index].mUnk_04 = 0xff;
+        gHeapGroupTags[index].mUnk_06 = 0;
     }
-    for (v1 = 0; v1 < 7; v1++) {
-        data_0214d670[v1].mUnk_00 = data_02134f78;
-        data_0214d670[v1].mUnk_04 = 0;
-        data_0214d670[v1].mUnk_08 = 0;
-        data_0214d670[v1].mUnk_0c = 0;
-        data_0214d670[v1].mUnk_10 = 0;
-        data_0214d670[v1].mUnk_14 = 0;
-        data_0214d670[v1].mUnk_18 = 0;
-        data_0214d670[v1].mUnk_1c = 0;
+    for (index = 0; index < 7; index++) {
+        data_0214d670[index].mUnk_00 = gNoneTagName;
+        data_0214d670[index].mUnk_04 = 0;
+        data_0214d670[index].mUnk_08 = 0;
+        data_0214d670[index].mUnk_0c = 0;
+        data_0214d670[index].mUnk_10 = 0;
+        data_0214d670[index].mUnk_14 = 0;
+        data_0214d670[index].mUnk_18 = 0;
+        data_0214d670[index].mUnk_1c = 0;
     }
 }
 
-struct Unk0214d628B *func_020068b4(void *a0, struct Unk020068b4Z *a1) {
-    u16 v1;
-    struct Unk0214d628B *v2;
-    struct Unk020068b4Z b0;
+struct Unk0214d628B *CreateDebugMonitor(void *heap, struct Unk020068b4Z *params) {
+    u16 prevGroupId;
+    struct Unk0214d628B *monitor;
+    struct Unk020068b4Z defaultParams;
 
-    if (!a1) {
-        a1 = &b0;
-        b0.mUnk_00 = 0;
-        b0.mUnk_02 = 0;
+    if (!params) {
+        params = &defaultParams;
+        defaultParams.mUnk_00 = 0;
+        defaultParams.mUnk_02 = 0;
     }
-    v1 = NNS_FndSetGroupIDForExpHeap(a0, a1->mUnk_00);
-    v2 = HeapAlloc(a0, 0x3c);
-    v2->mUnk_00 = 2;
-    v2->mUnk_04 = 0;
-    v2->mUnk_06 = 0;
-    v2->mUnk_0a = 0;
-    v2->mUnk_0c = 0;
-    v2->mUnk_0e = 0;
-    v2->mUnk_10 = 0;
-    v2->mUnk_12 = 0xff;
-    v2->mUnk_14 = 0;
-    v2->mUnk_16 = 0;
-    v2->mUnk_18 = 4;
-    v2->mUnk_1a = 0;
-    v2->mUnk_1c = 0;
-    v2->mUnk_1e = 0;
-    v2->mUnk_20 = 0;
-    v2->mUnk_24 = 0;
-    v2->mUnk_28 = 0;
-    v2->mUnk_2c = 0;
-    v2->mUnk_30 = 0;
-    v2->mUnk_34 = 0;
-    v2->mUnk_38 = 0;
+    prevGroupId = NNS_FndSetGroupIDForExpHeap(heap, params->mUnk_00);
+    monitor = HeapAlloc(heap, sizeof(struct Unk0214d628B));
+    monitor->mUnk_00 = 2;
+    monitor->mUnk_04 = 0;
+    monitor->mUnk_06 = 0;
+    monitor->mUnk_0a = 0;
+    monitor->mUnk_0c = 0;
+    monitor->mUnk_0e = 0;
+    monitor->mUnk_10 = 0;
+    monitor->mUnk_12 = 0xff;
+    monitor->mUnk_14 = 0;
+    monitor->mUnk_16 = 0;
+    monitor->mUnk_18 = 4;
+    monitor->mUnk_1a = 0;
+    monitor->mUnk_1c = 0;
+    monitor->mUnk_1e = 0;
+    monitor->mUnk_20 = 0;
+    monitor->mUnk_24 = 0;
+    monitor->mUnk_28 = NULL;
+    monitor->mUnk_2c = 0;
+    monitor->mUnk_30 = NULL;
+    monitor->mUnk_34 = 0;
+    monitor->mUnk_38 = 0;
     ClearDebugText();
-    data_0214d628 = v2;
-    NNS_FndSetGroupIDForExpHeap(a0, v1);
-    return v2;
+    gDebugMonitor = monitor;
+    NNS_FndSetGroupIDForExpHeap(heap, prevGroupId);
+    return monitor;
 }
 
-void func_020068b0(void) {}
+void NopInitDebugMonitorCallbacks(void) {}
 
-void func_020068ac(void) {}
+void NopInitDebugMonitorEntries(void) {}
 
-void func_020068a8(void) {}
+void NopInitDebugMonitorGroups(void) {}
 
-struct Unk0214d628B **func_02006894(void) {
-    data_0214d628 = 0;
-    return &data_0214d628;
+struct Unk0214d628B **ClearDebugMonitorPointer(void) {
+    gDebugMonitor = NULL;
+    return &gDebugMonitor;
 }
 
-void func_02006890(void) {}
+void NopDebugMonitorCallback(void) {}
 
-void func_0200688c(void) {}
+void NopFieldDebugMonitorCallback(void) {}
 
-void func_020067c8(void) {
-    struct HeapCall *v1;
-    void *v2;
-    u16 v3;
+// Debug monitor callback: reads the heap sizes and keeps nothing.
+void MeasureHeapUsage(void) {
+    struct HeapCall *call;
+    void *heap;
+    u16 index;
 
     GetArenaHeap();
-    v1 = GetCurrentHeapCall();
-    v2 = GetHeap(v1);
-    GetArena4Heap(v1);
-    GetHeapFreeSize(v2);
-    for (v3 = 0; v3 < 8; v3++) {
-        GetHeapGroupSize(data_0214d62c, data_0214d630[v3].mUnk_04);
+    call = GetCurrentHeapCall();
+    heap = GetHeap(call);
+    GetArena4Heap(call);
+    GetHeapFreeSize(heap);
+    for (index = 0; index < HEAP_GROUP_TAG_COUNT; index++) {
+        GetHeapGroupSize(gTaggedHeap, gHeapGroupTags[index].mUnk_04);
     }
-    for (v3 = 0; v3 < data_0214d628->mUnk_10; v3++) {
-        GetHeapGroupSize(v2, data_0214d628->mUnk_30[v3].mUnk_04);
+    for (index = 0; index < gDebugMonitor->mUnk_10; index++) {
+        GetHeapGroupSize(heap, gDebugMonitor->mUnk_30[index].mUnk_04);
     }
 }
 
-void func_02006724(void) {
-    u32 b0[2];
-    s32 b8[11];
+// Debug monitor callback: reads the video memory assignments and keeps nothing.
+void MeasureVramUsage(void) {
+    u32 plttState[2];
+    s32 texState[11];
 
     GetTexVramSize();
     GX_GetBankForTex();
@@ -386,91 +397,91 @@ void func_02006724(void) {
     GetArm7VramSize();
     GetArm7VramBanks();
     if (GX_GetBankForTex() != 0) {
-        GetTexVramRegions(b8);
+        GetTexVramRegions(texState);
     }
     if (GetTexPlttVramBanks() == 0) {
         return;
     }
-    NNS_GfdGetFrmPlttVramState(b0);
+    NNS_GfdGetFrmPlttVramState(plttState);
 }
 
-struct Unk0214d628B *data_0214d628;
+struct Unk0214d628B *gDebugMonitor;
 
-s32 func_020066f0(u32 a0, void (*a1)()) {
-    s32 v1;
-    struct Unk0214d628B *v2;
-    s32 *v3;
+BOOL SetDebugMonitorCallback(u32 index, void (*callback)()) {
+    BOOL stored;
+    struct Unk0214d628B *monitor;
+    s32 *callbacks;
 
-    v1 = 0;
-    v2 = data_0214d628;
-    v3 = v2->mUnk_28;
-    if (v3 && a0 < v2->mUnk_0a) {
-        v3[a0] = (s32) a1;
-        v1 = 1;
+    stored = FALSE;
+    monitor = gDebugMonitor;
+    callbacks = monitor->mUnk_28;
+    if (callbacks && index < monitor->mUnk_0a) {
+        callbacks[index] = (s32) callback;
+        stored = TRUE;
     }
-    return v1;
+    return stored;
 }
 
-s32 func_020066c0(u32 a0) {
-    s32 v1;
-    struct Unk0214d628B *v2;
-    s32 v3;
+s32 GetDebugMonitorEntry(u32 index) {
+    s32 entry;
+    struct Unk0214d628B *monitor;
+    s32 entries;
 
-    v1 = 0;
-    v2 = data_0214d628;
-    v3 = v2->mUnk_2c;
-    if (v3 != 0 && a0 < v2->mUnk_0c) {
-        v1 = v3 + (a0 << 5);
+    entry = 0;
+    monitor = gDebugMonitor;
+    entries = monitor->mUnk_2c;
+    if (entries != 0 && index < monitor->mUnk_0c) {
+        entry = entries + (index << 5);
     }
-    return v1;
+    return entry;
 }
 
-void func_020066bc(void) {}
+void NopSetDebugMonitorGroup(void) {}
 
-s32 func_020066b8(s32 a0) {
-    return a0;
+s32 NopSetHeapGroupTag(s32 index) {
+    return index;
 }
 
-void func_0200669c(struct TouchState *a0) {
-    a0->mX = 0xff;
-    a0->mY = 0xff;
-    a0->mFlags = 0;
+void ResetTouchState(struct TouchState *state) {
+    state->mX = 0xff;
+    state->mY = 0xff;
+    state->mFlags = 0;
 }
 
-void func_02006678(void) {
+void InitTouchState(void) {
     gTouchState.mX = 0xff;
     gTouchState.mY = 0xff;
     gTouchState.mFlags = 0;
 }
 
-void func_0200658c(void) {
-    struct Unk0200658cZ b0;
+void UpdateTouchState(void) {
+    struct Unk0200658cZ sample;
 
-    func_02006fd8((TPData *) (&b0), 1);
-    if (b0.mUnk_04 == 0) {
-        struct TouchState v1 = gTouchState;
+    GetTouchData((TPData *) (&sample), 1);
+    if (sample.mUnk_04 == 0) {
+        struct TouchState prevState = gTouchState;
 
-        gTouchState.mX = b0.mUnk_00;
-        gTouchState.mY = b0.mUnk_02;
+        gTouchState.mX = sample.mUnk_00;
+        gTouchState.mY = sample.mUnk_02;
         gTouchState.mFlags = 0;
-        if ((v1.mFlags & 1) != 0) {
+        if ((prevState.mFlags & 1) != 0) {
             gTouchState.mFlags |= 4;
         }
         return;
     }
-    if (b0.mUnk_06 != 0) {
+    if (sample.mUnk_06 != 0) {
         return;
     }
     {
-        struct TouchState v2 = gTouchState;
+        struct TouchState prevState = gTouchState;
 
-        gTouchState.mX = b0.mUnk_00;
-        gTouchState.mY = b0.mUnk_02;
+        gTouchState.mX = sample.mUnk_00;
+        gTouchState.mY = sample.mUnk_02;
         gTouchState.mFlags = 0x8000;
-        if (b0.mUnk_04 == 1) {
+        if (sample.mUnk_04 == 1) {
             gTouchState.mFlags |= 1;
         }
-        if ((v2.mFlags & 1) == 0) {
+        if ((prevState.mFlags & 1) == 0) {
             gTouchState.mFlags |= 2;
         }
     }

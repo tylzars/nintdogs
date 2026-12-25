@@ -267,11 +267,11 @@ void InitJoyTest(void) {
     heap = GetHeap(GetCurrentHeapCall());
     heapParams.mUnk_00 = 0xff;
     heapParams.mUnk_02 = 0;
-    func_020068b4(heap, &heapParams);
-    func_020068b0(heap, 4);
-    func_020066f0(1, func_02006890);
-    func_020066f0(2, func_020067c8);
-    func_020066f0(3, func_02006724);
+    CreateDebugMonitor(heap, &heapParams);
+    NopInitDebugMonitorCallbacks(heap, 4);
+    SetDebugMonitorCallback(1, NopDebugMonitorCallback);
+    SetDebugMonitorCallback(2, MeasureHeapUsage);
+    SetDebugMonitorCallback(3, MeasureVramUsage);
     gJoyTestSendData = HeapAlloc(heap, JOY_TEST_DATA_SIZE);
     recvData = HeapAlloc(heap, JOY_TEST_DATA_SIZE);
     gJoyTestRecvData = recvData;
@@ -307,7 +307,7 @@ void InitJoyTest(void) {
     position->z = 0x7000;
     VEC_Subtract(target, position, &camera->mForward);
     direction = &camera->mForward;
-    func_02006a20(direction, direction);
+    NormalizeAndGetLength(direction, direction);
     gJoyTestView3d->mUnk_00 = view;
     WaitIrqAndTurnOnDisplays();
 }
@@ -342,7 +342,7 @@ s32 RunJoyTest(void) {
     ReleaseJoyTestTransfer();
     ReleaseG3dManager();
     DisableAllBanksAndNullDisplaySettings();
-    func_02006894();
+    ClearDebugMonitorPointer();
     gJoyTestView3d = NULL;
     return 0;
 }

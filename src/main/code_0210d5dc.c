@@ -118,7 +118,7 @@ void EnterBalloonInView(struct ItemObject *item) {
     VEC_Subtract(&item->mMotion.mPos, eye, &toward);
     flat = &toward;
     toward.y = 0;
-    func_02006a20(flat, flat);
+    NormalizeAndGetLength(flat, flat);
     down.x = 0;
     down.z = 0;
     down.y = -0x1000;

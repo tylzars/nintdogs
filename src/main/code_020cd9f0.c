@@ -142,7 +142,7 @@ static inline void func_020cd9f0_inline(struct FriendProfile *a0, struct FriendP
         a0->mUnk_5c = 1;
     }
     a0->mUnk_5e = 0;
-    func_020cd9f0_inline3(a0->mUnk_60, &data_0214d750->mUnk_1c, &data_0214d750->mUnk_2c);
+    func_020cd9f0_inline3(a0->mUnk_60, &gClockAndTouch->mUnk_1c, &gClockAndTouch->mUnk_2c);
     a0->mUnk_60[6] = 0;
     a0->mUnk_60[7] = 0;
     for (v1 = 0; v1 < 3; v1++) {

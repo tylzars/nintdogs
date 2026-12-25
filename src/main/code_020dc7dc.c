@@ -229,7 +229,7 @@ void UpdateHeardInput(struct Unk0203b934_108 *control) {
         if (dogIndex >= 0) {
             dogData = GetDogObject(dogIndex);
             record = GetDogSaveData(dogData);
-            clock = data_0214d750;
+            clock = gClockAndTouch;
             refusal = GetTrickLessonRefusal(record, &clock->mUnk_1c, &clock->mUnk_2c);
             SetDogSavePending(dogData);
             if (refusal == TRICK_REFUSAL_NONE) {
@@ -423,7 +423,7 @@ void UpdateFieldControl(struct Unk0203b934_108 *control) {
     if ((control->mUnk_20 & 1) != 0) {
         control->mUnk_82 = gTouchState;
     } else {
-        func_0200669c(&control->mUnk_82);
+        ResetTouchState(&control->mUnk_82);
     }
     control->mUnk_b4 &= ~2;
     if (control->mUnk_b6 != -1) {
@@ -816,7 +816,7 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
     control->mUnk_7c = -1;
     control->mUnk_7e = -1;
     control->mUnk_80 = 0;
-    func_0200669c(&control->mUnk_82);
+    ResetTouchState(&control->mUnk_82);
     control->mUnk_b4 = 0;
     control->mUnk_b6 = -1;
     control->mUnk_b8 = 0;
@@ -1225,7 +1225,7 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
             break;
     }
     data_02159e94 = control;
-    func_020066f0(9, GetOwnerProfileWrapper);
+    SetDebugMonitorCallback(9, GetOwnerProfileWrapper);
     return control;
 }
 

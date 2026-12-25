@@ -29,8 +29,8 @@ static inline void LocateWarningImage(struct WarningImage *image, NNSG2dBinaryFi
                                       NNSG2dBinaryFileHeader *charFile, NNSG2dBinaryFileHeader *screenFile) {
     struct Unkov006_02162ef8C *screen;
 
-    image->mPalette = func_02006b68(paletteFile)->mRawData;
-    image->mChars = func_02006b9c(charFile)->mUnk_14;
+    image->mPalette = LoadNclrData(paletteFile)->mRawData;
+    image->mChars = LoadNcgrData(charFile)->mUnk_14;
     if (NNS_G2dGetUnpackedScreenData(screenFile, &screen) != 0) {
         image->mScreenMap = &screen->mUnk_0c;
     }
@@ -101,7 +101,7 @@ void InitWarningScreen(void) {
     params.mBankForSubBG = 4;
     params.mBankForSubOBJ = 8;
     display = CreateDisplaySettings(heap, &params);
-    func_020075b8(heap);
+    CreateVramTransferQueue(heap);
     SetBg2RecordParams(&display->mMainBgRecords, 2, 0, 0, 0, 0, 1);
     SetBg2RecordParams(&display->mSubBgRecords, 2, 0, 0, 0, 2, 1);
     LoadSceneDirArchive(heap, 2);
@@ -222,7 +222,7 @@ s32 RunWarningScreen(void) {
         NNS_GfdDoVramTransfer();
         RecordFrameTimes();
     } while (running != 0);
-    func_020075a4();
+    ClearVramTransferQueuePointer();
     ReleaseSceneDirArchive();
     DisableAllBanksAndNullDisplaySettings();
     gWarningScreen = NULL;

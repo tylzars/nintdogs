@@ -1262,7 +1262,7 @@ s32 PickDogBreedVoice(s32 breed) {
     struct Unk0214d750B *clock;
     struct RTCTime *time;
 
-    clock = data_0214d750;
+    clock = gClockAndTouch;
     time = &clock->mUnk_2c;
     return gDogBreedVoices[breed].mVoices[(
         s16) (u16) ((u32) ((time->mSecond + (clock->mUnk_2c.mHour + time->mMinute)) * 0x10dcd + 1 << 0x10) >> 0x1e)];

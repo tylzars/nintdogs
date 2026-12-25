@@ -258,7 +258,7 @@ s32 func_020bc9d4(struct PointChain *a0, s32 a1, s32 a2) {
         v3.y = 0;
         v3.z = 0;
         if (PushOutOfDogBody(v2, &a0->mPositions[i], a2, &v3) != 0) {
-            if (LENGTH_SQUARED(v3) >= data_02124d24) {
+            if (LENGTH_SQUARED(v3) >= gMinNormalizeLengthSquared) {
                 VEC_Add(&a0->mPositions[i], &v3, &a0->mPositions[i]);
                 a0->mVelocities[i].x += v3.x >> 3;
                 a0->mVelocities[i].z += v3.z >> 3;

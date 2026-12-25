@@ -388,7 +388,7 @@ void UpdateSleep(void) {
             kind = setup != NULL ? setup->mUnk_00 : 0xfff;
             delayFrames = kind == 0 ? 0xb4 : 0x3c;
             MuteSound(delayFrames);
-            system = data_0214d750;
+            system = gClockAndTouch;
             func_020cd624(&gSleepState->mSleepStamp, &system->mUnk_1c, &system->mUnk_2c);
             if (gDogManager == NULL) {
                 return;
@@ -436,7 +436,7 @@ s64 GetSleepSeconds(void) {
     struct RTCDate date;
     struct RTCTime time;
 
-    func_0200718c(&date, &time);
+    ReadRtcDateAndTime(&date, &time);
     return func_020cd01c(&gSleepState->mSleepStamp, &date, &time);
 }
 

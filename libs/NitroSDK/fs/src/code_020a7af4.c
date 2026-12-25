@@ -288,13 +288,13 @@ void RollItem(struct ItemObject *item, s32 rollRate) {
     VEC_CrossProduct(upPtr, &item->mMotion.mVelocity, &axis);
     crossY = axis.y;
     crossX = axis.x;
-    minSquared = &data_02124d24;
+    minSquared = &gMinNormalizeLengthSquared;
     crossZ = axis.z;
     if (((SQUARE_SUM2(crossX, crossY) + (s64) crossZ * crossZ)) < (*minSquared)) {
         return;
     }
     axisPtr = &axis;
-    func_02006a20(axisPtr, axisPtr);
+    NormalizeAndGetLength(axisPtr, axisPtr);
     sinCos = FX_SinCosTable_;
     MTX_RotAxis43(&turnMtx, &axis, sinCos[turn >> 4 << 1], sinCos[(turn >> 4 << 1) + 1]);
     rotation = &item->mMotion.mRotation;

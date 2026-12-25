@@ -185,7 +185,7 @@ struct View3d *CreateTestRoomView3d(void *heap) {
     camera->mTarget.z = 0;
     VEC_Subtract(&camera->mTarget, &camera->mPos, &camera->mForward);
     direction = &camera->mForward;
-    func_02006a20(direction, direction);
+    NormalizeAndGetLength(direction, direction);
     camera->mFovSin = FX_SinCosTable_[0x200];
     camera->mFovCos = FX_SinCosTable_[0x201];
     itemHeap = CreateFrmHeapFromFront(heap, 0x7d000);
@@ -229,12 +229,12 @@ void InitTestRoom(void) {
     heap = GetHeap(GetCurrentHeapCall());
     fillParams.mUnk_00 = 0xff;
     fillParams.mUnk_02 = 0;
-    func_020068b4(heap, &fillParams);
-    func_020068b0(heap, 4);
-    func_020066f0(0, func_02006890);
-    func_020066f0(1, func_020067c8);
-    func_020066f0(2, func_02006724);
-    func_020066f0(3, NopTestRoomCallback);
+    CreateDebugMonitor(heap, &fillParams);
+    NopInitDebugMonitorCallbacks(heap, 4);
+    SetDebugMonitorCallback(0, NopDebugMonitorCallback);
+    SetDebugMonitorCallback(1, MeasureHeapUsage);
+    SetDebugMonitorCallback(2, MeasureVramUsage);
+    SetDebugMonitorCallback(3, NopTestRoomCallback);
     InitDisplaySettingsDesc(&displayParams);
     displayParams.mMainDisplayMask = 1;
     displayParams.mDispMode = 1;
@@ -281,7 +281,7 @@ void RunTestRoom(void) {
     RunFramesUntilFaded(UpdateTestRoomWhileFading, NopDrawTestRoomWhileFading);
     ReleaseG3dManager();
     DisableAllBanksAndNullDisplaySettings();
-    func_02006894();
+    ClearDebugMonitorPointer();
     reg_GX_POWCNT |= 0x8000;
     workSlot = (s32) &gTestRoom;
     *(s32 *) workSlot = 0;

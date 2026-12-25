@@ -165,7 +165,7 @@ void ResetSaveEntryData(struct SaveArea *block, s32 index) {
         case 0:
             registry = entry;
             ownerStatus = &registry->mUnk_60;
-            func_0200718c(&date, &time);
+            ReadRtcDateAndTime(&date, &time);
             clockValue = GetClockOffset();
             OS_GetOwnerInfo(&ownerInfo);
             InitStampClockOffset(ownerStatus, clockValue);
@@ -288,7 +288,7 @@ void WriteSaveEntryFooterEx(s32 kind, s32 blockIndex, s32 entryIndex, s32 isVali
     OwnerInfo ownerInfo;
 
     if (kind == 0) {
-        system = data_0214d750;
+        system = gClockAndTouch;
         registry = gSaveData->mMainData;
         time = &system->mUnk_2c;
         date = &system->mUnk_1c;

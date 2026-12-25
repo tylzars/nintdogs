@@ -177,7 +177,7 @@ s32 TurnCar(struct ItemObject *item, s32 turn) {
     upAxis.z = upZ;
     AddScaledVec3(turn, &side, frontVec, frontVec);
     unit = &front;
-    func_02006a20(unit, unit);
+    NormalizeAndGetLength(unit, unit);
     VEC_CrossProduct(&upAxis, &front, &side);
     item->mMotion.mRotation.mRows[0].x = side.x;
     item->mMotion.mRotation.mRows[0].y = side.y;
@@ -201,7 +201,7 @@ s32 TurnCar(struct ItemObject *item, s32 turn) {
 }
 
 static inline s32 NormalizeCarVec(Vec3 *vec) {
-    return GetVecLengthSquared_inline(vec) < data_02124d24 ? 0 : func_02006a20(vec, vec);
+    return GetVecLengthSquared_inline(vec) < gMinNormalizeLengthSquared ? 0 : NormalizeAndGetLength(vec, vec);
 }
 
 void BounceCarOffDog(struct ItemObject *item, Vec3 *push) {
@@ -332,15 +332,15 @@ void BounceCarOffWall(struct ItemObject *item, Vec3 *push) {
                    item->mMotion.mRotation.mRows[2].z);
     SetVec3_inline(&upAxis, item->mMotion.mRotation.mRows[1].x, item->mMotion.mRotation.mRows[1].y,
                    item->mMotion.mRotation.mRows[1].z);
-    if (GetVecLengthSquared_inline(&motion) >= data_02124d24) {
-        func_02006a20(&motion, &motion);
+    if (GetVecLengthSquared_inline(&motion) >= gMinNormalizeLengthSquared) {
+        NormalizeAndGetLength(&motion, &motion);
     }
     if (work->mSpeed > 0) {
         AddScaledVec3(0xfffffe66, &motion, &front, &front);
     } else {
         AddScaledVec3(0x19a, &motion, &front, &front);
     }
-    func_02006a20(&front, &front);
+    NormalizeAndGetLength(&front, &front);
     VEC_CrossProduct(&upAxis, &front, &side);
     VEC_CrossProduct(&side, &upAxis, &front);
     item->mMotion.mRotation.mRows[0].x = side.x;

@@ -117,7 +117,7 @@ void UpdateMBoxAnim(struct ItemObject *item) {
 
 static inline void NormalizeMBoxVec(Vec3 *vec, s64 minLengthSquared) {
     if (LENGTH_SQUARED(*vec) >= minLengthSquared) {
-        func_02006a20(vec, vec);
+        NormalizeAndGetLength(vec, vec);
     }
 }
 
@@ -141,7 +141,7 @@ void ComputeMBoxRotation(struct ItemObject *item, MtxFx43 *rotation) {
     forwardPart.y = facing.y >> 2;
     forwardPart.z = facing.z >> 1;
     VEC_Add(&facing, &side, &facing);
-    minLengthSquared = data_02124d24;
+    minLengthSquared = gMinNormalizeLengthSquared;
     NormalizeMBoxVec(&facing, minLengthSquared);
     upward.x = 0;
     upward.y = 0x1000;

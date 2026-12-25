@@ -106,12 +106,12 @@ void InitSlotGraphScreen(void) {
     heap = GetHeap(GetCurrentHeapCall());
     heapGroup.mUnk_00 = 0xff;
     heapGroup.mUnk_02 = 0;
-    func_020068b4(heap, &heapGroup);
-    func_020068b0(heap, 4);
-    func_020066f0(3, func_02006890);
-    func_020066f0(1, func_020067c8);
-    func_020066f0(2, func_02006724);
-    func_020066f0(0, NopSlotGraphCallback0);
+    CreateDebugMonitor(heap, &heapGroup);
+    NopInitDebugMonitorCallbacks(heap, 4);
+    SetDebugMonitorCallback(3, NopDebugMonitorCallback);
+    SetDebugMonitorCallback(1, MeasureHeapUsage);
+    SetDebugMonitorCallback(2, MeasureVramUsage);
+    SetDebugMonitorCallback(0, NopSlotGraphCallback0);
     InitDisplaySettingsDesc(&params);
     params.mMainDisplayMask = 4;
     params.mDispMode = 1;

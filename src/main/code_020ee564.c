@@ -167,7 +167,7 @@ struct Console *CreateConsole(s32 kind, NNSFndHeapHandle heap) {
     } else {
         InitKeep(&gConsole->mKeep, 1);
     }
-    func_020066f0(0xe, CountObjTextBoxTilesWrapper);
+    SetDebugMonitorCallback(0xe, CountObjTextBoxTilesWrapper);
     kindForScene = console->mMode;
     switch (kindForScene) {
         case 1:

@@ -40,7 +40,7 @@ s32 RunSlotGraphScreen(void) {
     ReleaseG3dManager();
     DisableAllBanksAndNullDisplaySettings();
     ResetTempSaveBlocksWrapper();
-    func_02006894();
+    ClearDebugMonitorPointer();
     gSlotGraphView = NULL;
     return 0;
 }

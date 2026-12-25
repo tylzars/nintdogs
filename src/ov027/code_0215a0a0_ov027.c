@@ -59,7 +59,7 @@ void *CreateCompeTextView3d(NNSFndHeapHandle heap) {
     camera->mPos.z = 0x7000;
     VEC_Subtract(&camera->mTarget, &camera->mPos, &camera->mForward);
     direction = &camera->mForward;
-    func_02006a20(direction, direction);
+    NormalizeAndGetLength(direction, direction);
     node = GetView3dNode(view, 0);
     AddChildNode(node, CreateModelObject(heap, 0x88, modelResource));
     return view;
@@ -80,12 +80,12 @@ void InitCompeTextScreen(void) {
     heap = GetHeap(GetCurrentHeapCall());
     heapParams.mUnk_00 = 0xff;
     heapParams.mUnk_02 = 0;
-    func_020068b4(heap, &heapParams);
-    func_020068b0(heap, 4);
-    func_020066f0(0, func_02006890);
-    func_020066f0(1, func_020067c8);
-    func_020066f0(2, func_02006724);
-    func_020066f0(3, NopCompeTextCallback);
+    CreateDebugMonitor(heap, &heapParams);
+    NopInitDebugMonitorCallbacks(heap, 4);
+    SetDebugMonitorCallback(0, NopDebugMonitorCallback);
+    SetDebugMonitorCallback(1, MeasureHeapUsage);
+    SetDebugMonitorCallback(2, MeasureVramUsage);
+    SetDebugMonitorCallback(3, NopCompeTextCallback);
     LoadSceneDirArchive(heap, 3);
     InitDisplaySettingsDesc(&displayParams);
     displayParams.mMainDisplayMask = 5;
@@ -101,7 +101,7 @@ void InitCompeTextScreen(void) {
     SetBg2RecordParams(&display->mMainBgRecords, 1, 0, 0, 0, 0x18, 1);
     screen = HeapAlloc(heap, 0x608);
     screen->mView3d = NULL;
-    screen->mTextChars = func_020073e4(heap, 0x20, 0x18, 0);
+    screen->mTextChars = CreateTextCanvas(heap, 0x20, 0x18, 0);
     textChars = screen->mTextChars;
     fill = 0;
     MIi_CpuClear16(fill, textChars->mUnk_00.mCharBase, textChars->mUnk_10);
@@ -142,7 +142,7 @@ void UploadCompeText(void) {
 
     textChars = gCompeTextScreen->mTextChars;
     func_0208022c(textChars->mUnk_00.mCharBase, textChars->mUnk_10);
-    func_02007344(gCompeTextScreen->mTextChars, 0, 0);
+    UploadTextCanvas(gCompeTextScreen->mTextChars, 0, 0);
 }
 
 // screen of the compe archive that shows one fixed message
@@ -170,14 +170,14 @@ s32 RunCompeTextScreen(void) {
         FinishDisplayFrame();
         textChars = gCompeTextScreen->mTextChars;
         func_0208022c(textChars->mUnk_00.mCharBase, textChars->mUnk_10);
-        func_02007344(gCompeTextScreen->mTextChars, 0, 0);
+        UploadTextCanvas(gCompeTextScreen->mTextChars, 0, 0);
         RecordFrameTimes();
     } while (running != 0);
     StartFadeToFadedNegative(0x3c);
     RunFramesUntilFaded(UpdateCompeTextScreen, UploadCompeText);
     ReleaseG3dManager();
     DisableAllBanksAndNullDisplaySettings();
-    func_02006894();
+    ClearDebugMonitorPointer();
     ReleaseSceneDirArchive();
     *(&gCompeTextScreen) = NULL;
     return 0;

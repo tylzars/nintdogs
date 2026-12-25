@@ -429,7 +429,7 @@ void *CreateFieldModeWork(NNSFndHeapHandle heap, s32 mode, s32 compeArgs, void *
             work = CreateFieldMode8005Work(heap);
             break;
     }
-    func_020066f0(0xa, RunFieldModeWorkCallback);
+    SetDebugMonitorCallback(0xa, RunFieldModeWorkCallback);
     gFieldModeWork = work;
     return work;
 }

@@ -140,7 +140,7 @@ void PlayRandomSequence(void) {
     s16 varNo;
 
     heap = gSoundWork.mHeap;
-    clock = data_0214d750;
+    clock = gClockAndTouch;
     time = &clock->mUnk_2c;
     RestoreSoundHeapLevel(0);
     func_0207306c(0x1c, heap);

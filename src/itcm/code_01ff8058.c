@@ -87,13 +87,13 @@ static inline void BlendVec3_inline(const Vec3 *start, const Vec3 *target, Vec3 
 static inline void OrthonormalizeRows_inline(MtxFx33 *mtx) {
     s64 minLengthSquared;
 
-    minLengthSquared = data_02124d24;
+    minLengthSquared = gMinNormalizeLengthSquared;
     if (LENGTH_SQUARED(mtx->mRows[0]) >= minLengthSquared) {
-        func_02006a20(&mtx->mRows[0], &mtx->mRows[0]);
+        NormalizeAndGetLength(&mtx->mRows[0], &mtx->mRows[0]);
     }
     VEC_CrossProduct(&mtx->mRows[0], &mtx->mRows[1], &mtx->mRows[2]);
     if (LENGTH_SQUARED(mtx->mRows[2]) >= minLengthSquared) {
-        func_02006a20(&mtx->mRows[2], &mtx->mRows[2]);
+        NormalizeAndGetLength(&mtx->mRows[2], &mtx->mRows[2]);
     }
     VEC_CrossProduct(&mtx->mRows[2], &mtx->mRows[0], &mtx->mRows[1]);
 }

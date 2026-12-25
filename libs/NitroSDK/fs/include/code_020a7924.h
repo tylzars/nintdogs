@@ -58,7 +58,7 @@ struct CameraOrbit {
     /* c */ struct Unk020b8774B mView;
 };
 
-extern const s64 data_02124d24;
+extern const s64 gMinNormalizeLengthSquared;
 extern s32 gCameraOrbitMinHeight;
 extern s32 gCameraOrbitMaxHeight;
 extern s32 gCameraOrbitBaseRadius;
@@ -70,10 +70,10 @@ void InitItem(struct ItemObject *item, s32 kind);
 void NopItem();
 
 static inline s32 NormalizeVecUnlessTiny_inline(Vec3 *vec) {
-    if (LENGTH_SQUARED(*vec) < data_02124d24) {
+    if (LENGTH_SQUARED(*vec) < gMinNormalizeLengthSquared) {
         return 0;
     }
-    return func_02006a20(vec, vec);
+    return NormalizeAndGetLength(vec, vec);
 }
 
 static inline struct Unk020c3b7c *GetItemPhysicsWork_inline(struct ItemObject *item) {
@@ -81,14 +81,14 @@ static inline struct Unk020c3b7c *GetItemPhysicsWork_inline(struct ItemObject *i
 }
 
 static inline void NormalizeVecUnlessTiny_inline2(Vec3 *vec) {
-    if (LENGTH_SQUARED(*vec) >= data_02124d24) {
-        func_02006a20(vec, vec);
+    if (LENGTH_SQUARED(*vec) >= gMinNormalizeLengthSquared) {
+        NormalizeAndGetLength(vec, vec);
     }
 }
 
 static inline s32 TryNormalizeVec3_inline(Vec3 *vec) {
-    if (LENGTH_SQUARED(*vec) >= data_02124d24) {
-        return func_02006a20(vec, vec);
+    if (LENGTH_SQUARED(*vec) >= gMinNormalizeLengthSquared) {
+        return NormalizeAndGetLength(vec, vec);
     }
     return 0;
 }

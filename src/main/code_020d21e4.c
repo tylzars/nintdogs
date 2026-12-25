@@ -468,7 +468,7 @@ void InitOwnerProfile(struct OwnerProfile *profile) {
 
     OS_GetOwnerInfo(&ownerInfo);
     OS_GetMacAddress(macAddress);
-    system = data_0214d750;
+    system = gClockAndTouch;
     date = &system->mUnk_1c;
     dateTime.mUnk_00B[5] = system->mUnk_1c.mYear;
     dateTime.mUnk_00B[4] = date->mMonth;

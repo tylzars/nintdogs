@@ -218,16 +218,16 @@ void ComputeLevelCameraAxes(Vec3 *side, Vec3 *upAxis, Vec3 *forward, Vec3 *eye, 
     worldUp.y = 0x1000;
     worldUp.z = 0;
     VEC_Subtract(target, eye, forward);
-    if (LENGTH_SQUARED(*forward) >= data_02124d24) {
-        func_02006a20(forward, forward);
+    if (LENGTH_SQUARED(*forward) >= gMinNormalizeLengthSquared) {
+        NormalizeAndGetLength(forward, forward);
     }
     VEC_CrossProduct(&worldUp, forward, side);
-    if (LENGTH_SQUARED(*side) >= data_02124d24) {
-        func_02006a20(side, side);
+    if (LENGTH_SQUARED(*side) >= gMinNormalizeLengthSquared) {
+        NormalizeAndGetLength(side, side);
     }
     VEC_CrossProduct(forward, side, upAxis);
-    if (LENGTH_SQUARED(*upAxis) < data_02124d24) {
+    if (LENGTH_SQUARED(*upAxis) < gMinNormalizeLengthSquared) {
         return;
     }
-    func_02006a20(upAxis, upAxis);
+    NormalizeAndGetLength(upAxis, upAxis);
 }

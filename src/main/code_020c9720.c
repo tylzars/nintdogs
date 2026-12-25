@@ -248,13 +248,13 @@ void InitCamera(struct Camera *camera) {
     camera->mTarget.z = 0;
     VEC_Subtract(&camera->mTarget, &camera->mPos, &camera->mForward);
     forward = &camera->mForward;
-    func_02006a20(forward, forward);
+    NormalizeAndGetLength(forward, forward);
     camera->mUp.x = 0;
     camera->mUp.y = 0x1000;
     camera->mUp.z = 0;
     VEC_CrossProduct(&camera->mUp, &camera->mForward, &camera->mSide);
     side = &camera->mSide;
-    func_02006a20(side, side);
+    NormalizeAndGetLength(side, side);
     camera->mFovSin = FX_SinCosTable_[0x2aa];
     camera->mFovCos = FX_SinCosTable_[0x2ab];
     camera->mAspect = (camera->mViewWidth << 0xc) / camera->mViewHeight;
@@ -330,10 +330,10 @@ void UpdateOrbitCamera(struct OrbitCamera *camera) {
     camera->mCamera.mPos.z = camera->mCamera.mTarget.z + MUL_FIXED12_ROUNDED(flatDistance, cosYaw);
     VEC_Subtract(&camera->mCamera.mTarget, &camera->mCamera.mPos, &camera->mCamera.mForward);
     forward = &camera->mCamera.mForward;
-    func_02006a20(forward, forward);
+    NormalizeAndGetLength(forward, forward);
     VEC_CrossProduct(&camera->mCamera.mUp, &camera->mCamera.mForward, &camera->mCamera.mSide);
     side = &camera->mCamera.mSide;
-    func_02006a20(side, side);
+    NormalizeAndGetLength(side, side);
     UpdateCamera(camera);
 }
 
@@ -369,10 +369,10 @@ struct OrbitCamera *CreateOrbitCamera(s32 *heap) {
     camera->mCamera.mPos.z = camera->mCamera.mTarget.z + MUL_FIXED12_ROUNDED(flatDistance, cosYaw);
     VEC_Subtract(&camera->mCamera.mTarget, &camera->mCamera.mPos, &camera->mCamera.mForward);
     forward = &camera->mCamera.mForward;
-    func_02006a20(forward, forward);
+    NormalizeAndGetLength(forward, forward);
     VEC_CrossProduct(&camera->mCamera.mUp, &camera->mCamera.mForward, &camera->mCamera.mSide);
     side = &camera->mCamera.mSide;
-    func_02006a20(side, side);
+    NormalizeAndGetLength(side, side);
     return camera;
 }
 

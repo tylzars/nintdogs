@@ -42,7 +42,7 @@ void NopNinlogoCallback3(void) {
     u16 slot;
 
     for (slot = 0; slot < 2; slot++) {
-        func_020066c0(slot);
+        GetDebugMonitorEntry(slot);
     }
 }
 
@@ -179,14 +179,14 @@ s32 InitNinlogoScreen(void) {
     heap = GetHeap(GetCurrentHeapCall());
     heapGroup.mUnk_00 = 0xff;
     heapGroup.mUnk_02 = 0;
-    func_020068b4(heap, &heapGroup);
-    func_020068b0(heap, 5);
-    func_020066f0(0, func_02006890);
-    func_020066f0(1, func_020067c8);
-    func_020066f0(2, func_02006724);
-    func_020066f0(3, NopNinlogoCallback3);
-    func_020066f0(4, NopNinlogoCallback4);
-    func_020068ac(heap, 2);
+    CreateDebugMonitor(heap, &heapGroup);
+    NopInitDebugMonitorCallbacks(heap, 5);
+    SetDebugMonitorCallback(0, NopDebugMonitorCallback);
+    SetDebugMonitorCallback(1, MeasureHeapUsage);
+    SetDebugMonitorCallback(2, MeasureVramUsage);
+    SetDebugMonitorCallback(3, NopNinlogoCallback3);
+    SetDebugMonitorCallback(4, NopNinlogoCallback4);
+    NopInitDebugMonitorEntries(heap, 2);
     LoadSceneDirArchive(heap, 0);
     InitDisplaySettingsDesc(&params);
     params.mMainDisplayMask = 1;
@@ -205,8 +205,8 @@ s32 InitNinlogoScreen(void) {
     charFile = FindSceneDirFile("/ninlogo.NCGR");
     paletteFile = FindSceneDirFile("/ninlogo.NCLR");
     screenData = FindSceneDirFile("/ninlogo_nsc.bin");
-    gNinlogoWork->mChars = func_02006b9c(charFile);
-    gNinlogoWork->mPalette = func_02006b68(paletteFile);
+    gNinlogoWork->mChars = LoadNcgrData(charFile);
+    gNinlogoWork->mPalette = LoadNclrData(paletteFile);
     gNinlogoWork->mScreenMap = screenData;
     InitDisplayFromSettings(display);
     NNS_GfdInitFrmTexVramManager(4, 1);
@@ -338,7 +338,7 @@ static inline void NopNinlogoEntries_inline(void) {
     u16 j;
 
     for (j = 0; j < 2; j++) {
-        func_020066c0(j);
+        GetDebugMonitorEntry(j);
     }
 }
 
@@ -406,7 +406,7 @@ s32 RunNinlogoScreen(void) {
     ReleaseSceneDirArchive();
     ReleaseDogKeepArchive();
     DisableAllBanksAndNullDisplaySettings();
-    func_02006894();
+    ClearDebugMonitorPointer();
     gNinlogoWork = NULL;
     return 0;
 }

@@ -13,22 +13,22 @@
 #include "touch_panel_calibration_and_sampling.h"
 #include "real_time_clock_requests.h"
 
-extern const s16 data_02124d3c[8];
-extern const s16 data_02124d4c[12];
+extern const s16 gDogEffectFrames7[8];
+extern const s16 gDogEffectFrames11[12];
 
 struct NsbcaAnim;
 struct Unk02007344;
 struct RTCDate;
 struct RTCTime;
 struct Unk0214d750B;
-void func_02006fd8(TPData *a0, s32 a1);
-s32 func_02007344(struct Unk02007344 *a0, s32 a1, s32 a2);
-s32 func_020072f4(struct RTCDate *a0);
-s32 func_020072c0(struct RTCTime *a0);
-void func_020071e0(RTCResult a0, void *a1);
-s32 func_0200718c(struct RTCDate *a0, struct RTCTime *a1);
-struct Unk0214d750B *func_020070b0(NNSFndHeapHandle a0);
-s32 func_02007040(void);
+void GetTouchData(TPData *samples, s32 count);
+s32 UploadTextCanvas(struct Unk02007344 *canvas, s32 tileX, s32 tileY);
+BOOL IsRtcDateValid(struct RTCDate *date);
+BOOL IsRtcTimeValid(struct RTCTime *time);
+void StoreRtcReading(RTCResult result, void *arg);
+s32 ReadRtcDateAndTime(struct RTCDate *date, struct RTCTime *time);
+struct Unk0214d750B *InitClockAndTouch(NNSFndHeapHandle heap);
+s32 UpdateClockAndTouch(void);
 
 #include "render_object_resources_2.h"
 #include "matrix_4x3_basic_2.h"
@@ -191,24 +191,24 @@ struct DogSoundEmitter {
     /* 8a */ u16 mUnk_8a;
 };
 
-extern NNSGfdVramTransferTask *data_0214d754;
+extern NNSGfdVramTransferTask *gVramTransferQueue;
 
-struct Unk02007344 *func_020073e4(NNSFndHeapHandle a0, s32 a1, s32 a2, s32 a3);
-s32 func_02007494(NNSG3dResTex *a0);
-s32 func_020074e0(NNSG3dResTex *a0);
-NNSGfdVramTransferTask **func_020075a4(void);
-NNSGfdVramTransferTask **func_020075b8(NNSFndHeapHandle a0);
-void func_020075e4(s32 a0, s32 a1, s32 a2);
-void func_020075fc(s32 a0, s32 a1, s32 a2);
-void func_02007614(struct Unk0214d758 *a0, s32 a1, s32 a2, s32 a3);
-void func_0200776c(struct Unk0214d758 *a0, s32 a1, s32 a2, s32 a3);
-void func_020078e4(struct Unk0214d758 *a0);
-void func_02007a74(struct Unk0214d758 *a0);
-void func_02007c00(void);
-void func_02007c18(struct Unk0214d758 *a0, s32 a1);
-void func_02007c78(struct Unk0214d758 *a0, s32 a1);
-void func_02007d14(struct Unk0214d758 *a0);
-void func_02007d78(struct Unk0214d758 *a0);
+struct Unk02007344 *CreateTextCanvas(NNSFndHeapHandle heap, s32 widthTiles, s32 heightTiles, s32 colorMode);
+BOOL QueueResPlttTransfer(NNSG3dResTex *tex);
+BOOL QueueResTexTransfer(NNSG3dResTex *tex);
+NNSGfdVramTransferTask **ClearVramTransferQueuePointer(void);
+NNSGfdVramTransferTask **CreateVramTransferQueue(NNSFndHeapHandle heap);
+void StartShrinkingSubCircleWipe(s32 frameCount, s32 centerX, s32 centerY);
+void StartGrowingSubCircleWipe(s32 frameCount, s32 centerX, s32 centerY);
+void StartShrinkingCircleWipe(struct Unk0214d758 *wipe, s32 centerX, s32 centerY, s32 frameCount);
+void StartGrowingCircleWipe(struct Unk0214d758 *wipe, s32 centerX, s32 centerY, s32 frameCount);
+void UpdateShrinkingCircleWipe(struct Unk0214d758 *wipe);
+void UpdateGrowingCircleWipe(struct Unk0214d758 *wipe);
+void InitSubCircleWipe(void);
+void InitCircleWipe(struct Unk0214d758 *wipe, s32 useWindows);
+void SetCircleWipeWindowLine(struct Unk0214d758 *wipe, s32 line);
+void SetShrinkingWipeBrightness(struct Unk0214d758 *wipe);
+void SetGrowingWipeBrightness(struct Unk0214d758 *wipe);
 
 extern void (*gDogFloorEmitterCallbacks[])(struct Unk02081174 *);
 

@@ -301,9 +301,9 @@ void UpdateAgilitySeesaw(struct AgilityObstacle *obstacle) {
     unitY.z = orthoYz;
     VEC_CrossProduct(&unitX, &unitY, &unitZ);
     normX = &unitX;
-    func_02006a20(normX, normX);
+    NormalizeAndGetLength(normX, normX);
     normZ = &unitZ;
-    func_02006a20(normZ, normZ);
+    NormalizeAndGetLength(normZ, normZ);
     VEC_CrossProduct(&unitZ, &unitX, &unitY);
     boardMtx->mRows[0].x = unitX.x;
     boardMtx->mRows[0].y = unitX.y;

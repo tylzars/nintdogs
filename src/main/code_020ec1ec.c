@@ -174,11 +174,11 @@ s32 RunScanStopScreen(void) {
     heap = GetHeap(GetCurrentHeapCall());
     config.mUnk_00 = 0xff;
     config.mUnk_02 = 0;
-    func_020068b4(heap, &config);
-    func_020068b0(heap, 4);
-    func_020066f0(0, func_02006890);
-    func_020066f0(running, func_020067c8);
-    func_020066f0(2, func_02006724);
+    CreateDebugMonitor(heap, &config);
+    NopInitDebugMonitorCallbacks(heap, 4);
+    SetDebugMonitorCallback(0, NopDebugMonitorCallback);
+    SetDebugMonitorCallback(running, MeasureHeapUsage);
+    SetDebugMonitorCallback(2, MeasureVramUsage);
     InitDisplaySettingsDesc(&setup);
     setup.mMainDisplayMask = 1;
     setup.mDispMode = 1;
@@ -200,7 +200,7 @@ s32 RunScanStopScreen(void) {
         RecordFrameTimes();
     }
     DisableAllBanksAndNullDisplaySettings();
-    func_02006894();
+    ClearDebugMonitorPointer();
     return 0;
 }
 

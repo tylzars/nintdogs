@@ -201,7 +201,7 @@ void ApplyCompeResult(void *task, struct CompeFieldArgs *compe) {
             func_020cd76c(save, compeKind, data_02159e74->mUnk_00, place, compe->mUnk_10, 0);
             break;
     }
-    clock = data_0214d750;
+    clock = gClockAndTouch;
     AddContestEntry(save, &clock->mUnk_1c, &clock->mUnk_2c);
     SetDogSavePending(dog);
 }

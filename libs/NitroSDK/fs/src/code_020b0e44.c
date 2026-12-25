@@ -27,10 +27,10 @@
 #include "main/code_020b0180.h"
 
 static inline s32 NormalizeBounceAxis_inline(Vec3 *vec, Vec3 *out) {
-    if (LENGTH_SQUARED(*vec) < data_02124d24) {
+    if (LENGTH_SQUARED(*vec) < gMinNormalizeLengthSquared) {
         return 0;
     }
-    return func_02006a20(vec, out);
+    return NormalizeAndGetLength(vec, out);
 }
 
 // Bounces an item off the dogs it touches
