@@ -1,5 +1,5 @@
 #include "Dog/State/dog_state_pull_refusal.h"
-#include "ov004/dog_walk_road.h"
+#include "Walk/dog_walk_road.h"
 #include "vector_add_subtract_dot.h"
 
 void UpdateDogWalkPoopEndPoopC(struct DogObject *dog) {
