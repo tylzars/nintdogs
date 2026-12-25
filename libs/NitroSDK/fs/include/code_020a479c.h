@@ -39,6 +39,3 @@ extern u16 data_0213e5f8[];
 void func_020a4f9c(struct Unk020a4f9c *a0);
 void func_020a4fb8(void);
 void func_020a4fbc(struct Unk020a4f9c *a0);
-void func_020a4fbc(struct Unk020a4f9c *a0);
-void func_020a4fb8(void);
-void func_020a4f9c(struct Unk020a4f9c *a0);

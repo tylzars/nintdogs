@@ -106,7 +106,3 @@ void func_0209ef38(struct Unk0209ef38 *a0);
 void func_0209f2e0(struct Unk0209ef38 *a0);
 void func_0209f300(void);
 void func_0209f304(struct Unk0209ef38 *a0);
-void func_0209f304(struct Unk0209ef38 *a0);
-void func_0209f300(void);
-void func_0209f2e0(struct Unk0209ef38 *a0);
-void func_0209ef38(struct Unk0209ef38 *a0);

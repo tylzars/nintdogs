@@ -29,7 +29,6 @@ void func_020071e0(RTCResult a0, void *a1);
 s32 func_0200718c(struct RTCDate *a0, struct RTCTime *a1);
 struct Unk0214d750B *func_020070b0(struct Unk0207d42cB **a0);
 s32 func_02007040(void);
-void func_02006fd8(TPData *a0, s32 a1);
 
 #include "render_object_resources_2.h"
 #include "matrix_4x3_basic_2.h"
@@ -1281,7 +1280,6 @@ struct Unk0215a070 {
     /* 38 */ MtxFx43 *mRenderStateViewMatrix;
 };
 
-extern void (*data_021384f8[])(struct Unk02081174 *);
 extern void (*data_02138504[])(struct Unk02081174 *);
 extern struct Unk02111fc4 *data_0215a070;
 

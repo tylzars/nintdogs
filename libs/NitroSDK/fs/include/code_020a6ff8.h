@@ -25,4 +25,3 @@ s32 func_020a71f0(void *a0, struct ItemObject *a1);
 s32 func_020a7150(s32 a0);
 s32 func_020a7124(struct ItemObject *a0, s32 a1);
 void func_020a7108(void (*a0)(struct Unk02159e0c *), void (*a1)());
-void func_020a6ff8(struct Unk02159e0c *a0, void (*a1)());

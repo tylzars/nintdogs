@@ -6,7 +6,6 @@
 struct NNSG3dRS;
 struct Unk0207d42cB;
 struct Unkov004_0216d678;
-struct Unkov004_0216d678;
 
 extern const u8 data_ov004_0216de24[];
 extern const u8 data_ov004_0216de34[];

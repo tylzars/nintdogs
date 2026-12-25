@@ -15,7 +15,6 @@ void func_020eeffc(struct Unk020efe44 *a0);
 #include "code_020033f8.h"
 
 struct Unk020efc00B;
-struct Unk020efe44;
 struct Unk021448c8;
 struct SceneHandlers;
 

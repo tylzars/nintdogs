@@ -63,4 +63,3 @@ extern u16 data_0213e4dc[];
 void func_020a42e4(struct Unk020a3e2c *a0);
 void func_020a4680(s32 a0, s32 a1);
 u16 *func_020a4704(s32 a0, s32 a1);
-void func_020a42e4(struct Unk020a3e2c *a0);

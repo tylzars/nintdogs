@@ -1542,7 +1542,7 @@ func_ov003_02198730 kind:function(arm,size=0x90) addr:0x02198730
 data_ov003_021987c0 kind:data(any) addr:0x021987c0
 data_ov003_021987c8 kind:data(any) addr:0x021987c8
 data_ov003_021987e0 kind:data(any) addr:0x021987e0
-@7919 kind:data(any) addr:0x021987e8 local
+@7887 kind:data(any) addr:0x021987e8 local
 data_ov003_021987f0 kind:data(any) addr:0x021987f0
 data_ov003_021987fc kind:data(any) addr:0x021987fc
 data_ov003_02198808 kind:data(any) addr:0x02198808

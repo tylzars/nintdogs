@@ -7,9 +7,6 @@ struct ItemObject;
 void func_020aa550(struct ItemObject *a0);
 void func_020aa380(struct ItemObject *a0);
 void func_020aa218(struct ItemObject *a0);
-void func_020aa550(struct ItemObject *a0);
-void func_020aa380(struct ItemObject *a0);
-void func_020aa218(struct ItemObject *a0);
 
 #include "matrix_4x3_basic_2.h"
 #include "code_02006fd8.h"

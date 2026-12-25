@@ -53,7 +53,6 @@ static inline void func_ov007_0215a9cc_inline(u16 a0, u16 a1) {
 void func_ov007_0215a9cc(struct Unk020bde30 *a0);
 void func_ov007_0215ae5c(struct Unk020be218 *a0);
 void func_ov007_0215b0f4(struct Unk020bfbe8 *a0);
-void func_ov007_0215b140(struct Unk020bd9bc *a0);
 void func_ov007_0215b2ec(struct Unk020bfe18 *a0);
 void func_ov007_0215b544(void);
 void func_ov007_0215b548(struct Unk020c0410 *a0);

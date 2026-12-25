@@ -22,4 +22,3 @@ void func_020c1e28(void *a0, s32 a1);
 void func_020c1de0();
 void func_020c1d04(struct Unk020ba16cB *a0, struct Unk021555f4 *a1);
 void func_020c1cf0(void *a0, s32 a1);
-void func_020c1ce0(void);

@@ -148,10 +148,3 @@ extern MICAutoParam data_02154a14;
 extern struct Unk02154a30 data_02154a30;
 
 extern s32 data_027c07e0[32];
-void func_02094d24(void *a0, u32 a1);
-s32 func_02094c90(struct Unk02154664B **a0, u32 a1);
-void func_02094c80(struct Unk02154664B **a0);
-void func_02094bf0(struct Unk02154664B **a0, u32 a1);
-void func_02094bb8(struct Unk02094bb8 *a0);
-void func_02094bb4(s32 a0);
-struct Unk02094bb8 *func_02094890(struct Unk021545d8 *a0, struct Unk02154664B *a1);

@@ -21,4 +21,3 @@ void OSi_SetTimerReserved(u32 timerNum);
 u64 OS_GetTick(void);
 void OSi_CountUpTick(void);
 void OS_InitTick(void);
-void OSi_SetTimerReserved(u32 timerNum);

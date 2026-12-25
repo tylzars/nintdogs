@@ -130,5 +130,3 @@ s32 func_020a5d54(void);
 s32 func_020a5dcc(void);
 void func_020a5de0(s32 a0);
 void func_020a5ec8(void);
-void func_020a561c(struct Unk021555f4 *a0);
-void func_020a54c0(void);
