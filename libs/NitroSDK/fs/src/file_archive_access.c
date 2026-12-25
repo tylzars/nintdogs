@@ -61,7 +61,7 @@ void AddWirelessChild(s32 aid) {
     gWirelessChildMask |= (u16) (1 << aid);
 }
 
-s32 InitWireless(u16 dmaNo, u16 *error) {
+BOOL InitWireless(u16 dmaNo, u16 *error) {
     s32 interrupts;
 
     interrupts = OS_DisableInterrupts();
@@ -79,7 +79,7 @@ s32 InitWireless(u16 dmaNo, u16 *error) {
     return FALSE;
 }
 
-s32 DeinitWireless(u16 *error) {
+BOOL DeinitWireless(u16 *error) {
     s32 interrupts;
 
     interrupts = OS_DisableInterrupts();
@@ -97,7 +97,7 @@ s32 DeinitWireless(u16 *error) {
     return FALSE;
 }
 
-s32 StartWirelessRequest(char *apiName, s32 (*request)(), void (*callback)(), u16 *error) {
+BOOL StartWirelessRequest(char *apiName, s32 (*request)(), void (*callback)(), u16 *error) {
     s32 interrupts;
 
     interrupts = OS_DisableInterrupts();
@@ -115,11 +115,11 @@ s32 StartWirelessRequest(char *apiName, s32 (*request)(), void (*callback)(), u1
     return FALSE;
 }
 
-s32 EnableWireless(void (*callback)(), void *error) {
+BOOL EnableWireless(void (*callback)(), void *error) {
     return StartWirelessRequest("WM_Enable", WM_Enable, callback, error);
 }
 
-s32 FinishWirelessEnable(WirelessMessage *result) {
+BOOL FinishWirelessEnable(WirelessMessage *result) {
     if (result->mResultCode == 0) {
         gWirelessBusy = 0;
         gWirelessState = WIRELESS_STATE_STOP;
@@ -132,7 +132,7 @@ void DisableWireless(void (*callback)(), void *error) {
     StartWirelessRequest("WM_Disable", WM_Disable, callback, error);
 }
 
-s32 FinishWirelessDisable(WirelessMessage *result) {
+BOOL FinishWirelessDisable(WirelessMessage *result) {
     if (result->mResultCode != 0) {
         return FALSE;
     }
@@ -141,7 +141,7 @@ s32 FinishWirelessDisable(WirelessMessage *result) {
     return TRUE;
 }
 
-s32 PowerOnWireless(void (*callback)(), void *error) {
+BOOL PowerOnWireless(void (*callback)(), void *error) {
     return StartWirelessRequest("WM_PowerOn", WM_PowerOn, callback, error);
 }
 
@@ -150,7 +150,7 @@ static inline void SetWirelessBusyState_inline(s32 busy, s32 state) {
     gWirelessState = state;
 }
 
-static inline s32 FinishWirelessPowerOn_inline(u16 errorCode) {
+static inline BOOL FinishWirelessPowerOn_inline(u16 errorCode) {
     if (errorCode != 0) {
         return FALSE;
     }
@@ -158,7 +158,7 @@ static inline s32 FinishWirelessPowerOn_inline(u16 errorCode) {
     return TRUE;
 }
 
-s32 FinishWirelessPowerOn(WirelessMessage *result) {
+BOOL FinishWirelessPowerOn(WirelessMessage *result) {
     s32 isSuccess;
 
     if (result->mResultCode == 0) {
@@ -181,7 +181,7 @@ void PowerOffWireless(void (*callback)(), void *error) {
     StartWirelessRequest("WM_PowerOff", WM_PowerOff, callback, error);
 }
 
-s32 FinishWirelessPowerOff(WirelessMessage *result) {
+BOOL FinishWirelessPowerOff(WirelessMessage *result) {
     s32 failed;
     if (!(failed = result->mResultCode != 0)) {
         gWirelessBusy = 0;
@@ -191,7 +191,7 @@ s32 FinishWirelessPowerOff(WirelessMessage *result) {
     return FALSE;
 }
 
-s32 InitWirelessAndPowerOn(void (*callback)(), u16 dmaNo, u16 *error) {
+BOOL InitWirelessAndPowerOn(void (*callback)(), u16 dmaNo, u16 *error) {
     s32 interrupts;
 
     interrupts = OS_DisableInterrupts();
@@ -209,7 +209,7 @@ s32 InitWirelessAndPowerOn(void (*callback)(), u16 dmaNo, u16 *error) {
     return FALSE;
 }
 
-s32 FinishWirelessInitAndPowerOn(WirelessMessage *result) {
+BOOL FinishWirelessInitAndPowerOn(WirelessMessage *result) {
     s32 isSuccess;
 
     if (result->mResultCode == 0) {
@@ -228,11 +228,11 @@ s32 FinishWirelessInitAndPowerOn(WirelessMessage *result) {
     return FALSE;
 }
 
-s32 ReleaseWireless(void (*callback)(), void *error) {
+BOOL ReleaseWireless(void (*callback)(), void *error) {
     return StartWirelessRequest("WM_End", WM_End, callback, error);
 }
 
-s32 FinishWirelessRelease(WirelessMessage *result) {
+BOOL FinishWirelessRelease(WirelessMessage *result) {
     if (result->mResultCode != 0) {
         return FALSE;
     }
@@ -384,7 +384,7 @@ ScanParam gWirelessScanParam __attribute__((aligned(32)));
 ParentParameter gWirelessParentParam __attribute__((aligned(32)));
 struct WirelessScanResult gWirelessScanResult __attribute__((aligned(32)));
 
-s32 StartWirelessParent(void (*callback)(), void *error) {
+BOOL StartWirelessParent(void (*callback)(), void *error) {
     s32 interrupts;
 
     interrupts = OS_DisableInterrupts();
@@ -398,7 +398,7 @@ s32 StartWirelessParent(void (*callback)(), void *error) {
     return FALSE;
 }
 
-s32 FinishWirelessStartParent(WirelessMessage *event) {
+BOOL FinishWirelessStartParent(WirelessMessage *event) {
     s32 stateCode;
 
     if (event->mResultCode == 0) {
@@ -414,7 +414,7 @@ s32 FinishWirelessStartParent(WirelessMessage *event) {
     return FALSE;
 }
 
-s32 StartWirelessScan(void (*callback)(), u16 *error) {
+BOOL StartWirelessScan(void (*callback)(), u16 *error) {
     s32 interrupts;
     s32 channels;
 
@@ -444,7 +444,7 @@ s32 StartWirelessScan(void (*callback)(), u16 *error) {
     return FALSE;
 }
 
-s32 FinishWirelessStartScan(WirelessMessage *event) {
+BOOL FinishWirelessStartScan(WirelessMessage *event) {
     if (event->mResultCode == 0) {
         gWirelessBusy = 0;
         gWirelessState = WIRELESS_STATE_SCAN;
@@ -453,11 +453,11 @@ s32 FinishWirelessStartScan(WirelessMessage *event) {
     return FALSE;
 }
 
-s32 StopWirelessScan(void (*callback)(), void *error) {
+BOOL StopWirelessScan(void (*callback)(), void *error) {
     return StartWirelessRequest("WM_EndScan", WM_EndScan, callback, error);
 }
 
-s32 FinishWirelessStopScan(WirelessMessage *result) {
+BOOL FinishWirelessStopScan(WirelessMessage *result) {
     if (result->mResultCode == 0) {
         gWirelessBusy = 0;
         gWirelessState = WIRELESS_STATE_IDLE;
@@ -466,7 +466,7 @@ s32 FinishWirelessStopScan(WirelessMessage *result) {
     return FALSE;
 }
 
-s32 StartWirelessConnect(void (*callback)(), struct WirelessSsid *ssid, u16 *error) {
+BOOL StartWirelessConnect(void (*callback)(), struct WirelessSsid *ssid, u16 *error) {
     s32 interrupts;
 
     interrupts = OS_DisableInterrupts();
@@ -484,7 +484,7 @@ s32 StartWirelessConnect(void (*callback)(), struct WirelessSsid *ssid, u16 *err
     return FALSE;
 }
 
-s32 FinishWirelessConnect(WirelessMessage *result) {
+BOOL FinishWirelessConnect(WirelessMessage *result) {
     s32 stateCode;
 
     if (result->mResultCode == 0) {
@@ -500,7 +500,7 @@ s32 FinishWirelessConnect(WirelessMessage *result) {
     return FALSE;
 }
 
-s32 ResetWireless(void (*callback)(), void *error) {
+BOOL ResetWireless(void (*callback)(), void *error) {
     s32 interrupts;
 
     interrupts = OS_DisableInterrupts();
@@ -514,7 +514,7 @@ s32 ResetWireless(void (*callback)(), void *error) {
     return FALSE;
 }
 
-s32 FinishWirelessReset(WirelessMessage *result) {
+BOOL FinishWirelessReset(WirelessMessage *result) {
     if (result->mResultCode == 0) {
         gWirelessBusy = 0;
         gWirelessState = WIRELESS_STATE_IDLE;
@@ -523,8 +523,8 @@ s32 FinishWirelessReset(WirelessMessage *result) {
     return FALSE;
 }
 
-s32 StartWirelessMp(void (*callback)(), void *recvBuffer, s32 recvSize, void *sendBuffer, u16 sendSize, s16 csOff,
-                    u16 *error) {
+BOOL StartWirelessMp(void (*callback)(), void *recvBuffer, s32 recvSize, void *sendBuffer, u16 sendSize, s16 csOff,
+                     u16 *error) {
     s32 interrupts;
 
     interrupts = OS_DisableInterrupts();
@@ -543,7 +543,7 @@ s32 StartWirelessMp(void (*callback)(), void *recvBuffer, s32 recvSize, void *se
     return FALSE;
 }
 
-s32 FinishWirelessStartMp(WirelessMessage *result) {
+BOOL FinishWirelessStartMp(WirelessMessage *result) {
     if (result->mResultCode == 0) {
         if (result->mState == WIRELESS_EVENT_MP_START) {
             gWirelessBusy = 0;
@@ -559,7 +559,7 @@ s32 FinishWirelessStartMp(WirelessMessage *result) {
     return FALSE;
 }
 
-s32 SetWirelessParentParam(void (*callback)(), u16 *error) {
+BOOL SetWirelessParentParam(void (*callback)(), u16 *error) {
     s32 interrupts;
 
     interrupts = OS_DisableInterrupts();
@@ -577,7 +577,7 @@ s32 SetWirelessParentParam(void (*callback)(), u16 *error) {
     return FALSE;
 }
 
-s32 FinishWirelessSetParentParam(WirelessMessage *result) {
+BOOL FinishWirelessSetParentParam(WirelessMessage *result) {
     if (result->mResultCode == 0) {
         gWirelessBusy = 0;
         gWirelessState = WIRELESS_STATE_IDLE;
@@ -614,7 +614,7 @@ s32 PickWirelessLongScanPeriod(void) {
     return (u16) ((u16) (OS_GetTick() % 10) + 300);
 }
 
-s32 StartWirelessMeasureChannel(void (*callback)(), u16 channel, u16 *error) {
+BOOL StartWirelessMeasureChannel(void (*callback)(), u16 channel, u16 *error) {
     s32 allowed;
 
     allowed = gWirelessAllowedChannels;
@@ -660,7 +660,7 @@ void SetWirelessScanParam(s32 channel) {
     gWirelessScanParam.mMaxChannelTime = period;
 }
 
-s32 IsWirelessScanGgidMatch(s32 ggid) {
+BOOL IsWirelessScanGgidMatch(s32 ggid) {
     if (gWirelessScanResult.mGameInfoLength >= 8 && gWirelessScanResult.mGgid == ggid) {
         return TRUE;
     }
@@ -718,7 +718,7 @@ void ReceiveShutDownPowerOnReply(WirelessMessage *result) {
     WM_End((WirelessMessageCallback) ReceiveShutDownEndReply);
 }
 
-s32 ShutDownWireless(void) {
+BOOL ShutDownWireless(void) {
     s32 state;
 
     state = gWirelessState;

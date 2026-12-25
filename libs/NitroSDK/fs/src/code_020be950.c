@@ -106,7 +106,7 @@ void UpdateWirelessLink(void) {
     RequestWirelessReset_inline();
 }
 
-s32 StartWirelessLink(void) {
+BOOL StartWirelessLink(void) {
     u16 errorBuf[2];
 
     if (gWirelessLink->mState == WIRELESS_LINK_OFF) {
@@ -122,7 +122,7 @@ s32 StartWirelessLink(void) {
     return FALSE;
 }
 
-s32 StopWirelessLink(void) {
+BOOL StopWirelessLink(void) {
     u8 errorBuf[4];
 
     if (gWirelessLink->mState == WIRELESS_LINK_READY) {
@@ -136,7 +136,7 @@ s32 StopWirelessLink(void) {
     return FALSE;
 }
 
-s32 StartWirelessAutoConnect(void) {
+BOOL StartWirelessAutoConnect(void) {
     u8 errorBuf[4];
 
     if (gWirelessLink->mState != WIRELESS_LINK_READY) {
@@ -168,7 +168,7 @@ s32 GetWirelessLinkAid(void) {
     return GetWirelessAid();
 }
 
-s32 IsWirelessLinkConnected(void) {
+BOOL IsWirelessLinkConnected(void) {
     if (gWirelessLink->mState == WIRELESS_LINK_PARENT) {
         if (GetWirelessChildMask() != 0) {
             return TRUE;
@@ -179,7 +179,7 @@ s32 IsWirelessLinkConnected(void) {
     return FALSE;
 }
 
-s32 HasWirelessLinkError(void) {
+BOOL HasWirelessLinkError(void) {
     return gWirelessLink->mHasError;
 }
 
@@ -187,7 +187,7 @@ s32 GetWirelessLinkError(void) {
     return gWirelessLink->mErrorCode;
 }
 
-s32 IsWirelessListedParent(void) {
+BOOL IsWirelessListedParent(void) {
     return gWirelessLink->mIsListedParent;
 }
 
@@ -249,7 +249,7 @@ void ReceiveWirelessEndReply(WirelessMessage *result) {
     }
 }
 
-static inline s32 SetWirelessIndCallback_inline(void) {
+static inline BOOL SetWirelessIndCallback_inline(void) {
     s32 error;
 
     error = SetIndCallback((WirelessMessageCallback) NopWirelessIndication);

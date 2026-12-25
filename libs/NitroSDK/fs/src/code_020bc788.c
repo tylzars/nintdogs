@@ -94,14 +94,14 @@ void GetChainPointPos(void *object, s32 index, void *outArg) {
     *out = chain->mPositions[index];
 }
 
-void SetChainPointPos(void *object, s32 index, void *posArg) {
+void SetChainPointPos(void *object, s32 index, Vec3 *posArg) {
     struct PointChain *chain = object;
     Vec3 *pos = posArg;
 
     chain->mPositions[index] = *pos;
 }
 
-void GetChainPointVelocity(struct PointChain *chain, s32 index, void *outArg) {
+void GetChainPointVelocity(struct PointChain *chain, s32 index, Vec3 *outArg) {
     Vec3 *out = outArg;
 
     *out = chain->mVelocities[index];
@@ -188,7 +188,7 @@ void MovePointChain(struct PointChain *chain, s32 decay, s32 gravity) {
     }
 }
 
-s32 CollideChainFloor(struct PointChain *chain, s32 floorY, s32 friction) {
+BOOL CollideChainFloor(struct PointChain *chain, s32 floorY, s32 friction) {
     s32 i;
     s32 hit;
     Vec3 push;
@@ -214,7 +214,7 @@ s32 CollideChainFloor(struct PointChain *chain, s32 floorY, s32 friction) {
     return hit;
 }
 
-s32 CollideChainWall(struct PointChain *chain, s32 floorY, s32 radius) {
+BOOL CollideChainWall(struct PointChain *chain, s32 floorY, s32 radius) {
     s32 hit;
     s32 i;
     Vec3 *sides;
@@ -242,7 +242,7 @@ s32 CollideChainWall(struct PointChain *chain, s32 floorY, s32 radius) {
     return hit;
 }
 
-s32 CollideChainDog(struct PointChain *chain, s32 dogIndex, s32 margin) {
+BOOL CollideChainDog(struct PointChain *chain, s32 dogIndex, s32 margin) {
     s32 hit;
     struct DogObject *dog;
     s32 i;
@@ -269,7 +269,7 @@ s32 CollideChainDog(struct PointChain *chain, s32 dogIndex, s32 margin) {
     return hit;
 }
 
-s32 IsDogTouchingChain(struct PointChain *chain, s32 dogIndex, s32 margin) {
+BOOL IsDogTouchingChain(struct PointChain *chain, s32 dogIndex, s32 margin) {
     s32 hit;
     s32 i;
     struct DogObject *dog;
