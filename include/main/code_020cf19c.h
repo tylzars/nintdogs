@@ -7,7 +7,7 @@
 
 struct RTCDate;
 struct RTCTime;
-struct Unk020cd6bc;
+struct TimeStamp;
 struct DogSaveData;
 struct TrickSound;
 struct Unk020d5e78B;

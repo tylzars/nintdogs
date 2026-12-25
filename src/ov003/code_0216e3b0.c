@@ -23,7 +23,7 @@ void EnterDogState953(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
     SetDogTurnMotion(dog);
     func_02025538(dog);
-    dog->mUnk_948 |= 1;
+    dog->mItemGripFlags |= 1;
 }
 
 void EnterDogState954(struct DogObject *dog) {
@@ -35,7 +35,7 @@ void EnterDogState954(struct DogObject *dog) {
     dog->mSwingKind = 1;
     SetDogWalkMotion(dog);
     SetDogWideCollisionPriority3(dog);
-    dog->mUnk_948 |= 1;
+    dog->mItemGripFlags |= 1;
     AddDogToFrontRow(dog);
     fieldMode = gFieldSetup->mUnk_00;
     if (fieldMode != 1) {
@@ -53,7 +53,7 @@ void EnterDogState955(struct DogObject *dog) {
     dog->mSwingKind = 1;
     SetDogTrotMotion(dog);
     SetDogWideCollisionPriority3(dog);
-    dog->mUnk_948 |= 1;
+    dog->mItemGripFlags |= 1;
     AddDogToFrontRow(dog);
     fieldMode = gFieldSetup->mUnk_00;
     if (fieldMode != 1) {
@@ -71,7 +71,7 @@ void EnterDogState956(struct DogObject *dog) {
     dog->mSwingKind = 1;
     SetDogRunAMotion(dog);
     SetDogWideCollisionPriority3(dog);
-    dog->mUnk_948 |= 1;
+    dog->mItemGripFlags |= 1;
     AddDogToFrontRow(dog);
     fieldMode = gFieldSetup->mUnk_00;
     if (fieldMode != 1) {
@@ -89,7 +89,7 @@ void EnterDogState957(struct DogObject *dog) {
     dog->mSwingKind = 1;
     SetDogRunDMotion(dog);
     SetDogWideCollisionPriority3(dog);
-    dog->mUnk_948 |= 1;
+    dog->mItemGripFlags |= 1;
     AddDogToFrontRow(dog);
     fieldMode = gFieldSetup->mUnk_00;
     if (fieldMode != 1) {
@@ -107,7 +107,7 @@ void EnterDogState958(struct DogObject *dog) {
     dog->mSwingKind = 1;
     SetDogRunBMotion(dog);
     SetDogWideCollisionPriority3(dog);
-    dog->mUnk_948 |= 1;
+    dog->mItemGripFlags |= 1;
     AddDogToFrontRow(dog);
     fieldMode = gFieldSetup->mUnk_00;
     if (fieldMode != 1) {
@@ -125,7 +125,7 @@ void EnterDogState959(struct DogObject *dog) {
     dog->mSwingKind = 1;
     SetDogRunCMotion(dog);
     SetDogWideCollisionPriority3(dog);
-    dog->mUnk_948 |= 1;
+    dog->mItemGripFlags |= 1;
     AddDogToFrontRow(dog);
     fieldMode = gFieldSetup->mUnk_00;
     if (fieldMode != 1) {

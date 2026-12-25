@@ -108,21 +108,21 @@ void SetModelRes(struct ModelRes *modelRes, NNSG3dResFileHeader *resource) {
     modelRes->mResMdl = GetFirstResMdl(NNS_G3dGetMdlSet(resource));
 }
 
-struct Unk0210efa4B *CreateModel(s32 *heap, struct ModelRes *modelRes, s32 unused) {
-    struct Unk0210efa4B *model;
+struct Model *CreateModel(s32 *heap, struct ModelRes *modelRes, s32 unused) {
+    struct Model *model;
     NNSG3dResMdl *resMdl;
     NNSG3dResMdl *nodeMdl;
     s32 nodeCount;
-    struct Unk020ca148 *nodeAnims;
+    struct ModelNode *nodeAnims;
     s16 i;
 
     model = HeapAlloc(heap, 0x64);
-    model->mUnk_00 = modelRes;
+    model->mModelRes = modelRes;
     resMdl = NULL;
     if (modelRes != NULL) {
         resMdl = modelRes->mResMdl;
     }
-    NNS_G3dRenderObjInit(&model->mUnk_04, resMdl);
+    NNS_G3dRenderObjInit(&model->mRenderObj, resMdl);
     nodeMdl = NULL;
     model->mUnk_58 = 0;
     if (modelRes != NULL) {
@@ -133,33 +133,33 @@ struct Unk0210efa4B *CreateModel(s32 *heap, struct ModelRes *modelRes, s32 unuse
     if (nodeCount > 0) {
         nodeAnims = HeapAlloc(heap, (nodeCount * 0xc));
         for (i = 0; i < nodeCount; i++) {
-            nodeAnims[i].mUnk_00 = NULL;
-            nodeAnims[i].mUnk_04 = NULL;
+            nodeAnims[i].mAssignedAnim = NULL;
+            nodeAnims[i].mAnim = NULL;
             nodeAnims[i].mUnk_08 = NULL;
         }
     }
-    model->mUnk_5c = nodeAnims;
-    model->mUnk_60 = NULL;
+    model->mNodes = nodeAnims;
+    model->mBlendMtxs = NULL;
     return model;
 }
 
-static inline NNSG3dResMdl *GetModelResMdl(struct Unk0210efa4B *model) {
+static inline NNSG3dResMdl *GetModelResMdl(struct Model *model) {
     NNSG3dResMdl *resMdl;
 
     resMdl = NULL;
-    if (model->mUnk_00) {
-        resMdl = model->mUnk_00->mResMdl;
+    if (model->mModelRes) {
+        resMdl = model->mModelRes->mResMdl;
     }
     return resMdl;
 }
 
-void InitBlendMtxs(struct Unk0210efa4B *model, NNSFndHeapHandle heap) {
+void InitBlendMtxs(struct Model *model, NNSFndHeapHandle heap) {
     MtxFx43 *mtx;
     s32 i;
 
-    model->mUnk_60 = HeapAlloc(heap, (GetModelResMdl(model)->mInfo.mNumNode * 0x30));
+    model->mBlendMtxs = HeapAlloc(heap, (GetModelResMdl(model)->mInfo.mNumNode * 0x30));
     for (i = 0; i < GetModelResMdl(model)->mInfo.mNumNode; i++) {
-        mtx = &model->mUnk_60[i];
+        mtx = &model->mBlendMtxs[i];
         MTX_Identity33_(&mtx->mAxes);
         mtx->mRows[3].x = 0;
         mtx->mRows[3].y = 0;
@@ -388,7 +388,7 @@ void AdvanceAnimFrame(struct AnimFrameState *anim) {
     startFrame = start << 0xc;
     endFrame = end << 0xc;
     anim->mFrameIndex += anim->mUnk_08;
-    switch (anim->mUnk_00) {
+    switch (anim->mPlayMode) {
         case 1:
             if (anim->mFrameIndex < startFrame) {
                 anim->mFrameIndex = startFrame;
@@ -448,7 +448,7 @@ static inline void InitNsbcaAnim(struct NsbcaAnim *anim, NNSG3dRenderObj *render
     anim->mBlendRatio = 0x1000;
     anim->mRenderObj = renderObj;
     anim->mAnmObj = anmObj;
-    anim->mUnk_14.mUnk_00 = 0;
+    anim->mUnk_14.mPlayMode = 0;
     anim->mUnk_14.mUnk_01 = 0;
     anim->mUnk_14.mUnk_02 = 0;
     anim->mUnk_14.mFrameCount = 0;

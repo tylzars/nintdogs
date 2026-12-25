@@ -62,7 +62,7 @@ BOOL IsDogRestedForWalk(struct DogSaveData *dog, struct RTCDate *date, struct RT
 }
 
 s32 GetTrickLessonRefusal(struct DogSaveData *dog, struct RTCDate *date, struct RTCTime *time) {
-    struct Unk020cd6bc *stamp;
+    struct TimeStamp *stamp;
     s32 refusal;
     s16 known;
     s16 i;
@@ -116,7 +116,7 @@ static inline u16 PickRandomBelow(u32 seed, s32 range) {
 }
 
 void AddTrickLesson(struct DogSaveData *dog, struct RTCDate *date, struct RTCTime *time) {
-    struct Unk020cd6bc *stamp;
+    struct TimeStamp *stamp;
     u16 extra;
     u64 rtcOffset;
     OwnerInfo ownerInfo;
@@ -138,20 +138,20 @@ void AddTrickLesson(struct DogSaveData *dog, struct RTCDate *date, struct RTCTim
     }
     rtcOffset = GetClockOffset();
     OS_GetOwnerInfo(&ownerInfo);
-    stamp->mUnk_00 = rtcOffset & 0xffffffff;
-    stamp->mUnk_04 = (rtcOffset >> 32) & 0xffffffff;
-    OS_GetMacAddress(stamp->mUnk_08);
-    stamp->mUnk_0e = time->mSecond;
-    stamp->mUnk_0f = time->mMinute;
-    stamp->mUnk_10 = time->mHour;
-    stamp->mUnk_11 = date->mDay;
-    stamp->mUnk_12 = date->mMonth;
-    stamp->mUnk_13 = date->mYear;
+    stamp->mClockOffsetLow = rtcOffset & 0xffffffff;
+    stamp->mClockOffsetHigh = (rtcOffset >> 32) & 0xffffffff;
+    OS_GetMacAddress(stamp->mMacAddress);
+    stamp->mSecond = time->mSecond;
+    stamp->mMinute = time->mMinute;
+    stamp->mHour = time->mHour;
+    stamp->mDay = date->mDay;
+    stamp->mMonth = date->mMonth;
+    stamp->mYear = date->mYear;
 }
 
 BOOL IsContestLimitReached(struct DogSaveData *dog, struct RTCDate *date, struct RTCTime *time) {
     BOOL reached;
-    struct Unk020cd6bc *stamp;
+    struct TimeStamp *stamp;
 
     stamp = &dog->mContestStamp;
     reached = FALSE;
@@ -162,7 +162,7 @@ BOOL IsContestLimitReached(struct DogSaveData *dog, struct RTCDate *date, struct
 }
 
 void AddContestEntry(struct DogSaveData *dog, struct RTCDate *date, struct RTCTime *time) {
-    struct Unk020cd6bc *stamp;
+    struct TimeStamp *stamp;
     s8 *entries;
     u64 rtcOffset;
     OwnerInfo ownerInfo;
@@ -183,15 +183,15 @@ void AddContestEntry(struct DogSaveData *dog, struct RTCDate *date, struct RTCTi
     }
     rtcOffset = GetClockOffset();
     OS_GetOwnerInfo(&ownerInfo);
-    stamp->mUnk_00 = rtcOffset & 0xffffffff;
-    stamp->mUnk_04 = (rtcOffset >> 32) & 0xffffffff;
-    OS_GetMacAddress(stamp->mUnk_08);
-    stamp->mUnk_0e = time->mSecond;
-    stamp->mUnk_0f = time->mMinute;
-    stamp->mUnk_10 = time->mHour;
-    stamp->mUnk_11 = date->mDay;
-    stamp->mUnk_12 = date->mMonth;
-    stamp->mUnk_13 = date->mYear;
+    stamp->mClockOffsetLow = rtcOffset & 0xffffffff;
+    stamp->mClockOffsetHigh = (rtcOffset >> 32) & 0xffffffff;
+    OS_GetMacAddress(stamp->mMacAddress);
+    stamp->mSecond = time->mSecond;
+    stamp->mMinute = time->mMinute;
+    stamp->mHour = time->mHour;
+    stamp->mDay = date->mDay;
+    stamp->mMonth = date->mMonth;
+    stamp->mYear = date->mYear;
 }
 
 static inline struct TrickSound *GetDogTrickVoice_inline(struct SaveArea *block, s32 trickIndex) {

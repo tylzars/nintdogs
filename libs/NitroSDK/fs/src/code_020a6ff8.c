@@ -239,7 +239,7 @@ void UpdateItem(struct ItemObject *item) {
     if (moveLevel != NULL) {
         moveLevel(item);
     } else {
-        GetFieldControl(item->mStatus.mUnk_10);
+        GetFieldControl(item->mStatus.mControlIndex);
         VEC_Subtract(&item->mMotion.mPos, &item->mPrevPos, &moved);
         addBoost = data_02159e94->mHeardIndex == -2;
         UpdateMoveLevel(&item->mStatus.mMoveLevel, &moved, 0, addBoost, 0);
@@ -329,7 +329,7 @@ void ReleaseItem(struct ItemObject *item) {
     item->mStatus.mNextHolderIndex = -1;
     item->mStatus.mSecondHolderIndex = -1;
     item->mStatus.mNextSecondHolderIndex = -1;
-    item->mStatus.mUnk_10 = -1;
+    item->mStatus.mControlIndex = -1;
     item->mStatus.mPlacedFrames = 0;
     item->mEnterStateCallback = 0;
     item->mUpdateStateCallback = 0;
@@ -474,7 +474,7 @@ void InitShadowedItems(struct ModelLoader *loader, void (*init)()) {
         item = loader->mObjects[i].mObject;
         initItem(item, loader->mHeap);
         SetItemShadow(item, loader->mObjects[shadowStart + i].mObject);
-        item->mStatus.mUnk_10 = 0;
+        item->mStatus.mControlIndex = 0;
         item->mItemIndex = gItemManager->mItemCount;
         gItemManager->mItems[gItemManager->mItemCount] = item;
         gItemManager->mItemCount++;

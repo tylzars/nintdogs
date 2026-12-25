@@ -17,7 +17,7 @@ static inline void UpdateDogState1179_inline(struct DogObject *dog) {
     dog->mPos.x = dog->mPos.x - dog->mEventValue;
     dog->mAimPoints[0].x = dog->mAimPoints[0].x - dog->mEventValue;
     dog->mAimPoints[1].x = dog->mAimPoints[1].x - dog->mEventValue;
-    dog->mUnk_488 = dog->mUnk_488 + 1;
+    dog->mStateCounter = dog->mStateCounter + 1;
     if (IsRoadLoaded() != 0) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
@@ -50,7 +50,7 @@ void UpdateDogState1180(struct DogObject *dog) {
     dog->mPos.x -= dog->mEventValue;
     dog->mAimPoints[0].x -= dog->mEventValue;
     dog->mAimPoints[1].x -= dog->mEventValue;
-    dog->mUnk_488++;
+    dog->mStateCounter++;
     if (IsRoadLoaded() != 0) {
         SetRoadScrollSpeed(dog->mEventValue);
     }

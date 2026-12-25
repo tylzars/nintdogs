@@ -187,7 +187,7 @@ void UpdateRopeItemPoints(struct ItemObject *item) {
     Vec3 oldPoints[11];
 
     rope = item->mWork;
-    GetFieldControl(item->mStatus.mUnk_10);
+    GetFieldControl(item->mStatus.mControlIndex);
     for (point = 1; point < 0xa; point++) {
         Vec3 *velocity = &rope->mVelocities[point];
 

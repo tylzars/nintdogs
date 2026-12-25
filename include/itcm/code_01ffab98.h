@@ -42,7 +42,7 @@ void PoseDogFrontLegBaseJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 cha
 #include "ov006/code_0215b438.h"
 #include "ov006/code_0215c4a4.h"
 
-struct Unk020c93d4;
+struct MatAnim;
 struct NsbcaAnim;
 struct ItemObject;
 struct DogSaveData;

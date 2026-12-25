@@ -67,7 +67,7 @@ void InitTdogItem(struct ItemObject *item, s32 *heap) {
     item->mWork = HeapAlloc(heap, 0x234);
     tdog = item->mWork;
     if (item) {
-        nodeDict = &item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo;
+        nodeDict = &item->mModelObject.mModel->mRenderObj.mResMdl->mNodeInfo;
         for (node = 0; node < 7; node++) {
             nodeName = gTdogNodeNames[node];
             resName.mFirstWord = 0;

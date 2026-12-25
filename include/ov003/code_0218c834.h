@@ -224,13 +224,13 @@ static inline s32 TryDogHeldItemEvent_inline(struct DogObject *dog) {
             case 4:
                 condition = dog->mConditionKind;
                 if (condition != 5 && condition != 4) {
-                    dog->mUnk_948 = 1;
+                    dog->mItemGripFlags = 1;
                 }
                 break;
             case 7:
                 condition2 = dog->mConditionKind;
                 if (condition2 != 5 && condition2 != 4) {
-                    dog->mUnk_948 = 8;
+                    dog->mItemGripFlags = 8;
                 }
                 break;
         }

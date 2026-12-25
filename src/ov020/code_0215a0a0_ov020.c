@@ -103,7 +103,7 @@ struct View3d *CreateAccessoryViewerView3d(NNSFndHeapHandle heap) {
     CreateModelNsbcaAnims(&dog->mModelObject, heap, 1);
     CreateModelNsbtpAnims(&dog->mModelObject, heap, 1);
     SetModelNsbtpAnim(&dog->mModelObject, FindDogKeepEntry(gAccessoryViewerWinkNsbtpName));
-    dog->mModelObject.mNsbtpAnims->mUnk_00.mUnk_00 = 0;
+    dog->mModelObject.mNsbtpAnims->mPlayMode.mPlayMode = 0;
     SetNodeUpdateCallback(&dog->mModelObject.mNode, UpdateAccessoryViewerDogAnims);
     AddLeadsToView3d(view3d);
     return view3d;

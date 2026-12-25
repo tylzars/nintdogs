@@ -350,7 +350,7 @@ void func_ov006_02162b8c(void) {
     struct Unkov006_0215e870 *v20;
     s32 v21;
 
-    v5 = gMapToolData->mUnk_20[9].mCount;
+    v5 = gMapToolData->mEntryGroups[9].mCount;
     gAgiMap->mUnk_00 = 0;
     for (v1 = 0; v1 < 0x14; v1++) {
         gAgiMap->mUnk_01[v1][0] = 0;

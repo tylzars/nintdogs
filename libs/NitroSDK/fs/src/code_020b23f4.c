@@ -100,7 +100,7 @@ BOOL DoesAnyDogHaveSetupBit2(void) {
     s16 dogSlot;
 
     for (dogSlot = 0; dogSlot < 3; dogSlot++) {
-        if (GetDogObject(dogSlot) != NULL && (gFieldSetup->mUnk_20[dogSlot].mUnk_00 & 4) != 0) {
+        if (GetDogObject(dogSlot) != NULL && (gFieldSetup->mUnk_20[dogSlot].mFlags & 4) != 0) {
             return TRUE;
         }
     }

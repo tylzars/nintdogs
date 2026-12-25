@@ -988,7 +988,7 @@ void InitDollItem(void *object, s32 *heap, s32 kind, s32 physicsRow, s32 dollKin
     item->mWork = HeapAlloc(heap, 0x1e8);
     work = item->mWork;
     if (object != NULL) {
-        nodeDict = &item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo;
+        nodeDict = &item->mModelObject.mModel->mRenderObj.mResMdl->mNodeInfo;
         for (i = 0; i < 6; i++) {
             nodeName = gDollNodeNames[i];
             nameBuf[0] = 0;

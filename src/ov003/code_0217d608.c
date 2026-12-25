@@ -80,11 +80,11 @@ BOOL UpdateDogPoseTouchState(struct DogObject *dog, s32 pose, s32 setState) {
             dog->mCounters.mTouchMoveLevel = moves - 1;
         }
     }
-    dog->mUnk_488++;
+    dog->mStateCounter++;
     if (dog->mCounters.mOffPointFrames == 0) {
-        dog->mUnk_b9 = 1;
+        dog->mCursorKind = 1;
     } else {
-        dog->mUnk_b9 = 0;
+        dog->mCursorKind = 0;
     }
     if (ClearDogOtherActionEx(dog, pose, setState) != 0) {
         return TRUE;

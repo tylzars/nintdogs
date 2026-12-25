@@ -63,11 +63,11 @@ void SetupDogViewerModel(struct Unk020c7c48W *loader, s32 isUnload) {
     CreateModelNsbcaAnims(&model->mModelObject, heap, 1);
     SetNodeUpdateCallback(&model->mModelObject.mNode, UpdateDogViewerModel);
     model->mTail1NodeIndex =
-        NNS_G3dGetResDictIdxByName(&model->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gTail1NodeName);
+        NNS_G3dGetResDictIdxByName(&model->mModelObject.mModel->mRenderObj.mResMdl->mNodeInfo, gTail1NodeName);
     model->mTail2NodeIndex =
-        NNS_G3dGetResDictIdxByName(&model->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gTail2NodeName);
+        NNS_G3dGetResDictIdxByName(&model->mModelObject.mModel->mRenderObj.mResMdl->mNodeInfo, gTail2NodeName);
     model->mTail3NodeIndex =
-        NNS_G3dGetResDictIdxByName(&model->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gTail3NodeName);
+        NNS_G3dGetResDictIdxByName(&model->mModelObject.mModel->mRenderObj.mResMdl->mNodeInfo, gTail3NodeName);
     SetModelNodeCallback(&model->mModelObject, (s16) model->mTail1NodeIndex, RotateDogViewerTail1);
     SetModelNodeCallback(&model->mModelObject, (s16) model->mTail2NodeIndex, RotateDogViewerTail2);
     SetModelNodeCallback(&model->mModelObject, (s16) model->mTail3NodeIndex, RotateDogViewerTail3);
@@ -345,7 +345,7 @@ void UpdateDogViewer(void) {
             snprintf(path, 0x40, gKeepNsbcaPathFormat, animInfo->mFileName);
             SetModelNsbcaAnim(&model->mModelObject, FindDogKeepEntry(path));
             SetDogViewerSoundAnim(0);
-            modelAnim->mUnk_14.mUnk_00 = 0;
+            modelAnim->mUnk_14.mPlayMode = 0;
         }
     }
     UpdateDogLoader(loader);

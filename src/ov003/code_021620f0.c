@@ -49,7 +49,7 @@ void EnterDogState944(struct DogObject *dog) {
     dog->mWinkKind = 1;
     func_02025dc4(dog);
     func_02025d04(dog);
-    dog->mUnk_948 |= 4;
+    dog->mItemGripFlags |= 4;
 }
 
 void EnterDogState945(struct DogObject *dog) {
@@ -60,7 +60,7 @@ void EnterDogState945(struct DogObject *dog) {
     dog->mWinkKind = 1;
     func_02025dc4(dog);
     func_02025d04(dog);
-    dog->mUnk_948 |= 4;
+    dog->mItemGripFlags |= 4;
 }
 
 void EnterDogState946(struct DogObject *dog) {
@@ -71,7 +71,7 @@ void EnterDogState946(struct DogObject *dog) {
     dog->mOrientMode = 2;
     func_02025dc4(dog);
     func_02025480(dog);
-    dog->mUnk_948 |= 4;
+    dog->mItemGripFlags |= 4;
 }
 
 void EnterDogState947(struct DogObject *dog) {
@@ -82,7 +82,7 @@ void EnterDogState947(struct DogObject *dog) {
     dog->mOrientMode = 2;
     func_02025dc4(dog);
     func_02025480(dog);
-    dog->mUnk_948 |= 4;
+    dog->mItemGripFlags |= 4;
 }
 
 void EnterDogState948(struct DogObject *dog) {
@@ -93,7 +93,7 @@ void EnterDogState948(struct DogObject *dog) {
     dog->mOrientMode = 2;
     func_02025dc4(dog);
     func_02025480(dog);
-    dog->mUnk_948 |= 4;
+    dog->mItemGripFlags |= 4;
 }
 
 void EnterDogState949(struct DogObject *dog) {
@@ -110,8 +110,8 @@ void EnterDogState949(struct DogObject *dog) {
     dog->mOrientMode = 1;
     func_02025d80(dog);
     func_02025480(dog);
-    dog->mUnk_948 |= 4;
-    dog->mOrientTarget = dog->mUnk_2e8;
+    dog->mItemGripFlags |= 4;
+    dog->mOrientTarget = dog->mMouthPos;
     dog->mEventVector.x = 0;
     dog->mEventVector.y = 0;
     dog->mEventVector.z = 0;
@@ -128,7 +128,7 @@ void EnterDogState949(struct DogObject *dog) {
     }
     touchPtr = &touchPos;
     *touchPtr = data_02159e94->mTouchPos;
-    VEC_Subtract(touchPtr, &dog->mUnk_2e8, &offset);
+    VEC_Subtract(touchPtr, &dog->mMouthPos, &offset);
     dog->mStep = VEC_Mag(&offset);
 }
 
@@ -139,7 +139,7 @@ void EnterDogState950(struct DogObject *dog) {
     dog->mWinkKind = 1;
     func_02025e24(dog);
     func_02025d04(dog);
-    dog->mUnk_948 |= 4;
+    dog->mItemGripFlags |= 4;
 }
 
 void EnterDogState951(struct DogObject *dog) {
@@ -149,5 +149,5 @@ void EnterDogState951(struct DogObject *dog) {
     dog->mWinkKind = 1;
     func_02025e24(dog);
     func_02025d04(dog);
-    dog->mUnk_948 |= 4;
+    dog->mItemGripFlags |= 4;
 }

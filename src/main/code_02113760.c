@@ -141,7 +141,7 @@ void UpdatePianoControls(struct ItemObject *item) {
     s32 foundDog;
     s32 dogIndex;
 
-    GetFieldControl(item->mStatus.mUnk_10);
+    GetFieldControl(item->mStatus.mControlIndex);
     work = item->mWork;
     item->mMotion.mPos = data_02159e94->mCamera->mCamera.mPos;
     for (cell = 0; cell < PIANO_CELL_COUNT; cell++) {

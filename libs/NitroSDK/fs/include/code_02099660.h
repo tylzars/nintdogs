@@ -30,7 +30,7 @@ BOOL IsMicWaveRecording(void);
 #include "thread_creation_and_scheduling.h"
 #include "main/code_020208f4.h"
 
-struct Unk020cd6bc;
+struct TimeStamp;
 struct DogSaveData;
 struct OwnedItem;
 struct Unk02027f7cD;

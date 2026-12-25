@@ -379,7 +379,7 @@ void UpdateBrushItemState3(struct ItemObject *item) {
     Vec3 dogPos;
 
     work = item->mWork;
-    GetFieldControl(item->mStatus.mUnk_10);
+    GetFieldControl(item->mStatus.mControlIndex);
     dog = GetDogObject(work->mUnk_00);
     planeNormal.z = 0x1000;
     planeNormal.x = 0;
@@ -442,7 +442,7 @@ void UpdateBrushItemState(struct ItemObject *item) {
             return;
         case 2:
             work = item->mWork;
-            GetFieldControl(item->mStatus.mUnk_10);
+            GetFieldControl(item->mStatus.mControlIndex);
             dog = GetDogObject(work->mUnk_00);
             sizedDog = GetDogObject(GetGroomItemWork_inline(item)->mUnk_00);
             kind = item->mStatus.mKind;

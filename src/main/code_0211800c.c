@@ -45,10 +45,10 @@ void InitMBoxItem(struct ItemObject *item, NNSFndHeapHandle heap) {
         work->mDrumNsbca = GetFileEntryByIndex(ArchiveFileGetAddress(path), 0);
         CreateModelNsbcaAnims(&item->mModelObject, heap, 3);
         SetModelNodeAnim(&item->mModelObject, 1,
-                         (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo,
+                         (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mRenderObj.mResMdl->mNodeInfo,
                                                           gMBoxHandleNodeName));
         SetModelNodeAnim(&item->mModelObject, 2,
-                         (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo,
+                         (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mRenderObj.mResMdl->mNodeInfo,
                                                           gMBoxDrumNodeName));
         SetNsbcaAnim(&item->mModelObject.mNsbcaAnims[1], work->mHandleNsbca);
         SetNsbcaAnim(&item->mModelObject.mNsbcaAnims[2], work->mDrumNsbca);

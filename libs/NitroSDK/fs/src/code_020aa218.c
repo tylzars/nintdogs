@@ -130,7 +130,7 @@ void UpdateHeldRopeItem(struct ItemObject *item) {
     Vec3 rightDir;
 
     rope = item->mWork;
-    control = GetFieldControl(item->mStatus.mUnk_10);
+    control = GetFieldControl(item->mStatus.mControlIndex);
     dog = GetDogObject(item->mStatus.mHolderIndex);
     if (control != NULL) {
         GetPosAheadOfCamera(item, &heldPos, 0xb000);
@@ -257,7 +257,7 @@ void UpdateRopeMoveLevel(struct ItemObject *item) {
     struct RopeItemWork *v5;
     Vec3 velocity;
 
-    GetFieldControl(item->mStatus.mUnk_10);
+    GetFieldControl(item->mStatus.mControlIndex);
     v5 = item->mWork;
     velocity = v5->mVelocities[5];
     velX = velocity.x;
@@ -1297,7 +1297,7 @@ s32 UpdateDiscDrag(struct ItemObject *item) {
     s32 swipeX;
     s32 swipeY;
 
-    control = GetFieldControl(item->mStatus.mUnk_10);
+    control = GetFieldControl(item->mStatus.mControlIndex);
     disc = item->mWork;
     if (gItemManager->mFreeItemsRequested != 0) {
         return RequestItemFree(item);
@@ -1537,7 +1537,7 @@ void CreateBowlItem(struct ModelLoader *loader) {
     struct ModelObject *model;
 
     item = loader->mObjects[0].mObject;
-    item->mStatus.mUnk_10 = 0;
+    item->mStatus.mControlIndex = 0;
     InitBowlItem(item, loader->mHeap);
     bowl = item->mWork;
     bowl->mContentsModel = &loader->mObjects[1].mObject->mModelObject;
@@ -1631,7 +1631,7 @@ void PlaceBowlOnFloor(struct ItemObject *item) {
     void *dog;
     Vec3 viewPos;
 
-    GetFieldControl(item->mStatus.mUnk_10);
+    GetFieldControl(item->mStatus.mControlIndex);
     bowl = item->mWork;
     viewPos = data_02159e94->mCamera->mCamera.mPos;
     SetVec3_inline(&item->mMotion.mPos, viewPos.x / 2, 0xfffffe66, viewPos.z / 2);
@@ -2060,26 +2060,26 @@ void InitStringToyItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     chain = item->mWork;
     InitPointChain(chain, heap, 4, 0xb33);
     chain->mEndsSwapped = 0;
-    SetModelNodeCallback(
-        &item->mModelObject,
-        (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gStringToyJoint01Name),
-        SetStringToyEnd0JointMtx);
-    SetModelNodeCallback(
-        &item->mModelObject,
-        (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gStringToyJoint02Name),
-        SetStringToySegment0Mtx);
-    SetModelNodeCallback(
-        &item->mModelObject,
-        (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gStringToyJoint03Name),
-        SetStringToySegment1Mtx);
-    SetModelNodeCallback(
-        &item->mModelObject,
-        (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gStringToyJoint04Name),
-        SetStringToySegment2Mtx);
-    SetModelNodeCallback(
-        &item->mModelObject,
-        (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gStringToyJoint05Name),
-        SetStringToyEnd1JointMtx);
+    SetModelNodeCallback(&item->mModelObject,
+                         (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mRenderObj.mResMdl->mNodeInfo,
+                                                          gStringToyJoint01Name),
+                         SetStringToyEnd0JointMtx);
+    SetModelNodeCallback(&item->mModelObject,
+                         (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mRenderObj.mResMdl->mNodeInfo,
+                                                          gStringToyJoint02Name),
+                         SetStringToySegment0Mtx);
+    SetModelNodeCallback(&item->mModelObject,
+                         (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mRenderObj.mResMdl->mNodeInfo,
+                                                          gStringToyJoint03Name),
+                         SetStringToySegment1Mtx);
+    SetModelNodeCallback(&item->mModelObject,
+                         (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mRenderObj.mResMdl->mNodeInfo,
+                                                          gStringToyJoint04Name),
+                         SetStringToySegment2Mtx);
+    SetModelNodeCallback(&item->mModelObject,
+                         (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mRenderObj.mResMdl->mNodeInfo,
+                                                          gStringToyJoint05Name),
+                         SetStringToyEnd1JointMtx);
 }
 
 void NopRemoveStringItem(struct ItemObject *item) {}
@@ -2117,7 +2117,7 @@ void EnterStringToyState(struct ItemObject *item) {
                 NopDogHoldItem(dog);
                 item->mIsHolderNotified = 1;
             }
-            item->mUnk_17c = item->mMotion.mPos;
+            item->mPosCopy = item->mMotion.mPos;
             return;
         case 5:
             GetDogObject(item->mStatus.mHolderIndex);
@@ -2195,7 +2195,7 @@ void CollideStringToyWithDogs(struct ItemObject *item) {
     Vec3 velocity;
 
     chain = item->mWork;
-    GetFieldControl(item->mStatus.mUnk_10);
+    GetFieldControl(item->mStatus.mControlIndex);
     isHit = 0;
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
         dog = GetDogObject(dogIndex);
@@ -2291,7 +2291,7 @@ void UpdateStringToyDrag(struct ItemObject *item) {
     Vec3 frontPos;
     u8 releaseVelocity[16];
 
-    control = GetFieldControl(item->mStatus.mUnk_10);
+    control = GetFieldControl(item->mStatus.mControlIndex);
     chain = item->mWork;
     GetPosAheadOfCamera(item, &frontPos, 0x8000);
     GetTouchPointFacingCamera(control, touchPos, &frontPos);

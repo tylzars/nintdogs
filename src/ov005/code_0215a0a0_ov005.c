@@ -52,7 +52,7 @@ void UpdateDogState1092To1094(struct DogObject *dog, Vec3 *point, s32 radiusScal
     SetDogLookTargetOffset_inline(dog, 0x28 - stylusX >> 3, &cameraSide, &dog->mPos);
     stylusY = data_02159e94->mTouchOffsetY;
     SetDogLookTargetOffset_inline(dog, 0xa - stylusY >> 3, &cameraFront, &dog->mLookTargetPos);
-    dog->mUnk_488++;
+    dog->mStateCounter++;
     awayFrames = dog->mCounters.mOffPointFrames;
     if (awayFrames > 0x14) {
         if ((data_02159e94->mTouch.mFlags & 1) != 0) {

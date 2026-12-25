@@ -441,7 +441,7 @@ static inline void SetWalkNpcRecord_inline(s16 slot, s16 record, s32 value) {
     gWalkData->mUnk_08[slot] = value;
 }
 
-static inline void WriteDogWalkTime_inline(struct Unk020cd6bc *stamp) {
+static inline void WriteDogWalkTime_inline(struct TimeStamp *stamp) {
     WriteTimeStamp(stamp, &gClockAndTouch->mDate, &gClockAndTouch->mTime);
 }
 

@@ -388,13 +388,13 @@ void UpdateDogState92(struct DogObject *dog) {
             case 4:
                 kindOnState4 = dog->mConditionKind;
                 if (kindOnState4 != 5 && kindOnState4 != 4) {
-                    dog->mUnk_948 = 1;
+                    dog->mItemGripFlags = 1;
                 }
                 break;
             case 7:
                 kindOnState7 = dog->mConditionKind;
                 if (kindOnState7 != 5 && kindOnState7 != 4) {
-                    dog->mUnk_948 = 8;
+                    dog->mItemGripFlags = 8;
                 }
                 break;
         }
@@ -468,13 +468,13 @@ void UpdateDogState143(struct DogObject *dog) {
             case 4:
                 kindOnState4 = dog->mConditionKind;
                 if (kindOnState4 != 5 && kindOnState4 != 4) {
-                    dog->mUnk_948 = 1;
+                    dog->mItemGripFlags = 1;
                 }
                 break;
             case 7:
                 kindOnState7 = dog->mConditionKind;
                 if (kindOnState7 != 5 && kindOnState7 != 4) {
-                    dog->mUnk_948 = 8;
+                    dog->mItemGripFlags = 8;
                 }
                 break;
         }
@@ -519,13 +519,13 @@ void UpdateDogState144(struct DogObject *dog) {
             case 4:
                 kindOnState4 = dog->mConditionKind;
                 if (kindOnState4 != 5 && kindOnState4 != 4) {
-                    dog->mUnk_948 = 1;
+                    dog->mItemGripFlags = 1;
                 }
                 break;
             case 7:
                 kindOnState7 = dog->mConditionKind;
                 if (kindOnState7 != 5 && kindOnState7 != 4) {
-                    dog->mUnk_948 = 8;
+                    dog->mItemGripFlags = 8;
                 }
                 break;
         }
@@ -570,13 +570,13 @@ void UpdateDogState145(struct DogObject *dog) {
             case 4:
                 kindOnState4 = dog->mConditionKind;
                 if (kindOnState4 != 5 && kindOnState4 != 4) {
-                    dog->mUnk_948 = 1;
+                    dog->mItemGripFlags = 1;
                 }
                 break;
             case 7:
                 kindOnState7 = dog->mConditionKind;
                 if (kindOnState7 != 5 && kindOnState7 != 4) {
-                    dog->mUnk_948 = 8;
+                    dog->mItemGripFlags = 8;
                 }
                 break;
         }
@@ -621,13 +621,13 @@ void UpdateDogState146(struct DogObject *dog) {
             case 4:
                 kindOnState4 = dog->mConditionKind;
                 if (kindOnState4 != 5 && kindOnState4 != 4) {
-                    dog->mUnk_948 = 1;
+                    dog->mItemGripFlags = 1;
                 }
                 break;
             case 7:
                 kindOnState7 = dog->mConditionKind;
                 if (kindOnState7 != 5 && kindOnState7 != 4) {
-                    dog->mUnk_948 = 8;
+                    dog->mItemGripFlags = 8;
                 }
                 break;
         }
@@ -672,13 +672,13 @@ void UpdateDogState147(struct DogObject *dog) {
             case 4:
                 kindOnState4 = dog->mConditionKind;
                 if (kindOnState4 != 5 && kindOnState4 != 4) {
-                    dog->mUnk_948 = 1;
+                    dog->mItemGripFlags = 1;
                 }
                 break;
             case 7:
                 kindOnState7 = dog->mConditionKind;
                 if (kindOnState7 != 5 && kindOnState7 != 4) {
-                    dog->mUnk_948 = 8;
+                    dog->mItemGripFlags = 8;
                 }
                 break;
         }
@@ -723,13 +723,13 @@ void UpdateDogState148(struct DogObject *dog) {
             case 4:
                 kindOnState4 = dog->mConditionKind;
                 if (kindOnState4 != 5 && kindOnState4 != 4) {
-                    dog->mUnk_948 = 1;
+                    dog->mItemGripFlags = 1;
                 }
                 break;
             case 7:
                 kindOnState7 = dog->mConditionKind;
                 if (kindOnState7 != 5 && kindOnState7 != 4) {
-                    dog->mUnk_948 = 8;
+                    dog->mItemGripFlags = 8;
                 }
                 break;
         }
@@ -1129,7 +1129,7 @@ void UpdateDogState598And599(void *object, BOOL setsState597) {
     if (PickRandomBelow_inline(0x1f4) == 0) {
         mode = gFieldSetup->mUnk_00;
         if (mode == 0xc || mode == 0x8003) {
-            pick = PickRandomBelow_inline(gMapToolData->mUnk_20[11].mCount);
+            pick = PickRandomBelow_inline(gMapToolData->mEntryGroups[11].mCount);
             target = GetMapToolEntry(0xb, pick);
             if (target != NULL) {
                 dog->mMoveTargetPos = target->mUnk_08;
@@ -1225,13 +1225,13 @@ BOOL TryDogHeldItemEvent(struct DogObject *dog) {
             case 4:
                 kindOnState4 = dog->mConditionKind;
                 if (kindOnState4 != 5 && kindOnState4 != 4) {
-                    dog->mUnk_948 = 1;
+                    dog->mItemGripFlags = 1;
                 }
                 break;
             case 7:
                 kindOnState7 = dog->mConditionKind;
                 if (kindOnState7 != 5 && kindOnState7 != 4) {
-                    dog->mUnk_948 = 8;
+                    dog->mItemGripFlags = 8;
                 }
                 break;
         }
@@ -1265,13 +1265,13 @@ void UpdateDogState600(struct DogObject *dog) {
             case 4:
                 kindOnState4 = dog->mConditionKind;
                 if (kindOnState4 != 5 && kindOnState4 != 4) {
-                    dog->mUnk_948 = 1;
+                    dog->mItemGripFlags = 1;
                 }
                 break;
             case 7:
                 kindOnState7 = dog->mConditionKind;
                 if (kindOnState7 != 5 && kindOnState7 != 4) {
-                    dog->mUnk_948 = 8;
+                    dog->mItemGripFlags = 8;
                 }
                 break;
         }
@@ -1313,13 +1313,13 @@ void UpdateDogState601(struct DogObject *dog) {
             case 4:
                 kindOnState4 = dog->mConditionKind;
                 if (kindOnState4 != 5 && kindOnState4 != 4) {
-                    dog->mUnk_948 = 1;
+                    dog->mItemGripFlags = 1;
                 }
                 break;
             case 7:
                 kindOnState7 = dog->mConditionKind;
                 if (kindOnState7 != 5 && kindOnState7 != 4) {
-                    dog->mUnk_948 = 8;
+                    dog->mItemGripFlags = 8;
                 }
                 break;
         }
@@ -1361,13 +1361,13 @@ void UpdateDogState602(struct DogObject *dog) {
             case 4:
                 kindOnState4 = dog->mConditionKind;
                 if (kindOnState4 != 5 && kindOnState4 != 4) {
-                    dog->mUnk_948 = 1;
+                    dog->mItemGripFlags = 1;
                 }
                 break;
             case 7:
                 kindOnState7 = dog->mConditionKind;
                 if (kindOnState7 != 5 && kindOnState7 != 4) {
-                    dog->mUnk_948 = 8;
+                    dog->mItemGripFlags = 8;
                 }
                 break;
         }
@@ -1409,13 +1409,13 @@ void UpdateDogState603(struct DogObject *dog) {
             case 4:
                 kindOnState4 = dog->mConditionKind;
                 if (kindOnState4 != 5 && kindOnState4 != 4) {
-                    dog->mUnk_948 = 1;
+                    dog->mItemGripFlags = 1;
                 }
                 break;
             case 7:
                 kindOnState7 = dog->mConditionKind;
                 if (kindOnState7 != 5 && kindOnState7 != 4) {
-                    dog->mUnk_948 = 8;
+                    dog->mItemGripFlags = 8;
                 }
                 break;
         }
@@ -1523,13 +1523,13 @@ void UpdateDogState606(struct DogObject *dog) {
             case 4:
                 kindOnState4 = dog->mConditionKind;
                 if (kindOnState4 != 5 && kindOnState4 != 4) {
-                    dog->mUnk_948 = 1;
+                    dog->mItemGripFlags = 1;
                 }
                 break;
             case 7:
                 kindOnState7 = dog->mConditionKind;
                 if (kindOnState7 != 5 && kindOnState7 != 4) {
-                    dog->mUnk_948 = 8;
+                    dog->mItemGripFlags = 8;
                 }
                 break;
         }
@@ -1857,13 +1857,13 @@ void UpdateDogState1038(struct DogObject *dog) {
             case 4:
                 kindOnState4 = dog->mConditionKind;
                 if (kindOnState4 != 5 && kindOnState4 != 4) {
-                    dog->mUnk_948 = 1;
+                    dog->mItemGripFlags = 1;
                 }
                 break;
             case 7:
                 kindOnState7 = dog->mConditionKind;
                 if (kindOnState7 != 5 && kindOnState7 != 4) {
-                    dog->mUnk_948 = 8;
+                    dog->mItemGripFlags = 8;
                 }
                 break;
         }
@@ -1899,13 +1899,13 @@ void UpdateDogState1039(struct DogObject *dog) {
             case 4:
                 kindOnState4 = dog->mConditionKind;
                 if (kindOnState4 != 5 && kindOnState4 != 4) {
-                    dog->mUnk_948 = 1;
+                    dog->mItemGripFlags = 1;
                 }
                 break;
             case 7:
                 kindOnState7 = dog->mConditionKind;
                 if (kindOnState7 != 5 && kindOnState7 != 4) {
-                    dog->mUnk_948 = 8;
+                    dog->mItemGripFlags = 8;
                 }
                 break;
         }
@@ -2013,7 +2013,7 @@ void UpdateDogState1042(struct DogObject *dog) {
 void UpdateDogState1131(struct DogObject *dog) {
     s16 i;
 
-    for (i = 0; i < gMapToolData->mUnk_20[11].mCount; i++) {
+    for (i = 0; i < gMapToolData->mEntryGroups[11].mCount; i++) {
         if (GetMapToolEntry(0xb, i) != NULL) {
             SetDogTarget(dog, (s16) (i + 0xd));
             if (PickRandomBelow_inline(5) == 0) {
@@ -2216,7 +2216,7 @@ void UpdateDogState1143(struct DogObject *dog) {
 void UpdateDogState1144(struct DogObject *dog) {
     BOOL isPathDone;
     struct Unkov006_0215e870 *entry;
-    struct Unk0214da7c *mapData;
+    struct MapToolData *mapData;
     struct MapToolPath *path;
     struct MapToolPoint *point;
     s32 easeRate;
@@ -2232,8 +2232,8 @@ void UpdateDogState1144(struct DogObject *dog) {
     entry = GetMapToolEntry(0xd, isPathDone);
     if (entry) {
         mapData = gMapToolData;
-        path = &mapData->mUnk_18[(s16) entry->mUnk_20];
-        if (path && (point = &mapData->mUnk_1c[(s16) (path->mFirstPointIndex + dog->mStep)])) {
+        path = &mapData->mPaths[(s16) entry->mUnk_20];
+        if (path && (point = &mapData->mPathPoints[(s16) (path->mFirstPointIndex + dog->mStep)])) {
             easeRate = dog->mStateValue + 0x20;
             dog->mStateValue = easeRate;
             height = dog->mFloorHeight;
@@ -2252,7 +2252,7 @@ void UpdateDogState1144(struct DogObject *dog) {
                         viewPart = &GetFieldCamera()->mDogCamera;
                         viewPart->mIsHeld = 1;
                         RequestCameraView(0xf, dog->mDogIndex);
-                        dog->mUnk_b5 |= 1;
+                        dog->mAbsentFlags |= 1;
                         break;
                     case 2:
                         RequestCameraView(1, -1);
@@ -2285,7 +2285,7 @@ void UpdateDogState1144(struct DogObject *dog) {
 void UpdateDogState1145(struct DogObject *dog) {
     BOOL isPathDone;
     struct Unkov006_0215e870 *entry;
-    struct Unk0214da7c *mapData;
+    struct MapToolData *mapData;
     struct MapToolPath *path;
     struct MapToolPoint *point;
     s32 easeRate;
@@ -2304,8 +2304,8 @@ void UpdateDogState1145(struct DogObject *dog) {
     entry = GetMapToolEntry(0xc, isPathDone);
     if (entry) {
         mapData = gMapToolData;
-        path = &mapData->mUnk_18[(s16) entry->mUnk_20];
-        if (path && (point = &mapData->mUnk_1c[(s16) (path->mFirstPointIndex + dog->mStep)])) {
+        path = &mapData->mPaths[(s16) entry->mUnk_20];
+        if (path && (point = &mapData->mPathPoints[(s16) (path->mFirstPointIndex + dog->mStep)])) {
             easeRate = dog->mStateValue + 0x20;
             dog->mStateValue = easeRate;
             height = dog->mFloorHeight;
@@ -2338,7 +2338,7 @@ void UpdateDogState1145(struct DogObject *dog) {
         return;
     }
     dog->mFloorHeight = 0;
-    dog->mUnk_b5 &= ~1;
+    dog->mAbsentFlags &= ~1;
     dog->mCollisionMask |= 0x10;
     ClearDogAction(dog);
     for (i = 0; i < 3; i++) {
@@ -2351,9 +2351,9 @@ void UpdateDogState1145(struct DogObject *dog) {
         SetDogState(dog, 0x47b);
         return;
     }
-    dogFlags = &dog->mUnk_b5;
-    *dogFlags = dog->mUnk_b5 & ~2;
-    *dogFlags = dog->mUnk_b5 & ~4;
+    dogFlags = &dog->mAbsentFlags;
+    *dogFlags = dog->mAbsentFlags & ~2;
+    *dogFlags = dog->mAbsentFlags & ~4;
     ClearBringingDog(dog->mDogIndex);
     RequestCameraView(1, -1);
     viewPartAfter = &GetFieldCamera()->mDogCamera;
@@ -2380,9 +2380,9 @@ BOOL IsDogAtMoveTarget(struct DogObject *dog) {
     targetZ = dog->mMoveTargetPos.z;
     targetX = dog->mMoveTargetPos.x;
     fromPosX = targetX - dog->mPos.x;
-    fromPointX = targetX - dog->mUnk_2e8.x;
+    fromPointX = targetX - dog->mMouthPos.x;
     fromPosZ = targetZ - dog->mPos.z;
-    fromPointZ = targetZ - dog->mUnk_2e8.z;
+    fromPointZ = targetZ - dog->mMouthPos.z;
     isAtTarget = FALSE;
     if (MUL_FIXED12_ROUNDED_S64(fromPosX, fromPointX) + MUL_FIXED12_ROUNDED_S64(fromPosZ, fromPointZ) <= 0) {
         isAtTarget = TRUE;
@@ -2402,8 +2402,8 @@ BOOL IsDogNearMoveTarget(struct DogObject *dog) {
 
     toTargetX = dog->mMoveTargetPos.x - dog->mPos.x;
     toTargetZ = dog->mMoveTargetPos.z - dog->mPos.z;
-    gapX = GetGapPastReach(dog->mMoveTargetPos.x, dog->mUnk_2e8.x, dog->mFrontAxis.x, GetDogScale(dog) >> 1);
-    gapZ = GetGapPastReach(dog->mMoveTargetPos.z, dog->mUnk_2e8.z, dog->mFrontAxis.z, GetDogScale(dog) >> 1);
+    gapX = GetGapPastReach(dog->mMoveTargetPos.x, dog->mMouthPos.x, dog->mFrontAxis.x, GetDogScale(dog) >> 1);
+    gapZ = GetGapPastReach(dog->mMoveTargetPos.z, dog->mMouthPos.z, dog->mFrontAxis.z, GetDogScale(dog) >> 1);
     return MUL_FIXED12_ROUNDED_S64(toTargetX, gapX) + MUL_FIXED12_ROUNDED_S64(toTargetZ, gapZ) <= 0;
 }
 
@@ -2540,12 +2540,12 @@ void UpdateDogState1150(struct DogObject *dog) {
     if (IsDogDoingTrick(dog, 0x46) != 0) {
         ClearDogAction(dog);
     }
-    dogFlags = &dog->mUnk_b5;
+    dogFlags = &dog->mAbsentFlags;
     if (dog->mPendingEventKind == 0x25) {
         dog->mPendingEventKind = 0;
     }
-    *dogFlags = dog->mUnk_b5 & ~2;
-    *dogFlags = dog->mUnk_b5 & ~4;
+    *dogFlags = dog->mAbsentFlags & ~2;
+    *dogFlags = dog->mAbsentFlags & ~4;
     PickDogConditionStateForMode(dog);
 }
 
@@ -2629,33 +2629,33 @@ void func_0200c564(struct DogObject *dog, Vec3 *target) {
 }
 
 void SetMapToolData(void *data) {
-    struct Unk0214da7c *toolData;
+    struct MapToolData *toolData;
 
     gMapToolData = data;
     if (data == NULL) {
         return;
     }
     toolData = data;
-    if (toolData->mUnk_14 != NULL && (u32) toolData->mUnk_14 < 0x80000000) {
-        toolData->mUnk_14 = toolData->mUnk_14 + (s32) toolData;
+    if (toolData->mEntries != NULL && (u32) toolData->mEntries < 0x80000000) {
+        toolData->mEntries = toolData->mEntries + (s32) toolData;
     }
-    if (gMapToolData->mUnk_18 != NULL && (u32) gMapToolData->mUnk_18 < 0x80000000) {
-        gMapToolData->mUnk_18 = (struct MapToolPath *) ((u8 *) gMapToolData->mUnk_18 + (s32) gMapToolData);
+    if (gMapToolData->mPaths != NULL && (u32) gMapToolData->mPaths < 0x80000000) {
+        gMapToolData->mPaths = (struct MapToolPath *) ((u8 *) gMapToolData->mPaths + (s32) gMapToolData);
     }
-    if (gMapToolData->mUnk_1c != NULL && (u32) gMapToolData->mUnk_1c < 0x80000000) {
-        gMapToolData->mUnk_1c = (struct MapToolPoint *) ((u8 *) gMapToolData->mUnk_1c + (s32) gMapToolData);
+    if (gMapToolData->mPathPoints != NULL && (u32) gMapToolData->mPathPoints < 0x80000000) {
+        gMapToolData->mPathPoints = (struct MapToolPoint *) ((u8 *) gMapToolData->mPathPoints + (s32) gMapToolData);
     }
-    if (gMapToolData->mUnk_20 != NULL && (u32) gMapToolData->mUnk_20 < 0x80000000) {
-        gMapToolData->mUnk_20 = (struct MapToolGroup *) ((u8 *) gMapToolData->mUnk_20 + (s32) gMapToolData);
+    if (gMapToolData->mEntryGroups != NULL && (u32) gMapToolData->mEntryGroups < 0x80000000) {
+        gMapToolData->mEntryGroups = (struct MapToolGroup *) ((u8 *) gMapToolData->mEntryGroups + (s32) gMapToolData);
     }
 }
 
 void *GetMapToolEntry(s32 group, s32 index) {
 
-    if (index < 0 || index >= gMapToolData->mUnk_20[group].mCount) {
+    if (index < 0 || index >= gMapToolData->mEntryGroups[group].mCount) {
         return NULL;
     }
-    return gMapToolData->mUnk_14 + (index + gMapToolData->mUnk_20[group].mFirstIndex << 0x10 >> 0xa);
+    return gMapToolData->mEntries + (index + gMapToolData->mEntryGroups[group].mFirstIndex << 0x10 >> 0xa);
 }
 
 struct WanderPoint *CreateWanderPoint(NNSFndHeapHandle heap) {
@@ -3435,7 +3435,7 @@ void UpdateDogEmitters(struct DogObject *dog) {
                     SetEmitterPos(emitter, &dog->mWaistPos);
                     break;
                 case 3:
-                    SetEmitterPos(emitter, &dog->mUnk_2e8);
+                    SetEmitterPos(emitter, &dog->mMouthPos);
                     break;
                 case 4:
                     SetEmitterPos(emitter, &dog->mWaistTailOffsetPos[1]);
@@ -4274,7 +4274,7 @@ void SetupDog0FloorEmitter(struct Unk02081174 *emitter) {
     if (!emitter) {
         return;
     }
-    floorPos = dog->mUnk_2e8;
+    floorPos = dog->mMouthPos;
     floorPos.y = 0;
     emitter->mUnk_20.x = floorPos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
     emitter->mUnk_20.y = floorPos.y + emitter->mUnk_18->mHeader->mPositionOffset.y;
@@ -4292,7 +4292,7 @@ void SetupDog1FloorEmitter(struct Unk02081174 *emitter) {
     if (!emitter) {
         return;
     }
-    floorPos = dog->mUnk_2e8;
+    floorPos = dog->mMouthPos;
     floorPos.y = 0;
     emitter->mUnk_20.x = floorPos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
     emitter->mUnk_20.y = floorPos.y + emitter->mUnk_18->mHeader->mPositionOffset.y;
@@ -4310,7 +4310,7 @@ void SetupDog2FloorEmitter(struct Unk02081174 *emitter) {
     if (!emitter) {
         return;
     }
-    floorPos = dog->mUnk_2e8;
+    floorPos = dog->mMouthPos;
     floorPos.y = 0;
     emitter->mUnk_20.x = floorPos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
     emitter->mUnk_20.y = floorPos.y + emitter->mUnk_18->mHeader->mPositionOffset.y;

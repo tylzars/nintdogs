@@ -43,15 +43,15 @@ static inline void SetStampClockOffset(struct OptionSettings *record, s64 clockV
     mask = func_020d1bd4_enum;
     low = (s32) clockValue & mask;
     high = (s32) (clockValue >> 32) & mask;
-    record->mTimeStamp.mUnk_00 = low;
-    record->mTimeStamp.mUnk_04 = high;
+    record->mTimeStamp.mClockOffsetLow = low;
+    record->mTimeStamp.mClockOffsetHigh = high;
 }
 
 static inline void InitStampClockOffset(struct OptionSettings *record, s64 clockValue) {
     s64 mask = -1;
 
-    record->mTimeStamp.mUnk_00 = clockValue & mask;
-    record->mTimeStamp.mUnk_04 = (clockValue >> 32) & mask;
+    record->mTimeStamp.mClockOffsetLow = clockValue & mask;
+    record->mTimeStamp.mClockOffsetHigh = (clockValue >> 32) & mask;
 }
 
 static inline void AddSaveEntry(s32 offset, void *data, void *mirrorData, s32 size, s32 hasChecksum) {
@@ -167,13 +167,13 @@ void ResetSaveEntryData(struct SaveArea *block, s32 index) {
             clockValue = GetClockOffset();
             OS_GetOwnerInfo(&ownerInfo);
             InitStampClockOffset(ownerStatus, clockValue);
-            OS_GetMacAddress(ownerStatus->mTimeStamp.mUnk_08);
-            ownerStatus->mTimeStamp.mUnk_0e = time.mSecond;
-            ownerStatus->mTimeStamp.mUnk_0f = time.mMinute;
-            ownerStatus->mTimeStamp.mUnk_10 = time.mHour;
-            ownerStatus->mTimeStamp.mUnk_11 = date.mDay;
-            ownerStatus->mTimeStamp.mUnk_12 = date.mMonth;
-            ownerStatus->mTimeStamp.mUnk_13 = date.mYear;
+            OS_GetMacAddress(ownerStatus->mTimeStamp.mMacAddress);
+            ownerStatus->mTimeStamp.mSecond = time.mSecond;
+            ownerStatus->mTimeStamp.mMinute = time.mMinute;
+            ownerStatus->mTimeStamp.mHour = time.mHour;
+            ownerStatus->mTimeStamp.mDay = date.mDay;
+            ownerStatus->mTimeStamp.mMonth = date.mMonth;
+            ownerStatus->mTimeStamp.mYear = date.mYear;
             ownerStatus->mMoney = data_021314ec;
             startId = data_021314e0;
             ownerStatus->mInterior = startId;
@@ -294,13 +294,13 @@ void WriteSaveEntryFooterEx(s32 kind, s32 blockIndex, s32 entryIndex, s32 isVali
         clockValue = GetClockOffset();
         OS_GetOwnerInfo(&ownerInfo);
         SetStampClockOffset(ownerStatus, clockValue);
-        OS_GetMacAddress(ownerStatus->mTimeStamp.mUnk_08);
-        ownerStatus->mTimeStamp.mUnk_0e = time->mSecond;
-        ownerStatus->mTimeStamp.mUnk_0f = time->mMinute;
-        ownerStatus->mTimeStamp.mUnk_10 = system->mTime.mHour;
-        ownerStatus->mTimeStamp.mUnk_11 = date->mDay;
-        ownerStatus->mTimeStamp.mUnk_12 = date->mMonth;
-        ownerStatus->mTimeStamp.mUnk_13 = system->mDate.mYear;
+        OS_GetMacAddress(ownerStatus->mTimeStamp.mMacAddress);
+        ownerStatus->mTimeStamp.mSecond = time->mSecond;
+        ownerStatus->mTimeStamp.mMinute = time->mMinute;
+        ownerStatus->mTimeStamp.mHour = system->mTime.mHour;
+        ownerStatus->mTimeStamp.mDay = date->mDay;
+        ownerStatus->mTimeStamp.mMonth = date->mMonth;
+        ownerStatus->mTimeStamp.mYear = system->mDate.mYear;
         registry->mDirtyFlags |= 1;
     }
     block = GetSaveBlock(kind, blockIndex);

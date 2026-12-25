@@ -101,7 +101,7 @@ void SetBestContestRecord(struct DogSaveData *dog, s32 contest, s32 contestClass
     record->mTime = time;
 }
 
-s32 IsTimeStampValid(struct Unk020cd6bc *stamp) {
+s32 IsTimeStampValid(struct TimeStamp *stamp) {
     BOOL valid;
     s16 i;
     struct RTCDate date;
@@ -109,42 +109,42 @@ s32 IsTimeStampValid(struct Unk020cd6bc *stamp) {
 
     valid = FALSE;
     for (i = 0; i < 6; i++) {
-        if (stamp->mUnk_08[i] != 0) {
+        if (stamp->mMacAddress[i] != 0) {
             valid = TRUE;
             break;
         }
     }
     if (valid != 0) {
-        date.mYear = stamp->mUnk_13;
-        date.mMonth = stamp->mUnk_12;
-        date.mDay = stamp->mUnk_11;
+        date.mYear = stamp->mYear;
+        date.mMonth = stamp->mMonth;
+        date.mDay = stamp->mDay;
         date.mWeek = 0;
-        time.mHour = stamp->mUnk_10;
-        time.mMinute = stamp->mUnk_0f;
-        time.mSecond = stamp->mUnk_0e;
+        time.mHour = stamp->mHour;
+        time.mMinute = stamp->mMinute;
+        time.mSecond = stamp->mSecond;
         valid = IsRtcDateValid(&date) != 0 && IsRtcTimeValid(&time) != 0;
     }
     return valid;
 }
 
-static inline void FillTimeStamp(struct Unk020cd6bc *stamp, struct RTCDate *date, struct RTCTime *time) {
+static inline void FillTimeStamp(struct TimeStamp *stamp, struct RTCDate *date, struct RTCTime *time) {
     s64 clockOffset;
     OwnerInfo owner;
 
     clockOffset = GetClockOffset();
     OS_GetOwnerInfo(&owner);
-    stamp->mUnk_00 = clockOffset & 0xffffffff;
-    stamp->mUnk_04 = (clockOffset >> 32) & 0xffffffff;
-    OS_GetMacAddress(stamp->mUnk_08);
-    stamp->mUnk_0e = time->mSecond;
-    stamp->mUnk_0f = time->mMinute;
-    stamp->mUnk_10 = time->mHour;
-    stamp->mUnk_11 = date->mDay;
-    stamp->mUnk_12 = date->mMonth;
-    stamp->mUnk_13 = date->mYear;
+    stamp->mClockOffsetLow = clockOffset & 0xffffffff;
+    stamp->mClockOffsetHigh = (clockOffset >> 32) & 0xffffffff;
+    OS_GetMacAddress(stamp->mMacAddress);
+    stamp->mSecond = time->mSecond;
+    stamp->mMinute = time->mMinute;
+    stamp->mHour = time->mHour;
+    stamp->mDay = date->mDay;
+    stamp->mMonth = date->mMonth;
+    stamp->mYear = date->mYear;
 }
 
-void WriteTimeStamp(struct Unk020cd6bc *stamp, struct RTCDate *date, struct RTCTime *time) {
+void WriteTimeStamp(struct TimeStamp *stamp, struct RTCDate *date, struct RTCTime *time) {
     FillTimeStamp(stamp, date, time);
 }
 
@@ -261,7 +261,7 @@ static inline s64 ComputeSecondsBetween(struct RTCDate *fromDate, struct RTCTime
 }
 
 // Rewrites the stamp when it came from another console or no time has passed.
-s64 MeasureSecondsSinceStamp(struct Unk020cd6bc *stamp, struct RTCDate *date, struct RTCTime *time) {
+s64 MeasureSecondsSinceStamp(struct TimeStamp *stamp, struct RTCDate *date, struct RTCTime *time) {
     BOOL sameConsole;
     s16 i;
     s64 clockOffset;
@@ -275,20 +275,20 @@ s64 MeasureSecondsSinceStamp(struct Unk020cd6bc *stamp, struct RTCDate *date, st
     OS_GetMacAddress(mac);
     sameConsole = TRUE;
     for (i = 0; i < 6; i++) {
-        if (mac[i] != stamp->mUnk_08[i]) {
+        if (mac[i] != stamp->mMacAddress[i]) {
             sameConsole = FALSE;
             break;
         }
     }
     if (sameConsole != 0) {
         clockOffset = GetClockOffset();
-        stampOffset = (s64) stamp->mUnk_04 << 32 | (u32) stamp->mUnk_00;
-        stampDate.mYear = stamp->mUnk_13;
-        stampDate.mMonth = stamp->mUnk_12;
-        stampDate.mDay = stamp->mUnk_11;
-        stampTime.mHour = stamp->mUnk_10;
-        stampTime.mMinute = stamp->mUnk_0f;
-        stampTime.mSecond = stamp->mUnk_0e;
+        stampOffset = (s64) stamp->mClockOffsetHigh << 32 | (u32) stamp->mClockOffsetLow;
+        stampDate.mYear = stamp->mYear;
+        stampDate.mMonth = stamp->mMonth;
+        stampDate.mDay = stamp->mDay;
+        stampTime.mHour = stamp->mHour;
+        stampTime.mMinute = stamp->mMinute;
+        stampTime.mSecond = stamp->mSecond;
         if (clockOffset == stampOffset) {
             seconds = ComputeSecondsBetween(&stampDate, &stampTime, date, time);
         } else {

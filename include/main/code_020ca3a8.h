@@ -9,10 +9,10 @@
 struct TextAnchor;
 struct TagResult;
 struct ObjectNode;
-struct Unk0210efa4B;
+struct Model;
 struct NsbcaAnim;
 struct ModelObject;
-struct Unk020c93d4;
+struct MatAnim;
 struct Camera;
 struct GroupNode;
 struct ModelRes;

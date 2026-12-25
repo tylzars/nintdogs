@@ -64,7 +64,7 @@ BOOL IsDogDoingTrick(struct DogObject *dog, s32 trickId);
 s32 GetDogLessonTrickId(struct DogObject *dog, s32 matchPattern);
 s32 GetLearnedPatternTrickMask(struct DogObject *dog);
 
-struct Unk020d0668;
+struct DateTimeStamp;
 
 void AddDogTrickRecord(struct DogObject *dog);
 void RefreshTrickVoiceMasks(struct DogObject *dog);
@@ -182,7 +182,7 @@ void func_02026bdc(struct DogObject *dog);
 #include "matrix_4x3_basic_2.h"
 
 struct NsbcaAnim;
-struct Unk020c93d4;
+struct MatAnim;
 struct DogSoundEmitter;
 struct ItemObject;
 struct Unk021390a8;
@@ -1623,7 +1623,7 @@ void ApplyFieldExitStats(struct DogObject *dog);
 void ApplyCompeExitStats(struct DogObject *dog);
 
 struct Unk020aaa80B;
-struct Unk0210efa4B;
+struct Model;
 
 struct Unk020aaa80B {
     /* 00 */ s32 pad_00[2];

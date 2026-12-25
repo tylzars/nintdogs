@@ -12,7 +12,7 @@ struct View3dParams;
 struct ObjectNode;
 struct PolygonIdRangeTable;
 struct PolygonIdRange;
-struct Unk020c93d4;
+struct MatAnim;
 struct NsbcaAnim;
 struct ModelRes;
 struct View3d;

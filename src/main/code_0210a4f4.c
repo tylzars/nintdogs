@@ -430,7 +430,7 @@ u16 *GetNpcMessageTagText(s32 tagId, s32 tagIndex) {
     u16 *text;
     u32 v14;
     struct Unk02159e7cB *info;
-    struct Unk020d9938C *entry;
+    struct FieldDogSlot *entry;
     s32 flaggedIndex;
     s16 i;
     s32 flags;
@@ -447,7 +447,7 @@ u16 *GetNpcMessageTagText(s32 tagId, s32 tagIndex) {
     entry = info->mUnk_20;
     flaggedIndex = -1;
     for (i = 0; i < 3; i++) {
-        flags = entry->mUnk_00;
+        flags = entry->mFlags;
         if ((flags & 1) != 0 && (flags & 2) != 0) {
             flaggedIndex = i;
             break;

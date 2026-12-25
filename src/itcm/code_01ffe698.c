@@ -14,7 +14,7 @@
 const u8 gPivotElementIndices[9][4] = {{4, 5, 7, 8}, {3, 5, 6, 8}, {3, 4, 6, 7}, {1, 2, 7, 8}, {0, 2, 6, 8},
                                        {0, 1, 6, 7}, {1, 2, 4, 5}, {0, 2, 3, 5}, {0, 1, 3, 4}};
 
-static inline struct Unk020ca148 *GetJointEntry_inline(struct Unk020ca148 *entries, s32 index) {
+static inline struct ModelNode *GetJointEntry_inline(struct ModelNode *entries, s32 index) {
     return &entries[(s16) index];
 }
 
@@ -48,7 +48,7 @@ void ProcessNodeDescCommand(NNSG3dRS *renderState, u32 option) {
     s32 second;
     s32 pivotValue;
     s32 lastElement;
-    struct Unk020ca148 *joint;
+    struct ModelNode *joint;
     MtxFx43 *clipMtx;
     NNSG3dResNodeData *nodeData;
     s32 skipArg;
@@ -170,7 +170,7 @@ void ProcessNodeDescCommand(NNSG3dRS *renderState, u32 option) {
         renderState->mFuncJntMtx(renderState->mJntAnmResult);
     }
     renderState->mJntAnmResult = NULL;
-    joint = GetJointEntry_inline(data_027c0b64->mModel->mUnk_5c, renderState->mC[1]);
+    joint = GetJointEntry_inline(data_027c0b64->mModel->mNodes, renderState->mC[1]);
     if (joint->mUnk_08 != NULL) {
         clipMtx = &gJointMtxPacket[0].mMtx;
         NNS_G3dGeFlushBuffer();

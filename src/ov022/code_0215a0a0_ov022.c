@@ -76,7 +76,7 @@ void UpdateRoadViewerDog(void *dog) {
 }
 
 void UpdateRoadViewerRoad(struct ModelObject *road) {
-    road->mNsbtaAnims->mUnk_00.mUnk_08 = *(&gRoadViewerTexAnimPerFrame);
+    road->mNsbtaAnims->mPlayMode.mUnk_08 = *(&gRoadViewerTexAnimPerFrame);
     UpdateModelAnims(road);
 }
 
@@ -120,7 +120,7 @@ struct View3d *CreateRoadViewerView3d(NNSFndHeapHandle heap) {
     void *newView;
     struct GroupNode *groupNode;
     struct ModelObject *road;
-    struct Unk020c93d4 *texAnim;
+    struct MatAnim *texAnim;
     s16 i;
     struct ModelObject *block;
     struct ModelObject *dog;
@@ -148,8 +148,8 @@ struct View3d *CreateRoadViewerView3d(NNSFndHeapHandle heap) {
     CreateModelNsbtaAnims(road, heap, 1);
     texAnim = road->mNsbtaAnims;
     SetMatAnim(texAnim, LoadFirstFileEntry(heap, "/Field/RD_road_a.nsbta"));
-    texAnim->mUnk_00.mUnk_08 = gRoadViewerTexAnimPerFrame;
-    texAnim->mUnk_00.mUnk_00 = 0;
+    texAnim->mPlayMode.mUnk_08 = gRoadViewerTexAnimPerFrame;
+    texAnim->mPlayMode.mPlayMode = 0;
     AddChildNode(groupNode, &road->mNode);
     i = 0;
     do {

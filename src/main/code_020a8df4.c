@@ -359,6 +359,6 @@ void StartItemGrip(struct ItemObject *item) {
     ConcatMtx43(&item->mMotion.mRotation.mRows[0].x, &item->mGripMtx, &item->mGripMtx);
     item->mHoldEaseTimer = ITEM_HOLD_EASE_FRAMES;
     item->mPrevUsedGrip = TRUE;
-    item->mUnk_17c = item->mMotion.mPos;
+    item->mPosCopy = item->mMotion.mPos;
     PlayItemSound(&item->mSound, 3);
 }

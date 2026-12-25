@@ -97,9 +97,9 @@ void InitWindUpToyItem(struct ItemObject *item, s32 *heap) {
     snprintf(path, 0x40, "%s:Toy_a_neji.nsbca", item->mArcName);
     toy->mNejiAnimRes = GetFileEntryByIndex(ArchiveFileGetAddress(path), 0);
     CreateModelNsbcaAnims(&item->mModelObject, heap, 2);
-    SetModelNodeAnim(
-        &item->mModelObject, 1,
-        (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gWindUpToyNejiName));
+    SetModelNodeAnim(&item->mModelObject, 1,
+                     (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mRenderObj.mResMdl->mNodeInfo,
+                                                      gWindUpToyNejiName));
     SetNsbcaAnim(item->mModelObject.mNsbcaAnims, toy->mWalkAnimRes);
     SetNsbcaAnim(item->mModelObject.mNsbcaAnims + 1, toy->mNejiAnimRes);
     toy->mWalkAnim = &item->mModelObject.mNsbcaAnims->mUnk_14;
@@ -273,7 +273,7 @@ void TurnWindUpToyByTouch(struct ItemObject *item) {
     Vec3 side;
 
     toy = item->mWork;
-    GetFieldControl(item->mStatus.mUnk_10);
+    GetFieldControl(item->mStatus.mControlIndex);
     input = data_02159e94;
     if ((input->mTouch.mFlags & 1) == 0) {
         return;
@@ -347,7 +347,7 @@ void UpdateDraggedWindUpToy(struct ItemObject *item) {
     Vec3 heldPos;
     MtxFx43 rotMtx;
 
-    control = GetFieldControl(item->mStatus.mUnk_10);
+    control = GetFieldControl(item->mStatus.mControlIndex);
     toy = item->mWork;
     ratio = 0x1000;
     if (control == NULL) {
@@ -373,7 +373,7 @@ void UpdateDraggedWindUpToy(struct ItemObject *item) {
         if ((penFlags & 1) != 0) {
             prevWindAmount = toy->mWindAmount;
             work = item->mWork;
-            GetFieldControl(item->mStatus.mUnk_10);
+            GetFieldControl(item->mStatus.mControlIndex);
             input = data_02159e94;
             penDeltaX = input->mTouchOffsetX;
             penDeltaY = input->mTouchOffsetY;
@@ -570,7 +570,7 @@ void UpdateWindUpToyState(struct ItemObject *item) {
     state = item->mStatus.mState;
     switch (state) {
         case 2:
-            control = GetFieldControl(item->mStatus.mUnk_10);
+            control = GetFieldControl(item->mStatus.mControlIndex);
             toy = item->mWork;
             GetItemPosAheadOfCamera(item, &item->mMotion.mPos);
             item->mMotion.mPos.y += 0xfffffccd;
@@ -579,7 +579,7 @@ void UpdateWindUpToyState(struct ItemObject *item) {
             if (control != NULL) {
                 RequestItemDrag(item);
                 work = item->mWork;
-                GetFieldControl(item->mStatus.mUnk_10);
+                GetFieldControl(item->mStatus.mControlIndex);
                 input = data_02159e94;
                 penDeltaX = input->mTouchOffsetX;
                 penDeltaY = input->mTouchOffsetY;

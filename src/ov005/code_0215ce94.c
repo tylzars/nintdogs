@@ -115,7 +115,7 @@ void UpdateDogState1126(struct DogObject *dog) {
     if (UpdateDogBrushFace(dog, 0x3c, 0xc, 0) == 0) {
         SetDogFaceForCondition0(dog);
     }
-    dog->mUnk_488++;
+    dog->mStateCounter++;
     if (dog->mCounters.mOffPointFrames > 0x14) {
         SetDogState(dog, 0x451);
         return;
@@ -200,7 +200,7 @@ void UpdateDogState1127(struct DogObject *dog) {
     if (UpdateDogBrushFace(dog, 0x3c, 0xc, 0) == 0) {
         SetDogFaceForCondition0(dog);
     }
-    dog->mUnk_488++;
+    dog->mStateCounter++;
     if (dog->mCounters.mOffPointFrames > 0x14) {
         SetDogState(dog, 0x451);
         return;

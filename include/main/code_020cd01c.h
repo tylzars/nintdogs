@@ -21,7 +21,7 @@
 #define CLOCK_BASE_YEAR 0x7d0
 // Breed of a dog slot that holds no dog.
 #define EMPTY_DOG_BREED 0xffff
-struct Unk020cd6bc;
+struct TimeStamp;
 struct RTCTime;
 struct ContestRecord;
 struct FriendSaveData;
@@ -59,7 +59,7 @@ struct VoiceSaveData {
 };
 
 struct OptionSettings {
-    /* 00 */ struct Unk020cd6bc mTimeStamp;
+    /* 00 */ struct TimeStamp mTimeStamp;
     /* 14 */ u8 pad_14[0x2];
     /* 16 */ s16 mPointsUnlockLevel;
     /* 18 */ s32 mMoney;
@@ -75,7 +75,7 @@ struct OptionSettings {
     /* 29 */ s8 mBacklightAutoOff;
     /* 2a */ s8 mHomeUnlockLevel;
     /* 2b */ u8 pad_2b[0x1];
-    /* 2c */ struct Unk020cd6bc mOrderStamp;
+    /* 2c */ struct TimeStamp mOrderStamp;
     /* 40 */ u8 pad_40[0x14];
 };
 
@@ -131,10 +131,10 @@ extern struct SaveData *gSaveData;
 extern struct RTCTime gBootTime;
 extern struct RTCDate gBootDate;
 
-s64 MeasureSecondsSinceStamp(struct Unk020cd6bc *stamp, struct RTCDate *date, struct RTCTime *time);
+s64 MeasureSecondsSinceStamp(struct TimeStamp *stamp, struct RTCDate *date, struct RTCTime *time);
 s32 ComputeDaysBetween(struct RTCDate *fromDate, struct RTCDate *toDate);
-void WriteTimeStamp(struct Unk020cd6bc *stamp, struct RTCDate *date, struct RTCTime *time);
-s32 IsTimeStampValid(struct Unk020cd6bc *stamp);
+void WriteTimeStamp(struct TimeStamp *stamp, struct RTCDate *date, struct RTCTime *time);
+s32 IsTimeStampValid(struct TimeStamp *stamp);
 void SetBestContestRecord(struct DogSaveData *dog, s32 contest, s32 contestClass, s32 place, s16 score, s16 time);
 s32 IsBetterContestResult(struct ContestRecord *record, s32 contest, s32 place, s32 score, s16 time);
 struct ContestRecord *GetContestRecord(s32 contest, s32 contestClass);

@@ -10,9 +10,9 @@
 #include "graphic_resource_unpack.h"
 #include "main/code_020c9720.h"
 
-struct Unk020c93d4;
+struct MatAnim;
 struct ModelRes;
-struct Unk0210efa4B;
+struct Model;
 struct Unkov005_02165fa4;
 
 struct Unkov005_02165fa4 {

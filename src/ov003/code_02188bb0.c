@@ -89,7 +89,7 @@ void UpdateDogUntouchedPose(struct DogObject *dog, s32 pose, s32 trickId, s32 tr
         SetDogNextAnim(dog, 3, (s16) (data_0213aa1c[dog->mSaveData->mBreed].mUnk_11 + 8));
         SetDogNextAnim(dog, 2, 0);
     }
-    (dog->mUnk_488)++;
+    (dog->mStateCounter)++;
     if (IsDogDoingTrick(dog, 1) != 0) {
         if (gFieldSetup->mUnk_00 != 0x11) {
             SetDogCommandedTrick(dog, FindDogTrickSlot(dog, (u16) (dog->mAction - 0xc), dog->mActionVariant));
@@ -244,11 +244,11 @@ void UpdateDogTouchedPose(struct DogObject *dog, s32 pose, s32 pressMask, Vec3 *
     }
     UpdateDogPoseFace(dog, pose);
     if (dog->mCounters.mOffPointFrames <= 2) {
-        dog->mUnk_b9 = 1;
+        dog->mCursorKind = 1;
     } else {
-        dog->mUnk_b9 = 0;
+        dog->mCursorKind = 0;
     }
-    dog->mUnk_488++;
+    dog->mStateCounter++;
     moveFrames = dog->mCounters.mTouchMoveLevel;
     if (pose == 1) {
         holdMask = 3;
@@ -292,7 +292,7 @@ void UpdateDogTouchedPose(struct DogObject *dog, s32 pose, s32 pressMask, Vec3 *
     if (func_0202df7c(dog) != 0) {
         isTimedOut = FALSE;
     } else {
-        poseFrames = dog->mUnk_488;
+        poseFrames = dog->mStateCounter;
         frameCounts = gDogTouchedPoseFrameCounts;
         condition = dog->mConditionKind;
         timeOut = frameCounts.mFrameCounts[dog->mKind];

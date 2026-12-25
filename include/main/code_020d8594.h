@@ -7,7 +7,7 @@
 
 struct FieldModel;
 struct GroupNode;
-struct Unk020d9938C;
+struct FieldDogSlot;
 struct NetPartnerData;
 struct Field;
 
@@ -25,7 +25,7 @@ s32 LookupTheaterFieldIndex(s32 dogClass);
 s32 LookupArenaFieldIndex(s32 dogClass);
 s32 LookupParkFieldIndex(s32 dogClass);
 void DrawFieldModel(struct FieldModel *model, s32 unused);
-void ResetFieldDogSlot(struct Unk020d9938C *slot);
+void ResetFieldDogSlot(struct FieldDogSlot *slot);
 s32 CountFieldDogs(void);
 void ClearFieldSetupPointer(void);
 s32 GetLastActivityDogSlot(void);

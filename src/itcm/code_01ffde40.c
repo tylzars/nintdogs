@@ -119,16 +119,16 @@ BOOL ComputeJointAnimResult(NNSG3dJntAnmResult *result, NNSG3dAnmObj *anmObj, s3
 }
 
 BOOL BlendJointAnim(NNSG3dJntAnmResult *result, NNSG3dAnmObj *anmObj, u32 jointIndex) {
-    struct Unk0210efa4B *model;
+    struct Model *model;
     struct NsbcaAnim *joint;
     s32 computed;
     MtxFx43 *keptMtx;
     s32 weight;
 
     model = data_027c0b64->mModel;
-    joint = model->mUnk_5c[(s16) jointIndex].mUnk_04;
+    joint = model->mNodes[(s16) jointIndex].mAnim;
     weight = joint->mBlendRatio;
-    keptMtx = &model->mUnk_60[jointIndex];
+    keptMtx = &model->mBlendMtxs[jointIndex];
     computed = ComputeJointAnimResult(result, anmObj, jointIndex);
     if (weight < 0x1000) {
         BlendPrevJointPose(keptMtx, result, result, weight);
@@ -144,9 +144,9 @@ void UpdateModelAnims(void *node) {
     s32 nsbtaIndex;
     s32 nsbmaIndex;
     struct ModelObject *object;
-    struct Unk020c93d4 *nsbtpAnim;
-    struct Unk020c93d4 *nsbtaAnim;
-    struct Unk020c93d4 *nsbmaAnim;
+    struct MatAnim *nsbtpAnim;
+    struct MatAnim *nsbtaAnim;
+    struct MatAnim *nsbmaAnim;
     struct NsbcaAnim *nsbcaAnim;
     s32 blending;
 
@@ -155,27 +155,27 @@ void UpdateModelAnims(void *node) {
     if (object->mNsbtpAnimCount > 0) {
         for (nsbtpIndex = 0; nsbtpIndex < object->mNsbtpAnimCount; nsbtpIndex++) {
             nsbtpAnim = &object->mNsbtpAnims[nsbtpIndex];
-            AdvanceAnimFrame(&nsbtpAnim->mUnk_00);
-            if (nsbtpAnim->mUnk_18 != NULL) {
-                nsbtpAnim->mUnk_18->mFrame = nsbtpAnim->mUnk_00.mFrameIndex;
+            AdvanceAnimFrame(&nsbtpAnim->mPlayMode);
+            if (nsbtpAnim->mAnmObj != NULL) {
+                nsbtpAnim->mAnmObj->mFrame = nsbtpAnim->mPlayMode.mFrameIndex;
             }
         }
     }
     if (object->mNsbtaAnimCount > 0) {
         for (nsbtaIndex = 0; nsbtaIndex < object->mNsbtaAnimCount; nsbtaIndex++) {
             nsbtaAnim = &object->mNsbtaAnims[nsbtaIndex];
-            AdvanceAnimFrame(&nsbtaAnim->mUnk_00);
-            if (nsbtaAnim->mUnk_18 != NULL) {
-                nsbtaAnim->mUnk_18->mFrame = nsbtaAnim->mUnk_00.mFrameIndex;
+            AdvanceAnimFrame(&nsbtaAnim->mPlayMode);
+            if (nsbtaAnim->mAnmObj != NULL) {
+                nsbtaAnim->mAnmObj->mFrame = nsbtaAnim->mPlayMode.mFrameIndex;
             }
         }
     }
     if (object->mNsbmaAnimCount > 0) {
         for (nsbmaIndex = 0; nsbmaIndex < object->mNsbmaAnimCount; nsbmaIndex++) {
             nsbmaAnim = &object->mNsbmaAnims[nsbmaIndex];
-            AdvanceAnimFrame(&nsbmaAnim->mUnk_00);
-            if (nsbmaAnim->mUnk_18 != NULL) {
-                nsbmaAnim->mUnk_18->mFrame = nsbmaAnim->mUnk_00.mFrameIndex;
+            AdvanceAnimFrame(&nsbmaAnim->mPlayMode);
+            if (nsbmaAnim->mAnmObj != NULL) {
+                nsbmaAnim->mAnmObj->mFrame = nsbmaAnim->mPlayMode.mFrameIndex;
             }
         }
     }
@@ -230,9 +230,9 @@ void DrawModelObject(void *node) {
             } else {
                 WriteG3dCameraWithBase();
             }
-            NNS_G3dDraw(&object->mModel->mUnk_04);
+            NNS_G3dDraw(&object->mModel->mRenderObj);
         } else {
-            scratch = object->mModel->mUnk_04.mResMdl;
+            scratch = object->mModel->mRenderObj.mResMdl;
             if (NNS_G3dGlb.mFlag & 1) {
                 WriteG3dCamera();
             }
@@ -241,7 +241,7 @@ void DrawModelObject(void *node) {
             NNS_G3dGeBufferOP_N(0x17, &modelMtx, 12);
             NNS_G3dGeBufferOP_N(0x1b, &object->mScale, 3);
             NNS_G3dMdlSetMdlPolygonID(scratch, object->mMatId, object->mPolygonId);
-            scratch = object->mModel->mUnk_04.mResMdl;
+            scratch = object->mModel->mRenderObj.mResMdl;
             NNS_G3dDraw1Mat1Shp(scratch, object->mMatId, object->mShpId, TRUE);
         }
     }

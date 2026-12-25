@@ -263,7 +263,7 @@ void EnterDogState1043(struct DogObject *dog) {
     dog->mSwingKind = 1;
     func_02026688(dog);
     func_02025d04(dog);
-    dog->mUnk_948 |= 1;
+    dog->mItemGripFlags |= 1;
 }
 
 void EnterDogState1044(struct DogObject *dog) {
@@ -273,7 +273,7 @@ void EnterDogState1044(struct DogObject *dog) {
     dog->mSwingKind = 1;
     SetDogTurnMotion(dog);
     func_02025d04(dog);
-    dog->mUnk_948 |= 2;
+    dog->mItemGripFlags |= 2;
     ReserveFocusDogIfNone(dog->mDogIndex);
 }
 
@@ -293,7 +293,7 @@ void EnterDogState1046(struct DogObject *dog) {
     dog->mSwingKind = 6;
     SetDogTurnMotion(dog);
     func_02025480(dog);
-    dog->mUnk_948 |= 0x10;
+    dog->mItemGripFlags |= 0x10;
 }
 
 void EnterDogState1047(struct DogObject *dog) {
@@ -305,7 +305,7 @@ void EnterDogState1047(struct DogObject *dog) {
     dog->mSwingKind = 6;
     SetDogTurnMotion(dog);
     func_02025480(dog);
-    dog->mUnk_948 |= 0x10;
+    dog->mItemGripFlags |= 0x10;
 }
 
 void EnterDogState1048(struct DogObject *dog) {
@@ -317,7 +317,7 @@ void EnterDogState1048(struct DogObject *dog) {
     dog->mSwingKind = 6;
     SetDogTurnMotion(dog);
     func_02025480(dog);
-    dog->mUnk_948 |= 0x10;
+    dog->mItemGripFlags |= 0x10;
 }
 
 void EnterDogState1049(struct DogObject *dog) {
@@ -328,7 +328,7 @@ void EnterDogState1049(struct DogObject *dog) {
     dog->mSwingKind = 6;
     SetDogTurnMotion(dog);
     func_02025480(dog);
-    dog->mUnk_948 |= 0x10;
+    dog->mItemGripFlags |= 0x10;
 }
 
 void EnterDogState1050(struct DogObject *dog) {
@@ -339,7 +339,7 @@ void EnterDogState1050(struct DogObject *dog) {
     dog->mSwingKind = 6;
     SetDogTurnMotion(dog);
     func_02025480(dog);
-    dog->mUnk_948 |= 0x10;
+    dog->mItemGripFlags |= 0x10;
 }
 
 void EnterDogState1051(struct DogObject *dog) {
@@ -350,7 +350,7 @@ void EnterDogState1051(struct DogObject *dog) {
     dog->mSwingKind = 6;
     SetDogTurnMotion(dog);
     func_02025480(dog);
-    dog->mUnk_948 |= 0x10;
+    dog->mItemGripFlags |= 0x10;
 }
 
 void EnterDogState1052(struct DogObject *dog) {
@@ -361,7 +361,7 @@ void EnterDogState1052(struct DogObject *dog) {
     dog->mSwingKind = 6;
     SetDogTurnMotion(dog);
     func_02025480(dog);
-    dog->mUnk_948 |= 0x10;
+    dog->mItemGripFlags |= 0x10;
 }
 
 void EnterDogState1053(struct DogObject *dog) {

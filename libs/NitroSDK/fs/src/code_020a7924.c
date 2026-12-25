@@ -39,7 +39,7 @@ void InitItem(struct ItemObject *item, s32 kind) {
     item->mStatus.mNextHolderIndex = -1;
     item->mStatus.mSecondHolderIndex = -1;
     item->mStatus.mNextSecondHolderIndex = -1;
-    item->mStatus.mUnk_10 = -1;
+    item->mStatus.mControlIndex = -1;
     item->mStatus.mPlacedFrames = 0;
     item->mStatus.mActiveFrames = 0;
     item->mStatus.mContactTimer = 0;
@@ -68,9 +68,9 @@ void InitItem(struct ItemObject *item, s32 kind) {
     item->mPrevPos.x = 0;
     item->mPrevPos.y = 0;
     item->mPrevPos.z = 0;
-    item->mUnk_17c.x = 0;
-    item->mUnk_17c.y = 0;
-    item->mUnk_17c.z = 0;
+    item->mPosCopy.x = 0;
+    item->mPosCopy.y = 0;
+    item->mPosCopy.z = 0;
     item->mIsHolderNotified = 0;
     SetupItemSound(&item->mSound, item->mStatus.mKind);
     item->mUnk_1dc = 0;

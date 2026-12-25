@@ -26,7 +26,7 @@ struct SleepState {
     /* 06 */ s16 mLidClosedFrames;
     /* 08 */ s32 mNoInputFrames;
     /* 0c */ s32 mUnk_0c;
-    /* 10 */ struct Unk020cd6bc mSleepStamp;
+    /* 10 */ struct TimeStamp mSleepStamp;
 };
 
 struct BlockExchange {

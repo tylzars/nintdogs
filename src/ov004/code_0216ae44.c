@@ -163,7 +163,7 @@ void StartDogWalkStop(struct DogObject *dog, s32 stopKind) {
             return;
         case WALK_STOP_OLD_MARK:
             SetDogAction(dog, 0x4d, 1);
-            dog->mUnk_b7 = stopKind;
+            dog->mWalkStopKind = stopKind;
             return;
         case WALK_STOP_NEW_MARK:
             if (GetDogSex(dog) == 0) {
@@ -171,11 +171,11 @@ void StartDogWalkStop(struct DogObject *dog, s32 stopKind) {
             } else {
                 SetDogAction(dog, 0x4e, 3);
             }
-            dog->mUnk_b7 = stopKind;
+            dog->mWalkStopKind = stopKind;
             return;
         case WALK_STOP_RANDOM:
             SetDogAction(dog, 0x4f, 1);
-            dog->mUnk_b7 = stopKind;
+            dog->mWalkStopKind = stopKind;
             return;
     }
 }
@@ -183,7 +183,7 @@ void StartDogWalkStop(struct DogObject *dog, s32 stopKind) {
 void EndDogWalkStop(struct DogObject *dog, s32 shouldMark) {
     s32 stopKind;
 
-    stopKind = dog->mUnk_b7B;
+    stopKind = dog->mWalkStopKindS;
     switch (stopKind) {
         case WALK_STOP_OLD_MARK:
             ResumeWalkFromOldMark();
@@ -195,5 +195,5 @@ void EndDogWalkStop(struct DogObject *dog, s32 shouldMark) {
             ResumeWalkFromRandomStop();
             break;
     }
-    dog->mUnk_b7B = 0;
+    dog->mWalkStopKindS = 0;
 }

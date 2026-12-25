@@ -399,7 +399,7 @@ struct DogCamera;
 struct DogCameraIdle;
 struct DogCameraMode3State;
 struct ModelObject;
-struct Unk020c93d4;
+struct MatAnim;
 struct ModelRes;
 struct Unk020ca970;
 struct FieldModel;
@@ -473,7 +473,7 @@ struct DogCamera {
 
 struct ModelObject {
     /* 00 */ struct ObjectNode mNode;
-    /* 1c */ struct Unk0210efa4B *mModel;
+    /* 1c */ struct Model *mModel;
     /* 20 */ u16 mModelFlags;
     /* 22 */ u8 mPolygonId;
     /* 23 */ u8 mAlpha;
@@ -485,9 +485,9 @@ struct ModelObject {
     /* 70 */ s16 mNsbtpAnimCount;
     /* 72 */ s16 mNsbmaAnimCount;
     /* 74 */ struct NsbcaAnim *mNsbcaAnims;
-    /* 78 */ struct Unk020c93d4 *mNsbtaAnims;
-    /* 7c */ struct Unk020c93d4 *mNsbtpAnims;
-    /* 80 */ struct Unk020c93d4 *mNsbmaAnims;
+    /* 78 */ struct MatAnim *mNsbtaAnims;
+    /* 7c */ struct MatAnim *mNsbtpAnims;
+    /* 80 */ struct MatAnim *mNsbmaAnims;
     /* 84 */ u16 mMatId;
     /* 86 */ u16 mShpId;
 };
@@ -558,15 +558,15 @@ extern struct Field *gField;
 struct WanderPoint;
 struct MapToolGroup;
 struct ItemStatus;
-struct Unk0204386cB;
-struct Unk0204386cC;
+struct DogTrickVoices;
+struct DogTrickPatterns;
 struct Unk02074364B;
 struct SoundEmitter;
 struct Unk020ca530;
-struct Unk020d9938C;
-struct Unk0210efa4B;
+struct FieldDogSlot;
+struct Model;
 struct ItemObject;
-struct Unk0214da7c;
+struct MapToolData;
 struct DogManager;
 struct Unk02159e7cB;
 struct DogCounters;
@@ -619,7 +619,7 @@ struct DogObject {
     /* 091 */ s8 mAimModes[2];
     union {
         /* 093 */ s8 mLookMode;
-        /* 093 */ u8 mUnk_93B;
+        /* 093 */ u8 mLookModeU;
     };
     /* 094 */ s8 mStateLookMode;
     /* 095 */ s8 mLookTurnState;
@@ -647,31 +647,31 @@ struct DogObject {
     /* 0ab */ u8 mIsDecayForced;
     /* 0ac */ u8 mIsFirstPush;
     /* 0ad */ u8 mIsMouthAnimPending;
-    /* 0ae */ u8 mUnk_ae;
+    /* 0ae */ u8 mIsFirstAnimPending;
     /* 0af */ s8 mPushPriority;
     /* 0b0 */ u8 mCollisionMask;
     /* 0b1 */ s8 mSignal;
     /* 0b2 */ s8 mNextSignal;
     /* 0b3 */ u8 mIsSubAnim3Held;
     /* 0b4 */ u8 mSubAnim3Requested;
-    /* 0b5 */ u8 mUnk_b5;
+    /* 0b5 */ u8 mAbsentFlags;
     /* 0b6 */ u8 mOnceFlags;
     union {
-        /* 0b7 */ u8 mUnk_b7;
-        /* 0b7 */ s8 mUnk_b7B;
+        /* 0b7 */ u8 mWalkStopKind;
+        /* 0b7 */ s8 mWalkStopKindS;
     };
-    /* 0b8 */ u8 mUnk_b8;
-    /* 0b9 */ s8 mUnk_b9;
+    /* 0b8 */ u8 mSleepEventCount;
+    /* 0b9 */ s8 mCursorKind;
     /* 0ba */ s8 mAnimAcquired[4];
     /* 0be */ s8 mAnimSpeeds[4];
     /* 0c2 */ s8 mAnimLoadStates[4];
-    /* 0c6 */ s8 mUnk_c6[4];
-    /* 0ca */ u8 mUnk_ca[4];
-    /* 0ce */ u8 mUnk_ce[4];
+    /* 0c6 */ s8 mAnimLoopModes[4];
+    /* 0ca */ u8 mLoadingVariantOffsets[4];
+    /* 0ce */ u8 mAnimVariantOffsets[4];
     /* 0d2 */ u8 mSaveDataPending;
     /* 0d3 */ u8 mEntrySavePending[0x14];
     /* 0e7 */ u8 pad_e7[0x1];
-    /* 0e8 */ u16 mUnk_e8;
+    /* 0e8 */ u16 mLoadedBreed;
     /* 0ea */ s16 mState;
     /* 0ec */ s16 mEnteredState;
     /* 0ee */ s16 mPrevState;
@@ -693,7 +693,7 @@ struct DogObject {
     /* 126 */ u16 mTouchStillLongFrames;
     /* 128 */ u16 mTouchStillFrames;
     /* 12a */ s16 mTapCount;
-    /* 12c */ u16 mUnk_12c;
+    /* 12c */ u16 mPointsCopy;
     /* 12e */ u16 mHeadTwistAngle;
     /* 130 */ s16 mPrevMainAnimId;
     /* 132 */ u16 mDogReactionLevels[3];
@@ -749,7 +749,7 @@ struct DogObject {
     /* 2c4 */ Vec3 mChestPos;
     /* 2d0 */ Vec3 mNeckPos;
     /* 2dc */ Vec3 mHeadPos;
-    /* 2e8 */ Vec3 mUnk_2e8;
+    /* 2e8 */ Vec3 mMouthPos;
     /* 2f4 */ Vec3 mTouchPoints[2];
     /* 30c */ Vec3 mHandPos[2];
     /* 324 */ Vec3 mFootPos[2];
@@ -786,8 +786,8 @@ struct DogObject {
     /* 47c */ s32 mStateValue6;
     /* 480 */ s32 pad_480[1];
     /* 484 */ s32 mEventValue;
-    /* 488 */ s32 mUnk_488;
-    /* 48c */ s32 mUnk_48c;
+    /* 488 */ s32 mStateCounter;
+    /* 48c */ s32 mStateCounter2;
     /* 490 */ Vec3 mEventVector;
     /* 49c */ MtxFx43 mChestJointMtx;
     /* 4cc */ MtxFx43 mNeckJointMtx;
@@ -826,7 +826,7 @@ struct DogObject {
     /* 934 */ Vec3 mPushOffset;
     /* 940 */ s32 mMasteredTrick1Mask;
     /* 944 */ s32 mMasteredTrickMask;
-    /* 948 */ s32 mUnk_948;
+    /* 948 */ s32 mItemGripFlags;
     /* 94c */ void *mHeldItem;
     /* 950 */ Vec3 mSoundPos;
     /* 95c */ struct DogSoundEmitter mSound;
@@ -842,7 +842,7 @@ struct ItemStatus {
     /* 0a */ s16 mCategory;
     /* 0c */ s16 mHolderIndex;
     /* 0e */ s16 mSecondHolderIndex;
-    /* 10 */ s16 mUnk_10;
+    /* 10 */ s16 mControlIndex;
     /* 12 */ u16 mPlacedFrames;
     /* 14 */ u16 mActiveFrames;
     /* 16 */ u16 mContactTimer;
@@ -852,12 +852,12 @@ struct ItemStatus {
     /* 20 */ s32 mShadowScale;
 };
 
-struct Unk0204386cB {
-    /* 0 */ struct VoicePattern mUnk_00[20];
+struct DogTrickVoices {
+    /* 0 */ struct VoicePattern mVoices[20];
 };
 
-struct Unk0204386cC {
-    /* 0 */ u8 mUnk_00[20][0x40];
+struct DogTrickPatterns {
+    /* 0 */ u8 mPatterns[20][0x40];
 };
 
 struct Unk02074364B {
@@ -870,7 +870,7 @@ struct SoundEmitter {
     /* 04 */ u16 mLoopFlags;
     /* 06 */ u16 mRefreshFlags;
     /* 08 */ u16 mStartFlags;
-    /* 0a */ u16 mUnk_0a;
+    /* 0a */ u16 mReservedFlags;
     /* 0c */ s16 mSeqArcNos[3];
     /* 12 */ s16 mSoundIndices[3];
     /* 18 */ struct NNSSndSeqPlayer *mPlayers[3];
@@ -882,7 +882,7 @@ struct SoundEmitter {
 };
 
 struct AnimFrameState {
-    /* 0 */ u8 mUnk_00;
+    /* 0 */ u8 mPlayMode;
     /* 1 */ u8 mUnk_01;
     /* 2 */ s16 mUnk_02;
     /* 4 */ s16 mFrameCount;
@@ -891,13 +891,13 @@ struct AnimFrameState {
     /* c */ s32 mFrameIndex;
 };
 
-struct Unk020c93d4 {
-    /* 00 */ struct AnimFrameState mUnk_00;
-    /* 10 */ u16 mUnk_10;
+struct MatAnim {
+    /* 00 */ struct AnimFrameState mPlayMode;
+    /* 10 */ u16 mKind;
     /* 12 */ u16 mUnk_12;
-    /* 14 */ NNSG3dRenderObj *mUnk_14;
-    /* 18 */ NNSG3dAnmObj *mUnk_18;
-    /* 1c */ NNSG3dResTex *mUnk_1c;
+    /* 14 */ NNSG3dRenderObj *mRenderObj;
+    /* 18 */ NNSG3dAnmObj *mAnmObj;
+    /* 1c */ NNSG3dResTex *mTexture;
 };
 
 struct Unk020ca530 {
@@ -923,29 +923,29 @@ struct Unk020ca530 {
     /* a8 */ struct ItemObject *mUnk_a8;
 };
 
-struct Unk020d9938C {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ void *mUnk_04;
-    /* 8 */ u8 (*mUnk_08)[0x13c];
-    /* c */ u8 (*mUnk_0c)[0x40];
-    /* 10 */ s16 mUnk_10;
+struct FieldDogSlot {
+    /* 0 */ u16 mFlags;
+    /* 2 */ u16 mDogIndex;
+    /* 4 */ void *mSaveData;
+    /* 8 */ u8 (*mTrickVoices)[0x13c];
+    /* c */ u8 (*mTrickPatterns)[0x40];
+    /* 10 */ s16 mReactionLevel;
     /* 12 */ u8 pad_12[0x2];
 };
 
-struct Unk020ca148 {
-    /* 0 */ struct NsbcaAnim *mUnk_00;
-    /* 4 */ struct NsbcaAnim *mUnk_04;
+struct ModelNode {
+    /* 0 */ struct NsbcaAnim *mAssignedAnim;
+    /* 4 */ struct NsbcaAnim *mAnim;
     /* 8 */ void (*mUnk_08)(struct NNSG3dRS *, MtxFx43 *);
 };
 
-struct Unk0210efa4B {
-    /* 00 */ struct ModelRes *mUnk_00;
-    /* 04 */ NNSG3dRenderObj mUnk_04;
+struct Model {
+    /* 00 */ struct ModelRes *mModelRes;
+    /* 04 */ NNSG3dRenderObj mRenderObj;
     /* 58 */ u16 mUnk_58;
     /* 5a */ u8 pad_5a[0x2];
-    /* 5c */ struct Unk020ca148 *mUnk_5c;
-    /* 60 */ MtxFx43 *mUnk_60;
+    /* 5c */ struct ModelNode *mNodes;
+    /* 60 */ MtxFx43 *mBlendMtxs;
 };
 
 struct ItemObject {
@@ -969,7 +969,7 @@ struct ItemObject {
     /* 168 */ s32 mHoldKind;
     /* 16c */ s32 mContactFlags;
     /* 170 */ Vec3 mPrevPos;
-    /* 17c */ Vec3 mUnk_17c;
+    /* 17c */ Vec3 mPosCopy;
     /* 188 */ s32 mIsHolderNotified;
     /* 18c */ struct ItemObject *mShadow;
     /* 190 */ struct SoundEmitter mSound;
@@ -990,19 +990,19 @@ struct ItemObject {
     /* 214 */ void *mWork;
 };
 
-struct Unk0214da7c {
+struct MapToolData {
     /* 00 */ s32 pad_00[5];
-    /* 14 */ void *mUnk_14;
-    /* 18 */ struct MapToolPath *mUnk_18;
-    /* 1c */ struct MapToolPoint *mUnk_1c;
-    /* 20 */ struct MapToolGroup *mUnk_20;
+    /* 14 */ void *mEntries;
+    /* 18 */ struct MapToolPath *mPaths;
+    /* 1c */ struct MapToolPoint *mPathPoints;
+    /* 20 */ struct MapToolGroup *mEntryGroups;
 };
 
-struct Unk020d0668 {
+struct DateTimeStamp {
     union {
         struct {
-            /* 0 */ s32 mUnk_00;
-            /* 4 */ s32 mUnk_04;
+            /* 0 */ s32 mLowWord;
+            /* 4 */ s32 mHighWord;
         };
         /* 0 */ u8 mBytes[8];
     };
@@ -1015,38 +1015,38 @@ struct Trick {
     /* 06 */ u8 pad_06[0x2];
     union {
         struct {
-            /* 08 */ u8 mUnk_08;
-            /* 09 */ u8 mUnk_09;
-            /* 0a */ u8 mUnk_0a;
-            /* 0b */ u8 mUnk_0b;
-            /* 0c */ u8 mUnk_0c;
-            /* 0d */ u8 mUnk_0d;
+            /* 08 */ u8 mSecond;
+            /* 09 */ u8 mMinute;
+            /* 0a */ u8 mHour;
+            /* 0b */ u8 mDay;
+            /* 0c */ u8 mMonth;
+            /* 0d */ u8 mYear;
             /* 0e */ u8 mUnk_0e;
             /* 0f */ u8 mUnk_0f;
         };
-        /* 08 */ struct Unk020d0668 mUnk_08B;
+        /* 08 */ struct DateTimeStamp mLastLessonStamp;
     };
     /* 10 */ u8 pad_10[0x2];
-    /* 12 */ u16 mUnk_12[0xb];
+    /* 12 */ u16 mName[0xb];
     /* 28 */ u8 mVariantVotes[0x14];
 };
 
-struct Unk020cd6bc {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 mUnk_08[6];
-    /* 0e */ u8 mUnk_0e;
-    /* 0f */ u8 mUnk_0f;
-    /* 10 */ u8 mUnk_10;
-    /* 11 */ u8 mUnk_11;
-    /* 12 */ u8 mUnk_12;
-    /* 13 */ u8 mUnk_13;
+struct TimeStamp {
+    /* 00 */ s32 mClockOffsetLow;
+    /* 04 */ s32 mClockOffsetHigh;
+    /* 08 */ u8 mMacAddress[6];
+    /* 0e */ u8 mSecond;
+    /* 0f */ u8 mMinute;
+    /* 10 */ u8 mHour;
+    /* 11 */ u8 mDay;
+    /* 12 */ u8 mMonth;
+    /* 13 */ u8 mYear;
 };
 
-struct Unk020d0304 {
-    /* 0 */ struct ProfileId mUnk_00;
-    /* 8 */ u16 mUnk_08;
-    /* a */ u16 mUnk_0a;
+struct DogOwnerTag {
+    /* 0 */ struct ProfileId mProfileId;
+    /* 8 */ u16 mSerial;
+    /* a */ u16 mRandomTag;
 };
 
 struct Unk020d0010 {
@@ -1056,12 +1056,12 @@ struct Unk020d0010 {
 };
 
 struct Unk02027f7cD {
-    /* 00 */ struct Unk020d0304 mUnk_00;
+    /* 00 */ struct DogOwnerTag mUnk_00;
     /* 0c */ u16 mUnk_0c;
     /* 0e */ u16 mUnk_0e;
     union {
         /* 10 */ u8 mUnk_10[8];
-        /* 10 */ struct Unk020d0668 mUnk_10B;
+        /* 10 */ struct DateTimeStamp mUnk_10B;
     };
 };
 
@@ -1103,7 +1103,7 @@ struct DogSaveData {
             /* 648 */ u16 mUnk_648;
             /* 64a */ u16 mUnk_64a;
         };
-        /* 640 */ struct Unk020d0304 mUnk_640B;
+        /* 640 */ struct DogOwnerTag mUnk_640B;
     };
     /* 64c */ u16 mUnk_64c;
     /* 64e */ u16 mPoints;
@@ -1115,10 +1115,10 @@ struct DogSaveData {
     /* 7e0 */ struct Unk020d0010 mDogShowRecord;
     /* 7e6 */ u8 pad_7e6[0x2];
     /* 7e8 */ u16 mFriendTricks[8];
-    /* 7f8 */ struct Unk020cd6bc mContestStamp;
+    /* 7f8 */ struct TimeStamp mContestStamp;
     /* 80c */ u8 pad_80c[0x28];
-    /* 834 */ struct Unk020cd6bc mWalkStamp;
-    /* 848 */ struct Unk020cd6bc mLessonStamp;
+    /* 834 */ struct TimeStamp mWalkStamp;
+    /* 848 */ struct TimeStamp mLessonStamp;
 };
 
 struct DogManager {
@@ -1175,8 +1175,8 @@ struct DogManager {
     /* 00a0 */ void *mTouchFloorEmitter;
     /* 00a4 */ s32 mUnk_a4[64];
     /* 01a4 */ struct DogSaveData mDogSaveData[3];
-    /* 1ab8 */ struct Unk0204386cB mTrickVoices[3];
-    /* 64c8 */ struct Unk0204386cC mTrickPatterns[3];
+    /* 1ab8 */ struct DogTrickVoices mTrickVoices[3];
+    /* 64c8 */ struct DogTrickPatterns mTrickPatterns[3];
     /* 73c8 */ Vec3 mUnk_73c8;
     /* 73d4 */ Vec3 mUnk_73d4;
     /* 73e0 */ struct Unk02081174 *mEffectEmitters[9];
@@ -1205,7 +1205,7 @@ struct Unk02159e7cB {
     /* 1a */ s16 mUnk_1a;
     /* 1c */ s16 mUnk_1c;
     /* 1e */ u16 mUnk_1e;
-    /* 20 */ struct Unk020d9938C mUnk_20[3];
+    /* 20 */ struct FieldDogSlot mUnk_20[3];
 };
 
 extern struct Unk02159e7cB *gFieldSetup;

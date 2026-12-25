@@ -328,9 +328,9 @@ void UpdateDogState445(struct DogObject *dog) {
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     if (touchedSpot != 0) {
-        dog->mUnk_b9 = TRUE;
+        dog->mCursorKind = TRUE;
     } else {
-        dog->mUnk_b9 = FALSE;
+        dog->mCursorKind = FALSE;
     }
     if (isAnimEnd == 0) {
         return;
@@ -348,9 +348,9 @@ void UpdateDogState446(struct DogObject *dog) {
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     if (touchedSpot != 0) {
-        dog->mUnk_b9 = TRUE;
+        dog->mCursorKind = TRUE;
     } else {
-        dog->mUnk_b9 = FALSE;
+        dog->mCursorKind = FALSE;
     }
     if (isAnimEnd == 0) {
         return;
@@ -368,9 +368,9 @@ void UpdateDogState447(struct DogObject *dog) {
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     if (touchedSpot != 0) {
-        dog->mUnk_b9 = TRUE;
+        dog->mCursorKind = TRUE;
     } else {
-        dog->mUnk_b9 = FALSE;
+        dog->mCursorKind = FALSE;
     }
     if (isAnimEnd == 0) {
         return;
@@ -388,9 +388,9 @@ void UpdateDogState448(struct DogObject *dog) {
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     if (touchedSpot != 0) {
-        dog->mUnk_b9 = TRUE;
+        dog->mCursorKind = TRUE;
     } else {
-        dog->mUnk_b9 = FALSE;
+        dog->mCursorKind = FALSE;
     }
     if (isAnimEnd == 0) {
         return;
@@ -408,9 +408,9 @@ void UpdateDogState449(struct DogObject *dog) {
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     if (touchedSpot != 0) {
-        dog->mUnk_b9 = TRUE;
+        dog->mCursorKind = TRUE;
     } else {
-        dog->mUnk_b9 = FALSE;
+        dog->mCursorKind = FALSE;
     }
     if (isAnimEnd == 0) {
         return;
@@ -428,9 +428,9 @@ void UpdateDogState450(struct DogObject *dog) {
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     if (touchedSpot != 0) {
-        dog->mUnk_b9 = TRUE;
+        dog->mCursorKind = TRUE;
     } else {
-        dog->mUnk_b9 = FALSE;
+        dog->mCursorKind = FALSE;
     }
     if (isAnimEnd == 0) {
         return;

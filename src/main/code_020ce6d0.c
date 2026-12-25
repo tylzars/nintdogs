@@ -153,15 +153,15 @@ void OrderInterior(u16 interiorId) {
     ReadRtcDateAndTime(&date, &time);
     rtcOffset = GetClockOffset();
     OS_GetOwnerInfo(&ownerInfo);
-    status->mOrderStamp.mUnk_00 = rtcOffset & 0xffffffff;
-    status->mOrderStamp.mUnk_04 = (rtcOffset >> 32) & 0xffffffff;
-    OS_GetMacAddress(status->mOrderStamp.mUnk_08);
-    status->mOrderStamp.mUnk_0e = time.mSecond;
-    status->mOrderStamp.mUnk_0f = time.mMinute;
-    status->mOrderStamp.mUnk_10 = time.mHour;
-    status->mOrderStamp.mUnk_11 = date.mDay;
-    status->mOrderStamp.mUnk_12 = date.mMonth;
-    status->mOrderStamp.mUnk_13 = date.mYear;
+    status->mOrderStamp.mClockOffsetLow = rtcOffset & 0xffffffff;
+    status->mOrderStamp.mClockOffsetHigh = (rtcOffset >> 32) & 0xffffffff;
+    OS_GetMacAddress(status->mOrderStamp.mMacAddress);
+    status->mOrderStamp.mSecond = time.mSecond;
+    status->mOrderStamp.mMinute = time.mMinute;
+    status->mOrderStamp.mHour = time.mHour;
+    status->mOrderStamp.mDay = date.mDay;
+    status->mOrderStamp.mMonth = date.mMonth;
+    status->mOrderStamp.mYear = date.mYear;
     registry->mDirtyFlags |= 1;
 }
 

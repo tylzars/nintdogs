@@ -167,34 +167,35 @@ struct Unkov004_0216d678 *CreateLead(NNSFndHeapHandle heap, void *model) {
     SetChainAnchorMode(lead->mUnk_88, CHAIN_ANCHOR_BOTH);
     SetModelNodeCallback(
         &lead->mUnk_00,
-        (s16) NNS_G3dGetResDictIdxByName(&lead->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, gLead01Name), SetLead01Mtx);
+        (s16) NNS_G3dGetResDictIdxByName(&lead->mUnk_00.mModel->mRenderObj.mResMdl->mNodeInfo, gLead01Name),
+        SetLead01Mtx);
     SetModelNodeCallback(
         &lead->mUnk_00,
-        (s16) NNS_G3dGetResDictIdxByName(&lead->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, gLeadJoint02Name),
+        (s16) NNS_G3dGetResDictIdxByName(&lead->mUnk_00.mModel->mRenderObj.mResMdl->mNodeInfo, gLeadJoint02Name),
         SetLeadJoint02Mtx);
     SetModelNodeCallback(
         &lead->mUnk_00,
-        (s16) NNS_G3dGetResDictIdxByName(&lead->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, gLeadJoint03Name),
+        (s16) NNS_G3dGetResDictIdxByName(&lead->mUnk_00.mModel->mRenderObj.mResMdl->mNodeInfo, gLeadJoint03Name),
         SetLeadJoint03Mtx);
     SetModelNodeCallback(
         &lead->mUnk_00,
-        (s16) NNS_G3dGetResDictIdxByName(&lead->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, gLeadJoint04Name),
+        (s16) NNS_G3dGetResDictIdxByName(&lead->mUnk_00.mModel->mRenderObj.mResMdl->mNodeInfo, gLeadJoint04Name),
         SetLeadJoint04Mtx);
     SetModelNodeCallback(
         &lead->mUnk_00,
-        (s16) NNS_G3dGetResDictIdxByName(&lead->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, gLeadJoint05Name),
+        (s16) NNS_G3dGetResDictIdxByName(&lead->mUnk_00.mModel->mRenderObj.mResMdl->mNodeInfo, gLeadJoint05Name),
         SetLeadJoint05Mtx);
     SetModelNodeCallback(
         &lead->mUnk_00,
-        (s16) NNS_G3dGetResDictIdxByName(&lead->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, gLeadJoint06Name),
+        (s16) NNS_G3dGetResDictIdxByName(&lead->mUnk_00.mModel->mRenderObj.mResMdl->mNodeInfo, gLeadJoint06Name),
         SetLeadJoint06Mtx);
     SetModelNodeCallback(
         &lead->mUnk_00,
-        (s16) NNS_G3dGetResDictIdxByName(&lead->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, gLeadJoint07Name),
+        (s16) NNS_G3dGetResDictIdxByName(&lead->mUnk_00.mModel->mRenderObj.mResMdl->mNodeInfo, gLeadJoint07Name),
         SetLeadJoint07Mtx);
     SetModelNodeCallback(
         &lead->mUnk_00,
-        (s16) NNS_G3dGetResDictIdxByName(&lead->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, gLeadJoint08Name),
+        (s16) NNS_G3dGetResDictIdxByName(&lead->mUnk_00.mModel->mRenderObj.mResMdl->mNodeInfo, gLeadJoint08Name),
         SetLeadJoint08Mtx);
     return lead;
 }

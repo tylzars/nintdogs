@@ -22,7 +22,7 @@ static inline BOOL GetAgilitySeesawPath(struct Unkov006_0215e870 *obstacle, stru
         placement = GetMapToolEntry(obstacle->mUnk_30, (s16) obstacle->mUnk_2c);
         *outPlacement = placement;
         if (placement != NULL) {
-            *outPath = &gMapToolData->mUnk_18[(s16) placement->mUnk_20];
+            *outPath = &gMapToolData->mPaths[(s16) placement->mUnk_20];
             if (*outPath != NULL) {
                 return TRUE;
             }
@@ -82,7 +82,7 @@ void UpdateDogState1260(struct DogObject *dog) {
     hasPath = GetAgilitySeesawPath(obstacle, &placement, &path);
     if (hasPath) {
         seesawIndex = (s16) obstacle->mUnk_2c;
-        for (i = 0; i < gMapToolData->mUnk_20[8].mCount; i++) {
+        for (i = 0; i < gMapToolData->mEntryGroups[8].mCount; i++) {
             seesawRow = GetMapToolEntry(8, i);
             if (seesawRow != NULL) {
                 rowIndex = seesawRow->mUnk_20;
@@ -121,10 +121,11 @@ void UpdateDogState1260(struct DogObject *dog) {
                         }
                         direction = obstacle->mUnk_34;
                         if (direction == 0) {
-                            pointPos = &gMapToolData->mUnk_1c[(s16) (path->mFirstPointIndex + clampedIndex)].mPos;
+                            pointPos = &gMapToolData->mPathPoints[(s16) (path->mFirstPointIndex + clampedIndex)].mPos;
                         } else if (direction == 1) {
                             pointPos =
-                                &gMapToolData->mUnk_1c[(s16) (path->mFirstPointIndex + pointCount - 1 - clampedIndex)]
+                                &gMapToolData
+                                     ->mPathPoints[(s16) (path->mFirstPointIndex + pointCount - 1 - clampedIndex)]
                                      .mPos;
                         }
                         raised = *pointPos;

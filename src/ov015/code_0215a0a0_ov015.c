@@ -166,7 +166,7 @@ void *CreateFieldViewerView3d(NNSFndHeapHandle heap) {
     NormalizeAndGetLength(forward, forward);
     group = GetView3dNode(gFieldViewerView3d, 0);
     field = CreateModelObject(heap, 0x88, fieldRes);
-    NNS_G3dRenderObjSetCallBack(&field->mModel->mUnk_04, SetFieldViewerSkyColors, NULL, 4, 2);
+    NNS_G3dRenderObjSetCallBack(&field->mModel->mRenderObj, SetFieldViewerSkyColors, NULL, 4, 2);
     AddChildNode(group, &field->mNode);
     dog = CreateModelObject(heap, 0x8c, emptyRes);
     dog->mAnmKind = 1;

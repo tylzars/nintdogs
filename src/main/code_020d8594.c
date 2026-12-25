@@ -349,7 +349,7 @@ BOOL RepairSaveData(struct BootScreen *screen) {
                 v27 = GetDog(v26);
                 if (v25->mUnk_640.mFirstWord == v27->mUnk_640.mFirstWord &&
                     v25->mUnk_640.mSecondWord == v27->mUnk_640.mSecondWord) {
-                    if (v25->mUnk_648 == v27->mUnk_640B.mUnk_08 && v25->mUnk_64a == v27->mUnk_640B.mUnk_0a) {
+                    if (v25->mUnk_648 == v27->mUnk_640B.mSerial && v25->mUnk_64a == v27->mUnk_640B.mRandomTag) {
                         ResetHotelDog(v22);
                         intact = 0;
                     }
@@ -1130,7 +1130,7 @@ void SetCompeEntrant(struct CompeFieldArgs *compe, s16 index, s32 value4, s32 va
 
 void ResetFieldSetup(struct Unk02159e7cB *setup, s32 mode) {
     s32 i;
-    struct Unk020d9938C *dogSlot;
+    struct FieldDogSlot *dogSlot;
 
     setup->mUnk_00 = mode;
     setup->mUnk_02 = 0xffff;
@@ -1203,10 +1203,10 @@ void SetupKennelIntroField(void) {
 void SetupHomeField(struct HomeFieldArgs *args, struct ActivityResult *result) {
     struct Unk02159e7cB *setup;
     s32 i;
-    struct Unk020d9938C *slot;
+    struct FieldDogSlot *slot;
     s32 dog;
     s32 dogIndex;
-    struct Unk020d9938C *slots;
+    struct FieldDogSlot *slots;
 
     setup = gFieldSetup;
     ResetFieldSetup(setup, 0);
@@ -1218,15 +1218,15 @@ void SetupHomeField(struct HomeFieldArgs *args, struct ActivityResult *result) {
     setup->mUnk_16 = result->mUnk_08;
     setup->mUnk_18 = result->mUnk_0a;
     for (i = 0; i < 3; i++) {
-        slot->mUnk_00 |= 1;
-        slot->mUnk_02 = i;
+        slot->mFlags |= 1;
+        slot->mDogIndex = i;
         slot++;
     }
     dog = result->mDogIndex;
     if (dog >= 0) {
         dogIndex = (s16) dog;
         slots = gFieldSetup->mUnk_20;
-        slots[dogIndex].mUnk_00 |= 4;
+        slots[dogIndex].mFlags |= 4;
     }
     if (!args) {
         return;
@@ -1239,17 +1239,17 @@ void SetupHomeField(struct HomeFieldArgs *args, struct ActivityResult *result) {
 
 static inline void AddSelectedFieldDog(struct Unk02159e7cB *setup) {
     s16 dog;
-    struct Unk020d9938C *slot;
+    struct FieldDogSlot *slot;
 
     dog = setup->mUnk_0e;
     slot = setup->mUnk_20 + dog;
-    slot->mUnk_00 |= 1;
-    slot->mUnk_02 = dog;
+    slot->mFlags |= 1;
+    slot->mDogIndex = dog;
 }
 
 void SetupWalkParkField(s32 dog) {
     struct Unk02159e7cB *setup;
-    struct Unk020d9938C *slot;
+    struct FieldDogSlot *slot;
     s16 guest;
     s16 guest2;
 
@@ -1261,11 +1261,11 @@ void SetupWalkParkField(s32 dog) {
     guest = (setup->mUnk_0e + 1) % 3;
     guest2 = (setup->mUnk_0e + 2) % 3;
     slot = gFieldSetup->mUnk_20 + guest;
-    slot->mUnk_00 |= 1;
-    slot->mUnk_00 |= 2;
+    slot->mFlags |= 1;
+    slot->mFlags |= 2;
     slot = gFieldSetup->mUnk_20 + guest2;
-    slot->mUnk_00 |= 1;
-    slot->mUnk_00 |= 2;
+    slot->mFlags |= 1;
+    slot->mFlags |= 2;
     setup->mUnk_1c = guest;
 }
 
@@ -1363,15 +1363,15 @@ void SetupDogShowField(void *args, s32 dog, s32 dogClass) {
 void SetupDogSelectField(struct DogSelectArgs *args, s32 purpose) {
     struct Unk02159e7cB *setup;
     s32 i;
-    struct Unk020d9938C *slot;
+    struct FieldDogSlot *slot;
 
     setup = gFieldSetup;
     ResetFieldSetup(setup, 2);
     setup->mUnk_04 = 0;
     slot = setup->mUnk_20;
     for (i = 0; i < 3; i++) {
-        slot->mUnk_00 |= 1;
-        slot->mUnk_02 = i;
+        slot->mFlags |= 1;
+        slot->mDogIndex = i;
         slot++;
     }
     if (!args) {
@@ -1481,7 +1481,7 @@ struct Field *gField;
 void SetupWalkField(s32 dog) {
     struct Unk02159e7cB *setup;
     s16 index;
-    struct Unk020d9938C *slot;
+    struct FieldDogSlot *slot;
 
     setup = gFieldSetup;
     ResetFieldSetup(setup, 9);
@@ -1489,14 +1489,14 @@ void SetupWalkField(s32 dog) {
     setup->mUnk_0e = dog;
     index = setup->mUnk_0e;
     slot = setup->mUnk_20 + index;
-    slot->mUnk_00 |= 1;
-    slot->mUnk_02 = index;
+    slot->mFlags |= 1;
+    slot->mDogIndex = index;
 }
 
 void SetupWalkMeetField(s32 dog) {
     struct Unk02159e7cB *setup;
     s16 index;
-    struct Unk020d9938C *slot;
+    struct FieldDogSlot *slot;
     s16 guest;
 
     setup = gFieldSetup;
@@ -1505,19 +1505,19 @@ void SetupWalkMeetField(s32 dog) {
     setup->mUnk_0e = dog;
     index = setup->mUnk_0e;
     slot = gFieldSetup->mUnk_20 + index;
-    slot->mUnk_00 |= 1;
-    slot->mUnk_02 = index;
+    slot->mFlags |= 1;
+    slot->mDogIndex = index;
     guest = (setup->mUnk_0e + 1) % 3;
     slot = gFieldSetup->mUnk_20 + guest;
-    slot->mUnk_00 |= 1;
-    slot->mUnk_00 |= 2;
+    slot->mFlags |= 1;
+    slot->mFlags |= 2;
     setup->mUnk_1c = guest;
 }
 
 void SetupNetPlayField(s32 dog, struct NetPartnerData *received) {
     struct Unk02159e7cB *setup;
     s16 index;
-    struct Unk020d9938C *slot;
+    struct FieldDogSlot *slot;
     s16 guest;
 
     setup = gFieldSetup;
@@ -1526,55 +1526,55 @@ void SetupNetPlayField(s32 dog, struct NetPartnerData *received) {
     setup->mUnk_0e = dog;
     index = setup->mUnk_0e;
     slot = gFieldSetup->mUnk_20 + index;
-    slot->mUnk_00 |= 1;
-    slot->mUnk_02 = index;
+    slot->mFlags |= 1;
+    slot->mDogIndex = index;
     guest = (setup->mUnk_0e + 1) % 3;
     slot = gFieldSetup->mUnk_20 + guest;
-    slot->mUnk_00 |= 1;
-    slot->mUnk_00 |= 2;
-    slot->mUnk_04 = &received->mDog;
-    slot->mUnk_08 = received->mTrickVoices;
-    slot->mUnk_0c = received->mTrickPatterns;
+    slot->mFlags |= 1;
+    slot->mFlags |= 2;
+    slot->mSaveData = &received->mDog;
+    slot->mTrickVoices = received->mTrickVoices;
+    slot->mTrickPatterns = received->mTrickPatterns;
     setup->mUnk_1c = guest;
 }
 
 void SetupKennelField(void) {
     struct Unk02159e7cB *setup;
     struct Unk02159e7cB *current;
-    struct Unk020d9938C *slots;
+    struct FieldDogSlot *slots;
 
     setup = gFieldSetup;
     ResetFieldSetup(setup, 0xd);
     setup->mUnk_04 = 8;
     current = gFieldSetup;
-    current->mUnk_20[0].mUnk_00 |= 1;
-    current->mUnk_20[0].mUnk_00 |= 2;
+    current->mUnk_20[0].mFlags |= 1;
+    current->mUnk_20[0].mFlags |= 2;
     slots = gFieldSetup->mUnk_20;
-    slots[1].mUnk_00 |= 1;
-    slots[1].mUnk_00 |= 2;
+    slots[1].mFlags |= 1;
+    slots[1].mFlags |= 2;
     slots = gFieldSetup->mUnk_20;
-    slots[2].mUnk_00 |= 1;
-    slots[2].mUnk_00 |= 2;
+    slots[2].mFlags |= 1;
+    slots[2].mFlags |= 2;
     setup->mUnk_1c = 0;
 }
 
 void SetupKennelHomeField(void) {
     struct Unk02159e7cB *setup;
     struct Unk02159e7cB *current;
-    struct Unk020d9938C *slots;
+    struct FieldDogSlot *slots;
 
     setup = gFieldSetup;
     ResetFieldSetup(setup, 0x12);
     setup->mUnk_04 = 8;
     current = gFieldSetup;
-    current->mUnk_20[0].mUnk_00 |= 1;
-    current->mUnk_20[0].mUnk_00 |= 2;
+    current->mUnk_20[0].mFlags |= 1;
+    current->mUnk_20[0].mFlags |= 2;
     slots = gFieldSetup->mUnk_20;
-    slots[1].mUnk_00 |= 1;
-    slots[1].mUnk_00 |= 2;
+    slots[1].mFlags |= 1;
+    slots[1].mFlags |= 2;
     slots = gFieldSetup->mUnk_20;
-    slots[2].mUnk_00 |= 1;
-    slots[2].mUnk_00 |= 2;
+    slots[2].mFlags |= 1;
+    slots[2].mFlags |= 2;
     setup->mUnk_1c = 0;
 }
 
@@ -1586,20 +1586,20 @@ void SetupDogHotelField(void) {
     ResetFieldSetup(setup, 0xe);
     setup->mUnk_04 = 0xa;
     current = gFieldSetup;
-    current->mUnk_20[0].mUnk_00 |= 1;
-    current->mUnk_20[0].mUnk_00 |= 2;
+    current->mUnk_20[0].mFlags |= 1;
+    current->mUnk_20[0].mFlags |= 2;
     setup->mUnk_1c = 0;
 }
 
 s32 GetLastActivityDogSlot(void) {
     s16 i;
-    struct Unk020d9938C *slot;
+    struct FieldDogSlot *slot;
     s32 found;
 
     slot = gFieldSetup->mUnk_20;
     found = -1;
     for (i = 0; i < 3; i++) {
-        if ((slot->mUnk_00 & 4) != 0) {
+        if ((slot->mFlags & 4) != 0) {
             found = i;
             break;
         }
@@ -1618,33 +1618,33 @@ s32 CountFieldDogs(void) {
 
     count = 0;
     for (i = 0; i < 3; i++) {
-        if ((gFieldSetup->mUnk_20[i].mUnk_00 & 1) != 0) {
+        if ((gFieldSetup->mUnk_20[i].mFlags & 1) != 0) {
             count++;
         }
     }
     return count;
 }
 
-void ResetFieldDogSlot(struct Unk020d9938C *slot) {
-    slot->mUnk_00 = NULL;
-    slot->mUnk_02 = 0xffff;
-    slot->mUnk_04 = NULL;
-    slot->mUnk_08 = NULL;
-    slot->mUnk_0c = NULL;
-    slot->mUnk_10 = 1;
+void ResetFieldDogSlot(struct FieldDogSlot *slot) {
+    slot->mFlags = NULL;
+    slot->mDogIndex = 0xffff;
+    slot->mSaveData = NULL;
+    slot->mTrickVoices = NULL;
+    slot->mTrickPatterns = NULL;
+    slot->mReactionLevel = 1;
 }
 
 void DrawFieldModel(struct FieldModel *model, s32 unused) {
-    struct Unk0210efa4B *renderObj;
-    struct Unk0210efa4B *renderObj2;
+    struct Model *renderObj;
+    struct Model *renderObj2;
 
     if (model->mRecordPending != 0) {
         renderObj = model->mModelObject.mModel;
-        renderObj->mUnk_04.mFlag |= 1;
+        renderObj->mRenderObj.mFlag |= 1;
     }
     DrawModelObject(model);
     renderObj2 = model->mModelObject.mModel;
-    renderObj2->mUnk_04.mFlag &= ~1;
+    renderObj2->mRenderObj.mFlag &= ~1;
     model->mRecordPending = 0;
 }
 
@@ -1869,7 +1869,7 @@ void CreateFieldModels(NNSFndHeapHandle heap, struct GroupNode *parent) {
     void *model;
     struct FieldModel *modelObject;
     struct NsbcaAnim *jointAnim;
-    struct Unk020c93d4 *matAnim;
+    struct MatAnim *matAnim;
     s32 scale;
     void *vrModel;
     struct ModelObject *vrObject;
@@ -1879,34 +1879,34 @@ void CreateFieldModels(NNSFndHeapHandle heap, struct GroupNode *parent) {
     if (model != NULL) {
         modelObject = CreateModelObject(heap, 0x90, model);
         if (gField->mFieldIndex == 0x1f) {
-            SetAllMaterialPolyAttrMaskBits(modelObject->mModelObject.mModel->mUnk_04.mResMdl, 1, 0x3f000000);
-            SetAllMaterialPolyAttrMaskBits(modelObject->mModelObject.mModel->mUnk_04.mResMdl, 1, 0x1f0000);
+            SetAllMaterialPolyAttrMaskBits(modelObject->mModelObject.mModel->mRenderObj.mResMdl, 1, 0x3f000000);
+            SetAllMaterialPolyAttrMaskBits(modelObject->mModelObject.mModel->mRenderObj.mResMdl, 1, 0x1f0000);
         }
         InitHeapAllocator(allocator, heap, 4);
         modelObject->mRecordPending = 1;
         modelObject->mMatRecordBuffer =
-            AllocMatRecordBuffer(allocator, modelObject->mModelObject.mModel->mUnk_04.mResMdl);
-        modelObject->mModelObject.mModel->mUnk_04.mRecMatAnm = modelObject->mMatRecordBuffer;
+            AllocMatRecordBuffer(allocator, modelObject->mModelObject.mModel->mRenderObj.mResMdl);
+        modelObject->mModelObject.mModel->mRenderObj.mRecMatAnm = modelObject->mMatRecordBuffer;
         if (gField->mNsbca != NULL) {
             CreateModelNsbcaAnims(&modelObject->mModelObject, heap, 1);
             SetModelNsbcaAnim(&modelObject->mModelObject, gField->mNsbca);
             jointAnim = modelObject->mModelObject.mNsbcaAnims;
             if (gField->mFieldIndex == 0x1b) {
-                jointAnim->mUnk_14.mUnk_00 = 1;
+                jointAnim->mUnk_14.mPlayMode = 1;
                 jointAnim->mUnk_14.mUnk_08 = 0;
             } else {
-                jointAnim->mUnk_14.mUnk_00 = 0;
+                jointAnim->mUnk_14.mPlayMode = 0;
             }
         }
         if (gField->mNsbma != NULL) {
             CreateModelNsbmaAnims(&modelObject->mModelObject, heap, 1);
             matAnim = modelObject->mModelObject.mNsbmaAnims;
             SetMatAnim(matAnim, gField->mNsbma);
-            matAnim->mUnk_00.mUnk_00 = 1;
+            matAnim->mPlayMode.mPlayMode = 1;
             if (GetTimeOfDay() == TIME_OF_DAY_NIGHT) {
-                matAnim->mUnk_00.mFrameIndex = 0x1000;
+                matAnim->mPlayMode.mFrameIndex = 0x1000;
             }
-            matAnim->mUnk_00.mUnk_08 = 0;
+            matAnim->mPlayMode.mUnk_08 = 0;
         }
         SetNodeDrawCallback(&modelObject->mModelObject.mNode, (void (*)()) DrawFieldModel);
         scale = gField->mScale;
@@ -1931,7 +1931,7 @@ void CreateFieldModels(NNSFndHeapHandle heap, struct GroupNode *parent) {
     }
     CreateModelNsbcaAnims(vrObject, heap, 1);
     SetModelNsbcaAnim(vrObject, gField->mVrNsbca);
-    vrObject->mNsbcaAnims->mUnk_14.mUnk_00 = 0;
+    vrObject->mNsbcaAnims->mUnk_14.mPlayMode = 0;
 }
 
 // Plays the kennel field model's animation with its two sounds

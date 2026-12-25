@@ -58,17 +58,17 @@ static inline void SetShowerWaterAlpha(struct ItemObject *item, s32 alpha) {
     NNSG3dResMdl *resMdl;
     int materials[2];
 
-    resMdl = item->mModelObject.mModel->mUnk_04.mResMdl;
+    resMdl = item->mModelObject.mModel->mRenderObj.mResMdl;
     ((int *) &materials)[0] = NNS_G3dGetResDictIdxByName((u8 *) resMdl + resMdl->mOfsMat + 4, gShowerWaterInName);
     ((int *) &materials)[1] = NNS_G3dGetResDictIdxByName((u8 *) resMdl + resMdl->mOfsMat + 4, gShowerWaterOutName);
     NNS_G3dMdlSetMdlAlpha(resMdl, ((int *) &materials)[0], alpha);
     NNS_G3dMdlSetMdlAlpha(resMdl, ((int *) &materials)[1], alpha);
 }
 
-static inline void InitShowerNsbtaAnim(struct Unk020c93d4 *anim, struct NNSG3dResFileHeader *animFile) {
+static inline void InitShowerNsbtaAnim(struct MatAnim *anim, struct NNSG3dResFileHeader *animFile) {
     SetMatAnim(anim, animFile);
-    anim->mUnk_00.mUnk_00 = 0;
-    anim->mUnk_00.mUnk_08 = 0x1000;
+    anim->mPlayMode.mPlayMode = 0;
+    anim->mPlayMode.mUnk_08 = 0x1000;
 }
 
 void InitShowerItem(struct ItemObject *item, NNSFndHeapHandle heap) {
@@ -84,7 +84,7 @@ void InitShowerItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     work->mDogIndex = -1;
     work->mSplashEmitter = NULL;
     work->mWaterAlpha = 0;
-    SetAllMaterialPolyAttrMaskBits(item->mModelObject.mModel->mUnk_04.mResMdl, 1, 0x1f0000);
+    SetAllMaterialPolyAttrMaskBits(item->mModelObject.mModel->mRenderObj.mResMdl, 1, 0x1f0000);
     CreateModelNsbtaAnims(&item->mModelObject, heap, 1);
     snprintf(path, 0x40, gShowerNsbtaPath, item->mArcName);
     InitShowerNsbtaAnim(item->mModelObject.mNsbtaAnims, GetFileEntryByIndex(ArchiveFileGetAddress(path), 0));
@@ -116,7 +116,7 @@ BOOL GetShowerSprayLine(struct ItemObject *item, Vec3 *outStart, Vec3 *outEnd) {
     struct ShowerWork *work;
 
     work = item->mWork;
-    if (GetFieldControl(item->mStatus.mUnk_10) != NULL && (data_02159e94->mTouch.mFlags & 1) != 0) {
+    if (GetFieldControl(item->mStatus.mControlIndex) != NULL && (data_02159e94->mTouch.mFlags & 1) != 0) {
         outStart->x = work->mSprayStart.x;
         outStart->y = work->mSprayStart.y;
         outStart->z = work->mSprayStart.z;
@@ -176,7 +176,7 @@ void UpdateShowerItemState2(struct ItemObject *item) {
     Vec3 dogPos;
 
     work = item->mWork;
-    GetFieldControl(item->mStatus.mUnk_10);
+    GetFieldControl(item->mStatus.mControlIndex);
     dog = GetDogObject(work->mDogIndex);
     GetDogPos(dog, &dogPos);
     targetPos = data_02159e94->mCamera->mCamera.mPos;
@@ -235,7 +235,7 @@ void UpdateShowerItemState3(struct ItemObject *item) {
     Vec3 splashNormal;
 
     work = item->mWork;
-    GetFieldControl(item->mStatus.mUnk_10);
+    GetFieldControl(item->mStatus.mControlIndex);
     dog = GetDogObject(work->mDogIndex);
     planeNormal.x = 0;
     planeNormal.y = 0;

@@ -139,7 +139,7 @@ BOOL UpdateDogSideHold(struct DogObject *dog, s32 pose, s32 side) {
         }
     }
     UpdateDogFaceAndLook(dog);
-    dog->mUnk_b9 = TRUE;
+    dog->mCursorKind = TRUE;
     TryStartDogCondition2State(dog, pose);
     isHeld = FALSE;
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {

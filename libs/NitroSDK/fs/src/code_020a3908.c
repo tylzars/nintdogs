@@ -68,7 +68,7 @@ u16 *GetTrickListTagText(s32 tag, s32 a1) {
         case 0x3000d:
             text = GetDogTrickRecord(
                        dog, scene->mTrickIndices[GetScrollListItemIndex(&scene->mScrollList, scene->mTouchedRow)])
-                       ->mUnk_12;
+                       ->mName;
             break;
     }
     return text;
@@ -85,7 +85,7 @@ void PrintTrickListRow(s32 row, s32 entry) {
     dog = GetDogObject((s16) view->mDogIndex);
     trick = GetDogTrickRecord(dog, ((struct TrickListSceneView *) sceneAddress)->mTrickIndices[entry]);
     ClearTextBoxByKey(0, row + 0x16);
-    PrintTextBox(0, gConsole->mLayers[2].mLabelLayout, row + 0x16, row + 1, trick->mUnk_12);
+    PrintTextBox(0, gConsole->mLayers[2].mLabelLayout, row + 0x16, row + 1, trick->mName);
 }
 
 void InitTrickListScene(struct TrickListScene *scene) {

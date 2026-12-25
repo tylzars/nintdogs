@@ -170,7 +170,7 @@ void UpdateDogState1089To1091(struct DogObject *dog, Vec3 *point, s32 radiusScal
         dog->mWinkKind = 4;
         dog->mSwingKind = 9;
     }
-    dog->mUnk_488++;
+    dog->mStateCounter++;
     awayFrames = dog->mCounters.mOffPointFrames;
     if (awayFrames > 0x14) {
         if ((data_02159e94->mTouch.mFlags & 1) != 0) {

@@ -339,42 +339,42 @@ void InitRopeItem(struct ItemObject *item, s32 *heap) {
     }
     SetModelNodeCallback(
         &item->mModelObject,
-        (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gRopeJoint01Name),
+        (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mRenderObj.mResMdl->mNodeInfo, gRopeJoint01Name),
         SetRopeSegment0Mtx);
     SetModelNodeCallback(
         &item->mModelObject,
-        (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gRopeJoint02Name),
+        (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mRenderObj.mResMdl->mNodeInfo, gRopeJoint02Name),
         SetRopeSegment1Mtx);
     SetModelNodeCallback(
         &item->mModelObject,
-        (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gRopeJoint03Name),
+        (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mRenderObj.mResMdl->mNodeInfo, gRopeJoint03Name),
         SetRopeSegment2Mtx);
     SetModelNodeCallback(
         &item->mModelObject,
-        (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gRopeJoint04Name),
+        (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mRenderObj.mResMdl->mNodeInfo, gRopeJoint04Name),
         SetRopeSegment3Mtx);
     SetModelNodeCallback(
         &item->mModelObject,
-        (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gRopeJoint05Name),
+        (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mRenderObj.mResMdl->mNodeInfo, gRopeJoint05Name),
         SetRopeSegment4Mtx);
     SetModelNodeCallback(
         &item->mModelObject,
-        (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gRopeJoint06Name),
+        (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mRenderObj.mResMdl->mNodeInfo, gRopeJoint06Name),
         SetRopeSegment5Mtx);
     SetModelNodeCallback(
         &item->mModelObject,
-        (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gRopeJoint07Name),
+        (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mRenderObj.mResMdl->mNodeInfo, gRopeJoint07Name),
         SetRopeSegment6Mtx);
     SetModelNodeCallback(
         &item->mModelObject,
-        (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gRopeJoint08Name),
+        (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mRenderObj.mResMdl->mNodeInfo, gRopeJoint08Name),
         SetRopeSegment7Mtx);
     SetModelNodeCallback(
         &item->mModelObject,
-        (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gRopeJoint09Name),
+        (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mRenderObj.mResMdl->mNodeInfo, gRopeJoint09Name),
         SetRopeSegment8Mtx);
     SetModelNodeCallback(
         &item->mModelObject,
-        (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gRopeJoint10Name),
+        (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mRenderObj.mResMdl->mNodeInfo, gRopeJoint10Name),
         SetRopeSegment9Mtx);
 }

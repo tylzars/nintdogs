@@ -8,7 +8,7 @@
 struct Unk0202333cX;
 struct Trick;
 struct DogSaveData;
-struct Unk020d0668;
+struct DateTimeStamp;
 struct SaveArea;
 
 extern u16 gSaveLockId;
@@ -31,8 +31,8 @@ struct DogSaveData *GetDog(s32 dogSlot);
 void CopyDog(void *dest, s32 dogSlot);
 s32 CountDogs(void);
 void ResetDogRecord(struct DogSaveData *dog);
-BOOL IsDateTimeBefore(struct Unk020d0668 *first, struct Unk020d0668 *second);
-struct Unk020d0668 *ClearDateTime(struct Unk020d0668 *stamp);
+BOOL IsDateTimeBefore(struct DateTimeStamp *first, struct DateTimeStamp *second);
+struct DateTimeStamp *ClearDateTime(struct DateTimeStamp *stamp);
 void ResetHotelSaveData(s32 hotelSlot);
 void ResetDogSaveData(s32 dogSlot);
 void ResetAllSaveData(void);

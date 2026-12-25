@@ -16,11 +16,11 @@
 #include "main/code_020cf19c.h"
 #include "main/code_020cfe78.h"
 
-void NopCompareMacAddress(struct Unk020cd6bc *stamp, s32 unused, s32 unused2, u8 *mac) {
+void NopCompareMacAddress(struct TimeStamp *stamp, s32 unused, s32 unused2, u8 *mac) {
     s16 i;
 
     for (i = 0; i < 6; i++) {
-        if (*mac != stamp->mUnk_08[i]) {
+        if (*mac != stamp->mMacAddress[i]) {
             return;
         }
         mac++;
@@ -167,14 +167,14 @@ void AddFriendRecord(struct FriendProfile *profile) {
     struct FriendSaveData *data;
     s16 oldestIndex;
     struct FriendProfile *record;
-    struct Unk020d0668 oldestTime;
+    struct DateTimeStamp oldestTime;
 
     sameIndex = -1;
     freeIndex = -1;
     data = gSaveData->mRecordData;
     oldestIndex = -1;
-    oldestTime.mUnk_00 = 0;
-    oldestTime.mUnk_04 = 0;
+    oldestTime.mLowWord = 0;
+    oldestTime.mHighWord = 0;
     for (i = 0; i < 0x32; i++) {
         record = &data->mRecords[i];
         if (IsFriendRecordUsed(record) != 0) {
@@ -183,7 +183,7 @@ void AddFriendRecord(struct FriendProfile *profile) {
                 sameIndex = i;
                 break;
             }
-            if ((oldestTime.mUnk_00 == 0 && oldestTime.mUnk_04 == 0) ||
+            if ((oldestTime.mLowWord == 0 && oldestTime.mHighWord == 0) ||
                 IsDateTimeBefore(&record->mUnk_60D, &oldestTime) != 0) {
                 oldestIndex = i;
                 oldestTime = record->mUnk_60D;

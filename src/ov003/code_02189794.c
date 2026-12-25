@@ -225,7 +225,7 @@ void UpdateDogFaceAndLook(struct DogObject *dog) {
 }
 
 void StartDogFocus(struct DogObject *dog) {
-    dog->mUnk_488 = 0;
+    dog->mStateCounter = 0;
     PickDogRandomState(dog);
     SetFocusDogIfNone(dog->mDogIndex);
     RequestDogPoseCamera(dog, 0);
@@ -299,9 +299,9 @@ void UpdateDogFocusTouch(struct DogObject *dog) {
     }
     TurnDogToCamera(dog);
     if (dog->mCounters.mOffPointFrames <= 2) {
-        dog->mUnk_b9 = 1;
+        dog->mCursorKind = 1;
     } else {
-        dog->mUnk_b9 = 0;
+        dog->mCursorKind = 0;
     }
     if (dog->mCounters.mOffPointFrames > 0x14) {
         CancelFocusDogReservation(dog->mDogIndex);

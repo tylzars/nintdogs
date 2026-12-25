@@ -115,9 +115,9 @@ void ResetHotelSaveData(s32 hotelSlot) {
     }
 }
 
-struct Unk020d0668 *ClearDateTime(struct Unk020d0668 *stamp) {
-    stamp->mUnk_00 = 0;
-    stamp->mUnk_04 = 0;
+struct DateTimeStamp *ClearDateTime(struct DateTimeStamp *stamp) {
+    stamp->mLowWord = 0;
+    stamp->mHighWord = 0;
     return stamp;
 }
 
@@ -129,13 +129,13 @@ static inline s32 GetTimeValue(const u8 *bytes) {
     return bytes[0] + (bytes[2] * 0xe10 + bytes[1] * 0x3c);
 }
 
-BOOL IsDateTimeBefore(struct Unk020d0668 *first, struct Unk020d0668 *second) {
+BOOL IsDateTimeBefore(struct DateTimeStamp *first, struct DateTimeStamp *second) {
     BOOL before;
     s32 firstDate;
     s32 secondDate;
 
     before = FALSE;
-    if ((first->mUnk_00 != 0 || first->mUnk_04 != 0) && (second->mUnk_00 != 0 || second->mUnk_04 != 0)) {
+    if ((first->mLowWord != 0 || first->mHighWord != 0) && (second->mLowWord != 0 || second->mHighWord != 0)) {
         firstDate = GetDateValue(first->mBytes);
         secondDate = GetDateValue(second->mBytes);
         if (firstDate < secondDate) {
@@ -232,7 +232,7 @@ static inline s16 AllocDogSerial(void) {
 void AddDog(struct DogSaveData *source, s32 dogSlot) {
     struct HotelDogData *block;
     struct DogSaveData *dog;
-    struct Unk020d0304 *tag;
+    struct DogOwnerTag *tag;
     u32 tick;
 
     block = gSaveData->mDogAndSoundColBlocks[(s16) dogSlot].mBuffers[0];
@@ -240,9 +240,9 @@ void AddDog(struct DogSaveData *source, s32 dogSlot) {
     MIi_CpuCopy16(source, dog, 0x85c);
     tag = &dog->mUnk_640B;
     tick = OS_GetTick();
-    tag->mUnk_00 = gSaveData->mMainData->mOwnerID.mUnk_00;
-    tag->mUnk_08 = AllocDogSerial();
-    tag->mUnk_0a = tick * 0x10dcd + 1;
+    tag->mProfileId = gSaveData->mMainData->mOwnerID.mUnk_00;
+    tag->mSerial = AllocDogSerial();
+    tag->mRandomTag = tick * 0x10dcd + 1;
     block->mDirtyFlags |= 1;
 }
 
@@ -339,14 +339,14 @@ void SetTrickName(struct Trick *trick, u16 *name) {
     u16 letter;
 
     for (i = 0; i < 0xb; i++) {
-        trick->mUnk_12[i] = 0;
+        trick->mName[i] = 0;
     }
     for (j = 0; j < 0xa; j++) {
         letter = *name;
         if (letter == 0) {
             return;
         }
-        trick->mUnk_12[j] = letter;
+        trick->mName[j] = letter;
         name++;
     }
 }

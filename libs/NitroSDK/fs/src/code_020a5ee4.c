@@ -48,7 +48,7 @@ s32 PlaceFieldItem(s32 a0, s32 kind, s32 state) {
     if (!item) {
         return -1;
     }
-    item->mStatus.mUnk_10 = a0;
+    item->mStatus.mControlIndex = a0;
     item->mStatus.mPlacedFrames = 0;
     RequestItemState(item, state, -1, -1);
     return index;

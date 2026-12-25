@@ -135,8 +135,8 @@ void *CreateModelObject(void *heap, u32 size, void *modelRes) {
             object->mModel = NULL;
         } else {
             object->mModel = CreateModel(heap, modelRes, 0);
-            SetAllMaterialPolyAttrMaskBits(object->mModel->mUnk_04.mResMdl, 0, 0x1f0000);
-            SetAllMaterialPolyAttrMaskBits(object->mModel->mUnk_04.mResMdl, 0, 0x3f000000);
+            SetAllMaterialPolyAttrMaskBits(object->mModel->mRenderObj.mResMdl, 0, 0x1f0000);
+            SetAllMaterialPolyAttrMaskBits(object->mModel->mRenderObj.mResMdl, 0, 0x3f000000);
         }
     }
     return object;
@@ -144,7 +144,7 @@ void *CreateModelObject(void *heap, u32 size, void *modelRes) {
 
 void EnableModelJointBlend(struct ModelObject *object, NNSFndHeapHandle heap) {
     object->mModelFlags = object->mModelFlags | 2;
-    object->mModel->mUnk_04.mFuncBlendJnt = BlendJointAnim;
+    object->mModel->mRenderObj.mFuncBlendJnt = BlendJointAnim;
     InitBlendMtxs(object->mModel, heap);
 }
 
@@ -156,8 +156,8 @@ void CreateModelNsbcaAnims(struct ModelObject *object, void *heap, s32 count) {
     s16 i;
 
     object->mNsbcaAnimCount = count;
-    object->mNsbcaAnims = CreateNsbcaAnims(heap, count, &object->mModel->mUnk_04);
-    object->mModel->mUnk_5c->mUnk_00 = object->mNsbcaAnims;
+    object->mNsbcaAnims = CreateNsbcaAnims(heap, count, &object->mModel->mRenderObj);
+    object->mModel->mNodes->mAssignedAnim = object->mNsbcaAnims;
     for (i = 0; i < object->mNsbcaAnimCount; i++) {
         GetModelNsbcaAnims(object)[i].mNodeMask = 0;
     }
@@ -167,34 +167,34 @@ void CreateModelNsbcaAnims(struct ModelObject *object, void *heap, s32 count) {
 void CreateModelNsbtpAnims(struct ModelObject *object, NNSFndHeapHandle heap, s32 count) {
     object->mNsbtpAnimCount = count;
     object->mNsbtpAnims =
-        CreateNsbtpAnims(heap, count, &object->mModel->mUnk_04, NNS_G3dGetTex(object->mModel->mUnk_00->mResFile));
+        CreateNsbtpAnims(heap, count, &object->mModel->mRenderObj, NNS_G3dGetTex(object->mModel->mModelRes->mResFile));
 }
 
 void CreateModelNsbtaAnims(struct ModelObject *object, void *heap, s32 count) {
     object->mNsbtaAnimCount = count;
-    object->mNsbtaAnims = CreateNsbtaAnims(heap, count, &object->mModel->mUnk_04);
+    object->mNsbtaAnims = CreateNsbtaAnims(heap, count, &object->mModel->mRenderObj);
 }
 
 void CreateModelNsbmaAnims(struct ModelObject *object, void *heap, s32 count) {
     object->mNsbmaAnimCount = count;
-    object->mNsbmaAnims = CreateNsbmaAnims(heap, count, &object->mModel->mUnk_04);
+    object->mNsbmaAnims = CreateNsbmaAnims(heap, count, &object->mModel->mRenderObj);
 }
 
 // Assigns an animation to a node and those below it; a node's own assigned one overrides it
 void AssignNodeAnims(struct ModelObject *object, s32 nodeId, struct NsbcaAnim *anim) {
     NNSG3dResMdl *resMdl;
-    struct Unk020ca148 *nodeAnim;
+    struct ModelNode *nodeAnim;
     u32 childCount;
     u32 i;
     u8 children[128];
 
-    resMdl = object->mModel->mUnk_04.mResMdl;
+    resMdl = object->mModel->mRenderObj.mResMdl;
     childCount = GetSbcChildNodeIds(children, OFFSET_PTR(u8, resMdl, resMdl->mOfsSbc), nodeId);
-    nodeAnim = &object->mModel->mUnk_5c[(s16) nodeId];
-    if (nodeAnim->mUnk_00 != NULL) {
-        anim = nodeAnim->mUnk_00;
+    nodeAnim = &object->mModel->mNodes[(s16) nodeId];
+    if (nodeAnim->mAssignedAnim != NULL) {
+        anim = nodeAnim->mAssignedAnim;
     }
-    nodeAnim->mUnk_04 = anim;
+    nodeAnim->mAnim = anim;
     anim->mNodeMask |= 1 << (s16) nodeId;
     for (i = 0; i < childCount; i++) {
         AssignNodeAnims(object, children[i], anim);
@@ -204,7 +204,7 @@ void AssignNodeAnims(struct ModelObject *object, s32 nodeId, struct NsbcaAnim *a
 void SetModelNodeAnim(struct ModelObject *object, s32 animIndex, s32 nodeId) {
     s16 i;
 
-    object->mModel->mUnk_5c[(s16) nodeId].mUnk_00 = &GetModelNsbcaAnims(object)[(s16) animIndex];
+    object->mModel->mNodes[(s16) nodeId].mAssignedAnim = &GetModelNsbcaAnims(object)[(s16) animIndex];
     for (i = 0; i < object->mNsbcaAnimCount; i++) {
         GetModelNsbcaAnims(object)[i].mNodeMask = 0;
     }
@@ -212,7 +212,7 @@ void SetModelNodeAnim(struct ModelObject *object, s32 animIndex, s32 nodeId) {
 }
 
 void SetModelNodeCallback(struct ModelObject *object, s32 nodeId, void (*callback)(struct NNSG3dRS *, MtxFx43 *)) {
-    object->mModel->mUnk_5c[(s16) nodeId].mUnk_08 = callback;
+    object->mModel->mNodes[(s16) nodeId].mUnk_08 = callback;
 }
 
 void SetModelNsbcaAnim(struct ModelObject *object, void *resAnm) {
@@ -232,23 +232,23 @@ void SetModelPolygonId(struct ModelObject *object, s32 polygonId) {
 }
 
 void SetModelDiffuse(struct ModelObject *object, s32 color) {
-    NNS_G3dMdlSetMdlDiffAll(object->mModel->mUnk_04.mResMdl, color);
+    NNS_G3dMdlSetMdlDiffAll(object->mModel->mRenderObj.mResMdl, color);
 }
 
 void SetModelAmbient(struct ModelObject *object, s32 color) {
-    NNS_G3dMdlSetMdlAmbAll(object->mModel->mUnk_04.mResMdl, color);
+    NNS_G3dMdlSetMdlAmbAll(object->mModel->mRenderObj.mResMdl, color);
 }
 
 void SetModelSpecular(struct ModelObject *object, s32 color) {
-    NNS_G3dMdlSetMdlSpecAll(object->mModel->mUnk_04.mResMdl, color);
+    NNS_G3dMdlSetMdlSpecAll(object->mModel->mRenderObj.mResMdl, color);
 }
 
 void SetModelEmission(struct ModelObject *object, s32 color) {
-    NNS_G3dMdlSetMdlEmiAll(object->mModel->mUnk_04.mResMdl, color);
+    NNS_G3dMdlSetMdlEmiAll(object->mModel->mRenderObj.mResMdl, color);
 }
 
 void SetModelLightFlags(struct ModelObject *object, s32 lightFlags) {
-    NNS_G3dMdlSetMdlLightEnableFlagAll(object->mModel->mUnk_04.mResMdl, lightFlags);
+    NNS_G3dMdlSetMdlLightEnableFlagAll(object->mModel->mRenderObj.mResMdl, lightFlags);
 }
 
 void InitView3d(struct View3d *view) {

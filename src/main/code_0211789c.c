@@ -129,7 +129,7 @@ void ComputeMBoxRotation(struct ItemObject *item, MtxFx43 *rotation) {
     Vec3 forwardPart;
     s64 minLengthSquared;
 
-    GetFieldControl(item->mStatus.mUnk_10);
+    GetFieldControl(item->mStatus.mControlIndex);
     side.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     side.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
     side.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
@@ -182,9 +182,9 @@ void UpdateMBoxIdle(struct ItemObject *item) {
     Vec3 cameraUp;
     Vec3 cameraPos;
 
-    control = GetFieldControl(item->mStatus.mUnk_10);
+    control = GetFieldControl(item->mStatus.mControlIndex);
     work = item->mWork;
-    GetFieldControl(item->mStatus.mUnk_10);
+    GetFieldControl(item->mStatus.mControlIndex);
     cameraForward = data_02159e94->mCamera->mCamera.mForward;
     SetVec3_inline(&cameraRight, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
                    NNS_G3dGlb.mCameraMtx.mRows[2].x);
@@ -202,7 +202,7 @@ void UpdateMBoxIdle(struct ItemObject *item) {
         return;
     }
     RequestItemDrag(item);
-    GetFieldControl(item->mStatus.mUnk_10);
+    GetFieldControl(item->mStatus.mControlIndex);
     work->mTouchAngle = GetMBoxTouchAngle(item->mWork);
 }
 
@@ -217,9 +217,9 @@ void UpdateMBoxCrank(struct ItemObject *item) {
     Vec3 cameraUp;
     Vec3 cameraPos;
 
-    control = GetFieldControl(item->mStatus.mUnk_10);
+    control = GetFieldControl(item->mStatus.mControlIndex);
     work = item->mWork;
-    GetFieldControl(item->mStatus.mUnk_10);
+    GetFieldControl(item->mStatus.mControlIndex);
     cameraForward = data_02159e94->mCamera->mCamera.mForward;
     SetVec3_inline(&cameraRight, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
                    NNS_G3dGlb.mCameraMtx.mRows[2].x);
@@ -234,7 +234,7 @@ void UpdateMBoxCrank(struct ItemObject *item) {
         return;
     }
     if ((data_02159e94->mTouch.mFlags & 1) != 0) {
-        GetFieldControl(item->mStatus.mUnk_10);
+        GetFieldControl(item->mStatus.mControlIndex);
         touchAngle = GetMBoxTouchAngle(item->mWork);
         angleDelta = touchAngle - work->mTouchAngle;
         if (angleDelta > 0x8000) {

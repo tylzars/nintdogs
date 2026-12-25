@@ -66,7 +66,7 @@ void SetNsbcaAnim(struct NsbcaAnim *anim, void *resource) {
         }
         NNS_G3dRenderObjAddAnmObj(anim->mRenderObj, anim->mAnmObj);
         frames = GetAnmFrameCount(anim->mAnmObj->mResAnm);
-        anim->mUnk_14.mUnk_00 = 0;
+        anim->mUnk_14.mPlayMode = 0;
         anim->mUnk_14.mUnk_01 = 0;
         anim->mUnk_14.mUnk_02 = 0;
         anim->mUnk_14.mFrameCount = frames >> 0xc;
@@ -75,7 +75,7 @@ void SetNsbcaAnim(struct NsbcaAnim *anim, void *resource) {
         anim->mUnk_14.mFrameIndex = 0;
         return;
     }
-    anim->mUnk_14.mUnk_00 = 0;
+    anim->mUnk_14.mPlayMode = 0;
     anim->mUnk_14.mUnk_01 = 0;
     anim->mUnk_14.mUnk_02 = 0;
     anim->mUnk_14.mFrameCount = 0;
@@ -99,25 +99,25 @@ static inline NNSG3dAnmObj *AllocMatAnmObj(NNSFndHeapHandle heap, NNSG3dRenderOb
     return anmObj;
 }
 
-static inline void InitMatAnim(struct Unk020c93d4 *anim, s32 kind, NNSG3dRenderObj *renderObj, NNSG3dAnmObj *anmObj,
+static inline void InitMatAnim(struct MatAnim *anim, s32 kind, NNSG3dRenderObj *renderObj, NNSG3dAnmObj *anmObj,
                                NNSG3dResTex *tex) {
-    anim->mUnk_00.mUnk_00 = 0;
-    anim->mUnk_00.mUnk_01 = 0;
-    anim->mUnk_00.mUnk_02 = 0;
-    anim->mUnk_00.mFrameCount = 0;
-    anim->mUnk_00.mUnk_06 = 0;
-    anim->mUnk_00.mUnk_08 = 0x1000;
-    anim->mUnk_00.mFrameIndex = 0;
-    anim->mUnk_10 = kind;
+    anim->mPlayMode.mPlayMode = 0;
+    anim->mPlayMode.mUnk_01 = 0;
+    anim->mPlayMode.mUnk_02 = 0;
+    anim->mPlayMode.mFrameCount = 0;
+    anim->mPlayMode.mUnk_06 = 0;
+    anim->mPlayMode.mUnk_08 = 0x1000;
+    anim->mPlayMode.mFrameIndex = 0;
+    anim->mKind = kind;
     anim->mUnk_12 = 0;
-    anim->mUnk_14 = renderObj;
-    anim->mUnk_18 = anmObj;
-    anim->mUnk_1c = tex;
+    anim->mRenderObj = renderObj;
+    anim->mAnmObj = anmObj;
+    anim->mTexture = tex;
 }
 
-struct Unk020c93d4 *CreateMatAnims(NNSFndHeapHandle heap, s32 kind, s32 count, NNSG3dRenderObj *renderObj,
-                                   NNSG3dResTex *tex) {
-    struct Unk020c93d4 *anims;
+struct MatAnim *CreateMatAnims(NNSFndHeapHandle heap, s32 kind, s32 count, NNSG3dRenderObj *renderObj,
+                               NNSG3dResTex *tex) {
+    struct MatAnim *anims;
     NNSG3dAnmObj *anmObj;
     s32 i;
 
@@ -129,34 +129,34 @@ struct Unk020c93d4 *CreateMatAnims(NNSFndHeapHandle heap, s32 kind, s32 count, N
     return anims;
 }
 
-struct Unk020c93d4 *CreateNsbtaAnims(NNSFndHeapHandle heap, s32 count, NNSG3dRenderObj *renderObj) {
+struct MatAnim *CreateNsbtaAnims(NNSFndHeapHandle heap, s32 count, NNSG3dRenderObj *renderObj) {
     return CreateMatAnims(heap, MAT_ANIM_NSBTA, count, renderObj, NULL);
 }
 
-struct Unk020c93d4 *CreateNsbtpAnims(NNSFndHeapHandle heap, s32 count, NNSG3dRenderObj *renderObj, NNSG3dResTex *tex) {
+struct MatAnim *CreateNsbtpAnims(NNSFndHeapHandle heap, s32 count, NNSG3dRenderObj *renderObj, NNSG3dResTex *tex) {
     return CreateMatAnims(heap, MAT_ANIM_NSBTP, count, renderObj, tex);
 }
 
-struct Unk020c93d4 *CreateNsbmaAnims(NNSFndHeapHandle heap, s32 count, NNSG3dRenderObj *renderObj) {
+struct MatAnim *CreateNsbmaAnims(NNSFndHeapHandle heap, s32 count, NNSG3dRenderObj *renderObj) {
     return CreateMatAnims(heap, MAT_ANIM_NSBMA, count, renderObj, NULL);
 }
 
-static inline void ResetMatAnim(struct Unk020c93d4 *anim, s32 frames) {
-    anim->mUnk_00.mUnk_00 = 0;
-    anim->mUnk_00.mUnk_01 = 0;
-    anim->mUnk_00.mUnk_02 = 0;
-    anim->mUnk_00.mFrameCount = frames >> 0xc;
-    anim->mUnk_00.mUnk_06 = 0;
-    anim->mUnk_00.mUnk_08 = 0x1000;
-    anim->mUnk_00.mFrameIndex = 0;
+static inline void ResetMatAnim(struct MatAnim *anim, s32 frames) {
+    anim->mPlayMode.mPlayMode = 0;
+    anim->mPlayMode.mUnk_01 = 0;
+    anim->mPlayMode.mUnk_02 = 0;
+    anim->mPlayMode.mFrameCount = frames >> 0xc;
+    anim->mPlayMode.mUnk_06 = 0;
+    anim->mPlayMode.mUnk_08 = 0x1000;
+    anim->mPlayMode.mFrameIndex = 0;
 }
 
-void SetMatAnim(struct Unk020c93d4 *anim, void *resource) {
+void SetMatAnim(struct MatAnim *anim, void *resource) {
     if (resource != NULL) {
-        NNS_G3dRenderObjRemoveAnmObj(anim->mUnk_14, anim->mUnk_18);
-        NNS_G3dAnmObjInit(anim->mUnk_18, resource, anim->mUnk_14->mResMdl, anim->mUnk_1c);
-        NNS_G3dRenderObjAddAnmObj(anim->mUnk_14, anim->mUnk_18);
-        ResetMatAnim(anim, GetAnmFrameCount(anim->mUnk_18->mResAnm));
+        NNS_G3dRenderObjRemoveAnmObj(anim->mRenderObj, anim->mAnmObj);
+        NNS_G3dAnmObjInit(anim->mAnmObj, resource, anim->mRenderObj->mResMdl, anim->mTexture);
+        NNS_G3dRenderObjAddAnmObj(anim->mRenderObj, anim->mAnmObj);
+        ResetMatAnim(anim, GetAnmFrameCount(anim->mAnmObj->mResAnm));
         return;
     }
     ResetMatAnim(anim, 0);

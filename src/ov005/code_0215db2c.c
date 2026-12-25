@@ -175,7 +175,7 @@ void UpdateDogState1105(struct DogObject *dog) {
     }
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
-    dog->mUnk_488++;
+    dog->mStateCounter++;
     if (PickRandomBelow_inline(0x12c) == 0) {
         dog->mStep = 1 - dog->mStep;
     }
@@ -197,7 +197,7 @@ void UpdateDogState1106(struct DogObject *dog) {
     }
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
-    dog->mUnk_488++;
+    dog->mStateCounter++;
     if (PickRandomBelow_inline(0x12c) == 0) {
         dog->mStep = 1 - dog->mStep;
     }
@@ -219,7 +219,7 @@ void UpdateDogState1107(struct DogObject *dog) {
     }
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
-    dog->mUnk_488++;
+    dog->mStateCounter++;
     if (PickRandomBelow_inline(0x12c) == 0) {
         dog->mStep = 1 - dog->mStep;
     }

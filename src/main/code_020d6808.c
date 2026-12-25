@@ -109,7 +109,7 @@ void NopFieldEntryCallback(void) {
 
 void CompareOwnerMacCallback(void) {
     s64 clockValue;
-    struct Unk020cd6bc *ownerStatus;
+    struct TimeStamp *ownerStatus;
     u8 macAddress[8];
 
     clockValue = GetClockOffset();
@@ -128,23 +128,23 @@ struct Unk02159e74B *CreateFieldWork(void *heap, void *args) {
     s32 kind;
     struct WalkNpcEntry *npcRecord;
     s16 slotIndex;
-    struct Unk020d9938C *dogSlot;
+    struct FieldDogSlot *dogSlot;
     s32 slotFlags;
     s32 recordIndex;
     s16 walkSlot;
     s16 dogNumber;
     s32 walkFlags;
-    struct Unk020d9938C *walkDogSlot;
+    struct FieldDogSlot *walkDogSlot;
     s32 recordValue;
     s32 dogCount;
     s16 dogIndex;
-    struct Unk020d9938C *copySlot;
+    struct FieldDogSlot *copySlot;
     void *copyDog;
     s16 kennelIndex;
     u8(*noVoices)[0x13c];
-    struct Unk020d9938C *kennelSlot;
+    struct FieldDogSlot *kennelSlot;
     s16 hotelIndex;
-    struct Unk020d9938C *hotelDogSlot;
+    struct FieldDogSlot *hotelDogSlot;
     void *hotelDog;
     struct Unk020d5e78 *swapBuffer;
     s32 argsTag;
@@ -187,10 +187,10 @@ struct Unk02159e74B *CreateFieldWork(void *heap, void *args) {
             work->mUnk_24[0] = LoadNpcDog(heap, npcRecord->mNpcDogIndex);
             dogSlot = gFieldSetup->mUnk_20;
             for (slotIndex = 0; slotIndex < 3; slotIndex++) {
-                slotFlags = dogSlot->mUnk_00;
+                slotFlags = dogSlot->mFlags;
                 if ((slotFlags & 1) != 0 && (slotFlags & 2) != 0) {
-                    dogSlot->mUnk_04 = work->mUnk_24[0];
-                    dogSlot->mUnk_10 = gWalkData->mUnk_08[0];
+                    dogSlot->mSaveData = work->mUnk_24[0];
+                    dogSlot->mReactionLevel = gWalkData->mUnk_08[0];
                     break;
                 }
                 dogSlot++;
@@ -208,11 +208,11 @@ struct Unk02159e74B *CreateFieldWork(void *heap, void *args) {
             dogNumber = 0;
             for (walkSlot = 0; walkSlot < 3; walkSlot++) {
                 walkDogSlot = &gFieldSetup->mUnk_20[walkSlot];
-                walkFlags = walkDogSlot->mUnk_00;
+                walkFlags = walkDogSlot->mFlags;
                 if ((walkFlags & 1) != 0 && (walkFlags & 2) != 0 && gWalkData->mNpcRecordIndices[dogNumber] >= 0) {
-                    walkDogSlot->mUnk_04 = work->mUnk_24[dogNumber];
+                    walkDogSlot->mSaveData = work->mUnk_24[dogNumber];
                     recordValue = gWalkData->mUnk_08[dogNumber];
-                    walkDogSlot->mUnk_10 = recordValue;
+                    walkDogSlot->mReactionLevel = recordValue;
                     dogNumber++;
                 }
             }
@@ -233,8 +233,8 @@ struct Unk02159e74B *CreateFieldWork(void *heap, void *args) {
             while (dogIndex < work->mUnk_20) {
                 copySlot = &gFieldSetup->mUnk_20[dogIndex];
                 copyDog = work->mUnk_24[dogIndex];
-                if ((copySlot->mUnk_00 & 1) != 0 && (copySlot->mUnk_00 & 2) != 0) {
-                    copySlot->mUnk_04 = copyDog;
+                if ((copySlot->mFlags & 1) != 0 && (copySlot->mFlags & 2) != 0) {
+                    copySlot->mSaveData = copyDog;
                 }
                 dogIndex++;
             }
@@ -247,8 +247,8 @@ struct Unk02159e74B *CreateFieldWork(void *heap, void *args) {
                 kennelSlot = &gFieldSetup->mUnk_20[kennelIndex];
                 voices = noVoices;
                 LoadKennelDog(&work->mUnk_24[kennelIndex], &voices, heap, kennelIndex);
-                kennelSlot->mUnk_04 = work->mUnk_24[kennelIndex];
-                kennelSlot->mUnk_08 = voices;
+                kennelSlot->mSaveData = work->mUnk_24[kennelIndex];
+                kennelSlot->mTrickVoices = voices;
             }
             break;
         case 0xe:
@@ -258,8 +258,8 @@ struct Unk02159e74B *CreateFieldWork(void *heap, void *args) {
             for (hotelIndex = 0; hotelIndex < work->mUnk_20; hotelIndex++) {
                 hotelDogSlot = &gFieldSetup->mUnk_20[hotelIndex];
                 hotelDog = work->mUnk_24[hotelIndex];
-                if ((hotelDogSlot->mUnk_00 & 1) != 0 && (hotelDogSlot->mUnk_00 & 2) != 0) {
-                    hotelDogSlot->mUnk_04 = hotelDog;
+                if ((hotelDogSlot->mFlags & 1) != 0 && (hotelDogSlot->mFlags & 2) != 0) {
+                    hotelDogSlot->mSaveData = hotelDog;
                 }
             }
             break;
@@ -390,7 +390,7 @@ void LoadFieldColFile(NNSFndHeapHandle heap, s32 mapIndex, s32 level) {
 void *CreateFieldView3d(void *heap) {
     s32 kind;
     s16 slotIndex;
-    struct Unk020d9938C *dogSlot;
+    struct FieldDogSlot *dogSlot;
     s32 slotFlags;
     struct DogObject *view;
     NNSFndHeapHandle viewHeap;
@@ -452,7 +452,7 @@ void *CreateFieldView3d(void *heap) {
             SetFirstLeadDog(gWalkRun->mDogIndex);
             dogSlot = gFieldSetup->mUnk_20;
             for (slotIndex = 0; slotIndex < 3; slotIndex++) {
-                slotFlags = dogSlot->mUnk_00;
+                slotFlags = dogSlot->mFlags;
                 if ((slotFlags & 1) != 0 && (slotFlags & 2) != 0) {
                     SetSecondLeadDog(slotIndex);
                     break;
@@ -1007,7 +1007,7 @@ s32 LoadField(void *args) {
             }
             break;
         case 0xc:
-            slotValue = soundSetup->mUnk_20[soundSetup->mUnk_1c].mUnk_10;
+            slotValue = soundSetup->mUnk_20[soundSetup->mUnk_1c].mReactionLevel;
             switch (slotValue) {
                 default:
                     if (slotValue == 2) {

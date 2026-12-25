@@ -160,7 +160,7 @@ void UpdateSpongeItemState2(struct ItemObject *item) {
     Vec3 axis;
 
     work = item->mWork;
-    GetFieldControl(item->mStatus.mUnk_10);
+    GetFieldControl(item->mStatus.mControlIndex);
     dog = GetDogObject(work->mDogIndex);
     GetDogPos(dog, &dogPos);
     cameraPos = data_02159e94->mCamera->mCamera.mPos;
@@ -209,7 +209,7 @@ void UpdateSpongeItemState3(struct ItemObject *item) {
     Vec3 emitterPos;
 
     work = item->mWork;
-    GetFieldControl(item->mStatus.mUnk_10);
+    GetFieldControl(item->mStatus.mControlIndex);
     dog = GetDogObject(work->mDogIndex);
     planeNormal.x = 0;
     planeNormal.y = 0;

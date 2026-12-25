@@ -25,7 +25,7 @@ static inline void UpdateDogState469Common_inline(struct DogObject *dog, s32 fra
         RequestCameraView(4, dog->mDogIndex);
         func_02039948(dog);
     }
-    dog->mUnk_48c = 0;
+    dog->mStateCounter2 = 0;
     SetDogState(dog, 0x3a8);
 }
 
@@ -166,9 +166,9 @@ BOOL UpdateDogPoseWaitState(struct DogObject *dog, s32 pose, s32 touchMask, BOOL
     dog->mCounters.mTouchMoveLevel = 0;
     UpdateDogPoseFace(dog, pose);
     if (touchedSpot != 0) {
-        dog->mUnk_b9 = TRUE;
+        dog->mCursorKind = TRUE;
     } else {
-        dog->mUnk_b9 = FALSE;
+        dog->mCursorKind = FALSE;
     }
     if (TryStartDogTouchState(dog, pose, touchMask, 0) != 0) {
         return TRUE;

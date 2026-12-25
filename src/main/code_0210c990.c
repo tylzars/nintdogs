@@ -95,7 +95,7 @@ void UpdateBalloonInflation(struct ItemObject *item) {
     s32 size;
 
     work = item->mWork;
-    GetFieldControl(item->mStatus.mUnk_10);
+    GetFieldControl(item->mStatus.mControlIndex);
     if ((data_02159e94->mMicFlags & 2) != 0) {
         if (work->mUnk_04 != 0) {
             item->mModelObject.mScale.x -= 0x29;
@@ -153,9 +153,9 @@ void UpdateBalloonInView(struct ItemObject *item) {
     Vec3 side;
     Vec3 eyeCopy;
 
-    camera = GetFieldControl(item->mStatus.mUnk_10);
+    camera = GetFieldControl(item->mStatus.mControlIndex);
     GetItemPosAheadOfCamera(item, &item->mMotion.mPos);
-    GetFieldControl(item->mStatus.mUnk_10);
+    GetFieldControl(item->mStatus.mControlIndex);
     eye = &eyeCopy;
     *eye = data_02159e94->mCamera->mCamera.mPos;
     VEC_Subtract(&item->mMotion.mPos, eye, &toward);
@@ -203,12 +203,12 @@ void UpdateHeldBalloon(struct ItemObject *item) {
     Vec3 side;
     Vec3 eyeCopy;
 
-    camera = GetFieldControl(item->mStatus.mUnk_10);
+    camera = GetFieldControl(item->mStatus.mControlIndex);
     if (camera == NULL) {
         return;
     }
     item->mMotion.mPos = data_02159e94->mTouchPos;
-    GetFieldControl(item->mStatus.mUnk_10);
+    GetFieldControl(item->mStatus.mControlIndex);
     eye = &eyeCopy;
     *eye = data_02159e94->mCamera->mCamera.mPos;
     VEC_Subtract(&item->mMotion.mPos, eye, &toward);
@@ -301,7 +301,7 @@ void UpdateBalloonFlight(struct ItemObject *item) {
     Vec3 front;
 
     work = item->mWork;
-    GetFieldControl(item->mStatus.mUnk_10);
+    GetFieldControl(item->mStatus.mControlIndex);
     work->mUnk_10++;
     damping = 8;
     if (IsBalloonVecOutside(&item->mMotion, 0x19a) != 0) {

@@ -47,7 +47,7 @@ struct FriendProfile {
     /* 5e */ u16 mUnk_5e;
     union {
         /* 60 */ u8 mLastMetTime[0x8];
-        /* 60 */ struct Unk020d0668 mUnk_60D;
+        /* 60 */ struct DateTimeStamp mUnk_60D;
     };
     /* 68 */ struct FriendDog mDogs[3];
 };

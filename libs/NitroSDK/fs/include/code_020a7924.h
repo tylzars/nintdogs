@@ -15,7 +15,7 @@ struct Unk020ad6fcB;
 struct CameraView;
 struct DogCamera;
 struct PotWork;
-struct Unk020c93d4;
+struct MatAnim;
 struct UpAxis;
 struct NsbcaAnim;
 struct Unk0213eac0;

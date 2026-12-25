@@ -357,7 +357,7 @@ u16 *GetFieldTagText(s32 tag, s32 which) {
         case 0x3000d:
             entry = &(GetDogSaveData(GetDogObject(data_02159e94->mTutorialDogIndex)))
                          ->mTricks[data_02159e94->mTutorialTrickIndex];
-            text = entry->mUnk_12;
+            text = entry->mName;
             break;
         case 0x30005:
             dog = GetDogObject(data_02159e94->mTutorialDogIndex);

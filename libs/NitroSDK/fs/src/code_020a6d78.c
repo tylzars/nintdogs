@@ -257,7 +257,7 @@ void InitLoadedItems(s16 unused) {
     while (j < objectCount) {
         newItem = initLoader->mObjects[j].mObject;
         init(newItem, initLoader->mHeap);
-        newItem->mStatus.mUnk_10 = 0;
+        newItem->mStatus.mControlIndex = 0;
         newItem->mItemIndex = gItemManager->mItemCount;
         j++;
         gItemManager->mItems[gItemManager->mItemCount] = newItem;

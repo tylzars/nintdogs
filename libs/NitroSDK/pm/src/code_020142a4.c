@@ -1277,7 +1277,7 @@ void EnterDogState599(struct DogObject *dogArg) {
     func_02025ba0(dogArg);
     mode = gFieldSetup->mUnk_00;
     if (mode == 0xc || mode == 0x8003) {
-        entryIndex = PickRandomBelow_inline(gMapToolData->mUnk_20[0xb].mCount);
+        entryIndex = PickRandomBelow_inline(gMapToolData->mEntryGroups[0xb].mCount);
         entry = GetMapToolEntry(0xb, entryIndex);
         if (entry != NULL) {
             dogArg->mMoveTargetPos = entry->mUnk_08;
@@ -1718,9 +1718,9 @@ void EnterDogState1144(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x13;
     SetDogRunAMotion(dog);
     func_02025ba0(dog);
-    flags = &dog->mUnk_b5;
-    *flags = dog->mUnk_b5 | 2;
-    *flags = dog->mUnk_b5 | 4;
+    flags = &dog->mAbsentFlags;
+    *flags = dog->mAbsentFlags | 2;
+    *flags = dog->mAbsentFlags | 4;
 }
 
 void EnterDogState1145(struct DogObject *object) {
@@ -1738,7 +1738,7 @@ void EnterDogState1145(struct DogObject *object) {
     }
     object->mModelObject.mModelFlags &= ~1;
     ShowWornAccessories(object->mDogIndex);
-    object->mUnk_b5 |= 7;
+    object->mAbsentFlags |= 7;
 }
 
 void EnterDogState1146(struct DogObject *dog) {
@@ -1749,9 +1749,9 @@ void EnterDogState1146(struct DogObject *dog) {
     func_020256ec(dog);
     dog->mModelObject.mModelFlags |= 1;
     HideWornAccessories(dog->mDogIndex);
-    flags = &dog->mUnk_b5;
-    *flags = dog->mUnk_b5 | 3;
-    *flags = dog->mUnk_b5 & ~4;
+    flags = &dog->mAbsentFlags;
+    *flags = dog->mAbsentFlags | 3;
+    *flags = dog->mAbsentFlags & ~4;
 }
 
 void EnterDogState1147(struct DogObject *dog) {
@@ -1761,7 +1761,7 @@ void EnterDogState1147(struct DogObject *dog) {
     dog->mSwingKind = 1;
     SetDogRunAMotion(dog);
     SetDogWideCollisionPriority3(dog);
-    dog->mUnk_948 |= 1;
+    dog->mItemGripFlags |= 1;
     AddFrontDog(gDogFieldControl, dog->mDogIndex);
 }
 
@@ -1772,7 +1772,7 @@ void EnterDogState1148(struct DogObject *dog) {
     dog->mSwingKind = 1;
     func_02026688(dog);
     func_02025d04(dog);
-    dog->mUnk_948 |= 1;
+    dog->mItemGripFlags |= 1;
 }
 
 void EnterDogState1149(struct DogObject *dog) {
@@ -1782,7 +1782,7 @@ void EnterDogState1149(struct DogObject *dog) {
     dog->mSwingKind = 1;
     SetDogTurnMotion(dog);
     func_02025d04(dog);
-    dog->mUnk_948 |= 2;
+    dog->mItemGripFlags |= 2;
 }
 
 void EnterDogState1150(struct DogObject *dog) {
@@ -4229,13 +4229,13 @@ void UpdateDogSubPoseCondition4(struct DogObject *dog, s32 subPose) {
             case 4:
                 kindOnState4 = dog->mConditionKind;
                 if (kindOnState4 != 5 && kindOnState4 != 4) {
-                    dog->mUnk_948 = 1;
+                    dog->mItemGripFlags = 1;
                 }
                 break;
             case 7:
                 kindOnState7 = dog->mConditionKind;
                 if (kindOnState7 != 5 && kindOnState7 != 4) {
-                    dog->mUnk_948 = 8;
+                    dog->mItemGripFlags = 8;
                 }
                 break;
         }
@@ -4276,9 +4276,9 @@ void UpdateDogSubPoseCondition5(struct DogObject *dog, s32 subPose) {
               : TryStartDogAction(dog, subPose, FALSE) != 0 ? TRUE
                                                             : SetDogSubPoseActionState(dog, (s16) subPose) != 0;
     if (handled != 0) {
-        if (IsDogSleepTime(dog) != 0 && (dog->mUnk_b8 = dog->mUnk_b8 + 1) >= 2) {
+        if (IsDogSleepTime(dog) != 0 && (dog->mSleepEventCount = dog->mSleepEventCount + 1) >= 2) {
             func_0202812c(dog);
-            dog->mUnk_b8 = 0;
+            dog->mSleepEventCount = 0;
         }
         AddDogStat(dog, 2, 0xfffff448);
         dog->mCounters.mAfterCondition5Timer = 0xa;
@@ -4337,7 +4337,7 @@ void UpdateDogState0(struct DogObject *dog) {
     s32 setLook;
 
     UpdateDogFaceAndLookByCondition(dog);
-    lookMode = dog->mUnk_93B;
+    lookMode = dog->mLookModeU;
     setLook = TRUE;
     if (lookMode <= 0x18 && ((setLook << lookMode) & 0x1800003) != 0) {
         setLook = FALSE;
@@ -4351,7 +4351,7 @@ void UpdateDogState1(struct DogObject *dog) {
     s32 setLook;
 
     UpdateDogFaceAndLookByCondition(dog);
-    lookMode = dog->mUnk_93B;
+    lookMode = dog->mLookModeU;
     setLook = TRUE;
     if (lookMode <= 0x18 && ((setLook << lookMode) & 0x1800003) != 0) {
         setLook = FALSE;
@@ -4365,7 +4365,7 @@ void UpdateDogState2(struct DogObject *dog) {
     s32 setLook;
 
     UpdateDogFaceAndLookByCondition(dog);
-    lookMode = dog->mUnk_93B;
+    lookMode = dog->mLookModeU;
     setLook = TRUE;
     if (lookMode <= 0x18 && ((setLook << lookMode) & 0x1800003) != 0) {
         setLook = FALSE;
@@ -4379,7 +4379,7 @@ void UpdateDogState3(struct DogObject *dog) {
     s32 setLook;
 
     UpdateDogFaceAndLookByCondition(dog);
-    lookMode = dog->mUnk_93B;
+    lookMode = dog->mLookModeU;
     setLook = TRUE;
     if (lookMode <= 0x18 && ((setLook << lookMode) & 0x1800003) != 0) {
         setLook = FALSE;
@@ -4393,7 +4393,7 @@ void UpdateDogState4(struct DogObject *dog) {
     s32 setLook;
 
     UpdateDogFaceAndLookByCondition(dog);
-    lookMode = dog->mUnk_93B;
+    lookMode = dog->mLookModeU;
     setLook = TRUE;
     if (lookMode <= 0x18 && ((setLook << lookMode) & 0x1800003) != 0) {
         setLook = FALSE;
@@ -4407,7 +4407,7 @@ void UpdateDogState5(struct DogObject *dog) {
     s32 setLook;
 
     UpdateDogFaceAndLookByCondition(dog);
-    lookMode = dog->mUnk_93B;
+    lookMode = dog->mLookModeU;
     setLook = TRUE;
     if (lookMode <= 0x18 && ((setLook << lookMode) & 0x1800003) != 0) {
         setLook = FALSE;
@@ -4421,7 +4421,7 @@ void UpdateDogState6(struct DogObject *dog) {
     s32 setLook;
 
     UpdateDogFaceAndLookByCondition(dog);
-    lookMode = dog->mUnk_93B;
+    lookMode = dog->mLookModeU;
     setLook = TRUE;
     if (lookMode <= 0x18 && ((setLook << lookMode) & 0x1800003) != 0) {
         setLook = FALSE;
@@ -4549,7 +4549,7 @@ void UpdateDogState13(struct DogObject *dog) {
     s32 setLook;
 
     UpdateDogFaceAndLookByCondition(dog);
-    lookMode = dog->mUnk_93B;
+    lookMode = dog->mLookModeU;
     setLook = TRUE;
     if (lookMode <= 0x18 && ((setLook << lookMode) & 0x1800003) != 0) {
         setLook = FALSE;
@@ -4563,7 +4563,7 @@ void UpdateDogState14(struct DogObject *dog) {
     s32 setLook;
 
     UpdateDogFaceAndLookByCondition(dog);
-    lookMode = dog->mUnk_93B;
+    lookMode = dog->mLookModeU;
     setLook = TRUE;
     if (lookMode <= 0x18 && ((setLook << lookMode) & 0x1800003) != 0) {
         setLook = FALSE;
@@ -4577,7 +4577,7 @@ void UpdateDogState100(struct DogObject *dog) {
     s32 setLook;
 
     UpdateDogFaceAndLookByCondition(dog);
-    lookMode = dog->mUnk_93B;
+    lookMode = dog->mLookModeU;
     setLook = TRUE;
     if (lookMode <= 0x18 && ((setLook << lookMode) & 0x1800003) != 0) {
         setLook = FALSE;
@@ -4591,7 +4591,7 @@ void UpdateDogState101(struct DogObject *dog) {
     s32 setLook;
 
     UpdateDogFaceAndLookByCondition(dog);
-    lookMode = dog->mUnk_93B;
+    lookMode = dog->mLookModeU;
     setLook = TRUE;
     if (lookMode <= 0x18 && ((setLook << lookMode) & 0x1800003) != 0) {
         setLook = FALSE;
@@ -4605,7 +4605,7 @@ void UpdateDogState102(struct DogObject *dog) {
     s32 setLook;
 
     UpdateDogFaceAndLookByCondition(dog);
-    lookMode = dog->mUnk_93B;
+    lookMode = dog->mLookModeU;
     setLook = TRUE;
     if (lookMode <= 0x18 && ((setLook << lookMode) & 0x1800003) != 0) {
         setLook = FALSE;
@@ -4643,7 +4643,7 @@ struct DogCameraTurnFuncs gDogCameraTurnFuncs = {NopDogCameraTurn,         TurnD
 void (*gDogSubPoseUpdateFuncs[6])() = {UpdateDogSubPose,           UpdateDogSubPose,
                                        UpdateDogSubPose,           UpdateDogSubPoseCondition3,
                                        UpdateDogSubPoseCondition4, UpdateDogSubPoseCondition5};
-struct Unk0214da7c *gMapToolData = NULL;
+struct MapToolData *gMapToolData = NULL;
 
 #pragma define_section ITCM ".itcm" abs32 RWX
 #pragma section ITCM begin
@@ -5270,7 +5270,7 @@ void PoseDogHeadJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
         dog->mHeadPos.x = worldMtx.mRows[3].x;
         dog->mHeadPos.y = worldY;
         dog->mHeadPos.z = worldZ;
-        TransformPoint(&breedOffset, &worldMtx, &dog->mUnk_2e8);
+        TransformPoint(&breedOffset, &worldMtx, &dog->mMouthPos);
         TransformPoint(&pointOffset1, &worldMtx, &dog->mHeadFrontPos);
         TransformPoint(&pointOffset2, &worldMtx, &dog->mHeadTopPos);
     }

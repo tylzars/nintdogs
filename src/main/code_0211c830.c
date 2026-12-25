@@ -82,8 +82,8 @@ s32 LoadRoad(void *heap, s32 area) {
     long model;
     long slotIndex;
     s32 wanted;
-    struct Unk020c93d4 *roadAnim;
-    struct Unk020c93d4 *materialAnim;
+    struct MatAnim *roadAnim;
+    struct MatAnim *materialAnim;
     char path[64];
     struct ModelRes *models[3][8];
     void *anims[3][8];
@@ -131,8 +131,8 @@ s32 LoadRoad(void *heap, s32 area) {
     CreateModelNsbtaAnims(gRoad->mUnk_48, heap, 1);
     roadAnim = gRoad->mUnk_48->mNsbtaAnims;
     SetMatAnim(roadAnim, LoadFirstFileEntry(heap, "/Field/RD_road_a.nsbta"));
-    roadAnim->mUnk_00.mUnk_08 = 0;
-    roadAnim->mUnk_00.mUnk_00 = 0;
+    roadAnim->mPlayMode.mUnk_08 = 0;
+    roadAnim->mPlayMode.mPlayMode = 0;
     gRoad->mUnk_4c = CreateModelObject(heap, 0x88, vrModel);
     AddChildNode(&gRoad->mUnk_230, &gRoad->mUnk_4c->mNode);
     for (row = 0; row < 3; row++) {
@@ -158,12 +158,12 @@ s32 LoadRoad(void *heap, s32 area) {
                         CreateModelNsbmaAnims(gRoad->mUnk_50[row][model].mUnk_00[slotIndex], heap, 1);
                         materialAnim = gRoad->mUnk_50[row][model].mUnk_00[slotIndex]->mNsbmaAnims;
                         SetMatAnim(materialAnim, anims[row][model]);
-                        materialAnim->mUnk_00.mUnk_08 = 0;
-                        materialAnim->mUnk_00.mUnk_00 = 0;
+                        materialAnim->mPlayMode.mUnk_08 = 0;
+                        materialAnim->mPlayMode.mPlayMode = 0;
                         if (ComputeTimeOfDay(1) == 1) {
-                            materialAnim->mUnk_00.mFrameIndex = 0;
+                            materialAnim->mPlayMode.mFrameIndex = 0;
                         } else {
-                            materialAnim->mUnk_00.mFrameIndex = 0x1000;
+                            materialAnim->mPlayMode.mFrameIndex = 0x1000;
                         }
                     }
                 } else {
@@ -180,7 +180,7 @@ s32 LoadRoad(void *heap, s32 area) {
         gRoad->mUnk_00 = 0;
     }
     gRoad->mUnk_0c = 0;
-    gRoad->mUnk_48->mNsbtaAnims->mUnk_00.mUnk_08 = gRoad->mUnk_0c;
+    gRoad->mUnk_48->mNsbtaAnims->mPlayMode.mUnk_08 = gRoad->mUnk_0c;
     gRoad->mUnk_08 = 1;
     gRoad->mUnk_2c = NULL;
     gRoad->mUnk_30 = NULL;
@@ -639,7 +639,7 @@ void SetRoadScrollSpeed(s32 dogSpeedX) {
 
     gRoad->mUnk_0c = MUL_FIXED12_ROUNDED(dogSpeedX, 0xa000);
     road = gRoad;
-    road->mUnk_48->mNsbtaAnims->mUnk_00.mUnk_08 = road->mUnk_0c;
+    road->mUnk_48->mNsbtaAnims->mPlayMode.mUnk_08 = road->mUnk_0c;
 }
 
 // Fraction of one step walked so far; a full step starts over.

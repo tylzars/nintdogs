@@ -23,9 +23,9 @@ static inline void UpdateDogState451Common_inline(struct DogObject *dog, s32 nex
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     if (touchedSpot != 0) {
-        dog->mUnk_b9 = TRUE;
+        dog->mCursorKind = TRUE;
     } else {
-        dog->mUnk_b9 = FALSE;
+        dog->mCursorKind = FALSE;
     }
     if (isAnimAtEnd == FALSE) {
         return;
@@ -228,7 +228,7 @@ void UpdateDogState454(struct DogObject *dog) {
             dog->mCounters.mTouchMoveLevel = timer - 1;
         }
     }
-    dog->mUnk_b9 = TRUE;
+    dog->mCursorKind = TRUE;
     if (dog->mStateValue4 > 5) {
         SetDogState(dog, 0xec);
         return;

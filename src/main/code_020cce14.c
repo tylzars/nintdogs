@@ -16,7 +16,7 @@
 #include "code_02080b4c.h"
 
 // TRUE once the day the stamp was made on is over.
-s32 IsNewDaySinceStamp(struct Unk020cd6bc *stamp, struct RTCDate *date, struct RTCTime *time) {
+s32 IsNewDaySinceStamp(struct TimeStamp *stamp, struct RTCDate *date, struct RTCTime *time) {
     s32 year;
     s32 month;
     s32 day;
@@ -31,16 +31,16 @@ s32 IsNewDaySinceStamp(struct Unk020cd6bc *stamp, struct RTCDate *date, struct R
     struct RTCDate stampDate;
     struct RTCDate stampCopy;
 
-    year = stamp->mUnk_13;
+    year = stamp->mYear;
     stampDate.mYear = year;
-    month = stamp->mUnk_12;
+    month = stamp->mMonth;
     stampDate.mMonth = month;
-    day = stamp->mUnk_11;
+    day = stamp->mDay;
     datePtr = &stampDate;
     stampDate.mDay = day;
-    hour = stamp->mUnk_10;
-    minute = stamp->mUnk_0f;
-    second = stamp->mUnk_0e;
+    hour = stamp->mHour;
+    minute = stamp->mMinute;
+    second = stamp->mSecond;
     stampKey = day - 1 + (year * 0x180 + (month - 1) * 0x20);
     stampCopy = *datePtr;
     newDay = FALSE;

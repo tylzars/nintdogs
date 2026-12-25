@@ -105,7 +105,7 @@ void UpdateDogViewerModel(struct DogViewerModel *model) {
     if (IsNextDogAnmLoaded(gDogViewer->mDogLoader, 0) != 0) {
         SetModelNsbcaAnim(&model->mModelObject, GetNextDogAnm(gDogViewer->mDogLoader, 0));
         SetDogViewerModelSoundAnim(0);
-        anim->mUnk_14.mUnk_00 = 0;
+        anim->mUnk_14.mPlayMode = 0;
         ReleaseDogAnimBuffer(gDogViewer->mDogLoader, 0);
         SwapDogAnimBuffer(gDogViewer->mDogLoader, 0);
     }

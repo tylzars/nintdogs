@@ -309,7 +309,7 @@ u16 *GetWalkMeetMessageInsert(s32 tag, s32 variant) {
     u16 *text;
     s32 guestSlot;
     s16 i;
-    struct Unk020d9938C *slotAddress;
+    struct FieldDogSlot *slotAddress;
     s32 flags;
     struct Unk020cb9f8 *messageFile;
     void *dog;
@@ -318,7 +318,7 @@ u16 *GetWalkMeetMessageInsert(s32 tag, s32 variant) {
     slotAddress = gFieldSetup->mUnk_20;
     guestSlot = -1;
     for (i = 0; i < 3; i++) {
-        flags = slotAddress->mUnk_00;
+        flags = slotAddress->mFlags;
         if ((flags & 1) != 0 && (flags & 2) != 0) {
             guestSlot = i;
             break;
@@ -352,7 +352,7 @@ u16 *GetWalkMeetMessageInsert(s32 tag, s32 variant) {
 void UpdateWalkMeetFieldState(struct FieldControl *control) {
     s32 guestSlot;
     s16 i;
-    struct Unk020d9938C *slot;
+    struct FieldDogSlot *slot;
     s32 flags;
     s32 phase;
     s32 step;
@@ -370,7 +370,7 @@ void UpdateWalkMeetFieldState(struct FieldControl *control) {
     guestSlot = -1;
     slot = gFieldSetup->mUnk_20;
     for (i = 0; i < 3; i++) {
-        flags = slot->mUnk_00;
+        flags = slot->mFlags;
         if ((flags & 1) != 0 && (flags & 2) != 0) {
             guestSlot = i;
             break;
@@ -396,7 +396,7 @@ void UpdateWalkMeetFieldState(struct FieldControl *control) {
                         return;
                     }
                     GetDogObject(guestSlot);
-                    relation = gFieldSetup->mUnk_20[(s16) guestSlot].mUnk_10;
+                    relation = gFieldSetup->mUnk_20[(s16) guestSlot].mReactionLevel;
                     switch (relation) {
                         default:
                             if (relation == 2) {

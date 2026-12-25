@@ -27,9 +27,9 @@ static inline void UpdateDogState361To364_inline(struct DogObject *dog, s32 pose
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     if (touchedSpot != 0) {
-        dog->mUnk_b9 = TRUE;
+        dog->mCursorKind = TRUE;
     } else {
-        dog->mUnk_b9 = FALSE;
+        dog->mCursorKind = FALSE;
     }
     isTouchState = SetDogTouchActionState(dog, pose) != 0 ? TRUE : TryStartDogTouchState(dog, pose, 0x1f, 0) != 0;
     if (isTouchState != 0) {

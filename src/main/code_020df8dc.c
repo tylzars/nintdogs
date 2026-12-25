@@ -506,7 +506,7 @@ u16 *GetFirstDogMessageInsert(s32 tag, s32 index) {
 
 u16 *GetFieldMessageInsert(s32 tag, s32 index) {
     s16 slot;
-    struct Unk020d9938C *fieldDog;
+    struct FieldDogSlot *fieldDog;
     struct DogObject *dog;
     u16 *text;
     struct Unk02159e7cB *setup;
@@ -525,7 +525,7 @@ u16 *GetFieldMessageInsert(s32 tag, s32 index) {
                 case 0:
                     fieldDog = gFieldSetup->mUnk_20;
                     for (slot = 0; slot < 3; slot++) {
-                        if ((fieldDog->mUnk_00 & 4) != 0) {
+                        if ((fieldDog->mFlags & 4) != 0) {
                             dogSlot = slot;
                             break;
                         }

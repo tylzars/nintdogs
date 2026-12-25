@@ -4,7 +4,7 @@
 
 struct ScriptWindow;
 struct Unk020cb9f8;
-struct Unk020cd6bc;
+struct TimeStamp;
 struct RTCTime;
 struct RTCDate;
 

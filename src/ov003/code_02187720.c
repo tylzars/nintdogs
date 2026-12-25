@@ -181,9 +181,9 @@ void UpdateDogState272To280(struct DogObject *dog, s32 pose) {
         }
         isDone = dog->mStateValue == 0;
     } else {
-        GetTouchPointFacingCamera(gDogFieldControl, &dog->mLookTargetPos, &dog->mUnk_2e8);
+        GetTouchPointFacingCamera(gDogFieldControl, &dog->mLookTargetPos, &dog->mMouthPos);
         if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0 &&
-            IsTouchHeldNear(gDogFieldControl, &dog->mUnk_2e8,
+            IsTouchHeldNear(gDogFieldControl, &dog->mMouthPos,
                             MulFixedRoundedWide_inline(MulFixedRoundedWide_inline(GetDogScale(dog), GetDogScale(dog)),
                                                        0x19a)) != 0) {
             effectSlot = GetDogEffectSlot(dog->mDogIndex);

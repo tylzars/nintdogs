@@ -29,9 +29,9 @@ static inline void UpdateDogTouch569(struct DogObject *dog) {
         dog->mCounters.mTouchMoveLevel = 0;
     }
     if (dog->mCounters.mOffPointFrames == 0) {
-        dog->mUnk_b9 = 1;
+        dog->mCursorKind = 1;
     } else {
-        dog->mUnk_b9 = 0;
+        dog->mCursorKind = 0;
     }
     UpdateDogPoseFace(dog, GetDogAnimPose(dog));
 }
@@ -59,9 +59,9 @@ static inline void UpdateSideMoveDogTouch(struct DogObject *dog) {
         dog->mCounters.mTouchMoveLevel = 0;
     }
     if (dog->mCounters.mOffPointFrames == 0) {
-        dog->mUnk_b9 = 1;
+        dog->mCursorKind = 1;
     } else {
-        dog->mUnk_b9 = 0;
+        dog->mCursorKind = 0;
     }
     UpdateDogPoseFace(dog, GetDogAnimPose(dog));
 }

@@ -19,7 +19,7 @@ struct Camera;
 struct LightNode;
 struct GroupNode;
 struct ItemObject;
-struct Unk0210efa4B;
+struct Model;
 
 struct Camera {
     /* 00 */ struct ObjectNode mNode;
@@ -83,8 +83,8 @@ void UpdateLight(struct LightNode *light);
 void InitLight(struct LightNode *light, s32 lightId);
 struct LightNode *CreateLight(NNSFndHeapHandle heap, s32 lightId);
 void SetupResAndFreeTexData(NNSG3dResFileHeader *resource, void *heap);
-void InitBlendMtxs(struct Unk0210efa4B *model, NNSFndHeapHandle heap);
-struct Unk0210efa4B *CreateModel(s32 *heap, struct ModelRes *modelRes, s32 unused);
+void InitBlendMtxs(struct Model *model, NNSFndHeapHandle heap);
+struct Model *CreateModel(s32 *heap, struct ModelRes *modelRes, s32 unused);
 void SetModelRes(struct ModelRes *modelRes, NNSG3dResFileHeader *resource);
 struct ModelRes *CreateModelRes(void *heap, NNSG3dResFileHeader *resource);
 void InitModelRes(struct ModelRes *modelRes);

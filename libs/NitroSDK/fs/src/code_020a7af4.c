@@ -190,7 +190,7 @@ void GetItemPosAheadOfCamera(struct ItemObject *item, void *pos) {
     Vec3 forward;
     Vec3 cameraPos;
 
-    GetFieldControl(item->mStatus.mUnk_10);
+    GetFieldControl(item->mStatus.mControlIndex);
     forwardPtr = &forward;
     control = data_02159e94;
     cameraPtr = &cameraPos;
@@ -206,7 +206,7 @@ void GetPosAheadOfCamera(struct ItemObject *item, void *pos, s32 distance) {
     Vec3 forward;
     Vec3 cameraPos;
 
-    GetFieldControl(item->mStatus.mUnk_10);
+    GetFieldControl(item->mStatus.mControlIndex);
     forwardPtr = &forward;
     control = data_02159e94;
     cameraPtr = &cameraPos;
@@ -221,7 +221,7 @@ void GetCameraFacingMtx(struct ItemObject *item, MtxFx43 *mtx) {
     Vec3 upAxis;
     Vec3 backAxis;
 
-    GetFieldControl(item->mStatus.mUnk_10);
+    GetFieldControl(item->mStatus.mControlIndex);
     backPtr = &backAxis;
     *backPtr = data_02159e94->mCamera->mCamera.mForward;
     backAxis.x = -backAxis.x;

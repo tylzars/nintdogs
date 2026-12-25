@@ -85,7 +85,7 @@ BOOL UpdateDogLessonPose(struct DogObject *dog, s32 learnedState, s32 anim, s32 
                 scaleA = GetDogScale(dog);
                 scaleB = GetDogScale(dog);
                 scaleSq = MUL_FIXED12_ROUNDED_S64(scaleB, scaleA);
-                if (IsTouchHeldNear(gDogFieldControl, &dog->mUnk_2e8, MUL_FIXED12_ROUNDED_S64(scaleSq, 0x19a)) != 0) {
+                if (IsTouchHeldNear(gDogFieldControl, &dog->mMouthPos, MUL_FIXED12_ROUNDED_S64(scaleSq, 0x19a)) != 0) {
                     DeleteDogEmitterByResource(dog, 0x13, 0);
                     CreateDogSizedEmitter(dog, 0x12, 3, NULL, 1);
                     SetDogNextAnim(dog, 2, 0xd);

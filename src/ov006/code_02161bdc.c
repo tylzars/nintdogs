@@ -94,7 +94,7 @@ void InitAgilityBarB(struct AgilityObstacle *obstacle, s32 *heap, struct Unkov00
         barB->mSwayVelocities[jointIndex].x = 0;
         barB->mSwayVelocities[jointIndex].y = 0;
         barB->mSwayVelocities[jointIndex].z = 0;
-        resMdl = barB->mModel->mModel->mUnk_04.mResMdl;
+        resMdl = barB->mModel->mModel->mRenderObj.mResMdl;
         jointName[0] = 0;
         jointName[1] = 0;
         jointName[2] = 0;

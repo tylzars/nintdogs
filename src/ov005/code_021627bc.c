@@ -198,7 +198,7 @@ struct Unkov005_02165fa4 *InitBath(s32 *heap) {
     struct Unkov005_02165fa4 *newBath;
     s16 i;
     FSArchive *archive;
-    struct Unk020c93d4 *texAnim;
+    struct MatAnim *texAnim;
     char path[68];
 
     bath = gBath;
@@ -222,13 +222,13 @@ struct Unkov005_02165fa4 *InitBath(s32 *heap) {
     ArchiveUnload(archive);
     gBath->mUnk_84 = CreateModelObject(heap, 0x88, gBath->mUnk_7c);
     AddChildNode(&gBath->mUnk_00, &gBath->mUnk_84->mNode);
-    SetAllMaterialPolyAttrMaskBits(gBath->mUnk_84->mModel->mUnk_04.mResMdl, 1, 0x1f0000);
-    SetAllMaterialPolyAttrMaskBits(gBath->mUnk_84->mModel->mUnk_04.mResMdl, 1, 0x3f000000);
+    SetAllMaterialPolyAttrMaskBits(gBath->mUnk_84->mModel->mRenderObj.mResMdl, 1, 0x1f0000);
+    SetAllMaterialPolyAttrMaskBits(gBath->mUnk_84->mModel->mRenderObj.mResMdl, 1, 0x3f000000);
     CreateModelNsbtaAnims(gBath->mUnk_84, heap, 1);
     texAnim = gBath->mUnk_84->mNsbtaAnims;
     SetMatAnim(texAnim, gBath->mUnk_80);
-    texAnim->mUnk_00.mUnk_00 = 0;
-    texAnim->mUnk_00.mUnk_08 = 0x1000;
+    texAnim->mPlayMode.mPlayMode = 0;
+    texAnim->mPlayMode.mUnk_08 = 0x1000;
     SetDebugMonitorCallback(0xb, (void (*)()) GetBathRootNode);
     return gBath;
 }

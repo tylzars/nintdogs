@@ -105,7 +105,7 @@ void EnterDogState1064(struct DogObject *dog) {
     dog->mSwingKind = 1;
     SetDogRunAMotion(dog);
     func_02025538(dog);
-    dog->mUnk_948 |= 4;
+    dog->mItemGripFlags |= 4;
 }
 
 void EnterDogState1065(struct DogObject *dog) {
@@ -115,7 +115,7 @@ void EnterDogState1065(struct DogObject *dog) {
     dog->mSwingKind = 1;
     SetDogTurnMotion(dog);
     func_02025538(dog);
-    dog->mUnk_948 |= 4;
+    dog->mItemGripFlags |= 4;
 }
 
 void EnterDogState1066(struct DogObject *dog) {
@@ -280,7 +280,7 @@ void EnterDogState1084(struct DogObject *dog) {
     dog->mSwingKind = 1;
     SetDogTrotMotion(dog);
     func_02025ba0(dog);
-    dog->mUnk_948 |= 1;
+    dog->mItemGripFlags |= 1;
     toolEntry = GetMapToolEntry(9, 0);
     if (toolEntry == NULL) {
         return;

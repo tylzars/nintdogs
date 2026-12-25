@@ -21,7 +21,7 @@ static inline BOOL GetAgilityBarBPath(struct Unkov006_0215e870 *obstacle, struct
         placement = GetMapToolEntry(obstacle->mUnk_30, (s16) obstacle->mUnk_2c);
         *outPlacement = placement;
         if (placement != NULL) {
-            *outPath = &gMapToolData->mUnk_18[(s16) placement->mUnk_20];
+            *outPath = &gMapToolData->mPaths[(s16) placement->mUnk_20];
             if (*outPath != NULL) {
                 return TRUE;
             }
@@ -41,9 +41,9 @@ static inline struct MapToolPoint *GetAgilityBarBPathPoint(struct MapToolPath *p
         index = path->mPointCount - 1;
     }
     if (obstacle->mUnk_34 == 0) {
-        point = &gMapToolData->mUnk_1c[(s16) (path->mFirstPointIndex + index)];
+        point = &gMapToolData->mPathPoints[(s16) (path->mFirstPointIndex + index)];
     } else if (obstacle->mUnk_34 == 1) {
-        point = &gMapToolData->mUnk_1c[(s16) (path->mFirstPointIndex + path->mPointCount - 1 - index)];
+        point = &gMapToolData->mPathPoints[(s16) (path->mFirstPointIndex + path->mPointCount - 1 - index)];
     }
     return point;
 }

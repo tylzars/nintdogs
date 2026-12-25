@@ -461,7 +461,7 @@ void InitOwnerProfile(struct OwnerProfile *profile) {
     s16 commentIndex;
     u8 macAddress[6];
     union {
-        struct Unk020d0668 mUnk_00;
+        struct DateTimeStamp mUnk_00;
         u8 mUnk_00B[8];
     } dateTime;
     OwnerInfo ownerInfo;
@@ -484,7 +484,7 @@ void InitOwnerProfile(struct OwnerProfile *profile) {
     profile->mUnk_00B[0] = macLast;
     profile->mUnk_00B[1] = macAddress[4];
     profile->mUnk_00B[2] = macAddress[3];
-    hash = (dateTime.mUnk_00.mUnk_00 + dateTime.mUnk_00.mUnk_04) * 0x10dcd + 1;
+    hash = (dateTime.mUnk_00.mLowWord + dateTime.mUnk_00.mHighWord) * 0x10dcd + 1;
     profile->mUnk_00B[3] = hash >> 8;
     profile->mUnk_00B[4] = macAddress[2];
     profile->mUnk_00B[5] = hash;

@@ -675,7 +675,7 @@ BOOL SetupItemSound(struct SoundEmitter *emitter, s32 kind) {
         emitter->mLoopFlags = 0;
         emitter->mRefreshFlags = 0;
         emitter->mStartFlags = 0;
-        emitter->mUnk_0a = 0;
+        emitter->mReservedFlags = 0;
         emitter->mRequestValueFlags = 0;
         offset = kind - 0x3e;
         itemWork->mSetupKind = kind;
@@ -1075,8 +1075,8 @@ void UpdateItemSound(struct SoundEmitter *emitter, Vec3 *pos) {
                     func_02070dac(handle, gItemTrackMask, pitch);
                 }
             }
-            if ((emitter->mUnk_0a & slotBit) && *handle == NULL) {
-                emitter->mUnk_0a ^= slotBit;
+            if ((emitter->mReservedFlags & slotBit) && *handle == NULL) {
+                emitter->mReservedFlags ^= slotBit;
             }
         }
         emitter->mRefreshFlags = 0;

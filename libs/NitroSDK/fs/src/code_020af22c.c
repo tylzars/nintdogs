@@ -29,7 +29,7 @@ void LayOutRopeItem(struct ItemObject *item) {
     rope = item->mWork;
     ShowItem(item);
     item->mModelObject.mModelFlags |= 0x10;
-    GetFieldControl(item->mStatus.mUnk_10);
+    GetFieldControl(item->mStatus.mControlIndex);
     GetPosAheadOfCamera(item, &frontPos, 0x1a000);
     sidePos.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     sidePos.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;

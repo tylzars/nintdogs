@@ -80,7 +80,7 @@ BOOL UpdateDogLookAndTouch(struct DogObject *dog) {
     }
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
-    dog->mUnk_488++;
+    dog->mStateCounter++;
     if (IsTouchCounterItemCategory10(data_02159e94->mItemIndex) == 0 || (dog->mStep = dog->mStep + 1) > 0x12c) {
         lookMode = dog->mLookMode;
         switch (lookMode) {

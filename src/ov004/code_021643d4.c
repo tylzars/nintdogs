@@ -282,7 +282,7 @@ BOOL SetDogRandomRoadWalkGait(struct DogObject *dog) {
     u16 roll5;
 
     newState = dog->mState;
-    if (dog->mUnk_488 < 0x64) {
+    if (dog->mStateCounter < 0x64) {
         newState = 0x4b5;
     } else {
         dogKind = dog->mKind;
@@ -432,17 +432,17 @@ BOOL TryReactToDogCollision(struct DogObject *dog, struct DogObject *otherDog) {
     if (otherDog && IsDogCollidingWithDog(dog, GetDogIndex(otherDog)) != 0) {
         if (IsDogState1230To1232_inline(dog->mState) || IsDogState1230To1232_inline(otherDog->mState)) {
             if (IsDogMeetResultOpen() != 0) {
-                count = dog->mUnk_488;
-                dog->mUnk_488 = count - 1;
+                count = dog->mStateCounter;
+                dog->mStateCounter = count - 1;
             }
             SetDogState(dog, 0x4d0);
             return TRUE;
         }
         if (IsDogMeetResultOpen() != 0) {
-            dog->mUnk_488++;
+            dog->mStateCounter++;
         }
         if (IsGuestDog(dog->mDogIndex) != 0) {
-            if (dog->mUnk_488 >= 4) {
+            if (dog->mStateCounter >= 4) {
                 dog->mCollisionMask &= ~2;
                 SetDogStat(dog, 0, 0x2710);
                 SetDogStat(dog, 6, 0);
@@ -515,7 +515,7 @@ void UpdateDogState1181(struct DogObject *dog) {
     if (isTimeUp == 0) {
         return;
     }
-    if (dog->mUnk_488 >= 2) {
+    if (dog->mStateCounter >= 2) {
         switch (PickRandomBelow_inline(3)) {
             default:
                 return;
@@ -582,7 +582,7 @@ void UpdateDogState1184(struct DogObject *dog) {
     if (isAnimAtEnd == 0) {
         return;
     }
-    if (dog->mUnk_488 >= 2) {
+    if (dog->mStateCounter >= 2) {
         switch (PickRandomBelow_inline(3)) {
             default:
                 return;
@@ -763,7 +763,7 @@ void UpdateDogState1227(struct DogObject *dog) {
         return;
     }
     if (PickRandomBelow_inline(0xc8) == 0) {
-        if (dog->mUnk_488 >= 2) {
+        if (dog->mStateCounter >= 2) {
             switch (PickRandomBelow_inline(3)) {
                 default:
                     return;
@@ -915,7 +915,7 @@ void UpdateDogState1228(struct DogObject *dog) {
         return;
     }
     if (PickRandomBelow_inline(0xc8) == 0) {
-        if (dog->mUnk_488 >= 2) {
+        if (dog->mStateCounter >= 2) {
             switch (PickRandomBelow_inline(3)) {
                 default:
                     return;
@@ -980,7 +980,7 @@ void UpdateDogState1229(struct DogObject *dog) {
         return;
     }
     if (PickRandomBelow_inline(0xc8) == 0) {
-        if (dog->mUnk_488 >= 2) {
+        if (dog->mStateCounter >= 2) {
             switch (PickRandomBelow_inline(3)) {
                 default:
                     return;
@@ -1051,7 +1051,7 @@ void UpdateDogState1231(struct DogObject *dog) {
     if (PickRandomBelow_inline(0xc8) != 0) {
         return;
     }
-    if (dog->mUnk_488 >= 2) {
+    if (dog->mStateCounter >= 2) {
         roll = PickRandomBelow_inline(3);
         switch (roll) {
             default:
@@ -1095,7 +1095,7 @@ void UpdateDogState1232(struct DogObject *dog) {
         SetDogBackWalkMotion(dog);
         return;
     }
-    count = dog->mUnk_488;
+    count = dog->mStateCounter;
     if (count <= 0) {
         dog->mCollisionMask &= ~2;
         SetDogStat(dog, 0, 0x2710);
@@ -1169,7 +1169,7 @@ void UpdateDogState1233(struct DogObject *dog) {
     if (dog->mStateFrames <= 0xc8) {
         return;
     }
-    if (dog->mUnk_488 >= 2) {
+    if (dog->mStateCounter >= 2) {
         roll = PickRandomBelow_inline(3);
         switch (roll) {
             default:
@@ -1218,7 +1218,7 @@ void UpdateDogState1234(struct DogObject *dog) {
     if (dog->mStateFrames <= 0x46) {
         return;
     }
-    if (dog->mUnk_488 >= 2) {
+    if (dog->mStateCounter >= 2) {
         roll = PickRandomBelow_inline(3);
         switch (roll) {
             default:
@@ -1283,9 +1283,9 @@ void UpdateDogRoadLookAtCamera(struct DogObject *dog) {
     struct CameraPosVec cameraPos;
 
     if (IsFirstLeadHeld() == 0 && (data_02159e94->mTouch.mFlags & 2) != 0) {
-        dog->mUnk_488 = 0;
+        dog->mStateCounter = 0;
     }
-    if (dog->mUnk_488 < 0x64) {
+    if (dog->mStateCounter < 0x64) {
         cameraPos.mPos = data_02159e94->mCamera->mCamera.mPos;
         subPose = GetDogAnimSubPose(dog);
         switch (subPose) {
@@ -1371,7 +1371,7 @@ BOOL UpdateDogRoadStop(struct DogObject *dog, s32 pose, s32 leaveAtAnimEnd) {
     dog->mPos.x -= dog->mEventValue;
     dog->mAimPoints[0].x -= dog->mEventValue;
     dog->mAimPoints[1].x -= dog->mEventValue;
-    dog->mUnk_488++;
+    dog->mStateCounter++;
     if (IsRoadLoaded() != 0) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
@@ -1425,7 +1425,7 @@ void UpdateDogRoadStopToState(struct DogObject *dog, s32 pose, s32 nextState, s3
     dog->mPos.x -= dog->mEventValue;
     dog->mAimPoints[0].x -= dog->mEventValue;
     dog->mAimPoints[1].x -= dog->mEventValue;
-    dog->mUnk_488++;
+    dog->mStateCounter++;
     if (IsRoadLoaded() != 0) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
@@ -1500,7 +1500,7 @@ BOOL UpdateDogRoadWalk(struct DogObject *dog, s32 shouldCheckItem) {
     dog->mMoveTargetPos.x -= dog->mEventValue;
     dog->mAimPoints[0].x -= dog->mEventValue;
     dog->mAimPoints[1].x -= dog->mEventValue;
-    dog->mUnk_488++;
+    dog->mStateCounter++;
     if (IsRoadLoaded() != 0) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
@@ -1602,7 +1602,7 @@ void UpdateDogState1209(struct DogObject *dog) {
     dog->mMoveTargetPos.x -= dog->mEventValue;
     dog->mAimPoints[0].x -= dog->mEventValue;
     dog->mAimPoints[1].x -= dog->mEventValue;
-    dog->mUnk_488++;
+    dog->mStateCounter++;
     if (IsRoadLoaded() != 0) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
@@ -1631,7 +1631,7 @@ void UpdateDogState1210(struct DogObject *dog) {
     dog->mMoveTargetPos.x -= dog->mEventValue;
     dog->mAimPoints[0].x -= dog->mEventValue;
     dog->mAimPoints[1].x -= dog->mEventValue;
-    dog->mUnk_488++;
+    dog->mStateCounter++;
     if (IsRoadLoaded() != 0) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
@@ -1660,7 +1660,7 @@ void UpdateDogState1211(struct DogObject *dog) {
     dog->mMoveTargetPos.x -= dog->mEventValue;
     dog->mAimPoints[0].x -= dog->mEventValue;
     dog->mAimPoints[1].x -= dog->mEventValue;
-    dog->mUnk_488++;
+    dog->mStateCounter++;
     if (IsRoadLoaded() != 0) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
@@ -1689,7 +1689,7 @@ void UpdateDogState1212(struct DogObject *dog) {
     dog->mMoveTargetPos.x -= dog->mEventValue;
     dog->mAimPoints[0].x -= dog->mEventValue;
     dog->mAimPoints[1].x -= dog->mEventValue;
-    dog->mUnk_488++;
+    dog->mStateCounter++;
     if (IsRoadLoaded() != 0) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
@@ -1761,7 +1761,7 @@ void UpdateDogState1213(struct DogObject *dog) {
     isOutOfReach = 1;
     dog->mAimPoints[0].x -= dog->mEventValue;
     dog->mAimPoints[1].x -= dog->mEventValue;
-    dog->mUnk_488++;
+    dog->mStateCounter++;
     if (IsRoadLoaded() != 0) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
@@ -1828,7 +1828,7 @@ void UpdateDogState1214(struct DogObject *dog) {
     dog->mPos.x -= dog->mEventValue;
     dog->mAimPoints[0].x -= dog->mEventValue;
     dog->mAimPoints[1].x -= dog->mEventValue;
-    dog->mUnk_488++;
+    dog->mStateCounter++;
     if (IsRoadLoaded() != 0) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
@@ -1895,7 +1895,7 @@ void UpdateDogState1215(struct DogObject *dog) {
     dog->mPos.x -= dog->mEventValue;
     dog->mAimPoints[0].x -= dog->mEventValue;
     dog->mAimPoints[1].x -= dog->mEventValue;
-    dog->mUnk_488++;
+    dog->mStateCounter++;
     if (IsRoadLoaded() != 0) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
@@ -1962,7 +1962,7 @@ void UpdateDogState1217And1218(struct DogObject *dog, s32 walkFlags) {
     dog->mPos.x -= dog->mEventValue;
     dog->mAimPoints[0].x -= dog->mEventValue;
     dog->mAimPoints[1].x -= dog->mEventValue;
-    dog->mUnk_488++;
+    dog->mStateCounter++;
     if (IsRoadLoaded() != 0) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
@@ -2066,7 +2066,7 @@ void UpdateDogState1216(struct DogObject *dog) {
     dog->mPos.x -= dog->mEventValue;
     dog->mAimPoints[0].x -= dog->mEventValue;
     dog->mAimPoints[1].x -= dog->mEventValue;
-    dog->mUnk_488++;
+    dog->mStateCounter++;
     if (IsRoadLoaded() != 0) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
@@ -2160,7 +2160,7 @@ void UpdateDogState1219(struct DogObject *dog) {
     dog->mPos.x -= dog->mEventValue;
     dog->mAimPoints[0].x -= dog->mEventValue;
     dog->mAimPoints[1].x -= dog->mEventValue;
-    dog->mUnk_488++;
+    dog->mStateCounter++;
     if (IsRoadLoaded() != 0) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
@@ -2268,7 +2268,7 @@ void UpdateDogState1220(struct DogObject *dog) {
     dog->mPos.x -= dog->mEventValue;
     dog->mAimPoints[0].x -= dog->mEventValue;
     dog->mAimPoints[1].x -= dog->mEventValue;
-    dog->mUnk_488++;
+    dog->mStateCounter++;
     if (IsRoadLoaded() != 0) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
@@ -2335,7 +2335,7 @@ void UpdateDogState1221(struct DogObject *dog) {
     dog->mPos.x -= dog->mEventValue;
     dog->mAimPoints[0].x -= dog->mEventValue;
     dog->mAimPoints[1].x -= dog->mEventValue;
-    dog->mUnk_488++;
+    dog->mStateCounter++;
     if (IsRoadLoaded() != 0) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
@@ -2356,7 +2356,7 @@ void UpdateDogState1223To1225(struct DogObject *dog) {
     dog->mPos.x -= dog->mEventValue;
     dog->mAimPoints[0].x -= dog->mEventValue;
     dog->mAimPoints[1].x -= dog->mEventValue;
-    dog->mUnk_488++;
+    dog->mStateCounter++;
     if (IsRoadLoaded() != 0) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
@@ -2421,7 +2421,7 @@ void UpdateDogState1226(struct DogObject *dog) {
     dog->mPos.x -= dog->mEventValue;
     dog->mAimPoints[0].x -= dog->mEventValue;
     dog->mAimPoints[1].x -= dog->mEventValue;
-    dog->mUnk_488++;
+    dog->mStateCounter++;
     if (IsRoadLoaded() != 0) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
@@ -2467,7 +2467,7 @@ void UpdateDogState1155To1157(struct DogObject *dog, s32 placeIndex) {
     dog->mPos.x -= dog->mEventValue;
     dog->mAimPoints[0].x -= dog->mEventValue;
     dog->mAimPoints[1].x -= dog->mEventValue;
-    (dog->mUnk_488)++;
+    (dog->mStateCounter)++;
     if (IsRoadLoaded() != 0) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
@@ -2486,7 +2486,7 @@ void UpdateDogState1155To1157(struct DogObject *dog, s32 placeIndex) {
     }
     if (dog->mStateFrames == 0x3c && IsTakeWalkActive() != 0 && dog->mAction == 0x4e) {
         ClearDogAction(dog);
-        stopKind = (s8) dog->mUnk_b7;
+        stopKind = (s8) dog->mWalkStopKind;
         switch (stopKind) {
             case WALK_STOP_OLD_MARK:
                 ResumeWalkFromOldMark();
@@ -2498,7 +2498,7 @@ void UpdateDogState1155To1157(struct DogObject *dog, s32 placeIndex) {
                 ResumeWalkFromRandomStop();
                 break;
         }
-        dog->mUnk_b7 = 0;
+        dog->mWalkStopKind = 0;
     }
     if (dog->mStateFrames == dog->mStateValue2 - 0x32) {
         DeleteDogEmitterByResource(dog, 0x2e, 4);
@@ -2522,7 +2522,7 @@ void UpdateDogState1152(struct DogObject *dog) {
     dog->mPos.x -= dog->mEventValue;
     dog->mAimPoints[0].x -= dog->mEventValue;
     dog->mAimPoints[1].x -= dog->mEventValue;
-    dog->mUnk_488++;
+    dog->mStateCounter++;
     if (IsRoadLoaded() != 0) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
@@ -2545,7 +2545,7 @@ void UpdateDogState1153(struct DogObject *dog) {
     dog->mPos.x -= dog->mEventValue;
     dog->mAimPoints[0].x -= dog->mEventValue;
     dog->mAimPoints[1].x -= dog->mEventValue;
-    dog->mUnk_488++;
+    dog->mStateCounter++;
     if (IsRoadLoaded() != 0) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
@@ -2561,7 +2561,7 @@ void UpdateDogState1154(struct DogObject *dog) {
     dog->mPos.x -= dog->mEventValue;
     dog->mAimPoints[0].x -= dog->mEventValue;
     dog->mAimPoints[1].x -= dog->mEventValue;
-    dog->mUnk_488++;
+    dog->mStateCounter++;
     if (IsRoadLoaded() != 0) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
@@ -2597,7 +2597,7 @@ void UpdateDogState1158(struct DogObject *dog) {
     dog->mPos.x -= dog->mEventValue;
     dog->mAimPoints[0].x -= dog->mEventValue;
     dog->mAimPoints[1].x -= dog->mEventValue;
-    dog->mUnk_488++;
+    dog->mStateCounter++;
     if (IsRoadLoaded() != 0) {
         SetRoadScrollSpeed(dog->mEventValue);
     }

@@ -84,7 +84,7 @@ void UpdateDogPoseEarDragState(struct DogObject *dog, s32 pose, s32 pointIndex) 
         }
     }
     UpdateDogFaceAndLook(dog);
-    dog->mUnk_b9 = 1;
+    dog->mCursorKind = 1;
     index = (s16) pointIndex;
     cameraDir = data_02159e94->mCamera->mCamera.mForward;
     GetTouchPointFacingCamera(gDogFieldControl, &dog->mEarDragPoints[index], &dog->mTouchPoints[index]);
@@ -218,9 +218,9 @@ void UpdateDogState353(struct DogObject *dog) {
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     if (touchedPoint != 0) {
-        dog->mUnk_b9 = 1;
+        dog->mCursorKind = 1;
     } else {
-        dog->mUnk_b9 = 0;
+        dog->mCursorKind = 0;
     }
     reacted = SetDogTouchActionState(dog, 1) != 0 ? TRUE : TryStartDogTouchState(dog, 1, 0x1f, 0) != 0;
     if (reacted != 0) {
@@ -243,9 +243,9 @@ void UpdateDogState354(struct DogObject *dog) {
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     if (touchedPoint != 0) {
-        dog->mUnk_b9 = 1;
+        dog->mCursorKind = 1;
     } else {
-        dog->mUnk_b9 = 0;
+        dog->mCursorKind = 0;
     }
     reacted = SetDogTouchActionState(dog, 1) != 0 ? TRUE : TryStartDogTouchState(dog, 1, 0x1f, 0) != 0;
     if (reacted != 0) {
@@ -268,9 +268,9 @@ void UpdateDogState355(struct DogObject *dog) {
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     if (touchedPoint != 0) {
-        dog->mUnk_b9 = 1;
+        dog->mCursorKind = 1;
     } else {
-        dog->mUnk_b9 = 0;
+        dog->mCursorKind = 0;
     }
     reacted = SetDogTouchActionState(dog, 3) != 0 ? TRUE : TryStartDogTouchState(dog, 3, 0x1f, 0) != 0;
     if (reacted != 0) {
@@ -293,9 +293,9 @@ void UpdateDogState356(struct DogObject *dog) {
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     if (touchedPoint != 0) {
-        dog->mUnk_b9 = 1;
+        dog->mCursorKind = 1;
     } else {
-        dog->mUnk_b9 = 0;
+        dog->mCursorKind = 0;
     }
     reacted = SetDogTouchActionState(dog, 3) != 0 ? TRUE : TryStartDogTouchState(dog, 3, 0x1f, 0) != 0;
     if (reacted != 0) {
@@ -318,9 +318,9 @@ void UpdateDogState357(struct DogObject *dog) {
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     if (touchedPoint != 0) {
-        dog->mUnk_b9 = 1;
+        dog->mCursorKind = 1;
     } else {
-        dog->mUnk_b9 = 0;
+        dog->mCursorKind = 0;
     }
     reacted = SetDogTouchActionState(dog, 4) != 0 ? TRUE : TryStartDogTouchState(dog, 4, 0x1f, 0) != 0;
     if (reacted != 0) {
@@ -343,9 +343,9 @@ void UpdateDogState358(struct DogObject *dog) {
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     if (touchedPoint != 0) {
-        dog->mUnk_b9 = 1;
+        dog->mCursorKind = 1;
     } else {
-        dog->mUnk_b9 = 0;
+        dog->mCursorKind = 0;
     }
     reacted = SetDogTouchActionState(dog, 4) != 0 ? TRUE : TryStartDogTouchState(dog, 4, 0x1f, 0) != 0;
     if (reacted != 0) {
@@ -374,9 +374,9 @@ void UpdateDogState359(struct DogObject *dog) {
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     if (touchedPoint != 0) {
-        dog->mUnk_b9 = 1;
+        dog->mCursorKind = 1;
     } else {
-        dog->mUnk_b9 = 0;
+        dog->mCursorKind = 0;
     }
     reacted = SetDogTouchActionState(dog, 1) != 0 ? TRUE : TryStartDogTouchState(dog, 1, 0x1f, 0) != 0;
     if (reacted != 0) {
@@ -405,9 +405,9 @@ void UpdateDogState360(struct DogObject *dog) {
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     if (touchedPoint != 0) {
-        dog->mUnk_b9 = 1;
+        dog->mCursorKind = 1;
     } else {
-        dog->mUnk_b9 = 0;
+        dog->mCursorKind = 0;
     }
     reacted = SetDogTouchActionState(dog, 1) != 0 ? TRUE : TryStartDogTouchState(dog, 1, 0x1f, 0) != 0;
     if (reacted != 0) {

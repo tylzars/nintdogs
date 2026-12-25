@@ -549,7 +549,7 @@ struct Unk0204474c *GetDogTrickPatternEntry(s32 dogIndex, s32 trickIndex) {
     if (!manager->mHasSaveData[dogIndex]) {
         return NULL;
     }
-    return (struct Unk0204474c *) manager->mTrickPatterns[dogIndex].mUnk_00[trickIndex];
+    return (struct Unk0204474c *) manager->mTrickPatterns[dogIndex].mPatterns[trickIndex];
 }
 
 void SetDogSaveData(s16 dogIndex, struct DogSaveData *saveData) {
@@ -777,9 +777,9 @@ void ResetDogManager(void) {
         ResetDogRecord(&gDogManager->mDogSaveData[slot]);
         for (trick = 0; trick < 0x14; trick++) {
             *zeroData = 0;
-            MIi_CpuClear16(*(u16 *) zeroData, &gDogManager->mTrickVoices[slot].mUnk_00[trick], 0x13c);
+            MIi_CpuClear16(*(u16 *) zeroData, &gDogManager->mTrickVoices[slot].mVoices[trick], 0x13c);
             *zeroPattern = 0;
-            MIi_CpuClear16(*(u16 *) zeroPattern, gDogManager->mTrickPatterns[slot].mUnk_00[trick], 0x40);
+            MIi_CpuClear16(*(u16 *) zeroPattern, gDogManager->mTrickPatterns[slot].mPatterns[trick], 0x40);
         }
     }
     gDogManager->mUnk_7420 = NULL;
@@ -867,7 +867,7 @@ void ResetDogManager(void) {
     if (firstEntry != NULL) {
         gDogManager->mTouchPos = firstEntry->mUnk_08;
     }
-    entryCount = gMapToolData->mUnk_20[9].mCount;
+    entryCount = gMapToolData->mEntryGroups[9].mCount;
     for (entryIndex = 0; entryIndex < entryCount; entryIndex++) {
         entry = GetMapToolEntry(9, entryIndex);
         if (entry != NULL && entry->mUnk_28 != 0) {
@@ -876,18 +876,18 @@ void ResetDogManager(void) {
     }
 }
 
-static inline struct Unk020d9938C *GetSetupDog_inline(u32 dogIndex) {
+static inline struct FieldDogSlot *GetSetupDog_inline(u32 dogIndex) {
     return &gFieldSetup->mUnk_20[dogIndex];
 }
 
 static inline u8 *GetSetupDogTrickVoice_inline(u32 dogIndex, s32 trickIndex) {
     u8 *voice;
-    struct Unk020d9938C *setup;
+    struct FieldDogSlot *setup;
 
     voice = 0;
     setup = GetSetupDog_inline(dogIndex);
-    if (setup->mUnk_08) {
-        voice = setup->mUnk_08[(s16) trickIndex];
+    if (setup->mTrickVoices) {
+        voice = setup->mTrickVoices[(s16) trickIndex];
     }
     return voice;
 }
@@ -898,32 +898,32 @@ struct DogManager *CreateDogManager(NNSFndHeapHandle heap) {
     s8 trick;
     u8 *voice;
     u8 *pattern;
-    struct Unk020d9938C *setup;
+    struct FieldDogSlot *setup;
 
     loaderHeap = heap;
     gDogManager = HeapAlloc(heap, 0x7424);
     gDogManager->mRandomSeed = OS_GetTick();
     ResetDogManager();
     for (i = 0; i < 3; i++) {
-        if ((GetSetupDog_inline(i)->mUnk_00 & 1) != 0) {
+        if ((GetSetupDog_inline(i)->mFlags & 1) != 0) {
             gDogManager->mHasSaveData[i] = 1;
-            gDogManager->mIsGuestDog[i] = (GetSetupDog_inline(i)->mUnk_00 & 2) != 0 ? 1 : 0;
+            gDogManager->mIsGuestDog[i] = (GetSetupDog_inline(i)->mFlags & 2) != 0 ? 1 : 0;
             if (gDogManager->mIsGuestDog[i] != 0) {
-                if (GetSetupDog_inline(i)->mUnk_04) {
-                    MIi_CpuCopy16(GetSetupDog_inline(i)->mUnk_04, &gDogManager->mDogSaveData[i], 0x85c);
+                if (GetSetupDog_inline(i)->mSaveData) {
+                    MIi_CpuCopy16(GetSetupDog_inline(i)->mSaveData, &gDogManager->mDogSaveData[i], 0x85c);
                 }
                 for (trick = 0; trick < 0x14; trick++) {
                     voice = GetSetupDogTrickVoice_inline(i, trick);
                     setup = GetSetupDog_inline(i);
                     pattern = NULL;
-                    if (setup->mUnk_0c) {
-                        pattern = setup->mUnk_0c[(u32) trick];
+                    if (setup->mTrickPatterns) {
+                        pattern = setup->mTrickPatterns[(u32) trick];
                     }
                     if (voice) {
-                        MIi_CpuCopy16(voice, &gDogManager->mTrickVoices[i].mUnk_00[trick], 0x13c);
+                        MIi_CpuCopy16(voice, &gDogManager->mTrickVoices[i].mVoices[trick], 0x13c);
                     }
                     if (pattern) {
-                        MIi_CpuCopy16(pattern, gDogManager->mTrickPatterns[i].mUnk_00[trick], 0x40);
+                        MIi_CpuCopy16(pattern, gDogManager->mTrickPatterns[i].mPatterns[trick], 0x40);
                     }
                 }
             } else {
@@ -932,8 +932,8 @@ struct DogManager *CreateDogManager(NNSFndHeapHandle heap) {
                 }
                 CopyDog(&gDogManager->mDogSaveData[i], i);
                 for (trick = 0; trick < 0x14; trick++) {
-                    GetDogTrickVoice(&gDogManager->mTrickVoices[i].mUnk_00[trick], i, trick);
-                    GetDogTrickPattern(gDogManager->mTrickPatterns[i].mUnk_00[trick], i, trick);
+                    GetDogTrickVoice(&gDogManager->mTrickVoices[i].mVoices[trick], i, trick);
+                    GetDogTrickPattern(gDogManager->mTrickPatterns[i].mPatterns[trick], i, trick);
                 }
             }
             gDogManager->mDogLoaders[i] = CreateDogLoader(loaderHeap, NULL, 0x9ec, i);
@@ -1427,7 +1427,7 @@ void UpdateDogManager(void) {
     index = gDogManager->mBringingDogIndex;
     if (index != -1) {
         dog = GetVoiceDog_inline(index);
-        if (dog && (dog->mUnk_b5 & 4) != 0) {
+        if (dog && (dog->mAbsentFlags & 4) != 0) {
             gDogManager->mUnk_14 = 1;
         }
     }
@@ -1575,8 +1575,8 @@ void WriteBackDog(s32 dogIndex) {
     }
     for (i = 0; i < 0x14; i++) {
         if (dog->mEntrySavePending[i]) {
-            SetDogTrickVoice(&gDogManager->mTrickVoices[dogIndex].mUnk_00[i], dogIndex, i);
-            SetDogTrickPattern(gDogManager->mTrickPatterns[dogIndex].mUnk_00[i], dogIndex, i);
+            SetDogTrickVoice(&gDogManager->mTrickVoices[dogIndex].mVoices[i], dogIndex, i);
+            SetDogTrickPattern(gDogManager->mTrickPatterns[dogIndex].mPatterns[i], dogIndex, i);
             dog->mEntrySavePending[i] = 0;
         }
     }
@@ -1950,7 +1950,7 @@ static inline void SetDogReactionNearBase_inline(struct DogObject *dog, s32 othe
 }
 
 static inline s32 GetSetupDogReaction_inline(s32 dogIndex) {
-    return gFieldSetup->mUnk_20[(s16) dogIndex].mUnk_10;
+    return gFieldSetup->mUnk_20[(s16) dogIndex].mReactionLevel;
 }
 
 s32 SetDogReactionsFromSetup(struct DogObject *dog) {
@@ -1980,19 +1980,19 @@ void InitDogMeetStats(struct DogObject *dog) {
     s32 result;
     u8 *pending;
 
-    dog->mUnk_488 = 0;
+    dog->mStateCounter = 0;
     result = SetDogReactionsFromSetup(dog);
     switch (result) {
         default:
             if (result == 2) {
-                dog->mUnk_488++;
+                dog->mStateCounter++;
             }
             break;
         case 1:
-            dog->mUnk_488 += 2;
+            dog->mStateCounter += 2;
             break;
         case 0:
-            dog->mUnk_488 += 3;
+            dog->mStateCounter += 3;
             break;
     }
     pending = &dog->mSaveDataPending;
@@ -2201,7 +2201,7 @@ static inline s8 PickInitDogKind(struct DogSaveData *save) {
     return bestKind;
 }
 
-static inline struct Unk020d9938C *GetInitFieldDogSlot(s32 i) {
+static inline struct FieldDogSlot *GetInitFieldDogSlot(s32 i) {
     return &gFieldSetup->mUnk_20[(s16) i];
 }
 
@@ -2211,10 +2211,10 @@ void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
     s16 i;
     struct DogObject *dog;
     struct NsbcaAnim *jointAnim;
-    struct Unk020c93d4 *matAnim;
+    struct MatAnim *matAnim;
     s32 trickMask;
     s32 scale;
-    struct Unk020d0668 oldestTime;
+    struct DateTimeStamp oldestTime;
 
     if (isRelease == 0) {
         dog = loader->mUnk_94;
@@ -2275,10 +2275,10 @@ void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
         dog->mModelObject.mScale.y = scale;
         dog->mModelObject.mScale.z = scale;
         dog->mDogIndex = loader->mUnk_78;
-        dog->mUnk_e8 = loader->mUnk_7a & 0xff;
-        dog->mUnk_948 = 0;
-        dog->mUnk_b9 = 0;
-        dog->mUnk_b8 = 0;
+        dog->mLoadedBreed = loader->mUnk_7a & 0xff;
+        dog->mItemGripFlags = 0;
+        dog->mCursorKind = 0;
+        dog->mSleepEventCount = 0;
         dog->mStateLookMode = 0;
         for (i = 0; i < 4; i++) {
             dog->mNextAnimIds[i] = -1;
@@ -2286,9 +2286,9 @@ void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
             dog->mAnimIds[i] = -1;
             dog->mLoadingAnimDataIds[i] = 0;
             dog->mAnimDataIds[i] = 0;
-            dog->mUnk_ca[i] = 0;
-            dog->mUnk_ce[i] = 0;
-            dog->mUnk_c6[i] = 0;
+            dog->mLoadingVariantOffsets[i] = 0;
+            dog->mAnimVariantOffsets[i] = 0;
+            dog->mAnimLoopModes[i] = 0;
             dog->mAnimSpeeds[i] = 0;
             dog->mAnimLoadStates[i] = 0;
             dog->mAnimAcquired[i] = 0;
@@ -2315,7 +2315,7 @@ void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
         dog->mMouthKind = 0;
         dog->mOrientMode = 0;
         dog->mPrevOrientMode = 0;
-        dog->mUnk_b7 = 0;
+        dog->mWalkStopKind = 0;
         dog->mAction = 0x6f;
         dog->mActionVariant = 0;
         dog->mIsTrickCommanded = 0;
@@ -2340,7 +2340,7 @@ void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
         dog->mCounters.mCondition5Frames = 0;
         dog->mCounters.mCondition4Frames = 0;
         dog->mCounters.mEmitter51Timer = 0;
-        dog->mUnk_ae = 1;
+        dog->mIsFirstAnimPending = 1;
         dog->mCounters.mBringDelayTimer = PickDogRandomBelow_inline(0x1e) + 0x3c;
         dog->mCounters.mNoWinkFrames = 0;
         dog->mCounters.mEmitter110Timer = 0;
@@ -2425,9 +2425,9 @@ void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
         dog->mHeadPos.x = 0;
         dog->mHeadPos.y = 0;
         dog->mHeadPos.z = 0;
-        dog->mUnk_2e8.x = 0;
-        dog->mUnk_2e8.y = 0;
-        dog->mUnk_2e8.z = 0;
+        dog->mMouthPos.x = 0;
+        dog->mMouthPos.y = 0;
+        dog->mMouthPos.z = 0;
         dog->mWaistPos.x = 0;
         dog->mWaistPos.y = 0;
         dog->mWaistPos.z = 0;
@@ -2501,7 +2501,7 @@ void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
         dog->mOnceFlags = 0;
         dog->mIsSubAnim3Held = 0;
         dog->mSubAnim3Requested = 0;
-        dog->mUnk_b5 = 0;
+        dog->mAbsentFlags = 0;
         MTX_Identity43_(&dog->mChestJointMtx);
         MTX_Identity43_(&dog->mNeckJointMtx);
         MTX_Identity43_(&dog->mHeadJointMtx);
@@ -2553,7 +2553,7 @@ void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
         MTX_Identity43_(&dog->mTail1JointMtx);
         MTX_Identity43_(&dog->mTail2JointMtx);
         dog->mYawAngle = 0;
-        dog->mUnk_12c = dog->mSaveData->mPoints;
+        dog->mPointsCopy = dog->mSaveData->mPoints;
         dog->mActionPending = 0;
         dog->mFloorHeight = 0;
         dog->mCollisionMask = 0x10;
@@ -2566,8 +2566,8 @@ void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
             (&dog->mStep)[i] = 0;
         }
         dog->mEventValue = 0;
-        dog->mUnk_488 = 0;
-        dog->mUnk_48c = 0;
+        dog->mStateCounter = 0;
+        dog->mStateCounter2 = 0;
         dog->mTrickHeldFrames = 0;
         dog->mTouchMoveFrames = 0;
         dog->mTouchStillLongFrames = 0;
@@ -2583,7 +2583,7 @@ void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
                 s16 oldestIndex;
                 s32 found;
                 struct DogSaveData *otherSave;
-                struct Unk020d0304 *otherTag;
+                struct DogOwnerTag *otherTag;
 
                 found = 0;
                 otherSave = GetDogSaveData_inline(i);
@@ -2594,16 +2594,16 @@ void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
                         struct Unk02027f7cD *entry = &dog->mSaveData->mUnk_650[record];
 
                         if (entry != NULL) {
-                            if (entry->mUnk_00.mUnk_00.mFirstWord == otherTag->mUnk_00.mFirstWord &&
-                                entry->mUnk_00.mUnk_00.mSecondWord == otherTag->mUnk_00.mSecondWord &&
-                                entry->mUnk_00.mUnk_08 == otherTag->mUnk_08 &&
-                                entry->mUnk_00.mUnk_0a == otherTag->mUnk_0a) {
+                            if (entry->mUnk_00.mProfileId.mFirstWord == otherTag->mProfileId.mFirstWord &&
+                                entry->mUnk_00.mProfileId.mSecondWord == otherTag->mProfileId.mSecondWord &&
+                                entry->mUnk_00.mSerial == otherTag->mSerial &&
+                                entry->mUnk_00.mRandomTag == otherTag->mRandomTag) {
                                 SetRecordDateTime_inline(entry);
                                 dog->mDogReactionLevels[i] = entry->mUnk_0e;
                                 dog->mBaseDogReactionLevels[i] = entry->mUnk_0c;
                                 found = 1;
                             }
-                            if ((oldestTime.mUnk_00 == 0 && oldestTime.mUnk_04 == 0) ||
+                            if ((oldestTime.mLowWord == 0 && oldestTime.mHighWord == 0) ||
                                 IsDateTimeBefore(&entry->mUnk_10B, &oldestTime) != 0) {
                                 oldestIndex = record;
                                 oldestTime = entry->mUnk_10B;
@@ -2670,7 +2670,7 @@ void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
                     ApplyElapsedTimeToDog(dog, MeasureSecondsSinceOwnerStamp());
                     SetRandomDogPos(dog);
                     SetDogConditionState(dog);
-                } else if (GetInitFieldDogSlot(dog->mDogIndex)->mUnk_00 & 4) {
+                } else if (GetInitFieldDogSlot(dog->mDogIndex)->mFlags & 4) {
                     ClaimBringingDog(dog->mDogIndex);
                     dog->mState = 0x479;
                     if (gFieldSetup->mUnk_14 >= 0x2329) {
@@ -2728,7 +2728,7 @@ void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
                 dog->mMoveTargetPos.z = -0x1000;
                 dog->mSaveDataPending = TRUE;
                 AddDogCondition2LevelClamped_inline(dog->mSaveData, -0xbb8);
-                dog->mUnk_488 = 0;
+                dog->mStateCounter = 0;
                 break;
             case 0xc:
                 dog->mCollisionMask |= 7;
@@ -2754,7 +2754,7 @@ void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
                 dog->mMoveTargetPos.z = -0x1000;
                 SetInitDogStat(dog, 2, 0);
                 SetInitDogStat(dog, 6, 0);
-                dog->mUnk_488 = 0;
+                dog->mStateCounter = 0;
                 break;
             case 0xb:
                 if (gDogManager->mIsGuestDog[dog->mDogIndex] != 0) {
@@ -2790,7 +2790,7 @@ void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
         SetNsbcaAnim(jointAnim, dog->mAnimResources[0]);
         SwapDogAnimBuffer(loader, 0);
         dog->mAnimAcquired[0] = 1;
-        jointAnim->mUnk_14.mUnk_00 = 0;
+        jointAnim->mUnk_14.mPlayMode = 0;
         for (i = 1; i < 5; i++) {
             struct NsbcaAnim *anim = &dog->mModelObject.mNsbcaAnims[i];
 
@@ -2798,13 +2798,13 @@ void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
             SetNsbcaAnim(anim, dog->mAnimResources[0]);
             anim->mUnk_14.mFrameIndex = 0;
             anim->mUnk_14.mUnk_08 = 0x1000;
-            anim->mUnk_14.mUnk_00 = 0;
+            anim->mUnk_14.mPlayMode = 0;
         }
         CreateModelNsbtpAnims(&dog->mModelObject, loader->mUnk_6c, 1);
         matAnim = dog->mModelObject.mNsbtpAnims;
         SetMatAnim(matAnim, FindDogKeepEntry(data_02139ce4[0]));
-        matAnim->mUnk_00.mUnk_00 = 2;
-        matAnim->mUnk_00.mUnk_08 = 0x1000;
+        matAnim->mPlayMode.mPlayMode = 2;
+        matAnim->mPlayMode.mUnk_08 = 0x1000;
         RefreshDogConditionKind(dog);
         dog->mKind = PickInitDogKind(dog->mSaveData);
         dog->mCurrentKind = dog->mKind;
@@ -2835,7 +2835,7 @@ void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
         if (gFieldSetup->mUnk_00 != 8 && gFieldSetup->mUnk_00 != 0x10 && dog->mSaveData->mWornItemId != -1) {
             RequestWornAccessory(loader->mUnk_78, dog->mSaveData->mWornItemId);
         }
-        trickMask = AttachVoicePatterns(loader->mUnk_78, gDogManager->mTrickVoices[dog->mDogIndex].mUnk_00);
+        trickMask = AttachVoicePatterns(loader->mUnk_78, gDogManager->mTrickVoices[dog->mDogIndex].mVoices);
         for (trickIndex = 0; trickIndex < 0x14; trickIndex++) {
             struct Trick *trick = GetSavedDogTrick_inline(dog, trickIndex);
 
@@ -2918,7 +2918,7 @@ void SaveDogReactionLevels(struct DogObject *dog) {
     struct DogObject *otherDog;
     s16 recordIndex;
     struct Unk02027f7cD *record;
-    struct Unk020d0304 *ownerTag;
+    struct DogOwnerTag *ownerTag;
     struct ClockAndTouch *clock;
     struct RTCDate *date;
     struct RTCTime *time;
@@ -2937,9 +2937,10 @@ void SaveDogReactionLevels(struct DogObject *dog) {
             for (recordIndex = 0; recordIndex < 0x10; recordIndex++) {
                 if (record != NULL) {
                     ownerTag = &otherDog->mSaveData->mUnk_640B;
-                    if (record->mUnk_00.mUnk_00.mFirstWord == otherDog->mSaveData->mUnk_640B.mUnk_00.mFirstWord &&
-                        record->mUnk_00.mUnk_00.mSecondWord == ownerTag->mUnk_00.mSecondWord &&
-                        record->mUnk_00.mUnk_08 == ownerTag->mUnk_08 && record->mUnk_00.mUnk_0a == ownerTag->mUnk_0a) {
+                    if (record->mUnk_00.mProfileId.mFirstWord == otherDog->mSaveData->mUnk_640B.mProfileId.mFirstWord &&
+                        record->mUnk_00.mProfileId.mSecondWord == ownerTag->mProfileId.mSecondWord &&
+                        record->mUnk_00.mSerial == ownerTag->mSerial &&
+                        record->mUnk_00.mRandomTag == ownerTag->mRandomTag) {
                         clock = gClockAndTouch;
                         record->mUnk_10[5] = clock->mDate.mYear;
                         date = &clock->mDate;
@@ -3111,7 +3112,7 @@ void UpdateDogTan(struct Unk0203e1d4 *tan) {
             if (animKind != prevAnimKind) {
                 SetNsbcaAnim(anim, FindDogKeepEntry(data_02139ccc[animKind]));
                 anim->mUnk_14.mUnk_08 = 0;
-                anim->mUnk_14.mUnk_00 = 0;
+                anim->mUnk_14.mPlayMode = 0;
                 anim->mUnk_04 = 0;
                 anim->mUnk_06 = 5;
             }
@@ -3781,7 +3782,7 @@ void UpdateDogVoiceReaction(struct DogObject *dog) {
             return;
         case 9:
             if (IsVoiceTrick1Slot(dog, heard)) {
-                dog->mUnk_488 = 0;
+                dog->mStateCounter = 0;
             }
         case 12:
             return;
@@ -4062,8 +4063,8 @@ void EnterChangedDogState(struct DogObject *dog) {
     dog->mGravity = -0x148;
     dog->mIsDecayForced = 0;
     dog->mHasTrickCandidate = 0;
-    dog->mUnk_948 = 0;
-    dog->mUnk_b9 = 0;
+    dog->mItemGripFlags = 0;
+    dog->mCursorKind = 0;
     if (!ShouldKeepStateCondition(dog)) {
         dog->mStateConditionKind = dog->mConditionKind;
     }
@@ -4088,11 +4089,11 @@ void SetDogLookTargetAhead(struct DogObject *dog) {
     s32 z;
 
     x = dog->mHeadPos.x;
-    dog->mLookTargetPos.x = x + (dog->mUnk_2e8.x - x << 4);
+    dog->mLookTargetPos.x = x + (dog->mMouthPos.x - x << 4);
     y = dog->mHeadPos.y;
-    dog->mLookTargetPos.y = y + (dog->mUnk_2e8.y - y << 4);
+    dog->mLookTargetPos.y = y + (dog->mMouthPos.y - y << 4);
     z = dog->mHeadPos.z;
-    dog->mLookTargetPos.z = z + (dog->mUnk_2e8.z - z << 4);
+    dog->mLookTargetPos.z = z + (dog->mMouthPos.z - z << 4);
     dog->mHeadTwistAngle = 0;
 }
 
@@ -5161,17 +5162,17 @@ void SteerDogTowardTarget(struct DogObject *dog, s32 *outTurnAngle, s32 *outAhea
             }
         }
         if (flags & 0x10) {
-            for (i = 0; i < gMapToolData->mUnk_20[10].mCount; i++) {
+            for (i = 0; i < gMapToolData->mEntryGroups[10].mCount; i++) {
                 entry = GetMapToolEntry(10, i);
                 AddAvoidOffset(&target, &dog->mPos, &entry->mUnk_08, dirX, dirZ, distance, distanceSq, 8);
             }
         } else if (flags & 0x20) {
-            for (i = 0; i < gMapToolData->mUnk_20[10].mCount; i++) {
+            for (i = 0; i < gMapToolData->mEntryGroups[10].mCount; i++) {
                 entry = GetMapToolEntry(10, i);
                 AddAvoidOffset(&target, &dog->mPos, &entry->mUnk_08, dirX, dirZ, distance, distanceSq, 3);
             }
         } else if (flags & 0x40) {
-            for (i = 0; i < gMapToolData->mUnk_20[10].mCount; i++) {
+            for (i = 0; i < gMapToolData->mEntryGroups[10].mCount; i++) {
                 entry = GetMapToolEntry(10, i);
                 AddAvoidOffset(&target, &dog->mPos, &entry->mUnk_08, dirX, dirZ, distance, distanceSq, 2);
             }
@@ -6049,7 +6050,7 @@ s32 GetDogFrontDistanceSquared(void *dogObject, void *pos) {
     struct DogObject *dog;
 
     dog = dogObject;
-    return MeasureSquaredFloorDistance(pos, &dog->mUnk_2e8);
+    return MeasureSquaredFloorDistance(pos, &dog->mMouthPos);
 }
 
 s32 PredictDogItemPos(struct DogObject *dog, struct ItemObject *item, Vec3 *pos, Vec3 *outPos, s16 *outKind) {
@@ -6086,7 +6087,7 @@ s32 PredictDogItemPos(struct DogObject *dog, struct ItemObject *item, Vec3 *pos,
             *outPos = *pos;
             break;
     }
-    return MeasureSquaredFloorDistance(outPos, &dog->mUnk_2e8);
+    return MeasureSquaredFloorDistance(outPos, &dog->mMouthPos);
 }
 
 void UpdateDogLookDirection(struct DogObject *dog) {
@@ -6273,7 +6274,7 @@ struct DogObject *GetDogTargetDog(struct DogObject *dog) {
 
     index = dog->mTargetId;
     target = index < 0 || index >= 3 ? 0 : gDogManager->mDogs[index];
-    if (target && (target->mUnk_b5 & 2) == 0) {
+    if (target && (target->mAbsentFlags & 2) == 0) {
         return target;
     }
     return 0;
@@ -6477,7 +6478,7 @@ void PickDogTargetSpot(void *dogObject, s32 *bestScore, BOOL skipRecent, BOOL se
     s32 score;
 
     dog = dogObject;
-    for (i = 0; i < gMapToolData->mUnk_20[11].mCount; i++) {
+    for (i = 0; i < gMapToolData->mEntryGroups[11].mCount; i++) {
         entry = GetMapToolEntry(0xb, i);
         if (entry == 0) {
             continue;
@@ -6692,7 +6693,7 @@ static inline struct DogObject *GetUnflaggedTargetDog(s32 index) {
     struct DogObject *dog;
 
     dog = GetVoiceDog_inline(index);
-    if (dog && (dog->mUnk_b5 & 2) == 0) {
+    if (dog && (dog->mAbsentFlags & 2) == 0) {
         return dog;
     }
     return 0;
@@ -6715,7 +6716,7 @@ BOOL TryStartDogTargetState(struct DogObject *dog, s32 allowAll) {
             return FALSE;
         }
         if (targetId >= 3) {
-            dog->mUnk_488 = 0;
+            dog->mStateCounter = 0;
             dog->mState = 0x3f0;
             return TRUE;
         }
@@ -6731,7 +6732,7 @@ BOOL TryStartDogTargetState(struct DogObject *dog, s32 allowAll) {
             }
         }
     } else if (dog->mTargetId >= 3 && dog->mTargetId < 0xa) {
-        dog->mUnk_488 = 0;
+        dog->mStateCounter = 0;
         dog->mState = 0x3f0;
         return TRUE;
     }
@@ -7269,31 +7270,31 @@ BOOL IsDogInCatchState1001(struct DogObject *dog) {
 }
 
 s32 GetDogCameraSkipBit(struct DogObject *dog) {
-    return dog->mUnk_b5 & 1;
+    return dog->mAbsentFlags & 1;
 }
 
 s32 GetDogAbsentBit(struct DogObject *dog) {
-    return dog->mUnk_b5 & 2;
+    return dog->mAbsentFlags & 2;
 }
 
 s32 GetDogKeepsGripBit(struct DogObject *dog) {
-    return dog->mUnk_948 & 1;
+    return dog->mItemGripFlags & 1;
 }
 
 s32 func_02033eb8(struct DogObject *dog) {
-    return dog->mUnk_948 & 2;
+    return dog->mItemGripFlags & 2;
 }
 
 s32 func_02033eac(struct DogObject *dog) {
-    return dog->mUnk_948 & 4;
+    return dog->mItemGripFlags & 4;
 }
 
 s32 GetDogKeepsSharedGripBit(struct DogObject *dog) {
-    return dog->mUnk_948 & 8;
+    return dog->mItemGripFlags & 8;
 }
 
 s32 func_02033e94(struct DogObject *dog) {
-    return dog->mUnk_948 & 0x10;
+    return dog->mItemGripFlags & 0x10;
 }
 
 void AddDogToFrontRow(struct DogObject *dog) {
@@ -12808,7 +12809,7 @@ void GetDogHeadPos(struct DogObject *dog, Vec3 *outPos) {
 }
 
 void func_02027630(struct DogObject *dog, Vec3 *outPos) {
-    *outPos = dog->mUnk_2e8;
+    *outPos = dog->mMouthPos;
 }
 
 void GetDogNeckPos(struct DogObject *dog, Vec3 *outPos) {
@@ -13143,7 +13144,7 @@ BOOL func_02026db0(struct DogObject *dog, s32 value) {
 }
 
 s32 func_02026da8(struct DogObject *dog) {
-    return dog->mUnk_b9;
+    return dog->mCursorKind;
 }
 
 BOOL IsDogStateTimeUp(struct DogObject *dog) {
@@ -13168,7 +13169,7 @@ BOOL IsDogStateTimeUp(struct DogObject *dog) {
         return FALSE;
     }
     limit = gDogStateTimeLimits[dog->mCurrentKind];
-    frames = dog->mUnk_488;
+    frames = dog->mStateCounter;
     return frames > limit;
 }
 
@@ -13194,7 +13195,7 @@ BOOL IsDogItemTimeUp(struct DogObject *dog, struct ItemObject *item) {
             limit >>= 2;
         }
     }
-    return dog->mUnk_488 > limit * dog->mSaveData->mTraits[2];
+    return dog->mStateCounter > limit * dog->mSaveData->mTraits[2];
 }
 
 void StopDogMotion(struct DogObject *dog) {
@@ -14051,7 +14052,7 @@ void UpdateDogCollisions(void) {
             continue;
         }
         if (dog->mCollisionMask & 2) {
-            for (k = 0; k < gMapToolData->mUnk_20[6].mCount; k++) {
+            for (k = 0; k < gMapToolData->mEntryGroups[6].mCount; k++) {
                 collider = GetMapToolEntry(6, k);
                 if (collider && collider->mUnk_20 == 1) {
                     if (ClampIntoTurnedBox(&dog->mPos, &dog->mPrevPos, dog->mCollisionRadius, &dog->mPushOffset,
@@ -14068,7 +14069,7 @@ void UpdateDogCollisions(void) {
 
             center.y += dog->mCollisionRadius;
             prevCenter.y += dog->mCollisionRadius;
-            for (k = 0; k < gMapToolData->mUnk_20[6].mCount; k++) {
+            for (k = 0; k < gMapToolData->mEntryGroups[6].mCount; k++) {
                 collider = GetMapToolEntry(6, k);
                 if (collider && collider->mUnk_20 == 0) {
                     if (CollideWithTurnedBox(&center, &prevCenter, dog->mCollisionRadius, &dog->mPushOffset,
@@ -14083,7 +14084,7 @@ void UpdateDogCollisions(void) {
             Vec3 sphereTestCenter = dog->mPos;
 
             sphereTestCenter.y += dog->mCollisionRadius;
-            for (k = 0; k < gMapToolData->mUnk_20[7].mCount; k++) {
+            for (k = 0; k < gMapToolData->mEntryGroups[7].mCount; k++) {
                 collider = GetMapToolEntry(7, k);
                 if (!collider) {
                     continue;
@@ -14120,7 +14121,7 @@ void UpdateDogCollisions(void) {
             seesawTestCenter.y += dog->mCollisionRadius;
             prevSeesawTestCenter.y += dog->mCollisionRadius;
             dog->mEventValue = -1;
-            for (seesawIndex = 0; seesawIndex < gMapToolData->mUnk_20[8].mCount; seesawIndex++) {
+            for (seesawIndex = 0; seesawIndex < gMapToolData->mEntryGroups[8].mCount; seesawIndex++) {
                 seesaw = GetMapToolEntry(8, seesawIndex);
                 if (!seesaw) {
                     continue;
@@ -14208,9 +14209,9 @@ void ClearDogTrickRecord(struct DogObject *dog, struct Trick *record) {
         record->mVariantVotes[vote] = 0;
     }
     for (nameIndex = 0; nameIndex < 0xb; nameIndex++) {
-        record->mUnk_12[nameIndex] = 0;
+        record->mName[nameIndex] = 0;
     }
-    ClearDateTime(&record->mUnk_08B);
+    ClearDateTime(&record->mLastLessonStamp);
     record->mUnk_04 = 0;
 }
 
@@ -14219,7 +14220,7 @@ static inline u8 *GetTrickPatternBuffer_inline(s32 dogIndex, s32 slot) {
 
     manager = gDogManager;
     if (manager->mHasSaveData[dogIndex] != 0) {
-        return manager->mTrickPatterns[dogIndex].mUnk_00[slot];
+        return manager->mTrickPatterns[dogIndex].mPatterns[slot];
     }
     return NULL;
 }
@@ -14261,13 +14262,13 @@ void WriteNewTrickRecord(struct DogObject *dog) {
     record->mId = trickId;
     clock = gClockAndTouch;
     date = &clock->mDate;
-    record->mUnk_0d = clock->mDate.mYear;
-    record->mUnk_0c = date->mMonth;
+    record->mYear = clock->mDate.mYear;
+    record->mMonth = date->mMonth;
     time = &clock->mTime;
-    record->mUnk_0b = date->mDay;
-    record->mUnk_0a = clock->mTime.mHour;
-    record->mUnk_09 = time->mMinute;
-    record->mUnk_08 = time->mSecond;
+    record->mDay = date->mDay;
+    record->mHour = clock->mTime.mHour;
+    record->mMinute = time->mMinute;
+    record->mSecond = time->mSecond;
     record->mUnk_0e = 0;
     record->mUnk_0f = 0;
     AddVoiceEntryFromInput(dog->mDogIndex, slot);
@@ -14347,13 +14348,13 @@ static inline void StampTrickDate_inline(struct Trick *record) {
 
     clock = gClockAndTouch;
     date = &clock->mDate;
-    record->mUnk_0d = clock->mDate.mYear;
-    record->mUnk_0c = date->mMonth;
+    record->mYear = clock->mDate.mYear;
+    record->mMonth = date->mMonth;
     time = &clock->mTime;
-    record->mUnk_0b = date->mDay;
-    record->mUnk_0a = clock->mTime.mHour;
-    record->mUnk_09 = time->mMinute;
-    record->mUnk_08 = time->mSecond;
+    record->mDay = date->mDay;
+    record->mHour = clock->mTime.mHour;
+    record->mMinute = time->mMinute;
+    record->mSecond = time->mSecond;
     record->mUnk_0e = 0;
     record->mUnk_0f = 0;
 }
@@ -14593,7 +14594,7 @@ s32 FindNewTrickSlot(struct DogObject *dog) {
     s32 oldestSlot;
     void *oldRecord;
     s16 oldSlot;
-    struct Unk020d0668 oldestDate;
+    struct DateTimeStamp oldestDate;
 
     for (slot = 0; slot < 0x14; slot++) {
         record = GetLessonTrickRecord_inline(dog, slot);
@@ -14606,10 +14607,10 @@ s32 FindNewTrickSlot(struct DogObject *dog) {
     for (oldSlot = 0; oldSlot < 0x14; oldSlot++) {
         oldRecord = GetLessonTrickRecord_inline(dog, oldSlot);
         if (GetSlotTrickState_inline(dog, oldRecord) != 2 &&
-            ((oldestDate.mUnk_00 == 0 && oldestDate.mUnk_04 == 0) ||
-             IsDateTimeBefore(&((struct Trick *) oldRecord)->mUnk_08B, &oldestDate) != 0)) {
+            ((oldestDate.mLowWord == 0 && oldestDate.mHighWord == 0) ||
+             IsDateTimeBefore(&((struct Trick *) oldRecord)->mLastLessonStamp, &oldestDate) != 0)) {
             oldestSlot = oldSlot;
-            oldestDate = ((struct Trick *) oldRecord)->mUnk_08B;
+            oldestDate = ((struct Trick *) oldRecord)->mLastLessonStamp;
         }
     }
     return oldestSlot;
@@ -16538,7 +16539,7 @@ void SetDogNsbcaAnim(struct DogObject *dog, s32 animSlot, void *anmData, s32 res
     anim = &dog->mModelObject.mNsbcaAnims[(s16) animSlot];
     SetNsbcaAnim(anim, anmData);
     anim->mUnk_14.mUnk_08 = frameStep << 0xc;
-    anim->mUnk_14.mUnk_00 = loopMode;
+    anim->mUnk_14.mPlayMode = loopMode;
     mode = startMode + 1;
     anim->mUnk_04 = 0;
     anim->mUnk_06 = blendFrames;
@@ -16749,7 +16750,7 @@ void UpdateDog(void *object) {
         prevChainModes[i] = dog->mAimModes[i];
     }
     dog->mPrevPos = dog->mPos;
-    dog->mUnk_12c = dog->mSaveData->mPoints;
+    dog->mPointsCopy = dog->mSaveData->mPoints;
     dog->mIsFirstPush = TRUE;
     if (data_0213a1a4[dog->mPendingEventKind]) {
         if (IsDogFreeForEvent_inline(dog)) {
@@ -16773,7 +16774,7 @@ void UpdateDog(void *object) {
     EnterChangedDogState(object);
     {
         struct NsbcaAnim *jointAnims = dog->mModelObject.mNsbcaAnims;
-        struct Unk020c93d4 *matAnim = dog->mModelObject.mNsbtpAnims;
+        struct MatAnim *matAnim = dog->mModelObject.mNsbtpAnims;
         s32 phase;
         s32 statValue;
         s32 statLimit;
@@ -17146,39 +17147,39 @@ void UpdateDog(void *object) {
             if (data_02139d50[dog->mWinkKind].mFileIndex != data_02139d50[prevWinkKind].mFileIndex) {
                 SetMatAnim(matAnim, FindDogKeepEntry(data_02139ce4[data_02139d50[dog->mWinkKind].mFileIndex]));
             }
-            matAnim->mUnk_00.mUnk_00 = data_02139d50[dog->mWinkKind].mPlayMode;
-            matAnim->mUnk_00.mUnk_08 = data_02139d50[dog->mWinkKind].mSpeed << 12;
+            matAnim->mPlayMode.mPlayMode = data_02139d50[dog->mWinkKind].mPlayMode;
+            matAnim->mPlayMode.mUnk_08 = data_02139d50[dog->mWinkKind].mSpeed << 12;
             dog->mCounters.mNoWinkFrames = 0;
         }
         switch (dog->mWinkKind) {
             case 0:
             case 5:
-                if (matAnim->mUnk_00.mUnk_08 == 0 && dog->mCounters.mNoWinkFrames > 0x3c) {
+                if (matAnim->mPlayMode.mUnk_08 == 0 && dog->mCounters.mNoWinkFrames > 0x3c) {
                     if (RollDogWinkChance_inline(dog->mConditionKind) == 0) {
                         dog->mCounters.mNoWinkFrames = 0;
-                        matAnim->mUnk_00.mFrameIndex = matAnim->mUnk_00.mUnk_02 << 12;
-                        matAnim->mUnk_00.mUnk_08 = 0x1000;
-                        matAnim->mUnk_00.mUnk_01 = 0;
-                        matAnim->mUnk_00.mUnk_08 = 0x1000;
+                        matAnim->mPlayMode.mFrameIndex = matAnim->mPlayMode.mUnk_02 << 12;
+                        matAnim->mPlayMode.mUnk_08 = 0x1000;
+                        matAnim->mPlayMode.mUnk_01 = 0;
+                        matAnim->mPlayMode.mUnk_08 = 0x1000;
                     }
                 }
                 break;
             case 4:
-                if ((matAnim->mUnk_00.mFrameIndex >> 12) == 5) {
+                if ((matAnim->mPlayMode.mFrameIndex >> 12) == 5) {
                     dog->mCounters.mNoWinkFrames = 0;
-                    matAnim->mUnk_00.mUnk_08 = 0;
+                    matAnim->mPlayMode.mUnk_08 = 0;
                 }
                 break;
             case 3:
-                if ((matAnim->mUnk_00.mFrameIndex >> 12) == 7) {
+                if ((matAnim->mPlayMode.mFrameIndex >> 12) == 7) {
                     dog->mCounters.mNoWinkFrames = 0;
-                    matAnim->mUnk_00.mUnk_08 = 0;
+                    matAnim->mPlayMode.mUnk_08 = 0;
                 }
                 break;
             case 6:
-                if ((matAnim->mUnk_00.mFrameIndex >> 12) == 0xe) {
+                if ((matAnim->mPlayMode.mFrameIndex >> 12) == 0xe) {
                     dog->mCounters.mNoWinkFrames = 0;
-                    matAnim->mUnk_00.mUnk_08 = 0;
+                    matAnim->mPlayMode.mUnk_08 = 0;
                 }
                 break;
         }
@@ -17224,7 +17225,7 @@ void UpdateDog(void *object) {
                     }
                     dog->mLoadingAnimIds[j] = dog->mNextAnimIds[j];
                     dog->mLoadingAnimDataIds[j] = resourceId;
-                    dog->mUnk_ca[j] = variantOffset;
+                    dog->mLoadingVariantOffsets[j] = variantOffset;
                 }
             }
             switch (dog->mAnimLoadStates[j]) {
@@ -17255,7 +17256,7 @@ void UpdateDog(void *object) {
                         dog->mAnimLoadStates[j] = 0;
                         dog->mAnimIds[j] = dog->mLoadingAnimIds[j];
                         dog->mAnimDataIds[j] = dog->mLoadingAnimDataIds[j];
-                        dog->mUnk_ce[j] = dog->mUnk_ca[j];
+                        dog->mAnimVariantOffsets[j] = dog->mLoadingVariantOffsets[j];
                         switch (j) {
                             case 0:
                                 anmData = dog->mAnimResources[j];
@@ -17263,8 +17264,9 @@ void UpdateDog(void *object) {
                                 startFrame = 0;
                                 dog->mAnimSpeeds[j] = data_0213b3e0[dog->mAnimIds[j]].mSpeed;
                                 frameStep = dog->mAnimSpeeds[j];
-                                dog->mUnk_c6[j] = layerResourceId < 0x267u ? data_0212c9dc[layerResourceId].mUnk_04 : 0;
-                                loopMode = dog->mUnk_c6[j];
+                                dog->mAnimLoopModes[j] =
+                                    layerResourceId < 0x267u ? data_0212c9dc[layerResourceId].mUnk_04 : 0;
+                                loopMode = dog->mAnimLoopModes[j];
                                 blendFrames = data_0213b3e0[dog->mAnimIds[j]].mBlendFrames;
                                 startMode = data_0213b3e0[dog->mAnimIds[j]].mStartMode;
                                 if (startMode == 2) {
@@ -17303,7 +17305,7 @@ void UpdateDog(void *object) {
                                     startFrame =
                                         dog->mModelObject.mNsbcaAnims[(s16) tableIndex].mUnk_14.mFrameIndex >> 12;
                                     frameStep = dog->mAnimSpeeds[sourceLayer];
-                                    loopMode = dog->mUnk_c6[sourceLayer];
+                                    loopMode = dog->mAnimLoopModes[sourceLayer];
                                     if (sourceLayer == 0) {
                                         blendFrames = data_0213b3e0[dog->mAnimIds[sourceLayer]].mBlendFrames;
                                     } else {
@@ -17312,12 +17314,12 @@ void UpdateDog(void *object) {
                                     }
                                     startMode = -1;
                                 }
-                                dog->mUnk_c6[j] = loopMode;
+                                dog->mAnimLoopModes[j] = loopMode;
                                 dog->mAnimSpeeds[j] = frameStep;
                                 break;
                         }
-                        if (dog->mUnk_ae) {
-                            dog->mUnk_ae = 0;
+                        if (dog->mIsFirstAnimPending) {
+                            dog->mIsFirstAnimPending = 0;
                             if (dog->mAgeFrames < 5) {
                                 blendFrames = 1;
                             }
@@ -17394,7 +17396,7 @@ void UpdateDog(void *object) {
         }
     }
     if (dog->mDogIndex != gDogManager->mReservedFocusDogIndex) {
-        dog->mUnk_b9 = 0;
+        dog->mCursorKind = 0;
     }
     if (dog->mPos.y < 0) {
         dog->mPos.y = 0;
@@ -17429,7 +17431,7 @@ void UpdateDog(void *object) {
         }
         dog->mModelObject.mPos = dog->mPos;
         if (data_0213aa1c[dog->mSaveData->mBreed].mUnk_10 == 1) {
-            if (dog->mUnk_ce[0]) {
+            if (dog->mAnimVariantOffsets[0]) {
                 if (dog->mHeightOutBlend > 0) {
                     if (dog->mPrevMainAnimId != dog->mAnimIds[0]) {
                         if (dog->mModelObject.mNsbcaAnims && dog->mModelObject.mNsbcaAnims->mUnk_06) {

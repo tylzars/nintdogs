@@ -76,7 +76,7 @@ void CreateBubbleItems(struct ModelLoader *list) {
     unused = 0;
     for (i = 0; i < count; i++) {
         item = list->mObjects[i].mObject;
-        item->mStatus.mUnk_10 = 0;
+        item->mStatus.mControlIndex = 0;
         InitBubbleItem(item, list->mHeap);
         if (i == 0) {
             SetModelPolygonId(&item->mModelObject, 0xa);
@@ -85,7 +85,7 @@ void CreateBubbleItems(struct ModelLoader *list) {
         } else {
             shadow = (&list->mObjects[count] - 1)[(u32) i].mObject;
             SetItemShadow(item, shadow);
-            NNS_G3dMdlSetMdlAlpha(shadow->mModelObject.mModel->mUnk_04.mResMdl, 0, 8);
+            NNS_G3dMdlSetMdlAlpha(shadow->mModelObject.mModel->mRenderObj.mResMdl, 0, 8);
             SetModelAlpha(&shadow->mModelObject, 8);
         }
         AddItemToManager(item);
@@ -284,7 +284,7 @@ void BlowBubble(struct ItemObject *item) {
     struct ItemObject *bubble;
 
     work = item->mWork;
-    GetFieldControl(item->mStatus.mUnk_10);
+    GetFieldControl(item->mStatus.mControlIndex);
     if (work->mSpawnTimer > 0) {
         work->mSpawnTimer--;
         return;
@@ -321,7 +321,7 @@ void UpdateBubbleState2(struct ItemObject *item) {
     void *camera;
     struct BubbleWork *work;
 
-    camera = GetFieldControl(item->mStatus.mUnk_10);
+    camera = GetFieldControl(item->mStatus.mControlIndex);
     work = item->mWork;
     GetCameraFacingMtx(item, &item->mMotion.mRotation);
     if (camera == NULL) {
@@ -363,7 +363,7 @@ void UpdateBubbleState3(struct ItemObject *item) {
     s32 speed;
     Vec3 target;
 
-    camera = GetFieldControl(item->mStatus.mUnk_10);
+    camera = GetFieldControl(item->mStatus.mControlIndex);
     work = item->mWork;
     if (camera == NULL) {
         return;

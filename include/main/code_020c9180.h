@@ -8,16 +8,16 @@
 #include "code_020742bc.h"
 
 struct NsbcaAnim;
-struct Unk020c93d4;
+struct MatAnim;
 struct G3dManager;
 struct Unk0213cc90;
 void SetNsbcaAnim(struct NsbcaAnim *anim, void *resource);
-struct Unk020c93d4 *CreateMatAnims(NNSFndHeapHandle heap, s32 kind, s32 count, NNSG3dRenderObj *renderObj,
-                                   NNSG3dResTex *tex);
-struct Unk020c93d4 *CreateNsbtaAnims(NNSFndHeapHandle heap, s32 count, NNSG3dRenderObj *renderObj);
-struct Unk020c93d4 *CreateNsbtpAnims(NNSFndHeapHandle heap, s32 count, NNSG3dRenderObj *renderObj, NNSG3dResTex *tex);
-struct Unk020c93d4 *CreateNsbmaAnims(NNSFndHeapHandle heap, s32 count, NNSG3dRenderObj *renderObj);
-void SetMatAnim(struct Unk020c93d4 *anim, void *resource);
+struct MatAnim *CreateMatAnims(NNSFndHeapHandle heap, s32 kind, s32 count, NNSG3dRenderObj *renderObj,
+                               NNSG3dResTex *tex);
+struct MatAnim *CreateNsbtaAnims(NNSFndHeapHandle heap, s32 count, NNSG3dRenderObj *renderObj);
+struct MatAnim *CreateNsbtpAnims(NNSFndHeapHandle heap, s32 count, NNSG3dRenderObj *renderObj, NNSG3dResTex *tex);
+struct MatAnim *CreateNsbmaAnims(NNSFndHeapHandle heap, s32 count, NNSG3dRenderObj *renderObj);
+void SetMatAnim(struct MatAnim *anim, void *resource);
 struct G3dManager *InitG3dManager(NNSFndHeapHandle heap);
 struct Unk0213cc90 *ReleaseG3dManager(void);
 void InitPolygonIdRanges(NNSFndHeapHandle heap, s32 count);

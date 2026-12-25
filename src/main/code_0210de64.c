@@ -125,7 +125,7 @@ void UpdateBubbleState1(struct ItemObject *item) {
         RequestItemAwaitTouch(item);
         return;
     }
-    GetFieldControl(item->mStatus.mUnk_10);
+    GetFieldControl(item->mStatus.mControlIndex);
     if ((bubble->mLifeTimer & 0xff) == 0) {
         randomX = NextItemRandom_inline();
         randomZ = NextItemRandom_inline();
