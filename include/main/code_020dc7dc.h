@@ -4,6 +4,10 @@
 #include "main/data_021314d4.h"
 #include "code_0200658c.h"
 
+#define AGILITY_END_NONE 0
+#define AGILITY_END_COURSE_DONE 1
+#define AGILITY_END_TIME_OUT 2
+
 struct ShortPair {
     /* 0 */ s16 mX;
     /* 2 */ s16 mY;

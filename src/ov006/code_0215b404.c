@@ -3,5 +3,5 @@
 #include "main/code_020208f4.h"
 
 void UpdateDogAgilitySeesawWait(struct DogObject *dog) {
-    UpdateAgilityDogAtStart(dog, 2, 0x4ec, 0, TRUE, TRUE);
+    UpdateAgilityDogAtStart(dog, AGILITY_SKILL_SEESAW, 0x4ec, 0, TRUE, TRUE);
 }

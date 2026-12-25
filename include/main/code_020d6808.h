@@ -3,6 +3,8 @@
 #include "main/code_020cf19c.h"
 #include "main/code_020cfe78.h"
 
+#define CONTEST_CLASS_NONE 0
+
 struct DogMoveBuffer {
     /* 000 */ struct DogSaveData mDog;
     /* 85c */ struct VoicePattern mVoice;

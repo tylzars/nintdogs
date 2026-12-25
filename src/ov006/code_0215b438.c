@@ -73,7 +73,7 @@ void UpdateDogAgilitySeesawCross(struct DogObject *dog) {
     isTouched = FALSE;
     seesawIndex = 0;
     boardMtx = NULL;
-    stamina = GetDogAgilitySkill(dog, 2);
+    stamina = GetDogAgilitySkill(dog, AGILITY_SKILL_SEESAW);
     obstacle = GetDogTargetGroup9Entry(dog);
     hasPath = GetAgilitySeesawPath(obstacle, &placement, &path);
     if (hasPath) {
@@ -381,13 +381,13 @@ void UpdateDogAgilitySeesawCross(struct DogObject *dog) {
         }
         if (reachedPoint) {
             (dog->mStep)++;
-            AddDogAgilitySkill(dog, 2, 0x1e);
+            AddDogAgilitySkill(dog, AGILITY_SKILL_SEESAW, 0x1e);
         }
     }
     ClearDogAction(dog);
     if (dog->mStateValue3 == 0 && IsAgilitySeesawTippedOver((s16) obstacle->mKindIndex)) {
         dog->mStateValue3 = 1;
-        AddDogAgilitySkill(dog, 2, 0x1e);
+        AddDogAgilitySkill(dog, AGILITY_SKILL_SEESAW, 0x1e);
         if (stamina < PickRandomBelow_inline(0x7d0)) {
             SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, (s16) (PickRandomBelow_inline(2) + DOG_ANIM_RESL_B));
             StopDogMotion(dog);
@@ -415,25 +415,25 @@ void UpdateDogAgilitySeesawCross(struct DogObject *dog) {
                 streakManager = gDogManager;
                 streakManager->mClearStreak++;
                 if (streakManager->mClearStreak >= 5) {
-                    SetAgPointBg(3);
+                    SetAgPointBg(AG_POINT_BG_STREAK);
                 } else {
-                    SetAgPointBg(2);
+                    SetAgPointBg(AG_POINT_BG_PASSED);
                 }
             } else {
                 gDogManager->mObstacleResult = AGILITY_RESULT_SEESAW_FAILED;
                 gDogManager->mClearStreak = 0;
-                SetAgPointBg(1);
+                SetAgPointBg(AG_POINT_BG_FAILED);
             }
             break;
         case 2:
             gDogManager->mObstacleResult = AGILITY_RESULT_SEESAW_FAILED;
             gDogManager->mClearStreak = 0;
-            SetAgPointBg(1);
+            SetAgPointBg(AG_POINT_BG_FAILED);
             break;
         case 4:
             gDogManager->mObstacleResult = AGILITY_RESULT_WRONG_ORDER;
             gDogManager->mClearStreak = 0;
-            SetAgPointBg(1);
+            SetAgPointBg(AG_POINT_BG_FAILED);
             break;
     }
     FinishAgilityDogObstacle(dog, obstacle, FALSE, FALSE);

@@ -2,6 +2,11 @@
 
 #include "main/code_020c8af0.h"
 
+#define COMPE_KIND_DISC_DOG 0
+#define COMPE_KIND_AGILITY 1
+#define COMPE_KIND_DOG_SHOW 2
+#define COMPE_KIND_NONE (-1)
+
 struct DateTimeStamp {
     union {
         struct {

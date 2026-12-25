@@ -343,7 +343,7 @@ BOOL CanHearInDogShowRound(void) {
 
     allowed = FALSE;
     work = gFieldWork->mModeWork;
-    inState = work->mKind == 6 ? work->mState == 0x803 : FALSE;
+    inState = work->mKind == 6 ? work->mState == DOG_SHOW_WORK_ROUND : FALSE;
     if (inState) {
         allowed = TRUE;
     }
@@ -772,7 +772,7 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
     control->mFaultPoints = 0;
     control->mNextObstacleOrder = 0;
     control->mCourseFrames = -1;
-    control->mCourseResult = 0;
+    control->mCourseResult = AGILITY_END_NONE;
     control->mTouchPosEnabled = TRUE;
     control->mPickedDogIndex = -1;
     control->mItemButtonTimer = 0;
@@ -1080,7 +1080,7 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
             control->mDogItemUse = 0;
             control->mInputCallback = GetFieldTapInput;
             reg_GX_POWCNT &= ~0x8000;
-            if (gFieldWork->mCompeClass != 0) {
+            if (gFieldWork->mCompeClass != CONTEST_CLASS_NONE) {
                 control->mState = 27;
             } else {
                 control->mState = 28;

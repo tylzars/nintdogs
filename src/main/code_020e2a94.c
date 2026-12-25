@@ -339,36 +339,36 @@ void UpdateCompeEndTask(struct FieldModeWork *task) {
     step = task->mState;
     if (step <= 0) {
         if (step == 0) {
-            task->mState = 0x600;
+            task->mState = COMPE_END_WORK_RESULT_CUE;
             task->mStateFrames = 0;
         }
         return;
     }
-    if (step > 0x602) {
+    if (step > COMPE_END_WORK_TEXT) {
         return;
     }
-    if (step < 0x600) {
+    if (step < COMPE_END_WORK_RESULT_CUE) {
         return;
     }
     switch (step) {
         default:
             return;
-        case 0x600:
+        case COMPE_END_WORK_RESULT_CUE:
             if (!IsDcScriptResultCue()) {
                 return;
             }
-            task->mState = 0x601;
+            task->mState = COMPE_END_WORK_FADE;
             task->mStateFrames = 0;
             StartFadeToFadedPositive(0x1e);
             return;
-        case 0x601:
+        case COMPE_END_WORK_FADE:
             if (AreBrightnessFadesFaded()) {
                 task->mStateFrames++;
             }
             if (task->mStateFrames < 0x1e) {
                 return;
             }
-            task->mState = 0x602;
+            task->mState = COMPE_END_WORK_TEXT;
             task->mStateFrames = 0;
             StartFadeToClear(0xf);
             RequestPlaceItemLoad(gFieldWork->mCompeArgs->mPlace);
@@ -390,7 +390,7 @@ void UpdateCompeEndTask(struct FieldModeWork *task) {
             }
             PlayJingleAndLowerMusic(sound, 0x7f);
             return;
-        case 0x602:
+        case COMPE_END_WORK_TEXT:
             if (IsScriptTextDone()) {
                 task->mState = 1;
                 task->mDone = TRUE;

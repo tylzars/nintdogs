@@ -8,6 +8,7 @@
 #include "main/code_020d6808.h"
 #include "main/code_020d8594.h"
 #include "main/code_020dbb00.h"
+#include "ov000/code_0215a0a0_ov000.h"
 
 void StartDogShowHoldRound(s32 trick, s32 seconds) {
     struct Console *manager;
@@ -246,7 +247,7 @@ void RequestCompeSelectScene(void) {
 }
 
 void ResetCompeSelection(void) {
-    gConsole->mCompeChoice = -1;
+    gConsole->mCompeChoice = COMPE_CHOICE_NONE;
     ResetCompeSelectButtons();
 }
 

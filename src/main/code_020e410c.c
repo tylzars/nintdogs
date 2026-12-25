@@ -31,12 +31,12 @@ void UpdateCompeSelectState(struct FieldControl *field) {
                 return;
             }
             switch (gConsole->mCompeChoice) {
-                case 1:
+                case COMPE_CHOICE_AGILITY:
                     field->mStep = 2;
                     field->mStateFrames = 0;
                     field->mExitCode = 4;
                     break;
-                case 0:
+                case COMPE_CHOICE_DISC_DOG:
                     if (HasDisc()) {
                         field->mStep = 2;
                         field->mStateFrames = 0;
@@ -46,7 +46,7 @@ void UpdateCompeSelectState(struct FieldControl *field) {
                         OpenMessageWindow(0, 0x452, 0, NULL, FALSE);
                     }
                     break;
-                case 2:
+                case COMPE_CHOICE_DOG_SHOW:
                     field->mStep = 2;
                     field->mStateFrames = 0;
                     field->mExitCode = 5;

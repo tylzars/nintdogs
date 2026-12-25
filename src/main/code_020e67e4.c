@@ -124,7 +124,7 @@ void FinishDogShow(struct DogShowModeWork *work) {
     }
     SetDogShowPlayerResult(work->mRanking, ComputeDogShowScore(work), firstTotal, secondTotal, thirdTotal);
     ApplyCompeResult(work, work->mRanking);
-    work->mState = 0x807;
+    work->mState = DOG_SHOW_STATE_WAIT_END_CUE;
     work->mStateFrames = 0;
 }
 
@@ -133,69 +133,69 @@ void UpdateDogShowModeWork(struct DogShowModeWork *work) {
     void *dog;
 
     switch (work->mState) {
-        case 0:
+        case DOG_SHOW_STATE_FADE_IN:
             if (AreBrightnessFadesClear()) {
-                work->mState = 0x800;
+                work->mState = DOG_SHOW_STATE_WAIT_COUNT_CUE;
                 work->mStateFrames = 0;
             }
             return;
-        case 0x800:
+        case DOG_SHOW_STATE_WAIT_COUNT_CUE:
             if (!IsDogShowScriptCountCue()) {
                 return;
             }
-            work->mState = 0x801;
+            work->mState = DOG_SHOW_STATE_START_WAIT;
             work->mStateFrames = 0;
             OpenDogShowCountNumber();
             StopMusic(0x78);
             MoveAreaSoundVolume(0, 0x3c, 0x78);
             return;
-        case 0x801:
+        case DOG_SHOW_STATE_START_WAIT:
             work->mStartTimer--;
             if (work->mStartTimer <= 0) {
-                work->mState = 0x802;
+                work->mState = DOG_SHOW_STATE_WAIT_PANEL;
                 work->mStateFrames = 0;
             }
             return;
-        case 0x802:
+        case DOG_SHOW_STATE_WAIT_PANEL:
             if (gPanel->mPanelId != 9) {
                 return;
             }
-            work->mState = 0x803;
+            work->mState = DOG_SHOW_STATE_ROUND;
             work->mStateFrames = 0;
             control = gFieldControl;
             control->mFlags |= 2;
             SetSelectedDog(gFieldSetup->mDogIndex);
             StartDogShowRound(work);
             return;
-        case 0x803:
+        case DOG_SHOW_STATE_ROUND:
             UpdateDogShowRound(work);
             return;
-        case 0x804:
+        case DOG_SHOW_STATE_ROUND_END_WAIT:
             work->mStateFrames++;
             if (work->mStateFrames < 0x78) {
                 return;
             }
             dog = GetDogObject(gFieldSetup->mDogIndex);
-            work->mState = 0x805;
+            work->mState = DOG_SHOW_STATE_NEXT_ROUND_WAIT;
             work->mStateFrames = 0;
             ShowDogShowRoundEnd();
             RequestDogActionIfFree(dog, 0x4c, 1);
             return;
-        case 0x805:
+        case DOG_SHOW_STATE_NEXT_ROUND_WAIT:
             work->mStateFrames++;
             if (work->mStateFrames < 0xb4) {
                 return;
             }
-            work->mState = 0x803;
+            work->mState = DOG_SHOW_STATE_ROUND;
             work->mStateFrames = 0;
             StartDogShowRound(work);
             return;
-        case 0x806:
+        case DOG_SHOW_STATE_FINISH:
             FinishDogShow(work);
             return;
-        case 0x807:
+        case DOG_SHOW_STATE_WAIT_END_CUE:
             if (IsScriptEndCue()) {
-                work->mState = 1;
+                work->mState = DOG_SHOW_STATE_DONE;
                 work->mDone = 1;
             }
             return;

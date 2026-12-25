@@ -13,6 +13,12 @@
 #include "main/code_020d6808.h"
 #include "main/code_020ee564.h"
 
+#define DOG_SHOW_TRICK_SIT 1
+#define DOG_SHOW_TRICK_OTE 2
+#define DOG_SHOW_TRICK_DOWN 4
+#define DOG_SHOW_TRICK_STAND 8
+#define DOG_SHOW_TRICK_LIE 0x10
+
 u16 gScriptScoreText[12];
 u16 gScriptTimeText[12];
 u16 gScriptPrizeText[12];
@@ -33,23 +39,23 @@ u16 *GetTrickNameText(s32 trickBit) {
             messageId = 0x59c;
             variant = NULL;
             break;
-        case 1:
+        case DOG_SHOW_TRICK_SIT:
             messageId = 0x596;
             variant = NULL;
             break;
-        case 2:
+        case DOG_SHOW_TRICK_OTE:
             messageId = 0x597;
             variant = NULL;
             break;
-        case 4:
+        case DOG_SHOW_TRICK_DOWN:
             messageId = 0x598;
             variant = NULL;
             break;
-        case 8:
+        case DOG_SHOW_TRICK_STAND:
             messageId = 0x599;
             variant = NULL;
             break;
-        case 0x10:
+        case DOG_SHOW_TRICK_LIE:
             messageId = 0x59a;
             variant = NULL;
             break;
@@ -76,7 +82,7 @@ void *GetCompeScoreText(s32 place) {
 
     compeKind = gFieldSetup->mCompeKind;
     switch (compeKind) {
-        case 0:
+        case COMPE_KIND_DISC_DOG:
             if (place == 0) {
                 discEntrant = gFieldWork->mCompeArgs;
                 if (discEntrant) {
@@ -94,7 +100,7 @@ void *GetCompeScoreText(s32 place) {
             }
             FormatDecimal(points, gScriptScoreText);
             break;
-        case 1:
+        case COMPE_KIND_AGILITY:
             if (place == 0) {
                 agilityEntrant = gFieldWork->mCompeArgs;
                 if (agilityEntrant) {
@@ -119,7 +125,7 @@ void *GetCompeScoreText(s32 place) {
             }
             FormatDecimalWithPoint((s16) -score, gScriptScoreText, 2);
             break;
-        case 2:
+        case COMPE_KIND_DOG_SHOW:
             if (place == 0) {
                 showEntrant = gFieldWork->mCompeArgs;
                 if (showEntrant) {
@@ -185,14 +191,14 @@ u16 *GetCompeClassText(s32 source) {
         compeKind = gFieldSetup->mCompeKind;
         switch (compeKind) {
             default:
-                if (compeKind == 2) {
+                if (compeKind == COMPE_KIND_DOG_SHOW) {
                     compeClass = dogData->mDogShowClass;
                 }
                 break;
-            case 0:
+            case COMPE_KIND_DISC_DOG:
                 compeClass = dogData->mDiscDogClass;
                 break;
-            case 1:
+            case COMPE_KIND_AGILITY:
                 compeClass = dogData->mAgilityClass;
                 break;
         }
@@ -229,14 +235,14 @@ void *GetCompeWinStreakText(s32 unused) {
     compeKind = gFieldSetup->mCompeKind;
     switch (compeKind) {
         default:
-            if (compeKind == 2) {
+            if (compeKind == COMPE_KIND_DOG_SHOW) {
                 record = &dogData->mDogShowRecord;
             }
             break;
-        case 0:
+        case COMPE_KIND_DISC_DOG:
             record = &dogData->mDiscDogRecord;
             break;
-        case 1:
+        case COMPE_KIND_AGILITY:
             record = &dogData->mAgilityRecord;
             break;
     }

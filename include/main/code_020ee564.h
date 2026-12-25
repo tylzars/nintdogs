@@ -15,6 +15,11 @@
 #include "main/code_02103240.h"
 #include "main/code_02106324.h"
 
+#define COMPE_CHOICE_DISC_DOG 0
+#define COMPE_CHOICE_AGILITY 1
+#define COMPE_CHOICE_DOG_SHOW 2
+#define COMPE_CHOICE_NONE (-1)
+
 struct SceneHandlers {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u32 mTagEnd;

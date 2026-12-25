@@ -3,6 +3,11 @@
 #include "types.h"
 #include "code_02007de4.h"
 
+#define AGILITY_SKILL_HURDLE 0
+#define AGILITY_SKILL_TUNNEL 1
+#define AGILITY_SKILL_SEESAW 2
+#define AGILITY_SKILL_BAR_B 3
+
 struct DogObject;
 struct MapToolEntry;
 

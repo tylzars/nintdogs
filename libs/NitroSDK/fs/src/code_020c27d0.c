@@ -19,6 +19,13 @@
 #include "main/code_02118a30.h"
 #include "code_020748c0.h"
 #include "main/code_0211194c.h"
+#include "main/code_020dbb00.h"
+
+#define DOG_SHOW_VIEW_MID 0
+#define DOG_SHOW_VIEW_LOW 1
+#define DOG_SHOW_VIEW_HIGH 2
+#define DOG_SHOW_VIEW_TOP 3
+#define DOG_SHOW_VIEW_LOW_EYE 4
 
 s32 gDogShowSweepRadius = 0x96000;
 s32 gDogShowSweepAngleMin = 0x14000;
@@ -159,19 +166,19 @@ void UpdateDogShowCamera(struct DogShowCamera *camera, struct FieldCamera *field
             offset.z = orbitRadius;
             offset.y = orbitHeight;
             switch (camera->mViewChoice) {
-                case 0:
+                case DOG_SHOW_VIEW_MID:
                     ComputeDogShowView0(&goalView, &offset, camera->mDogIndex);
                     break;
-                case 1:
+                case DOG_SHOW_VIEW_LOW:
                     ComputeDogShowView1(&goalView, &offset, camera->mDogIndex);
                     break;
-                case 2:
+                case DOG_SHOW_VIEW_HIGH:
                     ComputeDogShowView2(&goalView, &offset, camera->mDogIndex);
                     break;
-                case 3:
+                case DOG_SHOW_VIEW_TOP:
                     ComputeDogShowView3(&goalView, &offset, camera->mDogIndex);
                     break;
-                case 4:
+                case DOG_SHOW_VIEW_LOW_EYE:
                     ComputeDogShowView4(&goalView, &offset, camera->mDogIndex);
                     break;
             }

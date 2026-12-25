@@ -5,7 +5,7 @@
 #include "ov003/code_02172200.h"
 
 void UpdateDogAgilityBarBWait(struct DogObject *dog) {
-    UpdateAgilityDogAtStart(dog, 3, 0x4ee, 1, FALSE, TRUE);
+    UpdateAgilityDogAtStart(dog, AGILITY_SKILL_BAR_B, 0x4ee, 1, FALSE, TRUE);
 }
 
 void UpdateAgilityDogWander(struct DogObject *dog) {

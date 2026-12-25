@@ -795,7 +795,7 @@ void ResetDogManager(void) {
     gDogManager->mBringTimer = 0;
     gDogManager->mIsBringingDogAway = FALSE;
     gDogManager->mClearStreak = 0;
-    gDogManager->mObstacleResult = 0;
+    gDogManager->mObstacleResult = AGILITY_RESULT_NONE;
     gDogManager->mLastObstacleResult = 0;
     gDogManager->mObstacleCount = 0;
     gDogManager->mStartedOrder = 0;
@@ -2833,7 +2833,7 @@ void ApplyCompeExitStats(struct DogObject *dog) {
 void ApplyFieldExitStats(struct DogObject *dog) {
     switch (gFieldSetup->mMode) {
         case 3:
-            if (gFieldWork->mCompeClass == 0) {
+            if (gFieldWork->mCompeClass == CONTEST_CLASS_NONE) {
                 SetExitDogStat(dog, 1, 0);
                 SetExitDogStat(dog, 5, 0);
             } else {

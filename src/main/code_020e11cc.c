@@ -170,14 +170,14 @@ void ApplyCompeResult(void *task, struct CompeFieldArgs *compe) {
     RecordDogContestResult(save, gFieldSetup->mCompeKind, gFieldWork->mCompeClass, place);
     compeKind = gFieldSetup->mCompeKind;
     switch (compeKind) {
-        case 0:
+        case COMPE_KIND_DISC_DOG:
             SetBestContestRecord(save, compeKind, gFieldWork->mCompeClass, place, compe->mDiscDogScore, 0);
             break;
-        case 1:
+        case COMPE_KIND_AGILITY:
             SetBestContestRecord(save, compeKind, gFieldWork->mCompeClass, place, compe->mAgilityTotal,
                                  compe->mAgilityTime);
             break;
-        case 2:
+        case COMPE_KIND_DOG_SHOW:
             SetBestContestRecord(save, compeKind, gFieldWork->mCompeClass, place, compe->mDogShowScore, 0);
             break;
     }

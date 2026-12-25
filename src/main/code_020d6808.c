@@ -444,7 +444,7 @@ void *CreateFieldView3d(void *heap) {
                     SetFieldCameraMode(9);
                     break;
                 case 3:
-                    if (gField->mFieldIndex == 0x12) {
+                    if (gField->mFieldIndex == DOG_SHOW_FIELD_THEATER) {
                         SetFieldCameraMode(0xd);
                     } else {
                         SetFieldCameraMode(0xc);
@@ -456,7 +456,7 @@ void *CreateFieldView3d(void *heap) {
             SetFieldCameraMode(1);
             break;
         case 3:
-            if (gFieldWork->mCompeClass == 0) {
+            if (gFieldWork->mCompeClass == CONTEST_CLASS_NONE) {
                 SetFieldCameraMode(0xb);
             } else {
                 SetFieldCameraMode(0xa);
@@ -593,7 +593,7 @@ void ReleaseField(void) {
         case 1:
         case 3:
         case 4:
-            if (gFieldWork->mCompeClass != 0) {
+            if (gFieldWork->mCompeClass != CONTEST_CLASS_NONE) {
                 WriteSaveEntryFooter(0, 0, 0);
                 WriteSaveEntryFooter(1, (u16) gFieldSetup->mDogIndex, 0);
                 StartSaveQueue();
@@ -776,7 +776,7 @@ s32 LoadField(void *args) {
             RequestScriptScene(7);
             break;
         case 3:
-            if (gFieldWork->mCompeClass == 0) {
+            if (gFieldWork->mCompeClass == CONTEST_CLASS_NONE) {
                 CreateConsole(8, heap);
                 ResetKeepButtons();
                 RequestAgiMapScene();

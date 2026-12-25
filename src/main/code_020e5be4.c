@@ -228,29 +228,29 @@ void UpdateAgilityRunCourse(struct FieldControl *control) {
             }
             break;
     }
-    if (gFieldWork->mCompeClass != 0) {
+    if (gFieldWork->mCompeClass != CONTEST_CLASS_NONE) {
         if (courseEvent != 0) {
             obstacleIndex = GetAgilityStartedOrder();
             if (obstacleIndex == control->mNextObstacleOrder) {
                 control->mNextObstacleOrder++;
                 if (control->mNextObstacleOrder >= obstacleCount) {
-                    control->mCourseResult = 1;
+                    control->mCourseResult = AGILITY_END_COURSE_DONE;
                     PlayAreaSound(0xc);
                 }
             }
         }
-        if (control->mCourseResult == 0) {
+        if (control->mCourseResult == AGILITY_END_NONE) {
             frames = control->mCourseFrames;
             if (frames >= 0) {
                 control->mCourseFrames = frames + 1;
                 if (control->mCourseFrames >= 0x1770) {
-                    control->mCourseResult = 2;
+                    control->mCourseResult = AGILITY_END_TIME_OUT;
                     PlayAreaSound(7);
                 }
             }
         }
     }
-    if (control->mCourseResult == 0) {
+    if (control->mCourseResult == AGILITY_END_NONE) {
         return;
     }
     RequestFieldState(gFieldControl, 0x1d);
@@ -273,7 +273,7 @@ void UpdateAgilityRunFieldState(struct FieldControl *control) {
                 return;
             }
             OpenPendingFieldMessage(control);
-            if (gFieldWork->mCompeClass == 0) {
+            if (gFieldWork->mCompeClass == CONTEST_CLASS_NONE) {
                 control->mRunStep = 1;
             } else {
                 control->mRunStep = 0;

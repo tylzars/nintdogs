@@ -212,10 +212,10 @@ void UpdateDogShowRound(struct DogShowModeWork *work) {
     }
     work->mRoundIndex++;
     if (work->mRoundIndex >= 5) {
-        work->mState = 0x806;
+        work->mState = DOG_SHOW_STATE_FINISH;
         work->mStateFrames = 0;
     } else {
-        work->mState = 0x804;
+        work->mState = DOG_SHOW_STATE_ROUND_END_WAIT;
         work->mStateFrames = 0;
     }
 }

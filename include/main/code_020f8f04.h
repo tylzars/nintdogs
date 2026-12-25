@@ -2,6 +2,10 @@
 
 #include "types.h"
 
+#define AG_POINT_BG_FAILED 1
+#define AG_POINT_BG_PASSED 2
+#define AG_POINT_BG_STREAK 3
+
 struct DogShowTrickList;
 
 BOOL IsScriptNextPressed(void);

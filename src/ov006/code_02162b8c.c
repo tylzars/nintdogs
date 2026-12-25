@@ -211,12 +211,12 @@ void DrawAgiMap(void) {
     if (!map->mVisible) {
         return;
     }
-    if (gFieldWork->mCompeClass != 0) {
+    if (gFieldWork->mCompeClass != CONTEST_CLASS_NONE) {
         for (index = 0; index < gAgiMap->mMarkCount; index++) {
             noneNext = TRUE;
             for (side = 0; side < 2; side++) {
                 control = gFieldControl;
-                if (control->mCourseResult != 1) {
+                if (control->mCourseResult != AGILITY_END_COURSE_DONE) {
                     if (gAgiMap->mMarkOrders[index][side] == GetAgiMapNextOrder(control)) {
                         blinkMark = index;
                         blinkSide = side;
@@ -246,7 +246,7 @@ void DrawAgiMap(void) {
             DrawLayoutCell(dogMap->mObjCellData, dogMap->mCellLayout, gConsole->mSubOamBuffer, &cell, 0, 0x28);
         }
     }
-    if (gFieldWork->mCompeClass != 0 && (mark = gAgiMap->mMarkCount - 1) >= 0) {
+    if (gFieldWork->mCompeClass != CONTEST_CLASS_NONE && (mark = gAgiMap->mMarkCount - 1) >= 0) {
         do {
             for (markSide = 0; markSide < 2; markSide++) {
                 numberMap = gAgiMap;

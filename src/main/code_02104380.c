@@ -72,13 +72,13 @@ void InitCompeSelectScene(struct CompeSelectScene *scene) {
 
 void UpdateCompeSelectScene(struct CompeSelectScene *scene) {
     if (UpdateButton(&scene->mButton0)) {
-        gConsole->mCompeChoice = 0;
+        gConsole->mCompeChoice = COMPE_CHOICE_DISC_DOG;
     }
     if (UpdateButton(&scene->mButton1)) {
-        gConsole->mCompeChoice = 1;
+        gConsole->mCompeChoice = COMPE_CHOICE_AGILITY;
     }
     if (UpdateButton(&scene->mButton2)) {
-        gConsole->mCompeChoice = 2;
+        gConsole->mCompeChoice = COMPE_CHOICE_DOG_SHOW;
     }
     UpdateSlide(&scene->mButton0Slide, FALSE);
     UpdateSlide(&scene->mButton1Slide, FALSE);
@@ -140,7 +140,7 @@ void UpdateCompeSelectSceneMain(struct CompeSelectScene *scene) {
     y = touchY;
     rectIndex = FindRectAtPoint(2, x, y);
     if (rectIndex < 0) {
-        gConsole->mCompeChoice = -1;
+        gConsole->mCompeChoice = COMPE_CHOICE_NONE;
         return;
     }
     switch (rectIndex) {

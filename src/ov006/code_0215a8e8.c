@@ -73,7 +73,7 @@ void UpdateDogAgilityBarBWeave(struct DogObject *dog) {
 
     isDone = FALSE;
     isOutside = FALSE;
-    stamina = GetDogAgilitySkill(dog, 3);
+    stamina = GetDogAgilitySkill(dog, AGILITY_SKILL_BAR_B);
     obstacle = GetDogTargetGroup9Entry(dog);
     if (GetAgilityBarBPath(obstacle, &placement, &path)) {
         if (stamina < 0x3e8) {
@@ -88,7 +88,8 @@ void UpdateDogAgilityBarBWeave(struct DogObject *dog) {
                 dog->mMoveTargetPos = point->mPos;
                 dog->mFaceTargetPos = nextPoint->mPos;
                 speed = GetDogBodySize(dog);
-                if (AccelerateDogToTarget(dog, 0x100, GetDogScoreLevelRow2(dog, GetDogAgilitySkill(dog, 3))) <
+                if (AccelerateDogToTarget(dog, 0x100,
+                                          GetDogScoreLevelRow2(dog, GetDogAgilitySkill(dog, AGILITY_SKILL_BAR_B))) <
                     MulFixedRounded_inline(speed, 0x1000)) {
                     dog->mStep++;
                     if (dog->mStep >= path->mPointCount) {
@@ -198,7 +199,7 @@ void UpdateDogAgilityBarBWeave(struct DogObject *dog) {
                         }
                         dog->mStateValue3 |= barBit;
                         dog->mStateValue4 = j;
-                        AddDogAgilitySkill(dog, 3, 15);
+                        AddDogAgilitySkill(dog, AGILITY_SKILL_BAR_B, 15);
                     }
                 }
             }
@@ -215,27 +216,27 @@ void UpdateDogAgilityBarBWeave(struct DogObject *dog) {
                     dogManager = gDogManager;
                     dogManager->mClearStreak++;
                     if (dogManager->mClearStreak >= 5) {
-                        SetAgPointBg(3);
+                        SetAgPointBg(AG_POINT_BG_STREAK);
                     } else {
-                        SetAgPointBg(2);
+                        SetAgPointBg(AG_POINT_BG_PASSED);
                     }
                 } else {
                     gDogManager->mObstacleResult = AGILITY_RESULT_BAR_B_FAILED;
                     gDogManager->mClearStreak = 0;
-                    SetAgPointBg(1);
+                    SetAgPointBg(AG_POINT_BG_FAILED);
                 }
                 break;
             case 2:
                 gDogManager->mObstacleResult = AGILITY_RESULT_BAR_B_FAILED;
                 gDogManager->mClearStreak = 0;
-                SetAgPointBg(1);
+                SetAgPointBg(AG_POINT_BG_FAILED);
                 break;
             case 3:
                 break;
             case 4:
                 gDogManager->mObstacleResult = AGILITY_RESULT_WRONG_ORDER;
                 gDogManager->mClearStreak = 0;
-                SetAgPointBg(1);
+                SetAgPointBg(AG_POINT_BG_FAILED);
                 break;
         }
         FinishAgilityDogObstacle(dog, obstacle, FALSE, FALSE);

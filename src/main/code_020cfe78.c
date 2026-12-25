@@ -340,14 +340,14 @@ void SetTrickName(struct Trick *trick, u16 *name) {
 void SetDogContestClass(struct DogSaveData *dog, s32 contest, s32 level) {
     switch (contest) {
         default:
-            if (contest == 2) {
+            if (contest == COMPE_KIND_DOG_SHOW) {
                 dog->mDogShowClass = level;
             }
             return;
-        case 0:
+        case COMPE_KIND_DISC_DOG:
             dog->mDiscDogClass = level;
             return;
-        case 1:
+        case COMPE_KIND_AGILITY:
             dog->mAgilityClass = level;
             return;
     }

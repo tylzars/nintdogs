@@ -37,6 +37,10 @@
 #include "main/data_02130fb0.h"
 #include "code_02073968.h"
 #include "code_02073acc.h"
+#include "main/code_020dbb00.h"
+#include "main/code_020dc7dc.h"
+#include "code_02077618.h"
+#include "code_020780c4.h"
 
 struct FieldWork *gFieldWork;
 
@@ -303,7 +307,8 @@ BOOL RepairSaveData(struct BootScreen *screen) {
                 ownedDog = GetDog(ownedIndex);
                 if (hotelDog->mOwnerID.mFirstWord == ownedDog->mOwnerID.mFirstWord &&
                     hotelDog->mOwnerID.mSecondWord == ownedDog->mOwnerID.mSecondWord) {
-                    if (hotelDog->mDogSerial == ownedDog->mOwnerTag.mSerial && hotelDog->mSerialRandom == ownedDog->mOwnerTag.mRandomTag) {
+                    if (hotelDog->mDogSerial == ownedDog->mOwnerTag.mSerial &&
+                        hotelDog->mSerialRandom == ownedDog->mOwnerTag.mRandomTag) {
                         ResetHotelDog(hotelIndex);
                         intact = FALSE;
                     }
@@ -1089,7 +1094,7 @@ void ResetFieldSetup(struct FieldSetup *setup, s32 mode) {
     setup->mMode = mode;
     setup->mOverlayEntry = 0xffff;
     setup->mFieldKind = 0xffff;
-    setup->mCompeKind = -1;
+    setup->mCompeKind = COMPE_KIND_NONE;
     setup->mCompeClass = -1;
     setup->mCourseLevel = -1;
     setup->mLastActivity = -1;
@@ -1255,7 +1260,7 @@ void SetupDiscDogCompeField(void *args, s32 dog, s32 dogClass) {
     setup = gFieldSetup;
     ResetFieldSetup(setup, 1);
     setup->mFieldKind = 1;
-    setup->mCompeKind = 0;
+    setup->mCompeKind = COMPE_KIND_DISC_DOG;
     setup->mCompeClass = dogClass;
     setup->mDogIndex = dog;
     AddSelectedFieldDog(setup);
@@ -1271,7 +1276,7 @@ void SetupAgilityCompeField(void *args, s32 dog, s32 dogClass) {
     setup = gFieldSetup;
     ResetFieldSetup(setup, 3);
     setup->mFieldKind = 2;
-    setup->mCompeKind = 1;
+    setup->mCompeKind = COMPE_KIND_AGILITY;
     setup->mCompeClass = dogClass;
     setup->mDogIndex = dog;
     AddSelectedFieldDog(setup);
@@ -1287,7 +1292,7 @@ void SetupWalkAgilityField(struct CompeFieldArgs *args, s32 dog, s32 dogClass) {
     setup = gFieldSetup;
     ResetFieldSetup(setup, 3);
     setup->mFieldKind = 2;
-    setup->mCompeKind = 1;
+    setup->mCompeKind = COMPE_KIND_AGILITY;
     setup->mCompeClass = 0;
     setup->mCourseLevel = dogClass;
     setup->mDogIndex = dog;
@@ -1304,7 +1309,7 @@ void SetupDogShowField(void *args, s32 dog, s32 dogClass) {
     setup = gFieldSetup;
     ResetFieldSetup(setup, 4);
     setup->mFieldKind = 3;
-    setup->mCompeKind = 2;
+    setup->mCompeKind = COMPE_KIND_DOG_SHOW;
     setup->mCompeClass = dogClass;
     setup->mDogIndex = dog;
     AddSelectedFieldDog(setup);

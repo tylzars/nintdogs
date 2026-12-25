@@ -188,7 +188,7 @@ void UpdateAgilityCompeTask(struct FieldModeWork *task) {
         case 0: {
             struct CompeFieldArgs *compe;
 
-            task->mState = 0x700;
+            task->mState = AGILITY_WORK_FADE_IN;
             task->mStateFrames = 0;
             compe = task->mArgs;
             if (compe == NULL) {
@@ -197,51 +197,51 @@ void UpdateAgilityCompeTask(struct FieldModeWork *task) {
             AddAgilityTimeLimit(compe->mEntrants, (s16) GetAgilityTimeLimit() * 60);
             break;
         }
-        case 0x700:
+        case AGILITY_WORK_FADE_IN:
             if (!AreBrightnessFadesClear()) {
                 return;
             }
-            if (gFieldWork->mCompeClass != 0) {
-                task->mState = 0x701;
+            if (gFieldWork->mCompeClass != CONTEST_CLASS_NONE) {
+                task->mState = AGILITY_WORK_COUNT_CUE;
             } else {
-                task->mState = 0x706;
+                task->mState = AGILITY_WORK_FROM_WALK;
                 OpenAgPoint();
             }
             task->mStateFrames = 0;
             break;
-        case 0x701:
+        case AGILITY_WORK_COUNT_CUE:
             if (!IsAgScriptCountCue()) {
                 return;
             }
-            task->mState = 0x702;
+            task->mState = AGILITY_WORK_COUNTDOWN;
             task->mStateFrames = 0;
             OpenAgiMapAndCountNumber();
             StopMusic(0x78);
             MoveAreaSoundVolume(0, 0x28, 0x78);
             break;
-        case 0x702:
+        case AGILITY_WORK_COUNTDOWN:
             task->mStartTimer--;
             if (task->mStartTimer > 0) {
                 return;
             }
-            task->mState = 0x703;
+            task->mState = AGILITY_WORK_RUN;
             task->mStateFrames = 0;
             PlayAreaSound(5);
             gFieldControl->mFlags |= 1;
             gFieldControl->mFlags |= 2;
             StartAgilityRun();
             break;
-        case 0x703:
-            if (gFieldControl->mCourseResult == 0) {
+        case AGILITY_WORK_RUN:
+            if (gFieldControl->mCourseResult == AGILITY_END_NONE) {
                 return;
             }
-            task->mState = 0x704;
+            task->mState = AGILITY_WORK_RUN_END;
             task->mStateFrames = 0;
             StopMusic(0x3c);
             gFieldControl->mFlags &= ~1;
             gFieldControl->mFlags &= ~2;
             break;
-        case 0x706: {
+        case AGILITY_WORK_FROM_WALK: {
             struct DogObject *dog;
             struct DogSaveData *save;
 
@@ -251,29 +251,29 @@ void UpdateAgilityCompeTask(struct FieldModeWork *task) {
             dog = GetDogObject(gFieldSetup->mDogIndex);
             save = GetDogSaveData(dog);
             if (save->mAgilityClass == 0) {
-                SetDogContestClass(save, 1, 1);
+                SetDogContestClass(save, COMPE_KIND_AGILITY, 1);
                 SetDogSavePending(dog);
             }
             task->mState = 1;
             task->mDone = TRUE;
             break;
         }
-        case 0x704:
+        case AGILITY_WORK_RUN_END:
             task->mStateFrames++;
             if (task->mStateFrames < 60) {
                 return;
             }
             RankAgilityCompe(task->mArgs, gFieldControl->mFaultPoints, gFieldControl->mCourseFrames);
             ApplyCompeResult(task, task->mArgs);
-            task->mState = 0x705;
+            task->mState = AGILITY_WORK_END_SCRIPT;
             task->mStateFrames = 0;
-            if (gFieldControl->mCourseResult == 1) {
+            if (gFieldControl->mCourseResult == AGILITY_END_COURSE_DONE) {
                 ShowAgCourseDone();
             } else {
                 ShowAgTimeOut();
             }
             break;
-        case 0x705:
+        case AGILITY_WORK_END_SCRIPT:
             if (IsScriptEndCue()) {
                 task->mState = 1;
                 task->mDone = TRUE;

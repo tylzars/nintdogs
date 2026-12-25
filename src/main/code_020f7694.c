@@ -330,14 +330,14 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
             compeKind = gFieldSetup->mCompeKind;
             switch (compeKind) {
                 default:
-                    if (compeKind == 2) {
+                    if (compeKind == COMPE_KIND_DOG_SHOW) {
                         record = &saveData->mDogShowRecord;
                     }
                     break;
-                case 0:
+                case COMPE_KIND_DISC_DOG:
                     record = &saveData->mDiscDogRecord;
                     break;
-                case 1:
+                case COMPE_KIND_AGILITY:
                     record = &saveData->mAgilityRecord;
                     break;
             }
@@ -421,7 +421,7 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
             }
             break;
         case 6:
-            if (gFieldSetup->mCompeKind == 1) {
+            if (gFieldSetup->mCompeKind == COMPE_KIND_AGILITY) {
                 branch = 0;
             } else {
                 branch = 1;
