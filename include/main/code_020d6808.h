@@ -47,8 +47,8 @@ struct ParticleEmitter;
 struct Unk020d467c;
 struct RoadModelCopies;
 struct NNSG2dCharacterData;
-struct Unk02159e9cB;
-struct Unk02159ea0B;
+struct CompeLogo;
+struct DayColors;
 struct Road;
 struct ItemObject;
 struct CollarObject;
@@ -171,7 +171,7 @@ struct WalkData {
 };
 
 extern struct WalkData *gWalkData;
-extern struct Unk02159ea0B *gDayColors;
+extern struct DayColors *gDayColors;
 
 void *CreateFieldView3d(void *heap);
 

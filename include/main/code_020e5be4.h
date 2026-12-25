@@ -13,13 +13,13 @@ struct DsJudge {
 };
 
 struct DsFreeTrick {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u8 mUnk_02;
+    /* 0 */ u16 mTrickId;
+    /* 2 */ u8 mTrickVariant;
     /* 3 */ u8 mValue;
 };
 
 struct DogShowModeWork {
-    /* 00 */ u16 mUnk_00;
+    /* 00 */ u16 mKind;
     /* 02 */ s16 mTimer;
     /* 04 */ u16 mState;
     /* 06 */ s16 mStateFrames;
@@ -31,8 +31,8 @@ struct DogShowModeWork {
     /* 1c */ struct CompeFieldArgs *mRanking;
     /* 20 */ s16 mRoundIndex;
     /* 22 */ s16 mMatchCount;
-    /* 24 */ u16 mUnk_24;
-    /* 26 */ u16 mUnk_26;
+    /* 24 */ u16 mLastTrickId;
+    /* 26 */ u16 mLastTrickVariant;
     /* 28 */ s16 mHoldFrames;
     /* 2a */ s16 mMissCount;
     /* 2c */ s16 mListCount;

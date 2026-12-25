@@ -11,7 +11,7 @@ void ReleaseColorSelectDogs(void);
 void MoveDogToHotel(s32 dogIndex);
 void MoveDogHome(s32 hotelSlot);
 void SwapHotelDog(s32 dogIndex, s32 hotelSlot);
-struct Unk020e3708B *FindCompeEntrant(s32 key, s32 sameIndex);
+struct CompeEntrant *FindCompeEntrant(s32 key, s32 sameIndex);
 void LoadHomeDogIntoField(s32 dogIndex);
 void LoadHotelDogIntoField(s32 hotelSlot);
 void ReleaseHotelSelectDogs(void);

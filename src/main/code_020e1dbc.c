@@ -77,20 +77,20 @@ void UpdateCompeLogoTask(struct CompeLogoTask *task) {
     s32 frames;
     s32 timer;
 
-    step = task->mUnk_04;
+    step = task->mState;
     switch (step) {
         default:
             return;
         case 0:
-            task->mUnk_04 = 0x500;
-            task->mUnk_06 = 0;
+            task->mState = 0x500;
+            task->mStateFrames = 0;
             return;
         case 0x500:
-            task->mUnk_06++;
-            if (task->mUnk_06 > 0x1e) {
+            task->mStateFrames++;
+            if (task->mStateFrames > 0x1e) {
                 StartCompeLogo();
             }
-            frames = task->mUnk_06;
+            frames = task->mStateFrames;
             if (frames >= 0x1e) {
                 if (frames % 0x1e == 0) {
                     task->mEffectTimer = (u32) ((u16) ((u32) OS_GetTick() * 0x10dcd + 1) * 0x15) >> 0x10;
@@ -104,9 +104,9 @@ void UpdateCompeLogoTask(struct CompeLogoTask *task) {
                 task->mEffectTimer = -1;
                 EmitCompeLogoEffects();
             }
-            if (task->mUnk_06 > 0xc8) {
-                task->mUnk_04 = 1;
-                task->mUnk_0c = 1;
+            if (task->mStateFrames > 0xc8) {
+                task->mState = 1;
+                task->mDone = 1;
             }
             return;
     }
@@ -117,7 +117,7 @@ struct CompeLogoTask *CreateCompeLogoTask(NNSFndHeapHandle heap) {
 
     task = HeapAlloc(heap, 0x20);
     InitFieldModeWork(task);
-    task->mUnk_00 = 3;
+    task->mKind = 3;
     task->mUnk_10 = UpdateCompeLogoTask;
     task->mUnk_14 = NopCompeLogoTaskCallback;
     task->mEffectTimer = -1;

@@ -59,7 +59,7 @@ void SetDogShowEntrants(struct CompeFieldArgs *args, s32 dogClass) {
     s32 seedTwo;
     s32 seedOne;
     s16 score;
-    struct Unk020e3708B *entrant;
+    struct CompeEntrant *entrant;
     s32 seed;
     s16 nameIds[32];
 
@@ -96,10 +96,10 @@ void SetDogShowEntrants(struct CompeFieldArgs *args, s32 dogClass) {
     entrant = args->mEntrants;
     for (i = 0; i < 4; i++) {
         if (i > 0) {
-            entrant->mUnk_00 = i;
-            entrant->mUnk_04 = score;
-            entrant->mUnk_02 = nameIds[i];
-            if (entrant->mUnk_00 == 1) {
+            entrant->mPlace = i;
+            entrant->mScore = score;
+            entrant->mNpcDogIndex = nameIds[i];
+            if (entrant->mPlace == 1) {
                 leaderSeed = seed * 0x10dcd + 1;
                 seed = leaderSeed;
                 gap = (u16) ((u32) ((u16) leaderSeed * 3) >> 0x10) * 0xa + 0x1e;
@@ -118,8 +118,8 @@ static inline void ResetDogShowFreeTricks_inline(struct DsFreeTrick *finds) {
     s16 i;
 
     for (i = 0; i < 3; i++) {
-        finds->mUnk_00 = 0;
-        finds->mUnk_02 = 0;
+        finds->mTrickId = 0;
+        finds->mTrickVariant = 0;
         finds->mValue = 0;
         finds++;
     }
@@ -134,7 +134,7 @@ void *CreateDogShowModeWork(void *heap, s32 dogClass, struct CompeFieldArgs *arg
 
     work = HeapAlloc(heap, 0x74);
     InitFieldModeWork(work);
-    work->mUnk_00 = 6;
+    work->mKind = 6;
     work->mUpdateCallback = UpdateDogShowModeWork;
     work->mTimer = 0;
     work->mStartTimer = 0xb4;
@@ -145,8 +145,8 @@ void *CreateDogShowModeWork(void *heap, s32 dogClass, struct CompeFieldArgs *arg
     }
     work->mRoundIndex = 0;
     work->mMatchCount = 0;
-    work->mUnk_24 = 0;
-    work->mUnk_26 = 0;
+    work->mLastTrickId = 0;
+    work->mLastTrickVariant = 0;
     work->mHoldFrames = 0;
     work->mMissCount = 0;
     work->mListCount = 0;

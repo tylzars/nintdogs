@@ -551,7 +551,7 @@ void *CreateFieldView3d(void *heap) {
             SetFieldCameraMode(0);
             break;
     }
-    gDayColors->mUnk_0c = GetView3dLight(view, 0);
+    gDayColors->mLight = GetView3dLight(view, 0);
     FrmHeapShrinkInParent(viewHeap);
     AllocDogVram();
     dogHeap = CreateFrmHeapFromMaxFree(heap);

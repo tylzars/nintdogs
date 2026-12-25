@@ -4,45 +4,45 @@
 #include "code_02071e20.h"
 struct CompeFieldArgs;
 struct FieldModeWork;
-struct Unk020e3708B;
-struct Unk02144484B;
+struct CompeEntrant;
+struct CompePrizeTable;
 
-struct Unk020e3708B {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ s16 mUnk_04;
-    /* 6 */ s16 mUnk_06;
-    /* 8 */ s16 mUnk_08;
+struct CompeEntrant {
+    /* 0 */ s16 mPlace;
+    /* 2 */ s16 mNpcDogIndex;
+    /* 4 */ s16 mScore;
+    /* 6 */ s16 mTime;
+    /* 8 */ s16 mTimeOverLimit;
 };
 
 struct CompeFieldArgs {
     /* 00 */ s32 mTag;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ s16 mUnk_0c;
-    /* 0e */ s16 mUnk_0e;
-    /* 10 */ s16 mUnk_10;
-    /* 12 */ s16 mUnk_12;
-    /* 14 */ s16 mUnk_14;
-    /* 16 */ s16 mUnk_16;
-    /* 18 */ struct Unk020e3708B mEntrants[4];
+    /* 04 */ s16 mPlace;
+    /* 06 */ s16 mTiedForFirst;
+    /* 08 */ s16 mDiscDogScore;
+    /* 0a */ s16 mAgilityScore;
+    /* 0c */ s16 mAgilityTime;
+    /* 0e */ s16 mAgilityTotal;
+    /* 10 */ s16 mDogShowScore;
+    /* 12 */ s16 mFirstJudgeTotal;
+    /* 14 */ s16 mSecondJudgeTotal;
+    /* 16 */ s16 mThirdJudgeTotal;
+    /* 18 */ struct CompeEntrant mEntrants[4];
 };
 
-struct Unk02144484B {
-    /* 00 */ s32 *mUnk_00;
-    /* 04 */ s32 *mUnk_04;
-    /* 08 */ s32 *mUnk_08;
-    /* 0c */ s32 *mUnk_0c;
-    /* 10 */ s32 *mUnk_10;
+struct CompePrizeTable {
+    /* 00 */ s32 *mClass1Prizes;
+    /* 04 */ s32 *mClass2Prizes;
+    /* 08 */ s32 *mClass3Prizes;
+    /* 0c */ s32 *mClass4Prizes;
+    /* 10 */ s32 *mClass5Prizes;
 };
 
 extern const u16 gCompePlacePoints[];
-extern const struct Unk02144484B gAgilityPrizes;
-extern const struct Unk02144484B gDiscDogPrizes;
-extern const struct Unk02144484B gDogShowPrizes;
-extern const struct Unk02144484B *gCompePrizeTables[];
+extern const struct CompePrizeTable gAgilityPrizes;
+extern const struct CompePrizeTable gDiscDogPrizes;
+extern const struct CompePrizeTable gDogShowPrizes;
+extern const struct CompePrizeTable *gCompePrizeTables[];
 
 void PlaySoundAtTouch(void);
 void NopKennelIntroTaskCallback(void);

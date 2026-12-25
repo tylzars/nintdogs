@@ -1099,33 +1099,33 @@ void SetWalkRoadId(s32 roadId) {
 }
 
 void SetCompeFirstEntrant(struct CompeFieldArgs *compe, s32 place, s32 value4, s32 value6, s32 keepIds) {
-    struct Unk020e3708B *entry;
+    struct CompeEntrant *entry;
     s16 i;
 
-    compe->mEntrants[0].mUnk_00 = place;
+    compe->mEntrants[0].mPlace = place;
     entry = compe->mEntrants;
-    entry->mUnk_02 = -2;
-    entry->mUnk_04 = value4;
-    entry->mUnk_06 = value6;
+    entry->mNpcDogIndex = -2;
+    entry->mScore = value4;
+    entry->mTime = value6;
     if (keepIds == 0) {
         for (i = 1; i < 4; i++) {
-            compe->mEntrants[i].mUnk_00++;
+            compe->mEntrants[i].mPlace++;
         }
     } else {
-        compe->mUnk_06 = 1;
+        compe->mTiedForFirst = 1;
     }
 }
 
 void SetCompeEntrant(struct CompeFieldArgs *compe, s16 index, s32 value4, s32 value6) {
-    struct Unk020e3708B *entrants;
-    struct Unk020e3708B *entry;
+    struct CompeEntrant *entrants;
+    struct CompeEntrant *entry;
 
     entrants = compe->mEntrants;
-    entrants[index].mUnk_00 = index;
+    entrants[index].mPlace = index;
     entry = &entrants[index];
-    entry->mUnk_02 = -2;
-    entry->mUnk_04 = value4;
-    entry->mUnk_06 = value6;
+    entry->mNpcDogIndex = -2;
+    entry->mScore = value4;
+    entry->mTime = value6;
 }
 
 void ResetFieldSetup(struct FieldSetup *setup, s32 mode) {
@@ -1271,26 +1271,26 @@ void SetupWalkParkField(s32 dog) {
 
 void InitCompeFieldArgs(struct CompeFieldArgs *a0) {
     s16 v1;
-    struct Unk020e3708B *v2;
+    struct CompeEntrant *v2;
 
     a0->mTag = 0x434d5045;
-    a0->mUnk_04 = 0;
-    a0->mUnk_06 = 0;
-    a0->mUnk_08 = 0;
-    a0->mUnk_0a = 0;
-    a0->mUnk_0c = 0;
-    a0->mUnk_0e = 0;
-    a0->mUnk_10 = 0;
-    a0->mUnk_12 = 0;
-    a0->mUnk_14 = 0;
-    a0->mUnk_16 = 0;
+    a0->mPlace = 0;
+    a0->mTiedForFirst = 0;
+    a0->mDiscDogScore = 0;
+    a0->mAgilityScore = 0;
+    a0->mAgilityTime = 0;
+    a0->mAgilityTotal = 0;
+    a0->mDogShowScore = 0;
+    a0->mFirstJudgeTotal = 0;
+    a0->mSecondJudgeTotal = 0;
+    a0->mThirdJudgeTotal = 0;
     v2 = a0->mEntrants;
     for (v1 = 0; v1 < 4; v1++) {
-        v2->mUnk_00 = 0;
-        v2->mUnk_02 = -1;
-        v2->mUnk_04 = 0;
-        v2->mUnk_06 = 0;
-        v2->mUnk_08 = 0;
+        v2->mPlace = 0;
+        v2->mNpcDogIndex = -1;
+        v2->mScore = 0;
+        v2->mTime = 0;
+        v2->mTimeOverLimit = 0;
         v2++;
     }
 }

@@ -297,12 +297,12 @@ void SwapHotelDog(s32 dogIndex, s32 hotelSlot) {
     }
 }
 
-struct Unk020e3708B *FindCompeEntrant(s32 key, s32 sameIndex) {
-    struct Unk020e3708B *found;
+struct CompeEntrant *FindCompeEntrant(s32 key, s32 sameIndex) {
+    struct CompeEntrant *found;
     s16 index;
     s32 groupKey;
     s32 groupPos;
-    struct Unk020e3708B *entrant;
+    struct CompeEntrant *entrant;
     s32 entrantKey;
 
     found = NULL;
@@ -310,7 +310,7 @@ struct Unk020e3708B *FindCompeEntrant(s32 key, s32 sameIndex) {
     entrant = gFieldWork->mCompeArgs->mEntrants;
     groupKey = -1;
     for (index = 0; index < 4; index++) {
-        entrantKey = entrant->mUnk_00;
+        entrantKey = entrant->mPlace;
         if (entrantKey != 0) {
             if (groupKey != entrantKey) {
                 groupPos = (s32) found;

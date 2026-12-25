@@ -185,8 +185,8 @@ void StartDogShowRound(struct DogShowModeWork *work) {
     round = &gDogShowRounds[work->mRoundIndex];
     work->mTimer = round->mFrameCount;
     work->mMatchCount = 0;
-    work->mUnk_24 = 0;
-    work->mUnk_26 = 0;
+    work->mLastTrickId = 0;
+    work->mLastTrickVariant = 0;
     work->mHoldFrames = 0;
     work->mMissCount = 0;
     roundIndex = work->mRoundIndex;
@@ -291,8 +291,8 @@ void AddDogShowTrick(struct DogShowModeWork *work, s32 roundType, s32 action, s3
             RequestDsTrickResult(2, trick->mValue, text);
             find = &work->mFreeTricks[0];
             for (i = 0; i < 3; i++) {
-                findAction = find->mUnk_00;
-                if (findAction == action && find->mUnk_02 == sub) {
+                findAction = find->mTrickId;
+                if (findAction == action && find->mTrickVariant == sub) {
                     sameSlot = i;
                     break;
                 }
@@ -314,14 +314,14 @@ void AddDogShowTrick(struct DogShowModeWork *work, s32 roundType, s32 action, s3
             }
             if (freeSlot >= 0) {
                 newValue = trick->mValue;
-                work->mFreeTricks[freeSlot].mUnk_00 = action;
-                work->mFreeTricks[freeSlot].mUnk_02 = sub;
+                work->mFreeTricks[freeSlot].mTrickId = action;
+                work->mFreeTricks[freeSlot].mTrickVariant = sub;
                 work->mFreeTricks[freeSlot].mValue = newValue;
                 return;
             }
             replaceValue = trick->mValue;
-            work->mFreeTricks[replaceSlot].mUnk_00 = action;
-            work->mFreeTricks[replaceSlot].mUnk_02 = sub;
+            work->mFreeTricks[replaceSlot].mTrickId = action;
+            work->mFreeTricks[replaceSlot].mTrickVariant = sub;
             work->mFreeTricks[replaceSlot].mValue = replaceValue;
             return;
     }

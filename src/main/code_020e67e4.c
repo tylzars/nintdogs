@@ -54,7 +54,7 @@ s32 ComputeDogShowScore(struct DogShowModeWork *work) {
 // Places the player among the entrants and returns the place.
 s32 SetDogShowPlayerResult(struct CompeFieldArgs *args, s32 score, s32 firstJudge, s32 secondJudge, s16 thirdJudge) {
     s16 i;
-    struct Unk020e3708B *entrant;
+    struct CompeEntrant *entrant;
     s16 place;
     s32 tied;
     s32 entrantScore;
@@ -64,24 +64,24 @@ s32 SetDogShowPlayerResult(struct CompeFieldArgs *args, s32 score, s32 firstJudg
     place = 1;
     tied = 0;
     for (i = 3; i >= 1; i--) {
-        entrantScore = entrant->mUnk_04;
+        entrantScore = entrant->mScore;
         if (score < entrantScore) {
-            place = entrant->mUnk_00 + 1;
+            place = entrant->mPlace + 1;
             break;
         }
         if (score == entrantScore) {
-            place = entrant->mUnk_00;
+            place = entrant->mPlace;
             tied = 1;
             break;
         }
         entrant--;
     }
-    args->mUnk_04 = place;
-    args->mUnk_06 = 0;
-    args->mUnk_10 = score;
-    args->mUnk_12 = firstJudge;
-    args->mUnk_14 = secondJudge;
-    args->mUnk_16 = thirdJudge;
+    args->mPlace = place;
+    args->mTiedForFirst = 0;
+    args->mDogShowScore = score;
+    args->mFirstJudgeTotal = firstJudge;
+    args->mSecondJudgeTotal = secondJudge;
+    args->mThirdJudgeTotal = thirdJudge;
     if (place <= 1) {
         SetCompeFirstEntrant(args, place, score, 0, tied);
     } else if (place < 4) {

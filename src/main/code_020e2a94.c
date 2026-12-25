@@ -33,7 +33,7 @@
 #include "code_02080ba4.h"
 #include "code_02080b4c.h"
 
-struct Unk02159e9cB *gCompeLogo;
+struct CompeLogo *gCompeLogo;
 
 s32 PickAgilityRivalScore(s32 *seed, s32 compeClass, s32 rival) {
     s32 score;
@@ -143,7 +143,7 @@ s32 PickAgilityRivalScore(s32 *seed, s32 compeClass, s32 rival) {
 
 void InitAgilityEntrants(struct CompeFieldArgs *compe, s32 compeClass) {
     s16 rank;
-    struct Unk020e3708B *entrant;
+    struct CompeEntrant *entrant;
     s32 random1;
     s32 random2;
     s32 random3;
@@ -155,27 +155,27 @@ void InitAgilityEntrants(struct CompeFieldArgs *compe, s32 compeClass) {
     entrant = compe->mEntrants;
     for (rank = 0; rank < 4; rank++) {
         if (rank > 0) {
-            entrant->mUnk_00 = rank;
-            entrant->mUnk_02 = indices[rank];
-            entrant->mUnk_04 = PickAgilityRivalScore(&seed, compeClass, rank);
+            entrant->mPlace = rank;
+            entrant->mNpcDogIndex = indices[rank];
+            entrant->mScore = PickAgilityRivalScore(&seed, compeClass, rank);
             switch (rank) {
                 case 1:
                     random1 = seed * 0x10dcd + 1;
                     seed = random1;
-                    entrant->mUnk_06 = -(s16) ((u16) ((u32) ((u16) random1 * 0x12d) >> 0x10) + 0x258);
+                    entrant->mTime = -(s16) ((u16) ((u32) ((u16) random1 * 0x12d) >> 0x10) + 0x258);
                     break;
                 case 2:
                     random2 = seed * 0x10dcd + 1;
                     seed = random2;
-                    entrant->mUnk_06 = -(s16) ((u16) ((u32) ((u16) random2 * 0x12c) >> 0x10) + 0x12c);
+                    entrant->mTime = -(s16) ((u16) ((u32) ((u16) random2 * 0x12c) >> 0x10) + 0x12c);
                     break;
                 case 3:
                     random3 = seed * 0x10dcd + 1;
                     seed = random3;
-                    entrant->mUnk_06 = -(s16) (u16) ((u32) ((u16) random3 * 0x12c) >> 0x10);
+                    entrant->mTime = -(s16) (u16) ((u32) ((u16) random3 * 0x12c) >> 0x10);
                     break;
             }
-            entrant->mUnk_08 = entrant->mUnk_06;
+            entrant->mTimeOverLimit = entrant->mTime;
         }
         entrant++;
     }
@@ -218,8 +218,8 @@ static inline char *GetCompeLogoFileStem(s32 compeKind) {
     return stem;
 }
 
-struct Unk02159e9cB *CreateCompeLogo(void *heap, s32 compeKind, s32 compeClass) {
-    struct Unk02159e9cB *logo;
+struct CompeLogo *CreateCompeLogo(void *heap, s32 compeKind, s32 compeClass) {
+    struct CompeLogo *logo;
     s32 fileNumber;
     char *cellsExtension;
     char *charsExtension;
@@ -227,54 +227,54 @@ struct Unk02159e9cB *CreateCompeLogo(void *heap, s32 compeKind, s32 compeClass) 
     char path[64];
 
     logo = HeapAlloc(heap, 0x3c);
-    logo->mUnk_00 = 0;
-    logo->mUnk_02 = compeKind;
-    logo->mUnk_04 = 0;
-    logo->mUnk_08 = NULL;
-    logo->mUnk_0c = NULL;
-    logo->mUnk_10 = NULL;
-    logo->mUnk_14 = NULL;
-    logo->mUnk_18 = 0;
-    logo->mUnk_1c = 0;
-    logo->mUnk_28 = NULL;
-    logo->mUnk_2c = 0;
-    logo->mUnk_30 = 0;
+    logo->mStarted = 0;
+    logo->mCompeKind = compeKind;
+    logo->mSlideFrames = 0;
+    logo->mCells = NULL;
+    logo->mChars = NULL;
+    logo->mPalette = NULL;
+    logo->mFirstCell = NULL;
+    logo->mFirstX = 0;
+    logo->mFirstY = 0;
+    logo->mSecondCell = NULL;
+    logo->mSecondX = 0;
+    logo->mSecondY = 0;
     cellsExtension = "ncer";
     snprintf(path, 0x40, "/%s%02d.%s", GetCompeLogoFileStem(compeKind), fileNumber = compeClass - 1, cellsExtension);
-    logo->mUnk_08 = LoadNcerData(FindSceneDirFile(path));
+    logo->mCells = LoadNcerData(FindSceneDirFile(path));
     charsExtension = "ncgr";
     snprintf(path, 0x40, "/%s%02d.%s", GetCompeLogoFileStem(compeKind), fileNumber, charsExtension);
-    logo->mUnk_0c = LoadNcgrData(FindSceneDirFile(path));
+    logo->mChars = LoadNcgrData(FindSceneDirFile(path));
     paletteExtension = "nclr";
     snprintf(path, 0x40, "/%s%02d.%s", GetCompeLogoFileStem(compeKind), fileNumber, paletteExtension);
-    logo->mUnk_10 = LoadNclrData(FindSceneDirFile(path));
-    logo->mUnk_14 = NNS_G2dGetCellDataByIdx(logo->mUnk_08, 0);
-    logo->mUnk_18 = 0x80000;
-    logo->mUnk_1c = 0x52000;
-    logo->mUnk_20 = -0x100000;
-    logo->mUnk_24 = 0;
-    logo->mUnk_28 = NNS_G2dGetCellDataByIdx(logo->mUnk_08, 1);
-    logo->mUnk_2c = 0x80000;
-    logo->mUnk_30 = 0x82000;
-    logo->mUnk_34 = 0x100000;
-    logo->mUnk_38 = 0;
+    logo->mPalette = LoadNclrData(FindSceneDirFile(path));
+    logo->mFirstCell = NNS_G2dGetCellDataByIdx(logo->mCells, 0);
+    logo->mFirstX = 0x80000;
+    logo->mFirstY = 0x52000;
+    logo->mFirstOffsetX = -0x100000;
+    logo->mFirstOffsetY = 0;
+    logo->mSecondCell = NNS_G2dGetCellDataByIdx(logo->mCells, 1);
+    logo->mSecondX = 0x80000;
+    logo->mSecondY = 0x82000;
+    logo->mSecondOffsetX = 0x100000;
+    logo->mSecondOffsetY = 0;
     gCompeLogo = logo;
     return logo;
 }
 
 void UploadCompeLogo(void) {
-    struct Unk02159e9cB *logo;
+    struct CompeLogo *logo;
 
     logo = gCompeLogo;
     if (!logo) {
         return;
     }
-    GX_LoadOBJ(logo->mUnk_0c->mRawData, 0, 0x4000);
-    GX_LoadOBJPltt(gCompeLogo->mUnk_10->mRawData, 0, 0x100);
+    GX_LoadOBJ(logo->mChars->mRawData, 0, 0x4000);
+    GX_LoadOBJPltt(gCompeLogo->mPalette->mRawData, 0, 0x100);
 }
 
 void UpdateCompeLogo(void) {
-    struct Unk02159e9cB *logo;
+    struct CompeLogo *logo;
     struct OamBuffer *oam;
     s32 frames;
     s32 firstPos[2];
@@ -285,59 +285,59 @@ void UpdateCompeLogo(void) {
         return;
     }
     oam = gFieldWork->mMainOam;
-    if (logo->mUnk_00 == 1) {
-        logo->mUnk_04++;
-        if (gCompeLogo->mUnk_04 > 0) {
-            frames = gCompeLogo->mUnk_04;
+    if (logo->mStarted == 1) {
+        logo->mSlideFrames++;
+        if (gCompeLogo->mSlideFrames > 0) {
+            frames = gCompeLogo->mSlideFrames;
             if (frames > 20) {
                 frames = 20;
             }
-            if (gCompeLogo->mUnk_02 != 2) {
-                gCompeLogo->mUnk_20 = (frames << 20) / 20 - 0x100000;
-                gCompeLogo->mUnk_24 = 0;
+            if (gCompeLogo->mCompeKind != 2) {
+                gCompeLogo->mFirstOffsetX = (frames << 20) / 20 - 0x100000;
+                gCompeLogo->mFirstOffsetY = 0;
             } else {
-                gCompeLogo->mUnk_20 = 0;
-                gCompeLogo->mUnk_24 = frames * 0x60000 / 20 - 0x60000;
+                gCompeLogo->mFirstOffsetX = 0;
+                gCompeLogo->mFirstOffsetY = frames * 0x60000 / 20 - 0x60000;
             }
         }
-        if (gCompeLogo->mUnk_04 > 30) {
-            frames = gCompeLogo->mUnk_04 - 30;
+        if (gCompeLogo->mSlideFrames > 30) {
+            frames = gCompeLogo->mSlideFrames - 30;
             if (frames > 20) {
                 frames = 20;
             }
-            if (gCompeLogo->mUnk_02 != 2) {
-                gCompeLogo->mUnk_34 = 0x100000 - (frames << 20) / 20;
-                gCompeLogo->mUnk_38 = 0;
+            if (gCompeLogo->mCompeKind != 2) {
+                gCompeLogo->mSecondOffsetX = 0x100000 - (frames << 20) / 20;
+                gCompeLogo->mSecondOffsetY = 0;
             } else {
-                gCompeLogo->mUnk_34 = 0;
-                gCompeLogo->mUnk_38 = 0x60000 - frames * 0x60000 / 20;
+                gCompeLogo->mSecondOffsetX = 0;
+                gCompeLogo->mSecondOffsetY = 0x60000 - frames * 0x60000 / 20;
             }
         }
     }
     if ((reg_GX_POWCNT & 0x8000) >> 0xf != 0) {
         return;
     }
-    firstPos[0] = gCompeLogo->mUnk_20 + gCompeLogo->mUnk_18;
-    firstPos[1] = gCompeLogo->mUnk_24 + gCompeLogo->mUnk_1c;
-    secondPos[0] = gCompeLogo->mUnk_34 + gCompeLogo->mUnk_2c;
-    secondPos[1] = gCompeLogo->mUnk_38 + gCompeLogo->mUnk_30;
-    AddOamBufferCell(oam, gCompeLogo->mUnk_14, NULL, firstPos, 0, 0);
-    AddOamBufferCell(oam, gCompeLogo->mUnk_28, NULL, secondPos, 0, 0);
+    firstPos[0] = gCompeLogo->mFirstOffsetX + gCompeLogo->mFirstX;
+    firstPos[1] = gCompeLogo->mFirstOffsetY + gCompeLogo->mFirstY;
+    secondPos[0] = gCompeLogo->mSecondOffsetX + gCompeLogo->mSecondX;
+    secondPos[1] = gCompeLogo->mSecondOffsetY + gCompeLogo->mSecondY;
+    AddOamBufferCell(oam, gCompeLogo->mFirstCell, NULL, firstPos, 0, 0);
+    AddOamBufferCell(oam, gCompeLogo->mSecondCell, NULL, secondPos, 0, 0);
 }
 
 void StartCompeLogo(void) {
-    struct Unk02159e9cB *logo;
+    struct CompeLogo *logo;
 
     logo = gCompeLogo;
     if (!logo) {
         return;
     }
-    if (logo->mUnk_00 == 0) {
-        logo->mUnk_00 = 1;
+    if (logo->mStarted == 0) {
+        logo->mStarted = 1;
     }
 }
 
-struct Unk02159e9cB **ClearCompeLogoPointer(void) {
+struct CompeLogo **ClearCompeLogoPointer(void) {
     gCompeLogo = NULL;
     return &gCompeLogo;
 }
@@ -387,8 +387,8 @@ void UpdateCompeEndTask(struct FieldModeWork *task) {
             task->mState = 0x602;
             task->mStateFrames = 0;
             StartFadeToClear(0xf);
-            RequestPlaceItemLoad(gFieldWork->mCompeArgs->mUnk_04);
-            place = gFieldWork->mCompeArgs->mUnk_04;
+            RequestPlaceItemLoad(gFieldWork->mCompeArgs->mPlace);
+            place = gFieldWork->mCompeArgs->mPlace;
             if (place >= 1 && place <= 3) {
                 Vec3 b0 = {0, 0xc000, 0};
 
@@ -398,9 +398,9 @@ void UpdateCompeEndTask(struct FieldModeWork *task) {
                 SPLManager_CreateEmitter(manager, 6, &b0);
                 SPLManager_CreateEmitter(manager, 7, &b0);
             }
-            OpenDcEndWindow((s16) (gFieldWork->mCompeArgs->mUnk_04 - 1));
+            OpenDcEndWindow((s16) (gFieldWork->mCompeArgs->mPlace - 1));
             sound = 7;
-            soundPlace = gFieldWork->mCompeArgs->mUnk_04;
+            soundPlace = gFieldWork->mCompeArgs->mPlace;
             if (soundPlace >= 1 && soundPlace <= 3) {
                 sound = 6;
             }

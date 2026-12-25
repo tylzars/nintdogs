@@ -8854,21 +8854,21 @@ gEmptyNewItemText kind:data(any) addr:0x021445e8
 gEmptyItemKindText kind:data(any) addr:0x021445ec
 gEmptyTrickText kind:data(any) addr:0x021445f0
 gEmptyFieldTagText kind:data(any) addr:0x021445f4
-data_021445f8 kind:data(any) addr:0x021445f8
-data_02144604 kind:data(any) addr:0x02144604
-data_02144610 kind:data(any) addr:0x02144610
-data_0214461c kind:data(any) addr:0x0214461c
-data_02144628 kind:data(any) addr:0x02144628
-data_02144634 kind:data(any) addr:0x02144634
-data_02144640 kind:data(any) addr:0x02144640
-data_0214464c kind:data(any) addr:0x0214464c
-data_02144658 kind:data(any) addr:0x02144658
-data_02144664 kind:data(any) addr:0x02144664
-data_02144670 kind:data(any) addr:0x02144670
-data_0214467c kind:data(any) addr:0x0214467c
-data_02144688 kind:data(any) addr:0x02144688
-data_02144694 kind:data(any) addr:0x02144694
-data_021446a0 kind:data(any) addr:0x021446a0
+gDogShowClass4Prizes kind:data(any) addr:0x021445f8
+gDogShowClass3Prizes kind:data(any) addr:0x02144604
+gDogShowClass2Prizes kind:data(any) addr:0x02144610
+gDogShowClass1Prizes kind:data(any) addr:0x0214461c
+gAgilityClass5Prizes kind:data(any) addr:0x02144628
+gAgilityClass4Prizes kind:data(any) addr:0x02144634
+gAgilityClass3Prizes kind:data(any) addr:0x02144640
+gAgilityClass2Prizes kind:data(any) addr:0x0214464c
+gAgilityClass1Prizes kind:data(any) addr:0x02144658
+gDiscDogClass5Prizes kind:data(any) addr:0x02144664
+gDiscDogClass4Prizes kind:data(any) addr:0x02144670
+gDiscDogClass3Prizes kind:data(any) addr:0x0214467c
+gDiscDogClass2Prizes kind:data(any) addr:0x02144688
+gDiscDogClass1Prizes kind:data(any) addr:0x02144694
+gDogShowClass5Prizes kind:data(any) addr:0x021446a0
 @4207 kind:data(any) addr:0x021446ac local
 @4208 kind:data(any) addr:0x021446c4 local
 @4209 kind:data(any) addr:0x021446dc local

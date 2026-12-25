@@ -94,7 +94,7 @@ void *GetCompeScoreText(s32 place) {
     struct CompeFieldArgs *agilityEntrant;
     s16 score;
     s32 agilitySameIndex;
-    struct Unk020e3708B *entrant;
+    struct CompeEntrant *entrant;
     s32 scaledFrames;
     s16 timeHundredths;
     s32 fullPoints;
@@ -108,17 +108,17 @@ void *GetCompeScoreText(s32 place) {
             if (place == 0) {
                 discEntrant = gFieldWork->mCompeArgs;
                 if (discEntrant) {
-                    points = discEntrant->mUnk_08;
+                    points = discEntrant->mDiscDogScore;
                 } else {
                     points = 0;
                 }
             } else {
-                if (gFieldWork->mCompeArgs->mUnk_06 != 0 && place == 1) {
+                if (gFieldWork->mCompeArgs->mTiedForFirst != 0 && place == 1) {
                     discSameIndex = 1;
                 } else {
                     discSameIndex = 0;
                 }
-                points = FindCompeEntrant(place, discSameIndex)->mUnk_04;
+                points = FindCompeEntrant(place, discSameIndex)->mScore;
             }
             FormatDecimal(points, gScriptScoreText);
             break;
@@ -126,20 +126,20 @@ void *GetCompeScoreText(s32 place) {
             if (place == 0) {
                 agilityEntrant = gFieldWork->mCompeArgs;
                 if (agilityEntrant) {
-                    score = agilityEntrant->mUnk_0e;
+                    score = agilityEntrant->mAgilityTotal;
                 } else {
                     score = 0;
                 }
             } else {
-                if (gFieldWork->mCompeArgs->mUnk_06 != 0 && place == 1) {
+                if (gFieldWork->mCompeArgs->mTiedForFirst != 0 && place == 1) {
                     agilitySameIndex = 1;
                 } else {
                     agilitySameIndex = 0;
                 }
                 entrant = FindCompeEntrant(place, agilitySameIndex);
-                scaledFrames = (s16) entrant->mUnk_08 * (s16) 0x64;
+                scaledFrames = (s16) entrant->mTimeOverLimit * (s16) 0x64;
                 timeHundredths = scaledFrames / 0x3c;
-                fullPoints = entrant->mUnk_04;
+                fullPoints = entrant->mScore;
                 if (timeHundredths < 0) {
                     timeHundredths = 0;
                 }
@@ -151,17 +151,17 @@ void *GetCompeScoreText(s32 place) {
             if (place == 0) {
                 showEntrant = gFieldWork->mCompeArgs;
                 if (showEntrant) {
-                    showPoints = showEntrant->mUnk_10;
+                    showPoints = showEntrant->mDogShowScore;
                 } else {
                     showPoints = 0;
                 }
             } else {
-                if (gFieldWork->mCompeArgs->mUnk_06 != 0 && place == 1) {
+                if (gFieldWork->mCompeArgs->mTiedForFirst != 0 && place == 1) {
                     showSameIndex = 1;
                 } else {
                     showSameIndex = 0;
                 }
-                showPoints = FindCompeEntrant(place, showSameIndex)->mUnk_04;
+                showPoints = FindCompeEntrant(place, showSameIndex)->mScore;
             }
             FormatDecimalWithPoint(showPoints, gScriptScoreText, 2);
             break;
@@ -286,36 +286,38 @@ void *GetScriptTagText(s32 tag, s32 entry) {
             if (entry == 0) {
                 return GetOwnerName();
             }
-            if (gFieldWork->mCompeArgs->mUnk_06 != 0 && entry == 1) {
+            if (gFieldWork->mCompeArgs->mTiedForFirst != 0 && entry == 1) {
                 isAlternate = 1;
             } else {
                 isAlternate = 0;
             }
             return GetMessageTextById(
                 gMessageFiles->mMessages[13],
-                ((struct NpcDogEntry *) gNpcDogs)[FindCompeEntrant(entry, isAlternate)->mUnk_02].mNameMessageId, 1);
+                ((struct NpcDogEntry *) gNpcDogs)[FindCompeEntrant(entry, isAlternate)->mNpcDogIndex].mNameMessageId,
+                1);
         case 0x30002:
             if (entry == 0) {
                 return GetDogName(gFieldSetup->mDogIndex);
             }
-            if (gFieldWork->mCompeArgs->mUnk_06 != 0 && entry == 1) {
+            if (gFieldWork->mCompeArgs->mTiedForFirst != 0 && entry == 1) {
                 isAlternate = 1;
             } else {
                 isAlternate = 0;
             }
             return GetMessageTextById(
                 gMessageFiles->mMessages[13],
-                ((struct NpcDogEntry *) gNpcDogs)[FindCompeEntrant(entry, isAlternate)->mUnk_02].mNameMessageId, NULL);
+                ((struct NpcDogEntry *) gNpcDogs)[FindCompeEntrant(entry, isAlternate)->mNpcDogIndex].mNameMessageId,
+                NULL);
         case 0x30003:
             if (entry == 0) {
                 return GetBreedName(GetDogBreedBySlot(gFieldSetup->mDogIndex));
             }
-            if (gFieldWork->mCompeArgs->mUnk_06 != 0 && entry == 1) {
+            if (gFieldWork->mCompeArgs->mTiedForFirst != 0 && entry == 1) {
                 isAlternate = 1;
             } else {
                 isAlternate = 0;
             }
-            return GetBreedName(gNpcDogs[FindCompeEntrant(entry, isAlternate)->mUnk_02].mBreed);
+            return GetBreedName(gNpcDogs[FindCompeEntrant(entry, isAlternate)->mNpcDogIndex].mBreed);
         case 0x30005:
             return GetDogSexWord(GetDogSexBySlot(gFieldSetup->mDogIndex), entry);
         case 0x30008:
@@ -345,24 +347,24 @@ void *GetScriptTagText(s32 tag, s32 entry) {
             if (entry == 0) {
                 record = gFieldWork->mCompeArgs;
                 if (record) {
-                    value = record->mUnk_0c;
+                    value = record->mAgilityTime;
                 } else {
                     value = 0;
                 }
                 hundredths = (s16) value * 0x64 / 0x3c;
                 FormatDecimalWithPoint(hundredths, gScriptTimeText, 2);
             } else {
-                if (gFieldWork->mCompeArgs->mUnk_06 != 0 && entry == 1) {
+                if (gFieldWork->mCompeArgs->mTiedForFirst != 0 && entry == 1) {
                     isAlternate = 1;
                 } else {
                     isAlternate = 0;
                 }
-                FormatDecimalWithPoint(FindCompeEntrant(entry, isAlternate)->mUnk_06 * 0x64 / 0x3c, gScriptTimeText, 2);
+                FormatDecimalWithPoint(FindCompeEntrant(entry, isAlternate)->mTime * 0x64 / 0x3c, gScriptTimeText, 2);
             }
             return gScriptTimeText;
         case 0x30012:
             if (entry == 0) {
-                entry = gFieldWork->mCompeArgs->mUnk_04;
+                entry = gFieldWork->mCompeArgs->mPlace;
             }
             FormatDecimal(LookupCompePrizeMoney(gFieldSetup->mCompeKind, gFieldWork->mCompeClass, entry) / 100,
                           gScriptPrizeText);

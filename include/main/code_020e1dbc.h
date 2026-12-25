@@ -10,12 +10,12 @@ struct Unk020e2924Z;
 struct DogSelectRefusalMessage;
 
 struct CompeLogoTask {
-    /* 00 */ u16 mUnk_00;
+    /* 00 */ u16 mKind;
     /* 02 */ u8 pad_02[0x2];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
+    /* 04 */ u16 mState;
+    /* 06 */ s16 mStateFrames;
     /* 08 */ u8 pad_08[0x4];
-    /* 0c */ s32 mUnk_0c;
+    /* 0c */ s32 mDone;
     /* 10 */ void (*mUnk_10)();
     /* 14 */ void (*mUnk_14)();
     /* 18 */ u8 pad_18[0x4];

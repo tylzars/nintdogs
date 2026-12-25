@@ -111,7 +111,7 @@ void ScoreDogShowFreeRound(struct DogShowModeWork *work) {
     total = 0;
     find = work->mFreeTricks;
     for (i = 0; i < 3; i++) {
-        if (find->mUnk_00 != 0) {
+        if (find->mTrickId != 0) {
             total += find->mValue;
         }
         find++;
@@ -171,14 +171,14 @@ void UpdateDogShowRound(struct DogShowModeWork *work) {
     action = GetDogTrickId(dog);
     sub = GetDogTrickVariant(dog);
     trick = LookupActionTrick(action, sub);
-    if ((action != work->mUnk_24 || sub != work->mUnk_26) && (u32) GetDogTrickHeldFrames(dog) > 1) {
+    if ((action != work->mLastTrickId || sub != work->mLastTrickVariant) && (u32) GetDogTrickHeldFrames(dog) > 1) {
         work->mHoldFrames = 0;
         if (action != 0) {
             textVariant = GetDogCommandedSlot(dog);
             tricks = GetDogSaveData(dog)->mTricks;
             AddDogShowTrick(work, round->mKind, action, sub, tricks[(s16) textVariant].mName);
         } else {
-            lastTrick = LookupActionTrick(work->mUnk_24, work->mUnk_26 & 0xff);
+            lastTrick = LookupActionTrick(work->mLastTrickId, work->mLastTrickVariant & 0xff);
             roundType = round->mKind;
             switch (roundType) {
                 case 0:
@@ -191,8 +191,8 @@ void UpdateDogShowRound(struct DogShowModeWork *work) {
                     break;
             }
         }
-        work->mUnk_24 = action;
-        work->mUnk_26 = sub;
+        work->mLastTrickId = action;
+        work->mLastTrickVariant = sub;
     } else if (trick->mShowTrickCode != work->mHoldTrick) {
         work->mHoldFrames = 0;
     } else {

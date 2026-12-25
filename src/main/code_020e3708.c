@@ -48,80 +48,80 @@ u16 gDuskColorMid = 0x1f;
 u16 gDuskColorHigh = 0x1f;
 u16 gNightColorHigh = 8;
 u16 gDuskColorLow = 0x1f;
-struct Unk02159ea0B *gDayColors;
+struct DayColors *gDayColors;
 
-void AdvanceDayColors(struct Unk02159ea0B *colors, s32 clockHourAddr, s32 isInit) {
+void AdvanceDayColors(struct DayColors *colors, s32 clockHourAddr, s32 isInit) {
     s32 hour;
 
-    colors->mUnk_00 += gDayColorsHourPerFrame;
-    if (colors->mUnk_00 >= 0x18000) {
-        colors->mUnk_00 -= 0x18000;
+    colors->mHour += gDayColorsHourPerFrame;
+    if (colors->mHour >= 0x18000) {
+        colors->mHour -= 0x18000;
     }
-    hour = colors->mUnk_00;
+    hour = colors->mHour;
     if (hour < 0x5000) {
-        colors->mUnk_04 = gNightColorLow | (gNightColorMid << 5) | (gNightColorHigh << 10);
-        colors->mUnk_06 = gNightColorLow | (gNightColorMid << 5) | (gNightColorHigh << 10);
-        colors->mUnk_08 = 0;
-        colors->mUnk_10 = 3;
+        colors->mFromColor = gNightColorLow | (gNightColorMid << 5) | (gNightColorHigh << 10);
+        colors->mToColor = gNightColorLow | (gNightColorMid << 5) | (gNightColorHigh << 10);
+        colors->mBlend = 0;
+        colors->mTimeOfDay = 3;
     } else if (hour < 0x5800) {
-        colors->mUnk_04 = gNightColorLow | (gNightColorMid << 5) | (gNightColorHigh << 10);
-        colors->mUnk_06 = gDawnColorLow | (gDawnColorMid << 5) | (gDawnColorHigh << 10);
-        colors->mUnk_08 = FX_Div(hour - 0x5000, 0x800);
-        colors->mUnk_10 = 0;
+        colors->mFromColor = gNightColorLow | (gNightColorMid << 5) | (gNightColorHigh << 10);
+        colors->mToColor = gDawnColorLow | (gDawnColorMid << 5) | (gDawnColorHigh << 10);
+        colors->mBlend = FX_Div(hour - 0x5000, 0x800);
+        colors->mTimeOfDay = 0;
     } else if (hour < 0x6800) {
-        colors->mUnk_04 = gDawnColorLow | (gDawnColorMid << 5) | (gDawnColorHigh << 10);
-        colors->mUnk_06 = gDawnColorLow | (gDawnColorMid << 5) | (gDawnColorHigh << 10);
-        colors->mUnk_08 = 0;
-        colors->mUnk_10 = 0;
+        colors->mFromColor = gDawnColorLow | (gDawnColorMid << 5) | (gDawnColorHigh << 10);
+        colors->mToColor = gDawnColorLow | (gDawnColorMid << 5) | (gDawnColorHigh << 10);
+        colors->mBlend = 0;
+        colors->mTimeOfDay = 0;
     } else if (hour < 0x7000) {
-        colors->mUnk_04 = gDawnColorLow | (gDawnColorMid << 5) | (gDawnColorHigh << 10);
-        colors->mUnk_06 = gDayColorLow | (gDayColorMid << 5) | (gDayColorHigh << 10);
-        colors->mUnk_08 = FX_Div(hour - 0x6800, 0x800);
-        colors->mUnk_10 = 0;
+        colors->mFromColor = gDawnColorLow | (gDawnColorMid << 5) | (gDawnColorHigh << 10);
+        colors->mToColor = gDayColorLow | (gDayColorMid << 5) | (gDayColorHigh << 10);
+        colors->mBlend = FX_Div(hour - 0x6800, 0x800);
+        colors->mTimeOfDay = 0;
     } else if (hour < 0x11000) {
-        colors->mUnk_04 = gDayColorLow | (gDayColorMid << 5) | (gDayColorHigh << 10);
-        colors->mUnk_06 = gDayColorLow | (gDayColorMid << 5) | (gDayColorHigh << 10);
-        colors->mUnk_08 = 0;
-        colors->mUnk_10 = 1;
+        colors->mFromColor = gDayColorLow | (gDayColorMid << 5) | (gDayColorHigh << 10);
+        colors->mToColor = gDayColorLow | (gDayColorMid << 5) | (gDayColorHigh << 10);
+        colors->mBlend = 0;
+        colors->mTimeOfDay = 1;
     } else if (hour < 0x11800) {
-        colors->mUnk_04 = gDayColorLow | (gDayColorMid << 5) | (gDayColorHigh << 10);
-        colors->mUnk_06 = gDuskColorLow | (gDuskColorMid << 5) | (gDuskColorHigh << 10);
-        colors->mUnk_08 = FX_Div(hour - 0x11000, 0x800);
-        colors->mUnk_10 = 1;
+        colors->mFromColor = gDayColorLow | (gDayColorMid << 5) | (gDayColorHigh << 10);
+        colors->mToColor = gDuskColorLow | (gDuskColorMid << 5) | (gDuskColorHigh << 10);
+        colors->mBlend = FX_Div(hour - 0x11000, 0x800);
+        colors->mTimeOfDay = 1;
     } else if (hour < 0x12800) {
-        colors->mUnk_04 = gDuskColorLow | (gDuskColorMid << 5) | (gDuskColorHigh << 10);
-        colors->mUnk_06 = gDuskColorLow | (gDuskColorMid << 5) | (gDuskColorHigh << 10);
-        colors->mUnk_08 = 0;
-        colors->mUnk_10 = 2;
+        colors->mFromColor = gDuskColorLow | (gDuskColorMid << 5) | (gDuskColorHigh << 10);
+        colors->mToColor = gDuskColorLow | (gDuskColorMid << 5) | (gDuskColorHigh << 10);
+        colors->mBlend = 0;
+        colors->mTimeOfDay = 2;
     } else if (hour < 0x13000) {
-        colors->mUnk_04 = gDuskColorLow | (gDuskColorMid << 5) | (gDuskColorHigh << 10);
-        colors->mUnk_06 = gNightColorLow | (gNightColorMid << 5) | (gNightColorHigh << 10);
-        colors->mUnk_08 = FX_Div(hour - 0x12800, 0x800);
-        colors->mUnk_10 = 2;
+        colors->mFromColor = gDuskColorLow | (gDuskColorMid << 5) | (gDuskColorHigh << 10);
+        colors->mToColor = gNightColorLow | (gNightColorMid << 5) | (gNightColorHigh << 10);
+        colors->mBlend = FX_Div(hour - 0x12800, 0x800);
+        colors->mTimeOfDay = 2;
     } else {
-        colors->mUnk_04 = gNightColorLow | (gNightColorMid << 5) | (gNightColorHigh << 10);
-        colors->mUnk_06 = gNightColorLow | (gNightColorMid << 5) | (gNightColorHigh << 10);
-        colors->mUnk_08 = 0;
-        colors->mUnk_10 = 3;
+        colors->mFromColor = gNightColorLow | (gNightColorMid << 5) | (gNightColorHigh << 10);
+        colors->mToColor = gNightColorLow | (gNightColorMid << 5) | (gNightColorHigh << 10);
+        colors->mBlend = 0;
+        colors->mTimeOfDay = 3;
     }
 }
 
 void CreateDayColors(void *heap) {
-    struct Unk02159ea0B *colors;
+    struct DayColors *colors;
 
     colors = HeapAlloc(heap, 0x14);
     *(&gDayColors) = colors;
-    colors->mUnk_00 = 0xc000;
-    gDayColors->mUnk_10 = 0xffff;
-    gDayColors->mUnk_04 = 0;
-    gDayColors->mUnk_06 = 0;
-    gDayColors->mUnk_08 = 0;
-    gDayColors->mUnk_0c = NULL;
+    colors->mHour = 0xc000;
+    gDayColors->mTimeOfDay = 0xffff;
+    gDayColors->mFromColor = 0;
+    gDayColors->mToColor = 0;
+    gDayColors->mBlend = 0;
+    gDayColors->mLight = NULL;
     AdvanceDayColors(*(&gDayColors), (s32) &gClockAndTouch->mTime.mHour, 1);
     SetDebugMonitorCallback(0xd, NopDayColorsCallback);
 }
 
-struct Unk02159ea0B **ClearDayColorsPointer(void) {
+struct DayColors **ClearDayColorsPointer(void) {
     gDayColors = NULL;
     return &gDayColors;
 }
@@ -143,7 +143,7 @@ static inline s16 ComputeAgilityTotal(s16 score, s16 overFrames) {
 }
 
 s32 RankAgilityCompe(struct CompeFieldArgs *compe, s16 score, s16 time) {
-    struct Unk020e3708B *entrant;
+    struct CompeEntrant *entrant;
     s16 rivalTotal;
     s16 place;
     s32 isTie;
@@ -157,28 +157,28 @@ s32 RankAgilityCompe(struct CompeFieldArgs *compe, s16 score, s16 time) {
     total = ComputeAgilityTotal(score, time - limit);
     for (rivalIndex = 3; rivalIndex >= 1; rivalIndex--) {
         entrant = &compe->mEntrants[rivalIndex];
-        rivalTotal = ComputeAgilityTotal(entrant->mUnk_04, entrant->mUnk_06 - limit);
+        rivalTotal = ComputeAgilityTotal(entrant->mScore, entrant->mTime - limit);
         if (total < rivalTotal) {
-            place = entrant->mUnk_00 + 1;
+            place = entrant->mPlace + 1;
             break;
         }
         if (total == rivalTotal) {
-            if (time > entrant->mUnk_06) {
-                place = entrant->mUnk_00 + 1;
+            if (time > entrant->mTime) {
+                place = entrant->mPlace + 1;
                 break;
             }
-            if (time == entrant->mUnk_06) {
-                place = entrant->mUnk_00;
+            if (time == entrant->mTime) {
+                place = entrant->mPlace;
                 isTie = 1;
                 break;
             }
         }
     }
-    compe->mUnk_04 = place;
-    compe->mUnk_06 = 0;
-    compe->mUnk_0a = score;
-    compe->mUnk_0e = total;
-    compe->mUnk_0c = time;
+    compe->mPlace = place;
+    compe->mTiedForFirst = 0;
+    compe->mAgilityScore = score;
+    compe->mAgilityTotal = total;
+    compe->mAgilityTime = time;
     if (place <= 1) {
         SetCompeFirstEntrant(compe, place, score, time, isTie);
     } else if (place < 4) {
@@ -187,16 +187,16 @@ s32 RankAgilityCompe(struct CompeFieldArgs *compe, s16 score, s16 time) {
     return place;
 }
 
-static inline void AddAgilityTimeLimit(struct Unk020e3708B *entrants, s16 limit) {
+static inline void AddAgilityTimeLimit(struct CompeEntrant *entrants, s16 limit) {
     s16 entrantIndex;
     s32 frames;
-    struct Unk020e3708B *entrant;
+    struct CompeEntrant *entrant;
 
     frames = limit;
     entrant = entrants;
     for (entrantIndex = 0; entrantIndex < 4; entrantIndex++) {
         if (entrantIndex > 0) {
-            entrant->mUnk_06 += frames;
+            entrant->mTime += frames;
         }
         entrant++;
     }

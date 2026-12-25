@@ -105,28 +105,28 @@ void StartDsFreeRound(void) {
 
 static inline s16 GetFirstJudgeTotal(struct CompeFieldArgs *result) {
     if (result) {
-        return result->mUnk_12;
+        return result->mFirstJudgeTotal;
     }
     return 0;
 }
 
 static inline s16 GetSecondJudgeTotal(struct CompeFieldArgs *result) {
     if (result) {
-        return result->mUnk_14;
+        return result->mSecondJudgeTotal;
     }
     return 0;
 }
 
 static inline s16 GetThirdJudgeTotal(struct CompeFieldArgs *result) {
     if (result) {
-        return result->mUnk_16;
+        return result->mThirdJudgeTotal;
     }
     return 0;
 }
 
 static inline s16 GetJudgeAverage(struct CompeFieldArgs *result) {
     if (result) {
-        return result->mUnk_10;
+        return result->mDogShowScore;
     }
     return 0;
 }

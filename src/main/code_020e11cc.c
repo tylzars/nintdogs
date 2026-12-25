@@ -43,10 +43,13 @@
 #include "main/data_021445f8.h"
 
 const u16 gCompePlacePoints[4] = {0x64, 0x46, 0x32, 0x1e};
-const struct Unk02144484B gDiscDogPrizes = {data_02144694, data_02144688, data_0214467c, data_02144670, data_02144664};
-const struct Unk02144484B gAgilityPrizes = {data_02144658, data_0214464c, data_02144640, data_02144634, data_02144628};
-const struct Unk02144484B gDogShowPrizes = {data_0214461c, data_02144610, data_02144604, data_021445f8, data_021446a0};
-const struct Unk02144484B *gCompePrizeTables[3] = {&gDiscDogPrizes, &gAgilityPrizes, &gDogShowPrizes};
+const struct CompePrizeTable gDiscDogPrizes = {gDiscDogClass1Prizes, gDiscDogClass2Prizes, gDiscDogClass3Prizes,
+                                               gDiscDogClass4Prizes, gDiscDogClass5Prizes};
+const struct CompePrizeTable gAgilityPrizes = {gAgilityClass1Prizes, gAgilityClass2Prizes, gAgilityClass3Prizes,
+                                               gAgilityClass4Prizes, gAgilityClass5Prizes};
+const struct CompePrizeTable gDogShowPrizes = {gDogShowClass1Prizes, gDogShowClass2Prizes, gDogShowClass3Prizes,
+                                               gDogShowClass4Prizes, gDogShowClass5Prizes};
+const struct CompePrizeTable *gCompePrizeTables[3] = {&gDiscDogPrizes, &gAgilityPrizes, &gDogShowPrizes};
 
 void UpdateFieldExitTask(struct FieldModeWork *task) {
     s32 step;
@@ -80,7 +83,7 @@ void NopDiscDogCompeTaskCallback(void) {}
 
 s32 LookupCompePrizeMoney(s32 compeKind, s32 compeClass, s32 place) {
     s32 money;
-    const struct Unk02144484B *prizes;
+    const struct CompePrizeTable *prizes;
     s16 placeIndex;
 
     money = 0;
@@ -89,19 +92,19 @@ s32 LookupCompePrizeMoney(s32 compeKind, s32 compeClass, s32 place) {
         placeIndex = place - 1;
         switch (compeClass) {
             case 1:
-                money = prizes->mUnk_00[placeIndex];
+                money = prizes->mClass1Prizes[placeIndex];
                 break;
             case 2:
-                money = prizes->mUnk_04[placeIndex];
+                money = prizes->mClass2Prizes[placeIndex];
                 break;
             case 3:
-                money = prizes->mUnk_08[placeIndex];
+                money = prizes->mClass3Prizes[placeIndex];
                 break;
             case 4:
-                money = prizes->mUnk_0c[placeIndex];
+                money = prizes->mClass4Prizes[placeIndex];
                 break;
             case 5:
-                money = prizes->mUnk_10[placeIndex];
+                money = prizes->mClass5Prizes[placeIndex];
                 break;
         }
     }
@@ -113,28 +116,28 @@ s32 RankDiscDogCompe(struct CompeFieldArgs *compe, s32 score) {
     s16 rivalIndex;
     s32 isTie;
     s16 place;
-    struct Unk020e3708B *entrant;
+    struct CompeEntrant *entrant;
 
     entrant = compe->mEntrants;
     entrant += 3;
     place = 1;
     isTie = 0;
     for (rivalIndex = 3; rivalIndex >= 1; rivalIndex--) {
-        rivalScore = entrant->mUnk_04;
+        rivalScore = entrant->mScore;
         if (score < rivalScore) {
-            place = entrant->mUnk_00 + 1;
+            place = entrant->mPlace + 1;
             break;
         }
         if (score == rivalScore) {
-            place = entrant->mUnk_00;
+            place = entrant->mPlace;
             isTie = 1;
             break;
         }
         entrant--;
     }
-    compe->mUnk_04 = place;
-    compe->mUnk_06 = 0;
-    compe->mUnk_08 = score;
+    compe->mPlace = place;
+    compe->mTiedForFirst = 0;
+    compe->mDiscDogScore = score;
     if (place <= 1) {
         SetCompeFirstEntrant(compe, place, score, 0, isTie);
     } else if (place < 4) {
@@ -155,7 +158,7 @@ void ApplyCompeResult(void *task, struct CompeFieldArgs *compe) {
 
     dog = GetDogObject(gFieldSetup->mDogIndex);
     save = GetDogSaveData(dog);
-    place = compe->mUnk_04;
+    place = compe->mPlace;
     compeClass = gFieldWork->mCompeClass;
     newClass = compeClass;
     switch (compeClass) {
@@ -192,13 +195,14 @@ void ApplyCompeResult(void *task, struct CompeFieldArgs *compe) {
     compeKind = gFieldSetup->mCompeKind;
     switch (compeKind) {
         case 0:
-            SetBestContestRecord(save, compeKind, gFieldWork->mCompeClass, place, compe->mUnk_08, 0);
+            SetBestContestRecord(save, compeKind, gFieldWork->mCompeClass, place, compe->mDiscDogScore, 0);
             break;
         case 1:
-            SetBestContestRecord(save, compeKind, gFieldWork->mCompeClass, place, compe->mUnk_0e, compe->mUnk_0c);
+            SetBestContestRecord(save, compeKind, gFieldWork->mCompeClass, place, compe->mAgilityTotal,
+                                 compe->mAgilityTime);
             break;
         case 2:
-            SetBestContestRecord(save, compeKind, gFieldWork->mCompeClass, place, compe->mUnk_10, 0);
+            SetBestContestRecord(save, compeKind, gFieldWork->mCompeClass, place, compe->mDogShowScore, 0);
             break;
     }
     clock = gClockAndTouch;
@@ -357,7 +361,7 @@ void InitDiscDogEntrants(struct CompeFieldArgs *compe, s32 compeClass) {
     s16 rank;
     s32 seed[1];
     s16 score;
-    struct Unk020e3708B *entrant;
+    struct CompeEntrant *entrant;
     s16 drop;
     s16 indices[34];
 
@@ -384,10 +388,10 @@ void InitDiscDogEntrants(struct CompeFieldArgs *compe, s32 compeClass) {
     entrant = compe->mEntrants;
     for (rank = 0; rank < 4; rank++) {
         if (rank > 0) {
-            entrant->mUnk_00 = rank;
-            entrant->mUnk_04 = score;
-            entrant->mUnk_02 = indices[rank];
-            if (entrant->mUnk_00 == 1) {
+            entrant->mPlace = rank;
+            entrant->mScore = score;
+            entrant->mNpcDogIndex = indices[rank];
+            if (entrant->mPlace == 1) {
                 drop = PickNewDogRandom_inline(seed, 2) + 2;
             } else {
                 drop = PickNewDogRandom_inline(seed, 2) + 2;

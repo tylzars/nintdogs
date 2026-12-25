@@ -363,10 +363,10 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
             branch = GetScriptBreedBranch();
             break;
         case 0x13f2:
-            branch = (u16) (gFieldWork->mCompeArgs->mUnk_04 - 1);
+            branch = (u16) (gFieldWork->mCompeArgs->mPlace - 1);
             break;
         case 0x13f3:
-            if (gFieldWork->mCompeArgs->mUnk_06 != 0) {
+            if (gFieldWork->mCompeArgs->mTiedForFirst != 0) {
                 branch = 0;
             } else {
                 branch = 1;
