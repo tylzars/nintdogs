@@ -58,9 +58,9 @@ char *GetItemStem(s32 kind, s32 itemId) {
     return stem;
 }
 
-struct ObjRecord *LoadCellImageEx(s32 archiveId, s32 screen, s32 cell, char *stem, s32 cellPalette, s32 sourceCell,
-                                  s32 paletteIndex) {
-    struct ObjRecord *loaded;
+BOOL LoadCellImageEx(s32 archiveId, s32 screen, s32 cell, char *stem, s32 cellPalette, s32 sourceCell,
+                     s32 paletteIndex) {
+    BOOL loaded;
     NNSG2dBinaryFileHeader *cellLayout;
     void *nceData;
     NNSG2dBinaryFileHeader *paletteData;
@@ -68,7 +68,7 @@ struct ObjRecord *LoadCellImageEx(s32 archiveId, s32 screen, s32 cell, char *ste
     char ncePath[64];
     char palettePath[68];
 
-    loaded = 0;
+    loaded = FALSE;
     snprintf(cellPath, 0x40, "/%s.bncl");
     snprintf(ncePath, 0x40, "/%s.nce.bncd", stem);
     snprintf(palettePath, 0x40, "/%s.nclr", stem);
@@ -78,12 +78,12 @@ struct ObjRecord *LoadCellImageEx(s32 archiveId, s32 screen, s32 cell, char *ste
     if (cellLayout != NULL && nceData != NULL && paletteData != NULL) {
         QueueCellImageUpload(screen, cell, cellPalette, cellLayout, nceData, LoadNclrData(paletteData),
                              (u16) sourceCell, (u16) paletteIndex);
-        loaded = (struct ObjRecord *) 1;
+        loaded = TRUE;
     }
     return loaded;
 }
 
-struct ObjRecord *LoadCellImage(s32 archiveId, s32 screen, s32 cell, char *stem, s32 cellPalette) {
+BOOL LoadCellImage(s32 archiveId, s32 screen, s32 cell, char *stem, s32 cellPalette) {
     return LoadCellImageEx(archiveId, screen, cell, stem, cellPalette, 0, 0);
 }
 
@@ -157,14 +157,10 @@ struct ItemEntry *FindItem(s32 kind, s32 itemId) {
 static inline struct ItemEntry *FindItemTableEntry(s32 kind, s32 itemId) {
     struct ItemEntry *entry;
 
-    entry = gItemTable;
-    if (entry->mCategory != -1) {
-        do {
-            if (entry->mId == itemId && entry->mKind == kind) {
-                return entry;
-            }
-            entry++;
-        } while (entry->mCategory != -1);
+    for (entry = gItemTable; entry->mCategory != -1; entry++) {
+        if (entry->mId == itemId && entry->mKind == kind) {
+            return entry;
+        }
     }
     return NULL;
 }
@@ -176,16 +172,8 @@ void RefreshItemCounts(void) {
     struct OwnedItem *owned;
     struct ItemEntry *found;
 
-    item = gItemTable;
-    switch (item->mCategory) {
-        case -1:
-            break;
-        default:
-            do {
-                item->mCount = 0;
-                item++;
-            } while (item->mCategory != -1);
-            break;
+    for (item = gItemTable; item->mCategory != -1; item++) {
+        item->mCount = 0;
     }
     for (index = 0; index < 0xc8; index++) {
         owned = GetItemSlotWrapper(index);

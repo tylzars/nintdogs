@@ -86,12 +86,11 @@ void InitScriptWindowState(struct ScriptWindow *window) {
     for (i = 0; i < 0x100; i++) {
         window->mChars[i] = 0;
     }
-    entry = window->mNodePicks;
     for (i = 0; i < 0x20; i++) {
+        entry = &window->mNodePicks[i];
         entry->mNode = NULL;
         entry->mPickedMask = 0;
         entry->mUnk_06 = 0;
-        entry++;
     }
     window->mHurryBlocked = 0;
 }

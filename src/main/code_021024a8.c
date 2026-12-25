@@ -4,9 +4,8 @@
 static inline void FillCellPriorities_inline(struct CellState *state, s32 value) {
     s32 i;
 
-    for (i = 0; i < 0x80; i++) {
+    for (i = 0; i < 0x80; i++, state++) {
         state->mPriority = value;
-        state++;
     }
 }
 

@@ -350,22 +350,16 @@ void AddTrainerPoints(s32 amount) {
             newLevel = 0x14;
         }
         if (newLevel > level) {
-            index = level + 1;
-            if (index <= newLevel) {
+            for (index = level + 1; index <= newLevel; index++) {
                 key = &gUnlockItems[index];
                 unlock = &registry->mUnlocks[index];
-                do {
-                    if (index < 0x14 && key->mKind != -1 && unlock->mSource == 0) {
-                        sender = 0;
-                        mac = NULL;
-                        SetUnlock(unlock, (struct ProfileId *) sender, mac, 2, index);
-                        SetItemKey(&itemKey, key->mKind, key->mItemId);
-                        AddItem(&itemKey, 1);
-                    }
-                    index++;
-                    key++;
-                    unlock++;
-                } while (index <= newLevel);
+                if (index < 0x14 && key->mKind != -1 && unlock->mSource == 0) {
+                    sender = 0;
+                    mac = NULL;
+                    SetUnlock(unlock, (struct ProfileId *) sender, mac, 2, index);
+                    SetItemKey(&itemKey, key->mKind, key->mItemId);
+                    AddItem(&itemKey, 1);
+                }
             }
             registry->mOwnerStatus.mPointsUnlockLevel = newLevel;
             registry->mDirtyFlags |= 1;

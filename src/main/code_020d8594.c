@@ -936,7 +936,7 @@ void RunGameLoop(void) {
                 break;
             }
             case 0x18:
-                RunOverlayEntry(0x19, (void *) homeArgs.mItemId);
+                RunOverlayEntry(0x19, homeArgs.mItemId);
                 result.mDogIndex = -1;
                 result.mActivity = 0xc;
                 result.mIsActivityDone = 1;
@@ -975,19 +975,19 @@ void RunGameLoop(void) {
                 break;
             }
             case 0xf:
-                RunOverlayEntry(0x15, (void *) 3);
+                RunOverlayEntry(0x15, 3);
                 result.mDogIndex = -1;
                 result.mActivity = 7;
                 result.mIsActivityDone = 1;
                 break;
             case 0x10:
-                RunOverlayEntry(0x15, NULL);
+                RunOverlayEntry(0x15, 0);
                 result.mDogIndex = -1;
                 result.mActivity = 8;
                 result.mIsActivityDone = 1;
                 break;
             case 0x11:
-                RunOverlayEntry(0x15, (void *) 2);
+                RunOverlayEntry(0x15, 2);
                 result.mDogIndex = -1;
                 result.mActivity = 9;
                 result.mIsActivityDone = 1;

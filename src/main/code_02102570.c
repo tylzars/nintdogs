@@ -61,11 +61,8 @@ void func_02102c34(s32 layer, s32 cell, s32 bits) {
     image = record->mCellLayout->mCells[cell].mImage;
     recordCount = GetLayoutEntryRecordCount(record->mImages, image);
     attr = GetLayoutEntryFirstRecord(record->mImages, image);
-    i = 0;
-    while (i < recordCount) {
+    for (i = 0; i < recordCount; i++, attr++) {
         attr->mUnk_00_10 = bits;
-        i++;
-        attr++;
     }
 }
 

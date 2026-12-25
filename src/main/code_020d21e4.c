@@ -159,7 +159,7 @@ void LoadFont(NNSFndHeapHandle heap) {
     gFont = font;
 }
 
-s32 RunOverlayEntry(s32 entryIndex, void *argument) {
+s32 RunOverlayEntry(s32 entryIndex, s32 argument) {
     const struct OverlayEntry *entry;
     s32 overlayId;
     s32 result;
@@ -169,7 +169,7 @@ s32 RunOverlayEntry(s32 entryIndex, void *argument) {
     overlayId = entry->mOverlayId;
     gLoadedOverlayIndex = overlayId;
     InitOverlayHeapCall(&task, entry->mRunCallback, overlayId);
-    result = RunHeapCall(&task, argument);
+    result = RunHeapCall(&task, (void *) argument);
     gLoadedOverlayIndex = -1;
     return result;
 }

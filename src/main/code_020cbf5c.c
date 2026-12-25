@@ -18,17 +18,12 @@ struct NodePicks *FindOrAddNodePicks(struct ScriptWindow *window, struct FlowNod
     count = window->mNodePickCount;
     count = (s16) count;
     found = NULL;
-    i = 0;
-    if (count > 0) {
-        entry = window->mNodePicks;
-        do {
-            if (entry->mNode == node) {
-                found = entry;
-                break;
-            }
-            i++;
-            entry++;
-        } while (i < count);
+    for (i = 0; i < count; i++) {
+        entry = &window->mNodePicks[i];
+        if (entry->mNode == node) {
+            found = entry;
+            break;
+        }
     }
     if (!found) {
         table = window->mNodePicks;

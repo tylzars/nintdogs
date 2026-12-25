@@ -25,7 +25,7 @@ struct MessageWindow *OpenMessageWindow(s32 fileIndex, s32 messageIndex, s32 ins
 void CloseMessageWindow(void);
 void ResetMessageWindow(void);
 void LoadFont(NNSFndHeapHandle heap);
-s32 RunOverlayEntry(s32 entryIndex, void *argument);
+s32 RunOverlayEntry(s32 entryIndex, s32 argument);
 void LoadOverlayEntry(s32 entryIndex);
 void ReleaseOverlayEntry(void);
 void WriteSaveBufferFooter(s32 *buffer, s32 size, s32 isValid);

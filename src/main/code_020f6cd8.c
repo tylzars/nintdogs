@@ -179,7 +179,7 @@ u16 *GetCompeClassText(s32 source) {
 
     compeClass = 1;
     if (source == 0) {
-        compeClass = *(s16 *) gFieldWork;
+        compeClass = gFieldWork->mCompeClass;
     } else if (source == 1) {
         dogData = GetDogSaveData(GetDogObject(gFieldSetup->mDogIndex));
         compeKind = gFieldSetup->mCompeKind;

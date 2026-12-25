@@ -104,7 +104,7 @@ s32 RunWalk(struct DogSelectArgs *args) {
                 gWalkRun->mIsMeetDone = (s16) 1;
                 break;
             case 0x12:
-                RunOverlayEntry(0x15, (void *) 1);
+                RunOverlayEntry(0x15, 1);
                 break;
         }
     }

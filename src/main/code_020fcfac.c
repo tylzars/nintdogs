@@ -158,7 +158,6 @@ void RemapKeyboardLastChar(struct KeyboardScene *keyboard, struct KeyCharPair *p
     struct KeyCharPair *pair;
     s32 first;
     s32 second;
-    s32 searching;
     s32 result;
 
     PlayKeyboardKeySound();
@@ -173,7 +172,7 @@ void RemapKeyboardLastChar(struct KeyboardScene *keyboard, struct KeyCharPair *p
     target = gKeyPairTargetChar;
     gKeyPairResultChar = 0;
     gIsKeyPairSearching = TRUE;
-    do {
+    for (; gIsKeyPairSearching != 0; gKeyPairCursor++) {
         pair = gKeyPairCursor;
         gKeyPairFirstChar = *pair->mFirstChar;
         first = gKeyPairFirstChar;
@@ -188,9 +187,7 @@ void RemapKeyboardLastChar(struct KeyboardScene *keyboard, struct KeyCharPair *p
             gKeyPairResultChar = first;
             gIsKeyPairSearching = FALSE;
         }
-        searching = gIsKeyPairSearching;
-        gKeyPairCursor++;
-    } while (searching != 0);
+    }
     result = gKeyPairResultChar;
     if (result == 0) {
         return;
