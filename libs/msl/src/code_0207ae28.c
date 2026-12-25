@@ -116,9 +116,9 @@ void NNSi_G3dGetJointScaleMaya(NNSG3dJntAnmResult *jntAnmResult, void *scaleValu
         if ((v1 & 2) != 0) {
             v5 = command[1];
             NNS_G3dRS->mIsScaleCacheOne[v5 >> 5] &= ~(1 << (v5 & 0x1f));
-            data_02151ec0[v5].mInvScale.x = v3[1].x;
-            data_02151ec0[v5].mInvScale.y = v3[1].y;
-            data_02151ec0[v5].mInvScale.z = v3[1].z;
+            gScaleCache[v5].mInvScale.x = v3[1].x;
+            gScaleCache[v5].mInvScale.y = v3[1].y;
+            gScaleCache[v5].mInvScale.z = v3[1].z;
         }
     }
     if ((v1 & 1) != 0) {
@@ -127,7 +127,7 @@ void NNSi_G3dGetJointScaleMaya(NNSG3dJntAnmResult *jntAnmResult, void *scaleValu
         if (((1 << (v8 & 0x1f)) & NNS_G3dRS->mIsScaleCacheOne[v8 >> 5]) != 0) {
             jntAnmResult->mFlag |= 8;
         } else {
-            jntAnmResult->mScaleEx0 = data_02151ec0[v8].mInvScale;
+            jntAnmResult->mScaleEx0 = gScaleCache[v8].mInvScale;
         }
     }
     jntAnmResult->mFlag |= 0x10;

@@ -57,7 +57,7 @@ static inline u16 *GetBgTextBoxChars(struct TextBoxPool *pool, struct BgTextBoxD
     return chars;
 }
 
-s32 FindOrCreateObjTextBox(s32 layer, Unk02085d14 *cells, struct CellLayout *cellLayout, s32 cellEntry, s32 vramBase) {
+s32 FindOrCreateObjTextBox(s32 layer, NceData *cells, struct CellLayout *cellLayout, s32 cellEntry, s32 vramBase) {
     s32 i;
     struct TextBox *freeBox;
     struct TextBox *box;

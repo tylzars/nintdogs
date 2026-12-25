@@ -146,7 +146,7 @@ struct AgiMap {
     /* 142 */ u8 mMarkDirections[20];
     /* 156 */ u8 pad_156[0x2];
     /* 158 */ struct CellLayout *mCellLayout;
-    /* 15c */ Unk02085d14 *mObjCellData;
+    /* 15c */ NceData *mObjCellData;
     /* 160 */ void *mObjPaletteFile;
     /* 164 */ void *mBgCharsFile;
     /* 168 */ void *mBgPaletteFile;

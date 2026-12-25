@@ -10,7 +10,7 @@ struct ShopDetailScene;
 struct ShopScene;
 struct CellLayout;
 
-void InitShopDetailQuantity(struct ShopDetailScene *scene, Unk02085d14 *nceData, struct CellLayout *cellLayout,
+void InitShopDetailQuantity(struct ShopDetailScene *scene, NceData *nceData, struct CellLayout *cellLayout,
                             struct LabelLayout *labelLayout);
 void OpenShopLimitMessage(struct ShopDetailScene *scene);
 BOOL CanShopTradeOrRefuse(struct ShopDetailScene *scene);
@@ -56,7 +56,7 @@ struct ScrollList {
 
 struct DogIconImages {
     /* 0 */ NNSG2dBinaryFileHeader *mCellLayout;
-    /* 4 */ Unk02085d14 *mNceData;
+    /* 4 */ NceData *mNceData;
     /* 8 */ NNSG2dPaletteData *mPalette;
 };
 

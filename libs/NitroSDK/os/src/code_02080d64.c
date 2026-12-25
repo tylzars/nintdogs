@@ -5,5 +5,5 @@ u64 GetClockOffset(void) {
     NvramUserInfo *info;
 
     info = &SYSTEM_WORK_PTR->mNvramUserInfo;
-    return info->mUnk_68;
+    return info->mClockOffset;
 }

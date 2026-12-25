@@ -5964,7 +5964,7 @@ matColorMask_ kind:data(any) addr:0x02129104
 pivotUtil_ kind:data(any) addr:0x02129124
 gSbcCommandSizes kind:data(any) addr:0x02129148
 gRotPivotIndices kind:data(any) addr:0x02129248
-data_0212926c kind:data(any) addr:0x0212926c
+gTransferFunctions kind:data(any) addr:0x0212926c
 gFrmHeapAllocatorFuncs kind:data(any) addr:0x021292fc
 gExpHeapAllocatorFuncs kind:data(any) addr:0x02129304
 gScanDataSignature kind:data(any) addr:0x0212930c
@@ -6842,9 +6842,9 @@ NNS_G3dFuncBlendVisDefault kind:data(any) addr:0x0213cb0c
 NNS_G3dFuncBlendJntDefault kind:data(any) addr:0x0213cb10
 NNS_G3dFuncBlendMatDefault kind:data(any) addr:0x0213cb14
 NNS_G3dAnmObjInitFuncArray kind:data(any) addr:0x0213cb18
-data_0213cb68 kind:data(any) addr:0x0213cb68
+NNS_G3dSendJointSRT_FuncArray kind:data(any) addr:0x0213cb68
 NNS_G3dGetJointScale_FuncArray kind:data(any) addr:0x0213cb74
-data_0213cb80 kind:data(any) addr:0x0213cb80
+NNS_G3dSendTexSRT_FuncArray kind:data(any) addr:0x0213cb80
 gPrjMapTexImageParamCommand kind:data(any) addr:0x0213cb90
 gEnvMapTexImageParamCommand kind:data(any) addr:0x0213cb98
 NNS_G3dFuncSbcMatTable kind:data(any) addr:0x0213cba0
@@ -6866,8 +6866,8 @@ vramRegions_ kind:data(any) addr:0x0213cd9c
 @277 kind:data(any) addr:0x0213ce14 local
 OSi_IrqCallbackInfoIndex kind:data(any) addr:0x0213ce24
 OSi_ConsoleTypeCache kind:data(any) addr:0x0213ce34
-data_0213ce38 kind:data(any) addr:0x0213ce38
-data_0213ce40 kind:data(any) addr:0x0213ce40
+gSplPlaneDrawFunctions kind:data(any) addr:0x0213ce38
+gSplRotateFunctions kind:data(any) addr:0x0213ce40
 @3786 kind:data(any) addr:0x0213ce48 local
 gArchivePathDelimiter kind:data(any) addr:0x0213ce50
 gRomArchiveLabel kind:data(any) addr:0x0213ce54
@@ -10556,7 +10556,7 @@ data_021510a4 kind:bss addr:0x021510a4
 data_021510b0 kind:bss addr:0x021510b0
 NNS_G3dRS kind:bss addr:0x021510bc
 gMatCache kind:bss addr:0x021510c0
-data_02151ec0 kind:bss addr:0x02151ec0
+gScaleCache kind:bss addr:0x02151ec0
 data_02151ec4 kind:bss addr:0x02151ec4
 data_02151ec8 kind:bss addr:0x02151ec8
 data_02151ecc kind:bss addr:0x02151ecc
@@ -10572,19 +10572,19 @@ s_managerState_ kind:bss addr:0x02153dd0
 s_VramTransferManager kind:bss addr:0x02153ddc
 gHeapListInitialized kind:bss addr:0x02153df0
 gHeapList kind:bss addr:0x02153df4
-data_02153e00 kind:bss addr:0x02153e00
+DGTi_OverlayTableMode kind:bss addr:0x02153e00
 OSi_IrqCallbackInfo kind:bss addr:0x02153e04
 gLockInitialized kind:bss addr:0x02153e64
-data_02153e68 kind:bss addr:0x02153e68
+OSi_RescheduleCount kind:bss addr:0x02153e68
 gCurrentThreadRef kind:bss addr:0x02153e6c
-data_02153e70 kind:bss addr:0x02153e70
-data_02153e74 kind:bss addr:0x02153e74
+OSi_IsThreadInitialized kind:bss addr:0x02153e70
+OSi_SystemCallbackInSwitchThread kind:bss addr:0x02153e74
 gThreadSystem kind:bss addr:0x02153e78
 gIdleThread kind:bss addr:0x02153ecc
-data_02153f60 kind:bss addr:0x02153f60
-data_02153ff4 kind:bss addr:0x02153ff4
+OSi_LauncherThread kind:bss addr:0x02153f60
+OSi_IdleThreadStack kind:bss addr:0x02153ff4
 OSi_Initialized kind:bss addr:0x021540bc
-data_021540c0 kind:bss addr:0x021540c0
+OSi_MainExArenaEnabled kind:bss addr:0x021540c0
 OSi_UserExceptionHandler kind:bss addr:0x021540c4
 OSi_UserExceptionHandlerArg kind:bss addr:0x021540c8
 OSi_DebuggerHandler kind:bss addr:0x021540cc

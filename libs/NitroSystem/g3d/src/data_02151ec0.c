@@ -4,4 +4,4 @@
 
 struct EvpCacheEntry gEvpCache[64];
 
-struct JntScale data_02151ec0[64];
+struct JntScale gScaleCache[64];

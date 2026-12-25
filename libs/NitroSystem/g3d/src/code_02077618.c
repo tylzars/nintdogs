@@ -47,7 +47,7 @@ void NNS_G3dDraw1Mat1Shp(NNSG3dResMdl *resMdl, u32 matId, u32 shpId, BOOL sendMa
         words[6] = matData->mTexPlttBase;
         NNS_G3dGeBufferOP_N(words[0], &words[1], 6);
         if (matData->mFlag & MATERIAL_HAS_TEX_MATRIX) {
-            sendTexSRT = data_0213cb80[resMdl->mInfo.mTexMtxMode];
+            sendTexSRT = NNS_G3dSendTexSRT_FuncArray[resMdl->mInfo.mTexMtxMode];
             texResult.mFlag = MAT_RESULT_TEX_MATRIX_SET;
             texResult.mOrigWidth = matData->mOrigWidth;
             texResult.mOrigHeight = matData->mOrigHeight;

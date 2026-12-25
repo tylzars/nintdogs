@@ -9,10 +9,10 @@
 #include "reentrant_thread_mutex.h"
 #include "thread_creation_and_scheduling.h"
 
-OSThread data_02153f60;
-SwitchThreadCallback data_02153e74;
-s32 data_02153e68;
-u32 data_02153e70;
+OSThread OSi_LauncherThread;
+SwitchThreadCallback OSi_SystemCallbackInSwitchThread;
+s32 OSi_RescheduleCount;
+u32 OSi_IsThreadInitialized;
 
 void OS_InitThread(void) {
     s32 i;
@@ -20,22 +20,22 @@ void OS_InitThread(void) {
     s32 v2;
     u8 *v3;
 
-    if (data_02153e70 != 0) {
+    if (OSi_IsThreadInitialized != 0) {
         return;
     }
-    data_02153e70 = 1;
+    OSi_IsThreadInitialized = 1;
     for (i = 0; i < 16; i++) {
         gThreadSystem.mThreadTable[i] = 0;
     }
     gCurrentThreadRef = &gThreadSystem.mCurrent;
-    data_02153f60.mPriority = 16;
-    data_02153f60.mId = 0;
-    data_02153f60.mState = 1;
-    data_02153f60.mNext = 0;
-    data_02153f60.mProfiler = 0;
-    gThreadSystem.mThreadTable[0] = &data_02153f60;
-    gThreadSystem.mList = &data_02153f60;
-    gThreadSystem.mCurrent = &data_02153f60;
+    OSi_LauncherThread.mPriority = 16;
+    OSi_LauncherThread.mId = 0;
+    OSi_LauncherThread.mState = 1;
+    OSi_LauncherThread.mNext = 0;
+    OSi_LauncherThread.mProfiler = 0;
+    gThreadSystem.mThreadTable[0] = &OSi_LauncherThread;
+    gThreadSystem.mList = &OSi_LauncherThread;
+    gThreadSystem.mCurrent = &OSi_LauncherThread;
     v2 = (s32) SDK_SYS_STACKSIZE;
     if (v2 == 0) {
         v1 = (u8 *) (0x27c0be0 - v2);
@@ -43,18 +43,18 @@ void OS_InitThread(void) {
         v1 = DTCM_STACKS_END - (u32) SDK_IRQ_STACKSIZE - v2;
     }
     v3 = DTCM_STACKS_END - (u32) SDK_IRQ_STACKSIZE;
-    data_02153f60.mStackTop = v3;
-    data_02153f60.mStackBottom = v1;
-    data_02153f60.mStackWarningOffset = 0;
+    OSi_LauncherThread.mStackTop = v3;
+    OSi_LauncherThread.mStackBottom = v1;
+    OSi_LauncherThread.mStackWarningOffset = 0;
     *(u32 *) (v3 - 4) = 0xfddb597d;
-    *(u32 *) data_02153f60.mStackBottom = 0x7bf9dd5b;
-    data_02153f60.mExitQueue = 0;
+    *(u32 *) OSi_LauncherThread.mStackBottom = 0x7bf9dd5b;
+    OSi_LauncherThread.mExitQueue = 0;
     gThreadSystem.mUnk_02 = 16;
     gThreadSystem.mIsNeedRescheduling = 0;
-    gThreadSystem.mUnk_04 = 0;
-    SYSTEM_WORK_PTR->mUnk_3a0 = &gThreadSystem;
+    gThreadSystem.mIrqDepth = 0;
+    SYSTEM_WORK_PTR->mThreadSystem = &gThreadSystem;
     SetSwitchThreadCallback(0);
-    CreateThread(&gIdleThread, OSi_IdleThreadProc, 0, data_02153ff4 + 200 / 4, 200, 31);
+    CreateThread(&gIdleThread, OSi_IdleThreadProc, 0, OSi_IdleThreadStack + 200 / 4, 200, 31);
     gIdleThread.mPriority = 32;
     gIdleThread.mState = 1;
 }
@@ -170,7 +170,7 @@ OSThread *SelectThread(void) {
 }
 
 ThreadSystem gThreadSystem;
-u32 data_02153ff4[200 / 4];
+u32 OSi_IdleThreadStack[200 / 4];
 
 OSThread gIdleThread;
 
@@ -179,10 +179,10 @@ void OSi_RescheduleThread(void) {
     OSThread *v3;
     ThreadSystem *v1 = &gThreadSystem;
 
-    if (data_02153e68 != 0) {
+    if (OSi_RescheduleCount != 0) {
         return;
     }
-    if (v1->mUnk_04 != 0 || OS_GetProcMode() == 0x12) {
+    if (v1->mIrqDepth != 0 || OS_GetProcMode() == 0x12) {
         v1->mIsNeedRescheduling = 1;
         return;
     }
@@ -194,8 +194,8 @@ void OSi_RescheduleThread(void) {
     if (OS_SaveContext(v2) != 0) {
         return;
     }
-    if (data_02153e74 != 0) {
-        data_02153e74(v2, v3);
+    if (OSi_SystemCallbackInSwitchThread != 0) {
+        OSi_SystemCallbackInSwitchThread(v2, v3);
     }
     if (v1->mSwitchCallback != 0) {
         v1->mSwitchCallback(v2, v3);

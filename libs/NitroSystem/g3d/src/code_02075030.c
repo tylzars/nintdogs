@@ -107,8 +107,8 @@ void G3dDrawInternal_(NNSG3dRS *renderState, NNSG3dRenderObj *renderObj) {
     renderState->mResMat = OFFSET_PTR(NNSG3dResMat, renderObj->mResMdl, renderObj->mResMdl->mOfsMat);
     renderState->mResShp = OFFSET_PTR(void, renderObj->mResMdl, renderObj->mResMdl->mOfsShp);
     renderState->mFuncJntScale = NNS_G3dGetJointScale_FuncArray[renderObj->mResMdl->mInfo.mScalingRule];
-    renderState->mFuncJntMtx = data_0213cb68[renderObj->mResMdl->mInfo.mScalingRule];
-    renderState->mFuncTexMtx = data_0213cb80[renderObj->mResMdl->mInfo.mTexMtxMode];
+    renderState->mFuncJntMtx = NNS_G3dSendJointSRT_FuncArray[renderObj->mResMdl->mInfo.mScalingRule];
+    renderState->mFuncTexMtx = NNS_G3dSendTexSRT_FuncArray[renderObj->mResMdl->mInfo.mTexMtxMode];
     renderState->mPosScale = renderObj->mResMdl->mInfo.mPosScale;
     renderState->mInvPosScale = renderObj->mResMdl->mInfo.mInvPosScale;
     if (renderObj->mCbFunc != 0 && renderObj->mCbCmd < RENDER_COMMAND_VECTOR_LENGTH) {

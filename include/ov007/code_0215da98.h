@@ -28,7 +28,7 @@ struct RelayView {
     /* 3c */ struct RelayDigitPos mCountDigitPos[8];
     /* 5c */ s16 mStatusPosX;
     /* 5e */ s16 mStatusPosY;
-    /* 60 */ Unk02085d14 *mCells;
+    /* 60 */ NceData *mCells;
     /* 64 */ struct CellLayout *mCellLayout;
 };
 

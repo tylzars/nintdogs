@@ -24,5 +24,5 @@ struct ObjShapeSize {
 
 extern struct ObjShapeSize gObjShapeSizes[];
 
-void InitObjTextBox(struct TextBox *box, Unk02085d14 *cells, struct CellLayout *cellLayout, s32 cellEntry, s32 layer,
+void InitObjTextBox(struct TextBox *box, NceData *cells, struct CellLayout *cellLayout, s32 cellEntry, s32 layer,
                     s32 vramBase);

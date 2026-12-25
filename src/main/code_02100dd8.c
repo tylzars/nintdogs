@@ -304,7 +304,7 @@ static inline void SetDogColumnVisible(s32 a0, s32 a1) {
 }
 
 void PrintDogSelectText(void) {
-    Unk02085d14 *nceData;
+    NceData *nceData;
     struct CellLayout *cellLayout;
     s16 i;
     struct LabelLayout *labelLayout;

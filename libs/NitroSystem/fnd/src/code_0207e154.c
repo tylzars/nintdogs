@@ -8,14 +8,14 @@
 #include "linked_list_add_remove_and_walk.h"
 
 s32 ArchiveLoadFromMemory(void *archive, char *name, NNSiFndArchiveHeader *header) {
-    struct Unk0207e154X *v1;
-    struct Unk0207e154Y *v2;
-    struct Unk0207e154Y *v3;
+    struct ArchiveFatBlock *v1;
+    struct ArchiveBlockHeader *v2;
+    struct ArchiveBlockHeader *v3;
     s32 v5;
-    struct Unk0207e154Y *v6;
+    struct ArchiveBlockHeader *v6;
     s32 v7;
     u8 *v8;
-    struct Unk0207e154Z *v9;
+    struct NNSFndArchive *v9;
 
     v1 = 0;
     v2 = 0;
@@ -24,10 +24,10 @@ s32 ArchiveLoadFromMemory(void *archive, char *name, NNSiFndArchiveHeader *heade
         return (s32) v1;
     }
     v5 = 0;
-    v6 = OFFSET_PTR(struct Unk0207e154Y, header, header->mHeaderSize);
+    v6 = OFFSET_PTR(struct ArchiveBlockHeader, header, header->mHeaderSize);
     if ((s32) header->mDataBlocks > 0) {
         do {
-            v7 = v6->mUnk_00;
+            v7 = v6->mKind;
             switch (v7) {
                 default:
                     switch (v7) {
@@ -37,29 +37,29 @@ s32 ArchiveLoadFromMemory(void *archive, char *name, NNSiFndArchiveHeader *heade
                     }
                     break;
                 case 0x46415442:
-                    v1 = (struct Unk0207e154X *) v6;
+                    v1 = (struct ArchiveFatBlock *) v6;
                     break;
                 case 0x46494d47:
                     v3 = v6;
                     break;
             }
             v5++;
-            v6 = OFFSET_PTR(struct Unk0207e154Y, v6, v6->mUnk_04);
+            v6 = OFFSET_PTR(struct ArchiveBlockHeader, v6, v6->mSize);
         } while (v5 < header->mDataBlocks);
     }
     v9 = archive;
-    InitArchive(&v9->mUnk_00);
-    v9->mUnk_50 = header;
-    v9->mUnk_54 = v1;
+    InitArchive(&v9->mFsArchive);
+    v9->mArcBinary = header;
+    v9->mFatData = v1;
     v8 = (u8 *) (v3 + 1);
-    v9->mUnk_58 = v8;
-    if (RegisterArchiveName(&v9->mUnk_00, name, strlen(name)) == 0) {
+    v9->mFileImage = v8;
+    if (RegisterArchiveName(&v9->mFsArchive, name, strlen(name)) == 0) {
         return 0;
     }
-    if (LoadArchive(&v9->mUnk_00, v8, (u8 *) (v1 + 1) - v8, v1->mUnk_00.mUnk_04 - sizeof(*v1), (u8 *) (v2 + 1) - v8,
-                    v2->mUnk_04 - 8, 0, 0) != 0) {
+    if (LoadArchive(&v9->mFsArchive, v8, (u8 *) (v1 + 1) - v8, v1->mHeader.mSize - sizeof(*v1), (u8 *) (v2 + 1) - v8,
+                    v2->mSize - 8, 0, 0) != 0) {
         return 1;
     }
-    FS_ReleaseArchiveName(&v9->mUnk_00);
+    FS_ReleaseArchiveName(&v9->mFsArchive);
     return 0;
 }

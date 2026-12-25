@@ -2,14 +2,14 @@
 #include "console_type_detection.h"
 #include "code_0207ed20.h"
 
-s32 data_021540c0;
+s32 OSi_MainExArenaEnabled;
 
 void *OS_GetInitArenaHi(s32 arenaId) {
     switch (arenaId) {
         case 0:
             return (void *) 0x23e0000;
         case 2:
-            if (data_021540c0 == 0 || (OS_GetConsoleType() & 3) == 1) {
+            if (OSi_MainExArenaEnabled == 0 || (OS_GetConsoleType() & 3) == 1) {
                 return 0;
             }
             return (void *) 0x2700000;
@@ -45,7 +45,7 @@ void *GetInitArenaLo(u32 a0) {
         case 0:
             return (void *) 0x2198860;
         case 2:
-            if (data_021540c0 == 0 || (OS_GetConsoleType() & 3) == 1) {
+            if (OSi_MainExArenaEnabled == 0 || (OS_GetConsoleType() & 3) == 1) {
                 return 0;
             }
             return (void *) 0x2400000;

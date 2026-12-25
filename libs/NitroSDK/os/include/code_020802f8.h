@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-extern s32 data_021540c0;
+extern s32 OSi_MainExArenaEnabled;
 extern char SDK_SYS_STACKSIZE[];
 extern char SDK_IRQ_STACKSIZE[];
 

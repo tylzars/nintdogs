@@ -5,7 +5,7 @@
 
 struct Unk020d467c;
 
-extern void (*const data_0212926c[])();
+extern void (*const gTransferFunctions[])();
 
 void DoTransfer_(NNSGfdVramTransferTask *a0);
 void DoTransfer2dObjCharSub(void *pSrc, s32 offset, s32 szByte);

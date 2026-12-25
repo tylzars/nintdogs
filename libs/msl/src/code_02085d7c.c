@@ -5,7 +5,7 @@
 RectTableEntry *RectTableGetEntry(RectTable *table, s32 index) {
     RectTableEntry *v1;
 
-    v1 = table->mUnk_08;
+    v1 = table->mEntries;
     if (index < 0 || index >= RectTableGetCount(table)) {
         return 0;
     }
@@ -20,7 +20,7 @@ s32 RectTableFindContaining(RectTable *table, s32 pointX, s32 pointY) {
     s32 v5;
     s32 v6;
 
-    v1 = table->mUnk_08;
+    v1 = table->mEntries;
     for (v2 = 0; v2 < RectTableGetCount(table); v2++, v1++) {
         v3 = GetLayoutAxisStartX(v1->mAxisX, v1->mWidth);
         v4 = GetLayoutAxisStartY(v1->mAxisY, v1->mHeight);

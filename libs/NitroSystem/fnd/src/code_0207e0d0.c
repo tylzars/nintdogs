@@ -9,7 +9,7 @@ void *ArchiveFileGetAddress(char *path) {
     v1 = 0;
     InitFile(&b0);
     if (FS_OpenFile(&b0, path) != 0) {
-        v1 = ((struct Unk0207e154Z *) b0.mArc)->mUnk_58 + b0.mProp.w.mUnk_04;
+        v1 = ((struct NNSFndArchive *) b0.mArc)->mFileImage + b0.mProp.w.mUnk_04;
         FS_CloseFile(&b0);
     }
     return v1;

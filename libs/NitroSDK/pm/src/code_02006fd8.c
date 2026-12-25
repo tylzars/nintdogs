@@ -473,7 +473,7 @@ s32 UploadTextCanvas(struct SizedTextCanvas *canvas, s32 tileX, s32 tileY) {
 
     tile = tileX + (tileY << 5);
     src = canvas->mCanvas.mCharBase;
-    tileBytes = canvas->mCanvas.mUnk_08 == 0 ? 0x20 : 0x40;
+    tileBytes = canvas->mCanvas.mColorMode == 0 ? 0x20 : 0x40;
     offset = tileBytes * tile;
     rowCount = canvas->mCanvas.mHeight >> 3;
     rowBytes = canvas->mCharSize / rowCount;

@@ -53,9 +53,9 @@ alias data_02125164 FX_SinCosTable_ 768
 alias data_02125264 FX_SinCosTable_ 1024
 alias data_02125364 FX_SinCosTable_ 1280
 alias data_02128864 FX_SinCosTable_ 14848
-alias data_02151ec4 data_02151ec0 4
-alias data_02151ec8 data_02151ec0 8
-alias data_02151ecc data_02151ec0 12
-alias data_02151ed0 data_02151ec0 16
-alias data_02151ed4 data_02151ec0 20
+alias data_02151ec4 gScaleCache 4
+alias data_02151ec8 gScaleCache 8
+alias data_02151ecc gScaleCache 12
+alias data_02151ed0 gScaleCache 16
+alias data_02151ed4 gScaleCache 20
 alias data_02152500 gEvpCache 64

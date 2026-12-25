@@ -126,26 +126,26 @@ void NNSi_G3dGetJointScaleSi3d(NNSG3dJntAnmResult *a0, void *a1, u8 *a2, u32 a3)
             NNS_G3dRS->mIsScaleCacheOne[v1 >> 5] |= 1 << (v1 & 0x1f);
             a0->mFlag |= 0x18;
         } else {
-            MIi_CpuCopy32(&data_02151ec0[v2], &data_02151ec0[v1], sizeof(struct JntScale));
-            MIi_CpuCopy32(&data_02151ec0[v2], &a0->mScaleEx0, sizeof(struct JntScale));
+            MIi_CpuCopy32(&gScaleCache[v2], &gScaleCache[v1], sizeof(struct JntScale));
+            MIi_CpuCopy32(&gScaleCache[v2], &a0->mScaleEx0, sizeof(struct JntScale));
         }
     } else {
         a0->mScale.x = v3->mScale.x;
         a0->mScale.y = v3->mScale.y;
         a0->mScale.z = v3->mScale.z;
         if ((NNS_G3dRS->mIsScaleCacheOne[v2 >> 5] & (1 << (v2 & 0x1f))) != 0) {
-            MIi_CpuCopy32(v3, &data_02151ec0[v1], sizeof(struct JntScale));
+            MIi_CpuCopy32(v3, &gScaleCache[v1], sizeof(struct JntScale));
             NNS_G3dRS->mIsScaleCacheOne[v1 >> 5] &= ~(1 << (v1 & 0x1f));
             a0->mFlag |= 0x18;
         } else {
             NNS_G3dRS->mIsScaleCacheOne[v1 >> 5] &= ~(1 << (v1 & 0x1f));
-            data_02151ec0[v1].mScale.x = (s32) ((s64) v3->mScale.x * data_02151ec0[v2].mScale.x >> 12);
-            data_02151ec0[v1].mScale.y = (s32) ((s64) v3->mScale.y * data_02151ec0[v2].mScale.y >> 12);
-            data_02151ec0[v1].mScale.z = (s32) ((s64) v3->mScale.z * data_02151ec0[v2].mScale.z >> 12);
-            data_02151ec0[v1].mInvScale.x = (s32) ((s64) v3->mInvScale.x * data_02151ec0[v2].mInvScale.x >> 12);
-            data_02151ec0[v1].mInvScale.y = (s32) ((s64) v3->mInvScale.y * data_02151ec0[v2].mInvScale.y >> 12);
-            data_02151ec0[v1].mInvScale.z = (s32) ((s64) v3->mInvScale.z * data_02151ec0[v2].mInvScale.z >> 12);
-            MIi_CpuCopy32(&data_02151ec0[v2], &a0->mScaleEx0, sizeof(struct JntScale));
+            gScaleCache[v1].mScale.x = (s32) ((s64) v3->mScale.x * gScaleCache[v2].mScale.x >> 12);
+            gScaleCache[v1].mScale.y = (s32) ((s64) v3->mScale.y * gScaleCache[v2].mScale.y >> 12);
+            gScaleCache[v1].mScale.z = (s32) ((s64) v3->mScale.z * gScaleCache[v2].mScale.z >> 12);
+            gScaleCache[v1].mInvScale.x = (s32) ((s64) v3->mInvScale.x * gScaleCache[v2].mInvScale.x >> 12);
+            gScaleCache[v1].mInvScale.y = (s32) ((s64) v3->mInvScale.y * gScaleCache[v2].mInvScale.y >> 12);
+            gScaleCache[v1].mInvScale.z = (s32) ((s64) v3->mInvScale.z * gScaleCache[v2].mInvScale.z >> 12);
+            MIi_CpuCopy32(&gScaleCache[v2], &a0->mScaleEx0, sizeof(struct JntScale));
         }
     }
 }

@@ -64,7 +64,7 @@ struct RecordPlayer {
     /* 05c */ s32 mIsButtonLocked;
     /* 060 */ struct RectTable *mButtonRects;
     /* 064 */ struct CellLayout *mCellLayout;
-    /* 068 */ Unk02085d14 *mImages;
+    /* 068 */ NceData *mImages;
     /* 06c */ NNSG2dBinaryFileHeader *mObjPaletteFile;
     /* 070 */ NNSG2dBinaryFileHeader *mCharsFile;
     /* 074 */ NNSG2dBinaryFileHeader *mBaseCharsFile;

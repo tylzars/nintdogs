@@ -89,7 +89,7 @@ void InitHomeScene(struct HomeScene *homeScene) {
     s32 count;
     s32 *hasDog;
     s32 v13;
-    Unk02085d14 *v11;
+    NceData *v11;
     struct CellLayout *v12;
     struct LabelLayout *v14;
     s32 v18;

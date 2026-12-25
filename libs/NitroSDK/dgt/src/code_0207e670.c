@@ -6,7 +6,7 @@
 #include "code_0207f3ec.h"
 #include "code_02065194.h"
 
-s32 data_02153e00;
+s32 DGTi_OverlayTableMode;
 
 void OSi_IrqDma3(void) {
     OSi_IrqCallback(3);
@@ -30,20 +30,20 @@ void OSi_IrqTimer3(void) {
 
 void OS_WaitIrq(s32 clear, s32 irqFlags) {
     u32 v1 = OS_DisableInterrupts();
-    struct Unk0207eb80 *v3;
+    struct IrqCheckView *v3;
     u32 *v2;
 
     if (clear != 0) {
-        ((struct Unk0207eb80 *) HW_DTCM)->mUnk_3ff8 &= ~irqFlags;
+        ((struct IrqCheckView *) HW_DTCM)->mCheckFlags &= ~irqFlags;
     }
     OS_RestoreInterrupts(v1);
-    v3 = (struct Unk0207eb80 *) HW_DTCM;
-    if ((irqFlags & v3->mUnk_3ff8) != 0) {
+    v3 = (struct IrqCheckView *) HW_DTCM;
+    if ((irqFlags & v3->mCheckFlags) != 0) {
         return;
     }
-    v2 = &v3->mUnk_3ff8;
+    v2 = &v3->mCheckFlags;
     do {
-        SleepThread(&OSi_IrqThreadQueue.mUnk_00);
+        SleepThread(&OSi_IrqThreadQueue.mThreadMask);
     } while ((irqFlags & *v2) == 0);
 }
 
@@ -59,8 +59,8 @@ s32 DGT_Hash2Reset(DGTHash2Context *ctx) {
     ctx->mWords[2] = 0x98badcfe;
     ctx->mWords[3] = 0x10325476;
     ctx->mWords[4] = 0xc3d2e1f0;
-    ctx->mUnk_60 = 0;
-    ctx->mUnk_64 = 0;
+    ctx->mFinished = 0;
+    ctx->mError = 0;
     return 0;
 }
 
@@ -71,17 +71,17 @@ s32 DGT_Hash2GetDigest(DGTHash2Context *ctx, u8 *digest) {
     if (!ctx || !digest) {
         return 1;
     }
-    if (ctx->mUnk_64 != 0) {
-        return ctx->mUnk_64;
+    if (ctx->mError != 0) {
+        return ctx->mError;
     }
-    if (ctx->mUnk_60 == 0) {
+    if (ctx->mFinished == 0) {
         FinishHashMessage(ctx);
         for (v2 = 0; v2 < 0x40; v2++) {
             ctx->mMessageBlock[v2] = 0;
         }
         ctx->mBitCountLow = 0;
         ctx->mBitCountHigh = 0;
-        ctx->mUnk_60 = 1;
+        ctx->mFinished = 1;
     }
     for (v5 = 0; v5 < 0x14; v5++) {
         digest[v5] = ctx->mWords[v5 >> 2] >> (3 - (v5 & 3) << 3);
@@ -96,20 +96,20 @@ s32 DGT_Hash2SetSource(DGTHash2Context *ctx, const u8 *input, u32 length) {
     if (!ctx || !input) {
         return 1;
     }
-    if (ctx->mUnk_60) {
-        ctx->mUnk_64 = 3;
+    if (ctx->mFinished) {
+        ctx->mError = 3;
         return 3;
     }
-    if (ctx->mUnk_64) {
-        return ctx->mUnk_64;
+    if (ctx->mError) {
+        return ctx->mError;
     }
-    while (length-- && !ctx->mUnk_64) {
+    while (length-- && !ctx->mError) {
         ctx->mMessageBlock[ctx->mBufferLen++] = *input;
         ctx->mBitCountLow += 8;
         if (ctx->mBitCountLow == 0) {
             ctx->mBitCountHigh++;
             if (ctx->mBitCountHigh == 0) {
-                ctx->mUnk_64 = 1;
+                ctx->mError = 1;
             }
         }
         if (ctx->mBufferLen == 0x40) {
@@ -121,7 +121,7 @@ s32 DGT_Hash2SetSource(DGTHash2Context *ctx, const u8 *input, u32 length) {
 }
 
 void HashMessageBlock(DGTHash2Context *a0) {
-    s32 v1 = data_02153e00;
+    s32 v1 = DGTi_OverlayTableMode;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -147,7 +147,7 @@ void HashMessageBlock(DGTHash2Context *a0) {
     s32 v33;
     s32 v34;
     s32 v35;
-    struct Unk0207e670X b8 = {0x5a827999, 0x6ed9eba1, -1894007588, -899497514};
+    struct HashRoundConstants b8 = {0x5a827999, 0x6ed9eba1, -1894007588, -899497514};
     s32 b24[81];
 
     v2 = (s32 *) a0->mMessageBlock;
@@ -175,14 +175,14 @@ void HashMessageBlock(DGTHash2Context *a0) {
     for (v18 = 0; v18 < 0x14; v18++) {
         v20 = b24[v18];
         v21 = v20 + (v17 + (((v13 << 5) | (v13 >> 0x1b)) + ((v14 & v15) | (~v14 & v16))));
-        v35 = b8.mUnk_00 + v21;
+        v35 = b8.mFirstRoundsConstant + v21;
         v17 = v16;
         v16 = v15;
         v15 = (v14 << 0x1e) | (v14 >> 2);
         v14 = v13;
         v13 = v35;
     }
-    v22 = b8.mUnk_04;
+    v22 = b8.mSecondRoundsConstant;
     for (v23 = 0x14; v23 < 0x28; v23++) {
         v25 = b24[v23] + (v17 + (((v13 << 5) | (v13 >> 0x1b)) + (v16 ^ (v14 ^ v15))));
         v35 = v22 + v25;
@@ -192,7 +192,7 @@ void HashMessageBlock(DGTHash2Context *a0) {
         v14 = v13;
         v13 = v35;
     }
-    v26 = b8.mUnk_08;
+    v26 = b8.mThirdRoundsConstant;
     for (v27 = 0x28; v27 < 0x3c; v27++) {
         v29 = b24[v27] + (v17 + (((v13 << 5) | (v13 >> 0x1b)) + ((v15 & v16) | (v14 & (v15 | v16)))));
         v35 = v26 + v29;
@@ -202,7 +202,7 @@ void HashMessageBlock(DGTHash2Context *a0) {
         v14 = v13;
         v13 = v35;
     }
-    v30 = b8.mUnk_0c;
+    v30 = b8.mFourthRoundsConstant;
     for (v31 = 0x3c; v31 < 0x50; v31++) {
         v33 = b24[v31] + (v17 + (((v13 << 5) | (v13 >> 0x1b)) + (v16 ^ (v14 ^ v15))));
         v34 = v30 + v33;
@@ -218,7 +218,7 @@ void HashMessageBlock(DGTHash2Context *a0) {
     a0->mWords[3] += v16;
     a0->mWords[4] += v17;
     a0->mBufferLen = 0;
-    if (data_02153e00 != 0) {
+    if (DGTi_OverlayTableMode != 0) {
         v2[6] = v3;
         v2[14] = v4;
     }

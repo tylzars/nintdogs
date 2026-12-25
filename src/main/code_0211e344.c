@@ -393,13 +393,13 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
                 break;
             }
             picked = 1;
-            if (IsPointInOwnerInfoRect(gConsole->mLayers[2].mRects->mUnk_08, 5, firstTouchX, firstTouchY)) {
+            if (IsPointInOwnerInfoRect(gConsole->mLayers[2].mRects->mEntries, 5, firstTouchX, firstTouchY)) {
                 scene->mChoice = 0;
-            } else if (IsPointInOwnerInfoRect(gConsole->mLayers[2].mRects->mUnk_08, 6, firstTouchX, firstTouchY)) {
+            } else if (IsPointInOwnerInfoRect(gConsole->mLayers[2].mRects->mEntries, 6, firstTouchX, firstTouchY)) {
                 scene->mChoice = 1;
-            } else if (IsPointInOwnerInfoRect(gConsole->mLayers[2].mRects->mUnk_08, 7, firstTouchX, firstTouchY)) {
+            } else if (IsPointInOwnerInfoRect(gConsole->mLayers[2].mRects->mEntries, 7, firstTouchX, firstTouchY)) {
                 scene->mChoice = 2;
-            } else if (IsPointInOwnerInfoRect(gConsole->mLayers[2].mRects->mUnk_08, 8, firstTouchX, firstTouchY)) {
+            } else if (IsPointInOwnerInfoRect(gConsole->mLayers[2].mRects->mEntries, 8, firstTouchX, firstTouchY)) {
                 scene->mChoice = 3;
             } else {
                 picked = 0;
@@ -519,13 +519,13 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
                 break;
             }
             editPicked = 1;
-            if (IsPointInOwnerInfoRect(gConsole->mLayers[2].mRects->mUnk_08, 1, editTouchX, editTouchY)) {
+            if (IsPointInOwnerInfoRect(gConsole->mLayers[2].mRects->mEntries, 1, editTouchX, editTouchY)) {
                 scene->mChoice = 0;
-            } else if (IsPointInOwnerInfoRect(gConsole->mLayers[2].mRects->mUnk_08, 2, editTouchX, editTouchY)) {
+            } else if (IsPointInOwnerInfoRect(gConsole->mLayers[2].mRects->mEntries, 2, editTouchX, editTouchY)) {
                 scene->mChoice = 1;
-            } else if (IsPointInOwnerInfoRect(gConsole->mLayers[2].mRects->mUnk_08, 3, editTouchX, editTouchY)) {
+            } else if (IsPointInOwnerInfoRect(gConsole->mLayers[2].mRects->mEntries, 3, editTouchX, editTouchY)) {
                 scene->mChoice = 2;
-            } else if (IsPointInOwnerInfoRect(gConsole->mLayers[2].mRects->mUnk_08, 4, editTouchX, editTouchY)) {
+            } else if (IsPointInOwnerInfoRect(gConsole->mLayers[2].mRects->mEntries, 4, editTouchX, editTouchY)) {
                 scene->mChoice = 3;
             } else {
                 editPicked = 0;

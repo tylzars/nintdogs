@@ -128,7 +128,7 @@ typedef struct NvramUserInfo {
     /* 63 */ u8 mDy2;
     /* 64 */ u16 mOption;
     /* 66 */ u8 mUnk_66[2];
-    /* 68 */ u64 mUnk_68;
+    /* 68 */ u64 mClockOffset;
     /* 70 */ u8 mUnk_70[4];
     /* 74 */ u8 mMacAddress[6];
     /* 7a */ u16 mAllowedChannel;
@@ -212,7 +212,7 @@ typedef struct OSSystemWork {
     /* 040 */ BootInfo mWmBootBuf;
     /* 080 */ NvramUserInfo mNvramUserInfo;
     /* 180 */ u8 mUnk_180[0x1c];
-    /* 19c */ vu32 mUnk_19c;
+    /* 19c */ vu32 mExceptionHandler;
     /* 1a0 */ OSArenaInfo mArenaInfo;
     /* 1e8 */ RTCRawData mRealTimeClock;
     /* 1f0 */ u8 mUnk_1f0[0x10];
@@ -224,7 +224,7 @@ typedef struct OSSystemWork {
     /* 396 */ u16 mWmCallbackControl;
     /* 398 */ u16 mUnk_398;
     /* 39a */ u8 mUnk_39a[6];
-    /* 3a0 */ struct ThreadSystem *mUnk_3a0;
+    /* 3a0 */ struct ThreadSystem *mThreadSystem;
     /* 3a4 */ u8 mUnk_3a4[4];
     /* 3a8 */ vu16 mButtonXY;
     /* 3aa */ u16 mTouchPanel[2];

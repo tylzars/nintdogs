@@ -1719,7 +1719,7 @@ struct DogLoader {
     /* 80 */ u32 mObjectSize;
     /* 84 */ FSArchive *mArchive;
     /* 88 */ NNSG2dBinaryFileHeader *mCellLayout;
-    /* 8c */ Unk02085d14 *mNceData;
+    /* 8c */ NceData *mNceData;
     /* 90 */ NNSG2dPaletteData *mPalette;
     /* 94 */ void *mModelObject;
     /* 98 */ struct ModelRes mModelRes;

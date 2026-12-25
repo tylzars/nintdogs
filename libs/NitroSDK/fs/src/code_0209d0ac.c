@@ -777,7 +777,7 @@ void OpenShopLimitMessage(struct ShopDetailScene *scene) {
     OpenMessageWindow(8, messageId, messageArg, 0, 0);
 }
 
-void InitShopDetailQuantity(struct ShopDetailScene *scene, Unk02085d14 *nceData, struct CellLayout *cellLayout,
+void InitShopDetailQuantity(struct ShopDetailScene *scene, NceData *nceData, struct CellLayout *cellLayout,
                             struct LabelLayout *labelLayout) {
     s32 boxIndex;
     struct ShopParams *params;

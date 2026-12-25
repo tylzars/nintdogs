@@ -358,7 +358,7 @@ struct IconSlot {
     /* 00 */ s32 mTransferPending;
     /* 04 */ void *mChars;
     /* 08 */ NNSG2dBinaryFileHeader *mCellLayout;
-    /* 0c */ Unk02085d14 *mImages;
+    /* 0c */ NceData *mImages;
     /* 10 */ void *mPalette;
     /* 14 */ s32 mCharSize;
     /* 18 */ s32 mCharIndex;
@@ -530,7 +530,7 @@ struct DcEndPanel {
 struct Clock3d {
     /* 0 */ s32 mClockId;
     /* 4 */ void *mCellLayout;
-    /* 8 */ Unk02085d14 *mImages;
+    /* 8 */ NceData *mImages;
     /* c */ NNSG2dBinaryFileHeader *mPalette;
 };
 
@@ -645,7 +645,7 @@ struct CellLayer {
     /* 00 */ s32 mTransferPending;
     /* 04 */ struct RectTable *mRects;
     /* 08 */ struct CellLayout *mCellLayout;
-    /* 0c */ Unk02085d14 *mImages;
+    /* 0c */ NceData *mImages;
     /* 10 */ void *mPalette;
     /* 14 */ void *mChars;
     /* 18 */ struct LabelLayout *mLabelLayout;

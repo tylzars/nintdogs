@@ -76,7 +76,7 @@ void InitFont(struct Font *font, struct FontFileHeader *header) {
                 cellHeight = block->mCellHeight;
                 font->mCellWidth = cellWidth;
                 font->mCellHeight = cellHeight;
-                font->mFallbackIndex = block->mUnk_12;
+                font->mFallbackIndex = block->mFallbackIndexOrCodeCount;
                 cellPixels = (cellWidth * cellHeight + 0xf) & ~0xf;
                 font->mUnk_1f = block->mUnk_0e;
                 font->mUnk_1d = block->mUnk_10_u8;
@@ -92,8 +92,8 @@ void InitFont(struct Font *font, struct FontFileHeader *header) {
             case CODE_MAP_BLOCK_TAG:
                 font->mCodeTable = OFFSET_PTR(u16, block, block->mCodeTableOffset);
                 font->mCodeRanges = OFFSET_PTR(struct CodeRange, block, block->mDataOffset);
-                font->mCodeCount = block->mUnk_12;
-                font->mRangeCount = block->mUnk_10;
+                font->mCodeCount = block->mFallbackIndexOrCodeCount;
+                font->mRangeCount = block->mRangeCount;
                 break;
         }
         i++;
@@ -105,7 +105,7 @@ void InitTextCanvas(struct TextCanvas *canvas, u8 *charBase, s32 width, s32 heig
     canvas->mCharBase = charBase;
     canvas->mWidth = width;
     canvas->mHeight = height;
-    canvas->mUnk_08 = value08;
+    canvas->mColorMode = value08;
     canvas->mFont = font;
 }
 

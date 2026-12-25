@@ -94,7 +94,7 @@ s32 SetCellListVisible(s32 layer, u16 *cells, s32 visible) {
 
 enum CellIndex { CELL_INDEX_FIRST };
 
-static inline Unk02085d14 *GetCellNceData(Unk02085d14 *const *a0) {
+static inline NceData *GetCellNceData(NceData *const *a0) {
     return *a0;
 }
 
@@ -155,7 +155,7 @@ static inline s32 FindRectIndexAtPointFrom(RectTable *a0, s32 a1, s32 a2, s32 a3
     s32 v5;
     s32 v6;
 
-    for (v2 = a0->mUnk_08 + a1; a1 < RectTableGetCount(a0); a1++, v2 = &a0->mUnk_08[a1]) {
+    for (v2 = a0->mEntries + a1; a1 < RectTableGetCount(a0); a1++, v2 = &a0->mEntries[a1]) {
         v3 = GetLayoutAxisStartX(v2->mAxisX, v2->mWidth);
         v4 = GetLayoutAxisStartY(v2->mAxisY, v2->mHeight);
         v5 = v3 + v2->mWidth;
@@ -197,7 +197,7 @@ static inline s32 FindRectIndexAtPoint(RectTable *a0, s32 a1, s32 a2) {
     s32 v5;
     s32 v6;
 
-    v2 = a0->mUnk_08;
+    v2 = a0->mEntries;
     for (v1 = 0; v1 < RectTableGetCount(a0); v1++, v2++) {
         v3 = GetLayoutAxisStartX(v2->mAxisX, v2->mWidth);
         v4 = GetLayoutAxisStartY(v2->mAxisY, v2->mHeight);

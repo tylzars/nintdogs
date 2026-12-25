@@ -37,8 +37,7 @@ s32 CopyOwnedItems(s32 category, void *output, u16 capacity);
 void RefreshItemCounts(void);
 struct ItemEntry *FindItem(s32 kind, s32 itemId);
 struct ObjRecord *QueueCellImageUpload(s32 screen, s32 cell, s32 cellPalette, NNSG2dBinaryFileHeader *layout,
-                                       Unk02085d14 *nceData, NNSG2dPaletteData *palette, u16 sourceIndex,
-                                       s32 paletteIndex);
+                                       NceData *nceData, NNSG2dPaletteData *palette, u16 sourceIndex, s32 paletteIndex);
 struct ObjRecord *LoadCellImage(s32 archiveId, s32 screen, s32 cell, char *stem, s32 cellPalette);
 struct ObjRecord *LoadCellImageEx(s32 archiveId, s32 screen, s32 cell, char *stem, s32 cellPalette, s32 sourceCell,
                                   s32 paletteIndex);

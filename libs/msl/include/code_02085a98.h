@@ -4,9 +4,9 @@
 
 struct ParticleList;
 
-struct Unk02085b48Z {
-    /* 0 */ struct Unk02085b48Z *mUnk_00;
-    /* 4 */ struct Unk02085b48Z *mUnk_04;
+struct ParticleListNode {
+    /* 0 */ struct ParticleListNode *mNext;
+    /* 4 */ struct ParticleListNode *mPrev;
 };
 
 void *SPLList_Erase(void *list, void *node);

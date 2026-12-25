@@ -10,14 +10,14 @@ void InitException(void) {
     u32 v1;
     u32 *v2;
 
-    v1 = SYSTEM_WORK_PTR->mUnk_19c;
+    v1 = SYSTEM_WORK_PTR->mExceptionHandler;
     if (v1 >= 0x2600000 && v1 < 0x2800000) {
         OSi_DebuggerHandler = v1;
     } else {
         OSi_DebuggerHandler = 0;
     }
     if (OSi_DebuggerHandler == 0 || (OS_GetConsoleType() & 0x40000000) == 0) {
-        SYSTEM_WORK_PTR->mUnk_19c = (u32) OSi_ExceptionHandler;
+        SYSTEM_WORK_PTR->mExceptionHandler = (u32) OSi_ExceptionHandler;
         v2 = (u32 *) 0x27c3000;
         v2[0x3f7] = (u32) OSi_ExceptionHandler;
     }

@@ -475,7 +475,7 @@ void InitScriptScene(struct ScriptScene *state) {
     NNSG2dBinaryFileHeader *layoutFile;
     void *cellFile;
     NNSG2dBinaryFileHeader *paletteFile;
-    Unk02085d14 *cellData;
+    NceData *cellData;
     s32 canvas;
     s32 reloadBg;
     s32 objectShown;

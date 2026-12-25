@@ -13,7 +13,7 @@ struct TextCanvas {
     /* 0 */ u8 *mCharBase;
     /* 4 */ u16 mWidth;
     /* 6 */ u16 mHeight;
-    /* 8 */ u16 mUnk_08;
+    /* 8 */ u16 mColorMode;
     /* a */ u8 pad_0a[0x2];
     /* c */ struct Font *mFont;
 };
@@ -40,8 +40,8 @@ struct FontFileBlock {
         };
         struct {
             /* 0c */ u8 pad_0c[0x4];
-            /* 10 */ u16 mUnk_10;
-            /* 12 */ u16 mUnk_12;
+            /* 10 */ u16 mRangeCount;
+            /* 12 */ u16 mFallbackIndexOrCodeCount;
         };
     };
 };

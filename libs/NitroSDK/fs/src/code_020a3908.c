@@ -461,7 +461,7 @@ BOOL TryPickHotelDog(struct HotelSelectScene *scene, s32 rect) {
 
 void SetupHotelSelectDogs(struct HotelSelectScene *scene) {
     struct HotelSelectScene *self = scene;
-    Unk02085d14 *nceData;
+    NceData *nceData;
     struct CellLayout *cellLayout;
     struct LabelLayout *labelLayout;
     struct CellLayer *layerData;

@@ -146,7 +146,7 @@ struct ObjRecord *LoadCellImage(s32 archiveId, s32 screen, s32 cell, char *stem,
 }
 
 struct ObjRecord *QueueCellImageUpload(s32 screen, s32 cell, s32 cellPalette, NNSG2dBinaryFileHeader *layout,
-                                       Unk02085d14 *nceData, NNSG2dPaletteData *palette, u16 sourceIndex,
+                                       NceData *nceData, NNSG2dPaletteData *palette, u16 sourceIndex,
                                        s32 paletteIndex) {
     struct IconSlot *freeSlot;
     struct CellLayer *screenWork;
@@ -185,7 +185,7 @@ struct ObjRecord *QueueCellImageUpload(s32 screen, s32 cell, s32 cellPalette, NN
     gLastLayoutCell = source;
     imageRange = GetLayoutEntry(nceData, source->mImage);
     objCount = imageRange->mUnk_04;
-    objs = (struct ImageObj *) ((u8 *) nceData + nceData->mUnk_0c);
+    objs = (struct ImageObj *) ((u8 *) nceData + nceData->mObjsOffset);
     unitCount = 0;
     for (index = 0; index < objCount; index++) {
         unitCount += objs[imageRange->mUnk_02 + index].mUnitCount;
@@ -370,7 +370,7 @@ void *LoadConsoleArchive(s32 archiveId) {
         if (!mountName) {
             slot->mMountName = gConsoleMountNames[slotIndex];
             archive = LoadArchiveToHeap(gConsoleArchives->mHeap, slot->mMountName, path);
-            slot->mUnk_04 = ((struct Unk0207e154Z *) archive)->mUnk_50->mFileSize;
+            slot->mUnk_04 = ((struct NNSFndArchive *) archive)->mArcBinary->mFileSize;
             slot->mId = archiveId;
             slot->mArchive = archive;
             return archive;

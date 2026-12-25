@@ -261,7 +261,7 @@ void InitKeyboardScene(struct KeyboardScene *keyboard) {
     struct KeyboardSettings *settings;
     u16 *source;
     s32 count;
-    Unk02085d14 *nceData;
+    NceData *nceData;
     struct CellLayout *cellLayout;
     s32 textColor;
     s32 canCancel;

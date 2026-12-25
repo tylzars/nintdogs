@@ -33,7 +33,7 @@ struct ObjShapeSize gObjShapeSizes[16] = {
     {8, 8},    {0x10, 0x10}, {0x20, 0x20}, {0x40, 0x40}, {0x10, 8}, {0x20, 8}, {0x20, 0x10}, {0x40, 0x20},
     {8, 0x10}, {8, 0x20},    {0x10, 0x20}, {0x20, 0x40}, {0, 0},    {0, 0},    {0, 0},       {0, 0}};
 
-void InitObjTextBox(struct TextBox *box, Unk02085d14 *cells, struct CellLayout *cellLayout, s32 cellEntry, s32 layer,
+void InitObjTextBox(struct TextBox *box, NceData *cells, struct CellLayout *cellLayout, s32 cellEntry, s32 layer,
                     s32 vramBase) {
     s32 i;
     s32 objX;

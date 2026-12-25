@@ -77,7 +77,7 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
     NNSG2dBinaryFileHeader *palette;
     NNSG2dBinaryFileHeader *labels;
     s32 v9;
-    Unk02085d14 *v7;
+    NceData *v7;
     struct CellLayout *v8;
     struct LabelLayout *v10;
     s32 v14;

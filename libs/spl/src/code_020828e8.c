@@ -11,11 +11,11 @@
 #include "particle_system.h"
 #include "sin_cos_table.h"
 
-s32 (*data_0213ce38[2])() = {
+s32 (*gSplPlaneDrawFunctions[2])() = {
     (s32(*)()) SPLUtil_DrawXYPlane,
     (s32(*)()) SPLUtil_DrawXZPlane,
 };
-void (*data_0213ce40[2])(s32, s32, MtxFx43 *) = {SPLUtil_RotateY, SPLUtil_RotateXYZ};
+void (*gSplRotateFunctions[2])(s32, s32, MtxFx43 *) = {SPLUtil_RotateY, SPLUtil_RotateXYZ};
 
 static inline void ApplyPolygonAnimScale(ParticleInstance *ptcl, s32 scaleMode, s32 *scaleY, s32 *scaleX) {
     s32 bothScale;
@@ -70,7 +70,7 @@ s32 SPLDraw_Polygon(struct SPLManager *mgr, ParticleInstance *ptcl) {
     }
     v4 = FX_SinCosTable_;
     v5 = ptcl->mAngle >> 4 << 1;
-    data_0213ce40[mgr->mRenderStateEmitter->mResource->mHeader->mFlags.mRotateKind](v4[v5], v4[v5 + 1], &b48);
+    gSplRotateFunctions[mgr->mRenderStateEmitter->mResource->mHeader->mFlags.mRotateKind](v4[v5], v4[v5 + 1], &b48);
     v6 = ptcl->mSize;
     v7 = mgr->mRenderStateEmitter->mResource->mHeader;
     v8 = v7->mBaseScale;
@@ -85,8 +85,8 @@ s32 SPLDraw_Polygon(struct SPLManager *mgr, ParticleInstance *ptcl) {
     G3_MultMtx43(&b0);
     SetPolygonModulatedColor(ptcl, mgr->mRenderStateEmitter->mColor);
     v16 = mgr->mRenderStateEmitter->mResource->mHeader;
-    return data_0213ce38[v16->mFlags.mPlaneKind](v16->mDrawParams.mTexCoordUShift & 0xff,
-                                                 v16->mDrawParams.mTexCoordVShift & 0xff);
+    return gSplPlaneDrawFunctions[v16->mFlags.mPlaneKind](v16->mDrawParams.mTexCoordUShift & 0xff,
+                                                          v16->mDrawParams.mTexCoordVShift & 0xff);
 }
 
 void SPLDraw_Child_Polygon(struct SPLManager *mgr, ParticleInstance *ptcl) {
@@ -111,7 +111,7 @@ void SPLDraw_Child_Polygon(struct SPLManager *mgr, ParticleInstance *ptcl) {
     }
     v4 = FX_SinCosTable_;
     v5 = ptcl->mAngle >> 4 << 1;
-    data_0213ce40[mgr->mRenderStateEmitter->mResource->mChildAnim->mRotateKind](v4[v5], v4[v5 + 1], &b48);
+    gSplRotateFunctions[mgr->mRenderStateEmitter->mResource->mChildAnim->mRotateKind](v4[v5], v4[v5 + 1], &b48);
     v6 = ptcl->mSize;
     v7 = mgr->mRenderStateEmitter->mResource->mHeader;
     v8 = v7->mBaseScale;
@@ -126,5 +126,6 @@ void SPLDraw_Child_Polygon(struct SPLManager *mgr, ParticleInstance *ptcl) {
     G3_MultMtx43(&b0);
     SetPolygonModulatedColor(ptcl, mgr->mRenderStateEmitter->mColor);
     v16 = mgr->mRenderStateEmitter->mResource->mChildAnim;
-    data_0213ce38[v16->mPlaneKind](v16->mTexParams.mTexCoordUShift & 0xff, v16->mTexParams.mTexCoordVShift & 0xff);
+    gSplPlaneDrawFunctions[v16->mPlaneKind](v16->mTexParams.mTexCoordUShift & 0xff,
+                                            v16->mTexParams.mTexCoordVShift & 0xff);
 }

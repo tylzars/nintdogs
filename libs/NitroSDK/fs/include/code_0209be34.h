@@ -116,4 +116,4 @@ struct ShopTextBoxEntry {
 };
 
 void UpdateShopDetailButtons(struct ShopDetailScene *scene);
-void InitShopDetailSingle(struct ShopDetailScene *scene, Unk02085d14 *nceData, struct CellLayout *cellLayout);
+void InitShopDetailSingle(struct ShopDetailScene *scene, NceData *nceData, struct CellLayout *cellLayout);

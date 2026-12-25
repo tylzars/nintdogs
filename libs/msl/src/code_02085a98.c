@@ -7,34 +7,34 @@
 #include "code_02080f80.h"
 
 void SPLList_PushFront(struct ParticleList *list, void *node) {
-    struct Unk02085b48Z *v1;
-    struct Unk02085b48Z *v2 = node;
+    struct ParticleListNode *v1;
+    struct ParticleListNode *v2 = node;
 
     v1 = list->mFront;
     if (!v1) {
         list->mFront = v2;
-        v2->mUnk_00 = 0;
-        v2->mUnk_04 = v2->mUnk_00;
+        v2->mNext = 0;
+        v2->mPrev = v2->mNext;
     } else {
-        v2->mUnk_00 = v1;
-        v2->mUnk_04 = 0;
-        ((struct Unk02085b48Z *) list->mFront)->mUnk_04 = v2;
+        v2->mNext = v1;
+        v2->mPrev = 0;
+        ((struct ParticleListNode *) list->mFront)->mPrev = v2;
         list->mFront = v2;
     }
     list->mCount++;
 }
 
 void *SPLList_PopFront(struct ParticleList *list) {
-    struct Unk02085b48Z *v1;
-    struct Unk02085b48Z *v2;
+    struct ParticleListNode *v1;
+    struct ParticleListNode *v2;
     v2 = 0;
 
     v1 = list->mFront;
     if (v1) {
         v2 = v1;
-        list->mFront = v1->mUnk_00;
+        list->mFront = v1->mNext;
         if (list->mFront) {
-            v1->mUnk_00->mUnk_04 = 0;
+            v1->mNext->mPrev = 0;
         }
         list->mCount--;
     }
@@ -42,25 +42,25 @@ void *SPLList_PopFront(struct ParticleList *list) {
 }
 
 void *SPLList_Erase(void *list, void *node) {
-    struct Unk02085b48Z *v1;
+    struct ParticleListNode *v1;
     struct ParticleList *v2;
-    struct Unk02085b48Z *v3;
+    struct ParticleListNode *v3;
 
     v2 = list;
     v3 = node;
-    v1 = v3->mUnk_00;
+    v1 = v3->mNext;
     if (!v1) {
         if (v2->mFront == v3) {
             v2->mFront = 0;
         } else {
-            v3->mUnk_04->mUnk_00 = 0;
+            v3->mPrev->mNext = 0;
         }
     } else if (v2->mFront == v3) {
         v2->mFront = v1;
-        ((struct Unk02085b48Z *) v2->mFront)->mUnk_04 = 0;
+        ((struct ParticleListNode *) v2->mFront)->mPrev = 0;
     } else {
-        v1->mUnk_04 = v3->mUnk_04;
-        v3->mUnk_04->mUnk_00 = v3->mUnk_00;
+        v1->mPrev = v3->mPrev;
+        v3->mPrev->mNext = v3->mNext;
     }
     v2->mCount--;
     return v3;

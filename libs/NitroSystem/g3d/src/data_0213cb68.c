@@ -12,13 +12,13 @@ NNSG3dGetJointScale NNS_G3dGetJointScale_FuncArray[3] = {
     NNSi_G3dGetJointScaleSi3d,
 };
 
-void (*data_0213cb68[3])(NNSG3dJntAnmResult *) = {
+void (*NNS_G3dSendJointSRT_FuncArray[3])(NNSG3dJntAnmResult *) = {
     (void (*)(NNSG3dJntAnmResult *)) NNSi_G3dSendJointSRTBasic,
     NNSi_G3dSendJointSRTMaya,
     NNSi_G3dSendJointSRTSi3d,
 };
 
-void (*data_0213cb80[4])(NNSG3dMatAnmResult *) = {
+void (*NNS_G3dSendTexSRT_FuncArray[4])(NNSG3dMatAnmResult *) = {
     NNSi_G3dSendTexSRTMaya,
     NNSi_G3dSendTexSRTSi3d,
     NNSi_G3dSendTexSRT3dsMax,

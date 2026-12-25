@@ -54,7 +54,7 @@ void InitLiveTestScene(struct LiveTestScene *liveTest) {
     NNSG2dBinaryFileHeader *cellLayout;
     void *cells;
     NNSG2dBinaryFileHeader *palette;
-    Unk02085d14 *nceData;
+    NceData *nceData;
 
     LoadConsoleArchive(9);
     HideKeepBackAndNumber();

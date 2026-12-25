@@ -10,7 +10,7 @@
 #include "code_0206bd0c.h"
 #include "code_0207cf7c.h"
 
-void (*const data_0212926c[36])() = {
+void (*const gTransferFunctions[36])() = {
     DoTransfer3dTex,
     DoTransfer3dTexPltt,
     DoTransfer3dClearImageColor,
@@ -212,7 +212,7 @@ void DoTransfer2dObjCharSub(void *pSrc, s32 offset, s32 szByte) {
 void DoTransfer_(NNSGfdVramTransferTask *a0) {
     void (*v1)();
 
-    v1 = data_0212926c[a0->mType];
+    v1 = gTransferFunctions[a0->mType];
     DC_FlushRange(a0->mPSrc, a0->mSzByte);
     v1(a0->mPSrc, a0->mDstAddr, a0->mSzByte);
 }

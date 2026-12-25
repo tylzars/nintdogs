@@ -61,7 +61,7 @@ typedef struct ThreadSystem {
     /* 00 */ u16 mIsNeedRescheduling;
     /* 02 */ u16 mUnk_02;
     union {
-        /* 04 */ u16 mUnk_04;
+        /* 04 */ u16 mIrqDepth;
         /* 04 */ OSThread *mUnk_04B;
     };
     /* 08 */ OSThread *mCurrent;

@@ -40,7 +40,7 @@ void InitRelayView(s32 *heap) {
     struct LayoutCell *entries;
     struct RelayView *view;
     struct CellLayout *layoutFile;
-    Unk02085d14 *cellFile;
+    NceData *cellFile;
     NNSG2dBinaryFileHeader *objPaletteFile;
     NNSG2dBinaryFileHeader *screenFile;
     NNSG2dBinaryFileHeader *charFile;

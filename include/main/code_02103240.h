@@ -12,7 +12,7 @@ struct CellLayer;
 void SetCellImage(s32 layer, s32 cell, s32 image);
 s32 GetCellImage(s32 layer, s32 cell);
 struct LabelLayout *GetLayerLabelLayout(s32 layer);
-Unk02085d14 *GetLayerNceData(s32 layer);
+NceData *GetLayerNceData(s32 layer);
 struct CellLayout *GetLayerCellLayout(s32 layer);
 BOOL SetLayerPalette(s32 layer, NNSG2dBinaryFileHeader *paletteFile);
 void SetLayerNceData(s32 layer, void *nceData);

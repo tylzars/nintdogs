@@ -48,7 +48,7 @@
 #define SHOP_REPEAT_SUBTRACT_TEN 4
 #include "screen_data_unpack.h"
 
-void InitShopDetailSingle(struct ShopDetailScene *scene, Unk02085d14 *nceData, struct CellLayout *cellLayout) {
+void InitShopDetailSingle(struct ShopDetailScene *scene, NceData *nceData, struct CellLayout *cellLayout) {
     s32 entryIndex;
     s32 boxIndex;
     struct ShopTextBoxEntry boxes[5] = {{7, 0, 0}, {8, 1, 1}, {9, 2, 2}, {0xa, 3, 6}, {0xb, 4, 7}};
