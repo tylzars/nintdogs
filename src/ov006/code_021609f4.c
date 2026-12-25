@@ -53,7 +53,7 @@ void InitAgilityHurdleB(struct AgilityObstacle *obstacle, s32 *heap, struct Unko
     obstacle->mUpdateCallback = (s32(*)()) UpdateAgilityHurdleB;
     obstacle->mUnk_1c = 1;
     obstacle->mPlacement = placement;
-    obstacle->mWork = func_020038a8(heap, 0x60);
+    obstacle->mWork = HeapAlloc(heap, 0x60);
     hurdle = obstacle->mWork;
     if (!hurdle) {
         return;

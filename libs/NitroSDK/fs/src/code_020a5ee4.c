@@ -80,7 +80,7 @@ struct Unk021555f4 *func_020a5fcc(void) {
 struct Unk021555f4 *func_020a5ee4(NNSFndHeapHandle a0) {
     struct Unk021555f4 *v1;
 
-    data_021555f4 = func_020038a8(a0, 0x340);
+    data_021555f4 = HeapAlloc(a0, 0x340);
     CreateCameraOrbit(a0);
     InitCamera(&data_021555f4->mUnk_00);
     func_020ca4b0(&data_021555f4->mUnk_00.mNode, func_020a561c);

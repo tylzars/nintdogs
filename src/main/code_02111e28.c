@@ -34,7 +34,7 @@ void InitBiscuitItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterTreatState;
     item->mUpdateStateCallback = UpdateTreatState;
     item->mRemoveCallback = NopRemoveTreat;
-    item->mWork = func_020038a8(heap, 4);
+    item->mWork = HeapAlloc(heap, 4);
     work = item->mWork;
     work->mUnk_00 = GetItemPhysicsParams(0x19);
     ApplyItemPhysicsParams(0x19, item);

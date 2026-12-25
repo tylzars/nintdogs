@@ -632,7 +632,7 @@ void NopScriptSceneAfterTransfer(void) {}
 
 void SetupScriptSceneEnter(struct Unk020f4f70 *script) {
     script->mSlideLevel = 0;
-    func_02003d80(0x10);
+    StartSubFadeToClear(0x10);
 }
 
 void UpdateScriptSceneEnter(struct Unk020f4f70 *script) {

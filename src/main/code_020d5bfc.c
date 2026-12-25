@@ -103,11 +103,11 @@ s32 RunField(void *args) {
 
     LoadField(args);
     ResumeVoiceSampling();
-    func_02003de8(0xf);
+    StartFadeToClear(0xf);
     for (modeWork = data_02159e74->mUnk_04; modeWork->mUnk_0c == 0; modeWork = data_02159e74->mUnk_04) {
-        func_0200412c();
+        PrepareDisplayFrame();
         UpdateField();
-        func_02003fa4();
+        FinishDisplayFrame();
         mainOam = data_02159e74->mUnk_0c;
         GX_LoadOAM(mainOam->mUnk_04, 0, mainOam->mUnk_00 << 3);
         subOam = data_02159e74->mUnk_10;
@@ -128,14 +128,14 @@ s32 RunField(void *args) {
             UpdateFieldCapture();
         }
         UpdateConsoleAfterTransfer();
-        func_02003eec();
+        RecordFrameTimes();
     }
     result = modeWork->mUnk_18;
     if (gFieldSetup->mUnk_00 == 0x8003) {
-        func_02003c90(0x5a);
+        StartFadeToFadedPositive(0x5a);
         StopBackgroundSounds(0x5a);
     } else {
-        func_02003c90(0x1e);
+        StartFadeToFadedPositive(0x1e);
         StopBackgroundSounds(0x1e);
     }
     kind = gFieldSetup->mUnk_00;
@@ -147,8 +147,8 @@ s32 RunField(void *args) {
             StopAreaSound(0, 0x3c);
             break;
     }
-    func_02003aa0((void (*)()) UpdateField, UploadFieldFrame);
-    func_02004170(0xa);
+    RunFramesUntilFaded((void (*)()) UpdateField, UploadFieldFrame);
+    RunFrames(0xa);
     ReleaseField();
     return result;
 }

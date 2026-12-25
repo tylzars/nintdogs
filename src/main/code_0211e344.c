@@ -210,7 +210,7 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
             scene->mEditButtonSlideX = 0;
             scene->mEditCellsSlideX = -0x100000;
             scene->mInfoBgLoaded = 1;
-            func_02003d80(0x14);
+            StartSubFadeToClear(0x14);
         } else {
             scene->mState = 6;
             scene->mSlideY = 0;
@@ -227,7 +227,7 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
             scene->mEditCellsSlideX = 0;
             scene->mInfoBgLoaded = 0;
             LoadConsoleSubScreenMap(0x13, "fs_ownerEdit_bg.NSCR", 1);
-            func_02003d80(0x14);
+            StartSubFadeToClear(0x14);
         }
     } else {
         scene->mState = 0;
@@ -316,7 +316,7 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
     request = &scene->mRequest;
     switch (scene->mState) {
         case 0:
-            if (func_020039c8() == 0) {
+            if (IsSubBrightnessFadeClear() == 0) {
                 break;
             }
             arrived = 1;
@@ -545,7 +545,7 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
                 if (scene->mChoice == -2) {
                     scene->mNextState = 4;
                 } else {
-                    func_02003c00(0x14);
+                    StartSubFadeToFadedPositive(0x14);
                     scene->mNextState = 0xc;
                 }
             }
@@ -687,7 +687,7 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
             }
             break;
         case 12:
-            if (func_02003a34() == 0) {
+            if (IsSubBrightnessFadeFaded() == 0) {
                 break;
             }
             request->mSavedChoice = scene->mChoice;

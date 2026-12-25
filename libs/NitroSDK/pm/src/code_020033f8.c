@@ -64,624 +64,653 @@
 #include "rom_archive_init_and_callbacks.h"
 #include "system_startup_init_calls.h"
 
-struct Unk02003fa4X data_02134f5c = {(s32(*)()) func_02005e64, func_02005e64, (s32(*)()) func_02005e64, func_02005e64};
+struct FrameCallbacks gFrameCallbacks = {(s32(*)()) NopFrameCallback, NopFrameCallback, (s32(*)()) NopFrameCallback,
+                                         NopFrameCallback};
 
-void func_02005e64(void) {}
+#define DISPLAY_BG0_DEFAULT_PRIORITY 0
+#define DISPLAY_BG1_DEFAULT_PRIORITY 1
+#define DISPLAY_BG23_DEFAULT_PRIORITY 2
+#define BG23_MODE_TEXT 1
+#define BG23_MODE_AFFINE 2
+#define BG23_MODE_AFFINE_NO_CHAR_BASE 3
+#define BG23_MODE_256_BMP 4
+#define BG23_MODE_DC_BMP 5
+#define BG23_MODE_NONE 6
+#define BRIGHTNESS_FADE_FADED 0
+#define BRIGHTNESS_FADE_TO_CLEAR 1
+#define BRIGHTNESS_FADE_CLEAR 2
+#define BRIGHTNESS_FADE_TO_FADED 3
+#define BRIGHTNESS_LEVEL_CLEAR 0
+#define BRIGHTNESS_LEVEL_FADED 0x10
+#define DISPLAY_3D_CLEAR_COLOR 0x5000
+void NopFrameCallback(void) {}
 
-void func_02005e08(struct Unk02005e08 *a0) {
-    a0->mUnk_00 = 1;
-    a0->mUnk_02 = 0;
-    a0->mUnk_04 = 0;
-    a0->mUnk_06 = 1;
-    a0->mUnk_08 = 0;
-    a0->mUnk_0a = 0;
-    a0->mUnk_0c = 0;
-    a0->mUnk_0e = 0;
-    a0->mUnk_10 = 0;
-    a0->mUnk_12 = 0;
-    a0->mUnk_14 = 0;
-    a0->mUnk_16 = 0;
-    a0->mUnk_18 = 0;
-    a0->mUnk_1a = 0;
-    a0->mUnk_1c = 0;
-    a0->mUnk_1e = 0;
-    a0->mUnk_20 = 0;
-    a0->mUnk_22 = 0;
-    a0->mUnk_24 = 0;
-    a0->mUnk_26 = 0;
+void InitDisplaySettingsDesc(struct DisplaySettingsDesc *desc) {
+    desc->mWaitIrqCount = 1;
+    desc->mMainDisplayMask = 0;
+    desc->mSubDisplayMask = 0;
+    desc->mDispMode = 1;
+    desc->mMainBgMode = 0;
+    desc->mBg0As = 0;
+    desc->mSubBgMode = 0;
+    desc->mBankForBG = 0;
+    desc->mBankForOBJ = 0;
+    desc->mBankForBGExtPltt = 0;
+    desc->mBankForOBJExtPltt = 0;
+    desc->mBankForTex = 0;
+    desc->mBankForTexPltt = 0;
+    desc->mBankForClearImage = 0;
+    desc->mBankForSubBG = 0;
+    desc->mBankForSubOBJ = 0;
+    desc->mBankForSubBGExtPltt = 0;
+    desc->mBankForSubOBJExtPltt = 0;
+    desc->mBankForARM7 = 0;
+    desc->mBankForLCDC = 0;
 }
 
-void func_02005de4(struct Unk02005988 *a0, s32 a1) {
-    if (a1 > 0xbf) {
-        a1 = 0xbf;
+void SetMainLineBrightness(struct BrightnessFade *fade, s32 line) {
+    if (line > 0xbf) {
+        line = 0xbf;
     }
-    GXx_SetMasterBrightness_(&reg_GX_MASTER_BRIGHT, a0->mUnk_1a[a1]);
+    GXx_SetMasterBrightness_(&reg_GX_MASTER_BRIGHT, fade->mLineBrightness[line]);
 }
 
-void func_02005dc0(struct Unk02005988 *a0, s32 a1) {
-    if (a1 > 0xbf) {
-        a1 = 0xbf;
+void SetSubLineBrightness(struct BrightnessFade *fade, s32 line) {
+    if (line > 0xbf) {
+        line = 0xbf;
     }
-    GXx_SetMasterBrightness_(&reg_GXS_DB_MASTER_BRIGHT, a0->mUnk_1a[a1]);
+    GXx_SetMasterBrightness_(&reg_GXS_DB_MASTER_BRIGHT, fade->mLineBrightness[line]);
 }
 
-struct Unk02005988 *func_02005d68(struct Unk02005988 *a0, s32 a1) {
-    s32 v1;
+struct BrightnessFade *InitBrightnessFade(struct BrightnessFade *fade, s32 screen) {
+    s32 line;
 
-    a0->mUnk_00 = 0;
-    a0->mUnk_02 = 0;
-    a0->mUnk_04 = 0;
-    a0->mUnk_06 = 1;
-    a0->mUnk_08 = 0;
-    a0->mUnk_0a = 0;
-    a0->mUnk_0c = a1;
-    a0->mUnk_0e = 0;
-    a0->mUnk_10 = 0;
-    a0->mUnk_14 = 0;
-    a0->mUnk_18 = 0x10;
-    for (v1 = 0; v1 < 0xc0; v1++) {
-        a0->mUnk_1a[v1] = 0;
+    fade->mUnk_00 = 0;
+    fade->mUnk_02 = 0;
+    fade->mState = 0;
+    fade->mPositive = 1;
+    fade->mFadeFrames = 0;
+    fade->mFadeFrameCount = 0;
+    fade->mScreen = screen;
+    fade->mWipeDelayTimer = 0;
+    fade->mUpdateCallback = NULL;
+    fade->mHBlankCallback = NULL;
+    fade->mBrightness = BRIGHTNESS_LEVEL_FADED;
+    for (line = 0; line < 0xc0; line++) {
+        fade->mLineBrightness[line] = 0;
     }
-    return a0;
+    return fade;
 }
 
-void func_02005c84(struct Unk02005988 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+void UpdateBrightnessFade(struct BrightnessFade *fade) {
+    s32 state;
+    s32 inFrameCount;
+    s32 inFrames;
+    s32 outFrameCount;
+    s32 outFrames;
 
-    v1 = a0->mUnk_04;
-    switch (v1) {
-        case 1:
-            a0->mUnk_08++;
-            v2 = a0->mUnk_0a;
-            v3 = a0->mUnk_08;
-            if (v3 >= v2) {
-                a0->mUnk_04 = 2;
-                a0->mUnk_18 = 0;
+    state = fade->mState;
+    switch (state) {
+        case BRIGHTNESS_FADE_TO_CLEAR:
+            fade->mFadeFrames++;
+            inFrameCount = fade->mFadeFrameCount;
+            inFrames = fade->mFadeFrames;
+            if (inFrames >= inFrameCount) {
+                fade->mState = BRIGHTNESS_FADE_CLEAR;
+                fade->mBrightness = BRIGHTNESS_LEVEL_CLEAR;
             } else {
-                a0->mUnk_18 = 0x10 - (v3 << 4) / v2;
+                fade->mBrightness = BRIGHTNESS_LEVEL_FADED - (inFrames << 4) / inFrameCount;
             }
-            if (a0->mUnk_06 == 0) {
-                a0->mUnk_18 = -a0->mUnk_18;
+            if (fade->mPositive == 0) {
+                fade->mBrightness = -fade->mBrightness;
             }
             return;
-        case 2:
-            a0->mUnk_18 = 0;
+        case BRIGHTNESS_FADE_CLEAR:
+            fade->mBrightness = BRIGHTNESS_LEVEL_CLEAR;
             return;
-        case 3:
-            a0->mUnk_08++;
-            v4 = a0->mUnk_0a;
-            v5 = a0->mUnk_08;
-            if (v5 >= v4) {
-                a0->mUnk_04 = 0;
-                a0->mUnk_18 = 0x10;
+        case BRIGHTNESS_FADE_TO_FADED:
+            fade->mFadeFrames++;
+            outFrameCount = fade->mFadeFrameCount;
+            outFrames = fade->mFadeFrames;
+            if (outFrames >= outFrameCount) {
+                fade->mState = BRIGHTNESS_FADE_FADED;
+                fade->mBrightness = BRIGHTNESS_LEVEL_FADED;
             } else {
-                a0->mUnk_18 = (v5 << 4) / v4;
+                fade->mBrightness = (outFrames << 4) / outFrameCount;
             }
-            if (a0->mUnk_06 == 0) {
-                a0->mUnk_18 = -a0->mUnk_18;
+            if (fade->mPositive == 0) {
+                fade->mBrightness = -fade->mBrightness;
             }
             return;
-        case 0:
+        case BRIGHTNESS_FADE_FADED:
         default:
             return;
     }
 }
 
-void func_02005a68(struct Unk02005988 *a0) {
-    s32 v1;
-    s32 v3;
-    s32 v2;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v10;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
+// Fades line by line, one band of 8 lines starting after another.
+void UpdateBrightnessWipe(struct BrightnessFade *fade) {
+    s32 state;
+    s32 line;
+    s32 inDone;
+    s32 inFlippedLine;
+    s32 inBand;
+    s32 inFrames;
+    s32 inSteps;
+    s32 inScaledSteps;
+    s32 outDone;
+    s32 outBand;
+    s32 outFlippedLine;
+    s32 outFrames;
+    s32 outSteps;
+    s32 outScaledSteps;
 
-    v1 = a0->mUnk_04;
-    switch (v1) {
-        case 1:
-            a0->mUnk_0e--;
-            if (a0->mUnk_0e > 0) {
+    state = fade->mState;
+    switch (state) {
+        case BRIGHTNESS_FADE_TO_CLEAR:
+            fade->mWipeDelayTimer--;
+            if (fade->mWipeDelayTimer > 0) {
                 return;
             }
-            v2 = 1;
-            v3 = 0;
-            a0->mUnk_08++;
-            for (; v3 < 0xc0; v3++) {
-                if (a0->mUnk_0c == 0) {
-                    v4 = 0xbf - v3;
-                    v5 = v4 / 8;
+            inDone = 1;
+            line = 0;
+            fade->mFadeFrames++;
+            for (; line < 0xc0; line++) {
+                if (fade->mScreen == 0) {
+                    inFlippedLine = 0xbf - line;
+                    inBand = inFlippedLine / 8;
                 } else {
-                    v5 = v3 / 8;
+                    inBand = line / 8;
                 }
-                v6 = a0->mUnk_08;
-                if (v6 >= v5) {
-                    v7 = v6 - v5;
-                    if (v7 > 8) {
-                        v7 = 8;
+                inFrames = fade->mFadeFrames;
+                if (inFrames >= inBand) {
+                    inSteps = inFrames - inBand;
+                    if (inSteps > 8) {
+                        inSteps = 8;
                     }
-                    v8 = v7 << 4;
-                    a0->mUnk_1a[v3] = 0x10 - v8 / 8;
-                    if (a0->mUnk_1a[v3] > 0) {
-                        v2 = 0;
+                    inScaledSteps = inSteps << 4;
+                    fade->mLineBrightness[line] = BRIGHTNESS_LEVEL_FADED - inScaledSteps / 8;
+                    if (fade->mLineBrightness[line] > BRIGHTNESS_LEVEL_CLEAR) {
+                        inDone = 0;
                     }
                 } else {
-                    a0->mUnk_1a[v3] = 0x10;
-                    v2 = 0;
+                    fade->mLineBrightness[line] = BRIGHTNESS_LEVEL_FADED;
+                    inDone = 0;
                 }
-                if (a0->mUnk_06 == 0) {
-                    a0->mUnk_1a[v3] = -a0->mUnk_1a[v3];
+                if (fade->mPositive == 0) {
+                    fade->mLineBrightness[line] = -fade->mLineBrightness[line];
                 }
             }
-            if (v2 == 0) {
+            if (inDone == 0) {
                 return;
             }
-            a0->mUnk_04 = 2;
-            a0->mUnk_18 = 0;
-            a0->mUnk_14 = 0;
+            fade->mState = BRIGHTNESS_FADE_CLEAR;
+            fade->mBrightness = BRIGHTNESS_LEVEL_CLEAR;
+            fade->mHBlankCallback = NULL;
             return;
-        case 3:
-            v10 = 1;
-            v3 = 0;
-            a0->mUnk_08++;
-            for (; v3 < 0xc0; v3++) {
-                if (a0->mUnk_0c == 0) {
-                    v13 = v3 / 8;
+        case BRIGHTNESS_FADE_TO_FADED:
+            outDone = 1;
+            line = 0;
+            fade->mFadeFrames++;
+            for (; line < 0xc0; line++) {
+                if (fade->mScreen == 0) {
+                    outBand = line / 8;
                 } else {
-                    v14 = 0xbf - v3;
-                    v13 = v14 / 8;
+                    outFlippedLine = 0xbf - line;
+                    outBand = outFlippedLine / 8;
                 }
-                v15 = a0->mUnk_08;
-                if (v15 >= v13) {
-                    v16 = v15 - v13;
-                    if (v16 > 8) {
-                        v16 = 8;
+                outFrames = fade->mFadeFrames;
+                if (outFrames >= outBand) {
+                    outSteps = outFrames - outBand;
+                    if (outSteps > 8) {
+                        outSteps = 8;
                     }
-                    v17 = v16 << 4;
-                    a0->mUnk_1a[v3] = v17 / 8;
-                    if (a0->mUnk_1a[v3] < 0x10) {
-                        v10 = 0;
+                    outScaledSteps = outSteps << 4;
+                    fade->mLineBrightness[line] = outScaledSteps / 8;
+                    if (fade->mLineBrightness[line] < BRIGHTNESS_LEVEL_FADED) {
+                        outDone = 0;
                     }
                 } else {
-                    a0->mUnk_1a[v3] = 0;
-                    v10 = 0;
+                    fade->mLineBrightness[line] = 0;
+                    outDone = 0;
                 }
-                if (a0->mUnk_06 == 0) {
-                    a0->mUnk_1a[v3] = -a0->mUnk_1a[v3];
+                if (fade->mPositive == 0) {
+                    fade->mLineBrightness[line] = -fade->mLineBrightness[line];
                 }
             }
-            if (v10 != 0) {
-                a0->mUnk_04 = 0;
-                a0->mUnk_18 = 0x10;
-                a0->mUnk_14 = 0;
+            if (outDone != 0) {
+                fade->mState = BRIGHTNESS_FADE_FADED;
+                fade->mBrightness = BRIGHTNESS_LEVEL_FADED;
+                fade->mHBlankCallback = NULL;
             }
             return;
-        case 0:
-        case 2:
+        case BRIGHTNESS_FADE_FADED:
+        case BRIGHTNESS_FADE_CLEAR:
         default:
             return;
     }
 }
 
-void func_020059f8(struct Unk02005988 *a0) {
-    s32 v1;
+void StartBrightnessWipeToClear(struct BrightnessFade *fade) {
+    s32 line;
 
-    a0->mUnk_00 = 1;
-    a0->mUnk_04 = 1;
-    a0->mUnk_08 = 0;
-    a0->mUnk_0a = 0;
-    a0->mUnk_10 = func_02005a68;
-    a0->mUnk_0e = 5;
-    if (a0->mUnk_0c == 0) {
-        a0->mUnk_14 = func_02005de4;
+    fade->mUnk_00 = 1;
+    fade->mState = BRIGHTNESS_FADE_TO_CLEAR;
+    fade->mFadeFrames = 0;
+    fade->mFadeFrameCount = 0;
+    fade->mUpdateCallback = UpdateBrightnessWipe;
+    fade->mWipeDelayTimer = 5;
+    if (fade->mScreen == 0) {
+        fade->mHBlankCallback = SetMainLineBrightness;
     } else {
-        a0->mUnk_14 = func_02005dc0;
+        fade->mHBlankCallback = SetSubLineBrightness;
     }
-    for (v1 = 0; v1 < 0xc0; v1++) {
-        a0->mUnk_1a[v1] = 0x10;
+    for (line = 0; line < 0xc0; line++) {
+        fade->mLineBrightness[line] = BRIGHTNESS_LEVEL_FADED;
     }
 }
 
-void func_02005988(struct Unk02005988 *a0) {
-    s32 v1;
+void StartBrightnessWipeToFaded(struct BrightnessFade *fade) {
+    s32 line;
 
-    a0->mUnk_00 = 1;
-    a0->mUnk_04 = 3;
-    a0->mUnk_06 = 1;
-    a0->mUnk_08 = 0;
-    a0->mUnk_0a = 0;
-    a0->mUnk_10 = func_02005a68;
-    if (a0->mUnk_0c == 0) {
-        a0->mUnk_14 = func_02005de4;
+    fade->mUnk_00 = 1;
+    fade->mState = BRIGHTNESS_FADE_TO_FADED;
+    fade->mPositive = 1;
+    fade->mFadeFrames = 0;
+    fade->mFadeFrameCount = 0;
+    fade->mUpdateCallback = UpdateBrightnessWipe;
+    if (fade->mScreen == 0) {
+        fade->mHBlankCallback = SetMainLineBrightness;
     } else {
-        a0->mUnk_14 = func_02005dc0;
+        fade->mHBlankCallback = SetSubLineBrightness;
     }
-    for (v1 = 0; v1 < 0xc0; v1++) {
-        a0->mUnk_1a[v1] = 0;
+    for (line = 0; line < 0xc0; line++) {
+        fade->mLineBrightness[line] = 0;
     }
 }
 
-void func_02005928(void) {
-    func_02005d68(&data_0214ce78, 0);
-    func_02005d68(&data_0214cd9c, 1);
+void InitBrightnessFades(void) {
+    InitBrightnessFade(&gMainBrightnessFade, 0);
+    InitBrightnessFade(&gSubBrightnessFade, 1);
     func_02007c00();
-    GXx_SetMasterBrightness_(&reg_GX_MASTER_BRIGHT, data_0214ce78.mUnk_18);
-    GXx_SetMasterBrightness_(&reg_GXS_DB_MASTER_BRIGHT, data_0214cd9c.mUnk_18);
+    GXx_SetMasterBrightness_(&reg_GX_MASTER_BRIGHT, gMainBrightnessFade.mBrightness);
+    GXx_SetMasterBrightness_(&reg_GXS_DB_MASTER_BRIGHT, gSubBrightnessFade.mBrightness);
 }
 
-s32 func_020058f0(void) {
-    s32 v1;
+s32 WaitIrqAndTurnOnDisplays(void) {
+    s32 dispCnt;
 
     OS_WaitIrq(1, 1);
     GX_DispOn();
-    v1 = reg_GXS_DB_DISPCNT | 0x10000;
-    reg_GXS_DB_DISPCNT = v1;
-    return v1;
+    dispCnt = reg_GXS_DB_DISPCNT | 0x10000;
+    reg_GXS_DB_DISPCNT = dispCnt;
+    return dispCnt;
 }
 
-void func_02005718(struct Unk02005718 *a0, s32 a1) {
-    s32 v1;
-    s32 v2;
+void InitDisplayBgRecords(struct DisplayBgRecords *records, s32 bgMode) {
+    s32 bg2Mode;
+    s32 bg3Mode;
 
-    a0->mUnk_00.mUnk_00 = 0;
-    a0->mUnk_00.mUnk_02 = 0;
-    a0->mUnk_00.mUnk_04 = 0;
-    a0->mUnk_00.mUnk_06 = 0;
-    a0->mUnk_00.mUnk_08 = 0;
-    a0->mUnk_00.mUnk_0a = 0;
-    a0->mUnk_00.mUnk_0c = 0;
-    a0->mUnk_10.mUnk_00 = 1;
-    a0->mUnk_10.mUnk_04 = 0;
-    a0->mUnk_10.mUnk_06 = 0;
-    a0->mUnk_10.mUnk_02 = 0;
-    a0->mUnk_10.mUnk_08 = 0;
-    a0->mUnk_10.mUnk_0a = 0;
-    a0->mUnk_10.mUnk_0c = 0;
-    v1 = 6;
-    switch (a1) {
+    records->mBg0.mBgCntLow2 = DISPLAY_BG0_DEFAULT_PRIORITY;
+    records->mBg0.mBgCntMosaic = 0;
+    records->mBg0.mBgCntVal14 = 0;
+    records->mBg0.mBgCntVal7 = 0;
+    records->mBg0.mBgCntVal8 = 0;
+    records->mBg0.mBgCntVal2 = 0;
+    records->mBg0.mBgCntVal13 = 0;
+    records->mBg1.mBgCntLow2 = DISPLAY_BG1_DEFAULT_PRIORITY;
+    records->mBg1.mBgCntVal14 = 0;
+    records->mBg1.mBgCntVal7 = 0;
+    records->mBg1.mBgCntMosaic = 0;
+    records->mBg1.mBgCntVal8 = 0;
+    records->mBg1.mBgCntVal2 = 0;
+    records->mBg1.mBgCntVal13 = 0;
+    bg2Mode = BG23_MODE_NONE;
+    switch (bgMode) {
         case 0:
         case 1:
         case 3:
-            v1 = 1;
+            bg2Mode = BG23_MODE_TEXT;
             break;
         case 2:
         case 4:
-            v1 = 2;
+            bg2Mode = BG23_MODE_AFFINE;
             break;
         case 5:
-            v1 = 3;
+            bg2Mode = BG23_MODE_AFFINE_NO_CHAR_BASE;
             break;
         case 6:
             break;
     }
-    a0->mUnk_20.mUnk_00 = v1;
-    switch (v1) {
-        case 1:
-            a0->mUnk_20.mUnk_04.mUnk_00 = 2;
-            a0->mUnk_20.mUnk_04.mUnk_04 = 0;
-            a0->mUnk_20.mUnk_04.mUnk_06 = 0;
-            a0->mUnk_20.mUnk_04.mUnk_02 = 0;
-            a0->mUnk_20.mUnk_04.mUnk_08 = 0;
-            a0->mUnk_20.mUnk_04.mUnk_0a = 0;
+    records->mBg2.mMode = bg2Mode;
+    switch (bg2Mode) {
+        case BG23_MODE_TEXT:
+            records->mBg2.mFields.mBgCntLow2 = DISPLAY_BG23_DEFAULT_PRIORITY;
+            records->mBg2.mFields.mBgCntVal14 = 0;
+            records->mBg2.mFields.mBgCntVal7Or13 = 0;
+            records->mBg2.mFields.mBgCntMosaic = 0;
+            records->mBg2.mFields.mBgCntVal8 = 0;
+            records->mBg2.mFields.mBgCntVal2 = 0;
             break;
-        case 2:
-            a0->mUnk_20.mUnk_04.mUnk_00 = 2;
-            a0->mUnk_20.mUnk_04.mUnk_04 = 0;
-            a0->mUnk_20.mUnk_04.mUnk_02 = 0;
-            a0->mUnk_20.mUnk_04.mUnk_06 = 0;
-            a0->mUnk_20.mUnk_04.mUnk_08 = 0;
-            a0->mUnk_20.mUnk_04.mUnk_0a = 0;
+        case BG23_MODE_AFFINE:
+            records->mBg2.mFields.mBgCntLow2 = DISPLAY_BG23_DEFAULT_PRIORITY;
+            records->mBg2.mFields.mBgCntVal14 = 0;
+            records->mBg2.mFields.mBgCntMosaic = 0;
+            records->mBg2.mFields.mBgCntVal7Or13 = 0;
+            records->mBg2.mFields.mBgCntVal8 = 0;
+            records->mBg2.mFields.mBgCntVal2 = 0;
             break;
-        case 3:
-            a0->mUnk_20.mUnk_04.mUnk_00 = 2;
-            a0->mUnk_20.mUnk_04.mUnk_02 = 0;
-            a0->mUnk_20.mUnk_04.mUnk_04 = 0;
-            a0->mUnk_20.mUnk_04.mUnk_06 = 0;
-            a0->mUnk_20.mUnk_04.mUnk_08 = 0;
+        case BG23_MODE_AFFINE_NO_CHAR_BASE:
+            records->mBg2.mFields.mBgCntLow2 = DISPLAY_BG23_DEFAULT_PRIORITY;
+            records->mBg2.mFields.mBgCntMosaic = 0;
+            records->mBg2.mFields.mBgCntVal14 = 0;
+            records->mBg2.mFields.mBgCntVal7Or13 = 0;
+            records->mBg2.mFields.mBgCntVal8 = 0;
             break;
     }
-    v2 = 6;
-    switch (a1) {
+    bg3Mode = BG23_MODE_NONE;
+    switch (bgMode) {
         case 0:
-            v2 = 1;
+            bg3Mode = BG23_MODE_TEXT;
             break;
         case 1:
         case 2:
-            v2 = 2;
+            bg3Mode = BG23_MODE_AFFINE;
             break;
         case 3:
         case 4:
         case 5:
-            v2 = 3;
+            bg3Mode = BG23_MODE_AFFINE_NO_CHAR_BASE;
             break;
         case 6:
             break;
     }
-    a0->mUnk_30.mUnk_00 = v2;
-    switch (v2) {
-        case 1:
-            a0->mUnk_30.mUnk_04.mUnk_00 = 2;
-            a0->mUnk_30.mUnk_04.mUnk_04 = 0;
-            a0->mUnk_30.mUnk_04.mUnk_06 = 0;
-            a0->mUnk_30.mUnk_04.mUnk_02 = 0;
-            a0->mUnk_30.mUnk_04.mUnk_08 = 0;
-            a0->mUnk_30.mUnk_04.mUnk_0a = 0;
+    records->mBg3.mMode = bg3Mode;
+    switch (bg3Mode) {
+        case BG23_MODE_TEXT:
+            records->mBg3.mFields.mBgCntLow2 = DISPLAY_BG23_DEFAULT_PRIORITY;
+            records->mBg3.mFields.mBgCntVal14 = 0;
+            records->mBg3.mFields.mBgCntVal7Or13 = 0;
+            records->mBg3.mFields.mBgCntMosaic = 0;
+            records->mBg3.mFields.mBgCntVal8 = 0;
+            records->mBg3.mFields.mBgCntVal2 = 0;
             break;
-        case 2:
-            a0->mUnk_30.mUnk_04.mUnk_00 = 2;
-            a0->mUnk_30.mUnk_04.mUnk_04 = 0;
-            a0->mUnk_30.mUnk_04.mUnk_02 = 0;
-            a0->mUnk_30.mUnk_04.mUnk_06 = 0;
-            a0->mUnk_30.mUnk_04.mUnk_08 = 0;
-            a0->mUnk_30.mUnk_04.mUnk_0a = 0;
+        case BG23_MODE_AFFINE:
+            records->mBg3.mFields.mBgCntLow2 = DISPLAY_BG23_DEFAULT_PRIORITY;
+            records->mBg3.mFields.mBgCntVal14 = 0;
+            records->mBg3.mFields.mBgCntMosaic = 0;
+            records->mBg3.mFields.mBgCntVal7Or13 = 0;
+            records->mBg3.mFields.mBgCntVal8 = 0;
+            records->mBg3.mFields.mBgCntVal2 = 0;
             break;
-        case 3:
-            a0->mUnk_30.mUnk_04.mUnk_00 = 2;
-            a0->mUnk_30.mUnk_04.mUnk_02 = 0;
-            a0->mUnk_30.mUnk_04.mUnk_04 = 0;
-            a0->mUnk_30.mUnk_04.mUnk_06 = 0;
-            a0->mUnk_30.mUnk_04.mUnk_08 = 0;
+        case BG23_MODE_AFFINE_NO_CHAR_BASE:
+            records->mBg3.mFields.mBgCntLow2 = DISPLAY_BG23_DEFAULT_PRIORITY;
+            records->mBg3.mFields.mBgCntMosaic = 0;
+            records->mBg3.mFields.mBgCntVal14 = 0;
+            records->mBg3.mFields.mBgCntVal7Or13 = 0;
+            records->mBg3.mFields.mBgCntVal8 = 0;
             break;
     }
-    a0->mUnk_40 = 0;
-    a0->mUnk_44 = 0;
+    records->mObjVRamModeChar = 0;
+    records->mObjVRamModeBmp = 0;
 }
 
-void func_02005690(struct Unk0200562c *a0, struct Unk02005e08 *a1) {
-    a0->mUnk_00 = *a1;
-    a0->mUnk_28 = 0;
-    func_02005718(&a0->mUnk_2c, a1->mUnk_08);
-    func_02005718(&a0->mUnk_78, a1->mUnk_0c);
-    a0->mUnk_74 = 0;
-    a0->mUnk_c4 = 0;
-    a0->mUnk_cc = 0;
-    a0->mUnk_d4 = 0;
-    a0->mUnk_d8 = 0;
-    a0->mUnk_dc = 0;
-    a0->mUnk_c0 = 0;
+void InitDisplaySettings(struct DisplaySettings *settings, struct DisplaySettingsDesc *desc) {
+    settings->mDesc = *desc;
+    settings->mFinishedFrames = 0;
+    InitDisplayBgRecords(&settings->mMainBgRecords, desc->mMainBgMode);
+    InitDisplayBgRecords(&settings->mSubBgRecords, desc->mSubBgMode);
+    settings->mG3xParams = NULL;
+    settings->mFrameStartTick = 0;
+    settings->mWaitEndTick = 0;
+    settings->mTimeBeforeWait = 0;
+    settings->mTimeSinceWaitEnd = 0;
+    settings->mTimeSinceFrameStart = 0;
+    settings->mUnk_c0 = 0;
 }
 
-struct Unk0200562c *func_0200562c(NNSFndHeapHandle a0, struct Unk02005e08 *a1) {
-    struct Unk0200562c *v1;
-    struct Unk020054dcB *v2;
+struct DisplaySettings *CreateDisplaySettings(NNSFndHeapHandle heap, struct DisplaySettingsDesc *desc) {
+    struct DisplaySettings *settings;
+    struct G3xParams *g3xParams;
 
-    v1 = func_020038a8(a0, 0xe0);
-    func_02005690(v1, a1);
-    if (v1->mUnk_00.mUnk_0a == 1) {
-        v2 = func_020038a8(a0, 8);
-        v2->mUnk_00 = 0x5000;
-        v2->mUnk_02 = 1;
-        v2->mUnk_03 = 1;
-        v1->mUnk_74 = v2;
+    settings = HeapAlloc(heap, 0xe0);
+    InitDisplaySettings(settings, desc);
+    if (settings->mDesc.mBg0As == 1) {
+        g3xParams = HeapAlloc(heap, 8);
+        g3xParams->mClearColor = DISPLAY_3D_CLEAR_COLOR;
+        g3xParams->mSortMode = 1;
+        g3xParams->mBufferMode = 1;
+        settings->mG3xParams = g3xParams;
     }
-    return v1;
+    return settings;
 }
 
-void func_020055fc(struct Unk02005718 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
-    a0->mUnk_00.mUnk_00 = a1;
-    a0->mUnk_00.mUnk_04 = a3;
-    a0->mUnk_00.mUnk_06 = a4;
-    a0->mUnk_00.mUnk_02 = a2;
-    a0->mUnk_00.mUnk_08 = a5;
-    a0->mUnk_00.mUnk_0a = a6;
-    a0->mUnk_00.mUnk_0c = a7;
+void SetBg0Record(struct DisplayBgRecords *records, s32 cntLow2, s32 cntMosaic, s32 cntVal14, s32 cntVal7, s32 cntVal8,
+                  s32 cntVal2, s32 cntVal13) {
+    records->mBg0.mBgCntLow2 = cntLow2;
+    records->mBg0.mBgCntVal14 = cntVal14;
+    records->mBg0.mBgCntVal7 = cntVal7;
+    records->mBg0.mBgCntMosaic = cntMosaic;
+    records->mBg0.mBgCntVal8 = cntVal8;
+    records->mBg0.mBgCntVal2 = cntVal2;
+    records->mBg0.mBgCntVal13 = cntVal13;
 }
 
-void func_020055cc(struct Unk02005718 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
-    a0->mUnk_10.mUnk_00 = a1;
-    a0->mUnk_10.mUnk_04 = a3;
-    a0->mUnk_10.mUnk_06 = a4;
-    a0->mUnk_10.mUnk_02 = a2;
-    a0->mUnk_10.mUnk_08 = a5;
-    a0->mUnk_10.mUnk_0a = a6;
-    a0->mUnk_10.mUnk_0c = a7;
+void SetBg1Record(struct DisplayBgRecords *records, s32 cntLow2, s32 cntMosaic, s32 cntVal14, s32 cntVal7, s32 cntVal8,
+                  s32 cntVal2, s32 cntVal13) {
+    records->mBg1.mBgCntLow2 = cntLow2;
+    records->mBg1.mBgCntVal14 = cntVal14;
+    records->mBg1.mBgCntVal7 = cntVal7;
+    records->mBg1.mBgCntMosaic = cntMosaic;
+    records->mBg1.mBgCntVal8 = cntVal8;
+    records->mBg1.mBgCntVal2 = cntVal2;
+    records->mBg1.mBgCntVal13 = cntVal13;
 }
 
-void func_020055a4(struct Unk02005718 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
-    a0->mUnk_20.mUnk_04.mUnk_00 = a1;
-    a0->mUnk_20.mUnk_04.mUnk_02 = a2;
-    a0->mUnk_20.mUnk_04.mUnk_04 = a3;
-    a0->mUnk_20.mUnk_04.mUnk_06 = a4;
-    a0->mUnk_20.mUnk_04.mUnk_08 = a5;
-    a0->mUnk_20.mUnk_04.mUnk_0a = a6;
+void SetBg2RecordParams(struct DisplayBgRecords *records, s32 cntLow2, s32 cntMosaic, s32 cntVal14, s32 cntVal7Or13,
+                        s32 cntVal8, s32 cntVal2) {
+    records->mBg2.mFields.mBgCntLow2 = cntLow2;
+    records->mBg2.mFields.mBgCntMosaic = cntMosaic;
+    records->mBg2.mFields.mBgCntVal14 = cntVal14;
+    records->mBg2.mFields.mBgCntVal7Or13 = cntVal7Or13;
+    records->mBg2.mFields.mBgCntVal8 = cntVal8;
+    records->mBg2.mFields.mBgCntVal2 = cntVal2;
 }
 
-void func_0200557c(struct Unk02005718 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
-    a0->mUnk_30.mUnk_04.mUnk_00 = a1;
-    a0->mUnk_30.mUnk_04.mUnk_02 = a2;
-    a0->mUnk_30.mUnk_04.mUnk_04 = a3;
-    a0->mUnk_30.mUnk_04.mUnk_06 = a4;
-    a0->mUnk_30.mUnk_04.mUnk_08 = a5;
-    a0->mUnk_30.mUnk_04.mUnk_0a = a6;
+void SetBg3RecordParams(struct DisplayBgRecords *records, s32 cntLow2, s32 cntMosaic, s32 cntVal14, s32 cntVal7Or13,
+                        s32 cntVal8, s32 cntVal2) {
+    records->mBg3.mFields.mBgCntLow2 = cntLow2;
+    records->mBg3.mFields.mBgCntMosaic = cntMosaic;
+    records->mBg3.mFields.mBgCntVal14 = cntVal14;
+    records->mBg3.mFields.mBgCntVal7Or13 = cntVal7Or13;
+    records->mBg3.mFields.mBgCntVal8 = cntVal8;
+    records->mBg3.mFields.mBgCntVal2 = cntVal2;
 }
 
-void func_02005554(struct Unk02005718 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    a0->mUnk_20.mUnk_00 = 4;
-    a0->mUnk_20.mUnk_04.mUnk_00 = a1;
-    a0->mUnk_20.mUnk_04.mUnk_02 = a2;
-    a0->mUnk_20.mUnk_04.mUnk_04 = a3;
-    a0->mUnk_20.mUnk_04.mUnk_06 = a4;
-    a0->mUnk_20.mUnk_04.mUnk_08 = a5;
+void SetBg2RecordMode4(struct DisplayBgRecords *records, s32 cntLow2, s32 cntMosaic, s32 cntVal14, s32 cntVal7Or13,
+                       s32 cntVal8) {
+    records->mBg2.mMode = BG23_MODE_256_BMP;
+    records->mBg2.mFields.mBgCntLow2 = cntLow2;
+    records->mBg2.mFields.mBgCntMosaic = cntMosaic;
+    records->mBg2.mFields.mBgCntVal14 = cntVal14;
+    records->mBg2.mFields.mBgCntVal7Or13 = cntVal7Or13;
+    records->mBg2.mFields.mBgCntVal8 = cntVal8;
 }
 
-void func_0200552c(struct Unk02005718 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    a0->mUnk_30.mUnk_00 = 4;
-    a0->mUnk_30.mUnk_04.mUnk_00 = a1;
-    a0->mUnk_30.mUnk_04.mUnk_02 = a2;
-    a0->mUnk_30.mUnk_04.mUnk_04 = a3;
-    a0->mUnk_30.mUnk_04.mUnk_06 = a4;
-    a0->mUnk_30.mUnk_04.mUnk_08 = a5;
+void SetBg3RecordMode4(struct DisplayBgRecords *records, s32 cntLow2, s32 cntMosaic, s32 cntVal14, s32 cntVal7Or13,
+                       s32 cntVal8) {
+    records->mBg3.mMode = BG23_MODE_256_BMP;
+    records->mBg3.mFields.mBgCntLow2 = cntLow2;
+    records->mBg3.mFields.mBgCntMosaic = cntMosaic;
+    records->mBg3.mFields.mBgCntVal14 = cntVal14;
+    records->mBg3.mFields.mBgCntVal7Or13 = cntVal7Or13;
+    records->mBg3.mFields.mBgCntVal8 = cntVal8;
 }
 
-void func_02005504(struct Unk02005718 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    a0->mUnk_30.mUnk_00 = 5;
-    a0->mUnk_30.mUnk_04.mUnk_00 = a1;
-    a0->mUnk_30.mUnk_04.mUnk_02 = a2;
-    a0->mUnk_30.mUnk_04.mUnk_04 = a3;
-    a0->mUnk_30.mUnk_04.mUnk_06 = a4;
-    a0->mUnk_30.mUnk_04.mUnk_08 = a5;
+void SetBg3RecordMode5(struct DisplayBgRecords *records, s32 cntLow2, s32 cntMosaic, s32 cntVal14, s32 cntVal7Or13,
+                       s32 cntVal8) {
+    records->mBg3.mMode = BG23_MODE_DC_BMP;
+    records->mBg3.mFields.mBgCntLow2 = cntLow2;
+    records->mBg3.mFields.mBgCntMosaic = cntMosaic;
+    records->mBg3.mFields.mBgCntVal14 = cntVal14;
+    records->mBg3.mFields.mBgCntVal7Or13 = cntVal7Or13;
+    records->mBg3.mFields.mBgCntVal8 = cntVal8;
 }
 
-void func_020054f8(struct Unk0200562c *a0, s32 a1) {
-    a0->mUnk_74->mUnk_00 = a1;
+void SetG3xClearColor(struct DisplaySettings *settings, s32 clearColor) {
+    settings->mG3xParams->mClearColor = clearColor;
 }
 
-void func_020054dc(struct Unk0200562c *a0, s32 a1, s32 a2) {
-    a0->mUnk_74->mUnk_02 = a1;
-    a0->mUnk_74->mUnk_03 = a2;
+void SetG3xSwapBits(struct DisplaySettings *settings, s32 sortMode, s32 bufferMode) {
+    settings->mG3xParams->mSortMode = sortMode;
+    settings->mG3xParams->mBufferMode = bufferMode;
 }
 
-void func_020054d4(struct Unk0200562c *a0, s32 a1) {
-    a0->mUnk_78.mUnk_44 = a1;
+void SetSubObjVRamModeBmp(struct DisplaySettings *settings, s32 value) {
+    settings->mSubBgRecords.mObjVRamModeBmp = value;
 }
 
-void func_020054cc(struct Unk0200562c *a0, s32 a1) {
-    a0->mUnk_2c.mUnk_40 = a1;
+void SetMainObjVRamModeChar(struct DisplaySettings *settings, s32 value) {
+    settings->mMainBgRecords.mObjVRamModeChar = value;
 }
 
-void func_020054c4(struct Unk0200562c *a0, s32 a1) {
-    a0->mUnk_78.mUnk_40 = a1;
+void SetSubObjVRamModeChar(struct DisplaySettings *settings, s32 value) {
+    settings->mSubBgRecords.mObjVRamModeChar = value;
 }
 
-void func_02004f00(struct Unk02004f00 *a0, s32 a1) {
-    s32 v1;
-    struct Unk02004f00B *v2;
-    s32 b8[4];
-    enum { func_02004f00_enum } v3;
+void ApplyBg2Cnt(struct Bg23Cnt *cnt, s32 isMainScreen) {
+    s32 mode;
+    struct Bg23CntFields *fields;
+    s32 matrix[4];
+    enum { func_02004f00_enum } screenBase;
 
-    b8[1] = 0;
-    b8[2] = 0;
-    b8[0] = 0x1000;
-    b8[3] = 0x1000;
-    v1 = a0->mUnk_00;
-    v2 = &a0->mUnk_04;
-    switch (v1) {
-        case 1:
-            if (a1 != 0) {
+    matrix[1] = 0;
+    matrix[2] = 0;
+    matrix[0] = 0x1000;
+    matrix[3] = 0x1000;
+    mode = cnt->mMode;
+    fields = &cnt->mFields;
+    switch (mode) {
+        case BG23_MODE_TEXT:
+            if (isMainScreen != 0) {
                 *(volatile s32 *) 0x4000018 = 0;
-                reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | v2->mUnk_00;
-                if (v2->mUnk_02 != 0) {
+                reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | fields->mBgCntLow2;
+                if (fields->mBgCntMosaic != 0) {
                     reg_G2_BG2CNT |= 0x40;
                 } else {
                     reg_G2_BG2CNT &= ~0x40;
                 }
-                reg_G2_BG2CNT = (v2->mUnk_04 << 0xe) | (reg_G2_BG2CNT & 0x43) | (v2->mUnk_06 << 7) |
-                                (v2->mUnk_08 << 8) | (v2->mUnk_0a << 2);
+                reg_G2_BG2CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2_BG2CNT & 0x43) | (fields->mBgCntVal7Or13 << 7) |
+                                (fields->mBgCntVal8 << 8) | (fields->mBgCntVal2 << 2);
                 return;
             }
             reg_G2S_DB_BG2OFS = 0;
-            reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | v2->mUnk_00;
-            if (v2->mUnk_02 != 0) {
+            reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | fields->mBgCntLow2;
+            if (fields->mBgCntMosaic != 0) {
                 reg_G2S_DB_BG2CNT |= 0x40;
             } else {
                 reg_G2S_DB_BG2CNT &= ~0x40;
             }
-            reg_G2S_DB_BG2CNT = (v2->mUnk_04 << 0xe) | (reg_G2S_DB_BG2CNT & 0x43) | (v2->mUnk_06 << 7) |
-                                (v2->mUnk_08 << 8) | (v2->mUnk_0a << 2);
+            reg_G2S_DB_BG2CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2S_DB_BG2CNT & 0x43) |
+                                (fields->mBgCntVal7Or13 << 7) | (fields->mBgCntVal8 << 8) | (fields->mBgCntVal2 << 2);
             return;
-        case 2:
-            if (a1 != 0) {
-                G2x_SetBGyAffine_(&reg_G2_BG2PA, b8, 0, 0, 0, 0);
-                reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | v2->mUnk_00;
-                if (v2->mUnk_02 != 0) {
+        case BG23_MODE_AFFINE:
+            if (isMainScreen != 0) {
+                G2x_SetBGyAffine_(&reg_G2_BG2PA, matrix, 0, 0, 0, 0);
+                reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | fields->mBgCntLow2;
+                if (fields->mBgCntMosaic != 0) {
                     reg_G2_BG2CNT |= 0x40;
                 } else {
                     reg_G2_BG2CNT &= ~0x40;
                 }
-                reg_G2_BG2CNT = (v2->mUnk_04 << 0xe) | (reg_G2_BG2CNT & 0x43) | (v2->mUnk_08 << 8) |
-                                (v2->mUnk_0a << 2) | (v2->mUnk_06 << 0xd);
+                reg_G2_BG2CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2_BG2CNT & 0x43) | (fields->mBgCntVal8 << 8) |
+                                (fields->mBgCntVal2 << 2) | (fields->mBgCntVal7Or13 << 0xd);
                 return;
             }
-            G2x_SetBGyAffine_(&reg_G2S_DB_BG2PA, b8, 0, 0, 0, 0);
-            reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | v2->mUnk_00;
-            if (v2->mUnk_02 != 0) {
+            G2x_SetBGyAffine_(&reg_G2S_DB_BG2PA, matrix, 0, 0, 0, 0);
+            reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | fields->mBgCntLow2;
+            if (fields->mBgCntMosaic != 0) {
                 reg_G2S_DB_BG2CNT |= 0x40;
             } else {
                 reg_G2S_DB_BG2CNT &= ~0x40;
             }
-            reg_G2S_DB_BG2CNT = (v2->mUnk_04 << 0xe) | (reg_G2S_DB_BG2CNT & 0x43) | (v2->mUnk_08 << 8) |
-                                (v2->mUnk_0a << 2) | (v2->mUnk_06 << 0xd);
+            reg_G2S_DB_BG2CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2S_DB_BG2CNT & 0x43) | (fields->mBgCntVal8 << 8) |
+                                (fields->mBgCntVal2 << 2) | (fields->mBgCntVal7Or13 << 0xd);
             return;
-        case 3:
-            if (a1 != 0) {
-                G2x_SetBGyAffine_(&reg_G2_BG2PA, b8, 0, 0, 0, 0);
-                reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | v2->mUnk_00;
-                if (v2->mUnk_02 != 0) {
+        case BG23_MODE_AFFINE_NO_CHAR_BASE:
+            if (isMainScreen != 0) {
+                G2x_SetBGyAffine_(&reg_G2_BG2PA, matrix, 0, 0, 0, 0);
+                reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | fields->mBgCntLow2;
+                if (fields->mBgCntMosaic != 0) {
                     reg_G2_BG2CNT |= 0x40;
                 } else {
                     reg_G2_BG2CNT &= ~0x40;
                 }
-                v3 = v2->mUnk_08;
-                reg_G2_BG2CNT = (v2->mUnk_04 << 0xe) | (reg_G2_BG2CNT & 0x43) | (v3 << 8) | (v2->mUnk_06 << 0xd);
+                screenBase = fields->mBgCntVal8;
+                reg_G2_BG2CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2_BG2CNT & 0x43) | (screenBase << 8) |
+                                (fields->mBgCntVal7Or13 << 0xd);
                 return;
             }
-            G2x_SetBGyAffine_(&reg_G2S_DB_BG2PA, b8, 0, 0, 0, 0);
-            reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | v2->mUnk_00;
-            if (v2->mUnk_02 != 0) {
+            G2x_SetBGyAffine_(&reg_G2S_DB_BG2PA, matrix, 0, 0, 0, 0);
+            reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | fields->mBgCntLow2;
+            if (fields->mBgCntMosaic != 0) {
                 reg_G2S_DB_BG2CNT |= 0x40;
             } else {
                 reg_G2S_DB_BG2CNT &= ~0x40;
             }
-            v3 = v2->mUnk_08;
-            reg_G2S_DB_BG2CNT = (v2->mUnk_04 << 0xe) | (reg_G2S_DB_BG2CNT & 0x43) | (v3 << 8) | (v2->mUnk_06 << 0xd);
+            screenBase = fields->mBgCntVal8;
+            reg_G2S_DB_BG2CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2S_DB_BG2CNT & 0x43) | (screenBase << 8) |
+                                (fields->mBgCntVal7Or13 << 0xd);
             return;
-        case 4:
-            if (a1 != 0) {
-                G2x_SetBGyAffine_(&reg_G2_BG2PA, b8, 0, 0, 0, 0);
-                reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | v2->mUnk_00;
-                if (v2->mUnk_02 != 0) {
+        case BG23_MODE_256_BMP:
+            if (isMainScreen != 0) {
+                G2x_SetBGyAffine_(&reg_G2_BG2PA, matrix, 0, 0, 0, 0);
+                reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | fields->mBgCntLow2;
+                if (fields->mBgCntMosaic != 0) {
                     reg_G2_BG2CNT |= 0x40;
                 } else {
                     reg_G2_BG2CNT &= ~0x40;
                 }
-                v3 = v2->mUnk_08;
-                reg_G2_BG2CNT = (v2->mUnk_04 << 0xe) | (reg_G2_BG2CNT & 0x43) | 0x80 | (v3 << 8) | (v2->mUnk_06 << 0xd);
+                screenBase = fields->mBgCntVal8;
+                reg_G2_BG2CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2_BG2CNT & 0x43) | 0x80 | (screenBase << 8) |
+                                (fields->mBgCntVal7Or13 << 0xd);
                 return;
             }
-            G2x_SetBGyAffine_(&reg_G2S_DB_BG2PA, b8, 0, 0, 0, 0);
-            reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | v2->mUnk_00;
-            if (v2->mUnk_02 != 0) {
+            G2x_SetBGyAffine_(&reg_G2S_DB_BG2PA, matrix, 0, 0, 0, 0);
+            reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | fields->mBgCntLow2;
+            if (fields->mBgCntMosaic != 0) {
                 reg_G2S_DB_BG2CNT |= 0x40;
             } else {
                 reg_G2S_DB_BG2CNT &= ~0x40;
             }
-            v3 = v2->mUnk_08;
-            reg_G2S_DB_BG2CNT =
-                (v2->mUnk_04 << 0xe) | (reg_G2S_DB_BG2CNT & 0x43) | 0x80 | (v3 << 8) | (v2->mUnk_06 << 0xd);
+            screenBase = fields->mBgCntVal8;
+            reg_G2S_DB_BG2CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2S_DB_BG2CNT & 0x43) | 0x80 | (screenBase << 8) |
+                                (fields->mBgCntVal7Or13 << 0xd);
             return;
-        case 5:
-            if (a1 != 0) {
-                G2x_SetBGyAffine_(&reg_G2_BG2PA, b8, 0, 0, 0, 0);
-                reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | v2->mUnk_00;
-                if (v2->mUnk_02 != 0) {
+        case BG23_MODE_DC_BMP:
+            if (isMainScreen != 0) {
+                G2x_SetBGyAffine_(&reg_G2_BG2PA, matrix, 0, 0, 0, 0);
+                reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | fields->mBgCntLow2;
+                if (fields->mBgCntMosaic != 0) {
                     reg_G2_BG2CNT |= 0x40;
                 } else {
                     reg_G2_BG2CNT &= ~0x40;
                 }
-                v3 = v2->mUnk_08;
-                reg_G2_BG2CNT = (v2->mUnk_04 << 0xe) | (reg_G2_BG2CNT & 0x43) | 0x84 | (v3 << 8) | (v2->mUnk_06 << 0xd);
+                screenBase = fields->mBgCntVal8;
+                reg_G2_BG2CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2_BG2CNT & 0x43) | 0x84 | (screenBase << 8) |
+                                (fields->mBgCntVal7Or13 << 0xd);
                 return;
             }
-            G2x_SetBGyAffine_(&reg_G2S_DB_BG2PA, b8, 0, 0, 0, 0);
-            reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | v2->mUnk_00;
-            if (v2->mUnk_02 != 0) {
+            G2x_SetBGyAffine_(&reg_G2S_DB_BG2PA, matrix, 0, 0, 0, 0);
+            reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | fields->mBgCntLow2;
+            if (fields->mBgCntMosaic != 0) {
                 reg_G2S_DB_BG2CNT |= 0x40;
             } else {
                 reg_G2S_DB_BG2CNT &= ~0x40;
             }
-            v3 = v2->mUnk_08;
-            reg_G2S_DB_BG2CNT =
-                (v2->mUnk_04 << 0xe) | (reg_G2S_DB_BG2CNT & 0x43) | 0x84 | (v3 << 8) | (v2->mUnk_06 << 0xd);
+            screenBase = fields->mBgCntVal8;
+            reg_G2S_DB_BG2CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2S_DB_BG2CNT & 0x43) | 0x84 | (screenBase << 8) |
+                                (fields->mBgCntVal7Or13 << 0xd);
             return;
         case 0:
         default:
@@ -689,94 +718,98 @@ void func_02004f00(struct Unk02004f00 *a0, s32 a1) {
     }
 }
 
-static inline void func_0200493c_inline(vu16 *a0, struct Unk02004f00B *a1) {
-    *a0 = (*a0 & ~3) | a1->mUnk_00;
-    if (a1->mUnk_02 != 0) {
-        *a0 = *a0 | 0x40;
+static inline void SetBg3PriorityAndMosaic(vu16 *cntReg, struct Bg23CntFields *fields) {
+    *cntReg = (*cntReg & ~3) | fields->mBgCntLow2;
+    if (fields->mBgCntMosaic != 0) {
+        *cntReg = *cntReg | 0x40;
     } else {
-        *a0 = *a0 & ~0x40;
+        *cntReg = *cntReg & ~0x40;
     }
 }
 
-void func_0200493c(struct Unk02004f00 *a0, s32 a1) {
-    s32 v1;
-    struct Unk02004f00B *v2;
-    s32 b8[4];
-    enum { func_0200493c_enum } v3;
+void ApplyBg3Cnt(struct Bg23Cnt *cnt, s32 isMainScreen) {
+    s32 mode;
+    struct Bg23CntFields *fields;
+    s32 matrix[4];
+    enum { func_0200493c_enum } screenBase;
 
-    b8[1] = 0;
-    b8[2] = 0;
-    b8[0] = 0x1000;
-    b8[3] = 0x1000;
-    v1 = a0->mUnk_00;
-    v2 = &a0->mUnk_04;
-    switch (v1) {
-        case 1:
-            if (a1 != 0) {
+    matrix[1] = 0;
+    matrix[2] = 0;
+    matrix[0] = 0x1000;
+    matrix[3] = 0x1000;
+    mode = cnt->mMode;
+    fields = &cnt->mFields;
+    switch (mode) {
+        case BG23_MODE_TEXT:
+            if (isMainScreen != 0) {
                 *(volatile s32 *) 0x400001c = 0;
-                func_0200493c_inline(&reg_G2_BG3CNT, v2);
-                reg_G2_BG3CNT = (v2->mUnk_04 << 0xe) | (reg_G2_BG3CNT & 0x43) | (v2->mUnk_06 << 7) |
-                                (v2->mUnk_08 << 8) | (v2->mUnk_0a << 2);
+                SetBg3PriorityAndMosaic(&reg_G2_BG3CNT, fields);
+                reg_G2_BG3CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2_BG3CNT & 0x43) | (fields->mBgCntVal7Or13 << 7) |
+                                (fields->mBgCntVal8 << 8) | (fields->mBgCntVal2 << 2);
                 return;
             }
             *(volatile s32 *) 0x400101c = 0;
-            func_0200493c_inline(&reg_G2S_DB_BG3CNT, v2);
-            reg_G2S_DB_BG3CNT = (v2->mUnk_04 << 0xe) | (reg_G2S_DB_BG3CNT & 0x43) | (v2->mUnk_06 << 7) |
-                                (v2->mUnk_08 << 8) | (v2->mUnk_0a << 2);
+            SetBg3PriorityAndMosaic(&reg_G2S_DB_BG3CNT, fields);
+            reg_G2S_DB_BG3CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2S_DB_BG3CNT & 0x43) |
+                                (fields->mBgCntVal7Or13 << 7) | (fields->mBgCntVal8 << 8) | (fields->mBgCntVal2 << 2);
             return;
-        case 2:
-            if (a1 != 0) {
-                G2x_SetBGyAffine_(&reg_G2_BG3PA, b8, 0, 0, 0, 0);
-                func_0200493c_inline(&reg_G2_BG3CNT, v2);
-                reg_G2_BG3CNT = (v2->mUnk_04 << 0xe) | (reg_G2_BG3CNT & 0x43) | (v2->mUnk_08 << 8) |
-                                (v2->mUnk_0a << 2) | (v2->mUnk_06 << 0xd);
+        case BG23_MODE_AFFINE:
+            if (isMainScreen != 0) {
+                G2x_SetBGyAffine_(&reg_G2_BG3PA, matrix, 0, 0, 0, 0);
+                SetBg3PriorityAndMosaic(&reg_G2_BG3CNT, fields);
+                reg_G2_BG3CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2_BG3CNT & 0x43) | (fields->mBgCntVal8 << 8) |
+                                (fields->mBgCntVal2 << 2) | (fields->mBgCntVal7Or13 << 0xd);
                 return;
             }
-            G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, b8, 0, 0, 0, 0);
-            func_0200493c_inline(&reg_G2S_DB_BG3CNT, v2);
-            reg_G2S_DB_BG3CNT = (v2->mUnk_04 << 0xe) | (reg_G2S_DB_BG3CNT & 0x43) | (v2->mUnk_08 << 8) |
-                                (v2->mUnk_0a << 2) | (v2->mUnk_06 << 0xd);
+            G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, matrix, 0, 0, 0, 0);
+            SetBg3PriorityAndMosaic(&reg_G2S_DB_BG3CNT, fields);
+            reg_G2S_DB_BG3CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2S_DB_BG3CNT & 0x43) | (fields->mBgCntVal8 << 8) |
+                                (fields->mBgCntVal2 << 2) | (fields->mBgCntVal7Or13 << 0xd);
             return;
-        case 3:
-            if (a1 != 0) {
-                G2x_SetBGyAffine_(&reg_G2_BG3PA, b8, 0, 0, 0, 0);
-                func_0200493c_inline(&reg_G2_BG3CNT, v2);
-                v3 = v2->mUnk_08;
-                reg_G2_BG3CNT = (v2->mUnk_04 << 0xe) | (reg_G2_BG3CNT & 0x43) | (v3 << 8) | (v2->mUnk_06 << 0xd);
+        case BG23_MODE_AFFINE_NO_CHAR_BASE:
+            if (isMainScreen != 0) {
+                G2x_SetBGyAffine_(&reg_G2_BG3PA, matrix, 0, 0, 0, 0);
+                SetBg3PriorityAndMosaic(&reg_G2_BG3CNT, fields);
+                screenBase = fields->mBgCntVal8;
+                reg_G2_BG3CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2_BG3CNT & 0x43) | (screenBase << 8) |
+                                (fields->mBgCntVal7Or13 << 0xd);
                 return;
             }
-            G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, b8, 0, 0, 0, 0);
-            func_0200493c_inline(&reg_G2S_DB_BG3CNT, v2);
-            v3 = v2->mUnk_08;
-            reg_G2S_DB_BG3CNT = (v2->mUnk_04 << 0xe) | (reg_G2S_DB_BG3CNT & 0x43) | (v3 << 8) | (v2->mUnk_06 << 0xd);
+            G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, matrix, 0, 0, 0, 0);
+            SetBg3PriorityAndMosaic(&reg_G2S_DB_BG3CNT, fields);
+            screenBase = fields->mBgCntVal8;
+            reg_G2S_DB_BG3CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2S_DB_BG3CNT & 0x43) | (screenBase << 8) |
+                                (fields->mBgCntVal7Or13 << 0xd);
             return;
-        case 4:
-            if (a1 != 0) {
-                G2x_SetBGyAffine_(&reg_G2_BG3PA, b8, 0, 0, 0, 0);
-                func_0200493c_inline(&reg_G2_BG3CNT, v2);
-                v3 = v2->mUnk_08;
-                reg_G2_BG3CNT = (v2->mUnk_04 << 0xe) | (reg_G2_BG3CNT & 0x43) | 0x80 | (v3 << 8) | (v2->mUnk_06 << 0xd);
+        case BG23_MODE_256_BMP:
+            if (isMainScreen != 0) {
+                G2x_SetBGyAffine_(&reg_G2_BG3PA, matrix, 0, 0, 0, 0);
+                SetBg3PriorityAndMosaic(&reg_G2_BG3CNT, fields);
+                screenBase = fields->mBgCntVal8;
+                reg_G2_BG3CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2_BG3CNT & 0x43) | 0x80 | (screenBase << 8) |
+                                (fields->mBgCntVal7Or13 << 0xd);
                 return;
             }
-            G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, b8, 0, 0, 0, 0);
-            func_0200493c_inline(&reg_G2S_DB_BG3CNT, v2);
-            v3 = v2->mUnk_08;
-            reg_G2S_DB_BG3CNT =
-                (v2->mUnk_04 << 0xe) | (reg_G2S_DB_BG3CNT & 0x43) | 0x80 | (v3 << 8) | (v2->mUnk_06 << 0xd);
+            G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, matrix, 0, 0, 0, 0);
+            SetBg3PriorityAndMosaic(&reg_G2S_DB_BG3CNT, fields);
+            screenBase = fields->mBgCntVal8;
+            reg_G2S_DB_BG3CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2S_DB_BG3CNT & 0x43) | 0x80 | (screenBase << 8) |
+                                (fields->mBgCntVal7Or13 << 0xd);
             return;
-        case 5:
-            if (a1 != 0) {
-                G2x_SetBGyAffine_(&reg_G2_BG3PA, b8, 0, 0, 0, 0);
-                func_0200493c_inline(&reg_G2_BG3CNT, v2);
-                v3 = v2->mUnk_08;
-                reg_G2_BG3CNT = (v2->mUnk_04 << 0xe) | (reg_G2_BG3CNT & 0x43) | 0x84 | (v3 << 8) | (v2->mUnk_06 << 0xd);
+        case BG23_MODE_DC_BMP:
+            if (isMainScreen != 0) {
+                G2x_SetBGyAffine_(&reg_G2_BG3PA, matrix, 0, 0, 0, 0);
+                SetBg3PriorityAndMosaic(&reg_G2_BG3CNT, fields);
+                screenBase = fields->mBgCntVal8;
+                reg_G2_BG3CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2_BG3CNT & 0x43) | 0x84 | (screenBase << 8) |
+                                (fields->mBgCntVal7Or13 << 0xd);
                 return;
             }
-            G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, b8, 0, 0, 0, 0);
-            func_0200493c_inline(&reg_G2S_DB_BG3CNT, v2);
-            v3 = v2->mUnk_08;
-            reg_G2S_DB_BG3CNT =
-                (v2->mUnk_04 << 0xe) | (reg_G2S_DB_BG3CNT & 0x43) | 0x84 | (v3 << 8) | (v2->mUnk_06 << 0xd);
+            G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, matrix, 0, 0, 0, 0);
+            SetBg3PriorityAndMosaic(&reg_G2S_DB_BG3CNT, fields);
+            screenBase = fields->mBgCntVal8;
+            reg_G2S_DB_BG3CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2S_DB_BG3CNT & 0x43) | 0x84 | (screenBase << 8) |
+                                (fields->mBgCntVal7Or13 << 0xd);
             return;
         case 0:
         default:
@@ -784,133 +817,136 @@ void func_0200493c(struct Unk02004f00 *a0, s32 a1) {
     }
 }
 
-static inline void func_020042d8_inline(s32 a0, void *a1, s32 a2) {
-    volatile s32 b0;
+static inline void DisplayFillMemoryFast(s32 fillValue, void *destination, s32 size) {
+    volatile s32 fillValueCopy;
 
-    b0 = a0;
-    MIi_CpuClearFast(b0, a1, a2);
+    fillValueCopy = fillValue;
+    MIi_CpuClearFast(fillValueCopy, destination, size);
 }
 
-static inline void func_020042d8_inline2(void) {
-    func_020042d8_inline(0, (void *) HW_LCDC_VRAM_A, 0xa4000);
+static inline void ClearLcdcVram(void) {
+    DisplayFillMemoryFast(0, (void *) HW_LCDC_VRAM_A, 0xa4000);
 }
 
-static inline void func_020042d8_inline3(void) {
-    func_020042d8_inline(0, (void *) HW_BG_PLTT, 0x400);
-    func_020042d8_inline(0, (void *) HW_DB_BG_PLTT, 0x400);
+static inline void ClearBgPalettes(void) {
+    DisplayFillMemoryFast(0, (void *) HW_BG_PLTT, 0x400);
+    DisplayFillMemoryFast(0, (void *) HW_DB_BG_PLTT, 0x400);
 }
 
 enum func_020042d8_inline4_enum { func_020042d8_inline4_enum_0, func_020042d8_inline4_enum_1 };
 
-static inline void func_020042d8_inline4(vu16 *a0, enum func_020042d8_inline4_enum a1,
-                                         enum func_020042d8_inline4_enum a2, enum func_020042d8_inline4_enum a3,
-                                         enum func_020042d8_inline4_enum a4, enum func_020042d8_inline4_enum a5) {
-    *a0 = (u16) ((*a0 & 0x43) | (a1 << 0xe) | (a2 << 7) | (a3 << 8) | (a4 << 2) | (a5 << 0xd));
+static inline void SetBg01Control(vu16 *cntReg, enum func_020042d8_inline4_enum cntVal14,
+                                  enum func_020042d8_inline4_enum colorMode, enum func_020042d8_inline4_enum screenBase,
+                                  enum func_020042d8_inline4_enum charBase,
+                                  enum func_020042d8_inline4_enum overflowMode) {
+    *cntReg = (u16) ((*cntReg & 0x43) | (cntVal14 << 0xe) | (colorMode << 7) | (screenBase << 8) | (charBase << 2) |
+                     (overflowMode << 0xd));
 }
 
-static inline void func_020042d8_inline5(enum func_020042d8_inline4_enum a0, enum func_020042d8_inline4_enum a1) {
-    reg_G3_SWAP_BUFFERS = (a1 << 1) | a0;
+static inline void SetSwapBufferBits(enum func_020042d8_inline4_enum sortMode,
+                                     enum func_020042d8_inline4_enum bufferMode) {
+    reg_G3_SWAP_BUFFERS = (bufferMode << 1) | sortMode;
 }
 
-static inline void func_020042d8_inline6(vu32 *a0, enum func_020042d8_inline4_enum a1) {
-    *a0 = (*a0 & 0xffcfffef) | a1;
+static inline void SetDispcntObjVRamModeChar(vu32 *reg, enum func_020042d8_inline4_enum bits) {
+    *reg = (*reg & 0xffcfffef) | bits;
 }
 
-static inline void func_020042d8_inline7(vu32 *a0, enum func_020042d8_inline4_enum a1) {
-    *a0 = (*a0 & 0xffbfff9f) | a1;
+static inline void SetDisplayObjVramModeBmp(vu32 *reg, enum func_020042d8_inline4_enum bits) {
+    *reg = (*reg & 0xffbfff9f) | bits;
 }
 
-static inline void func_020042d8_inline8(vu32 *a0, enum func_020042d8_inline4_enum a1) {
-    *a0 = (*a0 & ~0x60) | a1;
+static inline void SetSubDisplayObjVramModeBmp(vu32 *reg, enum func_020042d8_inline4_enum bits) {
+    *reg = (*reg & ~0x60) | bits;
 }
 
-s32 func_020042d8(struct Unk0200562c *a0) {
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    struct Unk020054dcB *v19;
-    s32 v20;
-    struct Unk020042d8Z *v21;
-    struct Unk020042d8Z *v22;
-    struct Unk020042d8Z *v23;
-    struct Unk020042d8Z *v24;
-    s32 v25;
+s32 InitDisplayFromSettings(struct DisplaySettings *settings) {
+    s32 bankForBG;
+    s32 bankForOBJ;
+    s32 bankForBGExtPltt;
+    s32 bankForOBJExtPltt;
+    s32 bankForTex;
+    s32 bankForTexPltt;
+    s32 bankForClearImage;
+    s32 bankForSubBG;
+    s32 bankForSubOBJ;
+    s32 bankForSubBGExtPltt;
+    s32 bankForSubOBJExtPltt;
+    s32 bankForARM7;
+    s32 bankForLCDC;
+    struct G3xParams *g3xParams;
+    s32 clearColor;
+    struct Bg01Cnt *mainBg0;
+    struct Bg01Cnt *subBg0;
+    struct Bg01Cnt *mainBg1;
+    struct Bg01Cnt *subBg1;
+    s32 powerControl;
 
-    data_0214cd98 = a0;
+    gDisplaySettings = settings;
     GX_SetBankForLCDC(0x1ff);
-    func_020042d8_inline2();
+    ClearLcdcVram();
     GX_DisableBankForLCDC();
-    func_020042d8_inline(0xc0, (void *) HW_OAM, 0x400);
-    func_020042d8_inline(0xc0, (void *) HW_DB_OAM, 0x400);
-    func_020042d8_inline3();
-    func_02005fc0();
-    v6 = data_0214cd98->mUnk_00.mUnk_0e;
-    if (v6 != 0) {
-        GX_SetBankForBG(v6);
+    DisplayFillMemoryFast(0xc0, (void *) HW_OAM, 0x400);
+    DisplayFillMemoryFast(0xc0, (void *) HW_DB_OAM, 0x400);
+    ClearBgPalettes();
+    DisableDebugText();
+    bankForBG = gDisplaySettings->mDesc.mBankForBG;
+    if (bankForBG != 0) {
+        GX_SetBankForBG(bankForBG);
     }
-    v7 = data_0214cd98->mUnk_00.mUnk_10;
-    if (v7 != 0) {
-        GX_SetBankForOBJ(v7);
+    bankForOBJ = gDisplaySettings->mDesc.mBankForOBJ;
+    if (bankForOBJ != 0) {
+        GX_SetBankForOBJ(bankForOBJ);
     }
-    v8 = data_0214cd98->mUnk_00.mUnk_12;
-    if (v8 != 0) {
-        GX_SetBankForBGExtPltt(v8);
+    bankForBGExtPltt = gDisplaySettings->mDesc.mBankForBGExtPltt;
+    if (bankForBGExtPltt != 0) {
+        GX_SetBankForBGExtPltt(bankForBGExtPltt);
     }
-    v9 = data_0214cd98->mUnk_00.mUnk_14;
-    if (v9 != 0) {
-        GX_SetBankForOBJExtPltt(v9);
+    bankForOBJExtPltt = gDisplaySettings->mDesc.mBankForOBJExtPltt;
+    if (bankForOBJExtPltt != 0) {
+        GX_SetBankForOBJExtPltt(bankForOBJExtPltt);
     }
-    v10 = data_0214cd98->mUnk_00.mUnk_16;
-    if (v10 != 0) {
-        GX_SetBankForTex(v10);
+    bankForTex = gDisplaySettings->mDesc.mBankForTex;
+    if (bankForTex != 0) {
+        GX_SetBankForTex(bankForTex);
     }
-    v11 = data_0214cd98->mUnk_00.mUnk_18;
-    if (v11 != 0) {
-        GX_SetBankForTexPltt(v11);
+    bankForTexPltt = gDisplaySettings->mDesc.mBankForTexPltt;
+    if (bankForTexPltt != 0) {
+        GX_SetBankForTexPltt(bankForTexPltt);
     }
-    v12 = data_0214cd98->mUnk_00.mUnk_1a;
-    if (v12 != 0) {
-        GX_SetBankForClearImage(v12);
+    bankForClearImage = gDisplaySettings->mDesc.mBankForClearImage;
+    if (bankForClearImage != 0) {
+        GX_SetBankForClearImage(bankForClearImage);
     }
-    v13 = data_0214cd98->mUnk_00.mUnk_1c;
-    if (v13 != 0) {
-        GX_SetBankForSubBG(v13);
+    bankForSubBG = gDisplaySettings->mDesc.mBankForSubBG;
+    if (bankForSubBG != 0) {
+        GX_SetBankForSubBG(bankForSubBG);
     }
-    v14 = data_0214cd98->mUnk_00.mUnk_1e;
-    if (v14 != 0) {
-        GX_SetBankForSubOBJ(v14);
+    bankForSubOBJ = gDisplaySettings->mDesc.mBankForSubOBJ;
+    if (bankForSubOBJ != 0) {
+        GX_SetBankForSubOBJ(bankForSubOBJ);
     }
-    v15 = data_0214cd98->mUnk_00.mUnk_20;
-    if (v15 != 0) {
-        GX_SetBankForSubBGExtPltt(v15);
+    bankForSubBGExtPltt = gDisplaySettings->mDesc.mBankForSubBGExtPltt;
+    if (bankForSubBGExtPltt != 0) {
+        GX_SetBankForSubBGExtPltt(bankForSubBGExtPltt);
     }
-    v16 = data_0214cd98->mUnk_00.mUnk_22;
-    if (v16 != 0) {
-        GX_SetBankForSubOBJExtPltt(v16);
+    bankForSubOBJExtPltt = gDisplaySettings->mDesc.mBankForSubOBJExtPltt;
+    if (bankForSubOBJExtPltt != 0) {
+        GX_SetBankForSubOBJExtPltt(bankForSubOBJExtPltt);
     }
-    v17 = data_0214cd98->mUnk_00.mUnk_24;
-    if (v17 != 0) {
-        GX_SetBankForARM7(v17);
+    bankForARM7 = gDisplaySettings->mDesc.mBankForARM7;
+    if (bankForARM7 != 0) {
+        GX_SetBankForARM7(bankForARM7);
     }
-    v18 = data_0214cd98->mUnk_00.mUnk_26;
-    if (v18 != 0) {
-        GX_SetBankForLCDC(v18);
+    bankForLCDC = gDisplaySettings->mDesc.mBankForLCDC;
+    if (bankForLCDC != 0) {
+        GX_SetBankForLCDC(bankForLCDC);
     }
-    GX_SetGraphicsMode(a0->mUnk_00.mUnk_06, a0->mUnk_00.mUnk_08, a0->mUnk_00.mUnk_0a);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (a0->mUnk_00.mUnk_02 << 8);
-    GXS_SetGraphicsMode(a0->mUnk_00.mUnk_0c);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (a0->mUnk_00.mUnk_04 << 8);
-    if (a0->mUnk_00.mUnk_0a == 1) {
+    GX_SetGraphicsMode(settings->mDesc.mDispMode, settings->mDesc.mMainBgMode, settings->mDesc.mBg0As);
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (settings->mDesc.mMainDisplayMask << 8);
+    GXS_SetGraphicsMode(settings->mDesc.mSubBgMode);
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (settings->mDesc.mSubDisplayMask << 8);
+    if (settings->mDesc.mBg0As == 1) {
         NNS_G3dInit();
         reg_G3X_DISP3DCNT &= 0xffffcffd;
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 0x10;
@@ -918,86 +954,90 @@ s32 func_020042d8(struct Unk0200562c *a0) {
         reg_G3X_ALPHA_TEST_REF = 0;
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
         reg_G2_BLDCNT = 0;
-        v19 = a0->mUnk_74;
-        func_020042d8_inline5(v19->mUnk_02, v19->mUnk_03);
-        v20 = a0->mUnk_74->mUnk_00;
-        G3X_SetClearColor((u16) (v20 & 0x7fff), (u8) ((v20 & 0x8000) >> 0xf), 0x7fff, 0x3f, 0);
+        g3xParams = settings->mG3xParams;
+        SetSwapBufferBits(g3xParams->mSortMode, g3xParams->mBufferMode);
+        clearColor = settings->mG3xParams->mClearColor;
+        G3X_SetClearColor((u16) (clearColor & 0x7fff), (u8) ((clearColor & 0x8000) >> 0xf), 0x7fff, 0x3f, 0);
     }
-    if ((a0->mUnk_00.mUnk_02 & 1) != 0) {
-        v21 = &a0->mUnk_2c.mUnk_00;
-        reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | a0->mUnk_2c.mUnk_00.mUnk_00;
-        if (v21->mUnk_02 != 0) {
+    if ((settings->mDesc.mMainDisplayMask & 1) != 0) {
+        mainBg0 = &settings->mMainBgRecords.mBg0;
+        reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | settings->mMainBgRecords.mBg0.mBgCntLow2;
+        if (mainBg0->mBgCntMosaic != 0) {
             reg_G2_BG0CNT |= 0x40;
         } else {
             reg_G2_BG0CNT &= ~0x40;
         }
-        if (a0->mUnk_00.mUnk_0a == 1) {
+        if (settings->mDesc.mBg0As == 1) {
             G2Bg0OfsWrite(0);
         } else {
             reg_G2_BG0OFS = 0;
-            func_020042d8_inline4(&reg_G2_BG0CNT, v21->mUnk_04, v21->mUnk_06, v21->mUnk_08, v21->mUnk_0a, v21->mUnk_0c);
+            SetBg01Control(&reg_G2_BG0CNT, mainBg0->mBgCntVal14, mainBg0->mBgCntVal7, mainBg0->mBgCntVal8,
+                           mainBg0->mBgCntVal2, mainBg0->mBgCntVal13);
         }
     }
-    if ((a0->mUnk_00.mUnk_04 & 1) != 0) {
+    if ((settings->mDesc.mSubDisplayMask & 1) != 0) {
         reg_G2S_DB_BG0OFS = 0;
-        v22 = &a0->mUnk_78.mUnk_00;
-        reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | a0->mUnk_78.mUnk_00.mUnk_00;
-        if (v22->mUnk_02 != 0) {
+        subBg0 = &settings->mSubBgRecords.mBg0;
+        reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | settings->mSubBgRecords.mBg0.mBgCntLow2;
+        if (subBg0->mBgCntMosaic != 0) {
             reg_G2S_DB_BG0CNT |= 0x40;
         } else {
             reg_G2S_DB_BG0CNT &= ~0x40;
         }
-        func_020042d8_inline4(&reg_G2S_DB_BG0CNT, v22->mUnk_04, v22->mUnk_06, v22->mUnk_08, v22->mUnk_0a, v22->mUnk_0c);
+        SetBg01Control(&reg_G2S_DB_BG0CNT, subBg0->mBgCntVal14, subBg0->mBgCntVal7, subBg0->mBgCntVal8,
+                       subBg0->mBgCntVal2, subBg0->mBgCntVal13);
     }
-    if ((a0->mUnk_00.mUnk_02 & 2) != 0) {
+    if ((settings->mDesc.mMainDisplayMask & 2) != 0) {
         reg_G2_BG1OFS = 0;
-        v23 = &a0->mUnk_2c.mUnk_10;
-        reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | a0->mUnk_2c.mUnk_10.mUnk_00;
-        if (v23->mUnk_02 != 0) {
+        mainBg1 = &settings->mMainBgRecords.mBg1;
+        reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | settings->mMainBgRecords.mBg1.mBgCntLow2;
+        if (mainBg1->mBgCntMosaic != 0) {
             reg_G2_BG1CNT |= 0x40;
         } else {
             reg_G2_BG1CNT &= ~0x40;
         }
-        func_020042d8_inline4(&reg_G2_BG1CNT, v23->mUnk_04, v23->mUnk_06, v23->mUnk_08, v23->mUnk_0a, v23->mUnk_0c);
+        SetBg01Control(&reg_G2_BG1CNT, mainBg1->mBgCntVal14, mainBg1->mBgCntVal7, mainBg1->mBgCntVal8,
+                       mainBg1->mBgCntVal2, mainBg1->mBgCntVal13);
     }
-    if ((a0->mUnk_00.mUnk_04 & 2) != 0) {
+    if ((settings->mDesc.mSubDisplayMask & 2) != 0) {
         reg_G2S_DB_BG1OFS = 0;
-        v24 = &a0->mUnk_78.mUnk_10;
-        reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | a0->mUnk_78.mUnk_10.mUnk_00;
-        if (v24->mUnk_02 != 0) {
+        subBg1 = &settings->mSubBgRecords.mBg1;
+        reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | settings->mSubBgRecords.mBg1.mBgCntLow2;
+        if (subBg1->mBgCntMosaic != 0) {
             reg_G2S_DB_BG1CNT |= 0x40;
         } else {
             reg_G2S_DB_BG1CNT &= ~0x40;
         }
-        func_020042d8_inline4(&reg_G2S_DB_BG1CNT, v24->mUnk_04, v24->mUnk_06, v24->mUnk_08, v24->mUnk_0a, v24->mUnk_0c);
+        SetBg01Control(&reg_G2S_DB_BG1CNT, subBg1->mBgCntVal14, subBg1->mBgCntVal7, subBg1->mBgCntVal8,
+                       subBg1->mBgCntVal2, subBg1->mBgCntVal13);
     }
-    if ((a0->mUnk_00.mUnk_02 & 4) != 0) {
-        func_02004f00(&a0->mUnk_2c.mUnk_20, 1);
+    if ((settings->mDesc.mMainDisplayMask & 4) != 0) {
+        ApplyBg2Cnt(&settings->mMainBgRecords.mBg2, 1);
     }
-    if ((a0->mUnk_00.mUnk_04 & 4) != 0) {
-        func_02004f00(&a0->mUnk_78.mUnk_20, 0);
+    if ((settings->mDesc.mSubDisplayMask & 4) != 0) {
+        ApplyBg2Cnt(&settings->mSubBgRecords.mBg2, 0);
     }
-    if ((a0->mUnk_00.mUnk_02 & 8) != 0) {
-        func_0200493c(&a0->mUnk_2c.mUnk_30, 1);
+    if ((settings->mDesc.mMainDisplayMask & 8) != 0) {
+        ApplyBg3Cnt(&settings->mMainBgRecords.mBg3, 1);
     }
-    if ((a0->mUnk_00.mUnk_04 & 8) != 0) {
-        func_0200493c(&a0->mUnk_78.mUnk_30, 0);
+    if ((settings->mDesc.mSubDisplayMask & 8) != 0) {
+        ApplyBg3Cnt(&settings->mSubBgRecords.mBg3, 0);
     }
-    if ((a0->mUnk_00.mUnk_02 & 0x10) != 0) {
-        func_020042d8_inline6(&reg_GX_DISPCNT, a0->mUnk_2c.mUnk_40);
-        func_020042d8_inline7(&reg_GX_DISPCNT, a0->mUnk_2c.mUnk_44);
+    if ((settings->mDesc.mMainDisplayMask & 0x10) != 0) {
+        SetDispcntObjVRamModeChar(&reg_GX_DISPCNT, settings->mMainBgRecords.mObjVRamModeChar);
+        SetDisplayObjVramModeBmp(&reg_GX_DISPCNT, settings->mMainBgRecords.mObjVRamModeBmp);
     }
-    if ((a0->mUnk_00.mUnk_04 & 0x10) != 0) {
-        func_020042d8_inline6(&reg_GXS_DB_DISPCNT, a0->mUnk_78.mUnk_40);
-        func_020042d8_inline8(&reg_GXS_DB_DISPCNT, a0->mUnk_78.mUnk_44);
+    if ((settings->mDesc.mSubDisplayMask & 0x10) != 0) {
+        SetDispcntObjVRamModeChar(&reg_GXS_DB_DISPCNT, settings->mSubBgRecords.mObjVRamModeChar);
+        SetSubDisplayObjVramModeBmp(&reg_GXS_DB_DISPCNT, settings->mSubBgRecords.mObjVRamModeBmp);
     }
-    v25 = reg_GX_POWCNT | 0x8000;
-    reg_GX_POWCNT = v25;
-    return v25;
+    powerControl = reg_GX_POWCNT | 0x8000;
+    reg_GX_POWCNT = powerControl;
+    return powerControl;
 }
 
-struct Unk0200562c **func_02004270(void) {
-    data_0214cd98->mUnk_c0 = 0;
+struct DisplaySettings **DisableAllBanksAndNullDisplaySettings(void) {
+    gDisplaySettings->mUnk_c0 = 0;
     GX_DisableBankForBG();
     GX_DisableBankForOBJ();
     GX_DisableBankForBGExtPltt();
@@ -1011,586 +1051,589 @@ struct Unk0200562c **func_02004270(void) {
     GX_DisableBankForSubOBJExtPltt();
     GX_DisableBankForARM7();
     GX_DisableBankForLCDC();
-    data_0214cd98 = 0;
-    return &data_0214cd98;
+    gDisplaySettings = NULL;
+    return &gDisplaySettings;
 }
 
-s32 func_02004170(s32 a0) {
-    s32 v1;
-    struct Unk0200562c *v2;
-    s64 v3;
-    struct Unk0200562c *v4;
-    struct Unk0200562c *v5;
-    s64 v6;
-    s64 v7;
-    struct Unk0200562c *v8;
-    s64 v9;
-    s64 v10;
-    s32 v11;
+s32 RunFrames(s32 frameCount) {
+    s32 remaining;
+    struct DisplaySettings *startSettings;
+    s64 tick;
+    struct DisplaySettings *countSettings;
+    struct DisplaySettings *waitSettings;
+    s64 sinceWait;
+    s64 sinceWaitScaled;
+    struct DisplaySettings *totalSettings;
+    s64 sinceStart;
+    s64 sinceStartScaled;
+    s32 frameTime;
 
-    v1 = a0;
+    remaining = frameCount;
     do {
-        v2 = data_0214cd98;
-        v2->mUnk_c4 = OS_GetTick();
-        if (v2->mUnk_00.mUnk_0a == 1) {
+        startSettings = gDisplaySettings;
+        startSettings->mFrameStartTick = OS_GetTick();
+        if (startSettings->mDesc.mBg0As == 1) {
             G3X_Reset();
         }
-        data_02134f5c.mUnk_00();
-        func_02003fa4();
-        data_02134f5c.mUnk_0c();
-        v3 = OS_GetTick();
-        v4 = data_0214cd98;
-        v4->mUnk_28++;
-        v5 = data_0214cd98;
-        v6 = v3 - v5->mUnk_cc;
-        v7 = v6 * 0xfa00;
-        v5->mUnk_d8 = _ll_udiv(v7, 0x82ea, 0);
-        v8 = data_0214cd98;
-        v9 = v3 - v8->mUnk_c4;
-        v10 = v9 * 0xfa00;
-        v11 = _ll_udiv(v10, 0x82ea, 0);
-        v1--;
-        v8->mUnk_dc = v11;
-    } while (v1 > 0);
-    return v11;
+        gFrameCallbacks.mPrepareCallback();
+        FinishDisplayFrame();
+        gFrameCallbacks.mFrameEndCallback();
+        tick = OS_GetTick();
+        countSettings = gDisplaySettings;
+        countSettings->mFinishedFrames++;
+        waitSettings = gDisplaySettings;
+        sinceWait = tick - waitSettings->mWaitEndTick;
+        sinceWaitScaled = sinceWait * 0xfa00;
+        waitSettings->mTimeSinceWaitEnd = _ll_udiv(sinceWaitScaled, 0x82ea, 0);
+        totalSettings = gDisplaySettings;
+        sinceStart = tick - totalSettings->mFrameStartTick;
+        sinceStartScaled = sinceStart * 0xfa00;
+        frameTime = _ll_udiv(sinceStartScaled, 0x82ea, 0);
+        remaining--;
+        totalSettings->mTimeSinceFrameStart = frameTime;
+    } while (remaining > 0);
+    return frameTime;
 }
 
-s32 func_0200412c(void) {
-    struct Unk0200562c *v1;
-    s32 (*v2)();
+s32 PrepareDisplayFrame(void) {
+    struct DisplaySettings *settings;
+    s32 (*callback)();
 
-    v1 = data_0214cd98;
-    v1->mUnk_c4 = OS_GetTick();
-    if (v1->mUnk_00.mUnk_0a == 1) {
+    settings = gDisplaySettings;
+    settings->mFrameStartTick = OS_GetTick();
+    if (settings->mDesc.mBg0As == 1) {
         G3X_Reset();
     }
-    v2 = data_02134f5c.mUnk_00;
-    return v2(v2);
+    callback = gFrameCallbacks.mPrepareCallback;
+    return callback(callback);
 }
 
-struct Unk0200562c *data_0214cd98;
+struct DisplaySettings *gDisplaySettings;
 
 NNSFndHeapHandle data_0214cd94;
-struct Unk02005988 data_0214cd9c;
-struct Unk02005988 data_0214ce78;
+struct BrightnessFade gSubBrightnessFade;
+struct BrightnessFade gMainBrightnessFade;
 
-s32 func_02003fa4(void) {
-    s32 v1;
-    s32 v2;
-    void (*v3)(struct Unk02005988 *);
-    void (*v4)(struct Unk02005988 *);
-    struct Unk0200562c *v5;
-    struct Unk020054dcB *v6;
-    struct Unk0200562c *v7;
-    s64 v8;
-    s64 v9;
-    u16 v10;
-    void (*v11)(struct Unk0214d758 *);
-    s32 v13;
-    s32 v14;
+s32 FinishDisplayFrame(void) {
+    s32 prevMainBrightness;
+    s32 prevSubBrightness;
+    void (*mainUpdate)(struct BrightnessFade *);
+    void (*subUpdate)(struct BrightnessFade *);
+    struct DisplaySettings *settings;
+    struct G3xParams *g3xParams;
+    struct DisplaySettings *waitSettings;
+    s64 elapsed;
+    s64 scaled;
+    u16 waitIndex;
+    void (*effectCallback)(struct Unk0214d758 *);
+    s32 mainBrightness;
+    s32 subBrightness;
 
-    v1 = data_0214ce78.mUnk_18;
-    v2 = data_0214cd9c.mUnk_18;
-    data_02134f5c.mUnk_04();
-    v3 = data_0214ce78.mUnk_10;
-    if (v3 != 0) {
-        v3(&data_0214ce78);
+    prevMainBrightness = gMainBrightnessFade.mBrightness;
+    prevSubBrightness = gSubBrightnessFade.mBrightness;
+    gFrameCallbacks.mFinishCallback();
+    mainUpdate = gMainBrightnessFade.mUpdateCallback;
+    if (mainUpdate != NULL) {
+        mainUpdate(&gMainBrightnessFade);
     }
-    v4 = data_0214cd9c.mUnk_10;
-    if (v4 != 0) {
-        v4(&data_0214cd9c);
+    subUpdate = gSubBrightnessFade.mUpdateCallback;
+    if (subUpdate != NULL) {
+        subUpdate(&gSubBrightnessFade);
     }
     DC_StoreAll();
-    v5 = data_0214cd98;
-    if (v5->mUnk_00.mUnk_0a == 1) {
-        v6 = v5->mUnk_74;
-        reg_G3_SWAP_BUFFERS = (v6->mUnk_03 << 1) | v6->mUnk_02;
+    settings = gDisplaySettings;
+    if (settings->mDesc.mBg0As == 1) {
+        g3xParams = settings->mG3xParams;
+        reg_G3_SWAP_BUFFERS = (g3xParams->mBufferMode << 1) | g3xParams->mSortMode;
     }
-    v7 = data_0214cd98;
-    v8 = OS_GetTick() - v7->mUnk_c4;
-    v9 = v8 * 0xfa00;
-    v7->mUnk_d4 = _ll_udiv(v9, 0x82ea, 0);
-    for (v10 = 0; v10 < data_0214cd98->mUnk_00.mUnk_00; v10++) {
+    waitSettings = gDisplaySettings;
+    elapsed = OS_GetTick() - waitSettings->mFrameStartTick;
+    scaled = elapsed * 0xfa00;
+    waitSettings->mTimeBeforeWait = _ll_udiv(scaled, 0x82ea, 0);
+    for (waitIndex = 0; waitIndex < gDisplaySettings->mDesc.mWaitIrqCount; waitIndex++) {
         OS_WaitIrq(1, 1);
     }
-    v11 = data_0214d758.mUnk_0c;
-    if (v11 != 0) {
-        v11(&data_0214d758);
+    effectCallback = data_0214d758.mUnk_0c;
+    if (effectCallback != NULL) {
+        effectCallback(&data_0214d758);
     }
-    data_0214cd98->mUnk_cc = OS_GetTick();
-    v13 = data_0214ce78.mUnk_18;
-    if (v1 != v13) {
-        GXx_SetMasterBrightness_(&reg_GX_MASTER_BRIGHT, v13);
+    gDisplaySettings->mWaitEndTick = OS_GetTick();
+    mainBrightness = gMainBrightnessFade.mBrightness;
+    if (prevMainBrightness != mainBrightness) {
+        GXx_SetMasterBrightness_(&reg_GX_MASTER_BRIGHT, mainBrightness);
     }
-    v14 = data_0214cd9c.mUnk_18;
-    if (v2 != v14) {
-        GXx_SetMasterBrightness_(&reg_GXS_DB_MASTER_BRIGHT, v14);
+    subBrightness = gSubBrightnessFade.mBrightness;
+    if (prevSubBrightness != subBrightness) {
+        GXx_SetMasterBrightness_(&reg_GXS_DB_MASTER_BRIGHT, subBrightness);
     }
-    return data_02134f5c.mUnk_08();
+    return gFrameCallbacks.mAfterWaitCallback();
 }
 
-s32 func_02003eec(void) {
-    s64 v1;
-    struct Unk0200562c *v2;
-    struct Unk0200562c *v3;
-    s64 v4;
-    s64 v5;
-    struct Unk0200562c *v6;
-    s64 v7;
-    s64 v8;
-    s32 v9;
+s32 RecordFrameTimes(void) {
+    s64 tick;
+    struct DisplaySettings *countSettings;
+    struct DisplaySettings *waitSettings;
+    s64 sinceWait;
+    s64 sinceWaitScaled;
+    struct DisplaySettings *totalSettings;
+    s64 sinceStart;
+    s64 sinceStartScaled;
+    s32 frameTime;
 
-    data_02134f5c.mUnk_0c();
-    v1 = OS_GetTick();
-    v2 = data_0214cd98;
-    v2->mUnk_28++;
-    v3 = data_0214cd98;
-    v4 = v1 - v3->mUnk_cc;
-    v5 = v4 * 0xfa00;
-    v3->mUnk_d8 = _ll_udiv(v5, 0x82ea, 0);
-    v6 = data_0214cd98;
-    v7 = v1 - v6->mUnk_c4;
-    v8 = v7 * 0xfa00;
-    v9 = _ll_udiv(v8, 0x82ea, 0);
-    v6->mUnk_dc = v9;
-    return v9;
+    gFrameCallbacks.mFrameEndCallback();
+    tick = OS_GetTick();
+    countSettings = gDisplaySettings;
+    countSettings->mFinishedFrames++;
+    waitSettings = gDisplaySettings;
+    sinceWait = tick - waitSettings->mWaitEndTick;
+    sinceWaitScaled = sinceWait * 0xfa00;
+    waitSettings->mTimeSinceWaitEnd = _ll_udiv(sinceWaitScaled, 0x82ea, 0);
+    totalSettings = gDisplaySettings;
+    sinceStart = tick - totalSettings->mFrameStartTick;
+    sinceStartScaled = sinceStart * 0xfa00;
+    frameTime = _ll_udiv(sinceStartScaled, 0x82ea, 0);
+    totalSettings->mTimeSinceFrameStart = frameTime;
+    return frameTime;
 }
 
-s32 func_02003e4c(void) {
-    s64 v1;
-    struct Unk0200562c *v2;
-    struct Unk0200562c *v3;
-    s64 v4;
-    s64 v5;
-    struct Unk0200562c *v6;
-    s64 v7;
-    s64 v8;
-    s32 v9;
+s32 RecordFrameTimesNoCallback(void) {
+    s64 tick;
+    struct DisplaySettings *countSettings;
+    struct DisplaySettings *waitSettings;
+    s64 sinceWait;
+    s64 sinceWaitScaled;
+    struct DisplaySettings *totalSettings;
+    s64 sinceStart;
+    s64 sinceStartScaled;
+    s32 frameTime;
 
-    v1 = OS_GetTick();
-    v2 = data_0214cd98;
-    v2->mUnk_28++;
-    v3 = data_0214cd98;
-    v4 = v1 - v3->mUnk_cc;
-    v5 = v4 * 0xfa00;
-    v3->mUnk_d8 = _ll_udiv(v5, 0x82ea, 0);
-    v6 = data_0214cd98;
-    v7 = v1 - v6->mUnk_c4;
-    v8 = v7 * 0xfa00;
-    v9 = _ll_udiv(v8, 0x82ea, 0);
-    v6->mUnk_dc = v9;
-    return v9;
+    tick = OS_GetTick();
+    countSettings = gDisplaySettings;
+    countSettings->mFinishedFrames++;
+    waitSettings = gDisplaySettings;
+    sinceWait = tick - waitSettings->mWaitEndTick;
+    sinceWaitScaled = sinceWait * 0xfa00;
+    waitSettings->mTimeSinceWaitEnd = _ll_udiv(sinceWaitScaled, 0x82ea, 0);
+    totalSettings = gDisplaySettings;
+    sinceStart = tick - totalSettings->mFrameStartTick;
+    sinceStartScaled = sinceStart * 0xfa00;
+    frameTime = _ll_udiv(sinceStartScaled, 0x82ea, 0);
+    totalSettings->mTimeSinceFrameStart = frameTime;
+    return frameTime;
 }
 
-s32 func_02003de8(s16 a0) {
-    data_0214ce78.mUnk_00 = 0;
-    data_0214ce78.mUnk_04 = 1;
-    data_0214ce78.mUnk_08 = 0;
-    data_0214ce78.mUnk_0a = a0;
-    data_0214ce78.mUnk_10 = func_02005c84;
-    data_0214ce78.mUnk_0e = 0;
-    data_0214cd9c.mUnk_00 = 0;
-    data_0214cd9c.mUnk_04 = 1;
-    data_0214cd9c.mUnk_08 = 0;
-    data_0214cd9c.mUnk_0a = a0;
-    data_0214cd9c.mUnk_10 = func_02005c84;
-    data_0214cd9c.mUnk_0e = 0;
-    return a0;
+s32 StartFadeToClear(s16 frameCount) {
+    gMainBrightnessFade.mUnk_00 = 0;
+    gMainBrightnessFade.mState = BRIGHTNESS_FADE_TO_CLEAR;
+    gMainBrightnessFade.mFadeFrames = 0;
+    gMainBrightnessFade.mFadeFrameCount = frameCount;
+    gMainBrightnessFade.mUpdateCallback = UpdateBrightnessFade;
+    gMainBrightnessFade.mWipeDelayTimer = 0;
+    gSubBrightnessFade.mUnk_00 = 0;
+    gSubBrightnessFade.mState = BRIGHTNESS_FADE_TO_CLEAR;
+    gSubBrightnessFade.mFadeFrames = 0;
+    gSubBrightnessFade.mFadeFrameCount = frameCount;
+    gSubBrightnessFade.mUpdateCallback = UpdateBrightnessFade;
+    gSubBrightnessFade.mWipeDelayTimer = 0;
+    return frameCount;
 }
 
-s32 func_02003db4(s16 a0) {
-    data_0214ce78.mUnk_00 = 0;
-    data_0214ce78.mUnk_04 = 1;
-    data_0214ce78.mUnk_08 = 0;
-    data_0214ce78.mUnk_0a = a0;
-    data_0214ce78.mUnk_10 = func_02005c84;
-    data_0214ce78.mUnk_0e = 0;
-    return a0;
+s32 StartMainFadeToClear(s16 frameCount) {
+    gMainBrightnessFade.mUnk_00 = 0;
+    gMainBrightnessFade.mState = BRIGHTNESS_FADE_TO_CLEAR;
+    gMainBrightnessFade.mFadeFrames = 0;
+    gMainBrightnessFade.mFadeFrameCount = frameCount;
+    gMainBrightnessFade.mUpdateCallback = UpdateBrightnessFade;
+    gMainBrightnessFade.mWipeDelayTimer = 0;
+    return frameCount;
 }
 
-s32 func_02003d80(s16 a0) {
-    data_0214cd9c.mUnk_00 = 0;
-    data_0214cd9c.mUnk_04 = 1;
-    data_0214cd9c.mUnk_08 = 0;
-    data_0214cd9c.mUnk_0a = a0;
-    data_0214cd9c.mUnk_10 = func_02005c84;
-    data_0214cd9c.mUnk_0e = 0;
-    return a0;
+s32 StartSubFadeToClear(s16 frameCount) {
+    gSubBrightnessFade.mUnk_00 = 0;
+    gSubBrightnessFade.mState = BRIGHTNESS_FADE_TO_CLEAR;
+    gSubBrightnessFade.mFadeFrames = 0;
+    gSubBrightnessFade.mFadeFrameCount = frameCount;
+    gSubBrightnessFade.mUpdateCallback = UpdateBrightnessFade;
+    gSubBrightnessFade.mWipeDelayTimer = 0;
+    return frameCount;
 }
 
-void func_02003d54(void) {
-    func_020059f8(&data_0214ce78);
-    func_020059f8(&data_0214cd9c);
+void StartWipeToClear(void) {
+    StartBrightnessWipeToClear(&gMainBrightnessFade);
+    StartBrightnessWipeToClear(&gSubBrightnessFade);
 }
 
-void func_02003cf0(s16 a0) {
-    data_0214ce78.mUnk_00 = 0;
-    data_0214ce78.mUnk_04 = 3;
-    data_0214ce78.mUnk_06 = 0;
-    data_0214ce78.mUnk_08 = 0;
-    data_0214ce78.mUnk_0a = a0;
-    data_0214ce78.mUnk_10 = func_02005c84;
-    data_0214cd9c.mUnk_00 = 0;
-    data_0214cd9c.mUnk_04 = 3;
-    data_0214cd9c.mUnk_06 = 0;
-    data_0214cd9c.mUnk_08 = 0;
-    data_0214cd9c.mUnk_0a = a0;
-    data_0214cd9c.mUnk_10 = func_02005c84;
+void StartFadeToFadedNegative(s16 frameCount) {
+    gMainBrightnessFade.mUnk_00 = 0;
+    gMainBrightnessFade.mState = BRIGHTNESS_FADE_TO_FADED;
+    gMainBrightnessFade.mPositive = 0;
+    gMainBrightnessFade.mFadeFrames = 0;
+    gMainBrightnessFade.mFadeFrameCount = frameCount;
+    gMainBrightnessFade.mUpdateCallback = UpdateBrightnessFade;
+    gSubBrightnessFade.mUnk_00 = 0;
+    gSubBrightnessFade.mState = BRIGHTNESS_FADE_TO_FADED;
+    gSubBrightnessFade.mPositive = 0;
+    gSubBrightnessFade.mFadeFrames = 0;
+    gSubBrightnessFade.mFadeFrameCount = frameCount;
+    gSubBrightnessFade.mUpdateCallback = UpdateBrightnessFade;
 }
 
-void func_02003c90(s16 a0) {
-    data_0214ce78.mUnk_00 = 0;
-    data_0214ce78.mUnk_04 = 3;
-    data_0214ce78.mUnk_06 = 1;
-    data_0214ce78.mUnk_08 = 0;
-    data_0214ce78.mUnk_0a = a0;
-    data_0214ce78.mUnk_10 = func_02005c84;
-    data_0214cd9c.mUnk_00 = 0;
-    data_0214cd9c.mUnk_04 = 3;
-    data_0214cd9c.mUnk_06 = 1;
-    data_0214cd9c.mUnk_08 = 0;
-    data_0214cd9c.mUnk_0a = a0;
-    data_0214cd9c.mUnk_10 = func_02005c84;
+void StartFadeToFadedPositive(s16 frameCount) {
+    gMainBrightnessFade.mUnk_00 = 0;
+    gMainBrightnessFade.mState = BRIGHTNESS_FADE_TO_FADED;
+    gMainBrightnessFade.mPositive = 1;
+    gMainBrightnessFade.mFadeFrames = 0;
+    gMainBrightnessFade.mFadeFrameCount = frameCount;
+    gMainBrightnessFade.mUpdateCallback = UpdateBrightnessFade;
+    gSubBrightnessFade.mUnk_00 = 0;
+    gSubBrightnessFade.mState = BRIGHTNESS_FADE_TO_FADED;
+    gSubBrightnessFade.mPositive = 1;
+    gSubBrightnessFade.mFadeFrames = 0;
+    gSubBrightnessFade.mFadeFrameCount = frameCount;
+    gSubBrightnessFade.mUpdateCallback = UpdateBrightnessFade;
 }
 
-void func_02003c48(s16 a0) {
-    data_0214ce78.mUnk_00 = 0;
-    data_0214ce78.mUnk_04 = 3;
-    data_0214ce78.mUnk_06 = 1;
-    data_0214ce78.mUnk_08 = 0;
-    data_0214ce78.mUnk_0a = a0;
-    data_0214ce78.mUnk_10 = func_02005c84;
+void StartMainFadeToFadedPositive(s16 frameCount) {
+    gMainBrightnessFade.mUnk_00 = 0;
+    gMainBrightnessFade.mState = BRIGHTNESS_FADE_TO_FADED;
+    gMainBrightnessFade.mPositive = 1;
+    gMainBrightnessFade.mFadeFrames = 0;
+    gMainBrightnessFade.mFadeFrameCount = frameCount;
+    gMainBrightnessFade.mUpdateCallback = UpdateBrightnessFade;
 }
 
-void func_02003c00(s16 a0) {
-    data_0214cd9c.mUnk_00 = 0;
-    data_0214cd9c.mUnk_04 = 3;
-    data_0214cd9c.mUnk_06 = 1;
-    data_0214cd9c.mUnk_08 = 0;
-    data_0214cd9c.mUnk_0a = a0;
-    data_0214cd9c.mUnk_10 = func_02005c84;
+void StartSubFadeToFadedPositive(s16 frameCount) {
+    gSubBrightnessFade.mUnk_00 = 0;
+    gSubBrightnessFade.mState = BRIGHTNESS_FADE_TO_FADED;
+    gSubBrightnessFade.mPositive = 1;
+    gSubBrightnessFade.mFadeFrames = 0;
+    gSubBrightnessFade.mFadeFrameCount = frameCount;
+    gSubBrightnessFade.mUpdateCallback = UpdateBrightnessFade;
 }
 
-void func_02003bd4(void) {
-    func_02005988(&data_0214ce78);
-    func_02005988(&data_0214cd9c);
+void StartWipeToFaded(void) {
+    StartBrightnessWipeToFaded(&gMainBrightnessFade);
+    StartBrightnessWipeToFaded(&gSubBrightnessFade);
 }
 
-s32 func_02003aa0(void (*a0)(), void (*a1)()) {
-    void (*v1)();
-    struct Unk0200562c *v2;
-    s64 v3;
-    struct Unk0200562c *v4;
-    struct Unk0200562c *v5;
-    s64 v6;
-    s64 v7;
-    struct Unk0200562c *v8;
-    s64 v9;
-    s64 v10;
-    s32 v11;
+// Runs frames until both screens are fully faded.
+s32 RunFramesUntilFaded(void (*updateFunc)(), void (*afterFunc)()) {
+    void (*update)();
+    struct DisplaySettings *startSettings;
+    s64 tick;
+    struct DisplaySettings *countSettings;
+    struct DisplaySettings *waitSettings;
+    s64 sinceWait;
+    s64 sinceWaitScaled;
+    struct DisplaySettings *totalSettings;
+    s64 sinceStart;
+    s64 sinceStartScaled;
+    s32 subState;
 
-    v1 = a0;
+    update = updateFunc;
     do {
-        v2 = data_0214cd98;
-        v2->mUnk_c4 = OS_GetTick();
-        if (v2->mUnk_00.mUnk_0a == 1) {
+        startSettings = gDisplaySettings;
+        startSettings->mFrameStartTick = OS_GetTick();
+        if (startSettings->mDesc.mBg0As == 1) {
             G3X_Reset();
         }
-        data_02134f5c.mUnk_00();
-        v1();
-        func_02003fa4();
-        if (a1 != 0) {
-            a1();
+        gFrameCallbacks.mPrepareCallback();
+        update();
+        FinishDisplayFrame();
+        if (afterFunc != NULL) {
+            afterFunc();
         }
-        data_02134f5c.mUnk_0c();
-        v3 = OS_GetTick();
-        v4 = data_0214cd98;
-        v4->mUnk_28++;
-        v5 = data_0214cd98;
-        v6 = v3 - v5->mUnk_cc;
-        v7 = v6 * 0xfa00;
-        v5->mUnk_d8 = _ll_udiv(v7, 0x82ea, 0);
-        v8 = data_0214cd98;
-        v9 = v3 - v8->mUnk_c4;
-        v10 = v9 * 0xfa00;
-        v8->mUnk_dc = _ll_udiv(v10, 0x82ea, 0);
-    } while (data_0214ce78.mUnk_04 != 0 || (v11 = data_0214cd9c.mUnk_04) != 0);
-    return v11;
+        gFrameCallbacks.mFrameEndCallback();
+        tick = OS_GetTick();
+        countSettings = gDisplaySettings;
+        countSettings->mFinishedFrames++;
+        waitSettings = gDisplaySettings;
+        sinceWait = tick - waitSettings->mWaitEndTick;
+        sinceWaitScaled = sinceWait * 0xfa00;
+        waitSettings->mTimeSinceWaitEnd = _ll_udiv(sinceWaitScaled, 0x82ea, 0);
+        totalSettings = gDisplaySettings;
+        sinceStart = tick - totalSettings->mFrameStartTick;
+        sinceStartScaled = sinceStart * 0xfa00;
+        totalSettings->mTimeSinceFrameStart = _ll_udiv(sinceStartScaled, 0x82ea, 0);
+    } while (gMainBrightnessFade.mState != BRIGHTNESS_FADE_FADED ||
+             (subState = gSubBrightnessFade.mState) != BRIGHTNESS_FADE_FADED);
+    return subState;
 }
 
-s32 func_02003a6c(void) {
-    if (data_0214ce78.mUnk_04 == 0 && data_0214cd9c.mUnk_04 == 0) {
-        return 1;
+BOOL AreBrightnessFadesFaded(void) {
+    if (gMainBrightnessFade.mState == BRIGHTNESS_FADE_FADED && gSubBrightnessFade.mState == BRIGHTNESS_FADE_FADED) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_02003a50(void) {
-    return data_0214ce78.mUnk_04 == 0;
+BOOL IsMainBrightnessFadeFaded(void) {
+    return gMainBrightnessFade.mState == BRIGHTNESS_FADE_FADED;
 }
 
-s32 func_02003a34(void) {
-    return data_0214cd9c.mUnk_04 == 0;
+BOOL IsSubBrightnessFadeFaded(void) {
+    return gSubBrightnessFade.mState == BRIGHTNESS_FADE_FADED;
 }
 
-s32 func_02003a00(void) {
-    if (data_0214ce78.mUnk_04 == 2 && data_0214cd9c.mUnk_04 == 2) {
-        return 1;
+BOOL AreBrightnessFadesClear(void) {
+    if (gMainBrightnessFade.mState == BRIGHTNESS_FADE_CLEAR && gSubBrightnessFade.mState == BRIGHTNESS_FADE_CLEAR) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_020039e4(void) {
-    return data_0214ce78.mUnk_04 == 2;
+BOOL IsMainBrightnessFadeClear(void) {
+    return gMainBrightnessFade.mState == BRIGHTNESS_FADE_CLEAR;
 }
 
-s32 func_020039c8(void) {
-    return data_0214cd9c.mUnk_04 == 2;
+BOOL IsSubBrightnessFadeClear(void) {
+    return gSubBrightnessFade.mState == BRIGHTNESS_FADE_CLEAR;
 }
 
-void func_020039b8(s32 a0, void (*a1)()) {
-    ((s32 *) &data_02134f5c)[a0] = (s32) a1;
+void SetFrameCallback(s32 phase, void (*callback)()) {
+    ((s32 *) &gFrameCallbacks)[phase] = (s32) callback;
 }
 
-void func_02003970(NNSFndList *a0, s32 a1, struct Unk02003970 *a2) {
-    if (a2->mUnk_00 != func_0207d3ac(a0)) {
+// Heap visitor that adds up the sizes of the blocks of one group.
+void AddBlockSizeIfInGroup(NNSFndList *block, s32 heap, struct HeapGroupSize *groupSize) {
+    if (groupSize->mGroupId != func_0207d3ac(block)) {
         return;
     }
-    a2->mUnk_04 += NNS_FndGetSizeForMBlockExpHeap(a0);
+    groupSize->mSize += NNS_FndGetSizeForMBlockExpHeap(block);
 }
 
-NNSFndHeapHandle func_02003960(void *a0, u32 a1) {
-    return NNS_FndCreateExpHeapEx(a0, a1, 1);
+NNSFndHeapHandle CreateExpHeapOverBlock(void *start, u32 size) {
+    return NNS_FndCreateExpHeapEx(start, size, 1);
 }
 
-void func_02003908(void *a0, void *a1, s32 a2) {
-    s32 v1;
-    NNSiFndHeapHead *v2;
+void InitHeapAllocator(void *allocator, void *heap, s32 alignment) {
+    s32 signature;
+    NNSiFndHeapHead *heapHead;
 
-    v2 = a1;
-    v1 = v2->mSignature;
-    switch (v1) {
+    heapHead = heap;
+    signature = heapHead->mSignature;
+    switch (signature) {
         default:
             return;
-        case 0x45585048:
-            func_0207e314(a0, a1, a2);
+        case HEAP_SIGNATURE_EXP_HEAP:
+            func_0207e314(allocator, heap, alignment);
             return;
-        case 0x46524d48:
-            func_0207e2f4(a0, a1, a2);
+        case HEAP_SIGNATURE_FRAME_HEAP:
+            func_0207e2f4(allocator, heap, alignment);
             return;
     }
 }
 
-void *func_020038a8(void *a0, u32 a1) {
-    s32 v1;
-    void *v2;
-    NNSiFndHeapHead *v3;
+void *HeapAlloc(void *heap, u32 size) {
+    s32 signature;
+    void *block;
+    NNSiFndHeapHead *heapHead;
 
-    v3 = a0;
-    v1 = v3->mSignature;
-    v2 = 0;
-    switch (v1) {
-        case 0x45585048:
-            v2 = NNS_FndAllocFromExpHeapEx(a0, a1, 4);
+    heapHead = heap;
+    signature = heapHead->mSignature;
+    block = NULL;
+    switch (signature) {
+        case HEAP_SIGNATURE_EXP_HEAP:
+            block = NNS_FndAllocFromExpHeapEx(heap, size, 4);
             break;
-        case 0x46524d48:
-            v2 = NNS_FndAllocFromFrmHeapEx(a0, a1, 4);
+        case HEAP_SIGNATURE_FRAME_HEAP:
+            block = NNS_FndAllocFromFrmHeapEx(heap, size, 4);
             break;
     }
-    return v2;
+    return block;
 }
 
-void *func_02003850(void *a0, s32 a1, s32 a2) {
-    s32 v1;
-    void *v2;
-    NNSiFndHeapHead *v3;
+void *HeapAllocAligned(void *heap, s32 size, s32 alignment) {
+    s32 signature;
+    void *block;
+    NNSiFndHeapHead *heapHead;
 
-    v3 = a0;
-    v1 = v3->mSignature;
-    v2 = 0;
-    switch (v1) {
-        case 0x45585048:
-            v2 = NNS_FndAllocFromExpHeapEx(a0, a1, a2);
+    heapHead = heap;
+    signature = heapHead->mSignature;
+    block = NULL;
+    switch (signature) {
+        case HEAP_SIGNATURE_EXP_HEAP:
+            block = NNS_FndAllocFromExpHeapEx(heap, size, alignment);
             break;
-        case 0x46524d48:
-            v2 = NNS_FndAllocFromFrmHeapEx(a0, a1, a2);
+        case HEAP_SIGNATURE_FRAME_HEAP:
+            block = NNS_FndAllocFromFrmHeapEx(heap, size, alignment);
             break;
     }
-    return v2;
+    return block;
 }
 
-s32 func_020037f4(void *a0) {
-    s32 v1;
-    s32 v2;
-    NNSiFndHeapHead *v3;
+s32 GetHeapFreeSize(void *heap) {
+    s32 signature;
+    s32 freeSize;
+    NNSiFndHeapHead *heapHead;
 
-    v3 = a0;
-    v1 = v3->mSignature;
-    v2 = 0;
-    switch (v1) {
-        case 0x45585048:
-            v2 = NNS_FndGetTotalFreeSizeForExpHeap(a0);
+    heapHead = heap;
+    signature = heapHead->mSignature;
+    freeSize = 0;
+    switch (signature) {
+        case HEAP_SIGNATURE_EXP_HEAP:
+            freeSize = NNS_FndGetTotalFreeSizeForExpHeap(heap);
             break;
-        case 0x46524d48:
-            v2 = NNS_FndGetAllocatableSizeForFrmHeapEx(a0, 4);
+        case HEAP_SIGNATURE_FRAME_HEAP:
+            freeSize = NNS_FndGetAllocatableSizeForFrmHeapEx(heap, 4);
             break;
     }
-    return v2;
+    return freeSize;
 }
 
-s32 func_02003798(NNSFndHeapHandle a0, s32 a1) {
-    s32 v1;
-    struct Unk02003970 b0;
+s32 GetHeapGroupSize(NNSFndHeapHandle heap, s32 groupId) {
+    s32 signature;
+    struct HeapGroupSize groupSize;
 
-    b0.mUnk_00 = a1;
-    b0.mUnk_02 = 0;
-    b0.mUnk_04 = 0;
-    v1 = a0->mSignature;
-    switch (v1) {
-        case 0x45585048:
-            NNS_FndVisitAllocatedForExpHeap(a0, (s32(*)()) func_02003970, &b0);
+    groupSize.mGroupId = groupId;
+    groupSize.mUnk_02 = 0;
+    groupSize.mSize = 0;
+    signature = heap->mSignature;
+    switch (signature) {
+        case HEAP_SIGNATURE_EXP_HEAP:
+            NNS_FndVisitAllocatedForExpHeap(heap, (s32(*)()) AddBlockSizeIfInGroup, &groupSize);
             break;
-        case 0x46524d48:
+        case HEAP_SIGNATURE_FRAME_HEAP:
             break;
     }
-    return b0.mUnk_04;
+    return groupSize.mSize;
 }
 
-void func_02003718(void *a0) {
-    s32 v1;
-    s32 *v2;
-    s32 v3;
-    NNSiFndHeapHead *v4;
+void HeapDestroy(void *heap) {
+    s32 signature;
+    s32 *parentHeap;
+    s32 parentSignature;
+    NNSiFndHeapHead *heapHead;
 
-    v4 = a0;
-    v1 = v4->mSignature;
-    switch (v1) {
-        case 0x45585048:
-            NNS_FndDestroyExpHeap(a0);
+    heapHead = heap;
+    signature = heapHead->mSignature;
+    switch (signature) {
+        case HEAP_SIGNATURE_EXP_HEAP:
+            NNS_FndDestroyExpHeap(heap);
             break;
-        case 0x46524d48:
-            NNS_FndDestroyFrmHeap(a0);
+        case HEAP_SIGNATURE_FRAME_HEAP:
+            NNS_FndDestroyFrmHeap(heap);
             break;
     }
-    v2 = NNS_FndFindContainHeap(a0);
-    if (!v2) {
+    parentHeap = NNS_FndFindContainHeap(heap);
+    if (!parentHeap) {
         return;
     }
-    v3 = *v2;
-    switch (v3) {
-        case 0x45585048:
-            NNS_FndFreeToExpHeap((NNSFndHeapHandle) v2, a0);
+    parentSignature = *parentHeap;
+    switch (parentSignature) {
+        case HEAP_SIGNATURE_EXP_HEAP:
+            NNS_FndFreeToExpHeap((NNSFndHeapHandle) parentHeap, heap);
             break;
-        case 0x46524d48:
+        case HEAP_SIGNATURE_FRAME_HEAP:
             break;
     }
 }
 
-s32 func_020036c0(void *a0, NNSG3dResFileHeader *a1, u32 a2) {
-    s32 v1;
-    s32 v2;
-    NNSiFndHeapHead *v3;
+s32 HeapResizeBlock(void *heap, NNSG3dResFileHeader *block, u32 newSize) {
+    s32 signature;
+    s32 result;
+    NNSiFndHeapHead *heapHead;
 
-    v3 = a0;
-    v1 = v3->mSignature;
-    v2 = 0;
-    switch (v1) {
-        case 0x45585048:
-            v2 = NNS_FndResizeForMBlockExpHeap(a0, a1, a2);
+    heapHead = heap;
+    signature = heapHead->mSignature;
+    result = 0;
+    switch (signature) {
+        case HEAP_SIGNATURE_EXP_HEAP:
+            result = NNS_FndResizeForMBlockExpHeap(heap, block, newSize);
             break;
-        case 0x46524d48:
-            v2 = ResizeFrameHeapHeadBlock(a0, a1, a2);
+        case HEAP_SIGNATURE_FRAME_HEAP:
+            result = ResizeFrameHeapHeadBlock(heap, block, newSize);
             break;
     }
-    return v2;
+    return result;
 }
 
-NNSFndHeapHandle func_0200360c(void *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    void *v4;
-    NNSiFndHeapHead *v5;
+NNSFndHeapHandle CreateExpHeapFromMaxFree(void *parent) {
+    s32 signature;
+    s32 size;
+    s32 blockSignature;
+    void *block;
+    NNSiFndHeapHead *heapHead;
 
-    v5 = a0;
-    v1 = v5->mSignature;
-    v2 = 0;
-    switch (v1) {
-        case 0x45585048:
-            v2 = NNS_FndGetAllocatableSizeForExpHeapEx(a0, 4);
+    heapHead = parent;
+    signature = heapHead->mSignature;
+    size = 0;
+    switch (signature) {
+        case HEAP_SIGNATURE_EXP_HEAP:
+            size = NNS_FndGetAllocatableSizeForExpHeapEx(parent, 4);
             break;
-        case 0x46524d48:
-            v2 = NNS_FndGetAllocatableSizeForFrmHeapEx(a0, 4);
-            break;
-    }
-    v3 = v5->mSignature;
-    v4 = 0;
-    switch (v3) {
-        case 0x45585048:
-            v4 = NNS_FndAllocFromExpHeapEx(a0, v2, 4);
-            break;
-        case 0x46524d48:
-            v4 = NNS_FndAllocFromFrmHeapEx(a0, v2, 4);
+        case HEAP_SIGNATURE_FRAME_HEAP:
+            size = NNS_FndGetAllocatableSizeForFrmHeapEx(parent, 4);
             break;
     }
-    return NNS_FndCreateExpHeapEx(v4, v2, 1);
+    blockSignature = heapHead->mSignature;
+    block = NULL;
+    switch (blockSignature) {
+        case HEAP_SIGNATURE_EXP_HEAP:
+            block = NNS_FndAllocFromExpHeapEx(parent, size, 4);
+            break;
+        case HEAP_SIGNATURE_FRAME_HEAP:
+            block = NNS_FndAllocFromFrmHeapEx(parent, size, 4);
+            break;
+    }
+    return NNS_FndCreateExpHeapEx(block, size, 1);
 }
 
-NNSFndHeapHandle func_02003558(void *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    void *v4;
-    NNSiFndHeapHead *v5;
+NNSFndHeapHandle CreateFrmHeapFromMaxFree(void *parent) {
+    s32 signature;
+    s32 size;
+    s32 blockSignature;
+    void *block;
+    NNSiFndHeapHead *heapHead;
 
-    v5 = a0;
-    v1 = v5->mSignature;
-    v2 = 0;
-    switch (v1) {
-        case 0x45585048:
-            v2 = NNS_FndGetAllocatableSizeForExpHeapEx(a0, 4);
+    heapHead = parent;
+    signature = heapHead->mSignature;
+    size = 0;
+    switch (signature) {
+        case HEAP_SIGNATURE_EXP_HEAP:
+            size = NNS_FndGetAllocatableSizeForExpHeapEx(parent, 4);
             break;
-        case 0x46524d48:
-            v2 = NNS_FndGetAllocatableSizeForFrmHeapEx(a0, 4);
-            break;
-    }
-    v3 = v5->mSignature;
-    v4 = 0;
-    switch (v3) {
-        case 0x45585048:
-            v4 = NNS_FndAllocFromExpHeapEx(a0, v2, 4);
-            break;
-        case 0x46524d48:
-            v4 = NNS_FndAllocFromFrmHeapEx(a0, v2, 4);
+        case HEAP_SIGNATURE_FRAME_HEAP:
+            size = NNS_FndGetAllocatableSizeForFrmHeapEx(parent, 4);
             break;
     }
-    return NNS_FndCreateFrmHeapEx(v4, v2, 1);
+    blockSignature = heapHead->mSignature;
+    block = NULL;
+    switch (blockSignature) {
+        case HEAP_SIGNATURE_EXP_HEAP:
+            block = NNS_FndAllocFromExpHeapEx(parent, size, 4);
+            break;
+        case HEAP_SIGNATURE_FRAME_HEAP:
+            block = NNS_FndAllocFromFrmHeapEx(parent, size, 4);
+            break;
+    }
+    return NNS_FndCreateFrmHeapEx(block, size, 1);
 }
 
-void *func_020034f0(void *a0, s32 a1) {
-    s32 v1;
-    void *v2;
-    NNSiFndHeapHead *v3;
+void *CreateFrmHeapFromFront(void *parent, s32 size) {
+    s32 signature;
+    void *block;
+    NNSiFndHeapHead *heapHead;
 
-    v3 = a0;
-    v1 = v3->mSignature;
-    v2 = 0;
-    switch (v1) {
-        case 0x45585048:
-            v2 = NNS_FndAllocFromExpHeapEx(a0, a1, 4);
+    heapHead = parent;
+    signature = heapHead->mSignature;
+    block = NULL;
+    switch (signature) {
+        case HEAP_SIGNATURE_EXP_HEAP:
+            block = NNS_FndAllocFromExpHeapEx(parent, size, 4);
             break;
-        case 0x46524d48:
-            v2 = NNS_FndAllocFromFrmHeapEx(a0, a1, 4);
+        case HEAP_SIGNATURE_FRAME_HEAP:
+            block = NNS_FndAllocFromFrmHeapEx(parent, size, 4);
             break;
     }
-    return NNS_FndCreateFrmHeapEx(v2, a1, 1);
+    return NNS_FndCreateFrmHeapEx(block, size, 1);
 }
 
-s32 func_020034bc(void *a0) {
-    s32 v1;
+s32 FrmHeapShrinkInParent(void *heap) {
+    s32 newSize;
 
-    v1 = NNS_FndAdjustFrmHeap(a0);
-    return NNS_FndResizeForMBlockExpHeap(NNS_FndFindContainHeap(a0), a0, v1);
+    newSize = NNS_FndAdjustFrmHeap(heap);
+    return NNS_FndResizeForMBlockExpHeap(NNS_FndFindContainHeap(heap), heap, newSize);
 }
 
 void func_020034ac(NNSFndHeapHandle a0) {
@@ -1598,24 +1641,24 @@ void func_020034ac(NNSFndHeapHandle a0) {
 }
 
 void func_02003498(void) {
-    data_0214cd94 = 0;
+    data_0214cd94 = NULL;
 }
 
-void func_0200347c(void) {
+void VBlankIrqHandler(void) {
     IRQ_CHECK_FLAGS |= 1;
 }
 
-void func_020033f8(void) {
+void HBlankIrqHandler(void) {
     u16 v1;
 
     v1 = reg_GX_VCOUNT;
-    if (data_0214ce78.mUnk_14 != 0) {
-        data_0214ce78.mUnk_14(&data_0214ce78, v1);
+    if (gMainBrightnessFade.mHBlankCallback != NULL) {
+        gMainBrightnessFade.mHBlankCallback(&gMainBrightnessFade, v1);
     }
-    if (data_0214cd9c.mUnk_14 != 0) {
-        data_0214cd9c.mUnk_14(&data_0214cd9c, v1);
+    if (gSubBrightnessFade.mHBlankCallback != NULL) {
+        gSubBrightnessFade.mHBlankCallback(&gSubBrightnessFade, v1);
     }
-    if (data_0214d758.mUnk_10 != 0) {
+    if (data_0214d758.mUnk_10 != NULL) {
         data_0214d758.mUnk_10(&data_0214d758, v1);
     }
     IRQ_CHECK_FLAGS |= 2;

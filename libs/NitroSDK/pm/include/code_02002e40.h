@@ -8,28 +8,29 @@
 #include "code_0207d6f4.h"
 #include "thread_creation_and_scheduling.h"
 
-struct Unk02002e48;
-struct Unk02002fe8Z;
+struct HeapCall;
+struct StartupMemory;
 struct Unk021540d0;
 struct KeyState;
 
-struct Unk02002e48 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 (*mUnk_08)();
-    /* 0c */ void *mUnk_0c;
-    /* 10 */ void *mUnk_10;
-    /* 14 */ void *mUnk_14;
-    /* 18 */ struct Unk02002e48 *mUnk_18;
+struct HeapCall {
+    /* 00 */ s32 mName;
+    /* 04 */ s32 mOverlayId;
+    /* 08 */ s32 (*mFunc)();
+    /* 0c */ void *mHeap;
+    /* 10 */ void *mArena4Heap;
+// Stays null in this build: the root call has no third heap to carve it from.
+    /* 14 */ void *mThirdHeap;
+    /* 18 */ struct HeapCall *mParent;
 };
 
-struct Unk02002fe8Z {
-    /* 00 */ OSThread *mUnk_00;
-    /* 04 */ u64 mUnk_04;
-    /* 0c */ u32 mUnk_0c;
-    /* 10 */ void *mUnk_10;
-    /* 14 */ NNSFndHeapHandle mUnk_14;
-    /* 18 */ struct Unk02002e48 mUnk_18;
+struct StartupMemory {
+    /* 00 */ OSThread *mThread;
+    /* 04 */ u64 mStartTick;
+    /* 0c */ u32 mArm9TextStart;
+    /* 10 */ void *mArenaLo;
+    /* 14 */ NNSFndHeapHandle mHeap;
+    /* 18 */ struct HeapCall mRootHeapCall;
     /* 34 */ NNSFndHeapHandle mUnk_34;
 };
 
@@ -54,41 +55,41 @@ struct KeyState {
 
 s32 DC_StoreAll(void);
 extern u8 data_02000000[];
-extern const u16 data_02124d10[];
-extern struct Unk02002e48 *data_0214cd58;
-extern struct Unk02002fe8Z data_0214cd5c;
+extern const u16 gExceptionScreenKeys[];
+extern struct HeapCall *gCurrentHeapCall;
+extern struct StartupMemory gStartupMemory;
 extern struct KeyState gKeyState;
 
-void *func_02002e40(struct Unk02002e48 *a0);
-void *func_02002e48(struct Unk02002e48 *a0);
-struct Unk02002e48 *func_02002e50(void);
-s32 func_02002e60(void *a0, void *a1);
-void func_02002f8c(struct Unk02002e48 *a0, s32 (*a1)());
-void func_02002f94(struct Unk02002e48 *a0, s32 (*a1)(), s32 a2);
-void func_02002fc0(struct Unk02002e48 *a0, s32 (*a1)());
-NNSFndHeapHandle func_02002fe8(void);
-NNSFndHeapHandle func_02002ff8(void);
-void func_02003008(void (*a0)());
-void func_0200303c(void);
-void func_02003110(void);
-void func_02003250(struct Unk021540d0 *a0);
-void func_0200313c(void);
+void *GetArena4Heap(struct HeapCall *call);
+void *GetHeap(struct HeapCall *call);
+struct HeapCall *GetCurrentHeapCall(void);
+s32 RunHeapCall(void *callPtr, void *argument);
+void SetHeapCallFunc(struct HeapCall *call, s32 (*func)());
+void InitOverlayHeapCall(struct HeapCall *call, s32 (*func)(), s32 overlayId);
+void InitHeapCall(struct HeapCall *call, s32 (*func)());
+NNSFndHeapHandle GetArena4RootHeap(void);
+NNSFndHeapHandle GetArenaHeap(void);
+void RunRootHeapCall(void (*func)());
+void InitStartup(void);
+void GetArenaLoHiNop(void);
+void RunExceptionScreen(struct Unk021540d0 *context);
+void InitStartupLibraries(void);
 
-struct Unk02004f00;
-struct Unk02004f00B;
+struct Bg23Cnt;
+struct Bg23CntFields;
 
-struct Unk02004f00B {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ u16 mUnk_08;
-    /* a */ u16 mUnk_0a;
+struct Bg23CntFields {
+    /* 0 */ u16 mBgCntLow2;
+    /* 2 */ u16 mBgCntMosaic;
+    /* 4 */ u16 mBgCntVal14;
+    /* 6 */ u16 mBgCntVal7Or13;
+    /* 8 */ u16 mBgCntVal8;
+    /* a */ u16 mBgCntVal2;
 };
 
-struct Unk02004f00 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ struct Unk02004f00B mUnk_04;
+struct Bg23Cnt {
+    /* 0 */ s32 mMode;
+    /* 4 */ struct Bg23CntFields mFields;
 };
 
 s32 MIi_CpuClearFast(s32 a0, void *a1, s32 a2);
@@ -103,10 +104,10 @@ struct RectTable;
 struct Unk020cb9f8;
 struct CellLayout;
 struct Unk020cb9f8B;
-struct Unk02003970;
-struct Unk02003fa4X;
-struct Unk020042d8Z;
-struct Unk02005988;
+struct HeapGroupSize;
+struct FrameCallbacks;
+struct Bg01Cnt;
+struct BrightnessFade;
 struct Unk02073accY;
 struct Unk02006cb4;
 struct Unk0207e314;
@@ -146,95 +147,95 @@ struct TextBoxPool;
 struct PanelState;
 struct Console;
 
-struct Unk02003970 {
-    /* 0 */ u16 mUnk_00;
+struct HeapGroupSize {
+    /* 0 */ u16 mGroupId;
     /* 2 */ u16 mUnk_02;
-    /* 4 */ s32 mUnk_04;
+    /* 4 */ s32 mSize;
     /* 8 */ s32 pad_08[1];
 };
 
-struct Unk02003fa4X {
-    /* 0 */ s32 (*mUnk_00)();
-    /* 4 */ void (*mUnk_04)();
-    /* 8 */ s32 (*mUnk_08)();
-    /* c */ void (*mUnk_0c)();
+struct FrameCallbacks {
+    /* 0 */ s32 (*mPrepareCallback)();
+    /* 4 */ void (*mFinishCallback)();
+    /* 8 */ s32 (*mAfterWaitCallback)();
+    /* c */ void (*mFrameEndCallback)();
 };
 
-struct Unk020042d8Z {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ u16 mUnk_08;
-    /* a */ u16 mUnk_0a;
-    /* c */ u16 mUnk_0c;
+struct Bg01Cnt {
+    /* 0 */ u16 mBgCntLow2;
+    /* 2 */ u16 mBgCntMosaic;
+    /* 4 */ u16 mBgCntVal14;
+    /* 6 */ u16 mBgCntVal7;
+    /* 8 */ u16 mBgCntVal8;
+    /* a */ u16 mBgCntVal2;
+    /* c */ u16 mBgCntVal13;
 };
 
-struct Unk020054dcB;
+struct G3xParams;
 
-struct Unk02005e08;
+struct DisplaySettingsDesc;
 
-struct Unk02005e08 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ u16 mUnk_16;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
-    /* 1c */ u16 mUnk_1c;
-    /* 1e */ u16 mUnk_1e;
-    /* 20 */ u16 mUnk_20;
-    /* 22 */ u16 mUnk_22;
-    /* 24 */ u16 mUnk_24;
-    /* 26 */ u16 mUnk_26;
+struct DisplaySettingsDesc {
+    /* 00 */ u16 mWaitIrqCount;
+    /* 02 */ u16 mMainDisplayMask;
+    /* 04 */ u16 mSubDisplayMask;
+    /* 06 */ u16 mDispMode;
+    /* 08 */ u16 mMainBgMode;
+    /* 0a */ u16 mBg0As;
+    /* 0c */ u16 mSubBgMode;
+    /* 0e */ u16 mBankForBG;
+    /* 10 */ u16 mBankForOBJ;
+    /* 12 */ u16 mBankForBGExtPltt;
+    /* 14 */ u16 mBankForOBJExtPltt;
+    /* 16 */ u16 mBankForTex;
+    /* 18 */ u16 mBankForTexPltt;
+    /* 1a */ u16 mBankForClearImage;
+    /* 1c */ u16 mBankForSubBG;
+    /* 1e */ u16 mBankForSubOBJ;
+    /* 20 */ u16 mBankForSubBGExtPltt;
+    /* 22 */ u16 mBankForSubOBJExtPltt;
+    /* 24 */ u16 mBankForARM7;
+    /* 26 */ u16 mBankForLCDC;
 };
 
-struct Unk02005718 {
-    /* 00 */ struct Unk020042d8Z mUnk_00;
+struct DisplayBgRecords {
+    /* 00 */ struct Bg01Cnt mBg0;
     /* 0e */ u8 pad_0e[0x2];
-    /* 10 */ struct Unk020042d8Z mUnk_10;
+    /* 10 */ struct Bg01Cnt mBg1;
     /* 1e */ u8 pad_1e[0x2];
-    /* 20 */ struct Unk02004f00 mUnk_20;
-    /* 30 */ struct Unk02004f00 mUnk_30;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
+    /* 20 */ struct Bg23Cnt mBg2;
+    /* 30 */ struct Bg23Cnt mBg3;
+    /* 40 */ s32 mObjVRamModeChar;
+    /* 44 */ s32 mObjVRamModeBmp;
 };
 
-struct Unk0200562c {
-    /* 00 */ struct Unk02005e08 mUnk_00;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ struct Unk02005718 mUnk_2c;
-    /* 74 */ struct Unk020054dcB *mUnk_74;
-    /* 78 */ struct Unk02005718 mUnk_78;
+struct DisplaySettings {
+    /* 00 */ struct DisplaySettingsDesc mDesc;
+    /* 28 */ s32 mFinishedFrames;
+    /* 2c */ struct DisplayBgRecords mMainBgRecords;
+    /* 74 */ struct G3xParams *mG3xParams;
+    /* 78 */ struct DisplayBgRecords mSubBgRecords;
     /* c0 */ s32 mUnk_c0;
-    /* c4 */ s64 mUnk_c4;
-    /* cc */ s64 mUnk_cc;
-    /* d4 */ s32 mUnk_d4;
-    /* d8 */ s32 mUnk_d8;
-    /* dc */ s32 mUnk_dc;
+    /* c4 */ s64 mFrameStartTick;
+    /* cc */ s64 mWaitEndTick;
+    /* d4 */ s32 mTimeBeforeWait;
+    /* d8 */ s32 mTimeSinceWaitEnd;
+    /* dc */ s32 mTimeSinceFrameStart;
 };
 
-struct Unk02005988 {
+struct BrightnessFade {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ s16 mUnk_0e;
-    /* 10 */ void (*mUnk_10)(struct Unk02005988 *);
-    /* 14 */ void (*mUnk_14)();
-    /* 18 */ s16 mUnk_18;
-    /* 1a */ s8 mUnk_1a[0xc0];
+    /* 04 */ u16 mState;
+    /* 06 */ u16 mPositive;
+    /* 08 */ s16 mFadeFrames;
+    /* 0a */ s16 mFadeFrameCount;
+    /* 0c */ u16 mScreen;
+    /* 0e */ s16 mWipeDelayTimer;
+    /* 10 */ void (*mUpdateCallback)(struct BrightnessFade *);
+    /* 14 */ void (*mHBlankCallback)();
+    /* 18 */ s16 mBrightness;
+    /* 1a */ s8 mLineBrightness[0xc0];
 };
 
 struct Unk02006cb4 {
@@ -774,20 +775,20 @@ struct Console {
 
 s32 _ll_udiv();
 extern NNSFndHeapHandle data_0214cd94;
-extern struct Unk0200562c *data_0214cd98;
-extern struct Unk02005988 data_0214cd9c;
-extern struct Unk02005988 data_0214ce78;
+extern struct DisplaySettings *gDisplaySettings;
+extern struct BrightnessFade gSubBrightnessFade;
+extern struct BrightnessFade gMainBrightnessFade;
 extern struct Unk0214d758 data_0214d758;
 
-struct Unk020054dcB {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u8 mUnk_02;
-    /* 3 */ u8 mUnk_03;
+struct G3xParams {
+    /* 0 */ u16 mClearColor;
+    /* 2 */ u8 mSortMode;
+    /* 3 */ u8 mBufferMode;
     /* 4 */ u8 pad_04[0x4];
 };
 
 struct Unk0200658cZ;
-struct Unk020062a4Z;
+struct KeyStream;
 struct Unk020067c8;
 struct TouchState;
 struct Unk0214d628B;
@@ -805,14 +806,14 @@ struct Unk0200658cZ {
     /* 06 */ u16 mUnk_06;
 };
 
-struct Unk020062a4Z {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ u32 mUnk_0c;
+struct KeyStream {
+    /* 00 */ u32 mStart;
+    /* 04 */ u32 mEnd;
+    /* 08 */ u32 mPosition;
+    /* 0c */ u32 mHighestWritten;
     /* 10 */ s32 pad_10[1];
-    /* 14 */ u32 mUnk_14;
-    /* 18 */ u16 mUnk_18;
+    /* 14 */ u32 mElementSize;
+    /* 18 */ u16 mKeyMask;
 };
 
 struct Unk020067c8 {
@@ -861,12 +862,12 @@ struct Unk0214d628B {
     /* 38 */ s32 mUnk_38;
 };
 
-extern BOOL data_0214cf54;
-extern u8 data_0214cf60[];
-extern u16 data_0214cfe0[];
-extern NNSG2dPaletteData *data_0214cf58;
-extern struct Unk0214cf5cB *data_0214cf5c;
-extern struct Unk020062a4Z data_0214d5e0;
+extern BOOL gDebugTextEnabled;
+extern u8 gDebugTextBuffer[];
+extern u16 gDebugTextScreen[];
+extern NNSG2dPaletteData *gDebugFontPalette;
+extern struct Unk0214cf5cB *gDebugFontChars;
+extern struct KeyStream gKeyStream;
 extern struct TouchState gTouchState;
 extern struct Unk0214d628B *data_0214d628;
 

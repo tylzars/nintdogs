@@ -142,7 +142,7 @@ void TransferBootScreenVram(void);
 
 void UpdateBootScreen(void);
 
-struct Unk0200562c;
+struct DisplaySettings;
 
 extern char gNinlogoNcgrName[];
 extern char gNinlogoNclrName[];
@@ -154,7 +154,7 @@ extern char gNinlogoDNscrName[];
 void InitBootScreen(s32 *result);
 
 void UpdateBootScreenPrompt(struct BootScreen *screen);
-struct Unk0200562c *CreateBootScreenDisplay(NNSFndHeapHandle heap);
+struct DisplaySettings *CreateBootScreenDisplay(NNSFndHeapHandle heap);
 struct BootScreen *CreateBootScreen(NNSFndHeapHandle heap, s32 *result);
 
 struct ItemUseCount;

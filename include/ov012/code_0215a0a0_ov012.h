@@ -4,7 +4,7 @@
 #include "code_02071e20.h"
 
 struct View3d;
-struct Unk0200562c;
+struct DisplaySettings;
 struct Unk02006cb4;
 struct Console;
 struct ConsoleTestWork;
@@ -30,5 +30,5 @@ void UpdateConsoleTestWhileFading(void);
 void InitConsoleTestScreen(void);
 struct View3d *CreateConsoleTestScene(NNSFndHeapHandle heap);
 void InitConsoleTestWork(void *heap, s32 archiveKind);
-struct Unk0200562c *CreateConsoleTestDisplay(NNSFndHeapHandle heap);
+struct DisplaySettings *CreateConsoleTestDisplay(NNSFndHeapHandle heap);
 void NopConsoleTestCallback3(void);

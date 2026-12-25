@@ -265,7 +265,7 @@ struct LightNode *CreateTimeOfDayLight(NNSFndHeapHandle heap, s32 lightId) {
     s32 storedId;
     s32 lightIndex;
 
-    light = func_020038a8(heap, 0x34);
+    light = HeapAlloc(heap, 0x34);
     lightSet = 0;
     InitLight(light, lightId);
     field = gField;
@@ -306,7 +306,7 @@ s32 GetTimeOfDay(void) {
 }
 
 void *AllocEffectMemory(u32 size) {
-    return func_020038a8(gEffects->mUnk_08, size);
+    return HeapAlloc(gEffects->mUnk_08, size);
 }
 
 s32 AllocEffectTexVram(s32 size, s32 is4x4) {
@@ -324,8 +324,9 @@ void CreateEffects(void *parentHeap) {
     s32 sceneId;
 
     scene = gFieldSetup->mUnk_00;
-    heap = (scene == 8 || scene == 0x10) ? func_020034f0(parentHeap, 0x4b000) : func_020034f0(parentHeap, 0xb000);
-    effects = func_02003850(heap, 0x10, 4);
+    heap = (scene == 8 || scene == 0x10) ? CreateFrmHeapFromFront(parentHeap, 0x4b000)
+                                         : CreateFrmHeapFromFront(parentHeap, 0xb000);
+    effects = HeapAllocAligned(heap, 0x10, 4);
     gEffects = effects;
     effects->mUnk_04 = parentHeap;
     gEffects->mUnk_08 = heap;
@@ -338,7 +339,7 @@ void CreateEffects(void *parentHeap) {
 }
 
 struct Unk02111fc4 **ReleaseEffectHeap(void) {
-    func_02003718(gEffects->mUnk_08);
+    HeapDestroy(gEffects->mUnk_08);
     gEffects = NULL;
     return &gEffects;
 }

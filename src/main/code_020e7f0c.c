@@ -60,11 +60,11 @@
 
 void InitSaveScreen(void) {
     void *heap;
-    struct Unk0200562c *display;
+    struct DisplaySettings *display;
     struct SaveScreen *screen;
     struct Unk020068b4Z displayArgs;
 
-    heap = func_02002e48(func_02002e50());
+    heap = GetHeap(GetCurrentHeapCall());
     displayArgs.mUnk_00 = 0xff;
     displayArgs.mUnk_02 = 0;
     func_020068b4(heap, &displayArgs);
@@ -79,14 +79,14 @@ void InitSaveScreen(void) {
     }
     display = CreateSaveScreenDisplay(heap);
     func_020075b8(heap);
-    screen = func_020038a8(heap, 0x10);
+    screen = HeapAlloc(heap, 0x10);
     screen->mState = SAVE_SCREEN_WAIT;
     screen->mStateFrames = 0;
     screen->mPowerOffRequested = 0;
     screen->mDone = 0;
     screen->mUnk_0c = data_02131644[0];
     gSaveScreen = screen;
-    func_020042d8(display);
+    InitDisplayFromSettings(display);
     UploadMessageWindow();
     if (IsSaveCardOk() != 0) {
         OpenMessageWindow(0, 0x4b1, NULL, NULL, NULL);
@@ -96,7 +96,7 @@ void InitSaveScreen(void) {
         gSaveScreen->mStateFrames = 0;
         OpenMessageWindow(1, 0x838, NULL, NULL, NULL);
     }
-    func_020058f0();
+    WaitIrqAndTurnOnDisplays();
 }
 
 const u8 data_02131644[8] = "FEEL MIE";

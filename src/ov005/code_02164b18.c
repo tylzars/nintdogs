@@ -135,7 +135,7 @@ void InitBrushItem(struct ItemObject *item, s32 *heap, s32 kind) {
     item->mUpdateStateCallback = UpdateBrushItemState;
     item->mPlaceCallback = UpdateBrushItemModel;
     item->mRemoveCallback = RemoveBrushItem;
-    item->mWork = func_020038a8(heap, 0x1c);
+    item->mWork = HeapAlloc(heap, 0x1c);
     work = item->mWork;
     work->mUnk_00 = -1;
     work->mUnk_18 = 0;

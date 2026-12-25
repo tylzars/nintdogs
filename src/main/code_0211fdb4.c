@@ -22,11 +22,11 @@
 void NopOwnerIconSceneAfterTransfer(void) {}
 
 void SetupOwnerIconSceneEnter(void) {
-    func_02003d80(0x14);
+    StartSubFadeToClear(0x14);
 }
 
 void UpdateOwnerIconSceneEnter(void) {
-    if (func_020039c8() == 0) {
+    if (IsSubBrightnessFadeClear() == 0) {
         return;
     }
     FinishConsoleSceneEnter();

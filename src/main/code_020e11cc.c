@@ -68,7 +68,7 @@ void UpdateFieldExitTask(struct Unk020dc008 *task) {
 struct Unk020dc008 *CreateFieldExitTask(NNSFndHeapHandle heap, void *args) {
     struct Unk020dc008 *task;
 
-    task = func_020038a8(heap, 0x20);
+    task = HeapAlloc(heap, 0x20);
     InitFieldModeWork(task);
     task->mUnk_14 = NopFieldExitTaskCallback;
     task->mUnk_10 = UpdateFieldExitTask;
@@ -217,7 +217,7 @@ void UpdateDiscDogCompeTask(struct Unk020dc008 *task) {
     switch (task->mUnk_04) {
         case 0:
             task->mUnk_06++;
-            if (func_02003a00() != 0) {
+            if (AreBrightnessFadesClear() != 0) {
                 task->mUnk_04 = 0x300;
                 task->mUnk_06 = 0;
             }
@@ -402,7 +402,7 @@ struct Unk020dc008 *CreateDiscDogCompeTask(NNSFndHeapHandle heap, s32 compeClass
     struct Unk020dc008 *task;
     struct CompeFieldArgs *args;
 
-    task = func_020038a8(heap, 0x20);
+    task = HeapAlloc(heap, 0x20);
     InitFieldModeWork(task);
     task->mUnk_00 = 2;
     task->mUnk_10 = UpdateDiscDogCompeTask;

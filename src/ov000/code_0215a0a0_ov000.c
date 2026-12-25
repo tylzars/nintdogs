@@ -51,25 +51,25 @@ struct View3d *gShopScene;
 
 void NopShopCallback3(void) {}
 
-struct Unk0200562c *CreateShopDisplay(NNSFndHeapHandle heap) {
-    struct Unk0200562c *display;
-    struct Unk02005e08 params;
+struct DisplaySettings *CreateShopDisplay(NNSFndHeapHandle heap) {
+    struct DisplaySettings *display;
+    struct DisplaySettingsDesc params;
 
-    func_02005e08(&params);
-    params.mUnk_02 = 0x11;
-    params.mUnk_06 = 1;
-    params.mUnk_08 = 0;
-    params.mUnk_0a = 1;
+    InitDisplaySettingsDesc(&params);
+    params.mMainDisplayMask = 0x11;
+    params.mDispMode = 1;
+    params.mMainBgMode = 0;
+    params.mBg0As = 1;
     EnableMessageWindowPlanes(&params);
-    params.mUnk_16 = 3;
-    params.mUnk_18 = 0x10;
-    params.mUnk_0e = 4;
-    params.mUnk_10 = 0x60;
-    params.mUnk_1c = 0x180;
-    params.mUnk_1e = 8;
-    display = func_0200562c(heap, &params);
-    func_020054dc(display, 1, 1);
-    func_020055fc(&display->mUnk_2c, 2, 0, 0, 1, 5, 1, 0);
+    params.mBankForTex = 3;
+    params.mBankForTexPltt = 0x10;
+    params.mBankForBG = 4;
+    params.mBankForOBJ = 0x60;
+    params.mBankForSubBG = 0x180;
+    params.mBankForSubOBJ = 8;
+    display = CreateDisplaySettings(heap, &params);
+    SetG3xSwapBits(display, 1, 1);
+    SetBg0Record(&display->mMainBgRecords, 2, 0, 0, 1, 5, 1, 0);
     SetMessageWindowBgs(display);
     func_020075b8(heap);
     return display;
@@ -87,7 +87,7 @@ void InitShopScreen(s32 shopKind) {
     struct Unk020068b4Z heapGroup;
     struct View3dParams sceneParams;
 
-    heap = func_02002e48(func_02002e50());
+    heap = GetHeap(GetCurrentHeapCall());
     heapGroup.mUnk_00 = 0xff;
     heapGroup.mUnk_02 = 0;
     func_020068b4(heap, &heapGroup);
@@ -96,7 +96,7 @@ void InitShopScreen(s32 shopKind) {
     func_020066f0(1, func_020067c8);
     func_020066f0(2, func_02006724);
     func_020066f0(3, NopShopCallback3);
-    func_020042d8(CreateShopDisplay(heap));
+    InitDisplayFromSettings(CreateShopDisplay(heap));
     reg_GX_POWCNT |= 0x8000;
     UploadMessageWindow();
     InitG3dManager(heap);
@@ -125,7 +125,7 @@ void InitShopScreen(s32 shopKind) {
     AddItemView3dDrawList();
     func_020cbea0(heap, 3);
     func_020cbea0(heap, 8);
-    oam = func_020038a8(heap, 8);
+    oam = HeapAlloc(heap, 8);
     oam->mMainOam = func_02006cb4(heap, 0x80);
     oam->mSubOam = func_02006cb4(heap, 0x80);
     gShopOamBuffers = oam;
@@ -145,7 +145,7 @@ void InitShopScreen(s32 shopKind) {
             break;
     }
     StartScreenSound(3);
-    func_020058f0();
+    WaitIrqAndTurnOnDisplays();
 }
 
 void UpdateShopWhileFading(void) {
@@ -183,9 +183,9 @@ s32 RunShopScreen(s32 shopKind) {
 
     running = TRUE;
     InitShopScreen(shopKind);
-    func_02003de8(0x1e);
+    StartFadeToClear(0x1e);
     while (running != 0) {
-        func_0200412c();
+        PrepareDisplayFrame();
         if (IsItemView3dCreated() != 0) {
             UpdateItemView3d();
         }
@@ -196,7 +196,7 @@ s32 RunShopScreen(s32 shopKind) {
         if (gConsole->mShopParams.mExitRequested != 0) {
             running = FALSE;
         }
-        func_02003fa4();
+        FinishDisplayFrame();
         mainOam = gShopOamBuffers->mMainOam;
         GX_LoadOAM(mainOam->mUnk_04, 0, mainOam->mUnk_00 << 3);
         subOam = gShopOamBuffers->mSubOam;
@@ -208,14 +208,14 @@ s32 RunShopScreen(s32 shopKind) {
         }
         NNS_GfdDoVramTransfer();
         UpdateConsoleAfterTransfer();
-        func_02003eec();
+        RecordFrameTimes();
     }
-    func_02003c90(0x1e);
-    func_02003aa0(UpdateShopWhileFading, DrawShopWhileFading);
+    StartFadeToFadedPositive(0x1e);
+    RunFramesUntilFaded(UpdateShopWhileFading, DrawShopWhileFading);
     ReleaseItemView3d();
     func_020075a4();
     ReleaseG3dManager();
-    func_02004270();
+    DisableAllBanksAndNullDisplaySettings();
     func_02006894();
     ReleaseSceneDirArchive();
     func_020cbd60();

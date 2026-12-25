@@ -66,14 +66,14 @@ void *CreateEventMessageView3d(NNSFndHeapHandle heap) {
 
 void InitEventMessageScreen(void) {
     void *heap;
-    struct Unk0200562c *display;
+    struct DisplaySettings *display;
     struct EventMessageScreen *screen;
     s32 column;
     s32 row;
     struct Unk020068b4Z heapParams;
-    struct Unk02005e08 displayParams;
+    struct DisplaySettingsDesc displayParams;
 
-    heap = func_02002e48(func_02002e50());
+    heap = GetHeap(GetCurrentHeapCall());
     heapParams.mUnk_00 = 0xff;
     heapParams.mUnk_02 = 0;
     func_020068b4(heap, &heapParams);
@@ -83,19 +83,19 @@ void InitEventMessageScreen(void) {
     func_020066f0(2, func_02006724);
     func_020066f0(3, NopEventMessageCallback);
     LoadSceneDirArchive(heap, 3);
-    func_02005e08(&displayParams);
-    displayParams.mUnk_02 = 5;
-    displayParams.mUnk_06 = 1;
-    displayParams.mUnk_0a = 1;
-    displayParams.mUnk_08 = 0;
-    displayParams.mUnk_0e = 8;
-    displayParams.mUnk_16 = 7;
-    displayParams.mUnk_18 = 0x10;
-    displayParams.mUnk_10 = 0x40;
-    display = func_0200562c(heap, &displayParams);
-    func_020055fc(&display->mUnk_2c, 2, 0, 0, 1, 5, 1, 0);
-    func_020055a4(&display->mUnk_2c, 1, 0, 0, 0, 0x18, 1);
-    screen = func_020038a8(heap, 0x99c);
+    InitDisplaySettingsDesc(&displayParams);
+    displayParams.mMainDisplayMask = 5;
+    displayParams.mDispMode = 1;
+    displayParams.mBg0As = 1;
+    displayParams.mMainBgMode = 0;
+    displayParams.mBankForBG = 8;
+    displayParams.mBankForTex = 7;
+    displayParams.mBankForTexPltt = 0x10;
+    displayParams.mBankForOBJ = 0x40;
+    display = CreateDisplaySettings(heap, &displayParams);
+    SetBg0Record(&display->mMainBgRecords, 2, 0, 0, 1, 5, 1, 0);
+    SetBg2RecordParams(&display->mMainBgRecords, 1, 0, 0, 0, 0x18, 1);
+    screen = HeapAlloc(heap, 0x99c);
     screen->mSelectedChoice = -1;
     screen->mView3d = NULL;
     screen->mMessageFile = FindSceneDirFile("/event.bmg");
@@ -104,7 +104,7 @@ void InitEventMessageScreen(void) {
     func_020ccd00(&screen->mWindowState, &screen->mMessages, 0x13f5, 1);
     screen->mTextChars = func_020073e4(heap, 0x20, 0x18, 0);
     gEventMessageScreen = screen;
-    func_020042d8(display);
+    InitDisplayFromSettings(display);
     gEventMessageScreen->mView3d = CreateEventMessageView3d(heap);
     GX_LoadBGPltt(gEventMessagePalette, 0, 0x20);
     for (row = 0; row < 0x18; row++) {
@@ -114,7 +114,7 @@ void InitEventMessageScreen(void) {
     }
     func_0208022c(gEventMessageScreen->mScreenMap, 0x600);
     GX_LoadBG2Scr(gEventMessageScreen->mScreenMap, 0, 0x600);
-    func_020058f0();
+    WaitIrqAndTurnOnDisplays();
 }
 
 static inline void ZeroEventMessageHalfwords(void *dest, u32 size) {
@@ -227,23 +227,23 @@ s32 RunEventMessageScreen(void) {
 
     running = TRUE;
     InitEventMessageScreen();
-    func_02003de8(0x1e);
+    StartFadeToClear(0x1e);
     do {
-        func_0200412c();
+        PrepareDisplayFrame();
         UpdateEventMessageScreen();
-        if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
             running = FALSE;
         }
-        func_02003fa4();
+        FinishDisplayFrame();
         textChars = gEventMessageScreen->mTextChars;
         func_0208022c(textChars->mUnk_00.mUnk_00, textChars->mUnk_10);
         func_02007344(gEventMessageScreen->mTextChars, 0, 0);
-        func_02003eec();
+        RecordFrameTimes();
     } while (running != 0);
-    func_02003cf0(0x3c);
-    func_02003aa0(UpdateEventMessageScreen, UploadEventMessageText);
+    StartFadeToFadedNegative(0x3c);
+    RunFramesUntilFaded(UpdateEventMessageScreen, UploadEventMessageText);
     ReleaseG3dManager();
-    func_02004270();
+    DisableAllBanksAndNullDisplaySettings();
     func_02006894();
     ReleaseSceneDirArchive();
     gEventMessageScreen = NULL;

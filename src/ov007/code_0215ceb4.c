@@ -68,7 +68,7 @@ void InitRelayP2p(void *heap, struct RelayRecord *recvData, s32 dataSize) {
     s32 i;
 
     InitP2p(heap, (ParentParameter *) &gP2pParentParam);
-    relay = func_020038a8(heap, 0x134);
+    relay = HeapAlloc(heap, 0x134);
     gRelayP2pWork = relay;
     relay->mRecvData = recvData;
     gRelayP2pWork->mBlockDataSize = dataSize;
@@ -77,10 +77,10 @@ void InitRelayP2p(void *heap, struct RelayRecord *recvData, s32 dataSize) {
     gRelayP2pWork->mSendDataSize = 0;
     for (i = 0; i < 2; i++) {
         gRelayP2pWork->mRecvBuffers[i] = NULL;
-        gRelayP2pWork->mBlockInfos[i] = func_020038a8(heap, 0x28);
-        gRelayP2pWork->mRecvBitmaps[i] = func_020038a8(heap, ComputeRelayBitmapSize(gRelayP2pWork->mBlockDataSize));
+        gRelayP2pWork->mBlockInfos[i] = HeapAlloc(heap, 0x28);
+        gRelayP2pWork->mRecvBitmaps[i] = HeapAlloc(heap, ComputeRelayBitmapSize(gRelayP2pWork->mBlockDataSize));
     }
-    gRelayP2pWork->mMpSendBuffer = func_02003850(heap, 0x200, 0x20);
+    gRelayP2pWork->mMpSendBuffer = HeapAllocAligned(heap, 0x200, 0x20);
     func_020066f0(0xb, PrintRelayDebug);
 }
 

@@ -286,12 +286,12 @@ void SetupMapSceneEnter(struct MenuScene *frames) {
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
     LoadConsoleSubBg(0x2b, "/ht_map_bg_00.NCLR", "/ht_map_bg_00.NCGR", "", "/ht_map_bg_00.NSCR");
     func_020f4b0c();
-    func_02003d80(0x10);
+    StartSubFadeToClear(0x10);
 }
 
 void UpdateMapSceneEnter(struct MenuScene *frames) {
     frames->mStateFrames++;
-    if (func_020039c8() == 0) {
+    if (IsSubBrightnessFadeClear() == 0) {
         return;
     }
     FinishConsoleSceneEnter();
@@ -300,12 +300,12 @@ void UpdateMapSceneEnter(struct MenuScene *frames) {
 void SetupMapSceneLeave(struct MenuScene *frames) {
     RequestCircleWipeEnd();
     frames->mStateFrames = 0;
-    func_02003c00(0x10);
+    StartSubFadeToFadedPositive(0x10);
 }
 
 void UpdateMapSceneLeave(struct MenuScene *frames) {
     frames->mStateFrames++;
-    if (func_02003a34()) {
+    if (IsSubBrightnessFadeFaded()) {
         gConsole->mLeaveDone = 1;
     }
 }

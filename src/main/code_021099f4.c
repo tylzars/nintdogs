@@ -229,11 +229,11 @@ void NopTitleSceneDraw(void) {}
 void NopTitleSceneSlot20(void) {}
 
 void SetupTitleSceneFadeIn(void) {
-    func_02003d80(0xa);
+    StartSubFadeToClear(0xa);
 }
 
 void UpdateTitleSceneFadeIn(void) {
-    if (func_020039c8() == 0) {
+    if (IsSubBrightnessFadeClear() == 0) {
         return;
     }
     FinishConsoleSceneEnter();

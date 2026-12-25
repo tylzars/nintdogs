@@ -97,8 +97,8 @@ s32 RunWalk(struct DogSelectArgs *args) {
     dogIndex = args->mDogIndex;
     returnValue = 0;
     running = 1;
-    heap = func_02002e48(func_02002e50());
-    walkRun = func_020038a8(heap, 0x2324);
+    heap = GetHeap(GetCurrentHeapCall());
+    walkRun = HeapAlloc(heap, 0x2324);
     walkRun->mUnk_00 = running;
     walkRun->mUnk_02 = dogIndex;
     walkRun->mUnk_04 = 0;
@@ -109,8 +109,8 @@ s32 RunWalk(struct DogSelectArgs *args) {
     while (running != 0) {
         ResetWalkData();
         SetupWalkField(args->mDogIndex);
-        func_02002fc0(task, RunField);
-        exitCode = func_02002e60(task, NULL);
+        InitHeapCall(task, RunField);
+        exitCode = RunHeapCall(task, NULL);
         gWalkRun->mUnk_00 = 0;
         gWalkRun->mUnk_04 = 0;
         switch (exitCode) {
@@ -123,18 +123,18 @@ s32 RunWalk(struct DogSelectArgs *args) {
                 break;
             case 6:
                 SetupWalkAgilityField(NULL, args->mDogIndex, args->mClass);
-                func_02002fc0(task, RunField);
-                func_02002e60(task, NULL);
+                InitHeapCall(task, RunField);
+                RunHeapCall(task, NULL);
                 break;
             case 0xe:
                 SetupWalkParkField(args->mDogIndex);
-                func_02002fc0(task, RunField);
-                func_02002e60(task, NULL);
+                InitHeapCall(task, RunField);
+                RunHeapCall(task, NULL);
                 break;
             case 0x15:
                 SetupWalkMeetField(args->mDogIndex);
-                func_02002fc0(task, RunField);
-                func_02002e60(task, NULL);
+                InitHeapCall(task, RunField);
+                RunHeapCall(task, NULL);
                 gWalkRun->mUnk_04 = (s16) 1;
                 break;
             case 0x12:
@@ -293,7 +293,7 @@ void UpdateNetPlayModeWork(struct NetPlayModeWork *work) {
 struct Unk020dc008 *CreateNetPlayModeWork(NNSFndHeapHandle heap) {
     struct Unk020dc008 *work;
 
-    work = func_020038a8(heap, 0x20);
+    work = HeapAlloc(heap, 0x20);
     InitFieldModeWork(work);
     work->mUnk_00 = 0xb;
     work->mUnk_14 = NopNetPlayModeWork;

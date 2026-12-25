@@ -24,7 +24,7 @@ void **gScanScreenView3d;
 
 void InitScanScreen(void) {
     void *heap;
-    struct Unk0200562c *display;
+    struct DisplaySettings *display;
     void **viewSlot;
     void *view;
     struct Camera *camera;
@@ -32,10 +32,10 @@ void InitScanScreen(void) {
     Vec3 *position;
     Vec3 *direction;
     struct Unk020068b4Z heapParams;
-    struct Unk02005e08 displayParams;
+    struct DisplaySettingsDesc displayParams;
     struct View3dParams viewParams;
 
-    heap = func_02002e48(func_02002e50());
+    heap = GetHeap(GetCurrentHeapCall());
     heapParams.mUnk_00 = 0xff;
     heapParams.mUnk_02 = 0;
     func_020068b4(heap, &heapParams);
@@ -44,21 +44,21 @@ void InitScanScreen(void) {
     func_020066f0(2, func_020067c8);
     func_020066f0(3, func_02006724);
     func_020c0e24();
-    func_02005e08(&displayParams);
-    displayParams.mUnk_02 = 1;
-    displayParams.mUnk_06 = 1;
-    displayParams.mUnk_0a = 1;
-    displayParams.mUnk_08 = 0;
-    displayParams.mUnk_0e = 8;
-    displayParams.mUnk_16 = 7;
-    displayParams.mUnk_18 = 0x10;
-    displayParams.mUnk_10 = 0x40;
-    display = func_0200562c(heap, &displayParams);
-    func_020055fc(&display->mUnk_2c, 1, 0, 0, 1, 5, 1, 0);
-    viewSlot = func_020038a8(heap, 4);
+    InitDisplaySettingsDesc(&displayParams);
+    displayParams.mMainDisplayMask = 1;
+    displayParams.mDispMode = 1;
+    displayParams.mBg0As = 1;
+    displayParams.mMainBgMode = 0;
+    displayParams.mBankForBG = 8;
+    displayParams.mBankForTex = 7;
+    displayParams.mBankForTexPltt = 0x10;
+    displayParams.mBankForOBJ = 0x40;
+    display = CreateDisplaySettings(heap, &displayParams);
+    SetBg0Record(&display->mMainBgRecords, 1, 0, 0, 1, 5, 1, 0);
+    viewSlot = HeapAlloc(heap, 4);
     *viewSlot = NULL;
     gScanScreenView3d = viewSlot;
-    func_020042d8(display);
+    InitDisplayFromSettings(display);
     InitG3dManager(heap);
     SetupModelResList();
     InitView3dParams(&viewParams);
@@ -76,7 +76,7 @@ void InitScanScreen(void) {
     direction = &camera->mForward;
     func_02006a20(direction, direction);
     *gScanScreenView3d = view;
-    func_020058f0();
+    WaitIrqAndTurnOnDisplays();
 }
 
 void UpdateScanScreen(void) {
@@ -112,9 +112,9 @@ s32 RunScanScreen(void) {
 
     running = TRUE;
     InitScanScreen();
-    func_02003de8(0x1e);
+    StartFadeToClear(0x1e);
     while (running != 0) {
-        func_0200412c();
+        PrepareDisplayFrame();
         func_020ca618(*gScanScreenView3d);
         pressed = gKeyState.mPressed;
         if ((u16) (pressed & 1) != 0) {
@@ -132,16 +132,16 @@ s32 RunScanScreen(void) {
             gScanFoundTimer = timer;
         }
         func_020c089c(timer);
-        if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0 && (u16) (gKeyState.mDown & 4) != 0) {
+        if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0 && (u16) (gKeyState.mDown & 4) != 0) {
             running = FALSE;
         }
-        func_02003fa4();
-        func_02003eec();
+        FinishDisplayFrame();
+        RecordFrameTimes();
     }
-    func_02003cf0(0x3c);
-    func_02003aa0(UpdateScanScreen, NopScanScreenUpload);
+    StartFadeToFadedNegative(0x3c);
+    RunFramesUntilFaded(UpdateScanScreen, NopScanScreenUpload);
     ReleaseG3dManager();
-    func_02004270();
+    DisableAllBanksAndNullDisplaySettings();
     func_02006894();
     gScanScreenView3d = NULL;
     return 0;

@@ -417,7 +417,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                             messageId = 0x2527;
                         }
                         scene->mState = HOTEL_SELECT_STATE_SHOW_DOG;
-                        func_02003c48(0xa);
+                        StartMainFadeToFadedPositive(0xa);
                     } else {
                         messageId = 0x2523;
                         scene->mState = HOTEL_SELECT_STATE_REFUSED;
@@ -426,7 +426,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                     return;
                 case PICK_SOURCE_HOTEL:
                     OpenMessageWindow(8, 0x2531, NULL, GetHotelSelectTagText, NULL);
-                    func_02003c48(0xa);
+                    StartMainFadeToFadedPositive(0xa);
                     scene->mState = HOTEL_SELECT_STATE_SHOW_DOG;
                     return;
                 case PICK_SOURCE_BOTH:
@@ -440,7 +440,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                     } else {
                         scene->mState = HOTEL_SELECT_STATE_SHOW_DOG;
                         messageId = 0x2545;
-                        func_02003c48(0xa);
+                        StartMainFadeToFadedPositive(0xa);
                     }
                     OpenMessageWindow(8, messageId, NULL, GetHotelSelectTagText, NULL);
                     return;
@@ -457,7 +457,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                     switch (yesAction) {
                         case HOTEL_ACTION_SWAP:
                             if (scene->mPickSource == PICK_SOURCE_HOME) {
-                                func_02003c48(0xa);
+                                StartMainFadeToFadedPositive(0xa);
                                 scene->mMessageId = 0x2530;
                                 scene->mPickSource = PICK_SOURCE_HOTEL;
                                 scene->mState = HOTEL_SELECT_STATE_HIDE_DOG;
@@ -495,7 +495,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                             break;
                     }
                     scene->mState = HOTEL_SELECT_STATE_HIDE_DOG;
-                    func_02003c48(0xa);
+                    StartMainFadeToFadedPositive(0xa);
                     return;
             }
             break;
@@ -512,7 +512,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                     scene->mHotelDogIndex = -1;
                     scene->mHomeDogIndex = scene->mHotelDogIndex;
                     scene->mState = HOTEL_SELECT_STATE_HIDE_DOG;
-                    func_02003c48(0xa);
+                    StartMainFadeToFadedPositive(0xa);
                     return;
             }
             break;
@@ -643,12 +643,12 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
             scene->mState = HOTEL_SELECT_STATE_SAVE_WAIT;
             return;
         case HOTEL_SELECT_STATE_SHOW_DOG:
-            if (func_02003a50() == 0) {
+            if (IsMainBrightnessFadeFaded() == 0) {
                 return;
             }
             LoadConsoleMainBg(0x37, "/ht_shopUp_bokasi_bg_04.NCLR", "/ht_shopUp_bokasi_bg_04.NCGR",
                               "/ht_shopUp_bokasi_bg_04.NSCR", "/ht_shopUp_bokasi_bg_04.NSCR");
-            func_02003db4(0xa);
+            StartMainFadeToClear(0xa);
             showSource = scene->mPickSource;
             switch (showSource) {
                 case PICK_SOURCE_HOME:
@@ -672,22 +672,22 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
             scene->mState = HOTEL_SELECT_STATE_SHOW_DOG_WAIT;
             return;
         case HOTEL_SELECT_STATE_SHOW_DOG_WAIT:
-            if (func_020039e4() != 0) {
+            if (IsMainBrightnessFadeClear() != 0) {
                 scene->mState = HOTEL_SELECT_STATE_CONFIRM;
             }
             return;
         case HOTEL_SELECT_STATE_HIDE_DOG:
-            if (func_02003a50() == 0) {
+            if (IsMainBrightnessFadeFaded() == 0) {
                 return;
             }
             LoadConsoleMainBg(0x36, "/ht_shopUp_bg_04.NCLR", "/ht_shopUp_bg_04.NCGR", "/ht_shopUp_bg_04.NSCR",
                               "/ht_shopUp_bg_04.NSCR");
-            func_02003db4(0xa);
+            StartMainFadeToClear(0xa);
             ReleaseHotelSelectDogs();
             scene->mState = HOTEL_SELECT_STATE_HIDE_DOG_WAIT;
             return;
         case HOTEL_SELECT_STATE_HIDE_DOG_WAIT:
-            if (func_020039e4() == 0) {
+            if (IsMainBrightnessFadeClear() == 0) {
                 return;
             }
             if (scene->mShowHotelPending != 0) {

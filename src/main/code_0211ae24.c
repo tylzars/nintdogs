@@ -210,7 +210,7 @@ void UpdateOptionTopSceneMain(struct OptionTopScene *scene) {
             }
             *savedChoice = -1;
             PlayCommonSound(0x2c);
-            func_02003c00(0x14);
+            StartSubFadeToFadedPositive(0x14);
             break;
         case 4:
             gone = 1;

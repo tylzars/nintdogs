@@ -320,7 +320,7 @@ void InitRopeItem(struct ItemObject *item, s32 *heap) {
     item->mMoveLevelCallback = UpdateRopeMoveLevel;
     item->mGripThickness = 0x19a;
     item->mStatus.mReactionOverride = 2;
-    item->mWork = func_020038a8(heap, 0x124);
+    item->mWork = HeapAlloc(heap, 0x124);
     points = item->mWork;
     for (point = 0; point < 0xb; points++) {
         points->x = 0;

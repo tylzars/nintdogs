@@ -110,7 +110,7 @@ void InitWalkMap(void *heap) {
     long entry;
 
     dog = GetDogObject(gWalkRun->mUnk_02);
-    gWalkMap = func_020038a8(heap, 0x36d0);
+    gWalkMap = HeapAlloc(heap, 0x36d0);
     gWalkMap->mUnk_36bc = heap;
     GXS_SetGraphicsMode(0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0xc808;

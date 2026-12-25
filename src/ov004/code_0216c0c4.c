@@ -36,7 +36,7 @@ struct Unkov004_0216e3c4B *func_ov004_0216ca44(NNSFndHeapHandle a0) {
     if (v1) {
         return v1;
     }
-    v2 = func_020038a8(a0, 0x48);
+    v2 = HeapAlloc(a0, 0x48);
     data_ov004_0216e3c4 = v2;
     InitGroupNode(&v2->mUnk_1c);
     data_ov004_0216e3c4->mUnk_00 = 0;

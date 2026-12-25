@@ -79,7 +79,7 @@ void InitGridEditor(void) {
     struct GridEditor *editor;
     struct Unk020068b4Z heapParams;
 
-    heap = func_02002e48(func_02002e50());
+    heap = GetHeap(GetCurrentHeapCall());
     heapParams.mUnk_00 = 0xff;
     heapParams.mUnk_02 = 0;
     func_020068b4(heap, &heapParams);
@@ -88,9 +88,9 @@ void InitGridEditor(void) {
     func_020066f0(1, func_020067c8);
     func_020066f0(2, func_02006724);
     func_020066f0(3, NopGridEditorCallback);
-    func_020042d8(CreateGridEditorDisplay(heap));
+    InitDisplayFromSettings(CreateGridEditorDisplay(heap));
     reg_GX_POWCNT &= ~0x8000;
-    editor = func_020038a8(heap, 0xe10);
+    editor = HeapAlloc(heap, 0xe10);
     gGridEditor = editor;
     editor->mHeap = heap;
     gGridEditor->mWidth = 8;
@@ -98,7 +98,7 @@ void InitGridEditor(void) {
     GX_LoadBG2Char(gGridEditorChars, 0, 0x400);
     GX_LoadBGPltt(gGridEditorPalette, 0, 0x20);
     InitGridEditorMap();
-    func_020058f0();
+    WaitIrqAndTurnOnDisplays();
 }
 
 static inline s32 IsGridEditorTouchDown(const struct TouchState *touch) {
@@ -201,21 +201,21 @@ s32 RunGridEditor(void) {
 
     running = TRUE;
     InitGridEditor();
-    func_02003de8(0x1e);
+    StartFadeToClear(0x1e);
     while (running != 0) {
-        func_0200412c();
+        PrepareDisplayFrame();
         UpdateGridEditor();
-        if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
             running = FALSE;
         }
-        func_02003fa4();
+        FinishDisplayFrame();
         func_0208022c(gGridEditor->mScreenMap, 0x600);
         GX_LoadBG2Scr(gGridEditor->mScreenMap, 0, 0x600);
-        func_02003eec();
+        RecordFrameTimes();
     }
-    func_02003cf0(0x3c);
-    func_02003aa0(UpdateGridEditor, UploadGridEditorMap);
-    func_02004270();
+    StartFadeToFadedNegative(0x3c);
+    RunFramesUntilFaded(UpdateGridEditor, UploadGridEditorMap);
+    DisableAllBanksAndNullDisplaySettings();
     func_02006894();
     return 0;
 }

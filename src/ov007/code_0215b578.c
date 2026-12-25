@@ -383,22 +383,22 @@ u8 PrintRelayParentData(u8 line) {
 
     if (WBT_GetCurrentDownloadProgress(0x438, WBT_AidbitmapToAid(gRelayP2pWork->mTargetBitmap), &received, &total) !=
         0) {
-        func_02005e68(1, line, "DLProg:  %d / %d", received, total);
+        PrintDebugText(1, line, "DLProg:  %d / %d", received, total);
         line++;
     }
-    func_02005e68(1, line, "AID: RecvData");
+    PrintDebugText(1, line, "AID: RecvData");
     line++;
     for (aid = 0; aid < 0x10; aid++) {
         if (gRelayP2pWork->mRecvBuffers[aid] != NULL) {
-            func_02005e68(1, line, "%d", aid);
+            PrintDebugText(1, line, "%d", aid);
             for (i = 0; i < 0xa; i++) {
-                func_02005e68(i + 5, line, "%c", gRelayP2pWork->mRecvBuffers[aid][i]);
+                PrintDebugText(i + 5, line, "%c", gRelayP2pWork->mRecvBuffers[aid][i]);
             }
-            func_02005e68(0xf, line, "...");
+            PrintDebugText(0xf, line, "...");
             for (i = 0; i < 0xa; i++) {
                 relay = gRelayP2pWork;
                 blockSize = relay->mBlockInfos[WBT_AidbitmapToAid(relay->mTargetBitmap)]->mBlockSize;
-                func_02005e68(i + 0x12, line, "%c", *(gRelayP2pWork->mRecvBuffers[aid] + i + blockSize - 0xa));
+                PrintDebugText(i + 0x12, line, "%c", *(gRelayP2pWork->mRecvBuffers[aid] + i + blockSize - 0xa));
             }
             line++;
         }
@@ -416,22 +416,22 @@ u8 PrintRelayChildData(u8 line) {
 
     if (WBT_GetCurrentDownloadProgress(0x438, WBT_AidbitmapToAid(gRelayP2pWork->mTargetBitmap), &received, &total) !=
         0) {
-        func_02005e68(1, line, "DLProg:  %d / %d", received, total);
+        PrintDebugText(1, line, "DLProg:  %d / %d", received, total);
         line++;
     }
-    func_02005e68(1, line + 1, "AID: RecvData");
+    PrintDebugText(1, line + 1, "AID: RecvData");
     line += 2;
     for (aid = 0; aid < 0x10; aid++) {
         if (gRelayP2pWork->mRecvBuffers[aid] != NULL) {
-            func_02005e68(1, line, "%d", aid);
+            PrintDebugText(1, line, "%d", aid);
             for (i = 0; i < 0xa; i++) {
-                func_02005e68(i + 5, line, "%c", gRelayP2pWork->mRecvBuffers[aid][i]);
+                PrintDebugText(i + 5, line, "%c", gRelayP2pWork->mRecvBuffers[aid][i]);
             }
-            func_02005e68(0xf, line, "...");
+            PrintDebugText(0xf, line, "...");
             for (i = 0; i < 0xa; i++) {
                 relay = gRelayP2pWork;
                 blockSize = relay->mBlockInfos[WBT_AidbitmapToAid(relay->mTargetBitmap)]->mBlockSize;
-                func_02005e68(i + 0x12, line, "%c", *(gRelayP2pWork->mRecvBuffers[aid] + i + blockSize - 0xa));
+                PrintDebugText(i + 0x12, line, "%c", *(gRelayP2pWork->mRecvBuffers[aid] + i + blockSize - 0xa));
             }
             line++;
         }
@@ -448,12 +448,12 @@ s32 PrintRelayP2pStatus(u8 line) {
     s32 state;
 
     next = PrintP2pStatus(line);
-    func_02005e68(0, (next + 1) & 0xff, "%s", gRelayP2pStatusNames[GetRelayP2pStatus()]);
-    func_02005e68(0, (next + 2) & 0xff, "%s ,IsFin:%1d ", gBtStateNames[gRelayP2pWork->mBtState]);
+    PrintDebugText(0, (next + 1) & 0xff, "%s", gRelayP2pStatusNames[GetRelayP2pStatus()]);
+    PrintDebugText(0, (next + 2) & 0xff, "%s ,IsFin:%1d ", gBtStateNames[gRelayP2pWork->mBtState]);
     relay = gRelayP2pWork;
-    func_02005e68(1, (next + 3) & 0xff, "WBT_AID:%d, Snd:%d,Rcv:%d", WBT_GetOwnAid(), relay->mSendDone,
-                  relay->mRecvDone);
-    func_02005e68(1, (next + 4) & 0xff, "UsrInfo:%d PICT:%d", gRelayUserGameInfo.mUnk_00_h, gRelayP2pWork->mPictTimer);
+    PrintDebugText(1, (next + 3) & 0xff, "WBT_AID:%d, Snd:%d,Rcv:%d", WBT_GetOwnAid(), relay->mSendDone,
+                   relay->mRecvDone);
+    PrintDebugText(1, (next + 4) & 0xff, "UsrInfo:%d PICT:%d", gRelayUserGameInfo.mUnk_00_h, gRelayP2pWork->mPictTimer);
     dataLine = (next + 5) & 0xff;
     state = GetP2pState();
     switch (state) {
@@ -474,7 +474,7 @@ void InitP2p(s32 *heap, ParentParameter *parentParam) {
     u32 recvSize;
     u32 otherSize;
 
-    work = func_020038a8(heap, 0x5c);
+    work = HeapAlloc(heap, 0x5c);
     gP2pWork = work;
     work->mState = P2P_STATE_HW_OFF;
     gP2pWork->mParentParam = parentParam;
@@ -490,14 +490,14 @@ void InitP2p(s32 *heap, ParentParameter *parentParam) {
         sendSize = childSize;
     }
     gP2pWork->mSendBufferSize = sendSize;
-    gP2pWork->mSendBuffer = func_02003850(heap, gP2pWork->mSendBufferSize, 0x20);
+    gP2pWork->mSendBuffer = HeapAllocAligned(heap, gP2pWork->mSendBufferSize, 0x20);
     recvSize = ((parentParam->mChildMaxSize + 0xe) * parentParam->mMaxEntry + 0x29 & ~0x1f) << 1;
     otherSize = ((parentParam->mParentMaxSize + 0x55) & ~0x1f) << 1;
     if (recvSize <= otherSize) {
         recvSize = otherSize;
     }
     gP2pWork->mRecvBufferSize = recvSize;
-    gP2pWork->mRecvBuffer = func_02003850(heap, gP2pWork->mRecvBufferSize, 0x20);
+    gP2pWork->mRecvBuffer = HeapAllocAligned(heap, gP2pWork->mRecvBufferSize, 0x20);
     gP2pWork->mChannel = 0;
     gP2pWork->mAutoRole = 0;
     gP2pWork->mResetPending = 0;

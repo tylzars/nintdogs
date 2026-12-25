@@ -142,7 +142,7 @@ void UpdateKennelIntroTask(struct KennelIntroTask *task) {
 struct KennelIntroTask *CreateKennelIntroTask(NNSFndHeapHandle heap) {
     struct KennelIntroTask *task;
 
-    task = func_020038a8(heap, 0x28);
+    task = HeapAlloc(heap, 0x28);
     InitFieldModeWork(task);
     task->mUnk_00 = 1;
     task->mUnk_10 = UpdateKennelIntroTask;

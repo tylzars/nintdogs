@@ -123,7 +123,7 @@ void UpdateFieldMode8005Work(struct Unk020ecb28 *work) {
         default:
             return;
         case 0:
-            if (func_02003a00() == 0) {
+            if (AreBrightnessFadesClear() == 0) {
                 return;
             }
             work->mUnk_04 = 0x1200;
@@ -151,7 +151,7 @@ void UpdateFieldMode8005Work(struct Unk020ecb28 *work) {
 struct Unk020ecb28 *CreateFieldMode8005Work(NNSFndHeapHandle heap) {
     struct Unk020ecb28 *work;
 
-    work = func_020038a8(heap, 0x20);
+    work = HeapAlloc(heap, 0x20);
     InitFieldModeWork(work);
     work->mUnk_00 = 0x11;
     work->mUnk_10 = UpdateFieldMode8005Work;
@@ -164,12 +164,12 @@ struct Unk020ecb28 *CreateFieldMode8005Work(NNSFndHeapHandle heap) {
 s32 RunScanStopScreen(void) {
     s32 running;
     NNSFndHeapHandle heap;
-    struct Unk0200562c *object;
+    struct DisplaySettings *object;
     struct Unk020068b4Z config;
-    struct Unk02005e08 setup;
+    struct DisplaySettingsDesc setup;
 
     running = 1;
-    heap = func_02002e48(func_02002e50());
+    heap = GetHeap(GetCurrentHeapCall());
     config.mUnk_00 = 0xff;
     config.mUnk_02 = 0;
     func_020068b4(heap, &config);
@@ -177,27 +177,27 @@ s32 RunScanStopScreen(void) {
     func_020066f0(0, func_02006890);
     func_020066f0(running, func_020067c8);
     func_020066f0(2, func_02006724);
-    func_02005e08(&setup);
-    setup.mUnk_02 = 1;
-    setup.mUnk_06 = 1;
-    setup.mUnk_08 = 0;
-    setup.mUnk_0a = 0;
-    setup.mUnk_0e = 0xf;
-    setup.mUnk_10 = 0x70;
-    object = func_0200562c(heap, &setup);
-    func_020055fc(&object->mUnk_2c, 1, 0, 0, 1, 5, 1, 0);
-    func_020042d8(object);
-    func_020058f0();
+    InitDisplaySettingsDesc(&setup);
+    setup.mMainDisplayMask = 1;
+    setup.mDispMode = 1;
+    setup.mMainBgMode = 0;
+    setup.mBg0As = 0;
+    setup.mBankForBG = 0xf;
+    setup.mBankForOBJ = 0x70;
+    object = CreateDisplaySettings(heap, &setup);
+    SetBg0Record(&object->mMainBgRecords, 1, 0, 0, 1, 5, 1, 0);
+    InitDisplayFromSettings(object);
+    WaitIrqAndTurnOnDisplays();
     func_020c0aec();
     while (running != 0) {
-        func_0200412c();
+        PrepareDisplayFrame();
         if (func_020c0ab8() != 0) {
             running = 0;
         }
-        func_02003fa4();
-        func_02003eec();
+        FinishDisplayFrame();
+        RecordFrameTimes();
     }
-    func_02004270();
+    DisableAllBanksAndNullDisplaySettings();
     func_02006894();
     return 0;
 }
@@ -224,7 +224,7 @@ void UpdateDogInfoFieldState(struct Unk0203b934_108 *field) {
             StartFieldLeave(field, 0);
             return;
         case 4:
-            if (func_02003a34() == 0) {
+            if (IsSubBrightnessFadeFaded() == 0) {
                 return;
             }
             EnterNextFieldState(field);
@@ -310,7 +310,7 @@ void UpdateFieldMode11Work(struct Unk020dc008 *work) {
         default:
             return;
         case 0:
-            if (func_02003a00() != 0) {
+            if (AreBrightnessFadesClear() != 0) {
                 work->mUnk_04 = 0x1100;
                 work->mUnk_06 = 0;
             }
@@ -327,7 +327,7 @@ void UpdateFieldMode11Work(struct Unk020dc008 *work) {
 struct Unk020dc008 *CreateFieldMode11Work(NNSFndHeapHandle heap) {
     struct Unk020dc008 *work;
 
-    work = func_020038a8(heap, 0x1c);
+    work = HeapAlloc(heap, 0x1c);
     InitFieldModeWork(work);
     work->mUnk_00 = 0x10;
     work->mUnk_10 = UpdateFieldMode11Work;

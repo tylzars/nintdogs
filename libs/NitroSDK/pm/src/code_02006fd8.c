@@ -367,7 +367,7 @@ void func_020075e4(s32 a0, s32 a1, s32 a2) {
 NNSGfdVramTransferTask **func_020075b8(NNSFndHeapHandle a0) {
     NNSGfdVramTransferTask *v1;
 
-    v1 = func_020038a8(a0, 0x300);
+    v1 = HeapAlloc(a0, 0x300);
     NNS_GfdInitVramTransferManager(v1, 0x30);
     data_0214d754 = v1;
     return &data_0214d754;
@@ -429,10 +429,10 @@ struct Unk02007344 *func_020073e4(NNSFndHeapHandle a0, s32 a1, s32 a2, s32 a3) {
     } else {
         v3 = (v1 * v2 >> 2 << 1);
     }
-    v4 = func_020038a8(a0, v3);
+    v4 = HeapAlloc(a0, v3);
     b8 = 0;
     MIi_CpuClear16(b8, v4, v3);
-    v5 = func_020038a8(a0, 0x14);
+    v5 = HeapAlloc(a0, 0x14);
     func_02086528(&v5->mUnk_00, v4, v1, v2, a3, 0);
     v5->mUnk_10 = v3;
     return v5;
@@ -575,7 +575,7 @@ struct Unk0214d750B *func_020070b0(NNSFndHeapHandle a0) {
     struct RTCTime *v2;
     TPCalibrateParam b0;
 
-    v1 = func_020038a8(a0, 0x44);
+    v1 = HeapAlloc(a0, 0x44);
     TP_Init();
     if (TP_GetUserInfo(&b0) != 0) {
         TP_SetCalibrateParam(&b0);

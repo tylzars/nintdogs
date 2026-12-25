@@ -9,9 +9,9 @@
 #include "screen_data_unpack.h"
 #include "sound_archive_open_and_lookup.h"
 
-BOOL *func_02006018(void);
-void func_02005fd4(void);
-void func_02005fc0(void);
-void func_02005f74(void);
-void func_02005e68(u8 a0, u8 a1, const char *a2, ...);
-void func_02006074(void *a0, char *a1, char *a2);
+BOOL *EnableDebugText(void);
+void UploadDebugTextScreen(void);
+void DisableDebugText(void);
+void ClearDebugText(void);
+void PrintDebugText(u8 x, u8 y, const char *format, ...);
+void LoadDebugFont(void *heap, char *charPath, char *palettePath);

@@ -235,13 +235,13 @@ void SetupMainMenuSceneEnter(struct MenuScene *scene) {
         PlaceSlideIn(&scene->mButtonSlide3);
         PlaceSlideIn(&scene->mButtonSlide4);
     }
-    func_02003d80(0x10);
+    StartSubFadeToClear(0x10);
     ShowMoneyCounter();
 }
 
 void UpdateMainMenuSceneEnter(struct MenuScene *scene) {
     scene->mStateFrames++;
-    if (func_020039c8() == 0) {
+    if (IsSubBrightnessFadeClear() == 0) {
         return;
     }
     FinishConsoleSceneEnter();
@@ -256,7 +256,7 @@ void SetupMainMenuSceneLeave(struct MenuScene *scene) {
         case 2:
         case 3:
         case 5:
-            func_02003c00(0x10);
+            StartSubFadeToFadedPositive(0x10);
             break;
         case 0:
         case 6:
@@ -265,7 +265,7 @@ void SetupMainMenuSceneLeave(struct MenuScene *scene) {
             StartSlideOut(&scene->mButtonSlide2);
             StartSlideOut(&scene->mButtonSlide3);
             StartSlideOut(&scene->mButtonSlide4);
-            func_02003c00(0x10);
+            StartSubFadeToFadedPositive(0x10);
             break;
     }
 }
@@ -279,7 +279,7 @@ void UpdateMainMenuSceneLeave(struct MenuScene *scene) {
         scene->mSelectedScale -= 0x100;
         return;
     }
-    if (func_02003a34() != 0) {
+    if (IsSubBrightnessFadeFaded() != 0) {
         gConsole->mLeaveDone = 1;
     }
 }

@@ -20,7 +20,7 @@ void CreateJoyTestWireless(s32 *heap, ParentParameter *parentParam) {
     u32 recvSize;
     u32 parentRecvSize;
 
-    wireless = func_020038a8(heap, 0x3c);
+    wireless = HeapAlloc(heap, 0x3c);
     gJoyTestWireless = wireless;
     wireless->mState = JOY_TEST_WIRELESS_STOPPED;
     gJoyTestWireless->mParentParam = parentParam;
@@ -33,14 +33,14 @@ void CreateJoyTestWireless(s32 *heap, ParentParameter *parentParam) {
         sendSize = childSize;
     }
     gJoyTestWireless->mSendBufferSize = sendSize;
-    gJoyTestWireless->mSendBuffer = func_02003850(heap, gJoyTestWireless->mSendBufferSize, 0x20);
+    gJoyTestWireless->mSendBuffer = HeapAllocAligned(heap, gJoyTestWireless->mSendBufferSize, 0x20);
     recvSize = ((parentParam->mChildMaxSize + 0xe) * parentParam->mMaxEntry + 0x29 & ~0x1f) << 1;
     parentRecvSize = ((parentParam->mParentMaxSize + 0x55) & ~0x1f) << 1;
     if (recvSize <= parentRecvSize) {
         recvSize = parentRecvSize;
     }
     gJoyTestWireless->mRecvBufferSize = recvSize;
-    gJoyTestWireless->mRecvBuffer = func_02003850(heap, gJoyTestWireless->mRecvBufferSize, 0x20);
+    gJoyTestWireless->mRecvBuffer = HeapAllocAligned(heap, gJoyTestWireless->mRecvBufferSize, 0x20);
     gJoyTestWireless->mBestChannel = 0;
     gJoyTestWireless->mResetPending = 0;
     func_020c0840();

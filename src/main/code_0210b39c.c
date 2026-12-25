@@ -89,7 +89,7 @@ void func_0210c79c(struct ItemObject *a0, s32 *a1) {
     a0->mEnterStateCallback = func_0210c568;
     a0->mUpdateStateCallback = func_0210b9e8;
     a0->mRemoveCallback = func_0210c790;
-    a0->mWork = func_020038a8(a1, 0xb0);
+    a0->mWork = HeapAlloc(a1, 0xb0);
     v1 = a0->mWork;
     v1->mUnk_00 = GetItemPhysicsParams(0x20);
     snprintf(b0, 0x40, "%s:Toy_a_walk.nsbca", a0->mArcName);

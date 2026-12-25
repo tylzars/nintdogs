@@ -36,7 +36,7 @@ void InitMBoxItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdateMBoxState;
     item->mRemoveCallback = RemoveMBoxItem;
     item->mSoundCallback = UpdateMBoxSound;
-    item->mWork = func_020038a8(heap, 0x1c);
+    item->mWork = HeapAlloc(heap, 0x1c);
     work = item->mWork;
     if (work != NULL) {
         snprintf(path, 0x40, "%s:handle_a.nsbca", item->mArcName);

@@ -295,7 +295,7 @@ void InitConsoleArchives(struct Console *archives, NNSFndHeapHandle heap) {
     } else {
         size = 0x40000;
     }
-    gConsoleArchives->mHeap = func_020034f0(heap, size);
+    gConsoleArchives->mHeap = CreateFrmHeapFromFront(heap, size);
 }
 
 s32 RecordConsoleHeapState(void) {

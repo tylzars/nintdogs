@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-void func_0200245c(u32 a0, u32 a1, u32 a2);
+void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern);

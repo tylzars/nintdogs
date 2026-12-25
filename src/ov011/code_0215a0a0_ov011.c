@@ -81,7 +81,7 @@ struct DogViewer *CreateDogViewer(NNSFndHeapHandle heap) {
     struct DogViewer *viewer;
     u16 zero;
 
-    viewer = func_020038a8(heap, 0x908);
+    viewer = HeapAlloc(heap, 0x908);
     viewer->mView3d = NULL;
     viewer->mDogLoader = func_020c8068(heap, NULL, 0xa4, 0);
     viewer->mDogLoader->mUnk_74 = (s32(*)()) SetupDogViewerModel;
@@ -108,7 +108,7 @@ struct DogViewer *CreateDogViewer(NNSFndHeapHandle heap) {
 struct LightNode *CreateDogViewerLight(NNSFndHeapHandle heap, s32 lightIndex) {
     struct LightNode *light;
 
-    light = func_020038a8(heap, 0x30);
+    light = HeapAlloc(heap, 0x30);
     InitLight(light, lightIndex);
     if (lightIndex == 0) {
         light->mColor = 0x7fff;
@@ -185,11 +185,11 @@ void *CreateDogViewerView3d(NNSFndHeapHandle heap) {
 
 void InitDogViewer(void) {
     NNSFndHeapHandle heap;
-    struct Unk0200562c *display;
+    struct DisplaySettings *display;
     struct Unk020068b4Z heapParams;
-    struct Unk02005e08 displayParams;
+    struct DisplaySettingsDesc displayParams;
 
-    heap = func_02002e48(func_02002e50());
+    heap = GetHeap(GetCurrentHeapCall());
     heapParams.mUnk_00 = 0xff;
     heapParams.mUnk_02 = 0;
     func_020068b4(heap, &heapParams);
@@ -198,25 +198,25 @@ void InitDogViewer(void) {
     func_020066f0(1, func_020067c8);
     func_020066f0(2, func_02006724);
     func_020066f0(3, NopDogViewerCallback3);
-    func_02005e08(&displayParams);
-    displayParams.mUnk_02 = 1;
-    displayParams.mUnk_06 = 1;
-    displayParams.mUnk_0a = 1;
-    displayParams.mUnk_08 = 0;
-    displayParams.mUnk_16 = 7;
-    displayParams.mUnk_18 = 0x30;
-    displayParams.mUnk_0e = 8;
-    displayParams.mUnk_10 = 0x40;
-    display = func_0200562c(heap, &displayParams);
-    func_020054f8(display, 0xfc00);
-    func_020055fc(&display->mUnk_2c, 1, 0, 0, 1, 5, 1, 0);
+    InitDisplaySettingsDesc(&displayParams);
+    displayParams.mMainDisplayMask = 1;
+    displayParams.mDispMode = 1;
+    displayParams.mBg0As = 1;
+    displayParams.mMainBgMode = 0;
+    displayParams.mBankForTex = 7;
+    displayParams.mBankForTexPltt = 0x30;
+    displayParams.mBankForBG = 8;
+    displayParams.mBankForOBJ = 0x40;
+    display = CreateDisplaySettings(heap, &displayParams);
+    SetG3xClearColor(display, 0xfc00);
+    SetBg0Record(&display->mMainBgRecords, 1, 0, 0, 1, 5, 1, 0);
     LoadDogKeepArchive(heap);
     func_020c81b8(heap, 1);
     gDogViewer = CreateDogViewer(heap);
-    func_020042d8(display);
+    InitDisplayFromSettings(display);
     gDogViewer->mView3d = CreateDogViewerView3d(heap);
-    func_020058f0();
-    func_02006338(0xf03, 0x1e, 2);
+    WaitIrqAndTurnOnDisplays();
+    SetKeyRepeat(0xf03, 0x1e, 2);
 }
 
 static inline void SetDogViewerSoundAnim(s32 a0) {
@@ -370,25 +370,25 @@ s32 RunDogViewer(void) {
 
     isRunning = TRUE;
     InitDogViewer();
-    func_02003de8(0x1e);
+    StartFadeToClear(0x1e);
     while (isRunning != 0) {
-        func_0200412c();
+        PrepareDisplayFrame();
         UpdateDogViewer();
-        if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
             isRunning = FALSE;
         }
-        func_02003fa4();
+        FinishDisplayFrame();
         UploadDogModelTex(gDogViewer->mDogLoader);
-        func_02003eec();
+        RecordFrameTimes();
     }
-    func_02003cf0(0x3c);
-    func_02003aa0(UpdateDogViewer, UploadDogViewerTex);
+    StartFadeToFadedNegative(0x3c);
+    RunFramesUntilFaded(UpdateDogViewer, UploadDogViewerTex);
     ReleaseG3dManager();
     ReleaseDogKeepArchive();
     func_020c81a4();
-    func_02004270();
+    DisableAllBanksAndNullDisplaySettings();
     func_02006894();
     *(&gDogViewer) = NULL;
-    func_02006338(0, 0, 0);
+    SetKeyRepeat(0, 0, 0);
     return 0;
 }

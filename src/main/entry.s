@@ -5,7 +5,7 @@
     .extern INITi_CpuClear32
     .extern func_02000914
     .extern func_020009b8
-    .extern func_02000afc
+    .extern NitroStartUp
     .extern _fp_init
     .extern init_cp15
     .extern main
@@ -82,7 +82,7 @@ Entry_clear_bss:
     str r0, [r1]
     // three start-up calls
     bl _fp_init
-    bl func_02000afc
+    bl NitroStartUp
     bl __call_static_initializers
     // jump to main (Thumb) with lr = the return-address word
     ldr r1, Entry_main

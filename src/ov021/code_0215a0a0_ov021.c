@@ -26,7 +26,7 @@ struct ObjTest *CreateObjTest(void *heap) {
     struct ObjTest *test;
     s32 i;
 
-    test = func_020038a8(heap, 0x4c);
+    test = HeapAlloc(heap, 0x4c);
     test->mUnk_00 = 1;
     test->mUnk_04 = 0;
     test->mOam = func_02006cb4(heap, 0x80);
@@ -44,11 +44,11 @@ struct ObjTest *CreateObjTest(void *heap) {
 
 void InitObjTest(void) {
     NNSFndHeapHandle heap;
-    struct Unk0200562c *display;
+    struct DisplaySettings *display;
     struct Unk020068b4Z heapParams;
-    struct Unk02005e08 displayParams;
+    struct DisplaySettingsDesc displayParams;
 
-    heap = func_02002e48(func_02002e50());
+    heap = GetHeap(GetCurrentHeapCall());
     heapParams.mUnk_00 = 0xff;
     heapParams.mUnk_02 = 0;
     func_020068b4(heap, &heapParams);
@@ -58,22 +58,22 @@ void InitObjTest(void) {
     func_020066f0(2, func_02006724);
     func_020066f0(3, NopObjTestCallback);
     LoadSceneDirArchive(heap, 6);
-    func_02005e08(&displayParams);
-    displayParams.mUnk_02 = 1;
-    displayParams.mUnk_06 = 1;
-    displayParams.mUnk_08 = 0;
-    displayParams.mUnk_0a = 0;
-    displayParams.mUnk_0e = 0xf;
-    displayParams.mUnk_10 = 0x70;
-    display = func_0200562c(heap, &displayParams);
-    func_020054cc(display, 0x200010);
-    func_020055fc(&display->mUnk_2c, 1, 0, 0, 1, 5, 1, 0);
+    InitDisplaySettingsDesc(&displayParams);
+    displayParams.mMainDisplayMask = 1;
+    displayParams.mDispMode = 1;
+    displayParams.mMainBgMode = 0;
+    displayParams.mBg0As = 0;
+    displayParams.mBankForBG = 0xf;
+    displayParams.mBankForOBJ = 0x70;
+    display = CreateDisplaySettings(heap, &displayParams);
+    SetMainObjVRamModeChar(display, 0x200010);
+    SetBg0Record(&display->mMainBgRecords, 1, 0, 0, 1, 5, 1, 0);
     gObjTest = CreateObjTest(heap);
-    func_020042d8(display);
+    InitDisplayFromSettings(display);
     GX_LoadOBJ(gObjTest->mChars->mUnk_14, 0, 0x4000);
     GX_LoadOBJPltt(gObjTest->mPalette->mRawData, 0, 0x100);
     reg_GX_POWCNT &= ~0x8000;
-    func_020058f0();
+    WaitIrqAndTurnOnDisplays();
 }
 
 // average of the recent touch moves longer than one pixel
@@ -175,22 +175,22 @@ s32 RunObjTest(void) {
 
     running = TRUE;
     InitObjTest();
-    func_02003de8(0x1e);
+    StartFadeToClear(0x1e);
     while (running != 0) {
-        func_0200412c();
+        PrepareDisplayFrame();
         UpdateObjTest();
-        if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
             running = FALSE;
         }
-        func_02003fa4();
+        FinishDisplayFrame();
         oam = gObjTest->mOam;
         GX_LoadOAM(oam->mUnk_04, 0, oam->mUnk_00 << 3);
-        func_02003eec();
+        RecordFrameTimes();
     }
-    func_02003cf0(0x3c);
-    func_02003aa0(UpdateObjTest, UploadObjTestOam);
+    StartFadeToFadedNegative(0x3c);
+    RunFramesUntilFaded(UpdateObjTest, UploadObjTestOam);
     *(&gObjTest) = NULL;
-    func_02004270();
+    DisableAllBanksAndNullDisplaySettings();
     ReleaseSceneDirArchive();
     func_02006894();
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {

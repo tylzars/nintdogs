@@ -161,7 +161,7 @@ void UpdateDogHotelModeWork(struct DogHotelModeWork *work) {
         default:
             return;
         case 0:
-            if (func_02003a00() != 0) {
+            if (AreBrightnessFadesClear() != 0) {
                 work->mState = DOG_HOTEL_WORK_RUNNING;
                 work->mStateFrames = 0;
             }
@@ -185,7 +185,7 @@ void UpdateDogHotelModeWork(struct DogHotelModeWork *work) {
 struct DogHotelModeWork *CreateDogHotelModeWork(NNSFndHeapHandle heap) {
     struct DogHotelModeWork *work;
 
-    work = func_020038a8(heap, 0x24);
+    work = HeapAlloc(heap, 0x24);
     InitFieldModeWork(work);
     work->mUnk_00 = 0xf;
     work->mUnk_10 = UpdateDogHotelModeWork;
@@ -201,27 +201,27 @@ s32 RunKennel(s32 withIntro) {
     s32 running;
     NNSFndHeapHandle heap;
     s32 exitCode;
-    struct Unk02002e48 task;
+    struct HeapCall task;
 
     result = 0;
     running = 1;
-    heap = func_02002e48(func_02002e50());
+    heap = GetHeap(GetCurrentHeapCall());
     if (withIntro != 0) {
         CreateFieldSetup(heap);
     }
     if (withIntro != 0) {
         SetupKennelIntroField();
-        func_02002fc0(&task, RunField);
-        func_02002e60(&task, NULL);
+        InitHeapCall(&task, RunField);
+        RunHeapCall(&task, NULL);
     }
     while (running != 0) {
         SetupKennelField();
-        func_02002fc0(&task, RunField);
-        exitCode = func_02002e60(&task, NULL);
+        InitHeapCall(&task, RunField);
+        exitCode = RunHeapCall(&task, NULL);
         if (exitCode == 0x17) {
             SetupKennelHomeField();
-            func_02002fc0(&task, RunField);
-            func_02002e60(&task, NULL);
+            InitHeapCall(&task, RunField);
+            RunHeapCall(&task, NULL);
         } else {
             running = 0;
             if (exitCode != 1) {

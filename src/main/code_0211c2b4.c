@@ -44,7 +44,7 @@ void InitBallBItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterBallState;
     item->mUpdateStateCallback = UpdateBallBState;
     item->mRemoveCallback = RemoveBallItem;
-    item->mWork = func_020038a8(heap, 2);
+    item->mWork = HeapAlloc(heap, 2);
     item->mRadius = 0x802;
     item->mHitRadius = 0x802;
     item->mGripLength = 0x802;

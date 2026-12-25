@@ -188,7 +188,7 @@ struct View3d *CreateTestRoomView3d(void *heap) {
     func_02006a20(direction, direction);
     camera->mFovSin = FX_SinCosTable_[0x200];
     camera->mFovCos = FX_SinCosTable_[0x201];
-    itemHeap = func_020034f0(heap, 0x7d000);
+    itemHeap = CreateFrmHeapFromFront(heap, 0x7d000);
     gTestRoomObjects.mItemHeaps[0] = itemHeap;
     NNS_FndRecordStateForFrmHeap(itemHeap, 1);
     rootNode = func_020ca5d4(view, 0);
@@ -221,12 +221,12 @@ struct View3d *CreateTestRoomView3d(void *heap) {
 
 void InitTestRoom(void) {
     void *heap;
-    struct Unk0200562c *display;
+    struct DisplaySettings *display;
     struct TestRoomWork *work;
     struct Unk020068b4Z fillParams;
-    struct Unk02005e08 displayParams;
+    struct DisplaySettingsDesc displayParams;
 
-    heap = func_02002e48(func_02002e50());
+    heap = GetHeap(GetCurrentHeapCall());
     fillParams.mUnk_00 = 0xff;
     fillParams.mUnk_02 = 0;
     func_020068b4(heap, &fillParams);
@@ -235,24 +235,24 @@ void InitTestRoom(void) {
     func_020066f0(1, func_020067c8);
     func_020066f0(2, func_02006724);
     func_020066f0(3, NopTestRoomCallback);
-    func_02005e08(&displayParams);
-    displayParams.mUnk_02 = 1;
-    displayParams.mUnk_06 = 1;
-    displayParams.mUnk_0a = 1;
-    displayParams.mUnk_08 = 0;
-    displayParams.mUnk_0e = 8;
-    displayParams.mUnk_16 = 7;
-    displayParams.mUnk_18 = 0x10;
-    display = func_0200562c(heap, &displayParams);
-    func_020055fc(&display->mUnk_2c, 1, 0, 0, 1, 5, 1, 0);
-    work = func_020038a8(heap, 8);
+    InitDisplaySettingsDesc(&displayParams);
+    displayParams.mMainDisplayMask = 1;
+    displayParams.mDispMode = 1;
+    displayParams.mBg0As = 1;
+    displayParams.mMainBgMode = 0;
+    displayParams.mBankForBG = 8;
+    displayParams.mBankForTex = 7;
+    displayParams.mBankForTexPltt = 0x10;
+    display = CreateDisplaySettings(heap, &displayParams);
+    SetBg0Record(&display->mMainBgRecords, 1, 0, 0, 1, 5, 1, 0);
+    work = HeapAlloc(heap, 8);
     work->mView3d = NULL;
     work->mUnk_04 = 0;
     gTestRoom = work;
-    func_020042d8(display);
+    InitDisplayFromSettings(display);
     gTestRoom->mView3d = CreateTestRoomView3d(heap);
     reg_GX_POWCNT &= ~0x8000;
-    func_020058f0();
+    WaitIrqAndTurnOnDisplays();
 }
 
 void UpdateTestRoomWhileFading(void) {
@@ -267,20 +267,20 @@ void RunTestRoom(void) {
 
     running = TRUE;
     InitTestRoom();
-    func_02003de8(0x1e);
+    StartFadeToClear(0x1e);
     do {
-        func_0200412c();
+        PrepareDisplayFrame();
         func_020ca618(gTestRoom->mView3d);
-        if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
             running = FALSE;
         }
-        func_02003fa4();
-        func_02003eec();
+        FinishDisplayFrame();
+        RecordFrameTimes();
     } while (running != 0);
-    func_02003cf0(0x3c);
-    func_02003aa0(UpdateTestRoomWhileFading, NopDrawTestRoomWhileFading);
+    StartFadeToFadedNegative(0x3c);
+    RunFramesUntilFaded(UpdateTestRoomWhileFading, NopDrawTestRoomWhileFading);
     ReleaseG3dManager();
-    func_02004270();
+    DisableAllBanksAndNullDisplaySettings();
     func_02006894();
     reg_GX_POWCNT |= 0x8000;
     workSlot = (s32) &gTestRoom;
@@ -338,7 +338,7 @@ void SetupHoopBall(struct TestItem *item, s32 *heap) {
     struct TestItem *marker;
     s32 markerKind;
 
-    item->mWorkVecs = func_020038a8(heap, 0x18);
+    item->mWorkVecs = HeapAlloc(heap, 0x18);
     work = item->mWorkVecs;
     if (work != NULL) {
         work->x = 0;
@@ -903,7 +903,7 @@ void SetupRope(struct TestItem *item, s32 *heap) {
     s16 linkIndex;
     struct TestItem *link;
 
-    item->mRopeWork = func_020038a8(heap, 0x150);
+    item->mRopeWork = HeapAlloc(heap, 0x150);
     if (item->mRopeWork) {
         for (endIndex = 0; endIndex < 2; endIndex++) {
             SetVec3_inline(&item->mRopeWork->mEndPos[endIndex], 0, 0, -0x8000);
@@ -1170,7 +1170,7 @@ void SetupDomino(struct TestItem *item, s32 *heap) {
     s16 i;
     struct ModelObject *model;
 
-    item->mDominoWork = func_020038a8(heap, 0x3c);
+    item->mDominoWork = HeapAlloc(heap, 0x3c);
     if (item->mDominoWork != NULL) {
         item->mDominoWork->mUnk_00 = 0;
         item->mDominoWork->mFallAngle = 0;
@@ -1538,7 +1538,7 @@ void SetupStick(struct TestItem *item, NNSFndHeapHandle heap) {
     struct ModelObject *model;
     struct ModelObject *shownModel;
 
-    item->mWorkVecs = func_020038a8(heap, 0x3c);
+    item->mWorkVecs = HeapAlloc(heap, 0x3c);
     work = item->mWorkVecs;
     if (work) {
         work->x = 0;
@@ -1745,7 +1745,7 @@ void SetupAssemblyBase(struct TestItem *item, NNSFndHeapHandle heap) {
     struct TestItem *ball;
     s32 ballControlIndex;
 
-    item->mWorkVecs = func_020038a8(heap, 0xc);
+    item->mWorkVecs = HeapAlloc(heap, 0xc);
     work = item->mWorkVecs;
     if (work) {
         work->x = 0;
@@ -2257,7 +2257,7 @@ struct TestItem *CreateTestItem(s32 *heap, s32 index) {
     struct ModelObject *hiddenShadow;
     struct Unk020ca3a8 *kindRes[12];
 
-    item = func_020038a8(heap, 0xb0);
+    item = HeapAlloc(heap, 0xb0);
     if (item) {
         ballRes = gTestRoomBallModelRes;
         cubeRes = gTestRoomCubeModelRes;
@@ -2463,7 +2463,7 @@ struct TestRoomControl *GetTestRoomControl(s32 index) {
 struct TestRoomControl *CreateTestRoomControl(NNSFndHeapHandle heap, s16 index) {
     struct TestRoomControl *control;
 
-    control = func_020038a8(heap, 0xc4);
+    control = HeapAlloc(heap, 0xc4);
     if (control) {
         func_020ca530(&control->mNode, 0xff);
         control->mIndex = index;

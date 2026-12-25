@@ -77,8 +77,8 @@ void InitSound(NNSFndHeapHandle parentHeap) {
     struct SoundWork *work;
 
     work = &gSoundWork;
-    heapBuffer = func_020038a8(parentHeap, 0xa0000);
-    subHeapBuffer = func_020038a8(parentHeap, 0x1b800);
+    heapBuffer = HeapAlloc(parentHeap, 0xa0000);
+    subHeapBuffer = HeapAlloc(parentHeap, 0x1b800);
     NNS_SndInit();
     work->mHeap = NNS_SndHeapCreate(heapBuffer, 0xa0000);
     work->mSubHeap = NNS_SndHeapCreate(subHeapBuffer, 0x1b800);

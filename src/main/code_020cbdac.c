@@ -30,7 +30,7 @@ void func_020cbea0(NNSFndHeapHandle a0, s32 a1) {
     if (data_02159e30->mUnk_04[a1] != 0) {
         return;
     }
-    v1 = func_020038a8(a0, sizeof(struct Unk020cb9f8));
+    v1 = HeapAlloc(a0, sizeof(struct Unk020cb9f8));
     v2 = (s32) data_02143b9c[a1];
     v3 = func_020cbea0_enum;
     if (v3 != 0) {
@@ -50,7 +50,7 @@ void func_020cbdac(void *a0) {
     s32 v5;
     char b4[0x40];
 
-    v1 = func_020038a8(a0, sizeof(struct Unk02159e30B));
+    v1 = HeapAlloc(a0, sizeof(struct Unk02159e30B));
     v1->mUnk_00 = 0;
     for (v2 = 0; v2 < 0xe; v2++) {
         v1->mUnk_04[v2] = 0;
@@ -59,7 +59,7 @@ void func_020cbdac(void *a0) {
     if (data_02159e30->mUnk_04[0] != 0) {
         return;
     }
-    v4 = func_020038a8(a0, sizeof(struct Unk020cb9f8));
+    v4 = HeapAlloc(a0, sizeof(struct Unk020cb9f8));
     v5 = (s32) data_02143b9c[0];
     v3 = func_020cbdac_enum;
     if (v3 != 0) {

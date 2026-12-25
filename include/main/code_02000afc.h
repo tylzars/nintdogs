@@ -2,5 +2,5 @@
 
 #include "types.h"
 
-s32 func_02000afc(s32 a0);
+s32 NitroStartUp(s32 a0);
 void main(void);

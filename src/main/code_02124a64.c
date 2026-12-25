@@ -37,7 +37,7 @@ void InitWalkItem72(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterWalkItemState;
     item->mUpdateStateCallback = UpdateWalkItemState;
     item->mRemoveCallback = NopRemoveWalkItem;
-    item->mWork = func_020038a8(heap, 4);
+    item->mWork = HeapAlloc(heap, 4);
     flag = item->mWork;
     if (flag) {
         *flag = FALSE;
@@ -58,7 +58,7 @@ void InitWalkItem73(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterWalkItemState;
     item->mUpdateStateCallback = UpdateWalkItemState;
     item->mRemoveCallback = NopRemoveWalkItem;
-    item->mWork = func_020038a8(heap, 4);
+    item->mWork = HeapAlloc(heap, 4);
     flag = item->mWork;
     if (flag) {
         *flag = FALSE;
@@ -79,7 +79,7 @@ void InitWalkItem74(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterWalkItemState;
     item->mUpdateStateCallback = UpdateWalkItemState;
     item->mRemoveCallback = NopRemoveWalkItem;
-    item->mWork = func_020038a8(heap, 4);
+    item->mWork = HeapAlloc(heap, 4);
     flag = item->mWork;
     if (flag) {
         *flag = FALSE;

@@ -302,7 +302,7 @@ void RollItem(struct ItemObject *item, s32 rollRate) {
 }
 
 void CreateCameraOrbit(NNSFndHeapHandle heap) {
-    gCameraOrbit = func_020038a8(heap, 0x18);
+    gCameraOrbit = HeapAlloc(heap, 0x18);
 }
 
 void ClearCameraOrbitPointer(void) {

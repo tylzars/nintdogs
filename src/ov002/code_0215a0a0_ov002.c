@@ -83,41 +83,41 @@ void InitWarningDisplay(void) {
 
 void InitWarningScreen(void) {
     void *heap;
-    struct Unk0200562c *display;
+    struct DisplaySettings *display;
     struct WarningScreen *screen;
     vu16 zero;
-    struct Unk02005e08 params;
+    struct DisplaySettingsDesc params;
 
-    heap = func_02002e48(func_02002e50());
-    func_02005e08(&params);
-    params.mUnk_06 = 1;
-    params.mUnk_08 = 0;
-    params.mUnk_0a = 0;
-    params.mUnk_0c = 0;
-    params.mUnk_0e = 1;
-    params.mUnk_02 = 4;
-    params.mUnk_04 = 4;
-    params.mUnk_10 = 2;
-    params.mUnk_1c = 4;
-    params.mUnk_1e = 8;
-    display = func_0200562c(heap, &params);
+    heap = GetHeap(GetCurrentHeapCall());
+    InitDisplaySettingsDesc(&params);
+    params.mDispMode = 1;
+    params.mMainBgMode = 0;
+    params.mBg0As = 0;
+    params.mSubBgMode = 0;
+    params.mBankForBG = 1;
+    params.mMainDisplayMask = 4;
+    params.mSubDisplayMask = 4;
+    params.mBankForOBJ = 2;
+    params.mBankForSubBG = 4;
+    params.mBankForSubOBJ = 8;
+    display = CreateDisplaySettings(heap, &params);
     func_020075b8(heap);
-    func_020055a4(&display->mUnk_2c, 2, 0, 0, 0, 0, 1);
-    func_020055a4(&display->mUnk_78, 2, 0, 0, 0, 2, 1);
+    SetBg2RecordParams(&display->mMainBgRecords, 2, 0, 0, 0, 0, 1);
+    SetBg2RecordParams(&display->mSubBgRecords, 2, 0, 0, 0, 2, 1);
     LoadSceneDirArchive(heap, 2);
-    screen = func_020038a8(heap, 0x58);
+    screen = HeapAlloc(heap, 0x58);
     zero = 0;
     MIi_CpuClear16(zero, screen, 0x58);
     screen->mState = WARNING_STATE_FADE_IN;
     screen->mStateFrames = 0;
     screen->mPulseFrames = 0x1e;
     gWarningScreen = screen;
-    func_020042d8(display);
+    InitDisplayFromSettings(display);
     LoadWarningImages(heap);
     UpdateWarningPulse();
     InitWarningDisplay();
     reg_GX_POWCNT |= 0x8000;
-    func_020058f0();
+    WaitIrqAndTurnOnDisplays();
 }
 
 s32 UpdateWarningPulse(void) {
@@ -155,7 +155,7 @@ BOOL UpdateWarningScreen(void) {
     state = screen->mState;
     switch (state) {
         case WARNING_STATE_FADE_IN:
-            if (func_02003a00() != 0) {
+            if (AreBrightnessFadesClear() != 0) {
                 gWarningScreen->mState = running;
                 gWarningScreen->mStateFrames = 0;
             }
@@ -164,12 +164,12 @@ BOOL UpdateWarningScreen(void) {
             (screen->mStateFrames)++;
             frames = gWarningScreen->mStateFrames;
             if (frames >= 0xe10) {
-                func_02003c00(0x1e);
+                StartSubFadeToFadedPositive(0x1e);
                 gWarningScreen->mState = WARNING_STATE_SWITCH;
                 gWarningScreen->mStateFrames = 0;
             } else if (frames >= 0x5a) {
                 if ((u16) (gKeyState.mPressed & 0xc0b) != 0 || (gTouchState.mFlags & 1) != 0) {
-                    func_02003c00(0x1e);
+                    StartSubFadeToFadedPositive(0x1e);
                     gWarningScreen->mState = WARNING_STATE_SWITCH;
                     gWarningScreen->mStateFrames = 0;
                 }
@@ -186,7 +186,7 @@ BOOL UpdateWarningScreen(void) {
                 NNS_GfdRegisterNewVramTransferTask(0x1f, 0, fadeScreen->mRatingImage.mPalette, 0x200);
                 NNS_GfdRegisterNewVramTransferTask(0x16, 0, gWarningScreen->mRatingImage.mChars, 0x8000);
                 NNS_GfdRegisterNewVramTransferTask(0x1a, 0, gWarningScreen->mRatingImage.mScreenMap, 0x800);
-                func_02003d80(0x1e);
+                StartSubFadeToClear(0x1e);
             } else if (fadeFrames >= 0x3c) {
                 fadeScreen->mState = WARNING_STATE_RATING;
                 gWarningScreen->mStateFrames = 0;
@@ -198,11 +198,11 @@ BOOL UpdateWarningScreen(void) {
             if (ratingScreen->mStateFrames >= 0xf0) {
                 ratingScreen->mState = WARNING_STATE_EXIT;
                 gWarningScreen->mStateFrames = 0;
-                func_02003c90(0x3c);
+                StartFadeToFadedPositive(0x3c);
             }
             break;
         case WARNING_STATE_EXIT:
-            if (func_02003a6c() != 0) {
+            if (AreBrightnessFadesFaded() != 0) {
                 running = FALSE;
             }
             break;
@@ -214,17 +214,17 @@ s32 RunWarningScreen(void) {
     s32 running;
 
     InitWarningScreen();
-    func_02003de8(0x1e);
+    StartFadeToClear(0x1e);
     do {
-        func_0200412c();
+        PrepareDisplayFrame();
         running = UpdateWarningScreen();
-        func_02003fa4();
+        FinishDisplayFrame();
         NNS_GfdDoVramTransfer();
-        func_02003eec();
+        RecordFrameTimes();
     } while (running != 0);
     func_020075a4();
     ReleaseSceneDirArchive();
-    func_02004270();
+    DisableAllBanksAndNullDisplaySettings();
     gWarningScreen = NULL;
     return 0;
 }

@@ -132,7 +132,7 @@ void *CreateDogShowModeWork(void *heap, s32 dogClass, struct CompeFieldArgs *arg
     s16 judge;
     s16 round;
 
-    work = func_020038a8(heap, 0x74);
+    work = HeapAlloc(heap, 0x74);
     InitFieldModeWork(work);
     work->mUnk_00 = 6;
     work->mUpdateCallback = UpdateDogShowModeWork;

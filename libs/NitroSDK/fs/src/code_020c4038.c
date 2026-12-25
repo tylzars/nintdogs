@@ -69,7 +69,7 @@ void func_020c4abc(struct ItemObject *a0, NNSFndHeapHandle a1) {
     a0->mEnterStateCallback = func_020c4938;
     a0->mUpdateStateCallback = func_020c4408;
     a0->mRemoveCallback = func_020c4ab0;
-    a0->mWork = func_020038a8(a1, 8);
+    a0->mWork = HeapAlloc(a1, 8);
     v1 = a0->mWork;
     v1->mUnk_00 = GetItemPhysicsParams(0x1f);
     ApplyItemPhysicsParams(0x1f, a0);
@@ -345,7 +345,7 @@ void func_020c4394(struct ItemObject *a0, NNSFndHeapHandle a1) {
     a0->mEnterStateCallback = func_020c3f1c;
     a0->mUpdateStateCallback = func_020c38e4;
     a0->mRemoveCallback = func_020c4234;
-    a0->mWork = func_020038a8(a1, 0xc);
+    a0->mWork = HeapAlloc(a1, 0xc);
     v1 = a0->mWork;
     v1->mUnk_00 = GetItemPhysicsParams(0x1b);
     ApplyItemPhysicsParams(0x1b, a0);
@@ -358,7 +358,7 @@ void func_020c4320(struct ItemObject *a0, NNSFndHeapHandle a1) {
     a0->mEnterStateCallback = func_020c3f1c;
     a0->mUpdateStateCallback = func_020c38e4;
     a0->mRemoveCallback = func_020c4234;
-    a0->mWork = func_020038a8(a1, 0xc);
+    a0->mWork = HeapAlloc(a1, 0xc);
     v1 = a0->mWork;
     v1->mUnk_00 = GetItemPhysicsParams(0x1c);
     ApplyItemPhysicsParams(0x1c, a0);
@@ -371,7 +371,7 @@ void func_020c42ac(struct ItemObject *a0, NNSFndHeapHandle a1) {
     a0->mEnterStateCallback = func_020c3f1c;
     a0->mUpdateStateCallback = func_020c38e4;
     a0->mRemoveCallback = func_020c4234;
-    a0->mWork = func_020038a8(a1, 0xc);
+    a0->mWork = HeapAlloc(a1, 0xc);
     v1 = a0->mWork;
     v1->mUnk_00 = GetItemPhysicsParams(0x1d);
     ApplyItemPhysicsParams(0x1d, a0);
@@ -384,7 +384,7 @@ void func_020c4238(struct ItemObject *a0, NNSFndHeapHandle a1) {
     a0->mEnterStateCallback = func_020c3f1c;
     a0->mUpdateStateCallback = func_020c38e4;
     a0->mRemoveCallback = func_020c4234;
-    a0->mWork = func_020038a8(a1, 0xc);
+    a0->mWork = HeapAlloc(a1, 0xc);
     v1 = a0->mWork;
     v1->mUnk_00 = GetItemPhysicsParams(0x1e);
     ApplyItemPhysicsParams(0x1e, a0);

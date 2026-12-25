@@ -5,7 +5,7 @@
 #include "code_02007de4.h"
 
 struct NetFieldArgs;
-struct Unk0200562c;
+struct DisplaySettings;
 struct Unk0203b934_108;
 struct Unk020dc008;
 struct WalkMeetModeWork;

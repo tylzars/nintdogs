@@ -157,7 +157,7 @@ BOOL StartDogArcLoad(struct Unk020c7c48W *loader, s32 breed, s32 variant) {
     BuildDogArcPath(path, 0x40, breed, variant);
     if (FS_OpenFile(&loader->mUnk_04, path) != 0) {
         size = loader->mUnk_04.mProp.w.mUnk_08 - loader->mUnk_04.mProp.w.mUnk_04;
-        block = func_02003850(loader->mUnk_6c, ((size + 0xf) & ~0xf) + 0x60, 0x10);
+        block = HeapAllocAligned(loader->mUnk_6c, ((size + 0xf) & ~0xf) + 0x60, 0x10);
         FS_ReadFileAsync(&loader->mUnk_04, block + 0x60, size);
         loader->mUnk_84 = (FSArchive *) block;
         loader->mUnk_7a = breed;
@@ -223,7 +223,7 @@ void *LoadFileToHeap(NNSFndHeapHandle heap, char *path) {
     InitFile(&file.mUnk_00);
     if (FS_OpenFile(&file.mUnk_00, path) != 0) {
         size = file.mUnk_00.mProp.w.mUnk_08 - file.mUnk_00.mProp.w.mUnk_04;
-        data = func_020038a8(heap, size);
+        data = HeapAlloc(heap, size);
         FS_ReadFile(&file.mUnk_00, data, size);
         FS_CloseFile(&file.mUnk_00);
     }
@@ -241,7 +241,7 @@ FSArchive *LoadArchiveToHeap(void *heap, void *mountName, char *path) {
     InitFile(&file.mUnk_00);
     if (FS_OpenFile(&file.mUnk_00, path) != 0) {
         size = file.mUnk_00.mProp.w.mUnk_08 - file.mUnk_00.mProp.w.mUnk_04;
-        block = func_02003850(heap, ((size + 0xf) & ~0xf) + 0x60, 0x10);
+        block = HeapAllocAligned(heap, ((size + 0xf) & ~0xf) + 0x60, 0x10);
         if (block != NULL) {
             header = (NNSiFndArchiveHeader *) (block + 0x60);
             if (size == FS_ReadFile(&file.mUnk_00, header, size) &&

@@ -3,6 +3,6 @@
 #include "types.h"
 
 struct NNSiFndHeapHead;
-struct Unk02003970;
+struct HeapGroupSize;
 
-void NNS_FndVisitAllocatedForExpHeap(struct NNSiFndHeapHead *heap, s32 (*a1)(), struct Unk02003970 *a2);
+void NNS_FndVisitAllocatedForExpHeap(struct NNSiFndHeapHead *heap, s32 (*a1)(), struct HeapGroupSize *a2);

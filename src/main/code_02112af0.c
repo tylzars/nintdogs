@@ -55,7 +55,7 @@ void func_021136a0(struct ItemObject *a0, NNSFndHeapHandle a1) {
     a0->mEnterStateCallback = EnterBallState;
     a0->mUpdateStateCallback = func_02113334;
     a0->mRemoveCallback = RemoveBallItem;
-    a0->mWork = func_020038a8(a1, 2);
+    a0->mWork = HeapAlloc(a1, 2);
     a0->mStatus.mShadowScale = 0x6a4;
     ShowItem(a0);
     MTX_Identity43_(&a0->mMotion.mRotation);
@@ -195,7 +195,7 @@ void func_021131b4(struct ItemObject *a0, s32 *a1, s32 a2) {
     a0->mEnterStateCallback = func_021130b0;
     a0->mUpdateStateCallback = func_02112cac;
     a0->mRemoveCallback = func_02113124;
-    a0->mWork = func_020038a8(a1, 8);
+    a0->mWork = HeapAlloc(a1, 8);
     v1 = a0->mWork;
     if (v1) {
         v2 = 0;

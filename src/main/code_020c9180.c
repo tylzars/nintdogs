@@ -92,7 +92,7 @@ static inline NNSG3dAnmObj *AllocMatAnmObj(NNSFndHeapHandle heap, NNSG3dRenderOb
     anmObj = NULL;
     if (renderObj->mResMdl) {
         size = ((renderObj->mResMdl->mInfo.mNumMat << 1) + 0x1c & ~3);
-        anmObj = func_020038a8(heap, size);
+        anmObj = HeapAlloc(heap, size);
         zero = 0;
         MIi_CpuClear32(zero, anmObj, size);
     }
@@ -121,7 +121,7 @@ struct Unk020c93d4 *CreateMatAnims(NNSFndHeapHandle heap, s32 kind, s32 count, N
     NNSG3dAnmObj *anmObj;
     s32 i;
 
-    anims = func_020038a8(heap, (count << 5));
+    anims = HeapAlloc(heap, (count << 5));
     for (i = 0; i < count; i++) {
         anmObj = AllocMatAnmObj(heap, renderObj);
         InitMatAnim(&anims[i], kind, renderObj, anmObj, tex);
@@ -165,7 +165,7 @@ void SetMatAnim(struct Unk020c93d4 *anim, void *resource) {
 struct G3dManager *InitG3dManager(NNSFndHeapHandle heap) {
     struct G3dManager *manager;
 
-    gG3dManager = func_020038a8(heap, 0x44);
+    gG3dManager = HeapAlloc(heap, 0x44);
     gSavedNodeDescFunc = data_0213cc90.mUnk_18;
     data_0213cc90.mUnk_18 = ProcessNodeDescCommand;
     NNS_G3dGeSetBuffer((s32 *) gGeBuffer);
@@ -195,7 +195,7 @@ void InitPolygonIdRanges(NNSFndHeapHandle heap, s32 count) {
     struct PolygonIdRange *range;
 
     gG3dManager->mPolygonIdRangeCount = count;
-    gG3dManager->mPolygonIdRanges = func_020038a8(heap, (count << 2));
+    gG3dManager->mPolygonIdRanges = HeapAlloc(heap, (count << 2));
     for (i = 0; i < count; i++) {
         range = &gG3dManager->mPolygonIdRanges->mRanges[i];
         range->mFirstId = 0xff;

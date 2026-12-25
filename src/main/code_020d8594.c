@@ -92,7 +92,7 @@ s32 ReleaseFieldDisplay(void) {
     s32 value;
 
     data_02159e88 = NULL;
-    func_02004270();
+    DisableAllBanksAndNullDisplaySettings();
     value = (reg_GX_POWCNT & 0x8000) >> 0xf;
     if (value == 0) {
         value = reg_GX_POWCNT | 0x8000;
@@ -104,7 +104,7 @@ s32 ReleaseFieldDisplay(void) {
 s32 ApplyFieldDisplay(void) {
     s32 disp3dControl;
 
-    func_020042d8(data_02159e88->mUnk_00);
+    InitDisplayFromSettings(data_02159e88->mUnk_00);
     disp3dControl = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
     reg_G3X_DISP3DCNT = disp3dControl;
     return disp3dControl;
@@ -438,24 +438,24 @@ void UpdateBootScreenPrompt(struct BootScreen *screen) {
     }
 }
 
-struct Unk0200562c *CreateBootScreenDisplay(NNSFndHeapHandle heap) {
-    struct Unk0200562c *display;
-    struct Unk02005e08 params;
+struct DisplaySettings *CreateBootScreenDisplay(NNSFndHeapHandle heap) {
+    struct DisplaySettings *display;
+    struct DisplaySettingsDesc params;
 
-    func_02005e08(&params);
-    params.mUnk_02 = 4;
-    params.mUnk_04 = 4;
-    params.mUnk_06 = 1;
-    params.mUnk_08 = 0;
-    params.mUnk_0a = 0;
-    params.mUnk_0c = 0;
+    InitDisplaySettingsDesc(&params);
+    params.mMainDisplayMask = 4;
+    params.mSubDisplayMask = 4;
+    params.mDispMode = 1;
+    params.mMainBgMode = 0;
+    params.mBg0As = 0;
+    params.mSubBgMode = 0;
     EnableMessageWindowPlanes(&params);
-    params.mUnk_0e = 3;
-    params.mUnk_1c = 4;
-    params.mUnk_10 = 0x40;
-    display = func_0200562c(heap, &params);
-    func_020055a4(&display->mUnk_2c, 3, 0, 0, 0, 6, 1);
-    func_020055a4(&display->mUnk_78, 3, 0, 0, 0, 6, 1);
+    params.mBankForBG = 3;
+    params.mBankForSubBG = 4;
+    params.mBankForOBJ = 0x40;
+    display = CreateDisplaySettings(heap, &params);
+    SetBg2RecordParams(&display->mMainBgRecords, 3, 0, 0, 0, 6, 1);
+    SetBg2RecordParams(&display->mSubBgRecords, 3, 0, 0, 0, 6, 1);
     SetMessageWindowBgs(display);
     return display;
 }
@@ -465,7 +465,7 @@ struct BootScreen *CreateBootScreen(NNSFndHeapHandle heap, s32 *result) {
     volatile u16 zero;
     volatile u16 zero2;
 
-    screen = func_020038a8(heap, 0x1ac);
+    screen = HeapAlloc(heap, 0x1ac);
     screen->mUnk_00 = result;
     screen->mState = 0;
     screen->mStateFrames = 0;
@@ -478,7 +478,7 @@ struct BootScreen *CreateBootScreen(NNSFndHeapHandle heap, s32 *result) {
     screen->mSubPalette = NULL;
     screen->mSubScreenMap = NULL;
     screen->mHasDog = 0;
-    screen->mSaveHeap = func_020034f0(heap, 0x40000);
+    screen->mSaveHeap = CreateFrmHeapFromFront(heap, 0x40000);
     zero = 0;
     MIi_CpuClear16(zero, screen->mUnk_30, 0x13c);
     zero2 = 0;
@@ -496,7 +496,7 @@ s32 gFieldModelDrop = 0x199;
 
 void InitBootScreen(s32 *result) {
     NNSFndHeapHandle heap;
-    struct Unk0200562c *display;
+    struct DisplaySettings *display;
     void *charFile;
     void *plttFile;
     NNSG2dBinaryFileHeader *screenFile;
@@ -505,7 +505,7 @@ void InitBootScreen(s32 *result) {
     NNSG2dBinaryFileHeader *subScreenFile;
     struct Unk020068b4Z heapParams;
 
-    heap = func_02002e48(func_02002e50());
+    heap = GetHeap(GetCurrentHeapCall());
     heapParams.mUnk_00 = 0xff;
     heapParams.mUnk_02 = 0;
     func_020068b4(heap, &heapParams);
@@ -530,7 +530,7 @@ void InitBootScreen(s32 *result) {
     gBootScreen->mSubChars = func_02006b9c(subCharFile);
     gBootScreen->mSubPalette = func_02006b68(subPlttFile);
     NNS_G2dGetUnpackedScreenData(subScreenFile, &gBootScreen->mSubScreenMap);
-    func_020042d8(display);
+    InitDisplayFromSettings(display);
     GX_LoadBG2Char(gBootScreen->mMainChars->mUnk_14, 0, 0x8000);
     GX_LoadBG2Scr(&gBootScreen->mMainScreenMap->mUnk_0c, 0, 0x800);
     GX_LoadBGPltt(gBootScreen->mMainPalette->mRawData, 0, 0x40);
@@ -538,7 +538,7 @@ void InitBootScreen(s32 *result) {
     GXS_LoadBG2Scr(&gBootScreen->mSubScreenMap->mUnk_0c, 0, 0x800);
     GXS_LoadBGPltt(gBootScreen->mSubPalette->mRawData, 0, 0x1c0);
     UploadMessageWindow();
-    func_020058f0();
+    WaitIrqAndTurnOnDisplays();
 }
 
 static inline void StartSaveDataReset(struct BootScreen *screen) {
@@ -564,7 +564,7 @@ void UpdateBootScreen(void) {
     screen = gBootScreen;
     switch (screen->mState) {
         case 0:
-            if (func_02003a00() == 0) {
+            if (AreBrightnessFadesClear() == 0) {
                 return;
             }
             screen->mState = 1;
@@ -746,16 +746,16 @@ BOOL RunBootScreen(s32 *result) {
 
     *result = 0;
     InitBootScreen(result);
-    func_02003de8(0x1e);
+    StartFadeToClear(0x1e);
     do {
-        func_0200412c();
+        PrepareDisplayFrame();
         UpdateBootScreen();
-        func_02003fa4();
+        FinishDisplayFrame();
         NNS_GfdDoVramTransfer();
-        func_02003eec();
+        RecordFrameTimes();
     } while (gBootScreen->mDone == 0);
-    func_02003c90(0x3c);
-    func_02003aa0(UpdateBootScreen, TransferBootScreenVram);
+    StartFadeToFadedPositive(0x3c);
+    RunFramesUntilFaded(UpdateBootScreen, TransferBootScreenVram);
     noDogs = 0;
     if (gBootScreen->mHasDog == 0) {
         noDogs = 1;
@@ -765,7 +765,7 @@ BOOL RunBootScreen(s32 *result) {
     func_020075a4();
     func_020cbd60();
     ReleaseSceneDirArchive();
-    func_02004270();
+    DisableAllBanksAndNullDisplaySettings();
     func_02006894();
     gBootScreen = NULL;
     return noDogs;
@@ -778,26 +778,26 @@ s32 func_020da498(void) {
 s32 RunDiscDogCompe(void) {
     s32 picked;
     s32 dog;
-    struct Unk02002e48 task;
+    struct HeapCall task;
     struct DogSelectArgs select;
     struct CompeFieldArgs compe;
 
     picked = -1;
     SetupDogSelectField(&select, 1);
-    func_02002fc0(&task, RunField);
-    func_02002e60(&task, &select);
+    InitHeapCall(&task, RunField);
+    RunHeapCall(&task, &select);
     dog = select.mDogIndex;
     if (dog >= 0) {
         picked = dog;
         SetupCompeLogoField(1, 0, select.mClass);
-        func_02002fc0(&task, RunField);
-        func_02002e60(&task, NULL);
+        InitHeapCall(&task, RunField);
+        RunHeapCall(&task, NULL);
         SetupDiscDogCompeField(&compe, select.mDogIndex, select.mClass);
-        func_02002fc0(&task, RunField);
-        func_02002e60(&task, &compe);
+        InitHeapCall(&task, RunField);
+        RunHeapCall(&task, &compe);
         SetupCompeEndField(select.mDogIndex, 0, select.mClass, 1);
-        func_02002fc0(&task, RunField);
-        func_02002e60(&task, &compe);
+        InitHeapCall(&task, RunField);
+        RunHeapCall(&task, &compe);
     }
     return picked;
 }
@@ -805,26 +805,26 @@ s32 RunDiscDogCompe(void) {
 s32 RunAgilityCompe(void) {
     s32 picked;
     s32 dog;
-    struct Unk02002e48 task;
+    struct HeapCall task;
     struct DogSelectArgs select;
     struct CompeFieldArgs compe;
 
     picked = -1;
     SetupDogSelectField(&select, 2);
-    func_02002fc0(&task, RunField);
-    func_02002e60(&task, &select);
+    InitHeapCall(&task, RunField);
+    RunHeapCall(&task, &select);
     dog = select.mDogIndex;
     if (dog >= 0) {
         picked = dog;
         SetupCompeLogoField(2, 1, select.mClass);
-        func_02002fc0(&task, RunField);
-        func_02002e60(&task, NULL);
+        InitHeapCall(&task, RunField);
+        RunHeapCall(&task, NULL);
         SetupAgilityCompeField(&compe, select.mDogIndex, select.mClass);
-        func_02002fc0(&task, RunField);
-        func_02002e60(&task, &compe);
+        InitHeapCall(&task, RunField);
+        RunHeapCall(&task, &compe);
         SetupCompeEndField(select.mDogIndex, 1, select.mClass, 2);
-        func_02002fc0(&task, RunField);
-        func_02002e60(&task, &compe);
+        InitHeapCall(&task, RunField);
+        RunHeapCall(&task, &compe);
     }
     return picked;
 }
@@ -832,26 +832,26 @@ s32 RunAgilityCompe(void) {
 s32 RunDogShow(void) {
     s32 picked;
     s32 dog;
-    struct Unk02002e48 task;
+    struct HeapCall task;
     struct DogSelectArgs select;
     struct CompeFieldArgs compe;
 
     picked = -1;
     SetupDogSelectField(&select, 3);
-    func_02002fc0(&task, RunField);
-    func_02002e60(&task, &select);
+    InitHeapCall(&task, RunField);
+    RunHeapCall(&task, &select);
     dog = select.mDogIndex;
     if (dog >= 0) {
         picked = dog;
         SetupCompeLogoField(3, 2, select.mClass);
-        func_02002fc0(&task, RunField);
-        func_02002e60(&task, NULL);
+        InitHeapCall(&task, RunField);
+        RunHeapCall(&task, NULL);
         SetupDogShowField(&compe, select.mDogIndex, select.mClass);
-        func_02002fc0(&task, RunField);
-        func_02002e60(&task, &compe);
+        InitHeapCall(&task, RunField);
+        RunHeapCall(&task, &compe);
         SetupCompeEndField(select.mDogIndex, 2, select.mClass, 3);
-        func_02002fc0(&task, RunField);
-        func_02002e60(&task, &compe);
+        InitHeapCall(&task, RunField);
+        RunHeapCall(&task, &compe);
     }
     return picked;
 }
@@ -880,31 +880,31 @@ void RunGameLoop(void) {
     s32 netPlayed;
     struct BathOrBrushingFieldArgs bathArgs;
     struct BathOrBrushingFieldArgs brushArgs;
-    struct Unk02002e48 task;
+    struct HeapCall task;
     struct ActivityResult result;
     struct HomeFieldArgs homeArgs;
     struct DogSelectArgs walkSelect;
-    struct Unk02002e48 bathTask;
+    struct HeapCall bathTask;
     struct DogSelectArgs bathSelect;
-    struct Unk02002e48 brushTask;
+    struct HeapCall brushTask;
     struct DogSelectArgs brushSelect;
-    struct Unk02002e48 eventTask;
-    struct Unk02002e48 netTask;
+    struct HeapCall eventTask;
+    struct HeapCall netTask;
     struct DogSelectArgs netSelect;
 
     ResetActivityResult(&result);
-    CreateFieldSetup(func_02002e48(func_02002e50()));
+    CreateFieldSetup(GetHeap(GetCurrentHeapCall()));
     while (TRUE) {
         s32 request;
 
-        func_02002fc0(&task, RunField);
+        InitHeapCall(&task, RunField);
         SetupHomeField(&homeArgs, &result);
-        request = func_02002e60(&task, &homeArgs);
+        request = RunHeapCall(&task, &homeArgs);
         ResetActivityResult(&result);
         switch (request) {
             case 2:
-                func_02002fc0(&task, RunSaveScreen);
-                func_02002e60(&task, NULL);
+                InitHeapCall(&task, RunSaveScreen);
+                RunHeapCall(&task, NULL);
                 break;
             case 5:
                 result.mDogIndex = RunDiscDogCompe();
@@ -923,14 +923,14 @@ void RunGameLoop(void) {
                 break;
             case 0xd: {
                 SetupDogSelectField(&walkSelect, 6);
-                func_02002fc0(&task, RunField);
-                func_02002e60(&task, &walkSelect);
+                InitHeapCall(&task, RunField);
+                RunHeapCall(&task, &walkSelect);
                 result.mDogIndex = -1;
                 result.mActivity = 3;
                 result.mUnk_04 = 0;
                 if (walkSelect.mDogIndex >= 0) {
-                    func_02002fc0(&task, RunWalk);
-                    if (func_02002e60(&task, &walkSelect) != 0) {
+                    InitHeapCall(&task, RunWalk);
+                    if (RunHeapCall(&task, &walkSelect) != 0) {
                         result.mDogIndex = walkSelect.mDogIndex;
                         result.mActivity = 3;
                         result.mUnk_04 = 1;
@@ -947,13 +947,13 @@ void RunGameLoop(void) {
                 bathDog = -1;
                 bathStat = 0;
                 SetupDogSelectField(&bathSelect, 4);
-                func_02002fc0(&bathTask, RunField);
-                func_02002e60(&bathTask, &bathSelect);
+                InitHeapCall(&bathTask, RunField);
+                RunHeapCall(&bathTask, &bathSelect);
                 if (bathSelect.mDogIndex >= 0) {
                     bathDog = bathSelect.mDogIndex;
                     SetupBathField(&bathArgs, bathDog, bathArg);
-                    func_02002fc0(&bathTask, RunField);
-                    func_02002e60(&bathTask, &bathArgs);
+                    InitHeapCall(&bathTask, RunField);
+                    RunHeapCall(&bathTask, &bathArgs);
                     bathStat = bathArgs.mRaisedStat7;
                 }
                 SetActivityResult(&result, bathDog, 4, bathStat, &homeArgs);
@@ -968,13 +968,13 @@ void RunGameLoop(void) {
                 brushDog = -1;
                 brushStat = 0;
                 SetupDogSelectField(&brushSelect, 5);
-                func_02002fc0(&brushTask, RunField);
-                func_02002e60(&brushTask, &brushSelect);
+                InitHeapCall(&brushTask, RunField);
+                RunHeapCall(&brushTask, &brushSelect);
                 if (brushSelect.mDogIndex >= 0) {
                     brushDog = brushSelect.mDogIndex;
                     SetupBrushingField(&brushArgs, brushDog, brushArg);
-                    func_02002fc0(&brushTask, RunField);
-                    func_02002e60(&brushTask, &brushArgs);
+                    InitHeapCall(&brushTask, RunField);
+                    RunHeapCall(&brushTask, &brushArgs);
                     brushStat = brushArgs.mRaisedStat7;
                 }
                 SetActivityResult(&result, brushDog, 5, brushStat, &homeArgs);
@@ -989,8 +989,8 @@ void RunGameLoop(void) {
                 break;
             case 0x16: {
                 SetupEventDogField(homeArgs.mUnk_04, homeArgs.mUnk_06);
-                func_02002fc0(&eventTask, RunField);
-                func_02002e60(&eventTask, NULL);
+                InitHeapCall(&eventTask, RunField);
+                RunHeapCall(&eventTask, NULL);
                 result.mDogIndex = -1;
                 result.mActivity = 0xd;
                 result.mUnk_04 = 1;
@@ -1002,11 +1002,11 @@ void RunGameLoop(void) {
                 netDog = -1;
                 netPlayed = 0;
                 SetupDogSelectField(&netSelect, 7);
-                func_02002fc0(&netTask, RunField);
-                func_02002e60(&netTask, &netSelect);
+                InitHeapCall(&netTask, RunField);
+                RunHeapCall(&netTask, &netSelect);
                 if (netSelect.mDogIndex >= 0) {
-                    func_02002fc0(&netTask, RunNetPlay);
-                    if (func_02002e60(&netTask, &netSelect) == 0xc) {
+                    InitHeapCall(&netTask, RunNetPlay);
+                    if (RunHeapCall(&netTask, &netSelect) == 0xc) {
                         netPlayed = 1;
                     }
                     netDog = netSelect.mDogIndex;
@@ -1041,8 +1041,8 @@ void RunGameLoop(void) {
                 s32 kennelDone;
 
                 kennelDone = 0;
-                func_02002fc0(&task, RunKennel);
-                if (func_02002e60(&task, NULL) != 0) {
+                InitHeapCall(&task, RunKennel);
+                if (RunHeapCall(&task, NULL) != 0) {
                     kennelDone = 1;
                 }
                 result.mDogIndex = -1;
@@ -1055,8 +1055,8 @@ void RunGameLoop(void) {
 
                 hotelDone = 0;
                 SetupDogHotelField();
-                func_02002fc0(&task, RunField);
-                if (func_02002e60(&task, NULL) != 1) {
+                InitHeapCall(&task, RunField);
+                if (RunHeapCall(&task, NULL) != 1) {
                     hotelDone = 1;
                 }
                 result.mDogIndex = -1;
@@ -1085,7 +1085,7 @@ void ResetWalkData(void) {
 }
 
 void CreateWalkData(NNSFndHeapHandle heap) {
-    gWalkData = func_020038a8(heap, 0x10);
+    gWalkData = HeapAlloc(heap, 0x10);
     ResetWalkDataFields();
 }
 
@@ -1185,7 +1185,7 @@ void ResetFieldSetup(struct Unk02159e7cB *setup, s32 mode) {
 struct Unk02159e7cB *CreateFieldSetup(NNSFndHeapHandle heap) {
     struct Unk02159e7cB *setup;
 
-    setup = func_020038a8(heap, 0x5c);
+    setup = HeapAlloc(heap, 0x5c);
     ResetFieldSetup(setup, 0);
     gFieldSetup = setup;
     return setup;
@@ -1815,7 +1815,7 @@ void InitField(struct Unk02159e78B *field, s32 fieldKind, s32 dogClass) {
 struct Unk02159e78B *CreateField(NNSFndHeapHandle heap, s32 fieldKind, s32 dogClass) {
     struct Unk02159e78B *field;
 
-    field = func_020038a8(heap, 0x2c);
+    field = HeapAlloc(heap, 0x2c);
     InitField(field, fieldKind, dogClass);
     if (gFieldSetup->mUnk_00 == 0xd && HasAnyDog() == 0) {
         StartScreenSound(0);
@@ -1885,7 +1885,7 @@ void CreateFieldModels(NNSFndHeapHandle heap, struct GroupNode *parent) {
             func_020782bc(modelObject->mUnk_00.mModel->mUnk_04.mResMdl, 1, 0x3f000000);
             func_020782bc(modelObject->mUnk_00.mModel->mUnk_04.mResMdl, 1, 0x1f0000);
         }
-        func_02003908(allocator, heap, 4);
+        InitHeapAllocator(allocator, heap, 4);
         modelObject->mUnk_88 = 1;
         modelObject->mUnk_8c = func_02077f1c(allocator, modelObject->mUnk_00.mModel->mUnk_04.mResMdl);
         modelObject->mUnk_00.mModel->mUnk_04.mRecMatAnm = modelObject->mUnk_8c;

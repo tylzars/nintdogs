@@ -76,7 +76,7 @@ void UpdateWalkModeWork(struct WalkModeWork *work) {
 struct Unk020dc008 *CreateWalkModeWork(NNSFndHeapHandle heap) {
     struct Unk020dc008 *work;
 
-    work = func_020038a8(heap, 0x20);
+    work = HeapAlloc(heap, 0x20);
     InitFieldModeWork(work);
     work->mUnk_00 = 0xa;
     work->mUnk_14 = NopWalkModeWork;
@@ -130,7 +130,7 @@ void UpdateBathOrBrushingModeWork(struct BathOrBrushingModeWork *work) {
 struct BathOrBrushingModeWork *CreateBathOrBrushingModeWork(NNSFndHeapHandle heap, void *args) {
     struct BathOrBrushingModeWork *work;
 
-    work = func_020038a8(heap, 0x24);
+    work = HeapAlloc(heap, 0x24);
     InitFieldModeWork(work);
     work->mUnk_00 = 9;
     work->mUnk_14 = NopBathOrBrushingModeWork;
@@ -402,7 +402,7 @@ void UpdateNetConnectModeWork(struct Unk020e4538 *work) {
 struct Unk020dc008 *CreateNetConnectModeWork(NNSFndHeapHandle heap, void *args) {
     struct Unk020dc008 *work;
 
-    work = func_020038a8(heap, 0x24);
+    work = HeapAlloc(heap, 0x24);
     InitFieldModeWork(work);
     work->mUnk_00 = 8;
     work->mUnk_14 = NopNetConnectModeWork;

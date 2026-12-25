@@ -187,7 +187,7 @@ void SetupShopDetailSceneEnter(struct ShopDetailScene *scene) {
         default:
             return;
         case 0x17:
-            func_02003db4(0xa);
+            StartMainFadeToClear(0xa);
             RequestCircleGrowWipe(0x14, scene->mTouchX, scene->mTouchY);
             return;
         case 0x1b:
@@ -200,7 +200,7 @@ void UpdateShopDetailSceneEnter(void) {
     if (IsCircleWipeDone() == 0) {
         return;
     }
-    if (func_020039e4() == 0) {
+    if (IsMainBrightnessFadeClear() == 0) {
         return;
     }
     FinishConsoleSceneEnter();
@@ -211,7 +211,7 @@ void SetupShopDetailSceneLeave(void) {
     if (gConsole->mNextScene != 0x17) {
         return;
     }
-    func_02003c48(0xa);
+    StartMainFadeToFadedPositive(0xa);
 }
 
 void UpdateShopDetailSceneLeave(struct ShopDetailScene *scene) {
@@ -227,7 +227,7 @@ void UpdateShopDetailSceneLeave(struct ShopDetailScene *scene) {
         return;
     }
     if (console->mNextScene == 0x17) {
-        if (func_02003a50() == 0) {
+        if (IsMainBrightnessFadeFaded() == 0) {
             return;
         }
         shopKind = *shopKindPtr;

@@ -156,7 +156,7 @@ void func_0210de64(struct ItemObject *a0) {
         a0->mMotion.mVelocity.z -= v5 >> 5;
     }
     VEC_Add(&a0->mMotion.mPos, &a0->mMotion.mVelocity, &a0->mMotion.mPos);
-    if ((a0->mItemIndex & 1) == (data_0214cd98->mUnk_28 & 1) && (u32) (0x12c0 - v1->mLifeTimer) > 0x1e) {
+    if ((a0->mItemIndex & 1) == (gDisplaySettings->mFinishedFrames & 1) && (u32) (0x12c0 - v1->mLifeTimer) > 0x1e) {
         func_0210de64_inline3(a0, v1);
     }
     v2 = v1->mEmitter;

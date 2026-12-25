@@ -12,80 +12,91 @@
 #include "sound_archive_open_and_lookup.h"
 #include "code_02002e40.h"
 
-struct Unk02005e08;
-struct Unk02005988;
-struct Unk02005718;
-struct Unk0200562c;
-struct Unk02004f00;
-struct Unk02003970;
-void func_02005928(void);
-NNSFndHeapHandle func_02003960(void *a0, u32 a1);
-void *func_020038a8(void *a0, u32 a1);
-void func_02003718(void *a0);
-NNSFndHeapHandle func_0200360c(void *a0);
-void func_0200347c(void);
-void func_020033f8(void);
-void func_02005e08(struct Unk02005e08 *a0);
-void func_02005de4(struct Unk02005988 *a0, s32 a1);
-void func_02005dc0(struct Unk02005988 *a0, s32 a1);
-struct Unk02005988 *func_02005d68(struct Unk02005988 *a0, s32 a1);
-void func_02005c84(struct Unk02005988 *a0);
-void func_02005a68(struct Unk02005988 *a0);
-void func_020059f8(struct Unk02005988 *a0);
-void func_02005988(struct Unk02005988 *a0);
-s32 func_020058f0(void);
-void func_02005718(struct Unk02005718 *a0, s32 a1);
-void func_02005690(struct Unk0200562c *a0, struct Unk02005e08 *a1);
-struct Unk0200562c *func_0200562c(NNSFndHeapHandle a0, struct Unk02005e08 *a1);
-void func_020055fc(struct Unk02005718 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
-void func_020055cc(struct Unk02005718 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
-void func_020055a4(struct Unk02005718 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-void func_0200557c(struct Unk02005718 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-void func_02005554(struct Unk02005718 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-void func_0200552c(struct Unk02005718 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-void func_02005504(struct Unk02005718 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-void func_020054f8(struct Unk0200562c *a0, s32 a1);
-void func_020054dc(struct Unk0200562c *a0, s32 a1, s32 a2);
-void func_020054d4(struct Unk0200562c *a0, s32 a1);
-void func_020054cc(struct Unk0200562c *a0, s32 a1);
-void func_020054c4(struct Unk0200562c *a0, s32 a1);
-void func_02004f00(struct Unk02004f00 *a0, s32 a1);
-void func_0200493c(struct Unk02004f00 *a0, s32 a1);
-s32 func_020042d8(struct Unk0200562c *a0);
-struct Unk0200562c **func_02004270(void);
-s32 func_02004170(s32 a0);
-s32 func_0200412c(void);
-s32 func_02003fa4(void);
-s32 func_02003eec(void);
-s32 func_02003e4c(void);
-s32 func_02003de8(s16 a0);
-s32 func_02003db4(s16 a0);
-s32 func_02003d80(s16 a0);
-void func_02003d54(void);
-void func_02003cf0(s16 a0);
-void func_02003c90(s16 a0);
-void func_02003c48(s16 a0);
-void func_02003c00(s16 a0);
-void func_02003bd4(void);
-s32 func_02003aa0(void (*a0)(), void (*a1)());
-s32 func_02003a6c(void);
-s32 func_02003a50(void);
-s32 func_02003a34(void);
-s32 func_02003a00(void);
-s32 func_020039e4(void);
-s32 func_020039c8(void);
-void func_020039b8(s32 a0, void (*a1)());
-void func_02003970(NNSFndList *a0, s32 a1, struct Unk02003970 *a2);
-void func_02003908(void *a0, void *a1, s32 a2);
-void *func_02003850(void *a0, s32 a1, s32 a2);
-s32 func_020037f4(void *a0);
-s32 func_02003798(NNSFndHeapHandle a0, s32 a1);
-s32 func_020036c0(void *a0, NNSG3dResFileHeader *a1, u32 a2);
-NNSFndHeapHandle func_02003558(void *a0);
-void *func_020034f0(void *a0, s32 a1);
-s32 func_020034bc(void *a0);
+struct DisplaySettingsDesc;
+struct BrightnessFade;
+struct DisplayBgRecords;
+struct DisplaySettings;
+struct Bg23Cnt;
+struct HeapGroupSize;
+#define FRAME_CALLBACK_PREPARE 0
+#define FRAME_CALLBACK_FINISH 1
+#define FRAME_CALLBACK_AFTER_WAIT 2
+#define FRAME_CALLBACK_FRAME_END 3
+void InitBrightnessFades(void);
+NNSFndHeapHandle CreateExpHeapOverBlock(void *start, u32 size);
+void *HeapAlloc(void *heap, u32 size);
+void HeapDestroy(void *heap);
+NNSFndHeapHandle CreateExpHeapFromMaxFree(void *parent);
+void VBlankIrqHandler(void);
+void HBlankIrqHandler(void);
+void InitDisplaySettingsDesc(struct DisplaySettingsDesc *desc);
+void SetMainLineBrightness(struct BrightnessFade *fade, s32 line);
+void SetSubLineBrightness(struct BrightnessFade *fade, s32 line);
+struct BrightnessFade *InitBrightnessFade(struct BrightnessFade *fade, s32 screen);
+void UpdateBrightnessFade(struct BrightnessFade *fade);
+void UpdateBrightnessWipe(struct BrightnessFade *fade);
+void StartBrightnessWipeToClear(struct BrightnessFade *fade);
+void StartBrightnessWipeToFaded(struct BrightnessFade *fade);
+s32 WaitIrqAndTurnOnDisplays(void);
+void InitDisplayBgRecords(struct DisplayBgRecords *records, s32 bgMode);
+void InitDisplaySettings(struct DisplaySettings *settings, struct DisplaySettingsDesc *desc);
+struct DisplaySettings *CreateDisplaySettings(NNSFndHeapHandle heap, struct DisplaySettingsDesc *desc);
+void SetBg0Record(struct DisplayBgRecords *records, s32 cntLow2, s32 cntMosaic, s32 cntVal14, s32 cntVal7, s32 cntVal8,
+                  s32 cntVal2, s32 cntVal13);
+void SetBg1Record(struct DisplayBgRecords *records, s32 cntLow2, s32 cntMosaic, s32 cntVal14, s32 cntVal7, s32 cntVal8,
+                  s32 cntVal2, s32 cntVal13);
+void SetBg2RecordParams(struct DisplayBgRecords *records, s32 cntLow2, s32 cntMosaic, s32 cntVal14, s32 cntVal7Or13,
+                        s32 cntVal8, s32 cntVal2);
+void SetBg3RecordParams(struct DisplayBgRecords *records, s32 cntLow2, s32 cntMosaic, s32 cntVal14, s32 cntVal7Or13,
+                        s32 cntVal8, s32 cntVal2);
+void SetBg2RecordMode4(struct DisplayBgRecords *records, s32 cntLow2, s32 cntMosaic, s32 cntVal14, s32 cntVal7Or13,
+                       s32 cntVal8);
+void SetBg3RecordMode4(struct DisplayBgRecords *records, s32 cntLow2, s32 cntMosaic, s32 cntVal14, s32 cntVal7Or13,
+                       s32 cntVal8);
+void SetBg3RecordMode5(struct DisplayBgRecords *records, s32 cntLow2, s32 cntMosaic, s32 cntVal14, s32 cntVal7Or13,
+                       s32 cntVal8);
+void SetG3xClearColor(struct DisplaySettings *settings, s32 clearColor);
+void SetG3xSwapBits(struct DisplaySettings *settings, s32 sortMode, s32 bufferMode);
+void SetSubObjVRamModeBmp(struct DisplaySettings *settings, s32 value);
+void SetMainObjVRamModeChar(struct DisplaySettings *settings, s32 value);
+void SetSubObjVRamModeChar(struct DisplaySettings *settings, s32 value);
+void ApplyBg2Cnt(struct Bg23Cnt *cnt, s32 isMainScreen);
+void ApplyBg3Cnt(struct Bg23Cnt *cnt, s32 isMainScreen);
+s32 InitDisplayFromSettings(struct DisplaySettings *settings);
+struct DisplaySettings **DisableAllBanksAndNullDisplaySettings(void);
+s32 RunFrames(s32 frameCount);
+s32 PrepareDisplayFrame(void);
+s32 FinishDisplayFrame(void);
+s32 RecordFrameTimes(void);
+s32 RecordFrameTimesNoCallback(void);
+s32 StartFadeToClear(s16 frameCount);
+s32 StartMainFadeToClear(s16 frameCount);
+s32 StartSubFadeToClear(s16 frameCount);
+void StartWipeToClear(void);
+void StartFadeToFadedNegative(s16 frameCount);
+void StartFadeToFadedPositive(s16 frameCount);
+void StartMainFadeToFadedPositive(s16 frameCount);
+void StartSubFadeToFadedPositive(s16 frameCount);
+void StartWipeToFaded(void);
+s32 RunFramesUntilFaded(void (*updateFunc)(), void (*afterFunc)());
+BOOL AreBrightnessFadesFaded(void);
+BOOL IsMainBrightnessFadeFaded(void);
+BOOL IsSubBrightnessFadeFaded(void);
+BOOL AreBrightnessFadesClear(void);
+BOOL IsMainBrightnessFadeClear(void);
+BOOL IsSubBrightnessFadeClear(void);
+void SetFrameCallback(s32 phase, void (*callback)());
+void AddBlockSizeIfInGroup(NNSFndList *block, s32 heap, struct HeapGroupSize *groupSize);
+void InitHeapAllocator(void *allocator, void *heap, s32 alignment);
+void *HeapAllocAligned(void *heap, s32 size, s32 alignment);
+s32 GetHeapFreeSize(void *heap);
+s32 GetHeapGroupSize(NNSFndHeapHandle heap, s32 groupId);
+s32 HeapResizeBlock(void *heap, NNSG3dResFileHeader *block, u32 newSize);
+NNSFndHeapHandle CreateFrmHeapFromMaxFree(void *parent);
+void *CreateFrmHeapFromFront(void *parent, s32 size);
+s32 FrmHeapShrinkInParent(void *heap);
 void func_020034ac(NNSFndHeapHandle a0);
 void func_02003498(void);
 
-extern struct Unk02003fa4X data_02134f5c;
-void func_02005e64(void);
+extern struct FrameCallbacks gFrameCallbacks;
+void NopFrameCallback(void);

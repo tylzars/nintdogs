@@ -66,7 +66,7 @@ void InitRelayView(s32 *heap) {
     char path[64];
 
     LoadArchiveToHeap(heap, gRelayArchiveName, "2D/Relay2D.narc");
-    view = func_020038a8(heap, 0x68);
+    view = HeapAlloc(heap, 0x68);
     gRelayView = view;
     view->mHeap = heap;
     snprintf(path, 0x40, "%s:JPRelay_d.bncl", gRelayArchiveName);

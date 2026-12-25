@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-s32 func_020027c0(s32 a0, s32 a1);
+s32 PM_SetBackLight(s32 target, s32 powerSwitch);

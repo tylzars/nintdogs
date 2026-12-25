@@ -54,7 +54,7 @@ void UpdateSaveScreen(void) {
     switch (state) {
         case SAVE_SCREEN_WAIT:
             voice = GetChangedVoice();
-            if (func_02003a00() == 0) {
+            if (AreBrightnessFadesClear() == 0) {
                 return;
             }
             if (gMessageWindow->mState != 2) {
@@ -118,15 +118,15 @@ s32 RunSaveScreen(void) {
     struct SaveScreen *endScreen;
 
     InitSaveScreen();
-    func_02003de8(0x1e);
+    StartFadeToClear(0x1e);
     do {
-        func_0200412c();
+        PrepareDisplayFrame();
         screen = gSaveScreen;
         state = screen->mState;
         switch (state) {
             case SAVE_SCREEN_WAIT:
                 voice = GetChangedVoice();
-                if (func_02003a00() != 0 && gMessageWindow->mState == 2) {
+                if (AreBrightnessFadesClear() != 0 && gMessageWindow->mState == 2) {
                     screen->mState = SAVE_SCREEN_SAVING;
                     screen->mStateFrames = 0;
                     if (voice != NULL) {
@@ -167,23 +167,23 @@ s32 RunSaveScreen(void) {
                 }
                 break;
         }
-        func_02003fa4();
+        FinishDisplayFrame();
         NNS_GfdDoVramTransfer();
-        func_02003eec();
+        RecordFrameTimes();
         endScreen = gSaveScreen;
     } while (endScreen->mDone == 0);
     if (endScreen->mPowerOffRequested != 0) {
-        func_02003cf0(0x3c);
+        StartFadeToFadedNegative(0x3c);
     } else {
-        func_02003c90(0x3c);
+        StartFadeToFadedPositive(0x3c);
     }
-    func_02003aa0(UpdateSaveScreen, UploadSaveScreen);
+    RunFramesUntilFaded(UpdateSaveScreen, UploadSaveScreen);
     ResetTempSaveBlocksWrapper();
     ResetMessageWindow();
     ReleaseSceneDirArchive();
     func_020cbd60();
     func_020075a4();
-    func_02004270();
+    DisableAllBanksAndNullDisplaySettings();
     func_02006894();
     if (gSaveScreen->mPowerOffRequested != 0) {
         PM_ForceToPowerOff();

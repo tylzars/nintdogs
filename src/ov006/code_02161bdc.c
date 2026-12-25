@@ -59,7 +59,7 @@ void InitAgilityBarB(struct AgilityObstacle *obstacle, s32 *heap, struct Unkov00
     obstacle->mUpdateCallback = (s32(*)()) UpdateAgilityBarB;
     obstacle->mUnk_1c = 4;
     obstacle->mPlacement = placement;
-    obstacle->mWork = func_020038a8(heap, 0xf8);
+    obstacle->mWork = HeapAlloc(heap, 0xf8);
     barB = obstacle->mWork;
     if (barB == NULL) {
         return;

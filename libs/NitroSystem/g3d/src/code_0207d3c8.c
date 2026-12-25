@@ -4,7 +4,7 @@
 #include "code_020033f8.h"
 #include "code_0207d42c.h"
 
-void NNS_FndVisitAllocatedForExpHeap(struct NNSiFndHeapHead *heap, s32 (*a1)(), struct Unk02003970 *a2) {
+void NNS_FndVisitAllocatedForExpHeap(struct NNSiFndHeapHead *heap, s32 (*a1)(), struct HeapGroupSize *a2) {
     NNSiFndExpHeapMBlockHead *v1;
     NNSiFndExpHeapMBlockHead *v2;
 

@@ -167,7 +167,7 @@ void func_ov006_0216341c(s32 *a0) {
     struct Unkov006_02164264 *v5;
     char b0[64];
 
-    gAgiMap = func_020038a8(a0, 0x188);
+    gAgiMap = HeapAlloc(a0, 0x188);
     v1 = LoadArchiveToHeap(a0, data_ov006_02164024, "/AgilityObj/map.narc");
     snprintf(b0, 0x40, "%s:ag_map.bncl", data_ov006_02164024);
     gAgiMap->mUnk_158 = ArchiveFileGetAddress(b0);

@@ -347,7 +347,7 @@ void NopFriendInfoSceneAfterTransfer(void) {}
 void NopSetupFriendInfoSceneEnter(void) {}
 
 void UpdateFriendInfoSceneEnter(void) {
-    if (func_020039c8() == 0) {
+    if (IsSubBrightnessFadeClear() == 0) {
         return;
     }
     FinishConsoleSceneEnter();

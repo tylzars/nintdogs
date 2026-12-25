@@ -52,7 +52,7 @@ void NopOwnerInfoSceneAfterTransfer(void) {}
 void NopSetupOwnerInfoSceneEnter(void) {}
 
 void UpdateOwnerInfoSceneEnter(void) {
-    if (func_020039c8() == 0) {
+    if (IsSubBrightnessFadeClear() == 0) {
         return;
     }
     FinishConsoleSceneEnter();

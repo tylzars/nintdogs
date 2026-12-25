@@ -5,6 +5,6 @@
 #include "main/code_020d4d94.h"
 
 void main(void) {
-    func_0200303c();
-    func_02003008(RunGame);
+    InitStartup();
+    RunRootHeapCall(RunGame);
 }

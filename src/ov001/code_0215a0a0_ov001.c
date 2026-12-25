@@ -144,28 +144,28 @@ BOOL IsTrainingDone(void) {
 
 void NopTrainingCallback3(void) {}
 
-struct Unk0200562c *CreateTrainingDisplay(NNSFndHeapHandle heap) {
-    struct Unk0200562c *display;
-    struct Unk02005e08 params;
+struct DisplaySettings *CreateTrainingDisplay(NNSFndHeapHandle heap) {
+    struct DisplaySettings *display;
+    struct DisplaySettingsDesc params;
 
-    func_02005e08(&params);
-    params.mUnk_02 = 0x1c;
-    params.mUnk_06 = 1;
-    params.mUnk_08 = 5;
-    params.mUnk_0a = 0;
-    params.mUnk_04 = 0x16;
-    params.mUnk_0c = 0;
-    params.mUnk_0e = 3;
-    params.mUnk_1c = 4;
-    params.mUnk_1e = 8;
-    params.mUnk_10 = 0x60;
-    display = func_0200562c(heap, &params);
-    func_02005554(&display->mUnk_2c, 2, 0, 1, 0, 4);
-    func_0200552c(&display->mUnk_2c, 1, 0, 1, 0, 8);
-    func_020055cc(&display->mUnk_78, 3, 0, 0, 0, 8, 2, 0);
-    func_020055a4(&display->mUnk_78, 2, 0, 0, 0, 0xc, 4);
-    func_020054cc(display, 0x200010);
-    func_020054c4(display, 0x200010);
+    InitDisplaySettingsDesc(&params);
+    params.mMainDisplayMask = 0x1c;
+    params.mDispMode = 1;
+    params.mMainBgMode = 5;
+    params.mBg0As = 0;
+    params.mSubDisplayMask = 0x16;
+    params.mSubBgMode = 0;
+    params.mBankForBG = 3;
+    params.mBankForSubBG = 4;
+    params.mBankForSubOBJ = 8;
+    params.mBankForOBJ = 0x60;
+    display = CreateDisplaySettings(heap, &params);
+    SetBg2RecordMode4(&display->mMainBgRecords, 2, 0, 1, 0, 4);
+    SetBg3RecordMode4(&display->mMainBgRecords, 1, 0, 1, 0, 8);
+    SetBg1Record(&display->mSubBgRecords, 3, 0, 0, 0, 8, 2, 0);
+    SetBg2RecordParams(&display->mSubBgRecords, 2, 0, 0, 0, 0xc, 4);
+    SetMainObjVRamModeChar(display, 0x200010);
+    SetSubObjVRamModeChar(display, 0x200010);
     reg_G2S_DB_BLDCNT = 0;
     reg_GXS_DB_DISPCNT &= ~0xe000;
     func_020075b8(heap);
@@ -178,7 +178,7 @@ void InitTrainingScreen(s32 category) {
     struct Unk02006cb4 *subOam;
     struct Unk020068b4Z heapGroup;
 
-    heap = func_02003558(func_02002e48(func_02002e50()));
+    heap = CreateFrmHeapFromMaxFree(GetHeap(GetCurrentHeapCall()));
     heapGroup.mUnk_00 = 0xff;
     heapGroup.mUnk_02 = 0;
     func_020068b4(heap, &heapGroup);
@@ -187,7 +187,7 @@ void InitTrainingScreen(s32 category) {
     func_020066f0(1, func_020067c8);
     func_020066f0(2, func_02006724);
     func_020066f0(3, NopTrainingCallback3);
-    func_020042d8(CreateTrainingDisplay(heap));
+    InitDisplayFromSettings(CreateTrainingDisplay(heap));
     reg_GX_POWCNT |= 0x8000;
     func_020cbea0(heap, 0xa);
     func_020cbea0(heap, 0);
@@ -200,7 +200,7 @@ void InitTrainingScreen(s32 category) {
     SetConsoleSubOamBuffer(subOam);
     InitTrainingBook(heap, (s16) category);
     StartScreenSound(4);
-    func_020058f0();
+    WaitIrqAndTurnOnDisplays();
 }
 
 void UpdateTrainingWhileFading(void) {
@@ -220,24 +220,24 @@ s32 RunTrainingBook(s32 category) {
 
     running = TRUE;
     InitTrainingScreen(category);
-    func_02003de8(0x1e);
+    StartFadeToClear(0x1e);
     while (running != 0) {
-        func_0200412c();
+        PrepareDisplayFrame();
         UpdateTrainingBook();
         UpdateConsole();
         if (IsTrainingDone() != 0) {
             running = FALSE;
         }
-        func_02003fa4();
+        FinishDisplayFrame();
         DrawTrainingBook();
         UpdateConsoleBeforeTransfer();
         NNS_GfdDoVramTransfer();
         UpdateConsoleAfterTransfer();
-        func_02003eec();
+        RecordFrameTimes();
     }
-    func_02003aa0(UpdateTrainingWhileFading, DrawTrainingWhileFading);
+    RunFramesUntilFaded(UpdateTrainingWhileFading, DrawTrainingWhileFading);
     func_020075a4();
-    func_02004270();
+    DisableAllBanksAndNullDisplaySettings();
     func_02006894();
     func_020cbd60();
     func_020f9a28();

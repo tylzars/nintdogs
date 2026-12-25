@@ -566,7 +566,7 @@ void SetupShopSceneEnter(struct ShopScene *scene) {
             break;
         case 1:
         case 3:
-            func_02003db4(0xa);
+            StartMainFadeToClear(0xa);
             RequestCircleShrinkWipe(0x14, scene->mTouchX, scene->mTouchY);
             break;
     }
@@ -604,7 +604,7 @@ void UpdateShopSceneEnter(void) {
             if (IsCircleWipeDone() == 0) {
                 return;
             }
-            if (func_020039e4() == 0) {
+            if (IsMainBrightnessFadeClear() == 0) {
                 return;
             }
             FinishConsoleSceneEnter();
@@ -626,7 +626,7 @@ void SetupShopSceneLeave(struct ShopScene *scene) {
     if (nextScene != 0x19 && nextScene != 0x1b) {
         return;
     }
-    func_02003c48(0xa);
+    StartMainFadeToFadedPositive(0xa);
 }
 
 void UpdateShopSceneLeave(struct ShopScene *scene) {
@@ -652,14 +652,14 @@ void UpdateShopSceneLeave(struct ShopScene *scene) {
                 gConsole->mLeaveDone = 1;
                 return;
             }
-            if (func_02003a50() == 0) {
+            if (IsMainBrightnessFadeFaded() == 0) {
                 return;
             }
             CreateColorSelectDogs(params->mItemId);
             scene->mDogLoadStarted = TRUE;
             break;
         case 0x19:
-            if (func_02003a50() == 0) {
+            if (IsMainBrightnessFadeFaded() == 0) {
                 return;
             }
             gConsole->mLeaveDone = 1;

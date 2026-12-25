@@ -270,7 +270,7 @@ void NopLiveTestSceneAfterTransfer(void) {}
 
 void SetupLiveTestSceneEnter(struct Unk020f8248Z *frames) {
     frames->mStateFrames = 0;
-    func_02003d80(0x14);
+    StartSubFadeToClear(0x14);
 }
 
 void UpdateLiveTestSceneEnter(struct Unk020f8248Z *frames) {

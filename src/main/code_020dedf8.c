@@ -348,10 +348,10 @@ void EnterNextFieldState(struct Unk0203b934_108 *control) {
             SetItemListMode(1);
             break;
     }
-    if (func_02003a6c() != 0) {
-        func_02003d54();
-    } else if (func_02003a34() != 0) {
-        func_02003d80(0x14);
+    if (AreBrightnessFadesFaded() != 0) {
+        StartWipeToClear();
+    } else if (IsSubBrightnessFadeFaded() != 0) {
+        StartSubFadeToClear(0x14);
     }
     control->mUnk_2c = 0;
 }

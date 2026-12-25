@@ -117,7 +117,7 @@ void InitBubbleItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdateBubbleState;
     item->mRemoveCallback = RemoveBubble;
     item->mMoveLevelCallback = UpdateBubbleMoveLevel;
-    item->mWork = func_020038a8(heap, 0x20);
+    item->mWork = HeapAlloc(heap, 0x20);
     item->mModelObject.mScale.x = 0x6000;
     item->mModelObject.mScale.y = 0x6000;
     item->mModelObject.mScale.z = 0x6000;

@@ -66,34 +66,36 @@
 
 enum func_020042d8_inline4_enum { func_020042d8_inline4_enum_0, func_020042d8_inline4_enum_1 };
 
-const u16 data_02124d10[10] = {0x40, 0x80, 0x20, 0x10, 0x400, 2, 0x800, 1, 0x200, 0x100};
-struct Unk02002e48 *data_0214cd58;
-struct Unk02002fe8Z data_0214cd5c;
+#define HEAP_CALL_NO_OVERLAY -1
+const u16 gExceptionScreenKeys[10] = {0x40, 0x80, 0x20, 0x10, 0x400, 2, 0x800, 1, 0x200, 0x100};
+struct HeapCall *gCurrentHeapCall;
+struct StartupMemory gStartupMemory;
 
-void func_02003250(struct Unk021540d0 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
+// Exception handler: waits for a key sequence, then shows the registers and stops.
+void RunExceptionScreen(struct Unk021540d0 *context) {
+    s32 sequenceDone;
+    s32 matchCount;
+    s32 resetValue;
+    s32 pressed;
+    s32 key;
+    s32 registerIndex;
+    s32 column;
 
-    v1 = 0;
-    v2 = v1;
-    v3 = v1;
-    while (v1 == 0) {
-        func_02006350();
-        v4 = gKeyState.mPressed;
-        if ((u16) (v4 & 0xff3) != 0) {
-            v5 = data_02124d10[v2];
-            if (v5 == (u16) (v4 & v5)) {
-                v2 = (s16) (v2 + 1);
-                if (v2 >= 0xa) {
-                    v1 = 1;
+    sequenceDone = FALSE;
+    matchCount = sequenceDone;
+    resetValue = sequenceDone;
+    while (sequenceDone == FALSE) {
+        ReadKeysIntoKeyState();
+        pressed = gKeyState.mPressed;
+        if ((u16) (pressed & 0xff3) != 0) {
+            key = gExceptionScreenKeys[matchCount];
+            if (key == (u16) (pressed & key)) {
+                matchCount = (s16) (matchCount + 1);
+                if (matchCount >= 0xa) {
+                    sequenceDone = TRUE;
                 }
             } else {
-                v2 = v3;
+                matchCount = resetValue;
             }
         }
         OS_WaitIrq(1, 1);
@@ -108,27 +110,27 @@ void func_02003250(struct Unk021540d0 *a0) {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
     reg_G2_BG1CNT &= ~3;
     reg_G2_BG1CNT &= ~0x40;
-    func_02006018();
-    func_02005f74();
-    v7 = 0;
-    for (v6 = 0; v6 < 0xd; v6++) {
-        func_02005e68(v7, v6 & 0xff, "R%02d:%08X", v6, a0->mUnk_04[v6]);
+    EnableDebugText();
+    ClearDebugText();
+    column = 0;
+    for (registerIndex = 0; registerIndex < 0xd; registerIndex++) {
+        PrintDebugText(column, registerIndex & 0xff, "R%02d:%08X", registerIndex, context->mUnk_04[registerIndex]);
     }
-    func_02005e68(0, 0x12, "SP :%08X", a0->mUnk_38);
-    func_02005e68(0, 0x13, "LR :%08X", a0->mUnk_3c);
-    func_02005e68(0, 0x14, "PC :%08X", a0->mUnk_40);
+    PrintDebugText(0, 0x12, "SP :%08X", context->mUnk_38);
+    PrintDebugText(0, 0x13, "LR :%08X", context->mUnk_3c);
+    PrintDebugText(0, 0x14, "PC :%08X", context->mUnk_40);
     DC_StoreAll();
     while (TRUE) {
-        func_02005fd4();
+        UploadDebugTextScreen();
     }
 }
 
-void func_0200313c(void) {
+void InitStartupLibraries(void) {
     InitOs();
-    data_0214cd5c.mUnk_04 = OS_GetTick();
-    data_0214cd5c.mUnk_00 = gThreadSystem.mCurrent;
-    OS_SetThreadStackWarningOffset(data_0214cd5c.mUnk_00, 0x100);
-    func_020808b0((void (*)()) func_02003250, 0);
+    gStartupMemory.mStartTick = OS_GetTick();
+    gStartupMemory.mThread = gThreadSystem.mCurrent;
+    OS_SetThreadStackWarningOffset(gStartupMemory.mThread, 0x100);
+    func_020808b0((void (*)()) RunExceptionScreen, NULL);
     func_020801ac();
     OS_InitTick();
     OS_InitAlarm();
@@ -137,8 +139,8 @@ void func_0200313c(void) {
     GX_Init();
     GX_DispOff();
     reg_GXS_DB_DISPCNT &= ~0x10000;
-    OS_SetIrqFunction(1, (void (*)(u32)) func_0200347c);
-    OS_SetIrqFunction(2, (void (*)(u32)) func_020033f8);
+    OS_SetIrqFunction(1, (void (*)(u32)) VBlankIrqHandler);
+    OS_SetIrqFunction(2, (void (*)(u32)) HBlankIrqHandler);
     OS_EnableIrqMask(1);
     OS_EnableIrqMask(2);
     reg_OS_IME;
@@ -155,143 +157,145 @@ void func_0200313c(void) {
     func_02006678();
 }
 
-void func_02003110(void) {
-    s32 v1;
+// Reads every arena bound and drops the result.
+void GetArenaLoHiNop(void) {
+    s32 arena;
 
-    for (v1 = 0; v1 < 9; v1++) {
-        OS_GetArenaLo(v1);
-        OS_GetArenaHi(v1);
+    for (arena = 0; arena < 9; arena++) {
+        OS_GetArenaLo(arena);
+        OS_GetArenaHi(arena);
     }
 }
 
-void func_0200303c(void) {
-    u32 n;
+void InitStartup(void) {
+    u32 arenaSize;
 
-    func_0200313c();
-    func_02005928();
-    data_0214cd5c.mUnk_0c = (u32) data_02000000;
-    data_0214cd5c.mUnk_10 = OS_GetArenaLo(0);
-    func_02003110();
-    n = (u32) OS_GetArenaLo(0);
-    n = (u32) OS_GetArenaHi(0) - n;
-    data_0214cd5c.mUnk_14 = func_02003960(OS_GetArenaLo(0), n);
-    n = (u32) OS_GetArenaLo(4);
-    n = (u32) OS_GetArenaHi(4) - n;
-    if (n == 0) {
-        data_0214cd5c.mUnk_34 = 0;
+    InitStartupLibraries();
+    InitBrightnessFades();
+    gStartupMemory.mArm9TextStart = (u32) data_02000000;
+    gStartupMemory.mArenaLo = OS_GetArenaLo(0);
+    GetArenaLoHiNop();
+    arenaSize = (u32) OS_GetArenaLo(0);
+    arenaSize = (u32) OS_GetArenaHi(0) - arenaSize;
+    gStartupMemory.mHeap = CreateExpHeapOverBlock(OS_GetArenaLo(0), arenaSize);
+    arenaSize = (u32) OS_GetArenaLo(4);
+    arenaSize = (u32) OS_GetArenaHi(4) - arenaSize;
+    if (arenaSize == 0) {
+        gStartupMemory.mUnk_34 = NULL;
     } else {
-        data_0214cd5c.mUnk_34 = NNS_FndCreateExpHeapEx(OS_GetArenaLo(4), n, 1);
+        gStartupMemory.mUnk_34 = NNS_FndCreateExpHeapEx(OS_GetArenaLo(4), arenaSize, 1);
     }
-    func_02002fc0(&data_0214cd5c.mUnk_18, 0);
-    data_0214cd5c.mUnk_18.mUnk_00 = (s32) "MainProc";
-    func_020063bc();
+    InitHeapCall(&gStartupMemory.mRootHeapCall, NULL);
+    gStartupMemory.mRootHeapCall.mName = (s32) "MainProc";
+    ResetKeyState();
 }
 
-void func_02003008(void (*a0)()) {
-    func_02002f8c(&data_0214cd5c.mUnk_18, (s32(*)()) a0);
-    func_02002e60(&data_0214cd5c.mUnk_18, (void *) 0xbeef);
+void RunRootHeapCall(void (*func)()) {
+    SetHeapCallFunc(&gStartupMemory.mRootHeapCall, (s32(*)()) func);
+    RunHeapCall(&gStartupMemory.mRootHeapCall, (void *) 0xbeef);
 }
 
-NNSFndHeapHandle func_02002ff8(void) {
-    return data_0214cd5c.mUnk_14;
+NNSFndHeapHandle GetArenaHeap(void) {
+    return gStartupMemory.mHeap;
 }
 
-NNSFndHeapHandle func_02002fe8(void) {
-    return data_0214cd5c.mUnk_34;
+NNSFndHeapHandle GetArena4RootHeap(void) {
+    return gStartupMemory.mUnk_34;
 }
 
-void func_02002fc0(struct Unk02002e48 *a0, s32 (*a1)()) {
-    a0->mUnk_00 = 0;
-    a0->mUnk_08 = a1;
-    a0->mUnk_0c = 0;
-    a0->mUnk_10 = 0;
-    a0->mUnk_14 = 0;
-    a0->mUnk_18 = 0;
-    a0->mUnk_04 = -1;
+void InitHeapCall(struct HeapCall *call, s32 (*func)()) {
+    call->mName = 0;
+    call->mFunc = func;
+    call->mHeap = NULL;
+    call->mArena4Heap = NULL;
+    call->mThirdHeap = NULL;
+    call->mParent = NULL;
+    call->mOverlayId = HEAP_CALL_NO_OVERLAY;
 }
 
-void func_02002f94(struct Unk02002e48 *a0, s32 (*a1)(), s32 a2) {
-    a0->mUnk_00 = 0;
-    a0->mUnk_08 = a1;
-    a0->mUnk_0c = 0;
-    a0->mUnk_10 = 0;
-    a0->mUnk_14 = 0;
-    a0->mUnk_18 = 0;
-    a0->mUnk_04 = -1;
-    a0->mUnk_04 = a2;
+void InitOverlayHeapCall(struct HeapCall *call, s32 (*func)(), s32 overlayId) {
+    call->mName = 0;
+    call->mFunc = func;
+    call->mHeap = NULL;
+    call->mArena4Heap = NULL;
+    call->mThirdHeap = NULL;
+    call->mParent = NULL;
+    call->mOverlayId = HEAP_CALL_NO_OVERLAY;
+    call->mOverlayId = overlayId;
 }
 
-void func_02002f8c(struct Unk02002e48 *a0, s32 (*a1)()) {
-    a0->mUnk_08 = a1;
+void SetHeapCallFunc(struct HeapCall *call, s32 (*func)()) {
+    call->mFunc = func;
 }
 
-s32 func_02002e60(void *a0, void *a1) {
-    struct Unk02002e48 *p;
-    struct Unk02002e48 *v1;
-    void *v2;
-    void *v3;
-    void *v4;
-    s32 v5;
-    s32 v6;
-    void *v7;
-    void *v8;
+// Runs a call with child heaps of its own, and its overlay, if it has one, loaded around it.
+s32 RunHeapCall(void *callPtr, void *argument) {
+    struct HeapCall *call;
+    struct HeapCall *parent;
+    void *outerHeap;
+    void *outerArena4Heap;
+    void *outerThirdHeap;
+    s32 overlayId;
+    s32 result;
+    void *arena4Heap;
+    void *thirdHeap;
 
-    p = a0;
-    p->mUnk_18 = data_0214cd58;
-    v1 = p->mUnk_18;
-    if (v1 != 0) {
-        v2 = v1->mUnk_0c;
-        v3 = v1->mUnk_10;
-        v4 = v1->mUnk_14;
+    call = callPtr;
+    call->mParent = gCurrentHeapCall;
+    parent = call->mParent;
+    if (parent != NULL) {
+        outerHeap = parent->mHeap;
+        outerArena4Heap = parent->mArena4Heap;
+        outerThirdHeap = parent->mThirdHeap;
     } else {
-        v2 = func_02002ff8();
-        v3 = func_02002fe8();
-        v4 = 0;
+        outerHeap = GetArenaHeap();
+        outerArena4Heap = GetArena4RootHeap();
+        outerThirdHeap = NULL;
     }
-    p->mUnk_0c = func_0200360c(v2);
-    if (v3 == 0) {
-        p->mUnk_10 = 0;
+    call->mHeap = CreateExpHeapFromMaxFree(outerHeap);
+    if (outerArena4Heap == NULL) {
+        call->mArena4Heap = NULL;
     } else {
-        p->mUnk_10 = func_0200360c(v3);
+        call->mArena4Heap = CreateExpHeapFromMaxFree(outerArena4Heap);
     }
-    if (v4 == 0) {
-        p->mUnk_14 = 0;
+    if (outerThirdHeap == NULL) {
+        call->mThirdHeap = NULL;
     } else {
-        p->mUnk_14 = func_0200360c(v4);
+        call->mThirdHeap = CreateExpHeapFromMaxFree(outerThirdHeap);
     }
-    data_0214cd58 = p;
-    v5 = p->mUnk_04;
-    if (v5 != -1) {
-        FS_LoadOverlay(0, v5);
+    gCurrentHeapCall = call;
+    overlayId = call->mOverlayId;
+    if (overlayId != HEAP_CALL_NO_OVERLAY) {
+        FS_LoadOverlay(0, overlayId);
     }
-    v6 = p->mUnk_08(a1);
-    if (p->mUnk_04 != -1) {
-        FS_UnloadOverlay(0, p->mUnk_04);
+    result = call->mFunc(argument);
+    if (call->mOverlayId != HEAP_CALL_NO_OVERLAY) {
+        FS_UnloadOverlay(0, call->mOverlayId);
     }
-    data_0214cd58 = p->mUnk_18;
-    func_02003718(p->mUnk_0c);
-    p->mUnk_0c = 0;
-    v7 = p->mUnk_10;
-    if (v7 != 0) {
-        func_02003718(v7);
-        p->mUnk_10 = 0;
+    gCurrentHeapCall = call->mParent;
+    HeapDestroy(call->mHeap);
+    call->mHeap = NULL;
+    arena4Heap = call->mArena4Heap;
+    if (arena4Heap != NULL) {
+        HeapDestroy(arena4Heap);
+        call->mArena4Heap = NULL;
     }
-    v8 = p->mUnk_14;
-    if (v8 != 0) {
-        func_02003718(v8);
-        p->mUnk_14 = 0;
+    thirdHeap = call->mThirdHeap;
+    if (thirdHeap != NULL) {
+        HeapDestroy(thirdHeap);
+        call->mThirdHeap = NULL;
     }
-    return v6;
+    return result;
 }
 
-struct Unk02002e48 *func_02002e50(void) {
-    return data_0214cd58;
+struct HeapCall *GetCurrentHeapCall(void) {
+    return gCurrentHeapCall;
 }
 
-void *func_02002e48(struct Unk02002e48 *a0) {
-    return a0->mUnk_0c;
+void *GetHeap(struct HeapCall *call) {
+    return call->mHeap;
 }
 
-void *func_02002e40(struct Unk02002e48 *a0) {
-    return a0->mUnk_10;
+void *GetArena4Heap(struct HeapCall *call) {
+    return call->mArena4Heap;
 }

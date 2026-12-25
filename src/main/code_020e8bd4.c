@@ -243,7 +243,7 @@ void UpdateKennelModeWork(struct Unk020dc008 *work) {
         default:
             return;
         case 0:
-            if (func_02003a00() != 0) {
+            if (AreBrightnessFadesClear() != 0) {
                 work->mUnk_04 = KENNEL_WORK_PICK_DOG;
                 work->mUnk_06 = 0;
             }
@@ -296,7 +296,7 @@ void UpdateKennelModeWork(struct Unk020dc008 *work) {
 struct Unk020dc008 *CreateKennelModeWork(NNSFndHeapHandle heap) {
     struct Unk020dc008 *work;
 
-    work = func_020038a8(heap, 0x1c);
+    work = HeapAlloc(heap, 0x1c);
     InitFieldModeWork(work);
     work->mUnk_00 = 0xe;
     work->mUnk_10 = UpdateKennelModeWork;

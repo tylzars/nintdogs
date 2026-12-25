@@ -91,7 +91,7 @@ s32 LoadRoad(void *heap, s32 area) {
     struct Unk020ca3a8 *models[3][8];
     void *anims[3][8];
 
-    gRoad = func_020038a8(heap, 0x258);
+    gRoad = HeapAlloc(heap, 0x258);
     gRoad->mUnk_254 = OS_GetTick();
     vrModel = func_020ca3a8(heap, LoadNsbmdFile(heap, "/Field/RD_road_vr.nsbmd"));
     for (row = 2; row >= 0; row--) {

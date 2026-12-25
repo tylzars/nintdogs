@@ -80,7 +80,7 @@ void *func_020ca5d4(void *a0, s32 a1) {
 struct ObjectNode *func_020ca574(NNSFndHeapHandle a0) {
     struct ObjectNode *v1;
 
-    v1 = func_020038a8(a0, 0x1c);
+    v1 = HeapAlloc(a0, 0x1c);
     v1->mUnk_00 = 0xff;
     v1->mListFlags = 0;
     v1->mUnk_02 = 0;
@@ -159,7 +159,7 @@ void func_020ca4a8(struct ObjectNode *a0, void (*a1)()) {
 NNSFndList *func_020ca484(NNSFndHeapHandle a0) {
     NNSFndList *v1;
 
-    v1 = func_020038a8(a0, 0xc);
+    v1 = HeapAlloc(a0, 0xc);
     NNS_FndInitList(v1, 0x10);
     return v1;
 }
@@ -178,13 +178,13 @@ struct Unk020ca3a8 *func_020ca3a8(void *a0, NNSG3dResFileHeader *a1) {
         }
     }
     if (v2 == 0) {
-        v2 = func_020038a8(a0, 0x18);
+        v2 = HeapAlloc(a0, 0x18);
         v2->mUnk_00 = data_02142c00;
         v2->mUnk_04 = 0;
         v2->mUnk_06 = 0;
         v2->mUnk_08 = 0;
         v2->mUnk_0c = 0;
-        func_0200657c(&v2->mUnk_10);
+        ClearListLink(&v2->mUnk_10);
         v2->mUnk_08 = a1;
         v2->mUnk_0c = 0;
         if (a1 != 0) {

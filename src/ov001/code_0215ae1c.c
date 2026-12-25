@@ -215,7 +215,7 @@ void InitTrainingBook(NNSFndHeapHandle heap, s32 category) {
     struct Unkov006_02162ef8C *bgScreen;
     struct Unkov006_02162ef8C *textScreen;
 
-    gTrainingBook = func_020038a8(heap, 0xc1e4);
+    gTrainingBook = HeapAlloc(heap, 0xc1e4);
     gTrainingBook->mUnk_c1e0 = heap;
     if (category == 0x65) {
         gTrainingBook->mUnk_00 = TRAINING_CATEGORY_DISC;
@@ -288,7 +288,7 @@ void InitTrainingBook(NNSFndHeapHandle heap, s32 category) {
         for (j = 0; j < gTrainingFrameCounts[gTrainingBook->mUnk_00][i]; j++) {
             if ((gTrainingBook->mUnk_c16c + gTrainingPictureIds[gTrainingBook->mUnk_00][i])[j] == NULL) {
                 (gTrainingBook->mUnk_c16c + gTrainingPictureIds[gTrainingBook->mUnk_00][i])[j] =
-                    func_02003850(gTrainingBook->mUnk_c1e0, 0x10000, 4);
+                    HeapAllocAligned(gTrainingBook->mUnk_c1e0, 0x10000, 4);
             }
         }
     }

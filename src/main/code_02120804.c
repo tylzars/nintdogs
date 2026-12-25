@@ -104,11 +104,11 @@ void OptionBirthSceneBeforeTransfer(struct OptionBirthScene *scene) {
 void NopOptionBirthSceneAfterTransfer(void) {}
 
 void SetupOptionBirthSceneEnter(void) {
-    func_02003d80(0x14);
+    StartSubFadeToClear(0x14);
 }
 
 void UpdateOptionBirthSceneEnter(void) {
-    if (func_020039c8() == 0) {
+    if (IsSubBrightnessFadeClear() == 0) {
         return;
     }
     FinishConsoleSceneEnter();

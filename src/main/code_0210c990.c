@@ -318,7 +318,7 @@ void UpdateBalloonFlight(struct ItemObject *item) {
     item->mMotion.mVelocity.z = velZ - (velZ >> damping);
     item->mMotion.mVelocity.y -= 4;
     VEC_Add(pos, &item->mMotion.mVelocity, pos);
-    if ((item->mItemIndex & 1) == (data_0214cd98->mUnk_28 & 1)) {
+    if ((item->mItemIndex & 1) == (gDisplaySettings->mFinishedFrames & 1)) {
         scale = item->mModelObject.mScale.x;
         radius = MUL_FIXED12_ROUNDED(scale, 0x166c);
         PushBalloonFromItems(item, radius);
@@ -346,7 +346,7 @@ void UpdateBalloonFlight(struct ItemObject *item) {
         }
     }
     if (moving != 0) {
-        if ((item->mItemIndex & 0x1f) == ((data_0214cd98->mUnk_28 + 1) & 0x1f)) {
+        if ((item->mItemIndex & 0x1f) == ((gDisplaySettings->mFinishedFrames + 1) & 0x1f)) {
             RollItem(item, 0x800);
             sideZ = item->mMotion.mRotation.mRows[0].z;
             sideY = item->mMotion.mRotation.mRows[0].y;
@@ -376,7 +376,7 @@ void UpdateBalloonFlight(struct ItemObject *item) {
         } else {
             RollItem(item, 0x800);
         }
-    } else if ((item->mItemIndex & 0x1f) == ((data_0214cd98->mUnk_28 + 1) & 0x1f)) {
+    } else if ((item->mItemIndex & 0x1f) == ((gDisplaySettings->mFinishedFrames + 1) & 0x1f)) {
         item->mMotion.mVelocity.x = NextBalloonRandom(0x6000) - 0x3000 >> 7;
         item->mMotion.mVelocity.z = NextBalloonRandom(0x6000) - 0x3000 >> 7;
     }

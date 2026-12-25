@@ -230,7 +230,7 @@ void UpdateNetItemModeWork(struct NetItemModeWork *work) {
         default:
             return;
         case 0:
-            if (func_02003a00() != 0) {
+            if (AreBrightnessFadesClear() != 0) {
                 work->mState = NET_ITEM_WORK_RUNNING;
                 work->mStateFrames = 0;
             }
@@ -259,7 +259,7 @@ void UpdateNetItemModeWork(struct NetItemModeWork *work) {
 struct Unk020dc008 *CreateNetItemModeWork(NNSFndHeapHandle heap, void *args) {
     struct Unk020dc008 *work;
 
-    work = func_020038a8(heap, 0x20);
+    work = HeapAlloc(heap, 0x20);
     InitFieldModeWork(work);
     work->mUnk_00 = 0xd;
     work->mUnk_10 = UpdateNetItemModeWork;
@@ -294,7 +294,7 @@ void UpdateWalkMeetModeWork(struct WalkMeetModeWork *work) {
 struct Unk020dc008 *CreateWalkMeetModeWork(NNSFndHeapHandle heap) {
     struct Unk020dc008 *work;
 
-    work = func_020038a8(heap, 0x20);
+    work = HeapAlloc(heap, 0x20);
     InitFieldModeWork(work);
     work->mUnk_00 = 0xc;
     work->mUnk_14 = NopWalkMeetModeWork;
@@ -489,24 +489,24 @@ void UpdateCommentEntryFieldState(struct Unk0203b934_108 *control) {
     }
 }
 
-struct Unk0200562c *CreateSaveScreenDisplay(NNSFndHeapHandle heap) {
-    struct Unk0200562c *display;
-    struct Unk02005e08 displayArgs;
+struct DisplaySettings *CreateSaveScreenDisplay(NNSFndHeapHandle heap) {
+    struct DisplaySettings *display;
+    struct DisplaySettingsDesc displayArgs;
 
-    func_02005e08(&displayArgs);
-    displayArgs.mUnk_02 = 4;
-    displayArgs.mUnk_04 = 4;
-    displayArgs.mUnk_06 = 1;
-    displayArgs.mUnk_08 = 0;
-    displayArgs.mUnk_0a = 0;
-    displayArgs.mUnk_0c = 0;
+    InitDisplaySettingsDesc(&displayArgs);
+    displayArgs.mMainDisplayMask = 4;
+    displayArgs.mSubDisplayMask = 4;
+    displayArgs.mDispMode = 1;
+    displayArgs.mMainBgMode = 0;
+    displayArgs.mBg0As = 0;
+    displayArgs.mSubBgMode = 0;
     EnableMessageWindowPlanes(&displayArgs);
-    displayArgs.mUnk_0e = 3;
-    displayArgs.mUnk_1c = 4;
-    displayArgs.mUnk_10 = 0x40;
-    display = func_0200562c(heap, &displayArgs);
-    func_020055a4(&display->mUnk_2c, 3, 0, 0, 0, 6, 1);
-    func_020055a4(&display->mUnk_78, 3, 0, 0, 0, 6, 1);
+    displayArgs.mBankForBG = 3;
+    displayArgs.mBankForSubBG = 4;
+    displayArgs.mBankForOBJ = 0x40;
+    display = CreateDisplaySettings(heap, &displayArgs);
+    SetBg2RecordParams(&display->mMainBgRecords, 3, 0, 0, 0, 6, 1);
+    SetBg2RecordParams(&display->mSubBgRecords, 3, 0, 0, 0, 6, 1);
     SetMessageWindowBgs(display);
     return display;
 }

@@ -129,7 +129,7 @@ void NopAgiMapSceneAfterTransfer(void) {}
 void SetupAgiMapSceneEnter(void) {
     s32 mode;
 
-    func_02003d80(0x10);
+    StartSubFadeToClear(0x10);
     SetAgiMapVisible(1);
     mode = gConsole->mMode;
     if (mode == 7) {
@@ -143,7 +143,7 @@ void SetupAgiMapSceneEnter(void) {
 }
 
 void UpdateAgiMapSceneEnter(void) {
-    if (func_020039c8() == 0) {
+    if (IsSubBrightnessFadeClear() == 0) {
         return;
     }
     FinishConsoleSceneEnter();
@@ -151,12 +151,12 @@ void UpdateAgiMapSceneEnter(void) {
 
 void SetupAgiMapSceneLeave(s32 *frames) {
     *frames = 0;
-    func_02003c00(0x10);
+    StartSubFadeToFadedPositive(0x10);
     SetAgiMapVisible(0);
 }
 
 void UpdateAgiMapSceneLeave(void) {
-    if (func_02003a34()) {
+    if (IsSubBrightnessFadeFaded()) {
         gConsole->mLeaveDone = 1;
     }
 }

@@ -54,28 +54,28 @@ struct SleepState *gSleepState;
 
 void RunGame(void) {
     void *bootOutput;
-    struct Unk02002e48 task;
+    struct HeapCall task;
 
     InitGame();
-    func_02002fc0(&task, RunBootScreen);
-    if (func_02002e60(&task, &bootOutput) == 1) {
-        func_02002fc0(&task, RunKennel);
-        func_02002e60(&task, (void *) 1);
+    InitHeapCall(&task, RunBootScreen);
+    if (RunHeapCall(&task, &bootOutput) == 1) {
+        InitHeapCall(&task, RunKennel);
+        RunHeapCall(&task, (void *) 1);
     }
     while (TRUE) {
-        func_02002fc0(&task, (s32(*)()) RunGameLoop);
-        if (func_02002e60(&task, bootOutput) != 3) {
+        InitHeapCall(&task, (s32(*)()) RunGameLoop);
+        if (RunHeapCall(&task, bootOutput) != 3) {
             continue;
         }
-        func_02002fc0(&task, func_020da498);
-        func_02002e60(&task, NULL);
+        InitHeapCall(&task, func_020da498);
+        RunHeapCall(&task, NULL);
     }
 }
 
 void CreateBlockExchange(NNSFndHeapHandle heap, void *receiveBuffer, s32 size) {
     struct BlockExchange *exchange;
 
-    exchange = func_020038a8(heap, 0x14);
+    exchange = HeapAlloc(heap, 0x14);
     exchange->mState = BLOCK_EXCHANGE_STATE_IDLE;
     exchange->mUnk_02 = 0;
     exchange->mCompleted = FALSE;
@@ -224,7 +224,7 @@ void CreateSleepState(NNSFndHeapHandle heap) {
     if (PM_GetBackLight(&backlight, NULL) == 0) {
         gBacklightAtStart = backlight;
     }
-    sleepState = func_020038a8(heap, 0x24);
+    sleepState = HeapAlloc(heap, 0x24);
     sleepState->mFlags = 0;
     sleepState->mBacklightOn = TRUE;
     sleepState->mState = SLEEP_STATE_LID_OPEN;
@@ -273,7 +273,7 @@ void RunScreenOffLoop(void) {
     DisableLcd();
     reg_GX_POWCNT &= 0xfffffdf1;
     while (keepRunning != 0) {
-        func_0200412c();
+        PrepareDisplayFrame();
         if ((func_020c0e08() != 0 || func_020c186c() != 0) && GetWirelessSearch() == 1) {
             if (signalTimer <= 0) {
                 wakeReason = 1;
@@ -312,8 +312,8 @@ void RunScreenOffLoop(void) {
         if ((*(vu16 *) 0x27fffa8 & 0x8000) >> 0xf == 0) {
             keepRunning = 0;
         }
-        func_02003fa4();
-        func_02003e4c();
+        FinishDisplayFrame();
+        RecordFrameTimesNoCallback();
     }
     reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;
     EnableLcd();
@@ -333,10 +333,10 @@ static inline BOOL ShouldEnterSleep(struct SleepState *sleepState) {
     if (IsSaveQueueBusy() != 0) {
         return FALSE;
     }
-    if (data_0214cd98 == NULL) {
+    if (gDisplaySettings == NULL) {
         return FALSE;
     }
-    if (func_02003a00() == 0) {
+    if (AreBrightnessFadesClear() == 0) {
         return FALSE;
     }
     return TRUE;
@@ -363,13 +363,13 @@ void UpdateSleep(void) {
                 } else {
                     (sleepState->mNoInputFrames)++;
                 }
-                if (gSleepState->mNoInputFrames >= 0x8ca0 && func_020027c0(2, 0) == 0) {
+                if (gSleepState->mNoInputFrames >= 0x8ca0 && PM_SetBackLight(2, 0) == 0) {
                     gSleepState->mBacklightOn = FALSE;
                 }
             }
         } else if (((u16) (gKeyState.mDown & 0xcf3) != 0 || (gTouchState.mFlags & 1) != 0 ||
                     gMicRecognizer->mUnk_10 != 0) &&
-                   func_020027c0(2, 1) == 0) {
+                   PM_SetBackLight(2, 1) == 0) {
             gSleepState->mBacklightOn = TRUE;
             gSleepState->mNoInputFrames = 0;
         }
@@ -408,7 +408,7 @@ void UpdateSleep(void) {
                 sleepWay = func_020c0ab8() == 0 ? 2 : gBlockExchange != NULL ? 2 : 1;
                 switch (sleepWay) {
                     case 1:
-                        func_0200245c(0x1c, 0, 0);
+                        PM_GoSleepMode(0x1c, 0, 0);
                         break;
                     case 2:
                         RunScreenOffLoop();

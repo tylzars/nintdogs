@@ -46,31 +46,31 @@
 #define RELAY_STATE_FINISH 4
 #include "registers.h"
 
-struct Unk0200562c *CreateRelayDisplay(NNSFndHeapHandle heap) {
-    struct Unk0200562c *display;
-    struct Unk02005e08 params;
+struct DisplaySettings *CreateRelayDisplay(NNSFndHeapHandle heap) {
+    struct DisplaySettings *display;
+    struct DisplaySettingsDesc params;
 
-    func_02005e08(&params);
-    params.mUnk_02 = 0x15;
-    params.mUnk_06 = 1;
-    params.mUnk_08 = 0;
-    params.mUnk_0a = 1;
+    InitDisplaySettingsDesc(&params);
+    params.mMainDisplayMask = 0x15;
+    params.mDispMode = 1;
+    params.mMainBgMode = 0;
+    params.mBg0As = 1;
     EnableMessageWindowPlanes(&params);
-    params.mUnk_04 = 0x12;
-    params.mUnk_0c = 0;
-    params.mUnk_16 = 3;
-    params.mUnk_18 = 0x10;
-    params.mUnk_0e = 4;
-    params.mUnk_10 = 0x60;
-    params.mUnk_1c = 0x180;
-    params.mUnk_1e = 8;
-    display = func_0200562c(heap, &params);
-    func_020054dc(display, 1, 1);
-    func_020055fc(&display->mUnk_2c, 2, 0, 0, 1, 0, 0, 0);
-    func_020055a4(&display->mUnk_2c, 2, 0, 0, 0, 5, 4);
-    func_020055cc(&display->mUnk_78, 2, 0, 0, 0, 5, 1, 0);
-    func_020054cc(display, 0x10);
-    func_020054c4(display, 0x200010);
+    params.mSubDisplayMask = 0x12;
+    params.mSubBgMode = 0;
+    params.mBankForTex = 3;
+    params.mBankForTexPltt = 0x10;
+    params.mBankForBG = 4;
+    params.mBankForOBJ = 0x60;
+    params.mBankForSubBG = 0x180;
+    params.mBankForSubOBJ = 8;
+    display = CreateDisplaySettings(heap, &params);
+    SetG3xSwapBits(display, 1, 1);
+    SetBg0Record(&display->mMainBgRecords, 2, 0, 0, 1, 0, 0, 0);
+    SetBg2RecordParams(&display->mMainBgRecords, 2, 0, 0, 0, 5, 4);
+    SetBg1Record(&display->mSubBgRecords, 2, 0, 0, 0, 5, 1, 0);
+    SetMainObjVRamModeChar(display, 0x10);
+    SetSubObjVRamModeChar(display, 0x200010);
     SetMessageWindowBgs(display);
     return display;
 }
@@ -87,7 +87,7 @@ struct RelayScreen *gRelayScreen;
 
 void InitRelayScreen(void) {
     void *heap;
-    struct Unk0200562c *display;
+    struct DisplaySettings *display;
     struct RelayScreen *screen;
     void *scene;
     struct Camera *camera;
@@ -99,7 +99,7 @@ void InitRelayScreen(void) {
     volatile u32 fill;
     struct View3dParams sceneParams;
 
-    heap = func_02002e48(func_02002e50());
+    heap = GetHeap(GetCurrentHeapCall());
     heapGroup.mUnk_00 = 0xff;
     heapGroup.mUnk_02 = 0;
     func_020068b4(heap, &heapGroup);
@@ -107,10 +107,10 @@ void InitRelayScreen(void) {
     func_020066f0(0, func_02006890);
     InitRelayRecords(heap);
     display = CreateRelayDisplay(heap);
-    screen = func_020038a8(heap, 8);
+    screen = HeapAlloc(heap, 8);
     screen->mScene = NULL;
     gRelayScreen = screen;
-    func_020042d8(display);
+    InitDisplayFromSettings(display);
     reg_GX_POWCNT |= 0x8000;
     InitG3dManager(heap);
     SetupModelResList();
@@ -141,9 +141,9 @@ void InitRelayScreen(void) {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
     reg_G2_BG1CNT &= ~3;
     reg_G2_BG1CNT &= ~0x40;
-    func_02006018();
-    func_02005f74();
-    func_020058f0();
+    EnableDebugText();
+    ClearDebugText();
+    WaitIrqAndTurnOnDisplays();
 }
 
 static inline struct Unk02006cb4 *GetRelayScreenOam(void) {
@@ -156,23 +156,23 @@ void RunRelayScreen(void) {
     volatile u32 fill;
 
     InitRelayScreen();
-    func_02003de8(0x1e);
+    StartFadeToClear(0x1e);
     for (;;) {
-        func_0200412c();
+        PrepareDisplayFrame();
         func_020ca618(gRelayScreen->mScene);
         UpdateRelayScreen();
         UpdateRelayView();
-        func_02003fa4();
+        FinishDisplayFrame();
         size = GetRelayScreenOam()->mUnk_00 << 3;
         GXS_LoadOAM(GetRelayScreenOam()->mUnk_04, 0, size);
         oam = gRelayScreen->mSubOam;
         oam->mUnk_02 = 0;
         fill = 0xc0;
         MIi_CpuClear32(fill, oam->mUnk_04, oam->mUnk_00 << 3);
-        func_02005fd4();
-        func_02005f74();
+        UploadDebugTextScreen();
+        ClearDebugText();
         NNS_GfdDoVramTransfer();
-        func_02003eec();
+        RecordFrameTimes();
     }
 }
 
@@ -189,8 +189,8 @@ void InitRelayRecords(NNSFndHeapHandle heap) {
     s32 empty;
     struct Unk02081174 *npcFile;
 
-    gRelayRecord = func_020038a8(heap, 0x74f8);
-    received = func_020038a8(heap, 0x74f8);
+    gRelayRecord = HeapAlloc(heap, 0x74f8);
+    received = HeapAlloc(heap, 0x74f8);
     gRelayRecvRecord = received;
     InitRelayP2p(heap, received, 0x74f8);
     gRelayExchangeCount = 0;
@@ -369,6 +369,6 @@ void UpdateRelayScreen(void) {
 }
 
 void PrintRelayDebug(void) {
-    func_02005e68(0, 1, gRelayDebugTitle);
+    PrintDebugText(0, 1, gRelayDebugTitle);
     PrintRelayP2pStatus(3);
 }

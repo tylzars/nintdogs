@@ -79,7 +79,7 @@ void InitShowerItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterShowerItemState;
     item->mUpdateStateCallback = func_ov005_021640a8;
     item->mRemoveCallback = RemoveShowerItem;
-    item->mWork = func_020038a8(heap, 0x24);
+    item->mWork = HeapAlloc(heap, 0x24);
     work = item->mWork;
     work->mDogIndex = -1;
     work->mSplashEmitter = NULL;

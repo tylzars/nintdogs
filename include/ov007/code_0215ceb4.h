@@ -5,7 +5,7 @@
 #include "ov007/code_0215a0a0_ov007.h"
 
 struct View3d;
-struct Unk0200562c;
+struct DisplaySettings;
 struct Unk02006cb4;
 struct RelayP2pWork;
 struct RelayRecord;

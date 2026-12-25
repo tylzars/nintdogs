@@ -80,7 +80,7 @@ char gDbgfontNclrPath[] = "/Kernel/dbgfont.NCLR";
 void InitGame(void) {
     NNSFndHeapHandle heap;
 
-    heap = func_02002e48(func_02002e50());
+    heap = GetHeap(GetCurrentHeapCall());
     func_02006984(heap, 0);
     func_020066b8(0, gFilesysTagName, 1);
     func_020066b8(1, gBackupTagName, 2);
@@ -98,7 +98,7 @@ void InitGame(void) {
     CreateSleepState(heap);
     InitMicRecognizer(heap);
     InitSound(heap);
-    func_02006074(heap, gDbgfontNcgrPath, gDbgfontNclrPath);
+    LoadDebugFont(heap, gDbgfontNcgrPath, gDbgfontNclrPath);
     func_02065194(0x14);
     NNS_G3dGeUseFastDma(1);
     func_020c0e24();
@@ -106,8 +106,8 @@ void InitGame(void) {
     func_020cbdac(heap);
     InitMessageWindow(heap);
     CARD_SetPulledOutCallback(NopCardRemoval);
-    func_020039b8(0, UpdateFrameStart);
-    func_020039b8(1, UpdateBeforeVBlank);
-    func_020039b8(2, UpdateAfterVBlank);
-    func_020039b8(3, UpdateSleep);
+    SetFrameCallback(FRAME_CALLBACK_PREPARE, UpdateFrameStart);
+    SetFrameCallback(FRAME_CALLBACK_FINISH, UpdateBeforeVBlank);
+    SetFrameCallback(FRAME_CALLBACK_AFTER_WAIT, UpdateAfterVBlank);
+    SetFrameCallback(FRAME_CALLBACK_FRAME_END, UpdateSleep);
 }

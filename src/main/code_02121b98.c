@@ -71,7 +71,7 @@ void UpdateDogInfoSceneMain(struct DogInfoScene *scene) {
             if (UpdateButton(&scene->mButton) == NULL) {
                 return;
             }
-            func_02003c00(0x14);
+            StartSubFadeToFadedPositive(0x14);
             scene->mNextState = 3;
             return;
         case 2:
@@ -80,10 +80,10 @@ void UpdateDogInfoSceneMain(struct DogInfoScene *scene) {
             }
             scene->mChoice = -1;
             scene->mNextState = 3;
-            func_02003c00(0x14);
+            StartSubFadeToFadedPositive(0x14);
             return;
         case 3:
-            if (func_02003a34() == 0) {
+            if (IsSubBrightnessFadeFaded() == 0) {
                 return;
             }
             *request = scene->mChoice;

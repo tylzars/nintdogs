@@ -68,7 +68,7 @@ void InitAgilitySeesaw(struct AgilityObstacle *obstacle, s32 *heap, struct Unkov
     obstacle->mUpdateCallback = (s32(*)()) UpdateAgilitySeesawWrapper;
     obstacle->mUnk_1c = 3;
     obstacle->mPlacement = placement;
-    obstacle->mWork = func_020038a8(heap, 0x60);
+    obstacle->mWork = HeapAlloc(heap, 0x60);
     seesaw = obstacle->mWork;
     if (seesaw == NULL) {
         return;

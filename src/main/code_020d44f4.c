@@ -160,7 +160,7 @@ void InitMessageWindow(void *heap) {
     char palettePath[64];
     u8 screenPath[64];
 
-    window = func_020038a8(heap, 0xb0);
+    window = HeapAlloc(heap, 0xb0);
     LoadArchiveToHeap(heap, gMsgWinArchiveName, gMsgWinNarcPath);
     charFile = FindMessageWindowFile(charPath, "/ht_txt_system_00_01.NCGR");
     paletteFile = FindMessageWindowFile(palettePath, "/ht_txt_system_00.NCLR");
@@ -230,14 +230,14 @@ void InitMessageWindow(void *heap) {
     gMessageWindow = window;
 }
 
-void EnableMessageWindowPlanes(struct Unk02005e08 *displayParams) {
-    displayParams->mUnk_02 |= 8;
-    displayParams->mUnk_04 |= 1;
+void EnableMessageWindowPlanes(struct DisplaySettingsDesc *displayParams) {
+    displayParams->mMainDisplayMask |= 8;
+    displayParams->mSubDisplayMask |= 1;
 }
 
-void SetMessageWindowBgs(struct Unk0200562c *display) {
-    func_0200557c(&display->mUnk_2c, 0, 0, 0, 0, 4, 0);
-    func_020055fc(&display->mUnk_78, 0, 0, 0, 0, 4, 0, 0);
+void SetMessageWindowBgs(struct DisplaySettings *display) {
+    SetBg3RecordParams(&display->mMainBgRecords, 0, 0, 0, 0, 4, 0);
+    SetBg0Record(&display->mSubBgRecords, 0, 0, 0, 0, 4, 0, 0);
 }
 
 void UploadMessageWindow(void) {

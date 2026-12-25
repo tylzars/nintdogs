@@ -185,7 +185,7 @@ struct Unk020dc008 *CreateAgilityCompeTask(NNSFndHeapHandle heap, s32 compeClass
     struct Unk020dc008 *task;
     struct CompeFieldArgs *args;
 
-    task = func_020038a8(heap, 0x20);
+    task = HeapAlloc(heap, 0x20);
     InitFieldModeWork(task);
     task->mUnk_00 = 5;
     task->mUnk_10 = UpdateAgilityCompeTask;
@@ -226,7 +226,7 @@ struct Unk02159e9cB *CreateCompeLogo(void *heap, s32 compeKind, s32 compeClass) 
     char *paletteExtension;
     char path[64];
 
-    logo = func_020038a8(heap, 0x3c);
+    logo = HeapAlloc(heap, 0x3c);
     logo->mUnk_00 = 0;
     logo->mUnk_02 = compeKind;
     logo->mUnk_04 = 0;
@@ -375,10 +375,10 @@ void UpdateCompeEndTask(struct Unk020dc008 *task) {
             }
             task->mUnk_04 = 0x601;
             task->mUnk_06 = 0;
-            func_02003c90(0x1e);
+            StartFadeToFadedPositive(0x1e);
             return;
         case 0x601:
-            if (func_02003a6c() != 0) {
+            if (AreBrightnessFadesFaded() != 0) {
                 task->mUnk_06++;
             }
             if (task->mUnk_06 < 0x1e) {
@@ -386,7 +386,7 @@ void UpdateCompeEndTask(struct Unk020dc008 *task) {
             }
             task->mUnk_04 = 0x602;
             task->mUnk_06 = 0;
-            func_02003de8(0xf);
+            StartFadeToClear(0xf);
             func_020dc5cc(data_02159e74->mUnk_34->mUnk_04);
             place = data_02159e74->mUnk_34->mUnk_04;
             if (place >= 1 && place <= 3) {
@@ -418,7 +418,7 @@ void UpdateCompeEndTask(struct Unk020dc008 *task) {
 struct Unk020dc008 *CreateCompeEndTask(NNSFndHeapHandle heap) {
     struct Unk020dc008 *task;
 
-    task = func_020038a8(heap, 0x20);
+    task = HeapAlloc(heap, 0x20);
     InitFieldModeWork(task);
     task->mUnk_00 = 4;
     task->mUnk_10 = UpdateCompeEndTask;

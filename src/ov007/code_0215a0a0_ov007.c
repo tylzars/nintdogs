@@ -264,24 +264,24 @@ u8 PrintP2pStatus(u8 line) {
         return line;
     }
     if (WM_ReadStatus(&wmStatus) == 0) {
-        func_02005e68(0, line, "WM_STAT = %d, %s\n", wmStatus.mState, func_020bf960(wmStatus.mState));
-        func_02005e68(1, line + 1, "API = %d, %s\n", wmStatus.mUnk_02, func_020bf910(wmStatus.mUnk_02));
+        PrintDebugText(0, line, "WM_STAT = %d, %s\n", wmStatus.mState, func_020bf960(wmStatus.mState));
+        PrintDebugText(1, line + 1, "API = %d, %s\n", wmStatus.mUnk_02, func_020bf910(wmStatus.mUnk_02));
         line += 2;
     } else {
-        func_02005e68(0, line, "WM not Initialized\n");
+        PrintDebugText(0, line, "WM not Initialized\n");
         line += 1;
     }
-    func_02005e68(0, line, "%s", func_020bf8cc());
-    func_02005e68(0, line + 2, "CUR:%s TAR:%s", gP2pStateNames[gP2pWork->mState],
-                  gP2pStateNames[gP2pWork->mTargetState]);
-    func_02005e68(1, line + 3, "CNCT:%1d ", IsP2pStatusConnected());
-    func_02005e68(1, line + 4, "AID:%02d CHAN:%02d LNK:%1d", func_020c07fc(), gP2pWork->mChannel, GetLinkLevel());
-    func_02005e68(1, line + 5, "ERR:%1d CODE:%2d API:%2d", gP2pWork->mHasError, gP2pWork->mErrorCode,
-                  gP2pWork->mErrorApi);
+    PrintDebugText(0, line, "%s", func_020bf8cc());
+    PrintDebugText(0, line + 2, "CUR:%s TAR:%s", gP2pStateNames[gP2pWork->mState],
+                   gP2pStateNames[gP2pWork->mTargetState]);
+    PrintDebugText(1, line + 3, "CNCT:%1d ", IsP2pStatusConnected());
+    PrintDebugText(1, line + 4, "AID:%02d CHAN:%02d LNK:%1d", func_020c07fc(), gP2pWork->mChannel, GetLinkLevel());
+    PrintDebugText(1, line + 5, "ERR:%1d CODE:%2d API:%2d", gP2pWork->mHasError, gP2pWork->mErrorCode,
+                   gP2pWork->mErrorApi);
     line += 6;
     if (gP2pWork->mAutoRole == 1 && gP2pWork->mState == P2P_STATE_PARENT) {
-        func_02005e68(1, line, "BEACON:%2d PTN:%1d SEQ:%1d", gP2pWork->mBeaconCount, gP2pWork->mPatternIndex,
-                      gP2pWork->mSequenceIndex);
+        PrintDebugText(1, line, "BEACON:%2d PTN:%1d SEQ:%1d", gP2pWork->mBeaconCount, gP2pWork->mPatternIndex,
+                       gP2pWork->mSequenceIndex);
         line += 1;
     }
     return line;

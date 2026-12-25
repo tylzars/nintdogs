@@ -153,7 +153,7 @@ struct Unk02159e74B *CreateFieldWork(void *heap, void *args) {
     volatile u16 swapPatternFill;
     u8(*voices)[0x13c];
 
-    work = func_020038a8(heap, 0x3c);
+    work = HeapAlloc(heap, 0x3c);
     work->mUnk_00 = gFieldSetup->mUnk_08;
     forcedLevel = gForcedAgLevel;
     if (forcedLevel != -1) {
@@ -168,8 +168,8 @@ struct Unk02159e74B *CreateFieldWork(void *heap, void *args) {
         work->mUnk_18 = NULL;
         work->mUnk_1c = NULL;
     } else {
-        work->mUnk_18 = func_020038a8(heap, 0x74f8);
-        work->mUnk_1c = func_020038a8(heap, 0x74f8);
+        work->mUnk_18 = HeapAlloc(heap, 0x74f8);
+        work->mUnk_1c = HeapAlloc(heap, 0x74f8);
         BuildNetData(work->mUnk_18, gFieldSetup->mUnk_0e, args + 8);
         ResetNetData(work->mUnk_1c);
     }
@@ -220,7 +220,7 @@ struct Unk02159e74B *CreateFieldWork(void *heap, void *args) {
             work->mUnk_20 = 3;
             dogCount = work->mUnk_20;
             while (npcIndex < dogCount) {
-                work->mUnk_24[npcIndex] = func_020038a8(heap, 0x85c);
+                work->mUnk_24[npcIndex] = HeapAlloc(heap, 0x85c);
                 dogCount = work->mUnk_20;
                 npcIndex++;
             }
@@ -252,7 +252,7 @@ struct Unk02159e74B *CreateFieldWork(void *heap, void *args) {
             break;
         case 0xe:
             work->mUnk_20 = 1;
-            work->mUnk_24[0] = func_020038a8(heap, 0x85c);
+            work->mUnk_24[0] = HeapAlloc(heap, 0x85c);
             ResetDogRecord(work->mUnk_24[0]);
             for (hotelIndex = 0; hotelIndex < work->mUnk_20; hotelIndex++) {
                 hotelDogSlot = &gFieldSetup->mUnk_20[hotelIndex];
@@ -265,7 +265,7 @@ struct Unk02159e74B *CreateFieldWork(void *heap, void *args) {
     }
     work->mUnk_30 = NULL;
     if (gFieldSetup->mUnk_00 == 0xe) {
-        work->mUnk_30 = func_020038a8(heap, 0xb54);
+        work->mUnk_30 = HeapAlloc(heap, 0xb54);
         swapBuffer = work->mUnk_30;
         ResetDogRecord(&swapBuffer->mUnk_00);
         voiceFill = 0;
@@ -477,7 +477,7 @@ void *CreateFieldView3d(void *heap) {
     viewParams.mCameraCallback = (struct ObjectNode * (*) ()) func_020a5ee4;
     viewParams.mLightCount = 3;
     viewParams.mLightCallback = (struct ObjectNode * (*) ()) CreateTimeOfDayLight;
-    viewHeap = func_02003558(heap);
+    viewHeap = CreateFrmHeapFromMaxFree(heap);
     view = CreateView3d(viewHeap, &viewParams);
     if ((gFieldSetup->mUnk_00 & 0x4000) != 0) {
         func_020ca604(view)->mDualScreen = 1;
@@ -555,20 +555,20 @@ void *CreateFieldView3d(void *heap) {
             break;
     }
     gDayColors->mUnk_0c = func_020ca5ec(view, 0);
-    func_020034bc(viewHeap);
+    FrmHeapShrinkInParent(viewHeap);
     AllocDogVram();
-    dogHeap = func_02003558(heap);
+    dogHeap = CreateFrmHeapFromMaxFree(heap);
     AddDogModelRes(dogHeap);
-    func_020034bc(dogHeap);
-    fieldHeap = func_02003558(heap);
+    FrmHeapShrinkInParent(dogHeap);
+    fieldHeap = CreateFrmHeapFromMaxFree(heap);
     LoadFieldModelFiles(fieldHeap);
-    func_020034bc(fieldHeap);
+    FrmHeapShrinkInParent(fieldHeap);
     SetupModelResList();
     firstNode = func_020ca5d4(view, 0);
     CreateFieldControlAndWanderPoint(heap, firstNode);
-    modelHeap = func_02003558(heap);
+    modelHeap = CreateFrmHeapFromMaxFree(heap);
     CreateFieldModels(modelHeap, firstNode);
-    func_020034bc(modelHeap);
+    FrmHeapShrinkInParent(modelHeap);
     if (IsRoadLoaded() != 0) {
         AddRoadDrawList(view);
     }
@@ -715,7 +715,7 @@ s32 LoadField(void *args) {
     struct Unk020068b4Z groupInfo;
     struct Unk02131554 item;
 
-    heap = func_02002e48(func_02002e50());
+    heap = GetHeap(GetCurrentHeapCall());
     overlayEntry = gFieldSetup->mUnk_02;
     if (overlayEntry != 0xffff) {
         LoadOverlayEntry(overlayEntry);
@@ -1057,5 +1057,5 @@ s32 LoadField(void *args) {
     if (gFieldSetup->mUnk_00 == 0) {
         ClearTitlePending();
     }
-    return func_020058f0();
+    return WaitIrqAndTurnOnDisplays();
 }

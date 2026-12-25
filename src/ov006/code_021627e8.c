@@ -41,7 +41,7 @@ s32 CreateAgilityObjects(s32 *heap) {
     s16 i;
     u32 rowKind;
 
-    objects = func_020038a8(heap, 0x158);
+    objects = HeapAlloc(heap, 0x158);
     data_ov006_02164260 = objects;
     objects->mHeap = heap;
     InitGroupNode(&data_ov006_02164260->mRootNode);
@@ -54,7 +54,7 @@ s32 CreateAgilityObjects(s32 *heap) {
         }
         rowKind = kinds.mKinds[kindIndex];
         for (i = 0; i < gMapToolData->mUnk_20[rowKind].mUnk_02; i++) {
-            data_ov006_02164260->mObstacles[kindIndex][i] = func_020038a8(heap, 0x30);
+            data_ov006_02164260->mObstacles[kindIndex][i] = HeapAlloc(heap, 0x30);
             switch (kindIndex) {
                 case 0:
                     InitAgilityHurdleA(data_ov006_02164260->mObstacles[kindIndex][i], heap, func_0200c488(rowKind, i));

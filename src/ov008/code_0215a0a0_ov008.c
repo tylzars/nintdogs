@@ -187,12 +187,12 @@ struct View3d *CreateWinkViewerView3d(NNSFndHeapHandle heap) {
 
 void InitWinkViewer(void) {
     void *heap;
-    struct Unk0200562c *fade;
+    struct DisplaySettings *fade;
     struct WinkViewer *viewer;
     struct Unk020068b4Z brightness;
-    struct Unk02005e08 fadeParams;
+    struct DisplaySettingsDesc fadeParams;
 
-    heap = func_02002e48(func_02002e50());
+    heap = GetHeap(GetCurrentHeapCall());
     brightness.mUnk_00 = 0xff;
     brightness.mUnk_02 = 0;
     func_020068b4(heap, &brightness);
@@ -201,27 +201,27 @@ void InitWinkViewer(void) {
     func_020066f0(1, func_020067c8);
     func_020066f0(2, func_02006724);
     func_020066f0(3, NopWinkViewerCallback);
-    func_02005e08(&fadeParams);
-    fadeParams.mUnk_02 = 1;
-    fadeParams.mUnk_06 = 1;
-    fadeParams.mUnk_0a = 1;
-    fadeParams.mUnk_08 = 0;
-    fadeParams.mUnk_0e = 0x20;
-    fadeParams.mUnk_16 = 0xf;
-    fadeParams.mUnk_18 = 0x10;
-    fadeParams.mUnk_10 = 0x40;
-    fade = func_0200562c(heap, &fadeParams);
-    func_020055fc(&fade->mUnk_2c, 1, 0, 0, 1, 5, 1, 0);
-    viewer = func_020038a8(heap, 0x14);
+    InitDisplaySettingsDesc(&fadeParams);
+    fadeParams.mMainDisplayMask = 1;
+    fadeParams.mDispMode = 1;
+    fadeParams.mBg0As = 1;
+    fadeParams.mMainBgMode = 0;
+    fadeParams.mBankForBG = 0x20;
+    fadeParams.mBankForTex = 0xf;
+    fadeParams.mBankForTexPltt = 0x10;
+    fadeParams.mBankForOBJ = 0x40;
+    fade = CreateDisplaySettings(heap, &fadeParams);
+    SetBg0Record(&fade->mMainBgRecords, 1, 0, 0, 1, 5, 1, 0);
+    viewer = HeapAlloc(heap, 0x14);
     viewer->mView3d = NULL;
     viewer->mModel = NULL;
     viewer->mWaitAnm = NULL;
     viewer->mWalkAnm = NULL;
     viewer->mSitAnm = NULL;
     gWinkViewer = viewer;
-    func_020042d8(fade);
+    InitDisplayFromSettings(fade);
     gWinkViewer->mView3d = CreateWinkViewerView3d(heap);
-    func_020058f0();
+    WaitIrqAndTurnOnDisplays();
 }
 
 void UpdateWinkViewerWhileFading(void) {
@@ -236,21 +236,21 @@ s32 RunWinkViewer(void) {
 
     isRunning = 1;
     InitWinkViewer();
-    func_02003de8(0x1e);
+    StartFadeToClear(0x1e);
     while (isRunning != 0) {
-        func_0200412c();
+        PrepareDisplayFrame();
         func_020ca618(gWinkViewer->mView3d);
-        if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
             isRunning = 0;
         }
-        func_02003fa4();
-        func_02003eec();
+        FinishDisplayFrame();
+        RecordFrameTimes();
     }
-    func_02003cf0(0x3c);
-    func_02003aa0(UpdateWinkViewerWhileFading, NopDrawWinkViewerWhileFading);
+    StartFadeToFadedNegative(0x3c);
+    RunFramesUntilFaded(UpdateWinkViewerWhileFading, NopDrawWinkViewerWhileFading);
     ReleaseDogKeepArchive();
     ReleaseG3dManager();
-    func_02004270();
+    DisableAllBanksAndNullDisplaySettings();
     func_02006894();
     gWinkViewer = NULL;
     return 0;

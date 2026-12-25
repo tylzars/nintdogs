@@ -332,11 +332,11 @@ void TrickListSceneBeforeTransfer(struct TrickListScene *scene) {
 void NopTrickListSceneAfterTransfer(void) {}
 
 void SetupTrickListSceneEnter(void) {
-    func_02003d80(0x14);
+    StartSubFadeToClear(0x14);
 }
 
 void UpdateTrickListSceneEnter(void) {
-    if (func_020039c8() == 0) {
+    if (IsSubBrightnessFadeClear() == 0) {
         return;
     }
     FinishConsoleSceneEnter();
@@ -344,11 +344,11 @@ void UpdateTrickListSceneEnter(void) {
 
 void SetupTrickListSceneLeave(void) {
     CloseMessageWindow();
-    func_02003c00(0x14);
+    StartSubFadeToFadedPositive(0x14);
 }
 
 void UpdateTrickListSceneLeave(void) {
-    if (func_02003a34()) {
+    if (IsSubBrightnessFadeFaded()) {
         gConsole->mLeaveDone = 1;
     }
 }

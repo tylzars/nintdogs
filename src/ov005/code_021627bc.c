@@ -205,7 +205,7 @@ struct Unkov005_02165fa4 *func_ov005_02162d60(s32 *a0) {
     if (v1) {
         return v1;
     }
-    v2 = func_020038a8(a0, 0x90);
+    v2 = HeapAlloc(a0, 0x90);
     gBath = v2;
     InitGroupNode(v2);
     func_020ca4b0(&gBath->mUnk_00.mNode, UpdateBath);

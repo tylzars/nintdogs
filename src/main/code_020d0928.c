@@ -54,7 +54,7 @@ void ResetSaveBlocks(struct Unk02159e38B *save) {
 void InitSaveData(NNSFndHeapHandle heap) {
     struct Unk02159e38B *save;
 
-    save = func_020038a8(heap, 0x15d4);
+    save = HeapAlloc(heap, 0x15d4);
     save->mUnk_00 = 0;
     save->mUnk_04 = 0;
     save->mUnk_06 = 0;
@@ -71,7 +71,7 @@ void InitSaveSystem(NNSFndHeapHandle heap) {
     gSaveLockId = lockId;
     CARD_IdentifyBackup(0x1202);
     InitSaveData(heap);
-    gSaveHeap = func_020034f0(heap, 0x14c00);
+    gSaveHeap = CreateFrmHeapFromFront(heap, 0x14c00);
 }
 
 BOOL IsSaveQueueBusy(void) {

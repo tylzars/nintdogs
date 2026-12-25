@@ -307,7 +307,7 @@ void UpdateDogHotelTopSceneEnter(struct DogHotelTopScene *scene) {
     if (IsSaveCardOk() == 0) {
         return;
     }
-    if (gConsole->mPrevScene == 0x1d || func_020039e4() == 0) {
+    if (gConsole->mPrevScene == 0x1d || IsMainBrightnessFadeClear() == 0) {
         if (gConsole->mPrevScene != 0x1d) {
             return;
         }

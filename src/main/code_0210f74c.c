@@ -71,7 +71,7 @@ void InitCarItem(struct ItemObject *item, NNSFndHeapHandle heap, s32 kind) {
     s32 itemKind;
 
     InitItem(item, (s16) kind);
-    item->mWork = func_020038a8(heap, 0x3c);
+    item->mWork = HeapAlloc(heap, 0x3c);
     item->mEnterStateCallback = EnterCarState;
     item->mUpdateStateCallback = UpdateCarState;
     work = item->mWork;

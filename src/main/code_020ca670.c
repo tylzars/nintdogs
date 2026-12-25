@@ -120,7 +120,7 @@ s32 func_020caae0(struct ModelObject *a0) {
 void *func_020caa6c(void *a0, u32 a1, void *a2) {
     struct ModelObject *v1;
 
-    v1 = func_020038a8(a0, a1);
+    v1 = HeapAlloc(a0, a1);
     if (v1) {
         func_020caae0(v1);
         if (a2 == 0) {

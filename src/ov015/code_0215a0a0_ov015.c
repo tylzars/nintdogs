@@ -197,12 +197,12 @@ void *CreateFieldViewerView3d(NNSFndHeapHandle heap) {
 
 void InitFieldViewer(void) {
     void *heap;
-    struct Unk0200562c *display;
+    struct DisplaySettings *display;
     struct FieldViewer *viewer;
     struct Unk020068b4Z heapParams;
-    struct Unk02005e08 displayParams;
+    struct DisplaySettingsDesc displayParams;
 
-    heap = func_02002e48(func_02002e50());
+    heap = GetHeap(GetCurrentHeapCall());
     heapParams.mUnk_00 = 0xff;
     heapParams.mUnk_02 = 0;
     func_020068b4(heap, &heapParams);
@@ -211,29 +211,29 @@ void InitFieldViewer(void) {
     func_020066f0(1, func_020067c8);
     func_020066f0(2, func_02006724);
     func_020066f0(3, NopFieldViewerCallback3);
-    func_02005e08(&displayParams);
-    displayParams.mUnk_02 = 1;
-    displayParams.mUnk_06 = 1;
-    displayParams.mUnk_0a = 1;
-    displayParams.mUnk_08 = 0;
-    displayParams.mUnk_0e = 8;
-    displayParams.mUnk_16 = 7;
-    displayParams.mUnk_18 = 0x10;
-    displayParams.mUnk_10 = 0x40;
-    display = func_0200562c(heap, &displayParams);
-    func_020055fc(&display->mUnk_2c, 1, 0, 0, 1, 5, 1, 0);
-    viewer = func_020038a8(heap, 0x14);
+    InitDisplaySettingsDesc(&displayParams);
+    displayParams.mMainDisplayMask = 1;
+    displayParams.mDispMode = 1;
+    displayParams.mBg0As = 1;
+    displayParams.mMainBgMode = 0;
+    displayParams.mBankForBG = 8;
+    displayParams.mBankForTex = 7;
+    displayParams.mBankForTexPltt = 0x10;
+    displayParams.mBankForOBJ = 0x40;
+    display = CreateDisplaySettings(heap, &displayParams);
+    SetBg0Record(&display->mMainBgRecords, 1, 0, 0, 1, 5, 1, 0);
+    viewer = HeapAlloc(heap, 0x14);
     viewer->mView3d = NULL;
     viewer->mDog = NULL;
     viewer->mWaitAnm = NULL;
     viewer->mWalkAnm = NULL;
     viewer->mSitAnm = NULL;
     gFieldViewer = viewer;
-    func_020042d8(display);
+    InitDisplayFromSettings(display);
     gFieldViewer->mView3d = CreateFieldViewerView3d(heap);
     CreateEffects(heap);
     LoadEffectResources(0);
-    func_020058f0();
+    WaitIrqAndTurnOnDisplays();
 }
 
 static inline void AddFieldViewerCameraMove(Vec3 *a0, s32 a1, s32 a2, s32 a3) {
@@ -361,20 +361,20 @@ s32 RunFieldViewer(void) {
 
     isRunning = TRUE;
     InitFieldViewer();
-    func_02003de8(0x1e);
+    StartFadeToClear(0x1e);
     while (isRunning != 0) {
-        func_0200412c();
+        PrepareDisplayFrame();
         UpdateFieldViewer();
-        if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
             isRunning = FALSE;
         }
-        func_02003fa4();
-        func_02003eec();
+        FinishDisplayFrame();
+        RecordFrameTimes();
     }
-    func_02003cf0(0x3c);
-    func_02003aa0(UpdateFieldViewer, NopDrawFieldViewerWhileFading);
+    StartFadeToFadedNegative(0x3c);
+    RunFramesUntilFaded(UpdateFieldViewer, NopDrawFieldViewerWhileFading);
     ReleaseG3dManager();
-    func_02004270();
+    DisableAllBanksAndNullDisplaySettings();
     func_02006894();
     *(&gFieldViewer) = NULL;
     ReleaseEffectHeap();

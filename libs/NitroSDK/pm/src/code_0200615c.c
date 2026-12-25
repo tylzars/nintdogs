@@ -49,65 +49,67 @@
 #include "formatted_print_to_buffer_and_stream.h"
 #include "registers.h"
 
+#define INPUT_REPEAT_DELAY_FRAMES 0x14
+#define INPUT_REPEAT_INTERVAL_FRAMES 8
 struct KeyState gKeyState;
 
-struct Unk020062a4Z data_0214d5e0;
+struct KeyStream gKeyStream;
 
-void func_0200657c(struct NNSFndLink *a0) {
-    a0->mPrevObject = 0;
-    a0->mNextObject = 0;
+void ClearListLink(struct NNSFndLink *link) {
+    link->mPrevObject = 0;
+    link->mNextObject = 0;
 }
 
-void func_02006410(s32 a0, struct KeyState *a1) {
-    s32 v1;
+void UpdateKeyState(s32 keys, struct KeyState *keyState) {
+    s32 repeatState;
 
-    if (a1->mRecording != 0) {
-        func_020061f4(a0);
+    if (keyState->mRecording != 0) {
+        WriteKeyBitsToStream(keys);
     }
-    a1->mPressed = a0 & (a0 ^ a1->mDown);
-    a1->mReleased = (a0 ^ 0xffff) & (a0 ^ a1->mDown);
-    a1->mDown = a0;
-    a1->mRepeat = 0;
-    v1 = a1->mRepeatState;
-    switch (v1) {
+    keyState->mPressed = keys & (keys ^ keyState->mDown);
+    keyState->mReleased = (keys ^ 0xffff) & (keys ^ keyState->mDown);
+    keyState->mDown = keys;
+    keyState->mRepeat = 0;
+    repeatState = keyState->mRepeatState;
+    switch (repeatState) {
         default:
             return;
         case 0:
-            if ((a0 & a1->mRepeatMask) == 0) {
+            if ((keys & keyState->mRepeatMask) == 0) {
                 return;
             }
-            a1->mRepeatState = 1;
-            a1->mRepeatFrames = 0;
-            a1->mRepeat = a0 & a1->mRepeatMask;
+            keyState->mRepeatState = 1;
+            keyState->mRepeatFrames = 0;
+            keyState->mRepeat = keys & keyState->mRepeatMask;
             return;
         case 1:
-            if ((a0 & a1->mRepeatMask) != 0) {
-                a1->mRepeatFrames++;
-                if (a1->mRepeatFrames < a1->mRepeatDelay) {
+            if ((keys & keyState->mRepeatMask) != 0) {
+                keyState->mRepeatFrames++;
+                if (keyState->mRepeatFrames < keyState->mRepeatDelay) {
                     return;
                 }
-                a1->mRepeatState = 2;
-                a1->mRepeatFrames = 0;
-                a1->mRepeat = a0 & a1->mRepeatMask;
+                keyState->mRepeatState = 2;
+                keyState->mRepeatFrames = 0;
+                keyState->mRepeat = keys & keyState->mRepeatMask;
             } else {
-                a1->mRepeatState = 0;
+                keyState->mRepeatState = 0;
             }
             return;
         case 2:
-            if ((a0 & a1->mRepeatMask) != 0) {
-                a1->mRepeatFrames++;
-                if (a1->mRepeatFrames >= a1->mRepeatInterval) {
-                    a1->mRepeatFrames = 0;
-                    a1->mRepeat = a0 & a1->mRepeatMask;
+            if ((keys & keyState->mRepeatMask) != 0) {
+                keyState->mRepeatFrames++;
+                if (keyState->mRepeatFrames >= keyState->mRepeatInterval) {
+                    keyState->mRepeatFrames = 0;
+                    keyState->mRepeat = keys & keyState->mRepeatMask;
                 }
             } else {
-                a1->mRepeatState = 0;
+                keyState->mRepeatState = 0;
             }
             return;
     }
 }
 
-void func_020063bc(void) {
+void ResetKeyState(void) {
     gKeyState.mPressed = 0;
     gKeyState.mDown = 0;
     gKeyState.mReleased = 0;
@@ -115,8 +117,8 @@ void func_020063bc(void) {
     gKeyState.mRepeatState = 0;
     gKeyState.mRepeatFrames = 0;
     gKeyState.mRepeatMask = 0;
-    gKeyState.mRepeatDelay = 0x14;
-    gKeyState.mRepeatInterval = 8;
+    gKeyState.mRepeatDelay = INPUT_REPEAT_DELAY_FRAMES;
+    gKeyState.mRepeatInterval = INPUT_REPEAT_INTERVAL_FRAMES;
     gKeyState.mUnk_12 = 0;
     gKeyState.mUnk_14 = 0;
     gKeyState.mUnk_18 = 0;
@@ -125,137 +127,140 @@ void func_020063bc(void) {
     gKeyState.mReplaying = 0;
 }
 
-void func_02006350(void) {
-    s32 v1;
+void ReadKeysIntoKeyState(void) {
+    s32 keys;
 
     if (gKeyState.mReplaying != 0) {
-        v1 = func_0200615c();
+        keys = ReadKeyBitsFromStream();
     } else {
-        v1 = (u16) (((reg_PAD_KEYINPUT | SYSTEM_WORK_PTR->mButtonXY) ^ 0x2fff) & 0x2fff);
+        keys = (u16) (((reg_PAD_KEYINPUT | SYSTEM_WORK_PTR->mButtonXY) ^ 0x2fff) & 0x2fff);
     }
-    func_02006410(v1, &gKeyState);
+    UpdateKeyState(keys, &gKeyState);
 }
 
-void func_02006338(s32 a0, s32 a1, s32 a2) {
-    gKeyState.mRepeatMask = a0;
-    gKeyState.mRepeatDelay = a1;
-    gKeyState.mRepeatInterval = a2;
+void SetKeyRepeat(s32 mask, s32 delay, s32 interval) {
+    gKeyState.mRepeatMask = mask;
+    gKeyState.mRepeatDelay = delay;
+    gKeyState.mRepeatInterval = interval;
 }
 
-void func_020062a4(s32 a0, s32 a1) {
-    u32 v4;
-    u32 v1;
-    u32 v2;
-    u32 v3;
+// Moves the stream position, kept inside the buffer on whole entries.
+void SeekKeyStream(s32 count, s32 origin) {
+    u32 newPosition;
+    u32 elementSize;
+    u32 start;
+    u32 end;
 
-    v1 = data_0214d5e0.mUnk_14;
-    switch (a1) {
+    elementSize = gKeyStream.mElementSize;
+    switch (origin) {
         default:
-            if (a1 == 2) {
-                v4 = data_0214d5e0.mUnk_0c - a0 * v1;
+            if (origin == KEY_STREAM_SEEK_HIGHEST_WRITTEN) {
+                newPosition = gKeyStream.mHighestWritten - count * elementSize;
             }
             break;
-        case 0:
-            v4 = a0 * v1 + data_0214d5e0.mUnk_00;
+        case KEY_STREAM_SEEK_START:
+            newPosition = count * elementSize + gKeyStream.mStart;
             break;
-        case 1:
-            v4 = a0 * v1 + data_0214d5e0.mUnk_08;
+        case KEY_STREAM_SEEK_CURRENT:
+            newPosition = count * elementSize + gKeyStream.mPosition;
             break;
     }
-    v2 = data_0214d5e0.mUnk_00;
-    if (v4 < v2) {
-        v4 = v2;
+    start = gKeyStream.mStart;
+    if (newPosition < start) {
+        newPosition = start;
     }
-    v3 = data_0214d5e0.mUnk_04;
-    if (v3 < v4 + v1) {
-        v4 = v2 + v1 * ((v3 - v2) / v1);
+    end = gKeyStream.mEnd;
+    if (end < newPosition + elementSize) {
+        newPosition = start + elementSize * ((end - start) / elementSize);
     }
-    data_0214d5e0.mUnk_08 = v4;
+    gKeyStream.mPosition = newPosition;
 }
 
-static inline u8 func_020061f4_inline(u32 a0) {
-    u32 v0;
-    u8 v1;
-    u8 v2;
-    u16 v3;
+// Packs the key bits picked by the mask into one byte.
+static inline u8 PackKeyBits(u32 keys) {
+    u32 keyBit;
+    u8 packedBit;
+    u8 packed;
+    u16 keyMask;
 
-    v3 = data_0214d5e0.mUnk_18;
-    v0 = 1;
-    v1 = 1;
-    v2 = 0;
-    for (; v0 < 0x10000; v0 <<= 1) {
-        if ((u16) v0 & v3) {
-            if ((u16) v0 & a0) {
-                v2 |= v1;
+    keyMask = gKeyStream.mKeyMask;
+    keyBit = 1;
+    packedBit = 1;
+    packed = 0;
+    for (; keyBit < 0x10000; keyBit <<= 1) {
+        if ((u16) keyBit & keyMask) {
+            if ((u16) keyBit & keys) {
+                packed |= packedBit;
             }
-            v1 <<= 1;
-            if (v1 == 0) {
+            packedBit <<= 1;
+            if (packedBit == 0) {
                 break;
             }
         }
     }
-    return v2;
+    return packed;
 }
 
-void func_020061f4(s32 a0) {
-    s32 v1;
-    u32 v2;
+void WriteKeyBitsToStream(s32 keys) {
+    s32 elementSize;
+    u32 position;
 
-    v1 = data_0214d5e0.mUnk_14;
-    if (data_0214d5e0.mUnk_08 + v1 > data_0214d5e0.mUnk_04) {
+    elementSize = gKeyStream.mElementSize;
+    if (gKeyStream.mPosition + elementSize > gKeyStream.mEnd) {
         return;
     }
-    if (v1 == 1) {
-        *(u8 *) data_0214d5e0.mUnk_08 = func_020061f4_inline(a0);
+    if (elementSize == 1) {
+        *(u8 *) gKeyStream.mPosition = PackKeyBits(keys);
     } else {
-        *(u16 *) data_0214d5e0.mUnk_08 = a0;
+        *(u16 *) gKeyStream.mPosition = keys;
     }
-    func_020062a4(1, 1);
-    v2 = data_0214d5e0.mUnk_08;
-    if (v2 > data_0214d5e0.mUnk_0c) {
-        data_0214d5e0.mUnk_0c = v2;
+    SeekKeyStream(1, KEY_STREAM_SEEK_CURRENT);
+    position = gKeyStream.mPosition;
+    if (position > gKeyStream.mHighestWritten) {
+        gKeyStream.mHighestWritten = position;
     }
 }
 
-static inline u16 func_0200615c_inline(u8 a0) {
-    u32 v0;
-    u8 v1;
-    u16 v2;
-    u16 v3;
+// Puts the bits of a packed byte back on the keys of the mask.
+static inline u16 UnpackKeyBits(u8 packed) {
+    u32 keyBit;
+    u8 packedBit;
+    u16 keys;
+    u16 keyMask;
 
-    v3 = data_0214d5e0.mUnk_18;
-    v0 = 1;
-    v1 = 1;
-    v2 = 0;
-    for (; v0 < 0x10000; v0 <<= 1) {
-        if ((u16) v0 & v3) {
-            if (v1 & a0) {
-                v2 |= (u16) v0;
+    keyMask = gKeyStream.mKeyMask;
+    keyBit = 1;
+    packedBit = 1;
+    keys = 0;
+    for (; keyBit < 0x10000; keyBit <<= 1) {
+        if ((u16) keyBit & keyMask) {
+            if (packedBit & packed) {
+                keys |= (u16) keyBit;
             }
-            v1 <<= 1;
-            if (v1 == 0) {
+            packedBit <<= 1;
+            if (packedBit == 0) {
                 break;
             }
         }
     }
-    return v2;
+    return keys;
 }
 
-s32 func_0200615c(void) {
-    s32 v1;
-    s32 v2;
-    u16 v6;
+s32 ReadKeyBitsFromStream(void) {
+    s32 elementSize;
+    s32 position;
+    u16 keys;
 
-    v1 = data_0214d5e0.mUnk_14;
-    v2 = data_0214d5e0.mUnk_08;
-    if (v2 + v1 > data_0214d5e0.mUnk_04) {
+    elementSize = gKeyStream.mElementSize;
+    position = gKeyStream.mPosition;
+    if (position + elementSize > gKeyStream.mEnd) {
         return 0;
     }
-    if (v1 == 1) {
-        v6 = func_0200615c_inline(*(u8 *) v2);
+    if (elementSize == 1) {
+        keys = UnpackKeyBits(*(u8 *) position);
     } else {
-        v6 = *(u16 *) v2;
+        keys = *(u16 *) position;
     }
-    func_020062a4(1, 1);
-    return v6;
+    SeekKeyStream(1, KEY_STREAM_SEEK_CURRENT);
+    return keys;
 }

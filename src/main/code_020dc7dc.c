@@ -121,7 +121,7 @@ BOOL TryFinishFieldEnter(struct Unk0203b934_108 *control) {
     s32 ready;
 
     ready = 0;
-    if (func_02003a00() != 0) {
+    if (AreBrightnessFadesClear() != 0) {
         ready = 1;
         control->mUnk_2e = ready;
         control->mUnk_30 = 0;
@@ -132,14 +132,14 @@ BOOL TryFinishFieldEnter(struct Unk0203b934_108 *control) {
 void StartFieldLeave(struct Unk0203b934_108 *control, s32 screens) {
     control->mUnk_2c = screens;
     if (screens & 1) {
-        func_02003bd4();
+        StartWipeToFaded();
         if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
             PlayCommonSound(0x28);
         } else {
             PlayCommonSound(0x44);
         }
     } else if (screens & 2) {
-        func_02003c00(0x14);
+        StartSubFadeToFadedPositive(0x14);
     }
 }
 
@@ -152,11 +152,11 @@ BOOL IsFieldLeaveDone(struct Unk0203b934_108 *control) {
     fadeFlags = control->mUnk_2c;
     done = 1;
     if ((fadeFlags & 1) != 0) {
-        if (func_02003a6c() == 0) {
+        if (AreBrightnessFadesFaded() == 0) {
             done = 0;
         }
     } else if ((fadeFlags & 2) != 0) {
-        if (func_02003a34() == 0) {
+        if (IsSubBrightnessFadeFaded() == 0) {
             done = 0;
         }
     } else {
@@ -771,7 +771,7 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
     s32 hasNetItem;
     u32 dogState;
 
-    control = func_020038a8(heap, 0x144);
+    control = HeapAlloc(heap, 0x144);
     func_020ca530(&control->mUnk_00, 0xff);
     func_020ca4b0(&control->mUnk_00, UpdateFieldControl);
     control->mUnk_1c = func_020a5fcc();

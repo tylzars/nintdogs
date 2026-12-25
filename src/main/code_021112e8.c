@@ -62,7 +62,7 @@ void func_02111844(struct ItemObject *a0, s32 *a1) {
     a0->mEnterStateCallback = func_02111798;
     a0->mUpdateStateCallback = func_021112e8;
     a0->mRemoveCallback = func_02111838;
-    a0->mWork = func_020038a8(a1, 0x234);
+    a0->mWork = HeapAlloc(a1, 0x234);
     v1 = a0->mWork;
     if (a0) {
         v3 = &a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo;

@@ -150,7 +150,7 @@ void UpdateDogShowModeWork(struct DogShowModeWork *work) {
 
     switch (work->mState) {
         case 0:
-            if (func_02003a00() != 0) {
+            if (AreBrightnessFadesClear() != 0) {
                 work->mState = 0x800;
                 work->mStateFrames = 0;
             }

@@ -161,7 +161,7 @@ struct Unk0215a078B *func_021156d0(void) {
 struct Unk0215a078B *func_02115658(s32 *a0) {
     s16 v1;
 
-    data_0215a078 = func_020038a8(a0, 0x14);
+    data_0215a078 = HeapAlloc(a0, 0x14);
     for (v1 = 0; v1 < 3; v1++) {
         data_0215a078->mUnk_00[v1] = 0;
         data_0215a078->mUnk_08[v1] = 0;

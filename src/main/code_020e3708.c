@@ -109,7 +109,7 @@ void AdvanceDayColors(struct Unk02159ea0B *colors, s32 clockHourAddr, s32 isInit
 void CreateDayColors(void *heap) {
     struct Unk02159ea0B *colors;
 
-    colors = func_020038a8(heap, 0x14);
+    colors = HeapAlloc(heap, 0x14);
     *(&gDayColors) = colors;
     colors->mUnk_00 = 0xc000;
     gDayColors->mUnk_10 = 0xffff;
@@ -217,7 +217,7 @@ void UpdateAgilityCompeTask(struct Unk020dc008 *task) {
             break;
         }
         case 0x700:
-            if (func_02003a00() == 0) {
+            if (AreBrightnessFadesClear() == 0) {
                 return;
             }
             if (data_02159e74->mUnk_00 != 0) {

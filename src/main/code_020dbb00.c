@@ -437,12 +437,12 @@ void CreateFieldDisplay(void *heap) {
     struct Unk02159e7cB *setup;
     s32 mode;
     s32 displayMode;
-    struct Unk0200562c *display;
+    struct DisplaySettings *display;
     s32 planeMode;
     s32 flagMode;
-    struct Unk02005e08 params;
+    struct DisplaySettingsDesc params;
 
-    fieldDisplay = func_020038a8(heap, 0x14);
+    fieldDisplay = HeapAlloc(heap, 0x14);
     fieldDisplay->mUnk_00 = NULL;
     fieldDisplay->mUnk_04 = 0;
     fieldDisplay->mSwapped = 0;
@@ -453,66 +453,66 @@ void CreateFieldDisplay(void *heap) {
     if (gFieldSetup->mUnk_00 == 0xc002) {
         fieldDisplay->mMainPlaneMask = 0x13;
     }
-    func_02005e08(&params);
+    InitDisplaySettingsDesc(&params);
     setup = gFieldSetup;
-    params.mUnk_02 = 0x11;
-    params.mUnk_06 = 1;
-    params.mUnk_0a = 1;
-    params.mUnk_08 = 0;
+    params.mMainDisplayMask = 0x11;
+    params.mDispMode = 1;
+    params.mBg0As = 1;
+    params.mMainBgMode = 0;
     mode = setup->mUnk_00;
     if (mode == 9 || mode == 0xc) {
-        params.mUnk_04 = 0x16;
+        params.mSubDisplayMask = 0x16;
     } else {
-        params.mUnk_04 = 0x14;
+        params.mSubDisplayMask = 0x14;
     }
-    params.mUnk_0c = 0;
+    params.mSubBgMode = 0;
     if ((setup->mUnk_00 & 0x4000) != 0) {
-        params.mUnk_04 = 0x18;
-        params.mUnk_0c = 3;
+        params.mSubDisplayMask = 0x18;
+        params.mSubBgMode = 3;
     }
     if ((setup->mUnk_00 & 0x4000) == 0) {
         EnableMessageWindowPlanes(&params);
     }
-    params.mUnk_16 = 3;
-    params.mUnk_18 = 0x10;
+    params.mBankForTex = 3;
+    params.mBankForTexPltt = 0x10;
     displayMode = gFieldSetup->mUnk_00;
     if ((displayMode & 0x4000) == 0) {
         if (displayMode == 9 || displayMode == 0xc) {
-            params.mUnk_0e = 8;
-            params.mUnk_10 = 0x60;
-            params.mUnk_1c = 4;
-            params.mUnk_1e = 0x100;
+            params.mBankForBG = 8;
+            params.mBankForOBJ = 0x60;
+            params.mBankForSubBG = 4;
+            params.mBankForSubOBJ = 0x100;
         } else {
-            params.mUnk_0e = 4;
-            params.mUnk_10 = 0x60;
-            params.mUnk_1c = 0x180;
-            params.mUnk_1e = 8;
+            params.mBankForBG = 4;
+            params.mBankForOBJ = 0x60;
+            params.mBankForSubBG = 0x180;
+            params.mBankForSubOBJ = 8;
         }
     } else {
-        params.mUnk_0e = 0x20;
-        params.mUnk_10 = 0x40;
-        params.mUnk_1c = 0x180;
-        params.mUnk_26 = 0xc;
+        params.mBankForBG = 0x20;
+        params.mBankForOBJ = 0x40;
+        params.mBankForSubBG = 0x180;
+        params.mBankForLCDC = 0xc;
     }
-    display = func_0200562c(heap, &params);
-    func_020054dc(display, 1, 1);
-    func_020055fc(&display->mUnk_2c, 2, 0, 0, 1, 5, 1, 0);
+    display = CreateDisplaySettings(heap, &params);
+    SetG3xSwapBits(display, 1, 1);
+    SetBg0Record(&display->mMainBgRecords, 2, 0, 0, 1, 5, 1, 0);
     planeMode = gFieldSetup->mUnk_00;
     if (planeMode == 9 || planeMode == 0xc) {
-        func_020055cc(&display->mUnk_78, 1, 0, 3, 0, 8, 2, 0);
-        func_020055a4(&display->mUnk_78, 2, 0, 3, 0, 0xc, 2);
+        SetBg1Record(&display->mSubBgRecords, 1, 0, 3, 0, 8, 2, 0);
+        SetBg2RecordParams(&display->mSubBgRecords, 2, 0, 3, 0, 0xc, 2);
     } else {
-        func_020055a4(&display->mUnk_78, 2, 0, 0, 0, 2, 1);
-        func_02005504(&display->mUnk_78, 0, 0, 1, 0, 0);
+        SetBg2RecordParams(&display->mSubBgRecords, 2, 0, 0, 0, 2, 1);
+        SetBg3RecordMode5(&display->mSubBgRecords, 0, 0, 1, 0, 0);
     }
     if ((gFieldSetup->mUnk_00 & 0x4000) == 0) {
         SetMessageWindowBgs(display);
     }
-    func_020054cc(display, 0x10);
-    func_020054c4(display, 0x200010);
+    SetMainObjVRamModeChar(display, 0x10);
+    SetSubObjVRamModeChar(display, 0x200010);
     flagMode = gFieldSetup->mUnk_00;
     if ((flagMode & 0x8000) != 0 && (flagMode & 0x4000) != 0) {
-        func_020054d4(display, 0x20);
+        SetSubObjVRamModeBmp(display, 0x20);
     }
     data_02159e88 = fieldDisplay;
     fieldDisplay->mUnk_00 = display;

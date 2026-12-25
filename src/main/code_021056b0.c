@@ -351,7 +351,7 @@ void SetupHomeSceneEnter(struct HomeScene *home) {
                     StartSlideIn(&home->mUnk_2d4);
                     break;
             }
-            func_02003d80(0x10);
+            StartSubFadeToClear(0x10);
             func_020f9678();
             func_020f9734();
             func_020f4d70();
@@ -411,7 +411,7 @@ void UpdateHomeSceneEnter(struct HomeScene *home) {
             FinishConsoleSceneEnter();
             return;
         }
-        if (func_020039c8() == 0) {
+        if (IsSubBrightnessFadeClear() == 0) {
             return;
         }
         FinishConsoleSceneEnter();

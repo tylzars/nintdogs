@@ -566,7 +566,7 @@ void CreateBathEmitterData(s32 *heap) {
     s16 i;
     s16 j;
 
-    gBathEmitters = func_020038a8(heap, 0x84);
+    gBathEmitters = HeapAlloc(heap, 0x84);
     for (i = 0; i < 0xb; i++) {
         (&gBathEmitters->mEmitter42)[i] = NULL;
     }

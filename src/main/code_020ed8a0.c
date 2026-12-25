@@ -192,7 +192,7 @@ void UpdateConsoleTouchEnabled(void) {
     }
     powCnt = reg_GX_POWCNT;
     mainOnBottom = (powCnt & 0x8000) >> 0xf == 0;
-    gate1 = func_02003a00();
+    gate1 = AreBrightnessFadesClear();
     notBlocked = 1;
     mainBlocked = 0;
     gate2 = 0;

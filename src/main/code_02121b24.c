@@ -52,12 +52,12 @@ void NopDogInfoSceneBeforeTransfer(void) {}
 void NopDogInfoSceneAfterTransfer(void) {}
 
 void SetupDogInfoSceneEnter(void) {
-    func_02003d80(0x14);
+    StartSubFadeToClear(0x14);
     func_020f9874();
 }
 
 void UpdateDogInfoSceneEnter(void) {
-    if (func_020039c8() == 0) {
+    if (IsSubBrightnessFadeClear() == 0) {
         return;
     }
     FinishConsoleSceneEnter();

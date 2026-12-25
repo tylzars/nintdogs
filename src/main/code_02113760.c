@@ -66,7 +66,7 @@ void func_02113e44(struct ItemObject *a0, s32 *a1) {
     a0->mPreDrawCallback = func_021137ec;
     a0->mDisplayCallback = func_02113760;
     a0->mSoundCallback = func_0211374c;
-    a0->mWork = func_020038a8(a1, 0x2bc);
+    a0->mWork = HeapAlloc(a1, 0x2bc);
     v1 = a0->mWork;
     snprintf(b0, 0x40, "%s:piano.bnbl", a0->mArcName);
     v1->mUnk_0c = ArchiveFileGetAddress(b0);

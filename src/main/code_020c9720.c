@@ -78,19 +78,19 @@ void InitModelRes(struct Unk020ca3a8 *modelRes) {
     modelRes->mUnk_06 = 0;
     modelRes->mUnk_08 = NULL;
     modelRes->mUnk_0c = NULL;
-    func_0200657c(&modelRes->mUnk_10);
+    ClearListLink(&modelRes->mUnk_10);
 }
 
 struct Unk020ca3a8 *CreateModelRes(void *heap, NNSG3dResFileHeader *resource) {
     struct Unk020ca3a8 *modelRes;
 
-    modelRes = func_020038a8(heap, 0x18);
+    modelRes = HeapAlloc(heap, 0x18);
     modelRes->mUnk_00 = gDefaultModelResName;
     modelRes->mUnk_04 = 0;
     modelRes->mUnk_06 = 0;
     modelRes->mUnk_08 = NULL;
     modelRes->mUnk_0c = NULL;
-    func_0200657c(&modelRes->mUnk_10);
+    ClearListLink(&modelRes->mUnk_10);
     modelRes->mUnk_08 = resource;
     modelRes->mUnk_0c = NULL;
     if (resource != NULL) {
@@ -116,7 +116,7 @@ struct Unk0210efa4B *CreateModel(s32 *heap, struct Unk020ca3a8 *modelRes, s32 un
     struct Unk020ca148 *nodeAnims;
     s16 i;
 
-    model = func_020038a8(heap, 0x64);
+    model = HeapAlloc(heap, 0x64);
     model->mUnk_00 = modelRes;
     resMdl = NULL;
     if (modelRes != NULL) {
@@ -131,7 +131,7 @@ struct Unk0210efa4B *CreateModel(s32 *heap, struct Unk020ca3a8 *modelRes, s32 un
     nodeCount = nodeMdl->mInfo.mNumNode;
     nodeAnims = NULL;
     if (nodeCount > 0) {
-        nodeAnims = func_020038a8(heap, (nodeCount * 0xc));
+        nodeAnims = HeapAlloc(heap, (nodeCount * 0xc));
         for (i = 0; i < nodeCount; i++) {
             nodeAnims[i].mUnk_00 = NULL;
             nodeAnims[i].mUnk_04 = NULL;
@@ -157,7 +157,7 @@ void InitBlendMtxs(struct Unk0210efa4B *model, NNSFndHeapHandle heap) {
     MtxFx43 *mtx;
     s32 i;
 
-    model->mUnk_60 = func_020038a8(heap, (GetModelResMdl(model)->mInfo.mNumNode * 0x30));
+    model->mUnk_60 = HeapAlloc(heap, (GetModelResMdl(model)->mInfo.mNumNode * 0x30));
     for (i = 0; i < GetModelResMdl(model)->mInfo.mNumNode; i++) {
         mtx = &model->mUnk_60[i];
         MTX_Identity33_(&mtx->mAxes);
@@ -173,17 +173,17 @@ void SetupResAndFreeTexData(NNSG3dResFileHeader *resource, void *heap) {
 
     NNS_G3dResDefaultSetup(resource);
     tex = NNS_G3dGetTex(resource);
-    func_020036c0(heap, resource, (u8 *) tex + tex->mTexInfo.mOfsTex - (u8 *) resource);
+    HeapResizeBlock(heap, resource, (u8 *) tex + tex->mTexInfo.mOfsTex - (u8 *) resource);
 }
 
 struct LightNode *CreateLight(NNSFndHeapHandle heap, s32 lightId) {
     struct LightNode *light;
 
-    light = func_020038a8(heap, 0x30);
+    light = HeapAlloc(heap, 0x30);
     func_020ca530(&light->mNode, 2);
     light->mNode.mUpdateCallback = (void (*)()) UpdateLight;
     light->mNode.mDrawCallback = NULL;
-    func_0200657c(&light->mUnk_1c);
+    ClearListLink(&light->mUnk_1c);
     light->mLightId = lightId;
     light->mColor = 0x7fff;
     light->mDirX = 0;
@@ -196,7 +196,7 @@ void InitLight(struct LightNode *light, s32 lightId) {
     func_020ca530(&light->mNode, 2);
     light->mNode.mUpdateCallback = (void (*)()) UpdateLight;
     light->mNode.mDrawCallback = NULL;
-    func_0200657c(&light->mUnk_1c);
+    ClearListLink(&light->mUnk_1c);
     light->mLightId = lightId;
     light->mColor = 0x7fff;
     light->mDirX = 0;
@@ -212,9 +212,9 @@ void UpdateLight(struct LightNode *light) {
 void *CreateGroupNode(NNSFndHeapHandle heap) {
     struct GroupNode *group;
 
-    group = func_020038a8(heap, 0x24);
+    group = HeapAlloc(heap, 0x24);
     func_020ca530(&group->mNode, 4);
-    func_0200657c(&group->mUnk_1c);
+    ClearListLink(&group->mUnk_1c);
     return group;
 }
 
@@ -223,7 +223,7 @@ void InitGroupNode(void *node) {
 
     group = node;
     func_020ca530(&group->mNode, 4);
-    func_0200657c(&group->mUnk_1c);
+    ClearListLink(&group->mUnk_1c);
 }
 
 void InitCamera(struct Camera *camera) {
@@ -233,7 +233,7 @@ void InitCamera(struct Camera *camera) {
     func_020ca530(&camera->mNode, 1);
     camera->mNode.mUpdateCallback = (void (*)()) UpdateCamera;
     camera->mNode.mDrawCallback = NULL;
-    func_0200657c(&camera->mUnk_1c);
+    ClearListLink(&camera->mUnk_1c);
     camera->mDualScreen = 0;
     camera->mScreenHalfBits = 0;
     camera->mUnk_28 = 0;
@@ -265,7 +265,7 @@ void InitCamera(struct Camera *camera) {
 struct Camera *CreateCamera(NNSFndHeapHandle heap) {
     struct Camera *camera;
 
-    camera = func_020038a8(heap, 0x7c);
+    camera = HeapAlloc(heap, 0x7c);
     InitCamera(camera);
     return camera;
 }
@@ -350,7 +350,7 @@ struct OrbitCamera *CreateOrbitCamera(s32 *heap) {
     Vec3 *forward;
     Vec3 *side;
 
-    camera = func_020038a8(heap, 0x84);
+    camera = HeapAlloc(heap, 0x84);
     InitCamera(&camera->mCamera);
     func_020ca4b0(&camera->mCamera.mNode, UpdateOrbitCamera);
     camera->mDistance = 0x5000;
@@ -437,7 +437,7 @@ static inline NNSG3dAnmObj *AllocJointAnmObj(NNSFndHeapHandle heap, NNSG3dRender
     anmObj = NULL;
     if (renderObj->mResMdl) {
         size = ((renderObj->mResMdl->mInfo.mNumNode << 1) + 0x1c & ~3);
-        anmObj = func_020038a8(heap, size);
+        anmObj = HeapAlloc(heap, size);
         zero = 0;
         MIi_CpuClear32(zero, anmObj, size);
     }
@@ -465,7 +465,7 @@ struct NsbcaAnim *CreateNsbcaAnims(NNSFndHeapHandle heap, s32 count, NNSG3dRende
     NNSG3dAnmObj *anmObj;
     s16 i;
 
-    anims = func_020038a8(heap, (count * 0x24));
+    anims = HeapAlloc(heap, (count * 0x24));
     for (i = 0; i < count; i++) {
         anmObj = AllocJointAnmObj(heap, renderObj);
         InitNsbcaAnim(&anims[i], renderObj, anmObj);

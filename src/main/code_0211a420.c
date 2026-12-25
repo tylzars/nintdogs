@@ -45,12 +45,12 @@ void SetupOptionTopSceneEnter(void) {
     if (gConsole->mPrevScene != 5) {
         return;
     }
-    func_02003d80(0x14);
+    StartSubFadeToClear(0x14);
 }
 
 void UpdateOptionTopSceneEnter(void) {
     if (gConsole->mPrevScene == 5) {
-        if (func_020039c8() != 0) {
+        if (IsSubBrightnessFadeClear() != 0) {
             return;
         }
         FinishConsoleSceneEnter();
@@ -63,7 +63,7 @@ void NopSetupOptionTopSceneLeave(void) {}
 
 void UpdateOptionTopSceneLeave(struct OptionTopScene *scene) {
     if (scene->mSavedChoice == -1) {
-        if (!func_02003a34()) {
+        if (!IsSubBrightnessFadeFaded()) {
             return;
         }
         gConsole->mLeaveDone = 1;
@@ -86,7 +86,7 @@ BOOL IsItemView3dCreated(void) {
 struct ItemView3d *CreateItemView3d(NNSFndHeapHandle heap, struct View3d *view) {
     struct ItemView3d *itemView;
 
-    gItemView3d = func_020038a8(heap, 0x28);
+    gItemView3d = HeapAlloc(heap, 0x28);
     gItemView3d->mLoader = CreateModelLoader(heap);
     gItemView3d->mLoader->mUnk_2c = SetItemView3dModel;
     gItemView3d->mModel = NULL;

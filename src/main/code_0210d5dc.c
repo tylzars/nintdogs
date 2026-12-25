@@ -70,7 +70,7 @@ void InitBalloonItem(struct ItemObject *item, s32 *heap) {
     item->mUpdateStateCallback = func_0210c938;
     item->mRemoveCallback = RemoveBalloon;
     item->mMoveLevelCallback = func_0210c8ec;
-    item->mWork = func_020038a8(heap, 0x1c);
+    item->mWork = HeapAlloc(heap, 0x1c);
     work = item->mWork;
     if (!work) {
         return;
@@ -223,7 +223,7 @@ void PushBalloonFromItems(struct ItemObject *item, s32 radius) {
     push->y = 0;
     push->z = 0;
     index = item->mItemIndex;
-    if ((index & 3) == (data_0214cd98->mUnk_28 & 3)) {
+    if ((index & 3) == (gDisplaySettings->mFinishedFrames & 3)) {
         i = (s16) (index + 1);
         index = 7;
         step = 1;

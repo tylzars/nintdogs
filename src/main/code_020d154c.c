@@ -411,7 +411,7 @@ s32 ReadSaveBlock(struct SaveArea *block, s32 *heap, s32 kind, s32 cardOffset) {
     info = &gSaveBlockInfos[kind];
     size = info->mSize * info->mCount;
     result = 0;
-    buffer = func_020038a8(heap, (size << 1));
+    buffer = HeapAlloc(heap, (size << 1));
     CARD_LockBackup(gSaveLockId);
     block->mUnk_00 = kind;
     block->mUnk_02 = info->mCount;

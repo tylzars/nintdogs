@@ -472,7 +472,7 @@ void InitFrisbeeAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = func_020ad6f8;
     item->mUnk_210 = func_020abcf0;
-    item->mWork = func_020038a8(heap, 0x18);
+    item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
     disc->mShape = gDiscShapes;
@@ -487,7 +487,7 @@ void InitFrisbeeBItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = func_020ad6f8;
     item->mUnk_210 = func_020abcf0;
-    item->mWork = func_020038a8(heap, 0x18);
+    item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
     disc->mShape = &gDiscShapes[1];
@@ -502,7 +502,7 @@ void InitFrisbeeCItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = func_020ad6f8;
     item->mUnk_210 = func_020abcf0;
-    item->mWork = func_020038a8(heap, 0x18);
+    item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
     disc->mShape = &gDiscShapes[2];
@@ -517,7 +517,7 @@ void InitFrisbeeDItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = func_020ad6f8;
     item->mUnk_210 = func_020abcf0;
-    item->mWork = func_020038a8(heap, 0x18);
+    item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
     disc->mShape = &gDiscShapes[3];
@@ -532,7 +532,7 @@ void InitFrisbeeEItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = func_020ad6f8;
     item->mUnk_210 = func_020abcf0;
-    item->mWork = func_020038a8(heap, 0x18);
+    item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
     disc->mShape = &gDiscShapes[4];
@@ -547,7 +547,7 @@ void InitFrisbeeFItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = func_020ad6f8;
     item->mUnk_210 = func_020abcf0;
-    item->mWork = func_020038a8(heap, 0x18);
+    item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
     disc->mShape = &gDiscShapes[5];
@@ -562,7 +562,7 @@ void InitFrisbeeHItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = func_020ad6f8;
     item->mUnk_210 = func_020abcf0;
-    item->mWork = func_020038a8(heap, 0x18);
+    item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
     disc->mShape = &gDiscShapes[7];
@@ -577,7 +577,7 @@ void InitFrisbeeIItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = func_020ad6f8;
     item->mUnk_210 = func_020abcf0;
-    item->mWork = func_020038a8(heap, 0x18);
+    item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
     disc->mShape = &gDiscShapes[8];
@@ -592,7 +592,7 @@ void InitFrisbeeJItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = func_020ad6f8;
     item->mUnk_210 = func_020abcf0;
-    item->mWork = func_020038a8(heap, 0x18);
+    item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
     disc->mShape = &gDiscShapes[9];
@@ -607,7 +607,7 @@ void InitFrisbeeKItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = func_020ad6f8;
     item->mUnk_210 = func_020abcf0;
-    item->mWork = func_020038a8(heap, 0x18);
+    item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
     disc->mShape = &gDiscShapes[10];
@@ -622,7 +622,7 @@ void InitFrisbeeLItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = func_020ad6f8;
     item->mUnk_210 = func_020abcf0;
-    item->mWork = func_020038a8(heap, 0x18);
+    item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
     disc->mShape = &gDiscShapes[11];
@@ -637,7 +637,7 @@ void InitFrisbeeMItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = func_020ad6f8;
     item->mUnk_210 = func_020abcf0;
-    item->mWork = func_020038a8(heap, 0x18);
+    item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
     disc->mShape = &gDiscShapes[12];
@@ -652,7 +652,7 @@ void InitFrisbeeNItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = func_020ad6f8;
     item->mUnk_210 = func_020abcf0;
-    item->mWork = func_020038a8(heap, 0x18);
+    item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
     disc->mShape = &gDiscShapes[13];
@@ -667,7 +667,7 @@ void InitFrisbeeOItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = func_020ad6f8;
     item->mUnk_210 = func_020abcf0;
-    item->mWork = func_020038a8(heap, 0x18);
+    item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
     disc->mShape = &gDiscShapes[14];
@@ -682,7 +682,7 @@ void InitFrisbeeGItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = func_020ad6f8;
     item->mUnk_210 = func_020abcf0;
-    item->mWork = func_020038a8(heap, 0x18);
+    item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
     disc->mShape = &gDiscShapes[6];
@@ -1590,7 +1590,7 @@ void InitBowlItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterBowlState;
     item->mUpdateStateCallback = UpdateBowlState;
     item->mRemoveCallback = RemoveBowlItem;
-    item->mWork = func_020038a8(heap, 0x20);
+    item->mWork = HeapAlloc(heap, 0x20);
     dogCount = 0;
     bowl = item->mWork;
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
@@ -2054,7 +2054,7 @@ void InitStringToyItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mGripThickness = 0x333;
     item->mGripLength = 0x800;
     item->mGripOffsetKind = 3;
-    item->mWork = func_020038a8(heap, 0xb0);
+    item->mWork = HeapAlloc(heap, 0xb0);
     chain = item->mWork;
     func_020bd108(chain, heap, 4, 0xb33);
     chain->mEndsSwapped = 0;

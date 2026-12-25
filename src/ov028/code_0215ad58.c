@@ -351,7 +351,7 @@ void InitJoyTestTransfer(s32 *heap, void *recvData, s32 recvSize) {
     s32 i;
 
     CreateJoyTestWireless(heap, (ParentParameter *) &gJoyTestParentParam);
-    transfer = func_020038a8(heap, 0x120);
+    transfer = HeapAlloc(heap, 0x120);
     gJoyTestTransfer.mTransfer = transfer;
     transfer->mRecvData = recvData;
     gJoyTestTransfer.mTransfer->mRecvSize = recvSize;
@@ -360,11 +360,11 @@ void InitJoyTestTransfer(s32 *heap, void *recvData, s32 recvSize) {
     gJoyTestTransfer.mTransfer->mSendSize = 0;
     for (i = 0; i < 9; i++) {
         gJoyTestTransfer.mTransfer->mRecvBuffers[i] = NULL;
-        gJoyTestTransfer.mTransfer->mBlockInfos[i] = func_020038a8(heap, 0x28);
+        gJoyTestTransfer.mTransfer->mBlockInfos[i] = HeapAlloc(heap, 0x28);
         gJoyTestTransfer.mTransfer->mPacketBitmaps[i] =
-            func_020038a8(heap, GetJoyTestBitmapSize(gJoyTestTransfer.mTransfer->mRecvSize));
+            HeapAlloc(heap, GetJoyTestBitmapSize(gJoyTestTransfer.mTransfer->mRecvSize));
     }
-    gJoyTestTransfer.mTransfer->mSendPacket = func_02003850(heap, 0x80, 0x20);
+    gJoyTestTransfer.mTransfer->mSendPacket = HeapAllocAligned(heap, 0x80, 0x20);
     func_020066f0(0xb, NopJoyTestTransferCallback);
 }
 

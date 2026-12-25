@@ -147,7 +147,7 @@ void UpdateOptionBirthSceneMain(struct OptionBirthScene *scene) {
         case 3:
             if (scene->mExitButtonIndex != -1) {
                 if (UpdateButton(&scene->mButton) != NULL) {
-                    func_02003c00(0x14);
+                    StartSubFadeToFadedPositive(0x14);
                     scene->mNextState = 5;
                     PlayCommonSound(0x34);
                 }
@@ -195,7 +195,7 @@ void UpdateOptionBirthSceneMain(struct OptionBirthScene *scene) {
             break;
         case 5:
             gone = 1;
-            if (func_02003a34() == 0) {
+            if (IsSubBrightnessFadeFaded() == 0) {
                 gone = 0;
             }
             scene->mSlideY += 0x6aaa;

@@ -3,7 +3,7 @@
 #include "types.h"
 #include "code_02071e20.h"
 
-struct Unk0200562c;
+struct DisplaySettings;
 struct Console;
 struct Unk02006cb4;
 struct CompeKind5Screen;
@@ -26,5 +26,5 @@ void UploadCompeKind5Screen(void);
 void UpdateCompeKind5Screen(void);
 void InitCompeKind5Screen(void);
 void CreateCompeKind5Screen(void *heap, s32 archiveIndex);
-struct Unk0200562c *CreateCompeKind5Display(NNSFndHeapHandle heap);
+struct DisplaySettings *CreateCompeKind5Display(NNSFndHeapHandle heap);
 void NopCompeKind5Callback(void);

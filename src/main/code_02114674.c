@@ -68,13 +68,13 @@ struct DogAcceManager *func_02115050(void) {
 void func_02114e70(s32 *a0) {
     s32 v1;
 
-    gDogAcce = func_020038a8(a0, 0x1b8);
+    gDogAcce = HeapAlloc(a0, 0x1b8);
     InitGroupNode(&gDogAcce->mNode);
-    gDogAcce->mHeap = func_020034f0(a0, 0xa000);
+    gDogAcce->mHeap = CreateFrmHeapFromFront(a0, 0xa000);
     for (v1 = 0; v1 < 3; v1++) {
-        gDogAcce->mArcFiles[v1].mUnk_50 = func_020034f0(gDogAcce->mHeap, 0x2800);
-        gDogAcce->mArcFiles[v1].mUnk_44 = func_02003850(gDogAcce->mArcFiles[v1].mUnk_50, 0x27c0, 0x10);
-        gDogAcce->mSlots[v1].mHeap = func_020034f0(gDogAcce->mHeap, 0x800);
+        gDogAcce->mArcFiles[v1].mUnk_50 = CreateFrmHeapFromFront(gDogAcce->mHeap, 0x2800);
+        gDogAcce->mArcFiles[v1].mUnk_44 = HeapAllocAligned(gDogAcce->mArcFiles[v1].mUnk_50, 0x27c0, 0x10);
+        gDogAcce->mSlots[v1].mHeap = CreateFrmHeapFromFront(gDogAcce->mHeap, 0x800);
         NNS_FndRecordStateForFrmHeap(gDogAcce->mSlots[v1].mHeap, gDogAcceHeapTags[v1]);
     }
     gDogAcce->mSlotCallback = 0;

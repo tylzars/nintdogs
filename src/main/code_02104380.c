@@ -208,12 +208,12 @@ void SetupCompeSelectSceneEnter(struct CompeSelectScene *scene) {
     StartSlideIn(&scene->mButton0Slide);
     StartSlideIn(&scene->mButton1Slide);
     StartSlideIn(&scene->mButton2Slide);
-    func_02003d80(0x10);
+    StartSubFadeToClear(0x10);
 }
 
 void UpdateCompeSelectSceneEnter(struct CompeSelectScene *stateFrames) {
     stateFrames->mStateFrames++;
-    if (func_020039c8() == 0) {
+    if (IsSubBrightnessFadeClear() == 0) {
         return;
     }
     FinishConsoleSceneEnter();
@@ -221,12 +221,12 @@ void UpdateCompeSelectSceneEnter(struct CompeSelectScene *stateFrames) {
 
 void SetupCompeSelectSceneLeave(struct CompeSelectScene *stateFrames) {
     stateFrames->mStateFrames = 0;
-    func_02003c00(0x10);
+    StartSubFadeToFadedPositive(0x10);
 }
 
 void UpdateCompeSelectSceneLeave(struct CompeSelectScene *stateFrames) {
     stateFrames->mStateFrames++;
-    if (func_02003a34()) {
+    if (IsSubBrightnessFadeFaded()) {
         gConsole->mLeaveDone = TRUE;
     }
 }

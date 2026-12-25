@@ -72,9 +72,9 @@ void func_020c81b8(NNSFndHeapHandle a0, s32 a1) {
     struct Unk02158accB *v4;
     struct Unk02158accB *v6;
 
-    v1 = func_020038a8(a0, 8);
+    v1 = HeapAlloc(a0, 8);
     v1->mUnk_00 = (a1 << 2) + 1;
-    v1->mUnk_04 = func_020038a8(a0, (v1->mUnk_00 * sizeof(struct Unk02158accB)));
+    v1->mUnk_04 = HeapAlloc(a0, (v1->mUnk_00 * sizeof(struct Unk02158accB)));
     for (v2 = 0; v2 < v1->mUnk_00; v2++) {
         v4 = v1->mUnk_04;
         v6 = &v4[v2];
@@ -103,16 +103,16 @@ struct Unk020c7c48W *func_020c8068(void *a0, s32 *a1, s32 a2, s32 a3) {
     void *v8;
     struct Unk020c7c48 *v3;
 
-    v1 = func_020038a8(a0, 0x108);
+    v1 = HeapAlloc(a0, 0x108);
     v1->mUnk_00 = 0;
     v1->mUnk_02 = 0;
     InitFile(&v1->mUnk_04);
     InitGroupNode(&v1->mUnk_48);
-    v1->mUnk_6c = func_020034f0(a0, 0x12800);
+    v1->mUnk_6c = CreateFrmHeapFromFront(a0, 0x12800);
     if (a1 == 0) {
         v1->mUnk_70 = v1->mUnk_6c;
     } else {
-        v1->mUnk_70 = func_020034f0(a1, 0xa28);
+        v1->mUnk_70 = CreateFrmHeapFromFront(a1, 0xa28);
     }
     v1->mUnk_74 = 0;
     v1->mUnk_78 = a3;

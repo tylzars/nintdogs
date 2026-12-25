@@ -901,7 +901,7 @@ struct DogManager *CreateDogManager(NNSFndHeapHandle heap) {
     struct Unk020d9938C *setup;
 
     loaderHeap = heap;
-    gDogManager = func_020038a8(heap, 0x7424);
+    gDogManager = HeapAlloc(heap, 0x7424);
     gDogManager->mRandomSeed = OS_GetTick();
     ResetDogManager();
     for (i = 0; i < 3; i++) {

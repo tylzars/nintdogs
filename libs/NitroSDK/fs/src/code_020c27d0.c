@@ -278,7 +278,7 @@ void func_020c2a5c(struct ItemObject *a0, s32 *a1, s32 a2) {
     a0->mEnterStateCallback = func_020c27d0;
     a0->mUpdateStateCallback = func_020c26bc;
     a0->mRemoveCallback = func_020c2a38;
-    a0->mWork = func_020038a8(a1, 4);
+    a0->mWork = HeapAlloc(a1, 4);
     if (a0->mWork) {
         v1 = a0->mWork;
         v1->mUnk_00 = 0;

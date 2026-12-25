@@ -2,11 +2,11 @@
 
 #include "types.h"
 
-struct Unk0200562c;
+struct DisplaySettings;
 struct ScreenSwap;
 
 struct ScreenSwap {
-    /* 00 */ struct Unk0200562c *mUnk_00;
+    /* 00 */ struct DisplaySettings *mUnk_00;
     /* 04 */ u16 mUnk_04;
     /* 06 */ u16 mSwapped;
     /* 08 */ s16 mSwapTimer;

@@ -64,10 +64,10 @@ void func_020bd108(struct PointChain *a0, NNSFndHeapHandle a1, s32 a2, s32 a3) {
     u32 v1;
 
     v1 = a2 * 0xc;
-    a0->mPositions = func_020038a8(a1, v1);
-    a0->mPrevPositions = func_020038a8(a1, v1);
-    a0->mVelocities = func_020038a8(a1, v1);
-    a0->mPinned = func_020038a8(a1, (a2 << 2));
+    a0->mPositions = HeapAlloc(a1, v1);
+    a0->mPrevPositions = HeapAlloc(a1, v1);
+    a0->mVelocities = HeapAlloc(a1, v1);
+    a0->mPinned = HeapAlloc(a1, (a2 << 2));
     a0->mPointCount = a2;
     for (i = 0; i < a2; i++) {
         SetVec3_inline(&a0->mPositions[i], 0, -i * a3, 0);

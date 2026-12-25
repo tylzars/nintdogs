@@ -4,9 +4,9 @@
 #include "code_02071e20.h"
 #include "ov007/code_0215a0a0_ov007.h"
 
-struct Unk0200562c;
+struct DisplaySettings;
 struct Unk02006cb4;
-struct Unk0200562c *CreateRelayDisplay(NNSFndHeapHandle heap);
+struct DisplaySettings *CreateRelayDisplay(NNSFndHeapHandle heap);
 void InitRelayScreen(void);
 void RunRelayScreen(void);
 struct Unk02006cb4 *GetRelayOam(void);

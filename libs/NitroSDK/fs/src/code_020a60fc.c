@@ -173,7 +173,7 @@ void ItemLoadCallback(s32 loader, s32 event) {
 struct ItemManager *CreateItemManager(s32 *heap) {
     s16 i;
 
-    gItemManager = func_020038a8(heap, sizeof(struct ItemManager));
+    gItemManager = HeapAlloc(heap, sizeof(struct ItemManager));
     gItemManager->mUnk_00[0] = OS_GetTick();
     for (i = 0; i < 7; i++) {
         gItemManager->mItems[i] = 0;

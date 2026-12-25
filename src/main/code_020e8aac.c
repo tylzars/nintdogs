@@ -64,11 +64,11 @@ s32 RunNetPlay(struct DogSelectArgs *args) {
     struct NetPartnerData *partner;
     enum { func_020e8aac_enum } itemField;
     s32 result;
-    struct Unk02002e48 task;
+    struct HeapCall task;
     struct NetFieldArgs netArgs;
 
     InitNetFieldArgs(&netArgs);
-    partner = func_020038a8(func_02002e48(func_02002e50()), 0x2610);
+    partner = HeapAlloc(GetHeap(GetCurrentHeapCall()), 0x2610);
     ResetNetPartnerData(partner);
     itemField = (s32) &partner->mItem;
     partner->mItem.mUnk_00 = -1;
@@ -76,20 +76,20 @@ s32 RunNetPlay(struct DogSelectArgs *args) {
     gNetPartnerData = partner;
     if (HasGiftableItem() != 0) {
         SetupNetItemField(args->mDogIndex);
-        func_02002fc0(&task, RunField);
-        func_02002e60(&task, &netArgs);
+        InitHeapCall(&task, RunField);
+        RunHeapCall(&task, &netArgs);
     }
     if (gSystemFlags.mUnk_02 != 0) {
-        func_02002fc0(&task, RunScanStopScreen);
-        func_02002e60(&task, NULL);
+        InitHeapCall(&task, RunScanStopScreen);
+        RunHeapCall(&task, NULL);
     }
     SetupNetConnectField(args->mDogIndex);
-    func_02002fc0(&task, RunField);
-    result = func_02002e60(&task, &netArgs);
+    InitHeapCall(&task, RunField);
+    result = RunHeapCall(&task, &netArgs);
     if (result == 0xc) {
         SetupNetPlayField(args->mDogIndex, gNetPartnerData);
-        func_02002fc0(&task, RunField);
-        func_02002e60(&task, &netArgs);
+        InitHeapCall(&task, RunField);
+        RunHeapCall(&task, &netArgs);
     }
     gNetPartnerData = NULL;
     return result;

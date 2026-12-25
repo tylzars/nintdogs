@@ -2,8 +2,8 @@
 
 #include "types.h"
 
-struct Unk0200562c;
-struct Unk02005e08;
+struct DisplaySettings;
+struct DisplaySettingsDesc;
 struct MessageWindow;
 
 // screens a message window is shown on
@@ -19,8 +19,8 @@ extern char gSystem0102NscrName[];
 extern char gSystem0507NscrName[];
 
 void UploadMessageWindow(void);
-void SetMessageWindowBgs(struct Unk0200562c *display);
-void EnableMessageWindowPlanes(struct Unk02005e08 *displayParams);
+void SetMessageWindowBgs(struct DisplaySettings *display);
+void EnableMessageWindowPlanes(struct DisplaySettingsDesc *displayParams);
 void InitMessageWindow(void *heap);
 void FinishMessageWindowSlideOut(struct MessageWindow *window);
 void UpdateMessageWindowSlideOut(struct MessageWindow *window);

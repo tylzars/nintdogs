@@ -78,7 +78,7 @@ void SetupWallpaperSceneEnter(void) {
 }
 
 void UpdateWallpaperSceneEnter(void) {
-    if (func_020039c8() == 0) {
+    if (IsSubBrightnessFadeClear() == 0) {
         return;
     }
     FinishConsoleSceneEnter();
@@ -90,7 +90,7 @@ void SetupWallpaperSceneLeave(struct WallpaperScene *stateFrames) {
 
 void UpdateWallpaperSceneLeave(struct WallpaperScene *scene) {
     if (scene->mUnk_08 != 0) {
-        if (!func_02003a34()) {
+        if (!IsSubBrightnessFadeFaded()) {
             return;
         }
         gConsole->mLeaveDone = TRUE;

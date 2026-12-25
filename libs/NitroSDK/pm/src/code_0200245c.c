@@ -17,84 +17,84 @@
 #include "power_management_commands.h"
 #include "registers.h"
 
-static inline u32 func_0200245c_inline(void) {
+static inline u32 ReadVblankCount(void) {
     return SYSTEM_WORK_PTR->mVblankCount;
 }
 
-void func_0200245c(u32 a0, u32 a1, u32 a2) {
-    u32 v1;
-    u32 v2;
-    u32 v3;
-    u32 v4;
-    u32 v5;
-    u32 v6 = 0;
-    u32 v7;
-    u32 v8;
-    vu32 v9;
-    u32 v10;
-    u16 v11;
+void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
+    u32 irq;
+    u32 mask;
+    u32 lcd;
+    u32 top;
+    u32 bottom;
+    u32 forceOff = 0;
+    u32 dispCnt;
+    u32 subDispCnt;
+    vu32 vblankCount;
+    u32 sleepParam;
+    u16 ime;
 
     PMi_ExecuteList(data_0214cd08);
-    v11 = reg_OS_IME;
-    reg_OS_IME = v6;
-    v1 = OS_DisableInterrupts();
-    v2 = OS_DisableIrqMask(0x3fffff);
+    ime = reg_OS_IME;
+    reg_OS_IME = forceOff;
+    irq = OS_DisableInterrupts();
+    mask = OS_DisableIrqMask(0x3fffff);
     OS_SetIrqMask(0x40000);
-    OS_RestoreInterrupts(v1);
+    OS_RestoreInterrupts(irq);
     reg_OS_IME;
     reg_OS_IME = 1;
-    if (a0 & 8) {
+    if (trigger & 8) {
         if (SYSTEM_WORK_PTR->mWmBootBuf.mBootType == 2) {
-            a0 &= ~8;
+            trigger &= ~8;
         }
     }
-    if (a0 & 0x10) {
+    if (trigger & 0x10) {
         if (CTRDG_IsExisting() == 0) {
-            a0 &= ~0x10;
+            trigger &= ~0x10;
         }
     }
-    v7 = reg_GX_DISPCNT;
-    v8 = reg_GXS_DB_DISPCNT;
-    v3 = PM_GetLCDPower();
-    PM_GetBackLight(&v4, &v5);
-    func_020027c0(2, 0);
-    v9 = SYSTEM_WORK_PTR->mVblankCount;
-    while (v9 == func_0200245c_inline()) {
+    dispCnt = reg_GX_DISPCNT;
+    subDispCnt = reg_GXS_DB_DISPCNT;
+    lcd = PM_GetLCDPower();
+    PM_GetBackLight(&top, &bottom);
+    PM_SetBackLight(2, 0);
+    vblankCount = SYSTEM_WORK_PTR->mVblankCount;
+    while (vblankCount == ReadVblankCount()) {
     }
-    v9 = SYSTEM_WORK_PTR->mVblankCount;
+    vblankCount = SYSTEM_WORK_PTR->mVblankCount;
     GX_DispOff();
     reg_GXS_DB_DISPCNT &= ~0x10000;
-    while (v9 == func_0200245c_inline()) {
+    while (vblankCount == ReadVblankCount()) {
     }
-    v9 = SYSTEM_WORK_PTR->mVblankCount;
-    while (v9 == func_0200245c_inline()) {
+    vblankCount = SYSTEM_WORK_PTR->mVblankCount;
+    while (vblankCount == ReadVblankCount()) {
     }
-    v10 = (u16) (a0 | (v4 << 5) | (v5 << 6));
-    while (PMi_SendSleepStart(v10, a1 | a2) != 0) {
+    sleepParam = (u16) (trigger | (top << 5) | (bottom << 6));
+    while (PMi_SendSleepStart(sleepParam, logic | keyPattern) != 0) {
     }
     OS_Halt();
     OS_SpinWait(0x332340);
-    if (a0 & 8) {
+    if (trigger & 8) {
         if (reg_OS_IF & 0x100000) {
-            v6 = 1;
+            forceOff = 1;
         }
     }
-    if (v6 == 0) {
-        if (v3 == 1) {
+    if (forceOff == 0) {
+        if (lcd == 1) {
             PMi_SetLCDPower(1, 1, 1, 0);
             GX_DispOn();
         } else {
             PMi_SetLED(1);
         }
-        reg_GX_DISPCNT = v7;
-        reg_GXS_DB_DISPCNT = v8;
+        reg_GX_DISPCNT = dispCnt;
+        reg_GXS_DB_DISPCNT = subDispCnt;
     }
     OS_DisableInterrupts();
-    OS_SetIrqMask(v2);
-    OS_RestoreInterrupts(v1);
+    OS_SetIrqMask(mask);
+    OS_RestoreInterrupts(irq);
     reg_OS_IME;
-    reg_OS_IME = v11;
-    if (v6 != 0) {
+    reg_OS_IME = ime;
+    if (forceOff != 0) {
         PM_ForceToPowerOff();
     }
     PMi_ExecuteList(data_0214cd10);

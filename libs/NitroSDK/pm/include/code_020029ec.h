@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-u32 func_020029ec(u16 a0, u16 *a1);
+u32 PMi_ReadRegister(u16 registerAddr, u16 *buffer);

@@ -216,10 +216,10 @@ void UpdateDogReportSceneMain(struct DogReportScene *scene) {
             }
             scene->mChoice = -1;
             scene->mNextState = 1;
-            func_02003c00(0x14);
+            StartSubFadeToFadedPositive(0x14);
             return;
         case 1:
-            if (func_02003a34() == 0) {
+            if (IsSubBrightnessFadeFaded() == 0) {
                 return;
             }
             *savedChoice = scene->mChoice;
@@ -233,11 +233,11 @@ void NopDogReportSceneBeforeTransfer(void) {}
 void NopDogReportSceneAfterTransfer(void) {}
 
 void SetupDogReportSceneEnter(void) {
-    func_02003d80(0x14);
+    StartSubFadeToClear(0x14);
 }
 
 void UpdateDogReportSceneEnter(void) {
-    if (func_020039c8() == 0) {
+    if (IsSubBrightnessFadeClear() == 0) {
         return;
     }
     FinishConsoleSceneEnter();

@@ -75,7 +75,7 @@ void func_ov006_021625d0(struct AgilityObstacle *a0, s32 *a1, struct Unkov006_02
     a0->mUpdateCallback = (s32(*)()) NopUpdateAgilityTunnel;
     a0->mUnk_1c = 0;
     a0->mPlacement = a2;
-    a0->mWork = func_020038a8(a1, 4);
+    a0->mWork = HeapAlloc(a1, 4);
     v1 = a0->mWork;
     if (!v1) {
         return;

@@ -35,7 +35,7 @@ struct SlotGraphView *CreateSlotGraphView(NNSFndHeapHandle heap) {
     s32 slot;
     struct VoicePattern *records;
 
-    view = func_020038a8(heap, 0xb164);
+    view = HeapAlloc(heap, 0xb164);
     MI_DmaFill32(3, view->mPixels, 0x11111111, 0x6000);
     func_0206c6d8(3, view->mUnk_6018, 0xffff, 0x20);
     view->mUnk_6018[1] = 0xffff;
@@ -97,13 +97,13 @@ struct SlotGraphView *CreateSlotGraphView(NNSFndHeapHandle heap) {
 
 void InitSlotGraphScreen(void) {
     NNSFndHeapHandle heap;
-    struct Unk0200562c *display;
+    struct DisplaySettings *display;
     s16 i;
     s16 j;
     struct Unk020068b4Z heapGroup;
-    struct Unk02005e08 params;
+    struct DisplaySettingsDesc params;
 
-    heap = func_02002e48(func_02002e50());
+    heap = GetHeap(GetCurrentHeapCall());
     heapGroup.mUnk_00 = 0xff;
     heapGroup.mUnk_02 = 0;
     func_020068b4(heap, &heapGroup);
@@ -112,17 +112,17 @@ void InitSlotGraphScreen(void) {
     func_020066f0(1, func_020067c8);
     func_020066f0(2, func_02006724);
     func_020066f0(0, NopSlotGraphCallback0);
-    func_02005e08(&params);
-    params.mUnk_02 = 4;
-    params.mUnk_06 = 1;
-    params.mUnk_0a = 1;
-    params.mUnk_08 = 3;
-    params.mUnk_0e = 3;
-    params.mUnk_10 = 0x40;
-    display = func_0200562c(heap, &params);
-    func_020054dc(display, 0, 0);
-    func_020055fc(&display->mUnk_2c, 1, 0, 0, 1, 0, 0, 0);
-    func_020055a4(&display->mUnk_2c, 0, 0, 0, 0, 5, 1);
+    InitDisplaySettingsDesc(&params);
+    params.mMainDisplayMask = 4;
+    params.mDispMode = 1;
+    params.mBg0As = 1;
+    params.mMainBgMode = 3;
+    params.mBankForBG = 3;
+    params.mBankForOBJ = 0x40;
+    display = CreateDisplaySettings(heap, &params);
+    SetG3xSwapBits(display, 0, 0);
+    SetBg0Record(&display->mMainBgRecords, 1, 0, 0, 1, 0, 0, 0);
+    SetBg2RecordParams(&display->mMainBgRecords, 0, 0, 0, 0, 5, 1);
     for (i = 0; i < 3; i++) {
         LoadSaveBlock(heap, 1, (u16) i);
     }
@@ -130,13 +130,13 @@ void InitSlotGraphScreen(void) {
         LoadSaveBlock(heap, 2, (u16) j);
     }
     gSlotGraphView = CreateSlotGraphView(heap);
-    func_020042d8(display);
+    InitDisplayFromSettings(display);
     DC_StoreAll();
     GX_LoadBGPltt(gSlotGraphView->mUnk_6018, 0, 0x20);
     GX_LoadBG2Char(gSlotGraphView->mPixels, 0, 0x6000);
     GX_LoadBG2Scr(gSlotGraphView->mScreenMap, 0, 0x600);
     reg_GX_POWCNT &= ~0x8000;
-    func_020058f0();
+    WaitIrqAndTurnOnDisplays();
 }
 
 static inline u32 GetSlotGraphNibbleMask(s32 shift) {

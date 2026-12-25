@@ -82,7 +82,7 @@ struct NinlogoWork *CreateNinlogoWork(s32 *heap) {
     struct NinlogoWork *work;
     s32 i;
 
-    work = func_020038a8(heap, 0x100);
+    work = HeapAlloc(heap, 0x100);
     work->mUnk_00[0] = 0;
     work->mUnk_04 = 0;
     work->mFovSin.mFovSin = 0x800;
@@ -153,7 +153,7 @@ void WalkModelSbcTree(NNSG3dResMdl *model, s32 node, s32 depth) {
 
 s32 InitNinlogoScreen(void) {
     void *heap;
-    struct Unk0200562c *display;
+    struct DisplaySettings *display;
     void *charFile;
     void *paletteFile;
     struct Unk020bad7c *screenData;
@@ -173,10 +173,10 @@ s32 InitNinlogoScreen(void) {
     struct Unk020068b4Z heapGroup;
     u8 allocWork[16];
     u8 name[16];
-    struct Unk02005e08 params;
+    struct DisplaySettingsDesc params;
     enum { func_ov009_0215a47c_enum } resFile;
 
-    heap = func_02002e48(func_02002e50());
+    heap = GetHeap(GetCurrentHeapCall());
     heapGroup.mUnk_00 = 0xff;
     heapGroup.mUnk_02 = 0;
     func_020068b4(heap, &heapGroup);
@@ -188,19 +188,19 @@ s32 InitNinlogoScreen(void) {
     func_020066f0(4, NopNinlogoCallback4);
     func_020068ac(heap, 2);
     LoadSceneDirArchive(heap, 0);
-    func_02005e08(&params);
-    params.mUnk_02 = 1;
-    params.mUnk_06 = 1;
-    params.mUnk_0a = 1;
-    params.mUnk_08 = 0;
-    params.mUnk_0e = 8;
-    params.mUnk_16 = 7;
-    params.mUnk_18 = 0x10;
-    params.mUnk_10 = 0x40;
-    display = func_0200562c(heap, &params);
-    func_020055fc(&display->mUnk_2c, 1, 0, 0, 1, 5, 1, 0);
-    func_020055a4(&display->mUnk_2c, 1, 0, 0, 0, 5, 1);
-    func_020054f8(display, 0xfc00);
+    InitDisplaySettingsDesc(&params);
+    params.mMainDisplayMask = 1;
+    params.mDispMode = 1;
+    params.mBg0As = 1;
+    params.mMainBgMode = 0;
+    params.mBankForBG = 8;
+    params.mBankForTex = 7;
+    params.mBankForTexPltt = 0x10;
+    params.mBankForOBJ = 0x40;
+    display = CreateDisplaySettings(heap, &params);
+    SetBg0Record(&display->mMainBgRecords, 1, 0, 0, 1, 5, 1, 0);
+    SetBg2RecordParams(&display->mMainBgRecords, 1, 0, 0, 0, 5, 1);
+    SetG3xClearColor(display, 0xfc00);
     gNinlogoWork = CreateNinlogoWork(heap);
     charFile = FindSceneDirFile("/ninlogo.NCGR");
     paletteFile = FindSceneDirFile("/ninlogo.NCLR");
@@ -208,7 +208,7 @@ s32 InitNinlogoScreen(void) {
     gNinlogoWork->mChars = func_02006b9c(charFile);
     gNinlogoWork->mPalette = func_02006b68(paletteFile);
     gNinlogoWork->mScreenMap = screenData;
-    func_020042d8(display);
+    InitDisplayFromSettings(display);
     NNS_GfdInitFrmTexVramManager(4, 1);
     NNS_GfdInitFrmPlttVramManager(0x8000, 1);
     resFile = func_ov009_0215a47c_enum;
@@ -225,7 +225,7 @@ s32 InitNinlogoScreen(void) {
     snprintf(name, 0x10, "chest");
     NNS_G3dGetResDictIdxByName(&model->mNodeInfo, name);
     WalkModelSbcTree(model, 0, 0);
-    func_02003908(allocWork, heap, 4);
+    InitHeapAllocator(allocWork, heap, 4);
     zero = 0;
     for (i = 0; i < 3; i++) {
         gNinlogoWork->mJointAnms[i] = func_02077f34(allocWork, gNinlogoWork->mJointAnmData[0], model);
@@ -287,7 +287,7 @@ s32 InitNinlogoScreen(void) {
     GX_LoadBGPltt(gNinlogoWork->mPalette->mRawData, 0, 0x200);
     GX_LoadBG2Char(gNinlogoWork->mChars->mUnk_14, 0, 0x8000);
     GX_LoadBG2Scr(gNinlogoWork->mScreenMap, 0, 0x800);
-    return func_020058f0();
+    return WaitIrqAndTurnOnDisplays();
 }
 
 void UpdateNinlogoCameraKeys(struct NinlogoCamera *camera) {
@@ -390,22 +390,22 @@ s32 RunNinlogoScreen(void) {
 
     running = TRUE;
     InitNinlogoScreen();
-    func_02003d54();
+    StartWipeToClear();
     do {
-        func_0200412c();
+        PrepareDisplayFrame();
         UpdateNinlogoScreen();
-        if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
             running = FALSE;
         }
-        func_02003fa4();
-        func_02003eec();
+        FinishDisplayFrame();
+        RecordFrameTimes();
     } while (running != 0);
-    func_02003bd4();
-    func_02003aa0(UpdateNinlogoScreen, NopDrawNinlogoWhileFading);
+    StartWipeToFaded();
+    RunFramesUntilFaded(UpdateNinlogoScreen, NopDrawNinlogoWhileFading);
     reg_GX_POWCNT |= 0x8000;
     ReleaseSceneDirArchive();
     ReleaseDogKeepArchive();
-    func_02004270();
+    DisableAllBanksAndNullDisplaySettings();
     func_02006894();
     gNinlogoWork = NULL;
     return 0;

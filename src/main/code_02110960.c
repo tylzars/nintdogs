@@ -22,7 +22,7 @@ void InitHeliItem(struct ItemObject *item, NNSFndHeapHandle heap, s32 kind) {
     struct HeliWork *work;
 
     InitItem(item, (s16) kind);
-    item->mWork = func_020038a8(heap, 0x18);
+    item->mWork = HeapAlloc(heap, 0x18);
     item->mEnterStateCallback = EnterHeliState;
     item->mUpdateStateCallback = UpdateHeliState;
     work = item->mWork;

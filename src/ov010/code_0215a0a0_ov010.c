@@ -23,22 +23,22 @@ s32 RunSlotGraphScreen(void) {
 
     running = TRUE;
     InitSlotGraphScreen();
-    func_02003de8(0x1e);
+    StartFadeToClear(0x1e);
     while (running != 0) {
-        func_0200412c();
+        PrepareDisplayFrame();
         UpdateSlotGraphScreen();
-        if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
             running = FALSE;
         }
-        func_02003fa4();
+        FinishDisplayFrame();
         DC_StoreAll();
         GX_LoadBG2Char(gSlotGraphView->mPixels, 0, 0x6000);
-        func_02003eec();
+        RecordFrameTimes();
     }
-    func_02003cf0(0x3c);
-    func_02003aa0(UpdateSlotGraphScreen, UploadSlotGraph);
+    StartFadeToFadedNegative(0x3c);
+    RunFramesUntilFaded(UpdateSlotGraphScreen, UploadSlotGraph);
     ReleaseG3dManager();
-    func_02004270();
+    DisableAllBanksAndNullDisplaySettings();
     ResetTempSaveBlocksWrapper();
     func_02006894();
     gSlotGraphView = NULL;

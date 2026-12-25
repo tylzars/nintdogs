@@ -168,7 +168,7 @@ void LoadFont(NNSFndHeapHandle heap) {
     struct Unk02085e88 *font;
     char path[64];
 
-    font = func_020038a8(heap, 0x20);
+    font = HeapAlloc(heap, 0x20);
     LoadArchiveToHeap(heap, gFontArchiveNames[0], gFontNarcPaths[0]);
     snprintf(path, 0x40, "%s:%s.bnfr", gFontArchiveNames[0], gFontStems[0]);
     func_02086548(font, ArchiveFileGetAddress(path));
@@ -179,13 +179,13 @@ s32 RunOverlayEntry(s32 entryIndex, void *argument) {
     const struct OverlayEntry *entry;
     s32 overlayId;
     s32 result;
-    struct Unk02002e48 task;
+    struct HeapCall task;
 
     entry = &gOverlayEntries[entryIndex];
     overlayId = entry->mOverlayId;
     gLoadedOverlayIndex = overlayId;
-    func_02002f94(&task, entry->mUnk_04, overlayId);
-    result = func_02002e60(&task, argument);
+    InitOverlayHeapCall(&task, entry->mUnk_04, overlayId);
+    result = RunHeapCall(&task, argument);
     gLoadedOverlayIndex = -1;
     return result;
 }

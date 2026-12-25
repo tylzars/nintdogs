@@ -172,11 +172,11 @@ struct Unk02006cb4 *func_02006cb4(NNSFndHeapHandle a0, s32 a1) {
     struct Unk02006cb4 *v1;
     vu32 v2;
 
-    v1 = func_020038a8(a0, 8);
+    v1 = HeapAlloc(a0, 8);
     if (v1) {
         v1->mUnk_00 = a1;
         v1->mUnk_02 = 0;
-        v1->mUnk_04 = func_020038a8(a0, (a1 << 3));
+        v1->mUnk_04 = HeapAlloc(a0, (a1 << 3));
         v1->mUnk_02 = 0;
         v2 = 0xc0;
         MIi_CpuClear32(v2, v1->mUnk_04, v1->mUnk_00 << 3);
@@ -296,7 +296,7 @@ struct Unk0214d628B *func_020068b4(void *a0, struct Unk020068b4Z *a1) {
         b0.mUnk_02 = 0;
     }
     v1 = NNS_FndSetGroupIDForExpHeap(a0, a1->mUnk_00);
-    v2 = func_020038a8(a0, 0x3c);
+    v2 = HeapAlloc(a0, 0x3c);
     v2->mUnk_00 = 2;
     v2->mUnk_04 = 0;
     v2->mUnk_06 = 0;
@@ -318,7 +318,7 @@ struct Unk0214d628B *func_020068b4(void *a0, struct Unk020068b4Z *a1) {
     v2->mUnk_30 = 0;
     v2->mUnk_34 = 0;
     v2->mUnk_38 = 0;
-    func_02005f74();
+    ClearDebugText();
     data_0214d628 = v2;
     NNS_FndSetGroupIDForExpHeap(a0, v1);
     return v2;
@@ -340,20 +340,20 @@ void func_02006890(void) {}
 void func_0200688c(void) {}
 
 void func_020067c8(void) {
-    struct Unk02002e48 *v1;
+    struct HeapCall *v1;
     void *v2;
     u16 v3;
 
-    func_02002ff8();
-    v1 = func_02002e50();
-    v2 = func_02002e48(v1);
-    func_02002e40(v1);
-    func_020037f4(v2);
+    GetArenaHeap();
+    v1 = GetCurrentHeapCall();
+    v2 = GetHeap(v1);
+    GetArena4Heap(v1);
+    GetHeapFreeSize(v2);
     for (v3 = 0; v3 < 8; v3++) {
-        func_02003798(data_0214d62c, data_0214d630[v3].mUnk_04);
+        GetHeapGroupSize(data_0214d62c, data_0214d630[v3].mUnk_04);
     }
     for (v3 = 0; v3 < data_0214d628->mUnk_10; v3++) {
-        func_02003798(v2, data_0214d628->mUnk_30[v3].mUnk_04);
+        GetHeapGroupSize(v2, data_0214d628->mUnk_30[v3].mUnk_04);
     }
 }
 

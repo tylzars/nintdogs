@@ -45,27 +45,27 @@ struct ConsoleTestWork *gConsoleTestWork;
 
 void NopConsoleTestCallback3(void) {}
 
-struct Unk0200562c *CreateConsoleTestDisplay(NNSFndHeapHandle heap) {
-    struct Unk0200562c *display;
-    struct Unk02005e08 params;
+struct DisplaySettings *CreateConsoleTestDisplay(NNSFndHeapHandle heap) {
+    struct DisplaySettings *display;
+    struct DisplaySettingsDesc params;
 
-    func_02005e08(&params);
-    params.mUnk_02 = 0x17;
-    params.mUnk_08 = 0;
-    params.mUnk_06 = 1;
-    params.mUnk_0e = 4;
-    params.mUnk_0a = 1;
-    params.mUnk_16 = 3;
-    params.mUnk_18 = 0x10;
-    params.mUnk_10 = 0x60;
-    params.mUnk_1c = 0x180;
-    params.mUnk_1e = 8;
+    InitDisplaySettingsDesc(&params);
+    params.mMainDisplayMask = 0x17;
+    params.mMainBgMode = 0;
+    params.mDispMode = 1;
+    params.mBankForBG = 4;
+    params.mBg0As = 1;
+    params.mBankForTex = 3;
+    params.mBankForTexPltt = 0x10;
+    params.mBankForOBJ = 0x60;
+    params.mBankForSubBG = 0x180;
+    params.mBankForSubOBJ = 8;
     EnableMessageWindowPlanes(&params);
-    display = func_0200562c(heap, &params);
+    display = CreateDisplaySettings(heap, &params);
     func_020075b8(heap);
-    func_020054cc(display, 0x200010);
-    func_020055fc(&display->mUnk_2c, 1, 0, 0, 0, 0, 1, 0);
-    func_020055a4(&display->mUnk_78, 2, 0, 0, 0, 2, 1);
+    SetMainObjVRamModeChar(display, 0x200010);
+    SetBg0Record(&display->mMainBgRecords, 1, 0, 0, 0, 0, 1, 0);
+    SetBg2RecordParams(&display->mSubBgRecords, 2, 0, 0, 0, 2, 1);
     SetMessageWindowBgs(display);
     return display;
 }
@@ -75,7 +75,7 @@ void InitConsoleTestWork(void *heap, s32 archiveKind) {
     s32 kind;
 
     LoadSceneDirArchive(heap, archiveKind);
-    work = func_020038a8(heap, 0x24);
+    work = HeapAlloc(heap, 0x24);
     work->mScene = NULL;
     work->mUnk_04 = 0;
     work->mKind = 0;
@@ -139,12 +139,12 @@ struct View3d *CreateConsoleTestScene(NNSFndHeapHandle heap) {
 
 void InitConsoleTestScreen(void) {
     NNSFndHeapHandle heap;
-    struct Unk0200562c *display;
+    struct DisplaySettings *display;
     s32 kind;
     s32 shownKind;
     struct Unk020068b4Z heapGroup;
 
-    heap = func_02002e48(func_02002e50());
+    heap = GetHeap(GetCurrentHeapCall());
     heapGroup.mUnk_00 = 0xff;
     heapGroup.mUnk_02 = 0;
     func_020068b4(heap, &heapGroup);
@@ -158,7 +158,7 @@ void InitConsoleTestScreen(void) {
     if (gConsoleTestWork->mKind == 0) {
         func_020cbea0(heap, 7);
     }
-    func_020042d8(display);
+    InitDisplayFromSettings(display);
     gConsoleTestWork->mScene = CreateConsoleTestScene(heap);
     UploadMessageWindow();
     kind = gConsoleTestWork->mKind;
@@ -185,7 +185,7 @@ void InitConsoleTestScreen(void) {
             RequestOpeningScene();
             break;
     }
-    func_020058f0();
+    WaitIrqAndTurnOnDisplays();
     shownKind = gConsoleTestWork->mKind;
     switch (shownKind) {
         case 3:
@@ -239,27 +239,27 @@ s32 RunConsoleTestScreen(void) {
 
     running = TRUE;
     InitConsoleTestScreen();
-    func_02003de8(0x1e);
+    StartFadeToClear(0x1e);
     while (running != 0) {
-        func_0200412c();
+        PrepareDisplayFrame();
         UpdateConsoleTestFrame();
-        if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
             running = FALSE;
         }
-        func_02003fa4();
+        FinishDisplayFrame();
         UpdateConsoleBeforeTransfer();
         NNS_GfdDoVramTransfer();
         UpdateConsoleAfterTransfer();
-        func_02003eec();
+        RecordFrameTimes();
     }
-    func_02003cf0(0x3c);
-    func_02003aa0(UpdateConsoleTestWhileFading, DrawConsoleTestWhileFading);
+    StartFadeToFadedNegative(0x3c);
+    RunFramesUntilFaded(UpdateConsoleTestWhileFading, DrawConsoleTestWhileFading);
     func_020075a4();
     ReleaseConsole();
     ReleaseG3dManager();
     ReleaseSceneDirArchive();
     func_020cbd60();
-    func_02004270();
+    DisableAllBanksAndNullDisplaySettings();
     func_02006894();
     gConsoleTestWork = NULL;
     return 0;

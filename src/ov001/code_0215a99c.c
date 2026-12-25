@@ -23,7 +23,7 @@ void UpdateTrainingState(void) {
     gTrainingBook->mUnk_02 = gTrainingBook->mUnk_04;
     switch (gTrainingBook->mUnk_02) {
         case 0:
-            if (func_020039c8() != 0) {
+            if (IsSubBrightnessFadeClear() != 0) {
                 gTrainingBook->mUnk_04 = 1;
             }
             break;
@@ -139,10 +139,10 @@ void UpdateTrainingState(void) {
             break;
         case 5:
             if (gConsole->mKeepPressDone == 1) {
-                func_02003c90(30);
+                StartFadeToFadedPositive(30);
                 StopMusic(30);
             }
-            if (func_02003a6c() != 0) {
+            if (AreBrightnessFadesFaded() != 0) {
                 gTrainingBook->mUnk_08 = TRUE;
             }
             break;

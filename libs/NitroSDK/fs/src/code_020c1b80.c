@@ -57,7 +57,7 @@ void func_020c1b80(void *a0, void *a1, s32 a2) {
     u32 v3;
 
     func_020bf57c(a0, &data_0212c5c8);
-    data_02156ec0 = func_020038a8(a0, 0x134);
+    data_02156ec0 = HeapAlloc(a0, 0x134);
     data_02156ec0->mUnk_120 = a1;
     data_02156ec0->mUnk_114 = a2;
     data_02156ec0->mUnk_10a = 1;
@@ -65,7 +65,7 @@ void func_020c1b80(void *a0, void *a1, s32 a2) {
     data_02156ec0->mUnk_11c = 0;
     for (i = 0; i < 2; i++) {
         data_02156ec0->mUnk_40[i] = 0;
-        data_02156ec0->mUnk_80[i] = func_020038a8(a0, 0x28);
+        data_02156ec0->mUnk_80[i] = HeapAlloc(a0, 0x28);
         v1 = 0;
         v2 = func_020c1b80_inline(data_02156ec0->mUnk_114, 0x1f2);
         if (v2 != 0) {
@@ -78,8 +78,8 @@ void func_020c1b80(void *a0, void *a1, s32 a2) {
         if (v1 < v3) {
             v1 = v3;
         }
-        data_02156ec0->mUnk_c0[i] = func_020038a8(a0, v1);
+        data_02156ec0->mUnk_c0[i] = HeapAlloc(a0, v1);
     }
-    data_02156ec0->mUnk_3c = func_02003850(a0, 0x200, 0x20);
+    data_02156ec0->mUnk_3c = HeapAllocAligned(a0, 0x200, 0x20);
     func_020066f0(0xb, func_020c1ce0);
 }

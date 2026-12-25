@@ -87,23 +87,23 @@ void func_ov022_0215a598(struct ModelObject *a0) {
     UpdateModelAnims(a0);
 }
 
-struct Unk0200562c *func_ov022_0215a4e8(NNSFndHeapHandle a0) {
-    struct Unk0200562c *v1;
-    struct Unk02005e08 b16;
+struct DisplaySettings *func_ov022_0215a4e8(NNSFndHeapHandle a0) {
+    struct DisplaySettings *v1;
+    struct DisplaySettingsDesc b16;
 
-    func_02005e08(&b16);
-    b16.mUnk_02 = 1;
+    InitDisplaySettingsDesc(&b16);
+    b16.mMainDisplayMask = 1;
     EnableMessageWindowPlanes(&b16);
-    b16.mUnk_08 = 0;
-    b16.mUnk_0e = 0x20;
-    b16.mUnk_16 = 3;
-    b16.mUnk_18 = 0x10;
-    b16.mUnk_10 = 0x40;
-    b16.mUnk_06 = 1;
-    b16.mUnk_0a = 1;
-    b16.mUnk_1c = 4;
-    v1 = func_0200562c(a0, &b16);
-    func_020055fc(&v1->mUnk_2c, 1, 0, 0, 1, 5, 1, 0);
+    b16.mMainBgMode = 0;
+    b16.mBankForBG = 0x20;
+    b16.mBankForTex = 3;
+    b16.mBankForTexPltt = 0x10;
+    b16.mBankForOBJ = 0x40;
+    b16.mDispMode = 1;
+    b16.mBg0As = 1;
+    b16.mBankForSubBG = 4;
+    v1 = CreateDisplaySettings(a0, &b16);
+    SetBg0Record(&v1->mMainBgRecords, 1, 0, 0, 1, 5, 1, 0);
     SetMessageWindowBgs(v1);
     return v1;
 }
@@ -167,11 +167,11 @@ struct View3d *func_ov022_0215a268(NNSFndHeapHandle a0) {
 
 void func_ov022_0215a180(void) {
     void *v1;
-    struct Unk0200562c *v2;
+    struct DisplaySettings *v2;
     struct Unkov022_0215a7c0B *v3;
     struct Unk020068b4Z b0;
 
-    v1 = func_02002e48(func_02002e50());
+    v1 = GetHeap(GetCurrentHeapCall());
     b0.mUnk_00 = 0xff;
     b0.mUnk_02 = 0;
     func_020068b4(v1, &b0);
@@ -181,17 +181,17 @@ void func_ov022_0215a180(void) {
     func_020066f0(2, func_02006724);
     func_020066f0(3, func_ov022_0215a728);
     v2 = func_ov022_0215a4e8(v1);
-    v3 = func_020038a8(v1, 0x10);
+    v3 = HeapAlloc(v1, 0x10);
     v3->mUnk_00 = 0;
     v3->mUnk_04 = 0;
     v3->mUnk_08 = 0;
     v3->mUnk_0c = 0;
     data_ov022_0215a7c0 = v3;
-    func_020042d8(v2);
+    InitDisplayFromSettings(v2);
     data_ov022_0215a7c0->mUnk_00 = func_ov022_0215a268(v1);
     func_020075b8(v1);
     UploadMessageWindow();
-    func_020058f0();
+    WaitIrqAndTurnOnDisplays();
 }
 
 void func_ov022_0215a164(void) {
@@ -207,22 +207,22 @@ s32 func_ov022_0215a0a0(void) {
 
     v1 = 1;
     func_ov022_0215a180();
-    func_02003de8(0x1e);
+    StartFadeToClear(0x1e);
     do {
-        func_0200412c();
+        PrepareDisplayFrame();
         func_020ca618(data_ov022_0215a7c0->mUnk_00);
-        if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
             v1 = 0;
         }
-        func_02003fa4();
+        FinishDisplayFrame();
         NNS_GfdDoVramTransfer();
-        func_02003eec();
+        RecordFrameTimes();
     } while (v1 != 0);
-    func_02003cf0(0x3c);
-    func_02003aa0(func_ov022_0215a164, func_ov022_0215a158);
+    StartFadeToFadedNegative(0x3c);
+    RunFramesUntilFaded(func_ov022_0215a164, func_ov022_0215a158);
     ReleaseDogKeepArchive();
     ReleaseG3dManager();
-    func_02004270();
+    DisableAllBanksAndNullDisplaySettings();
     func_020075a4();
     func_02006894();
     *(&data_ov022_0215a7c0) = 0;

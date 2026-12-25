@@ -225,7 +225,7 @@ void SetupItemGroupSceneEnter(struct ItemGroupScene *work) {
             RequestCircleShrinkWipe(0x14, work->mTouchX, work->mTouchY);
             return;
         case 3:
-            func_02003d80(0x14);
+            StartSubFadeToClear(0x14);
             return;
     }
 }
@@ -257,7 +257,7 @@ void UpdateItemGroupSceneEnter(struct ItemGroupScene *frames) {
 
 void SetupItemGroupSceneLeave(struct ItemGroupScene *frames) {
     if (gConsole->mNextScene == 3) {
-        func_02003c00(0x14);
+        StartSubFadeToFadedPositive(0x14);
     }
     frames->mWaitFrames = 0;
 }
@@ -269,7 +269,7 @@ void UpdateItemGroupSceneLeave(void) {
     console = gConsole;
     nextScene = console->mNextScene;
     if (nextScene == 3) {
-        if (func_02003a34() == 0) {
+        if (IsSubBrightnessFadeFaded() == 0) {
             return;
         }
         gConsole->mLeaveDone = 1;

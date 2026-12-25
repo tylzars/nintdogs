@@ -44,8 +44,8 @@ struct Unk02158ac4 *InitMicRecognizer(NNSFndHeapHandle heap) {
     struct Unk02158ac4 *work;
     struct Unk02158ac4 *recognizer;
 
-    work = func_020038a8(heap, MIC_RECOGNIZER_WORK_SIZE);
-    recognizer = func_020038a8(heap, 0x14);
+    work = HeapAlloc(heap, MIC_RECOGNIZER_WORK_SIZE);
+    recognizer = HeapAlloc(heap, 0x14);
     if (recognizer) {
         recognizer->mResult = -1;
         recognizer->mLastResult = -1;
@@ -126,6 +126,6 @@ void StopMicListening(void) {
 }
 
 void UpdateKeysAndTouch(void) {
-    func_02006350();
+    ReadKeysIntoKeyState();
     func_0200658c();
 }

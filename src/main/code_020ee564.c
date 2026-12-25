@@ -118,7 +118,7 @@ struct Console *CreateConsole(s32 kind, NNSFndHeapHandle heap) {
     struct Console *fourth;
     u16 b0;
 
-    console = func_020038a8(heap, 0x1116c);
+    console = HeapAlloc(heap, 0x1116c);
     b0 = 0;
     gConsole = console;
     MIi_CpuClear16(*(u16 *) &b0, console, 0x1116c);

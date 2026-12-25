@@ -220,7 +220,7 @@ void UpdateOwnerIconSceneMain(struct OwnerIconScene *scene) {
                     OpenMessageWindow(0xb, 0x2f79, NULL, NULL, NULL);
                     scene->mNextState = 3;
                 } else {
-                    func_02003c00(0x14);
+                    StartSubFadeToFadedPositive(0x14);
                     scene->mNextState = 4;
                     PlayCommonSound(0x31);
                 }
@@ -233,14 +233,14 @@ void UpdateOwnerIconSceneMain(struct OwnerIconScene *scene) {
                     CopyOwnerProfile(&reloadedProfile);
                     scene->mProfile.mIconNo = reloadedProfile.mIconNo;
                 }
-                func_02003c00(0x14);
+                StartSubFadeToFadedPositive(0x14);
                 scene->mNextState = 4;
                 PlayCommonSound(0x31);
             }
             break;
         case 4:
             gone = 1;
-            if (func_02003a34() == 0) {
+            if (IsSubBrightnessFadeFaded() == 0) {
                 gone = 0;
             }
             scene->mSlideY += 0x6aaa;

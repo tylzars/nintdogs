@@ -6,14 +6,17 @@
 struct NNSFndLink;
 struct TouchState;
 struct KeyState;
-void func_0200657c(struct NNSFndLink *a0);
-void func_02006410(s32 a0, struct KeyState *a1);
-void func_020063bc(void);
-void func_02006350(void);
-void func_02006338(s32 a0, s32 a1, s32 a2);
-void func_020062a4(s32 a0, s32 a1);
-void func_020061f4(s32 a0);
-s32 func_0200615c(void);
+#define KEY_STREAM_SEEK_START 0
+#define KEY_STREAM_SEEK_CURRENT 1
+#define KEY_STREAM_SEEK_HIGHEST_WRITTEN 2
+void ClearListLink(struct NNSFndLink *link);
+void UpdateKeyState(s32 keys, struct KeyState *keyState);
+void ResetKeyState(void);
+void ReadKeysIntoKeyState(void);
+void SetKeyRepeat(s32 mask, s32 delay, s32 interval);
+void SeekKeyStream(s32 count, s32 origin);
+void WriteKeyBitsToStream(s32 keys);
+s32 ReadKeyBitsFromStream(void);
 
 #include "code_02002e40.h"
 #include "code_020861e0.h"

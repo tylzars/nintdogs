@@ -63,7 +63,7 @@ void *CreateView3d(NNSFndHeapHandle heap, struct View3dParams *params) {
     struct View3d *view;
     u32 i;
 
-    view = func_020038a8(heap, 0x48);
+    view = HeapAlloc(heap, 0x48);
     func_020ca6f4(view);
     func_020ca6c8(view, params->mCameraCallback(heap));
     for (i = 0; i < params->mLightCount; i++) {
@@ -229,7 +229,7 @@ void ReadModelHeapFreeSize(void) {
     if (!loader) {
         return;
     }
-    func_020037f4(loader->mUnk_28);
+    GetHeapFreeSize(loader->mUnk_28);
 }
 
 static inline void InitArchiveSlot(struct Unk020c8b58 *slot) {
@@ -288,11 +288,11 @@ static inline void InitArchiveSlotsWrapper(struct Unk02159e0c *loader) {
 struct Unk02159e0c *CreateModelLoader(void *heap) {
     struct Unk02159e0c *loader;
 
-    loader = func_020038a8(heap, 0x278);
+    loader = HeapAlloc(heap, 0x278);
     loader->mUnk_00 = 0;
     loader->mUnk_02 = 0;
     InitGroupNode(&loader->mUnk_04);
-    loader->mUnk_28 = func_020034f0(heap, 0xc800);
+    loader->mUnk_28 = CreateFrmHeapFromFront(heap, 0xc800);
     NNS_FndRecordStateForFrmHeap(loader->mUnk_28, 0x49464348);
     loader->mUnk_2c = NULL;
     loader->mUnk_32 = 0;

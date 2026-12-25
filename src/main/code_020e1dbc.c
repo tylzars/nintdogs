@@ -115,7 +115,7 @@ void UpdateCompeLogoTask(struct CompeLogoTask *task) {
 struct CompeLogoTask *CreateCompeLogoTask(NNSFndHeapHandle heap) {
     struct CompeLogoTask *task;
 
-    task = func_020038a8(heap, 0x20);
+    task = HeapAlloc(heap, 0x20);
     InitFieldModeWork(task);
     task->mUnk_00 = 3;
     task->mUnk_10 = UpdateCompeLogoTask;
@@ -442,7 +442,7 @@ s32 GetDogSelectMessageVariant(struct Unk020dc008 *task) {
 struct Unk020dc008 *CreateDogSelectTask(NNSFndHeapHandle heap, void *args) {
     struct Unk020dc008 *task;
 
-    task = func_020038a8(heap, 0x20);
+    task = HeapAlloc(heap, 0x20);
     InitFieldModeWork(task);
     task->mUnk_00 = 7;
     task->mUnk_14 = NopDogSelectTaskCallback;

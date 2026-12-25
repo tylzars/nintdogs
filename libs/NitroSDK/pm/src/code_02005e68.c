@@ -65,102 +65,103 @@
 #include "rom_archive_init_and_callbacks.h"
 #include "system_startup_init_calls.h"
 
-struct Unk0214cf5cB *data_0214cf5c;
+struct Unk0214cf5cB *gDebugFontChars;
 
-BOOL data_0214cf54;
-NNSG2dPaletteData *data_0214cf58;
+BOOL gDebugTextEnabled;
+NNSG2dPaletteData *gDebugFontPalette;
 
-u8 data_0214cf60[128];
-u16 data_0214cfe0[768];
+u8 gDebugTextBuffer[128];
+u16 gDebugTextScreen[768];
 
-void func_02006074(void *a0, char *a1, char *a2) {
-    u32 v1;
-    NNSG2dBinaryFileHeader *v2;
-    u32 v3;
-    NNSG2dBinaryFileHeader *v4;
-    FSFile b0;
+// Loads the character and palette files of the debug font once.
+void LoadDebugFont(void *heap, char *charPath, char *palettePath) {
+    u32 charSize;
+    NNSG2dBinaryFileHeader *charFile;
+    u32 paletteSize;
+    NNSG2dBinaryFileHeader *paletteFile;
+    FSFile file;
 
-    if (data_0214cf5c != 0) {
+    if (gDebugFontChars != NULL) {
         return;
     }
-    InitFile(&b0);
-    FS_OpenFile(&b0, a1);
-    v1 = b0.mProp.p.mUnk_08 - b0.mProp.p.mUnk_04;
-    v2 = func_020038a8(a0, v1);
-    FS_ReadFile(&b0, v2, v1);
-    FS_CloseFile(&b0);
-    data_0214cf5c = func_02006b9c(v2);
-    FS_OpenFile(&b0, a2);
-    v3 = b0.mProp.p.mUnk_08 - b0.mProp.p.mUnk_04;
-    v4 = func_020038a8(a0, v3);
-    FS_ReadFile(&b0, v4, v3);
-    FS_CloseFile(&b0);
-    data_0214cf58 = func_02006b68(v4);
+    InitFile(&file);
+    FS_OpenFile(&file, charPath);
+    charSize = file.mProp.p.mUnk_08 - file.mProp.p.mUnk_04;
+    charFile = HeapAlloc(heap, charSize);
+    FS_ReadFile(&file, charFile, charSize);
+    FS_CloseFile(&file);
+    gDebugFontChars = func_02006b9c(charFile);
+    FS_OpenFile(&file, palettePath);
+    paletteSize = file.mProp.p.mUnk_08 - file.mProp.p.mUnk_04;
+    paletteFile = HeapAlloc(heap, paletteSize);
+    FS_ReadFile(&file, paletteFile, paletteSize);
+    FS_CloseFile(&file);
+    gDebugFontPalette = func_02006b68(paletteFile);
 }
 
-BOOL *func_02006018(void) {
-    GX_LoadBG1Char(data_0214cf5c->mUnk_14, 0, 0xc00);
-    GX_LoadBGPltt(data_0214cf58->mRawData, 0x1e0, 6);
-    data_0214cf54 = TRUE;
-    return &data_0214cf54;
+BOOL *EnableDebugText(void) {
+    GX_LoadBG1Char(gDebugFontChars->mUnk_14, 0, 0xc00);
+    GX_LoadBGPltt(gDebugFontPalette->mRawData, 0x1e0, 6);
+    gDebugTextEnabled = TRUE;
+    return &gDebugTextEnabled;
 }
 
-void func_02005fd4(void) {
-    if (data_0214cf54 == 0) {
+void UploadDebugTextScreen(void) {
+    if (gDebugTextEnabled == FALSE) {
         return;
     }
-    GX_LoadBG1Scr(data_0214cfe0, 0, 0x600);
+    GX_LoadBG1Scr(gDebugTextScreen, 0, 0x600);
 }
 
-void func_02005fc0(void) {
-    data_0214cf54 = FALSE;
+void DisableDebugText(void) {
+    gDebugTextEnabled = FALSE;
 }
 
-void func_02005f74(void) {
-    vu16 v1;
+void ClearDebugText(void) {
+    vu16 blank;
 
-    if (data_0214cf54 == 0) {
+    if (gDebugTextEnabled == FALSE) {
         return;
     }
-    v1 = 0xf000;
-    MIi_CpuClear16(v1, data_0214cfe0, 0x600);
+    blank = 0xf000;
+    MIi_CpuClear16(blank, gDebugTextScreen, 0x600);
 }
 
-static inline void func_02005e68_inline(s32 a0, s32 a1, u32 a2) {
-    if (data_0214cf54 != 0 && (u32) a0 < 32 && (u32) a1 < 24) {
-        ((u16(*)[0x400]) data_0214cfe0)[(a0 >> 5) + (a1 >> 5) * 2][((a1 & 31) << 5) + (a0 & 31)] =
-            ((a2 - 32) & 0x3fff) | 0xf000;
+static inline void PutDebugChar(s32 x, s32 y, u32 code) {
+    if (gDebugTextEnabled != FALSE && (u32) x < 32 && (u32) y < 24) {
+        ((u16(*)[0x400]) gDebugTextScreen)[(x >> 5) + (y >> 5) * 2][((y & 31) << 5) + (x & 31)] =
+            ((code - 32) & 0x3fff) | 0xf000;
     }
 }
 
-static inline void func_02005e68_inline2(u8 a0, u8 a1, const u8 *a2) {
+static inline void PutDebugString(u8 startX, u8 y, const u8 *text) {
     u8 x;
 
-    x = a0;
-    if (data_0214cf54 == 0) {
+    x = startX;
+    if (gDebugTextEnabled == FALSE) {
         return;
     }
-    while (*a2 != 0) {
-        if (*a2 == '\n') {
-            a1++;
-            x = a0;
+    while (*text != 0) {
+        if (*text == '\n') {
+            y++;
+            x = startX;
         } else {
-            func_02005e68_inline(x, a1, *a2);
+            PutDebugChar(x, y, *text);
             x++;
         }
-        a2++;
+        text++;
     }
 }
 
-void func_02005e68(u8 a0, u8 a1, const char *a2, ...) {
-    va_list v1;
+void PrintDebugText(u8 x, u8 y, const char *format, ...) {
+    va_list args;
 
-    if (data_0214cf54 == 0) {
+    if (gDebugTextEnabled == FALSE) {
         return;
     }
-    va_start(v1, a2);
-    vsnprintf((char *) data_0214cf60, 0x80, a2, v1);
-    func_02005e68_inline2(a0, a1, data_0214cf60);
+    va_start(args, format);
+    vsnprintf((char *) gDebugTextBuffer, 0x80, format, args);
+    PutDebugString(x, y, gDebugTextBuffer);
 }
 
 enum func_020042d8_inline4_enum { func_020042d8_inline4_enum_0, func_020042d8_inline4_enum_1 };

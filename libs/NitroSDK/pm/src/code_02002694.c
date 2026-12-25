@@ -1,6 +1,6 @@
 #include "code_02002694.h"
 
-u32 func_020029ec(u16 a0, u16 *a1);
+u32 PMi_ReadRegister(u16 a0, u16 *a1);
 s32 PXI_SendWordByFifo(s32 fifotag, u32 data, BOOL err);
 
 // Reads register 0 and stores bit 0x8 through top and bit 0x4 through bottom as 0 or 1. Returns the read result.
@@ -8,7 +8,7 @@ u32 PM_GetBackLight(u32 *top, u32 *bottom) {
     u16 registerValue;
     u32 result;
 
-    result = func_020029ec(0, &registerValue);
+    result = PMi_ReadRegister(0, &registerValue);
     if (result != 0) {
         return result;
     }

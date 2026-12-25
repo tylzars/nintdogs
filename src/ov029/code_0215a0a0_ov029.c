@@ -37,27 +37,27 @@ struct CompeKind5Screen *gCompeKind5Screen;
 
 void NopCompeKind5Callback(void) {}
 
-struct Unk0200562c *CreateCompeKind5Display(NNSFndHeapHandle heap) {
-    struct Unk0200562c *display;
-    struct Unk02005e08 displayParams;
+struct DisplaySettings *CreateCompeKind5Display(NNSFndHeapHandle heap) {
+    struct DisplaySettings *display;
+    struct DisplaySettingsDesc displayParams;
 
-    func_02005e08(&displayParams);
-    displayParams.mUnk_02 = 0x17;
-    displayParams.mUnk_06 = 1;
-    displayParams.mUnk_08 = 0;
-    displayParams.mUnk_0e = 4;
-    displayParams.mUnk_0a = 1;
-    displayParams.mUnk_16 = 3;
-    displayParams.mUnk_18 = 0x10;
-    displayParams.mUnk_10 = 0x60;
-    displayParams.mUnk_1c = 0x180;
-    displayParams.mUnk_1e = 8;
+    InitDisplaySettingsDesc(&displayParams);
+    displayParams.mMainDisplayMask = 0x17;
+    displayParams.mDispMode = 1;
+    displayParams.mMainBgMode = 0;
+    displayParams.mBankForBG = 4;
+    displayParams.mBg0As = 1;
+    displayParams.mBankForTex = 3;
+    displayParams.mBankForTexPltt = 0x10;
+    displayParams.mBankForOBJ = 0x60;
+    displayParams.mBankForSubBG = 0x180;
+    displayParams.mBankForSubOBJ = 8;
     EnableMessageWindowPlanes(&displayParams);
-    display = func_0200562c(heap, &displayParams);
+    display = CreateDisplaySettings(heap, &displayParams);
     func_020075b8(heap);
-    func_020054cc(display, 0x200010);
-    func_020055fc(&display->mUnk_2c, 1, 0, 0, 0, 0, 1, 0);
-    func_020055a4(&display->mUnk_78, 2, 0, 0, 0, 2, 1);
+    SetMainObjVRamModeChar(display, 0x200010);
+    SetBg0Record(&display->mMainBgRecords, 1, 0, 0, 0, 0, 1, 0);
+    SetBg2RecordParams(&display->mSubBgRecords, 2, 0, 0, 0, 2, 1);
     SetMessageWindowBgs(display);
     return display;
 }
@@ -69,7 +69,7 @@ void CreateCompeKind5Screen(void *heap, s32 archiveIndex) {
     func_020cbea0(heap, 5);
     func_020cbea0(heap, 6);
     LoadSceneDirArchive(heap, archiveIndex);
-    screen = func_020038a8(heap, 0x20);
+    screen = HeapAlloc(heap, 0x20);
     screen->mUnk_00 = 0;
     screen->mUnk_04 = 0;
     screen->mUnk_08 = 0;
@@ -85,10 +85,10 @@ void CreateCompeKind5Screen(void *heap, s32 archiveIndex) {
 
 void InitCompeKind5Screen(void) {
     void *heap;
-    struct Unk0200562c *display;
+    struct DisplaySettings *display;
     struct Unk020068b4Z heapParams;
 
-    heap = func_02002e48(func_02002e50());
+    heap = GetHeap(GetCurrentHeapCall());
     heapParams.mUnk_00 = 0xff;
     heapParams.mUnk_02 = 0;
     func_020068b4(heap, &heapParams);
@@ -99,10 +99,10 @@ void InitCompeKind5Screen(void) {
     func_020066f0(3, NopCompeKind5Callback);
     display = CreateCompeKind5Display(heap);
     CreateCompeKind5Screen(heap, 3);
-    func_020042d8(display);
+    InitDisplayFromSettings(display);
     UploadMessageWindow();
     RequestLiveTestScene();
-    func_020058f0();
+    WaitIrqAndTurnOnDisplays();
     reg_GX_POWCNT &= ~0x8000;
 }
 
@@ -133,16 +133,16 @@ s32 RunCompeKind5Screen(void) {
 
     running = TRUE;
     InitCompeKind5Screen();
-    func_02003de8(0x1e);
+    StartFadeToClear(0x1e);
     while (running != 0) {
-        func_0200412c();
+        PrepareDisplayFrame();
         ResetOamBuffer_inline(gCompeKind5Screen->mMainOam);
         ResetOamBuffer_inline(gCompeKind5Screen->mSubOam);
         UpdateConsole();
-        if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
             running = FALSE;
         }
-        func_02003fa4();
+        FinishDisplayFrame();
         mainOam = gCompeKind5Screen->mMainOam;
         GX_LoadOAM(mainOam->mUnk_04, 0, mainOam->mUnk_00 << 3);
         subOam = gCompeKind5Screen->mSubOam;
@@ -150,16 +150,16 @@ s32 RunCompeKind5Screen(void) {
         UpdateConsoleBeforeTransfer();
         NNS_GfdDoVramTransfer();
         UpdateConsoleAfterTransfer();
-        func_02003eec();
+        RecordFrameTimes();
     }
-    func_02003cf0(0x3c);
-    func_02003aa0(UpdateCompeKind5Screen, UploadCompeKind5Screen);
+    StartFadeToFadedNegative(0x3c);
+    RunFramesUntilFaded(UpdateCompeKind5Screen, UploadCompeKind5Screen);
     func_020075a4();
     ReleaseConsole();
     ReleaseG3dManager();
     ReleaseSceneDirArchive();
     func_020cbd60();
-    func_02004270();
+    DisableAllBanksAndNullDisplaySettings();
     func_02006894();
     *(&gCompeKind5Screen) = NULL;
     return 0;
