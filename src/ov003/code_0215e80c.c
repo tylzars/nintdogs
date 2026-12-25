@@ -17,7 +17,7 @@ void func_ov003_0215f23c(struct DogObject *a0) {
     a0->mWinkKind = 4;
     StopDogMotion(a0);
     func_02025538(a0);
-    func_0202d6e0(a0, data_02139dd0.mUnk_14);
+    func_0202d6e0(a0, data_02139dd0[5]);
     StartDogSurroundEffect_inline(a0);
 }
 
@@ -27,7 +27,7 @@ void func_ov003_0215f030(struct DogObject *a0) {
     a0->mWinkKind = 4;
     StopDogMotion(a0);
     func_02025538(a0);
-    func_0202d6e0(a0, data_02139dd0.mUnk_18);
+    func_0202d6e0(a0, data_02139dd0[6]);
     StartDogSurroundEffect_inline(a0);
 }
 
@@ -36,7 +36,7 @@ void func_ov003_0215ee28(struct DogObject *a0) {
     a0->mWinkKind = 4;
     StopDogMotion(a0);
     func_02025538(a0);
-    func_0202d6e0(a0, data_02139dd0.mUnk_1c);
+    func_0202d6e0(a0, data_02139dd0[7]);
     StartDogSurroundEffect_inline(a0);
 }
 
@@ -45,7 +45,7 @@ void func_ov003_0215ec24(struct DogObject *a0) {
     a0->mWinkKind = 4;
     StopDogMotion(a0);
     func_02025538(a0);
-    func_0202d6e0(a0, data_02139dd0.mUnk_20);
+    func_0202d6e0(a0, data_02139dd0[8]);
     StartDogSurroundEffect_inline(a0);
 }
 
@@ -55,7 +55,7 @@ void func_ov003_0215ea18(struct DogObject *a0) {
     a0->mWinkKind = 4;
     StopDogMotion(a0);
     func_02025538(a0);
-    func_0202d6e0(a0, data_02139dd0.mUnk_24);
+    func_0202d6e0(a0, data_02139dd0[9]);
     StartDogSurroundEffect_inline(a0);
 }
 
@@ -65,6 +65,6 @@ void func_ov003_0215e80c(struct DogObject *a0) {
     a0->mWinkKind = 4;
     StopDogMotion(a0);
     func_02025538(a0);
-    func_0202d6e0(a0, data_02139dd0.mUnk_28);
+    func_0202d6e0(a0, data_02139dd0[10]);
     StartDogSurroundEffect_inline(a0);
 }

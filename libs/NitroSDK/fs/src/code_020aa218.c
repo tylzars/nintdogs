@@ -1973,7 +1973,7 @@ void SetStringToySegment0Mtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
     Vec3 startPos;
     Vec3 endPos;
 
-    chain = data_027c0b64->mUnk_214;
+    chain = ((struct ItemObject *) data_027c0b64)->mWork;
     func_020bd064(chain, 0, &startPos);
     func_020bd064(chain, 1, &endPos);
     unitScale = FX_Div(0x1000, 0x1000);
@@ -2000,7 +2000,7 @@ void SetStringToySegment1Mtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
     Vec3 startPos;
     Vec3 endPos;
 
-    chain = data_027c0b64->mUnk_214;
+    chain = ((struct ItemObject *) data_027c0b64)->mWork;
     func_020bd064(chain, 1, &startPos);
     func_020bd064(chain, 2, &endPos);
     unitScale = FX_Div(0x1000, 0x1000);
@@ -2027,7 +2027,7 @@ void SetStringToySegment2Mtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
     Vec3 startPos;
     Vec3 endPos;
 
-    chain = data_027c0b64->mUnk_214;
+    chain = ((struct ItemObject *) data_027c0b64)->mWork;
     func_020bd064(chain, 2, &startPos);
     func_020bd064(chain, 3, &endPos);
     unitScale = FX_Div(0x1000, 0x1000);

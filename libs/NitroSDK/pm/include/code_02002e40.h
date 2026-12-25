@@ -127,7 +127,6 @@ struct Unk02085ce8;
 struct ShopParams;
 struct Unk020cbf5c;
 struct BgImage;
-struct Unk020edfdc;
 struct Unk020ee564;
 struct DateHour;
 struct DateTime;
@@ -149,11 +148,9 @@ struct Unk020ff1b4Y;
 struct ArchiveSlot;
 struct ItemEntry;
 struct CircleWipe;
-struct Unk02104164;
 struct ClockState;
 struct TouchButton;
 struct CellSlide;
-struct Unk0211e344B;
 struct Unk02140fe8;
 struct PanelHandlers;
 struct Unk02073888B;
@@ -360,19 +357,6 @@ struct IconSlot {
     /* 14 */ s32 mCharSize;
     /* 18 */ s32 mCharIndex;
     /* 1c */ s32 mPaletteIndex;
-};
-
-struct Unk02104164 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Unk0211e344B *mUnk_04;
-    /* 08 */ struct CellLayout *mUnk_08;
-    /* 0c */ void *mUnk_0c;
-    /* 10 */ void *mUnk_10;
-    /* 14 */ void *mUnk_14;
-    /* 18 */ struct Unk02085ce8 *mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u8 pad_20[0x4];
-    /* 24 */ struct BgImage mUnk_24;
 };
 
 struct DateHour {
@@ -703,24 +687,6 @@ struct CellLayer {
     /* 24 */ struct BgImage mBgImage;
     /* 48 */ struct IconSlot mIcons[0x12];
     /* 288 */ struct Unk020cb9f8 *mMessages[3];
-};
-
-struct Unk020edfdc {
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ u8 pad_04[0x4];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ void *mUnk_0c;
-    /* 010 */ u8 pad_10[0x14];
-    /* 024 */ struct BgImage mUnk_24;
-    /* 048 */ u8 pad_48[0x24c];
-    /* 294 */ struct Unk020ee564 mUnk_294;
-    /* 2a8 */ u8 pad_2a8[0x34];
-    /* 2dc */ struct IconSlot mUnk_2dc;
-    /* 2fc */ u8 pad_2fc[0x22c];
-    /* 528 */ struct Unk02104164 mUnk_528;
-    /* 570 */ struct IconSlot mUnk_570;
-    /* 590 */ u8 pad_590[0x22c];
-    /* 7bc */ struct CellLayer mUnk_7bc;
 };
 
 struct Console {

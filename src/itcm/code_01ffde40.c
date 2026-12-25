@@ -119,15 +119,15 @@ BOOL ComputeJointAnimResult(NNSG3dJntAnmResult *result, NNSG3dAnmObj *anmObj, s3
 }
 
 BOOL BlendJointAnim(NNSG3dJntAnmResult *result, NNSG3dAnmObj *anmObj, u32 jointIndex) {
-    struct Unk01ffdfe4 *model;
-    struct Unk02026bfcC *joint;
+    struct Unk0210efa4B *model;
+    struct NsbcaAnim *joint;
     s32 computed;
     MtxFx43 *keptMtx;
     s32 weight;
 
-    model = data_027c0b64->mUnk_1c;
+    model = data_027c0b64->mModel;
     joint = model->mUnk_5c[(s16) jointIndex].mUnk_04;
-    weight = joint->mUnk_08;
+    weight = joint->mBlendRatio;
     keptMtx = &model->mUnk_60[jointIndex];
     computed = ComputeJointAnimResult(result, anmObj, jointIndex);
     if (weight < 0x1000) {
@@ -143,7 +143,7 @@ void UpdateModelAnims(void *node) {
     s32 nsbtpIndex;
     s32 nsbtaIndex;
     s32 nsbmaIndex;
-    struct Unk02027418 *object;
+    struct ModelObject *object;
     struct Unk020c93d4 *nsbtpAnim;
     struct Unk020c93d4 *nsbtaAnim;
     struct Unk020c93d4 *nsbmaAnim;
@@ -152,37 +152,37 @@ void UpdateModelAnims(void *node) {
 
     object = node;
     data_027c0b64 = object;
-    if (object->mUnk_70 > 0) {
-        for (nsbtpIndex = 0; nsbtpIndex < object->mUnk_70; nsbtpIndex++) {
-            nsbtpAnim = &object->mUnk_7c[nsbtpIndex];
+    if (object->mNsbtpAnimCount > 0) {
+        for (nsbtpIndex = 0; nsbtpIndex < object->mNsbtpAnimCount; nsbtpIndex++) {
+            nsbtpAnim = &object->mNsbtpAnims[nsbtpIndex];
             AdvanceAnimFrame(nsbtpAnim);
             if (nsbtpAnim->mUnk_18 != NULL) {
                 nsbtpAnim->mUnk_18->mFrame = nsbtpAnim->mUnk_0c;
             }
         }
     }
-    if (object->mUnk_6e > 0) {
-        for (nsbtaIndex = 0; nsbtaIndex < object->mUnk_6e; nsbtaIndex++) {
-            nsbtaAnim = &object->mUnk_78[nsbtaIndex];
+    if (object->mNsbtaAnimCount > 0) {
+        for (nsbtaIndex = 0; nsbtaIndex < object->mNsbtaAnimCount; nsbtaIndex++) {
+            nsbtaAnim = &object->mNsbtaAnims[nsbtaIndex];
             AdvanceAnimFrame(nsbtaAnim);
             if (nsbtaAnim->mUnk_18 != NULL) {
                 nsbtaAnim->mUnk_18->mFrame = nsbtaAnim->mUnk_0c;
             }
         }
     }
-    if (object->mUnk_72 > 0) {
-        for (nsbmaIndex = 0; nsbmaIndex < object->mUnk_72; nsbmaIndex++) {
-            nsbmaAnim = &object->mUnk_80[nsbmaIndex];
+    if (object->mNsbmaAnimCount > 0) {
+        for (nsbmaIndex = 0; nsbmaIndex < object->mNsbmaAnimCount; nsbmaIndex++) {
+            nsbmaAnim = &object->mNsbmaAnims[nsbmaIndex];
             AdvanceAnimFrame(nsbmaAnim);
             if (nsbmaAnim->mUnk_18 != NULL) {
                 nsbmaAnim->mUnk_18->mFrame = nsbmaAnim->mUnk_0c;
             }
         }
     }
-    if (object->mUnk_6c > 0) {
-        for (nsbcaIndex = 0; nsbcaIndex < object->mUnk_6c; nsbcaIndex++) {
-            nsbcaAnim = &object->mUnk_74[nsbcaIndex];
-            blending = (object->mUnk_20 & 2) ? TRUE : FALSE;
+    if (object->mNsbcaAnimCount > 0) {
+        for (nsbcaIndex = 0; nsbcaIndex < object->mNsbcaAnimCount; nsbcaIndex++) {
+            nsbcaAnim = &object->mNsbcaAnims[nsbcaIndex];
+            blending = (object->mModelFlags & 2) ? TRUE : FALSE;
             AdvanceAnimFrame(&nsbcaAnim->mUnk_14);
             if (blending) {
                 nsbcaAnim->mUnk_04++;
@@ -208,41 +208,41 @@ static inline void SetMtxTranslation_inline(MtxFx43 *mtx, s32 x, s32 y, s32 z) {
 }
 
 void DrawModelObject(void *node) {
-    struct Unk02027418 *object;
+    struct ModelObject *object;
     MtxFx33 rotation;
     MtxFx43 modelMtx;
     void *scratch;
 
     object = node;
     data_027c0b64 = object;
-    if (object->mUnk_1c != NULL && !(object->mUnk_20 & 1)) {
-        MI_Copy36B(&object->mUnk_3c, &rotation);
-        if (!(object->mUnk_20 & 8)) {
-            scratch = &object->mUnk_24;
+    if (object->mModel != NULL && !(object->mModelFlags & 1)) {
+        MI_Copy36B(&object->mModelMtx, &rotation);
+        if (!(object->mModelFlags & 8)) {
+            scratch = &object->mScale;
             NNS_G3dGlbSetBaseScale(scratch);
             MI_Copy36B(&rotation, &NNS_G3dGlb.mPrmBaseRot);
             NNS_G3dGlb.mFlag &= ~0xa4;
-            scratch = &object->mUnk_30;
+            scratch = &object->mPos;
             NNS_G3dGlbSetBaseTrans(scratch);
-            NNS_G3dGlbPolygonAttr(15, 0, 2, object->mUnk_22, object->mUnk_23, 0);
-            if (!(object->mUnk_20 & 0x10)) {
+            NNS_G3dGlbPolygonAttr(15, 0, 2, object->mPolygonId, object->mAlpha, 0);
+            if (!(object->mModelFlags & 0x10)) {
                 func_020749f8();
             } else {
                 func_02074910();
             }
-            NNS_G3dDraw(&object->mUnk_1c->mUnk_04);
+            NNS_G3dDraw(&object->mModel->mUnk_04);
         } else {
-            scratch = object->mUnk_1c->mUnk_04.mResMdl;
+            scratch = object->mModel->mUnk_04.mResMdl;
             if (NNS_G3dGlb.mFlag & 1) {
                 func_020749f8();
             }
-            modelMtx = object->mUnk_3c;
-            SetMtxTranslation_inline(&modelMtx, object->mUnk_30, object->mUnk_34, object->mUnk_38);
+            modelMtx = object->mModelMtx;
+            SetMtxTranslation_inline(&modelMtx, object->mPos.x, object->mPos.y, object->mPos.z);
             NNS_G3dGeBufferOP_N(0x17, &modelMtx, 12);
-            NNS_G3dGeBufferOP_N(0x1b, &object->mUnk_24, 3);
-            NNS_G3dMdlSetMdlPolygonID(scratch, object->mUnk_84, object->mUnk_22);
-            scratch = object->mUnk_1c->mUnk_04.mResMdl;
-            NNS_G3dDraw1Mat1Shp(scratch, object->mUnk_84, object->mUnk_86, TRUE);
+            NNS_G3dGeBufferOP_N(0x1b, &object->mScale, 3);
+            NNS_G3dMdlSetMdlPolygonID(scratch, object->mMatId, object->mPolygonId);
+            scratch = object->mModel->mUnk_04.mResMdl;
+            NNS_G3dDraw1Mat1Shp(scratch, object->mMatId, object->mShpId, TRUE);
         }
     }
     data_027c0b64 = NULL;

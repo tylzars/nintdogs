@@ -2602,10 +2602,9 @@ void func_0203ec80(struct Unk020c7c48W *a0, s32 a1) {
                                 v5->mBaseDogReactionLevels[i] = v10->mUnk_0c;
                                 v14 = 1;
                             }
-                            if ((v17.mUnk_00 == 0 && v17.mUnk_04 == 0) ||
-                                IsDateTimeBefore((struct Unk020d0668 *) v10->mUnk_10, &v17) != 0) {
+                            if ((v17.mUnk_00 == 0 && v17.mUnk_04 == 0) || IsDateTimeBefore(&v10->mUnk_10B, &v17) != 0) {
                                 v12 = v11;
-                                v17 = *(struct Unk020d0668 *) v10->mUnk_10;
+                                v17 = v10->mUnk_10B;
                             }
                         }
                     }
@@ -4027,7 +4026,7 @@ void func_0203b474(struct DogObject *a0) {
             a0->mActionVariant = 0;
             a0->mIsTrickCommanded = 0;
             if (a0->mDogIndex == gDogManager->mFocusDogIndex && v2->mUnk_04 == 0) {
-                v3 = (s16) ((s32 *) &data_02139dd0)[data_0213b3e0[a0->mNextAnimIds[0]].mUnk_07];
+                v3 = (s16) data_02139dd0[data_0213b3e0[a0->mNextAnimIds[0]].mUnk_07];
                 if (IsDogFreeForEvent_inline(a0)) {
                     a0->mActionPending = 0;
                     a0->mCounters.mUnk_12 = 0;
@@ -4129,7 +4128,7 @@ struct Unk01ffb34cF data_0213a7d0[98] = {
     {428, 10, 1, 0},  {430, 10, 1, 0}, {430, 10, 1, 0}, {427, 10, 1, 0},  {427, 10, 1, 0},  {429, 10, 1, 0},
     {429, 10, 1, 0},  {32, 10, 1, 0},
 };
-struct Unk02139dd0 data_02139dd0 = {0, 3, 3, 3, 4, 4, 4, 5, 6, 5, 6, 5, 6, 7, 8};
+s32 data_02139dd0[15] = {0, 3, 3, 3, 4, 4, 4, 5, 6, 5, 6, 5, 6, 7, 8};
 s32 data_02139a48 = 1;
 struct Unk0203ec80K data_0213a47c[25] = {
     {0x1000, 0x40, 0x1000, 0x40}, {0x1000, 0x10, 0x1000, 0x10}, {0x200, 0x80, 0x200, 0x80},
@@ -10126,7 +10125,7 @@ s32 func_0202daec(struct DogObject *a0) {
 }
 
 s32 func_0202dabc(struct DogObject *a0) {
-    return (s16) ((s32 *) &data_02139dd0)[data_0213b3e0[a0->mNextAnimIds[0]].mUnk_07];
+    return (s16) data_02139dd0[data_0213b3e0[a0->mNextAnimIds[0]].mUnk_07];
 }
 
 static inline s32 func_0202c9f0_inline2(s32 a0) {
@@ -10435,7 +10434,7 @@ s32 func_0202cde8(struct DogObject *a0, s32 a1, struct ItemObject *a2, s32 a3) {
             return 1;
         case 4:
             if (a3) {
-                func_0202c9f0_inline3(v1, ((s32 *) &data_02139dd0)[a1]);
+                func_0202c9f0_inline3(v1, data_02139dd0[a1]);
                 v1->mState = 0x224;
             }
             return 1;
@@ -10510,7 +10509,7 @@ s32 func_0202c9f0(struct DogObject *a0, s32 a1) {
         case 111:
             return 0;
         case 4:
-            func_0202c9f0_inline3(v1, ((s32 *) &data_02139dd0)[a1]);
+            func_0202c9f0_inline3(v1, data_02139dd0[a1]);
             v1->mTargetId = 0xa;
             SetDogStateByFacing(a0, a1);
             return 1;
@@ -12131,7 +12130,7 @@ s32 func_02028714(void *a0, s32 a1, s32 a2) {
         v1->mTargetId = 0xa;
         SetDogStateByFacing(a0, a1);
         if (v1->mAction == 4) {
-            func_02028714_inline3(v1, ((s32 *) &data_02139dd0)[a1]);
+            func_02028714_inline3(v1, data_02139dd0[a1]);
         }
         v1->mActionPending = 0;
         return 1;

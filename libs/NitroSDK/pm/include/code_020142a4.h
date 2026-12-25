@@ -177,7 +177,6 @@ struct SceneHandlers;
 struct Unk020ff1b4Y;
 struct IconSlot;
 struct Unk020ff1b4Z;
-struct Unk02102340Z;
 struct CellLayer;
 struct Unk0210309cY;
 struct Unk0210309cZ;
@@ -202,13 +201,6 @@ struct Unk02085ce8 {
     /* 0 */ u8 pad_00[0x6];
     /* 6 */ u16 mUnk_06;
     /* 8 */ struct Unk02085ce8B mUnk_08;
-};
-
-struct Unk02102340Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ NNSG2dBinaryFileHeader *mUnk_04;
-    /* 08 */ s32 pad_08[2];
-    /* 10 */ struct Unk02073888B *mUnk_10;
 };
 
 struct Unk020ff1b4Y {

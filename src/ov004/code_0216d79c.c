@@ -34,26 +34,26 @@ const u8 gLeadJoint05Name[16] = "joint05";
 const u8 gLeadJoint07Name[16] = "joint07";
 
 void SetLead01Mtx(struct NNSG3dRS *unused, MtxFx43 *mtx) {
-    struct Unk02027418 *lead;
+    struct Unkov004_0216d678 *lead;
     s32 posZ;
     s32 posY;
     u8 scaleMtx[52];
 
-    lead = data_027c0b64;
-    mtx->mRows[0].x = lead->mUnk_b4;
-    mtx->mRows[0].y = lead->mUnk_b8;
-    mtx->mRows[0].z = lead->mUnk_bc;
-    mtx->mRows[1].x = lead->mUnk_c0;
-    mtx->mRows[1].y = lead->mUnk_c4;
-    mtx->mRows[1].z = lead->mUnk_c8;
-    mtx->mRows[2].x = lead->mUnk_cc;
-    mtx->mRows[2].y = lead->mUnk_d0;
-    mtx->mRows[2].z = lead->mUnk_d4;
+    lead = (struct Unkov004_0216d678 *) data_027c0b64;
+    mtx->mRows[0].x = lead->mUnk_b4.x;
+    mtx->mRows[0].y = lead->mUnk_b4.y;
+    mtx->mRows[0].z = lead->mUnk_b4.z;
+    mtx->mRows[1].x = lead->mUnk_c0.x;
+    mtx->mRows[1].y = lead->mUnk_c0.y;
+    mtx->mRows[1].z = lead->mUnk_c0.z;
+    mtx->mRows[2].x = lead->mUnk_cc.x;
+    mtx->mRows[2].y = lead->mUnk_cc.y;
+    mtx->mRows[2].z = lead->mUnk_cc.z;
     MTX_Scale43_(scaleMtx, 0x666, 0x666, 0x666);
     ConcatMtx43(scaleMtx, mtx, mtx);
-    posZ = lead->mUnk_b0;
-    posY = lead->mUnk_ac;
-    mtx->mRows[3].x = lead->mUnk_a8;
+    posZ = lead->mUnk_a8.z;
+    posY = lead->mUnk_a8.y;
+    mtx->mRows[3].x = lead->mUnk_a8.x;
     mtx->mRows[3].y = posY;
     mtx->mRows[3].z = posZ;
 }
@@ -63,7 +63,7 @@ static inline s32 MulLeadSegmentFx32(s32 left, s32 right) {
 }
 
 void SetLeadSegmentMtx(struct NNSG3dRS *unused, MtxFx43 *mtx, s32 segment) {
-    struct Unk02027418 *lead;
+    struct Unkov004_0216d678 *lead;
     struct DogObject *dog;
     s32 length;
     enum { func_ov004_0216da84_enum } width;
@@ -79,7 +79,7 @@ void SetLeadSegmentMtx(struct NNSG3dRS *unused, MtxFx43 *mtx, s32 segment) {
     MtxFx43 yawMtx;
     MtxFx43 rollMtx;
 
-    lead = data_027c0b64;
+    lead = (struct Unkov004_0216d678 *) data_027c0b64;
     dog = func_ov004_0216c5a8(lead->mUnk_dc);
     func_020bd064(&lead->mUnk_88, segment, &start);
     func_020bd064(&lead->mUnk_88, segment + 1, &end);

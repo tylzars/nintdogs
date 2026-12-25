@@ -73,7 +73,7 @@ void func_020bc328(struct Unk02155638 *a0, s32 a1) {
 void func_020bc2ec(struct Unk020b89fc *a0) {
     struct Unk020bc2ecB *v1;
 
-    v1 = (struct Unk020bc2ecB *) &a0->mUnk_60;
+    v1 = &a0->mUnk_60B;
     GetFieldControl(0);
     func_020b95c4(a0);
     v1->mUnk_00 = 2;
@@ -85,7 +85,7 @@ void func_020bc1c8(struct Unk020b89fc *a0) {
     struct Unk020bc2ecB *v1;
     s32 v2;
 
-    v1 = (struct Unk020bc2ecB *) &a0->mUnk_60;
+    v1 = &a0->mUnk_60B;
     GetFieldControl(0);
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
     if (IsAnyItemAwaitOrDrag() != 0) {

@@ -382,6 +382,7 @@ struct Unk0200cfc8X;
 struct Unk0200cfc8Z;
 struct Unk020b89fc;
 struct Unk020bb12c;
+struct Unk020bc2ecB;
 struct ModelObject;
 struct Unk020c93d4;
 struct Unk020ca3a8;
@@ -419,6 +420,12 @@ struct Unk020b8774B {
     /* 24 */ s32 mUnk_24;
 };
 
+struct Unk020bc2ecB {
+    /* 0 */ s16 mUnk_00;
+    /* 2 */ s16 mUnk_02;
+    /* 4 */ s16 mUnk_04;
+};
+
 struct Unk020bb12c {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s16 mUnk_04;
@@ -443,7 +450,10 @@ struct Unk020b89fc {
     /* 50 */ s16 mUnk_50;
     /* 52 */ u8 pad_52[0x2];
     /* 54 */ Vec3 mUnk_54;
-    /* 60 */ struct Unk020bb12c mUnk_60;
+    union {
+        /* 60 */ struct Unk020bb12c mUnk_60;
+        /* 60 */ struct Unk020bc2ecB mUnk_60B;
+    };
     /* 6c */ s32 mUnk_6c;
     /* 70 */ s32 mUnk_70;
     /* 74 */ u16 mUnk_74;
@@ -460,9 +470,9 @@ struct ModelObject {
     /* 30 */ Vec3 mPos;
     /* 3c */ MtxFx43 mModelMtx;
     /* 6c */ s16 mNsbcaAnimCount;
-    /* 6e */ u16 mNsbtaAnimCount;
-    /* 70 */ u16 mNsbtpAnimCount;
-    /* 72 */ u16 mNsbmaAnimCount;
+    /* 6e */ s16 mNsbtaAnimCount;
+    /* 70 */ s16 mNsbtpAnimCount;
+    /* 72 */ s16 mNsbmaAnimCount;
     /* 74 */ struct NsbcaAnim *mNsbcaAnims;
     /* 78 */ struct Unk020c93d4 *mNsbtaAnims;
     /* 7c */ struct Unk020c93d4 *mNsbtpAnims;
@@ -1049,7 +1059,10 @@ struct Unk02027f7cD {
     /* 00 */ struct Unk020d0304 mUnk_00;
     /* 0c */ u16 mUnk_0c;
     /* 0e */ u16 mUnk_0e;
-    /* 10 */ u8 mUnk_10[8];
+    union {
+        /* 10 */ u8 mUnk_10[8];
+        /* 10 */ struct Unk020d0668 mUnk_10B;
+    };
 };
 
 struct DogSaveData {

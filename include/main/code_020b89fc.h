@@ -9,8 +9,6 @@ struct Unk021555f4;
 struct Unk020b89fcU;
 struct Unk020b89fc;
 struct Unk020b8774B;
-struct Unk020bc2ecB;
-
 struct Unk020b89fcU {
     /* 0 */ s32 (*mUnk_00)(s32);
     /* 4 */ s32 (*mUnk_04)(s32);
@@ -21,12 +19,6 @@ struct Unk020b89fcU {
     /* 18 */ s32 (*mUnk_18)(s32);
     /* 1c */ s32 (*mUnk_1c)(s32);
     /* 20 */ s32 (*mUnk_20)(s32);
-};
-
-struct Unk020bc2ecB {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ s16 mUnk_04;
 };
 
 extern struct Unk020b89fcU data_02134f84;

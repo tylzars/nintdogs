@@ -12,7 +12,7 @@ void UpdateStringToyDrag(struct ItemObject *item);
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 
-struct Unk02027418;
+struct ModelObject;
 struct Unk0207d42cB;
 struct PointChain;
 
@@ -26,7 +26,7 @@ extern s32 gStringToyVelocityScale;
 extern s32 gStringToyFloorKeepScale;
 extern s32 gStringToyPointRadius;
 extern s32 gStringToyPushGain;
-extern struct Unk02027418 *data_027c0b64;
+extern struct ModelObject *data_027c0b64;
 
 void UpdateStringToyPoints(struct ItemObject *item, u8 *startPin, u8 *endPin);
 void EnterStringToyState(struct ItemObject *item);

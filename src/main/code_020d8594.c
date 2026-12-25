@@ -878,8 +878,8 @@ static inline void SetActivityResult(struct ActivityResult *result, s16 dog, s32
 
 void RunGameLoop(void) {
     s32 netPlayed;
-    struct BathFieldArgs bathArgs;
-    struct BrushingFieldArgs brushArgs;
+    struct BathOrBrushingFieldArgs bathArgs;
+    struct BathOrBrushingFieldArgs brushArgs;
     struct Unk02002e48 task;
     struct ActivityResult result;
     struct HomeFieldArgs homeArgs;
@@ -954,7 +954,7 @@ void RunGameLoop(void) {
                     SetupBathField(&bathArgs, bathDog, bathArg);
                     func_02002fc0(&bathTask, RunField);
                     func_02002e60(&bathTask, &bathArgs);
-                    bathStat = bathArgs.mStat7;
+                    bathStat = bathArgs.mRaisedStat7;
                 }
                 SetActivityResult(&result, bathDog, 4, bathStat, &homeArgs);
                 break;
@@ -975,7 +975,7 @@ void RunGameLoop(void) {
                     SetupBrushingField(&brushArgs, brushDog, brushArg);
                     func_02002fc0(&brushTask, RunField);
                     func_02002e60(&brushTask, &brushArgs);
-                    brushStat = brushArgs.mStat7;
+                    brushStat = brushArgs.mRaisedStat7;
                 }
                 SetActivityResult(&result, brushDog, 5, brushStat, &homeArgs);
                 break;
@@ -1434,7 +1434,7 @@ void SetupNetConnectField(s32 dog) {
     AddSelectedFieldDog(setup);
 }
 
-void SetupBathField(struct BathFieldArgs *args, s32 dog, s32 value10) {
+void SetupBathField(struct BathOrBrushingFieldArgs *args, s32 dog, s32 value10) {
     struct Unk02159e7cB *setup;
 
     setup = gFieldSetup;
@@ -1445,11 +1445,11 @@ void SetupBathField(struct BathFieldArgs *args, s32 dog, s32 value10) {
     AddSelectedFieldDog(setup);
     if (args) {
         args->mTag = 0x42415448;
-        args->mStat7 = 0;
+        args->mRaisedStat7 = 0;
     }
 }
 
-void SetupBrushingField(struct BrushingFieldArgs *args, s32 dog, s32 value10) {
+void SetupBrushingField(struct BathOrBrushingFieldArgs *args, s32 dog, s32 value10) {
     struct Unk02159e7cB *setup;
 
     setup = gFieldSetup;
@@ -1460,7 +1460,7 @@ void SetupBrushingField(struct BrushingFieldArgs *args, s32 dog, s32 value10) {
     AddSelectedFieldDog(setup);
     if (args) {
         args->mTag = 0x42415448;
-        args->mStat7 = 0;
+        args->mRaisedStat7 = 0;
     }
 }
 

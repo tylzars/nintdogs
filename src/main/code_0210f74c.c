@@ -50,7 +50,7 @@ void RotateHeliPrA(struct NNSG3dRS *unused, MtxFx43 *mtx) {
     MtxFx43 rotation;
 
     table = FX_SinCosTable_;
-    angle = data_027c0b64->mUnk_214->mUnk_0c >> 4 << 1;
+    angle = ((struct Unk0210fff0 *) ((struct ItemObject *) data_027c0b64)->mWork)->mUnk_0c >> 4 << 1;
     MTX_RotY43_(&rotation, table[angle], table[angle + 1]);
     ConcatMtx43(&rotation, mtx, mtx);
 }
@@ -61,7 +61,7 @@ void RotateHeliPrB(struct NNSG3dRS *unused, MtxFx43 *mtx) {
     MtxFx43 rotation;
 
     table = FX_SinCosTable_;
-    angle = data_027c0b64->mUnk_214->mUnk_0c >> 4 << 1;
+    angle = ((struct Unk0210fff0 *) ((struct ItemObject *) data_027c0b64)->mWork)->mUnk_0c >> 4 << 1;
     MTX_RotX43_(&rotation, table[angle], table[angle + 1]);
     ConcatMtx43(&rotation, mtx, mtx);
 }

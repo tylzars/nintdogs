@@ -7,7 +7,7 @@ struct Unk0207d42cB;
 struct Unk020dc008;
 struct Unk020e4538;
 struct BathOrBrushingModeWork;
-struct Unk020e4e08;
+struct BathOrBrushingFieldArgs;
 struct WalkModeWork;
 struct Unk020e85f4B;
 
@@ -21,13 +21,8 @@ struct BathOrBrushingModeWork {
     /* 10 */ void (*mUnk_10)();
     /* 14 */ void (*mUnk_14)();
     /* 18 */ s32 mNextActivity;
-    /* 1c */ struct Unk020e4e08 *mArgs;
+    /* 1c */ struct BathOrBrushingFieldArgs *mArgs;
     /* 20 */ s32 mStartStat7;
-};
-
-struct Unk020e4e08 {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ u16 mRaisedStat7;
 };
 
 struct WalkModeWork {

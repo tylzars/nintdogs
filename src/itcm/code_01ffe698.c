@@ -14,7 +14,7 @@
 const u8 gPivotElementIndices[9][4] = {{4, 5, 7, 8}, {3, 5, 6, 8}, {3, 4, 6, 7}, {1, 2, 7, 8}, {0, 2, 6, 8},
                                        {0, 1, 6, 7}, {1, 2, 4, 5}, {0, 2, 3, 5}, {0, 1, 3, 4}};
 
-static inline struct Unk02026bfcB *GetJointEntry_inline(struct Unk02026bfcB *entries, s32 index) {
+static inline struct Unk020ca148 *GetJointEntry_inline(struct Unk020ca148 *entries, s32 index) {
     return &entries[(s16) index];
 }
 
@@ -48,7 +48,7 @@ void ProcessNodeDescCommand(NNSG3dRS *renderState, u32 option) {
     s32 second;
     s32 pivotValue;
     s32 lastElement;
-    struct Unk02026bfcB *joint;
+    struct Unk020ca148 *joint;
     MtxFx43 *clipMtx;
     NNSG3dResNodeData *nodeData;
     s32 skipArg;
@@ -104,7 +104,7 @@ void ProcessNodeDescCommand(NNSG3dRS *renderState, u32 option) {
             nodeBytes = dictBytes +
                         GetDictEntryValue_inline((NNSG3dResDictEntryHeader *) (dictBytes + entriesOffset), nodeIndex);
             translation = (Vec3 *) (nodeBytes + 4);
-            if (nodeIndex != 0 && (data_027c0b64->mUnk_20 & 4) != 0) {
+            if (nodeIndex != 0 && (data_027c0b64->mModelFlags & 4) != 0) {
                 if ((((NNSG3dResNodeData *) nodeBytes)->mFlag & 1) != 0) {
                     jointResult->mFlag |= 4;
                 } else {
@@ -170,7 +170,7 @@ void ProcessNodeDescCommand(NNSG3dRS *renderState, u32 option) {
         renderState->mFuncJntMtx(renderState->mJntAnmResult);
     }
     renderState->mJntAnmResult = NULL;
-    joint = GetJointEntry_inline(data_027c0b64->mUnk_1c->mUnk_5c, renderState->mC[1]);
+    joint = GetJointEntry_inline(data_027c0b64->mModel->mUnk_5c, renderState->mC[1]);
     if (joint->mUnk_08 != NULL) {
         clipMtx = &gJointMtxPacket[0].mMtx;
         NNS_G3dGeFlushBuffer();
@@ -195,7 +195,7 @@ void ProcessNodeDescCommand(NNSG3dRS *renderState, u32 option) {
 
 #pragma define_section DTCM ".dtcm" abs32 RWX
 #pragma section DTCM begin
-struct Unk02027418 *data_027c0b64 = NULL;
+struct ModelObject *data_027c0b64 = NULL;
 struct JointMtxPacket gJointMtxPacket[1] = {
     {0x1b171012, 1, 2, {0x1000, 0, 0, 0, 0x1000, 0, 0, 0, 0x1000, 0, 0, 0}, {0x1000, 0x1000, 0x1000}},
 };

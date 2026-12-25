@@ -61,50 +61,54 @@ u16 gDogSelectDog2Cells[4] = {2, 5, 9, 0xffff};
 u16 gDogSelectDog0Cells[4] = {0, 3, 7, 0xffff};
 u16 gDogSelectDog1Cells[4] = {1, 4, 8, 0xffff};
 
+static inline struct CellLayer *SetupKeepLayers_inline(struct CellLayer *layers, s32 layer) {
+    return &layers[layer];
+}
+
 void SetupKeepLayers(s32 archiveId, struct Console *console) {
-    NNSG2dBinaryFileHeader *rects;
+    void *rects;
     NNSG2dBinaryFileHeader *cellLayout;
     void *nceData;
     NNSG2dBinaryFileHeader *paletteFile;
-    struct Unk02102340Z *subRectsLayer;
-    struct Unk02102340Z *subPaletteLayer;
-    struct Unk02102340Z *mainRectsLayer;
-    struct Unk02102340Z *mainPaletteLayer;
+    struct CellLayer *subRectsLayer;
+    struct CellLayer *subPaletteLayer;
+    struct CellLayer *mainRectsLayer;
+    struct CellLayer *mainPaletteLayer;
 
     rects = FindConsoleFile(archiveId, "/keep.bnbl");
     cellLayout = FindConsoleFile(archiveId, "/keep.bncl");
     nceData = FindConsoleFile(archiveId, "/keep.nce.bncd");
     paletteFile = FindConsoleFile(archiveId, "/keep.NCLR");
-    subRectsLayer = (struct Unk02102340Z *) &((struct Unk020edfdc *) &gConsole->mLayers)->mUnk_7bc;
+    subRectsLayer = SetupKeepLayers_inline(gConsole->mLayers, 3);
     if (rects == NULL) {
-        subRectsLayer->mUnk_04 = NULL;
+        subRectsLayer->mRects = NULL;
     } else {
-        subRectsLayer->mUnk_04 = rects;
+        subRectsLayer->mRects = rects;
     }
     SetLayerCellLayout(3, cellLayout);
-    subPaletteLayer = (struct Unk02102340Z *) &((struct Unk020edfdc *) &gConsole->mLayers)->mUnk_7bc;
+    subPaletteLayer = SetupKeepLayers_inline(gConsole->mLayers, 3);
     if (paletteFile == NULL) {
-        subPaletteLayer->mUnk_10 = NULL;
-        subPaletteLayer->mUnk_00 = FALSE;
+        subPaletteLayer->mPalette = NULL;
+        subPaletteLayer->mTransferPending = FALSE;
     } else {
-        subPaletteLayer->mUnk_10 = func_02006b68(paletteFile)->mRawData;
-        subPaletteLayer->mUnk_00 = TRUE;
+        subPaletteLayer->mPalette = func_02006b68(paletteFile)->mRawData;
+        subPaletteLayer->mTransferPending = TRUE;
     }
     SetLayerNceData(3, nceData);
-    mainRectsLayer = (struct Unk02102340Z *) &((struct Unk020edfdc *) &gConsole->mLayers)->mUnk_294;
+    mainRectsLayer = SetupKeepLayers_inline(gConsole->mLayers, 1);
     if (rects == NULL) {
-        mainRectsLayer->mUnk_04 = NULL;
+        mainRectsLayer->mRects = NULL;
     } else {
-        mainRectsLayer->mUnk_04 = rects;
+        mainRectsLayer->mRects = rects;
     }
     SetLayerCellLayout(1, cellLayout);
-    mainPaletteLayer = (struct Unk02102340Z *) &((struct Unk020edfdc *) &gConsole->mLayers)->mUnk_294;
+    mainPaletteLayer = SetupKeepLayers_inline(gConsole->mLayers, 1);
     if (paletteFile == NULL) {
-        mainPaletteLayer->mUnk_10 = NULL;
-        mainPaletteLayer->mUnk_00 = FALSE;
+        mainPaletteLayer->mPalette = NULL;
+        mainPaletteLayer->mTransferPending = FALSE;
     } else {
-        mainPaletteLayer->mUnk_10 = func_02006b68(paletteFile)->mRawData;
-        mainPaletteLayer->mUnk_00 = TRUE;
+        mainPaletteLayer->mPalette = func_02006b68(paletteFile)->mRawData;
+        mainPaletteLayer->mTransferPending = TRUE;
     }
     SetLayerNceData(1, nceData);
 }
@@ -389,13 +393,9 @@ void InitDogSelectScene(struct DogSelectScene *scene) {
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 3;
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
     LoadConsoleSubBg(0xf, "/ht_dogSelect_bg_00.NCLR", "/ht_dogSelect_bg_00.NCGR", "", "/ht_dogSelect_bg_00.NSCR");
-    i = 0;
-    button = scene->mDogButtons;
-    do {
+    for (i = 0, button = scene->mDogButtons; i < 3; i++, button++) {
         InitButton(button, 2, (u16) i, 1, 0, 1, 0, 0, 0, 0xa, 0xa);
-        i++;
-        button++;
-    } while (i < 3);
+    }
     startX0 = GetCellLayoutX(2, 3) + 0x80;
     startX1 = GetCellLayoutX(2, 4) - 0x80;
     startX2 = GetCellLayoutX(2, 5) + 0x80;
@@ -690,16 +690,11 @@ void RefreshAccessoryRow(struct AccessoryListScene *list, s32 itemId) {
     PrintAccessoryRow(list, &cells, item);
     SetCellImage(2, rowSlot + gWearButtonCells[list->mButtonDog], GetCellImage(2, 0x28));
     SetCellVisible(2, (u16) (rowSlot + gWornMarkCells[list->mButtonDog]), FALSE);
-    dogColumn = 0;
-    if (list->mDogCount <= 0) {
-        return;
-    }
-    do {
+    for (dogColumn = 0; dogColumn < list->mDogCount; dogColumn++) {
         if (item->mId != list->mWornItemIds[func_0209a094(dogColumn)]) {
             SetCellImage(2, rowSlot + gWearButtonCells[dogColumn], GetCellImage(2, 0x28));
         }
-        dogColumn++;
-    } while (dogColumn < list->mDogCount);
+    }
 }
 
 BOOL TryToggleDogAccessory(struct AccessoryListScene *list, s32 row) {

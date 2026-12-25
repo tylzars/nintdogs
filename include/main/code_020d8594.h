@@ -38,24 +38,17 @@ void SetupWalkField(s32 dog);
 
 #include "main/code_020e11cc.h"
 
-struct BrushingFieldArgs;
-struct BathFieldArgs;
+struct BathOrBrushingFieldArgs;
 struct NetFieldArgs;
 struct DogSelectArgs;
 struct HomeFieldArgs;
 struct ActivityResult;
 struct CompeFieldArgs;
 struct Unk02159e7cB;
-struct BrushingFieldArgs {
+struct BathOrBrushingFieldArgs {
     /* 0 */ s32 mTag;
-    /* 4 */ s16 mStat7;
+    /* 4 */ s16 mRaisedStat7;
     /* 6 */ u8 pad_06[0x2];
-};
-
-struct BathFieldArgs {
-    /* 00 */ s32 mTag;
-    /* 04 */ s16 mStat7;
-    /* 06 */ u8 pad_06[0x2];
 };
 
 struct NetFieldArgs {
@@ -90,8 +83,8 @@ struct ActivityResult {
 };
 
 void SetupEventDogField(s32 eventKind, s32 dog);
-void SetupBrushingField(struct BrushingFieldArgs *args, s32 dog, s32 value10);
-void SetupBathField(struct BathFieldArgs *args, s32 dog, s32 value10);
+void SetupBrushingField(struct BathOrBrushingFieldArgs *args, s32 dog, s32 value10);
+void SetupBathField(struct BathOrBrushingFieldArgs *args, s32 dog, s32 value10);
 void SetupNetConnectField(s32 dog);
 void SetupNetItemField(s32 dog);
 struct NetFieldArgs *InitNetFieldArgs(struct NetFieldArgs *args);
