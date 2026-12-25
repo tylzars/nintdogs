@@ -10,148 +10,152 @@
 #include "fixed_divide_and_square_root.h"
 #include "itcm/code_01ff8058.h"
 
-void func_ov003_02165cb0(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0;
-    func_02026b9c(a0);
-    func_02025538(a0);
+void EnterDogState777(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0;
+    func_02026b9c(dog);
+    func_02025538(dog);
 }
 
-void func_ov003_02165c70(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x11;
-    a0->mLookMode = 7;
-    a0->mSwingKind = 1;
-    SetDogWalkMotion(a0);
-    func_02025640(a0);
+void EnterDogState778(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x11;
+    dog->mLookMode = 7;
+    dog->mSwingKind = 1;
+    SetDogWalkMotion(dog);
+    func_02025640(dog);
 }
 
-void func_ov003_02165c30(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x10;
-    a0->mLookMode = 5;
-    a0->mWinkKind = 2;
-    func_02026628(a0);
-    func_02025640(a0);
+void EnterDogState779(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x10;
+    dog->mLookMode = 5;
+    dog->mWinkKind = 2;
+    func_02026628(dog);
+    func_02025640(dog);
 }
 
-void func_ov003_02165bf0(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x12;
-    a0->mLookMode = 7;
-    a0->mSwingKind = 1;
-    SetDogTrotMotion(a0);
-    func_02025640(a0);
+void EnterDogState780(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x12;
+    dog->mLookMode = 7;
+    dog->mSwingKind = 1;
+    SetDogTrotMotion(dog);
+    func_02025640(dog);
 }
 
-void func_ov003_02165bb0(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x13;
-    a0->mLookMode = 7;
-    a0->mSwingKind = 1;
-    SetDogRunAMotion(a0);
-    func_02025640(a0);
+void EnterDogState781(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x13;
+    dog->mLookMode = 7;
+    dog->mSwingKind = 1;
+    SetDogRunAMotion(dog);
+    func_02025640(dog);
 }
 
-void func_ov003_02165b6c(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = GetDogRunAnim(a0);
-    a0->mLookMode = 7;
-    a0->mSwingKind = 1;
-    SetDogSpeedClassMotion(a0);
-    func_02025640(a0);
+void EnterDogState782(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = GetDogRunAnim(dog);
+    dog->mLookMode = 7;
+    dog->mSwingKind = 1;
+    SetDogSpeedClassMotion(dog);
+    func_02025640(dog);
 }
 
-void func_ov003_02165a78(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+void EnterDogState783(struct DogObject *dog) {
+    s32 x;
+    s32 z;
+    s32 fieldRadius;
+    s32 scale;
+    s32 targetX;
+    s32 targetZ;
 
-    a0->mNextAnimIds[0] = 0x11;
-    a0->mLookMode = 5;
-    a0->mSwingKind = 1;
-    SetDogWalkMotion(a0);
-    func_02025538(a0);
-    GetDogViewSpot(a0, &a0->mMoveTargetPos, 0);
-    v2 = a0->mMoveTargetPos.z;
-    v1 = a0->mMoveTargetPos.x;
-    v3 = gField->mUnk_0c;
-    v4 = DivideUnlessZero(v3 - 0x18000, FX_Sqrt(MUL_FIXED12_ROUNDED(v1, v1) + MUL_FIXED12_ROUNDED(v2, v2)));
-    v5 = a0->mMoveTargetPos.x;
-    a0->mMoveTargetPos.x = MUL_FIXED12_ROUNDED(v4, v5);
-    v6 = a0->mMoveTargetPos.z;
-    a0->mMoveTargetPos.z = MUL_FIXED12_ROUNDED(v4, v6);
-    RemoveDogFromFrontRow(a0);
+    dog->mNextAnimIds[0] = 0x11;
+    dog->mLookMode = 5;
+    dog->mSwingKind = 1;
+    SetDogWalkMotion(dog);
+    func_02025538(dog);
+    GetDogViewSpot(dog, &dog->mMoveTargetPos, NULL);
+    z = dog->mMoveTargetPos.z;
+    x = dog->mMoveTargetPos.x;
+    fieldRadius = gField->mUnk_0c;
+    scale = DivideUnlessZero(fieldRadius - DOG_FIELD_EDGE_MARGIN,
+                             FX_Sqrt(MUL_FIXED12_ROUNDED(x, x) + MUL_FIXED12_ROUNDED(z, z)));
+    targetX = dog->mMoveTargetPos.x;
+    dog->mMoveTargetPos.x = MUL_FIXED12_ROUNDED(scale, targetX);
+    targetZ = dog->mMoveTargetPos.z;
+    dog->mMoveTargetPos.z = MUL_FIXED12_ROUNDED(scale, targetZ);
+    RemoveDogFromFrontRow(dog);
 }
 
-void func_ov003_02165984(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+void EnterDogState784(struct DogObject *dog) {
+    s32 x;
+    s32 z;
+    s32 fieldRadius;
+    s32 scale;
+    s32 targetX;
+    s32 targetZ;
 
-    a0->mNextAnimIds[0] = 0x10;
-    a0->mLookMode = 5;
-    a0->mWinkKind = 2;
-    func_02026628(a0);
-    func_02025538(a0);
-    GetDogViewSpot(a0, &a0->mMoveTargetPos, 0);
-    v2 = a0->mMoveTargetPos.z;
-    v1 = a0->mMoveTargetPos.x;
-    v3 = gField->mUnk_0c;
-    v4 = DivideUnlessZero(v3 - 0x18000, FX_Sqrt(MUL_FIXED12_ROUNDED(v1, v1) + MUL_FIXED12_ROUNDED(v2, v2)));
-    v5 = a0->mMoveTargetPos.x;
-    a0->mMoveTargetPos.x = MUL_FIXED12_ROUNDED(v4, v5);
-    v6 = a0->mMoveTargetPos.z;
-    a0->mMoveTargetPos.z = MUL_FIXED12_ROUNDED(v4, v6);
-    RemoveDogFromFrontRow(a0);
+    dog->mNextAnimIds[0] = 0x10;
+    dog->mLookMode = 5;
+    dog->mWinkKind = 2;
+    func_02026628(dog);
+    func_02025538(dog);
+    GetDogViewSpot(dog, &dog->mMoveTargetPos, NULL);
+    z = dog->mMoveTargetPos.z;
+    x = dog->mMoveTargetPos.x;
+    fieldRadius = gField->mUnk_0c;
+    scale = DivideUnlessZero(fieldRadius - DOG_FIELD_EDGE_MARGIN,
+                             FX_Sqrt(MUL_FIXED12_ROUNDED(x, x) + MUL_FIXED12_ROUNDED(z, z)));
+    targetX = dog->mMoveTargetPos.x;
+    dog->mMoveTargetPos.x = MUL_FIXED12_ROUNDED(scale, targetX);
+    targetZ = dog->mMoveTargetPos.z;
+    dog->mMoveTargetPos.z = MUL_FIXED12_ROUNDED(scale, targetZ);
+    RemoveDogFromFrontRow(dog);
 }
 
-void func_ov003_02165890(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+void EnterDogState785(struct DogObject *dog) {
+    s32 x;
+    s32 z;
+    s32 fieldRadius;
+    s32 scale;
+    s32 targetX;
+    s32 targetZ;
 
-    a0->mNextAnimIds[0] = 0x12;
-    a0->mLookMode = 5;
-    a0->mSwingKind = 1;
-    SetDogTrotMotion(a0);
-    func_02025538(a0);
-    GetDogViewSpot(a0, &a0->mMoveTargetPos, 0);
-    v2 = a0->mMoveTargetPos.z;
-    v1 = a0->mMoveTargetPos.x;
-    v3 = gField->mUnk_0c;
-    v4 = DivideUnlessZero(v3 - 0x18000, FX_Sqrt(MUL_FIXED12_ROUNDED(v1, v1) + MUL_FIXED12_ROUNDED(v2, v2)));
-    v5 = a0->mMoveTargetPos.x;
-    a0->mMoveTargetPos.x = MUL_FIXED12_ROUNDED(v4, v5);
-    v6 = a0->mMoveTargetPos.z;
-    a0->mMoveTargetPos.z = MUL_FIXED12_ROUNDED(v4, v6);
-    RemoveDogFromFrontRow(a0);
+    dog->mNextAnimIds[0] = 0x12;
+    dog->mLookMode = 5;
+    dog->mSwingKind = 1;
+    SetDogTrotMotion(dog);
+    func_02025538(dog);
+    GetDogViewSpot(dog, &dog->mMoveTargetPos, NULL);
+    z = dog->mMoveTargetPos.z;
+    x = dog->mMoveTargetPos.x;
+    fieldRadius = gField->mUnk_0c;
+    scale = DivideUnlessZero(fieldRadius - DOG_FIELD_EDGE_MARGIN,
+                             FX_Sqrt(MUL_FIXED12_ROUNDED(x, x) + MUL_FIXED12_ROUNDED(z, z)));
+    targetX = dog->mMoveTargetPos.x;
+    dog->mMoveTargetPos.x = MUL_FIXED12_ROUNDED(scale, targetX);
+    targetZ = dog->mMoveTargetPos.z;
+    dog->mMoveTargetPos.z = MUL_FIXED12_ROUNDED(scale, targetZ);
+    RemoveDogFromFrontRow(dog);
 }
 
-void func_ov003_0216579c(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+void EnterDogState786(struct DogObject *dog) {
+    s32 x;
+    s32 z;
+    s32 fieldRadius;
+    s32 scale;
+    s32 targetX;
+    s32 targetZ;
 
-    a0->mNextAnimIds[0] = 0x13;
-    a0->mLookMode = 5;
-    a0->mSwingKind = 1;
-    SetDogRunAMotion(a0);
-    func_02025538(a0);
-    GetDogViewSpot(a0, &a0->mMoveTargetPos, 0);
-    v2 = a0->mMoveTargetPos.z;
-    v1 = a0->mMoveTargetPos.x;
-    v3 = gField->mUnk_0c;
-    v4 = DivideUnlessZero(v3 - 0x18000, FX_Sqrt(MUL_FIXED12_ROUNDED(v1, v1) + MUL_FIXED12_ROUNDED(v2, v2)));
-    v5 = a0->mMoveTargetPos.x;
-    a0->mMoveTargetPos.x = MUL_FIXED12_ROUNDED(v4, v5);
-    v6 = a0->mMoveTargetPos.z;
-    a0->mMoveTargetPos.z = MUL_FIXED12_ROUNDED(v4, v6);
-    RemoveDogFromFrontRow(a0);
+    dog->mNextAnimIds[0] = 0x13;
+    dog->mLookMode = 5;
+    dog->mSwingKind = 1;
+    SetDogRunAMotion(dog);
+    func_02025538(dog);
+    GetDogViewSpot(dog, &dog->mMoveTargetPos, NULL);
+    z = dog->mMoveTargetPos.z;
+    x = dog->mMoveTargetPos.x;
+    fieldRadius = gField->mUnk_0c;
+    scale = DivideUnlessZero(fieldRadius - DOG_FIELD_EDGE_MARGIN,
+                             FX_Sqrt(MUL_FIXED12_ROUNDED(x, x) + MUL_FIXED12_ROUNDED(z, z)));
+    targetX = dog->mMoveTargetPos.x;
+    dog->mMoveTargetPos.x = MUL_FIXED12_ROUNDED(scale, targetX);
+    targetZ = dog->mMoveTargetPos.z;
+    dog->mMoveTargetPos.z = MUL_FIXED12_ROUNDED(scale, targetZ);
+    RemoveDogFromFrontRow(dog);
 }
