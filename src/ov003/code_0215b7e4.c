@@ -1,7 +1,7 @@
 #include "ov003/code_0215b7e4.h"
 #include "main/code_02111ea4.h"
 
-void EnterDogState294(struct DogObject *dog) {
+void EnterDogTurningLessonNotYetDown(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x4f;
     dog->mNextAnimIds[1] = 0x43;
     dog->mWinkKind = 4;
@@ -11,7 +11,7 @@ void EnterDogState294(struct DogObject *dog) {
     StartDogOverheadEffect_inline(dog);
 }
 
-void EnterDogState295(struct DogObject *dog) {
+void EnterDogTurningLessonNotYetLieLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x1ea;
     dog->mWinkKind = 4;
     SetDogSlowTurnMotion(dog);
@@ -20,7 +20,7 @@ void EnterDogState295(struct DogObject *dog) {
     StartDogOverheadEffect_inline(dog);
 }
 
-void EnterDogState296(struct DogObject *dog) {
+void EnterDogTurningLessonNotYetLieRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x1eb;
     dog->mWinkKind = 4;
     SetDogSlowTurnMotion(dog);
@@ -29,7 +29,7 @@ void EnterDogState296(struct DogObject *dog) {
     StartDogOverheadEffect_inline(dog);
 }
 
-void EnterDogState297(struct DogObject *dog) {
+void EnterDogTurningLessonNotYetBellyUpLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x1ec;
     dog->mWinkKind = 4;
     SetDogSlowTurnMotion(dog);
@@ -38,7 +38,7 @@ void EnterDogState297(struct DogObject *dog) {
     StartDogOverheadEffect_inline(dog);
 }
 
-void EnterDogState298(struct DogObject *dog) {
+void EnterDogTurningLessonNotYetBellyUpRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x1ed;
     dog->mWinkKind = 4;
     SetDogSlowTurnMotion(dog);
@@ -47,7 +47,7 @@ void EnterDogState298(struct DogObject *dog) {
     StartDogOverheadEffect_inline(dog);
 }
 
-void EnterDogState299(struct DogObject *dog) {
+void EnterDogTurningLessonFailedStand(struct DogObject *dog) {
     dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1ee;
     dog->mWinkKind = 2;
     SetDogSlowTurnMotion(dog);
@@ -56,7 +56,7 @@ void EnterDogState299(struct DogObject *dog) {
     StartDogSurroundEffect_inline(dog);
 }
 
-void EnterDogState300(struct DogObject *dog) {
+void EnterDogTurningLessonFailedStandA(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x19;
     dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + 0x49;
     dog->mWinkKind = 2;

@@ -2,19 +2,19 @@
 
 struct DogObject;
 
-void EnterDogState317(struct DogObject *dog);
-void EnterDogState318(struct DogObject *dog);
-void EnterDogState319(struct DogObject *dog);
-void EnterDogState320(struct DogObject *dog);
-void EnterDogState321(struct DogObject *dog);
-void EnterDogState322(struct DogObject *dog);
-void EnterDogState323(struct DogObject *dog);
-void EnterDogState324(struct DogObject *dog);
-void EnterDogState325(struct DogObject *dog);
-void EnterDogState326(struct DogObject *dog);
-void EnterDogState327(struct DogObject *dog);
-void EnterDogState328(struct DogObject *dog);
-void EnterDogState329(struct DogObject *dog);
-void EnterDogState330(struct DogObject *dog);
-void EnterDogState331(struct DogObject *dog);
-void EnterDogState332(struct DogObject *dog);
+void EnterDogHeadShakeStand(struct DogObject *dog);
+void EnterDogHeadShakeStandA(struct DogObject *dog);
+void EnterDogHeadShakeStandBToStand(struct DogObject *dog);
+void EnterDogHeadShakeSit(struct DogObject *dog);
+void EnterDogHeadShakeDown(struct DogObject *dog);
+void EnterDogHeadShakeLieLeft(struct DogObject *dog);
+void EnterDogHeadShakeLieRight(struct DogObject *dog);
+void EnterDogHeadShakeBellyUpLeft(struct DogObject *dog);
+void EnterDogHeadShakeBellyUpRight(struct DogObject *dog);
+void EnterDogFungOrUpStand(struct DogObject *dog);
+void EnterDogFungOrUpStandA(struct DogObject *dog);
+void EnterDogFungOrUpStandBToStand(struct DogObject *dog);
+void EnterDogFungOrUpSit(struct DogObject *dog);
+void EnterDogFungOrUpDown(struct DogObject *dog);
+void EnterDogFungOrUpLieLeft(struct DogObject *dog);
+void EnterDogFungOrUpLieRight(struct DogObject *dog);

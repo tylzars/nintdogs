@@ -10,83 +10,83 @@
 #include "main/code_020dc7dc.h"
 #include "code_020748c0.h"
 
-void UpdateDogState389(struct DogObject *dog) {
+void UpdateDogGiveLeftPawStand(struct DogObject *dog) {
     UpdateDogTrickState(dog, 0, 0xa, 1, 0x1f7, 1, 0, 0x16, 0x1a4, 0x1a6);
 }
 
-void UpdateDogState390(struct DogObject *dog) {
+void UpdateDogGiveLeftPawStandA(struct DogObject *dog) {
     UpdateDogTrickState(dog, 1, 0x11, 1, 0x17, 1, 0, 0x16, 0x1ac, 0x1ae);
 }
 
-void UpdateDogState391(struct DogObject *dog) {
+void UpdateDogGiveLeftPawStandBToStand(struct DogObject *dog) {
     UpdateDogState563(dog);
 }
 
-void UpdateDogState392(struct DogObject *dog) {
+void UpdateDogGiveLeftPawSit(struct DogObject *dog) {
     UpdateDogTrickState(dog, 3, 0xb, 1, 0x17, 1, 0, 0x16, 0x1b8, 0x1ba);
 }
 
-void UpdateDogState393(struct DogObject *dog) {
+void UpdateDogGiveLeftPawDown(struct DogObject *dog) {
     UpdateDogTrickState(dog, 4, 0xc, 1, 0x17, 1, 0, 0x16, 0x1c9, 0x1cb);
 }
 
-void UpdateDogState394(struct DogObject *dog) {
+void UpdateDogGiveLeftPawLieLeft(struct DogObject *dog) {
     UpdateDogTrickState(dog, 5, 0xd, 1, 0x57, 1, 0, 0x25, 0x7f, 0x81);
 }
 
-void UpdateDogState395(struct DogObject *dog) {
+void UpdateDogGiveLeftPawLieRight(struct DogObject *dog) {
     UpdateDogTrickState(dog, 6, 0xe, 1, 0x27, 1, 0, 0x25, 0x7f, 0x81);
 }
 
-void UpdateDogState396(struct DogObject *dog) {
+void UpdateDogGiveLeftPawBellyUpLeft(struct DogObject *dog) {
     UpdateDogTrickState(dog, 7, 0xf, 1, 0x77, 1, 0, 0x29, 0x1d9, 0x1dd);
 }
 
-void UpdateDogState397(struct DogObject *dog) {
+void UpdateDogGiveLeftPawBellyUpRight(struct DogObject *dog) {
     UpdateDogTrickState(dog, 8, 0x10, 1, 0x77, 1, 0, 0x29, 0x1db, 0x1df);
 }
 
-void UpdateDogState398(struct DogObject *dog) {
+void UpdateDogGiveRightPawStand(struct DogObject *dog) {
     UpdateDogTrickState(dog, 0, 0xa, 2, 0x1ef, 1, 1, 0x16, 0x1a5, 0x1a7);
 }
 
-void UpdateDogState399(struct DogObject *dog) {
+void UpdateDogGiveRightPawStandA(struct DogObject *dog) {
     UpdateDogTrickState(dog, 1, 0x11, 2, 0xf, 1, 1, 0x16, 0x1ad, 0x1af);
 }
 
-void UpdateDogState400(struct DogObject *dog) {
+void UpdateDogGiveRightPawStandBToStand(struct DogObject *dog) {
     UpdateDogState563(dog);
 }
 
-void UpdateDogState401(struct DogObject *dog) {
+void UpdateDogGiveRightPawSit(struct DogObject *dog) {
     UpdateDogTrickState(dog, 3, 0xb, 2, 0xf, 1, 1, 0x16, 0x1b9, 0x1bb);
 }
 
-void UpdateDogState402(struct DogObject *dog) {
+void UpdateDogGiveRightPawDown(struct DogObject *dog) {
     UpdateDogTrickState(dog, 4, 0xc, 2, 0xf, 1, 1, 0x16, 0x1ca, 0x1cc);
 }
 
-void UpdateDogState403(struct DogObject *dog) {
+void UpdateDogGiveRightPawLieLeft(struct DogObject *dog) {
     UpdateDogTrickState(dog, 5, 0xd, 1, 0x47, 1, 1, 0x25, 0x7e, 0x80);
 }
 
-void UpdateDogState404(struct DogObject *dog) {
+void UpdateDogGiveRightPawLieRight(struct DogObject *dog) {
     UpdateDogTrickState(dog, 6, 0xe, 1, 0x2f, 1, 1, 0x25, 0x7e, 0x7e);
 }
 
-void UpdateDogState405(struct DogObject *dog) {
+void UpdateDogGiveRightPawBellyUpLeft(struct DogObject *dog) {
     UpdateDogTrickState(dog, 7, 0xf, 2, 0x6f, 1, 1, 0x29, 0x1da, 0x1de);
 }
 
-void UpdateDogState406(struct DogObject *dog) {
+void UpdateDogGiveRightPawBellyUpRight(struct DogObject *dog) {
     UpdateDogTrickState(dog, 8, 0x10, 2, 0x6f, 1, 1, 0x29, 0x1dc, 0x1e0);
 }
 
-void UpdateDogState407(struct DogObject *dog) {
+void UpdateDogGiveLeftPawSitC(struct DogObject *dog) {
     UpdateDogTrickState(dog, 3, 0xb, 3, 0x15, 4, 0, 0x21, 0x1be, 0x1c0);
 }
 
-void UpdateDogState408(struct DogObject *dog) {
+void UpdateDogGiveRightPawSitC(struct DogObject *dog) {
     UpdateDogTrickState(dog, 3, 0xb, 4, 0xb, 4, 1, 0x21, 0x1bf, 0x1c1);
 }
 
@@ -161,7 +161,7 @@ void UpdateDogSideHoldBelowNeck(struct DogObject *dog, s32 pose, s32 side) {
     }
 }
 
-void UpdateDogState410And419(struct DogObject *dog, s32 side) {
+void UpdateDogPawHeldStandA(struct DogObject *dog, s32 side) {
     s32 yAxisY;
     s32 yAxisZ;
     s32 scale;

@@ -11720,7 +11720,7 @@ BOOL TryStartDogSideTouchState(struct DogObject *dog) {
     return FALSE;
 }
 
-BOOL SetDogState272(struct DogObject *dog, s32 stateBase) {
+BOOL SetDogEatFromTouchState(struct DogObject *dog, s32 stateBase) {
     dog->mState = stateBase + 0x110;
     return TRUE;
 }

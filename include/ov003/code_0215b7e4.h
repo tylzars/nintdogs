@@ -9,13 +9,13 @@ struct DogEmitterPos {
     /* c */ s32 pad_0c[1];
 };
 
-void EnterDogState294(struct DogObject *dog);
-void EnterDogState295(struct DogObject *dog);
-void EnterDogState296(struct DogObject *dog);
-void EnterDogState297(struct DogObject *dog);
-void EnterDogState298(struct DogObject *dog);
-void EnterDogState299(struct DogObject *dog);
-void EnterDogState300(struct DogObject *dog);
+void EnterDogTurningLessonNotYetDown(struct DogObject *dog);
+void EnterDogTurningLessonNotYetLieLeft(struct DogObject *dog);
+void EnterDogTurningLessonNotYetLieRight(struct DogObject *dog);
+void EnterDogTurningLessonNotYetBellyUpLeft(struct DogObject *dog);
+void EnterDogTurningLessonNotYetBellyUpRight(struct DogObject *dog);
+void EnterDogTurningLessonFailedStand(struct DogObject *dog);
+void EnterDogTurningLessonFailedStandA(struct DogObject *dog);
 
 static inline void StartDogOverheadEffect_inline(struct DogObject *dog) {
     s32 scale;

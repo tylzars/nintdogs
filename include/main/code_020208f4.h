@@ -838,7 +838,7 @@ BOOL TryStartDogTouchState(struct DogObject *dog, s32 stateBase, s32 pressMask, 
 BOOL TryStartDogCondition2State(struct DogObject *dog, s32 stateBase);
 BOOL TryStartDogBodyTouchState(struct DogObject *dog);
 BOOL TryStartDogSideTouchState(struct DogObject *dog);
-BOOL SetDogState272(struct DogObject *dog, s32 stateBase);
+BOOL SetDogEatFromTouchState(struct DogObject *dog, s32 stateBase);
 BOOL DoesDogAcceptAction(struct DogObject *dog, s32 action, s32 actionArg);
 void ClearDogAction(struct DogObject *dog);
 void RequestDelayedDogAction(struct DogObject *dog, s32 action, s32 actionArg, s32 delay);

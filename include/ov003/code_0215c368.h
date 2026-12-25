@@ -2,16 +2,16 @@
 
 struct DogObject;
 
-void EnterDogState281(struct DogObject *dog);
-void EnterDogState282(struct DogObject *dog);
-void EnterDogState283(struct DogObject *dog);
-void EnterDogState284(struct DogObject *dog);
-void EnterDogState285(struct DogObject *dog);
-void EnterDogState286(struct DogObject *dog);
-void EnterDogState287(struct DogObject *dog);
-void EnterDogState288(struct DogObject *dog);
-void EnterDogState289(struct DogObject *dog);
-void EnterDogState290(struct DogObject *dog);
-void EnterDogState291(struct DogObject *dog);
-void EnterDogState292(struct DogObject *dog);
-void EnterDogState293(struct DogObject *dog);
+void EnterDogTurningLessonLearnedStand(struct DogObject *dog);
+void EnterDogTurningLessonLearnedStandA(struct DogObject *dog);
+void EnterDogTurningLessonLearnedStandB(struct DogObject *dog);
+void EnterDogTurningLessonLearnedSit(struct DogObject *dog);
+void EnterDogTurningLessonLearnedDown(struct DogObject *dog);
+void EnterDogTurningLessonLearnedLieLeft(struct DogObject *dog);
+void EnterDogTurningLessonLearnedLieRight(struct DogObject *dog);
+void EnterDogTurningLessonLearnedBellyUpLeft(struct DogObject *dog);
+void EnterDogTurningLessonLearnedBellyUpRight(struct DogObject *dog);
+void EnterDogTurningLessonNotYetStand(struct DogObject *dog);
+void EnterDogTurningLessonNotYetStandA(struct DogObject *dog);
+void EnterDogTurningLessonNotYetStandB(struct DogObject *dog);
+void EnterDogTurningLessonNotYetSit(struct DogObject *dog);

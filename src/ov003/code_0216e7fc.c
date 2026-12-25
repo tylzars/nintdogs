@@ -3,7 +3,7 @@
 #include "ov003/code_02172200.h"
 #include "ov003/code_0218c400.h"
 
-void UpdateDogState304(struct DogObject *dog) {
+void UpdateDogTurningLessonFailedLieLeft(struct DogObject *dog) {
     u32 entryId;
 
     if (!UpdateDogPoseAnim(dog, 0, 0x1f2, 0x1f3, 0x1fe, 0x1ff, 0x64)) {
@@ -17,7 +17,7 @@ void UpdateDogState304(struct DogObject *dog) {
     SetDogPoseEndState(dog, 5);
 }
 
-void UpdateDogState305(struct DogObject *dog) {
+void UpdateDogTurningLessonFailedLieRight(struct DogObject *dog) {
     u32 entryId;
 
     if (!UpdateDogPoseAnim(dog, 0, 0x1f4, 0x1f5, 0x200, 0x201, 0x64)) {
@@ -31,7 +31,7 @@ void UpdateDogState305(struct DogObject *dog) {
     SetDogPoseEndState(dog, 6);
 }
 
-void UpdateDogState306(struct DogObject *dog) {
+void UpdateDogTurningLessonFailedBellyUpLeft(struct DogObject *dog) {
     u32 entryId;
 
     if (!UpdateDogPoseAnim(dog, 0, 0x1f6, 0x1f7, 0x202, 0x203, 0x64)) {
@@ -45,7 +45,7 @@ void UpdateDogState306(struct DogObject *dog) {
     SetDogPoseEndState(dog, 7);
 }
 
-void UpdateDogState307(struct DogObject *dog) {
+void UpdateDogTurningLessonFailedBellyUpRight(struct DogObject *dog) {
     u32 entryId;
 
     if (!UpdateDogPoseAnim(dog, 0, 0x1f8, 0x1f9, 0x204, 0x205, 0x64)) {
@@ -59,7 +59,7 @@ void UpdateDogState307(struct DogObject *dog) {
     SetDogPoseEndState(dog, 8);
 }
 
-void UpdateDogState308(struct DogObject *dog) {
+void UpdateDogTurningLessonOtherTrickStand(struct DogObject *dog) {
     struct Trick *record;
 
     if (!UpdateDogPoseAnim(dog, 0, 0x1ee, 0x1ef, 0x1fa, 0x1fb, 0xa)) {
@@ -73,7 +73,7 @@ void UpdateDogState308(struct DogObject *dog) {
     SetDogAction(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
 }
 
-void UpdateDogState309(struct DogObject *dog) {
+void UpdateDogTurningLessonOtherTrickStandA(struct DogObject *dog) {
     struct Trick *record;
 
     if (!UpdateDogPoseAnim(dog, 1, 0x49, 0x4a, 0x4b, 0x4c, 0xa)) {
@@ -87,7 +87,7 @@ void UpdateDogState309(struct DogObject *dog) {
     SetDogAction(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
 }
 
-void UpdateDogState310(struct DogObject *dog) {
+void UpdateDogTurningLessonOtherTrickStandB(struct DogObject *dog) {
     struct Trick *record;
 
     if (!UpdateDogPoseAnim(dog, 1, 0x49, 0x4a, 0x4b, 0x4c, 0xa)) {
@@ -101,7 +101,7 @@ void UpdateDogState310(struct DogObject *dog) {
     SetDogAction(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
 }
 
-void UpdateDogState311(struct DogObject *dog) {
+void UpdateDogTurningLessonOtherTrickSit(struct DogObject *dog) {
     struct Trick *record;
 
     if (!UpdateDogPoseAnim(dog, 0, 0x1f0, 0x1f1, 0x1fc, 0x1fd, 0xa)) {
@@ -115,7 +115,7 @@ void UpdateDogState311(struct DogObject *dog) {
     SetDogAction(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
 }
 
-void UpdateDogState312(struct DogObject *dog) {
+void UpdateDogTurningLessonOtherTrickDown(struct DogObject *dog) {
     struct Trick *record;
 
     if (!UpdateDogPoseAnim(dog, 1, 0x49, 0x4a, 0x4b, 0x4c, 0xa)) {
@@ -129,7 +129,7 @@ void UpdateDogState312(struct DogObject *dog) {
     SetDogAction(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
 }
 
-void UpdateDogState313(struct DogObject *dog) {
+void UpdateDogTurningLessonOtherTrickLieLeft(struct DogObject *dog) {
     struct Trick *record;
 
     if (!UpdateDogPoseAnim(dog, 0, 0x1f2, 0x1f3, 0x1fe, 0x1ff, 0xa)) {
@@ -143,7 +143,7 @@ void UpdateDogState313(struct DogObject *dog) {
     SetDogAction(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
 }
 
-void UpdateDogState314(struct DogObject *dog) {
+void UpdateDogTurningLessonOtherTrickLieRight(struct DogObject *dog) {
     struct Trick *record;
 
     if (!UpdateDogPoseAnim(dog, 0, 0x1f4, 0x1f5, 0x200, 0x201, 0xa)) {
@@ -157,7 +157,7 @@ void UpdateDogState314(struct DogObject *dog) {
     SetDogAction(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
 }
 
-void UpdateDogState315(struct DogObject *dog) {
+void UpdateDogTurningLessonOtherTrickBellyUpLeft(struct DogObject *dog) {
     struct Trick *record;
 
     if (!UpdateDogPoseAnim(dog, 0, 0x1f6, 0x1f7, 0x202, 0x203, 0xa)) {
@@ -171,7 +171,7 @@ void UpdateDogState315(struct DogObject *dog) {
     SetDogAction(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
 }
 
-void UpdateDogState316(struct DogObject *dog) {
+void UpdateDogTurningLessonOtherTrickBellyUpRight(struct DogObject *dog) {
     struct Trick *record;
 
     if (!UpdateDogPoseAnim(dog, 0, 0x1f8, 0x1f9, 0x204, 0x205, 0xa)) {

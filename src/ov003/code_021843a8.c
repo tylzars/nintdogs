@@ -8,7 +8,7 @@
 #include "main/code_020dc7dc.h"
 #include "code_020748c0.h"
 
-void UpdateDogState412And421(struct DogObject *dog, s32 side) {
+void UpdateDogPawHeldSit(struct DogObject *dog, s32 side) {
     s32 animOffset;
 
     if (UpdateDogSideHold(dog, 3, side)) {
@@ -92,58 +92,58 @@ void UpdateDogSideHoldOrExit(struct DogObject *dog, s32 pose, s32 side) {
     SetDogState(dog, (s16) (pose + 0xec));
 }
 
-void UpdateDogState409(struct DogObject *dog) {
+void UpdateDogLeftPawHeldStand(struct DogObject *dog) {
     if (dog->mStateFrames > 0x1e) {
         SetSettledDogTrickCandidate(dog, 0xa, 1);
     }
     UpdateDogSideHoldBelowNeck(dog, 0, 0);
 }
 
-void UpdateDogState410(struct DogObject *dog) {
-    UpdateDogState410And419(dog, 0);
+void UpdateDogLeftPawHeldStandA(struct DogObject *dog) {
+    UpdateDogPawHeldStandA(dog, 0);
 }
 
-void UpdateDogState411(struct DogObject *dog) {
+void UpdateDogLeftPawHeldStandBToStand(struct DogObject *dog) {
     UpdateDogState563(dog);
 }
 
-void UpdateDogState412(struct DogObject *dog) {
-    UpdateDogState412And421(dog, 0);
+void UpdateDogLeftPawHeldSit(struct DogObject *dog) {
+    UpdateDogPawHeldSit(dog, 0);
 }
 
-void UpdateDogState413(struct DogObject *dog) {
+void UpdateDogLeftPawHeldDown(struct DogObject *dog) {
     if (dog->mStateFrames > 0x1e) {
         SetSettledDogTrickCandidate(dog, 0xc, 1);
     }
     UpdateDogSideHoldBelowNeck(dog, 4, 0);
 }
 
-void UpdateDogState414(struct DogObject *dog) {
+void UpdateDogLeftPawHeldLieLeft(struct DogObject *dog) {
     UpdateDogSideHoldByCameraX(dog, 5, 0);
 }
 
-void UpdateDogState415(struct DogObject *dog) {
+void UpdateDogLeftPawHeldLieRight(struct DogObject *dog) {
     if (dog->mStateFrames > 0x1e) {
         SetSettledDogTrickCandidate(dog, 0xe, 1);
     }
     UpdateDogSideHoldByCameraX(dog, 6, 0);
 }
 
-void UpdateDogState416(struct DogObject *dog) {
+void UpdateDogLeftPawHeldBellyUpLeft(struct DogObject *dog) {
     if (dog->mStateFrames > 0x1e) {
         SetSettledDogTrickCandidate(dog, 0xf, 1);
     }
     UpdateDogSideHoldOrExit(dog, 7, 0);
 }
 
-void UpdateDogState417(struct DogObject *dog) {
+void UpdateDogLeftPawHeldBellyUpRight(struct DogObject *dog) {
     if (dog->mStateFrames > 0x1e) {
         SetSettledDogTrickCandidate(dog, 0x10, 1);
     }
     UpdateDogSideHoldOrExit(dog, 8, 0);
 }
 
-void UpdateDogState418(struct DogObject *dog) {
+void UpdateDogRightPawHeldStand(struct DogObject *dog) {
     if (dog->mStateFrames > 0x1e) {
         SetSettledDogTrickCandidate(dog, 0xa, 2);
     }
@@ -151,7 +151,7 @@ void UpdateDogState418(struct DogObject *dog) {
 }
 
 void UpdateDogState419(struct DogObject *dog) {
-    UpdateDogState410And419(dog, 1);
+    UpdateDogPawHeldStandA(dog, 1);
 }
 
 void UpdateDogState420(struct DogObject *dog) {
@@ -159,7 +159,7 @@ void UpdateDogState420(struct DogObject *dog) {
 }
 
 void UpdateDogState421(struct DogObject *dog) {
-    UpdateDogState412And421(dog, 1);
+    UpdateDogPawHeldSit(dog, 1);
 }
 
 void UpdateDogState422(struct DogObject *dog) {

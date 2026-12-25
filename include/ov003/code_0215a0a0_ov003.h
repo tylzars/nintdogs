@@ -2,13 +2,13 @@
 
 struct DogObject;
 
-void EnterDogState307(struct DogObject *dog);
-void EnterDogState308(struct DogObject *dog);
-void EnterDogState309(struct DogObject *dog);
-void EnterDogState310(struct DogObject *dog);
-void EnterDogState311(struct DogObject *dog);
-void EnterDogState312(struct DogObject *dog);
-void EnterDogState313(struct DogObject *dog);
-void EnterDogState314(struct DogObject *dog);
-void EnterDogState315(struct DogObject *dog);
-void EnterDogState316(struct DogObject *dog);
+void EnterDogTurningLessonFailedBellyUpRight(struct DogObject *dog);
+void EnterDogTurningLessonOtherTrickStand(struct DogObject *dog);
+void EnterDogTurningLessonOtherTrickStandA(struct DogObject *dog);
+void EnterDogTurningLessonOtherTrickStandB(struct DogObject *dog);
+void EnterDogTurningLessonOtherTrickSit(struct DogObject *dog);
+void EnterDogTurningLessonOtherTrickDown(struct DogObject *dog);
+void EnterDogTurningLessonOtherTrickLieLeft(struct DogObject *dog);
+void EnterDogTurningLessonOtherTrickLieRight(struct DogObject *dog);
+void EnterDogTurningLessonOtherTrickBellyUpLeft(struct DogObject *dog);
+void EnterDogTurningLessonOtherTrickBellyUpRight(struct DogObject *dog);

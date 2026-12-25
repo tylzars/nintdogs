@@ -4,19 +4,19 @@
 
 struct DogObject;
 
-void UpdateDogState412And421(struct DogObject *dog, s32 side);
+void UpdateDogPawHeldSit(struct DogObject *dog, s32 side);
 void UpdateDogSideHoldByCameraX(struct DogObject *dog, s32 pose, s32 side);
 void UpdateDogSideHoldOrExit(struct DogObject *dog, s32 pose, s32 side);
-void UpdateDogState409(struct DogObject *dog);
-void UpdateDogState410(struct DogObject *dog);
-void UpdateDogState411(struct DogObject *dog);
-void UpdateDogState412(struct DogObject *dog);
-void UpdateDogState413(struct DogObject *dog);
-void UpdateDogState414(struct DogObject *dog);
-void UpdateDogState415(struct DogObject *dog);
-void UpdateDogState416(struct DogObject *dog);
-void UpdateDogState417(struct DogObject *dog);
-void UpdateDogState418(struct DogObject *dog);
+void UpdateDogLeftPawHeldStand(struct DogObject *dog);
+void UpdateDogLeftPawHeldStandA(struct DogObject *dog);
+void UpdateDogLeftPawHeldStandBToStand(struct DogObject *dog);
+void UpdateDogLeftPawHeldSit(struct DogObject *dog);
+void UpdateDogLeftPawHeldDown(struct DogObject *dog);
+void UpdateDogLeftPawHeldLieLeft(struct DogObject *dog);
+void UpdateDogLeftPawHeldLieRight(struct DogObject *dog);
+void UpdateDogLeftPawHeldBellyUpLeft(struct DogObject *dog);
+void UpdateDogLeftPawHeldBellyUpRight(struct DogObject *dog);
+void UpdateDogRightPawHeldStand(struct DogObject *dog);
 void UpdateDogState419(struct DogObject *dog);
 void UpdateDogState420(struct DogObject *dog);
 void UpdateDogState421(struct DogObject *dog);

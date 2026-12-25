@@ -55,67 +55,67 @@ BOOL UpdateDogPoseState(struct DogObject *dog, s32 pose, s32 pressMask, BOOL isD
     return FALSE;
 }
 
-void UpdateDogState317(struct DogObject *dog) {
+void UpdateDogHeadShakeStand(struct DogObject *dog) {
     BOOL isTimeUp;
 
     isTimeUp = dog->mStateFrames > 0x3c;
     UpdateDogPoseState(dog, 0, 0x1ff, isTimeUp);
 }
 
-void UpdateDogState318(struct DogObject *dog) {
+void UpdateDogHeadShakeStandA(struct DogObject *dog) {
     BOOL isTimeUp;
 
     isTimeUp = dog->mStateFrames > 0x3c;
     UpdateDogPoseState(dog, 1, 0x1f, isTimeUp);
 }
 
-void UpdateDogState319(struct DogObject *dog) {
+void UpdateDogHeadShakeStandBToStand(struct DogObject *dog) {
     UpdateDogState563(dog);
 }
 
-void UpdateDogState320(struct DogObject *dog) {
+void UpdateDogHeadShakeSit(struct DogObject *dog) {
     BOOL isTimeUp;
 
     isTimeUp = dog->mStateFrames > 0x3c;
     UpdateDogPoseState(dog, 3, 0x1f, isTimeUp);
 }
 
-void UpdateDogState321(struct DogObject *dog) {
+void UpdateDogHeadShakeDown(struct DogObject *dog) {
     BOOL isTimeUp;
 
     isTimeUp = dog->mStateFrames > 0x3c;
     UpdateDogPoseState(dog, 4, 0x1f, isTimeUp);
 }
 
-void UpdateDogState322(struct DogObject *dog) {
+void UpdateDogHeadShakeLieLeft(struct DogObject *dog) {
     BOOL isTimeUp;
 
     isTimeUp = dog->mStateFrames > 0x3c;
     UpdateDogPoseState(dog, 5, 0x57, isTimeUp);
 }
 
-void UpdateDogState323(struct DogObject *dog) {
+void UpdateDogHeadShakeLieRight(struct DogObject *dog) {
     BOOL isTimeUp;
 
     isTimeUp = dog->mStateFrames > 0x3c;
     UpdateDogPoseState(dog, 6, 0x2f, isTimeUp);
 }
 
-void UpdateDogState324(struct DogObject *dog) {
+void UpdateDogHeadShakeBellyUpLeft(struct DogObject *dog) {
     BOOL isTimeUp;
 
     isTimeUp = dog->mStateFrames > 0x3c;
     UpdateDogPoseState(dog, 7, 0x7f, isTimeUp);
 }
 
-void UpdateDogState325(struct DogObject *dog) {
+void UpdateDogHeadShakeBellyUpRight(struct DogObject *dog) {
     BOOL isTimeUp;
 
     isTimeUp = dog->mStateFrames > 0x3c;
     UpdateDogPoseState(dog, 8, 0x7f, isTimeUp);
 }
 
-void UpdateDogState326(struct DogObject *dog) {
+void UpdateDogFungOrUpStand(struct DogObject *dog) {
     BOOL isAnimEnd;
 
     isAnimEnd = IsDogLayerAnimAtEnd(dog, 1);
@@ -123,15 +123,15 @@ void UpdateDogState326(struct DogObject *dog) {
     UpdateDogPoseState(dog, 0, 0x1ff, isAnimEnd);
 }
 
-void UpdateDogState327(struct DogObject *dog) {
+void UpdateDogFungOrUpStandA(struct DogObject *dog) {
     UpdateDogPoseState(dog, 1, 0x1f, IsDogLayerAnimAtEnd(dog, 1));
 }
 
-void UpdateDogState328(struct DogObject *dog) {
+void UpdateDogFungOrUpStandBToStand(struct DogObject *dog) {
     UpdateDogState563(dog);
 }
 
-void UpdateDogState329(struct DogObject *dog) {
+void UpdateDogFungOrUpSit(struct DogObject *dog) {
     BOOL isAnimEnd;
 
     isAnimEnd = IsDogLayerAnimAtEnd(dog, 1);
@@ -139,7 +139,7 @@ void UpdateDogState329(struct DogObject *dog) {
     UpdateDogPoseState(dog, 3, 0x1f, isAnimEnd);
 }
 
-void UpdateDogState330(struct DogObject *dog) {
+void UpdateDogFungOrUpDown(struct DogObject *dog) {
     BOOL isAnimEnd;
 
     isAnimEnd = IsDogLayerAnimAtEnd(dog, 1);

@@ -81,7 +81,7 @@ void UpdateDogTouchWaistDown(struct DogObject *dog) {
     UpdateDogTouchedPose(dog, 4, 0x1f, dog->mWaistTailOffsetPos, 0x14d2, 2);
 }
 
-void UpdateDogState268(struct DogObject *dog) {
+void UpdateDogTouchWaistLieLeft(struct DogObject *dog) {
     void *offsetPtr;
     Vec3 offset;
 
@@ -99,7 +99,7 @@ void UpdateDogState268(struct DogObject *dog) {
     SetDogNextAnim(dog, 0, 0x72);
 }
 
-void UpdateDogState269(struct DogObject *dog) {
+void UpdateDogTouchWaistLieRight(struct DogObject *dog) {
     void *offsetPtr;
     Vec3 offset;
 
@@ -117,7 +117,7 @@ void UpdateDogState269(struct DogObject *dog) {
     SetDogNextAnim(dog, 0, 0x73);
 }
 
-void UpdateDogState270(struct DogObject *dog) {
+void UpdateDogTouchWaistBellyUpLeft(struct DogObject *dog) {
     void *offsetPtr;
     Vec3 offset;
 
@@ -135,7 +135,7 @@ void UpdateDogState270(struct DogObject *dog) {
     SetDogNextAnim(dog, 0, 0x18d);
 }
 
-void UpdateDogState271(struct DogObject *dog) {
+void UpdateDogTouchWaistBellyUpRight(struct DogObject *dog) {
     void *offsetPtr;
     Vec3 offset;
 
@@ -153,7 +153,7 @@ void UpdateDogState271(struct DogObject *dog) {
     SetDogNextAnim(dog, 0, 0x18e);
 }
 
-void UpdateDogState272To280(struct DogObject *dog, s32 pose) {
+void UpdateDogEatFromTouch(struct DogObject *dog, s32 pose) {
     s32 timer;
     s32 isDone;
     s32 timeLeft;
@@ -217,42 +217,42 @@ void UpdateDogState272To280(struct DogObject *dog, s32 pose) {
     SetDogState(dog, (s16) (pose + 0xec));
 }
 
-void UpdateDogState272(struct DogObject *dog) {
-    UpdateDogState272To280(dog, 0);
+void UpdateDogEatFromTouchStand(struct DogObject *dog) {
+    UpdateDogEatFromTouch(dog, 0);
 }
 
-void UpdateDogState273(struct DogObject *dog) {
-    UpdateDogState272To280(dog, 1);
+void UpdateDogEatFromTouchStandA(struct DogObject *dog) {
+    UpdateDogEatFromTouch(dog, 1);
 }
 
-void UpdateDogState274(struct DogObject *dog) {
-    UpdateDogState272To280(dog, 2);
+void UpdateDogEatFromTouchStandB(struct DogObject *dog) {
+    UpdateDogEatFromTouch(dog, 2);
 }
 
-void UpdateDogState275(struct DogObject *dog) {
-    UpdateDogState272To280(dog, 3);
+void UpdateDogEatFromTouchSit(struct DogObject *dog) {
+    UpdateDogEatFromTouch(dog, 3);
 }
 
-void UpdateDogState276(struct DogObject *dog) {
-    UpdateDogState272To280(dog, 4);
+void UpdateDogEatFromTouchDown(struct DogObject *dog) {
+    UpdateDogEatFromTouch(dog, 4);
 }
 
-void UpdateDogState277(struct DogObject *dog) {
+void UpdateDogEatFromTouchLieLeft(struct DogObject *dog) {
     dog->mHeadTwistAngle = 0xe000;
-    UpdateDogState272To280(dog, 5);
+    UpdateDogEatFromTouch(dog, 5);
 }
 
-void UpdateDogState278(struct DogObject *dog) {
+void UpdateDogEatFromTouchLieRight(struct DogObject *dog) {
     dog->mHeadTwistAngle = 0x2000;
-    UpdateDogState272To280(dog, 6);
+    UpdateDogEatFromTouch(dog, 6);
 }
 
-void UpdateDogState279(struct DogObject *dog) {
+void UpdateDogEatFromTouchBellyUpLeft(struct DogObject *dog) {
     dog->mHeadTwistAngle = 0xa000;
-    UpdateDogState272To280(dog, 7);
+    UpdateDogEatFromTouch(dog, 7);
 }
 
-void UpdateDogState280(struct DogObject *dog) {
+void UpdateDogEatFromTouchBellyUpRight(struct DogObject *dog) {
     dog->mHeadTwistAngle = 0x6000;
-    UpdateDogState272To280(dog, 8);
+    UpdateDogEatFromTouch(dog, 8);
 }

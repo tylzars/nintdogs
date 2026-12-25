@@ -99,7 +99,7 @@ void UpdateDogUntouchedPose(struct DogObject *dog, s32 pose, s32 trickId, s32 tr
         return;
     }
     if (IsDogTouchEffectActive(dog->mDogIndex)) {
-        SetDogState272(dog, pose);
+        SetDogEatFromTouchState(dog, pose);
         return;
     }
     if (dog->mPos.y <= 0 && TryStartDogTouchState(dog, pose, pressMask, holdMask)) {
@@ -264,7 +264,7 @@ void UpdateDogTouchedPose(struct DogObject *dog, s32 pose, s32 pressMask, Vec3 *
         return;
     }
     if (IsDogTouchEffectActive(dog->mDogIndex)) {
-        SetDogState272(dog, pose);
+        SetDogEatFromTouchState(dog, pose);
         return;
     }
     if (dog->mStateFrames == 2 && dog->mCounters.mOffPointFrames != 0) {

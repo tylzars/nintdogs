@@ -1,7 +1,7 @@
 #include "ov003/code_0215a0a0_ov003.h"
 #include "main/code_02111ea4.h"
 
-void EnterDogState307(struct DogObject *dog) {
+void EnterDogTurningLessonFailedBellyUpRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1f8;
     dog->mWinkKind = 2;
     SetDogSlowTurnMotion(dog);
@@ -29,7 +29,7 @@ void EnterDogState307(struct DogObject *dog) {
     PlayCommonSound(0x51);
 }
 
-void EnterDogState308(struct DogObject *dog) {
+void EnterDogTurningLessonOtherTrickStand(struct DogObject *dog) {
     dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1ee;
     dog->mWinkKind = 2;
     SetDogSlowTurnMotion(dog);
@@ -37,7 +37,7 @@ void EnterDogState308(struct DogObject *dog) {
     StartDogActionCameraEffect_inline(dog, 0);
 }
 
-void EnterDogState309(struct DogObject *dog) {
+void EnterDogTurningLessonOtherTrickStandA(struct DogObject *dog) {
 
     dog->mNextAnimIds[0] = 0x19;
     dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + 0x49;
@@ -47,7 +47,7 @@ void EnterDogState309(struct DogObject *dog) {
     StartDogActionCameraEffect_inline(dog, 1);
 }
 
-void EnterDogState310(struct DogObject *dog) {
+void EnterDogTurningLessonOtherTrickStandB(struct DogObject *dog) {
 
     dog->mNextAnimIds[0] = 0x1b;
     dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + 0x49;
@@ -57,7 +57,7 @@ void EnterDogState310(struct DogObject *dog) {
     StartDogActionCameraEffect_inline(dog, 2);
 }
 
-void EnterDogState311(struct DogObject *dog) {
+void EnterDogTurningLessonOtherTrickSit(struct DogObject *dog) {
     dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1f0;
     dog->mWinkKind = 2;
     SetDogSlowTurnMotion(dog);
@@ -65,7 +65,7 @@ void EnterDogState311(struct DogObject *dog) {
     StartDogActionCameraEffect_inline(dog, 3);
 }
 
-void EnterDogState312(struct DogObject *dog) {
+void EnterDogTurningLessonOtherTrickDown(struct DogObject *dog) {
 
     dog->mNextAnimIds[0] = 0x4f;
     dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + 0x49;
@@ -75,7 +75,7 @@ void EnterDogState312(struct DogObject *dog) {
     StartDogActionCameraEffect_inline(dog, 4);
 }
 
-void EnterDogState313(struct DogObject *dog) {
+void EnterDogTurningLessonOtherTrickLieLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1f2;
     dog->mWinkKind = 2;
     SetDogSlowTurnMotion(dog);
@@ -83,7 +83,7 @@ void EnterDogState313(struct DogObject *dog) {
     StartDogActionCameraEffect_inline(dog, 5);
 }
 
-void EnterDogState314(struct DogObject *dog) {
+void EnterDogTurningLessonOtherTrickLieRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1f4;
     dog->mWinkKind = 2;
     SetDogSlowTurnMotion(dog);
@@ -91,7 +91,7 @@ void EnterDogState314(struct DogObject *dog) {
     StartDogActionCameraEffect_inline(dog, 6);
 }
 
-void EnterDogState315(struct DogObject *dog) {
+void EnterDogTurningLessonOtherTrickBellyUpLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1f6;
     dog->mWinkKind = 2;
     SetDogSlowTurnMotion(dog);
@@ -99,7 +99,7 @@ void EnterDogState315(struct DogObject *dog) {
     StartDogActionCameraEffect_inline(dog, 7);
 }
 
-void EnterDogState316(struct DogObject *dog) {
+void EnterDogTurningLessonOtherTrickBellyUpRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1f8;
     dog->mWinkKind = 2;
     SetDogSlowTurnMotion(dog);

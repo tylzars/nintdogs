@@ -9,7 +9,7 @@
 #include "registers.h"
 #include "main/code_020dc7dc.h"
 
-void UpdateDogState331(struct DogObject *dog) {
+void UpdateDogFungOrUpLieLeft(struct DogObject *dog) {
     BOOL secondAnimEnded;
 
     secondAnimEnded = IsDogLayerAnimAtEnd(dog, 1);
@@ -17,7 +17,7 @@ void UpdateDogState331(struct DogObject *dog) {
     UpdateDogPoseState(dog, 5, 0x57, secondAnimEnded);
 }
 
-void UpdateDogState332(struct DogObject *dog) {
+void UpdateDogFungOrUpLieRight(struct DogObject *dog) {
     BOOL secondAnimEnded;
 
     secondAnimEnded = IsDogLayerAnimAtEnd(dog, 1);
@@ -25,7 +25,7 @@ void UpdateDogState332(struct DogObject *dog) {
     UpdateDogPoseState(dog, 6, 0x2f, secondAnimEnded);
 }
 
-void UpdateDogState333(struct DogObject *dog) {
+void UpdateDogFungOrUpBellyUpLeft(struct DogObject *dog) {
     BOOL secondAnimEnded;
 
     secondAnimEnded = IsDogLayerAnimAtEnd(dog, 1);
@@ -33,7 +33,7 @@ void UpdateDogState333(struct DogObject *dog) {
     UpdateDogPoseState(dog, 7, 0x7f, secondAnimEnded);
 }
 
-void UpdateDogState334(struct DogObject *dog) {
+void UpdateDogFungOrUpBellyUpRight(struct DogObject *dog) {
     BOOL secondAnimEnded;
 
     secondAnimEnded = IsDogLayerAnimAtEnd(dog, 1);
@@ -129,79 +129,79 @@ void UpdateDogPoseEarDragState(struct DogObject *dog, s32 pose, s32 pointIndex) 
     }
 }
 
-void UpdateDogState335(struct DogObject *dog) {
+void UpdateDogEarDragLeftStand(struct DogObject *dog) {
     UpdateDogPoseEarDragState(dog, 0, 0);
 }
 
-void UpdateDogState336(struct DogObject *dog) {
+void UpdateDogEarDragLeftStandA(struct DogObject *dog) {
     UpdateDogPoseEarDragState(dog, 1, 0);
 }
 
-void UpdateDogState337(struct DogObject *dog) {
+void UpdateDogEarDragLeftStandBToStand(struct DogObject *dog) {
     UpdateDogState563(dog);
 }
 
-void UpdateDogState338(struct DogObject *dog) {
+void UpdateDogEarDragLeftSit(struct DogObject *dog) {
     UpdateDogPoseEarDragState(dog, 3, 0);
 }
 
-void UpdateDogState339(struct DogObject *dog) {
+void UpdateDogEarDragLeftDown(struct DogObject *dog) {
     UpdateDogPoseEarDragState(dog, 4, 0);
 }
 
-void UpdateDogState340(struct DogObject *dog) {
+void UpdateDogEarDragLeftLieLeft(struct DogObject *dog) {
     UpdateDogPoseEarDragState(dog, 5, 0);
 }
 
-void UpdateDogState341(struct DogObject *dog) {
+void UpdateDogEarDragLeftLieRight(struct DogObject *dog) {
     UpdateDogPoseEarDragState(dog, 6, 0);
 }
 
-void UpdateDogState342(struct DogObject *dog) {
+void UpdateDogEarDragLeftBellyUpLeft(struct DogObject *dog) {
     UpdateDogPoseEarDragState(dog, 7, 0);
 }
 
-void UpdateDogState343(struct DogObject *dog) {
+void UpdateDogEarDragLeftBellyUpRight(struct DogObject *dog) {
     UpdateDogPoseEarDragState(dog, 8, 0);
 }
 
-void UpdateDogState344(struct DogObject *dog) {
+void UpdateDogEarDragRightStand(struct DogObject *dog) {
     UpdateDogPoseEarDragState(dog, 0, 1);
 }
 
-void UpdateDogState345(struct DogObject *dog) {
+void UpdateDogEarDragRightStandA(struct DogObject *dog) {
     UpdateDogPoseEarDragState(dog, 1, 1);
 }
 
-void UpdateDogState346(struct DogObject *dog) {
+void UpdateDogEarDragRightStandBToStand(struct DogObject *dog) {
     UpdateDogState563(dog);
 }
 
-void UpdateDogState347(struct DogObject *dog) {
+void UpdateDogEarDragRightSit(struct DogObject *dog) {
     UpdateDogPoseEarDragState(dog, 3, 1);
 }
 
-void UpdateDogState348(struct DogObject *dog) {
+void UpdateDogEarDragRightDown(struct DogObject *dog) {
     UpdateDogPoseEarDragState(dog, 4, 1);
 }
 
-void UpdateDogState349(struct DogObject *dog) {
+void UpdateDogEarDragRightLieLeft(struct DogObject *dog) {
     UpdateDogPoseEarDragState(dog, 5, 1);
 }
 
-void UpdateDogState350(struct DogObject *dog) {
+void UpdateDogEarDragRightLieRight(struct DogObject *dog) {
     UpdateDogPoseEarDragState(dog, 6, 1);
 }
 
-void UpdateDogState351(struct DogObject *dog) {
+void UpdateDogEarDragRightBellyUpLeft(struct DogObject *dog) {
     UpdateDogPoseEarDragState(dog, 7, 1);
 }
 
-void UpdateDogState352(struct DogObject *dog) {
+void UpdateDogEarDragRightBellyUpRight(struct DogObject *dog) {
     UpdateDogPoseEarDragState(dog, 8, 1);
 }
 
-void UpdateDogState353(struct DogObject *dog) {
+void UpdateDogNecomaneLeftStandAStart(struct DogObject *dog) {
     BOOL frameReached;
     s32 touchedPoint;
     BOOL reacted;
@@ -226,7 +226,7 @@ void UpdateDogState353(struct DogObject *dog) {
     SetDogState(dog, 0x167);
 }
 
-void UpdateDogState354(struct DogObject *dog) {
+void UpdateDogNecomaneRightStandAStart(struct DogObject *dog) {
     BOOL frameReached;
     s32 touchedPoint;
     BOOL reacted;
@@ -251,7 +251,7 @@ void UpdateDogState354(struct DogObject *dog) {
     SetDogState(dog, 0x168);
 }
 
-void UpdateDogState355(struct DogObject *dog) {
+void UpdateDogNecomaneLeftSitStart(struct DogObject *dog) {
     BOOL frameReached;
     s32 touchedPoint;
     BOOL reacted;
@@ -276,7 +276,7 @@ void UpdateDogState355(struct DogObject *dog) {
     SetDogState(dog, 0x169);
 }
 
-void UpdateDogState356(struct DogObject *dog) {
+void UpdateDogNecomaneRightSitStart(struct DogObject *dog) {
     BOOL frameReached;
     s32 touchedPoint;
     BOOL reacted;
@@ -301,7 +301,7 @@ void UpdateDogState356(struct DogObject *dog) {
     SetDogState(dog, 0x16a);
 }
 
-void UpdateDogState357(struct DogObject *dog) {
+void UpdateDogNecomaneLeftDownStart(struct DogObject *dog) {
     BOOL frameReached;
     s32 touchedPoint;
     BOOL reacted;
@@ -326,7 +326,7 @@ void UpdateDogState357(struct DogObject *dog) {
     SetDogState(dog, 0x16b);
 }
 
-void UpdateDogState358(struct DogObject *dog) {
+void UpdateDogNecomaneRightDownStart(struct DogObject *dog) {
     BOOL frameReached;
     s32 touchedPoint;
     BOOL reacted;
@@ -351,7 +351,7 @@ void UpdateDogState358(struct DogObject *dog) {
     SetDogState(dog, 0x16c);
 }
 
-void UpdateDogState359(struct DogObject *dog) {
+void UpdateDogNecomaneLeftStandA(struct DogObject *dog) {
     BOOL chanceHit;
     s32 touchedPoint;
     BOOL reacted;
@@ -382,7 +382,7 @@ void UpdateDogState359(struct DogObject *dog) {
     SetDogState(dog, 0x16d);
 }
 
-void UpdateDogState360(struct DogObject *dog) {
+void UpdateDogNecomaneRightStandA(struct DogObject *dog) {
     BOOL chanceHit;
     s32 touchedPoint;
     BOOL reacted;
