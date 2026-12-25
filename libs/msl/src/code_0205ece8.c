@@ -11,7 +11,7 @@ int vsnprintf(char *buffer, u32 size, const char *format, u8 *args) {
     target.mSize = size;
     target.mWrittenCount = 0;
     result = FormatWithPutFunc(FormatPutBuffer, &target, format, args);
-    if (buffer == 0) {
+    if (buffer == NULL) {
         return result;
     }
     if (result < size) {

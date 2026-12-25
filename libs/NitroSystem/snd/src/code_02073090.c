@@ -57,16 +57,16 @@ BOOL NNS_SndArcPlayerSetup(NNSSndHeap *heap) {
     NNS_SndArcGetCurrent();
     for (playerIndex = 0; playerIndex < 32; playerIndex++) {
         playerEntry = ArcGetPlayerInfo(playerIndex);
-        if (playerEntry == 0) {
+        if (playerEntry == NULL) {
             continue;
         }
         NNS_SndPlayerSetPlayableSeqCount(playerIndex, playerEntry->mSeqMax);
         NNS_SndPlayerSetAllocatableChannel(playerIndex, playerEntry->mAllocChBitFlag);
-        if (playerEntry->mHeapSize == 0 || heap == 0) {
+        if (playerEntry->mHeapSize == 0 || heap == NULL) {
             continue;
         }
         for (seqIndex = 0; seqIndex < playerEntry->mSeqMax; seqIndex++) {
-            if (NNS_SndPlayerCreateHeap(playerIndex, heap, playerEntry->mHeapSize) == 0) {
+            if (!NNS_SndPlayerCreateHeap(playerIndex, heap, playerEntry->mHeapSize)) {
                 return FALSE;
             }
         }
@@ -78,7 +78,7 @@ BOOL NNS_SndArcPlayerStartSeq(NNSSndSeqPlayer **handle, s32 seqNo) {
     NNSSndArcSeqInfo *info;
 
     info = ArcGetSeqInfo(seqNo);
-    if (info == 0) {
+    if (info == NULL) {
         return FALSE;
     }
     return StartSeq(handle, info->mParam.mPlayerNo, info->mParam.mBankNo, info->mParam.mPlayerPrio, info, seqNo);
@@ -90,15 +90,15 @@ BOOL NNS_SndArcPlayerStartSeqArc(NNSSndSeqPlayer **handle, u32 seqArcNo, u32 ind
     NNSSndArcSeqArcInfo *info;
 
     info = ArcGetSeqArcInfo(seqArcNo);
-    if (info == 0) {
+    if (info == NULL) {
         return FALSE;
     }
     seqArcData = ArcGetFileAddress(info->mFileId);
-    if (seqArcData == 0) {
+    if (seqArcData == NULL) {
         return FALSE;
     }
     seqEntry = NNSi_SndSeqArcGetSeqInfo(seqArcData, index);
-    if (seqEntry == 0) {
+    if (seqEntry == NULL) {
         return FALSE;
     }
     return StartSeqArc(handle, seqEntry->mParam.mPlayerNo, seqEntry->mParam.mBankNo, seqEntry->mParam.mPlayerPrio,
@@ -113,15 +113,15 @@ BOOL NNS_SndArcPlayerStartSeqArcEx(NNSSndSeqPlayer **handle, s32 playerNo, s32 b
     NNSSndArcSeqArcInfo *info;
 
     info = ArcGetSeqArcInfo(seqArcNo);
-    if (info == 0) {
+    if (info == NULL) {
         return FALSE;
     }
     seqArcData = ArcGetFileAddress(info->mFileId);
-    if (seqArcData == 0) {
+    if (seqArcData == NULL) {
         return FALSE;
     }
     seqEntry = NNSi_SndSeqArcGetSeqInfo(seqArcData, index);
-    if (seqEntry == 0) {
+    if (seqEntry == NULL) {
         return FALSE;
     }
     if (playerPrio < 0) {
@@ -143,15 +143,15 @@ BOOL StartSeq(NNSSndSeqPlayer **handle, s32 playerNo, s32 bankNo, s32 playerPrio
     NNSSndHeap *heap;
 
     seqPlayer = NNSi_SndPlayerAllocSeqPlayer(handle, playerNo, playerPrio);
-    if (seqPlayer == 0) {
+    if (seqPlayer == NULL) {
         return FALSE;
     }
     heap = NNSi_SndPlayerAllocHeap(playerNo, seqPlayer);
-    if (NNSi_SndArcLoadBank(bankNo, 6, heap, 0, &bank) != 0) {
+    if (NNSi_SndArcLoadBank(bankNo, 6, heap, FALSE, &bank) != NNS_SND_ARC_LOAD_SUCESS) {
         NNSi_SndPlayerFreeSeqPlayer(seqPlayer);
         return FALSE;
     }
-    if (NNSi_SndArcLoadSeq(seqNo, 1, heap, 0, &seq) != 0) {
+    if (NNSi_SndArcLoadSeq(seqNo, 1, heap, FALSE, &seq) != NNS_SND_ARC_LOAD_SUCESS) {
         NNSi_SndPlayerFreeSeqPlayer(seqPlayer);
         return FALSE;
     }
@@ -162,24 +162,24 @@ BOOL StartSeq(NNSSndSeqPlayer **handle, s32 playerNo, s32 bankNo, s32 playerPrio
     return TRUE;
 }
 
-BOOL StartSeqArc(NNSSndSeqPlayer **handle, s32 playerNo, s32 bankNo, s32 playerPrio, NNSSndSeqArcSeqInfo *sound,
+BOOL StartSeqArc(NNSSndSeqPlayer **handle, s32 playerNo, s32 bankNo, s32 playerPrio, NNSSndSeqArcSeqInfo *info,
                  NNSSndSeqArc *seqArc, u32 seqArcNo, u32 index) {
-    void *seqPlayer;
+    NNSSndSeqPlayer *seqPlayer;
     SNDBankData *bank;
     NNSSndHeap *heap;
 
     seqPlayer = NNSi_SndPlayerAllocSeqPlayer(handle, playerNo, playerPrio);
-    if (seqPlayer == 0) {
+    if (seqPlayer == NULL) {
         return FALSE;
     }
     heap = NNSi_SndPlayerAllocHeap(playerNo, seqPlayer);
-    if (NNSi_SndArcLoadBank(bankNo, 6, heap, 0, &bank) != 0) {
+    if (NNSi_SndArcLoadBank(bankNo, 6, heap, FALSE, &bank) != NNS_SND_ARC_LOAD_SUCESS) {
         NNSi_SndPlayerFreeSeqPlayer(seqPlayer);
         return FALSE;
     }
-    NNSi_SndPlayerStartSeq(seqPlayer, OFFSET_PTR(u8, seqArc, seqArc->mBaseOffset), sound->mOffset, bank);
-    NNS_SndPlayerSetInitialVolume(handle, sound->mParam.mVolume);
-    NNS_SndPlayerSetChannelPriority(handle, sound->mParam.mChannelPrio);
+    NNSi_SndPlayerStartSeq(seqPlayer, OFFSET_PTR(u8, seqArc, seqArc->mBaseOffset), info->mOffset, bank);
+    NNS_SndPlayerSetInitialVolume(handle, info->mParam.mVolume);
+    NNS_SndPlayerSetChannelPriority(handle, info->mParam.mChannelPrio);
     NNS_SndPlayerSetSeqArcNo(handle, seqArcNo, index);
     return TRUE;
 }

@@ -56,49 +56,14 @@ void SPLEmitter_ComputeOrthogonalAxes(struct ParticleEmitter *emtr) {
 }
 
 void SPLUtil_TiltCoordinates(Vec3 *ptclPos, Vec3 *pos, struct ParticleEmitter *emtr) {
-    Vec3s16 *crossPtr;
-    s32 posZForX;
-    s32 crossX;
-    s32 posXForX;
-    s32 firstAxisX;
-    s32 posYForX;
-    s32 secondAxisX;
-    s32 posZForY;
-    s32 crossY;
-    s32 posXForY;
-    s32 firstAxisY;
-    s32 posYForY;
-    s32 secondAxisY;
-    s32 posZForZ;
-    s32 crossZ;
-    s32 posXForZ;
-    s32 firstAxisZ;
-    s32 posYForZ;
-    s32 secondAxisZ;
     Vec3s16 cross;
 
     VEC_Fx16CrossProduct(&emtr->mAxisX, &emtr->mAxisY, &cross);
-    crossPtr = &cross;
-    VEC_Fx16Normalize(crossPtr, crossPtr);
-    posZForX = pos->z;
-    crossX = cross.x;
-    posXForX = pos->x;
-    firstAxisX = emtr->mAxisX.x;
-    posYForX = pos->y;
-    secondAxisX = emtr->mAxisY.x;
-    ptclPos->x = MUL_FIXED12_ROUNDED(posZForX, crossX) + (MUL_FIXED12_ROUNDED(posXForX, firstAxisX) + MUL_FIXED12_ROUNDED(posYForX, secondAxisX));
-    posZForY = pos->z;
-    crossY = cross.y;
-    posXForY = pos->x;
-    firstAxisY = emtr->mAxisX.y;
-    posYForY = pos->y;
-    secondAxisY = emtr->mAxisY.y;
-    ptclPos->y = MUL_FIXED12_ROUNDED(posZForY, crossY) + (MUL_FIXED12_ROUNDED(posXForY, firstAxisY) + MUL_FIXED12_ROUNDED(posYForY, secondAxisY));
-    posZForZ = pos->z;
-    crossZ = cross.z;
-    posXForZ = pos->x;
-    firstAxisZ = emtr->mAxisX.z;
-    posYForZ = pos->y;
-    secondAxisZ = emtr->mAxisY.z;
-    ptclPos->z = MUL_FIXED12_ROUNDED(posZForZ, crossZ) + (MUL_FIXED12_ROUNDED(posXForZ, firstAxisZ) + MUL_FIXED12_ROUNDED(posYForZ, secondAxisZ));
+    VEC_Fx16Normalize(&cross, &cross);
+    ptclPos->x = MUL_FIXED12_ROUNDED(pos->z, cross.x) +
+                 (MUL_FIXED12_ROUNDED(pos->x, emtr->mAxisX.x) + MUL_FIXED12_ROUNDED(pos->y, emtr->mAxisY.x));
+    ptclPos->y = MUL_FIXED12_ROUNDED(pos->z, cross.y) +
+                 (MUL_FIXED12_ROUNDED(pos->x, emtr->mAxisX.y) + MUL_FIXED12_ROUNDED(pos->y, emtr->mAxisY.y));
+    ptclPos->z = MUL_FIXED12_ROUNDED(pos->z, cross.z) +
+                 (MUL_FIXED12_ROUNDED(pos->x, emtr->mAxisX.z) + MUL_FIXED12_ROUNDED(pos->y, emtr->mAxisY.z));
 }

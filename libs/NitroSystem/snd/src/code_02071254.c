@@ -11,7 +11,7 @@
 #include "sound_command_requests.h"
 #include "sound_fader.h"
 
-s32 sIsThreadCreated;
+BOOL sIsThreadCreated;
 s32 sCurEffectInfo;
 OSMessageQueue sMesgQ;
 CaptureParam sCapParam;
@@ -23,7 +23,7 @@ void NNSi_SndCaptureMain(void) {
     s32 volume;
 
     capture = &sCapParam;
-    if (capture->mActiveFlag == 0) {
+    if (!capture->mActiveFlag) {
         return;
     }
     if (capture->mType != 0) {
@@ -31,7 +31,7 @@ void NNSi_SndCaptureMain(void) {
     }
     fader = &capture->mFader;
     NNSi_SndFaderUpdate(fader);
-    if (capture->mFadeOutFlag != 0 && NNSi_SndFaderIsFinished(fader) != 0) {
+    if (capture->mFadeOutFlag && NNSi_SndFaderIsFinished(fader)) {
         NNSi_SndCaptureStop();
         return;
     }
@@ -45,9 +45,9 @@ void NNSi_SndCaptureMain(void) {
 
 enum CaptureWaveFormat { CAPTURE_WAVE_FORMAT_PCM8, CAPTURE_WAVE_FORMAT_PCM16 };
 
-s32 NNSi_SndCaptureStart(s32 type, void *left, void *right, u32 length, s32 format, u32 input, u32 output, u32 loop,
-                         s32 rate, u32 volume, s32 panLeft, s32 panRight, u32 parts, NNSSndCaptureCallback callback,
-                         void *callbackArg) {
+BOOL NNSi_SndCaptureStart(s32 type, void *left, void *right, u32 length, s32 format, u32 input, u32 output, u32 loop,
+                          s32 rate, u32 volume, s32 panLeft, s32 panRight, u32 parts, NNSSndCaptureCallback callback,
+                          void *callbackArg) {
     s32 playChannels;
     u32 alarmPeriod;
     s32 waveFormat;
@@ -66,8 +66,9 @@ s32 NNSi_SndCaptureStart(s32 type, void *left, void *right, u32 length, s32 form
     DC_FlushRange(left, length);
     DC_FlushRange(right, length);
     isByteFormat = format == 1;
+    // The alarm counts in units of 32 timer ticks, so with a callback the period is rounded to a multiple of 32.
     timerPeriod = 0x00ffb0ff / rate;
-    if (callback != 0) {
+    if (callback != NULL) {
         sampleCount = length;
         if (!isByteFormat) {
             sampleCount >>= 1;
@@ -84,26 +85,27 @@ s32 NNSi_SndCaptureStart(s32 type, void *left, void *right, u32 length, s32 form
     waveFormat = isByteFormat ? CAPTURE_WAVE_FORMAT_PCM8 : CAPTURE_WAVE_FORMAT_PCM16;
     captureFormat = isByteFormat ? 1 : 0;
     if (type != 2) {
+        // Masks: channels 1 and 3 play what captures 0 and 1 record.
         playChannels = 10;
     }
-    if (callback != 0) {
+    if (callback != NULL) {
         alarm = NNS_SndAllocAlarm();
         if (alarm < 0) {
-            return 0;
+            return FALSE;
         }
     }
-    if (NNS_SndLockCapture(3) == 0) {
+    if (!NNS_SndLockCapture(3)) {
         if (alarm >= 0) {
             NNS_SndFreeAlarm(alarm);
         }
-        return 0;
+        return FALSE;
     }
-    if (NNS_SndLockChannel(10) == 0) {
+    if (!NNS_SndLockChannel(10)) {
         if (alarm >= 0) {
             NNS_SndFreeAlarm(alarm);
         }
         NNS_SndUnlockCapture(3);
-        return 0;
+        return FALSE;
     }
     SND_SetupChannelPcm(1, waveFormat, left, loop ? 1 : 2, 0, length >> 2, volume, 0, timerPeriod, panLeft);
     SND_SetupCapture(0, captureFormat, left, length >> 2, loop, input, output);
@@ -116,7 +118,7 @@ s32 NNSi_SndCaptureStart(s32 type, void *left, void *right, u32 length, s32 form
         SND_SetOutputSelector(3, 3, 1, 1);
     }
     SND_StartTimer(playChannels, 3, alarm >= 0 ? 1 << alarm : 0, 0);
-    capture->mActiveFlag = 1;
+    capture->mActiveFlag = TRUE;
     capture->mType = type;
     capture->mChBitMask = 10;
     capture->mPlayChBitMask = playChannels;
@@ -133,8 +135,8 @@ s32 NNSi_SndCaptureStart(s32 type, void *left, void *right, u32 length, s32 form
     capture->mVolume = volume;
     NNSi_SndFaderInit(&capture->mFader);
     NNSi_SndFaderSet(&capture->mFader, volume << 8, 1);
-    capture->mFadeOutFlag = 0;
-    return 1;
+    capture->mFadeOutFlag = FALSE;
+    return TRUE;
 }
 
 void NNSi_SndCaptureStop(void) {
@@ -143,7 +145,7 @@ void NNSi_SndCaptureStop(void) {
     u32 tag;
 
     capture = &sCapParam;
-    if (capture->mActiveFlag == 0) {
+    if (!capture->mActiveFlag) {
         return;
     }
     hasAlarm = capture->mAlarmNo >= 0;
@@ -152,7 +154,7 @@ void NNSi_SndCaptureStop(void) {
         tag = SND_GetCurrentCommandTag();
         SND_FlushCommand(1);
         SND_WaitForCommandProc(tag);
-        while (ReceiveMessage(&sMesgQ, 0, 0) != 0) {
+        while (ReceiveMessage(&sMesgQ, NULL, 0)) {
         }
     }
     if (capture->mCapBitMask != 0) {
@@ -167,7 +169,7 @@ void NNSi_SndCaptureStop(void) {
     if (capture->mType == 1) {
         SND_SetOutputSelector(0, 0, 0, 0);
     }
-    capture->mActiveFlag = 0;
+    capture->mActiveFlag = FALSE;
 }
 
 void NNSi_SndCaptureBeginSleep(void) {
@@ -175,7 +177,7 @@ void NNSi_SndCaptureBeginSleep(void) {
     u32 tag;
 
     capture = &sCapParam;
-    if (capture->mActiveFlag == 0) {
+    if (!capture->mActiveFlag) {
         return;
     }
     SND_StopTimer(capture->mPlayChBitMask, capture->mCapBitMask, capture->mAlarmNo >= 0 ? 1 << capture->mAlarmNo : 0,
@@ -189,7 +191,7 @@ void NNSi_SndCaptureEndSleep(void) {
     CaptureParam *capture;
 
     capture = &sCapParam;
-    if (capture->mActiveFlag == 0) {
+    if (!capture->mActiveFlag) {
         return;
     }
     capture->mCurBuffer = 0;
@@ -214,13 +216,12 @@ void AlarmCallback(void *arg) {
     void *left;
     void *right;
     struct EffectInfo *message;
-    s32 nextIndex;
 
     chunkSize = capture->mBufLen / (u32) capture->mInterval;
     offset = chunkSize * capture->mCurBuffer;
     left = capture->mBufferL + offset;
     right = capture->mBufferR + offset;
-    if (sIsThreadCreated != 0) {
+    if (sIsThreadCreated) {
         message = &sEffectInfoBuffer[sCurEffectInfo];
         message->mCap = capture;
         message->mBlockSize = chunkSize;
@@ -228,9 +229,7 @@ void AlarmCallback(void *arg) {
         message->mBufferL = left;
         message->mBufferR = right;
         SendMessage(&sMesgQ, (OSMessage) message, 0);
-        nextIndex = sCurEffectInfo + 1;
-        sCurEffectInfo = nextIndex;
-        if (nextIndex >= 8) {
+        if (++sCurEffectInfo >= 8) {
             sCurEffectInfo = 0;
         }
     } else {

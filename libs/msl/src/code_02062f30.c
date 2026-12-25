@@ -1,11 +1,11 @@
 #include "code_02062f30.h"
 
-s32 CountLowZeroBits(u32 x) {
+s32 CountLowZeroBits(u32 value) {
     u8 *bytePointer;
     s32 count;
 
-    if (x != 0) {
-        bytePointer = (u8 *) &x;
+    if (value != 0) {
+        bytePointer = (u8 *) &value;
         count = 0;
         while (*bytePointer == 0) {
             bytePointer++;
@@ -33,6 +33,7 @@ s32 DigitsRoundCompare(const struct DecimalDigits *record, s32 digitCount) {
         return -1;
     }
     end = record->mDigits + record->mDigitCount;
+    // Exactly half rounds to the even digit.
     for (digit++; digit < end; digit++) {
         if (*digit != 0) {
             return 1;
@@ -88,7 +89,8 @@ void DigitsFromU64(struct DecimalDigits *out, u64 value) {
     for (; value != 0; value /= 10) {
         out->mDigits[out->mDigitCount++] = value % 10;
     }
-    for (leftDigit = out->mDigits, rightDigit = leftDigit + out->mDigitCount - 1; leftDigit < rightDigit; leftDigit++, rightDigit--) {
+    for (leftDigit = out->mDigits, rightDigit = leftDigit + out->mDigitCount - 1; leftDigit < rightDigit;
+         leftDigit++, rightDigit--) {
         swapDigit = *leftDigit;
         *leftDigit = *rightDigit;
         *rightDigit = swapDigit;
@@ -107,21 +109,21 @@ void DigitsMultiply(struct DecimalDigits *out, const struct DecimalDigits *first
     out->mSign = 0;
 
     for (; i > 0; i--) {
-        s32 k = secondFactor->mDigitCount - 1;
-        s32 j = i - k - 1;
+        s32 secondIndex = secondFactor->mDigitCount - 1;
+        s32 firstIndex = i - secondIndex - 1;
         s32 termCount;
         s32 firstFactorRemaining;
         const u8 *firstFactorDigit;
         const u8 *secondFactorDigit;
 
-        if (j < 0) {
-            j = 0;
-            k = i - 1;
+        if (firstIndex < 0) {
+            firstIndex = 0;
+            secondIndex = i - 1;
         }
-        firstFactorDigit = firstFactor->mDigits + j;
-        secondFactorDigit = secondFactor->mDigits + k;
-        termCount = k + 1;
-        firstFactorRemaining = firstFactor->mDigitCount - j;
+        firstFactorDigit = firstFactor->mDigits + firstIndex;
+        secondFactorDigit = secondFactor->mDigits + secondIndex;
+        termCount = secondIndex + 1;
+        firstFactorRemaining = firstFactor->mDigitCount - firstIndex;
         if (termCount > firstFactorRemaining) {
             termCount = firstFactorRemaining;
         }
@@ -155,14 +157,14 @@ void DigitsMultiply(struct DecimalDigits *out, const struct DecimalDigits *first
 
         for (rest = digit + 1; rest < end; rest++) {
             if (*rest != 0) {
-                goto l1;
+                goto roundUp;
             }
         }
         if ((digit[-1] & 1) == 0) {
             return;
         }
     }
-l1:
+roundUp:
     DigitsIncrement(out, out->mDigitCount);
 }
 
@@ -187,13 +189,13 @@ void DigitsFromString(struct DecimalDigits *out, const char *str, s16 exponent) 
     if (*cursor <= 5) {
         for (rest = cursor + 1; *rest != 0; rest++) {
             if (*rest != '0') {
-                goto l1;
+                goto roundUp;
             }
         }
         if ((out->mDigits[i - 1] & 1) == 0) {
             return;
         }
     }
-l1:
+roundUp:
     DigitsIncrement(out, out->mDigitCount);
 }

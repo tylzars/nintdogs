@@ -95,20 +95,20 @@ NNSSndArcPlayerInfo *ArcGetPlayerInfo(s32 playerNo) {
     NNSSndArcInfo *info = arc->mInfo;
     NNSSndArcInfo *infoBase;
     u32 offset = info->mPlayerInfoOffset;
-    ArcOffsetTable *table = offset == 0 ? 0 : PTR_AT(ArcOffsetTable, info, offset);
+    ArcOffsetTable *table = offset == 0 ? NULL : PTR_AT(ArcOffsetTable, info, offset);
 
-    if (table == 0) {
-        return 0;
+    if (table == NULL) {
+        return NULL;
     }
     if (playerNo < 0) {
-        return 0;
+        return NULL;
     }
     if (playerNo >= table->mCount) {
-        return 0;
+        return NULL;
     }
     offset = table->mOffset[playerNo];
     infoBase = arc->mInfo;
-    return offset == 0 ? 0 : PTR_AT(NNSSndArcPlayerInfo, infoBase, offset);
+    return offset == 0 ? NULL : PTR_AT(NNSSndArcPlayerInfo, infoBase, offset);
 }
 
 NNSSndArcGroupInfo *ArcGetGroupInfo(s32 groupNo) {
@@ -116,20 +116,20 @@ NNSSndArcGroupInfo *ArcGetGroupInfo(s32 groupNo) {
     NNSSndArcInfo *info = arc->mInfo;
     NNSSndArcInfo *infoBase;
     u32 offset = info->mGroupInfoOffset;
-    ArcOffsetTable *table = offset == 0 ? 0 : PTR_AT(ArcOffsetTable, info, offset);
+    ArcOffsetTable *table = offset == 0 ? NULL : PTR_AT(ArcOffsetTable, info, offset);
 
-    if (table == 0) {
-        return 0;
+    if (table == NULL) {
+        return NULL;
     }
     if (groupNo < 0) {
-        return 0;
+        return NULL;
     }
     if (groupNo >= table->mCount) {
-        return 0;
+        return NULL;
     }
     offset = table->mOffset[groupNo];
     infoBase = arc->mInfo;
-    return offset == 0 ? 0 : PTR_AT(NNSSndArcGroupInfo, infoBase, offset);
+    return offset == 0 ? NULL : PTR_AT(NNSSndArcGroupInfo, infoBase, offset);
 }
 
 u32 ArcGetFileSize(u32 fileId) {
@@ -155,7 +155,7 @@ s32 ArcReadFile(u32 fileId, void *buffer, u32 size, u32 offset) {
     if (size > restSize) {
         size = restSize;
     }
-    if (SeekFile(&arc->mFile, entry->mOffset + offset, 0) == 0) {
+    if (!SeekFile(&arc->mFile, entry->mOffset + offset, 0)) {
         return -1;
     }
     return FS_ReadFile(&arc->mFile, buffer, size);
@@ -165,7 +165,7 @@ void *ArcGetFileAddress(u32 fileId) {
     NNSSndArcFat *fat = sCurrent->mFat;
 
     if (fileId >= fat->mCount) {
-        return 0;
+        return NULL;
     }
     return fat->mFiles[fileId].mMem;
 }
@@ -177,17 +177,17 @@ void ArcSetFileAddress(u32 fileId, void *address) {
 void InfoDisposeCallback(void *mem, u32 size, void *data1, u32 data2) {
     NNSSndArc *arc = data1;
 
-    arc->mInfo = 0;
+    arc->mInfo = NULL;
 }
 
 void FatDisposeCallback(void *mem, u32 size, void *data1, u32 data2) {
     NNSSndArc *arc = data1;
 
-    arc->mFat = 0;
+    arc->mFat = NULL;
 }
 
 void SymbolDisposeCallback(void *mem, u32 size, void *data1, u32 data2) {
     NNSSndArc *arc = data1;
 
-    arc->mSymbol = 0;
+    arc->mSymbol = NULL;
 }

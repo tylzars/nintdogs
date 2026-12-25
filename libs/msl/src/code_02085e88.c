@@ -35,11 +35,11 @@ void DrawAlignedText(struct Font *font, struct TextCanvas *canvas, struct TextAn
     ComputeTextLineWidth(font, text, &lineWidth, charSpacing);
     drawX -= GetLineAlignOffset(anchorX, lineWidth);
     for (code = *text; code != 0; code = *++text) {
-        if (code == 0xa) {
+        if (code == '\n') {
             ComputeTextLineWidth(font, text + 1, &lineWidth, charSpacing);
             drawX = originX - GetLineAlignOffset(anchorX, lineWidth);
             drawY += font->mCellHeight + lineSpacing;
-        } else if (code != 0xd) {
+        } else if (code != '\r') {
             glyph = FindFontGlyphIndex(font, code);
             DrawGlyph(font, canvas, drawX - font->mCharWidths[glyph].mLeftOffset, drawY, glyph, color);
             drawX += charSpacing + font->mCharWidths[glyph].mWidth;
@@ -66,11 +66,11 @@ u16 *ComputeTextLineWidth(struct Font *font, u16 *str, s32 *outWidth, s32 spacin
 
     width = 0;
     for (code = *str; code != 0; code = *++str) {
-        if (code == 0xa) {
+        if (code == '\n') {
             StoreLineWidth(outWidth, width, spacing);
             return str + 1;
         }
-        if (code != 0xd) {
+        if (code != '\r') {
             width += spacing + GetCharWidth(font, code);
         }
     }
@@ -109,7 +109,7 @@ s32 ComputeTextBlockHeight(struct Font *font, u16 *str, s32 lineSpacing) {
     }
     lineStep = lineSpacing + height;
     do {
-        if (code == 0xa) {
+        if (code == '\n') {
             height += lineStep;
         }
         code = *++str;
@@ -123,7 +123,7 @@ s32 GetCharLeftOffset(struct Font *font, s32 code) {
 
 BOOL SetFallbackChar(struct Font *font, s32 code) {
     s32 glyph;
-    s32 changed;
+    BOOL changed;
 
     glyph = FindFontGlyphIndex(font, code);
     if (glyph != font->mFallbackIndex) {

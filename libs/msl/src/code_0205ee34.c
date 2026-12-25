@@ -38,7 +38,7 @@ char *FormatDoubleHex(double value, char *end, FmtSpec spec) {
     digitOptions.mUnk_00 = 0;
     digitOptions.mDigitCount = 32;
     ComputeDoubleDigits(&digitOptions, value, &record);
-    if (0.0 == fabs(value)) {
+    if (fabs(value) == 0.0) {
         cursor = end - 6;
         strcpy(cursor, "0x0p0");
         return cursor;
@@ -247,14 +247,14 @@ char *FormatDouble(double value, char *end, FmtSpec spec) {
         case 'I':
             if (value < 0.0) {
                 cursor = end - 5;
-                if ((conversion < 0 || conversion >= 128) ? 0 : gCharClassFlags[conversion] & 0x200) {
+                if ((conversion < 0 || conversion >= 128) ? 0 : gCharClassFlags[conversion] & CHAR_CLASS_UPPER) {
                     strcpy(cursor, "-INF");
                 } else {
                     strcpy(cursor, "-inf");
                 }
             } else {
                 cursor = end - 4;
-                if ((conversion < 0 || conversion >= 128) ? 0 : gCharClassFlags[conversion] & 0x200) {
+                if ((conversion < 0 || conversion >= 128) ? 0 : gCharClassFlags[conversion] & CHAR_CLASS_UPPER) {
                     strcpy(cursor, "INF");
                 } else {
                     strcpy(cursor, "inf");
@@ -264,14 +264,14 @@ char *FormatDouble(double value, char *end, FmtSpec spec) {
         case 'N':
             if (record.mSign != 0) {
                 cursor = end - 5;
-                if ((conversion < 0 || conversion >= 128) ? 0 : gCharClassFlags[conversion] & 0x200) {
+                if ((conversion < 0 || conversion >= 128) ? 0 : gCharClassFlags[conversion] & CHAR_CLASS_UPPER) {
                     strcpy(cursor, "-NAN");
                 } else {
                     strcpy(cursor, "-nan");
                 }
             } else {
                 cursor = end - 4;
-                if ((conversion < 0 || conversion >= 128) ? 0 : gCharClassFlags[conversion] & 0x200) {
+                if ((conversion < 0 || conversion >= 128) ? 0 : gCharClassFlags[conversion] & CHAR_CLASS_UPPER) {
                     strcpy(cursor, "NAN");
                 } else {
                     strcpy(cursor, "nan");

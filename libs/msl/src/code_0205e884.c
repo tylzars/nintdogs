@@ -10,12 +10,12 @@ int FileFlushBuffer(FILE *stream, u32 *writtenOut) {
     pending = stream->mBufferNext - stream->mBuffer;
     if (pending != 0) {
         stream->mBufferRemaining = pending;
-        if (stream->mNoNewlineConversion == 0) {
+        if (!stream->mNoNewlineConversion) {
             ConvertNewlinesNop(stream->mBuffer, &stream->mBufferRemaining);
         }
         result = stream->mWriteFunc(stream->mWriteFuncFirstArg, stream->mBuffer, &stream->mBufferRemaining,
                                     stream->mWriteFuncLastArg);
-        if (writtenOut != 0) {
+        if (writtenOut != NULL) {
             *writtenOut = stream->mBufferRemaining;
         }
         if (result != 0) {

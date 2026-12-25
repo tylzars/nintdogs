@@ -19,9 +19,9 @@ void exit(s32 status) {
     if (gAborted == 0) {
         RunGlobalDestructors();
         exitCallback = gExitCallback;
-        if (exitCallback != 0) {
+        if (exitCallback != NULL) {
             exitCallback();
-            gExitCallback = 0;
+            gExitCallback = NULL;
         }
     }
     ExitTail(status);
@@ -56,9 +56,9 @@ void ExitTail(void) {
         gExitFunctions[--gExitFunctionCount]();
     }
     UnlockExitMutex(0);
-    if (gExitTailCallback != 0) {
+    if (gExitTailCallback != NULL) {
         gExitTailCallback();
-        gExitTailCallback = 0;
+        gExitTailCallback = NULL;
     }
-    ExitViaSwi(fflush(0));
+    ExitViaSwi(fflush(NULL));
 }

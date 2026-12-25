@@ -6,7 +6,7 @@
 u32 gSplRandomState;
 
 static inline u32 AdvanceChildRandom(void) {
-    gSplRandomState = gSplRandomState * 0x5eedf715 + 0x1b0cb173;
+    ADVANCE_PARTICLE_RANDOM();
     return gSplRandomState >> 0x17;
 }
 
@@ -23,16 +23,10 @@ void SPLEmitter_EmitChildren(ParticleInstance *ptcl, struct ParticleEmitter *emt
     ParticleInstance *child;
     ParticleChildAnim *childAnim;
     s32 childIndex;
-    s32 childCount;
     s32 velocityScale;
 
     childAnim = emtr->mResource->mChildAnim;
-    childIndex = 0;
-    childCount = childAnim->mChildCount;
-    if (childCount <= 0) {
-        return;
-    }
-    do {
+    for (childIndex = 0; childIndex < childAnim->mChildCount; childIndex++) {
         child = SPLList_PopFront(list);
         if (!child) {
             return;
@@ -72,15 +66,15 @@ void SPLEmitter_EmitChildren(ParticleInstance *ptcl, struct ParticleEmitter *emt
         child->mTextureIndex = childAnim->mTextureIndex;
         child->mSecondTimeScale = 0xffff / ((s32) ((u32) ptcl->mLife >> 1));
         child->mFirstTimeScale = 0xffff / ptcl->mLife;
-        childIndex++;
         child->mSecondTimeOffset = 0;
-    } while (childIndex < childAnim->mChildCount);
+    }
 }
 
 static inline void WritePlaneTexCoord(s32 texU, s32 texV) {
     *(volatile s32 *) 0x4000488 = (u16) (s16) (texU >> 8) | ((u16) (s16) (texV >> 8) << 0x10);
 }
 
+// Draws a textured quad, one texture coordinate and one packed vertex per corner.
 void SPLUtil_DrawXYPlane(u8 texCoordUShift, u8 texCoordVShift) {
     *(volatile s32 *) 0x4000500 = 1;
     WritePlaneTexCoord(0, 0);

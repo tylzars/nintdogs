@@ -26,9 +26,9 @@ void NNS_GfdResetFrmTexVramState(void) {
     }
     for (regionIndex = 0; regionIndex < 5; regionIndex++) {
         if (regionIndex < (s32) numBanks) {
-            region->mBActive = 1;
+            region->mBActive = TRUE;
         } else {
-            region->mBActive = 0;
+            region->mBActive = FALSE;
         }
         if (region->mBHalfSize != 0) {
             region->mHead = 0;
@@ -41,7 +41,7 @@ void NNS_GfdResetFrmTexVramState(void) {
     }
 }
 
-static inline u32 AllocTex4x4_inline(u32 size, u32 *addr) {
+static inline BOOL AllocTex4x4_inline(u32 size, u32 *addr) {
     s32 regionIndex;
     volatile NNSGfdFrmTexRegionState *region;
     NNSGfdFrmTexRegionState *palRegion;
@@ -50,7 +50,7 @@ static inline u32 AllocTex4x4_inline(u32 size, u32 *addr) {
     halfSize = size >> 1;
     for (regionIndex = 0; regionIndex < 2; regionIndex++) {
         region = tex4x4SearchArray_[regionIndex];
-        if (region->mBActive != 0 && region->mTail - region->mHead >= size) {
+        if (region->mBActive && region->mTail - region->mHead >= size) {
             switch (region->mIndex) {
                 case FRM_TEX_REGION_4X4_FIRST:
                     palRegion = &vramRegions_[1];
@@ -59,40 +59,40 @@ static inline u32 AllocTex4x4_inline(u32 size, u32 *addr) {
                     palRegion = &vramRegions_[2];
                     break;
                 default:
-                    palRegion = 0;
+                    palRegion = NULL;
                     break;
             }
-            if (palRegion->mBActive != 0 && palRegion->mTail - palRegion->mHead >= halfSize) {
+            if (palRegion->mBActive && palRegion->mTail - palRegion->mHead >= halfSize) {
                 *addr = region->mHead;
                 region->mHead = *addr + size;
                 palRegion->mHead += halfSize;
                 *addr += region->mBaseAddress;
-                return 1;
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
-static inline u32 AllocTexNrm_inline(u32 size, u32 *addr) {
+static inline BOOL AllocTexNrm_inline(u32 size, u32 *addr) {
     s32 normRegionIndex;
     volatile NNSGfdFrmTexRegionState *normRegion;
 
     for (normRegionIndex = 0; normRegionIndex < 5; normRegionIndex++) {
         normRegion = texNrmSearchArray_[normRegionIndex];
-        if (normRegion->mBActive != 0 && normRegion->mTail - normRegion->mHead >= size) {
+        if (normRegion->mBActive && normRegion->mTail - normRegion->mHead >= size) {
             normRegion->mTail -= size;
             *addr = normRegion->mTail + normRegion->mBaseAddress;
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 u32 NNS_GfdAllocFrmTexVram(u32 szByte, u32 is4x4comp, u32 opt) {
     u32 addr;
     u32 size;
-    u32 found;
+    BOOL found;
 
     if (szByte == 0) {
         size = 0x10;
@@ -102,12 +102,12 @@ u32 NNS_GfdAllocFrmTexVram(u32 szByte, u32 is4x4comp, u32 opt) {
     if (size >= 0x7fff0) {
         return 0;
     }
-    if (is4x4comp != 0) {
+    if (is4x4comp) {
         found = AllocTex4x4_inline(size, &addr);
     } else {
         found = AllocTexNrm_inline(size, &addr);
     }
-    if (found != 0) {
+    if (found) {
         return ((addr >> 3) & 0xffff) | ((size >> 4) << 16) | (is4x4comp << 31);
     }
     return 0;

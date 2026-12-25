@@ -4,8 +4,7 @@
 #include "reentrant_thread_mutex.h"
 #include "code_0207f3ec.h"
 #include "critical_regions.h"
-
-void (*gRaiseHandlers[7])(s32);
+#include "microphone_result_store_callback.h"
 
 void (*gRaiseHandlers[7])(s32);
 
@@ -31,6 +30,7 @@ char *strcpy(char *dst, const char *src) {
             dstCursor++;
             srcCursor++;
         }
+        // The sum has a top bit set when the word may hold a zero byte; other words are copied whole.
         word = *(u32 *) srcCursor;
         if (!((word + 0xfefefeff) & 0x80808080)) {
             dstCursor -= 4;
@@ -107,21 +107,21 @@ s32 strcmp(const char *left, const char *right) {
                 leftValue = *(u32 *) (leftCursor += 4);
                 rightValue = *(u32 *) (rightCursor += 4);
                 if ((leftValue + 0xfefefeff) & 0x80808080) {
-                    goto l1;
+                    goto compareByte;
                 }
             }
             leftCursor--;
             rightCursor--;
-            goto l2;
+            goto compareRest;
         }
-    l1:
+    compareByte:
         leftValue = *leftCursor;
         rightValue = *rightCursor;
         if (leftValue - rightValue) {
             return leftValue - rightValue;
         }
     }
-l2:
+compareRest:
     if (leftValue == 0) {
         return 0;
     }
@@ -172,23 +172,23 @@ static inline void UnlockRaiseMutex(s32 lockIndex) {
 }
 
 s32 raise(s32 signalNumber) {
-    void (*f)(s32);
+    void (*handler)(s32);
 
     if (signalNumber < 1 || signalNumber > 7) {
         return -1;
     }
     LockRaiseMutex(7);
-    f = gRaiseHandlers[signalNumber - 1];
-    if (f != (void (*)(s32)) 1) {
-        gRaiseHandlers[signalNumber - 1] = 0;
+    handler = gRaiseHandlers[signalNumber - 1];
+    if (handler != RAISE_HANDLER_IGNORE) {
+        gRaiseHandlers[signalNumber - 1] = NULL;
     }
     UnlockRaiseMutex(7);
-    if (f == (void (*)(s32)) 1 || (f == 0 && signalNumber == 1)) {
+    if (handler == RAISE_HANDLER_IGNORE || (handler == NULL && signalNumber == 1)) {
         return 0;
     }
-    if (f == 0) {
+    if (handler == NULL) {
         exit(0);
     }
-    f(signalNumber);
+    handler(signalNumber);
     return 0;
 }

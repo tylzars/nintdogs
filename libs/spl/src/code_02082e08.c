@@ -63,7 +63,6 @@ void SPLDraw_Child_Billboard(struct SPLManager *mgr, ParticleInstance *ptcl) {
     s32 baseScale;
     s32 width;
     s32 height;
-    s32 angleIndex;
 
     baseScale = mgr->mRenderStateEmitter->mResource->mHeader->mBaseScale;
     alpha = ptcl->mBaseAlpha * (ptcl->mAnimAlpha + 1) >> 5;
@@ -75,10 +74,9 @@ void SPLDraw_Child_Billboard(struct SPLManager *mgr, ParticleInstance *ptcl) {
     }
     ComputeBillboardScaleAndPos(mgr, ptcl, &width, &height, baseScale, &viewPos);
     MTX_MultVec43(&viewPos, viewMtx, &viewPos);
-    angleIndex = ptcl->mAngle >> 4;
     {
-        s32 sinAngle = FX_SinCosTable_[angleIndex * 2];
-        s32 cosAngle = FX_SinCosTable_[angleIndex * 2 + 1];
+        s32 sinAngle = SIN_OF_ANGLE(ptcl->mAngle);
+        s32 cosAngle = COS_OF_ANGLE(ptcl->mAngle);
 
         billboardMtx.mRows[0].x = MUL_FIXED12_ROUNDED(cosAngle, width);
         billboardMtx.mRows[1].x = MUL_FIXED12_ROUNDED(-sinAngle, height);
@@ -125,23 +123,7 @@ void SPLDraw_DirectionalBillboard(struct SPLManager *mgr, ParticleInstance *ptcl
     if (alpha == 0) {
         return;
     }
-    height = ptcl->mSize;
-    width = MUL_FIXED12_ROUNDED(height, baseScale);
-    switch (mgr->mRenderStateEmitter->mResource->mHeader->mDrawParams.mScaleMode) {
-        case 0:
-            width = MUL_FIXED12_ROUNDED(width, ptcl->mScale);
-            height = MUL_FIXED12_ROUNDED(height, ptcl->mScale);
-            break;
-        case 1:
-            width = MUL_FIXED12_ROUNDED(width, ptcl->mScale);
-            break;
-        case 2:
-            height = MUL_FIXED12_ROUNDED(height, ptcl->mScale);
-            break;
-    }
-    viewPos.x = ptcl->mOffset.x + ptcl->mEmitterPosition.x;
-    viewPos.y = ptcl->mOffset.y + ptcl->mEmitterPosition.y;
-    viewPos.z = ptcl->mOffset.z + ptcl->mEmitterPosition.z;
+    ComputeBillboardScaleAndPos(mgr, ptcl, &width, &height, baseScale, &viewPos);
     sideDir = ptcl->mVelocity;
     viewZAxis.x = viewMtx->mRows[0].z;
     viewZAxis.y = viewMtx->mRows[1].z;
@@ -157,14 +139,15 @@ void SPLDraw_DirectionalBillboard(struct SPLManager *mgr, ParticleInstance *ptcl
     velocityDir = ptcl->mVelocity;
     VEC_Normalize(&velocityDir, &velocityDir);
     viewDot = MUL_FIXED12_ROUNDED(velocityDir.z, -viewMtx->mRows[2].z) +
-         (MUL_FIXED12_ROUNDED(velocityDir.x, -viewMtx->mRows[0].z) + MUL_FIXED12_ROUNDED(velocityDir.y, -viewMtx->mRows[1].z));
+              (MUL_FIXED12_ROUNDED(velocityDir.x, -viewMtx->mRows[0].z) +
+               MUL_FIXED12_ROUNDED(velocityDir.y, -viewMtx->mRows[1].z));
     if (viewDot < 0) {
         viewDot = -viewDot;
     }
     height = MUL_FIXED12_ROUNDED(
         height, MUL_FIXED12_ROUNDED(0x1000 - viewDot,
-                                (s32) mgr->mRenderStateEmitter->mResource->mHeader->mDrawParams.mStretchFactor) +
-                0x1000);
+                                    (s32) mgr->mRenderStateEmitter->mResource->mHeader->mDrawParams.mStretchFactor) +
+                    0x1000);
     BuildDirectionalBillboardMtx(&billboardMtx, &viewPos, width, height, &sideDir);
     reg_G3_MTX_IDENTITY = 0;
     G3_MultMtx43(&billboardMtx);
@@ -198,23 +181,7 @@ void SPLDraw_Child_DirectionalBillboard(struct SPLManager *mgr, ParticleInstance
     if (alpha == 0) {
         return;
     }
-    height = ptcl->mSize;
-    width = MUL_FIXED12_ROUNDED(height, baseScale);
-    switch (mgr->mRenderStateEmitter->mResource->mHeader->mDrawParams.mScaleMode) {
-        case 0:
-            width = MUL_FIXED12_ROUNDED(width, ptcl->mScale);
-            height = MUL_FIXED12_ROUNDED(height, ptcl->mScale);
-            break;
-        case 1:
-            width = MUL_FIXED12_ROUNDED(width, ptcl->mScale);
-            break;
-        case 2:
-            height = MUL_FIXED12_ROUNDED(height, ptcl->mScale);
-            break;
-    }
-    viewPos.x = ptcl->mOffset.x + ptcl->mEmitterPosition.x;
-    viewPos.y = ptcl->mOffset.y + ptcl->mEmitterPosition.y;
-    viewPos.z = ptcl->mOffset.z + ptcl->mEmitterPosition.z;
+    ComputeBillboardScaleAndPos(mgr, ptcl, &width, &height, baseScale, &viewPos);
     sideDir = ptcl->mVelocity;
     viewZAxis.x = viewMtx->mRows[0].z;
     viewZAxis.y = viewMtx->mRows[1].z;
@@ -230,14 +197,15 @@ void SPLDraw_Child_DirectionalBillboard(struct SPLManager *mgr, ParticleInstance
     velocityDir = ptcl->mVelocity;
     VEC_Normalize(&velocityDir, &velocityDir);
     viewDot = MUL_FIXED12_ROUNDED(velocityDir.z, -viewMtx->mRows[2].z) +
-         (MUL_FIXED12_ROUNDED(velocityDir.x, -viewMtx->mRows[0].z) + MUL_FIXED12_ROUNDED(velocityDir.y, -viewMtx->mRows[1].z));
+              (MUL_FIXED12_ROUNDED(velocityDir.x, -viewMtx->mRows[0].z) +
+               MUL_FIXED12_ROUNDED(velocityDir.y, -viewMtx->mRows[1].z));
     if (viewDot < 0) {
         viewDot = -viewDot;
     }
     height = MUL_FIXED12_ROUNDED(
         height, MUL_FIXED12_ROUNDED(0x1000 - viewDot,
-                                (s32) mgr->mRenderStateEmitter->mResource->mHeader->mDrawParams.mStretchFactor) +
-                0x1000);
+                                    (s32) mgr->mRenderStateEmitter->mResource->mHeader->mDrawParams.mStretchFactor) +
+                    0x1000);
     BuildDirectionalBillboardMtx(&billboardMtx, &viewPos, width, height, &sideDir);
     reg_G3_MTX_IDENTITY = 0;
     G3_MultMtx43(&billboardMtx);

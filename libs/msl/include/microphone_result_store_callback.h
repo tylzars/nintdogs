@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+typedef void (*RaiseHandlerFunc)(s32);
+
 #define RAISE_HANDLER_IGNORE ((RaiseHandlerFunc) 1)
 #define FORMAT_MAX_LENGTH 0x1fd
 #define FORMAT_SPEC_INVALID 0xff

@@ -5,10 +5,10 @@
 #include "code_020737fc.h"
 
 // Captures the sound output into the buffer and plays it back.
-s32 StartSoundReverb(void *buffer, u32 bufSize, s32 format, s32 sampleRate, s32 volume) {
+BOOL StartSoundReverb(void *buffer, u32 bufSize, s32 format, s32 sampleRate, s32 volume) {
     StopSoundReverb(0);
-    if (sCapParam.mActiveFlag != 0) {
-        return 0;
+    if (sCapParam.mActiveFlag) {
+        return FALSE;
     }
     {
         vu32 zero = 0;
@@ -20,21 +20,19 @@ s32 StartSoundReverb(void *buffer, u32 bufSize, s32 format, s32 sampleRate, s32 
 }
 
 void StopSoundReverb(s32 fadeFrames) {
-    CaptureParam *cap;
-    s32 type;
+    CaptureParam *capture;
 
-    cap = &sCapParam;
-    if (cap->mActiveFlag == 0) {
+    capture = &sCapParam;
+    if (!capture->mActiveFlag) {
         return;
     }
-    type = cap->mType;
-    if (type != 0) {
+    if (capture->mType != 0) {
         return;
     }
     if (fadeFrames == 0) {
         NNSi_SndCaptureStop();
         return;
     }
-    NNSi_SndFaderSet(&cap->mFader, 0, fadeFrames);
-    cap->mFadeOutFlag = 1;
+    NNSi_SndFaderSet(&capture->mFader, 0, fadeFrames);
+    capture->mFadeOutFlag = TRUE;
 }

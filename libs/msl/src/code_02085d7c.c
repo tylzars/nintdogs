@@ -6,7 +6,7 @@ RectTableEntry *RectTableGetEntry(RectTable *table, s32 index) {
 
     entries = table->mEntries;
     if (index < 0 || index >= RectTableGetCount(table)) {
-        return 0;
+        return NULL;
     }
     return &entries[index];
 }

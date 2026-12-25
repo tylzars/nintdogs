@@ -51,22 +51,22 @@ void *NNS_SndHeapAlloc(NNSSndHeap *heap, u32 size, NNSSndHeapDisposeCallback cal
 void PlayerHeapDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
 
 BOOL NNS_SndPlayerCreateHeap(int index, NNSSndHeap *heap, u32 size) {
-    NNSSndPlayerHeap *block;
-    NNSSndHeap *inner;
+    NNSSndPlayerHeap *playerHeap;
+    NNSSndHeap *soundHeap;
 
-    block = NNS_SndHeapAlloc(heap, size + 0x14, PlayerHeapDisposeCallback, NULL, 0);
-    if (block == NULL) {
+    playerHeap = NNS_SndHeapAlloc(heap, size + 0x14, PlayerHeapDisposeCallback, NULL, 0);
+    if (playerHeap == NULL) {
         return FALSE;
     }
-    block->mPlayer = NULL;
-    block->mPlayerNo = index;
-    block->mHandle = NULL;
-    inner = NNS_SndHeapCreate(block->mHeapStorage, size);
-    if (inner == NULL) {
+    playerHeap->mPlayer = NULL;
+    playerHeap->mPlayerNo = index;
+    playerHeap->mHandle = NULL;
+    soundHeap = NNS_SndHeapCreate(playerHeap->mHeapStorage, size);
+    if (soundHeap == NULL) {
         return FALSE;
     }
-    block->mHandle = inner;
-    NNS_FndAppendListObject(&sPlayer[index].mHeapList, block);
+    playerHeap->mHandle = soundHeap;
+    NNS_FndAppendListObject(&sPlayer[index].mHeapList, playerHeap);
     return TRUE;
 }
 
@@ -188,13 +188,13 @@ void NNS_SndPlayerSetTrackPan(struct NNSSndSeqPlayer **handle, s32 tracks, s32 p
 }
 
 void SetSndTrackParam1a(struct NNSSndSeqPlayer **handle, s32 trackBitMask, s32 value) {
-    struct NNSSndSeqPlayer *player;
+    struct NNSSndSeqPlayer *seq;
 
-    player = *handle;
-    if (!player) {
+    seq = *handle;
+    if (!seq) {
         return;
     }
-    SetTrackParam1a(player->mPlayerNo, trackBitMask, value);
+    SetTrackParam1a(seq->mPlayerNo, trackBitMask, value);
 }
 
 void NNS_SndPlayerSetTrackModSpeed(struct NNSSndSeqPlayer **handle, s32 tracks, s32 speed) {
@@ -239,33 +239,33 @@ void NNS_SndPlayerSetSeqArcNo(NNSSndSeqPlayer **handle, int archive, int index) 
 }
 
 s32 GetSndSeqNo(struct NNSSndSeqPlayer **handle) {
-    struct NNSSndSeqPlayer *player;
+    struct NNSSndSeqPlayer *seq;
 
-    player = *handle;
-    if (!player) {
+    seq = *handle;
+    if (!seq) {
         return -1;
     }
-    return player->mSeqType != 1 ? -1 : player->mSeqNo;
+    return seq->mSeqType != 1 ? -1 : seq->mSeqNo;
 }
 
 s32 GetSndSeqArcNo(struct NNSSndSeqPlayer **handle) {
-    struct NNSSndSeqPlayer *player;
+    struct NNSSndSeqPlayer *seq;
 
-    player = *handle;
-    if (!player) {
+    seq = *handle;
+    if (!seq) {
         return -1;
     }
-    return player->mSeqType != 2 ? -1 : player->mSeqNo;
+    return seq->mSeqType != 2 ? -1 : seq->mSeqNo;
 }
 
 s32 GetSndSeqArcIndex(struct NNSSndSeqPlayer **handle) {
-    struct NNSSndSeqPlayer *player;
+    struct NNSSndSeqPlayer *seq;
 
-    player = *handle;
-    if (!player) {
+    seq = *handle;
+    if (!seq) {
         return -1;
     }
-    return player->mSeqType != 2 ? -1 : player->mSeqArcIndex;
+    return seq->mSeqType != 2 ? -1 : seq->mSeqArcIndex;
 }
 
 s16 SND_GetPlayerLocalVariable(s32 playerNo, s32 varNo);
@@ -278,7 +278,7 @@ BOOL NNS_SndPlayerReadVariable(NNSSndSeqPlayer **handle, int variable, s16 *valu
     if (seq == NULL) {
         return FALSE;
     }
-    if (seq->mStartFlag == 0) {
+    if (!seq->mStartFlag) {
         *value = -1;
         return TRUE;
     }
@@ -295,9 +295,9 @@ BOOL NNS_SndPlayerWriteVariable(NNSSndSeqPlayer **handle, int variable, s16 valu
     return TRUE;
 }
 
-s32 NNS_SndPlayerWriteGlobalVariable(s32 variable, s32 value) {
+BOOL NNS_SndPlayerWriteGlobalVariable(s32 variable, s32 value) {
     SND_SetPlayerGlobalVariable(variable, value);
-    return 1;
+    return TRUE;
 }
 
 void NNS_FndInitList(NNSFndList *list, u16 offset);
@@ -336,12 +336,12 @@ void NNSi_SndPlayerMain(void) {
     status = SND_GetPlayerStatus();
     for (seq = NNS_FndGetNextListObject(&sPrioList, NULL); seq != NULL; seq = next) {
         next = NNS_FndGetNextListObject(&sPrioList, seq);
-        if (seq->mStartFlag == 0) {
-            if (SND_IsFinishedCommandTag(seq->mCommandTag) != 0) {
-                seq->mStartFlag = 1;
+        if (!seq->mStartFlag) {
+            if (SND_IsFinishedCommandTag(seq->mCommandTag)) {
+                seq->mStartFlag = TRUE;
             }
         }
-        if (seq->mStartFlag != 0) {
+        if (seq->mStartFlag) {
             if ((status & (1 << seq->mPlayerNo)) == 0) {
                 ShutdownPlayer(seq);
                 continue;
@@ -363,7 +363,7 @@ void NNSi_SndPlayerMain(void) {
             seq->mVolume = volume;
         }
         if (seq->mStatus == SEQ_PLAYER_FADING_OUT) {
-            if (NNSi_SndFaderIsFinished(&seq->mFader) != 0) {
+            if (NNSi_SndFaderIsFinished(&seq->mFader)) {
                 ForceStopSeq(seq);
             }
         }
@@ -475,8 +475,8 @@ NNSSndHeap *NNSi_SndPlayerAllocHeap(int index, NNSSndSeqPlayer *seq) {
 }
 
 void InitPlayer(NNSSndSeqPlayer *seq) {
-    seq->mPauseFlag = 0;
-    seq->mStartFlag = 0;
+    seq->mPauseFlag = FALSE;
+    seq->mStartFlag = FALSE;
     seq->mSeqType = 0;
     seq->mVolume = 0;
     seq->mInitVolume = 0x7f;
@@ -595,6 +595,3 @@ void SetPlayerPriority(NNSSndSeqPlayer *seq, int priority) {
     }
     InsertPrioList(seq);
 }
-
-void NNSi_SndPlayerInit(void);
-void NNSi_SndPlayerMain(void);

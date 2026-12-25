@@ -32,7 +32,7 @@ void SingleWaveDisposeCallback(void *mem, u32 size, void *data1, u32 data2) {
     u8 *wave = mem;
 
     if (wave == SND_GetWaveDataAddress(data1, data2)) {
-        SND_SetWaveDataAddress(data1, data2, 0);
+        SND_SetWaveDataAddress(data1, data2, NULL);
     }
     SND_InvalidateWaveData(wave, wave + size);
 }
@@ -45,7 +45,7 @@ BOOL LoadSingleWave(SNDWaveArc *waveArc, s32 waveNo, u32 fileId, NNSSndHeap *hea
     u32 startOffset;
     void *buffer;
 
-    if (SND_GetWaveDataAddress(waveArc, waveNo) != 0) {
+    if (SND_GetWaveDataAddress(waveArc, waveNo) != NULL) {
         return TRUE;
     }
     waveTotal = SND_GetWaveDataCount(waveArc);
@@ -53,11 +53,11 @@ BOOL LoadSingleWave(SNDWaveArc *waveArc, s32 waveNo, u32 fileId, NNSSndHeap *hea
     startOffset = entry[15];
     end = waveNo < waveTotal - 1 ? entry[16] : waveArc->mFileSize;
     len = end - startOffset;
-    if (heap == 0) {
+    if (heap == NULL) {
         return FALSE;
     }
     buffer = NNS_SndHeapAlloc(heap, len + 32, SingleWaveDisposeCallback, waveArc, waveNo);
-    if (buffer == 0) {
+    if (buffer == NULL) {
         return FALSE;
     }
     if (ArcReadFile(fileId, buffer, len, startOffset) != len) {
@@ -75,12 +75,12 @@ BOOL LoadSingleWaves(SNDWaveArc *waveArc, SNDBankData *bank, s32 waveArcNo, u32 
 
     SND_GetFirstInstDataPos(&firstPos);
     pos = firstPos;
-    if (bank == 0) {
+    if (bank == NULL) {
         return FALSE;
     }
-    while (SND_GetNextInstData(bank, &inst, &pos) != 0) {
+    while (SND_GetNextInstData(bank, &inst, &pos)) {
         if (inst.mType == 1 && waveArcNo == inst.mSimple.mWave.mSecond) {
-            if (LoadSingleWave(waveArc, inst.mSimple.mWave.mFirst, fileId, heap) == 0) {
+            if (!LoadSingleWave(waveArc, inst.mSimple.mWave.mFirst, fileId, heap)) {
                 return FALSE;
             }
         }
@@ -97,21 +97,21 @@ NNSSndHeap *NNS_SndHeapCreate(void *startAddress, u32 size) {
     end = (u32) startAddress + size;
     heap = (NNSSndHeap *) (((u32) startAddress + 3) & ~3);
     if ((u32) heap > end) {
-        return 0;
+        return NULL;
     }
     remaining = end - (u32) heap;
-    if (remaining < 16) {
-        return 0;
+    if (remaining < sizeof(NNSSndHeap)) {
+        return NULL;
     }
-    handle = NNS_FndCreateFrmHeapEx(heap + 1, remaining - 16, 0);
-    if (handle == 0) {
-        return 0;
+    handle = NNS_FndCreateFrmHeapEx(heap + 1, remaining - sizeof(NNSSndHeap), 0);
+    if (handle == NULL) {
+        return NULL;
     }
-    if (InitHeap(heap, handle) != 0) {
+    if (InitHeap(heap, handle)) {
         return heap;
     }
     NNS_FndDestroyFrmHeap(handle);
-    return 0;
+    return NULL;
 }
 
 void NNS_SndHeapDestroy(NNSSndHeap *heap) {

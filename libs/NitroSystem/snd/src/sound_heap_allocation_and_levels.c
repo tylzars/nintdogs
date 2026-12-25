@@ -14,11 +14,11 @@ void *NNS_SndHeapAlloc(NNSSndHeap *heap, u32 size, NNSSndHeapDisposeCallback cal
     NNSSndHeapBlock *heapBlock;
     NNSSndHeapSection *heapSection;
 
-    heapBlock = NNS_FndAllocFromFrmHeapEx(heap->mHandle, ((size + 31) & ~31) + 32, 32);
-    if (heapBlock == 0) {
-        return 0;
+    heapBlock = NNS_FndAllocFromFrmHeapEx(heap->mHandle, ((size + 31) & ~31) + sizeof(NNSSndHeapBlock), 32);
+    if (heapBlock == NULL) {
+        return NULL;
     }
-    heapSection = NNS_FndGetPrevListObject(&heap->mSectionList, 0);
+    heapSection = NNS_FndGetPrevListObject(&heap->mSectionList, NULL);
     heapBlock->mSize = size;
     heapBlock->mCallback = callback;
     heapBlock->mData1 = data1;
@@ -28,10 +28,10 @@ void *NNS_SndHeapAlloc(NNSSndHeap *heap, u32 size, NNSSndHeapDisposeCallback cal
 }
 
 s32 NNS_SndHeapSaveState(NNSSndHeap *heap) {
-    if (NNS_FndRecordStateForFrmHeap(heap->mHandle, heap->mSectionList.mCount) == 0) {
+    if (!NNS_FndRecordStateForFrmHeap(heap->mHandle, heap->mSectionList.mCount)) {
         return -1;
     }
-    if (NewSection(heap) != 0) {
+    if (NewSection(heap)) {
         return heap->mSectionList.mCount - 1;
     }
     NNS_FndFreeByStateToFrmHeap(heap->mHandle, 0);

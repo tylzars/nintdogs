@@ -6,10 +6,10 @@ void NNS_SndHeapClear(NNSSndHeap *heap) {
     NNSSndHeapSection *heapSection;
     NNSSndHeapBlock *block;
 
-    while ((heapSection = NNS_FndGetPrevListObject(&heap->mSectionList, 0)) != 0) {
-        for (block = NNS_FndGetPrevListObject(&heapSection->mBlockList, 0); block != 0;
+    while ((heapSection = NNS_FndGetPrevListObject(&heap->mSectionList, NULL)) != NULL) {
+        for (block = NNS_FndGetPrevListObject(&heapSection->mBlockList, NULL); block != NULL;
              block = NNS_FndGetPrevListObject(&heapSection->mBlockList, block)) {
-            if (block->mCallback != 0) {
+            if (block->mCallback != NULL) {
                 block->mCallback(block + 1, block->mSize, block->mData1, block->mData2);
             }
         }

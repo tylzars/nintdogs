@@ -31,7 +31,7 @@ s32 wcstombs(char *dest, u16 *source, u32 limit) {
 }
 
 s32 fflush(FILE *stream) {
-    if (stream == 0) {
+    if (stream == NULL) {
         return FflushAll();
     }
     if (stream->mFailed != 0 || stream->mKind == 0) {
@@ -50,7 +50,7 @@ s32 fflush(FILE *stream) {
         stream->mWriteState = 0;
         return 0;
     }
-    if (FileFlushBuffer(stream, 0) != 0) {
+    if (FileFlushBuffer(stream, NULL) != 0) {
         stream->mFailed = 1;
         stream->mBufferRemaining = 0;
         return -1;

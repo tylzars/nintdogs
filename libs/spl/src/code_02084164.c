@@ -9,7 +9,7 @@
 #include "sin_cos_table.h"
 
 static inline u32 AdvanceEmitRandom(void) {
-    return gSplRandomState = gSplRandomState * 0x5eedf715 + 0x1b0cb173;
+    return ADVANCE_PARTICLE_RANDOM();
 }
 
 static inline s32 AdvanceSignedEmitRandom(s32 range) {
@@ -83,21 +83,21 @@ void SPLEmitter_EmitParticles(struct ParticleEmitter *emtr, struct ParticleList 
             }
             case 4:
                 SPLRandom_VecFx32(&particle->mOffset);
-                particle->mOffset.x = MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(particle->mOffset.x, emtr->mRadius),
-                                                        AdvanceSignedEmitRandom(0x1000));
-                particle->mOffset.y = MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(particle->mOffset.y, emtr->mRadius),
-                                                        AdvanceSignedEmitRandom(0x1000));
-                particle->mOffset.z = MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(particle->mOffset.z, emtr->mRadius),
-                                                        AdvanceSignedEmitRandom(0x1000));
+                particle->mOffset.x = MUL_FIXED12_ROUNDED_S64(
+                    MUL_FIXED12_ROUNDED_S64(particle->mOffset.x, emtr->mRadius), AdvanceSignedEmitRandom(0x1000));
+                particle->mOffset.y = MUL_FIXED12_ROUNDED_S64(
+                    MUL_FIXED12_ROUNDED_S64(particle->mOffset.y, emtr->mRadius), AdvanceSignedEmitRandom(0x1000));
+                particle->mOffset.z = MUL_FIXED12_ROUNDED_S64(
+                    MUL_FIXED12_ROUNDED_S64(particle->mOffset.z, emtr->mRadius), AdvanceSignedEmitRandom(0x1000));
                 break;
             case 5: {
                 Vec3 offset;
 
                 SPLRandom_VecFx32_XY(&offset);
                 offset.x = MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(offset.x, emtr->mRadius),
-                                                AdvanceSignedEmitRandom(0x1000));
+                                                   AdvanceSignedEmitRandom(0x1000));
                 offset.y = MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(offset.y, emtr->mRadius),
-                                                AdvanceSignedEmitRandom(0x1000));
+                                                   AdvanceSignedEmitRandom(0x1000));
                 SPLUtil_TiltCoordinates(&particle->mOffset, &offset, emtr);
                 break;
             }
@@ -134,12 +134,12 @@ void SPLEmitter_EmitParticles(struct ParticleEmitter *emtr, struct ParticleList 
                     particle->mOffset.y = -particle->mOffset.y;
                     particle->mOffset.z = -particle->mOffset.z;
                 }
-                particle->mOffset.x = MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(particle->mOffset.x, emtr->mRadius),
-                                                        AdvanceUnitEmitRandom());
-                particle->mOffset.y = MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(particle->mOffset.y, emtr->mRadius),
-                                                        AdvanceUnitEmitRandom());
-                particle->mOffset.z = MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(particle->mOffset.z, emtr->mRadius),
-                                                        AdvanceUnitEmitRandom());
+                particle->mOffset.x = MUL_FIXED12_ROUNDED_S64(
+                    MUL_FIXED12_ROUNDED_S64(particle->mOffset.x, emtr->mRadius), AdvanceUnitEmitRandom());
+                particle->mOffset.y = MUL_FIXED12_ROUNDED_S64(
+                    MUL_FIXED12_ROUNDED_S64(particle->mOffset.y, emtr->mRadius), AdvanceUnitEmitRandom());
+                particle->mOffset.z = MUL_FIXED12_ROUNDED_S64(
+                    MUL_FIXED12_ROUNDED_S64(particle->mOffset.z, emtr->mRadius), AdvanceUnitEmitRandom());
                 break;
             }
             case 6: {
@@ -157,20 +157,21 @@ void SPLEmitter_EmitParticles(struct ParticleEmitter *emtr, struct ParticleList 
 
                 SPLRandom_VecFx32_XY(&particle->mVelocity);
                 offset.x = MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(particle->mVelocity.x, emtr->mRadius),
-                                                AdvanceSignedEmitRandom(0x1000));
+                                                   AdvanceSignedEmitRandom(0x1000));
                 offset.y = MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(particle->mVelocity.y, emtr->mRadius),
-                                                AdvanceSignedEmitRandom(0x1000));
+                                                   AdvanceSignedEmitRandom(0x1000));
                 offset.z = (s32) (emtr->mHalfLength * (AdvanceEmitRandom() >> 0x17) - (emtr->mHalfLength << 8)) >> 8;
                 SPLUtil_TiltCoordinates(&particle->mOffset, &offset, emtr);
                 break;
             }
         }
-        directionSpeed = emtr->mDirectionSpeed *
-                  (0xff + header->mSpeedRandom - ((s32) (header->mSpeedRandom * (AdvanceEmitRandom() >> 0x18)) >> 7)) >>
-              8;
-        axisSpeed = emtr->mAxisSpeed *
-                  (0xff + header->mSpeedRandom - ((s32) (header->mSpeedRandom * (AdvanceEmitRandom() >> 0x18)) >> 7)) >>
-              8;
+        directionSpeed =
+            emtr->mDirectionSpeed *
+                (0xff + header->mSpeedRandom - ((s32) (header->mSpeedRandom * (AdvanceEmitRandom() >> 0x18)) >> 7)) >>
+            8;
+        axisSpeed = emtr->mAxisSpeed * (0xff + header->mSpeedRandom -
+                                        ((s32) (header->mSpeedRandom * (AdvanceEmitRandom() >> 0x18)) >> 7)) >>
+                    8;
         {
             Vec3 direction;
 
@@ -178,25 +179,28 @@ void SPLEmitter_EmitParticles(struct ParticleEmitter *emtr, struct ParticleList 
                 Vec3 planeVelocity;
 
                 planeVelocity.x = MUL_FIXED12_ROUNDED_S64(particle->mVelocity.x, emtr->mAxisX.x) +
-                        MUL_FIXED12_ROUNDED_S64(particle->mVelocity.y, emtr->mAxisY.x);
+                                  MUL_FIXED12_ROUNDED_S64(particle->mVelocity.y, emtr->mAxisY.x);
                 planeVelocity.y = MUL_FIXED12_ROUNDED_S64(particle->mVelocity.x, emtr->mAxisX.y) +
-                        MUL_FIXED12_ROUNDED_S64(particle->mVelocity.y, emtr->mAxisY.y);
+                                  MUL_FIXED12_ROUNDED_S64(particle->mVelocity.y, emtr->mAxisY.y);
                 planeVelocity.z = MUL_FIXED12_ROUNDED_S64(particle->mVelocity.x, emtr->mAxisX.z) +
-                        MUL_FIXED12_ROUNDED_S64(particle->mVelocity.y, emtr->mAxisY.z);
+                                  MUL_FIXED12_ROUNDED_S64(particle->mVelocity.y, emtr->mAxisY.z);
                 VEC_Normalize(&planeVelocity, &direction);
             } else if (particle->mOffset.x == 0 && particle->mOffset.y == 0 && particle->mOffset.z == 0) {
                 SPLRandom_VecFx32(&direction);
             } else {
                 VEC_Normalize(&particle->mOffset, &direction);
             }
-            particle->mVelocity.x = MUL_FIXED12_ROUNDED_S64(direction.x, directionSpeed) + MUL_FIXED12_ROUNDED_S64(emtr->mDirection.x, axisSpeed);
-            particle->mVelocity.y = MUL_FIXED12_ROUNDED_S64(direction.y, directionSpeed) + MUL_FIXED12_ROUNDED_S64(emtr->mDirection.y, axisSpeed);
-            particle->mVelocity.z = MUL_FIXED12_ROUNDED_S64(direction.z, directionSpeed) + MUL_FIXED12_ROUNDED_S64(emtr->mDirection.z, axisSpeed);
+            particle->mVelocity.x = MUL_FIXED12_ROUNDED_S64(direction.x, directionSpeed) +
+                                    MUL_FIXED12_ROUNDED_S64(emtr->mDirection.x, axisSpeed);
+            particle->mVelocity.y = MUL_FIXED12_ROUNDED_S64(direction.y, directionSpeed) +
+                                    MUL_FIXED12_ROUNDED_S64(emtr->mDirection.y, axisSpeed);
+            particle->mVelocity.z = MUL_FIXED12_ROUNDED_S64(direction.z, directionSpeed) +
+                                    MUL_FIXED12_ROUNDED_S64(emtr->mDirection.z, axisSpeed);
         }
         particle->mEmitterPosition = emtr->mPosition;
-        particle->mSize = emtr->mSizeScale *
-                        (0xff + header->mSizeRandom - ((s32) (header->mSizeRandom * (AdvanceEmitRandom() >> 0x18)) >> 7)) >>
-                    8;
+        particle->mSize = emtr->mSizeScale * (0xff + header->mSizeRandom -
+                                              ((s32) (header->mSizeRandom * (AdvanceEmitRandom() >> 0x18)) >> 7)) >>
+                          8;
         particle->mScale = 0x1000;
         if (header->mFlags.mHasColorAnim && resource->mColorAnim->mRandomColor) {
             u32 randomIndex = (AdvanceEmitRandom() >> 0x14) % 3;
@@ -218,12 +222,13 @@ void SPLEmitter_EmitParticles(struct ParticleEmitter *emtr, struct ParticleList 
         }
         if (header->mFlags.mRandomAngleSpeed) {
             particle->mAngleSpeed = ((header->mAngleSpeedMax - header->mAngleSpeedMin) * (AdvanceEmitRandom() >> 0x14) +
-                               (header->mAngleSpeedMin << 0xc)) >>
-                              0xc;
+                                     (header->mAngleSpeedMin << 0xc)) >>
+                                    0xc;
         } else {
             particle->mAngleSpeed = 0;
         }
-        particle->mLife = (emtr->mLife * (0xff - ((s32) (header->mLifeRandom * (AdvanceEmitRandom() >> 0x18)) >> 8)) >> 8) + 1;
+        particle->mLife =
+            (emtr->mLife * (0xff - ((s32) (header->mLifeRandom * (AdvanceEmitRandom() >> 0x18)) >> 8)) >> 8) + 1;
         particle->mAge = 0;
         if (header->mFlags.mHasTextureAnim && resource->mTextureAnim->mRandomTexture) {
             ParticleTextureAnim *texAnim;

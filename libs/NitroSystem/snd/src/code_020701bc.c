@@ -31,27 +31,27 @@ void SND_WaitForCommandProc(u32 tag);
 
 // Sets up the sound driver, the sleep callbacks and the resource, capture and player state once.
 void NNS_SndInit(void) {
-    if (sNnsSndInitialized != 0) {
+    if (sNnsSndInitialized) {
         return;
     }
-    sNnsSndInitialized = 1;
+    sNnsSndInitialized = TRUE;
     SND_Init();
     sPreSleepCallback.mCallback = BeginSleep;
-    sPreSleepCallback.mArg = 0;
+    sPreSleepCallback.mArg = NULL;
     sPostSleepCallback.mCallback = (PMSleepCallback) EndSleep;
-    sPostSleepCallback.mArg = 0;
+    sPostSleepCallback.mArg = NULL;
     PM_PrependPreSleepCallback(&sPreSleepCallback);
     PM_AppendPostSleepCallback(&sPostSleepCallback);
     NNSi_SndInitResourceMgr();
     InitCaptureState();
     NNSi_SndPlayerInit();
     sCurDriverInfo = -1;
-    sDriverInfoFirstFlag = 1;
+    sDriverInfoFirstFlag = TRUE;
 }
 
 // Handles the driver replies, then runs the player and capture updates and sends the queued commands.
 void NNS_SndMain(void) {
-    while (SND_RecvCommandReply(0) != 0) {
+    while (SND_RecvCommandReply(0) != NULL) {
     }
     NNSi_SndPlayerMain();
     NNSi_SndCaptureMain();

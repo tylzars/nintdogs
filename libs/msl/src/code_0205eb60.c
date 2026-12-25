@@ -26,7 +26,7 @@ char *memchr(const char *source, s32 value, s32 total) {
         }
         total--;
     }
-    return 0;
+    return NULL;
 }
 
 s32 memcmp(void *left, void *right, s32 count) {

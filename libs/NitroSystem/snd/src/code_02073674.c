@@ -14,16 +14,16 @@ void NNSi_SndArcStrmMain(void) {
 
     player = sStrmPlayer;
     for (playerIndex = 0; playerIndex < 4; playerIndex++) {
-        if (player->mActiveFlag != 0) {
+        if (player->mActiveFlag) {
             if (player->mFinishCounter == 0) {
                 ForceStopStream(player);
             } else {
-                if (player->mStartFlag != 0 && player->mPrepareFlag != 0) {
+                if (player->mStartFlag && player->mPrepareFlag) {
                     NNS_SndStrmStart(&player->mStream);
-                    player->mPlayFlag = 1;
-                    player->mStartFlag = 0;
+                    player->mPlayFlag = TRUE;
+                    player->mStartFlag = FALSE;
                 }
-                if (player->mPlayFlag != 0) {
+                if (player->mPlayFlag) {
                     NNSi_SndFaderUpdate(&player->mFader);
                     initDecibel = gVolumeDecibelTable[player->mInitVolume];
                     volume = gVolumeDecibelTable[NNSi_SndFaderGet(&player->mFader) >> 8];
@@ -32,7 +32,7 @@ void NNSi_SndArcStrmMain(void) {
                         NNS_SndStrmSetVolume(&player->mStream, volume);
                         player->mVolume = volume;
                     }
-                    if (player->mFadeOutFlag != 0 && NNSi_SndFaderIsFinished(&player->mFader)) {
+                    if (player->mFadeOutFlag && NNSi_SndFaderIsFinished(&player->mFader)) {
                         ForceStopStream(player);
                     }
                 }

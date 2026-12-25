@@ -114,35 +114,35 @@ void DigitsPowerOfTwo(struct DecimalDigits *out, s32 exponent) {
     }
 }
 
-void DoubleToDigits(struct DecimalDigits *out, double x) {
+void DoubleToDigits(struct DecimalDigits *out, double value) {
     u8 sign;
-    s32 e;
+    s32 exponent;
     double mantissa;
     s32 mantissaBits;
     struct DecimalDigits mantissaDigits;
     struct DecimalDigits powerOfTwo;
 
-    sign = (__HI(x) & 0x80000000) != 0;
-    if (x == 0.0) {
+    sign = (__HI(value) & 0x80000000) != 0;
+    if (value == 0.0) {
         out->mSign = sign;
         out->mExponent = 0;
         out->mDigitCount = 1;
         out->mDigits[0] = 0;
         return;
     }
-    if (DigitsFpclassifyd(x) <= FP_INFINITE) {
+    if (DigitsFpclassifyd(value) <= FP_INFINITE) {
         out->mSign = sign;
         out->mExponent = 0;
         out->mDigitCount = 1;
-        out->mDigits[0] = DigitsFpclassifyd(x) == FP_NAN ? 'N' : 'I';
+        out->mDigits[0] = DigitsFpclassifyd(value) == FP_NAN ? 'N' : 'I';
         return;
     }
     if (sign) {
-        x = _dsub(0.0, x);
+        value = _dsub(0.0, value);
     }
-    mantissa = frexp(x, &e);
+    mantissa = frexp(value, &exponent);
     mantissaBits = 53 - CountMantissaLowZeroBits(mantissa);
-    DigitsPowerOfTwo(&powerOfTwo, e - mantissaBits);
+    DigitsPowerOfTwo(&powerOfTwo, exponent - mantissaBits);
     DigitsFromU64(&mantissaDigits, _ll_ufrom_d(ldexp(mantissa, mantissaBits)));
     DigitsMultiply(out, &mantissaDigits, &powerOfTwo);
     out->mSign = sign;
@@ -171,76 +171,78 @@ void ComputeDoubleDigits(struct DigitFormat *format, double value, struct Decima
 }
 
 double ldexp(double value, s32 exponentDelta) {
-    s32 h;
-    s32 l;
-    s32 k;
+    s32 highWord;
+    s32 lowWord;
+    s32 biasedExponent;
 
     if (DigitsFpclassifyd(value) <= FP_INFINITE || value == 0.0) {
         return value;
     }
-    h = __HI(value);
-    l = __LO(value);
-    k = (h & DOUBLE_EXPONENT_MASK) >> 20;
-    if (k == 0) {
-        if ((l | (h & 0x7fffffff)) == 0) {
+    highWord = __HI(value);
+    lowWord = __LO(value);
+    biasedExponent = (highWord & DOUBLE_EXPONENT_MASK) >> 20;
+    if (biasedExponent == 0) {
+        if ((lowWord | (highWord & 0x7fffffff)) == 0) {
             return value;
         }
+        // 2 to the 54: scales a subnormal into the normal range.
         value = _dmul(*(double *) &value, 18014398509481984.0);
-        h = __HI(value);
-        k = ((h & DOUBLE_EXPONENT_MASK) >> 20) - 54;
+        highWord = __HI(value);
+        biasedExponent = ((highWord & DOUBLE_EXPONENT_MASK) >> 20) - 54;
         if (exponentDelta < -50000) {
             return _dmul(1.0e-300, value);
         }
     }
-    if (k == 0x7ff) {
+    if (biasedExponent == 0x7ff) {
         return _dadd(value, value);
     }
-    k += exponentDelta;
-    if (k > 0x7fe) {
+    biasedExponent += exponentDelta;
+    if (biasedExponent > 0x7fe) {
         return _dmul(1.0e+300, copysign(1.0e+300, value));
     }
-    if (k > 0) {
-        __HI(value) = (h & 0x800fffff) | (k << 20);
+    if (biasedExponent > 0) {
+        __HI(value) = (highWord & 0x800fffff) | (biasedExponent << 20);
         return value;
     }
-    if (k <= -54) {
+    if (biasedExponent <= -54) {
         if (exponentDelta > 50000) {
             return _dmul(1.0e+300, copysign(1.0e+300, value));
         }
         return _dmul(1.0e-300, copysign(1.0e-300, value));
     }
-    k += 54;
-    __HI(value) = (h & 0x800fffff) | (k << 20);
+    // The result is subnormal: built 54 exponents up, then scaled by 2 to the -54.
+    biasedExponent += 54;
+    __HI(value) = (highWord & 0x800fffff) | (biasedExponent << 20);
     return _dmul(5.55111512312578270212e-17, value);
 }
 
 double frexp(double value, s32 *exponentOut) {
-    s32 h;
-    s32 v;
-    s32 l;
+    s32 highWord;
+    s32 magnitude;
+    s32 lowWord;
 
-    h = __HI(value);
-    v = h & 0x7fffffff;
-    l = __LO(value);
+    highWord = __HI(value);
+    magnitude = highWord & 0x7fffffff;
+    lowWord = __LO(value);
     *exponentOut = 0;
-    if (v >= DOUBLE_EXPONENT_MASK || (v | l) == 0) {
+    if (magnitude >= DOUBLE_EXPONENT_MASK || (magnitude | lowWord) == 0) {
         return value;
     }
-    if (v < 0x00100000) {
+    if (magnitude < 0x00100000) {
         value = _dmul(value, 18014398509481984.0);
-        h = __HI(value);
-        v = h & 0x7fffffff;
+        highWord = __HI(value);
+        magnitude = highWord & 0x7fffffff;
         *exponentOut = -54;
     }
-    *exponentOut += (v >> 20) - 1022;
-    h = (h & 0x800fffff) | 0x3fe00000;
-    __HI(value) = h;
+    *exponentOut += (magnitude >> 20) - 1022;
+    highWord = (highWord & 0x800fffff) | 0x3fe00000;
+    __HI(value) = highWord;
     return value;
 }
 
 double fabs(double value) {
-    u32 *p = (u32 *) &value;
+    u32 *words = (u32 *) &value;
 
-    p[1] &= 0x7fffffff;
+    words[1] &= 0x7fffffff;
     return value;
 }

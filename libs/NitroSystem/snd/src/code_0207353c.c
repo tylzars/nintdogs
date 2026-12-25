@@ -10,10 +10,10 @@ OSMutex sStrmMutex;
 
 void ForceStopStream(NNSSndStrmPlayer *player) {
     LockMutex(&sStrmMutex);
-    if (player->mPlayFlag != 0) {
+    if (player->mPlayFlag) {
         NNS_SndStrmStop(&player->mStream);
     }
-    if (player->mActiveFlag != 0) {
+    if (player->mActiveFlag) {
         CancelFile(&player->mFile);
     }
     ReleaseStreamPlayer(player);
@@ -21,28 +21,22 @@ void ForceStopStream(NNSSndStrmPlayer *player) {
 }
 
 void ReleaseStreamPlayer(NNSSndStrmPlayer *player) {
-    s32 enabled;
+    u32 enabled;
     LoadCommand *command;
     LoadCommand *next;
-    void *commandList;
 
-    if (player->mActiveFlag == 0) {
+    if (!player->mActiveFlag) {
         return;
     }
     FreeChannel(player);
     FS_CloseFile(&player->mFile);
     enabled = OS_DisableInterrupts();
-    command = NNS_FndGetNextListObject(&sStrmCommandList, 0);
-    if (command) {
-        commandList = &sStrmCommandList;
-        do {
-            next = NNS_FndGetNextListObject(commandList, command);
-            if (command->mPlayer == player) {
-                NNS_FndRemoveListObject(commandList, command);
-                FreeCommandBuffer(command);
-            }
-            command = next;
-        } while (next);
+    for (command = NNS_FndGetNextListObject(&sStrmCommandList, NULL); command != NULL; command = next) {
+        next = NNS_FndGetNextListObject(&sStrmCommandList, command);
+        if (command->mPlayer == player) {
+            NNS_FndRemoveListObject(&sStrmCommandList, command);
+            FreeCommandBuffer(command);
+        }
     }
     OS_RestoreInterrupts(enabled);
     FreePlayer(player);

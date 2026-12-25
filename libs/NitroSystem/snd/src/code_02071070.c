@@ -46,7 +46,7 @@ void NNS_SndStrmStart(NNSSndStrm *stream) {
     }
     PM_PrependPreSleepCallback(&stream->mPreSleepInfo);
     PM_AppendPostSleepCallback(&stream->mPostSleepInfo);
-    stream->mStartFlag = 1;
+    stream->mStartFlag = TRUE;
 }
 
 // Stops the stream when it is set up.
@@ -65,6 +65,7 @@ void NNS_SndStrmSetVolume(NNSSndStrm *stream, s32 volume) {
     stream->mVolume = volume;
     for (channelIndex = 0; channelIndex < stream->mNumChannels; channelIndex++) {
         channel = stream->mChannelNo[channelIndex];
+        // The level holds the channel volume in its low byte and the shift above it.
         level = SND_CalcChannelVolume(stream->mVolume + sStrmChannel[channel].mVolume);
         SND_SetChannelVolume(1 << channel, level & 0xff, level >> 8);
     }
@@ -78,7 +79,7 @@ void ForceStopStrm(NNSSndStrm *stream) {
         SND_StopTimer(stream->mChBitMask, 0, 1 << stream->mAlarmNo, 0);
         PM_DeletePreSleepCallback(&stream->mPreSleepInfo);
         PM_DeletePostSleepCallback(&stream->mPostSleepInfo);
-        stream->mStartFlag = 0;
+        stream->mStartFlag = FALSE;
         tag = SND_GetCurrentCommandTag();
         SND_FlushCommand(1);
         SND_WaitForCommandProc(tag);
@@ -90,12 +91,5 @@ void ForceStopStrm(NNSSndStrm *stream) {
 void ShutdownStrm(NNSSndStrm *stream) {
     NNS_SndFreeAlarm(stream->mAlarmNo);
     NNS_FndRemoveListObject(&sStrmList, stream);
-    stream->mActiveFlag = 0;
+    stream->mActiveFlag = FALSE;
 }
-
-void NNS_FndAppendListObject(NNSFndList *list, void *object);
-
-void NNSi_SndFaderSet(NNSSndFader *fade, s32 target, s32 steps);
-
-void ForceStopSeq(NNSSndSeqPlayer *seq);
-void *NNS_FndGetNextListObject(NNSFndList *list, void *object);

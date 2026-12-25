@@ -40,7 +40,7 @@ s32 GetSndSeqArcNo(struct NNSSndSeqPlayer **handle);
 s32 GetSndSeqArcIndex(struct NNSSndSeqPlayer **handle);
 BOOL NNS_SndPlayerReadVariable(NNSSndSeqPlayer **handle, int variable, s16 *value);
 BOOL NNS_SndPlayerWriteVariable(NNSSndSeqPlayer **handle, int variable, s16 value);
-s32 NNS_SndPlayerWriteGlobalVariable(s32 variable, s32 value);
+BOOL NNS_SndPlayerWriteGlobalVariable(s32 variable, s32 value);
 void NNSi_SndPlayerInit(void);
 void NNSi_SndPlayerMain(void);
 NNSSndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(NNSSndSeqPlayer **handle, int index, int priority);

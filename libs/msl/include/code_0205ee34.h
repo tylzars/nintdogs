@@ -4,6 +4,12 @@
 
 struct DecimalDigits;
 
+// Bits of gCharClassFlags.
+#define CHAR_CLASS_DIGIT 8
+#define CHAR_CLASS_UPPER 0x200
+
+// A parsed format specifier. mJustify: 0 left, 1 right, 2 zero padded. mSign: 1 '+', 2 ' '. mLen: 1 hh, 2 h, 3 l,
+// 4 j, 5 z, 6 t, 7 ll, 8 L, 9 wide character or string. mConv: the conversion character, 0xff when invalid.
 typedef struct FmtSpec {
     /* 00 */ u8 mJustify;
     /* 01 */ u8 mSign;

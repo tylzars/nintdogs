@@ -13,16 +13,13 @@ void SPLBehavior_ApplyRandom(struct ParticleBehaviorRandom *random, ParticleInst
     if (ptcl->mAge % random->mInterval != 0) {
         return;
     }
-    randomX = gSplRandomState * 0x5eedf715 + 0x1b0cb173;
-    gSplRandomState = randomX;
+    randomX = ADVANCE_PARTICLE_RANDOM();
     rangeX = random->mRangeX;
     acc->x += ((s32) (rangeX * (randomX >> 0x17) - (rangeX << 8)) >> 8);
-    randomY = gSplRandomState * 0x5eedf715 + 0x1b0cb173;
-    gSplRandomState = randomY;
+    randomY = ADVANCE_PARTICLE_RANDOM();
     rangeY = random->mRangeY;
     acc->y += ((s32) (rangeY * (randomY >> 0x17) - (rangeY << 8)) >> 8);
-    randomZ = gSplRandomState * 0x5eedf715 + 0x1b0cb173;
-    gSplRandomState = randomZ;
+    randomZ = ADVANCE_PARTICLE_RANDOM();
     rangeZ = random->mRangeZ;
     acc->z += ((s32) (rangeZ * (randomZ >> 0x17) - (rangeZ << 8)) >> 8);
 }
@@ -34,32 +31,18 @@ void SPLBehavior_ApplyMagnet(struct ParticleBehaviorPoint *magnet, ParticleInsta
 }
 
 void SPLBehavior_ApplySpin(struct ParticleBehaviorSpin *spin, ParticleInstance *ptcl) {
-    s32 axis;
-    const s16 *tableX;
-    s32 indexX;
-    const s16 *tableY;
-    s32 indexY;
-    const s16 *tableZ;
-    s32 indexZ;
     Vec3 *position;
     MtxFx33 rotation;
 
-    axis = spin->mAxis;
-    switch (axis) {
+    switch (spin->mAxis) {
         case 0:
-            tableX = FX_SinCosTable_;
-            indexX = spin->mAngle >> 4 << 1;
-            MTX_RotX33_(&rotation, tableX[indexX], tableX[indexX + 1]);
+            MTX_RotX33_(&rotation, SIN_OF_ANGLE(spin->mAngle), COS_OF_ANGLE(spin->mAngle));
             break;
         case 1:
-            tableY = FX_SinCosTable_;
-            indexY = spin->mAngle >> 4 << 1;
-            MTX_RotY33_(&rotation, tableY[indexY], tableY[indexY + 1]);
+            MTX_RotY33_(&rotation, SIN_OF_ANGLE(spin->mAngle), COS_OF_ANGLE(spin->mAngle));
             break;
         case 2:
-            tableZ = FX_SinCosTable_;
-            indexZ = spin->mAngle >> 4 << 1;
-            MTX_RotZ33_(&rotation, tableZ[indexZ], tableZ[indexZ + 1]);
+            MTX_RotZ33_(&rotation, SIN_OF_ANGLE(spin->mAngle), COS_OF_ANGLE(spin->mAngle));
             break;
     }
     position = &ptcl->mOffset;
@@ -67,10 +50,6 @@ void SPLBehavior_ApplySpin(struct ParticleBehaviorSpin *spin, ParticleInstance *
 }
 
 void SPLBehavior_ApplyCollisionPlane(struct ParticleBehaviorCollisionPlane *plane, ParticleInstance *ptcl) {
-    s32 fallingBounce;
-    s32 fallingVelocityY;
-    s32 risingBounce;
-    s32 risingVelocityY;
     s32 bounceOriginY;
     s32 bouncePlaneY;
     s32 originY;
@@ -97,42 +76,19 @@ void SPLBehavior_ApplyCollisionPlane(struct ParticleBehaviorCollisionPlane *plan
             bounceOriginY = ptcl->mEmitterPosition.y;
             if (bounceOriginY < bouncePlaneY && bounceOriginY + ptcl->mOffset.y > bouncePlaneY) {
                 ptcl->mOffset.y = bouncePlaneY - bounceOriginY;
-                risingVelocityY = ptcl->mVelocity.y;
-                risingBounce = plane->mBounceFactor;
-                ptcl->mVelocity.y = -MUL_FIXED12_ROUNDED(risingVelocityY, risingBounce);
+                ptcl->mVelocity.y = -MUL_FIXED12_ROUNDED(ptcl->mVelocity.y, plane->mBounceFactor);
                 return;
             }
             if (bounceOriginY >= bouncePlaneY && bounceOriginY + ptcl->mOffset.y < bouncePlaneY) {
                 ptcl->mOffset.y = bouncePlaneY - bounceOriginY;
-                fallingVelocityY = ptcl->mVelocity.y;
-                fallingBounce = plane->mBounceFactor;
-                ptcl->mVelocity.y = -MUL_FIXED12_ROUNDED(fallingVelocityY, fallingBounce);
+                ptcl->mVelocity.y = -MUL_FIXED12_ROUNDED(ptcl->mVelocity.y, plane->mBounceFactor);
             }
             return;
     }
 }
 
 void SPLBehavior_ApplyConvergence(struct ParticleBehaviorPoint *convergence, ParticleInstance *ptcl) {
-    s32 positionX;
-    s32 factorX;
-    s32 deltaX;
-    s32 positionY;
-    s32 factorY;
-    s32 deltaY;
-    s32 positionZ;
-    s32 factorZ;
-    s32 deltaZ;
-
-    positionX = ptcl->mOffset.x;
-    factorX = convergence->mFactor;
-    deltaX = convergence->mPointX - positionX;
-    ptcl->mOffset.x = positionX + MUL_FIXED12_ROUNDED(factorX, deltaX);
-    positionY = ptcl->mOffset.y;
-    factorY = convergence->mFactor;
-    deltaY = convergence->mPointY - positionY;
-    ptcl->mOffset.y = positionY + MUL_FIXED12_ROUNDED(factorY, deltaY);
-    positionZ = ptcl->mOffset.z;
-    factorZ = convergence->mFactor;
-    deltaZ = convergence->mPointZ - positionZ;
-    ptcl->mOffset.z = positionZ + MUL_FIXED12_ROUNDED(factorZ, deltaZ);
+    ptcl->mOffset.x += MUL_FIXED12_ROUNDED(convergence->mFactor, convergence->mPointX - ptcl->mOffset.x);
+    ptcl->mOffset.y += MUL_FIXED12_ROUNDED(convergence->mFactor, convergence->mPointY - ptcl->mOffset.y);
+    ptcl->mOffset.z += MUL_FIXED12_ROUNDED(convergence->mFactor, convergence->mPointZ - ptcl->mOffset.z);
 }

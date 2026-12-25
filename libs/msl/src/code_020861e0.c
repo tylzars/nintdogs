@@ -46,7 +46,6 @@ s32 GetTextStartY(struct TextAnchor anchor, s32 height) {
 // Tag of the code map block of a font file.
 #define CODE_MAP_BLOCK_TAG 0x31504d43
 void InitFont(struct Font *font, struct FontFileHeader *header) {
-    s32 totalBlocks;
     s32 cellPixels;
     s32 cellHeight;
     s32 cellWidth;
@@ -59,11 +58,7 @@ void InitFont(struct Font *font, struct FontFileHeader *header) {
     block = (struct FontFileBlock *) header;
     step = 0xc;
     blockCount = header->mBlockCount;
-    i = 0;
-    if (blockCount <= 0) {
-        return;
-    }
-    do {
+    for (i = 0; i < blockCount; i++, blockCount = header->mBlockCount) {
         block = OFFSET_PTR(struct FontFileBlock, block, step);
         tag = block->mTag;
         step = block->mSize;
@@ -93,16 +88,14 @@ void InitFont(struct Font *font, struct FontFileHeader *header) {
                 font->mRangeCount = block->mRangeCount;
                 break;
         }
-        i++;
-        totalBlocks = header->mBlockCount;
-    } while (i < totalBlocks);
+    }
 }
 
-void InitTextCanvas(struct TextCanvas *canvas, u8 *charBase, s32 width, s32 height, s32 value08, struct Font *font) {
+void InitTextCanvas(struct TextCanvas *canvas, u8 *charBase, s32 width, s32 height, s32 colorMode, struct Font *font) {
     canvas->mCharBase = charBase;
     canvas->mWidth = width;
     canvas->mHeight = height;
-    canvas->mColorMode = value08;
+    canvas->mColorMode = colorMode;
     canvas->mFont = font;
 }
 
@@ -151,7 +144,7 @@ s32 GetCanvasRowAddress(struct TextCanvas *canvas, s32 x, s32 y) {
     return address + ((y & 7) << 2);
 }
 
-// Draws a 1-bit glyph into the 4bpp canvas in one colour.
+// Draws a 1-bit glyph into the 4bpp canvas in one colour: the pixels of its clear bits.
 void DrawGlyph(struct Font *font, struct TextCanvas *canvas, s32 x, s32 y, u16 glyph, s32 color) {
     struct CharWidths cellSize;
     s32 width;

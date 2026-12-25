@@ -27,10 +27,10 @@ union WordPair FloatTrapDispatch(union WordPair firstPair, union WordPair second
             handler = floatTrapTable->mDivideByZeroTrapCallback;
             break;
         default:
-            handler = 0;
+            handler = NULL;
             break;
     }
-    if (handler == 0) {
+    if (handler == NULL) {
         raise(2);
     }
     return handler(firstPair, secondPair, statusFlags);

@@ -5,13 +5,13 @@ void SPLList_PushFront(struct ParticleList *list, void *node) {
     struct ParticleListNode *newNode = node;
 
     front = list->mFront;
-    if (!front) {
+    if (front == NULL) {
         list->mFront = newNode;
-        newNode->mNext = 0;
+        newNode->mNext = NULL;
         newNode->mPrev = newNode->mNext;
     } else {
         newNode->mNext = front;
-        newNode->mPrev = 0;
+        newNode->mPrev = NULL;
         ((struct ParticleListNode *) list->mFront)->mPrev = newNode;
         list->mFront = newNode;
     }
@@ -21,14 +21,14 @@ void SPLList_PushFront(struct ParticleList *list, void *node) {
 void *SPLList_PopFront(struct ParticleList *list) {
     struct ParticleListNode *front;
     struct ParticleListNode *node;
-    node = 0;
+    node = NULL;
 
     front = list->mFront;
     if (front) {
         node = front;
         list->mFront = front->mNext;
         if (list->mFront) {
-            front->mNext->mPrev = 0;
+            front->mNext->mPrev = NULL;
         }
         list->mCount--;
     }
@@ -43,15 +43,15 @@ void *SPLList_Erase(void *list, void *node) {
     particleList = list;
     erasedNode = node;
     next = erasedNode->mNext;
-    if (!next) {
+    if (next == NULL) {
         if (particleList->mFront == erasedNode) {
-            particleList->mFront = 0;
+            particleList->mFront = NULL;
         } else {
-            erasedNode->mPrev->mNext = 0;
+            erasedNode->mPrev->mNext = NULL;
         }
     } else if (particleList->mFront == erasedNode) {
         particleList->mFront = next;
-        ((struct ParticleListNode *) particleList->mFront)->mPrev = 0;
+        ((struct ParticleListNode *) particleList->mFront)->mPrev = NULL;
     } else {
         next->mPrev = erasedNode->mPrev;
         erasedNode->mPrev->mNext = erasedNode->mNext;

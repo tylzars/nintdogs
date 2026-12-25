@@ -29,28 +29,28 @@ SNDWaveArc *LoadWaveArcTable(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr) {
     s32 bytesRead;
 
     tableArc = ArcGetFileAddress(fileId);
-    if (tableArc == 0) {
+    if (tableArc == NULL) {
         if (ArcReadFile(fileId, &sWaveArcHeader, 0x3c, 0) != 0x3c) {
-            return 0;
+            return NULL;
         }
         offsetBytes = sWaveArcHeader.mWaveCount * 4;
         len = offsetBytes * 2 + 0x3c;
-        if (heap == 0) {
-            return 0;
+        if (heap == NULL) {
+            return NULL;
         }
         tableArc = NNS_SndHeapAlloc(heap, len + 0x20, WaveArcTableDisposeCallback,
-                                    bSetAddr ? NNS_SndArcGetCurrent() : 0, fileId);
-        if (tableArc == 0) {
-            return 0;
+                                    bSetAddr ? NNS_SndArcGetCurrent() : NULL, fileId);
+        if (tableArc == NULL) {
+            return NULL;
         }
         bytesRead = ArcReadFile(fileId, tableArc, offsetBytes + 0x3c, 0);
         if (bytesRead != offsetBytes + 0x3c) {
-            return 0;
+            return NULL;
         }
         MI_CpuCopy8(tableArc->mWaveOffset, tableArc->mWaveOffset + tableArc->mWaveCount, offsetBytes);
         MI_CpuFill8(tableArc->mWaveOffset, 0, offsetBytes);
         DC_StoreRange(tableArc, len);
-        if (bSetAddr != 0) {
+        if (bSetAddr) {
             ArcSetFileAddress(fileId, tableArc);
         }
     }
@@ -62,13 +62,13 @@ void DisposeCallback(void *mem, NNSSndArc *arc, u32 fileId) {
     NNSSndArc *previousArc;
     u32 enabled;
 
-    if (arc == 0) {
+    if (arc == NULL) {
         return;
     }
     enabled = OS_DisableInterrupts();
     previousArc = NNS_SndArcSetCurrent(arc);
     if (mem == ArcGetFileAddress(fileId)) {
-        ArcSetFileAddress(fileId, 0);
+        ArcSetFileAddress(fileId, NULL);
     }
     NNS_SndArcSetCurrent(previousArc);
     OS_RestoreInterrupts(enabled);

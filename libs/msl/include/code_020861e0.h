@@ -51,7 +51,7 @@ s32 NopFileCommand(struct FSFile *file);
 s32 GetTextStartX();
 s32 GetTextStartY();
 void InitFont(struct Font *font, struct FontFileHeader *header);
-void InitTextCanvas(struct TextCanvas *canvas, u8 *charBase, s32 width, s32 height, s32 value08, struct Font *font);
+void InitTextCanvas(struct TextCanvas *canvas, u8 *charBase, s32 width, s32 height, s32 colorMode, struct Font *font);
 s32 FindGlyphInTable(u32 code, s32 low, s32 high, u16 *codes, u16 firstIndex, u16 fallback);
 s32 FindFontGlyphIndex(struct Font *font, u32 code);
 void DrawChar(struct Font *font, struct TextCanvas *canvas, s32 x, s32 y, u16 code, s32 color);

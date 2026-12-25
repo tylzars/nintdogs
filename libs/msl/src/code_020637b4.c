@@ -6,7 +6,7 @@ void RunGlobalDestructors(void) {
     struct MWiDestructorChain *entry;
 
     entry = gGlobalDestructorChain;
-    if (!entry) {
+    if (entry == NULL) {
         return;
     }
     do {
@@ -23,7 +23,7 @@ s32 SwiReadBytes(s32 fileHandle, u8 *buffer, u32 *countPtr) {
     capacity = *countPtr;
     for (index = 0; index < capacity; index++) {
         buffer[index] = SwiReadByte();
-        if (buffer[index] == 0xd || buffer[index] == 0xa) {
+        if (buffer[index] == '\r' || buffer[index] == '\n') {
             *countPtr = index + 1;
             break;
         }

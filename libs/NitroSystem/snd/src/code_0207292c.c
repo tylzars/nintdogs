@@ -9,9 +9,9 @@ NNSSndSeqData *LoadSeq(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr) {
 
     seqData = ArcGetFileAddress(fileId);
     if (!seqData) {
-        arc = bSetAddr == 0 ? 0 : NNS_SndArcGetCurrent();
+        arc = bSetAddr ? NNS_SndArcGetCurrent() : NULL;
         seqData = NNSi_SndArcLoadFile(fileId, (NNSSndHeapDisposeCallback) SeqDisposeCallback, arc, fileId, heap);
-        if (bSetAddr != 0 && seqData) {
+        if (bSetAddr && seqData) {
             ArcSetFileAddress(fileId, seqData);
         }
     }
@@ -24,9 +24,9 @@ NNSSndSeqArc *LoadSeqArc(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr) {
 
     seqArc = ArcGetFileAddress(fileId);
     if (!seqArc) {
-        arc = bSetAddr == 0 ? 0 : NNS_SndArcGetCurrent();
+        arc = bSetAddr ? NNS_SndArcGetCurrent() : NULL;
         seqArc = NNSi_SndArcLoadFile(fileId, (NNSSndHeapDisposeCallback) SeqDisposeCallback, arc, fileId, heap);
-        if (bSetAddr != 0 && seqArc) {
+        if (bSetAddr && seqArc) {
             ArcSetFileAddress(fileId, seqArc);
         }
     }
@@ -39,9 +39,9 @@ SNDBankData *LoadBank(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr) {
 
     bank = ArcGetFileAddress(fileId);
     if (!bank) {
-        arc = bSetAddr == 0 ? 0 : NNS_SndArcGetCurrent();
+        arc = bSetAddr ? NNS_SndArcGetCurrent() : NULL;
         bank = NNSi_SndArcLoadFile(fileId, (NNSSndHeapDisposeCallback) BankDisposeCallback, arc, fileId, heap);
-        if (bSetAddr != 0 && bank) {
+        if (bSetAddr && bank) {
             ArcSetFileAddress(fileId, bank);
         }
     }
@@ -54,9 +54,9 @@ SNDWaveArc *LoadWaveArc(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr) {
 
     waveArc = ArcGetFileAddress(fileId);
     if (!waveArc) {
-        arc = bSetAddr == 0 ? 0 : NNS_SndArcGetCurrent();
+        arc = bSetAddr ? NNS_SndArcGetCurrent() : NULL;
         waveArc = NNSi_SndArcLoadFile(fileId, (NNSSndHeapDisposeCallback) WaveArcDisposeCallback, arc, fileId, heap);
-        if (bSetAddr != 0 && waveArc) {
+        if (bSetAddr && waveArc) {
             ArcSetFileAddress(fileId, waveArc);
         }
     }

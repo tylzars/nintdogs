@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "code_02071e20.h"
 
-s32 NNS_SndArcLoadGroup(s32 groupNo, void *heap);
-s32 NNS_SndArcLoadSeq(s32 seqNo, void *heap);
+BOOL NNS_SndArcLoadGroup(s32 groupNo, NNSSndHeap *heap);
+BOOL NNS_SndArcLoadSeq(s32 seqNo, NNSSndHeap *heap);

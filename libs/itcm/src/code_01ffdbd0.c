@@ -24,6 +24,7 @@ void StartDmaTransferAndChannel0Dummy(u32 channelIndex, u32 source, u32 destinat
     ((vu32 *) ((u8 *) &reg_MI_DMA0SAD + channelIndex * 12))[0] = source;
     channelRegs[1] = destination;
     channelRegs[2] = control;
+    // Channel 0 is overwritten with a dummy transfer, after two register reads.
     reg_MI_DMA0SAD;
     reg_MI_DMA0SAD;
     if (channelIndex == 0) {

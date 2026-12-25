@@ -16,13 +16,13 @@ s32 NNSi_GfdPushVramTransferTaskQueue(NNSGfdVramTransferTaskQueue *queue);
 
 NNSGfdVramTransferTaskQueue s_VramTransferManager;
 
-s32 NNSi_GfdPopVramTransferTaskQueue(NNSGfdVramTransferTaskQueue *queue) {
-    if (IsVramTransferTaskQueueEmpty_(queue) != 0) {
-        return 0;
+BOOL NNSi_GfdPopVramTransferTaskQueue(NNSGfdVramTransferTaskQueue *queue) {
+    if (IsVramTransferTaskQueueEmpty_(queue)) {
+        return FALSE;
     }
     queue->mIdxFront = GetNextIndex_(queue, queue->mIdxFront);
-    queue->mNumTasks -= 1;
-    return 1;
+    queue->mNumTasks--;
+    return TRUE;
 }
 
 void NNS_GfdInitVramTransferManager(NNSGfdVramTransferTask *pTaskArray, u32 lengthOfArray) {
@@ -37,20 +37,20 @@ void NNS_GfdDoVramTransfer(void) {
 
     queue = &s_VramTransferManager;
     task = NNSi_GfdGetFrontVramTransferTaskQueue(queue);
-    while (NNSi_GfdPopVramTransferTaskQueue(queue) != 0) {
+    while (NNSi_GfdPopVramTransferTaskQueue(queue)) {
         DoTransfer_(task);
         queue->mTotalSize -= task->mSzByte;
         task = NNSi_GfdGetFrontVramTransferTaskQueue(queue);
     }
 }
 
-s32 NNS_GfdRegisterNewVramTransferTask(u32 type, u32 dstAddr, void *pSrc, u32 szByte) {
+BOOL NNS_GfdRegisterNewVramTransferTask(u32 type, u32 dstAddr, void *pSrc, u32 szByte) {
     NNSGfdVramTransferTaskQueue *queue;
     NNSGfdVramTransferTask *task;
 
     queue = &s_VramTransferManager;
-    if (IsVramTransferTaskQueueFull_(queue) != 0) {
-        return 0;
+    if (IsVramTransferTaskQueueFull_(queue)) {
+        return FALSE;
     }
     task = NNSi_GfdGetEndVramTransferTaskQueue(queue);
     task->mType = type;
@@ -59,5 +59,5 @@ s32 NNS_GfdRegisterNewVramTransferTask(u32 type, u32 dstAddr, void *pSrc, u32 sz
     task->mSzByte = szByte;
     NNSi_GfdPushVramTransferTaskQueue(queue);
     queue->mTotalSize += task->mSzByte;
-    return 1;
+    return TRUE;
 }

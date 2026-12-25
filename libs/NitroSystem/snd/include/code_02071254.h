@@ -15,12 +15,12 @@ extern s32 sCurEffectInfo;
 extern OSMessageQueue sMesgQ;
 extern struct EffectInfo sEffectInfoBuffer[];
 extern CaptureParam sCapParam;
-extern s32 sIsThreadCreated;
+extern BOOL sIsThreadCreated;
 
 void NNSi_SndCaptureMain(void);
-s32 NNSi_SndCaptureStart(s32 type, void *left, void *right, u32 length, s32 format, u32 input, u32 output, u32 loop,
-                         s32 rate, u32 volume, s32 panLeft, s32 panRight, u32 parts, NNSSndCaptureCallback callback,
-                         void *callbackArg);
+BOOL NNSi_SndCaptureStart(s32 type, void *left, void *right, u32 length, s32 format, u32 input, u32 output, u32 loop,
+                          s32 rate, u32 volume, s32 panLeft, s32 panRight, u32 parts, NNSSndCaptureCallback callback,
+                          void *callbackArg);
 void NNSi_SndCaptureStop(void);
 void NNSi_SndCaptureBeginSleep(void);
 void NNSi_SndCaptureEndSleep(void);

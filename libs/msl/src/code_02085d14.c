@@ -1,22 +1,23 @@
 #include "code_02085d14.h"
 #include "linked_list_add_remove_and_walk.h"
 
-u16 GetLayoutEntryRecordCount(NceData *a, s32 b) {
-    return OFFSET_PTR(struct NceImage, a, a->mImagesOffset)[b].mObjCount;
+u16 GetLayoutEntryRecordCount(NceData *nce, s32 image) {
+    return OFFSET_PTR(struct NceImage, nce, nce->mImagesOffset)[image].mObjCount;
 }
 
-void *GetLayoutEntryFirstRecord(NceData *a, s32 b) {
-    return OFFSET_PTR(u8, a, a->mObjsOffset) + OFFSET_PTR(struct NceImage, a, a->mImagesOffset)[b].mFirstObj * 12;
+void *GetLayoutEntryFirstRecord(NceData *nce, s32 image) {
+    return OFFSET_PTR(u8, nce, nce->mObjsOffset) +
+           OFFSET_PTR(struct NceImage, nce, nce->mImagesOffset)[image].mFirstObj * 12;
 }
 
-void *GetLayoutObjData(NceData *a) {
-    return OFFSET_PTR(void, a, a->mCharDataOffset);
+void *GetLayoutObjData(NceData *nce) {
+    return OFFSET_PTR(void, nce, nce->mCharDataOffset);
 }
 
-u32 GetLayoutObjDataSize(NceData *a) {
-    return a->mCharDataSize;
+u32 GetLayoutObjDataSize(NceData *nce) {
+    return nce->mCharDataSize;
 }
 
-struct NceImage *GetLayoutEntry(NceData *a, s32 b) {
-    return &OFFSET_PTR(struct NceImage, a, a->mImagesOffset)[b];
+struct NceImage *GetLayoutEntry(NceData *nce, s32 image) {
+    return &OFFSET_PTR(struct NceImage, nce, nce->mImagesOffset)[image];
 }

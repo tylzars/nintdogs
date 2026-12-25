@@ -51,8 +51,8 @@ struct ObjRecord {
     /* a */ u8 pad_0a[0x2];
 };
 
-u16 GetLayoutEntryRecordCount(NceData *a, s32 b);
-void *GetLayoutEntryFirstRecord(NceData *a, s32 b);
-void *GetLayoutObjData(NceData *a);
-u32 GetLayoutObjDataSize(NceData *a);
-struct NceImage *GetLayoutEntry(NceData *a, s32 b);
+u16 GetLayoutEntryRecordCount(NceData *nce, s32 image);
+void *GetLayoutEntryFirstRecord(NceData *nce, s32 image);
+void *GetLayoutObjData(NceData *nce);
+u32 GetLayoutObjDataSize(NceData *nce);
+struct NceImage *GetLayoutEntry(NceData *nce, s32 image);

@@ -105,7 +105,7 @@ int FflushAll(void) {
                 result = -1;
             }
         }
-        stream = (index < 3) ? &gStdioFiles[index++] : 0;
-    } while (stream != 0);
+        stream = (index < 3) ? &gStdioFiles[index++] : NULL;
+    } while (stream != NULL);
     return result;
 }

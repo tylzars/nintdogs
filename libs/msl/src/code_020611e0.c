@@ -60,7 +60,7 @@ const char *ParseFormatSpec(const char *format, u8 **args, FmtSpec *spec) {
         }
         character = *(u8 *) ++cursor;
     } else {
-        while ((character < 0 || character >= 128) ? 0 : gCharClassFlags[character] & 8) {
+        while ((character < 0 || character >= 128) ? 0 : gCharClassFlags[character] & CHAR_CLASS_DIGIT) {
             parsed.mWidth = parsed.mWidth * 10 + (character - '0');
             character = *(u8 *) ++cursor;
         }
@@ -79,7 +79,7 @@ const char *ParseFormatSpec(const char *format, u8 **args, FmtSpec *spec) {
             }
             character = *(u8 *) ++cursor;
         } else {
-            while ((character < 0 || character >= 128) ? 0 : gCharClassFlags[character] & 8) {
+            while ((character < 0 || character >= 128) ? 0 : gCharClassFlags[character] & CHAR_CLASS_DIGIT) {
                 parsed.mPrec = parsed.mPrec * 10 + (character - '0');
                 character = *(u8 *) ++cursor;
             }
@@ -153,7 +153,8 @@ const char *ParseFormatSpec(const char *format, u8 **args, FmtSpec *spec) {
             if (parsed.mHasPrecision == 0) {
                 parsed.mPrec = 13;
             }
-            if (parsed.mLen == 2 || parsed.mLen == 4 || parsed.mLen == 5 || parsed.mLen == 6 || parsed.mLen == 7 || parsed.mLen == 1) {
+            if (parsed.mLen == 2 || parsed.mLen == 4 || parsed.mLen == 5 || parsed.mLen == 6 || parsed.mLen == 7 ||
+                parsed.mLen == 1) {
                 parsed.mConv = 255;
             }
             break;
@@ -164,7 +165,8 @@ const char *ParseFormatSpec(const char *format, u8 **args, FmtSpec *spec) {
             }
         case 'e':
         case 'E':
-            if (parsed.mLen == 2 || parsed.mLen == 4 || parsed.mLen == 5 || parsed.mLen == 6 || parsed.mLen == 7 || parsed.mLen == 1) {
+            if (parsed.mLen == 2 || parsed.mLen == 4 || parsed.mLen == 5 || parsed.mLen == 6 || parsed.mLen == 7 ||
+                parsed.mLen == 1) {
                 parsed.mConv = 255;
                 break;
             }

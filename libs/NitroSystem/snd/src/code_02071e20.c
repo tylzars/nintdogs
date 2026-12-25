@@ -31,8 +31,8 @@ BOOL InitHeap(NNSSndHeap *heap, void *handle) {
 BOOL NewSection(NNSSndHeap *heap) {
     NNSSndHeapSection *newSection;
 
-    newSection = NNS_FndAllocFromFrmHeapEx(heap->mHandle, 0x14, 4);
-    if (newSection == 0) {
+    newSection = NNS_FndAllocFromFrmHeapEx(heap->mHandle, sizeof(NNSSndHeapSection), 4);
+    if (newSection == NULL) {
         return FALSE;
     }
     InitHeapSection(&newSection->mBlockList);
@@ -52,15 +52,15 @@ void ArcInit(NNSSndArc *arc, const char *filePath, NNSSndHeap *heap, BOOL symbol
     arc->mInfo = NULL;
     arc->mFat = NULL;
     arc->mSymbol = NULL;
-    if (ConvertPathToFileID(&arc->mFileId, filePath) == 0) {
+    if (!ConvertPathToFileID(&arc->mFileId, filePath)) {
         return;
     }
     InitFile(&arc->mFile);
-    if (OpenFileFast(&arc->mFile, arc->mFileId) == 0) {
+    if (!OpenFileFast(&arc->mFile, arc->mFileId)) {
         return;
     }
-    arc->mFileOpen = 1;
-    if (ArcSetup(arc, heap, symbolLoadFlag) != 0) {
+    arc->mFileOpen = TRUE;
+    if (ArcSetup(arc, heap, symbolLoadFlag)) {
         sCurrent = arc;
     }
 }
@@ -68,10 +68,10 @@ void ArcInit(NNSSndArc *arc, const char *filePath, NNSSndHeap *heap, BOOL symbol
 BOOL ArcSetup(NNSSndArc *arc, NNSSndHeap *heap, BOOL symbolLoadFlag) {
     s32 bytesRead;
 
-    if (SeekFile(&arc->mFile, 0, 0) == 0) {
+    if (!SeekFile(&arc->mFile, 0, 0)) {
         return FALSE;
     }
-    if (FS_ReadFile(&arc->mFile, arc, 0x30) != 0x30) {
+    if (FS_ReadFile(&arc->mFile, arc, sizeof(NNSSndArcHeader)) != sizeof(NNSSndArcHeader)) {
         return FALSE;
     }
     if (heap != NULL) {
@@ -79,7 +79,7 @@ BOOL ArcSetup(NNSSndArc *arc, NNSSndHeap *heap, BOOL symbolLoadFlag) {
         if (arc->mInfo == NULL) {
             return FALSE;
         }
-        if (SeekFile(&arc->mFile, arc->mHeader.mInfoOffset, 0) == 0) {
+        if (!SeekFile(&arc->mFile, arc->mHeader.mInfoOffset, 0)) {
             return FALSE;
         }
         bytesRead = FS_ReadFile(&arc->mFile, arc->mInfo, arc->mHeader.mInfoSize);
@@ -90,19 +90,19 @@ BOOL ArcSetup(NNSSndArc *arc, NNSSndHeap *heap, BOOL symbolLoadFlag) {
         if (arc->mFat == NULL) {
             return FALSE;
         }
-        if (SeekFile(&arc->mFile, arc->mHeader.mFatOffset, 0) == 0) {
+        if (!SeekFile(&arc->mFile, arc->mHeader.mFatOffset, 0)) {
             return FALSE;
         }
         bytesRead = FS_ReadFile(&arc->mFile, arc->mFat, arc->mHeader.mFatSize);
         if (bytesRead != arc->mHeader.mFatSize) {
             return FALSE;
         }
-        if (symbolLoadFlag != 0 && arc->mHeader.mSymbolDataSize != 0) {
+        if (symbolLoadFlag && arc->mHeader.mSymbolDataSize != 0) {
             arc->mSymbol = NNS_SndHeapAlloc(heap, arc->mHeader.mSymbolDataSize, SymbolDisposeCallback, arc, 0);
             if (arc->mSymbol == NULL) {
                 return FALSE;
             }
-            if (SeekFile(&arc->mFile, arc->mHeader.mSymbolDataOffset, 0) == 0) {
+            if (!SeekFile(&arc->mFile, arc->mHeader.mSymbolDataOffset, 0)) {
                 return FALSE;
             }
             bytesRead = FS_ReadFile(&arc->mFile, arc->mSymbol, arc->mHeader.mSymbolDataSize);

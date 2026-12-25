@@ -15,13 +15,11 @@ void SPLAnim_Alpha(ParticleInstance *ptcl, ParticleResource *res, s32 lifeRate) 
     } else if (lifeRate < midEnd) {
         alpha = alphaAnim->mMidAlpha;
     } else {
-        alpha = alphaAnim->mEndAlpha + ((lifeRate - 0xff) * (alphaAnim->mEndAlpha - alphaAnim->mMidAlpha)) / (0xff - midEnd);
+        alpha = alphaAnim->mEndAlpha +
+                ((lifeRate - 0xff) * (alphaAnim->mEndAlpha - alphaAnim->mMidAlpha)) / (0xff - midEnd);
     }
     ptcl->mAnimAlpha =
-        (alpha * (0xff - ((alphaAnim->mAlphaRandom *
-                        (s32) ((u32) (gSplRandomState = gSplRandomState * 0x5eedf715 + 0x1b0cb173) >> 24)) >>
-                       8))) >>
-        8;
+        (alpha * (0xff - ((alphaAnim->mAlphaRandom * (s32) ((u32) ADVANCE_PARTICLE_RANDOM() >> 24)) >> 8))) >> 8;
 }
 
 void SPLAnim_Texture(ParticleInstance *ptcl, ParticleResource *res, s32 lifeRate) {

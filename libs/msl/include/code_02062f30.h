@@ -9,7 +9,7 @@ struct DecimalDigits {
     /* 05 */ u8 mDigits[0x20];
 };
 
-s32 CountLowZeroBits(u32 x);
+s32 CountLowZeroBits(u32 value);
 s32 DigitsRoundCompare(const struct DecimalDigits *record, s32 digitCount);
 void DigitsIncrement(struct DecimalDigits *out, s32 digitCount);
 void DigitsRoundTo(struct DecimalDigits *out, s32 digitCount);
