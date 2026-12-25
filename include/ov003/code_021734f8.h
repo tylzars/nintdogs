@@ -2,6 +2,10 @@
 
 #include "types.h"
 
+#define DOG_ITEM_HEIGHT_LOW 0
+#define DOG_ITEM_HEIGHT_MIDDLE 1
+#define DOG_ITEM_HEIGHT_HIGH 2
+
 struct DogObject;
 
 extern s8 gDogLookModesByCondition[];

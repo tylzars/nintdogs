@@ -2,6 +2,7 @@
 #include "main/code_020208f4.h"
 #include "code_020681f8.h"
 #include "code_020a60fc.h"
+#include "main/code_020dbb00.h"
 
 static inline s32 ComputeDogHitLevel_inline(Vec3 *toDog, struct ItemObject *item) {
     s32 closing;
@@ -41,21 +42,21 @@ void RequestDogHitEvent(struct ItemObject *item, struct DogObject *dog, s32 leve
         return;
     }
     switch (level) {
-        case 1:
+        case DOG_HIT_WEAK:
             SetDogEventPos(dog, &item->mMotion.mPos);
-            RequestDogEvent(dog, 4);
+            RequestDogEvent(dog, DOG_EVENT_RES);
             return;
-        case 2:
-            RequestDogEvent(dog, 3);
+        case DOG_HIT_MEDIUM:
+            RequestDogEvent(dog, DOG_EVENT_IKAKU);
             return;
-        case 3:
-            RequestDogEvent(dog, 2);
+        case DOG_HIT_STRONG:
+            RequestDogEvent(dog, DOG_EVENT_HOP);
             return;
-        case 4:
+        case DOG_HIT_STRONGEST:
             SetDogEventPos2(dog, &item->mMotion.mPos);
-            RequestDogEvent(dog, 1);
+            RequestDogEvent(dog, DOG_EVENT_KNOCK_BACK);
             return;
-        case 0:
+        case DOG_HIT_NONE:
         default:
             return;
     }

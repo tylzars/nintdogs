@@ -24,7 +24,7 @@ void EnterDogChaseRun(struct DogObject *dog) {
     dog->mSwingKind = DOG_SWING_BY_CONDITION;
     SetDogRunAMotion(dog);
     SetDogWideCollisionPriority1(dog);
-    SetSettledDogTrickCandidate(dog, 0x3d, 1);
+    SetSettledDogTrickCandidate(dog, DOG_TRICK_CHASE, 1);
 }
 
 void EnterDogChaseRunForSize(struct DogObject *dog) {
@@ -33,7 +33,7 @@ void EnterDogChaseRunForSize(struct DogObject *dog) {
     dog->mSwingKind = DOG_SWING_BY_CONDITION;
     SetDogSpeedClassMotion(dog);
     SetDogWideCollisionPriority1(dog);
-    SetSettledDogTrickCandidate(dog, 0x3e, 1);
+    SetSettledDogTrickCandidate(dog, DOG_TRICK_CHASE_OWN_GAIT, 1);
 }
 
 void EnterDogFleeWalk(struct DogObject *dog) {

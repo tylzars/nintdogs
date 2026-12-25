@@ -89,7 +89,7 @@ void EnterDogFungOrUpStand(struct DogObject *dog) {
     dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
-    SetSettledDogTrickCandidate(dog, 0x1a, 1);
+    SetSettledDogTrickCandidate(dog, DOG_TRICK_WAIT, 1);
     RequestDogPoseCamera(dog, DOG_POSE_STAND);
 }
 
@@ -117,7 +117,7 @@ void EnterDogFungOrUpSit(struct DogObject *dog) {
     dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
-    SetSettledDogTrickCandidate(dog, 3, 2);
+    SetSettledDogTrickCandidate(dog, DOG_TRICK_SIT, 2);
     RequestDogPoseCamera(dog, DOG_POSE_SIT);
 }
 
@@ -127,7 +127,7 @@ void EnterDogFungOrUpDown(struct DogObject *dog) {
     dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
-    SetSettledDogTrickCandidate(dog, 4, 2);
+    SetSettledDogTrickCandidate(dog, DOG_TRICK_DOWN, 2);
     RequestDogPoseCamera(dog, DOG_POSE_DOWN);
 }
 
@@ -137,7 +137,7 @@ void EnterDogFungOrUpLieLeft(struct DogObject *dog) {
     dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
-    SetSettledDogTrickCandidate(dog, 5, 2);
+    SetSettledDogTrickCandidate(dog, DOG_TRICK_LIE_L, 2);
     RequestDogPoseCamera(dog, DOG_POSE_LIE_L);
 }
 
@@ -147,6 +147,6 @@ void EnterDogFungOrUpLieRight(struct DogObject *dog) {
     dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
-    SetSettledDogTrickCandidate(dog, 6, 2);
+    SetSettledDogTrickCandidate(dog, DOG_TRICK_LIE_R, 2);
     RequestDogPoseCamera(dog, DOG_POSE_LIE_R);
 }

@@ -20,7 +20,7 @@ void UpdateDogCallReplyHopBack(struct DogObject *dog) {
     if (other != NULL) {
         SetDogMoveTargetToPos(dog);
         GetDogHeadPos(other, &dog->mFaceTargetPos);
-        UpdateDogWalkToTarget(dog, 0x302);
+        UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_DOGS);
     }
     if (dog->mNextAnimIds[0] == DOG_ANIM_HOPB_A) {
         size = GetDogBodySize(dog);
@@ -96,7 +96,7 @@ void UpdateDogFacingHopFollow(struct DogObject *dog) {
     if (other != NULL) {
         GetDogHeadPos(other, &dog->mMoveTargetPos);
         SetDogFaceTargetAhead(dog);
-        UpdateDogWalkToTarget(dog, 0x302);
+        UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_DOGS);
     }
     UpdateDogItemTarget(dog);
     if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
@@ -162,7 +162,7 @@ void UpdateDogFacingReplyKeepAway(struct DogObject *dog) {
         VEC_Subtract(&dog->mPos, &otherPos, &dog->mMoveTargetPos);
         GetDogHeadPos(other, &dog->mLookTargetPos);
         SetDogFaceTargetAhead(dog);
-        UpdateDogWalkToTarget(dog, 0x302);
+        UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_DOGS);
     }
     UpdateDogItemTarget(dog);
     if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
@@ -231,7 +231,7 @@ void UpdateDogFacingReplyHopBack(struct DogObject *dog) {
     if (other != NULL) {
         SetDogMoveTargetToPos(dog);
         GetDogHeadPos(other, &dog->mFaceTargetPos);
-        UpdateDogWalkToTarget(dog, 0x302);
+        UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_DOGS);
     }
     if (dog->mNextAnimIds[0] == DOG_ANIM_HOPB_A) {
         size = GetDogBodySize(dog);
@@ -319,7 +319,7 @@ void UpdateDogBesideApproach(struct DogObject *dog) {
             dog->mMoveTargetPos.z +=
                 MUL_FIXED12_ROUNDED(frontAxis.z, frontOffset) - MUL_FIXED12_ROUNDED(sideAxis.z, sideOffset);
         }
-        UpdateDogWalkToTarget(dog, 0x300);
+        UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD);
     }
     UpdateDogItemTarget(dog);
     if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {

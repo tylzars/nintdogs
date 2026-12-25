@@ -815,7 +815,7 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
     control->mNewItemStep = 0;
     control->mNewItem.mKind = -1;
     control->mNewItem.mItemId = -1;
-    control->mWalkMeetStep = 0;
+    control->mWalkMeetStep = WALK_MEET_STEP_START;
     control->mMeetResult = 3;
     control->mServings = 0;
     control->mLearnedDogIndex = -1;
@@ -1236,7 +1236,7 @@ BOOL IsAnyDogPresent(void) {
     found = FALSE;
     for (i = 0; i < 3; i++) {
         dog = GetDogObject(i);
-        if (dog != NULL && GetDogAbsentBit(dog) == 0) {
+        if (dog != NULL && GetDogAbsentBit(dog) == DOG_FLAG_NONE) {
             found = TRUE;
             break;
         }

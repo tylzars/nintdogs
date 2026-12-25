@@ -254,7 +254,7 @@ BOOL PickDogStateWithDog(struct DogObject *dog, struct DogObject *otherDog) {
                             SetDogTarget(dog, (s16) (s32) otherDog->mDogIndex);
                             SetDogState(dog, DOG_STATE_CHASE_RUN);
                             SetDogTarget(otherDog, (s16) (s32) dog->mDogIndex);
-                            RequestDogEvent(otherDog, 0x17);
+                            RequestDogEvent(otherDog, DOG_EVENT_FLEE);
                             return TRUE;
                         case 0x100:
                             if ((GetDogPairActionMask() & 0x100) == 0) {
@@ -267,7 +267,7 @@ BOOL PickDogStateWithDog(struct DogObject *dog, struct DogObject *otherDog) {
                             SetDogTarget(dog, (s16) (s32) otherDog->mDogIndex);
                             SetDogState(dog, DOG_STATE_CHASE_RUN_FOR_SIZE);
                             SetDogTarget(otherDog, (s16) (s32) dog->mDogIndex);
-                            RequestDogEvent(otherDog, 0x18);
+                            RequestDogEvent(otherDog, DOG_EVENT_FLEE_OWN_GAIT);
                             return TRUE;
                         case 0x200:
                             if (!otherDog) {
@@ -332,15 +332,15 @@ BOOL PickDogStateWithDog(struct DogObject *dog, struct DogObject *otherDog) {
     manager = gDogManager;
     manager->mRandomSeed = manager->mRandomSeed * 0x10dcd + 1;
     switch (dog->mConditionKind) {
-        case 0:
+        case DOG_CONDITION_NORMAL:
             return PickDogCondition0PairState(dog, otherDog);
-        case 1:
+        case DOG_CONDITION_HAPPY:
             return PickDogCondition1PairState(dog, otherDog);
         case 2:
             return PickDogCondition2PairState(dog, otherDog);
         case 3:
-        case 4:
-        case 5:
+        case DOG_CONDITION_RECOVERING:
+        case DOG_CONDITION_SLEEPY:
             return PickDogCondition3To5PairState(dog, otherDog);
         default:
             return FALSE;

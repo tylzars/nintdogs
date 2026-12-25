@@ -4,6 +4,8 @@
 #include "ov003/code_02182a64.h"
 #include "code_020a7924.h"
 
+#define DOG_TOUCH_MASK_ALL 0x1ff
+
 struct DogGaitLevels {
     /* 00 */ s32 mLevels[5];
 };
@@ -192,14 +194,14 @@ static inline BOOL TryDogHeldItemEvent_inline(struct DogObject *dog) {
         switch (itemState) {
             case 4:
                 condition = dog->mConditionKind;
-                if (condition != 5 && condition != 4) {
-                    dog->mItemGripFlags = 1;
+                if (condition != DOG_CONDITION_SLEEPY && condition != DOG_CONDITION_RECOVERING) {
+                    dog->mItemGripFlags = DOG_GRIP_KEEP;
                 }
                 break;
             case 7:
                 condition2 = dog->mConditionKind;
-                if (condition2 != 5 && condition2 != 4) {
-                    dog->mItemGripFlags = 8;
+                if (condition2 != DOG_CONDITION_SLEEPY && condition2 != DOG_CONDITION_RECOVERING) {
+                    dog->mItemGripFlags = DOG_GRIP_SHARED;
                 }
                 break;
         }

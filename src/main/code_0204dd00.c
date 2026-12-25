@@ -50,7 +50,7 @@ void UpdateDogSmellAtDog(struct DogObject *dog, void *other, BOOL usesSecondPoin
         case DOG_OTE_WALK:
             dog->mMoveTargetPos = dog->mLookTargetPos;
             SetDogFaceTargetAhead(dog);
-            UpdateDogWalkToTarget(dog, 0x304);
+            UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_DOGS_LIGHT);
             break;
         case DOG_OTE_BESIDE:
             GetDogPos(other, &otherPos);
@@ -80,7 +80,7 @@ void UpdateDogSmellAtDog(struct DogObject *dog, void *other, BOOL usesSecondPoin
             }
             SetDogMoveTargetToPos(dog);
             AddScaledVec3(-0x4000, &otherFront, &dog->mPos, &dog->mFaceTargetPos);
-            UpdateDogWalkToTarget(dog, 0x300);
+            UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD);
             if (distanceSquared > GetDogBodySize(dog) * 25) {
                 SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x12);
                 dog->mStep = 0;
@@ -94,7 +94,7 @@ void UpdateDogSmellAtDog(struct DogObject *dog, void *other, BOOL usesSecondPoin
         case DOG_OTE_STAY:
             SetDogMoveTargetToPos(dog);
             SetDogFaceTargetAhead(dog);
-            UpdateDogWalkToTarget(dog, 0x300);
+            UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD);
             dog->mStep = 1;
             break;
     }

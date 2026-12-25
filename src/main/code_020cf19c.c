@@ -10,6 +10,8 @@
 #include "main/code_020d0928.h"
 #include "main/data_021314d4.h"
 #include "main/data_021479ec.h"
+#include "main/code_020208f4.h"
+#include "main/code_020fe530.h"
 #define WALK_REST_SECONDS 0x708
 
 void KeepOnlyTrick(struct DogSaveData *dog, s32 keepIndex) {
@@ -26,7 +28,7 @@ BOOL IsDogSettledIn(struct DogSaveData *dog) {
     BOOL settled;
 
     settled = FALSE;
-    if (dog->mSettleProgress >= 5) {
+    if (dog->mSettleProgress >= DOG_SETTLE_STAGE_SETTLED) {
         settled = TRUE;
     }
     return settled;

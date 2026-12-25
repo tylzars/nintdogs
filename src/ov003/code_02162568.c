@@ -85,7 +85,7 @@ void EnterDogIdleSmell(struct DogObject *dog) {
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
     AddDogToFrontRow(dog);
-    SetSettledDogTrickCandidate(dog, 0x29, 1);
+    SetSettledDogTrickCandidate(dog, DOG_TRICK_SMELL, 1);
 }
 
 void EnterDogFrontRowWait(struct DogObject *dog) {
@@ -182,10 +182,10 @@ void EnterDogCircleWalk(struct DogObject *dog) {
             break;
     }
     if (dog->mSwingKind == DOG_SWING_HELD_MINUS) {
-        SetSettledDogTrickCandidate(dog, 0x23, 1);
+        SetSettledDogTrickCandidate(dog, DOG_TRICK_CIRCLE, 1);
         return;
     }
-    SetSettledDogTrickCandidate(dog, 0x23, 2);
+    SetSettledDogTrickCandidate(dog, DOG_TRICK_CIRCLE, 2);
 }
 
 void EnterDogCircleTrot(struct DogObject *dog) {
@@ -218,10 +218,10 @@ void EnterDogCircleTrot(struct DogObject *dog) {
             break;
     }
     if (dog->mSwingKind == DOG_SWING_HELD_MINUS) {
-        SetSettledDogTrickCandidate(dog, 0x23, 3);
+        SetSettledDogTrickCandidate(dog, DOG_TRICK_CIRCLE, 3);
         return;
     }
-    SetSettledDogTrickCandidate(dog, 0x23, 4);
+    SetSettledDogTrickCandidate(dog, DOG_TRICK_CIRCLE, 4);
 }
 
 void EnterDogCircleRunA(struct DogObject *dog) {
@@ -254,10 +254,10 @@ void EnterDogCircleRunA(struct DogObject *dog) {
             break;
     }
     if (dog->mSwingKind == DOG_SWING_HELD_MINUS) {
-        SetSettledDogTrickCandidate(dog, 0x23, 5);
+        SetSettledDogTrickCandidate(dog, DOG_TRICK_CIRCLE, 5);
         return;
     }
-    SetSettledDogTrickCandidate(dog, 0x23, 6);
+    SetSettledDogTrickCandidate(dog, DOG_TRICK_CIRCLE, 6);
 }
 
 void EnterDogCircleRunB(struct DogObject *dog) {
@@ -290,10 +290,10 @@ void EnterDogCircleRunB(struct DogObject *dog) {
             break;
     }
     if (dog->mSwingKind == DOG_SWING_HELD_MINUS) {
-        SetSettledDogTrickCandidate(dog, 0x23, 7);
+        SetSettledDogTrickCandidate(dog, DOG_TRICK_CIRCLE, 7);
         return;
     }
-    SetSettledDogTrickCandidate(dog, 0x23, 8);
+    SetSettledDogTrickCandidate(dog, DOG_TRICK_CIRCLE, 8);
 }
 
 void EnterDogCloseUpBite(struct DogObject *dog) {

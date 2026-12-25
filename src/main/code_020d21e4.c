@@ -421,8 +421,8 @@ void InitRandomDog(struct DogSaveData *dog, s32 *seed, s32 breed) {
     lastRandom = *seed * 0x10dcd + 1;
     *seed = lastRandom;
     dog->mLessonMax = (u16) ((u32) (lastRandom << 0x10) >> 0x1f) + 3;
-    dog->mLastItemId = -1;
-    dog->mSettleProgress = 0;
+    dog->mLastItemId = DOG_LAST_ITEM_NONE;
+    dog->mSettleProgress = DOG_SETTLE_STAGE_NONE;
     dog->mWalkStepMax = 0x32;
     dog->mDiscDogRecord.mClass = -1;
     dog->mDiscDogRecord.mPlace = 0;

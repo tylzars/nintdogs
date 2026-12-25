@@ -307,7 +307,7 @@ void SetDiscShape(s32 shapeIndex, struct ItemObject *item) {
     item->mUprightAxis = 0;
     item->mHoldKind = 0;
     item->mStatus.mShadowScale = shape->mShadowScale;
-    item->mStatus.mReactionOverride = 2;
+    item->mStatus.mReactionOverride = DOG_ITEM_REACTION_LIKE;
 }
 
 BOOL IsItemStillHigh(struct ItemObject *item) {
@@ -1631,7 +1631,7 @@ void PlaceBowlOnFloor(struct ItemObject *item) {
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
         dog = GetDogObject(dogIndex);
         if (dog != NULL) {
-            RequestDogActionIfFree(dog, 0x4b, 1);
+            RequestDogActionIfFree(dog, DOG_ACTION_GO_TO_ITEM, 1);
         }
     }
 }
@@ -2187,7 +2187,7 @@ void CollideStringToyWithDogs(struct ItemObject *item) {
                     speedY = -speedY;
                 }
                 if (speedY > gStringToyDogHitSpeed) {
-                    RequestDogHitEvent(item, dog, 1);
+                    RequestDogHitEvent(item, dog, DOG_HIT_WEAK);
                 }
             }
         }

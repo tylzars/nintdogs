@@ -47,7 +47,7 @@ void UpdateDogStepReplyStrikeState(struct DogObject *dog, s32 variant, s32 pushF
                 targetPush.y = MUL_FIXED12_ROUNDED(targetPush.y, 0x400);
                 targetPush.z = MUL_FIXED12_ROUNDED(targetPush.z, 0x400);
                 targetDog->mVelocity = targetPush;
-                RequestDogEvent(targetDog, 2);
+                RequestDogEvent(targetDog, DOG_EVENT_HOP);
             }
         }
     }
@@ -187,7 +187,7 @@ void UpdateDogPairPlayOffer(struct DogObject *dog) {
     }
     if (targetDog != NULL && dog->mStateFrames == 0xa) {
         SetDogTarget(targetDog, (s16) (s32) dog->mDogIndex);
-        RequestDogEvent(targetDog, 0x14);
+        RequestDogEvent(targetDog, DOG_EVENT_PAIR_REPLY);
     }
     UpdateDogItemTarget(dog);
     if (TryEndDogPairState_inline(dog, targetDog)) {
@@ -269,7 +269,7 @@ void UpdateDogPairPlayWaitBackOffCall(struct DogObject *dog) {
     if (targetDog != NULL) {
         SetDogMoveTargetToPos(dog);
         GetDogHeadPos(targetDog, &dog->mFaceTargetPos);
-        UpdateDogWalkToTarget(dog, 0x302);
+        UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_DOGS);
     }
     animId = dog->mNextAnimIds[0];
     switch (animId) {

@@ -38,7 +38,7 @@ void UpdateDogStepReplyRefuseState(struct DogObject *dog, s32 turnAngle, s32 tur
             targetPush.y = MUL_FIXED12_ROUNDED(targetPush.y, 0x400);
             targetPush.z = MUL_FIXED12_ROUNDED(targetPush.z, 0x400);
             targetDog->mVelocity = targetPush;
-            RequestDogEvent(targetDog, 0x1e);
+            RequestDogEvent(targetDog, DOG_EVENT_BUMPED);
         }
         if (IsDogAnimAtEnd(dog)) {
             isAtEnd = TRUE;
@@ -105,7 +105,7 @@ void UpdateDogStepReplyWaitC(struct DogObject *dog) {
     if (targetDog != NULL) {
         SetDogMoveTargetToPos(dog);
         GetDogHeadPos(targetDog, &dog->mFaceTargetPos);
-        UpdateDogWalkToTarget(dog, 0x300);
+        UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD);
     }
     if (dog->mStateFrames <= 0x28) {
         return;
@@ -154,11 +154,11 @@ BOOL TryEndDogStepReplyState(struct DogObject *dog, s32 variant, BOOL lookAtTarg
         SetDogState(dog, (s16) (variant + 0x2f9));
         return TRUE;
     }
-    if (dog->mPendingEventKind != 0x1f) {
+    if (dog->mPendingEventKind != DOG_EVENT_PAIR_REACTION) {
         return FALSE;
     }
     SetDogState(dog, (s16) (variant + 0x2fb));
-    dog->mPendingEventKind = 0;
+    dog->mPendingEventKind = DOG_EVENT_NONE;
     return TRUE;
 }
 

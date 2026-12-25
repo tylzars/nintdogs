@@ -41,14 +41,14 @@ BOOL UpdateDogLessonPose(struct DogObject *dog, s32 learnedState, s32 anim, s32 
             PlayDogEventSound(&dog->mSound, -2, 0);
         }
         if (dog->mStateValue == 0x28) {
-            DeleteDogEmitterByResource(dog, 0x12, 3);
+            DeleteDogEmitterByResource(dog, 0x12, DOG_EMITTER_ANCHOR_MOUTH);
             SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 0x14);
         }
         if (dog->mStateValue == 0) {
             if (PickRandomBelow_inline(5) == 0) {
                 PassTrickLesson(dog, FALSE);
             }
-            if (dog->mAction == 8) {
+            if (dog->mAction == DOG_ACTION_LESSON_LEARNED) {
                 SetDogState(dog, learnedState);
                 ClearDogAction(dog);
                 stateChanged = TRUE;
@@ -68,21 +68,21 @@ BOOL UpdateDogLessonPose(struct DogObject *dog, s32 learnedState, s32 anim, s32 
                 if (slot != -1) {
                     dog->mEmitterOffsets[(s16) slot] = point;
                 } else {
-                    DeleteDogEmitterByResource(dog, 0x4f, 0);
-                    DeleteDogEmitterByResource(dog, 0x49, 0);
-                    DeleteDogEmitterByResource(dog, 0x4a, 0);
-                    DeleteDogEmitterByResource(dog, 0x4b, 0);
-                    DeleteDogEmitterByResource(dog, 0x4c, 0);
-                    DeleteDogEmitterByResource(dog, 0x4d, 0);
-                    DeleteDogEmitterByResource(dog, 0x4e, 0);
-                    CreateDogSizedEmitter(dog, 0x13, 0, &point, 1);
+                    DeleteDogEmitterByResource(dog, 0x4f, DOG_EMITTER_ANCHOR_WORLD);
+                    DeleteDogEmitterByResource(dog, 0x49, DOG_EMITTER_ANCHOR_WORLD);
+                    DeleteDogEmitterByResource(dog, 0x4a, DOG_EMITTER_ANCHOR_WORLD);
+                    DeleteDogEmitterByResource(dog, 0x4b, DOG_EMITTER_ANCHOR_WORLD);
+                    DeleteDogEmitterByResource(dog, 0x4c, DOG_EMITTER_ANCHOR_WORLD);
+                    DeleteDogEmitterByResource(dog, 0x4d, DOG_EMITTER_ANCHOR_WORLD);
+                    DeleteDogEmitterByResource(dog, 0x4e, DOG_EMITTER_ANCHOR_WORLD);
+                    CreateDogSizedEmitter(dog, 0x13, DOG_EMITTER_ANCHOR_WORLD, &point, 1);
                 }
                 scaleA = GetDogScale(dog);
                 scaleB = GetDogScale(dog);
                 scaleSq = MUL_FIXED12_ROUNDED_S64(scaleB, scaleA);
                 if (IsTouchHeldNear(gDogFieldControl, &dog->mMouthPos, MUL_FIXED12_ROUNDED_S64(scaleSq, 0x19a))) {
-                    DeleteDogEmitterByResource(dog, 0x13, 0);
-                    CreateDogSizedEmitter(dog, 0x12, 3, NULL, 1);
+                    DeleteDogEmitterByResource(dog, 0x13, DOG_EMITTER_ANCHOR_WORLD);
+                    CreateDogSizedEmitter(dog, 0x12, DOG_EMITTER_ANCHOR_MOUTH, NULL, 1);
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 0xd);
                     dog->mStateValue = 0x5a;
                 }
@@ -94,15 +94,15 @@ BOOL UpdateDogLessonPose(struct DogObject *dog, s32 learnedState, s32 anim, s32 
         }
     }
     if (done) {
-        DeleteDogEmitterByResource(dog, 0x4f, 0);
-        DeleteDogEmitterByResource(dog, 0x49, 0);
-        DeleteDogEmitterByResource(dog, 0x4a, 0);
-        DeleteDogEmitterByResource(dog, 0x4b, 0);
-        DeleteDogEmitterByResource(dog, 0x4c, 0);
-        DeleteDogEmitterByResource(dog, 0x4d, 0);
-        DeleteDogEmitterByResource(dog, 0x4e, 0);
-        DeleteDogEmitterByResource(dog, 0x13, 0);
-        DeleteDogEmitterByResource(dog, 0x12, 3);
+        DeleteDogEmitterByResource(dog, 0x4f, DOG_EMITTER_ANCHOR_WORLD);
+        DeleteDogEmitterByResource(dog, 0x49, DOG_EMITTER_ANCHOR_WORLD);
+        DeleteDogEmitterByResource(dog, 0x4a, DOG_EMITTER_ANCHOR_WORLD);
+        DeleteDogEmitterByResource(dog, 0x4b, DOG_EMITTER_ANCHOR_WORLD);
+        DeleteDogEmitterByResource(dog, 0x4c, DOG_EMITTER_ANCHOR_WORLD);
+        DeleteDogEmitterByResource(dog, 0x4d, DOG_EMITTER_ANCHOR_WORLD);
+        DeleteDogEmitterByResource(dog, 0x4e, DOG_EMITTER_ANCHOR_WORLD);
+        DeleteDogEmitterByResource(dog, 0x13, DOG_EMITTER_ANCHOR_WORLD);
+        DeleteDogEmitterByResource(dog, 0x12, DOG_EMITTER_ANCHOR_MOUTH);
     }
     if (done) {
         if (!stateChanged && IsMode11Settle4Dog(dog)) {

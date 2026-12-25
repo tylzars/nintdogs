@@ -63,7 +63,7 @@ void CreateBubbleItems(struct ModelLoader *list) {
         if (i == 0) {
             SetModelPolygonId(&item->mModelObject, 0xa);
             item->mShadow = NULL;
-            item->mStatus.mReactionOverride = 0;
+            item->mStatus.mReactionOverride = DOG_ITEM_REACTION_DISLIKE;
         } else {
             shadow = (&list->mObjects[count] - 1)[(u32) i].mObject;
             SetItemShadow(item, shadow);
@@ -171,7 +171,7 @@ void EnterBubbleState(struct ItemObject *item) {
         case 1:
             flyWork = item->mWork;
             flyWork->mLifeTimer = 0x12c0;
-            item->mStatus.mReactionOverride = 2;
+            item->mStatus.mReactionOverride = DOG_ITEM_REACTION_LIKE;
             item->mStatus.mMoveLevel = 0x7d0000;
             shownShadow = item->mShadow;
             shownShadow->mModelObject.mModelFlags &= ~1;

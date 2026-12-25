@@ -103,7 +103,7 @@ static inline BOOL TryEndDogStepState_inline(struct DogObject *dog) {
             case -1:
             case 0:
                 SetDogTarget(targetDog, (s16) (s32) dog->mDogIndex);
-                RequestDogEvent(targetDog, 0x1f);
+                RequestDogEvent(targetDog, DOG_EVENT_PAIR_REACTION);
                 return TRUE;
         }
         return FALSE;
@@ -136,7 +136,7 @@ BOOL UpdateDogStepState(struct DogObject *dog, BOOL canInterrupt) {
         } else {
             GetDogTailOffsetPos(targetDog, &dog->mFaceTargetPos);
         }
-        UpdateDogWalkToTarget(dog, 0x300);
+        UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD);
         distanceSquared = MeasureSquaredFloorDistance(&dog->mFaceTargetPos, &dog->mHeadPos);
         if (dog->mLookMode == DOG_LOOK_AT_POINT) {
             dog->mLookTargetPos = dog->mFaceTargetPos;
@@ -159,9 +159,9 @@ BOOL UpdateDogStepState(struct DogObject *dog, BOOL canInterrupt) {
     if (canInterrupt && TryEndDogStepState_inline(dog)) {
         return TRUE;
     }
-    if (dog->mPendingEventKind == 0x1e) {
+    if (dog->mPendingEventKind == DOG_EVENT_BUMPED) {
         SetDogState(dog, DOG_STATE_STEP_BACK_OFF);
-        dog->mPendingEventKind = 0;
+        dog->mPendingEventKind = DOG_EVENT_NONE;
     }
     return FALSE;
 }

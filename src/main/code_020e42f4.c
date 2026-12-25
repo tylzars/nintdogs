@@ -64,14 +64,14 @@ void UpdateBathOrBrushingWorkRunning(struct BathOrBrushingModeWork *work) {
     s32 stat7;
 
     if (work->mStartStat7 < 0) {
-        work->mStartStat7 = GetDogStat(GetDogObject(gFieldSetup->mDogIndex), 7);
+        work->mStartStat7 = GetDogStat(GetDogObject(gFieldSetup->mDogIndex), DOG_STAT_CLEANLINESS);
     }
     if (gFieldControl->mExitCode != 7) {
         return;
     }
     dog = GetDogObject(gFieldSetup->mDogIndex);
     if (work->mArgs) {
-        stat7 = GetDogStat(dog, 7);
+        stat7 = GetDogStat(dog, DOG_STAT_CLEANLINESS);
         if ((s16) (stat7 - work->mStartStat7) > 0) {
             work->mArgs->mRaisedStat7 = stat7;
         } else {

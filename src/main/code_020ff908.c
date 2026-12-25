@@ -143,7 +143,7 @@ void InitAccessoryListScene(struct AccessoryListScene *list) {
         record = GetDog((s16) saveIndex);
         liveDog = GetDogObject((s16) (s32) saveIndex);
         if (record != NULL && record->mBreed != 0xffff &&
-            (liveDog == NULL || IsGuestDog((s16) (u32) saveIndex) || GetDogAbsentBit(liveDog) != 0)) {
+            (liveDog == NULL || IsGuestDog((s16) (u32) saveIndex) || GetDogAbsentBit(liveDog) != DOG_FLAG_NONE)) {
             list->mOtherWornItemIds[saveIndex] = record->mWornItemId;
         } else {
             list->mOtherWornItemIds[saveIndex] = -1;

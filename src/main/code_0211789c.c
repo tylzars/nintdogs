@@ -44,7 +44,7 @@ void EnterMBoxState(struct ItemObject *item) {
     switch (state) {
         default:
             if (state == 3) {
-                item->mStatus.mReactionOverride = 1;
+                item->mStatus.mReactionOverride = DOG_ITEM_REACTION_NEUTRAL;
                 item->mStatus.mMoveLevel = 0;
             }
             return;

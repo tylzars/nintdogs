@@ -14,8 +14,8 @@ void UpdateDogMoveAsideState(struct DogObject *dog) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0);
         SetDogTurnMotionA0(dog);
     }
-    UpdateDogWalkToTarget(dog, 0x300);
-    if (!TryStartDogTouchState(dog, DOG_POSE_STAND, 0x1ff, 0) && dog->mTurnKind == DOG_TURN_NONE) {
+    UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD);
+    if (!TryStartDogTouchState(dog, DOG_POSE_STAND, DOG_TOUCH_MASK_ALL, 0) && dog->mTurnKind == DOG_TURN_NONE) {
         SetDogState(dog, DOG_STATE_UNTOUCHED_STAND);
     }
 }

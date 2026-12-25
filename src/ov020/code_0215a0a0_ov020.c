@@ -69,9 +69,9 @@ struct View3d *CreateAccessoryViewerView3d(NNSFndHeapHandle heap) {
     emptyRes = FindOrAddModelRes(heap, NULL);
     fieldRes = FindOrAddModelRes(heap, LoadFieldModel(heap, 0));
     LoadDogKeepArchive(heap);
-    gAccessoryViewer->mWaitAnm = LoadDogAnm(heap, 0);
-    gAccessoryViewer->mWalkAnm = LoadDogAnm(heap, 4);
-    gAccessoryViewer->mSitAnm = LoadDogAnm(heap, 0x7b);
+    gAccessoryViewer->mWaitAnm = LoadDogAnm(heap, DOG_ANM_FILE_WAIT_A);
+    gAccessoryViewer->mWalkAnm = LoadDogAnm(heap, DOG_ANM_FILE_WALK_A);
+    gAccessoryViewer->mSitAnm = LoadDogAnm(heap, DOG_ANM_FILE_SIT_A);
     CreateLeads(heap);
     LoadLeadsAndCollars(heap);
     SetupModelResList();

@@ -4,7 +4,7 @@
 #include "ov003/code_02172200.h"
 
 void UpdateDogFollowItemThreaten(struct DogObject *dog) {
-    UpdateDogFollowItem(dog, 0x3b0, 0, 0x300, TRUE, TRUE, TRUE, TRUE, FALSE);
+    UpdateDogFollowItem(dog, 0x3b0, DOG_ITEM_HEIGHT_LOW, 0x300, TRUE, TRUE, TRUE, TRUE, FALSE);
 }
 
 void UpdateDogFollowItemHopBack(struct DogObject *dog) {
@@ -18,7 +18,7 @@ void UpdateDogFollowItemHopBack(struct DogObject *dog) {
     if (pushed) {
         notPushed = FALSE;
     }
-    if (UpdateDogFollowItem(dog, 0x3b0, 0, 0x300, TRUE, FALSE, TRUE, notPushed, FALSE)) {
+    if (UpdateDogFollowItem(dog, 0x3b0, DOG_ITEM_HEIGHT_LOW, 0x300, TRUE, FALSE, TRUE, notPushed, FALSE)) {
         return;
     }
     if (!IsDogAnimAtEnd(dog)) {
@@ -28,7 +28,7 @@ void UpdateDogFollowItemHopBack(struct DogObject *dog) {
 }
 
 void UpdateDogFollowItemPull(struct DogObject *dog) {
-    UpdateDogFollowItem(dog, 0x3b0, 1, 0x200, FALSE, FALSE, FALSE, FALSE, TRUE);
+    UpdateDogFollowItem(dog, 0x3b0, DOG_ITEM_HEIGHT_MIDDLE, 0x200, FALSE, FALSE, FALSE, FALSE, TRUE);
 }
 
 static inline void UpdateDogFollowItemPullSideState_inline(struct DogObject *dog) {
@@ -41,7 +41,7 @@ static inline void UpdateDogFollowItemPullSideState_inline(struct DogObject *dog
         dog->mVelocity.y = -(dog->mGravity << 3);
     }
     inRange = IsDogAnimFrameAtLeast(dog, 3) && IsDogAnimFrameAtMost(dog, 0x14);
-    if (UpdateDogFollowItem(dog, 0x3b0, 1, 0x200, FALSE, FALSE, FALSE, inRange, FALSE)) {
+    if (UpdateDogFollowItem(dog, 0x3b0, DOG_ITEM_HEIGHT_MIDDLE, 0x200, FALSE, FALSE, FALSE, inRange, FALSE)) {
         return;
     }
     if (!IsDogAnimAtEnd(dog)) {
@@ -59,7 +59,7 @@ void UpdateDogFollowItemPullRight(struct DogObject *dog) {
 }
 
 void UpdateDogFollowItemPullHigh(struct DogObject *dog) {
-    UpdateDogFollowItem(dog, 0x3b0, 2, 0x300, TRUE, FALSE, FALSE, FALSE, FALSE);
+    UpdateDogFollowItem(dog, 0x3b0, DOG_ITEM_HEIGHT_HIGH, 0x300, TRUE, FALSE, FALSE, FALSE, FALSE);
 }
 
 void UpdateDogFollowItemHopLeft(struct DogObject *dog) {
@@ -67,7 +67,7 @@ void UpdateDogFollowItemHopLeft(struct DogObject *dog) {
 
     scale = GetDogBodySize(dog);
     AddDogSideVelocityFromFrame(dog, 1, MUL_FIXED12_ROUNDED_S64(scale, 0x1eb));
-    if (UpdateDogFollowItem(dog, 0x3b0, 0, 0x300, TRUE, FALSE, TRUE, FALSE, FALSE)) {
+    if (UpdateDogFollowItem(dog, 0x3b0, DOG_ITEM_HEIGHT_LOW, 0x300, TRUE, FALSE, TRUE, FALSE, FALSE)) {
         return;
     }
     if (!IsDogAnimAtEnd(dog)) {
@@ -81,7 +81,7 @@ void UpdateDogFollowItemHopRight(struct DogObject *dog) {
 
     scale = GetDogBodySize(dog);
     AddDogSideVelocityFromFrame(dog, 1, -MUL_FIXED12_ROUNDED_S64(scale, 0x1eb));
-    if (UpdateDogFollowItem(dog, 0x3b0, 0, 0x300, TRUE, FALSE, TRUE, FALSE, FALSE)) {
+    if (UpdateDogFollowItem(dog, 0x3b0, DOG_ITEM_HEIGHT_LOW, 0x300, TRUE, FALSE, TRUE, FALSE, FALSE)) {
         return;
     }
     if (!IsDogAnimAtEnd(dog)) {

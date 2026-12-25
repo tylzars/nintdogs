@@ -6,6 +6,11 @@
 #include "screen_data_unpack.h"
 #include "code_02085d14.h"
 
+#define DOG_ANM_FILE_WAIT_A 0
+#define DOG_ANM_FILE_WALK_A 4
+#define DOG_ANM_FILE_SIT_A 0x7b
+#define DOG_ANM_FILE_EAT_A 0x1e2
+
 struct DogSaveData;
 
 struct FileManagerHolder {

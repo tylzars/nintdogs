@@ -5,7 +5,7 @@ void UpdateDogCarryTrophyToSpot(struct DogObject *dog) {
     if (IsDogAtBoundary(dog)) {
         SetDogMoveTargetToPos(dog);
     }
-    UpdateDogWalkToTarget(dog, 0x300);
+    UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD);
     if (dog->mMoveState != 0) {
         return;
     }

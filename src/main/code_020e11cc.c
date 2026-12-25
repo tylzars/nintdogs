@@ -139,21 +139,21 @@ void ApplyCompeResult(void *task, struct CompeFieldArgs *compe) {
     newClass = compeClass;
     switch (compeClass) {
         case 1:
-            if (place >= 1 && place <= 3) {
+            if (place >= DOG_SELECT_PURPOSE_DISC_DOG && place <= DOG_SELECT_PURPOSE_DOG_SHOW) {
                 newClass = 2;
             }
             break;
         case 2:
-            newClass = (place >= 1 && place <= 3) ? 3 : 1;
+            newClass = (place >= DOG_SELECT_PURPOSE_DISC_DOG && place <= DOG_SELECT_PURPOSE_DOG_SHOW) ? 3 : 1;
             break;
         case 3:
-            newClass = (place >= 1 && place <= 3) ? 4 : 2;
+            newClass = (place >= DOG_SELECT_PURPOSE_DISC_DOG && place <= DOG_SELECT_PURPOSE_DOG_SHOW) ? 4 : 2;
             break;
         case 4:
-            newClass = (place >= 1 && place <= 3) ? 5 : 3;
+            newClass = (place >= DOG_SELECT_PURPOSE_DISC_DOG && place <= DOG_SELECT_PURPOSE_DOG_SHOW) ? 5 : 3;
             break;
         case 5:
-            if (place < 1 || place > 3) {
+            if (place < DOG_SELECT_PURPOSE_DISC_DOG || place > DOG_SELECT_PURPOSE_DOG_SHOW) {
                 newClass = 4;
             }
             break;

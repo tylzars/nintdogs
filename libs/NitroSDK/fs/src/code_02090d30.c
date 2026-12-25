@@ -79,7 +79,7 @@ void RequestDogNoteEvent(struct DogObject *dog, s32 note) {
         clamped = DOG_NOTE_MIN;
     }
     pitch = gNotePitchStep * (clamped - gCenterNote);
-    RequestDogEvent(dog, 0x22);
+    RequestDogEvent(dog, DOG_EVENT_NOTE);
     SetDogEventValue(dog, pitch);
 }
 
@@ -152,7 +152,7 @@ static inline void RequestDogNoteEvent_inline(struct DogObject *dog, s32 note) {
         note = DOG_NOTE_MIN;
     }
     pitch = gNotePitchStep * (note - gCenterNote);
-    RequestDogEvent(dog, 0x22);
+    RequestDogEvent(dog, DOG_EVENT_NOTE);
     SetDogEventValue(dog, pitch);
 }
 

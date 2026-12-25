@@ -85,7 +85,7 @@ void FinishDogShow(struct DogShowModeWork *work) {
     s16 secondTotal;
     s16 thirdTotal;
 
-    penalty = (0x2710 - GetDogStat(GetDogObject(gFieldSetup->mDogIndex), 7)) * 0xa;
+    penalty = (0x2710 - GetDogStat(GetDogObject(gFieldSetup->mDogIndex), DOG_STAT_CLEANLINESS)) * 0xa;
     for (judge = 0; judge < 3; judge = nextJudge) {
         divisor = 0x1f4;
         if (judge >= 2) {
@@ -179,7 +179,7 @@ void UpdateDogShowModeWork(struct DogShowModeWork *work) {
             work->mState = DOG_SHOW_STATE_NEXT_ROUND_WAIT;
             work->mStateFrames = 0;
             ShowDogShowRoundEnd();
-            RequestDogActionIfFree(dog, 0x4c, 1);
+            RequestDogActionIfFree(dog, DOG_ACTION_VIEW_SPOT, 1);
             return;
         case DOG_SHOW_STATE_NEXT_ROUND_WAIT:
             work->mStateFrames++;

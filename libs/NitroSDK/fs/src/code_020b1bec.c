@@ -52,7 +52,7 @@ void UpdateDogHeldItem(struct ItemObject *item, s32 grabArg) {
         RequestItemPenGrab(item, grabArg);
         return;
     }
-    if (GetDogTakesHoldBit(holder) != 0) {
+    if (GetDogTakesHoldBit(holder) != DOG_GRIP_NONE) {
         return;
     }
     RequestItemFree(item);
@@ -78,7 +78,7 @@ void UpdatePenGrabbedItem(struct ItemObject *item) {
         RequestItemDogHold(item);
         return;
     }
-    if (GetDogBlocksItemDragBit(holder) != 0) {
+    if (GetDogBlocksItemDragBit(holder) != DOG_GRIP_NONE) {
         return;
     }
     RequestItemDrag(item);

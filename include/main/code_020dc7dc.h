@@ -13,6 +13,12 @@
 
 #define FIELD_HEARD_SOUND (-5)
 
+#define WALK_MEET_STEP_START 0
+#define WALK_MEET_STEP_TALK 1
+#define WALK_MEET_STEP_SHOW_BACK 2
+#define WALK_MEET_STEP_WAIT_END 3
+#define WALK_MEET_STEP_RESULT 4
+
 struct ShortPair {
     /* 0 */ s16 mX;
     /* 2 */ s16 mY;

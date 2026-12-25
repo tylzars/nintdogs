@@ -125,7 +125,7 @@ void UpdateBath(void) {
         gBath->mCleanTotal += gBath->mWashed[washedPart];
         gBath->mCleanTotal += gBath->mRinsed[washedPart];
     }
-    SetDogStat(dog, 7, gBath->mCleanTotal);
+    SetDogStat(dog, DOG_STAT_CLEANLINESS, gBath->mCleanTotal);
     bathWork = gBath;
     for (doneCount = 0; doneCount < 6; doneCount++) {
         if (bathWork->mWashed[doneCount] < bathWork->mWashedMax[doneCount]) {

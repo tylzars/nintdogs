@@ -55,9 +55,9 @@ void GrabBalloon(struct ItemObject *item, s32 dogIndex) {
             dog = GetDogObject(i);
             if (dog != NULL) {
                 if (i == dogIndex) {
-                    RequestDogEvent(dog, 2);
+                    RequestDogEvent(dog, DOG_EVENT_HOP);
                 } else {
-                    RequestDogEvent(dog, 4);
+                    RequestDogEvent(dog, DOG_EVENT_RES);
                     SetDogEventPos(dog, &item->mMotion.mPos);
                 }
             }

@@ -48,7 +48,7 @@ BOOL SetDogStateByTouchSide(struct DogObject *dog) {
 
     conditionKind = dog->mConditionKind;
     switch (conditionKind) {
-        case 0:
+        case DOG_CONDITION_NORMAL:
             kind = dog->mKind;
             switch (kind) {
                 case 2:
@@ -83,7 +83,7 @@ BOOL SetDogStateByTouchSide(struct DogObject *dog) {
                 default:
                     return FALSE;
             }
-        case 1:
+        case DOG_CONDITION_HAPPY:
             touchPosCondition1 = gFieldControl->mTouchPos;
             offsetXCondition1 = touchPosCondition1.x - dog->mPos.x;
             sideXCondition1 = dog->mSideAxis.x;
@@ -125,7 +125,7 @@ BOOL SetDogStateByTouchSide(struct DogObject *dog) {
             }
             SetDogState(dog, DOG_STATE_UP_WALK_RIGHT);
             return TRUE;
-        case 4:
+        case DOG_CONDITION_RECOVERING:
             touchPosCondition4 = gFieldControl->mTouchPos;
             offsetXCondition4 = touchPosCondition4.x - dog->mPos.x;
             sideXCondition4 = dog->mSideAxis.x;
@@ -139,7 +139,7 @@ BOOL SetDogStateByTouchSide(struct DogObject *dog) {
             }
             SetDogState(dog, DOG_STATE_UP_WALK_RIGHT);
             return TRUE;
-        case 5:
+        case DOG_CONDITION_SLEEPY:
             if (dog->mWinkKind == DOG_WINK_A_HOLD_EARLY) {
                 return FALSE;
             }
@@ -261,7 +261,7 @@ void UpdateDogTouchStats(struct DogObject *dog, s32 pointIndex) {
             AddDogDriftStat(dog, 4, -0x19);
         }
         AddDogStat(dog, 1, 0x1e);
-        AddDogStat(dog, 2, -3);
+        AddDogStat(dog, DOG_STAT_SLEEPINESS, -3);
         return;
     }
     dog->mTouchStillFrames++;
@@ -282,5 +282,5 @@ void UpdateDogTouchStats(struct DogObject *dog, s32 pointIndex) {
     }
     AddDogStat(dog, 1, -0xa);
     AddDogStat(dog, 5, -0xa);
-    AddDogStat(dog, 2, 1);
+    AddDogStat(dog, DOG_STAT_SLEEPINESS, 1);
 }

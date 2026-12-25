@@ -185,7 +185,7 @@ BOOL PickDogCircleNext(struct DogObject *dog, struct DogObject *otherDog) {
                             SetDogTarget(dog, (s16) (s32) otherDog->mDogIndex);
                             SetDogState(dog, DOG_STATE_CHASE_RUN);
                             SetDogTarget(otherDog, (s16) (s32) dog->mDogIndex);
-                            RequestDogEvent(otherDog, 0x17);
+                            RequestDogEvent(otherDog, DOG_EVENT_FLEE);
                             return TRUE;
                     }
                     break;

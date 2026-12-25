@@ -74,7 +74,7 @@ void InitCarItem(struct ItemObject *item, NNSFndHeapHandle heap, s32 kind) {
     switch (itemKind) {
         case 0x40:
             item->mRadius = 0x333;
-            item->mStatus.mReactionOverride = 1;
+            item->mStatus.mReactionOverride = DOG_ITEM_REACTION_NEUTRAL;
             item->mStatus.mShadowScale = 0x5dc;
             work->mSpeedLimit = 0x600;
             work->mAccel = 0x10;
@@ -83,7 +83,7 @@ void InitCarItem(struct ItemObject *item, NNSFndHeapHandle heap, s32 kind) {
             break;
         case 0x41:
             item->mRadius = 0x333;
-            item->mStatus.mReactionOverride = 0;
+            item->mStatus.mReactionOverride = DOG_ITEM_REACTION_DISLIKE;
             item->mStatus.mShadowScale = 0x708;
             work->mSpeedLimit = 0x800;
             work->mAccel = 8;
@@ -92,7 +92,7 @@ void InitCarItem(struct ItemObject *item, NNSFndHeapHandle heap, s32 kind) {
             break;
         case 0x42:
             item->mRadius = 0x333;
-            item->mStatus.mReactionOverride = 2;
+            item->mStatus.mReactionOverride = DOG_ITEM_REACTION_LIKE;
             item->mStatus.mShadowScale = 0x5dc;
             work->mSpeedLimit = 0x400;
             work->mAccel = 0x19;
@@ -259,7 +259,7 @@ void BounceCarOffDog(struct ItemObject *item, Vec3 *push) {
                                item->mMotion.mRotation.mRows[2].y, item->mMotion.mRotation.mRows[2].z);
                 if (impact >= 0x19a) {
                     if (impact < 0x333) {
-                        RequestDogHitEvent(item, dog, 2);
+                        RequestDogHitEvent(item, dog, DOG_HIT_MEDIUM);
                         work->mSpinTimer = 0x19;
                         if ((item->mMotion.mPos.x & 1) == 0) {
                             work->mSpinTurn = 0x4cd;
@@ -269,7 +269,7 @@ void BounceCarOffDog(struct ItemObject *item, Vec3 *push) {
                         PlayItemSound(&item->mSound, 0xa);
                         work->mSoundIndex = CAR_SOUND_HIT_SOFT;
                     } else if (impact < 0x59a) {
-                        RequestDogHitEvent(item, dog, 3);
+                        RequestDogHitEvent(item, dog, DOG_HIT_STRONG);
                         work->mSpinTimer = 0x32;
                         if ((item->mMotion.mPos.x & 1) == 0) {
                             work->mSpinTurn = 0x800;
@@ -279,7 +279,7 @@ void BounceCarOffDog(struct ItemObject *item, Vec3 *push) {
                         PlayItemSound(&item->mSound, 9);
                         work->mSoundIndex = CAR_SOUND_HIT_MEDIUM;
                     } else {
-                        RequestDogHitEvent(item, dog, 4);
+                        RequestDogHitEvent(item, dog, DOG_HIT_STRONGEST);
                         work->mSpinTimer = 0x50;
                         if ((item->mMotion.mPos.x & 1) == 0) {
                             work->mSpinTurn = 0xccd;

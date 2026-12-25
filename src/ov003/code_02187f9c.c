@@ -367,7 +367,7 @@ void UpdateDogTouchWaistStand(struct DogObject *dog) {
     } else {
         dog->mHeadTwistAngle = 0xf000;
     }
-    UpdateDogTouchedPose(dog, DOG_POSE_STAND, 0x1ff, dog->mWaistTailOffsetPos, 0x14d2, 2);
+    UpdateDogTouchedPose(dog, DOG_POSE_STAND, DOG_TOUCH_MASK_ALL, dog->mWaistTailOffsetPos, 0x14d2, 2);
     depthY = NNS_G3dGlb.mCameraMtx.mRows[1].z;
     depthZ = NNS_G3dGlb.mCameraMtx.mRows[2].z;
     depthAxis.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;

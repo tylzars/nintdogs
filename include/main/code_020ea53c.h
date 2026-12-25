@@ -47,7 +47,7 @@ static inline BOOL UpdateDogLearnedPose_inline(struct DogObject *dog, s32 state)
             SetTutorialDogAction(3);
         }
         SetLearnedTrick(dog->mDogIndex, dog->mLessonTrickIndex);
-        SetDogAction(dog, 0x57, 1);
+        SetDogAction(dog, DOG_ACTION_LEARNED, 1);
         SetDogState(dog, state);
         return 1;
     }

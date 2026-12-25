@@ -24,7 +24,7 @@ BOOL PickDogCondition1PairState(struct DogObject *dog, struct DogObject *otherDo
                     SetDogState(dog, DOG_STATE_CALL_DOG);
                     return TRUE;
                 case 2:
-                    return TryStartDogPairActionState_inline(dog, otherDog, 0x80, DOG_STATE_CHASE_RUN, 0x17);
+                    return TryStartDogPairActionState_inline(dog, otherDog, 0x80, DOG_STATE_CHASE_RUN, DOG_EVENT_FLEE);
                 default:
                     break;
             }
@@ -49,7 +49,8 @@ BOOL PickDogCondition2PairState(struct DogObject *dog, struct DogObject *otherDo
                 case 1:
                     return TryStartDogStepPlay_inline(dog);
                 case 2:
-                    return TryStartDogPairActionState_inline(dog, otherDog, 0x100, DOG_STATE_CHASE_RUN_FOR_SIZE, 0x18);
+                    return TryStartDogPairActionState_inline(dog, otherDog, 0x100, DOG_STATE_CHASE_RUN_FOR_SIZE,
+                                                             DOG_EVENT_FLEE_OWN_GAIT);
                 default:
                     break;
             }
@@ -63,7 +64,8 @@ BOOL PickDogCondition2PairState(struct DogObject *dog, struct DogObject *otherDo
                 case 1:
                     return TryStartDogStepPlay_inline(dog);
                 case 2:
-                    return TryStartDogPairActionState_inline(dog, otherDog, 0x100, DOG_STATE_CHASE_RUN_FOR_SIZE, 0x18);
+                    return TryStartDogPairActionState_inline(dog, otherDog, 0x100, DOG_STATE_CHASE_RUN_FOR_SIZE,
+                                                             DOG_EVENT_FLEE_OWN_GAIT);
                 default:
                     break;
             }

@@ -173,7 +173,7 @@ void UpdateDogEatFromTouch(struct DogObject *dog, s32 pose) {
             PlayDogEventSound(&dog->mSound, -2, 0);
         }
         if (dog->mStateValue == 0x28) {
-            DeleteDogEmitterByResource(dog, 0x77, 3);
+            DeleteDogEmitterByResource(dog, 0x77, DOG_EMITTER_ANCHOR_MOUTH);
             SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 0x14);
         }
         isDone = dog->mStateValue == 0;
@@ -203,7 +203,7 @@ void UpdateDogEatFromTouch(struct DogObject *dog, s32 pose) {
                 slotTrick->mCount += 0x32;
             }
             StopDogPetOrTouchEffect();
-            CreateDogSizedEmitter(dog, 0x77, 3, NULL, 1);
+            CreateDogSizedEmitter(dog, 0x77, DOG_EMITTER_ANCHOR_MOUTH, NULL, 1);
             SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 0xd);
             dog->mStateValue = 0x5a;
             isDone = 0;
@@ -215,7 +215,7 @@ void UpdateDogEatFromTouch(struct DogObject *dog, s32 pose) {
         return;
     }
     StopDogPetOrTouchEffect();
-    DeleteDogEmitterByResource(dog, 0x77, 3);
+    DeleteDogEmitterByResource(dog, 0x77, DOG_EMITTER_ANCHOR_MOUTH);
     SetDogState(dog, (s16) (pose + 0xec));
 }
 

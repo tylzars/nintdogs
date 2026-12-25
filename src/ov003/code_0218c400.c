@@ -43,9 +43,9 @@ BOOL PickDogWeightedState(struct DogObject *dog) {
             SetDogState(dog, DOG_STATE_TO_EDGE_RUN_FOR_SIZE);
             break;
     }
-    if (dog->mAction == 1) {
+    if (dog->mAction == DOG_ACTION_START_IDLE_TRICK) {
         ClearDogAction(dog);
-    } else if (IsDogDoingTrick(dog, 1)) {
+    } else if (IsDogDoingTrick(dog, DOG_TRICK_CALL)) {
         ClearDogAction(dog);
     }
     return TRUE;

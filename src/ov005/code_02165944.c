@@ -14,7 +14,7 @@ void AddBrushedDogStat7(struct ItemObject *item, void *dog) {
     s32 count;
 
     work = item->mWork;
-    cleanliness = GetDogStat(dog, 7);
+    cleanliness = GetDogStat(dog, DOG_STAT_CLEANLINESS);
     matchOrStrokes = (item->mStatus.mKind == 0x3e && GetDogBrushType(dog) == 0)
                          ? 1
                          : item->mStatus.mKind == 0x3f && GetDogBrushType(dog) == 1;
@@ -36,7 +36,7 @@ void AddBrushedDogStat7(struct ItemObject *item, void *dog) {
         cleanliness = (s16) (cleanliness + 1);
         work->mRubFrames = 0;
     }
-    SetDogStat(dog, 7, cleanliness);
+    SetDogStat(dog, DOG_STAT_CLEANLINESS, cleanliness);
 }
 
 void UpdateBrushEmitter87(struct ParticleEmitter *emitter) {
@@ -90,7 +90,7 @@ void UpdateBrushEmitter55(struct ParticleEmitter *emitter) {
         SPLUtil_SetCylinderEmitterDir(emitter, &startPos, &endPos);
         emitter->mRadius = MUL_FIXED12_ROUNDED(GetDogScale(dog), 0x800);
         emitter->mSizeScale = (s16) GetDogScale(dog);
-        if (GetDogStat(dog, 7) >= 0x2329) {
+        if (GetDogStat(dog, DOG_STAT_CLEANLINESS) >= 0x2329) {
             emitter->mFlags &= ~2;
         } else {
             emitter->mFlags |= 2;

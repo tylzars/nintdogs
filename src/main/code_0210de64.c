@@ -57,7 +57,7 @@ static inline void CollideBubble_inline(struct ItemObject *item, struct BubbleWo
             dog = GetDogObject(i);
             if (dog != NULL && PushOutOfDogBody(dog, &item->mMotion.mPos, radius, hitVec)) {
                 BurstBubble(item);
-                RequestDogEvent(dog, 3);
+                RequestDogEvent(dog, DOG_EVENT_IKAKU);
                 return;
             }
         }

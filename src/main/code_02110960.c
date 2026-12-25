@@ -28,10 +28,10 @@ void InitHeliItem(struct ItemObject *item, NNSFndHeapHandle heap, s32 kind) {
     work->mRotorAngle = 0;
     work->mFlightFrames = 0;
     if (kind == 0x43) {
-        item->mStatus.mReactionOverride = 1;
+        item->mStatus.mReactionOverride = DOG_ITEM_REACTION_NEUTRAL;
     }
     if (kind == 0x44) {
-        item->mStatus.mReactionOverride = 0;
+        item->mStatus.mReactionOverride = DOG_ITEM_REACTION_DISLIKE;
     }
     work->mPrANodeIndex =
         NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mRenderObj.mResMdl->mNodeInfo, gHeliPrANodeName);

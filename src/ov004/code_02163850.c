@@ -102,7 +102,7 @@ void UpdateDogWalkPoopD(struct DogObject *dog) {
     if (dog->mStateFrames == 0x50 && IsRoadLoaded()) {
         CreateRoadEffect(&dog->mWaistTailOffsetPos[1], GetDogScale(dog));
     }
-    if (dog->mStateFrames == 0x50 && IsTakeWalkActive() && dog->mAction == 0x4f) {
+    if (dog->mStateFrames == 0x50 && IsTakeWalkActive() && dog->mAction == DOG_ACTION_WALK_RANDOM_STOP) {
         ClearDogAction(dog);
         pendingAction = dog->mWalkStopKindS;
         switch (pendingAction) {
@@ -178,7 +178,8 @@ void UpdateDogWalkSmellAround(struct DogObject *dog) {
     switch (step) {
         case 0:
             SetDogFaceTargetAhead(dog);
-            distanceSquared = UpdateDogWalkToTarget(dog, 0x314);
+            distanceSquared = UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD |
+                                                             DOG_WALK_AVOID_DOGS_LIGHT | DOG_WALK_AVOID_POINTS);
             if (GetDogFrontDistanceSquared(dog, &dog->mLookTargetPos) < 0x3000) {
                 dog->mStep = 1;
                 dog->mStateValue = 0;
@@ -230,7 +231,7 @@ void UpdateDogWalkSmellAround(struct DogObject *dog) {
             AddDogSideVelocity(dog, dog->mStateValue2);
             dog->mFaceTargetPos = dog->mMoveTargetPos;
             SetDogMoveTargetToPos(dog);
-            UpdateDogWalkToTarget(dog, 0x310);
+            UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_POINTS);
             dog->mMoveTargetPos = dog->mFaceTargetPos;
             dog->mStateValue++;
             if (dog->mStateValue > 0xf) {
@@ -252,7 +253,8 @@ void UpdateDogWalkSmellAround(struct DogObject *dog) {
             }
             break;
         case 4:
-            UpdateDogWalkToTarget(dog, 0x314);
+            UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_DOGS_LIGHT |
+                                           DOG_WALK_AVOID_POINTS);
             break;
     }
     if (dog->mStateFrames == 0x96) {
@@ -276,7 +278,7 @@ void UpdateDogWalkSmellAround(struct DogObject *dog) {
     }
     queuedAction = dog->mAction;
     switch (queuedAction) {
-        case 0x4e:
+        case DOG_ACTION_WALK_MARK:
             choice = dog->mActionVariant;
             switch (choice) {
                 case 1:
@@ -291,7 +293,7 @@ void UpdateDogWalkSmellAround(struct DogObject *dog) {
                     return;
             }
             break;
-        case 0x4d:
+        case DOG_ACTION_WALK_OLD_MARK:
             ClearDogAction(dog);
             if (IsTakeWalkActive()) {
                 pendingAction = dog->mWalkStopKindS;
@@ -310,7 +312,7 @@ void UpdateDogWalkSmellAround(struct DogObject *dog) {
             }
             PickDogConditionStateForMode(dog);
             return;
-        case 0x4f:
+        case DOG_ACTION_WALK_RANDOM_STOP:
             SetDogState(dog, DOG_STATE_WALK_POOP_START_D);
             return;
         default:

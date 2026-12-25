@@ -80,9 +80,9 @@ BOOL UpdateDogPoseTouchState(struct DogObject *dog, s32 pose, BOOL setState) {
     }
     dog->mStateCounter++;
     if (dog->mCounters.mOffPointFrames == 0) {
-        dog->mCursorKind = 1;
+        dog->mCursorKind = DOG_CURSOR_TOUCH;
     } else {
-        dog->mCursorKind = 0;
+        dog->mCursorKind = DOG_CURSOR_NONE;
     }
     if (ClearDogOtherActionEx(dog, pose, setState)) {
         return TRUE;
@@ -110,7 +110,7 @@ void UpdateDogLieBLDownRight(struct DogObject *dog) {
     target = &dog->mFaceTargetPos;
     AddScaledVec3(0x3000, &cameraDir, target, target);
     SetDogMoveTargetToPos(dog);
-    UpdateDogWalkToTarget(dog, 0x200);
+    UpdateDogWalkToTarget(dog, DOG_WALK_IN_FIELD);
     if (UpdateDogPoseTouchState(dog, DOG_POSE_BELLY_UP_L, FALSE)) {
         return;
     }
@@ -133,7 +133,7 @@ void UpdateDogLieBLDownLeft(struct DogObject *dog) {
     target = &dog->mFaceTargetPos;
     AddScaledVec3(0x3000, &cameraDir, target, target);
     SetDogMoveTargetToPos(dog);
-    UpdateDogWalkToTarget(dog, 0x200);
+    UpdateDogWalkToTarget(dog, DOG_WALK_IN_FIELD);
     if (UpdateDogPoseTouchState(dog, DOG_POSE_BELLY_UP_R, FALSE)) {
         return;
     }
@@ -262,7 +262,7 @@ void UpdateDogLieBLRollRandom(struct DogObject *dog, s32 pose) {
         return;
     }
     if (dog->mEventValue == 1 && IsDogAnimFrame(dog, 0x10)) {
-        if (PickRandomBelow_inline(2) != 0 || dog->mAction == 4) {
+        if (PickRandomBelow_inline(2) != 0 || dog->mAction == DOG_ACTION_LESSON_LISTEN) {
             SetDogState(dog, DOG_STATE_LIE_BL_WAIT_RIGHT);
             return;
         }
@@ -274,7 +274,7 @@ void UpdateDogLieBLRollRandom(struct DogObject *dog, s32 pose) {
         }
     }
     if (dog->mEventValue == 0 && IsDogAnimFrame(dog, 0x41)) {
-        if (PickRandomBelow_inline(2) != 0 || dog->mAction == 4) {
+        if (PickRandomBelow_inline(2) != 0 || dog->mAction == DOG_ACTION_LESSON_LISTEN) {
             SetDogState(dog, DOG_STATE_LIE_BL_WAIT_LEFT);
             return;
         }

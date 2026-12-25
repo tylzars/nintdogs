@@ -48,7 +48,7 @@ void UpdateDogCircleDog(struct DogObject *dog, void *other, BOOL canSendEvent) {
                 dog->mMoveTargetPos.z = dog->mPos.z + (zOffset << 1) - xOffset;
             }
             SetDogFaceTargetAhead(dog);
-            UpdateDogWalkToTarget(dog, 0x304);
+            UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_DOGS_LIGHT);
             StartDogBaseAnim(dog);
             stopSeed = &gDogManager->mRandomSeed;
             stopRoll = *stopSeed * 0x10dcd + 1;
@@ -129,7 +129,7 @@ void UpdateDogCircleDog(struct DogObject *dog, void *other, BOOL canSendEvent) {
         case 2:
             GetDogPos(other, &dog->mMoveTargetPos);
             SetDogFaceTargetAhead(dog);
-            UpdateDogWalkToTarget(dog, 0x300);
+            UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD);
             if (IsDogAnimAtEnd(dog)) {
                 SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x13);
                 SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0);
@@ -153,7 +153,7 @@ void UpdateDogCircleDog(struct DogObject *dog, void *other, BOOL canSendEvent) {
             if ((u16) ((u32) ((u16) eventRoll * 0xa) >> 0x10) != 0) {
                 return;
             }
-            RequestDogEvent(other, 5);
+            RequestDogEvent(other, DOG_EVENT_STEP_AWAY);
             SetDogEventPos2(other, &dog->mPos);
             break;
     }

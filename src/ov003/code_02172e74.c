@@ -37,7 +37,7 @@ void UpdateDogWaitAfterLearning(struct DogObject *dog) {
                 break;
         }
     }
-    if (IsDogDoingTrick(dog, 0x4b)) {
+    if (IsDogDoingTrick(dog, DOG_TRICK_LEARNED)) {
         return;
     }
     if (!SetDogSubPoseActionState(dog, DOG_SUB_POSE_STAND)) {

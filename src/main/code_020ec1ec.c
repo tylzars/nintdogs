@@ -372,7 +372,7 @@ BOOL TryStartTutorial(struct FieldControl *control) {
     if (stage < 1) {
         firstDog = GetDogObject(started);
         dogState = GetDogSettleProgress(firstDog);
-        if (dogState == 0) {
+        if (dogState == DOG_SETTLE_STAGE_NONE) {
             control->mTutorialStep = 0;
             control->mTutorialEventKind = 0;
             control->mTutorialDogIndex = 0;
@@ -419,7 +419,7 @@ BOOL TryStartTutorial(struct FieldControl *control) {
             dog = GetDogObject(i);
             if (dog != NULL) {
                 GetDogSaveData(dog);
-                if (GetDogSettleProgress(dog) == 0) {
+                if (GetDogSettleProgress(dog) == DOG_SETTLE_STAGE_NONE) {
                     newDog = i;
                     break;
                 }

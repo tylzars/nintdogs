@@ -220,7 +220,7 @@ void RequestAllDogsRandomTempoAction(void) {
             if (RandomBelow_inline(&seed, 2) != 0) {
                 variant++;
             }
-            RequestDogActionIfFree(dog, 0x2f, variant & 0xff);
+            RequestDogActionIfFree(dog, DOG_ACTION_CIRCLE, variant & 0xff);
         }
     }
 }

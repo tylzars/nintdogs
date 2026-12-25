@@ -35,9 +35,9 @@ BOOL PickDogRandomState(struct DogObject *dog) {
         }
     }
     switch (dog->mConditionKind) {
-        case 0:
+        case DOG_CONDITION_NORMAL:
             return PickDogCurrentKindState(dog);
-        case 1:
+        case DOG_CONDITION_HAPPY:
             if (!IsDogKindReplaced(dog)) {
                 switch (PickRandomBelow_inline(4)) {
                     case 0:
@@ -80,9 +80,9 @@ BOOL PickDogRandomState(struct DogObject *dog) {
                 return TRUE;
             }
             return PickDogCurrentKindState(dog);
-        case 4:
+        case DOG_CONDITION_RECOVERING:
             return PickDogCondition4Or5State(dog);
-        case 5:
+        case DOG_CONDITION_SLEEPY:
             return PickDogCondition4Or5State(dog);
     }
     return FALSE;

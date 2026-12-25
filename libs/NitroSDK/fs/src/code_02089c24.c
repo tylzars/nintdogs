@@ -1534,7 +1534,7 @@ void UpdateDogSound(struct DogSoundEmitter *emitter, Vec3 *pos) {
     if (!gMusic.mIsTrackMixOn) {
         return;
     }
-    SetMusicTrackMix(GetDogStat(GetDogObject(emitter->mDogIndex), 7));
+    SetMusicTrackMix(GetDogStat(GetDogObject(emitter->mDogIndex), DOG_STAT_CLEANLINESS));
 }
 
 void ReleaseDogSound(struct DogSoundEmitter *emitter) {

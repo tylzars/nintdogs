@@ -30,7 +30,7 @@ s32 FindNextCameraDog(s32 dogIndex) {
     do {
         next = (s16) (next + 1);
         dog = GetDogObject(next);
-        if (dog != NULL && GetDogCameraSkipBit(dog) == 0) {
+        if (dog != NULL && GetDogCameraSkipBit(dog) == DOG_FLAG_NONE) {
             return next;
         }
     } while (next < 3);
@@ -199,10 +199,10 @@ void UpdateCaughtItem(struct ItemObject *item, void (*step)(struct ItemObject *)
         }
         return;
     }
-    if (GetDogKeepsGripBit(holder) != 0) {
+    if (GetDogKeepsGripBit(holder) != DOG_GRIP_NONE) {
         return;
     }
-    if (GetDogTakesHoldBit(holder) != 0) {
+    if (GetDogTakesHoldBit(holder) != DOG_GRIP_NONE) {
         RequestItemDogHold(item);
         return;
     }

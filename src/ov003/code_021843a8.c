@@ -21,10 +21,10 @@ void UpdateDogPawHeldSit(struct DogObject *dog, s32 side) {
                 return;
             }
             if (side == 0) {
-                SetSettledDogTrickCandidate(dog, 0xb, 1);
+                SetSettledDogTrickCandidate(dog, DOG_TRICK_SIT_OTE, 1);
                 return;
             }
-            SetSettledDogTrickCandidate(dog, 0xb, 2);
+            SetSettledDogTrickCandidate(dog, DOG_TRICK_SIT_OTE, 2);
             return;
         }
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, (s16) (side + DOG_ANIM_OTEL_C_QUICK_BLEND));
@@ -32,10 +32,10 @@ void UpdateDogPawHeldSit(struct DogObject *dog, s32 side) {
             return;
         }
         if (side == 0) {
-            SetSettledDogTrickCandidate(dog, 0xb, 3);
+            SetSettledDogTrickCandidate(dog, DOG_TRICK_SIT_OTE, 3);
             return;
         }
-        SetSettledDogTrickCandidate(dog, 0xb, 4);
+        SetSettledDogTrickCandidate(dog, DOG_TRICK_SIT_OTE, 4);
         return;
     }
     animOffset = dog->mNextAnimIds[0] - DOG_ANIM_OTEL_B;
@@ -97,7 +97,7 @@ void UpdateDogSideHoldOrExit(struct DogObject *dog, s32 pose, s32 side) {
 
 void UpdateDogLeftPawHeldStand(struct DogObject *dog) {
     if (dog->mStateFrames > 0x1e) {
-        SetSettledDogTrickCandidate(dog, 0xa, 1);
+        SetSettledDogTrickCandidate(dog, DOG_TRICK_WAIT_OTE, 1);
     }
     UpdateDogSideHoldBelowNeck(dog, 0, 0);
 }
@@ -116,7 +116,7 @@ void UpdateDogLeftPawHeldSit(struct DogObject *dog) {
 
 void UpdateDogLeftPawHeldDown(struct DogObject *dog) {
     if (dog->mStateFrames > 0x1e) {
-        SetSettledDogTrickCandidate(dog, 0xc, 1);
+        SetSettledDogTrickCandidate(dog, DOG_TRICK_DOWN_OTE, 1);
     }
     UpdateDogSideHoldBelowNeck(dog, 4, 0);
 }
@@ -127,28 +127,28 @@ void UpdateDogLeftPawHeldLieLeft(struct DogObject *dog) {
 
 void UpdateDogLeftPawHeldLieRight(struct DogObject *dog) {
     if (dog->mStateFrames > 0x1e) {
-        SetSettledDogTrickCandidate(dog, 0xe, 1);
+        SetSettledDogTrickCandidate(dog, DOG_TRICK_LIE_R_OTE, 1);
     }
     UpdateDogSideHoldByCameraX(dog, 6, 0);
 }
 
 void UpdateDogLeftPawHeldBellyUpLeft(struct DogObject *dog) {
     if (dog->mStateFrames > 0x1e) {
-        SetSettledDogTrickCandidate(dog, 0xf, 1);
+        SetSettledDogTrickCandidate(dog, DOG_TRICK_AOM_L_OTE, 1);
     }
     UpdateDogSideHoldOrExit(dog, 7, 0);
 }
 
 void UpdateDogLeftPawHeldBellyUpRight(struct DogObject *dog) {
     if (dog->mStateFrames > 0x1e) {
-        SetSettledDogTrickCandidate(dog, 0x10, 1);
+        SetSettledDogTrickCandidate(dog, DOG_TRICK_AOM_R_OTE, 1);
     }
     UpdateDogSideHoldOrExit(dog, 8, 0);
 }
 
 void UpdateDogRightPawHeldStand(struct DogObject *dog) {
     if (dog->mStateFrames > 0x1e) {
-        SetSettledDogTrickCandidate(dog, 0xa, 2);
+        SetSettledDogTrickCandidate(dog, DOG_TRICK_WAIT_OTE, 2);
     }
     UpdateDogSideHoldBelowNeck(dog, 0, 1);
 }
@@ -167,14 +167,14 @@ void UpdateDogRightPawHeldSit(struct DogObject *dog) {
 
 void UpdateDogRightPawHeldDown(struct DogObject *dog) {
     if (dog->mStateFrames > 0x1e) {
-        SetSettledDogTrickCandidate(dog, 0xc, 2);
+        SetSettledDogTrickCandidate(dog, DOG_TRICK_DOWN_OTE, 2);
     }
     UpdateDogSideHoldBelowNeck(dog, 4, 1);
 }
 
 void UpdateDogRightPawHeldLieLeft(struct DogObject *dog) {
     if (dog->mStateFrames > 0x1e) {
-        SetSettledDogTrickCandidate(dog, 0xd, 1);
+        SetSettledDogTrickCandidate(dog, DOG_TRICK_LIE_L_OTE, 1);
     }
     UpdateDogSideHoldByCameraX(dog, 5, 1);
 }
@@ -185,14 +185,14 @@ void UpdateDogRightPawHeldLieRight(struct DogObject *dog) {
 
 void UpdateDogRightPawHeldBellyUpLeft(struct DogObject *dog) {
     if (dog->mStateFrames > 0x1e) {
-        SetSettledDogTrickCandidate(dog, 0xf, 2);
+        SetSettledDogTrickCandidate(dog, DOG_TRICK_AOM_L_OTE, 2);
     }
     UpdateDogSideHoldOrExit(dog, 7, 1);
 }
 
 void UpdateDogRightPawHeldBellyUpRight(struct DogObject *dog) {
     if (dog->mStateFrames > 0x1e) {
-        SetSettledDogTrickCandidate(dog, 0x10, 2);
+        SetSettledDogTrickCandidate(dog, DOG_TRICK_AOM_R_OTE, 2);
     }
     UpdateDogSideHoldOrExit(dog, 8, 1);
 }
@@ -202,7 +202,7 @@ void UpdateDogTouchLeftFootStand(struct DogObject *dog) {
 
     isAnimEnd = IsDogAnimAtEnd(dog);
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogPoseState(dog, DOG_POSE_STAND, 0x1ff, isAnimEnd);
+    UpdateDogPoseState(dog, DOG_POSE_STAND, DOG_TOUCH_MASK_ALL, isAnimEnd);
 }
 
 void UpdateDogTouchLeftFootStandA(struct DogObject *dog) {
@@ -263,7 +263,7 @@ void UpdateDogTouchRightFootStand(struct DogObject *dog) {
 
     isAnimEnd = IsDogAnimAtEnd(dog);
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogPoseState(dog, DOG_POSE_STAND, 0x1ff, isAnimEnd);
+    UpdateDogPoseState(dog, DOG_POSE_STAND, DOG_TOUCH_MASK_ALL, isAnimEnd);
 }
 
 void UpdateDogTouchRightFootStandA(struct DogObject *dog) {
@@ -329,9 +329,9 @@ void UpdateDogSettleBowStand(struct DogObject *dog) {
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     if (touchedSpot != 0) {
-        dog->mCursorKind = TRUE;
+        dog->mCursorKind = DOG_CURSOR_TOUCH;
     } else {
-        dog->mCursorKind = FALSE;
+        dog->mCursorKind = DOG_CURSOR_NONE;
     }
     if (!isAnimEnd) {
         return;
@@ -349,9 +349,9 @@ void UpdateDogSettleBowStandA(struct DogObject *dog) {
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     if (touchedSpot != 0) {
-        dog->mCursorKind = TRUE;
+        dog->mCursorKind = DOG_CURSOR_TOUCH;
     } else {
-        dog->mCursorKind = FALSE;
+        dog->mCursorKind = DOG_CURSOR_NONE;
     }
     if (!isAnimEnd) {
         return;
@@ -369,9 +369,9 @@ void UpdateDogSettleBowStandB(struct DogObject *dog) {
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     if (touchedSpot != 0) {
-        dog->mCursorKind = TRUE;
+        dog->mCursorKind = DOG_CURSOR_TOUCH;
     } else {
-        dog->mCursorKind = FALSE;
+        dog->mCursorKind = DOG_CURSOR_NONE;
     }
     if (!isAnimEnd) {
         return;
@@ -389,9 +389,9 @@ void UpdateDogSettleBowSit(struct DogObject *dog) {
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     if (touchedSpot != 0) {
-        dog->mCursorKind = TRUE;
+        dog->mCursorKind = DOG_CURSOR_TOUCH;
     } else {
-        dog->mCursorKind = FALSE;
+        dog->mCursorKind = DOG_CURSOR_NONE;
     }
     if (!isAnimEnd) {
         return;
@@ -409,9 +409,9 @@ void UpdateDogSettleBowDown(struct DogObject *dog) {
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     if (touchedSpot != 0) {
-        dog->mCursorKind = TRUE;
+        dog->mCursorKind = DOG_CURSOR_TOUCH;
     } else {
-        dog->mCursorKind = FALSE;
+        dog->mCursorKind = DOG_CURSOR_NONE;
     }
     if (!isAnimEnd) {
         return;
@@ -429,9 +429,9 @@ void UpdateDogSettleBowLieLeft(struct DogObject *dog) {
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     if (touchedSpot != 0) {
-        dog->mCursorKind = TRUE;
+        dog->mCursorKind = DOG_CURSOR_TOUCH;
     } else {
-        dog->mCursorKind = FALSE;
+        dog->mCursorKind = DOG_CURSOR_NONE;
     }
     if (!isAnimEnd) {
         return;

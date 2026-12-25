@@ -22,10 +22,10 @@ void UpdateCaughtStringToy(struct ItemObject *item) {
     }
     CollideStringToyWithDogs(item);
     ComputeStringToyRotations(item);
-    if (GetDogKeepsGripBit(dog) != 0) {
+    if (GetDogKeepsGripBit(dog) != DOG_GRIP_NONE) {
         return;
     }
-    if (GetDogTakesHoldBit(dog) != 0) {
+    if (GetDogTakesHoldBit(dog) != DOG_GRIP_NONE) {
         RequestItemDogHold(item);
         return;
     }
@@ -64,7 +64,7 @@ void UpdateStringToyDogHeld(struct ItemObject *item) {
         RequestStringToyPenGrab(item, 0x2ccc);
         return;
     }
-    if (GetDogTakesHoldBit(dog) != 0) {
+    if (GetDogTakesHoldBit(dog) != DOG_GRIP_NONE) {
         return;
     }
     RequestItemFree(item);
@@ -93,7 +93,7 @@ s32 UpdateStringToyPulled(struct ItemObject *item) {
     if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) == 0 || gItemManager->mFreeItemsRequested) {
         return 1;
     }
-    if (GetDogTugsToyBit(dog) == 0 && GetDogBlocksItemDragBit(dog) == 0) {
+    if (GetDogTugsToyBit(dog) == DOG_GRIP_NONE && GetDogBlocksItemDragBit(dog) == DOG_GRIP_NONE) {
         return 2;
     }
     return 0;
@@ -124,23 +124,23 @@ void UpdateStringToyShared(struct ItemObject *item) {
         UpdateStringToyPoints(item, gripPos, otherGripPos);
     }
     ComputeStringToyRotations(item);
-    if (GetDogKeepsSharedGripBit(dog) != 0) {
+    if (GetDogKeepsSharedGripBit(dog) != DOG_GRIP_NONE) {
         return;
     }
-    if (GetDogKeepsGripBit(dog) != 0) {
+    if (GetDogKeepsGripBit(dog) != DOG_GRIP_NONE) {
         if (!RequestItemDogCatch(item, item->mStatus.mHolderIndex)) {
             return;
         }
-        RequestDogEvent(dog, 0x27);
-        RequestDogEvent(otherDog, 0x28);
+        RequestDogEvent(dog, DOG_EVENT_TUG_WON);
+        RequestDogEvent(otherDog, DOG_EVENT_TUG_LOST);
         return;
     }
-    if (GetDogKeepsGripBit(otherDog) != 0) {
+    if (GetDogKeepsGripBit(otherDog) != DOG_GRIP_NONE) {
         if (!RequestItemDogCatch(item, item->mStatus.mSecondHolderIndex)) {
             return;
         }
-        RequestDogEvent(dog, 0x28);
-        RequestDogEvent(otherDog, 0x27);
+        RequestDogEvent(dog, DOG_EVENT_TUG_LOST);
+        RequestDogEvent(otherDog, DOG_EVENT_TUG_WON);
         if (!chain->mEndsSwapped) {
             chain->mEndsSwapped = TRUE;
         } else {

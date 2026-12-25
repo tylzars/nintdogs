@@ -114,7 +114,7 @@ void EnterDogKeepAwayWalk(struct DogObject *dog) {
     dog->mSwingKind = DOG_SWING_SLOW;
     SetDogWalkMotion(dog);
     SetDogWideCollisionPriority1(dog);
-    flags = dog->mItemGripFlags | 1;
+    flags = dog->mItemGripFlags | DOG_GRIP_KEEP;
     dog->mItemGripFlags = flags;
     SetDogNearestPartner(dog, flags);
 }
@@ -127,7 +127,7 @@ void EnterDogKeepAwayTrot(struct DogObject *dog) {
     dog->mSwingKind = DOG_SWING_SLOW;
     SetDogTrotMotion(dog);
     SetDogWideCollisionPriority1(dog);
-    flags = dog->mItemGripFlags | 1;
+    flags = dog->mItemGripFlags | DOG_GRIP_KEEP;
     dog->mItemGripFlags = flags;
     SetDogNearestPartner(dog, flags);
 }
@@ -140,7 +140,7 @@ void EnterDogKeepAwayRunA(struct DogObject *dog) {
     dog->mSwingKind = DOG_SWING_SLOW;
     SetDogRunAMotion(dog);
     SetDogWideCollisionPriority1(dog);
-    flags = dog->mItemGripFlags | 1;
+    flags = dog->mItemGripFlags | DOG_GRIP_KEEP;
     dog->mItemGripFlags = flags;
     SetDogNearestPartner(dog, flags);
 }
@@ -153,7 +153,7 @@ void EnterDogKeepAwayRun(struct DogObject *dog) {
     dog->mSwingKind = DOG_SWING_SLOW;
     SetDogSpeedClassMotion(dog);
     SetDogWideCollisionPriority1(dog);
-    flags = dog->mItemGripFlags | 1;
+    flags = dog->mItemGripFlags | DOG_GRIP_KEEP;
     dog->mItemGripFlags = flags;
     SetDogNearestPartner(dog, flags);
 }
@@ -167,7 +167,7 @@ void EnterDogCallPartner(struct DogObject *dog) {
     dog->mWinkKind = DOG_WINK_B;
     SetDogTurnMotion200(dog);
     SetDogCollision250Priority2(dog);
-    flags = dog->mItemGripFlags | 1;
+    flags = dog->mItemGripFlags | DOG_GRIP_KEEP;
     dog->mItemGripFlags = flags;
     SetDogNearestPartner(dog, flags);
 }
@@ -177,7 +177,7 @@ void EnterDogSwingItemA(struct DogObject *dog) {
     dog->mNextAnimIds[2] = DOG_MOUTH_ANIM_MOUTH_A_STILL;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
-    dog->mItemGripFlags |= 1;
+    dog->mItemGripFlags |= DOG_GRIP_KEEP;
 }
 
 void EnterDogSwingItemB(struct DogObject *dog) {
@@ -185,21 +185,21 @@ void EnterDogSwingItemB(struct DogObject *dog) {
     dog->mNextAnimIds[2] = DOG_MOUTH_ANIM_MOUTH_A_STILL;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
-    dog->mItemGripFlags |= 1;
+    dog->mItemGripFlags |= DOG_GRIP_KEEP;
 }
 
 void EnterDogSwingItemC(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_SWING_C_IN_DOWN_POSE;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
-    dog->mItemGripFlags |= 1;
+    dog->mItemGripFlags |= DOG_GRIP_KEEP;
 }
 
 void EnterDogSwingItemD(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_SWING_D_IN_DOWN_POSE;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
-    dog->mItemGripFlags |= 1;
+    dog->mItemGripFlags |= DOG_GRIP_KEEP;
 }
 
 void EnterDogItemWait(struct DogObject *dog) {
@@ -247,7 +247,7 @@ void EnterDogTugWithPartnerThreaten(struct DogObject *dog) {
     dog->mWinkKind = DOG_WINK_B;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
-    dog->mItemGripFlags |= 8;
+    dog->mItemGripFlags |= DOG_GRIP_SHARED;
 }
 
 void EnterDogTugWithPartnerHopBack(struct DogObject *dog) {
@@ -259,7 +259,7 @@ void EnterDogTugWithPartnerHopBack(struct DogObject *dog) {
     dog->mWinkKind = DOG_WINK_B;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
-    dog->mItemGripFlags |= 8;
+    dog->mItemGripFlags |= DOG_GRIP_SHARED;
 }
 
 void EnterDogTugWithPartnerUpC(struct DogObject *dog) {
@@ -271,7 +271,7 @@ void EnterDogTugWithPartnerUpC(struct DogObject *dog) {
     dog->mWinkKind = DOG_WINK_B;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
-    dog->mItemGripFlags |= 8;
+    dog->mItemGripFlags |= DOG_GRIP_SHARED;
 }
 
 void EnterDogBellyUpLeftBackAway(struct DogObject *dog) {

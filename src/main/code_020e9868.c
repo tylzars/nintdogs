@@ -147,7 +147,7 @@ BOOL TryStartNewItem(void *control) {
     }
     if (IsBroughtItemReady() && triggered) {
         dog = GetDogObject(GetBringingDogIndex());
-        stat3 = GetDogStat(dog, 3);
+        stat3 = GetDogStat(dog, DOG_STAT_HUNGER);
         if (gFieldSetup->mMode == 0) {
             PlayAmbientEffect(0x3d);
         }
@@ -315,7 +315,7 @@ void UpdateHomeFieldState(struct FieldControl *control) {
                 return;
             }
             handled = FALSE;
-            if (GetTrickLessonResult() == 0) {
+            if (GetTrickLessonResult() == TRICK_LESSON_RESULT_NONE) {
                 if (TryStartTutorial(control)) {
                     handled = TRUE;
                 } else if (TryStartNewItem(control)) {

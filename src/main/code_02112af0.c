@@ -275,7 +275,7 @@ void EnterTrophyState(struct ItemObject *object) {
         case 1:
             ShowItem(object);
             object->mMotion.mPos.y = 0x1806;
-            object->mStatus.mReactionOverride = 1;
+            object->mStatus.mReactionOverride = DOG_ITEM_REACTION_NEUTRAL;
             return;
         case 4:
             StartItemGrip(object);
@@ -377,7 +377,7 @@ void UpdateTrophyFlight(struct ItemObject *item) {
     item->mStatus.mMoveLevel = 0x1f40000;
     *frames = *frames + 1;
     if (*frames > 0xb4) {
-        item->mStatus.mReactionOverride = 2;
+        item->mStatus.mReactionOverride = DOG_ITEM_REACTION_LIKE;
     }
 }
 

@@ -30,7 +30,7 @@ void UpdateBrushEmitter111(struct ParticleEmitter *emitter) {
     brush = gBrushItem;
     dog = GetDogObject(GetGroomItemWork_inline(brush)->mDogIndex);
     if (dog != NULL && IsHeldItemRubbingDog(dog)) {
-        cleanliness = GetDogStat(dog, 7);
+        cleanliness = GetDogStat(dog, DOG_STAT_CLEANLINESS);
         GetBrushTipPos(brush, &tipPos);
         emitter->mPosition.x = tipPos.x + emitter->mResource->mHeader->mPositionOffset.x;
         emitter->mPosition.y = tipPos.y + emitter->mResource->mHeader->mPositionOffset.y;
@@ -67,7 +67,7 @@ void UpdateBrushEmitter112(struct ParticleEmitter *emitter) {
     brush = gBrushItem;
     dog = GetDogObject(GetGroomItemWork_inline(brush)->mDogIndex);
     if (dog != NULL && IsHeldItemRubbingDog(dog)) {
-        cleanliness = GetDogStat(dog, 7);
+        cleanliness = GetDogStat(dog, DOG_STAT_CLEANLINESS);
         GetBrushTipPos(brush, &tipPos);
         emitter->mPosition.x = tipPos.x + emitter->mResource->mHeader->mPositionOffset.x;
         emitter->mPosition.y = tipPos.y + emitter->mResource->mHeader->mPositionOffset.y;
@@ -178,7 +178,7 @@ BOOL GetBrushTipPos(struct ItemObject *item, Vec3 *outPos) {
 }
 
 BOOL IsBrushedDogClean(struct ItemObject *item) {
-    return GetDogStat(GetDogObject(GetGroomItemWork_inline(item)->mDogIndex), 7) >= DOG_CLEAN_MAX;
+    return GetDogStat(GetDogObject(GetGroomItemWork_inline(item)->mDogIndex), DOG_STAT_CLEANLINESS) >= DOG_CLEAN_MAX;
 }
 
 void SetupBrushItemForDog(struct ItemObject *item) {
@@ -260,10 +260,10 @@ void SetupBrushItemForDog(struct ItemObject *item) {
         emitter112->mFlags |= 2;
         work->mEmitter112->mUpdateCallback = UpdateBrushEmitter112;
     }
-    if (GetDogStat(dog, 7) <= 0x2648) {
+    if (GetDogStat(dog, DOG_STAT_CLEANLINESS) <= 0x2648) {
         return;
     }
-    SetDogStat(dog, 7, 0x2648);
+    SetDogStat(dog, DOG_STAT_CLEANLINESS, DOG_CLEAN_BRUSH_MAX);
 }
 
 void EnterBrushItemState(struct ItemObject *item) {

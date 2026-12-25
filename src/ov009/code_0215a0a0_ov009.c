@@ -205,8 +205,8 @@ s32 InitNinlogoScreen(void) {
     model = OFFSET_PTR(NNSG3dResMdl, modelSet, modelEntry->mDataOffset);
     LoadDogKeepArchive(heap);
     gNinlogoWork->mJointAnmData[0] = LoadDogAnm(heap, resFile);
-    gNinlogoWork->mJointAnmData[1] = LoadDogAnm(heap, 4);
-    gNinlogoWork->mJointAnmData[2] = LoadDogAnm(heap, 0x1e2);
+    gNinlogoWork->mJointAnmData[1] = LoadDogAnm(heap, DOG_ANM_FILE_WALK_A);
+    gNinlogoWork->mJointAnmData[2] = LoadDogAnm(heap, DOG_ANM_FILE_EAT_A);
     gNinlogoWork->mWinkAnmData = FindDogKeepEntry("wink_a.nsbtp");
     NNS_G3dRenderObjInit(&gNinlogoWork->mRenderObj, model);
     snprintf(name, 0x10, "chest");

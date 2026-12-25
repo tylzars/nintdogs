@@ -207,7 +207,7 @@ void FindViewEdgePoints(Vec3 *minPoint, Vec3 *maxPoint, Vec3 *eye, Vec3 *forward
     }
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
         dog = GetDogObject(dogIndex);
-        if (dog != NULL && GetDogCameraSkipBit(dog) == 0) {
+        if (dog != NULL && GetDogCameraSkipBit(dog) == DOG_FLAG_NONE) {
             GetDogCameraTarget(dog, &dogPos);
             GetDogVelocity(dog, &velocity);
             radius = GetDogViewMargin(dogIndex) + 0x1000;

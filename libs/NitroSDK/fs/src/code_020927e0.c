@@ -23,7 +23,7 @@ void SetAllDogsRandomCueAction(void) {
             if ((u16) ((u32) (seed << 0x10) >> 0x1f) != 0) {
                 variant = 2;
             }
-            SetDogActionIfFree(dog, 0x31, variant & 0xff);
+            SetDogActionIfFree(dog, DOG_ACTION_JUMP_G_H, variant & 0xff);
         }
     }
 }
@@ -49,7 +49,7 @@ void RequestAllDogsTempoAction(void) {
         dog = GetDogObject(dogIndex);
         if (dog != NULL && GetDogSoundEmitter(dog)->mVolumeIndex < 5) {
             dogVariant = variant;
-            RequestDogActionIfFree(dog, 0x5a, dogVariant);
+            RequestDogActionIfFree(dog, DOG_ACTION_WALK_TEMPO, dogVariant);
         }
     }
 }

@@ -15,5 +15,5 @@ void InitBiscuitItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     work = item->mWork;
     work->mPhysicsParams = GetItemPhysicsParams(0x19);
     ApplyItemPhysicsParams(0x19, item);
-    item->mStatus.mReactionOverride = 2;
+    item->mStatus.mReactionOverride = DOG_ITEM_REACTION_LIKE;
 }

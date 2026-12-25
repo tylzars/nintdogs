@@ -44,16 +44,16 @@ void UpdateDogLoader(struct DogLoader *loader) {
     }
     state = loader->mState;
     switch (state) {
-        case 1:
+        case DOG_LOADER_STATE_READ:
             FinishDogArcLoad(loader);
             return;
         case 2:
             if (loader->mAnmSlots[0].mLoadState == ANIM_SLOT_READY) {
-                loader->mState = 3;
+                loader->mState = DOG_LOADER_STATE_CREATE;
             }
             return;
-        case 3:
-            loader->mState = 4;
+        case DOG_LOADER_STATE_CREATE:
+            loader->mState = DOG_LOADER_STATE_READY;
             loader->mModelObject = CreateModelObject(loader->mModelHeap, loader->mObjectSize, &loader->mModelRes);
             AddChildNode(&loader->mNode, loader->mModelObject);
             loadCallback = loader->mModelCallback;
@@ -62,8 +62,8 @@ void UpdateDogLoader(struct DogLoader *loader) {
             }
             loadCallback(loader, 0);
             return;
-        case 5:
-            loader->mState = 0;
+        case DOG_LOADER_STATE_RELEASE:
+            loader->mState = DOG_LOADER_STATE_IDLE;
             releaseCallback = loader->mModelCallback;
             if (releaseCallback != NULL) {
                 releaseCallback(loader, 1);
@@ -73,7 +73,7 @@ void UpdateDogLoader(struct DogLoader *loader) {
             loader->mCellLayout = NULL;
             loader->mNceData = NULL;
             loader->mPalette = NULL;
-            loader->mBreed = 0xffff;
+            loader->mBreed = DOG_BREED_NONE;
             heap = loader->mModelHeap;
             if (loader->mHeap != heap) {
                 NNS_FndFreeByStateToFrmHeap((NNSFndHeapHandle) heap, 0x44464357);
@@ -85,8 +85,8 @@ void UpdateDogLoader(struct DogLoader *loader) {
             }
             NNS_FndRecordStateForFrmHeap((NNSFndHeapHandle) loader->mHeap, 0x4446434d);
             return;
-        case 0:
-        case 4:
+        case DOG_LOADER_STATE_IDLE:
+        case DOG_LOADER_STATE_READY:
         default:
             return;
     }
@@ -135,7 +135,7 @@ BOOL StartDogArcLoad(struct DogLoader *loader, s32 breed, s32 variant) {
         loader->mArchive = (FSArchive *) block;
         loader->mBreed = breed;
         loader->mVariant = variant;
-        loader->mState = 1;
+        loader->mState = DOG_LOADER_STATE_READ;
         RequestDogAnim(loader, 0, 0);
         started = TRUE;
     }

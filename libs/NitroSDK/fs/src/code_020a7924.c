@@ -20,7 +20,7 @@ void InitItem(struct ItemObject *item, s32 kind) {
     item->mStatus.mContactTimer = 0;
     item->mStatus.mFreeFrames = 0;
     item->mContactFlags = 0;
-    item->mStatus.mReactionOverride = 0xff;
+    item->mStatus.mReactionOverride = DOG_ITEM_REACTION_NONE;
     item->mStatus.mMoveLevel = 0;
     item->mStatus.mShadowScale = 0x3e8;
     item->mMotion.mPos.x = 0;

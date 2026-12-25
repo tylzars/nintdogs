@@ -24,9 +24,9 @@ static inline void UpdateDogNecomaneHold_inline(struct DogObject *dog, s32 pose,
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     if (touchedSpot != 0) {
-        dog->mCursorKind = TRUE;
+        dog->mCursorKind = DOG_CURSOR_TOUCH;
     } else {
-        dog->mCursorKind = FALSE;
+        dog->mCursorKind = DOG_CURSOR_NONE;
     }
     isTouchState = SetDogTouchActionState(dog, pose) ? TRUE : TryStartDogTouchState(dog, pose, 0x1f, 0) != 0;
     if (isTouchState) {
@@ -83,7 +83,7 @@ void UpdateDogLeftPawTappedStand(struct DogObject *dog) {
 
     isAnimEnd = IsDogAnimAtEnd(dog);
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogPoseState(dog, DOG_POSE_STAND, 0x1ff, isAnimEnd);
+    UpdateDogPoseState(dog, DOG_POSE_STAND, DOG_TOUCH_MASK_ALL, isAnimEnd);
 }
 
 void UpdateDogLeftPawTappedStandA(struct DogObject *dog) {
@@ -147,7 +147,7 @@ void UpdateDogRightPawTappedStand(struct DogObject *dog) {
 
     isAnimEnd = IsDogAnimAtEnd(dog);
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogPoseState(dog, DOG_POSE_STAND, 0x1ff, isAnimEnd);
+    UpdateDogPoseState(dog, DOG_POSE_STAND, DOG_TOUCH_MASK_ALL, isAnimEnd);
 }
 
 void UpdateDogRightPawTappedStandA(struct DogObject *dog) {

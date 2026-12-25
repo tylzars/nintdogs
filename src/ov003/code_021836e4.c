@@ -20,9 +20,9 @@ static inline void UpdateDogSettleBow_inline(struct DogObject *dog, s32 nextStat
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     if (touchedSpot != 0) {
-        dog->mCursorKind = TRUE;
+        dog->mCursorKind = DOG_CURSOR_TOUCH;
     } else {
-        dog->mCursorKind = FALSE;
+        dog->mCursorKind = DOG_CURSOR_NONE;
     }
     if (!isAnimAtEnd) {
         return;
@@ -225,7 +225,7 @@ void UpdateDogTouchTail(struct DogObject *dog) {
             dog->mCounters.mTouchMoveLevel = timer - 1;
         }
     }
-    dog->mCursorKind = TRUE;
+    dog->mCursorKind = DOG_CURSOR_TOUCH;
     if (dog->mStateValue4 > 5) {
         SetDogState(dog, DOG_STATE_UNTOUCHED_STAND);
         return;
@@ -237,7 +237,7 @@ void UpdateDogTouchTail(struct DogObject *dog) {
         return;
     }
     conditionKind = dog->mConditionKind;
-    if (conditionKind == 1 && dog->mStateValue5 > 0x3c) {
+    if (conditionKind == DOG_CONDITION_HAPPY && dog->mStateValue5 > 0x3c) {
         SetDogState(dog, (s16) (PickDogSideByLookTurn_inline(dog) + 0x3a2));
         return;
     }
@@ -289,7 +289,7 @@ void UpdateDogCameraSideWait(struct DogObject *dog) {
     }
     isAnimAtEnd = IsDogAnimAtEnd(dog);
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogPoseState(dog, DOG_POSE_STAND, 0x1ff, isAnimAtEnd);
+    UpdateDogPoseState(dog, DOG_POSE_STAND, DOG_TOUCH_MASK_ALL, isAnimAtEnd);
 }
 
 void UpdateDogTrickHandstandStart(struct DogObject *dog) {
@@ -307,7 +307,7 @@ void UpdateDogTrickHandstand(struct DogObject *dog) {
     if (ClearDogOtherAction(dog, DOG_POSE_STAND_A)) {
         return;
     }
-    if (IsDogDoingAnyTrick(dog) && !IsDogDoingTrick(dog, 0x1c)) {
+    if (IsDogDoingAnyTrick(dog) && !IsDogDoingTrick(dog, DOG_TRICK_SAKA)) {
         SetDogState(dog, DOG_STATE_TRICK_HANDSTAND_END);
         return;
     }

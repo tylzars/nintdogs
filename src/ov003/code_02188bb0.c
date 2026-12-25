@@ -49,7 +49,7 @@ void UpdateDogUntouchedPose(struct DogObject *dog, s32 pose, s32 trickId, s32 tr
     holdMask = 7;
     switch (pose) {
         default:
-            if (dog->mAction == 4) {
+            if (dog->mAction == DOG_ACTION_LESSON_LISTEN) {
                 dog->mLookTargetPos = (gFieldControl->mCamera)->mCamera.mPos;
             } else {
                 GetTouchTargetPos(gDogFieldControl, &dog->mLookTargetPos);
@@ -79,19 +79,19 @@ void UpdateDogUntouchedPose(struct DogObject *dog, s32 pose, s32 trickId, s32 tr
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     UpdateDogPoseFace(dog, pose);
-    if (dog->mAction == 4) {
+    if (dog->mAction == DOG_ACTION_LESSON_LISTEN) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR,
                        (s16) (gDogBreedParams[dog->mSaveData->mBreed].mEarType + DOG_EAR_ANIM_EARL_B));
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 0);
     }
     (dog->mStateCounter)++;
-    if (IsDogDoingTrick(dog, 1)) {
+    if (IsDogDoingTrick(dog, DOG_TRICK_CALL)) {
         if (gFieldSetup->mMode != 0x11) {
             SetDogCommandedTrick(dog, FindDogTrickSlot(dog, (u16) (dog->mAction - 0xc), dog->mActionVariant));
-            SetDogActionIfFree(dog, 0xe, (pose + 1) & 0xff);
+            SetDogActionIfFree(dog, DOG_ACTION_KEEP_POSE, (pose + 1) & 0xff);
         } else {
             SetDogCommandedTrick(dog, FindDogTrickSlot(dog, (u16) (dog->mAction - 0xc), dog->mActionVariant));
-            SetDogActionIfFree(dog, 0xe, 1);
+            SetDogActionIfFree(dog, DOG_ACTION_KEEP_POSE, 1);
         }
     }
     if (!IsDogDoingTrickVariant(dog, trickId, trickVariant) && SetDogPoseActionState(dog, pose)) {
@@ -129,13 +129,13 @@ void UpdateDogUntouchedPose(struct DogObject *dog, s32 pose, s32 trickId, s32 tr
     condition = dog->mConditionKind;
     timeOut = frameCounts.mFrameCounts[dog->mKind];
     switch (condition) {
-        case 5:
+        case DOG_CONDITION_SLEEPY:
             timeOut += 0x78;
             break;
-        case 4:
+        case DOG_CONDITION_RECOVERING:
             timeOut -= 0x3c;
             break;
-        case 1:
+        case DOG_CONDITION_HAPPY:
         case 2:
             timeOut -= 0x78;
             break;
@@ -146,7 +146,7 @@ void UpdateDogUntouchedPose(struct DogObject *dog, s32 pose, s32 trickId, s32 tr
     if (dog->mStateFrames <= timeOut) {
         return;
     }
-    if (((const struct DogObject *) dog)->mConditionKind != 1) {
+    if (((const struct DogObject *) dog)->mConditionKind != DOG_CONDITION_HAPPY) {
         FinishDogTarget(dog);
     }
     SetDogPoseEndState(dog, pose);
@@ -239,9 +239,9 @@ void UpdateDogTouchedPose(struct DogObject *dog, s32 pose, s32 pressMask, Vec3 *
     }
     UpdateDogPoseFace(dog, pose);
     if (dog->mCounters.mOffPointFrames <= 2) {
-        dog->mCursorKind = 1;
+        dog->mCursorKind = DOG_CURSOR_TOUCH;
     } else {
-        dog->mCursorKind = 0;
+        dog->mCursorKind = DOG_CURSOR_NONE;
     }
     dog->mStateCounter++;
     moveFrames = dog->mCounters.mTouchMoveLevel;
@@ -251,10 +251,10 @@ void UpdateDogTouchedPose(struct DogObject *dog, s32 pose, s32 pressMask, Vec3 *
     if (moveFrames > 0x28) {
         RewardDogCommandedTrick(dog, *(s8 *) &pointIndex);
     }
-    if (IsDogDoingTrick(dog, 1)) {
+    if (IsDogDoingTrick(dog, DOG_TRICK_CALL)) {
         if (gFieldSetup->mMode != 0x11) {
             SetDogCommandedTrick(dog, FindDogTrickSlot(dog, (u16) (dog->mAction - 0xc), dog->mActionVariant));
-            SetDogActionIfFree(dog, 0xe, (pose + 1) & 0xff);
+            SetDogActionIfFree(dog, DOG_ACTION_KEEP_POSE, (pose + 1) & 0xff);
         } else {
             ClearDogAction(dog);
         }
@@ -292,13 +292,13 @@ void UpdateDogTouchedPose(struct DogObject *dog, s32 pose, s32 pressMask, Vec3 *
         condition = dog->mConditionKind;
         timeOut = frameCounts.mFrameCounts[dog->mKind];
         switch (condition) {
-            case 5:
+            case DOG_CONDITION_SLEEPY:
                 timeOut += 0x12c;
                 break;
-            case 4:
+            case DOG_CONDITION_RECOVERING:
                 timeOut += 0x12c;
                 break;
-            case 1:
+            case DOG_CONDITION_HAPPY:
             case 2:
                 timeOut -= 0x12c;
                 break;

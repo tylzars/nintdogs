@@ -99,7 +99,7 @@ void UpdateDogFlee(struct DogObject *dog, BOOL picksOwnLook, BOOL canRunStraight
                 dog->mMoveTargetPos.z = otherPos.x;
                 break;
         }
-        UpdateDogWalkToTarget(dog, 0x302);
+        UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_DOGS);
         aheadIndex = FindCollidingDogAhead(dog);
         otherIndex = GetDogIndex(other);
     }
@@ -197,7 +197,7 @@ void UpdateDogSidestep(struct DogObject *dog) {
             dog->mMoveTargetPos.z = dog->mPos.z + (zOffset >> 2) - xOffset;
         }
         SetDogFaceTargetAhead(dog);
-        UpdateDogWalkToTarget(dog, 0x302);
+        UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_DOGS);
     }
     UpdateDogItemTarget(dog);
     if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
@@ -247,7 +247,7 @@ void UpdateDogSmellInvite(struct DogObject *dog, struct DogObject *other, BOOL u
     UpdateDogSmellAtDog(dog, other, usesSecondPoint, moveKind, picksSmellBySide);
     if (other != NULL && dog->mStateFrames == 0x1e) {
         SetDogTarget(other, (s16) (s32) dog->mDogIndex);
-        RequestDogEvent(other, 8);
+        RequestDogEvent(other, DOG_EVENT_OTE_INVITE);
     }
     UpdateDogItemTarget(dog);
     if (TryEndDogPairState_inline(dog, other)) {
@@ -259,10 +259,10 @@ void UpdateDogSmellInvite(struct DogObject *dog, struct DogObject *other, BOOL u
     eventKind = dog->mPendingEventKind;
     if (eventKind == 0x19) {
         SetDogState(dog, DOG_STATE_APPROACH_DOG_HOP_BACK);
-        dog->mPendingEventKind = 0;
+        dog->mPendingEventKind = DOG_EVENT_NONE;
     } else if (eventKind == 0x1a) {
         SetDogState(dog, DOG_STATE_APPROACH_DOG_RUN_AWAY);
-        dog->mPendingEventKind = 0;
+        dog->mPendingEventKind = DOG_EVENT_NONE;
     }
 }
 
@@ -284,7 +284,7 @@ void UpdateDogApproachDogHopBack(struct DogObject *dog) {
     if (other != NULL) {
         SetDogMoveTargetToPos(dog);
         GetDogHeadPos(other, &dog->mFaceTargetPos);
-        UpdateDogWalkToTarget(dog, 0x302);
+        UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_DOGS);
     }
     animId = dog->mNextAnimIds[0];
     switch (animId) {
@@ -335,7 +335,7 @@ void UpdateDogApproachDogRunAway(struct DogObject *dog) {
         VEC_Subtract(&dog->mPos, &otherPos, &dog->mMoveTargetPos);
         GetDogHeadPos(other, &dog->mLookTargetPos);
         SetDogFaceTargetAhead(dog);
-        UpdateDogWalkToTarget(dog, 0x302);
+        UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_DOGS);
     }
     UpdateDogItemTarget(dog);
     if (TryEndDogPairState_inline(dog, other)) {
@@ -381,7 +381,7 @@ void UpdateDogApproachDogRunAway(struct DogObject *dog) {
             SetDogTarget(dog, (s16) (s32) otherDog->mDogIndex);
             SetDogState(dog, DOG_STATE_FLEE_RUN_FOR_SIZE);
             SetDogTarget(otherDog, (s16) (s32) dog->mDogIndex);
-            RequestDogEvent(otherDog, 0x16);
+            RequestDogEvent(otherDog, DOG_EVENT_CHASE_OWN_GAIT);
             return;
     }
 }

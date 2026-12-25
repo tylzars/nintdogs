@@ -111,7 +111,7 @@ void UpdateDogBathTouch(struct DogObject *dog, Vec3 *point, s32 radiusScale) {
             }
             if (moveX + moveY > 0xa) {
                 AddDogStat(dog, 1, 0x1e);
-                AddDogStat(dog, 2, -3);
+                AddDogStat(dog, DOG_STAT_SLEEPINESS, -3);
             } else {
                 dog->mTouchStillFrames++;
                 if (dog->mTouchStillFrames >= 0x3c) {
@@ -120,7 +120,7 @@ void UpdateDogBathTouch(struct DogObject *dog, Vec3 *point, s32 radiusScale) {
                 }
                 AddDogStat(dog, 1, -0xa);
                 AddDogStat(dog, 5, -0xa);
-                AddDogStat(dog, 2, 1);
+                AddDogStat(dog, DOG_STAT_SLEEPINESS, 1);
             }
         }
     }

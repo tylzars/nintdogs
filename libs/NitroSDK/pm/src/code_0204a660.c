@@ -80,7 +80,7 @@ void UpdateDogCircleReplyKeepAway(struct DogObject *dog) {
         VEC_Subtract(&dog->mPos, &otherPos, &dog->mMoveTargetPos);
         GetDogHeadPos(other, &dog->mLookTargetPos);
         SetDogFaceTargetAhead(dog);
-        UpdateDogWalkToTarget(dog, 0x302);
+        UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_DOGS);
     }
     UpdateDogItemTarget(dog);
     if (TryEndDogCircleReply_inline(dog, other)) {
@@ -127,7 +127,7 @@ void UpdateDogCircleReplyBite(struct DogObject *dog) {
     if (other != NULL) {
         SetDogMoveTargetToPos(dog);
         GetDogHeadPos(other, &dog->mFaceTargetPos);
-        UpdateDogWalkToTarget(dog, 0x300);
+        UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD);
     }
     UpdateDogItemTarget(dog);
     if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
@@ -193,7 +193,7 @@ void UpdateDogCallDogFollow(struct DogObject *dog) {
     if (other != NULL) {
         GetDogHeadPos(other, &dog->mMoveTargetPos);
         SetDogFaceTargetAhead(dog);
-        UpdateDogWalkToTarget(dog, 0x302);
+        UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_DOGS);
     }
     UpdateDogItemTarget(dog);
     if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
@@ -259,7 +259,7 @@ void UpdateDogCallReplyKeepAway(struct DogObject *dog) {
         VEC_Subtract(&dog->mPos, &otherPos, &dog->mMoveTargetPos);
         GetDogHeadPos(other, &dog->mLookTargetPos);
         SetDogFaceTargetAhead(dog);
-        UpdateDogWalkToTarget(dog, 0x302);
+        UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_DOGS);
     }
     UpdateDogItemTarget(dog);
     if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {

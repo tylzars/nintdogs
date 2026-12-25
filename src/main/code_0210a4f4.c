@@ -188,13 +188,13 @@ void PickNpcMessage(struct NpcMessageId *outMessage, s32 npcIndex, struct DogObj
     message = &draft;
     if (HasUntouchedRoadEffect()) {
         ClearUntouchedRoadEffects();
-    } else if ((gNpcMessageDoneFlags & 1) == 0 && GetDogStat(dog, 3) == 0x2710) {
+    } else if ((gNpcMessageDoneFlags & 1) == 0 && GetDogStat(dog, DOG_STAT_HUNGER) == 0x2710) {
         message->mMessageId.mMessageId = baseId + 1;
         gNpcMessageDoneFlags |= 1;
-    } else if ((gNpcMessageDoneFlags & 2) == 0 && GetDogStat(dog, 4) == 0x2710) {
+    } else if ((gNpcMessageDoneFlags & 2) == 0 && GetDogStat(dog, DOG_STAT_THIRST) == 0x2710) {
         message->mMessageId.mMessageId = baseId + 2;
         gNpcMessageDoneFlags |= 2;
-    } else if ((gNpcMessageDoneFlags & 4) == 0 && GetDogStat(dog, 7) == 0) {
+    } else if ((gNpcMessageDoneFlags & 4) == 0 && GetDogStat(dog, DOG_STAT_CLEANLINESS) == 0) {
         message->mMessageId.mMessageId = baseId + 3;
         gNpcMessageDoneFlags |= 4;
     } else {
@@ -287,7 +287,7 @@ void SetNpcMessageStat7Variant(struct NpcMessage *message) {
     s32 value;
     s32 variant;
 
-    value = GetDogStat(message->mDog, 7);
+    value = GetDogStat(message->mDog, DOG_STAT_CLEANLINESS);
     variant = value == 0 ? 0 : value <= 0xbb8 ? 1 : value <= 0x1770 ? 2 : value <= 0x2328 ? 3 : 4;
     message->mMessageId.mVariant = variant;
 }

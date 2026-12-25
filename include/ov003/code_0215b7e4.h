@@ -27,13 +27,13 @@ static inline void StartDogOverheadEffect_inline(struct DogObject *dog) {
     emitPos = &above;
     above.mPos.y = above.mPos.y + MUL_FIXED12_ROUNDED_S64(scale, 0x1ccd);
     dog->mEventVector = emitPos->mPos;
-    CreateDogSizedEmitter(dog, 0x4f, 0, emitPos, 1);
-    CreateDogSizedEmitter(dog, 0x49, 0, &above, 1);
-    CreateDogSizedEmitter(dog, 0x4a, 0, &above, 1);
-    CreateDogSizedEmitter(dog, 0x4b, 0, &above, 1);
-    CreateDogSizedEmitter(dog, 0x4c, 0, &above, 1);
-    CreateDogSizedEmitter(dog, 0x4d, 0, &above, 1);
-    CreateDogSizedEmitter(dog, 0x4e, 0, &above, 1);
+    CreateDogSizedEmitter(dog, 0x4f, DOG_EMITTER_ANCHOR_WORLD, emitPos, 1);
+    CreateDogSizedEmitter(dog, 0x49, DOG_EMITTER_ANCHOR_WORLD, &above, 1);
+    CreateDogSizedEmitter(dog, 0x4a, DOG_EMITTER_ANCHOR_WORLD, &above, 1);
+    CreateDogSizedEmitter(dog, 0x4b, DOG_EMITTER_ANCHOR_WORLD, &above, 1);
+    CreateDogSizedEmitter(dog, 0x4c, DOG_EMITTER_ANCHOR_WORLD, &above, 1);
+    CreateDogSizedEmitter(dog, 0x4d, DOG_EMITTER_ANCHOR_WORLD, &above, 1);
+    CreateDogSizedEmitter(dog, 0x4e, DOG_EMITTER_ANCHOR_WORLD, &above, 1);
     ClearDogTrickCandidate(dog);
     PlayCommonSound(COMMON_SOUND_DOG_SIZED_EFFECT);
 }

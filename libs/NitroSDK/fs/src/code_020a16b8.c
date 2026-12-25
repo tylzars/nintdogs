@@ -21,6 +21,14 @@
 #include "main/code_020ee564.h"
 #include "main/code_020dc7dc.h"
 
+#define DOG_HOTEL_TOP_STATE_FADE_CELL_2 0
+#define DOG_HOTEL_TOP_STATE_FADE_CELL_1 1
+#define DOG_HOTEL_TOP_STATE_FADE_CELLS_0_3 2
+#define DOG_HOTEL_TOP_STATE_INPUT 3
+#define DOG_HOTEL_TOP_STATE_BUTTON_FLASH 4
+#define DOG_HOTEL_TOP_STATE_CHOICE_WAIT 5
+#define DOG_HOTEL_TOP_STATE_BACK 6
+
 struct SceneHandlers gDogHotelTopSceneHandlers = {0,
                                                   'lPtl',
                                                   'Hote',
@@ -122,7 +130,7 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
     state = scene->mState;
     choice = &scene->mMenu.mChoice;
     switch (state) {
-        case 3:
+        case DOG_HOTEL_TOP_STATE_INPUT:
             isSliding = TRUE;
             windowState = gMessageWindow->mState;
             if (windowState != 1 && windowState != 8) {
@@ -135,7 +143,7 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
             SetKeepTouchEnabled(TRUE);
             console = gConsole;
             if (console->mKeepPress == 1) {
-                scene->mState = 6;
+                scene->mState = DOG_HOTEL_TOP_STATE_BACK;
                 return;
             }
             if (!console->mSubTouchEnabled) {
@@ -189,13 +197,13 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
             if (*choice == -1) {
                 return;
             }
-            scene->mState = 4;
+            scene->mState = DOG_HOTEL_TOP_STATE_BUTTON_FLASH;
             SetKeepTouchEnabled(FALSE);
             PlayCommonSound(COMMON_SOUND_TOP_CHOICE);
             scene->mTouchX = touchX;
             scene->mTouchY = touchY;
             return;
-        case 4:
+        case DOG_HOTEL_TOP_STATE_BUTTON_FLASH:
             scene->mStateFrames++;
             if (scene->mStateFrames <= 0xa) {
                 return;
@@ -205,9 +213,9 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
             SetCellVisible(2, 6, FALSE);
             SetCellVisible(2, 7, FALSE);
             scene->mStateFrames = 0;
-            scene->mState = 5;
+            scene->mState = DOG_HOTEL_TOP_STATE_CHOICE_WAIT;
             return;
-        case 5:
+        case DOG_HOTEL_TOP_STATE_CHOICE_WAIT:
             scene->mStateFrames++;
             if (scene->mStateFrames <= 0xa) {
                 return;
@@ -215,21 +223,21 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
             scene->mStateFrames = 0;
             if (scene->mIsRefused) {
                 scene->mIsRefused = FALSE;
-                scene->mState = 3;
+                scene->mState = DOG_HOTEL_TOP_STATE_INPUT;
                 *choice = -1;
                 return;
             }
             RequestDogHotelSelectScene();
             CloseMessageWindow();
             return;
-        case 6:
+        case DOG_HOTEL_TOP_STATE_BACK:
             if (gConsole->mKeepPressDone == 1) {
                 gFieldWork->mModeWork->mArgs = (void *) 0x1;
             }
             return;
-        case 0:
-        case 1:
-        case 2:
+        case DOG_HOTEL_TOP_STATE_FADE_CELL_2:
+        case DOG_HOTEL_TOP_STATE_FADE_CELL_1:
+        case DOG_HOTEL_TOP_STATE_FADE_CELLS_0_3:
         default:
             return;
     }
@@ -243,7 +251,8 @@ void DogHotelTopSceneBeforeTransfer(struct DogHotelTopScene *scene) {
         return;
     }
     state = scene->mState;
-    if (state != 0 && state != 1 && state != 2) {
+    if (state != DOG_HOTEL_TOP_STATE_FADE_CELL_2 && state != DOG_HOTEL_TOP_STATE_FADE_CELL_1 &&
+        state != DOG_HOTEL_TOP_STATE_FADE_CELLS_0_3) {
         return;
     }
     level = scene->mFadeFrames;
@@ -256,7 +265,7 @@ void SetupDogHotelTopSceneEnter(struct DogHotelTopScene *scene) {
     struct DogHotelMenu *menu;
 
     scene->mFadeFrames = 0;
-    scene->mState = 0;
+    scene->mState = DOG_HOTEL_TOP_STATE_FADE_CELL_2;
     scene->mSlideX = -0x40;
     menu = &scene->mMenu;
     if (gConsole->mPrevScene == 0x1d) {
@@ -293,7 +302,7 @@ void UpdateDogHotelTopSceneEnter(struct DogHotelTopScene *scene) {
     RequestCircleWipeEnd();
     state = scene->mState;
     switch (state) {
-        case 0:
+        case DOG_HOTEL_TOP_STATE_FADE_CELL_2:
             scene->mFadeFrames++;
             if (scene->mFadeFrames <= 0x10) {
                 return;
@@ -302,9 +311,9 @@ void UpdateDogHotelTopSceneEnter(struct DogHotelTopScene *scene) {
             SetCellBlend(2, 1, 1);
             SetCellVisible(2, 1, TRUE);
             scene->mFadeFrames = 0;
-            scene->mState = 1;
+            scene->mState = DOG_HOTEL_TOP_STATE_FADE_CELL_1;
             break;
-        case 1:
+        case DOG_HOTEL_TOP_STATE_FADE_CELL_1:
             scene->mFadeFrames++;
             if (scene->mFadeFrames <= 0x10) {
                 return;
@@ -315,16 +324,16 @@ void UpdateDogHotelTopSceneEnter(struct DogHotelTopScene *scene) {
             SetCellVisible(2, 0, TRUE);
             SetCellVisible(2, 3, TRUE);
             scene->mFadeFrames = 0;
-            scene->mState = 2;
+            scene->mState = DOG_HOTEL_TOP_STATE_FADE_CELLS_0_3;
             break;
-        case 2:
+        case DOG_HOTEL_TOP_STATE_FADE_CELLS_0_3:
             scene->mFadeFrames++;
             if (scene->mFadeFrames > 0x10) {
                 SetCellBlend(2, 0, 0);
                 SetCellBlend(2, 3, 0);
                 SetCellOffset(2, 3, 0, 0);
                 scene->mFadeFrames = 0;
-                scene->mState = 3;
+                scene->mState = DOG_HOTEL_TOP_STATE_INPUT;
                 FinishConsoleSceneEnter();
                 break;
             }

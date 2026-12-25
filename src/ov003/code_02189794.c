@@ -13,7 +13,7 @@ void UpdateDogTapCameraReset(struct DogObject *dog, BOOL skipTaps) {
     struct DogCamera *camera;
 
     if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_PRESSED) != 0 && !IsDogTrickTeachable() &&
-        GetTrickLessonResult() == 0 && !skipTaps) {
+        GetTrickLessonResult() == TRICK_LESSON_RESULT_NONE && !skipTaps) {
         dog->mTapCount++;
     }
     if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) == 0) {
@@ -36,7 +36,7 @@ void UpdateDogTapCameraReset(struct DogObject *dog, BOOL skipTaps) {
     if (IsDogTrickTeachable()) {
         return;
     }
-    if (GetTrickLessonResult() != 0) {
+    if (GetTrickLessonResult() != TRICK_LESSON_RESULT_NONE) {
         return;
     }
     dog->mTapCount = 0;
@@ -140,13 +140,13 @@ void UpdateDogPoseFace(struct DogObject *dog, s32 pose) {
 
     condition = dog->mConditionKind;
     switch (condition) {
-        case 5:
+        case DOG_CONDITION_SLEEPY:
             if (UpdateDogRubFace(dog, pose, 0x3c, 0xc8, 2)) {
                 return;
             }
             SetDogFaceForCondition5(dog);
             return;
-        case 4:
+        case DOG_CONDITION_RECOVERING:
             if (UpdateDogRubFace(dog, pose, 0x3c, 0x32, 1)) {
                 return;
             }
@@ -163,13 +163,13 @@ void UpdateDogPoseFace(struct DogObject *dog, s32 pose) {
             }
             dog->mWinkKind = DOG_WINK_B;
             return;
-        case 1:
+        case DOG_CONDITION_HAPPY:
             if (UpdateDogRubFace(dog, pose, 0x1e, 6, 0)) {
                 return;
             }
             SetDogFaceForCondition1(dog);
             return;
-        case 0:
+        case DOG_CONDITION_NORMAL:
             if (UpdateDogRubFace(dog, pose, 0x3c, 0xc, 0)) {
                 return;
             }
@@ -185,12 +185,12 @@ void UpdateDogFaceAndLook(struct DogObject *dog) {
 
     condition = dog->mConditionKind;
     switch (condition) {
-        case 5:
+        case DOG_CONDITION_SLEEPY:
             dog->mLookTargetPos = dog->mFaceTargetPos;
             dog->mSwingKind = DOG_SWING_BY_CONDITION;
             SetDogFaceForCondition5(dog);
             return;
-        case 4:
+        case DOG_CONDITION_RECOVERING:
             SetDogFaceForCondition4(dog);
             return;
         case 3:
@@ -202,8 +202,8 @@ void UpdateDogFaceAndLook(struct DogObject *dog) {
             dog->mSwingKind = DOG_SWING_BY_CONDITION;
             dog->mWinkKind = DOG_WINK_B;
             return;
-        case 0:
-        case 1:
+        case DOG_CONDITION_NORMAL:
+        case DOG_CONDITION_HAPPY:
             if (dog->mCounters.mTouchMoveLevel != 0) {
                 dog->mWinkKind = DOG_WINK_C;
                 dog->mLookTargetPos = dog->mFaceTargetPos;
@@ -295,9 +295,9 @@ void UpdateDogFocusTouch(struct DogObject *dog) {
     }
     TurnDogToCamera(dog);
     if (dog->mCounters.mOffPointFrames <= 2) {
-        dog->mCursorKind = 1;
+        dog->mCursorKind = DOG_CURSOR_TOUCH;
     } else {
-        dog->mCursorKind = 0;
+        dog->mCursorKind = DOG_CURSOR_NONE;
     }
     if (dog->mCounters.mOffPointFrames > 0x14) {
         CancelFocusDogReservation(dog->mDogIndex);
@@ -321,11 +321,11 @@ void UpdateDogFocusTouch(struct DogObject *dog) {
                 SetDogState(dog, DOG_STATE_TO_EDGE_RUN_FOR_SIZE);
                 break;
         }
-        if (dog->mAction == 1) {
+        if (dog->mAction == DOG_ACTION_START_IDLE_TRICK) {
             ClearDogAction(dog);
             return;
         }
-        if (!IsDogDoingTrick(dog, 1)) {
+        if (!IsDogDoingTrick(dog, DOG_TRICK_CALL)) {
             return;
         }
         ClearDogAction(dog);

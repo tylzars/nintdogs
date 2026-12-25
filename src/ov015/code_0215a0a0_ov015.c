@@ -127,9 +127,9 @@ void *CreateFieldViewerView3d(NNSFndHeapHandle heap) {
     InitG3dManager(heap);
     fieldRes = FindOrAddModelRes(heap, LoadFieldModel(heap, 0));
     emptyRes = FindOrAddModelRes(heap, NULL);
-    gFieldViewer->mWaitAnm = LoadDogAnm(heap, 0);
-    gFieldViewer->mWalkAnm = LoadDogAnm(heap, 4);
-    gFieldViewer->mSitAnm = LoadDogAnm(heap, 0x7b);
+    gFieldViewer->mWaitAnm = LoadDogAnm(heap, DOG_ANM_FILE_WAIT_A);
+    gFieldViewer->mWalkAnm = LoadDogAnm(heap, DOG_ANM_FILE_WALK_A);
+    gFieldViewer->mSitAnm = LoadDogAnm(heap, DOG_ANM_FILE_SIT_A);
     SetupModelResList();
     InitView3dParams(&params);
     params.mLightCount = 2;

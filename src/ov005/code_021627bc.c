@@ -242,7 +242,7 @@ void SetupBathForDog(s32 dogIndex, s32 shampooItemId) {
     gBath->mFacesLeft = IsDogFacingLeft(dog);
     DeleteBathEmitters();
     CreateBathEmitters(dogIndex);
-    gBath->mCleanTotal = GetDogStat(dog, 7);
+    gBath->mCleanTotal = GetDogStat(dog, DOG_STAT_CLEANLINESS);
     if (gBath->mCleanTotal > 0x2328) {
         gBath->mCleanTotal = 0x2328;
     }

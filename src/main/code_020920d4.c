@@ -29,7 +29,7 @@ static inline void RequestAllDogsCameraEvent_inline(void) {
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
         dog = GetDogObject(dogIndex);
         if (dog != NULL) {
-            RequestDogEvent(dog, 4);
+            RequestDogEvent(dog, DOG_EVENT_RES);
             SetDogEventPos(dog, &cameraPos);
         }
     }
@@ -206,7 +206,7 @@ void ReactDogsToMusicCue(struct NNSSndSeqPlayer **cuePlayer, s16 *lastCue) {
             AddAllDogsDriftStat_inline(4);
             return;
         case 0xf:
-            RaiseAllDogsStat(2);
+            RaiseAllDogsStat(DOG_STAT_SLEEPINESS);
             return;
         case 0x10:
             RaiseAllDogsStat(5);

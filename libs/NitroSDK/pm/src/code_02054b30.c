@@ -13,9 +13,9 @@ BOOL PickDogOtherDogStateByCondition(struct DogObject *dog, struct DogObject *ot
     }
     conditionKind = dog->mConditionKind;
     switch (conditionKind) {
-        case 0:
+        case DOG_CONDITION_NORMAL:
             return PickDogCondition0OtherDogState(dog, otherDog, extraRollRange);
-        case 1:
+        case DOG_CONDITION_HAPPY:
         case 2:
             return PickDogCondition1Or2OtherDogState(dog, otherDog, extraRollRange);
         case 3:

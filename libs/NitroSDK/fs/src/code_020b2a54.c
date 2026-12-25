@@ -1222,7 +1222,7 @@ s32 ComputeDogCenter(Vec3 *center) {
     center->z = count;
     for (dogSlot = 0; dogSlot < 3; dogSlot++) {
         dog = GetDogObject(dogSlot);
-        if (dog != NULL && GetDogCameraSkipBit(dog) == 0) {
+        if (dog != NULL && GetDogCameraSkipBit(dog) == DOG_FLAG_NONE) {
             GetDogPos(dog, &dogPos);
             VEC_Add(&dogPos, center, center);
             count++;
@@ -1258,7 +1258,7 @@ void FindOutermostDogs(s16 *leftSlot, s16 *rightSlot, Vec3 *eye, Vec3 *forward, 
     maxRatio = -minRatio;
     for (dogSlot = 0; dogSlot < 3; dogSlot++) {
         dog = GetDogObject(dogSlot);
-        if (dog != NULL && GetDogCameraSkipBit(dog) == 0) {
+        if (dog != NULL && GetDogCameraSkipBit(dog) == DOG_FLAG_NONE) {
             GetDogPos(dog, &headPos);
             size = GetDogScale(dog);
             headPos.y += MUL_FIXED12_ROUNDED(size, 0x2000);

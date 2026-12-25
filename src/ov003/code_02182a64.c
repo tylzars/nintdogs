@@ -161,9 +161,9 @@ BOOL UpdateDogPoseWaitState(struct DogObject *dog, s32 pose, s32 touchMask, BOOL
     dog->mCounters.mTouchMoveLevel = 0;
     UpdateDogPoseFace(dog, pose);
     if (touchedSpot != 0) {
-        dog->mCursorKind = TRUE;
+        dog->mCursorKind = DOG_CURSOR_TOUCH;
     } else {
-        dog->mCursorKind = FALSE;
+        dog->mCursorKind = DOG_CURSOR_NONE;
     }
     if (TryStartDogTouchState(dog, pose, touchMask, 0)) {
         return TRUE;
@@ -180,23 +180,23 @@ BOOL UpdateDogPoseWaitState(struct DogObject *dog, s32 pose, s32 touchMask, BOOL
 }
 
 void UpdateDogRefuseHeadShakeStand(struct DogObject *dog) {
-    UpdateDogTimedPoseWaitState_inline(dog, DOG_POSE_STAND, 0x1ff);
+    UpdateDogTimedPoseWaitState_inline(dog, DOG_POSE_STAND, DOG_TOUCH_MASK_ALL);
 }
 
 void UpdateDogRefuseUpStand(struct DogObject *dog) {
-    UpdateDogPoseWaitState(dog, DOG_POSE_STAND, 0x1ff, IsDogAnimAtEnd(dog), FALSE);
+    UpdateDogPoseWaitState(dog, DOG_POSE_STAND, DOG_TOUCH_MASK_ALL, IsDogAnimAtEnd(dog), FALSE);
 }
 
 void UpdateDogRefuseDownStand(struct DogObject *dog) {
-    UpdateDogPoseWaitState(dog, DOG_POSE_STAND, 0x1ff, IsDogAnimAtEnd(dog), FALSE);
+    UpdateDogPoseWaitState(dog, DOG_POSE_STAND, DOG_TOUCH_MASK_ALL, IsDogAnimAtEnd(dog), FALSE);
 }
 
 void UpdateDogRefuseLeftStand(struct DogObject *dog) {
-    UpdateDogPoseWaitState(dog, DOG_POSE_STAND, 0x1ff, IsDogAnimAtEnd(dog), FALSE);
+    UpdateDogPoseWaitState(dog, DOG_POSE_STAND, DOG_TOUCH_MASK_ALL, IsDogAnimAtEnd(dog), FALSE);
 }
 
 void UpdateDogRefuseRightStand(struct DogObject *dog) {
-    UpdateDogPoseWaitState(dog, DOG_POSE_STAND, 0x1ff, IsDogAnimAtEnd(dog), FALSE);
+    UpdateDogPoseWaitState(dog, DOG_POSE_STAND, DOG_TOUCH_MASK_ALL, IsDogAnimAtEnd(dog), FALSE);
 }
 
 void UpdateDogRefuseHeadShakeStandA(struct DogObject *dog) {

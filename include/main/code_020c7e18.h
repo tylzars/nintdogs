@@ -9,6 +9,14 @@
 #define ANIM_SLOT_READING 1
 #define ANIM_SLOT_READY 2
 
+#define DOG_BREED_NONE 0xffff
+
+#define DOG_LOADER_STATE_IDLE 0
+#define DOG_LOADER_STATE_READ 1
+#define DOG_LOADER_STATE_CREATE 3
+#define DOG_LOADER_STATE_READY 4
+#define DOG_LOADER_STATE_RELEASE 5
+
 struct DogObject;
 
 struct DogAnmBuffer {

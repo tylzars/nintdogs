@@ -27,7 +27,7 @@ void InitJerkyItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     work = item->mWork;
     work->mPhysicsParams = GetItemPhysicsParams(0x1a);
     ApplyItemPhysicsParams(0x1a, item);
-    item->mStatus.mReactionOverride = 2;
+    item->mStatus.mReactionOverride = DOG_ITEM_REACTION_LIKE;
 }
 
 void NopRemoveTreat(struct ItemObject *item) {}
@@ -86,7 +86,7 @@ void EnterTreatState(struct ItemObject *item) {
             for (dogIndex = 0; dogIndex < 3; dogIndex++) {
                 dog = GetDogObject(dogIndex);
                 if (dog != NULL) {
-                    RequestDogActionIfFree(dog, 0x4b, 1);
+                    RequestDogActionIfFree(dog, DOG_ACTION_GO_TO_ITEM, 1);
                 }
             }
             return;
@@ -120,7 +120,7 @@ void FeedTreatToDog(struct ItemObject *item, s32 dogIndex) {
     if (!RollDogCatch(dog)) {
         return;
     }
-    RequestDogEvent(dog, 0x23);
+    RequestDogEvent(dog, DOG_EVENT_TREAT);
     SetDogEventItemKind(dog, item->mStatus.mKind);
     RemoveFieldItem(item->mStatus.mKind);
     RequestItemHide(item);

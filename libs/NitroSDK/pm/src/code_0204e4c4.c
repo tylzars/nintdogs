@@ -54,7 +54,7 @@ BOOL TryStartDogChase(struct DogObject *dog, struct DogObject *other) {
     SetDogTarget(dog, (s16) (s32) other->mDogIndex);
     SetDogState(dog, DOG_STATE_CHASE_RUN_FOR_SIZE);
     SetDogTarget(other, (s16) (s32) dog->mDogIndex);
-    RequestDogEvent(other, 0x18);
+    RequestDogEvent(other, DOG_EVENT_FLEE_OWN_GAIT);
     return TRUE;
 }
 

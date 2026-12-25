@@ -373,7 +373,7 @@ void UpdateCompeEndTask(struct FieldModeWork *task) {
             StartFadeToClear(0xf);
             RequestPlaceItemLoad(gFieldWork->mCompeArgs->mPlace);
             place = gFieldWork->mCompeArgs->mPlace;
-            if (place >= 1 && place <= 3) {
+            if (place >= DOG_SELECT_PURPOSE_DISC_DOG && place <= DOG_SELECT_PURPOSE_DOG_SHOW) {
                 Vec3 emitterPos = {0, 0xc000, 0};
 
                 holder = gEffects;
@@ -385,7 +385,7 @@ void UpdateCompeEndTask(struct FieldModeWork *task) {
             OpenDcEndWindow((s16) (gFieldWork->mCompeArgs->mPlace - 1));
             sound = 7;
             soundPlace = gFieldWork->mCompeArgs->mPlace;
-            if (soundPlace >= 1 && soundPlace <= 3) {
+            if (soundPlace >= DOG_SELECT_PURPOSE_DISC_DOG && soundPlace <= DOG_SELECT_PURPOSE_DOG_SHOW) {
                 sound = 6;
             }
             PlayJingleAndLowerMusic(sound, 0x7f);

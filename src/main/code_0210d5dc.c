@@ -116,7 +116,7 @@ void EnterBalloonInView(struct ItemObject *item) {
     item->mMotion.mRotation.mRows[2].x = down.x;
     item->mMotion.mRotation.mRows[2].y = down.y;
     item->mMotion.mRotation.mRows[2].z = down.z;
-    item->mStatus.mReactionOverride = 0;
+    item->mStatus.mReactionOverride = DOG_ITEM_REACTION_DISLIKE;
     ShowItem(item);
     SetupItemSound(&item->mSound, item->mStatus.mKind);
 }
@@ -136,7 +136,7 @@ void EnterBalloonState(struct ItemObject *item) {
         case 1:
             work = item->mWork;
             work->mFlightFrames = 0;
-            item->mStatus.mReactionOverride = 2;
+            item->mStatus.mReactionOverride = DOG_ITEM_REACTION_LIKE;
             return;
         case 3:
         default:

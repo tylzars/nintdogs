@@ -38,7 +38,7 @@ void EnterDogFollowItemThreaten(struct DogObject *dog) {
     dog->mWinkKind = DOG_WINK_B;
     SetDogTurnMotion180(dog);
     SetDogCollision180Priority3(dog);
-    dog->mItemGripFlags |= 4;
+    dog->mItemGripFlags |= DOG_GRIP_PULL;
 }
 
 void EnterDogFollowItemHopBack(struct DogObject *dog) {
@@ -49,7 +49,7 @@ void EnterDogFollowItemHopBack(struct DogObject *dog) {
     dog->mWinkKind = DOG_WINK_B;
     SetDogTurnMotion180(dog);
     SetDogCollision180Priority3(dog);
-    dog->mItemGripFlags |= 4;
+    dog->mItemGripFlags |= DOG_GRIP_PULL;
 }
 
 void EnterDogFollowItemPull(struct DogObject *dog) {
@@ -60,7 +60,7 @@ void EnterDogFollowItemPull(struct DogObject *dog) {
     dog->mOrientMode = DOG_ORIENT_FOLLOW_TARGET;
     SetDogTurnMotion180(dog);
     SetDogCollision100Priority3(dog);
-    dog->mItemGripFlags |= 4;
+    dog->mItemGripFlags |= DOG_GRIP_PULL;
 }
 
 void EnterDogFollowItemPullLeft(struct DogObject *dog) {
@@ -71,7 +71,7 @@ void EnterDogFollowItemPullLeft(struct DogObject *dog) {
     dog->mOrientMode = DOG_ORIENT_FOLLOW_TARGET;
     SetDogTurnMotion180(dog);
     SetDogCollision100Priority3(dog);
-    dog->mItemGripFlags |= 4;
+    dog->mItemGripFlags |= DOG_GRIP_PULL;
 }
 
 void EnterDogFollowItemPullRight(struct DogObject *dog) {
@@ -82,7 +82,7 @@ void EnterDogFollowItemPullRight(struct DogObject *dog) {
     dog->mOrientMode = DOG_ORIENT_FOLLOW_TARGET;
     SetDogTurnMotion180(dog);
     SetDogCollision100Priority3(dog);
-    dog->mItemGripFlags |= 4;
+    dog->mItemGripFlags |= DOG_GRIP_PULL;
 }
 
 void EnterDogFollowItemPullHigh(struct DogObject *dog) {
@@ -99,7 +99,7 @@ void EnterDogFollowItemPullHigh(struct DogObject *dog) {
     dog->mOrientMode = DOG_ORIENT_TOWARD_TARGET;
     SetDogTurnMotion280(dog);
     SetDogCollision100Priority3(dog);
-    dog->mItemGripFlags |= 4;
+    dog->mItemGripFlags |= DOG_GRIP_PULL;
     dog->mOrientTarget = dog->mMouthPos;
     dog->mEventVector.x = 0;
     dog->mEventVector.y = 0;
@@ -128,7 +128,7 @@ void EnterDogFollowItemHopLeft(struct DogObject *dog) {
     dog->mWinkKind = DOG_WINK_B;
     SetDogTurnMotion111DecayCD0(dog);
     SetDogCollision180Priority3(dog);
-    dog->mItemGripFlags |= 4;
+    dog->mItemGripFlags |= DOG_GRIP_PULL;
 }
 
 void EnterDogFollowItemHopRight(struct DogObject *dog) {
@@ -138,5 +138,5 @@ void EnterDogFollowItemHopRight(struct DogObject *dog) {
     dog->mWinkKind = DOG_WINK_B;
     SetDogTurnMotion111DecayCD0(dog);
     SetDogCollision180Priority3(dog);
-    dog->mItemGripFlags |= 4;
+    dog->mItemGripFlags |= DOG_GRIP_PULL;
 }

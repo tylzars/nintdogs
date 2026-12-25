@@ -123,10 +123,10 @@ void UpdateTutorialStep(struct FieldControl *control) {
             return;
         case 6:
             trainResult = GetTrickLessonResult();
-            if (trainResult == 0) {
+            if (trainResult == TRICK_LESSON_RESULT_NONE) {
                 return;
             }
-            if (trainResult != 1) {
+            if (trainResult != TRICK_LESSON_RESULT_STARTED) {
                 control->mTutorialStep = 7;
                 control->mLessonResult = trainResult;
             }
@@ -143,7 +143,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
                 return;
             }
             laterResult = GetTrickLessonResult();
-            if (laterResult != 0 && laterResult != 5) {
+            if (laterResult != TRICK_LESSON_RESULT_NONE && laterResult != TRICK_LESSON_RESULT_LEARNED) {
                 return;
             }
             dog = GetDogObject(control->mTutorialDogIndex);
@@ -153,17 +153,17 @@ void UpdateTutorialStep(struct FieldControl *control) {
                 case 2:
                     control->mTutorialStep = 5;
                     OpenMessageWindow(2, 0xc35, NULL, GetFieldTagText, NULL);
-                    SetDogAction(dog, 0x55, 1);
+                    SetDogAction(dog, DOG_ACTION_TUTORIAL_ROAM, 1);
                     return;
                 case 4:
                     control->mTutorialStep = 5;
                     OpenMessageWindow(2, 0xc37, NULL, GetFieldTagText, NULL);
-                    SetDogAction(dog, 0x55, 1);
+                    SetDogAction(dog, DOG_ACTION_TUTORIAL_ROAM, 1);
                     return;
                 case 3:
                     control->mTutorialStep = 9;
                     OpenMessageWindow(2, 0xc34, NULL, GetFieldTagText, NULL);
-                    SetDogAction(dog, 0x55, 1);
+                    SetDogAction(dog, DOG_ACTION_TUTORIAL_ROAM, 1);
                     return;
                 case 5:
                     control->mTutorialStep = 0xa;
@@ -239,7 +239,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
                     OpenMessageWindow(0, 0x4b0, NULL, GetFieldTagText, NULL);
                     SetDogName(dogData, GetKeyboardText());
                     if (GetTutorialStage() == 1) {
-                        SetDogSettleProgress(namedDog, 5);
+                        SetDogSettleProgress(namedDog, DOG_SETTLE_STAGE_SETTLED);
                     } else {
                         SetDogSettleProgress(namedDog, 3);
                     }
@@ -366,7 +366,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
                 control->mTutorialStep = 0x18;
                 control->mStateFrames = 0;
                 CloseMessageWindow();
-                SetDogAction(timeoutDog, 0x56, 1);
+                SetDogAction(timeoutDog, DOG_ACTION_TUTORIAL_WAIT, 1);
                 return;
             }
             if (control->mTutorialDogAction == 0) {
@@ -376,7 +376,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             control->mTutorialStep = 0x17;
             control->mStateFrames = 0;
             OpenMessageWindow(2, 0xc52, 1, GetFieldTagText, NULL);
-            SetDogAction(signalDog, 0x56, 1);
+            SetDogAction(signalDog, DOG_ACTION_TUTORIAL_WAIT, 1);
             control->mTutorialDogAction = 0;
             return;
         case 0x17:
@@ -396,7 +396,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             control->mTutorialStep = 0x18;
             control->mStateFrames = 0;
             CloseMessageWindow();
-            SetDogAction(waitDog, 0x56, 1);
+            SetDogAction(waitDog, DOG_ACTION_TUTORIAL_WAIT, 1);
             return;
         case 0x18:
             if (!gMessageWindow->mIsClosed) {
@@ -455,7 +455,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             control->mTutorialStep = 0x1a;
             control->mStateFrames = 0;
             EnableTrickVoice();
-            SetDogAction(retryDog, 0x56, 2);
+            SetDogAction(retryDog, DOG_ACTION_TUTORIAL_WAIT, 2);
             return;
         case 0x1c:
             if (!gMessageWindow->mIsClosed) {
@@ -472,7 +472,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             trainedDog = GetDogObject(control->mTutorialDogIndex);
             RaiseHomeUnlockLevel(2);
             RaiseTutorialStage(1);
-            SetDogSettleProgress(trainedDog, 5);
+            SetDogSettleProgress(trainedDog, DOG_SETTLE_STAGE_SETTLED);
             SetDogSavePending(trainedDog);
             WriteBackDog((s8) gFieldControl->mTutorialDogIndex);
             AddStarterItems();

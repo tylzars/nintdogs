@@ -124,8 +124,8 @@ struct View3d *CreateRoadViewerView3d(NNSFndHeapHandle heap) {
     blockRes.mModelRes[0] = FindOrAddModelRes(heap, LoadNsbmdFile(heap, "/Field/RD_block_a.nsbmd"));
     blockRes.mModelRes[1] = FindOrAddModelRes(heap, LoadNsbmdFile(heap, "/Field/RD_block_b.nsbmd"));
     LoadDogKeepArchive(heap);
-    gRoadViewer->mWaitAnm = LoadDogAnm(heap, 0);
-    gRoadViewer->mWalkAnm = LoadDogAnm(heap, 4);
+    gRoadViewer->mWaitAnm = LoadDogAnm(heap, DOG_ANM_FILE_WAIT_A);
+    gRoadViewer->mWalkAnm = LoadDogAnm(heap, DOG_ANM_FILE_WALK_A);
     SetupModelResList();
     InitView3dParams(&params);
     params.mCameraCallback = (struct ObjectNode * (*) ()) CreateRoadViewerCamera;

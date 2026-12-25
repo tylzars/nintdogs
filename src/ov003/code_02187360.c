@@ -13,9 +13,9 @@ BOOL UpdateDogPoseState(struct DogObject *dog, s32 pose, s32 pressMask, BOOL isD
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     if (touchedSpot != 0) {
-        dog->mCursorKind = TRUE;
+        dog->mCursorKind = DOG_CURSOR_TOUCH;
     } else {
-        dog->mCursorKind = FALSE;
+        dog->mCursorKind = DOG_CURSOR_NONE;
     }
     isTouchState = SetDogTouchActionState(dog, pose) ? TRUE : TryStartDogTouchState(dog, pose, pressMask, 0) != 0;
     if (isTouchState) {
@@ -61,7 +61,7 @@ void UpdateDogHeadShakeStand(struct DogObject *dog) {
     BOOL isTimeUp;
 
     isTimeUp = dog->mStateFrames > 0x3c;
-    UpdateDogPoseState(dog, DOG_POSE_STAND, 0x1ff, isTimeUp);
+    UpdateDogPoseState(dog, DOG_POSE_STAND, DOG_TOUCH_MASK_ALL, isTimeUp);
 }
 
 void UpdateDogHeadShakeStandA(struct DogObject *dog) {
@@ -122,7 +122,7 @@ void UpdateDogFungOrUpStand(struct DogObject *dog) {
 
     isAnimEnd = IsDogLayerAnimAtEnd(dog, 1);
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogPoseState(dog, DOG_POSE_STAND, 0x1ff, isAnimEnd);
+    UpdateDogPoseState(dog, DOG_POSE_STAND, DOG_TOUCH_MASK_ALL, isAnimEnd);
 }
 
 void UpdateDogFungOrUpStandA(struct DogObject *dog) {

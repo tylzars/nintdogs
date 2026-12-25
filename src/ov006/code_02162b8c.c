@@ -83,7 +83,7 @@ void EnterDogAgilityTunnelInside(struct DogObject *dog) {
     dog->mSwingKind = DOG_SWING_CHAIN_MINUS;
     SetDogWalkMotion(dog);
     SetDogWideCollisionPriority1(dog);
-    dog->mCollisionMask &= ~1;
+    dog->mCollisionMask &= ~DOG_COLLIDE_BOXES;
     dog->mStep = 1;
 }
 
@@ -110,8 +110,8 @@ void EnterDogAgilitySeesawCross(struct DogObject *dog) {
     SetDogWalkMotion(dog);
     SetDogCollision66Priority1(dog);
     mask = &dog->mCollisionMask;
-    *mask = dog->mCollisionMask | 8;
-    *mask = dog->mCollisionMask & ~1;
+    *mask = dog->mCollisionMask | DOG_COLLIDE_SEESAWS;
+    *mask = dog->mCollisionMask & ~DOG_COLLIDE_BOXES;
 }
 
 void EnterDogAgilitySeesawWait(struct DogObject *dog) {

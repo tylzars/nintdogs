@@ -17,6 +17,8 @@
 #include "code_02085c58.h"
 #include "main/code_020dc7dc.h"
 
+#define TRICK_LIST_NO_ROW (-1)
+
 u16 gTrickListRowCellIds[4] = {0x16, 9, 0xf, 0};
 
 u16 *GetTrickListTagText(s32 tag, s32 occurrence) {
@@ -113,7 +115,8 @@ void InitTrickListScene(struct TrickListScene *scene) {
     scene->mTrickCount = 0;
     count = &scene->mTrickCount;
     for (trick = 0; trick < 0x14; trick++) {
-        if (GetDogTrickState(dog, (s16) trick) == 2 && GetDogTrickRecord(dog, (s16) (s32) trick)->mId != 1) {
+        if (GetDogTrickState(dog, (s16) trick) == 2 &&
+            GetDogTrickRecord(dog, (s16) (s32) trick)->mId != DOG_TRICK_CALL) {
             scene->mTrickIndices[scene->mTrickCount] = trick;
             (*count)++;
         }
@@ -195,7 +198,7 @@ void UpdateTrickListSceneMain(struct TrickListScene *scene) {
             if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0) {
                 return;
             }
-            scene->mTouchedRow = -1;
+            scene->mTouchedRow = TRICK_LIST_NO_ROW;
             switch (rect) {
                 case 3:
                     scene->mTouchedRow = 0;
@@ -221,7 +224,7 @@ void UpdateTrickListSceneMain(struct TrickListScene *scene) {
                 scene->mState = TRICK_LIST_STATE_FLASH;
                 return;
             }
-            scene->mTouchedRow = -1;
+            scene->mTouchedRow = TRICK_LIST_NO_ROW;
             return;
         case TRICK_LIST_STATE_FLASH:
             (scene->mStateFrames)++;

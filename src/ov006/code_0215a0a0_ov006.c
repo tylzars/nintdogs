@@ -18,10 +18,11 @@ void UpdateAgilityDogWander(struct DogObject *dog) {
         *spotPos = spot->mPos;
         dog->mMoveTargetPos = *spotPos;
         SetDogFaceTargetAhead(dog);
-        UpdateDogWalkToTarget(dog, 0x392);
+        UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_DODGE_DOGS | DOG_WALK_AVOID_DOGS |
+                                       DOG_WALK_AVOID_POINTS);
     }
     gDogManager->mTouchPos = dog->mPos;
-    if (dog->mAction == 9) {
+    if (dog->mAction == DOG_ACTION_AGILITY_CALL) {
         SetAgilityDogDoneOrRunState(dog);
         ClearDogAction(dog);
         return;
@@ -86,7 +87,7 @@ void UpdateDogAgilityWanderSizeRun(struct DogObject *dog) {
 void UpdateAgilityDogWait(struct DogObject *dog, BOOL mayChangeWait, BOOL mayWander) {
     UpdateDogTarget(dog, FALSE);
     gDogManager->mTouchPos = dog->mPos;
-    if (dog->mAction == 9) {
+    if (dog->mAction == DOG_ACTION_AGILITY_CALL) {
         SetAgilityDogDoneOrRunState(dog);
         ClearDogAction(dog);
         return;

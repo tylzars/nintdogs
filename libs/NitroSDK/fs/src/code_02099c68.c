@@ -6,6 +6,7 @@
 #include "main/code_020cf19c.h"
 #include "tick_counter_and_alarm_init.h"
 #include "main/data_021479ec.h"
+#include "main/code_020fe530.h"
 
 u32 gShopRandomSeed;
 
@@ -164,8 +165,8 @@ s32 GetNthOwnDogIndex(s32 rank) {
     count = 0;
     index = -1;
     do {
-        for (index++;
-             index < 3 && ((dog = GetDogObject(index)) == NULL || IsGuestDog(index) || GetDogAbsentBit(dog) != 0);
+        for (index++; index < 3 && ((dog = GetDogObject(index)) == NULL || IsGuestDog(index) ||
+                                    GetDogAbsentBit(dog) != DOG_FLAG_NONE);
              index++) {
         }
     } while (count++ < rank);
@@ -185,8 +186,8 @@ void *GetNthOwnDog(s32 rank) {
     count = 0;
     index = -1;
     do {
-        for (index++; index < 3 &&
-                      ((fieldDog = GetDogObject(index)) == NULL || IsGuestDog(index) || GetDogAbsentBit(fieldDog) != 0);
+        for (index++; index < 3 && ((fieldDog = GetDogObject(index)) == NULL || IsGuestDog(index) ||
+                                    GetDogAbsentBit(fieldDog) != DOG_FLAG_NONE);
              index++) {
         }
     } while (count++ < rank);

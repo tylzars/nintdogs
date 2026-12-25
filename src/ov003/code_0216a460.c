@@ -56,7 +56,7 @@ static inline void EnterDogUntouchedStandVariant_inline(struct DogObject *dog, s
     dog->mSwingKind = DOG_SWING_BY_CONDITION;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
-    SetSettledDogTrickCandidate(dog, 9, variant);
+    SetSettledDogTrickCandidate(dog, DOG_TRICK_STAND, variant);
     RequestDogPoseCamera(dog, variant);
 }
 
@@ -74,7 +74,7 @@ void EnterDogUntouchedSit(struct DogObject *dog) {
     dog->mSwingKind = DOG_SWING_BY_CONDITION;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
-    SetSettledDogTrickCandidate(dog, 3, 1);
+    SetSettledDogTrickCandidate(dog, DOG_TRICK_SIT, 1);
     SetMode11Settle4DogTrickCandidate(dog, 3, 1);
     RequestDogPoseCamera(dog, DOG_POSE_SIT);
 }
@@ -177,7 +177,7 @@ static inline void EnterDogTouchSit_inline(struct DogObject *dog) {
     dog->mWinkKind = DOG_WINK_A_HOLD_LATE;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
-    SetSettledDogTrickCandidate(dog, 3, 1);
+    SetSettledDogTrickCandidate(dog, DOG_TRICK_SIT, 1);
     SetMode11Settle4DogTrickCandidate(dog, 3, 1);
     RequestDogPoseCamera(dog, DOG_POSE_SIT);
 }

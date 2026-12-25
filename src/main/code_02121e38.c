@@ -153,7 +153,7 @@ void InitDogInfoScene(struct DogInfoScene *scene) {
                 s32 k;
                 s32 length;
                 u16 *message;
-                s32 stat = GetDogStat(dog, 7);
+                s32 stat = GetDogStat(dog, DOG_STAT_CLEANLINESS);
 
                 for (j = 0; j < 5; j++) {
                     if (stat <= limits7.mLimits[j]) {
@@ -187,7 +187,7 @@ void InitDogInfoScene(struct DogInfoScene *scene) {
                 struct StatLimits limits3 = gDogInfoStat3Limits;
                 struct TextVariants variants3 = gDogInfoStat3TextVariants;
                 s32 j;
-                s32 stat = GetDogStat(dog, 3);
+                s32 stat = GetDogStat(dog, DOG_STAT_HUNGER);
 
                 for (j = 0; j < 4; j++) {
                     if (stat <= limits3.mLimits[j]) {
@@ -199,7 +199,7 @@ void InitDogInfoScene(struct DogInfoScene *scene) {
                 break;
             }
             case 11:
-                if (record->mLastItemId != -1) {
+                if (record->mLastItemId != DOG_LAST_ITEM_NONE) {
                     struct MessageFile *messages = gMessageFiles->mMessages[3];
                     struct ItemEntry *item = FindItem(0, record->mLastItemId);
 
@@ -215,7 +215,7 @@ void InitDogInfoScene(struct DogInfoScene *scene) {
                 struct StatLimits limits4 = gDogInfoStat4Limits;
                 struct TextVariants variants4 = gDogInfoStat4TextVariants;
                 s32 j;
-                s32 stat = GetDogStat(dog, 4);
+                s32 stat = GetDogStat(dog, DOG_STAT_THIRST);
 
                 for (j = 0; j < 4; j++) {
                     if (stat <= limits4.mLimits[j]) {

@@ -122,10 +122,10 @@ BOOL RequestItemDogCatch(struct ItemObject *item, s32 dogIndex) {
         dog = GetDogObject(dogIndex);
         switch (item->mStatus.mState) {
             case 6:
-                RequestDogEvent(dog, 0x2a);
+                RequestDogEvent(dog, DOG_EVENT_ITEM_DRAG_CATCH);
                 break;
             default:
-                RequestDogEvent(dog, 0x25);
+                RequestDogEvent(dog, DOG_EVENT_ITEM_CATCH);
                 break;
         }
         return TRUE;
@@ -136,7 +136,7 @@ BOOL RequestItemDogCatch(struct ItemObject *item, s32 dogIndex) {
 BOOL RequestItemDogHold(struct ItemObject *item) {
     if (RequestItemState(item, 5, item->mStatus.mHolderIndex, -1)) {
         if (item->mStatus.mState == 8) {
-            RequestDogEvent(GetDogObject(item->mStatus.mHolderIndex), 0x2d);
+            RequestDogEvent(GetDogObject(item->mStatus.mHolderIndex), DOG_EVENT_PEN_LET_GO);
         }
         return TRUE;
     }
@@ -150,7 +150,7 @@ BOOL RequestItemPenGrab(struct ItemObject *item, s32 eventValue) {
         return FALSE;
     }
     dog = GetDogObject(item->mStatus.mHolderIndex);
-    RequestDogEvent(dog, 0x2b);
+    RequestDogEvent(dog, DOG_EVENT_ITEM_PEN_GRAB);
     SetDogEventValue2(dog, eventValue);
     return TRUE;
 }
@@ -162,7 +162,7 @@ BOOL RequestStringToyPenGrab(struct ItemObject *item, s32 eventValue) {
         return FALSE;
     }
     dog = GetDogObject(item->mStatus.mHolderIndex);
-    RequestDogEvent(dog, 0x2c);
+    RequestDogEvent(dog, DOG_EVENT_STRING_PEN_GRAB);
     SetDogEventValue2(dog, eventValue);
     return TRUE;
 }
@@ -174,7 +174,7 @@ BOOL RequestItemDragGrab(struct ItemObject *item, s32 eventValue, s32 dogIndex) 
         return FALSE;
     }
     dog = GetDogObject(dogIndex);
-    RequestDogEvent(dog, 0x29);
+    RequestDogEvent(dog, DOG_EVENT_ITEM_DRAG_GRAB);
     SetDogEventValue2(dog, eventValue);
     return TRUE;
 }
@@ -186,8 +186,8 @@ BOOL RequestItemDogsGrab(struct ItemObject *item, s32 eventValue, s32 otherDogIn
     if (RequestItemState(item, 7, item->mStatus.mHolderIndex, otherDogIndex)) {
         dog = GetDogObject(item->mStatus.mHolderIndex);
         otherDog = GetDogObject(otherDogIndex);
-        RequestDogEvent(dog, 0x26);
-        RequestDogEvent(otherDog, 0x26);
+        RequestDogEvent(dog, DOG_EVENT_ITEM_SHARED_GRAB);
+        RequestDogEvent(otherDog, DOG_EVENT_ITEM_SHARED_GRAB);
         SetDogEventValue2(dog, eventValue);
         SetDogEventValue2(otherDog, eventValue);
         SetDogPartnerIndex(dog, (s8) otherDogIndex);
@@ -304,7 +304,7 @@ void InitRopeItem(struct ItemObject *item, s32 *heap) {
     item->mPlaceCallback = PlaceRopeItem;
     item->mMoveLevelCallback = UpdateRopeMoveLevel;
     item->mGripThickness = 0x19a;
-    item->mStatus.mReactionOverride = 2;
+    item->mStatus.mReactionOverride = DOG_ITEM_REACTION_LIKE;
     item->mWork = HeapAlloc(heap, 0x124);
     points = item->mWork;
     for (point = 0; point < 0xb; points++) {

@@ -133,7 +133,7 @@ void EnterDogAgilityHurdleShortLeap(struct DogObject *dog) {
         z = dog->mMoveTargetPos.z;
         dog->mMoveTargetPos.z = z + (z - dog->mPos.z) * 0xa;
     }
-    dog->mCollisionMask &= ~4;
+    dog->mCollisionMask &= ~DOG_COLLIDE_SPHERES;
 }
 
 void EnterDogAgilityHurdleMidLeap(struct DogObject *dog) {
@@ -153,7 +153,7 @@ void EnterDogAgilityHurdleMidLeap(struct DogObject *dog) {
         z = dog->mMoveTargetPos.z;
         dog->mMoveTargetPos.z = z + (z - dog->mPos.z) * 0xa;
     }
-    dog->mCollisionMask &= ~4;
+    dog->mCollisionMask &= ~DOG_COLLIDE_SPHERES;
 }
 
 void EnterDogAgilityHurdleLongLeap(struct DogObject *dog) {
@@ -173,5 +173,5 @@ void EnterDogAgilityHurdleLongLeap(struct DogObject *dog) {
         z = dog->mMoveTargetPos.z;
         dog->mMoveTargetPos.z = z + (z - dog->mPos.z) * 0xa;
     }
-    dog->mCollisionMask &= ~4;
+    dog->mCollisionMask &= ~DOG_COLLIDE_SPHERES;
 }

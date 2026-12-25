@@ -371,7 +371,7 @@ s32 PickAgilityLeapState(void *dog) {
 }
 
 void UpdateDogAgilityReady(struct DogObject *dog) {
-    if (dog->mAction != 9) {
+    if (dog->mAction != DOG_ACTION_AGILITY_CALL) {
         return;
     }
     SetAgilityDogDoneOrRunState(dog);
@@ -492,7 +492,7 @@ void UpdateAgilityDogRun(struct DogObject *dog) {
 
     bestDistance = 0;
     prevTarget = dog->mTargetId;
-    dog->mTargetId = -1;
+    dog->mTargetId = DOG_TARGET_NONE;
     PickAgilityDogObstacle(dog, &bestDistance, TRUE, TRUE);
     touchPos = &gDogManager->mTouchPos;
     if (touchPos != NULL &&
@@ -503,7 +503,7 @@ void UpdateAgilityDogRun(struct DogObject *dog) {
         }
         dog->mLookTargetPos = *touchPos;
     }
-    if (dog->mTargetId == -1) {
+    if (dog->mTargetId == DOG_TARGET_NONE) {
         SetDogTarget(dog, prevTarget);
     }
     obstacle = GetDogTargetGroup9Entry(dog);
@@ -524,7 +524,7 @@ void UpdateAgilityDogRun(struct DogObject *dog) {
         BlendAgilityDogTargetWithSpot(dog);
     }
     SetDogFaceTargetAhead(dog);
-    UpdateDogWalkToTarget(dog, 0x310);
+    UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_POINTS);
     SetDogBaseAnimByScoreRow3(dog, score);
     if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) == 0) {
         dog->mStep++;
@@ -895,7 +895,7 @@ void UpdateAgilityDogAtStart(struct DogObject *dog, s32 skillIndex, s32 nextStat
             case 0:
                 dog->mMoveTargetPos = *point;
                 SetDogFaceTargetAhead(dog);
-                UpdateDogWalkToTarget(dog, 0x100);
+                UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN);
                 if (dog->mTurnKind == DOG_TURN_NONE) {
                     SetAgilityDogWaitAnim(dog);
                 }
@@ -950,7 +950,7 @@ void UpdateAgilityDogAtStart(struct DogObject *dog, s32 skillIndex, s32 nextStat
             case 1:
                 dog->mMoveTargetPos = gDogManager->mTouchPos;
                 SetDogFaceTargetAhead(dog);
-                UpdateDogWalkToTarget(dog, 0x310);
+                UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_POINTS);
                 if (isTouched) {
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x11);
                     SetDogWalkMotion(dog);
@@ -967,7 +967,7 @@ void UpdateAgilityDogAtStart(struct DogObject *dog, s32 skillIndex, s32 nextStat
             case 2:
                 dog->mMoveTargetPos = *point;
                 SetDogFaceTargetAhead(dog);
-                UpdateDogWalkToTarget(dog, 0x100);
+                UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN);
                 bodySize = GetDogBodySize(dog);
                 AddDogFrontVelocityBetweenFrames(dog, 9, 0x11, MulFixedRoundedWide_inline(bodySize, -0x276));
                 if (!IsDogAnimAtEnd(dog)) {
@@ -1064,10 +1064,10 @@ void UpdateDogAgilityHurdleApproach(struct DogObject *dog) {
             goalDistance = MeasureSquaredFloorDistance(&dog->mMoveTargetPos, &dog->mPos);
             dog->mMoveTargetPos = gDogManager->mTouchPos;
             SetDogFaceTargetAhead(dog);
-            UpdateDogWalkToTarget(dog, 0x310);
+            UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_POINTS);
         } else {
             SetDogFaceTargetAhead(dog);
-            goalDistance = UpdateDogWalkToTarget(dog, 0x310);
+            goalDistance = UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_POINTS);
         }
         SetDogBaseAnimByScoreRow3(dog, GetDogAgilitySkill(dog, AGILITY_SKILL_HURDLE));
         distance = MeasureSquaredFloorDistance(&obstacle->mPos, &dog->mPos);
@@ -1154,7 +1154,7 @@ void UpdateAgilityDogLeap(struct DogObject *dog) {
             dog->mMoveTargetPos.z = goalZ + MUL_FIXED12_ROUNDED(deltaZ, 0x100);
         }
         SetDogFaceTargetAhead(dog);
-        UpdateDogWalkToTarget(dog, 0x300);
+        UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD);
         reversed = obstacle->mIsReversed;
         VEC_Subtract(&dog->mPos, &dog->mPosChange, &prevPos);
         sinTable = FX_SinCosTable_;
@@ -1259,7 +1259,7 @@ void UpdateAgilityDogLeap(struct DogObject *dog) {
         return;
     }
     FinishAgilityDogObstacle(dog, obstacle, FALSE, FALSE);
-    dog->mCollisionMask |= 4;
+    dog->mCollisionMask |= DOG_COLLIDE_SPHERES;
     SetAgilityDogDoneOrRunState(dog);
 }
 
@@ -1360,10 +1360,10 @@ void UpdateDogAgilityTunnelApproach(struct DogObject *dog) {
             distance = MeasureSquaredFloorDistance(&dog->mMoveTargetPos, &dog->mPos);
             dog->mMoveTargetPos = gDogManager->mTouchPos;
             SetDogFaceTargetAhead(dog);
-            UpdateDogWalkToTarget(dog, 0x310);
+            UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_POINTS);
         } else {
             SetDogFaceTargetAhead(dog);
-            distance = UpdateDogWalkToTarget(dog, 0x310);
+            distance = UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_POINTS);
         }
         SetDogBaseAnimByScoreRow3(dog, GetDogAgilitySkill(dog, AGILITY_SKILL_TUNNEL));
     }
@@ -1409,7 +1409,8 @@ static inline s32 MoveAgilityDogToTunnelPoint(void *dog) {
     s32 bodySize;
 
     bodySize = GetDogBodySize(dog);
-    if (AccelerateDogToTarget(dog, 0x100, GetDogScoreLevelRow3(dog, GetDogAgilitySkill(dog, AGILITY_SKILL_TUNNEL))) <
+    if (AccelerateDogToTarget(dog, DOG_WALK_EASE_TURN,
+                              GetDogScoreLevelRow3(dog, GetDogAgilitySkill(dog, AGILITY_SKILL_TUNNEL))) <
         MUL_FIXED12_ROUNDED(bodySize, 0x1000)) {
         return 1;
     }
@@ -1606,7 +1607,7 @@ void UpdateDogAgilityTunnelInside(struct DogObject *dog) {
         return;
     }
     FinishAgilityDogObstacle(dog, obstacle, FALSE, FALSE);
-    dog->mCollisionMask |= 1;
+    dog->mCollisionMask |= DOG_COLLIDE_BOXES;
     SetAgilityDogDoneOrRunState(dog);
 }
 
@@ -1663,10 +1664,10 @@ void UpdateDogAgilitySeesawApproach(struct DogObject *dog) {
                 distance = MeasureSquaredFloorDistance(&dog->mMoveTargetPos, &dog->mPos);
                 dog->mMoveTargetPos = gDogManager->mTouchPos;
                 SetDogFaceTargetAhead(dog);
-                UpdateDogWalkToTarget(dog, 0x310);
+                UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_POINTS);
             } else {
                 SetDogFaceTargetAhead(dog);
-                distance = UpdateDogWalkToTarget(dog, 0x310);
+                distance = UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_POINTS);
             }
             SetDogBaseAnimByScoreRow3(dog, GetDogAgilitySkill(dog, AGILITY_SKILL_SEESAW));
         }

@@ -151,9 +151,9 @@ struct View3d *CreateWinkViewerView3d(NNSFndHeapHandle heap) {
     emptyRes = FindOrAddModelRes(heap, NULL);
     fieldRes = FindOrAddModelRes(heap, LoadFieldModel(heap, 0));
     LoadDogKeepArchive(heap);
-    gWinkViewer->mWaitAnm = LoadDogAnm(heap, 0);
-    gWinkViewer->mWalkAnm = LoadDogAnm(heap, 4);
-    gWinkViewer->mSitAnm = LoadDogAnm(heap, 0x7b);
+    gWinkViewer->mWaitAnm = LoadDogAnm(heap, DOG_ANM_FILE_WAIT_A);
+    gWinkViewer->mWalkAnm = LoadDogAnm(heap, DOG_ANM_FILE_WALK_A);
+    gWinkViewer->mSitAnm = LoadDogAnm(heap, DOG_ANM_FILE_SIT_A);
     SetupModelResList();
     InitView3dParams(&view3dParams);
     view3dParams.mCameraCallback = (struct ObjectNode * (*) ()) CreateWinkViewerCamera;

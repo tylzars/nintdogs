@@ -164,7 +164,7 @@ void UpdateDogAgilitySeesawCross(struct DogObject *dog) {
         switch (step) {
             case 0:
                 dogSize = GetDogBodySize(dog);
-                distance = AccelerateDogToTarget(dog, 0x100, pace);
+                distance = AccelerateDogToTarget(dog, DOG_WALK_EASE_TURN, pace);
                 reachedPoint = distance < MUL_FIXED12_ROUNDED(dogSize, 0x4000) ? TRUE : FALSE;
                 if (stamina < 0x3e8) {
                     dog->mLookMode = DOG_LOOK_AT_POINT;
@@ -253,7 +253,7 @@ void UpdateDogAgilitySeesawCross(struct DogObject *dog) {
             case 4:
                 dog->mMoveTargetPos = gDogManager->mTouchPos;
                 SetDogFaceTargetAhead(dog);
-                UpdateDogWalkToTarget(dog, 0x310);
+                UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_POINTS);
                 if (isTouchAcross) {
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0);
                     SetDogTurnMotion(dog);
@@ -279,7 +279,7 @@ void UpdateDogAgilitySeesawCross(struct DogObject *dog) {
                         }
                         break;
                 }
-                UpdateDogWalkToTarget(dog, 0x100);
+                UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN);
                 if (IsDogAnimAtEnd(dog)) {
                     pick = PickRandomBelow_inline(8);
                     switch (pick) {
@@ -368,7 +368,7 @@ void UpdateDogAgilitySeesawCross(struct DogObject *dog) {
                     FX_SinCosTable_[(placement->mRotY >> 4 << 1) + 1] * 0x1e + dog->mMoveTargetPos.x;
                 dog->mMoveTargetPos.z = -FX_SinCosTable_[placement->mRotY >> 4 << 1] * 0x1e + dog->mMoveTargetPos.z;
                 SetDogFaceTargetAhead(dog);
-                UpdateDogWalkToTarget(dog, 0x310);
+                UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_POINTS);
                 break;
             case 8:
                 dog->mMoveTargetPos = placement->mPos;
@@ -376,7 +376,7 @@ void UpdateDogAgilitySeesawCross(struct DogObject *dog) {
                     FX_SinCosTable_[(placement->mRotY >> 4 << 1) + 1] * -0x1e + dog->mMoveTargetPos.x;
                 dog->mMoveTargetPos.z = -FX_SinCosTable_[placement->mRotY >> 4 << 1] * -0x1e + dog->mMoveTargetPos.z;
                 SetDogFaceTargetAhead(dog);
-                UpdateDogWalkToTarget(dog, 0x310);
+                UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_POINTS);
                 break;
         }
         if (reachedPoint) {
@@ -438,7 +438,7 @@ void UpdateDogAgilitySeesawCross(struct DogObject *dog) {
     }
     FinishAgilityDogObstacle(dog, obstacle, FALSE, FALSE);
     dogFlags = &dog->mCollisionMask;
-    *dogFlags = dog->mCollisionMask | 1;
-    *dogFlags = dog->mCollisionMask & ~8;
+    *dogFlags = dog->mCollisionMask | DOG_COLLIDE_BOXES;
+    *dogFlags = dog->mCollisionMask & ~DOG_COLLIDE_SEESAWS;
     SetAgilityDogDoneOrRunState(dog);
 }

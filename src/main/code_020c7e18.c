@@ -83,7 +83,7 @@ struct DogLoader *CreateDogLoader(void *heap, s32 *modelHeap, s32 objectSize, s3
     struct DogAnmSlot *slot;
 
     loader = HeapAlloc(heap, 0x108);
-    loader->mState = 0;
+    loader->mState = DOG_LOADER_STATE_IDLE;
     loader->mUploadFlags = 0;
     InitFile(&loader->mArcFile);
     InitGroupNode(&loader->mNode);
@@ -95,7 +95,7 @@ struct DogLoader *CreateDogLoader(void *heap, s32 *modelHeap, s32 objectSize, s3
     }
     loader->mModelCallback = NULL;
     loader->mDogIndex = dogIndex;
-    loader->mBreed = 0xffff;
+    loader->mBreed = DOG_BREED_NONE;
     loader->mObjectSize = objectSize;
     loader->mArchive = NULL;
     loader->mCellLayout = NULL;
@@ -152,7 +152,7 @@ BOOL LoadDogArcAndWait(struct DogLoader *loader, s32 breed, s32 variant) {
             UpdateDogLoader(loader);
             OS_WaitIrq(1, 1);
             UploadDogModelTex(loader);
-        } while (loader->mState != 4);
+        } while (loader->mState != DOG_LOADER_STATE_READY);
     }
     return started;
 }
@@ -161,9 +161,9 @@ BOOL RequestDogModelRelease(struct DogLoader *loader) {
     BOOL requested;
 
     requested = FALSE;
-    if (loader->mState == 4) {
+    if (loader->mState == DOG_LOADER_STATE_READY) {
         requested = TRUE;
-        loader->mState = 5;
+        loader->mState = DOG_LOADER_STATE_RELEASE;
     }
     return requested;
 }
@@ -196,7 +196,7 @@ s32 FinishDogArcLoad(struct DogLoader *loader) {
     loader->mArchive = NULL;
     loader->mUnk_b4 = 0;
     loader->mUnk_bc = 0;
-    loader->mState = 3;
+    loader->mState = DOG_LOADER_STATE_CREATE;
     flags = loader->mUploadFlags | 1;
     loader->mUploadFlags = flags;
     return flags;

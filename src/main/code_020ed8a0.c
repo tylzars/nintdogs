@@ -180,7 +180,7 @@ void UpdateConsoleTouchEnabled(void) {
         gate2 = FALSE;
         sceneId = gConsole->mScene;
         if (sceneId == 3 || sceneId == 4 || sceneId == 0xa) {
-            gate2 = GetTrickLessonResult() != 0;
+            gate2 = GetTrickLessonResult() != TRICK_LESSON_RESULT_NONE;
         }
         mainBlocked = GetTrickDogIndex() >= 0;
         gate3 = IsBringingDogAway();

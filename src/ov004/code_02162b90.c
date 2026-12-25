@@ -246,7 +246,7 @@ void UpdateDogWalkPulledDownLeft(struct DogObject *dog) {
     offset = dog->mEventVector;
     SetDogMoveTargetToPos(dog);
     VEC_Add(&dog->mPos, &offset, &dog->mFaceTargetPos);
-    UpdateDogWalkToTarget(dog, 0x300);
+    UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD);
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
@@ -267,7 +267,7 @@ void UpdateDogWalkPulledDownRight(struct DogObject *dog) {
     offset = dog->mEventVector;
     SetDogMoveTargetToPos(dog);
     VEC_Add(&dog->mPos, &offset, &dog->mFaceTargetPos);
-    UpdateDogWalkToTarget(dog, 0x300);
+    UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD);
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }

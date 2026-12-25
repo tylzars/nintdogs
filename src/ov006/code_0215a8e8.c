@@ -88,7 +88,7 @@ void UpdateDogAgilityBarBWeave(struct DogObject *dog) {
                 dog->mMoveTargetPos = point->mPos;
                 dog->mFaceTargetPos = nextPoint->mPos;
                 speed = GetDogBodySize(dog);
-                if (AccelerateDogToTarget(dog, 0x100,
+                if (AccelerateDogToTarget(dog, DOG_WALK_EASE_TURN,
                                           GetDogScoreLevelRow2(dog, GetDogAgilitySkill(dog, AGILITY_SKILL_BAR_B))) <
                     MulFixedRounded_inline(speed, 0x1000)) {
                     dog->mStep++;

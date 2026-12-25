@@ -116,7 +116,7 @@ BOOL UpdateDogSideHold(struct DogObject *dog, s32 pose, s32 side) {
     GetTouchPointFacingCamera(gDogFieldControl, &dog->mFaceTargetPos, &point);
     SetDogMoveTargetToPos(dog);
     if (pose <= 4) {
-        UpdateDogWalkToTarget(dog, 0x300);
+        UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD);
     }
     AddDogStat(dog, 5, 0xa);
     UpdateDogTapCameraReset(dog, TRUE);
@@ -139,7 +139,7 @@ BOOL UpdateDogSideHold(struct DogObject *dog, s32 pose, s32 side) {
         }
     }
     UpdateDogFaceAndLook(dog);
-    dog->mCursorKind = TRUE;
+    dog->mCursorKind = DOG_CURSOR_TOUCH;
     TryStartDogCondition2State(dog, pose);
     isHeld = FALSE;
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
@@ -200,10 +200,10 @@ void UpdateDogPawHeldStandA(struct DogObject *dog, s32 side) {
                 return;
             }
             if (side == 0) {
-                SetSettledDogTrickCandidate(dog, 0x11, 1);
+                SetSettledDogTrickCandidate(dog, DOG_TRICK_STAND_OTE, 1);
                 return;
             }
-            SetSettledDogTrickCandidate(dog, 0x11, 2);
+            SetSettledDogTrickCandidate(dog, DOG_TRICK_STAND_OTE, 2);
             return;
         }
         if (dog->mNextAnimIds[0] == DOG_ANIM_STAND_B) {

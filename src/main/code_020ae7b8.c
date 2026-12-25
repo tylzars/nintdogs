@@ -57,7 +57,7 @@ void HitDogsWithRope(struct ItemObject *item) {
                     dogVelocity.z >>= 2;
                     VEC_Add(pointVelocityAgain, &dogVelocity, &dogVelocity);
                     if (VEC_Mag(&dogVelocity) > gRopeMinSpeed) {
-                        RequestDogEvent(dog, 0x21);
+                        RequestDogEvent(dog, DOG_EVENT_ROPE_HIT);
                         SetDogEventVelocity(dog, &dogVelocity);
                         rope->mDogHit[dogIndex] = TRUE;
                     }
@@ -91,7 +91,7 @@ void SignalRopeSweep(struct ItemObject *item) {
         for (dogIndex = 0; dogIndex < 3; dogIndex++) {
             dog = GetDogObject(dogIndex);
             if (dogIndex != item->mStatus.mHolderIndex && dog != NULL) {
-                RequestDogEvent(dog, 0x20);
+                RequestDogEvent(dog, DOG_EVENT_ROPE_SWEEP);
                 rope->mDogPassed[dogIndex] = FALSE;
                 rope->mDogHit[dogIndex] = FALSE;
             }

@@ -139,7 +139,7 @@ void RequestDogSoundReaction(struct DogObject *dog) {
     if (!CanDogsReactToSound_inline()) {
         return;
     }
-    RequestDogActionIfFree(dog, 0x4b, 1);
+    RequestDogActionIfFree(dog, DOG_ACTION_GO_TO_ITEM, 1);
 }
 
 void RaiseAllDogsStat(s32 statIndex) {
@@ -149,10 +149,10 @@ void RaiseAllDogsStat(s32 statIndex) {
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
         dog = GetDogObject(dogIndex);
         if (dog != NULL) {
-            if (statIndex == 2) {
+            if (statIndex == DOG_STAT_SLEEPINESS) {
                 AddDogStat(dog, statIndex, 0x12c);
             } else if (statIndex == 5) {
-                SetDogStat(dog, statIndex, 0x2710);
+                SetDogStat(dog, statIndex, DOG_STAT_MAX);
             }
         }
     }

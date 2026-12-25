@@ -36,7 +36,7 @@ void SetDogCameraSelectedDog(struct DogCamera *camera, s32 dogIndex) {
     if (dog == NULL) {
         return;
     }
-    if (GetDogCameraSkipBit(dog) != 0) {
+    if (GetDogCameraSkipBit(dog) != DOG_FLAG_NONE) {
         return;
     }
     camera->mIsHeld = FALSE;

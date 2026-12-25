@@ -356,7 +356,7 @@ void UpdateWalkMeetFieldState(struct FieldControl *control) {
         case 1:
             step = control->mWalkMeetStep;
             switch (step) {
-                case 0:
+                case WALK_MEET_STEP_START:
                     if (!gMessageWindow->mIsClosed) {
                         return;
                     }
@@ -375,30 +375,30 @@ void UpdateWalkMeetFieldState(struct FieldControl *control) {
                             OpenMessageWindow(2, 0xd4b, NULL, GetWalkMeetMessageInsert, NULL);
                             break;
                     }
-                    control->mWalkMeetStep = 1;
+                    control->mWalkMeetStep = WALK_MEET_STEP_TALK;
                     control->mStateFrames = 0;
                     record = gWalkData->mNpcRecordIndices[0];
                     PickNpcMessage(&message, record, GetDogObject(gFieldSetup->mDogIndex));
                     OpenMessageWindow(7, message.mMessageId, message.mVariant, GetNpcMessageTagText, FALSE);
                     return;
-                case 1:
+                case WALK_MEET_STEP_TALK:
                     if (!gMessageWindow->mIsClosed) {
                         return;
                     }
-                    control->mWalkMeetStep = 2;
+                    control->mWalkMeetStep = WALK_MEET_STEP_SHOW_BACK;
                     control->mStateFrames = 0;
                     fieldControl = gFieldControl;
                     fieldControl->mFlags |= 1;
                     inputControl = gFieldControl;
                     inputControl->mFlags |= 2;
                     return;
-                case 2:
-                    control->mWalkMeetStep = 3;
+                case WALK_MEET_STEP_SHOW_BACK:
+                    control->mWalkMeetStep = WALK_MEET_STEP_WAIT_END;
                     control->mStateFrames = 0;
                     gConsole->mKeep.mBackButtonBlocked = FALSE;
                     StartKeepBackSlideIn();
                     return;
-                case 3:
+                case WALK_MEET_STEP_WAIT_END:
                     finished = FALSE;
                     keepPress = gConsole->mKeepPressDone;
                     if (!IsDogMeetResultOpen() && control->mMeetResult == 3) {
@@ -426,7 +426,7 @@ void UpdateWalkMeetFieldState(struct FieldControl *control) {
                     if (!finished) {
                         return;
                     }
-                    control->mWalkMeetStep = 4;
+                    control->mWalkMeetStep = WALK_MEET_STEP_RESULT;
                     control->mStateFrames = 0;
                     if (control->mMeetResult == 3) {
                         control->mMeetResult = CloseDogMeetResult();
@@ -461,7 +461,7 @@ void UpdateWalkMeetFieldState(struct FieldControl *control) {
                             return;
                     }
                     break;
-                case 4:
+                case WALK_MEET_STEP_RESULT:
                     if (gMessageWindow->mIsClosed) {
                         control->mStep = 2;
                         control->mStateFrames = 0;

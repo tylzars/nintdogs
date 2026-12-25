@@ -743,7 +743,7 @@ s32 RunDiscDogCompe(void) {
     struct CompeFieldArgs compe;
 
     picked = -1;
-    SetupDogSelectField(&select, 1);
+    SetupDogSelectField(&select, DOG_SELECT_PURPOSE_DISC_DOG);
     InitHeapCall(&task, RunField);
     RunHeapCall(&task, &select);
     dog = select.mDogIndex;
@@ -770,7 +770,7 @@ s32 RunAgilityCompe(void) {
     struct CompeFieldArgs compe;
 
     picked = -1;
-    SetupDogSelectField(&select, 2);
+    SetupDogSelectField(&select, DOG_SELECT_PURPOSE_AGILITY);
     InitHeapCall(&task, RunField);
     RunHeapCall(&task, &select);
     dog = select.mDogIndex;
@@ -797,7 +797,7 @@ s32 RunDogShow(void) {
     struct CompeFieldArgs compe;
 
     picked = -1;
-    SetupDogSelectField(&select, 3);
+    SetupDogSelectField(&select, DOG_SELECT_PURPOSE_DOG_SHOW);
     InitHeapCall(&task, RunField);
     RunHeapCall(&task, &select);
     dog = select.mDogIndex;
@@ -882,7 +882,7 @@ void RunGameLoop(void) {
                 result.mIsActivityDone = TRUE;
                 break;
             case 0xd: {
-                SetupDogSelectField(&walkSelect, 6);
+                SetupDogSelectField(&walkSelect, DOG_SELECT_PURPOSE_WALK);
                 InitHeapCall(&task, RunField);
                 RunHeapCall(&task, &walkSelect);
                 result.mDogIndex = -1;
@@ -906,7 +906,7 @@ void RunGameLoop(void) {
                 bathArg = homeArgs.mItemId;
                 bathDog = -1;
                 bathStat = 0;
-                SetupDogSelectField(&bathSelect, 4);
+                SetupDogSelectField(&bathSelect, DOG_SELECT_PURPOSE_BATH);
                 InitHeapCall(&bathTask, RunField);
                 RunHeapCall(&bathTask, &bathSelect);
                 if (bathSelect.mDogIndex >= 0) {
@@ -927,7 +927,7 @@ void RunGameLoop(void) {
                 brushArg = homeArgs.mItemId;
                 brushDog = -1;
                 brushStat = 0;
-                SetupDogSelectField(&brushSelect, 5);
+                SetupDogSelectField(&brushSelect, DOG_SELECT_PURPOSE_BRUSHING);
                 InitHeapCall(&brushTask, RunField);
                 RunHeapCall(&brushTask, &brushSelect);
                 if (brushSelect.mDogIndex >= 0) {
@@ -961,7 +961,7 @@ void RunGameLoop(void) {
 
                 netDog = -1;
                 netPlayed = FALSE;
-                SetupDogSelectField(&netSelect, 7);
+                SetupDogSelectField(&netSelect, DOG_SELECT_PURPOSE_NET_PLAY);
                 InitHeapCall(&netTask, RunField);
                 RunHeapCall(&netTask, &netSelect);
                 if (netSelect.mDogIndex >= 0) {

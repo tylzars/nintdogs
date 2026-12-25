@@ -4,6 +4,14 @@
 #include "main/code_020ca670.h"
 #include "main/data_021314d4.h"
 
+#define DOG_SELECT_PURPOSE_DISC_DOG 1
+#define DOG_SELECT_PURPOSE_AGILITY 2
+#define DOG_SELECT_PURPOSE_DOG_SHOW 3
+#define DOG_SELECT_PURPOSE_BATH 4
+#define DOG_SELECT_PURPOSE_BRUSHING 5
+#define DOG_SELECT_PURPOSE_WALK 6
+#define DOG_SELECT_PURPOSE_NET_PLAY 7
+
 struct NetPartnerData;
 struct GroupNode;
 

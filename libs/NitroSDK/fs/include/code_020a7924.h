@@ -5,6 +5,11 @@
 #include "code_02089c24.h"
 #include "code_0200658c.h"
 
+#define DOG_ITEM_REACTION_DISLIKE 0
+#define DOG_ITEM_REACTION_NEUTRAL 1
+#define DOG_ITEM_REACTION_LIKE 2
+#define DOG_ITEM_REACTION_NONE 0xff
+
 struct Motion {
     /* 00 */ Vec3 mVelocity;
     /* 0c */ Vec3 mPos;

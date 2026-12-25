@@ -160,11 +160,11 @@ s32 GetDogSelectRefusal(s32 dogSlot) {
                 discClock = gClockAndTouch;
                 if (IsContestLimitReached(save, &discClock->mDate, &discClock->mTime)) {
                     refusal = 2;
-                } else if (GetDogStat(dog, 3) == 0x2710) {
+                } else if (GetDogStat(dog, DOG_STAT_HUNGER) == 0x2710) {
                     refusal = 4;
-                } else if (GetDogStat(dog, 4) == 0x2710) {
+                } else if (GetDogStat(dog, DOG_STAT_THIRST) == 0x2710) {
                     refusal = 5;
-                } else if (GetDogStat(dog, 7) == 0) {
+                } else if (GetDogStat(dog, DOG_STAT_CLEANLINESS) == 0) {
                     refusal = 6;
                 }
             }
@@ -176,11 +176,11 @@ s32 GetDogSelectRefusal(s32 dogSlot) {
                 showClock = gClockAndTouch;
                 if (IsContestLimitReached(save, &showClock->mDate, &showClock->mTime)) {
                     refusal = 2;
-                } else if (GetDogStat(dog, 3) == 0x2710) {
+                } else if (GetDogStat(dog, DOG_STAT_HUNGER) == 0x2710) {
                     refusal = 4;
-                } else if (GetDogStat(dog, 4) == 0x2710) {
+                } else if (GetDogStat(dog, DOG_STAT_THIRST) == 0x2710) {
                     refusal = 5;
-                } else if (GetDogStat(dog, 7) == 0) {
+                } else if (GetDogStat(dog, DOG_STAT_CLEANLINESS) == 0) {
                     refusal = 6;
                 }
             }
@@ -194,11 +194,11 @@ s32 GetDogSelectRefusal(s32 dogSlot) {
                     refusal = 2;
                 } else if (save->mAgilityClass <= 0) {
                     refusal = 3;
-                } else if (GetDogStat(dog, 3) == 0x2710) {
+                } else if (GetDogStat(dog, DOG_STAT_HUNGER) == 0x2710) {
                     refusal = 4;
-                } else if (GetDogStat(dog, 4) == 0x2710) {
+                } else if (GetDogStat(dog, DOG_STAT_THIRST) == 0x2710) {
                     refusal = 5;
-                } else if (GetDogStat(dog, 7) == 0) {
+                } else if (GetDogStat(dog, DOG_STAT_CLEANLINESS) == 0) {
                     refusal = 6;
                 }
             }
@@ -383,10 +383,10 @@ void UpdateDogSelectTask(struct FieldModeWork *task) {
         default:
             return;
         case 0:
-            task->mState = 0x400;
+            task->mState = DOG_SELECT_WORK_RUNNING;
             task->mStateFrames = 0;
             return;
-        case 0x400:
+        case DOG_SELECT_WORK_RUNNING:
             SetDogSelectTaskResult(task);
             return;
     }

@@ -18,13 +18,13 @@ void EnterDogLessonNotYetBellyUpRight(struct DogObject *dog) {
     posPtr = &emitterPos;
     emitterPos.mPos.y += MUL_FIXED12_ROUNDED_S64(dogScale, 0x1ccd);
     dog->mEventVector = posPtr->mPos;
-    CreateDogSizedEmitter(dog, 0x4f, 0, posPtr, 1);
-    CreateDogSizedEmitter(dog, 0x49, 0, &emitterPos, 1);
-    CreateDogSizedEmitter(dog, 0x4a, 0, &emitterPos, 1);
-    CreateDogSizedEmitter(dog, 0x4b, 0, &emitterPos, 1);
-    CreateDogSizedEmitter(dog, 0x4c, 0, &emitterPos, 1);
-    CreateDogSizedEmitter(dog, 0x4d, 0, &emitterPos, 1);
-    CreateDogSizedEmitter(dog, 0x4e, 0, &emitterPos, 1);
+    CreateDogSizedEmitter(dog, 0x4f, DOG_EMITTER_ANCHOR_WORLD, posPtr, 1);
+    CreateDogSizedEmitter(dog, 0x49, DOG_EMITTER_ANCHOR_WORLD, &emitterPos, 1);
+    CreateDogSizedEmitter(dog, 0x4a, DOG_EMITTER_ANCHOR_WORLD, &emitterPos, 1);
+    CreateDogSizedEmitter(dog, 0x4b, DOG_EMITTER_ANCHOR_WORLD, &emitterPos, 1);
+    CreateDogSizedEmitter(dog, 0x4c, DOG_EMITTER_ANCHOR_WORLD, &emitterPos, 1);
+    CreateDogSizedEmitter(dog, 0x4d, DOG_EMITTER_ANCHOR_WORLD, &emitterPos, 1);
+    CreateDogSizedEmitter(dog, 0x4e, DOG_EMITTER_ANCHOR_WORLD, &emitterPos, 1);
     ClearDogTrickCandidate(dog);
     PlayCommonSound(COMMON_SOUND_DOG_SIZED_EFFECT);
 }

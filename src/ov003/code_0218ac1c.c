@@ -164,27 +164,27 @@ BOOL PickDogNextState(struct DogObject *dog) {
     }
     if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
         switch (dog->mConditionKind) {
-            case 0:
+            case DOG_CONDITION_NORMAL:
                 return SetDogStateByLookHeight(dog);
-            case 1:
+            case DOG_CONDITION_HAPPY:
                 return SetDogCondition1Or3LookState(dog);
             case 2:
                 SetDogState(dog, DOG_STATE_UP_F);
                 return TRUE;
             case 3:
                 return SetDogCondition1Or3LookState(dog);
-            case 4:
+            case DOG_CONDITION_RECOVERING:
                 SetDogState(dog, DOG_STATE_UP_A_MOUTH_C_WINK);
                 return TRUE;
-            case 5:
+            case DOG_CONDITION_SLEEPY:
                 SetDogState(dog, DOG_STATE_UP_A_MOUTH_B);
                 return TRUE;
         }
     } else {
         switch (dog->mConditionKind) {
-            case 0:
+            case DOG_CONDITION_NORMAL:
                 return PickDogCondition0State(dog);
-            case 1:
+            case DOG_CONDITION_HAPPY:
                 switch (PickRandomBelow_inline(4)) {
                     case 0:
                         SetDogState(dog, DOG_STATE_UP_C);
@@ -206,10 +206,10 @@ BOOL PickDogNextState(struct DogObject *dog) {
                 return TRUE;
             case 3:
                 return PickDogCondition3State(dog);
-            case 4:
+            case DOG_CONDITION_RECOVERING:
                 SetDogState(dog, DOG_STATE_UP_A_MOUTH_C_WINK);
                 return TRUE;
-            case 5:
+            case DOG_CONDITION_SLEEPY:
                 SetDogState(dog, DOG_STATE_UP_A_MOUTH_B);
                 return TRUE;
         }

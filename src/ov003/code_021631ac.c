@@ -135,7 +135,7 @@ void EnterDogIdleCallFar(struct DogObject *dog) {
     AddScaledVec3(offset * 0xfffffe66, &cameraRight, &dog->mPos, &dog->mFaceTargetPos);
     faceTarget = &dog->mFaceTargetPos;
     AddScaledVec3(0xffff0fc4, &cameraBack, faceTarget, faceTarget);
-    SetSettledDogTrickCandidate(dog, 0x24, 2);
+    SetSettledDogTrickCandidate(dog, DOG_TRICK_FRONT_WAIT, 2);
 }
 
 void EnterDogTrickJumpH(struct DogObject *dog) {
@@ -144,7 +144,7 @@ void EnterDogTrickJumpH(struct DogObject *dog) {
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
     AddDogToFrontRow(dog);
-    SetSettledDogTrickCandidate(dog, 0x25, 1);
+    SetSettledDogTrickCandidate(dog, DOG_TRICK_JUMP_G_H, 1);
 }
 
 void EnterDogIdleDig(struct DogObject *dog) {
@@ -152,7 +152,7 @@ void EnterDogIdleDig(struct DogObject *dog) {
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
     AddDogToFrontRow(dog);
-    SetSettledDogTrickCandidate(dog, 0x28, 1);
+    SetSettledDogTrickCandidate(dog, DOG_TRICK_DIG, 1);
 }
 
 void EnterDogTrickJumpG(struct DogObject *dog) {
@@ -161,7 +161,7 @@ void EnterDogTrickJumpG(struct DogObject *dog) {
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
     AddDogToFrontRow(dog);
-    SetSettledDogTrickCandidate(dog, 0x25, 2);
+    SetSettledDogTrickCandidate(dog, DOG_TRICK_JUMP_G_H, 2);
 }
 
 void EnterDogIdleThreaten(struct DogObject *dog) {
@@ -200,5 +200,5 @@ void EnterDogIdleCallNear(struct DogObject *dog) {
     AddScaledVec3(offset * 0x19a, &cameraRight, &dog->mPos, &dog->mFaceTargetPos);
     faceTarget = &dog->mFaceTargetPos;
     AddScaledVec3(0xf03c, &cameraBack, faceTarget, faceTarget);
-    SetSettledDogTrickCandidate(dog, 0x24, 1);
+    SetSettledDogTrickCandidate(dog, DOG_TRICK_FRONT_WAIT, 1);
 }

@@ -170,7 +170,7 @@ BOOL UpdateDogBesideTarget(struct DogObject *dog, s32 *lookHeight, BOOL skipsRan
             distanceSquared = MulFixedRounded_inline(x, x) + MulFixedRounded_inline(z, z);
         }
         SetDogMoveTargetToPos(dog);
-        UpdateDogWalkToTarget(dog, 0x300);
+        UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD);
         switch (dog->mNextAnimIds[1]) {
             case DOG_SUB_ANIM_A_U_BITER:
             case DOG_SUB_ANIM_A_U_BITEL:

@@ -79,7 +79,7 @@ void UpdateDogPoseEarDragState(struct DogObject *dog, s32 pose, s32 pointIndex) 
         }
     }
     UpdateDogFaceAndLook(dog);
-    dog->mCursorKind = 1;
+    dog->mCursorKind = DOG_CURSOR_TOUCH;
     index = (s16) pointIndex;
     cameraDir = gFieldControl->mCamera->mCamera.mForward;
     GetTouchPointFacingCamera(gDogFieldControl, &dog->mEarDragPoints[index], &dog->mTouchPoints[index]);
@@ -213,9 +213,9 @@ void UpdateDogNecomaneLeftStandAStart(struct DogObject *dog) {
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     if (touchedPoint != 0) {
-        dog->mCursorKind = 1;
+        dog->mCursorKind = DOG_CURSOR_TOUCH;
     } else {
-        dog->mCursorKind = 0;
+        dog->mCursorKind = DOG_CURSOR_NONE;
     }
     reacted = SetDogTouchActionState(dog, 1) ? TRUE : TryStartDogTouchState(dog, DOG_POSE_STAND_A, 0x1f, 0) != 0;
     if (reacted) {
@@ -238,9 +238,9 @@ void UpdateDogNecomaneRightStandAStart(struct DogObject *dog) {
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     if (touchedPoint != 0) {
-        dog->mCursorKind = 1;
+        dog->mCursorKind = DOG_CURSOR_TOUCH;
     } else {
-        dog->mCursorKind = 0;
+        dog->mCursorKind = DOG_CURSOR_NONE;
     }
     reacted = SetDogTouchActionState(dog, 1) ? TRUE : TryStartDogTouchState(dog, DOG_POSE_STAND_A, 0x1f, 0) != 0;
     if (reacted) {
@@ -263,9 +263,9 @@ void UpdateDogNecomaneLeftSitStart(struct DogObject *dog) {
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     if (touchedPoint != 0) {
-        dog->mCursorKind = 1;
+        dog->mCursorKind = DOG_CURSOR_TOUCH;
     } else {
-        dog->mCursorKind = 0;
+        dog->mCursorKind = DOG_CURSOR_NONE;
     }
     reacted = SetDogTouchActionState(dog, 3) ? TRUE : TryStartDogTouchState(dog, DOG_POSE_SIT, 0x1f, 0) != 0;
     if (reacted) {
@@ -288,9 +288,9 @@ void UpdateDogNecomaneRightSitStart(struct DogObject *dog) {
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     if (touchedPoint != 0) {
-        dog->mCursorKind = 1;
+        dog->mCursorKind = DOG_CURSOR_TOUCH;
     } else {
-        dog->mCursorKind = 0;
+        dog->mCursorKind = DOG_CURSOR_NONE;
     }
     reacted = SetDogTouchActionState(dog, 3) ? TRUE : TryStartDogTouchState(dog, DOG_POSE_SIT, 0x1f, 0) != 0;
     if (reacted) {
@@ -313,9 +313,9 @@ void UpdateDogNecomaneLeftDownStart(struct DogObject *dog) {
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     if (touchedPoint != 0) {
-        dog->mCursorKind = 1;
+        dog->mCursorKind = DOG_CURSOR_TOUCH;
     } else {
-        dog->mCursorKind = 0;
+        dog->mCursorKind = DOG_CURSOR_NONE;
     }
     reacted = SetDogTouchActionState(dog, 4) ? TRUE : TryStartDogTouchState(dog, DOG_POSE_DOWN, 0x1f, 0) != 0;
     if (reacted) {
@@ -338,9 +338,9 @@ void UpdateDogNecomaneRightDownStart(struct DogObject *dog) {
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     if (touchedPoint != 0) {
-        dog->mCursorKind = 1;
+        dog->mCursorKind = DOG_CURSOR_TOUCH;
     } else {
-        dog->mCursorKind = 0;
+        dog->mCursorKind = DOG_CURSOR_NONE;
     }
     reacted = SetDogTouchActionState(dog, 4) ? TRUE : TryStartDogTouchState(dog, DOG_POSE_DOWN, 0x1f, 0) != 0;
     if (reacted) {
@@ -369,9 +369,9 @@ void UpdateDogNecomaneLeftStandA(struct DogObject *dog) {
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     if (touchedPoint != 0) {
-        dog->mCursorKind = 1;
+        dog->mCursorKind = DOG_CURSOR_TOUCH;
     } else {
-        dog->mCursorKind = 0;
+        dog->mCursorKind = DOG_CURSOR_NONE;
     }
     reacted = SetDogTouchActionState(dog, 1) ? TRUE : TryStartDogTouchState(dog, DOG_POSE_STAND_A, 0x1f, 0) != 0;
     if (reacted) {
@@ -400,9 +400,9 @@ void UpdateDogNecomaneRightStandA(struct DogObject *dog) {
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     if (touchedPoint != 0) {
-        dog->mCursorKind = 1;
+        dog->mCursorKind = DOG_CURSOR_TOUCH;
     } else {
-        dog->mCursorKind = 0;
+        dog->mCursorKind = DOG_CURSOR_NONE;
     }
     reacted = SetDogTouchActionState(dog, 1) ? TRUE : TryStartDogTouchState(dog, DOG_POSE_STAND_A, 0x1f, 0) != 0;
     if (reacted) {

@@ -38,6 +38,22 @@
 #define WALK_TILE_PAIR 8
 #define WALK_TILE_MARK_POINT 9
 
+#define WALK_SPOT_DONE 0
+#define WALK_SPOT_OPEN 1
+#define WALK_SPOT_NONE (-1)
+
+#define WALK_ROUTE_ANSWER_NONE 0
+#define WALK_ROUTE_ANSWER_CONFIRM 1
+#define WALK_ROUTE_ANSWER_REJECT 2
+
+#define WALK_EVENT_QUIT 0
+#define WALK_EVENT_HOME 1
+#define WALK_EVENT_PARK 2
+#define WALK_EVENT_AGILITY 3
+#define WALK_EVENT_SHOP 4
+#define WALK_EVENT_MEET 5
+#define WALK_EVENT_NONE (-1)
+
 static inline u16 InitWalkMap_inline(u32 range) {
     s32 seed = gWalkMap->mRandomSeed * 0x10dcd + 1;
 
@@ -200,7 +216,7 @@ void InitWalkMap(void *heap) {
         gWalkMap->mCellStates[i].mShiftY = 0;
         gWalkMap->mCellStates[i].mPriority = 1;
     }
-    gWalkMap->mEvent = -1;
+    gWalkMap->mEvent = WALK_EVENT_NONE;
     gWalkMap->mIsDrawing = FALSE;
     gWalkMap->mPageCol = 1;
     gWalkMap->mPageRow = 1;
@@ -240,7 +256,7 @@ void InitWalkMap(void *heap) {
     } else {
         ResetWalkRoute();
         gWalkMap->mRoute->mWalkedSteps = 0;
-        gWalkMap->mRoute->mItemBoxStates[4] = -1;
+        gWalkMap->mRoute->mItemBoxStates[4] = WALK_SPOT_NONE;
         gWalkMap->mRoute->mRoadItemStates[8] = -1;
         gWalkMap->mRoute->mMeetIndex = -1;
         gWalkMap->mRoute->mMarkStopIndex = -1;
@@ -347,7 +363,7 @@ void InitWalkSpots(void) {
             used[pick] = 1;
             gWalkMap->mRoute->mItemBoxSpots[i].mX = positions[i][pick][0];
             gWalkMap->mRoute->mItemBoxSpots[i].mY = positions[i][pick][1];
-            gWalkMap->mRoute->mItemBoxStates[i] = 1;
+            gWalkMap->mRoute->mItemBoxStates[i] = WALK_SPOT_OPEN;
         }
         for (k = 0; k < 2; k++) {
             chosen = FALSE;
@@ -370,9 +386,9 @@ void InitWalkSpots(void) {
             gWalkMap->mRoute->mMeetSpots[i].mX = positions[i][pick][0];
             gWalkMap->mRoute->mMeetSpots[i].mY = positions[i][pick][1];
             if (gWalkMeetNpcs[gWalkMap->mRoute->mTimeSlot].mNpcs[i] >= 0) {
-                gWalkMap->mRoute->mMeetStates[i] = 1;
+                gWalkMap->mRoute->mMeetStates[i] = WALK_SPOT_OPEN;
             } else {
-                gWalkMap->mRoute->mMeetStates[i] = -1;
+                gWalkMap->mRoute->mMeetStates[i] = WALK_SPOT_NONE;
             }
         }
     }
@@ -1347,7 +1363,7 @@ void PickWalkRandomStops(void) {
     stops = 0;
     chosen = 0;
     tries = 0;
-    stat = GetDogStat(dog, 3);
+    stat = GetDogStat(dog, DOG_STAT_HUNGER);
     for (slot = 0; slot < 3; slot++) {
         gWalkMap->mRoute->mRandomStops[slot] = -1;
     }
@@ -1738,7 +1754,7 @@ void UpdateWalkRouteDraw(void) {
             i = 1;
         }
     }
-    if (gWalkMap->mEvent == 0) {
+    if (gWalkMap->mEvent == WALK_EVENT_QUIT) {
         if (gWalkMap->mQuitButtonTimer == 0) {
             gWalkMap->mIsEventReady = TRUE;
         }
@@ -1757,7 +1773,7 @@ void UpdateWalkRouteDraw(void) {
         return;
     }
     if ((touch->mFlags & TOUCH_STATE_PRESSED) && button == 1) {
-        gWalkMap->mEvent = 0;
+        gWalkMap->mEvent = WALK_EVENT_QUIT;
         gWalkMap->mQuitButtonTimer = 20;
         PlayCommonSound(COMMON_SOUND_KEEP_BACK);
         return;
@@ -1935,7 +1951,7 @@ void UpdateWalkRouteDraw(void) {
     if (route->mStepCount > 1 && route->mTileX == gWalkMap->mStartX && route->mTileY == gWalkMap->mStartY) {
         gWalkMap->mIsConfirmScrolling = FALSE;
         gWalkMap->mState = WALK_MAP_STATE_CONFIRM;
-        gWalkMap->mAnswer = 0;
+        gWalkMap->mAnswer = WALK_ROUTE_ANSWER_NONE;
         return;
     }
 }
@@ -1982,7 +1998,7 @@ void UpdateWalkMapPageScroll(void) {
     if (route->mStepCount > 0 && route->mTileX == map5->mStartX && route->mTileY == map5->mStartY) {
         map5->mIsConfirmScrolling = FALSE;
         gWalkMap->mState = WALK_MAP_STATE_CONFIRM;
-        gWalkMap->mAnswer = 0;
+        gWalkMap->mAnswer = WALK_ROUTE_ANSWER_NONE;
         return;
     }
     map5->mState = WALK_MAP_STATE_DRAW;
@@ -2017,11 +2033,11 @@ static inline BOOL UpdateWalkAlongRoute_inline5(s32 frames) {
 }
 
 void UpdateWalkRouteConfirm(void) {
-    if (gWalkMap->mAnswer == 1) {
+    if (gWalkMap->mAnswer == WALK_ROUTE_ANSWER_CONFIRM) {
         struct DogObject *dog;
         s32 band;
 
-        gWalkMap->mEvent = -1;
+        gWalkMap->mEvent = WALK_EVENT_NONE;
         gWalkMap->mWalkerX = (s16) ((gWalkMap->mRoute->mTileX << 3) - gWalkMap->mRoute->mScrollX);
         gWalkMap->mWalkerY = (s16) ((gWalkMap->mRoute->mTileY << 3) - gWalkMap->mRoute->mScrollY);
         gWalkMap->mPageCol = 1;
@@ -2041,7 +2057,7 @@ void UpdateWalkRouteConfirm(void) {
             struct WalkMarkRanges altRanges = gWalkMarkRangesAlt;
             struct WalkMarkRanges ranges = gWalkMarkRanges;
 
-            band = GetDogStat(dog, 4) / 300;
+            band = GetDogStat(dog, DOG_STAT_THIRST) / 300;
             if (band > 5) {
                 band = 5;
             }
@@ -2060,7 +2076,7 @@ void UpdateWalkRouteConfirm(void) {
         SetMusicMode(MUSIC_MODE_WALK);
         return;
     }
-    if (gWalkMap->mAnswer == 2) {
+    if (gWalkMap->mAnswer == WALK_ROUTE_ANSWER_REJECT) {
         RemoveWalkRouteStep();
         gWalkMap->mRoute->mTileX = (gWalkMap->mRoute->mSteps - 1)[gWalkMap->mRoute->mStepCount][0];
         gWalkMap->mRoute->mTileY = (gWalkMap->mRoute->mSteps - 1)[gWalkMap->mRoute->mStepCount][1];
@@ -2079,7 +2095,7 @@ void UpdateWalkRouteConfirm(void) {
             gWalkMap->mScrollFrames = 0;
             gWalkMap->mState = WALK_MAP_STATE_PAGE_SCROLL;
         }
-        gWalkMap->mEvent = -1;
+        gWalkMap->mEvent = WALK_EVENT_NONE;
         NNS_GfdRegisterNewVramTransferTask(0x19, 0, gWalkMap->mRoute->mScreen, 0x2000);
         return;
     }
@@ -2175,7 +2191,7 @@ void UpdateWalkAlongRoute(void) {
             }
         }
     }
-    if (gWalkMap->mEvent != -1) {
+    if (gWalkMap->mEvent != WALK_EVENT_NONE) {
         return;
     }
     if (IsRoadLoaded()) {
@@ -2208,8 +2224,8 @@ void UpdateWalkAlongRoute(void) {
             if (stepTile == (gWalkMap->mTypeTiles[WALK_TILE_PLACE][i] & 0x3ff)) {
                 switch (i) {
                     case 0:
-                        SetDogAction(dog, 0x54, 1);
-                        gWalkMap->mEvent = 1;
+                        SetDogAction(dog, DOG_ACTION_WALK_ARRIVE, 1);
+                        gWalkMap->mEvent = WALK_EVENT_HOME;
                         {
                             void *dog = GetDogObject(gWalkRun->mDogIndex);
                             struct DogMapMark *mark;
@@ -2229,14 +2245,15 @@ void UpdateWalkAlongRoute(void) {
                         if (gWalkMap->mRoute->mStepGain > 0xf) {
                             gWalkMap->mRoute->mStepGain = 0xf;
                         }
-                        AddDogStat(dog, 0, (s16) - (gWalkMap->mRoute->mWalkedSteps * 0x2710 / gWalkMap->mStepMax));
-                        SetDogStat(dog, 2, 0x7d0);
-                        AddDogStat(dog, 3, 0x64);
-                        AddDogStat(dog, 4, 0x1f4);
-                        SetDogStat(dog, 1, 0x2710);
+                        AddDogStat(dog, DOG_STAT_STAMINA,
+                                   (s16) - (gWalkMap->mRoute->mWalkedSteps * 0x2710 / gWalkMap->mStepMax));
+                        SetDogStat(dog, DOG_STAT_SLEEPINESS, 0x7d0);
+                        AddDogStat(dog, DOG_STAT_HUNGER, 0x64);
+                        AddDogStat(dog, DOG_STAT_THIRST, 0x1f4);
+                        SetDogStat(dog, 1, DOG_STAT_MAX);
                         SetDogStat(dog, 5, 0);
                         SetDogStat(dog, 6, 0);
-                        AddDogStat(dog, 7, (s16) (-gWalkMap->mRoute->mWalkedSteps * 2));
+                        AddDogStat(dog, DOG_STAT_CLEANLINESS, (s16) (-gWalkMap->mRoute->mWalkedSteps * 2));
                         AddDogAndTrainerPoints(dog, (u16) (gWalkMap->mRoute->mWalkedSteps / 2));
                         if (gWalkMap->mRoute->mUntouchedTotalBalance < 0) {
                             AddTrainerPoints(-0xa);
@@ -2251,13 +2268,13 @@ void UpdateWalkAlongRoute(void) {
                         handled = TRUE;
                         break;
                     case 1:
-                        SetDogAction(dog, 0x54, 1);
-                        gWalkMap->mEvent = 4;
+                        SetDogAction(dog, DOG_ACTION_WALK_ARRIVE, 1);
+                        gWalkMap->mEvent = WALK_EVENT_SHOP;
                         handled = TRUE;
                         break;
                     case 2:
-                        SetDogAction(dog, 0x54, 2);
-                        gWalkMap->mEvent = 3;
+                        SetDogAction(dog, DOG_ACTION_WALK_ARRIVE, 2);
+                        gWalkMap->mEvent = WALK_EVENT_AGILITY;
                         handled = TRUE;
                         break;
                     case 3:
@@ -2266,8 +2283,8 @@ void UpdateWalkAlongRoute(void) {
                         if (i == 4) {
                             gWalkMap->mRoute->mPairIndex = 1;
                         }
-                        SetDogAction(dog, 0x54, 2);
-                        gWalkMap->mEvent = 2;
+                        SetDogAction(dog, DOG_ACTION_WALK_ARRIVE, 2);
+                        gWalkMap->mEvent = WALK_EVENT_PARK;
                         handled = TRUE;
                         break;
                 }
@@ -2275,7 +2292,7 @@ void UpdateWalkAlongRoute(void) {
         }
         if (!handled) {
             for (i = 0; i < 4; i++) {
-                if (gWalkMap->mRoute->mItemBoxStates[i] == 1) {
+                if (gWalkMap->mRoute->mItemBoxStates[i] == WALK_SPOT_OPEN) {
                     s32 giftDx = gWalkMap->mRoute->mItemBoxSpots[i].mX - x;
                     s32 giftDy = gWalkMap->mRoute->mItemBoxSpots[i].mY - y;
 
@@ -2290,7 +2307,7 @@ void UpdateWalkAlongRoute(void) {
                         } else {
                             gWalkMap->mFoundItem = *PickRandomItem(GetDogPoints(dog), FALSE, 0);
                         }
-                        SetDogAction(dog, 0x53, 1);
+                        SetDogAction(dog, DOG_ACTION_FIND_ITEM, 1);
                         MoveMusicVolumeEx(0, 0x96);
                         i = 4;
                         handled = TRUE;
@@ -2330,7 +2347,7 @@ void UpdateWalkAlongRoute(void) {
         }
         if (!handled) {
             for (i = 0; i < 4; i++) {
-                if (gWalkMap->mRoute->mMeetStates[i] == 1) {
+                if (gWalkMap->mRoute->mMeetStates[i] == WALK_SPOT_OPEN) {
                     s32 meetDx = gWalkMap->mRoute->mMeetSpots[i].mX - x;
                     s32 meetDy = gWalkMap->mRoute->mMeetSpots[i].mY - y;
 
@@ -2349,16 +2366,16 @@ void UpdateWalkAlongRoute(void) {
                         }
                         switch (gWalkMap->mRoute->mMeetLevel) {
                             case 0:
-                                SetDogAction(dog, 0x54, 3);
+                                SetDogAction(dog, DOG_ACTION_WALK_ARRIVE, 3);
                                 break;
                             case 1:
-                                SetDogAction(dog, 0x54, 1);
+                                SetDogAction(dog, DOG_ACTION_WALK_ARRIVE, 1);
                                 break;
                             case 2:
-                                SetDogAction(dog, 0x54, 2);
+                                SetDogAction(dog, DOG_ACTION_WALK_ARRIVE, 2);
                                 break;
                         }
-                        gWalkMap->mEvent = 5;
+                        gWalkMap->mEvent = WALK_EVENT_MEET;
                         gWalkMap->mRoute->mIsStopped = TRUE;
                         StopRoadProgress();
                         gWalkMap->mRoute->mIsAfterMeet = TRUE;
@@ -2629,7 +2646,7 @@ void DrawWalkFindSpots(void) {
 
     for (i = 0; i < 4; i++) {
         map = gWalkMap;
-        if (map->mRoute->mItemBoxStates[i] != -1) {
+        if (map->mRoute->mItemBoxStates[i] != WALK_SPOT_NONE) {
             struct WalkCellState wrapper = {{1, 1, 0, 0, 0}};
             cell = 0;
             if (map->mBlinkToggle) {
@@ -2640,7 +2657,7 @@ void DrawWalkFindSpots(void) {
             wrapper.mCell.mOffsetX = (route->mItemBoxSpots[i].mX << 3) - route->mScrollX + 4;
             route2 = map2->mRoute;
             wrapper.mCell.mOffsetY = (route2->mItemBoxSpots[i].mY << 3) - route2->mScrollY + 4;
-            if (map2->mRoute->mItemBoxStates[i] == 0) {
+            if (map2->mRoute->mItemBoxStates[i] == WALK_SPOT_DONE) {
                 cell = 2;
             }
             DrawLayoutCell(gWalkMap->mNceData, gWalkMap->mCellLayout, gFieldWork->mSubOam, &wrapper, 0, cell);
@@ -2783,7 +2800,7 @@ void DrawWalkMap(void) {
         }
     }
     for (i = 0; i < 4; i++) {
-        if (gWalkMap->mRoute->mMeetStates[i] != -1) {
+        if (gWalkMap->mRoute->mMeetStates[i] != WALK_SPOT_NONE) {
             struct CellState meetEntry = {1, 1, 0, 0, 0};
 
             cell = 0;
@@ -2792,7 +2809,7 @@ void DrawWalkMap(void) {
             }
             meetEntry.mOffsetX = (gWalkMap->mRoute->mMeetSpots[i].mX << 3) - gWalkMap->mRoute->mScrollX + 4;
             meetEntry.mOffsetY = (gWalkMap->mRoute->mMeetSpots[i].mY << 3) - gWalkMap->mRoute->mScrollY + 4;
-            if (gWalkMap->mRoute->mMeetStates[i] == 0) {
+            if (gWalkMap->mRoute->mMeetStates[i] == WALK_SPOT_DONE) {
                 cell = 4;
             }
             DrawLayoutCell(gWalkMap->mNceData, gWalkMap->mCellLayout, gFieldWork->mSubOam, &meetEntry, 0, cell);
@@ -2913,7 +2930,7 @@ void ConfirmWalkRoute(void) {
 
     map = gWalkMap;
     if (map->mState == WALK_MAP_STATE_CONFIRM) {
-        map->mAnswer = 1;
+        map->mAnswer = WALK_ROUTE_ANSWER_CONFIRM;
     }
 }
 
@@ -2922,7 +2939,7 @@ void RejectWalkRoute(void) {
 
     map = gWalkMap;
     if (map->mState == WALK_MAP_STATE_CONFIRM) {
-        map->mAnswer = 2;
+        map->mAnswer = WALK_ROUTE_ANSWER_REJECT;
     }
 }
 
@@ -2939,8 +2956,8 @@ void CollectWalkFind(void) {
     route = gWalkMap->mRoute;
     gift = route->mItemBoxStates[4];
     if (gift >= 0) {
-        route->mItemBoxStates[gift] = 0;
-        gWalkMap->mRoute->mItemBoxStates[4] = -1;
+        route->mItemBoxStates[gift] = WALK_SPOT_DONE;
+        gWalkMap->mRoute->mItemBoxStates[4] = WALK_SPOT_NONE;
     } else {
         item = route->mRoadItemStates[8];
         if (item >= 0) {
@@ -2982,7 +2999,7 @@ void EndWalkNpcMeet(void) {
     struct WalkRoute *route;
 
     route = gWalkMap->mRoute;
-    route->mMeetStates[route->mMeetIndex] = 0;
+    route->mMeetStates[route->mMeetIndex] = WALK_SPOT_DONE;
     gWalkMap->mRoute->mMeetIndex = -1;
     gWalkMap->mRoute->mIsStopped = FALSE;
     StartRoadProgress();
@@ -3110,15 +3127,15 @@ void SetWalkEventReady(void) {
 }
 
 void SetWalkDogAction81(void) {
-    SetDogAction(GetDogObject(gWalkRun->mDogIndex), 0x51, 1);
+    SetDogAction(GetDogObject(gWalkRun->mDogIndex), DOG_ACTION_ROAD_STAND, 1);
 }
 
 void SetWalkDogAction82(void) {
-    SetDogAction(GetDogObject(gWalkRun->mDogIndex), 0x52, 1);
+    SetDogAction(GetDogObject(gWalkRun->mDogIndex), DOG_ACTION_ROAD_WALK, 1);
 }
 
 void SetWalkDogAction80(void) {
-    SetDogAction(GetDogObject(gWalkRun->mDogIndex), 0x50, 1);
+    SetDogAction(GetDogObject(gWalkRun->mDogIndex), DOG_ACTION_ROAD_ASIDE, 1);
 }
 
 BOOL HasWalkedMinSteps(void) {

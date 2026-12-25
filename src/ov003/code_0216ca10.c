@@ -67,8 +67,8 @@ void EnterDogEatTreat(struct DogObject *dog) {
     SetDogTurnMotion(dog);
     SetDogCollision200Priority2(dog);
     shouldLowerStat = TRUE;
-    if (GetDogStat(dog, 3) > 0x7d0) {
-        SetDogStat(dog, 3, 0x7d0);
+    if (GetDogStat(dog, DOG_STAT_HUNGER) > 0x7d0) {
+        SetDogStat(dog, DOG_STAT_HUNGER, 0x7d0);
         shouldLowerStat = FALSE;
     }
     itemKind = GetDogEventValue(dog);
@@ -76,12 +76,12 @@ void EnterDogEatTreat(struct DogObject *dog) {
         default:
             return;
         case 0x3a:
-            CreateDogSizedEmitter(dog, 0x6a, 3, NULL, TRUE);
+            CreateDogSizedEmitter(dog, 0x6a, DOG_EMITTER_ANCHOR_MOUTH, NULL, TRUE);
             SetDogSavePending(dog);
             dog->mSaveData->mLastItemId = 0x3a;
             AddDogStat(dog, 5, 0xfffff448);
             if (shouldLowerStat) {
-                AddDogStat(dog, 3, -0xc8);
+                AddDogStat(dog, DOG_STAT_HUNGER, -0xc8);
             }
             AddDogDriftStat(dog, 0, 5);
             AddDogDriftStat(dog, 1, -5);
@@ -91,12 +91,12 @@ void EnterDogEatTreat(struct DogObject *dog) {
             AddDogCondition2Level(dog, -0x12c);
             return;
         case 0x3b:
-            CreateDogSizedEmitter(dog, 0x6b, 3, NULL, TRUE);
+            CreateDogSizedEmitter(dog, 0x6b, DOG_EMITTER_ANCHOR_MOUTH, NULL, TRUE);
             SetDogSavePending(dog);
             dog->mSaveData->mLastItemId = 0x3b;
             SetDogStat(dog, 5, 0);
             if (shouldLowerStat) {
-                AddDogStat(dog, 3, -0x190);
+                AddDogStat(dog, DOG_STAT_HUNGER, -0x190);
             }
             AddDogDriftStat(dog, 0, 0xa);
             AddDogDriftStat(dog, 1, -0xa);
@@ -259,7 +259,7 @@ void EnterDogBringItemFinalWalk(struct DogObject *dog) {
     dog->mSwingKind = DOG_SWING_SLOW;
     SetDogSpeed56Motion(dog);
     SetDogCollision180Priority3(dog);
-    dog->mItemGripFlags |= 1;
+    dog->mItemGripFlags |= DOG_GRIP_KEEP;
 }
 
 void EnterDogBringItemAwaitTouch(struct DogObject *dog) {
@@ -269,7 +269,7 @@ void EnterDogBringItemAwaitTouch(struct DogObject *dog) {
     dog->mSwingKind = DOG_SWING_SLOW;
     SetDogTurnMotion(dog);
     SetDogCollision180Priority3(dog);
-    dog->mItemGripFlags |= 2;
+    dog->mItemGripFlags |= DOG_GRIP_HOLD_AGAIN;
     ReserveFocusDogIfNone(dog->mDogIndex);
 }
 
@@ -289,7 +289,7 @@ void EnterDogHoldItemUp(struct DogObject *dog) {
     dog->mSwingKind = DOG_SWING_CHAIN_MINUS;
     SetDogTurnMotion(dog);
     SetDogCollision100Priority3(dog);
-    dog->mItemGripFlags |= 0x10;
+    dog->mItemGripFlags |= DOG_GRIP_PEN_PULL;
 }
 
 void EnterDogHoldItemUpWalkLeft(struct DogObject *dog) {
@@ -301,7 +301,7 @@ void EnterDogHoldItemUpWalkLeft(struct DogObject *dog) {
     dog->mSwingKind = DOG_SWING_CHAIN_MINUS;
     SetDogTurnMotion(dog);
     SetDogCollision100Priority3(dog);
-    dog->mItemGripFlags |= 0x10;
+    dog->mItemGripFlags |= DOG_GRIP_PEN_PULL;
 }
 
 void EnterDogHoldItemUpWalkRight(struct DogObject *dog) {
@@ -313,7 +313,7 @@ void EnterDogHoldItemUpWalkRight(struct DogObject *dog) {
     dog->mSwingKind = DOG_SWING_CHAIN_MINUS;
     SetDogTurnMotion(dog);
     SetDogCollision100Priority3(dog);
-    dog->mItemGripFlags |= 0x10;
+    dog->mItemGripFlags |= DOG_GRIP_PEN_PULL;
 }
 
 void EnterDogTugItemUp(struct DogObject *dog) {
@@ -324,7 +324,7 @@ void EnterDogTugItemUp(struct DogObject *dog) {
     dog->mSwingKind = DOG_SWING_CHAIN_MINUS;
     SetDogTurnMotion(dog);
     SetDogCollision100Priority3(dog);
-    dog->mItemGripFlags |= 0x10;
+    dog->mItemGripFlags |= DOG_GRIP_PEN_PULL;
 }
 
 void EnterDogTugItemUpC(struct DogObject *dog) {
@@ -335,7 +335,7 @@ void EnterDogTugItemUpC(struct DogObject *dog) {
     dog->mSwingKind = DOG_SWING_CHAIN_MINUS;
     SetDogTurnMotion(dog);
     SetDogCollision100Priority3(dog);
-    dog->mItemGripFlags |= 0x10;
+    dog->mItemGripFlags |= DOG_GRIP_PEN_PULL;
 }
 
 void EnterDogTugItemUpWalkLeft(struct DogObject *dog) {
@@ -346,7 +346,7 @@ void EnterDogTugItemUpWalkLeft(struct DogObject *dog) {
     dog->mSwingKind = DOG_SWING_CHAIN_MINUS;
     SetDogTurnMotion(dog);
     SetDogCollision100Priority3(dog);
-    dog->mItemGripFlags |= 0x10;
+    dog->mItemGripFlags |= DOG_GRIP_PEN_PULL;
 }
 
 void EnterDogTugItemUpWalkRight(struct DogObject *dog) {
@@ -357,7 +357,7 @@ void EnterDogTugItemUpWalkRight(struct DogObject *dog) {
     dog->mSwingKind = DOG_SWING_CHAIN_MINUS;
     SetDogTurnMotion(dog);
     SetDogCollision100Priority3(dog);
-    dog->mItemGripFlags |= 0x10;
+    dog->mItemGripFlags |= DOG_GRIP_PEN_PULL;
 }
 
 void EnterDogBowlEatA(struct DogObject *dog) {
@@ -373,14 +373,14 @@ void EnterDogBowlEatA(struct DogObject *dog) {
         itemKind = item->mStatus.mKind;
         SetDogSavePending(dog);
         dog->mSaveData->mLastItemId = itemKind;
-        if (GetDogStat(dog, 3) <= 0x7d0) {
+        if (GetDogStat(dog, DOG_STAT_HUNGER) <= 0x7d0) {
             return;
         }
-        SetDogStat(dog, 3, 0x7d0);
+        SetDogStat(dog, DOG_STAT_HUNGER, 0x7d0);
     } else {
-        if (GetDogStat(dog, 4) <= 0x3e8) {
+        if (GetDogStat(dog, DOG_STAT_THIRST) <= 0x3e8) {
             return;
         }
-        SetDogStat(dog, 4, 0x3e8);
+        SetDogStat(dog, DOG_STAT_THIRST, 0x3e8);
     }
 }

@@ -14,7 +14,7 @@ void EnterDogTargetHeldItem(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
-    dog->mItemGripFlags |= 1;
+    dog->mItemGripFlags |= DOG_GRIP_KEEP;
 }
 
 void EnterDogBringItemWalk(struct DogObject *dog) {
@@ -26,7 +26,7 @@ void EnterDogBringItemWalk(struct DogObject *dog) {
     dog->mSwingKind = DOG_SWING_SLOW;
     SetDogWalkMotion(dog);
     SetDogWideCollisionPriority3(dog);
-    dog->mItemGripFlags |= 1;
+    dog->mItemGripFlags |= DOG_GRIP_KEEP;
     AddDogToFrontRow(dog);
     fieldMode = gFieldSetup->mMode;
     if (fieldMode != 1) {
@@ -44,7 +44,7 @@ void EnterDogBringItemTrot(struct DogObject *dog) {
     dog->mSwingKind = DOG_SWING_SLOW;
     SetDogTrotMotion(dog);
     SetDogWideCollisionPriority3(dog);
-    dog->mItemGripFlags |= 1;
+    dog->mItemGripFlags |= DOG_GRIP_KEEP;
     AddDogToFrontRow(dog);
     fieldMode = gFieldSetup->mMode;
     if (fieldMode != 1) {
@@ -62,7 +62,7 @@ void EnterDogBringItemRunA(struct DogObject *dog) {
     dog->mSwingKind = DOG_SWING_SLOW;
     SetDogRunAMotion(dog);
     SetDogWideCollisionPriority3(dog);
-    dog->mItemGripFlags |= 1;
+    dog->mItemGripFlags |= DOG_GRIP_KEEP;
     AddDogToFrontRow(dog);
     fieldMode = gFieldSetup->mMode;
     if (fieldMode != 1) {
@@ -80,7 +80,7 @@ void EnterDogBringItemRunD(struct DogObject *dog) {
     dog->mSwingKind = DOG_SWING_SLOW;
     SetDogRunDMotion(dog);
     SetDogWideCollisionPriority3(dog);
-    dog->mItemGripFlags |= 1;
+    dog->mItemGripFlags |= DOG_GRIP_KEEP;
     AddDogToFrontRow(dog);
     fieldMode = gFieldSetup->mMode;
     if (fieldMode != 1) {
@@ -98,7 +98,7 @@ void EnterDogBringItemRunB(struct DogObject *dog) {
     dog->mSwingKind = DOG_SWING_SLOW;
     SetDogRunBMotion(dog);
     SetDogWideCollisionPriority3(dog);
-    dog->mItemGripFlags |= 1;
+    dog->mItemGripFlags |= DOG_GRIP_KEEP;
     AddDogToFrontRow(dog);
     fieldMode = gFieldSetup->mMode;
     if (fieldMode != 1) {
@@ -116,7 +116,7 @@ void EnterDogBringItemRunC(struct DogObject *dog) {
     dog->mSwingKind = DOG_SWING_SLOW;
     SetDogRunCMotion(dog);
     SetDogWideCollisionPriority3(dog);
-    dog->mItemGripFlags |= 1;
+    dog->mItemGripFlags |= DOG_GRIP_KEEP;
     AddDogToFrontRow(dog);
     fieldMode = gFieldSetup->mMode;
     if (fieldMode != 1) {

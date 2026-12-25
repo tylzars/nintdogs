@@ -191,7 +191,7 @@ void UpdatePianoControls(struct ItemObject *item) {
                     foundDog = FALSE;
                     for (dogIndex = work->mCameraDogIndex + 1; dogIndex < 3; dogIndex++) {
                         if (GetDogObject((s16) dogIndex) != NULL &&
-                            GetDogCameraSkipBit(GetDogObject((s16) (s32) dogIndex)) == 0) {
+                            GetDogCameraSkipBit(GetDogObject((s16) (s32) dogIndex)) == DOG_FLAG_NONE) {
                             work->mCameraDogIndex = dogIndex;
                             foundDog = TRUE;
                             dogIndex = 3;

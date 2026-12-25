@@ -2,6 +2,12 @@
 
 #include "types.h"
 
+#define DOG_HIT_NONE 0
+#define DOG_HIT_WEAK 1
+#define DOG_HIT_MEDIUM 2
+#define DOG_HIT_STRONG 3
+#define DOG_HIT_STRONGEST 4
+
 struct DogObject;
 struct ItemObject;
 

@@ -98,7 +98,7 @@ void StartWindUpToyDrag(struct ItemObject *item) {
     item->mMotion.mVelocity.x = 0;
     item->mMotion.mVelocity.y = 0;
     item->mMotion.mVelocity.z = 0;
-    item->mStatus.mReactionOverride = 0;
+    item->mStatus.mReactionOverride = DOG_ITEM_REACTION_DISLIKE;
     toy->mWindAmount = 0;
     toy->mIsFullyWound = FALSE;
     toy->mIsUpright = FALSE;
@@ -421,11 +421,11 @@ static inline void UnwindWindUpToy_inline(struct ItemObject *item) {
 
     toy->mWindAmount -= speed;
     if (toy->mWindAmount < 0x78000) {
-        item->mStatus.mReactionOverride = 1;
+        item->mStatus.mReactionOverride = DOG_ITEM_REACTION_NEUTRAL;
     }
     if (toy->mWindAmount < 0) {
         toy->mWindAmount = 0;
-        item->mStatus.mReactionOverride = 2;
+        item->mStatus.mReactionOverride = DOG_ITEM_REACTION_LIKE;
     }
     if (toy->mWindAmount > 0) {
         SetItemMusicSpeed(speed);

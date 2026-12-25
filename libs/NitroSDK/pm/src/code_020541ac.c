@@ -30,12 +30,12 @@ BOOL PickDogApproachDogNextAt250(struct DogObject *dog, struct DogObject *otherD
                         case 1:
                             SetDogState(dog, DOG_STATE_BACK_OFF_FROM_DOG);
                             SetDogTarget(otherDog, (s16) (s32) dog->mDogIndex);
-                            RequestDogEvent(otherDog, 3);
+                            RequestDogEvent(otherDog, DOG_EVENT_IKAKU);
                             return TRUE;
                         default:
                             SetDogState(dog, DOG_STATE_BACK_OFF_FROM_DOG);
                             SetDogTarget(otherDog, (s16) (s32) dog->mDogIndex);
-                            RequestDogEvent(otherDog, 0x1b);
+                            RequestDogEvent(otherDog, DOG_EVENT_OTE);
                             return TRUE;
                     }
                     break;
@@ -48,12 +48,12 @@ BOOL PickDogApproachDogNextAt250(struct DogObject *dog, struct DogObject *otherD
                         case 1:
                             SetDogState(dog, DOG_STATE_BACK_OFF_FROM_DOG);
                             SetDogTarget(otherDog, (s16) (s32) dog->mDogIndex);
-                            RequestDogEvent(otherDog, 3);
+                            RequestDogEvent(otherDog, DOG_EVENT_IKAKU);
                             return TRUE;
                         default:
                             SetDogState(dog, DOG_STATE_BACK_OFF_FROM_DOG);
                             SetDogTarget(otherDog, (s16) (s32) dog->mDogIndex);
-                            RequestDogEvent(otherDog, 0x1b);
+                            RequestDogEvent(otherDog, DOG_EVENT_OTE);
                             return TRUE;
                     }
                     break;
