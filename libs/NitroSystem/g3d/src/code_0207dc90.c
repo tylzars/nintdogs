@@ -2,30 +2,30 @@
 #include "code_02002e40.h"
 #include "frame_heap_create_allocate_and_free.h"
 
-u32 ResizeFrameHeapHeadBlock(NNSFndHeapHandle a0, void *a1, u32 a2) {
-    NNSiFndFrmHeapHead *v0;
-    u32 v1;
-    u8 *v2;
+u32 ResizeFrameHeapHeadBlock(NNSFndHeapHandle heap, void *memBlock, u32 size) {
+    NNSiFndFrmHeapHead *frameHeap;
+    u32 oldSize;
+    u8 *newEnd;
 
-    v0 = FRM_HEAP_BODY(a0);
-    if (a2 == 0) {
-        a2 = 1;
+    frameHeap = FRM_HEAP_BODY(heap);
+    if (size == 0) {
+        size = 1;
     }
-    a2 = (a2 + 3) & ~3;
-    v2 = (u8 *) (a2 + (u32) a1);
-    v1 = v0->mHeadAllocator - (u8 *) a1;
-    if (a2 == v1) {
-        return a2;
+    size = (size + 3) & ~3;
+    newEnd = (u8 *) (size + (u32) memBlock);
+    oldSize = frameHeap->mHeadAllocator - (u8 *) memBlock;
+    if (size == oldSize) {
+        return size;
     }
-    if (a2 > v1) {
-        if (v2 - v0->mTailAllocator > 0) {
+    if (size > oldSize) {
+        if (newEnd - frameHeap->mTailAllocator > 0) {
             return 0;
         }
-        if (((u16) (a0->mAttribute & 0xff) & 1) != 0) {
-            vu32 v3 = 0;
-            MIi_CpuClear32(v3, v0->mHeadAllocator, a2 - v1);
+        if (((u16) (heap->mAttribute & 0xff) & 1) != 0) {
+            vu32 zero = 0;
+            MIi_CpuClear32(zero, frameHeap->mHeadAllocator, size - oldSize);
         }
     }
-    v0->mHeadAllocator = v2;
-    return a2;
+    frameHeap->mHeadAllocator = newEnd;
+    return size;
 }

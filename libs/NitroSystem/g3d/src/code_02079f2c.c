@@ -6,22 +6,22 @@
 #include "code_02073dc4.h"
 
 void NNSi_G3dAnmObjInitNsBma(NNSG3dAnmObj *pAnmObj, NNSG3dResMatCAnm *pResAnm, const NNSG3dResMdl *pResMdl) {
-    u32 v0;
-    const NNSG3dResMat *v1;
-    s32 v2;
-    const NNSG3dResDictEntryHeader *v3;
-    vu16 v4;
+    u32 entryIndex;
+    const NNSG3dResMat *resMat;
+    s32 matIdx;
+    const NNSG3dResDictEntryHeader *dictEntries;
+    vu16 zero;
 
-    v1 = OFFSET_PTR(NNSG3dResMat, pResMdl, pResMdl->mOfsMat);
+    resMat = OFFSET_PTR(NNSG3dResMat, pResMdl, pResMdl->mOfsMat);
     pAnmObj->mFuncAnm = NNS_G3dFuncAnmMatNsBmaDefault;
     pAnmObj->mNumMapData = pResMdl->mInfo.mNumMat;
-    v4 = 0;
-    MIi_CpuClear16(v4, pAnmObj->mMapData, pAnmObj->mNumMapData * sizeof(u16));
-    for (v0 = 0; v0 < pResAnm->mDict.mNumEntry; v0++) {
-        v3 = OFFSET_PTR(NNSG3dResDictEntryHeader, &pResAnm->mDict, pResAnm->mDict.mOfsEntry);
-        v2 = NNS_G3dGetResDictIdxByName(&v1->mDict, DICT_ENTRY_NAME(v3, v0));
-        if (v2 >= 0) {
-            pAnmObj->mMapData[v2] = v0 | 0x100;
+    zero = 0;
+    MIi_CpuClear16(zero, pAnmObj->mMapData, pAnmObj->mNumMapData * sizeof(u16));
+    for (entryIndex = 0; entryIndex < pResAnm->mDict.mNumEntry; entryIndex++) {
+        dictEntries = OFFSET_PTR(NNSG3dResDictEntryHeader, &pResAnm->mDict, pResAnm->mDict.mOfsEntry);
+        matIdx = NNS_G3dGetResDictIdxByName(&resMat->mDict, DICT_ENTRY_NAME(dictEntries, entryIndex));
+        if (matIdx >= 0) {
+            pAnmObj->mMapData[matIdx] = entryIndex | 0x100;
         }
     }
 }

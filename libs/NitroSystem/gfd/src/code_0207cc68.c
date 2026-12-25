@@ -205,10 +205,10 @@ void DoTransfer2dObjCharSub(void *pSrc, s32 offset, s32 szByte) {
     GXS_LoadOBJ(pSrc, offset, szByte);
 }
 
-void DoTransfer_(NNSGfdVramTransferTask *a0) {
-    void (*v1)();
+void DoTransfer_(NNSGfdVramTransferTask *task) {
+    void (*transfer)();
 
-    v1 = gTransferFunctions[a0->mType];
-    DC_FlushRange(a0->mPSrc, a0->mSzByte);
-    v1(a0->mPSrc, a0->mDstAddr, a0->mSzByte);
+    transfer = gTransferFunctions[task->mType];
+    DC_FlushRange(task->mPSrc, task->mSzByte);
+    transfer(task->mPSrc, task->mDstAddr, task->mSzByte);
 }

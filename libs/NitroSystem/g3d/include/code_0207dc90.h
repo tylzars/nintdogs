@@ -2,4 +2,4 @@
 
 #include "code_02071e20.h"
 
-u32 ResizeFrameHeapHeadBlock(NNSFndHeapHandle a0, void *a1, u32 a2);
+u32 ResizeFrameHeapHeadBlock(NNSFndHeapHandle heap, void *memBlock, u32 size);

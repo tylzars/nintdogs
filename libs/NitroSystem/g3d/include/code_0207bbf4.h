@@ -5,8 +5,8 @@
 
 extern void (*gTexMatrixFillTableAfterReset[])();
 
-void FillTexMtxAfterResetIdentity(MtxFx44 *a0);
-void NNSi_G3dSendTexSRTXsi(NNSG3dMatAnmResult *a0);
-void FillTexMtxNoResetScaleRotateTranslate(MtxFx44 *a0, NNSG3dMatAnmResult *a1);
-void FillTexMtxNoResetRotateTranslate(MtxFx44 *a0, NNSG3dMatAnmResult *a1);
-void FillTexMtxNoResetScaleTranslate(MtxFx44 *a0, NNSG3dMatAnmResult *a1);
+void FillTexMtxAfterResetIdentity(MtxFx44 *matrix);
+void NNSi_G3dSendTexSRTXsi(NNSG3dMatAnmResult *matAnmResult);
+void FillTexMtxNoResetScaleRotateTranslate(MtxFx44 *matrix, NNSG3dMatAnmResult *matAnmResult);
+void FillTexMtxNoResetRotateTranslate(MtxFx44 *matrix, NNSG3dMatAnmResult *matAnmResult);
+void FillTexMtxNoResetScaleTranslate(MtxFx44 *matrix, NNSG3dMatAnmResult *matAnmResult);

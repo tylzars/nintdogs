@@ -6,191 +6,191 @@
 #include "code_02079c6c.h"
 
 void getMdlRot_(NNSG3dJntAnmResult *out) {
-    NNSG3dRS *v0;
-    NNSG3dResDict *v1;
-    const NNSG3dResDictEntryHeader *v2;
-    const s16 *v4;
-    s32 v5;
-    s32 v7;
-    s32 v8;
-    s32 v6;
-    const NNSG3dResNodeData *v3;
-    s32 v9;
+    NNSG3dRS *renderState;
+    NNSG3dResDict *nodeInfo;
+    const NNSG3dResDictEntryHeader *dictEntries;
+    const s16 *rotData;
+    s32 flags;
+    s32 first;
+    s32 second;
+    s32 pivot;
+    const NNSG3dResNodeData *node;
+    s32 pivotValue;
 
-    v0 = NNS_G3dRS;
-    v1 = v0->mResNodeInfo;
-    v2 = OFFSET_PTR(NNSG3dResDictEntryHeader, v1, v1->mOfsEntry);
-    v3 = OFFSET_PTR(NNSG3dResNodeData, v1, *DICT_ENTRY(u32, v2, v0->mC[1]));
-    v5 = v3->mFlag;
-    v4 = v3->mTransRotData;
-    if ((v5 & NODE_FLAG_MOVE_OMITTED) == 0) {
-        v4 += 6;
+    renderState = NNS_G3dRS;
+    nodeInfo = renderState->mResNodeInfo;
+    dictEntries = OFFSET_PTR(NNSG3dResDictEntryHeader, nodeInfo, nodeInfo->mOfsEntry);
+    node = OFFSET_PTR(NNSG3dResNodeData, nodeInfo, *DICT_ENTRY(u32, dictEntries, renderState->mC[1]));
+    flags = node->mFlag;
+    rotData = node->mTransRotData;
+    if ((flags & NODE_FLAG_MOVE_OMITTED) == 0) {
+        rotData += 6;
     }
-    if ((v5 & 2) == 0) {
-        if ((v5 & 8) != 0) {
-            v6 = (v5 & 0xf0) >> 4;
-            v7 = v4[0];
-            v8 = v4[1];
+    if ((flags & 2) == 0) {
+        if ((flags & 8) != 0) {
+            pivot = (flags & 0xf0) >> 4;
+            first = rotData[0];
+            second = rotData[1];
             MI_Zero36B(out->mRot.mElements);
-            v9 = (v3->mFlag & 0x100) != 0 ? -0x1000 : 0x1000;
-            out->mRot.mElements[v6] = v9;
-            out->mRot.mElements[gRotPivotIndices[v6].mFirstElement] = v7;
-            out->mRot.mElements[gRotPivotIndices[v6].mOtherElements[0]] = v8;
-            if ((v3->mFlag & 0x200) != 0) {
-                v8 = -v8;
+            pivotValue = (node->mFlag & 0x100) != 0 ? -0x1000 : 0x1000;
+            out->mRot.mElements[pivot] = pivotValue;
+            out->mRot.mElements[gRotPivotIndices[pivot].mFirstElement] = first;
+            out->mRot.mElements[gRotPivotIndices[pivot].mOtherElements[0]] = second;
+            if ((node->mFlag & 0x200) != 0) {
+                second = -second;
             }
-            out->mRot.mElements[gRotPivotIndices[v6].mOtherElements[1]] = v8;
-            if ((v3->mFlag & 0x400) != 0) {
-                v7 = -v7;
+            out->mRot.mElements[gRotPivotIndices[pivot].mOtherElements[1]] = second;
+            if ((node->mFlag & 0x400) != 0) {
+                first = -first;
             }
-            out->mRot.mElements[gRotPivotIndices[v6].mOtherElements[2]] = v7;
+            out->mRot.mElements[gRotPivotIndices[pivot].mOtherElements[2]] = first;
         } else {
-            out->mRot.mElements[0] = v3->mRotFirst;
-            out->mRot.mElements[1] = v4[0];
-            out->mRot.mElements[2] = v4[1];
-            out->mRot.mElements[3] = v4[2];
-            out->mRot.mElements[4] = v4[3];
-            out->mRot.mElements[5] = v4[4];
-            out->mRot.mElements[6] = v4[5];
-            out->mRot.mElements[7] = v4[6];
-            out->mRot.mElements[8] = v4[7];
+            out->mRot.mElements[0] = node->mRotFirst;
+            out->mRot.mElements[1] = rotData[0];
+            out->mRot.mElements[2] = rotData[1];
+            out->mRot.mElements[3] = rotData[2];
+            out->mRot.mElements[4] = rotData[3];
+            out->mRot.mElements[5] = rotData[4];
+            out->mRot.mElements[6] = rotData[5];
+            out->mRot.mElements[7] = rotData[6];
+            out->mRot.mElements[8] = rotData[7];
         }
     } else {
         out->mFlag |= 2;
     }
 }
 
-void getJntSRTAnmResult_(const NNSG3dResJntAnm *a0, u32 a1, s32 a2, NNSG3dJntAnmResult *a3, Vec3 *a4) {
-    BOOL v2;
-    u32 v1;
-    const u32 *v0;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 b0[2];
-    s32 b1[2];
-    s32 b2[2];
+void getJntSRTAnmResult_(const NNSG3dResJntAnm *jntAnm, u32 dataIdx, s32 frame, NNSG3dJntAnmResult *out, Vec3 *scale) {
+    BOOL interpolate;
+    u32 flags;
+    const u32 *cursor;
+    s32 row1Z;
+    s32 row0Y;
+    s32 row0X;
+    s32 row1Y;
+    s32 row0Z;
+    s32 row1X;
+    s32 scaleX[2];
+    s32 scaleY[2];
+    s32 scaleZ[2];
 
-    v0 = OFFSET_PTR(u32, a0, a0->mTagOffsets[a1]);
-    v1 = *v0;
-    if ((v1 & 1) != 0) {
-        a3->mFlag = 7;
+    cursor = OFFSET_PTR(u32, jntAnm, jntAnm->mTagOffsets[dataIdx]);
+    flags = *cursor;
+    if ((flags & 1) != 0) {
+        out->mFlag = 7;
         return;
     }
-    v0++;
-    if ((a2 & 0xfff) != 0 && (a0->mFlag & 1) != 0) {
-        v2 = 1;
+    cursor++;
+    if ((frame & 0xfff) != 0 && (jntAnm->mFlag & 1) != 0) {
+        interpolate = 1;
     } else {
-        v2 = 0;
+        interpolate = 0;
     }
-    a3->mFlag = 0;
-    if ((v1 & 6) == 0) {
-        if ((v1 & 8) == 0) {
-            if (v2 != 0) {
-                getTransDataEx_(&a3->mTrans.x, a2, v0, a0);
+    out->mFlag = 0;
+    if ((flags & 6) == 0) {
+        if ((flags & 8) == 0) {
+            if (interpolate != 0) {
+                getTransDataEx_(&out->mTrans.x, frame, cursor, jntAnm);
             } else {
-                getTransData_(&a3->mTrans.x, a2, v0, a0);
+                getTransData_(&out->mTrans.x, frame, cursor, jntAnm);
             }
-            v0 += 2;
+            cursor += 2;
         } else {
-            a3->mTrans.x = *v0++;
+            out->mTrans.x = *cursor++;
         }
-        if ((v1 & 0x10) == 0) {
-            if (v2 != 0) {
-                getTransDataEx_(&a3->mTrans.y, a2, v0, a0);
+        if ((flags & 0x10) == 0) {
+            if (interpolate != 0) {
+                getTransDataEx_(&out->mTrans.y, frame, cursor, jntAnm);
             } else {
-                getTransData_(&a3->mTrans.y, a2, v0, a0);
+                getTransData_(&out->mTrans.y, frame, cursor, jntAnm);
             }
-            v0 += 2;
+            cursor += 2;
         } else {
-            a3->mTrans.y = *v0++;
+            out->mTrans.y = *cursor++;
         }
-        if ((v1 & 0x20) == 0) {
-            if (v2 != 0) {
-                getTransDataEx_(&a3->mTrans.z, a2, v0, a0);
+        if ((flags & 0x20) == 0) {
+            if (interpolate != 0) {
+                getTransDataEx_(&out->mTrans.z, frame, cursor, jntAnm);
             } else {
-                getTransData_(&a3->mTrans.z, a2, v0, a0);
+                getTransData_(&out->mTrans.z, frame, cursor, jntAnm);
             }
-            v0 += 2;
+            cursor += 2;
         } else {
-            a3->mTrans.z = *v0++;
+            out->mTrans.z = *cursor++;
         }
-    } else if ((v1 & 2) != 0) {
-        a3->mFlag |= 4;
+    } else if ((flags & 2) != 0) {
+        out->mFlag |= 4;
     } else {
-        getMdlTrans_(a3);
+        getMdlTrans_(out);
     }
-    if ((v1 & 0xc0) == 0) {
-        if ((v1 & 0x100) == 0) {
-            if (v2 != 0) {
-                getRotDataEx_(&a3->mRot, a2, v0, a0);
+    if ((flags & 0xc0) == 0) {
+        if ((flags & 0x100) == 0) {
+            if (interpolate != 0) {
+                getRotDataEx_(&out->mRot, frame, cursor, jntAnm);
             } else {
-                getRotData_(&a3->mRot, a2, v0, a0);
+                getRotData_(&out->mRot, frame, cursor, jntAnm);
             }
-            v0 += 2;
+            cursor += 2;
         } else {
-            if (getRotDataByIdx_(&a3->mRot, OFFSET_PTR(const s16, a0, a0->mOfsRot3),
-                                 OFFSET_PTR(const s16, a0, a0->mOfsRot5), *v0) != 0) {
-                v3 = a3->mRot.mRows[1].z;
-                v5 = a3->mRot.mRows[0].x;
-                v8 = a3->mRot.mRows[1].x;
-                v7 = a3->mRot.mRows[0].z;
-                v4 = a3->mRot.mRows[0].y;
-                v6 = a3->mRot.mRows[1].y;
-                a3->mRot.mRows[2].x = v4 * v3 - v7 * v6 >> 0xc;
-                a3->mRot.mRows[2].y = v7 * v8 - v5 * v3 >> 0xc;
-                a3->mRot.mRows[2].z = v5 * v6 - v4 * v8 >> 0xc;
+            if (getRotDataByIdx_(&out->mRot, OFFSET_PTR(const s16, jntAnm, jntAnm->mOfsRot3),
+                                 OFFSET_PTR(const s16, jntAnm, jntAnm->mOfsRot5), *cursor) != 0) {
+                row1Z = out->mRot.mRows[1].z;
+                row0X = out->mRot.mRows[0].x;
+                row1X = out->mRot.mRows[1].x;
+                row0Z = out->mRot.mRows[0].z;
+                row0Y = out->mRot.mRows[0].y;
+                row1Y = out->mRot.mRows[1].y;
+                out->mRot.mRows[2].x = row0Y * row1Z - row0Z * row1Y >> 0xc;
+                out->mRot.mRows[2].y = row0Z * row1X - row0X * row1Z >> 0xc;
+                out->mRot.mRows[2].z = row0X * row1Y - row0Y * row1X >> 0xc;
             }
-            v0 += 1;
+            cursor += 1;
         }
-    } else if ((v1 & 0x40) != 0) {
-        a3->mFlag |= 2;
+    } else if ((flags & 0x40) != 0) {
+        out->mFlag |= 2;
     } else {
-        getMdlRot_(a3);
+        getMdlRot_(out);
     }
-    if ((v1 & 0x600) == 0) {
-        if ((v1 & 0x800) == 0) {
-            if (v2 != 0) {
-                getScaleDataEx_(b0, a2, v0, a0);
+    if ((flags & 0x600) == 0) {
+        if ((flags & 0x800) == 0) {
+            if (interpolate != 0) {
+                getScaleDataEx_(scaleX, frame, cursor, jntAnm);
             } else {
-                getScaleData_(b0, a2, v0, a0);
+                getScaleData_(scaleX, frame, cursor, jntAnm);
             }
-            a4[0].x = b0[0];
-            a4[1].x = b0[1];
+            scale[0].x = scaleX[0];
+            scale[1].x = scaleX[1];
         } else {
-            a4[0].x = v0[0];
-            a4[1].x = v0[1];
+            scale[0].x = cursor[0];
+            scale[1].x = cursor[1];
         }
-        if ((v1 & 0x1000) == 0) {
-            if (v2 != 0) {
-                getScaleDataEx_(b1, a2, v0 + 2, a0);
+        if ((flags & 0x1000) == 0) {
+            if (interpolate != 0) {
+                getScaleDataEx_(scaleY, frame, cursor + 2, jntAnm);
             } else {
-                getScaleData_(b1, a2, v0 + 2, a0);
+                getScaleData_(scaleY, frame, cursor + 2, jntAnm);
             }
-            a4[0].y = b1[0];
-            a4[1].y = b1[1];
+            scale[0].y = scaleY[0];
+            scale[1].y = scaleY[1];
         } else {
-            a4[0].y = v0[2];
-            a4[1].y = v0[3];
+            scale[0].y = cursor[2];
+            scale[1].y = cursor[3];
         }
-        if ((v1 & 0x2000) == 0) {
-            if (v2 != 0) {
-                getScaleDataEx_(b2, a2, v0 + 4, a0);
+        if ((flags & 0x2000) == 0) {
+            if (interpolate != 0) {
+                getScaleDataEx_(scaleZ, frame, cursor + 4, jntAnm);
             } else {
-                getScaleData_(b2, a2, v0 + 4, a0);
+                getScaleData_(scaleZ, frame, cursor + 4, jntAnm);
             }
-            a4[0].z = b2[0];
-            a4[1].z = b2[1];
+            scale[0].z = scaleZ[0];
+            scale[1].z = scaleZ[1];
         } else {
-            a4[0].z = v0[4];
-            a4[1].z = v0[5];
+            scale[0].z = cursor[4];
+            scale[1].z = cursor[5];
         }
-    } else if ((v1 & 0x200) != 0) {
-        a3->mFlag |= 1;
+    } else if ((flags & 0x200) != 0) {
+        out->mFlag |= 1;
     } else {
-        getMdlScale_(a3);
+        getMdlScale_(out);
     }
 }

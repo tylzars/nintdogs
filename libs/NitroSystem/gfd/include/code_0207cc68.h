@@ -40,4 +40,4 @@ void DoTransfer2dObjExtPlttSub(void *pSrc, s32 offset, s32 szByte);
 void DoTransfer2dBGExtPlttSub(void *pSrc, s32 offset, s32 szByte);
 void DoTransfer2dObjOamSub(void *pSrc, s32 offset, s32 szByte);
 void DoTransfer2dObjCharSub(void *pSrc, s32 offset, s32 szByte);
-void DoTransfer_(NNSGfdVramTransferTask *a0);
+void DoTransfer_(NNSGfdVramTransferTask *task);

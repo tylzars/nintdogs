@@ -3,17 +3,17 @@
 #include "code_0207d42c.h"
 #include "heap_expanded_allocator.h"
 
-void NNS_FndVisitAllocatedForExpHeap(struct NNSiFndHeapHead *heap, s32 (*a1)(), void *a2) {
-    NNSiFndExpHeapMBlockHead *v1;
-    NNSiFndExpHeapMBlockHead *v2;
+void NNS_FndVisitAllocatedForExpHeap(struct NNSiFndHeapHead *heap, s32 (*visitor)(), void *groupSize) {
+    NNSiFndExpHeapMBlockHead *block;
+    NNSiFndExpHeapMBlockHead *nextBlock;
 
-    v1 = EXP_HEAP_HEAD(heap)->mMbUsedList.mHead;
-    if (!v1) {
+    block = EXP_HEAP_HEAD(heap)->mMbUsedList.mHead;
+    if (!block) {
         return;
     }
     do {
-        v2 = v1->mMBHeadNext;
-        a1(v1 + 1, heap, a2);
-        v1 = v2;
-    } while (v2);
+        nextBlock = block->mMBHeadNext;
+        visitor(block + 1, heap, groupSize);
+        block = nextBlock;
+    } while (nextBlock);
 }

@@ -6,37 +6,37 @@
 #include "code_020745a8.h"
 
 void NNSi_G3dAnmObjInitNsBca(NNSG3dAnmObj *pAnmObj, NNSG3dResJntAnm *pResAnm, const NNSG3dResMdl *pResMdl) {
-    u32 v0;
-    const u32 *v1;
-    const u16 *v3;
-    vu16 v2;
+    u32 nodeIndex;
+    const u32 *tag;
+    const u16 *tagOffsets;
+    vu16 zero;
 
     pAnmObj->mResAnm = pResAnm;
     pAnmObj->mFuncAnm = NNS_G3dFuncAnmJntNsBcaDefault;
     pAnmObj->mNumMapData = pResMdl->mInfo.mNumNode;
-    v2 = 0;
-    MIi_CpuClear16(v2, pAnmObj->mMapData, pAnmObj->mNumMapData * sizeof(u16));
-    v3 = pResAnm->mTagOffsets;
-    for (v0 = 0; v0 < pResAnm->mNumNode; v0++) {
-        v1 = OFFSET_PTR(u32, pResAnm, v3[v0]);
-        pAnmObj->mMapData[v0] = *v1 >> 24 | 0x100;
+    zero = 0;
+    MIi_CpuClear16(zero, pAnmObj->mMapData, pAnmObj->mNumMapData * sizeof(u16));
+    tagOffsets = pResAnm->mTagOffsets;
+    for (nodeIndex = 0; nodeIndex < pResAnm->mNumNode; nodeIndex++) {
+        tag = OFFSET_PTR(u32, pResAnm, tagOffsets[nodeIndex]);
+        pAnmObj->mMapData[nodeIndex] = *tag >> 24 | 0x100;
     }
 }
 
 void NNSi_G3dAnmCalcNsBca(NNSG3dJntAnmResult *pResult, NNSG3dAnmObj *pAnmObj, u32 dataIdx) {
-    const NNSG3dResJntAnm *v0;
-    s32 v1;
-    s32 v2;
-    Vec3 b0[2];
+    const NNSG3dResJntAnm *jntAnm;
+    s32 clampedFrame;
+    s32 end;
+    Vec3 scale[2];
 
-    v0 = pAnmObj->mResAnm;
-    v1 = pAnmObj->mFrame;
-    v2 = v0->mNumFrame << 12;
-    if (v1 >= v2) {
-        v1 = v2 - 1;
-    } else if (v1 < 0) {
-        v1 = 0;
+    jntAnm = pAnmObj->mResAnm;
+    clampedFrame = pAnmObj->mFrame;
+    end = jntAnm->mNumFrame << 12;
+    if (clampedFrame >= end) {
+        clampedFrame = end - 1;
+    } else if (clampedFrame < 0) {
+        clampedFrame = 0;
     }
-    getJntSRTAnmResult_(v0, dataIdx, v1, pResult, b0);
-    NNS_G3dRS->mFuncJntScale(pResult, b0, NNS_G3dRS->mC, (pResult->mFlag & 1) != 0 ? 4 : 0);
+    getJntSRTAnmResult_(jntAnm, dataIdx, clampedFrame, pResult, scale);
+    NNS_G3dRS->mFuncJntScale(pResult, scale, NNS_G3dRS->mC, (pResult->mFlag & 1) != 0 ? 4 : 0);
 }

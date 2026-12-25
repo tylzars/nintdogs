@@ -44,95 +44,95 @@ static inline s32 GetTexMtxScaleT(NNSG3dMatAnmResult *matAnm) {
     return matAnm->mScaleST[1];
 }
 
-void FillTexMtxAfterResetScaleRotateTranslate(MtxFx44 *a0, NNSG3dMatAnmResult *a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s64 v9;
-    s64 v10;
-    s64 v11;
-    s32 v12;
+void FillTexMtxAfterResetScaleRotateTranslate(MtxFx44 *matrix, NNSG3dMatAnmResult *matAnmResult) {
+    s32 widthFixed;
+    s32 heightFixed;
+    s32 cosine;
+    s32 scaleS;
+    s32 sine;
+    s32 scaleT;
+    s32 scaleTCos;
+    s32 scaleSSin;
+    s64 transSCos;
+    s64 cross;
+    s64 dot;
+    s32 y;
 
-    v1 = a1->mOrigWidth << 0xc;
-    v2 = a1->mOrigHeight << 0xc;
-    FX_DivAsync(v2, v1);
-    v3 = a1->mSinCosR[1];
-    v4 = a1->mScaleST[0];
-    v5 = a1->mSinCosR[0];
-    v8 = (s32) ((s64) v4 * v5 >> 12);
-    v6 = a1->mScaleST[1];
-    a0->mRows[0].x = (s32) ((s64) v4 * v3 >> 12);
-    v7 = (s32) ((s64) v6 * v3 >> 12);
-    a0->mRows[1].y = v7;
-    a0->mRows[0].y = (s32) ((s64) v6 * v5 >> 12) * FX_GetDivResult() >> 0xc;
-    FX_DivAsync(v1, v2);
-    v10 = CROSS2_FIXED12(a1->mTransST[0], a1->mSinCosR[0], a1->mTransST[1], a1->mSinCosR[1]);
-    v9 = (s64) a1->mTransST[0] * a1->mSinCosR[1];
-    v11 = ((s64) a1->mTransST[1] * a1->mSinCosR[0] + v9) >> 12;
-    v12 = v7 + (s32) (GetTexMtxScaleT(a1) * v10 >> 12);
-    a0->mRows[3].x = a1->mOrigWidth * (v8 - (s32) (v11 * a1->mScaleST[0] >> 12)) << 4;
-    a0->mRows[3].y = -a1->mOrigHeight * (v12 - 0x1000) << 4;
-    a0->mRows[1].x = -v8 * FX_GetDivResult() >> 0xc;
+    widthFixed = matAnmResult->mOrigWidth << 0xc;
+    heightFixed = matAnmResult->mOrigHeight << 0xc;
+    FX_DivAsync(heightFixed, widthFixed);
+    cosine = matAnmResult->mSinCosR[1];
+    scaleS = matAnmResult->mScaleST[0];
+    sine = matAnmResult->mSinCosR[0];
+    scaleSSin = (s32) ((s64) scaleS * sine >> 12);
+    scaleT = matAnmResult->mScaleST[1];
+    matrix->mRows[0].x = (s32) ((s64) scaleS * cosine >> 12);
+    scaleTCos = (s32) ((s64) scaleT * cosine >> 12);
+    matrix->mRows[1].y = scaleTCos;
+    matrix->mRows[0].y = (s32) ((s64) scaleT * sine >> 12) * FX_GetDivResult() >> 0xc;
+    FX_DivAsync(widthFixed, heightFixed);
+    cross = CROSS2_FIXED12(matAnmResult->mTransST[0], matAnmResult->mSinCosR[0], matAnmResult->mTransST[1], matAnmResult->mSinCosR[1]);
+    transSCos = (s64) matAnmResult->mTransST[0] * matAnmResult->mSinCosR[1];
+    dot = ((s64) matAnmResult->mTransST[1] * matAnmResult->mSinCosR[0] + transSCos) >> 12;
+    y = scaleTCos + (s32) (GetTexMtxScaleT(matAnmResult) * cross >> 12);
+    matrix->mRows[3].x = matAnmResult->mOrigWidth * (scaleSSin - (s32) (dot * matAnmResult->mScaleST[0] >> 12)) << 4;
+    matrix->mRows[3].y = -matAnmResult->mOrigHeight * (y - 0x1000) << 4;
+    matrix->mRows[1].x = -scaleSSin * FX_GetDivResult() >> 0xc;
 }
 
-void FillTexMtxAfterResetRotateTranslate(MtxFx44 *a0, NNSG3dMatAnmResult *a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+void FillTexMtxAfterResetRotateTranslate(MtxFx44 *matrix, NNSG3dMatAnmResult *matAnmResult) {
+    s32 widthFixed;
+    s32 heightFixed;
+    s32 sine;
+    s32 transT;
+    s32 cosine;
+    s32 transS;
 
-    v1 = a1->mOrigWidth << 0xc;
-    v2 = a1->mOrigHeight << 0xc;
-    FX_DivAsync(v2, v1);
-    a0->mRows[0].x = a1->mSinCosR[1];
-    a0->mRows[1].y = a1->mSinCosR[1];
-    a0->mRows[0].y = a1->mSinCosR[0] * FX_GetDivResult() >> 0xc;
-    FX_DivAsync(v1, v2);
-    v3 = a1->mSinCosR[0];
-    v4 = a1->mTransST[1];
-    v5 = a1->mSinCosR[1];
-    v6 = a1->mTransST[0];
-    a0->mRows[3].x = a1->mOrigWidth * (v3 - (s32) DOT2_FIXED12(v6, v5, v4, v3)) << 4;
-    a0->mRows[3].y = -a1->mOrigHeight * (a1->mSinCosR[1] + (s32) CROSS2_FIXED12(v6, v3, v4, v5) - 0x1000) << 4;
-    a0->mRows[1].x = -a1->mSinCosR[0] * FX_GetDivResult() >> 0xc;
+    widthFixed = matAnmResult->mOrigWidth << 0xc;
+    heightFixed = matAnmResult->mOrigHeight << 0xc;
+    FX_DivAsync(heightFixed, widthFixed);
+    matrix->mRows[0].x = matAnmResult->mSinCosR[1];
+    matrix->mRows[1].y = matAnmResult->mSinCosR[1];
+    matrix->mRows[0].y = matAnmResult->mSinCosR[0] * FX_GetDivResult() >> 0xc;
+    FX_DivAsync(widthFixed, heightFixed);
+    sine = matAnmResult->mSinCosR[0];
+    transT = matAnmResult->mTransST[1];
+    cosine = matAnmResult->mSinCosR[1];
+    transS = matAnmResult->mTransST[0];
+    matrix->mRows[3].x = matAnmResult->mOrigWidth * (sine - (s32) DOT2_FIXED12(transS, cosine, transT, sine)) << 4;
+    matrix->mRows[3].y = -matAnmResult->mOrigHeight * (matAnmResult->mSinCosR[1] + (s32) CROSS2_FIXED12(transS, sine, transT, cosine) - 0x1000) << 4;
+    matrix->mRows[1].x = -matAnmResult->mSinCosR[0] * FX_GetDivResult() >> 0xc;
 }
 
-void FillTexMtxAfterResetScaleTranslate(MtxFx44 *a0, NNSG3dMatAnmResult *a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s64 v5;
+void FillTexMtxAfterResetScaleTranslate(MtxFx44 *matrix, NNSG3dMatAnmResult *matAnmResult) {
+    s32 transS;
+    s32 scaleS;
+    s32 scaleT;
+    s32 negatedTransT;
+    s64 scaledTransT;
 
-    a0->mRows[0].x = a1->mScaleST[0];
-    a0->mRows[1].y = a1->mScaleST[1];
-    a0->mRows[0].y = 0;
-    v1 = a1->mTransST[0];
-    v2 = a1->mScaleST[0];
-    v3 = a1->mScaleST[1];
-    v4 = -a1->mTransST[1];
-    v5 = (s64) v4 * v3 >> 12;
-    a0->mRows[3].x = a1->mOrigWidth * -(s32) ((s64) v1 * v2 >> 12) << 4;
-    a0->mRows[3].y = -a1->mOrigHeight * (a1->mScaleST[1] + (s32) v5 - 0x1000) << 4;
-    a0->mRows[1].x = 0;
+    matrix->mRows[0].x = matAnmResult->mScaleST[0];
+    matrix->mRows[1].y = matAnmResult->mScaleST[1];
+    matrix->mRows[0].y = 0;
+    transS = matAnmResult->mTransST[0];
+    scaleS = matAnmResult->mScaleST[0];
+    scaleT = matAnmResult->mScaleST[1];
+    negatedTransT = -matAnmResult->mTransST[1];
+    scaledTransT = (s64) negatedTransT * scaleT >> 12;
+    matrix->mRows[3].x = matAnmResult->mOrigWidth * -(s32) ((s64) transS * scaleS >> 12) << 4;
+    matrix->mRows[3].y = -matAnmResult->mOrigHeight * (matAnmResult->mScaleST[1] + (s32) scaledTransT - 0x1000) << 4;
+    matrix->mRows[1].x = 0;
 }
 
-void FillTexMtxAfterResetTranslate(MtxFx44 *a0, NNSG3dMatAnmResult *a1) {
-    s32 v1;
+void FillTexMtxAfterResetTranslate(MtxFx44 *matrix, NNSG3dMatAnmResult *matAnmResult) {
+    s32 transT;
 
-    a0->mRows[0].x = 0x1000;
-    a0->mRows[1].y = 0x1000;
-    a0->mRows[0].y = 0;
-    v1 = a1->mTransST[1];
-    a0->mRows[3].x = a1->mOrigWidth * -a1->mTransST[0] << 4;
-    v1 = -v1;
-    a0->mRows[3].y = -a1->mOrigHeight * v1 << 4;
-    a0->mRows[1].x = 0;
+    matrix->mRows[0].x = 0x1000;
+    matrix->mRows[1].y = 0x1000;
+    matrix->mRows[0].y = 0;
+    transT = matAnmResult->mTransST[1];
+    matrix->mRows[3].x = matAnmResult->mOrigWidth * -matAnmResult->mTransST[0] << 4;
+    transT = -transT;
+    matrix->mRows[3].y = -matAnmResult->mOrigHeight * transT << 4;
+    matrix->mRows[1].x = 0;
 }
