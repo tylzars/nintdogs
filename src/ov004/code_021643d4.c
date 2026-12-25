@@ -457,7 +457,7 @@ s32 func_ov004_02169ec8(struct DogObject *a0, struct DogObject *a1) {
                 func_02027aac(a1, a0->mDogIndex, 0);
                 SetDogPairActionMask(0x120);
                 SetDogMeetResultOnce(0);
-                func_0204e704(a0, a1);
+                TryStartDogChase(a0, a1);
                 return 1;
             }
             func_0203e5e8(a0, 0x4d1);
@@ -959,7 +959,7 @@ void func_ov004_02168b80(struct DogObject *a0) {
     s32 v2;
 
     v1 = func_0202f9b4(a0);
-    func_0204cd9c(a0, v1);
+    UpdateDogFacingGesture(a0, v1);
     v2 = a0->mNextAnimIds[1];
     switch (v2) {
         case 0:
@@ -1086,7 +1086,7 @@ void func_ov004_02168664(struct DogObject *a0) {
 
     v2 = func_0202f9b4(a0);
     if (a0->mStateFrames < 0x78) {
-        func_0204dd00(a0, v2, 0, 0, 0);
+        UpdateDogSmellAtDog(a0, v2, FALSE, DOG_OTE_WALK, FALSE);
         return;
     }
     if (a0->mStateFrames < 0x87) {

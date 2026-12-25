@@ -2380,37 +2380,37 @@ static inline s32 func_0205146c_inline2(struct DogObject *a0) {
     return 0;
 }
 
-static inline s32 func_0204c448_inline3(struct DogObject *a0, s32 a1) {
-    s32 v1;
+static inline s32 IsDogChasing_inline(struct DogObject *dog, s32 targetIndex) {
+    s32 state;
 
-    v1 = a0->mState;
-    if (IsDogChasingTarget_inline(a0, v1, a1)) {
+    state = dog->mState;
+    if (IsDogChasingTarget_inline(dog, state, targetIndex)) {
         return 1;
     }
-    if (IsDogState601To607_inline(v1)) {
-        if (IsDogChasingTarget_inline(a0, a0->mPrevState, a1)) {
+    if (IsDogState601To607_inline(state)) {
+        if (IsDogChasingTarget_inline(dog, dog->mPrevState, targetIndex)) {
             return 1;
         }
     }
     return 0;
 }
 
-static inline s32 func_0204e900_inline4(struct DogObject *a0) {
-    struct DogObject *v1;
+static inline s32 TryStartDogState717Or718_inline(struct DogObject *dog) {
+    struct DogObject *other;
 
-    v1 = func_02036258(a0);
+    other = func_02036258(dog);
     if ((GetDogPairActionMask() & 0x20) == 0) {
-        return func_0202fa5c(a0);
+        return func_0202fa5c(dog);
     }
-    if (!v1) {
+    if (!other) {
         return 0;
     }
     switch (PickRandomBelow_inline(2)) {
         case 0:
-            func_0203e5e8(a0, 0x2cd);
+            func_0203e5e8(dog, 0x2cd);
             return 1;
         case 1:
-            func_0203e5e8(a0, 0x2ce);
+            func_0203e5e8(dog, 0x2ce);
             return 1;
         default:
             return 0;

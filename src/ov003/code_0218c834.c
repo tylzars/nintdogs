@@ -1001,7 +1001,7 @@ s32 func_ov003_02195e78(struct DogObject *a0) {
     if (a0->mDogIndex != v5) {
         if (GetDogObject(v5) != 0) {
             func_02035fcc(a0, (s16) v5);
-            func_0204e860(a0);
+            StartRandomDogChase(a0);
             return 1;
         }
         func_ov003_02198408(a0);
@@ -4092,7 +4092,7 @@ void func_ov003_0218d95c(struct DogObject *a0) {
     if (a0->mDogIndex != v8) {
         if (GetDogObject(v8) != 0) {
             func_02035fcc(a0, (s16) v8);
-            func_0204e860(a0);
+            StartRandomDogChase(a0);
             return;
         }
         func_ov003_02198408(a0);

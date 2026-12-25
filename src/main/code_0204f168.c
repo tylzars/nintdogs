@@ -4,156 +4,156 @@
 #include "main/code_020208f4.h"
 #include "code_020142a4.h"
 
-s32 func_0204f168(struct DogObject *a0, struct DogObject *a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    struct DogObject *v7;
-    struct DogObject *v11;
-    struct DogObject *v12;
-    struct DogObject *v13;
-    struct DogObject *v14;
-    struct DogObject *v15;
-    s32 v22;
+BOOL TryStartDogPairPlay(struct DogObject *dog, struct DogObject *other) {
+    s32 otherState;
+    s32 reaction;
+    s32 reaction2;
+    struct DogObject *oteOther;
+    struct DogObject *circleOther;
+    struct DogObject *gestureOther;
+    struct DogObject *facingOther;
+    struct DogObject *walkOther;
+    struct DogObject *lastOther;
+    s32 reaction3;
 
-    v1 = a1->mState;
-    switch (v1) {
+    otherState = other->mState;
+    switch (otherState) {
         default:
-            v2 = func_02027700(a0, a1);
-            if (v2 != -1 && v2 != 0 && v2 != 1) {
+            reaction = func_02027700(dog, other);
+            if (reaction != -1 && reaction != 0 && reaction != 1) {
                 break;
             }
-            func_02035fd8(a0);
-            if (!a1) {
-                return 0;
+            func_02035fd8(dog);
+            if (!other) {
+                return FALSE;
             }
-            a0->mOtherDogIndex = func_020276f8(a1);
-            func_0203e5e8(a0, 0x302);
-            return 1;
+            dog->mOtherDogIndex = func_020276f8(other);
+            func_0203e5e8(dog, 0x302);
+            return TRUE;
         case 0x2fe:
-            return 0;
+            return FALSE;
         case 0x2ff:
-            v3 = func_02027700(a0, a1);
-            if (v3 != -1 && v3 != 0) {
-                if (v3 != 1) {
+            reaction2 = func_02027700(dog, other);
+            if (reaction2 != -1 && reaction2 != 0) {
+                if (reaction2 != 1) {
                     break;
                 }
                 switch (PickRandomBelow_inline(6)) {
                     case 0:
-                        v7 = func_02036258(a0);
+                        oteOther = func_02036258(dog);
                         if ((GetDogPairActionMask() & 1) == 0) {
-                            return func_0202fa5c(a0);
+                            return func_0202fa5c(dog);
                         }
-                        if (!v7) {
-                            return 0;
+                        if (!oteOther) {
+                            return FALSE;
                         }
                         switch (PickRandomBelow_inline(2)) {
                             case 0:
-                                func_0203e5e8(a0, 0x278);
-                                return 1;
+                                func_0203e5e8(dog, 0x278);
+                                return TRUE;
                             case 1:
-                                func_0203e5e8(a0, 0x279);
-                                return 1;
+                                func_0203e5e8(dog, 0x279);
+                                return TRUE;
                             default:
-                                return 0;
+                                return FALSE;
                         }
                         break;
                     case 1:
-                        v11 = func_02036258(a0);
+                        circleOther = func_02036258(dog);
                         if ((GetDogPairActionMask() & 2) == 0) {
-                            return func_0202fa5c(a0);
+                            return func_0202fa5c(dog);
                         }
-                        if (!v11) {
-                            return 0;
+                        if (!circleOther) {
+                            return FALSE;
                         }
-                        func_0203e5e8(a0, 0x282);
-                        return 1;
+                        func_0203e5e8(dog, 0x282);
+                        return TRUE;
                     case 2:
-                        v12 = func_02036258(a0);
+                        gestureOther = func_02036258(dog);
                         if ((GetDogPairActionMask() & 4) == 0) {
-                            return func_0202fa5c(a0);
+                            return func_0202fa5c(dog);
                         }
-                        if (!v12) {
-                            return 0;
+                        if (!gestureOther) {
+                            return FALSE;
                         }
-                        func_0203e5e8(a0, 0x289);
-                        return 1;
+                        func_0203e5e8(dog, 0x289);
+                        return TRUE;
                     case 3:
-                        v13 = func_02036258(a0);
+                        facingOther = func_02036258(dog);
                         if ((GetDogPairActionMask() & 8) == 0) {
-                            return func_0202fa5c(a0);
+                            return func_0202fa5c(dog);
                         }
-                        if (!v13) {
-                            return 0;
+                        if (!facingOther) {
+                            return FALSE;
                         }
-                        func_0203e5e8(a0, 0x28f);
-                        return 1;
+                        func_0203e5e8(dog, 0x28f);
+                        return TRUE;
                     case 4:
-                        v14 = func_02036258(a0);
+                        walkOther = func_02036258(dog);
                         if ((GetDogPairActionMask() & 0x10) == 0) {
-                            return func_0202fa5c(a0);
+                            return func_0202fa5c(dog);
                         }
-                        if (!v14) {
-                            return 0;
+                        if (!walkOther) {
+                            return FALSE;
                         }
-                        a0->mEventValue = func_02027884(a0, v14);
-                        func_0203e5e8(a0, 0x295);
-                        return 1;
+                        dog->mEventValue = func_02027884(dog, walkOther);
+                        func_0203e5e8(dog, 0x295);
+                        return TRUE;
                     case 5:
-                        v15 = func_02036258(a0);
+                        lastOther = func_02036258(dog);
                         if ((GetDogPairActionMask() & 0x20) == 0) {
-                            return func_0202fa5c(a0);
+                            return func_0202fa5c(dog);
                         }
-                        if (!v15) {
-                            return 0;
+                        if (!lastOther) {
+                            return FALSE;
                         }
                         switch (PickRandomBelow_inline(2)) {
                             case 0:
-                                func_0203e5e8(a0, 0x2cd);
-                                return 1;
+                                func_0203e5e8(dog, 0x2cd);
+                                return TRUE;
                             case 1:
-                                func_0203e5e8(a0, 0x2ce);
-                                return 1;
+                                func_0203e5e8(dog, 0x2ce);
+                                return TRUE;
                             default:
-                                return 0;
+                                return FALSE;
                         }
                         break;
                 }
             } else {
                 switch (PickRandomBelow_inline(6)) {
                     case 0:
-                        func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
-                        RequestDogEvent(a1, 7);
-                        return 1;
+                        func_02035fcc(other, (s16) (s32) dog->mDogIndex);
+                        RequestDogEvent(other, 7);
+                        return TRUE;
                     case 1:
-                        func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
-                        RequestDogEvent(a1, 9);
-                        return 1;
+                        func_02035fcc(other, (s16) (s32) dog->mDogIndex);
+                        RequestDogEvent(other, 9);
+                        return TRUE;
                     case 2:
-                        func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
-                        RequestDogEvent(a1, 0xb);
-                        return 1;
+                        func_02035fcc(other, (s16) (s32) dog->mDogIndex);
+                        RequestDogEvent(other, 0xb);
+                        return TRUE;
                     case 3:
-                        func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
-                        RequestDogEvent(a1, 0xd);
-                        return 1;
+                        func_02035fcc(other, (s16) (s32) dog->mDogIndex);
+                        RequestDogEvent(other, 0xd);
+                        return TRUE;
                     case 4:
-                        func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
-                        RequestDogEvent(a1, 0xf);
-                        return 1;
+                        func_02035fcc(other, (s16) (s32) dog->mDogIndex);
+                        RequestDogEvent(other, 0xf);
+                        return TRUE;
                     case 5:
-                        func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
-                        RequestDogEvent(a1, 0x11);
-                        return 1;
+                        func_02035fcc(other, (s16) (s32) dog->mDogIndex);
+                        RequestDogEvent(other, 0x11);
+                        return TRUE;
                 }
             }
             break;
         case 0x300:
-            v22 = func_02027700(a0, a1);
-            if (v22 != -1 && v22 != 0 && v22 != 1) {
+            reaction3 = func_02027700(dog, other);
+            if (reaction3 != -1 && reaction3 != 0 && reaction3 != 1) {
                 break;
             }
-            return 0;
+            return FALSE;
     }
-    return 0;
+    return FALSE;
 }

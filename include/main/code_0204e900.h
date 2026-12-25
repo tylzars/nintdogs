@@ -4,4 +4,4 @@
 
 struct DogObject;
 
-s32 func_0204e900(struct DogObject *a0, struct DogObject *a1);
+BOOL TryStartDogPairPlayAt100(struct DogObject *dog, struct DogObject *other);

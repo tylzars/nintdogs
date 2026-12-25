@@ -3,38 +3,38 @@
 #include "code_02007de4.h"
 #include "main/code_020208f4.h"
 
-s32 func_0204f784(struct DogObject *a0) {
-    struct DogObject *v1;
-    s32 v2;
+BOOL StartDogPairReplyState(struct DogObject *dog) {
+    struct DogObject *other;
+    s32 reaction;
 
-    v1 = func_02036258(a0);
-    if (!v1) {
-        return 0;
+    other = func_02036258(dog);
+    if (!other) {
+        return FALSE;
     }
-    if (func_0202daec(a0) >= 0xd) {
-        return 0;
+    if (func_0202daec(dog) >= 0xd) {
+        return FALSE;
     }
-    if (func_0202dfe4(a0) != 0) {
-        if (func_0202daec(a0) == 0) {
-            func_0203e5e8(a0, 0x2fe);
+    if (func_0202dfe4(dog) != 0) {
+        if (func_0202daec(dog) == 0) {
+            func_0203e5e8(dog, 0x2fe);
         }
-        return 1;
+        return TRUE;
     }
-    v2 = func_02027884(a0, v1);
-    switch (v2) {
+    reaction = func_02027884(dog, other);
+    switch (reaction) {
         case 2:
-            if (func_0202daec(a0) == 0) {
-                func_0203e5e8(a0, 0x2ff);
+            if (func_0202daec(dog) == 0) {
+                func_0203e5e8(dog, 0x2ff);
             }
-            return 1;
+            return TRUE;
         case 1:
-            if (func_0202daec(a0) == 0) {
-                func_0203e5e8(a0, 0x2fe);
+            if (func_0202daec(dog) == 0) {
+                func_0203e5e8(dog, 0x2fe);
             }
-            return 1;
+            return TRUE;
         case 0:
-            func_0203e5e8(a0, 0x300);
-            return 1;
+            func_0203e5e8(dog, 0x300);
+            return TRUE;
     }
-    return 0;
+    return FALSE;
 }

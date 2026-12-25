@@ -56,7 +56,7 @@ static inline s32 func_02054eac_inline4(struct DogObject *a0, struct DogObject *
     u16 v11;
 
     v2 = func_020276f8(a1);
-    if (func_0204c448_inline3(a0, v2) != 0) {
+    if (IsDogChasing_inline(a0, v2) != 0) {
         func_0203e5e8(a0, 0x27c);
         return 1;
     }

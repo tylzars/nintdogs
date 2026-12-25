@@ -4,5 +4,5 @@
 
 struct DogObject;
 
-void func_0204d5d4(struct DogObject *a0, struct DogObject *a1);
-void func_0204d744(struct DogObject *a0, void *a1, s32 a2);
+void UpdateDogLookAroundDog(struct DogObject *dog, struct DogObject *other);
+void UpdateDogCircleDog(struct DogObject *dog, void *other, s32 canSendEvent);

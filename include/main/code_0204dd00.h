@@ -4,4 +4,7 @@
 
 struct DogObject;
 
-void func_0204dd00(struct DogObject *a0, void *a1, s32 a2, s32 a3, s32 a4);
+#define DOG_OTE_WALK 0
+#define DOG_OTE_BESIDE 1
+#define DOG_OTE_STAY 2
+void UpdateDogSmellAtDog(struct DogObject *dog, void *other, s32 usesSecondPoint, s32 moveKind, s32 picksSmellBySide);

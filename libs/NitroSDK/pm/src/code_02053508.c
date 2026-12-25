@@ -110,7 +110,7 @@ s32 func_02053a80(struct DogObject *a0) {
             return 1;
         case 1:
             v3 = func_020276f8(v1);
-            if (func_0204c448_inline3(a0, v3) != 0) {
+            if (IsDogChasing_inline(a0, v3) != 0) {
                 func_0203e5e8(a0, 0x285);
                 return 1;
             }

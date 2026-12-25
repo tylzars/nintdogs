@@ -4,10 +4,10 @@
 
 struct DogObject;
 
-s32 func_0204e4c4(struct DogObject *a0, s32 a1);
-s32 func_0204e704(struct DogObject *a0, struct DogObject *a1);
-s32 func_0204e7d0(struct DogObject *a0);
-s32 func_0204e7f4(struct DogObject *a0);
-s32 func_0204e818(struct DogObject *a0);
-s32 func_0204e83c(struct DogObject *a0);
-s32 func_0204e860(struct DogObject *a0);
+BOOL TryEndDogChase(struct DogObject *dog, s32 chaseKind);
+BOOL TryStartDogChase(struct DogObject *dog, struct DogObject *other);
+BOOL StartDogFleeState627(struct DogObject *dog);
+BOOL StartDogFleeState626(struct DogObject *dog);
+BOOL StartDogChaseState623(struct DogObject *dog);
+BOOL StartDogChaseState622(struct DogObject *dog);
+BOOL StartRandomDogChase(struct DogObject *dog);

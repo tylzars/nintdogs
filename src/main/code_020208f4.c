@@ -6738,7 +6738,7 @@ s32 func_020354a8(struct DogObject *a0, s32 a1) {
                     func_020554bc(a0, v4);
                     return 1;
                 }
-                func_0204e860(a0);
+                StartRandomDogChase(a0);
                 return 1;
             }
         }
@@ -10852,27 +10852,27 @@ void func_0202bc60(struct DogObject *a0) {
 }
 
 void func_0202bc44(struct DogObject *a0) {
-    func_0204f784(a0);
+    StartDogPairReplyState(a0);
     a0->mPendingEventKind = 0;
 }
 
 void func_0202bc28(struct DogObject *a0) {
-    func_0204e83c(a0);
+    StartDogChaseState622(a0);
     a0->mPendingEventKind = 0;
 }
 
 void func_0202bc0c(struct DogObject *a0) {
-    func_0204e818(a0);
+    StartDogChaseState623(a0);
     a0->mPendingEventKind = 0;
 }
 
 void func_0202bbf0(struct DogObject *a0) {
-    func_0204e7f4(a0);
+    StartDogFleeState626(a0);
     a0->mPendingEventKind = 0;
 }
 
 void func_0202bbd4(struct DogObject *a0) {
-    func_0204e7d0(a0);
+    StartDogFleeState627(a0);
     a0->mPendingEventKind = 0;
 }
 

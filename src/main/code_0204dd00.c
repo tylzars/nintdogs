@@ -8,171 +8,171 @@
 #include "itcm/code_01ff8058.h"
 #include "sin_cos_table.h"
 
-static inline s16 func_0204dd00_inline2(struct DogObject *a0, void *a1) {
-    Vec3 b0;
+static inline s16 IsOtherDogOnMinusSide_inline(struct DogObject *dog, void *other) {
+    Vec3 otherPos;
 
-    func_02027658(a1, &b0);
-    return MulFixedRounded_inline((b0.x - a0->mPos.x), a0->mSideAxis.x) +
-               MulFixedRounded_inline((b0.z - a0->mPos.z), a0->mSideAxis.z) <=
+    func_02027658(other, &otherPos);
+    return MulFixedRounded_inline((otherPos.x - dog->mPos.x), dog->mSideAxis.x) +
+               MulFixedRounded_inline((otherPos.z - dog->mPos.z), dog->mSideAxis.z) <=
            0;
 }
 
-static inline s32 func_0204dd00_inline3(struct DogObject *a0) {
-    if (a0->mLookTargetPos.y > MulFixedRounded_inline(func_02028120(a0), 0x300c)) {
+static inline s32 GetDogSmellHeightLevel_inline(struct DogObject *dog) {
+    if (dog->mLookTargetPos.y > MulFixedRounded_inline(func_02028120(dog), 0x300c)) {
         return 2;
     }
-    if (a0->mLookTargetPos.y > MulFixedRounded_inline(func_02028120(a0), 0x2008)) {
+    if (dog->mLookTargetPos.y > MulFixedRounded_inline(func_02028120(dog), 0x2008)) {
         return 1;
     }
     return 0;
 }
 
-void func_0204dd00(struct DogObject *a0, void *a1, s32 a2, s32 a3, s32 a4) {
-    Vec3 b0;
-    Vec3 b1;
-    Vec3 b2;
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    u16 v6;
-    s32 v9;
-    s32 v10;
+void UpdateDogSmellAtDog(struct DogObject *dog, void *other, s32 usesSecondPoint, s32 moveKind, s32 picksSmellBySide) {
+    Vec3 otherPos;
+    Vec3 otherSide;
+    Vec3 otherFront;
+    s32 xOffset;
+    s32 zOffset;
+    s32 distanceSquared;
+    s32 sideOffset;
+    s32 nearSquared;
+    u16 angle;
+    s32 targetDistanceSquared;
+    s32 heightLevel;
 
-    if (!a1) {
+    if (!other) {
         return;
     }
-    if (a2) {
-        func_020275cc(a1, &a0->mLookTargetPos);
+    if (usesSecondPoint) {
+        func_020275cc(other, &dog->mLookTargetPos);
     } else {
-        func_020275b8(a1, &a0->mLookTargetPos);
+        func_020275b8(other, &dog->mLookTargetPos);
     }
-    switch (a3) {
-        case 0:
-            a0->mMoveTargetPos = a0->mLookTargetPos;
-            func_0203910c(a0);
-            func_02037130(a0, 0x304);
+    switch (moveKind) {
+        case DOG_OTE_WALK:
+            dog->mMoveTargetPos = dog->mLookTargetPos;
+            func_0203910c(dog);
+            func_02037130(dog, 0x304);
             break;
-        case 1:
-            func_02027658(a1, &b0);
-            func_0202766c(a1, &b1);
-            func_02027680(a1, &b2);
-            v1 = b0.x - a0->mPos.x;
-            v2 = b0.z - a0->mPos.z;
-            v3 = MulFixedRounded_inline(v1, v1) + MulFixedRounded_inline(v2, v2);
-            v4 = MulFixedRounded_inline(func_02028120(a1), 0x2000);
-            if (!func_0204dd00_inline2(a0, a1)) {
-                v1 += MulFixedRounded_inline(b1.x, v4);
-                v2 += MulFixedRounded_inline(b1.z, v4);
+        case DOG_OTE_BESIDE:
+            func_02027658(other, &otherPos);
+            func_0202766c(other, &otherSide);
+            func_02027680(other, &otherFront);
+            xOffset = otherPos.x - dog->mPos.x;
+            zOffset = otherPos.z - dog->mPos.z;
+            distanceSquared = MulFixedRounded_inline(xOffset, xOffset) + MulFixedRounded_inline(zOffset, zOffset);
+            sideOffset = MulFixedRounded_inline(func_02028120(other), 0x2000);
+            if (!IsOtherDogOnMinusSide_inline(dog, other)) {
+                xOffset += MulFixedRounded_inline(otherSide.x, sideOffset);
+                zOffset += MulFixedRounded_inline(otherSide.z, sideOffset);
             } else {
-                v1 -= MulFixedRounded_inline(b1.x, v4);
-                v2 -= MulFixedRounded_inline(b1.z, v4);
+                xOffset -= MulFixedRounded_inline(otherSide.x, sideOffset);
+                zOffset -= MulFixedRounded_inline(otherSide.z, sideOffset);
             }
-            v5 = func_02028114(a0) * 9;
-            if (v3 > v5) {
-                v6 = FX_Atan2Idx(v1, v2);
-                a0->mVelocity.x +=
-                    MulFixedRounded_inline(MulFixedRounded_inline((SIN_OF_ANGLE(v6) * 3), func_02028114(a0)), 0x29);
-                a0->mVelocity.z +=
-                    MulFixedRounded_inline(MulFixedRounded_inline((COS_OF_ANGLE(v6) * 3), func_02028114(a0)), 0x29);
+            nearSquared = func_02028114(dog) * 9;
+            if (distanceSquared > nearSquared) {
+                angle = FX_Atan2Idx(xOffset, zOffset);
+                dog->mVelocity.x +=
+                    MulFixedRounded_inline(MulFixedRounded_inline((SIN_OF_ANGLE(angle) * 3), func_02028114(dog)), 0x29);
+                dog->mVelocity.z +=
+                    MulFixedRounded_inline(MulFixedRounded_inline((COS_OF_ANGLE(angle) * 3), func_02028114(dog)), 0x29);
             } else {
-                a0->mVelocity.x += MulFixedRounded_inline(v1, 0x29);
-                a0->mVelocity.z += MulFixedRounded_inline(v2, 0x29);
+                dog->mVelocity.x += MulFixedRounded_inline(xOffset, 0x29);
+                dog->mVelocity.z += MulFixedRounded_inline(zOffset, 0x29);
             }
-            func_02039128(a0);
-            AddScaledVec3(-0x4000, &b2, &a0->mPos, &a0->mFaceTargetPos);
-            func_02037130(a0, 0x300);
-            if (v3 > func_02028114(a0) * 25) {
-                func_0203e5ac(a0, 0, 0x12);
-                a0->mStep = 0;
-            } else if (v3 <= v5) {
-                a0->mStep = 1;
+            func_02039128(dog);
+            AddScaledVec3(-0x4000, &otherFront, &dog->mPos, &dog->mFaceTargetPos);
+            func_02037130(dog, 0x300);
+            if (distanceSquared > func_02028114(dog) * 25) {
+                func_0203e5ac(dog, 0, 0x12);
+                dog->mStep = 0;
+            } else if (distanceSquared <= nearSquared) {
+                dog->mStep = 1;
             } else {
-                func_0203e5ac(a0, 0, 0x11);
-                a0->mStep = 0;
+                func_0203e5ac(dog, 0, 0x11);
+                dog->mStep = 0;
             }
             break;
-        case 2:
-            func_02039128(a0);
-            func_0203910c(a0);
-            func_02037130(a0, 0x300);
-            a0->mStep = 1;
+        case DOG_OTE_STAY:
+            func_02039128(dog);
+            func_0203910c(dog);
+            func_02037130(dog, 0x300);
+            dog->mStep = 1;
             break;
     }
-    v9 = func_02036874(a0, &a0->mLookTargetPos);
-    if (a0->mStep) {
-        v10 = func_0204dd00_inline3(a0);
-        if (!a0->mTurnKind) {
-            if (a4) {
-                if (!func_0204dd00_inline2(a0, a1)) {
-                    func_0203e5ac(a0, 0, 0x88);
+    targetDistanceSquared = func_02036874(dog, &dog->mLookTargetPos);
+    if (dog->mStep) {
+        heightLevel = GetDogSmellHeightLevel_inline(dog);
+        if (!dog->mTurnKind) {
+            if (picksSmellBySide) {
+                if (!IsOtherDogOnMinusSide_inline(dog, other)) {
+                    func_0203e5ac(dog, 0, 0x88);
                 } else {
-                    func_0203e5ac(a0, 0, 0x89);
+                    func_0203e5ac(dog, 0, 0x89);
                 }
-                switch (v10) {
+                switch (heightLevel) {
                     case 2:
-                        func_0203e5ac(a0, 1, 0x1f);
+                        func_0203e5ac(dog, 1, 0x1f);
                         break;
                     case 1:
-                        func_0203e5ac(a0, 1, 0x20);
+                        func_0203e5ac(dog, 1, 0x20);
                         break;
                     case 0:
-                        func_0203e5ac(a0, 1, 0x21);
+                        func_0203e5ac(dog, 1, 0x21);
                         break;
                 }
             } else {
-                switch (v10) {
+                switch (heightLevel) {
                     case 2:
-                        func_0203e5ac(a0, 0, 0x85);
-                        func_0203e5ac(a0, 1, 0);
+                        func_0203e5ac(dog, 0, 0x85);
+                        func_0203e5ac(dog, 1, 0);
                         break;
                     case 1:
-                        func_0203e5ac(a0, 0, 0x86);
-                        func_0203e5ac(a0, 1, 0);
+                        func_0203e5ac(dog, 0, 0x86);
+                        func_0203e5ac(dog, 1, 0);
                         break;
                     case 0:
-                        func_0203e5ac(a0, 0, 0x87);
-                        func_0203e5ac(a0, 1, 0);
+                        func_0203e5ac(dog, 0, 0x87);
+                        func_0203e5ac(dog, 1, 0);
                         break;
                 }
             }
         } else {
-            func_0203e5ac(a0, 0, 0x8a);
-            switch (v10) {
+            func_0203e5ac(dog, 0, 0x8a);
+            switch (heightLevel) {
                 case 2:
-                    func_0203e5ac(a0, 1, 0x1f);
+                    func_0203e5ac(dog, 1, 0x1f);
                     break;
                 case 1:
-                    func_0203e5ac(a0, 1, 0x20);
+                    func_0203e5ac(dog, 1, 0x20);
                     break;
                 case 0:
-                    func_0203e5ac(a0, 1, 0x21);
+                    func_0203e5ac(dog, 1, 0x21);
                     break;
             }
         }
-        if (v9 < MulFixedRounded_inline(func_02028120(a0), 0x300c)) {
-            a0->mLookMode = 16;
+        if (targetDistanceSquared < MulFixedRounded_inline(func_02028120(dog), 0x300c)) {
+            dog->mLookMode = 16;
         } else {
-            a0->mLookMode = 7;
+            dog->mLookMode = 7;
         }
-        if (a3) {
+        if (moveKind) {
             return;
         }
-        if (v9 <= 0x6000) {
+        if (targetDistanceSquared <= 0x6000) {
             return;
         }
-        func_0203e5ac(a0, 0, 0x12);
-        func_0203e5ac(a0, 1, 0);
-        SetDogTrotMotion(a0);
-        a0->mLookMode = 7;
-        a0->mStep = 0;
+        func_0203e5ac(dog, 0, 0x12);
+        func_0203e5ac(dog, 1, 0);
+        SetDogTrotMotion(dog);
+        dog->mLookMode = 7;
+        dog->mStep = 0;
     } else {
-        if (v9 >= 0x3000) {
+        if (targetDistanceSquared >= 0x3000) {
             return;
         }
-        func_0203e5ac(a0, 0, 0);
-        func_02026b9c(a0);
-        a0->mStep = 1;
+        func_0203e5ac(dog, 0, 0);
+        func_02026b9c(dog);
+        dog->mStep = 1;
     }
 }

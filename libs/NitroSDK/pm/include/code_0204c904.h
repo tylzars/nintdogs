@@ -4,8 +4,8 @@
 
 struct DogObject;
 
-void func_0204c904(struct DogObject *a0, s32 a1);
-s32 func_0204cc30(struct DogObject *a0);
-void func_0204cd9c(struct DogObject *a0, void *a1);
-s32 func_0204cfa8(struct DogObject *a0, struct DogObject *a1);
-void func_0204d40c(struct DogObject *a0);
+void UpdateDogChase(struct DogObject *dog, s32 chaseKind);
+BOOL TryStartDogState606Or607(struct DogObject *dog);
+void UpdateDogFacingGesture(struct DogObject *dog, void *other);
+s32 UpdateDogRandomGesture(struct DogObject *dog, struct DogObject *other);
+void SetDogRandomGesture(struct DogObject *dog);

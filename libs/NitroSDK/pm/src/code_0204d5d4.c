@@ -6,119 +6,120 @@
 #include "itcm/code_01ff8058.h"
 #include "code_020142a4.h"
 
-void func_0204d744(struct DogObject *a0, void *a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 *v7;
-    s32 v8;
-    s32 *v9;
-    s32 v10;
-    u16 v11;
-    s32 *v12;
-    s32 v13;
-    u16 v14;
-    s32 v15;
-    s32 *v16;
-    s32 v17;
-    Vec3 b0;
+void UpdateDogCircleDog(struct DogObject *dog, void *other, s32 canSendEvent) {
+    s32 step;
+    s32 posX;
+    s32 xOffset;
+    s32 zOffset;
+    s32 sideX;
+    s32 sideZ;
+    s32 *stopSeed;
+    s32 stopRoll;
+    s32 *condition2Seed;
+    s32 condition2Next;
+    u16 condition2Roll;
+    s32 *elseSeed;
+    s32 elseNext;
+    u16 elseRoll;
+    s32 size;
+    s32 *eventSeed;
+    s32 eventRoll;
+    Vec3 otherPos;
 
-    if (a1 == 0) {
+    if (other == NULL) {
         return;
     }
-    v1 = a0->mStep;
-    switch (v1) {
+    step = dog->mStep;
+    switch (step) {
         default:
             return;
         case 0:
-            func_02027658(a1, &b0);
-            func_02027644(a1, &a0->mLookTargetPos);
-            v2 = a0->mPos.x;
-            v3 = b0.x - v2;
-            v4 = b0.z - a0->mPos.z;
-            v5 = a0->mSideAxis.x;
-            v6 = a0->mSideAxis.z;
-            if (MUL_FIXED12_ROUNDED(v3, v5) + MUL_FIXED12_ROUNDED(v4, v6) > 0) {
-                a0->mMoveTargetPos.x = v2 + (v3 << 1) - v4;
-                a0->mMoveTargetPos.y = a0->mPos.y;
-                a0->mMoveTargetPos.z = v3 + (a0->mPos.z + (v4 << 1));
+            func_02027658(other, &otherPos);
+            func_02027644(other, &dog->mLookTargetPos);
+            posX = dog->mPos.x;
+            xOffset = otherPos.x - posX;
+            zOffset = otherPos.z - dog->mPos.z;
+            sideX = dog->mSideAxis.x;
+            sideZ = dog->mSideAxis.z;
+            if (MUL_FIXED12_ROUNDED(xOffset, sideX) + MUL_FIXED12_ROUNDED(zOffset, sideZ) > 0) {
+                dog->mMoveTargetPos.x = posX + (xOffset << 1) - zOffset;
+                dog->mMoveTargetPos.y = dog->mPos.y;
+                dog->mMoveTargetPos.z = xOffset + (dog->mPos.z + (zOffset << 1));
             } else {
-                a0->mMoveTargetPos.x = v4 + (v2 + (v3 << 1));
-                a0->mMoveTargetPos.y = a0->mPos.y;
-                a0->mMoveTargetPos.z = a0->mPos.z + (v4 << 1) - v3;
+                dog->mMoveTargetPos.x = zOffset + (posX + (xOffset << 1));
+                dog->mMoveTargetPos.y = dog->mPos.y;
+                dog->mMoveTargetPos.z = dog->mPos.z + (zOffset << 1) - xOffset;
             }
-            func_0203910c(a0);
-            func_02037130(a0, 0x304);
-            func_02037ed0(a0);
-            v7 = &gDogManager->mRandomSeed;
-            v8 = *v7 * 0x10dcd + 1;
-            *v7 = v8;
-            if ((u16) ((u32) ((u16) v8 * 0x64) >> 0x10) != 0 && func_020325d0(a0) == 0) {
+            func_0203910c(dog);
+            func_02037130(dog, 0x304);
+            func_02037ed0(dog);
+            stopSeed = &gDogManager->mRandomSeed;
+            stopRoll = *stopSeed * 0x10dcd + 1;
+            *stopSeed = stopRoll;
+            if ((u16) ((u32) ((u16) stopRoll * 0x64) >> 0x10) != 0 && func_020325d0(dog) == 0) {
                 return;
             }
-            if (MUL_FIXED12_ROUNDED(v3, v3) + MUL_FIXED12_ROUNDED(v4, v4) > func_02028114(a0) * 0x19) {
-                a0->mStep = 1;
-                func_0203e5ac(a0, 0, 0x11f);
+            if (MUL_FIXED12_ROUNDED(xOffset, xOffset) + MUL_FIXED12_ROUNDED(zOffset, zOffset) >
+                func_02028114(dog) * 0x19) {
+                dog->mStep = 1;
+                func_0203e5ac(dog, 0, 0x11f);
             } else {
-                a0->mStep = 2;
-                func_0203e5ac(a0, 0, 0x11e);
+                dog->mStep = 2;
+                func_0203e5ac(dog, 0, 0x11e);
             }
-            a0->mLookMode = 0;
-            func_0202644c(a0);
-            func_02025538(a0);
-            if (a0->mConditionKind == 2) {
-                v9 = &gDogManager->mRandomSeed;
-                v10 = *v9 * 0x10dcd + 1;
-                v11 = (u32) ((u16) v10 * 6) >> 0x10;
-                *v9 = v10;
-                switch (v11) {
+            dog->mLookMode = 0;
+            func_0202644c(dog);
+            func_02025538(dog);
+            if (dog->mConditionKind == 2) {
+                condition2Seed = &gDogManager->mRandomSeed;
+                condition2Next = *condition2Seed * 0x10dcd + 1;
+                condition2Roll = (u32) ((u16) condition2Next * 6) >> 0x10;
+                *condition2Seed = condition2Next;
+                switch (condition2Roll) {
                     case 0:
-                        func_0203e5ac(a0, 1, 0x3a);
+                        func_0203e5ac(dog, 1, 0x3a);
                         return;
                     case 1:
-                        func_0203e5ac(a0, 1, 0x3b);
+                        func_0203e5ac(dog, 1, 0x3b);
                         return;
                     case 2:
-                        func_0203e5ac(a0, 1, 0x3c);
+                        func_0203e5ac(dog, 1, 0x3c);
                         return;
                     case 3:
-                        func_0203e5ac(a0, 1, 0x3d);
+                        func_0203e5ac(dog, 1, 0x3d);
                         return;
                     case 4:
-                        func_0203e5ac(a0, 1, 0x3e);
+                        func_0203e5ac(dog, 1, 0x3e);
                         return;
                     case 5:
-                        func_0203e5ac(a0, 1, 0x3f);
+                        func_0203e5ac(dog, 1, 0x3f);
                         return;
                     default:
                         break;
                 }
             } else {
-                v12 = &gDogManager->mRandomSeed;
-                v13 = *v12 * 0x10dcd + 1;
-                v14 = (u32) ((u16) v13 * 6) >> 0x10;
-                *v12 = v13;
-                switch (v14) {
+                elseSeed = &gDogManager->mRandomSeed;
+                elseNext = *elseSeed * 0x10dcd + 1;
+                elseRoll = (u32) ((u16) elseNext * 6) >> 0x10;
+                *elseSeed = elseNext;
+                switch (elseRoll) {
                     case 0:
-                        func_0203e5ac(a0, 1, 0x3a);
+                        func_0203e5ac(dog, 1, 0x3a);
                         return;
                     case 1:
-                        func_0203e5ac(a0, 1, 0x3d);
+                        func_0203e5ac(dog, 1, 0x3d);
                         return;
                     case 2:
-                        func_0203e5ac(a0, 1, 0x3e);
+                        func_0203e5ac(dog, 1, 0x3e);
                         return;
                     case 3:
-                        func_0203e5ac(a0, 1, 0x3f);
+                        func_0203e5ac(dog, 1, 0x3f);
                         return;
                     case 4:
-                        func_0203e5ac(a0, 1, 0x40);
+                        func_0203e5ac(dog, 1, 0x40);
                         return;
                     case 5:
-                        func_0203e5ac(a0, 1, 0x41);
+                        func_0203e5ac(dog, 1, 0x41);
                         return;
                     default:
                         break;
@@ -126,82 +127,82 @@ void func_0204d744(struct DogObject *a0, void *a1, s32 a2) {
             }
             break;
         case 1:
-            v15 = func_02028114(a0);
-            AddDogFrontVelocityBetweenFrames(a0, 0x10, 0x26, MUL_FIXED12_ROUNDED(v15, 0x117));
+            size = func_02028114(dog);
+            AddDogFrontVelocityBetweenFrames(dog, 0x10, 0x26, MUL_FIXED12_ROUNDED(size, 0x117));
         case 2:
-            func_02027658(a1, &a0->mMoveTargetPos);
-            func_0203910c(a0);
-            func_02037130(a0, 0x300);
-            if (func_0203535c(a0) != 0) {
-                func_0203e5ac(a0, 0, 0x13);
-                func_0203e5ac(a0, 1, 0);
-                SetDogRunAMotion(a0);
-                func_02025ba0(a0);
-                a0->mLookMode = 7;
-                a0->mStep = 0;
+            func_02027658(other, &dog->mMoveTargetPos);
+            func_0203910c(dog);
+            func_02037130(dog, 0x300);
+            if (func_0203535c(dog) != 0) {
+                func_0203e5ac(dog, 0, 0x13);
+                func_0203e5ac(dog, 1, 0);
+                SetDogRunAMotion(dog);
+                func_02025ba0(dog);
+                dog->mLookMode = 7;
+                dog->mStep = 0;
             }
-            if (a2 == 0) {
+            if (canSendEvent == 0) {
                 return;
             }
-            if (func_02035450(a0, 0xa) == 0) {
+            if (func_02035450(dog, 0xa) == 0) {
                 return;
             }
-            if (func_0203278c(a0, func_020276f8(a1)) == 0) {
+            if (func_0203278c(dog, func_020276f8(other)) == 0) {
                 return;
             }
-            v16 = &gDogManager->mRandomSeed;
-            v17 = *v16 * 0x10dcd + 1;
-            *v16 = v17;
-            if ((u16) ((u32) ((u16) v17 * 0xa) >> 0x10) != 0) {
+            eventSeed = &gDogManager->mRandomSeed;
+            eventRoll = *eventSeed * 0x10dcd + 1;
+            *eventSeed = eventRoll;
+            if ((u16) ((u32) ((u16) eventRoll * 0xa) >> 0x10) != 0) {
                 return;
             }
-            RequestDogEvent(a1, 5);
-            SetDogEventPos2(a1, &a0->mPos);
+            RequestDogEvent(other, 5);
+            SetDogEventPos2(other, &dog->mPos);
             break;
     }
 }
 
-void func_0204d5d4(struct DogObject *a0, struct DogObject *a1) {
-    s32 v1;
-    Vec3 *v2;
-    Vec3 *v3;
-    Vec3 *v4;
-    Vec3 *v5;
-    Vec3 *v6;
-    Vec3 *v7;
+void UpdateDogLookAroundDog(struct DogObject *dog, struct DogObject *other) {
+    s32 step;
+    Vec3 *sideTarget;
+    Vec3 *oppositeTarget;
+    Vec3 *lowTarget;
+    Vec3 *lowSideTarget;
+    Vec3 *lowTarget2;
+    Vec3 *lowOppositeTarget;
 
-    if (!a1) {
+    if (!other) {
         return;
     }
-    v1 = a0->mStep;
-    switch (v1) {
+    step = dog->mStep;
+    switch (step) {
         case 0:
-            func_02027644(a1, &a0->mLookTargetPos);
-            v2 = &a0->mLookTargetPos;
-            AddScaledVec3(0x6000, &a0->mSideAxis, v2, v2);
+            func_02027644(other, &dog->mLookTargetPos);
+            sideTarget = &dog->mLookTargetPos;
+            AddScaledVec3(0x6000, &dog->mSideAxis, sideTarget, sideTarget);
             break;
         case 1:
-            func_02027644(a1, &a0->mLookTargetPos);
-            v3 = &a0->mLookTargetPos;
-            AddScaledVec3(-0x6000, &a0->mSideAxis, v3, v3);
+            func_02027644(other, &dog->mLookTargetPos);
+            oppositeTarget = &dog->mLookTargetPos;
+            AddScaledVec3(-0x6000, &dog->mSideAxis, oppositeTarget, oppositeTarget);
             break;
         case 2:
-            func_02027644(a1, &a0->mLookTargetPos);
-            v4 = &a0->mLookTargetPos;
-            AddScaledVec3(-0x3000, &a0->mUpAxis, v4, v4);
-            v5 = &a0->mLookTargetPos;
-            AddScaledVec3(0x6000, &a0->mSideAxis, v5, v5);
+            func_02027644(other, &dog->mLookTargetPos);
+            lowTarget = &dog->mLookTargetPos;
+            AddScaledVec3(-0x3000, &dog->mUpAxis, lowTarget, lowTarget);
+            lowSideTarget = &dog->mLookTargetPos;
+            AddScaledVec3(0x6000, &dog->mSideAxis, lowSideTarget, lowSideTarget);
             break;
         case 3:
-            func_02027644(a1, &a0->mLookTargetPos);
-            v6 = &a0->mLookTargetPos;
-            AddScaledVec3(-0x3000, &a0->mUpAxis, v6, v6);
-            v7 = &a0->mLookTargetPos;
-            AddScaledVec3(-0x6000, &a0->mSideAxis, v7, v7);
+            func_02027644(other, &dog->mLookTargetPos);
+            lowTarget2 = &dog->mLookTargetPos;
+            AddScaledVec3(-0x3000, &dog->mUpAxis, lowTarget2, lowTarget2);
+            lowOppositeTarget = &dog->mLookTargetPos;
+            AddScaledVec3(-0x6000, &dog->mSideAxis, lowOppositeTarget, lowOppositeTarget);
             break;
     }
     if (PickRandomBelow_inline(0x3c) != 0) {
         return;
     }
-    a0->mStep = PickRandomBelow_inline(4);
+    dog->mStep = PickRandomBelow_inline(4);
 }

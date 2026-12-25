@@ -12,7 +12,7 @@ void UpdateDogState662(struct DogObject *dog) {
     s32 targetHeight;
 
     targetHeight = 0;
-    if (func_02048fe4(dog, &targetHeight, 1, 0xb4, 0xb4, 0x29a) != 0) {
+    if (UpdateDogBesideTarget(dog, &targetHeight, 1, 0xb4, 0xb4, 0x29a) != 0) {
         return;
     }
     if (func_02035450(dog, 0x14) != 0) {
@@ -41,7 +41,7 @@ void UpdateDogState663(struct DogObject *dog) {
     s32 targetHeight;
 
     targetHeight = 0;
-    if (func_02048fe4(dog, &targetHeight, 0, 0xb5, 0xb8, 0x29a) != 0) {
+    if (UpdateDogBesideTarget(dog, &targetHeight, 0, 0xb5, 0xb8, 0x29a) != 0) {
         return;
     }
     scale = func_02028120(dog);
@@ -61,7 +61,7 @@ void UpdateDogState664(struct DogObject *dog) {
     s32 targetHeight;
 
     targetHeight = 0;
-    if (func_02048fe4(dog, &targetHeight, 0, 0xb6, 0xb9, 0x29b) != 0) {
+    if (UpdateDogBesideTarget(dog, &targetHeight, 0, 0xb6, 0xb9, 0x29b) != 0) {
         return;
     }
     scale = func_02028120(dog);
@@ -76,7 +76,7 @@ void UpdateDogState665(struct DogObject *dog) {
     s32 targetHeight;
 
     targetHeight = 0;
-    if (func_02048fe4(dog, &targetHeight, 0, 0xb7, 0xba, 0x29c) != 0) {
+    if (UpdateDogBesideTarget(dog, &targetHeight, 0, 0xb7, 0xba, 0x29c) != 0) {
         return;
     }
     scale = func_02028120(dog);

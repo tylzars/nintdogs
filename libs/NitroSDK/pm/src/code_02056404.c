@@ -49,7 +49,7 @@ s32 func_02056404(struct DogObject *a0, struct DogObject *a1) {
                 case 0:
                     return TryStartDogPairState642_inline(a0);
                 case 1:
-                    return func_0204e900_inline4(a0);
+                    return TryStartDogState717Or718_inline(a0);
                 case 2:
                     return TryStartDogPairActionState_inline(a0, a1, 0x100, 0x26f, 0x18);
                 default:
@@ -63,7 +63,7 @@ s32 func_02056404(struct DogObject *a0, struct DogObject *a1) {
                 case 0:
                     return TryStartDogPairState642_inline(a0);
                 case 1:
-                    return func_0204e900_inline4(a0);
+                    return TryStartDogState717Or718_inline(a0);
                 case 2:
                     return TryStartDogPairActionState_inline(a0, a1, 0x100, 0x26f, 0x18);
                 default:

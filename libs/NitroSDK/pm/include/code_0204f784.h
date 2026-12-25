@@ -4,4 +4,4 @@
 
 struct DogObject;
 
-s32 func_0204f784(struct DogObject *a0);
+BOOL StartDogPairReplyState(struct DogObject *dog);

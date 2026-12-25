@@ -207,11 +207,11 @@ void UpdateDogState765(struct DogObject *dog) {
         return;
     }
     if (frames == 0x3c) {
-        func_0204f168(dog, partner);
+        TryStartDogPairPlay(dog, partner);
         return;
     }
     if (frames == 0x64) {
-        func_0204e900(dog, partner);
+        TryStartDogPairPlayAt100(dog, partner);
     }
 }
 
@@ -219,7 +219,7 @@ void UpdateDogState766(struct DogObject *dog) {
     struct DogObject *targetDog;
 
     targetDog = func_02036258(dog);
-    func_0204d5d4(dog, targetDog);
+    UpdateDogLookAroundDog(dog, targetDog);
     func_020358c8(dog);
     if (func_02028714(dog, 0, 1) != 0) {
         return;
