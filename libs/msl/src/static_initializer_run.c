@@ -1,4 +1,4 @@
-#include "code_02063898.h"
+#include "static_initializer_run.h"
 #include "types.h"
 
 void __call_static_initializers(void) {

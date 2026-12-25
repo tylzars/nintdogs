@@ -1,5 +1,5 @@
-#include "code_0205ede4.h"
-#include "code_0205eb60.h"
+#include "format_put_buffer.h"
+#include "memory_copy_fill_and_search.h"
 
 void *memcpy(void *dst, const void *src, u32 count);
 

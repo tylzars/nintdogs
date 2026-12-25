@@ -1,7 +1,7 @@
 #include "code_020c4408.h"
 #include "code_020c4038.h"
 #include "code_020033f8.h"
-#include "code_0205ece8.h"
+#include "bounded_string_print.h"
 #include "vector_add_subtract_dot.h"
 #include "texture_pattern_anim_names.h"
 #include "archive_file_address.h"

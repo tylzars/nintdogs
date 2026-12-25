@@ -1,7 +1,7 @@
 #include "microphone_result_store_callback.h"
-#include "code_0205ece8.h"
-#include "code_0205ede4.h"
-#include "code_0205ee34.h"
+#include "bounded_string_print.h"
+#include "format_put_buffer.h"
+#include "number_text_format.h"
 
 int vsnprintf(char *buffer, u32 size, const char *format, u8 *args) {
     FormatPutTarget target;

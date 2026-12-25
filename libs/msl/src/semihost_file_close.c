@@ -1,4 +1,4 @@
-#include "code_02063774.h"
+#include "semihost_file_close.h"
 
 s32 SwiCloseFile(void) {
     return 0;

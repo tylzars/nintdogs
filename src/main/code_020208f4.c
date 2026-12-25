@@ -47,7 +47,7 @@
 #include "data_02139014.h"
 #include "code_020a6ff8.h"
 #include "ov006/code_021612f0.h"
-#include "code_0205ece8.h"
+#include "bounded_string_print.h"
 #include "main/data_0212c9dc.h"
 #include "sin_cos_table.h"
 #include "itcm/code_01ffe698.h"

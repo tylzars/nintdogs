@@ -1,4 +1,4 @@
-#include "code_020637b4.h"
+#include "destructors_and_console_read.h"
 
 struct MWiDestructorChain *gGlobalDestructorChain;
 

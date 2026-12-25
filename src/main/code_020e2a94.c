@@ -1,7 +1,7 @@
 #include "main/code_020e2a94.h"
 #include "code_020033f8.h"
 #include "code_020039b8.h"
-#include "code_0205ece8.h"
+#include "bounded_string_print.h"
 #include "palette_obj_oam_loading.h"
 #include "code_0208cc84.h"
 #include "main/code_020c6858.h"

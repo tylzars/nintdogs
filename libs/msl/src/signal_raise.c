@@ -1,5 +1,5 @@
-#include "code_02061db0.h"
-#include "code_0205e39c.h"
+#include "signal_raise.h"
+#include "program_exit.h"
 #include "mutex_try_lock.h"
 #include "reentrant_thread_mutex.h"
 #include "thread_creation_and_scheduling.h"

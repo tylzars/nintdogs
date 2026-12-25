@@ -1,4 +1,4 @@
-#include "code_020609e8.h"
+#include "integer_text_format.h"
 
 static inline char *WriteNumberSign(char *cursor, s32 isNegative, u8 signMode) {
     if (isNegative != 0) {

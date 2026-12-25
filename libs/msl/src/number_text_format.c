@@ -1,12 +1,12 @@
 #include "microphone_result_store_callback.h"
-#include "code_020609e8.h"
-#include "code_0205e954.h"
-#include "code_0205eb60.h"
-#include "code_020611e0.h"
-#include "code_02061f00.h"
-#include "code_02062294.h"
-#include "code_020622f4.h"
-#include "code_02062f30.h"
+#include "integer_text_format.h"
+#include "stream_write_and_wide_string_conversion.h"
+#include "memory_copy_fill_and_search.h"
+#include "print_format_specifier_parsing.h"
+#include "narrow_string_functions.h"
+#include "string_length_count.h"
+#include "double_digits_math_functions.h"
+#include "double_to_decimal_digits.h"
 
 #pragma dont_reuse_strings off
 

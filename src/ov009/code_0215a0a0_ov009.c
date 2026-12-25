@@ -5,7 +5,7 @@
 #include "code_02004270.h"
 #include "code_020039b8.h"
 #include "code_0200615c.h"
-#include "code_0205ece8.h"
+#include "bounded_string_print.h"
 #include "background_screen_loading.h"
 #include "palette_obj_oam_loading.h"
 #include "render_object_add_anim.h"

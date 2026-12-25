@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_0205e570.h"
+#include "float_trap_dispatch.h"
 
 struct FloatTrapTable {
     /* 00 */ u8 pad_00[0x4];

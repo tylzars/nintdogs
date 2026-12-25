@@ -4,7 +4,7 @@
 #include "code_02009bc0.h"
 #include "main/code_020208f4.h"
 #include "code_020c2b08.h"
-#include "code_0205ece8.h"
+#include "bounded_string_print.h"
 #include "material_poly_attr_mask.h"
 #include "texture_pattern_anim_names.h"
 #include "archive_file_address.h"

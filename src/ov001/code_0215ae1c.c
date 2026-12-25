@@ -9,7 +9,7 @@
 #include "main/code_020ece5c.h"
 #include "vram_transfer_queue.h"
 #include "code_020033f8.h"
-#include "code_0205ece8.h"
+#include "bounded_string_print.h"
 #include "character_data_unpack.h"
 #include "palette_block_lookup.h"
 #include "layout_entry_getters.h"

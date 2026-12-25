@@ -7,7 +7,7 @@
 #include "code_0200615c.h"
 #include "code_0200658c.h"
 #include "main/code_020208f4.h"
-#include "code_0205ece8.h"
+#include "bounded_string_print.h"
 #include "toon_table_clear_color.h"
 #include "itcm/code_01ffde40.h"
 #include "code_02088dd0.h"

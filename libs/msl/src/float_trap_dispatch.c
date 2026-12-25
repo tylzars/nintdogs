@@ -1,6 +1,6 @@
 #include "float_status.h"
-#include "code_02061db0.h"
-#include "code_020638d0.h"
+#include "signal_raise.h"
+#include "float_status_getters.h"
 
 union WordPair FloatTrapDispatch(union WordPair firstPair, union WordPair secondPair, s32 statusFlags) {
     struct FloatTrapTable *floatTrapTable;

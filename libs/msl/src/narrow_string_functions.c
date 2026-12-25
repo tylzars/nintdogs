@@ -1,4 +1,4 @@
-#include "code_02061f00.h"
+#include "narrow_string_functions.h"
 
 char *strcpy(char *dst, const char *src) {
     u8 *dstCursor;

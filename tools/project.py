@@ -81,8 +81,6 @@ PATH_COMPILERS = {
     "src/main/code_02081e6c.c": "1.2/base",
     "src/main/code_020f130c.c": "1.2/b56",
     # Files that copy struct arguments without moving sp (docs/compiler.md).
-    "libs/msl/src/code_0205e570.c": "1.2/b56",
-    "libs/msl/src/code_0205ee34.c": "1.2/b56",
     "src/main/code_020d2d84.c": "1.2/b56",
     "src/ov001/code_0215ae1c.c": "1.2/b56",
     "src/ov014/code_0215a0a0_ov014.c": "1.2/b56",
@@ -114,6 +112,8 @@ PATH_COMPILERS = {
     "libs/NitroSDK/pm/src/sleep_callback_add_delete.c": "1.2/base",
     "libs/NitroSystem/g2d/src/aligned_text_draw.c": "1.2/b56",
     "libs/NitroSystem/g2d/src/layout_rect_hit_test.c": "1.2/b56",
+    "libs/msl/src/float_trap_dispatch.c": "1.2/b56",
+    "libs/msl/src/number_text_format.c": "1.2/b56",
 }
 # Flags from CC_FLAGS that sources under these paths must not get.
 PATH_DROP_FLAGS = {
@@ -145,18 +145,18 @@ PATH_DROP_FLAGS = {
 # ("ec++"): its operator new/delete then take no throw() and get no exception-specification frame.
 PATH_CPP_DIALECT = {}
 PATH_ADD_FLAGS = {
-    "libs/msl/src/code_0205e954.c": ["-avoid_byte all"],
-    "libs/msl/src/code_0205eb60.c": ["-avoid_byte all"],
-    "libs/msl/src/code_0205ece8.c": ["-avoid_byte all"],
-    "libs/msl/src/code_0205ee34.c": ["-avoid_byte all"],
-    "libs/msl/src/code_020637b4.c": ["-avoid_byte all"],
-    "libs/msl/src/code_020609e8.c": ["-avoid_byte all"],
-    "libs/msl/src/code_020611e0.c": ["-avoid_byte all"],
-    "libs/msl/src/code_02061db0.c": ["-avoid_byte all"],
-    "libs/msl/src/code_02061f00.c": ["-avoid_byte all"],
-    "libs/msl/src/code_020622f4.c": ["-avoid_byte all"],
-    "libs/msl/src/code_02062f30.c": ["-avoid_byte all"],
     # "src/": ["-thumb"],
+    "libs/msl/src/bounded_string_print.c": ["-avoid_byte all"],
+    "libs/msl/src/destructors_and_console_read.c": ["-avoid_byte all"],
+    "libs/msl/src/double_digits_math_functions.c": ["-avoid_byte all"],
+    "libs/msl/src/double_to_decimal_digits.c": ["-avoid_byte all"],
+    "libs/msl/src/integer_text_format.c": ["-avoid_byte all"],
+    "libs/msl/src/memory_copy_fill_and_search.c": ["-avoid_byte all"],
+    "libs/msl/src/narrow_string_functions.c": ["-avoid_byte all"],
+    "libs/msl/src/number_text_format.c": ["-avoid_byte all"],
+    "libs/msl/src/print_format_specifier_parsing.c": ["-avoid_byte all"],
+    "libs/msl/src/signal_raise.c": ["-avoid_byte all"],
+    "libs/msl/src/stream_write_and_wide_string_conversion.c": ["-avoid_byte all"],
 }
 # Sources compiled with a precompiled prefix header: path -> header. The build precompiles the header with the
 # source's own flags into build/<ver>/pch/<header stem>.mch and compiles the source with -prefix on it. Objects the

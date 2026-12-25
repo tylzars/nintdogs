@@ -1,5 +1,5 @@
-#include "code_0205e884.h"
-#include "code_0205e954.h"
+#include "file_flush_buffer.h"
+#include "stream_write_and_wide_string_conversion.h"
 
 void ConvertNewlinesNop(u8 *buffer, u32 *remaining);
 

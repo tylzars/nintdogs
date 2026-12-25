@@ -4,7 +4,7 @@
 #include "main/code_020208f4.h"
 #include "main/code_02115084.h"
 #include "main/code_020c78f4.h"
-#include "code_0205ece8.h"
+#include "bounded_string_print.h"
 #include "archive_file_address.h"
 #include "mounted_archive_unmount.h"
 #include "itcm/code_01ffde40.h"

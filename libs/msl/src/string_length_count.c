@@ -1,4 +1,4 @@
-#include "code_02062294.h"
+#include "string_length_count.h"
 
 s32 strlen(const char *string) {
     s32 length;

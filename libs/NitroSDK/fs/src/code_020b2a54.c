@@ -12,7 +12,7 @@
 #include "sin_cos_table.h"
 #include "code_020b6a24.h"
 #include "code_020b60d4.h"
-#include "scan_text_random.h"
+#include "random_number_sequence.h"
 
 s32 gDogView9EyeHeightKind0 = 0x5000;
 s32 gDogView9TargetHeightScaleKind0 = 0x2800;

@@ -1,5 +1,5 @@
-#include "code_020622f4.h"
-#include "code_02062f30.h"
+#include "double_digits_math_functions.h"
+#include "double_to_decimal_digits.h"
 #include "s_copysign.h"
 
 #pragma dont_reuse_strings off

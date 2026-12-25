@@ -1,6 +1,6 @@
 #include "main/code_02117310.h"
 #include "code_020033f8.h"
-#include "code_0205ece8.h"
+#include "bounded_string_print.h"
 #include "character_data_unpack.h"
 #include "palette_block_lookup.h"
 #include "archive_file_address.h"

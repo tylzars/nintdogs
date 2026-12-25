@@ -1,7 +1,7 @@
 #include "main/code_0211800c.h"
 #include "resource_name_lookup.h"
 #include "code_020033f8.h"
-#include "code_0205ece8.h"
+#include "bounded_string_print.h"
 #include "texture_pattern_anim_names.h"
 #include "archive_file_address.h"
 #include "code_020a7924.h"

@@ -7,7 +7,7 @@
 #include "file_open_read_and_seek.h"
 #include "background_screen_loading.h"
 #include "character_data_unpack.h"
-#include "code_0205ece8.h"
+#include "bounded_string_print.h"
 #include "background_character_loading.h"
 
 struct NNSG2dCharacterData *gDebugFontChars;

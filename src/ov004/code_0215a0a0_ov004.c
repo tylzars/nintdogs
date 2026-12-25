@@ -3,7 +3,7 @@
 #include "code_0200615c.h"
 #include "code_02006fd8.h"
 #include "main/code_020208f4.h"
-#include "code_0205ece8.h"
+#include "bounded_string_print.h"
 #include "graphics_init_and_modes.h"
 #include "character_data_unpack.h"
 #include "palette_block_lookup.h"

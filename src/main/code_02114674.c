@@ -7,7 +7,7 @@
 #include "code_020a7924.h"
 #include "file_cancel.h"
 #include "main/code_02112af0.h"
-#include "code_0205ece8.h"
+#include "bounded_string_print.h"
 #include "archive_file_address.h"
 #include "archive_memory_load.h"
 #include "file_read_calls.h"

@@ -1,8 +1,8 @@
-#include "code_0205e954.h"
-#include "code_0205e884.h"
-#include "code_0205eb38.h"
-#include "code_02061f00.h"
-#include "print_memory_multibyte_write.h"
+#include "stream_write_and_wide_string_conversion.h"
+#include "file_flush_buffer.h"
+#include "wide_char_to_byte.h"
+#include "narrow_string_functions.h"
+#include "standard_streams_flush_all.h"
 
 s32 wcstombs(char *dest, u16 *source, u32 limit) {
     u32 written;

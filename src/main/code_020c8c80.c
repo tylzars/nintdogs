@@ -1,7 +1,7 @@
 #include "main/code_020c8c80.h"
 #include "main/code_020c8af0.h"
 #include "code_020033f8.h"
-#include "code_02061f00.h"
+#include "narrow_string_functions.h"
 #include "nvram_mac_address_check.h"
 #include "owner_info_getter.h"
 #include "main/code_020ca670.h"

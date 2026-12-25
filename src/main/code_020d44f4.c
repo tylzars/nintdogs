@@ -4,7 +4,7 @@
 #include "code_02006fd8.h"
 #include "code_02007344.h"
 #include "code_02006a20.h"
-#include "code_0205ece8.h"
+#include "bounded_string_print.h"
 #include "background_screen_loading.h"
 #include "palette_obj_oam_loading.h"
 #include "character_data_unpack.h"

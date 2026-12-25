@@ -1,6 +1,6 @@
 #pragma once
 
-#include "scan_text_random.h"
+#include "random_number_sequence.h"
 #include "code_020b2a54.h"
 
 struct ItemObject;

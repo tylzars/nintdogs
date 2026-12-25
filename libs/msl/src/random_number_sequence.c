@@ -1,4 +1,4 @@
-#include "scan_text_random.h"
+#include "random_number_sequence.h"
 
 extern u32 gRandValue;
 

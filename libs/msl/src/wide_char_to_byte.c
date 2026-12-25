@@ -1,5 +1,5 @@
-#include "code_0205eb38.h"
-#include "code_0205eb60.h"
+#include "wide_char_to_byte.h"
+#include "memory_copy_fill_and_search.h"
 
 char gLocaleTimeFormatHMS[4] = "%T";
 CharConversionFunctions gCharConversionFunctions = {(int (*)(u16 *, const char *, u32)) MbtowcSingleByte,
