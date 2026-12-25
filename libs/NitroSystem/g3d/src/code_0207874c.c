@@ -1,9 +1,9 @@
 #include "code_0207874c.h"
 #include "code_02079730.h"
 
-const struct Unk02079b0cT data_02129248[9] = {{4, {5, 7, 8}}, {3, {5, 6, 8}}, {3, {4, 6, 7}},
-                                              {1, {2, 7, 8}}, {0, {2, 6, 8}}, {0, {1, 6, 7}},
-                                              {1, {2, 4, 5}}, {0, {2, 3, 5}}, {0, {1, 3, 4}}};
+const struct RotPivotRow gRotPivotIndices[9] = {{4, {5, 7, 8}}, {3, {5, 6, 8}}, {3, {4, 6, 7}},
+                                                {1, {2, 7, 8}}, {0, {2, 6, 8}}, {0, {1, 6, 7}},
+                                                {1, {2, 4, 5}}, {0, {2, 3, 5}}, {0, {1, 3, 4}}};
 
 BOOL getRotDataByIdx_(MtxFx33 *a0, const s16 *a1, const s16 *a2, u32 a3) {
     s32 *v1;
@@ -21,10 +21,10 @@ BOOL getRotDataByIdx_(MtxFx33 *a0, const s16 *a1, const s16 *a2, u32 a3) {
         v4 = v2[1];
         v5 = v2[2];
         v1[v3] = (v2[0] & 0x10) ? -0x1000 : 0x1000;
-        v1[data_02129248[v3].mUnk_00] = v4;
-        v1[data_02129248[v3].mUnk_01[0]] = v5;
-        v1[data_02129248[v3].mUnk_01[1]] = (v2[0] & 0x20) ? -v5 : v5;
-        v1[data_02129248[v3].mUnk_01[2]] = (v2[0] & 0x40) ? -v4 : v4;
+        v1[gRotPivotIndices[v3].mFirstElement] = v4;
+        v1[gRotPivotIndices[v3].mOtherElements[0]] = v5;
+        v1[gRotPivotIndices[v3].mOtherElements[1]] = (v2[0] & 0x20) ? -v5 : v5;
+        v1[gRotPivotIndices[v3].mOtherElements[2]] = (v2[0] & 0x40) ? -v4 : v4;
         return FALSE;
     } else {
         v2 = &a2[(a3 & 0x7fff) * 5];

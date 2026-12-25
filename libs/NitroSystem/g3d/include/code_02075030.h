@@ -3,9 +3,9 @@
 #include "types.h"
 #include "code_020742bc.h"
 
-extern u32 data_0213cb90[];
-extern u32 data_0213cb98[];
-extern s32 data_0213cbc0[];
+extern u32 gPrjMapTexImageParamCommand[];
+extern u32 gEnvMapTexImageParamCommand[];
+extern s32 gPrjMapTextureMtx[];
 
 void NNSi_G3dFuncSbc_PRJMAP(NNSG3dRS *a0, u32 a1);
 void NNSi_G3dFuncSbc_ENVMAP(NNSG3dRS *a0, u32 a1);
@@ -16,28 +16,28 @@ void NNSi_G3dFuncSbc_CALLDL(NNSG3dRS *a0, u32 a1);
 #include "matrix_4x3_basic_2.h"
 #include "vector_by_matrix_multiply.h"
 
-struct Unk02075838D {
-    /* 00 */ MtxFx43 mUnk_00;
-    /* 30 */ MtxFx33 mUnk_30;
+struct EvpMtx {
+    /* 00 */ MtxFx43 mMtx;
+    /* 30 */ MtxFx33 mNrmMtx;
 };
 
-struct Unk021524c0 {
-    /* 00 */ s32 mUnk_00[16];
-    /* 40 */ s32 mUnk_40[9];
+struct EvpCacheEntry {
+    /* 00 */ s32 mMtx[16];
+    /* 40 */ s32 mNrmMtx[9];
 };
 
 void NNSi_G3dFuncSbc_NODEMIX(NNSG3dRS *a0, u32 a1);
 
-struct Unk0213cc00 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04[2];
-    /* 0c */ MtxFx33 mUnk_0c;
-    /* 30 */ Vec3 mUnk_30;
-    /* 3c */ Vec3 mUnk_3c;
+struct SbcBillboardCommand {
+    /* 00 */ u32 mPackedOps;
+    /* 04 */ u32 mOpArgs[2];
+    /* 0c */ MtxFx33 mMatrix;
+    /* 30 */ Vec3 mPosition;
+    /* 3c */ Vec3 mScale;
 };
 
 void MTX_Copy43To44_(const void *a0, void *a1);
-extern struct Unk0213cc00 data_0213cc48;
+extern struct SbcBillboardCommand gSbcBillboardYCommand;
 s32 MIi_CpuSend32(const void *a0, volatile void *a1, u32 a2);
 
 void NNSi_G3dFuncSbc_BBY(NNSG3dRS *state, u32 mode);
@@ -45,10 +45,10 @@ void NNSi_G3dFuncSbc_BBY(NNSG3dRS *state, u32 mode);
 #include "code_02077618.h"
 
 s32 MI_Zero36B(s32 *a0);
-extern const u8 data_02129124[][4];
-extern void (*data_0213cba0[])(NNSG3dRS *, u32, const NNSG3dResMatData *, u32);
-extern void (*data_0213cbb0[])(NNSG3dRS *, u32, NNSG3dResShpData *, u32);
-extern struct Unk0213cc00 data_0213cc00;
+extern const u8 pivotUtil_[][4];
+extern void (*NNS_G3dFuncSbcMatTable[])(NNSG3dRS *, u32, const NNSG3dResMatData *, u32);
+extern void (*NNS_G3dFuncSbcShpTable[])(NNSG3dRS *, u32, NNSG3dResShpData *, u32);
+extern struct SbcBillboardCommand gSbcBillboardCommand;
 
 void NNSi_G3dFuncSbc_BB(NNSG3dRS *state, u32 mode);
 void NNSi_G3dFuncSbc_NODEDESC(NNSG3dRS *renderState, u32 option);
@@ -58,14 +58,14 @@ void NNSi_G3dFuncSbc_MAT(NNSG3dRS *renderState, u32 option);
 
 #include "code_02073dc4.h"
 
-struct Unk0213cc90 {
+struct SbcFuncTable {
     /* 00 */ void (*mUnk_00[32])(NNSG3dRS *, u32);
 };
 
-extern const u32 data_02129104[];
-extern struct Unk0213cc90 data_0213cc90;
+extern const u32 matColorMask_[];
+extern struct SbcFuncTable NNS_G3dFuncSbcTable;
 extern NNSG3dRS *NNS_G3dRS;
-extern NNSG3dMatAnmResult data_021510c0[];
+extern NNSG3dMatAnmResult gMatCache[];
 
 void NNSi_G3dFuncSbc_MAT_InternalDefault(NNSG3dRS *renderState, u32 option, const NNSG3dResMatData *matData,
                                          u32 materialIndex);

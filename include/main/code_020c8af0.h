@@ -16,7 +16,7 @@ struct MatAnim;
 struct NsbcaAnim;
 struct ModelRes;
 struct View3d;
-struct Unk0213cc90;
+struct SbcFuncTable;
 struct ModelLoader;
 struct SystemFlags;
 struct G3dManager;

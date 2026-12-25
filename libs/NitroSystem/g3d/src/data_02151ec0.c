@@ -2,6 +2,6 @@
 #include "code_02075030.h"
 #include "code_0207b494.h"
 
-struct Unk021524c0 data_021524c0[64];
+struct EvpCacheEntry gEvpCache[64];
 
-struct Unk0207b494B data_02151ec0[64];
+struct JntScale data_02151ec0[64];

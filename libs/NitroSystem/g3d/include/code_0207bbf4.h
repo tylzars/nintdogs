@@ -6,7 +6,7 @@
 #include "matrix_concat_and_fixed_division.h"
 #include "types.h"
 
-extern void (*data_0213cd50[])();
+extern void (*gTexMatrixFillTableAfterReset[])();
 
 void FillTexMtxNoResetScaleTranslate(MtxFx44 *a0, NNSG3dMatAnmResult *a1);
 void FillTexMtxNoResetRotateTranslate(MtxFx44 *a0, NNSG3dMatAnmResult *a1);

@@ -8,8 +8,8 @@
 #include "geometry_flush_and_node_opcodes.h"
 #include "registers.h"
 
-s32 data_02153dc8;
-s32 *data_02153dc0;
+s32 NNS_G3dFlagUseFastDma;
+s32 *NNS_G3dGeBuffer;
 
 volatile u32 NNS_G3dFlagGXDmaAsync;
 
@@ -18,7 +18,7 @@ void simpleUnlock_(s32 *target) {
 }
 
 s32 NNS_G3dGeUseFastDma(s32 enabled) {
-    data_02153dc8 = enabled;
+    NNS_G3dFlagUseFastDma = enabled;
     return enabled;
 }
 
@@ -30,7 +30,7 @@ void NNS_G3dGeSendDL(u8 *commands, u32 commandLength) {
         return;
     }
     NNS_G3dGeFlushBuffer();
-    v0 = data_02153dc8;
+    v0 = NNS_G3dFlagUseFastDma;
     NNS_G3dFlagGXDmaAsync = 1;
     if (v0 != 0) {
         MI_SendGXCommandAsyncFast(GXi_DmaId, commands, commandLength, (void (*)(u32)) simpleUnlock_,
@@ -43,21 +43,21 @@ void NNS_G3dGeSendDL(u8 *commands, u32 commandLength) {
 void NNS_G3dGeBufferOP_N(s32 command, void *parameters, s32 parameterCount) {
     s32 v0;
 
-    if (data_02153dc0 != 0) {
+    if (NNS_G3dGeBuffer != 0) {
         if (NNS_G3dFlagGXDmaAsync != 0) {
-            v0 = data_02153dc0[0];
+            v0 = NNS_G3dGeBuffer[0];
             if ((u32) (v0 + 1 + parameterCount) <= 0xc0) {
-                data_02153dc0[0] = v0 + 1;
-                (data_02153dc0 + 1)[v0] = command;
+                NNS_G3dGeBuffer[0] = v0 + 1;
+                (NNS_G3dGeBuffer + 1)[v0] = command;
                 if (parameterCount == 0) {
                     return;
                 }
-                MIi_CpuCopyFast(parameters, data_02153dc0 + 1 + data_02153dc0[0], parameterCount << 2);
-                data_02153dc0[0] += parameterCount;
+                MIi_CpuCopyFast(parameters, NNS_G3dGeBuffer + 1 + NNS_G3dGeBuffer[0], parameterCount << 2);
+                NNS_G3dGeBuffer[0] += parameterCount;
                 return;
             }
         }
-        if (data_02153dc0[0] != 0) {
+        if (NNS_G3dGeBuffer[0] != 0) {
             NNS_G3dGeFlushBuffer();
         } else if (NNS_G3dFlagGXDmaAsync != 0) {
             NNS_G3dGeWaitSendDL();

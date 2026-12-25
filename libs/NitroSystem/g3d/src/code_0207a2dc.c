@@ -14,7 +14,7 @@ void NNSi_G3dAnmObjInitNsBta(NNSG3dAnmObj *pAnmObj, NNSG3dResTexSRTAnm *pResAnm,
     vu16 v4;
 
     v1 = OFFSET_PTR(NNSG3dResMat, pResMdl, pResMdl->mOfsMat);
-    pAnmObj->mFuncAnm = data_0213cb00;
+    pAnmObj->mFuncAnm = NNS_G3dFuncAnmMatNsBtaDefault;
     pAnmObj->mNumMapData = pResMdl->mInfo.mNumMat;
     v4 = 0;
     MIi_CpuClear16(v4, pAnmObj->mMapData, pAnmObj->mNumMapData * sizeof(u16));

@@ -3,6 +3,6 @@
 extern CaptureParam sCapParam;
 
 void InitCaptureState(void) {
-    sCaptureClearedWord = 0;
+    sIsThreadCreated = 0;
     sCapParam.mActiveFlag = 0;
 }

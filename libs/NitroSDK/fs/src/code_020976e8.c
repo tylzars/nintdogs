@@ -97,7 +97,7 @@ BOOL SetInstrumentWave(s32 bankId, s32 instrument, s32 key, const struct WaveDat
     ReadBankInstData(bank, instrument, key, &inst);
     inst.mType = 4;
     inst.mSimple.mWave.mSecond = (u32) wave >> 0x10;
-    inst.mSimple.mKeyAndEnvelope.mUnk_00 = key;
+    inst.mSimple.mKeyAndEnvelope.mKey = key;
     inst.mSimple.mWave.mFirst = (u32) wave;
     WriteBankInstData(bank, instrument, key, &inst);
     return TRUE;

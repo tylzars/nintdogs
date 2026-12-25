@@ -27,4 +27,4 @@ typedef struct CaptureParam {
     /* 4c */ s32 mVolume;
 } CaptureParam;
 void InitCaptureState(void);
-extern s32 sCaptureClearedWord;
+extern s32 sIsThreadCreated;

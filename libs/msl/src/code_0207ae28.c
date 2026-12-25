@@ -11,57 +11,57 @@ void NNSi_G3dSendTexSRTSi3d(NNSG3dMatAnmResult *a0) {
     s32 v5;
     s32 v6;
     s32 v7;
-    struct Unk0207b2ccY b0;
+    struct TexMtx43Command b0;
 
     if (a0->mFlag & 8) {
-        b0.mUnk_00 = 0x101710;
+        b0.mCommand = 0x101710;
     } else {
-        b0.mUnk_00 = 0x101910;
+        b0.mCommand = 0x101910;
     }
-    b0.mUnk_04 = 3;
-    b0.mUnk_38 = 2;
-    b0.mUnk_08.mRows[3].z = 0;
-    b0.mUnk_08.mRows[2].z = 0;
-    b0.mUnk_08.mRows[2].y = 0;
-    b0.mUnk_08.mRows[2].x = 0;
-    b0.mUnk_08.mRows[1].z = 0;
-    b0.mUnk_08.mRows[1].x = 0;
-    b0.mUnk_08.mRows[0].z = 0;
-    b0.mUnk_08.mRows[0].y = 0;
+    b0.mMtxModeTex = 3;
+    b0.mMtxModePosVec = 2;
+    b0.mMatrix.mRows[3].z = 0;
+    b0.mMatrix.mRows[2].z = 0;
+    b0.mMatrix.mRows[2].y = 0;
+    b0.mMatrix.mRows[2].x = 0;
+    b0.mMatrix.mRows[1].z = 0;
+    b0.mMatrix.mRows[1].x = 0;
+    b0.mMatrix.mRows[0].z = 0;
+    b0.mMatrix.mRows[0].y = 0;
     if ((a0->mFlag & 4) != 0) {
-        b0.mUnk_08.mRows[3].x = 0;
-        b0.mUnk_08.mRows[3].y = 0;
+        b0.mMatrix.mRows[3].x = 0;
+        b0.mMatrix.mRows[3].y = 0;
         if ((a0->mFlag & 1) != 0) {
-            b0.mUnk_08.mRows[0].x = 0x1000;
-            b0.mUnk_08.mRows[1].y = 0x1000;
+            b0.mMatrix.mRows[0].x = 0x1000;
+            b0.mMatrix.mRows[1].y = 0x1000;
         } else {
-            b0.mUnk_08.mRows[0].x = a0->mScaleST[0];
-            b0.mUnk_08.mRows[1].y = a0->mScaleST[1];
+            b0.mMatrix.mRows[0].x = a0->mScaleST[0];
+            b0.mMatrix.mRows[1].y = a0->mScaleST[1];
         }
     } else if ((a0->mFlag & 1) != 0) {
-        b0.mUnk_08.mRows[3].x = -(a0->mTransST[0] << 4) * a0->mOrigWidth;
-        b0.mUnk_08.mRows[3].y = -(a0->mTransST[1] << 4) * a0->mOrigHeight;
-        b0.mUnk_08.mRows[0].x = 0x1000;
-        b0.mUnk_08.mRows[1].y = 0x1000;
+        b0.mMatrix.mRows[3].x = -(a0->mTransST[0] << 4) * a0->mOrigWidth;
+        b0.mMatrix.mRows[3].y = -(a0->mTransST[1] << 4) * a0->mOrigHeight;
+        b0.mMatrix.mRows[0].x = 0x1000;
+        b0.mMatrix.mRows[1].y = 0x1000;
     } else {
         v4 = a0->mScaleST[0];
         v5 = a0->mTransST[0];
-        b0.mUnk_08.mRows[3].x = a0->mOrigWidth * -(s32) ((s64) v4 * v5 >> 8);
+        b0.mMatrix.mRows[3].x = a0->mOrigWidth * -(s32) ((s64) v4 * v5 >> 8);
         v6 = a0->mScaleST[1];
         v7 = a0->mTransST[1];
-        b0.mUnk_08.mRows[3].y = a0->mOrigHeight * -(s32) ((s64) v6 * v7 >> 8);
-        b0.mUnk_08.mRows[0].x = a0->mScaleST[0];
-        b0.mUnk_08.mRows[1].y = a0->mScaleST[1];
+        b0.mMatrix.mRows[3].y = a0->mOrigHeight * -(s32) ((s64) v6 * v7 >> 8);
+        b0.mMatrix.mRows[0].x = a0->mScaleST[0];
+        b0.mMatrix.mRows[1].y = a0->mScaleST[1];
     }
     if (a0->mMagW != 0x1000) {
-        b0.mUnk_08.mRows[0].x = (s32) ((s64) a0->mMagW * b0.mUnk_08.mRows[0].x >> 12);
-        b0.mUnk_08.mRows[3].x = (s32) ((s64) a0->mMagW * b0.mUnk_08.mRows[3].x >> 12);
+        b0.mMatrix.mRows[0].x = (s32) ((s64) a0->mMagW * b0.mMatrix.mRows[0].x >> 12);
+        b0.mMatrix.mRows[3].x = (s32) ((s64) a0->mMagW * b0.mMatrix.mRows[3].x >> 12);
     }
     if (a0->mMagH != 0x1000) {
-        b0.mUnk_08.mRows[1].y = (s32) ((s64) a0->mMagH * b0.mUnk_08.mRows[1].y >> 12);
-        b0.mUnk_08.mRows[3].y = (s32) ((s64) a0->mMagH * b0.mUnk_08.mRows[3].y >> 12);
+        b0.mMatrix.mRows[1].y = (s32) ((s64) a0->mMagH * b0.mMatrix.mRows[1].y >> 12);
+        b0.mMatrix.mRows[3].y = (s32) ((s64) a0->mMagH * b0.mMatrix.mRows[3].y >> 12);
     }
-    NNS_G3dGeBufferOP_N(b0.mUnk_00, (u32 *) &b0 + 1, 0xe);
+    NNS_G3dGeBufferOP_N(b0.mCommand, (u32 *) &b0 + 1, 0xe);
 }
 
 void NNSi_G3dSendJointSRTMaya(NNSG3dJntAnmResult *jntAnmResult) {
@@ -116,9 +116,9 @@ void NNSi_G3dGetJointScaleMaya(NNSG3dJntAnmResult *jntAnmResult, void *scaleValu
         if ((v1 & 2) != 0) {
             v5 = command[1];
             NNS_G3dRS->mIsScaleCacheOne[v5 >> 5] &= ~(1 << (v5 & 0x1f));
-            data_02151ec0[v5].mUnk_0c.x = v3[1].x;
-            data_02151ec0[v5].mUnk_0c.y = v3[1].y;
-            data_02151ec0[v5].mUnk_0c.z = v3[1].z;
+            data_02151ec0[v5].mInvScale.x = v3[1].x;
+            data_02151ec0[v5].mInvScale.y = v3[1].y;
+            data_02151ec0[v5].mInvScale.z = v3[1].z;
         }
     }
     if ((v1 & 1) != 0) {
@@ -127,7 +127,7 @@ void NNSi_G3dGetJointScaleMaya(NNSG3dJntAnmResult *jntAnmResult, void *scaleValu
         if (((1 << (v8 & 0x1f)) & NNS_G3dRS->mIsScaleCacheOne[v8 >> 5]) != 0) {
             jntAnmResult->mFlag |= 8;
         } else {
-            jntAnmResult->mScaleEx0 = data_02151ec0[v8].mUnk_0c;
+            jntAnmResult->mScaleEx0 = data_02151ec0[v8].mInvScale;
         }
     }
     jntAnmResult->mFlag |= 0x10;

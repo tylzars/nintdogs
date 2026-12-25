@@ -13,7 +13,7 @@ void NNSi_G3dAnmObjInitNsBtp(NNSG3dAnmObj *pAnmObj, NNSG3dResTexPatAnm *pResAnm,
     vu16 v4;
 
     v1 = OFFSET_PTR(NNSG3dResMat, pResMdl, pResMdl->mOfsMat);
-    pAnmObj->mFuncAnm = data_0213cb04;
+    pAnmObj->mFuncAnm = NNS_G3dFuncAnmMatNsBtpDefault;
     pAnmObj->mNumMapData = pResMdl->mInfo.mNumMat;
     pAnmObj->mResAnm = pResAnm;
     v4 = 0;

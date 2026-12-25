@@ -40,16 +40,16 @@ void getMdlRot_(NNSG3dJntAnmResult *out) {
             MI_Zero36B(out->mRot.mElements);
             v9 = (v3->mFlag & 0x100) != 0 ? -0x1000 : 0x1000;
             out->mRot.mElements[v6] = v9;
-            out->mRot.mElements[data_02129248[v6].mUnk_00] = v7;
-            out->mRot.mElements[data_02129248[v6].mUnk_01[0]] = v8;
+            out->mRot.mElements[gRotPivotIndices[v6].mFirstElement] = v7;
+            out->mRot.mElements[gRotPivotIndices[v6].mOtherElements[0]] = v8;
             if ((v3->mFlag & 0x200) != 0) {
                 v8 = -v8;
             }
-            out->mRot.mElements[data_02129248[v6].mUnk_01[1]] = v8;
+            out->mRot.mElements[gRotPivotIndices[v6].mOtherElements[1]] = v8;
             if ((v3->mFlag & 0x400) != 0) {
                 v7 = -v7;
             }
-            out->mRot.mElements[data_02129248[v6].mUnk_01[2]] = v7;
+            out->mRot.mElements[gRotPivotIndices[v6].mOtherElements[2]] = v7;
         } else {
             out->mRot.mElements[0] = v3->mRotFirst;
             out->mRot.mElements[1] = v4[0];

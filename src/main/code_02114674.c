@@ -74,19 +74,19 @@ void InitDogAcce(s32 *heap) {
     InitGroupNode(&gDogAcce->mNode);
     gDogAcce->mHeap = CreateFrmHeapFromFront(heap, 0xa000);
     for (i = 0; i < 3; i++) {
-        gDogAcce->mArcFiles[i].mUnk_50 = CreateFrmHeapFromFront(gDogAcce->mHeap, 0x2800);
-        gDogAcce->mArcFiles[i].mUnk_44 = HeapAllocAligned(gDogAcce->mArcFiles[i].mUnk_50, 0x27c0, 0x10);
+        gDogAcce->mArcFiles[i].mHeap = CreateFrmHeapFromFront(gDogAcce->mHeap, 0x2800);
+        gDogAcce->mArcFiles[i].mBuffer = HeapAllocAligned(gDogAcce->mArcFiles[i].mHeap, 0x27c0, 0x10);
         gDogAcce->mSlots[i].mHeap = CreateFrmHeapFromFront(gDogAcce->mHeap, 0x800);
         NNS_FndRecordStateForFrmHeap(gDogAcce->mSlots[i].mHeap, gDogAcceHeapTags[i]);
     }
     gDogAcce->mSlotCallback = NULL;
     for (i = 0; i < 3; i++) {
-        struct Unk02087e90 *arcFile;
+        struct DogAcceArcFile *arcFile;
 
         arcFile = &gDogAcce->mArcFiles[i];
-        InitFile(&arcFile->mUnk_00);
-        arcFile->mUnk_4c = NULL;
-        arcFile->mUnk_48 = 0;
+        InitFile(&arcFile->mFile);
+        arcFile->mArchive = NULL;
+        arcFile->mArcName = 0;
     }
     for (i = 0; i < 3; i++) {
         struct DogAcceModel *model;
@@ -114,20 +114,20 @@ void InitDogAcce(s32 *heap) {
 void ReleaseDogAcce(void) {
     s16 i;
     FSArchive *noArchive;
-    struct Unk02087e90 *arcFile;
+    struct DogAcceArcFile *arcFile;
     FSArchive *archive;
 
     noArchive = NULL;
     for (i = 0; i < 3; i++) {
         arcFile = &gDogAcce->mArcFiles[i];
-        if (IsFileOpen(&arcFile->mUnk_00)) {
-            CancelFile(&arcFile->mUnk_00);
-            FS_WaitAsync(&arcFile->mUnk_00);
+        if (IsFileOpen(&arcFile->mFile)) {
+            CancelFile(&arcFile->mFile);
+            FS_WaitAsync(&arcFile->mFile);
         }
-        archive = arcFile->mUnk_4c;
+        archive = arcFile->mArchive;
         if (archive != NULL) {
             ArchiveUnload(archive);
-            arcFile->mUnk_4c = noArchive;
+            arcFile->mArchive = noArchive;
         }
     }
     gDogAcce = NULL;
@@ -159,9 +159,9 @@ void UpdateDogAcceLoad(void) {
     struct DogAcceModel *model;
     struct DogAcceSlot *slot;
     struct ItemObject *object;
-    struct Unk02087e90 *nextFile;
+    struct DogAcceArcFile *nextFile;
     const struct DogAccessory *accessory;
-    struct Unk02087e90 *arcFile;
+    struct DogAcceArcFile *arcFile;
     struct DogAcceManager *manager;
     char toonPath[0x40];
     char modelPath[0x40];
@@ -172,16 +172,16 @@ void UpdateDogAcceLoad(void) {
         switch (gDogAcce->mLoadStep) {
             case DOG_ACCE_LOAD_ARCHIVE:
                 arcFile = &gDogAcce->mArcFiles[loadIndex];
-                if (IsFileOpen(&arcFile->mUnk_00)) {
-                    if (IsFileBusy_inline(&arcFile->mUnk_00)) {
+                if (IsFileOpen(&arcFile->mFile)) {
+                    if (IsFileBusy_inline(&arcFile->mFile)) {
                         return;
                     }
-                    arcFile->mUnk_4c = (FSArchive *) arcFile->mUnk_44;
-                    ArchiveLoadFromMemory(arcFile->mUnk_4c, gDogAcceArcNames[loadIndex],
-                                          (NNSiFndArchiveHeader *) (arcFile->mUnk_44 + 0x60));
-                    FS_CloseFile(&arcFile->mUnk_00);
-                    DC_FlushRange(arcFile->mUnk_4c, 0x27c0);
-                    snprintf(toonPath, 0x40, gDogAcceNkbsdPathFormat, gDogAcceArcNames[loadIndex], arcFile->mUnk_48);
+                    arcFile->mArchive = (FSArchive *) arcFile->mBuffer;
+                    ArchiveLoadFromMemory(arcFile->mArchive, gDogAcceArcNames[loadIndex],
+                                          (NNSiFndArchiveHeader *) (arcFile->mBuffer + 0x60));
+                    FS_CloseFile(&arcFile->mFile);
+                    DC_FlushRange(arcFile->mArchive, 0x27c0);
+                    snprintf(toonPath, 0x40, gDogAcceNkbsdPathFormat, gDogAcceArcNames[loadIndex], arcFile->mArcName);
                     arcFile = ArchiveFileGetAddress(toonPath);
                     if (arcFile == NULL) {
                         return;
@@ -230,11 +230,11 @@ void UpdateDogAcceLoad(void) {
             manager = gDogAcce;
             nextFile = &manager->mArcFiles[i];
             accessory = &gDogAccessories[manager->mRequests[i].mKind];
-            nextFile->mUnk_48 = (s32) accessory->mArcNames[manager->mRequests[i].mVariant];
-            snprintf(narcPath, 0x40, gDogAcceNarcPathFormat, nextFile->mUnk_48);
-            if (FS_OpenFile(&nextFile->mUnk_00, narcPath)) {
-                FS_ReadFileAsync(nextFile, nextFile->mUnk_44 + 0x60,
-                                 nextFile->mUnk_00.mProp.w.mUnk_08 - nextFile->mUnk_00.mProp.w.mUnk_04);
+            nextFile->mArcName = (s32) accessory->mArcNames[manager->mRequests[i].mVariant];
+            snprintf(narcPath, 0x40, gDogAcceNarcPathFormat, nextFile->mArcName);
+            if (FS_OpenFile(&nextFile->mFile, narcPath)) {
+                FS_ReadFileAsync(nextFile, nextFile->mBuffer + 0x60,
+                                 nextFile->mFile.mProp.w.mUnk_08 - nextFile->mFile.mProp.w.mUnk_04);
             }
             gDogAcce->mModels[i].mModelName = accessory->mModelNames[gDogAcce->mRequests[i].mVariant];
             slot = gDogAcce->mSlots;
@@ -292,7 +292,7 @@ BOOL RequestDogAcce(struct DogAcceRequest *request) {
 
 BOOL UnloadDogAcceSlot(s32 slotIndex) {
     struct DogAcceSlot *slot;
-    struct Unk02087e90 *arcFile;
+    struct DogAcceArcFile *arcFile;
     u32 heapTag;
 
     if (gDogAcce->mLoadIndex != slotIndex) {
@@ -307,8 +307,8 @@ BOOL UnloadDogAcceSlot(s32 slotIndex) {
             RemoveModelRes(gDogAcce->mModels[slotIndex].mModelRes);
         }
         arcFile = &gDogAcce->mArcFiles[slotIndex];
-        ArchiveUnload(arcFile->mUnk_4c);
-        arcFile->mUnk_4c = NULL;
+        ArchiveUnload(arcFile->mArchive);
+        arcFile->mArchive = NULL;
         heapTag = gDogAcceHeapTags[slotIndex];
         NNS_FndFreeByStateToFrmHeap(gDogAcce->mSlots[slotIndex].mHeap, heapTag);
         NNS_FndRecordStateForFrmHeap(gDogAcce->mSlots[slotIndex].mHeap, heapTag);

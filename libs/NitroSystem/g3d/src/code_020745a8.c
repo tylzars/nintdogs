@@ -23,13 +23,13 @@
 #include "code_02074c60.h"
 #include "code_02074fd4.h"
 
-NNSG3dFuncAnmBlendMat data_0213cb14 = NNSi_G3dAnmBlendMat;
-NNSG3dFuncAnmBlendJnt data_0213cb10 = NNSi_G3dAnmBlendJnt;
-NNSG3dFuncAnmBlendVis data_0213cb0c = NNSi_G3dAnmBlendVis;
-NNSG3dFuncAnm data_0213cb08 = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBma;
-NNSG3dFuncAnm data_0213cb04 = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBtp;
-NNSG3dFuncAnm data_0213cb00 = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBta;
-NNSG3dFuncAnm data_0213cafc = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBca;
+NNSG3dFuncAnmBlendMat NNS_G3dFuncBlendMatDefault = NNSi_G3dAnmBlendMat;
+NNSG3dFuncAnmBlendJnt NNS_G3dFuncBlendJntDefault = NNSi_G3dAnmBlendJnt;
+NNSG3dFuncAnmBlendVis NNS_G3dFuncBlendVisDefault = NNSi_G3dAnmBlendVis;
+NNSG3dFuncAnm NNS_G3dFuncAnmMatNsBmaDefault = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBma;
+NNSG3dFuncAnm NNS_G3dFuncAnmMatNsBtpDefault = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBtp;
+NNSG3dFuncAnm NNS_G3dFuncAnmMatNsBtaDefault = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBta;
+NNSG3dFuncAnm NNS_G3dFuncAnmJntNsBcaDefault = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBca;
 NNSG3dFuncAnm NNS_G3dFuncAnmVisNsBvaDefault = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBva;
 NNSG3dAnmObjInitFunc NNS_G3dAnmObjInitFuncArray[10] = {
     {'M', 0, 'MA', (void (*)(NNSG3dAnmObj *, void *, const NNSG3dResMdl *)) NNSi_G3dAnmObjInitNsBma},
@@ -65,8 +65,8 @@ void NNS_G3dRenderObjInit(NNSG3dRenderObj *renderObj, NNSG3dResMdl *resMdl) {
     vu32 v1 = 0;
 
     MIi_CpuClear32(v1, renderObj, sizeof(NNSG3dRenderObj));
-    renderObj->mFuncBlendMat = data_0213cb14;
-    renderObj->mFuncBlendJnt = data_0213cb10;
-    renderObj->mFuncBlendVis = data_0213cb0c;
+    renderObj->mFuncBlendMat = NNS_G3dFuncBlendMatDefault;
+    renderObj->mFuncBlendJnt = NNS_G3dFuncBlendJntDefault;
+    renderObj->mFuncBlendVis = NNS_G3dFuncBlendVisDefault;
     renderObj->mResMdl = resMdl;
 }

@@ -4,14 +4,14 @@
 #include "code_020742bc.h"
 #include "matrix_concat_and_fixed_division.h"
 
-struct Unk0207b494B;
+struct JntScale;
 
-struct Unk0207b494B {
-    /* 00 */ Vec3 mUnk_00;
-    /* 0c */ Vec3 mUnk_0c;
+struct JntScale {
+    /* 00 */ Vec3 mScale;
+    /* 0c */ Vec3 mInvScale;
 };
 
-extern void (*data_0213cd30[])();
+extern void (*gTexMatrixFillTableNoReset[])();
 
 void NNSi_G3dGetJointScaleSi3d(NNSG3dJntAnmResult *a0, void *a1, u8 *a2, u32 a3);
 void NNSi_G3dSendJointSRTSi3d(NNSG3dJntAnmResult *a0);

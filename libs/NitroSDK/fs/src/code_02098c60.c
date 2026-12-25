@@ -229,7 +229,7 @@ static inline void SetVoiceKeyWave_inline(u32 wave, s32 bankId, s32 instrument, 
     inst.mType = 4;
     inst.mSimple.mWave.mFirst = wave;
     inst.mSimple.mWave.mSecond = wave >> 0x10;
-    inst.mSimple.mKeyAndEnvelope.mUnk_00 = key;
+    inst.mSimple.mKeyAndEnvelope.mKey = key;
     WriteBankInstData(bank, instrument, key, &inst);
 }
 

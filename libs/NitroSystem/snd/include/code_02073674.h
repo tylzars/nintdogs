@@ -5,6 +5,6 @@
 #include "types.h"
 #include "code_0207353c.h"
 
-extern NNSSndStrmPlayer data_021508e8[];
+extern NNSSndStrmPlayer sStrmPlayer[];
 
 void func_02073674(void);

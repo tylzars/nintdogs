@@ -5,10 +5,10 @@
 #include "model_set_and_texture_getters.h"
 #include "texture_pattern_anim_lookup.h"
 
-typedef struct Unk020786f4 {
-    /* 00 */ u8 mUnk_00[8];
-    /* 08 */ NNSG3dResDict mUnk_08;
-} Unk020786f4;
+typedef struct NNSG3dResAnmSet {
+    /* 00 */ u8 mHeader[8];
+    /* 08 */ NNSG3dResDict mDict;
+} NNSG3dResAnmSet;
 
 const u32 *NNSi_G3dGetTexPatAnmPlttNameByIdx(const NNSG3dResTexPatAnm *pPatAnm, u8 plttIdx);
 const u32 *NNSi_G3dGetTexPatAnmTexNameByIdx(const NNSG3dResTexPatAnm *pPatAnm, u8 texIdx);

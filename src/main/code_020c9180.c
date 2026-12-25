@@ -166,8 +166,8 @@ struct G3dManager *InitG3dManager(NNSFndHeapHandle heap) {
     struct G3dManager *manager;
 
     gG3dManager = HeapAlloc(heap, 0x44);
-    gSavedNodeDescFunc = data_0213cc90.mUnk_00[6];
-    data_0213cc90.mUnk_00[6] = ProcessNodeDescCommand;
+    gSavedNodeDescFunc = NNS_G3dFuncSbcTable.mUnk_00[6];
+    NNS_G3dFuncSbcTable.mUnk_00[6] = ProcessNodeDescCommand;
     NNS_G3dGeSetBuffer((s32 *) gGeBuffer);
     gG3dManager->mModelResList = CreateModelResList(heap);
     gG3dManager->mPolygonIdRanges = NULL;
@@ -181,13 +181,13 @@ struct G3dManager *InitG3dManager(NNSFndHeapHandle heap) {
     return manager;
 }
 
-struct Unk0213cc90 *ReleaseG3dManager(void) {
+struct SbcFuncTable *ReleaseG3dManager(void) {
     void (*nodeDescFunc)(NNSG3dRS *, u32);
 
     nodeDescFunc = gSavedNodeDescFunc;
     gG3dManager = NULL;
-    data_0213cc90.mUnk_00[6] = nodeDescFunc;
-    return &data_0213cc90;
+    NNS_G3dFuncSbcTable.mUnk_00[6] = nodeDescFunc;
+    return &NNS_G3dFuncSbcTable;
 }
 
 void InitPolygonIdRanges(NNSFndHeapHandle heap, s32 count) {

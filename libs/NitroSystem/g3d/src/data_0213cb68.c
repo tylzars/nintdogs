@@ -6,7 +6,7 @@
 #include "code_0207ae28.h"
 #include "code_0207b494.h"
 
-NNSG3dGetJointScale data_0213cb74[3] = {
+NNSG3dGetJointScale NNS_G3dGetJointScale_FuncArray[3] = {
     (NNSG3dGetJointScale) NNSi_G3dGetJointScaleBasic,
     NNSi_G3dGetJointScaleMaya,
     NNSi_G3dGetJointScaleSi3d,

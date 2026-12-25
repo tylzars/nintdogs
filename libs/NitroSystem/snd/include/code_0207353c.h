@@ -11,17 +11,17 @@
 #include "thread_creation_and_scheduling.h"
 #include "code_02073090.h"
 
-struct Unk02087e90;
-struct Unk02087e90 {
-    /* 00 */ FSFile mUnk_00;
-    /* 44 */ u8 *mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ FSArchive *mUnk_4c;
-    /* 50 */ s32 *mUnk_50;
+struct DogAcceArcFile;
+struct DogAcceArcFile {
+    /* 00 */ FSFile mFile;
+    /* 44 */ u8 *mBuffer;
+    /* 48 */ s32 mArcName;
+    /* 4c */ FSArchive *mArchive;
+    /* 50 */ s32 *mHeap;
 };
 
-extern NNSFndList data_021508c8;
-extern OSMutex data_021508d4;
+extern NNSFndList sStrmCommandList;
+extern OSMutex sStrmMutex;
 
 void func_0207353c(NNSSndStrmPlayer *a0);
 void func_020735dc(NNSSndStrmPlayer *a0);

@@ -157,8 +157,8 @@ s32 NNS_G3dResDefaultSetup(NNSG3dResFileHeader *file) {
 }
 
 void NNS_G3dGeSetBuffer(s32 *commandBuffer) {
-    if (!data_02153dc0) {
+    if (!NNS_G3dGeBuffer) {
         *commandBuffer = 0;
-        data_02153dc0 = commandBuffer;
+        NNS_G3dGeBuffer = commandBuffer;
     }
 }

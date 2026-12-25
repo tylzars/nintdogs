@@ -36,21 +36,21 @@
 
 NNSG3dRS *NNS_G3dRS;
 
-const u8 data_02129124[9][4] = {{4, 5, 7, 8}, {3, 5, 6, 8}, {3, 4, 6, 7}, {1, 2, 7, 8}, {0, 2, 6, 8},
-                                {0, 1, 6, 7}, {1, 2, 4, 5}, {0, 2, 3, 5}, {0, 1, 3, 4}};
-u32 data_0213cb90[2] = {0x2a, 0};
-u32 data_0213cb98[2] = {0x2a, 0};
-void (*data_0213cba0[4])(NNSG3dRS *, u32, const NNSG3dResMatData *, u32) = {NNSi_G3dFuncSbc_MAT_InternalDefault, NULL,
-                                                                            NULL, NULL};
-void (*data_0213cbb0[4])(NNSG3dRS *, u32, NNSG3dResShpData *, u32) = {NNSi_G3dFuncSbc_SHP_InternalDefault, NULL, NULL,
-                                                                      NULL};
-s32 data_0213cbc0[16] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x10000, 0, 0, 0, 0, 0x10000};
-struct Unk0213cc00 data_0213cc00 = {
+const u8 pivotUtil_[9][4] = {{4, 5, 7, 8}, {3, 5, 6, 8}, {3, 4, 6, 7}, {1, 2, 7, 8}, {0, 2, 6, 8},
+                             {0, 1, 6, 7}, {1, 2, 4, 5}, {0, 2, 3, 5}, {0, 1, 3, 4}};
+u32 gPrjMapTexImageParamCommand[2] = {0x2a, 0};
+u32 gEnvMapTexImageParamCommand[2] = {0x2a, 0};
+void (*NNS_G3dFuncSbcMatTable[4])(NNSG3dRS *, u32, const NNSG3dResMatData *,
+                                  u32) = {NNSi_G3dFuncSbc_MAT_InternalDefault, NULL, NULL, NULL};
+void (*NNS_G3dFuncSbcShpTable[4])(NNSG3dRS *, u32, NNSG3dResShpData *, u32) = {NNSi_G3dFuncSbc_SHP_InternalDefault,
+                                                                               NULL, NULL, NULL};
+s32 gPrjMapTextureMtx[16] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x10000, 0, 0, 0, 0, 0x10000};
+struct SbcBillboardCommand gSbcBillboardCommand = {
     0x1b171012, {1, 2}, {{{{0x1000, 0, 0}, {0, 0x1000, 0}, {0, 0, 0x1000}}}}, {0, 0, 0}, {0, 0, 0}};
-const u32 data_02129104[8] = {0, 0x7fff, 0x7fff0000, 0x7fff7fff, 0x8000, 0xffff, 0x7fff8000, 0x7fffffff};
-struct Unk0213cc00 data_0213cc48 = {
+const u32 matColorMask_[8] = {0, 0x7fff, 0x7fff0000, 0x7fff7fff, 0x8000, 0xffff, 0x7fff8000, 0x7fffffff};
+struct SbcBillboardCommand gSbcBillboardYCommand = {
     0x1b171012, {1, 2}, {{{{0x1000, 0, 0}, {0, 0x1000, 0}, {0, 0, 0x1000}}}}, {0, 0, 0}, {0, 0, 0}};
-struct Unk0213cc90 data_0213cc90 = {
+struct SbcFuncTable NNS_G3dFuncSbcTable = {
     {
         NNSi_G3dFuncSbc_NOP,
         NNSi_G3dFuncSbc_RET,
@@ -69,7 +69,7 @@ struct Unk0213cc90 data_0213cc90 = {
     },
 };
 
-NNSG3dMatAnmResult data_021510c0[64];
+NNSG3dMatAnmResult gMatCache[64];
 
 static inline u32 RunSbcCallbackAtTiming(NNSG3dRS *renderState, u32 cbIndex, u32 *cbTiming, u32 timing) {
     if (*cbTiming == timing) {
@@ -86,7 +86,7 @@ void G3dDrawInternal_Loop_(NNSG3dRS *renderState) {
     do {
         renderState->mFlag &= ~0x40;
         v2 = *renderState->mC;
-        data_0213cc90.mUnk_00[v2 & 0x1f](renderState, v2 & 0xe0);
+        NNS_G3dFuncSbcTable.mUnk_00[v2 & 0x1f](renderState, v2 & 0xe0);
     } while ((renderState->mFlag & 0x20) == 0);
 }
 
@@ -106,7 +106,7 @@ void G3dDrawInternal_(NNSG3dRS *renderState, NNSG3dRenderObj *renderObj) {
     renderState->mResNodeInfo = &renderObj->mResMdl->mNodeInfo;
     renderState->mResMat = OFFSET_PTR(NNSG3dResMat, renderObj->mResMdl, renderObj->mResMdl->mOfsMat);
     renderState->mResShp = OFFSET_PTR(void, renderObj->mResMdl, renderObj->mResMdl->mOfsShp);
-    renderState->mFuncJntScale = data_0213cb74[renderObj->mResMdl->mInfo.mScalingRule];
+    renderState->mFuncJntScale = NNS_G3dGetJointScale_FuncArray[renderObj->mResMdl->mInfo.mScalingRule];
     renderState->mFuncJntMtx = data_0213cb68[renderObj->mResMdl->mInfo.mScalingRule];
     renderState->mFuncTexMtx = data_0213cb80[renderObj->mResMdl->mInfo.mTexMtxMode];
     renderState->mPosScale = renderObj->mResMdl->mInfo.mPosScale;
@@ -267,14 +267,14 @@ void NNSi_G3dFuncSbc_MAT_InternalDefault(NNSG3dRS *renderState, u32 option, cons
         } else if ((option == 0x20 || option == 0x40) &&
                    (renderState->mIsMatCached[materialIndex >> 5] & (1 << (materialIndex & 0x1f))) != 0) {
             v2 = renderState->mRenderObj->mRecMatAnm != 0 ? renderState->mRenderObj->mRecMatAnm + materialIndex
-                                                          : &data_021510c0[materialIndex];
+                                                          : &gMatCache[materialIndex];
         } else {
             if (renderState->mRenderObj->mRecMatAnm != 0) {
                 renderState->mIsMatCached[materialIndex >> 5] |= 1 << (materialIndex & 0x1f);
                 v2 = renderState->mRenderObj->mRecMatAnm + materialIndex;
             } else if (option == 0x40) {
                 renderState->mIsMatCached[materialIndex >> 5] |= 1 << (materialIndex & 0x1f);
-                v2 = &data_021510c0[materialIndex];
+                v2 = &gMatCache[materialIndex];
             } else {
                 v2 = &renderState->mTmpMatAnmResult;
             }
@@ -285,9 +285,9 @@ void NNSi_G3dFuncSbc_MAT_InternalDefault(NNSG3dRS *renderState, u32 option, cons
                  MATERIAL_DROP_ALPHA) != 0) {
                 v2->mFlag |= 0x20;
             }
-            v1 = data_02129104[(matData->mFlag >> 6) & 7];
+            v1 = matColorMask_[(matData->mFlag >> 6) & 7];
             v2->mPrmMatColor0 = (NNS_G3dGlb.mPrmMatColor0 & ~v1) | (matData->mDiffAmb & v1);
-            v1 = data_02129104[(matData->mFlag >> 9) & 7];
+            v1 = matColorMask_[(matData->mFlag >> 9) & 7];
             v2->mPrmMatColor1 = (NNS_G3dGlb.mPrmMatColor1 & ~v1) | (matData->mSpecEmi & v1);
             v1 = matData->mPolyAttrMask;
             v2->mPrmPolygonAttr = (NNS_G3dGlb.mPrmPolygonAttr & ~v1) | (matData->mPolyAttr & v1);
@@ -371,7 +371,7 @@ void NNSi_G3dFuncSbc_MAT(NNSG3dRS *renderState, u32 option) {
             v3 = renderState->mResMat;
             v4 = OFFSET_PTR(NNSG3dResDictEntryHeader, &v3->mDict, v3->mDict.mOfsEntry);
             v5 = OFFSET_PTR(NNSG3dResMatData, v3, *DICT_ENTRY(u32, v4, v2));
-            data_0213cba0[v5->mItemTag](renderState, option, v5, v2);
+            NNS_G3dFuncSbcMatTable[v5->mItemTag](renderState, option, v5, v2);
         }
     }
     renderState->mC += 2;
@@ -417,7 +417,7 @@ void NNSi_G3dFuncSbc_SHP(NNSG3dRS *renderState, u32 option) {
         v2 = renderState->mC[1];
         v4 = OFFSET_PTR(NNSG3dResDictEntryHeader, &v3->mDict, v3->mDict.mOfsEntry);
         v5 = OFFSET_PTR(NNSG3dResShpData, v3, *DICT_ENTRY(u32, v4, v2));
-        data_0213cbb0[v5->mItemTag](renderState, option, v5, v2);
+        NNS_G3dFuncSbcShpTable[v5->mItemTag](renderState, option, v5, v2);
     }
     renderState->mC += 2;
 }
@@ -518,16 +518,16 @@ void NNSi_G3dFuncSbc_NODEDESC(NNSG3dRS *renderState, u32 option) {
                     MI_Zero36B(v9->mRot.mElements);
                     v12 += 2;
                     v9->mRot.mElements[v16] = (v13->mFlag & NODE_DATA_ROT_FIXED_NEGATIVE) ? -0x1000 : 0x1000;
-                    v9->mRot.mElements[data_02129124[v16][0]] = v1;
-                    v9->mRot.mElements[data_02129124[v16][1]] = v2;
+                    v9->mRot.mElements[pivotUtil_[v16][0]] = v1;
+                    v9->mRot.mElements[pivotUtil_[v16][1]] = v2;
                     if (v13->mFlag & NODE_DATA_ROT_FLIP_SECOND) {
                         v2 = -v2;
                     }
-                    v9->mRot.mElements[data_02129124[v16][2]] = v2;
+                    v9->mRot.mElements[pivotUtil_[v16][2]] = v2;
                     if (v13->mFlag & NODE_DATA_ROT_FLIP_FIRST) {
                         v1 = -v1;
                     }
-                    v9->mRot.mElements[data_02129124[v16][3]] = v1;
+                    v9->mRot.mElements[pivotUtil_[v16][3]] = v1;
                 } else {
                     v9->mRot.mElements[0] = v13->mRotFirst;
                     v9->mRot.mElements[1] = v12[0];
@@ -580,8 +580,8 @@ void NNSi_G3dFuncSbc_BB(NNSG3dRS *state, u32 mode) {
     MtxFx44 b3;
     MtxFx44 b4;
     u32 v1 = 2;
-    Vec3 *v2 = &data_0213cc00.mUnk_30;
-    Vec3 *v3 = &data_0213cc00.mUnk_3c;
+    Vec3 *v2 = &gSbcBillboardCommand.mPosition;
+    Vec3 *v3 = &gSbcBillboardCommand.mScale;
     u32 v4;
     u32 v5;
 
@@ -637,18 +637,18 @@ void NNSi_G3dFuncSbc_BB(NNSG3dRS *state, u32 mode) {
         v3->z = VEC_Mag((const Vec3 *) &b2.mRows[2]);
         if (NNS_G3dGlb.mFlag & RENDER_GLOBALS_APPLY_BASE_CAMERA) {
             reg_G3X_GXFIFO = 0x171012;
-            MIi_CpuSend32(data_0213cc00.mUnk_04, &reg_G3X_GXFIFO, 8);
+            MIi_CpuSend32(gSbcBillboardCommand.mOpArgs, &reg_G3X_GXFIFO, 8);
             MIi_CpuSend32(NNS_G3dGlbGetInvWV(), &reg_G3X_GXFIFO, 0x30);
             reg_G3X_GXFIFO = 0x1b19;
-            MIi_CpuSend32(&data_0213cc00.mUnk_0c, &reg_G3X_GXFIFO, 0x3c);
+            MIi_CpuSend32(&gSbcBillboardCommand.mMatrix, &reg_G3X_GXFIFO, 0x3c);
         } else if (NNS_G3dGlb.mFlag & RENDER_GLOBALS_APPLY_CAMERA) {
             reg_G3X_GXFIFO = 0x171012;
-            MIi_CpuSend32(data_0213cc00.mUnk_04, &reg_G3X_GXFIFO, 8);
+            MIi_CpuSend32(gSbcBillboardCommand.mOpArgs, &reg_G3X_GXFIFO, 8);
             MIi_CpuSend32(NNS_G3dGlbGetInvV(), &reg_G3X_GXFIFO, 0x30);
             reg_G3X_GXFIFO = 0x1b19;
-            MIi_CpuSend32(&data_0213cc00.mUnk_0c, &reg_G3X_GXFIFO, 0x3c);
+            MIi_CpuSend32(&gSbcBillboardCommand.mMatrix, &reg_G3X_GXFIFO, 0x3c);
         } else {
-            MIi_CpuSend32(&data_0213cc00, &reg_G3X_GXFIFO, 0x48);
+            MIi_CpuSend32(&gSbcBillboardCommand, &reg_G3X_GXFIFO, 0x48);
         }
     }
     if (v4 != 3) {
@@ -675,9 +675,9 @@ void NNSi_G3dFuncSbc_BBY(NNSG3dRS *state, u32 mode) {
     MtxFx44 b3;
     MtxFx44 b4;
     u32 v1 = 2;
-    Vec3 *v2 = &data_0213cc48.mUnk_30;
-    Vec3 *v3 = &data_0213cc48.mUnk_3c;
-    MtxFx33 *v6 = &data_0213cc48.mUnk_0c;
+    Vec3 *v2 = &gSbcBillboardYCommand.mPosition;
+    Vec3 *v3 = &gSbcBillboardYCommand.mScale;
+    MtxFx33 *v6 = &gSbcBillboardYCommand.mMatrix;
     u32 v4;
     u32 v5;
 
@@ -742,18 +742,18 @@ void NNSi_G3dFuncSbc_BBY(NNSG3dRS *state, u32 mode) {
         }
         if (NNS_G3dGlb.mFlag & RENDER_GLOBALS_APPLY_BASE_CAMERA) {
             reg_G3X_GXFIFO = 0x171012;
-            MIi_CpuSend32(data_0213cc48.mUnk_04, &reg_G3X_GXFIFO, 8);
+            MIi_CpuSend32(gSbcBillboardYCommand.mOpArgs, &reg_G3X_GXFIFO, 8);
             MIi_CpuSend32(NNS_G3dGlbGetInvWV(), &reg_G3X_GXFIFO, 0x30);
             reg_G3X_GXFIFO = 0x1b19;
-            MIi_CpuSend32(&data_0213cc48.mUnk_0c, &reg_G3X_GXFIFO, 0x3c);
+            MIi_CpuSend32(&gSbcBillboardYCommand.mMatrix, &reg_G3X_GXFIFO, 0x3c);
         } else if (NNS_G3dGlb.mFlag & RENDER_GLOBALS_APPLY_CAMERA) {
             reg_G3X_GXFIFO = 0x171012;
-            MIi_CpuSend32(data_0213cc48.mUnk_04, &reg_G3X_GXFIFO, 8);
+            MIi_CpuSend32(gSbcBillboardYCommand.mOpArgs, &reg_G3X_GXFIFO, 8);
             MIi_CpuSend32(NNS_G3dGlbGetInvV(), &reg_G3X_GXFIFO, 0x30);
             reg_G3X_GXFIFO = 0x1b19;
-            MIi_CpuSend32(&data_0213cc48.mUnk_0c, &reg_G3X_GXFIFO, 0x3c);
+            MIi_CpuSend32(&gSbcBillboardYCommand.mMatrix, &reg_G3X_GXFIFO, 0x3c);
         } else {
-            MIi_CpuSend32(&data_0213cc48, &reg_G3X_GXFIFO, 0x48);
+            MIi_CpuSend32(&gSbcBillboardYCommand, &reg_G3X_GXFIFO, 0x48);
         }
     }
     if (v4 != 3) {
@@ -779,7 +779,7 @@ static inline void ClearSbcMemory(void *dest, u32 size) {
 }
 
 void NNSi_G3dFuncSbc_NODEMIX(NNSG3dRS *a0, u32 a1) {
-    struct Unk02075838D *e;
+    struct EvpMtx *e;
     u32 n;
     u32 m;
     fx64 w;
@@ -794,7 +794,7 @@ void NNSi_G3dFuncSbc_NODEMIX(NNSG3dRS *a0, u32 a1) {
         MtxFx33 n;
     } s;
 
-    e = OFFSET_PTR(struct Unk02075838D, a0->mRenderObj->mResMdl, a0->mRenderObj->mResMdl->mOfsEvpMtx);
+    e = OFFSET_PTR(struct EvpMtx, a0->mRenderObj->mResMdl, a0->mRenderObj->mResMdl->mOfsEvpMtx);
     n = a0->mC[2];
     w = 0;
     h = a0->mC + 3;
@@ -807,12 +807,12 @@ void NNSi_G3dFuncSbc_NODEMIX(NNSG3dRS *a0, u32 a1) {
     for (i = 0; i < n; i++) {
         j = h[1];
         m = a0->mIsEvpCached[j >> 5] & (1 << (j & 31));
-        c = data_021524c0[j].mUnk_00;
+        c = gEvpCache[j].mMtx;
         if (!m) {
             a0->mIsEvpCached[j >> 5] |= 1 << (j & 31);
             reg_G3_MTX_RESTORE = h[0];
             reg_G3_MTX_MODE = 1;
-            G3_MultMtx43(&e[j].mUnk_00);
+            G3_MultMtx43(&e[j].mMtx);
         }
         if (i != 0) {
             s.n.mElements[0] += (w * v[0]) >> 12;
@@ -829,9 +829,9 @@ void NNSi_G3dFuncSbc_NODEMIX(NNSG3dRS *a0, u32 a1) {
             while (G3X_GetClipMtx(c) != 0) {
             }
             reg_G3_MTX_MODE = 2;
-            G3_MultMtx33(&e[j].mUnk_30);
+            G3_MultMtx33(&e[j].mNrmMtx);
         }
-        v = ((struct Unk021524c0 *) data_021524c0[0].mUnk_40)[j].mUnk_00;
+        v = ((struct EvpCacheEntry *) gEvpCache[0].mNrmMtx)[j].mMtx;
         p = h[2] << 4;
         s.m.mRows[0].x += ((s64) p * c[0]) >> 12;
         s.m.mRows[0].y += ((s64) p * c[1]) >> 12;
@@ -990,8 +990,8 @@ void NNSi_G3dFuncSbc_ENVMAP(NNSG3dRS *a0, u32 a1) {
         if ((a0->mMatAnmResult->mPrmTexImage & 0xc0000000) != TEXCOORD_SOURCE_ENVIRONMENT) {
             a0->mMatAnmResult->mPrmTexImage &= ~0xc0000000;
             a0->mMatAnmResult->mPrmTexImage |= TEXCOORD_SOURCE_ENVIRONMENT;
-            data_0213cb98[1] = a0->mMatAnmResult->mPrmTexImage;
-            NNS_G3dGeBufferOP_N(data_0213cb98[0], &data_0213cb98[1], 1);
+            gEnvMapTexImageParamCommand[1] = a0->mMatAnmResult->mPrmTexImage;
+            NNS_G3dGeBufferOP_N(gEnvMapTexImageParamCommand[0], &gEnvMapTexImageParamCommand[1], 1);
         }
         b0 = 3;
         NNS_G3dGeBufferOP_N(0x10, &b0, 1);
@@ -1055,19 +1055,19 @@ void NNSi_G3dFuncSbc_PRJMAP(NNSG3dRS *a0, u32 a1) {
         if ((a0->mMatAnmResult->mPrmTexImage & 0xc0000000) != TEXCOORD_SOURCE_PROJECTION) {
             a0->mMatAnmResult->mPrmTexImage &= ~0xc0000000;
             a0->mMatAnmResult->mPrmTexImage |= TEXCOORD_SOURCE_PROJECTION;
-            data_0213cb90[1] = a0->mMatAnmResult->mPrmTexImage;
-            NNS_G3dGeBufferOP_N(data_0213cb90[0], &data_0213cb90[1], 1);
+            gPrjMapTexImageParamCommand[1] = a0->mMatAnmResult->mPrmTexImage;
+            NNS_G3dGeBufferOP_N(gPrjMapTexImageParamCommand[0], &gPrjMapTexImageParamCommand[1], 1);
         }
         RunSbcCallbackTiming1(a0, 13, &v4, &v5);
         if (v5 == 0) {
             v6 = a0->mMatAnmResult;
             v2 = v6->mOrigHeight;
             v1 = v6->mOrigWidth;
-            data_0213cbc0[0] = v1 << 15;
-            data_0213cbc0[5] = -v2 << 15;
-            data_0213cbc0[12] = v1 << 15;
-            data_0213cbc0[13] = v2 << 15;
-            NNS_G3dGeBufferOP_N(0x16, data_0213cbc0, 0x10);
+            gPrjMapTextureMtx[0] = v1 << 15;
+            gPrjMapTextureMtx[5] = -v2 << 15;
+            gPrjMapTextureMtx[12] = v1 << 15;
+            gPrjMapTextureMtx[13] = v2 << 15;
+            NNS_G3dGeBufferOP_N(0x16, gPrjMapTextureMtx, 0x10);
         }
         RunSbcCallbackTiming2(a0, 13, &v4, &v5);
         if (v5 == 0) {

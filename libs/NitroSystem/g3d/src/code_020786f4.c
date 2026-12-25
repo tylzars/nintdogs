@@ -3,8 +3,8 @@
 #include "linked_list_add_remove_and_walk.h"
 
 void *GetFileEntryByIndex(NNSG3dResFileHeader *a, u32 b) {
-    Unk020786f4 *p = PTR_AT(Unk020786f4, a, *PTR_AT(s32, a, a->mHeaderSize));
-    NNSG3dResDictEntryHeader *d = PTR_AT(NNSG3dResDictEntryHeader, &p->mUnk_08, p->mUnk_08.mOfsEntry);
+    NNSG3dResAnmSet *p = PTR_AT(NNSG3dResAnmSet, a, *PTR_AT(s32, a, a->mHeaderSize));
+    NNSG3dResDictEntryHeader *d = PTR_AT(NNSG3dResDictEntryHeader, &p->mDict, p->mDict.mOfsEntry);
     s32 *e = PTR_AT(s32, d->mData, d->mSizeUnit * b);
 
     if (e != 0) {

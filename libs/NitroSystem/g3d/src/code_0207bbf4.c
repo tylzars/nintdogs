@@ -5,7 +5,7 @@
 #include "code_0207c080.h"
 #include "code_0207c208.h"
 
-void (*data_0213cd50[8])() = {
+void (*gTexMatrixFillTableAfterReset[8])() = {
     FillTexMtxAfterResetScaleRotateTranslate,
     FillTexMtxAfterResetRotateTranslate,
     FillTexMtxAfterResetScaleTranslate,
@@ -26,19 +26,19 @@ void FillTexMtxAfterResetIdentity(MtxFx44 *a0) {
 }
 
 void NNSi_G3dSendTexSRTXsi(NNSG3dMatAnmResult *a0) {
-    struct Unk0207aa7cY b0;
+    struct TexMtxCommand b0;
 
     if (a0->mFlag & 8) {
-        b0.mUnk_00 = 0x101610;
+        b0.mCommand = 0x101610;
     } else {
-        b0.mUnk_00 = 0x101810;
+        b0.mCommand = 0x101810;
     }
-    b0.mUnk_04 = 3;
-    b0.mUnk_48 = 2;
-    b0.mUnk_08.mRows[3].wComponent = 0x1000;
-    b0.mUnk_08.mRows[0].z = b0.mUnk_08.mRows[0].wComponent = b0.mUnk_08.mRows[1].z = b0.mUnk_08.mRows[1].wComponent =
-        b0.mUnk_08.mRows[2].x = b0.mUnk_08.mRows[2].y = b0.mUnk_08.mRows[2].z = b0.mUnk_08.mRows[2].wComponent =
-            b0.mUnk_08.mRows[3].z = 0;
+    b0.mMtxModeTex = 3;
+    b0.mMtxModePosVec = 2;
+    b0.mMatrix.mRows[3].wComponent = 0x1000;
+    b0.mMatrix.mRows[0].z = b0.mMatrix.mRows[0].wComponent = b0.mMatrix.mRows[1].z = b0.mMatrix.mRows[1].wComponent =
+        b0.mMatrix.mRows[2].x = b0.mMatrix.mRows[2].y = b0.mMatrix.mRows[2].z = b0.mMatrix.mRows[2].wComponent =
+            b0.mMatrix.mRows[3].z = 0;
     if (a0->mFlag & 1) {
         a0->mScaleST[1] = 0x1000;
         a0->mScaleST[0] = a0->mScaleST[1];
@@ -51,18 +51,18 @@ void NNSi_G3dSendTexSRTXsi(NNSG3dMatAnmResult *a0) {
         a0->mTransST[1] = 0;
         a0->mTransST[0] = a0->mTransST[1];
     }
-    data_0213cd50[a0->mFlag & 7](&b0.mUnk_08, a0);
+    gTexMatrixFillTableAfterReset[a0->mFlag & 7](&b0.mMatrix, a0);
     if (a0->mMagW != 0x1000) {
-        b0.mUnk_08.mRows[0].x = (s32) ((s64) a0->mMagW * b0.mUnk_08.mRows[0].x >> 12);
-        b0.mUnk_08.mRows[0].y = (s32) ((s64) a0->mMagW * b0.mUnk_08.mRows[0].y >> 12);
-        b0.mUnk_08.mRows[3].x = (s32) ((s64) a0->mMagW * b0.mUnk_08.mRows[3].x >> 12);
+        b0.mMatrix.mRows[0].x = (s32) ((s64) a0->mMagW * b0.mMatrix.mRows[0].x >> 12);
+        b0.mMatrix.mRows[0].y = (s32) ((s64) a0->mMagW * b0.mMatrix.mRows[0].y >> 12);
+        b0.mMatrix.mRows[3].x = (s32) ((s64) a0->mMagW * b0.mMatrix.mRows[3].x >> 12);
     }
     if (a0->mMagH != 0x1000) {
-        b0.mUnk_08.mRows[1].x = (s32) ((s64) a0->mMagH * b0.mUnk_08.mRows[1].x >> 12);
-        b0.mUnk_08.mRows[1].y = (s32) ((s64) a0->mMagH * b0.mUnk_08.mRows[1].y >> 12);
-        b0.mUnk_08.mRows[3].y = (s32) ((s64) a0->mMagH * b0.mUnk_08.mRows[3].y >> 12);
+        b0.mMatrix.mRows[1].x = (s32) ((s64) a0->mMagH * b0.mMatrix.mRows[1].x >> 12);
+        b0.mMatrix.mRows[1].y = (s32) ((s64) a0->mMagH * b0.mMatrix.mRows[1].y >> 12);
+        b0.mMatrix.mRows[3].y = (s32) ((s64) a0->mMagH * b0.mMatrix.mRows[3].y >> 12);
     }
-    NNS_G3dGeBufferOP_N(b0.mUnk_00, (u32 *) &b0 + 1, 0x12);
+    NNS_G3dGeBufferOP_N(b0.mCommand, (u32 *) &b0 + 1, 0x12);
 }
 
 void FillTexMtxNoResetScaleRotateTranslate(MtxFx44 *a0, NNSG3dMatAnmResult *a1) {

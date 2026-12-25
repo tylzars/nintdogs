@@ -13,7 +13,7 @@ void NNSi_G3dAnmObjInitNsBca(NNSG3dAnmObj *pAnmObj, NNSG3dResJntAnm *pResAnm, co
     vu16 v2;
 
     pAnmObj->mResAnm = pResAnm;
-    pAnmObj->mFuncAnm = data_0213cafc;
+    pAnmObj->mFuncAnm = NNS_G3dFuncAnmJntNsBcaDefault;
     pAnmObj->mNumMapData = pResMdl->mInfo.mNumNode;
     v2 = 0;
     MIi_CpuClear16(v2, pAnmObj->mMapData, pAnmObj->mNumMapData * sizeof(u16));

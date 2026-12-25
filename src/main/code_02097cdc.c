@@ -180,7 +180,7 @@ void SplitVoiceIntoKeys(struct VoiceSplitBuffer *work, struct VoiceClip *voice, 
                         inst.mType = 4;
                         inst.mSimple.mWave.mFirst = (u32) wave & 0xffff;
                         inst.mSimple.mWave.mSecond = (u32) wave >> 0x10;
-                        inst.mSimple.mKeyAndEnvelope.mUnk_00 = assignKey;
+                        inst.mSimple.mKeyAndEnvelope.mKey = assignKey;
                         WriteBankInstData(bank, instrument, assignKey & 0xff, &inst);
                     }
                 }
@@ -227,7 +227,7 @@ void SplitVoiceIntoKeys(struct VoiceSplitBuffer *work, struct VoiceClip *voice, 
                 lastInst.mType = 4;
                 lastInst.mSimple.mWave.mFirst = (u32) wave & 0xffff;
                 lastInst.mSimple.mWave.mSecond = (u32) wave >> 0x10;
-                lastInst.mSimple.mKeyAndEnvelope.mUnk_00 = key;
+                lastInst.mSimple.mKeyAndEnvelope.mKey = key;
                 WriteBankInstData(bank, instrument, key & 0xff, &lastInst);
             }
         }

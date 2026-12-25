@@ -7,19 +7,19 @@
 #include "sound_capture_effect.h"
 #include "wireless_library_init_and_messaging.h"
 
-struct Unk02071254Z;
+struct EffectInfo;
 
-struct Unk02071254Z {
-    /* 00 */ CaptureParam *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+struct EffectInfo {
+    /* 00 */ CaptureParam *mCap;
+    /* 04 */ s32 mBlockSize;
+    /* 08 */ s32 mOffset;
     /* 0c */ void *mUnk_0c;
     /* 10 */ void *mUnk_10;
 };
 
-extern s32 data_02150770;
-extern OSMessageQueue data_02150778;
-extern struct Unk02071254Z data_021507dc[];
+extern s32 sCurEffectInfo;
+extern OSMessageQueue sMesgQ;
+extern struct EffectInfo sEffectInfoBuffer[];
 extern CaptureParam sCapParam;
 
 void func_02071254(void *p);

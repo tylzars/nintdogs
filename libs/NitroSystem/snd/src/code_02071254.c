@@ -23,11 +23,11 @@
 #include "sound_command_requests.h"
 #include "sound_fader.h"
 
-s32 sCaptureClearedWord;
-s32 data_02150770;
-OSMessageQueue data_02150778;
+s32 sIsThreadCreated;
+s32 sCurEffectInfo;
+OSMessageQueue sMesgQ;
 CaptureParam sCapParam;
-struct Unk02071254Z data_021507dc[8];
+struct EffectInfo sEffectInfoBuffer[8];
 
 void func_020718b8(void) {
     CaptureParam *v1;
@@ -55,7 +55,7 @@ void func_020718b8(void) {
     v1->mVolume = v3;
 }
 
-enum func_02071560_enum { func_02071560_enum0, func_02071560_enum1 };
+enum CaptureWaveFormat { func_02071560_enum0, func_02071560_enum1 };
 
 s32 func_02071560(s32 a0, void *a1, void *a2, u32 a3, s32 a4, u32 a5, u32 a6, u32 a7, s32 a8, u32 a9, s32 a10, s32 a11,
                   u32 a12, NNSSndCaptureCallback a13, void *a14) {
@@ -163,7 +163,7 @@ void func_02071464(void) {
         v3 = SND_GetCurrentCommandTag();
         SND_FlushCommand(1);
         SND_WaitForCommandProc(v3);
-        while (ReceiveMessage(&data_02150778, 0, 0) != 0) {
+        while (ReceiveMessage(&sMesgQ, 0, 0) != 0) {
         }
     }
     if (v1->mCapBitMask != 0) {
@@ -222,25 +222,25 @@ void func_02071254(void *v8) {
     s32 v2;
     void *v3;
     void *v4;
-    struct Unk02071254Z *v6;
+    struct EffectInfo *v6;
     s32 v7;
 
     v1 = a0->mBufLen / (u32) a0->mInterval;
     v2 = v1 * a0->mCurBuffer;
     v3 = a0->mBufferL + v2;
     v4 = a0->mBufferR + v2;
-    if (sCaptureClearedWord != 0) {
-        v6 = &data_021507dc[data_02150770];
-        v6->mUnk_00 = a0;
-        v6->mUnk_04 = v1;
-        v6->mUnk_08 = v2;
+    if (sIsThreadCreated != 0) {
+        v6 = &sEffectInfoBuffer[sCurEffectInfo];
+        v6->mCap = a0;
+        v6->mBlockSize = v1;
+        v6->mOffset = v2;
         v6->mUnk_0c = v3;
         v6->mUnk_10 = v4;
-        SendMessage(&data_02150778, (OSMessage) v6, 0);
-        v7 = data_02150770 + 1;
-        data_02150770 = v7;
+        SendMessage(&sMesgQ, (OSMessage) v6, 0);
+        v7 = sCurEffectInfo + 1;
+        sCurEffectInfo = v7;
         if (v7 >= 8) {
-            data_02150770 = 0;
+            sCurEffectInfo = 0;
         }
     } else {
         DC_InvalidateRange(v3, v1);

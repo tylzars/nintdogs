@@ -3,9 +3,9 @@
 #include "types.h"
 #include "code_020742bc.h"
 
-extern NNSG3dFuncAnmBlendVis data_0213cb0c;
-extern NNSG3dFuncAnmBlendJnt data_0213cb10;
-extern NNSG3dFuncAnmBlendMat data_0213cb14;
+extern NNSG3dFuncAnmBlendVis NNS_G3dFuncBlendVisDefault;
+extern NNSG3dFuncAnmBlendJnt NNS_G3dFuncBlendJntDefault;
+extern NNSG3dFuncAnmBlendMat NNS_G3dFuncBlendMatDefault;
 
 void NNS_G3dRenderObjInit(NNSG3dRenderObj *renderObj, NNSG3dResMdl *resMdl);
 
@@ -20,10 +20,10 @@ typedef struct NNSG3dAnmObjInitFunc {
 } NNSG3dAnmObjInitFunc;
 
 extern NNSG3dFuncAnm NNS_G3dFuncAnmVisNsBvaDefault;
-extern NNSG3dFuncAnm data_0213cafc;
-extern NNSG3dFuncAnm data_0213cb00;
-extern NNSG3dFuncAnm data_0213cb04;
-extern NNSG3dFuncAnm data_0213cb08;
+extern NNSG3dFuncAnm NNS_G3dFuncAnmJntNsBcaDefault;
+extern NNSG3dFuncAnm NNS_G3dFuncAnmMatNsBtaDefault;
+extern NNSG3dFuncAnm NNS_G3dFuncAnmMatNsBtpDefault;
+extern NNSG3dFuncAnm NNS_G3dFuncAnmMatNsBmaDefault;
 extern u32 NNS_G3dAnmFmtNum;
 extern NNSG3dAnmObjInitFunc NNS_G3dAnmObjInitFuncArray[10];
 

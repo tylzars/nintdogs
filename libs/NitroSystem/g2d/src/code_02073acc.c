@@ -1,7 +1,7 @@
 #include "code_02073acc.h"
 
-const u16 data_021290d4[3][4] = {{8, 0x10, 0x20, 0x40}, {8, 8, 0x10, 0x20}, {0x10, 0x20, 0x20, 0x40}};
-const u16 data_021290ec[3][4] = {{8, 0x10, 0x20, 0x40}, {0x10, 0x20, 0x20, 0x40}, {8, 8, 0x10, 0x20}};
+const u16 gObjShapeHeight[3][4] = {{8, 0x10, 0x20, 0x40}, {8, 8, 0x10, 0x20}, {0x10, 0x20, 0x20, 0x40}};
+const u16 gObjShapeWidth[3][4] = {{8, 0x10, 0x20, 0x40}, {0x10, 0x20, 0x20, 0x40}, {8, 8, 0x10, 0x20}};
 
 static inline s16 SignExtendCellByte(s16 value) {
     if (value > 0x7f) {
@@ -76,8 +76,8 @@ s32 NNS_G2dMakeCellToOams(struct OamEntry *pDstOams, u32 numDstOam, NNSG2dCellDa
             if (pMtxSR != 0) {
                 MulMtx22(b0, pMtxSR, b0);
                 v4 = v3->mAttr01 & 0xc000c000;
-                v5 = data_021290ec[(s32) (v4 & 0xc000) >> 0xe][(v4 & 0xc0000000) >> 0x1e] >> 1;
-                v6 = data_021290d4[(s32) (v4 & 0xc000) >> 0xe][(v4 & 0xc0000000) >> 0x1e] >> 1;
+                v5 = gObjShapeWidth[(s32) (v4 & 0xc000) >> 0xe][(v4 & 0xc0000000) >> 0x1e] >> 1;
+                v6 = gObjShapeHeight[(s32) (v4 & 0xc000) >> 0xe][(v4 & 0xc0000000) >> 0x1e] >> 1;
                 b0[0] += v5 * (pMtxSR[0] - 0x1000) + pMtxSR[2] * v6;
                 b0[1] += v6 * (pMtxSR[3] - 0x1000) + pMtxSR[1] * v5;
                 if (bDoubleAffine != 0) {

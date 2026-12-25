@@ -3,8 +3,8 @@
 #include "types.h"
 
 extern volatile u32 NNS_G3dFlagGXDmaAsync;
-extern s32 *data_02153dc0;
-extern s32 data_02153dc8;
+extern s32 *NNS_G3dGeBuffer;
+extern s32 NNS_G3dFlagUseFastDma;
 
 void NNS_G3dGeBufferOP_N();
 void NNS_G3dGeSendDL(u8 *commands, u32 commandLength);

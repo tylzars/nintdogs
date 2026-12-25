@@ -7,7 +7,7 @@
 #include "code_020737fc.h"
 #include "sound_fader.h"
 
-NNSSndStrmPlayer data_021508e8[4];
+NNSSndStrmPlayer sStrmPlayer[4];
 
 void func_02073674(void) {
     s32 v2;
@@ -15,7 +15,7 @@ void func_02073674(void) {
     NNSSndStrmPlayer *v1;
     s32 v5;
 
-    v1 = data_021508e8;
+    v1 = sStrmPlayer;
     for (v2 = 0; v2 < 4; v2++) {
         if (v1->mActiveFlag != 0) {
             if (v1->mFinishCounter == 0) {

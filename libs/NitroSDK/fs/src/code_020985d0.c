@@ -29,7 +29,7 @@ void SetVoiceInstrument(struct VoiceClip *voice, s32 bankId, s32 instrument) {
     instPtr->mType = 4;
     inst.mSimple.mWave.mFirst = (u32) voice;
     inst.mSimple.mWave.mSecond = (u32) voice >> 0x10;
-    inst.mSimple.mKeyAndEnvelope.mUnk_00 = 0x3c;
+    inst.mSimple.mKeyAndEnvelope.mKey = 0x3c;
     WriteBankInstData(bank, instrument, 0x3c, instPtr);
 }
 
@@ -50,7 +50,7 @@ static inline void SetKeyWave_inline(void *wave, s32 bankId, s32 instrument, s32
     inst.mType = 4;
     inst.mSimple.mWave.mFirst = (u32) wave & 0xffff;
     inst.mSimple.mWave.mSecond = (u32) wave >> 0x10;
-    inst.mSimple.mKeyAndEnvelope.mUnk_00 = key;
+    inst.mSimple.mKeyAndEnvelope.mKey = key;
     WriteBankInstData(bank, instrument, key, &inst);
 }
 

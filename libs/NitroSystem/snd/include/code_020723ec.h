@@ -12,7 +12,7 @@ typedef struct UnsignedHalfwordPair {
 } UnsignedHalfwordPair;
 
 typedef struct InstKeyAndEnvelope {
-    /* 00 */ u8 mUnk_00;
+    /* 00 */ u8 mKey;
     /* 01 */ u8 mUnk_01;
     /* 02 */ u16 mUnk_02;
 } InstKeyAndEnvelope;

@@ -9,7 +9,7 @@
 #include "frame_heap_create_allocate_and_free.h"
 
 struct DogObject;
-struct Unk02087e90;
+struct DogAcceArcFile;
 struct ItemObject;
 struct DogAcceSlot;
 struct DogAcceRequest;
@@ -41,7 +41,7 @@ struct DogAcceManager {
     /* 004 */ struct GroupNode mNode;
     /* 028 */ s32 *mHeap;
     /* 02c */ void (*mSlotCallback)();
-    /* 030 */ struct Unk02087e90 mArcFiles[3];
+    /* 030 */ struct DogAcceArcFile mArcFiles[3];
     /* 12c */ struct DogAcceModel mModels[3];
     /* 150 */ struct DogAcceSlot mSlots[3];
     /* 174 */ s16 mLoadIndex;

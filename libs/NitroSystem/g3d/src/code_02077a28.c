@@ -11,7 +11,7 @@ void NNS_G3dGeFlushBuffer(void) {
     if (NNS_G3dFlagGXDmaAsync != 0) {
         NNS_G3dGeWaitSendDL();
     }
-    v1 = data_02153dc0;
+    v1 = NNS_G3dGeBuffer;
     if (!v1) {
         return;
     }
@@ -20,5 +20,5 @@ void NNS_G3dGeFlushBuffer(void) {
         return;
     }
     MIi_CpuSend32(v1 + 1, &reg_G3X_GXFIFO, v2 << 2);
-    *data_02153dc0 = 0;
+    *NNS_G3dGeBuffer = 0;
 }

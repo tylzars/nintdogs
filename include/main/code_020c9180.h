@@ -10,7 +10,7 @@
 struct NsbcaAnim;
 struct MatAnim;
 struct G3dManager;
-struct Unk0213cc90;
+struct SbcFuncTable;
 void SetNsbcaAnim(struct NsbcaAnim *anim, void *resource);
 struct MatAnim *CreateMatAnims(NNSFndHeapHandle heap, s32 kind, s32 count, NNSG3dRenderObj *renderObj,
                                NNSG3dResTex *tex);
@@ -19,7 +19,7 @@ struct MatAnim *CreateNsbtpAnims(NNSFndHeapHandle heap, s32 count, NNSG3dRenderO
 struct MatAnim *CreateNsbmaAnims(NNSFndHeapHandle heap, s32 count, NNSG3dRenderObj *renderObj);
 void SetMatAnim(struct MatAnim *anim, void *resource);
 struct G3dManager *InitG3dManager(NNSFndHeapHandle heap);
-struct Unk0213cc90 *ReleaseG3dManager(void);
+struct SbcFuncTable *ReleaseG3dManager(void);
 void InitPolygonIdRanges(NNSFndHeapHandle heap, s32 count);
 void SetPolygonIdRange(s32 index, s32 firstId, s32 count);
 s32 TakePolygonId(s32 index);
