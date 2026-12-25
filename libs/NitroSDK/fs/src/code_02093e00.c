@@ -176,7 +176,7 @@ void ComputeVoiceSpectrum(s16 *samples) {
     vu32 zero;
 
     for (bin = 0; bin < 128; bin++) {
-        gFftReal[bin] = (samples[bin] >> 6) << 12;
+        gFftReal[bin] = TO_FIXED12(samples[bin] >> 6);
     }
     zero = 0;
     MIi_CpuClear32(zero, gFftImag, 0x200);
@@ -192,7 +192,7 @@ void ComputeVoiceSpectrum(s16 *samples) {
         imag = gFftImag[bin];
         real = gFftReal[bin];
         gVoiceMagnitudes[bin] =
-            (FX_Sqrt(MulFixedRounded_inline2(real, real) + MulFixedRounded_inline2(imag, imag)) << 3) >> 12;
+            FROM_FIXED12(FX_Sqrt(MulFixedRounded_inline2(real, real) + MulFixedRounded_inline2(imag, imag)) << 3);
         if (bin > 6) {
             magnitude = gVoiceMagnitudes[bin];
             if (magnitude > 5) {
@@ -339,8 +339,8 @@ s32 NormalizeVoiceSamples(s16 *samples, u32 sampleCount, s32 gate, s32 knownPeak
     }
     if (peak < 0x7ff0 && (gain = FX_Div(0x7ff0, peak)) > 0x1000) {
         for (index = 0; index < sampleCount; index++) {
-            scaled = samples[index] << 0xc;
-            samples[index] = MUL_FIXED12_ROUNDED_S64(scaled, gain) >> 0xc;
+            scaled = TO_FIXED12(samples[index]);
+            samples[index] = FROM_FIXED12(MUL_FIXED12_ROUNDED_S64(scaled, gain));
         }
     }
     return gain;

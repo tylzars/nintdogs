@@ -172,7 +172,7 @@ s32 CompareVoiceBands(struct VoicePattern *input, struct VoicePattern *entry) {
             matchCount = 0;
         }
         if (maxMissRun < 8 && rejected == 0) {
-            score = (cleanCount * (matchCount * agreeCount) << 0xc) / 0x6978 - (partialCount + maxGap << 8);
+            score = TO_FIXED12(cleanCount * (matchCount * agreeCount)) / 0x6978 - (partialCount + maxGap << 8);
             passCount++;
         } else {
             score = 0;

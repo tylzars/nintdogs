@@ -3077,7 +3077,7 @@ void UpdateDogTan(struct DogTan *tan) {
                 anim->mBlendFrames = 0;
                 anim->mBlendFrameCount = 5;
             }
-            anim->mFrameState.mFrameIndex = dog->mMouthAnimFrameIndex << 0xc;
+            anim->mFrameState.mFrameIndex = TO_FIXED12(dog->mMouthAnimFrameIndex);
         } else {
             tan->mDogIndex = -1;
             tan->mMouthKind = 0;
@@ -4723,10 +4723,10 @@ static inline BOOL IsVariantDogAnimAtEnd(struct DogObject *dog, s32 slot) {
     if (dog->mAnimIds[slot] == dog->mNextAnimIds[slot] &&
         (anim = &dog->mModelObject.mNsbcaAnims[gDogLayerNsbcaSlots[slot].mNsbcaIndex])) {
         if (dog->mAnimSpeeds[slot] > 0) {
-            if (anim->mFrameState.mFrameIndex >> 0xc >= anim->mFrameState.mFrameCount - 1) {
+            if (FROM_FIXED12(anim->mFrameState.mFrameIndex) >= anim->mFrameState.mFrameCount - 1) {
                 return TRUE;
             }
-        } else if (anim->mFrameState.mFrameIndex >> 0xc <= 1) {
+        } else if (FROM_FIXED12(anim->mFrameState.mFrameIndex) <= 1) {
             return TRUE;
         }
     }
@@ -4856,7 +4856,7 @@ void AddAvoidOffset(Vec3 *target, Vec3 *pos, Vec3 *obstaclePos, s32 dirX, s32 di
     if (distance >= targetDistanceSq) {
         return;
     }
-    range = radius << 12;
+    range = TO_FIXED12(radius);
     if (distance >= radius * range) {
         return;
     }
@@ -5198,7 +5198,7 @@ s32 ComputeDogItemScore(struct DogObject *dog, struct ItemObject *item) {
                     break;
                 case 0xb:
                     scaled = weight * 0x29;
-                    score += scaled * (item->mStatus.mMoveLevel >> 0xc);
+                    score += scaled * FROM_FIXED12(item->mStatus.mMoveLevel);
                     break;
             }
         }
@@ -6749,7 +6749,8 @@ BOOL IsDogLayerAnimFrameAtLeast(struct DogObject *dog, s32 layer, s32 frame) {
     struct NsbcaAnim *anim;
 
     anim = &dog->mModelObject.mNsbcaAnims[gDogLayerNsbcaSlots[layer].mNsbcaIndex];
-    if (dog->mAnimIds[layer] == dog->mNextAnimIds[layer] && anim && anim->mFrameState.mFrameIndex >> 0xc >= frame) {
+    if (dog->mAnimIds[layer] == dog->mNextAnimIds[layer] && anim &&
+        FROM_FIXED12(anim->mFrameState.mFrameIndex) >= frame) {
         return TRUE;
     }
     return FALSE;
@@ -6761,10 +6762,10 @@ BOOL IsDogLayerAnimAtEnd(struct DogObject *dog, s32 layer) {
     if (dog->mAnimIds[layer] == dog->mNextAnimIds[layer] &&
         (anim = &dog->mModelObject.mNsbcaAnims[gDogLayerNsbcaSlots[layer].mNsbcaIndex])) {
         if (dog->mAnimSpeeds[layer] > 0) {
-            if (anim->mFrameState.mFrameIndex >> 0xc >= anim->mFrameState.mFrameCount - 1) {
+            if (FROM_FIXED12(anim->mFrameState.mFrameIndex) >= anim->mFrameState.mFrameCount - 1) {
                 return TRUE;
             }
-        } else if (anim->mFrameState.mFrameIndex >> 0xc <= 1) {
+        } else if (FROM_FIXED12(anim->mFrameState.mFrameIndex) <= 1) {
             return TRUE;
         }
     }
@@ -14778,7 +14779,7 @@ s32 GetDogTrickHoldFrames(void *object) {
         trickId = dog->mAction - 0xc;
         record = GetSavedDogTrick_inline(dog, FindHeldTrickSlot_inline(dog, trickId, dog->mActionVariant));
         if (record) {
-            frames = (record->mCount * 0x4cd >> 12) + 0x3c;
+            frames = FROM_FIXED12(record->mCount * 0x4cd) + 0x3c;
             if (frames > 0x5dc) {
                 return 0x5dc;
             }
@@ -14858,8 +14859,8 @@ void ComputeScreenPointPos(Vec3 *out, Vec3 *screenPos) {
     halfHeight = MUL_FIXED12_ROUNDED(depth, fovRatio);
     pixelSize = MUL_FIXED12_ROUNDED(halfHeight, 0x2b);
     *out = gFieldControl->mCamera->mCamera.mPos;
-    AddScaledVec3(pixelSize * screenPos->x >> 0xc, &cameraRight, out, out);
-    AddScaledVec3(pixelSize * screenPos->y >> 0xc, &cameraUp, out, out);
+    AddScaledVec3(FROM_FIXED12(pixelSize * screenPos->x), &cameraRight, out, out);
+    AddScaledVec3(FROM_FIXED12(pixelSize * screenPos->y), &cameraUp, out, out);
     AddScaledVec3(screenPos->z, &cameraBack, out, out);
 }
 
@@ -14883,8 +14884,8 @@ void ComputeTouchPointPos(Vec3 *out) {
     Vec3 screenPos;
 
     touch = gFieldControl;
-    screenPos.x = touch->mTouchOffsetX << 0xc;
-    screenPos.y = touch->mTouchOffsetY << 0xc;
+    screenPos.x = TO_FIXED12(touch->mTouchOffsetX);
+    screenPos.y = TO_FIXED12(touch->mTouchOffsetY);
     screenPos.z = -0x4000;
     ComputeScreenPointPos(out, &screenPos);
 }
@@ -16419,7 +16420,7 @@ void SetDogNsbcaAnim(struct DogObject *dog, s32 animSlot, void *anmData, s32 res
 
     anim = &dog->mModelObject.mNsbcaAnims[(s16) animSlot];
     SetNsbcaAnim(anim, anmData);
-    anim->mFrameState.mSpeed = frameStep << 0xc;
+    anim->mFrameState.mSpeed = TO_FIXED12(frameStep);
     anim->mFrameState.mPlayMode = loopMode;
     mode = startMode + 1;
     anim->mBlendFrames = 0;
@@ -16428,19 +16429,19 @@ void SetDogNsbcaAnim(struct DogObject *dog, s32 animSlot, void *anmData, s32 res
         case 1:
             break;
         case 0:
-            anim->mFrameState.mFrameIndex = startFrame << 0xc;
+            anim->mFrameState.mFrameIndex = TO_FIXED12(startFrame);
             break;
         case 2:
-            anim->mFrameState.mFrameIndex = anim->mFrameState.mFrameCount << 0xc;
+            anim->mFrameState.mFrameIndex = TO_FIXED12(anim->mFrameState.mFrameCount);
             break;
         case 3:
             if (startFrame == -1) {
                 startFrame = PickRandomBelow_inline(anim->mFrameState.mFrameCount);
             }
-            anim->mFrameState.mFrameIndex = startFrame << 0xc;
+            anim->mFrameState.mFrameIndex = TO_FIXED12(startFrame);
             break;
         default:
-            anim->mFrameState.mFrameIndex = startMode - 3 << 0xc;
+            anim->mFrameState.mFrameIndex = TO_FIXED12(startMode - 3);
             break;
     }
     SetDogAnimSounds_inline(dog, animSlot, resourceId, frameStep);
@@ -16538,11 +16539,11 @@ static inline BOOL IsDogAnimAtEnd_inline(struct DogObject *dog, s32 layer) {
         anim = &dog->mModelObject.mNsbcaAnims[gDogLayerNsbcaSlots[layer].mNsbcaIndex];
         if (anim) {
             if (dog->mAnimSpeeds[layer] > 0) {
-                if ((anim->mFrameState.mFrameIndex >> 12) >= (s16) anim->mFrameState.mFrameCount - 1) {
+                if (FROM_FIXED12(anim->mFrameState.mFrameIndex) >= (s16) anim->mFrameState.mFrameCount - 1) {
                     return TRUE;
                 }
             } else {
-                if ((anim->mFrameState.mFrameIndex >> 12) <= 1) {
+                if (FROM_FIXED12(anim->mFrameState.mFrameIndex) <= 1) {
                     return TRUE;
                 }
             }
@@ -16576,7 +16577,7 @@ static inline void UpdateDogMouthFrame_inline(struct DogObject *dog) {
 
     anim = &dog->mModelObject.mNsbcaAnims[2];
     if (anim) {
-        dog->mMouthAnimFrameIndex = anim->mFrameState.mFrameIndex >> 12;
+        dog->mMouthAnimFrameIndex = FROM_FIXED12(anim->mFrameState.mFrameIndex);
     }
     ClaimDogTan(gDogManager->mTanObject, dog->mDogIndex);
 }
@@ -16675,7 +16676,7 @@ void UpdateDog(void *object) {
             }
         }
         dog->mIsYawSet = FALSE;
-        dog->mAnimFrameIndex = jointAnims->mFrameState.mFrameIndex >> 12;
+        dog->mAnimFrameIndex = FROM_FIXED12(jointAnims->mFrameState.mFrameIndex);
         gDogStateUpdateFuncs[dog->mState](dog);
         AddScaledVec3(dog->mCurrentSpeed, &dog->mFrontAxis, &dog->mVelocity, &dog->mVelocity);
         VEC_Add(&dog->mPos, &dog->mVelocity, &dog->mPos);
@@ -16860,7 +16861,7 @@ void UpdateDog(void *object) {
                     break;
                 case 2:
                     phase = dog->mAgeFrames + dog->mDogIndex * 2;
-                    sway = MulFixedRounded_inline2(SIN_OF_ANGLE((phase % 16) << 12), 0x3000);
+                    sway = MulFixedRounded_inline2(SIN_OF_ANGLE(TO_FIXED12(phase % 16)), 0x3000);
                     break;
                 case 3:
                     phase = dog->mAgeFrames + dog->mDogIndex * 2;
@@ -16899,7 +16900,7 @@ void UpdateDog(void *object) {
                             statLimit = gDogStat1Limits[dog->mCurrentKind];
                             if (statValue > statLimit) {
                                 phase = dog->mAgeFrames + dog->mDogIndex * 2;
-                                sway = MulFixedRounded_inline2(SIN_OF_ANGLE((phase % 16) << 12), 0x3000);
+                                sway = MulFixedRounded_inline2(SIN_OF_ANGLE(TO_FIXED12(phase % 16)), 0x3000);
                             } else if (statValue > statLimit >> 1) {
                                 phase = dog->mAgeFrames + dog->mDogIndex * 2;
                                 sway = MulFixedRounded_inline2(SIN_OF_ANGLE((phase % 20) * 0xccc), 0x280a);
@@ -16968,7 +16969,7 @@ void UpdateDog(void *object) {
                     }
                     angle += 0x4bd;
                 }
-                mouthAnim->mFrameState.mFrameIndex = j << 12;
+                mouthAnim->mFrameState.mFrameIndex = TO_FIXED12(j);
                 dog->mMouthKind = 0;
                 dog->mMouthAnimFrameIndex = 0;
                 break;
@@ -17029,7 +17030,7 @@ void UpdateDog(void *object) {
                 SetMatAnim(matAnim, FindDogKeepEntry(gDogWinkNsbtpNames[gDogWinkAnims[dog->mWinkKind].mFileIndex]));
             }
             matAnim->mPlayMode.mPlayMode = gDogWinkAnims[dog->mWinkKind].mPlayMode;
-            matAnim->mPlayMode.mSpeed = gDogWinkAnims[dog->mWinkKind].mSpeed << 12;
+            matAnim->mPlayMode.mSpeed = TO_FIXED12(gDogWinkAnims[dog->mWinkKind].mSpeed);
             dog->mCounters.mNoWinkFrames = 0;
         }
         switch (dog->mWinkKind) {
@@ -17038,7 +17039,7 @@ void UpdateDog(void *object) {
                 if (matAnim->mPlayMode.mSpeed == 0 && dog->mCounters.mNoWinkFrames > 0x3c) {
                     if (RollDogWinkChance_inline(dog->mConditionKind) == 0) {
                         dog->mCounters.mNoWinkFrames = 0;
-                        matAnim->mPlayMode.mFrameIndex = matAnim->mPlayMode.mStartFrame << 12;
+                        matAnim->mPlayMode.mFrameIndex = TO_FIXED12(matAnim->mPlayMode.mStartFrame);
                         matAnim->mPlayMode.mSpeed = 0x1000;
                         matAnim->mPlayMode.mEndFlags = 0;
                         matAnim->mPlayMode.mSpeed = 0x1000;
@@ -17046,19 +17047,19 @@ void UpdateDog(void *object) {
                 }
                 break;
             case 4:
-                if ((matAnim->mPlayMode.mFrameIndex >> 12) == 5) {
+                if (FROM_FIXED12(matAnim->mPlayMode.mFrameIndex) == 5) {
                     dog->mCounters.mNoWinkFrames = 0;
                     matAnim->mPlayMode.mSpeed = 0;
                 }
                 break;
             case 3:
-                if ((matAnim->mPlayMode.mFrameIndex >> 12) == 7) {
+                if (FROM_FIXED12(matAnim->mPlayMode.mFrameIndex) == 7) {
                     dog->mCounters.mNoWinkFrames = 0;
                     matAnim->mPlayMode.mSpeed = 0;
                 }
                 break;
             case 6:
-                if ((matAnim->mPlayMode.mFrameIndex >> 12) == 0xe) {
+                if (FROM_FIXED12(matAnim->mPlayMode.mFrameIndex) == 0xe) {
                     dog->mCounters.mNoWinkFrames = 0;
                     matAnim->mPlayMode.mSpeed = 0;
                 }
@@ -17183,8 +17184,8 @@ void UpdateDog(void *object) {
                                     }
                                     anmData = dog->mAnimResources[sourceLayer];
                                     layerResourceId = dog->mAnimDataIds[sourceLayer];
-                                    startFrame =
-                                        dog->mModelObject.mNsbcaAnims[(s16) tableIndex].mFrameState.mFrameIndex >> 12;
+                                    startFrame = FROM_FIXED12(
+                                        dog->mModelObject.mNsbcaAnims[(s16) tableIndex].mFrameState.mFrameIndex);
                                     frameStep = dog->mAnimSpeeds[sourceLayer];
                                     loopMode = dog->mAnimLoopModes[sourceLayer];
                                     if (sourceLayer == 0) {
@@ -17542,7 +17543,6 @@ void PoseDogFrontLegUpperJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 si
     s32 upperSize;
     s32 upperBase;
     s32 upperScale;
-    s64 lowerProduct;
     s32 blend;
     Vec3 boneDir;
     Vec3 yAxis;
@@ -17576,11 +17576,10 @@ void PoseDogFrontLegUpperJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 si
         upperSize = GetDogScale(dog);
         upperBase = gDogAimBoneLengths[GetDogBreedBodyType(dog)].mUpperLength;
         upperScale = upperSize;
-        lowerProduct = (s64) lowerBase * lowerSize + 0x800;
         ComputeMiddleJointPos(&dog->mAimBendPoints[side], worldPos.x, worldPos.y, worldPos.z, dog->mAimPoints[side].x,
                               dog->mAimPoints[side].y, dog->mAimPoints[side].z,
-                              MUL_FIXED12_ROUNDED(upperBase, upperScale), lowerProduct >> 12, -yAxis.x, -yAxis.y,
-                              -yAxis.z);
+                              MUL_FIXED12_ROUNDED(upperBase, upperScale), MUL_FIXED12_ROUNDED(lowerBase, lowerSize),
+                              -yAxis.x, -yAxis.y, -yAxis.z);
         VEC_Subtract(&dog->mAimBendPoints[side], &worldPos, &boneDir);
         TryNormalizeVec3(&boneDir);
         VEC_CrossProduct(&zAxis, &boneDir, &yAxis);

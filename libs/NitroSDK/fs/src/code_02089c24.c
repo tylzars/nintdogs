@@ -335,7 +335,7 @@ static inline void MixSetTrackVolume_inline(NNSSndSeqPlayer **handle, u32 trackM
 
     work = &gMusic;
     NNS_SndPlayerSetTrackVolume(handle, trackMask, volume);
-    fixedVolume = volume << 0xc;
+    fixedVolume = TO_FIXED12(volume);
     for (i = 0; i < 0x10; i++) {
         if ((u16) (1 << i) & trackMask) {
             work->mTrackVolumes[i] = fixedVolume;
@@ -1581,7 +1581,7 @@ void ReleaseEmitterPlayers(struct DogSoundEmitter *emitter) {
 }
 
 static inline s32 DropFractionBits_inline(s32 value) {
-    return value >> 0xc;
+    return FROM_FIXED12(value);
 }
 
 s32 ComputeSoundDistance(Vec3 *pos) {

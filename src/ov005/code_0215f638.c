@@ -30,7 +30,7 @@ void UpdateBathEmitter39(struct ParticleEmitter *emitter) {
         emitter->mFlags |= 2;
     } else {
         emitter->mFlags &= ~2;
-        emitter->mEmitInterval = (MUL_FIXED12_ROUNDED(level, -0x5a000) >> 0xc) + 0x64;
+        emitter->mEmitInterval = FROM_FIXED12(MUL_FIXED12_ROUNDED(level, -0x5a000)) + 0x64;
     }
     emitter->mSizeScale = (s16) GetDogScale(dog);
     size = GetDogScale(dog);
@@ -235,9 +235,9 @@ s32 GetBathEmitterColor(s32 ratio) {
     }
     if (ratio < 0x99a) {
         blend = FX_Div(ratio - 0xcd, 0x8cd);
-        return (u16) ((MUL_FIXED12_ROUNDED(blend, 0xd000) >> 0xc) + 0x12 & 0xff |
-                      ((MUL_FIXED12_ROUNDED(blend, 0xe000) >> 0xc) + 0x11 & 0xff) << 5 |
-                      ((MUL_FIXED12_ROUNDED(blend, 0x10000) >> 0xc) + 0xf & 0xff) << 0xa);
+        return (u16) (FROM_FIXED12(MUL_FIXED12_ROUNDED(blend, 0xd000)) + 0x12 & 0xff |
+                      (FROM_FIXED12(MUL_FIXED12_ROUNDED(blend, 0xe000)) + 0x11 & 0xff) << 5 |
+                      (FROM_FIXED12(MUL_FIXED12_ROUNDED(blend, 0x10000)) + 0xf & 0xff) << 0xa);
     }
     return 0x7fff;
 }

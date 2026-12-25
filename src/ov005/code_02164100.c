@@ -192,10 +192,8 @@ void UpdateShowerItemState3(struct ItemObject *item) {
     s32 penY;
     s32 ratioX;
     s32 roll;
-    s64 rollFixed;
     s32 ratioY;
     s32 tilt;
-    s64 tiltFixed;
     s32 nozzleDist;
     Vec3 *sprayStart;
     Vec3 *sprayEnd;
@@ -232,8 +230,8 @@ void UpdateShowerItemState3(struct ItemObject *item) {
         PlayItemSound(&item->mSound, 5);
     }
     penX = gFieldControl->mTouchOffsetX;
-    penY = gFieldControl->mTouchOffsetY + 0x60 << 0xc;
-    ratioX = (penX << 0xc) / 0x7f;
+    penY = TO_FIXED12(gFieldControl->mTouchOffsetY + 0x60);
+    ratioX = TO_FIXED12(penX) / 0x7f;
     ratioY = penY / 0xc0;
     GetCameraFacingMtx(item, &item->mMotion.mRotation);
     axis.y = 0;
@@ -244,14 +242,12 @@ void UpdateShowerItemState3(struct ItemObject *item) {
     axis.z = 0x1000;
     axis.x = 0;
     axis.y = 0;
-    rollFixed = roll * 0xb60b60b60bLL + 0x80000000000;
-    RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, (u16) ((rollFixed >> 32) >> 0xc));
+    RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, DEG_TO_ANGLE(roll));
     tilt = gShowerTiltMin + MulFixedRounded_inline(ratioY, gShowerTiltMax - gShowerTiltMin);
     axis.x = 0x1000;
     axis.y = 0;
     axis.z = 0;
-    tiltFixed = tilt * 0xb60b60b60bLL + 0x80000000000;
-    RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, (u16) ((tiltFixed >> 32) >> 0xc));
+    RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, DEG_TO_ANGLE(tilt));
     if ((gFieldControl->mTouch.mFlags & 1) != 0) {
         SetVec3_inline(&frontAxis, item->mMotion.mRotation.mRows[2].x, item->mMotion.mRotation.mRows[2].y,
                        item->mMotion.mRotation.mRows[2].z);

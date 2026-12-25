@@ -106,10 +106,10 @@ void UpdateParticleEmitter(struct SPLManager *mgr, struct ParticleEmitter *emtr,
             particle->mOffset.y += particle->mVelocity.y + emtr->mParticleShift.y;
             particle->mOffset.z += particle->mVelocity.z + emtr->mParticleShift.z;
             if (hasChildAnim != 0) {
-                life = particle->mLife << 0xc;
-                startRate = childAnim->mStartLifeRate << 0xc;
-                childAge = (particle->mAge << 0xc) - (MUL_FIXED12_ROUNDED(life, startRate) >> 8);
-                if (childAge >= 0 && (childAge >> 0xc) % childAnim->mInterval == 0) {
+                life = TO_FIXED12(particle->mLife);
+                startRate = TO_FIXED12(childAnim->mStartLifeRate);
+                childAge = TO_FIXED12(particle->mAge) - (MUL_FIXED12_ROUNDED(life, startRate) >> 8);
+                if (childAge >= 0 && FROM_FIXED12(childAge) % childAnim->mInterval == 0) {
                     SPLEmitter_EmitChildren(particle, emtr, &mgr->mFreeParticles);
                 }
             }

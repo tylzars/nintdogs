@@ -15,13 +15,13 @@ void OwnerInfoSceneBeforeTransfer(struct OwnerInfoScene *scene) {
     s32 alpha;
     s32 windowState;
 
-    SetSubBg1Offset_inline(0, -scene->mSlideY >> 0xc);
+    SetSubBg1Offset_inline(0, FROM_FIXED12(-scene->mSlideY));
     state = scene->mState;
     if (state == 0 || state == 9) {
-        alpha = scene->mBlendLevel >> 0xc;
+        alpha = FROM_FIXED12(scene->mBlendLevel);
         G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0x12, 6, alpha, 0x10 - alpha);
     } else if (state == 5 || state == 0xb || state == 4 || state == 0xa) {
-        rowAlpha = scene->mBlendLevel >> 0xc;
+        rowAlpha = FROM_FIXED12(scene->mBlendLevel);
         G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 2, 4, rowAlpha, 0x10 - rowAlpha);
     }
     windowState = scene->mState;
@@ -31,8 +31,8 @@ void OwnerInfoSceneBeforeTransfer(struct OwnerInfoScene *scene) {
     reg_G2S_DB_WININ = (u32) ((reg_G2S_DB_WININ & ~0x3f) | 0x1f) | 0x20;
     reg_G2S_DB_WININ = (u32) ((reg_G2S_DB_WININ & ~0x3f00) | 0x1f00) | 0x2000;
     reg_G2S_DB_WINOUT = (u32) ((reg_G2S_DB_WINOUT & ~0x3f) | 0x1d) | 0x20;
-    SetSubWindow0Rect_inline(0x0, scene->mSlideY >> 0xc, 0x96, 0xc0);
-    SetSubWindow1Rect_inline(0x64, scene->mSlideY >> 0xc, 0x0, 0xc0);
+    SetSubWindow0Rect_inline(0x0, FROM_FIXED12(scene->mSlideY), 0x96, 0xc0);
+    SetSubWindow1Rect_inline(0x64, FROM_FIXED12(scene->mSlideY), 0x0, 0xc0);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x6000;
 }
 

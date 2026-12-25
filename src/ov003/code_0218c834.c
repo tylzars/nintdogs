@@ -2344,7 +2344,7 @@ void UpdateDogState1008(struct DogObject *dog) {
     if (TryEndDogCatchState(dog, isHolderOrEvent35) != 0) {
         return;
     }
-    if (waitFrames <= 0x3c - (GetDogSkill(dog, 0) * 0xf6 >> 0xc)) {
+    if (waitFrames <= 0x3c - FROM_FIXED12(GetDogSkill(dog, 0) * 0xf6)) {
         return;
     }
     TryPickDogTargetItemState(dog);
@@ -4142,7 +4142,7 @@ void UpdateDogRopeItemState(struct DogObject *dog, s32 skipsEvent33, s32 waitAni
         backAxis.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
         backAxis.y = backY;
         backAxis.z = backZ;
-        AddScaledVec3(-0xe - (s16) GetFrontDogOrder(gDogFieldControl, dog->mDogIndex) * 6 << 0xc, &backAxis,
+        AddScaledVec3(TO_FIXED12(-0xe - (s16) GetFrontDogOrder(gDogFieldControl, dog->mDogIndex) * 6), &backAxis,
                       &dog->mFaceTargetPos, &dog->mMoveTargetPos);
         UpdateDogWalkToTarget(dog, 0x392);
         if (waitAnimId != -1 && dog->mMoveState == 0) {

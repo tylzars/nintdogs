@@ -145,14 +145,14 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
 
         for (row = 0; row < 4; row++) {
             bottomY = GetCellLayoutY(2, rectPairs[row][1]);
-            shiftY = bottomY - GetCellLayoutY(2, rectPairs[row][0]) << 0xc;
+            shiftY = TO_FIXED12(bottomY - GetCellLayoutY(2, rectPairs[row][0]));
             scene->mButtonShiftY[row] = shiftY;
         }
     }
     endX = GetCellLayoutX(2, 0x41);
-    scene->mIconShiftX = endX - GetCellLayoutX(2, 7) << 0xc;
+    scene->mIconShiftX = TO_FIXED12(endX - GetCellLayoutX(2, 7));
     endY = GetCellLayoutY(2, 0x41);
-    scene->mIconShiftY = endY - GetCellLayoutY(2, 7) << 0xc;
+    scene->mIconShiftY = TO_FIXED12(endY - GetCellLayoutY(2, 7));
     for (cellIndex = 0; cellIndex < 0x43; cellIndex++) {
         SetCellVisible(2, (u16) cellIndex, FALSE);
     }

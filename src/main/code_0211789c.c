@@ -68,12 +68,12 @@ void UpdateMBoxAnim(struct ItemObject *item) {
     work = item->mWork;
     handleFrames = work->mHandleAnim->mFrameCount;
     drumPos = handleFrames * FX_Div(work->mHandleAngle, 0x100000);
-    if (drumPos >= work->mDrumAnim->mFrameCount << 0xc) {
-        drumPos = (work->mDrumAnim->mFrameCount << 0xc) - 1;
+    if (drumPos >= TO_FIXED12(work->mDrumAnim->mFrameCount)) {
+        drumPos = TO_FIXED12(work->mDrumAnim->mFrameCount) - 1;
     }
-    for (handlePos = drumPos << 4; handlePos >= handleFrames << 0xc; handlePos -= handleFrames << 0xc) {
+    for (handlePos = drumPos << 4; handlePos >= TO_FIXED12(handleFrames); handlePos -= TO_FIXED12(handleFrames)) {
     }
-    work->mDrumAnim->mFrameIndex = (work->mDrumAnim->mFrameCount << 0xc) - 1 - drumPos;
+    work->mDrumAnim->mFrameIndex = TO_FIXED12(work->mDrumAnim->mFrameCount) - 1 - drumPos;
     work->mHandleAnim->mFrameIndex = handlePos;
     angleDelta = work->mHandleAngle - work->mPrevHandleAngle;
     if (angleDelta > 0x80000) {

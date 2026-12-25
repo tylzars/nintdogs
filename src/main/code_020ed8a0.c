@@ -225,7 +225,7 @@ void UpdateConsole(void) {
     }
     console = gConsole;
     console->mLastTick = now;
-    console->mElapsedTime = ((u32) (elapsed * 64000 / 0x82ea * 60000 / 1000000) << 12) / 1000;
+    console->mElapsedTime = TO_FIXED12((u32) (elapsed * 64000 / 0x82ea * 60000 / 1000000)) / 1000;
     if (gConsole->mUpdateBlocked != 0) {
         return;
     }

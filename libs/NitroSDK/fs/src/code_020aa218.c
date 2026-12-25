@@ -1218,8 +1218,8 @@ static inline void ThrowDiscLerpScales_inline(struct ItemObject *item, void *con
     touch = gFieldControl;
     rawX = touch->mTouchMoveX;
     rawY = touch->mTouchMoveY;
-    swipeX = RemapThrowSwipe(rawX << 12);
-    swipeY = RemapThrowSwipe(rawY << 12);
+    swipeX = RemapThrowSwipe(TO_FIXED12(rawX));
+    swipeY = RemapThrowSwipe(TO_FIXED12(rawY));
     ComputeDragVelocity(&sideDir, &upDir, &forwardDir, swipeX, swipeY, LerpDiscFx_inline(sideLow, sideHigh, swipeX),
                         LerpDiscFx_inline(upLow, upHigh, swipeY), LerpDiscFx_inline(forwardLow, forwardHigh, swipeY),
                         &item->mMotion.mVelocity);
@@ -1250,8 +1250,8 @@ static inline void ThrowDiscFixedScales_inline(struct ItemObject *item, void *co
     touch = gFieldControl;
     rawX = touch->mTouchMoveX;
     rawY = touch->mTouchMoveY;
-    swipeX = RemapThrowSwipe(rawX << 12);
-    swipeY = RemapThrowSwipe(rawY << 12);
+    swipeX = RemapThrowSwipe(TO_FIXED12(rawX));
+    swipeY = RemapThrowSwipe(TO_FIXED12(rawY));
     sideZero = DISC_SWIPE_RATE_NONE;
     upZero = DISC_SWIPE_RATE_NONE;
     forwardZero = DISC_SWIPE_RATE_NONE;
@@ -1289,7 +1289,7 @@ s32 UpdateDiscDrag(struct ItemObject *item) {
         GetDragAxes((s32) control, &item->mMotion.mPos, &sideDir, &upDir, &forwardDir);
         GetPosAheadOfCamera(item, &heldPos, 0x7000);
         GetTouchPointFacingCamera(control, &item->mMotion.mPos, &heldPos);
-        bank = FX_Div((gFieldControl->mTouchOffsetX << 12) / 127, gDiscTiltRange);
+        bank = FX_Div(TO_FIXED12(gFieldControl->mTouchOffsetX) / 127, gDiscTiltRange);
         if (bank > 0x1000) {
             bank = 0x1000;
         }
@@ -1576,7 +1576,7 @@ void InitBowlItem(struct ItemObject *item, NNSFndHeapHandle heap) {
             dogCount++;
         }
     }
-    dogCountFx = dogCount << 0xc;
+    dogCountFx = TO_FIXED12(dogCount);
     bowl->mFullServings = dogCountFx;
     root = FX_Sqrt(dogCountFx);
     bowl->mScale = MUL_FIXED12_ROUNDED(root, 0x1000);
@@ -1585,7 +1585,7 @@ void InitBowlItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mModelObject.mScale.y = scale;
     item->mModelObject.mScale.z = scale;
     item->mModelObject.mScale.y = 0x1000;
-    bowl->mServings = gFieldControl->mServings << 0xc;
+    bowl->mServings = TO_FIXED12(gFieldControl->mServings);
     scaleAgain = bowl->mScale;
     bowl->mRadius = MUL_FIXED12_ROUNDED(scaleAgain, 0xccd);
 }

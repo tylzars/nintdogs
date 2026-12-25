@@ -172,7 +172,7 @@ void ComputeLinearPathView(struct CameraPath *path) {
     index = path->mKeyIndex;
     data = path->mData;
     keys = data->mKeys;
-    ratio = (path->mKeyFrames << 12) / keys[index].mFrameCount;
+    ratio = TO_FIXED12(path->mKeyFrames) / keys[index].mFrameCount;
     if (index >= data->mKeyCount - 1) {
         path->mView = keys[index].mView;
         return;
@@ -219,7 +219,7 @@ void ComputeHermitePathView(struct CameraPath *path) {
     length = keys[index].mFrameCount;
     frame = path->mKeyFrames;
     view = &path->mView;
-    ratio = (frame << 12) / length;
+    ratio = TO_FIXED12(frame) / length;
     if (index >= data->mKeyCount - 1) {
         path->mView = keys[index].mView;
         return;

@@ -101,8 +101,8 @@ void InitOwnerIconScene(struct OwnerIconScene *scene) {
         SetCellVisible(2, 0x14, TRUE);
         marker = iconNo - 1;
         SetCellShift(2, 0x14, scene->mMarkerOffsets[marker].mX,
-                     (s16) (scene->mMarkerOffsets[marker].mY + (scene->mSlideY >> 0xc)));
-        SetCellShift(2, gOwnerIconCellIds[marker], 2, (s16) ((scene->mSlideY >> 0xc) + 2));
+                     (s16) (scene->mMarkerOffsets[marker].mY + FROM_FIXED12(scene->mSlideY)));
+        SetCellShift(2, gOwnerIconCellIds[marker], 2, (s16) (FROM_FIXED12(scene->mSlideY) + 2));
     } else {
         SetCellVisible(2, 0x14, FALSE);
     }
@@ -237,8 +237,8 @@ void UpdateOwnerIconSceneMain(struct OwnerIconScene *scene) {
         SetCellVisible(2, 0x14, TRUE);
         marker = iconNo - 1;
         SetCellShift(2, 0x14, scene->mMarkerOffsets[marker].mX,
-                     (s16) (scene->mMarkerOffsets[marker].mY + (scene->mSlideY >> 0xc)));
-        SetCellShift(2, gOwnerIconCellIds[marker], 2, (s16) ((scene->mSlideY >> 0xc) + 2));
+                     (s16) (scene->mMarkerOffsets[marker].mY + FROM_FIXED12(scene->mSlideY)));
+        SetCellShift(2, gOwnerIconCellIds[marker], 2, (s16) (FROM_FIXED12(scene->mSlideY) + 2));
     } else {
         SetCellVisible(2, 0x14, FALSE);
     }
@@ -254,10 +254,10 @@ void OwnerIconSceneBeforeTransfer(struct OwnerIconScene *scene) {
     } else {
         reg_GXS_DB_DISPCNT |= 0x1200;
     }
-    SetSubBg1Offset_inline(0, -scene->mSlideY >> 0xc);
+    SetSubBg1Offset_inline(0, FROM_FIXED12(-scene->mSlideY));
     state = scene->mState;
     if (state == 0 || state == 4) {
-        alpha = scene->mBlendLevel >> 0xc;
+        alpha = FROM_FIXED12(scene->mBlendLevel);
         G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0x12, 6, alpha, 0x10 - alpha);
     }
     windowState = scene->mState;
@@ -267,7 +267,7 @@ void OwnerIconSceneBeforeTransfer(struct OwnerIconScene *scene) {
     reg_G2S_DB_WININ = (u32) ((reg_G2S_DB_WININ & ~0x3f) | 0x1f) | 0x20;
     reg_G2S_DB_WININ = (u32) ((reg_G2S_DB_WININ & ~0x3f00) | 0x1f00) | 0x2000;
     reg_G2S_DB_WINOUT = (u32) ((reg_G2S_DB_WINOUT & ~0x3f) | 0x1d) | 0x20;
-    SetSubWindow0Rect_inline(0x0, scene->mSlideY >> 0xc, 0x96, 0xc0);
-    SetSubWindow1Rect_inline(0x64, scene->mSlideY >> 0xc, 0x0, 0xc0);
+    SetSubWindow0Rect_inline(0x0, FROM_FIXED12(scene->mSlideY), 0x96, 0xc0);
+    SetSubWindow1Rect_inline(0x64, FROM_FIXED12(scene->mSlideY), 0x0, 0xc0);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x6000;
 }

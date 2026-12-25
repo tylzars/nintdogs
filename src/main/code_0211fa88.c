@@ -62,7 +62,7 @@ void UpdateOwnerInfoSceneCells(struct OwnerInfoScene *scene) {
     }
     cellIdPtr = (u8 *) &gOwnerInfoIconCellId;
     SetCellVisible(2, *cellIdPtr, TRUE);
-    SetCellShift(2, *cellIdPtr, (s16) (scene->mIconOffsetX >> 0xc), (s16) (scene->mIconOffsetY >> 0xc));
+    SetCellShift(2, *cellIdPtr, (s16) FROM_FIXED12(scene->mIconOffsetX), (s16) FROM_FIXED12(scene->mIconOffsetY));
     cellIdPtr = (u8 *) &gOwnerInfoEditButtonCellId;
     SetCellVisible(2, *cellIdPtr, TRUE);
     SetCellShift(2, *cellIdPtr, scene->mEditButtonSlideX << 4 >> 0x10, 0);

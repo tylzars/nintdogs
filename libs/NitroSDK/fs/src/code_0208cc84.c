@@ -433,10 +433,10 @@ void MoveMusicTrackVolume(void *handle, s32 trackMask, s32 volume, s32 frames) {
         NNS_SndPlayerSetTrackVolume(handle, trackMask, volume);
         return;
     }
-    goal = volume << 0xc;
+    goal = TO_FIXED12(volume);
     for (track = 0; track < 0x10; track++) {
         trackBit = (u16) (1 << track);
-        current = music->mTrackVolumes[track] >> 0xc;
+        current = FROM_FIXED12(music->mTrackVolumes[track]);
         if ((trackMask & trackBit) != 0) {
             if (current == volume) {
                 NNS_SndPlayerSetTrackVolume(handle, trackBit, volume);
@@ -447,7 +447,7 @@ void MoveMusicTrackVolume(void *handle, s32 trackMask, s32 volume, s32 frames) {
             } else {
                 divisor = frames;
                 music->mMovingTrackMask |= trackBit;
-                music->mTrackVolumesPerFrame[track] = (volume - current << 0xc) / divisor;
+                music->mTrackVolumesPerFrame[track] = TO_FIXED12(volume - current) / divisor;
                 music->mTrackVolumeTargets[track] = volume;
             }
         }
@@ -873,9 +873,9 @@ void UpdateMusic(void) {
                 goal = music->mTrackVolumeTargets[track];
                 change = music->mTrackVolumesPerFrame[track];
                 music->mTrackVolumes[track] += change;
-                current = music->mTrackVolumes[track] >> 0xc;
+                current = FROM_FIXED12(music->mTrackVolumes[track]);
                 if ((change > 0 && current >= goal) || (change < 0 && current <= goal)) {
-                    music->mTrackVolumes[track] = goal << 0xc;
+                    music->mTrackVolumes[track] = TO_FIXED12(goal);
                     current = goal;
                     music->mMovingTrackMask &= ~trackBit;
                 } else if (change == 0) {

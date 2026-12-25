@@ -41,10 +41,10 @@ void ComputeVoiceBandLevels(struct VoicePattern *pattern, s16 *samples, u32 samp
     for (i = 0; i < 8; i++) {
         bandPeaks[i] = 0;
     }
-    frameStep = FX_Div(sampleCount << 12, 0x1e000);
+    frameStep = FX_Div(TO_FIXED12(sampleCount), 0x1e000);
     frameEnd = frameStep;
-    if ((frameStep >> 12) < 128) {
-        chunkSize = (frameStep >> 12) + 1;
+    if (FROM_FIXED12(frameStep) < 128) {
+        chunkSize = FROM_FIXED12(frameStep) + 1;
     }
     for (samplesDone = 0; samplesDone < sampleCount; samples += chunkSize, samplesDone += chunkSize) {
         x = 0;
@@ -65,9 +65,9 @@ void ComputeVoiceBandLevels(struct VoicePattern *pattern, s16 *samples, u32 samp
             y = x * 255 / 128;
         }
         if (x > 42) {
-            z = FX_Div(y << 12, x << 12);
+            z = FX_Div(TO_FIXED12(y), TO_FIXED12(x));
             for (j = 0; j < 32; j++) {
-                gVoiceSpectrum.mBins[j] = MUL_FIXED12_ROUNDED(z, gVoiceSpectrum.mBins[j] << 12) >> 12;
+                gVoiceSpectrum.mBins[j] = FROM_FIXED12(MUL_FIXED12_ROUNDED(z, TO_FIXED12(gVoiceSpectrum.mBins[j])));
                 if (gVoiceSpectrum.mBins[j] > 255) {
                     gVoiceSpectrum.mBins[j] = 255;
                 }

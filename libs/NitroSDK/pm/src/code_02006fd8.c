@@ -102,20 +102,20 @@ void UpdateGrowingCircleWipe(struct CircleWipeState *wipe) {
     if (wipe->mWipeFrames <= wipe->mWipeFrameCount) {
         radius = wipe->mMaxRadius * wipe->mWipeFrames / wipe->mWipeFrameCount;
         radiusSquared = MUL_FIXED12_ROUNDED_S64(radius, radius);
-        pixelRadius = radius >> 12;
+        pixelRadius = FROM_FIXED12(radius);
         wipe->mTopLine = wipe->mCenterY - pixelRadius < 0 ? 0 : wipe->mCenterY - pixelRadius;
         wipe->mBottomLine =
             wipe->mCenterY + pixelRadius >= CIRCLE_WIPE_LINE_COUNT ? 0xbf : wipe->mCenterY + pixelRadius;
         for (i = 0; i < CIRCLE_WIPE_LINE_COUNT; i++) {
-            halfWidth = (i - wipe->mCenterY) << 12;
+            halfWidth = TO_FIXED12(i - wipe->mCenterY);
             halfWidth = radiusSquared - MUL_FIXED12_ROUNDED_S64(halfWidth, halfWidth);
             if (halfWidth > 0) {
                 halfWidth = FX_Sqrt(halfWidth);
-                wipe->mLeftEdges[i] = wipe->mCenterX - (halfWidth >> 12);
+                wipe->mLeftEdges[i] = wipe->mCenterX - FROM_FIXED12(halfWidth);
                 if (wipe->mLeftEdges[i] < 0) {
                     wipe->mLeftEdges[i] = 0;
                 }
-                wipe->mRightEdges[i] = wipe->mCenterX + (halfWidth >> 12);
+                wipe->mRightEdges[i] = wipe->mCenterX + FROM_FIXED12(halfWidth);
                 if (wipe->mRightEdges[i] >= 0x100) {
                     wipe->mRightEdges[i] = 0xff;
                 }
@@ -151,20 +151,20 @@ void UpdateShrinkingCircleWipe(struct CircleWipeState *wipe) {
     if (wipe->mWipeFrames <= wipe->mWipeFrameCount) {
         radius = wipe->mMaxRadius - wipe->mMaxRadius * wipe->mWipeFrames / wipe->mWipeFrameCount;
         radiusSquared = MUL_FIXED12_ROUNDED_S64(radius, radius);
-        pixelRadius = radius >> 12;
+        pixelRadius = FROM_FIXED12(radius);
         wipe->mTopLine = wipe->mCenterY - pixelRadius < 0 ? 0 : wipe->mCenterY - pixelRadius;
         wipe->mBottomLine =
             wipe->mCenterY + pixelRadius >= CIRCLE_WIPE_LINE_COUNT ? 0xbf : wipe->mCenterY + pixelRadius;
         for (i = 0; i < CIRCLE_WIPE_LINE_COUNT; i++) {
-            halfWidth = (i - wipe->mCenterY) << 12;
+            halfWidth = TO_FIXED12(i - wipe->mCenterY);
             halfWidth = radiusSquared - MUL_FIXED12_ROUNDED_S64(halfWidth, halfWidth);
             if (halfWidth > 0) {
                 halfWidth = FX_Sqrt(halfWidth);
-                wipe->mLeftEdges[i] = wipe->mCenterX - (halfWidth >> 12);
+                wipe->mLeftEdges[i] = wipe->mCenterX - FROM_FIXED12(halfWidth);
                 if (wipe->mLeftEdges[i] < 0) {
                     wipe->mLeftEdges[i] = 0;
                 }
-                wipe->mRightEdges[i] = wipe->mCenterX + (halfWidth >> 12);
+                wipe->mRightEdges[i] = wipe->mCenterX + FROM_FIXED12(halfWidth);
                 if (wipe->mRightEdges[i] >= 0x100) {
                     wipe->mRightEdges[i] = 0xff;
                 }

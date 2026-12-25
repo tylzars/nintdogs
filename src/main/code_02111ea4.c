@@ -91,7 +91,7 @@ static inline void BlendColors(const u8 *from, const u8 *dest, u8 *out, s32 weig
     for (channel = 0; channel < 3; channel++) {
         fromValue = from[channel];
         destValue = dest[channel];
-        mixed = (fromValue * (0x1000 - weight) + destValue * weight) >> 12;
+        mixed = FROM_FIXED12(fromValue * (0x1000 - weight) + destValue * weight);
         if (mixed > 0x1f) {
             mixed = 0x1f;
         }

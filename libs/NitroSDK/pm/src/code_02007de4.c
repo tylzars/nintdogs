@@ -3373,8 +3373,9 @@ void UpdateDogEmitters(struct DogObject *dog) {
                     halfHeight = MUL_FIXED12_ROUNDED(forward, tanHalfFov);
                     unitScale = MUL_FIXED12_ROUNDED(halfHeight, 0x2b);
                     worldPos = gFieldControl->mCamera->mCamera.mPos;
-                    AddScaledVec3(unitScale * dog->mEmitterOffsets[i].x >> 12, &cameraRight, &worldPos, &worldPos);
-                    AddScaledVec3(unitScale * dog->mEmitterOffsets[i].y >> 12, &cameraUp, &worldPos, &worldPos);
+                    AddScaledVec3(FROM_FIXED12(unitScale * dog->mEmitterOffsets[i].x), &cameraRight, &worldPos,
+                                  &worldPos);
+                    AddScaledVec3(FROM_FIXED12(unitScale * dog->mEmitterOffsets[i].y), &cameraUp, &worldPos, &worldPos);
                     AddScaledVec3(dog->mEmitterOffsets[i].z, &cameraBack, &worldPos, &worldPos);
                     emitter = dog->mEmitters[i];
                     emitter->mPosition.x = worldPos.x + emitter->mResource->mHeader->mPositionOffset.x;

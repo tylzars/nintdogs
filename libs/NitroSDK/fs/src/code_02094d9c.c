@@ -792,7 +792,7 @@ void ComputeShortSpectrum(s16 *samples) {
     vu32 zero;
 
     for (i = 0; i < 32; i++) {
-        gFftReal[i] = (samples[i] >> 8) << 12;
+        gFftReal[i] = TO_FIXED12(samples[i] >> 8);
     }
     zero = 0;
     MIi_CpuClear32(zero, gFftImag, 0x80);
@@ -805,10 +805,9 @@ void ComputeShortSpectrum(s16 *samples) {
     bestBin = 1;
     gVoiceMagnitudes[0] = bestMagnitude;
     for (i = 1; i < 15; i++) {
-        gVoiceMagnitudes[i] = (FX_Sqrt(MulFixedRounded_inline(gFftReal[i], gFftReal[i]) +
-                                       MulFixedRounded_inline(gFftImag[i], gFftImag[i]))
-                               << 3) >>
-                              12;
+        gVoiceMagnitudes[i] = FROM_FIXED12(
+            FX_Sqrt(MulFixedRounded_inline(gFftReal[i], gFftReal[i]) + MulFixedRounded_inline(gFftImag[i], gFftImag[i]))
+            << 3);
         if (i > 1 && gVoiceMagnitudes[i] > 5) {
             magnitude = gVoiceMagnitudes[i];
             if ((i - bestBin < 0 && bestMagnitude < magnitude) ||

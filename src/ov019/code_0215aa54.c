@@ -828,10 +828,10 @@ void SetupRimMarker(struct TestItem *item) {
         shownModel->mModelFlags &= ~1;
         shownModel->mNode.mListFlags &= ~1;
     }
-    item->mPos.x = MulFixedRoundedWide_inline(SIN_OF_ANGLE((item->mIndex - 3) << 12), TEST_HOOP_RIM_RADIUS);
+    item->mPos.x = MulFixedRoundedWide_inline(SIN_OF_ANGLE(TO_FIXED12(item->mIndex - 3)), TEST_HOOP_RIM_RADIUS);
     item->mPos.y = TEST_HOOP_POS_Y;
     item->mPos.z =
-        MulFixedRoundedWide_inline(COS_OF_ANGLE((item->mIndex - 3) << 12), TEST_HOOP_RIM_RADIUS) + TEST_HOOP_POS_Z;
+        MulFixedRoundedWide_inline(COS_OF_ANGLE(TO_FIXED12(item->mIndex - 3)), TEST_HOOP_RIM_RADIUS) + TEST_HOOP_POS_Z;
     MTX_Identity43_(&item->mModelMtx);
 }
 
@@ -893,7 +893,7 @@ void SetupRope(struct TestItem *item, s32 *heap) {
             SetVec3_inline(&item->mRopeWork->mUnk_18[endIndex], 0, 0, 0);
         }
         for (pointIndex = 0; pointIndex < 8; pointIndex++) {
-            SetVec3_inline(&item->mRopeWork->mPointPos[pointIndex], 0, 0, -((u32) pointIndex << 0xc));
+            SetVec3_inline(&item->mRopeWork->mPointPos[pointIndex], 0, 0, -TO_FIXED12((u32) pointIndex));
             item->mRopeWork->mPrevPointPos[pointIndex] = item->mRopeWork->mPointPos[pointIndex];
             SetVec3_inline(&item->mRopeWork->mPointVelocity[pointIndex], 0, 0, 0);
         }

@@ -93,7 +93,6 @@ void SetItemReleaseVelocity(struct ItemObject *item, s32 planarShift, s32 upShif
     s32 dirY;
     s32 dirZ;
     struct Motion *motion;
-    s64 product;
     s32 upward;
     s32 forward;
     MtxFx43 jointRot;
@@ -111,9 +110,8 @@ void SetItemReleaseVelocity(struct ItemObject *item, s32 planarShift, s32 upShif
     dir.y = dirY;
     dir.z = dirZ;
     if (!item->mPrevUsedGrip) {
-        product = (s64) dirX * 0x19a + 0x800;
         dir.y = 0;
-        item->mMotion.mVelocity.x = (s32) (product >> 12);
+        item->mMotion.mVelocity.x = MUL_FIXED12_ROUNDED(dirX, 0x19a);
         upward = dir.y;
         item->mMotion.mVelocity.y = MUL_FIXED12_ROUNDED(upward, 0x19a);
         forward = dir.z;

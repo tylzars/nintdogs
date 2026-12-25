@@ -40,8 +40,8 @@ void GetClampedDragDelta(struct FieldControl *unused, s32 *dragX, s32 *dragY) {
     s32 deltaY;
 
     control = gFieldControl;
-    deltaX = control->mTouchMoveX << 0xc;
-    deltaY = control->mTouchMoveY << 0xc;
+    deltaX = TO_FIXED12(control->mTouchMoveX);
+    deltaY = TO_FIXED12(control->mTouchMoveY);
     if (deltaX > 0x50000) {
         deltaX = 0x50000;
     }

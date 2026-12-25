@@ -29,7 +29,7 @@ void LoadDcPointDisplay(s32 archiveId, struct DcPointPanel *dcPoint) {
     framesLeft = gFieldWork->mModeWork->mTimer;
     totalPoints = (u16) gFieldControl->mTotalPoints;
     InitNumberDisplay(&dcPoint->mNoticeNumber, 0, 0, 0x17, 2, 0xa, TRUE, 0);
-    InitNumberDisplay(&dcPoint->mDistanceNumber, 0, 0xa, 0x1b, 2, (u16) (distance >> 0xc), FALSE, 0);
+    InitNumberDisplay(&dcPoint->mDistanceNumber, 0, 0xa, 0x1b, 2, (u16) FROM_FIXED12(distance), FALSE, 0);
     roundedFrames = framesLeft + 0x3b;
     InitNumberDisplay(&dcPoint->mSecondsNumber, 0, 0xa, 0x20, 2, (u16) (roundedFrames / 0x3c), TRUE, 0);
     InitNumberDisplay(&dcPoint->mTotalNumber, 0, 0xa, 0x23, 3, totalPoints, TRUE, 0);

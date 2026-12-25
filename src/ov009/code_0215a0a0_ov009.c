@@ -51,13 +51,13 @@ void ComputeNinlogoCameraVectors(struct NinlogoCamera *camera) {
     cosYaw = COS_OF_ANGLE(yaw);
     upAngle = camera->mUpAngle;
     upIndex = (upAngle >> 4) * 2;
-    vectors[0].x = (cosPitch * camera->mDistance) >> 12;
+    vectors[0].x = FROM_FIXED12(cosPitch * camera->mDistance);
     sine = SIN_OF_ANGLE(pitch);
-    vectors[0].y = (sine * camera->mDistance) >> 12;
-    vectors[0].z = (cosPitch * camera->mDistance) >> 12;
-    vectors[0].x = (vectors[0].x * sinYaw + vectors[1].x) >> 12;
+    vectors[0].y = FROM_FIXED12(sine * camera->mDistance);
+    vectors[0].z = FROM_FIXED12(cosPitch * camera->mDistance);
+    vectors[0].x = FROM_FIXED12(vectors[0].x * sinYaw + vectors[1].x);
     vectors[0].y += vectors[1].y;
-    vectors[0].z = (vectors[0].z * cosYaw + vectors[1].z) >> 12;
+    vectors[0].z = FROM_FIXED12(vectors[0].z * cosYaw + vectors[1].z);
     sine = FX_SinCosTable_[upIndex];
     vectors[2].x = MulFixedRounded_inline(sine, cosYaw);
     vectors[2].y = FX_SinCosTable_[upIndex + 1];
@@ -348,12 +348,13 @@ void UpdateNinlogoScreen(void) {
     gNinlogoWork->mUnk_f2 += 0x400;
     for (i = 0; i < 3; i++) {
         gNinlogoWork->mJointAnms[i]->mFrame += 0x1000;
-        if (gNinlogoWork->mJointAnms[i]->mFrame >= GetNinlogoFrameCount(gNinlogoWork->mJointAnms[i]->mResAnm) << 12) {
+        if (gNinlogoWork->mJointAnms[i]->mFrame >=
+            TO_FIXED12(GetNinlogoFrameCount(gNinlogoWork->mJointAnms[i]->mResAnm))) {
             gNinlogoWork->mJointAnms[i]->mFrame = 0;
         }
     }
     gNinlogoWork->mWinkAnm->mFrame += 0x1000;
-    if (gNinlogoWork->mWinkAnm->mFrame >= GetNinlogoFrameCount(gNinlogoWork->mWinkAnm->mResAnm) << 12) {
+    if (gNinlogoWork->mWinkAnm->mFrame >= TO_FIXED12(GetNinlogoFrameCount(gNinlogoWork->mWinkAnm->mResAnm))) {
         gNinlogoWork->mWinkAnm->mFrame = 0;
     }
     ClearNinlogoVector(&trans);

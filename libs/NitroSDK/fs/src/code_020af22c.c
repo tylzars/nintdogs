@@ -30,7 +30,7 @@ void LayOutRopeItem(struct ItemObject *item) {
     sidePos.y = 0;
     for (point = 0; point < 11; point++) {
         VEC_Subtract(&sidePos, &frontPos, &span);
-        AddScaledVec3((s32) ((u32) point << 0xc) / 11, &span, &frontPos, &rope->mPoints[point]);
+        AddScaledVec3((s32) TO_FIXED12((u32) point) / 11, &span, &frontPos, &rope->mPoints[point]);
         rope->mVelocities[point].x = 0;
         rope->mVelocities[point].y = 0;
         rope->mVelocities[point].z = 0;

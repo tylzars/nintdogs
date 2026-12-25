@@ -73,8 +73,8 @@ void UpdateBestRecordsCells(struct BestRecordsScene *scene) {
     s32 i;
 
     for (i = 0; i < 3; i++) {
-        SetCellShift(2, gBestRecordsButtonCellIds[i], (s16) (scene->mButtonShifts[i].mX >> 12),
-                     (s16) (scene->mButtonShifts[i].mY >> 12));
+        SetCellShift(2, gBestRecordsButtonCellIds[i], (s16) FROM_FIXED12(scene->mButtonShifts[i].mX),
+                     (s16) FROM_FIXED12(scene->mButtonShifts[i].mY));
     }
     for (i = 0; i < 0x14; i++) {
         if ((u32) (scene->mState - BEST_RECORDS_STATE_OPEN_OBJ) <= 2) {

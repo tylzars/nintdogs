@@ -8,11 +8,9 @@ void UpdateDogState554(struct DogObject *dog) {
 
 void UpdateDogState555(struct DogObject *dog) {
     s32 moveScale;
-    s64 sideSpeed;
 
     moveScale = GetDogBodySize(dog);
-    sideSpeed = (s64) moveScale * 0x102 + 0x800;
-    UpdateDogTimedSideMoveState(dog, 2, 0xf1, 0x1e, 0x31, sideSpeed >> 12);
+    UpdateDogTimedSideMoveState(dog, 2, 0xf1, 0x1e, 0x31, MUL_FIXED12_ROUNDED(moveScale, 0x102));
 }
 
 void UpdateDogState556(struct DogObject *dog) {

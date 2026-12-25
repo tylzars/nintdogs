@@ -382,7 +382,7 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
             }
             break;
         case 0x13f4:
-            v11 = GetDiscThrowDistance() >> 0xc;
+            v11 = FROM_FIXED12(GetDiscThrowDistance());
             branch = v11 == 0 ? 0 : v11 < 0xa ? 1 : v11 < 0x46 ? 2 : 3;
             break;
         case 0x13ef:

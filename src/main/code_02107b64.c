@@ -55,9 +55,8 @@ void UpdateSlide(struct CellSlide *slide, BOOL eased) {
     }
     if (eased) {
         frameCount = slide->mFrameCount;
-        frame = (u16) ((frameCount >> 1) *
-                           (SIN_OF_ANGLE((u16) ((slide->mFrameIndex << 15) / frameCount + 0xc000)) + 0x1000) >>
-                       12);
+        frame = (u16) FROM_FIXED12((frameCount >> 1) *
+                                   (SIN_OF_ANGLE((u16) ((slide->mFrameIndex << 15) / frameCount + 0xc000)) + 0x1000));
     } else {
         frame = slide->mFrameIndex;
     }

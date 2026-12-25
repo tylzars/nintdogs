@@ -113,13 +113,13 @@ void UpdateTrainingPageButtons(void) {
         gTrainingBook->mCellStates[14].mVisible = FALSE;
     }
     prevIdleBook = gTrainingBook;
-    prevIdleBook->mCellStates[13].mShiftX = prevIdleBook->mPrevButtonShiftX >> 0xc;
+    prevIdleBook->mCellStates[13].mShiftX = FROM_FIXED12(prevIdleBook->mPrevButtonShiftX);
     prevDownBook = gTrainingBook;
-    prevDownBook->mCellStates[15].mShiftX = prevDownBook->mPrevButtonShiftX >> 0xc;
+    prevDownBook->mCellStates[15].mShiftX = FROM_FIXED12(prevDownBook->mPrevButtonShiftX);
     nextIdleBook = gTrainingBook;
-    nextIdleBook->mCellStates[12].mShiftX = nextIdleBook->mNextButtonShiftX >> 0xc;
+    nextIdleBook->mCellStates[12].mShiftX = FROM_FIXED12(nextIdleBook->mNextButtonShiftX);
     nextDownBook = gTrainingBook;
-    nextDownBook->mCellStates[14].mShiftX = nextDownBook->mNextButtonShiftX >> 0xc;
+    nextDownBook->mCellStates[14].mShiftX = FROM_FIXED12(nextDownBook->mNextButtonShiftX);
 }
 
 void UpdateTrainingCategoryCells(void) {
@@ -137,17 +137,17 @@ void UpdateTrainingCategoryCells(void) {
                 if (current->mState == 3) {
                     if (cell == 0) {
                         current->mCellStates[gTrainingCategoryCells[(u32) category][cell]].mShiftX =
-                            current->mSlideX >> 0xc;
+                            FROM_FIXED12(current->mSlideX);
                     } else if (current->mSlideDirection == 0) {
                         current->mCellStates[gTrainingCategoryCells[(u32) category][cell]].mShiftX =
-                            (current->mSlideX >> 0xc) - 0x100;
+                            FROM_FIXED12(current->mSlideX) - 0x100;
                     } else {
                         current->mCellStates[gTrainingCategoryCells[(u32) category][cell]].mShiftX =
-                            (current->mSlideX >> 0xc) + 0x100;
+                            FROM_FIXED12(current->mSlideX) + 0x100;
                     }
                 } else {
                     current->mCellStates[gTrainingCategoryCells[(u32) category][cell]].mShiftX =
-                        current->mSlideX >> 0xc;
+                        FROM_FIXED12(current->mSlideX);
                 }
             } else {
                 book->mCellStates[gTrainingCategoryCells[(u32) category][cell]].mVisible = FALSE;

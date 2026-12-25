@@ -1126,9 +1126,9 @@ void ExtendWalkRouteTo(u8 *x, u8 *y, u8 goalX, u8 goalY) {
         return;
     }
     if (deltaX > deltaY) {
-        slope = (deltaY << 12) / deltaX;
+        slope = TO_FIXED12(deltaY) / deltaX;
     } else {
-        slope = (deltaX << 12) / deltaY;
+        slope = TO_FIXED12(deltaX) / deltaY;
     }
     tileCount = gWalkTileCounts.mCounts[WALK_TILE_BLOCKED];
     while (TRUE) {
@@ -1965,15 +1965,15 @@ void UpdateWalkMapPageScroll(void) {
         map3 = gWalkMap;
         map3->mRoute->mScrollY = map3->mScrollGoalY;
     } else {
-        rate = FX_Div(frames << 0xc, 0x1e000);
+        rate = FX_Div(TO_FIXED12(frames), 0x1e000);
         map4 = gWalkMap;
         done = 0;
-        scrollY =
-            MUL_FIXED12_ROUNDED(rate, map4->mScrollGoalY - map4->mScrollStartY << 0xc) + (map4->mScrollStartY << 0xc);
-        scrollX =
-            MUL_FIXED12_ROUNDED(rate, map4->mScrollGoalX - map4->mScrollStartX << 0xc) + (map4->mScrollStartX << 0xc);
-        map4->mRoute->mScrollX = scrollX + 0x800 >> 0xc;
-        gWalkMap->mRoute->mScrollY = scrollY + 0x800 >> 0xc;
+        scrollY = MUL_FIXED12_ROUNDED(rate, TO_FIXED12(map4->mScrollGoalY - map4->mScrollStartY)) +
+                  TO_FIXED12(map4->mScrollStartY);
+        scrollX = MUL_FIXED12_ROUNDED(rate, TO_FIXED12(map4->mScrollGoalX - map4->mScrollStartX)) +
+                  TO_FIXED12(map4->mScrollStartX);
+        map4->mRoute->mScrollX = FROM_FIXED12(scrollX + 0x800);
+        gWalkMap->mRoute->mScrollY = FROM_FIXED12(scrollY + 0x800);
     }
     if (done == 0) {
         return;
@@ -2008,13 +2008,13 @@ static inline BOOL UpdateWalkAlongRoute_inline5(s32 frames) {
         gWalkMap->mRoute->mScrollY = gWalkMap->mScrollGoalY;
         return TRUE;
     }
-    rate = FX_Div(gWalkMap->mScrollFrames << 0xc, frames << 0xc);
-    scrollX = MUL_FIXED12_ROUNDED_S64(rate, gWalkMap->mScrollGoalX - gWalkMap->mScrollStartX << 0xc) +
-              (gWalkMap->mScrollStartX << 0xc);
-    scrollY = MUL_FIXED12_ROUNDED_S64(rate, gWalkMap->mScrollGoalY - gWalkMap->mScrollStartY << 0xc) +
-              (gWalkMap->mScrollStartY << 0xc);
-    gWalkMap->mRoute->mScrollX = scrollX + 0x800 >> 0xc;
-    gWalkMap->mRoute->mScrollY = scrollY + 0x800 >> 0xc;
+    rate = FX_Div(TO_FIXED12(gWalkMap->mScrollFrames), TO_FIXED12(frames));
+    scrollX = MUL_FIXED12_ROUNDED_S64(rate, TO_FIXED12(gWalkMap->mScrollGoalX - gWalkMap->mScrollStartX)) +
+              TO_FIXED12(gWalkMap->mScrollStartX);
+    scrollY = MUL_FIXED12_ROUNDED_S64(rate, TO_FIXED12(gWalkMap->mScrollGoalY - gWalkMap->mScrollStartY)) +
+              TO_FIXED12(gWalkMap->mScrollStartY);
+    gWalkMap->mRoute->mScrollX = FROM_FIXED12(scrollX + 0x800);
+    gWalkMap->mRoute->mScrollY = FROM_FIXED12(scrollY + 0x800);
     return FALSE;
 }
 
@@ -2126,15 +2126,15 @@ void UpdateWalkStartScroll(void) {
         map3 = gWalkMap;
         map3->mRoute->mScrollY = map3->mScrollGoalY;
     } else {
-        rate = FX_Div(frames << 0xc, 0x1e000);
+        rate = FX_Div(TO_FIXED12(frames), 0x1e000);
         map4 = gWalkMap;
         done = 0;
-        scrollY =
-            MUL_FIXED12_ROUNDED(rate, map4->mScrollGoalY - map4->mScrollStartY << 0xc) + (map4->mScrollStartY << 0xc);
-        scrollX =
-            MUL_FIXED12_ROUNDED(rate, map4->mScrollGoalX - map4->mScrollStartX << 0xc) + (map4->mScrollStartX << 0xc);
-        map4->mRoute->mScrollX = scrollX + 0x800 >> 0xc;
-        gWalkMap->mRoute->mScrollY = scrollY + 0x800 >> 0xc;
+        scrollY = MUL_FIXED12_ROUNDED(rate, TO_FIXED12(map4->mScrollGoalY - map4->mScrollStartY)) +
+                  TO_FIXED12(map4->mScrollStartY);
+        scrollX = MUL_FIXED12_ROUNDED(rate, TO_FIXED12(map4->mScrollGoalX - map4->mScrollStartX)) +
+                  TO_FIXED12(map4->mScrollStartX);
+        map4->mRoute->mScrollX = FROM_FIXED12(scrollX + 0x800);
+        gWalkMap->mRoute->mScrollY = FROM_FIXED12(scrollY + 0x800);
     }
     if (done == 0) {
         return;
@@ -2190,10 +2190,10 @@ void UpdateWalkAlongRoute(void) {
         s32 toY = gWalkMap->mRoute->mSteps[gWalkMap->mRoute->mWalkedSteps][1] << 3;
 
         gWalkMap->mWalkerX =
-            (s16) ((fromX * (0x1000 - gWalkMap->mStepProgress) + toX * gWalkMap->mStepProgress >> 0xc) -
+            (s16) (FROM_FIXED12(fromX * (0x1000 - gWalkMap->mStepProgress) + toX * gWalkMap->mStepProgress) -
                    gWalkMap->mRoute->mScrollX);
         gWalkMap->mWalkerY =
-            (s16) ((fromY * (0x1000 - gWalkMap->mStepProgress) + toY * gWalkMap->mStepProgress >> 0xc) -
+            (s16) (FROM_FIXED12(fromY * (0x1000 - gWalkMap->mStepProgress) + toY * gWalkMap->mStepProgress) -
                    gWalkMap->mRoute->mScrollY);
     }
     if (gWalkMap->mStepProgress == 0x1000 && !gWalkMap->mRoute->mIsStopped) {

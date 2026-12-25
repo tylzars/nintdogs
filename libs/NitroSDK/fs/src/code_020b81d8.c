@@ -260,10 +260,10 @@ s32 InterpolateHermite(s32 value0, s32 value1, s32 value2, s32 value3, s32 time0
     s32 startBasis;
 
     length = time2 - time1;
-    ratio = (time - time1 << 0xc) / length;
-    slope1 = time1 == time0 ? 0 : FX_Div(value2 - value0, time2 - time0 << 0xc);
-    slope2 = time2 == time3 ? 0 : FX_Div(value3 - value1, time3 - time1 << 0xc);
-    scale = length << 0xc;
+    ratio = TO_FIXED12(time - time1) / length;
+    slope1 = time1 == time0 ? 0 : FX_Div(value2 - value0, TO_FIXED12(time2 - time0));
+    slope2 = time2 == time3 ? 0 : FX_Div(value3 - value1, TO_FIXED12(time3 - time1));
+    scale = TO_FIXED12(length);
     square = MUL_FIXED12_ROUNDED_S64(ratio, ratio);
     inverseSquare = MUL_FIXED12_ROUNDED_S64(0x1000 - ratio, 0x1000 - ratio);
     endFactor = 0x3000 - (ratio << 1);

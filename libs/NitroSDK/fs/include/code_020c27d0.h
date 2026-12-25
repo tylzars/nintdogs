@@ -75,6 +75,6 @@ void EnterItemBoxState(struct ItemObject *item);
 static inline s32 RandomDogShowSweepRange_inline(s32 min, s32 max) {
     s32 ratio;
 
-    ratio = ((s32) rand() << 12) / 0x7fff;
+    ratio = TO_FIXED12((s32) rand()) / 0x7fff;
     return min + MulFixedRounded_inline(max - min, ratio);
 }

@@ -8,7 +8,7 @@ static inline void SetBathPartEmitter(struct ParticleEmitter *emitter, s32 part,
         emitter->mFlags = emitter->mFlags | 2;
     } else {
         emitter->mFlags = emitter->mFlags & ~2;
-        emitter->mEmitInterval = (MUL_FIXED12_ROUNDED_S64(level, scale) >> 0xc) + base;
+        emitter->mEmitInterval = FROM_FIXED12(MUL_FIXED12_ROUNDED_S64(level, scale)) + base;
     }
     emitter->mColor = gBathEmitters->mPartColors[part];
 }
@@ -32,9 +32,9 @@ void UpdateBathPartEmitters(s32 part, s32 level, s32 ratio) {
         color = 0x3e32;
     } else if (ratio < 0x99a) {
         blend = FX_Div(ratio - 0xcd, 0x8cd);
-        color = (MUL_FIXED12_ROUNDED_S64(blend, 0xd000) >> 0xc) + 0x12 & 0xff |
-                ((MUL_FIXED12_ROUNDED_S64(blend, 0xe000) >> 0xc) + 0x11 & 0xff) << 5 |
-                ((MUL_FIXED12_ROUNDED(blend, 0x10000) >> 0xc) + 0xf & 0xff) << 0xa;
+        color = FROM_FIXED12(MUL_FIXED12_ROUNDED_S64(blend, 0xd000)) + 0x12 & 0xff |
+                (FROM_FIXED12(MUL_FIXED12_ROUNDED_S64(blend, 0xe000)) + 0x11 & 0xff) << 5 |
+                (FROM_FIXED12(MUL_FIXED12_ROUNDED(blend, 0x10000)) + 0xf & 0xff) << 0xa;
     } else {
         color = 0x7fff;
     }

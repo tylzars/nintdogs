@@ -21,7 +21,7 @@
 void (*gSavedNodeDescFunc)(NNSG3dRS *, u32);
 
 static inline s32 GetAnmFrameCount(const struct AnmResourceHeader *resource) {
-    return resource->mFrameCount << 0xc;
+    return TO_FIXED12(resource->mFrameCount);
 }
 
 void SetNsbcaAnim(struct NsbcaAnim *anim, void *resource) {
@@ -43,7 +43,7 @@ void SetNsbcaAnim(struct NsbcaAnim *anim, void *resource) {
         anim->mFrameState.mPlayMode = 0;
         anim->mFrameState.mEndFlags = 0;
         anim->mFrameState.mStartFrame = 0;
-        anim->mFrameState.mFrameCount = frames >> 0xc;
+        anim->mFrameState.mFrameCount = FROM_FIXED12(frames);
         anim->mFrameState.mUnk_06 = 0;
         anim->mFrameState.mSpeed = 0x1000;
         anim->mFrameState.mFrameIndex = 0;
@@ -119,7 +119,7 @@ static inline void ResetMatAnim(struct MatAnim *anim, s32 frames) {
     anim->mPlayMode.mPlayMode = 0;
     anim->mPlayMode.mEndFlags = 0;
     anim->mPlayMode.mStartFrame = 0;
-    anim->mPlayMode.mFrameCount = frames >> 0xc;
+    anim->mPlayMode.mFrameCount = FROM_FIXED12(frames);
     anim->mPlayMode.mUnk_06 = 0;
     anim->mPlayMode.mSpeed = 0x1000;
     anim->mPlayMode.mFrameIndex = 0;

@@ -251,11 +251,11 @@ void UpdateDogTouchPoint1State(struct DogObject *dog, s32 pose, s32 checkMask) {
             AddScaledVec3((0x12c - amount) * 0x29, &thirdDepth, &dog->mLookTargetPos, &dog->mLookTargetPos);
             if (VEC_DotProduct(&thirdTouchOffset, &thirdUp) > 0) {
                 amount = (s16) dog->mHeadTwistAngle;
-                dog->mHeadTwistAngle = amount + (dog->mLookBlend * -amount >> 0xc);
+                dog->mHeadTwistAngle = amount + FROM_FIXED12(dog->mLookBlend * -amount);
             } else {
                 amount = (s16) dog->mHeadTwistAngle;
                 goalAngle = mirrored != 0 ? -0x1800 : 0x1800;
-                dog->mHeadTwistAngle = amount + (dog->mLookBlend * (goalAngle - amount) >> 0xc);
+                dog->mHeadTwistAngle = amount + FROM_FIXED12(dog->mLookBlend * (goalAngle - amount));
             }
             break;
     }

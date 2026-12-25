@@ -43,12 +43,12 @@ BOOL ComputeVoiceEnvelope(struct VoicePattern *pattern, s16 *samples, s32 sample
         slotsPerBlock = 2;
     }
     blockStep = FX_Div(sampleCount, 0x30 / slotsPerBlock);
-    endPos = sampleCount << 0xc;
+    endPos = TO_FIXED12(sampleCount);
     for (blockStart = 0; blockStart < endPos && slot < 0x30; blockStart += blockStep) {
         upper = 0;
         lower = 0;
         for (samplePos = blockStart; samplePos < blockStart + blockStep; samplePos += 0x1000) {
-            sample = samples[samplePos >> 0xc];
+            sample = samples[FROM_FIXED12(samplePos)];
             if (sample < 0) {
                 sample = -sample;
                 if (sample > lower) {

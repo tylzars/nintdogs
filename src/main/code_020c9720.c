@@ -234,7 +234,7 @@ void InitCamera(struct Camera *camera) {
     NormalizeAndGetLength(side, side);
     camera->mFovSin = FX_SinCosTable_[0x2aa];
     camera->mFovCos = FX_SinCosTable_[0x2ab];
-    camera->mAspect = (camera->mViewWidth << 0xc) / camera->mViewHeight;
+    camera->mAspect = TO_FIXED12(camera->mViewWidth) / camera->mViewHeight;
     camera->mNear = 0x1000;
     camera->mFar = 0x190000;
 }
@@ -253,7 +253,7 @@ void UpdateCamera(void *node) {
 
     camera = node;
     if (camera->mDualScreen == TRUE) {
-        camera->mAspect = FX_Div((camera->mViewWidth << 0xc) / camera->mViewHeight, gDualScreenGap + 0x2000);
+        camera->mAspect = FX_Div(TO_FIXED12(camera->mViewWidth) / camera->mViewHeight, gDualScreenGap + 0x2000);
     }
     SetCameraProjection(camera->mFovSin, camera->mFovCos, camera->mAspect, camera->mNear, camera->mFar);
     SetCameraLookAt(&camera->mPos, &camera->mUp, &camera->mTarget);
@@ -362,8 +362,8 @@ void AdvanceAnimFrame(struct AnimFrameState *anim) {
     start = anim->mStartFrame;
     end = anim->mFrameCount;
     anim->mEndFlags = 0;
-    startFrame = start << 0xc;
-    endFrame = end << 0xc;
+    startFrame = TO_FIXED12(start);
+    endFrame = TO_FIXED12(end);
     anim->mFrameIndex += anim->mSpeed;
     switch (anim->mPlayMode) {
         case 1:

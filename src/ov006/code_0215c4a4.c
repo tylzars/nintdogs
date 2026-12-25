@@ -134,7 +134,7 @@ void func_ov006_0215f7d8(void) {
     gDogManager->mLastObstacleResult = gDogManager->mObstacleResult;
     gDogManager->mObstacleResult = 0;
     if (gFieldControl->mTouch.mFlags & 1) {
-        v3 = GetDogAgilitySkill(v2, 0) << 12;
+        v3 = TO_FIXED12(GetDogAgilitySkill(v2, 0));
         {
             Vec3 b40 = data_ov006_02163e48;
             GetTouchPointAtHeight(gDogFieldControl, &gDogManager->mTouchPos, &b40);

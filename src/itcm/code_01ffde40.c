@@ -25,8 +25,7 @@ static inline s64 GetLengthSquared_inline(const Vec3 *vec) {
     y = vec->y;
     x = vec->x;
     z = vec->z;
-    sum = SQUARE_SUM2(x, y);
-    sum += (s64) z * z;
+    sum = SQUARE_SUM3(x, y, z);
     return sum;
 }
 
@@ -180,7 +179,7 @@ void UpdateModelAnims(void *node) {
                     nsbcaAnim->mBlendFrames = nsbcaAnim->mBlendFrameCount;
                     nsbcaAnim->mBlendRatio = 0x1000;
                 } else {
-                    nsbcaAnim->mBlendRatio = (nsbcaAnim->mBlendFrames << 12) / nsbcaAnim->mBlendFrameCount;
+                    nsbcaAnim->mBlendRatio = TO_FIXED12(nsbcaAnim->mBlendFrames) / nsbcaAnim->mBlendFrameCount;
                 }
             }
             if (nsbcaAnim->mAnmObj != NULL) {

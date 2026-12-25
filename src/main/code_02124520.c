@@ -67,9 +67,9 @@ void InitBestRecordsScene(struct BestRecordsScene *scene) {
     gConsole->mTextBoxPool.mUnk_7354 = FALSE;
     LoadConsoleSubBg(0x17, "/fs_bestRecords_bg.NCLR", "/fs_bestRecords_bg.NCGR", "/fs_bestRecords_bg.NSCR",
                      "/fs_option_bg.NSCR");
-    scene->mTargetY = GetCellLayoutY(2, 0x1b) << 0xc;
+    scene->mTargetY = TO_FIXED12(GetCellLayoutY(2, 0x1b));
     for (i = 0; i < 3; i++) {
-        scene->mButtonY[i] = GetCellLayoutY(2, gBestRecordsButtonCellIds[i]) << 0xc;
+        scene->mButtonY[i] = TO_FIXED12(GetCellLayoutY(2, gBestRecordsButtonCellIds[i]));
         scene->mButtonYPerFrame[i] = (scene->mButtonY[i] - scene->mTargetY) / 20;
     }
     for (i = 0; i < 0x14; i++) {

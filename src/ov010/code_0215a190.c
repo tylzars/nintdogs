@@ -27,10 +27,10 @@ static inline void DrawSlotGraphUpperCurve(u16 *values, s32 start, s32 count, s3
             s32 length;
             s32 step;
 
-            drawX = prevX << 12;
-            drawY = prevY << 12;
-            delta.x = (pointX << 12) - drawX;
-            delta.y = (pointY << 12) - drawY;
+            drawX = TO_FIXED12(prevX);
+            drawY = TO_FIXED12(prevY);
+            delta.x = TO_FIXED12(pointX) - drawX;
+            delta.y = TO_FIXED12(pointY) - drawY;
             delta.z = 0;
             length = VEC_Mag(&delta);
             if (length > 0x1000) {
@@ -39,7 +39,8 @@ static inline void DrawSlotGraphUpperCurve(u16 *values, s32 start, s32 count, s3
                 for (; step < length; step += 0x1000) {
                     drawX += delta.x;
                     drawY += delta.y;
-                    DrawSlotGraphPen(drawX >> 12, drawY >> 12, 0, delta.x > 0 ? 0 : 1, delta.y > 0 ? 0 : 1);
+                    DrawSlotGraphPen(FROM_FIXED12(drawX), FROM_FIXED12(drawY), 0, delta.x > 0 ? 0 : 1,
+                                     delta.y > 0 ? 0 : 1);
                 }
             } else if (length != 0) {
                 DrawSlotGraphPen(pointX, pointY, 0, delta.x > 0 ? 0 : 1, delta.y > 0 ? 0 : 1);
@@ -72,10 +73,10 @@ static inline void DrawSlotGraphLowerCurve(u16 *values, s32 start, s32 count, s3
             s32 length;
             s32 step;
 
-            drawX = prevX << 12;
-            drawY = prevY << 12;
-            delta.x = (pointX << 12) - drawX;
-            delta.y = (pointY << 12) - drawY;
+            drawX = TO_FIXED12(prevX);
+            drawY = TO_FIXED12(prevY);
+            delta.x = TO_FIXED12(pointX) - drawX;
+            delta.y = TO_FIXED12(pointY) - drawY;
             delta.z = 0;
             length = VEC_Mag(&delta);
             if (length > 0x1000) {
@@ -84,7 +85,8 @@ static inline void DrawSlotGraphLowerCurve(u16 *values, s32 start, s32 count, s3
                 for (; step < length; step += 0x1000) {
                     drawX += delta.x;
                     drawY += delta.y;
-                    DrawSlotGraphPen(drawX >> 12, drawY >> 12, 0, delta.x > 0 ? 0 : 1, delta.y > 0 ? 0 : 1);
+                    DrawSlotGraphPen(FROM_FIXED12(drawX), FROM_FIXED12(drawY), 0, delta.x > 0 ? 0 : 1,
+                                     delta.y > 0 ? 0 : 1);
                 }
             } else if (length != 0) {
                 DrawSlotGraphPen(pointX, pointY, 0, delta.x > 0 ? 0 : 1, delta.y > 0 ? 0 : 1);

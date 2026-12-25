@@ -295,17 +295,17 @@ void FriendInfoSceneBeforeTransfer(struct FriendInfoScene *scene) {
     s32 bgBlend;
     s32 objBlend;
 
-    reg_G2S_DB_BG1OFS = 0x1ff0000 & (scene->mBgScrollY >> 0xc << 0x10);
+    reg_G2S_DB_BG1OFS = 0x1ff0000 & (FROM_FIXED12(scene->mBgScrollY) << 0x10);
     state = scene->mState;
     if (state == FRIEND_INFO_STATE_BG_IN || state == FRIEND_INFO_STATE_BG_OUT) {
-        bgBlend = scene->mBgBlendLevel >> 0xc;
+        bgBlend = FROM_FIXED12(scene->mBgBlendLevel);
         G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 2, 4, bgBlend, 0x10 - bgBlend);
         return;
     }
     if (state != FRIEND_INFO_STATE_OBJ_IN && state != FRIEND_INFO_STATE_OBJ_OUT) {
         return;
     }
-    objBlend = scene->mObjBlendLevel >> 0xc;
+    objBlend = FROM_FIXED12(scene->mObjBlendLevel);
     G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0x10, 2, objBlend, 0x10 - objBlend);
 }
 

@@ -65,7 +65,7 @@ void UpdateHeliFlight(struct ItemObject *item) {
 
     work = item->mWork;
     GetFieldControl(item->mStatus.mControlIndex);
-    lift = FX_Div(work->mLiftLevel << 0xc, 0x32000);
+    lift = FX_Div(TO_FIXED12(work->mLiftLevel), 0x32000);
     SetVec3_inline(&side, item->mMotion.mRotation.mRows[0].x, item->mMotion.mRotation.mRows[0].y,
                    item->mMotion.mRotation.mRows[0].z);
     SetVec3_inline(&upAxis, item->mMotion.mRotation.mRows[1].x, item->mMotion.mRotation.mRows[1].y,
@@ -91,7 +91,7 @@ void UpdateHeliFlight(struct ItemObject *item) {
     if (work->mLiftLevel > 0x32) {
         work->mLiftLevel = 0x32;
     }
-    ratio = FX_Div(work->mLiftLevel << 0xc, 0x32000);
+    ratio = FX_Div(TO_FIXED12(work->mLiftLevel), 0x32000);
     doubleLift = lift << 1;
     work->mRotorPerFrame = MUL_FIXED12_ROUNDED(ratio, 0x2000);
     work->mRotorAngle += work->mRotorPerFrame;

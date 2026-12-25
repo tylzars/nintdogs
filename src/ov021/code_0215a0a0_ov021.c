@@ -101,7 +101,7 @@ void ComputeAverageMotion(struct ObjTestPoint *average, struct ObjTestPoint *new
     if (movedCount <= 1) {
         return;
     }
-    divisor = movedCount << 0xc;
+    divisor = TO_FIXED12(movedCount);
     average->mX = FX_Div(average->mX, divisor);
     average->mY = FX_Div(average->mY, divisor);
 }
@@ -125,8 +125,8 @@ void UpdateObjTest(void) {
         }
     }
     if ((gTouchState.mFlags & 1) != 0) {
-        touchX = gTouchState.mX << 0xc;
-        touchY = gTouchState.mY << 0xc;
+        touchX = TO_FIXED12(gTouchState.mX);
+        touchY = TO_FIXED12(gTouchState.mY);
         touchPos.mX = touchX;
         touchPos.mY = touchY;
         objTest = gObjTest;

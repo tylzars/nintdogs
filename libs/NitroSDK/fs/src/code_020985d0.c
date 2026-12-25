@@ -177,13 +177,13 @@ void FadeSamples(void *samples, s32 start, s32 end, s16 startVolume, s16 endVolu
     } else {
         fullScale = 0xff;
     }
-    step = FX_Div(FX_Div(step << 0xc, (end - start) << 0xc), fullScale << 0xc);
-    factor = startVolume / fullScale << 0xc;
+    step = FX_Div(FX_Div(TO_FIXED12(step), TO_FIXED12(end - start)), TO_FIXED12(fullScale));
+    factor = TO_FIXED12(startVolume / fullScale);
     for (i = 0; i < end - start; i++) {
         if (is16Bit == 1) {
-            (samples16 + start)[i] = MultiplyFixed12_inline((samples16 + start)[i] << 0xc, factor);
+            (samples16 + start)[i] = MultiplyFixed12_inline(TO_FIXED12((samples16 + start)[i]), factor);
         } else {
-            (samples8 + start)[i] = MultiplyFixed12_inline((samples8 + start)[i] << 0xc, factor);
+            (samples8 + start)[i] = MultiplyFixed12_inline(TO_FIXED12((samples8 + start)[i]), factor);
         }
         factor += step;
     }

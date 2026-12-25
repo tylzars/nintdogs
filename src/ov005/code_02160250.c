@@ -199,7 +199,7 @@ void UpdateBathEmitter36(struct ParticleEmitter *emitter) {
         emitter->mFlags |= 2;
     } else {
         emitter->mFlags &= ~2;
-        emitter->mEmitInterval = (MUL_FIXED12_ROUNDED(level, -0x62000) >> 0xc) + 0x64;
+        emitter->mEmitInterval = FROM_FIXED12(MUL_FIXED12_ROUNDED(level, -0x62000)) + 0x64;
     }
     emitter->mSizeScale = (s16) GetDogScale(dog);
     size = GetDogScale(dog);
@@ -224,7 +224,7 @@ void UpdateBathEmitter37(struct ParticleEmitter *emitter) {
         emitter->mFlags |= 2;
     } else {
         emitter->mFlags &= ~2;
-        emitter->mEmitInterval = (MUL_FIXED12_ROUNDED(level, -0x5f000) >> 0xc) + 0x64;
+        emitter->mEmitInterval = FROM_FIXED12(MUL_FIXED12_ROUNDED(level, -0x5f000)) + 0x64;
     }
     emitter->mSizeScale = (s16) GetDogScale(dog);
     size = GetDogScale(dog);
@@ -255,7 +255,7 @@ void UpdateBathEmitter38(struct ParticleEmitter *emitter) {
         emitter->mFlags |= 2;
     } else {
         emitter->mFlags &= ~2;
-        emitter->mEmitInterval = (MUL_FIXED12_ROUNDED(level, -0x5f000) >> 0xc) + 0x64;
+        emitter->mEmitInterval = FROM_FIXED12(MUL_FIXED12_ROUNDED(level, -0x5f000)) + 0x64;
     }
     emitter->mSizeScale = (s16) GetDogScale(dog);
     size = GetDogScale(dog);

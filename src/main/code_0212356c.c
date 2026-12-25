@@ -255,15 +255,15 @@ void BestRecordsSceneBeforeTransfer(struct BestRecordsScene *scene) {
     s32 windowState;
     s32 bgState;
 
-    SetSubBg1Offset_inline(0, -scene->mBgScrollY >> 0xc);
+    SetSubBg1Offset_inline(0, FROM_FIXED12(-scene->mBgScrollY));
     state = scene->mState;
     if (state == BEST_RECORDS_STATE_OPEN_BG || state == BEST_RECORDS_STATE_CLOSE_BG) {
-        bgBlend = scene->mBgBlendLevel >> 0xc;
+        bgBlend = FROM_FIXED12(scene->mBgBlendLevel);
         G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 2, 6, bgBlend, 0x10 - bgBlend);
     }
     objState = scene->mState;
     if (objState == BEST_RECORDS_STATE_OPEN_OBJ || objState == BEST_RECORDS_STATE_CLOSE_OBJ) {
-        objBlend = scene->mObjBlendLevel >> 0xc;
+        objBlend = FROM_FIXED12(scene->mObjBlendLevel);
         G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0, 2, objBlend, 0x10 - objBlend);
     }
     windowState = scene->mState;
@@ -271,8 +271,8 @@ void BestRecordsSceneBeforeTransfer(struct BestRecordsScene *scene) {
         reg_G2S_DB_WININ = (u32) ((reg_G2S_DB_WININ & ~0x3f) | 0x1f) | 0x20;
         reg_G2S_DB_WININ = (u32) ((reg_G2S_DB_WININ & ~0x3f00) | 0x1f00) | 0x2000;
         reg_G2S_DB_WINOUT = (u32) ((reg_G2S_DB_WINOUT & ~0x3f) | 0x1d) | 0x20;
-        SetSubWindow0Rect_inline(0x0, scene->mBgScrollY >> 0xc, 0x96, 0xc0);
-        SetSubWindow1Rect_inline(0x64, scene->mBgScrollY >> 0xc, 0x0, 0xc0);
+        SetSubWindow0Rect_inline(0x0, FROM_FIXED12(scene->mBgScrollY), 0x96, 0xc0);
+        SetSubWindow1Rect_inline(0x64, FROM_FIXED12(scene->mBgScrollY), 0x0, 0xc0);
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x6000;
     }
     bgState = scene->mState;

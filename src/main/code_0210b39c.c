@@ -81,7 +81,7 @@ void InitWindUpToyItem(struct ItemObject *item, s32 *heap) {
     SetNsbcaAnim(item->mModelObject.mNsbcaAnims + 1, toy->mNejiAnimRes);
     toy->mWalkAnim = &item->mModelObject.mNsbcaAnims->mFrameState;
     toy->mNejiAnim = (struct AnimFrameState *) ((u8 *) (item->mModelObject.mNsbcaAnims + 1) + 0x14);
-    toy->mWindTurnLength = toy->mNejiAnim->mFrameCount << 0xc;
+    toy->mWindTurnLength = TO_FIXED12(toy->mNejiAnim->mFrameCount);
     ApplyItemPhysicsParams(0x20, item);
 }
 

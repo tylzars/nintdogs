@@ -454,8 +454,8 @@ void UpdateMessageWindow(void) {
             }
             gMessageWindow->mDisplayCallback = UpdateMessageWindowSlideIn;
             gMessageWindow->mBrightness = -(gMessageWindow->mStateFrames * 8) / 15;
-            ease = gEaseFunctions.mSineInOut(FX_Div(gMessageWindow->mStateFrames << 12, 0xf000));
-            gMessageWindow->mScrollY = (MUL_FIXED12_ROUNDED(ease, 0xc0000) >> 12) - 0xc0;
+            ease = gEaseFunctions.mSineInOut(FX_Div(TO_FIXED12(gMessageWindow->mStateFrames), 0xf000));
+            gMessageWindow->mScrollY = FROM_FIXED12(MUL_FIXED12_ROUNDED(ease, 0xc0000)) - 0xc0;
             break;
         case 2:
             switch (gMessageWindow->mPromptKind) {
@@ -659,8 +659,8 @@ void UpdateMessageWindow(void) {
             }
             gMessageWindow->mDisplayCallback = UpdateMessageWindowSlideOut;
             gMessageWindow->mBrightness = -8 - -(gMessageWindow->mStateFrames * 8) / 15;
-            ease = gEaseFunctions.mSineInOut(FX_Div(gMessageWindow->mStateFrames << 12, 0xf000));
-            gMessageWindow->mScrollY = MUL_FIXED12_ROUNDED(ease, 0xc0000) >> 12;
+            ease = gEaseFunctions.mSineInOut(FX_Div(TO_FIXED12(gMessageWindow->mStateFrames), 0xf000));
+            gMessageWindow->mScrollY = FROM_FIXED12(MUL_FIXED12_ROUNDED(ease, 0xc0000));
             break;
     }
 }

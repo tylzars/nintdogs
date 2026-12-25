@@ -16,7 +16,6 @@ void GetItemGripPos(struct ItemObject *item, void *dog, void *pos) {
     s32 halfValue;
     s32 offsetKind;
     s32 thickness0;
-    s64 negated;
     s32 length1;
     s32 thickness1;
     s32 aheadLength1;
@@ -49,8 +48,7 @@ void GetItemGripPos(struct ItemObject *item, void *dog, void *pos) {
     switch (offsetKind) {
         case 0:
             thickness0 = item->mGripThickness;
-            negated = 1 - (s64) thickness0;
-            AddScaledVec3((negated << 11) >> 12, &axisY, &anchor, pos);
+            AddScaledVec3(MUL_FIXED12_NO_ROUND(1 - (s64) thickness0, 0x800), &axisY, &anchor, pos);
             AddScaledVec3(MUL_FIXED12_ROUNDED(halfValue, -0x400), &axisX, pos, pos);
             return;
         case 1:

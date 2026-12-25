@@ -308,7 +308,7 @@ void UpdateRoadScenery(void) {
         }
         if (gRoad->mFadingModelId != -1) {
             if ((s16) gRoad->mFadeLevel <= 0x7f) {
-                offset = 0xf000 - FX_Div((s16) gRoad->mFadeLevel * 0xf << 0xc, 0x7f000);
+                offset = 0xf000 - FX_Div(TO_FIXED12((s16) gRoad->mFadeLevel * 0xf), 0x7f000);
                 count = gRoadCopyCounts.mAreaModelCount;
                 for (i = 0; i < count; i++) {
                     firstObject = gRoad->mAreaModels[gRoadAreaModels[gRoad->mArea].mAreaModelId].mObjects[i];

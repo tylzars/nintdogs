@@ -68,7 +68,7 @@ void RinseBathParts(s32 parts) {
 s32 GetBathCleanColor(void) {
     s32 cleanFixed;
 
-    cleanFixed = gBath->mCleanTotal << 0xc;
+    cleanFixed = TO_FIXED12(gBath->mCleanTotal);
     return GetBathEmitterColor(cleanFixed / DOG_CLEAN_MAX);
 }
 
@@ -112,9 +112,9 @@ void UpdateBath(void) {
     }
     hasFoam = 0;
     for (part = 0; part < 6; part++) {
-        UpdateBathPartEmitters(
-            part, gBath->mFoam[part],
-            FX_Div(gBath->mWashed[part] + gBath->mRinsed[part] << 0xc, gBathPartPercents[part] * 0x64 << 0xc));
+        UpdateBathPartEmitters(part, gBath->mFoam[part],
+                               FX_Div(TO_FIXED12(gBath->mWashed[part] + gBath->mRinsed[part]),
+                                      TO_FIXED12(gBathPartPercents[part] * 0x64)));
         if (gBath->mFoam[part] != 0) {
             hasFoam = 1;
         }
@@ -726,7 +726,6 @@ void UpdateBathEmitter43Part1(struct ParticleEmitter *emitter) {
     s32 axisZ;
     s32 dogSize;
     s32 sizeForStart;
-    s64 negSize;
     s32 sizeForEnd;
     s32 sizeForStartZ;
     s32 sizeForRadius;
@@ -748,8 +747,7 @@ void UpdateBathEmitter43Part1(struct ParticleEmitter *emitter) {
     dogSize = GetDogScale(dog);
     AddScaledVec3(MUL_FIXED12_ROUNDED(dogSize, 0x800), &frontAxis, &basePos, &endPos);
     sizeForStart = GetDogScale(dog);
-    negSize = 1 - (s64) sizeForStart;
-    AddScaledVec3((s32) ((negSize << 11) >> 12), &frontAxis, &basePos, &startPos);
+    AddScaledVec3(MUL_FIXED12_NO_ROUND(1 - (s64) sizeForStart, 0x800), &frontAxis, &basePos, &startPos);
     sizeForEnd = GetDogScale(dog);
     endPos.z += MUL_FIXED12_ROUNDED(sizeForEnd, 0x800);
     sizeForStartZ = GetDogScale(dog);
@@ -766,7 +764,6 @@ void UpdateBathEmitter43Part2(struct ParticleEmitter *emitter) {
     s32 axisY;
     s32 axisZ;
     s32 dogSize;
-    s64 negSize;
     s32 sizeForEnd;
     s32 sizeForStartZ;
     s32 sizeForEndZ;
@@ -787,8 +784,7 @@ void UpdateBathEmitter43Part2(struct ParticleEmitter *emitter) {
     frontAxis.mAxis.y = axisY;
     frontAxis.mAxis.z = axisZ;
     dogSize = GetDogScale(dog);
-    negSize = 1 - (s64) dogSize;
-    AddScaledVec3((s32) ((negSize << 11) >> 12), &frontAxis.mAxis, &basePos, &startPos);
+    AddScaledVec3(MUL_FIXED12_NO_ROUND(1 - (s64) dogSize, 0x800), &frontAxis.mAxis, &basePos, &startPos);
     sizeForEnd = GetDogScale(dog);
     AddScaledVec3(MUL_FIXED12_ROUNDED(sizeForEnd, -0x1800), &frontAxis.mAxis, &basePos, &endPos);
     sizeForStartZ = GetDogScale(dog);

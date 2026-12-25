@@ -96,10 +96,10 @@ void DrawTrainingBook(void) {
     if (!gTrainingBook) {
         return;
     }
-    reg_G2S_DB_BG1OFS = (-gTrainingBook->mSlideX >> 12) & 0x1ff;
-    reg_G2S_DB_BG2OFS = (-gTrainingBook->mSlideX >> 12) & 0x1ff;
-    G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 4, 2, gTrainingBook->mTextAlpha >> 12,
-                       16 - (gTrainingBook->mTextAlpha >> 12));
+    reg_G2S_DB_BG1OFS = FROM_FIXED12(-gTrainingBook->mSlideX) & 0x1ff;
+    reg_G2S_DB_BG2OFS = FROM_FIXED12(-gTrainingBook->mSlideX) & 0x1ff;
+    G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 4, 2, FROM_FIXED12(gTrainingBook->mTextAlpha),
+                       16 - FROM_FIXED12(gTrainingBook->mTextAlpha));
     if (gTrainingBook->mPictureUploadPending) {
         DC_FlushRange((gTrainingBook->mPictures + gTrainingBook->mNextPictureId)[gTrainingBook->mNextFrameIndex],
                       0xc000);
@@ -117,8 +117,8 @@ void DrawTrainingBook(void) {
             (gTrainingBook->mPicturePalettes + gTrainingBook->mNextPictureId)[gTrainingBook->mNextFrameIndex], 0x100);
         gTrainingBook->mPictureUploadPending = FALSE;
     }
-    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 8, 4, gTrainingBook->mPictureBlend >> 12,
-                       16 - (gTrainingBook->mPictureBlend >> 12));
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 8, 4, FROM_FIXED12(gTrainingBook->mPictureBlend),
+                       16 - FROM_FIXED12(gTrainingBook->mPictureBlend));
     GX_LoadOAM(gConsole->mMainOamBuffer->mEntries, 0, gConsole->mMainOamBuffer->mMaxEntries << 3);
     GXS_LoadOAM(gConsole->mSubOamBuffer->mEntries, 0, gConsole->mSubOamBuffer->mMaxEntries << 3);
 }

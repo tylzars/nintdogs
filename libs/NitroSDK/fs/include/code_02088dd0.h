@@ -78,7 +78,7 @@ static inline void SetTrackVolume_inline(struct NNSSndSeqPlayer **handle, u32 tr
     NNS_SndPlayerSetTrackVolume(handle, tracks, volume);
     for (i = 0; i < 0x10; i++) {
         if ((u16) (1 << i) & tracks) {
-            sound->mTrackVolumes[i] = volume << 0xc;
+            sound->mTrackVolumes[i] = TO_FIXED12(volume);
         }
     }
 }

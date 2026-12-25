@@ -40,11 +40,9 @@ void UpdateDogState573(struct DogObject *dog) {
 
 void UpdateDogState574(struct DogObject *dog) {
     s32 scale;
-    s64 product;
 
     scale = GetDogBodySize(dog);
-    product = (s64) scale * 0x102 + 0x800;
-    UpdateDogTimedSideMoveState(dog, 3, 0xec, 0x1e, 0x31, product >> 12);
+    UpdateDogTimedSideMoveState(dog, 3, 0xec, 0x1e, 0x31, MUL_FIXED12_ROUNDED(scale, 0x102));
 }
 
 void UpdateDogState575(struct DogObject *dog) {
@@ -56,11 +54,9 @@ void UpdateDogState575(struct DogObject *dog) {
 
 void UpdateDogState576(struct DogObject *dog) {
     s32 scale;
-    s64 product;
 
     scale = GetDogBodySize(dog);
-    product = (s64) scale * 0xa3 + 0x800;
-    UpdateDogTimedSideMoveState(dog, 1, 0xef, 0x14, 0x32, product >> 12);
+    UpdateDogTimedSideMoveState(dog, 1, 0xef, 0x14, 0x32, MUL_FIXED12_ROUNDED(scale, 0xa3));
 }
 
 void UpdateDogState577(struct DogObject *dog) {

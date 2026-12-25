@@ -18,15 +18,13 @@ char *gAgilityHurdleAPrefix = "NAG";
 
 static inline void ResetAgilityHurdleABar(struct AgilityHurdleA *hurdle) {
     s32 groundHeight;
-    s64 barHeight;
     Vec3 *barOffset;
     Vec3 *barVelocity;
 
     groundHeight = GetOwnDogBodySize();
-    barHeight = (s64) groundHeight * 0x1800 + 0x800;
     barOffset = &hurdle->mBarOffset;
     barOffset->x = 0;
-    barOffset->y = barHeight >> 12;
+    barOffset->y = MUL_FIXED12_ROUNDED(groundHeight, 0x1800);
     barOffset->z = 0;
     VEC_Add(&hurdle->mHurdle->mPos, barOffset, &hurdle->mBar->mPos);
     barVelocity = &hurdle->mBarVelocity;

@@ -3111,7 +3111,7 @@ BOOL UpdateDogState936To938(struct DogObject *dog) {
     GetTouchPointOnPlane(gDogFieldControl, &anchorPos, &anchorPlanePos, &planeNormal);
     GetTouchPointOnPlane(gDogFieldControl, &dog->mLookTargetPos, &lookPlanePos, &planeNormal);
     AddScaledVec3(MUL_FIXED12_ROUNDED_S64(GetDogScale(dog), -0x3800), &cameraZAxis, &anchorPos, &anchorPos);
-    AddScaledVec3(((1 - (s64) GetDogScale(dog)) * 0x800) >> 12, &viewForward, &anchorPos, &anchorPos);
+    AddScaledVec3(MUL_FIXED12_NO_ROUND(1 - (s64) GetDogScale(dog), 0x800), &viewForward, &anchorPos, &anchorPos);
     AddScaledVec3(MUL_FIXED12_ROUNDED_S64(GetDogScale(dog), 0xf000), &cameraZAxis, &dog->mLookTargetPos,
                   &dog->mLookTargetPos);
     AddScaledVec3(MUL_FIXED12_ROUNDED_S64(GetDogScale(dog), 0x1000), &cameraUp, &dog->mLookTargetPos,

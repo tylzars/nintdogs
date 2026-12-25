@@ -544,14 +544,12 @@ void RandomizeDogView(void) {
     s32 random;
     enum { DOG_VIEW_YAW_UNUSED } fraction;
     s32 degrees;
-    s64 scaled;
 
     pick = rand();
     random = rand();
-    fraction = (random << 0xc) / 0x7fff;
+    fraction = TO_FIXED12(random) / 0x7fff;
     degrees = MUL_FIXED12_ROUNDED(fraction, 0x168000);
-    scaled = (s64) degrees * 0xb60b60b60bLL + 0x80000000000;
-    gRandomDogViewYaw = (s32) (scaled >> 44);
+    gRandomDogViewYaw = FixedDegreesToAngle_inline(degrees);
     if (pick < 0x3fff) {
         gRandomDogViewHeight = 0x1000;
         return;
@@ -691,17 +689,15 @@ void RandomizeItemView(void) {
     s32 random;
     enum { ITEM_VIEW_YAW_UNUSED } fraction;
     s32 degrees;
-    s64 scaled;
     s32 heightRandom;
     enum { ITEM_VIEW_HEIGHT_UNUSED } heightFraction;
 
     random = rand();
-    fraction = (random << 0xc) / 0x7fff;
+    fraction = TO_FIXED12(random) / 0x7fff;
     degrees = MUL_FIXED12_ROUNDED(fraction, 0xf0000) + 0x3c000;
-    scaled = (s64) degrees * 0xb60b60b60bLL + 0x80000000000;
-    gRandomItemViewYaw = (s32) (scaled >> 44);
+    gRandomItemViewYaw = FixedDegreesToAngle_inline(degrees);
     heightRandom = rand();
-    heightFraction = (heightRandom << 0xc) / 0x7fff;
+    heightFraction = TO_FIXED12(heightRandom) / 0x7fff;
     gRandomItemViewHeight = MUL_FIXED12_ROUNDED(heightFraction, 0x1b000) + 0x3000;
 }
 
@@ -779,7 +775,7 @@ void ComputeMapToolView(struct CameraView *view, s32 entryIndex, s32 reach) {
     view->mUp.x = matrix.mRows[1].x;
     view->mUp.y = upY;
     view->mUp.z = upZ;
-    angleFx = entry->mUnk_28 << 0xc;
+    angleFx = TO_FIXED12(entry->mUnk_28);
     view->mFov = angleFx / 2;
 }
 
@@ -1233,7 +1229,7 @@ s32 ComputeDogCenter(Vec3 *center) {
         }
     }
     if (count > 0) {
-        inverse = FX_Inv(count << 0xc);
+        inverse = FX_Inv(TO_FIXED12(count));
         sumX = center->x;
         center->x = MUL_FIXED12_ROUNDED(sumX, inverse);
         sumY = center->y;

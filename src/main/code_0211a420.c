@@ -107,10 +107,10 @@ void UpdateItemView3d(void) {
         AddItemModelRequest(loadView->mLoader, loadView->mModelId, 1, 0x88);
         StartModelLoad(gItemView3d->mLoader);
         sizeView = gItemView3d;
-        sizeValue = sizeView->mItem->mViewModelY << 0xc;
+        sizeValue = TO_FIXED12(sizeView->mItem->mViewModelY);
         sizeView->mModelY = sizeValue / 10;
         distanceView = gItemView3d;
-        distanceValue = distanceView->mItem->mViewDistance << 0xc;
+        distanceValue = TO_FIXED12(distanceView->mItem->mViewDistance);
         distanceView->mCameraDistance = distanceValue / 10;
         gItemView3d->mLoadRequested = FALSE;
         gItemView3d->mModelId = ITEM_VIEW_ITEM_NONE;

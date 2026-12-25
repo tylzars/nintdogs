@@ -55,8 +55,8 @@ static inline BOOL IsTouchOnRecordArm(struct ItemObject *item, s32 x, s32 y, s32
     s32 cosine = FX_SinCosTable_[entry + 1];
     s32 tipY = player->mArmTipY;
     s32 tipX = player->mArmTipX;
-    s32 pivotX = (gRecordPivots.mArmCenterX - gRecordBgOffsets.mArmX) << 12;
-    s32 pivotY = (gRecordPivots.mArmCenterY - gRecordBgOffsets.mArmY) << 12;
+    s32 pivotX = TO_FIXED12(gRecordPivots.mArmCenterX - gRecordBgOffsets.mArmX);
+    s32 pivotY = TO_FIXED12(gRecordPivots.mArmCenterY - gRecordBgOffsets.mArmY);
     s32 deltaX = cosine * tipX - sine * tipY + pivotX - x;
     s32 deltaY = sine * tipX + cosine * tipY + pivotY - y;
 
@@ -66,8 +66,8 @@ static inline BOOL IsTouchOnRecordArm(struct ItemObject *item, s32 x, s32 y, s32
 }
 
 static inline BOOL IsTouchOnRecordDisc(s32 x, s32 y, s32 *centerX, s32 *centerY) {
-    s32 pivotX = (gRecordPivots.mDiscCenterX - gRecordBgOffsets.mDiscX) << 12;
-    s32 pivotY = (gRecordPivots.mDiscCenterY - gRecordBgOffsets.mDiscY) << 12;
+    s32 pivotX = TO_FIXED12(gRecordPivots.mDiscCenterX - gRecordBgOffsets.mDiscX);
+    s32 pivotY = TO_FIXED12(gRecordPivots.mDiscCenterY - gRecordBgOffsets.mDiscY);
     s32 deltaX = pivotX - x;
     s32 deltaY = pivotY - y;
     s32 distanceSquared = MUL_FIXED12_ROUNDED_S64(deltaX, deltaX) + MUL_FIXED12_ROUNDED_S64(deltaY, deltaY);
@@ -132,8 +132,8 @@ void UpdateRecordPlayer(struct ItemObject *item) {
     y = 0;
     item->mMotion.mPos = gFieldControl->mCamera->mCamera.mPos;
     if (gFieldControl->mTouch.mFlags & 1) {
-        x = (gFieldControl->mTouchOffsetX + 0x7f) << 12;
-        y = (0x60 - gFieldControl->mTouchOffsetY) << 12;
+        x = TO_FIXED12(gFieldControl->mTouchOffsetX + 0x7f);
+        y = TO_FIXED12(0x60 - gFieldControl->mTouchOffsetY);
     }
     if (player->mState != RECORD_STATE_DRAG_DISC) {
         if (player->mArmAngle > 0xb6) {
@@ -217,10 +217,11 @@ void UpdateRecordPlayer(struct ItemObject *item) {
                 } else {
                     StopVoiceRecording();
                 }
-            } else if ((gFieldControl->mTouch.mFlags & 1) && IsTouchOnRecordSlider(item, x >> 12, y >> 12, 1)) {
+            } else if ((gFieldControl->mTouch.mFlags & 1) &&
+                       IsTouchOnRecordSlider(item, FROM_FIXED12(x), FROM_FIXED12(y), 1)) {
                 player->mGrabSpeedSliderOffset = player->mSpeedSliderOffset;
-                player->mGrabTouchX = x >> 12;
-                player->mGrabTouchY = y >> 12;
+                player->mGrabTouchX = FROM_FIXED12(x);
+                player->mGrabTouchY = FROM_FIXED12(y);
                 player->mState = RECORD_STATE_DRAG_SLIDER;
             }
             if (item->mStatus.mKind != 0x64) {
@@ -346,9 +347,9 @@ void UpdateRecordPlayer(struct ItemObject *item) {
                 SetRecordModulation(0);
                 return;
             }
-            if (IsTouchOnRecordSlider(item, x >> 12, y >> 12, 4)) {
+            if (IsTouchOnRecordSlider(item, FROM_FIXED12(x), FROM_FIXED12(y), 4)) {
                 prevOffset = player->mSpeedSliderOffset;
-                player->mSpeedSliderOffset = player->mGrabSpeedSliderOffset + ((y >> 12) - player->mGrabTouchY);
+                player->mSpeedSliderOffset = player->mGrabSpeedSliderOffset + (FROM_FIXED12(y) - player->mGrabTouchY);
                 if ((player->mSpeedSliderOffset > 0 ? player->mSpeedSliderOffset : -player->mSpeedSliderOffset) <= 4) {
                     player->mSpeedSliderOffset = 0;
                     if (prevOffset != 0) {
@@ -377,7 +378,7 @@ void UpdateRecordPlayer(struct ItemObject *item) {
                 }
                 gMusic.mSpeedOffset = speed;
                 player->mDiscAnglePerFrame = (speed + 0x100) * 0x400 / 0x100;
-                SetRecordModulation(player->mGrabTouchX - (x >> 12));
+                SetRecordModulation(player->mGrabTouchX - FROM_FIXED12(x));
                 return;
             }
             player->mPrevState = player->mState;
