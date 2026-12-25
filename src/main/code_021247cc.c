@@ -42,7 +42,7 @@ void MarkWalkItemReached(struct ItemObject *item) {
     SetWalkRoadItemReached();
 }
 
-void UpdateBestRecordsRankCells(struct BestRecordsSceneView *scene) {
+void UpdateBestRecordsRankCells(struct BestRecordsScene *scene) {
     s32 hideRow;
     s32 i;
     const u8 *recordNumber;
@@ -69,12 +69,10 @@ void UpdateBestRecordsRankCells(struct BestRecordsSceneView *scene) {
     }
 }
 
-void UpdateBestRecordsCells(void *work) {
-    struct BestRecordsSceneView *scene;
+void UpdateBestRecordsCells(struct BestRecordsScene *scene) {
     s32 i;
     const u8 *cellId;
 
-    scene = work;
     cellId = gBestRecordsButtonCellIds;
     for (i = 0; i < 3; i++) {
         SetCellShift(2, *cellId, (s16) (scene->mButtonShifts[i].mX >> 12), (s16) (scene->mButtonShifts[i].mY >> 12));
