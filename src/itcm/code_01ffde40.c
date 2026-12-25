@@ -286,7 +286,7 @@ BOOL RequestDogAnim(struct DogLoader *loader, s16 layer, s32 animId) {
             }
         }
         OpenFileFastWrapper(&buffer->mFile, gDogAnmFileIds[animId]);
-        FS_ReadFileAsync(&buffer->mFile, buffer, buffer->mFile.mProp.w.mUnk_08 - buffer->mFile.mProp.w.mUnk_04);
+        FS_ReadFileAsync(&buffer->mFile, buffer, FILE_SIZE(buffer->mFile));
         buffer->mAnmId = animId;
     }
     slot->mLoadState = ANIM_SLOT_READING;

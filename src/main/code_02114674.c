@@ -117,7 +117,7 @@ void InitDogAcceVram(void) {
     gDogAcce->mIsVramAllocated = TRUE;
 }
 
-void AddDogAcceDrawList(struct DogObject *view) {
+void AddDogAcceDrawList(struct View3d *view) {
     AddView3dNode(view, &gDogAcce->mNode);
 }
 
@@ -208,8 +208,7 @@ void UpdateDogAcceLoad(void) {
             nextFile->mArcName = accessory->mArcNames[manager->mRequests[i].mVariant];
             snprintf(narcPath, 0x40, gDogAcceNarcPathFormat, nextFile->mArcName);
             if (FS_OpenFile(&nextFile->mFile, narcPath)) {
-                FS_ReadFileAsync(nextFile, nextFile->mBuffer + 0x60,
-                                 nextFile->mFile.mProp.w.mUnk_08 - nextFile->mFile.mProp.w.mUnk_04);
+                FS_ReadFileAsync(nextFile, nextFile->mBuffer + 0x60, FILE_SIZE(nextFile->mFile));
             }
             gDogAcce->mModels[i].mModelName = accessory->mModelNames[gDogAcce->mRequests[i].mVariant];
             slot = gDogAcce->mSlots;

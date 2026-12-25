@@ -68,6 +68,9 @@ typedef union FileCommandData {
     } p;
 } FileCommandData;
 
+// Size in bytes of an open FSFile
+#define FILE_SIZE(opened) ((opened).mProp.file.mEnd - (opened).mProp.file.mStart)
+
 struct FSDirEntry {
     /* 00 */ FileCommandData mId;
     /* 0c */ u32 mIsDirectory;

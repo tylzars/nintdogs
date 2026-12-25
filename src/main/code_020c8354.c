@@ -23,7 +23,7 @@ void AllocModelLoaderVram(struct ModelLoader *loader) {
     loader->mPlttVramKey = NNS_GfdDefaultFuncAllocPlttVram(0xc00, 0, 0);
 }
 
-void AddModelLoaderToView(struct ModelLoader *loader, struct DogObject *view) {
+void AddModelLoaderToView(struct ModelLoader *loader, struct View3d *view) {
     AddView3dNode(view, &loader->mNode);
 }
 
@@ -226,7 +226,7 @@ BOOL AddItemModelRequest(struct ModelLoader *loader, u16 itemId, s32 objectCount
         noPrefix = 0;
         BuildItemArcPath(path, noPrefix, itemModel->mUsesPrefix, archive->mArcName);
         if (FS_OpenFile(&archive->mFile, path)) {
-            fileSize = archive->mFile.mProp.w.mUnk_08 - archive->mFile.mProp.w.mUnk_04;
+            fileSize = FILE_SIZE(archive->mFile);
             block = HeapAllocAligned(loader->mHeap, ((fileSize + 0xf) & ~0xf) + 0x60, 0x10);
             FS_ReadFileAsync(&archive->mFile, block + 0x60, fileSize);
             archive->mArchive = (FSArchive *) block;

@@ -159,7 +159,7 @@ BOOL BuildFullPath(FSFile *file) {
         dirId = file->mProp.h.mOwnId;
         fileId = FS_NO_DIR;
     } else {
-        fileId = file->mProp.w.mUnk_00;
+        fileId = file->mProp.file.mFileId;
         if (arg->b.mTotalLen != 0) {
             dirId = arg->b.mDirId;
         } else {

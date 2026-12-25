@@ -154,7 +154,7 @@ BOOL FS_CloseFile(FSFile *file) {
         return FALSE;
     }
     file->mArc = NULL;
-    file->mCommand = ARCHIVE_COMMAND_INDEX_UNSET;
+    file->mCommand = ARCHIVE_COMMAND_UNSET;
     file->mStat &= ~(FILE_STAT_IS_FILE | FILE_STAT_IS_DIRECTORY);
     return TRUE;
 }

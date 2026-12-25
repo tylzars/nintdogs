@@ -513,7 +513,7 @@ BOOL SetupItemSound(struct SoundEmitter *emitter, s32 kind) {
                 work->mPausedSeqPos = -1;
                 InitFile(&pitchFile);
                 if (FS_OpenFile(&pitchFile, (char *) pitchPath)) {
-                    tableSize = pitchFile.mProp.w.mUnk_08 - pitchFile.mProp.w.mUnk_04;
+                    tableSize = FILE_SIZE(pitchFile);
                     pitchTable = NNS_SndHeapAlloc(heap, tableSize, NULL, NULL, 0);
                     FS_ReadFile(&pitchFile, pitchTable, tableSize);
                     FS_CloseFile(&pitchFile);

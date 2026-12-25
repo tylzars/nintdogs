@@ -20,7 +20,8 @@ struct DogObject;
 extern char *gItemArcMountNames[];
 
 void AllocModelLoaderVram(struct ModelLoader *loader);
-void AddModelLoaderToView(struct ModelLoader *loader, struct DogObject *view);
+struct View3d;
+void AddModelLoaderToView(struct ModelLoader *loader, struct View3d *view);
 void UpdateModelLoader(struct ModelLoader *loader);
 void ResetModelRequests(struct ModelLoader *loader);
 BOOL AddItemModelRequest(struct ModelLoader *loader, u16 itemId, s32 objectCount, s32 objectSize);

@@ -88,7 +88,7 @@ void LoadSceneDirArchive(void *heap, s32 dirIndex) {
     archive = NULL;
     InitFile(&file);
     if (FS_OpenFile(&file, path)) {
-        size = file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04;
+        size = FILE_SIZE(file);
         block = HeapAllocAligned(heap, ((size + 0xf) & ~0xf) + 0x60, 0x10);
         if (block != NULL) {
             header = (NNSiFndArchiveHeader *) (block + 0x60);
@@ -153,14 +153,14 @@ void *InitFileManager(void *heap) {
     iniPath = "/System/system.ini";
     InitFile(&iniFile);
     FS_OpenFile(&iniFile, iniPath);
-    iniSize = iniFile.mProp.w.mUnk_08 - iniFile.mProp.w.mUnk_04;
+    iniSize = FILE_SIZE(iniFile);
     iniText = HeapAlloc(heap, iniSize);
     FS_ReadFile(&iniFile, iniText, iniSize);
     manager->mSystemIni = iniText;
     FS_CloseFile(&iniFile);
     InitFile(&timeFile);
     if (FS_OpenFile(&timeFile, "/System/buildtime.txt")) {
-        timeSize = timeFile.mProp.w.mUnk_08 - timeFile.mProp.w.mUnk_04;
+        timeSize = FILE_SIZE(timeFile);
         timeText = HeapAlloc(heap, timeSize);
         FS_ReadFile(&timeFile, timeText, timeSize);
         FS_CloseFile(&timeFile);
@@ -202,7 +202,7 @@ void *LoadFieldModel(NNSFndHeapHandle heap, s32 field) {
             snprintf(path, 0x40, "/Field/%s.nsbmd", name);
         }
         if (FS_OpenFile(&file, path)) {
-            size = file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04;
+            size = FILE_SIZE(file);
             model = HeapAlloc(heap, size);
             FS_ReadFile(&file, model, size);
             FS_CloseFile(&file);
@@ -224,7 +224,7 @@ NNSG3dResFileHeader *LoadFieldVrModel(NNSFndHeapHandle heap, s32 field) {
     if (info->mVrModelName != NULL) {
         snprintf(path, 0x40, "/Field/%s.nsbmd", info->mVrModelName);
         if (FS_OpenFile(&file.mFile, path)) {
-            size = file.mFile.mProp.w.mUnk_08 - file.mFile.mProp.w.mUnk_04;
+            size = FILE_SIZE(file.mFile);
             model = HeapAlloc(heap, size);
             FS_ReadFile(&file.mFile, model, size);
             FS_CloseFile(&file.mFile);
@@ -254,7 +254,7 @@ void *LoadFieldNsbca(NNSFndHeapHandle heap, s32 field) {
         anim = NULL;
         InitFile(&file.mFile);
         if (FS_OpenFile(&file.mFile, path)) {
-            size = file.mFile.mProp.w.mUnk_08 - file.mFile.mProp.w.mUnk_04;
+            size = FILE_SIZE(file.mFile);
             resource = HeapAlloc(heap, size);
             FS_ReadFile(&file.mFile, resource, size);
             FS_CloseFile(&file.mFile);
@@ -278,7 +278,7 @@ void *LoadFieldNsbma(NNSFndHeapHandle heap, s32 field) {
         snprintf(path, 0x40, "/Field/%s.nsbma", info->mModelName);
         InitFile(&file);
         if (FS_OpenFile(&file, path)) {
-            size = file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04;
+            size = FILE_SIZE(file);
             resource = HeapAlloc(heap, size);
             FS_ReadFile(&file, resource, size);
             FS_CloseFile(&file);
@@ -313,7 +313,7 @@ void *LoadDogAnm(NNSFndHeapHandle heap, s32 animId) {
     anim = NULL;
     InitFile(&file);
     if (FS_OpenFile(&file, path)) {
-        size = file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04;
+        size = FILE_SIZE(file);
         resource = HeapAlloc(heap, size);
         FS_ReadFile(&file, resource, size);
         FS_CloseFile(&file);
@@ -332,7 +332,7 @@ NNSG3dResFileHeader *LoadDogShadowModel(NNSFndHeapHandle heap) {
     model = NULL;
     InitFile(&file.mFile);
     if (FS_OpenFile(&file.mFile, path)) {
-        size = file.mFile.mProp.w.mUnk_08 - file.mFile.mProp.w.mUnk_04;
+        size = FILE_SIZE(file.mFile);
         model = HeapAlloc(heap, size);
         FS_ReadFile(&file.mFile, model, size);
         FS_CloseFile(&file.mFile);
@@ -350,7 +350,7 @@ void *LoadDogTanModel(NNSFndHeapHandle heap) {
     model = NULL;
     InitFile(&file.mFile);
     if (FS_OpenFile(&file.mFile, path)) {
-        size = file.mFile.mProp.w.mUnk_08 - file.mFile.mProp.w.mUnk_04;
+        size = FILE_SIZE(file.mFile);
         model = HeapAlloc(heap, size);
         FS_ReadFile(&file.mFile, model, size);
         FS_CloseFile(&file.mFile);
@@ -366,7 +366,7 @@ NNSG3dResFileHeader *LoadNsbmdFile(NNSFndHeapHandle heap, char *path) {
     model = NULL;
     InitFile(&file.mFile);
     if (FS_OpenFile(&file.mFile, path)) {
-        size = file.mFile.mProp.w.mUnk_08 - file.mFile.mProp.w.mUnk_04;
+        size = FILE_SIZE(file.mFile);
         model = HeapAlloc(heap, size);
         FS_ReadFile(&file.mFile, model, size);
         FS_CloseFile(&file.mFile);
@@ -383,7 +383,7 @@ void *LoadFirstFileEntry(NNSFndHeapHandle heap, char *path) {
     entry = NULL;
     InitFile(&file.mFile);
     if (FS_OpenFile(&file.mFile, path)) {
-        size = file.mFile.mProp.w.mUnk_08 - file.mFile.mProp.w.mUnk_04;
+        size = FILE_SIZE(file.mFile);
         resource = HeapAlloc(heap, size);
         FS_ReadFile(&file.mFile, resource, size);
         FS_CloseFile(&file.mFile);
@@ -406,7 +406,7 @@ void LoadDogKeepArchive(void *heap) {
     archive = NULL;
     InitFile(&file);
     if (FS_OpenFile(&file, path)) {
-        size = file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04;
+        size = FILE_SIZE(file);
         block = HeapAllocAligned(heap, ((size + 0xf) & ~0xf) + 0x60, 0x10);
         if (block != NULL) {
             header = (NNSiFndArchiveHeader *) (block + 0x60);
@@ -445,7 +445,7 @@ NNSG3dResFileHeader *LoadDebugColAModel(NNSFndHeapHandle heap) {
     model = NULL;
     InitFile(&file.mFile);
     if (FS_OpenFile(&file.mFile, path)) {
-        size = file.mFile.mProp.w.mUnk_08 - file.mFile.mProp.w.mUnk_04;
+        size = FILE_SIZE(file.mFile);
         model = HeapAlloc(heap, size);
         FS_ReadFile(&file.mFile, model, size);
         FS_CloseFile(&file.mFile);
@@ -463,7 +463,7 @@ NNSG3dResFileHeader *LoadDebugColBModel(NNSFndHeapHandle heap) {
     model = NULL;
     InitFile(&file.mFile);
     if (FS_OpenFile(&file.mFile, path)) {
-        size = file.mFile.mProp.w.mUnk_08 - file.mFile.mProp.w.mUnk_04;
+        size = FILE_SIZE(file.mFile);
         model = HeapAlloc(heap, size);
         FS_ReadFile(&file.mFile, model, size);
         FS_CloseFile(&file.mFile);
@@ -490,7 +490,7 @@ BOOL LoadOwnerIconImage(NNSFndHeapHandle heap, s32 iconNo, struct DogIconImages 
     image->mPalette = NULL;
     InitFile(&file);
     if (FS_OpenFile(&file, path)) {
-        size = file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04;
+        size = FILE_SIZE(file);
         block = HeapAllocAligned(heap, ((size + 0xf) & ~0xf) + 0x60, 0x10);
         if (block != NULL) {
             header = (NNSiFndArchiveHeader *) (block + 0x60);
@@ -529,7 +529,7 @@ void LoadDogIconImage(NNSFndHeapHandle heap, s32 breed, s32 variant, struct DogI
     image->mPalette = NULL;
     InitFile(&file.mFile);
     if (FS_OpenFile(&file.mFile, path)) {
-        size = file.mFile.mProp.w.mUnk_08 - file.mFile.mProp.w.mUnk_04;
+        size = FILE_SIZE(file.mFile);
         block = HeapAllocAligned(heap, ((size + 0xf) & ~0xf) + 0x60, 0x10);
         if (block != NULL) {
             header = (NNSiFndArchiveHeader *) (block + 0x60);
@@ -561,7 +561,7 @@ struct DogSaveData *LoadNpcDog(s32 *heap, s32 index) {
     dog = NULL;
     InitFile(&file);
     if (FS_OpenFile(&file, path)) {
-        size = file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04;
+        size = FILE_SIZE(file);
         dog = HeapAlloc(heap, size);
         FS_ReadFile(&file, dog, size);
         FS_CloseFile(&file);
@@ -587,7 +587,7 @@ void LoadKennelDog(struct DogSaveData **dog, u8 (**info)[0x13c], s32 *heap, s32 
     dogData = NULL;
     InitFile(&file);
     if (FS_OpenFile(&file, path)) {
-        size = file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04;
+        size = FILE_SIZE(file);
         dogData = HeapAlloc(heap, size);
         FS_ReadFile(&file, dogData, size);
         FS_CloseFile(&file);
@@ -600,7 +600,7 @@ void LoadKennelDog(struct DogSaveData **dog, u8 (**info)[0x13c], s32 *heap, s32 
     infoData = NULL;
     InitFile(&infoFile);
     if (FS_OpenFile(&infoFile, path)) {
-        infoSize = infoFile.mProp.w.mUnk_08 - infoFile.mProp.w.mUnk_04;
+        infoSize = FILE_SIZE(infoFile);
         infoData = HeapAlloc(heap, infoSize);
         FS_ReadFile(&infoFile, infoData, infoSize);
         FS_CloseFile(&infoFile);

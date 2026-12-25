@@ -38,7 +38,7 @@ void LoadMusicBoxFile(struct MusicBoxData *data, s32 boxNo) {
     if (!FS_OpenFile(&file, path)) {
         return;
     }
-    FS_ReadFile(&file, data, file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04);
+    FS_ReadFile(&file, data, FILE_SIZE(file));
     box->mData = data;
     box->mBoxNo = boxNo;
     box->mIsLoaded = TRUE;

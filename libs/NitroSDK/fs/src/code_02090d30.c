@@ -17,7 +17,7 @@ s32 GetMusicBoxFileSize(s32 boxNo) {
 
     InitFile(&file);
     snprintf(path, 0x80, "/Audio/%s.mbox", gMusicBoxNames[boxNo]);
-    return FS_OpenFile(&file, path) ? file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04 : 0;
+    return FS_OpenFile(&file, path) ? FILE_SIZE(file) : 0;
 }
 
 BOOL DoesDogTrickPatternMatch(s32 dog, s32 trick) {
