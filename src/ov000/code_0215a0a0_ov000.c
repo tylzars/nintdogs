@@ -184,7 +184,7 @@ s32 RunShopScreen(s32 shopKind) {
     running = TRUE;
     InitShopScreen(shopKind);
     func_02003de8(0x1e);
-    do {
+    while (running != 0) {
         func_0200412c();
         if (IsItemView3dCreated() != 0) {
             UpdateItemView3d();
@@ -209,7 +209,7 @@ s32 RunShopScreen(s32 shopKind) {
         NNS_GfdDoVramTransfer();
         UpdateConsoleAfterTransfer();
         func_02003eec();
-    } while (running != 0);
+    }
     func_02003c90(0x1e);
     func_02003aa0(UpdateShopWhileFading, DrawShopWhileFading);
     ReleaseItemView3d();

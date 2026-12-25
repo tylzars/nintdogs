@@ -240,7 +240,7 @@ s32 RunConsoleTestScreen(void) {
     running = TRUE;
     InitConsoleTestScreen();
     func_02003de8(0x1e);
-    do {
+    while (running != 0) {
         func_0200412c();
         UpdateConsoleTestFrame();
         if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
@@ -251,7 +251,7 @@ s32 RunConsoleTestScreen(void) {
         NNS_GfdDoVramTransfer();
         UpdateConsoleAfterTransfer();
         func_02003eec();
-    } while (running != 0);
+    }
     func_02003cf0(0x3c);
     func_02003aa0(UpdateConsoleTestWhileFading, DrawConsoleTestWhileFading);
     func_020075a4();

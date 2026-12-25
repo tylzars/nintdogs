@@ -362,7 +362,7 @@ s32 RunFieldViewer(void) {
     isRunning = TRUE;
     InitFieldViewer();
     func_02003de8(0x1e);
-    do {
+    while (isRunning != 0) {
         func_0200412c();
         UpdateFieldViewer();
         if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
@@ -370,7 +370,7 @@ s32 RunFieldViewer(void) {
         }
         func_02003fa4();
         func_02003eec();
-    } while (isRunning != 0);
+    }
     func_02003cf0(0x3c);
     func_02003aa0(UpdateFieldViewer, NopDrawFieldViewerWhileFading);
     ReleaseG3dManager();

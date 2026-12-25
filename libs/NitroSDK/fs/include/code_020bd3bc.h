@@ -55,7 +55,9 @@ struct Unk02155660 {
 };
 
 struct Unk021556e0 {
-    /* 00 */ u8 pad_00[0x36];
+    /* 00 */ u8 pad_00[0x4];
+    /* 04 */ u8 mUnk_04[6];
+    /* 0a */ u8 pad_0a[0x2c];
     /* 36 */ u16 mUnk_36;
     /* 38 */ u8 pad_38[0x4];
     /* 3c */ u16 mUnk_3c;

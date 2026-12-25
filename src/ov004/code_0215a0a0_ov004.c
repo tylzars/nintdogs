@@ -923,10 +923,6 @@ static inline void AddWalkRouteStep_inline8(u32 x, u8 y, const u8 *corners) {
                       corners[AddWalkRouteStep_inline3(AddWalkRouteStep_inline2(AddWalkRouteStep_inline5(x, y)))]);
 }
 
-static inline u16 RemoveWalkRouteStep_inline4(s32 offset) {
-    return *(u16 *) (G2S_GetBG2ScrPtr() + offset);
-}
-
 void AddWalkRouteStep(u32 x, u32 y) {
     s32 i;
     s32 nearX;
@@ -957,7 +953,7 @@ void AddWalkRouteStep(u32 x, u32 y) {
     placeKind = -1;
     for (i = 1; i < 5; i++) {
         if ((gWalkMap->mUnk_c1a[WALK_TILE_PLACE][i] & 0x3ff) ==
-            (RemoveWalkRouteStep_inline4(EndWalkMarkStop_inline(x, y)) & 0x3ff)) {
+            (CanWalkRouteEnterPlace_inline2(EndWalkMarkStop_inline(x, y)) & 0x3ff)) {
             placeKind = i;
             i = 5;
         }
@@ -1052,7 +1048,7 @@ void RemoveWalkRouteStep(void) {
     }
     for (i = 1; i < 5; i++) {
         if ((gWalkMap->mUnk_c1a[WALK_TILE_PLACE][i] & 0x3ff) ==
-            (RemoveWalkRouteStep_inline4(EndWalkMarkStop_inline(x, y)) & 0x3ff)) {
+            (CanWalkRouteEnterPlace_inline2(EndWalkMarkStop_inline(x, y)) & 0x3ff)) {
             placeKind = (s8) i;
             i = 5;
         }
@@ -1120,7 +1116,7 @@ static inline s32 UpdateWalkAlongRoute_inline2(u8 x, u8 y) {
 
 static inline BOOL ExtendWalkRouteTo_inline2(u8 x, u8 y, s32 tileCount) {
     s32 offset = UpdateWalkAlongRoute_inline2(x, y);
-    u16 tile = *(u16 *) (G2S_GetBG2ScrPtr() + offset);
+    u16 tile = CanWalkRouteEnterPlace_inline2(offset);
     s32 i;
 
     for (i = 0; i < tileCount; i++) {
@@ -1450,7 +1446,7 @@ void PickWalkRandomStops(void) {
         } else {
             offset = (x - 0x20 + (y - 0x20 << 5) << 1) + 0x1800;
         }
-        tile = *(u16 *) (G2S_GetBG2ScrPtr() + offset) & 0x3ff;
+        tile = CanWalkRouteEnterPlace_inline2(offset) & 0x3ff;
         map = gWalkMap;
         for (kind = 0; kind < 5; kind++) {
             if (tile == (map->mUnk_c1a[WALK_TILE_PLACE][kind] & 0x3ff)) {
@@ -1538,7 +1534,7 @@ s32 GetWalkMapRoadArea(void) {
             tileY = gWalkMap->mUnk_36c4->mUnk_01 + y;
             if (tileX >= 0 && tileX <= 0x3f && tileY >= 0 && tileY <= 0x2f &&
                 (GetAbsValue_inline(x) < 2 || GetAbsValue_inline(y) < 2)) {
-                tile = *(u16 *) (G2S_GetBG2ScrPtr() + GetWalkMapRoadArea_inline((u8) tileX, (u8) tileY)) & 0x3ff;
+                tile = CanWalkRouteEnterPlace_inline2(GetWalkMapRoadArea_inline((u8) tileX, (u8) tileY)) & 0x3ff;
                 for (i = 2; i < 8; i++) {
                     for (j = 0; j < gWalkAreaTileCounts[i]; j++) {
                         if (tile == (gWalkMap->mUnk_11ba[i][j] & 0x3ff)) {
@@ -1556,7 +1552,7 @@ s32 GetWalkMapRoadArea(void) {
             tileY = gWalkMap->mUnk_36c4->mUnk_01 + y;
             if (tileX >= 0 && tileX <= 0x3f && tileY >= 0 && tileY <= 0x2f) {
                 isOpen = 0;
-                tile = *(u16 *) (G2S_GetBG2ScrPtr() + GetWalkMapRoadArea_inline((u8) tileX, (u8) tileY)) & 0x3ff;
+                tile = CanWalkRouteEnterPlace_inline2(GetWalkMapRoadArea_inline((u8) tileX, (u8) tileY)) & 0x3ff;
                 for (j = 0; j < openCount; j++) {
                     if (tile == (gWalkMap->mUnk_11ba[1][j] & 0x3ff)) {
                         isOpen = 1;
@@ -2248,7 +2244,7 @@ void UpdateWalkAlongRoute(void) {
         gWalkMap->mUnk_36c4->mUnk_00 = x;
         gWalkMap->mUnk_36c4->mUnk_01 = y;
         stepOffset = UpdateWalkAlongRoute_inline2(x, y);
-        stepTile = *(u16 *) (G2S_GetBG2ScrPtr() + stepOffset) & 0x3ff;
+        stepTile = CanWalkRouteEnterPlace_inline2(stepOffset) & 0x3ff;
         for (i = 0; i < 5; i++) {
             if (stepTile == (gWalkMap->mUnk_c1a[WALK_TILE_PLACE][i] & 0x3ff)) {
                 switch (i) {

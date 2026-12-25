@@ -239,7 +239,6 @@ void UpdateAgilityBarBSway(struct AgilityObstacle *obstacle) {
     s32 axisXy;
     s32 axisYx;
     s32 axisYz;
-    s64 springX;
     s32 axisZz;
     s32 axisZy;
     s32 axisZComponent;
@@ -276,13 +275,12 @@ void UpdateAgilityBarBSway(struct AgilityObstacle *obstacle) {
         axisY.y = axisZz;
         axisY.z = axisYz;
         axisY.x = axisYx;
-        springX = (s64) axisYx * 0x29;
         axisZz = swayMtx->mRows[2].z;
         axisZy = swayMtx->mRows[2].y;
         axisZ.x = swayMtx->mRows[2].x;
         axisZ.y = axisZy;
         axisZ.z = axisZz;
-        velocity->x -= (s32) ((springX + 0x800) >> 12);
+        velocity->x -= MUL_FIXED12_ROUNDED_S64(axisYx, 0x29);
         axisZComponent = axisY.z;
         velocityZ = velocity->z;
         v17 = axisZComponent >> 0x1f;

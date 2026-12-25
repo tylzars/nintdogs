@@ -24,7 +24,7 @@ s32 RunSlotGraphScreen(void) {
     running = TRUE;
     InitSlotGraphScreen();
     func_02003de8(0x1e);
-    do {
+    while (running != 0) {
         func_0200412c();
         UpdateSlotGraphScreen();
         if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
@@ -34,7 +34,7 @@ s32 RunSlotGraphScreen(void) {
         DC_StoreAll();
         GX_LoadBG2Char(gSlotGraphView->mPixels, 0, 0x6000);
         func_02003eec();
-    } while (running != 0);
+    }
     func_02003cf0(0x3c);
     func_02003aa0(UpdateSlotGraphScreen, UploadSlotGraph);
     ReleaseG3dManager();

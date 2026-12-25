@@ -76,7 +76,7 @@ void UpdateBrushEmitter87(struct Unk02081174 *emitter) {
         axis.y = moveY;
         axis.z = 0;
         VEC_Fx16Normalize(axisRef, axisRef);
-        *(Vec3s16 *) &emitter->mUnk_3c = axis;
+        emitter->mUnk_3c = axis;
         return;
     }
     emitter->mUnk_1c |= 2;

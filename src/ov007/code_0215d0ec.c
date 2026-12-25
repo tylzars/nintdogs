@@ -275,7 +275,7 @@ void UpdateRelayExchange(void) {
                 NopSaveData();
             }
             if (IsRelayP2pChild() != 0) {
-                if (memcmp(gRelayRecord->mMacAddress, (u8 *) func_020c081c() + 4, 6) == 0) {
+                if (memcmp(gRelayRecord->mMacAddress, func_020c081c()->mUnk_04, 6) == 0) {
                     SetRelayState(RELAY_STATE_RESTART);
                 }
                 if (StartRelayBlockTransfer() != 0) {

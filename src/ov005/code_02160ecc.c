@@ -108,7 +108,6 @@ void UpdateBath(void) {
     MtxFx43 *steamMtx;
     struct Unk021555f4 *view;
     s32 aspect;
-    s64 scaledAspect;
     s32 scale;
     struct ModelObject *steamModel;
     Vec3 *scaleVec;
@@ -200,8 +199,7 @@ void UpdateBath(void) {
     steamMtx->mRows[2].z = camAxisZ.z;
     view = func_020a5fcc();
     aspect = FX_Div(view->mUnk_00.mFovSin, func_020a5fcc()->mUnk_00.mFovCos);
-    scaledAspect = (s64) aspect * 0xd72;
-    scale = (scaledAspect + 0x800) >> 12;
+    scale = MUL_FIXED12_ROUNDED_S64(aspect, 0xd72);
     steamModel = gBath->mUnk_84;
     steamModel->mScale.x = scale;
     scaleVec = &steamModel->mScale;

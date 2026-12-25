@@ -2925,11 +2925,9 @@ void func_ov003_02190550(struct DogObject *a0) {
     s32 v4;
     s32 v5;
     s32 v6;
-    s64 v7;
     s32 v8;
     s32 v10;
     s32 v11;
-    s64 v12;
     struct ItemObject *v13;
 
     v1 = func_020361ac(a0);
@@ -2943,8 +2941,7 @@ void func_ov003_02190550(struct DogObject *a0) {
         if (a0->mStep != 0) {
             v5 = v4 + 0x4000;
             v6 = func_02028114(a0);
-            v7 = (s64) v5 * v6;
-            if (v3 < (s32) ((v7 + 0x800) >> 12)) {
+            if (v3 < MUL_FIXED12_ROUNDED_S64(v5, v6)) {
                 a0->mStep = 0;
                 v8 = func_02028114(a0);
                 a0->mSpeed = MUL_FIXED12_ROUNDED(v8, -0x4c);
@@ -2956,8 +2953,7 @@ void func_ov003_02190550(struct DogObject *a0) {
         } else {
             v10 = v4 + 0x9000;
             v11 = func_02028114(a0);
-            v12 = (s64) v10 * v11;
-            if (v3 > (s32) ((v12 + 0x800) >> 12)) {
+            if (v3 > MUL_FIXED12_ROUNDED_S64(v10, v11)) {
                 a0->mStep = 1;
                 a0->mSpeed = 0;
                 func_0203e5ac(a0, 0, 0);
@@ -3673,7 +3669,6 @@ void func_ov003_0218e274(struct DogObject *a0, const s16 *a1, s32 a2) {
     s32 v10;
     s32 v11;
     s32 v14;
-    s64 v40;
     s16 b8[2];
     Vec3 b12;
 
@@ -3833,8 +3828,7 @@ void func_ov003_0218e274(struct DogObject *a0, const s16 *a1, s32 a2) {
         }
     }
     if (a0->mStateFrames > 0x12) {
-        v40 = (s64) v1 * v1;
-        if (v3 > (s32) ((v40 + 0x800) >> 12)) {
+        if (v3 > MUL_FIXED12_ROUNDED_S64(v1, v1)) {
             func_ov003_02198408(a0);
             return;
         }

@@ -371,7 +371,7 @@ s32 RunDogViewer(void) {
     isRunning = TRUE;
     InitDogViewer();
     func_02003de8(0x1e);
-    do {
+    while (isRunning != 0) {
         func_0200412c();
         UpdateDogViewer();
         if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
@@ -380,7 +380,7 @@ s32 RunDogViewer(void) {
         func_02003fa4();
         UploadDogModelTex(gDogViewer->mDogLoader);
         func_02003eec();
-    } while (isRunning != 0);
+    }
     func_02003cf0(0x3c);
     func_02003aa0(UpdateDogViewer, UploadDogViewerTex);
     ReleaseG3dManager();

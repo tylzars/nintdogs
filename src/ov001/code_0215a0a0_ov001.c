@@ -221,7 +221,7 @@ s32 RunTrainingBook(s32 category) {
     running = TRUE;
     InitTrainingScreen(category);
     func_02003de8(0x1e);
-    do {
+    while (running != 0) {
         func_0200412c();
         UpdateTrainingBook();
         UpdateConsole();
@@ -234,7 +234,7 @@ s32 RunTrainingBook(s32 category) {
         NNS_GfdDoVramTransfer();
         UpdateConsoleAfterTransfer();
         func_02003eec();
-    } while (running != 0);
+    }
     func_02003aa0(UpdateTrainingWhileFading, DrawTrainingWhileFading);
     func_020075a4();
     func_02004270();

@@ -202,7 +202,7 @@ s32 RunGridEditor(void) {
     running = TRUE;
     InitGridEditor();
     func_02003de8(0x1e);
-    do {
+    while (running != 0) {
         func_0200412c();
         UpdateGridEditor();
         if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
@@ -212,7 +212,7 @@ s32 RunGridEditor(void) {
         func_0208022c(gGridEditor->mScreenMap, 0x600);
         GX_LoadBG2Scr(gGridEditor->mScreenMap, 0, 0x600);
         func_02003eec();
-    } while (running != 0);
+    }
     func_02003cf0(0x3c);
     func_02003aa0(UpdateGridEditor, UploadGridEditorMap);
     func_02004270();

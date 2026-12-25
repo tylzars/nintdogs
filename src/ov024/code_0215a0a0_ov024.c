@@ -113,7 +113,7 @@ s32 RunScanScreen(void) {
     running = TRUE;
     InitScanScreen();
     func_02003de8(0x1e);
-    do {
+    while (running != 0) {
         func_0200412c();
         func_020ca618(*gScanScreenView3d);
         pressed = gKeyState.mPressed;
@@ -137,7 +137,7 @@ s32 RunScanScreen(void) {
         }
         func_02003fa4();
         func_02003eec();
-    } while (running != 0);
+    }
     func_02003cf0(0x3c);
     func_02003aa0(UpdateScanScreen, NopScanScreenUpload);
     ReleaseG3dManager();

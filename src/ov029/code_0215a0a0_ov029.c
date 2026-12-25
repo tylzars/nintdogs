@@ -134,7 +134,7 @@ s32 RunCompeKind5Screen(void) {
     running = TRUE;
     InitCompeKind5Screen();
     func_02003de8(0x1e);
-    do {
+    while (running != 0) {
         func_0200412c();
         ResetOamBuffer_inline(gCompeKind5Screen->mMainOam);
         ResetOamBuffer_inline(gCompeKind5Screen->mSubOam);
@@ -151,7 +151,7 @@ s32 RunCompeKind5Screen(void) {
         NNS_GfdDoVramTransfer();
         UpdateConsoleAfterTransfer();
         func_02003eec();
-    } while (running != 0);
+    }
     func_02003cf0(0x3c);
     func_02003aa0(UpdateCompeKind5Screen, UploadCompeKind5Screen);
     func_020075a4();

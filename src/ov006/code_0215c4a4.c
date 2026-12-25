@@ -107,7 +107,7 @@ static inline BOOL func_ov006_0215f7d8_inline11(struct Unkov006_0215e870 *a0) {
 
     if (a0 != 0) {
         v1 = func_0200c488(a0->mUnk_30, (s16) a0->mUnk_2c);
-        if (v1 != 0 && (u8 *) gMapToolData->mUnk_18 + (s16) v1->mUnk_20 * (s16) 0x24 != 0) {
+        if (v1 != 0 && &gMapToolData->mUnk_18[(s16) v1->mUnk_20] != 0) {
             return TRUE;
         }
     }
@@ -250,7 +250,7 @@ void func_ov006_0215f7d8(void) {
             struct DogManager *v15 = gDogManager;
             if (!v15->mTouchFloorEmitter) {
                 v15->mTouchFloorEmitter =
-                    SPLManager_CreateEmitter(gEffects ? gEffects->mUnk_00 : 0, 0x64, (Vec3 *) &v15->mTouchFloorPos);
+                    SPLManager_CreateEmitter(gEffects ? gEffects->mUnk_00 : 0, 0x64, &v15->mTouchFloorPos);
             }
         }
         func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x62, PlaceAgilityTouchEmitter);
@@ -258,7 +258,7 @@ void func_ov006_0215f7d8(void) {
         {
             Vec3 b112;
             ComputeViewPos(func_020a5fcc(), &gDogManager->mTouchPos, &b112);
-            PlayAreaSoundAt(0xd, (struct Unk020e2924Z *) &b112);
+            PlayAreaSoundAt(0xd, &b112);
         }
     }
     func_ov006_0215f7d8_inline13();
@@ -875,14 +875,14 @@ static inline s32 func_ov006_0215dc14_inline(struct Unkov006_0215e870 *a0, struc
     struct Unkov006_0215e870 *v4;
 
     if (a0 != 0 && (v4 = func_0200c488(a0->mUnk_30, (s16) a0->mUnk_2c)) != 0 &&
-        (*a1 = (struct Unk0200c488 *) ((u8 *) gMapToolData->mUnk_18 + (s16) v4->mUnk_20 * (s16) 0x24)) != 0) {
+        (*a1 = (struct Unk0200c488 *) &gMapToolData->mUnk_18[(s16) v4->mUnk_20]) != 0) {
         return 1;
     }
     return 0;
 }
 
 static inline s32 func_ov006_0215dc14_inline2(struct Unkov006_0215e870 *a0, s32 a1, struct Unk0200c488 **a2,
-                                              void **a3) {
+                                              Vec3 **a3) {
     struct Unk0200c488 *v5;
     s32 v6;
     s32 v7;
@@ -898,9 +898,9 @@ static inline s32 func_ov006_0215dc14_inline2(struct Unkov006_0215e870 *a0, s32 
         }
         v7 = a0->mUnk_34;
         if (v7 == 0) {
-            *a3 = (void *) ((s16) (v5->mUnk_00 + a1) * (s16) 0x44 + (s32) gMapToolData->mUnk_1c);
+            *a3 = &gMapToolData->mUnk_1c[(s16) (v5->mUnk_00 + a1)].mUnk_00;
         } else if (v7 == 1) {
-            *a3 = (void *) ((s16) (v5->mUnk_00 + v6 - 1 - a1) * (s16) 0x44 + (s32) gMapToolData->mUnk_1c);
+            *a3 = &gMapToolData->mUnk_1c[(s16) (v5->mUnk_00 + v6 - 1 - a1)].mUnk_00;
         }
         return 1;
     }
@@ -910,7 +910,7 @@ static inline s32 func_ov006_0215dc14_inline2(struct Unkov006_0215e870 *a0, s32 
 void func_ov006_0215dc14(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     struct Unkov006_0215e870 *v2;
     struct Unk0200c488 *v5;
-    void *v8;
+    Vec3 *v8;
     s32 v11;
     s32 v14;
     s32 v15;
@@ -921,7 +921,7 @@ void func_ov006_0215dc14(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
         v11 = IsTouchHeldNear(gDogFieldControl, v8, 0x19000);
         switch (a0->mStateValue2) {
             case 0:
-                a0->mMoveTargetPos = *(Vec3 *) v8;
+                a0->mMoveTargetPos = *v8;
                 func_0203910c(a0);
                 func_02037130(a0, 0x100);
                 if (a0->mTurnKind == 0) {
@@ -993,7 +993,7 @@ void func_ov006_0215dc14(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
                 func_ov006_0215f3e4(a0);
                 return;
             case 2:
-                a0->mMoveTargetPos = *(Vec3 *) v8;
+                a0->mMoveTargetPos = *v8;
                 func_0203910c(a0);
                 func_02037130(a0, 0x100);
                 v15 = func_02028114(a0);
@@ -1410,7 +1410,7 @@ static inline BOOL func_ov006_0215c720_inline(struct Unkov006_0215e870 *a0, stru
         v1 = func_0200c488(a0->mUnk_30, (s16) a0->mUnk_2c);
         *a1 = v1;
         if (v1 != 0) {
-            *a2 = (struct Unk0200c488 *) ((u8 *) gMapToolData->mUnk_18 + (s16) v1->mUnk_20 * (s16) 0x24);
+            *a2 = (struct Unk0200c488 *) &gMapToolData->mUnk_18[(s16) v1->mUnk_20];
             if (*a2 != 0) {
                 return TRUE;
             }
@@ -1452,7 +1452,7 @@ void func_ov006_0215c720(struct DogObject *a0) {
     struct Unkov006_0215e870 *v5;
     struct Unkov006_0215e870 *v7;
     struct Unk0200c488 *v8;
-    s32 v16;
+    Vec3 *v16;
     s16 v10;
     Vec3 *v11;
     s32 v13;
@@ -1489,11 +1489,11 @@ void func_ov006_0215c720(struct DogObject *a0) {
                 v13 = v8->mUnk_02;
                 v15 = v5->mUnk_34;
                 if (v15 == 0) {
-                    v16 = (s16) (v8->mUnk_00 + v14) * 0x44 + (s32) gMapToolData->mUnk_1c;
+                    v16 = &gMapToolData->mUnk_1c[(s16) (v8->mUnk_00 + v14)].mUnk_00;
                 } else if (v15 == 1) {
-                    v16 = (s16) (v8->mUnk_00 + v13 - 1 - v14) * 0x44 + (s32) gMapToolData->mUnk_1c;
+                    v16 = &gMapToolData->mUnk_1c[(s16) (v8->mUnk_00 + v13 - 1 - v14)].mUnk_00;
                 }
-                *v11 = *(Vec3 *) v16;
+                *v11 = *v16;
                 v17 = a0->mStep;
                 if (v10 == v17 - 1) {
                     b32 = b44;

@@ -237,7 +237,7 @@ s32 RunWinkViewer(void) {
     isRunning = 1;
     InitWinkViewer();
     func_02003de8(0x1e);
-    do {
+    while (isRunning != 0) {
         func_0200412c();
         func_020ca618(gWinkViewer->mView3d);
         if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
@@ -245,7 +245,7 @@ s32 RunWinkViewer(void) {
         }
         func_02003fa4();
         func_02003eec();
-    } while (isRunning != 0);
+    }
     func_02003cf0(0x3c);
     func_02003aa0(UpdateWinkViewerWhileFading, NopDrawWinkViewerWhileFading);
     ReleaseDogKeepArchive();

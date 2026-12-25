@@ -65,18 +65,16 @@ static inline void SetDogViewerModelSoundAnim(s32 a0) {
     s32 v6;
 
     v1 = gDogViewer;
-    v4 = 0;
     v2 = v1->mAnimIndex;
     v3 = &v1->mSound;
-    do {
+    for (v4 = 0; v4 < DOG_VIEWER_SOUND_SLOT_COUNT; v4++) {
         v5 = v2;
         v6 = gDogViewer->mSoundSlot;
         if (v6 < DOG_VIEWER_ALL_SOUND_SLOTS && v4 != v6) {
             v5 = 0;
         }
         SetDogSoundAnim(v3, v4, v5, a0);
-        v4++;
-    } while (v4 < DOG_VIEWER_SOUND_SLOT_COUNT);
+    }
 }
 
 void UpdateDogViewerModel(struct DogViewerModel *model) {

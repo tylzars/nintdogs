@@ -176,7 +176,7 @@ s32 RunObjTest(void) {
     running = TRUE;
     InitObjTest();
     func_02003de8(0x1e);
-    do {
+    while (running != 0) {
         func_0200412c();
         UpdateObjTest();
         if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
@@ -186,7 +186,7 @@ s32 RunObjTest(void) {
         oam = gObjTest->mOam;
         GX_LoadOAM(oam->mUnk_04, 0, oam->mUnk_00 << 3);
         func_02003eec();
-    } while (running != 0);
+    }
     func_02003cf0(0x3c);
     func_02003aa0(UpdateObjTest, UploadObjTestOam);
     *(&gObjTest) = NULL;

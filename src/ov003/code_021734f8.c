@@ -3064,14 +3064,6 @@ void func_ov003_02175094(struct DogObject *a0) {
 
 enum func_ov003_021747b4_enum { func_ov003_021747b4_enum_0 };
 
-static inline u16 func_ov003_021747b4_inline2(u32 *a0, u32 a1) {
-    u32 v1;
-
-    v1 = *a0 * 0x10dcd + 1;
-    *a0 = v1;
-    return (u16) (((u32) (u16) v1 * a1) >> 16);
-}
-
 static inline void func_ov003_021747b4_inline(struct DogObject *a0) {
     Vec3 v1;
 
@@ -3182,7 +3174,7 @@ s32 func_ov003_021747b4(struct DogObject *a0) {
     }
     switch (a0->mNextAnimIds[0]) {
         case 0x120:
-            if (func_ov003_021747b4_inline2((u32 *) gDogManager, 0x28) == 0) {
+            if (PickRandomBelow_inline(0x28) == 0) {
                 break;
             }
         case 0:

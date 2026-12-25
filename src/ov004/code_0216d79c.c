@@ -59,10 +59,7 @@ void SetLead01Mtx(struct NNSG3dRS *unused, MtxFx43 *mtx) {
 }
 
 static inline s32 MulLeadSegmentFx32(s32 left, s32 right) {
-    s64 product;
-
-    product = (s64) left * right;
-    return (product + 0x800) >> 12;
+    return MUL_FIXED12_ROUNDED(left, right);
 }
 
 void SetLeadSegmentMtx(struct NNSG3dRS *unused, MtxFx43 *mtx, s32 segment) {

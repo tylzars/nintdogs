@@ -22,7 +22,7 @@ static inline BOOL GetAgilitySeesawPath(struct Unkov006_0215e870 *obstacle, stru
         placement = func_0200c488(obstacle->mUnk_30, (s16) obstacle->mUnk_2c);
         *outPlacement = placement;
         if (placement != NULL) {
-            *outPath = (struct Unk0200c488 *) ((u8 *) gMapToolData->mUnk_18 + (s16) placement->mUnk_20 * (s16) 0x24);
+            *outPath = (struct Unk0200c488 *) &gMapToolData->mUnk_18[(s16) placement->mUnk_20];
             if (*outPath != NULL) {
                 return TRUE;
             }
@@ -121,11 +121,10 @@ void UpdateDogState1260(struct DogObject *dog) {
                         }
                         direction = obstacle->mUnk_34;
                         if (direction == 0) {
-                            pointPos =
-                                (Vec3 *) ((s16) (path->mUnk_00 + clampedIndex) * 0x44 + (s32) gMapToolData->mUnk_1c);
+                            pointPos = &gMapToolData->mUnk_1c[(s16) (path->mUnk_00 + clampedIndex)].mUnk_00;
                         } else if (direction == 1) {
-                            pointPos = (Vec3 *) ((s16) (path->mUnk_00 + pointCount - 1 - clampedIndex) * 0x44 +
-                                                 (s32) gMapToolData->mUnk_1c);
+                            pointPos =
+                                &gMapToolData->mUnk_1c[(s16) (path->mUnk_00 + pointCount - 1 - clampedIndex)].mUnk_00;
                         }
                         raised = *pointPos;
                         raised.y += 0xa000;

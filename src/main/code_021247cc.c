@@ -63,17 +63,13 @@ void UpdateBestRecordsRankCells(struct BestRecordsSceneView *scene) {
     s32 hideRow;
     s32 i;
     const u8 *recordNumber;
-    const struct RankCellIds *cells;
     const struct RankCellIds *rowCells;
     s32 row;
     s32 place;
-
-    cells = gBestRecordsRankCellIds;
     for (hideRow = 0; hideRow < 4; hideRow++) {
         for (i = 0; i < 3; i++) {
-            SetCellVisible(2, cells->mIds[i], 0);
+            SetCellVisible(2, gBestRecordsRankCellIds[hideRow].mIds[i], 0);
         }
-        cells++;
     }
     if ((u32) (scene->mState - BEST_RECORDS_STATE_OPEN_OBJ) > 2) {
         return;

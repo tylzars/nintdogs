@@ -374,9 +374,9 @@ void UpdateNinlogoScreen(void) {
     {
         Vec3 scale = {0x1000, 0x1000, 0x1000};
 
-        NNS_G3dGlbSetBaseScale((const Vec3 *) &scale);
+        NNS_G3dGlbSetBaseScale(&scale);
     }
-    NNS_G3dGlbSetBaseTrans((const Vec3 *) &trans);
+    NNS_G3dGlbSetBaseTrans(&trans);
     func_02074910();
     NNS_G3dDraw(&gNinlogoWork->mRenderObj);
     NNS_G3dGeFlushBuffer();

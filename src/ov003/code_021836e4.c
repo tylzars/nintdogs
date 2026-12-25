@@ -21,8 +21,6 @@ static inline void func_ov003_02184258_inline(struct DogObject *a0, s32 a1) {
     v2 = GetDogTouchedSpot(a0);
     func_ov003_0218a0f0(a0, v2);
     a0->mCounters.mUnk_1c = 1;
-    if (v2 != 0) {
-    }
     a0->mCounters.mUnk_1e = 0;
     if (v2 != 0) {
         a0->mUnk_b9 = 1;
