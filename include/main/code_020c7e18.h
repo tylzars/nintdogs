@@ -61,6 +61,6 @@ struct DogAnmBuffer **ClearDogAnmBufferPoolPointer(void);
 struct DogLoader *CreateDogLoader(void *heap, s32 *modelHeap, s32 objectSize, s32 dogIndex);
 void AddDogLoaderToView(void *loaderPtr, struct DogObject *view);
 s32 AllocDogLoaderVram(struct DogLoader *loader);
-s32 LoadDogArcAndWait(struct DogLoader *loader, s32 breed, s32 variant);
+BOOL LoadDogArcAndWait(struct DogLoader *loader, s32 breed, s32 variant);
 BOOL RequestDogModelRelease(struct DogLoader *loader);
 s32 FinishDogArcLoad(struct DogLoader *loader);

@@ -17,7 +17,7 @@ struct NpcMessage {
 
 struct RecordPick {
     /* 0 */ s16 *mRecord;
-    /* 4 */ s32 mIsUsed;
+    /* 4 */ BOOL mIsUsed;
     /* 8 */ s16 mPlace;
 };
 

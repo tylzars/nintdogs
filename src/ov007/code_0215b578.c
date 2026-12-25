@@ -23,7 +23,7 @@ char *gRelayP2pStatusNames[6] = {
     "RelayP2P_STATUS_HW_OFF", "RelayP2P_STATUS_HW_ON",   "RelayP2P_STATUS_CONNECT",
     "RelayP2P_STATUS_BUSY",   "RelayP2P_STATUS_BUSY_BT", "RelayP2P_STATUS_ERROR",
 };
-s32 gRelayAidReceiving[16] = {0};
+BOOL gRelayAidReceiving[16] = {0};
 char *gBtStateNames[3] = {"eBtState_Ready", "eBtState_Run", "eBtState_Error"};
 
 void StopRelayP2p(void) {
@@ -35,10 +35,10 @@ void StopRelayP2p(void) {
     WBT_End();
     gRelayP2pWork->mBtState = 0;
     for (i = 0; i < 0x10; i++) {
-        gRelayAidReceiving[i] = 0;
+        gRelayAidReceiving[i] = FALSE;
     }
-    gRelayP2pWork->mSendDone = 0;
-    gRelayP2pWork->mRecvDone = 0;
+    gRelayP2pWork->mSendDone = FALSE;
+    gRelayP2pWork->mRecvDone = FALSE;
     relay = gRelayP2pWork;
     relay->mUnk_124 = 0;
     relayAgain = gRelayP2pWork;
@@ -151,10 +151,10 @@ void ReceiveRelayData(s32 aid, u8 *data, s32 size) {
     state = GetP2pState();
     if (state == P2P_STATE_PARENT) {
         if (data == NULL) {
-            gRelayAidReceiving[aid] = 0;
+            gRelayAidReceiving[aid] = FALSE;
             return;
         }
-        gRelayAidReceiving[aid] = 1;
+        gRelayAidReceiving[aid] = TRUE;
         WBT_MpParentRecvHook(data, size, aid);
         return;
     }
@@ -162,10 +162,10 @@ void ReceiveRelayData(s32 aid, u8 *data, s32 size) {
         return;
     }
     if (data == NULL) {
-        gRelayAidReceiving[0] = 0;
+        gRelayAidReceiving[0] = FALSE;
         return;
     }
-    gRelayAidReceiving[0] = 1;
+    gRelayAidReceiving[0] = TRUE;
     WBT_MpChildRecvHook(data, size);
 }
 
@@ -484,7 +484,7 @@ void InitP2p(s32 *heap, ParentParameter *parentParam) {
     gP2pWork->mRecvBuffer = HeapAllocAligned(heap, gP2pWork->mRecvBufferSize, 0x20);
     gP2pWork->mChannel = 0;
     gP2pWork->mAutoRole = 0;
-    gP2pWork->mResetPending = 0;
+    gP2pWork->mResetPending = FALSE;
     ResetWirelessState();
 }
 
@@ -502,7 +502,7 @@ void UpdateP2p(void) {
     if (request != 0 && request == 1 && ResetWireless(ReceiveP2pResetReply, buffer) != 0) {
         gP2pWork->mState = P2P_STATE_BUSY;
     }
-    gP2pWork->mResetPending = 0;
+    gP2pWork->mResetPending = FALSE;
     work = gP2pWork;
     if (work->mAutoRole != 1) {
         return;
@@ -532,8 +532,8 @@ void UpdateP2p(void) {
     }
     patternWork->mTargetState = P2P_STATE_CHILD;
     resetWork = gP2pWork;
-    if (resetWork->mResetPending == 0) {
-        resetWork->mResetPending = 1;
+    if (!resetWork->mResetPending) {
+        resetWork->mResetPending = TRUE;
     }
 }
 
@@ -592,7 +592,7 @@ void DisconnectP2p(struct RelayP2pWork *a0, struct RelayP2pWork *a1, s32 a2) {
     s32 connectedState;
     struct P2pWork *busyWork;
 
-    if (gP2pWork->mHasError != 0) {
+    if (gP2pWork->mHasError) {
         gP2pWork->mHasError = FALSE;
         gP2pWork->mErrorCode = 0;
         gP2pWork->mErrorApi = 0;
@@ -618,8 +618,8 @@ void DisconnectP2p(struct RelayP2pWork *a0, struct RelayP2pWork *a1, s32 a2) {
                     gP2pWork->mState = P2P_STATE_BUSY;
                     gP2pWork->mTargetState = P2P_STATE_HW_ON;
                     resetWork = gP2pWork;
-                    if (resetWork->mResetPending == 0) {
-                        resetWork->mResetPending = 1;
+                    if (!resetWork->mResetPending) {
+                        resetWork->mResetPending = TRUE;
                     }
                     break;
             }
@@ -641,8 +641,8 @@ void DisconnectP2p(struct RelayP2pWork *a0, struct RelayP2pWork *a1, s32 a2) {
                     gP2pWork->mState = P2P_STATE_BUSY;
                     gP2pWork->mTargetState = P2P_STATE_HW_ON;
                     busyWork = gP2pWork;
-                    if (busyWork->mResetPending == 0) {
-                        busyWork->mResetPending = 1;
+                    if (!busyWork->mResetPending) {
+                        busyWork->mResetPending = TRUE;
                     }
                     break;
             }
@@ -687,7 +687,7 @@ void SendP2pParentData(void *data, u16 size) {
         return;
     }
     work = gP2pWork;
-    if (work->mSendReady == 0) {
+    if (!work->mSendReady) {
         return;
     }
     work->mSendReady = FALSE;
@@ -703,7 +703,7 @@ void SendP2pChildData(void *data, u16 size) {
         return;
     }
     work = gP2pWork;
-    if (work->mSendReady == 0) {
+    if (!work->mSendReady) {
         return;
     }
     work->mSendReady = FALSE;
@@ -779,7 +779,7 @@ void ReceiveP2pPowerOnReply(WirelessMessage *reply) {
             if (indResult != 0) {
                 work = gP2pWork;
                 errorCode = indResult;
-                if (work->mHasError != 1) {
+                if (work->mHasError != TRUE) {
                     work->mHasError = TRUE;
                     gP2pWork->mErrorCode = errorCode;
                     gP2pWork->mErrorApi = 0x80;
@@ -808,7 +808,7 @@ void ReceiveP2pPowerOnReply(WirelessMessage *reply) {
             if (childInd != 0) {
                 childWork = gP2pWork;
                 childError = childInd;
-                if (childWork->mHasError != 1) {
+                if (childWork->mHasError != TRUE) {
                     childWork->mHasError = TRUE;
                     gP2pWork->mErrorCode = childError;
                     gP2pWork->mErrorApi = 0x80;

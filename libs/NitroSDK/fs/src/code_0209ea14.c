@@ -35,7 +35,7 @@ static inline void ShowDogColorSelectDogs(void) {
                                  1);
             isFirstShown = GetDogSex(dog) == 0 ? 1 : 0;
             SetCellVisible(2, (u16) firstCell, isFirstShown);
-            SetCellVisible(2, (u16) secondCell, isFirstShown == 0 ? 1 : 0);
+            SetCellVisible(2, (u16) secondCell, isFirstShown == 0 ? TRUE : FALSE);
         }
     }
 }
@@ -69,7 +69,7 @@ void InitDogColorSelectScene(struct DogColorSelectScene *scene) {
     LoadConsoleSubBg(0x2a, "/ht_shopDogColorSelect_bg_00.NCLR", "/ht_shopDogColorSelect_bg_00.NCGR", "",
                      "/ht_shopDogColorSelect_bg_00.NSCR");
     gConsole->mTextBoxPool.mUnk_7350 = 1;
-    gConsole->mTextBoxPool.mUnk_7354 = 1;
+    gConsole->mTextBoxPool.mUnk_7354 = TRUE;
     SetConsoleMessageFile(2, 1, 8);
     {
         struct CellTriple textCells = {{0, 1, 2}};
@@ -85,21 +85,21 @@ void InitDogColorSelectScene(struct DogColorSelectScene *scene) {
     PrintTextBox(0, labelLayout, 1, 1, CopyConsoleMessage(2, 1, item->mMessageId, 1));
     PrintTextBox(0, labelLayout, 2, 2, CopyConsoleMessage(2, 1, 0x238e, 0));
     ShowDogColorSelectDogs();
-    SetCellVisible(2, 6, 0);
-    SetCellVisible(2, 7, 0);
-    SetCellVisible(2, 8, 0);
-    SetCellVisible(2, 0x12, 0);
+    SetCellVisible(2, 6, FALSE);
+    SetCellVisible(2, 7, FALSE);
+    SetCellVisible(2, 8, FALSE);
+    SetCellVisible(2, 0x12, FALSE);
     ClearSelectedDog();
     CloseMessageWindow();
     ResetKeepButtons();
     ShowMoneyCounter();
-    SetKeepTouchEnabled(0);
+    SetKeepTouchEnabled(FALSE);
 }
 
 void NopUpdateDogColorSelectScene(void) {}
 
 void SetupDogColorSelectSceneMain(struct DogColorSelectScene *scene) {
-    SetKeepTouchEnabled(1);
+    SetKeepTouchEnabled(TRUE);
     scene->mState = 0;
 }
 
@@ -124,7 +124,7 @@ void UpdateDogColorSelectSceneMain(struct DogColorSelectScene *scene) {
                 scene->mTouchY = keptTouchY;
                 return;
             }
-            if (console->mSubTouchEnabled == 0) {
+            if (!console->mSubTouchEnabled) {
                 return;
             }
             touchY = gTouchState.mY;
@@ -157,16 +157,16 @@ void UpdateDogColorSelectSceneMain(struct DogColorSelectScene *scene) {
             scene->mStateFrames = 0;
             scene->mState = 1;
             PlayCommonSound(3);
-            SetCellVisible(2, 0x12, 1);
-            SetCellVisible(2, (u16) (*dogIndex + 3), 0);
-            SetCellVisible(2, (u16) (*dogIndex + 6), 1);
+            SetCellVisible(2, 0x12, TRUE);
+            SetCellVisible(2, (u16) (*dogIndex + 3), FALSE);
+            SetCellVisible(2, (u16) (*dogIndex + 6), TRUE);
             SetCellOffset(2, 0x12, gDogColorSelectPressCellX[*dogIndex], 0);
             SetCellOffset(2, (u16) (*dogIndex + 9), 2, 2);
             SetCellOffset(2, (u16) ((*dogIndex << 1) + 0xc), 2, 2);
             SetCellOffset(2, (u16) ((*dogIndex << 1) + 0xd), 2, 2);
             scene->mTouchX = touchX;
             scene->mTouchY = touchY;
-            SetKeepTouchEnabled(0);
+            SetKeepTouchEnabled(FALSE);
             return;
         case 1:
             scene->mStateFrames++;
@@ -175,9 +175,9 @@ void UpdateDogColorSelectSceneMain(struct DogColorSelectScene *scene) {
             }
             scene->mStateFrames = 0;
             scene->mState = 2;
-            SetCellVisible(2, 0x12, 0);
-            SetCellVisible(2, (u16) (*dogIndex + 3), 1);
-            SetCellVisible(2, (u16) (*dogIndex + 6), 0);
+            SetCellVisible(2, 0x12, FALSE);
+            SetCellVisible(2, (u16) (*dogIndex + 3), TRUE);
+            SetCellVisible(2, (u16) (*dogIndex + 6), FALSE);
             SetCellOffset(2, (u16) (*dogIndex + 9), 0, 0);
             SetCellOffset(2, (u16) ((*dogIndex << 1) + 0xc), 0, 0);
             SetCellOffset(2, (u16) ((*dogIndex << 1) + 0xd), 0, 0);
@@ -187,7 +187,7 @@ void UpdateDogColorSelectSceneMain(struct DogColorSelectScene *scene) {
             if (scene->mStateFrames <= 0xa) {
                 return;
             }
-            RequestShopDetailScene(1);
+            RequestShopDetailScene(TRUE);
             SetSelectedDog(*dogIndex);
             return;
         case 3:
@@ -267,9 +267,9 @@ void UpdateDogColorSelectSceneLeave(void) {
         }
         ReleaseColorSelectDogs();
         ClearSelectedDog();
-        gConsole->mLeaveDone = 1;
+        gConsole->mLeaveDone = TRUE;
     } else {
-        console->mLeaveDone = 1;
+        console->mLeaveDone = TRUE;
     }
 }
 

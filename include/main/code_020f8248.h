@@ -9,7 +9,7 @@ struct LiveTestScene {
     /* 000c */ u16 mMessageId;
     /* 000e */ u16 mVariantIndex;
     /* 0010 */ s32 pad_10[1792];
-    /* 1c10 */ s32 mIsPaging;
+    /* 1c10 */ BOOL mIsPaging;
     /* 1c14 */ u16 mPageCount;
     /* 1c16 */ u16 mPageIndex;
 };

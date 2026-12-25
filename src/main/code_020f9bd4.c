@@ -12,7 +12,7 @@ void ProcessDsTrickResult(void) {
     manager = gConsole;
     script = GetScriptSceneWork(manager);
     request = &script->mTrickResultRequest;
-    if (script->mWatchTimeLimit == 0) {
+    if (!script->mWatchTimeLimit) {
         return;
     }
     text = request->mTrickText;
@@ -51,14 +51,14 @@ void RequestTitleScene(void) {
     RequestConsoleScene(0x22);
 }
 
-void SetScriptNextOpen(s32 open) {
+void SetScriptNextOpen(BOOL open) {
     s32 scene;
 
     scene = gConsole->mScene;
     if (scene != 2 && scene != 0x25) {
         return;
     }
-    if (open != 0) {
+    if (open) {
         if (gPanel->mPanelId == 0xd) {
             return;
         }

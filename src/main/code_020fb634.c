@@ -25,62 +25,62 @@ void UpdateDcPointDisplay(struct DcPointPanel *dcPoint) {
 
     notice = &dcPoint->mNotice;
     for (index1 = 0; index1 < 0xa; index1++) {
-        SetCellVisible(0, (u16) index1, 0);
+        SetCellVisible(0, (u16) index1, FALSE);
     }
     for (index2 = 0; index2 < 0xa; index2++) {
-        SetCellVisible(0, (u16) (index2 + 0xa), 0);
+        SetCellVisible(0, (u16) (index2 + 0xa), FALSE);
     }
     for (index3 = 0; index3 < 3; index3++) {
-        SetCellVisible(0, (u16) (index3 + 0x1b), 1);
+        SetCellVisible(0, (u16) (index3 + 0x1b), TRUE);
     }
     for (index4 = 0; index4 < 3; index4++) {
-        SetCellVisible(0, (u16) (index4 + 0x20), 1);
-        SetCellVisible(0, (u16) (index4 + 0x14), 0);
+        SetCellVisible(0, (u16) (index4 + 0x20), TRUE);
+        SetCellVisible(0, (u16) (index4 + 0x14), FALSE);
     }
     for (index5 = 0; index5 < 3; index5++) {
-        SetCellVisible(0, (u16) (index5 + 0x23), 1);
+        SetCellVisible(0, (u16) (index5 + 0x23), TRUE);
     }
     if (dcPoint->mDistance == 0xa) {
-        SetCellVisible(0, 0x1e, 1);
-        SetCellVisible(0, 0x1f, 0);
+        SetCellVisible(0, 0x1e, TRUE);
+        SetCellVisible(0, 0x1f, FALSE);
     } else {
-        SetCellVisible(0, 0x1e, 0);
-        SetCellVisible(0, 0x1f, 1);
+        SetCellVisible(0, 0x1e, FALSE);
+        SetCellVisible(0, 0x1f, TRUE);
     }
     if (dcPoint->mTotalPoints != 1) {
-        SetCellVisible(0, 0x26, 0);
-        SetCellVisible(0, 0x27, 1);
+        SetCellVisible(0, 0x26, FALSE);
+        SetCellVisible(0, 0x27, TRUE);
     } else {
-        SetCellVisible(0, 0x26, 1);
-        SetCellVisible(0, 0x27, 0);
+        SetCellVisible(0, 0x26, TRUE);
+        SetCellVisible(0, 0x27, FALSE);
     }
     SetNumberDisplayValue(&dcPoint->mNoticeNumber, notice->mPoints);
     kind = notice->mKind;
     if (kind == 3 || kind == 0) {
         for (index6 = 0; index6 < 2; index6++) {
-            SetCellVisible(0, (u16) (index6 + 0x17), 0);
+            SetCellVisible(0, (u16) (index6 + 0x17), FALSE);
         }
-        SetCellVisible(0, 0x1a, 0);
-        SetCellVisible(0, 0x19, 0);
+        SetCellVisible(0, 0x1a, FALSE);
+        SetCellVisible(0, 0x19, FALSE);
     } else {
         if (notice->mPoints != 1) {
-            SetCellVisible(0, 0x19, 1);
-            SetCellVisible(0, 0x1a, 0);
+            SetCellVisible(0, 0x19, TRUE);
+            SetCellVisible(0, 0x1a, FALSE);
         } else {
-            SetCellVisible(0, 0x19, 0);
-            SetCellVisible(0, 0x1a, 1);
+            SetCellVisible(0, 0x19, FALSE);
+            SetCellVisible(0, 0x1a, TRUE);
         }
     }
     noticeKind = notice->mKind;
     switch (noticeKind) {
         case 1:
-            SetCellVisible(0, 0x16, 1);
+            SetCellVisible(0, 0x16, TRUE);
             break;
         case 2:
-            SetCellVisible(0, 0x15, 1);
+            SetCellVisible(0, 0x15, TRUE);
             break;
         case 3:
-            SetCellVisible(0, 0x14, 1);
+            SetCellVisible(0, 0x14, TRUE);
             break;
     }
     timer = notice->mTimer;
@@ -91,7 +91,7 @@ void UpdateDcPointDisplay(struct DcPointPanel *dcPoint) {
         dcPoint->mDistanceNumber.mDigitCount = 3;
     } else {
         dcPoint->mDistanceNumber.mDigitCount = 2;
-        SetCellVisible(0, 0x1d, 0);
+        SetCellVisible(0, 0x1d, FALSE);
     }
     SetNumberDisplayValue(&dcPoint->mDistanceNumber, dcPoint->mDistance);
     SetNumberDisplayValue(&dcPoint->mSecondsNumber, dcPoint->mSeconds);

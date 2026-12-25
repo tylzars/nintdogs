@@ -24,9 +24,9 @@ BOOL IsKeepTrickButtonAllowed(void) {
     }
     kind = console->mMode;
     if (kind != 0 && kind != 4) {
-        return 0;
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
 struct Console *CreateConsole(s32 kind, NNSFndHeapHandle heap) {
@@ -56,10 +56,10 @@ struct Console *CreateConsole(s32 kind, NNSFndHeapHandle heap) {
         case 4:
         case 0xc:
         case 0xe:
-            console->mClockLoaded = 1;
+            console->mClockLoaded = TRUE;
             LoadClockFiles(&console->mClock3d, heap, RefreshClockDesign());
-            if (IsClockShown() != 0) {
-                if (IsClockStyleA() != 0) {
+            if (IsClockShown()) {
+                if (IsClockStyleA()) {
                     RequestPanel(6);
                 } else {
                     RequestPanel(7);
@@ -79,14 +79,14 @@ struct Console *CreateConsole(s32 kind, NNSFndHeapHandle heap) {
         case 0xb:
         default:
             RequestPanel(0);
-            console->mClockLoaded = 0;
+            console->mClockLoaded = FALSE;
             break;
     }
     InitTextBoxPool(&console->mTextBoxPool);
     if (console->mMode == 1) {
-        InitKeep(&gConsole->mKeep, 0);
+        InitKeep(&gConsole->mKeep, FALSE);
     } else {
-        InitKeep(&gConsole->mKeep, 1);
+        InitKeep(&gConsole->mKeep, TRUE);
     }
     SetDebugMonitorCallback(0xe, CountObjTextBoxTilesWrapper);
     kindForScene = console->mMode;
@@ -119,7 +119,7 @@ struct Console *CreateConsole(s32 kind, NNSFndHeapHandle heap) {
     UpdateConsoleSceneChange();
     if (console->mMode == 0xf) {
         gConsole->mLayer3CharOffset = 0x2400;
-        gConsole->mKeep.mBackButtonBlocked = 1;
+        gConsole->mKeep.mBackButtonBlocked = TRUE;
     }
     return console;
 }
@@ -146,28 +146,28 @@ void InitConsole(struct Console *console) {
     MIi_CpuClear16(*(u16 *) &b2, &console->mLayers, 0xa50);
     console->mLastTick = 0;
     console->mElapsedTime = 0;
-    console->mMainTouchEnabled = 0;
-    console->mSubTouchEnabled = 0;
-    console->mSetupEnterPending = 0;
-    console->mSetupLeavePending = 0;
-    console->mSetupMainPending = 0;
+    console->mMainTouchEnabled = FALSE;
+    console->mSubTouchEnabled = FALSE;
+    console->mSetupEnterPending = FALSE;
+    console->mSetupLeavePending = FALSE;
+    console->mSetupMainPending = FALSE;
     console->mTransferMask = -1;
     console->mTransferAddPending = 0;
     console->mTransferAddMask = -1;
     console->mTextBoxPool.mUnk_7350 = 0;
-    console->mTextBoxPool.mUnk_7354 = 0;
+    console->mTextBoxPool.mUnk_7354 = FALSE;
     console->mFadeLevel = 0;
     console->mFadePerFrame = 2;
-    console->mTouchBlocked = 0;
+    console->mTouchBlocked = FALSE;
     gConsole->mLayer1CharOffset = 0x6400;
     gConsole->mLayer3CharOffset = 0x1e400;
     gConsole->mLayer0CharOffset = 0;
     gConsole->mLayer2CharOffset = 0;
     ClearCircleWipe(&console->mTextBoxPool.mUnk_7358);
-    console->mClockLoaded = 0;
+    console->mClockLoaded = FALSE;
     state = gConsole;
     dateTime = &state->mClock;
-    dateTime->mChanged = 0;
+    dateTime->mChanged = FALSE;
     state->mClock.mNow.mDateHour.mYear = 0;
     dateTime->mNow.mDateHour.mMonth = 0;
     dateTime->mNow.mDateHour.mDay = 0;
@@ -182,7 +182,7 @@ void InitConsole(struct Console *console) {
     console->mUnk_488c = 0x8c;
     console->mCursorX = 0;
     console->mCursorY = 0;
-    console->mCursorVisible = 1;
+    console->mCursorVisible = TRUE;
     console->mMoney = GetMoney();
     ClearAllCellStates();
     ClearSubCellStates();
@@ -192,8 +192,8 @@ void InitConsole(struct Console *console) {
     console->mKeepPressDone = 0;
     console->mMainMenuChoice = 0;
     console->mMapChoice = 0;
-    console->mEnterDone = 0;
-    console->mLeaveDone = 0;
+    console->mEnterDone = FALSE;
+    console->mLeaveDone = FALSE;
     console->mActionRequested = 0;
     b4 = 0;
     MIi_CpuClear16(*(u16 *) &b4, console->mTextBuffer, 0x400);
@@ -202,7 +202,7 @@ void InitConsole(struct Console *console) {
     current->mTransferMask |= -1;
     ResetCellPriorities();
     InitPanel(&console->mPanel);
-    gConsole->mFadeEnabled = 1;
+    gConsole->mFadeEnabled = TRUE;
 }
 
 void RequestConsoleScene(s32 sceneId) {
@@ -237,8 +237,8 @@ void ChangeConsoleScene(s32 sceneId) {
     console->mKeepPressDone = 0;
     console->mMainMenuChoice = 0;
     console->mMapChoice = 0;
-    console->mEnterDone = 0;
-    console->mLeaveDone = 0;
+    console->mEnterDone = FALSE;
+    console->mLeaveDone = FALSE;
     console->mActionRequested = 0;
     b0 = 0;
     MIi_CpuClear16(*(u16 *) &b0, &gConsole->mSceneWork, 0x1c18);
@@ -249,8 +249,8 @@ void ChangeConsoleScene(s32 sceneId) {
     gConsole->mNextScene = -1;
     gConsole->mScene = sceneId;
     gConsole->mHandlers = handlers;
-    gConsole->mTouchBlocked = 0;
-    gConsole->mFadeEnabled = 1;
+    gConsole->mTouchBlocked = FALSE;
+    gConsole->mFadeEnabled = TRUE;
     LoadConsoleArchive(0x18);
     state = gConsole;
     if (state->mMode != 1) {
@@ -262,7 +262,7 @@ void ChangeConsoleScene(s32 sceneId) {
     gConsole->mLayers[0].mBgImage.mBgCntLow2 = 1;
     handlers->mInit(&gConsole->mSceneWork);
     gConsole->mState = 1;
-    gConsole->mSetupEnterPending = 1;
+    gConsole->mSetupEnterPending = TRUE;
 }
 
 void UpdateConsoleSceneChange(void) {
@@ -276,7 +276,7 @@ void UpdateConsoleSceneChange(void) {
     left = 0;
     console = gConsole;
     if (console->mState == 3) {
-        if (console->mLeaveDone != 0) {
+        if (console->mLeaveDone) {
             console->mLeaveDone = left;
             gConsole->mState = left;
             leaving = gConsole;
@@ -305,10 +305,10 @@ void UpdateConsoleSceneChange(void) {
         return;
     }
     state->mState = 3;
-    gConsole->mSetupLeavePending = 1;
-    gConsole->mLeaveDone = 0;
+    gConsole->mSetupLeavePending = TRUE;
+    gConsole->mLeaveDone = FALSE;
     current = gConsole;
-    if (current->mTextBoxPool.mUnk_7354 != 0) {
+    if (current->mTextBoxPool.mUnk_7354) {
         current->mTextBoxPool.mUnk_7358.mRequest = CIRCLE_WIPE_CAPTURE;
     }
 }
@@ -332,8 +332,8 @@ void UpdateConsoleScene(void) {
         default:
             return;
         case 1:
-            if (state->mSetupEnterPending != 0) {
-                state->mSetupEnterPending = 0;
+            if (state->mSetupEnterPending) {
+                state->mSetupEnterPending = FALSE;
                 enterStart = gConsole;
                 enterStart->mHandlers->mSetupEnter(&enterStart->mSceneWork);
             }
@@ -341,8 +341,8 @@ void UpdateConsoleScene(void) {
             enter->mHandlers->mUpdateEnter(&enter->mSceneWork);
             return;
         case 2:
-            if (state->mSetupMainPending != 0) {
-                state->mSetupMainPending = 0;
+            if (state->mSetupMainPending) {
+                state->mSetupMainPending = FALSE;
                 runStart = gConsole;
                 runStart->mHandlers->mSetupMain(&runStart->mSceneWork);
             }
@@ -350,8 +350,8 @@ void UpdateConsoleScene(void) {
             run->mHandlers->mUpdateMain(&run->mSceneWork);
             return;
         case 3:
-            if (state->mSetupLeavePending != 0) {
-                state->mSetupLeavePending = 0;
+            if (state->mSetupLeavePending) {
+                state->mSetupLeavePending = FALSE;
                 leaveStart = gConsole;
                 leaveStart->mHandlers->mSetupLeave(&leaveStart->mSceneWork);
             }
@@ -370,7 +370,7 @@ static inline void DrawConsoleLayerCells(struct Console *console, s32 layer) {
     record = &console->mLayers[layer];
     cells = record->mImages;
     oam = console->mMainOamBuffer;
-    if (cells != 0 && (layout = record->mCellLayout) != 0) {
+    if (cells != NULL && (layout = record->mCellLayout) != NULL) {
         DrawCellLayout(cells, layout, oam, console->mCellStates[layer], (&console->mLayer0CharOffset)[layer] >> 7);
     }
 }
@@ -382,8 +382,8 @@ static inline void QueueConsoleIconUploads(struct CellLayer *layers, s32 layer) 
 
     icon = layers[layer].mIcons;
     for (i = 0; i < 0x12; i++, icon++) {
-        if (icon->mTransferPending != 0) {
-            icon->mTransferPending = 0;
+        if (icon->mTransferPending) {
+            icon->mTransferPending = FALSE;
             NNS_GfdRegisterNewVramTransferTask(0x13,
                                                (charTask = 0xe, gConsole->mLayer1CharOffset) + (icon->mCharIndex << 7),
                                                icon->mChars, icon->mCharSize);

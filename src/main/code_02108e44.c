@@ -5,6 +5,6 @@
 void AdvanceAgPointClose(struct AgPointScreen *frames) {
     frames->mStateFrames++;
     if (frames->mStateFrames >= 0x10) {
-        gPanel->mCloseDone = 1;
+        gPanel->mCloseDone = TRUE;
     }
 }

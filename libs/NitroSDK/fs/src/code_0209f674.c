@@ -26,7 +26,7 @@ struct SceneHandlers gRecycleGroupSceneHandlers = {0,
 void NopUpdateRecycleGroupScene(void) {}
 
 void SetupRecycleGroupSceneMain(struct RecycleGroupScene *scene) {
-    SetKeepTouchEnabled(1);
+    SetKeepTouchEnabled(TRUE);
     scene->mStateFrames = 0;
     scene->mState = 0;
 }
@@ -60,7 +60,7 @@ void UpdateRecycleGroupSceneMain(struct RecycleGroupScene *scene) {
                 scene->mState = 2;
                 return;
             }
-            if (console->mSubTouchEnabled == 0) {
+            if (!console->mSubTouchEnabled) {
                 return;
             }
             touchY = gTouchState.mY;
@@ -106,9 +106,9 @@ void UpdateRecycleGroupSceneMain(struct RecycleGroupScene *scene) {
             scene->mTouchX = touchX;
             scene->mTouchY = touchY;
             scene->mState = 1;
-            SetCellVisible(2, scene->mPressCell, 1);
+            SetCellVisible(2, scene->mPressCell, TRUE);
             PlayCommonSound(0x17);
-            SetKeepTouchEnabled(0);
+            SetKeepTouchEnabled(FALSE);
             return;
         case 1:
             scene->mStateFrames++;
@@ -162,6 +162,6 @@ void UpdateRecycleGroupSceneLeave(void) {
 
     console = gConsole;
     if (console->mFadeLevel == 0) {
-        console->mLeaveDone = 1;
+        console->mLeaveDone = TRUE;
     }
 }

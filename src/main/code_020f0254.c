@@ -100,9 +100,9 @@ void InitItemListScene(struct ItemListScene *scene) {
     LoadConsoleSubBg(0xb, "/item_list_bg.NCLR", "/item_list_bg.NCGR", "/item_list_mask_bg.NSCR",
                      "/item_list_scroll_bg.NSCR");
     gConsole->mTextBoxPool.mUnk_7350 = 7;
-    gConsole->mTextBoxPool.mUnk_7354 = 1;
+    gConsole->mTextBoxPool.mUnk_7354 = TRUE;
     scene->mPanelScrollX = 0;
-    scene->mPanelSetupPending = 0;
+    scene->mPanelSetupPending = FALSE;
     ResetTextBoxes();
     FindOrCreateObjTextBox(0, cells, cellLayout, 6, 0);
     ClearTextBoxByKey(0, 6);
@@ -135,21 +135,21 @@ void InitItemListScene(struct ItemListScene *scene) {
         InitScrollList(&scene->mList, DrawItemListRow, &listRect, cellBases, 4, 6, 0x24, scene->mItemCount,
                        (s16) scrolls->mScrollByKind[request->mCategory]);
     }
-    SetCellVisible(2, 0xd, 0);
-    SetCellVisible(2, 0xe, 0);
-    SetCellVisible(2, 0x1b, 0);
-    SetCellVisible(2, 0x1c, 0);
-    SetCellVisible(2, 0x1d, 0);
+    SetCellVisible(2, 0xd, FALSE);
+    SetCellVisible(2, 0xe, FALSE);
+    SetCellVisible(2, 0x1b, FALSE);
+    SetCellVisible(2, 0x1c, FALSE);
+    SetCellVisible(2, 0x1d, FALSE);
     SetCellOffset(2, 6, -0xff, 0);
     SetCellOffset(2, 0x27, -0xff, 0);
     SetCellOffset(2, 0x28, -0xff, 0);
-    SetKeepTouchEnabled(0);
+    SetKeepTouchEnabled(FALSE);
 }
 
 void NopUpdateItemListScene(void) {}
 
 void SetupItemListSceneMain(struct ItemListScene *screen) {
-    SetKeepTouchEnabled(1);
+    SetKeepTouchEnabled(TRUE);
     screen->mStateFrames = 0;
     screen->mState = 0;
 }
@@ -158,7 +158,7 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
     s32 state;
     s32 *kind;
     struct ItemScrollTable *scrolls;
-    s32 busy;
+    BOOL busy;
     s32 boxState;
     struct Console *console;
     s32 rect;
@@ -180,16 +180,16 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
     scrolls = &scene->mSavedScroll;
     switch (state) {
         case 0:
-            busy = 1;
+            busy = TRUE;
             boxState = gMessageWindow->mState;
             if (boxState != 1 && boxState != 8) {
-                busy = 0;
+                busy = FALSE;
             }
-            if (busy != 0) {
-                SetKeepTouchEnabled(0);
+            if (busy) {
+                SetKeepTouchEnabled(FALSE);
                 return;
             }
-            SetKeepTouchEnabled(1);
+            SetKeepTouchEnabled(TRUE);
             UpdateScrollList(&scene->mList);
             console = gConsole;
             if (console->mKeepPress == 1) {
@@ -199,7 +199,7 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
                 scene->mState = 3;
                 return;
             }
-            if (console->mSubTouchEnabled == 0) {
+            if (!console->mSubTouchEnabled) {
                 return;
             }
             rect = FindRectAtPoint(2, gTouchState.mX, gTouchState.mY);
@@ -244,11 +244,11 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
                 item = &scene->mItems[scene->mTouchedItemIndex];
                 PlayItemPickSound(item->mKind, item->mId);
                 SetCellOffset(2, 0x1d, 0, (s16) (scene->mTouchedRow * 0x24));
-                SetCellVisible(2, 0x1d, 1);
+                SetCellVisible(2, 0x1d, TRUE);
                 SetCellImage(2, rowSlot + 7, GetCellImage(2, 0xd));
                 scrolls->mScrollByKind[*kind] = scene->mList.mScroll;
                 scene->mState = 1;
-                SetKeepTouchEnabled(0);
+                SetKeepTouchEnabled(FALSE);
                 return;
             }
             detailRow = scene->mTouchedDetailRow;
@@ -264,7 +264,7 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
             SetCellImage(2, detailSlot + 0x15, GetCellImage(2, 0x1b));
             scrolls->mScrollByKind[*kind] = scene->mList.mScroll;
             scene->mState = 1;
-            SetKeepTouchEnabled(0);
+            SetKeepTouchEnabled(FALSE);
             return;
         case 1:
             scene->mStateFrames += 1u;
@@ -275,7 +275,7 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
                 openItem = &scene->mItems[scene->mTouchedItemIndex];
                 scene->mStateFrames = 0;
                 scene->mState = -1;
-                SetCellVisible(2, 0x1d, 0);
+                SetCellVisible(2, 0x1d, FALSE);
                 SetPickedItem(openItem->mKind, openItem->mId);
                 gConsole->mActionRequested = 2;
                 return;
@@ -304,7 +304,7 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
             LoadCellImage(scene->mIconArchiveId, 2, 0x28, detailItem->mIconName, 7);
             scene->mStateFrames = 0;
             scene->mState = 4;
-            SetKeepTouchEnabled(0);
+            SetKeepTouchEnabled(FALSE);
             return;
         case 3:
             if (gConsole->mKeepPressDone != 1) {
@@ -322,13 +322,13 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
             }
             scene->mPanelScrollX = 0;
             scene->mState = 5;
-            SetKeepTouchEnabled(1);
+            SetKeepTouchEnabled(TRUE);
             return;
         case 5:
             if (gConsole->mKeepPressDone != 1) {
                 return;
             }
-            SetKeepTouchEnabled(0);
+            SetKeepTouchEnabled(FALSE);
             scene->mState = 6;
             return;
         case 6:
@@ -342,7 +342,7 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
             }
             return;
         case 7:
-            SetKeepTouchEnabled(1);
+            SetKeepTouchEnabled(TRUE);
             scene->mState = 0;
             return;
         default:
@@ -361,10 +361,10 @@ void ItemListSceneBeforeTransfer(struct ItemListScene *scene) {
         offsetY = 0;
     }
     reg_G2S_DB_BG2OFS = 0x1ff0000 & (offsetY << 0x10);
-    if (scene->mPanelSetupPending != 0) {
+    if (scene->mPanelSetupPending) {
         reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x704;
         reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
-        scene->mPanelSetupPending = 0;
+        scene->mPanelSetupPending = FALSE;
     }
     reg_G2S_DB_BG3OFS = -scene->mPanelScrollX & 0x1ff;
     state = scene->mState;
@@ -385,9 +385,9 @@ void ItemListSceneBeforeTransfer(struct ItemListScene *scene) {
 }
 
 void ItemListSceneAfterTransfer(struct ItemListScene *scene) {
-    s32 visible;
+    BOOL visible;
 
-    visible = 0;
+    visible = FALSE;
     if (gConsole->mState != 2) {
         return;
     }
@@ -395,7 +395,7 @@ void ItemListSceneAfterTransfer(struct ItemListScene *scene) {
         case 4:
         case 5:
         case 6:
-            visible = 1;
+            visible = TRUE;
             break;
     }
     SetConsolePlanesVisible(2, 8, visible);
@@ -409,7 +409,7 @@ void SetupItemListSceneEnter(struct ItemListScene *scene) {
 }
 
 void UpdateItemListSceneEnter(struct ItemListScene *scene) {
-    if (gConsole->mPrevScene == 0xb && IsCircleWipeDone() == 0) {
+    if (gConsole->mPrevScene == 0xb && !IsCircleWipeDone()) {
         return;
     }
     FinishConsoleSceneEnter();
@@ -417,7 +417,7 @@ void UpdateItemListSceneEnter(struct ItemListScene *scene) {
     LoadConsoleSubScreenMap(0xb, "/item_detail_bg.NSCR", 3);
     QueueSubBgScreenTransfer(3, gConsole->mLayers[2].mBgImage.mScreenMaps[3], 0, 0x800);
     scene->mPanelScrollX = -0xff;
-    scene->mPanelSetupPending = 1;
+    scene->mPanelSetupPending = TRUE;
     scene->mDetailTextBox =
         CreateBgTextBox(0, 3, gConsole->mLayers[2].mBgImage.mScreenMaps[3], 5, 0xa, 0x16, 8, 0xe0, 0, 0xe0);
 }
@@ -433,9 +433,9 @@ void UpdateItemListSceneLeave(void) {
     console = gConsole;
     if (console->mNextScene == 0xb) {
         if (console->mFadeLevel == 0) {
-            console->mLeaveDone = 1;
+            console->mLeaveDone = TRUE;
         }
     } else {
-        console->mLeaveDone = 1;
+        console->mLeaveDone = TRUE;
     }
 }

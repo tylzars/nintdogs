@@ -144,8 +144,8 @@ void PlayRecordFromArm(struct ItemObject *item) {
                     dragged = -dragged;
                 }
                 if (dragged < 0x71c) {
-                    if (player->mUseSeqSound != 0) {
-                        if (player->mIsSoundPaused == 0) {
+                    if (player->mUseSeqSound) {
+                        if (!player->mIsSoundPaused) {
                             return;
                         }
                         PauseRecordSound(0);
@@ -156,21 +156,21 @@ void PlayRecordFromArm(struct ItemObject *item) {
                     return;
                 }
             }
-            if (player->mUseSeqSound != 0) {
+            if (player->mUseSeqSound) {
                 StartRecordSoundAt(item->mStatus.mKind, (s16) soundPos);
                 return;
             }
             StartVoiceRecording((s16) soundPos);
             return;
         }
-        if (player->mUseSeqSound != 0) {
+        if (player->mUseSeqSound) {
             StopRecordSoundNow();
             return;
         }
         StopVoiceRecording();
         return;
     }
-    if (player->mUseSeqSound != 0) {
+    if (player->mUseSeqSound) {
         StopRecordSoundNow();
         return;
     }
@@ -182,7 +182,7 @@ void OpenRecordPlayer(struct ItemObject *item) {
     struct RecordPlayer *player;
     s32 dataSize;
 
-    if (Is2DItemScene() == 0) {
+    if (!Is2DItemScene()) {
         return;
     }
     player = item->mWork;

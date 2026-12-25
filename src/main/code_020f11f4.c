@@ -41,7 +41,7 @@ void NopUpdateInfoScene(void) {}
 void NopSetupInfoSceneMain(void) {}
 
 void UpdateInfoSceneMain(void) {
-    if (gConsole->mSubTouchEnabled == 0) {
+    if (!gConsole->mSubTouchEnabled) {
         return;
     }
     if ((gTouchState.mFlags & 2) == 0) {

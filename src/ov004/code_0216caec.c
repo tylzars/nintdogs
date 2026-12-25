@@ -152,7 +152,7 @@ void UpdateLead(struct LeadObject *lead) {
     if (lead->mFreeEndPos.y < 0x333) {
         lead->mFreeEndPos.y = 0x333;
     }
-    if (lead->mIsSecondLead != 0) {
+    if (lead->mIsSecondLead) {
         GetDogScale(dog);
     }
     VEC_Subtract(&collarPos, &lead->mFreeEndPos, &lead->mFrontAxis);

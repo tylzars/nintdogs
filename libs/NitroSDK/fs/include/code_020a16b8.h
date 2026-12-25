@@ -11,7 +11,7 @@ struct DogHotelTopScene {
     /* 0000 */ s32 mFadeFrames;
     /* 0004 */ s32 mStateFrames;
     /* 0008 */ s32 mSlideX;
-    /* 000c */ s32 mIsRefused;
+    /* 000c */ BOOL mIsRefused;
     /* 0010 */ s32 mState;
     /* 0014 */ u8 pad_0014[0x1c04];
     /* 1c18 */ s16 mTouchX;

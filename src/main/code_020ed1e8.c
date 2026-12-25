@@ -46,7 +46,7 @@ struct SceneHandlers gIdleSceneHandlers = {0,
 void NopInitDefaultScene(void) {}
 
 void Init2DItemScene(void) {
-    gConsole->mKeep.mOtherButtonsHidden = 0;
+    gConsole->mKeep.mOtherButtonsHidden = FALSE;
 }
 
 void NopSetupDefaultSceneMain(void) {}
@@ -63,12 +63,12 @@ void NopSetupDefaultSceneEnter(void) {}
 
 void UpdateDefaultSceneEnter(void) {
     gConsole->mState = 0x2;
-    gConsole->mSetupMainPending = 1;
-    gConsole->mEnterDone = 1;
+    gConsole->mSetupMainPending = TRUE;
+    gConsole->mEnterDone = TRUE;
 }
 
 void NopSetupDefaultSceneLeave(void) {}
 
 void UpdateDefaultSceneLeave(void) {
-    gConsole->mLeaveDone = 1;
+    gConsole->mLeaveDone = TRUE;
 }

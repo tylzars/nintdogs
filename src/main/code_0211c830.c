@@ -18,7 +18,7 @@ const s32 gRoadSceneryExitX[3] = {0xa0000, 0xc8000, 0};
 char *gRoadModelNames[3][8] = {{"RD_S_a", "RD_S_b", "RD_S_c", "RD_S_d", "RD_S_e", NULL, NULL, NULL},
                                {"RD_M_a", "RD_M_b", "RD_M_c", "RD_M_d", "RD_M_e", NULL, NULL, NULL},
                                {"RD_L_a", "RD_L_b", "RD_L_c", "RD_L_d", "RD_L_e", "RD_L_f", "RD_L_g", "RD_L_h"}};
-const u8 gRoadHasDayNightModels[8] = {1, 0, 0, 1, 1, 1, 1, 1};
+const u8 gRoadHasDayNightModels[8] = {TRUE, FALSE, FALSE, TRUE, TRUE, TRUE, TRUE, TRUE};
 const u8 gRoadHasMaterialAnim[3][8] = {{0, 1, 1, 0, 0, 0, 0, 0}, {1, 1, 1, 1, 1, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}};
 const struct RoadCopyCounts gRoadCopyCounts = {{5, 3}, 1};
 const struct RoadAreaModels gRoadAreaModels[8] = {
@@ -43,7 +43,7 @@ s32 LoadRoad(void *heap, s32 area) {
     long row;
     long model;
     long slotIndex;
-    s32 wanted;
+    BOOL wanted;
     struct MatAnim *roadAnim;
     struct MatAnim *materialAnim;
     char path[64];
@@ -55,18 +55,18 @@ s32 LoadRoad(void *heap, s32 area) {
     vrModel = FindOrAddModelRes(heap, LoadNsbmdFile(heap, "/Field/RD_road_vr.nsbmd"));
     for (row = 2; row >= 0; row--) {
         for (model = 0; model < 8; model++) {
-            wanted = 0;
+            wanted = FALSE;
             if (area == ROAD_AREA_ALL) {
-                wanted = 1;
+                wanted = TRUE;
             } else {
                 for (slotIndex = 0; slotIndex < 8; slotIndex++) {
                     if (model == gRoadAreaModels[area].mSceneryModelIds[row][slotIndex]) {
-                        wanted = 1;
+                        wanted = TRUE;
                     }
                 }
             }
-            if (wanted != 0 && gRoadModelNames[row][model] != NULL) {
-                if (row == 2 && gRoadHasDayNightModels[model] != 0) {
+            if (wanted && gRoadModelNames[row][model] != NULL) {
+                if (row == 2 && gRoadHasDayNightModels[model]) {
                     if (ComputeTimeOfDay(1) == 1) {
                         snprintf(path, 0x40, "/Field/%s1.nsbmd", gRoadModelNames[row][model]);
                     } else {
@@ -136,21 +136,21 @@ s32 LoadRoad(void *heap, s32 area) {
     }
     if (area == ROAD_AREA_ALL) {
         SetupRoadArea(0);
-        gRoad->mScrolls = 1;
+        gRoad->mScrolls = TRUE;
     } else {
         SetupRoadArea(area);
-        gRoad->mScrolls = 0;
+        gRoad->mScrolls = FALSE;
     }
     gRoad->mScrollSpeed = 0;
     gRoad->mRoadObject->mNsbtaAnims->mPlayMode.mSpeed = gRoad->mScrollSpeed;
-    gRoad->mCounting = 1;
+    gRoad->mCounting = TRUE;
     gRoad->mEffectEmitter = NULL;
     gRoad->mEmitter49 = NULL;
     gRoad->mEmitter53 = NULL;
     gRoad->mEmitter54 = NULL;
     gRoad->mLateEmitter = NULL;
     gRoad->mTouchDelayTimer = 0;
-    gRoad->mEffectTouched = 1;
+    gRoad->mEffectTouched = TRUE;
     gRoad->mLateEmitterTimer = 0;
     return 0;
 }
@@ -413,7 +413,7 @@ void UpdateRoadEffect(void) {
         followEmitter->mPosition.x = followRoad->mEffectPos.x + followEmitter->mResource->mHeader->mPositionOffset.x;
     }
     leftRoad = gRoad;
-    if (leftRoad->mEffectPos.x < -0x1e000 && leftRoad->mEffectTouched == 0) {
+    if (leftRoad->mEffectPos.x < -0x1e000 && !leftRoad->mEffectTouched) {
         SPLManager_DeleteEmitter(particles, leftRoad->mEffectEmitter);
         gRoad->mEffectEmitter = NULL;
         second = gRoad->mEmitter49;
@@ -438,14 +438,14 @@ void UpdateRoadEffect(void) {
         }
         return;
     }
-    if (leftRoad->mTouchDelayTimer == 0 && leftRoad->mEffectTouched == 0) {
+    if (leftRoad->mTouchDelayTimer == 0 && !leftRoad->mEffectTouched) {
         for (touchIndex = 0; touchIndex < 1; touchIndex++) {
             touch = GetFieldControl(touchIndex);
             if (touch != NULL) {
                 touchIndex = 1;
             }
         }
-        if (IsTouchPressedNear(touch, &gRoad->mEffectPos, 0x1000) != 0) {
+        if (IsTouchPressedNear(touch, &gRoad->mEffectPos, 0x1000)) {
             SPLManager_DeleteEmitter(GetRoadParticleSystem(), gRoad->mEffectEmitter);
             gRoad->mEffectPos.y = 0;
             gRoad->mEffectEmitter = SPLManager_CreateEmitter(particles, 0x30, &gRoad->mEffectPos);
@@ -464,7 +464,7 @@ void UpdateRoadEffect(void) {
             }
             RemoveUntouchedRoadEffect();
             PlayAreaSound(4);
-            gRoad->mEffectTouched = 1;
+            gRoad->mEffectTouched = TRUE;
         }
     } else {
         leftRoad->mTouchDelayTimer--;
@@ -486,10 +486,10 @@ void UpdateRoad(void) {
     struct Road *road;
 
     road = gRoad;
-    if (road->mScrolls == 0) {
+    if (!road->mScrolls) {
         return;
     }
-    if (road->mCounting != 0) {
+    if (road->mCounting) {
         road->mDistance += road->mScrollSpeed;
     }
     UpdateRoadScenery();
@@ -618,14 +618,14 @@ s32 UpdateRoadStepProgress(void) {
 
 void StopRoadProgress(void) {
     gRoad->mDistance = 0;
-    gRoad->mCounting = 0;
+    gRoad->mCounting = FALSE;
 }
 
 struct Road *StartRoadProgress(void) {
     struct Road *road;
 
     road = gRoad;
-    road->mCounting = 1;
+    road->mCounting = TRUE;
     return road;
 }
 
@@ -688,7 +688,7 @@ void CreateRoadEffect(Vec3 *position, s32 angle) {
         gRoad->mEffectPos.y = 0x19a;
         gRoad->mParticleScale = emitterAngle;
         gRoad->mTouchDelayTimer = 0x28;
-        gRoad->mEffectTouched = 0;
+        gRoad->mEffectTouched = FALSE;
     }
     gRoad->mLateEmitterTimer = 0x1e;
     AddUntouchedRoadEffect();

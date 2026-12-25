@@ -139,26 +139,26 @@ s32 GetDogSelectRefusal(s32 dogSlot) {
     }
     switch (purpose) {
         case 6:
-            if (IsDogSettledIn(save) == 0) {
+            if (!IsDogSettledIn(save)) {
                 refusal = 0;
             } else {
                 walkClock = gClockAndTouch;
-                if (IsDogRestedForWalk(save, &walkClock->mDate, &walkClock->mTime) == 0) {
+                if (!IsDogRestedForWalk(save, &walkClock->mDate, &walkClock->mTime)) {
                     refusal = 1;
                 }
             }
             break;
         case 7:
-            if (IsDogSettledIn(save) == 0) {
+            if (!IsDogSettledIn(save)) {
                 refusal = 0;
             }
             break;
         case 1:
-            if (IsDogSettledIn(save) == 0) {
+            if (!IsDogSettledIn(save)) {
                 refusal = 0;
             } else {
                 discClock = gClockAndTouch;
-                if (IsContestLimitReached(save, &discClock->mDate, &discClock->mTime) != 0) {
+                if (IsContestLimitReached(save, &discClock->mDate, &discClock->mTime)) {
                     refusal = 2;
                 } else if (GetDogStat(dog, 3) == 0x2710) {
                     refusal = 4;
@@ -170,11 +170,11 @@ s32 GetDogSelectRefusal(s32 dogSlot) {
             }
             break;
         case 3:
-            if (IsDogSettledIn(save) == 0) {
+            if (!IsDogSettledIn(save)) {
                 refusal = 0;
             } else {
                 showClock = gClockAndTouch;
-                if (IsContestLimitReached(save, &showClock->mDate, &showClock->mTime) != 0) {
+                if (IsContestLimitReached(save, &showClock->mDate, &showClock->mTime)) {
                     refusal = 2;
                 } else if (GetDogStat(dog, 3) == 0x2710) {
                     refusal = 4;
@@ -186,11 +186,11 @@ s32 GetDogSelectRefusal(s32 dogSlot) {
             }
             break;
         case 2:
-            if (IsDogSettledIn(save) == 0) {
+            if (!IsDogSettledIn(save)) {
                 refusal = 0;
             } else {
                 agilityClock = gClockAndTouch;
-                if (IsContestLimitReached(save, &agilityClock->mDate, &agilityClock->mTime) != 0) {
+                if (IsContestLimitReached(save, &agilityClock->mDate, &agilityClock->mTime)) {
                     refusal = 2;
                 } else if (save->mAgilityClass <= 0) {
                     refusal = 3;
@@ -205,7 +205,7 @@ s32 GetDogSelectRefusal(s32 dogSlot) {
             break;
         case 4:
         case 5:
-            if (IsDogSettledIn(save) == 0) {
+            if (!IsDogSettledIn(save)) {
                 refusal = 0;
             }
             break;
@@ -242,16 +242,16 @@ void UpdateDogSelectPrompt(struct FieldControl *field) {
             if (refusal != -1) {
                 message = &gDogSelectRefusalMessages[refusal];
                 field->mRunStep = 1;
-                OpenMessageWindow(0, message->mMessageId, message->mVariant, GetPickedDogNameInsert, 0);
+                OpenMessageWindow(0, message->mMessageId, message->mVariant, GetPickedDogNameInsert, FALSE);
             } else {
                 field->mRunStep = 2;
                 OpenMessageWindow(0, 0x44d, GetDogSelectMessageVariant(gFieldWork->mModeWork), GetPickedDogNameInsert,
-                                  0);
+                                  FALSE);
             }
             SetSelectedDog(GetPickedDogIndex());
             return;
         case 1:
-            if (gMessageWindow->mIsClosed == 0) {
+            if (!gMessageWindow->mIsClosed) {
                 return;
             }
             dogCount = 0;
@@ -272,7 +272,7 @@ void UpdateDogSelectPrompt(struct FieldControl *field) {
             return;
         case 2:
             window = gMessageWindow;
-            if (window->mIsClosed == 0) {
+            if (!window->mIsClosed) {
                 return;
             }
             choice = window->mChoice;
@@ -318,7 +318,7 @@ void UpdateDogSelectState(struct FieldControl *field) {
             UpdateDogSelectPrompt(field);
             return;
         case 4:
-            if (IsFieldLeaveDone(field) == 0) {
+            if (!IsFieldLeaveDone(field)) {
                 return;
             }
             EnterNextFieldState(field);
@@ -342,7 +342,7 @@ void SetDogSelectTaskResult(struct FieldModeWork *task) {
         return;
     }
     task->mState = 1;
-    task->mDone = 1;
+    task->mDone = TRUE;
     args = task->mArgs;
     if (!args) {
         return;
@@ -445,37 +445,37 @@ void ApplyFieldExitRequest(struct FieldModeWork *task) {
     switch (request) {
         case 1:
             task->mState = 1;
-            task->mDone = 1;
+            task->mDone = TRUE;
             task->mNextActivity = 2;
             break;
         case 7:
             task->mState = 1;
-            task->mDone = 1;
+            task->mDone = TRUE;
             task->mNextActivity = 9;
             break;
         case 3:
             task->mState = 1;
-            task->mDone = 1;
+            task->mDone = TRUE;
             task->mNextActivity = 5;
             break;
         case 4:
             task->mState = 1;
-            task->mDone = 1;
+            task->mDone = TRUE;
             task->mNextActivity = 6;
             break;
         case 5:
             task->mState = 1;
-            task->mDone = 1;
+            task->mDone = TRUE;
             task->mNextActivity = 7;
             break;
         case 6:
             task->mState = 1;
-            task->mDone = 1;
+            task->mDone = TRUE;
             task->mNextActivity = 8;
             break;
         case 8:
             task->mState = 1;
-            task->mDone = 1;
+            task->mDone = TRUE;
             task->mNextActivity = 0xa;
             args = task->mArgs;
             if (args) {
@@ -484,7 +484,7 @@ void ApplyFieldExitRequest(struct FieldModeWork *task) {
             break;
         case 9:
             task->mState = 1;
-            task->mDone = 1;
+            task->mDone = TRUE;
             task->mNextActivity = 0xb;
             secondArgs = task->mArgs;
             if (secondArgs) {
@@ -493,7 +493,7 @@ void ApplyFieldExitRequest(struct FieldModeWork *task) {
             break;
         case 0x14:
             task->mState = 1;
-            task->mDone = 1;
+            task->mDone = TRUE;
             task->mNextActivity = 0x18;
             thirdArgs = task->mArgs;
             if (thirdArgs) {
@@ -502,37 +502,37 @@ void ApplyFieldExitRequest(struct FieldModeWork *task) {
             break;
         case 0xa:
             task->mState = 1;
-            task->mDone = 1;
+            task->mDone = TRUE;
             task->mNextActivity = 0xd;
             break;
         case 0xc:
             task->mState = 1;
-            task->mDone = 1;
+            task->mDone = TRUE;
             task->mNextActivity = 0xf;
             break;
         case 0xd:
             task->mState = 1;
-            task->mDone = 1;
+            task->mDone = TRUE;
             task->mNextActivity = 0x10;
             break;
         case 0xe:
             task->mState = 1;
-            task->mDone = 1;
+            task->mDone = TRUE;
             task->mNextActivity = 0x11;
             break;
         case 0x10:
             task->mState = 1;
-            task->mDone = 1;
+            task->mDone = TRUE;
             task->mNextActivity = 0x13;
             break;
         case 0x11:
             task->mState = 1;
-            task->mDone = 1;
+            task->mDone = TRUE;
             task->mNextActivity = 0x14;
             break;
         case 0x13:
             task->mState = 1;
-            task->mDone = 1;
+            task->mDone = TRUE;
             task->mNextActivity = 0x16;
             lastArgs = task->mArgs;
             if (!lastArgs) {
@@ -544,7 +544,7 @@ void ApplyFieldExitRequest(struct FieldModeWork *task) {
             break;
         case 2:
             task->mState = 1;
-            task->mDone = 1;
+            task->mDone = TRUE;
             break;
         default:
             break;

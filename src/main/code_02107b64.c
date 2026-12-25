@@ -46,14 +46,14 @@ void AdvanceSlide(struct CellSlide *slide, s32 x, s32 y) {
     }
 }
 
-void UpdateSlide(struct CellSlide *slide, s32 eased) {
+void UpdateSlide(struct CellSlide *slide, BOOL eased) {
     s32 frame;
     u32 frameCount;
 
     if (!slide->mState) {
         return;
     }
-    if (eased != 0) {
+    if (eased) {
         frameCount = slide->mFrameCount;
         frame = (u16) ((frameCount >> 1) *
                            (SIN_OF_ANGLE((u16) ((slide->mFrameIndex << 15) / frameCount + 0xc000)) + 0x1000) >>
@@ -64,8 +64,8 @@ void UpdateSlide(struct CellSlide *slide, s32 eased) {
     AdvanceSlideAtFrame(slide, frame);
 }
 
-void InitButton(struct TouchButton *button, s32 layer, s32 cell, s32 changesPalette, u16 palette, u16 pressedPalette,
-                s32 moves, s16 moveX, s16 moveY, s16 pressFrames, s16 releaseFrames) {
+void InitButton(struct TouchButton *button, s32 layer, s32 cell, BOOL changesPalette, u16 palette, u16 pressedPalette,
+                BOOL moves, s16 moveX, s16 moveY, s16 pressFrames, s16 releaseFrames) {
     button->mLayer = layer;
     button->mCell = cell;
     button->mChangesPalette = changesPalette;
@@ -80,19 +80,19 @@ void InitButton(struct TouchButton *button, s32 layer, s32 cell, s32 changesPale
     button->mTimer = 0;
     button->mTouchX = 0;
     button->mTouchY = 0;
-    button->mPressCallback = 0;
-    button->mReleaseCallback = 0;
-    button->mDoneCallback = 0;
-    button->mHideCallback = 0;
-    button->mShowCallback = 0;
+    button->mPressCallback = NULL;
+    button->mReleaseCallback = NULL;
+    button->mDoneCallback = NULL;
+    button->mHideCallback = NULL;
+    button->mShowCallback = NULL;
 }
 
 BOOL PressButton(struct TouchButton *button, s16 x, s16 y) {
-    s32 pressed;
+    BOOL pressed;
     s32 cell;
     void (*callback)();
 
-    pressed = 0;
+    pressed = FALSE;
     if (button->mState == BUTTON_STATE_IDLE) {
         button->mState = BUTTON_STATE_PRESSED;
         button->mTimer = button->mPressFrameCount;
@@ -100,16 +100,16 @@ BOOL PressButton(struct TouchButton *button, s16 x, s16 y) {
         button->mTouchY = y;
         cell = button->mCell;
         if (cell != 0xffff) {
-            if (button->mChangesPalette != 0) {
+            if (button->mChangesPalette) {
                 SetCellPalette(button->mLayer, cell, button->mPressedPalette);
             }
-            if (button->mMoves != 0) {
+            if (button->mMoves) {
                 SetCellOffset(button->mLayer, button->mCell, button->mMoveX, button->mMoveY);
             }
         }
         callback = button->mPressCallback;
-        pressed = 1;
-        if (callback != 0) {
+        pressed = TRUE;
+        if (callback != NULL) {
             callback(button);
         }
     }
@@ -134,15 +134,15 @@ BOOL UpdateButton(struct TouchButton *button) {
                     button->mTimer = button->mReleaseFrameCount;
                     cell = button->mCell;
                     if (cell != 0xffff) {
-                        if (button->mChangesPalette != 0) {
+                        if (button->mChangesPalette) {
                             SetCellPalette(button->mLayer, cell, button->mPalette);
                         }
-                        if (button->mMoves != 0) {
+                        if (button->mMoves) {
                             SetCellOffset(button->mLayer, button->mCell, 0, 0);
                         }
                     }
                     onRelease = button->mReleaseCallback;
-                    if (onRelease != 0) {
+                    if (onRelease != NULL) {
                         onRelease(button);
                     }
                 }
@@ -153,7 +153,7 @@ BOOL UpdateButton(struct TouchButton *button) {
                     button->mState = BUTTON_STATE_DONE;
                     onDone = button->mDoneCallback;
                     done = 1;
-                    if (onDone != 0) {
+                    if (onDone != NULL) {
                         onDone(button);
                     }
                 }
@@ -179,15 +179,15 @@ void ResetButton(struct TouchButton *button) {
     } else {
         cell = button->mCell;
         if (cell != 0xffff) {
-            if (button->mChangesPalette != 0) {
+            if (button->mChangesPalette) {
                 SetCellPalette(button->mLayer, cell, button->mPalette);
             }
-            if (button->mMoves != 0) {
+            if (button->mMoves) {
                 SetCellOffset(button->mLayer, button->mCell, 0, 0);
             }
         }
         onRelease = button->mReleaseCallback;
-        if (onRelease != 0) {
+        if (onRelease != NULL) {
             onRelease(button);
         }
         button->mState = BUTTON_STATE_IDLE;
@@ -205,7 +205,7 @@ void HideButton(struct TouchButton *button) {
     if (button->mState != BUTTON_STATE_HIDDEN) {
         button->mState = BUTTON_STATE_HIDDEN;
         onHide = button->mHideCallback;
-        if (onHide != 0) {
+        if (onHide != NULL) {
             onHide(button);
         }
     }
@@ -213,20 +213,20 @@ void HideButton(struct TouchButton *button) {
     if (cell == 0xffff) {
         return;
     }
-    SetCellVisible(button->mLayer, cell, 0);
+    SetCellVisible(button->mLayer, cell, FALSE);
 }
 
-void SetButtonVisible(struct TouchButton *button, s32 visible) {
+void SetButtonVisible(struct TouchButton *button, BOOL visible) {
     void (*onHide)();
     s32 hiddenCell;
     void (*onShow)();
     s32 shownCell;
 
-    if (visible != 0) {
+    if (visible) {
         if (button->mState == BUTTON_STATE_HIDDEN) {
             button->mState = BUTTON_STATE_IDLE;
             onShow = button->mShowCallback;
-            if (onShow != 0) {
+            if (onShow != NULL) {
                 onShow(button);
             }
         }
@@ -234,12 +234,12 @@ void SetButtonVisible(struct TouchButton *button, s32 visible) {
         if (shownCell == 0xffff) {
             return;
         }
-        SetCellVisible(button->mLayer, shownCell, 1);
+        SetCellVisible(button->mLayer, shownCell, TRUE);
     } else {
         if (button->mState != BUTTON_STATE_HIDDEN) {
             button->mState = BUTTON_STATE_HIDDEN;
             onHide = button->mHideCallback;
-            if (onHide != 0) {
+            if (onHide != NULL) {
                 onHide(button);
             }
         }
@@ -247,6 +247,6 @@ void SetButtonVisible(struct TouchButton *button, s32 visible) {
         if (hiddenCell == 0xffff) {
             return;
         }
-        SetCellVisible(button->mLayer, hiddenCell, 0);
+        SetCellVisible(button->mLayer, hiddenCell, FALSE);
     }
 }

@@ -137,7 +137,7 @@ static inline void WriteFriendRecord(struct FriendProfile *record, struct Friend
     }
 }
 
-static inline s32 IsFriendRecordUsed(struct FriendProfile *record) {
+static inline BOOL IsFriendRecordUsed(struct FriendProfile *record) {
     BOOL used;
 
     used = TRUE;
@@ -164,14 +164,14 @@ void AddFriendRecord(struct FriendProfile *profile) {
     oldestTime.mHighWord = 0;
     for (i = 0; i < 0x32; i++) {
         record = &data->mRecords[i];
-        if (IsFriendRecordUsed(record) != 0) {
+        if (IsFriendRecordUsed(record)) {
             if (profile->mProfile.mProfileId.mFirstWord == record->mProfile.mProfileId.mFirstWord &&
                 profile->mProfile.mProfileId.mSecondWord == record->mProfile.mProfileId.mSecondWord) {
                 sameIndex = i;
                 break;
             }
             if ((oldestTime.mLowWord == 0 && oldestTime.mHighWord == 0) ||
-                IsDateTimeBefore(&record->mLastMetDateTime, &oldestTime) != 0) {
+                IsDateTimeBefore(&record->mLastMetDateTime, &oldestTime)) {
                 oldestIndex = i;
                 oldestTime = record->mLastMetDateTime;
             }

@@ -28,8 +28,8 @@ struct AgiMap {
     /* 174 */ struct NNSG2dCharacterData *mBgChars;
     /* 178 */ NNSG2dPaletteData *mBgPalette;
     /* 17c */ struct ScreenMapData *mBgScreenMap;
-    /* 180 */ s32 mGraphicsEnabled;
-    /* 184 */ s32 mVisible;
+    /* 180 */ BOOL mGraphicsEnabled;
+    /* 184 */ BOOL mVisible;
 };
 
 extern const u8 data_ov006_02163d5c[][8];

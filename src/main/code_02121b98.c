@@ -24,13 +24,13 @@ void UpdateDogInfoSceneMain(struct DogInfoScene *scene) {
     state = scene->mState;
     switch (state) {
         case 0:
-            SetKeepTouchEnabled(1);
+            SetKeepTouchEnabled(TRUE);
             console = gConsole;
             if (console->mKeepPress == 1) {
                 scene->mNextState = 2;
                 return;
             }
-            if (console->mSubTouchEnabled == 0) {
+            if (!console->mSubTouchEnabled) {
                 return;
             }
             touchY = gTouchState.mY;
@@ -40,18 +40,18 @@ void UpdateDogInfoSceneMain(struct DogInfoScene *scene) {
                 return;
             }
             if (rectId == 0) {
-                InitButton(&scene->mButton, 2, 0, 1, 0, 1, 0, 0, 0, 0xa, 0);
+                InitButton(&scene->mButton, 2, 0, TRUE, 0, 1, FALSE, 0, 0, 0xa, 0);
                 PressButton(&scene->mButton, touchX, touchY);
                 scene->mChoice = 0;
                 scene->mNextState = 1;
-                SetKeepTouchEnabled(0);
+                SetKeepTouchEnabled(FALSE);
                 PlayCommonSound(0x2a);
             } else if (rectId == 1) {
-                InitButton(&scene->mButton, 2, 1, 1, 0, 1, 0, 0, 0, 0xa, 0xa);
+                InitButton(&scene->mButton, 2, 1, TRUE, 0, 1, FALSE, 0, 0, 0xa, 0xa);
                 PressButton(&scene->mButton, touchX, touchY);
                 scene->mChoice = 1;
                 scene->mNextState = 1;
-                SetKeepTouchEnabled(0);
+                SetKeepTouchEnabled(FALSE);
                 PlayCommonSound(0x2a);
             }
             return;
@@ -71,7 +71,7 @@ void UpdateDogInfoSceneMain(struct DogInfoScene *scene) {
             StartSubFadeToFadedPositive(0x14);
             return;
         case 3:
-            if (IsSubBrightnessFadeFaded() == 0) {
+            if (!IsSubBrightnessFadeFaded()) {
                 return;
             }
             *request = scene->mChoice;

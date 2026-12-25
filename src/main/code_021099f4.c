@@ -84,7 +84,7 @@ void InitTitleScene(struct TitleScene *scene) {
     SetLayerLabelLayout(2, labelLayout);
     SetLayerPalette(2, palette);
     gConsole->mTextBoxPool.mUnk_7350 = 1;
-    gConsole->mTextBoxPool.mUnk_7354 = 1;
+    gConsole->mTextBoxPool.mUnk_7354 = TRUE;
     bgVariant = scene->mVariant;
     switch (bgVariant) {
         case 3:
@@ -103,14 +103,14 @@ void InitTitleScene(struct TitleScene *scene) {
     InitSlideByOffset(&scene->mSlide, 2, gTitleSlideCells, 1, 0x11b, 0, 0xf);
     PlaceSlideIn(&scene->mSlide);
     HideKeepBackAndNumber();
-    gConsole->mFadeEnabled = 0;
-    SetCellVisible(2, 0, 1);
-    SetCellVisible(2, 1, 1);
+    gConsole->mFadeEnabled = FALSE;
+    SetCellVisible(2, 0, TRUE);
+    SetCellVisible(2, 1, TRUE);
     SetSubBg2BlendLevel(0);
 }
 
 void UpdateTitleScene(struct TitleScene *scene) {
-    UpdateSlide(&scene->mSlide, 0);
+    UpdateSlide(&scene->mSlide, FALSE);
 }
 
 struct SceneHandlers gTitleSceneDesc = {0,
@@ -144,7 +144,7 @@ void UpdateTitleSceneMain(struct TitleScene *scene) {
             if (scene->mStateFrames >= 0x23) {
                 scene->mState = TITLE_STATE_BLEND;
                 scene->mStateFrames = 0;
-                SetCellVisible(2, 1, 0);
+                SetCellVisible(2, 1, FALSE);
             }
             break;
         case TITLE_STATE_BLEND:
@@ -152,7 +152,7 @@ void UpdateTitleSceneMain(struct TitleScene *scene) {
             if (frames > 0x20) {
                 scene->mState = TITLE_STATE_HOLD;
                 scene->mStateFrames = 0;
-                SetCellVisible(2, 0, 0);
+                SetCellVisible(2, 0, FALSE);
             } else if (frames <= 0x20) {
                 SetSubBg2BlendLevel((u16) (frames + ((u32) frames >> 0x1f) >> 1));
             }
@@ -178,7 +178,7 @@ void SetupTitleSceneFadeIn(void) {
 }
 
 void UpdateTitleSceneFadeIn(void) {
-    if (IsSubBrightnessFadeClear() == 0) {
+    if (!IsSubBrightnessFadeClear()) {
         return;
     }
     FinishConsoleSceneEnter();
@@ -191,6 +191,6 @@ void SetupTitleSceneFadeOut(struct TitleScene *scene) {
 void UpdateTitleSceneFadeOut(struct TitleScene *scene) {
     scene->mStateFrames++;
     if (scene->mStateFrames > 0) {
-        gConsole->mLeaveDone = 1;
+        gConsole->mLeaveDone = TRUE;
     }
 }

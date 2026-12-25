@@ -113,7 +113,7 @@ void UpdateDogWalkToViewSpotState(struct DogObject *dog) {
     if (isDoingVariant3 == 0 && GetSelectedDogIndex() == -1 && GetFocusDogIndex() == -1 && dog->mStep == 0) {
         dog->mStep = 1;
         camera = &GetFieldCamera()->mDogCamera;
-        camera->mIsHeld = 1;
+        camera->mIsHeld = TRUE;
         RequestCameraView(0, -1);
     }
     if (isKindReplaced == 0) {
@@ -2865,7 +2865,7 @@ void UpdateDogState932To935(struct DogObject *dog) {
     if (isDoingTrick == 0 && SetDogPoseActionState(dog, 0) != 0) {
         return;
     }
-    if (dog->mIsTrickCommanded != 0 && isDoingTrick != 0) {
+    if (dog->mIsTrickCommanded && isDoingTrick != 0) {
         (dog->mTrickHeldFrames)++;
         holdFrames = GetDogTrickHoldFrames(dog);
         heldFrames = dog->mStateFrames;

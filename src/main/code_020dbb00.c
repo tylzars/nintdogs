@@ -42,7 +42,7 @@ void ScoreDiscCatch(s32 catchKind) {
         return;
     }
     control->mCatchKind = catchKind;
-    gFieldControl->mIsDiscThrown = 0;
+    gFieldControl->mIsDiscThrown = FALSE;
     v3 = gFieldControl;
     if (v3->mCatchKind > 0) {
         gFieldControl->mCatchPoints = ComputeDiscCatchPoints(catchKind, &rank, &v3->mThrowDistance);
@@ -124,14 +124,14 @@ BOOL GetTouchTargetPos(struct FieldControl *control, Vec3 *out) {
     touchTimer = control->mTouchTimer;
     if (touchTimer == 0) {
         *out = control->mCamera->mCamera.mPos;
-        return 0;
+        return FALSE;
     }
     if (touchTimer < 0x3c) {
         *out = control->mCamera->mCamera.mPos;
-        return 1;
+        return TRUE;
     }
     *out = control->mTouchPos;
-    return 1;
+    return TRUE;
 }
 
 void GetTouchPointFacingCamera(struct FieldControl *control, void *out, void *planePoint) {
@@ -162,10 +162,10 @@ BOOL IsTouchHeldNear(struct FieldControl *control, void *point, s32 radiusSquare
     if ((fieldControl->mTouch.mFlags & 1) != 0) {
         touchPos = fieldControl->mTouchPos;
         if (MeasureSquaredDistanceToLine(point, &control->mCamera->mCamera.mPos, &touchPos) < radiusSquared) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL IsTouchPressedNear(struct FieldControl *control, void *point, s32 radiusSquared) {
@@ -176,10 +176,10 @@ BOOL IsTouchPressedNear(struct FieldControl *control, void *point, s32 radiusSqu
     if ((fieldControl->mTouch.mFlags & 2) != 0) {
         touchPos = fieldControl->mTouchPos;
         if (MeasureSquaredDistanceToLine(point, &control->mCamera->mCamera.mPos, &touchPos) < radiusSquared) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 s32 GetFrontDogOrder(struct FieldControl *control, s32 dog) {
@@ -253,7 +253,7 @@ void RemoveFieldItem(s32 itemId) {
 }
 
 void RequestFieldItemCreate(struct FieldControl *control) {
-    control->mItemCreateRequested = 1;
+    control->mItemCreateRequested = TRUE;
 }
 
 void CreateFieldItems(struct FieldControl *control) {
@@ -262,10 +262,10 @@ void CreateFieldItems(struct FieldControl *control) {
     s32 v3;
 
     itemId = control->mItemId;
-    if (control->mItemCreateRequested == 0) {
+    if (!control->mItemCreateRequested) {
         return;
     }
-    if (IsItemLoaded() == 0) {
+    if (!IsItemLoaded()) {
         return;
     }
     v2 = GetItemSpawnType(control->mItemId);
@@ -286,7 +286,7 @@ void CreateFieldItems(struct FieldControl *control) {
             control->mItemIndex = PlaceFieldItem(0, itemId, 1);
             break;
     }
-    control->mItemCreateRequested = 0;
+    control->mItemCreateRequested = FALSE;
 }
 
 void UpdateFieldItemLoad(struct FieldControl *control) {
@@ -298,7 +298,7 @@ void UpdateFieldItemLoad(struct FieldControl *control) {
         default:
             return;
         case 1:
-            if (IsItemLoadIdle() == 0) {
+            if (!IsItemLoadIdle()) {
                 return;
             }
             StartItemLoad(0, control->mItemId);
@@ -308,7 +308,7 @@ void UpdateFieldItemLoad(struct FieldControl *control) {
                 case 1:
                 case 2:
                 case 3:
-                    control->mItemCreateRequested = 1;
+                    control->mItemCreateRequested = TRUE;
                     break;
             }
             control->mItemLoadState = 2;
@@ -343,7 +343,7 @@ void InitFieldModeWork(void *work) {
     v2->mStartTimer = 0;
     v1 = -1;
     v2->mChosenDogIndex = v1;
-    v2->mDone = 0;
+    v2->mDone = FALSE;
     v2->mNextActivity = NULL;
     v2->mUpdate = NULL;
     v2->mCallback = NULL;
@@ -433,7 +433,7 @@ void CreateFieldDisplay(void *heap) {
     fieldDisplay->mFlags = 0;
     fieldDisplay->mSwapped = 0;
     fieldDisplay->mSwapTimer = -1;
-    fieldDisplay->mRestorePending = 0;
+    fieldDisplay->mRestorePending = FALSE;
     fieldDisplay->mRestoreMode = 0;
     fieldDisplay->mMainPlaneMask = 3;
     if (gFieldSetup->mMode == 0xc002) {

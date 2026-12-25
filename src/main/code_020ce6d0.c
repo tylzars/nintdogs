@@ -191,8 +191,8 @@ s32 GetInteriorId(void) {
     return gSaveData->mMainData->mOwnerStatus.mInterior;
 }
 
-s32 ReturnFalseSaveData(void) {
-    return 0;
+BOOL ReturnFalseSaveData(void) {
+    return FALSE;
 }
 
 s32 NopSaveData(s32 value) {

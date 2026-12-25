@@ -25,7 +25,7 @@ struct DogShowCamera {
     /* 04 */ struct CameraView mView;
     /* 2c */ u8 mShotStep;
     /* 2d */ u8 pad_2d[0x3];
-    /* 30 */ s32 mStepAfterPull;
+    /* 30 */ BOOL mStepAfterPull;
     /* 34 */ s32 mDistance;
     /* 38 */ u16 mAngle;
     /* 3a */ u8 pad_3a[0x2];

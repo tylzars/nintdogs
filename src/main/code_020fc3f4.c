@@ -11,7 +11,7 @@ BOOL IsClockStyleA(void) {
 }
 
 // Loads the layout, characters and palette of one clock style
-s32 LoadClockFiles(struct Clock3d *clock, NNSFndHeapHandle heap, s32 newStyle) {
+BOOL LoadClockFiles(struct Clock3d *clock, NNSFndHeapHandle heap, s32 newStyle) {
     s32 style;
     FSArchive *archive;
     char stem[64];

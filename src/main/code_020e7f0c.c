@@ -37,13 +37,13 @@ void InitSaveScreen(void) {
     screen = HeapAlloc(heap, 0x10);
     screen->mState = SAVE_SCREEN_WAIT;
     screen->mStateFrames = 0;
-    screen->mPowerOffRequested = 0;
-    screen->mDone = 0;
+    screen->mPowerOffRequested = FALSE;
+    screen->mDone = FALSE;
     screen->mUnk_0c = data_02131644[0];
     gSaveScreen = screen;
     InitDisplayFromSettings(display);
     UploadMessageWindow();
-    if (IsSaveCardOk() != 0) {
+    if (IsSaveCardOk()) {
         OpenMessageWindow(0, 0x4b1, NULL, NULL, NULL);
         PlayCommonSound(0x43);
     } else {

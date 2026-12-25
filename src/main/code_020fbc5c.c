@@ -94,7 +94,7 @@ s32 DrawCellLayout(void *nceData, struct CellLayout *layout, void *oamBuffer, vo
             y = cell->mY;
             if (states != NULL) {
                 state = &states[count - 1 - index];
-                if (state->mVisible == 0) {
+                if (!state->mVisible) {
                     continue;
                 }
                 x.mPosition += state->mOffsetX + state->mShiftX;
@@ -123,7 +123,7 @@ s32 DrawLayoutCell(NceData *nceData, struct CellLayout *layout, void *oamBuffer,
         y = cells[cellIndex].mY;
         state = cellStates;
         if (state != NULL) {
-            if (state->mVisible != 0) {
+            if (state->mVisible) {
                 x.mPosition = state->mOffsetX + state->mShiftX;
                 y.mPosition = state->mOffsetY + state->mShiftY;
                 total +=
@@ -136,7 +136,7 @@ s32 DrawLayoutCell(NceData *nceData, struct CellLayout *layout, void *oamBuffer,
     return total;
 }
 
-void SetCellLayoutVisible(struct CellLayout *layout, struct CellState *cellStates, s32 visible) {
+void SetCellLayoutVisible(struct CellLayout *layout, struct CellState *cellStates, BOOL visible) {
     s32 index;
     s32 count;
 

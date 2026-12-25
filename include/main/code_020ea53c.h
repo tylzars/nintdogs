@@ -37,7 +37,7 @@ void UpdateTrickNameConfirmStep(struct FieldControl *control);
 void UpdateTrickNameConfirmFieldState(struct FieldControl *control);
 void UpdateTrickNamedFieldState(struct FieldControl *control);
 
-static inline s32 UpdateDogLearnedPose_inline(struct DogObject *dog, s32 state) {
+static inline BOOL UpdateDogLearnedPose_inline(struct DogObject *dog, s32 state) {
     if (IsDogLayerAnimAtEnd(dog, 1) != 0) {
         SetDogNextAnim(dog, 1, 0);
     }

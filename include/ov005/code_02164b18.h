@@ -12,7 +12,7 @@ struct ParticleEmitter;
 struct BrushItemWork {
     /* 00 */ s16 mDogIndex;
     /* 02 */ u8 pad_02[0x2];
-    /* 04 */ s32 mFacesLeft;
+    /* 04 */ BOOL mFacesLeft;
     /* 08 */ struct ParticleEmitter *mEmitter87;
     /* 0c */ struct ParticleEmitter *mEmitter55;
     /* 10 */ struct ParticleEmitter *mEmitter111;

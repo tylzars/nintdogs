@@ -104,15 +104,15 @@ void SetTouchCursorPos(s32 x, s32 y) {
     SetCellShift(layer, 0x21, x, y);
 }
 
-void UpdateTouchCursor(s32 visible) {
+void UpdateTouchCursor(BOOL visible) {
     struct Console *console;
-    s32 showSub;
-    s32 showMain;
+    BOOL showSub;
+    BOOL showMain;
     s32 sourceCell;
     s32 dogSlot;
     void *dog;
-    s32 isState1;
-    s32 isState2;
+    BOOL isState1;
+    BOOL isState2;
     s16 offset;
     s32 image;
 
@@ -123,7 +123,7 @@ void UpdateTouchCursor(s32 visible) {
     showSub = FALSE;
     showMain = FALSE;
     console->mCursorVisible = visible;
-    if (visible != 0) {
+    if (visible) {
         if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
             showSub = TRUE;
         } else if ((reg_GX_POWCNT & 0x8000) >> 0xf != 0) {
@@ -138,7 +138,7 @@ void UpdateTouchCursor(s32 visible) {
     if (gDogManager) {
         dogSlot = GetReservedFocusDogIndex();
         if (dogSlot < 0) {
-            if (IsAnyItemTouchHeld() != 0) {
+            if (IsAnyItemTouchHeld()) {
                 sourceCell = 0x20;
             }
         } else {
@@ -148,14 +148,14 @@ void UpdateTouchCursor(s32 visible) {
                 if (GetDogCursorKind(dog) == 1) {
                     isState1 = TRUE;
                 }
-                if (isState1 != 0) {
+                if (isState1) {
                     sourceCell = 0x1f;
                 } else {
                     isState2 = FALSE;
                     if (GetDogCursorKind(dog) == 2) {
                         isState2 = TRUE;
                     }
-                    if (isState2 != 0) {
+                    if (isState2) {
                         sourceCell = 0x20;
                     }
                 }
@@ -263,7 +263,7 @@ void ProcessCircleWipeRequest(struct CircleWipe *wipe) {
     wipe->mRequest = 0;
 }
 
-static inline void SetDogColumnVisible(s32 a0, s32 a1) {
+static inline void SetDogColumnVisible(s32 a0, BOOL a1) {
     SetCellVisible(2, (u16) a0, a1);
     SetCellVisible(2, (u16) (a0 + 3), a1);
     SetCellVisible(2, (u16) (a0 + 7), a1);
@@ -365,10 +365,10 @@ void InitDogSelectScene(struct DogSelectScene *scene) {
     SetLayerNceData(2, nceData);
     SetLayerPalette(2, paletteFile);
     gConsole->mTextBoxPool.mUnk_7350 = 3;
-    gConsole->mTextBoxPool.mUnk_7354 = 0;
+    gConsole->mTextBoxPool.mUnk_7354 = FALSE;
     LoadConsoleSubBg(0xf, "/ht_dogSelect_bg_00.NCLR", "/ht_dogSelect_bg_00.NCGR", "", "/ht_dogSelect_bg_00.NSCR");
     for (i = 0, button = scene->mDogButtons; i < 3; i++, button++) {
-        InitButton(button, 2, (u16) i, 1, 0, 1, 0, 0, 0, 0xa, 0xa);
+        InitButton(button, 2, (u16) i, TRUE, 0, 1, FALSE, 0, 0, 0xa, 0xa);
     }
     startX0 = GetCellLayoutX(2, 3) + 0x80;
     startX1 = GetCellLayoutX(2, 4) - 0x80;
@@ -404,15 +404,15 @@ void UpdateDogSelectScene(struct DogSelectScene *scene) {
     struct TouchButton *button;
 
     pick = &scene->mPick;
-    UpdateSlide(&scene->mDog0Slide, 0);
-    UpdateSlide(&scene->mDog1Slide, 0);
-    UpdateSlide(&scene->mDog2Slide, 0);
+    UpdateSlide(&scene->mDog0Slide, FALSE);
+    UpdateSlide(&scene->mDog1Slide, FALSE);
+    UpdateSlide(&scene->mDog2Slide, FALSE);
     if (pick->mDogIndex >= 0) {
         return;
     }
     button = scene->mDogButtons;
     for (i = 0; i < 3; i++) {
-        if (UpdateButton(button) != 0 && GetDogObject((s16) i) != 0) {
+        if (UpdateButton(button) && GetDogObject((s16) i) != NULL) {
             pick->mDogIndex = i;
         }
         button++;
@@ -428,13 +428,13 @@ void UpdateDogSelectSceneMain(struct DogSelectScene *screen) {
     s32 rectIndex;
 
     pick = &screen->mPick;
-    if (gConsole->mSubTouchEnabled == 0) {
+    if (!gConsole->mSubTouchEnabled) {
         return;
     }
     if (pick->mDogIndex != -1) {
         return;
     }
-    if (pick->mEnabled == 0) {
+    if (!pick->mEnabled) {
         return;
     }
     if ((gTouchState.mFlags & 2) == 0) {
@@ -445,10 +445,10 @@ void UpdateDogSelectSceneMain(struct DogSelectScene *screen) {
     rectIndex = FindRectAtPoint(2, x, y);
     switch (rectIndex) {
         case 0:
-            if (GetDogObject(0) == 0) {
+            if (GetDogObject(0) == NULL) {
                 return;
             }
-            if (PressButton(&screen->mDogButtons[0], x, y) == 0) {
+            if (!PressButton(&screen->mDogButtons[0], x, y)) {
                 return;
             }
             SetKeepTouchEnabled(FALSE);
@@ -456,10 +456,10 @@ void UpdateDogSelectSceneMain(struct DogSelectScene *screen) {
             PlayDogSelectButtonSound();
             return;
         case 1:
-            if (GetDogObject(1) == 0) {
+            if (GetDogObject(1) == NULL) {
                 return;
             }
-            if (PressButton(&screen->mDogButtons[1], x, y) == 0) {
+            if (!PressButton(&screen->mDogButtons[1], x, y)) {
                 return;
             }
             SetKeepTouchEnabled(FALSE);
@@ -467,10 +467,10 @@ void UpdateDogSelectSceneMain(struct DogSelectScene *screen) {
             PlayDogSelectButtonSound();
             return;
         case 2:
-            if (GetDogObject(2) == 0) {
+            if (GetDogObject(2) == NULL) {
                 return;
             }
-            if (PressButton(&screen->mDogButtons[2], x, y) == 0) {
+            if (!PressButton(&screen->mDogButtons[2], x, y)) {
                 return;
             }
             SetKeepTouchEnabled(FALSE);
@@ -489,7 +489,7 @@ void NopDogSelectSceneAfterTransfer(void) {}
 
 void SetupDogSelectSceneEnter(struct DogSelectScene *scene) {
     scene->mStateFrames = 0;
-    if (TrySetOnlyDog(&scene->mPick) != 0) {
+    if (TrySetOnlyDog(&scene->mPick)) {
         SetCellVisible(2, 6, FALSE);
         return;
     }
@@ -501,13 +501,13 @@ void SetupDogSelectSceneEnter(struct DogSelectScene *scene) {
 
 BOOL TrySetOnlyDog(struct DogSelectPick *pick) {
     s16 i;
-    s32 isOnlyDog;
+    BOOL isOnlyDog;
     s32 foundIndex;
 
     isOnlyDog = FALSE;
     foundIndex = -1;
     for (i = 0; i < 3; i++) {
-        if (GetDogObject(i) != 0) {
+        if (GetDogObject(i) != NULL) {
             if (foundIndex < 0) {
                 isOnlyDog = TRUE;
                 foundIndex = i;
@@ -516,7 +516,7 @@ BOOL TrySetOnlyDog(struct DogSelectPick *pick) {
             }
         }
     }
-    if (isOnlyDog != 0 && foundIndex >= 0) {
+    if (isOnlyDog && foundIndex >= 0) {
         pick->mDogIndex = foundIndex;
     }
     return isOnlyDog;
@@ -591,7 +591,7 @@ static inline void ClearAccessoryCountText(u16 *a0) {
 }
 
 void PrintAccessoryRow(struct AccessoryListScene *list, struct AccessoryRowCells *cells, struct ItemEntry *item) {
-    s32 isWearing;
+    BOOL isWearing;
     s32 ownedCount;
     s32 freeCount;
     s32 tens;
@@ -642,7 +642,7 @@ void RefreshAccessoryRow(struct AccessoryListScene *list, s32 itemId) {
     struct AccessoryRowCells cells;
 
     topRow = list->mList.mScroll;
-    item = 0;
+    item = NULL;
     cursor = &list->mItems[topRow] - 1;
     foundOffset = -1;
     for (offset = 0; offset < 5; offset++) {
@@ -672,7 +672,7 @@ void RefreshAccessoryRow(struct AccessoryListScene *list, s32 itemId) {
 }
 
 BOOL TryToggleDogAccessory(struct AccessoryListScene *list, s32 row) {
-    s32 isChanged;
+    BOOL isChanged;
     s32 wornCount;
     struct ItemEntry *item;
     s32 dogIndex;

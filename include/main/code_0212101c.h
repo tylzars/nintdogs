@@ -11,7 +11,7 @@ struct OptionBirthScene {
     /* 000c */ s32 mSlideY;
     /* 0010 */ s32 mBlendLevel;
     /* 0014 */ s32 mArrowOffsetY;
-    /* 0018 */ s32 mArrowPressed[2][2];
+    /* 0018 */ BOOL mArrowPressed[2][2];
     /* 0028 */ struct TouchButton mButton;
     /* 0064 */ s8 mExitButtonIndex;
     /* 0065 */ u8 pad_65[0x3];

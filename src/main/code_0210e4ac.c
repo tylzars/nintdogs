@@ -106,8 +106,8 @@ void InitBubbleItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     work = item->mWork;
     work->mPresent = 0;
     work->mLifeTimer = 0;
-    work->mRising = 1;
-    work->mLaunchRequested = 0;
+    work->mRising = TRUE;
+    work->mLaunchRequested = FALSE;
     work->mEmitter = NULL;
     item->mStatus.mShadowScale = 0x3e8;
 }
@@ -287,7 +287,7 @@ void BlowBubble(struct ItemObject *item) {
         }
     }
     bubble = GetItemOrNull_inline2(found);
-    GetBubbleWork(bubble)->mLaunchRequested = 1;
+    GetBubbleWork(bubble)->mLaunchRequested = TRUE;
     work->mSpawnTimer = 6;
     PlayItemSound(&item->mSound, 6);
 }
@@ -304,18 +304,18 @@ void UpdateBubbleState2(struct ItemObject *item) {
     }
     if (item->mItemIndex == 0) {
         GetPosAheadOfCamera(item, &item->mMotion.mPos, 0x4010);
-        if (IsTouchHeldNear(camera, &item->mMotion.mPos, 0x333) != 0) {
+        if (IsTouchHeldNear(camera, &item->mMotion.mPos, 0x333)) {
             PlayItemSound(&item->mSound, 5);
             RequestItemDrag(item);
         }
         BlowBubble(item);
         return;
     }
-    if (work->mLaunchRequested == 0) {
+    if (!work->mLaunchRequested) {
         return;
     }
     RequestItemDrag(item);
-    work->mLaunchRequested = 0;
+    work->mLaunchRequested = FALSE;
     work->mPresent = 1;
 }
 

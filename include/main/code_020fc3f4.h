@@ -20,4 +20,4 @@ struct Clock3d {
 extern struct ClockStyle gClockStyles[];
 
 BOOL IsClockStyleA(void);
-s32 LoadClockFiles(struct Clock3d *clock, NNSFndHeapHandle heap, s32 newStyle);
+BOOL LoadClockFiles(struct Clock3d *clock, NNSFndHeapHandle heap, s32 newStyle);

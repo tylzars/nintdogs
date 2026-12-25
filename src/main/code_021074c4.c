@@ -40,6 +40,6 @@ void SetupHomeClockSceneLeave(struct HomeClockScene *frames) {
 void UpdateHomeClockSceneLeave(struct HomeClockScene *frames) {
     frames->mStateFrames++;
     if (frames->mStateFrames > 0xa) {
-        gConsole->mLeaveDone = 1;
+        gConsole->mLeaveDone = TRUE;
     }
 }

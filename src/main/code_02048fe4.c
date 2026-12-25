@@ -18,17 +18,17 @@ static inline BOOL IsBesideState673To716_inline(s16 state) {
     return state >= 0x2a1 && state <= 0x2cc;
 }
 
-static inline s32 TryEndDogBesideState_inline(struct DogObject *dog, s32 nextState) {
+static inline BOOL TryEndDogBesideState_inline(struct DogObject *dog, s32 nextState) {
     struct DogObject *other = GetDogTargetDog(dog);
     u32 frames = dog->mStateFrames;
 
     if (frames > 0x1c20) {
         SetDogState(dog, nextState);
-        return 1;
+        return TRUE;
     }
     if (other == NULL) {
         SetDogState(dog, nextState);
-        return 1;
+        return TRUE;
     }
     if (frames == 250) {
         return PickDogState662To665At250(dog, other, nextState);
@@ -36,16 +36,16 @@ static inline s32 TryEndDogBesideState_inline(struct DogObject *dog, s32 nextSta
     if (frames == 1000) {
         switch (PickDogPairReaction(dog, other)) {
             case 1:
-                return 0;
+                return FALSE;
             case -1:
             case 0:
                 SetDogState(dog, nextState);
-                return 1;
+                return TRUE;
             default:
-                return 0;
+                return FALSE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 static inline s32 PickDogBesideWinkKind_inline(struct DogObject *other, u16 frames) {
@@ -62,8 +62,8 @@ static inline s32 PickDogBesideWinkKind_inline(struct DogObject *other, u16 fram
     return 1;
 }
 
-s32 UpdateDogBesideTarget(struct DogObject *dog, s32 *lookHeight, s32 skipsRange, s32 stillAnim, s16 movingAnim,
-                          s32 nextState) {
+BOOL UpdateDogBesideTarget(struct DogObject *dog, s32 *lookHeight, BOOL skipsRange, s32 stillAnim, s16 movingAnim,
+                           s32 nextState) {
     struct DogObject *other = GetDogTargetDog(dog);
     s32 distanceSquared = 0;
 
@@ -164,7 +164,7 @@ s32 UpdateDogBesideTarget(struct DogObject *dog, s32 *lookHeight, s32 skipsRange
         }
         dog->mVelocity.x += MulFixedRounded_inline(x, 0xcd);
         dog->mVelocity.z += MulFixedRounded_inline(z, 0xcd);
-        if (skipsRange == 0) {
+        if (!skipsRange) {
             distanceSquared = MulFixedRounded_inline(x, x) + MulFixedRounded_inline(z, z);
         }
         SetDogMoveTargetToPos(dog);
@@ -173,7 +173,7 @@ s32 UpdateDogBesideTarget(struct DogObject *dog, s32 *lookHeight, s32 skipsRange
             case 34:
             case 35:
             case 36:
-                if (IsDogLayerAnimAtEnd(dog, 1) != 0) {
+                if (IsDogLayerAnimAtEnd(dog, 1)) {
                     SetDogNextAnim(dog, 1, 0);
                 }
                 break;
@@ -201,24 +201,24 @@ s32 UpdateDogBesideTarget(struct DogObject *dog, s32 *lookHeight, s32 skipsRange
         }
     }
     dog->mWinkKind = PickDogBesideWinkKind_inline(other, dog->mStateFrames);
-    if (TryStartDogAction(dog, 15, 0) != 0) {
+    if (TryStartDogAction(dog, 15, FALSE)) {
         SetDogState(dog, nextState);
-        return 1;
+        return TRUE;
     }
     if (other == NULL ||
         (!IsBesideState661To665_inline(other->mState) && !IsBesideState673To716_inline(other->mState))) {
         SetDogState(dog, nextState);
-        return 1;
+        return TRUE;
     }
     if (distanceSquared > MulFixedRounded_inline(GetDogBodySize(dog), 0x2008)) {
         SetDogState(dog, nextState);
-        return 1;
+        return TRUE;
     }
     if (other->mState == 0x2a9) {
         if (PickRandomBelow_inline(100) == 0) {
             SetDogState(dog, 0x29d);
-            return 1;
+            return TRUE;
         }
     }
-    return TryEndDogBesideState_inline(dog, nextState) != 0;
+    return TryEndDogBesideState_inline(dog, nextState) != FALSE;
 }

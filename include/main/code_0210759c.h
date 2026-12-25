@@ -5,9 +5,9 @@
 #include "main/code_021081f0.h"
 
 struct SelectedDogFlags {
-    /* 0 */ s32 mIsSelected[1];
-    /* 4 */ s32 mIsSecondSelected;
-    /* 8 */ s32 mIsThirdSelected;
+    /* 0 */ BOOL mIsSelected[1];
+    /* 4 */ BOOL mIsSecondSelected;
+    /* 8 */ BOOL mIsThirdSelected;
 };
 
 struct HomeClockScene {

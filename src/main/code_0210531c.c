@@ -57,7 +57,7 @@ void ResetHomeButtons(void) {
         selectButton++;
         resultButton++;
     }
-    SetKeepTouchEnabled(1);
+    SetKeepTouchEnabled(TRUE);
 }
 
 void InitAgiMapScene(s32 *frames) {
@@ -96,7 +96,7 @@ void SetupAgiMapSceneEnter(void) {
 }
 
 void UpdateAgiMapSceneEnter(void) {
-    if (IsSubBrightnessFadeClear() == 0) {
+    if (!IsSubBrightnessFadeClear()) {
         return;
     }
     FinishConsoleSceneEnter();
@@ -110,7 +110,7 @@ void SetupAgiMapSceneLeave(s32 *frames) {
 
 void UpdateAgiMapSceneLeave(void) {
     if (IsSubBrightnessFadeFaded()) {
-        gConsole->mLeaveDone = 1;
+        gConsole->mLeaveDone = TRUE;
     }
 }
 
@@ -143,6 +143,6 @@ void NopSetupFightSceneLeave(void) {}
 void UpdateFightSceneLeave(s32 *frames) {
     *frames = *frames + 1;
     if (*frames > 0x14) {
-        gConsole->mLeaveDone = 1;
+        gConsole->mLeaveDone = TRUE;
     }
 }

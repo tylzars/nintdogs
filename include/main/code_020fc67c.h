@@ -17,7 +17,7 @@ struct KeyFlash {
 struct KeyboardSettings {
     /* 0 */ s32 mLayout;
     /* 4 */ s32 mSizeKind;
-    /* 8 */ s32 mCanCancel;
+    /* 8 */ BOOL mCanCancel;
     /* c */ u16 *mInitialText;
 };
 

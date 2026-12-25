@@ -312,7 +312,7 @@ void CatchTrophyOnDogTouch(struct ItemObject *item, s32 dogIndex) {
     s32 state;
 
     GetDogObject(dogIndex);
-    if (ShouldDogTakeItem(item, dogIndex) == 0) {
+    if (!ShouldDogTakeItem(item, dogIndex)) {
         return;
     }
     state = item->mStatus.mState;
@@ -463,14 +463,14 @@ static inline BOOL IsMoveTooFast(Vec3 *motion) {
     return FALSE;
 }
 
-void UpdateMoveLevel(s32 *moveLevel, Vec3 *motion, s32 speedShift, s32 addBonus, s32 bonusShift) {
+void UpdateMoveLevel(s32 *moveLevel, Vec3 *motion, s32 speedShift, BOOL addBonus, s32 bonusShift) {
     s32 velZ;
     s32 velY;
-    s32 tooFast;
+    BOOL tooFast;
     s32 velX;
 
     tooFast = IsMoveTooFast(motion);
-    if (tooFast == 0) {
+    if (!tooFast) {
         velX = motion->x;
         velY = motion->y;
         velZ = motion->z;
@@ -485,7 +485,7 @@ void UpdateMoveLevel(s32 *moveLevel, Vec3 *motion, s32 speedShift, s32 addBonus,
         }
         *moveLevel += (velZ + (velX + velY) << speedShift + 6);
     }
-    if (addBonus != 0) {
+    if (addBonus) {
         *moveLevel += (0x190000 << bonusShift);
     }
     *moveLevel -= 0x8000;

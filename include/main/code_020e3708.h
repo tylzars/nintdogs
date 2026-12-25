@@ -29,7 +29,7 @@ extern u16 gDawnColorMid;
 extern u16 gDawnColorLow;
 extern struct DayColors *gDayColors;
 
-void AdvanceDayColors(struct DayColors *colors, s32 clockHourAddr, s32 isInit);
+void AdvanceDayColors(struct DayColors *colors, s32 clockHourAddr, BOOL isInit);
 void CreateDayColors(void *heap);
 struct DayColors **ClearDayColorsPointer(void);
 void UpdateDayColors(void);

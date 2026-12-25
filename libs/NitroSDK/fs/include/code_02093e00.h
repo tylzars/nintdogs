@@ -25,8 +25,8 @@ struct VoiceSpectrum {
 };
 
 struct VoiceEntry {
-    /* 00 */ s32 mEnabled;
-    /* 04 */ s32 mRecorded;
+    /* 00 */ BOOL mEnabled;
+    /* 04 */ BOOL mRecorded;
     /* 08 */ s32 mShift;
     /* 0c */ s32 mEnvelopeScore;
     /* 10 */ s32 mScore;

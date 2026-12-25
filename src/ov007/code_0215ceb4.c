@@ -62,10 +62,10 @@ BOOL StartRelayP2p(void) {
 
     WBT_End();
     for (i = 0; i < 0x10; i++) {
-        gRelayAidReceiving[i] = 0;
+        gRelayAidReceiving[i] = FALSE;
     }
-    gRelayP2pWork->mSendDone = 0;
-    gRelayP2pWork->mRecvDone = 0;
+    gRelayP2pWork->mSendDone = FALSE;
+    gRelayP2pWork->mRecvDone = FALSE;
     gRelayP2pWork->mUnk_124 = 0;
     gRelayP2pWork->mUnk_128 = 0;
     SetP2pEventCallback((s32(*)()) ReceiveRelayEvent);

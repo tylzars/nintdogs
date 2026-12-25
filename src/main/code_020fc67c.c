@@ -52,36 +52,36 @@ void PressEuroOrMarkKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 
                     }
                     break;
                 case 0x3d:
-                    SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_JP_3, 1);
+                    SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_JP_3, TRUE);
                     break;
                 case 0x3c:
-                    SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_US, 1);
+                    SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_US, TRUE);
                     break;
                 case 0x3e:
                     if (currentLayout == KEYBOARD_LAYOUT_EURO) {
                         PlayKeyboardLayoutSound();
                     } else {
-                        SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_EURO, 1);
+                        SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_EURO, TRUE);
                     }
                     break;
                 case 0x3f:
                     if (currentLayout == KEYBOARD_LAYOUT_MARK_6) {
                         PlayKeyboardLayoutSound();
                     } else {
-                        SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_MARK_6, 1);
+                        SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_MARK_6, TRUE);
                     }
                     break;
                 case 0x40:
                     if (currentLayout == KEYBOARD_LAYOUT_MARK_7) {
                         PlayKeyboardLayoutSound();
                     } else {
-                        SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_MARK_7, 1);
+                        SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_MARK_7, TRUE);
                     }
                     break;
             }
         }
     }
-    if (settings->mCanCancel != 0) {
+    if (settings->mCanCancel) {
         switch (key) {
             default:
                 return;
@@ -159,19 +159,19 @@ void PressUsKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY) 
             }
             break;
         case 0x34:
-            SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_JP_3, 1);
+            SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_JP_3, TRUE);
             break;
         case 0x33:
             PlayKeyboardLayoutSound();
             break;
         case 0x35:
-            SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_EURO, 1);
+            SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_EURO, TRUE);
             break;
         case 0x36:
-            SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_MARK_6, 1);
+            SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_MARK_6, TRUE);
             break;
         case 0x37:
-            SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_MARK_7, 1);
+            SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_MARK_7, TRUE);
             break;
         case 1:
             if (keyboard->mIsShiftOn == FALSE) {
@@ -181,22 +181,22 @@ void PressUsKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY) 
                     keyboard->mIsCapsOn = FALSE;
                     SetKeyboardKeyPalette(keyboard, 0, 0);
                 }
-                SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_US_SHIFT, 1);
+                SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_US_SHIFT, TRUE);
             } else {
                 keyboard->mIsShiftOn = FALSE;
                 SetKeyboardKeyPalette(keyboard, 1, 0);
-                SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_US, 1);
+                SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_US, TRUE);
             }
             break;
         case 0:
             if (keyboard->mIsCapsOn != FALSE) {
                 keyboard->mIsCapsOn = FALSE;
                 SetKeyboardKeyPalette(keyboard, 0, 0);
-                SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_US, 1);
+                SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_US, TRUE);
             } else {
                 keyboard->mIsCapsOn = TRUE;
                 SetKeyboardKeyPalette(keyboard, 0, 1);
-                SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_US_CAPS, 1);
+                SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_US_CAPS, TRUE);
                 if (keyboard->mIsShiftOn != FALSE) {
                     keyboard->mIsShiftOn = FALSE;
                     SetKeyboardKeyPalette(keyboard, 1, 0);
@@ -207,12 +207,12 @@ void PressUsKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY) 
             AddKeyboardChar(keyboard);
             if (keyboard->mIsShiftOn != FALSE) {
                 keyboard->mIsShiftOn = FALSE;
-                SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_US, 1);
+                SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_US, TRUE);
                 SetKeyboardKeyPalette(keyboard, 1, 0);
             }
             break;
     }
-    if (settings->mCanCancel != 0) {
+    if (settings->mCanCancel) {
         switch (key) {
             default:
                 return;
@@ -247,7 +247,7 @@ void UpdateKeyboardSceneMain(struct KeyboardScene *keyboard, s32 unused1, s32 un
     struct KeyFlash *flash;
     s32 index;
     s32 timer;
-    s32 cursorShown;
+    BOOL cursorShown;
     s32 inputTimer;
     struct KeyboardSettings *settings;
     s32 touchX;
@@ -276,7 +276,7 @@ void UpdateKeyboardSceneMain(struct KeyboardScene *keyboard, s32 unused1, s32 un
         keyboard->mInputTimer = inputTimer - 1;
         return;
     }
-    if (gConsole->mSubTouchEnabled == 0) {
+    if (!gConsole->mSubTouchEnabled) {
         return;
     }
     if (keyboard->mResult != KEYBOARD_RESULT_ACTIVE) {

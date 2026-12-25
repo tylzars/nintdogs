@@ -14,7 +14,7 @@ void PoseDogTail3Joint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
     s32 z;
 
     dog = (struct DogObject *) gCurrentModelObject;
-    if (dog->mTailMode == 0) {
+    if (!dog->mTailMode) {
         z = jointMtx->mRows[3].z;
         y = jointMtx->mRows[3].y;
         x = jointMtx->mRows[3].x;

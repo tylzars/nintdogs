@@ -24,8 +24,8 @@ extern s16 gRecordPeak;
 extern s16 *gRecordPos;
 extern s32 gStrictDetectTimer;
 extern s16 *gVoiceEndPos;
-extern s32 gVoiceSampling;
-extern s32 gUseMaxMicGain;
+extern BOOL gVoiceSampling;
+extern BOOL gUseMaxMicGain;
 extern s32 gRecordedSampleCount;
 extern s16 *gRecordSamples;
 extern struct VoiceDictionary *gVoiceDictionaries[];
@@ -39,7 +39,7 @@ extern struct VoiceResult gReadyVoiceResults[];
 
 extern s32 gVoiceSkipTimer;
 extern s16 *gLateSoundPos;
-extern s32 data_02154620;
+extern BOOL data_02154620;
 extern u32 gCaptureNoiseLevel;
 extern u32 gVoiceNoiseLevel;
 extern s32 gVoiceSoundLevel;
@@ -64,8 +64,8 @@ extern s16 gCaptureStartPeak;
 extern s32 data_02154628;
 extern s16 *gMicBuffer;
 extern s32 data_02154630;
-extern s32 gResumeSampling;
-extern s32 gVoicePaused;
+extern BOOL gResumeSampling;
+extern BOOL gVoicePaused;
 
 extern s32 gShortBitReversal[32];
 

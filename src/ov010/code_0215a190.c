@@ -104,31 +104,31 @@ void UpdateSlotGraphScreen(void) {
     MI_DmaFill32(3, gSlotGraphView->mPixels, 0x11111111, 0x6000);
     if ((u16) (gKeyState.mDown & 0x400) != 0) {
         if ((u16) (gKeyState.mPressed & 0x100) != 0) {
-            if (gSlotGraphView->mMicRunning == 0) {
+            if (!gSlotGraphView->mMicRunning) {
                 StartMicRecording();
-                gSlotGraphView->mMicRunning = 1;
+                gSlotGraphView->mMicRunning = TRUE;
                 gSlotGraphView->mMicMode = 1;
             }
         } else if ((u16) (gKeyState.mReleased & 0x100) != 0) {
-            if (gSlotGraphView->mMicRunning != 0) {
+            if (gSlotGraphView->mMicRunning) {
                 StopMicRecording(gSlotGraphView->mSelectedSlot);
                 gSlotGraphView->mSlotUpper[gSlotGraphView->mSelectedSlot] =
                     GetEntryUpperEnvelope(gSlotGraphView->mSelectedSlot, 0);
                 gSlotGraphView->mSlotLower[gSlotGraphView->mSelectedSlot] =
                     GetEntryLowerEnvelope(gSlotGraphView->mSelectedSlot, 0);
-                gSlotGraphView->mMicRunning = 0;
+                gSlotGraphView->mMicRunning = FALSE;
                 gSlotGraphView->mMicMode = 0;
             }
         }
     } else {
         if ((u16) (gKeyState.mPressed & 0x100) != 0) {
-            if (gSlotGraphView->mMicRunning == 0) {
+            if (!gSlotGraphView->mMicRunning) {
                 StartMicListening();
-                gSlotGraphView->mMicRunning = 1;
+                gSlotGraphView->mMicRunning = TRUE;
                 gSlotGraphView->mMicMode = 2;
             } else {
                 StopMicListening();
-                gSlotGraphView->mMicRunning = 0;
+                gSlotGraphView->mMicRunning = FALSE;
                 gSlotGraphView->mMicMode = 0;
             }
         }
@@ -178,10 +178,10 @@ void UpdateSlotGraphScreen(void) {
         }
     }
     if ((u16) (gKeyState.mPressed & 1) != 0) {
-        gSlotGraphView->mShowSlotCurves = gSlotGraphView->mShowSlotCurves == 0;
+        gSlotGraphView->mShowSlotCurves = gSlotGraphView->mShowSlotCurves == FALSE;
     }
     if ((u16) (gKeyState.mPressed & 2) != 0) {
-        gSlotGraphView->mShowCurrentCurves = gSlotGraphView->mShowCurrentCurves == 0;
+        gSlotGraphView->mShowCurrentCurves = gSlotGraphView->mShowCurrentCurves == FALSE;
     }
     if ((u16) (gKeyState.mPressed & 4) != 0) {
         NopVoiceSlot(gSlotGraphView->mSelectedSlot);
@@ -198,7 +198,7 @@ void UpdateSlotGraphScreen(void) {
         DrawSlotGraphPen(i, 0x5f, 0, 0, 0);
     }
     gSlotGraphView->mColor = 2;
-    if (gSlotGraphView->mShowSlotCurves != 0) {
+    if (gSlotGraphView->mShowSlotCurves) {
         gSlotGraphView->mPenExtraWidth = 2;
         gSlotGraphView->mPenExtraHeight = 2;
         DrawSlotGraphUpperCurve(gSlotGraphView->mSlotUpper[gSlotGraphView->mSelectedSlot], 0,
@@ -208,7 +208,7 @@ void UpdateSlotGraphScreen(void) {
     }
     gSlotGraphView->mPenExtraWidth = 1;
     gSlotGraphView->mPenExtraHeight = 1;
-    if (gSlotGraphView->mShowCurrentCurves != 0) {
+    if (gSlotGraphView->mShowCurrentCurves) {
         gSlotGraphView->mColor = 5;
         if (gSlotGraphView->mCurrentShift >= 0) {
             DrawSlotGraphUpperCurve(gSlotGraphView->mCurrentUpper, 0, gSlotGraphView->mPointCount,

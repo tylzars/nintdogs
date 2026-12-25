@@ -46,7 +46,7 @@ void SetupEventDogCamera(struct DogCamera *camera) {
     RequestDogCameraState(camera, 4, FindNextCameraDog(-1), CAMERA_BLEND_DEFAULT);
     RequestDogCameraCut(camera);
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
-    camera->mIsHeld = 1;
+    camera->mIsHeld = TRUE;
 }
 
 struct DogCamera *NopUpdateEventDogCamera(struct DogCamera *camera) {
@@ -57,7 +57,7 @@ void SetupRandomOrbitCamera(struct DogCamera *camera) {
     RequestDogCameraState(camera, 2, -1, CAMERA_BLEND_DEFAULT);
     RequestDogCameraCut(camera);
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
-    camera->mIsHeld = 0;
+    camera->mIsHeld = FALSE;
     camera->mIdle.mShotTimer = 0;
 }
 
@@ -89,7 +89,7 @@ void UpdateRandomOrbitShot(struct DogCamera *camera) {
 }
 
 void UpdateRandomOrbitCamera(struct DogCamera *camera) {
-    if (camera->mIsHeld == 1) {
+    if (camera->mIsHeld == TRUE) {
         SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
         return;
     }

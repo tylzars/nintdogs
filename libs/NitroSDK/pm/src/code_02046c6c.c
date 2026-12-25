@@ -142,13 +142,13 @@ BOOL UpdateDogState717To727(struct DogObject *dog, s32 canInterrupt) {
         }
     }
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, 1) != 0) {
+    if (TryStartDogAction(dog, 0, TRUE) != 0) {
         return TRUE;
     }
     if (canInterrupt != 0 && TrySetDogConditionState(dog, NULL) != 0) {
         return TRUE;
     }
-    if (canInterrupt != 0 && TryStartDogTargetState(dog, 0) != 0) {
+    if (canInterrupt != 0 && TryStartDogTargetState(dog, FALSE) != 0) {
         return TRUE;
     }
     if (!targetDog || (canInterrupt != 0 && (IsDogState729To764_inline(targetDog->mState) == 0 ||

@@ -42,7 +42,7 @@ void UploadFieldFrame(void) {
     if (callback != NULL) {
         callback(&gSubCircleWipe);
     }
-    if (IsTakeWalkActive() != 0) {
+    if (IsTakeWalkActive()) {
         SetWalkMapBgScroll();
     }
     RunItemDisplayCallbacks();
@@ -66,7 +66,7 @@ s32 RunField(void *args) {
     LoadField(args);
     ResumeVoiceSampling();
     StartFadeToClear(0xf);
-    for (modeWork = gFieldWork->mModeWork; modeWork->mDone == 0; modeWork = gFieldWork->mModeWork) {
+    for (modeWork = gFieldWork->mModeWork; modeWork->mDone == FALSE; modeWork = gFieldWork->mModeWork) {
         PrepareDisplayFrame();
         UpdateField();
         FinishDisplayFrame();
@@ -79,7 +79,7 @@ s32 RunField(void *args) {
         if (callback != NULL) {
             callback(&gSubCircleWipe);
         }
-        if (IsTakeWalkActive() != 0) {
+        if (IsTakeWalkActive()) {
             SetWalkMapBgScroll();
         }
         RunItemDisplayCallbacks();
@@ -154,7 +154,7 @@ void CreateColorSelectDogs(u16 breed) {
 }
 
 BOOL IsColorSelectDogsReady(void) {
-    s32 isReady;
+    BOOL isReady;
     s16 index;
     struct DogLoader *model;
 
@@ -337,15 +337,15 @@ s32 NopCardRemoval(void) {
 }
 
 void UpdateFrameStart(void) {
-    s32 isEndStarted;
+    BOOL isEndStarted;
 
     if (CARD_IsPulledOut() != 0) {
-        isEndStarted = 0;
+        isEndStarted = FALSE;
         while (1) {
-            if (isEndStarted == 0 && ShutDownWireless() != 0) {
-                isEndStarted = 1;
+            if (!isEndStarted && ShutDownWireless()) {
+                isEndStarted = TRUE;
             }
-            if (isEndStarted != 0 && IsWirelessOff() != 0) {
+            if (isEndStarted && IsWirelessOff() != 0) {
                 CARD_TerminateForPulledOut();
             }
             OS_WaitIrq(1, 1);

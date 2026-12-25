@@ -188,7 +188,7 @@ void PlayDsRoundMusic(void) {
     PlayMusic(0x28);
 }
 
-s32 PlayDsFreeRoundEndMusic(void) {
+BOOL PlayDsFreeRoundEndMusic(void) {
     return PlayMusic(0x37);
 }
 
@@ -254,38 +254,38 @@ static inline void ReportKeepScreenPress(void) {
 }
 
 void ReportKeepPress(struct KeepState *keep) {
-    if (UpdateButton(&keep->mSubBackButton) != 0) {
+    if (UpdateButton(&keep->mSubBackButton)) {
         gConsole->mKeepPressDone = 1;
         return;
     }
-    if (UpdateButton(&keep->mMainBackButton) != 0) {
+    if (UpdateButton(&keep->mMainBackButton)) {
         gConsole->mKeepPressDone = 1;
         return;
     }
-    if (UpdateButton(&keep->mSubItemButton) != 0) {
+    if (UpdateButton(&keep->mSubItemButton)) {
         ReportKeepScreenPress();
         return;
     }
-    if (UpdateButton(&keep->mMainItemButton) != 0) {
+    if (UpdateButton(&keep->mMainItemButton)) {
         ReportKeepScreenPress();
         return;
     }
-    if (UpdateButton(&keep->mTrickButton) != 0) {
+    if (UpdateButton(&keep->mTrickButton)) {
         gConsole->mTouchBlocked = FALSE;
         gConsole->mKeepPressDone = 3;
     }
 }
 
 void UpdateKeepBackButton(struct KeepState *keep) {
-    s32 showSub;
-    s32 showMain;
-    s32 useVariant;
+    BOOL showSub;
+    BOOL showMain;
+    BOOL useVariant;
     s32 screenId;
 
-    showSub = 0;
-    showMain = 0;
-    if (keep->mBackButtonVisible != 0 && keep->mBackButtonBlocked == 0 && (showMain = keep->mTouchOnMain) == 0) {
-        showSub = 1;
+    showSub = FALSE;
+    showMain = FALSE;
+    if (keep->mBackButtonVisible && !keep->mBackButtonBlocked && (showMain = keep->mTouchOnMain) == 0) {
+        showSub = TRUE;
     }
     if (keep->mMainBackButton.mState == BUTTON_STATE_DISABLED) {
         SetCellVisible(1, 0x17, showMain);
@@ -303,7 +303,7 @@ void UpdateKeepBackButton(struct KeepState *keep) {
         useVariant = TRUE;
     }
     keep->mUseAltBackButton = useVariant;
-    if (useVariant == 0) {
+    if (!useVariant) {
         return;
     }
     SetCellVisible(1, 0x18, showMain);

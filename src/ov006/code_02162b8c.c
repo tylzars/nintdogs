@@ -72,7 +72,7 @@ void func_ov006_021637fc(struct DogObject *a0) {
 
 void func_ov006_021637c8(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x12;
-    a0->mIsDecayForced = 1;
+    a0->mIsDecayForced = TRUE;
     SetDogTrotMotion(a0);
     SetDogWideCollisionPriority1(a0);
 }
@@ -95,7 +95,7 @@ void func_ov006_02163748(struct DogObject *a0) {
 
 void func_ov006_02163714(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x12;
-    a0->mIsDecayForced = 1;
+    a0->mIsDecayForced = TRUE;
     SetDogTrotMotion(a0);
     SetDogWideCollisionPriority1(a0);
 }
@@ -104,7 +104,7 @@ void func_ov006_021636b8(struct DogObject *a0) {
     u8 *v1;
 
     a0->mNextAnimIds[0] = 0x11;
-    a0->mIsDecayForced = 1;
+    a0->mIsDecayForced = TRUE;
     a0->mGravity = -0x290;
     SetDogWalkMotion(a0);
     SetDogCollision66Priority1(a0);
@@ -116,7 +116,7 @@ void func_ov006_021636b8(struct DogObject *a0) {
 void func_ov006_02163678(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0;
     a0->mWinkKind = 2;
-    a0->mIsDecayForced = 1;
+    a0->mIsDecayForced = TRUE;
     SetDogTurnMotion(a0);
     SetDogCollision66Priority1(a0);
 }
@@ -169,8 +169,8 @@ void func_ov006_0216341c(s32 *a0) {
     v5 = gAgiMap;
     NNS_G2dGetUnpackedScreenData(v5->mBgScreenMapFile, &v5->mBgScreenMap);
     gAgiMap->mMarkCount = 0;
-    gAgiMap->mGraphicsEnabled = 0;
-    gAgiMap->mVisible = 0;
+    gAgiMap->mGraphicsEnabled = FALSE;
+    gAgiMap->mVisible = FALSE;
 }
 
 struct AgiMap **func_ov006_02163408(void) {
@@ -207,7 +207,7 @@ void func_ov006_02163050(void) {
     v1 = gAgiMap;
     v2 = -1;
     v3 = -1;
-    if (v1->mVisible == 0) {
+    if (!v1->mVisible) {
         return;
     }
     if (gFieldWork->mCompeClass != 0) {
@@ -237,7 +237,7 @@ void func_ov006_02163050(void) {
             b16.mOffsetX = b32.x * 0x84 / v16->mRadius + 0x80;
             v17 = gAgiMap;
             v18 = b32.z * 0x64 / v16->mRadius + 0x60;
-            b16.mVisible = 1;
+            b16.mVisible = TRUE;
             b16.mShiftX = 0;
             b16.mShiftY = 0;
             b16.mPriority = 1;
@@ -254,7 +254,7 @@ void func_ov006_02163050(void) {
                         v23 = ((v24->mBlinkFrames[v19] >> 4) & 1) == 0;
                         b16.mVisible = v23;
                     } else {
-                        b16.mVisible = 1;
+                        b16.mVisible = TRUE;
                     }
                     v24 = gAgiMap;
                     b16.mOffsetX = v24->mMarkPos[v19][0] +
@@ -278,7 +278,7 @@ void func_ov006_02163050(void) {
             v30 = ((gAgiMap->mBlinkFrames[v28] >> 4) & 1) == 0;
             b16.mVisible = v30;
         } else {
-            b16.mVisible = 1;
+            b16.mVisible = TRUE;
         }
         v31 = gAgiMap;
         b16.mOffsetX = v31->mMarkPos[v28][0];
@@ -295,7 +295,7 @@ void func_ov006_02162ef8(void) {
     struct ScreenMapData *v2;
     struct NNSG2dCharacterData *v3;
 
-    if (gAgiMap->mGraphicsEnabled == 0) {
+    if (!gAgiMap->mGraphicsEnabled) {
         return;
     }
     GXS_SetGraphicsMode(0);

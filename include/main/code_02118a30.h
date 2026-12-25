@@ -18,7 +18,7 @@ struct PhysicsItemHeldParams {
 struct DollWork {
     /* 000 */ struct ItemPhysicsParams *mPhysicsParams;
     /* 004 */ s32 mNodeIds[6];
-    /* 01c */ s32 mStarted[6];
+    /* 01c */ BOOL mStarted[6];
     /* 034 */ MtxFx43 mNodeMtxs[6];
     /* 154 */ Vec3 mNodePositions[6];
     /* 19c */ Vec3 mTipOffsets[6];

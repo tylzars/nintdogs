@@ -243,7 +243,7 @@ void EnterDogState453(struct DogObject *dog) {
 void EnterDogState454(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x15c;
     dog->mLookMode = 6;
-    dog->mTailMode = 1;
+    dog->mTailMode = TRUE;
     dog->mWinkKind = 1;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);

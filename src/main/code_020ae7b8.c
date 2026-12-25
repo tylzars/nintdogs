@@ -33,7 +33,7 @@ void HitDogsWithRope(struct ItemObject *item) {
         Vec3 *pointVelocity;
         Vec3 *pointVelocityAgain;
         dog = GetDogObject(dogIndex);
-        if (dogIndex != item->mStatus.mHolderIndex && dog != NULL && IsDogRunOrJumpState(dog) != 0) {
+        if (dogIndex != item->mStatus.mHolderIndex && dog != NULL && IsDogRunOrJumpState(dog)) {
             pointVelocity = rope->mVelocities;
             pointVelocity++;
             pointVelocityAgain = pointVelocity;
@@ -44,7 +44,7 @@ void HitDogsWithRope(struct ItemObject *item) {
                 GetDogWaistPos(dog, &dogPos);
                 sphere = &pointSphere;
                 *sphere = *pointPos;
-                if (DoSpheresOverlap(&dogPos, dogRadius, sphere, 0x800) != 0) {
+                if (DoSpheresOverlap(&dogPos, dogRadius, sphere, 0x800)) {
                     velX = pointVelocity->x;
                     pointPos[11].x = MUL_FIXED12_ROUNDED(velX, 0x800);
                     velY = pointVelocity->y;
@@ -59,7 +59,7 @@ void HitDogsWithRope(struct ItemObject *item) {
                     if (VEC_Mag(&dogVelocity) > gRopeMinSpeed) {
                         RequestDogEvent(dog, 0x21);
                         SetDogEventVelocity(dog, &dogVelocity);
-                        rope->mDogHit[dogIndex] = 1;
+                        rope->mDogHit[dogIndex] = TRUE;
                     }
                 }
                 pointPos++;
@@ -70,7 +70,7 @@ void HitDogsWithRope(struct ItemObject *item) {
     }
 }
 
-static inline s32 IsRopeSweepingFloor_inline(Vec3 *points, Vec3 *velocities) {
+static inline BOOL IsRopeSweepingFloor_inline(Vec3 *points, Vec3 *velocities) {
     enum { ROPE_POINT_UNUSED } point;
     const Vec3 *velocity;
 
@@ -81,19 +81,19 @@ static inline s32 IsRopeSweepingFloor_inline(Vec3 *points, Vec3 *velocities) {
 
 void SignalRopeSweep(struct ItemObject *item) {
     struct RopeItemWork *rope;
-    s32 isSweeping;
+    BOOL isSweeping;
     s16 dogIndex;
     void *dog;
 
     rope = item->mWork;
     isSweeping = IsRopeSweepingFloor_inline(rope->mPoints, rope->mVelocities);
-    if (rope->mPrevSweeping == 0 && isSweeping != 0) {
+    if (!rope->mPrevSweeping && isSweeping) {
         for (dogIndex = 0; dogIndex < 3; dogIndex++) {
             dog = GetDogObject(dogIndex);
             if (dogIndex != item->mStatus.mHolderIndex && dog != NULL) {
                 RequestDogEvent(dog, 0x20);
-                rope->mDogPassed[dogIndex] = 0;
-                rope->mDogHit[dogIndex] = 0;
+                rope->mDogPassed[dogIndex] = FALSE;
+                rope->mDogHit[dogIndex] = FALSE;
             }
         }
     }
@@ -118,8 +118,8 @@ void CheckRopeJumps(struct ItemObject *item) {
     unused = 0;
     for (dogIndex = 0; dogIndex <= 3; dogIndex++) {
         dog = GetDogObject(dogIndex);
-        if (dog != NULL && IsDogJumpState(dog) != 0) {
-            if (rope->mDogPassed[dogIndex] == 0 && rope->mDogHit[dogIndex] == 0) {
+        if (dog != NULL && IsDogJumpState(dog)) {
+            if (!rope->mDogPassed[dogIndex] && !rope->mDogHit[dogIndex]) {
                 GetDogPos(dog, &dogPos);
                 pointPos = rope->mPoints;
                 pointVelocity = rope->mVelocities;
@@ -134,7 +134,7 @@ void CheckRopeJumps(struct ItemObject *item) {
                             deltaZ = -deltaZ;
                         }
                         if (deltaZ < 0x1000 && VEC_Mag(pointVelocity) > gRopeMinSpeed) {
-                            rope->mDogPassed[dogIndex] = 1;
+                            rope->mDogPassed[dogIndex] = TRUE;
                             break;
                         }
                     }
@@ -146,12 +146,12 @@ void CheckRopeJumps(struct ItemObject *item) {
     }
     for (landIndex = 0; landIndex <= 3; landIndex++) {
         landedDog = GetDogObject(landIndex);
-        if (landedDog != NULL && IsDogJustLanded(landedDog) != 0) {
-            if (rope->mDogPassed[landIndex] == 1 && rope->mDogHit[landIndex] == 0) {
+        if (landedDog != NULL && IsDogJustLanded(landedDog)) {
+            if (rope->mDogPassed[landIndex] == TRUE && !rope->mDogHit[landIndex]) {
                 NopDogJumpedRope(landedDog);
             }
-            rope->mDogHit[landIndex] = 0;
-            rope->mDogPassed[landIndex] = 0;
+            rope->mDogHit[landIndex] = FALSE;
+            rope->mDogPassed[landIndex] = FALSE;
         }
     }
 }

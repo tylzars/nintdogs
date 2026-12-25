@@ -35,7 +35,7 @@ void LayOutRopeItem(struct ItemObject *item) {
         rope->mVelocities[point].y = 0;
         rope->mVelocities[point].z = 0;
     }
-    rope->mPrevSweeping = 0;
+    rope->mPrevSweeping = FALSE;
 }
 
 void EnterRopeItemState(struct ItemObject *item) {

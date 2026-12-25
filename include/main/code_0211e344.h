@@ -7,7 +7,7 @@
 
 struct OwnerInfoRequest {
     /* 0 */ s32 mSavedChoice;
-    /* 4 */ s32 mShowInfoPage;
+    /* 4 */ BOOL mShowInfoPage;
 };
 
 struct OwnerInfoCellOffset {
@@ -28,7 +28,7 @@ struct OwnerInfoScene {
     /* 0040 */ s32 mEditButtonSlideX;
     /* 0044 */ s32 mEditCellsSlideX;
     /* 0048 */ s32 mUnk_48;
-    /* 004c */ s32 mInfoBgLoaded;
+    /* 004c */ BOOL mInfoBgLoaded;
     /* 0050 */ s8 mChoice;
     /* 0051 */ u8 pad_51[0x3];
     /* 0054 */ struct TouchButton mButton;

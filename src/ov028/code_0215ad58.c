@@ -247,8 +247,8 @@ void ReceiveJoyTestStartMpReply(WirelessMessage *reply) {
         default:
             return;
         case JOY_TEST_WIRELESS_IDLE:
-            if (wireless->mResetPending == 0) {
-                wireless->mResetPending = 1;
+            if (!wireless->mResetPending) {
+                wireless->mResetPending = TRUE;
             }
             return;
         case JOY_TEST_WIRELESS_PARENT:

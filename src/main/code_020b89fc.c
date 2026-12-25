@@ -305,9 +305,9 @@ void UpdateDogCamera(struct DogCamera *camera, struct FieldCamera *fieldCamera) 
     if (camera->mBlendKind == CAMERA_BLEND_DEFAULT) {
         camera->mBlendKind = GetDefaultDogCameraBlend(camera->mState);
     }
-    if (camera->mCutRequested == 1) {
+    if (camera->mCutRequested == TRUE) {
         camera->mView = goal;
-        camera->mCutRequested = 0;
+        camera->mCutRequested = FALSE;
     } else {
         blend = camera->mBlendKind;
         switch (blend) {

@@ -9,9 +9,9 @@ void UpdateDogHotelTopSceneLeave(void) {
     console = gConsole;
     if (console->mNextScene == 0x1d) {
         if (console->mFadeLevel == 0) {
-            console->mLeaveDone = 1;
+            console->mLeaveDone = TRUE;
         }
         return;
     }
-    console->mLeaveDone = 1;
+    console->mLeaveDone = TRUE;
 }

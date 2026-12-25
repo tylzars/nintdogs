@@ -127,7 +127,7 @@ static inline BOOL CanDogsReactToSound_inline(void) {
     s32 kind;
 
     if (GetVoiceStatus() != -0xb) {
-        if (gSoundWork.mIsOnWalk == 0 && (kind = gSoundWork.mScreenSoundKind) != 1 && kind != 2 &&
+        if (!gSoundWork.mIsOnWalk && (kind = gSoundWork.mScreenSoundKind) != 1 && kind != 2 &&
             (kind = gItemSoundWork.mItemKind) != 0x3e && kind != 0x3f) {
             return TRUE;
         }

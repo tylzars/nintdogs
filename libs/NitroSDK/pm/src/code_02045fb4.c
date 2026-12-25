@@ -141,11 +141,11 @@ BOOL TryEndDogState740To760(struct DogObject *dog, s32 variant, s32 lookAtTarget
         GetDogHeadPos(targetDog, &dog->mLookTargetPos);
     }
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0xf, 0) != 0) {
+    if (TryStartDogAction(dog, 0xf, FALSE) != 0) {
         SetDogState(dog, (s16) (variant + 0x2f9));
         return TRUE;
     }
-    if (TryStartDogTargetState(dog, 0) != 0) {
+    if (TryStartDogTargetState(dog, FALSE) != 0) {
         return TRUE;
     }
     if (!targetDog || IsDogState717To727_inline(targetDog->mState) == 0) {

@@ -1016,7 +1016,7 @@ void EnterDollState(struct ItemObject *object) {
             doll = object;
             work = doll->mWork;
             for (i = 0; i < 6; i++) {
-                work->mStarted[i] = 0;
+                work->mStarted[i] = FALSE;
             }
             ShowItem(object);
             return;

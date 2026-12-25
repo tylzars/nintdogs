@@ -39,11 +39,11 @@ struct DogAcceManager {
     /* 150 */ struct DogAcceSlot mSlots[3];
     /* 174 */ s16 mLoadIndex;
     /* 176 */ u8 pad_176[0x2];
-    /* 178 */ s32 mSlotRequested[3];
+    /* 178 */ BOOL mSlotRequested[3];
     /* 184 */ struct DogAcceRequest mRequests[3];
     /* 19c */ s32 mTexKeys[3];
     /* 1a8 */ s32 mPlttKeys[3];
-    /* 1b4 */ s32 mIsVramAllocated;
+    /* 1b4 */ BOOL mIsVramAllocated;
 };
 
 extern const u32 gDogAcceHeapTags[];

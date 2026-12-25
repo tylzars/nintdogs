@@ -36,8 +36,8 @@ void InitObjTextBox(struct TextBox *box, NceData *cells, struct CellLayout *cell
     tiles = 0;
     objX = 0;
     objY = 0;
-    box->mUsed = 1;
-    box->mIsObj = 1;
+    box->mUsed = TRUE;
+    box->mIsObj = TRUE;
     box->mChars = chars;
     box->mLayer = layer;
     parts->mCellEntry = entryIndex;
@@ -57,7 +57,7 @@ void InitObjTextBox(struct TextBox *box, NceData *cells, struct CellLayout *cell
             objTiles = (objWidth >> 3) * (objHeight >> 3);
             if (objTiles != 0 && objTiles <= 0x40) {
                 InitTextCanvas((struct TextCanvas *) ((u8 *) partsAlias->mCanvases + i * 0x10), gTextBoxPool->mUnk_7348,
-                               objWidth, objHeight, 0, 0);
+                               objWidth, objHeight, 0, NULL);
                 gTextBoxPool->mUnk_7348 += (objTiles << 5);
             }
             objX += objWidth;

@@ -40,7 +40,7 @@ void PlayDsPointBg2Sound(void);
 void PlayDsPointBg3Sound(void);
 void PlayDsPointBg3Music(void);
 void PlayDsRoundMusic(void);
-s32 PlayDsFreeRoundEndMusic(void);
+BOOL PlayDsFreeRoundEndMusic(void);
 void PlayDsJudgeRow0Music(void);
 void PlayDsJudgeRow1Music(void);
 void PlayDsJudgeRow2Music(void);

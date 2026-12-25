@@ -52,16 +52,16 @@ void InitShowerModePanel(struct ShowerModePanel *panel) {
 }
 
 void AdvanceShowerModePanel(struct ShowerModePanel *panel) {
-    s32 isFinished;
+    BOOL isFinished;
     struct Console *console;
     s32 scale;
     s32 selected;
     s32 palette;
 
     isFinished = IsBathComplete();
-    if (isFinished != 0) {
+    if (isFinished) {
         console = gConsole;
-        console->mTouchBlocked = 1;
+        console->mTouchBlocked = TRUE;
     }
     scale = panel->mButtonScale;
     SetCellTransform(0, 1, -0x10, -0x10, scale, scale, 0, 0x1f, 1);
@@ -75,7 +75,7 @@ void AdvanceShowerModePanel(struct ShowerModePanel *panel) {
             palette = 1;
             break;
     }
-    if (panel->mPulsing != 0) {
+    if (panel->mPulsing) {
         palette = 2;
         if (panel->mPulseAngle < 0x8000) {
             palette = 1;
@@ -92,7 +92,7 @@ static inline s32 ComputeRoundedFx32(float a0) {
 
 void AdvanceShowerModePanelMain(struct ShowerModePanel *panel) {
     s32 rectIndex;
-    s32 isTouched;
+    BOOL isTouched;
 
     rectIndex = FindRectAtPoint(0, gTouchState.mX, gTouchState.mY);
     isTouched = (gTouchState.mFlags & 2) != 0;
@@ -126,12 +126,12 @@ void AdvanceShowerModePanelMain(struct ShowerModePanel *panel) {
     }
     if (panel->mSelectedButton == 1) {
         panel->mPulsing = FALSE;
-    } else if (panel->mPulsing == 0) {
+    } else if (!panel->mPulsing) {
         if (AreAllBathPartsWashed()) {
             panel->mPulsing = TRUE;
         }
     }
-    if (panel->mPulsing != 0) {
+    if (panel->mPulsing) {
         panel->mButtonScale =
             ComputeRoundedFx32(((float) SIN_OF_ANGLE(panel->mPulseAngle) / 4096.0f + 4096.0f) / 2.0f) / 4 + 0x1000;
         if (panel->mPulseAngle == 0x8000) {
@@ -160,7 +160,7 @@ s32 GetShowerModeButton(void) {
     s32 button;
 
     button = 0;
-    if (IsCurrentPanel(8) != 0) {
+    if (IsCurrentPanel(8)) {
         button = gPanel->mWork.mUnk_00;
     }
     return button;
@@ -176,35 +176,35 @@ void InitAnalogClockPanel(struct AnalogClockPanel *panel) {
     SetLayerNceData(0, layout->mImages);
     SetLayerPalette(0, layout->mPalette);
     time = &gConsole->mClock;
-    InitNumberDisplay(&panel->mMonthNumber, 0, 4, 0xf, 2, time->mNow.mDateHour.mMonth, 0, 0xc);
-    InitNumberDisplay(&panel->mDayNumber, 0, 4, 0x12, 2, time->mNow.mDateHour.mDay, 0, 0xc);
+    InitNumberDisplay(&panel->mMonthNumber, 0, 4, 0xf, 2, time->mNow.mDateHour.mMonth, FALSE, 0xc);
+    InitNumberDisplay(&panel->mDayNumber, 0, 4, 0x12, 2, time->mNow.mDateHour.mDay, FALSE, 0xc);
     panel->mUnk_00 = 0;
     panel->mReloadPending = TRUE;
 }
 
 void AdvanceAnalogClockPanel(struct AnalogClockPanel *panel) {
-    s32 isHidden;
+    BOOL isHidden;
     struct ClockState *time;
     struct Clock3d *layout;
     struct ClockState *now;
 
     isHidden = (reg_GX_POWCNT & 0x8000) >> 0xf == 0;
-    if (isHidden == 0) {
+    if (!isHidden) {
         time = &gConsole->mClock;
-        if (time->mChanged != 0) {
+        if (time->mChanged) {
             SetNumberDisplayValue(&panel->mMonthNumber, time->mNow.mDateHour.mMonth);
             SetNumberDisplayValue(&panel->mDayNumber, time->mNow.mDateHour.mDay);
         }
         DrawClockHands(0, 1, 2, CLOCK_HAND_NONE);
-        if (panel->mReloadPending == 1) {
+        if (panel->mReloadPending == TRUE) {
             layout = &gConsole->mClock3d;
             SetLayerRects(0, NULL);
             SetLayerCellLayout(0, layout->mCellLayout);
             SetLayerNceData(0, layout->mImages);
             SetLayerPalette(0, layout->mPalette);
             now = &gConsole->mClock;
-            InitNumberDisplay(&panel->mMonthNumber, 0, 4, 0xf, 2, now->mNow.mDateHour.mMonth, 0, 0xc);
-            InitNumberDisplay(&panel->mDayNumber, 0, 4, 0x12, 2, now->mNow.mDateHour.mDay, 0, 0xc);
+            InitNumberDisplay(&panel->mMonthNumber, 0, 4, 0xf, 2, now->mNow.mDateHour.mMonth, FALSE, 0xc);
+            InitNumberDisplay(&panel->mDayNumber, 0, 4, 0x12, 2, now->mNow.mDateHour.mDay, FALSE, 0xc);
         }
     }
     panel->mReloadPending = isHidden;
@@ -222,7 +222,7 @@ void AdvanceAnalogClockPanelMain(void) {
         SetCellListPalette(0, gAnalogClockFaceCells, 1);
         SetCellListPalette(0, gAnalogClockDateCells, 0);
         for (hiddenIndex = 0; hiddenIndex < 0xa; hiddenIndex++) {
-            SetCellVisible(0, (u16) (hiddenIndex + 4), 0);
+            SetCellVisible(0, (u16) (hiddenIndex + 4), FALSE);
         }
         SetCellVisible(0, 0xe, FALSE);
         return;
@@ -232,7 +232,7 @@ void AdvanceAnalogClockPanelMain(void) {
     SetCellListPalette(0, gAnalogClockFaceCells, 1);
     SetCellListPalette(0, gAnalogClockDateCells, 0);
     for (shownIndex = 0; shownIndex < 0xa; shownIndex++) {
-        SetCellVisible(0, (u16) (shownIndex + 4), 0);
+        SetCellVisible(0, (u16) (shownIndex + 4), FALSE);
     }
     SetCellVisible(0, 0xe, FALSE);
 }

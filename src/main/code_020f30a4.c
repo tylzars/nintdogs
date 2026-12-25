@@ -17,22 +17,22 @@
 s16 gWirelessCellTimer;
 
 void EnableKeepTouch(struct KeepState *keep) {
-    if (keep->mEnabled != 0) {
-        keep->mTouchEnabled = 1;
-        keep->mItemIconPending = 0;
-        keep->mPrevItemIconVisible = 0;
+    if (keep->mEnabled) {
+        keep->mTouchEnabled = TRUE;
+        keep->mItemIconPending = FALSE;
+        keep->mPrevItemIconVisible = FALSE;
     }
 }
 
 void HideKeepBackButton(struct KeepState *keep) {
-    if (keep->mEnabled != 0) {
-        keep->mBackButtonVisible = 0;
+    if (keep->mEnabled) {
+        keep->mBackButtonVisible = FALSE;
     }
 }
 
-static inline s32 GetKeepTrickButtonState_inline(s32 selected, s32 managerFlag) {
-    if (selected != 0) {
-        if (managerFlag != 0) {
+static inline s32 GetKeepTrickButtonState_inline(BOOL selected, BOOL managerFlag) {
+    if (selected) {
+        if (managerFlag) {
             return 2;
         }
         return 0;
@@ -41,12 +41,12 @@ static inline s32 GetKeepTrickButtonState_inline(s32 selected, s32 managerFlag) 
 }
 
 static inline BOOL IsPiano2DItemScene_inline(s32 scene) {
-    s32 special = 0;
+    BOOL special = FALSE;
 
     switch (scene) {
         case 0xa:
             if (gFieldControl->mItemId == 0x4f) {
-                special = 1;
+                special = TRUE;
             }
             break;
     }
@@ -54,25 +54,25 @@ static inline BOOL IsPiano2DItemScene_inline(s32 scene) {
 }
 
 void UpdateKeepTrickButton(struct KeepState *keep) {
-    s32 onMain;
+    BOOL onMain;
     s32 mainState;
     s32 subState;
-    s32 selected;
-    s32 managerFlag;
+    BOOL selected;
+    BOOL managerFlag;
     struct Console *console;
     s32 scene;
 
     mainState = 0;
     subState = 0;
     onMain = keep->mTouchOnMain;
-    if (IsKeepTrickButtonAllowed() != 0) {
+    if (IsKeepTrickButtonAllowed()) {
         selected = GetSelectedDogIndex() != -1;
         managerFlag = IsDogTrickTeachable();
         console = gConsole;
         if (console->mMode != 4) {
-            if (onMain != 0) {
-                if (selected != 0) {
-                    if (managerFlag != 0) {
+            if (onMain) {
+                if (selected) {
+                    if (managerFlag) {
                         mainState = 2;
                     } else {
                         mainState = 0;
@@ -82,7 +82,7 @@ void UpdateKeepTrickButton(struct KeepState *keep) {
                 }
             } else {
                 scene = console->mScene;
-                if (scene != 3 && IsPiano2DItemScene_inline(scene) == 0) {
+                if (scene != 3 && !IsPiano2DItemScene_inline(scene)) {
                     subState = 0;
                 } else {
                     subState = GetKeepTrickButtonState_inline(selected, managerFlag);
@@ -92,30 +92,30 @@ void UpdateKeepTrickButton(struct KeepState *keep) {
     }
     switch (mainState) {
         case 0:
-            SetCellVisible(1, 0x1e, 0);
+            SetCellVisible(1, 0x1e, FALSE);
             break;
         case 1:
-            SetCellVisible(1, 0x1e, 0);
+            SetCellVisible(1, 0x1e, FALSE);
             break;
         case 2:
-            SetCellVisible(1, 0x1e, 1);
+            SetCellVisible(1, 0x1e, TRUE);
             break;
         case 3:
-            SetCellVisible(1, 0x1e, 1);
+            SetCellVisible(1, 0x1e, TRUE);
             break;
     }
     switch (subState) {
         case 0:
-            SetCellVisible(3, 0x1e, 0);
+            SetCellVisible(3, 0x1e, FALSE);
             break;
         case 1:
-            SetCellVisible(3, 0x1e, 0);
+            SetCellVisible(3, 0x1e, FALSE);
             break;
         case 2:
-            SetCellVisible(3, 0x1e, 1);
+            SetCellVisible(3, 0x1e, TRUE);
             break;
         case 3:
-            SetCellVisible(3, 0x1e, 1);
+            SetCellVisible(3, 0x1e, TRUE);
             break;
     }
     keep->mMainTrickButtonVisible = mainState;
@@ -124,18 +124,18 @@ void UpdateKeepTrickButton(struct KeepState *keep) {
 
 // With wireless search on, blinks the Keep's wireless cell for a while after a signal
 void UpdateKeepWirelessCell(struct KeepState *keep) {
-    s32 subVisible;
-    s32 mainVisible;
+    BOOL subVisible;
+    BOOL mainVisible;
     s32 markTimer;
     s32 blinkTimer;
     struct OptionSettings status;
 
-    subVisible = 0;
+    subVisible = FALSE;
     mainVisible = subVisible;
     CopyOwnerStatus(&status);
     if (status.mPictoChatSearch != 0) {
-        if (IsPictoChatFound() != 0 || IsPictoChatTimerActive() != 0) {
-            if (keep->mWirelessCellBlinking == 0) {
+        if (IsPictoChatFound() || IsPictoChatTimerActive()) {
+            if (!keep->mWirelessCellBlinking) {
                 keep->mWirelessBlinkTimer = KEEP_WIRELESS_BLINK_FRAMES;
             }
             gWirelessCellTimer = KEEP_WIRELESS_CELL_FRAMES;
@@ -146,23 +146,23 @@ void UpdateKeepWirelessCell(struct KeepState *keep) {
         markTimer = gWirelessCellTimer;
         if (markTimer > 0) {
             gWirelessCellTimer = markTimer - 1;
-            keep->mWirelessCellBlinking = 1;
+            keep->mWirelessCellBlinking = TRUE;
         } else {
-            keep->mWirelessCellBlinking = 0;
+            keep->mWirelessCellBlinking = FALSE;
         }
         subVisible = keep->mTouchOnMain;
         keep->mWirelessBlinkTimer = keep->mWirelessBlinkTimer - 1;
-        mainVisible = subVisible == 0 ? 1 : 0;
+        mainVisible = !subVisible ? TRUE : FALSE;
         blinkTimer = keep->mWirelessBlinkTimer;
         if (blinkTimer < 0) {
-            if (keep->mWirelessCellBlinking != 0) {
+            if (keep->mWirelessCellBlinking) {
                 keep->mWirelessBlinkTimer = KEEP_WIRELESS_BLINK_FRAMES;
             } else {
                 keep->mWirelessBlinkTimer = 0;
             }
-            mainVisible = subVisible = 0;
+            mainVisible = subVisible = FALSE;
         } else if (blinkTimer <= 0xf) {
-            mainVisible = subVisible = 0;
+            mainVisible = subVisible = FALSE;
         }
     }
     SetCellVisible(3, 0x23, subVisible);
@@ -170,9 +170,9 @@ void UpdateKeepWirelessCell(struct KeepState *keep) {
 }
 
 void PressKeepBackButton(s32 layout, struct KeepState *keep, s16 touchX, s16 touchY) {
-    s32 isVisible;
+    BOOL isVisible;
     s32 slideState;
-    s32 isBlocked;
+    BOOL isBlocked;
 
     if (layout == 1) {
         slideState = keep->mMainBackSlide.mState;
@@ -180,31 +180,31 @@ void PressKeepBackButton(s32 layout, struct KeepState *keep, s16 touchX, s16 tou
         slideState = keep->mSubBackSlide.mState;
     }
     isVisible = keep->mBackButtonVisible;
-    if (isVisible == 0) {
+    if (!isVisible) {
         return;
     }
     if (slideState != SLIDE_STATE_IN) {
         return;
     }
     isBlocked = keep->mBackButtonBlocked;
-    if (isBlocked != 0) {
+    if (isBlocked) {
         return;
     }
-    if (keep->mTouchEnabled != 0) {
-        if (keep->mUseAltBackButton != 0) {
+    if (keep->mTouchEnabled) {
+        if (keep->mUseAltBackButton) {
             PlayKeepAltBackSound();
         } else {
             PlayKeepBackSound();
         }
     }
     if (layout == 1) {
-        if (PressButton(&keep->mMainBackButton, touchX, touchY) != 0) {
+        if (PressButton(&keep->mMainBackButton, touchX, touchY)) {
             gConsole->mKeepPress = 1;
         }
-    } else if (layout == 3 && PressButton(&keep->mSubBackButton, touchX, touchY) != 0) {
+    } else if (layout == 3 && PressButton(&keep->mSubBackButton, touchX, touchY)) {
         gConsole->mKeepPress = 1;
     }
-    keep->mTouchEnabled = 0;
+    keep->mTouchEnabled = FALSE;
 }
 
 void UpdateKeepTouch(struct KeepState *keep) {
@@ -212,9 +212,9 @@ void UpdateKeepTouch(struct KeepState *keep) {
     s16 touchY;
     s32 otherHit;
     s32 subHit;
-    s32 isSubNotBack;
+    BOOL isSubNotBack;
     s32 mainHit;
-    s32 isMainNotBack;
+    BOOL isMainNotBack;
 
     otherHit = 0;
     gConsole->mKeepPress = otherHit;
@@ -227,15 +227,15 @@ void UpdateKeepTouch(struct KeepState *keep) {
         mainHit = FindRectAtPoint(1, touchX, touchY);
         isMainNotBack = otherHit;
         if (FindRectAtPoint(1, touchX, touchY) != 0) {
-            isMainNotBack = 1;
+            isMainNotBack = TRUE;
         }
         switch (mainHit) {
             case 0:
                 PressKeepBackButton(1, keep, touchX, touchY);
                 break;
             case 1:
-                if (keep->mOtherButtonsHidden == 0 && GetFieldItemState() != 0) {
-                    if (keep->mItemIconVisible != 0) {
+                if (!keep->mOtherButtonsHidden && GetFieldItemState() != 0) {
+                    if (keep->mItemIconVisible) {
                         PlayCommonSoundWrapper(0x23);
                     } else {
                         PlayCommonSoundWrapper(0x24);
@@ -245,16 +245,16 @@ void UpdateKeepTouch(struct KeepState *keep) {
                 }
                 break;
             case 2:
-                if (keep->mMainTrickButtonVisible != 0 && IsKeepTrickButtonAllowed() != 0 &&
-                    PressButton(&keep->mTrickButton, touchX, touchY) != 0) {
+                if (keep->mMainTrickButtonVisible && IsKeepTrickButtonAllowed() &&
+                    PressButton(&keep->mTrickButton, touchX, touchY)) {
                     PlayCommonSoundWrapper(0x29);
-                    gConsole->mTouchBlocked = 1;
+                    gConsole->mTouchBlocked = TRUE;
                 }
                 break;
             case 3:
-                if (keep->mOtherButtonsHidden == 0 && PressButton(&keep->mMainItemButton, touchX, touchY) != 0) {
+                if (!keep->mOtherButtonsHidden && PressButton(&keep->mMainItemButton, touchX, touchY)) {
                     PlayKeepItemButtonSound();
-                    keep->mTouchEnabled = 0;
+                    keep->mTouchEnabled = FALSE;
                     gConsole->mKeepPress = 4;
                 }
                 break;
@@ -265,32 +265,32 @@ void UpdateKeepTouch(struct KeepState *keep) {
         if (otherHit == 0) {
             return;
         }
-        if (isMainNotBack == 0) {
+        if (!isMainNotBack) {
             return;
         }
         gConsole->mKeepPress = 5;
         return;
     }
     subHit = FindRectAtPoint(3, touchX, touchY);
-    isSubNotBack = 0;
+    isSubNotBack = FALSE;
     if (FindRectAtPoint(3, touchX, touchY) != 0) {
-        isSubNotBack = 1;
+        isSubNotBack = TRUE;
     }
     switch (subHit) {
         case 0:
             PressKeepBackButton(3, keep, touchX, touchY);
             break;
         case 2:
-            if (keep->mSubTrickButtonVisible != 0 && IsKeepTrickButtonAllowed() != 0 &&
-                PressButton(&keep->mTrickButton, touchX, touchY) != 0) {
+            if (keep->mSubTrickButtonVisible && IsKeepTrickButtonAllowed() &&
+                PressButton(&keep->mTrickButton, touchX, touchY)) {
                 PlayCommonSoundWrapper(0x29);
-                gConsole->mTouchBlocked = 1;
+                gConsole->mTouchBlocked = TRUE;
             }
             break;
         case 3:
-            if (keep->mOtherButtonsHidden == 0 && PressButton(&keep->mSubItemButton, touchX, touchY) != 0) {
+            if (!keep->mOtherButtonsHidden && PressButton(&keep->mSubItemButton, touchX, touchY)) {
                 PlayKeepItemButtonSound();
-                keep->mTouchEnabled = 0;
+                keep->mTouchEnabled = FALSE;
                 gConsole->mKeepPress = 4;
             }
             break;
@@ -301,7 +301,7 @@ void UpdateKeepTouch(struct KeepState *keep) {
     if (otherHit == 0) {
         return;
     }
-    if (isSubNotBack == 0) {
+    if (!isSubNotBack) {
         return;
     }
     gConsole->mKeepPress = 5;
@@ -312,11 +312,11 @@ void UpdateKeep(struct KeepState *keepArg) {
     keepArg->mTouchOnMain = (reg_GX_POWCNT & 0x8000) >> 15 == 0 ? 1 : 0;
     if (keepArg->mTouchOnMain != keepArg->mPrevTouchOnMain) {
         keepArg->mPrevTouchOnMain = keepArg->mTouchOnMain;
-        keepArg->mTouchOnMainChanged = 1;
+        keepArg->mTouchOnMainChanged = TRUE;
     } else {
-        keepArg->mTouchOnMainChanged = 0;
+        keepArg->mTouchOnMainChanged = FALSE;
     }
-    if (keepArg->mEnabled == 0) {
+    if (!keepArg->mEnabled) {
         return;
     }
     UpdateKeepCells(keepArg);
@@ -327,15 +327,15 @@ void UpdateKeepCells(struct KeepState *keep) {
     UpdateKeepBackButton(keep);
     UpdateKeepTrickButton(keep);
     UpdateKeepWirelessCell(keep);
-    if (keep->mTouchEnabled != 0) {
+    if (keep->mTouchEnabled) {
         UpdateKeepTouch(keep);
     }
     ReportKeepPress(keep);
-    UpdateSlide(&keep->mSubBackSlide, 1);
-    UpdateSlide(&keep->mMainBackSlide, 1);
-    UpdateSlide(&keep->mSubItemSlide, 0);
-    UpdateSlide(&keep->mMainItemSlide, 0);
-    if (keep->mBlinkEnabled == 0) {
+    UpdateSlide(&keep->mSubBackSlide, TRUE);
+    UpdateSlide(&keep->mMainBackSlide, TRUE);
+    UpdateSlide(&keep->mSubItemSlide, FALSE);
+    UpdateSlide(&keep->mMainItemSlide, FALSE);
+    if (!keep->mBlinkEnabled) {
         return;
     }
     *(s32 *) ((u8 *) keep + 0x21c) = keep->mBlinkFrames + 1;
@@ -344,19 +344,19 @@ void UpdateKeepCells(struct KeepState *keep) {
         PlayKeepBlinkSound();
     }
     if (keep->mBlinkFrames < 0x1e) {
-        SetCellVisible(keep->mBlinkLayer, keep->mBlinkCell, 1);
+        SetCellVisible(keep->mBlinkLayer, keep->mBlinkCell, TRUE);
         return;
     }
-    SetCellVisible(keep->mBlinkLayer, keep->mBlinkCell, 0);
+    SetCellVisible(keep->mBlinkLayer, keep->mBlinkCell, FALSE);
 }
 
 void SetKeepBlink(s32 blinkKind) {
     s32 cell;
     s32 layout;
     struct KeepState *keep;
-    s32 isBlinking;
+    BOOL isBlinking;
 
-    isBlinking = 0;
+    isBlinking = FALSE;
     keep = &gConsole->mKeep;
     keep->mBlinkKind = blinkKind;
     keep->mBlinkFrames = isBlinking;
@@ -364,21 +364,21 @@ void SetKeepBlink(s32 blinkKind) {
     cell = 0xffff;
     if (blinkKind != 1) {
         if (blinkKind == 2) {
-            isBlinking = 1;
+            isBlinking = TRUE;
             layout = 1;
             cell = 0x24;
         }
     } else {
-        isBlinking = 1;
+        isBlinking = TRUE;
         cell = 0x25;
     }
     keep->mBlinkEnabled = isBlinking;
     keep->mBlinkLayer = layout;
     keep->mBlinkCell = cell;
-    SetCellVisible(3, 0x24, 0);
-    SetCellVisible(1, 0x24, 0);
-    SetCellVisible(3, 0x25, 0);
-    SetCellVisible(1, 0x25, 0);
+    SetCellVisible(3, 0x24, FALSE);
+    SetCellVisible(1, 0x24, FALSE);
+    SetCellVisible(3, 0x25, FALSE);
+    SetCellVisible(1, 0x25, FALSE);
 }
 
 static inline s32 FindGlyphIndexForNthDraw(struct Font *a0, u16 a1) {

@@ -17,7 +17,7 @@ struct ItemEntry;
 #define CIRCLE_WIPE_END 4
 
 struct DogSelectPick {
-    /* 0 */ s32 mEnabled;
+    /* 0 */ BOOL mEnabled;
     /* 4 */ s16 mDogIndex;
 };
 
@@ -64,7 +64,7 @@ extern u16 gDogSelectDog2Cells[];
 
 void SetupKeepLayers(s32 archiveId, struct Console *console);
 void SetTouchCursorPos(s32 x, s32 y);
-void UpdateTouchCursor(s32 visible);
+void UpdateTouchCursor(BOOL visible);
 void ClearCircleWipe(struct CircleWipe *wipe);
 void RequestCircleGrowWipe(s32 frameCount, s32 x, s32 y);
 void RequestCircleShrinkWipe(s32 frameCount, s32 x, s32 y);

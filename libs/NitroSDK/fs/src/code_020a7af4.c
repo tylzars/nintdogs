@@ -48,7 +48,7 @@ void UpdateHeldItem(struct ItemObject *item) {
             return;
         case 2:
             GetHeldItemPos(item, &target);
-            if (item->mPrevUsedGrip != 0 && GetDogKeepsGripBit(dog) != 0) {
+            if (item->mPrevUsedGrip && GetDogKeepsGripBit(dog) != 0) {
                 item->mHoldEaseTimer = ITEM_HOLD_EASE_FRAMES;
             }
             item->mPrevUsedGrip = FALSE;
@@ -58,7 +58,7 @@ void UpdateHeldItem(struct ItemObject *item) {
         default:
             GetItemGripPos(item, GetDogObject(item->mStatus.mHolderIndex), &target);
             ConcatMtx43(&item->mGripMtx, &jointRot, &item->mMotion.mRotation);
-            if (item->mPrevUsedGrip == 0 && GetDogKeepsGripBit(dog) != 0) {
+            if (!item->mPrevUsedGrip && GetDogKeepsGripBit(dog) != 0) {
                 item->mHoldEaseTimer = ITEM_HOLD_EASE_FRAMES;
             }
             item->mPrevUsedGrip = TRUE;
@@ -79,11 +79,11 @@ void UpdateHeldItem(struct ItemObject *item) {
         return;
     }
     item->mMotion.mPos = target;
-    if (item->mIsHolderNotified != 0) {
+    if (item->mIsHolderNotified) {
         return;
     }
     NopDogHoldItem(dog);
-    item->mIsHolderNotified = 1;
+    item->mIsHolderNotified = TRUE;
     return;
 }
 
@@ -110,7 +110,7 @@ void SetItemReleaseVelocity(struct ItemObject *item, s32 planarShift, s32 upShif
     dir.x = dirX;
     dir.y = dirY;
     dir.z = dirZ;
-    if (item->mPrevUsedGrip == 0) {
+    if (!item->mPrevUsedGrip) {
         product = (s64) dirX * 0x19a + 0x800;
         dir.y = 0;
         item->mMotion.mVelocity.x = (s32) (product >> 12);

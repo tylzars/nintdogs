@@ -166,7 +166,7 @@ void UpdateAgilityWaitFieldState(struct FieldControl *control) {
         case 1:
             return;
         case 4:
-            if (IsFieldLeaveDone(control) == 0) {
+            if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
@@ -183,7 +183,7 @@ void UpdateAgilityEndFieldState(struct FieldControl *control) {
             TryFinishFieldEnter(control);
             return;
         case 4:
-            if (IsFieldLeaveDone(control) == 0) {
+            if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
@@ -269,7 +269,7 @@ void UpdateAgilityRunFieldState(struct FieldControl *control) {
     phase = control->mStep;
     switch (phase) {
         case 0:
-            if (TryFinishFieldEnter(control) == 0) {
+            if (!TryFinishFieldEnter(control)) {
                 return;
             }
             OpenPendingFieldMessage(control);
@@ -297,7 +297,7 @@ void UpdateAgilityRunFieldState(struct FieldControl *control) {
                     UpdateAgilityRunCourse(control);
                     return;
                 case 1:
-                    if (gMessageWindow->mIsClosed == 0) {
+                    if (!gMessageWindow->mIsClosed) {
                         return;
                     }
                     control->mRunStep = 0;
@@ -312,7 +312,7 @@ void UpdateAgilityRunFieldState(struct FieldControl *control) {
             }
             break;
         case 4:
-            if (IsFieldLeaveDone(control) == 0) {
+            if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
@@ -352,7 +352,7 @@ void UpdateWalkRouteFieldState(struct FieldControl *control) {
             TryFinishFieldEnter(control);
             return;
         case 1:
-            if (IsWalkRouteClosed() != 0) {
+            if (IsWalkRouteClosed()) {
                 RequestFieldState(control, 0x29);
                 StartFieldLeave(control, 1);
                 return;
@@ -365,7 +365,7 @@ void UpdateWalkRouteFieldState(struct FieldControl *control) {
             control->mExitCode = 7;
             return;
         case 4:
-            if (IsFieldLeaveDone(control) == 0) {
+            if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
@@ -389,7 +389,7 @@ void UpdateWalkRouteConfirmFieldState(struct FieldControl *control) {
             return;
         case 1:
             window = gMessageWindow;
-            if (window->mIsClosed == 0) {
+            if (!window->mIsClosed) {
                 return;
             }
             choice = window->mChoice;
@@ -407,7 +407,7 @@ void UpdateWalkRouteConfirmFieldState(struct FieldControl *control) {
             }
             break;
         case 4:
-            if (IsFieldLeaveDone(control) == 0) {
+            if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
@@ -421,38 +421,38 @@ void UpdateWalkRouteConfirmFieldState(struct FieldControl *control) {
 
 BOOL TryLeaveWalkMap(struct FieldControl *control) {
     s32 walkEvent;
-    s32 leaving;
+    BOOL leaving;
 
     walkEvent = GetWalkReadyEvent() + 1;
-    leaving = 0;
+    leaving = FALSE;
     switch (walkEvent) {
         case 2:
             RequestFieldState(control, 0x2b);
-            leaving = 1;
+            leaving = TRUE;
             break;
         case 3:
             control->mStep = 2;
             control->mStateFrames = 0;
             control->mExitCode = 0xb;
-            leaving = 1;
+            leaving = TRUE;
             break;
         case 4:
             control->mStep = 2;
             control->mStateFrames = 0;
             control->mExitCode = 4;
-            leaving = 1;
+            leaving = TRUE;
             break;
         case 5:
             control->mStep = 2;
             control->mStateFrames = 0;
             control->mExitCode = 0xf;
-            leaving = 1;
+            leaving = TRUE;
             break;
         case 6:
             control->mStep = 2;
             control->mStateFrames = 0;
             control->mExitCode = 0x12;
-            leaving = 1;
+            leaving = TRUE;
             break;
     }
     return leaving;
@@ -468,7 +468,7 @@ void UpdateWalkMapFieldState(struct FieldControl *control) {
     phase = control->mStep;
     switch (phase) {
         case 0:
-            if (TryFinishFieldEnter(control) == 0) {
+            if (!TryFinishFieldEnter(control)) {
                 return;
             }
             SetWalkDogAction82();
@@ -478,10 +478,10 @@ void UpdateWalkMapFieldState(struct FieldControl *control) {
             inputControl->mFlags |= 2;
             return;
         case 1:
-            if (TryStartNewItem(control) != 0) {
+            if (TryStartNewItem(control)) {
                 return;
             }
-            if (TryLeaveWalkMap(control) != 0) {
+            if (TryLeaveWalkMap(control)) {
                 return;
             }
             step = control->mRunStep;
@@ -505,7 +505,7 @@ void UpdateWalkMapFieldState(struct FieldControl *control) {
             }
             break;
         case 4:
-            if (IsFieldLeaveDone(control) == 0) {
+            if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);

@@ -33,8 +33,8 @@ void UpdateDogLoader(struct DogLoader *loader) {
     for (i = 0; i < 6; i++) {
         if (slot->mLoadState == 1) {
             file = &slot->mBuffers[slot->mBufferIndex ^ 1]->mFile;
-            if (IsFileReadBusy(file) == 0) {
-                if (IsFileOpen(file) != 0) {
+            if (!IsFileReadBusy(file)) {
+                if (IsFileOpen(file)) {
                     FS_CloseFile(file);
                 }
                 slot->mLoadState = 2;
@@ -110,8 +110,8 @@ NNSG3dResMdlSet *UploadDogModelTex(struct DogLoader *loader) {
         NNS_G3dPlttGetRequiredSize(tex);
         NNS_G3dTexSetTexKey(tex, 0, loader->mTexKey);
         NNS_G3dPlttSetPlttKey(tex, loader->mPlttKey);
-        NNS_G3dTexLoad(tex, 1);
-        NNS_G3dPlttLoad(tex, 1);
+        NNS_G3dTexLoad(tex, TRUE);
+        NNS_G3dPlttLoad(tex, TRUE);
     }
     mdlSet = NNS_G3dGetMdlSet(resource);
     if (tex == NULL) {
@@ -128,7 +128,7 @@ BOOL StartDogArcLoad(struct DogLoader *loader, s32 breed, s32 variant) {
 
     started = FALSE;
     BuildDogArcPath(path, 0x40, breed, variant);
-    if (FS_OpenFile(&loader->mArcFile, path) != 0) {
+    if (FS_OpenFile(&loader->mArcFile, path)) {
         size = loader->mArcFile.mProp.w.mUnk_08 - loader->mArcFile.mProp.w.mUnk_04;
         block = HeapAllocAligned(loader->mHeap, ((size + 0xf) & ~0xf) + 0x60, 0x10);
         FS_ReadFileAsync(&loader->mArcFile, block + 0x60, size);
@@ -194,7 +194,7 @@ void *LoadFileToHeap(NNSFndHeapHandle heap, char *path) {
 
     data = NULL;
     InitFile(&file.mFile);
-    if (FS_OpenFile(&file.mFile, path) != 0) {
+    if (FS_OpenFile(&file.mFile, path)) {
         size = file.mFile.mProp.w.mUnk_08 - file.mFile.mProp.w.mUnk_04;
         data = HeapAlloc(heap, size);
         FS_ReadFile(&file.mFile, data, size);
@@ -212,7 +212,7 @@ FSArchive *LoadArchiveToHeap(void *heap, void *mountName, char *path) {
 
     archive = NULL;
     InitFile(&file.mFile);
-    if (FS_OpenFile(&file.mFile, path) != 0) {
+    if (FS_OpenFile(&file.mFile, path)) {
         size = file.mFile.mProp.w.mUnk_08 - file.mFile.mProp.w.mUnk_04;
         block = HeapAllocAligned(heap, ((size + 0xf) & ~0xf) + 0x60, 0x10);
         if (block != NULL) {

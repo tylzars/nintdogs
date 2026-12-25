@@ -94,7 +94,7 @@ struct MicSampleBlock *ReadMicSamples(void) {
     vu16 zero;
 
     if (gMicMuteTimer != 0) {
-        if (gMicBlockClearPending != 0) {
+        if (gMicBlockClearPending) {
             zero = 0;
             MIi_CpuClear16(zero, gMicSampleBlock.mSamples, 0x10a);
             gMicSampleBlock.mSampleCount = 0x85;

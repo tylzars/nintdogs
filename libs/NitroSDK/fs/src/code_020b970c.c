@@ -293,13 +293,13 @@ void InitDogCamera(struct DogCamera *camera) {
     camera->mPrevDogIndex = -1;
     camera->mNextBlendKind = CAMERA_BLEND_DEFAULT;
     camera->mBlendKind = CAMERA_BLEND_DEFAULT;
-    camera->mCutRequested = 1;
+    camera->mCutRequested = TRUE;
     camera->mTargetEaseTimer = 0;
     camera->mEaseStartTarget = camera->mView.mTarget;
     if (DoesAnyDogHaveSetupBit2() != 0) {
-        camera->mFieldViewPending = 1;
+        camera->mFieldViewPending = TRUE;
     } else {
-        camera->mFieldViewPending = 0;
+        camera->mFieldViewPending = FALSE;
     }
     camera->mPrevItemKind = -1;
     fieldMode = GetFieldCameraMode();

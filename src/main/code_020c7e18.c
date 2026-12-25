@@ -108,7 +108,7 @@ struct DogLoader *CreateDogLoader(void *heap, s32 *modelHeap, s32 objectSize, s3
     loader->mPlttKey = 0;
     loader->mUnk_bc = 0;
     slot = loader->mAnmSlots;
-    noBuffer = 0;
+    noBuffer = NULL;
     for (i = 0; i < 6; i++) {
         slot->mBufferIndex = 1;
         slot->mLoadState = 0;
@@ -142,10 +142,10 @@ s32 AllocDogLoaderVram(struct DogLoader *loader) {
 }
 
 // Unless breed is 0xffff, starts the dog archive read and runs the loader until the model is up
-s32 LoadDogArcAndWait(struct DogLoader *loader, s32 breed, s32 variant) {
-    s32 started;
+BOOL LoadDogArcAndWait(struct DogLoader *loader, s32 breed, s32 variant) {
+    BOOL started;
 
-    started = 0;
+    started = FALSE;
     if (breed != 0xffff) {
         started = StartDogArcLoad(loader, breed, variant);
         do {
@@ -158,11 +158,11 @@ s32 LoadDogArcAndWait(struct DogLoader *loader, s32 breed, s32 variant) {
 }
 
 BOOL RequestDogModelRelease(struct DogLoader *loader) {
-    s32 requested;
+    BOOL requested;
 
-    requested = 0;
+    requested = FALSE;
     if (loader->mState == 4) {
-        requested = 1;
+        requested = TRUE;
         loader->mState = 5;
     }
     return requested;

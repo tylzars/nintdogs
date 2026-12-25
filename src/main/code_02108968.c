@@ -34,10 +34,10 @@ void InitDsJudge(struct DsJudgeScreen *screen) {
     SetLayerCellLayout(0, layout);
     SetLayerNceData(0, objBank);
     SetLayerPalette(0, palette);
-    InitNumberDisplay(&screen->mFirstJudgeDigits, 0, 0x15, 4, 3, screen->mScores.mUnk_00, 0, 0);
-    InitNumberDisplay(&screen->mSecondJudgeDigits, 0, 0x15, 8, 3, values->mUnk_04, 0, 0);
-    InitNumberDisplay(&screen->mThirdJudgeDigits, 0, 0x15, 0xc, 3, values->mUnk_08, 0, 0);
-    InitNumberDisplay(&screen->mScoreDigits, 0, 0x1f, 0x10, 4, values->mUnk_0c, 0, 0);
+    InitNumberDisplay(&screen->mFirstJudgeDigits, 0, 0x15, 4, 3, screen->mScores.mUnk_00, FALSE, 0);
+    InitNumberDisplay(&screen->mSecondJudgeDigits, 0, 0x15, 8, 3, values->mUnk_04, FALSE, 0);
+    InitNumberDisplay(&screen->mThirdJudgeDigits, 0, 0x15, 0xc, 3, values->mUnk_08, FALSE, 0);
+    InitNumberDisplay(&screen->mScoreDigits, 0, 0x1f, 0x10, 4, values->mUnk_0c, FALSE, 0);
     InitSlideByOffset(&screen->mFirstJudgeSlide, 0, gDsJudgeFirstSlideCells, 0, 0, -0x40, 8);
     InitSlideByOffset(&screen->mSecondJudgeSlide, 0, gDsJudgeSecondSlideCells, 1, 0, -0x40, 8);
     InitSlideByOffset(&screen->mThirdJudgeSlide, 0, gDsJudgeThirdSlideCells, 2, 0, -0x40, 8);
@@ -55,7 +55,7 @@ void AdvanceDsJudge(struct DsJudgeScreen *screen) {
 
     slide = &screen->mFirstJudgeSlide;
     for (index = 0; index < 4; index++) {
-        UpdateSlide(slide, 0);
+        UpdateSlide(slide, FALSE);
         slide++;
     }
 }
@@ -97,12 +97,12 @@ void AdvanceDsJudgeOpen(struct DsJudgeScreen *screen, s32 a1) {
     }
     screen->mStateFrames++;
     if (screen->mStateFrames > 0xbe) {
-        gPanel->mOpenDone = 1;
+        gPanel->mOpenDone = TRUE;
     }
 }
 
 void NopSetupDsJudgeClose(void) {}
 
 void AdvanceDsJudgeClose(void) {
-    gPanel->mCloseDone = 1;
+    gPanel->mCloseDone = TRUE;
 }

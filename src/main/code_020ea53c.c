@@ -26,7 +26,7 @@ void UpdateTutorialFieldState(struct FieldControl *control) {
     phase = control->mStep;
     switch (phase) {
         case 0:
-            if (TryFinishFieldEnter(control) == 0) {
+            if (!TryFinishFieldEnter(control)) {
                 return;
             }
             OpenPendingFieldMessage(control);
@@ -58,7 +58,7 @@ void UpdateTutorialFieldState(struct FieldControl *control) {
             UpdateTutorialStep(control);
             return;
         case 4:
-            if (IsFieldLeaveDone(control) == 0) {
+            if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
@@ -85,7 +85,7 @@ void UpdateTutorialKeyboardFieldState(struct FieldControl *control) {
             UpdateTutorialStep(control);
             return;
         case 4:
-            if (IsFieldLeaveDone(control) == 0) {
+            if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
@@ -112,7 +112,7 @@ void UpdateTutorialPracticeFieldState(struct FieldControl *control) {
             if (gMessageWindow->mState != 0) {
                 return;
             }
-            if (IsFieldLeaveDone(control) == 0) {
+            if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
@@ -138,7 +138,7 @@ void UpdateDogHotelModeWork(struct DogHotelModeWork *work) {
         default:
             return;
         case 0:
-            if (AreBrightnessFadesClear() != 0) {
+            if (AreBrightnessFadesClear()) {
                 work->mState = DOG_HOTEL_WORK_RUNNING;
                 work->mStateFrames = 0;
             }
@@ -175,13 +175,13 @@ struct DogHotelModeWork *CreateDogHotelModeWork(NNSFndHeapHandle heap) {
 
 s32 RunKennel(s32 withIntro) {
     s32 result;
-    s32 running;
+    BOOL running;
     NNSFndHeapHandle heap;
     s32 exitCode;
     struct HeapCall task;
 
     result = 0;
-    running = 1;
+    running = TRUE;
     heap = GetHeap(GetCurrentHeapCall());
     if (withIntro != 0) {
         CreateFieldSetup(heap);
@@ -191,7 +191,7 @@ s32 RunKennel(s32 withIntro) {
         InitHeapCall(&task, RunField);
         RunHeapCall(&task, NULL);
     }
-    while (running != 0) {
+    while (running) {
         SetupKennelField();
         InitHeapCall(&task, RunField);
         exitCode = RunHeapCall(&task, NULL);
@@ -200,7 +200,7 @@ s32 RunKennel(s32 withIntro) {
             InitHeapCall(&task, RunField);
             RunHeapCall(&task, NULL);
         } else {
-            running = 0;
+            running = FALSE;
             if (exitCode != 1) {
                 result = 1;
             }
@@ -251,7 +251,7 @@ void UpdateTrickLearnedFieldState(struct FieldControl *control) {
     phase = control->mStep;
     switch (phase) {
         case 0:
-            if (TryFinishFieldEnter(control) == 0) {
+            if (!TryFinishFieldEnter(control)) {
                 return;
             }
             if (gFieldSetup->mMode == 0x11) {
@@ -261,14 +261,14 @@ void UpdateTrickLearnedFieldState(struct FieldControl *control) {
             OpenMessageWindow(2, 0xc1d, NULL, GetTrickMessageInsert, NULL);
             return;
         case 1:
-            if (gMessageWindow->mIsClosed == 0) {
+            if (!gMessageWindow->mIsClosed) {
                 return;
             }
             RequestFieldState(control, 0x16);
             StartFieldLeave(control, 0);
             return;
         case 4:
-            if (IsFieldLeaveDone(control) == 0) {
+            if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
@@ -298,7 +298,7 @@ void UpdateTrickNameEntryFieldState(struct FieldControl *control) {
             unusable = 0;
             if (*text == 0) {
                 unusable = 1;
-            } else if (IsOnlySpaces(text) != 0) {
+            } else if (IsOnlySpaces(text)) {
                 unusable = 2;
             }
             switch (unusable) {
@@ -317,7 +317,7 @@ void UpdateTrickNameEntryFieldState(struct FieldControl *control) {
             OpenMessageWindow(2, 0xc1e, NULL, NULL, NULL);
             return;
         case 4:
-            if (IsFieldLeaveDone(control) == 0) {
+            if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
@@ -338,7 +338,7 @@ void UpdateTrickNameRetryFieldState(struct FieldControl *control) {
             TryFinishFieldEnter(control);
             return;
         case 1:
-            if (gMessageWindow->mIsClosed == 0) {
+            if (!gMessageWindow->mIsClosed) {
                 return;
             }
             RequestFieldState(control, 0x16);
@@ -346,7 +346,7 @@ void UpdateTrickNameRetryFieldState(struct FieldControl *control) {
             ResetKeyboardInput();
             return;
         case 4:
-            if (IsFieldLeaveDone(control) == 0) {
+            if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
@@ -376,7 +376,7 @@ void UpdateTrickNameConfirmStep(struct FieldControl *control) {
             return;
         case 0:
             window = gMessageWindow;
-            if (window->mIsClosed == 0) {
+            if (!window->mIsClosed) {
                 return;
             }
             choice = window->mChoice;
@@ -386,7 +386,7 @@ void UpdateTrickNameConfirmStep(struct FieldControl *control) {
                 case 0:
                     if (gFieldSetup->mMode != 0x11) {
                         control->mRunStep = 1;
-                        OpenMessageWindow(0, 0x4b0, 0, GetTrickMessageInsert, 0);
+                        OpenMessageWindow(0, 0x4b0, 0, GetTrickMessageInsert, FALSE);
                     } else {
                         RequestFieldState(control, 0x19);
                         StartFieldLeave(control, 0);
@@ -435,7 +435,7 @@ void UpdateTrickNameConfirmFieldState(struct FieldControl *control) {
     phase = control->mStep;
     switch (phase) {
         case 0:
-            if (TryFinishFieldEnter(control) == 0) {
+            if (!TryFinishFieldEnter(control)) {
                 return;
             }
             control->mRunStep = 0;
@@ -445,7 +445,7 @@ void UpdateTrickNameConfirmFieldState(struct FieldControl *control) {
             UpdateTrickNameConfirmStep(control);
             return;
         case 4:
-            if (IsFieldLeaveDone(control) == 0) {
+            if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
@@ -467,7 +467,7 @@ void UpdateTrickNamedFieldState(struct FieldControl *control) {
             TryFinishFieldEnter(control);
             return;
         case 1:
-            if (gMessageWindow->mIsClosed == 0) {
+            if (!gMessageWindow->mIsClosed) {
                 return;
             }
             if (gFieldSetup->mMode != 0x11) {
@@ -486,7 +486,7 @@ void UpdateTrickNamedFieldState(struct FieldControl *control) {
             control->mNamedTrickIndex = -1;
             return;
         case 4:
-            if (IsFieldLeaveDone(control) == 0) {
+            if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);

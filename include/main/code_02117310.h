@@ -20,7 +20,7 @@ struct RecordPlayer {
     /* 010 */ u16 mGrabDiscAngle;
     /* 012 */ u16 mGrabDiscTouchAngle;
     /* 014 */ s32 mDragAngle;
-    /* 018 */ s32 mIsDiscSpinning;
+    /* 018 */ BOOL mIsDiscSpinning;
     /* 01c */ u16 mArmAngle;
     /* 01e */ u8 pad_1e[0x2];
     /* 020 */ s32 mArmTipX;
@@ -38,9 +38,9 @@ struct RecordPlayer {
     /* 04c */ u16 mGrabTouchX;
     /* 04e */ u16 mGrabTouchY;
     /* 050 */ s32 mBlinkFrames;
-    /* 054 */ s32 mUseSeqSound;
-    /* 058 */ s32 mIsSoundPaused;
-    /* 05c */ s32 mIsButtonLocked;
+    /* 054 */ BOOL mUseSeqSound;
+    /* 058 */ BOOL mIsSoundPaused;
+    /* 05c */ BOOL mIsButtonLocked;
     /* 060 */ struct RectTable *mButtonRects;
     /* 064 */ struct CellLayout *mCellLayout;
     /* 068 */ NceData *mImages;
@@ -59,7 +59,7 @@ struct RecordPlayer {
     /* 09c */ struct ScreenMapData *mBarScreenMap;
     /* 0a0 */ struct ScreenMapData *mBaseScreenMap;
     /* 0a4 */ struct CellState mCells[11];
-    /* 154 */ s32 mIsDisplayPending;
+    /* 154 */ BOOL mIsDisplayPending;
 };
 
 void InitRecordItem(struct ItemObject *item, NNSFndHeapHandle heap, s32 discKind);

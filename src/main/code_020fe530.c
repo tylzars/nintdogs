@@ -25,7 +25,7 @@ struct SceneHandlers gItemGroupSceneHandlers = {0,
                                                 SetupItemGroupSceneLeave,
                                                 UpdateItemGroupSceneLeave};
 
-s32 IsConsoleHeapRecorded(void) {
+BOOL IsConsoleHeapRecorded(void) {
     return gConsoleArchives->mHeapStateRecorded;
 }
 
@@ -62,10 +62,10 @@ void InitItemGroupScene(struct ItemGroupScene *param) {
     SetLayerNceData(2, charData);
     SetLayerPalette(2, nceData);
     gConsole->mTextBoxPool.mUnk_7350 = 5;
-    gConsole->mTextBoxPool.mUnk_7354 = 1;
+    gConsole->mTextBoxPool.mUnk_7354 = TRUE;
     LoadConsoleSubBg(0xa, "/item_group_bg.NCLR", "/item_group_bg.NCGR", "", "/item_group_bg.NSCR");
     for (groupIndex = 0; groupIndex < 7; groupIndex++) {
-        SetCellVisible(2, (u16) (groupIndex + 0xe), 0);
+        SetCellVisible(2, (u16) (groupIndex + 0xe), FALSE);
     }
     SetConsoleMessageFile(2, 0, 3);
     ResetTextBoxes();
@@ -82,13 +82,13 @@ void InitItemGroupScene(struct ItemGroupScene *param) {
     }
     param->mEntryIndex = -1;
     ResetKeepButtons();
-    SetKeepTouchEnabled(0);
+    SetKeepTouchEnabled(FALSE);
 }
 
 void NopUpdateItemGroupScene(void) {}
 
 void SetupItemGroupSceneMain(struct ItemGroupScene *work) {
-    SetKeepTouchEnabled(1);
+    SetKeepTouchEnabled(TRUE);
     work->mState = ITEM_GROUP_STATE_INPUT;
     work->mWaitFrames = 0;
 }
@@ -111,7 +111,7 @@ void UpdateItemGroupSceneMain(struct ItemGroupScene *work) {
                 work->mState = ITEM_GROUP_STATE_BACK;
                 return;
             }
-            if (console->mSubTouchEnabled == 0) {
+            if (!console->mSubTouchEnabled) {
                 return;
             }
             touchY = gTouchState.mY;
@@ -148,9 +148,9 @@ void UpdateItemGroupSceneMain(struct ItemGroupScene *work) {
             }
             work->mTouchX = touchX;
             work->mTouchY = touchY;
-            SetCellVisible(2, (u16) (rect + 0xe), 1);
+            SetCellVisible(2, (u16) (rect + 0xe), TRUE);
             PlayItemGroupButtonSound();
-            SetKeepTouchEnabled(0);
+            SetKeepTouchEnabled(FALSE);
             work->mState = ITEM_GROUP_STATE_PICKED;
             return;
         case ITEM_GROUP_STATE_PICKED:
@@ -213,7 +213,7 @@ void UpdateItemGroupSceneEnter(struct ItemGroupScene *frames) {
             break;
         case 7:
         case 0xc:
-            if (IsCircleWipeDone() != 0) {
+            if (IsCircleWipeDone()) {
                 FinishConsoleSceneEnter();
                 RequestCircleWipeEnd();
             }
@@ -235,18 +235,18 @@ void UpdateItemGroupSceneLeave(void) {
     console = gConsole;
     nextScene = console->mNextScene;
     if (nextScene == 3) {
-        if (IsSubBrightnessFadeFaded() == 0) {
+        if (!IsSubBrightnessFadeFaded()) {
             return;
         }
-        gConsole->mLeaveDone = 1;
+        gConsole->mLeaveDone = TRUE;
         return;
     }
     if (nextScene == 4) {
-        console->mLeaveDone = 1;
+        console->mLeaveDone = TRUE;
         return;
     }
     if (console->mFadeLevel == 0) {
-        console->mLeaveDone = 1;
+        console->mLeaveDone = TRUE;
     }
 }
 

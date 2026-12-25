@@ -43,5 +43,5 @@ void UpdateOptionSystemSceneEnter(void) {
 void NopSetupOptionSystemSceneLeave(void) {}
 
 void UpdateOptionSystemSceneLeave(void) {
-    gConsole->mLeaveDone = 1;
+    gConsole->mLeaveDone = TRUE;
 }

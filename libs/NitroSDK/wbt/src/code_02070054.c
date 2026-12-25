@@ -46,7 +46,7 @@ s32 TrySetNextRequest(WBTCommand *a) {
     WBTCommand *p;
 
     s = OS_DisableInterrupts();
-    if (gBlockTransferSetupFlag != 1) {
+    if (gBlockTransferSetupFlag != TRUE) {
         OS_RestoreInterrupts(s);
         return 0;
     }

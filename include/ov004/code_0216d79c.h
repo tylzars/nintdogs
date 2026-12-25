@@ -17,7 +17,7 @@ struct LeadObject {
     /* d8 */ s32 mSlackLength;
     /* dc */ s16 mDogIndex;
     /* de */ u8 pad_de[0x2];
-    /* e0 */ s32 mIsSecondLead;
+    /* e0 */ BOOL mIsSecondLead;
 };
 
 extern const u8 gLeadJoint05Name[];

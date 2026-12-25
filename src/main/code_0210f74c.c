@@ -69,7 +69,7 @@ void InitCarItem(struct ItemObject *item, NNSFndHeapHandle heap, s32 kind) {
     item->mMotion.mVelocity.z = 0;
     work->mSpeed = 0;
     work->mSpinTurn = 0;
-    work->mIsSkidding = 0;
+    work->mIsSkidding = FALSE;
     itemKind = item->mStatus.mKind;
     switch (itemKind) {
         case 0x40:

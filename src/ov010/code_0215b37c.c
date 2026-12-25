@@ -49,7 +49,7 @@ struct SlotGraphView *CreateSlotGraphView(NNSFndHeapHandle heap) {
             view->mScreenMap[tile] = tile;
         }
     }
-    view->mMicRunning = 0;
+    view->mMicRunning = FALSE;
     view->mMicMode = 0;
     view->mUnk_00[0] = -1;
     view->mUnk_04 = -1;

@@ -125,13 +125,13 @@ void UpdateOpeningSceneLeave(struct OpeningScene *frames) {
 struct ScriptMessage *ResetScriptMessage(struct ScriptMessage *player) {
     u32 index;
 
-    player->mEnabled = 0;
+    player->mEnabled = FALSE;
     player->mUnk_04 = 0;
     player->mUnk_08 = 0;
-    player->mFinished = 0;
-    player->mCountCue = 0;
-    player->mResultCue = 0;
-    player->mEndCue = 0;
+    player->mFinished = FALSE;
+    player->mCountCue = FALSE;
+    player->mResultCue = FALSE;
+    player->mEndCue = FALSE;
     player->mTalkKind = 0;
     player->mMessageFileIndex = 0;
     player->mUnk_24 = 0;
@@ -230,10 +230,10 @@ void ProcessScriptCommand(struct ScriptMessage *player, struct ScriptWindow *win
             ShowScriptTalkKindCell(player->mTalkKind);
             break;
         case 6:
-            player->mCountCue = 1;
+            player->mCountCue = TRUE;
             break;
         case 8:
-            player->mResultCue = 1;
+            player->mResultCue = TRUE;
             break;
         case 9:
             SetTalkVolumePercent(window->mVolumePercent);
@@ -242,7 +242,7 @@ void ProcessScriptCommand(struct ScriptMessage *player, struct ScriptWindow *win
             MoveMusicPercent(window->mVolumePercent);
             break;
         case 0xb:
-            player->mEndCue = 1;
+            player->mEndCue = TRUE;
             break;
         case 1:
             OpenScriptNext();
@@ -254,11 +254,11 @@ void ProcessScriptCommand(struct ScriptMessage *player, struct ScriptWindow *win
     if (window->mState != 3) {
         return;
     }
-    if (IsScriptNextPressed() == 0) {
+    if (!IsScriptNextPressed()) {
         return;
     }
-    window->mAdvanceRequested = 1;
-    SetScriptNextOpen(0);
+    window->mAdvanceRequested = TRUE;
+    SetScriptNextOpen(FALSE);
 }
 
 void UpdateScriptMessage(struct ScriptMessage *player) {
@@ -267,20 +267,20 @@ void UpdateScriptMessage(struct ScriptMessage *player) {
     s32 windowState;
     s32 touchBits;
     s32 windowFlags;
-    s32 isTouched;
-    s32 isWaitingNext;
+    BOOL isTouched;
+    BOOL isWaitingNext;
 
     console = gConsole;
     window = &console->mMessageWindow;
-    if (player->mEnabled == 0) {
+    if (!player->mEnabled) {
         return;
     }
     windowState = window->mState;
-    isWaitingNext = windowState == 3 ? 1 : 0;
+    isWaitingNext = windowState == 3 ? TRUE : FALSE;
     touchBits = gTouchState.mFlags;
     windowFlags = window->mFlags;
     isTouched = (touchBits & 2) != 0;
-    if ((windowFlags & 2) == 0 && isTouched != 0 && !isWaitingNext) {
+    if ((windowFlags & 2) == 0 && isTouched && !isWaitingNext) {
         TryHurryScriptWindow(window);
     }
     if (UpdateScriptWindow(window) != 0) {

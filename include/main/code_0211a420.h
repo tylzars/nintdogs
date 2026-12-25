@@ -38,13 +38,13 @@ struct ItemViewAxisX {
 
 struct ItemView3d {
     /* 00 */ struct ModelObject *mModel;
-    /* 04 */ s32 mVisible;
+    /* 04 */ BOOL mVisible;
     /* 08 */ s32 mModelY;
     /* 0c */ s32 mCameraDistance;
     /* 10 */ u16 mModelId;
     /* 12 */ u8 pad_12[0x2];
-    /* 14 */ s32 mLoadRequested;
-    /* 18 */ s32 mLoading;
+    /* 14 */ BOOL mLoadRequested;
+    /* 18 */ BOOL mLoading;
     /* 1c */ struct ModelLoader *mLoader;
     /* 20 */ void *mView3d;
     /* 24 */ struct ItemEntry *mItem;

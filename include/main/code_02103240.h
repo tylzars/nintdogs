@@ -5,7 +5,7 @@
 #include "main/code_02103658.h"
 
 struct IconSlot {
-    /* 00 */ s32 mTransferPending;
+    /* 00 */ BOOL mTransferPending;
     /* 04 */ void *mChars;
     /* 08 */ NNSG2dBinaryFileHeader *mCellLayout;
     /* 0c */ NceData *mImages;
@@ -16,7 +16,7 @@ struct IconSlot {
 };
 
 struct CellLayer {
-    /* 00 */ s32 mTransferPending;
+    /* 00 */ BOOL mTransferPending;
     /* 04 */ struct RectTable *mRects;
     /* 08 */ struct CellLayout *mCellLayout;
     /* 0c */ NceData *mImages;

@@ -122,7 +122,7 @@ void UpdateNetConnectFieldState(struct FieldControl *control) {
             TryFinishFieldEnter(control);
             return;
         case 4:
-            if (IsFieldLeaveDone(control) == 0) {
+            if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
@@ -184,7 +184,7 @@ void ApplyNetPartnerData(struct NetConnectModeWork *work) {
     }
     AddFriendRecord(GetNetDataOwnerProfile(gFieldWork->mReceivedNetData));
     data = gFieldWork->mReceivedNetData;
-    if (data->mVoice.mIsRecorded != 0) {
+    if (data->mVoice.mIsRecorded) {
         voice = gPartnerVoice;
         SetLastProfileId(&GetNetDataOwnerProfile(data)->mProfile.mProfileId);
         CopyNetDataVoice(voice, data);
@@ -196,7 +196,7 @@ void ApplyNetPartnerData(struct NetConnectModeWork *work) {
     }
     profile = &GetNetDataOwnerProfile(gFieldWork->mReceivedNetData)->mProfile.mProfileId;
     address = GetNetDataMacAddress(gFieldWork->mReceivedNetData);
-    if (IsNewUnlockSender(profile, address) != 0) {
+    if (IsNewUnlockSender(profile, address)) {
         dogKind = GetNetDataDog(gFieldWork->mReceivedNetData)->mBreed;
         senderKind = gFieldWork->mReceivedNetData->mSenderKind;
         if (GetItemCount(4, (s16) dogKind) <= 0) {
@@ -224,7 +224,7 @@ void UpdateNetConnectSearch(struct NetConnectModeWork *work) {
     switch (step) {
         case 0:
             work->mStateFrames++;
-            if (IsBlockP2pHardwareOff() == 0) {
+            if (!IsBlockP2pHardwareOff()) {
                 return;
             }
             if (work->mStateFrames < 0x14) {
@@ -236,7 +236,7 @@ void UpdateNetConnectSearch(struct NetConnectModeWork *work) {
             return;
         case 1:
             window = gMessageWindow;
-            if (window->mIsClosed == 0) {
+            if (!window->mIsClosed) {
                 return;
             }
             choice = window->mChoice;
@@ -256,12 +256,12 @@ void UpdateNetConnectSearch(struct NetConnectModeWork *work) {
             }
             break;
         case 2:
-            if (ShutDownWireless() != 0) {
+            if (ShutDownWireless()) {
                 work->mStep = 3;
             }
             return;
         case 3:
-            if (gMessageWindow->mIsClosed == 0) {
+            if (!gMessageWindow->mIsClosed) {
                 return;
             }
             work->mState = NET_CONNECT_WORK_FINISH;
@@ -276,7 +276,7 @@ void UpdateNetConnectSearch(struct NetConnectModeWork *work) {
             return;
         case 4:
             exchange = gBlockExchange;
-            if (exchange->mCompleted != 0) {
+            if (exchange->mCompleted) {
                 work->mStep = 5;
                 return;
             }
@@ -286,7 +286,7 @@ void UpdateNetConnectSearch(struct NetConnectModeWork *work) {
                 return;
             }
             messageWindow = gMessageWindow;
-            if (messageWindow->mIsClosed == 0) {
+            if (!messageWindow->mIsClosed) {
                 return;
             }
             if (messageWindow->mChoice < 0) {
@@ -324,14 +324,14 @@ void UpdateNetConnectModeWork(struct NetConnectModeWork *work) {
             UpdateNetConnectSearch(work);
             return;
         case NET_CONNECT_WORK_RECEIVED:
-            if (gMessageWindow->mIsClosed == 0) {
+            if (!gMessageWindow->mIsClosed) {
                 return;
             }
             work->mState = NET_CONNECT_WORK_SAVING;
             OpenMessageWindow(0, 0x4b0, NULL, GetNetConnectMessageInsert, NULL);
             return;
         case NET_CONNECT_WORK_GO_HOME:
-            if (gMessageWindow->mIsClosed == 0) {
+            if (!gMessageWindow->mIsClosed) {
                 return;
             }
             work->mState = NET_CONNECT_WORK_FINISH;
@@ -362,7 +362,7 @@ void UpdateNetConnectModeWork(struct NetConnectModeWork *work) {
             }
             work->mState = 1;
             work->mDone = 1;
-            if (gSystemFlags.mPictoChatScanOn == 0) {
+            if (!gSystemFlags.mPictoChatScanOn) {
                 return;
             }
             StartPictoChatScan();
@@ -397,11 +397,11 @@ void UpdateMapFieldState(struct FieldControl *control) {
             TryFinishFieldEnter(control);
             return;
         case 1:
-            if (TryLeaveIdleField(control) != 0) {
+            if (TryLeaveIdleField(control)) {
                 return;
             }
             if (control->mRunStep == 1) {
-                if (gMessageWindow->mIsClosed == 0) {
+                if (!gMessageWindow->mIsClosed) {
                     return;
                 }
                 control->mRunStep = 0;
@@ -421,7 +421,7 @@ void UpdateMapFieldState(struct FieldControl *control) {
             choice = console->mMapChoice;
             switch (choice) {
                 case 1:
-                    if (IsInteriorOrderPending() == 0) {
+                    if (!IsInteriorOrderPending()) {
                         control->mExitCode = 0xc;
                         return;
                     }
@@ -446,7 +446,7 @@ void UpdateMapFieldState(struct FieldControl *control) {
             }
             break;
         case 4:
-            if (IsFieldLeaveDone(control) == 0) {
+            if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);

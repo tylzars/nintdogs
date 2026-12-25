@@ -44,18 +44,18 @@ void UpdateNewItemStep(struct FieldControl *control) {
     step = control->mNewItemStep;
     switch (step) {
         case 0:
-            if (IsBringingDogWaiting() == 0) {
+            if (!IsBringingDogWaiting()) {
                 return;
             }
             control->mNewItemStep = 1;
             if (gFieldSetup->mMode != 0xb) {
-                OpenMessageWindow(2, 0xce5, 0, GetNewItemMessageInsert, 0);
+                OpenMessageWindow(2, 0xce5, 0, GetNewItemMessageInsert, FALSE);
                 return;
             }
-            OpenMessageWindow(2, 0xcfa, 0, GetNewItemMessageInsert, 0);
+            OpenMessageWindow(2, 0xcfa, 0, GetNewItemMessageInsert, FALSE);
             return;
         case 1:
-            if (gMessageWindow->mIsClosed == 0) {
+            if (!gMessageWindow->mIsClosed) {
                 return;
             }
             mode = gFieldSetup->mMode;
@@ -79,13 +79,13 @@ void UpdateNewItemStep(struct FieldControl *control) {
                     break;
             }
             control->mNewItemStep = 2;
-            OpenMessageWindow(2, 0xce7, 0, GetNewItemMessageInsert, 0);
+            OpenMessageWindow(2, 0xce7, 0, GetNewItemMessageInsert, FALSE);
             EmitItemBoxOpenEffects(object);
             ResetFieldItem(control);
             PlayJingleAndLowerMusic(0x1d, 0x7f);
             return;
         case 2:
-            if (gMessageWindow->mIsClosed != 0) {
+            if (gMessageWindow->mIsClosed) {
                 control->mNewItemStep = 3;
             }
             return;
@@ -125,7 +125,7 @@ void UpdateNewItemFieldState(struct FieldControl *control) {
             UpdateNewItemStep(control);
             return;
         case 4:
-            if (IsFieldLeaveDone(control) == 0) {
+            if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
@@ -154,7 +154,7 @@ void UpdateVoiceMessageFieldState(struct FieldControl *control) {
     phase = control->mStep;
     switch (phase) {
         case 0:
-            if (TryFinishFieldEnter(control) != 0) {
+            if (TryFinishFieldEnter(control)) {
                 control->mRunStep = 0;
             }
             return;
@@ -164,7 +164,7 @@ void UpdateVoiceMessageFieldState(struct FieldControl *control) {
                 default:
                     return;
                 case 0:
-                    if (gMessageWindow->mIsClosed == 0) {
+                    if (!gMessageWindow->mIsClosed) {
                         return;
                     }
                     control->mRunStep = 1;
@@ -172,7 +172,7 @@ void UpdateVoiceMessageFieldState(struct FieldControl *control) {
                     PlayMessageVoice();
                     return;
                 case 1:
-                    if (gMessageWindow->mIsClosed == 0) {
+                    if (!gMessageWindow->mIsClosed) {
                         return;
                     }
                     RequestFieldState(control, 2);
@@ -182,7 +182,7 @@ void UpdateVoiceMessageFieldState(struct FieldControl *control) {
             }
             break;
         case 4:
-            if (IsFieldLeaveDone(control) == 0) {
+            if (!IsFieldLeaveDone(control)) {
                 return;
             }
             control->mRunStep = 0;
@@ -208,7 +208,7 @@ void UpdateKennelModeWork(struct FieldModeWork *work) {
         default:
             return;
         case 0:
-            if (AreBrightnessFadesClear() != 0) {
+            if (AreBrightnessFadesClear()) {
                 work->mState = KENNEL_WORK_PICK_DOG;
                 work->mStateFrames = 0;
             }
@@ -232,7 +232,7 @@ void UpdateKennelModeWork(struct FieldModeWork *work) {
                 return;
             }
             work->mState = 1;
-            work->mDone = 1;
+            work->mDone = TRUE;
             return;
         case KENNEL_WORK_SAVING:
             work->mStateFrames++;
@@ -252,7 +252,7 @@ void UpdateKennelModeWork(struct FieldModeWork *work) {
             QueueSaveEntry(1, slot, 0, 1);
             WaitSaveQueue();
             work->mState = 1;
-            work->mDone = 1;
+            work->mDone = TRUE;
             CloseMessageWindow();
             return;
     }
@@ -325,7 +325,7 @@ void UpdateWalkMeetFieldState(struct FieldControl *control) {
     s32 record;
     struct FieldControl *fieldControl;
     struct FieldControl *inputControl;
-    s32 finished;
+    BOOL finished;
     s32 keepPress;
     s32 firstResult;
     s32 lateResult;
@@ -348,16 +348,16 @@ void UpdateWalkMeetFieldState(struct FieldControl *control) {
         case 2:
             return;
         case 0:
-            if (TryFinishFieldEnter(control) == 0) {
+            if (!TryFinishFieldEnter(control)) {
                 return;
             }
-            OpenMessageWindow(2, 0xd48, 0, GetWalkMeetMessageInsert, 0);
+            OpenMessageWindow(2, 0xd48, 0, GetWalkMeetMessageInsert, FALSE);
             return;
         case 1:
             step = control->mWalkMeetStep;
             switch (step) {
                 case 0:
-                    if (gMessageWindow->mIsClosed == 0) {
+                    if (!gMessageWindow->mIsClosed) {
                         return;
                     }
                     GetDogObject(guestSlot);
@@ -365,11 +365,11 @@ void UpdateWalkMeetFieldState(struct FieldControl *control) {
                     switch (relation) {
                         default:
                             if (relation == 2) {
-                                OpenMessageWindow(2, 0xd49, 0, GetWalkMeetMessageInsert, 0);
+                                OpenMessageWindow(2, 0xd49, 0, GetWalkMeetMessageInsert, FALSE);
                             }
                             break;
                         case 1:
-                            OpenMessageWindow(2, 0xd4a, 0, GetWalkMeetMessageInsert, 0);
+                            OpenMessageWindow(2, 0xd4a, 0, GetWalkMeetMessageInsert, FALSE);
                             break;
                         case 0:
                             OpenMessageWindow(2, 0xd4b, NULL, GetWalkMeetMessageInsert, NULL);
@@ -379,10 +379,10 @@ void UpdateWalkMeetFieldState(struct FieldControl *control) {
                     control->mStateFrames = 0;
                     record = gWalkData->mNpcRecordIndices[0];
                     PickNpcMessage(&message, record, GetDogObject(gFieldSetup->mDogIndex));
-                    OpenMessageWindow(7, message.mMessageId, message.mVariant, GetNpcMessageTagText, 0);
+                    OpenMessageWindow(7, message.mMessageId, message.mVariant, GetNpcMessageTagText, FALSE);
                     return;
                 case 1:
-                    if (gMessageWindow->mIsClosed == 0) {
+                    if (!gMessageWindow->mIsClosed) {
                         return;
                     }
                     control->mWalkMeetStep = 2;
@@ -395,13 +395,13 @@ void UpdateWalkMeetFieldState(struct FieldControl *control) {
                 case 2:
                     control->mWalkMeetStep = 3;
                     control->mStateFrames = 0;
-                    gConsole->mKeep.mBackButtonBlocked = 0;
+                    gConsole->mKeep.mBackButtonBlocked = FALSE;
                     StartKeepBackSlideIn();
                     return;
                 case 3:
-                    finished = 0;
+                    finished = FALSE;
                     keepPress = gConsole->mKeepPressDone;
-                    if (IsDogMeetResultOpen() == 0 && control->mMeetResult == 3) {
+                    if (!IsDogMeetResultOpen() && control->mMeetResult == 3) {
                         control->mMeetResult = CloseDogMeetResult();
                         firstResult = control->mMeetResult;
                         switch (firstResult) {
@@ -419,11 +419,11 @@ void UpdateWalkMeetFieldState(struct FieldControl *control) {
                     }
                     control->mStateFrames++;
                     if (control->mStateFrames >= 0x708) {
-                        finished = 1;
+                        finished = TRUE;
                     } else if (keepPress == 1) {
-                        finished = 1;
+                        finished = TRUE;
                     }
-                    if (finished == 0) {
+                    if (!finished) {
                         return;
                     }
                     control->mWalkMeetStep = 4;
@@ -451,7 +451,7 @@ void UpdateWalkMeetFieldState(struct FieldControl *control) {
                         default:
                             return;
                         case 2:
-                            OpenMessageWindow(2, 0xd4c, 0, GetWalkMeetMessageInsert, 0);
+                            OpenMessageWindow(2, 0xd4c, 0, GetWalkMeetMessageInsert, FALSE);
                             return;
                         case 1:
                             OpenMessageWindow(2, 0xd4d, NULL, GetWalkMeetMessageInsert, NULL);
@@ -462,7 +462,7 @@ void UpdateWalkMeetFieldState(struct FieldControl *control) {
                     }
                     break;
                 case 4:
-                    if (gMessageWindow->mIsClosed != 0) {
+                    if (gMessageWindow->mIsClosed) {
                         control->mStep = 2;
                         control->mStateFrames = 0;
                         control->mExitCode = 2;

@@ -65,7 +65,7 @@ s16 gRelayState;
 s16 gRelayExchangeCount;
 s32 gRelayExchangeStep;
 struct RelayRecord *gRelayRecord;
-s32 gRelayDebugVisible;
+BOOL gRelayDebugVisible;
 struct RelayRecord *gRelayRecvRecord;
 struct RelayScreen *gRelayScreen;
 
@@ -297,12 +297,12 @@ void UpdateRelayExchange(void) {
 
 void UpdateRelayFinish(void) {
     if (GetRelayP2pStatus() == RELAY_P2P_STATUS_HW_ON) {
-        if (ReturnFalseSaveData() == 0) {
+        if (!ReturnFalseSaveData()) {
             MIi_CpuCopy16(gRelayRecvRecord, gRelayRecord, 0x74f8);
             NopRelayReceivedRecord(gRelayRecvRecord);
         }
         NopUpdateRelayFinish();
-        OpenMessageWindow(0, 0x4b1, 0, 0, 0);
+        OpenMessageWindow(0, 0x4b1, 0, 0, FALSE);
         WriteSaveEntryFooter(0, 0, 0);
         StartSaveQueue();
         QueueSaveEntry(0, 0, 0, 1);
@@ -342,11 +342,11 @@ void UpdateRelayScreen(void) {
             }
             break;
     }
-    if (gRelayDebugVisible != 0) {
+    if (gRelayDebugVisible) {
         PrintRelayP2pStatus(3);
     }
     if ((u16) (gKeyState.mDown & 0x200) != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
-        gRelayDebugVisible = gRelayDebugVisible == 0;
+        gRelayDebugVisible = gRelayDebugVisible == FALSE;
     }
     IsRelayPictActive();
     UpdateRelayP2p();

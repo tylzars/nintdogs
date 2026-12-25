@@ -19,7 +19,7 @@ struct DateTime {
 struct ClockState {
     /* 00 */ struct DateTime mNow;
     /* 14 */ struct DateTime mPrev;
-    /* 28 */ s32 mChanged;
+    /* 28 */ BOOL mChanged;
 };
 
 extern struct Console *gConsole;
@@ -35,5 +35,5 @@ struct OamBuffer *SetConsoleSubOamBuffer(struct OamBuffer *oam);
 BOOL LoadConsoleSubBg(s32 archiveId, char *paletteName, char *charName, char *screenName1, char *screenName2);
 BOOL LoadConsoleMainBg(s32 archiveId, char *paletteName, char *charName, char *screenName1, char *screenName2);
 BOOL LoadConsoleSubScreenMap(s32 archiveId, char *screenName, s32 slot);
-void SetConsolePlanesVisible(s32 layer, s32 planes, s32 visible);
+void SetConsolePlanesVisible(s32 layer, s32 planes, BOOL visible);
 void CountObjTextBoxTilesWrapper(void);

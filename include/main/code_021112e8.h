@@ -21,7 +21,7 @@ struct TdogHeldParams {
 struct TdogWork {
     /* 000 */ struct ItemPhysicsParams *mPhysicsParams;
     /* 004 */ s32 mNodeIds[7];
-    /* 020 */ s32 mStarted[7];
+    /* 020 */ BOOL mStarted[7];
     /* 03c */ MtxFx43 mNodeMtxs[7];
     /* 18c */ Vec3 mNodePositions[7];
     /* 1e0 */ Vec3 mTipOffsets[7];

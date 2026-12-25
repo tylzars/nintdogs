@@ -44,7 +44,7 @@ struct SceneHandlers gKeyboardSceneHandlers = {0,
                                                UpdateKeyboardSceneLeave};
 
 // Loads the files of one key layout and prints its keys
-void SetupKeyboardLayout(struct KeyboardScene *keyboard, s32 layout, s32 playSound) {
+void SetupKeyboardLayout(struct KeyboardScene *keyboard, s32 layout, BOOL playSound) {
     struct KeyboardSettings *settings;
     s32 stem;
     NNSG2dBinaryFileHeader *labelLayout;
@@ -53,8 +53,8 @@ void SetupKeyboardLayout(struct KeyboardScene *keyboard, s32 layout, s32 playSou
     void *nceData;
     NNSG2dBinaryFileHeader *paletteData;
     struct BgImage *screenWork;
-    s32 canCancel;
-    s32 cannotCancel;
+    BOOL canCancel;
+    BOOL cannotCancel;
     s32 cursorIndex;
     s32 maxIndex;
     s32 charsPerRow;
@@ -64,7 +64,7 @@ void SetupKeyboardLayout(struct KeyboardScene *keyboard, s32 layout, s32 playSou
 
     gConsole->mKeyboardSettings.mLayout = layout;
     settings = &keyboard->mSettings;
-    if (playSound != 0) {
+    if (playSound) {
         PlayKeyboardLayoutSound();
     }
     stem = (s32) gKeyboardLayoutStems[layout];
@@ -83,7 +83,7 @@ void SetupKeyboardLayout(struct KeyboardScene *keyboard, s32 layout, s32 playSou
     SetLayerPalette(2, paletteData);
     keyboard->mAreLabelsPending = TRUE;
     gConsole->mTextBoxPool.mUnk_7350 = 2;
-    gConsole->mTextBoxPool.mUnk_7354 = 1;
+    gConsole->mTextBoxPool.mUnk_7354 = TRUE;
     SetCellPalette(2, 0, 0);
     SetCellPalette(2, 1, 0);
     SetCellPalette(2, 2, 0);
@@ -122,7 +122,7 @@ void SetupKeyboardLayout(struct KeyboardScene *keyboard, s32 layout, s32 playSou
     PrintKeyboardKeys(keyboard);
     screenWork = &GetConsoleLayer_inline(2)->mBgImage;
     screenWork->mScreenMaps[1] = keyboard->mScreenMap;
-    screenWork->mTransferPending = 1;
+    screenWork->mTransferPending = TRUE;
     switch (layout) {
         case KEYBOARD_LAYOUT_JP_3:
             SetKeyboardKeyPalette(keyboard, 9, 1);
@@ -145,7 +145,7 @@ void SetupKeyboardLayout(struct KeyboardScene *keyboard, s32 layout, s32 playSou
     SetCellVisible(2, 7, canCancel);
     SetCellVisible(2, 6, canCancel);
     SetCellVisible(2, 8, canCancel);
-    cannotCancel = (canCancel == 0);
+    cannotCancel = (canCancel == FALSE);
     SetCellVisible(2, 9, cannotCancel);
     SetCellVisible(2, 0xa, cannotCancel);
     SetCellPalette(2, 5, 0);
@@ -213,19 +213,19 @@ void ShowKeyboardTextFrame(struct KeyboardScene *keyboard) {
     sizeKind = keyboard->mSettings.mSizeKind;
     switch (sizeKind) {
         case KEYBOARD_SIZE_SHORT:
-            SetCellVisible(2, 0xb, 0);
-            SetCellVisible(2, 0xc, 1);
-            SetCellVisible(2, 0xd, 0);
+            SetCellVisible(2, 0xb, FALSE);
+            SetCellVisible(2, 0xc, TRUE);
+            SetCellVisible(2, 0xd, FALSE);
             break;
         case KEYBOARD_SIZE_MIDDLE:
-            SetCellVisible(2, 0xb, 0);
-            SetCellVisible(2, 0xc, 0);
-            SetCellVisible(2, 0xd, 1);
+            SetCellVisible(2, 0xb, FALSE);
+            SetCellVisible(2, 0xc, FALSE);
+            SetCellVisible(2, 0xd, TRUE);
             break;
         case KEYBOARD_SIZE_LONG:
-            SetCellVisible(2, 0xb, 1);
-            SetCellVisible(2, 0xc, 0);
-            SetCellVisible(2, 0xd, 0);
+            SetCellVisible(2, 0xb, TRUE);
+            SetCellVisible(2, 0xc, FALSE);
+            SetCellVisible(2, 0xd, FALSE);
             break;
     }
     SetLayerCellPriority(2, 0xb, 3);
@@ -240,7 +240,7 @@ void InitKeyboardScene(struct KeyboardScene *keyboard) {
     NceData *nceData;
     struct CellLayout *cellLayout;
     s32 textColor;
-    s32 canCancel;
+    BOOL canCancel;
     s32 cursorIndex;
     s32 maxIndex;
     s32 charsPerRow;
@@ -266,7 +266,7 @@ void InitKeyboardScene(struct KeyboardScene *keyboard) {
     HideKeepBackAndNumber();
     SetConsoleMessageFile(2, 0, 0);
     InitKeyboardText(keyboard);
-    SetupKeyboardLayout(keyboard, gConsole->mKeyboardSettings.mLayout, 0);
+    SetupKeyboardLayout(keyboard, gConsole->mKeyboardSettings.mLayout, FALSE);
     source = settings->mInitialText;
     if (source) {
         for (count = 0; *source != 0 && count < keyboard->mTextCapacity - 1; count++, source++) {
@@ -290,7 +290,7 @@ void InitKeyboardScene(struct KeyboardScene *keyboard) {
     SetCellVisible(2, 7, canCancel);
     SetCellVisible(2, 6, canCancel);
     SetCellVisible(2, 8, canCancel);
-    canCancel = canCancel == 0;
+    canCancel = canCancel == FALSE;
     SetCellVisible(2, 9, canCancel);
     SetCellVisible(2, 10, canCancel);
     SetCellPalette(2, 5, 0);

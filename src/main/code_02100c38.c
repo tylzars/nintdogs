@@ -6,7 +6,7 @@
 // Fills one row of the accessory list
 void SetupAccessoryRow(s32 row, s32 itemIndex) {
     s32 ownedCount;
-    s32 isWorn;
+    BOOL isWorn;
     s32 unused6;
     s32 unused5;
     s32 unused4;
@@ -41,7 +41,7 @@ void SetupAccessoryRow(s32 row, s32 itemIndex) {
     unused6 = 0x2a;
     for (; dogNumber < list->mDogCount; dogNumber++) {
         isWorn = (item->mId == list->mWornItemIds[GetNthOwnDogIndex(dogNumber)]);
-        if (isWorn != 0) {
+        if (isWorn) {
             buttonImage = 0x29;
         } else {
             ownedCount = item->mCount;

@@ -128,23 +128,23 @@ u16 *GetUnlockMessageInsert(s32 tag, s32 a1) {
 }
 
 BOOL TryStartNewItem(void *control) {
-    s32 started;
-    s32 triggered;
+    BOOL started;
+    BOOL triggered;
     void *dog;
     s32 stat3;
 
-    started = 0;
+    started = FALSE;
     if (gFieldSetup->mMode == 0) {
-        triggered = 0;
+        triggered = FALSE;
         if ((gFieldControl->mTouch.mFlags & 1) != 0) {
-            triggered = 1;
+            triggered = TRUE;
         } else if ((u16) (gKeyState.mDown & 0xcf3) != 0) {
-            triggered = 1;
+            triggered = TRUE;
         }
     } else {
-        triggered = 1;
+        triggered = TRUE;
     }
-    if (IsBroughtItemReady() != 0 && triggered != 0) {
+    if (IsBroughtItemReady() && triggered) {
         dog = GetDogObject(GetBringingDogIndex());
         stat3 = GetDogStat(dog, 3);
         if (gFieldSetup->mMode == 0) {
@@ -155,7 +155,7 @@ BOOL TryStartNewItem(void *control) {
             SetDogSavePending(dog);
             EndBroughtItemWait();
         } else {
-            started = 1;
+            started = TRUE;
             RequestFieldState(control, 0x10);
             StartFieldLeave(control, 0);
             if (gFieldSetup->mMode != 9) {
@@ -167,14 +167,14 @@ BOOL TryStartNewItem(void *control) {
 }
 
 BOOL TryShowNewUnlock(struct FieldControl *control) {
-    s32 found;
+    BOOL found;
     struct UnlockEntry *unlock;
     const struct ItemKey *unlockItem;
     s32 kind;
     s32 itemKind;
     s32 otherItemKind;
 
-    found = 0;
+    found = FALSE;
     if (gFieldSetup->mMode == 0) {
         unlock = FindNewUnlock();
         if (unlock != NULL) {
@@ -188,10 +188,10 @@ BOOL TryShowNewUnlock(struct FieldControl *control) {
                         itemKind = unlockItem->mKind;
                         switch (itemKind) {
                             case 3:
-                                OpenMessageWindow(2, 0xd23, 0, GetUnlockMessageInsert, 0);
+                                OpenMessageWindow(2, 0xd23, 0, GetUnlockMessageInsert, FALSE);
                                 break;
                             case 4:
-                                OpenMessageWindow(2, 0xd22, 0, GetUnlockMessageInsert, 0);
+                                OpenMessageWindow(2, 0xd22, 0, GetUnlockMessageInsert, FALSE);
                                 break;
                         }
                     }
@@ -200,16 +200,16 @@ BOOL TryShowNewUnlock(struct FieldControl *control) {
                     otherItemKind = unlockItem->mKind;
                     switch (otherItemKind) {
                         case 3:
-                            OpenMessageWindow(2, 0xd2b, 0, GetUnlockMessageInsert, 0);
+                            OpenMessageWindow(2, 0xd2b, 0, GetUnlockMessageInsert, FALSE);
                             break;
                         case 4:
-                            OpenMessageWindow(2, 0xd2a, 0, GetUnlockMessageInsert, 0);
+                            OpenMessageWindow(2, 0xd2a, 0, GetUnlockMessageInsert, FALSE);
                             break;
                     }
                     break;
             }
             unlock->mItemIndex = -1;
-            found = 1;
+            found = TRUE;
         }
     }
     return found;
@@ -226,7 +226,7 @@ void RequestHomeNextState(struct FieldControl *control) {
         HideKeepBackAndNumber();
         return;
     }
-    if (DoesAnyDogReact() != 0) {
+    if (DoesAnyDogReact()) {
         control->mStep = 3;
         control->mStateFrames = 0;
         return;
@@ -273,24 +273,24 @@ void RequestHomeNextState(struct FieldControl *control) {
 
 static inline BOOL UpdateHomeFieldState_inline(struct FieldControl *control) {
     s32 request;
-    s32 handled;
+    BOOL handled;
 
     request = control->mPendingRequest;
-    handled = 0;
+    handled = FALSE;
     switch (request) {
         case 1:
             RequestFieldState(control, 0x11);
             StartFieldLeave(control, 0);
-            handled = 1;
+            handled = TRUE;
             break;
         case 2:
             RequestFieldState(control, 0xa);
             StartFieldLeave(control, 0);
             RequestDogAction(GetDogObject(gFieldSetup->mGuestDogIndex), 0x59, 1);
-            handled = 1;
+            handled = TRUE;
             break;
     }
-    if (handled != 0) {
+    if (handled) {
         control->mPendingRequest = 0;
     }
     return handled;
@@ -298,13 +298,13 @@ static inline BOOL UpdateHomeFieldState_inline(struct FieldControl *control) {
 
 void UpdateHomeFieldState(struct FieldControl *control) {
     s32 phase;
-    s32 handled;
-    s32 requested;
+    BOOL handled;
+    BOOL requested;
 
     phase = control->mStep;
     switch (phase) {
         case 0:
-            if (TryFinishFieldEnter(control) == 0) {
+            if (!TryFinishFieldEnter(control)) {
                 return;
             }
             OpenPendingFieldMessage(control);
@@ -313,22 +313,22 @@ void UpdateHomeFieldState(struct FieldControl *control) {
             if (gMessageWindow->mState != 0) {
                 return;
             }
-            handled = 0;
+            handled = FALSE;
             if (GetTrickLessonResult() == 0) {
-                if (TryStartTutorial(control) != 0) {
-                    handled = 1;
-                } else if (TryStartNewItem(control) != 0) {
-                    handled = 1;
+                if (TryStartTutorial(control)) {
+                    handled = TRUE;
+                } else if (TryStartNewItem(control)) {
+                    handled = TRUE;
                 } else {
                     requested = UpdateHomeFieldState_inline(control);
-                    if (requested != 0) {
-                        handled = 1;
-                    } else if (TryShowNewUnlock(control) != 0) {
-                        handled = 1;
+                    if (requested) {
+                        handled = TRUE;
+                    } else if (TryShowNewUnlock(control)) {
+                        handled = TRUE;
                     }
                 }
             }
-            if (handled != 0) {
+            if (handled) {
                 return;
             }
             if (control->mGuestStayTimer == -2) {
@@ -349,7 +349,7 @@ void UpdateHomeFieldState(struct FieldControl *control) {
             StartFieldLeave(control, 1);
             return;
         case 4:
-            if (IsFieldLeaveDone(control) == 0) {
+            if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
@@ -372,7 +372,7 @@ void UpdateSaveConfirmFieldState(struct FieldControl *control) {
             return;
         case 1:
             window = gMessageWindow;
-            if (window->mIsClosed == 0) {
+            if (!window->mIsClosed) {
                 return;
             }
             choice = window->mChoice;
@@ -392,7 +392,7 @@ void UpdateSaveConfirmFieldState(struct FieldControl *control) {
             }
             break;
         case 4:
-            if (IsFieldLeaveDone(control) == 0) {
+            if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
@@ -417,7 +417,7 @@ void UpdateLeaveConfirmFieldState(struct FieldControl *control) {
             return;
         case 1:
             window = gMessageWindow;
-            if (window->mIsClosed == 0) {
+            if (!window->mIsClosed) {
                 return;
             }
             promptKind = window->mPromptKind;
@@ -438,7 +438,7 @@ void UpdateLeaveConfirmFieldState(struct FieldControl *control) {
             }
             break;
         case 4:
-            if (IsFieldLeaveDone(control) == 0) {
+            if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
@@ -452,14 +452,14 @@ void UpdateLeaveConfirmFieldState(struct FieldControl *control) {
 
 void UpdateTitleFieldState(struct FieldControl *control) {
     s32 phase;
-    s32 skip;
+    BOOL skip;
     s32 frames;
     s32 elapsed;
-    s32 ready;
+    BOOL ready;
     struct Console *console;
 
     phase = control->mStep;
-    skip = 0;
+    skip = FALSE;
     switch (phase) {
         default:
             return;
@@ -475,15 +475,15 @@ void UpdateTitleFieldState(struct FieldControl *control) {
             elapsed = control->mStateFrames;
             if (elapsed >= 0x78) {
                 if ((gFieldControl->mTouch.mFlags & 2) != 0) {
-                    skip = 1;
+                    skip = TRUE;
                 } else if ((u16) (gKeyState.mPressed & 0xc0b) != 0) {
-                    skip = 1;
+                    skip = TRUE;
                 }
             }
             if (elapsed >= 0xbb8) {
-                skip = 1;
+                skip = TRUE;
             }
-            if (skip == 0) {
+            if (!skip) {
                 return;
             }
             RequestFieldState(control, 2);
@@ -494,15 +494,15 @@ void UpdateTitleFieldState(struct FieldControl *control) {
             RequestHomeScene();
             return;
         case 4:
-            if (IsFieldLeaveDone(control) == 0) {
+            if (!IsFieldLeaveDone(control)) {
                 return;
             }
-            ready = 0;
+            ready = FALSE;
             console = gConsole;
             if (console->mScene == 3) {
                 ready = GetHomeSceneWork(console)->mScrollResetPending;
             }
-            if (ready == 0) {
+            if (!ready) {
                 return;
             }
             EnterNextFieldState(control);

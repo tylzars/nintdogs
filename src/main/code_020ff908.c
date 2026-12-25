@@ -76,7 +76,7 @@ void InitAccessoryListScene(struct AccessoryListScene *list) {
     LoadConsoleSubBg(0xe, "/item_list_accessories_bg.NCLR", "/item_list_accessories_bg.NCGR",
                      "/item_list_accessories_mask_bg.NSCR", "/item_list_accessories_scroll_bg.NSCR");
     gConsole->mTextBoxPool.mUnk_7350 = 7;
-    gConsole->mTextBoxPool.mUnk_7354 = 1;
+    gConsole->mTextBoxPool.mUnk_7354 = TRUE;
     list->mDetailX = 0;
     list->mIsDetailBgPending = FALSE;
     SetConsoleMessageFile(2, 0, 3);
@@ -111,9 +111,9 @@ void InitAccessoryListScene(struct AccessoryListScene *list) {
             zero6 = 0;
             do {
                 for (row = 0; row < 5; row++) {
-                    SetCellVisible(2, (u16) (row + cells[0]), 0);
-                    SetCellVisible(2, (u16) (row + cells[1]), 0);
-                    SetCellVisible(2, (u16) (row + cells[2]), 0);
+                    SetCellVisible(2, (u16) (row + cells[0]), FALSE);
+                    SetCellVisible(2, (u16) (row + cells[1]), FALSE);
+                    SetCellVisible(2, (u16) (row + cells[2]), FALSE);
                 }
                 column++;
                 cells += 3;
@@ -142,18 +142,18 @@ void InitAccessoryListScene(struct AccessoryListScene *list) {
         record = GetDog((s16) saveIndex);
         liveDog = GetDogObject((s16) (s32) saveIndex);
         if (record != NULL && record->mBreed != 0xffff &&
-            (liveDog == NULL || IsGuestDog((s16) (u32) saveIndex) != 0 || GetDogAbsentBit(liveDog) != 0)) {
+            (liveDog == NULL || IsGuestDog((s16) (u32) saveIndex) || GetDogAbsentBit(liveDog) != 0)) {
             list->mOtherWornItemIds[saveIndex] = record->mWornItemId;
         } else {
             list->mOtherWornItemIds[saveIndex] = -1;
         }
     }
-    SetCellVisible(2, 5, 0);
-    SetCellVisible(2, 6, 0);
-    SetCellVisible(2, 0x11, 0);
-    SetCellVisible(2, 0x12, 0);
-    SetCellVisible(2, 0x28, 0);
-    SetCellVisible(2, 0x29, 0);
+    SetCellVisible(2, 5, FALSE);
+    SetCellVisible(2, 6, FALSE);
+    SetCellVisible(2, 0x11, FALSE);
+    SetCellVisible(2, 0x12, FALSE);
+    SetCellVisible(2, 0x28, FALSE);
+    SetCellVisible(2, 0x29, FALSE);
     focusId = *focusItemId;
     if (focusId != -1 && (focusIndex = FindItemIndexById(list->mItems, list->mItemCount, focusId)) >= 0) {
         savedScroll->mScrollByKind[ITEM_CATEGORY_ACCESSORY] = focusIndex;
@@ -168,10 +168,10 @@ void InitAccessoryListScene(struct AccessoryListScene *list) {
     SetCellOffset(2, 0x18, -0xff, 0);
     SetCellOffset(2, 0x52, -0xff, 0);
     SetCellOffset(2, 0x53, -0xff, 0);
-    SetKeepTouchEnabled(0);
+    SetKeepTouchEnabled(FALSE);
     for (snapshotSlot = 0; snapshotSlot < 3; snapshotSlot++) {
         snapshotDog = GetDogObject((s16) snapshotSlot);
-        if (snapshotDog != NULL && IsGuestDog((s16) (s32) snapshotSlot) == 0) {
+        if (snapshotDog != NULL && !IsGuestDog((s16) (s32) snapshotSlot)) {
             list->mStartWornItemIds[snapshotSlot] = GetDogWornItemId(snapshotDog);
         } else {
             list->mStartWornItemIds[snapshotSlot] = -1;
@@ -182,7 +182,7 @@ void InitAccessoryListScene(struct AccessoryListScene *list) {
 void NopUpdateAccessoryListScene(void) {}
 
 void SetupAccessoryListSceneMain(struct AccessoryListScene *list) {
-    SetKeepTouchEnabled(1);
+    SetKeepTouchEnabled(TRUE);
     list->mWaitFrames = 0;
     list->mState = ACCESSORY_STATE_INPUT;
 }
@@ -211,7 +211,7 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
     void *description;
     void *name;
     s32 dogSlot;
-    s32 changed;
+    BOOL changed;
     void *dog;
     s32 dogIndex;
     s32 dogIndex2;
@@ -229,7 +229,7 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
                 list->mState = ACCESSORY_STATE_BACK;
                 return;
             }
-            if (console->mSubTouchEnabled == 0) {
+            if (!console->mSubTouchEnabled) {
                 return;
             }
             rect = FindRectAtPoint(2, gTouchState.mX, gTouchState.mY);
@@ -293,14 +293,14 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
                     return;
                 }
                 buttonRowCell = GetScrollListRowSlot(&list->mList, list->mButtonRow);
-                if (TryToggleDogAccessory(list, buttonRowCell) == 0) {
+                if (!TryToggleDogAccessory(list, buttonRowCell)) {
                     return;
                 }
                 SetCellOffset(2, (u16) (buttonRowCell + gDogIconCells[list->mButtonDog]), 1, 1);
                 SetCellOffset(2, (u16) (buttonRowCell + gWearButtonCells[list->mButtonDog]), 1, 1);
                 SetCellOffset(2, (u16) (buttonRowCell + gWornMarkCells[list->mButtonDog]), 1, 1);
                 list->mState = ACCESSORY_STATE_PRESSED;
-                SetKeepTouchEnabled(0);
+                SetKeepTouchEnabled(FALSE);
                 savedScroll->mScrollByKind[ITEM_CATEGORY_ACCESSORY] = list->mList.mScroll;
                 return;
             }
@@ -317,7 +317,7 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
             SetCellImage(2, iconRowCell + 0xc, GetCellImage(2, 0x11));
             savedScroll->mScrollByKind[ITEM_CATEGORY_ACCESSORY] = list->mList.mScroll;
             list->mState = ACCESSORY_STATE_PRESSED;
-            SetKeepTouchEnabled(0);
+            SetKeepTouchEnabled(FALSE);
             return;
         case ACCESSORY_STATE_PRESSED:
             list->mWaitFrames++;
@@ -332,7 +332,7 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
                 SetCellOffset(2, (u16) (releasedRowCell + gWornMarkCells[list->mButtonDog]), 0, 0);
                 list->mWaitFrames = 0;
                 list->mState = ACCESSORY_STATE_INPUT;
-                SetKeepTouchEnabled(1);
+                SetKeepTouchEnabled(TRUE);
                 return;
             }
             releasedIconRow = list->mIconRow;
@@ -364,18 +364,18 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
             if (gConsole->mKeepPressDone != 1) {
                 return;
             }
-            changed = 0;
+            changed = FALSE;
             for (dogSlot = 0; dogSlot < 3; dogSlot++) {
                 dog = GetDogObject((s16) (u32) dogSlot);
-                if (dog != NULL && IsGuestDog((s16) dogSlot) == 0 &&
+                if (dog != NULL && !IsGuestDog((s16) dogSlot) &&
                     list->mStartWornItemIds[dogSlot] != GetDogWornItemId(dog)) {
-                    changed = 1;
+                    changed = TRUE;
                     break;
                 }
             }
-            if (changed != 0) {
+            if (changed) {
                 list->mState = ACCESSORY_STATE_CHANGED;
-                OpenMessageWindow(0, 0x4b0, 0, 0, 0);
+                OpenMessageWindow(0, 0x4b0, 0, NULL, FALSE);
                 return;
             }
             RequestItemGroupScene();
@@ -390,13 +390,13 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
             }
             list->mDetailX = 0;
             list->mState = ACCESSORY_STATE_DETAIL;
-            SetKeepTouchEnabled(1);
+            SetKeepTouchEnabled(TRUE);
             return;
         case ACCESSORY_STATE_DETAIL:
             if (gConsole->mKeepPressDone != 1) {
                 return;
             }
-            SetKeepTouchEnabled(0);
+            SetKeepTouchEnabled(FALSE);
             list->mState = ACCESSORY_STATE_DETAIL_OUT;
             return;
         case ACCESSORY_STATE_DETAIL_OUT:
@@ -410,7 +410,7 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
             }
             return;
         case ACCESSORY_STATE_DETAIL_END:
-            SetKeepTouchEnabled(1);
+            SetKeepTouchEnabled(TRUE);
             list->mState = ACCESSORY_STATE_INPUT;
             return;
         case ACCESSORY_STATE_CHANGED:
@@ -432,7 +432,7 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
             CloseMessageWindow();
             return;
         case ACCESSORY_STATE_CHANGED_END:
-            if (gMessageWindow->mIsClosed == 0) {
+            if (!gMessageWindow->mIsClosed) {
                 return;
             }
             RequestItemGroupScene();
@@ -453,7 +453,7 @@ void AccessoryListSceneBeforeTransfer(struct AccessoryListScene *list) {
         offset = 0;
     }
     reg_G2S_DB_BG2OFS = 0x1ff0000 & (offset << 0x10);
-    if (list->mIsDetailBgPending != 0) {
+    if (list->mIsDetailBgPending) {
         reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x704;
         reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
         list->mIsDetailBgPending = FALSE;
@@ -483,9 +483,9 @@ void AccessoryListSceneBeforeTransfer(struct AccessoryListScene *list) {
 }
 
 void AccessoryListSceneAfterTransfer(struct AccessoryListScene *list) {
-    s32 shown;
+    BOOL shown;
 
-    shown = 0;
+    shown = FALSE;
     if (gConsole->mState != 2) {
         return;
     }
@@ -493,7 +493,7 @@ void AccessoryListSceneAfterTransfer(struct AccessoryListScene *list) {
         case ACCESSORY_STATE_DETAIL_IN:
         case ACCESSORY_STATE_DETAIL:
         case ACCESSORY_STATE_DETAIL_OUT:
-            shown = 1;
+            shown = TRUE;
             break;
     }
     SetConsolePlanesVisible(2, 8, shown);
@@ -507,7 +507,7 @@ void SetupAccessoryListSceneEnter(struct AccessoryListScene *list) {
 }
 
 void UpdateAccessoryListSceneEnter(struct AccessoryListScene *list) {
-    if (gConsole->mPrevScene == 0xb && IsCircleWipeDone() == 0) {
+    if (gConsole->mPrevScene == 0xb && !IsCircleWipeDone()) {
         return;
     }
     FinishConsoleSceneEnter();
@@ -536,9 +536,9 @@ void UpdateAccessoryListSceneLeave(void) {
     console = gConsole;
     if (console->mNextScene == 0xb) {
         if (console->mFadeLevel == 0) {
-            console->mLeaveDone = 1;
+            console->mLeaveDone = TRUE;
         }
     } else {
-        console->mLeaveDone = 1;
+        console->mLeaveDone = TRUE;
     }
 }

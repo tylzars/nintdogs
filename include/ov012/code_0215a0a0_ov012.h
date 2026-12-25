@@ -6,7 +6,7 @@ struct ConsoleTestWork {
     /* 00 */ struct View3d *mScene;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mKind;
-    /* 0c */ s32 mTouching;
+    /* 0c */ BOOL mTouching;
     /* 10 */ s32 mTouchX;
     /* 14 */ s32 mTouchY;
     /* 18 */ struct Console *mConsole;

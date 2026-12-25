@@ -6,8 +6,8 @@ struct ScriptNextScreen {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mBlinkFrames;
     /* 08 */ struct TouchButton mNextButton;
-    /* 44 */ s32 mNextPressed;
-    /* 48 */ s32 mNextRequested;
+    /* 44 */ BOOL mNextPressed;
+    /* 48 */ BOOL mNextRequested;
 };
 
 extern struct PanelHandlers gScriptNextHandlers;

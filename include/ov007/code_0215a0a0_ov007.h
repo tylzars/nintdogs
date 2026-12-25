@@ -24,10 +24,10 @@ struct P2pWork {
     /* 2c */ s32 mTargetState;
     /* 30 */ u16 mErrorCode;
     /* 32 */ u16 mErrorApi;
-    /* 34 */ s32 mHasError;
+    /* 34 */ BOOL mHasError;
     /* 38 */ s16 mResetPending;
     /* 3a */ u8 pad_3a[0x2];
-    /* 3c */ s32 mSendReady;
+    /* 3c */ BOOL mSendReady;
     /* 40 */ s32 pad_40[1];
     /* 44 */ u16 mChannel;
     /* 46 */ u16 mMinBusyRatio;

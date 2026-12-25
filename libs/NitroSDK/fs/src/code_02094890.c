@@ -125,7 +125,7 @@ struct VoiceResult *MatchVoiceInput(struct VoiceEntry *input, struct VoiceDictio
     if (entryIndex < dictionary->mEntryCount) {
         entry = entries;
         do {
-            if (entry->mEnabled != 0 && entry->mRecorded != 0) {
+            if (entry->mEnabled && entry->mRecorded) {
                 envelopeScore = ScoreVoiceEnvelope(input, entry);
                 entry->mEnvelopeScore = envelopeScore;
                 entry->mScore = 0;

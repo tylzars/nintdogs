@@ -25,18 +25,18 @@ struct SoundWork {
     /* 16 */ s16 mSeqHeapLevel;
     /* 18 */ u16 mAreaId;
     /* 1a */ u16 mAnimTrackIndex;
-    /* 1c */ s32 mIsMuted;
+    /* 1c */ BOOL mIsMuted;
     /* 20 */ struct NNSSndSeqPlayer *mScreenOffPlayer;
     /* 24 */ s16 mScreenOffDogIndex;
     /* 26 */ u8 pad_26[0x2];
-    /* 28 */ s32 mIsVoiceRecorded;
-    /* 2c */ s32 mIsRecordingVoice;
-    /* 30 */ s32 mUsePartnerVoice;
-    /* 34 */ s32 mIsVoiceErased;
-    /* 38 */ s32 mIsChimeLocked;
+    /* 28 */ BOOL mIsVoiceRecorded;
+    /* 2c */ BOOL mIsRecordingVoice;
+    /* 30 */ BOOL mUsePartnerVoice;
+    /* 34 */ BOOL mIsVoiceErased;
+    /* 38 */ BOOL mIsChimeLocked;
     /* 3c */ u16 mChimeFrames;
     /* 3e */ s16 mScreenSoundKind;
-    /* 40 */ s32 mIsOnWalk;
+    /* 40 */ BOOL mIsOnWalk;
 };
 
 extern struct VoiceClip *gPartnerVoice;

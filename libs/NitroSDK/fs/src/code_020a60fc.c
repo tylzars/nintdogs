@@ -166,7 +166,7 @@ struct ItemManager *CreateItemManager(s32 *heap) {
     gItemManager->mItemCount = 0;
     gItemManager->mLoadKind = -1;
     gItemManager->mLoadStatus = 0;
-    gItemManager->mFreeItemsRequested = 0;
+    gItemManager->mFreeItemsRequested = FALSE;
     gItemManager->mLoader = CreateModelLoader(heap);
     gItemManager->mLoader->mModelCallback = ItemLoadCallback;
     AllocModelLoaderVram(gItemManager->mLoader);

@@ -11,13 +11,13 @@ struct BalloonBurstPos {
 
 struct BalloonWork {
     /* 00 */ s32 mKind;
-    /* 04 */ s32 mShrinking;
+    /* 04 */ BOOL mShrinking;
     /* 08 */ u8 mBurstProgress;
     /* 09 */ u8 pad_09[0x3];
     /* 0c */ s32 mNoBlowFrames;
     /* 10 */ u16 mFlightFrames;
     /* 12 */ u8 pad_12[0x2];
-    /* 14 */ s32 mBurst;
+    /* 14 */ BOOL mBurst;
     /* 18 */ struct SPLManager *mParticles;
 };
 

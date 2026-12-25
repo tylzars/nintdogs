@@ -33,9 +33,9 @@ static inline void ResetAgilityHurdleABar(struct AgilityHurdleA *hurdle) {
     barVelocity->x = 0;
     barVelocity->y = 0;
     barVelocity->z = 0;
-    hurdle->mFalling = 0;
-    hurdle->mKnockedDown = 0;
-    hurdle->mSoundPlayed = 0;
+    hurdle->mFalling = FALSE;
+    hurdle->mKnockedDown = FALSE;
+    hurdle->mSoundPlayed = FALSE;
     hurdle->mResetTimer = 0;
 }
 
@@ -184,16 +184,16 @@ void CollideAgilityHurdleA(struct AgilityObstacle *obstacle) {
     hurdle->mBarVelocity.y = dogVelocity.y >> 1;
     hurdle->mBarVelocity.z = dogVelocity.z >> 1;
     AddScaledVec3(0x800, &push, &hurdle->mBarVelocity, &hurdle->mBarVelocity);
-    hurdle->mKnockedDown = 1;
-    hurdle->mFalling = 1;
+    hurdle->mKnockedDown = TRUE;
+    hurdle->mFalling = TRUE;
     hurdle->mResetTimer = 0x12c;
-    if (hurdle->mSoundPlayed != 0) {
+    if (hurdle->mSoundPlayed) {
         return;
     }
     PlayAreaLevelSound(0xe, FX_Sqrt(MUL_FIXED12_ROUNDED(hurdle->mBarVelocity.z, hurdle->mBarVelocity.z) +
                                     (MUL_FIXED12_ROUNDED(hurdle->mBarVelocity.x, hurdle->mBarVelocity.x) +
                                      MUL_FIXED12_ROUNDED(hurdle->mBarVelocity.y, hurdle->mBarVelocity.y))));
-    hurdle->mSoundPlayed = 1;
+    hurdle->mSoundPlayed = TRUE;
 }
 
 void UpdateAgilityHurdleA(struct AgilityObstacle *obstacle) {
@@ -203,7 +203,7 @@ void UpdateAgilityHurdleA(struct AgilityObstacle *obstacle) {
 
     hurdle = obstacle->mWork;
     CollideAgilityHurdleA(obstacle);
-    if (hurdle->mFalling == 1) {
+    if (hurdle->mFalling == TRUE) {
         hurdle->mBarVelocity.y -= 0x52;
         if (hurdle->mBarOffset.y + hurdle->mBarVelocity.y <= 0) {
             hurdle->mBarVelocity.y = 0;

@@ -59,17 +59,17 @@ void InitSound(NNSFndHeapHandle parentHeap) {
     }
     work->mAreaId = 0;
     work->mAnimTrackIndex = 0;
-    work->mIsMuted = 0;
+    work->mIsMuted = FALSE;
     func_02070efc(&work->mScreenOffPlayer);
     work->mScreenOffDogIndex = 0;
-    work->mIsVoiceRecorded = 0;
-    work->mIsRecordingVoice = 0;
-    work->mUsePartnerVoice = 0;
-    work->mIsVoiceErased = 0;
-    work->mIsChimeLocked = 0;
+    work->mIsVoiceRecorded = FALSE;
+    work->mIsRecordingVoice = FALSE;
+    work->mUsePartnerVoice = FALSE;
+    work->mIsVoiceErased = FALSE;
+    work->mIsChimeLocked = FALSE;
     work->mChimeFrames = 0;
     gSoundWork.mScreenSoundKind = -1;
-    gSoundWork.mIsOnWalk = 0;
+    gSoundWork.mIsOnWalk = FALSE;
     InitMusic();
     InitSoundPlayers();
     InitItemSound();
@@ -107,7 +107,7 @@ void LoadAreaSound(s32 areaId) {
     gItemSoundWork.mRecordKind = -1;
     gItemSoundWork.mItemKind = -1;
     gSoundWork.mScreenSoundKind = -1;
-    gMusic.mIsLoweredForMessage = 0;
+    gMusic.mIsLoweredForMessage = FALSE;
     RestoreSoundHeapLevel(0);
     if ((u32) areaId <= 0x16 && (areaBit & 0x7fff00) != 0) {
         if (groupNo != 0xff) {
@@ -116,7 +116,7 @@ void LoadAreaSound(s32 areaId) {
         if ((areaBit & 0x1f00) != 0 || (areaBit & 0x7c0000) != 0) {
             func_0207306c(0x37, heap);
         } else if ((areaBit & 0x3e000) != 0) {
-            if (gSoundWork.mIsOnWalk != 0) {
+            if (gSoundWork.mIsOnWalk) {
                 PlayMusicEx(0x26, 0x7f, 0);
                 func_0207306c(0x3d, heap);
             } else {
@@ -167,10 +167,10 @@ void LoadAreaSound(s32 areaId) {
         case 6:
         case 7:
         case 0x1f:
-            gSoundWork.mIsOnWalk = 0;
+            gSoundWork.mIsOnWalk = FALSE;
             break;
         case 0x18:
-            gSoundWork.mIsOnWalk = 1;
+            gSoundWork.mIsOnWalk = TRUE;
             break;
     }
 }
@@ -183,7 +183,7 @@ void StartScreenSound(s32 kind) {
     SetTalkVolumePercent(0x64);
     gItemSoundWork.mRecordKind = -1;
     gItemSoundWork.mItemKind = -1;
-    gMusic.mIsLoweredForMessage = 0;
+    gMusic.mIsLoweredForMessage = FALSE;
     switch (kind) {
         case 0:
             RestoreSoundHeapLevel(0);
@@ -193,12 +193,12 @@ void StartScreenSound(s32 kind) {
         case 1:
             func_0207306c(0x50, gSoundWork.mHeap);
             func_02070b98(9, -1);
-            gJingle.mUnk_10 = 1;
+            gJingle.mUnk_10 = TRUE;
             return;
         case 2:
             func_0207306c(0x51, gSoundWork.mHeap);
             func_02070b98(9, -1);
-            gJingle.mUnk_10 = 1;
+            gJingle.mUnk_10 = TRUE;
             return;
         case 3:
             hour = gClockAndTouch->mTime.mHour;
@@ -241,9 +241,9 @@ void UpdateSound(void) {
     if (work->mAnimTrackIndex >= 3) {
         work->mAnimTrackIndex = 0;
     }
-    if (work->mIsChimeLocked != 0 && (u32) (work->mChimeFrames = work->mChimeFrames + 1) > 0xe10) {
+    if (work->mIsChimeLocked && (u32) (work->mChimeFrames = work->mChimeFrames + 1) > 0xe10) {
         work->mChimeFrames = 0;
-        work->mIsChimeLocked = 0;
+        work->mIsChimeLocked = FALSE;
     }
     NNS_SndMain();
 }
@@ -316,7 +316,7 @@ void MuteSound(s32 fadeFrames) {
     MoveItemMusicPercent(0, fadeFrames);
     MoveAmbientVolume(0, fadeFrames);
     FadeOutSounds(fadeFrames);
-    gSoundWork.mIsMuted = 1;
+    gSoundWork.mIsMuted = TRUE;
 }
 
 void UnmuteSound(void) {
@@ -324,7 +324,7 @@ void UnmuteSound(void) {
     MoveItemMusicPercent(0x64, 0x3c);
     MoveAmbientVolume(0x7f, 0x3c);
     RestoreSoundVolumes(0x3c);
-    gSoundWork.mIsMuted = 0;
+    gSoundWork.mIsMuted = FALSE;
 }
 
 // Plays the sound of a dog while the screens are off
@@ -353,35 +353,35 @@ void StartVoiceRecording(s32 position) {
     struct VoiceClip *voice;
 
     voice = gVoice;
-    voice->mIsRecorded = 1;
+    voice->mIsRecorded = TRUE;
     StartVoiceClipRecording(gVoiceWave, voice, position, gMusic.mSpeedOffset + 0x100);
     StartVoiceRecordSound(position);
-    gSoundWork.mIsVoiceRecorded = 1;
-    gSoundWork.mIsRecordingVoice = 1;
-    gSoundWork.mUsePartnerVoice = 0;
-    gSoundWork.mIsVoiceErased = 0;
+    gSoundWork.mIsVoiceRecorded = TRUE;
+    gSoundWork.mIsRecordingVoice = TRUE;
+    gSoundWork.mUsePartnerVoice = FALSE;
+    gSoundWork.mIsVoiceErased = FALSE;
 }
 
 struct VoiceClip *GetChangedVoice(void) {
-    if (gSoundWork.mIsVoiceRecorded != 0 || gSoundWork.mIsVoiceErased != 0) {
+    if (gSoundWork.mIsVoiceRecorded || gSoundWork.mIsVoiceErased) {
         return gVoice;
     }
     return NULL;
 }
 
 struct SoundWork *UsePartnerVoice(void) {
-    gSoundWork.mUsePartnerVoice = 1;
+    gSoundWork.mUsePartnerVoice = TRUE;
     return &gSoundWork;
 }
 
 struct VoiceClip *GetActiveVoice(void) {
-    return gSoundWork.mUsePartnerVoice != 0 ? gPartnerVoice : gVoice;
+    return gSoundWork.mUsePartnerVoice ? gPartnerVoice : gVoice;
 }
 
 void StopVoiceRecording(void) {
     StopVoiceClipRecording();
     StopRecordSoundNow();
-    gSoundWork.mIsRecordingVoice = 0;
+    gSoundWork.mIsRecordingVoice = FALSE;
 }
 
 void EraseVoice(void) {
@@ -389,10 +389,10 @@ void EraseVoice(void) {
 
     voice = gVoice;
     MI_CpuFill8(voice, 0, 0x4e30);
-    voice->mIsRecorded = 0;
-    gSoundWork.mIsVoiceRecorded = 0;
-    gSoundWork.mIsRecordingVoice = 0;
-    gSoundWork.mIsVoiceErased = 1;
+    voice->mIsRecorded = FALSE;
+    gSoundWork.mIsVoiceRecorded = FALSE;
+    gSoundWork.mIsRecordingVoice = FALSE;
+    gSoundWork.mIsVoiceErased = TRUE;
     ResetVoiceDecode();
 }
 
@@ -408,7 +408,7 @@ BOOL PlayFriendInfoVoice(void) {
     struct VoiceClip *voice;
 
     voice = gPartnerVoice;
-    if (voice->mIsRecorded == 0) {
+    if (!voice->mIsRecorded) {
         return FALSE;
     }
     SetVoiceInstrument(voice, 0x39, 1);
@@ -420,7 +420,7 @@ BOOL PlayMessageVoice(void) {
     struct VoiceClip *voice;
 
     voice = gPartnerVoice;
-    if (voice->mIsRecorded == 0) {
+    if (!voice->mIsRecorded) {
         return FALSE;
     }
     SetVoiceInstrument(voice, 0x39, 1);
@@ -437,7 +437,7 @@ void StopPartnerVoice(void) {
 BOOL TryLockChime(void) {
     s32 isNewLock;
 
-    if (gSoundWork.mIsChimeLocked != 0) {
+    if (gSoundWork.mIsChimeLocked) {
         isNewLock = FALSE;
     } else {
         isNewLock = TRUE;

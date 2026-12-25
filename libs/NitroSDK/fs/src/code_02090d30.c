@@ -198,24 +198,24 @@ void ClearTuneRecording(void) {
         notes[slot].mGapFrameCount = 0xffff;
         notes[slot].mNote = -1;
     }
-    recorder->mIsRecording = 0;
+    recorder->mIsRecording = FALSE;
     recorder->mPendingFrames = 0;
-    recorder->mIsTunePending = 0;
-    recorder->mIsUnrecognizedTune = 0;
+    recorder->mIsTunePending = FALSE;
+    recorder->mIsUnrecognizedTune = FALSE;
 }
 
 void StopTuneRecording(void) {
     struct TuneRecorder *recorder;
 
     recorder = &gTuneRecorder;
-    if (recorder->mIsRecording != 0) {
-        recorder->mIsRecording = 0;
+    if (recorder->mIsRecording) {
+        recorder->mIsRecording = FALSE;
         recorder->mPrevDogIndex = -1;
     }
 }
 
 void DiscardTune(s16 unused) {
-    gTuneRecorder.mIsTunePending = 0;
+    gTuneRecorder.mIsTunePending = FALSE;
 }
 
 // adds a note and the frames since the last one to the tune being recorded
@@ -231,17 +231,17 @@ void RecordTuneNote(s32 note, s32 dog) {
     prevDog = recorder->mPrevDogIndex;
     recorder->mDogIndex = dog;
     notes = gTuneRecorder.mNotes;
-    if (dog != prevDog && recorder->mIsRecording != 0) {
-        recorder->mIsRecording = 0;
+    if (dog != prevDog && recorder->mIsRecording) {
+        recorder->mIsRecording = FALSE;
         recorder->mPrevDogIndex = -1;
     }
-    if (recorder->mIsRecording == 0 && GetVoiceStatus() != -0xb) {
+    if (!recorder->mIsRecording && GetVoiceStatus() != -0xb) {
         ClearTuneRecording();
         startedRecorder = &gTuneRecorder;
-        startedRecorder->mIsRecording = 1;
-        startedRecorder->mIsUnrecognizedTune = 0;
+        startedRecorder->mIsRecording = TRUE;
+        startedRecorder->mIsUnrecognizedTune = FALSE;
     }
-    if (recorder->mIsRecording != 0) {
+    if (recorder->mIsRecording) {
         gap = recorder->mGapFrames;
         if (gap == 0xffff) {
             ClearTuneRecording();
@@ -253,14 +253,14 @@ void RecordTuneNote(s32 note, s32 dog) {
                     notes[recorder->mNoteCount].mNote = note;
                     recorder->mGapFrames = 0;
                     recorder->mNoteCount++;
-                    recorder->mIsTunePending = 1;
+                    recorder->mIsTunePending = TRUE;
                 } else if (gap < 0xf) {
                     notes[count - 1].mGapFrameCount = gap;
                     notes[recorder->mNoteCount].mNote = note;
                     recorder->mGapFrames = 0;
                     recorder->mShortGapCount++;
                     if (recorder->mShortGapCount > 1) {
-                        recorder->mIsTunePending = 0;
+                        recorder->mIsTunePending = FALSE;
                     }
                 } else {
                     notes[count].mGapFrameCount = gap;
@@ -291,8 +291,8 @@ static inline void StopTuneRecording_inline(void) {
     struct TuneRecorder *recorder;
 
     recorder = &gTuneRecorder;
-    if (recorder->mIsRecording != 0) {
-        recorder->mIsRecording = 0;
+    if (recorder->mIsRecording) {
+        recorder->mIsRecording = FALSE;
         recorder->mPrevDogIndex = -1;
     }
 }
@@ -304,7 +304,7 @@ void UpdateTuneRecording(void) {
     s16 trick;
 
     recorder = &gTuneRecorder;
-    if (recorder->mIsRecording != 0) {
+    if (recorder->mIsRecording) {
         recorder->mGapFrames++;
         if (recorder->mGapFrames > 0x78) {
             MIi_CpuCopyFast(recorder->mNotes, recorder->mLastNotes, 0x40);
@@ -314,27 +314,27 @@ void UpdateTuneRecording(void) {
             recorder->mGapFrames = 0xffff;
             StopTuneRecording_inline();
             if (trick == -1) {
-                recorder->mIsUnrecognizedTune = 1;
+                recorder->mIsUnrecognizedTune = TRUE;
             } else {
-                recorder->mIsUnrecognizedTune = 0;
+                recorder->mIsUnrecognizedTune = FALSE;
             }
             recorder->mPendingFrames = 0;
         }
-        if (recorder->mIsTunePending == 0) {
+        if (!recorder->mIsTunePending) {
             return;
         }
         if (recorder->mNoteCount >= TUNE_NOTE_COUNT) {
-            recorder->mIsTunePending = 0;
-            recorder->mIsUnrecognizedTune = 0;
+            recorder->mIsTunePending = FALSE;
+            recorder->mIsUnrecognizedTune = FALSE;
         }
     } else {
-        if (recorder->mIsTunePending == 0) {
+        if (!recorder->mIsTunePending) {
             return;
         }
         recorder->mPendingFrames++;
         if (recorder->mPendingFrames > 0x12c) {
-            recorder->mIsTunePending = 0;
-            recorder->mIsUnrecognizedTune = 0;
+            recorder->mIsTunePending = FALSE;
+            recorder->mIsUnrecognizedTune = FALSE;
         }
     }
 }
@@ -348,10 +348,10 @@ s32 MatchPlayedTune(s32 trickMask, s32 dog) {
     recorder = &gTuneRecorder;
     StopTuneRecording_inline();
     lastTune = gTuneRecorder.mLastNotes;
-    if (recorder->mIsTunePending == 0) {
+    if (!recorder->mIsTunePending) {
         return TUNE_MATCH_NONE;
     }
-    recorder->mIsTunePending = 0;
+    recorder->mIsTunePending = FALSE;
     if (lastTune->mNote != -1 && recorder->mShortGapCount <= 1) {
         trick = FindDogTrickPattern_inline(trickMask, dog);
         if (trick == -1) {
@@ -370,7 +370,7 @@ BOOL IsUnrecognizedTunePlayed(struct DogObject *dog) {
     struct TuneRecorder *recorder;
 
     recorder = &gTuneRecorder;
-    if (recorder->mIsTunePending != 0 && recorder->mIsUnrecognizedTune != 0 && IsDogInPatternTrickState(dog) != 0 &&
+    if (recorder->mIsTunePending && recorder->mIsUnrecognizedTune && IsDogInPatternTrickState(dog) != 0 &&
         gItemSoundWork.mItemKind == 0x4f) {
         return TRUE;
     }

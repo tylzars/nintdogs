@@ -20,8 +20,8 @@ void InitScriptNext(struct ScriptNextScreen *screen) {
 
     screen->mBlinkFrames = 0;
     screen->mUnk_00 = 0;
-    screen->mNextPressed = 0;
-    screen->mNextRequested = 0;
+    screen->mNextPressed = FALSE;
+    screen->mNextRequested = FALSE;
     rects = FindConsoleFile(9, "/script_next.bnbl");
     layout = FindConsoleFile(9, "/script_next.bncl");
     objBank = FindConsoleFile(9, "/script.nce.bncd");
@@ -30,12 +30,12 @@ void InitScriptNext(struct ScriptNextScreen *screen) {
     SetLayerCellLayout(0, layout);
     SetLayerNceData(0, objBank);
     SetLayerPalette(0, palette);
-    InitButton(&screen->mNextButton, 2, 0xffff, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
+    InitButton(&screen->mNextButton, 2, 0xffff, FALSE, 0, 0, FALSE, 0, 0, 0xa, 0xa);
     screen->mNextButton.mReleaseCallback = ClearScriptNextPressed;
-    SetCellVisible(0, 0, 0);
-    SetCellVisible(0, 3, 0);
-    SetCellVisible(0, 1, 0);
-    SetCellVisible(0, 2, 0);
+    SetCellVisible(0, 0, FALSE);
+    SetCellVisible(0, 3, FALSE);
+    SetCellVisible(0, 1, FALSE);
+    SetCellVisible(0, 2, FALSE);
 }
 
 void NopAdvanceScriptNext(void) {}
@@ -48,61 +48,61 @@ void AdvanceScriptNextMain(struct ScriptNextScreen *screen) {
     s16 x;
     s16 y;
 
-    if (gConsole->mMainTouchEnabled != 0 && (gTouchState.mFlags & 2) != 0) {
+    if (gConsole->mMainTouchEnabled && (gTouchState.mFlags & 2) != 0) {
         x = (s32) gTouchState.mX;
         y = (s32) gTouchState.mY;
-        if (FindRectAtPoint(0, x, y) == 0 && PressButton(&screen->mNextButton, x, y) != 0) {
-            screen->mNextPressed = 1;
+        if (FindRectAtPoint(0, x, y) == 0 && PressButton(&screen->mNextButton, x, y)) {
+            screen->mNextPressed = TRUE;
             PlayScriptNextSound();
         }
     }
-    if (UpdateButton(&screen->mNextButton) != 0) {
-        screen->mNextRequested = 1;
+    if (UpdateButton(&screen->mNextButton)) {
+        screen->mNextRequested = TRUE;
     }
     screen->mBlinkFrames++;
     if (screen->mBlinkFrames > 0x3c) {
         screen->mBlinkFrames = 0;
     }
     if (screen->mBlinkFrames > 0x32) {
-        if (screen->mNextPressed != 0) {
-            SetCellVisible(0, 0, 0);
-            SetCellVisible(0, 3, 0);
-            SetCellVisible(0, 1, 1);
-            SetCellVisible(0, 2, 0);
+        if (screen->mNextPressed) {
+            SetCellVisible(0, 0, FALSE);
+            SetCellVisible(0, 3, FALSE);
+            SetCellVisible(0, 1, TRUE);
+            SetCellVisible(0, 2, FALSE);
             return;
         }
-        SetCellVisible(0, 0, 1);
-        SetCellVisible(0, 3, 0);
-        SetCellVisible(0, 1, 0);
-        SetCellVisible(0, 2, 0);
+        SetCellVisible(0, 0, TRUE);
+        SetCellVisible(0, 3, FALSE);
+        SetCellVisible(0, 1, FALSE);
+        SetCellVisible(0, 2, FALSE);
         return;
     }
-    if (screen->mNextPressed != 0) {
-        SetCellVisible(0, 0, 0);
-        SetCellVisible(0, 3, 0);
-        SetCellVisible(0, 1, 0);
-        SetCellVisible(0, 2, 1);
+    if (screen->mNextPressed) {
+        SetCellVisible(0, 0, FALSE);
+        SetCellVisible(0, 3, FALSE);
+        SetCellVisible(0, 1, FALSE);
+        SetCellVisible(0, 2, TRUE);
         return;
     }
-    SetCellVisible(0, 0, 0);
-    SetCellVisible(0, 3, 1);
-    SetCellVisible(0, 1, 0);
-    SetCellVisible(0, 2, 0);
+    SetCellVisible(0, 0, FALSE);
+    SetCellVisible(0, 3, TRUE);
+    SetCellVisible(0, 1, FALSE);
+    SetCellVisible(0, 2, FALSE);
 }
 
 void NopSetupScriptNextOpen(void) {}
 
 void AdvanceScriptNextOpen(void) {
-    gPanel->mOpenDone = 1;
+    gPanel->mOpenDone = TRUE;
 }
 
 void SetupScriptNextClose(void) {
-    SetCellVisible(0, 0, 0);
-    SetCellVisible(0, 3, 0);
-    SetCellVisible(0, 1, 0);
-    SetCellVisible(0, 2, 0);
+    SetCellVisible(0, 0, FALSE);
+    SetCellVisible(0, 3, FALSE);
+    SetCellVisible(0, 1, FALSE);
+    SetCellVisible(0, 2, FALSE);
 }
 
 void AdvanceScriptNextClose(void) {
-    gPanel->mCloseDone = 1;
+    gPanel->mCloseDone = TRUE;
 }

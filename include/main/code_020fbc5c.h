@@ -33,7 +33,7 @@ s32 DrawCellImage(NceData *nceData, struct OamBuffer *oamBuffer, LayoutAxis base
 s32 DrawCellLayout(void *nceData, struct CellLayout *layout, void *oamBuffer, void *cellStates, s32 charOffset);
 s32 DrawLayoutCell(NceData *nceData, struct CellLayout *layout, void *oamBuffer, void *cellStates, s32 charOffset,
                    s32 cellIndex);
-void SetCellLayoutVisible(struct CellLayout *layout, struct CellState *cellStates, s32 visible);
+void SetCellLayoutVisible(struct CellLayout *layout, struct CellState *cellStates, BOOL visible);
 void LoadDcEndPlaceBg(s32 place, struct DcEndPanel *dcEnd);
 void InitDcEndPanel(struct DcEndPanel *dcEnd);
 void NopAdvanceDcEndPanel(void);

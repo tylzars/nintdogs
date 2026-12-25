@@ -39,8 +39,8 @@ s32 StoreVoiceEntry(struct VoiceDictionary **dictionary, u32 entryIndex, s16 *sa
             result = -4;
         } else {
             ComputeVoiceBandLevelsWrapper(entry->mPattern, samples, info.mSampleCount, info.mPeak);
-            entry->mRecorded = 1;
-            entry->mEnabled = 1;
+            entry->mRecorded = TRUE;
+            entry->mEnabled = TRUE;
         }
     }
     return result;
@@ -62,7 +62,7 @@ BOOL EraseVoiceEntry(struct VoiceDictionary **dictionary, u32 entryIndex) {
         entry->mPattern->mUpperEnvelope[slot] = 0;
         entry->mPattern->mLowerEnvelope[slot] = 0;
     }
-    entry->mRecorded = 0;
+    entry->mRecorded = FALSE;
     return TRUE;
 }
 
@@ -216,8 +216,8 @@ void InitBitReversal(void) {
 }
 
 void ClearVoiceEntry(struct VoiceEntry *entry) {
-    entry->mEnabled = 0;
-    entry->mRecorded = 0;
+    entry->mEnabled = FALSE;
+    entry->mRecorded = FALSE;
     entry->mShift = 0;
     entry->mEnvelopeScore = 0;
     entry->mScore = 0;

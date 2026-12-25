@@ -31,8 +31,8 @@ struct BlockP2pWork {
     /* 100 */ u8 mUnk_100;
     /* 101 */ u8 pad_101[0x9];
     /* 10a */ u16 mTargetMask;
-    /* 10c */ s32 mSendDone;
-    /* 110 */ s32 mReceiveDone;
+    /* 10c */ BOOL mSendDone;
+    /* 110 */ BOOL mReceiveDone;
     /* 114 */ s32 mRecvSize;
     /* 118 */ s32 *mSendData;
     /* 11c */ s32 mSendSize;
@@ -47,7 +47,7 @@ struct BlockP2pWork {
 extern u8 gBlockUserId[];
 extern struct BlockP2pWork *gBlockP2p;
 extern s64 gBlockRequestTick;
-extern s32 gBlockP2pPeerActive[];
+extern BOOL gBlockP2pPeerActive[];
 
 void ReleaseBlockP2p(void);
 void func_020c1b28(struct BlockP2pWork *a0);

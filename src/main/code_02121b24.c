@@ -14,7 +14,7 @@ void SetupDogInfoSceneEnter(void) {
 }
 
 void UpdateDogInfoSceneEnter(void) {
-    if (IsSubBrightnessFadeClear() == 0) {
+    if (!IsSubBrightnessFadeClear()) {
         return;
     }
     FinishConsoleSceneEnter();
@@ -23,5 +23,5 @@ void UpdateDogInfoSceneEnter(void) {
 void NopSetupDogInfoSceneLeave(void) {}
 
 void UpdateDogInfoSceneLeave(void) {
-    gConsole->mLeaveDone = 1;
+    gConsole->mLeaveDone = TRUE;
 }

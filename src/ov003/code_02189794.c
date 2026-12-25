@@ -43,7 +43,7 @@ void UpdateDogTapCameraReset(struct DogObject *dog, BOOL skipTaps) {
     }
     RequestCameraView(1, -1);
     camera = &GetFieldCamera()->mDogCamera;
-    camera->mIsHeld = 0;
+    camera->mIsHeld = FALSE;
 }
 
 static inline u16 PickRubFaceRandom_inline(s32 range) {

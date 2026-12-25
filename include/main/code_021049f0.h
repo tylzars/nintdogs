@@ -4,7 +4,7 @@
 
 struct AnalogClockPanel {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mReloadPending;
+    /* 04 */ BOOL mReloadPending;
     /* 08 */ struct NumberDisplay mMonthNumber;
     /* 30 */ struct NumberDisplay mDayNumber;
 };
@@ -14,7 +14,7 @@ struct ShowerModePanel {
     /* 04 */ s32 mSelectedButton;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mPressTimer;
-    /* 10 */ s32 mPulsing;
+    /* 10 */ BOOL mPulsing;
     /* 14 */ u16 mPulseAngle;
     /* 16 */ u8 pad_16[0x2];
     /* 18 */ s32 mButtonScale;

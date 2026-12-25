@@ -51,7 +51,7 @@ struct FieldControl {
     /* 06a */ s16 mCourseResult;
     /* 06c */ s16 mPickedDogIndex;
     /* 06e */ u8 pad_6e[0x2];
-    /* 070 */ s32 mTouchPosEnabled;
+    /* 070 */ BOOL mTouchPosEnabled;
     /* 074 */ s16 mItemButtonTimer;
     /* 076 */ s16 mItemLoadState;
     /* 078 */ u16 mItemCreateRequested;
@@ -123,7 +123,7 @@ struct FieldControl {
 };
 
 extern s16 gItemListPrevState;
-extern s32 gInteriorNoticePending;
+extern BOOL gInteriorNoticePending;
 extern struct FieldControl *gFieldControl;
 
 void RequestFieldStateEx(struct FieldControl *control, s32 state, s32 arg);
@@ -136,11 +136,11 @@ s32 GetButtonInput(void);
 s32 GetFieldTapInput(void);
 void UpdateHeardInput(struct FieldControl *control);
 void UpdateDogItemInUse(struct FieldControl *control);
-s32 CanNeverHear(void);
-s32 CanHearAndSetSampling(struct FieldControl *control);
-s32 CanAlwaysHear(void);
-s32 CanHearInDiscDogRound(struct FieldControl *control);
-s32 CanHearInDogShowRound(void);
+BOOL CanNeverHear(void);
+BOOL CanHearAndSetSampling(struct FieldControl *control);
+BOOL CanAlwaysHear(void);
+BOOL CanHearInDiscDogRound(struct FieldControl *control);
+BOOL CanHearInDogShowRound(void);
 void UpdateFieldControl(struct FieldControl *control);
 struct FieldControl *CreateFieldControl(void *heap, s32 unused);
 struct FieldControl **ClearFieldControlPointer(void);

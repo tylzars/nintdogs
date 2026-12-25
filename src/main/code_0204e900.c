@@ -1,29 +1,29 @@
 #include "main/code_0204e900.h"
 #include "main/code_020208f4.h"
 
-static inline s32 TryStartDogPairState_inline(struct DogObject *dog, struct DogObject *other, s32 state,
-                                              s32 eventKind) {
+static inline BOOL TryStartDogPairState_inline(struct DogObject *dog, struct DogObject *other, s32 state,
+                                               s32 eventKind) {
     if ((GetDogPairActionMask() & 0x100) == 0) {
         return PickDogConditionState(dog);
     }
     if ((u32) ((s8) (dog->mConditionKind - 4) & 0xff) <= 1 || (u32) ((s8) (other->mConditionKind - 4) & 0xff) <= 1) {
-        return 0;
+        return FALSE;
     }
     SetDogTarget(dog, (s16) (s32) other->mDogIndex);
     SetDogState(dog, state);
     SetDogTarget(other, (s16) (s32) dog->mDogIndex);
     RequestDogEvent(other, eventKind);
-    return 1;
+    return TRUE;
 }
 
-static inline s32 SetDogState770_inline(struct DogObject *dog, struct DogObject *other) {
+static inline BOOL SetDogState770_inline(struct DogObject *dog, struct DogObject *other) {
     FinishDogTarget(dog);
     if (!other) {
-        return 0;
+        return FALSE;
     }
     dog->mOtherDogIndex = GetDogIndex(other);
     SetDogState(dog, 0x302);
-    return 1;
+    return TRUE;
 }
 
 BOOL TryStartDogPairPlayAt100(struct DogObject *dog, struct DogObject *other) {

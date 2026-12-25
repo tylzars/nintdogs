@@ -80,9 +80,9 @@ void ResetAgilityHurdleBBar(struct AgilityObstacle *obstacle, s32 barIndex) {
     hurdle->mBarVelocities[barIndex].x = 0;
     hurdle->mBarVelocities[barIndex].y = 0;
     hurdle->mBarVelocities[barIndex].z = 0;
-    hurdle->mFalling[barIndex] = 0;
-    hurdle->mKnockedDown[barIndex] = 0;
-    hurdle->mSoundPlayed[barIndex] = 0;
+    hurdle->mFalling[barIndex] = FALSE;
+    hurdle->mKnockedDown[barIndex] = FALSE;
+    hurdle->mSoundPlayed[barIndex] = FALSE;
     hurdle->mResetTimers[barIndex] = 0;
 }
 
@@ -190,17 +190,17 @@ void CollideAgilityHurdleB(struct AgilityObstacle *obstacle) {
                 hurdle->mBarVelocities[barIndex].z = dogVelocity.mVelocity.z >> 1;
                 AddScaledVec3(0x800, &push, &((Vec3 *) &hurdle->mBarVelocities)[barIndex],
                               &hurdle->mBarVelocities[barIndex]);
-                hurdle->mKnockedDown[barIndex] = 1;
-                hurdle->mFalling[barIndex] = 1;
+                hurdle->mKnockedDown[barIndex] = TRUE;
+                hurdle->mFalling[barIndex] = TRUE;
                 hurdle->mResetTimers[barIndex] = 0x12c;
-                if (hurdle->mSoundPlayed[barIndex] == 0) {
+                if (!hurdle->mSoundPlayed[barIndex]) {
                     PlayAreaLevelSound(0xe, FX_Sqrt(MUL_FIXED12_ROUNDED(hurdle->mBarVelocities[barIndex].z,
                                                                         hurdle->mBarVelocities[barIndex].z) +
                                                     (MUL_FIXED12_ROUNDED(hurdle->mBarVelocities[barIndex].x,
                                                                          hurdle->mBarVelocities[barIndex].x) +
                                                      MUL_FIXED12_ROUNDED(hurdle->mBarVelocities[barIndex].y,
                                                                          hurdle->mBarVelocities[barIndex].y))));
-                    hurdle->mSoundPlayed[barIndex] = 1;
+                    hurdle->mSoundPlayed[barIndex] = TRUE;
                 }
             }
         }
@@ -215,7 +215,7 @@ void UpdateAgilityHurdleB(struct AgilityObstacle *obstacle) {
     hurdle = obstacle->mWork;
     CollideAgilityHurdleB(obstacle);
     for (barIndex = 0; barIndex < 2; barIndex++) {
-        if (hurdle->mFalling[barIndex] == 1) {
+        if (hurdle->mFalling[barIndex] == TRUE) {
             hurdle->mBarVelocities[barIndex].y -= 0x52;
             if (hurdle->mBarOffsets[barIndex].y + hurdle->mBarVelocities[barIndex].y <= 0) {
                 hurdle->mBarVelocities[barIndex].y = 0;

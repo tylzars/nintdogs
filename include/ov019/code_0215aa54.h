@@ -110,7 +110,7 @@ struct TestItem {
 };
 
 struct DominoWork {
-    /* 00 */ s32 mUnk_00;
+    /* 00 */ BOOL mUnk_00;
     /* 04 */ u16 mFallAngle;
     /* 06 */ u16 mFallAnglePerFrame;
     /* 08 */ s16 mNearbyIndices[8];

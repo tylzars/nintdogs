@@ -32,7 +32,7 @@ void InitRecycleGroupScene(struct RecycleGroupScene *scene) {
     SetLayerPalette(2, palette);
     LoadConsoleSubBg(0x22, "/recycle_group_bg.NCLR", "/recycle_group_bg.NCGR", "", "/recycle_group.NSCR");
     gConsole->mTextBoxPool.mUnk_7350 = 5;
-    gConsole->mTextBoxPool.mUnk_7354 = 1;
+    gConsole->mTextBoxPool.mUnk_7354 = TRUE;
     LoadConsoleArchive(0x33);
     LoadConsoleMainBg(0x33, "/ht_shopUp_bg_02.NCLR", "/ht_shopUp_bg_02.NCGR", "/ht_shopUp_bg_02.NSCR",
                       "/ht_shopUp_bg_02.NSCR");
@@ -46,13 +46,13 @@ void InitRecycleGroupScene(struct RecycleGroupScene *scene) {
         PrintTextBox(0, labelLayout, cell, cell, text);
     }
     for (hiddenCell = 0; hiddenCell < 7; hiddenCell++) {
-        SetCellVisible(2, (u16) (hiddenCell + 0xe), 0);
+        SetCellVisible(2, (u16) (hiddenCell + 0xe), FALSE);
     }
     ResetKeepButtons();
     ShowMoneyCounter();
-    SetKeepTouchEnabled(0);
+    SetKeepTouchEnabled(FALSE);
     if (*greetingShown == 0) {
-        OpenMessageWindow(8, 0x2457, 0, 0, 1);
+        OpenMessageWindow(8, 0x2457, 0, 0, TRUE);
         *greetingShown = TRUE;
     }
     gConsole->mLayers[0].mBgImage.mBgCntLow2 = 3;

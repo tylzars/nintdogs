@@ -36,7 +36,7 @@ BOOL IsDogRestedForWalk(struct DogSaveData *dog, struct RTCDate *date, struct RT
     BOOL rested;
 
     rested = FALSE;
-    if (IsTimeStampValid(&dog->mWalkStamp) != 0) {
+    if (IsTimeStampValid(&dog->mWalkStamp)) {
         if (MeasureSecondsSinceStamp(&dog->mWalkStamp, date, time) >= WALK_REST_SECONDS) {
             rested = TRUE;
         }
@@ -60,8 +60,8 @@ s32 GetTrickLessonRefusal(struct DogSaveData *dog, struct RTCDate *date, struct 
 
     stamp = &dog->mLessonStamp;
     refusal = TRICK_REFUSAL_NONE;
-    if (IsTimeStampValid(stamp) != 0) {
-        if (IsNewDaySinceStamp(stamp, date, time) == 0) {
+    if (IsTimeStampValid(stamp)) {
+        if (!IsNewDaySinceStamp(stamp, date, time)) {
             if (dog->mLessonCount >= dog->mLessonMax) {
                 refusal = TRICK_REFUSAL_LESSONS;
             } else {
@@ -107,8 +107,8 @@ void AddTrickLesson(struct DogSaveData *dog, struct RTCDate *date, struct RTCTim
     OwnerInfo ownerInfo;
 
     stamp = &dog->mLessonStamp;
-    if (IsTimeStampValid(stamp) != 0) {
-        if (IsNewDaySinceStamp(stamp, date, time) != 0) {
+    if (IsTimeStampValid(stamp)) {
+        if (IsNewDaySinceStamp(stamp, date, time)) {
             extra = PickRandomBelow(OS_GetTick(), 2);
             dog->mLessonCount = 1;
             dog->mLessonMax = extra + 3;
@@ -140,7 +140,7 @@ BOOL IsContestLimitReached(struct DogSaveData *dog, struct RTCDate *date, struct
 
     stamp = &dog->mContestStamp;
     reached = FALSE;
-    if (IsTimeStampValid(stamp) != 0 && IsNewDaySinceStamp(stamp, date, time) == 0 && dog->mContestCount >= 3) {
+    if (IsTimeStampValid(stamp) && !IsNewDaySinceStamp(stamp, date, time) && dog->mContestCount >= 3) {
         reached = TRUE;
     }
     return reached;
@@ -153,8 +153,8 @@ void AddContestEntry(struct DogSaveData *dog, struct RTCDate *date, struct RTCTi
     OwnerInfo ownerInfo;
 
     stamp = &dog->mContestStamp;
-    if (IsTimeStampValid(stamp) != 0) {
-        if (IsNewDaySinceStamp(stamp, date, time) != 0) {
+    if (IsTimeStampValid(stamp)) {
+        if (IsNewDaySinceStamp(stamp, date, time)) {
             dog->mContestCount = 1;
         } else {
             entries = &dog->mContestCount;
@@ -286,14 +286,14 @@ s32 RefreshDiscId(void) {
     s32 discId;
     s32 lowestId;
     s16 i;
-    s32 owned;
+    BOOL owned;
     s8 count;
     s8 kind;
     s16 itemId;
     struct OwnedItem *slot;
     struct RegistrySaveData *registry;
 
-    owned = 0;
+    owned = FALSE;
     discId = gSaveData->mMainData->mOwnerStatus.mSelectedDisc;
     lowestId = 0x89;
     for (i = 0; i < 0xc8; i++) {
@@ -306,12 +306,12 @@ s32 RefreshDiscId(void) {
                 lowestId = itemId;
             }
             if (discId == itemId) {
-                owned = 1;
+                owned = TRUE;
                 break;
             }
         }
     }
-    if (owned == 0) {
+    if (!owned) {
         discId = lowestId;
         registry = gSaveData->mMainData;
         registry->mOwnerStatus.mSelectedDisc = lowestId;

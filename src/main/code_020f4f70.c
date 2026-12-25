@@ -23,11 +23,11 @@ static inline void StartScriptLineMessage(struct ScriptScene *scene, s32 fileInd
     }
     ClearScriptText();
     StartScriptMessage(2, fileIndex, messageId, variantIndex);
-    scene->mScript.mFinished = 0;
+    scene->mScript.mFinished = FALSE;
     scene->mScript.mMessageFileIndex = fileIndex;
-    scene->mScript.mEnabled = 1;
-    SetCellVisible(2, 3, 1);
-    SetCellVisible(2, 4, 1);
+    scene->mScript.mEnabled = TRUE;
+    SetCellVisible(2, 3, TRUE);
+    SetCellVisible(2, 4, TRUE);
 }
 
 void StartScriptLine(struct ScriptScene *scene, s32 lineId) {
@@ -53,7 +53,7 @@ void StartScriptLine(struct ScriptScene *scene, s32 lineId) {
             return;
         case 8:
             StartScriptLineMessage(scene, 2, 0x13ee, 1);
-            scene->mTimeUpBlocked = 1;
+            scene->mTimeUpBlocked = TRUE;
             scene->mThrowCount++;
             return;
         case 9:

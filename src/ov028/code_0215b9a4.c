@@ -33,7 +33,7 @@ void CreateJoyTestWireless(s32 *heap, ParentParameter *parentParam) {
     gJoyTestWireless->mRecvBufferSize = recvSize;
     gJoyTestWireless->mRecvBuffer = HeapAllocAligned(heap, gJoyTestWireless->mRecvBufferSize, 0x20);
     gJoyTestWireless->mBestChannel = 0;
-    gJoyTestWireless->mResetPending = 0;
+    gJoyTestWireless->mResetPending = FALSE;
     ResetWirelessState();
 }
 
@@ -89,7 +89,7 @@ void UpdateJoyTestWireless(void) {
     if (request != 0 && request == 1 && ResetWireless(ReceiveJoyTestResetReply, status) != 0) {
         gJoyTestWireless->mState = JOY_TEST_WIRELESS_BUSY;
     }
-    gJoyTestWireless->mResetPending = 0;
+    gJoyTestWireless->mResetPending = FALSE;
 }
 
 s32 StartJoyTestWireless(void) {

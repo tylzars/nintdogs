@@ -5,8 +5,8 @@
 struct SaveScreen {
     /* 0 */ s16 mState;
     /* 2 */ s16 mStateFrames;
-    /* 4 */ s32 mPowerOffRequested;
-    /* 8 */ s32 mDone;
+    /* 4 */ BOOL mPowerOffRequested;
+    /* 8 */ BOOL mDone;
     /* c */ u8 mUnk_0c;
 };
 

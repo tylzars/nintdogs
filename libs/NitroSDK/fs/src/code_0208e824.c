@@ -153,7 +153,7 @@ static inline s32 StartSound_inline(struct SoundPool *pool, s32 seqArcNo, s32 in
         pool->mSeqArcNos[slot] = seqArcNo;
         pool->mSoundIndices[slot] = index;
         pool->mVolumes[slot] = 0x7f;
-        if (gSoundWork.mIsMuted != 0) {
+        if (gSoundWork.mIsMuted) {
             NNS_SndPlayerMoveVolume(&pool->mPlayers[slot], 0, 0);
         }
     }
@@ -206,7 +206,7 @@ s32 PlayRampedSound(s32 seqArcNo, s32 index, s32 volume, s32 frames) {
         pool->mSoundIndices[slot] = index;
         pool->mRampFlags |= 1 << slot;
         pool->mVolumes[slot] = volume;
-        if (gSoundWork.mIsMuted != 0) {
+        if (gSoundWork.mIsMuted) {
             NNS_SndPlayerMoveVolume(&pool->mPlayers[slot], 0, 0);
         }
     }
@@ -237,7 +237,7 @@ s32 PlayLoopSound(s32 seqArcNo, s32 index, s32 volume, s32 frames) {
         pool->mLoopFlags |= slotBit;
         pool->mRefreshFlags |= slotBit;
         pool->mVolumes[slot] = volume;
-        if (gSoundWork.mIsMuted != 0) {
+        if (gSoundWork.mIsMuted) {
             NNS_SndPlayerMoveVolume(&pool->mPlayers[slot], 0, 0);
         }
     }
@@ -364,7 +364,7 @@ s32 PlayCommonSound(s32 index) {
             if (GetSndSeqArcIndex(&gCommonSoundHandle) == 0x41) {
                 return -1;
             }
-            if (gSoundWork.mIsOnWalk != 0) {
+            if (gSoundWork.mIsOnWalk) {
                 func_02070f18(0x38, 0xd, 0);
                 func_02070f18(0x43, 5, 0);
             }
@@ -951,7 +951,7 @@ void SetupAmbient(s32 areaId, s32 a1) {
         ambient->mStatus = 1;
         return;
     }
-    if (areaId == 0xd && gSoundWork.mIsOnWalk == 0) {
+    if (areaId == 0xd && !gSoundWork.mIsOnWalk) {
         return;
     }
     ambient->mStatus = 0;
@@ -990,7 +990,7 @@ void PlayAmbient(s32 timeOfDay, s32 variant) {
             NNS_SndArcPlayerStartSeq(handle, seqNo);
         }
     }
-    if (gSoundWork.mIsMuted == 0) {
+    if (!gSoundWork.mIsMuted) {
         return;
     }
     mutedHandle = &gAmbientSound.mHandle;
@@ -1127,7 +1127,7 @@ s32 PlayAmbientEffect(s32 index) {
     u16 slotBit;
     u32 random;
 
-    if (GetVoiceStatus() != -0xb && gSoundWork.mIsMuted == 0) {
+    if (GetVoiceStatus() != -0xb && !gSoundWork.mIsMuted) {
         ambient = &gAmbientSound;
         for (slot = 0; slot < 2; slot++) {
             slotBit = 1 << slot;

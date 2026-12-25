@@ -19,7 +19,7 @@ struct TrainingBook {
     /* 0002 */ s16 mState;
     /* 0004 */ s16 mNextState;
     /* 0006 */ u8 pad_06[0x2];
-    /* 0008 */ s32 mDone;
+    /* 0008 */ BOOL mDone;
     /* 000c */ s32 mPage;
     /* 0010 */ s32 mNextPage;
     /* 0014 */ s32 mUnk_14;
@@ -28,8 +28,8 @@ struct TrainingBook {
     /* 0020 */ s32 mTextAlpha;
     /* 0024 */ s32 mPrevButtonShiftX;
     /* 0028 */ s32 mNextButtonShiftX;
-    /* 002c */ s32 mPrevButtonDown;
-    /* 0030 */ s32 mNextButtonDown;
+    /* 002c */ BOOL mPrevButtonDown;
+    /* 0030 */ BOOL mNextButtonDown;
     /* 0034 */ u8 mTextChars[0xc000];
     /* c034 */ struct CellState mCellStates[16];
     /* c134 */ s32 mPictureState;
@@ -48,7 +48,7 @@ struct TrainingBook {
     /* c168 */ struct LabelLayout *mLabelLayout;
     /* c16c */ s32 *mPictures[14];
     /* c1a4 */ void *mPicturePalettes[14];
-    /* c1dc */ s32 mPictureUploadPending;
+    /* c1dc */ BOOL mPictureUploadPending;
     /* c1e0 */ NNSFndHeapHandle mHeap;
 };
 

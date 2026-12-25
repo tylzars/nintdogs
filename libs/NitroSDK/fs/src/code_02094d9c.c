@@ -68,7 +68,7 @@ void InitVoiceRecognizer(struct MicRecognizer *buffer, s32 size, s32 unused) {
 void SetVoiceMicGain(s32 setting) {
     s32 gain;
 
-    gUseMaxMicGain = 0;
+    gUseMaxMicGain = FALSE;
     gain = 3;
     switch (setting) {
         case 0:
@@ -81,7 +81,7 @@ void SetVoiceMicGain(s32 setting) {
             gain = 2;
             break;
         case 3:
-            gUseMaxMicGain = 1;
+            gUseMaxMicGain = TRUE;
             break;
     }
     SetMicAmpGain(gain);
@@ -89,7 +89,7 @@ void SetVoiceMicGain(s32 setting) {
 
 void StartVoicePatternRecording(void) {
     gRecordPos = gRecordSamples;
-    gVoiceSampling = 1;
+    gVoiceSampling = TRUE;
     data_02154628 = 0;
     gRecordPeak = 0;
     gVoiceState = VOICE_STATE_RECORD_WAIT;
@@ -99,36 +99,36 @@ void StartVoicePatternRecording(void) {
 
 void StartVoiceListening(void) {
     gRecordPos = gRecordSamples;
-    gVoiceSampling = 1;
+    gVoiceSampling = TRUE;
     gVoiceState = VOICE_STATE_LISTENING;
     data_02154600 = 0;
     StartMicSampling();
     gNoiseChunkCount = 0;
-    gResumeSampling = 1;
+    gResumeSampling = TRUE;
 }
 
 void PauseVoiceSampling(void) {
-    if (gVoicePaused != 0) {
+    if (gVoicePaused) {
         return;
     }
     StopMicSampling();
     gResumeSampling = gVoiceSampling;
-    gVoicePaused = 1;
+    gVoicePaused = TRUE;
 }
 
 void ResumeVoiceSampling(void) {
-    if (gVoicePaused != 1) {
+    if (gVoicePaused != TRUE) {
         return;
     }
-    if (gResumeSampling == 0 || gVoiceSampling == 0) {
+    if (!gResumeSampling || !gVoiceSampling) {
         StopMicSampling();
-        gVoiceSampling = 0;
-        gResumeSampling = 0;
+        gVoiceSampling = FALSE;
+        gResumeSampling = FALSE;
     } else {
         UpdateRestartListening_inline();
         StartMicSampling();
     }
-    gVoicePaused = 0;
+    gVoicePaused = FALSE;
 }
 
 void StartVoiceLessonListening(s32 dogIndex) {
@@ -159,10 +159,10 @@ void StartVoiceLessonListening(s32 dogIndex) {
 
 void CancelVoiceLesson(void) {
     if (gPendingVoiceMask == 0) {
-        if (gResumeSampling == 0) {
+        if (!gResumeSampling) {
             StopMicSampling();
-            gVoiceSampling = 0;
-            gResumeSampling = 0;
+            gVoiceSampling = FALSE;
+            gResumeSampling = FALSE;
         } else {
             UpdateRestartListening_inline();
         }
@@ -171,11 +171,11 @@ void CancelVoiceLesson(void) {
 }
 
 void StopVoiceSampling(void) {
-    if (gVoiceSampling != 1) {
+    if (gVoiceSampling != TRUE) {
         return;
     }
     StopMicSampling();
-    gVoiceSampling = 0;
+    gVoiceSampling = FALSE;
 }
 
 s32 GetVoiceStatus(void) {
@@ -211,7 +211,7 @@ void RestartVoiceListening(void) {
 }
 
 static inline void SetVoiceEntryEnabled_inline(s32 dictIndex, s32 entryIndex, s32 enabled) {
-    if (gVoiceDictionaryRefs[dictIndex]->mEntries[entryIndex].mRecorded == 1) {
+    if (gVoiceDictionaryRefs[dictIndex]->mEntries[entryIndex].mRecorded == TRUE) {
         gVoiceDictionaryRefs[dictIndex]->mEntries[entryIndex].mEnabled = enabled;
     }
 }
@@ -256,7 +256,7 @@ BOOL SubmitCapturedVoice(void) {
         } else if (hasEntries == 1) {
             gPendingVoiceMask = gActiveVoiceMask;
             RequestRecognize(gActiveVoiceMask, 0x20000000);
-            data_02154620 = 1;
+            data_02154620 = TRUE;
         }
     } else {
         lessonDog = gLessonVoiceMask >> 1;
@@ -282,7 +282,7 @@ BOOL SubmitCapturedVoice(void) {
         }
         gPendingVoiceMask = gLessonVoiceMask;
         RequestRecognize(gLessonVoiceMask, 0x10000000);
-        data_02154620 = 1;
+        data_02154620 = TRUE;
     }
     if (IsRecognizeThreadRunning() == 0) {
         UpdateRestartListening_inline();
@@ -297,7 +297,7 @@ void PlayRecordedVoice(void) {
     NNS_SndPlayerSetVolume(&gPlaybackHandle, 0x40);
 }
 
-s32 gVoiceSampling;
+BOOL gVoiceSampling;
 s32 gVoiceEntryMasks[3];
 struct VoiceResult gVoiceResults[3];
 struct VoiceResult gReadyVoiceResults[3];
@@ -310,9 +310,9 @@ struct NNSSndSeqPlayer *gPlaybackHandle;
 
 s16 *gRecordPos;
 s32 gVoiceSkipTimer;
-s32 gResumeSampling;
+BOOL gResumeSampling;
 s32 data_02154628;
-s32 data_02154620;
+BOOL data_02154620;
 s16 gRecordPeak;
 s16 data_02154600;
 s16 gCaptureStartPeak;
@@ -327,14 +327,14 @@ s32 gVoiceSoundLevel;
 s32 gQuietChunkCount;
 u32 gNoiseChunkCount;
 s32 data_02154630;
-s32 gUseMaxMicGain;
+BOOL gUseMaxMicGain;
 
 static inline void CancelVoiceLesson_inline(void) {
     if (gPendingVoiceMask == 0) {
-        if (gResumeSampling == 0) {
+        if (!gResumeSampling) {
             StopMicSampling();
-            gVoiceSampling = 0;
-            gResumeSampling = 0;
+            gVoiceSampling = FALSE;
+            gResumeSampling = FALSE;
         } else {
             UpdateRestartListening_inline();
         }
@@ -354,7 +354,7 @@ static inline void CopySamples_inline(const void *src, void *dest, u32 size) {
 }
 
 static inline BOOL CanCaptureVoice_inline(void) {
-    return gVoiceSampling != 0 && gVoicePaused == 0 && gPendingVoiceMask == 0 && gPlaybackHandle == NULL;
+    return gVoiceSampling != FALSE && !gVoicePaused && gPendingVoiceMask == 0 && gPlaybackHandle == NULL;
 }
 
 static inline s16 *GetRecordBufferEnd_inline(void) {
@@ -365,7 +365,7 @@ static inline void ScaleNoiseLevel_inline(void) {
     if (gVoiceNoiseLevel < 0x14) {
         gVoiceNoiseLevel = 0x14;
     }
-    if (gVoiceNoiseLevel < 0x46 && gUseMaxMicGain == 0) {
+    if (gVoiceNoiseLevel < 0x46 && !gUseMaxMicGain) {
         gVoiceNoiseLevel *= 3;
     } else {
         gVoiceNoiseLevel *= 2;
@@ -386,7 +386,7 @@ void UpdateVoiceRecognizer(void) {
 
     if (gPendingVoiceMask != 0) {
         reply = PollRecognizeDone();
-        data_02154620 = 0;
+        data_02154620 = FALSE;
         switch (reply) {
             case 0x20000000:
                 bestScore = 0;
@@ -428,10 +428,10 @@ void UpdateVoiceRecognizer(void) {
                 }
                 gVoiceResultMask = gPendingVoiceMask;
                 gPendingVoiceMask = 0;
-                if (gResumeSampling == 0 || gVoiceSampling == 0) {
+                if (!gResumeSampling || !gVoiceSampling) {
                     StopMicSampling();
-                    gVoiceSampling = 0;
-                    gResumeSampling = 0;
+                    gVoiceSampling = FALSE;
+                    gResumeSampling = FALSE;
                 } else {
                     UpdateRestartListening_inline();
                 }
@@ -590,10 +590,10 @@ void UpdateVoiceRecognizer(void) {
                             MIi_CpuClear16(b, gRecordSamples, length * 2);
                             PlayRecordedVoice_inline();
                             CancelVoiceLesson_inline();
-                        } else if (gResumeSampling == 0) {
+                        } else if (!gResumeSampling) {
                             StopMicSampling();
-                            gVoiceSampling = 0;
-                            gResumeSampling = 0;
+                            gVoiceSampling = FALSE;
+                            gResumeSampling = FALSE;
                         } else {
                             UpdateRestartListening_inline();
                         }
@@ -658,11 +658,11 @@ void SetVoiceEntryMask(s32 dictIndex, s32 mask) {
     for (; index < 0x14; index++) {
         if ((bit & (mask ^ gVoiceEntryMasks[dictIndex])) != 0) {
             if ((mask & bit) != 0) {
-                if (entry->mRecorded == 1) {
-                    entry->mEnabled = 1;
+                if (entry->mRecorded == TRUE) {
+                    entry->mEnabled = TRUE;
                 }
             } else {
-                entry->mEnabled = 0;
+                entry->mEnabled = FALSE;
             }
         }
         bit <<= 1;
@@ -841,7 +841,7 @@ u32 gBin2Divisors[2] = {6, 5};
 
 s16 gCapturePeakFloor;
 s16 *gRecordSamples;
-s32 gVoicePaused;
+BOOL gVoicePaused;
 s32 gRecordedSampleCount;
 
 BOOL DetectVoiceSound(s16 *samples, s32 *level, s32 noiseLevel) {
@@ -932,8 +932,8 @@ BOOL DetectVoiceSound(s16 *samples, s32 *level, s32 noiseLevel) {
 
 void AddVoiceEntryFromInput(s32 dogIndex, s32 entryIndex) {
     CopyInputToVoiceEntry(&gVoiceDictionaries[dogIndex], entryIndex);
-    gVoiceDictionaryRefs[dogIndex]->mEntries[entryIndex].mEnabled = 1;
-    gVoiceDictionaryRefs[dogIndex]->mEntries[entryIndex].mRecorded = 1;
+    gVoiceDictionaryRefs[dogIndex]->mEntries[entryIndex].mEnabled = TRUE;
+    gVoiceDictionaryRefs[dogIndex]->mEntries[entryIndex].mRecorded = TRUE;
 }
 
 s32 AttachVoicePatterns(s32 dogIndex, struct VoicePattern *patterns) {
@@ -951,12 +951,12 @@ s32 AttachVoicePatterns(s32 dogIndex, struct VoicePattern *patterns) {
             }
             gVoiceDictionaryRefs[dogIndex]->mEntries[index].mPattern = pattern;
             if (gVoiceDictionaryRefs[dogIndex]->mEntries[index].mPattern->mSampleCount != 0) {
-                gVoiceDictionaryRefs[dogIndex]->mEntries[index].mEnabled = 0;
-                gVoiceDictionaryRefs[dogIndex]->mEntries[index].mRecorded = 1;
+                gVoiceDictionaryRefs[dogIndex]->mEntries[index].mEnabled = FALSE;
+                gVoiceDictionaryRefs[dogIndex]->mEntries[index].mRecorded = TRUE;
             }
         } else {
-            gVoiceDictionaryRefs[dogIndex]->mEntries[index].mEnabled = 0;
-            gVoiceDictionaryRefs[dogIndex]->mEntries[index].mRecorded = 0;
+            gVoiceDictionaryRefs[dogIndex]->mEntries[index].mEnabled = FALSE;
+            gVoiceDictionaryRefs[dogIndex]->mEntries[index].mRecorded = FALSE;
         }
     }
     return invalidMask;
@@ -967,8 +967,8 @@ s32 FinishVoicePatternRecording(s32 entryIndex) {
     s16 *startPos;
     s32 peak;
 
-    if (gVoiceSampling == 1) {
-        gVoiceSampling = 0;
+    if (gVoiceSampling == TRUE) {
+        gVoiceSampling = FALSE;
         StopMicSampling();
         endPos = gVoiceEndPos;
         startPos = gRecordSamples;

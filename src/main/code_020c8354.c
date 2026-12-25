@@ -41,8 +41,8 @@ static inline u32 GetVramKeyAddr(u32 key) {
 
 // Runs one step of the loader: read archives, bind textures, create objects, release
 void UpdateModelLoader(struct ModelLoader *loader) {
-    s32 allRead;
-    s32 anyModel;
+    BOOL allRead;
+    BOOL anyModel;
     s16 index;
     s16 modelIndex;
     s16 i;
@@ -60,7 +60,7 @@ void UpdateModelLoader(struct ModelLoader *loader) {
     NNSiFndArchiveHeader *header;
     char path[64];
 
-    allRead = 1;
+    allRead = TRUE;
     switch (loader->mState) {
         case 0:
             break;
@@ -72,13 +72,13 @@ void UpdateModelLoader(struct ModelLoader *loader) {
                     FS_CloseFile(&archive->mFile);
                     ArchiveLoadFromMemory(archive->mArchive, gItemArcMountNames[index], header);
                 } else {
-                    allRead = 0;
+                    allRead = FALSE;
                 }
             }
-            if (allRead == 0) {
+            if (!allRead) {
                 return;
             }
-            anyModel = 0;
+            anyModel = FALSE;
             for (modelIndex = 0; modelIndex < loader->mModelCount; modelIndex++) {
                 modelSlot = &loader->mModels[modelIndex];
                 if (modelSlot->mModelName != NULL) {
@@ -87,13 +87,13 @@ void UpdateModelLoader(struct ModelLoader *loader) {
                     modelSlot->mResFile = ArchiveFileGetAddress(path);
                     modelSlot->mModelRes = CreateModelRes(loader->mHeap, modelSlot->mResFile);
                     AddModelRes(modelSlot->mModelRes);
-                    anyModel = 1;
+                    anyModel = TRUE;
                 } else {
                     modelSlot->mModelRes = NULL;
                 }
             }
             loader->mState = 2;
-            if (anyModel != 0) {
+            if (anyModel) {
                 for (index = 0; index < loader->mModelCount; index++) {
                     modelRes = loader->mModels[index].mModelRes;
                     if (modelRes == NULL) {
@@ -191,7 +191,7 @@ static inline void BuildItemArcPath(char *path, s32 prefix, s32 usesPrefix, cons
 // Adds an item model and its objects; TRUE when a new archive read starts
 BOOL AddItemModelRequest(struct ModelLoader *loader, u16 itemId, s32 objectCount, s32 objectSize) {
     s32 count;
-    s32 opened;
+    BOOL opened;
     s16 archiveIndex;
     const struct ItemModelName *itemModel;
     const char *arcName;
@@ -209,7 +209,7 @@ BOOL AddItemModelRequest(struct ModelLoader *loader, u16 itemId, s32 objectCount
     count = itemId;
     itemModel = &gItemModelNames[count];
     count = loader->mArchiveCount;
-    opened = 0;
+    opened = FALSE;
     arcName = itemModel->mArcName;
     slot = -1;
     for (archiveIndex = 0; archiveIndex < count; archiveIndex++) {
@@ -225,12 +225,12 @@ BOOL AddItemModelRequest(struct ModelLoader *loader, u16 itemId, s32 objectCount
         archive->mArcName = itemModel->mArcName;
         noPrefix = 0;
         BuildItemArcPath(path, noPrefix, itemModel->mUsesPrefix, archive->mArcName);
-        if (FS_OpenFile(&archive->mFile, path) != 0) {
+        if (FS_OpenFile(&archive->mFile, path)) {
             fileSize = archive->mFile.mProp.w.mUnk_08 - archive->mFile.mProp.w.mUnk_04;
             block = HeapAllocAligned(loader->mHeap, ((fileSize + 0xf) & ~0xf) + 0x60, 0x10);
             FS_ReadFileAsync(&archive->mFile, block + 0x60, fileSize);
             archive->mArchive = (FSArchive *) block;
-            opened = 1;
+            opened = TRUE;
         }
     }
     modelIndex = loader->mModelCount;
@@ -255,11 +255,11 @@ void StartModelLoad(struct ModelLoader *loader) {
 }
 
 BOOL RequestModelRelease(struct ModelLoader *loader) {
-    s32 requested;
+    BOOL requested;
 
-    requested = 0;
+    requested = FALSE;
     if (loader->mState == 3) {
-        requested = 1;
+        requested = TRUE;
         loader->mState = 4;
     }
     return requested;

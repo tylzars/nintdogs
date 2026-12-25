@@ -14,9 +14,9 @@
 static inline void UpdateConsoleTouchMarker(void) {
     if ((gTouchState.mFlags & 1) != 0) {
         SetTouchCursorPos(gTouchState.mX, gTouchState.mY);
-        UpdateTouchCursor(1);
+        UpdateTouchCursor(TRUE);
     } else {
-        UpdateTouchCursor(0);
+        UpdateTouchCursor(FALSE);
     }
 }
 
@@ -31,7 +31,7 @@ static inline void DrawConsoleLayer3Cells(struct Console *console) {
     layers = console->mLayers;
     part = &layers[3];
     oam = console->mSubOamBuffer;
-    if (IsConsoleHeapRecorded() != 0 && (cells = part->mImages) != 0 && (layout = part->mCellLayout) != 0) {
+    if (IsConsoleHeapRecorded() && (cells = part->mImages) != NULL && (layout = part->mCellLayout) != NULL) {
         state = gConsole;
         DrawCellLayout(cells, layout, oam, &((u8(*)[0x800]) & state->mCellStates)[3], state->mLayer3CharOffset >> 7);
     }
@@ -48,7 +48,7 @@ static inline void DrawConsoleLayer2Cells(struct Console *console) {
     layers = console->mLayers;
     part = &layers[2];
     oam = console->mSubOamBuffer;
-    if (IsConsoleHeapRecorded() != 0 && (cells = part->mImages) != 0 && (layout = part->mCellLayout) != 0) {
+    if (IsConsoleHeapRecorded() && (cells = part->mImages) != NULL && (layout = part->mCellLayout) != NULL) {
         state = gConsole;
         DrawCellLayout(cells, layout, oam, &((u8(*)[0x800]) & state->mCellStates)[2], state->mLayer2CharOffset >> 7);
     }
@@ -63,7 +63,7 @@ static inline void QueueConsoleSubUploads(struct CellLayer *layers) {
     layer2 = &layers[2];
     layer3 = &layers[3];
     layer2Bg = &layer2->mBgImage;
-    if (layers[3].mTransferPending != 0) {
+    if (layers[3].mTransferPending) {
         QueueSubKeepObjTransfer(layer3);
     }
     sceneId = gConsole->mScene;
@@ -74,10 +74,10 @@ static inline void QueueConsoleSubUploads(struct CellLayer *layers) {
         case 0x2a:
             return;
         default:
-            if (layer2->mTransferPending != 0) {
+            if (layer2->mTransferPending) {
                 QueueSubObjTransfer(layer2);
             }
-            if (layer2Bg->mTransferPending != 0) {
+            if (layer2Bg->mTransferPending) {
                 QueueSubBg2Transfer(layer2Bg);
             }
             return;
@@ -115,8 +115,8 @@ void UpdateConsoleSceneAndSubLayers(void) {
         layer2 = &layers[2];
         icon = layer2->mIcons;
         for (i = 0; i < 0x12; i++) {
-            if (icon->mTransferPending != 0) {
-                icon->mTransferPending = 0;
+            if (icon->mTransferPending) {
+                icon->mTransferPending = FALSE;
                 NNS_GfdRegisterNewVramTransferTask(0x23, (icon->mCharIndex << 7) + gConsole->mLayer2CharOffset,
                                                    icon->mChars, icon->mCharSize);
                 NNS_GfdRegisterNewVramTransferTask(0x1e, icon->mPaletteIndex << 5, icon->mPalette, 0x20);
@@ -131,53 +131,53 @@ void UpdateConsoleSceneAndSubLayers(void) {
 void UpdateConsoleTouchEnabled(void) {
     struct Console *console;
     s32 topSelect;
-    s32 mainOnTop;
+    BOOL mainOnTop;
     s32 powCnt;
-    s32 mainOnBottom;
-    s32 mainBlocked;
-    s32 gate1;
-    s32 gate2;
-    s32 gate3;
-    s32 notBlocked;
-    s32 allowed;
+    BOOL mainOnBottom;
+    BOOL mainBlocked;
+    BOOL gate1;
+    BOOL gate2;
+    BOOL gate3;
+    BOOL notBlocked;
+    BOOL allowed;
     struct FieldControl *record;
     s32 sceneId;
-    s32 covered;
+    BOOL covered;
     struct MessageWindow *box;
-    s32 coveredSub;
+    BOOL coveredSub;
     struct MessageWindow *boxSub;
-    s32 canTouch;
-    s32 subTouch;
-    s32 mainTouch;
+    BOOL canTouch;
+    BOOL subTouch;
+    BOOL mainTouch;
 
     console = gConsole;
-    if (console->mTouchBlocked != 0) {
-        console->mSubTouchEnabled = 0;
-        gConsole->mMainTouchEnabled = 0;
+    if (console->mTouchBlocked) {
+        console->mSubTouchEnabled = FALSE;
+        gConsole->mMainTouchEnabled = FALSE;
         return;
     }
     topSelect = (reg_GX_POWCNT & 0x8000) >> 0xf;
     if (topSelect == 1) {
-        mainOnTop = 1;
+        mainOnTop = TRUE;
     } else {
-        mainOnTop = 0;
+        mainOnTop = FALSE;
     }
     powCnt = reg_GX_POWCNT;
     mainOnBottom = (powCnt & 0x8000) >> 0xf == 0;
     gate1 = AreBrightnessFadesClear();
-    notBlocked = 1;
-    mainBlocked = 0;
-    gate2 = 0;
-    gate3 = 0;
-    allowed = 1;
-    if (gFieldWork != 0) {
+    notBlocked = TRUE;
+    mainBlocked = FALSE;
+    gate2 = FALSE;
+    gate3 = FALSE;
+    allowed = TRUE;
+    if (gFieldWork != NULL) {
         record = gFieldControl;
         if (record->mStep != 1 && record->mState != 0x2d) {
-            allowed = 0;
+            allowed = FALSE;
         }
     }
-    if (gDogManager != 0) {
-        gate2 = 0;
+    if (gDogManager != NULL) {
+        gate2 = FALSE;
         sceneId = gConsole->mScene;
         if (sceneId == 3 || sceneId == 4 || sceneId == 0xa) {
             gate2 = GetTrickLessonResult() != 0;
@@ -185,29 +185,29 @@ void UpdateConsoleTouchEnabled(void) {
         mainBlocked = GetTrickDogIndex() >= 0;
         gate3 = IsBringingDogAway();
     }
-    if (mainOnTop != 0) {
-        covered = 0;
+    if (mainOnTop) {
+        covered = FALSE;
         box = gMessageWindow;
-        if (box->mState != 0 && box->mIsMainScreen == 0) {
-            covered = 1;
+        if (box->mState != 0 && !box->mIsMainScreen) {
+            covered = TRUE;
         }
-        if (covered != 0) {
-            notBlocked = 0;
+        if (covered) {
+            notBlocked = FALSE;
         }
     } else {
-        coveredSub = 0;
+        coveredSub = FALSE;
         boxSub = gMessageWindow;
-        if (boxSub->mState != 0 && boxSub->mIsMainScreen != 0) {
-            coveredSub = 1;
+        if (boxSub->mState != 0 && boxSub->mIsMainScreen) {
+            coveredSub = TRUE;
         }
-        if (coveredSub != 0) {
-            notBlocked = 0;
+        if (coveredSub) {
+            notBlocked = FALSE;
         }
     }
-    canTouch = allowed != 0 && gate1 != 0 && notBlocked != 0 && gate2 == 0 && gate3 == 0;
-    subTouch = canTouch != 0 && mainOnTop != 0;
+    canTouch = allowed != FALSE && gate1 && notBlocked && !gate2 && gate3 == FALSE;
+    subTouch = canTouch != FALSE && mainOnTop != FALSE;
     gConsole->mSubTouchEnabled = subTouch;
-    mainTouch = canTouch != 0 && mainOnBottom != 0 && mainBlocked == 0;
+    mainTouch = canTouch != FALSE && mainOnBottom && mainBlocked == FALSE;
     gConsole->mMainTouchEnabled = mainTouch;
 }
 
@@ -244,8 +244,8 @@ void UpdateConsole(void) {
 
 void FinishConsoleSceneEnter(void) {
     gConsole->mState = 0x2;
-    gConsole->mSetupMainPending = 1;
-    gConsole->mEnterDone = 1;
+    gConsole->mSetupMainPending = TRUE;
+    gConsole->mEnterDone = TRUE;
 }
 
 void UpdateConsoleBeforeTransfer(void) {
@@ -262,7 +262,7 @@ void UpdateConsoleBeforeTransfer(void) {
     struct Console *current;
 
     console = gConsole;
-    if (console == 0) {
+    if (console == NULL) {
         return;
     }
     if (console->mUpdateBlocked != 0) {
@@ -272,16 +272,16 @@ void UpdateConsoleBeforeTransfer(void) {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x300010) | 0x200010;
     mainLayer1 = &layers[1];
     mainBg = &console->mLayers[0].mBgImage;
-    if (mainLayer1->mTransferPending != 0) {
+    if (mainLayer1->mTransferPending) {
         QueueMainKeepObjTransfer(mainLayer1);
     }
-    if (layers->mTransferPending != 0) {
+    if (layers->mTransferPending) {
         QueueMainObjTransfer(layers);
     }
-    if (mainBg->mTransferPending != 0) {
+    if (mainBg->mTransferPending) {
         QueueMainBg2Transfer(mainBg);
     }
-    if (gConsole->mFadeEnabled != 0) {
+    if (gConsole->mFadeEnabled) {
         switch (gConsole->mState) {
             case 1:
             case 2:
@@ -319,7 +319,7 @@ void UpdateConsoleBeforeTransfer(void) {
     if (sceneId == 0x2a) {
         layers = current->mLayers;
         onlyLayer3 = &layers[3];
-        if (onlyLayer3->mTransferPending == 0) {
+        if (!onlyLayer3->mTransferPending) {
             return;
         }
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x300010) | 0x200010;
@@ -355,7 +355,7 @@ void UpdateConsoleBeforeTransfer(void) {
             break;
     }
     gConsole->mTextBoxPool.mUnk_7350 = 0;
-    if (layer3->mTransferPending != 0) {
+    if (layer3->mTransferPending) {
         QueueSubKeepObjTransfer(layer3);
     }
     switch (gConsole->mScene) {
@@ -365,10 +365,10 @@ void UpdateConsoleBeforeTransfer(void) {
         case 0x2a:
             return;
         default:
-            if (layer2->mTransferPending != 0) {
+            if (layer2->mTransferPending) {
                 QueueSubObjTransfer(layer2);
             }
-            if (layer2Bg->mTransferPending != 0) {
+            if (layer2Bg->mTransferPending) {
                 QueueSubBg2Transfer(layer2Bg);
             }
             gConsole->mHandlers->mBeforeTransfer(&gConsole->mSceneWork);

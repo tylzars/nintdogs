@@ -4,42 +4,42 @@
 #include "ov003/code_02172200.h"
 
 void UpdateDogState25(struct DogObject *dog) {
-    if (UpdateDogLearnedPose_inline(dog, 9) == 0) {
+    if (!UpdateDogLearnedPose_inline(dog, 9)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
 }
 
 void UpdateDogState26(struct DogObject *dog) {
-    if (UpdateDogLearnedPose_inline(dog, 0xa) == 0) {
+    if (!UpdateDogLearnedPose_inline(dog, 0xa)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
 }
 
 void UpdateDogState27(struct DogObject *dog) {
-    if (UpdateDogLearnedPose_inline(dog, 0xb) == 0) {
+    if (!UpdateDogLearnedPose_inline(dog, 0xb)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
 }
 
 void UpdateDogState28(struct DogObject *dog) {
-    if (UpdateDogLearnedPose_inline(dog, 0xc) == 0) {
+    if (!UpdateDogLearnedPose_inline(dog, 0xc)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
 }
 
 void UpdateDogState29(struct DogObject *dog) {
-    if (UpdateDogLearnedPose_inline(dog, 0xd) == 0) {
+    if (!UpdateDogLearnedPose_inline(dog, 0xd)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
 }
 
 void UpdateDogState30(struct DogObject *dog) {
-    if (UpdateDogLearnedPose_inline(dog, 0xe) == 0) {
+    if (!UpdateDogLearnedPose_inline(dog, 0xe)) {
         return;
     }
     RequestDogCameraView2_inline(dog);

@@ -27,7 +27,7 @@ struct AccessoryListScene {
     /* 0018 */ s32 mIconRow;
     /* 001c */ s32 mDetailX;
     /* 0020 */ s32 mDetailTextBox;
-    /* 0024 */ s32 mIsDetailBgPending;
+    /* 0024 */ BOOL mIsDetailBgPending;
     /* 0028 */ s32 mState;
     /* 002c */ struct ScrollList mList;
     /* 0094 */ struct ItemEntry mItems[70];

@@ -17,7 +17,7 @@ static inline s32 FindObjTextBoxIndex(s32 key) {
     box = &gTextBoxPool->mBoxes;
     for (i = 0; i < 0x18; i++) {
         parts = &box->mData;
-        if (box->mUsed != 0 && box->mIsObj != 0 && parts->mKey == key) {
+        if (box->mUsed && box->mIsObj && parts->mKey == key) {
             found = i;
             break;
         }
@@ -30,7 +30,7 @@ static inline u16 *GetBgTextBoxChars(struct TextBoxPool *pool, struct BgTextBoxD
     u16 *chars;
 
     chars = (u16 *) &pool->mCharBuffer;
-    if (chars != 0) {
+    if (chars != NULL) {
         chars += (parts->mCharIndex << 5) / 2;
     }
     return chars;
@@ -50,7 +50,7 @@ s32 FindOrCreateObjTextBox(s32 layer, NceData *cells, struct CellLayout *cellLay
     boxes = &pool->mBoxes;
     box = boxes;
     for (count = 0; count < 0x18; count++) {
-        if (box->mLayer == layer && box->mIsObj != 0 && box->mData.mKey == cellEntry) {
+        if (box->mLayer == layer && box->mIsObj && box->mData.mKey == cellEntry) {
             found = count;
             break;
         }
@@ -60,7 +60,7 @@ s32 FindOrCreateObjTextBox(s32 layer, NceData *cells, struct CellLayout *cellLay
         freeBox = &pool->mBoxes;
         found = -1;
         for (count = 0; count < 0x18; count++) {
-            if (freeBox->mUsed == 0) {
+            if (!freeBox->mUsed) {
                 found = count;
                 break;
             }
@@ -70,7 +70,7 @@ s32 FindOrCreateObjTextBox(s32 layer, NceData *cells, struct CellLayout *cellLay
         count = 0;
         freeBox = &gTextBoxPool->mBoxes;
         for (i = 0; i < 0x18; i++) {
-            if (freeBox->mUsed != 0 && freeBox->mIsObj != 0) {
+            if (freeBox->mUsed && freeBox->mIsObj) {
                 count += freeBox->mObjData.mTileCount;
             }
             freeBox++;
@@ -117,16 +117,16 @@ void QueueObjTextBoxUploads(void) {
     box = &gTextBoxPool->mBoxes;
     for (i = 0; i < 0x18; i++) {
         parts = &box->mData;
-        if (box->mUsed != 0 && box->mIsObj != 0 && parts->mUploadPending != 0) {
+        if (box->mUsed && box->mIsObj && parts->mUploadPending) {
             layer = box->mLayer;
             if (layer != 0) {
-                if (layer == 1 && gConsole->mLayers[0].mTransferPending == 0) {
+                if (layer == 1 && !gConsole->mLayers[0].mTransferPending) {
                     NNS_GfdRegisterNewVramTransferTask(0x13, parts->mVramOffset, box->mChars, box->mCharSize);
-                    parts->mUploadPending = 0;
+                    parts->mUploadPending = FALSE;
                 }
-            } else if (gConsole->mLayers[2].mTransferPending == 0) {
+            } else if (!gConsole->mLayers[2].mTransferPending) {
                 NNS_GfdRegisterNewVramTransferTask(0x23, parts->mVramOffset, box->mChars, box->mCharSize);
-                parts->mUploadPending = 0;
+                parts->mUploadPending = FALSE;
             }
         }
         box++;
@@ -141,7 +141,7 @@ s32 CountObjTextBoxTiles(void) {
     tiles = 0;
     box = &gTextBoxPool->mBoxes;
     for (i = 0; i < 0x18; i++) {
-        if (box->mUsed != 0 && box->mIsObj != 0) {
+        if (box->mUsed && box->mIsObj) {
             tiles += box->mObjData.mTileCount;
         }
         box++;
@@ -157,7 +157,7 @@ void PrintBgTextBoxChar(s32 layer, s32 boxIndex, s32 posX, s32 posY, u16 code, s
     font = gFont;
     SetFallbackChar(font, 0xe011);
     DrawChar(font, &box->mData.mCanvas, posX, posY, code, color);
-    box->mData.mBgUploadPending = 1;
+    box->mData.mBgUploadPending = TRUE;
 }
 
 s32 CreateBgTextBox(s32 layer, s32 key, u16 *screenMap, u16 col, u16 row, u16 width, u16 height, u16 firstTile,
@@ -170,8 +170,8 @@ s32 CreateBgTextBox(s32 layer, s32 key, u16 *screenMap, u16 col, u16 row, u16 wi
     found = -1;
     box = &gTextBoxPool->mBoxes;
     for (i = 0; i < 0x18; i++) {
-        if (box->mUsed == 0) {
-            box->mUsed = 1;
+        if (!box->mUsed) {
+            box->mUsed = TRUE;
             found = i;
             box->mWidth = width;
             box->mHeight = height;
@@ -225,8 +225,8 @@ void InitBgTextBoxMap(s32 layer, struct TextBox *box) {
         }
     }
     box->mChars = (u8 *) GetBgTextBoxChars(gTextBoxPool, parts);
-    InitTextCanvas(&parts->mCanvas, box->mChars, (u16) (width << 3), (u16) (height << 3), 0, 0);
-    parts->mBgUploadPending = 1;
+    InitTextCanvas(&parts->mCanvas, box->mChars, (u16) (width << 3), (u16) (height << 3), 0, NULL);
+    parts->mBgUploadPending = TRUE;
 }
 
 void FillBgTextBox(s32 layer, s32 boxIndex, s32 color) {
@@ -244,17 +244,17 @@ void FillBgTextBox(s32 layer, s32 boxIndex, s32 color) {
     parts = &box->mData;
     size = box->mCharSize;
     pattern = 0;
-    if (box->mUsed == 0) {
+    if (!box->mUsed) {
         return;
     }
-    if (box->mIsObj != 0) {
+    if (box->mIsObj) {
         return;
     }
     for (i = 0; i < 8; i++) {
         pattern |= nibble << i * 4;
     }
     FillMemory16(pattern, GetBgTextBoxChars(pool, parts), size);
-    parts->mBgUploadPending = 1;
+    parts->mBgUploadPending = TRUE;
 }
 
 void QueueBgTextBoxUploads(void) {
@@ -264,10 +264,10 @@ void QueueBgTextBoxUploads(void) {
 
     box = &gTextBoxPool->mBoxes;
     for (i = 0; i < 0x18; i++) {
-        if (box->mUsed != 0 && box->mIsObj == 0) {
+        if (box->mUsed && !box->mIsObj) {
             parts = &box->mData;
-            if (parts->mBgUploadPending != 0) {
-                parts->mBgUploadPending = 0;
+            if (parts->mBgUploadPending) {
+                parts->mBgUploadPending = FALSE;
                 QueueSubBgCharTransfer(parts->mKey, box->mChars, parts->mTileStart << 5, box->mCharSize);
             }
         }
@@ -306,7 +306,7 @@ void PrintTextBox(s32 layer, struct LabelLayout *labelLayout, s32 boxKey, s32 la
     label = GetLayoutLabel(labelLayout, labelIndex);
     PrepareTextBoxPrint(layer, boxKey, label, &box, &alignX, &alignY);
     PrintObjTextBox(layer, box, boxKey, alignX, alignY, label->mCharSpacing, label->mLineSpacing, text, label->mColor,
-                    -1, -1, 0);
+                    -1, -1, NULL);
 }
 
 void PrintTextBoxFixedPitch(s32 layer, struct LabelLayout *labelLayout, s32 boxKey, s32 labelIndex, void *text,
@@ -319,7 +319,7 @@ void PrintTextBoxFixedPitch(s32 layer, struct LabelLayout *labelLayout, s32 boxK
     label = GetLayoutLabel(labelLayout, labelIndex);
     PrepareTextBoxPrint(layer, boxKey, label, &box, &alignX, &alignY);
     PrintObjTextBox(layer, box, boxKey, alignX, alignY, label->mCharSpacing, label->mLineSpacing, text, label->mColor,
-                    -1, pitch, 0);
+                    -1, pitch, NULL);
 }
 
 void PrintTextBoxMessage(s32 layer, struct LabelLayout *labelLayout, s32 boxKey, s32 labelIndex,

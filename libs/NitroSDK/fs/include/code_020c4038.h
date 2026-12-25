@@ -6,7 +6,7 @@ struct RestRotation;
 
 struct ToyBirdWork {
     /* 0 */ struct ItemPhysicsParams *mPhysicsParams;
-    /* 4 */ s32 mRecordingPlayed;
+    /* 4 */ BOOL mRecordingPlayed;
 };
 
 struct PotWork {

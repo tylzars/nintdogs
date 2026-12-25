@@ -26,13 +26,13 @@ void UpdateOwnerInfoSceneCells(struct OwnerInfoScene *scene) {
 
     for (index = 0; index < 4; index++) {
         for (cell = 0; cell < gOwnerInfoButtonCellCounts[index]; cell++) {
-            SetCellVisible(2, gOwnerInfoButtonCells[index].mCellIds[cell], 1);
+            SetCellVisible(2, gOwnerInfoButtonCells[index].mCellIds[cell], TRUE);
             SetCellShift(2, gOwnerInfoButtonCells[index].mCellIds[cell], scene->mButtonOffsets[index].mX << 4 >> 0x10,
                          scene->mButtonOffsets[index].mY << 4 >> 0x10);
         }
     }
     for (index = 0; index < 0xb; index++) {
-        SetCellVisible(2, gOwnerInfoPageCellIds[index], 1);
+        SetCellVisible(2, gOwnerInfoPageCellIds[index], TRUE);
         SetCellShift(2, gOwnerInfoPageCellIds[index], 0, scene->mPageSlideY << 4 >> 0x10);
     }
     dogCount = 0;
@@ -48,26 +48,26 @@ void UpdateOwnerInfoSceneCells(struct OwnerInfoScene *scene) {
     for (index = 0; index < 3; index++) {
         dog = GetDogObject((s16) index);
         if (dog != NULL) {
-            SetCellVisible(2, gOwnerInfoDogCellIds[dogCount], 1);
+            SetCellVisible(2, gOwnerInfoDogCellIds[dogCount], TRUE);
             SetCellShift(2, gOwnerInfoDogCellIds[dogCount], 0, scene->mPageSlideY << 4 >> 0x10);
             if (GetDogSex(dog) == 0) {
-                SetCellVisible(2, gOwnerInfoDogMarkCells[dogCount].mFirstCellId, 1);
-                SetCellVisible(2, gOwnerInfoDogMarkCells[dogCount].mSecondCellId, 0);
+                SetCellVisible(2, gOwnerInfoDogMarkCells[dogCount].mFirstCellId, TRUE);
+                SetCellVisible(2, gOwnerInfoDogMarkCells[dogCount].mSecondCellId, FALSE);
             } else {
-                SetCellVisible(2, gOwnerInfoDogMarkCells[dogCount].mFirstCellId, 0);
-                SetCellVisible(2, gOwnerInfoDogMarkCells[dogCount].mSecondCellId, 1);
+                SetCellVisible(2, gOwnerInfoDogMarkCells[dogCount].mFirstCellId, FALSE);
+                SetCellVisible(2, gOwnerInfoDogMarkCells[dogCount].mSecondCellId, TRUE);
             }
             dogCount++;
         }
     }
     cellIdPtr = (u8 *) &gOwnerInfoIconCellId;
-    SetCellVisible(2, *cellIdPtr, 1);
+    SetCellVisible(2, *cellIdPtr, TRUE);
     SetCellShift(2, *cellIdPtr, (s16) (scene->mIconOffsetX >> 0xc), (s16) (scene->mIconOffsetY >> 0xc));
     cellIdPtr = (u8 *) &gOwnerInfoEditButtonCellId;
-    SetCellVisible(2, *cellIdPtr, 1);
+    SetCellVisible(2, *cellIdPtr, TRUE);
     SetCellShift(2, *cellIdPtr, scene->mEditButtonSlideX << 4 >> 0x10, 0);
     for (index = 0; index < 2; index++) {
-        SetCellVisible(2, gOwnerInfoEditSlideCellIds[index], 1);
+        SetCellVisible(2, gOwnerInfoEditSlideCellIds[index], TRUE);
         SetCellShift(2, gOwnerInfoEditSlideCellIds[index], scene->mEditCellsSlideX << 4 >> 0x10, 0);
     }
 }

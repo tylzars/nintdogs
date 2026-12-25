@@ -73,7 +73,7 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
     SetLayerPalette(2, palette);
     SetLayerLabelLayout(2, labels);
     gConsole->mTextBoxPool.mUnk_7350 = 1;
-    gConsole->mTextBoxPool.mUnk_7354 = 1;
+    gConsole->mTextBoxPool.mUnk_7354 = TRUE;
     LoadConsoleSubBg(0x1c, "/fs_home_bg.NCLR", "/fs_home_bg.NCGR", "", "/fs_home_bg.NSCR");
     SetLayerCellPriorities(2, 2);
     clockScene->mStateFrames = 0;
@@ -88,8 +88,8 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
     }
     for (v15 = 0; v15 < 3; v15++) {
         v18 = GetDogName((s16) v15);
-        if (v18 != 0) {
-            if (IsHomeClockNotOwnDog(v15) != 0) {
+        if (v18 != NULL) {
+            if (IsHomeClockNotOwnDog(v15)) {
                 PrintTextBox(0, v10, v15 + 0xa, v15 + 3, v18);
             } else {
                 PrintTextBox(0, v10, v15 + 0xa, v15, v18);
@@ -97,26 +97,26 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
         }
     }
     for (v19 = 0; v19 < 3; v19++) {
-        if (GetDogObject((s16) v19) != 0) {
-            SetCellListVisible(2, gClockDogCellLists[v19], 1);
-            SetCellListVisible(2, gClockNoDogCellLists[v19], 0);
-            if (IsHomeClockNotOwnDog(v19) != 0) {
+        if (GetDogObject((s16) v19) != NULL) {
+            SetCellListVisible(2, gClockDogCellLists[v19], TRUE);
+            SetCellListVisible(2, gClockNoDogCellLists[v19], FALSE);
+            if (IsHomeClockNotOwnDog(v19)) {
                 SetCellPalette(2, (u16) (v19 + 4), 2);
             }
         } else {
-            SetCellListVisible(2, gClockDogCellLists[v19], 0);
-            SetCellListVisible(2, gClockNoDogCellLists[v19], 1);
+            SetCellListVisible(2, gClockDogCellLists[v19], FALSE);
+            SetCellListVisible(2, gClockNoDogCellLists[v19], TRUE);
         }
     }
     v22 = gConsole;
     v23 = v22->mClock.mNow.mDateHour.mYear;
     v24 = &v22->mClock;
-    InitNumberDisplay(&clockScene->mYearDigits, 2, 0x15, 0x20, 4, v23, 0, 0);
-    InitNumberDisplay(&clockScene->mMonthDigits, 2, 0x15, 0x24, 2, v24->mNow.mDateHour.mMonth, 0, 0);
-    InitNumberDisplay(&clockScene->mDayDigits, 2, 0x15, 0x27, 2, v24->mNow.mDateHour.mDay, 0, 0);
-    InitNumberDisplay(&clockScene->mHourDigits, 2, 0x15, 0x29, 2, v24->mNow.mDateHour.mHour, 0, 0);
-    InitNumberDisplay(&clockScene->mMinuteDigits, 2, 0x15, 0x2c, 2, v24->mNow.mMinute, 0, 0);
-    SetCellVisible(2, 0x1f, 0);
+    InitNumberDisplay(&clockScene->mYearDigits, 2, 0x15, 0x20, 4, v23, FALSE, 0);
+    InitNumberDisplay(&clockScene->mMonthDigits, 2, 0x15, 0x24, 2, v24->mNow.mDateHour.mMonth, FALSE, 0);
+    InitNumberDisplay(&clockScene->mDayDigits, 2, 0x15, 0x27, 2, v24->mNow.mDateHour.mDay, FALSE, 0);
+    InitNumberDisplay(&clockScene->mHourDigits, 2, 0x15, 0x29, 2, v24->mNow.mDateHour.mHour, FALSE, 0);
+    InitNumberDisplay(&clockScene->mMinuteDigits, 2, 0x15, 0x2c, 2, v24->mNow.mMinute, FALSE, 0);
+    SetCellVisible(2, 0x1f, FALSE);
     v25 = IsClockStyleA();
     SetCellListVisible(2, gClockAnalogCells, v25);
     v26 = v25 == 0;
@@ -127,17 +127,17 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
     v28 = v27->mMode;
     if (v28 != 0) {
         if (v28 == 4) {
-            v27->mKeep.mOtherButtonsHidden = 0;
+            v27->mKeep.mOtherButtonsHidden = FALSE;
         }
     } else {
         v29 = GetHomeUnlockLevel();
         switch (v29) {
             case 0:
             case 1:
-                gConsole->mKeep.mOtherButtonsHidden = 1;
+                gConsole->mKeep.mOtherButtonsHidden = TRUE;
                 break;
             default:
-                gConsole->mKeep.mOtherButtonsHidden = 0;
+                gConsole->mKeep.mOtherButtonsHidden = FALSE;
                 break;
         }
     }
@@ -151,11 +151,11 @@ void UpdateHomeClockScene(struct HomeClockScene *clock) {
     struct SelectedDogFlags selectedDogs;
 
     time = &gConsole->mClock;
-    if (time->mChanged != 0) {
+    if (time->mChanged) {
         SetNumberDisplayValue(&clock->mYearDigits, time->mNow.mDateHour.mYear);
         SetNumberDisplayValue(&clock->mMonthDigits, time->mNow.mDateHour.mMonth);
         SetNumberDisplayValue(&clock->mDayDigits, time->mNow.mDateHour.mDay);
-        if (IsClockStyleA() == 0) {
+        if (!IsClockStyleA()) {
             SetNumberDisplayValue(&clock->mHourDigits, time->mNow.mDateHour.mHour);
             SetNumberDisplayValue(&clock->mMinuteDigits, time->mNow.mMinute);
         }
@@ -164,10 +164,10 @@ void UpdateHomeClockScene(struct HomeClockScene *clock) {
     selected = GetSelectedDogIndex();
     flags = &selectedDogs;
     for (index = 0; index < 3; index++) {
-        flags->mIsSelected[index] = 0;
+        flags->mIsSelected[index] = FALSE;
     }
     if (selected >= 0 && selected < 3) {
-        flags->mIsSelected[selected] = 1;
+        flags->mIsSelected[selected] = TRUE;
     }
     SetCellVisible(2, 0xd, selectedDogs.mIsSelected[0]);
     SetCellVisible(2, 0xe, selectedDogs.mIsSecondSelected);

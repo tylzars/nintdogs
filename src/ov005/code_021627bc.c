@@ -17,7 +17,7 @@
 void EnterDogState1129(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x21c;
     dog->mLookMode = 5;
-    dog->mTailMode = 1;
+    dog->mTailMode = TRUE;
     dog->mWinkKind = 2;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
@@ -170,7 +170,7 @@ void EnterDogState1103(struct DogObject *dog) {
 void EnterDogState1104(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x15c;
     dog->mLookMode = 5;
-    dog->mTailMode = 1;
+    dog->mTailMode = TRUE;
     dog->mWinkKind = 2;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
@@ -314,7 +314,7 @@ BOOL IsBathCompleteTimerDone(void) {
     struct Bath *bath;
 
     bath = gBath;
-    if (bath->mCompleteTimer == 0 && bath->mIsComplete != 0) {
+    if (bath->mCompleteTimer == 0 && bath->mIsComplete) {
         return TRUE;
     }
     return FALSE;

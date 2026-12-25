@@ -153,7 +153,7 @@ void UpdateEventMessageScreen(void) {
     value = UpdateScriptWindow(&gEventMessageScreen->mWindowState);
     if (gEventMessageScreen->mWindowState.mState == 3) {
         if (gTouchState.mFlags & 1) {
-            gEventMessageScreen->mWindowState.mAdvanceRequested = 1;
+            gEventMessageScreen->mWindowState.mAdvanceRequested = TRUE;
         }
     } else if (gEventMessageScreen->mWindowState.mState == 4) {
     } else if (gEventMessageScreen->mWindowState.mState == 5) {

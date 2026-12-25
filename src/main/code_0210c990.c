@@ -84,10 +84,10 @@ void UpdateBalloonInflation(struct ItemObject *item) {
     work = item->mWork;
     GetFieldControl(item->mStatus.mControlIndex);
     if ((gFieldControl->mMicFlags & 2) != 0) {
-        if (work->mShrinking != 0) {
+        if (work->mShrinking) {
             item->mModelObject.mScale.x -= 0x29;
             if (item->mModelObject.mScale.x < 0x17b4) {
-                work->mShrinking = 0;
+                work->mShrinking = FALSE;
                 work->mBurstProgress++;
             }
         } else {
@@ -99,7 +99,7 @@ void UpdateBalloonInflation(struct ItemObject *item) {
                 item->mModelObject.mScale.y += growth;
                 item->mModelObject.mScale.z += growth;
             } else if (work->mBurstProgress <= 3) {
-                work->mShrinking = 1;
+                work->mShrinking = TRUE;
             } else {
                 BurstBalloon(item);
             }
@@ -119,7 +119,7 @@ void UpdateBalloonInflation(struct ItemObject *item) {
                     PlayItemSoundLoopValue(&item->mSound, 8, shrunk);
                 }
             }
-            work->mShrinking = 0;
+            work->mShrinking = FALSE;
             work->mBurstProgress++;
         }
     }
@@ -162,7 +162,7 @@ void UpdateBalloonInView(struct ItemObject *item) {
     item->mMotion.mRotation.mRows[2].x = down.x;
     item->mMotion.mRotation.mRows[2].y = down.y;
     item->mMotion.mRotation.mRows[2].z = down.z;
-    if (gItemManager->mFreeItemsRequested != 0) {
+    if (gItemManager->mFreeItemsRequested) {
         RequestItemFree(item);
         return;
     }
@@ -170,7 +170,7 @@ void UpdateBalloonInView(struct ItemObject *item) {
         return;
     }
     scale = item->mModelObject.mScale.x;
-    if (IsTouchPressedNear(camera, &item->mMotion.mPos, MUL_FIXED12_ROUNDED(scale, 0x166c)) != 0) {
+    if (IsTouchPressedNear(camera, &item->mMotion.mPos, MUL_FIXED12_ROUNDED(scale, 0x166c))) {
         RequestItemDrag(item);
         PlayItemSound(&item->mSound, 5);
     }
@@ -216,7 +216,7 @@ void UpdateHeldBalloon(struct ItemObject *item) {
     item->mMotion.mRotation.mRows[2].y = down.y;
     item->mMotion.mRotation.mRows[2].z = down.z;
     field = gFieldControl;
-    if ((field->mTouch.mFlags & 1) == 0 || gItemManager->mFreeItemsRequested != 0) {
+    if ((field->mTouch.mFlags & 1) == 0 || gItemManager->mFreeItemsRequested) {
         view.mAxis = field->mCamera->mCamera.mForward;
         SetDragVelocity(camera, &item->mMotion.mPos, 0x40, 0x40, 0x80, &item->mMotion.mVelocity);
         viewX = view.mAxis.x;
@@ -274,7 +274,7 @@ void UpdateBalloonFlight(struct ItemObject *item) {
     s32 scale;
     s32 radius;
     s32 speedX;
-    s32 moving;
+    BOOL moving;
     s32 speedY;
     s32 speedZ;
     s32 sideZ;
@@ -291,9 +291,9 @@ void UpdateBalloonFlight(struct ItemObject *item) {
     GetFieldControl(item->mStatus.mControlIndex);
     work->mFlightFrames++;
     damping = 8;
-    if (IsBalloonVecOutside(&item->mMotion, 0x19a) != 0) {
+    if (IsBalloonVecOutside(&item->mMotion, 0x19a)) {
         damping = 4;
-    } else if (IsBalloonVecOutside(&item->mMotion, 0x29) != 0) {
+    } else if (IsBalloonVecOutside(&item->mMotion, 0x29)) {
         damping = 6;
     }
     pos = &item->mMotion.mPos;
@@ -318,21 +318,21 @@ void UpdateBalloonFlight(struct ItemObject *item) {
     }
     speedX = item->mMotion.mVelocity.x;
     if (speedX > 0x10) {
-        moving = 1;
+        moving = TRUE;
     } else if (speedX < -0x10) {
-        moving = 1;
+        moving = TRUE;
     } else {
         speedY = item->mMotion.mVelocity.y;
         if (speedY > 0x10) {
-            moving = 1;
+            moving = TRUE;
         } else if (speedY < -0x10) {
-            moving = 1;
+            moving = TRUE;
         } else {
             speedZ = item->mMotion.mVelocity.z;
-            moving = speedZ > 0x10 ? 1 : speedZ < -0x10;
+            moving = speedZ > 0x10 ? TRUE : speedZ < -0x10;
         }
     }
-    if (moving != 0) {
+    if (moving) {
         if ((item->mItemIndex & 0x1f) == ((gDisplaySettings->mFinishedFrames + 1) & 0x1f)) {
             RollItem(item, 0x800);
             sideZ = item->mMotion.mRotation.mRows[0].z;

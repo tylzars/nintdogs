@@ -62,7 +62,7 @@ void UpdateKennelIntroTask(struct KennelIntroTask *task) {
         case 1:
             return;
         case 0x100:
-            if (IsTitleCameraPathDone() != 0) {
+            if (IsTitleCameraPathDone()) {
                 task->mState = 0x101;
                 task->mStateFrames = 0;
                 return;
@@ -153,7 +153,7 @@ void UpdateDiscDogCompeState(struct FieldControl *field) {
     s32 step;
     s32 itemIndex;
     struct ItemObject *item;
-    s32 isCountFrame;
+    BOOL isCountFrame;
     s32 count;
 
     step = field->mStep;
@@ -170,7 +170,7 @@ void UpdateDiscDogCompeState(struct FieldControl *field) {
                 return;
             }
             isCountFrame = item->mStatus.mPrevUpdateState == 3 && item->mStatus.mState == 1;
-            if (isCountFrame == 0) {
+            if (isCountFrame == FALSE) {
                 return;
             }
             field->mCatchKind = -2;
@@ -180,11 +180,11 @@ void UpdateDiscDogCompeState(struct FieldControl *field) {
             }
             field->mCatchPoints = 0;
             field->mThrowDistance = 0;
-            field->mIsDiscThrown = 1;
+            field->mIsDiscThrown = TRUE;
             SetScriptLine(8);
             return;
         case 4:
-            if (IsFieldLeaveDone(field) == 0) {
+            if (!IsFieldLeaveDone(field)) {
                 return;
             }
             EnterNextFieldState(field);
@@ -298,11 +298,11 @@ static inline void AddItemWithKey(struct ItemKey *key, s32 itemId, s32 count) {
     AddItem(key, count);
 }
 
-static inline s32 IsOneScreenFadeItem(s32 a0) {
-    s32 v1;
-    s32 v2;
+static inline BOOL IsOneScreenFadeItem(s32 a0) {
+    BOOL v1;
+    BOOL v2;
 
-    v2 = 0;
+    v2 = FALSE;
     switch (a0 - 0x4f) {
         case 0:
         case 1:
@@ -326,22 +326,22 @@ static inline s32 IsOneScreenFadeItem(s32 a0) {
         case 0x13:
         case 0x14:
         case 0x15:
-            v1 = 0;
+            v1 = FALSE;
             break;
         default:
-            v1 = 1;
+            v1 = TRUE;
             break;
     }
-    if (v1 == 0) {
-        v2 = 1;
+    if (!v1) {
+        v2 = TRUE;
     }
     return v2;
 }
 
-static inline void LeaveItemUse(struct FieldControl *field, s32 nextState, s32 isOneScreenFade) {
+static inline void LeaveItemUse(struct FieldControl *field, s32 nextState, BOOL isOneScreenFade) {
     RequestFieldState(field, nextState);
     ResetFieldDogReactions();
-    if (isOneScreenFade != 0) {
+    if (isOneScreenFade) {
         StartFieldLeave(field, 2);
         return;
     }
@@ -351,7 +351,7 @@ static inline void LeaveItemUse(struct FieldControl *field, s32 nextState, s32 i
 
 void UpdateItemUseButtons(struct FieldControl *field) {
     s32 button;
-    s32 homeOneScreenFade;
+    BOOL homeOneScreenFade;
     s32 storedItemId;
     s32 storedCategory;
     s16 takeCount;
@@ -360,8 +360,8 @@ void UpdateItemUseButtons(struct FieldControl *field) {
     s32 heldCategory;
     struct ItemObject *item;
     s32 servings;
-    s32 listOneScreenFade;
-    s32 timeoutOneScreenFade;
+    BOOL listOneScreenFade;
+    BOOL timeoutOneScreenFade;
     struct ItemKey returnKey;
     struct ItemKey takeKey;
     struct ItemKey takeServingKey;
@@ -428,7 +428,7 @@ void UpdateItemUseButtons(struct FieldControl *field) {
             field->mItemId = field->mSavedItemId;
             field->mSavedItemId = -1;
             RequestFieldItemLoad(field);
-            field->mTouchPosEnabled = 0;
+            field->mTouchPosEnabled = FALSE;
             for (slot = 0; slot < 3; slot++) {
                 dog = GetDogObject(slot);
                 if (dog != NULL) {

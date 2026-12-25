@@ -93,7 +93,7 @@ static inline void ReactByCueRecency_inline(void *state, s32 level) {
 }
 
 static inline void SetPendingCue_inline(struct MusicCueReaction *reaction, s32 cue, s32 setsAction, s32 delay) {
-    reaction->mIsCuePending = 1;
+    reaction->mIsCuePending = TRUE;
     reaction->mPendingCue = cue;
     reaction->mIsLongCue = setsAction;
     reaction->mCueDelayTimer = delay;
@@ -130,7 +130,7 @@ void ReactDogsToMusicCue(struct NNSSndSeqPlayer **cuePlayer, s16 *lastCue) {
     s32 cue;
     s32 cueIndex;
 
-    if (*cuePlayer == 0) {
+    if (*cuePlayer == NULL) {
         return;
     }
     if (GetVoiceStatus() == -0xb) {

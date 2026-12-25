@@ -136,7 +136,7 @@ void PrintObjTextBox(s32 layer, struct TextBox *boxes, s32 key, struct TextAncho
         insertFunc = GetScriptTagTextWrapper;
     }
     for (i = 0; i < 0x18; i++) {
-        if (box->mLayer == layer && box->mUsed != 0 && box->mIsObj != 0 && key == box->mObjData.mKey) {
+        if (box->mLayer == layer && box->mUsed && box->mIsObj && key == box->mObjData.mKey) {
             found = i;
             break;
         }
@@ -199,7 +199,7 @@ void PrintObjTextBox(s32 layer, struct TextBox *boxes, s32 key, struct TextAncho
             obj++;
         } while (obj < parts->mObjCount);
     }
-    (&gTextBoxPool->mBoxes)[found].mData.mUploadPending = 1;
+    (&gTextBoxPool->mBoxes)[found].mData.mUploadPending = TRUE;
 }
 
 void PrintTextBoxAtWithInsert(s32 layer, s32 key, s32 posX, s32 posY, s32 spaceX, s32 spaceY, u16 *text, s32 color,
@@ -246,8 +246,8 @@ void ResetTextBoxes(void) {
     gTextBoxPool->mObjCount = 0;
     box = &gTextBoxPool->mBoxes;
     for (i = 0; i < 0x18; i++) {
-        box->mUsed = 0;
-        box->mIsObj = 0;
+        box->mUsed = FALSE;
+        box->mIsObj = FALSE;
         box->mWidth = 0;
         box->mHeight = 0;
         box->mCharSize = 0;
@@ -276,12 +276,12 @@ void FillObjTextBox(s32 boxIndex, s32 color) {
     nibble = color & 0xf;
     pattern = 0;
     box = &(&gTextBoxPool->mBoxes)[boxIndex];
-    if (box->mIsObj != 0 && box->mUsed != 0 && (chars = box->mChars) != NULL) {
+    if (box->mIsObj && box->mUsed && (chars = box->mChars) != NULL) {
         for (i = 0; i < 8; i++) {
             pattern |= nibble << i * 4;
         }
         fill = pattern;
         MIi_CpuClear16(fill, chars, box->mCharSize);
     }
-    (&gTextBoxPool->mBoxes)[boxIndex].mData.mUploadPending = 1;
+    (&gTextBoxPool->mBoxes)[boxIndex].mData.mUploadPending = TRUE;
 }

@@ -23,7 +23,7 @@ void SetupWornAccessory(struct WornAccessory *accessory, s32 row, s32 dogIndex) 
     accessory->mDogIndex = dogIndex;
     SetNodeUpdateCallback(&accessory->mModelObject.mNode, PlaceWornAccessory);
     dog = GetDogObject(dogIndex);
-    SetDogSubAnim3Held(dog, 0);
+    SetDogSubAnim3Held(dog, FALSE);
     flagRow = accessory->mKind - 0x23;
     switch (flagRow) {
         case 0:
@@ -45,7 +45,7 @@ void SetupWornAccessory(struct WornAccessory *accessory, s32 row, s32 dogIndex) 
         case 0x18:
         case 0x19:
         case 0x1a:
-            SetDogSubAnim3Held(dog, 1);
+            SetDogSubAnim3Held(dog, TRUE);
             break;
     }
 }
@@ -57,7 +57,7 @@ void ClearWornAccessoryDogFlag(struct WornAccessory *accessory) {
     if (dog == NULL) {
         return;
     }
-    SetDogSubAnim3Held(dog, 0);
+    SetDogSubAnim3Held(dog, FALSE);
 }
 
 static inline void SetAccessoryEmission(struct WornAccessory *accessory, struct ColorBytes *color) {
@@ -223,7 +223,7 @@ BOOL RequestWornAccessory(s32 dogIndex, s32 row) {
     request.mKind = row;
     request.mVariant = gBreedDogAcceVariants[GetDogBreed(dog)];
     request.mObjectSize = 0x94;
-    if (RequestDogAcce(&request) != 0) {
+    if (RequestDogAcce(&request)) {
         gWornAccessories->mStates[dogIndex] = WORN_ACCE_REQUESTED;
         return TRUE;
     }
@@ -247,7 +247,7 @@ BOOL UnloadWornAccessory(s32 dogIndex) {
             ClearWornAccessoryDogFlag(accessory);
             gWornAccessories->mAccessories[dogIndex] = NULL;
         }
-        if (UnloadDogAcceSlot(dogIndex) != 0) {
+        if (UnloadDogAcceSlot(dogIndex)) {
             return TRUE;
         }
     }

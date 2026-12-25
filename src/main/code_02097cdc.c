@@ -74,7 +74,7 @@ void SplitVoiceIntoKeys(struct VoiceSplitBuffer *work, struct VoiceClip *voice, 
     isLoud = FALSE;
     segmentCount = 0;
     for (i = 0; i < 0xc6; i++) {
-        if (isLoud == 0) {
+        if (!isLoud) {
             if (work->mBlockPeaks[i] < 0x3feb && work->mBlockPeaks[i + 1] > 0x3feb &&
                 work->mBlockPeaks[i + 2] > 0x3feb) {
                 if (segmentCount != keyCount) {
@@ -93,7 +93,7 @@ void SplitVoiceIntoKeys(struct VoiceSplitBuffer *work, struct VoiceClip *voice, 
             }
         }
     }
-    if (isLoud != 0) {
+    if (isLoud) {
         if (segmentCount >= keyCount) {
             segmentCount = keyCount - 1;
         }
@@ -149,7 +149,7 @@ void SplitVoiceIntoKeys(struct VoiceSplitBuffer *work, struct VoiceClip *voice, 
         }
         position += 2;
         if (position == starts[index]) {
-            if (isEvenSplit != 0) {
+            if (isEvenSplit) {
                 if (waveFormat == VOICE_WAVE_16BIT) {
                     if (index != 1) {
                         FadeSamples(samples16, 0, 0x14, 0, 0x7fff, 1);
@@ -209,7 +209,7 @@ void SplitVoiceIntoKeys(struct VoiceSplitBuffer *work, struct VoiceClip *voice, 
             }
             position += 2;
         }
-        if (isEvenSplit != 0) {
+        if (isEvenSplit) {
             if (waveFormat == VOICE_WAVE_16BIT) {
                 FadeSamples(samples16, 0, 0x14, 0, 0x7fff, 1);
             } else {

@@ -37,10 +37,10 @@ void InitShopDetailSingle(struct ShopDetailScene *scene, NceData *nceData, struc
     scene->mQuantity = 1;
     scene->mConfirmRect = 0;
     scene->mCancelRect = 1;
-    SetCellVisible(2, 2, 0);
-    SetCellVisible(2, 3, 0);
-    SetCellVisible(2, 5, 0);
-    SetCellVisible(2, 6, 0);
+    SetCellVisible(2, 2, FALSE);
+    SetCellVisible(2, 3, FALSE);
+    SetCellVisible(2, 5, FALSE);
+    SetCellVisible(2, 6, FALSE);
 }
 
 void UpdateShopDetailButtons(struct ShopDetailScene *scene) {
@@ -56,7 +56,7 @@ void UpdateShopDetailButtons(struct ShopDetailScene *scene) {
 
     params = &scene->mShopParams;
     FindItem(params->mItemKind, params->mItemId);
-    if (gConsole->mSubTouchEnabled == 0) {
+    if (!gConsole->mSubTouchEnabled) {
         return;
     }
     touchY = gTouchState.mY;
@@ -70,8 +70,10 @@ void UpdateShopDetailButtons(struct ShopDetailScene *scene) {
             return;
         }
         messageArg = 0;
-        confirmCell = scene->mSingleItem == 0 ? scene->mIsCanceled == 0 ? 9 : 0xc : scene->mIsCanceled == 0 ? 2 : 5;
-        SetCellVisible(2, confirmCell, 1);
+        confirmCell = scene->mSingleItem == 0       ? scene->mIsCanceled == FALSE ? 9 : 0xc
+                      : scene->mIsCanceled == FALSE ? 2
+                                                    : 5;
+        SetCellVisible(2, confirmCell, TRUE);
         scene->mTouchX = touchX;
         scene->mTouchY = touchY;
         scene->mIsCanceled = FALSE;
@@ -96,7 +98,7 @@ void UpdateShopDetailButtons(struct ShopDetailScene *scene) {
                 break;
         }
         PlayCommonSound(0x1d);
-        OpenMessageWindow(8, messageId, messageArg, GetShopMessageInsert, 0);
+        OpenMessageWindow(8, messageId, messageArg, GetShopMessageInsert, FALSE);
         return;
     }
     if (rect != scene->mCancelRect) {
@@ -104,8 +106,8 @@ void UpdateShopDetailButtons(struct ShopDetailScene *scene) {
     }
     scene->mIsCanceled = TRUE;
     scene->mState = 1;
-    cancelCell = scene->mSingleItem == 0 ? scene->mIsCanceled == 0 ? 9 : 0xc : scene->mIsCanceled == 0 ? 2 : 5;
-    SetCellVisible(2, cancelCell, 1);
+    cancelCell = scene->mSingleItem == 0 ? scene->mIsCanceled == FALSE ? 9 : 0xc : scene->mIsCanceled == FALSE ? 2 : 5;
+    SetCellVisible(2, cancelCell, TRUE);
     PlayCommonSound(0x1e);
     scene->mTouchX = touchX;
     scene->mTouchY = touchY;
@@ -143,18 +145,18 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
     params = &scene->mShopParams;
     item = FindItem(params->mItemKind, params->mItemId);
     rect = FindRectAtPoint(2, gTouchState.mX, gTouchState.mY);
-    pressedOrBlocked = gConsole->mSubTouchEnabled != 0 && (gTouchState.mFlags & 2) != 0;
-    isHeld = gConsole->mSubTouchEnabled != 0 && (gTouchState.mFlags & 2) == 0;
+    pressedOrBlocked = gConsole->mSubTouchEnabled != FALSE && (gTouchState.mFlags & 2) != 0;
+    isHeld = gConsole->mSubTouchEnabled != FALSE && (gTouchState.mFlags & 2) == 0;
     changed = 0;
-    SetCellVisible(2, 4, 0);
-    SetCellVisible(2, 5, 0);
-    SetCellVisible(2, 6, 0);
-    SetCellVisible(2, 7, 0);
+    SetCellVisible(2, 4, FALSE);
+    SetCellVisible(2, 5, FALSE);
+    SetCellVisible(2, 6, FALSE);
+    SetCellVisible(2, 7, FALSE);
     if (!CanAddShopQuantity(scene)) {
-        SetCellVisible(2, 6, 1);
+        SetCellVisible(2, 6, TRUE);
     }
     if (scene->mQuantity <= 0) {
-        SetCellVisible(2, 7, 1);
+        SetCellVisible(2, 7, TRUE);
     }
     switch (scene->mRepeatStep) {
         case SHOP_REPEAT_NONE:
@@ -164,7 +166,7 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
                         scene->mQuantity++;
                         changed = 1;
                         scene->mRepeatStep = SHOP_REPEAT_ADD;
-                        SetCellVisible(2, 4, 1);
+                        SetCellVisible(2, 4, TRUE);
                     } else {
                         PlayCommonSound(0x20);
                         OpenShopLimitMessage(scene);
@@ -175,7 +177,7 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
                         scene->mQuantity--;
                         changed = 1;
                         scene->mRepeatStep = SHOP_REPEAT_SUBTRACT;
-                        SetCellVisible(2, 5, 1);
+                        SetCellVisible(2, 5, TRUE);
                     } else {
                         PlayCommonSound(0x20);
                     }
@@ -199,7 +201,7 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
                         }
                     }
                 }
-                SetCellVisible(2, 4, 1);
+                SetCellVisible(2, 4, TRUE);
             } else {
                 scene->mHeldFrames = 0;
                 scene->mRepeatStep = SHOP_REPEAT_NONE;
@@ -223,7 +225,7 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
                         }
                     }
                 }
-                SetCellVisible(2, 5, 1);
+                SetCellVisible(2, 5, TRUE);
             } else {
                 scene->mHeldFrames = 0;
                 scene->mRepeatStep = SHOP_REPEAT_NONE;
@@ -240,7 +242,7 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
                         changed = one;
                     }
                 }
-                SetCellVisible(2, 4, 1);
+                SetCellVisible(2, 4, TRUE);
             } else {
                 scene->mHeldFrames = 0;
                 scene->mRepeatStep = SHOP_REPEAT_NONE;
@@ -255,7 +257,7 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
                         changed = 1;
                     }
                 }
-                SetCellVisible(2, 5, 1);
+                SetCellVisible(2, 5, TRUE);
             } else {
                 scene->mHeldFrames = 0;
                 scene->mRepeatStep = SHOP_REPEAT_NONE;
@@ -507,7 +509,7 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
     SetLayerPalette(2, palette);
     LoadConsoleSubBg(value, fileNames->mBgNclrName, fileNames->mBgNcgrName, "", fileNames->mBgNscrName);
     gConsole->mTextBoxPool.mUnk_7350 = 1;
-    gConsole->mTextBoxPool.mUnk_7354 = 1;
+    gConsole->mTextBoxPool.mUnk_7354 = TRUE;
     shopKind = params->mShopKind;
     switch (shopKind) {
         case 0:

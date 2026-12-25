@@ -22,7 +22,7 @@ void UpdateTrainingState(void) {
             }
             break;
         case 1:
-            SetKeepTouchEnabled(1);
+            SetKeepTouchEnabled(TRUE);
             if (gConsole->mKeepPress == 1) {
                 gTrainingBook->mNextState = 5;
                 return;
@@ -39,8 +39,8 @@ void UpdateTrainingState(void) {
                 gTrainingBook->mNextPage = gTrainingBook->mPage - 1;
                 gTrainingBook->mNextState = 2;
                 PlaySound(0x47, 2);
-                SetKeepTouchEnabled(0);
-                SetKeepTouchEnabled(0);
+                SetKeepTouchEnabled(FALSE);
+                SetKeepTouchEnabled(FALSE);
             }
             if (value == 0 && gTrainingBook->mPage < gTrainingPageCounts[gTrainingBook->mCategory] - 1) {
                 gTrainingBook->mSlideDirection = 1;
@@ -48,8 +48,8 @@ void UpdateTrainingState(void) {
                 gTrainingBook->mNextPage = gTrainingBook->mPage + 1;
                 gTrainingBook->mNextState = 2;
                 PlaySound(0x47, 3);
-                SetKeepTouchEnabled(0);
-                SetKeepTouchEnabled(0);
+                SetKeepTouchEnabled(FALSE);
+                SetKeepTouchEnabled(FALSE);
             }
             break;
         case 2:

@@ -5,7 +5,7 @@
 #include "real_time_clock_requests.h"
 
 // TRUE once the day the stamp was made on is over.
-s32 IsNewDaySinceStamp(struct TimeStamp *stamp, struct RTCDate *date, struct RTCTime *time) {
+BOOL IsNewDaySinceStamp(struct TimeStamp *stamp, struct RTCDate *date, struct RTCTime *time) {
     s32 year;
     s32 month;
     s32 day;
@@ -64,7 +64,7 @@ void InitScriptWindowState(struct ScriptWindow *window) {
     window->mTextColor = 1;
     window->mCameraChoice = 0;
     window->mNodePickCount = 0;
-    window->mPageWaitEnabled = 1;
+    window->mPageWaitEnabled = TRUE;
     window->mVolumePercent = 0x64;
     window->mStartNodeIndex = -1;
     window->mBranchCallback = NULL;
@@ -76,7 +76,7 @@ void InitScriptWindowState(struct ScriptWindow *window) {
         window->mTexts[depth] = NULL;
     }
     window->mRandomSeed = OS_GetTick();
-    window->mAdvanceRequested = 0;
+    window->mAdvanceRequested = FALSE;
     window->mChoiceCount = 0;
     window->mChoice = -1;
     for (i = 0; i < 3; i++) {

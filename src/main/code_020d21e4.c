@@ -57,7 +57,7 @@ const struct OverlayEntry gOverlayEntries[30] = {
     {20, RunAccessoryViewer},
     {21, RunObjTest},
     {22, RunRoadViewer},
-    {23, 0},
+    {23, NULL},
     {26, NopOverlayEntry26},
     {17, NopOverlayEntry17},
     {18, NopOverlayEntry18},
@@ -66,11 +66,11 @@ const struct OverlayEntry gOverlayEntries[30] = {
     {27, RunCompeTextScreen},
     {28, RunJoyTest},
     {0, RunShopScreen},
-    {4, 0},
-    {5, 0},
-    {6, 0},
+    {4, NULL},
+    {5, NULL},
+    {6, NULL},
     {1, RunTrainingBook},
-    {3, 0},
+    {3, NULL},
     {7, (s32(*)()) RunRelayScreen},
     {2, RunWarningScreen},
     {29, RunCompeKind5Screen},
@@ -86,14 +86,14 @@ char *gFontArchiveNames[2] = {gFontSArchiveName, gFontTArchiveName};
 char *gFontStems[2] = {gNitroDogSStem, gNitroDogTStem};
 char *gFontNarcPaths[2] = {gNitroDogSNarcPath, gNitroDogTNarcPath};
 
-s32 gIsSleeping;
+BOOL gIsSleeping;
 struct Font *gFont;
 
 void RunMessageWindowDisplayCallback(void) {
     struct MessageWindow *window;
     void (*callback)(struct MessageWindow *);
 
-    if (gIsSleeping != 0) {
+    if (gIsSleeping) {
         return;
     }
     window = gMessageWindow;
@@ -108,7 +108,7 @@ void RunMessageWindowDisplayCallback(void) {
 enum EndWaitTimer { END_WAIT_TIMER_NONE };
 
 struct MessageWindow *OpenMessageWindow(s32 fileIndex, s32 messageIndex, s32 insertArg,
-                                        u16 *(*insertCallback)(s32, s32), s32 isMainScreen) {
+                                        u16 *(*insertCallback)(s32, s32), BOOL isMainScreen) {
     struct MessageWindow *window;
     enum EndWaitTimer zero;
 
@@ -132,7 +132,7 @@ struct MessageWindow *OpenMessageWindow(s32 fileIndex, s32 messageIndex, s32 ins
     gMessageWindow->mForcedChoice = -1;
     gMessageWindow->mNextPageText = NULL;
     window = gMessageWindow;
-    window->mIsClosed = 0;
+    window->mIsClosed = FALSE;
     return window;
 }
 
@@ -269,12 +269,12 @@ void WriteSaveDataAsync(s32 cardOffset, void *data, s32 size, void (*callback)(v
     WriteBackup(cardOffset, (s32) data, size, callback, callbackArg, 1);
 }
 
-s32 UpdateSaveQueue(s32 noWait) {
+s32 UpdateSaveQueue(BOOL noWait) {
     struct SaveData *saveData;
     s32 writeState;
     struct SaveEntry *entry;
     struct SaveArea *block;
-    s32 isWritten;
+    BOOL isWritten;
     struct SaveData *advanceData;
     struct SaveData *indexData;
     s32 nextIndex;
@@ -283,7 +283,7 @@ s32 UpdateSaveQueue(s32 noWait) {
     struct SaveArea *firstBlock;
     struct SaveEntry *nextEntry;
     struct SaveArea *nextBlock;
-    s32 isMirrorWritten;
+    BOOL isMirrorWritten;
     struct SaveData *mirrorAdvanceData;
     struct SaveData *mirrorIndexData;
     s32 mirrorIndex;
@@ -292,7 +292,7 @@ s32 UpdateSaveQueue(s32 noWait) {
     struct SaveData *endData;
 
     saveData = gSaveData;
-    if (saveData->mQueueBusy == 0) {
+    if (!saveData->mQueueBusy) {
         return 1;
     }
     if (saveData->mQueueCount > 0) {
@@ -301,18 +301,18 @@ s32 UpdateSaveQueue(s32 noWait) {
             case 0:
                 entry = &saveData->mQueue[saveData->mQueueIndex];
                 saveData->mQueueState = 1;
-                if (entry->mHasChecksum != 0) {
+                if (entry->mHasChecksum) {
                     block = GetSaveBlock(0, 0);
                     WriteSaveBufferFooter(GetSaveEntryData(block, 0), block->mEntrySize, TRUE);
                 }
-                WriteSaveDataAsync(entry->mOffset, entry->mData, entry->mSize, 0, 0);
+                WriteSaveDataAsync(entry->mOffset, entry->mData, entry->mSize, NULL, NULL);
                 break;
             case 1:
-                isWritten = noWait != 0 ? CARD_TryWaitBackupAsync() : CARD_WaitBackupAsync();
-                if (isWritten != 0 && CARD_GetResultCode() != 0) {
-                    isWritten = 0;
+                isWritten = noWait ? CARD_TryWaitBackupAsync() : CARD_WaitBackupAsync();
+                if (isWritten && CARD_GetResultCode() != 0) {
+                    isWritten = FALSE;
                 }
-                if (isWritten != 0) {
+                if (isWritten) {
                     advanceData = gSaveData;
                     advanceData->mQueueIndex++;
                     indexData = gSaveData;
@@ -322,28 +322,28 @@ s32 UpdateSaveQueue(s32 noWait) {
                         gSaveData->mQueueIndex = 0;
                         restartData = gSaveData;
                         firstEntry = &restartData->mQueue[restartData->mQueueIndex];
-                        if (firstEntry->mHasChecksum != 0) {
+                        if (firstEntry->mHasChecksum) {
                             firstBlock = GetSaveBlock(0, 0);
                             WriteSaveBufferFooter(GetSaveMirrorData(firstBlock, 0), firstBlock->mEntrySize, TRUE);
                         }
-                        WriteSaveDataAsync(firstEntry->mOffset + 0x20000, firstEntry->mMirrorData, firstEntry->mSize, 0,
-                                           0);
+                        WriteSaveDataAsync(firstEntry->mOffset + 0x20000, firstEntry->mMirrorData, firstEntry->mSize,
+                                           NULL, NULL);
                     } else {
                         nextEntry = &indexData->mQueue[(s16) nextIndex];
-                        if (nextEntry->mHasChecksum != 0) {
+                        if (nextEntry->mHasChecksum) {
                             nextBlock = GetSaveBlock(0, 0);
                             WriteSaveBufferFooter(GetSaveEntryData(nextBlock, 0), nextBlock->mEntrySize, TRUE);
                         }
-                        WriteSaveDataAsync(nextEntry->mOffset, nextEntry->mData, nextEntry->mSize, 0, 0);
+                        WriteSaveDataAsync(nextEntry->mOffset, nextEntry->mData, nextEntry->mSize, NULL, NULL);
                     }
                 }
                 break;
             case 2:
-                isMirrorWritten = noWait != 0 ? CARD_TryWaitBackupAsync() : CARD_WaitBackupAsync();
-                if (isMirrorWritten != 0 && CARD_GetResultCode() != 0) {
-                    isMirrorWritten = 0;
+                isMirrorWritten = noWait ? CARD_TryWaitBackupAsync() : CARD_WaitBackupAsync();
+                if (isMirrorWritten && CARD_GetResultCode() != 0) {
+                    isMirrorWritten = FALSE;
                 }
-                if (isMirrorWritten != 0) {
+                if (isMirrorWritten) {
                     mirrorAdvanceData = gSaveData;
                     mirrorAdvanceData->mQueueIndex++;
                     mirrorIndexData = gSaveData;
@@ -352,12 +352,12 @@ s32 UpdateSaveQueue(s32 noWait) {
                         mirrorIndexData->mQueueState = 3;
                     } else {
                         mirrorEntry = &mirrorIndexData->mQueue[(s16) mirrorIndex];
-                        if (mirrorEntry->mHasChecksum != 0) {
+                        if (mirrorEntry->mHasChecksum) {
                             mirrorBlock = GetSaveBlock(0, 0);
                             WriteSaveBufferFooter(GetSaveMirrorData(mirrorBlock, 0), mirrorBlock->mEntrySize, TRUE);
                         }
                         WriteSaveDataAsync(mirrorEntry->mOffset + 0x20000, mirrorEntry->mMirrorData, mirrorEntry->mSize,
-                                           0, 0);
+                                           NULL, NULL);
                     }
                 }
                 break;
@@ -367,7 +367,7 @@ s32 UpdateSaveQueue(s32 noWait) {
     }
     if (gSaveData->mQueueState == 3) {
         CARD_UnlockBackup(gSaveLockId);
-        gSaveData->mQueueBusy = 0;
+        gSaveData->mQueueBusy = FALSE;
     }
     endData = gSaveData;
     return endData->mQueueIndex == endData->mQueueCount;

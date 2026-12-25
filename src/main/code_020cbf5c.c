@@ -186,7 +186,7 @@ s32 UpdateScriptWindow(struct ScriptWindow *window) {
             }
             break;
         case 3:
-            if (window->mAdvanceRequested != 0) {
+            if (window->mAdvanceRequested) {
                 window->mState = 1;
                 window->mFlags &= ~1;
                 window->mFlags &= ~2;
@@ -213,7 +213,7 @@ s32 UpdateScriptWindow(struct ScriptWindow *window) {
             window->mWaitTimer--;
             if (window->mWaitTimer <= 0) {
                 window->mState = 1;
-                window->mPageWaitEnabled = 0;
+                window->mPageWaitEnabled = FALSE;
             }
             break;
         case 7:
@@ -221,7 +221,7 @@ s32 UpdateScriptWindow(struct ScriptWindow *window) {
             if (window->mWaitTimer <= 0) {
                 window->mState = 1;
                 window->mFlags = 0;
-                window->mPageWaitEnabled = 1;
+                window->mPageWaitEnabled = TRUE;
                 window->mPageWaitFrameCount = 0x1e;
                 window->mCharFrameCount = gCharFrameCounts[5];
                 window->mCommand = 2;
@@ -232,6 +232,6 @@ s32 UpdateScriptWindow(struct ScriptWindow *window) {
             }
             break;
     }
-    window->mAdvanceRequested = 0;
+    window->mAdvanceRequested = FALSE;
     return typed;
 }

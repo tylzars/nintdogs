@@ -405,7 +405,7 @@ void UpdateDogState462And463(struct DogObject *dog, s32 side) {
             AddDogSideVelocityBetweenFrames(dog, 0x3b, 0x56, signShort * MUL_FIXED12_ROUNDED(thirdSize, 0x97));
         }
     }
-    if (dog->mIsTrickCommanded != 0 && IsDogDoingTrick(dog, dog->mCandidateTrickId) != 0) {
+    if (dog->mIsTrickCommanded && IsDogDoingTrick(dog, dog->mCandidateTrickId) != 0) {
         dog->mTrickHeldFrames++;
     }
     if (SetDogPoseActionState(dog, (s16) (side + 7)) != 0) {

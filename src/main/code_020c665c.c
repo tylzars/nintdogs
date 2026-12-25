@@ -22,7 +22,7 @@ struct MicRecognizer *InitMicRecognizer(NNSFndHeapHandle heap) {
         recognizer->mResultSlot = -1;
         recognizer->mInputTimer = 0;
         recognizer->mBlowResult = NULL;
-        recognizer->mUnmatchedSound = 0;
+        recognizer->mUnmatchedSound = FALSE;
         gMicRecognizer = recognizer;
         InitVoiceRecognizer(work, MIC_RECOGNIZER_WORK_SIZE, 0);
     }
@@ -31,7 +31,7 @@ struct MicRecognizer *InitMicRecognizer(NNSFndHeapHandle heap) {
 
 // Polls the recognition results and keeps the last one that was not empty.
 void UpdateMicRecognizer(void) {
-    s32 detected;
+    BOOL detected;
     struct MicRecognizer *recognizer;
     s32 timer;
     struct MicRecognizer *recognizer2;
@@ -66,10 +66,10 @@ void UpdateMicRecognizer(void) {
             break;
         }
     }
-    gMicRecognizer->mUnmatchedSound = 0;
+    gMicRecognizer->mUnmatchedSound = FALSE;
     recognizer3 = gMicRecognizer;
-    if (recognizer3->mResult < 0 && detected != 0) {
-        recognizer3->mUnmatchedSound = 1;
+    if (recognizer3->mResult < 0 && detected) {
+        recognizer3->mUnmatchedSound = TRUE;
     }
     gMicRecognizer->mBlowResult = CheckMicBlow();
     recognizer4 = gMicRecognizer;

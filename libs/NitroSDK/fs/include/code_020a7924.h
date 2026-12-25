@@ -47,12 +47,12 @@ struct ItemObject {
     /* 160 */ u8 mUprightAxis;
     /* 161 */ u8 pad_161[0x1];
     /* 162 */ s16 mHoldEaseTimer;
-    /* 164 */ s32 mPrevUsedGrip;
+    /* 164 */ BOOL mPrevUsedGrip;
     /* 168 */ s32 mHoldKind;
     /* 16c */ s32 mContactFlags;
     /* 170 */ Vec3 mPrevPos;
     /* 17c */ Vec3 mPosCopy;
-    /* 188 */ s32 mIsHolderNotified;
+    /* 188 */ BOOL mIsHolderNotified;
     /* 18c */ struct ItemObject *mShadow;
     /* 190 */ struct SoundEmitter mSound;
     /* 1dc */ u16 mUnk_1dc;

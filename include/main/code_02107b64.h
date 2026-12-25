@@ -20,10 +20,10 @@ struct TouchButton {
     /* 00 */ s32 mLayer;
     /* 04 */ u16 mCell;
     /* 06 */ u8 pad_06[0x2];
-    /* 08 */ s32 mChangesPalette;
+    /* 08 */ BOOL mChangesPalette;
     /* 0c */ u16 mPalette;
     /* 0e */ u16 mPressedPalette;
-    /* 10 */ s32 mMoves;
+    /* 10 */ BOOL mMoves;
     /* 14 */ s16 mMoveX;
     /* 16 */ s16 mMoveY;
     /* 18 */ s16 mPressFrameCount;
@@ -43,12 +43,12 @@ struct TouchButton {
 void PlaceSlideOut(struct CellSlide *slide);
 void PlaceSlideIn(struct CellSlide *slide);
 void AdvanceSlide(struct CellSlide *slide, s32 x, s32 y);
-void UpdateSlide(struct CellSlide *slide, s32 eased);
-void InitButton(struct TouchButton *button, s32 layer, s32 cell, s32 changesPalette, u16 palette, u16 pressedPalette,
-                s32 moves, s16 moveX, s16 moveY, s16 pressFrames, s16 releaseFrames);
+void UpdateSlide(struct CellSlide *slide, BOOL eased);
+void InitButton(struct TouchButton *button, s32 layer, s32 cell, BOOL changesPalette, u16 palette, u16 pressedPalette,
+                BOOL moves, s16 moveX, s16 moveY, s16 pressFrames, s16 releaseFrames);
 BOOL PressButton(struct TouchButton *button, s16 x, s16 y);
 BOOL UpdateButton(struct TouchButton *button);
 void ResetButton(struct TouchButton *button);
 void DisableButton(struct TouchButton *button);
 void HideButton(struct TouchButton *button);
-void SetButtonVisible(struct TouchButton *button, s32 visible);
+void SetButtonVisible(struct TouchButton *button, BOOL visible);

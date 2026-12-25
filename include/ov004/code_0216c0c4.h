@@ -19,7 +19,7 @@ struct Leads {
     /* 14 */ struct ModelRes *mLeadBModelRes;
     /* 18 */ struct ModelRes *mCollarModelRes;
     /* 1c */ struct GroupNode mRootNode;
-    /* 40 */ s32 mTouchEnabled;
+    /* 40 */ BOOL mTouchEnabled;
     /* 44 */ s16 mFirstDogIndex;
     /* 46 */ s16 mSecondDogIndex;
 };

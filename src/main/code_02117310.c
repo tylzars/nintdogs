@@ -81,16 +81,16 @@ void InitRecordItem(struct ItemObject *item, NNSFndHeapHandle heap, s32 discKind
     NNS_G2dGetUnpackedScreenData(player->mBarScreenMapFile, &player->mBarScreenMap);
     NNS_G2dGetUnpackedScreenData(player->mBaseScreenMapFile, &player->mBaseScreenMap);
     for (cellIndex = 0; cellIndex < 0xb; cellIndex++) {
-        player->mCells[cellIndex].mVisible = 1;
+        player->mCells[cellIndex].mVisible = TRUE;
         if ((u32) (cellIndex - 1) <= 1) {
-            player->mCells[cellIndex].mVisible = 0;
+            player->mCells[cellIndex].mVisible = FALSE;
         }
         if (item->mStatus.mKind == 0x64) {
             if (cellIndex == 9 || (u32) (cellIndex - 5) <= 1) {
-                player->mCells[cellIndex].mVisible = 0;
+                player->mCells[cellIndex].mVisible = FALSE;
             }
         } else if ((u32) (cellIndex - 3) <= 7) {
-            player->mCells[cellIndex].mVisible = 0;
+            player->mCells[cellIndex].mVisible = FALSE;
         }
         player->mCells[cellIndex].mOffsetX = 0;
         player->mCells[cellIndex].mOffsetY = 0;
@@ -159,5 +159,5 @@ void InitRecordItem(struct ItemObject *item, NNSFndHeapHandle heap, s32 discKind
     if (item->mStatus.mKind != 0x64) {
         return;
     }
-    OpenMessageWindow(2, 0xdac, 1, NULL, 1);
+    OpenMessageWindow(2, 0xdac, 1, NULL, TRUE);
 }

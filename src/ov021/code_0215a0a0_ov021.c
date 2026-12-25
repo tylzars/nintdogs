@@ -21,7 +21,7 @@ struct ObjTest *CreateObjTest(void *heap) {
     s32 i;
 
     test = HeapAlloc(heap, 0x4c);
-    test->mUnk_00 = 1;
+    test->mUnk_00 = TRUE;
     test->mLeadMode = 0;
     test->mOam = CreateOamBuffer(heap, 0x80);
     test->mCellBank = LoadNcerData(FindSceneDirFile(gClockNcerName));
@@ -118,10 +118,10 @@ void UpdateObjTest(void) {
         gObjTest->mLeadMode = (gObjTest->mLeadMode + 1) % 3;
     }
     if ((u16) (gKeyState.mPressed & 4) != 0) {
-        if (gObjTest->mUnk_00 != 0) {
-            gObjTest->mUnk_00 = 0;
+        if (gObjTest->mUnk_00) {
+            gObjTest->mUnk_00 = FALSE;
         } else {
-            gObjTest->mUnk_00 = 1;
+            gObjTest->mUnk_00 = TRUE;
         }
     }
     if ((gTouchState.mFlags & 1) != 0) {

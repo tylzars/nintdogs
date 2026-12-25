@@ -7,9 +7,9 @@
 #include "main/code_02118a30.h"
 #include "code_020a7924.h"
 
-const s32 gDollNodeSwings[6] = {0, 1, 1, 1, 1, 1};
+const BOOL gDollNodeSwings[6] = {FALSE, TRUE, TRUE, TRUE, TRUE, TRUE};
 
-static inline s32 IsDollVecLong(Vec3 *vec) {
+static inline BOOL IsDollVecLong(Vec3 *vec) {
     if (vec->x > 40) {
         return TRUE;
     }
@@ -110,11 +110,11 @@ void SwingDollNode(NNSG3dRS *render, MtxFx43 *nodeMtx) {
             node = i;
         }
     }
-    if (gDollNodeSwings[node] == 0) {
+    if (!gDollNodeSwings[node]) {
         return;
     }
     lastMtx = &work->mNodeMtxs[node];
-    if (work->mStarted[node] == 0) {
+    if (!work->mStarted[node]) {
         *lastMtx = *nodeMtx;
         work->mStarted[node] = TRUE;
         SetVec3_inline(&position, lastMtx->mRows[3].x, lastMtx->mRows[3].y, lastMtx->mRows[3].z);

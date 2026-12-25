@@ -27,5 +27,5 @@ void SetupHotelSelectSceneEnter(struct HotelSelectScene *scene) {
             scene->mMessageId = 0x2544;
             break;
     }
-    OpenMessageWindow(8, scene->mMessageId, 0, 0, 1);
+    OpenMessageWindow(8, scene->mMessageId, 0, 0, TRUE);
 }

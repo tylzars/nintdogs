@@ -4,5 +4,5 @@
 
 struct DogObject;
 
-s32 UpdateDogBesideTarget(struct DogObject *dog, s32 *lookHeight, s32 skipsRange, s32 stillAnim, s16 movingAnim,
-                          s32 nextState);
+BOOL UpdateDogBesideTarget(struct DogObject *dog, s32 *lookHeight, BOOL skipsRange, s32 stillAnim, s16 movingAnim,
+                           s32 nextState);

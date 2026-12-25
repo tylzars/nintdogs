@@ -31,7 +31,7 @@ u16 gNightColorHigh = 8;
 u16 gDuskColorLow = 0x1f;
 struct DayColors *gDayColors;
 
-void AdvanceDayColors(struct DayColors *colors, s32 clockHourAddr, s32 isInit) {
+void AdvanceDayColors(struct DayColors *colors, s32 clockHourAddr, BOOL isInit) {
     s32 hour;
 
     colors->mHour += gDayColorsHourPerFrame;
@@ -98,7 +98,7 @@ void CreateDayColors(void *heap) {
     gDayColors->mToColor = 0;
     gDayColors->mBlend = 0;
     gDayColors->mLight = NULL;
-    AdvanceDayColors(*(&gDayColors), (s32) &gClockAndTouch->mTime.mHour, 1);
+    AdvanceDayColors(*(&gDayColors), (s32) &gClockAndTouch->mTime.mHour, TRUE);
     SetDebugMonitorCallback(0xd, NopDayColorsCallback);
 }
 
@@ -108,7 +108,7 @@ struct DayColors **ClearDayColorsPointer(void) {
 }
 
 void UpdateDayColors(void) {
-    AdvanceDayColors(*(&gDayColors), (s32) &gClockAndTouch->mTime.mHour, 0);
+    AdvanceDayColors(*(&gDayColors), (s32) &gClockAndTouch->mTime.mHour, FALSE);
 }
 
 void NopAgilityCompeTaskCallback(void) {}
@@ -127,13 +127,13 @@ s32 RankAgilityCompe(struct CompeFieldArgs *compe, s16 score, s16 time) {
     struct CompeEntrant *entrant;
     s16 rivalTotal;
     s16 place;
-    s32 isTie;
+    BOOL isTie;
     s16 rivalIndex;
     s16 limit;
     s16 total;
 
     place = 1;
-    isTie = 0;
+    isTie = FALSE;
     limit = (s16) GetAgilityTimeLimit() * 60;
     total = ComputeAgilityTotal(score, time - limit);
     for (rivalIndex = 3; rivalIndex >= 1; rivalIndex--) {
@@ -150,13 +150,13 @@ s32 RankAgilityCompe(struct CompeFieldArgs *compe, s16 score, s16 time) {
             }
             if (time == entrant->mTime) {
                 place = entrant->mPlace;
-                isTie = 1;
+                isTie = TRUE;
                 break;
             }
         }
     }
     compe->mPlace = place;
-    compe->mTiedForFirst = 0;
+    compe->mTiedForFirst = FALSE;
     compe->mAgilityScore = score;
     compe->mAgilityTotal = total;
     compe->mAgilityTime = time;
@@ -198,7 +198,7 @@ void UpdateAgilityCompeTask(struct FieldModeWork *task) {
             break;
         }
         case 0x700:
-            if (AreBrightnessFadesClear() == 0) {
+            if (!AreBrightnessFadesClear()) {
                 return;
             }
             if (gFieldWork->mCompeClass != 0) {
@@ -210,7 +210,7 @@ void UpdateAgilityCompeTask(struct FieldModeWork *task) {
             task->mStateFrames = 0;
             break;
         case 0x701:
-            if (IsAgScriptCountCue() == 0) {
+            if (!IsAgScriptCountCue()) {
                 return;
             }
             task->mState = 0x702;
@@ -255,7 +255,7 @@ void UpdateAgilityCompeTask(struct FieldModeWork *task) {
                 SetDogSavePending(dog);
             }
             task->mState = 1;
-            task->mDone = 1;
+            task->mDone = TRUE;
             break;
         }
         case 0x704:
@@ -274,9 +274,9 @@ void UpdateAgilityCompeTask(struct FieldModeWork *task) {
             }
             break;
         case 0x705:
-            if (IsScriptEndCue() != 0) {
+            if (IsScriptEndCue()) {
                 task->mState = 1;
-                task->mDone = 1;
+                task->mDone = TRUE;
             }
             break;
     }

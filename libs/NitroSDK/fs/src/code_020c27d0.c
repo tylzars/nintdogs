@@ -124,7 +124,7 @@ void UpdateDogShowCameraSweep(struct DogShowCamera *camera, struct FieldCamera *
     switch (camera->mShotStep) {
         default:
             if (camera->mShotStep == DOG_SHOW_SWEEP_PULL_OUT) {
-                nextKind = camera->mStepAfterPull != 0;
+                nextKind = camera->mStepAfterPull != FALSE;
             }
             break;
         case DOG_SHOW_SWEEP_UP:

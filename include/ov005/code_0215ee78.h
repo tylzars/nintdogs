@@ -5,7 +5,7 @@
 struct BathEmitters {
     /* 00 */ s16 mDogIndex;
     /* 02 */ u8 pad_02[0x2];
-    /* 04 */ s32 mFacesLeft;
+    /* 04 */ BOOL mFacesLeft;
     /* 08 */ s16 mParticleScale;
     /* 0a */ u8 pad_0a[0x2];
     /* 0c */ struct ParticleEmitter *mEmitter42;

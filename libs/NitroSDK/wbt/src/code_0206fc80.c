@@ -15,7 +15,7 @@ s32 CancelRequestForAids(u16 targetBitmap) {
 
     r = 0;
     s = OS_DisableInterrupts();
-    if (gBlockTransferSetupFlag == 1) {
+    if (gBlockTransferSetupFlag == TRUE) {
         c = GetBlockTransfer();
         if (c->mCurrentRequest.mCommand != 0) {
             for (i = 0; i < 16; i++) {

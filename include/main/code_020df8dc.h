@@ -4,7 +4,7 @@
 
 struct FieldControl;
 
-extern s32 gIsTitlePending;
+extern BOOL gIsTitlePending;
 extern u16 gEmptyMessageInsert[];
 extern u16 gEmptyDogMessageInsert[];
 

@@ -15,7 +15,7 @@ struct BathOrBrushingFieldArgs {
 
 struct NetFieldArgs {
     /* 0 */ s32 mTag;
-    /* 4 */ s32 mHasVoice;
+    /* 4 */ BOOL mHasVoice;
     /* 8 */ struct ItemKey mItem;
 };
 
@@ -48,15 +48,15 @@ struct BootScreen {
     /* 000 */ s32 *mResult;
     /* 004 */ s16 mState;
     /* 006 */ s16 mStateFrames;
-    /* 008 */ s32 mDone;
-    /* 00c */ s32 mSaveBroken;
+    /* 008 */ BOOL mDone;
+    /* 00c */ BOOL mSaveBroken;
     /* 010 */ struct NNSG2dCharacterData *mMainChars;
     /* 014 */ NNSG2dPaletteData *mMainPalette;
     /* 018 */ struct ScreenMapData *mMainScreenMap;
     /* 01c */ struct NNSG2dCharacterData *mSubChars;
     /* 020 */ NNSG2dPaletteData *mSubPalette;
     /* 024 */ struct ScreenMapData *mSubScreenMap;
-    /* 028 */ s32 mHasDog;
+    /* 028 */ BOOL mHasDog;
     /* 02c */ void *mSaveHeap;
     /* 030 */ u8 mUnk_30[0x13c];
     /* 16c */ u8 mUnk_16c[0x40];
@@ -111,7 +111,7 @@ struct CompeFieldArgs {
 
 struct FieldModel {
     /* 00 */ struct ModelObject mModelObject;
-    /* 88 */ s32 mRecordPending;
+    /* 88 */ BOOL mRecordPending;
     /* 8c */ void *mMatRecordBuffer;
 };
 
@@ -202,7 +202,7 @@ void ResetWalkData(void);
 void CreateWalkData(NNSFndHeapHandle heap);
 void ClearWalkDataPointer(void);
 void SetWalkRoadId(s32 roadId);
-void SetCompeFirstEntrant(struct CompeFieldArgs *compe, s32 place, s32 value4, s32 value6, s32 keepIds);
+void SetCompeFirstEntrant(struct CompeFieldArgs *compe, s32 place, s32 value4, s32 value6, BOOL keepIds);
 void SetCompeEntrant(struct CompeFieldArgs *compe, s16 index, s32 value4, s32 value6);
 void ResetFieldSetup(struct FieldSetup *setup, s32 mode);
 struct FieldSetup *CreateFieldSetup(NNSFndHeapHandle heap);

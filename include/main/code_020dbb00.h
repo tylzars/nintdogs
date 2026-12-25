@@ -11,7 +11,7 @@ struct FieldModeWork {
     /* 06 */ s16 mStateFrames;
     /* 08 */ s16 mStartTimer;
     /* 0a */ s16 mChosenDogIndex;
-    /* 0c */ s32 mDone;
+    /* 0c */ BOOL mDone;
     /* 10 */ void (*mUpdate)();
     /* 14 */ void (*mCallback)();
     /* 18 */ s32 mNextActivity;

@@ -29,11 +29,11 @@ u16 *GetNetItemMessageInsert(s32 tag, s32 a1) {
     void *dog;
     struct Console *console;
 
-    text = 0;
+    text = NULL;
     switch (tag) {
         case 0x30002:
             dog = GetDogObject(gFieldSetup->mDogIndex);
-            if (dog != 0) {
+            if (dog != NULL) {
                 text = GetDogSaveData(dog)->mName;
             }
             break;
@@ -54,14 +54,14 @@ void UpdateNetItemAskFieldState(struct FieldControl *control) {
     phase = control->mStep;
     switch (phase) {
         case 0:
-            if (TryFinishFieldEnter(control) == 0) {
+            if (!TryFinishFieldEnter(control)) {
                 return;
             }
             OpenMessageWindow(9, 0x2711, NULL, GetNetItemMessageInsert, NULL);
             return;
         case 1:
             window = gMessageWindow;
-            if (window->mIsClosed == 0) {
+            if (!window->mIsClosed) {
                 return;
             }
             choice = window->mChoice;
@@ -71,7 +71,7 @@ void UpdateNetItemAskFieldState(struct FieldControl *control) {
                 case 0:
                     RequestFieldState(control, 0x24);
                     StartFieldLeave(control, 2);
-                    OpenMessageWindow(9, 0x2712, NULL, NULL, 1);
+                    OpenMessageWindow(9, 0x2712, NULL, NULL, TRUE);
                     return;
                 case 1:
                     control->mStep = 2;
@@ -81,7 +81,7 @@ void UpdateNetItemAskFieldState(struct FieldControl *control) {
             }
             break;
         case 4:
-            if (IsFieldLeaveDone(control) == 0) {
+            if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
@@ -104,7 +104,7 @@ void UpdateNetItemPickFieldState(struct FieldControl *control) {
     phase = control->mStep;
     switch (phase) {
         case 0:
-            if (TryFinishFieldEnter(control) != 0) {
+            if (TryFinishFieldEnter(control)) {
                 control->mRunStep = 0;
             }
             return;
@@ -135,7 +135,7 @@ void UpdateNetItemPickFieldState(struct FieldControl *control) {
                     break;
                 case 1:
                     window = gMessageWindow;
-                    if (window->mIsClosed == 0) {
+                    if (!window->mIsClosed) {
                         return;
                     }
                     choice = window->mChoice;
@@ -151,7 +151,7 @@ void UpdateNetItemPickFieldState(struct FieldControl *control) {
                             control->mExitCode = 2;
                             return;
                         case 1:
-                            OpenMessageWindow(9, 0x2712, NULL, NULL, 1);
+                            OpenMessageWindow(9, 0x2712, NULL, NULL, TRUE);
                             control->mRunStep = 0;
                             gConsole->mActionRequested = 0;
                             ResetItemListSelection();
@@ -161,7 +161,7 @@ void UpdateNetItemPickFieldState(struct FieldControl *control) {
             }
             break;
         case 4:
-            if (IsFieldLeaveDone(control) == 0) {
+            if (!IsFieldLeaveDone(control)) {
                 return;
             }
             control->mRunStep = 0;
@@ -188,7 +188,7 @@ void UpdateNetItemModeWork(struct NetItemModeWork *work) {
         default:
             return;
         case 0:
-            if (AreBrightnessFadesClear() != 0) {
+            if (AreBrightnessFadesClear()) {
                 work->mState = NET_ITEM_WORK_RUNNING;
                 work->mStateFrames = 0;
             }
@@ -270,7 +270,7 @@ void UpdateOptionTopFieldState(struct FieldControl *control) {
             TryFinishFieldEnter(control);
             return;
         case 1:
-            if (TryLeaveIdleField(control) != 0) {
+            if (TryLeaveIdleField(control)) {
                 return;
             }
             choice = gConsole->mSavedOptionTopChoice + 1;
@@ -291,7 +291,7 @@ void UpdateOptionTopFieldState(struct FieldControl *control) {
             }
             break;
         case 4:
-            if (IsFieldLeaveDone(control) == 0) {
+            if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
@@ -313,7 +313,7 @@ void UpdateOwnerInfoFieldState(struct FieldControl *control) {
             TryFinishFieldEnter(control);
             return;
         case 1:
-            if (TryLeaveIdleField(control) != 0) {
+            if (TryLeaveIdleField(control)) {
                 return;
             }
             choice = gConsole->mSavedOwnerInfoChoice + 1;
@@ -337,7 +337,7 @@ void UpdateOwnerInfoFieldState(struct FieldControl *control) {
             }
             break;
         case 4:
-            if (IsFieldLeaveDone(control) == 0) {
+            if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
@@ -356,9 +356,9 @@ u16 *GetEmptyMessageInsert(s32 a0, s32 a1) {
 void UpdateNameEntryFieldState(struct FieldControl *control) {
     s32 phase;
     s32 keyResult;
-    s32 accepted;
+    BOOL accepted;
     u16 *text;
-    s32 unusable;
+    BOOL unusable;
 
     phase = control->mStep;
     switch (phase) {
@@ -367,35 +367,35 @@ void UpdateNameEntryFieldState(struct FieldControl *control) {
             return;
         case 1:
             keyResult = GetKeyboardResult();
-            accepted = 0;
+            accepted = FALSE;
             if (keyResult != KEYBOARD_RESULT_CANCELLED) {
                 if (keyResult == KEYBOARD_RESULT_CONFIRMED) {
                     text = GetKeyboardText();
-                    unusable = 0;
+                    unusable = FALSE;
                     if (*text == 0) {
-                        unusable = 1;
-                    } else if (IsOnlySpaces(text) != 0) {
-                        unusable = 1;
+                        unusable = TRUE;
+                    } else if (IsOnlySpaces(text)) {
+                        unusable = TRUE;
                     }
-                    if (unusable != 0) {
+                    if (unusable) {
                         OpenMessageWindow(2, 0xc3a, NULL, GetEmptyMessageInsert, NULL);
                         ResetKeyboardInput();
                     } else {
                         SetOwnerName(GetKeyboardText());
-                        accepted = 1;
+                        accepted = TRUE;
                     }
                 }
             } else {
-                accepted = 1;
+                accepted = TRUE;
             }
-            if (accepted == 0) {
+            if (!accepted) {
                 return;
             }
             RequestFieldState(control, 0xd);
             StartFieldLeave(control, 2);
             return;
         case 4:
-            if (IsFieldLeaveDone(control) == 0) {
+            if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
@@ -410,7 +410,7 @@ void UpdateNameEntryFieldState(struct FieldControl *control) {
 void UpdateCommentEntryFieldState(struct FieldControl *control) {
     s32 phase;
     s32 keyResult;
-    s32 accepted;
+    BOOL accepted;
 
     phase = control->mStep;
     switch (phase) {
@@ -419,23 +419,23 @@ void UpdateCommentEntryFieldState(struct FieldControl *control) {
             return;
         case 1:
             keyResult = GetKeyboardResult();
-            accepted = 0;
+            accepted = FALSE;
             if (keyResult != KEYBOARD_RESULT_CANCELLED) {
                 if (keyResult == KEYBOARD_RESULT_CONFIRMED) {
                     SetOwnerComment(GetKeyboardText());
-                    accepted = 1;
+                    accepted = TRUE;
                 }
             } else {
-                accepted = 1;
+                accepted = TRUE;
             }
-            if (accepted == 0) {
+            if (!accepted) {
                 return;
             }
             RequestFieldState(control, 0xd);
             StartFieldLeave(control, 2);
             return;
         case 4:
-            if (IsFieldLeaveDone(control) == 0) {
+            if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);

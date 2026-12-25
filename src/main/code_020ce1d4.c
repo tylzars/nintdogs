@@ -70,7 +70,7 @@ static inline void SetSenderUnlock(struct UnlockEntry *entry, struct ProfileId *
     entry->mItemIndex = index;
 }
 
-static inline s32 DoesSenderMacMatch(const struct UnlockEntry *entry, const u8 *mac) {
+static inline BOOL DoesSenderMacMatch(const struct UnlockEntry *entry, const u8 *mac) {
     BOOL same;
     s16 i;
 
@@ -85,7 +85,7 @@ static inline s32 DoesSenderMacMatch(const struct UnlockEntry *entry, const u8 *
 }
 
 // FALSE when a filled unlock entry already holds this sender id or MAC address.
-s32 IsNewUnlockSender(struct ProfileId *sender, u8 *mac) {
+BOOL IsNewUnlockSender(struct ProfileId *sender, u8 *mac) {
     BOOL isNew;
     s16 i;
     BOOL known;
@@ -102,7 +102,7 @@ s32 IsNewUnlockSender(struct ProfileId *sender, u8 *mac) {
                 known = TRUE;
             }
         }
-        if (known != 0) {
+        if (known) {
             isNew = FALSE;
             break;
         }
@@ -110,7 +110,7 @@ s32 IsNewUnlockSender(struct ProfileId *sender, u8 *mac) {
     return isNew;
 }
 
-s32 AddItemAndUnlock(struct ProfileId *sender, u8 *mac, u16 itemId, s32 source) {
+BOOL AddItemAndUnlock(struct ProfileId *sender, u8 *mac, u16 itemId, s32 source) {
     const struct ItemKey *item;
     struct UnlockEntry *entry;
     BOOL added;
@@ -133,7 +133,7 @@ s32 AddItemAndUnlock(struct ProfileId *sender, u8 *mac, u16 itemId, s32 source) 
     return added;
 }
 
-s32 AddSenderKindUnlock(struct ProfileId *sender, u8 *mac, s32 senderKind, s32 source) {
+BOOL AddSenderKindUnlock(struct ProfileId *sender, u8 *mac, s32 senderKind, s32 source) {
     u16 itemId;
     const struct ItemKey *item;
     struct UnlockEntry *entry;

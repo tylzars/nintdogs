@@ -13,7 +13,7 @@ struct SlotGraphView {
     /* 0018 */ u32 mPixels[0x1800];
     /* 6018 */ u16 mPalette[16];
     /* 6038 */ u16 mScreenMap[768];
-    /* 6638 */ s32 mMicRunning;
+    /* 6638 */ BOOL mMicRunning;
     /* 663c */ s32 mMicMode;
     /* 6640 */ u16 *mSlotUpper[20];
     /* 6690 */ u16 *mSlotLower[20];
@@ -25,8 +25,8 @@ struct SlotGraphView {
     /* 6740 */ s32 mPointCount;
     /* 6744 */ s32 mPointSpacing;
     /* 6748 */ s32 mCurrentShift;
-    /* 674c */ s32 mShowSlotCurves;
-    /* 6750 */ s32 mShowCurrentCurves;
+    /* 674c */ BOOL mShowSlotCurves;
+    /* 6750 */ BOOL mShowCurrentCurves;
     /* 6754 */ struct VoicePattern mSlotRecords[3][20];
 };
 

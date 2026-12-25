@@ -19,7 +19,7 @@ u16 gEmptyFieldTagText[2] = L"";
 #pragma explicit_zero_data reset
 
 void InitNumberDisplay(struct NumberDisplay *display, s32 layer, s32 glyphEntry, u16 firstEntry, u16 digitCount,
-                       s32 value, s32 hideLeadingZeros, u16 hiddenDigitShift) {
+                       s32 value, BOOL hideLeadingZeros, u16 hiddenDigitShift) {
     s32 entry;
     s32 i;
 
@@ -32,7 +32,7 @@ void InitNumberDisplay(struct NumberDisplay *display, s32 layer, s32 glyphEntry,
     display->mHideLeadingZeros = hideLeadingZeros;
     for (i = 0; i < 0xa; i++) {
         display->mDigitCells[i] = GetCellImage(layer, (u16) entry);
-        SetCellVisible(layer, (u16) (u32) entry, 0);
+        SetCellVisible(layer, (u16) (u32) entry, FALSE);
         entry++;
     }
     SetNumberDisplayValue(display, value);
@@ -45,9 +45,9 @@ void SetNumberDisplayValue(struct NumberDisplay *display, u32 value) {
     s16 shift;
     s32 unused;
     u32 quotient;
-    s32 visible;
+    BOOL visible;
     u16 digit;
-    s32 hideZeros;
+    BOOL hideZeros;
     s32 j;
 
     digitCount = display->mDigitCount;
@@ -57,10 +57,10 @@ void SetNumberDisplayValue(struct NumberDisplay *display, u32 value) {
     unused = 0;
     while (position < digitCount) {
         quotient = value / divisor;
-        visible = 1;
+        visible = TRUE;
         digit = quotient % 0xa;
-        if (display->mHideLeadingZeros != 0 && position > 0 && quotient == 0) {
-            visible = 0;
+        if (display->mHideLeadingZeros && position > 0 && quotient == 0) {
+            visible = FALSE;
             shift -= display->mHiddenDigitShift;
         }
         SetCellImage(display->mLayer, (u16) (display->mFirstEntry + position), display->mDigitCells[digit]);
@@ -70,7 +70,7 @@ void SetNumberDisplayValue(struct NumberDisplay *display, u32 value) {
         digitCount = display->mDigitCount;
     }
     hideZeros = display->mHideLeadingZeros;
-    if (hideZeros == 0) {
+    if (!hideZeros) {
         return;
     }
     j = 0;
@@ -98,14 +98,14 @@ void NopFieldMode8005Work(void) {}
 
 void UpdateFieldMode8005Work(struct FieldMode8005Work *work) {
     s32 state;
-    s32 finished;
+    BOOL finished;
 
     state = work->mState;
     switch (state) {
         default:
             return;
         case 0:
-            if (AreBrightnessFadesClear() == 0) {
+            if (!AreBrightnessFadesClear()) {
                 return;
             }
             work->mState = 0x1200;
@@ -113,16 +113,16 @@ void UpdateFieldMode8005Work(struct FieldMode8005Work *work) {
             work->mWaitFrames = 0;
             return;
         case 0x1200:
-            finished = 0;
+            finished = FALSE;
             work->mWaitFrames++;
             if ((gTouchState.mFlags & 2) != 0) {
-                finished = 1;
+                finished = TRUE;
             } else if ((u16) (gKeyState.mPressed & 0xc03) != 0) {
-                finished = 1;
+                finished = TRUE;
             } else if (work->mWaitFrames >= FIELD_MODE_8005_WAIT_FRAMES) {
-                finished = 1;
+                finished = TRUE;
             }
-            if (finished != 0) {
+            if (finished) {
                 work->mState = 1;
                 work->mDone = 1;
             }
@@ -173,7 +173,7 @@ s32 RunScanStopScreen(void) {
     StopPictoChatScan();
     while (running != 0) {
         PrepareDisplayFrame();
-        if (IsPictoChatScanStopped() != 0) {
+        if (IsPictoChatScanStopped()) {
             running = 0;
         }
         FinishDisplayFrame();
@@ -196,7 +196,7 @@ void UpdateDogInfoFieldState(struct FieldControl *field) {
             TryFinishFieldEnter(field);
             return;
         case 1:
-            if (TryLeaveIdleField(field) != 0) {
+            if (TryLeaveIdleField(field)) {
                 return;
             }
             if (gConsole->mSavedDogInfoChoice != -1) {
@@ -206,7 +206,7 @@ void UpdateDogInfoFieldState(struct FieldControl *field) {
             StartFieldLeave(field, 0);
             return;
         case 4:
-            if (IsSubBrightnessFadeFaded() == 0) {
+            if (!IsSubBrightnessFadeFaded()) {
                 return;
             }
             EnterNextFieldState(field);
@@ -227,7 +227,7 @@ void UpdateFieldState30(struct FieldControl *field) {
             TryFinishFieldEnter(field);
             return;
         case 4:
-            if (IsFieldLeaveDone(field) == 0) {
+            if (!IsFieldLeaveDone(field)) {
                 return;
             }
             EnterNextFieldState(field);
@@ -247,7 +247,7 @@ void UpdateFieldState32(struct FieldControl *field) {
             TryFinishFieldEnter(field);
             return;
         case 4:
-            if (IsFieldLeaveDone(field) == 0) {
+            if (!IsFieldLeaveDone(field)) {
                 return;
             }
             EnterNextFieldState(field);
@@ -269,7 +269,7 @@ void UpdateFieldState31(struct FieldControl *field) {
             TryFinishFieldEnter(field);
             return;
         case 4:
-            if (IsFieldLeaveDone(field) == 0) {
+            if (!IsFieldLeaveDone(field)) {
                 return;
             }
             EnterNextFieldState(field);
@@ -292,7 +292,7 @@ void UpdateFieldMode11Work(struct FieldModeWork *work) {
         default:
             return;
         case 0:
-            if (AreBrightnessFadesClear() != 0) {
+            if (AreBrightnessFadesClear()) {
                 work->mState = 0x1100;
                 work->mStateFrames = 0;
             }
@@ -300,7 +300,7 @@ void UpdateFieldMode11Work(struct FieldModeWork *work) {
         case 0x1100:
             if (gFieldControl->mExitCode == 2) {
                 work->mState = 1;
-                work->mDone = 1;
+                work->mDone = TRUE;
             }
             return;
     }

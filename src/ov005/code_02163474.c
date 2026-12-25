@@ -158,7 +158,7 @@ void UpdateSpongeItemState2(struct ItemObject *item) {
     axis = gSpongeState2TiltAxis;
     GetCameraFacingMtx(item, &item->mMotion.mRotation);
     RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, 0x2aab);
-    if (work->mFacesLeft != 0) {
+    if (work->mFacesLeft) {
         axis.x = 0;
         axis.y = 0x1000;
         axis.z = 0;
@@ -215,7 +215,7 @@ void UpdateSpongeItemState3(struct ItemObject *item) {
     axis = gSpongeState3TiltAxis;
     GetCameraFacingMtx(item, &item->mMotion.mRotation);
     RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, 0x2aab);
-    if (work->mFacesLeft != 0) {
+    if (work->mFacesLeft) {
         axis.x = 0;
         axis.y = 0x1000;
         axis.z = 0;

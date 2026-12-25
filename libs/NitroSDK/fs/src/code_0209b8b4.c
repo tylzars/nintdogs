@@ -55,11 +55,11 @@ void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
             buttonCell = 2;
             scene->mState = buttonCell;
             if (scene->mSingleItem == 0) {
-                buttonCell = scene->mIsCanceled == 0 ? 9 : 0xc;
-            } else if (scene->mIsCanceled != 0) {
+                buttonCell = !scene->mIsCanceled ? 9 : 0xc;
+            } else if (scene->mIsCanceled) {
                 buttonCell = 5;
             }
-            SetCellVisible(2, buttonCell, 0);
+            SetCellVisible(2, buttonCell, FALSE);
             return;
         case 2:
             scene->mStateFrames++;
@@ -67,7 +67,7 @@ void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
                 return;
             }
             scene->mStateFrames = 0;
-            if (scene->mIsCanceled == 0) {
+            if (!scene->mIsCanceled) {
                 scene->mState = 3;
                 return;
             }
@@ -79,7 +79,7 @@ void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
             RequestShopScene(shopKind);
             return;
         case 3:
-            if (gMessageWindow->mIsClosed == 0) {
+            if (!gMessageWindow->mIsClosed) {
                 return;
             }
             item = FindItem(params->mItemKind, params->mItemId);
@@ -131,14 +131,14 @@ void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
                     } else if (confirmKind == 3) {
                         messageId = 0x24b9;
                     }
-                    OpenMessageWindow(8, messageId, messageArg, GetShopMessageInsert, 0);
+                    OpenMessageWindow(8, messageId, messageArg, GetShopMessageInsert, FALSE);
                     scene->mState = 3;
                     return;
                 case 1:
-                    pressedCell = scene->mSingleItem == 0   ? scene->mIsCanceled == 0 ? 9 : 0xc
-                                  : scene->mIsCanceled == 0 ? 2
-                                                            : 5;
-                    SetCellVisible(2, pressedCell, 0);
+                    pressedCell = scene->mSingleItem == 0       ? scene->mIsCanceled == FALSE ? 9 : 0xc
+                                  : scene->mIsCanceled == FALSE ? 2
+                                                                : 5;
+                    SetCellVisible(2, pressedCell, FALSE);
                     scene->mState = 0;
                     return;
             }
@@ -210,11 +210,11 @@ void UpdateShopDetailSceneLeave(struct ShopDetailScene *scene) {
         moneyNow = GetMoney();
         gConsole->mMoney = moneyNow;
         ShowKeepNumber(moneyNow);
-        gConsole->mLeaveDone = 1;
+        gConsole->mLeaveDone = TRUE;
     } else {
         money = GetMoney();
         gConsole->mMoney = money;
         ShowKeepNumber(money);
-        gConsole->mLeaveDone = 1;
+        gConsole->mLeaveDone = TRUE;
     }
 }

@@ -221,7 +221,7 @@ void UpdateDogTrickState(struct DogObject *dog, s32 pose, s32 trickId, s32 varia
     s32 holdFrames;
 
     isDone = FALSE;
-    isCommanded = dog->mIsTrickCommanded != 0 && IsDogDoingTrickVariant(dog, trickId, variant) != 0;
+    isCommanded = dog->mIsTrickCommanded != FALSE && IsDogDoingTrickVariant(dog, trickId, variant) != 0;
     isOtherTrick = FALSE;
     if (isCommanded == 0 && IsDogDoingAnyTrick(dog) != 0) {
         isOtherTrick = TRUE;

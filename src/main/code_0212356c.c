@@ -55,7 +55,7 @@ void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
                     slideDone = FALSE;
                 }
             }
-            if (slideDone != 0) {
+            if (slideDone) {
                 scene->mNextState = BEST_RECORDS_STATE_MAIN;
             }
             break;
@@ -66,7 +66,7 @@ void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
                 scene->mNextState = BEST_RECORDS_STATE_BACK;
                 return;
             }
-            if (console->mSubTouchEnabled != 0) {
+            if (console->mSubTouchEnabled) {
                 touchX = gTouchState.mX;
                 touchY = gTouchState.mY;
                 if ((gTouchState.mFlags & 2) != 0) {
@@ -75,8 +75,8 @@ void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
                         if (rect == gBestRecordsButtonRectIds[i]) {
                             idlePalette = i;
                             pressedPalette = i + 6;
-                            InitButton(&scene->mButton, 2, gBestRecordsButtonCellIds[i], 1, idlePalette, pressedPalette,
-                                       0, 0, 0, 0xa, 0xa);
+                            InitButton(&scene->mButton, 2, gBestRecordsButtonCellIds[i], TRUE, idlePalette,
+                                       pressedPalette, FALSE, 0, 0, 0xa, 0xa);
                             PressButton(&scene->mButton, touchX, touchY);
                             scene->mKind = i;
                             scene->mNextState = BEST_RECORDS_STATE_PRESS;
@@ -122,7 +122,7 @@ void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
                     }
                 }
             }
-            if (riseDone != 0) {
+            if (riseDone) {
                 scene->mNextState = BEST_RECORDS_STATE_OPEN_BG;
                 PrintBestRecords(scene);
                 PlayCommonSound(0x39);
@@ -142,7 +142,7 @@ void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
             } else {
                 showDone = FALSE;
             }
-            if (showDone != 0) {
+            if (showDone) {
                 scene->mNextState = BEST_RECORDS_STATE_OPEN_OBJ;
             }
             break;
@@ -154,7 +154,7 @@ void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
             } else {
                 objDone = FALSE;
             }
-            if (objDone != 0) {
+            if (objDone) {
                 scene->mNextState = BEST_RECORDS_STATE_SHOWN;
                 StartKeepBackSlideIn();
                 scene->mKeepTouchEnabled = TRUE;
@@ -164,7 +164,7 @@ void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
             if (gConsole->mKeepPress == 1) {
                 scene->mKeepTouchEnabled = FALSE;
             }
-            if (scene->mKeepTouchEnabled != 0) {
+            if (scene->mKeepTouchEnabled) {
                 SetKeepTouchEnabled(TRUE);
             }
             if (gConsole->mKeepPressDone == 1) {
@@ -182,7 +182,7 @@ void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
             } else {
                 objGone = FALSE;
             }
-            if (objGone != 0) {
+            if (objGone) {
                 scene->mNextState = BEST_RECORDS_STATE_CLOSE_BG;
             }
             break;
@@ -200,7 +200,7 @@ void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
             } else {
                 hideDone = FALSE;
             }
-            if (hideDone != 0) {
+            if (hideDone) {
                 scene->mNextState = BEST_RECORDS_STATE_CLOSE_BUTTONS;
                 StartKeepBackSlideIn();
                 PlayCommonSound(0x38);
@@ -225,7 +225,7 @@ void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
                     }
                 }
             }
-            if (returnDone != 0) {
+            if (returnDone) {
                 scene->mNextState = BEST_RECORDS_STATE_MAIN;
             }
             break;
@@ -239,7 +239,7 @@ void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
                     leaveDone = FALSE;
                 }
             }
-            if (leaveDone != 0) {
+            if (leaveDone) {
                 RequestConsoleScene(0xf);
             }
             break;
@@ -294,5 +294,5 @@ void UpdateBestRecordsSceneEnter(void) {
 void NopSetupBestRecordsSceneLeave(void) {}
 
 void UpdateBestRecordsSceneLeave(void) {
-    gConsole->mLeaveDone = 1;
+    gConsole->mLeaveDone = TRUE;
 }

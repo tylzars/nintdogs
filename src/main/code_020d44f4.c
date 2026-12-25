@@ -35,7 +35,7 @@ void FinishMessageWindowSlideIn(struct MessageWindow *window) {
         reg_GXS_DB_DISPCNT &= ~0xe000;
         reg_G2S_DB_BG0OFS = 0x1ff0000 & (window->mScrollY << 0x10);
     }
-    if (window->mIsMainScreen != 0) {
+    if (window->mIsMainScreen) {
         G2x_ChangeBlendBrightness_(&reg_G2_BLDCNT, window->mBrightness);
         return;
     }
@@ -69,7 +69,7 @@ void SetupMessageWindowSlideOut(struct MessageWindow *window) {
         reg_G2S_DB_WIN0V = 0xbf;
         reg_G2S_DB_BG0OFS = 0x1ff0000 & (window->mScrollY << 0x10);
     }
-    if (window->mIsMainScreen != 0) {
+    if (window->mIsMainScreen) {
         G2x_ChangeBlendBrightness_(&reg_G2_BLDCNT, window->mBrightness);
         return;
     }
@@ -92,7 +92,7 @@ void UpdateMessageWindowSlideOut(struct MessageWindow *window) {
         reg_G2S_DB_WIN0V = subBottom & 0xff;
         reg_G2S_DB_BG0OFS = 0x1ff0000 & (window->mScrollY << 0x10);
     }
-    if (window->mIsMainScreen != 0) {
+    if (window->mIsMainScreen) {
         G2x_ChangeBlendBrightness_(&reg_G2_BLDCNT, window->mBrightness);
         return;
     }
@@ -110,7 +110,7 @@ void FinishMessageWindowSlideOut(struct MessageWindow *window) {
         reg_GXS_DB_DISPCNT &= ~0xe000;
         reg_G2S_DB_BG0OFS = 0;
     }
-    if (window->mIsMainScreen != 0) {
+    if (window->mIsMainScreen) {
         G2x_ChangeBlendBrightness_(&reg_G2_BLDCNT, window->mBrightness);
         return;
     }
@@ -196,8 +196,8 @@ void InitMessageWindow(void *heap) {
     window->mStateFrames = 0;
     window->mAnimFrames = 0;
     window->mAnimFrameIndex = 0;
-    window->mIsMainScreen = 0;
-    window->mNextIsMainScreen = 0;
+    window->mIsMainScreen = FALSE;
+    window->mNextIsMainScreen = FALSE;
     window->mScreenFlags = 0;
     window->mFileIndex = 0xffff;
     window->mMessageId = -1;
@@ -212,10 +212,10 @@ void InitMessageWindow(void *heap) {
     window->mEndWaitTimer = 0;
     window->mChoice = -1;
     window->mForcedChoice = -1;
-    window->mNextPageText = 0;
-    window->mIsClosed = 0;
-    window->mUnk_a8 = 0;
-    window->mIsDismissed = 0;
+    window->mNextPageText = NULL;
+    window->mIsClosed = FALSE;
+    window->mUnk_a8 = FALSE;
+    window->mIsDismissed = FALSE;
     gMessageWindow = window;
 }
 
@@ -240,5 +240,5 @@ void UploadMessageWindow(void) {
     GXS_LoadBG0Scr(gMessageWindow->mBaseScreenMap->mData, 0, 0x800);
     reg_GX_DISPCNT &= ~0x800;
     reg_GXS_DB_DISPCNT &= ~0x100;
-    gMessageWindow->mUnk_a8 = 1;
+    gMessageWindow->mUnk_a8 = TRUE;
 }

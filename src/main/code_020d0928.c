@@ -47,7 +47,7 @@ void InitSaveData(NNSFndHeapHandle heap) {
     struct SaveData *save;
 
     save = HeapAlloc(heap, 0x15d4);
-    save->mQueueBusy = 0;
+    save->mQueueBusy = FALSE;
     save->mQueueIndex = 0;
     save->mQueueCount = 0;
     save->mQueueState = 0;
@@ -215,7 +215,7 @@ s32 QueueSaveEntry(s32 kind, s32 index, s32 entry, s32 always) {
     queued = 0;
     block = GetSaveBlock(kind, index);
     if (block->mBuffers[0] && (always != 0 || block->mHeap != gSaveHeap)) {
-        queued = QueueSaveEntryWrite(block, entry, 0);
+        queued = QueueSaveEntryWrite(block, entry, FALSE);
     }
     return queued;
 }
@@ -243,7 +243,7 @@ s32 QueueAllSaveData(s32 always) {
     struct BlockFooter *footer;
 
     registryInvalid = 0;
-    gSaveData->mQueueBusy = 1;
+    gSaveData->mQueueBusy = TRUE;
     save = gSaveData;
     save->mQueueIndex = registryInvalid;
     save->mQueueCount = registryInvalid;
@@ -252,7 +252,7 @@ s32 QueueAllSaveData(s32 always) {
     queued = 0;
     registry = GetSaveBlock(queued, queued);
     if (registry->mBuffers[0] != NULL && (always != 0 || registry->mHeap != gSaveHeap)) {
-        queued = QueueSaveEntryWrite(registry, 0, 0);
+        queued = QueueSaveEntryWrite(registry, 0, FALSE);
     }
     if (queued != 0) {
         again = GetSaveBlock(0, 0);
@@ -264,29 +264,29 @@ s32 QueueAllSaveData(s32 always) {
     for (dogSlot = 0; dogSlot < 3; dogSlot++) {
         dogBlock = GetSaveBlock(1, dogSlot);
         if (dogBlock->mBuffers[0] != NULL && (always != 0 || dogBlock->mHeap != gSaveHeap)) {
-            QueueSaveEntryWrite(dogBlock, 0, 0);
+            QueueSaveEntryWrite(dogBlock, 0, FALSE);
         }
     }
     for (soundSlot = 0; soundSlot < 3; soundSlot++) {
         for (soundEntry = 0; soundEntry < 0x14; soundEntry++) {
             soundBlock = GetSaveBlock(2, soundSlot);
             if (soundBlock->mBuffers[0] != NULL && (always != 0 || soundBlock->mHeap != gSaveHeap)) {
-                QueueSaveEntryWrite(soundBlock, soundEntry, 0);
+                QueueSaveEntryWrite(soundBlock, soundEntry, FALSE);
             }
         }
     }
     friends = GetSaveBlock(6, 0);
     if (friends->mBuffers[0] != NULL && (always != 0 || friends->mHeap != gSaveHeap)) {
-        QueueSaveEntryWrite(friends, 0, 0);
+        QueueSaveEntryWrite(friends, 0, FALSE);
     }
     voice = GetSaveBlock(3, 0);
     if (voice->mBuffers[0] != NULL && (always != 0 || voice->mHeap != gSaveHeap)) {
-        QueueSaveEntryWrite(voice, 0, 0);
+        QueueSaveEntryWrite(voice, 0, FALSE);
     }
     for (hotelSlot = 0; hotelSlot < 5; hotelSlot++) {
         hotelBlock = GetSaveBlock(4, hotelSlot);
         if (hotelBlock->mBuffers[0] != NULL && (always != 0 || hotelBlock->mHeap != gSaveHeap)) {
-            QueueSaveEntryWrite(hotelBlock, 0, 0);
+            QueueSaveEntryWrite(hotelBlock, 0, FALSE);
         }
     }
     hotelSoundSlot = 0;
@@ -294,7 +294,7 @@ s32 QueueAllSaveData(s32 always) {
         for (hotelSoundEntry = 0; hotelSoundEntry < 0x14; hotelSoundEntry++) {
             hotelSoundBlock = GetSaveBlock(5, hotelSoundSlot);
             if (hotelSoundBlock->mBuffers[0] != NULL && (always != 0 || hotelSoundBlock->mHeap != gSaveHeap)) {
-                QueueSaveEntryWrite(hotelSoundBlock, hotelSoundEntry, 0);
+                QueueSaveEntryWrite(hotelSoundBlock, hotelSoundEntry, FALSE);
             }
         }
         nextSlot = hotelSoundSlot + 1 << 0x10;
@@ -307,5 +307,5 @@ s32 QueueAllSaveData(s32 always) {
     if (last->mBuffers[0] == NULL) {
         return (s32) last;
     }
-    return QueueSaveEntryWrite(last, 0, 1);
+    return QueueSaveEntryWrite(last, 0, TRUE);
 }

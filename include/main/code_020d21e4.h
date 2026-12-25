@@ -17,11 +17,11 @@ extern char *gFontNarcPaths[2];
 extern char *gFontArchiveNames[2];
 extern char *gFontStems[2];
 extern struct Font *gFont;
-extern s32 gIsSleeping;
+extern BOOL gIsSleeping;
 
 void RunMessageWindowDisplayCallback(void);
 struct MessageWindow *OpenMessageWindow(s32 fileIndex, s32 messageIndex, s32 insertArg,
-                                        u16 *(*insertCallback)(s32, s32), s32 isMainScreen);
+                                        u16 *(*insertCallback)(s32, s32), BOOL isMainScreen);
 void CloseMessageWindow(void);
 void ResetMessageWindow(void);
 void LoadFont(NNSFndHeapHandle heap);
@@ -33,6 +33,6 @@ void *GetSaveEntryData(struct SaveArea *block, s32 index);
 void *GetSaveMirrorData(struct SaveArea *block, s32 index);
 struct SaveArea *GetSaveBlock(s32 kind, s32 index);
 void WriteSaveDataAsync(s32 cardOffset, void *data, s32 size, void (*callback)(void *), void *callbackArg);
-s32 UpdateSaveQueue(s32 noWait);
+s32 UpdateSaveQueue(BOOL noWait);
 void InitRandomDog(struct DogSaveData *dog, s32 *seed, s32 breed);
 void InitOwnerProfile(struct OwnerProfile *profile);

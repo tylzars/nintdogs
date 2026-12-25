@@ -66,11 +66,11 @@ void func_02102c34(s32 layer, s32 cell, s32 bits) {
     }
 }
 
-void SetCellVisible(s32 layer, s32 cell, s32 visible) {
+void SetCellVisible(s32 layer, s32 cell, BOOL visible) {
     gConsole->mCellStates[layer][cell].mVisible = visible;
 }
 
-s32 SetCellListVisible(s32 layer, u16 *cells, s32 visible) {
+s32 SetCellListVisible(s32 layer, u16 *cells, BOOL visible) {
     s32 next;
     u16 *cursor;
 
@@ -158,10 +158,10 @@ static inline s32 FindRectIndexAtPointFrom(RectTable *a0, s32 a1, s32 a2, s32 a3
 }
 
 s32 FindRectAtPointFrom(s32 layer, s32 start, s32 x, s32 y) {
-    s32 isEnabled;
+    BOOL isEnabled;
     s32 rectIndex;
 
-    isEnabled = 0;
+    isEnabled = FALSE;
     switch (layer) {
         case 0:
         case 1:
@@ -172,7 +172,7 @@ s32 FindRectAtPointFrom(s32 layer, s32 start, s32 x, s32 y) {
             isEnabled = gConsole->mSubTouchEnabled;
             break;
     }
-    if (isEnabled != 0) {
+    if (isEnabled) {
         rectIndex = FindRectIndexAtPointFrom(gConsole->mLayers[layer].mRects, start, x, y);
         return rectIndex;
     }
@@ -201,10 +201,10 @@ static inline s32 FindRectIndexAtPoint(RectTable *a0, s32 a1, s32 a2) {
 }
 
 s32 FindRectAtPoint(s32 layer, s32 x, s32 y) {
-    s32 isEnabled;
+    BOOL isEnabled;
     s32 rectIndex;
 
-    isEnabled = 0;
+    isEnabled = FALSE;
     switch (layer) {
         case 0:
         case 1:
@@ -215,7 +215,7 @@ s32 FindRectAtPoint(s32 layer, s32 x, s32 y) {
             isEnabled = gConsole->mSubTouchEnabled;
             break;
     }
-    if (isEnabled != 0) {
+    if (isEnabled) {
         rectIndex = FindRectIndexAtPoint(gConsole->mLayers[layer].mRects, x, y);
     } else {
         rectIndex = -1;
@@ -223,7 +223,7 @@ s32 FindRectAtPoint(s32 layer, s32 x, s32 y) {
     return rectIndex;
 }
 
-void SetLayerVisible(s32 layer, s32 visible) {
+void SetLayerVisible(s32 layer, BOOL visible) {
     struct Console *console;
 
     console = gConsole;

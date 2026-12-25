@@ -12,7 +12,7 @@ struct HomeStatus {
 struct HomeScene {
     /* 0000 */ s32 mStateFrames;
     /* 0004 */ s32 pad_04[2];
-    /* 000c */ s32 mHasDog[3];
+    /* 000c */ BOOL mHasDog[3];
     /* 0018 */ struct TouchButton mSaveButton;
     /* 0054 */ struct TouchButton mMenuButton;
     /* 0090 */ struct TouchButton mResult1Button;
@@ -24,11 +24,11 @@ struct HomeScene {
     /* 0294 */ struct CellSlide mSaveButtonSlide;
     /* 02b4 */ struct CellSlide mUnk_2b4;
     /* 02d4 */ struct CellSlide mMenuButtonSlide;
-    /* 02f4 */ s32 mScrolling;
+    /* 02f4 */ BOOL mScrolling;
     /* 02f8 */ s32 mScrollX;
     /* 02fc */ s32 mScrollY;
-    /* 0300 */ s32 mScrollResetPending;
-    /* 0304 */ s32 mWindowResetPending;
+    /* 0300 */ BOOL mScrollResetPending;
+    /* 0304 */ BOOL mWindowResetPending;
     /* 0308 */ s32 pad_308[1644];
     /* 1cb8 */ struct HomeStatus mStatus;
 };

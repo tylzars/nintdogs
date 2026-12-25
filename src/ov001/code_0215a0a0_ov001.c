@@ -100,7 +100,7 @@ void DrawTrainingBook(void) {
     reg_G2S_DB_BG2OFS = (-gTrainingBook->mSlideX >> 12) & 0x1ff;
     G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 4, 2, gTrainingBook->mTextAlpha >> 12,
                        16 - (gTrainingBook->mTextAlpha >> 12));
-    if (gTrainingBook->mPictureUploadPending != 0) {
+    if (gTrainingBook->mPictureUploadPending) {
         DC_FlushRange((gTrainingBook->mPictures + gTrainingBook->mNextPictureId)[gTrainingBook->mNextFrameIndex],
                       0xc000);
         for (i = 0; i < 192; i++) {

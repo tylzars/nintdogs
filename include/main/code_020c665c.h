@@ -8,7 +8,7 @@ struct MicRecognizer {
     /* 08 */ s16 mResultSlot;
     /* 0a */ s16 mInputTimer;
     /* 0c */ struct MicBlowResult *mBlowResult;
-    /* 10 */ s32 mUnmatchedSound;
+    /* 10 */ BOOL mUnmatchedSound;
 };
 
 extern struct MicRecognizer *gMicRecognizer;

@@ -90,14 +90,14 @@ s32 LookupCompePrizeMoney(s32 compeKind, s32 compeClass, s32 place) {
 s32 RankDiscDogCompe(struct CompeFieldArgs *compe, s32 score) {
     s32 rivalScore;
     s16 rivalIndex;
-    s32 isTie;
+    BOOL isTie;
     s16 place;
     struct CompeEntrant *entrant;
 
     entrant = compe->mEntrants;
     entrant += 3;
     place = 1;
-    isTie = 0;
+    isTie = FALSE;
     for (rivalIndex = 3; rivalIndex >= 1; rivalIndex--) {
         rivalScore = entrant->mScore;
         if (score < rivalScore) {
@@ -106,13 +106,13 @@ s32 RankDiscDogCompe(struct CompeFieldArgs *compe, s32 score) {
         }
         if (score == rivalScore) {
             place = entrant->mPlace;
-            isTie = 1;
+            isTie = TRUE;
             break;
         }
         entrant--;
     }
     compe->mPlace = place;
-    compe->mTiedForFirst = 0;
+    compe->mTiedForFirst = FALSE;
     compe->mDiscDogScore = score;
     if (place <= 1) {
         SetCompeFirstEntrant(compe, place, score, 0, isTie);
@@ -197,13 +197,13 @@ void UpdateDiscDogCompeTask(struct FieldModeWork *task) {
     switch (task->mState) {
         case 0:
             task->mStateFrames++;
-            if (AreBrightnessFadesClear() != 0) {
+            if (AreBrightnessFadesClear()) {
                 task->mState = 0x300;
                 task->mStateFrames = 0;
             }
             return;
         case 0x300:
-            if (IsDcScriptCountCue() == 0) {
+            if (!IsDcScriptCountCue()) {
                 return;
             }
             task->mState = 0x301;
@@ -253,7 +253,7 @@ void UpdateDiscDogCompeTask(struct FieldModeWork *task) {
             SetTalkVolumePercent(0x64);
             return;
         case 0x303:
-            if (gFieldControl->mIsDiscThrown == 0) {
+            if (!gFieldControl->mIsDiscThrown) {
                 task->mStateFrames++;
             }
             if (task->mStateFrames < 0x78) {
@@ -269,9 +269,9 @@ void UpdateDiscDogCompeTask(struct FieldModeWork *task) {
             task->mStateFrames = 0;
             return;
         case 0x305:
-            if (IsScriptEndCue() != 0) {
+            if (IsScriptEndCue()) {
                 task->mState = 1;
-                task->mDone = 1;
+                task->mDone = TRUE;
             }
             return;
         default:

@@ -30,7 +30,7 @@ static inline void ResetOamBuffer(struct OamBuffer *oamBuffer) {
 }
 
 s32 UpdateField(void) {
-    s32 isRoadLoaded;
+    BOOL isRoadLoaded;
     struct Camera *camera;
     u16 keyBits;
     MtxFx43 viewMatrix;
@@ -43,12 +43,12 @@ s32 UpdateField(void) {
         UpdateConsole();
     }
     UpdateCompeLogo();
-    if (IsTakeWalkActive() != 0) {
+    if (IsTakeWalkActive()) {
         UpdateWalkMap();
         DrawWalkMap();
     }
     isRoadLoaded = IsRoadLoaded();
-    if (isRoadLoaded != 0) {
+    if (isRoadLoaded) {
         UpdateRoad();
     }
     UpdateDogManager();

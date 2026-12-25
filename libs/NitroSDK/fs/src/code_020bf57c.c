@@ -34,6 +34,6 @@ void InitWirelessLink(s32 *heap, const ParentParameter *parentParam) {
     gWirelessLink->mRecvBuffer = HeapAllocAligned(heap, gWirelessLink->mRecvSize, 0x20);
     gWirelessLink->mChannel = 0;
     gWirelessLink->mAutoConnect = FALSE;
-    gWirelessLink->mResetRequested = 0;
+    gWirelessLink->mResetRequested = FALSE;
     ResetWirelessState();
 }

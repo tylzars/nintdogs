@@ -55,7 +55,7 @@ void UpdateBalloonMoveLevel(struct ItemObject *item) {
 
     item->mStatus.mMoveLevel += 0xc000;
     isDragged = item->mStatus.mState == 3;
-    UpdateMoveLevel(&item->mStatus.mMoveLevel, &item->mMotion.mVelocity, isDragged << 1, 0, 0);
+    UpdateMoveLevel(&item->mStatus.mMoveLevel, &item->mMotion.mVelocity, isDragged << 1, FALSE, 0);
 }
 
 void InitWindUpToyItem(struct ItemObject *item, s32 *heap) {
@@ -105,7 +105,7 @@ void StartWindUpToyDrag(struct ItemObject *item) {
     toy->mIsNearFloor = FALSE;
     toy->mEaseFrames = 0;
     startPos = &toy->mEaseStartPos;
-    if (toy->mEaseFromStartPos != 0) {
+    if (toy->mEaseFromStartPos) {
         toy->mEaseFrameCount = 0xa000;
     } else {
         toy->mEaseFrameCount = 0x28000;
@@ -258,10 +258,10 @@ void TurnWindUpToyByTouch(struct ItemObject *item) {
     if (toy->mWindAmount <= 0) {
         return;
     }
-    if (toy->mIsNearFloor == 0) {
+    if (!toy->mIsNearFloor) {
         return;
     }
-    if (toy->mIsUpright == 0) {
+    if (!toy->mIsUpright) {
         return;
     }
     penDeltaX = input->mTouchOffsetX;
@@ -343,7 +343,7 @@ void UpdateDraggedWindUpToy(struct ItemObject *item) {
         BlendMtxRotation(&toy->mEaseStartMtx, &toy->mTargetMtx, &item->mMotion.mRotation, ratio);
     } else {
         penFlags = gFieldControl->mTouch.mFlags;
-        if ((penFlags & 4) != 0 || gItemManager->mFreeItemsRequested != 0) {
+        if ((penFlags & 4) != 0 || gItemManager->mFreeItemsRequested) {
             RequestItemFree(item);
             return;
         }
@@ -373,7 +373,7 @@ void UpdateDraggedWindUpToy(struct ItemObject *item) {
                         angleDelta = 0xe000;
                     }
                     windStep = 0x10000 - angleDelta;
-                    if (toy->mIsFullyWound != 0) {
+                    if (toy->mIsFullyWound) {
                         toy->mWindAmount -= 0x19a;
                     } else {
                         gain = windGains.mGains[turnIndex];
@@ -405,7 +405,7 @@ void UpdateDraggedWindUpToy(struct ItemObject *item) {
             }
         }
     }
-    if (toy->mEaseFromStartPos == 0) {
+    if (!toy->mEaseFromStartPos) {
         item->mMotion.mPos = heldPos;
         return;
     }
@@ -473,7 +473,7 @@ static inline void NormalizeItemRotation_inline(struct ItemObject *item) {
 }
 
 static inline void RollWindUpToyInAir_inline(struct ItemObject *item, struct WindUpToyWork *toy) {
-    if (toy->mIsNearFloor == 0) {
+    if (!toy->mIsNearFloor) {
         RollItem(item, toy->mPhysicsParams->mFaceThrowRollParams[11]);
         NormalizeItemRotation_inline(item);
     }
@@ -496,7 +496,7 @@ void UpdateFreeWindUpToy(struct ItemObject *item) {
     vec->y = 0;
     vec->z = 0;
     item->mMotion.mVelocity.y += toy->mPhysicsParams->mMotionParams[0];
-    if (toy->mIsNearFloor != 0 && toy->mIsUpright != 0 && (windAmount = toy->mWindAmount) > 0) {
+    if (toy->mIsNearFloor && toy->mIsUpright && (windAmount = toy->mWindAmount) > 0) {
         modelMtx = item->mModelObject.mModelMtx;
         {
             s32 speedByTurn[11] = {0x52, 0xa4, 0x148, 0x1ec, 0x23e, 0x290, 0x2e2, 0x334, 0x334, 0x334, 0x334};

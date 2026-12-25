@@ -38,12 +38,12 @@ void NopWallpaperSceneAfterTransfer(void) {}
 
 void SetupWallpaperSceneEnter(void) {
     gConsole->mTextBoxPool.mUnk_7350 = 3;
-    gConsole->mTextBoxPool.mUnk_7354 = 0;
+    gConsole->mTextBoxPool.mUnk_7354 = FALSE;
     LoadConsoleSubBg(0x10, "/wallpaper.NCLR", "/wallpaper.NCGR", "", "/wallpaper.NSCR");
 }
 
 void UpdateWallpaperSceneEnter(void) {
-    if (IsSubBrightnessFadeClear() == 0) {
+    if (!IsSubBrightnessFadeClear()) {
         return;
     }
     FinishConsoleSceneEnter();
@@ -73,7 +73,7 @@ void QueueSubKeepObjTransfer(struct CellLayer *layer) {
     }
     NNS_GfdRegisterNewVramTransferTask(0x23, console->mLayer3CharOffset, layer->mChars, layer->mCharSize);
     NNS_GfdRegisterNewVramTransferTask(0x1e, 0x1c0, layer->mPalette, 0x40);
-    layer->mTransferPending = 0;
+    layer->mTransferPending = FALSE;
 }
 
 void QueueSubObjTransfer(struct CellLayer *layer) {

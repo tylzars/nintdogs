@@ -9,7 +9,7 @@
 #include "main/code_020fda08.h"
 
 BOOL IsScriptNextPressed(void) {
-    s32 pressed;
+    BOOL pressed;
     struct PanelState *windows;
 
     pressed = FALSE;
@@ -86,7 +86,7 @@ void HideKeepBackAndNumber(void) {
         return;
     }
     HideKeepNumber();
-    SetCellVisible(3, 0, 0);
+    SetCellVisible(3, 0, FALSE);
 }
 
 void OpenClockWindow(void) {
@@ -96,7 +96,7 @@ void OpenClockWindow(void) {
     if (mode != 0 && mode != 4 && mode != 0xe) {
         return;
     }
-    if (IsClockStyleA() != 0) {
+    if (IsClockStyleA()) {
         if (gPanel->mPanelId == 6) {
             return;
         }
@@ -124,7 +124,7 @@ void CloseClockWindow(void) {
     ClosePanel();
 }
 
-void SetKeepBackButtonVisible(s32 visible) {
+void SetKeepBackButtonVisible(BOOL visible) {
     gConsole->mKeep.mBackButtonVisible = visible;
 }
 
@@ -149,7 +149,7 @@ void StartKeepBackSlideIn(void) {
 
     manager = gConsole;
     buttons = &manager->mKeep;
-    if (manager->mKeep.mEnabled == 0) {
+    if (!manager->mKeep.mEnabled) {
         return;
     }
     StartSlidePairIn_inline(&buttons->mSubBackSlide, &buttons->mMainBackSlide);
@@ -181,7 +181,7 @@ void StartKeepBackSlideOut(void) {
 
     manager = gConsole;
     buttons = &manager->mKeep;
-    if (manager->mKeep.mEnabled == 0) {
+    if (!manager->mKeep.mEnabled) {
         return;
     }
     StartSlidePairOut_inline(&buttons->mSubBackSlide, &buttons->mMainBackSlide);
@@ -193,7 +193,7 @@ void PlaceKeepBackSlideOut(void) {
 
     manager = gConsole;
     buttons = &manager->mKeep;
-    if (manager->mKeep.mEnabled == 0) {
+    if (!manager->mKeep.mEnabled) {
         return;
     }
     PlaceSlideOut(&buttons->mSubBackSlide);
@@ -206,7 +206,7 @@ void StartKeepItemSlideIn(void) {
 
     manager = gConsole;
     buttons = &manager->mKeep;
-    if (manager->mKeep.mEnabled == 0) {
+    if (!manager->mKeep.mEnabled) {
         return;
     }
     StartSlidePairIn_inline(&buttons->mSubItemSlide, &buttons->mMainItemSlide);
@@ -218,7 +218,7 @@ void StartKeepItemSlideOut(void) {
 
     manager = gConsole;
     buttons = &manager->mKeep;
-    if (manager->mKeep.mEnabled == 0) {
+    if (!manager->mKeep.mEnabled) {
         return;
     }
     StartSlidePairOut_inline(&buttons->mSubItemSlide, &buttons->mMainItemSlide);
@@ -230,7 +230,7 @@ void PlaceKeepItemSlideOut(void) {
 
     manager = gConsole;
     buttons = &manager->mKeep;
-    if (manager->mKeep.mEnabled == 0) {
+    if (!manager->mKeep.mEnabled) {
         return;
     }
     PlaceSlideOut(&buttons->mSubItemSlide);
@@ -243,19 +243,19 @@ void SetKeepItemSlideDelay(s32 frames) {
 
     manager = gConsole;
     buttons = &manager->mKeep;
-    if (manager->mKeep.mEnabled != 0) {
+    if (manager->mKeep.mEnabled) {
         buttons->mSubItemSlide.mDelayFrameCount = (s64) frames;
         buttons->mMainItemSlide.mDelayFrameCount = frames;
     }
 }
 
-s32 SetKeepTouchEnabled(s32 enabled) {
+BOOL SetKeepTouchEnabled(BOOL enabled) {
     struct Console *manager;
     struct KeepState *buttons;
 
     manager = gConsole;
     buttons = &manager->mKeep;
-    if (manager->mKeep.mEnabled != 0) {
+    if (manager->mKeep.mEnabled) {
         buttons->mTouchEnabled = enabled;
     }
     return enabled;
@@ -333,11 +333,11 @@ void OpenDcCountTxt(void) {
     PlayTimeUpSound();
 }
 
-s32 IsDcScriptCountCue(void) {
-    s32 cue;
+BOOL IsDcScriptCountCue(void) {
+    BOOL cue;
     struct Console *manager;
 
-    cue = 0;
+    cue = FALSE;
     manager = gConsole;
     if (manager->mMode != 5) {
         return cue;
@@ -348,11 +348,11 @@ s32 IsDcScriptCountCue(void) {
     return cue;
 }
 
-s32 IsDcScriptResultCue(void) {
-    s32 cue;
+BOOL IsDcScriptResultCue(void) {
+    BOOL cue;
     struct Console *manager;
 
-    cue = 0;
+    cue = FALSE;
     manager = gConsole;
     if (manager->mMode != 5) {
         return cue;
@@ -365,7 +365,7 @@ s32 IsDcScriptResultCue(void) {
 
 enum DcCountTxtAnswer { DC_COUNT_TXT_CLOSED, DC_COUNT_TXT_OPEN };
 
-s32 IsDcCountTxtOpen(void) {
+BOOL IsDcCountTxtOpen(void) {
     enum DcCountTxtAnswer v1;
     v1 = 0;
     if ((enum DcCountTxtAnswer) gConsole->mMode != 5) {
@@ -415,11 +415,11 @@ void OpenDcEndWindow(s32 place) {
     LoadDcEndPlaceBg(ordinal, &gConsole->mPanel.mWork);
 }
 
-s32 IsAgScriptCountCue(void) {
-    s32 cue;
+BOOL IsAgScriptCountCue(void) {
+    BOOL cue;
     struct Console *manager;
 
-    cue = 0;
+    cue = FALSE;
     manager = gConsole;
     if (manager->mMode != 7) {
         return cue;
@@ -486,11 +486,11 @@ void OpenDsPoint(void) {
     RequestPanel(9);
 }
 
-s32 IsDsScriptCountCue(void) {
-    s32 cue;
+BOOL IsDsScriptCountCue(void) {
+    BOOL cue;
     struct Console *manager;
 
-    cue = 0;
+    cue = FALSE;
     manager = gConsole;
     if (manager->mMode != 6) {
         return cue;
@@ -532,7 +532,7 @@ void StartDsListRound(struct DsTrickList *tricks, s32 count) {
     }
     PlayDsRoundMusic();
     windows = gPanel;
-    windows->mDsPointText.mUnk_00 = 1;
+    windows->mDsPointText.mUnk_00 = TRUE;
     roundParams = &windows->mDsPointText;
     roundParams->mUnk_04 = tricks->mTricks[0];
     roundParams->mUnk_08 = tricks->mTricks[0];

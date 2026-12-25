@@ -80,7 +80,7 @@ void EnterTdogState(struct ItemObject *object) {
         case 2:
             tdog = object->mWork;
             for (node = 0; node < 7; node++) {
-                tdog->mStarted[node] = 0;
+                tdog->mStarted[node] = FALSE;
             }
             ShowItem(object);
             return;

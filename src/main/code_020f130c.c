@@ -24,7 +24,7 @@ void PrintTextBoxAt(s32 layer, struct LabelLayout *labelLayout, s32 boxKey, s32 
     alignY.mLineAlign = label->mLineAlignY;
     SetObjTextBoxPalette(layer, FindObjTextBox(layer, boxKey), label->mPalette);
     PrintObjTextBox(layer, box, boxKey, alignX, alignY, label->mCharSpacing, label->mLineSpacing, text, label->mColor,
-                    -1, -1, 0);
+                    -1, -1, NULL);
 }
 
 void PrintTextBoxFixedPitchAt(s32 layer, struct LabelLayout *labelLayout, s32 boxKey, s32 labelIndex, s32 pitch,
@@ -44,7 +44,7 @@ void PrintTextBoxFixedPitchAt(s32 layer, struct LabelLayout *labelLayout, s32 bo
     alignY.mLineAlign = label->mLineAlignY;
     SetObjTextBoxPalette(layer, FindObjTextBox(layer, boxKey), label->mPalette);
     PrintObjTextBox(layer, box, boxKey, alignX, alignY, label->mCharSpacing, label->mLineSpacing, text, label->mColor,
-                    -1, pitch, 0);
+                    -1, pitch, NULL);
 }
 
 void PrintBgTextBox(s32 layer, struct LabelLayout *labelLayout, s32 boxIndex, s32 labelIndex, void *text) {
@@ -93,5 +93,5 @@ void PrintBgTextBox(s32 layer, struct LabelLayout *labelLayout, s32 boxIndex, s3
     }
     DrawTaggedTextProportional(drawState, font, canvas, alignX, alignY, spaceX, spaceY, text, labelFlags,
                                GetScriptTagTextWrapper);
-    parts->mBgUploadPending = 1;
+    parts->mBgUploadPending = TRUE;
 }

@@ -96,7 +96,7 @@ void InitDogInfoScene(struct DogInfoScene *scene) {
                              GetMessageTextById(gMessageFiles->mMessages[2], 0xf46, 0));
                 break;
             case 7:
-                if (IsOwnDog(record) != 0) {
+                if (IsOwnDog(record)) {
                     struct OwnerProfile profile;
 
                     CopyOwnerProfile(&profile);
@@ -229,12 +229,12 @@ void InitDogInfoScene(struct DogInfoScene *scene) {
         }
     }
     gConsole->mTextBoxPool.mUnk_7350 = 3;
-    gConsole->mTextBoxPool.mUnk_7354 = 0;
+    gConsole->mTextBoxPool.mUnk_7354 = FALSE;
     LoadConsoleSubBg(0x40, "/fs_dogInfo_bg.NCLR", "/fs_dogInfo_bg.NCGR", "", "/fs_dogInfo_bg.NSCR");
     if (GetDogSex(dog) == 0) {
-        SetCellVisible(2, 2, 0);
+        SetCellVisible(2, 2, FALSE);
     } else {
-        SetCellVisible(2, 3, 0);
+        SetCellVisible(2, 3, FALSE);
     }
-    SetKeepTouchEnabled(0);
+    SetKeepTouchEnabled(FALSE);
 }

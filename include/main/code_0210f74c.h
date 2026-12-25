@@ -19,7 +19,7 @@ struct CarWork {
     /* 20 */ s32 mTurnRate;
     /* 24 */ s32 mSpinTurn;
     /* 28 */ Vec3 mHitFrontAxis;
-    /* 34 */ s32 mIsSkidding;
+    /* 34 */ BOOL mIsSkidding;
     /* 38 */ s32 mSoundIndex;
 };
 

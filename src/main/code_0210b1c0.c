@@ -30,12 +30,12 @@ void InitCountText(struct CountText *text) {
     cellLayout = FindConsoleFile(0, "/count_txt.bncl");
     objData = FindConsoleFile(0, "/count_txt.nce.bncd");
     palette = FindConsoleFile(0, "/count_txt.NCLR");
-    SetLayerRects(0, 0);
+    SetLayerRects(0, NULL);
     SetLayerCellLayout(0, cellLayout);
     SetLayerNceData(0, objData);
     SetLayerPalette(0, palette);
-    SetCellVisible(0, 1, 1);
-    SetCellVisible(0, 0, 0);
+    SetCellVisible(0, 1, TRUE);
+    SetCellVisible(0, 0, FALSE);
     ClearAllCellOffsets();
     SetCellOffset(0, 1, -0x100, 0);
 }
@@ -55,7 +55,7 @@ void AdvanceCountTextOpen(struct CountText *text) {
     text->mOpenFrames++;
     frames = text->mOpenFrames;
     if (frames > 0xa) {
-        gPanel->mOpenDone = 1;
+        gPanel->mOpenDone = TRUE;
         return;
     }
     offset = -(0xa - frames << 8);
@@ -63,9 +63,9 @@ void AdvanceCountTextOpen(struct CountText *text) {
 }
 
 void SetupCountTextClose(void) {
-    SetCellVisible(0, 1, 0);
+    SetCellVisible(0, 1, FALSE);
 }
 
 void AdvanceCountTextClose(void) {
-    gPanel->mCloseDone = 1;
+    gPanel->mCloseDone = TRUE;
 }

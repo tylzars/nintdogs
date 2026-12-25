@@ -22,8 +22,8 @@ void InitLiveTestScene(struct LiveTestScene *liveTest) {
     SetLayerNceData(2, cells);
     SetLayerPalette(2, palette);
     ClearAllCellOffsets();
-    SetCellVisible(2, 3, 1);
-    SetCellVisible(2, 4, 1);
+    SetCellVisible(2, 3, TRUE);
+    SetCellVisible(2, 4, TRUE);
     SetCellOffset(2, 3, 0, 0);
     SetCellOffset(2, 4, 0, 0);
     ResetTextBoxes();
@@ -31,7 +31,7 @@ void InitLiveTestScene(struct LiveTestScene *liveTest) {
     FindOrCreateObjTextBox(0, nceData, GetLayerCellLayout(2), 4, 0);
     ClearScriptText();
     gConsole->mTextBoxPool.mUnk_7350 = 1;
-    gConsole->mTextBoxPool.mUnk_7354 = 1;
+    gConsole->mTextBoxPool.mUnk_7354 = TRUE;
     LoadConsoleSubBg(9, "/script.NCLR", "/bg_script.NCGR", "", "/bg_script.NSCR");
     ShowScriptTalkKindCell(1);
     SetConsoleMessageFile(2, 2, 5);

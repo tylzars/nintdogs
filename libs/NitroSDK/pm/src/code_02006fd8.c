@@ -61,7 +61,7 @@ void SetCircleWipeWindowLine(struct CircleWipeState *wipe, s32 line) {
 void InitCircleWipe(struct CircleWipeState *wipe, s32 useWindows) {
     s32 index;
 
-    wipe->mUnk_00 = 0;
+    wipe->mUnk_00 = FALSE;
     wipe->mUnk_02 = 0;
     wipe->mState = 0;
     wipe->mWipeFrames = 0;
@@ -207,7 +207,7 @@ static inline void SetSubWin1Planes_inline(s32 planes, s32 effect) {
 void StartGrowingCircleWipe(struct CircleWipeState *wipe, s32 centerX, s32 centerY, s32 frameCount) {
     s32 index;
 
-    wipe->mUnk_00 = 1;
+    wipe->mUnk_00 = TRUE;
     wipe->mState = 1;
     wipe->mWipeFrames = 0;
     wipe->mWipeFrameCount = frameCount;
@@ -241,7 +241,7 @@ void StartGrowingCircleWipe(struct CircleWipeState *wipe, s32 centerX, s32 cente
 void StartShrinkingCircleWipe(struct CircleWipeState *wipe, s32 centerX, s32 centerY, s32 frameCount) {
     s32 index;
 
-    wipe->mUnk_00 = 1;
+    wipe->mUnk_00 = TRUE;
     wipe->mState = 1;
     index = 0;
     wipe->mWipeFrames = index;

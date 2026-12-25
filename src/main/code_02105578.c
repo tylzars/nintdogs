@@ -47,13 +47,13 @@ void UpdateHomeSceneLeave(struct HomeScene *frames) {
     system = gConsole;
     nextScene = system->mNextScene;
     if (nextScene == 4 || nextScene == 0x26) {
-        system->mLeaveDone = 1;
+        system->mLeaveDone = TRUE;
         return;
     }
     count = frames->mStateFrames;
     if (count < 0x10) {
         frames->mStateFrames = count + 1;
     } else {
-        system->mLeaveDone = 1;
+        system->mLeaveDone = TRUE;
     }
 }

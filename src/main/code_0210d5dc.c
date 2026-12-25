@@ -41,7 +41,7 @@ void UpdateBubbleState(struct ItemObject *item) {
 
 void UpdateBubbleMoveLevel(struct ItemObject *item) {
     item->mStatus.mMoveLevel += 0xc000;
-    UpdateMoveLevel(&item->mStatus.mMoveLevel, &item->mMotion.mVelocity, 0, 0, 0);
+    UpdateMoveLevel(&item->mStatus.mMoveLevel, &item->mMotion.mVelocity, 0, FALSE, 0);
 }
 
 void InitBalloonItem(struct ItemObject *item, s32 *heap) {
@@ -60,7 +60,7 @@ void InitBalloonItem(struct ItemObject *item, s32 *heap) {
         return;
     }
     system = gEffects;
-    particles = system ? system->mManager : 0;
+    particles = system ? system->mManager : NULL;
     work->mParticles = particles;
     work->mFlightFrames = 0;
 }
@@ -90,12 +90,12 @@ void EnterBalloonInView(struct ItemObject *item) {
     item->mModelObject.mMatId = look;
     item->mModelObject.mShpId = look;
     work->mKind = look;
-    work->mShrinking = 0;
+    work->mShrinking = FALSE;
     work->mBurstProgress = 0;
     item->mModelObject.mScale.x = BALLOON_SCALE_MIN;
     item->mModelObject.mScale.y = BALLOON_SCALE_MIN;
     item->mModelObject.mScale.z = BALLOON_SCALE_MIN;
-    work->mBurst = 0;
+    work->mBurst = FALSE;
     GetFieldControl(item->mStatus.mControlIndex);
     eye = &eyeCopy;
     *eye = gFieldControl->mCamera->mCamera.mPos;
@@ -162,7 +162,7 @@ void BurstBalloon(struct ItemObject *item) {
     work = item->mWork;
     ComputeViewPos(GetFieldCamera(), &item->mMotion.mPos, &viewPos);
     PlayItemSoundValueAt(&item->mSound, 6, item->mModelObject.mScale.x, &viewPos);
-    work->mBurst = 1;
+    work->mBurst = TRUE;
     gBalloonBurstScale = item->mModelObject.mScale.x;
     gBalloonBurstPos.mPos = item->mMotion.mPos;
     look = work->mKind;
@@ -305,7 +305,7 @@ void BounceBalloonOffDog(struct ItemObject *item, Vec3 *contact) {
             GetAbsValue_inline(item->mMotion.mVelocity.z);
     scale = item->mModelObject.mScale.x;
     volume = MUL_FIXED12_ROUNDED(speed, scale);
-    if (work->mBurst != 0) {
+    if (work->mBurst) {
         return;
     }
     PlayItemSoundValue(&item->mSound, 2, volume);
@@ -326,7 +326,7 @@ void BounceBalloonOnFloor(struct ItemObject *item, Vec3 *push) {
         return;
     }
     item->mMotion.mVelocity.y = -MUL_FIXED12_ROUNDED(fall, 0x1004);
-    if (work->mBurst != 0) {
+    if (work->mBurst) {
         return;
     }
     velY = item->mMotion.mVelocity.y;

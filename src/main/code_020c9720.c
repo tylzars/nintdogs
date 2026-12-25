@@ -211,7 +211,7 @@ void InitCamera(struct Camera *camera) {
     camera->mNode.mUpdateCallback = (void (*)()) UpdateCamera;
     camera->mNode.mDrawCallback = NULL;
     ClearListLink(&camera->mLink);
-    camera->mDualScreen = 0;
+    camera->mDualScreen = FALSE;
     camera->mScreenHalfBits = 0;
     camera->mUnk_28 = 0;
     camera->mUnk_2a = 0;
@@ -252,12 +252,12 @@ void UpdateCamera(void *node) {
     s32 gap;
 
     camera = node;
-    if (camera->mDualScreen == 1) {
+    if (camera->mDualScreen == TRUE) {
         camera->mAspect = FX_Div((camera->mViewWidth << 0xc) / camera->mViewHeight, gDualScreenGap + 0x2000);
     }
     SetCameraProjection(camera->mFovSin, camera->mFovCos, camera->mAspect, camera->mNear, camera->mFar);
     SetCameraLookAt(&camera->mPos, &camera->mUp, &camera->mTarget);
-    if (camera->mDualScreen != 1) {
+    if (camera->mDualScreen != TRUE) {
         return;
     }
     if (camera->mScreenHalfBits & 1) {

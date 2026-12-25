@@ -20,7 +20,7 @@ u16 *ProcessMessageTag(struct TagResult *result, struct MessageTag *tag, s32 bas
     firstByte = firstArg & 0xff;
     firstValue = firstArg << 0x10 | tag->mFirstArgLow;
     secondValue = tag->mSecondArgHigh << 0x10 | tag->mSecondArgLow;
-    insert = 0;
+    insert = NULL;
     switch (code) {
         case 0:
             result->mKind = 1;
@@ -96,7 +96,7 @@ static inline u16 GetTextUpperCaseChar(u16 code) {
 
 // Height of the text with its tag strings put in.
 s32 GetTaggedTextHeightEx(struct Font *font, u16 *text, s32 lineSpacing, u16 *(*getTagText)(s32, s32),
-                          s32 skipBlankLines) {
+                          BOOL skipBlankLines) {
     s32 height;
     u16 code;
     s32 advance;
@@ -122,7 +122,7 @@ s32 GetTaggedTextHeightEx(struct Font *font, u16 *text, s32 lineSpacing, u16 *(*
         stack.mStrings[i] = NULL;
     }
     stack.mStrings[stack.mDepth] = text;
-    while (running != 0) {
+    while (running) {
         depth = stack.mDepth;
         prevCode = code;
         cursor = stack.mStrings[depth];
@@ -132,7 +132,7 @@ s32 GetTaggedTextHeightEx(struct Font *font, u16 *text, s32 lineSpacing, u16 *(*
             case 0xd:
                 break;
             case MESSAGE_CHAR_NEWLINE:
-                if (skipBlankLines != 0) {
+                if (skipBlankLines) {
                     if (prevCode != MESSAGE_CHAR_NEWLINE) {
                         height += lineSpacing + font->mCellHeight;
                     }
@@ -164,7 +164,7 @@ s32 GetTaggedTextHeightEx(struct Font *font, u16 *text, s32 lineSpacing, u16 *(*
                         capitalize = TRUE;
                         break;
                     default:
-                        if (tagGroup == 3 && getTagText != 0 && (insert = getTagText(tagCode, tagArg)) != 0) {
+                        if (tagGroup == 3 && getTagText != NULL && (insert = getTagText(tagCode, tagArg)) != NULL) {
                             stack.mStrings[depth] = (u16 *) (advance + (u32) cursor);
                             advance = 0;
                             stack.mDepth++;
@@ -174,7 +174,7 @@ s32 GetTaggedTextHeightEx(struct Font *font, u16 *text, s32 lineSpacing, u16 *(*
                 }
                 break;
             default:
-                if (capitalize != 0) {
+                if (capitalize) {
                     code = GetTextUpperCaseChar(code);
                     capitalize = FALSE;
                 }
@@ -221,7 +221,7 @@ u16 *FindNextLineAndWidth(struct Font *font, u16 *text, s32 *outWidth, s32 charS
     }
     stack.mStrings[stack.mDepth] = text;
     fixedAdvance = fixedWidth + charSpacing;
-    while (running != 0) {
+    while (running) {
         depth = stack.mDepth;
         advance = 2;
         cursor = stack.mStrings[depth];
@@ -277,7 +277,7 @@ u16 *FindNextLineAndWidth(struct Font *font, u16 *text, s32 *outWidth, s32 charS
                 }
                 break;
             default:
-                if (capitalize != 0) {
+                if (capitalize) {
                     code = GetTextUpperCaseChar(code);
                     capitalize = FALSE;
                 }
@@ -390,7 +390,7 @@ u16 *DrawTaggedText(struct TagResult *result, struct Font *font, struct TextCanv
     width = 0;
     textWidth = width;
     height = 0;
-    while (measureText != 0) {
+    while (measureText != NULL) {
         measureText = FindNextLineAndWidth(font, measureText, &textWidth, charSpacing, getTagText, height);
         if (width < textWidth) {
             width = textWidth;
@@ -406,7 +406,7 @@ u16 *DrawTaggedText(struct TagResult *result, struct Font *font, struct TextCanv
     drawX -= GetAlignOffset(alignX, lineWidth);
     fixedAdvance = fixedWidth + charSpacing;
     stack.mStrings[stack.mDepth] = text;
-    while (running != 0) {
+    while (running) {
         advance = 2;
         moveCursor = TRUE;
         depth = stack.mDepth;
@@ -451,7 +451,7 @@ u16 *DrawTaggedText(struct TagResult *result, struct Font *font, struct TextCanv
                 drawX = fixedWidth != 0 ? drawX + fixedAdvance : drawX + (charSpacing + GetCharWidth(font, code));
                 break;
         }
-        if (moveCursor != 0) {
+        if (moveCursor) {
             stack.mStrings[stack.mDepth] = (u16 *) (advance + (u32) stack.mStrings[stack.mDepth]);
             if (result->mKind == 1 && stack.mDepth == 0) {
                 rest = stack.mStrings[stack.mDepth];

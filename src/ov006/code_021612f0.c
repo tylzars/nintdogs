@@ -113,8 +113,8 @@ void InitAgilitySeesaw(struct AgilityObstacle *obstacle, s32 *heap, struct MapTo
     seesaw->mPivotPos.y = pivotY;
     seesaw->mPivotPos.z = tiltYOrPosZ;
     seesaw->mDogFrames = 0;
-    seesaw->mAtMaxTilt = 1;
-    seesaw->mAtMinTilt = 0;
+    seesaw->mAtMaxTilt = TRUE;
+    seesaw->mAtMinTilt = FALSE;
     seesaw->mIndex = index;
 }
 
@@ -218,33 +218,33 @@ void UpdateAgilitySeesaw(struct AgilityObstacle *obstacle) {
     axisZ.y = newTilt;
     if (endHeight > 0x3000) {
         axisZ.y = seesaw->mTiltMax;
-        if (seesaw->mAtMaxTilt == 0) {
+        if (!seesaw->mAtMaxTilt) {
             PlayAreaLevelSound(0x10, soundSpeed);
         }
-        seesaw->mAtMaxTilt = 1;
+        seesaw->mAtMaxTilt = TRUE;
         if (seesaw->mTiltPerFrame > 0) {
             seesaw->mTiltPerFrame = 0;
         }
     } else {
-        if (seesaw->mAtMaxTilt != 0) {
+        if (seesaw->mAtMaxTilt) {
             PlayAreaSound(0x11);
         }
-        seesaw->mAtMaxTilt = 0;
+        seesaw->mAtMaxTilt = FALSE;
     }
     if (endHeight < -0x3000) {
         axisZ.y = -seesaw->mTiltMax;
-        if (seesaw->mAtMinTilt == 0) {
+        if (!seesaw->mAtMinTilt) {
             PlayAreaLevelSound(0x10, soundSpeed);
         }
-        seesaw->mAtMinTilt = 1;
+        seesaw->mAtMinTilt = TRUE;
         if (seesaw->mTiltPerFrame < 0) {
             seesaw->mTiltPerFrame = 0;
         }
     } else {
-        if (seesaw->mAtMinTilt != 0) {
+        if (seesaw->mAtMinTilt) {
             PlayAreaSound(0x11);
         }
-        seesaw->mAtMinTilt = 0;
+        seesaw->mAtMinTilt = FALSE;
     }
     tiltY = axisZ.y;
     flatScale = FX_Sqrt(FX_Div(0x1000 - MUL_FIXED12_ROUNDED(tiltY, tiltY), oldFlatSquared));

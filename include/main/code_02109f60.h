@@ -4,7 +4,7 @@
 
 struct DigitalClock {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mPrevPowCntBit15Clear;
+    /* 04 */ BOOL mPrevPowCntBit15Clear;
     /* 08 */ struct NumberDisplay mMonthNumber;
     /* 30 */ struct NumberDisplay mDayNumber;
     /* 58 */ struct NumberDisplay mHourNumber;

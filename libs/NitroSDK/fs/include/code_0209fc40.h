@@ -25,7 +25,7 @@ struct ScrollList {
     /* 58 */ s32 mStepFrames;
     /* 5c */ s32 mShiftY;
     /* 60 */ s32 mRepeatCount;
-    /* 64 */ s32 mIsButtonHeld;
+    /* 64 */ BOOL mIsButtonHeld;
 };
 
 void UpdateScrollListSettle(struct ScrollList *list);

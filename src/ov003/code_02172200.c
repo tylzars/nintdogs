@@ -45,7 +45,7 @@ BOOL UpdateDogLessonPose(struct DogObject *dog, s32 learnedState, s32 anim, s32 
         }
         if (dog->mStateValue == 0) {
             if (PickRandomBelow_inline(5) == 0) {
-                PassTrickLesson(dog, 0);
+                PassTrickLesson(dog, FALSE);
             }
             if (dog->mAction == 8) {
                 SetDogState(dog, learnedState);
@@ -140,63 +140,63 @@ BOOL UpdateDogPoseAnim(struct DogObject *dog, s32 layer, s32 enterAnimA, s32 ent
 }
 
 void UpdateDogState16(struct DogObject *dog) {
-    if (UpdateDogLearnedPose_inline(dog, 0) == 0) {
+    if (!UpdateDogLearnedPose_inline(dog, 0)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
 }
 
 void UpdateDogState17(struct DogObject *dog) {
-    if (UpdateDogLearnedPose_inline(dog, 1) == 0) {
+    if (!UpdateDogLearnedPose_inline(dog, 1)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
 }
 
 void UpdateDogState18(struct DogObject *dog) {
-    if (UpdateDogLearnedPose_inline(dog, 2) == 0) {
+    if (!UpdateDogLearnedPose_inline(dog, 2)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
 }
 
 void UpdateDogState19(struct DogObject *dog) {
-    if (UpdateDogLearnedPose_inline(dog, 3) == 0) {
+    if (!UpdateDogLearnedPose_inline(dog, 3)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
 }
 
 void UpdateDogState20(struct DogObject *dog) {
-    if (UpdateDogLearnedPose_inline(dog, 4) == 0) {
+    if (!UpdateDogLearnedPose_inline(dog, 4)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
 }
 
 void UpdateDogState21(struct DogObject *dog) {
-    if (UpdateDogLearnedPose_inline(dog, 5) == 0) {
+    if (!UpdateDogLearnedPose_inline(dog, 5)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
 }
 
 void UpdateDogState22(struct DogObject *dog) {
-    if (UpdateDogLearnedPose_inline(dog, 6) == 0) {
+    if (!UpdateDogLearnedPose_inline(dog, 6)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
 }
 
 void UpdateDogState23(struct DogObject *dog) {
-    if (UpdateDogLearnedPose_inline(dog, 7) == 0) {
+    if (!UpdateDogLearnedPose_inline(dog, 7)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
 }
 
 void UpdateDogState24(struct DogObject *dog) {
-    if (UpdateDogLearnedPose_inline(dog, 8) == 0) {
+    if (!UpdateDogLearnedPose_inline(dog, 8)) {
         return;
     }
     RequestDogCameraView2_inline(dog);

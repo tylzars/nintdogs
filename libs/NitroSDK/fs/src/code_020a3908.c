@@ -91,7 +91,7 @@ void InitTrickListScene(struct TrickListScene *scene) {
     LoadConsoleSubBg(0x42, "/fs_trickList_bg.NCLR", "/fs_trickList_bg.NCGR", "/fs_trickList_mask_bg.NSCR",
                      "/fs_trickList_scroll_bg.NSCR");
     gConsole->mTextBoxPool.mUnk_7350 = 4;
-    gConsole->mTextBoxPool.mUnk_7354 = 0;
+    gConsole->mTextBoxPool.mUnk_7354 = FALSE;
     SetLayerCellPriorities(1, 1);
     SetLayerCellPriorities(0, 1);
     SetLayerCellPriorities(3, 1);
@@ -132,7 +132,7 @@ void InitTrickListScene(struct TrickListScene *scene) {
     }
     if (IsGuestDog((s16) params[0]) != 0) {
         for (hiddenCell = 0; hiddenCell < 6; hiddenCell++) {
-            SetCellVisible(2, (u16) (hiddenCell + 9), 0);
+            SetCellVisible(2, (u16) (hiddenCell + 9), FALSE);
         }
         scene->mState = TRICK_LIST_STATE_VIEW_ONLY;
         messageArg = 1;
@@ -140,7 +140,7 @@ void InitTrickListScene(struct TrickListScene *scene) {
         messageArg = NULL;
         scene->mState = messageArg;
     }
-    OpenMessageWindow(2, 0xf6f, messageArg, GetTrickListTagText, 1);
+    OpenMessageWindow(2, 0xf6f, messageArg, GetTrickListTagText, TRUE);
     SetKeepTouchEnabled(FALSE);
 }
 
@@ -180,14 +180,14 @@ void UpdateTrickListSceneMain(struct TrickListScene *scene) {
     switch (state) {
         case TRICK_LIST_STATE_MAIN:
             UpdateScrollList(&scene->mScrollList);
-            if (gMessageWindow->mIsClosed != 0) {
-                OpenMessageWindow(2, 0xf6f, NULL, GetTrickListTagText, 1);
+            if (gMessageWindow->mIsClosed) {
+                OpenMessageWindow(2, 0xf6f, NULL, GetTrickListTagText, TRUE);
             }
             if (gConsole->mKeepPress == 1) {
                 scene->mState = TRICK_LIST_STATE_BACK;
                 return;
             }
-            if (gConsole->mSubTouchEnabled == 0) {
+            if (!gConsole->mSubTouchEnabled) {
                 return;
             }
             rect = FindRectAtPoint(2, gTouchState.mX, gTouchState.mY);
@@ -265,7 +265,7 @@ void UpdateTrickListSceneMain(struct TrickListScene *scene) {
             }
             break;
         case TRICK_LIST_STATE_FORGET:
-            if (gMessageWindow->mIsClosed == 0) {
+            if (!gMessageWindow->mIsClosed) {
                 return;
             }
             SetKeepTouchEnabled(TRUE);
@@ -318,7 +318,7 @@ void SetupTrickListSceneLeave(void) {
 
 void UpdateTrickListSceneLeave(void) {
     if (IsSubBrightnessFadeFaded()) {
-        gConsole->mLeaveDone = 1;
+        gConsole->mLeaveDone = TRUE;
     }
 }
 

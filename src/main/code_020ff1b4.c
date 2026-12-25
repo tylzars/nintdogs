@@ -109,7 +109,7 @@ struct ObjRecord *QueueCellImageUpload(s32 screen, s32 cell, s32 cellPalette, NN
     slot = screenWork->mIcons;
     for (count = 0; count < 0x12; count++) {
         freeSlot = slot;
-        if (slot->mTransferPending == 0) {
+        if (!slot->mTransferPending) {
             break;
         }
         slot++;
@@ -117,7 +117,7 @@ struct ObjRecord *QueueCellImageUpload(s32 screen, s32 cell, s32 cellPalette, NN
     source = &((struct CellLayout *) layout)->mCells[sourceIndex];
     gLastLayoutCell = source;
     image = source->mImage;
-    freeSlot->mTransferPending = 1;
+    freeSlot->mTransferPending = TRUE;
     objData = GetLayoutObjData(nceData);
     record = GetLayoutEntryFirstRecord(nceData, image);
     freeSlot->mChars = objData + (record->mCharIndex << 7);
@@ -241,7 +241,7 @@ s32 RecordConsoleHeapState(void) {
     }
     NNS_FndRecordStateForFrmHeap(archives->mHeap, 0x434e535f);
     current = gConsoleArchives;
-    current->mHeapStateRecorded = 1;
+    current->mHeapStateRecorded = TRUE;
     return (s32) current;
 }
 
@@ -257,7 +257,7 @@ void ReleaseConsoleArchives(void) {
     }
     slot = &archives->mArchives;
     for (index = 0; index < 0xa; index++) {
-        if (slot->mMountName != 0) {
+        if (slot->mMountName != NULL) {
             ArchiveUnload(slot->mArchive);
             zero = 0;
             MIi_CpuClear16(zero, slot, 0x10);
@@ -265,7 +265,7 @@ void ReleaseConsoleArchives(void) {
         slot++;
     }
     NNS_FndFreeByStateToFrmHeap(gConsoleArchives->mHeap, 0x434e535f);
-    gConsoleArchives->mHeapStateRecorded = 0;
+    gConsoleArchives->mHeapStateRecorded = FALSE;
 }
 
 void Build2DArchivePath(char *path, s32 size, char *name) {

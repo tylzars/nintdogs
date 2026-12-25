@@ -13,7 +13,7 @@ static inline u16 ScaleRandomTick(u32 seed, s32 range) {
 }
 
 // Picks an item at random, weighted by the tier of each table entry.
-const struct ItemPickEntry *PickRandomItem(s32 statValue, s32 useFirstColumns, s32 source) {
+const struct ItemPickEntry *PickRandomItem(s32 statValue, BOOL useFirstColumns, s32 source) {
     s32 tick;
     s32 weightSum;
     u16 roll;
@@ -24,7 +24,7 @@ const struct ItemPickEntry *PickRandomItem(s32 statValue, s32 useFirstColumns, s
 
     tick = OS_GetTick();
     weightSum = 0;
-    if (useFirstColumns != 0) {
+    if (useFirstColumns) {
         if (statValue < 0x12c) {
             column = 0;
         }

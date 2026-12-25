@@ -85,7 +85,7 @@ void *GetCompeScoreText(s32 place) {
                     points = 0;
                 }
             } else {
-                if (gFieldWork->mCompeArgs->mTiedForFirst != 0 && place == 1) {
+                if (gFieldWork->mCompeArgs->mTiedForFirst && place == 1) {
                     discSameIndex = 1;
                 } else {
                     discSameIndex = 0;
@@ -103,7 +103,7 @@ void *GetCompeScoreText(s32 place) {
                     score = 0;
                 }
             } else {
-                if (gFieldWork->mCompeArgs->mTiedForFirst != 0 && place == 1) {
+                if (gFieldWork->mCompeArgs->mTiedForFirst && place == 1) {
                     agilitySameIndex = 1;
                 } else {
                     agilitySameIndex = 0;
@@ -128,7 +128,7 @@ void *GetCompeScoreText(s32 place) {
                     showPoints = 0;
                 }
             } else {
-                if (gFieldWork->mCompeArgs->mTiedForFirst != 0 && place == 1) {
+                if (gFieldWork->mCompeArgs->mTiedForFirst && place == 1) {
                     showSameIndex = 1;
                 } else {
                     showSameIndex = 0;
@@ -246,7 +246,7 @@ void *GetCompeWinStreakText(s32 unused) {
 
 void *GetScriptTagText(s32 tag, s32 entry) {
     void *text;
-    s32 isAlternate;
+    BOOL isAlternate;
     s32 value;
     s16 hundredths;
     s32 messageId;
@@ -258,10 +258,10 @@ void *GetScriptTagText(s32 tag, s32 entry) {
             if (entry == 0) {
                 return GetOwnerName();
             }
-            if (gFieldWork->mCompeArgs->mTiedForFirst != 0 && entry == 1) {
-                isAlternate = 1;
+            if (gFieldWork->mCompeArgs->mTiedForFirst && entry == 1) {
+                isAlternate = TRUE;
             } else {
-                isAlternate = 0;
+                isAlternate = FALSE;
             }
             return GetMessageTextById(
                 gMessageFiles->mMessages[13],
@@ -271,10 +271,10 @@ void *GetScriptTagText(s32 tag, s32 entry) {
             if (entry == 0) {
                 return GetDogName(gFieldSetup->mDogIndex);
             }
-            if (gFieldWork->mCompeArgs->mTiedForFirst != 0 && entry == 1) {
-                isAlternate = 1;
+            if (gFieldWork->mCompeArgs->mTiedForFirst && entry == 1) {
+                isAlternate = TRUE;
             } else {
-                isAlternate = 0;
+                isAlternate = FALSE;
             }
             return GetMessageTextById(
                 gMessageFiles->mMessages[13],
@@ -284,10 +284,10 @@ void *GetScriptTagText(s32 tag, s32 entry) {
             if (entry == 0) {
                 return GetBreedName(GetDogBreedBySlot(gFieldSetup->mDogIndex));
             }
-            if (gFieldWork->mCompeArgs->mTiedForFirst != 0 && entry == 1) {
-                isAlternate = 1;
+            if (gFieldWork->mCompeArgs->mTiedForFirst && entry == 1) {
+                isAlternate = TRUE;
             } else {
-                isAlternate = 0;
+                isAlternate = FALSE;
             }
             return GetBreedName(gNpcDogs[FindCompeEntrant(entry, isAlternate)->mNpcDogIndex].mBreed);
         case 0x30005:
@@ -326,10 +326,10 @@ void *GetScriptTagText(s32 tag, s32 entry) {
                 hundredths = (s16) value * 0x64 / 0x3c;
                 FormatDecimalWithPoint(hundredths, gScriptTimeText, 2);
             } else {
-                if (gFieldWork->mCompeArgs->mTiedForFirst != 0 && entry == 1) {
-                    isAlternate = 1;
+                if (gFieldWork->mCompeArgs->mTiedForFirst && entry == 1) {
+                    isAlternate = TRUE;
                 } else {
-                    isAlternate = 0;
+                    isAlternate = FALSE;
                 }
                 FormatDecimalWithPoint(FindCompeEntrant(entry, isAlternate)->mTime * 0x64 / 0x3c, gScriptTimeText, 2);
             }

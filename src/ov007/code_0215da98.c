@@ -228,7 +228,7 @@ s32 UpdateRelayView(void) {
     statusView = gRelayView;
     sprite.mOffsetX = statusView->mStatusPosX;
     sprite.mOffsetY = statusView->mStatusPosY;
-    if (ReturnFalseSaveData() == 0) {
+    if (!ReturnFalseSaveData()) {
         offView = gRelayView;
         return DrawLayoutCell(offView->mCells, offView->mCellLayout, GetRelayOam(), &sprite, 0, 0x1f);
     }

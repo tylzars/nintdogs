@@ -28,10 +28,10 @@ struct TuneRecorder {
     /* 84 */ s32 mGapFrames;
     /* 88 */ s16 mNoteCount;
     /* 8a */ s16 mShortGapCount;
-    /* 8c */ s32 mIsRecording;
+    /* 8c */ BOOL mIsRecording;
     /* 90 */ s32 mPendingFrames;
-    /* 94 */ s32 mIsTunePending;
-    /* 98 */ s32 mIsUnrecognizedTune;
+    /* 94 */ BOOL mIsTunePending;
+    /* 98 */ BOOL mIsUnrecognizedTune;
 };
 
 extern char *gMusicBoxNames[];

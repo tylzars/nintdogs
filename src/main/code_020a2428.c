@@ -78,7 +78,7 @@ void InitHotelSelectScene(struct HotelSelectScene *scene) {
     LoadConsoleSubBg(0x2e, "/ht_dogHotelSelect_bg_00.NCLR", "/ht_dogHotelSelect_bg_00.NCGR", "",
                      "/ht_dogHotelSelect_bg_00.NSCR");
     gConsole->mTextBoxPool.mUnk_7350 = 5;
-    gConsole->mTextBoxPool.mUnk_7354 = 1;
+    gConsole->mTextBoxPool.mUnk_7354 = TRUE;
     scene->mHomeDogCount = CountDogs();
     scene->mHotelDogCount = CountHotelDogs();
     scene->mHotelDogIndex = -1;
@@ -275,13 +275,13 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
             if (messageState != 1 && messageState != 8) {
                 isMessageBusy = FALSE;
             }
-            if (isMessageBusy != 0) {
+            if (isMessageBusy) {
                 SetKeepTouchEnabled(FALSE);
                 return;
             }
             SetKeepTouchEnabled(TRUE);
-            if (gMessageWindow->mIsClosed != 0) {
-                OpenMessageWindow(8, scene->mMessageId, NULL, NULL, 1);
+            if (gMessageWindow->mIsClosed) {
+                OpenMessageWindow(8, scene->mMessageId, NULL, NULL, TRUE);
                 return;
             }
             console = gConsole;
@@ -292,7 +292,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                 scene->mState = HOTEL_SELECT_STATE_BACK;
                 return;
             }
-            if (console->mSubTouchEnabled == 0) {
+            if (!console->mSubTouchEnabled) {
                 return;
             }
             rect = FindRectAtPoint(2, gTouchState.mX, gTouchState.mY);
@@ -304,7 +304,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                 default:
                     return;
                 case PICK_SOURCE_HOME:
-                    if (TryPickHomeDog(scene, rect) == 0) {
+                    if (!TryPickHomeDog(scene, rect)) {
                         return;
                     }
                     SetKeepTouchEnabled(FALSE);
@@ -314,7 +314,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                     scene->mState = HOTEL_SELECT_STATE_FLASH;
                     return;
                 case PICK_SOURCE_HOTEL:
-                    if (TryPickHotelDog(scene, rect) == 0) {
+                    if (!TryPickHotelDog(scene, rect)) {
                         return;
                     }
                     SetKeepTouchEnabled(FALSE);
@@ -324,7 +324,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                     scene->mState = HOTEL_SELECT_STATE_FLASH;
                     return;
                 case PICK_SOURCE_BOTH:
-                    if (TryPickHomeDog(scene, rect) == 0 && TryPickHotelDog(scene, rect) == 0) {
+                    if (!TryPickHomeDog(scene, rect) && !TryPickHotelDog(scene, rect)) {
                         return;
                     }
                     SetKeepTouchEnabled(FALSE);
@@ -369,7 +369,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                 }
                 SetCellPalette(2, pickedCell, 0);
             }
-            if (gMessageWindow->mIsClosed == 0) {
+            if (!gMessageWindow->mIsClosed) {
                 return;
             }
             scene->mStateFrames = 0;
@@ -378,7 +378,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                 default:
                     return;
                 case PICK_SOURCE_HOME:
-                    if (IsDogSettledIn(GetNthHomeDog(scene->mHomeDogIndex)) != 0) {
+                    if (IsDogSettledIn(GetNthHomeDog(scene->mHomeDogIndex))) {
                         askAction = *action;
                         if (askAction != HOTEL_ACTION_SWAP && askAction != HOTEL_ACTION_BOARD) {
                             if (askAction == HOTEL_ACTION_ERASE) {
@@ -405,7 +405,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                     if (scene->mHomeDogCount == 1 && scene->mHomeDogIndex == 0) {
                         scene->mState = HOTEL_SELECT_STATE_REFUSED;
                         messageId = 0x2522;
-                    } else if (scene->mHomeDogIndex >= 0 && IsDogSettledIn(homeDog) == 0) {
+                    } else if (scene->mHomeDogIndex >= 0 && !IsDogSettledIn(homeDog)) {
                         scene->mState = HOTEL_SELECT_STATE_REFUSED;
                         messageId = 0x2524;
                     } else {
@@ -488,7 +488,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
             }
             break;
         case HOTEL_SELECT_STATE_REFUSED:
-            if (gMessageWindow->mIsClosed == 0) {
+            if (!gMessageWindow->mIsClosed) {
                 return;
             }
             scene->mHotelDogIndex = -1;
@@ -502,7 +502,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
             RequestDogHotelTopScene();
             return;
         case HOTEL_SELECT_STATE_SHOW_HOTEL:
-            if (gMessageWindow->mIsClosed == 0) {
+            if (!gMessageWindow->mIsClosed) {
                 return;
             }
             scene->mState = HOTEL_SELECT_STATE_MAIN;
@@ -549,7 +549,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
             StopCommonSound(0x43, 0x1e);
             return;
         case HOTEL_SELECT_STATE_DONE_MESSAGE:
-            if (gMessageWindow->mIsClosed == 0) {
+            if (!gMessageWindow->mIsClosed) {
                 return;
             }
             scene->mState = -1;
@@ -614,7 +614,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
             scene->mState = HOTEL_SELECT_STATE_SAVE_WAIT;
             return;
         case HOTEL_SELECT_STATE_SHOW_DOG:
-            if (IsMainBrightnessFadeFaded() == 0) {
+            if (!IsMainBrightnessFadeFaded()) {
                 return;
             }
             LoadConsoleMainBg(0x37, "/ht_shopUp_bokasi_bg_04.NCLR", "/ht_shopUp_bokasi_bg_04.NCGR",
@@ -643,12 +643,12 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
             scene->mState = HOTEL_SELECT_STATE_SHOW_DOG_WAIT;
             return;
         case HOTEL_SELECT_STATE_SHOW_DOG_WAIT:
-            if (IsMainBrightnessFadeClear() != 0) {
+            if (IsMainBrightnessFadeClear()) {
                 scene->mState = HOTEL_SELECT_STATE_CONFIRM;
             }
             return;
         case HOTEL_SELECT_STATE_HIDE_DOG:
-            if (IsMainBrightnessFadeFaded() == 0) {
+            if (!IsMainBrightnessFadeFaded()) {
                 return;
             }
             LoadConsoleMainBg(0x36, "/ht_shopUp_bg_04.NCLR", "/ht_shopUp_bg_04.NCGR", "/ht_shopUp_bg_04.NSCR",
@@ -658,10 +658,10 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
             scene->mState = HOTEL_SELECT_STATE_HIDE_DOG_WAIT;
             return;
         case HOTEL_SELECT_STATE_HIDE_DOG_WAIT:
-            if (IsMainBrightnessFadeClear() == 0) {
+            if (!IsMainBrightnessFadeClear()) {
                 return;
             }
-            if (scene->mShowHotelPending != 0) {
+            if (scene->mShowHotelPending) {
                 scene->mState = HOTEL_SELECT_STATE_SHOW_HOTEL;
                 scene->mShowHotelPending = FALSE;
             } else {

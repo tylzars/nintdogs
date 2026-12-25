@@ -5,26 +5,26 @@
 #include "main/code_020ee564.h"
 #include "main/code_0212101c.h"
 
-static inline s32 IsOptionBirthArrowHeld(struct OptionBirthScene *scene, s32 rectId) {
+static inline BOOL IsOptionBirthArrowHeld(struct OptionBirthScene *scene, s32 rectId) {
     switch (rectId) {
         case 0:
-            if (scene->mArrowPressed[0][0] != 0) {
-                return 1;
+            if (scene->mArrowPressed[0][0]) {
+                return TRUE;
             }
         case 1:
-            if (scene->mArrowPressed[1][0] != 0) {
-                return 1;
+            if (scene->mArrowPressed[1][0]) {
+                return TRUE;
             }
         case 2:
-            if (scene->mArrowPressed[0][1] != 0) {
-                return 1;
+            if (scene->mArrowPressed[0][1]) {
+                return TRUE;
             }
         case 3:
-            if (scene->mArrowPressed[1][1] != 0) {
-                return 1;
+            if (scene->mArrowPressed[1][1]) {
+                return TRUE;
             }
     }
-    return 0;
+    return FALSE;
 }
 
 static inline void ClearOptionBirthArrowPresses(struct OptionBirthScene *scene) {
@@ -33,22 +33,22 @@ static inline void ClearOptionBirthArrowPresses(struct OptionBirthScene *scene) 
 
     for (field = 0; field < 2; field++) {
         for (direction = 0; direction < 2; direction++) {
-            scene->mArrowPressed[field][direction] = 0;
+            scene->mArrowPressed[field][direction] = FALSE;
         }
     }
 }
 
 void UpdateOptionBirthSceneMain(struct OptionBirthScene *scene) {
     s32 state;
-    s32 arrived;
-    s32 slid;
+    BOOL arrived;
+    BOOL slid;
     s32 touchX;
     s32 touchY;
     s32 rectId;
-    s32 pressed;
+    BOOL pressed;
     s32 heldRect;
     s32 repeatRect;
-    s32 gone;
+    BOOL gone;
     s32 *savedChoice;
 
     scene->mState = scene->mNextState;
@@ -56,55 +56,55 @@ void UpdateOptionBirthSceneMain(struct OptionBirthScene *scene) {
     savedChoice = &scene->mSavedChoice;
     switch (state) {
         case 0:
-            arrived = 1;
+            arrived = TRUE;
             scene->mSlideY -= 0x6aaa;
             if (scene->mSlideY <= 0) {
                 scene->mSlideY = 0;
             } else {
-                arrived = 0;
+                arrived = FALSE;
             }
             scene->mBlendLevel += 0xb60;
             if (scene->mBlendLevel >= 0x10000) {
                 scene->mBlendLevel = 0x10000;
             } else {
-                arrived = 0;
+                arrived = FALSE;
             }
-            if (arrived != 0) {
+            if (arrived) {
                 scene->mNextState = 1;
             }
             break;
         case 1:
-            slid = 1;
+            slid = TRUE;
             scene->mArrowOffsetY -= 0x6aaa;
             if (scene->mArrowOffsetY <= 0) {
                 scene->mArrowOffsetY = 0;
             } else {
-                slid = 0;
+                slid = FALSE;
             }
-            if (slid != 0) {
+            if (slid) {
                 scene->mNextState = 2;
             }
             break;
         case 2:
-            if (gConsole->mSubTouchEnabled != 0) {
+            if (gConsole->mSubTouchEnabled) {
                 touchX = gTouchState.mX;
                 touchY = gTouchState.mY;
                 rectId = FindRectAtPoint(2, touchX, touchY);
                 if ((gTouchState.mFlags & 2) != 0) {
                     if (rectId == 4) {
-                        InitButton(&scene->mButton, 2, 0x1a, 1, 4, 5, 0, 0, 0, 0xa, 0);
+                        InitButton(&scene->mButton, 2, 0x1a, TRUE, 4, 5, FALSE, 0, 0, 0xa, 0);
                         PressButton(&scene->mButton, touchX, touchY);
                         scene->mExitButtonIndex = 0;
                         scene->mNextState = 3;
                         PlayCommonSound(0);
                     } else if (rectId == 5) {
-                        InitButton(&scene->mButton, 2, 0x1b, 1, 4, 5, 0, 0, 0, 0xa, 0xa);
+                        InitButton(&scene->mButton, 2, 0x1b, TRUE, 4, 5, FALSE, 0, 0, 0xa, 0xa);
                         PressButton(&scene->mButton, touchX, touchY);
                         scene->mExitButtonIndex = 1;
                         scene->mNextState = 3;
                         PlayCommonSound(1);
                     } else {
-                        pressed = 1;
+                        pressed = TRUE;
                         switch (rectId) {
                             case 0:
                                 scene->mArrowPressed[0][0] = pressed;
@@ -119,10 +119,10 @@ void UpdateOptionBirthSceneMain(struct OptionBirthScene *scene) {
                                 scene->mArrowPressed[1][1] = pressed;
                                 break;
                             default:
-                                pressed = 0;
+                                pressed = FALSE;
                                 break;
                         }
-                        if (pressed != 0) {
+                        if (pressed) {
                             ChangeOptionBirthDate(rectId, &scene->mProfile.mBirthMonth, &scene->mProfile.mBirthDay);
                             scene->mRepeatTimer = 0x1e;
                             scene->mExitButtonIndex = -1;
@@ -152,9 +152,9 @@ void UpdateOptionBirthSceneMain(struct OptionBirthScene *scene) {
             if (scene->mRepeatTimer > 0) {
                 break;
             }
-            if (gConsole->mSubTouchEnabled != 0) {
+            if (gConsole->mSubTouchEnabled) {
                 heldRect = FindRectAtPoint(2, gTouchState.mX, gTouchState.mY);
-                if (IsOptionBirthArrowHeld(scene, heldRect) != 0) {
+                if (IsOptionBirthArrowHeld(scene, heldRect)) {
                     ChangeOptionBirthDate(heldRect, &scene->mProfile.mBirthMonth, &scene->mProfile.mBirthDay);
                     scene->mRepeatTimer = 0xa;
                     scene->mNextState = 4;
@@ -167,9 +167,9 @@ void UpdateOptionBirthSceneMain(struct OptionBirthScene *scene) {
             break;
         case 4:
             (scene->mRepeatTimer)--;
-            if (gConsole->mSubTouchEnabled != 0) {
+            if (gConsole->mSubTouchEnabled) {
                 repeatRect = FindRectAtPoint(2, gTouchState.mX, gTouchState.mY);
-                if (IsOptionBirthArrowHeld(scene, repeatRect) != 0) {
+                if (IsOptionBirthArrowHeld(scene, repeatRect)) {
                     if (scene->mRepeatTimer <= 0) {
                         ChangeOptionBirthDate(repeatRect, &scene->mProfile.mBirthMonth, &scene->mProfile.mBirthDay);
                         scene->mRepeatTimer = 0xa;
@@ -182,23 +182,23 @@ void UpdateOptionBirthSceneMain(struct OptionBirthScene *scene) {
             ClearOptionBirthArrowPresses(scene);
             break;
         case 5:
-            gone = 1;
-            if (IsSubBrightnessFadeFaded() == 0) {
-                gone = 0;
+            gone = TRUE;
+            if (!IsSubBrightnessFadeFaded()) {
+                gone = FALSE;
             }
             scene->mSlideY += 0x6aaa;
             if (scene->mSlideY >= 0x64000) {
                 scene->mSlideY = 0x64000;
             } else {
-                gone = 0;
+                gone = FALSE;
             }
             scene->mBlendLevel -= 0x1111;
             if (scene->mBlendLevel <= 0) {
                 scene->mBlendLevel = 0;
             } else {
-                gone = 0;
+                gone = FALSE;
             }
-            if (gone != 0) {
+            if (gone) {
                 *savedChoice = -1;
                 RequestConsoleScene(0x11);
             }

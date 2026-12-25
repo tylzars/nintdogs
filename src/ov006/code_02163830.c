@@ -68,49 +68,49 @@ void func_ov006_02163b94(struct DogObject *a0) {
 
 void func_ov006_02163b60(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x11;
-    a0->mIsDecayForced = 1;
+    a0->mIsDecayForced = TRUE;
     SetDogWalkMotion(a0);
     SetDogWideCollisionPriority1(a0);
 }
 
 void func_ov006_02163b2c(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x12;
-    a0->mIsDecayForced = 1;
+    a0->mIsDecayForced = TRUE;
     SetDogTrotMotion(a0);
     SetDogWideCollisionPriority1(a0);
 }
 
 void func_ov006_02163af8(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x13;
-    a0->mIsDecayForced = 1;
+    a0->mIsDecayForced = TRUE;
     SetDogRunAMotion(a0);
     SetDogWideCollisionPriority1(a0);
 }
 
 void func_ov006_02163ac4(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x14;
-    a0->mIsDecayForced = 1;
+    a0->mIsDecayForced = TRUE;
     SetDogRunDMotion(a0);
     SetDogWideCollisionPriority1(a0);
 }
 
 void func_ov006_02163a90(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x15;
-    a0->mIsDecayForced = 1;
+    a0->mIsDecayForced = TRUE;
     SetDogRunBMotion(a0);
     SetDogWideCollisionPriority1(a0);
 }
 
 void func_ov006_02163a5c(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x16;
-    a0->mIsDecayForced = 1;
+    a0->mIsDecayForced = TRUE;
     SetDogRunCMotion(a0);
     SetDogWideCollisionPriority1(a0);
 }
 
 void func_ov006_02163a28(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x12;
-    a0->mIsDecayForced = 1;
+    a0->mIsDecayForced = TRUE;
     SetDogTrotMotion(a0);
     SetDogWideCollisionPriority1(a0);
 }
@@ -122,7 +122,7 @@ void func_ov006_02163980(struct DogObject *a0) {
     s32 v4;
 
     a0->mNextAnimIds[0] = 0x13e;
-    a0->mIsDecayForced = 1;
+    a0->mIsDecayForced = TRUE;
     SetDogWideCollisionPriority1(a0);
     v1 = GetDogTargetGroup9Entry(a0);
     if (v1 && (v2 = GetMapToolEntry(v1->mKind, (s16) v1->mKindIndex))) {
@@ -142,7 +142,7 @@ void func_ov006_021638d8(struct DogObject *a0) {
     s32 v4;
 
     a0->mNextAnimIds[0] = PickDogJumpBOrCAnim();
-    a0->mIsDecayForced = 1;
+    a0->mIsDecayForced = TRUE;
     SetDogWideCollisionPriority1(a0);
     v1 = GetDogTargetGroup9Entry(a0);
     if (v1 && (v2 = GetMapToolEntry(v1->mKind, (s16) v1->mKindIndex))) {
@@ -162,7 +162,7 @@ void func_ov006_02163830(struct DogObject *a0) {
     s32 v4;
 
     a0->mNextAnimIds[0] = PickDogJumpDOrEAnim();
-    a0->mIsDecayForced = 1;
+    a0->mIsDecayForced = TRUE;
     SetDogWideCollisionPriority1(a0);
     v1 = GetDogTargetGroup9Entry(a0);
     if (v1 && (v2 = GetMapToolEntry(v1->mKind, (s16) v1->mKindIndex))) {

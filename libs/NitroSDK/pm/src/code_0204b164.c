@@ -15,13 +15,13 @@ static inline s32 IsDogInSmellInviteState_inline(struct DogObject *dog) {
 
 BOOL TryEndDogSmellReply(struct DogObject *dog, struct DogObject *other, s32 needsInviteState) {
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, 1) != 0) {
+    if (TryStartDogAction(dog, 0, TRUE) != 0) {
         return TRUE;
     }
     if (TrySetDogConditionState(dog, NULL) != 0) {
         return TRUE;
     }
-    if (TryStartDogTargetState(dog, 0) != 0) {
+    if (TryStartDogTargetState(dog, FALSE) != 0) {
         return TRUE;
     }
     if (dog->mPendingEventKind == 0x1b) {
@@ -228,11 +228,11 @@ void UpdateDogState643(struct DogObject *dog) {
             break;
     }
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, 1) != 0) {
+    if (TryStartDogAction(dog, 0, TRUE) != 0) {
         isDone = 1;
     } else if (TrySetDogConditionState(dog, NULL) != 0) {
         isDone = 1;
-    } else if (TryStartDogTargetState(dog, 0) != 0) {
+    } else if (TryStartDogTargetState(dog, FALSE) != 0) {
         isDone = 1;
     } else if (other) {
         isDone = 0;

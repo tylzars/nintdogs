@@ -8,11 +8,11 @@ struct SaveEntry {
     /* 04 */ void *mData;
     /* 08 */ void *mMirrorData;
     /* 0c */ s32 mSize;
-    /* 10 */ s32 mHasChecksum;
+    /* 10 */ BOOL mHasChecksum;
 };
 
 struct SaveData {
-    /* 0000 */ s32 mQueueBusy;
+    /* 0000 */ BOOL mQueueBusy;
     /* 0004 */ s16 mQueueIndex;
     /* 0006 */ s16 mQueueCount;
     /* 0008 */ s16 mQueueState;

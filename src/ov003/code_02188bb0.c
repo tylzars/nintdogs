@@ -105,7 +105,7 @@ void UpdateDogUntouchedPose(struct DogObject *dog, s32 pose, s32 trickId, s32 tr
     if (dog->mPos.y <= 0 && TryStartDogTouchState(dog, pose, pressMask, holdMask) != 0) {
         return;
     }
-    if (dog->mIsTrickCommanded != 0 && IsDogDoingTrickVariant(dog, trickId, trickVariant) != 0) {
+    if (dog->mIsTrickCommanded && IsDogDoingTrickVariant(dog, trickId, trickVariant) != 0) {
         (dog->mTrickHeldFrames)++;
         holdFrames = GetDogTrickHoldFrames(dog);
         stateFrames = dog->mStateFrames;

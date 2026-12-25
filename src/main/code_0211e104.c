@@ -41,7 +41,7 @@ void NopOwnerInfoSceneAfterTransfer(void) {}
 void NopSetupOwnerInfoSceneEnter(void) {}
 
 void UpdateOwnerInfoSceneEnter(void) {
-    if (IsSubBrightnessFadeClear() == 0) {
+    if (!IsSubBrightnessFadeClear()) {
         return;
     }
     FinishConsoleSceneEnter();
@@ -50,7 +50,7 @@ void UpdateOwnerInfoSceneEnter(void) {
 void NopSetupOwnerInfoSceneLeave(void) {}
 
 void UpdateOwnerInfoSceneLeave(void) {
-    gConsole->mLeaveDone = 1;
+    gConsole->mLeaveDone = TRUE;
 }
 
 BOOL IsTakeWalkActive(void) {
@@ -61,7 +61,7 @@ BOOL IsTakeWalkActive(void) {
 }
 
 BOOL IsRoadLoaded(void) {
-    s32 loaded;
+    BOOL loaded;
 
     if (gRoad) {
         loaded = TRUE;

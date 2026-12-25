@@ -150,11 +150,11 @@ void WBT_InitParent(s32 sendSize, s32 receiveSize, void (*callback)()) {
     s32 v1;
 
     v1 = OS_DisableInterrupts();
-    if (gBlockTransferSetupFlag == 1) {
+    if (gBlockTransferSetupFlag == TRUE) {
         OS_RestoreInterrupts(v1);
         return;
     }
-    gBlockTransferSetupFlag = 1;
+    gBlockTransferSetupFlag = TRUE;
     WBT_SetOwnAid(0);
     SetBlockListHead(0);
     ResetBlockTransferState(callback);
@@ -167,11 +167,11 @@ void WBT_InitChild(void (*callback)()) {
     s32 v1;
 
     v1 = OS_DisableInterrupts();
-    if (gBlockTransferSetupFlag == 1) {
+    if (gBlockTransferSetupFlag == TRUE) {
         OS_RestoreInterrupts(v1);
         return;
     }
-    gBlockTransferSetupFlag = 1;
+    gBlockTransferSetupFlag = TRUE;
     WBT_SetOwnAid(-1);
     SetBlockListHead(0);
     ResetBlockTransferState(callback);
@@ -184,10 +184,10 @@ s32 WBT_End(void) {
     s32 v1;
 
     v1 = OS_DisableInterrupts();
-    if (gBlockTransferSetupFlag == 0) {
+    if (!gBlockTransferSetupFlag) {
         return OS_RestoreInterrupts(v1);
     }
-    gBlockTransferSetupFlag = 0;
+    gBlockTransferSetupFlag = FALSE;
     WBT_SetOwnAid(-1);
     SetBlockListHead(0);
     ResetBlockTransferState(0);

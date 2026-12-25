@@ -35,8 +35,8 @@ struct RelayP2pWork {
     /* 100 */ u8 mUnk_100;
     /* 101 */ u8 pad_101[0x9];
     /* 10a */ u16 mTargetBitmap;
-    /* 10c */ s32 mSendDone;
-    /* 110 */ s32 mRecvDone;
+    /* 10c */ BOOL mSendDone;
+    /* 110 */ BOOL mRecvDone;
     /* 114 */ s32 mBlockDataSize;
     /* 118 */ void *mSendData;
     /* 11c */ s32 mSendDataSize;
@@ -55,7 +55,7 @@ extern UserGameInfo gRelayUserGameInfo;
 
 extern u8 gRelayBlockUserId[32];
 extern s64 gRelayBlockRequestTick;
-extern s32 gRelayAidReceiving[];
+extern BOOL gRelayAidReceiving[];
 
 void StopRelayP2p(void);
 void UpdateRelayP2p(void);

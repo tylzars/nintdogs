@@ -10,7 +10,7 @@ struct SpongeWork {
     /* 00 */ s16 mDogIndex;
     /* 02 */ u8 pad_02[0x2];
     /* 04 */ struct ParticleEmitter *mEmitter;
-    /* 08 */ s32 mFacesLeft;
+    /* 08 */ BOOL mFacesLeft;
 };
 
 extern s16 gSpongeMinStylusMove;

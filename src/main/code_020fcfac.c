@@ -6,7 +6,7 @@
 #include "main/data_02146408.h"
 #include "main/code_020ee564.h"
 
-s32 gIsKeyPairSearching = TRUE;
+BOOL gIsKeyPairSearching = TRUE;
 u16 gKeyPairSecondChar;
 u16 gKeyPairResultChar;
 u16 gKeyPairTargetChar;
@@ -117,7 +117,7 @@ void SetKeyboardKeyPalette(struct KeyboardScene *keyboard, s32 key, s32 palette)
     map = screenWork->mScreenMaps[2] + x / 8 + y / 8 * 0x20;
     paletteBits = (palette & 0xf) << 0xc;
     SetScreenMapPalette(map, width, height, paletteBits);
-    screenWork->mTransferPending = 1;
+    screenWork->mTransferPending = TRUE;
 }
 
 void AddKeyboardChar(struct KeyboardScene *keyboard) {
@@ -236,7 +236,7 @@ void PressJpKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY) 
                 toJp3Settings->mLayout = 3;
                 SetKeyboardKeyPalette(keyboard, 9, 1);
                 SetKeyboardKeyPalette(keyboard, 0x15, 0);
-                SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_JP_3, 1);
+                SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_JP_3, TRUE);
             }
             break;
         case 0x15:
@@ -246,7 +246,7 @@ void PressJpKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY) 
                 toJp4Settings->mLayout = 4;
                 SetKeyboardKeyPalette(keyboard, 0x15, 1);
                 SetKeyboardKeyPalette(keyboard, 9, 0);
-                SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_JP_4, 1);
+                SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_JP_4, TRUE);
             }
             break;
         case 0x20:
@@ -283,22 +283,22 @@ void PressJpKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY) 
             PlayKeyboardLayoutSound();
             break;
         case 0:
-            SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_US, 1);
+            SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_US, TRUE);
             break;
         case 2:
-            SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_EURO, 1);
+            SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_EURO, TRUE);
             break;
         case 3:
-            SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_MARK_6, 1);
+            SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_MARK_6, TRUE);
             break;
         case 4:
-            SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_MARK_7, 1);
+            SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_MARK_7, TRUE);
             break;
         default:
             AddKeyboardChar(keyboard);
             break;
     }
-    if (settings->mCanCancel != 0) {
+    if (settings->mCanCancel) {
         switch (key) {
             default:
                 return;

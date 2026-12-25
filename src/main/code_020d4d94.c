@@ -56,7 +56,7 @@ void CreateBlockExchange(NNSFndHeapHandle heap, void *receiveBuffer, s32 size) {
 
     exchange = HeapAlloc(heap, 0x14);
     exchange->mState = BLOCK_EXCHANGE_STATE_IDLE;
-    exchange->mUnk_02 = 0;
+    exchange->mUnk_02 = FALSE;
     exchange->mCompleted = FALSE;
     exchange->mStep = 0;
     exchange->mCancelRequested = FALSE;
@@ -68,13 +68,13 @@ void CreateBlockExchange(NNSFndHeapHandle heap, void *receiveBuffer, s32 size) {
 
 s32 UpdateBlockExchangeTransfer(struct BlockExchange *exchange) {
     s32 interrupts;
-    s32 isBothReady;
-    s32 isOneReady;
-    s32 shouldRestart;
+    BOOL isBothReady;
+    BOOL isOneReady;
+    BOOL shouldRestart;
     s32 step;
-    s32 isReady;
+    BOOL isReady;
     s32 endStep;
-    s32 isCancelled;
+    BOOL isCancelled;
 
     interrupts = OS_DisableInterrupts();
     isBothReady = IsBlockP2pTransferDone();
@@ -84,36 +84,36 @@ s32 UpdateBlockExchangeTransfer(struct BlockExchange *exchange) {
     step = exchange->mStep;
     switch (step) {
         case 1:
-            if (IsBlockP2pHardwareOn() != 0) {
+            if (IsBlockP2pHardwareOn()) {
                 func_020c1b28(NULL);
                 SetBlockP2pSendData(exchange->mData, exchange->mSize);
                 exchange->mStep = 2;
             }
             break;
         case 2:
-            if (StartBlockP2p() != 0) {
+            if (StartBlockP2p()) {
                 exchange->mStep = 3;
             }
             break;
         case 3:
-            isReady = 0;
-            if (IsBlockP2pParent() != 0) {
-                if (IsBlockP2pSendDone() != 0) {
-                    isReady = 1;
+            isReady = FALSE;
+            if (IsBlockP2pParent()) {
+                if (IsBlockP2pSendDone()) {
+                    isReady = TRUE;
                 }
-            } else if (IsBlockP2pChild() != 0) {
-                isReady = 1;
+            } else if (IsBlockP2pChild()) {
+                isReady = TRUE;
             }
-            if (isReady != 0 && StartBlockP2pTransfer() != 0) {
+            if (isReady && StartBlockP2pTransfer()) {
                 exchange->mStep = 4;
             }
             break;
         case 4:
-            if (IsWirelessListedParent() != 0) {
-                if (isOneReady != 0) {
+            if (IsWirelessListedParent()) {
+                if (isOneReady) {
                     exchange->mStep = 5;
                 }
-            } else if (isBothReady != 0) {
+            } else if (isBothReady) {
                 exchange->mStep = 5;
             }
             break;
@@ -128,11 +128,11 @@ s32 UpdateBlockExchangeTransfer(struct BlockExchange *exchange) {
         return endStep;
     }
     isCancelled = exchange->mCancelRequested;
-    if (isCancelled != 0) {
+    if (isCancelled) {
         exchange->mState = BLOCK_EXCHANGE_STATE_CANCELED;
         return 4;
     }
-    if (shouldRestart == 0) {
+    if (!shouldRestart) {
         return isCancelled;
     }
     StopBlockP2p();
@@ -190,7 +190,7 @@ void StartBlockExchange(void *data, s32 size) {
     gBlockExchange->mStep = 1;
     gBlockExchange->mData = data;
     gBlockExchange->mSize = size;
-    gBlockExchange->mUnk_02 = 1;
+    gBlockExchange->mUnk_02 = TRUE;
 }
 
 void NopFieldCallback(void) {}
@@ -218,9 +218,9 @@ void CreateSleepState(NNSFndHeapHandle heap) {
 static inline void DisableLcd(void) {
     s32 power;
 
-    if (PM_GetLCDPower() == 1) {
+    if (PM_GetLCDPower() == TRUE) {
         power = 0;
-        while (PM_SetLCDPower(power) == 0) {
+        while (!PM_SetLCDPower(power)) {
         }
     }
 }
@@ -228,50 +228,50 @@ static inline void DisableLcd(void) {
 static inline void EnableLcd(void) {
     s32 power;
 
-    if (PM_GetLCDPower() == 0) {
+    if (!PM_GetLCDPower()) {
         power = 1;
-        while (PM_SetLCDPower(power) == 0) {
+        while (!PM_SetLCDPower(power)) {
         }
     }
 }
 
 // Turns the screens off and waits for the lid to open.
 void RunScreenOffLoop(void) {
-    s32 keepRunning;
-    s32 isLcdOn;
+    BOOL keepRunning;
+    BOOL isLcdOn;
     s16 signalTimer;
     s32 wakeReason;
-    s32 hasSignalled;
+    BOOL hasSignalled;
     struct BlockExchange *exchange;
 
-    isLcdOn = 0;
+    isLcdOn = FALSE;
     signalTimer = 0;
     wakeReason = 0;
-    hasSignalled = 0;
-    keepRunning = 1;
+    hasSignalled = FALSE;
+    keepRunning = TRUE;
     DisableLcd();
     reg_GX_POWCNT &= 0xfffffdf1;
-    while (keepRunning != 0) {
+    while (keepRunning) {
         PrepareDisplayFrame();
-        if ((IsPictoChatFound() != 0 || IsPictoChatTimerActive() != 0) && GetWirelessSearch() == 1) {
+        if ((IsPictoChatFound() || IsPictoChatTimerActive()) && GetWirelessSearch() == 1) {
             if (signalTimer <= 0) {
                 wakeReason = 1;
                 signalTimer = 0xe10;
             }
         } else {
             exchange = gBlockExchange;
-            if (exchange && exchange->mCompleted != 0 && hasSignalled == 0) {
+            if (exchange && exchange->mCompleted && !hasSignalled) {
                 wakeReason = 2;
-                hasSignalled = 1;
+                hasSignalled = TRUE;
             }
         }
         if (signalTimer > 0) {
             signalTimer--;
         }
-        if (isLcdOn == 0) {
+        if (!isLcdOn) {
             if (wakeReason != 0) {
                 EnableLcd();
-                isLcdOn = 1;
+                isLcdOn = TRUE;
             }
         } else {
             switch (wakeReason) {
@@ -283,13 +283,13 @@ void RunScreenOffLoop(void) {
                     break;
             }
             wakeReason = 0;
-            if (IsScreenOffSoundPlaying() == 0) {
+            if (!IsScreenOffSoundPlaying()) {
                 DisableLcd();
-                isLcdOn = 0;
+                isLcdOn = FALSE;
             }
         }
         if ((*(vu16 *) 0x27fffa8 & 0x8000) >> 0xf == 0) {
-            keepRunning = 0;
+            keepRunning = FALSE;
         }
         FinishDisplayFrame();
         RecordFrameTimesNoCallback();
@@ -309,13 +309,13 @@ static inline BOOL ShouldEnterSleep(struct SleepState *sleepState) {
     if (sleepState->mLidClosedFrames < GetSleepDelayFrames(gFieldSetup)) {
         return FALSE;
     }
-    if (IsSaveQueueBusy() != 0) {
+    if (IsSaveQueueBusy()) {
         return FALSE;
     }
     if (gDisplaySettings == NULL) {
         return FALSE;
     }
-    if (AreBrightnessFadesClear() == 0) {
+    if (!AreBrightnessFadesClear()) {
         return FALSE;
     }
     return TRUE;
@@ -323,21 +323,21 @@ static inline BOOL ShouldEnterSleep(struct SleepState *sleepState) {
 
 void UpdateSleep(void) {
     struct SleepState *sleepState;
-    s32 backlightOn;
+    BOOL backlightOn;
     struct FieldSetup *setup;
     s32 kind;
     s32 delayFrames;
     struct ClockAndTouch *system;
-    s32 shouldWake;
+    BOOL shouldWake;
     s32 sleepWay;
 
     sleepState = gSleepState;
     if ((sleepState->mFlags & SLEEP_FLAG_BACKLIGHT_AUTO_OFF) != 0 && *(&gBacklightAtStart) == 1) {
         backlightOn = sleepState->mBacklightOn;
-        if (backlightOn != 0) {
-            if (backlightOn == 1) {
+        if (backlightOn) {
+            if (backlightOn == TRUE) {
                 if ((u16) (gKeyState.mDown & 0xcf3) != 0 || (gTouchState.mFlags & 1) != 0 ||
-                    gMicRecognizer->mUnmatchedSound != 0) {
+                    gMicRecognizer->mUnmatchedSound) {
                     sleepState->mNoInputFrames = 0;
                 } else {
                     (sleepState->mNoInputFrames)++;
@@ -347,7 +347,7 @@ void UpdateSleep(void) {
                 }
             }
         } else if (((u16) (gKeyState.mDown & 0xcf3) != 0 || (gTouchState.mFlags & 1) != 0 ||
-                    gMicRecognizer->mUnmatchedSound != 0) &&
+                    gMicRecognizer->mUnmatchedSound) &&
                    PM_SetBackLight(2, 1) == 0) {
             gSleepState->mBacklightOn = TRUE;
             gSleepState->mNoInputFrames = 0;
@@ -375,16 +375,16 @@ void UpdateSleep(void) {
             SetupDogsForSleep();
             return;
         case SLEEP_STATE_LID_CLOSED:
-            shouldWake = 0;
+            shouldWake = FALSE;
             if (gSleepState->mLidClosedFrames < 0x1770) {
                 (gSleepState->mLidClosedFrames)++;
             }
             if ((*(vu16 *) 0x27fffa8 & 0x8000) >> 0xf == 0) {
-                shouldWake = 1;
-            } else if (ShouldEnterSleep(gSleepState) != 0) {
+                shouldWake = TRUE;
+            } else if (ShouldEnterSleep(gSleepState)) {
                 SuspendMicInput();
                 SetSleeping();
-                sleepWay = IsPictoChatScanStopped() == 0 ? 2 : gBlockExchange != NULL ? 2 : 1;
+                sleepWay = !IsPictoChatScanStopped() ? 2 : gBlockExchange != NULL ? 2 : 1;
                 switch (sleepWay) {
                     case 1:
                         PM_GoSleepMode(0x1c, 0, 0);
@@ -395,9 +395,9 @@ void UpdateSleep(void) {
                 }
                 ClearSleeping();
                 ResumeMicInput();
-                shouldWake = 1;
+                shouldWake = TRUE;
             }
-            if (shouldWake == 0) {
+            if (!shouldWake) {
                 return;
             }
             gSleepState->mState = SLEEP_STATE_LID_OPEN;
@@ -420,12 +420,12 @@ s64 GetSleepSeconds(void) {
 }
 
 s32 *SetSleeping(void) {
-    gIsSleeping = 1;
+    gIsSleeping = TRUE;
     return &gIsSleeping;
 }
 
 s32 *ClearSleeping(void) {
-    gIsSleeping = 0;
+    gIsSleeping = FALSE;
     return &gIsSleeping;
 }
 
@@ -461,7 +461,7 @@ void SetupMessageWindowSlideIn(struct MessageWindow *window) {
         SetWindowRect(&reg_G2S_DB_WIN0H, &reg_G2S_DB_WIN0V, 0, -window->mScrollY, 0xff, 0xc0);
         *(volatile s32 *) 0x4001010 = 0x1ff0000 & (window->mScrollY << 0x10);
     }
-    if (window->mIsMainScreen != 0) {
+    if (window->mIsMainScreen) {
         G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x37, window->mBrightness);
         return;
     }
@@ -477,7 +477,7 @@ void UpdateMessageWindowSlideIn(struct MessageWindow *window) {
         SetWindowRect(&reg_G2S_DB_WIN0H, &reg_G2S_DB_WIN0V, 0, -window->mScrollY, 0xff, 0xc0);
         *(volatile s32 *) 0x4001010 = 0x1ff0000 & (window->mScrollY << 0x10);
     }
-    if (window->mIsMainScreen != 0) {
+    if (window->mIsMainScreen) {
         G2x_ChangeBlendBrightness_(&reg_G2_BLDCNT, window->mBrightness);
         return;
     }

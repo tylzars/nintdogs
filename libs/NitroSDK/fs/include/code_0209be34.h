@@ -54,7 +54,7 @@ struct ShopDetailScene {
     /* 0018 */ s32 mHeldFrames;
     /* 001c */ s32 mState;
     /* 0020 */ s32 mRepeatStep;
-    /* 0024 */ s32 mIsCanceled;
+    /* 0024 */ BOOL mIsCanceled;
     /* 0028 */ struct ShopTextBox mTextBoxes[8];
     /* 0048 */ u8 pad_48[0x1bd0];
     /* 1c18 */ s16 mTouchX;

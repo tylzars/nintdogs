@@ -17,12 +17,12 @@ void UpdateHomeScene(struct HomeScene *home) {
     s32 mode;
 
     UpdateSelectedDogMarks(0xc);
-    UpdateSlide(&home->mFirstDogSlide, 0);
-    UpdateSlide(&home->mSecondDogSlide, 0);
-    UpdateSlide(&home->mThirdDogSlide, 0);
-    UpdateSlide(&home->mSaveButtonSlide, 0);
-    UpdateSlide(&home->mUnk_2b4, 0);
-    UpdateSlide(&home->mMenuButtonSlide, 0);
+    UpdateSlide(&home->mFirstDogSlide, FALSE);
+    UpdateSlide(&home->mSecondDogSlide, FALSE);
+    UpdateSlide(&home->mThirdDogSlide, FALSE);
+    UpdateSlide(&home->mSaveButtonSlide, FALSE);
+    UpdateSlide(&home->mUnk_2b4, FALSE);
+    UpdateSlide(&home->mMenuButtonSlide, FALSE);
     system = gConsole;
     mode = system->mMode;
     switch (mode) {
@@ -30,11 +30,11 @@ void UpdateHomeScene(struct HomeScene *home) {
             UpdateHomeUnlocks(home);
             return;
         case 4:
-            system->mKeep.mOtherButtonsHidden = 0;
-            SetCellVisible(2, 0x11, 1);
+            system->mKeep.mOtherButtonsHidden = FALSE;
+            SetCellVisible(2, 0x11, TRUE);
             return;
         default:
-            SetCellVisible(2, 0x11, 0);
+            SetCellVisible(2, 0x11, FALSE);
             return;
     }
 }
@@ -84,15 +84,15 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
     s32 firstCanPress;
     void *firstDog;
     struct DogSaveData *firstData;
-    s32 secondCanPress;
+    BOOL secondCanPress;
     void *secondDog;
     struct DogSaveData *secondData;
-    s32 thirdCanPress;
+    BOOL thirdCanPress;
     void *thirdDog;
     struct DogSaveData *thirdData;
 
     home->mStatus.mResult = 0;
-    if (gConsole->mSubTouchEnabled != 0 && (gTouchState.mFlags & 2) != 0) {
+    if (gConsole->mSubTouchEnabled && (gTouchState.mFlags & 2) != 0) {
         touchX = (s32) gTouchState.mX;
         touchY = (s32) gTouchState.mY;
         rectIndex = FindRectAtPoint(2, touchX, touchY);
@@ -102,21 +102,21 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
                 PlayHomeResult1Sound();
                 break;
             case 0:
-                if (PressButton(&home->mMenuButton, touchX, touchY) != 0) {
+                if (PressButton(&home->mMenuButton, touchX, touchY)) {
                     PlayHomeMenuButtonSound();
                     DisableOtherHomeButtons(home, &home->mMenuButton);
-                    SetKeepTouchEnabled(0);
+                    SetKeepTouchEnabled(FALSE);
                 }
                 break;
             case 7:
-                if (PressButton(&home->mSaveButton, touchX, touchY) != 0) {
+                if (PressButton(&home->mSaveButton, touchX, touchY)) {
                     PlayHomeSaveButtonSound();
                     DisableOtherHomeButtons(home, &home->mSaveButton);
-                    SetKeepTouchEnabled(0);
+                    SetKeepTouchEnabled(FALSE);
                 }
                 break;
             case 1:
-                if (PressButton(&home->mDogSelectButtons[0], touchX, touchY) != 0 && home->mHasDog[0] != 0) {
+                if (PressButton(&home->mDogSelectButtons[0], touchX, touchY) && home->mHasDog[0]) {
                     if (GetSelectedDogIndex() == 0) {
                         ClearSelectedDog();
                         PlayDogCameraClearSound();
@@ -127,7 +127,7 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
                 }
                 break;
             case 2:
-                if (PressButton(&home->mDogSelectButtons[1], touchX, touchY) != 0 && home->mHasDog[1] != 0) {
+                if (PressButton(&home->mDogSelectButtons[1], touchX, touchY) && home->mHasDog[1]) {
                     if (GetSelectedDogIndex() == 1) {
                         ClearSelectedDog();
                         PlayDogCameraClearSound();
@@ -138,7 +138,7 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
                 }
                 break;
             case 3:
-                if (PressButton(&home->mDogSelectButtons[2], touchX, touchY) != 0 && home->mHasDog[2] != 0) {
+                if (PressButton(&home->mDogSelectButtons[2], touchX, touchY) && home->mHasDog[2]) {
                     if (GetSelectedDogIndex() == 2) {
                         ClearSelectedDog();
                         PlayDogCameraClearSound();
@@ -151,10 +151,10 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
             case 4:
                 firstCanPress = 0;
                 firstDog = GetDogObject(firstCanPress);
-                if (firstDog != 0) {
+                if (firstDog != NULL) {
                     firstData = GetDogSaveData(firstDog);
                     if (firstData->mName[0] != 0) {
-                        if (IsOwnDog(firstData) != 0) {
+                        if (IsOwnDog(firstData)) {
                             firstCanPress = 1;
                         } else if (firstData->mOwnerID.mFirstWord != 0xffff ||
                                    firstData->mOwnerID.mSecondWord != 0xffff) {
@@ -162,50 +162,50 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
                         }
                     }
                 }
-                if (firstCanPress != 0 && PressButton(&home->mDogInfoButtons[0], touchX, touchY) != 0) {
+                if (firstCanPress != 0 && PressButton(&home->mDogInfoButtons[0], touchX, touchY)) {
                     PlayHomeDogButtonSound();
                     DisableOtherHomeButtons(home, &home->mDogInfoButtons[0]);
-                    SetKeepTouchEnabled(0);
+                    SetKeepTouchEnabled(FALSE);
                 }
                 break;
             case 5:
-                secondCanPress = 0;
+                secondCanPress = FALSE;
                 secondDog = GetDogObject(1);
-                if (secondDog != 0) {
+                if (secondDog != NULL) {
                     secondData = GetDogSaveData(secondDog);
                     if (secondData->mName[0] != 0) {
-                        if (IsOwnDog(secondData) != 0) {
-                            secondCanPress = 1;
+                        if (IsOwnDog(secondData)) {
+                            secondCanPress = TRUE;
                         } else if (secondData->mOwnerID.mFirstWord != 0xffff ||
                                    secondData->mOwnerID.mSecondWord != 0xffff) {
-                            secondCanPress = 1;
+                            secondCanPress = TRUE;
                         }
                     }
                 }
-                if (secondCanPress != 0 && PressButton(&home->mDogInfoButtons[1], touchX, touchY) != 0) {
+                if (secondCanPress && PressButton(&home->mDogInfoButtons[1], touchX, touchY)) {
                     PlayHomeDogButtonSound();
                     DisableOtherHomeButtons(home, &home->mDogInfoButtons[1]);
-                    SetKeepTouchEnabled(0);
+                    SetKeepTouchEnabled(FALSE);
                 }
                 break;
             case 6:
-                thirdCanPress = 0;
+                thirdCanPress = FALSE;
                 thirdDog = GetDogObject(2);
-                if (thirdDog != 0) {
+                if (thirdDog != NULL) {
                     thirdData = GetDogSaveData(thirdDog);
                     if (thirdData->mName[0] != 0) {
-                        if (IsOwnDog(thirdData) != 0) {
-                            thirdCanPress = 1;
+                        if (IsOwnDog(thirdData)) {
+                            thirdCanPress = TRUE;
                         } else if (thirdData->mOwnerID.mFirstWord != 0xffff ||
                                    thirdData->mOwnerID.mSecondWord != 0xffff) {
-                            thirdCanPress = 1;
+                            thirdCanPress = TRUE;
                         }
                     }
                 }
-                if (thirdCanPress != 0 && PressButton(&home->mDogInfoButtons[2], touchX, touchY) != 0) {
+                if (thirdCanPress && PressButton(&home->mDogInfoButtons[2], touchX, touchY)) {
                     PlayHomeDogButtonSound();
                     DisableOtherHomeButtons(home, &home->mDogInfoButtons[2]);
-                    SetKeepTouchEnabled(0);
+                    SetKeepTouchEnabled(FALSE);
                 }
                 break;
         }
@@ -219,7 +219,7 @@ void HomeSceneBeforeTransfer(struct HomeScene *home) {
     s32 windowRight;
     s32 windowTop;
 
-    if (home->mScrolling != 0) {
+    if (home->mScrolling) {
         scrollY = home->mScrollY;
         scrollX = home->mScrollX;
         windowRight = 0xff - scrollX;
@@ -231,18 +231,18 @@ void HomeSceneBeforeTransfer(struct HomeScene *home) {
             windowRight = 0;
         }
         *(volatile s32 *) 0x400101c = (scrollX & 0x1ff) | (0x1ff0000 & (scrollY << 0x10));
-        SetWindowPlanes_inline(&reg_G2S_DB_WININ, 8, 0);
-        SetWindowPlanes_inline(&reg_G2S_DB_WINOUT, 0x17, 0);
+        SetWindowPlanes_inline(&reg_G2S_DB_WININ, 8, FALSE);
+        SetWindowPlanes_inline(&reg_G2S_DB_WINOUT, 0x17, FALSE);
         SetSubWindow0Rect_inline(0, windowTop, windowRight, 0xbf);
         *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0xe000) | 0x2000;
-    } else if (home->mScrollResetPending != 0) {
-        home->mScrollResetPending = 0;
-        home->mWindowResetPending = 0;
+    } else if (home->mScrollResetPending) {
+        home->mScrollResetPending = FALSE;
+        home->mWindowResetPending = FALSE;
         *(volatile s32 *) 0x400101c = 0;
         SetSubWindow0Rect_inline(0, 0, 0xff, 0xbf);
         *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0xe000;
-    } else if (home->mWindowResetPending != 0) {
-        home->mWindowResetPending = 0;
+    } else if (home->mWindowResetPending) {
+        home->mWindowResetPending = FALSE;
         *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0xe000;
     }
 }
@@ -261,7 +261,7 @@ void SetupHomeSceneEnter(struct HomeScene *home) {
     struct DogLoader *image;
 
     home->mStateFrames = 0;
-    home->mScrolling = 0;
+    home->mScrolling = FALSE;
     home->mScrollX = 0;
     home->mScrollY = 0;
     prevScene = gConsole->mPrevScene;
@@ -283,8 +283,8 @@ void SetupHomeSceneEnter(struct HomeScene *home) {
                     PlaceSlideIn(&home->mMenuButtonSlide);
                     break;
             }
-            home->mScrolling = 1;
-            SetConsolePlanesVisible(2, 8, 1);
+            home->mScrolling = TRUE;
+            SetConsolePlanesVisible(2, 8, TRUE);
             break;
         case 4:
         case 0x1e:
@@ -306,7 +306,7 @@ void SetupHomeSceneEnter(struct HomeScene *home) {
             }
             break;
         case 0xa:
-            SetConsolePlanesVisible(2, 8, 0);
+            SetConsolePlanesVisible(2, 8, FALSE);
         default:
             StartSlideIn(&home->mFirstDogSlide);
             StartSlideIn(&home->mSecondDogSlide);
@@ -340,7 +340,7 @@ void SetupHomeSceneEnter(struct HomeScene *home) {
     }
     for (slot = 0; slot < 3; slot++) {
         dog = GetDogObject((s16) slot);
-        if (dog != 0) {
+        if (dog != NULL) {
             cell = slot + 6;
             image = GetDogLoader(GetDogIndex(dog));
             QueueCellImageUpload(2, cell, GetCellPalette(2, cell), image->mCellLayout, image->mNceData, image->mPalette,
@@ -356,9 +356,9 @@ void UpdateHomeSceneEnter(struct HomeScene *home) {
     s32 shiftX;
     s32 shiftY;
 
-    if (home->mScrolling != 0) {
+    if (home->mScrolling) {
         if (home->mStateFrames <= 0x19) {
-            SetConsolePlanesVisible(2, 8, 1);
+            SetConsolePlanesVisible(2, 8, TRUE);
             phase = (u32) (home->mStateFrames << 0x10) >> 1;
             depth = (SIN_OF_ANGLE((u16) (phase / 0x19 + 0xc000)) + 0x1000) * 0xc >> 0xc;
             shiftX = depth << 7;
@@ -368,10 +368,10 @@ void UpdateHomeSceneEnter(struct HomeScene *home) {
             home->mStateFrames++;
         } else {
             gConsole->mTextBoxPool.mUnk_7350 = 1;
-            gConsole->mTextBoxPool.mUnk_7354 = 1;
-            SetConsolePlanesVisible(2, 8, 0);
-            home->mScrolling = 0;
-            home->mScrollResetPending = 1;
+            gConsole->mTextBoxPool.mUnk_7354 = TRUE;
+            SetConsolePlanesVisible(2, 8, FALSE);
+            home->mScrolling = FALSE;
+            home->mScrollResetPending = TRUE;
             FinishConsoleSceneEnter();
         }
     } else {
@@ -384,7 +384,7 @@ void UpdateHomeSceneEnter(struct HomeScene *home) {
             FinishConsoleSceneEnter();
             return;
         }
-        if (IsSubBrightnessFadeClear() == 0) {
+        if (!IsSubBrightnessFadeClear()) {
             return;
         }
         FinishConsoleSceneEnter();

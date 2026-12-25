@@ -20,16 +20,16 @@ void DrawOptionBirthScene(struct OptionBirthScene *scene) {
     s32 image;
 
     for (index = 0; index < 0xc; index++) {
-        SetCellVisible(2, gOptionBirthSlideCellIds[index], 1);
+        SetCellVisible(2, gOptionBirthSlideCellIds[index], TRUE);
         SetCellShift(2, gOptionBirthSlideCellIds[index], 0, scene->mSlideY << 4 >> 0x10);
     }
     for (field = 0; field < 2; field++) {
         for (direction = 0; direction < 2; direction++) {
             for (image = 0; image < 2; image++) {
-                if (image == 0 && scene->mArrowPressed[field][direction] != 0) {
-                    SetCellVisible(2, gOptionBirthArrowCellIds[field][direction][image], 0);
+                if (image == 0 && scene->mArrowPressed[field][direction]) {
+                    SetCellVisible(2, gOptionBirthArrowCellIds[field][direction][image], FALSE);
                 } else {
-                    SetCellVisible(2, gOptionBirthArrowCellIds[field][direction][image], 1);
+                    SetCellVisible(2, gOptionBirthArrowCellIds[field][direction][image], TRUE);
                 }
                 if (direction == 0) {
                     SetCellShift(2, gOptionBirthArrowCellIds[field][direction][image], 0,
@@ -41,8 +41,8 @@ void DrawOptionBirthScene(struct OptionBirthScene *scene) {
             }
         }
     }
-    InitNumberDisplay(&scene->mMonthText, 2, 0xa, 0x16, 2, scene->mProfile.mBirthMonth, 1, 0);
-    InitNumberDisplay(&scene->mDayText, 2, 0xa, 0x18, 2, scene->mProfile.mBirthDay, 1, 0);
+    InitNumberDisplay(&scene->mMonthText, 2, 0xa, 0x16, 2, scene->mProfile.mBirthMonth, TRUE, 0);
+    InitNumberDisplay(&scene->mDayText, 2, 0xa, 0x18, 2, scene->mProfile.mBirthDay, TRUE, 0);
 }
 
 // Steps the birth month or day with wrap, keeping the day within the month.
@@ -126,7 +126,7 @@ void InitOptionBirthScene(struct OptionBirthScene *sceneArg) {
     savedChoice = &sceneCopy->mSavedChoice;
     for (field = 0; field < 2; field++) {
         for (direction = 0; direction < 2; direction++) {
-            sceneArg->mArrowPressed[field][direction] = 0;
+            sceneArg->mArrowPressed[field][direction] = FALSE;
         }
     }
     CopyOwnerProfile(&sceneArg->mProfile);
@@ -159,11 +159,11 @@ void InitOptionBirthScene(struct OptionBirthScene *sceneArg) {
     PrintTextBox(0, labelLayout, 0x1e, 2, GetMessageTextById(gMessageFiles->mMessages[11], 0x2f76, 0));
     PrintTextBox(0, labelLayout, 0x1f, 3, GetMessageTextById(gMessageFiles->mMessages[11], 0x2f77, 0));
     gConsole->mTextBoxPool.mUnk_7350 = 4;
-    gConsole->mTextBoxPool.mUnk_7354 = 0;
+    gConsole->mTextBoxPool.mUnk_7354 = FALSE;
     LoadConsoleSubBg(0x15, "/fs_optionBirth_bg.NCLR", "/fs_optionBirth_bg.NCGR", "/fs_optionBirth_bg.NSCR",
                      "/fs_option_bg.NSCR");
     for (cellIndex = 0; cellIndex < 0x20; cellIndex++) {
-        SetCellVisible(2, (u16) cellIndex, 0);
+        SetCellVisible(2, (u16) cellIndex, FALSE);
     }
     PlaceKeepBackSlideOut();
     DrawOptionBirthScene(sceneArg);

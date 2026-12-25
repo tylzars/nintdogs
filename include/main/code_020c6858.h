@@ -60,7 +60,7 @@ void *FindDogKeepEntry(char *name);
 struct FileManager *ReleaseDogKeepArchive(void);
 NNSG3dResFileHeader *LoadDebugColAModel(NNSFndHeapHandle heap);
 NNSG3dResFileHeader *LoadDebugColBModel(NNSFndHeapHandle heap);
-s32 LoadOwnerIconImage(NNSFndHeapHandle heap, s32 iconNo, struct DogIconImages *image);
+BOOL LoadOwnerIconImage(NNSFndHeapHandle heap, s32 iconNo, struct DogIconImages *image);
 void LoadDogIconImage(NNSFndHeapHandle heap, s32 breed, s32 variant, struct DogIconImages *image);
 struct DogSaveData *LoadNpcDog(s32 *heap, s32 index);
 void LoadKennelDog(struct DogSaveData **dog, u8 (**info)[0x13c], s32 *heap, s32 index);

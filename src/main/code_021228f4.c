@@ -120,14 +120,14 @@ void InitFriendInfoScene(struct FriendInfoScene *scene) {
                                  dogIcon.mPalette, 0, 0);
         }
     }
-    InitNumberDisplay(&self->mBirthMonthText, 2, 0x2b, 0x15, 2, profile->mProfile.mBirthMonth, 1, 0);
-    InitNumberDisplay(&self->mBirthDayText, 2, 0x2b, 0x18, 2, profile->mProfile.mBirthDay, 1, 0);
-    InitNumberDisplay(&self->mTrainerPointsText, 2, 0x1f, 0x1a, 5, profile->mProfile.mTrainerPoints, 1, 0);
+    InitNumberDisplay(&self->mBirthMonthText, 2, 0x2b, 0x15, 2, profile->mProfile.mBirthMonth, TRUE, 0);
+    InitNumberDisplay(&self->mBirthDayText, 2, 0x2b, 0x18, 2, profile->mProfile.mBirthDay, TRUE, 0);
+    InitNumberDisplay(&self->mTrainerPointsText, 2, 0x1f, 0x1a, 5, profile->mProfile.mTrainerPoints, TRUE, 0);
     for (i = 0; i < 0x37; i++) {
         SetCellVisible(2, (u16) i, FALSE);
     }
     gConsole->mTextBoxPool.mUnk_7350 = 4;
-    gConsole->mTextBoxPool.mUnk_7354 = 0;
+    gConsole->mTextBoxPool.mUnk_7354 = FALSE;
     LoadConsoleSubBg(0x16, "/fs_friendInfo_bg.NCLR", "/fs_friendInfo_bg.NCGR", "/fs_friendInfo_bg.NSCR",
                      "/fs_option_bg.NSCR");
     work = self;
@@ -180,7 +180,7 @@ void UpdateFriendInfoSceneMain(struct FriendInfoScene *scene) {
             } else {
                 fadeDone = FALSE;
             }
-            if (fadeDone != 0) {
+            if (fadeDone) {
                 scene->mNextState = FRIEND_INFO_STATE_OBJ_IN;
             }
             break;
@@ -200,15 +200,15 @@ void UpdateFriendInfoSceneMain(struct FriendInfoScene *scene) {
             } else {
                 enterDone = FALSE;
             }
-            if (enterDone != 0) {
+            if (enterDone) {
                 scene->mNextState = FRIEND_INFO_STATE_MAIN;
-                if (IsLastProfileId(&GetFriendRecord(*friendIndex)->mProfile.mProfileId) != 0) {
+                if (IsLastProfileId(&GetFriendRecord(*friendIndex)->mProfile.mProfileId)) {
                     PlayFriendInfoVoice();
                 }
             }
             break;
         case FRIEND_INFO_STATE_MAIN:
-            if (scene->mBackPressed == 0) {
+            if (!scene->mBackPressed) {
                 SetKeepTouchEnabled(TRUE);
             }
             if (gConsole->mKeepPress == 1) {
@@ -218,12 +218,12 @@ void UpdateFriendInfoSceneMain(struct FriendInfoScene *scene) {
             if (console->mKeepPressDone == 1) {
                 scene->mNextState = FRIEND_INFO_STATE_OBJ_OUT;
                 StartKeepBackSlideOut();
-            } else if (console->mSubTouchEnabled != 0 && scene->mBackPressed == 0) {
+            } else if (console->mSubTouchEnabled && !scene->mBackPressed) {
                 touchX = gTouchState.mX;
                 touchY = gTouchState.mY;
                 rect = FindRectAtPoint(2, touchX, touchY);
                 if ((gTouchState.mFlags & 2) != 0 && rect == 0) {
-                    InitButton(&scene->mButton, 2, 0x37, 0, 0, 0, 1, 2, 2, 0xa, 0);
+                    InitButton(&scene->mButton, 2, 0x37, FALSE, 0, 0, TRUE, 2, 2, 0xa, 0);
                     PressButton(&scene->mButton, touchX, touchY);
                     scene->mNextState = FRIEND_INFO_STATE_PRESS;
                     SetKeepTouchEnabled(FALSE);
@@ -247,7 +247,7 @@ void UpdateFriendInfoSceneMain(struct FriendInfoScene *scene) {
             } else {
                 leaveDone = FALSE;
             }
-            if (leaveDone != 0) {
+            if (leaveDone) {
                 scene->mNextState = FRIEND_INFO_STATE_BG_OUT;
             }
             break;
@@ -259,10 +259,10 @@ void UpdateFriendInfoSceneMain(struct FriendInfoScene *scene) {
             } else {
                 fadeOutDone = FALSE;
             }
-            if (fadeOutDone != 0) {
+            if (fadeOutDone) {
                 RequestFriendListScene();
                 StopPartnerVoice();
-                if (scene->mErasePending != 0) {
+                if (scene->mErasePending) {
                     ClearFriendRecord(*friendIndex);
                 }
             }
@@ -275,7 +275,7 @@ void UpdateFriendInfoSceneMain(struct FriendInfoScene *scene) {
             break;
         case FRIEND_INFO_STATE_CONFIRM_ERASE:
             window = gMessageWindow;
-            if (window->mIsClosed != 0) {
+            if (window->mIsClosed) {
                 if (window->mChoice != 0) {
                     scene->mNextState = FRIEND_INFO_STATE_MAIN;
                     scene->mBackPressed = FALSE;
@@ -314,7 +314,7 @@ void NopFriendInfoSceneAfterTransfer(void) {}
 void NopSetupFriendInfoSceneEnter(void) {}
 
 void UpdateFriendInfoSceneEnter(void) {
-    if (IsSubBrightnessFadeClear() == 0) {
+    if (!IsSubBrightnessFadeClear()) {
         return;
     }
     FinishConsoleSceneEnter();
@@ -323,5 +323,5 @@ void UpdateFriendInfoSceneEnter(void) {
 void NopSetupFriendInfoSceneLeave(void) {}
 
 void UpdateFriendInfoSceneLeave(void) {
-    gConsole->mLeaveDone = 1;
+    gConsole->mLeaveDone = TRUE;
 }

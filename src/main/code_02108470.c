@@ -66,7 +66,7 @@ void InitDsPoint(struct DsPointScreen *screen) {
     screen->mSeconds = 0x63;
     screen->mNextBg = 0;
     screen->mBgTimer = 0;
-    screen->mText.mUnk_00 = 0;
+    screen->mText.mUnk_00 = FALSE;
     rects = FindConsoleFile(0, "/ds_point.bnbl");
     layout = FindConsoleFile(0, "/ds_point.bncl");
     labels = FindConsoleFile(0, "/ds_point.bnll");
@@ -78,7 +78,7 @@ void InitDsPoint(struct DsPointScreen *screen) {
     SetLayerNceData(0, objBank);
     SetLayerPalette(0, palette);
     SetConsoleMessageFile(0, 0, 5);
-    InitNumberDisplay(&screen->mSecondsDigits, 0, 5, 0, 2, screen->mSeconds, 0, 0xc);
+    InitNumberDisplay(&screen->mSecondsDigits, 0, 5, 0, 2, screen->mSeconds, FALSE, 0xc);
     screen->mTextBox = FindOrCreateObjTextBox(1, objBank, layout, 4, gConsole->mLayer0CharOffset);
     FillObjTextBox(screen->mTextBox, 0);
     InitSlideByOffset(&screen->mLeftSlide, 0, gDsPointLeftSlideCells, 0, -0x40, 0, 0x10);
@@ -104,16 +104,16 @@ void AdvanceDsPoint(struct DsPointScreen *screen) {
     frames = gFieldWork->mModeWork->mTimer + 0x3b;
     screen->mSeconds = (u16) (frames / 0x3c);
     SetNumberDisplayValue(&screen->mSecondsDigits, screen->mSeconds);
-    UpdateSlide(&screen->mLeftSlide, 1);
-    UpdateSlide(&screen->mTopSlide, 1);
+    UpdateSlide(&screen->mLeftSlide, TRUE);
+    UpdateSlide(&screen->mTopSlide, TRUE);
     if (GetDsRoundKind() == 4) {
         StartSlideOut(&screen->mLeftSlide);
         StartSlideOut(&screen->mTopSlide);
-    } else if (text->mTextRequested != 0) {
+    } else if (text->mTextRequested) {
         font = GetLayerLabelLayout(0);
         FillObjTextBox(screen->mTextBox, 0);
         PrintTextBox(1, font, 4, 0, text->mText);
-        text->mTextRequested = 0;
+        text->mTextRequested = FALSE;
         StartSlideIn(&screen->mLeftSlide);
         StartSlideIn(&screen->mTopSlide);
     }
@@ -125,13 +125,13 @@ void AdvanceDsPoint(struct DsPointScreen *screen) {
     screen->mBgTimer = timer - 1;
     remaining = screen->mBgTimer;
     if (remaining == 0x75) {
-        SetConsolePlanesVisible(0, 4, 1);
+        SetConsolePlanesVisible(0, 4, TRUE);
         return;
     }
     if (remaining != 0) {
         return;
     }
-    SetConsolePlanesVisible(0, 4, 0);
+    SetConsolePlanesVisible(0, 4, FALSE);
 }
 
 void NopSetupDsPointMain(void) {}
@@ -155,6 +155,6 @@ void AdvanceDsPointClose(struct DsPointScreen *screen) {
     if (screen->mStateFrames <= 2) {
         return;
     }
-    SetConsolePlanesVisible(0, 4, 0);
+    SetConsolePlanesVisible(0, 4, FALSE);
     gPanel->mCloseDone = TRUE;
 }

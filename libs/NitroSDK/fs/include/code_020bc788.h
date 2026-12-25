@@ -20,7 +20,7 @@ struct PointChain {
     /* 14 */ s16 mAnchorMode;
     /* 16 */ u8 pad_16[0x2];
     /* 18 */ s32 mSegmentLength;
-    /* 1c */ s32 mEndsSwapped;
+    /* 1c */ BOOL mEndsSwapped;
     /* 20 */ MtxFx43 mSegmentMtx[3];
 };
 

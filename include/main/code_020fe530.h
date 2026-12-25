@@ -22,7 +22,7 @@ struct ItemGroupScene {
 
 extern struct SceneHandlers gItemGroupSceneHandlers;
 
-s32 IsConsoleHeapRecorded(void);
+BOOL IsConsoleHeapRecorded(void);
 NNSFndHeapHandle GetConsoleArchiveHeap(void);
 void InitItemGroupScene(struct ItemGroupScene *param);
 void NopUpdateItemGroupScene(void);

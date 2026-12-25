@@ -37,7 +37,7 @@ extern u16 gWirelessAllowedChannels;
 extern u16 gWirelessShuttingDown;
 extern u16 gWirelessAid;
 extern u16 gWirelessTgid;
-extern s32 gWirelessBusy;
+extern BOOL gWirelessBusy;
 extern char *gWirelessApiUndefinedPtr;
 extern char *gWirelessExtraApiNames[4];
 extern char *gWirelessStateNames[12];

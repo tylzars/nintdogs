@@ -53,8 +53,8 @@ struct PanelState {
     /* 160 */ struct DsPointText mDsPointText;
     /* 184 */ struct Unk020f8ca0 mDsJudgeScores;
     /* 194 */ u8 pad_194[0x4];
-    /* 198 */ s32 mOpenDone;
-    /* 19c */ s32 mCloseDone;
+    /* 198 */ BOOL mOpenDone;
+    /* 19c */ BOOL mCloseDone;
 };
 
 extern struct PanelHandlers *gPanels[];

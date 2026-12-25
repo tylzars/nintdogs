@@ -36,9 +36,9 @@ struct KeyboardScene {
     /* 0038 */ struct KeyFlash mKeyFlashes[10];
     /* 0060 */ u8 pad_60[0x4];
     /* 0064 */ u16 mScreenMap[0x400];
-    /* 0864 */ s32 mIsShiftOn;
-    /* 0868 */ s32 mIsCapsOn;
-    /* 086c */ s32 mAreLabelsPending;
+    /* 0864 */ BOOL mIsShiftOn;
+    /* 0868 */ BOOL mIsCapsOn;
+    /* 086c */ BOOL mAreLabelsPending;
     /* 0870 */ s32 mButtonTimer;
     /* 0874 */ s32 mTextCapacity;
     /* 0878 */ u16 mTextX;
@@ -57,7 +57,7 @@ extern u8 *gKeyboardLayoutStems[];
 extern struct SceneHandlers gKeyboardSceneHandlers;
 extern u16 gKeyboardText[];
 
-void SetupKeyboardLayout(struct KeyboardScene *keyboard, s32 layout, s32 playSound);
+void SetupKeyboardLayout(struct KeyboardScene *keyboard, s32 layout, BOOL playSound);
 void InitKeyboardText(struct KeyboardScene *keyboard);
 void ShowKeyboardTextFrame(struct KeyboardScene *keyboard);
 void InitKeyboardScene(struct KeyboardScene *keyboard);

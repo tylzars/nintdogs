@@ -29,7 +29,7 @@ void UpdateWalkReturnFieldState(struct FieldControl *control) {
             TryFinishFieldEnter(control);
             return;
         case 1:
-            if (gMessageWindow->mIsClosed == 0) {
+            if (!gMessageWindow->mIsClosed) {
                 return;
             }
             control->mStep = 2;
@@ -37,7 +37,7 @@ void UpdateWalkReturnFieldState(struct FieldControl *control) {
             control->mExitCode = 2;
             return;
         case 4:
-            if (IsFieldLeaveDone(control) == 0) {
+            if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
@@ -53,7 +53,7 @@ void UpdateWalkReturnFieldState(struct FieldControl *control) {
 s32 RunWalk(struct DogSelectArgs *args) {
     s32 dogIndex;
     s32 returnValue;
-    s32 running;
+    BOOL running;
     void *heap;
     struct WalkRun *walkRun;
     void *task;
@@ -62,29 +62,29 @@ s32 RunWalk(struct DogSelectArgs *args) {
 
     dogIndex = args->mDogIndex;
     returnValue = 0;
-    running = 1;
+    running = TRUE;
     heap = GetHeap(GetCurrentHeapCall());
     walkRun = HeapAlloc(heap, 0x2324);
     walkRun->mIsFirstPass = running;
     walkRun->mDogIndex = dogIndex;
-    walkRun->mIsMeetDone = 0;
+    walkRun->mIsMeetDone = FALSE;
     gWalkRun = walkRun;
     CreateWalkData(heap);
     ResetNpcMessages();
     task = taskWork;
-    while (running != 0) {
+    while (running) {
         ResetWalkData();
         SetupWalkField(args->mDogIndex);
         InitHeapCall(task, RunField);
         exitCode = RunHeapCall(task, NULL);
-        gWalkRun->mIsFirstPass = 0;
-        gWalkRun->mIsMeetDone = 0;
+        gWalkRun->mIsFirstPass = FALSE;
+        gWalkRun->mIsMeetDone = FALSE;
         switch (exitCode) {
             case 1:
-                running = 0;
+                running = FALSE;
                 break;
             case 9:
-                running = 0;
+                running = FALSE;
                 returnValue = 1;
                 break;
             case 6:
@@ -101,7 +101,7 @@ s32 RunWalk(struct DogSelectArgs *args) {
                 SetupWalkMeetField(args->mDogIndex);
                 InitHeapCall(task, RunField);
                 RunHeapCall(task, NULL);
-                gWalkRun->mIsMeetDone = (s16) 1;
+                gWalkRun->mIsMeetDone = (s16) TRUE;
                 break;
             case 0x12:
                 RunOverlayEntry(0x15, 1);
@@ -290,7 +290,7 @@ void UpdateBathFieldState(struct FieldControl *control) {
         case 2:
             return;
         case 0:
-            if (TryFinishFieldEnter(control) != 0) {
+            if (TryFinishFieldEnter(control)) {
                 control->mRunStep = 0;
             }
             return;
@@ -306,10 +306,10 @@ void UpdateBathFieldState(struct FieldControl *control) {
                         control->mExitCode = 7;
                         return;
                     }
-                    if (IsBathCompleteTimerDone() != 0) {
+                    if (IsBathCompleteTimerDone()) {
                         control->mRunStep = 1;
                         control->mStateFrames = 0;
-                        OpenMessageWindow(2, 0xdba, 0, GetBathOrBrushingMessageInsert, 1);
+                        OpenMessageWindow(2, 0xdba, 0, GetBathOrBrushingMessageInsert, TRUE);
                         fieldControl = gFieldControl;
                         fieldControl->mFlags &= ~1;
                         return;
@@ -334,7 +334,7 @@ void UpdateBathFieldState(struct FieldControl *control) {
                     RequestFieldItemLoad(control);
                     return;
                 case 1:
-                    if (gMessageWindow->mIsClosed == 0) {
+                    if (!gMessageWindow->mIsClosed) {
                         return;
                     }
                     control->mStep = 2;
@@ -359,7 +359,7 @@ void UpdateBrushingFieldState(struct FieldControl *control) {
         case 2:
             return;
         case 0:
-            if (TryFinishFieldEnter(control) != 0) {
+            if (TryFinishFieldEnter(control)) {
                 control->mRunStep = 0;
             }
             return;
@@ -377,17 +377,17 @@ void UpdateBrushingFieldState(struct FieldControl *control) {
                         control->mExitCode = 7;
                         return;
                     }
-                    if (IsBrushedDogClean(brush) == 0) {
+                    if (!IsBrushedDogClean(brush)) {
                         return;
                     }
                     control->mRunStep = 1;
                     control->mStateFrames = 0;
-                    OpenMessageWindow(2, 0xdba, 0, GetBathOrBrushingMessageInsert, 1);
+                    OpenMessageWindow(2, 0xdba, 0, GetBathOrBrushingMessageInsert, TRUE);
                     fieldControl = gFieldControl;
                     fieldControl->mFlags &= ~1;
                     return;
                 case 1:
-                    if (gMessageWindow->mIsClosed == 0) {
+                    if (!gMessageWindow->mIsClosed) {
                         return;
                     }
                     control->mStep = 2;

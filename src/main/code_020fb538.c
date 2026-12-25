@@ -18,12 +18,12 @@ void InitCountTxtPanel(struct CountTxtPanel *countTxt) {
     cellLayout = FindConsoleFile(0, "/count_txt.bncl");
     nceData = FindConsoleFile(0, "/count_txt.nce.bncd");
     paletteData = FindConsoleFile(0, "/count_txt.NCLR");
-    SetLayerRects(0, 0);
+    SetLayerRects(0, NULL);
     SetLayerCellLayout(0, cellLayout);
     SetLayerNceData(0, nceData);
     SetLayerPalette(0, paletteData);
-    SetCellVisible(0, 1, 0);
-    SetCellVisible(0, 0, 1);
+    SetCellVisible(0, 1, FALSE);
+    SetCellVisible(0, 0, TRUE);
 }
 
 void NopAdvanceCountTxtPanel(void) {}
@@ -39,7 +39,7 @@ void AdvanceCountTxtPanelOpen(void) {
 }
 
 void SetupCountTxtPanelClose(void) {
-    SetCellVisible(0, 0, 0);
+    SetCellVisible(0, 0, FALSE);
 }
 
 void AdvanceCountTxtPanelClose(void) {

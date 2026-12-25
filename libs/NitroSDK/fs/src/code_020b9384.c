@@ -36,7 +36,7 @@ void SetDogCameraSelectedDog(struct DogCamera *camera, s32 dogIndex) {
     if (GetDogCameraSkipBit(dog) != 0) {
         return;
     }
-    camera->mIsHeld = 0;
+    camera->mIsHeld = FALSE;
     camera->mNextState = 4;
     camera->mNextDogIndex = dogIndex;
     camera->mNextBlendKind = CAMERA_BLEND_DEFAULT;
@@ -46,7 +46,7 @@ void SetDogCameraSelectedDog(struct DogCamera *camera, s32 dogIndex) {
 }
 
 void ClearDogCameraSelectedDog(struct DogCamera *camera) {
-    if (camera->mIsHeld == 1) {
+    if (camera->mIsHeld == TRUE) {
         return;
     }
     camera->mNextState = 2;
@@ -64,7 +64,7 @@ void RequestDogCameraState(struct DogCamera *camera, s32 state, s32 dogIndex, s3
 }
 
 struct DogCamera *RequestDogCameraCut(struct DogCamera *camera) {
-    camera->mCutRequested = 1;
+    camera->mCutRequested = TRUE;
     return camera;
 }
 

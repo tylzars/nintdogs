@@ -8,20 +8,20 @@ BOOL PickDogState673To716Next(struct DogObject *dog, struct DogObject *otherDog,
     s32 highAxisX4;
     s32 highOffsetZ4;
     s32 highAxisZ4;
-    s32 isHighMinusSide4;
+    BOOL isHighMinusSide4;
     u16 highRoll1;
     s32 highOffsetX1;
     s32 highAxisX1;
     s32 highOffsetZ1;
     s32 highAxisZ1;
-    s32 isHighMinusSide1;
+    BOOL isHighMinusSide1;
     u16 lowRoll0;
     u16 lowRoll4;
     s32 lowOffsetX4;
     s32 lowAxisX4;
     s32 lowOffsetZ4;
     s32 lowAxisZ4;
-    s32 isLowMinusSide4;
+    BOOL isLowMinusSide4;
     u16 lowRoll7;
     u16 lowRoll8;
     u16 lowRoll1;
@@ -29,18 +29,18 @@ BOOL PickDogState673To716Next(struct DogObject *dog, struct DogObject *otherDog,
     s32 lowAxisX1;
     s32 lowOffsetZ1;
     s32 lowAxisZ1;
-    s32 isLowMinusSide1;
+    BOOL isLowMinusSide1;
     Vec3 highOtherPos1;
     Vec3 highOtherPos4;
     Vec3 lowOtherPos1;
     Vec3 lowOtherPos4;
 
-    if (PickDogReaction(dog, otherDog) >= 1 && IsDogKindReplaced(dog) == 0) {
+    if (PickDogReaction(dog, otherDog) >= 1 && !IsDogKindReplaced(dog)) {
         isHighReaction = TRUE;
     } else {
         isHighReaction = FALSE;
     }
-    if (isHighReaction != 0) {
+    if (isHighReaction) {
         switch (kind) {
             case 0:
                 highRoll0 = PickRandomBelow_inline(8);
@@ -79,13 +79,13 @@ BOOL PickDogState673To716Next(struct DogObject *dog, struct DogObject *otherDog,
                         highAxisX1 = dog->mSideAxis.x;
                         highOffsetZ1 = highOtherPos1.z - dog->mPos.z;
                         highAxisZ1 = dog->mSideAxis.z;
-                        isHighMinusSide1 = 0;
+                        isHighMinusSide1 = FALSE;
                         if (MUL_FIXED12_ROUNDED(highOffsetX1, highAxisX1) +
                                 MUL_FIXED12_ROUNDED(highOffsetZ1, highAxisZ1) <=
                             0) {
-                            isHighMinusSide1 = 1;
+                            isHighMinusSide1 = TRUE;
                         }
-                        if ((s16) isHighMinusSide1 == 0) {
+                        if ((s16) isHighMinusSide1 == FALSE) {
                             SetDogState(dog, 0x2b7);
                         } else {
                             SetDogState(dog, 0x2b8);
@@ -102,12 +102,12 @@ BOOL PickDogState673To716Next(struct DogObject *dog, struct DogObject *otherDog,
                 highAxisX4 = dog->mSideAxis.x;
                 highOffsetZ4 = highOtherPos4.z - dog->mPos.z;
                 highAxisZ4 = dog->mSideAxis.z;
-                isHighMinusSide4 = 0;
+                isHighMinusSide4 = FALSE;
                 if (MUL_FIXED12_ROUNDED(highOffsetX4, highAxisX4) + MUL_FIXED12_ROUNDED(highOffsetZ4, highAxisZ4) <=
                     0) {
-                    isHighMinusSide4 = 1;
+                    isHighMinusSide4 = TRUE;
                 }
-                if ((s16) isHighMinusSide4 == 0) {
+                if ((s16) isHighMinusSide4 == FALSE) {
                     SetDogState(dog, 0x2c1);
                 } else {
                     SetDogState(dog, 0x2c2);
@@ -176,12 +176,12 @@ BOOL PickDogState673To716Next(struct DogObject *dog, struct DogObject *otherDog,
                         lowAxisX1 = dog->mSideAxis.x;
                         lowOffsetZ1 = lowOtherPos1.z - dog->mPos.z;
                         lowAxisZ1 = dog->mSideAxis.z;
-                        isLowMinusSide1 = 0;
+                        isLowMinusSide1 = FALSE;
                         if (MUL_FIXED12_ROUNDED(lowOffsetX1, lowAxisX1) + MUL_FIXED12_ROUNDED(lowOffsetZ1, lowAxisZ1) <=
                             0) {
-                            isLowMinusSide1 = 1;
+                            isLowMinusSide1 = TRUE;
                         }
-                        if ((s16) isLowMinusSide1 == 0) {
+                        if ((s16) isLowMinusSide1 == FALSE) {
                             SetDogState(dog, 0x2b7);
                         } else {
                             SetDogState(dog, 0x2b8);
@@ -216,12 +216,12 @@ BOOL PickDogState673To716Next(struct DogObject *dog, struct DogObject *otherDog,
                         lowAxisX4 = dog->mSideAxis.x;
                         lowOffsetZ4 = lowOtherPos4.z - dog->mPos.z;
                         lowAxisZ4 = dog->mSideAxis.z;
-                        isLowMinusSide4 = 0;
+                        isLowMinusSide4 = FALSE;
                         if (MUL_FIXED12_ROUNDED(lowOffsetX4, lowAxisX4) + MUL_FIXED12_ROUNDED(lowOffsetZ4, lowAxisZ4) <=
                             0) {
-                            isLowMinusSide4 = 1;
+                            isLowMinusSide4 = TRUE;
                         }
-                        if ((s16) isLowMinusSide4 == 0) {
+                        if ((s16) isLowMinusSide4 == FALSE) {
                             SetDogState(dog, 0x2c1);
                         } else {
                             SetDogState(dog, 0x2c2);

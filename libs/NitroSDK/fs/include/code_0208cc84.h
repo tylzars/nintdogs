@@ -3,8 +3,8 @@
 #include "types.h"
 
 struct MusicModeState {
-    /* 0 */ s32 mIsTrack3On;
-    /* 4 */ s32 mIsTrack5On;
+    /* 0 */ BOOL mIsTrack3On;
+    /* 4 */ BOOL mIsTrack5On;
     /* 8 */ s32 mMode;
 };
 
@@ -28,8 +28,8 @@ struct JingleWork {
     /* 00 */ struct NNSSndSeqPlayer *mJingleHandle;
     /* 04 */ s32 mMusicDivisor;
     /* 08 */ s32 mRestoreFrameCount;
-    /* 0c */ s32 mIsRestorePending;
-    /* 10 */ s32 mUnk_10;
+    /* 0c */ BOOL mIsRestorePending;
+    /* 10 */ BOOL mUnk_10;
 };
 
 struct MusicWork {
@@ -43,14 +43,14 @@ struct MusicWork {
     /* 014 */ s32 pad_14[1];
     /* 018 */ u16 mFadeFrames;
     /* 01a */ u16 mFadeFrameCount;
-    /* 01c */ s32 mIsFading;
+    /* 01c */ BOOL mIsFading;
     /* 020 */ s16 mScreenOffSeqArcNo;
     /* 022 */ s16 mItemMusicVolume;
     /* 024 */ u16 mItemMusicPercent;
     /* 026 */ s16 mItemMusicSeqNo;
     /* 028 */ u16 mIsItemMusicPending;
     /* 02a */ u8 pad_2a[0x2];
-    /* 02c */ s32 mIsItemMusicOn;
+    /* 02c */ BOOL mIsItemMusicOn;
     /* 030 */ s16 mRecordStartPos;
     /* 032 */ s16 mSpeedOffset;
     /* 034 */ s16 mRecordSeqPos;
@@ -58,11 +58,11 @@ struct MusicWork {
     /* 038 */ u16 mSilentFrames;
     /* 03a */ u8 pad_3a[0x2];
     /* 03c */ s32 mRecordPlayPos;
-    /* 040 */ s32 mIsRecordPlaying;
-    /* 044 */ s32 mIsEndNoiseOn;
-    /* 048 */ s32 mIsEndNoiseRequested;
-    /* 04c */ s32 mIsScratching;
-    /* 050 */ s32 mIsScratchRequested;
+    /* 040 */ BOOL mIsRecordPlaying;
+    /* 044 */ BOOL mIsEndNoiseOn;
+    /* 048 */ BOOL mIsEndNoiseRequested;
+    /* 04c */ BOOL mIsScratching;
+    /* 050 */ BOOL mIsScratchRequested;
     /* 054 */ s16 *mPitchCentTable;
     /* 058 */ s16 mPausedSeqPos;
     /* 05a */ u8 pad_5a[0x2];
@@ -71,10 +71,10 @@ struct MusicWork {
     /* 0dc */ s16 mTrackVolumeTargets[16];
     /* 0fc */ u16 mMovingTrackMask;
     /* 0fe */ u8 pad_fe[0x2];
-    /* 100 */ s32 mIsTrackMixOn;
+    /* 100 */ BOOL mIsTrackMixOn;
     /* 104 */ s32 mUnk_104;
-    /* 108 */ s32 mIsLoweredForVoice;
-    /* 10c */ s32 mIsLoweredForMessage;
+    /* 108 */ BOOL mIsLoweredForVoice;
+    /* 10c */ BOOL mIsLoweredForMessage;
 };
 
 extern const s16 gJingleSeqNos[];

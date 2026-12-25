@@ -57,7 +57,7 @@ const struct ItemPickEntry *GetItemBoxContents(struct ItemObject *item) {
     contents = item->mWork;
     dog = GetDogObject(item->mStatus.mHolderIndex);
     if (*contents == NULL) {
-        *contents = PickRandomItem(GetDogPoints(dog), 1, 0);
+        *contents = PickRandomItem(GetDogPoints(dog), TRUE, 0);
     }
     return *contents;
 }

@@ -5,7 +5,7 @@
 struct CellLayer;
 
 struct BgImage {
-    /* 00 */ s32 mTransferPending;
+    /* 00 */ BOOL mTransferPending;
     /* 04 */ s32 mCharSize;
     /* 08 */ void *mChars;
     /* 0c */ struct Unk02073888B *mPalette;

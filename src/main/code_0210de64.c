@@ -55,7 +55,7 @@ static inline void CollideBubble_inline(struct ItemObject *item, struct BubbleWo
         hitVec->z = i;
         for (; i < 3; i++) {
             dog = GetDogObject(i);
-            if (dog != NULL && PushOutOfDogBody(dog, &item->mMotion.mPos, radius, hitVec) != 0) {
+            if (dog != NULL && PushOutOfDogBody(dog, &item->mMotion.mPos, radius, hitVec)) {
                 BurstBubble(item);
                 RequestDogEvent(dog, 3);
                 return;
@@ -78,7 +78,7 @@ static inline void CollideBubble_inline(struct ItemObject *item, struct BubbleWo
         wallVec->y = 0;
         wallVec->z = 0;
         if (AddWallPush(&item->mMotion.mPos, radius, ComputeItemWallRadius(item->mStatus.mActiveFrames, 0x1000),
-                        &wallBuf) != 0) {
+                        &wallBuf)) {
             item->mMotion.mVelocity.x = -item->mMotion.mVelocity.x;
             item->mMotion.mVelocity.z = -item->mMotion.mVelocity.z;
         }
@@ -104,7 +104,7 @@ void UpdateBubbleState1(struct ItemObject *item) {
         RequestItemAwaitTouch(item);
         return;
     }
-    if (bubble->mLaunchRequested != 0) {
+    if (bubble->mLaunchRequested) {
         if (bubble->mEmitter != NULL) {
             RecreateBubbleEmitter_inline(item, 0x11, PlaceBubbleRecycleEmitter);
             RequestItemAwaitTouch(item);
@@ -118,14 +118,14 @@ void UpdateBubbleState1(struct ItemObject *item) {
         randomZ = NextItemRandom_inline();
         item->mMotion.mVelocity.x += MUL_FIXED12_ROUNDED(randomX, 0x80) - 0x40;
         item->mMotion.mVelocity.z += MUL_FIXED12_ROUNDED(randomZ, 0x80) - 0x40;
-        bubble->mRising = bubble->mRising == 0;
+        bubble->mRising = bubble->mRising == FALSE;
     }
-    if (bubble->mRising != 0) {
+    if (bubble->mRising) {
         if ((NextItemRandom_inline() & 1) == 0) {
             item->mMotion.mVelocity.y++;
         }
     }
-    if (bubble->mRising == 0) {
+    if (!bubble->mRising) {
         if ((NextItemRandom_inline() & 1) == 0) {
             item->mMotion.mVelocity.y--;
         }

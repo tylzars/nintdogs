@@ -21,7 +21,7 @@ struct DogCameraIdle {
     /* 0 */ s32 mIdleTimer;
     /* 4 */ s16 mShotTimer;
     /* 6 */ u8 pad_06[0x2];
-    /* 8 */ s32 mIsIdle;
+    /* 8 */ BOOL mIsIdle;
 };
 
 struct DogCamera {
@@ -37,7 +37,7 @@ struct DogCamera {
     /* 42 */ u8 pad_42[0x2];
     /* 44 */ s32 mNextBlendKind;
     /* 48 */ s32 mBlendKind;
-    /* 4c */ s32 mCutRequested;
+    /* 4c */ BOOL mCutRequested;
     /* 50 */ s16 mTargetEaseTimer;
     /* 52 */ u8 pad_52[0x2];
     /* 54 */ Vec3 mEaseStartTarget;
@@ -45,8 +45,8 @@ struct DogCamera {
         /* 60 */ struct DogCameraIdle mIdle;
         /* 60 */ struct DogCameraMode3State mUnk_60B;
     };
-    /* 6c */ s32 mIsHeld;
-    /* 70 */ s32 mFieldViewPending;
+    /* 6c */ BOOL mIsHeld;
+    /* 70 */ BOOL mFieldViewPending;
     /* 74 */ u16 mCircleAngle;
     /* 76 */ s16 mPrevItemKind;
 };

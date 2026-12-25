@@ -65,7 +65,7 @@ void OrderInterior(u16 interiorId);
 BOOL TryFinishInteriorOrder(void);
 BOOL IsInteriorOrderPending(void);
 s32 GetInteriorId(void);
-s32 ReturnFalseSaveData(void);
+BOOL ReturnFalseSaveData(void);
 s32 NopSaveData();
 void SetDiscId(s32 discId);
 s32 GetWirelessSearch(void);

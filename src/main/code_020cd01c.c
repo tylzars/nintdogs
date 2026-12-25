@@ -32,7 +32,7 @@ struct ContestRecord *GetContestRecord(s32 contest, s32 contestClass) {
     return record;
 }
 
-s32 IsBetterContestResult(struct ContestRecord *record, s32 contest, s32 place, s32 score, s16 time) {
+BOOL IsBetterContestResult(struct ContestRecord *record, s32 contest, s32 place, s32 score, s16 time) {
     BOOL better;
 
     better = FALSE;
@@ -74,7 +74,7 @@ void SetBestContestRecord(struct DogSaveData *dog, s32 contest, s32 contestClass
         return;
     }
     record = &gSaveData->mMainData->mContestRecords[(s16) contest][(s16) (contestClass - 2)];
-    if (IsBetterContestResult(record, contest, place, score, time) == 0) {
+    if (!IsBetterContestResult(record, contest, place, score, time)) {
         return;
     }
     record->mDogBreed = dog->mBreed;
@@ -95,7 +95,7 @@ void SetBestContestRecord(struct DogSaveData *dog, s32 contest, s32 contestClass
     record->mTime = time;
 }
 
-s32 IsTimeStampValid(struct TimeStamp *stamp) {
+BOOL IsTimeStampValid(struct TimeStamp *stamp) {
     BOOL valid;
     s16 i;
     struct RTCDate date;
@@ -108,7 +108,7 @@ s32 IsTimeStampValid(struct TimeStamp *stamp) {
             break;
         }
     }
-    if (valid != 0) {
+    if (valid) {
         date.mYear = stamp->mYear;
         date.mMonth = stamp->mMonth;
         date.mDay = stamp->mDay;
@@ -116,7 +116,7 @@ s32 IsTimeStampValid(struct TimeStamp *stamp) {
         time.mHour = stamp->mHour;
         time.mMinute = stamp->mMinute;
         time.mSecond = stamp->mSecond;
-        valid = IsRtcDateValid(&date) != 0 && IsRtcTimeValid(&time) != 0;
+        valid = IsRtcDateValid(&date) != FALSE && IsRtcTimeValid(&time) != FALSE;
     }
     return valid;
 }
@@ -142,7 +142,7 @@ void WriteTimeStamp(struct TimeStamp *stamp, struct RTCDate *date, struct RTCTim
     FillTimeStamp(stamp, date, time);
 }
 
-static inline s32 IsLeapYear(s32 year) {
+static inline BOOL IsLeapYear(s32 year) {
     BOOL leap;
     u32 fullYear;
 
@@ -159,7 +159,7 @@ static inline s32 SumStartMonthDays(struct RTCDate *date) {
     s32 days;
     u32 i;
 
-    leapDay = IsLeapYear(date->mYear) != 0 ? 1 : 0;
+    leapDay = IsLeapYear(date->mYear) ? 1 : 0;
     days = 0;
     for (i = 1; i <= date->mMonth - 1; i++) {
         days += gDaysInMonth[i];
@@ -274,7 +274,7 @@ s64 MeasureSecondsSinceStamp(struct TimeStamp *stamp, struct RTCDate *date, stru
             break;
         }
     }
-    if (sameConsole != 0) {
+    if (sameConsole) {
         clockOffset = GetClockOffset();
         stampOffset = (s64) stamp->mClockOffsetHigh << 32 | (u32) stamp->mClockOffsetLow;
         stampDate.mYear = stamp->mYear;

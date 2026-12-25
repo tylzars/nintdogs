@@ -12,8 +12,8 @@ struct AgilitySeesaw {
     /* 14 */ s32 mTiltMax;
     /* 18 */ s32 mDogFrames;
     /* 1c */ s32 mTiltPerFrame;
-    /* 20 */ s32 mAtMaxTilt;
-    /* 24 */ s32 mAtMinTilt;
+    /* 20 */ BOOL mAtMaxTilt;
+    /* 24 */ BOOL mAtMinTilt;
     /* 28 */ MtxFx43 mBoardMtx;
     /* 58 */ struct ModelObject *mBase;
     /* 5c */ struct ModelObject *mBoard;

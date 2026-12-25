@@ -211,7 +211,7 @@ struct CompeLogo *CreateCompeLogo(void *heap, s32 compeKind, s32 compeClass) {
     char path[64];
 
     logo = HeapAlloc(heap, 0x3c);
-    logo->mStarted = 0;
+    logo->mStarted = FALSE;
     logo->mCompeKind = compeKind;
     logo->mSlideFrames = 0;
     logo->mCells = NULL;
@@ -269,7 +269,7 @@ void UpdateCompeLogo(void) {
         return;
     }
     oam = gFieldWork->mMainOam;
-    if (logo->mStarted == 1) {
+    if (logo->mStarted == TRUE) {
         logo->mSlideFrames++;
         if (gCompeLogo->mSlideFrames > 0) {
             frames = gCompeLogo->mSlideFrames;
@@ -316,8 +316,8 @@ void StartCompeLogo(void) {
     if (!logo) {
         return;
     }
-    if (logo->mStarted == 0) {
-        logo->mStarted = 1;
+    if (!logo->mStarted) {
+        logo->mStarted = TRUE;
     }
 }
 
@@ -354,7 +354,7 @@ void UpdateCompeEndTask(struct FieldModeWork *task) {
         default:
             return;
         case 0x600:
-            if (IsDcScriptResultCue() == 0) {
+            if (!IsDcScriptResultCue()) {
                 return;
             }
             task->mState = 0x601;
@@ -362,7 +362,7 @@ void UpdateCompeEndTask(struct FieldModeWork *task) {
             StartFadeToFadedPositive(0x1e);
             return;
         case 0x601:
-            if (AreBrightnessFadesFaded() != 0) {
+            if (AreBrightnessFadesFaded()) {
                 task->mStateFrames++;
             }
             if (task->mStateFrames < 0x1e) {
@@ -391,9 +391,9 @@ void UpdateCompeEndTask(struct FieldModeWork *task) {
             PlayJingleAndLowerMusic(sound, 0x7f);
             return;
         case 0x602:
-            if (IsScriptTextDone() != 0) {
+            if (IsScriptTextDone()) {
                 task->mState = 1;
-                task->mDone = 1;
+                task->mDone = TRUE;
             }
             return;
     }
@@ -423,7 +423,7 @@ void UpdateScriptState(struct FieldControl *field) {
             TryFinishFieldEnter(field);
             return;
         case 1:
-            if (IsScriptTextDone() == 0) {
+            if (!IsScriptTextDone()) {
                 return;
             }
             page = GetScriptLine();
@@ -443,7 +443,7 @@ void UpdateScriptState(struct FieldControl *field) {
             }
             return;
         case 4:
-            if (IsIdleScene() == 0) {
+            if (!IsIdleScene()) {
                 return;
             }
             EnterNextFieldState(field);

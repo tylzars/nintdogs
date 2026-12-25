@@ -25,7 +25,7 @@ void SetupOptionTopSceneEnter(void) {
 
 void UpdateOptionTopSceneEnter(void) {
     if (gConsole->mPrevScene == 5) {
-        if (IsSubBrightnessFadeClear() != 0) {
+        if (IsSubBrightnessFadeClear()) {
             return;
         }
         FinishConsoleSceneEnter();
@@ -41,14 +41,14 @@ void UpdateOptionTopSceneLeave(struct OptionTopScene *scene) {
         if (!IsSubBrightnessFadeFaded()) {
             return;
         }
-        gConsole->mLeaveDone = 1;
+        gConsole->mLeaveDone = TRUE;
         return;
     }
-    gConsole->mLeaveDone = 1;
+    gConsole->mLeaveDone = TRUE;
 }
 
 BOOL IsItemView3dCreated(void) {
-    s32 created;
+    BOOL created;
 
     if (gItemView3d) {
         created = TRUE;
@@ -65,10 +65,10 @@ struct ItemView3d *CreateItemView3d(NNSFndHeapHandle heap, struct View3d *view) 
     gItemView3d->mLoader = CreateModelLoader(heap);
     gItemView3d->mLoader->mModelCallback = SetItemView3dModel;
     gItemView3d->mModel = NULL;
-    gItemView3d->mVisible = 1;
+    gItemView3d->mVisible = TRUE;
     gItemView3d->mModelId = ITEM_VIEW_ITEM_NONE;
-    gItemView3d->mLoadRequested = 0;
-    gItemView3d->mLoading = 0;
+    gItemView3d->mLoadRequested = FALSE;
+    gItemView3d->mLoading = FALSE;
     itemView = gItemView3d;
     itemView->mView3d = view;
     return itemView;
@@ -101,7 +101,7 @@ void UpdateItemView3d(void) {
 
     UpdateModelLoader(gItemView3d->mLoader);
     checkView = gItemView3d;
-    if (checkView->mLoadRequested != 0) {
+    if (checkView->mLoadRequested) {
         ResetModelRequests(checkView->mLoader);
         loadView = gItemView3d;
         AddItemModelRequest(loadView->mLoader, loadView->mModelId, 1, 0x88);
@@ -112,9 +112,9 @@ void UpdateItemView3d(void) {
         distanceView = gItemView3d;
         distanceValue = distanceView->mItem->mViewDistance << 0xc;
         distanceView->mCameraDistance = distanceValue / 10;
-        gItemView3d->mLoadRequested = 0;
+        gItemView3d->mLoadRequested = FALSE;
         gItemView3d->mModelId = ITEM_VIEW_ITEM_NONE;
-        gItemView3d->mLoading = 1;
+        gItemView3d->mLoading = TRUE;
     }
     if (gItemView3d->mModel == NULL) {
         return;
@@ -197,7 +197,7 @@ void RotateItemView3dModel(void) {
     matrix->mRows[2].y = rowZ.y;
     matrix->mRows[2].z = rowZ.z;
     itemView = gItemView3d;
-    if (itemView->mVisible != 0) {
+    if (itemView->mVisible) {
         shownModel = itemView->mModel;
         shownModel->mModelFlags &= ~1;
     } else {
@@ -299,7 +299,7 @@ void SetItemView3dModel(struct ModelLoader *loader, s32 event, s32 slot) {
             SetModelLightFlags(gItemView3d->mModel, 3);
             loadedView = gItemView3d;
             if (loadedView->mModelId == ITEM_VIEW_ITEM_NONE) {
-                loadedView->mLoading = 0;
+                loadedView->mLoading = FALSE;
             } else {
                 RequestModelRelease(loadedView->mLoader);
             }
@@ -308,7 +308,7 @@ void SetItemView3dModel(struct ModelLoader *loader, s32 event, s32 slot) {
     if (event != 2) {
         return;
     }
-    gItemView3d->mLoadRequested = 1;
+    gItemView3d->mLoadRequested = TRUE;
     gItemView3d->mModel = NULL;
 }
 
@@ -321,10 +321,10 @@ void RequestItemView3dItem(s32 kind, s32 number) {
     found = gItemView3d;
     found->mModelId = found->mItem->mModelId;
     pending = gItemView3d;
-    if (pending->mLoading != 0) {
+    if (pending->mLoading) {
         return;
     }
-    pending->mLoadRequested = 1;
+    pending->mLoadRequested = TRUE;
     shown = gItemView3d;
     if (!shown->mModel) {
         return;
@@ -333,13 +333,13 @@ void RequestItemView3dItem(s32 kind, s32 number) {
 }
 
 void ShowItemView3dModel(void) {
-    gItemView3d->mVisible = 1;
+    gItemView3d->mVisible = TRUE;
 }
 
 struct ItemView3d *HideItemView3dModel(void) {
     struct ItemView3d *itemView;
 
     itemView = gItemView3d;
-    itemView->mVisible = 0;
+    itemView->mVisible = FALSE;
     return itemView;
 }

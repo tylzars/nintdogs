@@ -34,13 +34,13 @@ struct NumberDisplay {
     /* 1c */ u16 mHiddenDigitShift;
     /* 1e */ u8 pad_1e[0x2];
     /* 20 */ s32 mInitialValue;
-    /* 24 */ s32 mHideLeadingZeros;
+    /* 24 */ BOOL mHideLeadingZeros;
 };
 
 extern u16 gEmptyFieldTagText[];
 
 void InitNumberDisplay(struct NumberDisplay *display, s32 layer, s32 glyphEntry, u16 firstEntry, u16 digitCount,
-                       s32 value, s32 hideLeadingZeros, u16 hiddenDigitShift);
+                       s32 value, BOOL hideLeadingZeros, u16 hiddenDigitShift);
 void SetNumberDisplayValue(struct NumberDisplay *display, u32 value);
 void InitSlidingCell(s32 layer, struct SlidingCell *slide, s32 cell, s32 offsetX, s32 offsetY);
 void SetSubObjBlendLevel(s32 level);

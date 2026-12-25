@@ -59,7 +59,7 @@ void UpdateRecordDisplay(struct ItemObject *item) {
     struct MtxFx22 armMtx;
 
     player = item->mWork;
-    if (player->mIsDisplayPending != 0) {
+    if (player->mIsDisplayPending) {
         GXS_SetGraphicsMode(2);
         reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x504;
         reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x4608;

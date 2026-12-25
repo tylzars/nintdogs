@@ -15,7 +15,7 @@
 static inline void ResetDogCameraIdle_inline(struct DogCamera *camera) {
     struct DogCameraIdle *idle = &camera->mIdle;
 
-    idle->mIsIdle = 0;
+    idle->mIsIdle = FALSE;
     idle->mIdleTimer = DOG_CAMERA_IDLE_FRAME_COUNT;
 }
 
@@ -77,7 +77,7 @@ static inline s32 GetDefaultCameraState_inline(void) {
 static inline void SetDogCameraIdle_inline(struct DogCamera *camera) {
     struct DogCameraIdle *idle = &camera->mIdle;
 
-    idle->mIsIdle = 1;
+    idle->mIsIdle = TRUE;
     idle->mShotTimer = 0;
 }
 
@@ -155,7 +155,7 @@ void UpdateDogCameraIdle(struct DogCamera *camera) {
         return;
     }
     ResetDogCameraIdle_inline(camera);
-    if (idle->mIsIdle != 1) {
+    if (idle->mIsIdle != TRUE) {
         return;
     }
     nextState = GetDefaultCameraState_inline();
@@ -167,10 +167,10 @@ void SetupDogCameraMode1(struct DogCamera *camera) {
     s32 category;
 
     ResetDogCameraIdle_inline(camera);
-    camera->mIdle.mIsIdle = 0;
-    if (camera->mFieldViewPending != 0) {
-        camera->mFieldViewPending = 0;
-        camera->mIsHeld = 1;
+    camera->mIdle.mIsIdle = FALSE;
+    if (camera->mFieldViewPending) {
+        camera->mFieldViewPending = FALSE;
+        camera->mIsHeld = TRUE;
         RequestDogCameraState(camera, 0x14, -1, CAMERA_BLEND_DEFAULT);
         RequestDogCameraCut(camera);
         FaceCameraOrbitToMapToolEntry();
@@ -178,7 +178,7 @@ void SetupDogCameraMode1(struct DogCamera *camera) {
     }
     state = GetDefaultCameraState_inline();
     RequestDogCameraState(camera, state, -1, CAMERA_BLEND_DEFAULT);
-    camera->mIsHeld = 0;
+    camera->mIsHeld = FALSE;
     if (IsAnyItemInUse() == 0) {
         return;
     }
@@ -229,13 +229,13 @@ void UpdateDogCameraMode1(struct DogCamera *camera) {
         return;
     }
     if (GetItemCategory(gFieldControl->mItemId) == 0x11 || GetItemCategory(gFieldControl->mItemId) == 0x12) {
-        camera->mIsHeld = 0;
+        camera->mIsHeld = FALSE;
     }
     if (IsDogActionCameraState_inline(camera->mState)) {
         SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
         return;
     }
-    if (camera->mIsHeld == 1) {
+    if (camera->mIsHeld == TRUE) {
         SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
         if ((u16) (gKeyState.mPressed & 0x2fff) == 0) {
             return;
@@ -243,7 +243,7 @@ void UpdateDogCameraMode1(struct DogCamera *camera) {
         if (camera->mState != 0x11) {
             return;
         }
-        camera->mIsHeld = 0;
+        camera->mIsHeld = FALSE;
         SetCameraOrbitMode(CAMERA_ORBIT_MODE_INPUT);
         state = GetDefaultCameraState_inline();
         RequestDogCameraState(camera, state, -1, CAMERA_BLEND_DEFAULT);
@@ -297,7 +297,7 @@ void UpdateDogCameraMode1(struct DogCamera *camera) {
             ResetDogCameraIdle_inline(camera);
             break;
     }
-    if (idle->mIsIdle != 0) {
+    if (idle->mIsIdle) {
         UpdateDogCameraIdle(camera);
     } else {
         UpdateDogCameraActive(camera);

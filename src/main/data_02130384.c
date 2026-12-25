@@ -22,6 +22,6 @@ const struct DogBreedInfo gDogBreedInfo[25] = {{"Bgl_a", "Beagle", 3},
                                                {"Dal_a", "Dalmatian", 3},
                                                {"Box_a", "Boxer", 3},
                                                {"Hsk_a", "Siberian", 3},
-                                               {0, 0, 1},
-                                               {0, 0, 1},
-                                               {0, 0, 1}};
+                                               {NULL, NULL, 1},
+                                               {NULL, NULL, 1},
+                                               {NULL, NULL, 1}};

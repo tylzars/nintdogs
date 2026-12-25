@@ -22,7 +22,7 @@ struct AgPointScreen {
     /* 104 */ struct CellSlide mOpeningTimeLimitInSlide;
     /* 124 */ struct CellSlide mOpeningTimeLimitOutSlide;
     /* 144 */ u8 pad_144[0x40];
-    /* 184 */ s32 mUnk_184;
+    /* 184 */ BOOL mUnk_184;
 };
 
 extern struct PanelHandlers gAgPointHandlers;

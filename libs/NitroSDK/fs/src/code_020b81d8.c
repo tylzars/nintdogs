@@ -47,7 +47,7 @@ void StartSecondTitlePath(struct TitleCamera *titleCamera) {
 }
 
 void InitTitleCamera(struct TitleCamera *titleCamera, struct FieldCamera *fieldCamera) {
-    fieldCamera->mCamera.mDualScreen = 1;
+    fieldCamera->mCamera.mDualScreen = TRUE;
     titleCamera->mState = 0;
     InitCameraPath(&titleCamera->mPath);
     titleCamera->mPath.mFirstData = FindSceneDirFile(gTitle1DgcName);

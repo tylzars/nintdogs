@@ -14,7 +14,7 @@ void UpdateCaughtStringToy(struct ItemObject *item) {
     chain = item->mWork;
     dog = GetDogObject(item->mStatus.mHolderIndex);
     GetHolderGripPos(item, gripPos);
-    if (chain->mEndsSwapped == 0) {
+    if (!chain->mEndsSwapped) {
         UpdateStringToyPoints(item, NULL, gripPos);
     } else {
         UpdateStringToyPoints(item, gripPos, NULL);
@@ -47,7 +47,7 @@ void UpdateStringToyDogHeld(struct ItemObject *item) {
     if (dog != NULL) {
         GetItemGripPos(item, dog, gripPos);
     }
-    if (chain->mEndsSwapped == 0) {
+    if (!chain->mEndsSwapped) {
         UpdateStringToyPoints(item, NULL, gripPos);
     } else {
         UpdateStringToyPoints(item, gripPos, NULL);
@@ -83,13 +83,13 @@ s32 UpdateStringToyPulled(struct ItemObject *item) {
     GetPosAheadOfCamera(item, &aheadPos, 0x8000);
     GetTouchPointFacingCamera(control, touchPos, &aheadPos);
     GetItemGripPos(item, dog, gripPos);
-    if (chain->mEndsSwapped == 0) {
+    if (!chain->mEndsSwapped) {
         UpdateStringToyPoints(item, touchPos, gripPos);
     } else {
         UpdateStringToyPoints(item, gripPos, touchPos);
     }
     ComputeStringToyRotations(item);
-    if ((gFieldControl->mTouch.mFlags & 1) == 0 || gItemManager->mFreeItemsRequested != 0) {
+    if ((gFieldControl->mTouch.mFlags & 1) == 0 || gItemManager->mFreeItemsRequested) {
         return 1;
     }
     if (GetDogTugsToyBit(dog) == 0 && GetDogBlocksItemDragBit(dog) == 0) {
@@ -117,7 +117,7 @@ void UpdateStringToyShared(struct ItemObject *item) {
     }
     GetItemGripPos(item, otherDog, otherGripPos);
     GetItemGripPos(item, dog, gripPos);
-    if (chain->mEndsSwapped == 0) {
+    if (!chain->mEndsSwapped) {
         UpdateStringToyPoints(item, otherGripPos, gripPos);
     } else {
         UpdateStringToyPoints(item, gripPos, otherGripPos);
@@ -140,10 +140,10 @@ void UpdateStringToyShared(struct ItemObject *item) {
         }
         RequestDogEvent(dog, 0x28);
         RequestDogEvent(otherDog, 0x27);
-        if (chain->mEndsSwapped == 0) {
-            chain->mEndsSwapped = 1;
+        if (!chain->mEndsSwapped) {
+            chain->mEndsSwapped = TRUE;
         } else {
-            chain->mEndsSwapped = 0;
+            chain->mEndsSwapped = FALSE;
         }
         return;
     }
@@ -174,13 +174,13 @@ void UpdateStringToyItem(struct ItemObject *item) {
             GetFieldControl(item->mStatus.mControlIndex);
             chain = item->mWork;
             GetPosAheadOfCamera(item, aheadPos, 0x8000);
-            if (chain->mEndsSwapped == 0) {
+            if (!chain->mEndsSwapped) {
                 UpdateStringToyPoints(item, aheadPos, NULL);
             } else {
                 UpdateStringToyPoints(item, NULL, aheadPos);
             }
             ComputeStringToyRotations(item);
-            if (gItemManager->mFreeItemsRequested != 0) {
+            if (gItemManager->mFreeItemsRequested) {
                 RequestItemFree(item);
                 return;
             }

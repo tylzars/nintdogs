@@ -28,7 +28,7 @@ void UpdateSaveScreen(void) {
     switch (state) {
         case SAVE_SCREEN_WAIT:
             voice = GetChangedVoice();
-            if (AreBrightnessFadesClear() == 0) {
+            if (!AreBrightnessFadesClear()) {
                 return;
             }
             if (gMessageWindow->mState != 2) {
@@ -58,20 +58,20 @@ void UpdateSaveScreen(void) {
             return;
         case SAVE_SCREEN_ASK_POWER_OFF:
             window = gMessageWindow;
-            if (window->mIsClosed == 0) {
+            if (!window->mIsClosed) {
                 return;
             }
             choice = window->mChoice;
             if (choice != 0) {
                 if (choice == 1) {
-                    screen->mPowerOffRequested = 0;
+                    screen->mPowerOffRequested = FALSE;
                 }
             } else {
-                screen->mPowerOffRequested = 1;
+                screen->mPowerOffRequested = TRUE;
             }
             screen->mState = SAVE_SCREEN_DONE;
             screen->mStateFrames = 0;
-            screen->mDone = 1;
+            screen->mDone = TRUE;
             return;
         case SAVE_SCREEN_LOAD_ERROR:
         default:
@@ -100,7 +100,7 @@ s32 RunSaveScreen(void) {
         switch (state) {
             case SAVE_SCREEN_WAIT:
                 voice = GetChangedVoice();
-                if (AreBrightnessFadesClear() != 0 && gMessageWindow->mState == 2) {
+                if (AreBrightnessFadesClear() && gMessageWindow->mState == 2) {
                     screen->mState = SAVE_SCREEN_SAVING;
                     screen->mStateFrames = 0;
                     if (voice != NULL) {
@@ -126,18 +126,18 @@ s32 RunSaveScreen(void) {
                 break;
             case SAVE_SCREEN_ASK_POWER_OFF:
                 window = gMessageWindow;
-                if (window->mIsClosed != 0) {
+                if (window->mIsClosed) {
                     choice = window->mChoice;
                     if (choice != 0) {
                         if (choice == 1) {
-                            screen->mPowerOffRequested = 0;
+                            screen->mPowerOffRequested = FALSE;
                         }
                     } else {
-                        screen->mPowerOffRequested = 1;
+                        screen->mPowerOffRequested = TRUE;
                     }
                     screen->mState = SAVE_SCREEN_DONE;
                     screen->mStateFrames = 0;
-                    screen->mDone = 1;
+                    screen->mDone = TRUE;
                 }
                 break;
         }
@@ -145,8 +145,8 @@ s32 RunSaveScreen(void) {
         NNS_GfdDoVramTransfer();
         RecordFrameTimes();
         endScreen = gSaveScreen;
-    } while (endScreen->mDone == 0);
-    if (endScreen->mPowerOffRequested != 0) {
+    } while (!endScreen->mDone);
+    if (endScreen->mPowerOffRequested) {
         StartFadeToFadedNegative(0x3c);
     } else {
         StartFadeToFadedPositive(0x3c);
@@ -159,7 +159,7 @@ s32 RunSaveScreen(void) {
     ClearVramTransferQueuePointer();
     DisableAllBanksAndNullDisplaySettings();
     ClearDebugMonitorPointer();
-    if (gSaveScreen->mPowerOffRequested != 0) {
+    if (gSaveScreen->mPowerOffRequested) {
         PM_ForceToPowerOff();
     }
     gSaveScreen = NULL;

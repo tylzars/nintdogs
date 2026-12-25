@@ -50,7 +50,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
     tutorialStep = control->mTutorialStep;
     switch (tutorialStep) {
         case 0:
-            if (gMessageWindow->mIsClosed == 0) {
+            if (!gMessageWindow->mIsClosed) {
                 return;
             }
             if (GetTutorialStage() == 1) {
@@ -66,7 +66,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             SetKeepBlink(1);
             return;
         case 1:
-            if (DoesAnyDogReact() != 0 && control->mStateFrames <= 0) {
+            if (DoesAnyDogReact() && control->mStateFrames <= 0) {
                 control->mStateFrames = 1;
             }
             frames = control->mStateFrames;
@@ -82,7 +82,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             SetKeepBlink(0);
             return;
         case 2:
-            if (gMessageWindow->mIsClosed == 0) {
+            if (!gMessageWindow->mIsClosed) {
                 return;
             }
             RaiseHomeUnlockLevel(1);
@@ -93,7 +93,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             StartFieldLeave(control, 0);
             return;
         case 3:
-            if (gMessageWindow->mIsClosed == 0) {
+            if (!gMessageWindow->mIsClosed) {
                 return;
             }
             control->mTutorialStep = 4;
@@ -101,17 +101,17 @@ void UpdateTutorialStep(struct FieldControl *control) {
             return;
         case 4:
             PlaySoundIfNotPlaying(0x45, 0);
-            if (gMessageWindow->mIsClosed == 0) {
+            if (!gMessageWindow->mIsClosed) {
                 return;
             }
             control->mTutorialStep = 5;
             OpenMessageWindow(2, 0xc32, NULL, GetFieldTagText, NULL);
             return;
         case 5:
-            if (gMessageWindow->mIsDismissed != 0) {
+            if (gMessageWindow->mIsDismissed) {
                 PlayCommonSound(0x29);
             }
-            if (gMessageWindow->mIsClosed == 0) {
+            if (!gMessageWindow->mIsClosed) {
                 return;
             }
             control->mTutorialStep = 6;
@@ -139,7 +139,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             CloseMessageWindow();
             return;
         case 8:
-            if (gMessageWindow->mIsClosed == 0) {
+            if (!gMessageWindow->mIsClosed) {
                 return;
             }
             laterResult = GetTrickLessonResult();
@@ -176,14 +176,14 @@ void UpdateTutorialStep(struct FieldControl *control) {
             }
             break;
         case 9:
-            if (gMessageWindow->mIsClosed == 0) {
+            if (!gMessageWindow->mIsClosed) {
                 return;
             }
             control->mTutorialStep = 5;
             OpenMessageWindow(2, 0xc36, NULL, GetFieldTagText, NULL);
             return;
         case 0xa:
-            if (gMessageWindow->mIsClosed == 0) {
+            if (!gMessageWindow->mIsClosed) {
                 return;
             }
             control->mTutorialStep = 0xb;
@@ -199,7 +199,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             unusable = 0;
             if (*text == 0) {
                 unusable = 1;
-            } else if (IsOnlySpaces(text) != 0) {
+            } else if (IsOnlySpaces(text)) {
                 unusable = 2;
             }
             switch (unusable) {
@@ -217,7 +217,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             OpenMessageWindow(2, 0xc3a, NULL, GetFieldTagText, NULL);
             return;
         case 0xc:
-            if (gMessageWindow->mIsClosed == 0) {
+            if (!gMessageWindow->mIsClosed) {
                 return;
             }
             control->mTutorialStep = 0xb;
@@ -225,7 +225,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             return;
         case 0xd:
             window = gMessageWindow;
-            if (window->mIsClosed == 0) {
+            if (!window->mIsClosed) {
                 return;
             }
             choice = window->mChoice;
@@ -276,7 +276,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             OpenMessageWindow(2, 0xc3b, NULL, GetFieldTagText, NULL);
             return;
         case 0xf:
-            if (gMessageWindow->mIsClosed == 0) {
+            if (!gMessageWindow->mIsClosed) {
                 return;
             }
             control->mTutorialStep = 0x1f;
@@ -285,7 +285,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             control->mExitCode = 2;
             return;
         case 0x10:
-            if (gMessageWindow->mIsClosed == 0) {
+            if (!gMessageWindow->mIsClosed) {
                 return;
             }
             RequestFieldState(control, 0x14);
@@ -294,13 +294,13 @@ void UpdateTutorialStep(struct FieldControl *control) {
             control->mStateFrames = 0;
             return;
         case 0x11:
-            if (IsDogTrickTeachable() == 0) {
+            if (!IsDogTrickTeachable()) {
                 return;
             }
             control->mTutorialStep = 0x12;
             control->mStateFrames = 0;
             SetKeepBlink(2);
-            SetKeepTouchEnabled(0);
+            SetKeepTouchEnabled(FALSE);
             OpenMessageWindow(2, 0xc4e, 2, GetFieldTagText, NULL);
             return;
         case 0x12:
@@ -312,7 +312,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
                 CloseMessageWindow();
                 control->mStateFrames = -1;
             }
-            if (gMessageWindow->mIsClosed == 0) {
+            if (!gMessageWindow->mIsClosed) {
                 return;
             }
             RequestFieldState(control, 0x12);
@@ -320,10 +320,10 @@ void UpdateTutorialStep(struct FieldControl *control) {
             control->mTutorialStep = 0x13;
             control->mStateFrames = 0;
             SetKeepBlink(0);
-            SetKeepTouchEnabled(1);
+            SetKeepTouchEnabled(TRUE);
             return;
         case 0x13:
-            if (gMessageWindow->mIsClosed == 0) {
+            if (!gMessageWindow->mIsClosed) {
                 return;
             }
             control->mTutorialStep = 0x14;
@@ -332,7 +332,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             return;
         case 0x14:
             PlaySoundIfNotPlaying(0x46, 0);
-            if (gMessageWindow->mIsClosed == 0) {
+            if (!gMessageWindow->mIsClosed) {
                 return;
             }
             control->mTutorialStep = 0x15;
@@ -340,7 +340,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             OpenMessageWindow(2, 0xc51, NULL, GetFieldTagText, NULL);
             return;
         case 0x15:
-            if (gMessageWindow->mIsClosed == 0) {
+            if (!gMessageWindow->mIsClosed) {
                 return;
             }
             RequestFieldState(control, 0x14);
@@ -381,7 +381,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             return;
         case 0x17:
             control->mStateFrames++;
-            if (IsDogTrickTeachable() != 0) {
+            if (IsDogTrickTeachable()) {
                 control->mTutorialStep = 0x16;
                 control->mStateFrames = 0;
                 OpenMessageWindow(2, 0xc52, NULL, GetFieldTagText, NULL);
@@ -399,7 +399,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             SetDogAction(waitDog, 0x56, 1);
             return;
         case 0x18:
-            if (gMessageWindow->mIsClosed == 0) {
+            if (!gMessageWindow->mIsClosed) {
                 return;
             }
             RequestFieldState(control, 0x14);
@@ -408,7 +408,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             control->mStateFrames = 0;
             return;
         case 0x19:
-            if (gMessageWindow->mIsClosed == 0) {
+            if (!gMessageWindow->mIsClosed) {
                 return;
             }
             fieldControl = gFieldControl;
@@ -446,7 +446,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             CloseMessageWindow();
             return;
         case 0x1b:
-            if (gMessageWindow->mIsClosed == 0) {
+            if (!gMessageWindow->mIsClosed) {
                 return;
             }
             retryDog = GetDogObject(gFieldControl->mTutorialDogIndex);
@@ -458,7 +458,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             SetDogAction(retryDog, 0x56, 2);
             return;
         case 0x1c:
-            if (gMessageWindow->mIsClosed == 0) {
+            if (!gMessageWindow->mIsClosed) {
                 return;
             }
             control->mTutorialStep = 0x1d;

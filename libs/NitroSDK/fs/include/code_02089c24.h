@@ -14,7 +14,7 @@ struct ItemSoundWork {
     /* 10 */ struct WaveData *mMicBuffer;
     /* 14 */ Vec3 mPos;
     /* 20 */ s32 pad_20[1];
-    /* 24 */ s32 mIsHeldSoundOn;
+    /* 24 */ BOOL mIsHeldSoundOn;
     /* 28 */ s32 mHeldValue;
     /* 2c */ u32 mHeldFrames;
 };
@@ -42,7 +42,7 @@ struct DogSoundEmitter {
     /* 50 */ s32 mAnimDataIds[3];
     /* 5c */ s32 mSoundEventIndices[3];
     /* 68 */ s32 mPrevAnimFrames[3];
-    /* 74 */ s32 mIsReversed[3];
+    /* 74 */ BOOL mIsReversed[3];
     /* 80 */ s16 mPatternTrick;
     /* 82 */ u8 pad_82[0x2];
     /* 84 */ s32 mPatternFrames;

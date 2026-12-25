@@ -22,7 +22,7 @@ void SetCellTransform(s32 layer, s32 cell, s32 x, s32 y, s32 scaleX, s32 scaleY,
     if (affineIndex > 0x1f) {
         return;
     }
-    oam = 0;
+    oam = NULL;
     switch (layer) {
         case 0:
         case 1:
@@ -81,7 +81,7 @@ s32 CountCellImages(struct CellLayer *layerData) {
     s32 cellCount;
     struct LayoutCell *entry;
     s32 image;
-    s32 isNew;
+    BOOL isNew;
     u16 imageCount;
     s32 images[128];
 

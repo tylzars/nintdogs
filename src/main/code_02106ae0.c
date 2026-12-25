@@ -32,7 +32,7 @@ void QueueHomeClockImages(void) {
     }
     v5 = &gConsole->mClock3d;
     v6 = LoadNclrData(v5->mPalette);
-    if (IsClockStyleA() != 0) {
+    if (IsClockStyleA()) {
         v11 = GetCellPalette(2, 0x10);
         v12 = GetCellPalette(2, 0x11);
         v13 = GetCellPalette(2, 0x12);
@@ -41,18 +41,18 @@ void QueueHomeClockImages(void) {
         QueueCellImageUpload(2, 0x11, v12, v5->mCellLayout, v5->mImages, v6, 1, 1);
         QueueCellImageUpload(2, 0x12, v13, v5->mCellLayout, v5->mImages, v6, 2, 1);
         QueueCellImageUpload(2, 0x13, v14, v5->mCellLayout, v5->mImages, v6, 3, 1);
-        SetCellVisible(2, 0x10, 1);
-        SetCellVisible(2, 0x11, 1);
-        SetCellVisible(2, 0x12, 1);
-        SetCellVisible(2, 0x13, 1);
+        SetCellVisible(2, 0x10, TRUE);
+        SetCellVisible(2, 0x11, TRUE);
+        SetCellVisible(2, 0x12, TRUE);
+        SetCellVisible(2, 0x13, TRUE);
         return;
     }
     v7 = GetCellPalette(2, 0x10);
     v8 = GetCellPalette(2, 0x15);
-    SetCellVisible(2, 0x10, 1);
-    SetCellVisible(2, 0x11, 0);
-    SetCellVisible(2, 0x12, 0);
-    SetCellVisible(2, 0x13, 0);
+    SetCellVisible(2, 0x10, TRUE);
+    SetCellVisible(2, 0x11, FALSE);
+    SetCellVisible(2, 0x12, FALSE);
+    SetCellVisible(2, 0x13, FALSE);
     QueueCellImageUpload(2, 0x10, v7, v5->mCellLayout, v5->mImages, v6, 0, 1);
     for (v9 = 0; v9 < 0xa; v9++) {
         QueueCellImageUpload(2, (u16) (v9 + 0x15), v8, v5->mCellLayout, v5->mImages, v6, v9 + 2, 0);
@@ -91,21 +91,21 @@ void UpdateHomeUnlocks(struct HomeScene *home) {
         }
     }
     if (level != 0) {
-        SetButtonVisible(&home->mSaveButton, 1);
+        SetButtonVisible(&home->mSaveButton, TRUE);
     } else {
-        SetButtonVisible(&home->mSaveButton, 0);
+        SetButtonVisible(&home->mSaveButton, FALSE);
     }
     if (level == 2) {
         gConsole->mKeep.mOtherButtonsHidden = FALSE;
-        SetCellVisible(2, 0x11, 1);
+        SetCellVisible(2, 0x11, TRUE);
     } else {
         gConsole->mKeep.mOtherButtonsHidden = TRUE;
-        SetCellVisible(2, 0x11, 0);
+        SetCellVisible(2, 0x11, FALSE);
     }
     if (level == 2) {
-        SetButtonVisible(&home->mMenuButton, 1);
+        SetButtonVisible(&home->mMenuButton, TRUE);
     } else {
-        SetButtonVisible(&home->mMenuButton, 0);
+        SetButtonVisible(&home->mMenuButton, FALSE);
     }
     *lastLevel = level;
 }
@@ -121,47 +121,46 @@ void ResetHomeResult3Cells(void) {
 void NopHomeResult3ButtonDone(void) {}
 
 void HideHomeResult3Cells(void) {
-    SetCellListVisible(2, gHomeSaveButtonCells, 0);
+    SetCellListVisible(2, gHomeSaveButtonCells, FALSE);
 }
 
 void ShowHomeResult3Cells(void) {
-    SetCellListVisible(2, gHomeSaveButtonCells, 1);
+    SetCellListVisible(2, gHomeSaveButtonCells, TRUE);
 }
 
 void ShowHomeResult2PressedCell(void) {
-    SetCellVisible(2, 0xa, 1);
-    SetCellVisible(2, 9, 0);
+    SetCellVisible(2, 0xa, TRUE);
+    SetCellVisible(2, 9, FALSE);
 }
 
 void ShowHomeResult2IdleCell(void) {
-    SetCellVisible(2, 9, 1);
-    SetCellVisible(2, 0xa, 0);
+    SetCellVisible(2, 9, TRUE);
+    SetCellVisible(2, 0xa, FALSE);
 }
 
 void NopHomeResult2ButtonDone(void) {}
 
 void HideHomeResult2Cells(void) {
-    SetCellVisible(2, 9, 0);
-    SetCellVisible(2, 0xa, 0);
+    SetCellVisible(2, 9, FALSE);
+    SetCellVisible(2, 0xa, FALSE);
 }
 
 void ShowHomeResult2Cells(void) {
-    SetCellVisible(2, 9, 1);
-    SetCellVisible(2, 0xa, 0);
+    SetCellVisible(2, 9, TRUE);
+    SetCellVisible(2, 0xa, FALSE);
 }
 
-static inline s32 IsNotOwnDog(s32 dogIndex) {
-    s32 isNotOwn;
+static inline BOOL IsNotOwnDog(s32 dogIndex) {
+    BOOL isNotOwn;
     void *dog;
     struct DogSaveData *dogData;
 
-    isNotOwn = 0;
+    isNotOwn = FALSE;
     dog = GetDogObject((s16) dogIndex);
     if (dog != NULL) {
         dogData = GetDogSaveData(dog);
-        if ((dogData->mOwnerID.mFirstWord == 0xffff && dogData->mOwnerID.mSecondWord == 0xffff) ||
-            IsOwnDog(dogData) == 0) {
-            isNotOwn = 1;
+        if ((dogData->mOwnerID.mFirstWord == 0xffff && dogData->mOwnerID.mSecondWord == 0xffff) || !IsOwnDog(dogData)) {
+            isNotOwn = TRUE;
         }
     }
     return isNotOwn;
@@ -169,16 +168,16 @@ static inline s32 IsNotOwnDog(s32 dogIndex) {
 
 // TRUE when the dog in the slot is not an own dog.
 BOOL IsHomeClockNotOwnDog(s32 slot) {
-    s32 unmatched;
+    BOOL unmatched;
     void *dog;
     struct DogSaveData *data;
 
-    unmatched = 0;
+    unmatched = FALSE;
     dog = GetDogObject((s16) slot);
     if (dog != NULL) {
         data = GetDogSaveData(dog);
-        if ((data->mOwnerID.mFirstWord == 0xffff && data->mOwnerID.mSecondWord == 0xffff) || IsOwnDog(data) == 0) {
-            unmatched = 1;
+        if ((data->mOwnerID.mFirstWord == 0xffff && data->mOwnerID.mSecondWord == 0xffff) || !IsOwnDog(data)) {
+            unmatched = TRUE;
         }
     }
     return unmatched;
@@ -189,30 +188,31 @@ void InitHomeButtons(struct HomeScene *home) {
     u16 palette;
     u16 pressedPalette;
 
-    InitButton(&home->mSaveButton, 2, 0xffff, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
+    InitButton(&home->mSaveButton, 2, 0xffff, FALSE, 0, 0, TRUE, 2, 2, 0xa, 0xa);
     home->mSaveButton.mPressCallback = OffsetHomeResult3Cells;
     home->mSaveButton.mReleaseCallback = ResetHomeResult3Cells;
     home->mSaveButton.mDoneCallback = NopHomeResult3ButtonDone;
     home->mSaveButton.mHideCallback = HideHomeResult3Cells;
     home->mSaveButton.mShowCallback = ShowHomeResult3Cells;
-    InitButton(&home->mMenuButton, 2, 0xffff, 0, 9, 0xa, 0, 0, 0, 0xa, 0xa);
+    InitButton(&home->mMenuButton, 2, 0xffff, FALSE, 9, 0xa, FALSE, 0, 0, 0xa, 0xa);
     home->mMenuButton.mPressCallback = ShowHomeResult2PressedCell;
     home->mMenuButton.mReleaseCallback = ShowHomeResult2IdleCell;
     home->mMenuButton.mDoneCallback = NopHomeResult2ButtonDone;
     home->mMenuButton.mHideCallback = HideHomeResult2Cells;
     home->mMenuButton.mShowCallback = ShowHomeResult2Cells;
-    InitButton(&home->mResult1Button, 2, 0x13, 1, 9, 0xa, 1, 2, 2, 3, 0);
+    InitButton(&home->mResult1Button, 2, 0x13, TRUE, 9, 0xa, TRUE, 2, 2, 3, 0);
     for (i = 0; i < 3; i++) {
         palette = 4;
         pressedPalette = 5;
-        if (IsNotOwnDog(i) != 0) {
+        if (IsNotOwnDog(i)) {
             palette = 2;
             pressedPalette = 3;
             SetCellPalette(2, (u16) (i + 3), 2);
             SetCellPalette(2, (u16) (i + 0x14), 2);
         }
-        InitButton(&home->mDogSelectButtons[i], 2, (u16) (i + 3), 1, palette, pressedPalette, 0, 0, 0, 0xa, 0xa);
-        InitButton(&home->mDogInfoButtons[i], 2, (u16) (i + 0x14), 1, palette, pressedPalette, 0, 0, 0, 0xa, 0xa);
+        InitButton(&home->mDogSelectButtons[i], 2, (u16) (i + 3), TRUE, palette, pressedPalette, FALSE, 0, 0, 0xa, 0xa);
+        InitButton(&home->mDogInfoButtons[i], 2, (u16) (i + 0x14), TRUE, palette, pressedPalette, FALSE, 0, 0, 0xa,
+                   0xa);
     }
 }
 

@@ -120,7 +120,7 @@ void UpdateMessageTestMain(struct MessageTestScene *scene) {
     if ((u16) (gKeyState.mPressed & 1) == 0) {
         return;
     }
-    OpenMessageWindow(7, scene->mMessageId, scene->mVariant, GetTextInsertPlaceholder, 0);
+    OpenMessageWindow(7, scene->mMessageId, scene->mVariant, GetTextInsertPlaceholder, FALSE);
 }
 
 void NopMessageTestDraw(void) {}
@@ -185,7 +185,7 @@ void PickNpcMessage(struct NpcMessageId *outMessage, s32 npcIndex, struct DogObj
     gRecordClass = -1;
     gRecordCount = -1;
     message = &draft;
-    if (HasUntouchedRoadEffect() != 0) {
+    if (HasUntouchedRoadEffect()) {
         ClearUntouchedRoadEffects();
     } else if ((gNpcMessageDoneFlags & 1) == 0 && GetDogStat(dog, 3) == 0x2710) {
         message->mMessageId.mMessageId = baseId + 1;
@@ -297,7 +297,7 @@ void PickNpcMessageRecord(struct NpcMessage *message) {
     s32 i;
     s32 usedCount;
     s32 place;
-    s32 isRepeated;
+    BOOL isRepeated;
     s32 choice;
     s32 passed;
     struct RecordPick *pick;
@@ -307,12 +307,12 @@ void PickNpcMessageRecord(struct NpcMessage *message) {
     picks[0].mRecord = &dogData->mDiscDogRecord.mClass;
     picks[1].mRecord = &dogData->mAgilityRecord.mClass;
     picks[2].mRecord = &dogData->mDogShowRecord.mClass;
-    isRepeated = 0;
+    isRepeated = FALSE;
     place = -1;
     for (i = 0; i < 3; i++) {
         picks[i].mPlace = -1;
-        picks[i].mIsUsed = picks[i].mRecord[0] != -1 ? 1 : 0;
-        if (picks[i].mIsUsed != 0) {
+        picks[i].mIsUsed = picks[i].mRecord[0] != -1 ? TRUE : FALSE;
+        if (picks[i].mIsUsed) {
             usedCount++;
             picks[i].mPlace = picks[i].mRecord[1];
         }
@@ -327,11 +327,11 @@ void PickNpcMessageRecord(struct NpcMessage *message) {
     passed = 0;
     pick = picks;
     for (i = 0; i < 3; i++, pick++) {
-        if (pick->mIsUsed != 0) {
+        if (pick->mIsUsed) {
             if (passed == choice) {
                 place = pick->mPlace;
                 if (pick->mRecord[2] > 1) {
-                    isRepeated = 1;
+                    isRepeated = TRUE;
                 }
                 gRecordIndex = i;
                 gRecordClass = pick->mRecord[0];

@@ -7,7 +7,7 @@ struct PanelHandlers gEmptyPanelHandlers = {
 };
 
 BOOL IsCurrentPanel(s32 panelId) {
-    s32 isPanel;
+    BOOL isPanel;
 
     isPanel = FALSE;
     if (gPanel->mPanelId == panelId) {

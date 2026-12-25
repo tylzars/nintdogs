@@ -48,11 +48,11 @@ struct ScriptWindow {
     /* 35c */ s32 mHurryBlocked;
 };
 
-s32 TryHurryScriptWindow(struct ScriptWindow *window);
+BOOL TryHurryScriptWindow(struct ScriptWindow *window);
 void StartScriptWindow(struct ScriptWindow *window, struct MessageFile *file, s32 groupId, s32 labelId);
 void ResetScriptWindow(struct ScriptWindow *window);
 void ProcessScriptWindowTag(struct ScriptWindow *window);
-s32 UpdateScriptWindowText(struct ScriptWindow *window);
+BOOL UpdateScriptWindowText(struct ScriptWindow *window);
 
 static inline void ResetScriptWindowText_inline(struct ScriptWindow *window) {
     s32 i;

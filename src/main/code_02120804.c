@@ -57,7 +57,7 @@ void SetupOptionBirthSceneEnter(void) {
 }
 
 void UpdateOptionBirthSceneEnter(void) {
-    if (IsSubBrightnessFadeClear() == 0) {
+    if (!IsSubBrightnessFadeClear()) {
         return;
     }
     FinishConsoleSceneEnter();
@@ -69,5 +69,5 @@ void UpdateOptionBirthSceneLeave(struct OptionBirthScene *scene) {
     if (scene->mExitButtonIndex == 0) {
         SetOwnerProfile(&scene->mProfile);
     }
-    gConsole->mLeaveDone = 1;
+    gConsole->mLeaveDone = TRUE;
 }

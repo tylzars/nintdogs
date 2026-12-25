@@ -13,11 +13,11 @@ void UpdateCompeSelectState(struct FieldControl *field) {
             TryFinishFieldEnter(field);
             break;
         case 1:
-            if (TryLeaveIdleField(field) != 0) {
+            if (TryLeaveIdleField(field)) {
                 return;
             }
             if (field->mRunStep == 1) {
-                if (gMessageWindow->mIsClosed == 0) {
+                if (!gMessageWindow->mIsClosed) {
                     return;
                 }
                 field->mRunStep = 0;
@@ -37,13 +37,13 @@ void UpdateCompeSelectState(struct FieldControl *field) {
                     field->mExitCode = 4;
                     break;
                 case 0:
-                    if (HasDisc() != 0) {
+                    if (HasDisc()) {
                         field->mStep = 2;
                         field->mStateFrames = 0;
                         field->mExitCode = 3;
                     } else {
                         field->mRunStep = 1;
-                        OpenMessageWindow(0, 0x452, 0, NULL, 0);
+                        OpenMessageWindow(0, 0x452, 0, NULL, FALSE);
                     }
                     break;
                 case 2:
@@ -57,7 +57,7 @@ void UpdateCompeSelectState(struct FieldControl *field) {
         case 3:
             break;
         case 4:
-            if (IsFieldLeaveDone(field) != 0) {
+            if (IsFieldLeaveDone(field)) {
                 EnterNextFieldState(field);
             }
             break;

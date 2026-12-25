@@ -9,7 +9,7 @@ struct KeyCharPair {
     /* 4 */ u16 *mSecondChar;
 };
 
-extern s32 gIsKeyPairSearching;
+extern BOOL gIsKeyPairSearching;
 extern u16 gKeyPairFirstChar;
 extern u16 gKeyPairTargetChar;
 extern u16 gKeyPairResultChar;

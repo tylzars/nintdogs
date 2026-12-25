@@ -117,7 +117,7 @@ void FeedTreatToDog(struct ItemObject *item, s32 dogIndex) {
     void *dog;
 
     dog = GetDogObject(dogIndex);
-    if (RollDogCatch(dog) == 0) {
+    if (!RollDogCatch(dog)) {
         return;
     }
     RequestDogEvent(dog, 0x23);

@@ -248,8 +248,8 @@ void UploadDogAcceTextures(void) {
             gDogAcce->mPlttKeys[index] = (plttSize >> 3 << 0x10) | (0xffff & (plttAddr >> 3));
             NNS_G3dTexSetTexKey(tex, gDogAcce->mTexKeys[index], 0);
             NNS_G3dPlttSetPlttKey(tex, gDogAcce->mPlttKeys[index]);
-            NNS_G3dTexLoad(tex, 1);
-            NNS_G3dPlttLoad(tex, 1);
+            NNS_G3dTexLoad(tex, TRUE);
+            NNS_G3dPlttLoad(tex, TRUE);
             NNS_G3dBindMdlSet(NNS_G3dGetMdlSet(file), tex);
         }
     }

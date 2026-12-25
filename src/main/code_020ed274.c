@@ -15,7 +15,7 @@ s32 UpdateConsoleAfterTransfer(void) {
     s32 sceneId;
     enum { func_020ed7b8_enum } mask;
 
-    if (gConsole == 0) {
+    if (gConsole == NULL) {
         return (s32) &gConsole;
     }
     gate = gConsole->mUpdateBlocked;
@@ -46,11 +46,11 @@ s32 UpdateConsoleAfterTransfer(void) {
 
 struct Console **ReleaseConsole(void) {
     ReleaseConsoleArchives();
-    gConsole = 0;
+    gConsole = NULL;
     return &gConsole;
 }
 
-static inline s32 IsDateTimeDifferent(struct DateTime *now, struct DateTime *before) {
+static inline BOOL IsDateTimeDifferent(struct DateTime *now, struct DateTime *before) {
     return (now->mDateHour.mYear != before->mDateHour.mYear) | (now->mDateHour.mMonth != before->mDateHour.mMonth) |
            (now->mDateHour.mDay != before->mDateHour.mDay) | (now->mDateHour.mHour != before->mDateHour.mHour) |
            (now->mMinute != before->mMinute);
@@ -76,9 +76,9 @@ void UpdateConsoleDateTime(void) {
     dateTime->mNow.mDateHour.mHour = time->mHour;
     dateTime->mNow.mMinute = time->mMinute;
     if (IsDateTimeDifferent(&dateTime->mNow, previous)) {
-        dateTime->mChanged = 1;
+        dateTime->mChanged = TRUE;
     } else {
-        dateTime->mChanged = 0;
+        dateTime->mChanged = FALSE;
     }
     *previous = dateTime->mNow;
 }
@@ -120,25 +120,25 @@ BOOL LoadConsoleSubBg(s32 archiveId, char *paletteName, char *charName, char *sc
     layerBg = &GetConsoleLayer_inline(2)->mBgImage;
     palette = FindConsoleFile(archiveId, paletteName);
     charFile = FindConsoleFile(archiveId, charName);
-    screenFiles[0] = 0;
+    screenFiles[0] = NULL;
     screenFiles[1] = FindConsoleFile(archiveId, screenName1);
     screenFiles[2] = FindConsoleFile(archiveId, screenName2);
-    screenFiles[3] = 0;
+    screenFiles[3] = NULL;
     chars = LoadNcgrData(charFile);
     layerBg->mChars = chars->mRawData;
     layerBg->mCharSize = chars->mSzByte;
     layerBg->mPalette = LoadNclrData(palette)->mRawData;
     for (slot = 0; slot < 4; slot++) {
-        if (screenFiles[slot] != 0) {
+        if (screenFiles[slot] != NULL) {
             if (NNS_G2dGetUnpackedScreenData(screenFiles[slot], &screenData) != 0) {
                 layerBg->mScreenMaps[slot] = (u16 *) (screenData + 0xc);
             }
         } else {
-            layerBg->mScreenMaps[slot] = 0;
+            layerBg->mScreenMaps[slot] = NULL;
         }
     }
-    layerBg->mTransferPending = 1;
-    return 1;
+    layerBg->mTransferPending = TRUE;
+    return TRUE;
 }
 
 BOOL LoadConsoleMainBg(s32 archiveId, char *paletteName, char *charName, char *screenName1, char *screenName2) {
@@ -160,8 +160,8 @@ BOOL LoadConsoleMainBg(s32 archiveId, char *paletteName, char *charName, char *s
     layerBg->mChars = chars->mRawData;
     layerBg->mCharSize = chars->mSzByte;
     layerBg->mPalette = LoadNclrData(palette)->mRawData;
-    layerBg->mScreenMaps[2] = 0;
-    layerBg->mScreenMaps[3] = 0;
+    layerBg->mScreenMaps[2] = NULL;
+    layerBg->mScreenMaps[3] = NULL;
     for (slot = 0; slot < 2; slot++) {
         if (NNS_G2dGetUnpackedScreenData(screenFiles[slot], &screenData) != 0) {
             screenFiles[slot] = (NNSG2dBinaryFileHeader *) (screenData + 0xc);
@@ -169,8 +169,8 @@ BOOL LoadConsoleMainBg(s32 archiveId, char *paletteName, char *charName, char *s
         map = (u16 *) screenFiles[slot];
         layerBg->mScreenMaps[slot] = map;
     }
-    layerBg->mTransferPending = 1;
-    return 1;
+    layerBg->mTransferPending = TRUE;
+    return TRUE;
 }
 
 BOOL LoadConsoleSubScreenMap(s32 archiveId, char *screenName, s32 slot) {
@@ -181,17 +181,17 @@ BOOL LoadConsoleSubScreenMap(s32 archiveId, char *screenName, s32 slot) {
     if (NNS_G2dGetUnpackedScreenData(FindConsoleFile(archiveId, screenName), &screenData) != 0) {
         layerBg->mScreenMaps[slot] = (u16 *) (screenData + 0xc);
     } else {
-        layerBg->mScreenMaps[slot] = 0;
+        layerBg->mScreenMaps[slot] = NULL;
     }
-    layerBg->mTransferPending = 1;
-    return 1;
+    layerBg->mTransferPending = TRUE;
+    return TRUE;
 }
 
-void SetConsolePlanesVisible(s32 layer, s32 planes, s32 visible) {
+void SetConsolePlanesVisible(s32 layer, s32 planes, BOOL visible) {
     switch (layer) {
         case 0:
         case 1:
-            if (visible != 0) {
+            if (visible) {
                 reg_GX_DISPCNT |= (planes << 8);
                 return;
             }
@@ -199,7 +199,7 @@ void SetConsolePlanesVisible(s32 layer, s32 planes, s32 visible) {
             break;
         case 2:
         case 3:
-            if (visible != 0) {
+            if (visible) {
                 reg_GXS_DB_DISPCNT |= (planes << 8);
             } else {
                 reg_GXS_DB_DISPCNT &= ~(planes << 8);

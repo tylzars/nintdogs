@@ -24,12 +24,12 @@ void InitAgCount(struct AgCountScreen *screen) {
     SetLayerCellLayout(0, layout);
     SetLayerNceData(0, objBank);
     SetLayerPalette(0, palette);
-    SetCellVisible(0, 0, 0);
-    SetCellVisible(0, 1, 0);
-    SetCellVisible(0, 2, 0);
-    SetCellVisible(0, 4, 0);
-    SetCellVisible(0, 5, 0);
-    SetCellVisible(0, 3, 1);
+    SetCellVisible(0, 0, FALSE);
+    SetCellVisible(0, 1, FALSE);
+    SetCellVisible(0, 2, FALSE);
+    SetCellVisible(0, 4, FALSE);
+    SetCellVisible(0, 5, FALSE);
+    SetCellVisible(0, 3, TRUE);
 }
 
 void NopAdvanceAgCount(void) {}
@@ -43,18 +43,18 @@ void AdvanceAgCountMain(struct AgCountScreen *screen) {
     if (screen->mStateFrames <= 0x78) {
         return;
     }
-    SetCellVisible(0, 3, 0);
+    SetCellVisible(0, 3, FALSE);
     ClosePanel();
 }
 
 void NopSetupAgCountOpen(void) {}
 
 void AdvanceAgCountOpen(void) {
-    gPanel->mOpenDone = 1;
+    gPanel->mOpenDone = TRUE;
 }
 
 void NopSetupAgCountClose(void) {}
 
 void AdvanceAgCountClose(void) {
-    gPanel->mCloseDone = 1;
+    gPanel->mCloseDone = TRUE;
 }

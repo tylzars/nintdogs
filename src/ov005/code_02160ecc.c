@@ -132,14 +132,14 @@ void UpdateBath(void) {
             break;
         }
     }
-    if (bathWork->mIsComplete != 0 && (timer = bathWork->mCompleteTimer) > 0) {
+    if (bathWork->mIsComplete && (timer = bathWork->mCompleteTimer) > 0) {
         bathWork->mCompleteTimer = timer - 1;
     }
     if (gBath->mCleanTotal >= 0x2329 && hasFoam == 0) {
         SetBathEmitter55Emitting(1);
         finishedWork = gBath;
-        if (finishedWork->mIsComplete == 0) {
-            finishedWork->mIsComplete = 1;
+        if (!finishedWork->mIsComplete) {
+            finishedWork->mIsComplete = TRUE;
             gBath->mCompleteTimer = 0xb4;
             StopMusic(0xb4);
         }

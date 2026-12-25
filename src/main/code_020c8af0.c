@@ -47,7 +47,7 @@ void InitSystemGlobals(void) {
 
     b0 = 0;
     gSystemFlags.mPrintFlags = 0;
-    gSystemFlags.mPictoChatScanOn = 0;
+    gSystemFlags.mPictoChatScanOn = FALSE;
     gSystemFlags.mUnk_04 = 1;
     MIi_CpuClear16(b0, &gLastProfileId, 8);
     OS_GetOwnerInfo(&ownerInfo);
@@ -72,11 +72,11 @@ void ReadSystemIniLine(u8 *line) {
     while (*line != 0) {
         symbol = *(u8 *) line;
         if (symbol == '\t' || symbol == 0x2020) {
-            if (inToken != 0) {
+            if (inToken) {
                 *line = 0;
             }
             inToken = FALSE;
-        } else if (inToken == 0) {
+        } else if (!inToken) {
             inToken = TRUE;
             tokens[tokenCount] = line;
             tokenCount++;
@@ -125,7 +125,7 @@ void ReadSystemIni(u8 *text) {
 
     cursor = text;
     more = TRUE;
-    while (more != 0) {
+    while (more) {
         line[127] = 0;
         for (i = 0; i < 0x7f; i++) {
             symbol = *cursor;
@@ -184,7 +184,7 @@ BOOL IsLastProfileId(struct ProfileId *profileId) {
     if (gLastProfileId.mFirstWord == 0 && gLastProfileId.mSecondWord == 0) {
         isSet = FALSE;
     }
-    if (isSet != 0 && storedWord == profileId->mFirstWord && gLastProfileId.mSecondWord == profileId->mSecondWord) {
+    if (isSet && storedWord == profileId->mFirstWord && gLastProfileId.mSecondWord == profileId->mSecondWord) {
         match = TRUE;
     }
     return match;

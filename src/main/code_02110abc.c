@@ -7,10 +7,10 @@
 #include "itcm/code_01ffe698.h"
 #include "main/code_021112e8.h"
 
-const s32 gTdogNodeSwings[7] = {0, 1, 1, 1, 1, 1, 0};
+const BOOL gTdogNodeSwings[7] = {FALSE, TRUE, TRUE, TRUE, TRUE, TRUE, FALSE};
 const s32 gTdogNodeLengths[7] = {0, 0x1000, 0x1000, 0x1000, 0x1000, 0x2000, 0};
 
-static inline s32 IsTdogVecLong(Vec3 *vec) {
+static inline BOOL IsTdogVecLong(Vec3 *vec) {
     if (vec->x > 0x28) {
         return TRUE;
     }
@@ -82,11 +82,11 @@ void SwingTdogNode(NNSG3dRS *render, MtxFx43 *nodeMtx) {
             node = index;
         }
     }
-    if (gTdogNodeSwings[node] == 0) {
+    if (!gTdogNodeSwings[node]) {
         return;
     }
     lastMtx = &work->mNodeMtxs[node];
-    if (work->mStarted[node] == 0) {
+    if (!work->mStarted[node]) {
         *lastMtx = *nodeMtx;
         work->mStarted[node] = TRUE;
         SetVec3_inline(&position, lastMtx->mRows[3].x, lastMtx->mRows[3].y, lastMtx->mRows[3].z);

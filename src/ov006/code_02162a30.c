@@ -53,13 +53,13 @@ struct AgiMap *SetAgiMapVisible(s32 isVisible) {
     struct AgiMap *mapReload;
 
     map = gAgiMap;
-    if (map->mVisible == 0) {
+    if (!map->mVisible) {
         if (isVisible != 0) {
-            map->mGraphicsEnabled = 1;
+            map->mGraphicsEnabled = TRUE;
             func_ov006_02162b8c();
         }
     } else if (isVisible == 0) {
-        map->mGraphicsEnabled = 0;
+        map->mGraphicsEnabled = FALSE;
     }
     mapReload = gAgiMap;
     mapReload->mVisible = isVisible;

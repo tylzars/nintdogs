@@ -44,9 +44,9 @@ struct MessageWindow {
     /* 9c */ s16 mForcedChoice;
     /* 9e */ u8 pad_9e[0x2];
     /* a0 */ u16 *mNextPageText;
-    /* a4 */ s32 mIsClosed;
-    /* a8 */ s32 mUnk_a8;
-    /* ac */ s32 mIsDismissed;
+    /* a4 */ BOOL mIsClosed;
+    /* a8 */ BOOL mUnk_a8;
+    /* ac */ BOOL mIsDismissed;
 };
 
 extern void *gMsgWinArchiveName;

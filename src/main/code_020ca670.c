@@ -54,16 +54,16 @@ u16 *GetDogSexWord(s32 sex, u32 form) {
 
 // TRUE when the text starts with a space and holds only spaces
 BOOL IsOnlySpaces(u16 *text) {
-    s32 blank;
+    BOOL blank;
     s32 code;
 
     code = *text;
-    blank = 0;
+    blank = FALSE;
     if (code == 0x20 || code == 0x3000) {
-        blank = 1;
+        blank = TRUE;
         while (code != 0) {
             if (code != 0x20 && code != 0x3000) {
-                blank = 0;
+                blank = FALSE;
                 break;
             }
             code = *++text;

@@ -165,7 +165,7 @@ s32 RunShopScreen(s32 shopKind) {
         ResetOamBuffer_inline(gShopOamBuffers->mSubOam);
         UpdateConsole();
         DrawView3d(gShopScene);
-        if (gConsole->mShopParams.mExitRequested != 0) {
+        if (gConsole->mShopParams.mExitRequested) {
             running = FALSE;
         }
         FinishDisplayFrame();

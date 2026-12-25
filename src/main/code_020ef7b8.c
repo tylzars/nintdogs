@@ -22,7 +22,7 @@ void InitMainMenuScene(struct MenuScene *scene) {
     NNSG2dBinaryFileHeader *palette;
 
     scene->mStateFrames = 0;
-    scene->mSelectedCells = 0;
+    scene->mSelectedCells = NULL;
     scene->mSelectedScale = 0x1000;
     LoadConsoleArchive(0xd);
     rects = FindConsoleFile(0xd, "/mainMenu.bnbl");
@@ -33,11 +33,11 @@ void InitMainMenuScene(struct MenuScene *scene) {
     SetLayerCellLayout(2, cellLayout);
     SetLayerNceData(2, cells);
     SetLayerPalette(2, palette);
-    InitButton(&scene->mButton0, 2, 0, 1, 2, 3, 0, 0, 0, 0xa, 5);
-    InitButton(&scene->mButton1, 2, 1, 1, 4, 5, 0, 0, 0, 0xa, 5);
-    InitButton(&scene->mButton2, 2, 2, 1, 6, 7, 0, 0, 0, 0xa, 5);
-    InitButton(&scene->mButton3, 2, 3, 1, 8, 9, 0, 0, 0, 0xa, 5);
-    InitButton(&scene->mButton4, 2, 4, 1, 0xa, 0xb, 0, 0, 0, 0xa, 5);
+    InitButton(&scene->mButton0, 2, 0, TRUE, 2, 3, FALSE, 0, 0, 0xa, 5);
+    InitButton(&scene->mButton1, 2, 1, TRUE, 4, 5, FALSE, 0, 0, 0xa, 5);
+    InitButton(&scene->mButton2, 2, 2, TRUE, 6, 7, FALSE, 0, 0, 0xa, 5);
+    InitButton(&scene->mButton3, 2, 3, TRUE, 8, 9, FALSE, 0, 0, 0xa, 5);
+    InitButton(&scene->mButton4, 2, 4, TRUE, 0xa, 0xb, FALSE, 0, 0, 0xa, 5);
     InitSlide(&scene->mButtonSlide0, 2, gMainMenuButtonCells0, 0, 0x80, 0x6b, 0x10);
     InitSlide(&scene->mButtonSlide1, 2, gMainMenuButtonCells1, 1, 0x80, 0x6b, 0x10);
     InitSlide(&scene->mButtonSlide2, 2, gMainMenuButtonCells2, 2, 0x80, 0x6b, 0x10);
@@ -58,7 +58,7 @@ void PressMainMenuButtons(struct MenuScene *scene) {
     s16 touchY;
     s32 rect;
 
-    if (gConsole->mSubTouchEnabled == 0) {
+    if (!gConsole->mSubTouchEnabled) {
         return;
     }
     if ((gTouchState.mFlags & 2) == 0) {
@@ -118,11 +118,11 @@ void UpdateMainMenuScene(struct MenuScene *scene) {
     s32 scale;
     struct ButtonCellPair *cellPair;
 
-    UpdateSlide(&scene->mButtonSlide0, 1);
-    UpdateSlide(&scene->mButtonSlide1, 1);
-    UpdateSlide(&scene->mButtonSlide2, 1);
-    UpdateSlide(&scene->mButtonSlide3, 1);
-    UpdateSlide(&scene->mButtonSlide4, 1);
+    UpdateSlide(&scene->mButtonSlide0, TRUE);
+    UpdateSlide(&scene->mButtonSlide1, TRUE);
+    UpdateSlide(&scene->mButtonSlide2, TRUE);
+    UpdateSlide(&scene->mButtonSlide3, TRUE);
+    UpdateSlide(&scene->mButtonSlide4, TRUE);
     cellPair = scene->mSelectedCells;
     if (!cellPair) {
         return;
@@ -136,23 +136,23 @@ void NopSetupMainMenuSceneMain(void) {}
 
 void UpdateMainMenuSceneMain(struct MenuScene *scene) {
     PressMainMenuButtons(scene);
-    if (UpdateButton(&scene->mButton0) != 0) {
+    if (UpdateButton(&scene->mButton0)) {
         gConsole->mLastMainMenuChoice = 3;
         gConsole->mMainMenuChoice = 3;
     }
-    if (UpdateButton(&scene->mButton1) != 0) {
+    if (UpdateButton(&scene->mButton1)) {
         gConsole->mLastMainMenuChoice = 4;
         gConsole->mMainMenuChoice = 4;
     }
-    if (UpdateButton(&scene->mButton2) != 0) {
+    if (UpdateButton(&scene->mButton2)) {
         gConsole->mLastMainMenuChoice = 5;
         gConsole->mMainMenuChoice = 5;
     }
-    if (UpdateButton(&scene->mButton3) != 0) {
+    if (UpdateButton(&scene->mButton3)) {
         gConsole->mLastMainMenuChoice = 1;
         gConsole->mMainMenuChoice = 1;
     }
-    if (UpdateButton(&scene->mButton4) == 0) {
+    if (!UpdateButton(&scene->mButton4)) {
         return;
     }
     gConsole->mLastMainMenuChoice = 2;
@@ -166,7 +166,7 @@ void NopMainMenuSceneAfterTransfer(void) {}
 void SetupMainMenuSceneEnter(struct MenuScene *scene) {
     scene->mStateFrames = 0;
     gConsole->mTextBoxPool.mUnk_7350 = 1;
-    gConsole->mTextBoxPool.mUnk_7354 = 1;
+    gConsole->mTextBoxPool.mUnk_7354 = TRUE;
     LoadConsoleSubBg(0xd, "/fs_mainMenu_bg.NCLR", "/fs_mainMenu_bg.NCGR", "", "/fs_mainMenu_bg.NSCR");
     if (gConsole->mPrevScene == 3) {
         StartSlideIn(&scene->mButtonSlide0);
@@ -187,7 +187,7 @@ void SetupMainMenuSceneEnter(struct MenuScene *scene) {
 
 void UpdateMainMenuSceneEnter(struct MenuScene *scene) {
     scene->mStateFrames++;
-    if (IsSubBrightnessFadeClear() == 0) {
+    if (!IsSubBrightnessFadeClear()) {
         return;
     }
     FinishConsoleSceneEnter();
@@ -225,31 +225,31 @@ void UpdateMainMenuSceneLeave(struct MenuScene *scene) {
         scene->mSelectedScale -= 0x100;
         return;
     }
-    if (IsSubBrightnessFadeFaded() != 0) {
-        gConsole->mLeaveDone = 1;
+    if (IsSubBrightnessFadeFaded()) {
+        gConsole->mLeaveDone = TRUE;
     }
 }
 
 void UpdateMapSceneButtons(struct MenuScene *scene) {
-    if (UpdateButton(&scene->mButton0) != 0) {
+    if (UpdateButton(&scene->mButton0)) {
         gConsole->mMapChoice = 1;
-        SetCellListVisible(2, gMapButtonCells1, 0);
+        SetCellListVisible(2, gMapButtonCells1, FALSE);
     }
-    if (UpdateButton(&scene->mButton1) != 0) {
+    if (UpdateButton(&scene->mButton1)) {
         gConsole->mMapChoice = 2;
-        SetCellListVisible(2, gMapButtonCells3, 0);
+        SetCellListVisible(2, gMapButtonCells3, FALSE);
     }
-    if (UpdateButton(&scene->mButton2) != 0) {
+    if (UpdateButton(&scene->mButton2)) {
         gConsole->mMapChoice = 3;
-        SetCellListVisible(2, gMapButtonCells2, 0);
+        SetCellListVisible(2, gMapButtonCells2, FALSE);
     }
-    if (UpdateButton(&scene->mButton3) != 0) {
+    if (UpdateButton(&scene->mButton3)) {
         gConsole->mMapChoice = 4;
-        SetCellListVisible(2, gMapButtonCells0, 0);
+        SetCellListVisible(2, gMapButtonCells0, FALSE);
     }
-    if (UpdateButton(&scene->mButton4) == 0) {
+    if (!UpdateButton(&scene->mButton4)) {
         return;
     }
     gConsole->mMapChoice = 5;
-    SetCellListVisible(2, gMapButtonCells4, 0);
+    SetCellListVisible(2, gMapButtonCells4, FALSE);
 }

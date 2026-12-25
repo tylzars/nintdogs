@@ -1138,7 +1138,7 @@ static inline s32 TryRoadStopToStateTrick_inline(struct DogObject *dog, s32 pose
             return 0;
     }
     if (IsDogDoingAnyTrick(dog) != 0) {
-        return SetDogActionTransition(dog, 0, (s16) pose, GetDogActionTrickId(dog), dog->mActionVariant, 1);
+        return SetDogActionTransition(dog, FALSE, (s16) pose, GetDogActionTrickId(dog), dog->mActionVariant, TRUE);
     }
     ClearDogAction(dog);
     return 0;
@@ -1525,7 +1525,7 @@ static inline s32 TryStartState1221Trick_inline(struct DogObject *dog, s32 pose)
             return 0;
     }
     if (IsDogDoingAnyTrick(dog) != 0) {
-        return SetDogActionTransition(dog, 0, pose, GetDogActionTrickId(dog), dog->mActionVariant, 1);
+        return SetDogActionTransition(dog, FALSE, pose, GetDogActionTrickId(dog), dog->mActionVariant, TRUE);
     }
     ClearDogAction(dog);
     return 0;

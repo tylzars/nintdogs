@@ -290,13 +290,13 @@ void UpdateDogChase(struct DogObject *dog, s32 chaseKind) {
         otherIndex = GetDogIndex(other);
     }
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, 1) != 0) {
+    if (TryStartDogAction(dog, 0, TRUE) != 0) {
         return;
     }
     if (TrySetDogConditionState(dog, NULL) != 0) {
         return;
     }
-    if (TryStartDogTargetState(dog, 0) != 0) {
+    if (TryStartDogTargetState(dog, FALSE) != 0) {
         return;
     }
     if (!other) {

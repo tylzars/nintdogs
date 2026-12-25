@@ -5,12 +5,12 @@
 #include "code_02002e40.h"
 
 struct DsRoundDoneRequest {
-    /* 0 */ s32 mEnabled;
+    /* 0 */ BOOL mEnabled;
     /* 4 */ s32 mTimer;
 };
 
 struct DsTrickResultRequest {
-    /* 00 */ s32 mEnabled;
+    /* 00 */ BOOL mEnabled;
     /* 04 */ s32 mTimer;
     /* 08 */ s32 mRoundType;
     /* 0c */ u8 mTrickValue;
@@ -26,11 +26,11 @@ struct ScriptScene {
     /* 0048 */ u8 pad_48[0xa8];
     /* 00f0 */ struct SlidingCell mSlidingCells;
     /* 0100 */ u8 pad_100[0x130];
-    /* 0230 */ s32 mTimeUpBlocked;
+    /* 0230 */ BOOL mTimeUpBlocked;
     /* 0234 */ s32 mThrowCount;
     /* 0238 */ s32 mDcPoints;
-    /* 023c */ s32 mTimeUpLineStarted;
-    /* 0240 */ s32 mWatchTimeLimit;
+    /* 023c */ BOOL mTimeUpLineStarted;
+    /* 0240 */ BOOL mWatchTimeLimit;
     /* 0244 */ s32 mWaitFrames;
     /* 0248 */ s32 mHoldFrames;
     /* 024c */ s32 mUnk_24c;

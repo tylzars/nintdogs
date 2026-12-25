@@ -61,11 +61,11 @@ void DisconnectOrStopWirelessLink(s32 unused) {
 void UpdateWirelessLink(void) {
     u8 errorBuf[4];
 
-    if (gWirelessLink->mResetRequested != 0 && gWirelessLink->mResetRequested == 1 &&
+    if (gWirelessLink->mResetRequested && gWirelessLink->mResetRequested == TRUE &&
         ResetWireless(ReceiveWirelessResetReply, errorBuf) != 0) {
         gWirelessLink->mState = WIRELESS_LINK_BUSY;
     }
-    gWirelessLink->mResetRequested = 0;
+    gWirelessLink->mResetRequested = FALSE;
     if (gWirelessLink->mPlainPeerBlockTimer > 0) {
         gWirelessLink->mPlainPeerBlockTimer--;
     }

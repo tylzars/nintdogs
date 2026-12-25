@@ -296,7 +296,7 @@ void SetBrushItemRot(struct ItemObject *item) {
         axis.z = 0;
         GetCameraFacingMtx(item, &item->mMotion.mRotation);
         RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, 0x2aab);
-        if (work->mFacesLeft != 0) {
+        if (work->mFacesLeft) {
             axis.x = 0;
             axis.y = 0x1000;
             axis.z = 0;
@@ -313,7 +313,7 @@ void SetBrushItemRot(struct ItemObject *item) {
         axis.z = 0;
         GetCameraFacingMtx(item, &item->mMotion.mRotation);
         RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, 0x2aab);
-        if (work->mFacesLeft != 0) {
+        if (work->mFacesLeft) {
             axis.x = 0;
             axis.y = 0x1000;
             axis.z = 0;

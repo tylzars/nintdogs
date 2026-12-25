@@ -12,10 +12,10 @@ struct BgTextBoxData {
     /* 00c */ struct TextCanvas mCanvas;
     /* 01c */ u16 mTileStart;
     /* 01e */ u16 mPalette;
-    /* 020 */ s32 mBgUploadPending;
+    /* 020 */ BOOL mBgUploadPending;
     /* 024 */ u16 mCharIndex;
     /* 026 */ u8 pad_26[0x16e];
-    /* 194 */ s32 mUploadPending;
+    /* 194 */ BOOL mUploadPending;
     /* 198 */ u8 pad_198[0x4];
     /* 19c */ s32 mVramOffset;
 };
@@ -35,8 +35,8 @@ struct ObjTextBoxData {
 
 struct TextBox {
     /* 00 */ s32 mLayer;
-    /* 04 */ s32 mUsed;
-    /* 08 */ s32 mIsObj;
+    /* 04 */ BOOL mUsed;
+    /* 08 */ BOOL mIsObj;
     /* 0c */ u16 mWidth;
     /* 0e */ u16 mHeight;
     /* 10 */ u8 *mChars;
@@ -56,7 +56,7 @@ struct TextBoxPool {
     /* 7348 */ u8 *mUnk_7348;
     /* 734c */ u8 pad_734c[0x4];
     /* 7350 */ s32 mUnk_7350;
-    /* 7354 */ s32 mUnk_7354;
+    /* 7354 */ BOOL mUnk_7354;
     /* 7358 */ struct CircleWipe mUnk_7358;
 };
 

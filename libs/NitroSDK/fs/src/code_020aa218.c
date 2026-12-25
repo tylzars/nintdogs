@@ -1274,7 +1274,7 @@ s32 UpdateDiscDrag(struct ItemObject *item) {
 
     control = GetFieldControl(item->mStatus.mControlIndex);
     disc = item->mWork;
-    if (gItemManager->mFreeItemsRequested != 0) {
+    if (gItemManager->mFreeItemsRequested) {
         return RequestItemFree(item);
     }
     if ((gFieldControl->mTouch.mFlags & 1) != 0) {
@@ -1769,7 +1769,7 @@ void GetStringToyPlayerEndPos(struct ItemObject *item, Vec3 *outPos) {
     struct PointChain *chain;
 
     chain = item->mWork;
-    if (chain->mEndsSwapped == 0) {
+    if (!chain->mEndsSwapped) {
         GetChainPointPos(chain, 0, outPos);
         return;
     }
@@ -1800,9 +1800,9 @@ void SetStringToyEnd0JointMtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
     chain = item->mWork;
     dog = GetDogObject(item->mStatus.mHolderIndex);
     holder = NULL;
-    if (chain->mEndsSwapped == 1 && dog) {
+    if (chain->mEndsSwapped == TRUE && dog) {
         holder = dog;
-    } else if (chain->mEndsSwapped == 0 && item->mStatus.mState == 7 && dog) {
+    } else if (!chain->mEndsSwapped && item->mStatus.mState == 7 && dog) {
         holder = GetDogObject(item->mStatus.mSecondHolderIndex);
     }
     if (holder) {
@@ -1881,9 +1881,9 @@ void SetStringToyEnd1JointMtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
     chain = item->mWork;
     dog = GetDogObject(item->mStatus.mHolderIndex);
     holder = NULL;
-    if (chain->mEndsSwapped == 0 && dog) {
+    if (!chain->mEndsSwapped && dog) {
         holder = dog;
-    } else if (chain->mEndsSwapped == 1 && item->mStatus.mState == 7 && dog) {
+    } else if (chain->mEndsSwapped == TRUE && item->mStatus.mState == 7 && dog) {
         holder = GetDogObject(item->mStatus.mSecondHolderIndex);
     }
     if (holder) {
@@ -2036,7 +2036,7 @@ void InitStringToyItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mWork = HeapAlloc(heap, 0xb0);
     chain = item->mWork;
     InitPointChain(chain, heap, 4, 0xb33);
-    chain->mEndsSwapped = 0;
+    chain->mEndsSwapped = FALSE;
     SetModelNodeCallback(&item->mModelObject,
                          (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mRenderObj.mResMdl->mNodeInfo,
                                                           gStringToyJoint01Name),
@@ -2082,17 +2082,17 @@ void EnterStringToyState(struct ItemObject *item) {
             item->mModelObject.mModelFlags |= 0x10;
             GetPosAheadOfCamera(item, &frontPos, 0x8000);
             PlacePointChain(chain, &frontPos);
-            chain->mEndsSwapped = 0;
+            chain->mEndsSwapped = FALSE;
             return;
         case 3:
-            GetStringToyWork_inline(item)->mEndsSwapped = 0;
+            GetStringToyWork_inline(item)->mEndsSwapped = FALSE;
             item->mStatus.mMoveLevel = 0;
             return;
         case 4:
             dog = GetDogObject(item->mStatus.mHolderIndex);
-            if (item->mIsHolderNotified == 0) {
+            if (!item->mIsHolderNotified) {
                 NopDogHoldItem(dog);
-                item->mIsHolderNotified = 1;
+                item->mIsHolderNotified = TRUE;
             }
             item->mPosCopy = item->mMotion.mPos;
             return;
@@ -2272,19 +2272,19 @@ void UpdateStringToyDrag(struct ItemObject *item) {
     chain = item->mWork;
     GetPosAheadOfCamera(item, &frontPos, 0x8000);
     GetTouchPointFacingCamera(control, touchPos, &frontPos);
-    if (chain->mEndsSwapped == 0) {
+    if (!chain->mEndsSwapped) {
         UpdateStringToyPoints(item, touchPos, NULL);
     } else {
         UpdateStringToyPoints(item, NULL, touchPos);
     }
     CollideStringToyWithDogs(item);
     ComputeStringToyRotations(item);
-    if ((gFieldControl->mTouch.mFlags & 1) != 0 && gItemManager->mFreeItemsRequested == 0) {
+    if ((gFieldControl->mTouch.mFlags & 1) != 0 && !gItemManager->mFreeItemsRequested) {
         return;
     }
     SetDragVelocity(control, touchPos, gStringToyThrowSideScale, gStringToyThrowUpScale, gStringToyThrowForwardScale,
                     &releaseVelocity);
-    if (chain->mEndsSwapped == 0) {
+    if (!chain->mEndsSwapped) {
         SetChainPointVelocity(chain, 0, &releaseVelocity);
         SetChainAnchorMode(chain, CHAIN_ANCHOR_START);
     } else {

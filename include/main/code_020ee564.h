@@ -32,7 +32,7 @@ struct SceneHandlers {
 };
 
 struct Console {
-    /* 00000 */ s32 mHeapStateRecorded;
+    /* 00000 */ BOOL mHeapStateRecorded;
     /* 00004 */ NNSFndHeapHandle mHeap;
     /* 00008 */ struct ArchiveSlot mArchives;
     /* 00018 */ u8 pad_18[0x90];
@@ -70,7 +70,7 @@ struct Console {
     /* 01d80 */ s32 mHomeChoice;
     /* 01d84 */ struct ShopParams mShopParams;
     /* 01da0 */ u8 pad_1da0[0x4];
-    /* 01da4 */ s32 mSingleItem;
+    /* 01da4 */ BOOL mSingleItem;
     /* 01da8 */ u8 pad_1da8[0x4];
     /* 01dac */ s16 mShopDogIndex;
     /* 01dae */ u8 pad_1dae[0x16];
@@ -90,25 +90,25 @@ struct Console {
     /* 04848 */ u32 mLayer3CharOffset;
     /* 0484c */ s64 mLastTick;
     /* 04854 */ s32 mElapsedTime;
-    /* 04858 */ s32 mTouchBlocked;
-    /* 0485c */ s32 mMainTouchEnabled;
-    /* 04860 */ s32 mSubTouchEnabled;
-    /* 04864 */ s32 mEnterDone;
-    /* 04868 */ s32 mLeaveDone;
+    /* 04858 */ BOOL mTouchBlocked;
+    /* 0485c */ BOOL mMainTouchEnabled;
+    /* 04860 */ BOOL mSubTouchEnabled;
+    /* 04864 */ BOOL mEnterDone;
+    /* 04868 */ BOOL mLeaveDone;
     /* 0486c */ s32 mActionRequested;
     /* 04870 */ s32 mTransferMask;
     /* 04874 */ s32 mTransferAddPending;
     /* 04878 */ s32 mTransferAddMask;
-    /* 0487c */ s32 mSetupEnterPending;
-    /* 04880 */ s32 mSetupMainPending;
-    /* 04884 */ s32 mSetupLeavePending;
+    /* 0487c */ BOOL mSetupEnterPending;
+    /* 04880 */ BOOL mSetupMainPending;
+    /* 04884 */ BOOL mSetupLeavePending;
     /* 04888 */ s32 mUnk_4888;
     /* 0488c */ s32 mUnk_488c;
     /* 04890 */ s32 mCursorX;
     /* 04894 */ s32 mCursorY;
-    /* 04898 */ s32 mCursorVisible;
+    /* 04898 */ BOOL mCursorVisible;
     /* 0489c */ u8 pad_489c[0x14];
-    /* 048b0 */ s32 mClockLoaded;
+    /* 048b0 */ BOOL mClockLoaded;
     /* 048b4 */ s16 mItemKind;
     /* 048b6 */ s16 mItemId;
     /* 048b8 */ s32 mKeepPress;
@@ -130,7 +130,7 @@ struct Console {
     /* 11154 */ u16 mUnk_11154;
     /* 11156 */ u8 pad_11156[0x2];
     /* 11158 */ s32 mMoney;
-    /* 1115c */ s32 mFadeEnabled;
+    /* 1115c */ BOOL mFadeEnabled;
     /* 11160 */ u16 mFadeLevel;
     /* 11162 */ u16 mFadePerFrame;
     /* 11164 */ u8 mDsTrickValue;

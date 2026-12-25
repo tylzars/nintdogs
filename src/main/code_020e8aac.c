@@ -22,12 +22,12 @@ s32 RunNetPlay(struct DogSelectArgs *args) {
     partner->mItem.mKind = -1;
     ((struct ItemKey *) itemField)->mItemId = -1;
     gNetPartnerData = partner;
-    if (HasGiftableItem() != 0) {
+    if (HasGiftableItem()) {
         SetupNetItemField(args->mDogIndex);
         InitHeapCall(&task, RunField);
         RunHeapCall(&task, &netArgs);
     }
-    if (gSystemFlags.mPictoChatScanOn != 0) {
+    if (gSystemFlags.mPictoChatScanOn) {
         InitHeapCall(&task, RunScanStopScreen);
         RunHeapCall(&task, NULL);
     }

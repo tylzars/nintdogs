@@ -45,7 +45,7 @@ void InitOptionTopScene(struct OptionTopScene *scene) {
     SetLayerNceData(2, buttonImages);
     SetLayerPalette(2, buttonPalette);
     gConsole->mTextBoxPool.mUnk_7350 = 1;
-    gConsole->mTextBoxPool.mUnk_7354 = 1;
+    gConsole->mTextBoxPool.mUnk_7354 = TRUE;
     LoadConsoleSubBg(0x11, "/optionTop_bg.NCLR", "/optionTop_bg.NCGR", "", "/optionTop_bg.NSCR");
     scene->mUnk_04 = 0;
     scene->mState = 0;
@@ -74,7 +74,7 @@ void InitOptionTopScene(struct OptionTopScene *scene) {
     scene->mChoice = -2;
     PlaceKeepBackSlideOut();
     StartKeepBackSlideIn();
-    SetKeepTouchEnabled(0);
+    SetKeepTouchEnabled(FALSE);
     PlayCommonSound(0x2b);
 }
 
@@ -85,45 +85,45 @@ void NopSetupOptionTopSceneMain(void) {}
 void UpdateOptionTopSceneMain(struct OptionTopScene *scene) {
     s32 *savedChoice;
     s32 i;
-    s32 arrived;
-    s32 gone;
+    BOOL arrived;
+    BOOL gone;
     s32 touchX;
     s32 touchY;
     s32 rectId;
-    s32 picked;
+    BOOL picked;
     struct TouchButton *button;
 
     savedChoice = &scene->mSavedChoice;
     switch (scene->mState) {
         case 0:
-            arrived = 1;
+            arrived = TRUE;
             for (i = 0; i < 4; i++) {
                 scene->mButtonOffsets[i].mX += scene->mButtonVelocities[i].mX;
                 scene->mButtonOffsets[i].mY += scene->mButtonVelocities[i].mY;
                 if (scene->mButtonOffsets[i].mX >= 0) {
                     scene->mButtonOffsets[i].mX = 0;
                 } else {
-                    arrived = 0;
+                    arrived = FALSE;
                 }
                 if (scene->mButtonOffsets[i].mY >= 0) {
                     scene->mButtonOffsets[i].mY = 0;
                 } else {
-                    arrived = 0;
+                    arrived = FALSE;
                 }
                 SetCellOffset(2, gOptionTopButtonCellIds[i], scene->mButtonOffsets[i].mX,
                               (s16) scene->mButtonOffsets[i].mY);
             }
-            if (arrived != 0) {
+            if (arrived) {
                 scene->mState = 1;
             }
             break;
         case 1:
-            SetKeepTouchEnabled(1);
+            SetKeepTouchEnabled(TRUE);
             if (gConsole->mKeepPress == 1) {
                 scene->mState = 3;
                 return;
             }
-            if (gConsole->mSubTouchEnabled == 0) {
+            if (!gConsole->mSubTouchEnabled) {
                 return;
             }
             touchY = gTouchState.mY;
@@ -132,7 +132,7 @@ void UpdateOptionTopSceneMain(struct OptionTopScene *scene) {
             if ((gTouchState.mFlags & 2) == 0) {
                 return;
             }
-            picked = 1;
+            picked = TRUE;
             switch (rectId) {
                 case 0:
                     scene->mChoice = 0;
@@ -147,18 +147,18 @@ void UpdateOptionTopSceneMain(struct OptionTopScene *scene) {
                     scene->mChoice = 3;
                     break;
                 default:
-                    picked = 0;
+                    picked = FALSE;
                     break;
             }
-            if (picked == 0) {
+            if (!picked) {
                 return;
             }
             i = (s8) scene->mChoice;
             button = &scene->mButtons[i];
-            InitButton(button, 2, gOptionTopButtonCellIds[i], 1, i * 2 + 1, i * 2 + 2, 0, 0, 0, 0xa, 0xa);
+            InitButton(button, 2, gOptionTopButtonCellIds[i], TRUE, i * 2 + 1, i * 2 + 2, FALSE, 0, 0, 0xa, 0xa);
             PressButton(button, touchX, touchY);
             scene->mState = 2;
-            SetKeepTouchEnabled(0);
+            SetKeepTouchEnabled(FALSE);
             PlayCommonSound(0x14);
             break;
         case 2:
@@ -186,7 +186,7 @@ void UpdateOptionTopSceneMain(struct OptionTopScene *scene) {
             StartSubFadeToFadedPositive(0x14);
             break;
         case 4:
-            gone = 1;
+            gone = TRUE;
             for (i = 0; i < 4; i++) {
                 scene->mButtonOffsets[i].mX += scene->mButtonVelocities[i].mX;
                 scene->mButtonOffsets[i].mY += scene->mButtonVelocities[i].mY;
@@ -194,19 +194,19 @@ void UpdateOptionTopSceneMain(struct OptionTopScene *scene) {
                     if (scene->mButtonOffsets[i].mX <= -0x100) {
                         scene->mButtonOffsets[i].mX = -0x100;
                     } else {
-                        gone = 0;
+                        gone = FALSE;
                     }
                 } else {
                     if (scene->mButtonOffsets[i].mY <= scene->mTargetY - scene->mButtonBaseY[i]) {
                         scene->mButtonOffsets[i].mY = scene->mTargetY - scene->mButtonBaseY[i];
                     } else {
-                        gone = 0;
+                        gone = FALSE;
                     }
                 }
                 SetCellOffset(2, gOptionTopButtonCellIds[i], scene->mButtonOffsets[i].mX,
                               (s16) scene->mButtonOffsets[i].mY);
             }
-            if (gone == 0) {
+            if (!gone) {
                 return;
             }
             *savedChoice = scene->mChoice;

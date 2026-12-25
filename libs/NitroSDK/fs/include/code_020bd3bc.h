@@ -32,7 +32,7 @@ struct AgilityCamera {
     /* 06 */ u8 pad_06[0x2];
     /* 08 */ struct CameraView mFollowView;
     /* 30 */ struct CameraView mCloseView;
-    /* 58 */ s32 mUseCloseView;
+    /* 58 */ BOOL mUseCloseView;
     /* 5c */ s16 mDogIndex;
     /* 5e */ u8 pad_5e[0x2];
 };

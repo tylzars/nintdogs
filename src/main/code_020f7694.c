@@ -50,9 +50,9 @@ void UpdateLiveTestSceneMain(struct LiveTestScene *a0) {
     s32 v15;
     s32 v16;
     u16 *v17;
-    s32 v18;
+    BOOL v18;
     s32 v19;
-    s32 v20;
+    BOOL v20;
 
     v1 = a0->mMessageId;
     if (v1 >= 0x1b62) {
@@ -172,7 +172,7 @@ void UpdateLiveTestSceneMain(struct LiveTestScene *a0) {
         return;
     }
     v14 = GetMessageTextById(a0->mMessages, a0->mMessageId, a0->mVariantIndex);
-    if (a0->mIsPaging != 0) {
+    if (a0->mIsPaging) {
         (a0->mPageIndex)++;
         v15 = a0->mPageCount - 1;
         v16 = a0->mPageIndex;
@@ -183,17 +183,17 @@ void UpdateLiveTestSceneMain(struct LiveTestScene *a0) {
         }
     } else {
         v17 = v14;
-        v18 = 1;
+        v18 = TRUE;
         v19 = 0;
-        while (v18 != 0) {
+        while (v18) {
             if (v17[0] == 0) {
-                v18 = 0;
+                v18 = FALSE;
             } else {
-                v20 = 0;
+                v20 = FALSE;
                 if (((u16) (v17[1] >> 8) << 0x10 | v17[2]) == 0) {
-                    v20 = 1;
+                    v20 = TRUE;
                 }
-                if (v20 != 0) {
+                if (v20) {
                     v19++;
                 }
             }
@@ -209,11 +209,11 @@ void UpdateLiveTestSceneMain(struct LiveTestScene *a0) {
     }
     FillObjTextBox(FindObjTextBox(0, 4), 0);
     PrintTextBoxAtWithInsert(0, 4, 2, 2, 1, 3, v14, 1, GetTextInsertPlaceholder);
-    if (a0->mIsPaging != 0) {
-        SetScriptNextOpen(1);
+    if (a0->mIsPaging) {
+        SetScriptNextOpen(TRUE);
         return;
     }
-    SetScriptNextOpen(0);
+    SetScriptNextOpen(FALSE);
 }
 
 void NopLiveTestSceneBeforeTransfer(void) {}
@@ -253,7 +253,7 @@ void StartScriptMessage(s32 fileSet, s32 fileIndex, s32 messageId, s32 variantIn
 }
 
 void OpenScriptNext(void) {
-    SetScriptNextOpen(1);
+    SetScriptNextOpen(TRUE);
 }
 
 // Turns the dog breed into the branch index a script tests.
@@ -318,7 +318,7 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
             branch = (u16) (gFieldWork->mCompeArgs->mPlace - 1);
             break;
         case 0x13f3:
-            if (gFieldWork->mCompeArgs->mTiedForFirst != 0) {
+            if (gFieldWork->mCompeArgs->mTiedForFirst) {
                 branch = 0;
             } else {
                 branch = 1;
@@ -355,7 +355,7 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
             }
             break;
         case 0x13f0:
-            if (IsDcCountTxtOpen() != 0) {
+            if (IsDcCountTxtOpen()) {
                 branch = 0;
             } else {
                 branch = 1;

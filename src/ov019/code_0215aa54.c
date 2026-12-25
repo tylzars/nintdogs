@@ -1155,7 +1155,7 @@ void SetupDomino(struct TestItem *item, s32 *heap) {
 
     item->mDominoWork = HeapAlloc(heap, 0x3c);
     if (item->mDominoWork != NULL) {
-        item->mDominoWork->mUnk_00 = 0;
+        item->mDominoWork->mUnk_00 = FALSE;
         item->mDominoWork->mFallAngle = 0;
         item->mDominoWork->mFallAnglePerFrame = 0;
         for (i = 0; i < 8; i++) {
@@ -1259,7 +1259,7 @@ void NopEnterDominoState4(void) {}
 void NopEnterDominoState5(void) {}
 
 void EnterDominoState6(struct TestItem *item) {
-    item->mDominoWork->mUnk_00 = 0;
+    item->mDominoWork->mUnk_00 = FALSE;
     item->mDominoWork->mFallAngle = 0;
 }
 
@@ -1489,7 +1489,7 @@ void UpdateDominoState6(struct TestItem *item) {
                 0 ||
             IsPointBetweenCorners(&otherRight, axisX, negAxisZ, axisZ, axisX, cornerAX, cornerAZ, cornerBX, cornerBZ) !=
                 0) {
-            item->mDominoWork->mUnk_00 = 1;
+            item->mDominoWork->mUnk_00 = TRUE;
             SetVec3_inline(&otherFront, other->mModelMtx.mRows[2].x, other->mModelMtx.mRows[2].y,
                            other->mModelMtx.mRows[2].z);
             VEC_Subtract(&other->mPos, &item->mPos, &fromSelf);

@@ -60,7 +60,7 @@ void InitDogHotelTopScene(void) {
     LoadConsoleSubBg(0x2d, "/ht_dogHotelTop_bg_00.NCLR", "/ht_dogHotelTop_bg_00.NCGR", "",
                      "/ht_dogHotelTop_bg_00.NSCR");
     gConsole->mTextBoxPool.mUnk_7350 = 5;
-    gConsole->mTextBoxPool.mUnk_7354 = 1;
+    gConsole->mTextBoxPool.mUnk_7354 = TRUE;
     LoadConsoleArchive(0x36);
     LoadConsoleMainBg(0x36, "/ht_shopUp_bg_04.NCLR", "/ht_shopUp_bg_04.NCGR", "/ht_shopUp_bg_04.NSCR",
                       "/ht_shopUp_bg_04.NSCR");
@@ -86,23 +86,23 @@ void InitDogHotelTopScene(void) {
     for (cellIndex = 0; cellIndex < 4; cellIndex++) {
         func_02102c34(2, (u16) cellIndex, 1);
     }
-    SetCellVisible(2, 0, 0);
-    SetCellVisible(2, 1, 0);
-    SetCellVisible(2, 2, 0);
-    SetCellVisible(2, 3, 0);
-    SetCellVisible(2, 4, 0);
-    SetCellVisible(2, 5, 0);
-    SetCellVisible(2, 6, 0);
-    SetCellVisible(2, 7, 0);
+    SetCellVisible(2, 0, FALSE);
+    SetCellVisible(2, 1, FALSE);
+    SetCellVisible(2, 2, FALSE);
+    SetCellVisible(2, 3, FALSE);
+    SetCellVisible(2, 4, FALSE);
+    SetCellVisible(2, 5, FALSE);
+    SetCellVisible(2, 6, FALSE);
+    SetCellVisible(2, 7, FALSE);
     ResetKeepButtons();
-    SetKeepTouchEnabled(0);
+    SetKeepTouchEnabled(FALSE);
     gConsole->mLayers[0].mBgImage.mBgCntLow2 = 3;
 }
 
 void NopUpdateDogHotelTopScene(void) {}
 
 void SetupDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
-    SetKeepTouchEnabled(1);
+    SetKeepTouchEnabled(TRUE);
     scene->mStateFrames = 0;
     scene->mIsRefused = FALSE;
     scene->mMenu.mChoice = -1;
@@ -128,16 +128,16 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
                 isSliding = 0;
             }
             if (isSliding != 0) {
-                SetKeepTouchEnabled(0);
+                SetKeepTouchEnabled(FALSE);
                 return;
             }
-            SetKeepTouchEnabled(1);
+            SetKeepTouchEnabled(TRUE);
             console = gConsole;
             if (console->mKeepPress == 1) {
                 scene->mState = 6;
                 return;
             }
-            if (console->mSubTouchEnabled == 0) {
+            if (!console->mSubTouchEnabled) {
                 return;
             }
             touchX = gTouchState.mX;
@@ -148,39 +148,39 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
                     case 0:
                         if (CountHotelDogs() == 0) {
                             scene->mIsRefused = TRUE;
-                            OpenMessageWindow(8, 0x2520, 0, 0, 0);
+                            OpenMessageWindow(8, 0x2520, 0, 0, FALSE);
                         }
-                        SetCellVisible(2, 4, 1);
+                        SetCellVisible(2, 4, TRUE);
                         *choice = HOTEL_ACTION_SWAP;
                         break;
                     case 1:
                         if (CountDogs() <= 1) {
                             scene->mIsRefused = TRUE;
-                            OpenMessageWindow(8, 0x251e, 0, 0, 0);
+                            OpenMessageWindow(8, 0x251e, 0, 0, FALSE);
                         } else if (CountHotelDogs() >= 5) {
                             scene->mIsRefused = TRUE;
-                            OpenMessageWindow(8, 0x251f, 0, 0, 0);
+                            OpenMessageWindow(8, 0x251f, 0, 0, FALSE);
                         }
-                        SetCellVisible(2, 5, 1);
+                        SetCellVisible(2, 5, TRUE);
                         *choice = HOTEL_ACTION_BOARD;
                         break;
                     case 2:
                         if (CountHotelDogs() == 0) {
                             scene->mIsRefused = TRUE;
-                            OpenMessageWindow(8, 0x2520, 0, 0, 0);
+                            OpenMessageWindow(8, 0x2520, 0, 0, FALSE);
                         } else if (CountDogs() >= 3) {
                             scene->mIsRefused = TRUE;
-                            OpenMessageWindow(8, 0x2521, 0, 0, 0);
+                            OpenMessageWindow(8, 0x2521, 0, 0, FALSE);
                         }
-                        SetCellVisible(2, 6, 1);
+                        SetCellVisible(2, 6, TRUE);
                         *choice = HOTEL_ACTION_PICK_UP;
                         break;
                     case 3:
                         if (CountDogs() <= 1 && CountHotelDogs() == 0) {
                             scene->mIsRefused = TRUE;
-                            OpenMessageWindow(8, 0x2522, 0, 0, 0);
+                            OpenMessageWindow(8, 0x2522, 0, 0, FALSE);
                         }
-                        SetCellVisible(2, 7, 1);
+                        SetCellVisible(2, 7, TRUE);
                         *choice = HOTEL_ACTION_ERASE;
                         break;
                 }
@@ -189,7 +189,7 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
                 return;
             }
             scene->mState = 4;
-            SetKeepTouchEnabled(0);
+            SetKeepTouchEnabled(FALSE);
             PlayCommonSound(0x22);
             scene->mTouchX = touchX;
             scene->mTouchY = touchY;
@@ -199,10 +199,10 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
             if (scene->mStateFrames <= 0xa) {
                 return;
             }
-            SetCellVisible(2, 4, 0);
-            SetCellVisible(2, 5, 0);
-            SetCellVisible(2, 6, 0);
-            SetCellVisible(2, 7, 0);
+            SetCellVisible(2, 4, FALSE);
+            SetCellVisible(2, 5, FALSE);
+            SetCellVisible(2, 6, FALSE);
+            SetCellVisible(2, 7, FALSE);
             scene->mStateFrames = 0;
             scene->mState = 5;
             return;
@@ -212,7 +212,7 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
                 return;
             }
             scene->mStateFrames = 0;
-            if (scene->mIsRefused != 0) {
+            if (scene->mIsRefused) {
                 scene->mIsRefused = FALSE;
                 scene->mState = 3;
                 *choice = -1;
@@ -262,14 +262,14 @@ void SetupDogHotelTopSceneEnter(struct DogHotelTopScene *scene) {
         RequestCircleShrinkWipe(0x14, scene->mTouchX, scene->mTouchY);
     }
     if (IsSaveCardOk() == 0) {
-        OpenMessageWindow(1, 0x838, 0, 0, 0);
+        OpenMessageWindow(1, 0x838, 0, 0, FALSE);
         gConsole->mFadeLevel = 0x10;
         return;
     }
     if (menu->mGreetingShown != 0) {
         return;
     }
-    OpenMessageWindow(8, 0x251c, 0, 0, 1);
+    OpenMessageWindow(8, 0x251c, 0, 0, TRUE);
     menu->mGreetingShown = TRUE;
 }
 
@@ -288,7 +288,7 @@ void UpdateDogHotelTopSceneEnter(struct DogHotelTopScene *scene) {
             return;
         }
     }
-    SetCellVisible(2, 2, 1);
+    SetCellVisible(2, 2, TRUE);
     RequestCircleWipeEnd();
     state = scene->mState;
     switch (state) {
@@ -299,7 +299,7 @@ void UpdateDogHotelTopSceneEnter(struct DogHotelTopScene *scene) {
             }
             func_02102c34(2, 2, 0);
             func_02102c34(2, 1, 1);
-            SetCellVisible(2, 1, 1);
+            SetCellVisible(2, 1, TRUE);
             scene->mFadeFrames = 0;
             scene->mState = 1;
             break;
@@ -311,8 +311,8 @@ void UpdateDogHotelTopSceneEnter(struct DogHotelTopScene *scene) {
             func_02102c34(2, 1, 0);
             func_02102c34(2, 0, 1);
             func_02102c34(2, 3, 1);
-            SetCellVisible(2, 0, 1);
-            SetCellVisible(2, 3, 1);
+            SetCellVisible(2, 0, TRUE);
+            SetCellVisible(2, 3, TRUE);
             scene->mFadeFrames = 0;
             scene->mState = 2;
             break;

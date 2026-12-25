@@ -46,7 +46,7 @@ void InitItem(struct ItemObject *item, s32 kind) {
     item->mPosCopy.x = 0;
     item->mPosCopy.y = 0;
     item->mPosCopy.z = 0;
-    item->mIsHolderNotified = 0;
+    item->mIsHolderNotified = FALSE;
     SetupItemSound(&item->mSound, item->mStatus.mKind);
     item->mUnk_1dc = 0;
     item->mUnk_1e0 = 0;

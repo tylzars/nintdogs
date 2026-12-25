@@ -11,7 +11,7 @@ void SetupOwnerIconSceneEnter(void) {
 }
 
 void UpdateOwnerIconSceneEnter(void) {
-    if (IsSubBrightnessFadeClear() == 0) {
+    if (!IsSubBrightnessFadeClear()) {
         return;
     }
     FinishConsoleSceneEnter();
@@ -23,5 +23,5 @@ void UpdateOwnerIconSceneLeave(struct OwnerIconScene *scene) {
     if (scene->mExitButtonIndex == 0) {
         SetOwnerProfile(&scene->mProfile);
     }
-    gConsole->mLeaveDone = 1;
+    gConsole->mLeaveDone = TRUE;
 }

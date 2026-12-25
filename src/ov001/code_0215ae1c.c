@@ -97,20 +97,20 @@ void UpdateTrainingPageButtons(void) {
     struct TrainingBook *nextDownBook;
 
     prevBook = gTrainingBook;
-    if (prevBook->mPrevButtonDown != 0) {
-        prevBook->mCellStates[13].mVisible = 0;
-        gTrainingBook->mCellStates[15].mVisible = 1;
+    if (prevBook->mPrevButtonDown) {
+        prevBook->mCellStates[13].mVisible = FALSE;
+        gTrainingBook->mCellStates[15].mVisible = TRUE;
     } else {
-        prevBook->mCellStates[13].mVisible = 1;
-        gTrainingBook->mCellStates[15].mVisible = 0;
+        prevBook->mCellStates[13].mVisible = TRUE;
+        gTrainingBook->mCellStates[15].mVisible = FALSE;
     }
     nextBook = gTrainingBook;
-    if (nextBook->mNextButtonDown != 0) {
-        nextBook->mCellStates[12].mVisible = 0;
-        gTrainingBook->mCellStates[14].mVisible = 1;
+    if (nextBook->mNextButtonDown) {
+        nextBook->mCellStates[12].mVisible = FALSE;
+        gTrainingBook->mCellStates[14].mVisible = TRUE;
     } else {
-        nextBook->mCellStates[12].mVisible = 1;
-        gTrainingBook->mCellStates[14].mVisible = 0;
+        nextBook->mCellStates[12].mVisible = TRUE;
+        gTrainingBook->mCellStates[14].mVisible = FALSE;
     }
     prevIdleBook = gTrainingBook;
     prevIdleBook->mCellStates[13].mShiftX = prevIdleBook->mPrevButtonShiftX >> 0xc;
@@ -132,7 +132,7 @@ void UpdateTrainingCategoryCells(void) {
         for (cell = 0; cell < 2; cell++) {
             book = gTrainingBook;
             if (book->mCategory == category) {
-                book->mCellStates[gTrainingCategoryCells[(u32) category][cell]].mVisible = 1;
+                book->mCellStates[gTrainingCategoryCells[(u32) category][cell]].mVisible = TRUE;
                 current = gTrainingBook;
                 if (current->mState == 3) {
                     if (cell == 0) {
@@ -150,7 +150,7 @@ void UpdateTrainingCategoryCells(void) {
                         current->mSlideX >> 0xc;
                 }
             } else {
-                book->mCellStates[gTrainingCategoryCells[(u32) category][cell]].mVisible = 0;
+                book->mCellStates[gTrainingCategoryCells[(u32) category][cell]].mVisible = FALSE;
             }
         }
     }
@@ -225,7 +225,7 @@ void InitTrainingBook(NNSFndHeapHandle heap, s32 category) {
     gTrainingBook->mPrevButtonDown = FALSE;
     gTrainingBook->mNextButtonDown = FALSE;
     for (i = 0; i < 16; i++) {
-        gTrainingBook->mCellStates[i].mVisible = 1;
+        gTrainingBook->mCellStates[i].mVisible = TRUE;
         gTrainingBook->mCellStates[i].mPriority = 2;
         gTrainingBook->mCellStates[i].mOffsetX = 0;
         gTrainingBook->mCellStates[i].mOffsetY = 0;

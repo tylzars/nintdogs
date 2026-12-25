@@ -8,7 +8,7 @@ struct Bath {
     /* 00 */ struct GroupNode mRootNode;
     /* 24 */ s16 mDogIndex;
     /* 26 */ u8 pad_26[0x2];
-    /* 28 */ s32 mFacesLeft;
+    /* 28 */ BOOL mFacesLeft;
     /* 2c */ s16 mCleanTotal;
     /* 2e */ s16 mCleanMax;
     /* 30 */ s16 mWashed[6];
@@ -20,7 +20,7 @@ struct Bath {
     /* 7c */ struct ModelRes *mSteamModelRes;
     /* 80 */ void *mSteamNsbta;
     /* 84 */ struct ModelObject *mSteamModel;
-    /* 88 */ s32 mIsComplete;
+    /* 88 */ BOOL mIsComplete;
     /* 8c */ s16 mCompleteTimer;
 };
 

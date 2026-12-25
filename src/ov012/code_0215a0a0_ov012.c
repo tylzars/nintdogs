@@ -55,7 +55,7 @@ void InitConsoleTestWork(void *heap, s32 archiveKind) {
     work->mScene = NULL;
     work->mUnk_04 = 0;
     work->mKind = 0;
-    work->mTouching = 0;
+    work->mTouching = FALSE;
     work->mTouchX = 0;
     work->mTouchY = 0;
     kind = work->mKind;
@@ -191,8 +191,8 @@ static inline void UpdateConsoleTestFrame(void) {
     u8 macAddress[6];
 
     UpdateConsoleTestObjects();
-    gConsoleTestWork->mTouching = gTouchState.mFlags & 1 ? 1 : 0;
-    if (gConsoleTestWork->mTouching != 0) {
+    gConsoleTestWork->mTouching = gTouchState.mFlags & 1 ? TRUE : FALSE;
+    if (gConsoleTestWork->mTouching) {
         touchY = gTouchState.mY;
         gConsoleTestWork->mTouchX = gTouchState.mX;
         gConsoleTestWork->mTouchY = touchY;

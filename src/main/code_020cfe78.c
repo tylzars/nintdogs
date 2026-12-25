@@ -8,7 +8,7 @@
 void StartSaveQueue(void) {
     struct SaveData *save;
 
-    gSaveData->mQueueBusy = 1;
+    gSaveData->mQueueBusy = TRUE;
     save = gSaveData;
     save->mQueueIndex = 0;
     save->mQueueCount = 0;
@@ -249,7 +249,7 @@ BOOL IsOwnDog(struct DogSaveData *dog) {
     if (owner == 0 && ownerId->mSecondWord == 0) {
         hasOwner = FALSE;
     }
-    if (hasOwner == 0) {
+    if (!hasOwner) {
         return none;
     }
     registry = gSaveData->mMainData;
@@ -379,7 +379,7 @@ BOOL RecordDogContestResult(struct DogSaveData *dog, s32 contest, s32 level, s32
     } else if (level == oldLevel && place >= 1 && place <= 3 && place < record->mPlace) {
         changed = TRUE;
     }
-    if (changed != 0) {
+    if (changed) {
         record->mClass = level;
         record->mPlace = place;
     }

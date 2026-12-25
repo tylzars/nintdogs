@@ -10,7 +10,7 @@ struct ItemManager {
     /* 04 */ struct ItemObject *mItems[7];
     /* 20 */ s16 mItemCount;
     /* 22 */ s16 mLoadKind;
-    /* 24 */ s32 mFreeItemsRequested;
+    /* 24 */ BOOL mFreeItemsRequested;
     /* 28 */ struct ModelLoader *mLoader;
     /* 2c */ s16 mLoadStatus;
     /* 2e */ u8 pad_2e[0x2];

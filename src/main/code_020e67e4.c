@@ -40,13 +40,13 @@ s32 SetDogShowPlayerResult(struct CompeFieldArgs *args, s32 score, s32 firstJudg
     s16 i;
     struct CompeEntrant *entrant;
     s16 place;
-    s32 tied;
+    BOOL tied;
     s32 entrantScore;
 
     entrant = args->mEntrants;
     entrant += 3;
     place = 1;
-    tied = 0;
+    tied = FALSE;
     for (i = 3; i >= 1; i--) {
         entrantScore = entrant->mScore;
         if (score < entrantScore) {
@@ -55,13 +55,13 @@ s32 SetDogShowPlayerResult(struct CompeFieldArgs *args, s32 score, s32 firstJudg
         }
         if (score == entrantScore) {
             place = entrant->mPlace;
-            tied = 1;
+            tied = TRUE;
             break;
         }
         entrant--;
     }
     args->mPlace = place;
-    args->mTiedForFirst = 0;
+    args->mTiedForFirst = FALSE;
     args->mDogShowScore = score;
     args->mFirstJudgeTotal = firstJudge;
     args->mSecondJudgeTotal = secondJudge;
@@ -134,13 +134,13 @@ void UpdateDogShowModeWork(struct DogShowModeWork *work) {
 
     switch (work->mState) {
         case 0:
-            if (AreBrightnessFadesClear() != 0) {
+            if (AreBrightnessFadesClear()) {
                 work->mState = 0x800;
                 work->mStateFrames = 0;
             }
             return;
         case 0x800:
-            if (IsDsScriptCountCue() == 0) {
+            if (!IsDsScriptCountCue()) {
                 return;
             }
             work->mState = 0x801;
@@ -194,7 +194,7 @@ void UpdateDogShowModeWork(struct DogShowModeWork *work) {
             FinishDogShow(work);
             return;
         case 0x807:
-            if (IsScriptEndCue() != 0) {
+            if (IsScriptEndCue()) {
                 work->mState = 1;
                 work->mDone = 1;
             }

@@ -131,7 +131,7 @@ void RequestDsTrickResult(s32 kind, s32 value, u16 *text) {
 
     script = GetScriptSceneWork(gConsole);
     request = &script->mTrickResultRequest;
-    if (script->mRoundDoneRequest.mEnabled != 0) {
+    if (script->mRoundDoneRequest.mEnabled) {
         return;
     }
     request->mEnabled = TRUE;
@@ -147,7 +147,7 @@ void RequestDsRoundDone(void) {
 
     script = GetScriptSceneWork(gConsole);
     request = &script->mRoundDoneRequest;
-    request->mEnabled = 1;
+    request->mEnabled = TRUE;
     request->mTimer = 0x1e;
 }
 
@@ -189,11 +189,11 @@ void ShowDsRoundEnd(void) {
     }
 }
 
-s32 IsScriptEndCue(void) {
-    s32 cue;
+BOOL IsScriptEndCue(void) {
+    BOOL cue;
     struct Console *manager;
 
-    cue = 0;
+    cue = FALSE;
     manager = gConsole;
     if (manager->mScene == 2) {
         cue = GetScriptSceneWork(manager)->mScript.mEndCue;
@@ -307,11 +307,11 @@ void ResetDogSelection(void) {
         return;
     }
     selection = &manager->mDogSelectPick;
-    selection->mEnabled = 1;
+    selection->mEnabled = TRUE;
     selection->mDogIndex = -1;
     reloadedManager = gConsole;
     buttons = &reloadedManager->mKeep;
-    if (reloadedManager->mKeep.mEnabled != 0) {
+    if (reloadedManager->mKeep.mEnabled) {
         buttons->mTouchEnabled = TRUE;
     }
 }
@@ -341,11 +341,11 @@ void SetScriptLine(s32 line) {
     gConsole->mScriptData.mNextLineId = line;
 }
 
-s32 IsScriptTextDone(void) {
-    s32 done;
+BOOL IsScriptTextDone(void) {
+    BOOL done;
     struct Console *manager;
 
-    done = 1;
+    done = TRUE;
     manager = gConsole;
     if (manager->mScene == 2) {
         done = GetScriptSceneWork(manager)->mScript.mFinished;
@@ -361,7 +361,7 @@ void CloseScriptScene(void) {
 }
 
 BOOL IsIdleScene(void) {
-    s32 idle;
+    BOOL idle;
 
     idle = FALSE;
     if (gConsole->mScene == 1) {
@@ -408,7 +408,7 @@ void ShowMoneyCounter(void) {
     if (!gConsole) {
         return;
     }
-    SetCellVisible(3, 0, 1);
+    SetCellVisible(3, 0, TRUE);
     money = GetMoney();
     gConsole->mMoney = money;
     ShowKeepNumber(money);
@@ -419,35 +419,35 @@ void HideMoneyCounter(void) {
         return;
     }
     HideKeepNumber();
-    SetCellVisible(3, 0, 0);
+    SetCellVisible(3, 0, FALSE);
 }
 
 void RequestShopScene(s32 shopKind) {
     RequestConsoleScene(0x17);
     gConsole->mShopParams.mShopKind = shopKind;
-    gConsole->mShopParams.mExitRequested = 0;
+    gConsole->mShopParams.mExitRequested = FALSE;
 }
 
 void RequestRecycleShopScene(s32 group) {
     RequestConsoleScene(0x17);
     gConsole->mShopParams.mShopKind = 2;
-    gConsole->mShopParams.mExitRequested = 0;
+    gConsole->mShopParams.mExitRequested = FALSE;
     gConsole->mShopParams.mItemGroup = group;
 }
 
 void RequestShopKind1Scene(void) {
     RequestConsoleScene(0x17);
     gConsole->mShopParams.mShopKind = 1;
-    gConsole->mShopParams.mExitRequested = 0;
-    gConsole->mShopParams.mPriceRollRequested = 1;
+    gConsole->mShopParams.mExitRequested = FALSE;
+    gConsole->mShopParams.mPriceRollRequested = TRUE;
 }
 
 void RequestRecycleGroupScene(void) {
     RequestConsoleScene(0x18);
-    gConsole->mShopParams.mExitRequested = 0;
+    gConsole->mShopParams.mExitRequested = FALSE;
 }
 
-void RequestShopDetailScene(s32 a0) {
+void RequestShopDetailScene(BOOL a0) {
     RequestConsoleScene(0x19);
     gConsole->mSingleItem = a0;
 }

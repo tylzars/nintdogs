@@ -60,8 +60,8 @@ void ReceiveP2pConnectReply(WirelessMessage *reply) {
         switch (gP2pWork->mTargetState) {
             case P2P_STATE_HW_ON:
             case P2P_STATE_PARENT:
-                if (gP2pWork->mResetPending == 0) {
-                    gP2pWork->mResetPending = 1;
+                if (!gP2pWork->mResetPending) {
+                    gP2pWork->mResetPending = TRUE;
                 }
                 return;
             case P2P_STATE_CHILD:
@@ -99,8 +99,8 @@ void ReceiveP2pConnectReply(WirelessMessage *reply) {
         }
     } else {
         if (gP2pWork->mAutoRole == 1) {
-            if (gP2pWork->mResetPending == 0) {
-                gP2pWork->mResetPending = 1;
+            if (!gP2pWork->mResetPending) {
+                gP2pWork->mResetPending = TRUE;
             }
             return;
         }
@@ -136,8 +136,8 @@ void ReceiveP2pStartMpReply(WirelessMessage *reply) {
                 default:
                     return;
                 case P2P_STATE_HW_ON:
-                    if (work->mResetPending == 0) {
-                        work->mResetPending = 1;
+                    if (!work->mResetPending) {
+                        work->mResetPending = TRUE;
                     }
                     return;
             }

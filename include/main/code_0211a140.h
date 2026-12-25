@@ -12,6 +12,6 @@ struct ItemTierWeights {
 
 extern const struct ItemTierWeights gPickItemTierWeights[];
 
-const struct ItemPickEntry *PickRandomItem(s32 statValue, s32 useFirstColumns, s32 source);
+const struct ItemPickEntry *PickRandomItem(s32 statValue, BOOL useFirstColumns, s32 source);
 struct ItemPhysicsParams *GetItemPhysicsParams(s32 tableIndex);
 void ApplyItemPhysicsParams(s32 tableIndex, struct ItemObject *item);

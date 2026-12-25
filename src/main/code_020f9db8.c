@@ -73,10 +73,10 @@ void UpdateDcScript(struct ScriptScene *script) {
     s32 lineCase;
 
     params = &script->mScriptData;
-    if (script->mScript.mFinished == 0) {
+    if (!script->mScript.mFinished) {
         return;
     }
-    if (script->mTimeUpBlocked == 0 && gFieldWork->mModeWork->mTimer <= 0) {
+    if (!script->mTimeUpBlocked && gFieldWork->mModeWork->mTimer <= 0) {
         line = params->mLineId;
         if (line == 0xe) {
             return;
@@ -94,7 +94,7 @@ void UpdateDcScript(struct ScriptScene *script) {
                 params->mLineId = 0xd;
                 return;
             }
-            if (script->mTimeUpLineStarted != 0) {
+            if (script->mTimeUpLineStarted) {
                 return;
             }
             script->mTimeUpLineStarted = TRUE;
@@ -156,7 +156,7 @@ void UpdateDsScript(struct ScriptScene *script) {
     params = &script->mScriptData;
     roundedFrames = gFieldWork->mModeWork->mTimer + 0x3b;
     script->mSecondsRemaining = roundedFrames / 0x3c;
-    if (script->mWatchTimeLimit != 0 && script->mSecondsRemaining <= 0) {
+    if (script->mWatchTimeLimit && script->mSecondsRemaining <= 0) {
         roundKind = params->mRoundKind;
         if (roundKind == 3) {
             params->mState = 0x17;
@@ -169,12 +169,12 @@ void UpdateDsScript(struct ScriptScene *script) {
         }
     }
     doneRequest = &script->mRoundDoneRequest;
-    if (script->mRoundDoneRequest.mEnabled != 0 && (doneRequest->mTimer = doneRequest->mTimer - 1) <= 0) {
+    if (script->mRoundDoneRequest.mEnabled && (doneRequest->mTimer = doneRequest->mTimer - 1) <= 0) {
         SetDsPointBg(3);
         doneRequest->mEnabled = FALSE;
     }
     trickRequest = &script->mTrickResultRequest;
-    if (script->mTrickResultRequest.mEnabled != 0 && (trickRequest->mTimer = trickRequest->mTimer - 1) <= 0) {
+    if (script->mTrickResultRequest.mEnabled && (trickRequest->mTimer = trickRequest->mTimer - 1) <= 0) {
         ProcessDsTrickResult();
         trickRequest->mEnabled = FALSE;
     }
@@ -216,7 +216,7 @@ void UpdateDsScript(struct ScriptScene *script) {
             params->mState = 4;
             return;
         case 4:
-            if (script->mScript.mFinished == 0) {
+            if (!script->mScript.mFinished) {
                 return;
             }
             script->mScriptData.mState = 1;
@@ -249,7 +249,7 @@ void UpdateDsScript(struct ScriptScene *script) {
             params->mState = 9;
             return;
         case 9:
-            if (script->mScript.mFinished == 0) {
+            if (!script->mScript.mFinished) {
                 return;
             }
             script->mScriptData.mState = 1;
@@ -264,7 +264,7 @@ void UpdateDsScript(struct ScriptScene *script) {
             script->mListNumber++;
             return;
         case 0xb:
-            if (script->mScript.mFinished == 0) {
+            if (!script->mScript.mFinished) {
                 return;
             }
             if (script->mListNumber <= script->mListCount) {
@@ -282,7 +282,7 @@ void UpdateDsScript(struct ScriptScene *script) {
             script->mWaitFrames = 0;
             return;
         case 0xd:
-            if (script->mScript.mFinished == 0) {
+            if (!script->mScript.mFinished) {
                 return;
             }
             StartScriptLine(script, 0x1c);
@@ -291,7 +291,7 @@ void UpdateDsScript(struct ScriptScene *script) {
         case 0xe:
             StartScriptLine(script, 0x14);
             script->mWatchTimeLimit = TRUE;
-            if (script->mScript.mFinished != 0) {
+            if (script->mScript.mFinished) {
                 script->mScriptData.mState = 1;
                 script->mWaitFrames = 0;
             }
@@ -333,7 +333,7 @@ void UpdateDsScript(struct ScriptScene *script) {
         case 0x13:
             script->mWatchTimeLimit = TRUE;
             StartScriptLine(script, 0x14);
-            if (script->mScript.mFinished == 0) {
+            if (!script->mScript.mFinished) {
                 return;
             }
             script->mScriptData.mState = 1;
@@ -344,7 +344,7 @@ void UpdateDsScript(struct ScriptScene *script) {
             params->mState = 0x15;
             return;
         case 0x15:
-            if (script->mScript.mFinished == 0) {
+            if (!script->mScript.mFinished) {
                 return;
             }
             if (script->mSecondsRemaining >= 4) {
@@ -360,7 +360,7 @@ void UpdateDsScript(struct ScriptScene *script) {
             params->mState = 0x18;
             return;
         case 0x18:
-            if (script->mScript.mFinished == 0) {
+            if (!script->mScript.mFinished) {
                 return;
             }
             params->mState = 0x19;
@@ -421,30 +421,30 @@ void ShowScriptTalkKindCell(s32 soundKind) {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        SetCellVisible(2, (u16) (i + 5), 0);
+        SetCellVisible(2, (u16) (i + 5), FALSE);
     }
     switch (soundKind) {
         default:
             return;
         case 1:
-            SetCellVisible(2, 5, 1);
+            SetCellVisible(2, 5, TRUE);
             return;
         case 2:
-            SetCellVisible(2, 6, 1);
+            SetCellVisible(2, 6, TRUE);
             return;
     }
 }
 
 void InitScriptScene(struct ScriptScene *state) {
     struct Console *manager;
-    s32 lineChanged;
+    BOOL lineChanged;
     NNSG2dBinaryFileHeader *rectFile;
     NNSG2dBinaryFileHeader *layoutFile;
     void *cellFile;
     NNSG2dBinaryFileHeader *paletteFile;
     NceData *cellData;
     s32 canvas;
-    s32 reloadBg;
+    BOOL reloadBg;
     s32 objectShown;
     s32 i;
     struct ScriptData *params;
@@ -473,11 +473,11 @@ void InitScriptScene(struct ScriptScene *state) {
     MIi_CpuClear16(b4, &state->mTrickResultRequest, 0x14);
     b6 = 0;
     MIi_CpuClear16(b6, &state->mRoundDoneRequest, 8);
-    lineChanged = 0;
+    lineChanged = FALSE;
     if (params->mLineId != params->mNextLineId) {
-        lineChanged = 1;
+        lineChanged = TRUE;
     }
-    if (lineChanged != 0) {
+    if (lineChanged) {
         rectFile = FindConsoleFile(9, "/script.bnbl");
         layoutFile = FindConsoleFile(9, "/script.bncl");
         cellFile = FindConsoleFile(9, "/script.nce.bncd");
@@ -487,33 +487,33 @@ void InitScriptScene(struct ScriptScene *state) {
         SetLayerNceData(2, cellFile);
         SetLayerPalette(2, paletteFile);
     }
-    SetCellVisible(2, 3, 0);
-    SetCellVisible(2, 4, 0);
+    SetCellVisible(2, 3, FALSE);
+    SetCellVisible(2, 4, FALSE);
     ResetTextBoxes();
     cellData = GetLayerNceData(2);
     FindOrCreateObjTextBox(0, cellData, GetLayerCellLayout(2), 4, 0);
     canvas = FindObjTextBox(0, 4);
     FillObjTextBox(canvas, 0);
     SetObjTextBoxPalette(0, canvas, 0xe);
-    reloadBg = 0;
+    reloadBg = FALSE;
     if (params->mLineId != params->mNextLineId) {
-        reloadBg = 1;
+        reloadBg = TRUE;
     }
-    if (reloadBg != 0) {
+    if (reloadBg) {
         gConsole->mTextBoxPool.mUnk_7350 = 1;
-        gConsole->mTextBoxPool.mUnk_7354 = 1;
+        gConsole->mTextBoxPool.mUnk_7354 = TRUE;
         LoadConsoleSubBg(9, "/script.NCLR", "/bg_script.NCGR", "", "/bg_script.NSCR");
     }
     objectShown = state->mTalkKind;
     for (i = 0; i < 2; i++) {
-        SetCellVisible(2, (u16) (i + 5), 0);
+        SetCellVisible(2, (u16) (i + 5), FALSE);
     }
     switch (objectShown) {
         case 1:
-            SetCellVisible(2, 5, 1);
+            SetCellVisible(2, 5, TRUE);
             break;
         case 2:
-            SetCellVisible(2, 6, 1);
+            SetCellVisible(2, 6, TRUE);
             break;
     }
     InitScriptSlide(state);

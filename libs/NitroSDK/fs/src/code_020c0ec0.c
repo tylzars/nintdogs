@@ -28,7 +28,7 @@ struct BlockP2pWork *gBlockP2p;
 
 u8 gBlockUserId[32] = "NintendogsBlockData";
 s64 gBlockRequestTick;
-s32 gBlockP2pPeerActive[16];
+BOOL gBlockP2pPeerActive[16];
 
 void ReleaseBlockP2p(void) {
     if (gBlockP2p == NULL) {
@@ -52,10 +52,10 @@ BOOL StartBlockP2p(void) {
 
     WBT_End();
     for (i = 0; i < 0x10; i++) {
-        gBlockP2pPeerActive[i] = 0;
+        gBlockP2pPeerActive[i] = FALSE;
     }
-    gBlockP2p->mSendDone = 0;
-    gBlockP2p->mReceiveDone = 0;
+    gBlockP2p->mSendDone = FALSE;
+    gBlockP2p->mReceiveDone = FALSE;
     gBlockP2p->mUnk_124 = 0;
     gBlockP2p->mUnk_128 = 0;
     SetWirelessEventCallback(ReceiveBlockP2pEvent);
@@ -72,10 +72,10 @@ void StopBlockP2p(void) {
     WBT_End();
     gBlockP2p->mRequestState = 0;
     for (i = 0; i < 0x10; i++) {
-        gBlockP2pPeerActive[i] = 0;
+        gBlockP2pPeerActive[i] = FALSE;
     }
-    gBlockP2p->mSendDone = 0;
-    gBlockP2p->mReceiveDone = 0;
+    gBlockP2p->mSendDone = FALSE;
+    gBlockP2p->mReceiveDone = FALSE;
     gBlockP2p->mUnk_124 = 0;
     gBlockP2p->mUnk_128 = 0;
     DisconnectWirelessLink();

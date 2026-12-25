@@ -96,7 +96,7 @@ void SetLeadSegmentMtx(struct NNSG3dRS *unused, MtxFx43 *mtx, s32 segment) {
 }
 
 BOOL IsLeadHeld(struct LeadObject *lead) {
-    return lead->mIsHeld != 0;
+    return lead->mIsHeld != FALSE;
 }
 
 void SetLeadJoint02Mtx(struct NNSG3dRS *unused, MtxFx43 *mtx) {

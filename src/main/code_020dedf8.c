@@ -30,9 +30,9 @@ void EnterNextFieldState(struct FieldControl *control) {
     s32 v6;
     s32 v7;
     s32 v8;
-    s32 v9;
+    BOOL v9;
     s32 v10;
-    s32 v11;
+    BOOL v11;
     u32 v12;
 
     prevState = control->mState;
@@ -65,16 +65,16 @@ void EnterNextFieldState(struct FieldControl *control) {
                     } else if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
                         OpenMessageWindow(2, 0xd50, 1, GetFieldDogNameInsert, NULL);
                     } else {
-                        OpenMessageWindow(2, 0xd50, 1, GetFieldDogNameInsert, 1);
+                        OpenMessageWindow(2, 0xd50, 1, GetFieldDogNameInsert, TRUE);
                     }
                     break;
                 case 3:
                     if (control->mLeaveTimer != -3) {
-                        OpenMessageWindow(6, 0x1edd, NULL, NULL, 1);
+                        OpenMessageWindow(6, 0x1edd, NULL, NULL, TRUE);
                     } else if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
                         OpenMessageWindow(6, 0x1ede, NULL, GetFieldDogNameInsert, NULL);
                     } else {
-                        OpenMessageWindow(6, 0x1ede, 0, GetFieldDogNameInsert, 1);
+                        OpenMessageWindow(6, 0x1ede, 0, GetFieldDogNameInsert, TRUE);
                     }
                     break;
                 case 0xb:
@@ -230,13 +230,13 @@ void EnterNextFieldState(struct FieldControl *control) {
                 case 0x13:
                 case 0x14:
                 case 0x15:
-                    v9 = 0;
+                    v9 = FALSE;
                     break;
                 default:
-                    v9 = 1;
+                    v9 = TRUE;
                     break;
             }
-            if (v9 != 0) {
+            if (v9) {
                 reg_GX_POWCNT &= ~0x8000;
                 ResetKeepButtons();
                 RequestHomeClockScene();
@@ -245,7 +245,7 @@ void EnterNextFieldState(struct FieldControl *control) {
                 ResetKeepButtons();
                 Request2DItemScene();
             }
-            gItemManager->mFreeItemsRequested = 0;
+            gItemManager->mFreeItemsRequested = FALSE;
             break;
         case 3:
             reg_GX_POWCNT |= 0x8000;
@@ -279,14 +279,14 @@ void EnterNextFieldState(struct FieldControl *control) {
         case 0x28:
             RejectWalkRoute();
             reg_GX_POWCNT |= 0x8000;
-            OpenMessageWindow(7, 0x1f41, NULL, NULL, 1);
+            OpenMessageWindow(7, 0x1f41, NULL, NULL, TRUE);
             SetWalkDogAction80();
             HideLeadsAndCollars();
             break;
         case 0x29:
             reg_GX_POWCNT &= ~0x8000;
             ResetMessageWindow();
-            OpenMessageWindow(7, 0x1f42, NULL, NULL, 1);
+            OpenMessageWindow(7, 0x1f42, NULL, NULL, TRUE);
             SetWalkDogAction81();
             ResetAndShowLeads();
             break;
@@ -303,7 +303,7 @@ void EnterNextFieldState(struct FieldControl *control) {
                 OpenMessageWindow(7, 0x1f60, NULL, GetWalkReturnMessageInsert, NULL);
             } else {
                 v11 = HasWalkedMinSteps();
-                if (v11 != 0) {
+                if (v11) {
                     v12 = GetWalkStepGain();
                     if (v12 >= 6) {
                         OpenMessageWindow(7, 0x1f57, NULL, GetWalkReturnMessageInsert, NULL);
@@ -330,9 +330,9 @@ void EnterNextFieldState(struct FieldControl *control) {
             SetItemListMode(1);
             break;
     }
-    if (AreBrightnessFadesFaded() != 0) {
+    if (AreBrightnessFadesFaded()) {
         StartWipeToClear();
-    } else if (IsSubBrightnessFadeFaded() != 0) {
+    } else if (IsSubBrightnessFadeFaded()) {
         StartSubFadeToClear(0x14);
     }
     control->mLeaveScreens = 0;

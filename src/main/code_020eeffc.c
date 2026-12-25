@@ -90,12 +90,12 @@ void InitMapScene(struct MenuScene *work) {
     }
     SetLayerCellPriorities(2, 2);
     ShowMoneyCounter();
-    SetCellListVisible(2, gMapAllButtonCells, 0);
-    InitButton(&work->mButton0, 2, 1, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
-    InitButton(&work->mButton1, 2, 3, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
-    InitButton(&work->mButton2, 2, 2, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
-    InitButton(&work->mButton3, 2, 0, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
-    InitButton(&work->mButton4, 2, 4, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
+    SetCellListVisible(2, gMapAllButtonCells, FALSE);
+    InitButton(&work->mButton0, 2, 1, FALSE, 0, 0, FALSE, 0, 0, 0xa, 0xa);
+    InitButton(&work->mButton1, 2, 3, FALSE, 0, 0, FALSE, 0, 0, 0xa, 0xa);
+    InitButton(&work->mButton2, 2, 2, FALSE, 0, 0, FALSE, 0, 0, 0xa, 0xa);
+    InitButton(&work->mButton3, 2, 0, FALSE, 0, 0, FALSE, 0, 0, 0xa, 0xa);
+    InitButton(&work->mButton4, 2, 4, FALSE, 0, 0, FALSE, 0, 0, 0xa, 0xa);
 }
 
 void NopUpdateMapScene(void) {}
@@ -120,7 +120,7 @@ void ResetMapSceneButtons(void) {
     ResetButton(&scene->mButton2);
     ResetButton(&scene->mButton3);
     ResetButton(&scene->mButton4);
-    SetKeepTouchEnabled(1);
+    SetKeepTouchEnabled(TRUE);
 }
 
 static inline s16 NarrowToS16(s32 value) {
@@ -137,49 +137,49 @@ void UpdateMapSceneMain(struct MenuScene *work) {
         DisableButton(&work->mButton2);
         DisableButton(&work->mButton3);
         DisableButton(&work->mButton4);
-    } else if (gConsole->mSubTouchEnabled != 0) {
+    } else if (gConsole->mSubTouchEnabled) {
         if ((gTouchState.mFlags & 2) != 0) {
             touchX = NarrowToS16(gTouchState.mX);
             touchY = NarrowToS16(gTouchState.mY);
             switch (FindRectAtPoint(2, touchX, touchY)) {
                 case 1:
-                    if (PressButton(&work->mButton0, touchX, touchY) != 0) {
-                        SetCellListVisible(2, gMapButtonCells1, 1);
+                    if (PressButton(&work->mButton0, touchX, touchY)) {
+                        SetCellListVisible(2, gMapButtonCells1, TRUE);
                         PlayMapButtonSound();
                         DisableOtherMapButtons(work, &work->mButton0);
-                        SetKeepTouchEnabled(0);
+                        SetKeepTouchEnabled(FALSE);
                     }
                     break;
                 case 3:
-                    if (PressButton(&work->mButton1, touchX, touchY) != 0) {
-                        SetCellListVisible(2, gMapButtonCells3, 1);
+                    if (PressButton(&work->mButton1, touchX, touchY)) {
+                        SetCellListVisible(2, gMapButtonCells3, TRUE);
                         PlayMapButtonSound();
                         DisableOtherMapButtons(work, &work->mButton1);
-                        SetKeepTouchEnabled(0);
+                        SetKeepTouchEnabled(FALSE);
                     }
                     break;
                 case 2:
-                    if (PressButton(&work->mButton2, touchX, touchY) != 0) {
-                        SetCellListVisible(2, gMapButtonCells2, 1);
+                    if (PressButton(&work->mButton2, touchX, touchY)) {
+                        SetCellListVisible(2, gMapButtonCells2, TRUE);
                         PlayMapButtonSound();
                         DisableOtherMapButtons(work, &work->mButton2);
-                        SetKeepTouchEnabled(0);
+                        SetKeepTouchEnabled(FALSE);
                     }
                     break;
                 case 0:
-                    if (PressButton(&work->mButton3, touchX, touchY) != 0) {
-                        SetCellListVisible(2, gMapButtonCells0, 1);
+                    if (PressButton(&work->mButton3, touchX, touchY)) {
+                        SetCellListVisible(2, gMapButtonCells0, TRUE);
                         PlayMapButtonSound();
                         DisableOtherMapButtons(work, &work->mButton3);
-                        SetKeepTouchEnabled(0);
+                        SetKeepTouchEnabled(FALSE);
                     }
                     break;
                 case 4:
-                    if (PressButton(&work->mButton4, touchX, touchY) != 0) {
-                        SetCellListVisible(2, gMapButtonCells4, 1);
+                    if (PressButton(&work->mButton4, touchX, touchY)) {
+                        SetCellListVisible(2, gMapButtonCells4, TRUE);
                         PlayMapButtonSound();
                         DisableOtherMapButtons(work, &work->mButton4);
-                        SetKeepTouchEnabled(0);
+                        SetKeepTouchEnabled(FALSE);
                     }
                     break;
             }
@@ -195,7 +195,7 @@ void NopMapSceneAfterTransfer(void) {}
 void SetupMapSceneEnter(struct MenuScene *frames) {
     frames->mStateFrames = 0;
     gConsole->mTextBoxPool.mUnk_7350 = 3;
-    gConsole->mTextBoxPool.mUnk_7354 = 0;
+    gConsole->mTextBoxPool.mUnk_7354 = FALSE;
     LoadConsoleSubBg(0x2b, "/ht_map_bg_00.NCLR", "/ht_map_bg_00.NCGR", "", "/ht_map_bg_00.NSCR");
     PlayMapEnterSound();
     StartSubFadeToClear(0x10);
@@ -203,7 +203,7 @@ void SetupMapSceneEnter(struct MenuScene *frames) {
 
 void UpdateMapSceneEnter(struct MenuScene *frames) {
     frames->mStateFrames++;
-    if (IsSubBrightnessFadeClear() == 0) {
+    if (!IsSubBrightnessFadeClear()) {
         return;
     }
     FinishConsoleSceneEnter();
@@ -218,7 +218,7 @@ void SetupMapSceneLeave(struct MenuScene *frames) {
 void UpdateMapSceneLeave(struct MenuScene *frames) {
     frames->mStateFrames++;
     if (IsSubBrightnessFadeFaded()) {
-        gConsole->mLeaveDone = 1;
+        gConsole->mLeaveDone = TRUE;
     }
 }
 

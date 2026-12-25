@@ -17,14 +17,14 @@
 
 #pragma explicit_zero_data on
 u16 gEmptyMessageInsert[2] = {0, 0};
-s32 gIsTitlePending = 1;
+BOOL gIsTitlePending = TRUE;
 u16 gEmptyDogMessageInsert[2] = {0, 0};
 #pragma explicit_zero_data off
 
 void UpdateItemUseState(struct FieldControl *field) {
     s32 step;
-    s32 isLeaving;
-    s32 isTimedOut;
+    BOOL isLeaving;
+    BOOL isTimedOut;
 
     step = field->mStep;
     switch (step) {
@@ -34,39 +34,39 @@ void UpdateItemUseState(struct FieldControl *field) {
             TryFinishFieldEnter(field);
             return;
         case 1:
-            isLeaving = 0;
-            if (TryStartTutorial(field) != 0) {
-                isLeaving = 1;
+            isLeaving = FALSE;
+            if (TryStartTutorial(field)) {
+                isLeaving = TRUE;
             } else {
-                isTimedOut = 0;
+                isTimedOut = FALSE;
                 if (field->mLeaveTimer == -3) {
-                    isTimedOut = 1;
+                    isTimedOut = TRUE;
                     RequestFieldState(field, 0xa);
                     StartFieldLeave(field, isLeaving);
                 }
-                if (isTimedOut != 0) {
-                    isLeaving = 1;
+                if (isTimedOut) {
+                    isLeaving = TRUE;
                 }
             }
-            if (isLeaving != 0) {
+            if (isLeaving) {
                 return;
             }
             UpdateFieldMessageTimer(field);
             UpdateItemUseButtons(field);
             return;
         case 4:
-            if (IsFieldLeaveDone(field) == 0) {
+            if (!IsFieldLeaveDone(field)) {
                 return;
             }
             EnterNextFieldState(field);
-            gItemManager->mFreeItemsRequested = 1;
-            if (IsItemReleasedAtOnce(field->mItemId) == 0) {
+            gItemManager->mFreeItemsRequested = TRUE;
+            if (!IsItemReleasedAtOnce(field->mItemId)) {
                 return;
             }
             field->mItemId = -1;
             ReleaseItems(0);
             field->mItemLoadState = 0;
-            field->mItemCreateRequested = 0;
+            field->mItemCreateRequested = FALSE;
             return;
     }
 }
@@ -95,12 +95,12 @@ void UseFieldItem(struct FieldControl *field, s32 itemId) {
     s32 oldCategory;
     s32 category;
     s32 rangeIndex;
-    s32 isOutsideRange;
+    BOOL isOutsideRange;
 
     switch (itemId) {
         case 0x3c:
         case 0x3d:
-            if (IsAnyDogPresent() != 0) {
+            if (IsAnyDogPresent()) {
                 field->mItemId = itemId;
                 field->mStep = 2;
                 field->mStateFrames = 0;
@@ -108,13 +108,13 @@ void UseFieldItem(struct FieldControl *field, s32 itemId) {
                 return;
             }
             field->mRunStep = 1;
-            OpenMessageWindow(0, 0x44e, 0, NULL, 0);
+            OpenMessageWindow(0, 0x44e, 0, NULL, FALSE);
             return;
         case -1:
             return;
         case 0x3e:
         case 0x3f:
-            if (IsAnyDogPresent() != 0) {
+            if (IsAnyDogPresent()) {
                 field->mItemId = itemId;
                 field->mStep = 2;
                 field->mStateFrames = 0;
@@ -122,7 +122,7 @@ void UseFieldItem(struct FieldControl *field, s32 itemId) {
                 return;
             }
             field->mRunStep = 1;
-            OpenMessageWindow(0, 0x44e, 0, NULL, 0);
+            OpenMessageWindow(0, 0x44e, 0, NULL, FALSE);
             return;
         case 0x65:
         case 0x66:
@@ -195,13 +195,13 @@ void UseFieldItem(struct FieldControl *field, s32 itemId) {
                 case 0x13:
                 case 0x14:
                 case 0x15:
-                    isOutsideRange = 0;
+                    isOutsideRange = FALSE;
                     break;
                 default:
-                    isOutsideRange = 1;
+                    isOutsideRange = TRUE;
                     break;
             }
-            if (isOutsideRange != 0) {
+            if (isOutsideRange) {
                 StartFieldLeave(field, 1);
                 return;
             }
@@ -276,7 +276,7 @@ void ApplyItemListPick(struct FieldControl *field) {
 
 void UpdateItemListState(struct FieldControl *field) {
     s32 step;
-    s32 isLeaving;
+    BOOL isLeaving;
 
     step = field->mStep;
     switch (step) {
@@ -284,15 +284,15 @@ void UpdateItemListState(struct FieldControl *field) {
             TryFinishFieldEnter(field);
             return;
         case 1:
-            isLeaving = 0;
+            isLeaving = FALSE;
             if (gConsole->mScene != 0xc) {
                 isLeaving = TryLeaveIdleField(field);
             }
-            if (isLeaving != 0) {
+            if (isLeaving) {
                 return;
             }
             if (field->mRunStep == 1) {
-                if (gMessageWindow->mIsClosed == 0) {
+                if (!gMessageWindow->mIsClosed) {
                     return;
                 }
                 field->mRunStep = 0;
@@ -303,7 +303,7 @@ void UpdateItemListState(struct FieldControl *field) {
             ApplyItemListPick(field);
             return;
         case 4:
-            if (IsFieldLeaveDone(field) == 0) {
+            if (!IsFieldLeaveDone(field)) {
                 return;
             }
             EnterNextFieldState(field);
@@ -333,7 +333,7 @@ void ApplyMainMenuPick(struct FieldControl *field) {
     pick = console->mMainMenuChoice;
     switch (pick) {
         case 1:
-            if (IsAnyDogPresent() != 0) {
+            if (IsAnyDogPresent()) {
                 field->mStep = 2;
                 field->mStateFrames = 0;
                 field->mExitCode = 0xa;
@@ -341,7 +341,7 @@ void ApplyMainMenuPick(struct FieldControl *field) {
                 return;
             }
             field->mRunStep = 1;
-            OpenMessageWindow(0, 0x44e, 0, NULL, 0);
+            OpenMessageWindow(0, 0x44e, 0, NULL, FALSE);
             return;
         case 2:
             RequestFieldState(field, 0xc);
@@ -352,14 +352,14 @@ void ApplyMainMenuPick(struct FieldControl *field) {
             StartFieldLeave(field, 0);
             return;
         case 4:
-            if (IsMacAddressSet() == 0) {
+            if (!IsMacAddressSet()) {
                 field->mRunStep = 1;
-                OpenMessageWindow(2, 0xc81, 0, NULL, 0);
+                OpenMessageWindow(2, 0xc81, 0, NULL, FALSE);
                 return;
             }
-            if (IsAnyDogPresent() == 0) {
+            if (!IsAnyDogPresent()) {
                 field->mRunStep = 1;
-                OpenMessageWindow(0, 0x44e, 0, NULL, 0);
+                OpenMessageWindow(0, 0x44e, 0, NULL, FALSE);
                 return;
             }
             field->mStep = 2;
@@ -368,13 +368,13 @@ void ApplyMainMenuPick(struct FieldControl *field) {
             RequestConsoleScene(1);
             return;
         case 5:
-            if (IsAnyDogPresent() != 0) {
+            if (IsAnyDogPresent()) {
                 RequestFieldState(field, 8);
                 StartFieldLeave(field, 0);
                 return;
             }
             field->mRunStep = 1;
-            OpenMessageWindow(0, 0x44e, 0, NULL, 0);
+            OpenMessageWindow(0, 0x44e, 0, NULL, FALSE);
             break;
     }
 }
@@ -388,11 +388,11 @@ void UpdateMainMenuState(struct FieldControl *field) {
             TryFinishFieldEnter(field);
             return;
         case 1:
-            if (TryLeaveIdleField(field) != 0) {
+            if (TryLeaveIdleField(field)) {
                 return;
             }
             if (field->mRunStep == 1) {
-                if (gMessageWindow->mIsClosed == 0) {
+                if (!gMessageWindow->mIsClosed) {
                     return;
                 }
                 field->mRunStep = 0;
@@ -402,7 +402,7 @@ void UpdateMainMenuState(struct FieldControl *field) {
             ApplyMainMenuPick(field);
             return;
         case 4:
-            if (IsFieldLeaveDone(field) == 0) {
+            if (!IsFieldLeaveDone(field)) {
                 return;
             }
             EnterNextFieldState(field);
@@ -419,12 +419,12 @@ BOOL IsTitlePending(void) {
 }
 
 s32 *ClearTitlePending(void) {
-    gIsTitlePending = 0;
+    gIsTitlePending = FALSE;
     return &gIsTitlePending;
 }
 
 void RequestInteriorNotice(void) {
-    gInteriorNoticePending = 1;
+    gInteriorNoticePending = TRUE;
 }
 
 void GetOwnerProfileWrapper(void) {

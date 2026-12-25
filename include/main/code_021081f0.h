@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct DsPointText {
-    /* 00 */ s32 mUnk_00;
+    /* 00 */ BOOL mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
@@ -12,7 +12,7 @@ struct DsPointText {
     /* 16 */ u8 pad_16[0x2];
     /* 18 */ s32 mUnk_18;
     /* 1c */ u16 *mText;
-    /* 20 */ s32 mTextRequested;
+    /* 20 */ BOOL mTextRequested;
 };
 
 struct CellSlide {

@@ -20,11 +20,11 @@ struct ParticleEmitter;
 #define AGILITY_RESULT_WRONG_ORDER 9
 
 struct AgilityHurdleA {
-    /* 00 */ s32 mFalling;
+    /* 00 */ BOOL mFalling;
     /* 04 */ Vec3 mBarOffset;
     /* 10 */ Vec3 mBarVelocity;
-    /* 1c */ s32 mKnockedDown;
-    /* 20 */ s32 mSoundPlayed;
+    /* 1c */ BOOL mKnockedDown;
+    /* 20 */ BOOL mSoundPlayed;
     /* 24 */ s32 mResetTimer;
     /* 28 */ struct ModelObject *mHurdle;
     /* 2c */ struct ModelObject *mBar;

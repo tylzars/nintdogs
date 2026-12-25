@@ -13,13 +13,13 @@ struct OpeningScene {
 };
 
 struct ScriptMessage {
-    /* 00 */ s32 mEnabled;
+    /* 00 */ BOOL mEnabled;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mFinished;
-    /* 10 */ s32 mCountCue;
-    /* 14 */ s32 mResultCue;
-    /* 18 */ s32 mEndCue;
+    /* 0c */ BOOL mFinished;
+    /* 10 */ BOOL mCountCue;
+    /* 14 */ BOOL mResultCue;
+    /* 18 */ BOOL mEndCue;
     /* 1c */ s32 mTalkKind;
     /* 20 */ s32 mMessageFileIndex;
     /* 24 */ s32 mUnk_24;

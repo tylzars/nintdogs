@@ -98,7 +98,7 @@ void EnterToyBirdState(struct ItemObject *ptr) {
             jointAnim = item->mModelObject.mNsbcaAnims;
             jointAnim->mFrameState.mFrameIndex = 0x1000;
             patternAnim->mPlayMode.mFrameIndex = 0x1000;
-            work->mRecordingPlayed = 0;
+            work->mRecordingPlayed = FALSE;
             StartItemMicRecording(&item->mSound);
             return;
         case 1:
@@ -188,7 +188,7 @@ void UpdateDraggedToyBird(struct ItemObject *item) {
                    item->mMotion.mRotation.mRows[2].z);
     OffsetToyBirdPos_inline(offsetY, &axisY, &item->mMotion.mPos);
     OffsetToyBirdPos_inline(gToyBirdOffsetZ, &axisZ, &item->mMotion.mPos);
-    if ((gFieldControl->mTouch.mFlags & 1) != 0 && gItemManager->mFreeItemsRequested == 0 && item->mNextState == 3 &&
+    if ((gFieldControl->mTouch.mFlags & 1) != 0 && !gItemManager->mFreeItemsRequested && item->mNextState == 3 &&
         IsMicWaveRecording() != 0) {
         return;
     }

@@ -344,9 +344,9 @@ void *CreateFieldView3d(void *heap) {
     NNSFndHeapHandle fieldHeap;
     struct GroupNode *firstNode;
     NNSFndHeapHandle modelHeap;
-    s32 hasWalkOverlay;
+    BOOL hasWalkOverlay;
     struct GroupNode *groupNode;
-    s32 hasBathOverlay;
+    BOOL hasBathOverlay;
     struct View3dParams viewParams;
 
     InitG3dManager(heap);
@@ -383,7 +383,7 @@ void *CreateFieldView3d(void *heap) {
             LoadLeadsAndCollars(heap);
             SetFirstLeadDog(gWalkRun->mDogIndex);
             SetSecondLeadDog(-1);
-            if (gWalkRun->mIsFirstPass != 0) {
+            if (gWalkRun->mIsFirstPass) {
                 HideLeadsAndCollars();
             } else {
                 ResetAndShowLeads();
@@ -420,7 +420,7 @@ void *CreateFieldView3d(void *heap) {
     viewHeap = CreateFrmHeapFromMaxFree(heap);
     view = CreateView3d(viewHeap, &viewParams);
     if ((gFieldSetup->mMode & 0x4000) != 0) {
-        GetView3dCamera(view)->mDualScreen = 1;
+        GetView3dCamera(view)->mDualScreen = TRUE;
     }
     setup = gFieldSetup;
     setupKind = setup->mMode;
@@ -509,14 +509,14 @@ void *CreateFieldView3d(void *heap) {
     modelHeap = CreateFrmHeapFromMaxFree(heap);
     CreateFieldModels(modelHeap, firstNode);
     FrmHeapShrinkInParent(modelHeap);
-    if (IsRoadLoaded() != 0) {
+    if (IsRoadLoaded()) {
         AddRoadDrawList(view);
     }
     LoadDogModels(view);
     AddItemsToView3d(view);
     AddDogAcceDrawListWrapper(view);
-    hasWalkOverlay = *(&gLoadedOverlayIndex) == 0x16 ? GetLeads() != NULL : 0;
-    if (hasWalkOverlay != 0) {
+    hasWalkOverlay = *(&gLoadedOverlayIndex) == 0x16 ? GetLeads() != NULL : FALSE;
+    if (hasWalkOverlay) {
         AddLeadsToView3d(view);
     }
     groupNode = CreateGroupNode(heap);
@@ -525,16 +525,16 @@ void *CreateFieldView3d(void *heap) {
     if (gFieldWork->mAgilityObjects != 0) {
         func_ov006_0216278c(view);
     }
-    hasBathOverlay = *(&gLoadedOverlayIndex) == 0x17 ? GetBath() != NULL : 0;
-    if (hasBathOverlay != 0) {
+    hasBathOverlay = *(&gLoadedOverlayIndex) == 0x17 ? GetBath() != NULL : FALSE;
+    if (hasBathOverlay) {
         AddBathView3dNode(view);
     }
     return view;
 }
 
 void ReleaseField(void) {
-    s32 hasBathOverlay;
-    s32 hasWalkOverlay;
+    BOOL hasBathOverlay;
+    BOOL hasWalkOverlay;
     s32 kind;
     struct FieldSetup *setup;
 
@@ -548,12 +548,12 @@ void ReleaseField(void) {
         func_ov006_02163408();
         func_ov006_021627a8();
     }
-    hasBathOverlay = gLoadedOverlayIndex == 0x17 ? GetBath() != NULL : 0;
-    if (hasBathOverlay != 0) {
+    hasBathOverlay = gLoadedOverlayIndex == 0x17 ? GetBath() != NULL : FALSE;
+    if (hasBathOverlay) {
         ClearBathPointer();
     }
-    hasWalkOverlay = gLoadedOverlayIndex == 0x16 ? GetLeads() != NULL : 0;
-    if (hasWalkOverlay != 0) {
+    hasWalkOverlay = gLoadedOverlayIndex == 0x16 ? GetLeads() != NULL : FALSE;
+    if (hasWalkOverlay) {
         ClearLeadsPointer();
     }
     ReleaseWornAccessories();
@@ -561,11 +561,11 @@ void ReleaseField(void) {
     ClearFieldControlPointer();
     ReleaseDogManager();
     ClearDogAnmBufferPoolPointer();
-    if (IsRoadLoaded() != 0) {
+    if (IsRoadLoaded()) {
         ReleaseRoad();
     }
     ClearFieldPointer();
-    if (IsTakeWalkActive() != 0) {
+    if (IsTakeWalkActive()) {
         ClearWalkMapPointer();
     }
     if (gConsole) {
@@ -644,7 +644,7 @@ s32 LoadField(void *args) {
     struct FieldSetup *sceneSetup;
     s32 sceneKind;
     s32 viewKind;
-    s32 hasBathOverlay;
+    BOOL hasBathOverlay;
     s32 itemId;
     struct FieldSetup *bathSetup;
     struct FieldSetup *soundSetup;
@@ -783,7 +783,7 @@ s32 LoadField(void *args) {
             } else {
                 CreateConsole(7, heap);
                 RequestScriptScene(0x10);
-                gConsole->mKeep.mBackButtonBlocked = 1;
+                gConsole->mKeep.mBackButtonBlocked = TRUE;
             }
             break;
         case 4:
@@ -805,7 +805,7 @@ s32 LoadField(void *args) {
         case 7:
             CreateConsole(0, heap);
             RequestWallpaperScene();
-            gConsole->mKeep.mBackButtonBlocked = 1;
+            gConsole->mKeep.mBackButtonBlocked = TRUE;
             break;
         case 8:
             CreateConsole(3, heap);
@@ -823,7 +823,7 @@ s32 LoadField(void *args) {
         case 0xc:
             CreateConsole(0xb, heap);
             ResetKeepButtons();
-            gConsole->mKeep.mBackButtonBlocked = 1;
+            gConsole->mKeep.mBackButtonBlocked = TRUE;
             PlaceKeepBackSlideOut();
             break;
         case 0xa:
@@ -849,14 +849,14 @@ s32 LoadField(void *args) {
         case 0x11:
             CreateConsole(0, heap);
             RequestWallpaperScene();
-            gConsole->mKeep.mBackButtonBlocked = 1;
-            gConsole->mKeep.mOtherButtonsHidden = 1;
+            gConsole->mKeep.mBackButtonBlocked = TRUE;
+            gConsole->mKeep.mOtherButtonsHidden = TRUE;
             break;
         case 0x8005:
             CreateConsole(0, heap);
             RequestWallpaperScene();
-            gConsole->mKeep.mBackButtonBlocked = 1;
-            gConsole->mKeep.mOtherButtonsHidden = 1;
+            gConsole->mKeep.mBackButtonBlocked = TRUE;
+            gConsole->mKeep.mOtherButtonsHidden = TRUE;
             break;
         case 6:
             CreateConsole(0, heap);
@@ -874,7 +874,7 @@ s32 LoadField(void *args) {
     ApplyFieldDisplay();
     UploadCompeLogo();
     if ((gScreenSwap->mFlags & 1) != 0) {
-        gMessageWindow->mUnk_a8 = 0;
+        gMessageWindow->mUnk_a8 = FALSE;
     } else {
         UploadMessageWindow();
     }
@@ -882,17 +882,17 @@ s32 LoadField(void *args) {
     viewKind = gFieldSetup->mMode;
     if (viewKind == 9 || viewKind == 0xc) {
         InitWalkMap(heap);
-        if (gWalkRun->mIsMeetDone != 0) {
+        if (gWalkRun->mIsMeetDone) {
             EndWalkNpcMeet();
         }
-        if (gWalkRun->mIsFirstPass == 0 && gFieldSetup->mMode != 0xc) {
+        if (!gWalkRun->mIsFirstPass && gFieldSetup->mMode != 0xc) {
             SetWalkDogAction81();
         }
     }
     CreateEffects(heap);
     LoadEffectResources(0);
-    hasBathOverlay = gLoadedOverlayIndex == 0x17 ? GetBath() != NULL : 0;
-    if (hasBathOverlay != 0) {
+    hasBathOverlay = gLoadedOverlayIndex == 0x17 ? GetBath() != NULL : FALSE;
+    if (hasBathOverlay) {
         itemId = gFieldSetup->mItemId;
         item.mKind = 0;
         item.mItemId = itemId;
@@ -923,12 +923,12 @@ s32 LoadField(void *args) {
                     PlayJingleAndLowerMusic(0x1f, 0x7f);
                     break;
                 case 8:
-                    if (IsInteriorOrderPending() != 0) {
+                    if (IsInteriorOrderPending()) {
                         PlayJingleAndLowerMusic(0x1f, 0x7f);
                     }
                     break;
                 case 0xc:
-                    if (soundSetup->mIsActivityDone != 0) {
+                    if (soundSetup->mIsActivityDone) {
                         PlayJingleAndLowerMusic(0x1f, 0x7f);
                     }
                     break;
@@ -945,7 +945,7 @@ s32 LoadField(void *args) {
                     }
                     break;
             }
-            if (IsTitlePending() != 0) {
+            if (IsTitlePending()) {
                 PlayMusicEx(0, 0x46, 0);
             }
             break;

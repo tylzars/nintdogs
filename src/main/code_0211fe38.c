@@ -77,7 +77,7 @@ void InitOwnerIconScene(struct OwnerIconScene *scene) {
                      GetMessageTextById(gMessageFiles->mMessages[11], 0xc9, index));
     }
     gConsole->mTextBoxPool.mUnk_7350 = 4;
-    gConsole->mTextBoxPool.mUnk_7354 = 0;
+    gConsole->mTextBoxPool.mUnk_7354 = FALSE;
     LoadConsoleSubBg(0x14, "/fs_ownerIcon_bg.NCLR", "/fs_ownerIcon_bg.NCGR", "/fs_ownerIcon_bg.NSCR",
                      "/fs_option_bg.NSCR");
     for (index = 0; index < 8; index++) {
@@ -89,22 +89,22 @@ void InitOwnerIconScene(struct OwnerIconScene *scene) {
         scene->mMarkerOffsets[index].mY = GetCellLayoutY(2, gOwnerIconSlotCellIds[index]) - GetCellLayoutY(2, 0x14);
     }
     for (index = 0; index < 0x15; index++) {
-        SetCellVisible(2, (u16) index, 0);
+        SetCellVisible(2, (u16) index, FALSE);
     }
     PlaceKeepBackSlideOut();
     for (cellIndex = 0; cellIndex < 0x14; cellIndex++) {
-        SetCellVisible(2, gOwnerIconSlideCellIds[cellIndex], 1);
+        SetCellVisible(2, gOwnerIconSlideCellIds[cellIndex], TRUE);
         SetCellShift(2, gOwnerIconSlideCellIds[cellIndex], 0, scene->mSlideY << 4 >> 0x10);
     }
     iconNo = scene->mProfile.mIconNo;
     if (iconNo >= 1 && iconNo <= 8) {
-        SetCellVisible(2, 0x14, 1);
+        SetCellVisible(2, 0x14, TRUE);
         marker = iconNo - 1;
         SetCellShift(2, 0x14, scene->mMarkerOffsets[marker].mX,
                      (s16) (scene->mMarkerOffsets[marker].mY + (scene->mSlideY >> 0xc)));
         SetCellShift(2, gOwnerIconCellIds[marker], 2, (s16) ((scene->mSlideY >> 0xc) + 2));
     } else {
-        SetCellVisible(2, 0x14, 0);
+        SetCellVisible(2, 0x14, FALSE);
     }
     PlayCommonSound(0x30);
 }
@@ -116,12 +116,12 @@ void NopSetupOwnerIconSceneMain(void) {}
 void UpdateOwnerIconSceneMain(struct OwnerIconScene *scene) {
     s32 rectId;
     s32 state;
-    s32 arrived;
+    BOOL arrived;
     s32 touchX;
     s32 touchY;
     s32 icon;
     struct MessageWindow *message;
-    s32 gone;
+    BOOL gone;
     s32 *savedChoice;
     s32 cellIndex;
     u32 iconNo;
@@ -134,37 +134,37 @@ void UpdateOwnerIconSceneMain(struct OwnerIconScene *scene) {
     savedChoice = &scene->mSavedChoice;
     switch (state) {
         case 0:
-            arrived = 1;
+            arrived = TRUE;
             scene->mSlideY -= 0x6aaa;
             if (scene->mSlideY <= 0) {
                 scene->mSlideY = 0;
             } else {
-                arrived = 0;
+                arrived = FALSE;
             }
             scene->mBlendLevel += 0xb60;
             if (scene->mBlendLevel >= 0x10000) {
                 scene->mBlendLevel = 0x10000;
             } else {
-                arrived = 0;
+                arrived = FALSE;
             }
-            if (arrived != 0) {
+            if (arrived) {
                 scene->mNextState = 1;
             }
             break;
         case 1:
-            if (gConsole->mSubTouchEnabled != 0) {
+            if (gConsole->mSubTouchEnabled) {
                 touchX = gTouchState.mX;
                 touchY = gTouchState.mY;
                 rectId = FindRectAtPoint(2, touchX, touchY);
                 if ((gTouchState.mFlags & 2) != 0) {
                     if (rectId == 0) {
-                        InitButton(&scene->mButton, 2, 0, 1, 4, 5, 0, 0, 0, 0xa, 0);
+                        InitButton(&scene->mButton, 2, 0, TRUE, 4, 5, FALSE, 0, 0, 0xa, 0);
                         PressButton(&scene->mButton, touchX, touchY);
                         scene->mExitButtonIndex = 0;
                         scene->mNextState = 2;
                         PlayCommonSound(0);
                     } else if (rectId == 1) {
-                        InitButton(&scene->mButton, 2, 1, 1, 4, 5, 0, 0, 0, 0xa, 0xa);
+                        InitButton(&scene->mButton, 2, 1, TRUE, 4, 5, FALSE, 0, 0, 0xa, 0xa);
                         PressButton(&scene->mButton, touchX, touchY);
                         scene->mExitButtonIndex = 1;
                         scene->mNextState = 2;
@@ -195,7 +195,7 @@ void UpdateOwnerIconSceneMain(struct OwnerIconScene *scene) {
             break;
         case 3:
             message = gMessageWindow;
-            if (message->mIsClosed != 0) {
+            if (message->mIsClosed) {
                 if (message->mChoice == 1) {
                     CopyOwnerProfile(&reloadedProfile);
                     scene->mProfile.mIconNo = reloadedProfile.mIconNo;
@@ -206,41 +206,41 @@ void UpdateOwnerIconSceneMain(struct OwnerIconScene *scene) {
             }
             break;
         case 4:
-            gone = 1;
-            if (IsSubBrightnessFadeFaded() == 0) {
-                gone = 0;
+            gone = TRUE;
+            if (!IsSubBrightnessFadeFaded()) {
+                gone = FALSE;
             }
             scene->mSlideY += 0x6aaa;
             if (scene->mSlideY >= 0x64000) {
                 scene->mSlideY = 0x64000;
             } else {
-                gone = 0;
+                gone = FALSE;
             }
             scene->mBlendLevel -= 0x1111;
             if (scene->mBlendLevel <= 0) {
                 scene->mBlendLevel = 0;
             } else {
-                gone = 0;
+                gone = FALSE;
             }
-            if (gone != 0) {
+            if (gone) {
                 *savedChoice = -1;
                 RequestConsoleScene(0x11);
             }
             break;
     }
     for (cellIndex = 0; cellIndex < 0x14; cellIndex++) {
-        SetCellVisible(2, gOwnerIconSlideCellIds[cellIndex], 1);
+        SetCellVisible(2, gOwnerIconSlideCellIds[cellIndex], TRUE);
         SetCellShift(2, gOwnerIconSlideCellIds[cellIndex], 0, scene->mSlideY << 4 >> 0x10);
     }
     iconNo = scene->mProfile.mIconNo;
     if (iconNo >= 1 && iconNo <= 8) {
-        SetCellVisible(2, 0x14, 1);
+        SetCellVisible(2, 0x14, TRUE);
         marker = iconNo - 1;
         SetCellShift(2, 0x14, scene->mMarkerOffsets[marker].mX,
                      (s16) (scene->mMarkerOffsets[marker].mY + (scene->mSlideY >> 0xc)));
         SetCellShift(2, gOwnerIconCellIds[marker], 2, (s16) ((scene->mSlideY >> 0xc) + 2));
     } else {
-        SetCellVisible(2, 0x14, 0);
+        SetCellVisible(2, 0x14, FALSE);
     }
 }
 

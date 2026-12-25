@@ -1545,7 +1545,7 @@ void EnterDogState1040(struct DogObject *dog) {
     dog->mGravity = MUL_FIXED12_ROUNDED(inverseScale, -0xc0);
     ResetDogLook(dog);
     SetSettledDogTrickCandidate(dog, 0x26, 1);
-    if (dog->mIsTrickCommanded == 0) {
+    if (!dog->mIsTrickCommanded) {
         return;
     }
     if (IsDogDoingTrickVariant(dog, dog->mCandidateTrickId, dog->mCandidateVariant) == 0) {
@@ -1567,7 +1567,7 @@ void EnterDogState1041(struct DogObject *dog) {
     dog->mGravity = MUL_FIXED12_ROUNDED(inverseScale, -0xc0);
     ResetDogLook(dog);
     SetSettledDogTrickCandidate(dog, 0x26, 2);
-    if (dog->mIsTrickCommanded == 0) {
+    if (!dog->mIsTrickCommanded) {
         return;
     }
     if (IsDogDoingTrickVariant(dog, dog->mCandidateTrickId, dog->mCandidateVariant) == 0) {

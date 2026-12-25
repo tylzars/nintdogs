@@ -54,14 +54,14 @@ void InitPianoItem(struct ItemObject *item, s32 *heap) {
     GetUnpackedPaletteData(work->mBgPaletteFile, &work->mBgPalette);
     NNS_G2dGetUnpackedScreenData(work->mBgScreenMapFile, &work->mBgScreenMap);
     for (i = 0; i < PIANO_CELL_COUNT; i++) {
-        work->mCellStates[i].mVisible = 1;
+        work->mCellStates[i].mVisible = TRUE;
         work->mCellStates[i].mOffsetX = 0;
         work->mCellStates[i].mOffsetY = 0;
         work->mCellStates[i].mShiftX = 0;
         work->mCellStates[i].mShiftY = 0;
         work->mCellStates[i].mPriority = 1;
     }
-    work->mDisplaySetupPending = 0;
+    work->mDisplaySetupPending = FALSE;
     work->mInstrument = 0;
     SetPianoInstrument((s16) work->mInstrument);
     work->mCameraDogIndex = -1;
@@ -104,50 +104,50 @@ void UpdatePianoControls(struct ItemObject *item) {
     s32 key;
     s32 pitchOffset;
     s32 heldKeys;
-    s32 foundDog;
+    BOOL foundDog;
     s32 dogIndex;
 
     GetFieldControl(item->mStatus.mControlIndex);
     work = item->mWork;
     item->mMotion.mPos = gFieldControl->mCamera->mCamera.mPos;
     for (cell = 0; cell < PIANO_CELL_COUNT; cell++) {
-        work->mCellStates[cell].mVisible = 1;
+        work->mCellStates[cell].mVisible = TRUE;
     }
-    work->mCellStates[36].mVisible = 0;
-    work->mCellStates[37].mVisible = 0;
-    work->mCellStates[38].mVisible = 0;
-    work->mCellStates[39].mVisible = 0;
+    work->mCellStates[36].mVisible = FALSE;
+    work->mCellStates[37].mVisible = FALSE;
+    work->mCellStates[38].mVisible = FALSE;
+    work->mCellStates[39].mVisible = FALSE;
     dogChoice = work->mCameraDogIndex + 1;
     switch (dogChoice) {
         case 0:
-            work->mCellStates[36].mVisible = 1;
+            work->mCellStates[36].mVisible = TRUE;
             break;
         case 1:
-            work->mCellStates[37].mVisible = 1;
+            work->mCellStates[37].mVisible = TRUE;
             break;
         case 2:
-            work->mCellStates[38].mVisible = 1;
+            work->mCellStates[38].mVisible = TRUE;
             break;
         case 3:
-            work->mCellStates[39].mVisible = 1;
+            work->mCellStates[39].mVisible = TRUE;
             break;
     }
     instrument = work->mInstrument;
     switch (instrument) {
         case 0:
-            work->mCellStates[31].mVisible = 0;
+            work->mCellStates[31].mVisible = FALSE;
             break;
         case 1:
-            work->mCellStates[32].mVisible = 0;
+            work->mCellStates[32].mVisible = FALSE;
             break;
         case 2:
-            work->mCellStates[33].mVisible = 0;
+            work->mCellStates[33].mVisible = FALSE;
             break;
         case 3:
-            work->mCellStates[34].mVisible = 0;
+            work->mCellStates[34].mVisible = FALSE;
             break;
         case 4:
-            work->mCellStates[35].mVisible = 0;
+            work->mCellStates[35].mVisible = FALSE;
             break;
     }
     delay = work->mTouchDelayTimer;
@@ -188,17 +188,17 @@ void UpdatePianoControls(struct ItemObject *item) {
                 return;
             default:
                 if (rect == 0x1a) {
-                    foundDog = 0;
+                    foundDog = FALSE;
                     for (dogIndex = work->mCameraDogIndex + 1; dogIndex < 3; dogIndex++) {
                         if (GetDogObject((s16) dogIndex) != NULL &&
                             GetDogCameraSkipBit(GetDogObject((s16) (s32) dogIndex)) == 0) {
                             work->mCameraDogIndex = dogIndex;
-                            foundDog = 1;
+                            foundDog = TRUE;
                             dogIndex = 3;
                             PlayCommonSound(0x4f);
                         }
                     }
-                    if (foundDog != 0) {
+                    if (foundDog) {
                         return;
                     }
                     work->mCameraDogIndex = -1;
@@ -276,7 +276,7 @@ void UpdatePianoControls(struct ItemObject *item) {
             pitchOffset += 0xd;
         }
         PlayItemSoundLoop(&item->mSound, pitches[key + pitchOffset]);
-        work->mCellStates[keyCells[key]].mVisible = 0;
+        work->mCellStates[keyCells[key]].mVisible = FALSE;
         work->mLastKeyRect = rect;
         item->mStatus.mMoveLevel = 0x1f40000;
     }
@@ -292,7 +292,7 @@ void UpdatePianoState(struct ItemObject *item) {
     state = item->mStatus.mState;
     switch (state) {
         case 2:
-            if (Is2DItemScene() == 0) {
+            if (!Is2DItemScene()) {
                 return;
             }
             work = item->mWork;
@@ -305,7 +305,7 @@ void UpdatePianoState(struct ItemObject *item) {
             NNS_GfdRegisterNewVramTransferTask(0x15, 0, bgChars->mRawData, bgChars->mSzByte);
             NNS_GfdRegisterNewVramTransferTask(0x1e, 0, work->mPalette->mRawData, 0x1c0);
             NNS_GfdRegisterNewVramTransferTask(0x1f, 0, work->mBgPalette->mRawData, 0x1c0);
-            work->mDisplaySetupPending = 1;
+            work->mDisplaySetupPending = TRUE;
             return;
         case 3:
             UpdatePianoControls(item);
@@ -331,7 +331,7 @@ void UpdatePianoDisplay(struct ItemObject *item) {
     struct PianoWork *work;
 
     work = item->mWork;
-    if (work->mDisplaySetupPending == 0) {
+    if (!work->mDisplaySetupPending) {
         return;
     }
     GXS_SetGraphicsMode(0);
@@ -340,5 +340,5 @@ void UpdatePianoDisplay(struct ItemObject *item) {
     reg_GXS_DB_DISPCNT |= 0x1200;
     reg_GXS_DB_DISPCNT &= ~0xe000;
     reg_G2S_DB_BLDCNT = 0;
-    work->mDisplaySetupPending = 0;
+    work->mDisplaySetupPending = FALSE;
 }

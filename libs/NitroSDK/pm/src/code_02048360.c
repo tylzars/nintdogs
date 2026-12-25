@@ -9,7 +9,7 @@ void UpdateDogState662(struct DogObject *dog) {
     s32 targetHeight;
 
     targetHeight = 0;
-    if (UpdateDogBesideTarget(dog, &targetHeight, 1, 0xb4, 0xb4, 0x29a) != 0) {
+    if (UpdateDogBesideTarget(dog, &targetHeight, TRUE, 0xb4, 0xb4, 0x29a)) {
         return;
     }
     if (IsDogAnimFrameAtLeast(dog, 0x14) != 0) {
@@ -38,7 +38,7 @@ void UpdateDogState663(struct DogObject *dog) {
     s32 targetHeight;
 
     targetHeight = 0;
-    if (UpdateDogBesideTarget(dog, &targetHeight, 0, 0xb5, 0xb8, 0x29a) != 0) {
+    if (UpdateDogBesideTarget(dog, &targetHeight, FALSE, 0xb5, 0xb8, 0x29a)) {
         return;
     }
     scale = GetDogScale(dog);
@@ -58,7 +58,7 @@ void UpdateDogState664(struct DogObject *dog) {
     s32 targetHeight;
 
     targetHeight = 0;
-    if (UpdateDogBesideTarget(dog, &targetHeight, 0, 0xb6, 0xb9, 0x29b) != 0) {
+    if (UpdateDogBesideTarget(dog, &targetHeight, FALSE, 0xb6, 0xb9, 0x29b)) {
         return;
     }
     scale = GetDogScale(dog);
@@ -73,7 +73,7 @@ void UpdateDogState665(struct DogObject *dog) {
     s32 targetHeight;
 
     targetHeight = 0;
-    if (UpdateDogBesideTarget(dog, &targetHeight, 0, 0xb7, 0xba, 0x29c) != 0) {
+    if (UpdateDogBesideTarget(dog, &targetHeight, FALSE, 0xb7, 0xba, 0x29c)) {
         return;
     }
     scale = GetDogScale(dog);
@@ -191,13 +191,13 @@ void UpdateDogState673To716(struct DogObject *dog, s32 kind) {
     targetDog = GetDogTargetDog(dog);
     dog->mWinkKind = PickDogWinkKind_inline(dog, dog->mStateFrames);
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0xf, 0) != 0) {
+    if (TryStartDogAction(dog, 0xf, FALSE) != 0) {
         SetDogState693Or703_inline(dog, kind);
     } else {
         if (TrySetDogConditionState(dog, NULL) != 0) {
             return;
         }
-        if (TryStartDogTargetState(dog, 0) != 0) {
+        if (TryStartDogTargetState(dog, FALSE) != 0) {
             return;
         }
         if (!targetDog || !IsDogState661To665_inline(targetDog->mState)) {
@@ -218,13 +218,13 @@ void UpdateDogState673To716Ex(struct DogObject *dog, s32 kind, s32 isDone) {
     targetDog = GetDogTargetDog(dog);
     dog->mWinkKind = PickDogWinkKind_inline(dog, dog->mStateFrames);
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0xf, 0) != 0) {
+    if (TryStartDogAction(dog, 0xf, FALSE) != 0) {
         SetDogState693Or703_inline(dog, kind);
     } else {
         if (TrySetDogConditionState(dog, NULL) != 0) {
             return;
         }
-        if (TryStartDogTargetState(dog, 0) != 0) {
+        if (TryStartDogTargetState(dog, FALSE) != 0) {
             return;
         }
         if (!targetDog || !IsDogState661To665_inline(targetDog->mState)) {

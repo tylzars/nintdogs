@@ -218,13 +218,13 @@ void UpdateDogState766(struct DogObject *dog) {
     targetDog = GetDogTargetDog(dog);
     UpdateDogLookAroundDog(dog, targetDog);
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, 1) != 0) {
+    if (TryStartDogAction(dog, 0, TRUE) != 0) {
         return;
     }
     if (TrySetDogConditionState(dog, NULL) != 0) {
         return;
     }
-    if (TryStartDogTargetState(dog, 0) != 0) {
+    if (TryStartDogTargetState(dog, FALSE) != 0) {
         return;
     }
     if (targetDog && targetDog->mState == 0x2fd) {
@@ -242,13 +242,13 @@ void UpdateDogState767(struct DogObject *dog) {
         GetDogHeadPos(targetDog, &dog->mLookTargetPos);
     }
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, 1) != 0) {
+    if (TryStartDogAction(dog, 0, TRUE) != 0) {
         return;
     }
     if (TrySetDogConditionState(dog, NULL) != 0) {
         return;
     }
-    if (TryStartDogTargetState(dog, 0) != 0) {
+    if (TryStartDogTargetState(dog, FALSE) != 0) {
         return;
     }
     if (targetDog && targetDog->mState == 0x2fd) {
@@ -287,13 +287,13 @@ void UpdateDogState768(struct DogObject *dog) {
             break;
     }
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, 1) != 0) {
+    if (TryStartDogAction(dog, 0, TRUE) != 0) {
         return;
     }
     if (TrySetDogConditionState(dog, NULL) != 0) {
         return;
     }
-    if (TryStartDogTargetState(dog, 0) != 0) {
+    if (TryStartDogTargetState(dog, FALSE) != 0) {
         return;
     }
     if (targetDog && targetDog->mState == 0x2fd) {

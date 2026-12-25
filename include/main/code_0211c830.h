@@ -12,9 +12,9 @@ struct RoadModelCopies {
 };
 
 struct Road {
-    /* 000 */ s32 mScrolls;
+    /* 000 */ BOOL mScrolls;
     /* 004 */ s32 mDistance;
-    /* 008 */ s32 mCounting;
+    /* 008 */ BOOL mCounting;
     /* 00c */ s32 mScrollSpeed;
     /* 010 */ u16 mFadeLevel;
     /* 012 */ s8 mFadingModelId;

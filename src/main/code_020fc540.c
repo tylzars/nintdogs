@@ -50,5 +50,5 @@ void SetupKeyboardSceneLeave(struct KeyboardScene *keyboard) {
 }
 
 void UpdateKeyboardSceneLeave(void) {
-    gConsole->mLeaveDone = 1;
+    gConsole->mLeaveDone = TRUE;
 }

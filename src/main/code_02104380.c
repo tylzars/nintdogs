@@ -48,14 +48,14 @@ void InitCompeSelectScene(struct CompeSelectScene *scene) {
     SetLayerNceData(2, nceData);
     SetLayerPalette(2, paletteFile);
     gConsole->mTextBoxPool.mUnk_7350 = 3;
-    gConsole->mTextBoxPool.mUnk_7354 = 0;
+    gConsole->mTextBoxPool.mUnk_7354 = FALSE;
     LoadConsoleSubBg(0x2c, "/ht_map_bg_01.NCLR", "/ht_map_bg_01.NCGR", "", "/ht_map_bg_01.NSCR");
     scene->mStateFrames = 0;
     scene->mUnk_1cac = -1;
     ShowMoneyCounter();
-    InitButton(&scene->mButton0, 2, 0, 1, 0, 3, 0, 2, 2, 0xa, 0xa);
-    InitButton(&scene->mButton1, 2, 1, 1, 1, 4, 0, 2, 2, 0xa, 0xa);
-    InitButton(&scene->mButton2, 2, 2, 1, 2, 5, 0, 2, 2, 0xa, 0xa);
+    InitButton(&scene->mButton0, 2, 0, TRUE, 0, 3, FALSE, 2, 2, 0xa, 0xa);
+    InitButton(&scene->mButton1, 2, 1, TRUE, 1, 4, FALSE, 2, 2, 0xa, 0xa);
+    InitButton(&scene->mButton2, 2, 2, TRUE, 2, 5, FALSE, 2, 2, 0xa, 0xa);
     startX0 = GetCellLayoutX(2, 0) - 0x100;
     startX1 = GetCellLayoutX(2, 1) + 0x100;
     startX2 = GetCellLayoutX(2, 2) - 0x100;
@@ -71,18 +71,18 @@ void InitCompeSelectScene(struct CompeSelectScene *scene) {
 }
 
 void UpdateCompeSelectScene(struct CompeSelectScene *scene) {
-    if (UpdateButton(&scene->mButton0) != 0) {
+    if (UpdateButton(&scene->mButton0)) {
         gConsole->mCompeChoice = 0;
     }
-    if (UpdateButton(&scene->mButton1) != 0) {
+    if (UpdateButton(&scene->mButton1)) {
         gConsole->mCompeChoice = 1;
     }
-    if (UpdateButton(&scene->mButton2) != 0) {
+    if (UpdateButton(&scene->mButton2)) {
         gConsole->mCompeChoice = 2;
     }
-    UpdateSlide(&scene->mButton0Slide, 0);
-    UpdateSlide(&scene->mButton1Slide, 0);
-    UpdateSlide(&scene->mButton2Slide, 0);
+    UpdateSlide(&scene->mButton0Slide, FALSE);
+    UpdateSlide(&scene->mButton1Slide, FALSE);
+    UpdateSlide(&scene->mButton2Slide, FALSE);
 }
 
 void SetupCompeSelectSceneMain(void) {
@@ -128,7 +128,7 @@ void UpdateCompeSelectSceneMain(struct CompeSelectScene *scene) {
         DisableButton(&scene->mButton2);
         return;
     }
-    if (gConsole->mSubTouchEnabled == 0) {
+    if (!gConsole->mSubTouchEnabled) {
         return;
     }
     if ((gTouchState.mFlags & 2) == 0) {
@@ -179,7 +179,7 @@ void SetupCompeSelectSceneEnter(struct CompeSelectScene *scene) {
 
 void UpdateCompeSelectSceneEnter(struct CompeSelectScene *stateFrames) {
     stateFrames->mStateFrames++;
-    if (IsSubBrightnessFadeClear() == 0) {
+    if (!IsSubBrightnessFadeClear()) {
         return;
     }
     FinishConsoleSceneEnter();

@@ -2,7 +2,7 @@
 #include "main/code_020cad58.h"
 #include "main/code_020cba04.h"
 
-s32 TryHurryScriptWindow(struct ScriptWindow *window) {
+BOOL TryHurryScriptWindow(struct ScriptWindow *window) {
     BOOL hurried;
 
     hurried = FALSE;
@@ -61,10 +61,10 @@ void ProcessScriptWindowTag(struct ScriptWindow *window) {
         case 0:
             window->mState = 3;
             window->mCommand = advance;
-            window->mPageWaitEnabled = 0;
+            window->mPageWaitEnabled = FALSE;
             break;
         case 1:
-            if (window->mPageWaitEnabled != 1) {
+            if (window->mPageWaitEnabled != TRUE) {
                 window->mCommand = 2;
                 for (i = 0; i < window->mCharCount; i++) {
                     window->mChars[i] = 0;
@@ -206,7 +206,7 @@ void ProcessScriptWindowTag(struct ScriptWindow *window) {
     }
 }
 
-s32 UpdateScriptWindowText(struct ScriptWindow *window) {
+BOOL UpdateScriptWindowText(struct ScriptWindow *window) {
     BOOL ready;
     struct FlowNode *node;
     BOOL typed;
@@ -227,7 +227,7 @@ s32 UpdateScriptWindowText(struct ScriptWindow *window) {
             window->mCharFrames = ready;
             ready = TRUE;
         }
-        if (ready != 0) {
+        if (ready) {
             code = *window->mTexts[window->mTextDepth];
             if (code == MESSAGE_CHAR_TAG) {
                 ProcessScriptWindowTag(window);
@@ -244,7 +244,7 @@ s32 UpdateScriptWindowText(struct ScriptWindow *window) {
                 if (code == 0) {
                     depth = window->mTextDepth;
                     if (depth == 0) {
-                        if (window->mPageWaitEnabled != 1) {
+                        if (window->mPageWaitEnabled != TRUE) {
                             nextNode = node->mParam;
                             if (nextNode != 0xffff) {
                                 window->mNode = GetFlowNode(window->mMessages, nextNode);

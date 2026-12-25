@@ -17,7 +17,7 @@ extern char gUtadaNetName[];
 extern s16 gRelayExchangeCount;
 extern s16 gRelayState;
 extern s32 gRelayExchangeStep;
-extern s32 gRelayDebugVisible;
+extern BOOL gRelayDebugVisible;
 extern struct RelayRecord *gRelayRecvRecord;
 extern struct RelayScreen *gRelayScreen;
 extern struct RelayRecord *gRelayRecord;

@@ -12,5 +12,5 @@ void UpdateKeepItemCells(struct KeepState *keep);
 void HideKeepCells(struct KeepState *a0);
 struct CellState *ShowKeepNumber(u32 value);
 void HideKeepNumber(void);
-void InitKeep(struct KeepState *keep, s32 isEnabled);
+void InitKeep(struct KeepState *keep, BOOL isEnabled);
 void SetupKeep(struct KeepState *keep);

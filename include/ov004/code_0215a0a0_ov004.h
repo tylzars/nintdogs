@@ -84,7 +84,7 @@ struct WalkMap {
     /* 0002 */ u8 pad_02[0x2];
     /* 0004 */ s32 mMapFrames;
     /* 0008 */ s32 mScrollFrames;
-    /* 000c */ s32 mBlinkToggle;
+    /* 000c */ BOOL mBlinkToggle;
     /* 0010 */ u8 mPageCol;
     /* 0011 */ u8 mPageRow;
     /* 0012 */ s16 mScrollStartX;
@@ -96,7 +96,7 @@ struct WalkMap {
     /* 001c */ u8 mStartX;
     /* 001d */ u8 mStartY;
     /* 001e */ u8 pad_1e[0x2];
-    /* 0020 */ s32 mIsDrawing;
+    /* 0020 */ BOOL mIsDrawing;
     /* 0024 */ s32 mStepMax;
     /* 0028 */ u16 mSavedTiles[300][5];
     /* 0be0 */ u16 mRouteTiles[29];
@@ -104,9 +104,9 @@ struct WalkMap {
     /* 11ba */ u16 mAreaTiles[8][18];
     /* 12da */ struct WalkRoutePlace mRoutePlaces[5];
     /* 12e9 */ u8 pad_12e9[0x3];
-    /* 12ec */ s32 mIsPageLocked;
-    /* 12f0 */ s32 mIsConfirmScrolling;
-    /* 12f4 */ s32 mIsRewinding;
+    /* 12ec */ BOOL mIsPageLocked;
+    /* 12f0 */ BOOL mIsConfirmScrolling;
+    /* 12f4 */ BOOL mIsRewinding;
     /* 12f8 */ s32 mRewindTimer;
     /* 12fc */ s32 mRewindCount;
     /* 1300 */ s32 mMarkPointCount;

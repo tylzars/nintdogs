@@ -44,7 +44,7 @@ static inline void InitStampClockOffset(struct OptionSettings *record, s64 clock
     record->mTimeStamp.mClockOffsetHigh = (clockValue >> 32) & mask;
 }
 
-static inline void AddSaveEntry(s32 offset, void *data, void *mirrorData, s32 size, s32 hasChecksum) {
+static inline void AddSaveEntry(s32 offset, void *data, void *mirrorData, s32 size, BOOL hasChecksum) {
     struct SaveData *saveData;
     struct SaveEntry *entry;
 
@@ -75,7 +75,7 @@ static inline u16 ComputeSaveChecksum(u8 *data, u32 size) {
 }
 
 static inline BOOL IsSaveFooter(struct BlockFooter *footer) {
-    s32 isFooter;
+    BOOL isFooter;
 
     isFooter = FALSE;
     if (footer->mMagic == 0x444f473f || footer->mMagic == 0x544f5458) {
@@ -242,7 +242,7 @@ void ResetSaveEntryData(struct SaveArea *block, s32 index) {
     }
 }
 
-void WriteSaveFooter(struct SaveArea *block, s32 index, s32 isValid) {
+void WriteSaveFooter(struct SaveArea *block, s32 index, BOOL isValid) {
     s32 size;
     u8 *entry;
     struct BlockFooter *footer;
@@ -255,7 +255,7 @@ void WriteSaveFooter(struct SaveArea *block, s32 index, s32 isValid) {
     }
     footer->mFlags &= ~1;
     *(s32 *) entry = 0;
-    if (isValid != 0) {
+    if (isValid) {
         footer->mMagic = 0x444f473f;
         footer->mChecksum = ComputeSaveChecksum(entry, size);
     } else {
@@ -265,7 +265,7 @@ void WriteSaveFooter(struct SaveArea *block, s32 index, s32 isValid) {
     footer->mFlags |= 2;
 }
 
-void WriteSaveEntryFooterEx(s32 kind, s32 blockIndex, s32 entryIndex, s32 isValid) {
+void WriteSaveEntryFooterEx(s32 kind, s32 blockIndex, s32 entryIndex, BOOL isValid) {
     struct ClockAndTouch *system;
     struct RegistrySaveData *registry;
     struct OptionSettings *ownerStatus;
@@ -326,7 +326,7 @@ void WriteHotelSaveFooters(s32 dogIndex) {
     }
 }
 
-void WriteAllSaveFooters(s32 isRegistryValid) {
+void WriteAllSaveFooters(BOOL isRegistryValid) {
     u16 soundIndex;
     u16 hotelSoundDog;
     u16 hotelSoundIndex;
@@ -355,12 +355,12 @@ void WriteAllSaveFooters(s32 isRegistryValid) {
     }
 }
 
-void ResetSaveEntryWithFooter(struct SaveArea *block, s32 index, s32 isValid) {
+void ResetSaveEntryWithFooter(struct SaveArea *block, s32 index, BOOL isValid) {
     ResetSaveEntryData(block, index);
     WriteSaveFooter(block, index, isValid);
 }
 
-s32 QueueSaveEntryWrite(struct SaveArea *block, s32 index, s32 hasChecksum) {
+s32 QueueSaveEntryWrite(struct SaveArea *block, s32 index, BOOL hasChecksum) {
     void *data;
     void *mirrorData;
     s32 size;
@@ -374,7 +374,7 @@ s32 QueueSaveEntryWrite(struct SaveArea *block, s32 index, s32 hasChecksum) {
     mirrorData = block->mBuffers[1] + offset;
     footer = data + size - 8;
     result = SAVE_CHANGE_NOT_QUEUED;
-    if (hasChecksum != 0) {
+    if (hasChecksum) {
         AddSaveEntry(block->mCardOffset + offset, data, mirrorData, size, hasChecksum);
         return result;
     }
@@ -408,10 +408,10 @@ s32 ReadSaveBlock(struct SaveArea *block, s32 *heap, s32 kind, s32 cardOffset) {
     block->mHeap = heap;
     block->mBuffers[0] = buffer;
     block->mBuffers[1] = buffer + size;
-    ReadBackup(cardOffset, block->mBuffers[0], size, 0, 0, 1);
+    ReadBackup(cardOffset, block->mBuffers[0], size, NULL, NULL, 1);
     CARD_WaitBackupAsync();
     readError = CARD_GetResultCode();
-    ReadBackup(cardOffset + 0x20000, block->mBuffers[1], size, 0, 0, 1);
+    ReadBackup(cardOffset + 0x20000, block->mBuffers[1], size, NULL, NULL, 1);
     CARD_WaitBackupAsync();
     mirrorError = CARD_GetResultCode();
     if (readError != 0 || mirrorError != 0) {
@@ -432,51 +432,51 @@ s32 RepairSaveBlock(struct SaveArea *block) {
     s32 offset;
     u8 *data;
     u8 *mirrorData;
-    s32 hasBadCopy;
-    s32 hasNoFooter;
-    s32 hasFooter;
+    BOOL hasBadCopy;
+    BOOL hasNoFooter;
+    BOOL hasFooter;
     struct BlockFooter *entryEnd;
 
     result = 0;
     size = block->mEntrySize;
     for (index = 0; index < (u32) block->mEntryCount; index++) {
         intactMask = 0;
-        hasBadCopy = 0;
+        hasBadCopy = FALSE;
         offset = block->mEntrySize * index;
         data = block->mBuffers[0] + offset;
         mirrorData = block->mBuffers[1] + offset;
         entryEnd = (struct BlockFooter *) (data + size);
-        hasNoFooter = 0;
-        hasFooter = 0;
+        hasNoFooter = FALSE;
+        hasFooter = FALSE;
         footer = entryEnd - 1;
         if (entryEnd[-1].mMagic == 0x444f473f || entryEnd[-1].mMagic == 0x544f5458) {
-            hasFooter = 1;
+            hasFooter = TRUE;
         }
         if (hasFooter) {
             if (IsSaveEntryIntact(footer, data, size)) {
                 intactMask |= 1;
             } else {
-                hasBadCopy = 1;
+                hasBadCopy = TRUE;
             }
         } else {
-            hasNoFooter = 1;
+            hasNoFooter = TRUE;
         }
         mirrorFooter = (struct BlockFooter *) (mirrorData + size) - 1;
         if (IsSaveFooter(mirrorFooter)) {
             if (IsSaveEntryIntact(mirrorFooter, mirrorData, size)) {
                 intactMask |= 2;
             } else {
-                hasBadCopy = 1;
+                hasBadCopy = TRUE;
             }
         } else {
-            hasNoFooter = 1;
+            hasNoFooter = TRUE;
         }
         switch (intactMask) {
             case 0:
                 ResetSaveEntryWithFooter(block, index, TRUE);
-                if (hasBadCopy != 0) {
+                if (hasBadCopy) {
                     result = 1;
-                } else if (hasNoFooter != 0) {
+                } else if (hasNoFooter) {
                     result = 2;
                 }
                 break;

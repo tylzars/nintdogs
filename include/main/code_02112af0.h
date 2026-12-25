@@ -39,6 +39,6 @@ void CatchTrophyOnDogTouch(struct ItemObject *item, s32 dogIndex);
 void UpdateTrophyFlight(struct ItemObject *item);
 void CollideTrophy(struct ItemObject *item);
 void UpdateTrophyState(struct ItemObject *item);
-void UpdateMoveLevel(s32 *moveLevel, Vec3 *motion, s32 speedShift, s32 addBonus, s32 bonusShift);
+void UpdateMoveLevel(s32 *moveLevel, Vec3 *motion, s32 speedShift, BOOL addBonus, s32 bonusShift);
 void SetToonTableWrapper(void *table);
 s32 ComputeTimeOfDay(s32 mode);

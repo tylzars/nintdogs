@@ -133,8 +133,8 @@ void ReceiveP2pStartParentReply(WirelessMessage *event) {
         case 0:
             switch (gP2pWork->mTargetState) {
                 case P2P_STATE_HW_ON:
-                    if (gP2pWork->mResetPending == 0) {
-                        gP2pWork->mResetPending = 1;
+                    if (!gP2pWork->mResetPending) {
+                        gP2pWork->mResetPending = TRUE;
                     }
                     break;
                 case P2P_STATE_PARENT:
@@ -146,8 +146,8 @@ void ReceiveP2pStartParentReply(WirelessMessage *event) {
                                     gP2pWork->mSendBuffer, gP2pWork->mSendBufferSize, 0, &result);
                     break;
                 case P2P_STATE_CHILD:
-                    if (gP2pWork->mResetPending == 0) {
-                        gP2pWork->mResetPending = 1;
+                    if (!gP2pWork->mResetPending) {
+                        gP2pWork->mResetPending = TRUE;
                     }
                     break;
             }
@@ -234,8 +234,8 @@ void ReceiveP2pScanReply(WirelessMessage *reply) {
         default:
             return;
         case P2P_STATE_HW_ON:
-            if (gP2pWork->mResetPending == 0) {
-                gP2pWork->mResetPending = 1;
+            if (!gP2pWork->mResetPending) {
+                gP2pWork->mResetPending = TRUE;
             }
             return;
         case P2P_STATE_PARENT:

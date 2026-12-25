@@ -8,9 +8,9 @@ struct NNSG3dRS;
 struct RopeItemWork {
     /* 000 */ Vec3 mPoints[11];
     /* 084 */ Vec3 mVelocities[11];
-    /* 108 */ s32 mPrevSweeping;
-    /* 10c */ s32 mDogPassed[3];
-    /* 118 */ s32 mDogHit[3];
+    /* 108 */ BOOL mPrevSweeping;
+    /* 10c */ BOOL mDogPassed[3];
+    /* 118 */ BOOL mDogHit[3];
 };
 
 extern const u8 gRopeJoint08Name[];

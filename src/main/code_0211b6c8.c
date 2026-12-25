@@ -79,7 +79,7 @@ void InitOptionSystemScene(struct OptionSystemScene *scene) {
                      GetMessageTextById(gMessageFiles->mMessages[11], 0xc9, loopIndex));
     }
     gConsole->mTextBoxPool.mUnk_7350 = 4;
-    gConsole->mTextBoxPool.mUnk_7354 = 0;
+    gConsole->mTextBoxPool.mUnk_7354 = FALSE;
     LoadConsoleSubBg(0x12, "/fs_optionSystem_bg.NCLR", "/fs_optionSystem_bg.NCGR", "/fs_optionSystem_bg.NSCR",
                      "/fs_option_bg.NSCR");
     for (index = 0; index < 0x12; index++) {
@@ -111,9 +111,9 @@ void InitOptionSystemScene(struct OptionSystemScene *scene) {
     for (index = 0; index < 4; index++) {
         for (choice = 0; choice < gOptionChoiceCounts[index]; choice++) {
             if (choice == scene->mRowChoices[index]) {
-                SetCellVisible(2, (u16) gOptionChoiceCells[index].mCellIds[choice], 1);
+                SetCellVisible(2, (u16) gOptionChoiceCells[index].mCellIds[choice], TRUE);
             } else {
-                SetCellVisible(2, (u16) gOptionChoiceCells[index].mCellIds[choice], 0);
+                SetCellVisible(2, (u16) gOptionChoiceCells[index].mCellIds[choice], FALSE);
             }
         }
     }
@@ -134,8 +134,8 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
     s32 i;
     s32 choiceIndex;
     s32 j;
-    s32 arrived;
-    s32 gone;
+    BOOL arrived;
+    BOOL gone;
     s32 touchY;
     s32 *k;
 
@@ -143,38 +143,38 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
     k = &scene->mSavedChoice;
     switch (scene->mState) {
         case 0:
-            arrived = 1;
+            arrived = TRUE;
             scene->mSlideY -= 0x6aaa;
             if (scene->mSlideY <= 0) {
                 scene->mSlideY = 0;
             } else {
-                arrived = 0;
+                arrived = FALSE;
             }
             scene->mBlendLevel += 0xb60;
             if (scene->mBlendLevel >= 0x10000) {
                 scene->mBlendLevel = 0x10000;
             } else {
-                arrived = 0;
+                arrived = FALSE;
             }
-            if (arrived != 0) {
+            if (arrived) {
                 scene->mNextState = 1;
             }
             break;
         case 1:
-            arrived = 1;
+            arrived = TRUE;
             scene->mRowSlideX -= 0x8000;
             if (scene->mRowSlideX <= 0) {
                 scene->mRowSlideX = 0;
             } else {
-                arrived = 0;
+                arrived = FALSE;
             }
             scene->mRowBlendLevel += 0x1111;
             if (scene->mRowBlendLevel >= 0x10000) {
                 scene->mRowBlendLevel = 0x10000;
             } else {
-                arrived = 0;
+                arrived = FALSE;
             }
-            if (arrived != 0) {
+            if (arrived) {
                 scene->mNextState = 2;
             }
             break;
@@ -186,7 +186,7 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
             }
             break;
         case 3:
-            if (gConsole->mSubTouchEnabled == 0) {
+            if (!gConsole->mSubTouchEnabled) {
                 break;
             }
             touchX = gTouchState.mX;
@@ -247,8 +247,8 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
                         }
                         break;
                 }
-                InitButton(&scene->mButton, 2, gOptionArrowCells[row].mCellIds[stepOrCell + 1 >> 1], 1, 1, 2, 0, 0, 0,
-                           0xa, 0);
+                InitButton(&scene->mButton, 2, gOptionArrowCells[row].mCellIds[stepOrCell + 1 >> 1], TRUE, 1, 2, FALSE,
+                           0, 0, 0xa, 0);
                 PressButton(&scene->mButton, touchX, touchY);
                 scene->mChangedRow = row;
                 scene->mChangedChoice = choice;
@@ -256,9 +256,9 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
                 for (j = 0; j < 4; j++) {
                     for (choiceIndex = 0; choiceIndex < gOptionChoiceCounts[j]; choiceIndex++) {
                         if (choiceIndex == scene->mRowChoices[j]) {
-                            SetCellVisible(2, (u16) gOptionChoiceCells[j].mCellIds[choiceIndex], 1);
+                            SetCellVisible(2, (u16) gOptionChoiceCells[j].mCellIds[choiceIndex], TRUE);
                         } else {
-                            SetCellVisible(2, (u16) gOptionChoiceCells[j].mCellIds[choiceIndex], 0);
+                            SetCellVisible(2, (u16) gOptionChoiceCells[j].mCellIds[choiceIndex], FALSE);
                         }
                     }
                 }
@@ -275,7 +275,7 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
                     PlayCommonSound(exitIndex);
                 }
                 if (exitIndex != -1) {
-                    InitButton(&scene->mButton, 2, gOptionExitCells[exitIndex], 1, 4, 5, 0, 0, 0, 0xa, 0xa);
+                    InitButton(&scene->mButton, 2, gOptionExitCells[exitIndex], TRUE, 4, 5, FALSE, 0, 0, 0xa, 0xa);
                     PressButton(&scene->mButton, touchX, touchY);
                     scene->mExitButtonIndex = exitIndex;
                     scene->mNextState = 4;
@@ -287,7 +287,7 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
                 if (UpdateButton(&scene->mButton) != NULL) {
                     if (scene->mExitButtonIndex == 0 && scene->mSavedSettings.mPictoChatSearch == 0 &&
                         (u32) ((s8) (scene->mSettings.mPictoChatSearch - 1) & 0xff) <= 1) {
-                        if (IsMacAddressSet() != 0 && IsPictoChatScanStopped() != 0) {
+                        if (IsMacAddressSet() && IsPictoChatScanStopped()) {
                             OpenMessageWindow(0xb, 0x30a2, NULL, NULL, NULL);
                             scene->mNextState = 5;
                         } else {
@@ -298,7 +298,7 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
                         if ((scene->mExitButtonIndex == 0 && scene->mSettings.mPictoChatSearch == 0) ||
                             (scene->mExitButtonIndex == 1 && scene->mSavedSettings.mPictoChatSearch == 0)) {
                             StopPictoChatScan();
-                            gSystemFlags.mPictoChatScanOn = 0;
+                            gSystemFlags.mPictoChatScanOn = FALSE;
                         }
                         scene->mNextState = 7;
                         PlayCommonSound(0x3d);
@@ -309,51 +309,51 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
             }
             break;
         case 5:
-            if (gMessageWindow->mIsClosed != 0) {
+            if (gMessageWindow->mIsClosed) {
                 if (gMessageWindow->mChoice != 0) {
                     scene->mSettings.mPictoChatSearch = 0;
                 } else {
                     StartPictoChatScan();
-                    gSystemFlags.mPictoChatScanOn = 1;
+                    gSystemFlags.mPictoChatScanOn = TRUE;
                 }
                 scene->mNextState = 7;
                 PlayCommonSound(0x3d);
             }
             break;
         case 6:
-            if (gMessageWindow->mIsClosed != 0) {
+            if (gMessageWindow->mIsClosed) {
                 scene->mNextState = 7;
                 scene->mSettings.mPictoChatSearch = 0;
                 PlayCommonSound(0x3d);
             }
             break;
         case 7:
-            gone = 1;
+            gone = TRUE;
             scene->mSlideY += 0x6aaa;
             if (scene->mSlideY >= 0x64000) {
                 scene->mSlideY = 0x64000;
             } else {
-                gone = 0;
+                gone = FALSE;
             }
             scene->mBlendLevel -= 0x1111;
             if (scene->mBlendLevel <= 0) {
                 scene->mBlendLevel = 0;
             } else {
-                gone = 0;
+                gone = FALSE;
             }
             scene->mRowSlideY += 0x6aaa;
             if (scene->mRowSlideY >= 0x64000) {
                 scene->mRowSlideY = 0x64000;
             } else {
-                gone = 0;
+                gone = FALSE;
             }
             scene->mExitSlideY += 0x6aaa;
             if (scene->mExitSlideY >= 0x64000) {
                 scene->mExitSlideY = 0x64000;
             } else {
-                gone = 0;
+                gone = FALSE;
             }
-            if (gone != 0) {
+            if (gone) {
                 *k = -1;
                 if (scene->mExitButtonIndex == 0) {
                     SetOwnerStatus(&scene->mSettings);

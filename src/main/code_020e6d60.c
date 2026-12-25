@@ -140,7 +140,7 @@ void UpdateDogShowRound(struct DogShowModeWork *work) {
     struct ActionTrick *lastTrick;
     s32 roundType;
     s32 goalRoundType;
-    s32 finished;
+    BOOL finished;
     s32 endRoundType;
 
     round = &gDogShowRounds[work->mRoundIndex];
@@ -176,26 +176,26 @@ void UpdateDogShowRound(struct DogShowModeWork *work) {
         work->mHoldFrames = GetDogTrickHeldFrames(dog);
     }
     goalRoundType = round->mKind;
-    finished = 0;
+    finished = FALSE;
     switch (goalRoundType) {
         case 0:
             if (work->mMatchCount >= work->mListCount) {
-                finished = 1;
+                finished = TRUE;
             }
             break;
         case 1:
             if (work->mHoldFrames >= work->mHoldFrameCount) {
-                finished = 1;
+                finished = TRUE;
             }
             break;
         case 2:
             break;
     }
     work->mTimer--;
-    if (work->mTimer > 0 && finished == 0) {
+    if (work->mTimer > 0 && !finished) {
         return;
     }
-    if (finished != 0) {
+    if (finished) {
         RequestDsRoundDone();
     }
     endRoundType = round->mKind;

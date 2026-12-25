@@ -134,18 +134,18 @@ void InitDogReportScene(struct DogReportScene *scene) {
         rowEntry = entries[row];
         for (rank = 0; rank < 3; rank++) {
             if (rowEntry->mClass != -1 && rank + 1 == rowEntry->mPlace) {
-                SetCellVisible(2, rankCells[rank], 1);
+                SetCellVisible(2, rankCells[rank], TRUE);
             } else {
-                SetCellVisible(2, rankCells[rank], 0);
+                SetCellVisible(2, rankCells[rank], FALSE);
             }
         }
         countCell = gDogReportCountCellIds[row];
         for (cellNumber = 0; cellNumber < 2; cellNumber++) {
             rowKind = rowEntry->mClass;
             if (rowKind != -1 && rowKind == 5 && rowEntry->mWinStreak > 1) {
-                SetCellVisible(2, *countCell, 1);
+                SetCellVisible(2, *countCell, TRUE);
             } else {
-                SetCellVisible(2, *countCell, 0);
+                SetCellVisible(2, *countCell, FALSE);
             }
             countCell++;
         }
@@ -154,7 +154,7 @@ void InitDogReportScene(struct DogReportScene *scene) {
         row = nextRow;
     } while (nextRow < 3);
     gConsole->mTextBoxPool.mUnk_7350 = 3;
-    gConsole->mTextBoxPool.mUnk_7354 = 0;
+    gConsole->mTextBoxPool.mUnk_7354 = FALSE;
     LoadConsoleSubBg(0x41, "/fs_dogReport_bg.NCLR", "/fs_dogReport_bg.NCGR", "", "/fs_dogReport_bg.NSCR");
 }
 
@@ -181,7 +181,7 @@ void UpdateDogReportSceneMain(struct DogReportScene *scene) {
             StartSubFadeToFadedPositive(0x14);
             return;
         case 1:
-            if (IsSubBrightnessFadeFaded() == 0) {
+            if (!IsSubBrightnessFadeFaded()) {
                 return;
             }
             *savedChoice = scene->mChoice;
@@ -199,7 +199,7 @@ void SetupDogReportSceneEnter(void) {
 }
 
 void UpdateDogReportSceneEnter(void) {
-    if (IsSubBrightnessFadeClear() == 0) {
+    if (!IsSubBrightnessFadeClear()) {
         return;
     }
     FinishConsoleSceneEnter();
@@ -208,5 +208,5 @@ void UpdateDogReportSceneEnter(void) {
 void NopSetupDogReportSceneLeave(void) {}
 
 void UpdateDogReportSceneLeave(void) {
-    gConsole->mLeaveDone = 1;
+    gConsole->mLeaveDone = TRUE;
 }

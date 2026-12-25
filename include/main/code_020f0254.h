@@ -25,7 +25,7 @@ struct ItemListScene {
     /* 093c */ s32 mStateFrames;
     /* 0940 */ s32 mPanelScrollX;
     /* 0944 */ s32 mDetailTextBox;
-    /* 0948 */ s32 mPanelSetupPending;
+    /* 0948 */ BOOL mPanelSetupPending;
     /* 094c */ s32 mState;
     /* 0950 */ u8 pad_950[0x12c8];
     /* 1c18 */ s16 mTouchX;

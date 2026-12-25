@@ -70,8 +70,8 @@ void UpdateDogCameraMode3(struct DogCamera *camera) {
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
     if (IsAnyItemAwaitOrDrag() != 0) {
         modeState->mNextState = DOG_CAMERA_MODE3_ITEM;
-        camera->mIsHeld = 0;
-    } else if (camera->mIsHeld == 1) {
+        camera->mIsHeld = FALSE;
+    } else if (camera->mIsHeld == TRUE) {
         modeState->mNextState = DOG_CAMERA_MODE3_HOLD;
     } else if (IsAnyItemInUse() != 0) {
         modeState->mNextState = DOG_CAMERA_MODE3_ITEM;

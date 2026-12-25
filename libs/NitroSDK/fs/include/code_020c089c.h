@@ -6,10 +6,10 @@ extern u16 gPictoChatFoundTimer;
 extern u16 gPictoChatScanChannel;
 extern s16 gPictoChatScanTimer;
 extern s32 gPictoChatScanState;
-extern s32 gPictoChatDeinitPending;
-extern s32 gPictoChatScanEndPending;
+extern BOOL gPictoChatDeinitPending;
+extern BOOL gPictoChatScanEndPending;
 extern s32 gPictoChatWirelessState;
-extern s32 gPictoChatScanEnabled;
+extern BOOL gPictoChatScanEnabled;
 
 s32 PrintBlockP2pStatus(u8 line);
 void InitPictoChatScan(void);

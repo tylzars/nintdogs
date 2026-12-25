@@ -58,6 +58,6 @@ void UpdateHotelSelectSceneLeave(void) {
 
     console = gConsole;
     if (console->mFadeLevel == 0) {
-        console->mLeaveDone = 1;
+        console->mLeaveDone = TRUE;
     }
 }

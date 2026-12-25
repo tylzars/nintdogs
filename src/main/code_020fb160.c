@@ -15,18 +15,18 @@ void InitCountNumberPanel(struct CountNumberPanel *countNumber) {
     NNSG2dBinaryFileHeader *cellLayout;
     void *nceData;
     NNSG2dBinaryFileHeader *paletteData;
-    s32 isThree;
-    s32 isTwo;
+    BOOL isThree;
+    BOOL isTwo;
     s32 state;
-    s32 isOne;
-    s32 isZero;
+    BOOL isOne;
+    BOOL isZero;
 
     countNumber->mZeroFrames = 0;
     countNumber->mShownNumber = 0;
     cellLayout = FindConsoleFile(0, "/count_number.bncl");
     nceData = FindConsoleFile(0, "/count_number.nce.bncd");
     paletteData = FindConsoleFile(0, "/count_number.NCLR");
-    SetLayerRects(0, 0);
+    SetLayerRects(0, NULL);
     SetLayerCellLayout(0, cellLayout);
     SetLayerNceData(0, nceData);
     SetLayerPalette(0, paletteData);
@@ -39,7 +39,7 @@ void InitCountNumberPanel(struct CountNumberPanel *countNumber) {
     SetCellVisible(0, 0, isOne);
     isZero = (countNumber->mShownNumber == COUNT_NUMBER_ZERO);
     SetCellVisible(0, 3, isZero);
-    SetCellVisible(0, 4, 0);
+    SetCellVisible(0, 4, FALSE);
 }
 
 void NopAdvanceCountNumberPanel(void) {}
@@ -52,11 +52,11 @@ void AdvanceCountNumberPanelMain(struct CountNumberPanel *countNumber) {
     s32 roundedFrames;
     u16 secondsLeft;
     s32 zeroFrames;
-    s32 isThree;
-    s32 isTwo;
+    BOOL isThree;
+    BOOL isTwo;
     s32 state;
-    s32 isOne;
-    s32 isZero;
+    BOOL isOne;
+    BOOL isZero;
     s32 consoleMode;
 
     lastState = countNumber->mShownNumber;
@@ -103,7 +103,7 @@ void AdvanceCountNumberPanelMain(struct CountNumberPanel *countNumber) {
     SetCellVisible(0, 0, isOne);
     isZero = (countNumber->mShownNumber == COUNT_NUMBER_ZERO);
     SetCellVisible(0, 3, isZero);
-    SetCellVisible(0, 4, 0);
+    SetCellVisible(0, 4, FALSE);
     if (countNumber->mShownNumber != COUNT_NUMBER_END) {
         return;
     }
@@ -133,16 +133,16 @@ void AdvanceCountNumberPanelOpen(void) {
 void NopSetupCountNumberPanelClose(void) {}
 
 void AdvanceCountNumberPanelClose(struct CountNumberPanel *countState) {
-    s32 isThree;
-    s32 isTwo;
+    BOOL isThree;
+    BOOL isTwo;
     s32 state;
-    s32 isOne;
-    s32 isZero;
+    BOOL isOne;
+    BOOL isZero;
 
-    isThree = 1;
+    isThree = TRUE;
     gPanel->mCloseDone = isThree;
     if (countState->mShownNumber != COUNT_NUMBER_THREE) {
-        isThree = 0;
+        isThree = FALSE;
     }
     SetCellVisible(0, 2, isThree);
     isTwo = (countState->mShownNumber == COUNT_NUMBER_TWO);
@@ -152,5 +152,5 @@ void AdvanceCountNumberPanelClose(struct CountNumberPanel *countState) {
     SetCellVisible(0, 0, isOne);
     isZero = (countState->mShownNumber == COUNT_NUMBER_ZERO);
     SetCellVisible(0, 3, isZero);
-    SetCellVisible(0, 4, 0);
+    SetCellVisible(0, 4, FALSE);
 }

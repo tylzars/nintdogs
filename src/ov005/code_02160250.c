@@ -76,7 +76,7 @@ void UpdateBathEmitter22(struct ParticleEmitter *emitter) {
     MtxFx43 jointMtx;
 
     dog = GetDogObject(gBathEmitters->mDogIndex);
-    if (gBathEmitters->mFacesLeft != 0) {
+    if (gBathEmitters->mFacesLeft) {
         GetDogJointWorldMtx(dog, &jointMtx, 2);
     } else {
         GetDogJointWorldMtx(dog, &jointMtx, 6);
@@ -100,7 +100,7 @@ void UpdateBathEmitter23(struct ParticleEmitter *emitter) {
     MtxFx43 jointMtx;
 
     dog = GetDogObject(gBathEmitters->mDogIndex);
-    if (gBathEmitters->mFacesLeft != 0) {
+    if (gBathEmitters->mFacesLeft) {
         GetDogJointWorldMtx(dog, &jointMtx, 3);
     } else {
         GetDogJointWorldMtx(dog, &jointMtx, 7);
@@ -123,7 +123,7 @@ void UpdateBathEmitter24(struct ParticleEmitter *emitter) {
     MtxFx43 jointMtx;
 
     dog = GetDogObject(gBathEmitters->mDogIndex);
-    if (gBathEmitters->mFacesLeft != 0) {
+    if (gBathEmitters->mFacesLeft) {
         GetDogJointWorldMtx(dog, &jointMtx, 4);
     } else {
         GetDogJointWorldMtx(dog, &jointMtx, 8);
@@ -144,7 +144,7 @@ void UpdateBathEmitter25(struct ParticleEmitter *emitter) {
     Vec3 pos;
 
     dog = GetDogObject(gBathEmitters->mDogIndex);
-    if (gBathEmitters->mFacesLeft != 0) {
+    if (gBathEmitters->mFacesLeft) {
         GetBathEmitterPoint(dog, 4, &pos);
     } else {
         GetBathEmitterPoint(dog, 5, &pos);
@@ -166,7 +166,7 @@ void UpdateBathEmitter26(struct ParticleEmitter *emitter) {
     Vec3 pos;
 
     dog = GetDogObject(gBathEmitters->mDogIndex);
-    if (gBathEmitters->mFacesLeft != 0) {
+    if (gBathEmitters->mFacesLeft) {
         GetDogLeftFootPos(dog, &pos);
     } else {
         GetDogRightFootPos(dog, &pos);
@@ -242,7 +242,7 @@ void UpdateBathEmitter38(struct ParticleEmitter *emitter) {
     dog = GetDogObject(gBathEmitters->mDogIndex);
     bathEmitters = gBathEmitters;
     levelPtr = &bathEmitters->mEmitter38Level;
-    if (bathEmitters->mFacesLeft != 0) {
+    if (bathEmitters->mFacesLeft) {
         GetBathEmitterPoint(dog, 2, &pos);
     } else {
         GetBathEmitterPoint(dog, 3, &pos);

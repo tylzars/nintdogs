@@ -15,10 +15,10 @@
 s16 gPictoChatScanTimer;
 u16 gPictoChatScanChannel;
 u16 gPictoChatFoundTimer;
-s32 gPictoChatScanEnabled;
-s32 gPictoChatDeinitPending;
+BOOL gPictoChatScanEnabled;
+BOOL gPictoChatDeinitPending;
 s32 gPictoChatScanState;
-s32 gPictoChatScanEndPending;
+BOOL gPictoChatScanEndPending;
 s32 gPictoChatWirelessState;
 
 // Returns the next free text line after the block link status lines.
@@ -98,7 +98,7 @@ void ReceivePictoChatScanReply(WirelessMessage *reply) {
     if (FinishWirelessStartScan(reply) == 0) {
         return;
     }
-    if (gPictoChatScanEndPending != 0) {
+    if (gPictoChatScanEndPending) {
         StopWirelessScan(ReceivePictoChatScanEndReply, endScanBuf);
         return;
     }

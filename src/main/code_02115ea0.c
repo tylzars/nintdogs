@@ -16,8 +16,8 @@
 #include "main/code_02117310.h"
 #include "code_020a7924.h"
 
-static inline s32 IsRecordMessageReady(void) {
-    return gMessageWindow->mState != 0 && gMessageWindow->mIsMainScreen != 0;
+static inline BOOL IsRecordMessageReady(void) {
+    return gMessageWindow->mState != 0 && gMessageWindow->mIsMainScreen != FALSE;
 }
 
 static inline void SetRecordArmFromSound(struct ItemObject *item) {
@@ -47,8 +47,8 @@ static inline void PlayRecordArmNoise(struct ItemObject *item) {
     }
 }
 
-static inline s32 IsTouchOnRecordArm(struct ItemObject *item, s32 x, s32 y, s32 radiusSquared, s32 *centerX,
-                                     s32 *centerY) {
+static inline BOOL IsTouchOnRecordArm(struct ItemObject *item, s32 x, s32 y, s32 radiusSquared, s32 *centerX,
+                                      s32 *centerY) {
     struct RecordPlayer *player = item->mWork;
     s32 entry = player->mArmAngle >> 4 << 1;
     s32 sine = FX_SinCosTable_[entry];
@@ -65,7 +65,7 @@ static inline s32 IsTouchOnRecordArm(struct ItemObject *item, s32 x, s32 y, s32 
     return MUL_FIXED12_ROUNDED_S64(deltaX, deltaX) + MUL_FIXED12_ROUNDED_S64(deltaY, deltaY) < radiusSquared;
 }
 
-static inline s32 IsTouchOnRecordDisc(s32 x, s32 y, s32 *centerX, s32 *centerY) {
+static inline BOOL IsTouchOnRecordDisc(s32 x, s32 y, s32 *centerX, s32 *centerY) {
     s32 pivotX = (gRecordPivots.mDiscCenterX - gRecordBgOffsets.mDiscX) << 12;
     s32 pivotY = (gRecordPivots.mDiscCenterY - gRecordBgOffsets.mDiscY) << 12;
     s32 deltaX = pivotX - x;
@@ -80,7 +80,7 @@ static inline s32 IsTouchOnRecordDisc(s32 x, s32 y, s32 *centerX, s32 *centerY) 
     return FALSE;
 }
 
-static inline s32 IsTouchOnRecordSlider(struct ItemObject *item, s32 x, s32 y, s32 scale) {
+static inline BOOL IsTouchOnRecordSlider(struct ItemObject *item, s32 x, s32 y, s32 scale) {
     struct RecordPlayer *player = item->mWork;
     s32 halfWidth = player->mSpeedSliderWidth * scale >> 1;
     s32 halfHeight = player->mSpeedSliderHeight * scale >> 1;
@@ -120,9 +120,9 @@ void UpdateRecordPlayer(struct ItemObject *item) {
     }
     if (item->mStatus.mKind == 0x64) {
         if (gMessageWindow->mState == 2 && IsRecordMessageReady()) {
-            SetKeepTouchEnabled(1);
+            SetKeepTouchEnabled(TRUE);
         } else {
-            SetKeepTouchEnabled(0);
+            SetKeepTouchEnabled(FALSE);
         }
     }
     if (!control) {
@@ -138,12 +138,12 @@ void UpdateRecordPlayer(struct ItemObject *item) {
     if (player->mState != RECORD_STATE_DRAG_DISC) {
         if (player->mArmAngle > 0xb6) {
             player->mDiscAngle += player->mDiscAnglePerFrame;
-            if (player->mIsDiscSpinning == 0) {
+            if (!player->mIsDiscSpinning) {
                 PlayItemSound(&item->mSound, 0);
             }
             player->mIsDiscSpinning = TRUE;
         } else {
-            if (player->mIsDiscSpinning != 0) {
+            if (player->mIsDiscSpinning) {
                 PlayItemSound(&item->mSound, 1);
             }
             player->mIsDiscSpinning = FALSE;
@@ -170,23 +170,23 @@ void UpdateRecordPlayer(struct ItemObject *item) {
             player->mBlinkFrames++;
             if (player->mBlinkFrames > 0x1e) {
                 player->mBlinkFrames = 0;
-                if (player->mCells[3].mVisible != 0) {
-                    player->mCells[3].mVisible = 0;
-                    player->mCells[4].mVisible = 0;
-                    player->mCells[5].mVisible = 1;
-                    player->mCells[6].mVisible = 1;
+                if (player->mCells[3].mVisible) {
+                    player->mCells[3].mVisible = FALSE;
+                    player->mCells[4].mVisible = FALSE;
+                    player->mCells[5].mVisible = TRUE;
+                    player->mCells[6].mVisible = TRUE;
                 } else {
-                    player->mCells[3].mVisible = 1;
-                    player->mCells[4].mVisible = 1;
-                    player->mCells[5].mVisible = 0;
-                    player->mCells[6].mVisible = 0;
+                    player->mCells[3].mVisible = TRUE;
+                    player->mCells[4].mVisible = TRUE;
+                    player->mCells[5].mVisible = FALSE;
+                    player->mCells[6].mVisible = FALSE;
                 }
             }
         } else {
-            player->mCells[3].mVisible = 1;
-            player->mCells[4].mVisible = 1;
-            player->mCells[5].mVisible = 0;
-            player->mCells[6].mVisible = 0;
+            player->mCells[3].mVisible = TRUE;
+            player->mCells[4].mVisible = TRUE;
+            player->mCells[5].mVisible = FALSE;
+            player->mCells[6].mVisible = FALSE;
             player->mBlinkFrames = 0;
         }
     }
@@ -198,7 +198,7 @@ void UpdateRecordPlayer(struct ItemObject *item) {
                 player->mGrabArmTouchAngle = FX_Atan2Idx(y - centerY, x - centerX);
                 player->mPrevState = player->mState;
                 player->mState = RECORD_STATE_DRAG_ARM;
-                if (player->mUseSeqSound != 0) {
+                if (player->mUseSeqSound) {
                     PauseRecordSound(1);
                     player->mIsSoundPaused = TRUE;
                 } else {
@@ -211,7 +211,7 @@ void UpdateRecordPlayer(struct ItemObject *item) {
                 player->mDragAngle = 0;
                 player->mPrevState = player->mState;
                 player->mState = RECORD_STATE_DRAG_DISC;
-                if (player->mUseSeqSound != 0) {
+                if (player->mUseSeqSound) {
                     PauseRecordSound(1);
                     player->mIsSoundPaused = TRUE;
                 } else {
@@ -229,7 +229,7 @@ void UpdateRecordPlayer(struct ItemObject *item) {
             if (!(gFieldControl->mTouch.mFlags & 2)) {
                 return;
             }
-            if (player->mIsButtonLocked != 0) {
+            if (player->mIsButtonLocked) {
                 return;
             }
             if (player->mArmAngle != 0) {
@@ -245,24 +245,24 @@ void UpdateRecordPlayer(struct ItemObject *item) {
             }
             if (button == 0) {
                 player->mUseSeqSound = FALSE;
-                player->mCells[8].mVisible = 0;
-                player->mCells[9].mVisible = 1;
+                player->mCells[8].mVisible = FALSE;
+                player->mCells[9].mVisible = TRUE;
                 PlayItemSound(&item->mSound, 0xd);
             }
             if (button == 1) {
                 player->mUseSeqSound = TRUE;
-                player->mCells[8].mVisible = 1;
-                player->mCells[9].mVisible = 0;
+                player->mCells[8].mVisible = TRUE;
+                player->mCells[9].mVisible = FALSE;
                 PlayItemSound(&item->mSound, 0xc);
             }
             if (button != 2) {
                 return;
             }
-            OpenMessageWindow(2, 0xdac, 0, NULL, 0);
+            OpenMessageWindow(2, 0xdac, 0, NULL, FALSE);
             player->mState = RECORD_STATE_CONFIRM_ERASE;
-            player->mCells[8].mVisible = 1;
-            player->mCells[9].mVisible = 1;
-            player->mCells[10].mVisible = 0;
+            player->mCells[8].mVisible = TRUE;
+            player->mCells[9].mVisible = TRUE;
+            player->mCells[10].mVisible = FALSE;
             PlayItemSound(&item->mSound, 0xe);
             return;
         case RECORD_STATE_DRAG_ARM:
@@ -384,23 +384,23 @@ void UpdateRecordPlayer(struct ItemObject *item) {
             player->mState = RECORD_STATE_IDLE;
             return;
         case RECORD_STATE_CONFIRM_ERASE:
-            if (gMessageWindow->mIsClosed == 0) {
+            if (!gMessageWindow->mIsClosed) {
                 return;
             }
             if (gMessageWindow->mChoice == 0) {
                 EraseVoice();
             }
-            player->mCells[10].mVisible = 1;
-            if (player->mUseSeqSound != 0) {
-                player->mCells[8].mVisible = 1;
-                player->mCells[9].mVisible = 0;
+            player->mCells[10].mVisible = TRUE;
+            if (player->mUseSeqSound) {
+                player->mCells[8].mVisible = TRUE;
+                player->mCells[9].mVisible = FALSE;
             } else {
-                player->mCells[8].mVisible = 0;
-                player->mCells[9].mVisible = 1;
+                player->mCells[8].mVisible = FALSE;
+                player->mCells[9].mVisible = TRUE;
             }
             player->mPrevState = player->mState;
             player->mState = RECORD_STATE_IDLE;
-            OpenMessageWindow(2, 0xdac, 1, NULL, 1);
+            OpenMessageWindow(2, 0xdac, 1, NULL, TRUE);
             break;
     }
 }
