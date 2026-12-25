@@ -946,7 +946,7 @@ s32 LoadField(void *args) {
             EndWalkNpcMeet();
         }
         if (gWalkRun->mUnk_00 == 0 && gFieldSetup->mUnk_00 != 0xc) {
-            func_ov004_0215a174();
+            SetWalkDogAction81();
         }
     }
     CreateEffects(heap);

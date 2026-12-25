@@ -9314,7 +9314,7 @@ s32 PickDogConditionState(void *dog) {
 
 void PickDogConditionStateForMode(void *dog) {
     if (gFieldSetup->mUnk_00 == 9) {
-        func_ov004_0216a128(dog);
+        SetDogRandomRoadGait(dog);
         return;
     }
     PickDogSubPoseConditionState(dog, 0);
@@ -11272,7 +11272,7 @@ void ProcessDogEvent6(struct DogObject *dog) {
                             direction = GetFourWaySector(&toSource, &dog->mFrontAxis, &dog->mSideAxis);
                             if (data_02159e94->mUnk_94 > 0xc &&
                                 ((currentState = dog->mState) < 0x480 || currentState > 0x48b)) {
-                                func_ov004_0216a5a4(dog);
+                                SetDogRoadTargetAndSpeed(dog);
                                 dog->mState = 0x4b8;
                             } else {
                                 dog->mState = direction + 0x48f;

@@ -495,7 +495,7 @@ void UpdateWalkMapFieldState(struct Unk0203b934_108 *control) {
             if (TryFinishFieldEnter(control) == 0) {
                 return;
             }
-            func_ov004_0215a140();
+            SetWalkDogAction82();
             fieldControl = data_02159e94;
             fieldControl->mUnk_20 |= 1;
             inputControl = data_02159e94;

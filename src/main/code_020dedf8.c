@@ -298,14 +298,14 @@ void EnterNextFieldState(struct Unk0203b934_108 *control) {
             RejectWalkRoute();
             reg_GX_POWCNT |= 0x8000;
             OpenMessageWindow(7, 0x1f41, NULL, NULL, 1);
-            func_ov004_0215a10c();
+            SetWalkDogAction80();
             func_ov004_0216c78c();
             break;
         case 0x29:
             reg_GX_POWCNT &= ~0x8000;
             ResetMessageWindow();
             OpenMessageWindow(7, 0x1f42, NULL, NULL, 1);
-            func_ov004_0215a174();
+            SetWalkDogAction81();
             func_ov004_0216c680();
             break;
         case 0x2a:

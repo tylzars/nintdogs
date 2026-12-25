@@ -40,9 +40,9 @@ extern struct Unkov004_0216e3c0B *gWalkMap;
 
 s32 GetWalkStepGain(void);
 BOOL HasWalkedMinSteps(void);
-void func_ov004_0215a10c(void);
-void func_ov004_0215a140(void);
-void func_ov004_0215a174(void);
+void SetWalkDogAction80(void);
+void SetWalkDogAction82(void);
+void SetWalkDogAction81(void);
 void SetWalkEventReady(void);
 void SetWalkRoadItemReached(void);
 void ClearUntouchedRoadEffects(void);

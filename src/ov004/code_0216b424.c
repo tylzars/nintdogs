@@ -337,7 +337,7 @@ void func_ov004_0216b718(struct DogObject *a0) {
     a0->mLookMode = 5;
     SetDogWalkMotion(a0);
     func_02025ba0(a0);
-    func_ov004_0216a5a4(a0);
+    SetDogRoadTargetAndSpeed(a0);
 }
 
 void func_ov004_0216b6d4(struct DogObject *a0) {
@@ -346,7 +346,7 @@ void func_ov004_0216b6d4(struct DogObject *a0) {
     a0->mWinkKind = 2;
     func_020265c8(a0);
     func_02025ba0(a0);
-    func_ov004_0216a5a4(a0);
+    SetDogRoadTargetAndSpeed(a0);
 }
 
 void func_ov004_0216b698(struct DogObject *a0) {
@@ -354,7 +354,7 @@ void func_ov004_0216b698(struct DogObject *a0) {
     a0->mLookMode = 5;
     SetDogTrotMotion(a0);
     func_02025ba0(a0);
-    func_ov004_0216a5a4(a0);
+    SetDogRoadTargetAndSpeed(a0);
 }
 
 void func_ov004_0216b65c(struct DogObject *a0) {
@@ -362,7 +362,7 @@ void func_ov004_0216b65c(struct DogObject *a0) {
     a0->mLookMode = 5;
     SetDogRunAMotion(a0);
     func_02025ba0(a0);
-    func_ov004_0216a5a4(a0);
+    SetDogRoadTargetAndSpeed(a0);
 }
 
 void func_ov004_0216b620(struct DogObject *a0) {
@@ -370,7 +370,7 @@ void func_ov004_0216b620(struct DogObject *a0) {
     a0->mLookMode = 5;
     SetDogRunBMotion(a0);
     func_02025ba0(a0);
-    func_ov004_0216a5a4(a0);
+    SetDogRoadTargetAndSpeed(a0);
 }
 
 void func_ov004_0216b5e8(struct DogObject *a0) {

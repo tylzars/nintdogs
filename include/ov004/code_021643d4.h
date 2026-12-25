@@ -3,122 +3,122 @@
 #include "types.h"
 
 struct DogObject;
-struct Unkov004_02164850Z;
+struct DogEmitterOffsets;
 
-struct Unkov004_02164850Z {
-    /* 0 */ Vec3 mUnk_00[3];
+struct DogEmitterOffsets {
+    /* 0 */ Vec3 mOffsets[3];
 };
 
-void func_ov004_021643d4(struct DogObject *a0);
-void func_ov004_02164550(struct DogObject *a0);
-void func_ov004_02164560(struct DogObject *a0);
-void func_ov004_02164570(struct DogObject *a0);
-void func_ov004_02164580(struct DogObject *a0);
-void func_ov004_02164614(struct DogObject *a0);
-void func_ov004_02164734(struct DogObject *a0);
-void func_ov004_02164850(struct DogObject *a0, s32 a1);
-void func_ov004_02164ab0(struct DogObject *a0);
-void func_ov004_02164c84(struct DogObject *a0);
-void func_ov004_02164ccc(struct DogObject *a0);
-void func_ov004_02164d14(struct DogObject *a0);
-void func_ov004_02164d44(struct DogObject *a0);
-void func_ov004_02164ee0(struct DogObject *a0);
+void UpdateDogState1158(struct DogObject *dog);
+void UpdateDogState1157(struct DogObject *dog);
+void UpdateDogState1156(struct DogObject *dog);
+void UpdateDogState1155(struct DogObject *dog);
+void UpdateDogState1154(struct DogObject *dog);
+void UpdateDogState1153(struct DogObject *dog);
+void UpdateDogState1152(struct DogObject *dog);
+void UpdateDogState1155To1157(struct DogObject *dog, s32 placeIndex);
+void UpdateDogState1226(struct DogObject *dog);
+void UpdateDogState1225(struct DogObject *dog);
+void UpdateDogState1224(struct DogObject *dog);
+void UpdateDogState1223(struct DogObject *dog);
+void UpdateDogState1223To1225(struct DogObject *dog);
+void UpdateDogState1221(struct DogObject *dog);
 
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 
-extern u16 data_ov004_0216e2fc[5];
+extern u16 gRoadWaitOrSitOddsByDogKind[5];
 
-void func_ov004_02165004(struct DogObject *a0);
-void func_ov004_0216539c(struct DogObject *a0);
-void func_ov004_02165830(struct DogObject *a0);
-void func_ov004_02165840(struct DogObject *a0);
+void UpdateDogState1220(struct DogObject *dog);
+void UpdateDogState1219(struct DogObject *dog);
+void UpdateDogState1217(struct DogObject *dog);
+void UpdateDogState1216(struct DogObject *dog);
 
-void func_ov004_02165c3c(struct DogObject *a0);
-void func_ov004_02165d10(struct DogObject *a0, s32 a1);
-void func_ov004_02166090(struct DogObject *a0);
-void func_ov004_021663b0(struct DogObject *a0);
+void UpdateDogState1218(struct DogObject *dog);
+void UpdateDogState1217And1218(struct DogObject *dog, s32 walkFlags);
+void UpdateDogState1215(struct DogObject *dog);
+void UpdateDogState1214(struct DogObject *dog);
 
 struct ItemObject;
 
-void func_ov004_021666dc(struct DogObject *a0);
-s32 func_ov004_02166cac(void *a0, struct ItemObject *a1, s32 a2, s32 a3);
-void func_ov004_02166d78(struct DogObject *a0);
-void func_ov004_02166eb0(struct DogObject *a0);
-void func_ov004_02166fe8(struct DogObject *a0);
-void func_ov004_02167120(struct DogObject *a0);
-void func_ov004_02167258(struct DogObject *a0);
-void func_ov004_021672d8(struct DogObject *a0);
-void func_ov004_021672f8(struct DogObject *a0);
-void func_ov004_02167318(struct DogObject *a0);
-void func_ov004_02167338(struct DogObject *a0);
+void UpdateDogState1213(struct DogObject *dog);
+BOOL SetDogStateByItemDistance(void *dog, struct ItemObject *item, s32 distanceSquared, s32 itemRadius);
+void UpdateDogState1212(struct DogObject *dog);
+void UpdateDogState1211(struct DogObject *dog);
+void UpdateDogState1210(struct DogObject *dog);
+void UpdateDogState1209(struct DogObject *dog);
+void UpdateDogState1208(struct DogObject *dog);
+void UpdateDogState1207(struct DogObject *dog);
+void UpdateDogState1206(struct DogObject *dog);
+void UpdateDogState1205(struct DogObject *dog);
+void UpdateDogState1222(struct DogObject *dog);
 
-struct Unkov004_0216786cZ;
+struct ItemPosVec;
 
-struct Unkov004_0216786cZ {
-    /* 0 */ Vec3 mUnk_00;
+struct ItemPosVec {
+    /* 0 */ Vec3 mPos;
 };
 
-s32 func_ov004_02167384(struct DogObject *a0, s32 a1);
-void func_ov004_02167750(struct DogObject *a0);
-void func_ov004_0216777c(struct DogObject *a0);
-void func_ov004_021677a8(struct DogObject *a0);
-void func_ov004_021677c4(struct DogObject *a0);
-void func_ov004_021677e0(struct DogObject *a0);
-void func_ov004_021677fc(struct DogObject *a0);
-void func_ov004_02167818(struct DogObject *a0);
-void func_ov004_02167834(struct DogObject *a0);
-void func_ov004_02167850(struct DogObject *a0);
-void func_ov004_0216786c(struct DogObject *a0, s32 a1, s32 a2, s32 a3);
-void func_ov004_02167b10(struct DogObject *a0);
-void func_ov004_02167b24(struct DogObject *a0);
-void func_ov004_02167b38(struct DogObject *a0);
-void func_ov004_02167b4c(struct DogObject *a0);
-void func_ov004_02167b74(struct DogObject *a0);
+BOOL UpdateDogRoadWalk(struct DogObject *dog, s32 shouldCheckItem);
+void UpdateDogState1195(struct DogObject *dog);
+void UpdateDogState1194(struct DogObject *dog);
+void UpdateDogState1202(struct DogObject *dog);
+void UpdateDogState1201(struct DogObject *dog);
+void UpdateDogState1200(struct DogObject *dog);
+void UpdateDogState1199(struct DogObject *dog);
+void UpdateDogState1198(struct DogObject *dog);
+void UpdateDogState1197(struct DogObject *dog);
+void UpdateDogState1196(struct DogObject *dog);
+void UpdateDogRoadStopToState(struct DogObject *dog, s32 pose, s32 nextState, s32 leaveAtAnimEnd);
+void UpdateDogState1204(struct DogObject *dog);
+void UpdateDogState1203(struct DogObject *dog);
+void UpdateDogState1193(struct DogObject *dog);
+void UpdateDogState1192(struct DogObject *dog);
+void UpdateDogState1191(struct DogObject *dog);
 
-struct Unkov004_02168094Z;
-struct Unkov004_0216836cZ;
+struct CameraPosVec;
+struct MapToolEntryPosView;
 
-struct Unkov004_02168094Z {
-    /* 0 */ Vec3 mUnk_00;
+struct CameraPosVec {
+    /* 0 */ Vec3 mPos;
     /* c */ s32 pad_0c[1];
 };
 
-struct Unkov004_0216836cZ {
+struct MapToolEntryPosView {
     /* 0 */ s32 pad_00[2];
-    /* 8 */ Vec3 mUnk_08;
+    /* 8 */ Vec3 mPos;
 };
 
-s32 func_ov004_02167b88(struct DogObject *a0, s32 a1, s32 a2);
-void func_ov004_02168094(struct DogObject *a0);
-void func_ov004_021681b0(struct DogObject *a0);
-void func_ov004_02168284(struct DogObject *a0);
-void func_ov004_0216836c(struct DogObject *a0);
-void func_ov004_02168524(struct DogObject *a0);
+BOOL UpdateDogRoadStop(struct DogObject *dog, s32 pose, s32 leaveAtAnimEnd);
+void UpdateDogRoadLookAtCamera(struct DogObject *dog);
+void UpdateDogState1190(struct DogObject *dog);
+void UpdateDogState1189(struct DogObject *dog);
+void UpdateDogState1234(struct DogObject *dog);
+void UpdateDogState1233(struct DogObject *dog);
 
-void func_ov004_02168664(struct DogObject *a0);
-void func_ov004_02168924(struct DogObject *a0);
-void func_ov004_02168aec(struct DogObject *a0);
-void func_ov004_02168b80(struct DogObject *a0);
-void func_ov004_02168e64(struct DogObject *a0);
-s32 func_ov004_0216908c(struct DogObject *a0, void *a1);
+void UpdateDogState1232(struct DogObject *dog);
+void UpdateDogState1231(struct DogObject *dog);
+void UpdateDogState1230(struct DogObject *dog);
+void UpdateDogState1229(struct DogObject *dog);
+void UpdateDogState1228(struct DogObject *dog);
+BOOL UpdateDogState1228Motion(struct DogObject *dog, void *otherDog);
 
-void func_ov004_02169320(struct DogObject *a0);
-void func_ov004_021694a0(struct DogObject *a0);
-void func_ov004_021696c8(struct DogObject *a0, struct DogObject *a1);
-void func_ov004_02169804(struct DogObject *a0);
-void func_ov004_021698e0(struct DogObject *a0);
-void func_ov004_02169984(struct DogObject *a0);
-void func_ov004_02169a14(struct DogObject *a0);
-void func_ov004_02169a9c(struct DogObject *a0);
-void func_ov004_02169c24(struct DogObject *a0);
-void func_ov004_02169cb0(struct DogObject *a0);
-void func_ov004_02169e40(struct DogObject *a0);
+void SetDogState1228RandomMotion(struct DogObject *dog);
+void UpdateDogState1227(struct DogObject *dog);
+void UpdateDogWalkToDog(struct DogObject *dog, struct DogObject *otherDog);
+void UpdateDogState1187(struct DogObject *dog);
+void UpdateDogState1188(struct DogObject *dog);
+void UpdateDogState1186(struct DogObject *dog);
+void UpdateDogState1185(struct DogObject *dog);
+void UpdateDogState1184(struct DogObject *dog);
+void UpdateDogState1183(struct DogObject *dog);
+void UpdateDogState1181(struct DogObject *dog);
+void UpdateDogState1182(struct DogObject *dog);
 
-s32 func_ov004_02169ec8(struct DogObject *a0, struct DogObject *a1);
-s32 func_ov004_0216a128(struct DogObject *a0);
-s32 func_ov004_0216a2dc(struct DogObject *a0);
+BOOL TryReactToDogCollision(struct DogObject *dog, struct DogObject *otherDog);
+BOOL SetDogRandomRoadGait(struct DogObject *dog);
+BOOL SetDogRandomRoadWalkGait(struct DogObject *dog);
 
-extern u16 data_ov004_0216e2f0[5];
+extern u16 gRoadLookModeOddsByDogKind[5];
 
-void func_ov004_0216a5a4(struct DogObject *a0);
+void SetDogRoadTargetAndSpeed(struct DogObject *dog);

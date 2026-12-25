@@ -81,7 +81,7 @@ void UpdateDogState1161(struct DogObject *dog) {
     if (IsRoadLoaded() != 0) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
-    func_ov004_02168094(dog);
+    UpdateDogRoadLookAtCamera(dog);
     if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
@@ -99,7 +99,7 @@ void UpdateDogState1162(struct DogObject *dog) {
     if (IsRoadLoaded() != 0) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
-    func_ov004_02168094(dog);
+    UpdateDogRoadLookAtCamera(dog);
     if (dog->mStateFrames == 0x50 && IsRoadLoaded() != 0) {
         CreateRoadEffect(&dog->mUnk_348[1], GetDogScale(dog));
     }

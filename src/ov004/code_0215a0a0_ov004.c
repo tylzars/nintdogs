@@ -3141,15 +3141,15 @@ void SetWalkEventReady(void) {
     gWalkMap->mUnk_33cd = 1;
 }
 
-void func_ov004_0215a174(void) {
+void SetWalkDogAction81(void) {
     SetDogAction(GetDogObject(gWalkRun->mUnk_02), 0x51, 1);
 }
 
-void func_ov004_0215a140(void) {
+void SetWalkDogAction82(void) {
     SetDogAction(GetDogObject(gWalkRun->mUnk_02), 0x52, 1);
 }
 
-void func_ov004_0215a10c(void) {
+void SetWalkDogAction80(void) {
     SetDogAction(GetDogObject(gWalkRun->mUnk_02), 0x50, 1);
 }
 
