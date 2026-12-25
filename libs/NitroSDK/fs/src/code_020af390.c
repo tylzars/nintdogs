@@ -1,3 +1,4 @@
+#include "code_020a85bc.h"
 #include "code_020af390.h"
 #include "animation_lookup.h"
 #include "code_020033f8.h"
@@ -39,14 +40,15 @@ s32 CollideItemLongReach(struct ItemObject *item, s32 radius, void *halfExtents,
     s32 hitWall;
     Vec3 dogPush;
     Vec3 floorPush;
-    u8 rotation[48];
+    struct RestRotation rotation;
     Vec3 wallPush;
 
     touched = FALSE;
     FillVec3_inline(&dogPush, 0);
     pushPtr = &dogPush;
     state = item->mStatus.mState;
-    if (state != ITEM_STATE_HIDDEN && state != ITEM_STATE_AWAIT_TOUCH && state != ITEM_STATE_DRAG_GRAB && state != ITEM_STATE_PEN_GRAB) {
+    if (state != ITEM_STATE_HIDDEN && state != ITEM_STATE_AWAIT_TOUCH && state != ITEM_STATE_DRAG_GRAB &&
+        state != ITEM_STATE_PEN_GRAB) {
         catchRadius = radius * 3;
         for (i = 0; i < 3; i++) {
             dog = GetDogObject(i);
@@ -79,8 +81,8 @@ s32 CollideItemLongReach(struct ItemObject *item, s32 radius, void *halfExtents,
         floorPushPtr->y = 0;
         floorPushPtr->z = 0;
         if (onBoxFloor != NULL) {
-            if (ComputeItemFloorContact(item, halfExtents, faceWeights, floorPushPtr, rotation)) {
-                onBoxFloor(item, &floorPush, rotation);
+            if (ComputeItemFloorContact(item, halfExtents, faceWeights, floorPushPtr, &rotation)) {
+                onBoxFloor(item, &floorPush, &rotation);
             }
         } else if (PushAboveFloor_inline(item, radius, &floorPush)) {
             onFloor(item, &floorPush);
@@ -205,7 +207,7 @@ void SetRopeSegmentMtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx, s32 segment) 
     s32 rollAngle;
     s32 deltaX;
     u16 pitchAngle;
-    s32 temp;
+    s32 flat;
     u16 yawAngle;
     Vec3 direction;
     Vec3 startPos;
@@ -219,11 +221,11 @@ void SetRopeSegmentMtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx, s32 segment) 
     points = item->mWork;
     VEC_Subtract(&points[segment + 1], &points[segment], &direction);
     length = VEC_Mag(&direction);
-    temp = direction.z;
+    flat = direction.z;
     deltaX = direction.x;
-    temp = MUL_FIXED12_ROUNDED_S64(temp, temp) + MUL_FIXED12_ROUNDED_S64(deltaX, deltaX);
+    flat = MUL_FIXED12_ROUNDED_S64(flat, flat) + MUL_FIXED12_ROUNDED_S64(deltaX, deltaX);
     startPos = points[segment];
-    pitch = FX_Atan2(direction.y, FX_Sqrt(temp));
+    pitch = FX_Atan2(direction.y, FX_Sqrt(flat));
     pitchAngle = -(u16) (((s64) pitch * 0x28be60db9391LL + 0x80000000000LL) >> 44);
     yaw = FX_Atan2(direction.x, direction.z);
     yawAngle = ((s64) yaw * 0x28be60db9391LL + 0x80000000000LL) >> 44;
@@ -305,8 +307,9 @@ void InitRopeItem(struct ItemObject *item, s32 *heap) {
     item->mMoveLevelCallback = UpdateRopeMoveLevel;
     item->mGripThickness = 0x19a;
     item->mStatus.mReactionOverride = DOG_ITEM_REACTION_LIKE;
-    item->mWork = HeapAlloc(heap, 0x124);
+    item->mWork = HeapAlloc(heap, sizeof(struct RopeItemWork));
     points = item->mWork;
+// points[11] is the velocity of the same rope point
     for (point = 0; point < 0xb; points++) {
         points->x = 0;
         points->y = 0;

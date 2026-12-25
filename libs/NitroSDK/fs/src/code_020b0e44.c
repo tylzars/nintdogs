@@ -29,24 +29,7 @@ void BounceItemOffDog(struct ItemObject *item, Vec3 *push, s32 restitution) {
     s32 speedX;
 
     pushCopy = *push;
-    if (pushCopy.x > 0x333) {
-        pushCopy.x = 0x333;
-    }
-    if (pushCopy.y > 0x333) {
-        pushCopy.y = 0x333;
-    }
-    if (pushCopy.z > 0x333) {
-        pushCopy.z = 0x333;
-    }
-    if (pushCopy.x < -0x333) {
-        pushCopy.x = -0x333;
-    }
-    if (pushCopy.y < -0x333) {
-        pushCopy.y = -0x333;
-    }
-    if (pushCopy.z < -0x333) {
-        pushCopy.z = -0x333;
-    }
+    ClampVec3_inline(&pushCopy, 0x333);
     VEC_Add(&item->mMotion.mPos, &pushCopy, &item->mMotion.mPos);
     for (dogSlot = 0; dogSlot < 3; dogSlot++) {
         if (item->mContactFlags & (1 << (dogSlot + 3))) {
@@ -72,24 +55,7 @@ void BounceItemOffDog(struct ItemObject *item, Vec3 *push, s32 restitution) {
     }
     item->mMotion.mVelocity.x += push->x >> 3;
     item->mMotion.mVelocity.z += push->z >> 3;
-    if (item->mMotion.mVelocity.x > 0x99a) {
-        item->mMotion.mVelocity.x = 0x99a;
-    }
-    if (item->mMotion.mVelocity.y > 0x99a) {
-        item->mMotion.mVelocity.y = 0x99a;
-    }
-    if (item->mMotion.mVelocity.z > 0x99a) {
-        item->mMotion.mVelocity.z = 0x99a;
-    }
-    if (item->mMotion.mVelocity.x < -0x99a) {
-        item->mMotion.mVelocity.x = -0x99a;
-    }
-    if (item->mMotion.mVelocity.y < -0x99a) {
-        item->mMotion.mVelocity.y = -0x99a;
-    }
-    if (item->mMotion.mVelocity.z < -0x99a) {
-        item->mMotion.mVelocity.z = -0x99a;
-    }
+    ClampVec3_inline(&item->mMotion.mVelocity, 0x99a);
     if (item->mStatus.mState != ITEM_STATE_FREE) {
         return;
     }
@@ -122,24 +88,7 @@ void BounceItemOnFloor(struct ItemObject *item, Vec3 *push, s32 bounce, s32 side
     Vec3 clamped;
 
     clamped = *push;
-    if (clamped.x > 0x333) {
-        clamped.x = 0x333;
-    }
-    if (clamped.y > 0x333) {
-        clamped.y = 0x333;
-    }
-    if (clamped.z > 0x333) {
-        clamped.z = 0x333;
-    }
-    if (clamped.x < -0x333) {
-        clamped.x = -0x333;
-    }
-    if (clamped.y < -0x333) {
-        clamped.y = -0x333;
-    }
-    if (clamped.z < -0x333) {
-        clamped.z = -0x333;
-    }
+    ClampVec3_inline(&clamped, 0x333);
     pos = &item->mMotion.mPos;
     VEC_Add(pos, &clamped, pos);
     fallSpeed = item->mMotion.mVelocity.y;
@@ -236,24 +185,7 @@ void BounceAndSettleItem(struct ItemObject *item, Vec3 *push, struct RestRotatio
     Vec3 clamped;
 
     clamped = *push;
-    if (clamped.x > 0x333) {
-        clamped.x = 0x333;
-    }
-    if (clamped.y > 0x333) {
-        clamped.y = 0x333;
-    }
-    if (clamped.z > 0x333) {
-        clamped.z = 0x333;
-    }
-    if (clamped.x < -0x333) {
-        clamped.x = -0x333;
-    }
-    if (clamped.y < -0x333) {
-        clamped.y = -0x333;
-    }
-    if (clamped.z < -0x333) {
-        clamped.z = -0x333;
-    }
+    ClampVec3_inline(&clamped, 0x333);
     pos = &item->mMotion.mPos;
     VEC_Add(pos, &clamped, pos);
     if (item->mMotion.mVelocity.y >= 0) {

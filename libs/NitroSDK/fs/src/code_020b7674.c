@@ -16,24 +16,27 @@ void InterpolateHermiteVec3(Vec3 *point0, Vec3 *point1, Vec3 *point2, Vec3 *poin
     s32 startX;
     s32 startY;
     s32 startZ;
-    s32 endX2;
-    s32 startX2;
-    s32 endY2;
-    s32 startY2;
-    s32 endZ2;
-    s32 startZ2;
+    s32 flatEndX;
+    s32 flatStartX;
+    s32 flatEndY;
+    s32 flatStartY;
+    s32 flatEndZ;
+    s32 flatStartZ;
 
     if (time1 == time0) {
         if (time2 == time3) {
-            endX2 = point2->x;
-            startX2 = point1->x;
-            result->x = InterpolateHermite(startX2, startX2, endX2, endX2, time1, time1, time2, time2, time);
-            endY2 = point2->y;
-            startY2 = point1->y;
-            result->y = InterpolateHermite(startY2, startY2, endY2, endY2, time1, time1, time2, time2, time);
-            endZ2 = point2->z;
-            startZ2 = point1->z;
-            result->z = InterpolateHermite(startZ2, startZ2, endZ2, endZ2, time1, time1, time2, time2, time);
+            flatEndX = point2->x;
+            flatStartX = point1->x;
+            result->x =
+                InterpolateHermite(flatStartX, flatStartX, flatEndX, flatEndX, time1, time1, time2, time2, time);
+            flatEndY = point2->y;
+            flatStartY = point1->y;
+            result->y =
+                InterpolateHermite(flatStartY, flatStartY, flatEndY, flatEndY, time1, time1, time2, time2, time);
+            flatEndZ = point2->z;
+            flatStartZ = point1->z;
+            result->z =
+                InterpolateHermite(flatStartZ, flatStartZ, flatEndZ, flatEndZ, time1, time1, time2, time2, time);
             return;
         }
         startX = point1->x;
@@ -58,6 +61,7 @@ void InterpolateHermiteVec3(Vec3 *point0, Vec3 *point1, Vec3 *point2, Vec3 *poin
     result->z = InterpolateHermite(point0->z, point1->z, point2->z, point3->z, time0, time1, time2, time3, time);
 }
 
+// Uniform cubic B-spline through four control values, all fixed-point.
 s32 InterpolateBSpline(s32 point0, s32 point1, s32 point2, s32 point3, s32 ratio) {
     s32 square;
     s32 cube;
@@ -110,6 +114,7 @@ void InterpolateBSplineVec3(Vec3 *point0, Vec3 *point1, Vec3 *point2, Vec3 *poin
                  (MUL_FIXED12_ROUNDED_S64(weight0, point0->z) + MUL_FIXED12_ROUNDED_S64(weight1, point1->z)));
 }
 
+// Catmull-Rom spline from point1 (ratio 0) to point2 (ratio 1).
 s32 InterpolateCatmullRom(s32 point0, s32 point1, s32 point2, s32 point3, s32 ratio) {
     s32 square;
     s32 cube;
@@ -171,21 +176,19 @@ void InterpolateCatmullRomVec3(Vec3 *point0, Vec3 *point1, Vec3 *point2, Vec3 *p
 }
 
 void ComputeOrbitPos(Vec3 *view, Vec3 *target, s32 distance, s32 pitch, u16 yaw) {
-    const s16 *table;
     s32 pitchCos;
     s32 planar;
     s32 yawSin;
     s32 pitchSin;
     s32 yawCos;
 
-    table = FX_SinCosTable_;
-    pitchCos = table[(pitch >> 4 << 1) + 1];
+    pitchCos = COS_OF_ANGLE(pitch);
     planar = MUL_FIXED12_ROUNDED(distance, pitchCos);
-    yawSin = table[yaw >> 4 << 1];
+    yawSin = SIN_OF_ANGLE(yaw);
     view->x = target->x + MUL_FIXED12_ROUNDED(planar, yawSin);
-    pitchSin = table[pitch >> 4 << 1];
+    pitchSin = SIN_OF_ANGLE(pitch);
     view->y = target->y + MUL_FIXED12_ROUNDED(distance, pitchSin);
-    yawCos = table[(yaw >> 4 << 1) + 1];
+    yawCos = COS_OF_ANGLE(yaw);
     view->z = target->z + MUL_FIXED12_ROUNDED(planar, yawCos);
 }
 

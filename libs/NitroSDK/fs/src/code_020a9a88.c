@@ -10,15 +10,15 @@
 void UpdateCaughtStringToy(struct ItemObject *item) {
     struct PointChain *chain;
     void *dog;
-    u8 gripPos[16];
+    Vec3 gripPos;
 
     chain = item->mWork;
     dog = GetDogObject(item->mStatus.mHolderIndex);
-    GetHolderGripPos(item, gripPos);
+    GetHolderGripPos(item, &gripPos);
     if (!chain->mEndsSwapped) {
-        UpdateStringToyPoints(item, NULL, gripPos);
+        UpdateStringToyPoints(item, NULL, &gripPos);
     } else {
-        UpdateStringToyPoints(item, gripPos, NULL);
+        UpdateStringToyPoints(item, &gripPos, NULL);
     }
     CollideStringToyWithDogs(item);
     ComputeStringToyRotations(item);
@@ -38,7 +38,7 @@ void UpdateStringToyDogHeld(struct ItemObject *item) {
     struct PointChain *testChain;
     void *control;
     BOOL isTouched;
-    u8 gripPos[12];
+    Vec3 gripPos;
     Vec3 point1;
     Vec3 point2;
 
@@ -46,12 +46,12 @@ void UpdateStringToyDogHeld(struct ItemObject *item) {
     GetFieldControl(item->mStatus.mControlIndex);
     dog = GetDogObject(item->mStatus.mHolderIndex);
     if (dog != NULL) {
-        GetItemGripPos(item, dog, gripPos);
+        GetItemGripPos(item, dog, &gripPos);
     }
     if (!chain->mEndsSwapped) {
-        UpdateStringToyPoints(item, NULL, gripPos);
+        UpdateStringToyPoints(item, NULL, &gripPos);
     } else {
-        UpdateStringToyPoints(item, gripPos, NULL);
+        UpdateStringToyPoints(item, &gripPos, NULL);
     }
     CollideStringToyWithDogs(item);
     ComputeStringToyRotations(item);
@@ -74,37 +74,37 @@ s32 UpdateStringToyPulled(struct ItemObject *item) {
     struct PointChain *chain;
     void *control;
     void *dog;
-    u8 touchPos[12];
-    u8 gripPos[12];
+    Vec3 touchPos;
+    Vec3 gripPos;
     Vec3 aheadPos;
 
     chain = item->mWork;
     control = GetFieldControl(item->mStatus.mControlIndex);
     dog = GetDogObject(item->mStatus.mHolderIndex);
     GetPosAheadOfCamera(item, &aheadPos, 0x8000);
-    GetTouchPointFacingCamera(control, touchPos, &aheadPos);
-    GetItemGripPos(item, dog, gripPos);
+    GetTouchPointFacingCamera(control, &touchPos, &aheadPos);
+    GetItemGripPos(item, dog, &gripPos);
     if (!chain->mEndsSwapped) {
-        UpdateStringToyPoints(item, touchPos, gripPos);
+        UpdateStringToyPoints(item, &touchPos, &gripPos);
     } else {
-        UpdateStringToyPoints(item, gripPos, touchPos);
+        UpdateStringToyPoints(item, &gripPos, &touchPos);
     }
     ComputeStringToyRotations(item);
     if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) == 0 || gItemManager->mFreeItemsRequested) {
-        return 1;
+        return STRING_PULL_RELEASED;
     }
     if (GetDogTugsToyBit(dog) == DOG_GRIP_NONE && GetDogBlocksItemDragBit(dog) == DOG_GRIP_NONE) {
-        return 2;
+        return STRING_PULL_SLIPPED;
     }
-    return 0;
+    return STRING_PULL_HELD;
 }
 
 void UpdateStringToyShared(struct ItemObject *item) {
     struct PointChain *chain;
     void *dog;
     void *otherDog;
-    u8 otherGripPos[12];
-    u8 gripPos[16];
+    Vec3 otherGripPos;
+    Vec3 gripPos;
 
     chain = item->mWork;
     GetFieldControl(item->mStatus.mControlIndex);
@@ -116,12 +116,12 @@ void UpdateStringToyShared(struct ItemObject *item) {
     if (otherDog == NULL) {
         return;
     }
-    GetItemGripPos(item, otherDog, otherGripPos);
-    GetItemGripPos(item, dog, gripPos);
+    GetItemGripPos(item, otherDog, &otherGripPos);
+    GetItemGripPos(item, dog, &gripPos);
     if (!chain->mEndsSwapped) {
-        UpdateStringToyPoints(item, otherGripPos, gripPos);
+        UpdateStringToyPoints(item, &otherGripPos, &gripPos);
     } else {
-        UpdateStringToyPoints(item, gripPos, otherGripPos);
+        UpdateStringToyPoints(item, &gripPos, &otherGripPos);
     }
     ComputeStringToyRotations(item);
     if (GetDogKeepsSharedGripBit(dog) != DOG_GRIP_NONE) {
@@ -160,9 +160,9 @@ void UpdateStringToyItem(struct ItemObject *item) {
     BOOL isTouched;
     s32 dragGrabResult;
     s32 holdGrabResult;
-    u8 aheadPos[12];
+    Vec3 aheadPos;
     Vec3 point1;
-    u8 point2[16];
+    Vec3 point2;
 
     state = item->mStatus.mState;
     switch (state) {
@@ -174,11 +174,11 @@ void UpdateStringToyItem(struct ItemObject *item) {
         case ITEM_STATE_AWAIT_TOUCH:
             GetFieldControl(item->mStatus.mControlIndex);
             chain = item->mWork;
-            GetPosAheadOfCamera(item, aheadPos, 0x8000);
+            GetPosAheadOfCamera(item, &aheadPos, 0x8000);
             if (!chain->mEndsSwapped) {
-                UpdateStringToyPoints(item, aheadPos, NULL);
+                UpdateStringToyPoints(item, &aheadPos, NULL);
             } else {
-                UpdateStringToyPoints(item, NULL, aheadPos);
+                UpdateStringToyPoints(item, NULL, &aheadPos);
             }
             ComputeStringToyRotations(item);
             if (gItemManager->mFreeItemsRequested) {
@@ -188,9 +188,9 @@ void UpdateStringToyItem(struct ItemObject *item) {
             testChain = item->mWork;
             control = GetFieldControl(item->mStatus.mControlIndex);
             GetChainPointPos(testChain, 1, &point1);
-            GetChainPointPos(testChain, 2, point2);
+            GetChainPointPos(testChain, 2, &point2);
             isTouched =
-                IsTouchPressedNear(control, &point1, 0xe66) ? TRUE : IsTouchPressedNear(control, point2, 0xe66) != 0;
+                IsTouchPressedNear(control, &point1, 0xe66) ? TRUE : IsTouchPressedNear(control, &point2, 0xe66) != 0;
             if (!isTouched) {
                 return;
             }
@@ -210,16 +210,16 @@ void UpdateStringToyItem(struct ItemObject *item) {
             GetFieldControl(item->mStatus.mControlIndex);
             GetDogObject(item->mStatus.mHolderIndex);
             dragGrabResult = UpdateStringToyPulled(item);
-            if (dragGrabResult == 0) {
+            if (dragGrabResult == STRING_PULL_HELD) {
                 return;
             }
             switch (dragGrabResult) {
                 default:
                     return;
-                case 1:
+                case STRING_PULL_RELEASED:
                     RequestItemDogCatch(item, item->mStatus.mHolderIndex);
                     return;
-                case 2:
+                case STRING_PULL_SLIPPED:
                     RequestItemDrag(item);
                     PlayItemSound(&item->mSound, 6);
                     return;
@@ -232,16 +232,16 @@ void UpdateStringToyItem(struct ItemObject *item) {
             GetFieldControl(item->mStatus.mControlIndex);
             GetDogObject(item->mStatus.mHolderIndex);
             holdGrabResult = UpdateStringToyPulled(item);
-            if (holdGrabResult == 0) {
+            if (holdGrabResult == STRING_PULL_HELD) {
                 return;
             }
             switch (holdGrabResult) {
                 default:
                     return;
-                case 1:
+                case STRING_PULL_RELEASED:
                     RequestItemDogHold(item);
                     return;
-                case 2:
+                case STRING_PULL_SLIPPED:
                     RequestItemDrag(item);
                     PlayItemSound(&item->mSound, 6);
                     return;

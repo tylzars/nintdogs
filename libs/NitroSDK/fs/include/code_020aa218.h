@@ -138,7 +138,7 @@ void CatchOrFreeDiscOnDogTouch(struct ItemObject *item, s32 dogIndex);
 s32 UpdateDiscDrag(struct ItemObject *item);
 void CollideDisc(struct ItemObject *item);
 void UpdateDiscState(struct ItemObject *item);
-s32 SkipFrisbeeDebugRows(s32 item, s32 number);
+s32 SkipFrisbeeDebugRows(s32 item, s32 row);
 void LoadBowlModels(struct ModelLoader *loader);
 void CreateBowlItem(struct ModelLoader *loader);
 void RegisterBowlItemCallbacks(s32 kind);
@@ -151,7 +151,7 @@ void PlaceBowlOnFloor(struct ItemObject *item);
 void EnterBowlState(struct ItemObject *item);
 void BounceBowlOffDog(struct ItemObject *item, Vec3 *push);
 void BounceBowlOffWall(void *item, Vec3 *push);
-BOOL ComputeBowlEdgePush(s32 *pos, Vec3 *push);
+BOOL ComputeBowlEdgePush(Vec3 *pos, Vec3 *push);
 s32 MultiplyBowlValue(s32 first, s32 second);
 void UpdatePlacedBowl(struct ItemObject *item);
 void UpdateBowlState(struct ItemObject *item);
@@ -164,7 +164,7 @@ void SetStringToySegment2Mtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx);
 void InitStringToyItem(struct ItemObject *item, NNSFndHeapHandle heap);
 void NopRemoveStringItem(struct ItemObject *item);
 void EnterStringToyState(struct ItemObject *item);
-void UpdateStringToyPoints(struct ItemObject *item, u8 *startPin, u8 *endPin);
+void UpdateStringToyPoints(struct ItemObject *item, Vec3 *startPin, Vec3 *endPin);
 void CollideStringToyWithDogs(struct ItemObject *item);
 void ComputeStringToyRotations(struct ItemObject *item);
 void UpdateStringToyDrag(struct ItemObject *item);
@@ -173,5 +173,7 @@ static inline BOOL IsItemUnavailable_inline(struct ItemObject *item) {
     s32 state;
 
     state = item->mStatus.mState;
-    return state == ITEM_STATE_HIDDEN || state == ITEM_STATE_AWAIT_TOUCH ? TRUE : item->mStatus.mKind == ITEM_KIND_FOOD_A && GetBowlServings(item) == 0;
+    return state == ITEM_STATE_HIDDEN || state == ITEM_STATE_AWAIT_TOUCH
+               ? TRUE
+               : item->mStatus.mKind == ITEM_KIND_FOOD_A && GetBowlServings(item) == 0;
 }

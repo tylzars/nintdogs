@@ -1,3 +1,4 @@
+#include "code_020a85bc.h"
 #include "code_020aff08.h"
 #include "main/code_020208f4.h"
 #include "code_020b1bec.h"
@@ -18,14 +19,15 @@ s32 CollideItem(struct ItemObject *item, s32 radius, void *halfExtents, void *fa
     s32 hitWall;
     Vec3 dogPush;
     Vec3 floorPush;
-    u8 rotation[48];
+    struct RestRotation rotation;
     Vec3 wallPush;
 
     touched = FALSE;
     FillVec3_inline(&dogPush, 0);
     pushPtr = &dogPush;
     state = item->mStatus.mState;
-    if (state != ITEM_STATE_HIDDEN && state != ITEM_STATE_AWAIT_TOUCH && state != ITEM_STATE_DRAG_GRAB && state != ITEM_STATE_PEN_GRAB) {
+    if (state != ITEM_STATE_HIDDEN && state != ITEM_STATE_AWAIT_TOUCH && state != ITEM_STATE_DRAG_GRAB &&
+        state != ITEM_STATE_PEN_GRAB) {
         for (i = 0; i < 3; i++) {
             dog = GetDogObject(i);
             holderIndex = item->mStatus.mHolderIndex;
@@ -57,8 +59,8 @@ s32 CollideItem(struct ItemObject *item, s32 radius, void *halfExtents, void *fa
         floorPushPtr->y = 0;
         floorPushPtr->z = 0;
         if (onBoxFloor != NULL) {
-            if (ComputeItemFloorContact(item, halfExtents, faceWeights, floorPushPtr, rotation)) {
-                onBoxFloor(item, &floorPush, rotation);
+            if (ComputeItemFloorContact(item, halfExtents, faceWeights, floorPushPtr, &rotation)) {
+                onBoxFloor(item, &floorPush, &rotation);
             }
         } else if (PushAboveFloor_inline(item, radius, &floorPush)) {
             onFloor(item, &floorPush);

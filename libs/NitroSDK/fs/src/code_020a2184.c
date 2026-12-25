@@ -5,11 +5,11 @@
 
 void UpdateHotelSelectSceneEnter(struct HotelSelectScene *scene) {
     s32 i;
-    s32 allArrived;
+    BOOL allArrived;
     s32 x;
     s32 rowX;
 
-    allArrived = 1;
+    allArrived = TRUE;
     if (!IsCircleWipeDone()) {
         return;
     }
@@ -43,7 +43,7 @@ void UpdateHotelSelectSceneEnter(struct HotelSelectScene *scene) {
         }
         allArrived &= scene->mRowSlides[i].mIsDone;
     }
-    if (allArrived == 0) {
+    if (!allArrived) {
         return;
     }
     FinishConsoleSceneEnter();

@@ -21,8 +21,8 @@ s32 GetUpStateDogIndex(void);
 BOOL DoesAnyDogHaveSetupBit2(void);
 void HoldItemAheadOfCamera(struct ItemObject *item);
 void HoldItemAheadAtDistance(struct ItemObject *item, s32 distance);
-void DragOrThrowItem(void *item, s32 swipeXScale, s32 swipeYScale, s32 aheadScale, s32 viewScale, s32 maxSpeedY,
-                     s32 soundIndex);
+void DragOrThrowItem(struct ItemObject *item, s32 swipeXScale, s32 swipeYScale, s32 aheadScale, s32 viewScale,
+                     s32 maxSpeedY, s32 soundIndex);
 void DragOrThrowItemAtDistance(struct ItemObject *item, s32 swipeXScale, s32 swipeYScale, s32 aheadScale, s32 viewScale,
                                s32 maxSpeedY, s32 soundIndex, s32 distance);
 void UpdateCaughtItem(struct ItemObject *item, void (*step)(struct ItemObject *),

@@ -113,25 +113,25 @@ BOOL DoSpheresOverlap(Vec3 *center, s32 radius, Vec3 *sphere, s32 otherRadius) {
     return FALSE;
 }
 
-BOOL PushOutOfDogBody(void *dog, void *point, s32 radius, void *push) {
+BOOL PushOutOfDogBody(void *dog, Vec3 *point, s32 radius, Vec3 *push) {
     Vec3 center;
-    Vec3 bodyPosB;
-    Vec3 bodyPosA;
-    s32 size;
-    s32 size2;
+    Vec3 chestPos;
+    Vec3 waistPos;
+    s32 scale;
+    s32 scaleAgain;
 
-    GetDogWaistPos(dog, &bodyPosA);
-    GetDogChestPos(dog, &bodyPosB);
-    VEC_Add(&bodyPosA, &bodyPosB, &center);
+    GetDogWaistPos(dog, &waistPos);
+    GetDogChestPos(dog, &chestPos);
+    VEC_Add(&waistPos, &chestPos, &center);
     center.x >>= 1;
     center.y >>= 1;
     center.z >>= 1;
-    size = GetDogScale(dog);
-    size2 = GetDogScale(dog);
-    return PushOutOfSphere_inline(&center, point, radius + ((size << 1) + (size2 >> 2)), push);
+    scale = GetDogScale(dog);
+    scaleAgain = GetDogScale(dog);
+    return PushOutOfSphere_inline(&center, point, radius + ((scale << 1) + (scaleAgain >> 2)), push);
 }
 
-BOOL PushOutOfDogFront(void *dog, void *point, s32 radius, void *push) {
+BOOL PushOutOfDogFront(void *dog, Vec3 *point, s32 radius, Vec3 *push) {
     Vec3 center;
 
     GetDogMouthPos(dog, &center);

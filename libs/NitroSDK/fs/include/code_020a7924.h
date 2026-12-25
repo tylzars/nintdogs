@@ -101,6 +101,30 @@ struct ItemObject {
     /* 214 */ void *mWork;
 };
 
+// The colour in gEmissionColor, packed to 15 bits.
+#define EMISSION_COLOR15 ((u16) (gEmissionColor.mRed | (gEmissionColor.mGreen << 5) | (gEmissionColor.mBlue << 0xa)))
+
+static inline void ClampVec3_inline(Vec3 *vec, s32 limit) {
+    if (vec->x > limit) {
+        vec->x = limit;
+    }
+    if (vec->y > limit) {
+        vec->y = limit;
+    }
+    if (vec->z > limit) {
+        vec->z = limit;
+    }
+    if (vec->x < -limit) {
+        vec->x = -limit;
+    }
+    if (vec->y < -limit) {
+        vec->y = -limit;
+    }
+    if (vec->z < -limit) {
+        vec->z = -limit;
+    }
+}
+
 void NopItem();
 void InitItem(struct ItemObject *item, s32 kind);
 

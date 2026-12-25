@@ -186,32 +186,19 @@ void AddItemsToView3d(struct DogObject *view) {
 }
 
 void AddItemToManager(struct ItemObject *item) {
-    struct ItemManager *manager;
-    struct ItemManager *countManager;
-
     item->mItemIndex = gItemManager->mItemCount;
-    manager = gItemManager;
-    manager->mItems[manager->mItemCount] = item;
-    countManager = gItemManager;
-    countManager->mItemCount++;
+    gItemManager->mItems[gItemManager->mItemCount] = item;
+    gItemManager->mItemCount++;
 }
 
 struct ItemObject *FindDogHeldItem(s32 dogIndex) {
     s16 i;
     struct ItemObject *item;
-    s32 state;
-    BOOL isSkipped;
 
     for (i = 0; i < 7; i++) {
-        if (i < 0 || gItemManager->mItemCount <= i) {
-            item = NULL;
-        } else {
-            item = gItemManager->mItems[i];
-        }
+        item = GetItemOrNullShort_inline(i);
         if (item != NULL) {
-            state = item->mStatus.mState;
-            isSkipped = state == ITEM_STATE_HIDDEN || state == ITEM_STATE_AWAIT_TOUCH ? TRUE : item->mStatus.mKind == ITEM_KIND_FOOD_A && GetBowlServings(item) == 0;
-            if (!isSkipped) {
+            if (!IsItemUnavailable_inline(item)) {
                 if (dogIndex == item->mStatus.mHolderIndex) {
                     return item;
                 }
@@ -252,11 +239,7 @@ BOOL IsAnyItemInUse(void) {
     struct ItemObject *item;
 
     for (i = 0; i < 7; i++) {
-        if (i < 0 || gItemManager->mItemCount <= i) {
-            item = NULL;
-        } else {
-            item = gItemManager->mItems[i];
-        }
+        item = GetItemOrNullShort_inline(i);
         if (item != NULL && !IsItemUnused(item)) {
             return TRUE;
         }
@@ -272,7 +255,8 @@ BOOL IsAnyItemAwaitOrDrag(void) {
     manager = gItemManager;
     for (i = 0; i < 7; i++) {
         item = i < 0 || manager->mItemCount <= i ? NULL : manager->mItems[i];
-        if (item != NULL && (u16) (s16) (item->mStatus.mState - 2) <= 1) {
+        if (item != NULL &&
+            (item->mStatus.mState == ITEM_STATE_AWAIT_TOUCH || item->mStatus.mState == ITEM_STATE_DRAG)) {
             return TRUE;
         }
     }
@@ -312,56 +296,37 @@ void UpdateItemLoader(void) {
     UpdateModelLoader(gItemManager->mLoader);
 }
 
-s32 RunItemDisplayCallbacks(void) {
-    s32 i;
-    s32 next;
+void RunItemDisplayCallbacks(void) {
+    s16 i;
     struct ItemObject *item;
     void (*display)(struct ItemObject *);
 
-    for (i = 0; i < 7; i = next >> 0x10) {
-        if (i < 0 || gItemManager->mItemCount <= i) {
-            item = NULL;
-        } else {
-            item = gItemManager->mItems[i];
-        }
+    for (i = 0; i < 7; i++) {
+        item = GetItemOrNullShort_inline(i);
         if (item != NULL && (display = item->mDisplayCallback) != NULL) {
             display(item);
         }
-        next = i + 1 << 0x10;
     }
-    return next;
-}
-
-static inline u16 GetItemObjectCount_inline(s32 kind) {
-    switch (kind) {
-        case 0x45:
-            return 7;
-    }
-    return 1;
 }
 
 // Queues the models of one item kind; fails unless the load state is idle.
 BOOL StartItemLoad(s32 unused, s32 kind) {
     struct ItemManager *manager;
-    struct ItemManager *kindManager;
     s32 newKind;
-    struct ItemManager *callbackManager;
     void (*queueModels)(struct ModelLoader *);
     s16 loadKind;
     u16 objectCount;
-    s32 shadowlessIndex;
     u16 modelIndex;
     BOOL hasShadow;
     struct ModelLoader *loader;
-    struct ModelLoader *plainLoader;
 
     manager = gItemManager;
     if (manager->mLoadStatus != ITEM_LOAD_IDLE) {
         return FALSE;
     }
     manager->mLoadKind = kind;
-    kindManager = gItemManager;
-    newKind = kindManager->mLoadKind;
+    manager = gItemManager;
+    newKind = manager->mLoadKind;
     switch (newKind) {
         case 0x35:
         case 0x36:
@@ -374,48 +339,19 @@ BOOL StartItemLoad(s32 unused, s32 kind) {
             RegisterBubbleItemCallbacks();
             break;
         default:
-            kindManager->mLoadModelsCallback = NULL;
+            manager->mLoadModelsCallback = NULL;
             gItemManager->mInitItemsCallback = NULL;
             break;
     }
-    callbackManager = gItemManager;
-    queueModels = callbackManager->mLoadModelsCallback;
+    manager = gItemManager;
+    queueModels = manager->mLoadModelsCallback;
     if (queueModels != NULL) {
-        queueModels(callbackManager->mLoader);
+        queueModels(manager->mLoader);
     } else {
-        loadKind = callbackManager->mLoadKind;
+        loadKind = manager->mLoadKind;
         objectCount = GetItemObjectCount_inline(loadKind);
-        shadowlessIndex = loadKind - 0x4f;
         modelIndex = FindItem(0, loadKind)->mObjectModelId;
-        switch (shadowlessIndex) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-            case 8:
-            case 9:
-            case 0xa:
-            case 0xb:
-            case 0xc:
-            case 0xd:
-            case 0xe:
-            case 0xf:
-            case 0x10:
-            case 0x11:
-            case 0x12:
-            case 0x13:
-            case 0x14:
-            case 0x15:
-                hasShadow = FALSE;
-                break;
-            default:
-                hasShadow = TRUE;
-                break;
-        }
+        hasShadow = HasItemShadow_inline(loadKind);
         if (hasShadow) {
             loader = gItemManager->mLoader;
             ResetModelRequests(loader);
@@ -423,10 +359,10 @@ BOOL StartItemLoad(s32 unused, s32 kind) {
             AddItemModelRequest(loader, ITEM_MODEL_SHADOW, objectCount, 0x88);
             StartModelLoad(loader);
         } else {
-            plainLoader = gItemManager->mLoader;
-            ResetModelRequests(plainLoader);
-            AddItemModelRequest(plainLoader, modelIndex, objectCount, 0x218);
-            StartModelLoad(plainLoader);
+            loader = gItemManager->mLoader;
+            ResetModelRequests(loader);
+            AddItemModelRequest(loader, modelIndex, objectCount, 0x218);
+            StartModelLoad(loader);
         }
     }
     gItemManager->mLoadStatus = ITEM_LOAD_LOADING;

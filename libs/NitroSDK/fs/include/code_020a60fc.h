@@ -34,11 +34,50 @@ BOOL IsAnyItemInUse(void);
 BOOL IsAnyItemAwaitOrDrag(void);
 BOOL IsAnyItemTouchHeld(void);
 void UpdateItemLoader(void);
-s32 RunItemDisplayCallbacks(void);
+void RunItemDisplayCallbacks(void);
 BOOL StartItemLoad(s32 unused, s32 kind);
 BOOL IsItemLoaded(void);
 BOOL IsItemLoadIdle(void);
 s32 FindItemToPlace(s32 kind);
+
+static inline u16 GetItemObjectCount_inline(s32 kind) {
+    switch (kind) {
+        case 0x45:
+            return 7;
+    }
+    return 1;
+}
+
+// Kinds 0x4f to 0x64 come without a shadow model.
+static inline BOOL HasItemShadow_inline(s32 kind) {
+    switch (kind - 0x4f) {
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+        case 0xa:
+        case 0xb:
+        case 0xc:
+        case 0xd:
+        case 0xe:
+        case 0xf:
+        case 0x10:
+        case 0x11:
+        case 0x12:
+        case 0x13:
+        case 0x14:
+        case 0x15:
+            return FALSE;
+        default:
+            return TRUE;
+    }
+}
 
 static inline struct ItemObject *GetItemOrNull_inline2(s32 index) {
     if (index < 0 || gItemManager->mItemCount <= index) {

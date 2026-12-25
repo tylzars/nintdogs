@@ -48,8 +48,8 @@ void InitFriendListScene(struct FriendListScene *scene) {
     SetLayerLabelLayout(2, labelLayout);
     SetLayerNceData(CELL_LAYER_SUB, nceData);
     SetLayerPalette(2, palette);
-    LoadConsoleSubBg(CONSOLE_ARCHIVE_FRIEND_LIST, "/fs_friendList_bg.NCLR", "/fs_friendList_bg.NCGR", "/fs_friendList_scroll_bg.NSCR",
-                     "/fs_option_bg.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_FRIEND_LIST, "/fs_friendList_bg.NCLR", "/fs_friendList_bg.NCGR",
+                     "/fs_friendList_scroll_bg.NSCR", "/fs_option_bg.NSCR");
     gConsole->mTextBoxPool.mSubBgSetupKind = 4;
     gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
     ResetTextBoxes();
@@ -62,7 +62,7 @@ void InitFriendListScene(struct FriendListScene *scene) {
         profile = GetFriendRecord((s16) record);
         if (profile->mProfile.mProfileId.mFirstWord != 0 || profile->mProfile.mProfileId.mSecondWord != 0) {
             index = scene->mFriendCount;
-            *count = *count + 1;
+            *count += 1;
             scene->mFriendIndices[index] = record;
         }
     }
@@ -110,10 +110,9 @@ void InitFriendListScene(struct FriendListScene *scene) {
     } else if (friendCount >= 4) {
         soundId = COMMON_SOUND_FRIEND_LIST_FOUR_ROWS;
     }
-    if (soundId <= 0) {
-        return;
+    if (soundId > 0) {
+        PlayCommonSound(soundId);
     }
-    PlayCommonSound(soundId);
 }
 
 void NopUpdateFriendListScene(void) {}
@@ -152,8 +151,10 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
     s32 slot;
     s32 pressedSlot;
     s16 leaveX;
-    s32 workValue;
-    s32 workProduct;
+    s32 minOffsetX;
+    s32 allArrived;
+    s32 blendFrames;
+    s32 scrollTravel;
     s32 pickedRow;
 
     state = scene->mState;
@@ -171,12 +172,12 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
             }
             return;
         case FRIEND_LIST_STATE_ROWS_IN:
-            workValue = 0;
-            workProduct = 1;
+            minOffsetX = 0;
+            allArrived = 1;
             unusedZero = 0;
             notArrived = FALSE;
             arrived = TRUE;
-            for (row = 0; row < 4;) {
+            for (row = 0; row < 4; row++) {
                 rowX = scene->mRowOffsetX[row];
                 if (rowX < 0) {
                     scene->mRowOffsetX[row] = rowX + 0x10;
@@ -196,14 +197,13 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
                 } else {
                     isArrived = notArrived;
                 }
-                row++;
-                workProduct &= isArrived;
-                if (workValue > offsetX) {
-                    workValue = offsetX;
+                allArrived &= isArrived;
+                if (minOffsetX > offsetX) {
+                    minOffsetX = offsetX;
                 }
             }
-            OffsetFriendListScrollBar(-workValue / 8);
-            if (workProduct == 0) {
+            OffsetFriendListScrollBar(-minOffsetX / 8);
+            if (allArrived == 0) {
                 return;
             }
             SetKeepTouchEnabled(TRUE);
@@ -296,10 +296,10 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
             }
             return;
         case FRIEND_LIST_STATE_LEAVE:
-            workValue = 0x10 - scene->mStateFrames << 4;
-            scene->mBgBlendLevel = workValue / 0x10;
-            workProduct = scene->mStateFrames * 0x60;
-            scene->mBgScrollY = -0x20 - workProduct / 0x10;
+            blendFrames = 0x10 - scene->mStateFrames << 4;
+            scene->mBgBlendLevel = blendFrames / 0x10;
+            scrollTravel = scene->mStateFrames * 0x60;
+            scene->mBgScrollY = -0x20 - scrollTravel / 0x10;
             scene->mStateFrames++;
             if (scene->mStateFrames != 0x10) {
                 return;

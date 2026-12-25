@@ -40,243 +40,61 @@ void ComputeDogView4(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
     dog = GetDogObject(dogIndex);
     view->mPos = *eyePos;
     GetDogCameraTarget(dog, &view->mTarget);
-    view->mUp.x = 0;
-    view->mUp.y = 0x1000;
-    view->mUp.z = 0;
+    SetVec3_inline(&view->mUp, 0, 0x1000, 0);
     fovScale = gDogView4FovScale;
     size = GetDogScale(dog);
     angle = ComputeAtanIdx(FX_Div(MUL_FIXED12_ROUNDED(size, fovScale), VEC_Distance(&view->mTarget, &view->mPos)));
-    view->mFov = ((s64) angle * 0x1680000 + 0x80000) >> 20;
+    view->mFov = AngleToFixedDegrees_inline(angle);
 }
 
 void ComputeDogView5(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
     void *dog;
-    s32 targetScale0;
-    s32 targetScale1;
-    s32 eyeHeight1;
-    void *dog1;
-    s32 targetSize1;
-    s32 fovSize1;
-    s32 angle1;
-    s32 fovScale0;
-    s32 eyeHeight0;
-    void *dog0;
-    s32 fovScale1;
-    s32 targetSize0;
-    s32 fovSize0;
-    s32 angle0;
 
     dog = GetDogObject(dogIndex);
     if (GetDogBreedBodyType(dog) == 0) {
-        fovScale0 = gDogView5FovScaleKind0;
-        targetScale0 = gDogView5TargetHeightScaleKind0;
-        eyeHeight0 = gDogView5EyeHeightKind0;
-        dog0 = GetDogObject(dogIndex);
-        view->mPos = *eyePos;
-        view->mPos.y = eyeHeight0;
-        GetDogCameraTarget(dog0, &view->mTarget);
-        targetSize0 = GetDogScale(dog0);
-        view->mTarget.y = MUL_FIXED12_ROUNDED(targetScale0, targetSize0);
-        view->mUp.x = 0;
-        view->mUp.y = 0x1000;
-        view->mUp.z = 0;
-        fovSize0 = GetDogScale(dog0);
-        angle0 =
-            ComputeAtanIdx(FX_Div(MUL_FIXED12_ROUNDED(fovScale0, fovSize0), VEC_Distance(&view->mTarget, &view->mPos)));
-        view->mFov = ((s64) angle0 * 0x1680000 + 0x80000) >> 20;
-        return;
+        ComputeScaledDogView_inline(view, eyePos, dogIndex, &gDogView5FovScaleKind0, &gDogView5TargetHeightScaleKind0,
+                                    &gDogView5EyeHeightKind0);
+    } else if (GetDogBreedBodyType(dog) == 1) {
+        ComputeScaledDogView_inline(view, eyePos, dogIndex, &gDogView5FovScaleKind1, &gDogView5TargetHeightScaleKind1,
+                                    &gDogView5EyeHeightKind1);
     }
-    if (GetDogBreedBodyType(dog) != 1) {
-        return;
-    }
-    fovScale1 = gDogView5FovScaleKind1;
-    targetScale1 = gDogView5TargetHeightScaleKind1;
-    eyeHeight1 = gDogView5EyeHeightKind1;
-    dog1 = GetDogObject(dogIndex);
-    view->mPos = *eyePos;
-    view->mPos.y = eyeHeight1;
-    GetDogCameraTarget(dog1, &view->mTarget);
-    targetSize1 = GetDogScale(dog1);
-    view->mTarget.y = MUL_FIXED12_ROUNDED(targetScale1, targetSize1);
-    view->mUp.x = 0;
-    view->mUp.y = 0x1000;
-    view->mUp.z = 0;
-    fovSize1 = GetDogScale(dog1);
-    angle1 =
-        ComputeAtanIdx(FX_Div(MUL_FIXED12_ROUNDED(fovScale1, fovSize1), VEC_Distance(&view->mTarget, &view->mPos)));
-    view->mFov = ((s64) angle1 * 0x1680000 + 0x80000) >> 20;
 }
 
 void ComputeDogView6(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
     void *dog;
-    s32 targetScale0;
-    s32 targetScale1;
-    s32 eyeHeight1;
-    void *dog1;
-    s32 targetSize1;
-    s32 fovSize1;
-    s32 angle1;
-    s32 fovScale0;
-    s32 eyeHeight0;
-    void *dog0;
-    s32 fovScale1;
-    s32 targetSize0;
-    s32 fovSize0;
-    s32 angle0;
 
     dog = GetDogObject(dogIndex);
     if (GetDogBreedBodyType(dog) == 0) {
-        fovScale0 = gDogView6FovScaleKind0;
-        targetScale0 = gDogView6TargetHeightScaleKind0;
-        eyeHeight0 = gDogView6EyeHeightKind0;
-        dog0 = GetDogObject(dogIndex);
-        view->mPos = *eyePos;
-        view->mPos.y = eyeHeight0;
-        GetDogCameraTarget(dog0, &view->mTarget);
-        targetSize0 = GetDogScale(dog0);
-        view->mTarget.y = MUL_FIXED12_ROUNDED(targetScale0, targetSize0);
-        view->mUp.x = 0;
-        view->mUp.y = 0x1000;
-        view->mUp.z = 0;
-        fovSize0 = GetDogScale(dog0);
-        angle0 =
-            ComputeAtanIdx(FX_Div(MUL_FIXED12_ROUNDED(fovScale0, fovSize0), VEC_Distance(&view->mTarget, &view->mPos)));
-        view->mFov = ((s64) angle0 * 0x1680000 + 0x80000) >> 20;
-        return;
+        ComputeScaledDogView_inline(view, eyePos, dogIndex, &gDogView6FovScaleKind0, &gDogView6TargetHeightScaleKind0,
+                                    &gDogView6EyeHeightKind0);
+    } else if (GetDogBreedBodyType(dog) == 1) {
+        ComputeScaledDogView_inline(view, eyePos, dogIndex, &gDogView6FovScaleKind1, &gDogView6TargetHeightScaleKind1,
+                                    &gDogView6EyeHeightKind1);
     }
-    if (GetDogBreedBodyType(dog) != 1) {
-        return;
-    }
-    fovScale1 = gDogView6FovScaleKind1;
-    targetScale1 = gDogView6TargetHeightScaleKind1;
-    eyeHeight1 = gDogView6EyeHeightKind1;
-    dog1 = GetDogObject(dogIndex);
-    view->mPos = *eyePos;
-    view->mPos.y = eyeHeight1;
-    GetDogCameraTarget(dog1, &view->mTarget);
-    targetSize1 = GetDogScale(dog1);
-    view->mTarget.y = MUL_FIXED12_ROUNDED(targetScale1, targetSize1);
-    view->mUp.x = 0;
-    view->mUp.y = 0x1000;
-    view->mUp.z = 0;
-    fovSize1 = GetDogScale(dog1);
-    angle1 =
-        ComputeAtanIdx(FX_Div(MUL_FIXED12_ROUNDED(fovScale1, fovSize1), VEC_Distance(&view->mTarget, &view->mPos)));
-    view->mFov = ((s64) angle1 * 0x1680000 + 0x80000) >> 20;
 }
 
 void ComputeDogView7(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
     void *dog;
-    s32 targetScale0;
-    s32 targetScale1;
-    s32 eyeHeight1;
-    void *dog1;
-    s32 targetSize1;
-    s32 fovSize1;
-    s32 angle1;
-    s32 fovScale0;
-    s32 eyeHeight0;
-    void *dog0;
-    s32 fovScale1;
-    s32 targetSize0;
-    s32 fovSize0;
-    s32 angle0;
 
     dog = GetDogObject(dogIndex);
     if (GetDogBreedBodyType(dog) == 0) {
-        fovScale0 = gDogView7FovScaleKind0;
-        targetScale0 = gDogView7TargetHeightScaleKind0;
-        eyeHeight0 = gDogView7EyeHeightKind0;
-        dog0 = GetDogObject(dogIndex);
-        view->mPos = *eyePos;
-        view->mPos.y = eyeHeight0;
-        GetDogCameraTarget(dog0, &view->mTarget);
-        targetSize0 = GetDogScale(dog0);
-        view->mTarget.y = MUL_FIXED12_ROUNDED(targetScale0, targetSize0);
-        view->mUp.x = 0;
-        view->mUp.y = 0x1000;
-        view->mUp.z = 0;
-        fovSize0 = GetDogScale(dog0);
-        angle0 =
-            ComputeAtanIdx(FX_Div(MUL_FIXED12_ROUNDED(fovScale0, fovSize0), VEC_Distance(&view->mTarget, &view->mPos)));
-        view->mFov = ((s64) angle0 * 0x1680000 + 0x80000) >> 20;
-        return;
+        ComputeScaledDogView_inline(view, eyePos, dogIndex, &gDogView7FovScaleKind0, &gDogView7TargetHeightScaleKind0,
+                                    &gDogView7EyeHeightKind0);
+    } else if (GetDogBreedBodyType(dog) == 1) {
+        ComputeScaledDogView_inline(view, eyePos, dogIndex, &gDogView7FovScaleKind1, &gDogView7TargetHeightScaleKind1,
+                                    &gDogView7EyeHeightKind1);
     }
-    if (GetDogBreedBodyType(dog) != 1) {
-        return;
-    }
-    fovScale1 = gDogView7FovScaleKind1;
-    targetScale1 = gDogView7TargetHeightScaleKind1;
-    eyeHeight1 = gDogView7EyeHeightKind1;
-    dog1 = GetDogObject(dogIndex);
-    view->mPos = *eyePos;
-    view->mPos.y = eyeHeight1;
-    GetDogCameraTarget(dog1, &view->mTarget);
-    targetSize1 = GetDogScale(dog1);
-    view->mTarget.y = MUL_FIXED12_ROUNDED(targetScale1, targetSize1);
-    view->mUp.x = 0;
-    view->mUp.y = 0x1000;
-    view->mUp.z = 0;
-    fovSize1 = GetDogScale(dog1);
-    angle1 =
-        ComputeAtanIdx(FX_Div(MUL_FIXED12_ROUNDED(fovScale1, fovSize1), VEC_Distance(&view->mTarget, &view->mPos)));
-    view->mFov = ((s64) angle1 * 0x1680000 + 0x80000) >> 20;
 }
 
 void ComputeDogView8(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
     void *dog;
-    s32 targetScale0;
-    s32 targetScale1;
-    s32 eyeHeight1;
-    void *dog1;
-    s32 targetSize1;
-    s32 fovSize1;
-    s32 angle1;
-    s32 fovScale0;
-    s32 eyeHeight0;
-    void *dog0;
-    s32 fovScale1;
-    s32 targetSize0;
-    s32 fovSize0;
-    s32 angle0;
 
     dog = GetDogObject(dogIndex);
     if (GetDogBreedBodyType(dog) == 0) {
-        fovScale0 = gDogView8FovScaleKind0;
-        targetScale0 = gDogView8TargetHeightScaleKind0;
-        eyeHeight0 = gDogView8EyeHeightKind0;
-        dog0 = GetDogObject(dogIndex);
-        view->mPos = *eyePos;
-        view->mPos.y = eyeHeight0;
-        GetDogCameraTarget(dog0, &view->mTarget);
-        targetSize0 = GetDogScale(dog0);
-        view->mTarget.y = MUL_FIXED12_ROUNDED(targetScale0, targetSize0);
-        view->mUp.x = 0;
-        view->mUp.y = 0x1000;
-        view->mUp.z = 0;
-        fovSize0 = GetDogScale(dog0);
-        angle0 =
-            ComputeAtanIdx(FX_Div(MUL_FIXED12_ROUNDED(fovScale0, fovSize0), VEC_Distance(&view->mTarget, &view->mPos)));
-        view->mFov = ((s64) angle0 * 0x1680000 + 0x80000) >> 20;
-        return;
+        ComputeScaledDogView_inline(view, eyePos, dogIndex, &gDogView8FovScaleKind0, &gDogView8TargetHeightScaleKind0,
+                                    &gDogView8EyeHeightKind0);
+    } else if (GetDogBreedBodyType(dog) == 1) {
+        ComputeScaledDogView_inline(view, eyePos, dogIndex, &gDogView8FovScaleKind1, &gDogView8TargetHeightScaleKind1,
+                                    &gDogView8EyeHeightKind1);
     }
-    if (GetDogBreedBodyType(dog) != 1) {
-        return;
-    }
-    fovScale1 = gDogView8FovScaleKind1;
-    targetScale1 = gDogView8TargetHeightScaleKind1;
-    eyeHeight1 = gDogView8EyeHeightKind1;
-    dog1 = GetDogObject(dogIndex);
-    view->mPos = *eyePos;
-    view->mPos.y = eyeHeight1;
-    GetDogCameraTarget(dog1, &view->mTarget);
-    targetSize1 = GetDogScale(dog1);
-    view->mTarget.y = MUL_FIXED12_ROUNDED(targetScale1, targetSize1);
-    view->mUp.x = 0;
-    view->mUp.y = 0x1000;
-    view->mUp.z = 0;
-    fovSize1 = GetDogScale(dog1);
-    angle1 =
-        ComputeAtanIdx(FX_Div(MUL_FIXED12_ROUNDED(fovScale1, fovSize1), VEC_Distance(&view->mTarget, &view->mPos)));
-    view->mFov = ((s64) angle1 * 0x1680000 + 0x80000) >> 20;
 }

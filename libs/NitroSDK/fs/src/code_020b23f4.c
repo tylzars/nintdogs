@@ -123,8 +123,8 @@ void HoldItemAheadAtDistance(struct ItemObject *item, s32 distance) {
     PlayItemSound(&item->mSound, 5);
 }
 
-void DragOrThrowItem(void *item, s32 swipeXScale, s32 swipeYScale, s32 aheadScale, s32 viewScale, s32 maxSpeedY,
-                     s32 soundIndex) {
+void DragOrThrowItem(struct ItemObject *item, s32 swipeXScale, s32 swipeYScale, s32 aheadScale, s32 viewScale,
+                     s32 maxSpeedY, s32 soundIndex) {
     DragOrThrowItemAtDistance(item, swipeXScale, swipeYScale, aheadScale, viewScale, maxSpeedY, soundIndex,
                               GetItemCameraDistance());
 }
@@ -169,34 +169,15 @@ void DragOrThrowItemAtDistance(struct ItemObject *item, s32 swipeXScale, s32 swi
 }
 
 // Item being caught by a dog
-void UpdateCaughtItem(struct ItemObject *item, void (*step)(struct ItemObject *),
-                      struct ItemHeldParams *velocityScales) {
+void UpdateCaughtItem(struct ItemObject *item, void (*step)(struct ItemObject *), struct ItemHeldParams *params) {
     void *holder;
 
     holder = GetDogObject(item->mStatus.mHolderIndex);
     UpdateHeldItem(item);
     step(item);
     if ((item->mContactFlags & 7) != 0) {
-        SetItemBumpVelocity(item, velocityScales->mKnockShiftXZ, velocityScales->mKnockShiftY,
-                            velocityScales->mKnockAddY);
-        if (item->mMotion.mVelocity.x > 0x99a) {
-            item->mMotion.mVelocity.x = 0x99a;
-        }
-        if (item->mMotion.mVelocity.y > 0x99a) {
-            item->mMotion.mVelocity.y = 0x99a;
-        }
-        if (item->mMotion.mVelocity.z > 0x99a) {
-            item->mMotion.mVelocity.z = 0x99a;
-        }
-        if (item->mMotion.mVelocity.x < -0x99a) {
-            item->mMotion.mVelocity.x = -0x99a;
-        }
-        if (item->mMotion.mVelocity.y < -0x99a) {
-            item->mMotion.mVelocity.y = -0x99a;
-        }
-        if (item->mMotion.mVelocity.z < -0x99a) {
-            item->mMotion.mVelocity.z = -0x99a;
-        }
+        SetItemBumpVelocity(item, params->mKnockShiftXZ, params->mKnockShiftY, params->mKnockAddY);
+        ClampVec3_inline(&item->mMotion.mVelocity, 0x99a);
         return;
     }
     if (GetDogKeepsGripBit(holder) != DOG_GRIP_NONE) {
@@ -206,24 +187,7 @@ void UpdateCaughtItem(struct ItemObject *item, void (*step)(struct ItemObject *)
         RequestItemDogHold(item);
         return;
     }
-    SetItemReleaseVelocity(item, velocityScales->mDropShiftXZ, velocityScales->mDropShiftY, velocityScales->mDropAddY);
-    if (item->mMotion.mVelocity.x > 0x99a) {
-        item->mMotion.mVelocity.x = 0x99a;
-    }
-    if (item->mMotion.mVelocity.y > 0x99a) {
-        item->mMotion.mVelocity.y = 0x99a;
-    }
-    if (item->mMotion.mVelocity.z > 0x99a) {
-        item->mMotion.mVelocity.z = 0x99a;
-    }
-    if (item->mMotion.mVelocity.x < -0x99a) {
-        item->mMotion.mVelocity.x = -0x99a;
-    }
-    if (item->mMotion.mVelocity.y < -0x99a) {
-        item->mMotion.mVelocity.y = -0x99a;
-    }
-    if (item->mMotion.mVelocity.z < -0x99a) {
-        item->mMotion.mVelocity.z = -0x99a;
-    }
+    SetItemReleaseVelocity(item, params->mDropShiftXZ, params->mDropShiftY, params->mDropAddY);
+    ClampVec3_inline(&item->mMotion.mVelocity, 0x99a);
     RequestItemFree(item);
 }

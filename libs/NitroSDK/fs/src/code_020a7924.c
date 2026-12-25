@@ -65,8 +65,7 @@ void InitItem(struct ItemObject *item, s32 kind) {
         return;
     }
     if (item != NULL) {
-        SetModelEmission(&item->mModelObject,
-                         (u16) (gEmissionColor.mRed | (gEmissionColor.mGreen << 5) | (gEmissionColor.mBlue << 0xa)));
+        SetModelEmission(&item->mModelObject, EMISSION_COLOR15);
     }
     SetModelDiffuse(&item->mModelObject, 0x7fff);
     SetModelLightFlags(&item->mModelObject, 3);

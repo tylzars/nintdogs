@@ -91,8 +91,8 @@ void InitTrickListScene(struct TrickListScene *scene) {
     SetLayerLabelLayout(2, labelLayout);
     SetLayerNceData(CELL_LAYER_SUB, nceData);
     SetLayerPalette(2, palette);
-    LoadConsoleSubBg(CONSOLE_ARCHIVE_TRICK_LIST, "/fs_trickList_bg.NCLR", "/fs_trickList_bg.NCGR", "/fs_trickList_mask_bg.NSCR",
-                     "/fs_trickList_scroll_bg.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_TRICK_LIST, "/fs_trickList_bg.NCLR", "/fs_trickList_bg.NCGR",
+                     "/fs_trickList_mask_bg.NSCR", "/fs_trickList_scroll_bg.NSCR");
     gConsole->mTextBoxPool.mSubBgSetupKind = 4;
     gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
     SetLayerCellPriorities(1, 1);
@@ -115,9 +115,10 @@ void InitTrickListScene(struct TrickListScene *scene) {
     scene->mTrickCount = 0;
     count = &scene->mTrickCount;
     for (trick = 0; trick < 0x14; trick++) {
-        if (GetDogTrickState(dog, (s16) trick) == 2 && GetDogTrickRecord(dog, (s16) (s32) trick)->mId != DOG_TRICK_CALL) {
+        if (GetDogTrickState(dog, (s16) trick) == 2 &&
+            GetDogTrickRecord(dog, (s16) (s32) trick)->mId != DOG_TRICK_CALL) {
             scene->mTrickIndices[scene->mTrickCount] = trick;
-            (*count)++;
+            *count += 1;
         }
     }
     params[1] = 0;
@@ -140,7 +141,7 @@ void InitTrickListScene(struct TrickListScene *scene) {
         scene->mState = TRICK_LIST_STATE_VIEW_ONLY;
         messageArg = 1;
     } else {
-        messageArg = NULL;
+        messageArg = 0;
         scene->mState = messageArg;
     }
     OpenMessageWindow(MESSAGE_FILE_MAIN, 0xf6f, messageArg, GetTrickListTagText, TRUE);
@@ -184,7 +185,7 @@ void UpdateTrickListSceneMain(struct TrickListScene *scene) {
         case TRICK_LIST_STATE_MAIN:
             UpdateScrollList(&scene->mScrollList);
             if (gMessageWindow->mIsClosed) {
-                OpenMessageWindow(MESSAGE_FILE_MAIN, 0xf6f, NULL, GetTrickListTagText, TRUE);
+                OpenMessageWindow(MESSAGE_FILE_MAIN, 0xf6f, 0, GetTrickListTagText, TRUE);
             }
             if (gConsole->mKeepPress == KEEP_PRESS_BACK) {
                 scene->mState = TRICK_LIST_STATE_BACK;
@@ -226,7 +227,7 @@ void UpdateTrickListSceneMain(struct TrickListScene *scene) {
             scene->mTouchedRow = TRICK_LIST_NO_ROW;
             return;
         case TRICK_LIST_STATE_FLASH:
-            (scene->mStateFrames)++;
+            scene->mStateFrames++;
             if (scene->mStateFrames <= 0xa) {
                 return;
             }
@@ -238,11 +239,11 @@ void UpdateTrickListSceneMain(struct TrickListScene *scene) {
             scene->mState = TRICK_LIST_STATE_ASK;
             return;
         case TRICK_LIST_STATE_ASK:
-            (scene->mStateFrames)++;
+            scene->mStateFrames++;
             if (scene->mStateFrames <= 0xa) {
                 return;
             }
-            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xf70, NULL, GetTrickListTagText, NULL);
+            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xf70, 0, GetTrickListTagText, FALSE);
             scene->mStateFrames = 0;
             scene->mState = TRICK_LIST_STATE_CONFIRM;
             return;
@@ -258,7 +259,7 @@ void UpdateTrickListSceneMain(struct TrickListScene *scene) {
                 default:
                     return;
                 case MESSAGE_CHOICE_FIRST:
-                    OpenMessageWindow(MESSAGE_FILE_MAIN, 0xf71, NULL, GetTrickListTagText, NULL);
+                    OpenMessageWindow(MESSAGE_FILE_MAIN, 0xf71, 0, GetTrickListTagText, FALSE);
                     scene->mState = TRICK_LIST_STATE_FORGET;
                     return;
                 case MESSAGE_CHOICE_SECOND:
@@ -278,7 +279,7 @@ void UpdateTrickListSceneMain(struct TrickListScene *scene) {
                 scene->mTrickIndices[entry] = scene->mTrickIndices[entry + 1];
             }
             scene->mTrickIndices[entry] = -1;
-            (scene->mTrickCount)--;
+            scene->mTrickCount--;
             SetScrollListItemCount(&scene->mScrollList, scene->mTrickCount);
             scene->mState = TRICK_LIST_STATE_MAIN;
             return;
@@ -372,23 +373,21 @@ u16 *GetHotelSwapTagText(s32 tag, s32 occurrence) {
 }
 
 BOOL TryPickHomeDog(struct HotelSelectScene *scene, s32 rect) {
-    s32 isPicked;
+    BOOL isPicked;
 
-    isPicked = 0;
+    isPicked = FALSE;
     switch (rect) {
-        default:
-            if (rect == 2) {
-                scene->mHomeDogIndex = 2;
-                isPicked = TRUE;
-            }
-            break;
         case 0:
-            scene->mHomeDogIndex = isPicked;
+            scene->mHomeDogIndex = 0;
             isPicked = TRUE;
             break;
         case 1:
-            isPicked = 1;
-            scene->mHomeDogIndex = isPicked;
+            scene->mHomeDogIndex = 1;
+            isPicked = TRUE;
+            break;
+        case 2:
+            scene->mHomeDogIndex = 2;
+            isPicked = TRUE;
             break;
     }
     if (scene->mHomeDogIndex >= scene->mHomeDogCount) {
@@ -399,17 +398,17 @@ BOOL TryPickHomeDog(struct HotelSelectScene *scene, s32 rect) {
 }
 
 BOOL TryPickHotelDog(struct HotelSelectScene *scene, s32 rect) {
-    s32 isPicked;
+    BOOL isPicked;
 
-    isPicked = 0;
+    isPicked = FALSE;
     switch (rect) {
         case 3:
-            scene->mHotelDogIndex = isPicked;
+            scene->mHotelDogIndex = 0;
             isPicked = TRUE;
             break;
         case 4:
-            isPicked = 1;
-            scene->mHotelDogIndex = isPicked;
+            scene->mHotelDogIndex = 1;
+            isPicked = TRUE;
             break;
         case 5:
             scene->mHotelDogIndex = 2;
@@ -432,7 +431,6 @@ BOOL TryPickHotelDog(struct HotelSelectScene *scene, s32 rect) {
 }
 
 void SetupHotelSelectDogs(struct HotelSelectScene *scene) {
-    struct HotelSelectScene *self = scene;
     NceData *nceData;
     struct CellLayout *cellLayout;
     struct LabelLayout *labelLayout;
@@ -443,7 +441,7 @@ void SetupHotelSelectDogs(struct HotelSelectScene *scene) {
     nceData = layerData->mImages;
     cellLayout = layerData->mCellLayout;
     labelLayout = layerData->mLabelLayout;
-    for (i = 0; i < self->mHomeDogCount; i++) {
+    for (i = 0; i < scene->mHomeDogCount; i++) {
         struct DogSaveData *homeDog;
         s32 homePalette;
         s32 boxLayer = 0;
@@ -453,21 +451,21 @@ void SetupHotelSelectDogs(struct HotelSelectScene *scene) {
         homeDog = GetNthHomeDog(i);
         homePalette = 0;
         if (homeDog != NULL) {
-            FindOrCreateObjTextBox(0, nceData, cellLayout, self->mHomeDogCells[i].mNameCellId, 0);
-            ClearTextBoxByKey(boxLayer, self->mHomeDogCells[i].mNameCellId);
-            PrintTextBox(printLayer, labelLayout, self->mHomeDogCells[i].mNameCellId,
-                         self->mHomeDogCells[i].mNameLabelId, homeDog->mName);
-            if (self->mPickSource == PICK_SOURCE_HOTEL) {
+            FindOrCreateObjTextBox(0, nceData, cellLayout, scene->mHomeDogCells[i].mNameCellId, 0);
+            ClearTextBoxByKey(boxLayer, scene->mHomeDogCells[i].mNameCellId);
+            PrintTextBox(printLayer, labelLayout, scene->mHomeDogCells[i].mNameCellId,
+                         scene->mHomeDogCells[i].mNameLabelId, homeDog->mName);
+            if (scene->mPickSource == PICK_SOURCE_HOTEL) {
                 homePalette = 2;
             }
-            LoadDogIconImage(GetConsoleArchiveHeap(), homeDog->mBreed, homeDog->mVariant, &self->mHomeDogIcons[i]);
-            QueueCellImageUpload(2, self->mHomeDogCells[i].mIconCellId,
-                                 GetCellPalette(2, self->mHomeDogCells[i].mIconCellId),
-                                 self->mHomeDogIcons[i].mCellLayout, self->mHomeDogIcons[i].mNceData,
-                                 self->mHomeDogIcons[i].mPalette, sourceIndex, homePalette);
+            LoadDogIconImage(GetConsoleArchiveHeap(), homeDog->mBreed, homeDog->mVariant, &scene->mHomeDogIcons[i]);
+            QueueCellImageUpload(2, scene->mHomeDogCells[i].mIconCellId,
+                                 GetCellPalette(2, scene->mHomeDogCells[i].mIconCellId),
+                                 scene->mHomeDogIcons[i].mCellLayout, scene->mHomeDogIcons[i].mNceData,
+                                 scene->mHomeDogIcons[i].mPalette, sourceIndex, homePalette);
         }
     }
-    for (i = 0; i < self->mHotelDogCount; i++) {
+    for (i = 0; i < scene->mHotelDogCount; i++) {
         struct DogSaveData *hotelDog;
         s32 hotelPalette;
         s32 hotelBoxLayer = 0;
@@ -479,18 +477,18 @@ void SetupHotelSelectDogs(struct HotelSelectScene *scene) {
         if (hotelDog != NULL) {
             s32 entry = i + 3;
 
-            FindOrCreateObjTextBox(0, nceData, cellLayout, self->mHomeDogCells[entry].mNameCellId, 0);
-            ClearTextBoxByKey(hotelBoxLayer, self->mHomeDogCells[entry].mNameCellId);
-            PrintTextBox(hotelPrintLayer, labelLayout, self->mHomeDogCells[entry].mNameCellId,
-                         self->mHomeDogCells[entry].mNameLabelId, hotelDog->mName);
-            if (self->mPickSource == PICK_SOURCE_HOME) {
+            FindOrCreateObjTextBox(0, nceData, cellLayout, scene->mHomeDogCells[entry].mNameCellId, 0);
+            ClearTextBoxByKey(hotelBoxLayer, scene->mHomeDogCells[entry].mNameCellId);
+            PrintTextBox(hotelPrintLayer, labelLayout, scene->mHomeDogCells[entry].mNameCellId,
+                         scene->mHomeDogCells[entry].mNameLabelId, hotelDog->mName);
+            if (scene->mPickSource == PICK_SOURCE_HOME) {
                 hotelPalette = 2;
             }
-            LoadDogIconImage(GetConsoleArchiveHeap(), hotelDog->mBreed, hotelDog->mVariant, &self->mHotelDogIcons[i]);
-            QueueCellImageUpload(2, self->mHomeDogCells[entry].mIconCellId,
-                                 GetCellPalette(2, self->mHomeDogCells[entry].mIconCellId),
-                                 self->mHotelDogIcons[i].mCellLayout, self->mHotelDogIcons[i].mNceData,
-                                 self->mHotelDogIcons[i].mPalette, hotelSourceIndex, hotelPalette);
+            LoadDogIconImage(GetConsoleArchiveHeap(), hotelDog->mBreed, hotelDog->mVariant, &scene->mHotelDogIcons[i]);
+            QueueCellImageUpload(2, scene->mHomeDogCells[entry].mIconCellId,
+                                 GetCellPalette(2, scene->mHomeDogCells[entry].mIconCellId),
+                                 scene->mHotelDogIcons[i].mCellLayout, scene->mHotelDogIcons[i].mNceData,
+                                 scene->mHotelDogIcons[i].mPalette, hotelSourceIndex, hotelPalette);
         }
     }
 }

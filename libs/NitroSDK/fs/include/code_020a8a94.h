@@ -4,5 +4,5 @@
 
 struct ItemObject;
 
-void GetItemGripPos(struct ItemObject *item, void *dog, void *pos);
-void GetHolderGripPos(struct ItemObject *item, u8 *pos);
+void GetItemGripPos(struct ItemObject *item, void *dog, Vec3 *pos);
+void GetHolderGripPos(struct ItemObject *item, Vec3 *pos);

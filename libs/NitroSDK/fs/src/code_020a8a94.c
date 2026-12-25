@@ -4,16 +4,16 @@
 #include "itcm/code_01ff8058.h"
 
 // Point of the dog mouth where the item is gripped.
-void GetItemGripPos(struct ItemObject *item, void *dog, void *pos) {
+void GetItemGripPos(struct ItemObject *item, void *dog, Vec3 *pos) {
     s32 xAxisY;
     s32 xAxisZ;
     s32 yAxisX;
     s32 yAxisY;
     s32 yAxisZ;
     s32 dogScale;
-    s32 breedValue;
-    s32 scaledValue;
-    s32 halfValue;
+    s32 mouthSize;
+    s32 scaledMouthSize;
+    s32 halfMouthSize;
     s32 offsetKind;
     s32 thickness0;
     s32 length1;
@@ -41,15 +41,15 @@ void GetItemGripPos(struct ItemObject *item, void *dog, void *pos) {
     axisY.y = yAxisY;
     axisY.z = yAxisZ;
     dogScale = GetDogScale(dog);
-    breedValue = GetDogBreedMouthSize(dog);
-    scaledValue = MUL_FIXED12_ROUNDED(breedValue, dogScale);
-    halfValue = MUL_FIXED12_ROUNDED(scaledValue, 0x800);
+    mouthSize = GetDogBreedMouthSize(dog);
+    scaledMouthSize = MUL_FIXED12_ROUNDED(mouthSize, dogScale);
+    halfMouthSize = MUL_FIXED12_ROUNDED(scaledMouthSize, 0x800);
     offsetKind = item->mGripOffsetKind;
     switch (offsetKind) {
         case 0:
             thickness0 = item->mGripThickness;
             AddScaledVec3(MUL_FIXED12_NO_ROUND(1 - (s64) thickness0, 0x800), &axisY, &anchor, pos);
-            AddScaledVec3(MUL_FIXED12_ROUNDED(halfValue, -0x400), &axisX, pos, pos);
+            AddScaledVec3(MUL_FIXED12_ROUNDED(halfMouthSize, -0x400), &axisX, pos, pos);
             return;
         case 1:
             length1 = item->mGripLength;
@@ -62,7 +62,7 @@ void GetItemGripPos(struct ItemObject *item, void *dog, void *pos) {
         case 2:
             thickness2 = item->mGripThickness;
             AddScaledVec3(-MUL_FIXED12_ROUNDED(thickness2, 0x800), &axisY, &anchor, pos);
-            AddScaledVec3(item->mGripLength - halfValue, &axisX, pos, pos);
+            AddScaledVec3(item->mGripLength - halfMouthSize, &axisX, pos, pos);
             return;
         case 3:
             thickness3 = item->mGripThickness;
@@ -72,13 +72,13 @@ void GetItemGripPos(struct ItemObject *item, void *dog, void *pos) {
         case 4:
             length4 = item->mGripLength;
             AddScaledVec3(MUL_FIXED12_ROUNDED(length4, -0x333), &axisY, &anchor, pos);
-            AddScaledVec3(item->mGripLength - halfValue, &axisX, pos, pos);
+            AddScaledVec3(item->mGripLength - halfMouthSize, &axisX, pos, pos);
             return;
         default:
             return;
     }
 }
 
-void GetHolderGripPos(struct ItemObject *item, u8 *pos) {
+void GetHolderGripPos(struct ItemObject *item, Vec3 *pos) {
     GetItemGripPos(item, GetDogObject(item->mStatus.mHolderIndex), pos);
 }

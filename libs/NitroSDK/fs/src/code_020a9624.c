@@ -10,10 +10,28 @@ s32 GetItemCameraDistance(void) {
     return 0x5000;
 }
 
-void GetDragAxes(s32 control, Vec3 *pos, Vec3 *sideDir, Vec3 *upDir, Vec3 *forwardDir) {
-    Vec3 *cameraPtr;
+static inline void GetCameraSideAxis_inline(Vec3 *side) {
     s32 sideZ;
     s32 sideY;
+
+    sideZ = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+    sideY = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    side->x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    side->y = sideY;
+    side->z = sideZ;
+    side->x = -side->x;
+    side->y = -side->y;
+    side->z = -side->z;
+}
+
+static inline void SetUpAxis_inline(Vec3 *upDir) {
+    upDir->x = 0;
+    upDir->y = 0x1000;
+    upDir->z = 0;
+}
+
+void GetDragAxes(s32 control, Vec3 *pos, Vec3 *sideDir, Vec3 *upDir, Vec3 *forwardDir) {
+    Vec3 *cameraPtr;
     Vec3 cameraPos;
 
     cameraPtr = &cameraPos;
@@ -21,17 +39,8 @@ void GetDragAxes(s32 control, Vec3 *pos, Vec3 *sideDir, Vec3 *upDir, Vec3 *forwa
     VEC_Subtract(pos, cameraPtr, forwardDir);
     forwardDir->y = 0;
     NormalizeAndGetLength(forwardDir, forwardDir);
-    upDir->x = 0;
-    upDir->y = 0x1000;
-    upDir->z = 0;
-    sideZ = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    sideY = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    sideDir->x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    sideDir->y = sideY;
-    sideDir->z = sideZ;
-    sideDir->x = -sideDir->x;
-    sideDir->y = -sideDir->y;
-    sideDir->z = -sideDir->z;
+    SetUpAxis_inline(upDir);
+    GetCameraSideAxis_inline(sideDir);
 }
 
 void GetClampedDragDelta(struct FieldControl *unused, s32 *dragX, s32 *dragY) {
@@ -72,26 +81,6 @@ void ComputeDragVelocity(Vec3 *sideDir, Vec3 *upDir, Vec3 *forwardDir, s32 dragX
         forwardDrag = -(forwardDrag >> 1);
     }
     AddScaledVec3(MulFixedRounded_inline(forwardFactor, forwardDrag), forwardDir, velocity, velocity);
-}
-
-static inline void GetCameraSideAxis_inline(Vec3 *side) {
-    s32 sideZ;
-    s32 sideY;
-
-    sideZ = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    sideY = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    side->x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    side->y = sideY;
-    side->z = sideZ;
-    side->x = -side->x;
-    side->y = -side->y;
-    side->z = -side->z;
-}
-
-static inline void SetUpAxis_inline(Vec3 *upDir) {
-    upDir->x = 0;
-    upDir->y = 0x1000;
-    upDir->z = 0;
 }
 
 void SetDragVelocity(struct FieldControl *control, void *pos, s32 sideFactor, s32 upFactor, s32 forwardFactor,

@@ -12,20 +12,20 @@ static inline struct FriendListScene *GetFriendListScene_inline(struct Console *
 }
 
 void PrintFriendListRow(s32 row, s32 listIndex) {
-    struct LabelLayout *textBg = gConsole->mLayers[2].mLabelLayout;
-    struct FriendProfile *record =
+    struct LabelLayout *labelLayout = gConsole->mLayers[2].mLabelLayout;
+    struct FriendProfile *profile =
         GetFriendRecord((s16) GetFriendListScene_inline(gConsole)->mFriendIndices[listIndex]);
-    s32 timesCount = record->mMeetCount;
+    s32 meetCount = profile->mMeetCount;
     u16 dateText[19] = {0};
     u16 countText[4] = {0};
 
     ClearTextBoxByKey(0, row + 0xc);
-    PrintTextBoxAt(0, textBg, row + 0xc, row, 0, 2, record->mProfile.mNickName);
-    countText[0] = 0x78;
-    countText[1] = timesCount / 10 % 10 + 0x30;
-    countText[2] = timesCount % 10 + 0x30;
+    PrintTextBoxAt(0, labelLayout, row + 0xc, row, 0, 2, profile->mProfile.mNickName);
+    countText[0] = 'x';
+    countText[1] = meetCount / 10 % 10 + '0';
+    countText[2] = meetCount % 10 + '0';
     countText[3] = 0;
-    PrintTextBoxFixedPitchAt(0, textBg, row + 0xc, row + 0xc, 7, -8, 2, countText);
-    FormatDateTimeText(record->mLastMetTime, dateText);
-    PrintTextBoxAt(0, textBg, row + 0xc, row + 6, 0, -2, dateText);
+    PrintTextBoxFixedPitchAt(0, labelLayout, row + 0xc, row + 0xc, 7, -8, 2, countText);
+    FormatDateTimeText(profile->mLastMetTime, dateText);
+    PrintTextBoxAt(0, labelLayout, row + 0xc, row + 6, 0, -2, dateText);
 }

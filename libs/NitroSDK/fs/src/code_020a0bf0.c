@@ -35,7 +35,7 @@ void RotateScrollListRows(struct ScrollList *list) {
         for (stepsLeft = slotCount - 1; stepsLeft >= 1; stepsLeft--) {
             slotCell = cell + stepsLeft;
             x = GetCellLayoutX(CELL_LAYER_SUB, (u16) slotCell);
-            SetCellLayoutPos(2, (u32) slotCell, x, GetCellLayoutY(2, (u16) (slotCell - 1)));
+            SetCellLayoutPos(2, slotCell, x, GetCellLayoutY(2, (u16) (slotCell - 1)));
         }
         SetCellLayoutPos(2, cell, GetCellLayoutX(CELL_LAYER_SUB, cell), lastY);
     }
@@ -55,8 +55,8 @@ s32 GetScrollListRowAtKnob(struct ScrollList *list, s32 knobY) {
     s32 range;
     s32 knobRange;
     s32 scroll;
-    s32 nextSum;
-    s32 sum;
+    s32 endTravel;
+    s32 startTravel;
     s32 minY;
     s32 nextY;
 
@@ -66,17 +66,17 @@ s32 GetScrollListRowAtKnob(struct ScrollList *list, s32 knobY) {
     scroll = list->mScroll;
     row = 0;
     if (range >= 0) {
-        nextSum = 0;
-        sum = 0;
+        endTravel = 0;
+        startTravel = 0;
         do {
-            nextY = minY + (nextSum + knobRange) / range;
-            if (minY + sum / range <= knobY && knobY < nextY) {
+            nextY = minY + (endTravel + knobRange) / range;
+            if (minY + startTravel / range <= knobY && knobY < nextY) {
                 scroll = row;
                 break;
             }
             row++;
-            nextSum += knobRange;
-            sum += knobRange;
+            endTravel += knobRange;
+            startTravel += knobRange;
         } while (row <= range);
     }
     return scroll;
@@ -85,14 +85,14 @@ s32 GetScrollListRowAtKnob(struct ScrollList *list, s32 knobY) {
 BOOL AdvanceScrollListShift(struct ScrollList *list) {
     s32 slot;
     s32 cellIndex;
-    s32 done;
+    BOOL done;
 
-    done = 0;
+    done = FALSE;
     list->mStepFrames++;
     list->mShiftY = list->mStepFrames * list->mRowHeight / list->mStepFrameCount;
     if (list->mStepFrames == list->mStepFrameCount) {
         list->mShiftY = done;
-        done = 1;
+        done = TRUE;
     } else if (list->mScrollGoal > list->mScroll) {
         list->mShiftY = -list->mShiftY;
     }
@@ -125,7 +125,7 @@ static inline BOOL IsPointInBox(s32 x, s32 y, const s16 *centerX, const s16 *cen
 }
 
 static inline void StartScrollListStep(struct ScrollList *list) {
-    list->mRepeatCount = list->mRepeatCount + 1;
+    list->mRepeatCount++;
     list->mState = SCROLL_LIST_STATE_STEP;
     if (list->mRepeatCount < 3) {
         list->mStepFrameCount = 0x10;
@@ -145,8 +145,7 @@ void UpdateScrollListInput(struct ScrollList *list) {
     BOOL onDown;
     s32 firstRect;
     u16 knobCell;
-    u32 width;
-    s32 sum;
+    s32 width;
     s32 halfWidth;
     s32 height;
     s32 halfHeight;
@@ -223,8 +222,7 @@ void UpdateScrollListInput(struct ScrollList *list) {
         if (firstRect + 2 == rect && (gTouchState.mFlags & TOUCH_STATE_PRESSED) != 0) {
             knobCell = list->mBarLayout.mFirstCell + 7;
             width = GetCellWidth(2, knobCell) + 1;
-            sum = width + (width >> 0x1f);
-            halfWidth = sum >> 1;
+            halfWidth = width / 2;
             height = GetCellHeight(2, knobCell) + 1;
             halfHeight = height / 2;
             knobX = 0;
@@ -277,13 +275,13 @@ void UpdateScrollListStep(struct ScrollList *list) {
                 slot = cell;
                 do {
                     x = GetCellLayoutX(CELL_LAYER_SUB, (u16) slot);
-                    SetCellLayoutPos(2, (u32) slot, x, GetCellLayoutY(2, (u16) (slot + 1)));
+                    SetCellLayoutPos(2, slot, x, GetCellLayoutY(2, (u16) (slot + 1)));
                     slot++;
                     stepsDone++;
                 } while (stepsDone < slotCount - 1);
             }
             lastCell = cell + slotCount - 1;
-            SetCellLayoutPos(2, (u32) lastCell, GetCellLayoutX(CELL_LAYER_SUB, (u16) lastCell), firstY);
+            SetCellLayoutPos(2, lastCell, GetCellLayoutX(CELL_LAYER_SUB, (u16) lastCell), firstY);
         }
         list->mTopSlot--;
         if (list->mTopSlot < 0) {

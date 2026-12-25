@@ -135,13 +135,6 @@ void UpdateFreeCamera(struct CameraOrbitAngles *angles, struct FieldCamera *fiel
     s32 keys;
     Vec3 *flatForward;
     s32 negatedX;
-    u32 forwardHeld;
-    Vec3 *targetForward;
-    Vec3 *targetBackward;
-    Vec3 *targetSidePlus;
-    Vec3 *targetSideMinus;
-    Vec3 *targetRaise;
-    Vec3 *targetLower;
     u32 pitch;
     Vec3 forward;
     Vec3 side;
@@ -154,36 +147,29 @@ void UpdateFreeCamera(struct CameraOrbitAngles *angles, struct FieldCamera *fiel
         forward.y = 0;
         VEC_Normalize(flatForward, flatForward);
         negatedX = -forward.x;
-        forwardHeld = (gKeyState.mDown & KEY_UP) << 0x10;
         side.x = forward.z;
         side.y = 0;
         side.z = negatedX;
         worldUp.x = 0;
         worldUp.y = 0x1000;
         worldUp.z = 0;
-        if (forwardHeld >> 0x10 != 0) {
-            targetForward = &fieldCamera->mCamera.mTarget;
-            AddScaledVec3(0x400, &forward, targetForward, targetForward);
+        if ((u16) (gKeyState.mDown & KEY_UP) != 0) {
+            AddScaledVec3(0x400, &forward, &fieldCamera->mCamera.mTarget, &fieldCamera->mCamera.mTarget);
         }
         if ((u16) (gKeyState.mDown & KEY_DOWN) != 0) {
-            targetBackward = &fieldCamera->mCamera.mTarget;
-            AddScaledVec3(-0x400, &forward, targetBackward, targetBackward);
+            AddScaledVec3(-0x400, &forward, &fieldCamera->mCamera.mTarget, &fieldCamera->mCamera.mTarget);
         }
         if ((u16) (gKeyState.mDown & KEY_LEFT) != 0) {
-            targetSidePlus = &fieldCamera->mCamera.mTarget;
-            AddScaledVec3(0x400, &side, targetSidePlus, targetSidePlus);
+            AddScaledVec3(0x400, &side, &fieldCamera->mCamera.mTarget, &fieldCamera->mCamera.mTarget);
         }
         if ((u16) (gKeyState.mDown & KEY_RIGHT) != 0) {
-            targetSideMinus = &fieldCamera->mCamera.mTarget;
-            AddScaledVec3(-0x400, &side, targetSideMinus, targetSideMinus);
+            AddScaledVec3(-0x400, &side, &fieldCamera->mCamera.mTarget, &fieldCamera->mCamera.mTarget);
         }
         if ((u16) (gKeyState.mDown & KEY_X) != 0) {
-            targetRaise = &fieldCamera->mCamera.mTarget;
-            AddScaledVec3(0x400, &worldUp, targetRaise, targetRaise);
+            AddScaledVec3(0x400, &worldUp, &fieldCamera->mCamera.mTarget, &fieldCamera->mCamera.mTarget);
         }
         if ((u16) (gKeyState.mDown & KEY_Y) != 0) {
-            targetLower = &fieldCamera->mCamera.mTarget;
-            AddScaledVec3(-0x400, &worldUp, targetLower, targetLower);
+            AddScaledVec3(-0x400, &worldUp, &fieldCamera->mCamera.mTarget, &fieldCamera->mCamera.mTarget);
         }
     } else {
         if ((u16) (keys & KEY_LEFT) != 0) {

@@ -7,6 +7,7 @@
 #include "code_02068654.h"
 #include "code_020a7924.h"
 #include "code_020b2a54.h"
+#include "code_020b60d4.h"
 #include "code_020b7674.h"
 #include "itcm/code_01ff8058.h"
 
@@ -27,13 +28,13 @@ void ComputeCameraAxes(Vec3 *side, Vec3 *upAxis, Vec3 *forward, Vec3 *eye, Vec3 
 void ComputeAllDogsView(struct CameraView *view, Vec3 *orbit, s32 aspect) {
     void *minDogObject;
     void *maxDogObject;
-    s32 frontDepth;
-    s32 frontSide;
-    s32 frontTangent;
+    s32 widthDepth;
+    s32 widthOffset;
+    s32 widthTangent;
     s32 dogCount;
-    s32 topDepth;
-    s32 topSide;
-    s32 topTangent;
+    s32 heightDepth;
+    s32 heightOffset;
+    s32 heightTangent;
     s32 tangent;
     s32 angle;
     s32 negatedX;
@@ -70,19 +71,17 @@ void ComputeAllDogsView(struct CameraView *view, Vec3 *orbit, s32 aspect) {
     dogCount = ComputeDogCenter(&center);
     if (dogCount == 0) {
         view->mPos = *orbit;
-        negatedX = -(&view->mPos)->x;
+        negatedX = -view->mPos.x;
         backDir.y = 0;
         backDir.x = negatedX;
-        backDir.z = -(&view->mPos)->z;
+        backDir.z = -view->mPos.z;
         distance = gCameraGroundTargetDistance;
         NormalizeAndGetLength(&backDir, &backDir);
-        flatPos.x = (&view->mPos)->x;
+        flatPos.x = view->mPos.x;
         flatPos.y = 0;
-        flatPos.z = (&view->mPos)->z;
+        flatPos.z = view->mPos.z;
         AddScaledVec3(distance, &backDir, &flatPos, &view->mTarget);
-        view->mUp.x = 0;
-        view->mUp.y = 0x1000;
-        view->mUp.z = 0;
+        SetVec3_inline(&view->mUp, 0, 0x1000, 0);
         view->mFov = gFieldViewFov;
         return;
     }
@@ -110,12 +109,12 @@ void ComputeAllDogsView(struct CameraView *view, Vec3 *orbit, s32 aspect) {
     VEC_CrossProduct(&upAxis, &middleDir, &side);
     NormalizeAndGetLength(&side, &side);
     VEC_CrossProduct(&side, &upAxis, &forward);
-    frontDepth = VEC_DotProduct(&toMin, &forward);
-    frontSide = VEC_DotProduct(&toMin, &side);
-    if (frontSide <= 0) {
-        frontSide = -frontSide;
+    widthDepth = VEC_DotProduct(&toMin, &forward);
+    widthOffset = VEC_DotProduct(&toMin, &side);
+    if (widthOffset <= 0) {
+        widthOffset = -widthOffset;
     }
-    frontTangent = FX_Div(frontSide, frontDepth);
+    widthTangent = FX_Div(widthOffset, widthDepth);
     FindOutermostDogs(&lowDog, &highDog, &eye, &forward, &upAxis);
     GetDogCameraTarget(GetDogObject(lowDog), &lowPos);
     GetDogCameraTarget(GetDogObject(highDog), &highPos);
@@ -132,28 +131,26 @@ void ComputeAllDogsView(struct CameraView *view, Vec3 *orbit, s32 aspect) {
     VEC_CrossProduct(&heightDir, &side, &upAxis);
     NormalizeAndGetLength(&upAxis, &upAxis);
     VEC_CrossProduct(&side, &upAxis, &forward);
-    topDepth = VEC_DotProduct(&toLow, &forward);
-    topSide = VEC_DotProduct(&toLow, &upAxis);
-    if (topSide <= 0) {
-        topSide = -topSide;
+    heightDepth = VEC_DotProduct(&toLow, &forward);
+    heightOffset = VEC_DotProduct(&toLow, &upAxis);
+    if (heightOffset <= 0) {
+        heightOffset = -heightOffset;
     }
-    topTangent = FX_Div(topSide, topDepth);
+    heightTangent = FX_Div(heightOffset, heightDepth);
     VEC_Subtract(&center, &eye, &toCenter);
     AddScaledVec3(VEC_Mag(&toCenter), &forward, &eye, &center);
-    tangent = FX_Div(frontTangent, aspect);
-    if (tangent < topTangent) {
-        tangent = topTangent;
+    tangent = FX_Div(widthTangent, aspect);
+    if (tangent < heightTangent) {
+        tangent = heightTangent;
     }
     angle = ComputeAtanIdx(tangent);
-    view->mFov = ((s64) angle * 0x1680000 + 0x80000) >> 20;
+    view->mFov = AngleToFixedDegrees_inline(angle);
     if (dogCount == 1) {
         view->mFov = gCameraOneDogFov;
     }
     view->mPos = eye;
     view->mTarget = center;
-    view->mUp.x = 0;
-    view->mUp.y = 0x1000;
-    view->mUp.z = 0;
+    SetVec3_inline(&view->mUp, 0, 0x1000, 0);
 }
 
 void FindViewEdgePoints(Vec3 *minPoint, Vec3 *maxPoint, Vec3 *eye, Vec3 *forward, Vec3 *side, struct ItemObject *item) {
@@ -246,12 +243,12 @@ void FindViewEdgePoints(Vec3 *minPoint, Vec3 *maxPoint, Vec3 *eye, Vec3 *forward
 
 void ComputeDogsAndItemView(struct CameraView *view, Vec3 *orbit, s32 aspect, struct ItemObject *item) {
     s32 dogCount;
-    s32 frontDepth;
-    s32 frontSide;
-    s32 frontTangent;
-    s32 topDepth;
-    s32 topSide;
-    s32 topTangent;
+    s32 widthDepth;
+    s32 widthOffset;
+    s32 widthTangent;
+    s32 heightDepth;
+    s32 heightOffset;
+    s32 heightTangent;
     s32 tangent;
     s32 angle;
     s32 maxFov;
@@ -300,12 +297,12 @@ void ComputeDogsAndItemView(struct CameraView *view, Vec3 *orbit, s32 aspect, st
     VEC_CrossProduct(&upAxis, &middleDir, &side);
     NormalizeAndGetLength(&side, &side);
     VEC_CrossProduct(&side, &upAxis, &forward);
-    frontDepth = VEC_DotProduct(&toMin, &forward);
-    frontSide = VEC_DotProduct(&toMin, &side);
-    if (frontSide <= 0) {
-        frontSide = -frontSide;
+    widthDepth = VEC_DotProduct(&toMin, &forward);
+    widthOffset = VEC_DotProduct(&toMin, &side);
+    if (widthOffset <= 0) {
+        widthOffset = -widthOffset;
     }
-    frontTangent = FX_Div(frontSide, frontDepth);
+    widthTangent = FX_Div(widthOffset, widthDepth);
     FindViewEdgePoints(&lowPoint, &highPoint, &eye, &forward, &upAxis, item);
     VEC_Subtract(&lowPoint, &eye, &toLow);
     VEC_Subtract(&highPoint, &eye, &toHigh);
@@ -318,17 +315,18 @@ void ComputeDogsAndItemView(struct CameraView *view, Vec3 *orbit, s32 aspect, st
     VEC_CrossProduct(&heightDir, &side, &upAxis);
     NormalizeAndGetLength(&upAxis, &upAxis);
     VEC_CrossProduct(&side, &upAxis, &forward);
-    topDepth = VEC_DotProduct(&toLow, &forward);
-    topSide = VEC_DotProduct(&toLow, &upAxis) > 0 ? VEC_DotProduct(&toLow, &upAxis) : -VEC_DotProduct(&toLow, &upAxis);
-    topTangent = FX_Div(topSide, topDepth);
+    heightDepth = VEC_DotProduct(&toLow, &forward);
+    heightOffset =
+        VEC_DotProduct(&toLow, &upAxis) > 0 ? VEC_DotProduct(&toLow, &upAxis) : -VEC_DotProduct(&toLow, &upAxis);
+    heightTangent = FX_Div(heightOffset, heightDepth);
     VEC_Subtract(&center, &eye, &toCenter);
     AddScaledVec3(VEC_Mag(&toCenter), &forward, &eye, &center);
-    tangent = FX_Div(frontTangent, aspect);
-    if (tangent < topTangent) {
-        tangent = topTangent;
+    tangent = FX_Div(widthTangent, aspect);
+    if (tangent < heightTangent) {
+        tangent = heightTangent;
     }
     angle = ComputeAtanIdx(tangent);
-    view->mFov = ((s64) angle * 0x1680000 + 0x80000) >> 20;
+    view->mFov = AngleToFixedDegrees_inline(angle);
     if (dogCount == 1 && item == NULL) {
         view->mFov = gCameraOneDogFov;
     } else {
@@ -339,7 +337,5 @@ void ComputeDogsAndItemView(struct CameraView *view, Vec3 *orbit, s32 aspect, st
     }
     view->mPos = eye;
     view->mTarget = center;
-    view->mUp.x = 0;
-    view->mUp.y = 0x1000;
-    view->mUp.z = 0;
+    SetVec3_inline(&view->mUp, 0, 0x1000, 0);
 }

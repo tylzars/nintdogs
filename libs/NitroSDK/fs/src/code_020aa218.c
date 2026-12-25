@@ -98,8 +98,8 @@ void UpdateHeldRopeItem(struct ItemObject *item) {
     struct RopeItemWork *rope;
     void *control;
     void *dog;
-    s32 viewY;
-    struct RopeItemWork *ropeAfter;
+    s32 rightY;
+    struct RopeItemWork *swingRope;
     s32 speed;
     Vec3 heldPos;
     Vec3 aheadPos;
@@ -117,7 +117,7 @@ void UpdateHeldRopeItem(struct ItemObject *item) {
                 PlayItemSound(&item->mSound, 5);
             }
         } else {
-            GetTouchPointFacingCamera(control, rope, &heldPos);
+            GetTouchPointFacingCamera(control, rope->mPoints, &heldPos);
             if (rope->mPoints[0].y < 0) {
                 rope->mPoints[0].y = 0;
             }
@@ -136,9 +136,9 @@ void UpdateHeldRopeItem(struct ItemObject *item) {
         rope->mVelocities[10].z = 0;
     } else {
         GetPosAheadOfCamera(item, &aheadPos, 0x1a000);
-        viewY = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+        rightY = NNS_G3dGlb.mCameraMtx.mRows[1].x;
         rightDir.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-        rightDir.y = viewY;
+        rightDir.y = rightY;
         rightDir.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
         AddScaledVec3(0x3000, &rightDir, &aheadPos, &rope->mPoints[10]);
         rope->mPoints[10].y = 0;
@@ -152,11 +152,11 @@ void UpdateHeldRopeItem(struct ItemObject *item) {
         SignalRopeSweep(item);
         CheckRopeJumps(item);
     }
-    ropeAfter = item->mWork;
-    if (ropeAfter->mPoints[5].y < 0x1000 && ropeAfter->mVelocities[5].y < 0) {
-        PlayItemSoundValue(&item->mSound, 0, VEC_Mag(&ropeAfter->mVelocities[5]));
+    swingRope = item->mWork;
+    if (swingRope->mPoints[5].y < 0x1000 && swingRope->mVelocities[5].y < 0) {
+        PlayItemSoundValue(&item->mSound, 0, VEC_Mag(&swingRope->mVelocities[5]));
     }
-    if (ropeAfter->mPoints[5].y > 0x5000 && (speed = VEC_Mag(&ropeAfter->mVelocities[5])) > 0x1000) {
+    if (swingRope->mPoints[5].y > 0x5000 && (speed = VEC_Mag(&swingRope->mVelocities[5])) > 0x1000) {
         PlayItemSoundValue(&item->mSound, 6, speed);
     }
     item->mMotion.mPos = rope->mPoints[10];
@@ -203,7 +203,7 @@ void UpdateRopeItemState(struct ItemObject *item) {
 
 void PlaceRopeItem(struct ItemObject *item) {
     struct ItemObject *shadow;
-    struct ItemObject *shadowAgain;
+    struct ItemObject *hiddenShadow;
 
     if (item != NULL) {
         item->mModelObject.mPos.x = 0;
@@ -216,8 +216,8 @@ void PlaceRopeItem(struct ItemObject *item) {
         return;
     }
     shadow->mModelObject.mModelFlags |= MODEL_FLAG_HIDDEN;
-    shadowAgain = item->mShadow;
-    shadowAgain->mModelObject.mNode.mListFlags |= 1;
+    hiddenShadow = item->mShadow;
+    hiddenShadow->mModelObject.mNode.mListFlags |= 1;
 }
 
 void UpdateRopeMoveLevel(struct ItemObject *item) {
@@ -283,13 +283,11 @@ void SetDiscShape(s32 shapeIndex, struct ItemObject *item) {
     s32 radius;
     s32 halfHeight;
     s32 hitBase;
-    struct DiscShape *shapeAgain;
 
     shape = &gDiscShapes[shapeIndex];
-    shapeAgain = &gDiscShapes[shapeIndex];
     item->mRadius = shape->mRadius;
     radius = shape->mRadius;
-    halfHeight = shapeAgain->mHalfHeight;
+    halfHeight = shape->mHalfHeight;
     item->mHalfExtents.x = radius;
     item->mHalfExtents.y = halfHeight;
     item->mHalfExtents.z = radius;
@@ -302,7 +300,7 @@ void SetDiscShape(s32 shapeIndex, struct ItemObject *item) {
     item->mFaceWeights[4] = 0x29;
     item->mFaceWeights[5] = 0x29;
     item->mGripLength = shape->mGripLength;
-    item->mGripThickness = shapeAgain->mHalfHeight;
+    item->mGripThickness = shape->mHalfHeight;
     item->mGripOffsetKind = 4;
     item->mUprightAxis = 0;
     item->mHoldKind = 0;
@@ -442,229 +440,79 @@ void ClassifyDiscThrow(struct ItemObject *item, struct Motion *motion, Vec3 *upA
     }
 }
 
-void InitFrisbeeAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
+static inline void InitDiscItem_inline(struct ItemObject *item, NNSFndHeapHandle heap, s32 kind, s32 shapeIndex) {
     struct DiscWork *disc;
 
-    InitItem(item, ITEM_KIND_FRISBEE_A);
+    InitItem(item, kind);
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
     item->mDebugCallback = SkipFrisbeeDebugRows;
-    item->mWork = HeapAlloc(heap, 0x18);
+    item->mWork = HeapAlloc(heap, sizeof(struct DiscWork));
     disc = item->mWork;
-    disc->mSpinPerFrame = NULL;
-    disc->mShape = gDiscShapes;
-    SetDiscShape(0, item);
+    disc->mSpinPerFrame = 0;
+    disc->mShape = &gDiscShapes[shapeIndex];
+    SetDiscShape(shapeIndex, item);
+}
+
+void InitFrisbeeAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
+    InitDiscItem_inline(item, heap, 0x21, 0);
 }
 
 void InitFrisbeeBItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    struct DiscWork *disc;
-
-    InitItem(item, ITEM_KIND_FRISBEE_B);
-    item->mEnterStateCallback = EnterDiscState;
-    item->mUpdateStateCallback = UpdateDiscState;
-    item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mDebugCallback = SkipFrisbeeDebugRows;
-    item->mWork = HeapAlloc(heap, 0x18);
-    disc = item->mWork;
-    disc->mSpinPerFrame = NULL;
-    disc->mShape = &gDiscShapes[1];
-    SetDiscShape(1, item);
+    InitDiscItem_inline(item, heap, 0x22, 1);
 }
 
 void InitFrisbeeCItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    struct DiscWork *disc;
-
-    InitItem(item, ITEM_KIND_FRISBEE_C);
-    item->mEnterStateCallback = EnterDiscState;
-    item->mUpdateStateCallback = UpdateDiscState;
-    item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mDebugCallback = SkipFrisbeeDebugRows;
-    item->mWork = HeapAlloc(heap, 0x18);
-    disc = item->mWork;
-    disc->mSpinPerFrame = NULL;
-    disc->mShape = &gDiscShapes[2];
-    SetDiscShape(2, item);
+    InitDiscItem_inline(item, heap, 0x23, 2);
 }
 
 void InitFrisbeeDItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    struct DiscWork *disc;
-
-    InitItem(item, ITEM_KIND_FRISBEE_D);
-    item->mEnterStateCallback = EnterDiscState;
-    item->mUpdateStateCallback = UpdateDiscState;
-    item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mDebugCallback = SkipFrisbeeDebugRows;
-    item->mWork = HeapAlloc(heap, 0x18);
-    disc = item->mWork;
-    disc->mSpinPerFrame = NULL;
-    disc->mShape = &gDiscShapes[3];
-    SetDiscShape(3, item);
+    InitDiscItem_inline(item, heap, 0x24, 3);
 }
 
 void InitFrisbeeEItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    struct DiscWork *disc;
-
-    InitItem(item, ITEM_KIND_FRISBEE_E);
-    item->mEnterStateCallback = EnterDiscState;
-    item->mUpdateStateCallback = UpdateDiscState;
-    item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mDebugCallback = SkipFrisbeeDebugRows;
-    item->mWork = HeapAlloc(heap, 0x18);
-    disc = item->mWork;
-    disc->mSpinPerFrame = NULL;
-    disc->mShape = &gDiscShapes[4];
-    SetDiscShape(4, item);
+    InitDiscItem_inline(item, heap, 0x25, 4);
 }
 
 void InitFrisbeeFItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    struct DiscWork *disc;
-
-    InitItem(item, ITEM_KIND_FRISBEE_F);
-    item->mEnterStateCallback = EnterDiscState;
-    item->mUpdateStateCallback = UpdateDiscState;
-    item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mDebugCallback = SkipFrisbeeDebugRows;
-    item->mWork = HeapAlloc(heap, 0x18);
-    disc = item->mWork;
-    disc->mSpinPerFrame = NULL;
-    disc->mShape = &gDiscShapes[5];
-    SetDiscShape(5, item);
+    InitDiscItem_inline(item, heap, 0x26, 5);
 }
 
 void InitFrisbeeHItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    struct DiscWork *disc;
-
-    InitItem(item, ITEM_KIND_FRISBEE_H);
-    item->mEnterStateCallback = EnterDiscState;
-    item->mUpdateStateCallback = UpdateDiscState;
-    item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mDebugCallback = SkipFrisbeeDebugRows;
-    item->mWork = HeapAlloc(heap, 0x18);
-    disc = item->mWork;
-    disc->mSpinPerFrame = NULL;
-    disc->mShape = &gDiscShapes[7];
-    SetDiscShape(7, item);
+    InitDiscItem_inline(item, heap, 0x27, 7);
 }
 
 void InitFrisbeeIItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    struct DiscWork *disc;
-
-    InitItem(item, ITEM_KIND_FRISBEE_I);
-    item->mEnterStateCallback = EnterDiscState;
-    item->mUpdateStateCallback = UpdateDiscState;
-    item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mDebugCallback = SkipFrisbeeDebugRows;
-    item->mWork = HeapAlloc(heap, 0x18);
-    disc = item->mWork;
-    disc->mSpinPerFrame = NULL;
-    disc->mShape = &gDiscShapes[8];
-    SetDiscShape(8, item);
+    InitDiscItem_inline(item, heap, 0x28, 8);
 }
 
 void InitFrisbeeJItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    struct DiscWork *disc;
-
-    InitItem(item, ITEM_KIND_FRISBEE_J);
-    item->mEnterStateCallback = EnterDiscState;
-    item->mUpdateStateCallback = UpdateDiscState;
-    item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mDebugCallback = SkipFrisbeeDebugRows;
-    item->mWork = HeapAlloc(heap, 0x18);
-    disc = item->mWork;
-    disc->mSpinPerFrame = NULL;
-    disc->mShape = &gDiscShapes[9];
-    SetDiscShape(9, item);
+    InitDiscItem_inline(item, heap, 0x29, 9);
 }
 
 void InitFrisbeeKItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    struct DiscWork *disc;
-
-    InitItem(item, ITEM_KIND_FRISBEE_K);
-    item->mEnterStateCallback = EnterDiscState;
-    item->mUpdateStateCallback = UpdateDiscState;
-    item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mDebugCallback = SkipFrisbeeDebugRows;
-    item->mWork = HeapAlloc(heap, 0x18);
-    disc = item->mWork;
-    disc->mSpinPerFrame = NULL;
-    disc->mShape = &gDiscShapes[10];
-    SetDiscShape(0xa, item);
+    InitDiscItem_inline(item, heap, 0x2a, 0xa);
 }
 
 void InitFrisbeeLItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    struct DiscWork *disc;
-
-    InitItem(item, ITEM_KIND_FRISBEE_L);
-    item->mEnterStateCallback = EnterDiscState;
-    item->mUpdateStateCallback = UpdateDiscState;
-    item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mDebugCallback = SkipFrisbeeDebugRows;
-    item->mWork = HeapAlloc(heap, 0x18);
-    disc = item->mWork;
-    disc->mSpinPerFrame = NULL;
-    disc->mShape = &gDiscShapes[11];
-    SetDiscShape(0xb, item);
+    InitDiscItem_inline(item, heap, 0x2b, 0xb);
 }
 
 void InitFrisbeeMItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    struct DiscWork *disc;
-
-    InitItem(item, ITEM_KIND_FRISBEE_M);
-    item->mEnterStateCallback = EnterDiscState;
-    item->mUpdateStateCallback = UpdateDiscState;
-    item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mDebugCallback = SkipFrisbeeDebugRows;
-    item->mWork = HeapAlloc(heap, 0x18);
-    disc = item->mWork;
-    disc->mSpinPerFrame = NULL;
-    disc->mShape = &gDiscShapes[12];
-    SetDiscShape(0xc, item);
+    InitDiscItem_inline(item, heap, 0x2c, 0xc);
 }
 
 void InitFrisbeeNItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    struct DiscWork *disc;
-
-    InitItem(item, ITEM_KIND_FRISBEE_N);
-    item->mEnterStateCallback = EnterDiscState;
-    item->mUpdateStateCallback = UpdateDiscState;
-    item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mDebugCallback = SkipFrisbeeDebugRows;
-    item->mWork = HeapAlloc(heap, 0x18);
-    disc = item->mWork;
-    disc->mSpinPerFrame = NULL;
-    disc->mShape = &gDiscShapes[13];
-    SetDiscShape(0xd, item);
+    InitDiscItem_inline(item, heap, 0x2d, 0xd);
 }
 
 void InitFrisbeeOItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    struct DiscWork *disc;
-
-    InitItem(item, ITEM_KIND_FRISBEE_O);
-    item->mEnterStateCallback = EnterDiscState;
-    item->mUpdateStateCallback = UpdateDiscState;
-    item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mDebugCallback = SkipFrisbeeDebugRows;
-    item->mWork = HeapAlloc(heap, 0x18);
-    disc = item->mWork;
-    disc->mSpinPerFrame = NULL;
-    disc->mShape = &gDiscShapes[14];
-    SetDiscShape(0xe, item);
+    InitDiscItem_inline(item, heap, 0x2e, 0xe);
 }
 
 void InitFrisbeeGItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    struct DiscWork *disc;
-
-    InitItem(item, ITEM_KIND_FRISBEE_G);
-    item->mEnterStateCallback = EnterDiscState;
-    item->mUpdateStateCallback = UpdateDiscState;
-    item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mDebugCallback = SkipFrisbeeDebugRows;
-    item->mWork = HeapAlloc(heap, 0x18);
-    disc = item->mWork;
-    disc->mSpinPerFrame = NULL;
-    disc->mShape = &gDiscShapes[6];
-    SetDiscShape(6, item);
+    InitDiscItem_inline(item, heap, 0x2f, 6);
 }
 
 void NopRemoveFrisbeeItem(struct ItemObject *item) {}
@@ -768,53 +616,59 @@ void UpdateDiscGlide(struct ItemObject *item) {
     MtxFx43 spinMtx;
     struct DiscWork *disc;
     s32 speed;
-    s32 temp;
-    s32 temp2;
+    s32 lift;
+    s32 upY;
     s32 oldSpeed;
     s32 curvePush;
-    s32 temp3;
-    s32 temp4;
+    s32 curveY;
+    s32 curveZ;
+    s32 newSpeed;
+    s32 slowScale;
+    s32 partZ;
+    s32 partY;
+    s32 flatLength;
+    s32 upSlope;
     const s16 *sinTable;
     s64 angle;
 
     disc = item->mWork;
     item->mMotion.mVelocity.y += disc->mGravity;
-    if (gDiscLiftDisabled == 0) {
+    if (!gDiscLiftDisabled) {
         speed = FX_Sqrt(MUL_FIXED12_ROUNDED(item->mMotion.mVelocity.x, item->mMotion.mVelocity.x) +
                         MUL_FIXED12_ROUNDED(item->mMotion.mVelocity.z, item->mMotion.mVelocity.z));
         if (speed <= 0) {
             speed = -speed;
         }
-        temp = MUL_FIXED12_ROUNDED(gDiscLiftPerSpeed, speed);
-        if (temp > gDiscMaxLift) {
-            temp = gDiscMaxLift;
+        lift = MUL_FIXED12_ROUNDED(gDiscLiftPerSpeed, speed);
+        if (lift > gDiscMaxLift) {
+            lift = gDiscMaxLift;
         }
-        temp2 = MUL_FIXED12_ROUNDED(item->mMotion.mRotation.mRows[1].y, 0x1000);
-        item->mMotion.mVelocity.y += MUL_FIXED12_ROUNDED(temp2, temp);
+        upY = MUL_FIXED12_ROUNDED(item->mMotion.mRotation.mRows[1].y, 0x1000);
+        item->mMotion.mVelocity.y += MUL_FIXED12_ROUNDED(upY, lift);
         oldSpeed = VEC_Mag(&item->mMotion.mVelocity);
         curvePush = MUL_FIXED12_ROUNDED(gDiscCurvePerSpeed, speed);
         SetVec3_inline(&curve, item->mMotion.mRotation.mRows[1].x, item->mMotion.mRotation.mRows[1].y,
                        item->mMotion.mRotation.mRows[1].z);
         curve.y = 0;
         curve.x = MUL_FIXED12_ROUNDED(curve.x, curvePush);
-        temp3 = MUL_FIXED12_ROUNDED(curve.y, curvePush);
-        temp4 = MUL_FIXED12_ROUNDED(curve.z, curvePush);
-        curve.z = temp4;
-        curve.y = temp3;
+        curveY = MUL_FIXED12_ROUNDED(curve.y, curvePush);
+        curveZ = MUL_FIXED12_ROUNDED(curve.z, curvePush);
+        curve.z = curveZ;
+        curve.y = curveY;
         VEC_Add(&item->mMotion.mVelocity, &curve, &item->mMotion.mVelocity);
-        temp3 = VEC_Mag(&item->mMotion.mVelocity);
-        if (temp3 > oldSpeed) {
-            temp4 = oldSpeed - VEC_Mag(&curve) * 20 / 100;
-            if (temp4 < 0) {
-                temp4 = 0;
+        newSpeed = VEC_Mag(&item->mMotion.mVelocity);
+        if (newSpeed > oldSpeed) {
+            slowScale = oldSpeed - VEC_Mag(&curve) * 20 / 100;
+            if (slowScale < 0) {
+                slowScale = 0;
             }
-            temp4 = FX_Div(temp4, temp3);
-            item->mMotion.mVelocity.x = MUL_FIXED12_ROUNDED(item->mMotion.mVelocity.x, temp4);
-            item->mMotion.mVelocity.y = MUL_FIXED12_ROUNDED(item->mMotion.mVelocity.y, temp4);
-            item->mMotion.mVelocity.z = MUL_FIXED12_ROUNDED(item->mMotion.mVelocity.z, temp4);
+            slowScale = FX_Div(slowScale, newSpeed);
+            item->mMotion.mVelocity.x = MUL_FIXED12_ROUNDED(item->mMotion.mVelocity.x, slowScale);
+            item->mMotion.mVelocity.y = MUL_FIXED12_ROUNDED(item->mMotion.mVelocity.y, slowScale);
+            item->mMotion.mVelocity.z = MUL_FIXED12_ROUNDED(item->mMotion.mVelocity.z, slowScale);
         }
     }
-    if (gDiscDragDisabled == 0) {
+    if (!gDiscDragDisabled) {
         disc->mSpinPerFrame += MUL_FIXED12_ROUNDED(-gDiscSpinDecayRate, disc->mSpinPerFrame);
         item->mMotion.mVelocity.x =
             item->mMotion.mVelocity.x + MUL_FIXED12_ROUNDED(-gDiscAirDragRate, item->mMotion.mVelocity.x);
@@ -829,32 +683,32 @@ void UpdateDiscGlide(struct ItemObject *item) {
         }
     }
     VEC_Add(&item->mMotion.mPos, &item->mMotion.mVelocity, &item->mMotion.mPos);
-    temp = item->mMotion.mRotation.mRows[1].z;
-    temp2 = item->mMotion.mRotation.mRows[1].y;
+    partZ = item->mMotion.mRotation.mRows[1].z;
+    partY = item->mMotion.mRotation.mRows[1].y;
     upAxis.x = item->mMotion.mRotation.mRows[1].x;
-    upAxis.y = temp2;
-    upAxis.z = temp;
+    upAxis.y = partY;
+    upAxis.z = partZ;
     AddScaledVec3(-gDiscPitchPerSpeed, &item->mMotion.mVelocity, &upAxis, &upAxis);
     NormalizeAndGetLength(&upAxis, &upAxis);
-    temp = FX_Sqrt(MUL_FIXED12_ROUNDED(upAxis.x, upAxis.x) + MUL_FIXED12_ROUNDED(upAxis.z, upAxis.z));
-    temp2 = upAxis.y;
-    if (temp > 0x199) {
-        temp3 = FX_Div(temp2, temp);
-        if (temp3 < disc->mMinUpSlope) {
-            upAxis.y = MUL_FIXED12_ROUNDED(temp, disc->mMinUpSlope);
+    flatLength = FX_Sqrt(MUL_FIXED12_ROUNDED(upAxis.x, upAxis.x) + MUL_FIXED12_ROUNDED(upAxis.z, upAxis.z));
+    upY = upAxis.y;
+    if (flatLength > 0x199) {
+        upSlope = FX_Div(upY, flatLength);
+        if (upSlope < disc->mMinUpSlope) {
+            upAxis.y = MUL_FIXED12_ROUNDED(flatLength, disc->mMinUpSlope);
             NormalizeAndGetLength(&upAxis, &upAxis);
         }
     }
-    temp = item->mMotion.mRotation.mRows[0].z;
-    temp2 = item->mMotion.mRotation.mRows[0].y;
+    partZ = item->mMotion.mRotation.mRows[0].z;
+    partY = item->mMotion.mRotation.mRows[0].y;
     sideAxis.x = item->mMotion.mRotation.mRows[0].x;
-    sideAxis.y = temp2;
-    sideAxis.z = temp;
-    temp = item->mMotion.mRotation.mRows[2].z;
-    temp2 = item->mMotion.mRotation.mRows[2].y;
+    sideAxis.y = partY;
+    sideAxis.z = partZ;
+    partZ = item->mMotion.mRotation.mRows[2].z;
+    partY = item->mMotion.mRotation.mRows[2].y;
     forwardAxis.x = item->mMotion.mRotation.mRows[2].x;
-    forwardAxis.y = temp2;
-    forwardAxis.z = temp;
+    forwardAxis.y = partY;
+    forwardAxis.z = partZ;
     VEC_CrossProduct(&sideAxis, &upAxis, &forwardAxis);
     NormalizeAndGetLength(&forwardAxis, &forwardAxis);
     VEC_CrossProduct(&upAxis, &forwardAxis, &sideAxis);
@@ -888,7 +742,8 @@ void UpdateDiscDropped(struct ItemObject *item) {
     Vec3 *upPtr;
     s32 upZ;
     s32 upY;
-    s32 temp;
+    s32 pitchScale;
+    s32 upSlope;
     Vec3 *upUnit;
     s32 flatZ;
     s32 flatX;
@@ -912,7 +767,7 @@ void UpdateDiscDropped(struct ItemObject *item) {
 
     disc = item->mWork;
     item->mMotion.mVelocity.y += gDiscDefaultGravity;
-    if (gDiscDragDisabled == 0) {
+    if (!gDiscDragDisabled) {
         spin = disc->mSpinPerFrame;
         spinDecay = -gDiscSpinDecayRate;
         disc->mSpinPerFrame = spin + MUL_FIXED12_ROUNDED(spinDecay, spin);
@@ -929,11 +784,11 @@ void UpdateDiscDropped(struct ItemObject *item) {
     upPtr = &upAxis;
     upZ = item->mMotion.mRotation.mRows[1].z;
     upY = item->mMotion.mRotation.mRows[1].y;
-    temp = -gDiscPitchPerSpeed;
+    pitchScale = -gDiscPitchPerSpeed;
     upAxis.x = item->mMotion.mRotation.mRows[1].x;
     upAxis.y = upY;
     upAxis.z = upZ;
-    AddScaledVec3(temp, &item->mMotion.mVelocity, upPtr, upPtr);
+    AddScaledVec3(pitchScale, &item->mMotion.mVelocity, upPtr, upPtr);
     upUnit = &upAxis;
     NormalizeAndGetLength(upUnit, upUnit);
     flatZ = upAxis.z;
@@ -941,8 +796,8 @@ void UpdateDiscDropped(struct ItemObject *item) {
     flatLength = FX_Sqrt(MUL_FIXED12_ROUNDED(flatX, flatX) + MUL_FIXED12_ROUNDED(flatZ, flatZ));
     unitUpY = upAxis.y;
     if (flatLength > 0x199) {
-        temp = FX_Div(unitUpY, flatLength);
-        if (temp < disc->mMinUpSlope) {
+        upSlope = FX_Div(unitUpY, flatLength);
+        if (upSlope < disc->mMinUpSlope) {
             raisedUp = &upAxis;
             upAxis.y = MUL_FIXED12_ROUNDED(flatLength, disc->mMinUpSlope);
             NormalizeAndGetLength(raisedUp, raisedUp);
@@ -1023,7 +878,7 @@ void UpdateDiscBounced(struct ItemObject *item) {
     disc = item->mWork;
     item->mMotion.mVelocity.y += gDiscDefaultGravity;
     velYPtr = &item->mMotion.mVelocity.y;
-    if (gDiscDragDisabled == 0) {
+    if (!gDiscDragDisabled) {
         spin = disc->mSpinPerFrame;
         spinDecay = -gDiscSpinDecayRate;
         disc->mSpinPerFrame = spin + MUL_FIXED12_ROUNDED(spinDecay, spin);
@@ -1332,7 +1187,7 @@ s32 UpdateDiscDrag(struct ItemObject *item) {
                            ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceDiscOffDog, NULL,
                            BounceDiscOnFloor, (s32(*)()) BounceDiscOffWall, CatchOrFreeDiscOnDogTouch);
     }
-    if (DoesFieldScaleThrowBySwipe() != 0) {
+    if (DoesFieldScaleThrowBySwipe()) {
         ThrowDiscLerpScales_inline(item, control, &swipeX, &swipeY);
     } else {
         ThrowDiscFixedScales_inline(item, control, &swipeX, &swipeY);
@@ -1345,7 +1200,7 @@ s32 UpdateDiscDrag(struct ItemObject *item) {
                        item->mMotion.mRotation.mRows[1].z);
         ClassifyDiscThrow(item, &item->mMotion, &upRow, swipeX, swipeY);
     }
-    if (DoesFieldScaleThrowBySwipe() != 0) {
+    if (DoesFieldScaleThrowBySwipe()) {
         if (strength < gDiscSoftSwipe) {
             disc->mGravity = gDiscSoftGravity;
         } else if (strength < gDiscHardSwipe) {
@@ -1475,8 +1330,8 @@ struct DiscShape gDiscShapes[15] = {
     {0x19a, 0x59a, 0x1000, 0x1000}, {0x19a, 0x59a, 0x1000, 0x1000}, {0x19a, 0x852, 0x1800, 0x1800},
 };
 
-s32 SkipFrisbeeDebugRows(s32 item, s32 number) {
-    return (number + 2) & 0xff;
+s32 SkipFrisbeeDebugRows(s32 item, s32 row) {
+    return (row + 2) & 0xff;
 }
 
 void LoadBowlModels(struct ModelLoader *loader) {
@@ -1541,7 +1396,7 @@ void ConsumeBowlServings(struct ItemObject *item, s32 amount) {
     struct BowlWork *bowl;
 
     bowl = item->mWork;
-    if ((u16) (s16) (item->mStatus.mKind - 0x38) <= 1) {
+    if (item->mStatus.mKind == ITEM_KIND_WATER || item->mStatus.mKind == ITEM_KIND_MILK) {
         bowl->mServings -= amount / 0x14;
     } else {
         bowl->mServings -= amount / 0x1e;
@@ -1564,7 +1419,6 @@ void InitBowlItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     s32 dogCountFx;
     s32 root;
     s32 scale;
-    s32 scaleAgain;
 
     InitItem(item, gBowlItemKind);
     item->mEnterStateCallback = EnterBowlState;
@@ -1589,8 +1443,8 @@ void InitBowlItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mModelObject.mScale.z = scale;
     item->mModelObject.mScale.y = 0x1000;
     bowl->mServings = TO_FIXED12(gFieldControl->mServings);
-    scaleAgain = bowl->mScale;
-    bowl->mRadius = MUL_FIXED12_ROUNDED(scaleAgain, 0xccd);
+    scale = bowl->mScale;
+    bowl->mRadius = MUL_FIXED12_ROUNDED(scale, 0xccd);
 }
 
 void RemoveBowlItem(struct ItemObject *item) {
@@ -1623,8 +1477,7 @@ void PlaceBowlOnFloor(struct ItemObject *item) {
     bowl->mContentsModel->mScale.y = 0;
     shownModel = bowl->mContentsModel;
     if (shownModel != NULL) {
-        SetModelEmission(shownModel,
-                         (u16) (gEmissionColor.mRed | (gEmissionColor.mGreen << 5) | (gEmissionColor.mBlue << 0xa)));
+        SetModelEmission(shownModel, EMISSION_COLOR15);
     }
     SetModelDiffuse(bowl->mContentsModel, 0x7fff);
     SetModelLightFlags(bowl->mContentsModel, 3);
@@ -1667,19 +1520,19 @@ void BounceBowlOffWall(void *item, Vec3 *push) {
     BounceItemOffWall(item, push, 0, -1);
 }
 
-BOOL ComputeBowlEdgePush(s32 *pos, Vec3 *push) {
+BOOL ComputeBowlEdgePush(Vec3 *pos, Vec3 *push) {
     s32 limit;
     s32 distanceSq;
     s32 distance;
     s32 ratio;
 
-    distanceSq = MUL_FIXED12_ROUNDED_S64(pos[0], pos[0]) + MUL_FIXED12_ROUNDED_S64(pos[2], pos[2]);
+    distanceSq = MUL_FIXED12_ROUNDED_S64(pos->x, pos->x) + MUL_FIXED12_ROUNDED_S64(pos->z, pos->z);
     limit = (gField->mRadius << 1) / 3;
     if (distanceSq > MUL_FIXED12_ROUNDED_S64(limit, limit)) {
         distance = FX_Sqrt(distanceSq);
         ratio = FX_Div(limit - distance, distance);
-        push->x += MUL_FIXED12_ROUNDED_S64(pos[0], ratio);
-        push->z += MUL_FIXED12_ROUNDED_S64(pos[2], ratio);
+        push->x += MUL_FIXED12_ROUNDED_S64(pos->x, ratio);
+        push->z += MUL_FIXED12_ROUNDED_S64(pos->z, ratio);
         return TRUE;
     }
     return FALSE;
@@ -1698,7 +1551,6 @@ void UpdatePlacedBowl(struct ItemObject *item) {
     BOOL isTouching;
     s32 maxRadius;
     Vec3 *edgePtr;
-    struct BowlWork *bowlAgain;
     struct ModelObject *model;
     s32 fill;
     s32 height;
@@ -1714,7 +1566,7 @@ void UpdatePlacedBowl(struct ItemObject *item) {
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
         dog = GetDogObject(dogIndex);
         if (dog != NULL && !IsDogSkippingItemContact(dog)) {
-            isTouching = PushOutOfDogBody(dog, &item->mMotion.mPos.x, bowl->mDogPushRadius[dogIndex], &push);
+            isTouching = PushOutOfDogBody(dog, &item->mMotion.mPos, bowl->mDogPushRadius[dogIndex], &push);
             if (isTouching) {
                 item->mContactFlags |= 1 << (dogIndex + 3);
                 isHit = TRUE;
@@ -1734,12 +1586,12 @@ void UpdatePlacedBowl(struct ItemObject *item) {
     edgePtr->x = 0;
     edgePtr->y = 0;
     edgePtr->z = 0;
-    if (ComputeBowlEdgePush(&item->mMotion.mPos.x, &edgePush)) {
+    if (ComputeBowlEdgePush(&item->mMotion.mPos, &edgePush)) {
         BounceBowlOffWall(item, &edgePush);
     }
-    bowlAgain = item->mWork;
-    model = bowlAgain->mContentsModel;
-    fill = FX_Div(bowlAgain->mServings, bowlAgain->mFullServings);
+    bowl = item->mWork;
+    model = bowl->mContentsModel;
+    fill = FX_Div(bowl->mServings, bowl->mFullServings);
     height = MUL_FIXED12_ROUNDED_S64(fill, 0xb33) + 0x4cd;
     if (height <= 0x4cd) {
         model->mModelFlags |= MODEL_FLAG_HIDDEN;
@@ -1750,8 +1602,7 @@ void UpdatePlacedBowl(struct ItemObject *item) {
     model->mScale.y = height;
     model->mModelMtx = item->mMotion.mRotation;
     if (model != NULL) {
-        SetModelEmission(model,
-                         (u16) (gEmissionColor.mRed | (gEmissionColor.mGreen << 5) | (gEmissionColor.mBlue << 0xa)));
+        SetModelEmission(model, EMISSION_COLOR15);
     }
 }
 
@@ -1796,8 +1647,9 @@ void SetStringToyEnd0JointMtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
     s32 scale;
     s32 upX;
     s32 upY;
-    s32 temp;
+    s32 upZ;
     s32 posY;
+    s32 posZ;
 
     item = (struct ItemObject *) gCurrentModelObject;
     chain = item->mWork;
@@ -1820,7 +1672,7 @@ void SetStringToyEnd0JointMtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
         axes[1].x = -axes[1].x;
         axes[1].y = -axes[1].y;
         axes[1].z = -axes[1].z;
-        temp = jointMtx.mRows[1].z;
+        upZ = jointMtx.mRows[1].z;
         upY = jointMtx.mRows[1].y;
         upX = jointMtx.mRows[1].x;
         GetItemGripPos(item, holder, &mouthPos);
@@ -1830,17 +1682,17 @@ void SetStringToyEnd0JointMtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
         outMtx->mRows[0].z = axes[1].z;
         outMtx->mRows[1].x = upX;
         outMtx->mRows[1].y = upY;
-        outMtx->mRows[1].z = temp;
+        outMtx->mRows[1].z = upZ;
         outMtx->mRows[2].x = axes[0].x;
         outMtx->mRows[2].y = axes[0].y;
         outMtx->mRows[2].z = axes[0].z;
         MTX_Scale43_(&scaleMtx, scale, scale, scale);
         ConcatMtx43(&scaleMtx, outMtx, outMtx);
-        temp = mouthPos.z;
+        posZ = mouthPos.z;
         posY = mouthPos.y;
         outMtx->mRows[3].x = mouthPos.x;
         outMtx->mRows[3].y = posY;
-        outMtx->mRows[3].z = temp;
+        outMtx->mRows[3].z = posZ;
     } else {
         scale = FX_Div(0xb33, 0x1000);
         GetChainPointPos(chain, 0, &endPos);
@@ -1853,11 +1705,11 @@ void SetStringToyEnd0JointMtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
         MI_Copy48B(&chain->mSegmentMtx[0], outMtx);
         MTX_Scale43_(&endScaleMtx, scale, scale, scale);
         ConcatMtx43(&endScaleMtx, outMtx, outMtx);
-        temp = jointPos.z;
+        posZ = jointPos.z;
         posY = jointPos.y;
         outMtx->mRows[3].x = jointPos.x;
         outMtx->mRows[3].y = posY;
-        outMtx->mRows[3].z = temp;
+        outMtx->mRows[3].z = posZ;
     }
 }
 
@@ -1877,8 +1729,9 @@ void SetStringToyEnd1JointMtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
     s32 scale;
     s32 upX;
     s32 upY;
-    s32 temp;
+    s32 upZ;
     s32 posY;
+    s32 posZ;
 
     item = (struct ItemObject *) gCurrentModelObject;
     chain = item->mWork;
@@ -1901,7 +1754,7 @@ void SetStringToyEnd1JointMtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
         axes[1].x = -axes[1].x;
         axes[1].y = -axes[1].y;
         axes[1].z = -axes[1].z;
-        temp = jointMtx.mRows[1].z;
+        upZ = jointMtx.mRows[1].z;
         upY = jointMtx.mRows[1].y;
         upX = jointMtx.mRows[1].x;
         GetItemGripPos(item, holder, &mouthPos);
@@ -1919,110 +1772,69 @@ void SetStringToyEnd1JointMtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
         outMtx->mRows[0].z = sideAxis.z;
         outMtx->mRows[1].x = upX;
         outMtx->mRows[1].y = upY;
-        outMtx->mRows[1].z = temp;
+        outMtx->mRows[1].z = upZ;
         outMtx->mRows[2].x = forwardAxis.x;
         outMtx->mRows[2].y = forwardAxis.y;
         outMtx->mRows[2].z = forwardAxis.z;
         MTX_Scale43_(&scaleMtx, scale, scale, scale);
         ConcatMtx43(&scaleMtx, outMtx, outMtx);
-        temp = mouthPos.z;
+        posZ = mouthPos.z;
         posY = mouthPos.y;
         outMtx->mRows[3].x = mouthPos.x;
         outMtx->mRows[3].y = posY;
-        outMtx->mRows[3].z = temp;
+        outMtx->mRows[3].z = posZ;
     } else {
         scale = FX_Div(0xb33, 0x1000);
         GetChainPointPos(chain, 3, &endPos);
         MI_Copy48B(&chain->mSegmentMtx[2], outMtx);
         MTX_Scale43_(&endScaleMtx, scale, scale, scale);
         ConcatMtx43(&endScaleMtx, outMtx, outMtx);
-        temp = endPos.z;
+        posZ = endPos.z;
         posY = endPos.y;
         outMtx->mRows[3].x = endPos.x;
         outMtx->mRows[3].y = posY;
-        outMtx->mRows[3].z = temp;
+        outMtx->mRows[3].z = posZ;
     }
 }
 
-void SetStringToySegment0Mtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
-    void *chain;
+// Stretches the segment's matrix along the chain from one point to the next.
+static inline void SetStringToySegmentMtx_inline(MtxFx43 *outMtx, s32 segment) {
+    struct PointChain *chain;
     s32 unitScale;
     s32 width;
     s32 length;
     s32 posZ;
     s32 posY;
-    u8 scaleMtx[48];
+    MtxFx43 scaleMtx;
     Vec3 startPos;
     Vec3 endPos;
 
     chain = ((struct ItemObject *) gCurrentModelObject)->mWork;
-    GetChainPointPos(chain, 0, &startPos);
-    GetChainPointPos(chain, 1, &endPos);
+    GetChainPointPos(chain, segment, &startPos);
+    GetChainPointPos(chain, segment + 1, &endPos);
     unitScale = FX_Div(0x1000, 0x1000);
     width = MUL_FIXED12_ROUNDED_S64(unitScale, 0xb33);
     length = VEC_Distance(&endPos, &startPos);
-    MTX_Scale43_(scaleMtx, width, width, MUL_FIXED12_ROUNDED_S64(length, unitScale));
-    MI_Copy48B(chain + 0x20, outMtx);
-    ConcatMtx43(scaleMtx, outMtx, outMtx);
+    MTX_Scale43_(&scaleMtx, width, width, MUL_FIXED12_ROUNDED_S64(length, unitScale));
+    MI_Copy48B(&chain->mSegmentMtx[segment], outMtx);
+    ConcatMtx43(&scaleMtx, outMtx, outMtx);
     posZ = startPos.z;
     posY = startPos.y;
     outMtx->mRows[3].x = startPos.x;
     outMtx->mRows[3].y = posY;
     outMtx->mRows[3].z = posZ;
+}
+
+void SetStringToySegment0Mtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
+    SetStringToySegmentMtx_inline(outMtx, 0);
 }
 
 void SetStringToySegment1Mtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
-    void *chain;
-    s32 unitScale;
-    s32 width;
-    s32 length;
-    s32 posZ;
-    s32 posY;
-    u8 scaleMtx[48];
-    Vec3 startPos;
-    Vec3 endPos;
-
-    chain = ((struct ItemObject *) gCurrentModelObject)->mWork;
-    GetChainPointPos(chain, 1, &startPos);
-    GetChainPointPos(chain, 2, &endPos);
-    unitScale = FX_Div(0x1000, 0x1000);
-    width = MUL_FIXED12_ROUNDED_S64(unitScale, 0xb33);
-    length = VEC_Distance(&endPos, &startPos);
-    MTX_Scale43_(scaleMtx, width, width, MUL_FIXED12_ROUNDED_S64(length, unitScale));
-    MI_Copy48B(&((MtxFx43 *) (chain + 0x20))[1], outMtx);
-    ConcatMtx43(scaleMtx, outMtx, outMtx);
-    posZ = startPos.z;
-    posY = startPos.y;
-    outMtx->mRows[3].x = startPos.x;
-    outMtx->mRows[3].y = posY;
-    outMtx->mRows[3].z = posZ;
+    SetStringToySegmentMtx_inline(outMtx, 1);
 }
 
 void SetStringToySegment2Mtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
-    void *chain;
-    s32 unitScale;
-    s32 width;
-    s32 length;
-    s32 posZ;
-    s32 posY;
-    u8 scaleMtx[48];
-    Vec3 startPos;
-    Vec3 endPos;
-
-    chain = ((struct ItemObject *) gCurrentModelObject)->mWork;
-    GetChainPointPos(chain, 2, &startPos);
-    GetChainPointPos(chain, 3, &endPos);
-    unitScale = FX_Div(0x1000, 0x1000);
-    width = MUL_FIXED12_ROUNDED_S64(unitScale, 0xb33);
-    length = VEC_Distance(&endPos, &startPos);
-    MTX_Scale43_(scaleMtx, width, width, MUL_FIXED12_ROUNDED_S64(length, unitScale));
-    MI_Copy48B(&((MtxFx43 *) (chain + 0x20))[2], outMtx);
-    ConcatMtx43(scaleMtx, outMtx, outMtx);
-    posZ = startPos.z;
-    posY = startPos.y;
-    outMtx->mRows[3].x = startPos.x;
-    outMtx->mRows[3].y = posY;
-    outMtx->mRows[3].z = posZ;
+    SetStringToySegmentMtx_inline(outMtx, 2);
 }
 
 void InitStringToyItem(struct ItemObject *item, NNSFndHeapHandle heap) {
@@ -2036,7 +1848,7 @@ void InitStringToyItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mGripThickness = 0x333;
     item->mGripLength = 0x800;
     item->mGripOffsetKind = 3;
-    item->mWork = HeapAlloc(heap, 0xb0);
+    item->mWork = HeapAlloc(heap, sizeof(struct PointChain));
     chain = item->mWork;
     InitPointChain(chain, heap, 4, 0xb33);
     chain->mEndsSwapped = FALSE;
@@ -2117,7 +1929,7 @@ void EnterStringToyState(struct ItemObject *item) {
     }
 }
 
-void UpdateStringToyPoints(struct ItemObject *item, u8 *startPin, u8 *endPin) {
+void UpdateStringToyPoints(struct ItemObject *item, Vec3 *startPin, Vec3 *endPin) {
     struct PointChain *chain;
     s16 pointIndex;
     struct PointChain *floorChain;
@@ -2233,9 +2045,9 @@ void ComputeStringToyRotations(struct ItemObject *item) {
     Vec3 startPos;
     Vec3 endPos;
     Vec3 direction;
-    u8 pitchMtx[48];
+    MtxFx43 pitchMtx;
     MtxFx43 yawMtx;
-    u8 rollMtx[48];
+    MtxFx43 rollMtx;
 
     chain = item->mWork;
     GetDogObject(item->mStatus.mHolderIndex);
@@ -2254,38 +2066,37 @@ void ComputeStringToyRotations(struct ItemObject *item) {
         } else {
             rollAngle = yawAngle;
         }
-        MTX_RotX43_(pitchMtx, FX_SinCosTable_[(pitchAngle >> 4) << 1], FX_SinCosTable_[((pitchAngle >> 4) << 1) + 1]);
-        MTX_RotY43_(&yawMtx, FX_SinCosTable_[(yawAngle >> 4) << 1], FX_SinCosTable_[((yawAngle >> 4) << 1) + 1]);
-        MTX_RotZ43_(rollMtx, FX_SinCosTable_[((u16) rollAngle >> 4) << 1],
-                    FX_SinCosTable_[(((u16) rollAngle >> 4) << 1) + 1]);
+        MTX_RotX43_(&pitchMtx, SIN_OF_ANGLE(pitchAngle), COS_OF_ANGLE(pitchAngle));
+        MTX_RotY43_(&yawMtx, SIN_OF_ANGLE(yawAngle), COS_OF_ANGLE(yawAngle));
+        MTX_RotZ43_(&rollMtx, SIN_OF_ANGLE((u16) rollAngle), COS_OF_ANGLE((u16) rollAngle));
         segmentMtx = &chain->mSegmentMtx[segment];
-        ConcatMtx43(pitchMtx, &yawMtx, segmentMtx);
-        ConcatMtx43(rollMtx, segmentMtx, segmentMtx);
+        ConcatMtx43(&pitchMtx, &yawMtx, segmentMtx);
+        ConcatMtx43(&rollMtx, segmentMtx, segmentMtx);
     }
 }
 
 void UpdateStringToyDrag(struct ItemObject *item) {
     void *control;
     struct PointChain *chain;
-    u8 touchPos[12];
+    Vec3 touchPos;
     Vec3 frontPos;
     Vec3 releaseVelocity;
 
     control = GetFieldControl(item->mStatus.mControlIndex);
     chain = item->mWork;
     GetPosAheadOfCamera(item, &frontPos, 0x8000);
-    GetTouchPointFacingCamera(control, touchPos, &frontPos);
+    GetTouchPointFacingCamera(control, &touchPos, &frontPos);
     if (!chain->mEndsSwapped) {
-        UpdateStringToyPoints(item, touchPos, NULL);
+        UpdateStringToyPoints(item, &touchPos, NULL);
     } else {
-        UpdateStringToyPoints(item, NULL, touchPos);
+        UpdateStringToyPoints(item, NULL, &touchPos);
     }
     CollideStringToyWithDogs(item);
     ComputeStringToyRotations(item);
     if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) != 0 && !gItemManager->mFreeItemsRequested) {
         return;
     }
-    SetDragVelocity(control, touchPos, gStringToyThrowSideScale, gStringToyThrowUpScale, gStringToyThrowForwardScale,
+    SetDragVelocity(control, &touchPos, gStringToyThrowSideScale, gStringToyThrowUpScale, gStringToyThrowForwardScale,
                     &releaseVelocity);
     if (!chain->mEndsSwapped) {
         SetChainPointVelocity(chain, 0, &releaseVelocity);

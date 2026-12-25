@@ -219,7 +219,8 @@ void RequestCameraView(s32 view, s32 dogIndex) {
                 break;
         }
         RequestDogCameraState(&camera->mDogCamera, dogView, dogIndex, CAMERA_BLEND_DEFAULT);
-        if (dogView == DOG_CAMERA_STATE_MAP_TOOL_DOG && gFieldCamera->mDogCamera.mState != DOG_CAMERA_STATE_FIELD_AT_ENTRY) {
+        if (dogView == DOG_CAMERA_STATE_MAP_TOOL_DOG &&
+            gFieldCamera->mDogCamera.mState != DOG_CAMERA_STATE_FIELD_AT_ENTRY) {
             FaceCameraOrbitToMapToolEntry();
             RequestDogCameraCut(&gFieldCamera->mDogCamera);
         }

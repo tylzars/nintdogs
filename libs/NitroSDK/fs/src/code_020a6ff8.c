@@ -191,8 +191,7 @@ void UpdateItem(struct ItemObject *item) {
         UpdateMoveLevel(&item->mStatus.mMoveLevel, &moved, 0, addBoost, 0);
     }
     if (item->mModelObject.mModel != NULL && item != NULL) {
-        SetModelEmission(&item->mModelObject,
-                         (u16) (gEmissionColor.mRed | (gEmissionColor.mGreen << 5) | (gEmissionColor.mBlue << 0xa)));
+        SetModelEmission(&item->mModelObject, EMISSION_COLOR15);
     }
     item->mPrevPos = item->mMotion.mPos;
     UpdateModelAnims(item);
@@ -316,7 +315,7 @@ BOOL IsItemUpright(struct DogObject *dog, struct ItemObject *item) {
                 axisY = item->mMotion.mRotation.mRows[2].y;
                 break;
         }
-        if (axisY > 0xccd || axisY < (s32) 0xfffff333) {
+        if (axisY > 0xccd || axisY < -0xccd) {
             return TRUE;
         }
     }
@@ -397,28 +396,17 @@ void SetItemLoadCallbacks(void (*queueModels)(struct ModelLoader *), void (*init
 }
 
 void InitShadowedItems(struct ModelLoader *loader, void (*init)()) {
-    void (*initItem)();
     s16 i;
     s32 count;
     s16 shadowStart;
     struct ItemObject *item;
 
-    initItem = init;
-    switch (gItemManager->mLoadKind) {
-        case 0x45:
-            count = 7;
-            break;
-        default:
-            count = 1;
-            break;
-    }
-    shadowStart = 0;
-    while (loader->mObjects[shadowStart].mItemId != ITEM_ID_SHADOW) {
-        shadowStart++;
+    count = GetItemObjectCount_inline(gItemManager->mLoadKind);
+    for (shadowStart = 0; loader->mObjects[shadowStart].mItemId != ITEM_ID_SHADOW; shadowStart++) {
     }
     for (i = 0; i < count; i++) {
         item = loader->mObjects[i].mObject;
-        initItem(item, loader->mHeap);
+        init(item, loader->mHeap);
         SetItemShadow(item, loader->mObjects[shadowStart + i].mObject);
         item->mStatus.mControlIndex = 0;
         item->mItemIndex = gItemManager->mItemCount;

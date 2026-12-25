@@ -74,24 +74,7 @@ void PushItemOffDog(struct ItemObject *item, Vec3 *push, s32 shift) {
     s32 speedY;
 
     clamped = *push;
-    if (clamped.x > 0x333) {
-        clamped.x = 0x333;
-    }
-    if (clamped.y > 0x333) {
-        clamped.y = 0x333;
-    }
-    if (clamped.z > 0x333) {
-        clamped.z = 0x333;
-    }
-    if (clamped.x < -0x333) {
-        clamped.x = -0x333;
-    }
-    if (clamped.y < -0x333) {
-        clamped.y = -0x333;
-    }
-    if (clamped.z < -0x333) {
-        clamped.z = -0x333;
-    }
+    ClampVec3_inline(&clamped, 0x333);
     pos = &item->mMotion.mPos;
     VEC_Add(pos, &clamped, pos);
     for (dogSlot = 0; dogSlot < 3; dogSlot++) {
@@ -103,24 +86,7 @@ void PushItemOffDog(struct ItemObject *item, Vec3 *push, s32 shift) {
         item->mMotion.mVelocity.x += (push->x << shift);
         item->mMotion.mVelocity.z += (push->z << shift);
     }
-    if (item->mMotion.mVelocity.x > 0x99a) {
-        item->mMotion.mVelocity.x = 0x99a;
-    }
-    if (item->mMotion.mVelocity.y > 0x99a) {
-        item->mMotion.mVelocity.y = 0x99a;
-    }
-    if (item->mMotion.mVelocity.z > 0x99a) {
-        item->mMotion.mVelocity.z = 0x99a;
-    }
-    if (item->mMotion.mVelocity.x < -0x99a) {
-        item->mMotion.mVelocity.x = -0x99a;
-    }
-    if (item->mMotion.mVelocity.y < -0x99a) {
-        item->mMotion.mVelocity.y = -0x99a;
-    }
-    if (item->mMotion.mVelocity.z < -0x99a) {
-        item->mMotion.mVelocity.z = -0x99a;
-    }
+    ClampVec3_inline(&item->mMotion.mVelocity, 0x99a);
     if (item->mStatus.mState != ITEM_STATE_FREE) {
         return;
     }

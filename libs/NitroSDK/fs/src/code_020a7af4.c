@@ -84,7 +84,6 @@ void UpdateHeldItem(struct ItemObject *item) {
     }
     NopDogHoldItem(dog);
     item->mIsHolderNotified = TRUE;
-    return;
 }
 
 void SetItemReleaseVelocity(struct ItemObject *item, s32 planarShift, s32 upShift, s32 lift) {
@@ -243,7 +242,6 @@ void RollItem(struct ItemObject *item, s32 rollRate) {
     const s64 *minSquared;
     s32 crossZ;
     Vec3 *axisPtr;
-    const s16 *sinCos;
     MtxFx43 *rotation;
     Vec3 upAxis;
     Vec3 axis;
@@ -263,13 +261,12 @@ void RollItem(struct ItemObject *item, s32 rollRate) {
     crossX = axis.x;
     minSquared = &gMinNormalizeLengthSquared;
     crossZ = axis.z;
-    if (((SQUARE_SUM2(crossX, crossY) + (s64) crossZ * crossZ)) < (*minSquared)) {
+    if (SQUARE_SUM3(crossX, crossY, crossZ) < *minSquared) {
         return;
     }
     axisPtr = &axis;
     NormalizeAndGetLength(axisPtr, axisPtr);
-    sinCos = FX_SinCosTable_;
-    MTX_RotAxis43(&turnMtx, &axis, sinCos[turn >> 4 << 1], sinCos[(turn >> 4 << 1) + 1]);
+    MTX_RotAxis43(&turnMtx, &axis, SIN_OF_ANGLE(turn), COS_OF_ANGLE(turn));
     rotation = &item->mMotion.mRotation;
     ConcatMtx43(rotation, &turnMtx, rotation);
 }

@@ -12,7 +12,7 @@ struct RecycleGroupScene {
     /* 1c1a */ s16 mTouchY;
     /* 1c1c */ u8 pad_1c1c[0xa4];
     /* 1cc0 */ struct ShopParams mShopParams;
-    /* 1cdc */ s32 mGreetingShown;
+    /* 1cdc */ BOOL mGreetingShown;
 };
 
 extern struct SceneHandlers gRecycleGroupSceneHandlers;

@@ -1,8 +1,42 @@
 #pragma once
 
 #include "types.h"
+#include "code_02067c84.h"
+#include "code_02068654.h"
+#include "code_020b2a54.h"
+#include "fixed_vector_operations.h"
+#include "main/code_020208f4.h"
 
-struct CameraView;
+// A 16-bit angle (0x10000 per turn) as fixed-point degrees.
+static inline s32 AngleToFixedDegrees_inline(s32 angle) {
+    return (s32) (((s64) angle * 0x1680000 + 0x80000) >> 20);
+}
+
+// Frames the dog from the eye position: the eye height, the target height and the view angle are scaled by its size.
+static inline void ComputeScaledDogView_inline(struct CameraView *view, Vec3 *eyePos, s32 dogIndex, s32 *fovScalePtr,
+                                               s32 *targetScalePtr, s32 *eyeHeightPtr) {
+    s32 eyeHeight;
+    s32 targetScale;
+    s32 fovScale;
+    void *dog;
+    s32 targetSize;
+    s32 fovSize;
+    s32 angle;
+
+    fovScale = *fovScalePtr;
+    targetScale = *targetScalePtr;
+    eyeHeight = *eyeHeightPtr;
+    dog = GetDogObject(dogIndex);
+    view->mPos = *eyePos;
+    view->mPos.y = eyeHeight;
+    GetDogCameraTarget(dog, &view->mTarget);
+    targetSize = GetDogScale(dog);
+    view->mTarget.y = MUL_FIXED12_ROUNDED(targetScale, targetSize);
+    SetVec3_inline(&view->mUp, 0, 0x1000, 0);
+    fovSize = GetDogScale(dog);
+    angle = ComputeAtanIdx(FX_Div(MUL_FIXED12_ROUNDED(fovScale, fovSize), VEC_Distance(&view->mTarget, &view->mPos)));
+    view->mFov = AngleToFixedDegrees_inline(angle);
+}
 
 extern s32 gDogView8FovScaleKind1;
 extern s32 gDogView8TargetHeightScaleKind1;
