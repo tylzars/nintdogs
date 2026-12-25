@@ -222,66 +222,66 @@ u8 func_020bd6c4(u8 a0) {
     return a0 + 1;
 }
 
-static inline void func_020bd648_inline(struct Unk020bd200 *a0, s32 a1) {
+static inline void func_020bd648_inline(struct AgilityCamera *a0, s32 a1) {
     s32 v1;
 
-    a0->mUnk_00 = a1;
-    v1 = a0->mUnk_00;
+    a0->mState = a1;
+    v1 = a0->mState;
     switch (v1) {
         default:
             return;
         case 0:
-            a0->mUnk_04 = 0;
+            a0->mOrbitAngle = 0;
             return;
         case 1:
-            a0->mUnk_5c = (s16) FindNextCameraDog(-1);
+            a0->mDogIndex = (s16) FindNextCameraDog(-1);
             return;
         case 2:
-            a0->mUnk_5c = (s16) FindNextCameraDog(-1);
-            ComputeAgilityFollowView(&a0->mUnk_08, a0->mUnk_5c);
-            a0->mUnk_58 = 0;
+            a0->mDogIndex = (s16) FindNextCameraDog(-1);
+            ComputeAgilityFollowView(&a0->mFollowView, a0->mDogIndex);
+            a0->mUseCloseView = 0;
             return;
     }
 }
 
-void func_020bd648(struct Unk020bd200 *a0, s32 a1) {
+void func_020bd648(struct AgilityCamera *a0, s32 a1) {
     func_020bd648_inline(a0, a1);
 }
 
-void func_020bd634(struct Unk020bd200 *a0, Vec3 *a1) {
-    *a1 = a0->mUnk_08.mUnk_00;
+void func_020bd634(struct AgilityCamera *a0, Vec3 *a1) {
+    *a1 = a0->mFollowView.mUnk_00;
 }
 
-void func_020bd5f0(struct Unk020bd200 *a0) {
+void func_020bd5f0(struct AgilityCamera *a0) {
     s32 v1;
 
-    if (a0->mUnk_00 != 2) {
+    if (a0->mState != 2) {
         return;
     }
-    v1 = a0->mUnk_5c;
+    v1 = a0->mDogIndex;
     if (v1 == -1) {
         return;
     }
-    ComputeAgilityCloseView(&a0->mUnk_30, v1);
-    a0->mUnk_58 = 1;
+    ComputeAgilityCloseView(&a0->mCloseView, v1);
+    a0->mUseCloseView = 1;
 }
 
-void func_020bd5e4(struct Unk020bd200 *a0) {
-    a0->mUnk_58 = 0;
+void func_020bd5e4(struct AgilityCamera *a0) {
+    a0->mUseCloseView = 0;
 }
 
-void func_020bd4d4(struct Unk020bd200 *a0) {
-    if (func_020a5dcc() == 0xa) {
+void func_020bd4d4(struct AgilityCamera *a0) {
+    if (GetFieldCameraMode() == 0xa) {
         func_020bd648_inline(a0, 0);
     } else {
-        if (func_020a5dcc() != 0xb) {
+        if (GetFieldCameraMode() != 0xb) {
             return;
         }
         func_020bd648_inline(a0, 2);
     }
 }
 
-void func_020bd3bc(struct Unk020bd200 *a0, struct Unk020b8774B *a1) {
+void func_020bd3bc(struct AgilityCamera *a0, struct Unk020b8774B *a1) {
     struct Unk020bd3bcZ *v1;
     const s16 *v2;
     s32 v3;
@@ -319,5 +319,5 @@ void func_020bd3bc(struct Unk020bd200 *a0, struct Unk020b8774B *a1) {
     b12.z = v11;
     VEC_MultAdd(0x1e000, &b12, &v1->mUnk_08, &b0);
     b0.y = 0x5000;
-    ComputeDogView4(a1, &b0, a0->mUnk_5c);
+    ComputeDogView4(a1, &b0, a0->mDogIndex);
 }

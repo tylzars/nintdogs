@@ -54,8 +54,8 @@ struct SceneHandlers gKennelTopSceneHandlers = {0,
                                                 (s32(*)()) NopKennelTopSceneAfterTransfer,
                                                 SetupKennelTopSceneEnter,
                                                 UpdateKennelTopSceneEnter,
-                                                func_0209b15c,
-                                                func_0209b114};
+                                                NopSetupKennelTopSceneLeave,
+                                                UpdateKennelTopSceneLeave};
 
 s32 gKennelIntroShown;
 

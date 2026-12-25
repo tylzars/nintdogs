@@ -92,35 +92,35 @@ void SolveChainConstraints(struct PointChain *rope) {
     }
 }
 
-void InitItemCamera(struct Unk020b3b60 *itemCamera) {
-    itemCamera->mUnk_28 = 0;
+void InitItemCamera(struct ItemCamera *itemCamera) {
+    itemCamera->mState = 0;
 }
 
-void UpdateItemCamera(struct Unk020b3b60 *itemCamera, struct Unk021555f4 *fieldCamera) {
+void UpdateItemCamera(struct ItemCamera *itemCamera, struct FieldCamera *fieldCamera) {
     struct ItemObject *item;
     s32 state;
     struct Unk020b8774B goal;
 
     GetFieldControl(0);
     item = GetItemOrNull_inline2(data_02159e94->mUnk_7a);
-    state = itemCamera->mUnk_28;
+    state = itemCamera->mState;
     switch (state) {
         default:
             return;
         case 0:
-            ComputeMapToolView(&itemCamera->mUnk_00, 0, 0xa000);
-            ApplyCameraView(&itemCamera->mUnk_00, fieldCamera);
+            ComputeMapToolView(&itemCamera->mView, 0, 0xa000);
+            ApplyCameraView(&itemCamera->mView, fieldCamera);
             if (!item) {
                 return;
             }
-            itemCamera->mUnk_28 = 1;
-            ComputeMapToolView(&itemCamera->mUnk_00, 1, 0xa000);
+            itemCamera->mState = 1;
+            ComputeMapToolView(&itemCamera->mView, 1, 0xa000);
             return;
         case 1:
             FindNextCameraDog(-1);
             ComputeMapToolView(&goal, 2, 0xa000);
-            BlendCameraView(&itemCamera->mUnk_00, &itemCamera->mUnk_00, &goal, 0x80, 0x20, 0x40);
-            ApplyCameraView(&itemCamera->mUnk_00, fieldCamera);
+            BlendCameraView(&itemCamera->mView, &itemCamera->mView, &goal, 0x80, 0x20, 0x40);
+            ApplyCameraView(&itemCamera->mView, fieldCamera);
             return;
     }
 }

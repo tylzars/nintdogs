@@ -30,7 +30,7 @@ static inline struct ItemObject *GetDogCameraItem_inline(s32 index) {
     return index < 0 || gItemManager->mItemCount <= index ? 0 : gItemManager->mItems[index];
 }
 
-void UpdateDogCamera(struct Unk020b89fc *camera, struct Unk021555f4 *fieldCamera) {
+void UpdateDogCamera(struct Unk020b89fc *camera, struct FieldCamera *fieldCamera) {
     s32 newMode;
     s32 curMode;
     s32 state;
@@ -195,60 +195,60 @@ void UpdateDogCamera(struct Unk020b89fc *camera, struct Unk021555f4 *fieldCamera
     switch (viewState) {
         case 2:
             GetCameraOrbitViewPos(&orbitPos2);
-            ComputeAllDogsView(&goal, &orbitPos2, func_020a5fcc()->mUnk_00.mAspect);
+            ComputeAllDogsView(&goal, &orbitPos2, GetFieldCamera()->mCamera.mAspect);
             break;
         case 3:
             item = GetDogCameraItem_inline(data_02159e94->mUnk_7a);
             GetCameraOrbitViewPos(&orbitPos3);
-            ComputeDogsAndItemView(&goal, &orbitPos3, func_020a5fcc()->mUnk_00.mAspect, item);
+            ComputeDogsAndItemView(&goal, &orbitPos3, GetFieldCamera()->mCamera.mAspect, item);
             break;
         case 4:
             GetCameraOrbitViewPos(&orbitPos4);
-            ComputeDogView4(&goal, &orbitPos4, func_020a5d54());
+            ComputeDogView4(&goal, &orbitPos4, GetSelectedDogIndex());
             break;
         case 5:
             GetCameraOrbitViewPos(&orbitPos5);
-            ComputeDogView5(&goal, &orbitPos5, func_020a5d54());
+            ComputeDogView5(&goal, &orbitPos5, GetSelectedDogIndex());
             break;
         case 6:
             GetCameraOrbitViewPos(&orbitPos6);
-            ComputeDogView6(&goal, &orbitPos6, func_020a5d54());
+            ComputeDogView6(&goal, &orbitPos6, GetSelectedDogIndex());
             break;
         case 7:
             GetCameraOrbitViewPos(&orbitPos7);
-            ComputeDogView7(&goal, &orbitPos7, func_020a5d54());
+            ComputeDogView7(&goal, &orbitPos7, GetSelectedDogIndex());
             break;
         case 8:
             GetCameraOrbitViewPos(&orbitPos8);
-            ComputeDogView8(&goal, &orbitPos8, func_020a5d54());
+            ComputeDogView8(&goal, &orbitPos8, GetSelectedDogIndex());
             break;
         case 9:
             GetCameraOrbitViewPos(&orbitPos9);
-            ComputeDogView9(&goal, &orbitPos9, func_020a5d54());
+            ComputeDogView9(&goal, &orbitPos9, GetSelectedDogIndex());
             break;
         case 0xa:
             GetCameraOrbitViewPos(&orbitPos10);
-            ComputeDogView10(&goal, &orbitPos10, func_020a5d54());
+            ComputeDogView10(&goal, &orbitPos10, GetSelectedDogIndex());
             break;
         case 0xb:
             GetCameraOrbitViewPos(&orbitPos11);
-            ComputeDogView11(&goal, &orbitPos11, func_020a5d54());
+            ComputeDogView11(&goal, &orbitPos11, GetSelectedDogIndex());
             break;
         case 0xc:
             GetCameraOrbitViewPos(&orbitPos12);
-            ComputeDogView12(&goal, &orbitPos12, func_020a5d54());
+            ComputeDogView12(&goal, &orbitPos12, GetSelectedDogIndex());
             break;
         case 0xd:
             GetCameraOrbitViewPos(&orbitPos13);
-            ComputeDogView13(&goal, &orbitPos13, func_020a5d54());
+            ComputeDogView13(&goal, &orbitPos13, GetSelectedDogIndex());
             break;
         case 0xe:
             GetCameraOrbitViewPos(&orbitPos14);
-            ComputeDogView14(&goal, &orbitPos14, func_020a5d54());
+            ComputeDogView14(&goal, &orbitPos14, GetSelectedDogIndex());
             break;
         case 0xf:
             GetCameraOrbitViewPos(&orbitPos15);
-            ComputeDogView15(&goal, &orbitPos15, func_020a5d54());
+            ComputeDogView15(&goal, &orbitPos15, GetSelectedDogIndex());
             break;
         case 0x10:
             GetCameraOrbitViewPos(&orbitPos16);
@@ -256,16 +256,16 @@ void UpdateDogCamera(struct Unk020b89fc *camera, struct Unk021555f4 *fieldCamera
             break;
         case 0x11:
             GetCameraOrbitViewPos(&orbitPos17);
-            ComputeAllDogsSizedView(&goal, &orbitPos17, func_020a5fcc()->mUnk_00.mAspect);
+            ComputeAllDogsSizedView(&goal, &orbitPos17, GetFieldCamera()->mCamera.mAspect);
             break;
         case 0x12:
             GetCameraOrbitViewPos(&orbitPos18);
-            aspect18 = func_020a5fcc()->mUnk_00.mAspect;
-            ComputeDogSizedView(&goal, &orbitPos18, aspect18, func_020a5d54());
+            aspect18 = GetFieldCamera()->mCamera.mAspect;
+            ComputeDogSizedView(&goal, &orbitPos18, aspect18, GetSelectedDogIndex());
             break;
         case 0x13:
             GetCameraOrbitViewPos(&orbitPos19);
-            ComputeDogView19(&goal, &orbitPos19, func_020a5d54());
+            ComputeDogView19(&goal, &orbitPos19, GetSelectedDogIndex());
             break;
         case 0x14:
             GetCameraOrbitViewPos(&orbitPos20);
@@ -280,11 +280,11 @@ void UpdateDogCamera(struct Unk020b89fc *camera, struct Unk021555f4 *fieldCamera
         case 0x16:
             GetFieldControl(0);
             item22 = GetDogCameraItem_inline(data_02159e94->mUnk_7a);
-            aspect22 = func_020a5fcc()->mUnk_00.mAspect;
-            ComputeRandomItemView(&goal, func_020a5d54(), item22, aspect22);
+            aspect22 = GetFieldCamera()->mCamera.mAspect;
+            ComputeRandomItemView(&goal, GetSelectedDogIndex(), item22, aspect22);
             break;
         case 0x17:
-            ComputeRandomDogView(&goal, func_020a5d54());
+            ComputeRandomDogView(&goal, GetSelectedDogIndex());
             break;
         case 0x18:
             camera->mUnk_74 += 0x20;
@@ -292,13 +292,13 @@ void UpdateDogCamera(struct Unk020b89fc *camera, struct Unk021555f4 *fieldCamera
             break;
         case 0x19:
             GetCameraOrbitViewPos(&orbitPos25);
-            aspect25 = func_020a5fcc()->mUnk_00.mAspect;
-            ComputeDogSizedView2(&goal, &orbitPos25, aspect25, func_020a5d54());
+            aspect25 = GetFieldCamera()->mCamera.mAspect;
+            ComputeDogSizedView2(&goal, &orbitPos25, aspect25, GetSelectedDogIndex());
             break;
         case 0x1a:
             GetCameraOrbitViewPos(&orbitPos26);
-            aspect26 = func_020a5fcc()->mUnk_00.mAspect;
-            ComputeDogSizedNearView(&goal, &orbitPos26, aspect26, func_020a5d54());
+            aspect26 = GetFieldCamera()->mCamera.mAspect;
+            ComputeDogSizedNearView(&goal, &orbitPos26, aspect26, GetSelectedDogIndex());
             break;
         case 0x1b:
             item27 = GetDogCameraItem_inline(data_02159e94->mUnk_7a);

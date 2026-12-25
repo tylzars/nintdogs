@@ -110,7 +110,7 @@ void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
                 return;
             }
             item = FindItem(params->mItemKind, params->mItemId);
-            price = func_0209b034(item, params->mShopKind);
+            price = GetShopPrice(item, params->mShopKind);
             itemId = params->mItemId;
             itemKey.mUnk_00 = params->mItemKind;
             itemKey.mUnk_02 = itemId;
@@ -127,7 +127,7 @@ void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
                     return;
                 case 3:
                     SetMoney(scene->mMoney - scene->mQuantity * price);
-                    if (func_0209a348(item) == 0) {
+                    if (HasSeveralOfItem(item) == 0) {
                         AddItem(&itemKey, (s16) scene->mQuantity);
                     }
                     OrderInterior(itemKey.mUnk_02);

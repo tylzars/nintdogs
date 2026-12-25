@@ -58,7 +58,7 @@ void SetupAccessoryRow(s32 row, s32 itemIndex) {
     unused5 = 0;
     unused6 = 0x2a;
     for (; dogNumber < list->mDogCount; dogNumber++) {
-        isWorn = (item->mId == list->mWornItemIds[func_0209a094(dogNumber)]);
+        isWorn = (item->mId == list->mWornItemIds[GetNthOwnDogIndex(dogNumber)]);
         if (isWorn != 0) {
             buttonImage = 0x29;
         } else {

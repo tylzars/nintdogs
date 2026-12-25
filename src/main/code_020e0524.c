@@ -79,7 +79,7 @@ void UpdateKennelIntroTask(struct KennelIntroTask *task) {
         case 1:
             return;
         case 0x100:
-            if (func_020a59c8() != 0) {
+            if (IsTitleCameraPathDone() != 0) {
                 task->mUnk_04 = 0x101;
                 task->mUnk_06 = 0;
                 return;
@@ -87,7 +87,7 @@ void UpdateKennelIntroTask(struct KennelIntroTask *task) {
             if ((gTouchState.mFlags & 2) == 0 && (u16) (gKeyState.mPressed & 0xc03) == 0) {
                 return;
             }
-            func_020a59e4();
+            SkipTitleCameraPath();
             StopAreaSound(4, 0x1e);
             PlayCommonSound(0x52);
             return;
@@ -119,7 +119,7 @@ void UpdateKennelIntroTask(struct KennelIntroTask *task) {
             }
             task->mUnk_04 = 0x105;
             task->mUnk_06 = 0;
-            func_020a5a00();
+            StartTitleCameraSecondPath();
             return;
         case 0x105:
             task->mUnk_06++;

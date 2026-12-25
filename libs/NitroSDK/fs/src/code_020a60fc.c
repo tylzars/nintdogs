@@ -185,7 +185,7 @@ struct ItemManager *CreateItemManager(s32 *heap) {
     gItemManager->mUnk_28 = CreateModelLoader(heap);
     gItemManager->mUnk_28->mUnk_2c = ItemLoadCallback;
     func_020c8aa0(gItemManager->mUnk_28);
-    func_020066f0(8, func_020a5fdc);
+    func_020066f0(8, PrintItemDebug);
     return gItemManager;
 }
 

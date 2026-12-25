@@ -34,204 +34,205 @@
 #include "code_020c608c.h"
 #include "sound_archive_open_and_lookup.h"
 
-s32 data_02154f00;
-s8 *data_02154efc;
-s32 data_02154f04;
-s32 data_02154ef8;
-OSMessage data_02154f14[1];
-s32 data_02154ef4;
-s32 data_02154ef0;
-OSMessage data_02154f08[1];
-s32 data_02154f0c;
-OSMessage data_02154f10[1];
-OSMessageQueue data_02154f40;
-OSMessageQueue data_02154f2c;
-OSMessageQueue data_02154f18;
-struct Unk02154f54 data_02154f54;
+s32 gMicWaveSampleLimit;
+s8 *gMicWaveWritePos;
+BOOL gRecognizeThreadRunning;
+s32 gMicWaveSampleCount;
+OSMessage gRecognizeRequestMessages[1];
+BOOL gMicWaveRecording;
+BOOL gMicWaveStopRequested;
+OSMessage gRecognizePlayMessages[1];
+BOOL gRecognizeThreadCreated;
+OSMessage gRecognizeDoneMessages[1];
+OSMessageQueue gRecognizeRequestQueue;
+OSMessageQueue gRecognizeDoneQueue;
+OSMessageQueue gRecognizePlayQueue;
+struct RecognizeThread gRecognizeThread;
 
-void func_02099aa4(void *a0) {
-    s32 b0;
-    s32 v2;
-    s32 v3;
-    u32 v1;
+// Runs voice recognition for each request and posts the answer.
+void WorkerRecognizeVoiceLoop(void *arg) {
+    s32 message;
+    s32 mask;
+    s32 result;
+    u32 kind;
     u32 i;
     u32 j;
-    vu16 b4;
+    vu16 zero;
 
-    data_02154f04 = 1;
+    gRecognizeThreadRunning = TRUE;
     for (;;) {
-        ReceiveMessage(&data_02154f40, (OSMessage *) (&b0), 1);
-        v2 = b0 & ~0xff000000;
-        v1 = b0 & 0xff000000;
-        v3 = BuildVoiceInput(gVoiceInput, gRecordSamples, &gRecordedSampleCount, 0, gCapturePeak);
-        if (v1 == 0x10000000) {
-            if (v3 == -3 || v3 == -2) {
-                b4 = 0;
-                MIi_CpuClear16(b4, gRecordSamples, gRecordedSampleCount << 1);
-            } else if (v3 == -4) {
+        ReceiveMessage(&gRecognizeRequestQueue, (OSMessage *) (&message), 1);
+        mask = message & ~0xff000000;
+        kind = message & 0xff000000;
+        result = BuildVoiceInput(gVoiceInput, gRecordSamples, &gRecordedSampleCount, 0, gCapturePeak);
+        if (kind == 0x10000000) {
+            if (result == -3 || result == -2) {
+                zero = 0;
+                MIi_CpuClear16(zero, gRecordSamples, gRecordedSampleCount << 1);
+            } else if (result == -4) {
                 for (i = 0; i < gRecordedSampleCount; i++) {
-                    s32 v4 = gRecordSamples[i] * 0xf;
+                    s32 sample = gRecordSamples[i] * 0xf;
 
-                    if (v4 > 0x7fff) {
-                        v4 = 0x7fff;
-                    } else if (v4 < -0x8000) {
-                        v4 = -0x8000;
+                    if (sample > 0x7fff) {
+                        sample = 0x7fff;
+                    } else if (sample < -0x8000) {
+                        sample = -0x8000;
                     }
-                    gRecordSamples[i] = v4;
+                    gRecordSamples[i] = sample;
                 }
             }
-            SendMessage(&data_02154f18, (OSMessage) 0x504c4159, 0);
+            SendMessage(&gRecognizePlayQueue, (OSMessage) RECOGNIZE_MESSAGE_PLAY, 0);
             i = 0xc00;
         } else {
             i = 0;
         }
-        if (v3 == 0) {
-            v3 = MatchVoiceDictionaries(gVoiceResults, v2, i);
+        if (result == 0) {
+            result = MatchVoiceDictionaries(gVoiceResults, mask, i);
         }
-        if (v3 != -1 && v3 != 0) {
+        if (result != -1 && result != 0) {
             for (j = 0; j < 3; j++) {
                 gVoiceResults[j].mMatchCount = 0;
-                gVoiceResults[j].mError = v3;
+                gVoiceResults[j].mError = result;
             }
         }
         RestartVoiceListening();
-        SendMessage(&data_02154f2c, (OSMessage) (v1 + 0x46494e), 0);
+        SendMessage(&gRecognizeDoneQueue, (OSMessage) (kind + RECOGNIZE_MESSAGE_FINISHED), 0);
     }
 }
 
-void func_020999e8(void) {
-    if (data_02154f0c != 0) {
+void InitRecognizeThread(void) {
+    if (gRecognizeThreadCreated != 0) {
         return;
     }
-    InitMessageQueue(&data_02154f40, data_02154f14, 1);
-    InitMessageQueue(&data_02154f2c, data_02154f10, 1);
-    InitMessageQueue(&data_02154f18, data_02154f08, 1);
-    CreateThread(&data_02154f54.mUnk_00, func_02099aa4, 0, &data_02154f54 + 1, 0x600, 0x18);
-    OS_WakeupThreadDirect(&data_02154f54.mUnk_00);
-    data_02154f0c = 1;
+    InitMessageQueue(&gRecognizeRequestQueue, gRecognizeRequestMessages, 1);
+    InitMessageQueue(&gRecognizeDoneQueue, gRecognizeDoneMessages, 1);
+    InitMessageQueue(&gRecognizePlayQueue, gRecognizePlayMessages, 1);
+    CreateThread(&gRecognizeThread.mThread, WorkerRecognizeVoiceLoop, NULL, &gRecognizeThread + 1, 0x600, 0x18);
+    OS_WakeupThreadDirect(&gRecognizeThread.mThread);
+    gRecognizeThreadCreated = TRUE;
 }
 
-s32 func_020999c8(s32 a0, s32 a1) {
-    return SendMessage(&data_02154f40, (OSMessage) (a0 + a1), 0);
+s32 RequestRecognize(s32 mask, s32 kind) {
+    return SendMessage(&gRecognizeRequestQueue, (OSMessage) (mask + kind), 0);
 }
 
-s32 func_02099984(void) {
-    s32 b0;
+s32 PollRecognizeDone(void) {
+    s32 message;
 
-    ReceiveMessage(&data_02154f2c, (OSMessage *) (&b0), 0);
-    return (b0 & -0xff000001) == 0x46494e ? b0 & 0xf0000000 : 0;
+    ReceiveMessage(&gRecognizeDoneQueue, (OSMessage *) (&message), 0);
+    return (message & -0xff000001) == RECOGNIZE_MESSAGE_FINISHED ? message & 0xf0000000 : 0;
 }
 
-s32 func_02099940(void) {
-    s32 b0;
+s32 WaitRecognizeDone(void) {
+    s32 message;
 
-    ReceiveMessage(&data_02154f2c, (OSMessage *) (&b0), 1);
-    return (b0 & -0xff000001) == 0x46494e ? b0 & 0xf0000000 : 0;
+    ReceiveMessage(&gRecognizeDoneQueue, (OSMessage *) (&message), 1);
+    return (message & -0xff000001) == RECOGNIZE_MESSAGE_FINISHED ? message & 0xf0000000 : 0;
 }
 
-void func_020998f8(void) {
-    s32 b0;
+void PlayRecordedVoiceIfAsked(void) {
+    s32 message;
 
-    ReceiveMessage(&data_02154f18, (OSMessage *) (&b0), 0);
-    if (b0 != 0x504c4159) {
+    ReceiveMessage(&gRecognizePlayQueue, (OSMessage *) (&message), 0);
+    if (message != RECOGNIZE_MESSAGE_PLAY) {
         return;
     }
     PlayRecordedVoice();
 }
 
-s32 func_020998e8(void) {
-    return data_02154f04;
+BOOL IsRecognizeThreadRunning(void) {
+    return gRecognizeThreadRunning;
 }
 
-u16 *func_020998c8(s32 a0) {
-    return gVoiceDictionaryRefs[0]->mEntries[a0].mPattern->mUpperEnvelope;
+u16 *GetEntryUpperEnvelope(s32 entry) {
+    return gVoiceDictionaryRefs[0]->mEntries[entry].mPattern->mUpperEnvelope;
 }
 
-u16 *func_020998a8(s32 a0) {
-    return gVoiceDictionaryRefs[0]->mEntries[a0].mPattern->mLowerEnvelope;
+u16 *GetEntryLowerEnvelope(s32 entry) {
+    return gVoiceDictionaryRefs[0]->mEntries[entry].mPattern->mLowerEnvelope;
 }
 
-u16 *func_02099890(void) {
+u16 *GetInputUpperEnvelope(void) {
     return gVoiceInput->mPattern->mUpperEnvelope;
 }
 
-u16 *func_02099878(void) {
+u16 *GetInputLowerEnvelope(void) {
     return gVoiceInput->mPattern->mLowerEnvelope;
 }
 
-s32 func_02099870(void) {
+s32 GetEnvelopeSliceCount(void) {
     return 0x30;
 }
 
-s32 func_02099868(void) {
+s32 GetEntryPatternCount(void) {
     return 1;
 }
 
-s32 func_02099860(s32 a0) {
+s32 NopVoiceSlot(s32 slot) {
     return 1;
 }
 
-s32 func_02099844(s32 a0) {
-    data_02154f00 = a0 * 0x1f40;
-    return a0 * 0x1f40 + 0xc;
+s32 SetMicWaveSeconds(s32 seconds) {
+    gMicWaveSampleLimit = seconds * MIC_SAMPLE_RATE;
+    return seconds * MIC_SAMPLE_RATE + 0xc;
 }
 
-void func_020997f0(struct WaveData *a0) {
-    if (!a0) {
+void StartMicWaveRecording(struct WaveData *wave) {
+    if (!wave) {
         return;
     }
-    data_02154ef4 = 1;
-    data_02154ef8 = 0;
-    data_02154efc = a0->mSamples;
-    data_02154ef0 = 0;
+    gMicWaveRecording = TRUE;
+    gMicWaveSampleCount = 0;
+    gMicWaveWritePos = wave->mSamples;
+    gMicWaveStopRequested = FALSE;
 }
 
-void func_020997dc(void) {
-    data_02154ef0 = 1;
+void StopMicWaveRecording(void) {
+    gMicWaveStopRequested = TRUE;
 }
 
-void func_020996c8(void) {
-    struct MicSampleBlock *v1;
-    u32 v2;
-    u32 v3;
-    u32 v4;
-    s32 v7;
-    s32 v9;
+void UpdateMicWaveRecording(void) {
+    struct MicSampleBlock *block;
+    u32 blockCount;
+    u32 count;
+    u32 index;
+    s32 sample;
+    s32 stopRequested;
 
-    if (data_02154ef4 == 0) {
+    if (gMicWaveRecording == 0) {
         return;
     }
-    v1 = func_02097328();
-    v3 = data_02154f00 - data_02154ef8;
-    v2 = v1->mSampleCount;
-    if (v3 > v2) {
-        v3 = v2;
+    block = GetMicSamples();
+    count = gMicWaveSampleLimit - gMicWaveSampleCount;
+    blockCount = block->mSampleCount;
+    if (count > blockCount) {
+        count = blockCount;
     } else {
-        data_02154ef0 = 1;
+        gMicWaveStopRequested = TRUE;
     }
-    v4 = 0;
-    while (v4 < v3) {
-        v7 = v1->mSamples[v4] * 0x96 / 100;
-        v4++;
-        if (v7 > 0x7ff0) {
-            v7 = 0x7ff0;
-        } else if (v7 < -0x7ff0) {
-            v7 = -0x7ff0;
+    index = 0;
+    while (index < count) {
+        sample = block->mSamples[index] * 0x96 / 100;
+        index++;
+        if (sample > 0x7ff0) {
+            sample = 0x7ff0;
+        } else if (sample < -0x7ff0) {
+            sample = -0x7ff0;
         }
-        *data_02154efc++ = v7 >> 8;
+        *gMicWaveWritePos++ = sample >> 8;
     }
-    v9 = data_02154ef0;
-    data_02154ef8 += v3;
-    if (v9 == 1) {
-        data_02154ef4 = 0;
+    stopRequested = gMicWaveStopRequested;
+    gMicWaveSampleCount += count;
+    if (stopRequested == 1) {
+        gMicWaveRecording = FALSE;
     }
 }
 
-void func_02099670(struct WaveData *a0, s32 a1, s32 a2) {
-    func_02097a2c(a0, 0, 0, 0x1f40, 0, data_02154ef8);
-    func_02097ac0(a1, a2, 0x3c, a0);
+void SetMicWaveInstrument(struct WaveData *wave, s32 bankId, s32 instrument) {
+    WriteWaveHeader(wave, VOICE_WAVE_8BIT, 0, MIC_SAMPLE_RATE, 0, gMicWaveSampleCount);
+    SetInstrumentWave(bankId, instrument, 0x3c, wave);
 }
 
-s32 func_02099660(void) {
-    return data_02154ef4;
+BOOL IsMicWaveRecording(void) {
+    return gMicWaveRecording;
 }

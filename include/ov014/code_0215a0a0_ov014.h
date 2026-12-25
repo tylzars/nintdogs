@@ -6,7 +6,7 @@
 #include "code_02002e40.h"
 
 struct Unk02007344;
-struct Unk020bad7c;
+struct CameraPathData;
 struct Font;
 struct EventMessageScreen;
 
@@ -14,7 +14,7 @@ struct EventMessageScreen {
     /* 000 */ s16 mSelectedChoice;
     /* 002 */ u8 pad_02[0x2];
     /* 004 */ void *mView3d;
-    /* 008 */ struct Unk020bad7c *mMessageFile;
+    /* 008 */ struct CameraPathData *mMessageFile;
     /* 00c */ struct Unk020cb9f8 mMessages;
     /* 038 */ struct Unk020cbf5c mWindowState;
     /* 398 */ struct Unk02007344 *mTextChars;

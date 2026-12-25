@@ -466,13 +466,13 @@ u16 *GetSelectedDogMessageInsert(s32 tag, s32 index) {
     text = gEmptyDogMessageInsert;
     switch (tag) {
         case 0x30002:
-            nameDog = GetDogObject(func_020a5d54());
+            nameDog = GetDogObject(GetSelectedDogIndex());
             if (nameDog != NULL) {
                 text = GetDogSaveData(nameDog)->mName;
             }
             break;
         case 0x30005:
-            wordDog = GetDogObject(func_020a5d54());
+            wordDog = GetDogObject(GetSelectedDogIndex());
             if (wordDog != NULL) {
                 text = func_020cabcc(GetDogSex(wordDog), index);
             }
@@ -542,7 +542,7 @@ u16 *GetFieldMessageInsert(s32 tag, s32 index) {
             text = GetDogSaveData(GetDogObject(dogSlot))->mName;
             break;
         case 0x30005:
-            dog = GetDogObject(func_020a5d54());
+            dog = GetDogObject(GetSelectedDogIndex());
             if (dog != NULL) {
                 text = func_020cabcc(GetDogSex(dog), index);
             }

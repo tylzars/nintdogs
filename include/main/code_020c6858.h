@@ -33,7 +33,7 @@ void LoadKennelDog(struct DogSaveData **dog, u8 (**info)[0x13c], s32 *heap, s32 
 #include "main/code_020c665c.h"
 
 struct Unk02081174;
-struct Unk020bad7c;
+struct CameraPathData;
 struct Unk020c7c48W;
 struct Unk020ff1b4Y;
 struct Unk02130fb0;

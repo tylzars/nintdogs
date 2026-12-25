@@ -322,8 +322,8 @@ void UpdateDogState776(struct DogObject *dog) {
     if (target) {
         if (dog->mDogIndex == GetFocusDogIndex()) {
             if (IsSelectedOrFocusDog(dog) != 0) {
-                func_020a5a1c(1, -1);
-                part = &func_020a5fcc()->mUnk_88;
+                RequestCameraView(1, -1);
+                part = &GetFieldCamera()->mDogCamera;
                 part->mUnk_6c = 0;
             }
             ReleaseFocusDog(dog->mDogIndex);
@@ -532,7 +532,7 @@ void GetFlatViewDirection(void *out) {
     if (manager->mFieldControl == NULL) {
         manager->mFieldControl = gDogFieldControl;
         forward = &gDogManager->mUnk_68;
-        *forward = data_02159e94->mUnk_1c->mUnk_00.mForward;
+        *forward = data_02159e94->mUnk_1c->mCamera.mForward;
         FlattenDirection(forward);
     }
     *dest = gDogManager->mUnk_68;
@@ -2649,7 +2649,7 @@ void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
                         s32 angle;
                         s32 radius;
 
-                        func_020a5c2c(&cameraDir);
+                        GetFieldCameraPos(&cameraDir);
                         angle = FX_Atan2Idx(cameraDir.x, cameraDir.z) >> 4;
                         radius = gField->mUnk_0c - 0x2008;
                         dog->mPos.x = MulFixedRounded_inline(radius, FX_SinCosTable_[angle * 2]);
@@ -2687,7 +2687,7 @@ void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
                 dog->mState = 0x4d3;
                 dog->mPartnerDogIndex = 0;
                 dog->mCollisionMask |= 5;
-                func_020a5900(dog->mPartnerDogIndex);
+                ShowAgilityCameraCloseView(dog->mPartnerDogIndex);
                 break;
             case 1:
                 ResetDogStats(dog);
@@ -3528,7 +3528,7 @@ void RequestDogHeardReaction(struct DogObject *dog) {
         dog->mSaveData->mStats[1] = 0x2710;
     }
     ResetDogStat6(dog);
-    if (dog->mDogIndex == func_020a5d54()) {
+    if (dog->mDogIndex == GetSelectedDogIndex()) {
         switch (dog->mCurrentKind) {
             default:
                 delay = PickRandomBelow_inline(5);
@@ -3759,7 +3759,7 @@ static inline BOOL HasVoiceDogAction(const struct DogObject *dog, s16 action, u8
 }
 
 void UpdateDogVoiceReaction(struct DogObject *dog) {
-    s8 selectedDog = func_020a5d54();
+    s8 selectedDog = GetSelectedDogIndex();
     struct Unk0203b934_108 *control = data_02159e94;
     s32 heard = GetHeardIndex(control);
     s16 heardFlag = control->mUnk_3a;
@@ -4106,7 +4106,7 @@ void SetDogLookAtTarget(struct DogObject *dog) {
 }
 
 void SetDogLookAtCamera(struct DogObject *dog) {
-    dog->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+    dog->mLookTargetPos = data_02159e94->mUnk_1c->mCamera.mPos;
     SetDogLookTargetPair(dog);
 }
 
@@ -4744,7 +4744,7 @@ BOOL IsSelectedOrFocusDog(struct DogObject *dog) {
 
     dogIndex = dog->mDogIndex;
     result = 1;
-    if (dogIndex != func_020a5d54() && dogIndex != gDogManager->mFocusDogIndex) {
+    if (dogIndex != GetSelectedDogIndex() && dogIndex != gDogManager->mFocusDogIndex) {
         result = 0;
     }
     return result;
@@ -4756,10 +4756,10 @@ static inline void SetDogCameraHold_inline(struct Unk020b89fc *a0, s32 a1) {
 
 void func_02039948(struct DogObject *dog) {
     if (dog->mDogIndex == gDogManager->mFocusDogIndex) {
-        SetDogCameraHold_inline(&func_020a5fcc()->mUnk_88, 1);
+        SetDogCameraHold_inline(&GetFieldCamera()->mDogCamera, 1);
         return;
     }
-    SetDogCameraHold_inline(&func_020a5fcc()->mUnk_88, 0);
+    SetDogCameraHold_inline(&GetFieldCamera()->mDogCamera, 0);
 }
 
 static inline void SetVariantDogNextAnim(struct DogObject *dog, s32 slot, s32 animId) {
@@ -6905,7 +6905,7 @@ void ShiftDogAndEndState(struct DogObject *dog) {
     struct ItemObject *item;
     Vec3 forward;
 
-    forward = data_02159e94->mUnk_1c->mUnk_00.mForward;
+    forward = data_02159e94->mUnk_1c->mCamera.mForward;
     angleIndex = FX_Atan2Idx(forward.x, forward.z) >> 4 << 1;
     sinCosTable = FX_SinCosTable_;
     dog->mPos.x = sinCosTable[angleIndex] * 0xc + dog->mPos.x;
@@ -7187,7 +7187,7 @@ BOOL IsItemFarFromCamera(void *dogArg, struct ItemObject *item, s32 shortRange) 
     Vec3 itemPos;
 
     dog = dogArg;
-    func_020a5c2c(&cameraPos);
+    GetFieldCameraPos(&cameraPos);
     itemPosPtr = &itemPos;
     *itemPosPtr = item->mMotion.mPos;
     distanceSq = MeasureSquaredFloorDistance(&cameraPos, itemPosPtr);
@@ -7213,7 +7213,7 @@ BOOL RollDogCatch(struct DogObject *dog) {
     stat11 = dog->mSaveData->mStats[11];
     item = GetItemOrNullShort_inline(dog->mTargetId - 3);
     if (item) {
-        func_020a5c2c(&cameraPos);
+        GetFieldCameraPos(&cameraPos);
         itemPosPtr = &itemPos;
         *itemPosPtr = item->mMotion.mPos;
         if (MeasureSquaredFloorDistance(&cameraPos, itemPosPtr) > 0x17c4000 || item->mStatus.mFreeFrames < 0x28) {
@@ -7240,7 +7240,7 @@ BOOL RollDogHighCatch(struct DogObject *dog) {
     stat10 = dog->mSaveData->mStats[10];
     item = GetItemOrNullShort_inline(dog->mTargetId - 3);
     if (item) {
-        func_020a5c2c(&cameraPos);
+        GetFieldCameraPos(&cameraPos);
         itemPosPtr = &itemPos;
         *itemPosPtr = item->mMotion.mPos;
         if (MeasureSquaredFloorDistance(&cameraPos, itemPosPtr) > 0x900000 || item->mStatus.mFreeFrames < 0x28) {
@@ -7330,7 +7330,7 @@ void RemoveDogFromFrontRow(struct DogObject *dog) {
     s32 rowEmpty;
 
     RemoveFrontDog(gDogFieldControl, dog->mDogIndex);
-    if (func_020a5d38() == 0) {
+    if (IsDogCameraLow() == 0) {
         return;
     }
     rowEmpty = 1;
@@ -7343,8 +7343,8 @@ void RemoveDogFromFrontRow(struct DogObject *dog) {
     if (rowEmpty == 0) {
         return;
     }
-    func_020a5a1c(1, -1);
-    view = &func_020a5fcc()->mUnk_88;
+    RequestCameraView(1, -1);
+    view = &GetFieldCamera()->mDogCamera;
     view->mUnk_6c = 0;
 }
 
@@ -9446,7 +9446,7 @@ s32 TurnDogToCamera(void *dogArg) {
 
     dog = dogArg;
     dog->mMoveTargetPos = dog->mPos;
-    dog->mFaceTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+    dog->mFaceTargetPos = data_02159e94->mUnk_1c->mCamera.mPos;
     return UpdateDogWalkToTarget(dogArg, 0x300);
 }
 
@@ -9465,7 +9465,7 @@ void TurnDogRightOfCamera(void *dogArg) {
     if (gDogManager->mFieldControl == NULL) {
         gDogManager->mFieldControl = gDogFieldControl;
         viewDirPtr = &gDogManager->mUnk_68;
-        *viewDirPtr = data_02159e94->mUnk_1c->mUnk_00.mForward;
+        *viewDirPtr = data_02159e94->mUnk_1c->mCamera.mForward;
         FlattenDirection(viewDirPtr);
     }
     faceTarget = &dog->mFaceTargetPos;
@@ -9491,7 +9491,7 @@ void TurnDogLeftOfCamera(void *dogArg) {
     if (gDogManager->mFieldControl == NULL) {
         gDogManager->mFieldControl = gDogFieldControl;
         viewDirPtr = &gDogManager->mUnk_68;
-        *viewDirPtr = data_02159e94->mUnk_1c->mUnk_00.mForward;
+        *viewDirPtr = data_02159e94->mUnk_1c->mCamera.mForward;
         FlattenDirection(viewDirPtr);
     }
     viewDir = gDogManager->mUnk_68;
@@ -9517,7 +9517,7 @@ void TurnDogWideRightOfCamera(void *dogArg) {
     if (gDogManager->mFieldControl == NULL) {
         gDogManager->mFieldControl = gDogFieldControl;
         viewDirPtr = &gDogManager->mUnk_68;
-        *viewDirPtr = data_02159e94->mUnk_1c->mUnk_00.mForward;
+        *viewDirPtr = data_02159e94->mUnk_1c->mCamera.mForward;
         FlattenDirection(viewDirPtr);
     }
     faceTarget = &dog->mFaceTargetPos;
@@ -9543,7 +9543,7 @@ void TurnDogWideLeftOfCamera(void *dogArg) {
     if (gDogManager->mFieldControl == NULL) {
         gDogManager->mFieldControl = gDogFieldControl;
         viewDirPtr = &gDogManager->mUnk_68;
-        *viewDirPtr = data_02159e94->mUnk_1c->mUnk_00.mForward;
+        *viewDirPtr = data_02159e94->mUnk_1c->mCamera.mForward;
         FlattenDirection(viewDirPtr);
     }
     viewDir = gDogManager->mUnk_68;
@@ -10151,7 +10151,7 @@ s32 GetDogAnimPose(struct DogObject *dog) {
 static inline BOOL IsSubPoseCameraDog(s32 dogIndex) {
     s32 result = 1;
 
-    if (dogIndex != func_020a5d54() && dogIndex != gDogManager->mFocusDogIndex) {
+    if (dogIndex != GetSelectedDogIndex() && dogIndex != gDogManager->mFocusDogIndex) {
         result = 0;
     }
     return result;
@@ -10218,31 +10218,31 @@ static inline void RequestSubPoseCamera(struct DogObject *dog, s32 pose) {
         case 0:
         case 3:
         default:
-            func_020a5a1c(5, dogIndex);
+            RequestCameraView(5, dogIndex);
             break;
         case 1:
             if (dog->mCandidateTrickIdU == 0x1c) {
-                func_020a5a1c(0xb, dogIndex);
+                RequestCameraView(0xb, dogIndex);
             } else {
-                func_020a5a1c(7, dogIndex);
+                RequestCameraView(7, dogIndex);
             }
             break;
         case 2:
-            func_020a5a1c(9, dogIndex);
+            RequestCameraView(9, dogIndex);
             break;
         case 4:
         case 5:
         case 6:
         case 7:
         case 8:
-            func_020a5a1c(0xd, dogIndex);
+            RequestCameraView(0xd, dogIndex);
             break;
     }
     if (dog->mDogIndex == gDogManager->mFocusDogIndex) {
-        view = &func_020a5fcc()->mUnk_88;
+        view = &GetFieldCamera()->mDogCamera;
         view->mUnk_6c = 1;
     } else {
-        view = &func_020a5fcc()->mUnk_88;
+        view = &GetFieldCamera()->mDogCamera;
         view->mUnk_6c = 0;
     }
 }
@@ -10311,30 +10311,30 @@ void RequestDogPoseCamera(struct DogObject *dog, s32 pose) {
         case 3:
         default:
             if (dogIndex == gDogManager->mFocusDogIndex) {
-                func_020a5a1c(3, dogIndex);
+                RequestCameraView(3, dogIndex);
             } else {
-                func_020a5a1c(2, dogIndex);
+                RequestCameraView(2, dogIndex);
             }
             break;
         case 1:
-            func_020a5a1c(6, dogIndex);
+            RequestCameraView(6, dogIndex);
             break;
         case 2:
-            func_020a5a1c(8, dogIndex);
+            RequestCameraView(8, dogIndex);
             break;
         case 4:
         case 5:
         case 6:
         case 7:
         case 8:
-            func_020a5a1c(0xc, dogIndex);
+            RequestCameraView(0xc, dogIndex);
             break;
     }
     if (dog->mDogIndex == gDogManager->mFocusDogIndex) {
-        view = &func_020a5fcc()->mUnk_88;
+        view = &GetFieldCamera()->mDogCamera;
         view->mUnk_6c = 1;
     } else {
-        view = &func_020a5fcc()->mUnk_88;
+        view = &GetFieldCamera()->mDogCamera;
         view->mUnk_6c = 0;
     }
 }
@@ -10350,31 +10350,31 @@ void RequestDogActionCamera(struct DogObject *dog, s32 pose) {
         case 0:
         case 3:
         default:
-            func_020a5a1c(5, dogIndex);
+            RequestCameraView(5, dogIndex);
             break;
         case 1:
             if (dog->mCandidateTrickIdU == 0x1c) {
-                func_020a5a1c(0xb, dogIndex);
+                RequestCameraView(0xb, dogIndex);
             } else {
-                func_020a5a1c(7, dogIndex);
+                RequestCameraView(7, dogIndex);
             }
             break;
         case 2:
-            func_020a5a1c(9, dogIndex);
+            RequestCameraView(9, dogIndex);
             break;
         case 4:
         case 5:
         case 6:
         case 7:
         case 8:
-            func_020a5a1c(0xd, dogIndex);
+            RequestCameraView(0xd, dogIndex);
             break;
     }
     if (dog->mDogIndex == gDogManager->mFocusDogIndex) {
-        view = &func_020a5fcc()->mUnk_88;
+        view = &GetFieldCamera()->mDogCamera;
         view->mUnk_6c = 1;
     } else {
-        view = &func_020a5fcc()->mUnk_88;
+        view = &GetFieldCamera()->mDogCamera;
         view->mUnk_6c = 0;
     }
 }
@@ -10640,36 +10640,36 @@ static inline void RequestAction4PoseCamera_inline(struct DogObject *dog, s32 po
 
     dogIndex = dog->mDogIndex;
     isCameraTarget = 1;
-    if (dogIndex != func_020a5d54() && dogIndex != gDogManager->mFocusDogIndex) {
+    if (dogIndex != GetSelectedDogIndex() && dogIndex != gDogManager->mFocusDogIndex) {
         isCameraTarget = 0;
     }
     if (isCameraTarget != 0) {
         switch (pose) {
             default:
-                func_020a5a1c(5, dogIndex);
+                RequestCameraView(5, dogIndex);
                 break;
             case 1:
                 if (dog->mCandidateTrickIdU == 0x1c) {
-                    func_020a5a1c(0xb, dogIndex);
+                    RequestCameraView(0xb, dogIndex);
                 } else {
-                    func_020a5a1c(7, dogIndex);
+                    RequestCameraView(7, dogIndex);
                 }
                 break;
             case 2:
-                func_020a5a1c(9, dogIndex);
+                RequestCameraView(9, dogIndex);
                 break;
             case 4:
             case 5:
             case 6:
             case 7:
             case 8:
-                func_020a5a1c(0xd, dogIndex);
+                RequestCameraView(0xd, dogIndex);
                 break;
         }
         if (dog->mDogIndex == gDogManager->mFocusDogIndex) {
-            SetDogCameraHold_inline(&func_020a5fcc()->mUnk_88, 1);
+            SetDogCameraHold_inline(&GetFieldCamera()->mDogCamera, 1);
         } else {
-            SetDogCameraHold_inline(&func_020a5fcc()->mUnk_88, 0);
+            SetDogCameraHold_inline(&GetFieldCamera()->mDogCamera, 0);
         }
     }
 }
@@ -11484,7 +11484,7 @@ BOOL IsDogOutOfFocus(struct DogObject *dog) {
         return FALSE;
     }
     dogIndex = dog->mDogIndex;
-    if (dogIndex != func_020a5d54()) {
+    if (dogIndex != GetSelectedDogIndex()) {
         return TRUE;
     }
     focusIndex = gDogManager->mFocusDogIndex;
@@ -11604,7 +11604,7 @@ BOOL TryStartDogTouchState(struct DogObject *dog, s32 stateBase, s32 pressMask, 
 
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
         dogIndex = dog->mDogIndex;
-        if (dogIndex == func_020a5d54() && dogIndex == gDogManager->mFocusDogIndex) {
+        if (dogIndex == GetSelectedDogIndex() && dogIndex == gDogManager->mFocusDogIndex) {
             turnSide = 7;
             quadrant = 7;
             if (stateBase == 0) {
@@ -11768,7 +11768,7 @@ static inline s32 MulBySquare_inline(s32 value, s32 factor) {
 }
 
 static inline BOOL IsSelectedFocusDog_inline(s32 dogIndex) {
-    return dogIndex == func_020a5d54() && dogIndex == gDogManager->mFocusDogIndex;
+    return dogIndex == GetSelectedDogIndex() && dogIndex == gDogManager->mFocusDogIndex;
 }
 
 BOOL TryStartDogBodyTouchState(struct DogObject *dog) {
@@ -12190,7 +12190,7 @@ void GetDogViewSpot(struct DogObject *dog, Vec3 *spot, Vec3 *viewPos) {
         GetFrontPos(gDogFieldControl, viewPos);
         return;
     }
-    func_020a5c2c(&viewDir);
+    GetFieldCameraPos(&viewDir);
     angleIndex = FX_Atan2Idx(viewDir.x, viewDir.z) >> 4 << 1;
     sinCosTable = FX_SinCosTable_;
     radius = gField->mUnk_0c + 0xffffdff8;
@@ -12202,7 +12202,7 @@ void GetDogViewSpot(struct DogObject *dog, Vec3 *spot, Vec3 *viewPos) {
     if (!viewPos) {
         return;
     }
-    *viewPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+    *viewPos = data_02159e94->mUnk_1c->mCamera.mPos;
 }
 
 void GetDogFaceTargetPos(struct DogObject *dog, Vec3 *targetPos) {
@@ -12215,7 +12215,7 @@ void GetDogFaceTargetPos(struct DogObject *dog, Vec3 *targetPos) {
         if (gDogManager->mFieldControl == NULL) {
             gDogManager->mFieldControl = gDogFieldControl;
             axisPtr = &gDogManager->mUnk_68;
-            *axisPtr = data_02159e94->mUnk_1c->mUnk_00.mForward;
+            *axisPtr = data_02159e94->mUnk_1c->mCamera.mForward;
             FlattenDirection(axisPtr);
         }
         cameraAxis = gDogManager->mUnk_68;
@@ -12225,7 +12225,7 @@ void GetDogFaceTargetPos(struct DogObject *dog, Vec3 *targetPos) {
         offset.z = MUL_FIXED12_ROUNDED(cameraAxis.z, distance);
         GetTouchPointFacingCamera(gDogFieldControl, targetPos, &offset);
     } else {
-        *targetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+        *targetPos = data_02159e94->mUnk_1c->mCamera.mPos;
     }
 }
 
@@ -14955,7 +14955,7 @@ void StopDogPetOrTouchEffect(void) {
 }
 
 void ComputeScreenPointPos(Vec3 *out, Vec3 *screenPos) {
-    struct Unk021555f4 *camera;
+    struct FieldCamera *camera;
     s32 depth;
     s32 fovRatio;
     s32 halfHeight;
@@ -14973,12 +14973,12 @@ void ComputeScreenPointPos(Vec3 *out, Vec3 *screenPos) {
     cameraBack.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
     cameraBack.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
     cameraBack.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
-    camera = func_020a5fcc();
-    fovRatio = FX_Div(camera->mUnk_00.mFovSin, func_020a5fcc()->mUnk_00.mFovCos);
+    camera = GetFieldCamera();
+    fovRatio = FX_Div(camera->mCamera.mFovSin, GetFieldCamera()->mCamera.mFovCos);
     depth = -screenPos->z;
     halfHeight = MUL_FIXED12_ROUNDED(depth, fovRatio);
     pixelSize = MUL_FIXED12_ROUNDED(halfHeight, 0x2b);
-    *out = data_02159e94->mUnk_1c->mUnk_00.mPos;
+    *out = data_02159e94->mUnk_1c->mCamera.mPos;
     AddScaledVec3(pixelSize * screenPos->x >> 0xc, &cameraRight, out, out);
     AddScaledVec3(pixelSize * screenPos->y >> 0xc, &cameraUp, out, out);
     AddScaledVec3(screenPos->z, &cameraBack, out, out);
@@ -15075,7 +15075,7 @@ static inline struct Unk0215a070 *GetEffectSplManager_inline(struct Unk02111fc4 
 }
 
 static inline void CreateDogTouchEmitter_inline(struct Unk02111fc4 *effects, s32 index, s32 emitterId, Vec3 *pos) {
-    struct Unk021555f4 *camera;
+    struct FieldCamera *camera;
     s32 fovRatio;
     struct Unk0215a070 *splManager;
     struct DogManager *manager;
@@ -15084,15 +15084,15 @@ static inline void CreateDogTouchEmitter_inline(struct Unk02111fc4 *effects, s32
     manager = gDogManager;
     manager->mEffectEmitters[index] = SPLManager_CreateEmitter(splManager, emitterId, pos);
     if (gDogManager->mEffectEmitters[index] != NULL) {
-        camera = func_020a5fcc();
-        fovRatio = FX_Div(camera->mUnk_00.mFovSin, func_020a5fcc()->mUnk_00.mFovCos);
+        camera = GetFieldCamera();
+        fovRatio = FX_Div(camera->mCamera.mFovSin, GetFieldCamera()->mCamera.mFovCos);
         gDogManager->mEffectEmitters[index]->mUnk_54 = (s16) MUL_FIXED12_ROUNDED(fovRatio, 0x1c00);
     }
 }
 
 static inline void CreateDogPetEmitter_inline(struct Unk02111fc4 *effects, s32 index, const u16 *emitterIds,
                                               Vec3 *positions, const u8 *posIndices) {
-    struct Unk021555f4 *camera;
+    struct FieldCamera *camera;
     s32 fovRatio;
     struct Unk0215a070 *splManager;
     struct DogManager *manager;
@@ -15102,8 +15102,8 @@ static inline void CreateDogPetEmitter_inline(struct Unk02111fc4 *effects, s32 i
     manager->mEffectEmitters[index] =
         SPLManager_CreateEmitter(splManager, (s16) emitterIds[index], &positions[posIndices[index]]);
     if (gDogManager->mEffectEmitters[index] != NULL) {
-        camera = func_020a5fcc();
-        fovRatio = FX_Div(camera->mUnk_00.mFovSin, func_020a5fcc()->mUnk_00.mFovCos);
+        camera = GetFieldCamera();
+        fovRatio = FX_Div(camera->mCamera.mFovSin, GetFieldCamera()->mCamera.mFovCos);
         gDogManager->mEffectEmitters[index]->mUnk_54 = (s16) MUL_FIXED12_ROUNDED(fovRatio, 0x1c00);
     }
 }
@@ -16231,7 +16231,7 @@ void UpdateDogVoiceAndEffects(void) {
     s16 i;
     struct DogObject *dog;
 
-    selectedIndex = func_020a5d54();
+    selectedIndex = GetSelectedDogIndex();
     if (gDogManager->mTrickTimer != 0) {
         gDogManager->mTrickTimer--;
     }
@@ -16615,7 +16615,7 @@ static inline void ResetCameraWithoutFrontDog_inline(void) {
     s8 i;
     s32 noFrontDog;
 
-    if (func_020a5d38()) {
+    if (IsDogCameraLow()) {
         noFrontDog = 1;
         for (i = 0; i < 3; i++) {
             if (GetFrontDogOrder(gDogFieldControl, i) != -1) {
@@ -16624,9 +16624,9 @@ static inline void ResetCameraWithoutFrontDog_inline(void) {
             }
         }
         if (noFrontDog) {
-            func_020a5a1c(1, -1);
+            RequestCameraView(1, -1);
             {
-                struct Unk020b89fc *camera = &func_020a5fcc()->mUnk_88;
+                struct Unk020b89fc *camera = &GetFieldCamera()->mDogCamera;
 
                 camera->mUnk_6c = 0;
             }
@@ -16660,7 +16660,7 @@ static inline BOOL IsDogKeepingFront_inline(struct DogObject *dog) {
 static inline BOOL IsSelectedOrFrontDog_inline(struct DogObject *dog) {
     s32 isEither = 1;
 
-    if (dog->mDogIndex != func_020a5d54() && dog->mDogIndex != gDogManager->mFocusDogIndex) {
+    if (dog->mDogIndex != GetSelectedDogIndex() && dog->mDogIndex != gDogManager->mFocusDogIndex) {
         isEither = 0;
     }
     return isEither;
@@ -17362,9 +17362,9 @@ void UpdateDog(void *object) {
                 ResetCameraWithoutFrontDog_inline();
             }
             if (IsSelectedOrFrontDog_inline(dog)) {
-                func_020a5a1c(1, -1);
+                RequestCameraView(1, -1);
                 {
-                    struct Unk020b89fc *camera = &func_020a5fcc()->mUnk_88;
+                    struct Unk020b89fc *camera = &GetFieldCamera()->mDogCamera;
 
                     camera->mUnk_6c = 0;
                 }
@@ -17529,7 +17529,7 @@ void UpdateDog(void *object) {
         func_020ca750(object,
                       (u16) (gEmissionColor.mUnk_00 | gEmissionColor.mUnk_01 << 5 | gEmissionColor.mUnk_02 << 10));
     }
-    ComputeViewPos(func_020a5fcc(), &dog->mPos, &dog->mSoundPos);
+    ComputeViewPos(GetFieldCamera(), &dog->mPos, &dog->mSoundPos);
     {
         s32 animFrames[3];
 

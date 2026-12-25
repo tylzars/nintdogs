@@ -208,7 +208,7 @@ void InitHotelSelectScene(struct HotelSelectScene *scene) {
     homeName = scene->mHomeDogNames;
     gConsole->mLayers[0].mBgImage.mUnk_20 = 3;
     for (homeSlot = 0; homeSlot < 3; homeSlot++) {
-        homeDog = func_0209a238(homeSlot);
+        homeDog = GetNthHomeDog(homeSlot);
         if (homeDog != NULL) {
             MIi_CpuCopy16(&homeDog->mName, homeName, 0x10);
         } else {
@@ -219,7 +219,7 @@ void InitHotelSelectScene(struct HotelSelectScene *scene) {
     }
     hotelName = scene->mHotelDogNames;
     for (hotelSlot = 0; hotelSlot < 5; hotelSlot++) {
-        hotelDog = func_0209a128(hotelSlot);
+        hotelDog = GetNthHotelDog(hotelSlot);
         if (hotelDog != NULL) {
             MIi_CpuCopy16(hotelDog->mName, hotelName, 0x10);
         } else {
@@ -407,7 +407,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                 default:
                     return;
                 case PICK_SOURCE_HOME:
-                    if (IsDogSettledIn(func_0209a238(scene->mHomeDogIndex)) != 0) {
+                    if (IsDogSettledIn(GetNthHomeDog(scene->mHomeDogIndex)) != 0) {
                         askAction = *action;
                         if (askAction != HOTEL_ACTION_SWAP && askAction != HOTEL_ACTION_BOARD) {
                             if (askAction == HOTEL_ACTION_ERASE) {
@@ -430,7 +430,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                     scene->mState = HOTEL_SELECT_STATE_SHOW_DOG;
                     return;
                 case PICK_SOURCE_BOTH:
-                    homeDog = func_0209a238(scene->mHomeDogIndex);
+                    homeDog = GetNthHomeDog(scene->mHomeDogIndex);
                     if (scene->mHomeDogCount == 1 && scene->mHomeDogIndex == 0) {
                         scene->mState = HOTEL_SELECT_STATE_REFUSED;
                         messageId = 0x2522;
@@ -588,23 +588,23 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
             saveAction = *action;
             switch (saveAction) {
                 case HOTEL_ACTION_SWAP:
-                    swapSlot = func_0209a2c8(scene->mHomeDogIndex);
-                    SwapHotelDog(swapSlot, func_0209a1b8(scene->mHotelDogIndex));
+                    swapSlot = GetNthHomeDogSlot(scene->mHomeDogIndex);
+                    SwapHotelDog(swapSlot, GetNthHotelDogSlot(scene->mHotelDogIndex));
                     break;
                 case HOTEL_ACTION_BOARD:
-                    MoveDogToHotel(func_0209a2c8(scene->mHomeDogIndex));
+                    MoveDogToHotel(GetNthHomeDogSlot(scene->mHomeDogIndex));
                     break;
                 case HOTEL_ACTION_PICK_UP:
-                    MoveDogHome(func_0209a1b8(scene->mHotelDogIndex));
+                    MoveDogHome(GetNthHotelDogSlot(scene->mHotelDogIndex));
                     break;
                 case HOTEL_ACTION_ERASE:
                     homePick = scene->mHomeDogIndex;
                     if (homePick >= 0) {
-                        ResetDogSaveData(func_0209a2c8(homePick));
+                        ResetDogSaveData(GetNthHomeDogSlot(homePick));
                     } else {
                         hotelPick = scene->mHotelDogIndex;
                         if (hotelPick >= 0) {
-                            ResetHotelSaveData(func_0209a1b8(hotelPick));
+                            ResetHotelSaveData(GetNthHotelDogSlot(hotelPick));
                         }
                     }
                     break;
@@ -652,19 +652,19 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
             showSource = scene->mPickSource;
             switch (showSource) {
                 case PICK_SOURCE_HOME:
-                    LoadHomeDogIntoField(func_0209a2c8(scene->mHomeDogIndex));
+                    LoadHomeDogIntoField(GetNthHomeDogSlot(scene->mHomeDogIndex));
                     break;
                 case PICK_SOURCE_HOTEL:
-                    LoadHotelDogIntoField(func_0209a1b8(scene->mHotelDogIndex));
+                    LoadHotelDogIntoField(GetNthHotelDogSlot(scene->mHotelDogIndex));
                     break;
                 case PICK_SOURCE_BOTH:
                     shownHome = scene->mHomeDogIndex;
                     if (shownHome >= 0) {
-                        LoadHomeDogIntoField(func_0209a2c8(shownHome));
+                        LoadHomeDogIntoField(GetNthHomeDogSlot(shownHome));
                     } else {
                         shownHotel = scene->mHotelDogIndex;
                         if (shownHotel >= 0) {
-                            LoadHotelDogIntoField(func_0209a1b8(shownHotel));
+                            LoadHotelDogIntoField(GetNthHotelDogSlot(shownHotel));
                         }
                     }
                     break;

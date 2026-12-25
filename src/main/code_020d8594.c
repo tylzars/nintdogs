@@ -133,7 +133,7 @@ void ToggleFieldCaptureScreen(struct ScreenSwap *fieldDisplay) {
     s32 screen;
 
     screen = fieldDisplay->mSwapped;
-    func_020a5fcc()->mUnk_00.mScreenHalfBits = screen;
+    GetFieldCamera()->mCamera.mScreenHalfBits = screen;
     fieldDisplay->mSwapped ^= 1;
     if (fieldDisplay->mSwapped == 0) {
         reg_GX_POWCNT |= 0x8000;
@@ -169,7 +169,7 @@ s32 UpdateFieldCapture(void) {
     struct ScreenSwap *doneDisplay;
     s32 frames;
     s32 framesLeft;
-    struct Unk021555f4 *camera;
+    struct FieldCamera *camera;
 
     if (data_02159e88->mSwapTimer != 0) {
         ToggleFieldCaptureScreen(data_02159e88);
@@ -182,8 +182,8 @@ s32 UpdateFieldCapture(void) {
         if (framesLeft != 0) {
             return framesLeft;
         }
-        camera = func_020a5fcc();
-        camera->mUnk_00.mScreenHalfBits ^= 1;
+        camera = GetFieldCamera();
+        camera->mCamera.mScreenHalfBits ^= 1;
         return (s32) camera;
     }
     layerPending = data_02159e88->mRestorePending;
@@ -212,7 +212,7 @@ s32 UpdateFieldCapture(void) {
 
 void StopFieldCapture(s32 layout) {
     struct ScreenSwap *fieldDisplay;
-    struct Unk021555f4 *camera;
+    struct FieldCamera *camera;
 
     data_02159e88->mRestorePending = 1;
     data_02159e88->mRestoreMode = layout;
@@ -222,16 +222,16 @@ void StopFieldCapture(s32 layout) {
         return;
     }
     fieldDisplay->mSwapTimer = 0;
-    camera = func_020a5fcc();
-    camera->mUnk_00.mScreenHalfBits ^= 1;
+    camera = GetFieldCamera();
+    camera->mCamera.mScreenHalfBits ^= 1;
 }
 
 void StartFieldCapture(void) {
-    struct Unk021555f4 *camera;
+    struct FieldCamera *camera;
 
     data_02159e88->mSwapTimer = -1;
-    camera = func_020a5fcc();
-    camera->mUnk_00.mScreenHalfBits ^= 1;
+    camera = GetFieldCamera();
+    camera->mCamera.mScreenHalfBits ^= 1;
 }
 
 static inline void ResetItemUseCounts(struct ItemUseCount *counts) {
@@ -1937,14 +1937,14 @@ void CreateFieldModels(NNSFndHeapHandle heap, struct GroupNode *parent) {
 }
 
 s32 func_020d85bc(void) {
-    struct Unk021555f4 *camera;
+    struct FieldCamera *camera;
     s32 depth;
     s32 depth2;
     Vec3 pos;
     Vec3 worldPos;
 
     gField->mUnk_00->mUnk_00.mNsbcaAnims->mUnk_14.mUnk_08 = 0x1000;
-    camera = func_020a5fcc();
+    camera = GetFieldCamera();
     depth = gField->mUnk_10;
     pos.x = 0x5000;
     pos.y = 0x9000;

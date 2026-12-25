@@ -7,13 +7,13 @@
 
 struct ItemEntry;
 
-s32 func_0209a5a0(struct ItemEntry *a0, s32 a1, s32 a2);
-s32 func_0209a64c(struct ItemEntry *a0, s32 a1, s32 a2);
-s32 func_0209a868(struct ItemEntry *a0, s32 a1, s32 a2);
-s32 func_0209a9fc(struct ItemEntry *a0, s32 a1, s32 a2);
-s32 func_0209ab74(struct ItemEntry *a0, s32 a1, s32 a2);
-void func_0209ac14(u16 *a0, s32 a1, s32 a2);
-s32 func_0209afe4(s32 a0, s32 a1);
-s32 func_0209b034(struct ItemEntry *a0, s32 a1);
-void func_0209b114(void);
-void func_0209b15c(void);
+s32 CollectOwnedItemsOfKind(struct ItemEntry *out, s32 outSize, s32 kind);
+s32 CollectFilteredItems(struct ItemEntry *out, s32 outSize, s32 category);
+s32 CollectUnwornItems(struct ItemEntry *out, s32 outSize, s32 category);
+s32 CollectUnwornItemsHeldCount(struct ItemEntry *out, s32 outSize, s32 category);
+s32 CollectShopItems(struct ItemEntry *out, s32 outSize, s32 shopBits);
+void FormatDollarPrice(u16 *text, s32 length, s32 cents);
+s32 CountDigits(s32 value, s32 maxDigits);
+s32 GetShopPrice(struct ItemEntry *item, s32 shopKind);
+void UpdateKennelTopSceneLeave(void);
+void NopSetupKennelTopSceneLeave(void);

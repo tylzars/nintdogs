@@ -403,7 +403,7 @@ void UpdateSleep(void) {
             if ((*(vu16 *) 0x27fffa8 & 0x8000) >> 0xf == 0) {
                 shouldWake = 1;
             } else if (ShouldEnterSleep(gSleepState) != 0) {
-                func_0209752c();
+                SuspendMicInput();
                 SetSleeping();
                 sleepWay = func_020c0ab8() == 0 ? 2 : gBlockExchange != NULL ? 2 : 1;
                 switch (sleepWay) {
@@ -415,7 +415,7 @@ void UpdateSleep(void) {
                         break;
                 }
                 ClearSleeping();
-                func_02097508();
+                ResumeMicInput();
                 shouldWake = 1;
             }
             if (shouldWake == 0) {

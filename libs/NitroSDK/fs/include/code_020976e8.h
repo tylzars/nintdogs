@@ -2,32 +2,43 @@
 
 #include "types.h"
 
-struct Unk02097cdcB;
-struct Unk020978b8B;
+struct VoiceSplitBuffer;
+struct VoiceCodecState;
 struct WaveData;
 struct VoiceClip;
-struct Unk02097b58Z;
+#define VOICE_STEP_COUNT 0x59
+struct VoiceSamplePair;
+// parts a recording is decoded in, with a saved codec state for each
+#define VOICE_CHECKPOINT_COUNT 0x28
+#define VOICE_STEP_INDEX_MAX 0x58
+// samples per second of the voice and microphone waves
+#define MIC_SAMPLE_RATE 0x1f40
+// wave formats of WriteWaveHeader
+#define VOICE_WAVE_8BIT 0
+#define VOICE_WAVE_16BIT 1
+#define VOICE_WAVE_4BIT 2
 
-struct Unk020978b8B {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s8 mUnk_02;
+struct VoiceCodecState {
+    /* 0 */ s16 mPrediction;
+    /* 2 */ s8 mStepIndex;
 };
 
-struct Unk02097b58Z {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
+struct VoiceSamplePair {
+    /* 0 */ u8 mFirst;
+    /* 1 */ u8 mSecond;
 };
 
-extern const s8 data_0212bd0c[];
-extern const s16 data_0212bd1c[];
-extern u32 data_0213d1ac;
-extern struct Unk020978b8B data_02154e50[];
+extern const s8 gVoiceStepIndexDeltas[];
+extern const s16 gVoiceStepSizes[];
+extern u32 gVoiceSampleCount;
+extern struct VoiceCodecState gVoiceCheckpoints[];
 
-void func_020976e8(struct Unk020978b8B *a0, s16 a1);
-s32 func_020977a0(s8 *a0, s16 *a1, s32 a2, struct Unk020978b8B *a3);
-s32 func_020978b8(s16 *a0, s8 *a1, u32 a2, struct Unk020978b8B *a3);
-void func_02097a2c(struct WaveData *a0, s32 a1, u8 a2, s32 a3, s32 a4, s32 a5);
-s32 func_02097ac0(s32 a0, s32 a1, s32 a2, const struct WaveData *a3);
-void func_02097b58(s32 a0, struct WaveData *a1, u32 a2, u32 a3, s32 a4);
-void func_02097c7c(void *a0, struct VoiceClip *a1, s32 a2, s32 a3, s32 a4, u8 a5);
-void func_02097cac(struct Unk02097cdcB *a0, struct VoiceClip *a1, s32 a2, s32 a3, u32 a4, u8 a5);
+void InitVoiceCodecState(struct VoiceCodecState *state, s16 sample);
+s32 DecodeVoiceSamples(s8 *codes, s16 *samples, s32 sampleCount, struct VoiceCodecState *state);
+s32 EncodeVoiceSamples(s16 *samples, s8 *codes, u32 sampleCount, struct VoiceCodecState *state);
+void WriteWaveHeader(struct WaveData *wave, s32 format, u8 loop, s32 rate, s32 loopStart, s32 length);
+BOOL SetInstrumentWave(s32 bankId, s32 instrument, s32 key, const struct WaveData *wave);
+void DecodeVoiceRange(s32 voice, struct WaveData *wave, u32 start, u32 end, s32 outOffset);
+void SplitVoiceIntoKeys8Bit(void *work, struct VoiceClip *voice, s32 bankId, s32 instrument, s32 keyCount, u8 loop);
+void SplitVoiceIntoKeys16Bit(struct VoiceSplitBuffer *work, struct VoiceClip *voice, s32 bankId, s32 instrument,
+                             u32 keyCount, u8 loop);

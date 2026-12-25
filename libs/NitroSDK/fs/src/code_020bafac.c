@@ -296,7 +296,7 @@ void UpdateDogCameraMode1(struct Unk020b89fc *camera) {
                 return;
             }
             targetDog = func_02113740(item);
-            if (targetDog == func_020a5d54()) {
+            if (targetDog == GetSelectedDogIndex()) {
                 return;
             }
             if (targetDog == -1) {
@@ -316,39 +316,39 @@ void UpdateDogCameraMode1(struct Unk020b89fc *camera) {
     }
 }
 
-void GetCameraPathKey(struct Unk020bad7c *path, s32 index, struct CameraPathKey *key) {
-    *key = path->mUnk_20[index];
+void GetCameraPathKey(struct CameraPathData *path, s32 index, struct CameraPathKey *key) {
+    *key = path->mKeys[index];
 }
 
-void SetCameraPathKey(struct Unk020bad7c *path, s32 index, struct CameraPathKey *key) {
-    path->mUnk_20[index] = *key;
+void SetCameraPathKey(struct CameraPathData *path, s32 index, struct CameraPathKey *key) {
+    path->mKeys[index] = *key;
 }
 
-BOOL AddCameraPathKey(struct Unk020bad7c *path, struct CameraPathKey *key, s32 limit) {
+BOOL AddCameraPathKey(struct CameraPathData *path, struct CameraPathKey *key, s32 limit) {
     s32 count;
     struct CameraPathKey *keys;
 
-    count = path->mUnk_00;
-    keys = path->mUnk_20;
+    count = path->mKeyCount;
+    keys = path->mKeys;
     if (count - 1 >= limit) {
         return 0;
     }
     keys[count] = *key;
-    path->mUnk_00++;
+    path->mKeyCount++;
     return 1;
 }
 
-BOOL InsertCameraPathKey(struct Unk020bad7c *path, s32 index, struct CameraPathKey *key, s32 limit) {
+BOOL InsertCameraPathKey(struct CameraPathData *path, s32 index, struct CameraPathKey *key, s32 limit) {
     s32 count;
     s32 i;
     struct CameraPathKey *keys;
     struct CameraPathKey *source;
 
-    count = path->mUnk_00;
-    keys = path->mUnk_20;
+    count = path->mKeyCount;
+    keys = path->mKeys;
     if (count - 1 < limit) {
-        path->mUnk_00 = count + 1;
-        for (i = path->mUnk_00 - 2; i >= index; i--) {
+        path->mKeyCount = count + 1;
+        for (i = path->mKeyCount - 2; i >= index; i--) {
             source = &keys[i];
             source[1] = *source;
         }

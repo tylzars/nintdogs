@@ -114,7 +114,7 @@ void EnterBalloonInView(struct ItemObject *item) {
     work->mUnk_14 = 0;
     GetFieldControl(item->mStatus.mUnk_10);
     eye = &eyeCopy;
-    *eye = data_02159e94->mUnk_1c->mUnk_00.mPos;
+    *eye = data_02159e94->mUnk_1c->mCamera.mPos;
     VEC_Subtract(&item->mMotion.mPos, eye, &toward);
     flat = &toward;
     toward.y = 0;
@@ -176,7 +176,7 @@ void BurstBalloon(struct ItemObject *item) {
     Vec3 viewPos;
 
     work = item->mWork;
-    ComputeViewPos(func_020a5fcc(), &item->mMotion.mPos, &viewPos);
+    ComputeViewPos(GetFieldCamera(), &item->mMotion.mPos, &viewPos);
     PlayItemSoundValueAt(&item->mSound, 6, item->mModelObject.mScale.x, &viewPos);
     work->mUnk_14 = 1;
     gBalloonBurstScale = item->mModelObject.mScale.x;

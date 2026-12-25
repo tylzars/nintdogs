@@ -29,15 +29,15 @@
 #include "code_020bd3bc.h"
 #include "itcm/code_01ffab98.h"
 
-void func_020bd200(struct Unk020bd200 *a0, struct Unk021555f4 *a1) {
+void func_020bd200(struct AgilityCamera *a0, struct FieldCamera *a1) {
     s32 v1;
     struct Unk020b8774B b0;
 
-    v1 = a0->mUnk_00;
+    v1 = a0->mState;
     switch (v1) {
         case 0:
-            a0->mUnk_04 += 0x20;
-            ComputeFieldCircleView(&b0, a0->mUnk_04);
+            a0->mOrbitAngle += 0x20;
+            ComputeFieldCircleView(&b0, a0->mOrbitAngle);
             break;
         case 1:
             func_020bd3bc(a0, &b0);
@@ -49,14 +49,14 @@ void func_020bd200(struct Unk020bd200 *a0, struct Unk021555f4 *a1) {
     ApplyCameraView(&b0, a1);
 }
 
-void func_020bd1d8(struct Unk020bd200 *a0, s32 a1) {
+void func_020bd1d8(struct AgilityCamera *a0, s32 a1) {
     s32 v1;
 
     v1 = (a1 + 2) & 0xff;
-    if (a0->mUnk_00 == 2) {
+    if (a0->mState == 2) {
         v1 = (v1 + 1) & 0xff;
     }
-    PrintCameraViewDebug(&a0->mUnk_08, v1);
+    PrintCameraViewDebug(&a0->mFollowView, v1);
 }
 
 void func_020bd108(struct PointChain *a0, NNSFndHeapHandle a1, s32 a2, s32 a3) {

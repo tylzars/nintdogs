@@ -136,7 +136,7 @@ void ComputeMBoxRotation(struct ItemObject *item, MtxFx43 *rotation) {
     side.x >>= 2;
     side.y >>= 2;
     side.z >>= 2;
-    facing = data_02159e94->mUnk_1c->mUnk_00.mForward;
+    facing = data_02159e94->mUnk_1c->mCamera.mForward;
     forwardPart.x = facing.x >> 2;
     forwardPart.y = facing.y >> 2;
     forwardPart.z = facing.z >> 1;
@@ -185,12 +185,12 @@ void UpdateMBoxIdle(struct ItemObject *item) {
     control = GetFieldControl(item->mStatus.mUnk_10);
     work = item->mWork;
     GetFieldControl(item->mStatus.mUnk_10);
-    cameraForward = data_02159e94->mUnk_1c->mUnk_00.mForward;
+    cameraForward = data_02159e94->mUnk_1c->mCamera.mForward;
     SetVec3_inline(&cameraRight, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
                    NNS_G3dGlb.mCameraMtx.mRows[2].x);
     SetVec3_inline(&cameraUp, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
                    NNS_G3dGlb.mCameraMtx.mRows[2].y);
-    cameraPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+    cameraPos = data_02159e94->mUnk_1c->mCamera.mPos;
     AddScaledVec3(0x4000, &cameraForward, &cameraPos, &item->mMotion.mPos);
     AddScaledVec3(-0x171, &cameraRight, &item->mMotion.mPos, &item->mMotion.mPos);
     AddScaledVec3(0x28f, &cameraUp, &item->mMotion.mPos, &item->mMotion.mPos);
@@ -220,12 +220,12 @@ void UpdateMBoxCrank(struct ItemObject *item) {
     control = GetFieldControl(item->mStatus.mUnk_10);
     work = item->mWork;
     GetFieldControl(item->mStatus.mUnk_10);
-    cameraForward = data_02159e94->mUnk_1c->mUnk_00.mForward;
+    cameraForward = data_02159e94->mUnk_1c->mCamera.mForward;
     SetVec3_inline(&cameraRight, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
                    NNS_G3dGlb.mCameraMtx.mRows[2].x);
     SetVec3_inline(&cameraUp, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
                    NNS_G3dGlb.mCameraMtx.mRows[2].y);
-    cameraPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+    cameraPos = data_02159e94->mUnk_1c->mCamera.mPos;
     AddScaledVec3(0x4000, &cameraForward, &cameraPos, &item->mMotion.mPos);
     AddScaledVec3(-0x171, &cameraRight, &item->mMotion.mPos, &item->mMotion.mPos);
     AddScaledVec3(0x28f, &cameraUp, &item->mMotion.mPos, &item->mMotion.mPos);

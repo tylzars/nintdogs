@@ -109,7 +109,7 @@ void func_0210de64(struct ItemObject *a0) {
         v1->mLifeTimer--;
     } else {
         func_0210de64_inline(a0, 0x14, PlaceBubbleBurstEmitter);
-        ComputeViewPos(func_020a5fcc(), &a0->mMotion.mPos, &b0);
+        ComputeViewPos(GetFieldCamera(), &a0->mMotion.mPos, &b0);
         PlayItemSoundAt(&a0->mSound, 7, &b0);
         RequestItemAwaitTouch(a0);
         return;

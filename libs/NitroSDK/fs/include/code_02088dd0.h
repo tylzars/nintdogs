@@ -5,7 +5,7 @@
 #include "main/code_020208f4.h"
 #include "code_020976e8.h"
 
-struct Unk020978b8B;
+struct VoiceCodecState;
 struct Unk020ca3a8;
 struct VoiceClip;
 struct NNSSndSeqPlayer;
@@ -13,7 +13,7 @@ struct SoundWork;
 
 struct VoiceClip {
     /* 0000 */ s32 pad_00[3];
-    /* 000c */ struct Unk020978b8B mDecoderState;
+    /* 000c */ struct VoiceCodecState mDecoderState;
     /* 0010 */ s32 pad_10[5000];
     /* 4e30 */ s16 mIsRecorded;
     /* 4e32 */ u8 pad_4e32[0x6];

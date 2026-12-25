@@ -10,7 +10,7 @@
 #include "code_02006fd8.h"
 #include "code_0200658c.h"
 
-struct Unk021555f4;
+struct FieldCamera;
 struct Unk020ca3a8;
 struct NsbcaAnim;
 struct OrbitCamera;
@@ -72,7 +72,7 @@ struct NsbcaAnim *CreateNsbcaAnims(NNSFndHeapHandle heap, s32 count, NNSG3dRende
 void AdvanceAnimFrame(void *object);
 struct OrbitCamera *CreateOrbitCamera(s32 *heap);
 void UpdateOrbitCamera(struct OrbitCamera *camera);
-void ComputeViewPos(struct Unk021555f4 *camera, void *point, Vec3 *viewPos);
+void ComputeViewPos(struct FieldCamera *camera, void *point, Vec3 *viewPos);
 void UpdateCamera(void *node);
 struct Camera *CreateCamera(NNSFndHeapHandle heap);
 void InitCamera(struct Camera *camera);

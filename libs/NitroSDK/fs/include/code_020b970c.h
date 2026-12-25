@@ -4,12 +4,12 @@
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 
-struct Unk021555f4;
+struct FieldCamera;
 struct Unk020b8774B;
 struct CameraOrbitAngles;
 struct CameraPathKey;
-struct Unk020ba16cB;
-struct Unk02155638;
+struct WalkCamera;
+struct CameraPath;
 struct CameraEditOrbit;
 
 struct CameraOrbitAngles {
@@ -34,12 +34,12 @@ extern s32 gCameraEditCommand;
 extern s32 gCameraEditFastMove;
 extern struct CameraPathKey gCameraEditKey;
 extern s32 gCameraEditPlaying;
-extern struct Unk02155638 *gCameraEditPath;
+extern struct CameraPath *gCameraEditPath;
 extern struct CameraEditOrbit gCameraEditOrbit;
 
 void InitDogCamera();
 void PrintCameraEditorDebug(u8 *unused, s32 line);
-void UpdateCameraEditor(u8 *unused, struct Unk021555f4 *fieldCamera);
-void UpdateCameraPathEditor(struct Unk02155638 *path, struct Unk021555f4 *fieldCamera);
-void UpdateCameraEditOrbit(struct Unk02155638 *path, struct Unk021555f4 *fieldCamera);
+void UpdateCameraEditor(u8 *unused, struct FieldCamera *fieldCamera);
+void UpdateCameraPathEditor(struct CameraPath *path, struct FieldCamera *fieldCamera);
+void UpdateCameraEditOrbit(struct CameraPath *path, struct FieldCamera *fieldCamera);
 void InitCameraEditor();

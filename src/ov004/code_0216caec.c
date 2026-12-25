@@ -118,11 +118,11 @@ void UpdateLead(struct Unkov004_0216d678 *lead) {
             Vec3 edgePlanePoint;
             Vec3 edgePlaneNormal;
 
-            cameraPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
-            cameraDir = data_02159e94->mUnk_1c->mUnk_00.mForward;
+            cameraPos = data_02159e94->mUnk_1c->mCamera.mPos;
+            cameraDir = data_02159e94->mUnk_1c->mCamera.mForward;
             GetLeadCameraUpAxis(&cameraUp);
             AddScaledVec3(0x1000, &cameraDir, &cameraPos, &raisedPoint);
-            AddScaledVec3(FX_Div(func_020a5fcc()->mUnk_00.mFovSin, func_020a5fcc()->mUnk_00.mFovCos), &cameraUp,
+            AddScaledVec3(FX_Div(GetFieldCamera()->mCamera.mFovSin, GetFieldCamera()->mCamera.mFovCos), &cameraUp,
                           &raisedPoint, &raisedPoint);
             SetVec3_inline(&topPlanePoint, 0, 0, lead->mUnk_a8.z);
             SetVec3_inline(&topPlaneNormal, 0, 0, 0x1000);
@@ -131,10 +131,11 @@ void UpdateLead(struct Unkov004_0216d678 *lead) {
             if (lead->mUnk_a8.y > limit) {
                 lead->mUnk_a8.y += (limit - lead->mUnk_a8.y) / 10;
             }
-            xValue = MulFixedRounded_inline(FX_Div(func_020a5fcc()->mUnk_00.mFovSin, func_020a5fcc()->mUnk_00.mFovCos),
-                                            func_020a5fcc()->mUnk_00.mAspect);
-            eyePos = data_02159e94->mUnk_1c->mUnk_00.mPos;
-            eyeDir = data_02159e94->mUnk_1c->mUnk_00.mForward;
+            xValue =
+                MulFixedRounded_inline(FX_Div(GetFieldCamera()->mCamera.mFovSin, GetFieldCamera()->mCamera.mFovCos),
+                                       GetFieldCamera()->mCamera.mAspect);
+            eyePos = data_02159e94->mUnk_1c->mCamera.mPos;
+            eyeDir = data_02159e94->mUnk_1c->mCamera.mForward;
             GetLeadCameraSideAxis(&cameraSide);
             NegateLeadVec3(&cameraSide);
             AddScaledVec3(0x1000, &eyeDir, &eyePos, &highEdge);
@@ -158,7 +159,7 @@ void UpdateLead(struct Unkov004_0216d678 *lead) {
             IsTouchPressedNear(touchInput, &lead->mUnk_a8, 0xccd) != 0) {
             Vec3 soundPos;
 
-            ComputeViewPos(func_020a5fcc(), &lead->mUnk_a8, &soundPos);
+            ComputeViewPos(GetFieldCamera(), &lead->mUnk_a8, &soundPos);
             PlayAreaSoundAt(5, &soundPos);
             lead->mUnk_a4 = TRUE;
         }
@@ -171,7 +172,7 @@ void UpdateLead(struct Unkov004_0216d678 *lead) {
     }
     VEC_Subtract(&collarPos, &lead->mUnk_a8, &lead->mUnk_cc);
     if (!TryNormalizeLeadVec3(&lead->mUnk_cc)) {
-        lead->mUnk_cc = data_02159e94->mUnk_1c->mUnk_00.mForward;
+        lead->mUnk_cc = data_02159e94->mUnk_1c->mCamera.mForward;
     }
     SetVec3_inline(&lead->mUnk_c0, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
                    NNS_G3dGlb.mCameraMtx.mRows[2].y);

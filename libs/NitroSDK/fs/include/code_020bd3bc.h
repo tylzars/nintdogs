@@ -6,7 +6,7 @@
 
 struct Motion;
 struct Unk020b8774B;
-struct Unk020bd200;
+struct AgilityCamera;
 struct Unk020bd3bcZ;
 struct Unk02155660;
 struct Unk021556e0;
@@ -94,12 +94,12 @@ static inline void RequestWirelessReset_inline(void) {
     }
 }
 
-void func_020bd3bc(struct Unk020bd200 *a0, struct Unk020b8774B *a1);
+void func_020bd3bc(struct AgilityCamera *a0, struct Unk020b8774B *a1);
 void func_020bd4d4();
-void func_020bd5e4(struct Unk020bd200 *a0);
+void func_020bd5e4(struct AgilityCamera *a0);
 void func_020bd5f0();
-void func_020bd634(struct Unk020bd200 *a0, Vec3 *a1);
-void func_020bd648(struct Unk020bd200 *a0, s32 a1);
+void func_020bd634(struct AgilityCamera *a0, Vec3 *a1);
+void func_020bd648(struct AgilityCamera *a0, s32 a1);
 u8 func_020bd6c4(u8 a0);
 void func_020bd758(WirelessMessage *a0);
 void func_020bd8b8(s32 a0);

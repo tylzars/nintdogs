@@ -196,7 +196,7 @@ void UpdateHomeClockScene(struct HomeClockScene *clock) {
         }
     }
     DrawClockHands(2, 0x11, 0x12, CLOCK_HAND_NONE);
-    selected = func_020a5d54();
+    selected = GetSelectedDogIndex();
     flags = &selectedDogs;
     for (index = 0; index < 3; index++) {
         flags->mUnk_00[index] = 0;

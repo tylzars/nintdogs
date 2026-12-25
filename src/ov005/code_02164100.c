@@ -179,7 +179,7 @@ void UpdateShowerItemState2(struct ItemObject *item) {
     GetFieldControl(item->mStatus.mUnk_10);
     dog = GetDogObject(work->mDogIndex);
     GetDogPos(dog, &dogPos);
-    targetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+    targetPos = data_02159e94->mUnk_1c->mCamera.mPos;
     distance = VEC_Distance(&targetPos, &dogPos);
     distance -= MulFixedRounded_inline(gShowerPlaneOffset, GetDogScale(dog));
     HoldItemAheadAtDistance(item, distance);

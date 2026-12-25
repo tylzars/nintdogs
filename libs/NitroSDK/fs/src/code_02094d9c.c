@@ -71,7 +71,7 @@ void InitVoiceRecognizer(struct Unk02158ac4 *buffer, s32 size, s32 unused) {
         gVoiceDictionaryRefs[i] = gVoiceDictionaries[i];
     }
     gMicBuffer = NNS_FndAllocFromExpHeapEx(gVoiceHeap, 0x2000, 0x20);
-    func_02097654(gMicBuffer, 0x2000);
+    InitMicSampling(gMicBuffer, 0x2000);
     i = 0;
     gRecordPos = gRecordSamples;
     gVoiceState = i;
@@ -82,7 +82,7 @@ void InitVoiceRecognizer(struct Unk02158ac4 *buffer, s32 size, s32 unused) {
     }
     NopVoiceRecognizer(2);
     BuildBitReversal(gShortBitReversal, 0x20);
-    func_020999e8();
+    InitRecognizeThread();
 }
 
 void SetVoiceMicGain(s32 setting) {
@@ -104,7 +104,7 @@ void SetVoiceMicGain(s32 setting) {
             gUseMaxMicGain = 1;
             break;
     }
-    func_020972e4(gain);
+    SetMicAmpGain(gain);
 }
 
 void StartVoicePatternRecording(void) {
@@ -113,7 +113,7 @@ void StartVoicePatternRecording(void) {
     data_02154628 = 0;
     gRecordPeak = 0;
     gVoiceState = VOICE_STATE_RECORD_WAIT;
-    func_020975ac();
+    StartMicSampling();
     gVoiceEndPos = gRecordSamples;
 }
 
@@ -122,7 +122,7 @@ void StartVoiceListening(void) {
     gVoiceSampling = 1;
     gVoiceState = VOICE_STATE_LISTENING;
     data_02154600 = 0;
-    func_020975ac();
+    StartMicSampling();
     gNoiseChunkCount = 0;
     gResumeSampling = 1;
 }
@@ -131,7 +131,7 @@ void PauseVoiceSampling(void) {
     if (gVoicePaused != 0) {
         return;
     }
-    func_02097550();
+    StopMicSampling();
     gResumeSampling = gVoiceSampling;
     gVoicePaused = 1;
 }
@@ -141,12 +141,12 @@ void ResumeVoiceSampling(void) {
         return;
     }
     if (gResumeSampling == 0 || gVoiceSampling == 0) {
-        func_02097550();
+        StopMicSampling();
         gVoiceSampling = 0;
         gResumeSampling = 0;
     } else {
         UpdateRestartListening_inline();
-        func_020975ac();
+        StartMicSampling();
     }
     gVoicePaused = 0;
 }
@@ -156,7 +156,7 @@ void StartVoiceLessonListening(s32 dogIndex) {
     s32 wasSampling;
     s32 count;
 
-    if (gPendingVoiceMask != 0 && ((message = func_02099940()) == 0x20000000 || message == 0x10000000)) {
+    if (gPendingVoiceMask != 0 && ((message = WaitRecognizeDone()) == 0x20000000 || message == 0x10000000)) {
         gPendingVoiceMask = 0;
     }
     wasSampling = gVoiceSampling;
@@ -164,7 +164,7 @@ void StartVoiceLessonListening(s32 dogIndex) {
     gResumeSampling = wasSampling;
     gVoiceState = VOICE_STATE_LESSON_LISTENING;
     if (wasSampling == 0) {
-        func_020975ac();
+        StartMicSampling();
         data_02154600 = 0xbb8;
     } else if (data_02154600 < 0xbb8) {
         data_02154600 = 0xbb8;
@@ -180,7 +180,7 @@ void StartVoiceLessonListening(s32 dogIndex) {
 void CancelVoiceLesson(void) {
     if (gPendingVoiceMask == 0) {
         if (gResumeSampling == 0) {
-            func_02097550();
+            StopMicSampling();
             gVoiceSampling = 0;
             gResumeSampling = 0;
         } else {
@@ -194,7 +194,7 @@ void StopVoiceSampling(void) {
     if (gVoiceSampling != 1) {
         return;
     }
-    func_02097550();
+    StopMicSampling();
     gVoiceSampling = 0;
 }
 
@@ -263,7 +263,7 @@ BOOL SubmitCapturedVoice(void) {
                 }
             }
         }
-        if (func_020998e8() == 0) {
+        if (IsRecognizeThreadRunning() == 0) {
             if (BuildVoiceInput(gVoiceInput, gRecordSamples, &gRecordedSampleCount, 0, gCapturePeak) == 0) {
                 MatchVoiceDictionaries(gVoiceResults, gActiveVoiceMask, 0);
                 for (value = 0; value < 3; value++) {
@@ -275,7 +275,7 @@ BOOL SubmitCapturedVoice(void) {
             }
         } else if (hasEntries == 1) {
             gPendingVoiceMask = gActiveVoiceMask;
-            func_020999c8(gActiveVoiceMask, 0x20000000);
+            RequestRecognize(gActiveVoiceMask, 0x20000000);
             data_02154620 = 1;
         }
     } else {
@@ -285,10 +285,10 @@ BOOL SubmitCapturedVoice(void) {
                 ApplyVoiceEntryMask_inline(dogIndex);
             }
         }
-        if (func_020998e8() == 0) {
+        if (IsRecognizeThreadRunning() == 0) {
             value = BuildVoiceInput(gVoiceInput, gRecordSamples, &gRecordedSampleCount, 0, gCapturePeak);
-            func_02097a2c(gRecordWave, 1, 0, 0x1f40, 0, gRecordedSampleCount);
-            func_02097ac0(0x39, 1, 0x3c, gRecordWave);
+            WriteWaveHeader(gRecordWave, VOICE_WAVE_16BIT, 0, MIC_SAMPLE_RATE, 0, gRecordedSampleCount);
+            SetInstrumentWave(0x39, 1, 0x3c, gRecordWave);
             NNS_SndArcPlayerStartSeqArc(&gPlaybackHandle, SEQ_ARC_COMMON, 0x7c);
             NNS_SndPlayerSetVolume(&gPlaybackHandle, 0x40);
             if (value == 0) {
@@ -301,18 +301,18 @@ BOOL SubmitCapturedVoice(void) {
             }
         }
         gPendingVoiceMask = gLessonVoiceMask;
-        func_020999c8(gLessonVoiceMask, 0x10000000);
+        RequestRecognize(gLessonVoiceMask, 0x10000000);
         data_02154620 = 1;
     }
-    if (func_020998e8() == 0) {
+    if (IsRecognizeThreadRunning() == 0) {
         UpdateRestartListening_inline();
     }
     return TRUE;
 }
 
 void PlayRecordedVoice(void) {
-    func_02097a2c(gRecordWave, 1, 0, 0x1f40, 0, gRecordedSampleCount);
-    func_02097ac0(0x39, 1, 0x3c, gRecordWave);
+    WriteWaveHeader(gRecordWave, VOICE_WAVE_16BIT, 0, MIC_SAMPLE_RATE, 0, gRecordedSampleCount);
+    SetInstrumentWave(0x39, 1, 0x3c, gRecordWave);
     NNS_SndArcPlayerStartSeqArc(&gPlaybackHandle, SEQ_ARC_COMMON, 0x7c);
     NNS_SndPlayerSetVolume(&gPlaybackHandle, 0x40);
 }
@@ -352,7 +352,7 @@ s32 gUseMaxMicGain;
 static inline void CancelVoiceLesson_inline(void) {
     if (gPendingVoiceMask == 0) {
         if (gResumeSampling == 0) {
-            func_02097550();
+            StopMicSampling();
             gVoiceSampling = 0;
             gResumeSampling = 0;
         } else {
@@ -363,8 +363,8 @@ static inline void CancelVoiceLesson_inline(void) {
 }
 
 static inline void PlayRecordedVoice_inline(void) {
-    func_02097a2c(gRecordWave, 1, 0, 0x1f40, 0, gRecordedSampleCount);
-    func_02097ac0(0x39, 1, 0x3c, gRecordWave);
+    WriteWaveHeader(gRecordWave, VOICE_WAVE_16BIT, 0, MIC_SAMPLE_RATE, 0, gRecordedSampleCount);
+    SetInstrumentWave(0x39, 1, 0x3c, gRecordWave);
     NNS_SndArcPlayerStartSeqArc(&gPlaybackHandle, SEQ_ARC_COMMON, 0x7c);
     NNS_SndPlayerSetVolume(&gPlaybackHandle, 0x40);
 }
@@ -405,7 +405,7 @@ void UpdateVoiceRecognizer(void) {
     s32 length;
 
     if (gPendingVoiceMask != 0) {
-        reply = func_02099984();
+        reply = PollRecognizeDone();
         data_02154620 = 0;
         switch (reply) {
             case 0x20000000:
@@ -449,7 +449,7 @@ void UpdateVoiceRecognizer(void) {
                 gVoiceResultMask = gPendingVoiceMask;
                 gPendingVoiceMask = 0;
                 if (gResumeSampling == 0 || gVoiceSampling == 0) {
-                    func_02097550();
+                    StopMicSampling();
                     gVoiceSampling = 0;
                     gResumeSampling = 0;
                 } else {
@@ -457,9 +457,9 @@ void UpdateVoiceRecognizer(void) {
                 }
                 break;
         }
-        func_020998f8();
+        PlayRecordedVoiceIfAsked();
     }
-    chunk = func_02097334();
+    chunk = ReadMicSamples();
     if (CanCaptureVoice_inline() == FALSE) {
         return;
     }
@@ -611,7 +611,7 @@ void UpdateVoiceRecognizer(void) {
                             PlayRecordedVoice_inline();
                             CancelVoiceLesson_inline();
                         } else if (gResumeSampling == 0) {
-                            func_02097550();
+                            StopMicSampling();
                             gVoiceSampling = 0;
                             gResumeSampling = 0;
                         } else {
@@ -991,7 +991,7 @@ s32 FinishVoicePatternRecording(s32 entryIndex) {
 
     if (gVoiceSampling == 1) {
         gVoiceSampling = 0;
-        func_02097550();
+        StopMicSampling();
         endPos = gVoiceEndPos;
         startPos = gRecordSamples;
         peak = gRecordPeak;

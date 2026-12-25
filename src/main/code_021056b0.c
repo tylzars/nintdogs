@@ -147,33 +147,33 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
                 break;
             case 1:
                 if (PressButton(&home->mDogSelectButtons[0], touchX, touchY) != 0 && home->mHasDog[0] != 0) {
-                    if (func_020a5d54() == 0) {
-                        func_020a5bf0();
+                    if (GetSelectedDogIndex() == 0) {
+                        ClearSelectedDog();
                         func_020f4d50();
                     } else {
-                        func_020a5c0c(0);
+                        SetSelectedDog(0);
                         func_020f4d60();
                     }
                 }
                 break;
             case 2:
                 if (PressButton(&home->mDogSelectButtons[1], touchX, touchY) != 0 && home->mHasDog[1] != 0) {
-                    if (func_020a5d54() == 1) {
-                        func_020a5bf0();
+                    if (GetSelectedDogIndex() == 1) {
+                        ClearSelectedDog();
                         func_020f4d50();
                     } else {
-                        func_020a5c0c(1);
+                        SetSelectedDog(1);
                         func_020f4d60();
                     }
                 }
                 break;
             case 3:
                 if (PressButton(&home->mDogSelectButtons[2], touchX, touchY) != 0 && home->mHasDog[2] != 0) {
-                    if (func_020a5d54() == 2) {
-                        func_020a5bf0();
+                    if (GetSelectedDogIndex() == 2) {
+                        ClearSelectedDog();
                         func_020f4d50();
                     } else {
-                        func_020a5c0c(2);
+                        SetSelectedDog(2);
                         func_020f4d60();
                     }
                 }

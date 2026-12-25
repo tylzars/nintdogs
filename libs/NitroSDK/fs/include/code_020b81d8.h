@@ -5,12 +5,12 @@
 #include "code_02007de4.h"
 
 struct Motion;
-struct Unk021555f4;
+struct FieldCamera;
 struct CameraOrbitAngles;
-struct Unk020b8774;
+struct TitleCamera;
 struct Unk020b89fc;
 struct Unk020b8774B;
-struct Unk02155638;
+struct CameraPath;
 
 extern s32 gTitleCameraBlendFrameCount;
 extern char gTitle1DgcName[];
@@ -20,13 +20,13 @@ s32 InterpolateHermite(s32 value0, s32 value1, s32 value2, s32 value3, s32 time0
                        s32 time);
 s32 EaseValueWithMinStep(s32 value, s32 goal, s32 ratio, s32 minStep);
 void NopPrintFreeCameraDebug();
-void UpdateFreeCamera(struct CameraOrbitAngles *angles, struct Unk021555f4 *fieldCamera);
-void InitFreeCamera(struct CameraOrbitAngles *angles, struct Unk021555f4 *fieldCamera);
-s32 PrintTitleCameraDebug(struct Unk020b8774 *titleCamera, s32 line);
-void UpdateTitleCamera(struct Unk020b8774 *titleCamera, struct Unk021555f4 *fieldCamera);
-void InitTitleCamera(struct Unk020b8774 *titleCamera, struct Unk021555f4 *fieldCamera);
-void StartSecondTitlePath(struct Unk020b8774 *titleCamera);
-void SeekTitlePathEnd(struct Unk020b8774 *titleCamera);
-BOOL IsFirstTitlePathAtEnd(struct Unk020b8774 *titleCamera);
-void GetTitleCameraPos(struct Unk020b8774 *titleCamera, Vec3 *pos);
+void UpdateFreeCamera(struct CameraOrbitAngles *angles, struct FieldCamera *fieldCamera);
+void InitFreeCamera(struct CameraOrbitAngles *angles, struct FieldCamera *fieldCamera);
+s32 PrintTitleCameraDebug(struct TitleCamera *titleCamera, s32 line);
+void UpdateTitleCamera(struct TitleCamera *titleCamera, struct FieldCamera *fieldCamera);
+void InitTitleCamera(struct TitleCamera *titleCamera, struct FieldCamera *fieldCamera);
+void StartSecondTitlePath(struct TitleCamera *titleCamera);
+void SeekTitlePathEnd(struct TitleCamera *titleCamera);
+BOOL IsFirstTitlePathAtEnd(struct TitleCamera *titleCamera);
+void GetTitleCameraPos(struct TitleCamera *titleCamera, Vec3 *pos);
 void PrintDogCameraDebug(struct Unk020b89fc *camera, s32 line);

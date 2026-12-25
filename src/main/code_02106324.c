@@ -257,7 +257,7 @@ void UpdateSelectedDogMarks(s32 firstCell) {
     s32 selectedFlags[3];
 
     cell = firstCell;
-    selected = func_020a5d54();
+    selected = GetSelectedDogIndex();
     for (index = 0; index < 3; index++) {
         selectedFlags[index] = 0;
     }

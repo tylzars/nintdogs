@@ -36,242 +36,248 @@
 #include "code_020c608c.h"
 #include "sound_archive_open_and_lookup.h"
 
-u32 data_021555ec;
+u32 gShopRandomSeed;
 
-u32 data_021555e8;
+u32 gMicMidBandFrames;
 
-s32 func_0209a558(struct ItemEntry *a0, s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
+s32 FindItemIndexById(struct ItemEntry *items, s32 count, s32 itemId) {
+    s32 found;
+    s32 i;
 
-    v1 = -1;
-    for (v2 = 0; v2 < a1; v2++) {
-        if (a2 == a0[v2].mId) {
-            v1 = v2;
+    found = -1;
+    for (i = 0; i < count; i++) {
+        if (itemId == items[i].mId) {
+            found = i;
             break;
         }
     }
-    return v1;
+    return found;
 }
 
-static inline u16 func_0209a3ac_inline(s32 a0) {
-    u32 v1;
+static inline u16 RollRandom_inline(s32 limit) {
+    u32 seed;
 
-    v1 = data_021555ec * 0x10dcd + 1;
-    data_021555ec = v1;
-    return (u32) ((u16) v1 * a0) >> 0x10;
+    seed = gShopRandomSeed * 0x10dcd + 1;
+    gShopRandomSeed = seed;
+    return (u32) ((u16) seed * limit) >> 0x10;
 }
 
-void func_0209a3ac(s32 a0) {
-    struct ItemEntry *v1 = gItemTable;
-    s32 v19;
-    s32 v18;
-    s32 v20;
-    s16 b0[5] = {0x32, 0x3c, 0x46, 0x50, 0x5a};
-    s16 b10[3][3] = {{0, 0, 0}, {0xa, 5, 0}, {0x19, 0xa, 5}};
+// Gives each shop item a random price rate; some go unstocked, depending on the trainer points.
+void RollShopPriceRates(s32 trainerPoints) {
+    struct ItemEntry *item = gItemTable;
+    s32 rankIndex;
+    s32 shopBits;
+    s32 pointsTier;
+    s16 rates[5] = {0x32, 0x3c, 0x46, 0x50, 0x5a};
+    s16 chances[3][3] = {{0, 0, 0}, {0xa, 5, 0}, {0x19, 0xa, 5}};
 
-    data_021555ec = OS_GetTick();
-    while (v1->mCategory != -1) {
-        if ((v1->mShopBits & 0x3f) != 0) {
-            v1->mPriceRate = b0[func_0209a3ac_inline(5)];
-            v18 = v1->mShopBits;
-            if ((v18 & 0x38) != 0) {
-                v19 = 0;
-                v20 = a0 >= 0x2710 ? 2 : a0 >= 0x12c;
-                if ((v18 & 0x20) != 0) {
-                    v19 = 2;
-                } else if ((v18 & 0x10) != 0) {
-                    v19 = 1;
-                } else if ((v18 & 8) != 0) {
-                    v19 = 0;
+    gShopRandomSeed = OS_GetTick();
+    while (item->mCategory != -1) {
+        if ((item->mShopBits & 0x3f) != 0) {
+            item->mPriceRate = rates[RollRandom_inline(5)];
+            shopBits = item->mShopBits;
+            if ((shopBits & 0x38) != 0) {
+                rankIndex = 0;
+                pointsTier = trainerPoints >= 0x2710 ? 2 : trainerPoints >= 0x12c;
+                if ((shopBits & 0x20) != 0) {
+                    rankIndex = 2;
+                } else if ((shopBits & 0x10) != 0) {
+                    rankIndex = 1;
+                } else if ((shopBits & 8) != 0) {
+                    rankIndex = 0;
                 }
-                if (b10[v20][v19] <= func_0209a3ac_inline(0x64)) {
-                    v1->mPriceRate = 0;
+                if (chances[pointsTier][rankIndex] <= RollRandom_inline(0x64)) {
+                    item->mPriceRate = 0;
                 }
             }
         }
-        v1++;
+        item++;
     }
 }
 
-s32 func_0209a348(struct ItemEntry *a0) {
-    struct OwnedItem *v3;
-    s32 v2;
-    s32 v1;
+BOOL HasSeveralOfItem(struct ItemEntry *item) {
+    struct OwnedItem *slot;
+    s32 i;
+    BOOL found;
 
-    v1 = 0;
-    for (v2 = 0; v2 < 0xc8; v2++) {
-        v3 = GetItemSlot((s16) v2);
-        if (a0->mKind == v3->mKind && a0->mId == v3->mId && v3->mCount > 1) {
-            v1 = 1;
+    found = FALSE;
+    for (i = 0; i < 0xc8; i++) {
+        slot = GetItemSlot((s16) i);
+        if (item->mKind == slot->mKind && item->mId == slot->mId && slot->mCount > 1) {
+            found = TRUE;
             break;
         }
     }
-    return v1;
+    return found;
 }
 
-s32 func_0209a2c8(s32 a0) {
-    s16 v1;
-    s16 v2;
+s32 GetNthHomeDogSlot(s32 rank) {
+    s16 count;
+    s16 slot;
 
-    v1 = 0;
-    v2 = -1;
+    count = 0;
+    slot = -1;
     do {
-        for (v2++; v2 < 3 && GetDog(v2)->mBreed == 0xffff; v2++) {
+        for (slot++; slot < 3 && GetDog(slot)->mBreed == 0xffff; slot++) {
         }
-    } while (v1++ < a0);
-    if (v2 >= 3) {
-        v2 = -1;
+    } while (count++ < rank);
+    if (slot >= 3) {
+        slot = -1;
     }
-    return v2;
+    return slot;
 }
 
-struct DogSaveData *func_0209a238(s32 a0) {
-    struct DogSaveData *v1;
-    s16 v2;
-    s16 v3;
+struct DogSaveData *GetNthHomeDog(s32 rank) {
+    struct DogSaveData *dog;
+    s16 count;
+    s16 slot;
 
-    v1 = 0;
-    v2 = 0;
-    v3 = -1;
+    dog = NULL;
+    count = 0;
+    slot = -1;
     do {
-        for (v3++; v3 < 3 && GetDog(v3)->mBreed == 0xffff; v3++) {
+        for (slot++; slot < 3 && GetDog(slot)->mBreed == 0xffff; slot++) {
         }
-    } while (v2++ < a0);
-    if (v3 >= 3) {
-        v3 = -1;
+    } while (count++ < rank);
+    if (slot >= 3) {
+        slot = -1;
     }
-    if (v3 >= 0) {
-        v1 = GetDog(v3);
+    if (slot >= 0) {
+        dog = GetDog(slot);
     }
-    return v1;
+    return dog;
 }
 
-s32 func_0209a1b8(s32 a0) {
-    s16 v1;
-    s16 v2;
+s32 GetNthHotelDogSlot(s32 rank) {
+    s16 count;
+    s16 slot;
 
-    v1 = 0;
-    v2 = -1;
+    count = 0;
+    slot = -1;
     do {
-        for (v2++; v2 < 5 && func_020ce084(v2)->mBreed == 0xffff; v2++) {
+        for (slot++; slot < 5 && func_020ce084(slot)->mBreed == 0xffff; slot++) {
         }
-    } while (v1++ < a0);
-    if (v2 >= 5) {
-        v2 = -1;
+    } while (count++ < rank);
+    if (slot >= 5) {
+        slot = -1;
     }
-    return v2;
+    return slot;
 }
 
-struct DogSaveData *func_0209a128(s32 a0) {
-    struct DogSaveData *v1;
-    s16 v2;
-    s16 v3;
+struct DogSaveData *GetNthHotelDog(s32 rank) {
+    struct DogSaveData *dog;
+    s16 count;
+    s16 slot;
 
-    v1 = 0;
-    v2 = 0;
-    v3 = -1;
+    dog = NULL;
+    count = 0;
+    slot = -1;
     do {
-        for (v3++; v3 < 5 && func_020ce084(v3)->mBreed == 0xffff; v3++) {
+        for (slot++; slot < 5 && func_020ce084(slot)->mBreed == 0xffff; slot++) {
         }
-    } while (v2++ < a0);
-    if (v3 >= 5) {
-        v3 = -1;
+    } while (count++ < rank);
+    if (slot >= 5) {
+        slot = -1;
     }
-    if (v3 >= 0) {
-        v1 = func_020ce084(v3);
+    if (slot >= 0) {
+        dog = func_020ce084(slot);
     }
-    return v1;
+    return dog;
 }
 
-s32 func_0209a094(s32 a0) {
-    s16 v1;
-    s16 v2;
-    void *v3;
+s32 GetNthOwnDogIndex(s32 rank) {
+    s16 count;
+    s16 index;
+    void *dog;
 
-    v1 = 0;
-    v2 = -1;
+    count = 0;
+    index = -1;
     do {
-        for (v2++; v2 < 3 && ((v3 = GetDogObject(v2)) == 0 || IsGuestDog(v2) != 0 || GetDogAbsentBit(v3) != 0); v2++) {
+        for (index++;
+             index < 3 && ((dog = GetDogObject(index)) == NULL || IsGuestDog(index) != 0 || GetDogAbsentBit(dog) != 0);
+             index++) {
         }
-    } while (v1++ < a0);
-    if (v2 >= 3) {
-        v2 = -1;
+    } while (count++ < rank);
+    if (index >= 3) {
+        index = -1;
     }
-    return v2;
+    return index;
 }
 
-void *func_02099ff0(s32 a0) {
-    struct DogObject *v1;
-    s16 v2;
-    s16 v3;
-    void *v4;
+void *GetNthOwnDog(s32 rank) {
+    struct DogObject *dog;
+    s16 count;
+    s16 index;
+    void *fieldDog;
 
-    v1 = 0;
-    v2 = 0;
-    v3 = -1;
+    dog = NULL;
+    count = 0;
+    index = -1;
     do {
-        for (v3++; v3 < 3 && ((v4 = GetDogObject(v3)) == 0 || IsGuestDog(v3) != 0 || GetDogAbsentBit(v4) != 0); v3++) {
+        for (index++; index < 3 && ((fieldDog = GetDogObject(index)) == NULL || IsGuestDog(index) != 0 ||
+                                    GetDogAbsentBit(fieldDog) != 0);
+             index++) {
         }
-    } while (v2++ < a0);
-    if (v3 >= 3) {
-        v3 = -1;
+    } while (count++ < rank);
+    if (index >= 3) {
+        index = -1;
     }
-    if (v3 >= 0) {
-        v1 = GetDogObject(v3);
+    if (index >= 0) {
+        dog = GetDogObject(index);
     }
-    return v1;
+    return dog;
 }
 
-void func_02099d3c(u8 *a0, u16 *a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+void FormatDateTimeText(u8 *date, u16 *text) {
+    s32 month;
+    s32 year;
+    s32 day;
+    s32 minute;
+    s32 hour;
 
-    v1 = a0[4];
-    v2 = a0[5] + 2000;
-    v3 = a0[3];
-    v5 = a0[2];
-    v4 = a0[1];
-    a1[0] = (v1 / 10) % 10 + 0x30;
-    a1[1] = v1 % 10 + 0x30;
-    a1[2] = 0x2f;
-    a1[3] = (v3 / 10) % 10 + 0x30;
-    a1[4] = v3 % 10 + 0x30;
-    a1[5] = 0x2f;
-    a1[6] = (v2 / 1000) % 10 + 0x30;
-    a1[7] = (v2 / 100) % 10 + 0x30;
-    a1[8] = (v2 / 10) % 10 + 0x30;
-    a1[9] = v2 % 10 + 0x30;
-    a1[10] = 0x20;
-    a1[11] = 0x20;
-    a1[12] = 0x20;
-    a1[13] = (v5 / 10) % 10 + 0x30;
-    a1[14] = v5 % 10 + 0x30;
-    a1[15] = 0x3a;
-    a1[16] = (v4 / 10) % 10 + 0x30;
-    a1[17] = v4 % 10 + 0x30;
-    a1[18] = 0;
+    month = date[4];
+    year = date[5] + 2000;
+    day = date[3];
+    hour = date[2];
+    minute = date[1];
+    text[0] = (month / 10) % 10 + 0x30;
+    text[1] = month % 10 + 0x30;
+    text[2] = 0x2f;
+    text[3] = (day / 10) % 10 + 0x30;
+    text[4] = day % 10 + 0x30;
+    text[5] = 0x2f;
+    text[6] = (year / 1000) % 10 + 0x30;
+    text[7] = (year / 100) % 10 + 0x30;
+    text[8] = (year / 10) % 10 + 0x30;
+    text[9] = year % 10 + 0x30;
+    text[10] = 0x20;
+    text[11] = 0x20;
+    text[12] = 0x20;
+    text[13] = (hour / 10) % 10 + 0x30;
+    text[14] = hour % 10 + 0x30;
+    text[15] = 0x3a;
+    text[16] = (minute / 10) % 10 + 0x30;
+    text[17] = minute % 10 + 0x30;
+    text[18] = 0;
 }
 
-s32 func_02099c68(void) {
-    u32 v1;
+// TRUE once when most of the spectrum stayed in the middle band for four calls.
+BOOL DetectMicMidBandSound(void) {
+    u32 total;
 
-    if (func_020972d4() == 0) {
-        return 0;
+    if (IsMicSampling() == 0) {
+        return FALSE;
     }
-    v1 = gVoiceBandStats.mTotalSum;
-    if (v1 > 0x12c && gVoiceBandStats.mMidSum > v1 * 7 / 0xa && gVoiceBandStats.mTopMax < (v1 << 3) / 0x64) {
-        if (data_021555e8 < 0xffff) {
-            data_021555e8++;
+    total = gVoiceBandStats.mTotalSum;
+    if (total > 0x12c && gVoiceBandStats.mMidSum > total * 7 / 0xa && gVoiceBandStats.mTopMax < (total << 3) / 0x64) {
+        if (gMicMidBandFrames < 0xffff) {
+            gMicMidBandFrames++;
         }
-        if (data_021555e8 == 4) {
-            return 1;
+        if (gMicMidBandFrames == 4) {
+            return TRUE;
         }
     } else {
-        data_021555e8 = 0;
+        gMicMidBandFrames = 0;
     }
-    return 0;
+    return FALSE;
 }

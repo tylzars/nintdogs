@@ -288,7 +288,7 @@ void func_ov003_02167538(struct DogObject *a0) {
     if (IsSelectedOrFocusDog(a0) == 0) {
         return;
     }
-    func_020a5a1c(0xa, a0->mDogIndex);
+    RequestCameraView(0xa, a0->mDogIndex);
     func_02039948(a0);
 }
 
@@ -300,7 +300,7 @@ void func_ov003_021674d4(struct DogObject *a0) {
     if (IsSelectedOrFocusDog(a0) == 0) {
         return;
     }
-    func_020a5a1c(0xa, a0->mDogIndex);
+    RequestCameraView(0xa, a0->mDogIndex);
     func_02039948(a0);
 }
 

@@ -224,7 +224,7 @@ void func_020de854(struct Unk0203b934_108 *control) {
     }
     console = gConsole;
     if (console && console->mKeepPressDone == 3) {
-        dogIndex = func_020a5d54();
+        dogIndex = GetSelectedDogIndex();
         if (dogIndex >= 0) {
             dogData = GetDogObject(dogIndex);
             record = GetDogSaveData(dogData);
@@ -407,7 +407,7 @@ static inline void SetTouchCenterOffset(struct Unk020e85f4B *offset, u32 touchX,
 }
 
 void UpdateFieldControl(struct Unk0203b934_108 *control) {
-    struct Unk021555f4 *camera;
+    struct FieldCamera *camera;
     struct Unk020e85f4B *touchOffset;
     struct MicBlowResult *micInput;
     s32 replayed;
@@ -481,7 +481,7 @@ void UpdateFieldControl(struct Unk0203b934_108 *control) {
         if (control->mUnk_3c != -1) {
             replayed = 0;
             if (control->mUnk_3c == -4) {
-                if (StartDogTrickLesson(GetDogObject(func_020a5d54())) != 0) {
+                if (StartDogTrickLesson(GetDogObject(GetSelectedDogIndex())) != 0) {
                     control->mUnk_34 = control->mUnk_3c;
                     control->mUnk_3a = control->mUnk_42;
                     control->mUnk_38 = control->mUnk_40;
@@ -676,13 +676,13 @@ void UpdateFieldControl(struct Unk0203b934_108 *control) {
         GetCameraAxes(&rightAxis, &upAxis, &backAxis);
         control->mUnk_a8 = control->mUnk_9c;
         pixelScale = MUL_FIXED12_ROUNDED_S64(
-            MUL_FIXED12_ROUNDED_S64(DivideUnlessZero(camera->mUnk_00.mFovSin, camera->mUnk_00.mFovCos), 0x6018), 0x2b);
-        AddScaledVec3(-0x6018, &backAxis, &control->mUnk_1c->mUnk_00.mPos, &control->mUnk_9c);
+            MUL_FIXED12_ROUNDED_S64(DivideUnlessZero(camera->mCamera.mFovSin, camera->mCamera.mFovCos), 0x6018), 0x2b);
+        AddScaledVec3(-0x6018, &backAxis, &control->mUnk_1c->mCamera.mPos, &control->mUnk_9c);
         rightEdge = control->mUnk_9c;
         leftEdge = rightEdge;
         AddScaledVec3(pixelScale * touchOffset->mUnk_00, &rightAxis, &control->mUnk_9c, &control->mUnk_9c);
         AddScaledVec3(pixelScale * touchOffset->mUnk_02, &upAxis, &control->mUnk_9c, &control->mUnk_9c);
-        func_020a5c2c(&viewDir);
+        GetFieldCameraPos(&viewDir);
         if (control->mUnk_cc != -1) {
             u16 yaw;
             s32 planeDistance;
@@ -749,7 +749,7 @@ void UpdateFieldControl(struct Unk0203b934_108 *control) {
         if (control->mUnk_b8 != 0) {
             control->mUnk_f4 = frontPoint;
         } else {
-            control->mUnk_f4 = control->mUnk_1c->mUnk_00.mPos;
+            control->mUnk_f4 = control->mUnk_1c->mCamera.mPos;
         }
     }
     {
@@ -774,7 +774,7 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
     control = HeapAlloc(heap, 0x144);
     func_020ca530(&control->mUnk_00, 0xff);
     func_020ca4b0(&control->mUnk_00, UpdateFieldControl);
-    control->mUnk_1c = func_020a5fcc();
+    control->mUnk_1c = GetFieldCamera();
     control->mUnk_20 = 0;
     control->mUnk_24 = 0;
     control->mUnk_26 = 2;

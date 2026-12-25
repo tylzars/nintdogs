@@ -128,16 +128,16 @@ void func_020c38e4(struct ItemObject *a0) {
     }
 }
 
-static inline void func_020c36c0_inline4(struct Unk020c2d2c *a0, s32 a1) {
+static inline void func_020c36c0_inline4(struct DogShowCamera *a0, s32 a1) {
     s32 v1;
     s32 v2;
     Vec3 b0;
 
-    if (a0->mUnk_00 == a1) {
+    if (a0->mState == a1) {
         return;
     }
-    a0->mUnk_00 = a1;
-    switch (a0->mUnk_00) {
+    a0->mState = a1;
+    switch (a0->mState) {
         case 0:
             func_020c2fec(a0, 1);
             return;
@@ -147,32 +147,32 @@ static inline void func_020c36c0_inline4(struct Unk020c2d2c *a0, s32 a1) {
             b0.x = 0;
             b0.z = v1;
             b0.y = v2;
-            a0->mUnk_42 = FindNextCameraDog(-1);
-            ComputeDogShowView0(&a0->mUnk_04, &b0, a0->mUnk_42);
+            a0->mDogIndex = FindNextCameraDog(-1);
+            ComputeDogShowView0(&a0->mView, &b0, a0->mDogIndex);
             return;
         case 2:
             if (gField->mUnk_06 != 0x12) {
-                a0->mUnk_34 = data_02140bfc;
-                a0->mUnk_38 = FixedDegreesToAngle_inline(func_020c2fec_inline(data_02140bf4, data_02140bf0));
-                a0->mUnk_3c = data_02140bec;
+                a0->mDistance = data_02140bfc;
+                a0->mAngle = FixedDegreesToAngle_inline(func_020c2fec_inline(data_02140bf4, data_02140bf0));
+                a0->mHeight = data_02140bec;
             } else {
-                a0->mUnk_34 = data_02140bd8;
-                a0->mUnk_38 = FixedDegreesToAngle_inline(func_020c2fec_inline(data_02140bd0, data_02140bcc));
-                a0->mUnk_3c = data_02140c10;
+                a0->mDistance = data_02140bd8;
+                a0->mAngle = FixedDegreesToAngle_inline(func_020c2fec_inline(data_02140bd0, data_02140bcc));
+                a0->mHeight = data_02140c10;
             }
             return;
     }
 }
 
-void func_020c36c0(struct Unk020c2d2c *a0, s32 a1) {
+void func_020c36c0(struct DogShowCamera *a0, s32 a1) {
     func_020c36c0_inline4(a0, a1);
 }
 
-void func_020c36b8(struct Unk020c2d2c *a0, s32 a1) {
-    a0->mUnk_44 = a1;
+void func_020c36b8(struct DogShowCamera *a0, s32 a1) {
+    a0->mViewChoice = a1;
 }
 
-void func_020c348c(struct Unk020c2d2c *a0) {
-    a0->mUnk_00 = 1;
+void func_020c348c(struct DogShowCamera *a0) {
+    a0->mState = 1;
     func_020c36c0_inline4(a0, 0);
 }

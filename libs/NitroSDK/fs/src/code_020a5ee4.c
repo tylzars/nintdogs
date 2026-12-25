@@ -37,65 +37,65 @@
 #include "main/code_020ca670.h"
 #include "sin_cos_table.h"
 
-u16 data_0213e718 = 6;
+u16 gFieldCameraDebugSlot = 6;
 
-s32 func_020a6080(s32 a0, s32 a1, s32 a2) {
-    s32 v1;
-    struct ItemObject *v3;
+s32 PlaceFieldItem(s32 a0, s32 kind, s32 state) {
+    s32 index;
+    struct ItemObject *item;
 
-    v1 = FindItemToPlace(a1);
-    v3 = GetItemOrNull_inline2(v1);
-    if (!v3) {
+    index = FindItemToPlace(kind);
+    item = GetItemOrNull_inline2(index);
+    if (!item) {
         return -1;
     }
-    v3->mStatus.mUnk_10 = a0;
-    v3->mStatus.mPlacedFrames = 0;
-    RequestItemState(v3, a2, -1, -1);
-    return v1;
+    item->mStatus.mUnk_10 = a0;
+    item->mStatus.mPlacedFrames = 0;
+    RequestItemState(item, state, -1, -1);
+    return index;
 }
 
-void func_020a5fdc(void) {
-    struct ItemObject *v2;
-    s16 v3;
-    u8 v4;
-    enum { func_020a5fdc_enum } v5;
+void PrintItemDebug(void) {
+    struct ItemObject *item;
+    s16 i;
+    u8 line;
+    enum { func_020a5fdc_enum } firstLine;
 
-    v5 = 1;
-    v4 = v5 + 6;
-    for (v3 = 0; v3 < gItemManager->mItemCount; v3++) {
-        if (GetItemOrNull_inline2(v3)) {
-            v4++;
+    firstLine = 1;
+    line = firstLine + 6;
+    for (i = 0; i < gItemManager->mItemCount; i++) {
+        if (GetItemOrNull_inline2(i)) {
+            line++;
         }
     }
-    v2 = GetItemOrNull_inline2(0);
-    if (v2) {
-        CallItemDebugCallback(v2, (u8) (v4 + 1));
+    item = GetItemOrNull_inline2(0);
+    if (item) {
+        CallItemDebugCallback(item, (u8) (line + 1));
     }
 }
 
-struct Unk021555f4 *func_020a5fcc(void) {
-    return data_021555f4;
+struct FieldCamera *GetFieldCamera(void) {
+    return gFieldCamera;
 }
 
-struct Unk021555f4 *func_020a5ee4(NNSFndHeapHandle a0) {
-    struct Unk021555f4 *v1;
+struct FieldCamera *CreateFieldCamera(NNSFndHeapHandle heap) {
+    struct FieldCamera *camera;
 
-    data_021555f4 = HeapAlloc(a0, 0x340);
-    CreateCameraOrbit(a0);
-    InitCamera(&data_021555f4->mUnk_00);
-    func_020ca4b0(&data_021555f4->mUnk_00.mNode, func_020a561c);
-    v1 = data_021555f4;
-    v1->mUnk_00.mFovSin = FX_SinCosTable_[0xe2];
-    v1->mUnk_00.mFovCos = FX_SinCosTable_[0xe3];
-    data_021555f4->mUnk_00.mNear = 0x1000;
-    data_021555f4->mUnk_00.mFar = 0x2bc000;
-    data_021555f4->mUnk_00.mPos.y = 0x8000;
-    data_021555f4->mUnk_7c = 0;
-    data_021555f4->mUnk_82 = 1;
-    data_021555f4->mUnk_84 = 0;
-    data_021555f4->mUnk_86 = 0;
-    data_021555f4->mUnk_80 = 0;
-    CreateCameraOrbit(a0);
-    func_020066f0(data_0213e718, func_020a54c0);
-    return data_021555f4;
+    gFieldCamera = HeapAlloc(heap, 0x340);
+    CreateCameraOrbit(heap);
+    InitCamera(&gFieldCamera->mCamera);
+    func_020ca4b0(&gFieldCamera->mCamera.mNode, UpdateFieldCamera);
+    camera = gFieldCamera;
+    camera->mCamera.mFovSin = FX_SinCosTable_[0xe2];
+    camera->mCamera.mFovCos = FX_SinCosTable_[0xe3];
+    gFieldCamera->mCamera.mNear = 0x1000;
+    gFieldCamera->mCamera.mFar = 0x2bc000;
+    gFieldCamera->mCamera.mPos.y = 0x8000;
+    gFieldCamera->mMode = 0;
+    gFieldCamera->mNextControl = FIELD_CAMERA_CONTROL_DOG;
+    gFieldCamera->mControl = 0;
+    gFieldCamera->mPrevControl = 0;
+    gFieldCamera->mUnk_80 = 0;
+    CreateCameraOrbit(heap);
+    func_020066f0(gFieldCameraDebugSlot, PrintFieldCameraDebug);
+    return gFieldCamera;
 }

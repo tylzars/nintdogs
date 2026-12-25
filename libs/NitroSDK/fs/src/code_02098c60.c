@@ -17,239 +17,245 @@
 #include "code_020c608c.h"
 #include "sound_archive_open_and_lookup.h"
 
-struct Unk020978b8B data_02154e50[40];
+struct VoiceCodecState gVoiceCheckpoints[VOICE_CHECKPOINT_COUNT];
 
-u32 data_0213d1ac = 0x9c40;
-s8 *data_02154e20;
-struct Unk020978b8B data_02154e24;
-s8 *data_02154e28;
-struct WaveData *data_02154e2c;
-s32 data_02154e30;
-s32 data_02154e34;
-s32 data_02154e38;
-s32 data_02154e3c;
+u32 gVoiceSampleCount = 0x9c40;
+s8 *gVoiceRecordCodes;
+struct VoiceCodecState gVoiceRecordState;
+s8 *gVoiceRecordSamples;
+struct WaveData *gVoiceDecodeWave;
+s32 gVoiceDecodeSource;
+s32 gVoiceDecodeOffset;
+BOOL gVoiceCheckpointsBuilt;
+BOOL gVoiceDecodedForRecord;
 s32 data_02154e40;
-s32 data_02154e44;
-s32 data_02154e48;
-u32 data_02154e4c;
+BOOL gVoiceRecordStopping;
+BOOL gVoiceRecording;
+u32 gVoiceRecordPos;
 
-u32 data_0213d1a8 = 0x28;
+u32 gVoiceDecodedParts = VOICE_CHECKPOINT_COUNT;
 
-void func_02099630(void) {
-    data_0213d1a8 = 0x28;
-    data_02154e3c = 0;
-    data_02154e38 = 0;
+void ResetVoiceDecode(void) {
+    gVoiceDecodedParts = VOICE_CHECKPOINT_COUNT;
+    gVoiceDecodedForRecord = FALSE;
+    gVoiceCheckpointsBuilt = FALSE;
 }
 
-void func_02099544(s32 a0) {
-    u32 v2;
-    s8 *v1;
-    struct Unk020978b8B b0;
-    s16 b4[4];
+// Saves the codec state at the start of each part, so decoding can begin there.
+void BuildVoiceCheckpoints(s32 voice) {
+    u32 position;
+    s8 *codes;
+    struct VoiceCodecState state;
+    s16 pair[4];
 
-    v1 = (s8 *) a0 + 0xc;
-    v2 = 0;
-    if (data_02154e38 != 0) {
+    codes = (s8 *) voice + 0xc;
+    position = 0;
+    if (gVoiceCheckpointsBuilt != 0) {
         return;
     }
-    MI_CpuCopy8(v1, &b0, 4);
-    v1 += 4;
-    for (; v2 < data_0213d1ac; v2 += 2) {
-        if (v2 % (data_0213d1ac / 0x28) == 0) {
-            data_02154e50[v2 / (data_0213d1ac / 0x28)] = b0;
+    MI_CpuCopy8(codes, &state, 4);
+    codes += 4;
+    for (; position < gVoiceSampleCount; position += 2) {
+        if (position % (gVoiceSampleCount / VOICE_CHECKPOINT_COUNT) == 0) {
+            gVoiceCheckpoints[position / (gVoiceSampleCount / VOICE_CHECKPOINT_COUNT)] = state;
         }
-        func_020977a0(v1++, b4, 2, &b0);
+        DecodeVoiceSamples(codes++, pair, 2, &state);
     }
-    data_02154e38 = 1;
+    gVoiceCheckpointsBuilt = TRUE;
 }
 
-static inline s32 func_02098c60_inline(u32 a0) {
-    u32 v2;
+static inline BOOL UpdateVoiceCheckpoint(u32 position) {
+    u32 checkpoint;
 
-    if (a0 % (data_0213d1ac / 0x28) == 0) {
-        v2 = a0 / (data_0213d1ac / 0x28);
-        if (data_02154e24.mUnk_00 == data_02154e50[v2].mUnk_00 && data_02154e24.mUnk_02 == data_02154e50[v2].mUnk_02) {
-            return 1;
+    if (position % (gVoiceSampleCount / VOICE_CHECKPOINT_COUNT) == 0) {
+        checkpoint = position / (gVoiceSampleCount / VOICE_CHECKPOINT_COUNT);
+        if (gVoiceRecordState.mPrediction == gVoiceCheckpoints[checkpoint].mPrediction &&
+            gVoiceRecordState.mStepIndex == gVoiceCheckpoints[checkpoint].mStepIndex) {
+            return TRUE;
         }
-        data_02154e50[v2] = data_02154e24;
+        gVoiceCheckpoints[checkpoint] = gVoiceRecordState;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_020992dc(struct WaveData *a0, struct VoiceClip *a1, s32 a2, s32 a3) {
-    u32 i;
-    s8 *p;
-    s8 *q;
-    s16 b4[2];
-    u32 v1;
+// Starts recording over the voice clip from a position given out of 0x7f.
+void StartVoiceClipRecording(struct WaveData *wave, struct VoiceClip *voice, s32 position, s32 pitch) {
+    u32 index;
+    s8 *waveSamples;
+    s8 *codes;
+    s16 pair[2];
+    u32 start;
 
-    func_02097550();
-    func_02097624(a3 * 0x1f40 / 0x100);
-    func_020975ac();
-    a2 = (a2 * data_0213d1ac) / 0x7f;
-    if (!a1) {
+    StopMicSampling();
+    SetMicSampleRate(pitch * MIC_SAMPLE_RATE / 0x100);
+    StartMicSampling();
+    position = (position * gVoiceSampleCount) / 0x7f;
+    if (!voice) {
         return;
     }
-    p = a0->mSamples;
-    q = (s8 *) &a1->mDecoderState;
-    func_02099544((s32) a1);
-    v1 = a2 & ~1;
-    data_02154e48 = 1;
-    data_02154e28 = p + v1;
-    data_02154e4c = v1;
-    data_02154e44 = 0;
-    if (data_02154e3c == 0) {
-        data_02154e3c = 1;
-        func_02097b58((s32) a1, a0, 0, data_0213d1ac, 0);
+    waveSamples = wave->mSamples;
+    codes = (s8 *) &voice->mDecoderState;
+    BuildVoiceCheckpoints((s32) voice);
+    start = position & ~1;
+    gVoiceRecording = TRUE;
+    gVoiceRecordSamples = waveSamples + start;
+    gVoiceRecordPos = start;
+    gVoiceRecordStopping = FALSE;
+    if (gVoiceDecodedForRecord == 0) {
+        gVoiceDecodedForRecord = TRUE;
+        DecodeVoiceRange((s32) voice, wave, 0, gVoiceSampleCount, 0);
     }
-    data_02154e24.mUnk_00 = ((struct Unk020978b8B *) q)->mUnk_00;
-    data_02154e24.mUnk_02 = ((struct Unk020978b8B *) q)->mUnk_02;
-    func_020976e8(&data_02154e24, p[0]);
-    ((struct Unk020978b8B *) q)->mUnk_00 = data_02154e24.mUnk_00;
-    ((struct Unk020978b8B *) q)->mUnk_02 = data_02154e24.mUnk_02;
-    q += 4;
-    i = v1 / (data_0213d1ac / 0x28);
-    data_02154e24 = data_02154e50[i];
-    i *= data_0213d1ac / 0x28;
-    q += i >> 1;
-    while (i < v1) {
-        func_02098c60_inline(i);
-        b4[0] = p[i] << 8;
-        b4[1] = p[i + 1] << 8;
-        i += 2;
-        func_020978b8(b4, q, 2, &data_02154e24);
-        q++;
+    gVoiceRecordState.mPrediction = ((struct VoiceCodecState *) codes)->mPrediction;
+    gVoiceRecordState.mStepIndex = ((struct VoiceCodecState *) codes)->mStepIndex;
+    InitVoiceCodecState(&gVoiceRecordState, waveSamples[0]);
+    ((struct VoiceCodecState *) codes)->mPrediction = gVoiceRecordState.mPrediction;
+    ((struct VoiceCodecState *) codes)->mStepIndex = gVoiceRecordState.mStepIndex;
+    codes += 4;
+    index = start / (gVoiceSampleCount / VOICE_CHECKPOINT_COUNT);
+    gVoiceRecordState = gVoiceCheckpoints[index];
+    index *= gVoiceSampleCount / VOICE_CHECKPOINT_COUNT;
+    codes += index >> 1;
+    while (index < start) {
+        UpdateVoiceCheckpoint(index);
+        pair[0] = waveSamples[index] << 8;
+        pair[1] = waveSamples[index + 1] << 8;
+        index += 2;
+        EncodeVoiceSamples(pair, codes, 2, &gVoiceRecordState);
+        codes++;
     }
-    data_02154e20 = q;
-    data_0213d1a8 = 0x28;
+    gVoiceRecordCodes = codes;
+    gVoiceDecodedParts = VOICE_CHECKPOINT_COUNT;
 }
 
-void func_02099164(void) {
-    s16 b4[2];
+// Codes the rest again until the codec state matches a saved one.
+void FinishVoiceRecording(void) {
+    s16 pair[2];
 
-    data_02154e48 = 0;
-    while (data_02154e4c < data_0213d1ac) {
-        b4[0] = *data_02154e28++ << 8;
-        b4[1] = *data_02154e28++ << 8;
-        if (func_02098c60_inline(data_02154e4c) == 1) {
+    gVoiceRecording = FALSE;
+    while (gVoiceRecordPos < gVoiceSampleCount) {
+        pair[0] = *gVoiceRecordSamples++ << 8;
+        pair[1] = *gVoiceRecordSamples++ << 8;
+        if (UpdateVoiceCheckpoint(gVoiceRecordPos) == TRUE) {
             break;
         }
-        func_020978b8(b4, data_02154e20++, 2, &data_02154e24);
-        data_02154e4c += 2;
+        EncodeVoiceSamples(pair, gVoiceRecordCodes++, 2, &gVoiceRecordState);
+        gVoiceRecordPos += 2;
     }
-    func_02097550();
-    func_02097624(0x1f40);
-    data_02154e44 = 0;
+    StopMicSampling();
+    SetMicSampleRate(MIC_SAMPLE_RATE);
+    gVoiceRecordStopping = FALSE;
 }
 
-void func_02099120(void) {
-    if (data_02154e48 == 0) {
+void StopVoiceClipRecording(void) {
+    if (gVoiceRecording == 0) {
         return;
     }
-    data_02154e44 = 1;
-    func_02099164();
+    gVoiceRecordStopping = TRUE;
+    FinishVoiceRecording();
 }
 
-void func_02098e24(void) {
-    struct MicSampleBlock *v1;
-    u32 v4;
-    u32 v6;
-    u32 v5;
-    s32 v9;
-    s32 v20;
-    s16 b20[2];
+void UpdateVoiceRecording(void) {
+    struct MicSampleBlock *block;
+    u32 count;
+    u32 evenCount;
+    u32 index;
+    s32 i;
+    s32 mixed;
+    s16 pair[2];
 
-    if (data_02154e48 != 0) {
-        v1 = func_02097328();
-        v4 = data_0213d1ac - data_02154e4c;
+    if (gVoiceRecording != 0) {
+        block = GetMicSamples();
+        count = gVoiceSampleCount - gVoiceRecordPos;
         data_02154e40 = 1;
-        if (v4 > v1->mSampleCount) {
-            v4 = v1->mSampleCount;
+        if (count > block->mSampleCount) {
+            count = block->mSampleCount;
         } else {
-            data_02154e48 = 0;
+            gVoiceRecording = FALSE;
         }
-        v5 = 0;
-        v6 = v4 & ~1;
-        while (v5 < v6) {
-            for (v9 = 0; v9 < 2; v9++) {
-                func_02098c60_inline(data_02154e4c + v5);
-                v20 = v1->mSamples[v5++] * 0x96 / 100;
-                v20 += *data_02154e28 << 6;
-                if (v20 > 0x7ff0) {
-                    v20 = 0x7ff0;
-                } else if (v20 < -0x7ff0) {
-                    v20 = -0x7ff0;
+        index = 0;
+        evenCount = count & ~1;
+        while (index < evenCount) {
+            for (i = 0; i < 2; i++) {
+                UpdateVoiceCheckpoint(gVoiceRecordPos + index);
+                mixed = block->mSamples[index++] * 0x96 / 100;
+                mixed += *gVoiceRecordSamples << 6;
+                if (mixed > 0x7ff0) {
+                    mixed = 0x7ff0;
+                } else if (mixed < -0x7ff0) {
+                    mixed = -0x7ff0;
                 }
-                b20[v9] = v20;
-                *data_02154e28++ = b20[v9] >> 8;
+                pair[i] = mixed;
+                *gVoiceRecordSamples++ = pair[i] >> 8;
             }
-            func_020978b8(b20, data_02154e20++, 2, &data_02154e24);
+            EncodeVoiceSamples(pair, gVoiceRecordCodes++, 2, &gVoiceRecordState);
         }
-        data_02154e4c += v6;
-        if (data_02154e44 == 1) {
-            func_02099164();
-        } else if (data_02154e4c == data_0213d1ac) {
-            func_02097550();
-            func_02097624(0x1f40);
-            func_020975ac();
-            data_02154e48 = 0;
+        gVoiceRecordPos += evenCount;
+        if (gVoiceRecordStopping == TRUE) {
+            FinishVoiceRecording();
+        } else if (gVoiceRecordPos == gVoiceSampleCount) {
+            StopMicSampling();
+            SetMicSampleRate(MIC_SAMPLE_RATE);
+            StartMicSampling();
+            gVoiceRecording = FALSE;
         }
     }
-    if (data_0213d1a8 >= 0x28) {
+    if (gVoiceDecodedParts >= VOICE_CHECKPOINT_COUNT) {
         return;
     }
-    if (data_02154e30 == 0) {
+    if (gVoiceDecodeSource == 0) {
         return;
     }
-    func_02097b58(data_02154e30, data_02154e2c, data_0213d1a8 * (data_0213d1ac / 0x28),
-                  (data_0213d1a8 + 1) * (data_0213d1ac / 0x28), data_02154e34);
-    data_0213d1a8++;
-    data_02154e34 += data_0213d1ac / 0x28;
+    DecodeVoiceRange(gVoiceDecodeSource, gVoiceDecodeWave,
+                     gVoiceDecodedParts * (gVoiceSampleCount / VOICE_CHECKPOINT_COUNT),
+                     (gVoiceDecodedParts + 1) * (gVoiceSampleCount / VOICE_CHECKPOINT_COUNT), gVoiceDecodeOffset);
+    gVoiceDecodedParts++;
+    gVoiceDecodeOffset += gVoiceSampleCount / VOICE_CHECKPOINT_COUNT;
 }
 
-static inline void func_02098c60_inline2(u32 a0, s32 a1, s32 a2, s32 a3) {
-    NNSSndArcBankInfo *v1;
-    SNDBankData *v2;
-    SNDInstData b0;
+static inline void SetVoiceKeyWave_inline(u32 wave, s32 bankId, s32 instrument, s32 key) {
+    NNSSndArcBankInfo *info;
+    SNDBankData *bank;
+    SNDInstData inst;
 
-    v1 = ArcGetBankInfo(a1);
-    if (!v1) {
+    info = ArcGetBankInfo(bankId);
+    if (!info) {
         return;
     }
-    v2 = ArcGetFileAddress(v1->mFileId);
-    if (v2 == 0) {
+    bank = ArcGetFileAddress(info->mFileId);
+    if (bank == NULL) {
         return;
     }
-    func_020c629c(v2, a2, a3, &b0);
-    b0.mType = 4;
-    b0.mSimple.mWave.mFirst = a0;
-    b0.mSimple.mWave.mSecond = a0 >> 0x10;
-    b0.mSimple.mKeyAndEnvelope.mUnk_00 = a3;
-    func_020c608c(v2, a2, a3, &b0);
+    func_020c629c(bank, instrument, key, &inst);
+    inst.mType = 4;
+    inst.mSimple.mWave.mFirst = wave;
+    inst.mSimple.mWave.mSecond = wave >> 0x10;
+    inst.mSimple.mKeyAndEnvelope.mUnk_00 = key;
+    func_020c608c(bank, instrument, key, &inst);
 }
 
-void func_02098c60(struct WaveData *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    s32 v5;
-    u32 v7;
-    u32 v8;
+// Decodes the first two parts from the start position; the per-frame update decodes the rest.
+void PrepareVoicePlayback(struct WaveData *wave, s32 voice, s32 bankId, s32 instrument, s32 position) {
+    s32 start;
+    u32 chunk;
+    u32 end;
 
-    data_02154e3c = 0;
-    func_02099544(a1);
-    a4 = (u32) (a4 * data_0213d1ac) / 0x7f;
-    v5 = (u32) a4 & ~1;
-    v7 = (u32) v5 / (data_0213d1ac / 0x28);
-    v8 = (v7 + 2) * (data_0213d1ac / 0x28);
-    if (v8 >= data_0213d1ac) {
-        v8 = data_0213d1ac;
+    gVoiceDecodedForRecord = FALSE;
+    BuildVoiceCheckpoints(voice);
+    position = (u32) (position * gVoiceSampleCount) / 0x7f;
+    start = (u32) position & ~1;
+    chunk = (u32) start / (gVoiceSampleCount / VOICE_CHECKPOINT_COUNT);
+    end = (chunk + 2) * (gVoiceSampleCount / VOICE_CHECKPOINT_COUNT);
+    if (end >= gVoiceSampleCount) {
+        end = gVoiceSampleCount;
     }
-    func_02097b58(a1, a0, v5, v8, 0);
-    data_0213d1a8 = v7 + 2;
-    if (data_0213d1a8 >= 0x28) {
-        data_0213d1a8 = 0x28;
+    DecodeVoiceRange(voice, wave, start, end, 0);
+    gVoiceDecodedParts = chunk + 2;
+    if (gVoiceDecodedParts >= VOICE_CHECKPOINT_COUNT) {
+        gVoiceDecodedParts = VOICE_CHECKPOINT_COUNT;
     }
-    data_02154e34 = data_0213d1a8 * (data_0213d1ac / 0x28) - (a4 & ~1);
-    data_02154e30 = a1;
-    data_02154e2c = a0;
-    func_02097a2c(a0, 0, 0, 0x1f40, 0, data_0213d1ac / 0x64 * 0x64 - (a4 & ~1));
-    func_02098c60_inline2((u32) a0, a2, a3, 0x3c);
+    gVoiceDecodeOffset = gVoiceDecodedParts * (gVoiceSampleCount / VOICE_CHECKPOINT_COUNT) - (position & ~1);
+    gVoiceDecodeSource = voice;
+    gVoiceDecodeWave = wave;
+    WriteWaveHeader(wave, VOICE_WAVE_8BIT, 0, MIC_SAMPLE_RATE, 0, gVoiceSampleCount / 0x64 * 0x64 - (position & ~1));
+    SetVoiceKeyWave_inline((u32) wave, bankId, instrument, 0x3c);
 }

@@ -2,11 +2,11 @@
 
 #include "types.h"
 
-struct Unk021555f4;
-struct Unk020b3b60;
+struct FieldCamera;
+struct ItemCamera;
 struct Unk020b89fc;
 struct PointChain;
-struct Unk02155638;
+struct CameraPath;
 
 extern s32 gItemStateCameraHoldTimer;
 extern s32 gItemCategory6CameraHold[];

@@ -139,7 +139,7 @@ void UpdateShopDetailButtons(struct ShopDetailScene *scene) {
 
 static inline BOOL CanAddShopQuantity(struct ShopDetailScene *scene) {
     struct ShopParams *params = &scene->mShopParams;
-    s32 price = func_0209b034(FindItem(params->mItemKind, params->mItemId), params->mShopKind);
+    s32 price = GetShopPrice(FindItem(params->mItemKind, params->mItemId), params->mShopKind);
 
     if (params->mShopKind == 2) {
         return scene->mQuantity < scene->mOwnedCount && (scene->mQuantity + 1) * price + scene->mMoney <= MONEY_MAX;
@@ -299,8 +299,8 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
         ClearTextBoxByKey(sound, scene->mTextBoxes[3].mCell);
         PrintTextBoxFixedPitch(sound, gConsole->mLayers[2].mLabelLayout, scene->mTextBoxes[3].mCell,
                                scene->mTextBoxes[3].mLabel, &quantityText, 7);
-        price = func_0209b034(item, scene->mShopParams.mShopKind);
-        func_0209ac14(priceText, 0xc, price * scene->mQuantity);
+        price = GetShopPrice(item, scene->mShopParams.mShopKind);
+        FormatDollarPrice(priceText, 0xc, price * scene->mQuantity);
         ClearTextBoxByKey(sound, scene->mTextBoxes[2].mCell);
         PrintTextBoxFixedPitch(sound, gConsole->mLayers[2].mLabelLayout, scene->mTextBoxes[2].mCell,
                                scene->mTextBoxes[2].mLabel, priceText, 7);
@@ -327,7 +327,7 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
     shownItem = FindItem(params->mItemKind, params->mItemId);
     pressedOrBlocked = scene->mQuantity == 0;
     if (params->mShopKind != 2) {
-        pressedOrBlocked |= scene->mMoney < func_0209b034(shownItem, params->mShopKind);
+        pressedOrBlocked |= scene->mMoney < GetShopPrice(shownItem, params->mShopKind);
     }
     buttonCell = *singleItem == 0 ? 0xa : 3;
     SetCellVisible(2, buttonCell, pressedOrBlocked);
@@ -620,11 +620,11 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
         infoText = CopyConsoleMessage(2, messageFile, item->mMessageId, 1);
     }
     PrintTextBox(0, labelLayout, scene->mTextBoxes[1].mCell, scene->mTextBoxes[1].mLabel, infoText);
-    value = func_0209b034(item, scene->mShopParams.mShopKind);
+    value = GetShopPrice(item, scene->mShopParams.mShopKind);
     {
         u16 priceText[12];
 
-        func_0209ac14(priceText, 0xc, value * scene->mQuantity);
+        FormatDollarPrice(priceText, 0xc, value * scene->mQuantity);
         ClearTextBoxByKey(0, scene->mTextBoxes[2].mCell);
         PrintTextBoxFixedPitch(0, gConsole->mLayers[2].mLabelLayout, scene->mTextBoxes[2].mCell,
                                scene->mTextBoxes[2].mLabel, priceText, 7);
@@ -657,7 +657,7 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
     value = quantity == 0 ? 1 : 0;
     tradeKind = shownParams->mShopKind;
     if (tradeKind != 2) {
-        isShort = scene->mMoney < func_0209b034(shownItem, tradeKind);
+        isShort = scene->mMoney < GetShopPrice(shownItem, tradeKind);
         value |= isShort;
     }
     buttonCell = *singleItemPtr == 0 ? 0xa : 3;

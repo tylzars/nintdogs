@@ -36,78 +36,79 @@
 #include "main/code_020ca3a8.h"
 #include "main/code_020ca670.h"
 
-struct Unk021555f4 *data_021555f4;
+struct FieldCamera *gFieldCamera;
 
-void func_020a5ec8(void) {
-    data_021555f4 = 0;
+void ClearFieldCameraPointers(void) {
+    gFieldCamera = NULL;
     ClearCameraOrbitPointer();
 }
 
-void func_020a5de0(s32 a0) {
-    struct Unk021555f4 *v1;
-    s32 v2;
+// Stores the mode and picks the control it runs on.
+void SetFieldCameraMode(s32 mode) {
+    struct FieldCamera *camera;
+    s32 current;
 
-    data_021555f4->mUnk_7c = a0;
-    v1 = data_021555f4;
-    v2 = v1->mUnk_7c;
-    switch (v2) {
+    gFieldCamera->mMode = mode;
+    camera = gFieldCamera;
+    current = camera->mMode;
+    switch (current) {
         case 0:
         case 1:
         case 2:
         case 3:
         case 4:
-            v1->mUnk_82 = 1;
+            camera->mNextControl = FIELD_CAMERA_CONTROL_DOG;
             break;
         case 5:
-            v1->mUnk_82 = 4;
+            camera->mNextControl = FIELD_CAMERA_CONTROL_TITLE;
             break;
         case 6:
         case 9:
         case 0xc:
         case 0xd:
-            v1->mUnk_82 = 5;
+            camera->mNextControl = FIELD_CAMERA_CONTROL_OPENING;
             break;
         case 7:
-            v1->mUnk_82 = 1;
+            camera->mNextControl = FIELD_CAMERA_CONTROL_DOG;
             break;
         case 8:
-            v1->mUnk_82 = 6;
+            camera->mNextControl = FIELD_CAMERA_CONTROL_ITEM;
             break;
         case 0xa:
         case 0xb:
-            v1->mUnk_82 = 7;
+            camera->mNextControl = FIELD_CAMERA_CONTROL_AGILITY;
             break;
         case 0xe:
-            v1->mUnk_82 = 8;
+            camera->mNextControl = FIELD_CAMERA_CONTROL_DOG_SHOW;
             break;
         case 0xf:
-            v1->mUnk_82 = 9;
+            camera->mNextControl = FIELD_CAMERA_CONTROL_WALK;
             break;
         case 0x10:
-            v1->mUnk_82 = 0xa;
+            camera->mNextControl = 0xa;
             break;
         case 0x11:
         case 0x12:
-            v1->mUnk_82 = 0xb;
+            camera->mNextControl = 0xb;
             break;
     }
 }
 
-s32 func_020a5dcc(void) {
-    return data_021555f4->mUnk_7c;
+s32 GetFieldCameraMode(void) {
+    return gFieldCamera->mMode;
 }
 
-s32 func_020a5d54(void) {
-    struct Unk021555f4 *v1;
-    s32 v2;
+s32 GetSelectedDogIndex(void) {
+    struct FieldCamera *camera;
+    s32 control;
 
-    v1 = data_021555f4;
-    if (v1) {
-        v2 = v1->mUnk_84;
-        switch (v2) {
-            case 1:
-                return v1->mUnk_88.mUnk_3e;
-            case 8:
+    camera = gFieldCamera;
+    if (camera) {
+        control = camera->mControl;
+        switch (control) {
+            case FIELD_CAMERA_CONTROL_DOG:
+                return camera->mDogCamera.mUnk_3e;
+            case FIELD_CAMERA_CONTROL_DOG_SHOW:
                 return FindNextCameraDog(-1);
             default:
                 return -1;
@@ -116,51 +117,51 @@ s32 func_020a5d54(void) {
     return -1;
 }
 
-s32 func_020a5d38(void) {
-    return IsDogCameraEyeLow(&data_021555f4->mUnk_88);
+BOOL IsDogCameraLow(void) {
+    return IsDogCameraEyeLow(&gFieldCamera->mDogCamera);
 }
 
-s32 func_020a5d1c(void) {
-    return IsDogCameraInState18(&data_021555f4->mUnk_88);
+BOOL IsFieldDogCameraInState18(void) {
+    return IsDogCameraInState18(&gFieldCamera->mDogCamera);
 }
 
-void func_020a5c2c(Vec3 *a0) {
-    struct Unk021555f4 *v1;
-    s32 v2;
-    s32 v3;
+void GetFieldCameraPos(Vec3 *pos) {
+    struct FieldCamera *camera;
+    s32 mode;
+    s32 z;
 
-    v1 = data_021555f4;
-    v2 = v1->mUnk_7c;
-    switch (v2) {
+    camera = gFieldCamera;
+    mode = camera->mMode;
+    switch (mode) {
         case 0:
         case 4:
         case 7:
-            GetDogCameraOrbitPos(&v1->mUnk_88, a0);
+            GetDogCameraOrbitPos(&camera->mDogCamera, pos);
             return;
         case 5:
-            GetTitleCameraPos(&v1->mUnk_144, a0);
+            GetTitleCameraPos(&camera->mTitleCamera, pos);
             return;
         case 1:
         case 2:
         case 3:
-            v3 = GetCameraOrbitRadius();
-            a0->x = 0;
-            a0->y = 0;
-            a0->z = v3;
+            z = GetCameraOrbitRadius();
+            pos->x = 0;
+            pos->y = 0;
+            pos->z = z;
             return;
         case 6:
         case 8:
-            *a0 = v1->mUnk_00.mPos;
+            *pos = camera->mCamera.mPos;
             return;
         case 0xa:
-            func_020bd634(&v1->mUnk_21c, a0);
+            func_020bd634(&camera->mAgilityCamera, pos);
             return;
         case 0xe:
         case 0xf:
         case 0x10:
         case 0x11:
         case 0x12:
-            *a0 = v1->mUnk_00.mPos;
+            *pos = camera->mCamera.mPos;
             return;
         case 9:
         case 0xb:
@@ -171,296 +172,297 @@ void func_020a5c2c(Vec3 *a0) {
     }
 }
 
-void func_020a5c0c(s32 a0) {
-    SetDogCameraSelectedDog(&data_021555f4->mUnk_88, a0);
+void SetSelectedDog(s32 dogIndex) {
+    SetDogCameraSelectedDog(&gFieldCamera->mDogCamera, dogIndex);
 }
 
-void func_020a5bf0(void) {
-    ClearDogCameraSelectedDog(&data_021555f4->mUnk_88);
+void ClearSelectedDog(void) {
+    ClearDogCameraSelectedDog(&gFieldCamera->mDogCamera);
 }
 
-void func_020a5a1c(s32 a0, s32 a1) {
-    struct Unk021555f4 *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void RequestCameraView(s32 view, s32 dogIndex) {
+    struct FieldCamera *camera;
+    s32 mode;
+    s32 dogView;
+    s32 showView;
 
-    v1 = data_021555f4;
-    v2 = v1->mUnk_7c;
-    if (v2 == 0 || v2 == 3 || v2 == 4) {
-        switch (a0) {
+    camera = gFieldCamera;
+    mode = camera->mMode;
+    if (mode == 0 || mode == 3 || mode == 4) {
+        switch (view) {
             case 0:
-                v3 = 0x11;
-                a1 = -1;
+                dogView = 0x11;
+                dogIndex = -1;
                 break;
             case 1:
-                v3 = 2;
-                a1 = -1;
+                dogView = 2;
+                dogIndex = -1;
                 break;
             case 2:
-                v3 = 4;
+                dogView = 4;
                 break;
             case 3:
-                v3 = 5;
+                dogView = 5;
                 break;
             case 4:
-                v3 = 1;
+                dogView = 1;
                 break;
             case 5:
-                v3 = 6;
+                dogView = 6;
                 break;
             case 6:
-                v3 = 7;
+                dogView = 7;
                 break;
             case 7:
-                v3 = 8;
+                dogView = 8;
                 break;
             case 8:
-                v3 = 9;
+                dogView = 9;
                 break;
             case 9:
-                v3 = 0xa;
+                dogView = 0xa;
                 break;
             case 0xa:
-                v3 = 0xb;
+                dogView = 0xb;
                 break;
             case 0xb:
-                v3 = 0xc;
+                dogView = 0xc;
                 break;
             case 0xc:
-                v3 = 0xd;
+                dogView = 0xd;
                 break;
             case 0xd:
-                v3 = 0xe;
+                dogView = 0xe;
                 break;
             case 0xe:
-                v3 = 0xf;
+                dogView = 0xf;
                 break;
             case 0xf:
-                v3 = 0x13;
+                dogView = 0x13;
                 break;
         }
-        RequestDogCameraState(&v1->mUnk_88, v3, a1, CAMERA_BLEND_DEFAULT);
-        if (v3 == 0x13 && data_021555f4->mUnk_88.mUnk_34 != 0x14) {
+        RequestDogCameraState(&camera->mDogCamera, dogView, dogIndex, CAMERA_BLEND_DEFAULT);
+        if (dogView == 0x13 && gFieldCamera->mDogCamera.mUnk_34 != 0x14) {
             FaceCameraOrbitToMapToolEntry();
-            RequestDogCameraCut(&data_021555f4->mUnk_88);
+            RequestDogCameraCut(&gFieldCamera->mDogCamera);
         }
-    } else if (v2 == 0xe) {
-        switch (a0) {
+    } else if (mode == 0xe) {
+        switch (view) {
             case 2:
             case 3:
-                v4 = 0;
+                showView = 0;
                 break;
             case 6:
-                v4 = 2;
+                showView = 2;
                 break;
             case 8:
-                v4 = 3;
+                showView = 3;
                 break;
             case 0xa:
-                v4 = 4;
+                showView = 4;
                 break;
             case 0xc:
-                v4 = 1;
+                showView = 1;
                 break;
             default:
-                v4 = 0;
+                showView = 0;
                 break;
         }
-        func_020c36b8(&v1->mUnk_27c, v4);
+        func_020c36b8(&camera->mDogShowCamera, showView);
     }
 }
 
-void func_020a5a00(void) {
-    StartSecondTitlePath(&data_021555f4->mUnk_144);
+void StartTitleCameraSecondPath(void) {
+    StartSecondTitlePath(&gFieldCamera->mTitleCamera);
 }
 
-void func_020a59e4(void) {
-    SeekTitlePathEnd(&data_021555f4->mUnk_144);
+void SkipTitleCameraPath(void) {
+    SeekTitlePathEnd(&gFieldCamera->mTitleCamera);
 }
 
-s32 func_020a59c8(void) {
-    return IsFirstTitlePathAtEnd(&data_021555f4->mUnk_144);
+BOOL IsTitleCameraPathDone(void) {
+    return IsFirstTitlePathAtEnd(&gFieldCamera->mTitleCamera);
 }
 
-void func_020a5960(s32 a0) {
-    switch (a0) {
+void SetDogCameraViewChoice(s32 choice) {
+    switch (choice) {
         default:
             return;
         case 0:
-            func_020c2578(&data_021555f4->mUnk_88, 1);
+            func_020c2578(&gFieldCamera->mDogCamera, 1);
             return;
         case 1:
-            func_020c2578(&data_021555f4->mUnk_88, 2);
+            func_020c2578(&gFieldCamera->mDogCamera, 2);
             return;
     }
 }
 
-void func_020a5940(void) {
-    func_020bd648(&data_021555f4->mUnk_21c, 1);
+void SetAgilityCameraMarkerView(void) {
+    func_020bd648(&gFieldCamera->mAgilityCamera, 1);
 }
 
-void func_020a5920(void) {
-    func_020bd648(&data_021555f4->mUnk_21c, 2);
+void SetAgilityCameraFollowView(void) {
+    func_020bd648(&gFieldCamera->mAgilityCamera, 2);
 }
 
-void func_020a5900(s32 a0) {
-    func_020bd5f0(&data_021555f4->mUnk_21c, a0);
+void ShowAgilityCameraCloseView(s32 unused) {
+    func_020bd5f0(&gFieldCamera->mAgilityCamera, unused);
 }
 
-void func_020a58e4(void) {
-    func_020bd5e4(&data_021555f4->mUnk_21c);
+void HideAgilityCameraCloseView(void) {
+    func_020bd5e4(&gFieldCamera->mAgilityCamera);
 }
 
-void func_020a587c(s32 a0) {
-    switch (a0) {
+void SetDogShowCameraState(s32 choice) {
+    switch (choice) {
         default:
             return;
         case 0:
-            func_020c36c0(&data_021555f4->mUnk_27c, 2);
+            func_020c36c0(&gFieldCamera->mDogShowCamera, 2);
             return;
         case 1:
-            func_020c36c0(&data_021555f4->mUnk_27c, 1);
+            func_020c36c0(&gFieldCamera->mDogShowCamera, 1);
             return;
     }
 }
 
-void func_020a5860(void) {
-    data_021555f4->mUnk_2c4.mUnk_28 = 0;
+void SetWalkCameraDogView(void) {
+    gFieldCamera->mWalkCamera.mViewKind = 0;
 }
 
-void func_020a5844(void) {
-    data_021555f4->mUnk_2c4.mUnk_28 = 1;
+void HoldWalkCamera(void) {
+    gFieldCamera->mWalkCamera.mViewKind = 1;
 }
 
-void func_020a5828(void) {
-    data_021555f4->mUnk_2c4.mUnk_28 = 2;
+void SetWalkCameraDogSizedView(void) {
+    gFieldCamera->mWalkCamera.mViewKind = 2;
 }
 
-void func_020a561c(struct Unk021555f4 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+// Switches to the requested control, runs it and updates the camera.
+void UpdateFieldCamera(struct FieldCamera *camera) {
+    s32 prevControl;
+    s32 control;
+    s32 current;
 
-    v1 = a0->mUnk_84;
-    if (v1 != a0->mUnk_82) {
-        a0->mUnk_86 = v1;
-        a0->mUnk_84 = a0->mUnk_82;
-        v2 = a0->mUnk_84;
-        switch (v2) {
-            case 1:
-                InitDogCamera(&a0->mUnk_88, a0);
+    prevControl = camera->mControl;
+    if (prevControl != camera->mNextControl) {
+        camera->mPrevControl = prevControl;
+        camera->mControl = camera->mNextControl;
+        control = camera->mControl;
+        switch (control) {
+            case FIELD_CAMERA_CONTROL_DOG:
+                InitDogCamera(&camera->mDogCamera, camera);
                 break;
             case 2:
-                InitFreeCamera(&a0->mUnk_100, a0);
+                InitFreeCamera(&camera->mUnk_100, camera);
                 break;
             case 3:
-                InitCameraEditor(a0->mUnk_108, a0);
+                InitCameraEditor(camera->mUnk_108, camera);
                 break;
-            case 4:
-                InitTitleCamera(&a0->mUnk_144, a0);
+            case FIELD_CAMERA_CONTROL_TITLE:
+                InitTitleCamera(&camera->mTitleCamera, camera);
                 break;
-            case 5:
-                InitOpeningCamera(&a0->mUnk_1b4, a0);
+            case FIELD_CAMERA_CONTROL_OPENING:
+                InitOpeningCamera(&camera->mOpeningCamera, camera);
                 break;
-            case 6:
-                InitItemCamera(&a0->mUnk_1f0, a0);
+            case FIELD_CAMERA_CONTROL_ITEM:
+                InitItemCamera(&camera->mItemCamera, camera);
                 break;
-            case 7:
-                func_020bd4d4(&a0->mUnk_21c, a0);
+            case FIELD_CAMERA_CONTROL_AGILITY:
+                func_020bd4d4(&camera->mAgilityCamera, camera);
                 break;
-            case 8:
-                func_020c348c(&a0->mUnk_27c, a0);
+            case FIELD_CAMERA_CONTROL_DOG_SHOW:
+                func_020c348c(&camera->mDogShowCamera, camera);
                 break;
-            case 9:
-                func_020c1de0(&a0->mUnk_2c4, a0);
+            case FIELD_CAMERA_CONTROL_WALK:
+                func_020c1de0(&camera->mWalkCamera, camera);
                 break;
             case 0xa:
-                func_020c2d10(a0->mUnk_2f0, a0);
+                func_020c2d10(camera->mUnk_2f0, camera);
                 break;
             case 0xb:
-                func_020c1e9c(a0->mUnk_318, a0);
+                func_020c1e9c(camera->mUnk_318, camera);
                 break;
         }
     }
-    v3 = a0->mUnk_84;
-    switch (v3) {
-        case 1:
-            UpdateDogCamera(&a0->mUnk_88, a0);
+    current = camera->mControl;
+    switch (current) {
+        case FIELD_CAMERA_CONTROL_DOG:
+            UpdateDogCamera(&camera->mDogCamera, camera);
             break;
         case 2:
-            UpdateFreeCamera(&a0->mUnk_100, a0);
+            UpdateFreeCamera(&camera->mUnk_100, camera);
             break;
         case 3:
-            UpdateCameraEditor(a0->mUnk_108, a0);
+            UpdateCameraEditor(camera->mUnk_108, camera);
             break;
-        case 4:
-            UpdateTitleCamera(&a0->mUnk_144, a0);
+        case FIELD_CAMERA_CONTROL_TITLE:
+            UpdateTitleCamera(&camera->mTitleCamera, camera);
             break;
-        case 5:
-            UpdateOpeningCamera(&a0->mUnk_1b4, a0);
+        case FIELD_CAMERA_CONTROL_OPENING:
+            UpdateOpeningCamera(&camera->mOpeningCamera, camera);
             break;
-        case 6:
-            UpdateItemCamera(&a0->mUnk_1f0, a0);
+        case FIELD_CAMERA_CONTROL_ITEM:
+            UpdateItemCamera(&camera->mItemCamera, camera);
             break;
-        case 7:
-            func_020bd200(&a0->mUnk_21c, a0);
+        case FIELD_CAMERA_CONTROL_AGILITY:
+            func_020bd200(&camera->mAgilityCamera, camera);
             break;
-        case 8:
-            func_020c2d2c(&a0->mUnk_27c, a0);
+        case FIELD_CAMERA_CONTROL_DOG_SHOW:
+            func_020c2d2c(&camera->mDogShowCamera, camera);
             break;
-        case 9:
-            func_020c1d04(&a0->mUnk_2c4, a0);
+        case FIELD_CAMERA_CONTROL_WALK:
+            func_020c1d04(&camera->mWalkCamera, camera);
             break;
         case 0xa:
-            func_020c2ce4(a0->mUnk_2f0, a0);
+            func_020c2ce4(camera->mUnk_2f0, camera);
             break;
         case 0xb:
-            func_020c1e3c(a0->mUnk_318, a0);
+            func_020c1e3c(camera->mUnk_318, camera);
             break;
     }
-    UpdateCamera(a0);
+    UpdateCamera(camera);
 }
 
-void func_020a54c0(void) {
-    struct Unk021555f4 *v1;
-    s32 v2;
+void PrintFieldCameraDebug(void) {
+    struct FieldCamera *camera;
+    s32 control;
 
-    v1 = data_021555f4;
-    v2 = v1->mUnk_84;
-    switch (v2) {
-        case 1:
-            PrintDogCameraDebug(&v1->mUnk_88, 4);
+    camera = gFieldCamera;
+    control = camera->mControl;
+    switch (control) {
+        case FIELD_CAMERA_CONTROL_DOG:
+            PrintDogCameraDebug(&camera->mDogCamera, 4);
             return;
         case 2:
-            NopPrintFreeCameraDebug(&v1->mUnk_100, 4);
+            NopPrintFreeCameraDebug(&camera->mUnk_100, 4);
             return;
         case 3:
-            PrintCameraEditorDebug(v1->mUnk_108, 4);
+            PrintCameraEditorDebug(camera->mUnk_108, 4);
             return;
-        case 4:
-            PrintTitleCameraDebug(&v1->mUnk_144, 4);
+        case FIELD_CAMERA_CONTROL_TITLE:
+            PrintTitleCameraDebug(&camera->mTitleCamera, 4);
             return;
-        case 5:
-            PrintOpeningCameraDebug(&v1->mUnk_1b4, 4);
+        case FIELD_CAMERA_CONTROL_OPENING:
+            PrintOpeningCameraDebug(&camera->mOpeningCamera, 4);
             return;
-        case 6:
-            PrintItemCameraDebug(&v1->mUnk_1f0, 4);
+        case FIELD_CAMERA_CONTROL_ITEM:
+            PrintItemCameraDebug(&camera->mItemCamera, 4);
             return;
-        case 7:
-            func_020bd1d8(&v1->mUnk_21c, 4);
+        case FIELD_CAMERA_CONTROL_AGILITY:
+            func_020bd1d8(&camera->mAgilityCamera, 4);
             return;
-        case 8:
-            func_020c2d14(&v1->mUnk_27c, 4);
+        case FIELD_CAMERA_CONTROL_DOG_SHOW:
+            func_020c2d14(&camera->mDogShowCamera, 4);
             return;
-        case 9:
-            func_020c1cf0(&v1->mUnk_2c4, 4);
+        case FIELD_CAMERA_CONTROL_WALK:
+            func_020c1cf0(&camera->mWalkCamera, 4);
             return;
         case 0xa:
-            func_020c2cd0(v1->mUnk_2f0, 4);
+            func_020c2cd0(camera->mUnk_2f0, 4);
             return;
         case 0xb:
-            func_020c1e28(v1->mUnk_318, 4);
+            func_020c1e28(camera->mUnk_318, 4);
             return;
         case 0:
         default:

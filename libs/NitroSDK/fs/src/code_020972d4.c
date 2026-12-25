@@ -35,159 +35,162 @@
 
 #pragma explicit_zero_data off
 
-s32 data_0213d1a4 = 3;
-u8 data_0213d1a0 = 1;
+s32 gMicAmpGain = 3;
+u8 gMicBlockClearPending = TRUE;
 
-u8 data_02154a00;
-s32 data_02154a08;
-s16 *data_02154a04;
-s32 data_02154a0c;
-MICAutoParam data_02154a14;
-struct MicSampleBlock data_02154a30;
-s32 data_02154a10;
+u8 gMicMuteTimer;
+s32 gMicSkipTimer;
+s16 *gMicReadPos;
+BOOL gMicInitialized;
+MICAutoParam gMicAutoParam;
+struct MicSampleBlock gMicSampleBlock;
+BOOL gMicSampling;
 
-MICAutoParam *func_02097654(s16 *a0, s32 a1) {
+MICAutoParam *InitMicSampling(s16 *buffer, s32 size) {
     MIC_Init();
     InitPower();
     PM_SetAmp(1);
-    PM_SetAmpGain(data_0213d1a4);
-    data_02154a14.mType = 3;
-    data_02154a14.mBuffer = a0;
-    data_02154a14.mSize = a1;
-    data_02154a14.mRate = 0x105d;
-    data_02154a14.mLoopEnable = 1;
-    data_02154a14.mFullCallback = 0;
-    data_02154a0c = 1;
-    data_02154a30.mSampleCount = 0;
-    data_02154a30.mPeak = 0;
-    data_02154a30.mPeakIndex = 0;
-    data_02154a08 = 0;
-    return &data_02154a14;
+    PM_SetAmpGain(gMicAmpGain);
+    gMicAutoParam.mType = 3;
+    gMicAutoParam.mBuffer = buffer;
+    gMicAutoParam.mSize = size;
+    gMicAutoParam.mRate = 0x105d;
+    gMicAutoParam.mLoopEnable = 1;
+    gMicAutoParam.mFullCallback = NULL;
+    gMicInitialized = TRUE;
+    gMicSampleBlock.mSampleCount = 0;
+    gMicSampleBlock.mPeak = 0;
+    gMicSampleBlock.mPeakIndex = 0;
+    gMicSkipTimer = 0;
+    return &gMicAutoParam;
 }
 
-s32 func_02097624(u32 a0) {
-    s32 v1;
+s32 SetMicSampleRate(u32 samplesPerSecond) {
+    s32 timer;
 
-    v1 = 0x1ff61fe / a0;
-    data_02154a14.mRate = v1;
-    return v1;
+    timer = 0x1ff61fe / samplesPerSecond;
+    gMicAutoParam.mRate = timer;
+    return timer;
 }
 
-void func_020975ac(void) {
-    if (data_02154a0c == 0) {
+void StartMicSampling(void) {
+    if (gMicInitialized == 0) {
         return;
     }
-    if (data_02154a10 != 0) {
+    if (gMicSampling != 0) {
         return;
     }
-    MIC_StartAutoSampling(&data_02154a14);
-    data_02154a04 = data_02154a14.mBuffer;
-    data_02154a10 = 1;
+    MIC_StartAutoSampling(&gMicAutoParam);
+    gMicReadPos = gMicAutoParam.mBuffer;
+    gMicSampling = TRUE;
 }
 
-void func_02097550(void) {
-    if (data_02154a0c == 0) {
+void StopMicSampling(void) {
+    if (gMicInitialized == 0) {
         return;
     }
-    if (data_02154a10 == 0) {
+    if (gMicSampling == 0) {
         return;
     }
     MIC_StopAutoSampling();
-    data_02154a10 = 0;
+    gMicSampling = FALSE;
 }
 
-void func_0209752c(void) {
-    data_0213d1a0 = 1;
-    data_02154a00 = 0xff;
+// Discards the input until ResumeMicInput.
+void SuspendMicInput(void) {
+    gMicBlockClearPending = TRUE;
+    gMicMuteTimer = 0xff;
 }
 
-void func_02097508(void) {
-    data_0213d1a0 = 1;
-    data_02154a00 = 0x1f;
+// Lets the input through again after a short delay.
+void ResumeMicInput(void) {
+    gMicBlockClearPending = TRUE;
+    gMicMuteTimer = 0x1f;
 }
 
-struct MicSampleBlock *func_02097334(void) {
-    s16 *v2;
-    s32 v1;
-    s32 v3;
-    s16 v4;
-    s16 *v5;
-    s32 v7;
-    s16 v9;
-    vu16 b0;
+// Copies up to 500 new samples into the sample block, with their count and peak; nothing is copied while muted.
+struct MicSampleBlock *ReadMicSamples(void) {
+    s16 *end;
+    s32 peak;
+    s32 peakIndex;
+    s16 count;
+    s16 *dest;
+    s32 sample;
+    s16 level;
+    vu16 zero;
 
-    if (data_02154a00 != 0) {
-        if (data_0213d1a0 != 0) {
-            b0 = 0;
-            MIi_CpuClear16(b0, data_02154a30.mSamples, 0x10a);
-            data_02154a30.mSampleCount = 0x85;
-            data_02154a30.mPeakIndex = 0;
-            data_02154a30.mPeak = 0;
-            data_0213d1a0 = 0;
+    if (gMicMuteTimer != 0) {
+        if (gMicBlockClearPending != 0) {
+            zero = 0;
+            MIi_CpuClear16(zero, gMicSampleBlock.mSamples, 0x10a);
+            gMicSampleBlock.mSampleCount = 0x85;
+            gMicSampleBlock.mPeakIndex = 0;
+            gMicSampleBlock.mPeak = 0;
+            gMicBlockClearPending = FALSE;
         }
-        if (data_02154a00 != 0xff) {
-            data_02154a00--;
+        if (gMicMuteTimer != 0xff) {
+            gMicMuteTimer--;
         }
-    } else if (data_02154a0c != 0 && data_02154a10 != 0 && data_02154a08 == 0) {
-        v2 = MIC_GetLastSamplingAddress();
-        v1 = 0;
-        v3 = 0;
-        v4 = 0;
-        v5 = data_02154a30.mSamples;
-        DC_InvalidateRange((void *) ((u32) data_02154a04 & ~0x1f), 0x20);
-        while (data_02154a04 != v2 && v4 < 0x1f4) {
-            v7 = *data_02154a04;
-            *v5++ = v7;
-            if (v7 < 0) {
-                v7 = -v7;
+    } else if (gMicInitialized != 0 && gMicSampling != 0 && gMicSkipTimer == 0) {
+        end = MIC_GetLastSamplingAddress();
+        peak = 0;
+        peakIndex = 0;
+        count = 0;
+        dest = gMicSampleBlock.mSamples;
+        DC_InvalidateRange((void *) ((u32) gMicReadPos & ~0x1f), 0x20);
+        while (gMicReadPos != end && count < 0x1f4) {
+            sample = *gMicReadPos;
+            *dest++ = sample;
+            if (sample < 0) {
+                sample = -sample;
             }
-            v9 = v7;
-            if (v1 < v9) {
-                v1 = v9;
-                v3 = v4;
+            level = sample;
+            if (peak < level) {
+                peak = level;
+                peakIndex = count;
             }
-            data_02154a04++;
-            v4++;
-            if (data_02154a04 >= data_02154a14.mBuffer + data_02154a14.mSize) {
-                data_02154a04 = data_02154a14.mBuffer;
+            gMicReadPos++;
+            count++;
+            if (gMicReadPos >= gMicAutoParam.mBuffer + gMicAutoParam.mSize) {
+                gMicReadPos = gMicAutoParam.mBuffer;
             }
-            if (((u32) data_02154a04 & 0x1f) == 0) {
-                DC_InvalidateRange(data_02154a04, 0x20);
+            if (((u32) gMicReadPos & 0x1f) == 0) {
+                DC_InvalidateRange(gMicReadPos, 0x20);
             }
         }
-        if (data_02154a04 != v2) {
-            data_02154a04 = v2;
+        if (gMicReadPos != end) {
+            gMicReadPos = end;
         }
-        data_02154a30.mPeak = v1;
-        data_02154a30.mPeakIndex = v3;
-        data_02154a30.mSampleCount = v4;
+        gMicSampleBlock.mPeak = peak;
+        gMicSampleBlock.mPeakIndex = peakIndex;
+        gMicSampleBlock.mSampleCount = count;
     } else {
-        data_02154a30.mSampleCount = 0;
+        gMicSampleBlock.mSampleCount = 0;
     }
-    if (data_02154a08 != 0) {
-        data_02154a08--;
+    if (gMicSkipTimer != 0) {
+        gMicSkipTimer--;
     }
-    return &data_02154a30;
+    return &gMicSampleBlock;
 }
 
-struct MicSampleBlock *func_02097328(void) {
-    return &data_02154a30;
+struct MicSampleBlock *GetMicSamples(void) {
+    return &gMicSampleBlock;
 }
 
-void func_020972e4(s32 a0) {
-    s32 v1;
+void SetMicAmpGain(s32 gain) {
+    s32 value;
 
-    v1 = a0;
-    if (data_0213d1a4 == v1) {
+    value = gain;
+    if (gMicAmpGain == value) {
         return;
     }
-    if ((u32) (v1 & 0xff) > 3) {
-        v1 = 3;
+    if ((u32) (value & 0xff) > 3) {
+        value = 3;
     }
-    PM_SetAmpGain(v1);
-    data_0213d1a4 = v1;
+    PM_SetAmpGain(value);
+    gMicAmpGain = value;
 }
 
-s32 func_020972d4(void) {
-    return data_02154a10;
+BOOL IsMicSampling(void) {
+    return gMicSampling;
 }

@@ -6,126 +6,134 @@
 #include "code_02007de4.h"
 #include "code_020b970c.h"
 #include "code_020ba0b0.h"
+// values of FieldCamera mControl and mNextControl
+#define FIELD_CAMERA_CONTROL_DOG 1
+#define FIELD_CAMERA_CONTROL_TITLE 4
+#define FIELD_CAMERA_CONTROL_OPENING 5
+#define FIELD_CAMERA_CONTROL_ITEM 6
+#define FIELD_CAMERA_CONTROL_AGILITY 7
+#define FIELD_CAMERA_CONTROL_DOG_SHOW 8
+#define FIELD_CAMERA_CONTROL_WALK 9
 
 struct Motion;
 struct Unk020b8774B;
-struct Unk020b3b60;
+struct ItemCamera;
 struct CameraOrbitAngles;
-struct Unk020b8774;
+struct TitleCamera;
 struct Unk020b89fc;
-struct Unk020ba16cB;
-struct Unk02155638;
-struct Unk020bad7c;
+struct WalkCamera;
+struct CameraPath;
+struct CameraPathData;
 struct CameraPathKey;
-struct Unk020bd200;
-struct Unk020c2d2c;
-struct Unk021555f4;
+struct AgilityCamera;
+struct DogShowCamera;
+struct FieldCamera;
 
-struct Unk02155638 {
-    /* 00 */ struct Unk020bad7c *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ struct Unk020b8774B mUnk_10;
-    /* 38 */ struct Unk020bad7c *mUnk_38;
+struct CameraPath {
+    /* 00 */ struct CameraPathData *mData;
+    /* 04 */ s32 mKeyFrames;
+    /* 08 */ s32 mKeyIndex;
+    /* 0c */ s32 mInterpolation;
+    /* 10 */ struct Unk020b8774B mView;
+    /* 38 */ struct CameraPathData *mFirstData;
 };
 
-struct Unk020b8774 {
-    /* 00 */ u16 mUnk_00;
+struct TitleCamera {
+    /* 00 */ u16 mState;
     /* 02 */ u8 pad_02[0x2];
-    /* 04 */ struct Unk020b8774B mUnk_04;
-    /* 2c */ struct Unk02155638 mUnk_2c;
-    /* 68 */ struct Unk020bad7c *mUnk_68;
-    /* 6c */ s32 mUnk_6c;
+    /* 04 */ struct Unk020b8774B mView;
+    /* 2c */ struct CameraPath mPath;
+    /* 68 */ struct CameraPathData *mSecondData;
+    /* 6c */ s32 mBlendTimer;
 };
 
-struct Unk020b3b60 {
-    /* 00 */ struct Unk020b8774B mUnk_00;
-    /* 28 */ s32 mUnk_28;
+struct ItemCamera {
+    /* 00 */ struct Unk020b8774B mView;
+    /* 28 */ s32 mState;
 };
 
-struct Unk020bd200 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
+struct AgilityCamera {
+    /* 00 */ s32 mState;
+    /* 04 */ u16 mOrbitAngle;
     /* 06 */ u8 pad_06[0x2];
-    /* 08 */ struct Unk020b8774B mUnk_08;
-    /* 30 */ struct Unk020b8774B mUnk_30;
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ s16 mUnk_5c;
+    /* 08 */ struct Unk020b8774B mFollowView;
+    /* 30 */ struct Unk020b8774B mCloseView;
+    /* 58 */ s32 mUseCloseView;
+    /* 5c */ s16 mDogIndex;
     /* 5e */ u8 pad_5e[0x2];
 };
 
-struct Unk020c2d2c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Unk020b8774B mUnk_04;
-    /* 2c */ u8 mUnk_2c;
+struct DogShowCamera {
+    /* 00 */ s32 mState;
+    /* 04 */ struct Unk020b8774B mView;
+    /* 2c */ u8 mShotStep;
     /* 2d */ u8 pad_2d[0x3];
     /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ u16 mUnk_38;
+    /* 34 */ s32 mDistance;
+    /* 38 */ u16 mAngle;
     /* 3a */ u8 pad_3a[0x2];
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s16 mUnk_40;
-    /* 42 */ s16 mUnk_42;
-    /* 44 */ s32 mUnk_44;
+    /* 3c */ s32 mHeight;
+    /* 40 */ s16 mShotTimer;
+    /* 42 */ s16 mDogIndex;
+    /* 44 */ s32 mViewChoice;
 };
 
-struct Unk020ba16cB {
-    /* 00 */ struct Unk020b8774B mUnk_00;
-    /* 28 */ s16 mUnk_28;
+struct WalkCamera {
+    /* 00 */ struct Unk020b8774B mView;
+    /* 28 */ s16 mViewKind;
     /* 2a */ u8 pad_2a[0x2];
 };
 
-struct Unk020bad7c {
-    /* 00 */ s32 mUnk_00;
+struct CameraPathData {
+    /* 00 */ s32 mKeyCount;
     /* 04 */ u8 pad_04[0x1c];
-    /* 20 */ struct CameraPathKey mUnk_20[1];
+    /* 20 */ struct CameraPathKey mKeys[1];
 };
 
-struct Unk021555f4 {
-    /* 000 */ struct Camera mUnk_00;
-    /* 07c */ s32 mUnk_7c;
+struct FieldCamera {
+    /* 000 */ struct Camera mCamera;
+    /* 07c */ s32 mMode;
     /* 080 */ u16 mUnk_80;
-    /* 082 */ s16 mUnk_82;
-    /* 084 */ s16 mUnk_84;
-    /* 086 */ u16 mUnk_86;
-    /* 088 */ struct Unk020b89fc mUnk_88;
+    /* 082 */ s16 mNextControl;
+    /* 084 */ s16 mControl;
+    /* 086 */ u16 mPrevControl;
+    /* 088 */ struct Unk020b89fc mDogCamera;
     /* 100 */ struct CameraOrbitAngles mUnk_100;
     /* 108 */ u8 mUnk_108[0x3c];
-    /* 144 */ struct Unk020b8774 mUnk_144;
-    /* 1b4 */ struct Unk02155638 mUnk_1b4;
-    /* 1f0 */ struct Unk020b3b60 mUnk_1f0;
-    /* 21c */ struct Unk020bd200 mUnk_21c;
-    /* 27c */ struct Unk020c2d2c mUnk_27c;
-    /* 2c4 */ struct Unk020ba16cB mUnk_2c4;
+    /* 144 */ struct TitleCamera mTitleCamera;
+    /* 1b4 */ struct CameraPath mOpeningCamera;
+    /* 1f0 */ struct ItemCamera mItemCamera;
+    /* 21c */ struct AgilityCamera mAgilityCamera;
+    /* 27c */ struct DogShowCamera mDogShowCamera;
+    /* 2c4 */ struct WalkCamera mWalkCamera;
     /* 2f0 */ u8 mUnk_2f0[0x28];
     /* 318 */ u8 mUnk_318[0x4];
 };
 
-extern u16 data_0213e718;
-extern struct Unk021555f4 *data_021555f4;
+extern u16 gFieldCameraDebugSlot;
+extern struct FieldCamera *gFieldCamera;
 
-void func_020a54c0(void);
-void func_020a561c(struct Unk021555f4 *a0);
-void func_020a5828(void);
-void func_020a5844(void);
-void func_020a5860(void);
-void func_020a587c(s32 a0);
-void func_020a58e4(void);
-void func_020a5900(s32 a0);
-void func_020a5920(void);
-void func_020a5940(void);
-void func_020a5960(s32 a0);
-s32 func_020a59c8(void);
-void func_020a59e4(void);
-void func_020a5a00(void);
-void func_020a5a1c(s32 a0, s32 a1);
-void func_020a5bf0(void);
-void func_020a5c0c(s32 a0);
-void func_020a5c2c(Vec3 *a0);
-s32 func_020a5d1c(void);
-s32 func_020a5d38(void);
-s32 func_020a5d54(void);
-s32 func_020a5dcc(void);
-void func_020a5de0(s32 a0);
-void func_020a5ec8(void);
+void PrintFieldCameraDebug(void);
+void UpdateFieldCamera(struct FieldCamera *camera);
+void SetWalkCameraDogSizedView(void);
+void HoldWalkCamera(void);
+void SetWalkCameraDogView(void);
+void SetDogShowCameraState(s32 choice);
+void HideAgilityCameraCloseView(void);
+void ShowAgilityCameraCloseView(s32 unused);
+void SetAgilityCameraFollowView(void);
+void SetAgilityCameraMarkerView(void);
+void SetDogCameraViewChoice(s32 choice);
+BOOL IsTitleCameraPathDone(void);
+void SkipTitleCameraPath(void);
+void StartTitleCameraSecondPath(void);
+void RequestCameraView(s32 view, s32 dogIndex);
+void ClearSelectedDog(void);
+void SetSelectedDog(s32 dogIndex);
+void GetFieldCameraPos(Vec3 *pos);
+BOOL IsFieldDogCameraInState18(void);
+BOOL IsDogCameraLow(void);
+s32 GetSelectedDogIndex(void);
+s32 GetFieldCameraMode(void);
+void SetFieldCameraMode(s32 mode);
+void ClearFieldCameraPointers(void);

@@ -180,7 +180,7 @@ void UpdateDogShowModeWork(struct DogShowModeWork *work) {
             work->mStateFrames = 0;
             control = data_02159e94;
             control->mUnk_20 |= 2;
-            func_020a5c0c(gFieldSetup->mUnk_0e);
+            SetSelectedDog(gFieldSetup->mUnk_0e);
             StartDogShowRound(work);
             return;
         case 0x803:

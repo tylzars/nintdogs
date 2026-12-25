@@ -210,7 +210,7 @@ void func_020c471c(struct ItemObject *a0) {
     func_020c471c_inline2(v5, &b24, &a0->mMotion.mPos);
     func_020c471c_inline2(data_02140c14, &b36, &a0->mMotion.mPos);
     if ((data_02159e94->mUnk_82.mFlags & 1) != 0 && gItemManager->mUnk_24 == 0 && a0->mNextState == 3 &&
-        func_02099660() != 0) {
+        IsMicWaveRecording() != 0) {
         return;
     }
     if (v1->mUnk_04) {

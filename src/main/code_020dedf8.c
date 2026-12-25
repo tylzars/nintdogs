@@ -124,7 +124,7 @@ void EnterNextFieldState(struct Unk0203b934_108 *control) {
                     break;
                 case 0xb:
                     OpenMessageWindow(2, 0xcf9, NULL, GetNewItemMessageInsert, NULL);
-                    RequestDogCameraMode(&func_020a5fcc()->mUnk_88, 2);
+                    RequestDogCameraMode(&GetFieldCamera()->mDogCamera, 2);
                     control->mUnk_7c = 0x71;
                     if (control->mUnk_7c != -1) {
                         if (control->mUnk_76 == 0) {
@@ -137,7 +137,7 @@ void EnterNextFieldState(struct Unk0203b934_108 *control) {
                 default:
                     OpenMessageWindow(2, 0xce4, NULL, GetNewItemMessageInsert, NULL);
                     EndBroughtItemWait();
-                    RequestDogCameraMode(&func_020a5fcc()->mUnk_88, 2);
+                    RequestDogCameraMode(&GetFieldCamera()->mDogCamera, 2);
                     control->mUnk_7c = 0x70;
                     if (control->mUnk_7c != -1) {
                         if (control->mUnk_76 == 0) {

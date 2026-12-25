@@ -2,10 +2,10 @@
 
 #include "types.h"
 #include "code_02071e20.h"
-struct Unk021555f4;
+struct FieldCamera;
 struct PointChain;
 struct Unk020b8774B;
-struct Unk020bd200;
+struct AgilityCamera;
 
 extern s32 data_021402c4;
 extern s32 data_021402c8;
@@ -28,5 +28,5 @@ void func_020bd04c(void *a0, s32 a1, void *a2);
 void func_020bd064(void *a0, s32 a1, void *a2);
 void func_020bd080(struct PointChain *a0, Vec3 *a1);
 void func_020bd108(struct PointChain *a0, NNSFndHeapHandle a1, s32 a2, s32 a3);
-void func_020bd1d8(struct Unk020bd200 *a0, s32 a1);
-void func_020bd200(struct Unk020bd200 *a0, struct Unk021555f4 *a1);
+void func_020bd1d8(struct AgilityCamera *a0, s32 a1);
+void func_020bd200(struct AgilityCamera *a0, struct FieldCamera *a1);

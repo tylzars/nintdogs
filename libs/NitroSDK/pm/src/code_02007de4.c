@@ -2249,14 +2249,14 @@ void UpdateDogState1144(struct DogObject *dog) {
                 dog->mStateValue = isPathDone;
                 switch (point->mUnk_24) {
                     case 1:
-                        viewPart = &func_020a5fcc()->mUnk_88;
+                        viewPart = &GetFieldCamera()->mDogCamera;
                         viewPart->mUnk_6c = 1;
-                        func_020a5a1c(0xf, dog->mDogIndex);
+                        RequestCameraView(0xf, dog->mDogIndex);
                         dog->mUnk_b5 |= 1;
                         break;
                     case 2:
-                        func_020a5a1c(1, -1);
-                        viewPartAfter = &func_020a5fcc()->mUnk_88;
+                        RequestCameraView(1, -1);
+                        viewPartAfter = &GetFieldCamera()->mDogCamera;
                         viewPartAfter->mUnk_6c = isPathDone;
                         break;
                 }
@@ -2320,9 +2320,9 @@ void UpdateDogState1145(struct DogObject *dog) {
                 dog->mStep = nextStep;
                 dog->mStateValue = isPathDone;
                 if (point->mUnk_24 == 1) {
-                    viewPart = &func_020a5fcc()->mUnk_88;
+                    viewPart = &GetFieldCamera()->mDogCamera;
                     viewPart->mUnk_6c = 1;
-                    func_020a5a1c(0xf, dog->mDogIndex);
+                    RequestCameraView(0xf, dog->mDogIndex);
                 }
                 if (dog->mStep >= path->mUnk_02) {
                     isPathDone = TRUE;
@@ -2355,8 +2355,8 @@ void UpdateDogState1145(struct DogObject *dog) {
     *dogFlags = dog->mUnk_b5 & ~2;
     *dogFlags = dog->mUnk_b5 & ~4;
     ClearBringingDog(dog->mDogIndex);
-    func_020a5a1c(1, -1);
-    viewPartAfter = &func_020a5fcc()->mUnk_88;
+    RequestCameraView(1, -1);
+    viewPartAfter = &GetFieldCamera()->mDogCamera;
     viewPartAfter->mUnk_6c = 0;
     SetDogState599(dog);
 }
@@ -2441,7 +2441,7 @@ s32 MoveDogTowardCamera(struct DogObject *dog) {
         dog->mMoveTargetPos.y = 0;
         dog->mMoveTargetPos.z = 0x2000;
     } else {
-        func_020a5c2c(&cameraDir);
+        GetFieldCameraPos(&cameraDir);
         angleIndex = FX_Atan2Idx(cameraDir.x, cameraDir.z) >> 4 << 1;
         sinCos = FX_SinCosTable_;
         radius = gField->mUnk_0c + 0xffffdff8;
@@ -2453,7 +2453,7 @@ s32 MoveDogTowardCamera(struct DogObject *dog) {
     }
     faceTarget = &dog->mFaceTargetPos;
     lookTarget = &dog->mLookTargetPos;
-    *faceTarget = data_02159e94->mUnk_1c->mUnk_00.mPos;
+    *faceTarget = data_02159e94->mUnk_1c->mCamera.mPos;
     *lookTarget = *faceTarget;
     return UpdateDogWalkToTarget(dog, 0x300);
 }
@@ -2472,7 +2472,7 @@ void UpdateDogState1147(struct DogObject *dog) {
     }
     if (IsDogDoingTrick(dog, 0x47) != 0) {
         ClearDogAction(dog);
-        func_020a5828();
+        SetWalkCameraDogSizedView();
     }
     SetDogState(dog, 0x47c);
 }
@@ -2561,7 +2561,7 @@ void UpdateDogState1151(struct DogObject *dog) {
             break;
         case 2:
             dog->mLookMode = 7;
-            dog->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+            dog->mLookTargetPos = data_02159e94->mUnk_1c->mCamera.mPos;
             dog->mSwingKind = 1;
             if (dog->mNextAnimIds[1] == 0x61) {
                 if (IsDogLayerAnimAtEnd(dog, 1) == 0) {
@@ -2577,7 +2577,7 @@ void UpdateDogState1151(struct DogObject *dog) {
         case 3:
             if (dog->mStateFrames < 200) {
                 dog->mLookMode = 5;
-                dog->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+                dog->mLookTargetPos = data_02159e94->mUnk_1c->mCamera.mPos;
                 dog->mWinkKind = 2;
             } else {
                 dog->mLookMode = 9;
@@ -3419,11 +3419,11 @@ void UpdateDogEmitters(struct DogObject *dog) {
                     cameraBack.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
                     cameraBack.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
                     cameraBack.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
-                    tanHalfFov = FX_Div(func_020a5fcc()->mUnk_00.mFovSin, func_020a5fcc()->mUnk_00.mFovCos);
+                    tanHalfFov = FX_Div(GetFieldCamera()->mCamera.mFovSin, GetFieldCamera()->mCamera.mFovCos);
                     forward = -dog->mEmitterOffsets[i].z;
                     halfHeight = MUL_FIXED12_ROUNDED(forward, tanHalfFov);
                     unitScale = MUL_FIXED12_ROUNDED(halfHeight, 0x2b);
-                    worldPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+                    worldPos = data_02159e94->mUnk_1c->mCamera.mPos;
                     AddScaledVec3(unitScale * dog->mEmitterOffsets[i].x >> 12, &cameraRight, &worldPos, &worldPos);
                     AddScaledVec3(unitScale * dog->mEmitterOffsets[i].y >> 12, &cameraUp, &worldPos, &worldPos);
                     AddScaledVec3(dog->mEmitterOffsets[i].z, &cameraBack, &worldPos, &worldPos);

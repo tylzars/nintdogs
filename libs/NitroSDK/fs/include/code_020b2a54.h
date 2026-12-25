@@ -20,7 +20,7 @@ void GetDogCameraTarget(struct DogObject *dog, Vec3 *target);
 #include "code_020a5ee4.h"
 
 struct Motion;
-struct Unk020b3b60;
+struct ItemCamera;
 struct Unk020b89fc;
 
 extern s32 gFixedViewEyeX;

@@ -34,45 +34,45 @@ void PrintDogCameraDebug(struct Unk020b89fc *camera, s32 line) {
     NopItem((line + 6) & 0xff);
 }
 
-void GetTitleCameraPos(struct Unk020b8774 *titleCamera, Vec3 *pos) {
-    *pos = titleCamera->mUnk_04.mUnk_00;
+void GetTitleCameraPos(struct TitleCamera *titleCamera, Vec3 *pos) {
+    *pos = titleCamera->mView.mUnk_00;
 }
 
-BOOL IsFirstTitlePathAtEnd(struct Unk020b8774 *titleCamera) {
-    if (!titleCamera->mUnk_2c.mUnk_00) {
+BOOL IsFirstTitlePathAtEnd(struct TitleCamera *titleCamera) {
+    if (!titleCamera->mPath.mData) {
         return 0;
     }
-    if (titleCamera->mUnk_00 != 1) {
+    if (titleCamera->mState != 1) {
         return 0;
     }
-    return IsCameraPathAtEnd(&titleCamera->mUnk_2c);
+    return IsCameraPathAtEnd(&titleCamera->mPath);
 }
 
-void SeekTitlePathEnd(struct Unk020b8774 *titleCamera) {
-    SeekCameraPathEnd(&titleCamera->mUnk_2c);
+void SeekTitlePathEnd(struct TitleCamera *titleCamera) {
+    SeekCameraPathEnd(&titleCamera->mPath);
 }
 
-void StartSecondTitlePath(struct Unk020b8774 *titleCamera) {
-    titleCamera->mUnk_00 = 2;
-    SetCameraPathData(&titleCamera->mUnk_2c, titleCamera->mUnk_68);
-    RewindCameraPath(&titleCamera->mUnk_2c);
-    titleCamera->mUnk_6c = gTitleCameraBlendFrameCount;
+void StartSecondTitlePath(struct TitleCamera *titleCamera) {
+    titleCamera->mState = 2;
+    SetCameraPathData(&titleCamera->mPath, titleCamera->mSecondData);
+    RewindCameraPath(&titleCamera->mPath);
+    titleCamera->mBlendTimer = gTitleCameraBlendFrameCount;
 }
 
-void InitTitleCamera(struct Unk020b8774 *titleCamera, struct Unk021555f4 *fieldCamera) {
-    fieldCamera->mUnk_00.mDualScreen = 1;
-    titleCamera->mUnk_00 = 0;
-    InitCameraPath(&titleCamera->mUnk_2c);
-    titleCamera->mUnk_2c.mUnk_38 = FindSceneDirFile(gTitle1DgcName);
-    titleCamera->mUnk_68 = FindSceneDirFile(gTitle2DgcName);
-    SetCameraPathData(&titleCamera->mUnk_2c, titleCamera->mUnk_2c.mUnk_38);
-    RewindCameraPath(&titleCamera->mUnk_2c);
-    ComputeCameraPathView(&titleCamera->mUnk_2c);
-    GetCameraPathView(&titleCamera->mUnk_2c, &titleCamera->mUnk_04);
-    titleCamera->mUnk_6c = 0;
+void InitTitleCamera(struct TitleCamera *titleCamera, struct FieldCamera *fieldCamera) {
+    fieldCamera->mCamera.mDualScreen = 1;
+    titleCamera->mState = 0;
+    InitCameraPath(&titleCamera->mPath);
+    titleCamera->mPath.mFirstData = FindSceneDirFile(gTitle1DgcName);
+    titleCamera->mSecondData = FindSceneDirFile(gTitle2DgcName);
+    SetCameraPathData(&titleCamera->mPath, titleCamera->mPath.mFirstData);
+    RewindCameraPath(&titleCamera->mPath);
+    ComputeCameraPathView(&titleCamera->mPath);
+    GetCameraPathView(&titleCamera->mPath, &titleCamera->mView);
+    titleCamera->mBlendTimer = 0;
 }
 
-void UpdateTitleCamera(struct Unk020b8774 *titleCamera, struct Unk021555f4 *fieldCamera) {
+void UpdateTitleCamera(struct TitleCamera *titleCamera, struct FieldCamera *fieldCamera) {
     s32 state;
     s32 timer;
     s32 length;
@@ -80,67 +80,67 @@ void UpdateTitleCamera(struct Unk020b8774 *titleCamera, struct Unk021555f4 *fiel
     struct Unk020b8774B *view;
     struct Unk020b8774B pathView;
 
-    state = titleCamera->mUnk_00;
+    state = titleCamera->mState;
     switch (state) {
         default:
             return;
         case 0:
-            titleCamera->mUnk_6c--;
-            if (titleCamera->mUnk_6c <= 0) {
-                titleCamera->mUnk_00 = 1;
+            titleCamera->mBlendTimer--;
+            if (titleCamera->mBlendTimer <= 0) {
+                titleCamera->mState = 1;
             }
-            ApplyCameraView(&titleCamera->mUnk_04, fieldCamera);
+            ApplyCameraView(&titleCamera->mView, fieldCamera);
             return;
         case 1:
-            IncrementCameraPathFrame(&titleCamera->mUnk_2c);
-            ComputeCameraPathView(&titleCamera->mUnk_2c);
-            GetCameraPathView(&titleCamera->mUnk_2c, &titleCamera->mUnk_04);
-            ApplyCameraView(&titleCamera->mUnk_04, fieldCamera);
+            IncrementCameraPathFrame(&titleCamera->mPath);
+            ComputeCameraPathView(&titleCamera->mPath);
+            GetCameraPathView(&titleCamera->mPath, &titleCamera->mView);
+            ApplyCameraView(&titleCamera->mView, fieldCamera);
             return;
         case 2:
-            IncrementCameraPathFrame(&titleCamera->mUnk_2c);
-            ComputeCameraPathView(&titleCamera->mUnk_2c);
-            GetCameraPathView(&titleCamera->mUnk_2c, &pathView);
-            timer = titleCamera->mUnk_6c;
+            IncrementCameraPathFrame(&titleCamera->mPath);
+            ComputeCameraPathView(&titleCamera->mPath);
+            GetCameraPathView(&titleCamera->mPath, &pathView);
+            timer = titleCamera->mBlendTimer;
             if (timer > 0) {
-                titleCamera->mUnk_6c = timer - 1;
+                titleCamera->mBlendTimer = timer - 1;
                 length = gTitleCameraBlendFrameCount;
-                ratio = FX_Div(length - titleCamera->mUnk_6c, length);
-                view = &titleCamera->mUnk_04;
+                ratio = FX_Div(length - titleCamera->mBlendTimer, length);
+                view = &titleCamera->mView;
                 BlendCameraView(view, view, &pathView, ratio, ratio, ratio);
             } else {
-                titleCamera->mUnk_04 = pathView;
+                titleCamera->mView = pathView;
             }
-            ApplyCameraView(&titleCamera->mUnk_04, fieldCamera);
+            ApplyCameraView(&titleCamera->mView, fieldCamera);
             return;
     }
 }
 
-s32 PrintTitleCameraDebug(struct Unk020b8774 *titleCamera, s32 line) {
+s32 PrintTitleCameraDebug(struct TitleCamera *titleCamera, s32 line) {
     s32 data;
     s32 state;
 
-    PrintCameraPathDebug(&titleCamera->mUnk_2c, PrintCameraViewDebug(&titleCamera->mUnk_2c.mUnk_10, line));
-    if (titleCamera->mUnk_2c.mUnk_00 != 0 && titleCamera->mUnk_00 == 1) {
-        IsCameraPathAtEnd(&titleCamera->mUnk_2c);
+    PrintCameraPathDebug(&titleCamera->mPath, PrintCameraViewDebug(&titleCamera->mPath.mView, line));
+    if (titleCamera->mPath.mData != 0 && titleCamera->mState == 1) {
+        IsCameraPathAtEnd(&titleCamera->mPath);
     }
-    data = (s32) titleCamera->mUnk_2c.mUnk_00;
+    data = (s32) titleCamera->mPath.mData;
     if (data == 0) {
         return data;
     }
-    state = titleCamera->mUnk_00;
+    state = titleCamera->mState;
     if (state != 2) {
         return state;
     }
-    return IsCameraPathAtEnd(&titleCamera->mUnk_2c);
+    return IsCameraPathAtEnd(&titleCamera->mPath);
 }
 
-void InitFreeCamera(struct CameraOrbitAngles *angles, struct Unk021555f4 *fieldCamera) {
-    ComputeOrbitAngles(&fieldCamera->mUnk_00.mPos, &fieldCamera->mUnk_00.mTarget, &angles->mDistance, angles,
+void InitFreeCamera(struct CameraOrbitAngles *angles, struct FieldCamera *fieldCamera) {
+    ComputeOrbitAngles(&fieldCamera->mCamera.mPos, &fieldCamera->mCamera.mTarget, &angles->mDistance, angles,
                        &angles->mYaw);
 }
 
-void UpdateFreeCamera(struct CameraOrbitAngles *angles, struct Unk021555f4 *fieldCamera) {
+void UpdateFreeCamera(struct CameraOrbitAngles *angles, struct FieldCamera *fieldCamera) {
     s32 keys;
     Vec3 *flatForward;
     s32 negatedX;
@@ -158,7 +158,7 @@ void UpdateFreeCamera(struct CameraOrbitAngles *angles, struct Unk021555f4 *fiel
 
     keys = gKeyState.mDown;
     if ((u16) (keys & 0x100) != 0) {
-        VEC_Subtract(&fieldCamera->mUnk_00.mTarget, &fieldCamera->mUnk_00.mPos, &forward);
+        VEC_Subtract(&fieldCamera->mCamera.mTarget, &fieldCamera->mCamera.mPos, &forward);
         flatForward = &forward;
         forward.y = 0;
         VEC_Normalize(flatForward, flatForward);
@@ -171,27 +171,27 @@ void UpdateFreeCamera(struct CameraOrbitAngles *angles, struct Unk021555f4 *fiel
         worldUp.y = 0x1000;
         worldUp.z = 0;
         if (forwardHeld >> 0x10 != 0) {
-            targetForward = &fieldCamera->mUnk_00.mTarget;
+            targetForward = &fieldCamera->mCamera.mTarget;
             AddScaledVec3(0x400, &forward, targetForward, targetForward);
         }
         if ((u16) (gKeyState.mDown & 0x80) != 0) {
-            targetBackward = &fieldCamera->mUnk_00.mTarget;
+            targetBackward = &fieldCamera->mCamera.mTarget;
             AddScaledVec3(-0x400, &forward, targetBackward, targetBackward);
         }
         if ((u16) (gKeyState.mDown & 0x20) != 0) {
-            targetSidePlus = &fieldCamera->mUnk_00.mTarget;
+            targetSidePlus = &fieldCamera->mCamera.mTarget;
             AddScaledVec3(0x400, &side, targetSidePlus, targetSidePlus);
         }
         if ((u16) (gKeyState.mDown & 0x10) != 0) {
-            targetSideMinus = &fieldCamera->mUnk_00.mTarget;
+            targetSideMinus = &fieldCamera->mCamera.mTarget;
             AddScaledVec3(-0x400, &side, targetSideMinus, targetSideMinus);
         }
         if ((u16) (gKeyState.mDown & 0x400) != 0) {
-            targetRaise = &fieldCamera->mUnk_00.mTarget;
+            targetRaise = &fieldCamera->mCamera.mTarget;
             AddScaledVec3(0x400, &worldUp, targetRaise, targetRaise);
         }
         if ((u16) (gKeyState.mDown & 0x800) != 0) {
-            targetLower = &fieldCamera->mUnk_00.mTarget;
+            targetLower = &fieldCamera->mCamera.mTarget;
             AddScaledVec3(-0x400, &worldUp, targetLower, targetLower);
         }
     } else {
@@ -220,12 +220,12 @@ void UpdateFreeCamera(struct CameraOrbitAngles *angles, struct Unk021555f4 *fiel
             angles->mPitch = 0xc100;
         }
     }
-    ComputeOrbitPos(&fieldCamera->mUnk_00.mPos, &fieldCamera->mUnk_00.mTarget, angles->mDistance, angles->mPitch,
+    ComputeOrbitPos(&fieldCamera->mCamera.mPos, &fieldCamera->mCamera.mTarget, angles->mDistance, angles->mPitch,
                     angles->mYaw);
-    ComputeLevelCameraAxes(&fieldCamera->mUnk_00.mSide, &fieldCamera->mUnk_00.mUp, &fieldCamera->mUnk_00.mForward,
-                           &fieldCamera->mUnk_00.mPos, &fieldCamera->mUnk_00.mTarget);
-    fieldCamera->mUnk_00.mFovSin = FX_SinCosTable_[0x2aa];
-    fieldCamera->mUnk_00.mFovCos = FX_SinCosTable_[0x2ab];
+    ComputeLevelCameraAxes(&fieldCamera->mCamera.mSide, &fieldCamera->mCamera.mUp, &fieldCamera->mCamera.mForward,
+                           &fieldCamera->mCamera.mPos, &fieldCamera->mCamera.mTarget);
+    fieldCamera->mCamera.mFovSin = FX_SinCosTable_[0x2aa];
+    fieldCamera->mCamera.mFovCos = FX_SinCosTable_[0x2ab];
 }
 
 void NopPrintFreeCameraDebug(void) {}

@@ -116,7 +116,7 @@ void InitFriendListScene(struct FriendListScene *scene) {
         cellIds[0] = firstCell;
         cellIds[1] = secondCell;
         cellIds[2] = thirdCell;
-        InitScrollList(&scene->mScrollList, func_020a5334, &barLayout, cellIds, 3, 6, 0x28, scene->mFriendCount,
+        InitScrollList(&scene->mScrollList, PrintFriendListRow, &barLayout, cellIds, 3, 6, 0x28, scene->mFriendCount,
                        *savedScroll);
     }
     scene->mBgScrollY = -0x80;

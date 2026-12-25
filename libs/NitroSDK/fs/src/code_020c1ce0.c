@@ -133,13 +133,13 @@ void func_020c1ea0(struct Unk020b89fc *a0) {
 
 void func_020c1e9c(void) {}
 
-void func_020c1e3c(void *a0, struct Unk021555f4 *a1) {
+void func_020c1e3c(void *a0, struct FieldCamera *a1) {
     s32 v1;
 
     v1 = FindNextCameraDog(-1);
-    if (func_020a5dcc() == 0x11) {
+    if (GetFieldCameraMode() == 0x11) {
         ComputeDogFrontView(a0, v1);
-    } else if (func_020a5dcc() == 0x12) {
+    } else if (GetFieldCameraMode() == 0x12) {
         ComputeFixedEyeDogView(a0, v1);
     }
     ApplyCameraView(a0, a1);
@@ -149,21 +149,21 @@ void func_020c1e28(void *a0, s32 a1) {
     PrintCameraViewDebug(a0, (a1 + 1) & 0xff);
 }
 
-void func_020c1de0(struct Unk020ba16cB *a0) {
-    a0->mUnk_28 = 1;
-    a0->mUnk_00.mUnk_00.x = 0;
-    a0->mUnk_00.mUnk_00.y = 0x5000;
-    a0->mUnk_00.mUnk_00.z = 0xa000;
-    a0->mUnk_00.mUnk_0c.x = 0;
-    a0->mUnk_00.mUnk_0c.y = 0x5000;
-    a0->mUnk_00.mUnk_0c.z = 0;
-    a0->mUnk_00.mUnk_18.x = 0;
-    a0->mUnk_00.mUnk_18.y = 0x1000;
-    a0->mUnk_00.mUnk_18.z = 0;
-    a0->mUnk_00.mUnk_24 = 0x14000;
+void func_020c1de0(struct WalkCamera *a0) {
+    a0->mViewKind = 1;
+    a0->mView.mUnk_00.x = 0;
+    a0->mView.mUnk_00.y = 0x5000;
+    a0->mView.mUnk_00.z = 0xa000;
+    a0->mView.mUnk_0c.x = 0;
+    a0->mView.mUnk_0c.y = 0x5000;
+    a0->mView.mUnk_0c.z = 0;
+    a0->mView.mUnk_18.x = 0;
+    a0->mView.mUnk_18.y = 0x1000;
+    a0->mView.mUnk_18.z = 0;
+    a0->mView.mUnk_24 = 0x14000;
 }
 
-void func_020c1d04(struct Unk020ba16cB *a0, struct Unk021555f4 *a1) {
+void func_020c1d04(struct WalkCamera *a0, struct FieldCamera *a1) {
     s32 v1;
     s32 v2;
     struct Unk020b8774B b8;
@@ -171,10 +171,10 @@ void func_020c1d04(struct Unk020ba16cB *a0, struct Unk021555f4 *a1) {
 
     v1 = FindNextCameraDog(-1);
     GetDogObject(v1);
-    switch (a0->mUnk_28) {
+    switch (a0->mViewKind) {
         case 0:
             ComputeWalkDogView(&b8, v1);
-            BlendCameraView(&a0->mUnk_00, &a0->mUnk_00, &b8, 0x100, 0x100, 0x80);
+            BlendCameraView(&a0->mView, &a0->mView, &b8, 0x100, 0x100, 0x80);
             break;
         case 1:
             break;
@@ -183,11 +183,11 @@ void func_020c1d04(struct Unk020ba16cB *a0, struct Unk021555f4 *a1) {
             b48.x = 0;
             b48.y = 0x3000;
             b48.z = v2;
-            ComputeDogSizedView(&b8, &b48, func_020a5fcc()->mUnk_00.mAspect, v1);
-            BlendCameraView(&a0->mUnk_00, &a0->mUnk_00, &b8, 0x80, 0x80, 0x40);
+            ComputeDogSizedView(&b8, &b48, GetFieldCamera()->mCamera.mAspect, v1);
+            BlendCameraView(&a0->mView, &a0->mView, &b8, 0x80, 0x80, 0x40);
             break;
     }
-    ApplyCameraView(&a0->mUnk_00, a1);
+    ApplyCameraView(&a0->mView, a1);
 }
 
 void func_020c1cf0(void *a0, s32 a1) {

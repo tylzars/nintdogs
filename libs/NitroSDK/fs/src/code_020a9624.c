@@ -21,7 +21,7 @@ void GetDragAxes(s32 control, Vec3 *pos, Vec3 *sideDir, Vec3 *upDir, Vec3 *forwa
     Vec3 cameraPos;
 
     cameraPtr = &cameraPos;
-    *cameraPtr = data_02159e94->mUnk_1c->mUnk_00.mPos;
+    *cameraPtr = data_02159e94->mUnk_1c->mCamera.mPos;
     VEC_Subtract(pos, cameraPtr, forwardDir);
     forwardDir->y = 0;
     func_02006a20(forwardDir, forwardDir);
@@ -112,7 +112,7 @@ void SetDragVelocity(struct Unk0203b934_108 *control, void *pos, s32 sideFactor,
     Vec3 cameraPos;
 
     cameraPtr = &cameraPos;
-    *cameraPtr = data_02159e94->mUnk_1c->mUnk_00.mPos;
+    *cameraPtr = data_02159e94->mUnk_1c->mCamera.mPos;
     VEC_Subtract(pos, cameraPtr, &forwardDir);
     forwardDir.y = 0;
     forwardPtr = &forwardDir;

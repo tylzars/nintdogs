@@ -3,13 +3,13 @@
 #include "types.h"
 
 struct Unk020b89fc;
-struct Unk020bad7c;
+struct CameraPathData;
 struct CameraPathKey;
 
-BOOL InsertCameraPathKey(struct Unk020bad7c *path, s32 index, struct CameraPathKey *key, s32 limit);
-BOOL AddCameraPathKey(struct Unk020bad7c *path, struct CameraPathKey *key, s32 limit);
-void SetCameraPathKey(struct Unk020bad7c *path, s32 index, struct CameraPathKey *key);
-void GetCameraPathKey(struct Unk020bad7c *path, s32 index, struct CameraPathKey *key);
+BOOL InsertCameraPathKey(struct CameraPathData *path, s32 index, struct CameraPathKey *key, s32 limit);
+BOOL AddCameraPathKey(struct CameraPathData *path, struct CameraPathKey *key, s32 limit);
+void SetCameraPathKey(struct CameraPathData *path, s32 index, struct CameraPathKey *key);
+void GetCameraPathKey(struct CameraPathData *path, s32 index, struct CameraPathKey *key);
 void UpdateDogCameraMode1(struct Unk020b89fc *camera);
 void SetupDogCameraMode1(struct Unk020b89fc *camera);
 void UpdateDogCameraIdle(struct Unk020b89fc *camera);

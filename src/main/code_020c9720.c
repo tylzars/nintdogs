@@ -295,13 +295,13 @@ void UpdateCamera(void *node) {
 }
 
 // Turns a world position into camera space.
-void ComputeViewPos(struct Unk021555f4 *camera, void *point, Vec3 *viewPos) {
+void ComputeViewPos(struct FieldCamera *camera, void *point, Vec3 *viewPos) {
     Vec3 offset;
 
-    VEC_Subtract(point, &camera->mUnk_00.mPos, &offset);
-    viewPos->x = VEC_DotProduct(&offset, &camera->mUnk_00.mSide);
-    viewPos->y = VEC_DotProduct(&offset, &camera->mUnk_00.mUp);
-    viewPos->z = VEC_DotProduct(&offset, &camera->mUnk_00.mForward);
+    VEC_Subtract(point, &camera->mCamera.mPos, &offset);
+    viewPos->x = VEC_DotProduct(&offset, &camera->mCamera.mSide);
+    viewPos->y = VEC_DotProduct(&offset, &camera->mCamera.mUp);
+    viewPos->z = VEC_DotProduct(&offset, &camera->mCamera.mForward);
 }
 
 // Places the camera around its target from distance, pitch and yaw.

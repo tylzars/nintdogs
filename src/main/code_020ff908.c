@@ -149,7 +149,7 @@ void InitAccessoryListScene(struct AccessoryListScene *list) {
     list->mItemCount = CopyOwnedItems(ITEM_CATEGORY_ACCESSORY, list->mItems, 0x46);
     list->mDogCount = 0;
     for (dogNumber = 0; dogNumber < 3; dogNumber++) {
-        dog = func_02099ff0(dogNumber);
+        dog = GetNthOwnDog(dogNumber);
         if (dog != NULL) {
             list->mDogCount++;
         }
@@ -179,8 +179,8 @@ void InitAccessoryListScene(struct AccessoryListScene *list) {
         list->mWornItemIds[1] = list->mWornItemIds[2];
         list->mWornItemIds[0] = list->mWornItemIds[1];
         for (dogSlot = 0; dogSlot < list->mDogCount; dogSlot++) {
-            dogColumn = func_0209a094(dogSlot);
-            dogModel = func_02099ff0(dogSlot);
+            dogColumn = GetNthOwnDogIndex(dogSlot);
+            dogModel = GetNthOwnDog(dogSlot);
             if (dogModel != NULL) {
                 icon = GetDogLoader(GetDogIndex(dogModel));
                 iconCell = iconCells.mCells[dogSlot];
@@ -207,7 +207,7 @@ void InitAccessoryListScene(struct AccessoryListScene *list) {
     SetCellVisible(2, 0x28, 0);
     SetCellVisible(2, 0x29, 0);
     focusId = *focusItemId;
-    if (focusId != -1 && (focusIndex = func_0209a558(list->mItems, list->mItemCount, focusId)) >= 0) {
+    if (focusId != -1 && (focusIndex = FindItemIndexById(list->mItems, list->mItemCount, focusId)) >= 0) {
         savedScroll->mScroll = focusIndex;
     }
     {

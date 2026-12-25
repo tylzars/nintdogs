@@ -22,7 +22,7 @@ static inline void func_ov003_02182cd4_inline(struct DogObject *a0, s32 a1) {
         return;
     }
     if (IsSelectedOrFocusDog(a0) != 0) {
-        func_020a5a1c(4, a0->mDogIndex);
+        RequestCameraView(4, a0->mDogIndex);
         func_02039948(a0);
     }
     a0->mUnk_48c = 0;

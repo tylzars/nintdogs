@@ -5,9 +5,9 @@
 #include "code_020649cc.h"
 #include "code_020bd3bc.h"
 
-struct Unk021555f4;
+struct FieldCamera;
 struct Unk020b89fc;
-struct Unk020ba16cB;
+struct WalkCamera;
 struct ItemObject;
 struct ItemPickEntry;
 struct Unk02159ea8B;

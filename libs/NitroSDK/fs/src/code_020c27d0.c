@@ -61,80 +61,80 @@ s32 data_02140bcc = 0xa000;
 
 s32 data_02140c10 = 0xa000;
 
-void func_020c2fec(struct Unk020c2d2c *a0, s32 a1) {
-    a0->mUnk_2c = a1;
+void func_020c2fec(struct DogShowCamera *a0, s32 a1) {
+    a0->mShotStep = a1;
     if (gField->mUnk_06 != 0x12) {
-        switch (a0->mUnk_2c) {
+        switch (a0->mShotStep) {
             case 1:
-                a0->mUnk_34 = data_02140c0c;
-                a0->mUnk_38 = FixedDegreesToAngle_inline(func_020c2fec_inline(-data_02140c04, -data_02140c08));
-                a0->mUnk_3c = data_02140c00;
-                a0->mUnk_40 = 0x3e8;
+                a0->mDistance = data_02140c0c;
+                a0->mAngle = FixedDegreesToAngle_inline(func_020c2fec_inline(-data_02140c04, -data_02140c08));
+                a0->mHeight = data_02140c00;
+                a0->mShotTimer = 0x3e8;
                 return;
             case 0:
-                a0->mUnk_34 = data_02140c0c;
-                a0->mUnk_38 = FixedDegreesToAngle_inline(func_020c2fec_inline(data_02140c08, data_02140c04));
-                a0->mUnk_3c = data_02140c00;
-                a0->mUnk_40 = 0x3e8;
+                a0->mDistance = data_02140c0c;
+                a0->mAngle = FixedDegreesToAngle_inline(func_020c2fec_inline(data_02140c08, data_02140c04));
+                a0->mHeight = data_02140c00;
+                a0->mShotTimer = 0x3e8;
                 return;
             case 2:
-                a0->mUnk_34 = data_02140bfc;
-                a0->mUnk_38 = FixedDegreesToAngle_inline(func_020c2fec_inline(data_02140bf4, data_02140bf0));
-                a0->mUnk_3c = data_02140bec;
-                a0->mUnk_40 = 0x1f4;
+                a0->mDistance = data_02140bfc;
+                a0->mAngle = FixedDegreesToAngle_inline(func_020c2fec_inline(data_02140bf4, data_02140bf0));
+                a0->mHeight = data_02140bec;
+                a0->mShotTimer = 0x1f4;
                 return;
         }
     } else {
-        switch (a0->mUnk_2c) {
+        switch (a0->mShotStep) {
             case 1:
-                a0->mUnk_34 = data_02140be8;
-                a0->mUnk_38 = FixedDegreesToAngle_inline(func_020c2fec_inline(-data_02140be0, -data_02140be4));
-                a0->mUnk_3c = data_02140bdc;
-                a0->mUnk_40 = 0x3e8;
+                a0->mDistance = data_02140be8;
+                a0->mAngle = FixedDegreesToAngle_inline(func_020c2fec_inline(-data_02140be0, -data_02140be4));
+                a0->mHeight = data_02140bdc;
+                a0->mShotTimer = 0x3e8;
                 return;
             case 0:
-                a0->mUnk_34 = data_02140be8;
-                a0->mUnk_38 = FixedDegreesToAngle_inline(func_020c2fec_inline(data_02140be4, data_02140be0));
-                a0->mUnk_3c = data_02140bdc;
-                a0->mUnk_40 = 0x3e8;
+                a0->mDistance = data_02140be8;
+                a0->mAngle = FixedDegreesToAngle_inline(func_020c2fec_inline(data_02140be4, data_02140be0));
+                a0->mHeight = data_02140bdc;
+                a0->mShotTimer = 0x3e8;
                 return;
             case 2:
-                a0->mUnk_34 = data_02140bd8;
-                a0->mUnk_38 = FixedDegreesToAngle_inline(func_020c2fec_inline(data_02140bd0, data_02140bcc));
-                a0->mUnk_3c = data_02140c10;
-                a0->mUnk_40 = 0x1f4;
+                a0->mDistance = data_02140bd8;
+                a0->mAngle = FixedDegreesToAngle_inline(func_020c2fec_inline(data_02140bd0, data_02140bcc));
+                a0->mHeight = data_02140c10;
+                a0->mShotTimer = 0x1f4;
                 break;
         }
     }
 }
 
-void func_020c2ea8(struct Unk020c2d2c *a0, struct Unk021555f4 *a1) {
+void func_020c2ea8(struct DogShowCamera *a0, struct FieldCamera *a1) {
     s32 v1;
     s32 v2;
 
     v1 = gField->mUnk_06 != 0x12 ? 0x19a : 0xcd;
-    switch (a0->mUnk_2c) {
+    switch (a0->mShotStep) {
         case 1:
-            a0->mUnk_38 += 8;
-            ComputeOrbitView(&a0->mUnk_04, a0->mUnk_34, a0->mUnk_38, a0->mUnk_3c);
+            a0->mAngle += 8;
+            ComputeOrbitView(&a0->mView, a0->mDistance, a0->mAngle, a0->mHeight);
             break;
         case 0:
-            a0->mUnk_38 -= 8;
-            ComputeOrbitView(&a0->mUnk_04, a0->mUnk_34, a0->mUnk_38, a0->mUnk_3c);
+            a0->mAngle -= 8;
+            ComputeOrbitView(&a0->mView, a0->mDistance, a0->mAngle, a0->mHeight);
             break;
         case 2:
-            a0->mUnk_34 += v1;
-            ComputeOrbitView(&a0->mUnk_04, a0->mUnk_34, a0->mUnk_38, a0->mUnk_3c);
-            a0->mUnk_04.mUnk_0c.z += 0x14000;
+            a0->mDistance += v1;
+            ComputeOrbitView(&a0->mView, a0->mDistance, a0->mAngle, a0->mHeight);
+            a0->mView.mUnk_0c.z += 0x14000;
             break;
     }
-    a0->mUnk_40--;
-    if (a0->mUnk_40 >= 0) {
+    a0->mShotTimer--;
+    if (a0->mShotTimer >= 0) {
         return;
     }
-    switch (a0->mUnk_2c) {
+    switch (a0->mShotStep) {
         default:
-            if (a0->mUnk_2c == 2) {
+            if (a0->mShotStep == 2) {
                 v2 = a0->mUnk_30 != 0;
             }
             break;
@@ -150,7 +150,7 @@ void func_020c2ea8(struct Unk020c2d2c *a0, struct Unk021555f4 *a1) {
     func_020c2fec(a0, v2);
 }
 
-void func_020c2d2c(struct Unk020c2d2c *a0, struct Unk021555f4 *a1) {
+void func_020c2d2c(struct DogShowCamera *a0, struct FieldCamera *a1) {
     s32 v1;
     s32 v2;
     s32 v4;
@@ -158,7 +158,7 @@ void func_020c2d2c(struct Unk020c2d2c *a0, struct Unk021555f4 *a1) {
     Vec3 b0;
     struct Unk020b8774B b12;
 
-    switch (a0->mUnk_00) {
+    switch (a0->mState) {
         case 0:
             func_020c2ea8(a0, a1);
             break;
@@ -168,24 +168,24 @@ void func_020c2d2c(struct Unk020c2d2c *a0, struct Unk021555f4 *a1) {
             b0.x = 0;
             b0.z = v1;
             b0.y = v2;
-            switch (a0->mUnk_44) {
+            switch (a0->mViewChoice) {
                 case 0:
-                    ComputeDogShowView0(&b12, &b0, a0->mUnk_42);
+                    ComputeDogShowView0(&b12, &b0, a0->mDogIndex);
                     break;
                 case 1:
-                    ComputeDogShowView1(&b12, &b0, a0->mUnk_42);
+                    ComputeDogShowView1(&b12, &b0, a0->mDogIndex);
                     break;
                 case 2:
-                    ComputeDogShowView2(&b12, &b0, a0->mUnk_42);
+                    ComputeDogShowView2(&b12, &b0, a0->mDogIndex);
                     break;
                 case 3:
-                    ComputeDogShowView3(&b12, &b0, a0->mUnk_42);
+                    ComputeDogShowView3(&b12, &b0, a0->mDogIndex);
                     break;
                 case 4:
-                    ComputeDogShowView4(&b12, &b0, a0->mUnk_42);
+                    ComputeDogShowView4(&b12, &b0, a0->mDogIndex);
                     break;
             }
-            BlendCameraView(&a0->mUnk_04, &a0->mUnk_04, &b12, 0x200, 0x200, 0x100);
+            BlendCameraView(&a0->mView, &a0->mView, &b12, 0x200, 0x200, 0x100);
             break;
         case 2:
             if (gField->mUnk_06 != 0x12) {
@@ -195,23 +195,23 @@ void func_020c2d2c(struct Unk020c2d2c *a0, struct Unk021555f4 *a1) {
                 v4 = data_02140bd4;
                 v3 = 0xcd;
             }
-            if (a0->mUnk_34 < v4) {
-                a0->mUnk_34 += v3;
+            if (a0->mDistance < v4) {
+                a0->mDistance += v3;
             }
-            ComputeOrbitView(&a0->mUnk_04, a0->mUnk_34, a0->mUnk_38, a0->mUnk_3c);
-            a0->mUnk_04.mUnk_0c.z += 0x14000;
+            ComputeOrbitView(&a0->mView, a0->mDistance, a0->mAngle, a0->mHeight);
+            a0->mView.mUnk_0c.z += 0x14000;
             break;
     }
-    ApplyCameraView(&a0->mUnk_04, a1);
+    ApplyCameraView(&a0->mView, a1);
 }
 
-void func_020c2d14(struct Unk020c2d2c *a0, s32 a1) {
-    PrintCameraViewDebug(&a0->mUnk_04, (a1 + 3) & 0xff);
+void func_020c2d14(struct DogShowCamera *a0, s32 a1) {
+    PrintCameraViewDebug(&a0->mView, (a1 + 3) & 0xff);
 }
 
 void func_020c2d10(void) {}
 
-void func_020c2ce4(void *a0, struct Unk021555f4 *a1) {
+void func_020c2ce4(void *a0, struct FieldCamera *a1) {
     ComputeFixedView(a0);
     ApplyCameraView(a0, a1);
 }

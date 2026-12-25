@@ -2,23 +2,26 @@
 
 #include "types.h"
 #include "code_020976e8.h"
+// messages of the recognize thread, the letters of PLAY and FIN
+#define RECOGNIZE_MESSAGE_PLAY 0x504c4159
+#define RECOGNIZE_MESSAGE_FINISHED 0x46494e
 
 struct WaveData;
-void func_020998f8(void);
-s32 func_020998e8(void);
-u16 *func_020998c8();
-u16 *func_020998a8();
-u16 *func_02099890(void);
-u16 *func_02099878(void);
-s32 func_02099870(void);
-s32 func_02099868(void);
-s32 func_02099860(s32 a0);
-s32 func_02099844(s32 a0);
-void func_020997f0(struct WaveData *a0);
-void func_020997dc(void);
-void func_020996c8(void);
-void func_02099670(struct WaveData *a0, s32 a1, s32 a2);
-s32 func_02099660(void);
+void PlayRecordedVoiceIfAsked(void);
+BOOL IsRecognizeThreadRunning(void);
+u16 *GetEntryUpperEnvelope();
+u16 *GetEntryLowerEnvelope();
+u16 *GetInputUpperEnvelope(void);
+u16 *GetInputLowerEnvelope(void);
+s32 GetEnvelopeSliceCount(void);
+s32 GetEntryPatternCount(void);
+s32 NopVoiceSlot(s32 slot);
+s32 SetMicWaveSeconds(s32 seconds);
+void StartMicWaveRecording(struct WaveData *wave);
+void StopMicWaveRecording(void);
+void UpdateMicWaveRecording(void);
+void SetMicWaveInstrument(struct WaveData *wave, s32 bankId, s32 instrument);
+BOOL IsMicWaveRecording(void);
 
 #include "code_02002e40.h"
 #include "code_02005e68.h"
@@ -35,24 +38,24 @@ struct Unk020d0010;
 struct Unk020c8d14;
 struct ItemEntry;
 
-struct Unk02154f54 {
-    /* 000 */ OSThread mUnk_00;
-    /* 094 */ u8 mUnk_94[0x600];
+struct RecognizeThread {
+    /* 000 */ OSThread mThread;
+    /* 094 */ u8 mStack[0x600];
 };
 
-extern OSMessage data_02154f08[];
-extern s32 data_02154f0c;
-extern OSMessage data_02154f10[];
-extern OSMessage data_02154f14[];
-extern OSMessageQueue data_02154f18;
-extern OSMessageQueue data_02154f2c;
-extern OSMessageQueue data_02154f40;
-extern struct Unk02154f54 data_02154f54;
-extern u32 data_021555e8;
-extern u32 data_021555ec;
+extern OSMessage gRecognizePlayMessages[];
+extern BOOL gRecognizeThreadCreated;
+extern OSMessage gRecognizeDoneMessages[];
+extern OSMessage gRecognizeRequestMessages[];
+extern OSMessageQueue gRecognizePlayQueue;
+extern OSMessageQueue gRecognizeDoneQueue;
+extern OSMessageQueue gRecognizeRequestQueue;
+extern struct RecognizeThread gRecognizeThread;
+extern u32 gMicMidBandFrames;
+extern u32 gShopRandomSeed;
 
-s32 func_02099940(void);
-s32 func_02099984(void);
-s32 func_020999c8(s32 a0, s32 a1);
-void func_020999e8(void);
-void func_02099aa4(void *a0);
+s32 WaitRecognizeDone(void);
+s32 PollRecognizeDone(void);
+s32 RequestRecognize(s32 mask, s32 kind);
+void InitRecognizeThread(void);
+void WorkerRecognizeVoiceLoop(void *arg);

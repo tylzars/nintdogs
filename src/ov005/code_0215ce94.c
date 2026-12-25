@@ -287,7 +287,7 @@ void UpdateDogState1130(struct DogObject *dog) {
                 SetVec3_inline(&jointPosB, jointMtxB.mRows[3].x, jointMtxB.mRows[3].y, jointMtxB.mRows[3].z);
                 touchInput2 = data_02159e94;
                 cameraCopy = &cameraPos;
-                cameraCopy->mPos = touchInput2->mUnk_1c->mUnk_00.mPos;
+                cameraCopy->mPos = touchInput2->mUnk_1c->mCamera.mPos;
                 SetVec3_inline(&cameraFront, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
                                NNS_G3dGlb.mCameraMtx.mRows[2].z);
                 ComputeLinePlanePoint(&planePoint, cameraCopy, &itemPos, &jointPosA, &cameraFront);

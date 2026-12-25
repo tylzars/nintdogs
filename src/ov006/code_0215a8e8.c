@@ -146,7 +146,7 @@ void UpdateDogState1262(struct DogObject *dog) {
                 if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
                     dog->mStateValue++;
                     if (dog->mStateValue > 100) {
-                        dog->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+                        dog->mLookTargetPos = data_02159e94->mUnk_1c->mCamera.mPos;
                     }
                     if (dog->mStateValue > 200) {
                         SetDogNextAnim(dog, 1, 6);
@@ -159,7 +159,7 @@ void UpdateDogState1262(struct DogObject *dog) {
                 }
                 break;
             case 2:
-                dog->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+                dog->mLookTargetPos = data_02159e94->mUnk_1c->mCamera.mPos;
                 dog->mStateValue++;
                 if (dog->mStateValue > 200) {
                     dog->mStateValue2 = 1;

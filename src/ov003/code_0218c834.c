@@ -1089,7 +1089,7 @@ void func_ov003_02195b4c(struct DogObject *a0) {
     if (v1 >= GetDogBodySize(a0) << 4) {
         return;
     }
-    v2 = &func_020a5fcc()->mUnk_88;
+    v2 = &GetFieldCamera()->mDogCamera;
     v2->mUnk_6c = 0;
     SetDogState(a0, 0x413);
 }
@@ -1110,7 +1110,7 @@ void func_ov003_02195a9c(struct DogObject *a0) {
     if (v1 >= GetDogBodySize(a0) << 4) {
         return;
     }
-    v2 = &func_020a5fcc()->mUnk_88;
+    v2 = &GetFieldCamera()->mDogCamera;
     v2->mUnk_6c = 0;
     SetDogState(a0, 0x413);
 }
@@ -1131,7 +1131,7 @@ void func_ov003_021959ec(struct DogObject *a0) {
     if (v1 >= GetDogBodySize(a0) << 4) {
         return;
     }
-    v2 = &func_020a5fcc()->mUnk_88;
+    v2 = &GetFieldCamera()->mDogCamera;
     v2->mUnk_6c = 0;
     SetDogState(a0, 0x413);
 }
@@ -1152,7 +1152,7 @@ void func_ov003_0219593c(struct DogObject *a0) {
     if (v1 >= GetDogBodySize(a0) << 4) {
         return;
     }
-    v2 = &func_020a5fcc()->mUnk_88;
+    v2 = &GetFieldCamera()->mDogCamera;
     v2->mUnk_6c = 0;
     SetDogState(a0, 0x413);
 }
@@ -1173,7 +1173,7 @@ void func_ov003_0219588c(struct DogObject *a0) {
     if (v1 >= GetDogBodySize(a0) << 4) {
         return;
     }
-    v2 = &func_020a5fcc()->mUnk_88;
+    v2 = &GetFieldCamera()->mDogCamera;
     v2->mUnk_6c = 0;
     SetDogState(a0, 0x413);
 }
@@ -1194,7 +1194,7 @@ void func_ov003_021957dc(struct DogObject *a0) {
     if (v1 >= GetDogBodySize(a0) << 4) {
         return;
     }
-    v2 = &func_020a5fcc()->mUnk_88;
+    v2 = &GetFieldCamera()->mDogCamera;
     v2->mUnk_6c = 0;
     SetDogState(a0, 0x413);
 }
@@ -1402,7 +1402,7 @@ void func_ov003_02194c60(struct DogObject *a0) {
     if (v3) {
         b36 = a0->mPos;
         v4 = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-        b0 = data_02159e94->mUnk_1c->mUnk_00.mPos;
+        b0 = data_02159e94->mUnk_1c->mCamera.mPos;
         v5 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
         v6 = NNS_G3dGlb.mCameraMtx.mRows[0].z;
         v7 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
@@ -2388,7 +2388,7 @@ void func_ov003_0219219c(struct DogObject *a0) {
     if (v2) {
         SetDogMoveTargetToPos(a0);
         a0->mLookTargetPos = v2->mMotion.mPos;
-        a0->mFaceTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+        a0->mFaceTargetPos = data_02159e94->mUnk_1c->mCamera.mPos;
         UpdateDogWalkToTarget(a0, 0x392);
         VEC_Subtract(&a0->mLookTargetPos, &a0->mPos, &b0);
         VEC_Subtract(&a0->mFaceTargetPos, &a0->mPos, &b12);
@@ -2460,7 +2460,7 @@ void func_ov003_02191cf4(struct DogObject *a0) {
     v1 = 0;
     v3 = 0;
     if (v2) {
-        b0 = data_02159e94->mUnk_1c->mUnk_00.mPos;
+        b0 = data_02159e94->mUnk_1c->mCamera.mPos;
         SetDogMoveTargetToPos(a0);
         v4 = &b12;
         *v4 = v2->mMotion.mPos;
@@ -3264,7 +3264,7 @@ void func_ov003_0218f8c0(struct DogObject *a0) {
         }
         TurnDogToCamera(a0);
         if (a0->mStep == 0) {
-            b4 = data_02159e94->mUnk_1c->mUnk_00.mPos;
+            b4 = data_02159e94->mUnk_1c->mCamera.mPos;
             v4 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
             v5 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
             v6 = gDogFieldControl;
@@ -3282,7 +3282,7 @@ void func_ov003_0218f8c0(struct DogObject *a0) {
                 a0->mHeadTwistAngle = 0xc00;
             }
         } else {
-            a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+            a0->mLookTargetPos = data_02159e94->mUnk_1c->mCamera.mPos;
             a0->mLookTargetPos.y -= 0x1000;
             a0->mHeadTwistAngle = 0;
         }
@@ -3322,7 +3322,7 @@ void func_ov003_0218f8c0(struct DogObject *a0) {
         CancelFocusDogReservation(a0->mDogIndex);
         return;
     }
-    if (func_020a5d1c() != 0) {
+    if (IsFieldDogCameraInState18() != 0) {
         return;
     }
     ClearDogAction(a0);
@@ -3449,7 +3449,7 @@ void func_ov003_0218f30c(struct DogObject *a0, s32 a1) {
     if (func_ov003_02195e78(a0) != 0) {
         return;
     }
-    if (func_020a5d1c() == 0) {
+    if (IsFieldDogCameraInState18() == 0) {
         ClearDogAction(a0);
         RemoveDogFromFrontRow(a0);
         PickDogConditionState(a0);
@@ -3601,7 +3601,7 @@ void func_ov003_0218ed04(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     if (func_ov003_02195e78(a0) != 0) {
         return;
     }
-    if (func_020a5d1c() == 0) {
+    if (IsFieldDogCameraInState18() == 0) {
         ClearDogAction(a0);
         RemoveDogFromFrontRow(a0);
         PickDogConditionState(a0);
@@ -3912,7 +3912,7 @@ void func_ov003_0218ded0(struct DogObject *a0) {
     VEC_Subtract(v5, &a0->mHeadPos, v5);
     v6 = &b24;
     v7 = &a0->mLookTargetPos;
-    *v6 = data_02159e94->mUnk_1c->mUnk_00.mPos;
+    *v6 = data_02159e94->mUnk_1c->mCamera.mPos;
     AddScaledVec3(0x3000, &b12, v6, v7);
     a0->mLookTargetPos.y += b12.y * 3 - 0x5000;
     if (IsDotPositive(&b12, &b0) != 0) {
@@ -4072,7 +4072,7 @@ void func_ov003_0218d95c(struct DogObject *a0) {
     v1 = GetDogTargetItem(a0);
     if (v1 != 0) {
         v2 = &a0->mMoveTargetPos;
-        *v2 = data_02159e94->mUnk_1c->mUnk_00.mPos;
+        *v2 = data_02159e94->mUnk_1c->mCamera.mPos;
         v3 = NNS_G3dGlb.mCameraMtx.mRows[1].z;
         v4 = NNS_G3dGlb.mCameraMtx.mRows[2].z;
         b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
@@ -4111,7 +4111,7 @@ void func_ov003_0218d81c(struct DogObject *a0) {
     v1 = GetDogTargetItem(a0);
     if (v1) {
         SetDogMoveTargetToPos(a0);
-        a0->mFaceTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+        a0->mFaceTargetPos = data_02159e94->mUnk_1c->mCamera.mPos;
         GetTouchPointFacingCamera(gDogFieldControl, &a0->mLookTargetPos, &a0->mUnk_2e8);
         a0->mLookTargetPos.y += 0x4000;
         UpdateDogWalkToTarget(a0, 0x300);
@@ -4145,7 +4145,7 @@ void func_ov003_0218d548(struct DogObject *a0, s32 a1, s32 a2) {
 
     v1 = GetDogTargetItem(a0);
     if (v1) {
-        a0->mFaceTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+        a0->mFaceTargetPos = data_02159e94->mUnk_1c->mCamera.mPos;
         v2 = NNS_G3dGlb.mCameraMtx.mRows[1].z;
         v3 = NNS_G3dGlb.mCameraMtx.mRows[2].z;
         b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
@@ -4340,7 +4340,7 @@ void func_ov003_0218d07c(struct DogObject *a0) {
     v2 = 0;
     if (v1) {
         v3 = &a0->mMoveTargetPos;
-        *v3 = data_02159e94->mUnk_1c->mUnk_00.mPos;
+        *v3 = data_02159e94->mUnk_1c->mCamera.mPos;
         v4 = NNS_G3dGlb.mCameraMtx.mRows[1].z;
         v5 = NNS_G3dGlb.mCameraMtx.mRows[2].z;
         v6 = NNS_G3dGlb.mCameraMtx.mRows[0].x;
@@ -4383,7 +4383,7 @@ void func_ov003_0218cfd8(struct DogObject *a0) {
     if (v1 != 0) {
         SetDogMoveTargetToPos(a0);
         a0->mLookTargetPos = v1->mMotion.mPos;
-        a0->mFaceTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+        a0->mFaceTargetPos = data_02159e94->mUnk_1c->mCamera.mPos;
         UpdateDogWalkToTarget(a0, 0x392);
     }
     if (a0->mPendingEventKind == 0x22) {
@@ -4405,7 +4405,7 @@ void func_ov003_0218cbd4(struct DogObject *a0) {
     struct Trick *v9;
 
     GetDogTargetItem(a0);
-    a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+    a0->mLookTargetPos = data_02159e94->mUnk_1c->mCamera.mPos;
     if (a0->mPendingEventKind == 0x22) {
         a0->mStateValue2 = 0x190;
     }

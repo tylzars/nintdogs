@@ -168,7 +168,7 @@ void DragOrThrowItemAtDistance(struct ItemObject *item, s32 swipeXScale, s32 swi
         return;
     }
     SetDragVelocity(control, &item->mMotion.mPos, swipeXScale, swipeYScale, aheadScale, &item->mMotion);
-    viewAxis = data_02159e94->mUnk_1c->mUnk_00.mForward;
+    viewAxis = data_02159e94->mUnk_1c->mCamera.mForward;
     viewX = viewAxis.x;
     item->mMotion.mVelocity.x += MUL_FIXED12_ROUNDED(viewX, viewScale);
     viewZ = viewAxis.z;

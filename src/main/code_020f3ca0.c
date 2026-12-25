@@ -221,7 +221,7 @@ struct CellState *ShowKeepNumber(u32 value) {
     SetCellVisible(3, 0xb, 1);
     SetCellVisible(3, 0xc, 1);
     SetCellVisible(3, 0xa, 1);
-    digitCount = func_0209afe4(value, 9);
+    digitCount = CountDigits(value, 9);
     for (digitIndex = 0; digitIndex < digitCount; digitIndex++) {
         SetCellImage(3, digitCells[digitIndex], GetCellImage(3, sourceCells[value / divisor % 10]));
         divisor *= 0xa;

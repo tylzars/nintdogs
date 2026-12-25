@@ -83,7 +83,7 @@ void func_020f3abc(struct KeepState *a0) {
     v2 = 0;
     v3 = a0->mTouchOnMain;
     if (func_020eefc0() != 0) {
-        v4 = func_020a5d54() != -1;
+        v4 = GetSelectedDogIndex() != -1;
         v5 = func_02044878();
         v6 = gConsole;
         if (v6->mMode != 4) {

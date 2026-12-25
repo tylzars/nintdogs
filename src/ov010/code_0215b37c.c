@@ -82,14 +82,14 @@ struct SlotGraphView *CreateSlotGraphView(NNSFndHeapHandle heap) {
         records += 0x14;
     }
     for (slot = 0; slot < 0x14; slot++) {
-        view->mSlotUpper[slot] = func_020998c8(slot, 0);
-        view->mSlotLower[slot] = func_020998a8(slot, 0);
+        view->mSlotUpper[slot] = GetEntryUpperEnvelope(slot, 0);
+        view->mSlotLower[slot] = GetEntryLowerEnvelope(slot, 0);
     }
     view->mShowSlotCurves = TRUE;
     view->mShowCurrentCurves = TRUE;
     view->mSelectedSlot = 0;
     view->mVariant = 0;
-    view->mPointCount = func_02099870();
+    view->mPointCount = GetEnvelopeSliceCount();
     view->mPointSpacing = 0x100 / view->mPointCount;
     view->mCurrentShift = 0;
     return view;

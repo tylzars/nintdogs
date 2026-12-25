@@ -422,7 +422,7 @@ void NopKennelIntroTaskCallback(void) {}
 void PlaySoundAtTouch(void) {
     s32 touchX;
     s32 touchY;
-    struct Unk021555f4 *camera;
+    struct FieldCamera *camera;
     s32 rightY;
     s32 rightZ;
     s32 upwardX;
@@ -441,7 +441,7 @@ void PlaySoundAtTouch(void) {
 
     touchX = gTouchState.mX - 0x7f;
     touchY = -gTouchState.mY;
-    camera = func_020a5fcc();
+    camera = GetFieldCamera();
     rightY = NNS_G3dGlb.mCameraMtx.mRows[1].x;
     rightZ = NNS_G3dGlb.mCameraMtx.mRows[2].x;
     upwardX = NNS_G3dGlb.mCameraMtx.mRows[0].y;
@@ -459,9 +459,9 @@ void PlaySoundAtTouch(void) {
     back.x = backX;
     back.y = backY;
     back.z = backZ;
-    height = MUL_FIXED12_ROUNDED(camera->mUnk_00.mNear, FX_Div(camera->mUnk_00.mFovSin, camera->mUnk_00.mFovCos));
-    width = MUL_FIXED12_ROUNDED(height, camera->mUnk_00.mAspect);
-    VEC_MultAdd(-0x12000, &back, &camera->mUnk_00.mPos, &point);
+    height = MUL_FIXED12_ROUNDED(camera->mCamera.mNear, FX_Div(camera->mCamera.mFovSin, camera->mCamera.mFovCos));
+    width = MUL_FIXED12_ROUNDED(height, camera->mCamera.mAspect);
+    VEC_MultAdd(-0x12000, &back, &camera->mCamera.mPos, &point);
     VEC_MultAdd(width * touchX * 0x14 / 0x80, &right, &point, &point);
     VEC_MultAdd(height * touchY * 0x14 / 0xc0, &upward, &point, &point);
     ComputeViewPos(camera, &point, &soundPos);

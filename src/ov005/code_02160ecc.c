@@ -106,7 +106,7 @@ void UpdateBath(void) {
     s32 camZy;
     struct ModelObject *steam;
     MtxFx43 *steamMtx;
-    struct Unk021555f4 *view;
+    struct FieldCamera *view;
     s32 aspect;
     s32 scale;
     struct ModelObject *steamModel;
@@ -173,7 +173,7 @@ void UpdateBath(void) {
         SetBathEmitters56And57Emitting(0);
     }
     target = &steamPos;
-    *target = data_02159e94->mUnk_1c->mUnk_00.mPos;
+    *target = data_02159e94->mUnk_1c->mCamera.mPos;
     camYz = NNS_G3dGlb.mCameraMtx.mRows[1].z;
     camZz = NNS_G3dGlb.mCameraMtx.mRows[2].z;
     camAxisZ.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
@@ -197,8 +197,8 @@ void UpdateBath(void) {
     steamMtx->mRows[2].x = camAxisZ.x;
     steamMtx->mRows[2].y = camAxisZ.y;
     steamMtx->mRows[2].z = camAxisZ.z;
-    view = func_020a5fcc();
-    aspect = FX_Div(view->mUnk_00.mFovSin, func_020a5fcc()->mUnk_00.mFovCos);
+    view = GetFieldCamera();
+    aspect = FX_Div(view->mCamera.mFovSin, GetFieldCamera()->mCamera.mFovCos);
     scale = MUL_FIXED12_ROUNDED_S64(aspect, 0xd72);
     steamModel = gBath->mUnk_84;
     steamModel->mScale.x = scale;

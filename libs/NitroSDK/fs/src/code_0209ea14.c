@@ -122,7 +122,7 @@ void InitDogColorSelectScene(struct DogColorSelectScene *scene) {
     SetCellVisible(2, 7, 0);
     SetCellVisible(2, 8, 0);
     SetCellVisible(2, 0x12, 0);
-    func_020a5bf0();
+    ClearSelectedDog();
     CloseMessageWindow();
     ResetKeepButtons();
     ShowMoneyCounter();
@@ -221,7 +221,7 @@ void UpdateDogColorSelectSceneMain(struct DogColorSelectScene *scene) {
                 return;
             }
             RequestShopDetailScene(1);
-            func_020a5c0c(*dogIndex);
+            SetSelectedDog(*dogIndex);
             return;
         case 3:
             if (gConsole->mKeepPressDone != 1) {
@@ -299,7 +299,7 @@ void UpdateDogColorSelectSceneLeave(void) {
             return;
         }
         ReleaseColorSelectDogs();
-        func_020a5bf0();
+        ClearSelectedDog();
         gConsole->mLeaveDone = 1;
     } else {
         console->mLeaveDone = 1;
@@ -344,14 +344,14 @@ void DrawShopRow(s32 slot, s32 itemIndex) {
                                               : CopyConsoleMessage(2, 0, item->mMessageId, 0);
     ClearTextBoxByKey(0, nameCell);
     PrintTextBox(0, gConsole->mLayers[2].mLabelLayout, nameCell, nameLabel, nameText);
-    func_0209ac14(priceText, 0xc, func_0209b034(item, params->mShopKind));
+    FormatDollarPrice(priceText, 0xc, GetShopPrice(item, params->mShopKind));
     ClearTextBoxByKey(0, priceCell);
     PrintTextBoxFixedPitch(0, gConsole->mLayers[2].mLabelLayout, priceCell, priceLabel, priceText, 7);
     if (params->mShopKind == 2) {
         ownedCount = item->mCount;
         if (params->mItemGroup == 4) {
             for (dogNumber = 0; dogNumber < CountDogs(); dogNumber++) {
-                dog = func_0209a238(dogNumber);
+                dog = GetNthHomeDog(dogNumber);
                 if (dog && item->mId == dog->mWornItemId) {
                     ownedCount--;
                 }

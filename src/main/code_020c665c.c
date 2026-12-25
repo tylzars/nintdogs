@@ -71,7 +71,7 @@ void UpdateMicRecognizer(void) {
     struct Unk02158ac4 *recognizer4;
     s32 newResult;
 
-    detected = func_02099c68();
+    detected = DetectMicMidBandSound();
     recognizer = gMicRecognizer;
     timer = recognizer->mInputTimer;
     if (timer > 0) {
@@ -101,7 +101,7 @@ void UpdateMicRecognizer(void) {
     if (recognizer3->mResult < 0 && detected != 0) {
         recognizer3->mUnk_10 = 1;
     }
-    gMicRecognizer->mUnk_0c = func_02097278();
+    gMicRecognizer->mUnk_0c = CheckMicBlow();
     recognizer4 = gMicRecognizer;
     newResult = recognizer4->mResult;
     if (newResult != -1) {

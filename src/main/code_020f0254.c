@@ -170,12 +170,12 @@ void InitItemListScene(struct ItemListScene *scene) {
     if (source == 0) {
         scene->mUnk_938 = CopyOwnedItems(request->mCategory, scene->mItems, 0x46);
     } else if (source == 2) {
-        scene->mUnk_938 = func_0209a64c(scene->mItems, 0x46, request->mCategory);
+        scene->mUnk_938 = CollectFilteredItems(scene->mItems, 0x46, request->mCategory);
     } else if (source == 1) {
-        scene->mUnk_938 = func_0209a868(scene->mItems, 0x46, request->mCategory);
+        scene->mUnk_938 = CollectUnwornItems(scene->mItems, 0x46, request->mCategory);
     }
     startItemId = request->mStartItemId;
-    if (startItemId != -1 && (startIndex = func_0209a558(scene->mItems, scene->mUnk_938, startItemId)) >= 0) {
+    if (startItemId != -1 && (startIndex = FindItemIndexById(scene->mItems, scene->mUnk_938, startItemId)) >= 0) {
         scrolls->mScrollByKind[request->mCategory] = startIndex;
     }
     {

@@ -83,7 +83,7 @@ s32 StartRecordSound(s32 kind, s32 position, s32 volume) {
         if (kind == 0x64) {
             wave = gVoiceWave;
             MI_CpuFill8(wave, 0, 0x9c4c);
-            func_02098c60(wave, (s32) gVoice, 0x5d, 0, position);
+            PrepareVoicePlayback(wave, (s32) gVoice, 0x5d, 0, position);
         } else {
             noiseHandle = &data_02154350.mUnk_08;
             NNS_SndArcPlayerStartSeqArc(noiseHandle, 0x30, 6);
@@ -190,7 +190,7 @@ void UpdateRecordSound(void) {
                 }
             }
             if (gItemSoundWork.mRecordKind == 0x64) {
-                func_02098e24();
+                UpdateVoiceRecording();
             }
         } else if (work->mUnk_38 == 0 && work->mUnk_40 != 0) {
             func_02070f88(noiseHandle, 0x3c);
@@ -557,23 +557,23 @@ BOOL SetupItemSound(struct SoundEmitter *emitter, s32 kind) {
                     switch (recordCase) {
                         case 5:
                             gVoiceWave = NNS_SndHeapAlloc(heap, 0x9c4c, 0, 0, 0);
-                            func_02099630();
+                            ResetVoiceDecode();
                             break;
                         case 0:
                             voiceBuffer1 = NNS_SndHeapAlloc(heap, 0x13c40, 0, 0, 0);
-                            func_02097cac(voiceBuffer1, GetActiveVoice(), 0x21, 0, 0xa, 0);
+                            SplitVoiceIntoKeys16Bit(voiceBuffer1, GetActiveVoice(), 0x21, 0, 0xa, 0);
                             break;
                         case 1:
                             voiceBuffer2 = NNS_SndHeapAlloc(heap, 0x13c40, 0, 0, 0);
-                            func_02097cac(voiceBuffer2, GetActiveVoice(), 0x22, 0, 0xa, 0);
+                            SplitVoiceIntoKeys16Bit(voiceBuffer2, GetActiveVoice(), 0x22, 0, 0xa, 0);
                             break;
                         case 2:
                             voiceBuffer3 = NNS_SndHeapAlloc(heap, 0x13c40, 0, 0, 0);
-                            func_02097cac(voiceBuffer3, GetActiveVoice(), 0x23, 0, 0xa, 0);
+                            SplitVoiceIntoKeys16Bit(voiceBuffer3, GetActiveVoice(), 0x23, 0, 0xa, 0);
                             break;
                         case 3:
                             voiceBuffer4 = NNS_SndHeapAlloc(heap, 0x13c40, 0, 0, 0);
-                            func_02097cac(voiceBuffer4, GetActiveVoice(), 0x24, 0, 0xa, 0);
+                            SplitVoiceIntoKeys16Bit(voiceBuffer4, GetActiveVoice(), 0x24, 0, 0xa, 0);
                             break;
                     }
                 }
@@ -601,7 +601,7 @@ BOOL SetupItemSound(struct SoundEmitter *emitter, s32 kind) {
                         }
                     }
                     if (kind == 0x4d) {
-                        itemWork->mMicBuffer = NNS_SndHeapAlloc(subHeap, func_02099844(5), 0, 0, 0);
+                        itemWork->mMicBuffer = NNS_SndHeapAlloc(subHeap, SetMicWaveSeconds(5), 0, 0, 0);
                     } else {
                         itemWork->mMicBuffer = NULL;
                         if (soundKind->mSeqArcNo == 0x1e) {
@@ -625,7 +625,7 @@ BOOL SetupItemSound(struct SoundEmitter *emitter, s32 kind) {
                                     } else {
                                         boxIndex = 3;
                                         boxVoiceBuffer = NNS_SndHeapAlloc(subHeap, 0xa8c0, 0, 0, 0);
-                                        func_020986c8(boxVoiceBuffer, GetActiveVoice(), 0x49, 0, 0xc8);
+                                        SliceVoiceIntoKeys(boxVoiceBuffer, GetActiveVoice(), 0x49, 0, 0xc8);
                                     }
                                     break;
                             }
@@ -633,7 +633,7 @@ BOOL SetupItemSound(struct SoundEmitter *emitter, s32 kind) {
                                              boxIndex);
                         } else if (kind == 0x33 && (IsVoiceRecorded() != 0 || gSoundWork.mUsePartnerVoice != 0)) {
                             voiceBuffer5 = NNS_SndHeapAlloc(subHeap, 0xa000, 0, 0, 0);
-                            func_02097c7c(voiceBuffer5, GetActiveVoice(), 0x92, 0, 0xa, 0);
+                            SplitVoiceIntoKeys8Bit(voiceBuffer5, GetActiveVoice(), 0x92, 0, 0xa, 0);
                         }
                     }
                     if (seqNo != -1) {
@@ -802,7 +802,7 @@ s32 PlayItemSoundLoop(struct SoundEmitter *emitter, s32 soundIndex) {
         emitter->mRequestValueFlags &= ~slotBit;
         if (emitter->mSeqArcNos[slot] == 0x1f && (instrument = gItemSoundWork.mPianoInstrument) != 4 &&
             instrument != 5) {
-            singingDog = func_020a5d54();
+            singingDog = GetSelectedDogIndex();
             for (dogIndex = 0; dogIndex < 3; dogIndex++) {
                 dog = GetDogObject(dogIndex);
                 if (dog != NULL) {
@@ -900,7 +900,7 @@ BOOL StartItemMicRecording(struct SoundEmitter *emitter) {
         return FALSE;
     }
     StopItemSound(emitter, emitter->mSeqArcNos[0], 7);
-    func_020997f0(buffer);
+    StartMicWaveRecording(buffer);
     return TRUE;
 }
 
@@ -911,8 +911,8 @@ BOOL PlayItemMicRecording(struct SoundEmitter *emitter) {
     if (buffer == NULL) {
         return FALSE;
     }
-    func_020997dc();
-    func_02099670(buffer, 0x5a, 0);
+    StopMicWaveRecording();
+    SetMicWaveInstrument(buffer, 0x5a, 0);
     PlayItemSound(emitter, 7);
     return TRUE;
 }
@@ -1089,7 +1089,7 @@ void UpdateItemSound(struct SoundEmitter *emitter, Vec3 *pos) {
     if (gItemSoundWork.mMicBuffer == NULL) {
         return;
     }
-    func_020996c8();
+    UpdateMicWaveRecording();
 }
 
 const u8 gDogSoundSets[36] = {0x1d, 1,   0x1e, 2,   0x1f, 3,   0x20, 4,    0x21, 5,    0x22, 6,
@@ -1139,7 +1139,7 @@ void SetPianoInstrument(s32 instrument) {
     struct DogObject *dog;
     s16 dogIndex;
     s16 i;
-    struct Unk02097cdcB *voiceBuffer;
+    struct VoiceSplitBuffer *voiceBuffer;
     s32 groupNo;
     NNSSndHeap *subHeap;
     s32 set;
@@ -1155,8 +1155,8 @@ void SetPianoInstrument(s32 instrument) {
     func_0207306c(groupNo, subHeap);
     if (groupNo == 0x65) {
         voiceBuffer = NNS_SndHeapAlloc(gSoundWork.mSubHeap, 0x13950, 0, 0, 0);
-        func_02097cac(voiceBuffer, GetActiveVoice(), 0x4e, 0, 0xd, 1);
-        func_02098bac(GetActiveVoice(), 0x4e, 1);
+        SplitVoiceIntoKeys16Bit(voiceBuffer, GetActiveVoice(), 0x4e, 0, 0xd, 1);
+        SetVoiceInstrument(GetActiveVoice(), 0x4e, 1);
     }
     for (i = 0; i < 6; i++) {
         StopSound(i + 0x1f, 1, 0);

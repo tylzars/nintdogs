@@ -138,11 +138,11 @@ BOOL GetTouchTargetPos(struct Unk0203b934_108 *control, Vec3 *out) {
 
     touchTimer = control->mUnk_b8;
     if (touchTimer == 0) {
-        *out = control->mUnk_1c->mUnk_00.mPos;
+        *out = control->mUnk_1c->mCamera.mPos;
         return 0;
     }
     if (touchTimer < 0x3c) {
-        *out = control->mUnk_1c->mUnk_00.mPos;
+        *out = control->mUnk_1c->mCamera.mPos;
         return 1;
     }
     *out = control->mUnk_9c;
@@ -150,10 +150,10 @@ BOOL GetTouchTargetPos(struct Unk0203b934_108 *control, Vec3 *out) {
 }
 
 void GetTouchPointFacingCamera(struct Unk0203b934_108 *control, void *out, void *planePoint) {
-    struct Unk021555f4 *camera;
+    struct FieldCamera *camera;
 
     camera = control->mUnk_1c;
-    ComputeLinePlanePoint(out, &camera->mUnk_00.mPos, &control->mUnk_9c, planePoint, &camera->mUnk_00.mForward);
+    ComputeLinePlanePoint(out, &camera->mCamera.mPos, &control->mUnk_9c, planePoint, &camera->mCamera.mForward);
 }
 
 void GetTouchPointAtHeight(struct Unk0203b934_108 *control, void *out, void *planePoint) {
@@ -162,11 +162,11 @@ void GetTouchPointAtHeight(struct Unk0203b934_108 *control, void *out, void *pla
     normal.x = 0;
     normal.y = 0x1000;
     normal.z = 0;
-    ComputeLinePlanePoint(out, &control->mUnk_1c->mUnk_00.mPos, &control->mUnk_9c, planePoint, &normal);
+    ComputeLinePlanePoint(out, &control->mUnk_1c->mCamera.mPos, &control->mUnk_9c, planePoint, &normal);
 }
 
 void GetTouchPointOnPlane(struct Unk0203b934_108 *control, void *out, void *planePoint, void *normal) {
-    ComputeLinePlanePoint(out, &control->mUnk_1c->mUnk_00.mPos, &control->mUnk_9c, planePoint, normal);
+    ComputeLinePlanePoint(out, &control->mUnk_1c->mCamera.mPos, &control->mUnk_9c, planePoint, normal);
 }
 
 BOOL IsTouchHeldNear(struct Unk0203b934_108 *control, void *point, s32 radiusSquared) {
@@ -176,7 +176,7 @@ BOOL IsTouchHeldNear(struct Unk0203b934_108 *control, void *point, s32 radiusSqu
     fieldControl = data_02159e94;
     if ((fieldControl->mUnk_82.mFlags & 1) != 0) {
         touchPos = fieldControl->mUnk_9c;
-        if (MeasureSquaredDistanceToLine(point, &control->mUnk_1c->mUnk_00.mPos, &touchPos) < radiusSquared) {
+        if (MeasureSquaredDistanceToLine(point, &control->mUnk_1c->mCamera.mPos, &touchPos) < radiusSquared) {
             return 1;
         }
     }
@@ -190,7 +190,7 @@ BOOL IsTouchPressedNear(struct Unk0203b934_108 *control, void *point, s32 radius
     fieldControl = data_02159e94;
     if ((fieldControl->mUnk_82.mFlags & 2) != 0) {
         touchPos = fieldControl->mUnk_9c;
-        if (MeasureSquaredDistanceToLine(point, &control->mUnk_1c->mUnk_00.mPos, &touchPos) < radiusSquared) {
+        if (MeasureSquaredDistanceToLine(point, &control->mUnk_1c->mCamera.mPos, &touchPos) < radiusSquared) {
             return 1;
         }
     }
@@ -285,19 +285,19 @@ void CreateFieldItems(struct Unk0203b934_108 *control) {
     v2 = GetItemSpawnType(control->mUnk_7c);
     switch (v2) {
         case 0:
-            control->mUnk_7a = func_020a6080(0, itemId, 2);
+            control->mUnk_7a = PlaceFieldItem(0, itemId, 2);
             break;
         case 1:
-            control->mUnk_7a = func_020a6080(0, itemId, 1);
+            control->mUnk_7a = PlaceFieldItem(0, itemId, 1);
             break;
         case 2:
             control->mUnk_7a = 0;
             for (v3 = 0; v3 < GetItemObjectCount(itemId); v3++) {
-                func_020a6080(0, itemId, 2);
+                PlaceFieldItem(0, itemId, 2);
             }
             break;
         case 3:
-            control->mUnk_7a = func_020a6080(0, itemId, 1);
+            control->mUnk_7a = PlaceFieldItem(0, itemId, 1);
             break;
     }
     control->mUnk_78 = 0;

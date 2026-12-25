@@ -108,7 +108,7 @@ s32 func_ov003_02185208(struct DogObject *a0, s32 a1, s32 a2) {
     Vec3 b12;
 
     v1 = (s16) a2;
-    b0 = data_02159e94->mUnk_1c->mUnk_00.mForward;
+    b0 = data_02159e94->mUnk_1c->mCamera.mForward;
     AddScaledVec3(-0x400, &b0, &a0->mTouchPoints[2] + v1, &b12);
     GetTouchPointFacingCamera(gDogFieldControl, &a0->mAimPoints[v1], &b12);
     v4 = GetDogScale(a0);

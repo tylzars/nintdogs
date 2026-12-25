@@ -137,7 +137,7 @@ void UpdateRecordPlayer(struct ItemObject *item) {
     }
     x = 0;
     y = 0;
-    item->mMotion.mPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+    item->mMotion.mPos = data_02159e94->mUnk_1c->mCamera.mPos;
     if (data_02159e94->mUnk_82.mFlags & 1) {
         x = (data_02159e94->mUnk_86 + 0x7f) << 12;
         y = (0x60 - data_02159e94->mUnk_88) << 12;

@@ -474,7 +474,7 @@ void *CreateFieldView3d(void *heap) {
     }
     SetLightingMode(GetFieldMapEntry(gField->mUnk_06)->mUnk_1a);
     InitView3dParams(&viewParams);
-    viewParams.mCameraCallback = (struct ObjectNode * (*) ()) func_020a5ee4;
+    viewParams.mCameraCallback = (struct ObjectNode * (*) ()) CreateFieldCamera;
     viewParams.mLightCount = 3;
     viewParams.mLightCallback = (struct ObjectNode * (*) ()) CreateTimeOfDayLight;
     viewHeap = CreateFrmHeapFromMaxFree(heap);
@@ -486,72 +486,72 @@ void *CreateFieldView3d(void *heap) {
     setupKind = setup->mUnk_00;
     switch (setupKind) {
         case 0xc000:
-            func_020a5de0(5);
+            SetFieldCameraMode(5);
             break;
         case 1:
-            func_020a5de0(7);
+            SetFieldCameraMode(7);
             break;
         case 0x8003:
-            func_020a5de0(8);
+            SetFieldCameraMode(8);
             break;
         case 0xc002:
             compeKind = setup->mUnk_04;
             switch (compeKind) {
                 case 1:
-                    func_020a5de0(6);
+                    SetFieldCameraMode(6);
                     break;
                 case 2:
-                    func_020a5de0(9);
+                    SetFieldCameraMode(9);
                     break;
                 case 3:
                     if (gField->mUnk_06 == 0x12) {
-                        func_020a5de0(0xd);
+                        SetFieldCameraMode(0xd);
                     } else {
-                        func_020a5de0(0xc);
+                        SetFieldCameraMode(0xc);
                     }
                     break;
             }
             break;
         case 2:
-            func_020a5de0(1);
+            SetFieldCameraMode(1);
             break;
         case 3:
             if (data_02159e74->mUnk_00 == 0) {
-                func_020a5de0(0xb);
+                SetFieldCameraMode(0xb);
             } else {
-                func_020a5de0(0xa);
+                SetFieldCameraMode(0xa);
             }
             break;
         case 4:
-            func_020a5de0(0xe);
+            SetFieldCameraMode(0xe);
             break;
         case 7:
         case 9:
-            func_020a5de0(0xf);
+            SetFieldCameraMode(0xf);
             break;
         case 0xc:
-            func_020a5de0(0x10);
+            SetFieldCameraMode(0x10);
             break;
         case 8:
-            func_020a5de0(0x11);
+            SetFieldCameraMode(0x11);
             break;
         case 0x10:
-            func_020a5de0(0x12);
+            SetFieldCameraMode(0x12);
             break;
         case 0x11:
-            func_020a5de0(3);
+            SetFieldCameraMode(3);
             break;
         case 0xe:
-            func_020a5de0(2);
+            SetFieldCameraMode(2);
             break;
         case 0xd:
-            func_020a5de0(1);
+            SetFieldCameraMode(1);
             break;
         case 0x8005:
-            func_020a5de0(4);
+            SetFieldCameraMode(4);
             break;
         default:
-            func_020a5de0(0);
+            SetFieldCameraMode(0);
             break;
     }
     gDayColors->mUnk_0c = func_020ca5ec(view, 0);
@@ -603,7 +603,7 @@ void ReleaseField(void) {
     }
     ReleaseEffectHeap();
     ResetMessageWindow();
-    func_020a5ec8();
+    ClearFieldCameraPointers();
     if (data_02159e74->mUnk_14 != 0) {
         func_ov006_02163408();
         func_ov006_021627a8();

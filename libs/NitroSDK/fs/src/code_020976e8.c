@@ -9,8 +9,8 @@
 #include "main/code_02097cdc.h"
 #include "sound_archive_open_and_lookup.h"
 
-const s8 data_0212bd0c[16] = {-1, -1, -1, -1, 2, 4, 6, 8, -1, -1, -1, -1, 2, 4, 6, 8};
-const s16 data_0212bd1c[90] = {
+const s8 gVoiceStepIndexDeltas[16] = {-1, -1, -1, -1, 2, 4, 6, 8, -1, -1, -1, -1, 2, 4, 6, 8};
+const s16 gVoiceStepSizes[90] = {
     7,      8,      9,      0xa,    0xb,    0xc,    0xd,    0xe,    0x10,   0x11,   0x13,   0x15,   0x17,
     0x19,   0x1c,   0x1f,   0x22,   0x25,   0x29,   0x2d,   0x32,   0x37,   0x3c,   0x42,   0x49,   0x50,
     0x58,   0x61,   0x6b,   0x76,   0x82,   0x8f,   0x9d,   0xad,   0xbe,   0xd1,   0xe6,   0xfd,   0x117,
@@ -19,313 +19,317 @@ const s16 data_0212bd1c[90] = {
     0xe4c,  0xfba,  0x114c, 0x1307, 0x14ee, 0x1706, 0x1954, 0x1bdc, 0x1ea5, 0x21b6, 0x2515, 0x28ca, 0x2cdf,
     0x315b, 0x364b, 0x3bb9, 0x41b2, 0x4844, 0x4f7e, 0x5771, 0x602f, 0x69ce, 0x7462, 0x7fff, 0};
 
-void func_02097cac(struct Unk02097cdcB *a0, struct VoiceClip *a1, s32 a2, s32 a3, u32 a4, u8 a5) {
-    func_02097cdc(a0, a1, a2, a3, a4, a5, 1);
+void SplitVoiceIntoKeys16Bit(struct VoiceSplitBuffer *work, struct VoiceClip *voice, s32 bankId, s32 instrument,
+                             u32 keyCount, u8 loop) {
+    SplitVoiceIntoKeys(work, voice, bankId, instrument, keyCount, loop, VOICE_WAVE_16BIT);
 }
 
-void func_02097c7c(void *a0, struct VoiceClip *a1, s32 a2, s32 a3, s32 a4, u8 a5) {
-    func_02097cdc(a0, a1, a2, a3, a4, a5, 0);
+void SplitVoiceIntoKeys8Bit(void *work, struct VoiceClip *voice, s32 bankId, s32 instrument, s32 keyCount, u8 loop) {
+    SplitVoiceIntoKeys(work, voice, bankId, instrument, keyCount, loop, VOICE_WAVE_8BIT);
 }
 
-void func_02097b58(s32 a0, struct WaveData *a1, u32 a2, u32 a3, s32 a4) {
-    u32 v1;
-    s8 *v2;
-    u32 v3;
-    s8 *v4;
-    s32 v5;
-    u32 v6;
-    u32 v12;
-    u32 v7;
-    struct Unk02097b58Z *v11;
-    struct Unk020978b8B *v9;
-    u8 *v14;
-    struct Unk020978b8B b0;
-    s16 b4[4];
+// Decodes part of a recording, starting from the saved state before it.
+void DecodeVoiceRange(s32 voice, struct WaveData *wave, u32 start, u32 end, s32 outOffset) {
+    u32 sampleCount;
+    s8 *codes;
+    u32 chunkSize;
+    s8 *samples;
+    s32 checkpoint;
+    u32 position;
+    u32 copyStart;
+    u32 stop;
+    struct VoiceSamplePair *out;
+    struct VoiceCodecState *state;
+    u8 *second;
+    struct VoiceCodecState stateCopy;
+    s16 pair[4];
 
-    v1 = data_0213d1ac;
-    v2 = (s8 *) a0 + 0xc;
-    v3 = v1 / 0x28;
-    v4 = a1->mSamples;
-    v5 = a2 / v3;
-    v6 = v5 * v3;
-    if (a2 >= a3) {
+    sampleCount = gVoiceSampleCount;
+    codes = (s8 *) voice + 0xc;
+    chunkSize = sampleCount / VOICE_CHECKPOINT_COUNT;
+    samples = wave->mSamples;
+    checkpoint = start / chunkSize;
+    position = checkpoint * chunkSize;
+    if (start >= end) {
         return;
     }
-    if (a2 >= v1) {
+    if (start >= sampleCount) {
         return;
     }
-    if (a3 > v1) {
+    if (end > sampleCount) {
         return;
     }
-    b0 = data_02154e50[v5];
-    v9 = &b0;
-    v2 += (v6 >> 1) + 4;
-    v11 = (struct Unk02097b58Z *) (v4 + a4);
-    v7 = a3 & ~1;
-    if (v6 >= v7) {
+    stateCopy = gVoiceCheckpoints[checkpoint];
+    state = &stateCopy;
+    codes += (position >> 1) + 4;
+    out = (struct VoiceSamplePair *) (samples + outOffset);
+    stop = end & ~1;
+    if (position >= stop) {
         return;
     }
-    v12 = a2 & ~1;
+    copyStart = start & ~1;
     do {
-        func_020977a0(v2, b4, 2, v9);
-        v2++;
-        if (v6 >= v12) {
-            v11->mUnk_00 = b4[0] >> 8;
-            v14 = &v11->mUnk_01;
-            v11++;
-            *v14 = b4[1] >> 8;
+        DecodeVoiceSamples(codes, pair, 2, state);
+        codes++;
+        if (position >= copyStart) {
+            out->mFirst = pair[0] >> 8;
+            second = &out->mSecond;
+            out++;
+            *second = pair[1] >> 8;
         }
-        v6 += 2;
-    } while (v6 < v7);
+        position += 2;
+    } while (position < stop);
 }
 
-s32 func_02097ac0(s32 a0, s32 a1, s32 a2, const struct WaveData *a3) {
-    NNSSndArcBankInfo *v1;
-    SNDBankData *v2;
-    SNDInstData b0;
+BOOL SetInstrumentWave(s32 bankId, s32 instrument, s32 key, const struct WaveData *wave) {
+    NNSSndArcBankInfo *info;
+    SNDBankData *bank;
+    SNDInstData inst;
 
-    v1 = ArcGetBankInfo(a0);
-    if (v1 == 0) {
-        return 0;
+    info = ArcGetBankInfo(bankId);
+    if (info == NULL) {
+        return FALSE;
     }
-    v2 = ArcGetFileAddress(v1->mFileId);
-    if (v2 == 0) {
-        return 0;
+    bank = ArcGetFileAddress(info->mFileId);
+    if (bank == NULL) {
+        return FALSE;
     }
-    func_020c629c(v2, a1, a2, &b0);
-    b0.mType = 4;
-    b0.mSimple.mWave.mSecond = (u32) a3 >> 0x10;
-    b0.mSimple.mKeyAndEnvelope.mUnk_00 = a2;
-    b0.mSimple.mWave.mFirst = (u32) a3;
-    func_020c608c(v2, a1, a2, &b0);
-    return 1;
+    func_020c629c(bank, instrument, key, &inst);
+    inst.mType = 4;
+    inst.mSimple.mWave.mSecond = (u32) wave >> 0x10;
+    inst.mSimple.mKeyAndEnvelope.mUnk_00 = key;
+    inst.mSimple.mWave.mFirst = (u32) wave;
+    func_020c608c(bank, instrument, key, &inst);
+    return TRUE;
 }
 
-void func_02097a2c(struct WaveData *a0, s32 a1, u8 a2, s32 a3, s32 a4, s32 a5) {
-    s32 v1;
-    u32 v2;
+void WriteWaveHeader(struct WaveData *wave, s32 format, u8 loop, s32 rate, s32 loopStart, s32 length) {
+    s32 loopWords;
+    u32 lengthWords;
 
-    v1 = a4;
-    v2 = a5;
-    switch (a1) {
+    loopWords = loopStart;
+    lengthWords = length;
+    switch (format) {
         default:
-            if (a1 == 2) {
-                v1 = (u16) (v1 >> 3);
-                v2 >>= 3;
+            if (format == VOICE_WAVE_4BIT) {
+                loopWords = (u16) (loopWords >> 3);
+                lengthWords >>= 3;
             }
             break;
-        case 0:
-            v1 = (u16) (v1 >> 2);
-            v2 >>= 2;
+        case VOICE_WAVE_8BIT:
+            loopWords = (u16) (loopWords >> 2);
+            lengthWords >>= 2;
             break;
-        case 1:
-            v1 = (u16) (v1 >> 1);
-            v2 >>= 1;
+        case VOICE_WAVE_16BIT:
+            loopWords = (u16) (loopWords >> 1);
+            lengthWords >>= 1;
             break;
     }
-    a0->mFormat = a1;
-    a0->mIsLoop = a2;
-    a0->mRate = a3;
-    a0->mTimerPeriod = 0xffb0ff / a3;
-    a0->mLoopStart = v1;
-    a0->mLoopLength = v2;
-    func_0208022c(a0, (v2 << 2) + 0xc);
+    wave->mFormat = format;
+    wave->mIsLoop = loop;
+    wave->mRate = rate;
+    wave->mTimerPeriod = 0xffb0ff / rate;
+    wave->mLoopStart = loopWords;
+    wave->mLoopLength = lengthWords;
+    func_0208022c(wave, (lengthWords << 2) + 0xc);
 }
 
-s32 func_020978b8(s16 *a0, s8 *a1, u32 a2, struct Unk020978b8B *a3) {
-    s32 v23;
-    s32 v21;
-    s32 v19;
-    s32 v15;
-    s32 v5;
-    s32 v2;
-    s32 v16;
-    s32 v18;
-    s32 v4;
-    s32 v3;
-    s32 v20;
-    s32 v1;
-    s32 v17;
+// Packs 16-bit samples into 4-bit codes, two to a byte.
+s32 EncodeVoiceSamples(s16 *samples, s8 *codes, u32 sampleCount, struct VoiceCodecState *state) {
+    s32 lowCode;
+    s32 quarterStep;
+    s32 signBit;
+    s32 sample;
+    s32 isHighNibble;
+    s32 byteCount;
+    s32 code;
+    s32 difference;
+    s32 step;
+    s32 prediction;
+    s32 delta;
+    s32 stepIndex;
+    s32 halfStep;
 
-    v1 = a3->mUnk_02;
-    v2 = a2 >> 1;
-    v3 = a3->mUnk_00;
-    v4 = data_0212bd1c[v1];
-    v5 = 0;
-    while (a2 != 0) {
-        v15 = *a0;
-        a0++;
-        v18 = v15 - v3;
-        if (v18 < 0) {
-            v19 = 8;
+    stepIndex = state->mStepIndex;
+    byteCount = sampleCount >> 1;
+    prediction = state->mPrediction;
+    step = gVoiceStepSizes[stepIndex];
+    isHighNibble = 0;
+    while (sampleCount != 0) {
+        sample = *samples;
+        samples++;
+        difference = sample - prediction;
+        if (difference < 0) {
+            signBit = 8;
         } else {
-            v19 = 0;
+            signBit = 0;
         }
-        v16 = 0;
-        v17 = v4 >> 1;
-        v20 = v4 >> 3;
-        if (v19 != 0) {
-            v18 = -v18;
+        code = 0;
+        halfStep = step >> 1;
+        delta = step >> 3;
+        if (signBit != 0) {
+            difference = -difference;
         }
-        if (v18 >= v4) {
-            v16 = 4;
-            v18 -= v4;
-            v20 += v4;
+        if (difference >= step) {
+            code = 4;
+            difference -= step;
+            delta += step;
         }
-        if (v18 >= v17) {
-            v18 -= v17;
-            v20 += v17;
-            v16 |= 2;
+        if (difference >= halfStep) {
+            difference -= halfStep;
+            delta += halfStep;
+            code |= 2;
         }
-        v21 = v4 >> 2;
-        if (v18 >= v21) {
-            v20 += v21;
-            v16 |= 1;
+        quarterStep = step >> 2;
+        if (difference >= quarterStep) {
+            delta += quarterStep;
+            code |= 1;
         }
-        if (v19 != 0) {
-            v3 -= v20;
+        if (signBit != 0) {
+            prediction -= delta;
         } else {
-            v3 += v20;
+            prediction += delta;
         }
-        if (v3 > 0x7fff) {
-            v3 = 0x7fff;
-        } else if (v3 < -0x8000) {
-            v3 = -0x8000;
+        if (prediction > 0x7fff) {
+            prediction = 0x7fff;
+        } else if (prediction < -0x8000) {
+            prediction = -0x8000;
         }
-        v16 |= v19;
-        v1 += data_0212bd0c[v16];
-        if (v1 < 0) {
-            v1 = 0;
+        code |= signBit;
+        stepIndex += gVoiceStepIndexDeltas[code];
+        if (stepIndex < 0) {
+            stepIndex = 0;
         }
-        if (v1 > 0x58) {
-            v1 = 0x58;
+        if (stepIndex > VOICE_STEP_INDEX_MAX) {
+            stepIndex = VOICE_STEP_INDEX_MAX;
         }
-        v4 = data_0212bd1c[v1];
-        if (v5 == 0) {
-            v23 = v16 & 0xf;
+        step = gVoiceStepSizes[stepIndex];
+        if (isHighNibble == 0) {
+            lowCode = code & 0xf;
         } else {
-            *a1++ = (v16 << 4) & 0xf0 | v23;
+            *codes++ = (code << 4) & 0xf0 | lowCode;
         }
-        v5 = v5 == 0 ? 1 : 0;
-        a2--;
+        isHighNibble = isHighNibble == 0 ? 1 : 0;
+        sampleCount--;
     }
-    if (v5 != 0) {
-        *a1 = v23;
+    if (isHighNibble != 0) {
+        *codes = lowCode;
     }
-    a3->mUnk_00 = v3;
-    a3->mUnk_02 = v1;
-    return v2;
+    state->mPrediction = prediction;
+    state->mStepIndex = stepIndex;
+    return byteCount;
 }
 
-s32 func_020977a0(s8 *a0, s16 *a1, s32 a2, struct Unk020978b8B *a3) {
-    s32 v5;
-    s32 v2;
-    s32 v13;
-    s32 v11;
-    s32 v4;
-    s32 v3;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v12;
-    s32 v14;
-    s32 v1;
-    s32 v10;
-    s32 v15;
-    s32 v16;
+s32 DecodeVoiceSamples(s8 *codes, s16 *samples, s32 sampleCount, struct VoiceCodecState *state) {
+    s32 isHighNibble;
+    s32 byteCount;
+    s32 signBit;
+    s32 code;
+    s32 step;
+    s32 prediction;
+    s32 minSample;
+    s32 unusedFirst;
+    s32 unusedSecond;
+    s32 maxStepIndex;
+    s32 indexDelta;
+    s32 delta;
+    s32 stepIndex;
+    s32 byte;
+    s32 halfBit;
+    s32 savedHalfBit;
 
-    v1 = a3->mUnk_02;
-    v2 = a2 << 1;
-    v3 = a3->mUnk_00;
-    v4 = data_0212bd1c[v1];
-    v5 = 0;
-    v6 = -0x8000;
-    v7 = 0;
-    v8 = 0;
-    v9 = 0x58;
-    for (; a2 != 0; a1++) {
-        if (v5 == 0) {
-            v10 = *a0;
-            a0++;
-            v11 = v10 & 0xf;
+    stepIndex = state->mStepIndex;
+    byteCount = sampleCount << 1;
+    prediction = state->mPrediction;
+    step = gVoiceStepSizes[stepIndex];
+    isHighNibble = 0;
+    minSample = -0x8000;
+    unusedFirst = 0;
+    unusedSecond = 0;
+    maxStepIndex = VOICE_STEP_INDEX_MAX;
+    for (; sampleCount != 0; samples++) {
+        if (isHighNibble == 0) {
+            byte = *codes;
+            codes++;
+            code = byte & 0xf;
         } else {
-            v11 = (v10 >> 4) & 0xf;
+            code = (byte >> 4) & 0xf;
         }
-        v12 = data_0212bd0c[v11];
-        if (v5 == 0) {
-            v5 = 1;
+        indexDelta = gVoiceStepIndexDeltas[code];
+        if (isHighNibble == 0) {
+            isHighNibble = 1;
         } else {
-            v5 = 0;
+            isHighNibble = 0;
         }
-        v13 = v11 & 8;
-        v1 += v12;
-        if (v1 < 0) {
-            v1 = 0;
+        signBit = code & 8;
+        stepIndex += indexDelta;
+        if (stepIndex < 0) {
+            stepIndex = 0;
         }
-        if (v1 > 0x58) {
-            v1 = 0x58;
+        if (stepIndex > VOICE_STEP_INDEX_MAX) {
+            stepIndex = VOICE_STEP_INDEX_MAX;
         }
-        v14 = v4 >> 3;
-        if ((v11 & 4) != 0) {
-            v14 += v4;
+        delta = step >> 3;
+        if ((code & 4) != 0) {
+            delta += step;
         }
-        v15 = v11 & 2;
-        if (v15 != 0) {
-            v14 += v4 >> 1;
+        halfBit = code & 2;
+        if (halfBit != 0) {
+            delta += step >> 1;
         }
-        if ((v11 & 1) != 0) {
-            v14 += v4 >> 2;
+        if ((code & 1) != 0) {
+            delta += step >> 2;
         }
-        if (v13 != 0) {
-            v3 -= v14;
+        if (signBit != 0) {
+            prediction -= delta;
         } else {
-            v3 += v14;
+            prediction += delta;
         }
-        v16 = v15;
-        if (v3 > 0x7fff) {
-            v3 = 0x7fff;
-        } else if (v3 < -0x8000) {
-            v3 = -0x8000;
+        savedHalfBit = halfBit;
+        if (prediction > 0x7fff) {
+            prediction = 0x7fff;
+        } else if (prediction < -0x8000) {
+            prediction = -0x8000;
         }
-        v4 = data_0212bd1c[v1];
-        a2--;
-        *a1 = v3;
+        step = gVoiceStepSizes[stepIndex];
+        sampleCount--;
+        *samples = prediction;
     }
-    a3->mUnk_00 = v3;
-    a3->mUnk_02 = v1;
-    return v2;
+    state->mPrediction = prediction;
+    state->mStepIndex = stepIndex;
+    return byteCount;
 }
 
-void func_020976e8(struct Unk020978b8B *a0, s16 a1) {
-    s32 v1;
-    s32 v4;
-    s32 v3;
-    s32 v8;
-    s8 b4[2];
-    s16 b6[2];
-    s16 b10[2];
-    struct Unk020978b8B b14;
+// Picks the step index that codes the first sample with the least error.
+void InitVoiceCodecState(struct VoiceCodecState *state, s16 sample) {
+    s32 bestIndex;
+    s32 bestError;
+    s32 index;
+    s32 error;
+    s8 codes[2];
+    s16 input[2];
+    s16 output[2];
+    struct VoiceCodecState trial;
 
-    v1 = 0;
-    b6[0] = a1;
-    b6[1] = 1;
-    v4 = 0x10000;
-    for (v3 = 0; v3 < 0x59; v3 = (s8) (v3 + 1)) {
-        b14.mUnk_02 = v3;
-        b14.mUnk_00 = a1;
-        func_020978b8(b6, b4, 2, &b14);
-        b14.mUnk_02 = v3;
-        func_020977a0(b4, b10, 2, &b14);
-        v8 = b10[0] - a1;
-        if (v8 < 0) {
-            v8 = -v8;
+    bestIndex = 0;
+    input[0] = sample;
+    input[1] = 1;
+    bestError = 0x10000;
+    for (index = 0; index < VOICE_STEP_COUNT; index = (s8) (index + 1)) {
+        trial.mStepIndex = index;
+        trial.mPrediction = sample;
+        EncodeVoiceSamples(input, codes, 2, &trial);
+        trial.mStepIndex = index;
+        DecodeVoiceSamples(codes, output, 2, &trial);
+        error = output[0] - sample;
+        if (error < 0) {
+            error = -error;
         }
-        if (v8 < v4) {
-            v4 = v8;
-            v1 = v3;
+        if (error < bestError) {
+            bestError = error;
+            bestIndex = index;
         }
     }
-    a0->mUnk_00 = 0;
-    a0->mUnk_02 = v1;
+    state->mPrediction = 0;
+    state->mStepIndex = bestIndex;
 }

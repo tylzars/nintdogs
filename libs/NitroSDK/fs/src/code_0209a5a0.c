@@ -17,305 +17,310 @@
 #include "main/code_020ff908.h"
 #include "main/data_021479ec.h"
 
-void func_0209b15c(void) {}
+void NopSetupKennelTopSceneLeave(void) {}
 
-void func_0209b114(void) {
-    struct Console *v1;
+void UpdateKennelTopSceneLeave(void) {
+    struct Console *console;
 
-    v1 = gConsole;
-    if (v1->mNextScene == 0x17) {
-        if (v1->mFadeLevel == 0) {
-            v1->mLeaveDone = 1;
+    console = gConsole;
+    if (console->mNextScene == 0x17) {
+        if (console->mFadeLevel == 0) {
+            console->mLeaveDone = TRUE;
         }
     } else {
-        v1->mLeaveDone = 1;
+        console->mLeaveDone = TRUE;
     }
 }
 
-s32 func_0209b034(struct ItemEntry *a0, s32 a1) {
-    struct OwnedItem *v5;
-    s32 v4;
-    s32 v3;
-    s32 v2;
-    s32 v1;
+s32 GetShopPrice(struct ItemEntry *item, s32 shopKind) {
+    struct OwnedItem *slot;
+    s32 i;
+    BOOL hasSeveral;
+    s32 scaled;
+    s32 price;
 
-    switch (a1) {
+    switch (shopKind) {
         case 2:
-            v1 = a0->mSellPrice;
+            price = item->mSellPrice;
             break;
         case 1:
-            v2 = a0->mPrice * a0->mPriceRate;
-            v1 = v2 / 0x64;
+            scaled = item->mPrice * item->mPriceRate;
+            price = scaled / 0x64;
             break;
         case 3:
-            v3 = 0;
-            for (v4 = 0; v4 < 0xc8; v4++) {
-                v5 = GetItemSlot((s16) v4);
-                if (a0->mKind == v5->mKind && a0->mId == v5->mId && v5->mCount > 1) {
-                    v3 = 1;
+            hasSeveral = FALSE;
+            for (i = 0; i < 0xc8; i++) {
+                slot = GetItemSlot((s16) i);
+                if (item->mKind == slot->mKind && item->mId == slot->mId && slot->mCount > 1) {
+                    hasSeveral = TRUE;
                     break;
                 }
             }
-            v1 = v3 != 0 ? 0 : a0->mPrice;
+            price = hasSeveral != 0 ? 0 : item->mPrice;
             break;
         default:
-            v1 = a0->mPrice;
+            price = item->mPrice;
             break;
     }
-    return v1 / 0xa * 0xa;
+    return price / 0xa * 0xa;
 }
 
-static inline s32 func_0209afe4_inline(s32 a0, s32 a1) {
-    s32 v3;
-    s32 v1;
-    s32 v2;
+static inline s32 CountDigits_inline(s32 value, s32 maxDigits) {
+    s32 i;
+    s32 power;
+    s32 digits;
 
-    v1 = 1;
-    v2 = 0;
-    if (a0 == 0) {
-        v2 = 1;
+    power = 1;
+    digits = 0;
+    if (value == 0) {
+        digits = 1;
     } else {
-        for (v3 = 0; v3 < a1; v3++) {
-            if (a0 >= v1) {
-                v2++;
+        for (i = 0; i < maxDigits; i++) {
+            if (value >= power) {
+                digits++;
             }
-            v1 *= 0xa;
+            power *= 0xa;
         }
     }
-    return v2;
+    return digits;
 }
 
-s32 func_0209afe4(s32 a0, s32 a1) {
-    return func_0209afe4_inline(a0, a1);
+s32 CountDigits(s32 value, s32 maxDigits) {
+    return CountDigits_inline(value, maxDigits);
 }
 
-static inline void func_0209ac14_inline2(u16 *a0, s32 a1) {
-    volatile u16 b0;
+static inline void ClearText_inline(u16 *text, s32 size) {
+    volatile u16 zero;
 
-    b0 = 0;
-    MIi_CpuClear16(b0, a0, a1);
+    zero = 0;
+    MIi_CpuClear16(zero, text, size);
 }
 
-void func_0209ac14(u16 *a0, s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void FormatDollarPrice(u16 *text, s32 length, s32 cents) {
+    s32 digits;
+    s32 divisor;
+    s32 pos;
+    s32 j;
 
-    v2 = 1;
-    func_0209ac14_inline2(a0, a1 << 1);
-    a0[0] = 0x24;
-    if (a2 < 0x64) {
-        a0[1] = 0x30;
-        a0[2] = 0x2e;
-        a0[3] = a2 / 0xa % 0xa + 0x30;
-        a0[4] = a2 % 0xa + 0x30;
-    } else if (a2 < 0x186a0) {
-        v1 = func_0209afe4_inline(a2, a1 - 1);
-        for (v3 = 1; v3 < v1; v3++) {
-            v2 *= 0xa;
+    divisor = 1;
+    ClearText_inline(text, length << 1);
+    text[0] = 0x24;
+    if (cents < 0x64) {
+        text[1] = 0x30;
+        text[2] = 0x2e;
+        text[3] = cents / 0xa % 0xa + 0x30;
+        text[4] = cents % 0xa + 0x30;
+    } else if (cents < 0x186a0) {
+        digits = CountDigits_inline(cents, length - 1);
+        for (pos = 1; pos < digits; pos++) {
+            divisor *= 0xa;
         }
-        for (v3 = 1; v3 <= v1 - 2; v3++) {
-            a0[v3] = a2 / v2 % 0xa + 0x30;
-            v2 /= 0xa;
+        for (pos = 1; pos <= digits - 2; pos++) {
+            text[pos] = cents / divisor % 0xa + 0x30;
+            divisor /= 0xa;
         }
-        a0[v3] = 0x2e;
-        a0[v3 + 1] = a2 / 0xa % 0xa + 0x30;
-        a0[v3 + 2] = a2 % 0xa + 0x30;
+        text[pos] = 0x2e;
+        text[pos + 1] = cents / 0xa % 0xa + 0x30;
+        text[pos + 2] = cents % 0xa + 0x30;
     } else {
-        v1 = func_0209afe4_inline(a2, a1 - 1);
-        for (v3 = 1; v3 < v1; v3++) {
-            v2 *= 0xa;
+        digits = CountDigits_inline(cents, length - 1);
+        for (pos = 1; pos < digits; pos++) {
+            divisor *= 0xa;
         }
-        for (v3 = 1; v3 <= v1 - 5; v3++) {
-            a0[v3] = a2 / v2 % 0xa + 0x30;
-            v2 /= 0xa;
+        for (pos = 1; pos <= digits - 5; pos++) {
+            text[pos] = cents / divisor % 0xa + 0x30;
+            divisor /= 0xa;
         }
-        a0[v3] = 0x2c;
-        for (v4 = 1; v4 <= 3; v4++) {
-            a0[v3 + v4] = a2 / v2 % 0xa + 0x30;
-            v2 /= 0xa;
+        text[pos] = 0x2c;
+        for (j = 1; j <= 3; j++) {
+            text[pos + j] = cents / divisor % 0xa + 0x30;
+            divisor /= 0xa;
         }
-        v3 += v4;
-        a0[v3] = 0x2e;
-        a0[v3 + 1] = a2 / 0xa % 0xa + 0x30;
-        a0[v3 + 2] = a2 % 0xa + 0x30;
+        pos += j;
+        text[pos] = 0x2e;
+        text[pos + 1] = cents / 0xa % 0xa + 0x30;
+        text[pos + 2] = cents % 0xa + 0x30;
     }
 }
 
-s32 func_0209ab74(struct ItemEntry *a0, s32 a1, s32 a2) {
-    struct ItemEntry *v1;
-    struct ItemEntry *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+s32 CollectShopItems(struct ItemEntry *out, s32 outSize, s32 shopBits) {
+    struct ItemEntry *item;
+    struct ItemEntry *dest;
+    s32 count;
+    s32 bits;
+    BOOL isListed;
 
-    v1 = gItemTable;
-    v2 = a0;
-    v3 = 0;
-    while (v1->mCategory != -1) {
-        v4 = v1->mShopBits;
-        v5 = 0;
-        if ((v4 & a2) != 0) {
-            if ((v4 & 0x38) != 0) {
-                if (v1->mPriceRate != 0) {
-                    v5 = 1;
+    item = gItemTable;
+    dest = out;
+    count = 0;
+    while (item->mCategory != -1) {
+        bits = item->mShopBits;
+        isListed = FALSE;
+        if ((bits & shopBits) != 0) {
+            if ((bits & 0x38) != 0) {
+                if (item->mPriceRate != 0) {
+                    isListed = TRUE;
                 }
             } else {
-                v5 = 1;
+                isListed = TRUE;
             }
         }
-        if (v5 != 0) {
-            *v2 = *v1;
-            v2++;
-            v3++;
+        if (isListed != 0) {
+            *dest = *item;
+            dest++;
+            count++;
         }
-        v1++;
+        item++;
     }
-    return v3;
+    return count;
 }
 
-static inline struct DogSaveData *func_0209a9fc_inline(s32 a0) {
-    struct DogSaveData *v1;
-    s16 v2;
-    s16 v3;
+static inline struct DogSaveData *GetNthHomeDog_inline(s32 rank) {
+    struct DogSaveData *dog;
+    s16 count;
+    s16 slot;
 
-    v1 = 0;
-    v3 = -1;
-    v2 = 0;
+    dog = NULL;
+    slot = -1;
+    count = 0;
     do {
-        for (v3++; v3 < 3 && GetDog(v3)->mBreed == 0xffff; v3++) {
+        for (slot++; slot < 3 && GetDog(slot)->mBreed == 0xffff; slot++) {
         }
-    } while (v2++ < a0);
-    if (v3 >= 3) {
-        v3 = -1;
+    } while (count++ < rank);
+    if (slot >= 3) {
+        slot = -1;
     }
-    if (v3 >= 0) {
-        v1 = GetDog(v3);
+    if (slot >= 0) {
+        dog = GetDog(slot);
     }
-    return v1;
+    return dog;
 }
 
-s32 func_0209a9fc(struct ItemEntry *a0, s32 a1, s32 a2) {
-    s32 v7;
-    s32 v6;
-    struct ItemEntry *v1;
-    struct ItemEntry *v2;
-    s32 v4;
-    s32 v11;
+// Items of a category held in more copies than the dogs wear, except shop bits 0x80; counts stay as held.
+s32 CollectUnwornItemsHeldCount(struct ItemEntry *out, s32 outSize, s32 category) {
+    s32 dogIndex;
+    s32 wornCount;
+    struct ItemEntry *item;
+    struct ItemEntry *dest;
+    s32 count;
+    s32 held;
 
-    v1 = gItemTable;
-    v2 = a0;
-    v4 = 0;
+    item = gItemTable;
+    dest = out;
+    count = 0;
     RefreshItemCounts();
-    while (v1->mCategory != -1) {
-        v6 = 0;
-        if (a2 == 4) {
-            for (v7 = 0; v7 < CountDogs(); v7++) {
-                if (v1->mId == func_0209a9fc_inline(v7)->mWornItemId) {
-                    v6++;
+    while (item->mCategory != -1) {
+        wornCount = 0;
+        if (category == 4) {
+            for (dogIndex = 0; dogIndex < CountDogs(); dogIndex++) {
+                if (item->mId == GetNthHomeDog_inline(dogIndex)->mWornItemId) {
+                    wornCount++;
                 }
             }
         }
-        if (v1->mCategory == a2 && (v11 = v1->mCount) > v6 && v1->mShopBits != 0x80) {
-            *v2 = *v1;
-            v2++;
-            v4++;
+        if (item->mCategory == category && (held = item->mCount) > wornCount && item->mShopBits != 0x80) {
+            *dest = *item;
+            dest++;
+            count++;
         }
-        v1++;
+        item++;
     }
-    return v4;
+    return count;
 }
 
-s32 func_0209a868(struct ItemEntry *a0, s32 a1, s32 a2) {
-    s32 v7;
-    s32 v6;
-    struct ItemEntry *v1;
-    struct ItemEntry *v2;
-    s32 v4;
-    s32 v11;
+s32 CollectUnwornItems(struct ItemEntry *out, s32 outSize, s32 category) {
+    s32 dogIndex;
+    s32 wornCount;
+    struct ItemEntry *item;
+    struct ItemEntry *dest;
+    s32 count;
+    s32 held;
 
-    v1 = gItemTable;
-    v2 = a0;
-    v4 = 0;
+    item = gItemTable;
+    dest = out;
+    count = 0;
     RefreshItemCounts();
-    while (v1->mCategory != -1) {
-        v6 = 0;
-        if (a2 == 4) {
-            for (v7 = 0; v7 < CountDogs(); v7++) {
-                if (v1->mId == func_0209a9fc_inline(v7)->mWornItemId) {
-                    v6++;
+    while (item->mCategory != -1) {
+        wornCount = 0;
+        if (category == 4) {
+            for (dogIndex = 0; dogIndex < CountDogs(); dogIndex++) {
+                if (item->mId == GetNthHomeDog_inline(dogIndex)->mWornItemId) {
+                    wornCount++;
                 }
             }
         }
-        if (v1->mCategory == a2 && (v11 = v1->mCount) > v6 && v1->mShopBits != 0x80) {
-            *v2 = *v1;
-            if (v1->mCategory == 4) {
-                v2->mCount -= v6;
+        if (item->mCategory == category && (held = item->mCount) > wornCount && item->mShopBits != 0x80) {
+            *dest = *item;
+            if (item->mCategory == 4) {
+                dest->mCount -= wornCount;
             }
-            v2++;
-            v4++;
+            dest++;
+            count++;
         }
-        v1++;
+        item++;
     }
-    return v4;
+    return count;
 }
 
-s32 func_0209a64c(struct ItemEntry *a0, s32 a1, s32 a2) {
-    s32 v7;
-    s32 v6;
-    struct ItemEntry *v1;
-    struct ItemEntry *v2;
-    s32 v4;
-    s32 v11;
-    s32 v12;
-    s32 v13;
+// Like CollectUnwornItems, but keeps held counts and skips listed ids instead of items with shop bits 0x80.
+s32 CollectFilteredItems(struct ItemEntry *out, s32 outSize, s32 category) {
+    s32 dogIndex;
+    s32 wornCount;
+    struct ItemEntry *item;
+    struct ItemEntry *dest;
+    s32 count;
+    s32 held;
+    s32 categoryOneId;
+    s32 categoryFiveId;
 
-    v1 = gItemTable;
-    v2 = a0;
-    v4 = 0;
+    item = gItemTable;
+    dest = out;
+    count = 0;
     RefreshItemCounts();
-    while (v1->mCategory != -1) {
-        v6 = 0;
-        if (a2 == 4) {
-            for (v7 = 0; v7 < CountDogs(); v7++) {
-                if (v1->mId == func_0209a9fc_inline(v7)->mWornItemId) {
-                    v6++;
+    while (item->mCategory != -1) {
+        wornCount = 0;
+        if (category == 4) {
+            for (dogIndex = 0; dogIndex < CountDogs(); dogIndex++) {
+                if (item->mId == GetNthHomeDog_inline(dogIndex)->mWornItemId) {
+                    wornCount++;
                 }
             }
         }
-        if (v1->mCategory == a2 && (v11 = v1->mCount) > v6 &&
-            (a2 != 1 || ((v12 = v1->mId) != 0x3e && v12 != 0x3f && v12 != 0x3c && v12 != 0x3d && v12 != 0x65 &&
-                         v12 != 0x66 && v12 != 0x67 && v12 != 0x68 && v12 != 0x69 && v12 != 0x6a)) &&
-            (a2 != 5 || ((v13 = v1->mId) != 0 && v13 != 1 && v13 != 2 && v13 != 3 && v13 != 4 && v13 != 5 && v13 != 6 &&
-                         v13 != 7))) {
-            *v2 = *v1;
-            v2++;
-            v4++;
+        if (item->mCategory == category && (held = item->mCount) > wornCount &&
+            (category != 1 ||
+             ((categoryOneId = item->mId) != 0x3e && categoryOneId != 0x3f && categoryOneId != 0x3c &&
+              categoryOneId != 0x3d && categoryOneId != 0x65 && categoryOneId != 0x66 && categoryOneId != 0x67 &&
+              categoryOneId != 0x68 && categoryOneId != 0x69 && categoryOneId != 0x6a)) &&
+            (category != 5 ||
+             ((categoryFiveId = item->mId) != 0 && categoryFiveId != 1 && categoryFiveId != 2 && categoryFiveId != 3 &&
+              categoryFiveId != 4 && categoryFiveId != 5 && categoryFiveId != 6 && categoryFiveId != 7))) {
+            *dest = *item;
+            dest++;
+            count++;
         }
-        v1++;
+        item++;
     }
-    return v4;
+    return count;
 }
 
-s32 func_0209a5a0(struct ItemEntry *a0, s32 a1, s32 a2) {
-    struct ItemEntry *v1;
-    s32 v2;
-    struct ItemEntry *v3;
-    s32 v4;
+s32 CollectOwnedItemsOfKind(struct ItemEntry *out, s32 outSize, s32 kind) {
+    struct ItemEntry *dest;
+    s32 count;
+    struct ItemEntry *item;
+    s32 interiorId;
 
-    v1 = a0;
-    v2 = 0;
-    v4 = GetInteriorId();
-    v3 = gItemTable;
+    dest = out;
+    count = 0;
+    interiorId = GetInteriorId();
+    item = gItemTable;
     RefreshItemCounts();
-    while (v3->mCategory != -1) {
-        if (v3->mKind == a2 && v3->mCount != 0 && ((v3->mShopBits & 0x100) == 0 || v4 != v3->mId)) {
-            *v1 = *v3;
-            v1++;
-            v2++;
+    while (item->mCategory != -1) {
+        if (item->mKind == kind && item->mCount != 0 && ((item->mShopBits & 0x100) == 0 || interiorId != item->mId)) {
+            *dest = *item;
+            dest++;
+            count++;
         }
-        v3++;
+        item++;
     }
-    return v2;
+    return count;
 }

@@ -37,7 +37,7 @@ static inline void RequestAllDogsCameraEvent_inline(void) {
     void *dog;
     Vec3 cameraPos;
 
-    cameraPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+    cameraPos = data_02159e94->mUnk_1c->mCamera.mPos;
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
         dog = GetDogObject(dogIndex);
         if (dog != NULL) {

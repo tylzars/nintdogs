@@ -145,17 +145,17 @@ void InitShopScene(struct ShopScene *scene) {
     params = &scene->mShopParams;
     fileNames = &gShopListFileNames[scene->mShopParams.mShopKind];
     if (params->mPriceRollRequested != 0) {
-        func_0209a3ac(v1);
+        RollShopPriceRates(v1);
         params->mPriceRollRequested = FALSE;
     }
     shopKind = params->mShopKind;
     itemMask = 0;
     if (shopKind == 2) {
-        scene->mItemCount = func_0209a9fc(scene->mItems, 0x46, params->mItemGroup);
+        scene->mItemCount = CollectUnwornItemsHeldCount(scene->mItems, 0x46, params->mItemGroup);
     } else if (shopKind == 4) {
-        scene->mItemCount = func_0209a5a0(scene->mItems, 0x46, 4);
+        scene->mItemCount = CollectOwnedItemsOfKind(scene->mItems, 0x46, 4);
     } else if (shopKind == 3) {
-        scene->mItemCount = func_0209a5a0(scene->mItems, 0x46, 3);
+        scene->mItemCount = CollectOwnedItemsOfKind(scene->mItems, 0x46, 3);
     } else {
         switch (shopKind) {
             case 0:
@@ -165,7 +165,7 @@ void InitShopScene(struct ShopScene *scene) {
                 itemMask = v1 >= 0x2710 ? 0x3f : v1 >= 0x12c ? 0x1b : 1;
                 break;
         }
-        scene->mItemCount = func_0209ab74(scene->mItems, 0x46, itemMask);
+        scene->mItemCount = CollectShopItems(scene->mItems, 0x46, itemMask);
     }
     archiveKind = params->mShopKind;
     switch (archiveKind) {
@@ -708,7 +708,7 @@ BOOL CanShopTradeOrRefuse(struct ShopDetailScene *scene) {
 
     params = &scene->mShopParams;
     canTrade = 0;
-    price = func_0209b034(FindItem(params->mItemKind, params->mItemId), scene->mShopParams.mShopKind);
+    price = GetShopPrice(FindItem(params->mItemKind, params->mItemId), scene->mShopParams.mShopKind);
     if (scene->mQuantity != 0) {
         shopKind = params->mShopKind;
         switch (shopKind) {
@@ -755,7 +755,7 @@ void OpenShopLimitMessage(struct ShopDetailScene *scene) {
     s32 quantity;
 
     params = &scene->mShopParams;
-    price = func_0209b034(FindItem(params->mItemKind, params->mItemId), scene->mShopParams.mShopKind);
+    price = GetShopPrice(FindItem(params->mItemKind, params->mItemId), scene->mShopParams.mShopKind);
     messageId = 0;
     messageArg = 0;
     if (scene->mShopParams.mShopKind == 2) {
@@ -838,7 +838,7 @@ void InitShopDetailQuantity(struct ShopDetailScene *scene, Unk02085d14 *nceData,
                 while (dogNumber < CountDogs()) {
                     currentDog = dogNumber;
                     dogNumber++;
-                    if (entry->mId == func_0209a238(currentDog)->mWornItemId) {
+                    if (entry->mId == GetNthHomeDog(currentDog)->mWornItemId) {
                         scene->mOwnedCount--;
                     }
                 }
@@ -866,7 +866,7 @@ void InitShopDetailQuantity(struct ShopDetailScene *scene, Unk02085d14 *nceData,
     }
     scene->mQuantity = 0;
     priceParams = &scene->mShopParams;
-    price = func_0209b034(FindItem(priceParams->mItemKind, priceParams->mItemId), scene->mShopParams.mShopKind);
+    price = GetShopPrice(FindItem(priceParams->mItemKind, priceParams->mItemId), scene->mShopParams.mShopKind);
     if (scene->mShopParams.mShopKind == 2) {
         quantity = scene->mQuantity;
         canAdd = 0;
@@ -899,7 +899,7 @@ void InitShopDetailQuantity(struct ShopDetailScene *scene, Unk02085d14 *nceData,
     SetCellVisible(2, 6, 0);
     SetCellVisible(2, 7, 0);
     shownParams = &scene->mShopParams;
-    shownPrice = func_0209b034(FindItem(shownParams->mItemKind, shownParams->mItemId), scene->mShopParams.mShopKind);
+    shownPrice = GetShopPrice(FindItem(shownParams->mItemKind, shownParams->mItemId), scene->mShopParams.mShopKind);
     if (scene->mShopParams.mShopKind == 2) {
         sellQuantity = scene->mQuantity;
         canAddMore = 0;

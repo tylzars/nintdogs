@@ -7,11 +7,11 @@
 #include "code_020b970c.h"
 #include "code_020ba0b0.h"
 
-struct Unk021555f4;
-s32 func_020a6080(s32 a0, s32 a1, s32 a2);
-void func_020a5fdc(void);
-struct Unk021555f4 *func_020a5fcc(void);
-struct Unk021555f4 *func_020a5ee4(NNSFndHeapHandle a0);
+struct FieldCamera;
+s32 PlaceFieldItem(s32 a0, s32 kind, s32 state);
+void PrintItemDebug(void);
+struct FieldCamera *GetFieldCamera(void);
+struct FieldCamera *CreateFieldCamera(NNSFndHeapHandle heap);
 
 #include "code_020a54c0.h"
 #include "main/code_020208f4.h"
@@ -20,8 +20,8 @@ static inline void RequestDogCameraView2_inline(struct DogObject *dog) {
     struct Unk020b89fc *view;
 
     if (IsSelectedOrFocusDog(dog) != 0) {
-        view = &func_020a5fcc()->mUnk_88;
+        view = &GetFieldCamera()->mDogCamera;
         view->mUnk_6c = 0;
-        func_020a5a1c(2, dog->mDogIndex);
+        RequestCameraView(2, dog->mDogIndex);
     }
 }

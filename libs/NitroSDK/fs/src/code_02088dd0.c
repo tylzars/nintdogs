@@ -401,7 +401,7 @@ void StartVoiceRecording(s32 position) {
 
     voice = gVoice;
     voice->mIsRecorded = 1;
-    func_020992dc(gVoiceWave, voice, position, data_02154350.mUnk_32 + 0x100);
+    StartVoiceClipRecording(gVoiceWave, voice, position, data_02154350.mUnk_32 + 0x100);
     StartVoiceRecordSound(position);
     gSoundWork.mIsVoiceRecorded = 1;
     gSoundWork.mIsRecordingVoice = 1;
@@ -426,7 +426,7 @@ struct VoiceClip *GetActiveVoice(void) {
 }
 
 void StopVoiceRecording(void) {
-    func_02099120();
+    StopVoiceClipRecording();
     StopRecordSoundNow();
     gSoundWork.mIsRecordingVoice = 0;
 }
@@ -440,7 +440,7 @@ void EraseVoice(void) {
     gSoundWork.mIsVoiceRecorded = 0;
     gSoundWork.mIsRecordingVoice = 0;
     gSoundWork.mIsVoiceErased = 1;
-    func_02099630();
+    ResetVoiceDecode();
 }
 
 struct VoiceClip *gPartnerVoice;
@@ -458,7 +458,7 @@ BOOL PlayFriendInfoVoice(void) {
     if (voice->mIsRecorded == 0) {
         return FALSE;
     }
-    func_02098bac(voice, 0x39, 1);
+    SetVoiceInstrument(voice, 0x39, 1);
     PlayCommonSound(0x7d);
     return TRUE;
 }
@@ -470,7 +470,7 @@ BOOL PlayMessageVoice(void) {
     if (voice->mIsRecorded == 0) {
         return FALSE;
     }
-    func_02098bac(voice, 0x39, 1);
+    SetVoiceInstrument(voice, 0x39, 1);
     PlayCommonSound(0x7e);
     return TRUE;
 }

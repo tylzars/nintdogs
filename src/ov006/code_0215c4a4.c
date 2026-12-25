@@ -201,7 +201,7 @@ void func_ov006_0215f7d8(void) {
         if (func_ov006_0215f7d8_inline10(v2->mState)) {
             func_ov006_0215f7d8_inline5(&gDogManager->mTouchPos, 0);
         } else if (v2->mState == 0x4e9) {
-            Vec3 b52 = data_02159e94->mUnk_1c->mUnk_00.mPos;
+            Vec3 b52 = data_02159e94->mUnk_1c->mCamera.mPos;
             VEC_Subtract(&b52, &gDogManager->mTouchPos, &b52);
             b52.y -= 0x4000;
             TryNormalizeVec3(&b52);
@@ -257,7 +257,7 @@ void func_ov006_0215f7d8(void) {
         CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x63, PlaceAgilityTouchEmitter);
         {
             Vec3 b112;
-            ComputeViewPos(func_020a5fcc(), &gDogManager->mTouchPos, &b112);
+            ComputeViewPos(GetFieldCamera(), &gDogManager->mTouchPos, &b112);
             PlayAreaSoundAt(0xd, &b112);
         }
     }
@@ -602,10 +602,10 @@ void func_ov006_0215ead0(struct DogObject *a0) {
     }
     gDogManager->mStartedKind = v4->mUnk_30;
     if (v18 >= 0) {
-        func_020a5900(v18);
+        ShowAgilityCameraCloseView(v18);
         return;
     }
-    func_020a5900(v21);
+    ShowAgilityCameraCloseView(v21);
 }
 
 void func_ov006_0215eac4(struct DogObject *a0) {
@@ -659,7 +659,7 @@ s32 func_ov006_0215e870(struct DogObject *a0, struct Unkov006_0215e870 *a1, s32 
         }
     }
     if (a3 != 0) {
-        func_020a58e4();
+        HideAgilityCameraCloseView();
     }
     if (a2 == 0) {
         for (v9 = 0; v9 < gMapToolData->mUnk_20[9].mUnk_02; v9++) {

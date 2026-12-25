@@ -180,7 +180,7 @@ void func_ov005_0215df68(struct DogObject *a0) {
     if (a0->mStep == 0) {
         AddScaledVec3(GetDogScale(a0) << 2, &a0->mFrontAxis, &a0->mPos, &a0->mLookTargetPos);
     } else {
-        a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+        a0->mLookTargetPos = data_02159e94->mUnk_1c->mCamera.mPos;
     }
     SetDogStateByHeldItem(a0, 1);
 }
@@ -202,7 +202,7 @@ void func_ov005_0215de54(struct DogObject *a0) {
     if (a0->mStep == 0) {
         AddScaledVec3(GetDogScale(a0) << 2, &a0->mFrontAxis, &a0->mPos, &a0->mLookTargetPos);
     } else {
-        a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+        a0->mLookTargetPos = data_02159e94->mUnk_1c->mCamera.mPos;
     }
     SetDogStateByHeldItem(a0, 2);
 }
@@ -224,7 +224,7 @@ void func_ov005_0215dd40(struct DogObject *a0) {
     if (a0->mStep == 0) {
         AddScaledVec3(GetDogScale(a0) << 2, &a0->mFrontAxis, &a0->mPos, &a0->mLookTargetPos);
     } else {
-        a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+        a0->mLookTargetPos = data_02159e94->mUnk_1c->mCamera.mPos;
     }
     SetDogStateByHeldItem(a0, 3);
 }

@@ -122,9 +122,9 @@ void UpdateSlotGraphScreen(void) {
             if (gSlotGraphView->mUnk_6638 != 0) {
                 StopMicRecording(gSlotGraphView->mSelectedSlot);
                 gSlotGraphView->mSlotUpper[gSlotGraphView->mSelectedSlot] =
-                    func_020998c8(gSlotGraphView->mSelectedSlot, 0);
+                    GetEntryUpperEnvelope(gSlotGraphView->mSelectedSlot, 0);
                 gSlotGraphView->mSlotLower[gSlotGraphView->mSelectedSlot] =
-                    func_020998a8(gSlotGraphView->mSelectedSlot, 0);
+                    GetEntryLowerEnvelope(gSlotGraphView->mSelectedSlot, 0);
                 gSlotGraphView->mUnk_6638 = 0;
                 gSlotGraphView->mUnk_663c = 0;
             }
@@ -160,11 +160,11 @@ void UpdateSlotGraphScreen(void) {
         gSlotGraphView->mVariant = 0;
     }
     if ((u16) (gKeyState.mPressed & 0x200) != 0) {
-        gSlotGraphView->mVariant = (gSlotGraphView->mVariant + 1) % func_02099868();
+        gSlotGraphView->mVariant = (gSlotGraphView->mVariant + 1) % GetEntryPatternCount();
         gSlotGraphView->mSlotUpper[gSlotGraphView->mSelectedSlot] =
-            func_020998c8(gSlotGraphView->mSelectedSlot, gSlotGraphView->mVariant);
+            GetEntryUpperEnvelope(gSlotGraphView->mSelectedSlot, gSlotGraphView->mVariant);
         gSlotGraphView->mSlotLower[gSlotGraphView->mSelectedSlot] =
-            func_020998a8(gSlotGraphView->mSelectedSlot, gSlotGraphView->mVariant);
+            GetEntryLowerEnvelope(gSlotGraphView->mSelectedSlot, gSlotGraphView->mVariant);
     }
     if ((u16) (gKeyState.mPressed & 0x10) != 0) {
         if (gSlotGraphView->mCurrentShift < gSlotGraphView->mPointCount) {
@@ -180,8 +180,10 @@ void UpdateSlotGraphScreen(void) {
         gSlotGraphView->mCurrentShift = 0;
         if ((u16) (gKeyState.mDown & 0x200) != 0 && EraseFirstDogVoiceEntry(gSlotGraphView->mSelectedSlot) != 0) {
             gSlotGraphView->mVariant = 0;
-            gSlotGraphView->mSlotUpper[gSlotGraphView->mSelectedSlot] = func_020998c8(gSlotGraphView->mSelectedSlot, 0);
-            gSlotGraphView->mSlotLower[gSlotGraphView->mSelectedSlot] = func_020998a8(gSlotGraphView->mSelectedSlot, 0);
+            gSlotGraphView->mSlotUpper[gSlotGraphView->mSelectedSlot] =
+                GetEntryUpperEnvelope(gSlotGraphView->mSelectedSlot, 0);
+            gSlotGraphView->mSlotLower[gSlotGraphView->mSelectedSlot] =
+                GetEntryLowerEnvelope(gSlotGraphView->mSelectedSlot, 0);
         }
     }
     if ((u16) (gKeyState.mPressed & 1) != 0) {
@@ -191,12 +193,12 @@ void UpdateSlotGraphScreen(void) {
         gSlotGraphView->mShowCurrentCurves = gSlotGraphView->mShowCurrentCurves == 0;
     }
     if ((u16) (gKeyState.mPressed & 4) != 0) {
-        func_02099860(gSlotGraphView->mSelectedSlot);
+        NopVoiceSlot(gSlotGraphView->mSelectedSlot);
     }
-    gSlotGraphView->mCurrentUpper = func_02099890();
-    gSlotGraphView->mCurrentLower = func_02099878();
+    gSlotGraphView->mCurrentUpper = GetInputUpperEnvelope();
+    gSlotGraphView->mCurrentLower = GetInputLowerEnvelope();
     for (i = 0; i < 20; i++) {
-        gSlotGraphView->mUnk_66e8[i] = func_02099870();
+        gSlotGraphView->mUnk_66e8[i] = GetEnvelopeSliceCount();
     }
     gSlotGraphView->mUnk_00[0] = 0;
     gSlotGraphView->mUnk_04 = 0x5f;

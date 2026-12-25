@@ -35,106 +35,109 @@
 
 #pragma explicit_zero_data off
 
-s16 *data_021549d4;
-s16 *data_021549dc;
-s32 data_021549d8;
-u8 data_021549f0[16];
-s32 data_021549e0;
-struct MicBlowResult data_021549e4;
+s16 *gMicLastPeak;
+s16 *gMicNextSample;
+BOOL gMicPrevBlockLoud;
+u8 gMicPeakGapCounts[16];
+s32 gMicRunPeakLevel;
+struct MicBlowResult gMicBlowResult;
 
-struct MicBlowResult *func_02097278(void) {
-    struct MicSampleBlock *v1;
+// Clears the blow flags and peak, then judges the last samples read while sampling.
+struct MicBlowResult *CheckMicBlow(void) {
+    struct MicSampleBlock *block;
 
-    data_021549e4.mShortEnded = 0;
-    data_021549e4.mSustained = 0;
-    data_021549e4.mPeak = 0;
-    if (func_020972d4() == 0) {
-        return &data_021549e4;
+    gMicBlowResult.mShortEnded = 0;
+    gMicBlowResult.mSustained = 0;
+    gMicBlowResult.mPeak = 0;
+    if (IsMicSampling() == 0) {
+        return &gMicBlowResult;
     }
-    v1 = func_02097328();
-    func_02097004(v1->mSamples, v1->mSampleCount, &data_021549e4);
-    return &data_021549e4;
+    block = GetMicSamples();
+    AnalyzeMicBlow(block->mSamples, block->mSampleCount, &gMicBlowResult);
+    return &gMicBlowResult;
 }
 
-void func_02097004(s16 *a0, s32 a1, struct MicBlowResult *a2) {
-    s32 v1;
-    u8 v2;
-    u32 v3;
-    s32 v4;
-    u16 v5;
-    u32 v7;
+// Counts loud blocks: five set the sustained flag; a run of 7 to 59 with a high peak sets the burst flag when it ends.
+void AnalyzeMicBlow(s16 *samples, s32 count, struct MicBlowResult *result) {
+    s32 peak;
+    u8 emptyBinCount;
+    u32 lastGapBin;
+    s32 sample;
+    u16 index;
+    u32 shortGapCount;
     u8 i;
 
-    v1 = 0;
-    a2->mShortEnded = v1;
-    a2->mSustained = v1;
-    v2 = 0;
-    v3 = 0;
-    v5 = 0;
-    a2->mPeak = v1;
+    peak = 0;
+    result->mShortEnded = peak;
+    result->mSustained = peak;
+    emptyBinCount = 0;
+    lastGapBin = 0;
+    index = 0;
+    result->mPeak = peak;
     for (i = 0; i < 16; i++) {
-        data_021549f0[i] = 0;
+        gMicPeakGapCounts[i] = 0;
     }
-    v5++;
-    data_021549dc = a0;
-    if (v5 < a1) {
-        data_021549dc = a0 + 1;
+    index++;
+    gMicNextSample = samples;
+    if (index < count) {
+        gMicNextSample = samples + 1;
     }
-    for (; v5 < a1; v5++) {
-        v4 = *a0;
-        if (v4 >= 0 && *data_021549dc >= 0 && v4 > *data_021549dc && (v4 = ABS(v4)) > 0x5dc0) {
-            if (data_021549d4) {
-                u32 v6;
+    for (; index < count; index++) {
+        sample = *samples;
+        if (sample >= 0 && *gMicNextSample >= 0 && sample > *gMicNextSample && (sample = ABS(sample)) > MIC_LOUD_PEAK) {
+            if (gMicLastPeak) {
+                u32 gap;
 
-                if (a0 > data_021549d4) {
-                    v6 = ((u32) a0 - (u32) data_021549d4) >> 1;
+                if (samples > gMicLastPeak) {
+                    gap = ((u32) samples - (u32) gMicLastPeak) >> 1;
                 } else {
-                    v6 = ((u32) a0 + 0x20000 - (u32) data_021549d4) >> 1;
+                    gap = ((u32) samples + 0x20000 - (u32) gMicLastPeak) >> 1;
                 }
-                if (v6 > 31) {
-                    v6 = 31;
+                if (gap > 31) {
+                    gap = 31;
                 }
-                data_021549f0[v6 >> 1]++;
+                gMicPeakGapCounts[gap >> 1]++;
             }
-            data_021549d4 = a0;
-            if (v1 < v4) {
-                v1 = v4;
+            gMicLastPeak = samples;
+            if (peak < sample) {
+                peak = sample;
             }
         }
-        a0 = data_021549dc++;
+        samples = gMicNextSample++;
     }
     for (i = 0; i < 16; i++) {
-        if (data_021549f0[i] == 0) {
-            v2++;
+        if (gMicPeakGapCounts[i] == 0) {
+            emptyBinCount++;
         }
-        if (i != 15 && data_021549f0[i] != 0) {
-            v3 = i;
+        if (i != 15 && gMicPeakGapCounts[i] != 0) {
+            lastGapBin = i;
         }
     }
-    v7 = (u8) (data_021549f0[0] + data_021549f0[1]);
-    if (v1 >= 0x5dc0 && v7 < 60 && (v2 <= 10 || v7 >= 25 || v3 >= 13)) {
-        a2->mSoundFrames++;
-        if (a2->mSoundFrames >= 5) {
-            a2->mSustained = 1;
+    shortGapCount = (u8) (gMicPeakGapCounts[0] + gMicPeakGapCounts[1]);
+    if (peak >= MIC_LOUD_PEAK && shortGapCount < 60 &&
+        (emptyBinCount <= 10 || shortGapCount >= 25 || lastGapBin >= 13)) {
+        result->mSoundFrames++;
+        if (result->mSoundFrames >= 5) {
+            result->mSustained = 1;
         }
-        if (data_021549e0 < v1) {
-            data_021549e0 = v1;
+        if (gMicRunPeakLevel < peak) {
+            gMicRunPeakLevel = peak;
         }
-        data_021549d8 = 1;
+        gMicPrevBlockLoud = TRUE;
     } else {
-        if (data_021549d8 == 0) {
-            if (a2->mSoundFrames > 6 && a2->mSoundFrames < 60 && data_021549e0 >= 0x7530) {
-                a2->mShortEnded = 1;
+        if (gMicPrevBlockLoud == 0) {
+            if (result->mSoundFrames > 6 && result->mSoundFrames < 60 && gMicRunPeakLevel >= 0x7530) {
+                result->mShortEnded = 1;
             }
-            a2->mSoundFrames = 0;
-            data_021549e0 = 0;
+            result->mSoundFrames = 0;
+            gMicRunPeakLevel = 0;
         } else {
-            a2->mSoundFrames++;
-            if (a2->mSoundFrames >= 5) {
-                a2->mSustained = 1;
+            result->mSoundFrames++;
+            if (result->mSoundFrames >= 5) {
+                result->mSustained = 1;
             }
         }
-        data_021549d8 = 0;
+        gMicPrevBlockLoud = FALSE;
     }
-    a2->mPeak = v1;
+    result->mPeak = peak;
 }

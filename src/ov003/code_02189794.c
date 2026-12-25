@@ -48,8 +48,8 @@ void func_ov003_0218a0f0(struct DogObject *a0, s32 a1) {
     if (IsSelectedOrFocusDog(a0) == 0) {
         return;
     }
-    func_020a5a1c(1, -1);
-    v1 = &func_020a5fcc()->mUnk_88;
+    RequestCameraView(1, -1);
+    v1 = &GetFieldCamera()->mDogCamera;
     v1->mUnk_6c = 0;
 }
 
@@ -201,7 +201,7 @@ void func_ov003_02189b1c(struct DogObject *a0) {
             SetDogFaceForCondition3(a0);
             return;
         case 2:
-            a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+            a0->mLookTargetPos = data_02159e94->mUnk_1c->mCamera.mPos;
             SetDogNextAnim(a0, 2, 0x10);
             a0->mSwingKind = 9;
             a0->mWinkKind = 1;
@@ -215,7 +215,7 @@ void func_ov003_02189b1c(struct DogObject *a0) {
                 SetDogNextAnim(a0, 3, (s16) (data_0213aa1c[a0->mSaveData->mBreed].mUnk_11 + 2));
             } else {
                 a0->mWinkKind = 0;
-                a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+                a0->mLookTargetPos = data_02159e94->mUnk_1c->mCamera.mPos;
                 SetDogNextAnim(a0, 2, 0);
                 SetDogNextAnim(a0, 3, 0);
             }
@@ -262,7 +262,7 @@ void func_ov003_02189794(struct DogObject *a0) {
     VEC_Subtract(v4, &a0->mHeadPos, v4);
     v5 = &b24;
     v6 = &a0->mLookTargetPos;
-    (*v5) = data_02159e94->mUnk_1c->mUnk_00.mPos;
+    (*v5) = data_02159e94->mUnk_1c->mCamera.mPos;
     AddScaledVec3(0x3000, &b12, v5, v6);
     a0->mLookTargetPos.y += b12.y * 3 - 0x5000;
     if (VEC_DotProduct(&b12, &b0) > 0) {

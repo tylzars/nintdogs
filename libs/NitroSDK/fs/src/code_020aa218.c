@@ -1631,7 +1631,7 @@ void PlaceBowlOnFloor(struct ItemObject *item) {
 
     GetFieldControl(item->mStatus.mUnk_10);
     bowl = item->mWork;
-    viewPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+    viewPos = data_02159e94->mUnk_1c->mCamera.mPos;
     SetVec3_inline(&item->mMotion.mPos, viewPos.x / 2, 0xfffffe66, viewPos.z / 2);
     ShowItem(item);
     GetCameraFacingMtx(item, &item->mMotion.mRotation);

@@ -11,17 +11,17 @@ struct ItemEntry;
 #include "thread_creation_and_scheduling.h"
 #include "main/code_020208f4.h"
 
-void *func_02099ff0(s32 a0);
-void func_02099d3c(u8 *a0, u16 *a1);
-s32 func_02099c68(void);
+void *GetNthOwnDog(s32 rank);
+void FormatDateTimeText(u8 *date, u16 *text);
+BOOL DetectMicMidBandSound(void);
 
 struct DogSaveData;
-s32 func_0209a348(struct ItemEntry *a0);
-s32 func_0209a2c8(s32 a0);
-struct DogSaveData *func_0209a238(s32 a0);
-s32 func_0209a1b8(s32 a0);
-struct DogSaveData *func_0209a128(s32 a0);
-s32 func_0209a094(s32 a0);
+BOOL HasSeveralOfItem(struct ItemEntry *item);
+s32 GetNthHomeDogSlot(s32 rank);
+struct DogSaveData *GetNthHomeDog(s32 rank);
+s32 GetNthHotelDogSlot(s32 rank);
+struct DogSaveData *GetNthHotelDog(s32 rank);
+s32 GetNthOwnDogIndex(s32 rank);
 
-s32 func_0209a558(struct ItemEntry *a0, s32 a1, s32 a2);
-void func_0209a3ac(s32 a0);
+s32 FindItemIndexById(struct ItemEntry *items, s32 count, s32 itemId);
+void RollShopPriceRates(s32 trainerPoints);

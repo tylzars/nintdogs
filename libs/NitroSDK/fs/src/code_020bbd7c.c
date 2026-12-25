@@ -38,22 +38,22 @@ char gFrisbeeOpening1DgcName[] = "/FrisbeeOpening1.dgc";
 char gDogShowOpening1DgcName[] = "/DogShowOpening1.dgc";
 char gDogShowOpening2DgcName[] = "/DogShowOpening2.dgc";
 
-void InitOpeningCamera(struct Unk02155638 *path) {
+void InitOpeningCamera(struct CameraPath *path) {
     InitCameraPath(path);
-    if (func_020a5dcc() == 6) {
-        path->mUnk_38 = FindSceneDirFile(gFrisbeeOpening1DgcName);
-    } else if (func_020a5dcc() == 9) {
-        path->mUnk_38 = FindSceneDirFile(gAgilityOpening1DgcName);
-    } else if (func_020a5dcc() == 0xc) {
-        path->mUnk_38 = FindSceneDirFile(gDogShowOpening1DgcName);
-    } else if (func_020a5dcc() == 0xd) {
-        path->mUnk_38 = FindSceneDirFile(gDogShowOpening2DgcName);
+    if (GetFieldCameraMode() == 6) {
+        path->mFirstData = FindSceneDirFile(gFrisbeeOpening1DgcName);
+    } else if (GetFieldCameraMode() == 9) {
+        path->mFirstData = FindSceneDirFile(gAgilityOpening1DgcName);
+    } else if (GetFieldCameraMode() == 0xc) {
+        path->mFirstData = FindSceneDirFile(gDogShowOpening1DgcName);
+    } else if (GetFieldCameraMode() == 0xd) {
+        path->mFirstData = FindSceneDirFile(gDogShowOpening2DgcName);
     }
-    SetCameraPathData(path, path->mUnk_38);
+    SetCameraPathData(path, path->mFirstData);
     RewindCameraPath(path);
 }
 
-void UpdateOpeningCamera(struct Unk02155638 *path, struct Unk021555f4 *fieldCamera) {
+void UpdateOpeningCamera(struct CameraPath *path, struct FieldCamera *fieldCamera) {
     struct Unk020b8774B view;
 
     IncrementCameraPathFrame(path);
@@ -62,9 +62,9 @@ void UpdateOpeningCamera(struct Unk02155638 *path, struct Unk021555f4 *fieldCame
     ApplyCameraView(&view, fieldCamera);
 }
 
-void PrintOpeningCameraDebug(struct Unk02155638 *path, s32 line) {
-    PrintCameraPathDebug(path, PrintCameraViewDebug(&path->mUnk_10, line));
-    if (!path->mUnk_00) {
+void PrintOpeningCameraDebug(struct CameraPath *path, s32 line) {
+    PrintCameraPathDebug(path, PrintCameraViewDebug(&path->mView, line));
+    if (!path->mData) {
         return;
     }
     IsCameraPathAtEnd(path);

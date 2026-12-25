@@ -141,7 +141,7 @@ void UpdateNewItemStep(struct Unk0203b934_108 *control) {
             if (gFieldSetup->mUnk_00 == 9) {
                 return;
             }
-            RequestDogCameraMode(&func_020a5fcc()->mUnk_88, 1);
+            RequestDogCameraMode(&GetFieldCamera()->mDogCamera, 1);
             return;
         default:
             return;

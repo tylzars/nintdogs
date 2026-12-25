@@ -6,11 +6,13 @@
 #include "code_02001fb8.h"
 
 struct MicSampleBlock;
+// sample level above which the microphone input counts as loud
+#define MIC_LOUD_PEAK 0x5dc0
 struct MicBlowResult;
-MICAutoParam *func_02097654(s16 *a0, s32 a1);
-void func_020975ac(void);
-void func_02097550(void);
-struct MicSampleBlock *func_02097334(void);
-void func_020972e4(s32 a0);
-struct MicBlowResult *func_02097278(void);
-void func_02097004(s16 *a0, s32 a1, struct MicBlowResult *a2);
+MICAutoParam *InitMicSampling(s16 *buffer, s32 size);
+void StartMicSampling(void);
+void StopMicSampling(void);
+struct MicSampleBlock *ReadMicSamples(void);
+void SetMicAmpGain(s32 gain);
+struct MicBlowResult *CheckMicBlow(void);
+void AnalyzeMicBlow(s16 *samples, s32 count, struct MicBlowResult *result);

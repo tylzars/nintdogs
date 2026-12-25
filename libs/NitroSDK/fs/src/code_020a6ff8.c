@@ -135,7 +135,7 @@ void UpdateItem(struct ItemObject *item) {
     Vec3 *pos;
     struct ItemObject *placedShadow;
     void (*playSound)(struct ItemObject *);
-    struct Unk021555f4 *camera;
+    struct FieldCamera *camera;
     void (*moveLevel)(struct ItemObject *);
     s32 addBoost;
     Vec3 viewPos;
@@ -226,7 +226,7 @@ void UpdateItem(struct ItemObject *item) {
     if (playSound != NULL) {
         playSound(item);
     } else {
-        camera = func_020a5fcc();
+        camera = GetFieldCamera();
         if (camera != NULL && IsItemSoundPositional_inline(item->mStatus.mKind) && item->mItemIndex == 0) {
             ComputeViewPos(camera, &item->mMotion.mPos, &viewPos);
             UpdateItemSound(&item->mSound, &viewPos);

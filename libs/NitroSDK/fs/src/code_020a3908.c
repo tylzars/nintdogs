@@ -478,7 +478,7 @@ void SetupHotelSelectDogs(struct HotelSelectScene *scene) {
         s32 printLayer = 0;
         s32 sourceIndex = 0;
 
-        homeDog = func_0209a238(i);
+        homeDog = GetNthHomeDog(i);
         homePalette = 0;
         if (homeDog) {
             FindOrCreateObjTextBox(0, nceData, cellLayout, self->mHomeDogCells[i].mNameCellId, 0);
@@ -502,7 +502,7 @@ void SetupHotelSelectDogs(struct HotelSelectScene *scene) {
         s32 hotelPrintLayer = 0;
         s32 hotelSourceIndex = 0;
 
-        hotelDog = func_0209a128(i);
+        hotelDog = GetNthHotelDog(i);
         hotelPalette = 0;
         if (hotelDog) {
             s32 entry = i + 3;

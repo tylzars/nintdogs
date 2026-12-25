@@ -395,7 +395,7 @@ s32 func_ov004_0216a128(struct DogObject *a0) {
     if (func_ov004_0216cadc() != 0) {
         func_ov004_0216c5f4(1);
     }
-    func_020a5860();
+    SetWalkCameraDogView();
     if (PickRandomBelow_inline(b0[a0->mKind]) == 0) {
         switch (PickRandomBelow_inline(5)) {
             case 0:
@@ -1274,7 +1274,7 @@ void func_ov004_021681b0(struct DogObject *a0) {
     ClearDogAction(a0);
     SetDogStat(a0, 1, 0x2710);
     SetDogStat(a0, 5, 0);
-    func_020a5860();
+    SetWalkCameraDogView();
 }
 
 void func_ov004_02168094(struct DogObject *a0) {
@@ -1285,7 +1285,7 @@ void func_ov004_02168094(struct DogObject *a0) {
         a0->mUnk_488 = 0;
     }
     if (a0->mUnk_488 < 0x64) {
-        b0.mUnk_00 = data_02159e94->mUnk_1c->mUnk_00.mPos;
+        b0.mUnk_00 = data_02159e94->mUnk_1c->mCamera.mPos;
         v1 = GetDogAnimSubPose(a0);
         switch (v1) {
             case 0:
@@ -1337,7 +1337,7 @@ static inline void func_ov004_021666dc_inline3(struct DogObject *a0) {
     if (func_ov004_0216cadc() != 0) {
         func_ov004_0216c5f4(1);
     }
-    func_020a5860();
+    SetWalkCameraDogView();
     if (PickRandomBelow_inline(b0[a0->mKind]) == 0) {
         switch (PickRandomBelow_inline(5)) {
             case 0:
@@ -1866,7 +1866,7 @@ void func_ov004_021663b0(struct DogObject *a0) {
         if (func_ov004_0216cadc() != 0) {
             func_ov004_0216c5f4(1);
         }
-        func_020a5860();
+        SetWalkCameraDogView();
         if (PickRandomBelow_inline(b8[a0->mKind]) == 0) {
             switch (PickRandomBelow_inline(5)) {
                 case 0:
@@ -1932,7 +1932,7 @@ void func_ov004_02166090(struct DogObject *a0) {
         if (func_ov004_0216cadc() != 0) {
             func_ov004_0216c5f4(1);
         }
-        func_020a5860();
+        SetWalkCameraDogView();
         if (PickRandomBelow_inline(b8[a0->mKind]) == 0) {
             switch (PickRandomBelow_inline(5)) {
                 case 0:
@@ -2000,7 +2000,7 @@ void func_ov004_02165d10(struct DogObject *a0, s32 a1) {
         if (func_ov004_0216cadc() != 0) {
             func_ov004_0216c5f4(1);
         }
-        func_020a5860();
+        SetWalkCameraDogView();
         if (PickRandomBelow_inline(b8[a0->mKind]) == 0) {
             switch (PickRandomBelow_inline(5)) {
                 case 0:
@@ -2105,7 +2105,7 @@ void func_ov004_02165840(struct DogObject *a0) {
         if (func_ov004_0216cadc() != 0) {
             func_ov004_0216c5f4(1);
         }
-        func_020a5860();
+        SetWalkCameraDogView();
         if (PickRandomBelow_inline(b8[a0->mKind]) == 0) {
             switch (PickRandomBelow_inline(5)) {
                 case 0:
@@ -2312,7 +2312,7 @@ void func_ov004_02165004(struct DogObject *a0) {
         if (func_ov004_0216cadc() != 0) {
             func_ov004_0216c5f4(1);
         }
-        func_020a5860();
+        SetWalkCameraDogView();
         if (PickRandomBelow_inline(b8[a0->mKind]) == 0) {
             switch (PickRandomBelow_inline(5)) {
                 case 0:
@@ -2392,7 +2392,7 @@ void func_ov004_02164d44(struct DogObject *a0) {
     if (func_ov004_0216cadc() != 0) {
         func_ov004_0216c5f4(0);
     }
-    func_020a5844();
+    HoldWalkCamera();
     SetDogState(a0, 0x4ca);
 }
 

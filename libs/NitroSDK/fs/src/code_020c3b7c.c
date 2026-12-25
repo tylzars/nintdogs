@@ -154,7 +154,7 @@ void func_020c3b7c(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2) {
                 CreateEffectEmitter_inline(0x58, &b8);
                 break;
         }
-        ComputeViewPos(func_020a5fcc(), &a0->mMotion.mPos, &b20);
+        ComputeViewPos(GetFieldCamera(), &a0->mMotion.mPos, &b20);
         v2 = a0->mMotion.mVelocity.y;
         PlayItemSoundValueAt(&a0->mSound, 6, v2 > 0 ? v2 : -v2, &b20);
         PlayItemSoundVariableAt(&a0->mSound, v1->mUnk_08, &b20);

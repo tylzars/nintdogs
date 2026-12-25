@@ -6,8 +6,8 @@
 #include "code_02001fb8.h"
 
 struct MicSampleBlock;
-struct MicSampleBlock *func_02097328(void);
-s32 func_020972d4(void);
-s32 func_02097624(u32 a0);
-void func_0209752c(void);
-void func_02097508(void);
+struct MicSampleBlock *GetMicSamples(void);
+BOOL IsMicSampling(void);
+s32 SetMicSampleRate(u32 samplesPerSecond);
+void SuspendMicInput(void);
+void ResumeMicInput(void);

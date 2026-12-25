@@ -40,24 +40,24 @@
 #include "main/code_02103658.h"
 #include "screen_data_unpack.h"
 
-static inline struct FriendListScene *func_020a5334_inline(struct Console *a0) {
-    return (struct FriendListScene *) a0->mSceneWork;
+static inline struct FriendListScene *GetFriendListScene_inline(struct Console *console) {
+    return (struct FriendListScene *) console->mSceneWork;
 }
 
-void func_020a5334(s32 a0, s32 a1) {
-    struct Unk02085ce8 *v2 = gConsole->mLayers[2].mLabelLayout;
-    struct FriendProfile *v3 = func_020cd9cc((s16) func_020a5334_inline(gConsole)->mFriendIndices[a1]);
-    s32 v4 = v3->mUnk_5c;
-    u16 b24[19] = {0};
-    u16 b16[4] = {0};
+void PrintFriendListRow(s32 row, s32 listIndex) {
+    struct Unk02085ce8 *textBg = gConsole->mLayers[2].mLabelLayout;
+    struct FriendProfile *record = func_020cd9cc((s16) GetFriendListScene_inline(gConsole)->mFriendIndices[listIndex]);
+    s32 timesCount = record->mUnk_5c;
+    u16 dateText[19] = {0};
+    u16 countText[4] = {0};
 
-    ClearTextBoxByKey(0, a0 + 0xc);
-    PrintTextBoxAt(0, v2, a0 + 0xc, a0, 0, 2, v3->mUnk_00.mNickName);
-    b16[0] = 0x78;
-    b16[1] = v4 / 10 % 10 + 0x30;
-    b16[2] = v4 % 10 + 0x30;
-    b16[3] = 0;
-    PrintTextBoxFixedPitchAt(0, v2, a0 + 0xc, a0 + 0xc, 7, -8, 2, b16);
-    func_02099d3c(v3->mUnk_60, b24);
-    PrintTextBoxAt(0, v2, a0 + 0xc, a0 + 6, 0, -2, b24);
+    ClearTextBoxByKey(0, row + 0xc);
+    PrintTextBoxAt(0, textBg, row + 0xc, row, 0, 2, record->mUnk_00.mNickName);
+    countText[0] = 0x78;
+    countText[1] = timesCount / 10 % 10 + 0x30;
+    countText[2] = timesCount % 10 + 0x30;
+    countText[3] = 0;
+    PrintTextBoxFixedPitchAt(0, textBg, row + 0xc, row + 0xc, 7, -8, 2, countText);
+    FormatDateTimeText(record->mUnk_60, dateText);
+    PrintTextBoxAt(0, textBg, row + 0xc, row + 6, 0, -2, dateText);
 }

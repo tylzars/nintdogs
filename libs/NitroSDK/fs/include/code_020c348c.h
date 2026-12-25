@@ -9,14 +9,14 @@
 struct Unk02081174;
 struct ItemObject;
 struct Unk020b114cB;
-struct Unk020c2d2c;
+struct DogShowCamera;
 struct Unk0214a3d0;
 
 extern s32 data_02156f7c;
 
 void func_020c348c();
-void func_020c36b8(struct Unk020c2d2c *a0, s32 a1);
-void func_020c36c0(struct Unk020c2d2c *a0, s32 a1);
+void func_020c36b8(struct DogShowCamera *a0, s32 a1);
+void func_020c36c0(struct DogShowCamera *a0, s32 a1);
 void func_020c38e4(struct ItemObject *a0);
 void func_020c39f8(struct ItemObject *a0);
 void func_020c3b54(struct ItemObject *a0, s32 a1);

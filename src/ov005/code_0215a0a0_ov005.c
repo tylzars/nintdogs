@@ -222,7 +222,7 @@ void func_ov005_0215a408(struct DogObject *a0, s16 a1) {
         SetDogNextAnim(a0, 3, (s16) (data_0213aa1c[a0->mSaveData->mBreed].mUnk_11 + 2));
     } else {
         a0->mWinkKind = 0;
-        a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+        a0->mLookTargetPos = data_02159e94->mUnk_1c->mCamera.mPos;
         SetDogNextAnim(a0, 2, 0);
         SetDogNextAnim(a0, 3, 0);
     }
@@ -267,7 +267,7 @@ void func_ov005_0215a0a0(struct DogObject *a0) {
     s32 v19;
 
     GetTouchPointFacingCamera(gDogFieldControl, &a0->mTailAimPoint, &a0->mUnk_360);
-    a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+    a0->mLookTargetPos = data_02159e94->mUnk_1c->mCamera.mPos;
     if (a0->mNextAnimIds[0] == 0x15c && IsDogAnimAtEnd(a0) != 0) {
         SetDogNextAnim(a0, 0, 0x15d);
     }

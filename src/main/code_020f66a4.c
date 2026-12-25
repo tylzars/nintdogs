@@ -181,7 +181,7 @@ void func_020f6908(struct Unk020cbf5c *a0) {
     s32 v3;
     s32 v4;
 
-    v1 = func_020a5dcc();
+    v1 = GetFieldCameraMode();
     switch (v1) {
         default:
             return;
@@ -191,10 +191,10 @@ void func_020f6908(struct Unk020cbf5c *a0) {
                 default:
                     return;
                 case 0:
-                    func_020a5960(0);
+                    SetDogCameraViewChoice(0);
                     return;
                 case 1:
-                    func_020a5960(1);
+                    SetDogCameraViewChoice(1);
                     return;
             }
             break;
@@ -204,10 +204,10 @@ void func_020f6908(struct Unk020cbf5c *a0) {
                 default:
                     return;
                 case 0:
-                    func_020a5940();
+                    SetAgilityCameraMarkerView();
                     return;
                 case 1:
-                    func_020a5920();
+                    SetAgilityCameraFollowView();
                     return;
             }
             break;
@@ -217,10 +217,10 @@ void func_020f6908(struct Unk020cbf5c *a0) {
                 default:
                     return;
                 case 0:
-                    func_020a587c(1);
+                    SetDogShowCameraState(1);
                     return;
                 case 2:
-                    func_020a587c(0);
+                    SetDogShowCameraState(0);
                     return;
             }
             break;

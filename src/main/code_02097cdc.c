@@ -7,226 +7,230 @@
 #include "code_020c608c.h"
 #include "sound_archive_open_and_lookup.h"
 
-void func_02097cdc(struct Unk02097cdcB *a0, struct VoiceClip *a1, s32 a2, s32 a3, u32 a4, u8 a5, s32 a6) {
-    s32 v2;
-    struct WaveData *v6;
-    u32 v13;
-    long v15;
-    s16 *v8;
-    s8 *v12;
-    s8 *v7;
-    u32 v14;
-    long v21;
-    s32 v20;
-    s32 v28;
-    u32 v36;
-    u32 v37;
-    u32 v38;
-    u32 v40;
-    u32 v41;
-    s32 v44;
-    s32 v63;
-    s32 v29;
-    s8 *v48;
-    u32 v45;
-    s32 v50;
-    s32 v68;
-    NNSSndArcBankInfo *v77;
-    SNDBankData *v78;
-    struct Unk020978b8B b164;
-    s16 b168[2];
-    s16 b172[2];
-    s16 b176[2];
-    s16 b180[2];
-    u32 b184[13];
-    s32 b236[13];
-    SNDInstData b288;
-    SNDInstData b300;
+// Cuts the recording at its loud stretches and hands the pieces out to the keys of an instrument.
+void SplitVoiceIntoKeys(struct VoiceSplitBuffer *work, struct VoiceClip *voice, s32 bankId, s32 instrument,
+                        u32 keyCount, u8 loop, s32 waveFormat) {
+    BOOL isEvenSplit;
+    struct WaveData *wave;
+    u32 key;
+    long index;
+    s16 *samples16;
+    s8 *samples8;
+    s8 *codes;
+    u32 decodedCount;
+    long i;
+    s32 peak;
+    BOOL isLoud;
+    u32 firstEnd;
+    u32 firstStart;
+    u32 length;
+    u32 pieceCount;
+    u32 pieceLength;
+    s32 cut;
+    s32 assignKey;
+    s32 segmentCount;
+    s8 *readCodes;
+    u32 position;
+    s32 writeCount;
+    s32 waveLength;
+    NNSSndArcBankInfo *info;
+    SNDBankData *bank;
+    struct VoiceCodecState state;
+    s16 decoded[2];
+    s16 skipped[2];
+    s16 pair[2];
+    s16 rest[2];
+    u32 starts[13];
+    s32 ends[13];
+    SNDInstData inst;
+    SNDInstData lastInst;
 
-    v2 = 0;
-    v6 = a0->mUnk_320;
-    b184[0] = 0;
-    v8 = (s16 *) v6->mSamples;
-    a4 = a4;
-    b236[0] = data_0213d1ac;
-    v12 = (s8 *) v8;
-    v13 = 0;
-    v14 = 0;
-    v15 = 0;
-    v7 = (s8 *) &a1->mDecoderState;
-    MI_CpuCopy8(v7, &b164, 4);
-    v7 += 4;
-    while (v14 < data_0213d1ac) {
-        v20 = 0;
-        for (v21 = 0; v21 < 0xc8; v21 += 2) {
-            func_020977a0(v7, b168, 2, &b164);
-            v7++;
-            if (ABS(b168[0]) > v20) {
-                v20 = ABS(b168[0]);
+    isEvenSplit = FALSE;
+    wave = work->mWaves;
+    starts[0] = 0;
+    samples16 = (s16 *) wave->mSamples;
+    keyCount = keyCount;
+    ends[0] = gVoiceSampleCount;
+    samples8 = (s8 *) samples16;
+    key = 0;
+    decodedCount = 0;
+    index = 0;
+    codes = (s8 *) &voice->mDecoderState;
+    MI_CpuCopy8(codes, &state, 4);
+    codes += 4;
+    while (decodedCount < gVoiceSampleCount) {
+        peak = 0;
+        for (i = 0; i < 0xc8; i += 2) {
+            DecodeVoiceSamples(codes, decoded, 2, &state);
+            codes++;
+            if (ABS(decoded[0]) > peak) {
+                peak = ABS(decoded[0]);
             }
-            if (ABS(b168[1]) > v20) {
-                v20 = ABS(b168[1]);
+            if (ABS(decoded[1]) > peak) {
+                peak = ABS(decoded[1]);
             }
-            v14 += 2;
+            decodedCount += 2;
         }
-        a0->mUnk_000[v15++] = v20;
+        work->mBlockPeaks[index++] = peak;
     }
-    v28 = 0;
-    v29 = 0;
-    for (v21 = 0; v21 < 0xc6; v21++) {
-        if (v28 == 0) {
-            if (a0->mUnk_000[v21] < 0x3feb && a0->mUnk_000[v21 + 1] > 0x3feb && a0->mUnk_000[v21 + 2] > 0x3feb) {
-                if (v29 != a4) {
-                    b184[v29] = v21 * 0xc8;
+    isLoud = FALSE;
+    segmentCount = 0;
+    for (i = 0; i < 0xc6; i++) {
+        if (isLoud == 0) {
+            if (work->mBlockPeaks[i] < 0x3feb && work->mBlockPeaks[i + 1] > 0x3feb &&
+                work->mBlockPeaks[i + 2] > 0x3feb) {
+                if (segmentCount != keyCount) {
+                    starts[segmentCount] = i * 0xc8;
                 }
-                v28 = 1;
+                isLoud = TRUE;
             }
-        } else if (v14 - b184[v29] >= 0x320 && a0->mUnk_000[v21] < 0x1000 && a0->mUnk_000[v21 + 1] < 0x1000) {
-            v28 = 0;
-            if (v29 != a4) {
-                b236[v29] = v21 * 0xc8;
-                v29++;
+        } else if (decodedCount - starts[segmentCount] >= 0x320 && work->mBlockPeaks[i] < 0x1000 &&
+                   work->mBlockPeaks[i + 1] < 0x1000) {
+            isLoud = FALSE;
+            if (segmentCount != keyCount) {
+                ends[segmentCount] = i * 0xc8;
+                segmentCount++;
             } else {
-                *(b236 + v29 - 1) = v21 * 0xc8;
+                *(ends + segmentCount - 1) = i * 0xc8;
             }
         }
     }
-    if (v28 != 0) {
-        if (v29 >= a4) {
-            v29 = a4 - 1;
+    if (isLoud != 0) {
+        if (segmentCount >= keyCount) {
+            segmentCount = keyCount - 1;
         }
-        b236[v29] = data_0213d1ac;
-        v29++;
+        ends[segmentCount] = gVoiceSampleCount;
+        segmentCount++;
     }
-    v36 = b236[0];
-    v37 = b184[0];
-    if (v29 == 0) {
-        b184[1] = 0;
-        v29 = 1;
+    firstEnd = ends[0];
+    firstStart = starts[0];
+    if (segmentCount == 0) {
+        starts[1] = 0;
+        segmentCount = 1;
     }
-    v38 = v36 - v37;
-    if (v29 == 1 && v38 >= 0x3e80) {
-        v40 = v38 / 0xfa0;
-        if (v38 % 0xfa0 > 0xf9f) {
-            v40++;
+    length = firstEnd - firstStart;
+    if (segmentCount == 1 && length >= 0x3e80) {
+        pieceCount = length / 0xfa0;
+        if (length % 0xfa0 > 0xf9f) {
+            pieceCount++;
         }
-        v41 = v38 / v40;
-        for (v29 = 0; v29 < v40; v29++) {
-            if (v29 != v40 - 1) {
-                v44 = (v37 + v41 * (v29 + 1)) & ~1;
-                b236[v29] = v44;
-                *(b184 + v29 + 1) = v44;
+        pieceLength = length / pieceCount;
+        for (segmentCount = 0; segmentCount < pieceCount; segmentCount++) {
+            if (segmentCount != pieceCount - 1) {
+                cut = (firstStart + pieceLength * (segmentCount + 1)) & ~1;
+                ends[segmentCount] = cut;
+                *(starts + segmentCount + 1) = cut;
             } else {
-                b236[v29] = v36;
+                ends[segmentCount] = firstEnd;
             }
         }
-        v2 = 1;
+        isEvenSplit = TRUE;
     }
-    v45 = 0;
-    v15 = 0;
-    v48 = (s8 *) &a1->mDecoderState;
-    MI_CpuCopy8(v48, &b164, 4);
-    v48 += 4;
-    while (v45 < b184[0]) {
-        func_020977a0(v48, b172, 2, &b164);
-        v48++;
-        v45 += 2;
+    position = 0;
+    index = 0;
+    readCodes = (s8 *) &voice->mDecoderState;
+    MI_CpuCopy8(readCodes, &state, 4);
+    readCodes += 4;
+    while (position < starts[0]) {
+        DecodeVoiceSamples(readCodes, skipped, 2, &state);
+        readCodes++;
+        position += 2;
     }
-    v50 = 0;
-    v15++;
-    while (v45 < data_0213d1ac && v15 < a4) {
-        v63 = v13;
-        func_020977a0(v48, b176, 2, &b164);
-        v48++;
-        if (a6 == 1) {
-            v8[v50++] = b176[0];
-            v8[v50++] = b176[1];
+    writeCount = 0;
+    index++;
+    while (position < gVoiceSampleCount && index < keyCount) {
+        assignKey = key;
+        DecodeVoiceSamples(readCodes, pair, 2, &state);
+        readCodes++;
+        if (waveFormat == VOICE_WAVE_16BIT) {
+            samples16[writeCount++] = pair[0];
+            samples16[writeCount++] = pair[1];
         } else {
-            v12[v50++] = b176[0] >> 8;
-            v12[v50++] = b176[1] >> 8;
+            samples8[writeCount++] = pair[0] >> 8;
+            samples8[writeCount++] = pair[1] >> 8;
         }
-        v45 += 2;
-        if (v45 == b184[v15]) {
-            if (v2 != 0) {
-                if (a6 == 1) {
-                    if (v15 != 1) {
-                        func_020985d0(v8, 0, 0x14, 0, 0x7fff, 1);
+        position += 2;
+        if (position == starts[index]) {
+            if (isEvenSplit != 0) {
+                if (waveFormat == VOICE_WAVE_16BIT) {
+                    if (index != 1) {
+                        FadeSamples(samples16, 0, 0x14, 0, 0x7fff, 1);
                     }
-                    if (v15 != v29) {
-                        v68 = b236[v15 - 1] - b184[v15 - 1];
-                        func_020985d0(v8, v68 - 0x14, v68, 0x7fff, 0, 1);
+                    if (index != segmentCount) {
+                        waveLength = ends[index - 1] - starts[index - 1];
+                        FadeSamples(samples16, waveLength - 0x14, waveLength, 0x7fff, 0, 1);
                     }
                 } else {
-                    if (v15 != 1) {
-                        func_020985d0(v12, 0, 0x14, 0, 0xff, 0);
+                    if (index != 1) {
+                        FadeSamples(samples8, 0, 0x14, 0, 0xff, 0);
                     }
-                    if (v15 != v29) {
-                        v68 = b236[v15 - 1] - b184[v15 - 1];
-                        func_020985d0(v12, v68 - 0x14, v68, 0xff, 0, 0);
+                    if (index != segmentCount) {
+                        waveLength = ends[index - 1] - starts[index - 1];
+                        FadeSamples(samples8, waveLength - 0x14, waveLength, 0xff, 0, 0);
                     }
                 }
             }
-            while (v63 < a4) {
-                func_02097a2c(v6, a6, a5, 0x1f40, 0, b236[v15 - 1] - b184[v15 - 1]);
-                v77 = ArcGetBankInfo(a2);
-                if (v77) {
-                    v78 = ArcGetFileAddress(v77->mFileId);
-                    if (v78) {
-                        func_020c629c(v78, a3, v63 & 0xff, &b288);
-                        b288.mType = 4;
-                        b288.mSimple.mWave.mFirst = (u32) v6 & 0xffff;
-                        b288.mSimple.mWave.mSecond = (u32) v6 >> 0x10;
-                        b288.mSimple.mKeyAndEnvelope.mUnk_00 = v63;
-                        func_020c608c(v78, a3, v63 & 0xff, &b288);
+            while (assignKey < keyCount) {
+                WriteWaveHeader(wave, waveFormat, loop, MIC_SAMPLE_RATE, 0, ends[index - 1] - starts[index - 1]);
+                info = ArcGetBankInfo(bankId);
+                if (info) {
+                    bank = ArcGetFileAddress(info->mFileId);
+                    if (bank) {
+                        func_020c629c(bank, instrument, assignKey & 0xff, &inst);
+                        inst.mType = 4;
+                        inst.mSimple.mWave.mFirst = (u32) wave & 0xffff;
+                        inst.mSimple.mWave.mSecond = (u32) wave >> 0x10;
+                        inst.mSimple.mKeyAndEnvelope.mUnk_00 = assignKey;
+                        func_020c608c(bank, instrument, assignKey & 0xff, &inst);
                     }
                 }
-                v63 += v29;
+                assignKey += segmentCount;
             }
-            v13 = (v13 + 1) & 0xff;
-            if (a6 == 1) {
-                v6 = (struct WaveData *) (v8 + v50);
-                v8 = (s16 *) v6->mSamples;
+            key = (key + 1) & 0xff;
+            if (waveFormat == VOICE_WAVE_16BIT) {
+                wave = (struct WaveData *) (samples16 + writeCount);
+                samples16 = (s16 *) wave->mSamples;
             } else {
-                v6 = (struct WaveData *) (v12 + v50);
-                v12 = v6->mSamples;
+                wave = (struct WaveData *) (samples8 + writeCount);
+                samples8 = wave->mSamples;
             }
-            v50 = 0;
-            v15++;
+            writeCount = 0;
+            index++;
         }
     }
-    while (v13 < a4) {
-        while (v45 < data_0213d1ac) {
-            func_020977a0(v48, b180, 2, &b164);
-            v48++;
-            if (a6 == 1) {
-                v8[v50++] = b180[0];
-                v8[v50++] = b180[1];
+    while (key < keyCount) {
+        while (position < gVoiceSampleCount) {
+            DecodeVoiceSamples(readCodes, rest, 2, &state);
+            readCodes++;
+            if (waveFormat == VOICE_WAVE_16BIT) {
+                samples16[writeCount++] = rest[0];
+                samples16[writeCount++] = rest[1];
             } else {
-                v12[v50++] = b180[0] >> 8;
-                v12[v50++] = b180[1] >> 8;
+                samples8[writeCount++] = rest[0] >> 8;
+                samples8[writeCount++] = rest[1] >> 8;
             }
-            v45 += 2;
+            position += 2;
         }
-        if (v2 != 0) {
-            if (a6 == 1) {
-                func_020985d0(v8, 0, 0x14, 0, 0x7fff, 1);
+        if (isEvenSplit != 0) {
+            if (waveFormat == VOICE_WAVE_16BIT) {
+                FadeSamples(samples16, 0, 0x14, 0, 0x7fff, 1);
             } else {
-                func_020985d0(v12, 0, 0x14, 0, 0xff, 1);
+                FadeSamples(samples8, 0, 0x14, 0, 0xff, 1);
             }
         }
-        func_02097a2c(v6, a6, a5, 0x1f40, 0, b236[v15 - 1] - b184[v15 - 1]);
-        v77 = ArcGetBankInfo(a2);
-        if (v77) {
-            v78 = ArcGetFileAddress(v77->mFileId);
-            if (v78) {
-                func_020c629c(v78, a3, v13 & 0xff, &b300);
-                b300.mType = 4;
-                b300.mSimple.mWave.mFirst = (u32) v6 & 0xffff;
-                b300.mSimple.mWave.mSecond = (u32) v6 >> 0x10;
-                b300.mSimple.mKeyAndEnvelope.mUnk_00 = v13;
-                func_020c608c(v78, a3, v13 & 0xff, &b300);
+        WriteWaveHeader(wave, waveFormat, loop, MIC_SAMPLE_RATE, 0, ends[index - 1] - starts[index - 1]);
+        info = ArcGetBankInfo(bankId);
+        if (info) {
+            bank = ArcGetFileAddress(info->mFileId);
+            if (bank) {
+                func_020c629c(bank, instrument, key & 0xff, &lastInst);
+                lastInst.mType = 4;
+                lastInst.mSimple.mWave.mFirst = (u32) wave & 0xffff;
+                lastInst.mSimple.mWave.mSecond = (u32) wave >> 0x10;
+                lastInst.mSimple.mKeyAndEnvelope.mUnk_00 = key;
+                func_020c608c(bank, instrument, key & 0xff, &lastInst);
             }
         }
-        v13 += v29;
+        key += segmentCount;
     }
 }

@@ -267,7 +267,7 @@ void UpdateDogSelectPrompt(struct Unk0203b934_108 *field) {
                 OpenMessageWindow(0, 0x44d, GetDogSelectMessageVariant(data_02159e74->mUnk_04), GetPickedDogNameInsert,
                                   0);
             }
-            func_020a5c0c(GetPickedDogIndex());
+            SetSelectedDog(GetPickedDogIndex());
             return;
         case 1:
             if (gMessageWindow->mIsClosed == 0) {
@@ -282,7 +282,7 @@ void UpdateDogSelectPrompt(struct Unk0203b934_108 *field) {
             if (dogCount > 1) {
                 ResetDogSelection();
                 field->mUnk_2a = 0;
-                func_020a5bf0();
+                ClearSelectedDog();
                 return;
             }
             field->mUnk_6c = -2;
@@ -313,7 +313,7 @@ void UpdateDogSelectPrompt(struct Unk0203b934_108 *field) {
                     if (otherCount > 1) {
                         ResetDogSelection();
                         field->mUnk_2a = 0;
-                        func_020a5bf0();
+                        ClearSelectedDog();
                         return;
                     }
                     field->mUnk_6c = -2;

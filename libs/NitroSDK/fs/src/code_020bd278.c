@@ -33,7 +33,7 @@ s32 data_021402c8 = 0x52;
 s32 data_021402c4 = 0x19a;
 s32 data_021402cc = 0x800;
 
-void func_020bd278(struct Unk020bd200 *a0, struct Unk020b8774B *a1) {
+void func_020bd278(struct AgilityCamera *a0, struct Unk020b8774B *a1) {
     void *v1;
     s32 v2;
     s32 v6;
@@ -43,23 +43,23 @@ void func_020bd278(struct Unk020bd200 *a0, struct Unk020b8774B *a1) {
     Vec3 b48;
     struct Unk020b8774B b60;
 
-    a0->mUnk_5c = FindNextCameraDog(-1);
-    v1 = GetDogObject(a0->mUnk_5c);
-    ComputeAgilityFollowView(&b8, a0->mUnk_5c);
+    a0->mDogIndex = FindNextCameraDog(-1);
+    v1 = GetDogObject(a0->mDogIndex);
+    ComputeAgilityFollowView(&b8, a0->mDogIndex);
     GetDogVelocity(v1, &b48);
     v2 = VEC_Mag(&b48);
     v6 = data_021402c8 + MUL_FIXED12_ROUNDED_S64(v2, data_021402c4);
     if (v6 > data_021402cc) {
         v6 = data_021402cc;
     }
-    v8 = &a0->mUnk_08;
+    v8 = &a0->mFollowView;
     BlendCameraView(v8, v8, &b8, v6, v6, 0x400);
-    if (a0->mUnk_58 == 0) {
-        *a1 = a0->mUnk_08;
-    } else if (a0->mUnk_58 == 1) {
-        ComputeAgilityCloseView(&b60, a0->mUnk_5c);
-        v10 = &a0->mUnk_30;
+    if (a0->mUseCloseView == 0) {
+        *a1 = a0->mFollowView;
+    } else if (a0->mUseCloseView == 1) {
+        ComputeAgilityCloseView(&b60, a0->mDogIndex);
+        v10 = &a0->mCloseView;
         BlendCameraView(v10, v10, &b60, 0x1000, 0x1000, 0x20);
-        *a1 = a0->mUnk_30;
+        *a1 = a0->mCloseView;
     }
 }

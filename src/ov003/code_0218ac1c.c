@@ -147,11 +147,11 @@ BOOL PickDogNextState(struct DogObject *dog) {
     if (mode == 1 || mode == 4) {
         return PickDogRandomState(dog);
     }
-    if (dog->mDogIndex == func_020a5d54() && dog->mDogIndex == GetFocusDogIndex()) {
+    if (dog->mDogIndex == GetSelectedDogIndex() && dog->mDogIndex == GetFocusDogIndex()) {
         SetDogState(dog, 0xec);
         return TRUE;
     }
-    if (func_020a5d38() == 0) {
+    if (IsDogCameraLow() == 0) {
         SetDogState(dog, 0x35e);
         return TRUE;
     }

@@ -454,7 +454,7 @@ void UpdateBrushItemState(struct ItemObject *item) {
             dogSize = GetDogScale(sizedDog);
             item->mHitRadius = MUL_FIXED12_ROUNDED(minHeight, dogSize);
             GetDogPos(dog, &dogPos);
-            targetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+            targetPos = data_02159e94->mUnk_1c->mCamera.mPos;
             distance = VEC_Distance(&targetPos, &dogPos);
             distance -= MulFixedRounded_inline(gBrushPlaneOffset, GetDogScale(dog));
             HoldItemAheadAtDistance(item, distance);
@@ -478,7 +478,7 @@ void UpdateBrushItemModel(struct ItemObject *item) {
     if (item->mShadow == NULL) {
         return;
     }
-    viewDir = data_02159e94->mUnk_1c->mUnk_00.mForward;
+    viewDir = data_02159e94->mUnk_1c->mCamera.mForward;
     AddScaledVec3(gBrushPlaneOffset - gBrushShadowOffset, &viewDir, &item->mMotion.mPos,
                   &item->mShadow->mModelObject.mPos);
     item->mShadow->mModelObject.mPos.y = 0;

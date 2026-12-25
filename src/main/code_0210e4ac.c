@@ -258,7 +258,7 @@ void BurstBubble(struct ItemObject *item) {
     }
     CreateEmitterAtOrigin(particles, 0x14, PlaceBubbleBurstEmitter);
     work->mPresent = 0;
-    ComputeViewPos(func_020a5fcc(), &item->mMotion.mPos, &viewPos);
+    ComputeViewPos(GetFieldCamera(), &item->mMotion.mPos, &viewPos);
     PlayItemSoundAt(&item->mSound, 7, &viewPos);
     RequestItemAwaitTouch(item);
 }
@@ -391,7 +391,7 @@ void UpdateBubbleState3(struct ItemObject *item) {
         Vec3 across;
         Vec3 flatView;
 
-        view = data_02159e94->mUnk_1c->mUnk_00.mForward;
+        view = data_02159e94->mUnk_1c->mCamera.mForward;
         AddScaledVec3(0x4cd, &view, wandPos, &item->mMotion.mPos);
         item->mMotion.mPos.y += 0xee2;
         work->mEmitter = SPLManager_CreateEmitter(gEffects ? gEffects->mUnk_00 : NULL, 0xe, &item->mMotion.mPos);
@@ -402,7 +402,7 @@ void UpdateBubbleState3(struct ItemObject *item) {
         work->mEmitter->mUnk_54 = (s16) work->mSize;
         random = (s16) NextBubbleRandom();
         sideSpeed = MUL_FIXED12_ROUNDED_S64((s16) NextBubbleRandom(), 0x290) - 0x148;
-        eye = data_02159e94->mUnk_1c->mUnk_00.mPos;
+        eye = data_02159e94->mUnk_1c->mCamera.mPos;
         VEC_Subtract(&item->mMotion.mPos, &eye, &toward);
         toward.y = 0;
         flatView = view;

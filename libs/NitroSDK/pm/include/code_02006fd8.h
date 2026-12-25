@@ -246,7 +246,7 @@ struct Unk020dcb40 {
     /* 4 */ s32 mUnk_04;
 };
 
-struct Unk021555f4;
+struct FieldCamera;
 
 struct ObjectNode {
     /* 00 */ u8 mUnk_00;
@@ -263,7 +263,7 @@ struct ObjectNode {
 
 struct Unk0203b934_108 {
     /* 000 */ struct ObjectNode mUnk_00;
-    /* 01c */ struct Unk021555f4 *mUnk_1c;
+    /* 01c */ struct FieldCamera *mUnk_1c;
     /* 020 */ s32 mUnk_20;
     /* 024 */ u16 mUnk_24;
     /* 026 */ s16 mUnk_26;

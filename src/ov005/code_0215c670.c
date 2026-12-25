@@ -183,7 +183,7 @@ void func_ov005_0215c684(struct DogObject *a0) {
             a0->mStep = 0;
         }
     }
-    a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+    a0->mLookTargetPos = data_02159e94->mUnk_1c->mCamera.mPos;
     if (a0->mNextAnimIds[0] == 0x21c && IsDogAnimAtEnd(a0) != 0) {
         SetDogNextAnim(a0, 0, 0x2f);
     }

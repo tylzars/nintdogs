@@ -156,7 +156,7 @@ s32 InitNinlogoScreen(void) {
     struct DisplaySettings *display;
     void *charFile;
     void *paletteFile;
-    struct Unk020bad7c *screenData;
+    struct CameraPathData *screenData;
     NNSG3dResMdlSet *modelSet;
     NNSG3dResDictEntryHeader *v20;
     s32 i;

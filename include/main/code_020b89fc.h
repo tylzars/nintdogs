@@ -5,7 +5,7 @@
 #include "code_020a5ee4.h"
 #include "code_020142a4.h"
 
-struct Unk021555f4;
+struct FieldCamera;
 struct EaseFunctions;
 struct Unk020b89fc;
 struct Unk020b8774B;
@@ -23,4 +23,4 @@ struct EaseFunctions {
 
 extern struct EaseFunctions data_02134f84;
 
-void UpdateDogCamera(struct Unk020b89fc *camera, struct Unk021555f4 *fieldCamera);
+void UpdateDogCamera(struct Unk020b89fc *camera, struct FieldCamera *fieldCamera);
