@@ -220,7 +220,7 @@ void SetupAgPointOpen(struct AgPointScreen *screen) {
 }
 
 void AdvanceAgPointOpen(struct AgPointScreen *frames) {
-    frames->mStateFrames = frames->mStateFrames + 1;
+    frames->mStateFrames++;
     if (frames->mStateFrames >= 0x10) {
         data_0215a008->mOpenDone = 1;
     }

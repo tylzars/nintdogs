@@ -106,8 +106,8 @@ void func_02003250(struct Unk021540d0 *a0) {
     GX_SetGraphicsMode(1, 0, 1);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x300;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
-    reg_G2_BG1CNT = reg_G2_BG1CNT & ~3;
-    reg_G2_BG1CNT = reg_G2_BG1CNT & ~0x40;
+    reg_G2_BG1CNT &= ~3;
+    reg_G2_BG1CNT &= ~0x40;
     func_02006018();
     func_02005f74();
     v7 = 0;

@@ -102,7 +102,7 @@ void func_02110104(struct ItemObject *a0) {
     v13 = FX_Div(v1->mUnk_04 << 0xc, 0x32000);
     v14 = v2 << 1;
     v1->mUnk_08 = MUL_FIXED12_ROUNDED(v13, 0x2000);
-    v1->mUnk_0c = v1->mUnk_0c + v1->mUnk_08;
+    v1->mUnk_0c += v1->mUnk_08;
     v15 = MUL_FIXED12_ROUNDED_S64(v14, 0x29);
     if (v15 > 0x29) {
         v15 = 0x29;
@@ -144,15 +144,15 @@ void func_02110104(struct ItemObject *a0) {
     }
     v26 = 0x1000 - v2;
     v27 = MUL_FIXED12_ROUNDED_S64(v2, 6);
-    a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y + (v27 - MUL_FIXED12_ROUNDED_S64(v26, 0x12));
+    a0->mMotion.mVelocity.y += (v27 - MUL_FIXED12_ROUNDED_S64(v26, 0x12));
     v28 = &a0->mMotion.mVelocity.y;
     if (a0->mMotion.mVelocity.y < 0) {
-        *v28 = *v28 + v27;
+        *v28 += v27;
         if (a0->mMotion.mPos.y < 0x1000) {
-            *v28 = *v28 + v27;
+            *v28 += v27;
         }
         if (a0->mMotion.mPos.y < 0x800) {
-            a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y + v27;
+            a0->mMotion.mVelocity.y += v27;
         }
     }
     v29 = b48.y;

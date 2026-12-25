@@ -97,7 +97,7 @@ void InitShopScreen(s32 shopKind) {
     func_020066f0(2, func_02006724);
     func_020066f0(3, NopShopCallback3);
     func_020042d8(CreateShopDisplay(heap));
-    reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
+    reg_GX_POWCNT |= 0x8000;
     func_020d44f4();
     func_020c9304(heap);
     func_020c9154(&sceneParams);

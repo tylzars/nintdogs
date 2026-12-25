@@ -36,7 +36,7 @@ void func_020bd200(struct Unk020bd200 *a0, struct Unk021555f4 *a1) {
     v1 = a0->mUnk_00;
     switch (v1) {
         case 0:
-            a0->mUnk_04 = a0->mUnk_04 + 0x20;
+            a0->mUnk_04 += 0x20;
             func_020b2da0(&b0, a0->mUnk_04);
             break;
         case 1:

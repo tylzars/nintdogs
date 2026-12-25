@@ -202,18 +202,18 @@ s32 func_020b1bec(Vec3 *a0, s32 a1, s32 a2, Vec3 *a3, Vec3 *a4) {
         v6 = a0->x;
         if (v6 >= 0) {
             if (a4->x <= 0) {
-                a3->x = a3->x + MUL_FIXED12_ROUNDED(v6, v5);
+                a3->x += MUL_FIXED12_ROUNDED(v6, v5);
             }
         } else if (a4->x >= 0) {
-            a3->x = a3->x + MUL_FIXED12_ROUNDED(v6, v5);
+            a3->x += MUL_FIXED12_ROUNDED(v6, v5);
         }
         v7 = a0->z;
         if (v7 >= 0) {
             if (a4->z <= 0) {
-                a3->z = a3->z + MUL_FIXED12_ROUNDED(v7, v5);
+                a3->z += MUL_FIXED12_ROUNDED(v7, v5);
             }
         } else if (a4->z >= 0) {
-            a3->z = a3->z + MUL_FIXED12_ROUNDED(v7, v5);
+            a3->z += MUL_FIXED12_ROUNDED(v7, v5);
         }
         return 1;
     }

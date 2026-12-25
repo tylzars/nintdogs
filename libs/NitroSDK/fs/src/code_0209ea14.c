@@ -202,7 +202,7 @@ void UpdateDogColorSelectSceneMain(struct DogColorSelectScene *scene) {
             SetKeepTouchEnabled(0);
             return;
         case 1:
-            scene->mStateFrames = scene->mStateFrames + 1;
+            scene->mStateFrames++;
             if (scene->mStateFrames <= 0xa) {
                 return;
             }
@@ -216,7 +216,7 @@ void UpdateDogColorSelectSceneMain(struct DogColorSelectScene *scene) {
             func_02102df4(2, (u16) ((*dogIndex << 1) + 0xd), 0, 0);
             return;
         case 2:
-            scene->mStateFrames = scene->mStateFrames + 1;
+            scene->mStateFrames++;
             if (scene->mStateFrames <= 0xa) {
                 return;
             }

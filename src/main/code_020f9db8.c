@@ -294,7 +294,7 @@ void UpdateDsScript(struct Unk020f4f70 *script) {
             if (script->mListNumber < script->mListCount) {
                 SetDsPointBg(2);
             }
-            script->mListNumber = script->mListNumber + 1;
+            script->mListNumber++;
             return;
         case 0xb:
             if (script->mScript.mFinished == 0) {
@@ -638,7 +638,7 @@ void SetupScriptSceneEnter(struct Unk020f4f70 *script) {
 void UpdateScriptSceneEnter(struct Unk020f4f70 *script) {
     s32 level;
 
-    script->mSlideLevel = script->mSlideLevel + 1;
+    script->mSlideLevel++;
     level = script->mSlideLevel;
     if (level > 0x10) {
         FinishConsoleSceneEnter();
@@ -654,7 +654,7 @@ void SetupScriptSceneLeave(struct Unk020f4f70 *script) {
 void UpdateScriptSceneLeave(struct Unk020f4f70 *script) {
     s32 level;
 
-    script->mSlideLevel = script->mSlideLevel - 1;
+    script->mSlideLevel--;
     level = script->mSlideLevel;
     if (level < 0) {
         gConsole->mLeaveDone = TRUE;

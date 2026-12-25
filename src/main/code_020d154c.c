@@ -278,7 +278,7 @@ void func_020d1cdc(struct SaveArea *a0, s32 a1, s32 a2) {
         v3->mUnk_00 = 0x544f5458;
         v3->mUnk_04 = func_020d1cdc_inline(v2, v1) ^ 0xffff;
     }
-    v3->mUnk_06 = v3->mUnk_06 | 2;
+    v3->mUnk_06 |= 2;
 }
 
 void func_020d1bd4(s32 a0, s32 a1, s32 a2, s32 a3) {
@@ -307,7 +307,7 @@ void func_020d1bd4(s32 a0, s32 a1, s32 a2, s32 a3) {
         v6->mUnk_00.mUnk_11 = v8->mDay;
         v6->mUnk_00.mUnk_12 = v8->mMonth;
         v6->mUnk_00.mUnk_13 = v4->mUnk_1c.mYear;
-        v5->mDirtyFlags = v5->mDirtyFlags | 1;
+        v5->mDirtyFlags |= 1;
     }
     v10 = func_020d28d8(a0, a1);
     if (!v10->mBuffers[0]) {

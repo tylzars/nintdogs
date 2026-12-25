@@ -327,14 +327,14 @@ void *func_020c72e8(struct Unk0207d42cB **a0, s32 a1) {
 
 void func_020c729c(u8 *a0, s32 a1, s32 a2, s32 a3) {
     snprintf(a0, a1, "%s", data_02130384[a2].mArcCode);
-    a0[4] = a0[4] + a3;
+    a0[4] += a3;
 }
 
 void func_020c722c(char *a0, s32 a1, s32 a2, s32 a3) {
     u8 b0[16];
 
     snprintf(b0, 0x10, "%s", data_02130384[a2].mArcCode);
-    b0[4] = b0[4] + a3;
+    b0[4] += a3;
     snprintf(a0, a1, "/DogArc/%s.narc", b0);
 }
 
@@ -557,7 +557,7 @@ void func_020c6a7c(NNSFndHeapHandle a0, s32 a1, s32 a2, struct DogIconImages *a3
 
     v1 = "NDI";
     snprintf(b4, 6, "%s", data_02130384[a1].mArcCode);
-    b4[4] = b4[4] + a2;
+    b4[4] += a2;
     snprintf(b10, 0x40, "/DogIconArc/%s.narc", b4);
     v2 = 0;
     a3->mCellLayout = 0;

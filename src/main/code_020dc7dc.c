@@ -234,7 +234,7 @@ void func_020de854(struct Unk0203b934_108 *a0) {
             if (v10 == -1) {
                 if (func_020219c8(v8) != 0) {
                     a0->mUnk_34 = -4;
-                    a0->mUnk_38 = a0->mUnk_38 | (1 << v7);
+                    a0->mUnk_38 |= (1 << v7);
                 }
             } else {
                 switch (v10) {
@@ -261,7 +261,7 @@ void func_020de854(struct Unk0203b934_108 *a0) {
             a0->mUnk_34 = func_020de854_inline(v4);
             v6 = data_02158ac4->mResultSlot;
             if (v6 >= 0) {
-                a0->mUnk_38 = a0->mUnk_38 | (1 << v6);
+                a0->mUnk_38 |= (1 << v6);
             }
         } else if (v4->mUnk_10 != 0) {
             a0->mUnk_34 = -5;

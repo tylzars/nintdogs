@@ -104,11 +104,11 @@ s32 func_ov004_0216c78c(void) {
     s32 v5;
 
     v1 = data_ov004_0216e3c4->mUnk_00;
-    v1->mUnk_00.mModelFlags = v1->mUnk_00.mModelFlags | 1;
+    v1->mUnk_00.mModelFlags |= 1;
     v2 = data_ov004_0216e3c4->mUnk_04;
-    v2->mUnk_00.mModelFlags = v2->mUnk_00.mModelFlags | 1;
+    v2->mUnk_00.mModelFlags |= 1;
     v3 = data_ov004_0216e3c4->mUnk_08;
-    v3->mUnk_00.mModelFlags = v3->mUnk_00.mModelFlags | 1;
+    v3->mUnk_00.mModelFlags |= 1;
     v4 = data_ov004_0216e3c4->mUnk_0c;
     v5 = v4->mUnk_00.mModelFlags | 1;
     v4->mUnk_00.mModelFlags = v5;
@@ -228,7 +228,7 @@ void func_ov004_0216c22c(struct Unkov004_0216c680 *a0) {
         a0->mUnk_00.mPos.y = b0[0].y + MUL_FIXED12_ROUNDED(v4, b0[1].y + b0[2].y + b0[3].y);
         a0->mUnk_00.mPos.z = b0[0].z + MUL_FIXED12_ROUNDED(v4, b0[1].z + b0[2].z + b0[3].z);
     } else {
-        a0->mUnk_00.mModelFlags = a0->mUnk_00.mModelFlags | 1;
+        a0->mUnk_00.mModelFlags |= 1;
     }
     func_01ffe160(a0);
 }

@@ -11,7 +11,7 @@ void func_ov003_02172e74(struct DogObject *a0) {
     u16 v4;
     struct Unk0200c360 *v7;
 
-    a0->mStep = a0->mStep + 1;
+    a0->mStep++;
     if (a0->mStep > 0x12c) {
         v1 = a0->mLookMode;
         switch (v1) {

@@ -268,7 +268,7 @@ void func_020e74d8(struct DogShowModeWork *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
                 RequestDsTrickResult(0, v1->mUnk_02, a4);
                 return;
             }
-            a0->mMissCount = a0->mMissCount + 1;
+            a0->mMissCount++;
             if (a0->mMissCount > 0x64) {
                 a0->mMissCount = 0x64;
             }
@@ -276,11 +276,11 @@ void func_020e74d8(struct DogShowModeWork *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
             return;
         case 1:
             if (v1->mUnk_00 == a0->mHoldTrick) {
-                a0->mMatchCount = a0->mMatchCount + 1;
+                a0->mMatchCount++;
                 RequestDsTrickResult(1, v1->mUnk_02, a4);
                 return;
             }
-            a0->mMissCount = a0->mMissCount + 1;
+            a0->mMissCount++;
             if (a0->mMissCount > 0x64) {
                 a0->mMissCount = 0x64;
             }
@@ -350,12 +350,12 @@ void func_020e7324(struct DogShowModeWork *a0, s32 a1) {
         v6 = &v2->mRoundPoints[a0->mRoundIndex];
         switch (v4) {
             case 0:
-                *v6 = *v6 - a0->mMissCount * 0xa;
+                *v6 -= a0->mMissCount * 0xa;
                 v7 = a0->mMatchCount;
                 if (v7 == 0) {
-                    *v6 = *v6 - 0xc8;
+                    *v6 -= 0xc8;
                 } else {
-                    *v6 = *v6 - (a0->mListCount - v7) * 0x14;
+                    *v6 -= (a0->mListCount - v7) * 0x14;
                 }
                 break;
             case 1:
@@ -363,23 +363,23 @@ void func_020e7324(struct DogShowModeWork *a0, s32 a1) {
                 if (v8 < 0) {
                     v8 = 0;
                 }
-                *v6 = *v6 - v8 / 0x3c * 0xa;
+                *v6 -= v8 / 0x3c * 0xa;
                 v9 = a0->mMatchCount;
                 if (v9 == 0) {
-                    *v6 = *v6 - 0xc8;
+                    *v6 -= 0xc8;
                 } else {
-                    *v6 = *v6 - (a0->mListCount - v9) * 0x14;
+                    *v6 -= (a0->mListCount - v9) * 0x14;
                 }
                 break;
             case 2:
                 v10 = a0->mMissCount;
-                *v6 = *v6 - v10 / 2 * 0xa;
+                *v6 -= v10 / 2 * 0xa;
                 v11 = a0->mMatchCount;
                 if (v11 == 0) {
-                    *v6 = *v6 - 0xc8;
+                    *v6 -= 0xc8;
                 } else {
                     v12 = a0->mListCount - v11;
-                    *v6 = *v6 - v12 / 2 * 0x14;
+                    *v6 -= v12 / 2 * 0x14;
                 }
                 break;
         }

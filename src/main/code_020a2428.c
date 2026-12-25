@@ -374,7 +374,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
             }
             break;
         case HOTEL_SELECT_STATE_FLASH:
-            scene->mStateFrames = scene->mStateFrames + 1;
+            scene->mStateFrames++;
             if (scene->mStateFrames > 0xa) {
                 flashSource = scene->mPickSource;
                 switch (flashSource) {

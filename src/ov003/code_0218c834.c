@@ -934,7 +934,7 @@ s32 func_ov003_02196034(struct DogObject *a0, s32 a1) {
         a0->mLookMode = 0;
         a0->mUnk_948 = 5;
     }
-    a0->mUnk_488 = a0->mUnk_488 + 1;
+    a0->mUnk_488++;
     if (func_ov003_02196338(a0) != 0) {
         return 1;
     }
@@ -986,7 +986,7 @@ s32 func_ov003_02195e78(struct DogObject *a0) {
     s32 v5;
 
     v1 = func_020361ac(a0);
-    a0->mUnk_488 = a0->mUnk_488 + 1;
+    a0->mUnk_488++;
     if (func_ov003_0218fd34_inline2(a0, v1) != 0) {
         return 1;
     }
@@ -1277,7 +1277,7 @@ void func_ov003_0219532c(struct DogObject *a0) {
     if (func_0203560c(a0, v6) != 0) {
         return;
     }
-    a0->mUnk_488 = a0->mUnk_488 + 1;
+    a0->mUnk_488++;
     if (func_ov003_0218fd34_inline2(a0, v6) != 0) {
         return;
     }
@@ -1346,7 +1346,7 @@ void func_ov003_021950a8(struct DogObject *a0) {
     if (func_0203560c(a0, v1) != 0) {
         return;
     }
-    a0->mUnk_488 = a0->mUnk_488 + 1;
+    a0->mUnk_488++;
     if (func_ov003_0218fd34_inline2(a0, v1) != 0) {
         return;
     }
@@ -1450,7 +1450,7 @@ void func_ov003_02194c60(struct DogObject *a0) {
         v1 = func_02009f28(&b84, &b96) == 0;
         v2 = b108.y < 0x800;
         if (v3->mStatus.mState != 3) {
-            a0->mStep = a0->mStep + 1;
+            a0->mStep++;
         }
     }
     if (func_02028714(a0, 0, 1) != 0) {
@@ -1459,7 +1459,7 @@ void func_ov003_02194c60(struct DogObject *a0) {
     if (func_0203560c(a0, v3) != 0) {
         return;
     }
-    a0->mUnk_488 = a0->mUnk_488 + 1;
+    a0->mUnk_488++;
     if (func_ov003_0218fd34_inline2(a0, v3) != 0) {
         return;
     }
@@ -1531,7 +1531,7 @@ void func_ov003_021949dc(struct DogObject *a0) {
     if (func_0203560c(a0, v1) != 0) {
         return;
     }
-    a0->mUnk_488 = a0->mUnk_488 + 1;
+    a0->mUnk_488++;
     if (func_ov003_0218fd34_inline2(a0, v1) != 0) {
         return;
     }
@@ -1851,9 +1851,9 @@ void func_ov003_021937f4(struct DogObject *a0) {
                 v10 = FX_Sqrt(v8);
                 v11 = func_01ff8958(v10 - v9, v10) >> 4;
                 v12 = b0.x;
-                a0->mVelocity.x = a0->mVelocity.x + MUL_FIXED12_ROUNDED(v12, v11);
+                a0->mVelocity.x += MUL_FIXED12_ROUNDED(v12, v11);
                 v13 = b0.z;
-                a0->mVelocity.z = a0->mVelocity.z + MUL_FIXED12_ROUNDED(v13, v11);
+                a0->mVelocity.z += MUL_FIXED12_ROUNDED(v13, v11);
             }
             func_0200c564(a0, &a0->mFaceTargetPos);
         }
@@ -1867,7 +1867,7 @@ void func_ov003_021937f4(struct DogObject *a0) {
     func_02014188(a0, 1);
     func_0208a418(&a0->mSound, 0x27);
     func_02028714(a0, 0, 1);
-    a0->mUnk_488 = a0->mUnk_488 + 1;
+    a0->mUnk_488++;
     if (func_ov003_0218d07c_inline2(a0, v1) != 0) {
         a0->mPendingEventKind = 0;
         func_0202749c(a0, -1);
@@ -1935,7 +1935,7 @@ void func_ov003_021934f4(struct DogObject *a0) {
         v5 = func_02028114(a0);
         func_0202507c(a0, 5, 0x11, MUL_FIXED12_ROUNDED(v5, -0x276));
     }
-    a0->mUnk_488 = a0->mUnk_488 + 1;
+    a0->mUnk_488++;
     if (func_ov003_0218d07c_inline2(a0, v1) != 0) {
         a0->mPendingEventKind = 0;
         func_0202749c(a0, -1);
@@ -2403,7 +2403,7 @@ void func_ov003_0219219c(struct DogObject *a0) {
     if (func_0203560c(a0, v2) != 0) {
         return;
     }
-    a0->mUnk_488 = a0->mUnk_488 + 1;
+    a0->mUnk_488++;
     if (func_ov003_0218fd34_inline2(a0, v2) != 0) {
         return;
     }
@@ -2516,7 +2516,7 @@ void func_ov003_02191cf4(struct DogObject *a0) {
     if (func_0203560c(a0, v2) != 0) {
         return;
     }
-    a0->mUnk_488 = a0->mUnk_488 + 1;
+    a0->mUnk_488++;
     if (func_ov003_0218fd34_inline2(a0, v2) != 0) {
         return;
     }
@@ -2680,7 +2680,7 @@ void func_ov003_021915ac(struct DogObject *a0) {
     if (func_0203560c(a0, v1) != 0) {
         return;
     }
-    a0->mUnk_488 = a0->mUnk_488 + 1;
+    a0->mUnk_488++;
     if (func_ov003_0218fd34_inline2(a0, v1) != 0) {
         return;
     }
@@ -3035,7 +3035,7 @@ void func_ov003_021902c8(struct DogObject *a0) {
     if (func_0203560c(a0, v9) != 0) {
         return;
     }
-    a0->mUnk_488 = a0->mUnk_488 + 1;
+    a0->mUnk_488++;
     if (func_ov003_0218fd34_inline2(a0, v9) != 0) {
         return;
     }
@@ -3098,7 +3098,7 @@ void func_ov003_0218ffd0(struct DogObject *a0, s32 a1) {
     if (func_0203560c(a0, v9) != 0) {
         return;
     }
-    a0->mUnk_488 = a0->mUnk_488 + 1;
+    a0->mUnk_488++;
     if (func_ov003_0218fd34_inline2(a0, v9) != 0) {
         return;
     }
@@ -3162,7 +3162,7 @@ void func_ov003_0218fd34(struct DogObject *a0) {
     if (func_0203560c(a0, v8) != 0) {
         return;
     }
-    a0->mUnk_488 = a0->mUnk_488 + 1;
+    a0->mUnk_488++;
     if (func_ov003_0218fd34_inline2(a0, v8) != 0) {
         return;
     }
@@ -3264,7 +3264,7 @@ void func_ov003_0218f8c0(struct DogObject *a0) {
         if (data_02159e94->mUnk_88 > -0xa && func_ov003_0218e274_inline3(a0) != 0) {
             a0->mStep = 0;
         } else {
-            a0->mStep = a0->mStep + 1;
+            a0->mStep++;
         }
         func_0202f694(a0);
         if (a0->mStep == 0) {
@@ -3279,7 +3279,7 @@ void func_ov003_0218f8c0(struct DogObject *a0) {
             v7 = &b28;
             VEC_Subtract(v7, &a0->mUnk_2dc, v7);
             func_01ff832c(0x3000, &b28, &b4, &a0->mLookTargetPos);
-            a0->mLookTargetPos.y = a0->mLookTargetPos.y + ((b28.y >> 5) - 0x1400);
+            a0->mLookTargetPos.y += ((b28.y >> 5) - 0x1400);
             if (VEC_DotProduct(&b28, &b16) > 0) {
                 a0->mUnk_12e = 0xf400;
             } else {
@@ -3287,17 +3287,17 @@ void func_ov003_0218f8c0(struct DogObject *a0) {
             }
         } else {
             a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
-            a0->mLookTargetPos.y = a0->mLookTargetPos.y - 0x1000;
+            a0->mLookTargetPos.y -= 0x1000;
             a0->mUnk_12e = 0;
         }
         if (a0->mStep == 0 && func_ov003_0218f8c0_inline4() > 2) {
-            a0->mUnk_48c = a0->mUnk_48c - 2;
+            a0->mUnk_48c -= 2;
             if (a0->mUnk_48c < 0x11) {
                 a0->mUnk_48c = 0x11;
             }
-            a0->mUnk_468 = a0->mUnk_468 + 1;
+            a0->mUnk_468++;
         } else {
-            a0->mUnk_468 = a0->mUnk_468 - 2;
+            a0->mUnk_468 -= 2;
             if (a0->mUnk_468 < 0) {
                 a0->mUnk_468 = 0;
             }
@@ -3596,12 +3596,12 @@ void func_ov003_0218ed04(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
             v36 = &b0;
             func_01ff832c(v26 - v2, &b48, v36, v36);
         }
-        a0->mVelocity.x = a0->mVelocity.x + (b0.x >> 6);
-        a0->mVelocity.z = a0->mVelocity.z + (b0.z >> 6);
+        a0->mVelocity.x += (b0.x >> 6);
+        a0->mVelocity.z += (b0.z >> 6);
     }
     func_02014188(a0, a1);
     func_0208a418(&a0->mSound, 0x27);
-    a0->mUnk_48c = a0->mUnk_48c - 1;
+    a0->mUnk_48c--;
     if (func_ov003_02195e78(a0) != 0) {
         return;
     }
@@ -3915,7 +3915,7 @@ void func_ov003_0218ded0(struct DogObject *a0) {
     v7 = &a0->mLookTargetPos;
     *v6 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
     func_01ff832c(0x3000, &b12, v6, v7);
-    a0->mLookTargetPos.y = a0->mLookTargetPos.y + (b12.y * 3 - 0x5000);
+    a0->mLookTargetPos.y += (b12.y * 3 - 0x5000);
     if (func_02009ea8((Vec3 *) &b12, (Vec3 *) &b0) != 0) {
         a0->mUnk_12e = 0xf400;
     } else {
@@ -3925,11 +3925,11 @@ void func_ov003_0218ded0(struct DogObject *a0) {
     v9 = func_02028120(a0);
     v10 = MUL_FIXED12_ROUNDED(v9, v8);
     if (func_020dc448(data_0214da80, &a0->mUnk_378, MUL_FIXED12_ROUNDED(v10, 0x1004)) == 0) {
-        a0->mStep = a0->mStep + 1;
+        a0->mStep++;
     } else {
         a0->mStep = 0;
     }
-    a0->mUnk_488 = a0->mUnk_488 + 1;
+    a0->mUnk_488++;
     if (func_ov003_0218d07c_inline2(a0, v1) != 0) {
         return;
     }
@@ -4114,13 +4114,13 @@ void func_ov003_0218d81c(struct DogObject *a0) {
         func_02039128(a0);
         a0->mFaceTargetPos = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
         func_020dc53c(data_0214da80, &a0->mLookTargetPos, &a0->mUnk_2e8);
-        a0->mLookTargetPos.y = a0->mLookTargetPos.y + 0x4000;
+        a0->mLookTargetPos.y += 0x4000;
         func_02037130(a0, 0x300);
     }
     a0->mVelocity.x = 0;
     a0->mVelocity.y = 0;
     a0->mVelocity.z = 0;
-    a0->mUnk_488 = a0->mUnk_488 + 1;
+    a0->mUnk_488++;
     if (data_02159e7c->mUnk_00 == 0x8003) {
         return;
     }
@@ -4159,7 +4159,7 @@ void func_ov003_0218d548(struct DogObject *a0, s32 a1, s32 a2) {
             func_0203e5ac(a0, 0, a2);
             func_02026b9c(a0);
             a0->mUnk_98 = 1;
-            a0->mStep = a0->mStep + 1;
+            a0->mStep++;
             if (a0->mStep > 0x12c) {
                 a0->mStep = 0;
             }
@@ -4175,7 +4175,7 @@ void func_ov003_0218d548(struct DogObject *a0, s32 a1, s32 a2) {
     if (a2 == -1 && a0->mPendingEventKind == 0x20) {
         a0->mPendingEventKind = 0;
     }
-    a0->mUnk_488 = a0->mUnk_488 + 1;
+    a0->mUnk_488++;
     if (func_ov003_0218d07c_inline2(a0, v1) != 0) {
         func_02033dd4(a0);
         return;
@@ -4367,7 +4367,7 @@ void func_ov003_0218d07c(struct DogObject *a0) {
     if (a0->mPendingEventKind == 0x20) {
         a0->mPendingEventKind = 0;
     }
-    a0->mUnk_488 = a0->mUnk_488 + 1;
+    a0->mUnk_488++;
     if (func_ov003_0218d07c_inline2(a0, v1) != 0) {
         return;
     }
@@ -4467,7 +4467,7 @@ void func_ov003_0218cbd4(struct DogObject *a0) {
                     a0->mUnk_470 = v7;
                     func_020914bc(a0, v7);
                 }
-                a0->mUnk_122 = a0->mUnk_122 + 1;
+                a0->mUnk_122++;
                 if (a0->mUnk_46c > 0x78) {
                     a0->mUnk_46c = 0x78;
                 }
@@ -4490,7 +4490,7 @@ void func_ov003_0218cbd4(struct DogObject *a0) {
     if (func_0202d6c0(a0) == 0 && func_0202c9f0(a0, 1) != 0) {
         return;
     }
-    a0->mUnk_46c = a0->mUnk_46c - 1;
+    a0->mUnk_46c--;
     if (a0->mUnk_46c > 0) {
         return;
     }

@@ -99,8 +99,8 @@ const SNDCommand *SND_RecvCommandReply(u32 flags) {
         sFreeList = head;
     }
     sFreeListEnd = tail;
-    sWaitingCommandListCount = sWaitingCommandListCount - 1;
-    sFinishedTag = sFinishedTag + 1;
+    sWaitingCommandListCount--;
+    sFinishedTag++;
     OS_RestoreInterrupts(enabled);
     return head;
 }

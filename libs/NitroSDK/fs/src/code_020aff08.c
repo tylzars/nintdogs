@@ -41,7 +41,7 @@ s32 func_020aff08(struct ItemObject *a0, s32 a1, void *a2, void *a3, s32 a4, voi
                 }
                 if (func_020344e8(v8) != 0 && a0->mStatus.mContactTimer == 0 && (a0->mContactFlags & 7) == 0 &&
                     func_020b1ddc(v8, &a0->mMotion.mPos, a1, v1) != 0) {
-                    a0->mContactFlags = a0->mContactFlags | (1 << v6);
+                    a0->mContactFlags |= (1 << v6);
                     a9(a0, v6);
                     v2 = 1;
                 }

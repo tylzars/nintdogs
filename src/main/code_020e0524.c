@@ -39,7 +39,7 @@ void func_020e10cc(struct Unk020e0e90 *a0) {
         func_0208f350(1);
     }
     if (a0->mUnk_1e < 2) {
-        a0->mUnk_1c = a0->mUnk_1c + 1;
+        a0->mUnk_1c++;
         v1 = a0->mUnk_20;
         if (v1 > 0) {
             a0->mUnk_20 = v1 - 1;
@@ -48,12 +48,12 @@ void func_020e10cc(struct Unk020e0e90 *a0) {
         }
         if ((gTouchState.mFlags & 2) != 0 && a0->mUnk_20 < 0x23) {
             a0->mUnk_1c = 0;
-            a0->mUnk_1e = a0->mUnk_1e + 1;
+            a0->mUnk_1e++;
             a0->mUnk_20 = 0x2d;
             func_020e11cc();
         }
     } else {
-        a0->mUnk_22 = a0->mUnk_22 + 1;
+        a0->mUnk_22++;
         if ((gTouchState.mFlags & 2) != 0) {
             func_020e11cc();
         }
@@ -70,7 +70,7 @@ void func_020e10cc(struct Unk020e0e90 *a0) {
 void func_020e0e90(struct Unk020e0e90 *a0) {
     switch (a0->mUnk_04) {
         case 0:
-            a0->mUnk_06 = a0->mUnk_06 + 1;
+            a0->mUnk_06++;
             if (a0->mUnk_06 >= 2) {
                 a0->mUnk_04 = 0x100;
                 a0->mUnk_06 = 0;
@@ -92,7 +92,7 @@ void func_020e0e90(struct Unk020e0e90 *a0) {
             func_0208ff8c(0x52);
             return;
         case 0x101:
-            a0->mUnk_06 = a0->mUnk_06 + 1;
+            a0->mUnk_06++;
             if (a0->mUnk_06 < 4) {
                 return;
             }
@@ -101,7 +101,7 @@ void func_020e0e90(struct Unk020e0e90 *a0) {
             func_020db638(1);
             return;
         case 0x102:
-            a0->mUnk_06 = a0->mUnk_06 + 1;
+            a0->mUnk_06++;
             if (a0->mUnk_06 < 2) {
                 return;
             }
@@ -113,7 +113,7 @@ void func_020e0e90(struct Unk020e0e90 *a0) {
             func_020e10cc(a0);
             return;
         case 0x104:
-            a0->mUnk_06 = a0->mUnk_06 + 1;
+            a0->mUnk_06++;
             if (a0->mUnk_06 < 0x5a) {
                 return;
             }
@@ -122,12 +122,12 @@ void func_020e0e90(struct Unk020e0e90 *a0) {
             func_020a5a00();
             return;
         case 0x105:
-            a0->mUnk_06 = a0->mUnk_06 + 1;
+            a0->mUnk_06++;
             a0->mUnk_04 = 0x106;
             a0->mUnk_06 = 0;
             return;
         case 0x106:
-            a0->mUnk_06 = a0->mUnk_06 + 1;
+            a0->mUnk_06++;
             if (a0->mUnk_06 >= 0x1e) {
                 a0->mUnk_04 = 1;
                 a0->mUnk_0c = 1;
@@ -159,7 +159,7 @@ void func_020e0dfc(struct Unk0203b934_108 *a0) {
     a0->mUnk_24 = 2;
     a0->mUnk_26 = 0x1a;
     a0->mUnk_7c = func_020cf600();
-    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT &= ~0x8000;
 }
 
 void func_020e0de4(void) {

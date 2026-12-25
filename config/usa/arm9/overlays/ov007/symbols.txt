@@ -95,39 +95,39 @@ gBtStateNames kind:data(any) addr:0x0215e4d4
 @1146 kind:data(any) addr:0x0215e588 local
 gRelayP2pStatusNames kind:data(any) addr:0x0215e5a0
 gRelayBlockUserId kind:data(any) addr:0x0215e5b8
-@1933 kind:data(any) addr:0x0215e5d8 local
-@1934 kind:data(any) addr:0x0215e5dc local
-@1935 kind:data(any) addr:0x0215e5ec local
-@1936 kind:data(any) addr:0x0215e608 local
-@1978 kind:data(any) addr:0x0215e61c local
-@1979 kind:data(any) addr:0x0215e630 local
-@1980 kind:data(any) addr:0x0215e640 local
-@1981 kind:data(any) addr:0x0215e644 local
-@1982 kind:data(any) addr:0x0215e648 local
-@1983 kind:data(any) addr:0x0215e64c local
-@2029 kind:data(any) addr:0x0215e650 local
-@2030 kind:data(any) addr:0x0215e664 local
-@2031 kind:data(any) addr:0x0215e674 local
-@2032 kind:data(any) addr:0x0215e678 local
-@2033 kind:data(any) addr:0x0215e67c local
-@2034 kind:data(any) addr:0x0215e680 local
+@1932 kind:data(any) addr:0x0215e5d8 local
+@1933 kind:data(any) addr:0x0215e5dc local
+@1934 kind:data(any) addr:0x0215e5ec local
+@1935 kind:data(any) addr:0x0215e608 local
+@1977 kind:data(any) addr:0x0215e61c local
+@1978 kind:data(any) addr:0x0215e630 local
+@1979 kind:data(any) addr:0x0215e640 local
+@1980 kind:data(any) addr:0x0215e644 local
+@1981 kind:data(any) addr:0x0215e648 local
+@1982 kind:data(any) addr:0x0215e64c local
+@2028 kind:data(any) addr:0x0215e650 local
+@2029 kind:data(any) addr:0x0215e664 local
+@2030 kind:data(any) addr:0x0215e674 local
+@2031 kind:data(any) addr:0x0215e678 local
+@2032 kind:data(any) addr:0x0215e67c local
+@2033 kind:data(any) addr:0x0215e680 local
 gRelayDebugTitle kind:data(any) addr:0x0215e684
 gUtadaNetName kind:data(any) addr:0x0215e688
 gRelayArchiveName kind:data(any) addr:0x0215e698
-@4021 kind:data(any) addr:0x0215e69c local
-@4052 kind:data(any) addr:0x0215e6a0 local
-@4014 kind:data(any) addr:0x0215e6b0 local
-@4016 kind:data(any) addr:0x0215e6d0 local
-@4244 kind:data(any) addr:0x0215e6f0 local
-@4245 kind:data(any) addr:0x0215e700 local
-@4246 kind:data(any) addr:0x0215e714 local
-@4247 kind:data(any) addr:0x0215e730 local
-@4248 kind:data(any) addr:0x0215e748 local
-@4249 kind:data(any) addr:0x0215e75c local
-@4250 kind:data(any) addr:0x0215e770 local
-@4251 kind:data(any) addr:0x0215e784 local
-@4252 kind:data(any) addr:0x0215e79c local
-@4253 kind:data(any) addr:0x0215e7b4 local
+@4020 kind:data(any) addr:0x0215e69c local
+@4051 kind:data(any) addr:0x0215e6a0 local
+@4012 kind:data(any) addr:0x0215e6b0 local
+@4014 kind:data(any) addr:0x0215e6d0 local
+@4245 kind:data(any) addr:0x0215e6f0 local
+@4246 kind:data(any) addr:0x0215e700 local
+@4247 kind:data(any) addr:0x0215e714 local
+@4248 kind:data(any) addr:0x0215e730 local
+@4249 kind:data(any) addr:0x0215e748 local
+@4250 kind:data(any) addr:0x0215e75c local
+@4251 kind:data(any) addr:0x0215e770 local
+@4252 kind:data(any) addr:0x0215e784 local
+@4253 kind:data(any) addr:0x0215e79c local
+@4254 kind:data(any) addr:0x0215e7b4 local
 gP2pWork kind:bss addr:0x0215e7e0
 gP2pConnectSsid kind:bss addr:0x0215e7e4
 gRelayP2pWork kind:bss addr:0x0215e7fc

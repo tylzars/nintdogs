@@ -58,22 +58,22 @@ s32 NNSi_G3dAnmBlendJnt(NNSG3dJntAnmResult *result, NNSG3dAnmObj *anmObj, u32 no
             blendScaleVec_(&result->mScaleEx0, &b4.mScaleEx0, v12, b4.mFlag & 8);
             blendScaleVec_(&result->mScaleEx1, &b4.mScaleEx1, v12, b4.mFlag & 0x10);
             if ((b4.mFlag & 4) == 0) {
-                result->mTrans.x = result->mTrans.x + (s32) ((s64) v12 * b4.mTrans.x >> 12);
-                result->mTrans.y = result->mTrans.y + (s32) ((s64) v12 * b4.mTrans.y >> 12);
-                result->mTrans.z = result->mTrans.z + (s32) ((s64) v12 * b4.mTrans.z >> 12);
+                result->mTrans.x += (s32) ((s64) v12 * b4.mTrans.x >> 12);
+                result->mTrans.y += (s32) ((s64) v12 * b4.mTrans.y >> 12);
+                result->mTrans.z += (s32) ((s64) v12 * b4.mTrans.z >> 12);
             }
             if ((b4.mFlag & 2) == 0) {
-                result->mRot.mElements[0] = result->mRot.mElements[0] + (v12 * b4.mRot.mElements[0] >> 0xc);
-                result->mRot.mElements[1] = result->mRot.mElements[1] + (v12 * b4.mRot.mElements[1] >> 0xc);
-                result->mRot.mElements[2] = result->mRot.mElements[2] + (v12 * b4.mRot.mElements[2] >> 0xc);
-                result->mRot.mElements[3] = result->mRot.mElements[3] + (v12 * b4.mRot.mElements[3] >> 0xc);
-                result->mRot.mElements[4] = result->mRot.mElements[4] + (v12 * b4.mRot.mElements[4] >> 0xc);
-                result->mRot.mElements[5] = result->mRot.mElements[5] + (v12 * b4.mRot.mElements[5] >> 0xc);
+                result->mRot.mElements[0] += (v12 * b4.mRot.mElements[0] >> 0xc);
+                result->mRot.mElements[1] += (v12 * b4.mRot.mElements[1] >> 0xc);
+                result->mRot.mElements[2] += (v12 * b4.mRot.mElements[2] >> 0xc);
+                result->mRot.mElements[3] += (v12 * b4.mRot.mElements[3] >> 0xc);
+                result->mRot.mElements[4] += (v12 * b4.mRot.mElements[4] >> 0xc);
+                result->mRot.mElements[5] += (v12 * b4.mRot.mElements[5] >> 0xc);
             } else {
-                result->mRot.mElements[0] = result->mRot.mElements[0] + v12;
-                result->mRot.mElements[4] = result->mRot.mElements[4] + v12;
+                result->mRot.mElements[0] += v12;
+                result->mRot.mElements[4] += v12;
             }
-            result->mFlag = result->mFlag & b4.mFlag;
+            result->mFlag &= b4.mFlag;
         }
         anmObj = anmObj->mNext;
     } while (anmObj);

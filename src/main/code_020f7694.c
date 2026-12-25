@@ -270,7 +270,7 @@ void SetupLiveTestSceneEnter(struct Unk020f8248Z *frames) {
 }
 
 void UpdateLiveTestSceneEnter(struct Unk020f8248Z *frames) {
-    frames->mStateFrames = frames->mStateFrames + 1;
+    frames->mStateFrames++;
     if (frames->mStateFrames <= 0x14) {
         return;
     }
@@ -282,7 +282,7 @@ void SetupLiveTestSceneLeave(struct Unk020f8248Z *frames) {
 }
 
 void UpdateLiveTestSceneLeave(struct Unk020f8248Z *frames) {
-    frames->mStateFrames = frames->mStateFrames + 1;
+    frames->mStateFrames++;
     if (frames->mStateFrames > 0x14) {
         gConsole->mLeaveDone = 1;
     }

@@ -333,7 +333,7 @@ s32 func_020d25ac(s32 a0) {
                 }
                 if (v5 != 0) {
                     v6 = data_02159e38;
-                    v6->mUnk_04 = v6->mUnk_04 + 1;
+                    v6->mUnk_04++;
                     v7 = data_02159e38;
                     v8 = v7->mUnk_04;
                     if (v8 >= v7->mUnk_06) {
@@ -363,7 +363,7 @@ s32 func_020d25ac(s32 a0) {
                 }
                 if (v14 != 0) {
                     v15 = data_02159e38;
-                    v15->mUnk_04 = v15->mUnk_04 + 1;
+                    v15->mUnk_04++;
                     v16 = data_02159e38;
                     v17 = v16->mUnk_04;
                     if (v17 >= v16->mUnk_06) {

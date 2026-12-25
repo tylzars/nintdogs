@@ -177,7 +177,7 @@ void func_020c7ab8(void *a0, s32 a1) {
 
     v1 = &((struct Unk020c7c48W *) a0)->mUnk_c0[(s16) a1];
     if (v1->mUnk_02 == 2) {
-        v1->mUnk_00 = v1->mUnk_00 ^ 1;
+        v1->mUnk_00 ^= 1;
         v1->mUnk_02 = 0;
     }
 }
@@ -193,7 +193,7 @@ void func_020c7a6c(void *a0, s32 a1) {
     if (!v3) {
         return;
     }
-    v3->mUnk_5046 = v3->mUnk_5046 - 1;
+    v3->mUnk_5046--;
     if (v3->mUnk_5046 <= 0) {
         v3->mUnk_5044 = 0xffff;
     }

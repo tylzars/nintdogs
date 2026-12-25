@@ -268,7 +268,7 @@ void func_020e9204(struct Unk020e9204 *a0) {
             a0->mUnk_0c = 1;
             return;
         case 0xf01:
-            a0->mUnk_06 = a0->mUnk_06 + 1;
+            a0->mUnk_06++;
             if (gMessageWindow->mState != 2) {
                 return;
             }
@@ -421,9 +421,9 @@ void func_020e8c40(struct Unk0203b934_108 *a0) {
                     a0->mUnk_108 = 2;
                     a0->mUnk_30 = 0;
                     v9 = data_02159e94;
-                    v9->mUnk_20 = v9->mUnk_20 | 1;
+                    v9->mUnk_20 |= 1;
                     v10 = data_02159e94;
-                    v10->mUnk_20 = v10->mUnk_20 | 2;
+                    v10->mUnk_20 |= 2;
                     return;
                 case 2:
                     a0->mUnk_108 = 3;
@@ -450,7 +450,7 @@ void func_020e8c40(struct Unk0203b934_108 *a0) {
                                 break;
                         }
                     }
-                    a0->mUnk_30 = a0->mUnk_30 + 1;
+                    a0->mUnk_30++;
                     if (a0->mUnk_30 >= 0x708) {
                         v11 = 1;
                     } else if (v12 == 1) {

@@ -135,9 +135,9 @@ void func_020a826c(struct ItemObject *a0, s32 a1, s32 a2, s32 a3) {
     }
     VEC_Subtract(&a0->mMotion.mPos, &a0->mPrevPos, &a0->mMotion.mVelocity);
     v5 = &a0->mMotion;
-    a0->mMotion.mVelocity.x = a0->mMotion.mVelocity.x << a1;
+    a0->mMotion.mVelocity.x <<= a1;
     a0->mMotion.mVelocity.y = a3 + (a0->mMotion.mVelocity.y << a2);
-    a0->mMotion.mVelocity.z = a0->mMotion.mVelocity.z << a1;
+    a0->mMotion.mVelocity.z <<= a1;
     b48.y = 0;
     func_01ff832c(0x333, &b48, &v5->mVelocity, &v5->mVelocity);
 }
@@ -168,9 +168,9 @@ void func_020a8190(struct ItemObject *a0, s32 a1, s32 a2, s32 a3) {
         return;
     }
     func_02027540(v3, &a0->mMotion.mVelocity);
-    a0->mMotion.mVelocity.x = a0->mMotion.mVelocity.x << a1;
+    a0->mMotion.mVelocity.x <<= a1;
     a0->mMotion.mVelocity.y = a3 + (a0->mMotion.mVelocity.y << a2);
-    a0->mMotion.mVelocity.z = a0->mMotion.mVelocity.z << a1;
+    a0->mMotion.mVelocity.z <<= a1;
     func_02027168(v3, &b12, 0x11);
     v4 = b12.mRows[0].x;
     v5 = b12.mRows[0].z;
@@ -398,20 +398,20 @@ void func_020a7af4(void) {
     switch (v2) {
         case 0:
             if ((u16) (gKeyState.mDown & 0x20) != 0) {
-                v1->mUnk_00 = v1->mUnk_00 - 0x100;
+                v1->mUnk_00 -= 0x100;
             }
             if ((u16) (gKeyState.mDown & 0x10) != 0) {
-                v1->mUnk_00 = v1->mUnk_00 + 0x100;
+                v1->mUnk_00 += 0x100;
             }
             if ((u16) (gKeyState.mDown & 0x80) != 0) {
-                v1->mUnk_04 = v1->mUnk_04 - 0x400;
+                v1->mUnk_04 -= 0x400;
                 v3 = data_0213e8f0;
                 if (v1->mUnk_04 < v3) {
                     v1->mUnk_04 = v3;
                 }
             }
             if ((u16) (gKeyState.mDown & 0x40) != 0) {
-                v1->mUnk_04 = v1->mUnk_04 + 0x400;
+                v1->mUnk_04 += 0x400;
                 v4 = data_0213e8f4;
                 if (v1->mUnk_04 > v4) {
                     v1->mUnk_04 = v4;

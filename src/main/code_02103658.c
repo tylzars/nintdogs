@@ -34,7 +34,7 @@ void func_02103d4c(struct BgImage *a0) {
     func_02103da8(a0);
     SetConsolePlanesVisible(2, 8, 1);
     reg_G2S_DB_BG3OFS = 0;
-    reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~0x40;
+    reg_G2S_DB_BG3CNT &= ~0x40;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
     a0->mTransferPending = 0;
 }
@@ -53,8 +53,8 @@ void func_02103bc0(struct BgImage *a0) {
     reg_G2S_DB_WIN1V = 0xbf;
     reg_G2S_DB_BG1OFS = 0;
     reg_G2S_DB_BG2OFS = 0;
-    reg_G2S_DB_BG1CNT = reg_G2S_DB_BG1CNT & ~0x40;
-    reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
+    reg_G2S_DB_BG1CNT &= ~0x40;
+    reg_G2S_DB_BG2CNT &= ~0x40;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 3;
     NNS_GfdRegisterNewVramTransferTask(0x1f, 0, a0->mPalette, 0x1c0);
@@ -77,8 +77,8 @@ void func_02103a04(struct BgImage *a0) {
     reg_G2S_DB_WIN1V = 0xbf;
     reg_G2S_DB_BG1OFS = 0;
     reg_G2S_DB_BG2OFS = 0;
-    reg_G2S_DB_BG1CNT = reg_G2S_DB_BG1CNT & ~0x40;
-    reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
+    reg_G2S_DB_BG1CNT &= ~0x40;
+    reg_G2S_DB_BG2CNT &= ~0x40;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 3;
     NNS_GfdRegisterNewVramTransferTask(0x1f, 0, a0->mPalette, 0x1c0);
@@ -103,8 +103,8 @@ void func_02103848(struct BgImage *a0) {
     reg_G2S_DB_WIN1V = 0xbf;
     reg_G2S_DB_BG1OFS = 0;
     reg_G2S_DB_BG2OFS = 0;
-    reg_G2S_DB_BG1CNT = reg_G2S_DB_BG1CNT & ~0x40;
-    reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
+    reg_G2S_DB_BG1CNT &= ~0x40;
+    reg_G2S_DB_BG2CNT &= ~0x40;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 3;
     NNS_GfdRegisterNewVramTransferTask(0x1f, 0, a0->mPalette, 0xe0);
@@ -137,7 +137,7 @@ void func_02103718(struct BgImage *a0) {
         return;
     }
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | a0->mUnk_20;
-    reg_G2_BG2CNT = reg_G2_BG2CNT & ~0x40;
+    reg_G2_BG2CNT &= ~0x40;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x80c;
     NNS_GfdRegisterNewVramTransferTask(6, 0, a0->mChars, a0->mCharSize);
     NNS_GfdRegisterNewVramTransferTask(0xf, 0, a0->mPalette, 0x1c0);

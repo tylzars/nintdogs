@@ -108,14 +108,14 @@ void EnterWalkItemState(struct ItemObject *item) {
         case 2:
             func_020a7460(item);
             shadow = item->mShadow;
-            shadow->mModelObject.mModelFlags = shadow->mModelObject.mModelFlags | 1;
+            shadow->mModelObject.mModelFlags |= 1;
             func_020afbc4(item);
             return;
         case 1:
             scale = 0x1000;
             func_020a7470(item);
             shownShadow = item->mShadow;
-            shownShadow->mModelObject.mModelFlags = shownShadow->mModelObject.mModelFlags & ~1;
+            shownShadow->mModelObject.mModelFlags &= ~1;
             item->mMotion.mPos.x = GetRoadEdgeX();
             item->mMotion.mPos.y = gWalkItemRadii[item->mStatus.mKind - 0x72] + 0xfffffe66;
             dog = func_01ffdb08(data_02159ea8->mUnk_02);

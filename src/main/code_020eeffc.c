@@ -290,7 +290,7 @@ void SetupMapSceneEnter(struct MenuScene *frames) {
 }
 
 void UpdateMapSceneEnter(struct MenuScene *frames) {
-    frames->mStateFrames = frames->mStateFrames + 1;
+    frames->mStateFrames++;
     if (func_020039c8() == 0) {
         return;
     }
@@ -304,7 +304,7 @@ void SetupMapSceneLeave(struct MenuScene *frames) {
 }
 
 void UpdateMapSceneLeave(struct MenuScene *frames) {
-    frames->mStateFrames = frames->mStateFrames + 1;
+    frames->mStateFrames++;
     if (func_02003a34()) {
         gConsole->mLeaveDone = 1;
     }

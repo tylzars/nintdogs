@@ -132,7 +132,7 @@ void AdvanceDsJudgeOpen(struct DsJudgeScreen *screen, s32 a1) {
         fourthValue = values->mUnk_0c;
         func_020f4b6c(fourthValue / 0x64);
     }
-    screen->mStateFrames = screen->mStateFrames + 1;
+    screen->mStateFrames++;
     if (screen->mStateFrames > 0xbe) {
         data_0215a008->mOpenDone = 1;
     }

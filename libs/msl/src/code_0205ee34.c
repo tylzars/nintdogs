@@ -107,7 +107,7 @@ char *FormatDoubleHex(double value, char *end, FmtSpec spec) {
         if (v5 < 64) {
             v13 = b2[v5 >> 3] >> (7 - (v5 & 7));
             if ((v5 & ~7) != ((v5 - 4) & ~7)) {
-                v13 = v13 | (b2[(v5 >> 3) - 1] << 8) >> (7 - (v5 & 7));
+                v13 |= (b2[(v5 >> 3) - 1] << 8) >> (7 - (v5 & 7));
             }
             v13 &= 15;
             if (v13 < 10) {
@@ -279,7 +279,7 @@ char *FormatDouble(double value, char *end, FmtSpec spec) {
             return v15;
     }
     v15 = end;
-    b14.mExponent = b14.mExponent + (b14.mDigitCount - 1);
+    b14.mExponent += (b14.mDigitCount - 1);
     *--v15 = 0;
     switch (v1) {
         case 'g':

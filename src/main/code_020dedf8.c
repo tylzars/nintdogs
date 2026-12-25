@@ -62,16 +62,16 @@ void func_020dedf8(struct Unk0203b934_108 *a0) {
     v2 = a0->mUnk_26;
     switch (v2) {
         case 2:
-            reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
+            reg_GX_POWCNT |= 0x8000;
             RequestHomeScene();
             break;
         case 4:
-            reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
+            reg_GX_POWCNT |= 0x8000;
             RequestMainMenuScene();
             ResetKeepButtons();
             break;
         case 9:
-            reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
+            reg_GX_POWCNT |= 0x8000;
             func_020d2c64(0, 0x4c4, 0, 0, 0);
             break;
         case 0xa:
@@ -154,7 +154,7 @@ void func_020dedf8(struct Unk0203b934_108 *a0) {
             func_020d2c64(2, 0xcfb, 0, func_020e9510, 0);
             break;
         case 0x12:
-            reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
+            reg_GX_POWCNT |= 0x8000;
             v5 = a0->mUnk_118;
             switch (v5) {
                 case 0:
@@ -182,7 +182,7 @@ void func_020dedf8(struct Unk0203b934_108 *a0) {
             }
             break;
         case 0x14:
-            reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
+            reg_GX_POWCNT &= ~0x8000;
             v6 = a0->mUnk_118;
             switch (v6) {
                 case 0x11:
@@ -200,17 +200,17 @@ void func_020dedf8(struct Unk0203b934_108 *a0) {
             RequestKeyboardScene(8, 0, 0);
             break;
         case 7:
-            reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
+            reg_GX_POWCNT |= 0x8000;
             RequestMapScene();
             ResetKeepButtons();
             break;
         case 8:
-            reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
+            reg_GX_POWCNT |= 0x8000;
             RequestCompeSelectScene();
             ResetKeepButtons();
             break;
         case 5:
-            reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
+            reg_GX_POWCNT |= 0x8000;
             RequestItemGroupScene();
             v7 = data_02159e7c->mUnk_00;
             if (v7 == 0xa || v7 == 0xb || v7 == 0x12) {
@@ -255,40 +255,40 @@ void func_020dedf8(struct Unk0203b934_108 *a0) {
                     break;
             }
             if (v9 != 0) {
-                reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
+                reg_GX_POWCNT &= ~0x8000;
                 ResetKeepButtons();
                 RequestHomeClockScene();
             } else {
-                reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
+                reg_GX_POWCNT |= 0x8000;
                 ResetKeepButtons();
                 Request2DItemScene();
             }
             gItemManager->mUnk_24 = 0;
             break;
         case 3:
-            reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
+            reg_GX_POWCNT |= 0x8000;
             RequestScriptScene(2);
             break;
         case 0xb:
-            reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
+            reg_GX_POWCNT |= 0x8000;
             break;
         case 0xc:
-            reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
+            reg_GX_POWCNT |= 0x8000;
             break;
         case 0xd:
-            reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
+            reg_GX_POWCNT |= 0x8000;
             RequestOwnerInfoScene();
             break;
         case 0xe:
-            reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
+            reg_GX_POWCNT |= 0x8000;
             RequestKeyboardScene(0xb, 1, func_020ce86c());
             break;
         case 0xf:
-            reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
+            reg_GX_POWCNT |= 0x8000;
             RequestKeyboardScene(0x1b, 1, func_020ce7cc());
             break;
         case 0x15:
-            reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
+            reg_GX_POWCNT |= 0x8000;
             RequestKeyboardScene(0xb, 0, 0);
             break;
         case 0x19:
@@ -296,13 +296,13 @@ void func_020dedf8(struct Unk0203b934_108 *a0) {
             break;
         case 0x28:
             func_ov004_0215a8bc();
-            reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
+            reg_GX_POWCNT |= 0x8000;
             func_020d2c64(7, 0x1f41, 0, 0, 1);
             func_ov004_0215a10c();
             func_ov004_0216c78c();
             break;
         case 0x29:
-            reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
+            reg_GX_POWCNT &= ~0x8000;
             func_020d2c10();
             func_020d2c64(7, 0x1f42, 0, 0, 1);
             func_ov004_0215a174();

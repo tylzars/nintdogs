@@ -52,7 +52,7 @@ void func_ov005_0215ab98(struct DogObject *a0, Vec3 *a1, s32 a2) {
     func_ov005_0215ab98_inline2(a0, 0x28 - v10 >> 3, &b0, &a0->mPos);
     v11 = data_02159e94->mUnk_88;
     func_ov005_0215ab98_inline2(a0, 0xa - v11 >> 3, &b12, &a0->mLookTargetPos);
-    a0->mUnk_488 = a0->mUnk_488 + 1;
+    a0->mUnk_488++;
     v13 = a0->mCounters.mUnk_1c;
     if (v13 > 0x14) {
         if ((data_02159e94->mUnk_82.mFlags & 1) != 0) {
@@ -131,7 +131,7 @@ static inline s32 func_ov005_0215a8f4_inline(struct DogObject *a0, s16 a1) {
 
 s32 func_ov005_0215a8f4(struct DogObject *a0, s32 a1) {
     if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
-        a0->mCounters.mUnk_1a = a0->mCounters.mUnk_1a + 1;
+        a0->mCounters.mUnk_1a++;
     } else {
         a0->mCounters.mUnk_1a = 0;
     }
@@ -276,15 +276,15 @@ void func_ov005_0215a0a0(struct DogObject *a0) {
     v3 = MUL_FIXED12_ROUNDED(v2, v1);
     if (func_020dc448(data_0214da80, &a0->mUnk_360, MUL_FIXED12_ROUNDED(v3, 0x802)) != 0) {
         a0->mUnk_474 = 0;
-        a0->mUnk_478 = a0->mUnk_478 + 1;
+        a0->mUnk_478++;
         a0->mUnk_47c += GetAbsValue_inline(data_02159e94->mUnk_94);
         a0->mUnk_47c += GetAbsValue_inline(data_02159e94->mUnk_98);
     } else {
-        a0->mUnk_474 = a0->mUnk_474 + 1;
+        a0->mUnk_474++;
     }
     func_02027ed0(a0, 5, 0xa);
     if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
-        a0->mCounters.mUnk_1a = a0->mCounters.mUnk_1a + 1;
+        a0->mCounters.mUnk_1a++;
     } else {
         a0->mCounters.mUnk_1a = 0;
     }

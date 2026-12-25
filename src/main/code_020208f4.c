@@ -1490,7 +1490,7 @@ s32 func_02042268(s32 a0) {
 
     v1 = gDogManager;
     if (v1->mUnk_16[a0] == -1) {
-        v1->mUnk_15 = v1->mUnk_15 + 1;
+        v1->mUnk_15++;
         v2 = gDogManager;
         v2->mUnk_16[a0] = v2->mUnk_15;
     }
@@ -1982,14 +1982,14 @@ void func_0204103c(struct DogObject *a0) {
     switch (v1) {
         default:
             if (v1 == 2) {
-                a0->mUnk_488 = a0->mUnk_488 + 1;
+                a0->mUnk_488++;
             }
             break;
         case 1:
-            a0->mUnk_488 = a0->mUnk_488 + 2;
+            a0->mUnk_488 += 2;
             break;
         case 0:
-            a0->mUnk_488 = a0->mUnk_488 + 3;
+            a0->mUnk_488 += 3;
             break;
     }
     v2 = &a0->mSaveDataPending;
@@ -4272,7 +4272,7 @@ void func_0203aa00(struct DogObject *a0) {
         }
         a0->mSaveDataPending = 1;
         v5 = a0->mSaveData;
-        v5->mUnk_64c = v5->mUnk_64c + 1;
+        v5->mUnk_64c++;
         if (v5->mUnk_64c > 0xea5f) {
             v5->mUnk_64c = 0xea5f;
         }
@@ -4573,7 +4573,7 @@ void func_020399e8(struct DogObject *a0) {
             func_020399e8_inline15(v8, v11);
         }
     }
-    a0->mCounters.mUnk_14 = a0->mCounters.mUnk_14 + 1;
+    a0->mCounters.mUnk_14++;
     if (a0->mCounters.mUnk_14 >= 60) {
         s16 i;
 
@@ -5035,7 +5035,7 @@ void func_02038ce8(struct DogObject *a0, Vec3 *a1, s32 *a2, s32 *a3, s32 *a4) {
         v20 = MUL_FIXED12_ROUNDED(v16, v17) + MUL_FIXED12_ROUNDED(v18, v19);
         if (v20 > 0) {
             *a4 = 1;
-            a0->mTurnFactor = a0->mTurnFactor + 0x400;
+            a0->mTurnFactor += 0x400;
             if (a0->mTurnFactor > v20) {
                 a0->mTurnFactor = v20;
             }
@@ -5048,7 +5048,7 @@ void func_02038ce8(struct DogObject *a0, Vec3 *a1, s32 *a2, s32 *a3, s32 *a4) {
             }
         } else {
             *a4 = 0;
-            a0->mTurnFactor = a0->mTurnFactor - 0x400;
+            a0->mTurnFactor -= 0x400;
             if (a0->mTurnFactor < v20) {
                 a0->mTurnFactor = v20;
             }
@@ -5072,7 +5072,7 @@ void func_02038ce8(struct DogObject *a0, Vec3 *a1, s32 *a2, s32 *a3, s32 *a4) {
     v7 = a0->mSideAxis.z;
     if (MUL_FIXED12_ROUNDED(v6, v1) + MUL_FIXED12_ROUNDED(v7, v2) > 0) {
         *a4 = 1;
-        a0->mTurnFactor = a0->mTurnFactor + 0x400;
+        a0->mTurnFactor += 0x400;
         if (a0->mTurnFactor > 0x1000) {
             a0->mTurnFactor = 0x1000;
         }
@@ -5085,7 +5085,7 @@ void func_02038ce8(struct DogObject *a0, Vec3 *a1, s32 *a2, s32 *a3, s32 *a4) {
         return;
     }
     *a4 = 0;
-    a0->mTurnFactor = a0->mTurnFactor - 0x400;
+    a0->mTurnFactor -= 0x400;
     if (a0->mTurnFactor < -0x1000) {
         a0->mTurnFactor = -0x1000;
     }
@@ -5646,16 +5646,16 @@ void func_02037a8c(struct DogObject *a0, s32 a1) {
         if (v3 < -0x111) {
             a0->mUnk_818 -= 0x111;
         } else if (v3 > 0x111) {
-            a0->mUnk_818 = a0->mUnk_818 + 0x111;
+            a0->mUnk_818 += 0x111;
         } else {
             a0->mUnk_818 = 0;
         }
     } else {
         v5 = a1 - a0->mUnk_818;
         if (v5 < -v1 * 3) {
-            a0->mUnk_818 = a0->mUnk_818 - v1 * 3;
+            a0->mUnk_818 -= v1 * 3;
         } else if (v5 > v1 * 3) {
-            a0->mUnk_818 = a0->mUnk_818 + v1 * 3;
+            a0->mUnk_818 += v1 * 3;
         } else {
             a0->mUnk_818 = a1;
         }
@@ -10895,9 +10895,9 @@ void func_0202ba94(struct DogObject *a0) {
     a0->mVelocity.y = 0;
     a0->mVelocity.z = a0->mPos.z - b0.z;
     func_01ff8980(&a0->mVelocity);
-    a0->mVelocity.x = a0->mVelocity.x >> 3;
+    a0->mVelocity.x >>= 3;
     a0->mVelocity.y = 0x668;
-    a0->mVelocity.z = a0->mVelocity.z >> 3;
+    a0->mVelocity.z >>= 3;
     if (func_02009f28(&a0->mVelocity, &a0->mSideAxis) != 0) {
         func_0202ba94_inline(a0, 0x410);
         return;
@@ -11346,9 +11346,9 @@ s32 func_0202a688(struct DogObject *a0) {
     a0->mVelocity = a0->mUnk_490;
     func_0208f828(0x2a, 2, func_0202a688_inline(&a0->mVelocity), &a0->mSoundPos);
     if (a0->mPos.y > 0x400) {
-        a0->mVelocity.x = a0->mVelocity.x >> 2;
-        a0->mVelocity.y = a0->mVelocity.y + 0x400;
-        a0->mVelocity.z = a0->mVelocity.z >> 2;
+        a0->mVelocity.x >>= 2;
+        a0->mVelocity.y += 0x400;
+        a0->mVelocity.z >>= 2;
         v8 = PickRandomBelow_inline(2);
         switch (v8) {
             case 0:
@@ -14440,7 +14440,7 @@ void func_02023828(struct DogObject *a0) {
     if (func_02023778_inline(a0, v1) != 1) {
         return;
     }
-    v1->mUnk_02 = v1->mUnk_02 - 1;
+    v1->mUnk_02--;
     if (v1->mUnk_02 == 0) {
         func_0202405c(a0, v1);
         func_020230ec(a0);
@@ -14594,9 +14594,9 @@ void func_0202321c(struct DogObject *a0) {
         v2 = func_020219c8_inline(a0, v1);
         if (func_02023778_inline(a0, v2) == 2) {
             if (v2->mUnk_00 == 1) {
-                a0->mUnk_940 = a0->mUnk_940 | (1 << v1);
+                a0->mUnk_940 |= (1 << v1);
             }
-            a0->mUnk_944 = a0->mUnk_944 | (1 << v1);
+            a0->mUnk_944 |= (1 << v1);
         }
     }
 }
@@ -14870,7 +14870,7 @@ void func_02022b6c(struct DogObject *a0) {
         return;
     }
     if (a0->mUnk_a5 == v1) {
-        a0->mUnk_122 = a0->mUnk_122 + 1;
+        a0->mUnk_122++;
     }
 }
 

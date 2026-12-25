@@ -244,7 +244,7 @@ void func_020e6180(struct Unk0203b934_108 *a0) {
         case 6:
         case 8:
         case 9:
-            a0->mUnk_64 = a0->mUnk_64 - 5;
+            a0->mUnk_64 -= 5;
             if (a0->mUnk_64 < -0x63) {
                 a0->mUnk_64 = -0x63;
             }
@@ -254,7 +254,7 @@ void func_020e6180(struct Unk0203b934_108 *a0) {
         if (v1 != 0) {
             v3 = func_ov006_021601c0();
             if (v3 == a0->mUnk_66) {
-                a0->mUnk_66 = a0->mUnk_66 + 1;
+                a0->mUnk_66++;
                 if (a0->mUnk_66 >= v2) {
                     a0->mUnk_6a = 1;
                     func_0208f350(0xc);
@@ -311,9 +311,9 @@ void func_020e600c(struct Unk0203b934_108 *a0) {
                         func_020decd0(a0, 0xa);
                         func_020dec04(a0, 0);
                         v3 = data_02159e94;
-                        v3->mUnk_20 = v3->mUnk_20 & ~1;
+                        v3->mUnk_20 &= ~1;
                         v4 = data_02159e94;
-                        v4->mUnk_20 = v4->mUnk_20 & ~2;
+                        v4->mUnk_20 &= ~2;
                         return;
                     }
                     func_020e6180(a0);
@@ -327,9 +327,9 @@ void func_020e600c(struct Unk0203b934_108 *a0) {
                         a0->mUnk_134 = 0x8ca0;
                     }
                     v5 = data_02159e94;
-                    v5->mUnk_20 = v5->mUnk_20 | 1;
+                    v5->mUnk_20 |= 1;
                     v6 = data_02159e94;
-                    v6->mUnk_20 = v6->mUnk_20 | 2;
+                    v6->mUnk_20 |= 2;
                     return;
             }
             break;
@@ -495,9 +495,9 @@ void func_020e5be4(struct Unk0203b934_108 *a0) {
             }
             func_ov004_0215a140();
             v2 = data_02159e94;
-            v2->mUnk_20 = v2->mUnk_20 | 1;
+            v2->mUnk_20 |= 1;
             v3 = data_02159e94;
-            v3->mUnk_20 = v3->mUnk_20 | 2;
+            v3->mUnk_20 |= 2;
             return;
         case 1:
             if (func_020ea058(a0) != 0) {

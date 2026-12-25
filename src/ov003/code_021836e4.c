@@ -194,7 +194,7 @@ void func_ov003_02183c34(struct DogObject *a0) {
     }
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0 && func_ov003_02183c34_inline(a0) != 0) {
         a0->mUnk_474 = 0;
-        a0->mUnk_478 = a0->mUnk_478 + 1;
+        a0->mUnk_478++;
         v14 = data_02159e94->mUnk_94;
         if (v14 <= 0) {
             v14 = -v14;
@@ -206,7 +206,7 @@ void func_ov003_02183c34(struct DogObject *a0) {
         }
         a0->mUnk_47c += v15;
     } else {
-        a0->mUnk_474 = a0->mUnk_474 + 1;
+        a0->mUnk_474++;
     }
     func_02027ed0(a0, 5, 0xa);
     func_ov003_0218a0f0(a0, 1);
@@ -412,7 +412,7 @@ void func_ov003_021836e4(struct DogObject *a0, s32 a1) {
         }
     }
     if (a0->mUnk_a3 != 0 && func_02022e04(a0, a0->mUnk_f2) != 0) {
-        a0->mUnk_122 = a0->mUnk_122 + 1;
+        a0->mUnk_122++;
     }
     if (func_0202c55c(a0, (s16) (a1 + 7)) != 0) {
         return;

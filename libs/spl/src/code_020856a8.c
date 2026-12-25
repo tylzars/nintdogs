@@ -21,21 +21,21 @@ void SPLBehavior_ApplyRandom(struct Unk0208599c *a0, ParticleInstance *a1, Vec3 
     v1 = gSplRandomState * 0x5eedf715 + 0x1b0cb173;
     gSplRandomState = v1;
     v2 = a0->mUnk_00;
-    a2->x = a2->x + ((s32) (v2 * (v1 >> 0x17) - (v2 << 8)) >> 8);
+    a2->x += ((s32) (v2 * (v1 >> 0x17) - (v2 << 8)) >> 8);
     v3 = gSplRandomState * 0x5eedf715 + 0x1b0cb173;
     gSplRandomState = v3;
     v4 = a0->mUnk_02;
-    a2->y = a2->y + ((s32) (v4 * (v3 >> 0x17) - (v4 << 8)) >> 8);
+    a2->y += ((s32) (v4 * (v3 >> 0x17) - (v4 << 8)) >> 8);
     v5 = gSplRandomState * 0x5eedf715 + 0x1b0cb173;
     gSplRandomState = v5;
     v6 = a0->mUnk_04;
-    a2->z = a2->z + ((s32) (v6 * (v5 >> 0x17) - (v6 << 8)) >> 8);
+    a2->z += ((s32) (v6 * (v5 >> 0x17) - (v6 << 8)) >> 8);
 }
 
 void SPLBehavior_ApplyMagnet(struct Unk02085918 *a0, ParticleInstance *a1, Vec3 *a2) {
-    a2->x = a2->x + (a0->mUnk_0c * (a0->mUnk_00 - a1->mEmitterPosition.x - a1->mVelocity.x) >> 0xc);
-    a2->y = a2->y + (a0->mUnk_0c * (a0->mUnk_04 - a1->mEmitterPosition.y - a1->mVelocity.y) >> 0xc);
-    a2->z = a2->z + (a0->mUnk_0c * (a0->mUnk_08 - a1->mEmitterPosition.z - a1->mVelocity.z) >> 0xc);
+    a2->x += (a0->mUnk_0c * (a0->mUnk_00 - a1->mEmitterPosition.x - a1->mVelocity.x) >> 0xc);
+    a2->y += (a0->mUnk_0c * (a0->mUnk_04 - a1->mEmitterPosition.y - a1->mVelocity.y) >> 0xc);
+    a2->z += (a0->mUnk_0c * (a0->mUnk_08 - a1->mEmitterPosition.z - a1->mVelocity.z) >> 0xc);
 }
 
 void SPLBehavior_ApplySpin(struct Unk02085840 *a0, ParticleInstance *a1) {

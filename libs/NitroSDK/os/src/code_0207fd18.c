@@ -53,7 +53,7 @@ s32 SendMessage(OSMessageQueue *queue, OSMessage message, s32 flags) {
         SleepThread(&queue->mFullWaiters);
     }
     queue->mBuffer[(queue->mHeadIndex + queue->mCount) % queue->mCapacity] = message;
-    queue->mCount = queue->mCount + 1;
+    queue->mCount++;
     WakeupThread(&queue->mEmptyWaiters);
     OS_RestoreInterrupts(enabled);
     return 1;
@@ -73,7 +73,7 @@ s32 ReceiveMessage(OSMessageQueue *queue, OSMessage *message, s32 flags) {
         *message = queue->mBuffer[queue->mHeadIndex];
     }
     queue->mHeadIndex = (queue->mHeadIndex + 1) % queue->mCapacity;
-    queue->mCount = queue->mCount - 1;
+    queue->mCount--;
     WakeupThread(&queue->mFullWaiters);
     OS_RestoreInterrupts(enabled);
     return 1;
@@ -91,7 +91,7 @@ s32 JamMessage(OSMessageQueue *queue, OSMessage message, s32 flags) {
     }
     queue->mHeadIndex = (queue->mHeadIndex + queue->mCapacity - 1) % queue->mCapacity;
     queue->mBuffer[queue->mHeadIndex] = message;
-    queue->mCount = queue->mCount + 1;
+    queue->mCount++;
     WakeupThread(&queue->mEmptyWaiters);
     OS_RestoreInterrupts(enabled);
     return 1;

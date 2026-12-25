@@ -206,11 +206,11 @@ void func_020911e8(struct DogSoundEmitter *a0) {
         } else {
             v6 = func_01ffdb08(a0->mUnk_24);
             func_020911e8_inline2(v6, v3[a0->mUnk_88].mUnk_02);
-            a0->mUnk_88 = a0->mUnk_88 + 1;
+            a0->mUnk_88++;
             a0->mUnk_84 = 0;
         }
     } else {
-        a0->mUnk_84 = a0->mUnk_84 + 1;
+        a0->mUnk_84++;
     }
 }
 
@@ -281,13 +281,13 @@ void func_02090fbc(s32 a0, s32 a1) {
                     v3[v6].mUnk_00 = 0x1e;
                     v3[v1->mUnk_88].mUnk_02 = a0;
                     v1->mUnk_84 = 0;
-                    v1->mUnk_88 = v1->mUnk_88 + 1;
+                    v1->mUnk_88++;
                     v1->mUnk_94 = 1;
                 } else if (v5 < 0xf) {
                     v3[v6 - 1].mUnk_00 = v5;
                     v3[v1->mUnk_88].mUnk_02 = a0;
                     v1->mUnk_84 = 0;
-                    v1->mUnk_8a = v1->mUnk_8a + 1;
+                    v1->mUnk_8a++;
                     if (v1->mUnk_8a > 1) {
                         v1->mUnk_94 = 0;
                     }
@@ -295,7 +295,7 @@ void func_02090fbc(s32 a0, s32 a1) {
                     v3[v6].mUnk_00 = v5;
                     v3[v1->mUnk_88].mUnk_02 = a0;
                     v1->mUnk_84 = 0;
-                    v1->mUnk_88 = v1->mUnk_88 + 1;
+                    v1->mUnk_88++;
                 }
             } else if (v6 >= 0x10) {
                 v1->mUnk_84 = 0;
@@ -334,7 +334,7 @@ void func_02090e7c(void) {
 
     v1 = &data_021544dc;
     if (v1->mUnk_8c != 0) {
-        v1->mUnk_84 = v1->mUnk_84 + 1;
+        v1->mUnk_84++;
         if (v1->mUnk_84 > 0x78) {
             MIi_CpuCopyFast(v1->mUnk_04, v1->mUnk_44, 0x40);
             v2 = v1->mUnk_00;
@@ -360,7 +360,7 @@ void func_02090e7c(void) {
         if (v1->mUnk_94 == 0) {
             return;
         }
-        v1->mUnk_90 = v1->mUnk_90 + 1;
+        v1->mUnk_90++;
         if (v1->mUnk_90 > 0x12c) {
             v1->mUnk_94 = 0;
             v1->mUnk_98 = 0;

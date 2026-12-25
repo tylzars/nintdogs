@@ -49,7 +49,7 @@ void func_ov003_02162430(struct DogObject *a0) {
     a0->mWinkKind = 1;
     func_02025dc4(a0);
     func_02025d04(a0);
-    a0->mUnk_948 = a0->mUnk_948 | 4;
+    a0->mUnk_948 |= 4;
 }
 
 void func_ov003_021623d4(struct DogObject *a0) {
@@ -60,7 +60,7 @@ void func_ov003_021623d4(struct DogObject *a0) {
     a0->mWinkKind = 1;
     func_02025dc4(a0);
     func_02025d04(a0);
-    a0->mUnk_948 = a0->mUnk_948 | 4;
+    a0->mUnk_948 |= 4;
 }
 
 void func_ov003_02162374(struct DogObject *a0) {
@@ -71,7 +71,7 @@ void func_ov003_02162374(struct DogObject *a0) {
     a0->mUnk_9e = 2;
     func_02025dc4(a0);
     func_02025480(a0);
-    a0->mUnk_948 = a0->mUnk_948 | 4;
+    a0->mUnk_948 |= 4;
 }
 
 void func_ov003_02162314(struct DogObject *a0) {
@@ -82,7 +82,7 @@ void func_ov003_02162314(struct DogObject *a0) {
     a0->mUnk_9e = 2;
     func_02025dc4(a0);
     func_02025480(a0);
-    a0->mUnk_948 = a0->mUnk_948 | 4;
+    a0->mUnk_948 |= 4;
 }
 
 void func_ov003_021622b4(struct DogObject *a0) {
@@ -93,7 +93,7 @@ void func_ov003_021622b4(struct DogObject *a0) {
     a0->mUnk_9e = 2;
     func_02025dc4(a0);
     func_02025480(a0);
-    a0->mUnk_948 = a0->mUnk_948 | 4;
+    a0->mUnk_948 |= 4;
 }
 
 void func_ov003_02162194(struct DogObject *a0) {
@@ -138,7 +138,7 @@ void func_ov003_02162144(struct DogObject *a0) {
     a0->mWinkKind = 1;
     func_02025e24(a0);
     func_02025d04(a0);
-    a0->mUnk_948 = a0->mUnk_948 | 4;
+    a0->mUnk_948 |= 4;
 }
 
 void func_ov003_021620f0(struct DogObject *a0) {
@@ -148,5 +148,5 @@ void func_ov003_021620f0(struct DogObject *a0) {
     a0->mWinkKind = 1;
     func_02025e24(a0);
     func_02025d04(a0);
-    a0->mUnk_948 = a0->mUnk_948 | 4;
+    a0->mUnk_948 |= 4;
 }

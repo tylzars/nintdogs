@@ -31,7 +31,7 @@ void func_020ce674(s32 a0) {
         return;
     }
     v2->mUnk_2a = a0;
-    v1->mDirtyFlags = v1->mDirtyFlags | 1;
+    v1->mDirtyFlags |= 1;
 }
 
 s32 func_020ce66c(void) {

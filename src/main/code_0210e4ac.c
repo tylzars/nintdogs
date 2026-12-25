@@ -173,10 +173,10 @@ void func_0210ed0c(struct ItemObject *a0) {
     v1 = a0->mStatus.mState;
     switch (v1) {
         case 0:
-            a0->mModelObject.mModelFlags = a0->mModelObject.mModelFlags | 1;
+            a0->mModelObject.mModelFlags |= 1;
             v2 = a0->mShadow;
             if (v2) {
-                v2->mModelObject.mModelFlags = v2->mModelObject.mModelFlags | 1;
+                v2->mModelObject.mModelFlags |= 1;
             }
             return;
         case 2:
@@ -188,7 +188,7 @@ void func_0210ed0c(struct ItemObject *a0) {
             }
             func_020a7460(a0);
             v3 = a0->mShadow;
-            v3->mModelObject.mModelFlags = v3->mModelObject.mModelFlags | 1;
+            v3->mModelObject.mModelFlags |= 1;
             FillVec3_inline2(&a0->mShadow->mModelObject.mScale, a0->mStatus.mShadowScale);
             return;
         case 1:
@@ -197,9 +197,9 @@ void func_0210ed0c(struct ItemObject *a0) {
             a0->mStatus.mReactionOverride = 2;
             a0->mStatus.mMoveLevel = 0x7d0000;
             v7 = a0->mShadow;
-            v7->mModelObject.mModelFlags = v7->mModelObject.mModelFlags & ~1;
+            v7->mModelObject.mModelFlags &= ~1;
             v8 = a0->mShadow;
-            v8->mModelObject.mNode.mListFlags = v8->mModelObject.mNode.mListFlags & ~1;
+            v8->mModelObject.mNode.mListFlags &= ~1;
             return;
         case 3:
         default:

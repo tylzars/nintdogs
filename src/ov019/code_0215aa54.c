@@ -223,7 +223,7 @@ void func_ov019_0215ee18(void) {
     data_ov019_0215f6b8 = v3;
     func_020042d8(v2);
     data_ov019_0215f6b8->mUnk_00 = func_ov019_0215ef64(v1);
-    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT &= ~0x8000;
     func_020058f0();
 }
 
@@ -254,7 +254,7 @@ void func_ov019_0215ed38(void) {
     func_020c92d8();
     func_02004270();
     func_02006894();
-    reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
+    reg_GX_POWCNT |= 0x8000;
     v2 = (s32) &data_ov019_0215f6b8;
     *(s32 *) v2 = 0;
 }
@@ -358,8 +358,8 @@ void func_ov019_0215eac0(struct Unkov019_0215b1dc *a0) {
 
     v1 = func_ov019_0215ad78(a0);
     if (v1) {
-        v1->mModelFlags = v1->mModelFlags | 1;
-        v1->mNode.mListFlags = v1->mNode.mListFlags | 1;
+        v1->mModelFlags |= 1;
+        v1->mNode.mListFlags |= 1;
     }
     a0->mUnk_ac->x = 0;
     a0->mUnk_ac->y = 0;
@@ -382,8 +382,8 @@ void func_ov019_0215ea34(struct Unkov019_0215b1dc *a0) {
     }
     v2 = func_ov019_0215ad78(a0);
     if (v2) {
-        v2->mModelFlags = v2->mModelFlags & ~1;
-        v2->mNode.mListFlags = v2->mNode.mListFlags & ~1;
+        v2->mModelFlags &= ~1;
+        v2->mNode.mListFlags &= ~1;
     }
     MTX_Identity43_(&a0->mUnk_48);
     a0->mUnk_ac->x = 0;
@@ -395,8 +395,8 @@ void func_ov019_0215e9e8(struct Unkov019_0215b1dc *a0) {
 
     v1 = func_ov019_0215ad78(a0);
     if (v1) {
-        v1->mModelFlags = v1->mModelFlags & ~1;
-        v1->mNode.mListFlags = v1->mNode.mListFlags & ~1;
+        v1->mModelFlags &= ~1;
+        v1->mNode.mListFlags &= ~1;
     }
     a0->mUnk_ac->x = 0;
     a0->mUnk_ac->y = 0;
@@ -688,8 +688,8 @@ void func_ov019_0215dd20(struct Unkov019_0215b1dc *a0) {
     }
     v2 = func_ov019_0215ad78(a0);
     if (v2) {
-        v2->mModelFlags = v2->mModelFlags & ~1;
-        v2->mNode.mListFlags = v2->mNode.mListFlags & ~1;
+        v2->mModelFlags &= ~1;
+        v2->mNode.mListFlags &= ~1;
     }
     a0->mUnk_3c.x = 0;
     a0->mUnk_3c.y = 0x6e07;
@@ -749,8 +749,8 @@ void func_ov019_0215dbfc(struct Unkov019_0215b1dc *a0) {
     }
     v2 = func_ov019_0215ad78(a0);
     if (v2) {
-        v2->mModelFlags = v2->mModelFlags & ~1;
-        v2->mNode.mListFlags = v2->mNode.mListFlags & ~1;
+        v2->mModelFlags &= ~1;
+        v2->mNode.mListFlags &= ~1;
     }
     a0->mUnk_3c.x = 0;
     a0->mUnk_3c.y = 0x6000;
@@ -890,8 +890,8 @@ void func_ov019_0215d830(struct Unkov019_0215b1dc *a0, s32 *a1) {
     }
     v4 = func_ov019_0215ad78(a0);
     if (v4) {
-        v4->mModelFlags = v4->mModelFlags & ~1;
-        v4->mNode.mListFlags = v4->mNode.mListFlags & ~1;
+        v4->mModelFlags &= ~1;
+        v4->mNode.mListFlags &= ~1;
     }
     for (v5 = a0->mUnk_1c + 1; v5 < 7; v5++) {
         v6 = func_ov019_0215b510_inline(v5);
@@ -1096,8 +1096,8 @@ void func_ov019_0215cef0(struct Unkov019_0215b1dc *a0) {
     if (!v2) {
         return;
     }
-    v2->mModelFlags = v2->mModelFlags & ~1;
-    v2->mNode.mListFlags = v2->mNode.mListFlags & ~1;
+    v2->mModelFlags &= ~1;
+    v2->mNode.mListFlags &= ~1;
 }
 
 void func_ov019_0215ceec(void) {}
@@ -1164,8 +1164,8 @@ void func_ov019_0215cd58(struct Unkov019_0215b1dc *a0) {
     if (!v1) {
         return;
     }
-    v1->mModelFlags = v1->mModelFlags | 1;
-    v1->mNode.mListFlags = v1->mNode.mListFlags | 1;
+    v1->mModelFlags |= 1;
+    v1->mNode.mListFlags |= 1;
 }
 
 void func_ov019_0215cd54(void) {}
@@ -1513,8 +1513,8 @@ void func_ov019_0215c2d4(struct Unkov019_0215b1dc *a0, struct Unk0207d42cB **a1)
     }
     v3 = func_ov019_0215ad78(a0);
     if (v3) {
-        v3->mModelFlags = v3->mModelFlags & ~1;
-        v3->mNode.mListFlags = v3->mNode.mListFlags & ~1;
+        v3->mModelFlags &= ~1;
+        v3->mNode.mListFlags &= ~1;
     }
     MTX_Identity43_(&a0->mUnk_48);
 }
@@ -1718,8 +1718,8 @@ void func_ov019_0215bc7c(struct Unkov019_0215b1dc *a0, struct Unk0207d42cB **a1)
     }
     v3 = func_ov019_0215ad78(a0);
     if (v3) {
-        v3->mModelFlags = v3->mModelFlags & ~1;
-        v3->mNode.mListFlags = v3->mNode.mListFlags & ~1;
+        v3->mModelFlags &= ~1;
+        v3->mNode.mListFlags &= ~1;
     }
     a0->mUnk_3c.x = 0;
     a0->mUnk_3c.y = 0x1000;
@@ -1861,8 +1861,8 @@ void func_ov019_0215baac(struct Unkov019_0215b1dc *a0) {
     }
     v2 = func_ov019_0215ad78(a0);
     if (v2) {
-        v2->mModelFlags = v2->mModelFlags & ~1;
-        v2->mNode.mListFlags = v2->mNode.mListFlags & ~1;
+        v2->mModelFlags &= ~1;
+        v2->mNode.mListFlags &= ~1;
     }
     func_ov019_0215bb08(a0);
 }
@@ -1953,8 +1953,8 @@ void func_ov019_0215b8c8(struct Unkov019_0215b1dc *a0) {
     }
     v2 = func_ov019_0215ad78(a0);
     if (v2) {
-        v2->mModelFlags = v2->mModelFlags & ~1;
-        v2->mNode.mListFlags = v2->mNode.mListFlags & ~1;
+        v2->mModelFlags &= ~1;
+        v2->mNode.mListFlags &= ~1;
     }
     func_ov019_0215b930(a0);
 }
@@ -2057,8 +2057,8 @@ void func_ov019_0215b6ac(struct Unkov019_0215b1dc *a0) {
     }
     v2 = func_ov019_0215ad78(a0);
     if (v2) {
-        v2->mModelFlags = v2->mModelFlags & ~1;
-        v2->mNode.mListFlags = v2->mNode.mListFlags & ~1;
+        v2->mModelFlags &= ~1;
+        v2->mNode.mListFlags &= ~1;
     }
     func_ov019_0215b70c(a0);
 }
@@ -2150,8 +2150,8 @@ void func_ov019_0215b4a8(struct Unkov019_0215b1dc *a0) {
     }
     v2 = func_ov019_0215ad78(a0);
     if (v2) {
-        v2->mModelFlags = v2->mModelFlags & ~1;
-        v2->mNode.mListFlags = v2->mNode.mListFlags & ~1;
+        v2->mModelFlags &= ~1;
+        v2->mNode.mListFlags &= ~1;
     }
     func_ov019_0215b510(a0);
 }
@@ -2243,9 +2243,9 @@ struct Unkov019_0215b1dc *func_ov019_0215b1dc(s32 *a0, s32 a1) {
                 func_020ca764(v2->mUnk_78[v7], 0x7fff);
                 func_020ca73c(v2->mUnk_78[v7], 3);
                 v11 = v2->mUnk_78[v7];
-                v11->mModelFlags = v11->mModelFlags | 1;
+                v11->mModelFlags |= 1;
                 v12 = v2->mUnk_78[v7];
-                v12->mNode.mListFlags = v12->mNode.mListFlags | 1;
+                v12->mNode.mListFlags |= 1;
             }
         }
         v2->mUnk_a8 = 0;
@@ -2255,7 +2255,7 @@ struct Unkov019_0215b1dc *func_ov019_0215b1dc(s32 *a0, s32 a1) {
             func_020ca7ac(v13, 0x14);
             func_020ca7a0(v2->mUnk_a8, (a1 + 0x1e) & 0xff);
             v14 = v2->mUnk_a8;
-            v14->mModelFlags = v14->mModelFlags | 1;
+            v14->mModelFlags |= 1;
         }
         v2->mUnk_1c = a1;
         v2->mUnk_1e = 0;
@@ -2313,7 +2313,7 @@ void func_ov019_0215ae78(struct Unkov019_0215b1dc *a0) {
         a0->mUnk_24 = a0->mUnk_28;
         v2 = func_ov019_0215ad78(a0);
         if (v2) {
-            v2->mNode.mListFlags = v2->mNode.mListFlags & ~1;
+            v2->mNode.mListFlags &= ~1;
         }
         data_ov019_0215f548[a0->mUnk_24](a0, func_ov019_0215ae78_inline(a0->mUnk_2c));
         data_ov019_0215f580[a0->mUnk_24](a0);
@@ -2328,10 +2328,10 @@ void func_ov019_0215ae78(struct Unkov019_0215b1dc *a0) {
     v4 = func_ov019_0215ad78(a0);
     for (v5 = 0; v5 < 0xc; v5++) {
         v6 = a0->mUnk_78[v5];
-        v6->mNode.mListFlags = v6->mNode.mListFlags | 1;
+        v6->mNode.mListFlags |= 1;
     }
     if (v4) {
-        v4->mNode.mListFlags = v4->mNode.mListFlags & ~1;
+        v4->mNode.mListFlags &= ~1;
         v4->mPos = a0->mUnk_3c;
         v4->mModelMtx = a0->mUnk_48;
     }
@@ -2339,7 +2339,7 @@ void func_ov019_0215ae78(struct Unkov019_0215b1dc *a0) {
         return;
     }
     if (a0->mUnk_1e == 0) {
-        a0->mUnk_a8->mModelFlags = a0->mUnk_a8->mModelFlags | 1;
+        a0->mUnk_a8->mModelFlags |= 1;
         return;
     }
     if (a0->mUnk_24 == 1) {

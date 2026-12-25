@@ -224,10 +224,10 @@ void RotateItemView3dModel(void) {
     itemView = gItemView3d;
     if (itemView->mVisible != 0) {
         shownModel = itemView->mModel;
-        shownModel->mModelFlags = shownModel->mModelFlags & ~1;
+        shownModel->mModelFlags &= ~1;
     } else {
         hiddenModel = itemView->mModel;
-        hiddenModel->mModelFlags = hiddenModel->mModelFlags | 1;
+        hiddenModel->mModelFlags |= 1;
     }
 }
 

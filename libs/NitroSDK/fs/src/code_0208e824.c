@@ -116,7 +116,7 @@ s32 func_02090ac0(void) {
     if (v14 == 0) {
         return v14;
     }
-    v1->mUnk_20 = v1->mUnk_20 + 1;
+    v1->mUnk_20++;
     if (v1->mUnk_20 <= 0xf) {
         return v1->mUnk_20;
     }
@@ -296,8 +296,8 @@ s32 func_020903bc(s32 a0) {
         if (v1->mUnk_28[v2] && (v1->mUnk_1a & v3) != 0) {
             func_02070f88(&v1->mUnk_28[v2], a0);
             v4 = ~v3;
-            v1->mUnk_1a = v1->mUnk_1a & v4;
-            v1->mUnk_18 = v1->mUnk_18 & v4;
+            v1->mUnk_1a &= v4;
+            v1->mUnk_18 &= v4;
             return v2;
         }
     }
@@ -1190,7 +1190,7 @@ s32 func_0208e824(s32 a0) {
                     default:
                         v5 = func_0208e824_inline2(&v4, 0x40) + 0x40;
                         if (func_0204496c() != -1) {
-                            v5 = v5 / 3;
+                            v5 /= 3;
                         }
                         NNS_SndPlayerSetVolume(v3, v5);
                         break;

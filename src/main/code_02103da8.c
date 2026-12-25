@@ -143,8 +143,8 @@ void func_02104024(void) {
     reg_G2S_DB_WIN1V = 0xbf;
     *(volatile s32 *) 0x4001014 = 0;
     *(volatile s32 *) 0x4001018 = 0;
-    reg_G2S_DB_BG1CNT = reg_G2S_DB_BG1CNT & ~0x40;
-    reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
+    reg_G2S_DB_BG1CNT &= ~0x40;
+    reg_G2S_DB_BG2CNT &= ~0x40;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 3;
 }
@@ -153,7 +153,7 @@ void func_02103fc8(void) {
     func_02104024();
     SetConsolePlanesVisible(2, 8, 1);
     *(volatile s32 *) 0x400101c = 0;
-    reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~0x40;
+    reg_G2S_DB_BG3CNT &= ~0x40;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
 }
 
@@ -183,8 +183,8 @@ void func_02103da8(struct BgImage *a0) {
     reg_G2S_DB_WIN1V = 0xbf;
     *(volatile s32 *) 0x4001014 = 0;
     *(volatile s32 *) 0x4001018 = 0;
-    reg_G2S_DB_BG1CNT = reg_G2S_DB_BG1CNT & ~0x40;
-    reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
+    reg_G2S_DB_BG1CNT &= ~0x40;
+    reg_G2S_DB_BG2CNT &= ~0x40;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 3;
     a0->mTransferPending = 0;

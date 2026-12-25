@@ -51,7 +51,7 @@ void InitBallBItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
     item->mGripThickness = 0x333;
     item->mGripOffsetKind = 1;
     item->mStatus.mShadowScale = 0x2bc;
-    item->mModelObject.mModelFlags = item->mModelObject.mModelFlags | 8;
+    item->mModelObject.mModelFlags |= 8;
     item->mModelObject.mMatId = 0;
     item->mModelObject.mShpId = 0;
 }
@@ -85,13 +85,13 @@ void BounceBallBOnFloor(struct ItemObject *item, Vec3 *hit) {
     random->mUnk_00[0] = seed;
     kickSpeed = item->mMotion.mVelocity.y;
     kickX = ((s16) (u16) (seed & 0xfff) << 1) - 0x1000;
-    item->mMotion.mVelocity.x = item->mMotion.mVelocity.x + MUL_FIXED12_ROUNDED(kickSpeed, kickX);
+    item->mMotion.mVelocity.x += MUL_FIXED12_ROUNDED(kickSpeed, kickX);
     randomZ = gItemManager;
     seedZ = randomZ->mUnk_00[0] * 0x10dcd + 1;
     randomZ->mUnk_00[0] = seedZ;
     kickSpeedZ = item->mMotion.mVelocity.y;
     kickZ = ((s16) (u16) (seedZ & 0xfff) << 1) - 0x1000;
-    item->mMotion.mVelocity.z = item->mMotion.mVelocity.z + MUL_FIXED12_ROUNDED(kickSpeedZ, kickZ);
+    item->mMotion.mVelocity.z += MUL_FIXED12_ROUNDED(kickSpeedZ, kickZ);
     if (item->mMotion.mVelocity.x > 0x99c) {
         item->mMotion.mVelocity.x = 0x99c;
     }
@@ -133,7 +133,7 @@ void UpdateBallBFlight(struct ItemObject *item) {
     Vec3 rowZ;
 
     position = &item->mMotion.mPos;
-    item->mMotion.mVelocity.y = item->mMotion.mVelocity.y - 0x52;
+    item->mMotion.mVelocity.y -= 0x52;
     VEC_Add(position, &item->mMotion.mVelocity, position);
     func_020a7ea0(item, 0x1ff8);
     rowXz = item->mMotion.mRotation.mRows[0].z;

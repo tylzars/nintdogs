@@ -88,7 +88,7 @@ void AdvanceCountTextOpen(struct CountText *text) {
     s32 frames;
     s32 offset;
 
-    text->mOpenFrames = text->mOpenFrames + 1;
+    text->mOpenFrames++;
     frames = text->mOpenFrames;
     if (frames > 0xa) {
         data_0215a008->mOpenDone = 1;

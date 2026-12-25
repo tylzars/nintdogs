@@ -238,7 +238,7 @@ void func_ov003_02185a20(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
     v7 = (s64) v5 * v4;
     v9 = (v7 + 0x800) >> 12;
     if (func_020dc448(data_0214da80, v6, MUL_FIXED12_ROUNDED(v9, 0xcd)) == 0) {
-        a0->mCounters.mUnk_1c = a0->mCounters.mUnk_1c + 1;
+        a0->mCounters.mUnk_1c++;
     } else {
         a0->mCounters.mUnk_1c = 0;
     }
@@ -252,7 +252,7 @@ void func_ov003_02185a20(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
         v17 = -v17;
     }
     if (v17 + v16 > 2) {
-        a0->mCounters.mUnk_1e = a0->mCounters.mUnk_1e + 1;
+        a0->mCounters.mUnk_1e++;
     } else {
         v18 = a0->mCounters.mUnk_1e;
         if (v18 != 0) {
@@ -264,15 +264,15 @@ void func_ov003_02185a20(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
         case 0:
             if (func_02035450(a0, a7) != 0) {
                 func_0203e5ac(a0, 0, a8);
-                a0->mStep = a0->mStep + 1;
+                a0->mStep++;
             }
             break;
         case 1:
             v20 = func_02022bac(a0);
-            a0->mUnk_468 = a0->mUnk_468 + 1;
+            a0->mUnk_468++;
             if (a0->mUnk_468 > v20 || v3 != 0) {
                 func_0203e5ac(a0, 0, a9);
-                a0->mStep = a0->mStep + 1;
+                a0->mStep++;
             }
             break;
         case 2:
@@ -289,7 +289,7 @@ void func_ov003_02185a20(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
         return;
     }
     if (v2 != 0) {
-        a0->mUnk_122 = a0->mUnk_122 + 1;
+        a0->mUnk_122++;
         if (a0->mCounters.mUnk_1c != 0) {
             return;
         }

@@ -62,7 +62,7 @@ void func_021136a0(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mRadius = 0xe6a;
     a0->mHitRadius = 0xe6a;
     a0->mGripLength = 0xe6a;
-    a0->mModelObject.mModelFlags = a0->mModelObject.mModelFlags | 8;
+    a0->mModelObject.mModelFlags |= 8;
     a0->mModelObject.mMatId = 0;
     a0->mModelObject.mShpId = 0;
 }
@@ -82,7 +82,7 @@ void func_0211361c(struct ItemObject *a0, Vec3 *a1) {
         v2 = -v2;
     }
     v3 = (v2 + v1 << 3) + 0x666;
-    a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y + MUL_FIXED12_ROUNDED(v3, 0xcd);
+    a0->mMotion.mVelocity.y += MUL_FIXED12_ROUNDED(v3, 0xcd);
     if (a0->mMotion.mVelocity.y > 0x666) {
         a0->mMotion.mVelocity.y = 0x666;
     }
@@ -101,7 +101,7 @@ void func_021135b4(struct ItemObject *a0, Vec3 *a1) {
 
 void func_02113570(struct ItemObject *a0, Vec3 *a1) {
     func_020b103c(a0, a1, 0xa40, 0);
-    a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y + 0x19a;
+    a0->mMotion.mVelocity.y += 0x19a;
     if (a0->mMotion.mVelocity.y > 0x666) {
         a0->mMotion.mVelocity.y = 0x666;
     }
@@ -122,7 +122,7 @@ void func_02113420(struct ItemObject *a0) {
     Vec3 b48;
 
     v1 = &a0->mMotion.mPos;
-    a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y - 0x52;
+    a0->mMotion.mVelocity.y -= 0x52;
     VEC_Add(v1, &a0->mMotion.mVelocity, v1);
     func_020a7ea0(a0, 0x11c2);
     v2 = a0->mMotion.mRotation.mRows[0].z;
@@ -359,7 +359,7 @@ void func_02112e44(struct ItemObject *a0) {
 
     v1 = &a0->mMotion.mPos;
     v2 = a0->mWork;
-    a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y - 0x52;
+    a0->mMotion.mVelocity.y -= 0x52;
     VEC_Add(v1, &a0->mMotion.mVelocity, v1);
     func_020a7ea0(a0, 0x470);
     v3 = a0->mMotion.mRotation.mRows[0].z;
@@ -500,12 +500,12 @@ void func_02112bb8(s32 *a0, Vec3 *a1, s32 a2, s32 a3, s32 a4) {
         if (v6 <= 0) {
             v6 = -v6;
         }
-        *a0 = *a0 + (v6 + (v1 + v5) << a2 + 6);
+        *a0 += (v6 + (v1 + v5) << a2 + 6);
     }
     if (a3 != 0) {
-        *a0 = *a0 + (0x190000 << a4);
+        *a0 += (0x190000 << a4);
     }
-    *a0 = *a0 - 0x8000;
+    *a0 -= 0x8000;
     if (*a0 > 0x1f40000) {
         *a0 = 0x1f40000;
     }

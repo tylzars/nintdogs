@@ -38,11 +38,11 @@ void func_ov005_0215e288(struct DogObject *a0, Vec3 *a1, s32 a2, Vec3 *a3, s32 a
     Vec3 b24;
 
     if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
-        a0->mCounters.mUnk_1a = a0->mCounters.mUnk_1a + 1;
+        a0->mCounters.mUnk_1a++;
     } else {
         a0->mCounters.mUnk_1a = 0;
     }
-    a0->mCounters.mUnk_1c = a0->mCounters.mUnk_1c + 1;
+    a0->mCounters.mUnk_1c++;
     v1 = data_02159e94;
     v2 = v1->mUnk_7a;
     v4 = GetItemOrNull_inline(v2);
@@ -91,7 +91,7 @@ void func_ov005_0215e288(struct DogObject *a0, Vec3 *a1, s32 a2, Vec3 *a3, s32 a
         v19 = -v19;
     }
     if (v19 + v18 > 2) {
-        a0->mCounters.mUnk_1e = a0->mCounters.mUnk_1e + 1;
+        a0->mCounters.mUnk_1e++;
         return;
     }
     v20 = a0->mCounters.mUnk_1e;
@@ -167,13 +167,13 @@ void func_ov005_0215df68(struct DogObject *a0) {
 
     func_020dc574(data_0214da80, &a0->mLookTargetPos);
     if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
-        a0->mCounters.mUnk_1a = a0->mCounters.mUnk_1a + 1;
+        a0->mCounters.mUnk_1a++;
     } else {
         a0->mCounters.mUnk_1a = 0;
     }
     a0->mCounters.mUnk_1c = 1;
     a0->mCounters.mUnk_1e = 0;
-    a0->mUnk_488 = a0->mUnk_488 + 1;
+    a0->mUnk_488++;
     if (PickRandomBelow_inline(0x12c) == 0) {
         a0->mStep = 1 - a0->mStep;
     }
@@ -189,13 +189,13 @@ void func_ov005_0215de54(struct DogObject *a0) {
 
     func_020dc574(data_0214da80, &a0->mLookTargetPos);
     if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
-        a0->mCounters.mUnk_1a = a0->mCounters.mUnk_1a + 1;
+        a0->mCounters.mUnk_1a++;
     } else {
         a0->mCounters.mUnk_1a = 0;
     }
     a0->mCounters.mUnk_1c = 1;
     a0->mCounters.mUnk_1e = 0;
-    a0->mUnk_488 = a0->mUnk_488 + 1;
+    a0->mUnk_488++;
     if (PickRandomBelow_inline(0x12c) == 0) {
         a0->mStep = 1 - a0->mStep;
     }
@@ -211,13 +211,13 @@ void func_ov005_0215dd40(struct DogObject *a0) {
 
     func_020dc574(data_0214da80, &a0->mLookTargetPos);
     if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
-        a0->mCounters.mUnk_1a = a0->mCounters.mUnk_1a + 1;
+        a0->mCounters.mUnk_1a++;
     } else {
         a0->mCounters.mUnk_1a = 0;
     }
     a0->mCounters.mUnk_1c = 1;
     a0->mCounters.mUnk_1e = 0;
-    a0->mUnk_488 = a0->mUnk_488 + 1;
+    a0->mUnk_488++;
     if (PickRandomBelow_inline(0x12c) == 0) {
         a0->mStep = 1 - a0->mStep;
     }

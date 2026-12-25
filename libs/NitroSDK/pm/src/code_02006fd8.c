@@ -389,7 +389,7 @@ s32 func_020074e0(NNSG3dResTex *a0) {
     if (v1 != 0) {
         NNS_GfdRegisterNewVramTransferTask(0, (a0->mTexInfo.mVramKey & 0xffff) << 3, (u8 *) a0 + a0->mTexInfo.mOfsTex,
                                            v1);
-        a0->mTexInfo.mFlag = a0->mTexInfo.mFlag | 1;
+        a0->mTexInfo.mFlag |= 1;
     }
     v2 = a0->mTex4x4Info.mSizeTex << 3;
     if (v2 != 0) {
@@ -399,7 +399,7 @@ s32 func_020074e0(NNSG3dResTex *a0) {
         NNS_GfdRegisterNewVramTransferTask(0, v4, (u8 *) a0 + a0->mTex4x4Info.mOfsTex, v2);
         NNS_GfdRegisterNewVramTransferTask(
             0, ((u32) (0x1ffff & (v3 << 3)) >> 1) + 0x20000 + ((u32) (v4 & 0x40000) >> 2), v5, v2 >> 1);
-        a0->mTex4x4Info.mFlag = a0->mTex4x4Info.mFlag | 1;
+        a0->mTex4x4Info.mFlag |= 1;
     }
     return 1;
 }
@@ -407,7 +407,7 @@ s32 func_020074e0(NNSG3dResTex *a0) {
 s32 func_02007494(NNSG3dResTex *a0) {
     NNS_GfdRegisterNewVramTransferTask(1, (a0->mPlttInfo.mVramKey & 0xffff) << 3,
                                        (u8 *) a0 + a0->mPlttInfo.mOfsPlttData, a0->mPlttInfo.mSizePltt << 3);
-    a0->mPlttInfo.mFlag = a0->mPlttInfo.mFlag | 1;
+    a0->mPlttInfo.mFlag |= 1;
     return 1;
 }
 

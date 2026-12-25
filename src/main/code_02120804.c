@@ -79,9 +79,9 @@ void OptionBirthSceneBeforeTransfer(struct OptionBirthScene *scene) {
     s32 windowState;
 
     if (gConsole->mState == 1) {
-        reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x1200;
+        reg_GXS_DB_DISPCNT &= ~0x1200;
     } else {
-        reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT | 0x1200;
+        reg_GXS_DB_DISPCNT |= 0x1200;
     }
     SetSubBg1Offset_inline(0, -scene->mSlideY >> 0xc);
     state = scene->mState;

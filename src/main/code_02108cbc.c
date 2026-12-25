@@ -77,7 +77,7 @@ void SetupAgCountMain(struct AgCountScreen *screen) {
 }
 
 void AdvanceAgCountMain(struct AgCountScreen *screen) {
-    screen->mStateFrames = screen->mStateFrames + 1;
+    screen->mStateFrames++;
     if (screen->mStateFrames <= 0x78) {
         return;
     }

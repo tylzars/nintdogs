@@ -239,7 +239,7 @@ void func_020e477c(struct Unk020e4538 *a0) {
     v1 = a0->mUnk_20;
     switch (v1) {
         case 0:
-            a0->mUnk_06 = a0->mUnk_06 + 1;
+            a0->mUnk_06++;
             if (func_020c1964() == 0) {
                 return;
             }
@@ -372,7 +372,7 @@ void func_020e4538(struct Unk020e4538 *a0) {
             func_020d2c38();
             return;
         case 0x904:
-            a0->mUnk_06 = a0->mUnk_06 + 1;
+            a0->mUnk_06++;
             if (IsMultiBootParentInactive() == 0 && a0->mUnk_06 < 0xb4) {
                 return;
             }

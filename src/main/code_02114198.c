@@ -93,7 +93,7 @@ void func_02114208(struct ItemObject *a0) {
     Vec3 b48;
 
     v1 = &a0->mMotion.mPos;
-    a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y - 0x52;
+    a0->mMotion.mVelocity.y -= 0x52;
     VEC_Add(v1, &a0->mMotion.mVelocity, v1);
     func_020a7ea0(a0, 0x2802);
     v2 = a0->mMotion.mRotation.mRows[0].z;

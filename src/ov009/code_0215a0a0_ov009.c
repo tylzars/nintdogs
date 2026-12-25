@@ -70,7 +70,7 @@ void ComputeNinlogoCameraVectors(struct NinlogoCamera *camera) {
     vectors[0].y = (sine * camera->mDistance) >> 12;
     vectors[0].z = (cosPitch * camera->mDistance) >> 12;
     vectors[0].x = (vectors[0].x * sinYaw + vectors[1].x) >> 12;
-    vectors[0].y = vectors[0].y + vectors[1].y;
+    vectors[0].y += vectors[1].y;
     vectors[0].z = (vectors[0].z * cosYaw + vectors[1].z) >> 12;
     sine = FX_SinCosTable_[upIndex];
     vectors[2].x = MulFixedRounded_inline(sine, cosYaw);
@@ -246,7 +246,7 @@ s32 InitNinlogoScreen(void) {
                     case 6:
                     case 7:
                         if (i != 2) {
-                            anm->mMapData[entry] = anm->mMapData[entry] & ~0x100;
+                            anm->mMapData[entry] &= ~0x100;
                         }
                         break;
                     case 8:
@@ -262,12 +262,12 @@ s32 InitNinlogoScreen(void) {
                     case 0x12:
                     case 0x13:
                         if (i != 1) {
-                            anm->mMapData[entry] = anm->mMapData[entry] & ~0x100;
+                            anm->mMapData[entry] &= ~0x100;
                         }
                         break;
                     default:
                         if (i != 0) {
-                            anm->mMapData[entry] = anm->mMapData[entry] & ~0x100;
+                            anm->mMapData[entry] &= ~0x100;
                         }
                         break;
                 }
@@ -292,22 +292,22 @@ s32 InitNinlogoScreen(void) {
 
 void UpdateNinlogoCameraKeys(struct NinlogoCamera *camera) {
     if ((u16) (gKeyState.mDown & 0x40) != 0) {
-        camera->mPitch = camera->mPitch + 0x100;
+        camera->mPitch += 0x100;
         if (camera->mPitch > 0x3f00) {
             camera->mPitch = 0x3f00;
         }
     }
     if ((u16) (gKeyState.mDown & 0x80) != 0) {
-        camera->mPitch = camera->mPitch - 0x100;
+        camera->mPitch -= 0x100;
         if (camera->mPitch < -0x3f00) {
             camera->mPitch = -0x3f00;
         }
     }
     if ((u16) (gKeyState.mDown & 0x20) != 0) {
-        camera->mYaw = camera->mYaw - 0x100;
+        camera->mYaw -= 0x100;
     }
     if ((u16) (gKeyState.mDown & 0x10) != 0) {
-        camera->mYaw = camera->mYaw + 0x100;
+        camera->mYaw += 0x100;
     }
     if ((u16) (gKeyState.mDown & 0x200) != 0 && (camera->mDistance = camera->mDistance + 0x100) > 0x18000) {
         camera->mDistance = 0x18000;
@@ -315,7 +315,7 @@ void UpdateNinlogoCameraKeys(struct NinlogoCamera *camera) {
     if ((u16) (gKeyState.mDown & 0x100) == 0) {
         return;
     }
-    camera->mDistance = camera->mDistance - 0x100;
+    camera->mDistance -= 0x100;
     if (camera->mDistance < 0x4000) {
         camera->mDistance = 0x4000;
     }
@@ -402,7 +402,7 @@ s32 RunNinlogoScreen(void) {
     } while (running != 0);
     func_02003bd4();
     func_02003aa0(UpdateNinlogoScreen, NopDrawNinlogoWhileFading);
-    reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
+    reg_GX_POWCNT |= 0x8000;
     func_020c7740();
     func_020c6e68();
     func_02004270();

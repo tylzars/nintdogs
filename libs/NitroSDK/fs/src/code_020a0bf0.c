@@ -51,7 +51,7 @@ void RotateScrollListRows(struct ScrollList *list) {
         }
         func_02102e30(2, cell, func_0210306c(2, cell), lastY);
     }
-    list->mTopSlot = list->mTopSlot + 1;
+    list->mTopSlot++;
     if (list->mTopSlot >= list->mSlotCount) {
         list->mTopSlot = 0;
     }
@@ -100,7 +100,7 @@ BOOL AdvanceScrollListShift(struct ScrollList *list) {
     s32 done;
 
     done = 0;
-    list->mStepFrames = list->mStepFrames + 1;
+    list->mStepFrames++;
     list->mShiftY = list->mStepFrames * list->mRowHeight / list->mStepFrameCount;
     if (list->mStepFrames == list->mStepFrameCount) {
         list->mShiftY = done;
@@ -208,7 +208,7 @@ void UpdateScrollListInput(struct ScrollList *list) {
     if ((onUp != 0 && list->mIsButtonHeld != 0) || pressedUp != 0) {
         list->mIsButtonHeld = TRUE;
         if (list->mScrollGoal > 0) {
-            list->mScrollGoal = list->mScrollGoal - 1;
+            list->mScrollGoal--;
             StartScrollListStep(list);
             func_02102c14(2, (u16) (list->mBarLayout.mFirstCell + 3), 0);
             func_02102c14(2, (u16) (list->mBarLayout.mFirstCell + 4), 1);
@@ -221,7 +221,7 @@ void UpdateScrollListInput(struct ScrollList *list) {
     } else if ((onDown != 0 && list->mIsButtonHeld != 0) || pressedDown != 0) {
         list->mIsButtonHeld = TRUE;
         if (list->mScrollGoal < list->mItemCount - list->mSlotCount + 2) {
-            list->mScrollGoal = list->mScrollGoal + 1;
+            list->mScrollGoal++;
             StartScrollListStep(list);
             func_02102c14(2, (u16) list->mBarLayout.mFirstCell, 0);
             func_02102c14(2, (u16) (list->mBarLayout.mFirstCell + 1), 1);
@@ -276,10 +276,10 @@ void UpdateScrollListStep(struct ScrollList *list) {
         return;
     }
     if (list->mScrollGoal > list->mScroll) {
-        list->mScroll = list->mScroll + 1;
+        list->mScroll++;
         RotateScrollListRows(list);
     } else {
-        list->mScroll = list->mScroll - 1;
+        list->mScroll--;
         for (cellIndex = 0; cellIndex < list->mRowCellCount; cellIndex++) {
             cell = list->mRowCells[cellIndex];
             slotCount = list->mSlotCount;
@@ -297,7 +297,7 @@ void UpdateScrollListStep(struct ScrollList *list) {
             lastCell = cell + slotCount - 1;
             func_02102e30(2, (u16) (u32) lastCell, func_0210306c(2, (u16) lastCell), firstY);
         }
-        list->mTopSlot = list->mTopSlot - 1;
+        list->mTopSlot--;
         if (list->mTopSlot < 0) {
             list->mTopSlot = list->mSlotCount - 1;
         }

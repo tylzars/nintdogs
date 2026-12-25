@@ -141,11 +141,11 @@ void UpdateScrollListDrag(struct ScrollList *list) {
             if (goal < scroll) {
                 v27 = 0;
                 do {
-                    list->mScroll = list->mScroll - 1;
+                    list->mScroll--;
                     for (cellIndex = 0; cellIndex < list->mRowCellCount; cellIndex++) {
                         RotateCellsToNextPlace(2, list->mRowCells[cellIndex], list->mSlotCount);
                     }
-                    list->mTopSlot = list->mTopSlot - 1;
+                    list->mTopSlot--;
                     if (list->mTopSlot < 0) {
                         list->mTopSlot = list->mSlotCount - 1;
                     }
@@ -189,9 +189,9 @@ void UpdateScrollListDrag(struct ScrollList *list) {
     }
     if (shift > fullShift / 2 && (oldGoal = list->mScrollGoal) < list->mItemCount - list->mSlotCount + 2) {
         list->mScrollGoal = oldGoal + 1;
-        list->mScroll = list->mScroll + 1;
+        list->mScroll++;
         RotateScrollListRows(list);
-        list->mShiftY = list->mShiftY + list->mRowHeight;
+        list->mShiftY += list->mRowHeight;
         ApplyScrollListShift(list);
     }
     list->mState = SCROLL_LIST_STATE_SETTLE;

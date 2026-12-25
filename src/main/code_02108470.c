@@ -184,7 +184,7 @@ void SetupDsPointClose(struct DsPointScreen *screen) {
 }
 
 void AdvanceDsPointClose(struct DsPointScreen *screen) {
-    screen->mStateFrames = screen->mStateFrames + 1;
+    screen->mStateFrames++;
     if (screen->mStateFrames <= 2) {
         return;
     }

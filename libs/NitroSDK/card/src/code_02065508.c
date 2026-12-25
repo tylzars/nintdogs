@@ -44,7 +44,7 @@ void CARDi_ReadRom(u32 dma, u32 src, u8 *dst, u32 len, void (*callback)(void *),
             SleepThread(v4);
         } while ((v1->mFlag & ACCESS_FLAG_BUSY) != 0);
     }
-    v1->mFlag = v1->mFlag | ACCESS_FLAG_BUSY;
+    v1->mFlag |= ACCESS_FLAG_BUSY;
     OS_RestoreInterrupts(v3);
     v1->mDma = dma;
     v1->mSrc = src + data_0214f200;
@@ -101,7 +101,7 @@ void func_02065c50(CARDiCommon *a0) {
     v1 = a0->mCallback;
     v2 = a0->mCallbackArg;
     v3 = OS_DisableInterrupts();
-    a0->mFlag = a0->mFlag & ~(ACCESS_FLAG_BUSY | ACCESS_FLAG_TASK_PENDING);
+    a0->mFlag &= ~(ACCESS_FLAG_BUSY | ACCESS_FLAG_TASK_PENDING);
     WakeupThread(&a0->mBusyQ);
     if ((a0->mFlag & ACCESS_FLAG_WAKE_WORKER) != 0) {
         OS_WakeupThreadDirect(&a0->mThread);
@@ -159,9 +159,9 @@ void func_02065ab4(CARDiCommon *a0) {
         if (CARDi_Request(a0, 7, 0xa) == 0 || CARDi_Request(a0, 9, 1) == 0) {
             break;
         }
-        v3->mSrc = v3->mSrc + v2;
-        v3->mDst = v3->mDst + v2;
-        v3->mLen = v3->mLen - v2;
+        v3->mSrc += v2;
+        v3->mDst += v2;
+        v3->mLen -= v2;
     } while (v3->mLen != 0);
     func_02065c50(a0);
 }
@@ -174,7 +174,7 @@ s32 func_020659e4(s32 a0, void *a1, s32 a2, void (*a3)(void *), void *a4, s32 a5
     while ((v1->mFlag & ACCESS_FLAG_BUSY) != 0) {
         SleepThread(&v1->mBusyQ);
     }
-    v1->mFlag = v1->mFlag | ACCESS_FLAG_BUSY;
+    v1->mFlag |= ACCESS_FLAG_BUSY;
     OS_RestoreInterrupts(v2);
     v1->mSrc = a0;
     v1->mDst = a1;
@@ -198,7 +198,7 @@ s32 func_02065914(s32 a0, s32 a1, s32 a2, void (*a3)(void *), void *a4, s32 a5) 
     while ((v1->mFlag & ACCESS_FLAG_BUSY) != 0) {
         SleepThread(&v1->mBusyQ);
     }
-    v1->mFlag = v1->mFlag | ACCESS_FLAG_BUSY;
+    v1->mFlag |= ACCESS_FLAG_BUSY;
     OS_RestoreInterrupts(v2);
     v1->mSrc = a1;
     v1->mDst = (u8 *) a0;
@@ -223,7 +223,7 @@ s32 CARD_IdentifyBackup(s32 type) {
     while ((v1->mFlag & ACCESS_FLAG_BUSY) != 0) {
         SleepThread(&v1->mBusyQ);
     }
-    v1->mFlag = v1->mFlag | ACCESS_FLAG_BUSY;
+    v1->mFlag |= ACCESS_FLAG_BUSY;
     OS_RestoreInterrupts(v2);
     CARDi_IdentifyBackupCore(type);
     v1->mCallback = 0;
@@ -319,7 +319,7 @@ void CARDi_OnFifoRecv(s32 tag, s32 data, s32 err) {
     if (tag == CARD_PXI_TAG && err != 0) {
         CARDiCommon *const v1 = &gAccessState;
 
-        v1->mFlag = v1->mFlag & ~ACCESS_FLAG_REQUEST_PENDING;
+        v1->mFlag &= ~ACCESS_FLAG_REQUEST_PENDING;
         OS_WakeupThreadDirect(v1->mCurTh);
     }
 }
@@ -367,6 +367,6 @@ void CARDi_SetTask(void (*task)(CARDiCommon *a)) {
     v3 = &v1->mThread;
     v1->mCurTh = v3;
     v1->mTaskFunc = task;
-    v1->mFlag = v1->mFlag | ACCESS_FLAG_TASK_PENDING;
+    v1->mFlag |= ACCESS_FLAG_TASK_PENDING;
     OS_WakeupThreadDirect(v3);
 }

@@ -10,9 +10,9 @@ u16 WM_GetDispersionScanPeriod(void) {
 
     OS_GetMacAddress(address);
     for (index = 0, sum = 0; index < 6; index++) {
-        sum = sum + address[index];
+        sum += address[index];
     }
-    sum = sum + SYSTEM_WORK_PTR->mVblankCount;
-    sum = sum * 13;
+    sum += SYSTEM_WORK_PTR->mVblankCount;
+    sum *= 13;
     return sum % 10 + 30;
 }

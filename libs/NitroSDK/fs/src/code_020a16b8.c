@@ -222,7 +222,7 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
             scene->mTouchY = touchY;
             return;
         case 4:
-            scene->mStateFrames = scene->mStateFrames + 1;
+            scene->mStateFrames++;
             if (scene->mStateFrames <= 0xa) {
                 return;
             }
@@ -234,7 +234,7 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
             scene->mState = 5;
             return;
         case 5:
-            scene->mStateFrames = scene->mStateFrames + 1;
+            scene->mStateFrames++;
             if (scene->mStateFrames <= 0xa) {
                 return;
             }
@@ -320,7 +320,7 @@ void UpdateDogHotelTopSceneEnter(struct DogHotelTopScene *scene) {
     state = scene->mState;
     switch (state) {
         case 0:
-            scene->mFadeFrames = scene->mFadeFrames + 1;
+            scene->mFadeFrames++;
             if (scene->mFadeFrames <= 0x10) {
                 return;
             }
@@ -331,7 +331,7 @@ void UpdateDogHotelTopSceneEnter(struct DogHotelTopScene *scene) {
             scene->mState = 1;
             break;
         case 1:
-            scene->mFadeFrames = scene->mFadeFrames + 1;
+            scene->mFadeFrames++;
             if (scene->mFadeFrames <= 0x10) {
                 return;
             }
@@ -344,7 +344,7 @@ void UpdateDogHotelTopSceneEnter(struct DogHotelTopScene *scene) {
             scene->mState = 2;
             break;
         case 2:
-            scene->mFadeFrames = scene->mFadeFrames + 1;
+            scene->mFadeFrames++;
             if (scene->mFadeFrames > 0x10) {
                 func_02102c34(2, 0, 0);
                 func_02102c34(2, 3, 0);

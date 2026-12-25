@@ -104,7 +104,7 @@ void func_ov006_0216377c(struct DogObject *a0) {
     a0->mUnk_98 = 6;
     func_020266e8(a0);
     func_02025ba0(a0);
-    a0->mCollisionMask = a0->mCollisionMask & ~1;
+    a0->mCollisionMask &= ~1;
     a0->mStep = 1;
 }
 
@@ -331,8 +331,8 @@ void func_ov006_02162ef8(void) {
     NNS_GfdRegisterNewVramTransferTask(0x1e, 0, data_ov006_02164264->mUnk_170->mRawData, 0x1c0);
     NNS_GfdRegisterNewVramTransferTask(0x1f, 0, data_ov006_02164264->mUnk_178->mRawData, 0x1c0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 1;
-    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT | 0x1200;
-    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xc00;
+    reg_GXS_DB_DISPCNT |= 0x1200;
+    reg_GXS_DB_DISPCNT &= ~0xc00;
     reg_G2S_DB_BLDCNT = 0;
     reg_G2S_DB_BG1OFS = 0;
 }

@@ -379,7 +379,7 @@ void func_020e2ba4(struct Unk020e2ba4 *a0) {
             return;
         case 0x601:
             if (func_02003a6c() != 0) {
-                a0->mUnk_06 = a0->mUnk_06 + 1;
+                a0->mUnk_06++;
             }
             if (a0->mUnk_06 < 0x1e) {
                 return;
@@ -446,7 +446,7 @@ void func_020e2a94(struct Unk0203b934_108 *a0) {
             switch (v2) {
                 case 1:
                     v3 = data_02159e94;
-                    v3->mUnk_20 = v3->mUnk_20 | 2;
+                    v3->mUnk_20 |= 2;
                     func_020decd0(a0, 4);
                     func_020dec04(a0, 0);
                     CloseScriptScene();

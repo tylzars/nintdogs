@@ -205,7 +205,7 @@ void func_0204cd9c(struct DogObject *a0, void *a1) {
             }
             func_0203e5ac(a0, 0, 8);
             a0->mStep = 0;
-            a0->mUnk_468 = a0->mUnk_468 + 1;
+            a0->mUnk_468++;
             return;
         case 2:
             func_02039128(a0);
@@ -219,7 +219,7 @@ void func_0204cd9c(struct DogObject *a0, void *a1) {
             }
             func_0203e5ac(a0, 0, 8);
             a0->mStep = 0;
-            a0->mUnk_468 = a0->mUnk_468 + 1;
+            a0->mUnk_468++;
             return;
     }
 }

@@ -212,17 +212,17 @@ void SetConsolePlanesVisible(s32 layer, s32 planes, s32 visible) {
         case 0:
         case 1:
             if (visible != 0) {
-                reg_GX_DISPCNT = reg_GX_DISPCNT | (planes << 8);
+                reg_GX_DISPCNT |= (planes << 8);
                 return;
             }
-            reg_GX_DISPCNT = reg_GX_DISPCNT & ~(planes << 8);
+            reg_GX_DISPCNT &= ~(planes << 8);
             break;
         case 2:
         case 3:
             if (visible != 0) {
-                reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT | (planes << 8);
+                reg_GXS_DB_DISPCNT |= (planes << 8);
             } else {
-                reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~(planes << 8);
+                reg_GXS_DB_DISPCNT &= ~(planes << 8);
             }
             break;
     }

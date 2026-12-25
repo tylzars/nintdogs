@@ -26,7 +26,7 @@ s32 func_02086d84(FSFile *a0) {
         return ARCHIVE_RESULT_FAILED;
     }
     if (a0->mArg.e.mSkipString != 0) {
-        b4.mPos = b4.mPos + v3;
+        b4.mPos += v3;
     } else {
         func_02087034(&b4, v1->mUnk_14, v3);
         v1->mUnk_14[v1->mUnk_10] = 0;
@@ -40,7 +40,7 @@ s32 func_02086d84(FSFile *a0) {
     } else {
         v1->mUnk_00.d.mId.mArc = a0->mArc;
         v1->mUnk_00.d.mId.mFileId = a0->mProp.h.mIndex;
-        a0->mProp.h.mIndex = a0->mProp.h.mIndex + 1;
+        a0->mProp.h.mIndex++;
     }
     a0->mProp.h.mPos = b4.mPos;
     return ARCHIVE_RESULT_SUCCESS;

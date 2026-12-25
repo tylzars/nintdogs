@@ -115,7 +115,7 @@ void func_020b15c0(struct ItemObject *a0, Vec3 *a1, s32 a2) {
         v4 = -v4;
     }
     v5 = a0->mMotion.mVelocity.z;
-    v4 = v4 + v3;
+    v4 += v3;
     if (v5 <= 0) {
         v5 = -v5;
     }

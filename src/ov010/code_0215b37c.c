@@ -135,7 +135,7 @@ void InitSlotGraphScreen(void) {
     GX_LoadBGPltt(gSlotGraphView->mUnk_6018, 0, 0x20);
     GX_LoadBG2Char(gSlotGraphView->mPixels, 0, 0x6000);
     GX_LoadBG2Scr(gSlotGraphView->mScreenMap, 0, 0x600);
-    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT &= ~0x8000;
     func_020058f0();
 }
 
@@ -176,7 +176,7 @@ void DrawSlotGraphPen(s32 x, s32 y, s32 filled, s32 drawLeft, s32 drawTop) {
     width = gSlotGraphView->mPenSize;
     extraWidth = gSlotGraphView->mPenExtraWidth;
     height = width + extraHeight;
-    width = width + extraWidth;
+    width += extraWidth;
     left = x - (width >> 1);
     right = x + (width >> 1);
     top = y - (height >> 1);

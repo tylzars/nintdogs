@@ -272,7 +272,7 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
                 }
             }
             if ((u16) (gKeyState.mPressed & 0x400) != 0) {
-                a0->mUnk_28 = a0->mUnk_28 + 1;
+                a0->mUnk_28++;
             }
             v38 = a0->mUnk_28;
             if (v38 < 1 || v38 > 3) {
@@ -281,7 +281,7 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
             v39 = a0->mUnk_28;
             if (a0->mUnk_30 != 0 && v39 == 2) {
                 a0->mUnk_24 = a0->mUnk_22;
-                a0->mUnk_22 = a0->mUnk_22 + 1;
+                a0->mUnk_22++;
                 if (a0->mUnk_22 >= 0x32) {
                     a0->mUnk_22 = 0;
                 }
@@ -303,9 +303,9 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
             }
             v43 = gKeyState.mDown;
             if ((u16) (v43 & 0x40) != 0) {
-                a0->mUnk_bc = a0->mUnk_bc - 0x100;
+                a0->mUnk_bc -= 0x100;
             } else if ((u16) (v43 & 0x80) != 0) {
-                a0->mUnk_bc = a0->mUnk_bc + 0x100;
+                a0->mUnk_bc += 0x100;
             }
             v44 = a0->mUnk_bc;
             if (v44 > 0x8000 && v44 < 0xd000) {
@@ -317,9 +317,9 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
             }
             v46 = gKeyState.mDown;
             if ((u16) (v46 & 0x20) != 0) {
-                a0->mUnk_be = a0->mUnk_be - 0x100;
+                a0->mUnk_be -= 0x100;
             } else if ((u16) (v46 & 0x10) != 0) {
-                a0->mUnk_be = a0->mUnk_be + 0x100;
+                a0->mUnk_be += 0x100;
             }
             MTX_Identity43_(&b88);
             v47 = FX_SinCosTable_;

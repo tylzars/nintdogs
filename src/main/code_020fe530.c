@@ -188,7 +188,7 @@ void func_020fec8c(struct Unk020fec8c *a0) {
             a0->mUnk_08 = 1;
             return;
         case 1:
-            a0->mUnk_00 = a0->mUnk_00 + 1;
+            a0->mUnk_00++;
             if (a0->mUnk_00 <= 0xa) {
                 return;
             }
@@ -233,7 +233,7 @@ void func_020febec(struct Unk020fec8c *a0) {
 void func_020feb34(struct Unk020fec8c *a0) {
     s32 v1;
 
-    a0->mUnk_00 = a0->mUnk_00 + 1;
+    a0->mUnk_00++;
     if (a0->mUnk_00 <= 0x14) {
         return;
     }

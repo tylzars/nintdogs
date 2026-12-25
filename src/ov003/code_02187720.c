@@ -44,7 +44,7 @@ void func_ov003_02187ea0(struct DogObject *a0) {
     v6 = &a0->mLookTargetPos;
     v5->mUnk_00 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
     func_01ff832c(0x3000, &b20, &v5->mUnk_00, v6);
-    a0->mLookTargetPos.y = a0->mLookTargetPos.y + 0xa000;
+    a0->mLookTargetPos.y += 0xa000;
     if (VEC_DotProduct(&b20, &b8) > 0) {
         a0->mUnk_12e = 0x1000;
     } else {
@@ -77,7 +77,7 @@ void func_ov003_02187db0(struct DogObject *a0) {
     v6 = &a0->mLookTargetPos;
     v5->mUnk_00 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
     func_01ff832c(0x3000, &b20, &v5->mUnk_00, v6);
-    a0->mLookTargetPos.y = a0->mLookTargetPos.y + 0xa000;
+    a0->mLookTargetPos.y += 0xa000;
     if (VEC_DotProduct(&b20, &b8) > 0) {
         a0->mUnk_12e = 0x1000;
     } else {
@@ -197,13 +197,13 @@ void func_ov003_021877e0(struct DogObject *a0, s32 a1) {
                 v9 = func_02024104(a0, v7);
                 if (v9) {
                     func_02028174(a0);
-                    v9->mUnk_02 = v9->mUnk_02 + 0x32;
+                    v9->mUnk_02 += 0x32;
                 }
                 func_0202801c(a0, 1, -0xa);
                 func_0202801c(a0, 2, 0xa);
             } else if (v7 != -1 && (v8 = func_02024104(a0, v7))) {
                 func_02028174(a0);
-                v8->mUnk_02 = v8->mUnk_02 + 0x32;
+                v8->mUnk_02 += 0x32;
             }
             func_02022a38();
             func_020093f8(a0, 0x77, 3, 0, 1);

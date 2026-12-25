@@ -103,7 +103,7 @@ void func_ov005_0215d77c(struct DogObject *a0) {
         if (v12 + v11 > 0xa) {
             func_02027ed0(a0, 1, 0x1e);
         } else {
-            a0->mUnk_128 = a0->mUnk_128 + 1;
+            a0->mUnk_128++;
             if (a0->mUnk_128 >= 0x3c) {
                 a0->mUnk_128 = 0;
                 func_02027b28(a0, -0x14);
@@ -115,7 +115,7 @@ void func_ov005_0215d77c(struct DogObject *a0) {
     if (func_ov005_0215e07c(a0, 0x3c, 0xc, 0) == 0) {
         func_020396cc(a0);
     }
-    a0->mUnk_488 = a0->mUnk_488 + 1;
+    a0->mUnk_488++;
     if (a0->mCounters.mUnk_1c > 0x14) {
         func_0203e5e8(a0, 0x451);
         return;
@@ -187,7 +187,7 @@ void func_ov005_0215d444(struct DogObject *a0) {
         if (v10 + v9 > 0xa) {
             func_02027ed0(a0, 1, 0x1e);
         } else {
-            a0->mUnk_128 = a0->mUnk_128 + 1;
+            a0->mUnk_128++;
             if (a0->mUnk_128 >= 0x3c) {
                 a0->mUnk_128 = 0;
                 func_02027b28(a0, -0x14);
@@ -199,7 +199,7 @@ void func_ov005_0215d444(struct DogObject *a0) {
     if (func_ov005_0215e07c(a0, 0x3c, 0xc, 0) == 0) {
         func_020396cc(a0);
     }
-    a0->mUnk_488 = a0->mUnk_488 + 1;
+    a0->mUnk_488++;
     if (a0->mCounters.mUnk_1c > 0x14) {
         func_0203e5e8(a0, 0x451);
         return;
@@ -214,7 +214,7 @@ void func_ov005_0215d3c0(struct DogObject *a0) {
     v1 = data_02159e94->mUnk_82.mFlags;
     v2 = a0->mStateFrames > 0x3c;
     if ((v1 & 1) == 0) {
-        a0->mCounters.mUnk_1a = a0->mCounters.mUnk_1a + 1;
+        a0->mCounters.mUnk_1a++;
     } else {
         a0->mCounters.mUnk_1a = 0;
     }
@@ -231,7 +231,7 @@ void func_ov005_0215d34c(struct DogObject *a0) {
 
     v1 = func_0203535c(a0);
     if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
-        a0->mCounters.mUnk_1a = a0->mCounters.mUnk_1a + 1;
+        a0->mCounters.mUnk_1a++;
     } else {
         a0->mCounters.mUnk_1a = 0;
     }
@@ -337,7 +337,7 @@ void func_ov005_0215ce94(struct DogObject *a0) {
         if (v27 + v26 > 0xa) {
             func_02027ed0(a0, 1, 0x1e);
         } else {
-            a0->mUnk_128 = a0->mUnk_128 + 1;
+            a0->mUnk_128++;
             if (a0->mUnk_128 >= 0x3c) {
                 a0->mUnk_128 = 0;
                 func_02027b28(a0, -0x14);
@@ -346,7 +346,7 @@ void func_ov005_0215ce94(struct DogObject *a0) {
         }
     }
     if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
-        a0->mCounters.mUnk_1a = a0->mCounters.mUnk_1a + 1;
+        a0->mCounters.mUnk_1a++;
     } else {
         a0->mCounters.mUnk_1a = 0;
     }

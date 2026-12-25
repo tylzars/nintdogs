@@ -16,10 +16,10 @@ s32 OS_TryLockMutex(OSMutex *mutex) {
     if (v2 == 0) {
         mutex->mHolder = v3;
         v4 = 1;
-        mutex->mLockCount = mutex->mLockCount + 1;
+        mutex->mLockCount++;
     } else if (v2 == v3) {
         v4 = 1;
-        mutex->mLockCount = mutex->mLockCount + 1;
+        mutex->mLockCount++;
     } else {
         v4 = 0;
     }

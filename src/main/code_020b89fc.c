@@ -287,7 +287,7 @@ void func_020b89fc(struct Unk020b89fc *a0, struct Unk021555f4 *a1) {
             func_020b410c(&b48, func_020a5d54());
             break;
         case 0x18:
-            a0->mUnk_74 = a0->mUnk_74 + 0x20;
+            a0->mUnk_74 += 0x20;
             func_020b2e1c(&b48, a0->mUnk_74);
             break;
         case 0x19:
@@ -309,7 +309,7 @@ void func_020b89fc(struct Unk020b89fc *a0, struct Unk021555f4 *a1) {
             func_020b35b4(&b48, v27);
             break;
     }
-    a0->mUnk_50 = a0->mUnk_50 - 1;
+    a0->mUnk_50--;
     v28 = a0->mUnk_50;
     if (v28 <= 0) {
         a0->mUnk_50 = 0;

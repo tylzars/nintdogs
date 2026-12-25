@@ -105,7 +105,7 @@ void func_ov003_0216c738(struct DogObject *a0) {
     a0->mUnk_98 = 1;
     func_02026a9c(a0);
     func_02025538(a0);
-    a0->mUnk_948 = a0->mUnk_948 | 4;
+    a0->mUnk_948 |= 4;
 }
 
 void func_ov003_0216c6e8(struct DogObject *a0) {
@@ -115,7 +115,7 @@ void func_ov003_0216c6e8(struct DogObject *a0) {
     a0->mUnk_98 = 1;
     func_02026b9c(a0);
     func_02025538(a0);
-    a0->mUnk_948 = a0->mUnk_948 | 4;
+    a0->mUnk_948 |= 4;
 }
 
 void func_ov003_0216c6a4(struct DogObject *a0) {
@@ -280,7 +280,7 @@ void func_ov003_0216c0e8(struct DogObject *a0) {
     a0->mUnk_98 = 1;
     func_0202674c(a0);
     func_02025ba0(a0);
-    a0->mUnk_948 = a0->mUnk_948 | 1;
+    a0->mUnk_948 |= 1;
     v1 = func_0200c488(9, 0);
     if (v1 == 0) {
         return;

@@ -291,7 +291,7 @@ void func_ov005_02164100(struct ItemObject *a0) {
         func_01ff832c(0x1000, &b80, v29, v30);
         v36 = func_ov005_02162878(v29, v30);
         func_ov005_021626fc(v36);
-        v1->mUnk_1c = v1->mUnk_1c + 2;
+        v1->mUnk_1c += 2;
         if (v1->mUnk_1c > 0x1f) {
             v1->mUnk_1c = 0x1f;
         }
@@ -315,7 +315,7 @@ void func_ov005_02164100(struct ItemObject *a0) {
         v1->mUnk_20->mUnk_54 = (s16) func_02028120(v2);
         func_0208f034(2, &b92);
     } else {
-        v1->mUnk_1c = v1->mUnk_1c - 2;
+        v1->mUnk_1c -= 2;
         if (v1->mUnk_1c < 0) {
             v1->mUnk_1c = 0;
         }

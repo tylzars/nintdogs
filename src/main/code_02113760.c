@@ -368,8 +368,8 @@ void func_02113760(struct ItemObject *a0) {
     GXS_SetGraphicsMode(0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x504;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 1;
-    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT | 0x1200;
-    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
+    reg_GXS_DB_DISPCNT |= 0x1200;
+    reg_GXS_DB_DISPCNT &= ~0xe000;
     reg_G2S_DB_BLDCNT = 0;
     v1->mUnk_2b8 = 0;
 }

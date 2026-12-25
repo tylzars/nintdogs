@@ -207,7 +207,7 @@ void UpdateFriendInfoSceneMain(struct FriendInfoScene *scene) {
     switch (state) {
         case FRIEND_INFO_STATE_BG_IN:
             fadeDone = TRUE;
-            scene->mBgBlendLevel = scene->mBgBlendLevel + 0x1999;
+            scene->mBgBlendLevel += 0x1999;
             if (scene->mBgBlendLevel >= 0x10000) {
                 scene->mBgBlendLevel = 0x10000;
             } else {
@@ -219,7 +219,7 @@ void UpdateFriendInfoSceneMain(struct FriendInfoScene *scene) {
             break;
         case FRIEND_INFO_STATE_OBJ_IN:
             enterDone = TRUE;
-            scene->mObjBlendLevel = scene->mObjBlendLevel + 0x1999;
+            scene->mObjBlendLevel += 0x1999;
             enterBlend = scene->mObjBlendLevel;
             if (enterBlend >= 0x10000) {
                 scene->mObjBlendLevel = 0x10000;

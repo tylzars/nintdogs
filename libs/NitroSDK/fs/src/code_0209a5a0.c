@@ -251,7 +251,7 @@ s32 func_0209a868(struct ItemEntry *a0, s32 a1, s32 a2) {
         if (v1->mCategory == a2 && (v11 = v1->mCount) > v6 && v1->mShopBits != 0x80) {
             *v2 = *v1;
             if (v1->mCategory == 4) {
-                v2->mCount = v2->mCount - v6;
+                v2->mCount -= v6;
             }
             v2++;
             v4++;

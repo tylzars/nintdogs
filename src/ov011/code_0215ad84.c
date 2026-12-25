@@ -35,10 +35,10 @@ void func_ov011_0215b254(struct Unk020c9990X *a0) {
             a0->mUnk_80 = 0xc100;
         }
         if ((u16) (gKeyState.mDown & 0x20) != 0) {
-            a0->mUnk_82 = a0->mUnk_82 - 0x200;
+            a0->mUnk_82 -= 0x200;
         }
         if ((u16) (gKeyState.mDown & 0x10) != 0) {
-            a0->mUnk_82 = a0->mUnk_82 + 0x200;
+            a0->mUnk_82 += 0x200;
         }
     }
     func_020c9ad4(a0);
@@ -137,7 +137,7 @@ void func_ov011_0215aecc(struct Unkov011_0215ac2cB *a0) {
     v39 = -v38;
     v40 = a0->mUnk_98;
     a0->mUnk_a0 = v38 + MUL_FIXED12_ROUNDED(v39, v40);
-    a0->mUnk_94 = a0->mUnk_94 + 1;
+    a0->mUnk_94++;
     a0->mUnk_00.mPos.y = -data_ov011_0215b3c0;
     func_01ffe160(a0);
 }

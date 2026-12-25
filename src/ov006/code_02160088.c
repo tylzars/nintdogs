@@ -228,7 +228,7 @@ void func_ov006_0216029c(struct Unkov006_0216029c *a0) {
     v1 = a0->mUnk_2c;
     func_ov006_021603b4(a0);
     if (v1->mUnk_00 == 1) {
-        v1->mUnk_10.y = v1->mUnk_10.y - 0x52;
+        v1->mUnk_10.y -= 0x52;
         if (v1->mUnk_04.y + v1->mUnk_10.y <= 0) {
             v1->mUnk_10.y = 0;
         } else {

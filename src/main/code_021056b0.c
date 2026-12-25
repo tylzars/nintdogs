@@ -391,7 +391,7 @@ void UpdateHomeSceneEnter(struct HomeScene *home) {
             shiftY = depth * -0xc8;
             home->mScrollX = shiftX / 0x19;
             home->mScrollY = shiftY / 0x19;
-            home->mStateFrames = home->mStateFrames + 1;
+            home->mStateFrames++;
         } else {
             gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
             gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;

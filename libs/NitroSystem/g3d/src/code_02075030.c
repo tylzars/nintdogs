@@ -86,7 +86,7 @@ static inline u32 RunSbcCallbackAtTiming(NNSG3dRS *renderState, u32 cbIndex, u32
 void G3dDrawInternal_Loop_(NNSG3dRS *renderState) {
     s32 v2;
     do {
-        renderState->mFlag = renderState->mFlag & ~0x40;
+        renderState->mFlag &= ~0x40;
         v2 = *renderState->mC;
         data_0213cc90.mUnk_00[v2 & 0x1f](renderState, v2 & 0xe0);
     } while ((renderState->mFlag & 0x20) == 0);

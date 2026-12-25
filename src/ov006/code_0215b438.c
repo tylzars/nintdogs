@@ -411,7 +411,7 @@ void func_ov006_0215b438(struct DogObject *a0) {
             if (a0->mStep >= v14->mUnk_02 && a0->mUnk_470 != 0) {
                 gDogManager->mUnk_2e = 5;
                 v58 = gDogManager;
-                v58->mUnk_2c = v58->mUnk_2c + 1;
+                v58->mUnk_2c++;
                 if (v58->mUnk_2c >= 5) {
                     SetAgPointBg(3);
                 } else {

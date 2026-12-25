@@ -60,7 +60,7 @@ void CTRDGi_ChangeLatestAccessCycle(CTRDGLockByProc *savedCycle) {
     savedCycle->mUnk_00 = (reg_MI_EXMEMCNT & 12) >> 2;
     savedCycle->mUnk_04 = (reg_MI_EXMEMCNT & 16) >> 4;
     reg_MI_EXMEMCNT = (reg_MI_EXMEMCNT & ~12) | 12;
-    reg_MI_EXMEMCNT = reg_MI_EXMEMCNT & ~16;
+    reg_MI_EXMEMCNT &= ~16;
 }
 
 void CTRDGi_RestoreAccessCycle(CTRDGLockByProc *savedCycle) {

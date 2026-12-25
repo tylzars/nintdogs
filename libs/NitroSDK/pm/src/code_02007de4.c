@@ -1602,7 +1602,7 @@ void func_0200ec10(struct DogObject *a0) {
     void *v4;
 
     v2 = -1;
-    a0->mCounters.mUnk_06 = a0->mCounters.mUnk_06 + 1;
+    a0->mCounters.mUnk_06++;
     a0->mMoveTargetPos.x = 0;
     a0->mMoveTargetPos.y = 0;
     a0->mMoveTargetPos.z = 0;
@@ -1629,7 +1629,7 @@ void func_0200ec10(struct DogObject *a0) {
 }
 
 void func_0200eb88(struct DogObject *a0) {
-    a0->mCounters.mUnk_08 = a0->mCounters.mUnk_08 + 1;
+    a0->mCounters.mUnk_08++;
     a0->mMoveTargetPos.x = 0;
     a0->mMoveTargetPos.y = 0;
     a0->mMoveTargetPos.z = 0;
@@ -2230,7 +2230,7 @@ void func_0200d20c(struct DogObject *a0) {
                         v12 = &func_020a5fcc()->mUnk_88;
                         v12->mUnk_6c = 1;
                         func_020a5a1c(0xf, a0->mDogIndex);
-                        a0->mUnk_b5 = a0->mUnk_b5 | 1;
+                        a0->mUnk_b5 |= 1;
                         break;
                     case 2:
                         func_020a5a1c(1, -1);
@@ -2244,7 +2244,7 @@ void func_0200d20c(struct DogObject *a0) {
             }
         }
     }
-    a0->mCollisionMask = a0->mCollisionMask & ~0x10;
+    a0->mCollisionMask &= ~0x10;
     if (a0->mUnk_f0 != 0x6f && func_02022e04(a0, 0x4d) == 0) {
         func_02029248(a0);
     }
@@ -2308,7 +2308,7 @@ void func_0200cfc8(struct DogObject *a0) {
             }
         }
     }
-    a0->mCollisionMask = a0->mCollisionMask & ~0x10;
+    a0->mCollisionMask &= ~0x10;
     if (a0->mUnk_f0 != 0x6f && func_02022e04(a0, 0x4d) == 0) {
         func_02029248(a0);
     }
@@ -2316,8 +2316,8 @@ void func_0200cfc8(struct DogObject *a0) {
         return;
     }
     a0->mUnk_918 = 0;
-    a0->mUnk_b5 = a0->mUnk_b5 & ~1;
-    a0->mCollisionMask = a0->mCollisionMask | 0x10;
+    a0->mUnk_b5 &= ~1;
+    a0->mCollisionMask |= 0x10;
     func_02029248(a0);
     for (v13 = 0; v13 < 3; v13++) {
         v14 = func_01ffdb08(v13);
@@ -2477,12 +2477,12 @@ void func_0200c958(struct DogObject *a0) {
                 func_0203e5ac(a0, 2, 0);
                 func_0203e5ac(a0, 0, (s16) (PickRandomBelow_inline(3) + 0x9c));
                 a0->mLookMode = 0;
-                a0->mStep = a0->mStep + 1;
+                a0->mStep++;
             }
         } else if (v1 == 0x3d) {
             if (func_0203535c(a0) != 0) {
                 func_0203e5ac(a0, 0, 0x9a);
-                a0->mStep = a0->mStep + 1;
+                a0->mStep++;
             }
         } else if (v1 == 0x3e) {
             v4 = PickRandomBelow_inline(0x12c);

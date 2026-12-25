@@ -204,7 +204,7 @@ void func_020a67c0(struct ItemObject *a0) {
     v1 = gItemManager;
     v1->mItems[v1->mItemCount] = a0;
     v2 = gItemManager;
-    v2->mItemCount = v2->mItemCount + 1;
+    v2->mItemCount++;
 }
 
 struct ItemObject *func_020a66e0(s32 a0) {

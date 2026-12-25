@@ -196,7 +196,7 @@ void func_020c85d0(struct Unk02159e0c *a0) {
 void func_020c85b4(struct Unk02159e0c *a0) {
     a0->mUnk_34 = 0;
     a0->mUnk_36 = 0;
-    a0->mUnk_02 = a0->mUnk_02 | 2;
+    a0->mUnk_02 |= 2;
 }
 
 static inline void func_020c83b8_inline(char *a0, s32 a1, s32 a2, const char *a3) {
@@ -268,7 +268,7 @@ s32 func_020c83b8(struct Unk02159e0c *a0, u16 a1, s32 a2, s32 a3) {
 }
 
 void func_020c83a0(struct Unk02159e0c *a0) {
-    a0->mUnk_02 = a0->mUnk_02 & ~2;
+    a0->mUnk_02 &= ~2;
     a0->mUnk_00 = 1;
 }
 

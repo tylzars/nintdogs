@@ -39,10 +39,10 @@ void func_ov020_0215a4a8(struct Unk020c9990X *a0) {
         a0->mUnk_80 = 0xc100;
     }
     if ((u16) (gKeyState.mDown & 0x20) != 0) {
-        a0->mUnk_82 = a0->mUnk_82 - 0x200;
+        a0->mUnk_82 -= 0x200;
     }
     if ((u16) (gKeyState.mDown & 0x10) != 0) {
-        a0->mUnk_82 = a0->mUnk_82 + 0x200;
+        a0->mUnk_82 += 0x200;
     }
     v1 = gKeyState.mDown;
     if ((u16) (v1 & 0x400) != 0) {
@@ -51,7 +51,7 @@ void func_ov020_0215a4a8(struct Unk020c9990X *a0) {
             a0->mUnk_7c = 0x1000;
         }
     } else if ((u16) (v1 & 0x800) != 0) {
-        a0->mUnk_7c = a0->mUnk_7c + 0x199;
+        a0->mUnk_7c += 0x199;
     }
     func_020c9ad4(a0);
 }

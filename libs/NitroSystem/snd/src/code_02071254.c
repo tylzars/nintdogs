@@ -247,7 +247,7 @@ void func_02071254(void *v8) {
         DC_InvalidateRange(v4, v1);
         a0->mCallback(v3, v4, v1, a0->mFormat, a0->mCallbackArg);
     }
-    a0->mCurBuffer = a0->mCurBuffer + 1;
+    a0->mCurBuffer++;
     if (a0->mCurBuffer >= a0->mInterval) {
         a0->mCurBuffer = 0;
     }

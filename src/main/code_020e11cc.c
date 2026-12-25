@@ -216,7 +216,7 @@ void func_020e16d8(struct Unk020e16d8Z *a0) {
 
     switch (a0->mUnk_04) {
         case 0:
-            a0->mUnk_06 = a0->mUnk_06 + 1;
+            a0->mUnk_06++;
             if (func_02003a00() != 0) {
                 a0->mUnk_04 = 0x300;
                 a0->mUnk_06 = 0;
@@ -233,16 +233,16 @@ void func_020e16d8(struct Unk020e16d8Z *a0) {
             func_0208f1fc(0, 0x28, 0x78);
             return;
         case 0x301:
-            a0->mUnk_08 = a0->mUnk_08 - 1;
+            a0->mUnk_08--;
             if (a0->mUnk_08 > 0) {
                 return;
             }
             a0->mUnk_04 = 0x302;
             a0->mUnk_06 = 0;
             v3 = data_02159e94;
-            v3->mUnk_20 = v3->mUnk_20 | 1;
+            v3->mUnk_20 |= 1;
             v4 = data_02159e94;
-            v4->mUnk_20 = v4->mUnk_20 | 2;
+            v4->mUnk_20 |= 2;
             func_020e0de4();
             v5 = func_020d6384();
             if (v5 >= 0) {
@@ -251,7 +251,7 @@ void func_020e16d8(struct Unk020e16d8Z *a0) {
             func_0208f1fc(0, 0x3c, 0x3c);
             return;
         case 0x302:
-            a0->mUnk_02 = a0->mUnk_02 - 1;
+            a0->mUnk_02--;
             v6 = a0->mUnk_02;
             if (v6 > 0 && v6 <= 0x258) {
                 if (v6 % 0x3c == 0) {
@@ -264,9 +264,9 @@ void func_020e16d8(struct Unk020e16d8Z *a0) {
             a0->mUnk_04 = 0x303;
             a0->mUnk_06 = 0;
             v7 = data_02159e94;
-            v7->mUnk_20 = v7->mUnk_20 & ~1;
+            v7->mUnk_20 &= ~1;
             v8 = data_02159e94;
-            v8->mUnk_20 = v8->mUnk_20 & ~2;
+            v8->mUnk_20 &= ~2;
             OpenDcCountTxt();
             func_0208df98(0x3c);
             func_0208f1fc(0, 0x6e, 0x78);
@@ -274,7 +274,7 @@ void func_020e16d8(struct Unk020e16d8Z *a0) {
             return;
         case 0x303:
             if (data_02159e94->mUnk_5e == 0) {
-                a0->mUnk_06 = a0->mUnk_06 + 1;
+                a0->mUnk_06++;
             }
             if (a0->mUnk_06 < 0x78) {
                 return;

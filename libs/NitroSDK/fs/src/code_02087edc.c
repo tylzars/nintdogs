@@ -16,7 +16,7 @@ BOOL func_02087edc(FSFile *a0) {
     if (v3 != 0) {
         v1 = a0->mArc->mList.mNext != a0;
         if (v1 != 0) {
-            a0->mStat = a0->mStat | 4;
+            a0->mStat |= 4;
         }
         do {
             SleepThread(&a0->mQueue);

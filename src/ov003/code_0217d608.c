@@ -60,7 +60,7 @@ s32 func_ov003_0217df20(struct DogObject *a0, s32 a1, s32 a2) {
     if (func_02026e58(a0) != 0) {
         a0->mCounters.mUnk_1c = 0;
     } else {
-        a0->mCounters.mUnk_1c = a0->mCounters.mUnk_1c + 1;
+        a0->mCounters.mUnk_1c++;
     }
     v4 = data_02159e94;
     v5 = v4->mUnk_98;
@@ -72,14 +72,14 @@ s32 func_ov003_0217df20(struct DogObject *a0, s32 a1, s32 a2) {
         v6 = -v6;
     }
     if (v6 + v5 > 2) {
-        a0->mCounters.mUnk_1e = a0->mCounters.mUnk_1e + 1;
+        a0->mCounters.mUnk_1e++;
     } else {
         v7 = a0->mCounters.mUnk_1e;
         if (v7 != 0) {
             a0->mCounters.mUnk_1e = v7 - 1;
         }
     }
-    a0->mUnk_488 = a0->mUnk_488 + 1;
+    a0->mUnk_488++;
     if (a0->mCounters.mUnk_1c == 0) {
         a0->mUnk_b9 = 1;
     } else {

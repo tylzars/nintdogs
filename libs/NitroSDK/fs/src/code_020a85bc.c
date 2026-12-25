@@ -132,11 +132,11 @@ void func_020a85bc(struct ItemObject *a0) {
         a0->mMotion.mVelocity.z = MUL_FIXED12_ROUNDED(v9, 0xcd);
     }
     v12 = &a0->mMotion.mPos;
-    a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y - 0x52;
+    a0->mMotion.mVelocity.y -= 0x52;
     v13 = b8.x - a0->mMotion.mPos.x;
-    a0->mMotion.mVelocity.x = a0->mMotion.mVelocity.x + MUL_FIXED12_ROUNDED(v13, 0x333);
+    a0->mMotion.mVelocity.x += MUL_FIXED12_ROUNDED(v13, 0x333);
     v14 = b8.z - a0->mMotion.mPos.z;
-    a0->mMotion.mVelocity.z = a0->mMotion.mVelocity.z + MUL_FIXED12_ROUNDED(v14, 0x333);
+    a0->mMotion.mVelocity.z += MUL_FIXED12_ROUNDED(v14, 0x333);
     VEC_Add(v12, &a0->mMotion.mVelocity, v12);
     if (a0->mHoldKind == 1) {
         v10 = (Vec3 *) &b68;

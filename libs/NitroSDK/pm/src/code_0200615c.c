@@ -82,7 +82,7 @@ void func_02006410(s32 a0, struct KeyState *a1) {
             return;
         case 1:
             if ((a0 & a1->mRepeatMask) != 0) {
-                a1->mRepeatFrames = a1->mRepeatFrames + 1;
+                a1->mRepeatFrames++;
                 if (a1->mRepeatFrames < a1->mRepeatDelay) {
                     return;
                 }
@@ -95,7 +95,7 @@ void func_02006410(s32 a0, struct KeyState *a1) {
             return;
         case 2:
             if ((a0 & a1->mRepeatMask) != 0) {
-                a1->mRepeatFrames = a1->mRepeatFrames + 1;
+                a1->mRepeatFrames++;
                 if (a1->mRepeatFrames >= a1->mRepeatInterval) {
                     a1->mRepeatFrames = 0;
                     a1->mRepeat = a0 & a1->mRepeatMask;

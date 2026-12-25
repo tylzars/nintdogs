@@ -316,7 +316,7 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
             SetKeepTouchEnabled(0);
             return;
         case 1:
-            scene->mStateFrames = scene->mStateFrames + 1u;
+            scene->mStateFrames += 1u;
             if (scene->mStateFrames <= 0xa) {
                 return;
             }
@@ -339,7 +339,7 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
             scene->mState = 2;
             return;
         case 2:
-            scene->mStateFrames = scene->mStateFrames + 1u;
+            scene->mStateFrames += 1u;
             if (scene->mStateFrames <= 0xa) {
                 return;
             }
@@ -362,7 +362,7 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
             RequestItemGroupScene();
             return;
         case 4:
-            scene->mPanelScrollX = scene->mPanelScrollX + 0x20u;
+            scene->mPanelScrollX += 0x20u;
             func_02102df4(2, 6, (s16) scene->mPanelScrollX, 0);
             func_02102df4(2, 0x27, (s16) scene->mPanelScrollX, 0);
             func_02102df4(2, 0x28, (s16) scene->mPanelScrollX, 0);
@@ -381,7 +381,7 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
             scene->mState = 6;
             return;
         case 6:
-            scene->mPanelScrollX = scene->mPanelScrollX - 0x20u;
+            scene->mPanelScrollX -= 0x20u;
             func_02102df4(2, 6, (s16) scene->mPanelScrollX, 0);
             func_02102df4(2, 0x27, (s16) scene->mPanelScrollX, 0);
             func_02102df4(2, 0x28, (s16) scene->mPanelScrollX, 0);
@@ -428,7 +428,7 @@ void ItemListSceneBeforeTransfer(struct ItemListScene *scene) {
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x2000;
             break;
         case 7:
-            reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
+            reg_GXS_DB_DISPCNT &= ~0xe000;
             break;
     }
 }

@@ -63,7 +63,7 @@ void func_020dc688(s32 a0) {
     if (v3->mUnk_58 > 0) {
         data_02159e94->mUnk_5c = func_020dc7dc(a0, &b0, &v3->mUnk_60);
         v4 = data_02159e94;
-        v4->mUnk_56 = v4->mUnk_56 + v4->mUnk_5c;
+        v4->mUnk_56 += v4->mUnk_5c;
         v5 = data_02159e94;
         if (v5->mUnk_56 > 0x270f) {
             v5->mUnk_56 = 0x270f;
@@ -230,10 +230,10 @@ void func_020dc2bc(struct Unk0203b934_108 *a0, s32 a1) {
                 a0->mUnk_c6[v1] = v2 + 1;
             }
         }
-        a0->mUnk_cc = a0->mUnk_cc + 1;
+        a0->mUnk_cc++;
         a0->mUnk_c6[a1] = 0;
     } else if (a0->mUnk_c6[a1] == -1) {
-        a0->mUnk_cc = a0->mUnk_cc + 1;
+        a0->mUnk_cc++;
         a0->mUnk_c6[a1] = a0->mUnk_cc;
     }
 }
@@ -251,7 +251,7 @@ struct Unk0203b934_108 *func_020dc250(struct Unk0203b934_108 *a0, s32 a1) {
             a0->mUnk_c6[v1] = v2 - 1;
         }
     }
-    a0->mUnk_cc = a0->mUnk_cc - 1;
+    a0->mUnk_cc--;
     a0->mUnk_c6[a1] = -1;
     return a0;
 }

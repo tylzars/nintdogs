@@ -55,7 +55,7 @@ void func_021145d4(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mHitRadius = 0x666;
     a0->mGripThickness = 0x333;
     a0->mGripOffsetKind = 1;
-    a0->mModelObject.mModelFlags = a0->mModelObject.mModelFlags | 8;
+    a0->mModelObject.mModelFlags |= 8;
     a0->mModelObject.mMatId = 0;
     a0->mModelObject.mShpId = 0;
 }
@@ -72,7 +72,7 @@ void func_02114534(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mHitRadius = 0x666;
     a0->mGripThickness = 0x333;
     a0->mGripOffsetKind = 1;
-    a0->mModelObject.mModelFlags = a0->mModelObject.mModelFlags | 8;
+    a0->mModelObject.mModelFlags |= 8;
     a0->mModelObject.mMatId = 0;
     a0->mModelObject.mShpId = 0;
 }

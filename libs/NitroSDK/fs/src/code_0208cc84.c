@@ -462,12 +462,12 @@ void func_0208e564(void *a0, s32 a1, s32 a2, s32 a3) {
             if (v7 == a2) {
                 NNS_SndPlayerSetTrackVolume(a0, v6, a2);
                 v2->mUnk_5c[v4] = v3;
-                v2->mUnk_fc = v2->mUnk_fc & ~v6;
+                v2->mUnk_fc &= ~v6;
                 v2->mUnk_9c[v4] = 0;
                 NNS_SndPlayerSetTrackVolume(a0, v6, a2);
             } else {
                 v8 = a3;
-                v2->mUnk_fc = v2->mUnk_fc | v6;
+                v2->mUnk_fc |= v6;
                 v2->mUnk_9c[v4] = (a2 - v7 << 0xc) / v8;
                 v2->mUnk_dc[v4] = a2;
             }

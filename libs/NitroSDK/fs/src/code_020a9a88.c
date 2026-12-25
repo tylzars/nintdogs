@@ -284,7 +284,7 @@ void func_020a9a88(struct ItemObject *a0) {
     if (!v1) {
         return;
     }
-    v1->mModelObject.mModelFlags = v1->mModelObject.mModelFlags | 1;
+    v1->mModelObject.mModelFlags |= 1;
     v2 = a0->mShadow;
-    v2->mModelObject.mNode.mListFlags = v2->mModelObject.mNode.mListFlags | 1;
+    v2->mModelObject.mNode.mListFlags |= 1;
 }

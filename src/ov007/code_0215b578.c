@@ -528,12 +528,12 @@ void UpdateP2p(void) {
         return;
     }
     timerWork = gP2pWork;
-    timerWork->mParentTimer = timerWork->mParentTimer - 0x10;
+    timerWork->mParentTimer -= 0x10;
     expiredWork = gP2pWork;
     if (expiredWork->mParentTimer >= 0) {
         return;
     }
-    expiredWork->mSequenceIndex = expiredWork->mSequenceIndex + 1;
+    expiredWork->mSequenceIndex++;
     turnWork = gP2pWork;
     if (turnWork->mSequenceIndex >= 4) {
         turnWork->mSequenceIndex = 0;

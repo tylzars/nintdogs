@@ -139,7 +139,7 @@ void func_020ecb28(struct Unk020ecb28 *a0) {
             return;
         case 0x1200:
             v2 = 0;
-            a0->mUnk_1c = a0->mUnk_1c + 1;
+            a0->mUnk_1c++;
             if ((gTouchState.mFlags & 2) != 0) {
                 v2 = 1;
             } else if ((u16) (gKeyState.mPressed & 0xc03) != 0) {

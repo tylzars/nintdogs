@@ -85,7 +85,7 @@ void func_020b8774(struct Unk020b8774 *a0, struct Unk021555f4 *a1) {
         default:
             return;
         case 0:
-            a0->mUnk_6c = a0->mUnk_6c - 1;
+            a0->mUnk_6c--;
             if (a0->mUnk_6c <= 0) {
                 a0->mUnk_00 = 1;
             }
@@ -195,22 +195,22 @@ void func_020b83ec(struct Unk020b777cB *a0, struct Unk021555f4 *a1) {
         }
     } else {
         if ((u16) (v1 & 0x20) != 0) {
-            a0->mUnk_02 = a0->mUnk_02 - 0x100;
+            a0->mUnk_02 -= 0x100;
         }
         if ((u16) (gKeyState.mDown & 0x10) != 0) {
-            a0->mUnk_02 = a0->mUnk_02 + 0x100;
+            a0->mUnk_02 += 0x100;
         }
         if ((u16) (gKeyState.mDown & 0x80) != 0) {
-            a0->mUnk_00 = a0->mUnk_00 - 0x100;
+            a0->mUnk_00 -= 0x100;
         }
         if ((u16) (gKeyState.mDown & 0x40) != 0) {
-            a0->mUnk_00 = a0->mUnk_00 + 0x100;
+            a0->mUnk_00 += 0x100;
         }
         if ((u16) (gKeyState.mDown & 0x400) != 0 && (a0->mUnk_04 = a0->mUnk_04 - 0x400) <= 0x1000) {
             a0->mUnk_04 = 0x1000;
         }
         if ((u16) (gKeyState.mDown & 0x800) != 0) {
-            a0->mUnk_04 = a0->mUnk_04 + 0x400;
+            a0->mUnk_04 += 0x400;
         }
         v11 = a0->mUnk_00;
         if (v11 > 0x3f00 && v11 <= ANGLE_HALF_TURN) {

@@ -114,10 +114,10 @@ data_ov006_02163d5c kind:data(any) addr:0x02163d5c
 data_ov006_02163d84 kind:data(any) addr:0x02163d84
 data_ov006_02163e40 kind:data(any) addr:0x02163e40
 data_ov006_02163e48 kind:data(any) addr:0x02163e48
-@5799 kind:data(any) addr:0x02163e54 local
-@5796 kind:data(any) addr:0x02163e6c local
+@5797 kind:data(any) addr:0x02163e54 local
+@5794 kind:data(any) addr:0x02163e6c local
 data_ov006_02163e84 kind:data(any) addr:0x02163e84
-@6163 kind:data(any) addr:0x02163e9c local
+@6158 kind:data(any) addr:0x02163e9c local
 @5452 kind:data(any) addr:0x02163eb4 local
 data_ov006_02163eb8 kind:data(any) addr:0x02163eb8
 @5754 kind:data(any) addr:0x02163ebc local
@@ -128,8 +128,8 @@ data_ov006_02163eec kind:data(any) addr:0x02163eec
 @5733 kind:data(any) addr:0x02163f08 local
 @5501 kind:data(any) addr:0x02163f1c local
 data_ov006_02163f20 kind:data(any) addr:0x02163f20
-@5710 kind:data(any) addr:0x02163f24 local
-@5711 kind:data(any) addr:0x02163f3c local
+@5713 kind:data(any) addr:0x02163f24 local
+@5714 kind:data(any) addr:0x02163f3c local
 data_ov006_02163f54 kind:data(any) addr:0x02163f54
 @5449 kind:data(any) addr:0x02163f58 local
 @5455 kind:data(any) addr:0x02163f5c local
@@ -151,13 +151,13 @@ data_ov006_02163ff0 kind:data(any) addr:0x02163ff0
 @5378 kind:data(any) addr:0x0216400c local
 data_ov006_02164024 kind:data(any) addr:0x02164024
 @5053 kind:data(any) addr:0x02164028 local
-@5512 kind:data(any) addr:0x0216402c local
-@5513 kind:data(any) addr:0x02164044 local
-@5514 kind:data(any) addr:0x02164054 local
-@5515 kind:data(any) addr:0x0216406c local
-@5516 kind:data(any) addr:0x02164080 local
-@5517 kind:data(any) addr:0x02164094 local
-@5518 kind:data(any) addr:0x021640a8 local
+@5515 kind:data(any) addr:0x0216402c local
+@5516 kind:data(any) addr:0x02164044 local
+@5517 kind:data(any) addr:0x02164054 local
+@5518 kind:data(any) addr:0x0216406c local
+@5519 kind:data(any) addr:0x02164080 local
+@5520 kind:data(any) addr:0x02164094 local
+@5521 kind:data(any) addr:0x021640a8 local
 data_ov006_021640c0 kind:bss addr:0x021640c0
 data_ov006_021640e0 kind:bss addr:0x021640e0
 data_ov006_02164260 kind:bss addr:0x02164260

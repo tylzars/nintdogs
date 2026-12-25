@@ -4,15 +4,15 @@ UpdateWarningPulse kind:function(arm,size=0x8c) addr:0x0215a300
 InitWarningScreen kind:function(arm,size=0x148) addr:0x0215a38c
 InitWarningDisplay kind:function(arm,size=0xd8) addr:0x0215a4d4
 LoadWarningImages kind:function(arm,size=0x248) addr:0x0215a5ac
-@3993 kind:data(any) addr:0x0215a800 local
-@3994 kind:data(any) addr:0x0215a804 local
-@3995 kind:data(any) addr:0x0215a818 local
-@3996 kind:data(any) addr:0x0215a830 local
-@3997 kind:data(any) addr:0x0215a84c local
-@3998 kind:data(any) addr:0x0215a868 local
-@3999 kind:data(any) addr:0x0215a87c local
-@4000 kind:data(any) addr:0x0215a890 local
-@4001 kind:data(any) addr:0x0215a8a4 local
-@4002 kind:data(any) addr:0x0215a8b4 local
-@4003 kind:data(any) addr:0x0215a8c4 local
+@3996 kind:data(any) addr:0x0215a800 local
+@3997 kind:data(any) addr:0x0215a804 local
+@3998 kind:data(any) addr:0x0215a818 local
+@3999 kind:data(any) addr:0x0215a830 local
+@4000 kind:data(any) addr:0x0215a84c local
+@4001 kind:data(any) addr:0x0215a868 local
+@4002 kind:data(any) addr:0x0215a87c local
+@4003 kind:data(any) addr:0x0215a890 local
+@4004 kind:data(any) addr:0x0215a8a4 local
+@4005 kind:data(any) addr:0x0215a8b4 local
+@4006 kind:data(any) addr:0x0215a8c4 local
 gWarningScreen kind:bss addr:0x0215a8e0

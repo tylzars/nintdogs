@@ -76,7 +76,7 @@ void func_0210c938(struct ItemObject *a0) {
 void func_0210c8ec(struct ItemObject *a0) {
     s32 v1;
 
-    a0->mStatus.mMoveLevel = a0->mStatus.mMoveLevel + 0xc000;
+    a0->mStatus.mMoveLevel += 0xc000;
     v1 = a0->mStatus.mState == 3;
     func_02112bb8(&a0->mStatus.mMoveLevel, &a0->mMotion.mVelocity, v1 << 1, 0, 0);
 }

@@ -19,10 +19,10 @@ void func_ov003_0218a0f0(struct DogObject *a0, s32 a1) {
     struct Unk020b89fc *v1;
 
     if ((data_02159e94->mUnk_82.mFlags & 2) != 0 && func_02044878() == 0 && func_02024130() == 0 && a1 == 0) {
-        a0->mUnk_12a = a0->mUnk_12a + 1;
+        a0->mUnk_12a++;
     }
     if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
-        a0->mCounters.mUnk_1a = a0->mCounters.mUnk_1a + 1;
+        a0->mCounters.mUnk_1a++;
         if (a0->mCounters.mUnk_1a > 0x3c) {
             a0->mUnk_12a = 0;
         }
@@ -264,7 +264,7 @@ void func_ov003_02189794(struct DogObject *a0) {
     v6 = &a0->mLookTargetPos;
     (*v5) = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
     func_01ff832c(0x3000, &b12, v5, v6);
-    a0->mLookTargetPos.y = a0->mLookTargetPos.y + (b12.y * 3 - 0x5000);
+    a0->mLookTargetPos.y += (b12.y * 3 - 0x5000);
     if (VEC_DotProduct(&b12, &b0) > 0) {
         a0->mUnk_12e = 0xf400;
     } else {
@@ -275,7 +275,7 @@ void func_ov003_02189794(struct DogObject *a0) {
     v8 = func_02028120(a0);
     v9 = MUL_FIXED12_ROUNDED(v8, v7);
     if (func_020dc448(data_0214da80, &a0->mUnk_378, MUL_FIXED12_ROUNDED(v9, 0x1004)) == 0) {
-        a0->mCounters.mUnk_1c = a0->mCounters.mUnk_1c + 1;
+        a0->mCounters.mUnk_1c++;
     } else {
         a0->mCounters.mUnk_1c = 0;
     }
@@ -289,7 +289,7 @@ void func_ov003_02189794(struct DogObject *a0) {
         v12 = -v12;
     }
     if (v12 + v11 > 2) {
-        a0->mCounters.mUnk_1e = a0->mCounters.mUnk_1e + 1;
+        a0->mCounters.mUnk_1e++;
     } else {
         v13 = a0->mCounters.mUnk_1e;
         if (v13 != 0) {

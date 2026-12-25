@@ -137,10 +137,10 @@ void func_0210f100(struct ItemObject *a0) {
                 v19 = gKeyState.mDown;
                 if ((u16) (v19 & 1) == 0 && (u16) (v19 & 2) == 0 && v1->mUnk_34 == 0) {
                     v20 = b24.x;
-                    a0->mMotion.mVelocity.x = a0->mMotion.mVelocity.x + MUL_FIXED12_ROUNDED(v12, v20);
+                    a0->mMotion.mVelocity.x += MUL_FIXED12_ROUNDED(v12, v20);
                     v21 = v1->mUnk_08;
                     v22 = b24.z;
-                    a0->mMotion.mVelocity.z = a0->mMotion.mVelocity.z + MUL_FIXED12_ROUNDED(v21, v22);
+                    a0->mMotion.mVelocity.z += MUL_FIXED12_ROUNDED(v21, v22);
                     v1->mUnk_34 = 1;
                 }
             }
@@ -166,10 +166,10 @@ void func_0210f100(struct ItemObject *a0) {
                 v31 = gKeyState.mDown;
                 if ((u16) (v31 & 1) == 0 && (u16) (v31 & 2) == 0 && v1->mUnk_34 == 0) {
                     v32 = b24.x;
-                    a0->mMotion.mVelocity.x = a0->mMotion.mVelocity.x + MUL_FIXED12_ROUNDED(v24, v32);
+                    a0->mMotion.mVelocity.x += MUL_FIXED12_ROUNDED(v24, v32);
                     v33 = v1->mUnk_08;
                     v34 = b24.z;
-                    a0->mMotion.mVelocity.z = a0->mMotion.mVelocity.z + MUL_FIXED12_ROUNDED(v33, v34);
+                    a0->mMotion.mVelocity.z += MUL_FIXED12_ROUNDED(v33, v34);
                     v1->mUnk_34 = 1;
                 }
             }

@@ -212,11 +212,11 @@ void HashMessageBlock(DGTHash2Context *a0) {
         v14 = v13;
         v13 = v34;
     }
-    a0->mWords[0] = a0->mWords[0] + v34;
-    a0->mWords[1] = a0->mWords[1] + v14;
-    a0->mWords[2] = a0->mWords[2] + v15;
-    a0->mWords[3] = a0->mWords[3] + v16;
-    a0->mWords[4] = a0->mWords[4] + v17;
+    a0->mWords[0] += v34;
+    a0->mWords[1] += v14;
+    a0->mWords[2] += v15;
+    a0->mWords[3] += v16;
+    a0->mWords[4] += v17;
     a0->mBufferLen = 0;
     if (data_02153e00 != 0) {
         v2[6] = v3;

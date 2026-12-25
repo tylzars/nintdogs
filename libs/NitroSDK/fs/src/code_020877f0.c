@@ -67,7 +67,7 @@ void func_020877f0(FSArchive *a0, s32 a1) {
     v1 = (a0->mFlag & FS_ARCHIVE_ASYNC_BUSY) != 0;
     if (v1 != 0) {
         v4 = a0->mList.mNext;
-        a0->mFlag = a0->mFlag & ~FS_ARCHIVE_ASYNC_BUSY;
+        a0->mFlag &= ~FS_ARCHIVE_ASYNC_BUSY;
         func_02087274(v4, a1);
         v5 = func_02087ad8(a0);
         if (!v5) {
@@ -79,7 +79,7 @@ void func_020877f0(FSArchive *a0, s32 a1) {
     v2 = a0->mList.mNext;
     v3 = OS_DisableInterrupts();
     v2->mError = a1;
-    a0->mFlag = a0->mFlag & ~FS_ARCHIVE_SYNC_BUSY;
+    a0->mFlag &= ~FS_ARCHIVE_SYNC_BUSY;
     WakeupThread(&a0->mSyncQ);
     OS_RestoreInterrupts(v3);
 }

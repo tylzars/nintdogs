@@ -234,9 +234,9 @@ void func_020ae464(struct ItemObject *a0) {
     if (!v1) {
         return;
     }
-    v1->mModelObject.mModelFlags = v1->mModelObject.mModelFlags | 1;
+    v1->mModelObject.mModelFlags |= 1;
     v2 = a0->mShadow;
-    v2->mModelObject.mNode.mListFlags = v2->mModelObject.mNode.mListFlags | 1;
+    v2->mModelObject.mNode.mListFlags |= 1;
 }
 
 void func_020ae350(struct ItemObject *a0) {
@@ -286,9 +286,9 @@ void func_020ae350(struct ItemObject *a0) {
         }
         v9 = v7 + v6;
         v10 = a0->mStatus.mState == 3;
-        a0->mStatus.mMoveLevel = a0->mStatus.mMoveLevel + (v8 + v9 << v10 + 6);
+        a0->mStatus.mMoveLevel += (v8 + v9 << v10 + 6);
     }
-    a0->mStatus.mMoveLevel = a0->mStatus.mMoveLevel - 0xa000;
+    a0->mStatus.mMoveLevel -= 0xa000;
     if (a0->mStatus.mMoveLevel > 0x7530000) {
         a0->mStatus.mMoveLevel = 0x7530000;
     }
@@ -792,7 +792,7 @@ void func_020acf4c(struct ItemObject *a0) {
     s64 v11;
 
     v1 = a0->mWork;
-    a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y + v1->mUnk_0c;
+    a0->mMotion.mVelocity.y += v1->mUnk_0c;
     if (data_02155604 == 0) {
         v2 = FX_Sqrt(MUL_FIXED12_ROUNDED(a0->mMotion.mVelocity.x, a0->mMotion.mVelocity.x) +
                      MUL_FIXED12_ROUNDED(a0->mMotion.mVelocity.z, a0->mMotion.mVelocity.z));
@@ -804,7 +804,7 @@ void func_020acf4c(struct ItemObject *a0) {
             v3 = data_0213ea7c;
         }
         v4 = MUL_FIXED12_ROUNDED(a0->mMotion.mRotation.mRows[1].y, 0x1000);
-        a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y + MUL_FIXED12_ROUNDED(v4, v3);
+        a0->mMotion.mVelocity.y += MUL_FIXED12_ROUNDED(v4, v3);
         v6 = VEC_Mag(&a0->mMotion.mVelocity);
         v7 = MUL_FIXED12_ROUNDED(data_0213ea78, v2);
         SetVec3_inline(&b0, a0->mMotion.mRotation.mRows[1].x, a0->mMotion.mRotation.mRows[1].y,
@@ -925,7 +925,7 @@ void func_020acc6c(struct ItemObject *a0) {
     MtxFx43 b36;
 
     v1 = a0->mWork;
-    a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y + data_0213eaa0;
+    a0->mMotion.mVelocity.y += data_0213eaa0;
     if (data_02155608 == 0) {
         v2 = v1->mUnk_00;
         v3 = -data_02155618;
@@ -1035,7 +1035,7 @@ void func_020ac97c(struct ItemObject *a0) {
     MtxFx43 b84;
 
     v1 = a0->mWork;
-    a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y + data_0213eaa0;
+    a0->mMotion.mVelocity.y += data_0213eaa0;
     v2 = &a0->mMotion.mVelocity.y;
     if (data_02155608 == 0) {
         v3 = v1->mUnk_00;
@@ -1050,7 +1050,7 @@ void func_020ac97c(struct ItemObject *a0) {
         a0->mMotion.mVelocity.z = v8 + MUL_FIXED12_ROUNDED(v9, v8);
         v10 = -data_0213ea30;
         v11 = a0->mMotion.mVelocity.y;
-        *v2 = *v2 + MUL_FIXED12_ROUNDED(v10, v11);
+        *v2 += MUL_FIXED12_ROUNDED(v10, v11);
     }
     v12 = &a0->mMotion.mPos;
     VEC_Add(v12, &a0->mMotion.mVelocity, v12);
@@ -1148,7 +1148,7 @@ void func_020ac82c(struct ItemObject *a0, Vec3 *a1) {
     v6 = data_0213ea64;
     a0->mMotion.mVelocity.z = v5 - MUL_FIXED12_ROUNDED(v5, v6);
     v7 = v2->mUnk_0c;
-    a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y + v7 / 2;
+    a0->mMotion.mVelocity.y += v7 / 2;
 }
 
 void func_020ac754(struct ItemObject *a0, s32 a1) {
@@ -1444,7 +1444,7 @@ void func_020abcfc(struct ItemObject *a0) {
             if (data_02159e7c->mUnk_00 != 1) {
                 return;
             }
-            a0->mStatus.mMoveLevel = a0->mStatus.mMoveLevel + data_0213ea2c;
+            a0->mStatus.mMoveLevel += data_0213ea2c;
             return;
         case 2:
             func_020b2748(a0, 0x7000);
@@ -1528,7 +1528,7 @@ void func_020abb70(struct Unk02159e0c *a0) {
     v2 = v1->mWork;
     v2->mUnk_00 = &a0->mUnk_1a8[1].mUnk_08->mModelObject;
     v3 = v2->mUnk_00;
-    v3->mModelFlags = v3->mModelFlags | 1;
+    v3->mModelFlags |= 1;
     func_020a7460(v1);
     func_020a67c0(v1);
 }
@@ -1550,9 +1550,9 @@ void func_020abaa4(struct ItemObject *a0, s32 a1) {
 
     v1 = a0->mWork;
     if ((u16) (s16) (a0->mStatus.mKind - 0x38) <= 1) {
-        v1->mUnk_08 = v1->mUnk_08 - a1 / 0x14;
+        v1->mUnk_08 -= a1 / 0x14;
     } else {
-        v1->mUnk_08 = v1->mUnk_08 - a1 / 0x1e;
+        v1->mUnk_08 -= a1 / 0x1e;
     }
     if (v1->mUnk_08 < 0) {
         v1->mUnk_08 = 0;
@@ -1605,7 +1605,7 @@ void func_020ab948(struct ItemObject *a0) {
     struct ModelObject *v1;
 
     v1 = *(struct ModelObject **) a0->mWork;
-    v1->mModelFlags = v1->mModelFlags | 1;
+    v1->mModelFlags |= 1;
     func_020a7460(a0);
 }
 
@@ -1624,7 +1624,7 @@ void func_020ab804(struct ItemObject *a0) {
     func_020a7470(a0);
     func_020a7fdc(a0, &a0->mMotion.mRotation);
     v4 = v1->mUnk_00;
-    v4->mModelFlags = v4->mModelFlags & ~1;
+    v4->mModelFlags &= ~1;
     SetVec3_inline(&v1->mUnk_00->mScale, v1->mUnk_0c, v1->mUnk_0c, v1->mUnk_0c);
     v1->mUnk_00->mScale.y = 0;
     v8 = v1->mUnk_00;
@@ -1656,7 +1656,7 @@ void func_020ab7a8(struct ItemObject *a0) {
             return;
         case 0:
             v2 = func_020ab7a8_inline(a0)->mUnk_00;
-            v2->mModelFlags = v2->mModelFlags | 1;
+            v2->mModelFlags |= 1;
             func_020a7460(a0);
             return;
         case 1:
@@ -2083,7 +2083,7 @@ void func_020aa940(struct ItemObject *a0) {
         case 2:
             v2 = a0->mWork;
             func_020a7470(a0);
-            a0->mModelObject.mModelFlags = a0->mModelObject.mModelFlags | 0x10;
+            a0->mModelObject.mModelFlags |= 0x10;
             func_020a80bc(a0, &b0, 0x8000);
             func_020bd080(v2, &b0);
             v2->mUnk_1c = 0;

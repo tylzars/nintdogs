@@ -26,7 +26,7 @@ s32 CARDi_Request(CARDiCommon *common, s32 reqType, s32 retryCount) {
     DC_WaitWriteBufferEmpty();
     do {
         common->mCommand = reqType;
-        common->mFlag = common->mFlag | 0x20;
+        common->mFlag |= 0x20;
         while (PXI_SendWordByFifo(0xb, reqType, 1) < 0) {
         }
         if (reqType == 0) {

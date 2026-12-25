@@ -114,7 +114,7 @@ s32 func_020b0180(struct ItemObject *a0, void *a1, void *a2, void *a3, void *a4)
             }
         }
     }
-    v4->y = v4->y + v8;
+    v4->y += v8;
     if (v6 >= 0) {
         v7 = 0x2710000;
         for (i = 0; i < 6; i++) {

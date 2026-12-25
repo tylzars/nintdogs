@@ -20,7 +20,7 @@ void func_02087274(FSFile *a0, FSResult a1) {
 
     v1 = OS_DisableInterrupts();
     func_020883c8(a0);
-    a0->mStat = a0->mStat & ~0xf;
+    a0->mStat &= ~0xf;
     a0->mError = a1;
     WakeupThread(&a0->mQueue);
     OS_RestoreInterrupts(v1);
@@ -48,7 +48,7 @@ s32 func_020870e4(FSFile *v1, u32 v2) {
                 v1->mError = v3;
                 break;
             case 8:
-                v4->mProcFlag = v4->mProcFlag & ~v5;
+                v4->mProcFlag &= ~v5;
                 v3 = 7;
                 break;
         }

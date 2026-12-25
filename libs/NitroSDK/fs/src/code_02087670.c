@@ -26,7 +26,7 @@ void func_02087670(FSArchive *a0) {
     a0->mName = 0;
     a0->mPrev = 0;
     a0->mNext = a0->mPrev;
-    a0->mFlag = a0->mFlag & ~1;
+    a0->mFlag &= ~1;
     if (gCurrentDirectory.h.mArc == a0) {
         gCurrentDirectory.h.mPos = 0;
         v4 = arc_list;

@@ -89,7 +89,7 @@ void func_02091f0c(void) {
     v1 = &data_021545bc;
     if (v1->mUnk_04 != 0) {
         v2 = &v1->mUnk_04;
-        v1->mUnk_08 = v1->mUnk_08 + 1;
+        v1->mUnk_08++;
         v3 = v1->mUnk_00;
         v4 = &v1->mUnk_08;
         switch (v3) {
@@ -122,7 +122,7 @@ void func_02091f0c(void) {
     if (v1->mUnk_0c == 0) {
         return;
     }
-    v1->mUnk_10 = v1->mUnk_10 - 1;
+    v1->mUnk_10--;
     if (v1->mUnk_10 > 0) {
         return;
     }

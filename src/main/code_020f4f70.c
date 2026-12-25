@@ -61,7 +61,7 @@ void StartScriptLine(struct Unk020f4f70 *scene, s32 lineId) {
         case 8:
             StartScriptLineMessage(scene, 2, 0x13ee, 1);
             scene->mUnk_230 = 1;
-            scene->mUnk_234 = scene->mUnk_234 + 1;
+            scene->mUnk_234++;
             return;
         case 9:
             StartScriptLineMessage(scene, 2, 0x13ef, 1);

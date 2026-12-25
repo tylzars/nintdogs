@@ -72,7 +72,7 @@ void InitObjTest(void) {
     func_020042d8(display);
     GX_LoadOBJ(gObjTest->mChars->mUnk_14, 0, 0x4000);
     GX_LoadOBJPltt(gObjTest->mPalette->mRawData, 0, 0x100);
-    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT &= ~0x8000;
     func_020058f0();
 }
 
@@ -100,8 +100,8 @@ void ComputeAverageMotion(struct ObjTestPoint *average, struct ObjTestPoint *new
         }
         if (MUL_FIXED12_ROUNDED(deltaX, deltaX) + MUL_FIXED12_ROUNDED(deltaY, deltaY) > 0x1000) {
             movedCount++;
-            average->mX = average->mX + deltaX;
-            average->mY = average->mY + deltaY;
+            average->mX += deltaX;
+            average->mY += deltaY;
         }
     }
     if (movedCount <= 1) {
@@ -194,7 +194,7 @@ s32 RunObjTest(void) {
     func_020c7740();
     func_02006894();
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
-        reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
+        reg_GX_POWCNT |= 0x8000;
     }
     return 0;
 }

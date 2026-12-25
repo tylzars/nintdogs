@@ -202,7 +202,7 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
             scene->mBgBlendLevel = scaledFrames / 0x10;
             framesLeft = (0x10 - scene->mStateFrames) * 0x60;
             scene->mBgScrollY = -0x20 - framesLeft / 0x10;
-            scene->mStateFrames = scene->mStateFrames + 1;
+            scene->mStateFrames++;
             if (scene->mStateFrames == 0x10) {
                 scene->mStateFrames = 0;
                 scene->mState = FRIEND_LIST_STATE_ROWS_IN;
@@ -290,7 +290,7 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
             scene->mTouchedRow = -1;
             return;
         case FRIEND_LIST_STATE_FLASH:
-            scene->mStateFrames = scene->mStateFrames + 1;
+            scene->mStateFrames++;
             if (scene->mStateFrames <= 0xa) {
                 return;
             }
@@ -303,7 +303,7 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
             scene->mState = FRIEND_LIST_STATE_PICKED;
             return;
         case FRIEND_LIST_STATE_PICKED:
-            scene->mStateFrames = scene->mStateFrames + 1;
+            scene->mStateFrames++;
             if (scene->mStateFrames <= 0xa) {
                 return;
             }
@@ -321,7 +321,7 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
             scene->mState = FRIEND_LIST_STATE_ROWS_OUT;
             return;
         case FRIEND_LIST_STATE_ROWS_OUT:
-            scene->mRowOffsetX[0] = scene->mRowOffsetX[0] - 0x10;
+            scene->mRowOffsetX[0] -= 0x10;
             leaveX = scene->mRowOffsetX[0];
             for (row = 0; row < 6; row++) {
                 func_02102df4(2, (u16) (row + 0xc), leaveX, 0);
@@ -339,7 +339,7 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
             scene->mBgBlendLevel = workValue / 0x10;
             workProduct = scene->mStateFrames * 0x60;
             scene->mBgScrollY = -0x20 - workProduct / 0x10;
-            scene->mStateFrames = scene->mStateFrames + 1;
+            scene->mStateFrames++;
             if (scene->mStateFrames != 0x10) {
                 return;
             }
@@ -389,14 +389,14 @@ void FriendListSceneBeforeTransfer(struct FriendListScene *scene) {
             G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 2, 4, blend, 0x10 - blend);
         } else {
             scroll = GetScrollListOffsetY(&scene->mScrollList) % 0x50;
-            reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
+            reg_GXS_DB_DISPCNT &= ~0xe000;
             reg_G2S_DB_BLDCNT = 0;
             scrollY = -0x20 - scroll;
         }
     } else {
         scrollY = 0;
         SetConsolePlanesVisible(2, 2, scrollY);
-        reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
+        reg_GXS_DB_DISPCNT &= ~0xe000;
         reg_G2S_DB_BLDCNT = scrollY;
     }
     reg_G2S_DB_BG1OFS = 0x1ff0000 & (scrollY << 0x10);

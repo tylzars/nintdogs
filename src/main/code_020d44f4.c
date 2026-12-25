@@ -39,11 +39,11 @@ struct MessageWindow *gMessageWindow;
 
 void func_020d4cd8(struct MessageWindow *a0) {
     if ((a0->mUnk_78 & 1) != 0) {
-        reg_GX_DISPCNT = reg_GX_DISPCNT & ~0xe000;
+        reg_GX_DISPCNT &= ~0xe000;
         reg_G2_BG3OFS = 0x1ff0000 & (a0->mUnk_92 << 0x10);
     }
     if ((a0->mUnk_78 & 2) != 0) {
-        reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
+        reg_GXS_DB_DISPCNT &= ~0xe000;
         reg_G2S_DB_BG0OFS = 0x1ff0000 & (a0->mUnk_92 << 0x10);
     }
     if (a0->mUnk_74 != 0) {
@@ -112,13 +112,13 @@ void func_020d4a88(struct MessageWindow *a0) {
 
 void func_020d49c8(struct MessageWindow *a0) {
     if ((a0->mUnk_78 & 1) != 0) {
-        reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x800;
-        reg_GX_DISPCNT = reg_GX_DISPCNT & ~0xe000;
+        reg_GX_DISPCNT &= ~0x800;
+        reg_GX_DISPCNT &= ~0xe000;
         reg_G2_BG3OFS = 0;
     }
     if ((a0->mUnk_78 & 2) != 0) {
-        reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x100;
-        reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
+        reg_GXS_DB_DISPCNT &= ~0x100;
+        reg_GXS_DB_DISPCNT &= ~0xe000;
         reg_G2S_DB_BG0OFS = 0;
     }
     if (a0->mUnk_74 != 0) {
@@ -234,8 +234,8 @@ void func_020d467c(void *a0) {
 }
 
 void func_020d4660(struct Unk02005e08 *a0) {
-    a0->mUnk_02 = a0->mUnk_02 | 8;
-    a0->mUnk_04 = a0->mUnk_04 | 1;
+    a0->mUnk_02 |= 8;
+    a0->mUnk_04 |= 1;
 }
 
 void func_020d45fc(struct Unk0200562c *a0) {
@@ -252,7 +252,7 @@ void func_020d44f4(void) {
     GXS_LoadBG0Char(gMessageWindow->mUnk_00->mUnk_14, 0x1800, 0x800);
     GX_LoadBG3Scr(gMessageWindow->mUnk_04->mUnk_0c, 0, 0x800);
     GXS_LoadBG0Scr(gMessageWindow->mUnk_04->mUnk_0c, 0, 0x800);
-    reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x800;
-    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x100;
+    reg_GX_DISPCNT &= ~0x800;
+    reg_GXS_DB_DISPCNT &= ~0x100;
     gMessageWindow->mUnk_a8 = 1;
 }

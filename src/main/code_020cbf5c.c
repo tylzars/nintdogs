@@ -45,7 +45,7 @@ struct Unk020cc510 *func_020cc510(struct Unk020cbf5c *a0, struct Unk020cb9f8B *a
         v5[v1].mUnk_00 = a1;
         v2 = &v5[v1];
         v2->mUnk_04 = 0;
-        a0->mUnk_18 = a0->mUnk_18 + 1;
+        a0->mUnk_18++;
     }
     return v2;
 }
@@ -203,8 +203,8 @@ s32 func_020cbf5c(struct Unk020cbf5c *a0) {
         case 3:
             if (a0->mUnk_44 != 0) {
                 a0->mUnk_00 = 1;
-                a0->mUnk_08 = a0->mUnk_08 & ~1;
-                a0->mUnk_08 = a0->mUnk_08 & ~2;
+                a0->mUnk_08 &= ~1;
+                a0->mUnk_08 &= ~2;
                 a0->mUnk_02 = 2;
                 for (v5 = 0; v5 < a0->mUnk_58; v5++) {
                     a0->mUnk_5a[v5] = 0;
@@ -214,7 +214,7 @@ s32 func_020cbf5c(struct Unk020cbf5c *a0) {
             }
             break;
         case 4:
-            a0->mUnk_0a = a0->mUnk_0a - 1;
+            a0->mUnk_0a--;
             if (a0->mUnk_0a <= 0) {
                 a0->mUnk_00 = 1;
             }
@@ -225,14 +225,14 @@ s32 func_020cbf5c(struct Unk020cbf5c *a0) {
             }
             break;
         case 6:
-            a0->mUnk_0a = a0->mUnk_0a - 1;
+            a0->mUnk_0a--;
             if (a0->mUnk_0a <= 0) {
                 a0->mUnk_00 = 1;
                 a0->mUnk_1a = 0;
             }
             break;
         case 7:
-            a0->mUnk_0a = a0->mUnk_0a - 1;
+            a0->mUnk_0a--;
             if (a0->mUnk_0a <= 0) {
                 a0->mUnk_00 = 1;
                 a0->mUnk_08 = 0;

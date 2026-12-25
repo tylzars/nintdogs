@@ -101,16 +101,16 @@ void func_02081e6c(struct Unk0215a070 *a0, struct Unk02081174 *a1, s32 a2) {
             for (v22 = 0; v22 < v6; v22++) {
                 v1->mBehaviors[v22].mApply(v1->mBehaviors[v22].mData, v13, &b104);
             }
-            v13->mAngle = v13->mAngle + v13->mAngleSpeed;
+            v13->mAngle += v13->mAngleSpeed;
             v13->mVelocity.x = v13->mVelocity.x * v7 >> 9;
             v13->mVelocity.y = v13->mVelocity.y * v7 >> 9;
             v13->mVelocity.z = v13->mVelocity.z * v7 >> 9;
-            v13->mVelocity.x = v13->mVelocity.x + b104.x;
-            v13->mVelocity.y = v13->mVelocity.y + b104.y;
-            v13->mVelocity.z = v13->mVelocity.z + b104.z;
-            v13->mEmitterPosition.x = v13->mEmitterPosition.x + (v13->mVelocity.x + a1->mUnk_2c.x);
-            v13->mEmitterPosition.y = v13->mEmitterPosition.y + (v13->mVelocity.y + a1->mUnk_2c.y);
-            v13->mEmitterPosition.z = v13->mEmitterPosition.z + (v13->mVelocity.z + a1->mUnk_2c.z);
+            v13->mVelocity.x += b104.x;
+            v13->mVelocity.y += b104.y;
+            v13->mVelocity.z += b104.z;
+            v13->mEmitterPosition.x += (v13->mVelocity.x + a1->mUnk_2c.x);
+            v13->mEmitterPosition.y += (v13->mVelocity.y + a1->mUnk_2c.y);
+            v13->mEmitterPosition.z += (v13->mVelocity.z + a1->mUnk_2c.z);
             if (v17 != 0) {
                 v27 = v13->mLife << 0xc;
                 v28 = v3->mStartLifeRate << 0xc;
@@ -128,7 +128,7 @@ void func_02081e6c(struct Unk0215a070 *a0, struct Unk02081174 *a1, s32 a2) {
                     a0->mPolygonIDCurrent = a0->mPolygonIDMin;
                 }
             }
-            v13->mAge = v13->mAge + 1;
+            v13->mAge++;
             if (v13->mAge > v13->mLife) {
                 SPLList_PushFront(&a0->mUnk_14, SPLList_Erase(&a1->mUnk_08, v13));
             }
@@ -166,16 +166,16 @@ void func_02081e6c(struct Unk0215a070 *a0, struct Unk02081174 *a1, s32 a2) {
             for (v44 = 0; v44 < v6; v44++) {
                 v1->mBehaviors[v44].mApply(v1->mBehaviors[v44].mData, v36, &b104);
             }
-            v36->mAngle = v36->mAngle + v36->mAngleSpeed;
+            v36->mAngle += v36->mAngleSpeed;
             v36->mVelocity.x = v36->mVelocity.x * v7 >> 9;
             v36->mVelocity.y = v36->mVelocity.y * v7 >> 9;
             v36->mVelocity.z = v36->mVelocity.z * v7 >> 9;
-            v36->mVelocity.x = v36->mVelocity.x + b104.x;
-            v36->mVelocity.y = v36->mVelocity.y + b104.y;
-            v36->mVelocity.z = v36->mVelocity.z + b104.z;
-            v36->mEmitterPosition.x = v36->mEmitterPosition.x + (v36->mVelocity.x + a1->mUnk_2c.x);
-            v36->mEmitterPosition.y = v36->mEmitterPosition.y + (v36->mVelocity.y + a1->mUnk_2c.y);
-            v36->mEmitterPosition.z = v36->mEmitterPosition.z + (v36->mVelocity.z + a1->mUnk_2c.z);
+            v36->mVelocity.x += b104.x;
+            v36->mVelocity.y += b104.y;
+            v36->mVelocity.z += b104.z;
+            v36->mEmitterPosition.x += (v36->mVelocity.x + a1->mUnk_2c.x);
+            v36->mEmitterPosition.y += (v36->mVelocity.y + a1->mUnk_2c.y);
+            v36->mEmitterPosition.z += (v36->mVelocity.z + a1->mUnk_2c.z);
             if (a1->mUnk_18->mHeader->mFlags.mFixedChildPolygonId) {
                 v36->mPolygonId = a0->mPolygonIDFix;
             } else {
@@ -185,14 +185,14 @@ void func_02081e6c(struct Unk0215a070 *a0, struct Unk02081174 *a1, s32 a2) {
                     a0->mPolygonIDCurrent = a0->mPolygonIDMin;
                 }
             }
-            v36->mAge = v36->mAge + 1;
+            v36->mAge++;
             if (v36->mAge > v36->mLife) {
                 SPLList_PushFront(&a0->mUnk_14, SPLList_Erase(&a1->mUnk_10, v36));
             }
             v36 = v40;
         }
     }
-    a1->mUnk_38 = a1->mUnk_38 + 1;
+    a1->mUnk_38++;
     v49 = a1->mUnk_6c;
     if (v49 == 0) {
         return;

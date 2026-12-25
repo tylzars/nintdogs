@@ -363,7 +363,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
             a0->mUnk_30 = 0;
             return;
         case 0x16:
-            a0->mUnk_30 = a0->mUnk_30 + 1;
+            a0->mUnk_30++;
             if (a0->mUnk_10e >= 0) {
                 func_020decd0(a0, 0x15);
                 func_020dec04(a0, 1);
@@ -394,7 +394,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
             a0->mUnk_124 = 0;
             return;
         case 0x17:
-            a0->mUnk_30 = a0->mUnk_30 + 1;
+            a0->mUnk_30++;
             if (func_02044878() != 0) {
                 a0->mUnk_118 = 0x16;
                 a0->mUnk_30 = 0;
@@ -435,7 +435,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
             return;
         case 0x1a:
             v21 = 0;
-            a0->mUnk_30 = a0->mUnk_30 + 1;
+            a0->mUnk_30++;
             v22 = func_01ffdb08(data_02159e94->mUnk_11c);
             v23 = func_02022d68(v22);
             v24 = func_02022d18(v22);

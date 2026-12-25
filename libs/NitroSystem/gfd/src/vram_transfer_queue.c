@@ -54,6 +54,6 @@ s32 NNS_GfdRegisterNewVramTransferTask(u32 type, u32 dstAddr, void *pSrc, u32 sz
     task->mDstAddr = dstAddr;
     task->mSzByte = szByte;
     NNSi_GfdPushVramTransferTaskQueue(queue);
-    queue->mTotalSize = queue->mTotalSize + task->mSzByte;
+    queue->mTotalSize += task->mSzByte;
     return 1;
 }

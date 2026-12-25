@@ -269,7 +269,7 @@ void func_020d5430(void) {
     v4 = 0;
     v5 = 1;
     func_020d5430_inline();
-    reg_GX_POWCNT = reg_GX_POWCNT & 0xfffffdf1;
+    reg_GX_POWCNT &= 0xfffffdf1;
     do {
         func_0200412c();
         if ((func_020c0e08() != 0 || func_020c186c() != 0) && func_020cec94() == 1) {

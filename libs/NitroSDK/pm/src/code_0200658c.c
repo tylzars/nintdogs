@@ -197,14 +197,14 @@ void func_02006c64(struct Unk02006cb4 *a0, struct Unk020fc0ecW *a1) {
     a = &v2[v1];
     a->mUnk_00B = a1->mUnk_00B;
     a->mUnk_04 = a1->mUnk_04;
-    a0->mUnk_02 = a0->mUnk_02 + 1;
+    a0->mUnk_02++;
 }
 
 void func_02006c04(struct Unk02006cb4 *a0, void *a1, s32 *a2, void *a3, u16 a4, s32 a5) {
     s32 v1;
 
     v1 = a0->mUnk_02;
-    a0->mUnk_02 = a0->mUnk_02 + NNS_G2dMakeCellToOams(a0->mUnk_04 + v1, (u16) (a0->mUnk_00 - v1), a1, a2, a3, a4, a5);
+    a0->mUnk_02 += NNS_G2dMakeCellToOams(a0->mUnk_04 + v1, (u16) (a0->mUnk_00 - v1), a1, a2, a3, a4, a5);
 }
 
 NNSG2dCellDataBank *func_02006bd0(NNSG2dBinaryFileHeader *a0) {
@@ -257,7 +257,7 @@ s32 func_02006a20(void *a0, void *a1) {
     while (reg_CP_DIVCNT & 0x8000) {
     }
     t = reg_CP_DIV_RESULT;
-    t = t * v;
+    t *= v;
     v2->x = (s32) ((t * v1->x + ((s64) 1 << 44)) >> 45);
     v2->y = (s32) ((t * v1->y + ((s64) 1 << 44)) >> 45);
     v2->z = (s32) ((t * v1->z + ((s64) 1 << 44)) >> 45);

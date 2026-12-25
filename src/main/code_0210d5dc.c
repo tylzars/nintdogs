@@ -56,7 +56,7 @@ void func_0210de0c(struct ItemObject *a0) {
 }
 
 void func_0210ddd0(struct ItemObject *a0) {
-    a0->mStatus.mMoveLevel = a0->mStatus.mMoveLevel + 0xc000;
+    a0->mStatus.mMoveLevel += 0xc000;
     func_02112bb8(&a0->mStatus.mMoveLevel, &a0->mMotion.mVelocity, 0, 0, 0);
 }
 
@@ -102,7 +102,7 @@ void func_0210dbb4(struct ItemObject *a0) {
     v3 = a0->mWork;
     v1->mUnk_00[0] = v2;
     v4 = (u32) ((u16) v2 * 3) >> 0x10;
-    a0->mModelObject.mModelFlags = a0->mModelObject.mModelFlags | 8;
+    a0->mModelObject.mModelFlags |= 8;
     a0->mModelObject.mMatId = v4;
     a0->mModelObject.mShpId = v4;
     v3->mUnk_00 = v4;
@@ -241,19 +241,19 @@ void func_0210d788(struct ItemObject *a0, s32 a1) {
                 v10 = -v8;
                 if (v9 > v10 && (v11 = b12.y) < v8 && v11 > v10 && (v12 = b12.z) < v8 && v12 > v10) {
                     if (v9 > 0) {
-                        b0.x = b0.x + (v8 - v9);
+                        b0.x += (v8 - v9);
                     } else {
-                        b0.x = b0.x + (v9 - v8);
+                        b0.x += (v9 - v8);
                     }
                     if (v11 > 0) {
-                        b0.y = b0.y + (v8 - v11 << 1);
+                        b0.y += (v8 - v11 << 1);
                     } else {
-                        b0.y = b0.y + (v11 - v8 << 1);
+                        b0.y += (v11 - v8 << 1);
                     }
                     if (v12 > 0) {
-                        b0.z = b0.z + (v8 - v12);
+                        b0.z += (v8 - v12);
                     } else {
-                        b0.z = b0.z + (v12 - v8);
+                        b0.z += (v12 - v8);
                     }
                 }
             }
@@ -282,9 +282,9 @@ void func_0210d788(struct ItemObject *a0, s32 a1) {
     v14 = &a0->mMotion.mPos;
     VEC_Add(v14, &b0, v14);
     v15 = &a0->mMotion.mVelocity;
-    b0.x = b0.x >> 3;
-    b0.y = b0.y >> 3;
-    b0.z = b0.z >> 3;
+    b0.x >>= 3;
+    b0.y >>= 3;
+    b0.z >>= 3;
     VEC_Add(v15, &b0, v15);
 }
 
@@ -314,7 +314,7 @@ void func_0210d688(struct ItemObject *a0, Vec3 *a1) {
     if (a0->mMotion.mVelocity.z < -0x802) {
         a0->mMotion.mVelocity.z = -0x802;
     }
-    a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y + 0x29;
+    a0->mMotion.mVelocity.y += 0x29;
     v6 = GetAbsValue_inline(a0->mMotion.mVelocity.x) + GetAbsValue_inline(a0->mMotion.mVelocity.y) +
          GetAbsValue_inline(a0->mMotion.mVelocity.z);
     v7 = a0->mModelObject.mScale.x;

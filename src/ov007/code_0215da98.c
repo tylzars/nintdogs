@@ -137,8 +137,8 @@ void InitRelayView(s32 *heap) {
     }
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 1;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 1;
-    reg_GX_DISPCNT = reg_GX_DISPCNT | 0x400;
-    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT | 0x1200;
+    reg_GX_DISPCNT |= 0x400;
+    reg_GXS_DB_DISPCNT |= 0x1200;
     reg_G2_BLDCNT = 0;
     reg_G2S_DB_BLDCNT = 0;
 }
@@ -175,7 +175,7 @@ s32 UpdateRelayView(void) {
     struct CellState sprite = {1, 1, 0, 0, 0};
 
     view = gRelayView;
-    view->mAnimFrames = view->mAnimFrames + 1;
+    view->mAnimFrames++;
     wrapView = gRelayView;
     if (wrapView->mAnimFrames > 0x7530) {
         wrapView->mAnimFrames = 0;
@@ -196,7 +196,7 @@ s32 UpdateRelayView(void) {
     func_020fbe04(secondView->mCells, secondView->mCellLayout, GetRelayOam(), &sprite, 0, 1);
     countView = gRelayView;
     if (countView->mCount < func_020ce66c()) {
-        countView->mGainedTotal = countView->mGainedTotal + (func_020ce66c() - countView->mCount);
+        countView->mGainedTotal += (func_020ce66c() - countView->mCount);
     }
     clampView = gRelayView;
     if (clampView->mGainedTotal < 0) {

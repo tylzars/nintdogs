@@ -21,7 +21,7 @@ void SPLList_PushFront(struct ParticleList *list, void *node) {
         ((struct Unk02085b48Z *) list->mFront)->mUnk_04 = v2;
         list->mFront = v2;
     }
-    list->mCount = list->mCount + 1;
+    list->mCount++;
 }
 
 void *SPLList_PopFront(struct ParticleList *list) {
@@ -62,6 +62,6 @@ void *SPLList_Erase(void *list, void *node) {
         v1->mUnk_04 = v3->mUnk_04;
         v3->mUnk_04->mUnk_00 = v3->mUnk_00;
     }
-    v2->mCount = v2->mCount - 1;
+    v2->mCount--;
     return v3;
 }

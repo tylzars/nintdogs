@@ -153,7 +153,7 @@ void func_ov005_0216076c(struct Unk02081174 *a0) {
         func_ov005_02161dec(v1, 5, &b0);
     }
     v2 = func_02028120(v1);
-    b0.z = b0.z + MUL_FIXED12_ROUNDED(v2, 0x4cd);
+    b0.z += MUL_FIXED12_ROUNDED(v2, 0x4cd);
     a0->mUnk_20.x = b0.x + a0->mUnk_18->mHeader->mPositionOffset.x;
     a0->mUnk_20.y = b0.y + a0->mUnk_18->mHeader->mPositionOffset.y;
     a0->mUnk_20.z = b0.z + a0->mUnk_18->mHeader->mPositionOffset.z;
@@ -175,7 +175,7 @@ void func_ov005_02160640(struct Unk02081174 *a0) {
         func_02027590(v1, &b0);
     }
     v2 = func_02028120(v1);
-    b0.z = b0.z + MUL_FIXED12_ROUNDED(v2, 0x4cd);
+    b0.z += MUL_FIXED12_ROUNDED(v2, 0x4cd);
     a0->mUnk_20.x = b0.x + a0->mUnk_18->mHeader->mPositionOffset.x;
     a0->mUnk_20.y = b0.y + a0->mUnk_18->mHeader->mPositionOffset.y;
     a0->mUnk_20.z = b0.z + a0->mUnk_18->mHeader->mPositionOffset.z;
@@ -199,9 +199,9 @@ void func_ov005_021604fc(struct Unk02081174 *a0) {
     a0->mUnk_20.z = b0.z + a0->mUnk_18->mHeader->mPositionOffset.z;
     v3 = v2->mUnk_54;
     if (v3 == 0) {
-        a0->mUnk_1c = a0->mUnk_1c | 2;
+        a0->mUnk_1c |= 2;
     } else {
-        a0->mUnk_1c = a0->mUnk_1c & ~2;
+        a0->mUnk_1c &= ~2;
         a0->mUnk_5c = (MUL_FIXED12_ROUNDED(v3, -0x62000) >> 0xc) + 0x64;
     }
     a0->mUnk_54 = (s16) func_02028120(v1);
@@ -224,9 +224,9 @@ void func_ov005_021603b8(struct Unk02081174 *a0) {
     a0->mUnk_20.z = b0.z + a0->mUnk_18->mHeader->mPositionOffset.z;
     v3 = v2->mUnk_58;
     if (v3 == 0) {
-        a0->mUnk_1c = a0->mUnk_1c | 2;
+        a0->mUnk_1c |= 2;
     } else {
-        a0->mUnk_1c = a0->mUnk_1c & ~2;
+        a0->mUnk_1c &= ~2;
         a0->mUnk_5c = (MUL_FIXED12_ROUNDED(v3, -0x5f000) >> 0xc) + 0x64;
     }
     a0->mUnk_54 = (s16) func_02028120(v1);
@@ -255,9 +255,9 @@ void func_ov005_02160250(struct Unk02081174 *a0) {
     a0->mUnk_20.z = b0.z + a0->mUnk_18->mHeader->mPositionOffset.z;
     v4 = *v3;
     if (v4 == 0) {
-        a0->mUnk_1c = a0->mUnk_1c | 2;
+        a0->mUnk_1c |= 2;
     } else {
-        a0->mUnk_1c = a0->mUnk_1c & ~2;
+        a0->mUnk_1c &= ~2;
         a0->mUnk_5c = (MUL_FIXED12_ROUNDED(v4, -0x5f000) >> 0xc) + 0x64;
     }
     a0->mUnk_54 = (s16) func_02028120(v1);

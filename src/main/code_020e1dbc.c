@@ -85,7 +85,7 @@ void func_020e2820(struct Unk020e2820 *a0) {
             a0->mUnk_06 = 0;
             return;
         case 0x500:
-            a0->mUnk_06 = a0->mUnk_06 + 1;
+            a0->mUnk_06++;
             if (a0->mUnk_06 > 0x1e) {
                 func_020e2dcc();
             }

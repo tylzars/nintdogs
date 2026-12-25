@@ -13,7 +13,7 @@ void func_02066270(void) {
     v3 = v1->mCallbackArg;
     v1->mCmd->mResult = 0;
     v4 = OS_DisableInterrupts();
-    v1->mFlag = v1->mFlag & ~0xc;
+    v1->mFlag &= ~0xc;
     WakeupThread(&v1->mBusyQ);
     if ((v1->mFlag & 0x10) != 0) {
         OS_WakeupThreadDirect(&v1->mThread);

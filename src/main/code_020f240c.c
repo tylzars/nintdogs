@@ -84,11 +84,11 @@ void InitObjTextBox(struct TextBox *box, Unk02085d14 *cells, struct Unk020fbde0 
             if (objTiles != 0 && objTiles <= 0x40) {
                 func_02086528((struct Unk02086528 *) ((u8 *) partsAlias->mCanvases + i * 0x10),
                               gTextBoxPool->mUnk_6b18.mUnk_830, objWidth, objHeight, 0, 0);
-                gTextBoxPool->mUnk_6b18.mUnk_830 = gTextBoxPool->mUnk_6b18.mUnk_830 + (objTiles << 5);
+                gTextBoxPool->mUnk_6b18.mUnk_830 += (objTiles << 5);
             }
             objX += objWidth;
             tiles += objTiles;
-            gTextBoxPool->mObjCount = gTextBoxPool->mObjCount + 1;
+            gTextBoxPool->mObjCount++;
             if (objX >= size->mWidth) {
                 objY += objHeight;
                 objX = 0;

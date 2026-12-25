@@ -188,7 +188,7 @@ void func_ov006_021613b4(struct Unkov006_02160774_109 *a0) {
     v1 = a0->mUnk_2c;
     v2 = 0;
     v3 = v1->mUnk_5c;
-    v1->mUnk_00 = v1->mUnk_00 + 1;
+    v1->mUnk_00++;
     v4 = &v3->mModelMtx;
     v6 = v4->mRows[0].z;
     v7 = v4->mRows[0].y;
@@ -211,10 +211,10 @@ void func_ov006_021613b4(struct Unkov006_02160774_109 *a0) {
         }
     }
     if (v2 != 0) {
-        v1->mUnk_18 = v1->mUnk_18 + 1;
+        v1->mUnk_18++;
         if ((v1->mUnk_18 & 7) == 0) {
             if (func_02026db0(v2, (s16) v1->mUnk_04) == 0) {
-                v1->mUnk_1c = v1->mUnk_1c + 6;
+                v1->mUnk_1c += 6;
             } else {
                 func_02027658(v2, &b36);
                 v12 = func_02028120(v2);
@@ -225,7 +225,7 @@ void func_ov006_021613b4(struct Unkov006_02160774_109 *a0) {
                 v14 = MUL_FIXED12_ROUNDED(v12, v12);
                 v15 = MUL_FIXED12_ROUNDED(v13, 0xc);
                 v16 = -FX_Div(MUL_FIXED12_ROUNDED(v14, v15), 0xf000);
-                v1->mUnk_1c = v1->mUnk_1c + v16;
+                v1->mUnk_1c += v16;
             }
             if (v1->mUnk_1c < -0x29) {
                 v1->mUnk_1c = -0x29;

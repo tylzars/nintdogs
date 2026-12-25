@@ -203,7 +203,7 @@ void func_0211493c(void) {
                 func_020ca78c(v5->mUnk_04, 0x7fff);
                 func_020ca73c(v5->mUnk_04, 3);
                 v6 = v5->mUnk_04;
-                v6->mModelObject.mModelFlags = v6->mModelObject.mModelFlags | 8;
+                v6->mModelObject.mModelFlags |= 8;
                 v6->mModelObject.mMatId = 0;
                 v6->mModelObject.mShpId = 0;
                 if (data_0215a074->mUnk_2c) {

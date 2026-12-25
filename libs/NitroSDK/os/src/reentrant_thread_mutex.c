@@ -23,12 +23,12 @@ void LockMutex(OSMutex *mutex) {
     while (1) {
         if (mutex->mHolder == 0) {
             mutex->mHolder = currentThread;
-            mutex->mLockCount = mutex->mLockCount + 1;
+            mutex->mLockCount++;
             OSi_EnqueueTail(currentThread, mutex);
             break;
         }
         if (mutex->mHolder == currentThread) {
-            mutex->mLockCount = mutex->mLockCount + 1;
+            mutex->mLockCount++;
             break;
         }
         currentThread->mQueue = &mutex->mQueue;
@@ -43,7 +43,7 @@ void UnlockMutex(OSMutex *mutex) {
     OSThread *currentThread = gThreadSystem.mCurrent;
 
     if (mutex->mHolder == currentThread) {
-        mutex->mLockCount = mutex->mLockCount - 1;
+        mutex->mLockCount--;
         if (mutex->mLockCount == 0) {
             DequeueItem(currentThread, mutex);
             mutex->mHolder = 0;

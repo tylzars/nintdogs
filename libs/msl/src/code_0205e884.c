@@ -20,7 +20,7 @@ int FileFlushBuffer(FILE *stream, u32 *writtenOut) {
         if (result != 0) {
             return result;
         }
-        stream->mPosition = stream->mPosition + stream->mBufferRemaining;
+        stream->mPosition += stream->mBufferRemaining;
     }
     FileResetBuffer(stream);
     return 0;

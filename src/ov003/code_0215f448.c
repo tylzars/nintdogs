@@ -25,7 +25,7 @@ void func_ov003_0215fe78(struct DogObject *a0) {
     b4.mUnk_00 = a0->mUnk_2dc;
     v1 = func_02028120(a0);
     v2 = &b4;
-    b4.mUnk_00.y = b4.mUnk_00.y + MUL_FIXED12_ROUNDED_S64(v1, 0x1ccd);
+    b4.mUnk_00.y += MUL_FIXED12_ROUNDED_S64(v1, 0x1ccd);
     a0->mUnk_490 = v2->mUnk_00;
     func_020093f8(a0, 0x4f, 0, v2, 1);
     func_020093f8(a0, 0x49, 0, &b4, 1);

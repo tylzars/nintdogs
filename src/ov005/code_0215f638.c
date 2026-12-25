@@ -34,9 +34,9 @@ void func_ov005_02160104(struct Unk02081174 *a0) {
     a0->mUnk_20.z = b4.z + a0->mUnk_18->mHeader->mPositionOffset.z;
     v3 = v2->mUnk_60;
     if (v3 == 0) {
-        a0->mUnk_1c = a0->mUnk_1c | 2;
+        a0->mUnk_1c |= 2;
     } else {
-        a0->mUnk_1c = a0->mUnk_1c & ~2;
+        a0->mUnk_1c &= ~2;
         a0->mUnk_5c = (MUL_FIXED12_ROUNDED(v3, -0x5a000) >> 0xc) + 0x64;
     }
     a0->mUnk_54 = (s16) func_02028120(v1);

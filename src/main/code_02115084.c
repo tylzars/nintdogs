@@ -269,7 +269,7 @@ void func_021153e4(s32 a0) {
     for (v1 = 0; v1 < 3; v1++) {
         v2 = data_0215a078->mUnk_08[v1];
         if (v2 && a0 == v2->mUnk_8c) {
-            v2->mUnk_00.mModelFlags = v2->mUnk_00.mModelFlags & ~1;
+            v2->mUnk_00.mModelFlags &= ~1;
         }
     }
 }
@@ -281,7 +281,7 @@ void func_021153a0(s32 a0) {
     for (v1 = 0; v1 < 3; v1++) {
         v2 = data_0215a078->mUnk_08[v1];
         if (v2 && a0 == v2->mUnk_8c) {
-            v2->mUnk_00.mModelFlags = v2->mUnk_00.mModelFlags | 1;
+            v2->mUnk_00.mModelFlags |= 1;
         }
     }
 }

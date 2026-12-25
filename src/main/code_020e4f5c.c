@@ -342,7 +342,7 @@ void func_020e5300(struct Unk0203b934_108 *a0) {
                         a0->mUnk_30 = 0;
                         func_020d2c64(2, 0xdba, 0, func_020e54bc, 1);
                         v5 = data_02159e94;
-                        v5->mUnk_20 = v5->mUnk_20 & ~1;
+                        v5->mUnk_20 &= ~1;
                         return;
                     }
                     v3 = GetShowerModeChoice();
@@ -415,7 +415,7 @@ void func_020e5188(struct Unk0203b934_108 *a0) {
                     a0->mUnk_30 = 0;
                     func_020d2c64(2, 0xdba, 0, func_020e54bc, 1);
                     v5 = data_02159e94;
-                    v5->mUnk_20 = v5->mUnk_20 & ~1;
+                    v5->mUnk_20 &= ~1;
                     return;
                 case 1:
                     if (gMessageWindow->mIsClosed == 0) {

@@ -153,7 +153,7 @@ void UpdateKennelTopSceneMain(struct KennelTopScene *scene) {
             }
             break;
         case 3:
-            scene->mStateFrames = scene->mStateFrames + 1;
+            scene->mStateFrames++;
             if (scene->mStateFrames <= 0xa) {
                 return;
             }
@@ -163,7 +163,7 @@ void UpdateKennelTopSceneMain(struct KennelTopScene *scene) {
             scene->mState = 4;
             return;
         case 4:
-            scene->mStateFrames = scene->mStateFrames + 1;
+            scene->mStateFrames++;
             if (scene->mStateFrames <= 0xa) {
                 return;
             }
@@ -260,7 +260,7 @@ void UpdateKennelTopSceneEnter(struct KennelTopScene *scene) {
         default:
             return;
         case 0:
-            scene->mFadeFrames = scene->mFadeFrames + 1;
+            scene->mFadeFrames++;
             if (scene->mFadeFrames <= 0x10) {
                 return;
             }
@@ -271,7 +271,7 @@ void UpdateKennelTopSceneEnter(struct KennelTopScene *scene) {
             scene->mState = 1;
             return;
         case 1:
-            scene->mFadeFrames = scene->mFadeFrames + 1;
+            scene->mFadeFrames++;
             if (scene->mFadeFrames <= 0x10) {
                 return;
             }

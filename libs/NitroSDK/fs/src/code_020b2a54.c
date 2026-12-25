@@ -894,7 +894,7 @@ void func_020b3708(struct Unk020b8774B *a0, struct ItemObject *a1) {
     b12.y = 0x1000;
     b12.z = 0;
     if (b0.y > 0) {
-        b0.y = b0.y / 2;
+        b0.y /= 2;
         NormalizeVecUnlessTiny_inline2(&b0);
     }
     func_01ff832c(data_0213ecdc, &b0, &b24, &a0->mUnk_00);
@@ -968,8 +968,8 @@ void func_020b34c8(struct Unk020b8774B *a0, s32 a1) {
         a0->mUnk_0c = ((struct Unk020b3b60Z *) func_0200c488(0, 0))->mUnk_08;
     }
     a0->mUnk_00 = a0->mUnk_0c;
-    a0->mUnk_00.y = a0->mUnk_00.y + data_0213ecbc;
-    a0->mUnk_00.z = a0->mUnk_00.z + data_0213ecb8;
+    a0->mUnk_00.y += data_0213ecbc;
+    a0->mUnk_00.z += data_0213ecb8;
     a0->mUnk_18.x = 0;
     a0->mUnk_18.y = 0x1000;
     a0->mUnk_18.z = 0;
@@ -989,8 +989,8 @@ void func_020b33ac(struct Unk020b8774B *a0, s32 a1) {
             v2 = data_0213ecac;
             func_020b2a54(func_01ffdb08(a1), &a0->mUnk_0c);
             a0->mUnk_00 = a0->mUnk_0c;
-            a0->mUnk_00.y = a0->mUnk_00.y + data_0213ecbc;
-            a0->mUnk_00.z = a0->mUnk_00.z + data_0213ecb8;
+            a0->mUnk_00.y += data_0213ecbc;
+            a0->mUnk_00.z += data_0213ecb8;
             a0->mUnk_18.x = 0;
             a0->mUnk_18.y = 0x1000;
             a0->mUnk_18.z = 0;
@@ -1000,8 +1000,8 @@ void func_020b33ac(struct Unk020b8774B *a0, s32 a1) {
     v3 = data_0213ecb0;
     func_020b2a54(func_01ffdb08(a1), &a0->mUnk_0c);
     a0->mUnk_00 = a0->mUnk_0c;
-    a0->mUnk_00.y = a0->mUnk_00.y + data_0213ecbc;
-    a0->mUnk_00.z = a0->mUnk_00.z + data_0213ecb8;
+    a0->mUnk_00.y += data_0213ecbc;
+    a0->mUnk_00.z += data_0213ecb8;
     a0->mUnk_18.x = 0;
     a0->mUnk_18.y = 0x1000;
     a0->mUnk_18.z = 0;
@@ -1255,7 +1255,7 @@ void func_020b2b3c(s16 *a0, s16 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4) {
         if (v6 != 0 && func_02033edc(v6) == 0) {
             func_02027658(v6, &b16);
             v7 = func_02028120(v6);
-            b16.y = b16.y + MUL_FIXED12_ROUNDED(v7, 0x2000);
+            b16.y += MUL_FIXED12_ROUNDED(v7, 0x2000);
             VEC_Subtract(&b16, a2, &b4);
             v8 = VEC_DotProduct(&b4, a4);
             v9 = FX_Div(v8, VEC_DotProduct(&b4, a3));
@@ -1289,7 +1289,7 @@ void func_020b2a54(struct DogObject *a0, Vec3 *a1) {
     func_02027680(a0, &b0);
     v1 = data_0213ec38;
     v2 = func_02028120(a0);
-    a1->y = a1->y + MUL_FIXED12_ROUNDED(v2, v1);
+    a1->y += MUL_FIXED12_ROUNDED(v2, v1);
     v3 = data_0213ec3c;
     v4 = func_02028120(a0);
     func_01ff832c(MUL_FIXED12_ROUNDED(v4, v3), &b0, a1, a1);

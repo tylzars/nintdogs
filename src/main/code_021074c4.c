@@ -63,7 +63,7 @@ void UpdateHomeClockSceneEnter(struct HomeClockScene *frames) {
     if (frames->mStateFrames == 1) {
         QueueHomeClockImages();
     }
-    frames->mStateFrames = frames->mStateFrames + 1;
+    frames->mStateFrames++;
     if (frames->mStateFrames <= 0xa) {
         return;
     }
@@ -75,7 +75,7 @@ void SetupHomeClockSceneLeave(struct HomeClockScene *frames) {
 }
 
 void UpdateHomeClockSceneLeave(struct HomeClockScene *frames) {
-    frames->mStateFrames = frames->mStateFrames + 1;
+    frames->mStateFrames++;
     if (frames->mStateFrames > 0xa) {
         gConsole->mLeaveDone = 1;
     }

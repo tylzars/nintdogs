@@ -111,7 +111,7 @@ void InitRelayScreen(void) {
     screen->mScene = NULL;
     gRelayScreen = screen;
     func_020042d8(display);
-    reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
+    reg_GX_POWCNT |= 0x8000;
     func_020c9304(heap);
     func_020ca2ec();
     func_020c9154(&sceneParams);
@@ -137,10 +137,10 @@ void InitRelayScreen(void) {
     MIi_CpuClear32(fill, oam->mUnk_04, oam->mUnk_00 << 3);
     func_020075b8(heap);
     InitRelayView(heap);
-    reg_GX_DISPCNT = reg_GX_DISPCNT | 0x200;
+    reg_GX_DISPCNT |= 0x200;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
-    reg_G2_BG1CNT = reg_G2_BG1CNT & ~3;
-    reg_G2_BG1CNT = reg_G2_BG1CNT & ~0x40;
+    reg_G2_BG1CNT &= ~3;
+    reg_G2_BG1CNT &= ~0x40;
     func_02006018();
     func_02005f74();
     func_020058f0();
@@ -322,7 +322,7 @@ void UpdateRelayFinish(void) {
         func_020d1bc4(0, 0, 0);
         func_020d08e8();
         func_020d0c6c(0, 0, 0, 1);
-        gRelayExchangeCount = gRelayExchangeCount + 1;
+        gRelayExchangeCount++;
         SetRelayState(RELAY_STATE_WAIT_OFF);
     } else if (HasRelayDisconnectError() != 0) {
         StopRelayP2p();

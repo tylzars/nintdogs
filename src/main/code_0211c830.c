@@ -564,7 +564,7 @@ void SetupRoadArea(s32 area) {
             for (copy = 0; copy < 5; copy++) {
                 object = gRoad->mUnk_50[row][index].mUnk_00[copy];
                 if (object) {
-                    object->mNode.mListFlags = object->mNode.mListFlags | 1;
+                    object->mNode.mListFlags |= 1;
                 }
             }
         }
@@ -575,7 +575,7 @@ void SetupRoadArea(s32 area) {
             PickRoadScenery(area, row, &modelIndex, &copyIndex);
             if (modelIndex >= 0) {
                 placed = gRoad->mUnk_50[row][modelIndex].mUnk_00[copyIndex];
-                placed->mNode.mListFlags = placed->mNode.mListFlags & ~1;
+                placed->mNode.mListFlags &= ~1;
                 fraction = RollRoadSetupFraction();
                 spacing = gRoadModelSpacings[row];
                 placed->mPos.x = index * (spacing + MUL_FIXED12_ROUNDED(fraction, spacing >> 1) + (spacing >> 1));

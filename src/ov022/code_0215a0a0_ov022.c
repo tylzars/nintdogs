@@ -79,10 +79,10 @@ void func_ov022_0215a5dc(struct ModelObject *a0) {
 void func_ov022_0215a598(struct ModelObject *a0) {
     s32 *v1;
 
-    a0->mPos.z = a0->mPos.z + data_ov022_0215a744;
+    a0->mPos.z += data_ov022_0215a744;
     v1 = &a0->mPos.z;
     if (a0->mPos.z < -0xc8000) {
-        *v1 = *v1 + 0x190000;
+        *v1 += 0x190000;
     }
     func_01ffe160(a0);
 }

@@ -57,7 +57,7 @@ void func_020fcc54(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
                         func_020fd6e4(a0, a0->mUnk_08, 1);
                         StartKeyboardKeyFlash(a0);
                         func_020f4e60();
-                        a0->mUnk_30 = a0->mUnk_30 - 1;
+                        a0->mUnk_30--;
                         data_02145394[a0->mUnk_30] = 0;
                         func_020fd7f4(a0);
                     } else {
@@ -164,7 +164,7 @@ void func_020fc804(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
                 func_020fd6e4(a0, a0->mUnk_08, 1);
                 StartKeyboardKeyFlash(a0);
                 func_020f4e60();
-                a0->mUnk_30 = a0->mUnk_30 - 1;
+                a0->mUnk_30--;
                 data_02145394[a0->mUnk_30] = 0;
                 func_020fd7f4(a0);
             } else {
@@ -280,7 +280,7 @@ void func_020fc67c(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
     }
     v5 = (a0->mUnk_886 < 0x1e);
     func_02102c14(2, 0xe, v5);
-    a0->mUnk_886 = a0->mUnk_886 + 1;
+    a0->mUnk_886++;
     if (a0->mUnk_886 >= 0x3c) {
         a0->mUnk_886 = 0;
     }

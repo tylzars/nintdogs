@@ -167,7 +167,7 @@ struct Unk0200562c *CreateTrainingDisplay(struct Unk0207d42cB **heap) {
     func_020054cc(display, 0x200010);
     func_020054c4(display, 0x200010);
     reg_G2S_DB_BLDCNT = 0;
-    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
+    reg_GXS_DB_DISPCNT &= ~0xe000;
     func_020075b8(heap);
     return display;
 }
@@ -188,7 +188,7 @@ void InitTrainingScreen(s32 category) {
     func_020066f0(2, func_02006724);
     func_020066f0(3, NopTrainingCallback3);
     func_020042d8(CreateTrainingDisplay(heap));
-    reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
+    reg_GX_POWCNT |= 0x8000;
     func_020cbea0(heap, 0xa);
     func_020cbea0(heap, 0);
     CreateConsole(0xd, heap);

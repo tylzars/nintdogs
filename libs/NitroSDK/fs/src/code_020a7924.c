@@ -98,5 +98,5 @@ void func_020a7924(struct ItemObject *a0, s32 a1) {
     a0->mModelObject.mScale.x = 0x1000;
     a0->mModelObject.mScale.y = 0x1000;
     a0->mModelObject.mScale.z = 0x1000;
-    a0->mModelObject.mModelFlags = a0->mModelObject.mModelFlags | 1;
+    a0->mModelObject.mModelFlags |= 1;
 }

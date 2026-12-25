@@ -108,7 +108,7 @@ void func_02087a3c(FSFile *a0) {
             WakeupThread(&v1->mQueue);
             return;
         }
-        v1->mStat = v1->mStat | 8;
+        v1->mStat |= 8;
         OS_RestoreInterrupts(v3);
         if (func_020870e4(v1, v1->mCommand) == 6) {
             return;

@@ -365,7 +365,7 @@ void func_020e9b70(struct Unk0203b934_108 *a0) {
             func_020e9d88(a0);
             return;
         case 3:
-            a0->mUnk_30 = a0->mUnk_30 + 1;
+            a0->mUnk_30++;
             if (a0->mUnk_30 < 0x3c) {
                 return;
             }

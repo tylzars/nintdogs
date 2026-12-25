@@ -150,7 +150,7 @@ void func_020b9384(struct Unk020b8774B *a0, void *a1) {
     } else if (data_0213eedc == 0) {
         data_0213eedc = -2;
     } else {
-        data_0213eedc = data_0213eedc - 1;
+        data_0213eedc--;
     }
     if (data_0213eedc <= 0) {
         return;

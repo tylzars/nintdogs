@@ -89,7 +89,7 @@ void InitGridEditor(void) {
     func_020066f0(2, func_02006724);
     func_020066f0(3, NopGridEditorCallback);
     func_020042d8(CreateGridEditorDisplay(heap));
-    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT &= ~0x8000;
     editor = func_020038a8(heap, 0xe10);
     gGridEditor = editor;
     editor->mHeap = heap;

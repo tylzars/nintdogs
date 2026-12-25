@@ -237,7 +237,7 @@ void func_02117908(struct ItemObject *a0) {
             if (v24 < 0xe000) {
                 v24 = 0xe000;
             }
-            v1->mUnk_00 = v1->mUnk_00 + (0x10000 - v24);
+            v1->mUnk_00 += (0x10000 - v24);
             if (v1->mUnk_00 >= 0x100000) {
                 v1->mUnk_00 -= 0x100000;
             }
@@ -246,7 +246,7 @@ void func_02117908(struct ItemObject *a0) {
             if (v24 > 0x2000) {
                 v24 = 0x2000;
             }
-            v1->mUnk_00 = v1->mUnk_00 - v24;
+            v1->mUnk_00 -= v24;
             if (v1->mUnk_00 < 0) {
                 v1->mUnk_00 += 0x100000;
             }

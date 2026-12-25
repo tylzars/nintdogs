@@ -240,7 +240,7 @@ void SetupMainMenuSceneEnter(struct MenuScene *scene) {
 }
 
 void UpdateMainMenuSceneEnter(struct MenuScene *scene) {
-    scene->mStateFrames = scene->mStateFrames + 1;
+    scene->mStateFrames++;
     if (func_020039c8() == 0) {
         return;
     }
@@ -276,7 +276,7 @@ void UpdateMainMenuSceneLeave(struct MenuScene *scene) {
     frames = scene->mStateFrames;
     if (frames < 0x10) {
         scene->mStateFrames = frames + 1;
-        scene->mSelectedScale = scene->mSelectedScale - 0x100;
+        scene->mSelectedScale -= 0x100;
         return;
     }
     if (func_02003a34() != 0) {

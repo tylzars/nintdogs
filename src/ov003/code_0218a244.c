@@ -240,7 +240,7 @@ void func_ov003_0218a244(struct DogObject *a0, s32 a1) {
         v3 = -v3;
     }
     if (v3 + v2 > 0xa) {
-        a0->mUnk_124 = a0->mUnk_124 + 1;
+        a0->mUnk_124++;
         if (a0->mUnk_124 >= 0x258) {
             a0->mUnk_124 = 0;
             func_0202801c(a0, 0, 0x19);
@@ -252,12 +252,12 @@ void func_ov003_0218a244(struct DogObject *a0, s32 a1) {
         func_02027ed0(a0, 2, -3);
         return;
     }
-    a0->mUnk_128 = a0->mUnk_128 + 1;
+    a0->mUnk_128++;
     if (a0->mUnk_128 >= 0x3c) {
         a0->mUnk_128 = 0;
         func_02027b28(a0, -0x14);
     }
-    a0->mUnk_126 = a0->mUnk_126 + 1;
+    a0->mUnk_126++;
     if (a0->mUnk_126 >= 0x258) {
         a0->mUnk_126 = 0;
         func_0202801c(a0, 0, -0x19);

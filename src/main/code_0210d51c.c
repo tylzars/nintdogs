@@ -42,8 +42,8 @@ void func_0210d51c(struct ItemObject *a0, Vec3 *a1) {
     v1 = &a0->mMotion.mPos;
     v2 = a0->mWork;
     VEC_Add(v1, a1, v1);
-    a0->mMotion.mVelocity.x = a0->mMotion.mVelocity.x + a1->x;
-    a0->mMotion.mVelocity.z = a0->mMotion.mVelocity.z + a1->z;
+    a0->mMotion.mVelocity.x += a1->x;
+    a0->mMotion.mVelocity.z += a1->z;
     v3 = a0->mMotion.mVelocity.z;
     v4 = a0->mModelObject.mScale.x;
     v5 = a0->mMotion.mVelocity.x;

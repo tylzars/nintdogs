@@ -276,7 +276,7 @@ void func_02101df8(struct CircleWipe *a0) {
             break;
         case 4:
             SetConsolePlanesVisible(2, 8, 0);
-            reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
+            reg_GXS_DB_DISPCNT &= ~0xe000;
             a0->mKind = 0;
             break;
         case 0:
@@ -567,7 +567,7 @@ void func_021014a8(struct Unk021018d0Y *a0) {
             }
         }
     }
-    a0->mUnk_00 = a0->mUnk_00 + 1;
+    a0->mUnk_00++;
     if (a0->mUnk_00 <= 0x14) {
         return;
     }
@@ -582,7 +582,7 @@ void func_02101478(struct Unk021018d0Y *a0) {
 }
 
 void func_02101448(struct Unk021018d0Y *a0) {
-    a0->mUnk_00 = a0->mUnk_00 + 1;
+    a0->mUnk_00++;
     if (a0->mUnk_00 > 0x14) {
         gConsole->mLeaveDone = 1;
     }

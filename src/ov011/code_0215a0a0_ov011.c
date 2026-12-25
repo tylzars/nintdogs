@@ -57,7 +57,7 @@ void func_ov011_0215ac2c(struct Unk020c7c48W *a0, s32 a1) {
     }
     v1 = a0->mUnk_94;
     v2 = a0->mUnk_6c;
-    v1->mUnk_00.mModelFlags = v1->mUnk_00.mModelFlags | 4;
+    v1->mUnk_00.mModelFlags |= 4;
     func_020ca78c(&v1->mUnk_00, 0x5294);
     func_020ca750(&v1->mUnk_00, 0x4210);
     func_020ca9b8(&v1->mUnk_00, v2, 1);
@@ -257,7 +257,7 @@ void func_ov011_0215a184(void) {
             v3 = data_ov011_0215b3c4->mUnk_08.mUnk_00;
             v9 = &data_02130384[v3];
             if (data_ov011_0215b3c4->mUnk_08.mUnk_02 < v9->mVariantCount - 1) {
-                data_ov011_0215b3c4->mUnk_08.mUnk_02 = data_ov011_0215b3c4->mUnk_08.mUnk_02 + 1;
+                data_ov011_0215b3c4->mUnk_08.mUnk_02++;
             } else {
                 data_ov011_0215b3c4->mUnk_08.mUnk_00 = v3 + 1;
                 if (data_ov011_0215b3c4->mUnk_08.mUnk_00 > 0x15u) {

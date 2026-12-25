@@ -166,7 +166,7 @@ void func_020e67e4(struct DogShowModeWork *a0) {
             func_0208f1fc(0, 0x3c, 0x78);
             return;
         case 0x801:
-            a0->mStartTimer = a0->mStartTimer - 1;
+            a0->mStartTimer--;
             if (a0->mStartTimer <= 0) {
                 a0->mState = 0x802;
                 a0->mStateFrames = 0;
@@ -179,7 +179,7 @@ void func_020e67e4(struct DogShowModeWork *a0) {
             a0->mState = 0x803;
             a0->mStateFrames = 0;
             v3 = data_02159e94;
-            v3->mUnk_20 = v3->mUnk_20 | 2;
+            v3->mUnk_20 |= 2;
             func_020a5c0c(data_02159e7c->mUnk_0e);
             func_020e76f8(a0);
             return;
@@ -187,7 +187,7 @@ void func_020e67e4(struct DogShowModeWork *a0) {
             func_020e6d60(a0);
             return;
         case 0x804:
-            a0->mStateFrames = a0->mStateFrames + 1;
+            a0->mStateFrames++;
             if (a0->mStateFrames < 0x78) {
                 return;
             }
@@ -198,7 +198,7 @@ void func_020e67e4(struct DogShowModeWork *a0) {
             func_02029008(v4, 0x4c, 1);
             return;
         case 0x805:
-            a0->mStateFrames = a0->mStateFrames + 1;
+            a0->mStateFrames++;
             if (a0->mStateFrames < 0xb4) {
                 return;
             }

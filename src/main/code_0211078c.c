@@ -47,7 +47,7 @@ void func_021108dc(struct ItemObject *a0) {
 
 void func_021108b8(struct ItemObject *a0, Vec3 *a1) {
     func_020b182c(a0, a1, 3);
-    a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y + 0x52;
+    a0->mMotion.mVelocity.y += 0x52;
 }
 
 void func_021107c8(struct ItemObject *a0, Vec3 *a1, MtxFx43 *a2) {
@@ -89,5 +89,5 @@ void func_0211078c(struct ItemObject *a0, s32 a1) {
         v1 = 0;
     }
     a0->mContactFlags = v2 & v1;
-    a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y + 0x52;
+    a0->mMotion.mVelocity.y += 0x52;
 }

@@ -36,7 +36,7 @@ const u8 gBestRecordsCellIds[20] = {
 void UpdateWalkItemState(struct ItemObject *item) {
     switch (item->mStatus.mState) {
         case 1:
-            item->mMotion.mPos.x = item->mMotion.mPos.x - GetRoadScrollPerFrame();
+            item->mMotion.mPos.x -= GetRoadScrollPerFrame();
             if (item->mMotion.mPos.x >= -GetRoadEdgeX()) {
                 return;
             }

@@ -111,16 +111,16 @@ void func_02097a2c(struct Unk02097a2c *a0, s32 a1, u8 a2, s32 a3, s32 a4, s32 a5
         default:
             if (a1 == 2) {
                 v1 = (u16) (v1 >> 3);
-                v2 = v2 >> 3;
+                v2 >>= 3;
             }
             break;
         case 0:
             v1 = (u16) (v1 >> 2);
-            v2 = v2 >> 2;
+            v2 >>= 2;
             break;
         case 1:
             v1 = (u16) (v1 >> 1);
-            v2 = v2 >> 1;
+            v2 >>= 1;
             break;
     }
     a0->mUnk_00 = a1;

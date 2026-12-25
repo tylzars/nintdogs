@@ -182,7 +182,7 @@ void NopMessageTestSlot20(void) {}
 void NopMessageTestSetupFadeIn(void) {}
 
 void UpdateMessageTestFadeIn(struct MessageTestScene *fadeFrames) {
-    fadeFrames->mFadeFrames = fadeFrames->mFadeFrames + 1;
+    fadeFrames->mFadeFrames++;
     if (fadeFrames->mFadeFrames <= 0x14) {
         return;
     }
@@ -194,7 +194,7 @@ void SetupMessageTestFadeOut(struct MessageTestScene *fadeFrames) {
 }
 
 void UpdateMessageTestFadeOut(struct MessageTestScene *fadeFrames) {
-    fadeFrames->mFadeFrames = fadeFrames->mFadeFrames + 1;
+    fadeFrames->mFadeFrames++;
     if (fadeFrames->mFadeFrames > 0x14) {
         gConsole->mLeaveDone = 1;
     }
@@ -241,13 +241,13 @@ void PickNpcMessage(struct NpcMessageId *outMessage, s32 npcIndex, struct DogObj
         func_ov004_0215a248();
     } else if ((gNpcMessageDoneFlags & 1) == 0 && func_02027f68(dog, 3) == 0x2710) {
         message->mMessageId.mMessageId = baseId + 1;
-        gNpcMessageDoneFlags = gNpcMessageDoneFlags | 1;
+        gNpcMessageDoneFlags |= 1;
     } else if ((gNpcMessageDoneFlags & 2) == 0 && func_02027f68(dog, 4) == 0x2710) {
         message->mMessageId.mMessageId = baseId + 2;
-        gNpcMessageDoneFlags = gNpcMessageDoneFlags | 2;
+        gNpcMessageDoneFlags |= 2;
     } else if ((gNpcMessageDoneFlags & 4) == 0 && func_02027f68(dog, 7) == 0) {
         message->mMessageId.mMessageId = baseId + 3;
-        gNpcMessageDoneFlags = gNpcMessageDoneFlags | 4;
+        gNpcMessageDoneFlags |= 4;
     } else {
         if (NextNpcMessageRandom(0x64) < 0x32) {
             message->mMessageId.mMessageId = baseId + 4;

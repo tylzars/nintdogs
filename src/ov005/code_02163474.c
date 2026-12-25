@@ -130,7 +130,7 @@ void func_ov005_02163ebc(struct ItemObject *a0) {
     v1->mUnk_04 = SPLManager_CreateEmitter(v8, 0x28, (Vec3 *) &b0);
     v1->mUnk_04->mUnk_6c = func_ov005_02164090;
     v12 = v1->mUnk_04;
-    v12->mUnk_1c = v12->mUnk_1c | 2;
+    v12->mUnk_1c |= 2;
 }
 
 void func_ov005_02163e70(struct ItemObject *a0) {
@@ -252,7 +252,7 @@ void func_ov005_021639d8(struct ItemObject *a0) {
                 v18 = func_02028120(func_01ffdb08(GetGroomItemWork_inline(a0)->mUnk_00));
                 func_01ff832c(MUL_FIXED12_ROUNDED(data_ov005_02165f14, v18), &b72, &a0->mMotion.mPos, &b72);
                 v19 = v1->mUnk_04;
-                v19->mUnk_1c = v19->mUnk_1c & ~2;
+                v19->mUnk_1c &= ~2;
                 v20 = v1->mUnk_04;
                 v20->mUnk_20.x = b72.x + v20->mUnk_18->mHeader->mPositionOffset.x;
                 v20->mUnk_20.y = b72.y + v20->mUnk_18->mHeader->mPositionOffset.y;
@@ -264,12 +264,12 @@ void func_ov005_021639d8(struct ItemObject *a0) {
                 return;
             }
             v24 = v1->mUnk_04;
-            v24->mUnk_1c = v24->mUnk_1c | 2;
+            v24->mUnk_1c |= 2;
             return;
         }
     }
     v25 = v1->mUnk_04;
-    v25->mUnk_1c = v25->mUnk_1c | 2;
+    v25->mUnk_1c |= 2;
 }
 
 void func_ov005_02163980(struct ItemObject *a0) {

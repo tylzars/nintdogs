@@ -69,14 +69,14 @@ void func_020e7d7c(void) {
             func_020d0928(1);
             return;
         case 2:
-            v1->mUnk_02 = v1->mUnk_02 + 1;
+            v1->mUnk_02++;
             if (func_020d08b8() != 0) {
                 v1->mUnk_00 = 3;
                 v1->mUnk_02 = 0;
             }
             return;
         case 3:
-            v1->mUnk_02 = v1->mUnk_02 + 1;
+            v1->mUnk_02++;
             v1->mUnk_00 = 4;
             v1->mUnk_02 = 0;
             func_020d2c64(0, 0x4c5, 0, 0, 0);
@@ -137,14 +137,14 @@ s32 func_020e7b6c(void) {
                 }
                 break;
             case 2:
-                v3->mUnk_02 = v3->mUnk_02 + 1;
+                v3->mUnk_02++;
                 if (func_020d08b8() != 0) {
                     v3->mUnk_00 = 3;
                     v3->mUnk_02 = 0;
                 }
                 break;
             case 3:
-                v3->mUnk_02 = v3->mUnk_02 + 1;
+                v3->mUnk_02++;
                 v3->mUnk_00 = 4;
                 v3->mUnk_02 = 0;
                 func_020d2c64(0, 0x4c5, 0, 0, 0);

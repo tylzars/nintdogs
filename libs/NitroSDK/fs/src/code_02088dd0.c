@@ -282,7 +282,7 @@ void func_02089388(void) {
     func_0208d540();
     func_02090ac0();
     func_02091f0c();
-    v1->mUnk_1a = v1->mUnk_1a + 1;
+    v1->mUnk_1a++;
     if (v1->mUnk_1a >= 3) {
         v1->mUnk_1a = 0;
     }

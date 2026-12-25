@@ -97,19 +97,19 @@ void func_0210d178(struct ItemObject *a0) {
     func_02044980(a0->mStatus.mUnk_10);
     if ((data_02159e94->mUnk_c4 & 2) != 0) {
         if (v1->mUnk_04 != 0) {
-            a0->mModelObject.mScale.x = a0->mModelObject.mScale.x - 0x29;
+            a0->mModelObject.mScale.x -= 0x29;
             if (a0->mModelObject.mScale.x < 0x17b4) {
                 v1->mUnk_04 = 0;
-                v1->mUnk_08 = v1->mUnk_08 + 1;
+                v1->mUnk_08++;
             }
         } else {
             v2 = a0->mModelObject.mScale.x;
             if (v2 < 0x1806) {
                 v4 = 0x10f6 - FX_Div(v2, 0x1806);
                 v7 = MUL_FIXED12_ROUNDED(v4, 0xa4) + (func_0210d3dc_inline(0x1000) >> 0xa);
-                a0->mModelObject.mScale.x = a0->mModelObject.mScale.x + v7;
-                a0->mModelObject.mScale.y = a0->mModelObject.mScale.y + v7;
-                a0->mModelObject.mScale.z = a0->mModelObject.mScale.z + v7;
+                a0->mModelObject.mScale.x += v7;
+                a0->mModelObject.mScale.y += v7;
+                a0->mModelObject.mScale.z += v7;
             } else if (v1->mUnk_08 <= 3) {
                 v1->mUnk_04 = 1;
             } else {
@@ -119,11 +119,11 @@ void func_0210d178(struct ItemObject *a0) {
         func_0208b5c4(&a0->mSound, 7);
         v1->mUnk_0c = 0;
     } else {
-        v1->mUnk_0c = v1->mUnk_0c + 1;
+        v1->mUnk_0c++;
         if (v1->mUnk_0c >= 0xa) {
             v1->mUnk_0c = 0xa;
             if (a0->mStatus.mState != 3) {
-                a0->mModelObject.mScale.x = a0->mModelObject.mScale.x - 0x29;
+                a0->mModelObject.mScale.x -= 0x29;
                 v8 = a0->mModelObject.mScale.x;
                 if (v8 < 0x4ce) {
                     a0->mModelObject.mScale.x = 0x4ce;
@@ -132,7 +132,7 @@ void func_0210d178(struct ItemObject *a0) {
                 }
             }
             v1->mUnk_04 = 0;
-            v1->mUnk_08 = v1->mUnk_08 + 1;
+            v1->mUnk_08++;
         }
     }
     a0->mModelObject.mScale.y = a0->mModelObject.mScale.x;
@@ -232,9 +232,9 @@ void func_0210cdb8(struct ItemObject *a0) {
         b8.mUnk_00 = v4->mUnk_1c->mUnk_00.mUnk_48;
         func_020a9734(v1, &a0->mMotion.mPos, 0x40, 0x40, 0x80, &a0->mMotion);
         v5 = b8.mUnk_00.x;
-        a0->mMotion.mVelocity.x = a0->mMotion.mVelocity.x + MUL_FIXED12_ROUNDED(v5, 0x1ec);
+        a0->mMotion.mVelocity.x += MUL_FIXED12_ROUNDED(v5, 0x1ec);
         v6 = b8.mUnk_00.z;
-        a0->mMotion.mVelocity.z = a0->mMotion.mVelocity.z + MUL_FIXED12_ROUNDED(v6, 0x1ec);
+        a0->mMotion.mVelocity.z += MUL_FIXED12_ROUNDED(v6, 0x1ec);
         if (a0->mMotion.mVelocity.y > 0x802) {
             a0->mMotion.mVelocity.y = 0x802;
         }
@@ -301,7 +301,7 @@ void func_0210c990(struct ItemObject *a0) {
 
     v1 = a0->mWork;
     func_02044980(a0->mStatus.mUnk_10);
-    v1->mUnk_10 = v1->mUnk_10 + 1;
+    v1->mUnk_10++;
     v2 = 8;
     if (func_0210cd5c(&a0->mMotion, 0x19a) != 0) {
         v2 = 4;
@@ -315,7 +315,7 @@ void func_0210c990(struct ItemObject *a0) {
     a0->mMotion.mVelocity.y = v5 - (v5 >> v2);
     v6 = a0->mMotion.mVelocity.z;
     a0->mMotion.mVelocity.z = v6 - (v6 >> v2);
-    a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y - 4;
+    a0->mMotion.mVelocity.y -= 4;
     VEC_Add(v3, &a0->mMotion.mVelocity, v3);
     if ((a0->mItemIndex & 1) == (data_0214cd98->mUnk_28 & 1)) {
         v7 = a0->mModelObject.mScale.x;

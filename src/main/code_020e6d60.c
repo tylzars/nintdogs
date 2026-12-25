@@ -50,15 +50,15 @@ void func_020e70f8(struct DogShowModeWork *a0, s32 a1) {
         v7 = &v2->mRoundPoints[a0->mRoundIndex];
         switch (v4) {
             case 0:
-                *v7 = *v7 - a0->mMissCount * 0xa;
+                *v7 -= a0->mMissCount * 0xa;
                 if (a0->mMatchCount == 0) {
-                    *v7 = *v7 - 0xc8;
+                    *v7 -= 0xc8;
                 } else {
                     v8 = a0->mHoldFrameCount - a0->mHoldFrames;
                     if (v8 < 0) {
                         v8 = 0;
                     }
-                    *v7 = *v7 - v8 / 0x3c * 0x14;
+                    *v7 -= v8 / 0x3c * 0x14;
                 }
                 break;
             case 1:
@@ -66,28 +66,28 @@ void func_020e70f8(struct DogShowModeWork *a0, s32 a1) {
                 if (v9 < 0) {
                     v9 = 0;
                 }
-                *v7 = *v7 - v9 / 0x3c * 0xa;
+                *v7 -= v9 / 0x3c * 0xa;
                 if (a0->mMatchCount == 0) {
-                    *v7 = *v7 - 0xc8;
+                    *v7 -= 0xc8;
                 } else {
                     v10 = a0->mHoldFrameCount - a0->mHoldFrames;
                     if (v10 < 0) {
                         v10 = 0;
                     }
-                    *v7 = *v7 - v10 / 0x3c * 0x14;
+                    *v7 -= v10 / 0x3c * 0x14;
                 }
                 break;
             case 2:
                 v11 = a0->mMissCount;
-                *v7 = *v7 - v11 / 2 * 0xa;
+                *v7 -= v11 / 2 * 0xa;
                 if (a0->mMatchCount == 0) {
-                    *v7 = *v7 - 0xc8;
+                    *v7 -= 0xc8;
                 } else {
                     v12 = a0->mHoldFrameCount - a0->mHoldFrames;
                     if (v12 < 0) {
                         v12 = 0;
                     }
-                    *v7 = *v7 - v12 / 0x78 * 0x14;
+                    *v7 -= v12 / 0x78 * 0x14;
                 }
                 break;
         }
@@ -126,9 +126,9 @@ void func_020e6fb0(struct DogShowModeWork *a0) {
                     if (v3 < 0) {
                         v3 = 0;
                     }
-                    *v4 = *v4 - v3 * 0x14;
+                    *v4 -= v3 * 0x14;
                 } else {
-                    *v4 = *v4 - 0xc8;
+                    *v4 -= 0xc8;
                 }
                 break;
             case 2:
@@ -137,9 +137,9 @@ void func_020e6fb0(struct DogShowModeWork *a0) {
                     if (v3 < 0) {
                         v3 = 0;
                     }
-                    *v4 = *v4 - v3 * 0x14;
+                    *v4 -= v3 * 0x14;
                 } else {
-                    *v4 = *v4 - 0xc8;
+                    *v4 -= 0xc8;
                 }
                 break;
         }
@@ -210,7 +210,7 @@ void func_020e6d60(struct DogShowModeWork *a0) {
         case 2:
             break;
     }
-    a0->mTimer = a0->mTimer - 1;
+    a0->mTimer--;
     if (a0->mTimer > 0 && v10 == 0) {
         return;
     }
@@ -229,7 +229,7 @@ void func_020e6d60(struct DogShowModeWork *a0) {
             func_020e6fb0(a0);
             break;
     }
-    a0->mRoundIndex = a0->mRoundIndex + 1;
+    a0->mRoundIndex++;
     if (a0->mRoundIndex >= 5) {
         a0->mState = 0x806;
         a0->mStateFrames = 0;

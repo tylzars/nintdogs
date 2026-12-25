@@ -1747,7 +1747,7 @@ void func_0201d528(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0;
     func_02026c14(a0);
     func_020256ec(a0);
-    a0->mModelObject.mModelFlags = a0->mModelObject.mModelFlags | 1;
+    a0->mModelObject.mModelFlags |= 1;
     func_021153a0(a0->mDogIndex);
     v1 = &a0->mUnk_b5;
     *v1 = a0->mUnk_b5 | 3;
@@ -1761,7 +1761,7 @@ void func_0201d4c4(struct DogObject *a0) {
     a0->mUnk_98 = 1;
     func_02026a9c(a0);
     func_02025594(a0);
-    a0->mUnk_948 = a0->mUnk_948 | 1;
+    a0->mUnk_948 |= 1;
     func_020dc2bc(data_0214da80, a0->mDogIndex);
 }
 
@@ -1772,7 +1772,7 @@ void func_0201d474(struct DogObject *a0) {
     a0->mUnk_98 = 1;
     func_02026688(a0);
     func_02025d04(a0);
-    a0->mUnk_948 = a0->mUnk_948 | 1;
+    a0->mUnk_948 |= 1;
 }
 
 void func_0201d424(struct DogObject *a0) {
@@ -1782,7 +1782,7 @@ void func_0201d424(struct DogObject *a0) {
     a0->mUnk_98 = 1;
     func_02026b9c(a0);
     func_02025d04(a0);
-    a0->mUnk_948 = a0->mUnk_948 | 2;
+    a0->mUnk_948 |= 2;
 }
 
 void func_0201d3f0(struct DogObject *a0) {
@@ -4216,7 +4216,7 @@ void func_02014da4(struct DogObject *a0, s32 a1) {
     s32 v9;
     s32 v10;
 
-    a0->mCounters.mUnk_08 = a0->mCounters.mUnk_08 + 1;
+    a0->mCounters.mUnk_08++;
     v1 = func_020350fc(a0);
     if (v1) {
         func_0203e5ac(a0, 2, 1);
@@ -4264,7 +4264,7 @@ void func_02014ba0(struct DogObject *a0, s32 a1) {
     s32 v5;
     s32 v6;
 
-    a0->mCounters.mUnk_06 = a0->mCounters.mUnk_06 + 1;
+    a0->mCounters.mUnk_06++;
     v5 = TryDogHeldItemEvent_inline(a0);
     v6 = v5 != 0 ? 1 : func_02028714(a0, a1, 0) != 0 ? 1 : func_0202c9f0(a0, (s16) a1) != 0;
     if (v6 != 0) {
@@ -4621,7 +4621,7 @@ void func_020142a4(struct DogObject *a0, s32 a1) {
         func_0202801c(a0, 1, -0xa);
         func_0202801c(a0, 2, 0xa);
     }
-    v1->mUnk_02 = v1->mUnk_02 + 0x32;
+    v1->mUnk_02 += 0x32;
     a0->mUnk_a3 = 0;
     a0->mUnk_f8 = -1;
     a0->mCounters.mUnk_18 = 0;

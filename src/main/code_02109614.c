@@ -93,7 +93,7 @@ void AdvanceScriptNextMain(struct ScriptNextScreen *screen) {
     if (UpdateButton(&screen->mNextButton) != 0) {
         screen->mNextRequested = 1;
     }
-    screen->mBlinkFrames = screen->mBlinkFrames + 1;
+    screen->mBlinkFrames++;
     if (screen->mBlinkFrames > 0x3c) {
         screen->mBlinkFrames = 0;
     }

@@ -87,7 +87,7 @@ void UpdateOpeningScene(struct Unk020f6becZ *opening) {
     state = opening->mState;
     switch (state) {
         case OPENING_STATE_WAIT:
-            opening->mStateFrames = opening->mStateFrames + 1;
+            opening->mStateFrames++;
             if (opening->mStateFrames == 0x4b) {
                 opening->mVelocityY = -0x1000;
                 opening->mStateFrames = 0;
@@ -95,16 +95,16 @@ void UpdateOpeningScene(struct Unk020f6becZ *opening) {
             }
             break;
         case OPENING_STATE_EASE_OUT:
-            opening->mVelocityY = opening->mVelocityY + 0x80;
-            opening->mOffsetY = opening->mOffsetY + opening->mVelocityY;
+            opening->mVelocityY += 0x80;
+            opening->mOffsetY += opening->mVelocityY;
             if (opening->mVelocityY > 0) {
                 opening->mState = OPENING_STATE_EASE_IN;
                 opening->mVelocityY = 0;
             }
             break;
         case OPENING_STATE_EASE_IN:
-            opening->mVelocityY = opening->mVelocityY + 0x800;
-            opening->mOffsetY = opening->mOffsetY + opening->mVelocityY;
+            opening->mVelocityY += 0x800;
+            opening->mOffsetY += opening->mVelocityY;
             if (opening->mOffsetY > 0) {
                 if (opening->mBounceCount != 0) {
                     opening->mVelocityY = 0;
@@ -114,7 +114,7 @@ void UpdateOpeningScene(struct Unk020f6becZ *opening) {
                 } else {
                     opening->mVelocityY = -0x3000;
                     opening->mOffsetY = 0;
-                    opening->mBounceCount = opening->mBounceCount + 1;
+                    opening->mBounceCount++;
                 }
             }
             break;
@@ -133,7 +133,7 @@ void NopOpeningSceneAfterTransfer(void) {}
 void NopSetupOpeningSceneEnter(void) {}
 
 void UpdateOpeningSceneEnter(struct Unk020f6becZ *frames) {
-    frames->mStateFrames = frames->mStateFrames + 1;
+    frames->mStateFrames++;
     if (frames->mStateFrames <= 0x10) {
         return;
     }
@@ -143,7 +143,7 @@ void UpdateOpeningSceneEnter(struct Unk020f6becZ *frames) {
 void NopSetupOpeningSceneLeave(void) {}
 
 void UpdateOpeningSceneLeave(struct Unk020f6becZ *frames) {
-    frames->mStateFrames = frames->mStateFrames + 1;
+    frames->mStateFrames++;
     if (frames->mStateFrames > 0x10) {
         gConsole->mLeaveDone = 1;
     }

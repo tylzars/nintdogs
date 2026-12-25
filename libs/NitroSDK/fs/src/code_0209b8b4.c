@@ -74,7 +74,7 @@ void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
             UpdateShopDetailQuantity(scene);
             return;
         case 1:
-            scene->mStateFrames = scene->mStateFrames + 1;
+            scene->mStateFrames++;
             if (scene->mStateFrames <= 0xa) {
                 return;
             }
@@ -89,7 +89,7 @@ void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
             func_02102c14(2, buttonCell, 0);
             return;
         case 2:
-            scene->mStateFrames = scene->mStateFrames + 1;
+            scene->mStateFrames++;
             if (scene->mStateFrames <= 0xa) {
                 return;
             }

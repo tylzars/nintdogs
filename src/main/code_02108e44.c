@@ -44,7 +44,7 @@
 #include "screen_data_unpack.h"
 
 void AdvanceAgPointClose(struct AgPointScreen *frames) {
-    frames->mStateFrames = frames->mStateFrames + 1;
+    frames->mStateFrames++;
     if (frames->mStateFrames >= 0x10) {
         data_0215a008->mCloseDone = 1;
     }

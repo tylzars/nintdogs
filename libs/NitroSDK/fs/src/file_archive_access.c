@@ -58,7 +58,7 @@ s32 func_020c07ec(void) {
 }
 
 void func_020c07c8(s32 a0) {
-    data_02155664 = data_02155664 | (u16) (1 << a0);
+    data_02155664 |= (u16) (1 << a0);
 }
 
 s32 func_020c0720(u16 a0, u16 *a1) {
@@ -389,7 +389,7 @@ s32 func_020c0178(struct Unk020be218 *a0) {
             data_0215567c = 0;
             gMultiBootParentActive = 4;
         } else if (v1 != 7 && v1 == 9) {
-            data_02155664 = data_02155664 & ~(u16) (1 << a0->mUnk_10);
+            data_02155664 &= ~(u16) (1 << a0->mUnk_10);
         }
         return 1;
     }

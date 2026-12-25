@@ -70,14 +70,14 @@ void InitWarningDisplay(void) {
     reg_G2_WIN1H = 0xff;
     reg_G2_WIN1V = 0xbf;
     reg_G2_BG2OFS = 0;
-    reg_G2_BG2CNT = reg_G2_BG2CNT & ~0x40;
+    reg_G2_BG2CNT &= ~0x40;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 3;
     reg_G2S_DB_WIN0H = 0xff;
     reg_G2S_DB_WIN0V = 0xbf;
     reg_G2S_DB_WIN1H = 0xff;
     reg_G2S_DB_WIN1V = 0xbf;
     reg_G2S_DB_BG2OFS = 0;
-    reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
+    reg_G2S_DB_BG2CNT &= ~0x40;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 3;
 }
 
@@ -116,7 +116,7 @@ void InitWarningScreen(void) {
     LoadWarningImages(heap);
     UpdateWarningPulse();
     InitWarningDisplay();
-    reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
+    reg_GX_POWCNT |= 0x8000;
     func_020058f0();
 }
 
@@ -129,7 +129,7 @@ s32 UpdateWarningPulse(void) {
 
     screen = gWarningScreen;
     palette = screen->mWarningImage.mPalette;
-    screen->mPulseFrames = screen->mPulseFrames + 1;
+    screen->mPulseFrames++;
     current = gWarningScreen;
     if (current->mPulseFrames >= 0x3e) {
         current->mPulseFrames = 0;

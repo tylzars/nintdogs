@@ -64,8 +64,8 @@ void func_020af02c(struct ItemObject *a0) {
                     v13[11].z = MUL_FIXED12_ROUNDED(v19, 0x800);
                     func_02027540(v9, &b48);
                     b48.y = 0;
-                    b48.x = b48.x >> 2;
-                    b48.z = b48.z >> 2;
+                    b48.x >>= 2;
+                    b48.z >>= 2;
                     VEC_Add(v12, &b48, &b48);
                     if (VEC_Mag(&b48) > data_0213ebb4) {
                         func_0202706c(v9, 0x21);

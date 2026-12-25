@@ -29,7 +29,7 @@ void func_020cf134(struct OwnerProfile *a0) {
 
     v1 = data_02159e38->mMainData;
     MIi_CpuCopy16(a0, &v1->mUnk_04, 0x5c);
-    v1->mDirtyFlags = v1->mDirtyFlags | 1;
+    v1->mDirtyFlags |= 1;
 }
 
 struct FriendProfile *func_020cf098(struct Unk020cf098 *a0) {
@@ -86,7 +86,7 @@ void func_020cef98(struct OptionSettings *a0) {
 
     v1 = data_02159e38->mMainData;
     MIi_CpuCopy16(a0, &v1->mUnk_60, 0x54);
-    v1->mDirtyFlags = v1->mDirtyFlags | 1;
+    v1->mDirtyFlags |= 1;
 }
 
 s32 func_020cef64(void) {
@@ -116,7 +116,7 @@ void func_020ceef8(s32 a0) {
     if (v2->mUnk_18 > 0x5f5e0ff) {
         v2->mUnk_18 = 0x5f5e0ff;
     }
-    v1->mDirtyFlags = v1->mDirtyFlags | 1;
+    v1->mDirtyFlags |= 1;
 }
 
 void func_020ceeac(s32 a0) {
@@ -125,11 +125,11 @@ void func_020ceeac(s32 a0) {
 
     v1 = data_02159e38->mMainData;
     v2 = &v1->mUnk_60;
-    v2->mUnk_18 = v2->mUnk_18 + a0;
+    v2->mUnk_18 += a0;
     if (v2->mUnk_18 > 0x5f5e0ff) {
         v2->mUnk_18 = 0x5f5e0ff;
     }
-    v1->mDirtyFlags = v1->mDirtyFlags | 1;
+    v1->mDirtyFlags |= 1;
 }
 
 void func_020cedd4(s32 a0) {
@@ -158,7 +158,7 @@ void func_020cedd4(s32 a0) {
     v2->mUnk_2c.mUnk_11 = b0.mDay;
     v2->mUnk_2c.mUnk_12 = b0.mMonth;
     v2->mUnk_2c.mUnk_13 = b0.mYear;
-    v1->mDirtyFlags = v1->mDirtyFlags | 1;
+    v1->mDirtyFlags |= 1;
 }
 
 s32 func_020ced34(void) {
@@ -177,7 +177,7 @@ s32 func_020ced34(void) {
             v3->mUnk_1c = v3->mUnk_20;
             v3->mUnk_20 = 0xffff;
             v1 = 1;
-            v2->mDirtyFlags = v2->mDirtyFlags | 1;
+            v2->mDirtyFlags |= 1;
         }
     }
     return v1;
@@ -210,7 +210,7 @@ void func_020cecb0(s32 a0) {
 
     v1 = data_02159e38->mMainData;
     v1->mUnk_60.mUnk_1e = a0;
-    v1->mDirtyFlags = v1->mDirtyFlags | 1;
+    v1->mDirtyFlags |= 1;
 }
 
 s32 func_020cec94(void) {
@@ -222,7 +222,7 @@ void func_020cec60(void) {
 
     v1 = data_02159e38->mMainData;
     v1->mUnk_60.mUnk_28 = 0;
-    v1->mDirtyFlags = v1->mDirtyFlags | 1;
+    v1->mDirtyFlags |= 1;
 }
 
 s32 func_020cec44(void) {
@@ -257,7 +257,7 @@ s32 func_020ceb98(void) {
     v1 = func_020ceb98_inline(2, v4->mUnk_25);
     if (v1 <= 0) {
         v4->mUnk_25 = 0;
-        v3->mDirtyFlags = v3->mDirtyFlags | 1;
+        v3->mDirtyFlags |= 1;
     }
     return v4->mUnk_25;
 }
@@ -272,7 +272,7 @@ void func_020ceb58(s32 a0) {
         return;
     }
     v2->mUnk_25 = a0;
-    v1->mDirtyFlags = v1->mDirtyFlags | 1;
+    v1->mDirtyFlags |= 1;
 }
 
 s32 func_020ceb30(void) {
@@ -453,5 +453,5 @@ void func_020ce6d0(s32 a0) {
         return;
     }
     v2->mUnk_27 = a0;
-    v1->mDirtyFlags = v1->mDirtyFlags | 1;
+    v1->mDirtyFlags |= 1;
 }

@@ -30,22 +30,22 @@ void func_ov008_0215a754(void) {}
 
 void func_ov008_0215a69c(struct Unk020c9990X *a0) {
     if ((u16) (gKeyState.mDown & 0x40) != 0) {
-        a0->mUnk_80 = a0->mUnk_80 + 0x100;
+        a0->mUnk_80 += 0x100;
         if (a0->mUnk_80 == 0x4000) {
             a0->mUnk_80 = 0x3f00;
         }
     }
     if ((u16) (gKeyState.mDown & 0x80) != 0) {
-        a0->mUnk_80 = a0->mUnk_80 - 0x100;
+        a0->mUnk_80 -= 0x100;
         if (a0->mUnk_80 == 0xc000) {
             a0->mUnk_80 = 0xc100;
         }
     }
     if ((u16) (gKeyState.mDown & 0x20) != 0) {
-        a0->mUnk_82 = a0->mUnk_82 - 0x200;
+        a0->mUnk_82 -= 0x200;
     }
     if ((u16) (gKeyState.mDown & 0x10) != 0) {
-        a0->mUnk_82 = a0->mUnk_82 + 0x200;
+        a0->mUnk_82 += 0x200;
     }
     func_020c9ad4(a0);
 }
@@ -85,7 +85,7 @@ void func_ov008_0215a444(struct Unkov008_0215a444 *a0) {
         a0->mUnk_88 = v1 + 1;
     }
     if ((u16) (gKeyState.mPressed & 0x80) != 0) {
-        a0->mUnk_88 = a0->mUnk_88 - 1;
+        a0->mUnk_88--;
     }
     v2 = a0->mUnk_88;
     if (v1 != v2) {
@@ -106,10 +106,10 @@ void func_ov008_0215a444(struct Unkov008_0215a444 *a0) {
         func_020ca7c8(&a0->mUnk_00, v3);
     }
     if ((u16) (gKeyState.mDown & 0x20) != 0) {
-        a0->mUnk_00.mPos.x = a0->mUnk_00.mPos.x - 0x200;
+        a0->mUnk_00.mPos.x -= 0x200;
     }
     if ((u16) (gKeyState.mDown & 0x10) != 0) {
-        a0->mUnk_00.mPos.x = a0->mUnk_00.mPos.x + 0x200;
+        a0->mUnk_00.mPos.x += 0x200;
     }
     v4 = a0->mUnk_00.mModelMtx.mRows[2].z;
     v5 = a0->mUnk_00.mModelMtx.mRows[2].y;

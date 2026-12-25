@@ -74,14 +74,14 @@ void AdvanceSlide(struct CellSlide *slide, s32 x, s32 y) {
         default:
             return;
         case SLIDE_STATE_ENTERING:
-            slide->mFrameIndex = slide->mFrameIndex + 1;
+            slide->mFrameIndex++;
             if (slide->mFrameIndex > slide->mFrameCount) {
                 slide->mState = SLIDE_STATE_IN;
                 slide->mFrameIndex = slide->mFrameCount;
             }
             return;
         case SLIDE_STATE_LEAVING:
-            slide->mFrameIndex = slide->mFrameIndex - 1;
+            slide->mFrameIndex--;
             if (slide->mFrameIndex == 0) {
                 slide->mState = SLIDE_STATE_OUT;
                 slide->mFrameIndex = 0;
@@ -172,7 +172,7 @@ BOOL UpdateButton(struct TouchButton *button) {
     if (state != BUTTON_STATE_HIDDEN) {
         switch (state) {
             case BUTTON_STATE_PRESSED:
-                button->mTimer = button->mTimer - 1;
+                button->mTimer--;
                 if (button->mTimer < 0) {
                     button->mState = BUTTON_STATE_RELEASED;
                     button->mTimer = button->mReleaseFrameCount;
@@ -192,7 +192,7 @@ BOOL UpdateButton(struct TouchButton *button) {
                 }
                 break;
             case BUTTON_STATE_RELEASED:
-                button->mTimer = button->mTimer - 1;
+                button->mTimer--;
                 if (button->mTimer < 0) {
                     button->mState = BUTTON_STATE_DONE;
                     onDone = button->mDoneCallback;

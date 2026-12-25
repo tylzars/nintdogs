@@ -115,7 +115,7 @@ s32 func_020bad7c(struct Unk02155638 *a0) {
             a0->mUnk_04 = v6 + 1;
         } else {
             a0->mUnk_04 = 0;
-            a0->mUnk_08 = a0->mUnk_08 + 1;
+            a0->mUnk_08++;
         }
         return 1;
     }
@@ -130,7 +130,7 @@ s32 func_020bad18(struct Unk02155638 *a0) {
     s32 v3;
 
     v1 = a0->mUnk_00;
-    a0->mUnk_04 = a0->mUnk_04 - 1;
+    a0->mUnk_04--;
     v2 = v1->mUnk_20;
     if (a0->mUnk_04 < 0) {
         v3 = a0->mUnk_08;

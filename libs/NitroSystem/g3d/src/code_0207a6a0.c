@@ -22,7 +22,7 @@ void SetTexParamaters_(const NNSG3dResTex *pTex, const u32 *pTexName, NNSG3dMatA
         keyOffset = pTex->mTex4x4Info.mVramKey & VRAM_HANDLE_OFFSET_MASK;
     }
     pResult->mPrmTexImage = imageParam & TEX_PARAM_KEEP_MASK;
-    pResult->mPrmTexImage = pResult->mPrmTexImage | (texEntry->mTexImageParam + keyOffset);
+    pResult->mPrmTexImage |= (texEntry->mTexImageParam + keyOffset);
     pResult->mOrigWidth = texEntry->mExtraParam & TEX_SIZE_FIELD_MASK;
     pResult->mOrigHeight = (texEntry->mExtraParam & TEX_SIZE_HEIGHT_MASK) >> 11;
     width = texEntry->mExtraParam & TEX_SIZE_FIELD_MASK;

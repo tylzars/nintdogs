@@ -1193,11 +1193,11 @@ void func_ov006_0215d188(struct DogObject *a0) {
             v1 = 2;
             v18 = 0x1e;
             if (func_ov006_021609f4((s16) v17, 0) != 0) {
-                a0->mStep = a0->mStep - 1;
+                a0->mStep--;
                 a0->mUnk_470 = 1;
             }
             if (func_ov006_021609f4((s16) v2->mUnk_2c, 1) != 0) {
-                a0->mStep = a0->mStep - 1;
+                a0->mStep--;
                 a0->mUnk_470 = 1;
             }
         } else {
@@ -1207,7 +1207,7 @@ void func_ov006_0215d188(struct DogObject *a0) {
             v1 = 1;
             v18 = 0x28;
             if (func_ov006_02160264((s16) v19) != 0) {
-                a0->mStep = a0->mStep - 1;
+                a0->mStep--;
                 a0->mUnk_470 = 1;
             }
         }
@@ -1225,10 +1225,10 @@ void func_ov006_0215d188(struct DogObject *a0) {
                 v40 = MUL_FIXED12_ROUNDED(v15, a0->mPosChange.x) + MUL_FIXED12_ROUNDED(v16, a0->mPosChange.z);
                 v40 = v40 > 0 ? 1 : 0;
                 if (data_02159e74->mUnk_00 == 0 || (v11 == 0 && v40 != 0) || (v11 == 1 && v40 == 0)) {
-                    a0->mStep = a0->mStep + 1;
+                    a0->mStep++;
                 }
                 func_02027dd8(a0, 0, v18);
-                a0->mUnk_468 = a0->mUnk_468 + 1;
+                a0->mUnk_468++;
             }
         }
     }
@@ -1251,7 +1251,7 @@ void func_ov006_0215d188(struct DogObject *a0) {
                     v46 = &gDogManager;
                     (*v46)->mUnk_2e = 1;
                     v47 = *v46;
-                    v47->mUnk_2c = v47->mUnk_2c + 1;
+                    v47->mUnk_2c++;
                     if (v47->mUnk_2c >= 5) {
                         SetAgPointBg(3);
                     } else {
@@ -1282,7 +1282,7 @@ void func_ov006_0215d188(struct DogObject *a0) {
         return;
     }
     func_ov006_0215e870(a0, v2, 0, 0);
-    a0->mCollisionMask = a0->mCollisionMask | 4;
+    a0->mCollisionMask |= 4;
     func_ov006_0215f3e4(a0);
 }
 
@@ -1601,7 +1601,7 @@ void func_ov006_0215c720(struct DogObject *a0) {
                 if (v4 != 0) {
                     gDogManager->mUnk_2e = 3;
                     v33 = gDogManager;
-                    v33->mUnk_2c = v33->mUnk_2c + 1;
+                    v33->mUnk_2c++;
                     if (v33->mUnk_2c >= 5) {
                         SetAgPointBg(3);
                     } else {

@@ -220,7 +220,7 @@ void func_ov003_02188bb0(struct DogObject *a0, s32 a1, s32 a2, Vec3 *a3, s32 a4,
     v3 = func_02028120(a0);
     v4 = MUL_FIXED12_ROUNDED(v3, v2);
     if (func_020dc448(data_0214da80, a3, MUL_FIXED12_ROUNDED(v4, a4)) == 0) {
-        a0->mCounters.mUnk_1c = a0->mCounters.mUnk_1c + 1;
+        a0->mCounters.mUnk_1c++;
     } else {
         a0->mCounters.mUnk_1c = 0;
     }
@@ -234,7 +234,7 @@ void func_ov003_02188bb0(struct DogObject *a0, s32 a1, s32 a2, Vec3 *a3, s32 a4,
         v7 = -v7;
     }
     if (v7 + v6 > 2) {
-        a0->mCounters.mUnk_1e = a0->mCounters.mUnk_1e + 1;
+        a0->mCounters.mUnk_1e++;
     } else {
         v8 = a0->mCounters.mUnk_1e;
         if (v8 != 0) {
@@ -247,7 +247,7 @@ void func_ov003_02188bb0(struct DogObject *a0, s32 a1, s32 a2, Vec3 *a3, s32 a4,
     } else {
         a0->mUnk_b9 = 0;
     }
-    a0->mUnk_488 = a0->mUnk_488 + 1;
+    a0->mUnk_488++;
     v9 = a0->mCounters.mUnk_1e;
     if (a1 == 1) {
         v1 = 3;

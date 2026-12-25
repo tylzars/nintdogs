@@ -63,11 +63,11 @@ void func_020a78ac(struct ItemObject *a0, struct ItemObject *a1) {
     }
     func_020ca7a0(&a0->mShadow->mModelObject, func_020c91d0(1));
     v1 = a0->mShadow;
-    v1->mModelObject.mModelFlags = v1->mModelObject.mModelFlags | 1;
+    v1->mModelObject.mModelFlags |= 1;
     v2 = a0->mShadow;
-    v2->mModelObject.mNode.mListFlags = v2->mModelObject.mNode.mListFlags | 1;
+    v2->mModelObject.mNode.mListFlags |= 1;
     v3 = a0->mShadow;
-    v3->mModelObject.mModelFlags = v3->mModelObject.mModelFlags | 8;
+    v3->mModelObject.mModelFlags |= 8;
     v3->mModelObject.mMatId = 0;
     v3->mModelObject.mShpId = 0;
 }
@@ -150,13 +150,13 @@ void func_020a74b8(struct ItemObject *a0) {
         v2 = a0->mShadow;
         if (v2) {
             if (a0->mStatus.mState == 0) {
-                v2->mModelObject.mModelFlags = v2->mModelObject.mModelFlags | 1;
+                v2->mModelObject.mModelFlags |= 1;
                 v3 = a0->mShadow;
-                v3->mModelObject.mNode.mListFlags = v3->mModelObject.mNode.mListFlags | 1;
+                v3->mModelObject.mNode.mListFlags |= 1;
             } else {
-                v2->mModelObject.mModelFlags = v2->mModelObject.mModelFlags & ~1;
+                v2->mModelObject.mModelFlags &= ~1;
                 v4 = a0->mShadow;
-                v4->mModelObject.mNode.mListFlags = v4->mModelObject.mNode.mListFlags & ~1;
+                v4->mModelObject.mNode.mListFlags &= ~1;
                 v6 = a0->mStatus.mShadowScale;
                 v7 = &a0->mShadow->mModelObject.mScale;
                 v7->x = v6;
@@ -183,7 +183,7 @@ void func_020a74b8(struct ItemObject *a0) {
     }
     v11 = a0->mStatus.mState;
     if (v11 != 0 && v11 != 2 && v11 != 3) {
-        a0->mStatus.mPlacedFrames = a0->mStatus.mPlacedFrames + 1;
+        a0->mStatus.mPlacedFrames++;
         v12 = a0->mStatus.mActiveFrames;
         if (v12 < 0xffff) {
             a0->mStatus.mActiveFrames = v12 + 1;
@@ -191,7 +191,7 @@ void func_020a74b8(struct ItemObject *a0) {
     }
     v13 = a0->mStatus.mState;
     if (v13 == 1 || v13 == 4) {
-        a0->mStatus.mFreeFrames = a0->mStatus.mFreeFrames + 1;
+        a0->mStatus.mFreeFrames++;
         if (a0->mStatus.mFreeFrames > 0xea60) {
             a0->mStatus.mFreeFrames = 0xea60;
         }
@@ -260,12 +260,12 @@ void func_020a7490(struct ItemObject *a0) {
 }
 
 void func_020a7470(struct ItemObject *a0) {
-    a0->mModelObject.mModelFlags = a0->mModelObject.mModelFlags & ~1;
-    a0->mModelObject.mNode.mListFlags = a0->mModelObject.mNode.mListFlags & ~1;
+    a0->mModelObject.mModelFlags &= ~1;
+    a0->mModelObject.mNode.mListFlags &= ~1;
 }
 
 void func_020a7460(struct ItemObject *a0) {
-    a0->mModelObject.mModelFlags = a0->mModelObject.mModelFlags | 1;
+    a0->mModelObject.mModelFlags |= 1;
 }
 
 s32 func_020a742c(struct ItemObject *a0, s32 a1, s32 a2, s32 a3) {
@@ -312,13 +312,13 @@ void func_020a72f0(struct Unk020a72f0 *a0) {
         v1(a0);
     }
     a0->mUnk_94 = -1;
-    a0->mUnk_20 = a0->mUnk_20 | 1;
-    a0->mUnk_01 = a0->mUnk_01 | 1;
+    a0->mUnk_20 |= 1;
+    a0->mUnk_01 |= 1;
     v2 = a0->mUnk_18c;
     if (v2) {
-        v2->mModelObject.mModelFlags = v2->mModelObject.mModelFlags | 1;
+        v2->mModelObject.mModelFlags |= 1;
         v3 = a0->mUnk_18c;
-        v3->mModelObject.mNode.mListFlags = v3->mModelObject.mNode.mListFlags | 1;
+        v3->mModelObject.mNode.mListFlags |= 1;
     }
     a0->mUnk_90 = 0;
     a0->mUnk_8a = 0;

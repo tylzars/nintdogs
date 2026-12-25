@@ -368,7 +368,7 @@ void func_020ffcb4(struct Unk020ffcb4 *a0) {
             SetKeepTouchEnabled(0);
             return;
         case 1:
-            a0->mUnk_08 = a0->mUnk_08 + 1;
+            a0->mUnk_08++;
             if (a0->mUnk_08 <= 0xa) {
                 return;
             }
@@ -393,7 +393,7 @@ void func_020ffcb4(struct Unk020ffcb4 *a0) {
             a0->mUnk_28 = 2;
             return;
         case 2:
-            a0->mUnk_08 = a0->mUnk_08 + 1;
+            a0->mUnk_08++;
             if (a0->mUnk_08 <= 0xa) {
                 return;
             }
@@ -428,7 +428,7 @@ void func_020ffcb4(struct Unk020ffcb4 *a0) {
             RequestItemGroupScene();
             return;
         case 4:
-            a0->mUnk_1c = a0->mUnk_1c + 0x20;
+            a0->mUnk_1c += 0x20;
             func_02102df4(2, 0x18, (s16) a0->mUnk_1c, 0);
             func_02102df4(2, 0x52, (s16) a0->mUnk_1c, 0);
             func_02102df4(2, 0x53, (s16) a0->mUnk_1c, 0);
@@ -447,7 +447,7 @@ void func_020ffcb4(struct Unk020ffcb4 *a0) {
             a0->mUnk_28 = 6;
             return;
         case 6:
-            a0->mUnk_1c = a0->mUnk_1c - 0x20;
+            a0->mUnk_1c -= 0x20;
             func_02102df4(2, 0x18, (s16) a0->mUnk_1c, 0);
             func_02102df4(2, 0x52, (s16) a0->mUnk_1c, 0);
             func_02102df4(2, 0x53, (s16) a0->mUnk_1c, 0);
@@ -518,7 +518,7 @@ void func_020ffb1c(struct Unk020ffcb4 *a0) {
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x2000;
             break;
         case 7:
-            reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
+            reg_GXS_DB_DISPCNT &= ~0xe000;
             break;
         case 0:
         case 1:

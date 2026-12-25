@@ -121,8 +121,8 @@ void func_020b182c(struct ItemObject *a0, Vec3 *a1, s32 a2) {
         }
     }
     if (a0->mStatus.mContactTimer == 0) {
-        a0->mMotion.mVelocity.x = a0->mMotion.mVelocity.x + (a1->x << a2);
-        a0->mMotion.mVelocity.z = a0->mMotion.mVelocity.z + (a1->z << a2);
+        a0->mMotion.mVelocity.x += (a1->x << a2);
+        a0->mMotion.mVelocity.z += (a1->z << a2);
     }
     if (a0->mMotion.mVelocity.x > 0x99a) {
         a0->mMotion.mVelocity.x = 0x99a;

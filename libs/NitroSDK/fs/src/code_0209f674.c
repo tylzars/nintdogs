@@ -151,7 +151,7 @@ void UpdateRecycleGroupSceneMain(struct RecycleGroupScene *scene) {
             SetKeepTouchEnabled(0);
             return;
         case 1:
-            scene->mStateFrames = scene->mStateFrames + 1;
+            scene->mStateFrames++;
             if (scene->mStateFrames <= 0xa) {
                 return;
             }

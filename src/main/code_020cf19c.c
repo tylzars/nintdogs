@@ -127,7 +127,7 @@ void func_020cfb98(struct Unk020cf098 *a0, struct RTCDate *a1, struct RTCTime *a
             a0->mUnk_6e = 1;
             a0->mUnk_6f = v2 + 3;
         } else {
-            a0->mUnk_6e = a0->mUnk_6e + 1;
+            a0->mUnk_6e++;
             if (a0->mUnk_6e >= a0->mUnk_6f) {
                 a0->mUnk_6e = a0->mUnk_6f;
             }
@@ -338,7 +338,7 @@ s32 func_020cf600(void) {
         v3 = v4;
         v8 = data_02159e38->mMainData;
         v8->mUnk_60.mUnk_1e = v4;
-        v8->mDirtyFlags = v8->mDirtyFlags | 1;
+        v8->mDirtyFlags |= 1;
     }
     return v3;
 }

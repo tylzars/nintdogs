@@ -96,22 +96,22 @@ void func_020b9d20(struct Unk02155638 *a0, struct Unk021555f4 *a1) {
         }
     } else {
         if ((u16) (v7 & 0x20) != 0) {
-            v2->mUnk_18.mUnk_02 = v2->mUnk_18.mUnk_02 - v5;
+            v2->mUnk_18.mUnk_02 -= v5;
         }
         if ((u16) (gKeyState.mDown & 0x10) != 0) {
-            v2->mUnk_18.mUnk_02 = v2->mUnk_18.mUnk_02 + v5;
+            v2->mUnk_18.mUnk_02 += v5;
         }
         if ((u16) (gKeyState.mDown & 0x80) != 0) {
-            v2->mUnk_18.mUnk_00 = v2->mUnk_18.mUnk_00 - v5;
+            v2->mUnk_18.mUnk_00 -= v5;
         }
         if ((u16) (gKeyState.mDown & 0x40) != 0) {
-            v2->mUnk_18.mUnk_00 = v2->mUnk_18.mUnk_00 + v5;
+            v2->mUnk_18.mUnk_00 += v5;
         }
         if ((u16) (gKeyState.mDown & 0x400) != 0) {
-            v2->mUnk_18.mUnk_04 = v2->mUnk_18.mUnk_04 - v6;
+            v2->mUnk_18.mUnk_04 -= v6;
         }
         if ((u16) (gKeyState.mDown & 0x800) != 0) {
-            v2->mUnk_18.mUnk_04 = v2->mUnk_18.mUnk_04 + v6;
+            v2->mUnk_18.mUnk_04 += v6;
         }
         if (v2->mUnk_18.mUnk_04 <= 0x1000) {
             v2->mUnk_18.mUnk_04 = 0x1000;

@@ -221,7 +221,7 @@ void UpdateTitleSceneMain(struct TitleScene *scene) {
         case TITLE_STATE_DONE:
             break;
     }
-    scene->mStateFrames = scene->mStateFrames + 1;
+    scene->mStateFrames++;
 }
 
 void NopTitleSceneDraw(void) {}
@@ -244,7 +244,7 @@ void SetupTitleSceneFadeOut(struct TitleScene *scene) {
 }
 
 void UpdateTitleSceneFadeOut(struct TitleScene *scene) {
-    scene->mStateFrames = scene->mStateFrames + 1;
+    scene->mStateFrames++;
     if (scene->mStateFrames > 0) {
         gConsole->mLeaveDone = 1;
     }

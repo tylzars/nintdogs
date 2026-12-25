@@ -133,7 +133,7 @@ void func_ov006_02163980(struct DogObject *a0) {
         v4 = a0->mMoveTargetPos.z;
         a0->mMoveTargetPos.z = v4 + (v4 - a0->mPos.z) * 0xa;
     }
-    a0->mCollisionMask = a0->mCollisionMask & ~4;
+    a0->mCollisionMask &= ~4;
 }
 
 void func_ov006_021638d8(struct DogObject *a0) {
@@ -153,7 +153,7 @@ void func_ov006_021638d8(struct DogObject *a0) {
         v4 = a0->mMoveTargetPos.z;
         a0->mMoveTargetPos.z = v4 + (v4 - a0->mPos.z) * 0xa;
     }
-    a0->mCollisionMask = a0->mCollisionMask & ~4;
+    a0->mCollisionMask &= ~4;
 }
 
 void func_ov006_02163830(struct DogObject *a0) {
@@ -173,5 +173,5 @@ void func_ov006_02163830(struct DogObject *a0) {
         v4 = a0->mMoveTargetPos.z;
         a0->mMoveTargetPos.z = v4 + (v4 - a0->mPos.z) * 0xa;
     }
-    a0->mCollisionMask = a0->mCollisionMask & ~4;
+    a0->mCollisionMask &= ~4;
 }

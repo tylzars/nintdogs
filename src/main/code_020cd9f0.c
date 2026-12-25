@@ -40,7 +40,7 @@ void func_020ce118(void *a0) {
 
     v1 = data_02159e38->mMainData;
     MIi_CpuCopy16(a0, v1->mWalkData, 0x44);
-    v1->mDirtyFlags = v1->mDirtyFlags | 1;
+    v1->mDirtyFlags |= 1;
 }
 
 void func_020ce0e8(struct Unk02154228 *a0) {
@@ -52,7 +52,7 @@ void func_020ce0a8(struct Unk02154228 *a0) {
 
     v1 = data_02159e38->mUnk_14dc;
     MIi_CpuCopy16(a0, &v1->mUnk_04, 0x4e38);
-    v1->mDirtyFlags = v1->mDirtyFlags | 1;
+    v1->mDirtyFlags |= 1;
 }
 
 struct Unk020cf098 *func_020ce084(s32 a0) {
@@ -67,7 +67,7 @@ void func_020ce03c(struct Unk020cf098 *a0, s32 a1) {
 
     v1 = data_02159e38->mUnk_14e4[(s16) a1].mBuffers[0];
     MIi_CpuCopy16(a0, &v1->mUnk_04, 0x85c);
-    v1->mUnk_8fe = v1->mUnk_8fe | 1;
+    v1->mUnk_8fe |= 1;
 }
 
 void func_020cdfd4(s32 a0) {
@@ -78,7 +78,7 @@ void func_020cdfd4(s32 a0) {
     b0 = 0;
     MIi_CpuClear16(b0, &v1->mUnk_04, 0x85c);
     v1->mUnk_04.mUnk_00 = 0xffff;
-    v1->mUnk_8fe = v1->mUnk_8fe | 1;
+    v1->mUnk_8fe |= 1;
 }
 
 s32 func_020cdf80(void) {

@@ -472,7 +472,7 @@ void UpdateShopSceneMain(struct ShopScene *scene) {
             scene->mState = 2;
             return;
         case 2:
-            scene->mStateFrames = scene->mStateFrames + 1;
+            scene->mStateFrames++;
             if (scene->mStateFrames <= 0xa) {
                 return;
             }
@@ -845,7 +845,7 @@ void InitShopDetailQuantity(struct ShopDetailScene *scene, Unk02085d14 *nceData,
                         currentDog = dogNumber;
                         dogNumber++;
                         if (entry->mUnk_00 == func_0209a238(currentDog)->mUnk_06) {
-                            scene->mOwnedCount = scene->mOwnedCount - 1;
+                            scene->mOwnedCount--;
                         }
                     } while (dogNumber < func_020d04f8());
                 }

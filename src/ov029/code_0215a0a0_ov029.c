@@ -103,7 +103,7 @@ void InitCompeKind5Screen(void) {
     func_020d44f4();
     RequestLiveTestScene();
     func_020058f0();
-    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT &= ~0x8000;
 }
 
 void UpdateCompeKind5Screen(void) {

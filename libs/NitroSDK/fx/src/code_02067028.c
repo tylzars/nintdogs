@@ -74,15 +74,15 @@ void MTX_MultVec43(Vec3 *vec, const MtxFx43 *mtx, Vec3 *dst) {
     v5 = mtx->mRows[0].x;
     v6 = mtx->mRows[2].x;
     dst->x = (s32) ((((s64) v2 * v5 + (s64) v1 * v3) + (s64) v4 * v6) >> 12);
-    dst->x = dst->x + mtx->mRows[3].x;
+    dst->x += mtx->mRows[3].x;
     v7 = mtx->mRows[1].y;
     v8 = mtx->mRows[0].y;
     v9 = mtx->mRows[2].y;
     dst->y = (s32) ((((s64) v2 * v8 + (s64) v1 * v7) + (s64) v4 * v9) >> 12);
-    dst->y = dst->y + mtx->mRows[3].y;
+    dst->y += mtx->mRows[3].y;
     v10 = mtx->mRows[1].z;
     v11 = mtx->mRows[0].z;
     v12 = mtx->mRows[2].z;
     dst->z = (s32) ((((s64) v2 * v11 + (s64) v1 * v10) + (s64) v4 * v12) >> 12);
-    dst->z = dst->z + mtx->mRows[3].z;
+    dst->z += mtx->mRows[3].z;
 }

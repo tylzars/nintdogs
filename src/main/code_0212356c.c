@@ -298,10 +298,10 @@ void BestRecordsSceneBeforeTransfer(struct BestRecordsScene *scene) {
     }
     bgState = scene->mState;
     if (bgState >= BEST_RECORDS_STATE_OPEN_BG && bgState <= BEST_RECORDS_STATE_CLOSE_BG) {
-        reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT | 0x200;
+        reg_GXS_DB_DISPCNT |= 0x200;
         return;
     }
-    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x200;
+    reg_GXS_DB_DISPCNT &= ~0x200;
 }
 
 void NopBestRecordsSceneAfterTransfer(void) {}

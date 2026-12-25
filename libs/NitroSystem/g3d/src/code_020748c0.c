@@ -39,13 +39,13 @@ void func_02074910(void) {
 
 NNSG3dGlb *NNS_G3dGlbSetBaseTrans(const Vec3 *a0) {
     NNS_G3dGlb.mPrmBaseTrans = *a0;
-    NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0xa4;
+    NNS_G3dGlb.mFlag &= ~0xa4;
     return &NNS_G3dGlb;
 }
 
 NNSG3dGlb *NNS_G3dGlbSetBaseScale(const Vec3 *a0) {
     NNS_G3dGlb.mPrmBaseScale = *a0;
-    NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0xa4;
+    NNS_G3dGlb.mFlag &= ~0xa4;
     return &NNS_G3dGlb;
 }
 

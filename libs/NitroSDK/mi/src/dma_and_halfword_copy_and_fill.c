@@ -104,10 +104,10 @@ void MIi_CheckDma0SourceAddress(u32 dmaNo, const void *src, u32 size, u32 dir) {
     srcTop = end & 0xff000000;
     if (dir != 0) {
         if (dir == 0x800000) {
-            end = end - size;
+            end -= size;
         }
     } else {
-        end = end + size;
+        end += size;
     }
     if (srcTop == 0x4000000 || srcTop >= 0x8000000 || (end & 0xff000000) == 0x4000000 ||
         (end & 0xff000000) >= 0x8000000) {

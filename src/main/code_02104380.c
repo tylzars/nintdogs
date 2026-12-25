@@ -212,7 +212,7 @@ void func_02104410(struct Unk02104720Z *a0) {
 }
 
 void func_021043d8(struct Unk02104720Z *a0) {
-    a0->mUnk_00 = a0->mUnk_00 + 1;
+    a0->mUnk_00++;
     if (func_020039c8() == 0) {
         return;
     }
@@ -225,7 +225,7 @@ void func_021043c0(struct Unk02104720Z *a0) {
 }
 
 void func_02104380(struct Unk02104720Z *a0) {
-    a0->mUnk_00 = a0->mUnk_00 + 1;
+    a0->mUnk_00++;
     if (func_02003a34()) {
         gConsole->mLeaveDone = 1;
     }

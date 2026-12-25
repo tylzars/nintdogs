@@ -281,7 +281,7 @@ void func_ov006_02161c90(struct Unkov006_02160774_109 *a0) {
         b40.x = v3->mRows[2].x;
         b40.y = v14;
         b40.z = v13;
-        v5->x = v5->x - (s32) ((v12 + 0x800) >> 12);
+        v5->x -= (s32) ((v12 + 0x800) >> 12);
         v15 = b28.z;
         v16 = v5->z;
         v17 = v15 >> 0x1f;
@@ -348,7 +348,7 @@ void func_ov006_02161c64(struct Unkov006_02160774_109 *a0) {
     struct Unkov006_02161f1cX *v1;
 
     v1 = a0->mUnk_2c;
-    v1->mUnk_00 = v1->mUnk_00 + 1;
+    v1->mUnk_00++;
     func_ov006_02161f1c(a0);
     func_ov006_02161c90(a0);
 }

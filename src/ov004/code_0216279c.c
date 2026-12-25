@@ -47,10 +47,10 @@ void func_ov004_021627cc(struct DogObject *a0) {
     Vec3 b0;
 
     a0->mUnk_484 = 0;
-    a0->mPos.x = a0->mPos.x - a0->mUnk_484;
-    a0->mUnk_3f0[0].x = a0->mUnk_3f0[0].x - a0->mUnk_484;
-    a0->mUnk_3f0[1].x = a0->mUnk_3f0[1].x - a0->mUnk_484;
-    a0->mUnk_488 = a0->mUnk_488 + 1;
+    a0->mPos.x -= a0->mUnk_484;
+    a0->mUnk_3f0[0].x -= a0->mUnk_484;
+    a0->mUnk_3f0[1].x -= a0->mUnk_484;
+    a0->mUnk_488++;
     if (IsRoadLoaded() != 0) {
         SetRoadScrollSpeed(a0->mUnk_484);
     }

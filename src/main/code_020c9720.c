@@ -67,7 +67,7 @@ void func_020ca2ec(void) {
             v4 = v2->mUnk_04;
             if ((v4 & 1) == 0 && (v4 & 2) == 0) {
                 NNS_G3dResDefaultSetup(v3);
-                v2->mUnk_04 = v2->mUnk_04 | 2;
+                v2->mUnk_04 |= 2;
             }
         }
         v2 = NNS_FndGetNextListObject(v1, v2);

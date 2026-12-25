@@ -190,7 +190,7 @@ void InitConsoleTestScreen(void) {
     switch (shownKind) {
         case 3:
         case 4:
-            reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
+            reg_GX_POWCNT &= ~0x8000;
             return;
         case 0:
         case 1:
@@ -198,7 +198,7 @@ void InitConsoleTestScreen(void) {
         case 5:
         case 6:
         default:
-            reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
+            reg_GX_POWCNT |= 0x8000;
             return;
     }
 }
