@@ -109,7 +109,7 @@ void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
-            item = func_020ff59c(params->mItemKind, params->mItemId);
+            item = FindItem(params->mItemKind, params->mItemId);
             price = func_0209b034(item, params->mShopKind);
             itemId = params->mItemId;
             itemKey.mUnk_00 = params->mItemKind;

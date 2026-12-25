@@ -45,62 +45,64 @@
 #include "main/code_02108e70.h"
 #include "main/code_02109614.h"
 
-struct PanelHandlers data_02145068 = {func_020fb6e4, func_020fb6e0, func_020fb6dc, func_020fb66c,
-                                      func_020fb668, func_020fb650, func_020fb64c, func_020fb634};
+struct PanelHandlers gDcPointPanelHandlers = {
+    InitDcPointPanel,         NopAdvanceDcPointPanel,  NopSetupDcPointPanelMain,  AdvanceDcPointPanelMain,
+    NopSetupDcPointPanelOpen, AdvanceDcPointPanelOpen, NopSetupDcPointPanelClose, AdvanceDcPointPanelClose};
 
-void func_020fb770(struct Unk020fb66c *a0) {
-    struct Unk020fb770 *v1;
-    s32 v2;
-    s32 v4;
-    s32 v6;
-    s32 v8;
-    s32 v11;
-    s32 v13;
-    s32 v14;
-    s32 v16;
-    s32 v17;
+// Refreshes the distance, seconds and total points and times the point notice
+void UpdateDcPointDisplay(struct DcPointPanel *dcPoint) {
+    struct PointNotice *notice;
+    s32 index1;
+    s32 index2;
+    s32 index3;
+    s32 index4;
+    s32 index5;
+    s32 kind;
+    s32 index6;
+    s32 noticeKind;
+    s32 timer;
 
-    v1 = &a0->mUnk_144;
-    for (v2 = 0; v2 < 0xa; v2++) {
-        func_02102c14(0, (u16) v2, 0);
+    notice = &dcPoint->mNotice;
+    for (index1 = 0; index1 < 0xa; index1++) {
+        func_02102c14(0, (u16) index1, 0);
     }
-    for (v4 = 0; v4 < 0xa; v4++) {
-        func_02102c14(0, (u16) (v4 + 0xa), 0);
+    for (index2 = 0; index2 < 0xa; index2++) {
+        func_02102c14(0, (u16) (index2 + 0xa), 0);
     }
-    for (v6 = 0; v6 < 3; v6++) {
-        func_02102c14(0, (u16) (v6 + 0x1b), 1);
+    for (index3 = 0; index3 < 3; index3++) {
+        func_02102c14(0, (u16) (index3 + 0x1b), 1);
     }
-    for (v8 = 0; v8 < 3; v8++) {
-        func_02102c14(0, (u16) (v8 + 0x20), 1);
-        func_02102c14(0, (u16) (v8 + 0x14), 0);
+    for (index4 = 0; index4 < 3; index4++) {
+        func_02102c14(0, (u16) (index4 + 0x20), 1);
+        func_02102c14(0, (u16) (index4 + 0x14), 0);
     }
-    for (v11 = 0; v11 < 3; v11++) {
-        func_02102c14(0, (u16) (v11 + 0x23), 1);
+    for (index5 = 0; index5 < 3; index5++) {
+        func_02102c14(0, (u16) (index5 + 0x23), 1);
     }
-    if (a0->mUnk_a4 == 0xa) {
+    if (dcPoint->mDistance == 0xa) {
         func_02102c14(0, 0x1e, 1);
         func_02102c14(0, 0x1f, 0);
     } else {
         func_02102c14(0, 0x1e, 0);
         func_02102c14(0, 0x1f, 1);
     }
-    if (a0->mUnk_a8 != 1) {
+    if (dcPoint->mTotalPoints != 1) {
         func_02102c14(0, 0x26, 0);
         func_02102c14(0, 0x27, 1);
     } else {
         func_02102c14(0, 0x26, 1);
         func_02102c14(0, 0x27, 0);
     }
-    func_020ecc78(&a0->mUnk_04, v1->mUnk_04);
-    v13 = v1->mUnk_00;
-    if (v13 == 3 || v13 == 0) {
-        for (v14 = 0; v14 < 2; v14++) {
-            func_02102c14(0, (u16) (v14 + 0x17), 0);
+    func_020ecc78(&dcPoint->mNoticeNumber, notice->mPoints);
+    kind = notice->mKind;
+    if (kind == 3 || kind == 0) {
+        for (index6 = 0; index6 < 2; index6++) {
+            func_02102c14(0, (u16) (index6 + 0x17), 0);
         }
         func_02102c14(0, 0x1a, 0);
         func_02102c14(0, 0x19, 0);
     } else {
-        if (v1->mUnk_04 != 1) {
+        if (notice->mPoints != 1) {
             func_02102c14(0, 0x19, 1);
             func_02102c14(0, 0x1a, 0);
         } else {
@@ -108,8 +110,8 @@ void func_020fb770(struct Unk020fb66c *a0) {
             func_02102c14(0, 0x1a, 1);
         }
     }
-    v16 = v1->mUnk_00;
-    switch (v16) {
+    noticeKind = notice->mKind;
+    switch (noticeKind) {
         case 1:
             func_02102c14(0, 0x16, 1);
             break;
@@ -120,55 +122,55 @@ void func_020fb770(struct Unk020fb66c *a0) {
             func_02102c14(0, 0x14, 1);
             break;
     }
-    v17 = v1->mUnk_08;
-    if (v17 > 0 && (v1->mUnk_08 = v17 - 1) == 0) {
-        v1->mUnk_00 = 0;
+    timer = notice->mTimer;
+    if (timer > 0 && (notice->mTimer = timer - 1) == 0) {
+        notice->mKind = 0;
     }
-    if (a0->mUnk_a4 >= 0x64) {
-        a0->mUnk_2c.mDigitCount = 3;
+    if (dcPoint->mDistance >= 0x64) {
+        dcPoint->mDistanceNumber.mDigitCount = 3;
     } else {
-        a0->mUnk_2c.mDigitCount = 2;
+        dcPoint->mDistanceNumber.mDigitCount = 2;
         func_02102c14(0, 0x1d, 0);
     }
-    func_020ecc78(&a0->mUnk_2c, a0->mUnk_a4);
-    func_020ecc78(&a0->mUnk_54, a0->mUnk_a6);
-    func_020ecc78(&a0->mUnk_7c, a0->mUnk_a8);
+    func_020ecc78(&dcPoint->mDistanceNumber, dcPoint->mDistance);
+    func_020ecc78(&dcPoint->mSecondsNumber, dcPoint->mSeconds);
+    func_020ecc78(&dcPoint->mTotalNumber, dcPoint->mTotalPoints);
 }
 
-void func_020fb6e4(struct Unk020fb66c *a0) {
-    s32 v1;
+void InitDcPointPanel(struct DcPointPanel *dcPoint) {
+    s32 roundedFrames;
 
-    a0->mUnk_00 = 0;
-    a0->mUnk_a4 = func_020dc900() >> 0xc;
-    v1 = data_02159e74->mUnk_04->mUnk_02 + 0x3b;
-    a0->mUnk_a6 = v1 / 0x3c;
-    a0->mUnk_a8 = data_02159e94->mUnk_56;
-    func_020fbab8(0, a0);
-    func_020fb770(a0);
+    dcPoint->mUnk_00 = 0;
+    dcPoint->mDistance = func_020dc900() >> 0xc;
+    roundedFrames = data_02159e74->mUnk_04->mUnk_02 + 0x3b;
+    dcPoint->mSeconds = roundedFrames / 0x3c;
+    dcPoint->mTotalPoints = data_02159e94->mUnk_56;
+    LoadDcPointDisplay(0, dcPoint);
+    UpdateDcPointDisplay(dcPoint);
 }
 
-void func_020fb6e0(void) {}
+void NopAdvanceDcPointPanel(void) {}
 
-void func_020fb6dc(void) {}
+void NopSetupDcPointPanelMain(void) {}
 
-void func_020fb66c(struct Unk020fb66c *a0) {
-    s32 v1;
+void AdvanceDcPointPanelMain(struct DcPointPanel *dcPoint) {
+    s32 roundedFrames;
 
-    a0->mUnk_a4 = func_020dc900() >> 0xc;
-    v1 = data_02159e74->mUnk_04->mUnk_02 + 0x3b;
-    a0->mUnk_a6 = v1 / 0x3c;
-    a0->mUnk_a8 = data_02159e94->mUnk_56;
-    func_020fb770(a0);
+    dcPoint->mDistance = func_020dc900() >> 0xc;
+    roundedFrames = data_02159e74->mUnk_04->mUnk_02 + 0x3b;
+    dcPoint->mSeconds = roundedFrames / 0x3c;
+    dcPoint->mTotalPoints = data_02159e94->mUnk_56;
+    UpdateDcPointDisplay(dcPoint);
 }
 
-void func_020fb668(void) {}
+void NopSetupDcPointPanelOpen(void) {}
 
-void func_020fb650(void) {
-    data_0215a008->mOpenDone = 1;
+void AdvanceDcPointPanelOpen(void) {
+    gPanel->mOpenDone = TRUE;
 }
 
-void func_020fb64c(void) {}
+void NopSetupDcPointPanelClose(void) {}
 
-void func_020fb634(void) {
-    data_0215a008->mCloseDone = 1;
+void AdvanceDcPointPanelClose(void) {
+    gPanel->mCloseDone = TRUE;
 }

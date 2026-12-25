@@ -96,7 +96,7 @@ void InitTitleScene(struct TitleScene *scene) {
             fileGroup = 0x47;
             break;
     }
-    func_020ff1b4(fileGroup);
+    LoadConsoleArchive(fileGroup);
     rects = NULL;
     fileVariant = scene->mVariant;
     cellLayout = NULL;
@@ -105,32 +105,32 @@ void InitTitleScene(struct TitleScene *scene) {
     palette = NULL;
     switch (fileVariant) {
         case 3:
-            rects = func_020ff0dc(fileGroup, "/ht_title_03.bnbl");
-            cellLayout = func_020ff0dc(fileGroup, "/ht_title_03.bncl");
-            objData = func_020ff0dc(fileGroup, "/ht_title_obj_03.nce.bncd");
-            labelLayout = func_020ff0dc(fileGroup, "/ht_title_03.bnll");
-            palette = func_020ff0dc(fileGroup, "/ht_title_obj_03.NCLR");
+            rects = FindConsoleFile(fileGroup, "/ht_title_03.bnbl");
+            cellLayout = FindConsoleFile(fileGroup, "/ht_title_03.bncl");
+            objData = FindConsoleFile(fileGroup, "/ht_title_obj_03.nce.bncd");
+            labelLayout = FindConsoleFile(fileGroup, "/ht_title_03.bnll");
+            palette = FindConsoleFile(fileGroup, "/ht_title_obj_03.NCLR");
             break;
         case 0:
-            rects = func_020ff0dc(fileGroup, "/ht_title_00.bnbl");
-            cellLayout = func_020ff0dc(fileGroup, "/ht_title_00.bncl");
-            objData = func_020ff0dc(fileGroup, "/ht_title_obj_00.nce.bncd");
-            labelLayout = func_020ff0dc(fileGroup, "/ht_title_00.bnll");
-            palette = func_020ff0dc(fileGroup, "/ht_title_obj_00.NCLR");
+            rects = FindConsoleFile(fileGroup, "/ht_title_00.bnbl");
+            cellLayout = FindConsoleFile(fileGroup, "/ht_title_00.bncl");
+            objData = FindConsoleFile(fileGroup, "/ht_title_obj_00.nce.bncd");
+            labelLayout = FindConsoleFile(fileGroup, "/ht_title_00.bnll");
+            palette = FindConsoleFile(fileGroup, "/ht_title_obj_00.NCLR");
             break;
         case 1:
-            rects = func_020ff0dc(fileGroup, "/ht_title_01.bnbl");
-            cellLayout = func_020ff0dc(fileGroup, "/ht_title_01.bncl");
-            objData = func_020ff0dc(fileGroup, "/ht_title_obj_01.nce.bncd");
-            labelLayout = func_020ff0dc(fileGroup, "/ht_title_01.bnll");
-            palette = func_020ff0dc(fileGroup, "/ht_title_obj_01.NCLR");
+            rects = FindConsoleFile(fileGroup, "/ht_title_01.bnbl");
+            cellLayout = FindConsoleFile(fileGroup, "/ht_title_01.bncl");
+            objData = FindConsoleFile(fileGroup, "/ht_title_obj_01.nce.bncd");
+            labelLayout = FindConsoleFile(fileGroup, "/ht_title_01.bnll");
+            palette = FindConsoleFile(fileGroup, "/ht_title_obj_01.NCLR");
             break;
         case 2:
-            rects = func_020ff0dc(fileGroup, "/ht_title_02.bnbl");
-            cellLayout = func_020ff0dc(fileGroup, "/ht_title_02.bncl");
-            objData = func_020ff0dc(fileGroup, "/ht_title_obj_02.nce.bncd");
-            labelLayout = func_020ff0dc(fileGroup, "/ht_title_02.bnll");
-            palette = func_020ff0dc(fileGroup, "/ht_title_obj_02.NCLR");
+            rects = FindConsoleFile(fileGroup, "/ht_title_02.bnbl");
+            cellLayout = FindConsoleFile(fileGroup, "/ht_title_02.bncl");
+            objData = FindConsoleFile(fileGroup, "/ht_title_obj_02.nce.bncd");
+            labelLayout = FindConsoleFile(fileGroup, "/ht_title_02.bnll");
+            palette = FindConsoleFile(fileGroup, "/ht_title_obj_02.NCLR");
             break;
     }
     func_0210350c(2, rects);

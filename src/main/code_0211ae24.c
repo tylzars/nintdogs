@@ -62,11 +62,11 @@ void InitOptionTopScene(struct OptionTopScene *scene) {
     s32 i;
 
     savedChoice = &scene->mSavedChoice;
-    func_020ff1b4(0x11);
-    buttonRects = func_020ff0dc(0x11, "/optionTop.bnbl");
-    buttonLayout = func_020ff0dc(0x11, "/optionTop.bncl");
-    buttonImages = func_020ff0dc(0x11, "/optionTop_obj.nce.bncd");
-    buttonPalette = func_020ff0dc(0x11, "/optionTop_obj.NCLR");
+    LoadConsoleArchive(0x11);
+    buttonRects = FindConsoleFile(0x11, "/optionTop.bnbl");
+    buttonLayout = FindConsoleFile(0x11, "/optionTop.bncl");
+    buttonImages = FindConsoleFile(0x11, "/optionTop_obj.nce.bncd");
+    buttonPalette = FindConsoleFile(0x11, "/optionTop_obj.NCLR");
     func_0210350c(2, buttonRects);
     func_02103540(2, buttonLayout);
     func_0210334c(2, buttonImages);

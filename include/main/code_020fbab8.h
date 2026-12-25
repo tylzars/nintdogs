@@ -6,18 +6,18 @@
 #include "code_02085e80.h"
 
 struct Unk02006cb4;
-struct Unk020fb66c;
+struct DcPointPanel;
 struct CellState;
 struct Unk0207d42cB;
 struct Unk020fbca0;
 struct Unk020fbcb0;
-struct Unk020fbe04B;
-struct Unk020fbde0;
-struct Unk020fc0ecY;
+struct LayoutCell;
+struct CellLayout;
+struct ImageSize;
 struct Clock3d;
-struct Unk020fd7f4;
+struct KeyboardScene;
 struct Unk020ff1b4Y;
-struct Unk02145210;
+struct ClockStyle;
 struct Unkov001_0215c540;
 struct PanelHandlers;
 
@@ -26,30 +26,30 @@ struct Unk020fbca0 {
     /* 4 */ s32 mUnk_04;
 };
 
-struct Unk020fbe04B {
-    /* 0 */ LayoutAxis mUnk_00;
-    /* 2 */ LayoutAxis mUnk_02;
-    /* 4 */ s32 mUnk_04;
+struct LayoutCell {
+    /* 0 */ LayoutAxis mX;
+    /* 2 */ LayoutAxis mY;
+    /* 4 */ s32 mImage;
 };
 
-struct Unk020fbde0 {
+struct CellLayout {
     /* 0 */ u8 pad_00[0x6];
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ struct Unk020fbe04B mUnk_08[1];
+    /* 6 */ u16 mCount;
+    /* 8 */ struct LayoutCell mCells[1];
 };
 
-struct Unk020fc0ecY {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
+struct ImageSize {
+    /* 0 */ u8 mWidth;
+    /* 1 */ u8 mHeight;
 };
 
-struct Unk02145210 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s16 mUnk_04;
+struct ClockStyle {
+    /* 0 */ s32 mIsA;
+    /* 4 */ s16 mNumber;
     /* 6 */ u8 pad_06[0x2];
 };
 
-extern struct Unk02145210 data_02145210[];
-extern u16 data_02145394[];
+extern struct ClockStyle gClockStyles[];
+extern u16 gKeyboardText[];
 
-void func_020fbab8(s32 a0, struct Unk020fb66c *a1);
+void LoadDcPointDisplay(s32 archiveId, struct DcPointPanel *dcPoint);

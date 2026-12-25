@@ -11,7 +11,7 @@ struct Unk02085ce8;
 struct Unk02086528;
 struct Unk020cb9f8;
 struct TextBox;
-struct Unk020fbde0;
+struct CellLayout;
 struct ObjTextBoxData;
 struct Unk020f240cY;
 
@@ -35,4 +35,4 @@ s32 CountObjTextBoxTiles(void);
 void QueueObjTextBoxUploads();
 s32 FindObjTextBox(s32 layer, s32 key);
 void SetObjTextBoxPalette(s32 layer, s32 boxIndex, s32 palette);
-s32 FindOrCreateObjTextBox(s32 layer, Unk02085d14 *cells, struct Unk020fbde0 *cellLayout, s32 cellEntry, s32 vramBase);
+s32 FindOrCreateObjTextBox(s32 layer, Unk02085d14 *cells, struct CellLayout *cellLayout, s32 cellEntry, s32 vramBase);

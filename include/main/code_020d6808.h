@@ -47,7 +47,7 @@ s32 func_020d6808(void *a0);
 #include "main/code_020208f4.h"
 #include "code_0206b374.h"
 
-struct Unk020fbde0;
+struct CellLayout;
 struct Unk02081174;
 struct Unk020d467c;
 struct Unk0211cb24;
@@ -150,7 +150,7 @@ struct Unkov006_02164264 {
     /* 11a */ u8 mUnk_11a[20][2];
     /* 142 */ u8 mUnk_142[20];
     /* 156 */ u8 pad_156[0x2];
-    /* 158 */ struct Unk020fbde0 *mUnk_158;
+    /* 158 */ struct CellLayout *mUnk_158;
     /* 15c */ Unk02085d14 *mUnk_15c;
     /* 160 */ void *mUnk_160;
     /* 164 */ void *mUnk_164;

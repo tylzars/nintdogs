@@ -115,7 +115,7 @@ void func_020db9a8(void) {
     s32 v2;
     s32 v5;
     s32 v7;
-    struct Unk020fc0ecW b8;
+    struct OamEntry b8;
 
     if (data_02159e88->mUnk_08 == 0) {
         return;
@@ -123,7 +123,7 @@ void func_020db9a8(void) {
     for (v1 = 0, v2 = 0; v1 < 0xc0; v1 += 0x40, v2 += 8) {
         for (v5 = 0, v7 = 0; v5 < 0x100; v5 += 0x40, v7 += 8) {
             b8.mUnk_00B = (v1 & 0xff) | 0xc0000c00 | (v5 & 0x1ff) << 0x10;
-            b8.mUnk_04 = (v7 + ((u32) v2 << 5) + 0x100) | 0xfc00;
+            b8.mCharAttr = (v7 + ((u32) v2 << 5) + 0x100) | 0xfc00;
             func_02006c64(data_02159e74->mUnk_10, &b8);
         }
     }

@@ -118,7 +118,7 @@ void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
             if (gConsole->mKeepPressDone == 1) {
                 scene->mNextState = BEST_RECORDS_STATE_LEAVE;
                 func_020f9800();
-                NNS_FndFreeByStateToFrmHeap(func_020ff0ac(), 0x4e464948);
+                NNS_FndFreeByStateToFrmHeap(GetConsoleArchiveHeap(), 0x4e464948);
                 func_0208ff8c(0x3b);
             }
             break;

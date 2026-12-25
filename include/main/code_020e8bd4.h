@@ -9,7 +9,7 @@
 
 struct Unk020cf098;
 struct CellState;
-struct Unk020fbde0;
+struct CellLayout;
 struct Unk0203b934_108;
 struct Unk0207d42cB;
 struct Unk020dc008;
@@ -176,7 +176,7 @@ struct Unkov004_0216e3c0B {
     /* 33cd */ u8 mUnk_33cd;
     /* 33ce */ u8 pad_33ce[0x2];
     /* 33d0 */ void *mUnk_33d0;
-    /* 33d4 */ struct Unk020fbde0 *mUnk_33d4;
+    /* 33d4 */ struct CellLayout *mUnk_33d4;
     /* 33d8 */ void *mUnk_33d8;
     /* 33dc */ void *mUnk_33dc;
     /* 33e0 */ void *mUnk_33e0;

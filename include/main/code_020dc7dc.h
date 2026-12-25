@@ -5,12 +5,12 @@
 #include "code_02007de4.h"
 
 struct Unk0203b934_108;
-struct Unk020ff4d4Y;
+struct OwnedItem;
 
-struct Unk020ff4d4Y {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s8 mUnk_02;
-    /* 3 */ s8 mUnk_03;
+struct OwnedItem {
+    /* 0 */ s16 mId;
+    /* 2 */ s8 mKind;
+    /* 3 */ s8 mCount;
 };
 
 s32 func_020dc7dc(s32 a0, s32 *a1, s32 *a2);
@@ -19,7 +19,7 @@ s32 func_020dc9d0(struct Unk0203b934_108 *a0);
 void func_020dca0c(struct Unk0203b934_108 *a0);
 s32 func_020dcaec(void);
 void func_020dcb40(struct Unk0203b934_108 *a0);
-struct Unk020ff4d4Y *func_020dcbd0(s32 a0);
+struct OwnedItem *func_020dcbd0(s32 a0);
 struct Unk0203b934_108 **func_020dcbdc(void);
 
 struct ItemObject;

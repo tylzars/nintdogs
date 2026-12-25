@@ -2,18 +2,18 @@
 
 #include "types.h"
 
-struct Unk02101258B;
+struct AccessoryRowCells;
 
-struct Unk02101258B {
-    /* 00 */ u16 mUnk_00;
+struct AccessoryRowCells {
+    /* 00 */ u16 mIconCell;
     /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
+    /* 04 */ u16 mNameCell;
     /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08[3];
-    /* 0e */ u16 mUnk_0e[3];
-    /* 14 */ u16 mUnk_14[3];
-    /* 1a */ u16 mUnk_1a;
-    /* 1c */ u16 mUnk_1c;
+    /* 08 */ u16 mWearButtonCells[3];
+    /* 0e */ u16 mWornMarkCells[3];
+    /* 14 */ u16 mDogIconCells[3];
+    /* 1a */ u16 mCountLabel;
+    /* 1c */ u16 mNameLabel;
 };
 
-void func_02100c38(s32 a0, s32 a1);
+void SetupAccessoryRow(s32 row, s32 itemIndex);

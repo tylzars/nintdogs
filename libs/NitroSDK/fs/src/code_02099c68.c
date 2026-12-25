@@ -63,7 +63,7 @@ static inline u16 func_0209a3ac_inline(s32 a0) {
 }
 
 void func_0209a3ac(s32 a0) {
-    struct ItemEntry *v1 = data_021482b8;
+    struct ItemEntry *v1 = gItemTable;
     s32 v19;
     s32 v18;
     s32 v20;
@@ -71,7 +71,7 @@ void func_0209a3ac(s32 a0) {
     s16 b10[3][3] = {{0, 0, 0}, {0xa, 5, 0}, {0x19, 0xa, 5}};
 
     data_021555ec = OS_GetTick();
-    if (data_021482b8[0].mCategory == -1) {
+    if (gItemTable[0].mCategory == -1) {
         return;
     }
     do {

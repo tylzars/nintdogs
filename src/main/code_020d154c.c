@@ -31,7 +31,7 @@ static char data_02143c40[] = "HotelSC ";
 static char data_02143c1c[] = "Friend  ";
 static char data_02143c4c[] = "Registory";
 
-const struct Unk020d17a8Y data_02130e50[7] = {
+const struct BlockInfo data_02130e50[7] = {
     {data_02143c4c, 0x6b0, 1}, {data_02143c10, 0x900, 1},    {data_02143c28, 0x188, 0x14}, {data_02143c14, 0x4e44, 1},
     {data_02143c34, 0x900, 1}, {data_02143c40, 0x188, 0x14}, {data_02143c1c, 0x2014, 1}};
 
@@ -88,21 +88,21 @@ static inline u16 func_020d1cdc_inline(u8 *a0, u32 a1) {
     return v1;
 }
 
-static inline s32 func_020d154c_inline(struct Unk020d1cdcZ *a0) {
+static inline s32 func_020d154c_inline(struct BlockFooter *a0) {
     s32 v1;
 
     v1 = 0;
-    if (a0->mUnk_00 == 0x444f473f || a0->mUnk_00 == 0x544f5458) {
+    if (a0->mMagic == 0x444f473f || a0->mMagic == 0x544f5458) {
         v1 = 1;
     }
     return v1;
 }
 
-static inline s32 func_020d154c_inline2(const struct Unk020d1cdcZ *a0, u8 *a1, u32 a2) {
-    if (a0->mUnk_00 == 0x544f5458) {
+static inline s32 func_020d154c_inline2(const struct BlockFooter *a0, u8 *a1, u32 a2) {
+    if (a0->mMagic == 0x544f5458) {
         return 0;
     }
-    if (a0->mUnk_04 != func_020d1cdc_inline(a1, a2)) {
+    if (a0->mChecksum != func_020d1cdc_inline(a1, a2)) {
         return 0;
     }
     return 1;
@@ -120,7 +120,7 @@ void func_020d218c(void) {
 void func_020d1db0(struct SaveArea *a0, s32 a1) {
     s32 v1;
     void *v2;
-    struct Unk020d1cdcZ *v30;
+    struct BlockFooter *v30;
     struct Unk020ce118 *v3;
     struct Unk020d049cZ *v4;
     struct OptionSettings *v5;
@@ -158,7 +158,7 @@ void func_020d1db0(struct SaveArea *a0, s32 a1) {
     b0 = 0;
     MIi_CpuClear16(b0, v2, v1);
     v30 = v2 + v1 - 8;
-    v30->mUnk_06 |= 1;
+    v30->mFlags |= 1;
     switch (a0->mUnk_00) {
         case 1:
             v4 = v2;
@@ -261,24 +261,24 @@ void func_020d1db0(struct SaveArea *a0, s32 a1) {
 void func_020d1cdc(struct SaveArea *a0, s32 a1, s32 a2) {
     s32 v1;
     u8 *v2;
-    struct Unk020d1cdcZ *v3;
+    struct BlockFooter *v3;
 
     v1 = a0->mEntrySize;
     v2 = a0->mBuffers[0] + v1 * a1;
-    v3 = (struct Unk020d1cdcZ *) (v2 + v1) - 1;
-    if ((v3->mUnk_06 & 1) == 0) {
+    v3 = (struct BlockFooter *) (v2 + v1) - 1;
+    if ((v3->mFlags & 1) == 0) {
         return;
     }
-    v3->mUnk_06 &= ~1;
+    v3->mFlags &= ~1;
     *(s32 *) v2 = 0;
     if (a2 != 0) {
-        v3->mUnk_00 = 0x444f473f;
-        v3->mUnk_04 = func_020d1cdc_inline(v2, v1);
+        v3->mMagic = 0x444f473f;
+        v3->mChecksum = func_020d1cdc_inline(v2, v1);
     } else {
-        v3->mUnk_00 = 0x544f5458;
-        v3->mUnk_04 = func_020d1cdc_inline(v2, v1) ^ 0xffff;
+        v3->mMagic = 0x544f5458;
+        v3->mChecksum = func_020d1cdc_inline(v2, v1) ^ 0xffff;
     }
-    v3->mUnk_06 |= 2;
+    v3->mFlags |= 2;
 }
 
 void func_020d1bd4(s32 a0, s32 a1, s32 a2, s32 a3) {
@@ -380,7 +380,7 @@ s32 func_020d18ac(struct SaveArea *a0, s32 a1, s32 a2) {
     void *v3;
     void *v5;
     s32 v1;
-    struct Unk020d1cdcZ *v4;
+    struct BlockFooter *v4;
     s32 v2;
     enum { func_020d18ac_enum } v6;
 
@@ -394,18 +394,18 @@ s32 func_020d18ac(struct SaveArea *a0, s32 a1, s32 a2) {
         func_020d18ac_inline(a0->mCardOffset + v2, v3, v5, v1, a2);
         return v6;
     }
-    if ((v4->mUnk_06 & 2) == 0) {
+    if ((v4->mFlags & 2) == 0) {
         return v6;
     }
-    v4->mUnk_06 &= ~2;
-    v4->mUnk_06 = 0;
+    v4->mFlags &= ~2;
+    v4->mFlags = 0;
     MIi_CpuCopy16(v3, v5, v1);
     func_020d18ac_inline(a0->mCardOffset + v2, v3, v5, v1, a2);
     return 1;
 }
 
 s32 func_020d17a8(struct SaveArea *a0, s32 *a1, s32 a2, s32 a3) {
-    const struct Unk020d17a8Y *v1;
+    const struct BlockInfo *v1;
     s32 v2;
     s32 v3;
     void *v4;
@@ -413,13 +413,13 @@ s32 func_020d17a8(struct SaveArea *a0, s32 *a1, s32 a2, s32 a3) {
     s32 v8;
 
     v1 = &data_02130e50[a2];
-    v2 = v1->mUnk_04 * v1->mUnk_08;
+    v2 = v1->mSize * v1->mCount;
     v3 = 0;
     v4 = func_020038a8(a1, (v2 << 1));
     CARD_LockBackup(data_02159e34);
     a0->mUnk_00 = a2;
-    a0->mUnk_02 = v1->mUnk_08;
-    a0->mEntrySize = v1->mUnk_04;
+    a0->mUnk_02 = v1->mCount;
+    a0->mEntrySize = v1->mSize;
     a0->mCardOffset = a3;
     a0->mUnk_0c = a1;
     a0->mBuffers[0] = v4;
@@ -439,8 +439,8 @@ s32 func_020d17a8(struct SaveArea *a0, s32 *a1, s32 a2, s32 a3) {
 
 s32 func_020d154c(struct SaveArea *a0) {
     s32 v3;
-    struct Unk020d1cdcZ *v21;
-    struct Unk020d1cdcZ *v30;
+    struct BlockFooter *v21;
+    struct BlockFooter *v30;
     s32 v4;
     u16 v1;
     s32 v14;
@@ -450,7 +450,7 @@ s32 func_020d154c(struct SaveArea *a0) {
     s32 v16;
     s32 v23;
     s32 v22;
-    struct Unk020d1cdcZ *v20;
+    struct BlockFooter *v20;
 
     v3 = 0;
     v4 = a0->mEntrySize;
@@ -460,11 +460,11 @@ s32 func_020d154c(struct SaveArea *a0) {
         v15 = a0->mEntrySize * v1;
         v17 = a0->mBuffers[0] + v15;
         v19 = a0->mBuffers[1] + v15;
-        v20 = (struct Unk020d1cdcZ *) (v17 + v4);
+        v20 = (struct BlockFooter *) (v17 + v4);
         v23 = 0;
         v22 = 0;
         v21 = v20 - 1;
-        if (v20[-1].mUnk_00 == 0x444f473f || v20[-1].mUnk_00 == 0x544f5458) {
+        if (v20[-1].mMagic == 0x444f473f || v20[-1].mMagic == 0x544f5458) {
             v22 = 1;
         }
         if (v22) {
@@ -476,7 +476,7 @@ s32 func_020d154c(struct SaveArea *a0) {
         } else {
             v23 = 1;
         }
-        v30 = (struct Unk020d1cdcZ *) (v19 + v4) - 1;
+        v30 = (struct BlockFooter *) (v19 + v4) - 1;
         if (func_020d154c_inline(v30)) {
             if (func_020d154c_inline2(v30, v19, v4)) {
                 v14 |= 2;
@@ -496,11 +496,11 @@ s32 func_020d154c(struct SaveArea *a0) {
                 }
                 break;
             case 1:
-                v30->mUnk_06 |= 1;
+                v30->mFlags |= 1;
                 MIi_CpuCopy16(v17, v19, v4);
                 break;
             case 2:
-                v21->mUnk_06 |= 1;
+                v21->mFlags |= 1;
                 MIi_CpuCopy16(v19, v17, v4);
                 break;
         }

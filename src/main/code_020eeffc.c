@@ -150,12 +150,12 @@ void InitMapScene(struct MenuScene *work) {
     s32 boxIndex;
     void *message;
 
-    func_020ff1b4(0x2b);
-    rects = func_020ff0dc(0x2b, "/ht_map_00.bnbl");
-    cellLayout = func_020ff0dc(0x2b, "/ht_map_00.bncl");
-    labelLayout = func_020ff0dc(0x2b, "/ht_map_00.bnll");
-    cells = func_020ff0dc(0x2b, "/ht_map_obj_00.nce.bncd");
-    palette = func_020ff0dc(0x2b, "/ht_map_obj_00.NCLR");
+    LoadConsoleArchive(0x2b);
+    rects = FindConsoleFile(0x2b, "/ht_map_00.bnbl");
+    cellLayout = FindConsoleFile(0x2b, "/ht_map_00.bncl");
+    labelLayout = FindConsoleFile(0x2b, "/ht_map_00.bnll");
+    cells = FindConsoleFile(0x2b, "/ht_map_obj_00.nce.bncd");
+    palette = FindConsoleFile(0x2b, "/ht_map_obj_00.NCLR");
     func_0210350c(2, rects);
     func_02103540(2, cellLayout);
     func_021034d8(2, labelLayout);

@@ -78,11 +78,11 @@ void InitMainMenuScene(struct MenuScene *scene) {
     scene->mStateFrames = 0;
     scene->mSelectedCells = 0;
     scene->mSelectedScale = 0x1000;
-    func_020ff1b4(0xd);
-    rects = func_020ff0dc(0xd, "/mainMenu.bnbl");
-    cellLayout = func_020ff0dc(0xd, "/mainMenu.bncl");
-    cells = func_020ff0dc(0xd, "/fs_mainMenu_obj.nce.bncd");
-    palette = func_020ff0dc(0xd, "/fs_mainMenu_obj.NCLR");
+    LoadConsoleArchive(0xd);
+    rects = FindConsoleFile(0xd, "/mainMenu.bnbl");
+    cellLayout = FindConsoleFile(0xd, "/mainMenu.bncl");
+    cells = FindConsoleFile(0xd, "/fs_mainMenu_obj.nce.bncd");
+    palette = FindConsoleFile(0xd, "/fs_mainMenu_obj.NCLR");
     func_0210350c(2, rects);
     func_02103540(2, cellLayout);
     func_0210334c(2, cells);

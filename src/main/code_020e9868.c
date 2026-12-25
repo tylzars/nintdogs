@@ -90,15 +90,15 @@ u16 *func_020ea260(s32 a0, s32 a1) {
             break;
         case 0x30006:
             v5 = &data_02159e94->mUnk_104;
-            v2 = func_020cbbe8(data_02159e30->mUnk_10, func_020ff59c(v5->mUnk_00, v5->mUnk_02)->mMessageId, 0);
+            v2 = func_020cbbe8(data_02159e30->mUnk_10, FindItem(v5->mUnk_00, v5->mUnk_02)->mMessageId, 0);
             break;
         case 0x30014:
             v5 = &data_02159e94->mUnk_104;
-            v2 = func_020cbbe8(data_02159e30->mUnk_10, func_020ff59c(v5->mUnk_00, v5->mUnk_02)->mMessageId, 1);
+            v2 = func_020cbbe8(data_02159e30->mUnk_10, FindItem(v5->mUnk_00, v5->mUnk_02)->mMessageId, 1);
             break;
         case 0x30015:
             v5 = &data_02159e94->mUnk_104;
-            v6 = func_020ff59c(v5->mUnk_00, v5->mUnk_02)->mCategory;
+            v6 = FindItem(v5->mUnk_00, v5->mUnk_02)->mCategory;
             switch (v6) {
                 case 0:
                     v2 = func_020cbbe8(data_02159e30->mUnk_10, 0xfa0, 1);

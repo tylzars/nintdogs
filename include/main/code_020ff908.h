@@ -7,15 +7,26 @@
 #include "code_02002e40.h"
 #include "code_02005e68.h"
 #include "code_020033f8.h"
+// AccessoryListScene.mState
+#define ACCESSORY_STATE_INPUT 0
+#define ACCESSORY_STATE_PRESSED 1
+#define ACCESSORY_STATE_OPEN_DETAIL 2
+#define ACCESSORY_STATE_BACK 3
+#define ACCESSORY_STATE_DETAIL_IN 4
+#define ACCESSORY_STATE_DETAIL 5
+#define ACCESSORY_STATE_DETAIL_OUT 6
+#define ACCESSORY_STATE_DETAIL_END 7
+#define ACCESSORY_STATE_CHANGED 8
+#define ACCESSORY_STATE_CHANGED_END 9
 
-struct Unk020ffcb4;
-void func_021005d8(struct Unk020ffcb4 *a0);
-void func_021005d4(void);
-void func_021005b0(struct Unk020ffcb4 *a0);
-void func_020ffcb4(struct Unk020ffcb4 *a0);
-void func_020ffb1c(struct Unk020ffcb4 *a0);
-void func_020ffab8(struct Unk020ffcb4 *a0);
-void func_020ffa70(struct Unk020ffcb4 *a0);
-void func_020ff994(struct Unk020ffcb4 *a0);
-void func_020ff950(struct Unk020ffcb4 *a0);
-void func_020ff908(void);
+struct AccessoryListScene;
+void InitAccessoryListScene(struct AccessoryListScene *list);
+void NopUpdateAccessoryListScene(void);
+void SetupAccessoryListSceneMain(struct AccessoryListScene *list);
+void UpdateAccessoryListSceneMain(struct AccessoryListScene *list);
+void AccessoryListSceneBeforeTransfer(struct AccessoryListScene *list);
+void AccessoryListSceneAfterTransfer(struct AccessoryListScene *list);
+void SetupAccessoryListSceneEnter(struct AccessoryListScene *list);
+void UpdateAccessoryListSceneEnter(struct AccessoryListScene *list);
+void SetupAccessoryListSceneLeave(struct AccessoryListScene *list);
+void UpdateAccessoryListSceneLeave(void);

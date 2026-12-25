@@ -45,184 +45,184 @@
 #include "screen_data_unpack.h"
 #include "main/data_02146408.h"
 
-struct SceneHandlers data_02145598 = {0,
-                                      'Grp@',
-                                      'Item',
-                                      func_020fee80,
-                                      func_020fee7c,
-                                      func_020fee58,
-                                      func_020fec8c,
-                                      func_020fec88,
-                                      (s32(*)()) func_020fec84,
-                                      func_020febec,
-                                      func_020feb34,
-                                      func_020feafc,
-                                      func_020fea64};
+struct SceneHandlers gItemGroupSceneHandlers = {0,
+                                                'Grp@',
+                                                'Item',
+                                                InitItemGroupScene,
+                                                NopUpdateItemGroupScene,
+                                                SetupItemGroupSceneMain,
+                                                UpdateItemGroupSceneMain,
+                                                NopItemGroupSceneBeforeTransfer,
+                                                (s32(*)()) NopItemGroupSceneAfterTransfer,
+                                                SetupItemGroupSceneEnter,
+                                                UpdateItemGroupSceneEnter,
+                                                SetupItemGroupSceneLeave,
+                                                UpdateItemGroupSceneLeave};
 
-s32 func_020ff0c8(void) {
-    return data_0215a028->mHeapStateRecorded;
+s32 IsConsoleHeapRecorded(void) {
+    return gConsoleArchives->mHeapStateRecorded;
 }
 
-NNSFndHeapHandle func_020ff0ac(void) {
+NNSFndHeapHandle GetConsoleArchiveHeap(void) {
     struct Console *v1;
 
-    v1 = data_0215a028;
-    return v1 ? v1->mHeap : 0;
+    v1 = gConsoleArchives;
+    return v1 ? v1->mHeap : NULL;
 }
 
-void func_020fee80(struct Unk020fec8c *a0) {
-    NNSG2dBinaryFileHeader *v2;
-    void *v3;
-    void *v4;
-    void *v5;
-    NNSG2dBinaryFileHeader *v6;
-    s32 v7;
-    s32 v9;
-    s32 v11;
-    u16 v17;
-    s32 v19;
-    u16 *v20;
+void InitItemGroupScene(struct ItemGroupScene *param) {
+    NNSG2dBinaryFileHeader *rects;
+    void *cellLayout;
+    void *labelLayout;
+    void *charData;
+    NNSG2dBinaryFileHeader *nceData;
+    s32 groupIndex;
+    s32 labelNumber;
+    s32 zero2;
+    u16 cell;
+    s32 textBox;
+    u16 *text;
 
-    a0->mUnk_00 = 0;
-    func_020ff1b4(0xa);
-    v2 = func_020ff0dc(0xa, "/item_group.bnbl");
-    v3 = func_020ff0dc(0xa, "/item_group.bncl");
-    v4 = func_020ff0dc(0xa, "/item_group.bnll");
-    v5 = func_020ff0dc(0xa, "/item_group_obj.nce.bncd");
-    v6 = func_020ff0dc(0xa, "/item_group_obj.NCLR");
-    func_0210350c(2, v2);
-    func_02103540(2, v3);
-    func_021034d8(2, v4);
-    func_0210334c(2, v5);
-    func_021032f0(2, v6);
+    param->mWaitFrames = 0;
+    LoadConsoleArchive(0xa);
+    rects = FindConsoleFile(0xa, "/item_group.bnbl");
+    cellLayout = FindConsoleFile(0xa, "/item_group.bncl");
+    labelLayout = FindConsoleFile(0xa, "/item_group.bnll");
+    charData = FindConsoleFile(0xa, "/item_group_obj.nce.bncd");
+    nceData = FindConsoleFile(0xa, "/item_group_obj.NCLR");
+    func_0210350c(2, rects);
+    func_02103540(2, cellLayout);
+    func_021034d8(2, labelLayout);
+    func_0210334c(2, charData);
+    func_021032f0(2, nceData);
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 5;
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     LoadConsoleSubBg(0xa, "/item_group_bg.NCLR", "/item_group_bg.NCGR", "", "/item_group_bg.NSCR");
-    for (v7 = 0; v7 < 7; v7++) {
-        func_02102c14(2, (u16) (v7 + 0xe), 0);
+    for (groupIndex = 0; groupIndex < 7; groupIndex++) {
+        func_02102c14(2, (u16) (groupIndex + 0xe), 0);
     }
     SetConsoleMessageFile(2, 0, 3);
     ResetTextBoxes();
-    v11 = 0;
-    for (v9 = 0; v9 < 7; v9++) {
-        v17 = v9;
-        v19 = FindOrCreateObjTextBox(0, v5, v3, v17, 0);
-        v20 = CopyConsoleMessage(2, 0, 0xfa0, v9);
-        FillObjTextBox(v19, 0);
-        SetObjTextBoxPalette(0, v19, 0xe);
-        if (v20 != 0) {
-            PrintTextBox(0, v4, v17, v17, v20);
+    zero2 = 0;
+    for (labelNumber = 0; labelNumber < 7; labelNumber++) {
+        cell = labelNumber;
+        textBox = FindOrCreateObjTextBox(0, charData, cellLayout, cell, 0);
+        text = CopyConsoleMessage(2, 0, 0xfa0, labelNumber);
+        FillObjTextBox(textBox, 0);
+        SetObjTextBoxPalette(0, textBox, 0xe);
+        if (text != NULL) {
+            PrintTextBox(0, labelLayout, cell, cell, text);
         }
     }
-    a0->mUnk_0c = -1;
+    param->mEntryIndex = -1;
     ResetKeepButtons();
     SetKeepTouchEnabled(0);
 }
 
-void func_020fee7c(void) {}
+void NopUpdateItemGroupScene(void) {}
 
-void func_020fee58(struct Unk020fec8c *a0) {
+void SetupItemGroupSceneMain(struct ItemGroupScene *work) {
     SetKeepTouchEnabled(1);
-    a0->mUnk_08 = 0;
-    a0->mUnk_00 = 0;
+    work->mState = ITEM_GROUP_STATE_INPUT;
+    work->mWaitFrames = 0;
 }
 
-void func_020fec8c(struct Unk020fec8c *a0) {
-    struct Console *v6;
-    s32 v5;
-    s32 v4;
-    s32 v3;
-    struct Console *v2;
-    s32 v1;
+void UpdateItemGroupSceneMain(struct ItemGroupScene *work) {
+    struct Console *closingConsole;
+    s32 rect;
+    s32 touchX;
+    s32 touchY;
+    struct Console *console;
+    s32 state;
 
-    v1 = a0->mUnk_08;
-    switch (v1) {
+    state = work->mState;
+    switch (state) {
         default:
             return;
-        case 0:
-            v2 = gConsole;
-            if (v2->mKeepPress == 1) {
-                a0->mUnk_08 = 2;
+        case ITEM_GROUP_STATE_INPUT:
+            console = gConsole;
+            if (console->mKeepPress == 1) {
+                work->mState = ITEM_GROUP_STATE_BACK;
                 return;
             }
-            if (v2->mSubTouchEnabled == 0) {
+            if (console->mSubTouchEnabled == 0) {
                 return;
             }
-            v3 = gTouchState.mY;
-            v4 = gTouchState.mX;
-            v5 = func_021027bc(2, v4, v3);
+            touchY = gTouchState.mY;
+            touchX = gTouchState.mX;
+            rect = func_021027bc(2, touchX, touchY);
             if ((gTouchState.mFlags & 2) == 0) {
                 return;
             }
-            switch (v5) {
+            switch (rect) {
                 case 1:
-                    a0->mUnk_0c = 0;
+                    work->mEntryIndex = 0;
                     break;
                 case 3:
-                    a0->mUnk_0c = 1;
+                    work->mEntryIndex = 1;
                     break;
                 case 4:
-                    a0->mUnk_0c = 2;
+                    work->mEntryIndex = 2;
                     break;
                 case 0:
-                    a0->mUnk_0c = 3;
+                    work->mEntryIndex = 3;
                     break;
                 case 2:
-                    a0->mUnk_0c = 4;
+                    work->mEntryIndex = 4;
                     break;
                 case 5:
-                    a0->mUnk_0c = 5;
+                    work->mEntryIndex = 5;
                     break;
                 case 6:
-                    a0->mUnk_0c = 6;
+                    work->mEntryIndex = 6;
                     break;
             }
-            if (a0->mUnk_0c == -1) {
+            if (work->mEntryIndex == -1) {
                 return;
             }
-            a0->mUnk_1c18 = v4;
-            a0->mUnk_1c1a = v3;
-            func_02102c14(2, (u16) (v5 + 0xe), 1);
+            work->mTouchX = touchX;
+            work->mTouchY = touchY;
+            func_02102c14(2, (u16) (rect + 0xe), 1);
             func_020f4df0();
             SetKeepTouchEnabled(0);
-            a0->mUnk_08 = 1;
+            work->mState = ITEM_GROUP_STATE_PICKED;
             return;
-        case 1:
-            a0->mUnk_00++;
-            if (a0->mUnk_00 <= 0xa) {
+        case ITEM_GROUP_STATE_PICKED:
+            work->mWaitFrames++;
+            if (work->mWaitFrames <= 0xa) {
                 return;
             }
-            a0->mUnk_00 = 0;
-            a0->mUnk_08 = -1;
-            RequestItemListScene(a0->mUnk_0c, -1);
+            work->mWaitFrames = 0;
+            work->mState = ITEM_GROUP_STATE_DONE;
+            RequestItemListScene(work->mEntryIndex, -1);
             return;
-        case 2:
-            v6 = gConsole;
-            if (v6->mKeepPressDone == 1) {
-                v6->mActionRequested = 1;
-                a0->mUnk_08 = -1;
+        case ITEM_GROUP_STATE_BACK:
+            closingConsole = gConsole;
+            if (closingConsole->mKeepPressDone == 1) {
+                closingConsole->mActionRequested = 1;
+                work->mState = ITEM_GROUP_STATE_DONE;
             }
             return;
     }
 }
 
-void func_020fec88(void) {}
+void NopItemGroupSceneBeforeTransfer(void) {}
 
-void func_020fec84(void) {}
+void NopItemGroupSceneAfterTransfer(void) {}
 
-void func_020febec(struct Unk020fec8c *a0) {
-    s32 v1;
+void SetupItemGroupSceneEnter(struct ItemGroupScene *work) {
+    s32 scene;
 
-    a0->mUnk_00 = 0;
-    v1 = gConsole->mPrevScene;
-    switch (v1) {
+    work->mWaitFrames = 0;
+    scene = gConsole->mPrevScene;
+    switch (scene) {
         default:
             return;
         case 7:
-            func_02102030(0x14, a0->mUnk_1c18, a0->mUnk_1c1a);
+            func_02102030(0x14, work->mTouchX, work->mTouchY);
             return;
         case 0xc:
-            func_02102030(0x14, a0->mUnk_1c18, a0->mUnk_1c1a);
+            func_02102030(0x14, work->mTouchX, work->mTouchY);
             return;
         case 3:
             func_02003d80(0x14);
@@ -230,15 +230,15 @@ void func_020febec(struct Unk020fec8c *a0) {
     }
 }
 
-void func_020feb34(struct Unk020fec8c *a0) {
-    s32 v1;
+void UpdateItemGroupSceneEnter(struct ItemGroupScene *frames) {
+    s32 scene;
 
-    a0->mUnk_00++;
-    if (a0->mUnk_00 <= 0x14) {
+    frames->mWaitFrames++;
+    if (frames->mWaitFrames <= 0x14) {
         return;
     }
-    v1 = gConsole->mPrevScene;
-    switch (v1) {
+    scene = gConsole->mPrevScene;
+    switch (scene) {
         case 3:
         case 4:
         case 0xa:
@@ -255,78 +255,78 @@ void func_020feb34(struct Unk020fec8c *a0) {
     }
 }
 
-void func_020feafc(struct Unk020fec8c *a0) {
+void SetupItemGroupSceneLeave(struct ItemGroupScene *frames) {
     if (gConsole->mNextScene == 3) {
         func_02003c00(0x14);
     }
-    a0->mUnk_00 = 0;
+    frames->mWaitFrames = 0;
 }
 
-void func_020fea64(void) {
-    struct Console *v1;
-    s32 v2;
+void UpdateItemGroupSceneLeave(void) {
+    struct Console *console;
+    s32 nextScene;
 
-    v1 = gConsole;
-    v2 = v1->mNextScene;
-    if (v2 == 3) {
+    console = gConsole;
+    nextScene = console->mNextScene;
+    if (nextScene == 3) {
         if (func_02003a34() == 0) {
             return;
         }
         gConsole->mLeaveDone = 1;
         return;
     }
-    if (v2 == 4) {
-        v1->mLeaveDone = 1;
+    if (nextScene == 4) {
+        console->mLeaveDone = 1;
         return;
     }
-    if (v1->mFadeLevel == 0) {
-        v1->mLeaveDone = 1;
+    if (console->mFadeLevel == 0) {
+        console->mLeaveDone = 1;
     }
 }
 
-static inline struct Unk020fd7f4 *GetKeyboardScene(struct Console *console) {
-    return (struct Unk020fd7f4 *) console->mSceneWork;
+static inline struct KeyboardScene *GetKeyboardScene(struct Console *console) {
+    return (struct KeyboardScene *) console->mSceneWork;
 }
 
-void func_020fe9f4(void) {
-    struct Console *v1;
-    struct Console *v2;
-    struct Unk020fd7f4 *v3;
+void ResetKeyboardInput(void) {
+    struct Console *console;
+    struct Console *current;
+    struct KeyboardScene *keyboard;
 
-    v1 = gConsole;
-    if (v1->mScene != 0x26) {
+    console = gConsole;
+    if (console->mScene != 0x26) {
         return;
     }
-    GetKeyboardScene(v1)->mUnk_00 = 1;
-    v2 = gConsole;
-    if (v2->mScene != 0x26) {
+    GetKeyboardScene(console)->mResult = KEYBOARD_RESULT_ACTIVE;
+    current = gConsole;
+    if (current->mScene != 0x26) {
         return;
     }
-    v3 = GetKeyboardScene(v2);
-    v3->mUnk_30 = 0;
-    data_02145394[0] = 0;
-    FillBgTextBox(0, v3->mUnk_10, 0);
-    func_020fd7f4(v3);
+    keyboard = GetKeyboardScene(current);
+    keyboard->mTextLength = 0;
+    gKeyboardText[0] = 0;
+    FillBgTextBox(0, keyboard->mTextBox, 0);
+    PrintKeyboardText(keyboard);
 }
 
-s32 func_020fe9d4(void) {
-    s32 v1;
-    struct Console *v2;
+s32 GetKeyboardResult(void) {
+    s32 result;
+    struct Console *console;
 
-    v1 = 0;
-    v2 = gConsole;
-    if (v2->mScene == 0x26) {
-        v1 = GetKeyboardScene(v2)->mUnk_00;
+    result = 0;
+    console = gConsole;
+    if (console->mScene == 0x26) {
+        result = GetKeyboardScene(console)->mResult;
     }
-    return v1;
+    return result;
 }
 
-void func_020fe9bc(s32 a0) {
-    gConsole->mKeyboardSettings.mUnk_04 = a0;
+void SetKeyboardSizeKind(s32 sizeKind) {
+    gConsole->mKeyboardSettings.mUnk_04 = sizeKind;
 }
 
-void func_020fe9a4(s32 a0) {
-    gConsole->mKeyboardSettings.mUnk_00 = a0;
+void SetKeyboardStartLayout(s32 layout) {
+    gConsole->mKeyboardSettings.mUnk_00 = layout;
 }
 
 static inline void PrintKeyChars(struct Unk020fe530Y *layer, s32 textBox, u16 *chars, s32 firstKey, s32 lastKey) {
@@ -347,39 +347,40 @@ static inline void PrintKeyChars(struct Unk020fe530Y *layer, s32 textBox, u16 *c
     }
 }
 
-void func_020fe530(struct Unk020fd7f4 *a0) {
-    s32 v1;
-    struct Unk020fe530Y *v2;
-    s32 *v3;
+// Prints the key characters of one layout
+void PrintKeyboardKeys(struct KeyboardScene *keyboard) {
+    s32 layout;
+    struct Unk020fe530Y *screenWork;
+    s32 *dirty;
 
-    v1 = a0->mUnk_1c5c.mUnk_00;
-    v2 = (struct Unk020fe530Y *) &((struct Unk020edfdc *) gConsole->mLayers)->mUnk_528;
-    v3 = &v2->mUnk_24;
-    switch (v1) {
-        case 0:
-            PrintKeyChars(v2, a0->mUnk_14, data_021467e8, 4, 0x30);
+    layout = keyboard->mSettings.mLayout;
+    screenWork = (struct Unk020fe530Y *) &((struct Unk020edfdc *) gConsole->mLayers)->mUnk_528;
+    dirty = &screenWork->mUnk_24;
+    switch (layout) {
+        case KEYBOARD_LAYOUT_US:
+            PrintKeyChars(screenWork, keyboard->mKeyTextBox, gUsKeyChars, 4, 0x30);
             break;
-        case 1:
-            PrintKeyChars(v2, a0->mUnk_14, data_02146708, 4, 0x30);
+        case KEYBOARD_LAYOUT_US_SHIFT:
+            PrintKeyChars(screenWork, keyboard->mKeyTextBox, gUsShiftKeyChars, 4, 0x30);
             break;
-        case 2:
-            PrintKeyChars(v2, a0->mUnk_14, data_02146778, 4, 0x30);
+        case KEYBOARD_LAYOUT_US_CAPS:
+            PrintKeyChars(screenWork, keyboard->mKeyTextBox, gUsCapsKeyChars, 4, 0x30);
             break;
-        case 3:
-            PrintKeyChars(v2, a0->mUnk_14, data_02146858, 9, 0x40);
+        case KEYBOARD_LAYOUT_JP_3:
+            PrintKeyChars(screenWork, keyboard->mKeyTextBox, gJpKeyChars3, 9, 0x40);
             break;
-        case 4:
-            PrintKeyChars(v2, a0->mUnk_14, data_021468dc, 9, 0x40);
+        case KEYBOARD_LAYOUT_JP_4:
+            PrintKeyChars(screenWork, keyboard->mKeyTextBox, gJpKeyChars4, 9, 0x40);
             break;
-        case 5:
-            PrintKeyChars(v2, a0->mUnk_14, data_02146960, 2, 0x39);
+        case KEYBOARD_LAYOUT_EURO:
+            PrintKeyChars(screenWork, keyboard->mKeyTextBox, gEuroKeyChars, 2, 0x39);
             break;
-        case 6:
-            PrintKeyChars(v2, a0->mUnk_14, data_021469e4, 2, 0x39);
+        case KEYBOARD_LAYOUT_MARK_6:
+            PrintKeyChars(screenWork, keyboard->mKeyTextBox, gMarkKeyChars6, 2, 0x39);
             break;
-        case 7:
-            PrintKeyChars(v2, a0->mUnk_14, data_02146a68, 2, 0x39);
+        case KEYBOARD_LAYOUT_MARK_7:
+            PrintKeyChars(screenWork, keyboard->mKeyTextBox, gMarkKeyChars7, 2, 0x39);
             break;
     }
-    *v3 = 1;
+    *dirty = 1;
 }

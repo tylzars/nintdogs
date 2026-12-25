@@ -61,20 +61,20 @@ void QueueHomeClockImages(void) {
         if (dog != 0) {
             cell = slot + 7;
             image = func_020449ac(func_020276f8(dog));
-            func_020ff5e8(2, cell, func_02102cd0(2, cell), image->mUnk_88, image->mUnk_8c, image->mUnk_90, 1, 1);
+            QueueCellImageUpload(2, cell, func_02102cd0(2, cell), image->mUnk_88, image->mUnk_8c, image->mUnk_90, 1, 1);
         }
     }
     v5 = &gConsole->mClock3d;
     v6 = func_02006b68(v5->mPalette);
-    if (func_020fc51c() != 0) {
+    if (IsClockStyleA() != 0) {
         v11 = func_02102cd0(2, 0x10);
         v12 = func_02102cd0(2, 0x11);
         v13 = func_02102cd0(2, 0x12);
         v14 = func_02102cd0(2, 0x13);
-        func_020ff5e8(2, 0x10, v11, v5->mCellLayout, v5->mImages, v6, 0, 1);
-        func_020ff5e8(2, 0x11, v12, v5->mCellLayout, v5->mImages, v6, 1, 1);
-        func_020ff5e8(2, 0x12, v13, v5->mCellLayout, v5->mImages, v6, 2, 1);
-        func_020ff5e8(2, 0x13, v14, v5->mCellLayout, v5->mImages, v6, 3, 1);
+        QueueCellImageUpload(2, 0x10, v11, v5->mCellLayout, v5->mImages, v6, 0, 1);
+        QueueCellImageUpload(2, 0x11, v12, v5->mCellLayout, v5->mImages, v6, 1, 1);
+        QueueCellImageUpload(2, 0x12, v13, v5->mCellLayout, v5->mImages, v6, 2, 1);
+        QueueCellImageUpload(2, 0x13, v14, v5->mCellLayout, v5->mImages, v6, 3, 1);
         func_02102c14(2, 0x10, 1);
         func_02102c14(2, 0x11, 1);
         func_02102c14(2, 0x12, 1);
@@ -87,12 +87,12 @@ void QueueHomeClockImages(void) {
     func_02102c14(2, 0x11, 0);
     func_02102c14(2, 0x12, 0);
     func_02102c14(2, 0x13, 0);
-    func_020ff5e8(2, 0x10, v7, v5->mCellLayout, v5->mImages, v6, 0, 1);
+    QueueCellImageUpload(2, 0x10, v7, v5->mCellLayout, v5->mImages, v6, 0, 1);
     for (v9 = 0; v9 < 0xa; v9++) {
-        func_020ff5e8(2, (u16) (v9 + 0x15), v8, v5->mCellLayout, v5->mImages, v6, (u16) (v9 + 2), 0);
+        QueueCellImageUpload(2, (u16) (v9 + 0x15), v8, v5->mCellLayout, v5->mImages, v6, (u16) (v9 + 2), 0);
     }
-    func_020ff5e8(2, 0x2b, v8, v5->mCellLayout, v5->mImages, v6, 0xd, 0);
-    func_020ff5e8(2, 0x26, v8, v5->mCellLayout, v5->mImages, v6, 0xc, 0);
+    QueueCellImageUpload(2, 0x2b, v8, v5->mCellLayout, v5->mImages, v6, 0xd, 0);
+    QueueCellImageUpload(2, 0x26, v8, v5->mCellLayout, v5->mImages, v6, 0xc, 0);
 }
 
 void UpdateHomeUnlocks(struct HomeScene *home) {

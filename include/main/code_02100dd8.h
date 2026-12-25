@@ -6,8 +6,8 @@
 #include "code_020033f8.h"
 
 struct ItemEntry;
-struct Unk020ffcb4;
-struct Unk02101258B;
+struct AccessoryListScene;
+struct AccessoryRowCells;
 struct Unk02101258W;
 struct Unk021018d0Y;
 struct Unk0210165cZ;
@@ -24,10 +24,10 @@ struct Unk02101258W {
 
 extern struct SceneHandlers data_021458fc;
 
-s32 func_02100dd8(struct Unk020ffcb4 *a0, s32 a1);
-void func_021010b8(struct Unk020ffcb4 *a0, s32 a1);
-void func_02101258(struct Unk020ffcb4 *a0, struct Unk02101258B *a1, struct ItemEntry *a2);
-void func_021013cc(struct Unk02101258B *a0, s32 a1);
+s32 func_02100dd8(struct AccessoryListScene *a0, s32 a1);
+void func_021010b8(struct AccessoryListScene *a0, s32 a1);
+void func_02101258(struct AccessoryListScene *a0, struct AccessoryRowCells *a1, struct ItemEntry *a2);
+void func_021013cc(struct AccessoryRowCells *a0, s32 a1);
 void func_02101448(struct Unk021018d0Y *a0);
 void func_02101478(struct Unk021018d0Y *a0);
 void func_021014a8(struct Unk021018d0Y *a0);

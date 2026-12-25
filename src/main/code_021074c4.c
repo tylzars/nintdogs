@@ -46,7 +46,7 @@ void SetupHomeClockSceneMain(struct HomeClockScene *frames) {
     if (gConsole->mMode != 3) {
         return;
     }
-    func_020fb044(8);
+    RequestPanel(8);
 }
 
 void NopUpdateHomeClockSceneMain(void) {}

@@ -71,10 +71,10 @@ void func_02102340(s32 a0, struct Console *a1) {
     struct Unk02102340Z *v7;
     struct Unk02102340Z *v8;
 
-    v1 = func_020ff0dc(a0, "/keep.bnbl");
-    v2 = func_020ff0dc(a0, "/keep.bncl");
-    v3 = func_020ff0dc(a0, "/keep.nce.bncd");
-    v4 = func_020ff0dc(a0, "/keep.NCLR");
+    v1 = FindConsoleFile(a0, "/keep.bnbl");
+    v2 = FindConsoleFile(a0, "/keep.bncl");
+    v3 = FindConsoleFile(a0, "/keep.nce.bncd");
+    v4 = FindConsoleFile(a0, "/keep.NCLR");
     v5 = (struct Unk02102340Z *) &((struct Unk020edfdc *) &gConsole->mLayers)->mUnk_7bc;
     if (v1 == 0) {
         v5->mUnk_04 = 0;
@@ -298,7 +298,7 @@ static inline void SetDogColumnVisible(s32 a0, s32 a1) {
 
 void func_02101b7c(void) {
     Unk02085d14 *v1;
-    struct Unk020fbde0 *v2;
+    struct CellLayout *v2;
     s16 v3;
     struct Unk02085ce8 *v4;
     s32 v7;
@@ -374,12 +374,12 @@ void func_021018d0(struct Unk021018d0Y *a0) {
     a0->mUnk_00 = 0;
     v15->mUnk_00 = 1;
     v15->mUnk_04 = -1;
-    func_020ff1b4(0xf);
-    v1 = func_020ff0dc(0xf, "/ht_dogSelect_00.bnbl");
-    v2 = func_020ff0dc(0xf, "/ht_dogSelect_00.bncl");
-    v3 = func_020ff0dc(0xf, "/ht_dogSelect_00.bnll");
-    v4 = func_020ff0dc(0xf, "/ht_dogSelect_obj_00.nce.bncd");
-    v5 = func_020ff0dc(0xf, "/ht_dogSelect_obj_00.NCLR");
+    LoadConsoleArchive(0xf);
+    v1 = FindConsoleFile(0xf, "/ht_dogSelect_00.bnbl");
+    v2 = FindConsoleFile(0xf, "/ht_dogSelect_00.bncl");
+    v3 = FindConsoleFile(0xf, "/ht_dogSelect_00.bnll");
+    v4 = FindConsoleFile(0xf, "/ht_dogSelect_obj_00.nce.bncd");
+    v5 = FindConsoleFile(0xf, "/ht_dogSelect_obj_00.NCLR");
     func_0210350c(2, v1);
     func_02103540(2, v2);
     func_021034d8(2, v3);
@@ -563,7 +563,7 @@ void func_021014a8(struct Unk021018d0Y *a0) {
             if (v3 != 0) {
                 v4 = v2 + 3;
                 v5 = func_020449ac(func_020276f8(v3));
-                func_020ff5e8(2, v4, func_02102cd0(2, v4), v5->mUnk_88, v5->mUnk_8c, v5->mUnk_90, 1, 1);
+                QueueCellImageUpload(2, v4, func_02102cd0(2, v4), v5->mUnk_88, v5->mUnk_8c, v5->mUnk_90, 1, 1);
             }
         }
     }
@@ -588,23 +588,23 @@ void func_02101448(struct Unk021018d0Y *a0) {
     }
 }
 
-void func_021013cc(struct Unk02101258B *a0, s32 a1) {
+void func_021013cc(struct AccessoryRowCells *a0, s32 a1) {
 
-    a0->mUnk_00 = a1 + 7;
+    a0->mIconCell = a1 + 7;
     a0->mUnk_02 = a1;
-    a0->mUnk_04 = a1 + 0x13;
+    a0->mNameCell = a1 + 0x13;
     a0->mUnk_06 = a1 + 0xc;
-    a0->mUnk_08[0] = a1 + 0x23;
-    a0->mUnk_08[1] = a1 + 0x1e;
-    a0->mUnk_08[2] = a1 + 0x19;
-    a0->mUnk_0e[0] = a1 + 0x35;
-    a0->mUnk_0e[1] = a1 + 0x30;
-    a0->mUnk_0e[2] = a1 + 0x2b;
-    a0->mUnk_14[0] = a1 + 0x44;
-    a0->mUnk_14[1] = a1 + 0x3f;
-    a0->mUnk_14[2] = a1 + 0x3a;
-    a0->mUnk_1a = a1 + 5;
-    a0->mUnk_1c = a1;
+    a0->mWearButtonCells[0] = a1 + 0x23;
+    a0->mWearButtonCells[1] = a1 + 0x1e;
+    a0->mWearButtonCells[2] = a1 + 0x19;
+    a0->mWornMarkCells[0] = a1 + 0x35;
+    a0->mWornMarkCells[1] = a1 + 0x30;
+    a0->mWornMarkCells[2] = a1 + 0x2b;
+    a0->mDogIconCells[0] = a1 + 0x44;
+    a0->mDogIconCells[1] = a1 + 0x3f;
+    a0->mDogIconCells[2] = a1 + 0x3a;
+    a0->mCountLabel = a1 + 5;
+    a0->mNameLabel = a1;
 }
 
 static inline void ClearAccessoryCountText(u16 *a0) {
@@ -614,7 +614,7 @@ static inline void ClearAccessoryCountText(u16 *a0) {
     *a0 = 0;
 }
 
-void func_02101258(struct Unk020ffcb4 *a0, struct Unk02101258B *a1, struct ItemEntry *a2) {
+void func_02101258(struct AccessoryListScene *a0, struct AccessoryRowCells *a1, struct ItemEntry *a2) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -629,13 +629,13 @@ void func_02101258(struct Unk020ffcb4 *a0, struct Unk02101258B *a1, struct ItemE
     v6 = a2->mId;
     v5 = 0;
     for (i = 0; i < 3; i++) {
-        if (v6 == a0->mUnk_954[i]) {
+        if (v6 == a0->mWornItemIds[i]) {
             v1 = 1;
         } else {
             v1 = 0;
         }
         v5 += v1;
-        if (v6 == a0->mUnk_95a[i]) {
+        if (v6 == a0->mOtherWornItemIds[i]) {
             v1 = 1;
         } else {
             v1 = 0;
@@ -643,18 +643,18 @@ void func_02101258(struct Unk020ffcb4 *a0, struct Unk02101258B *a1, struct ItemE
         v5 += v1;
     }
     v3 = v2 - v5;
-    ClearTextBoxByKey(0, a1->mUnk_04);
-    PrintTextBox(0, gConsole->mLayers[2].mLabelLayout, a1->mUnk_04, a1->mUnk_1c,
+    ClearTextBoxByKey(0, a1->mNameCell);
+    PrintTextBox(0, gConsole->mLayers[2].mLabelLayout, a1->mNameCell, a1->mNameLabel,
                  CopyConsoleMessage(2, 0, a2->mMessageId, 0));
     b8.mUnk_00 = 0x78;
     v4 = v3 / 0xa;
     b8.mUnk_02 = v4 % 0xa + 0x30;
     b8.mUnk_04 = v3 % 0xa + 0x30;
     b8.mUnk_06 = 0;
-    PrintTextBoxFixedPitch(0, gConsole->mLayers[2].mLabelLayout, a1->mUnk_04, a1->mUnk_1a, &b8, 7);
+    PrintTextBoxFixedPitch(0, gConsole->mLayers[2].mLabelLayout, a1->mNameCell, a1->mCountLabel, &b8, 7);
 }
 
-void func_021010b8(struct Unk020ffcb4 *a0, s32 a1) {
+void func_021010b8(struct AccessoryListScene *a0, s32 a1) {
     s32 v1;
     struct ItemEntry *v2;
     s32 v3;
@@ -663,15 +663,15 @@ void func_021010b8(struct Unk020ffcb4 *a0, s32 a1) {
     s32 v9;
     s32 v10;
     struct ItemEntry *v4;
-    struct Unk02101258B b0;
+    struct AccessoryRowCells b0;
 
-    v1 = a0->mUnk_2c.mScroll;
+    v1 = a0->mList.mScroll;
     v2 = 0;
-    v4 = &a0->mUnk_94[v1] - 1;
+    v4 = &a0->mItems[v1] - 1;
     v5 = -1;
     for (v3 = 0; v3 < 5; v3++) {
         v7 = (v1 - 1) + v3;
-        if (v7 >= 0 && v7 < a0->mUnk_04) {
+        if (v7 >= 0 && v7 < a0->mItemCount) {
             v2 = v4;
             if (v4->mId == a1) {
                 v5 = v3;
@@ -683,24 +683,24 @@ void func_021010b8(struct Unk020ffcb4 *a0, s32 a1) {
     if (v5 == -1) {
         return;
     }
-    v9 = (a0->mUnk_2c.mTopSlot + v5) % 5;
+    v9 = (a0->mList.mTopSlot + v5) % 5;
     func_021013cc(&b0, v9);
     func_02101258(a0, &b0, v2);
-    func_02103240(2, v9 + data_02131654[a0->mUnk_14], func_02103268(2, 0x28));
-    func_02102c14(2, (u16) (v9 + data_0213164c[a0->mUnk_14]), 0);
+    func_02103240(2, v9 + gWearButtonCells[a0->mButtonDog], func_02103268(2, 0x28));
+    func_02102c14(2, (u16) (v9 + gWornMarkCells[a0->mButtonDog]), 0);
     v10 = 0;
-    if (a0->mUnk_00 <= 0) {
+    if (a0->mDogCount <= 0) {
         return;
     }
     do {
-        if (v2->mId != a0->mUnk_954[func_0209a094(v10)]) {
-            func_02103240(2, v9 + data_02131654[v10], func_02103268(2, 0x28));
+        if (v2->mId != a0->mWornItemIds[func_0209a094(v10)]) {
+            func_02103240(2, v9 + gWearButtonCells[v10], func_02103268(2, 0x28));
         }
         v10++;
-    } while (v10 < a0->mUnk_00);
+    } while (v10 < a0->mDogCount);
 }
 
-s32 func_02100dd8(struct Unk020ffcb4 *a0, s32 a1) {
+s32 func_02100dd8(struct AccessoryListScene *a0, s32 a1) {
     s32 v1;
     s32 v2;
     struct ItemEntry *v3;
@@ -713,27 +713,27 @@ s32 func_02100dd8(struct Unk020ffcb4 *a0, s32 a1) {
     s32 v14;
     s32 v15;
     s32 v16;
-    struct Unk02101258B b8;
+    struct AccessoryRowCells b8;
 
     v1 = 0;
     v2 = 0;
-    v3 = &a0->mUnk_94[a0->mUnk_0c];
-    v4 = func_0209a094(a0->mUnk_14);
-    v5 = func_02099ff0(a0->mUnk_14);
-    v6 = a0->mUnk_954[v4];
+    v3 = &a0->mItems[a0->mEntryIndex];
+    v4 = func_0209a094(a0->mButtonDog);
+    v5 = func_02099ff0(a0->mButtonDog);
+    v6 = a0->mWornItemIds[v4];
     func_021013cc(&b8, a1);
     v8 = v3->mId;
     for (v7 = 0; v7 < 3; v7++) {
-        v2 += v8 == a0->mUnk_954[v7] ? 1 : 0;
-        v2 += v8 == a0->mUnk_95a[v7] ? 1 : 0;
+        v2 += v8 == a0->mWornItemIds[v7] ? 1 : 0;
+        v2 += v8 == a0->mOtherWornItemIds[v7] ? 1 : 0;
     }
-    if (v5 != 0 && a0->mUnk_14 < a0->mUnk_00) {
-        if (v8 == a0->mUnk_954[v4]) {
+    if (v5 != 0 && a0->mButtonDog < a0->mDogCount) {
+        if (v8 == a0->mWornItemIds[v4]) {
             func_02115428(v4);
             func_020280b0(v5, -1);
-            func_02102c14(2, (u16) (a1 + data_0213164c[a0->mUnk_14]), 0);
-            func_02103240(2, a1 + data_02131654[a0->mUnk_14], func_02103268(2, 0x28));
-            a0->mUnk_954[v4] = -1;
+            func_02102c14(2, (u16) (a1 + gWornMarkCells[a0->mButtonDog]), 0);
+            func_02103240(2, a1 + gWearButtonCells[a0->mButtonDog], func_02103268(2, 0x28));
+            a0->mWornItemIds[v4] = -1;
             func_0208ff8c(0x26);
             func_021010b8(a0, v6);
             func_020a5c0c(v4);
@@ -744,16 +744,16 @@ s32 func_02100dd8(struct Unk020ffcb4 *a0, s32 a1) {
                 func_021154b4(v4, v8);
                 func_020280b0(v5, v3->mId);
                 func_0208e718(v3->mId);
-                func_02102c14(2, (u16) (a1 + data_0213164c[a0->mUnk_14]), 1);
-                func_02103240(2, a1 + data_02131654[a0->mUnk_14], func_02103268(2, 0x29));
-                a0->mUnk_954[v4] = v3->mId;
+                func_02102c14(2, (u16) (a1 + gWornMarkCells[a0->mButtonDog]), 1);
+                func_02103240(2, a1 + gWearButtonCells[a0->mButtonDog], func_02103268(2, 0x29));
+                a0->mWornItemIds[v4] = v3->mId;
                 func_02101258(a0, &b8, v3);
                 v14 = v2 + 1;
                 v15 = v3->mCount;
                 if (v15 <= v14) {
-                    for (v16 = 0; v16 < a0->mUnk_00; v16++) {
-                        if (v3->mId != a0->mUnk_954[func_0209a094(v16)]) {
-                            func_02103240(2, a1 + data_02131654[v16], func_02103268(2, 0x2a));
+                    for (v16 = 0; v16 < a0->mDogCount; v16++) {
+                        if (v3->mId != a0->mWornItemIds[func_0209a094(v16)]) {
+                            func_02103240(2, a1 + gWearButtonCells[v16], func_02103268(2, 0x2a));
                         }
                     }
                 }

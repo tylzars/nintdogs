@@ -80,12 +80,12 @@ void InitDogInfoScene(struct DogInfoScene *scene) {
     scene->mState = 0;
     scene->mNextState = scene->mState;
     request->mSavedChoice = -2;
-    func_020ff1b4(0x40);
-    buttonRects = func_020ff0dc(0x40, "/dogInfo.bnbl");
-    buttonLayout = func_020ff0dc(0x40, "/dogInfo.bncl");
-    buttonImages = func_020ff0dc(0x40, "/fs_dogInfo_obj.nce.bncd");
-    labelLayout = func_020ff0dc(0x40, "/dogInfo.bnll");
-    buttonPalette = func_020ff0dc(0x40, "/fs_dogInfo_obj.NCLR");
+    LoadConsoleArchive(0x40);
+    buttonRects = FindConsoleFile(0x40, "/dogInfo.bnbl");
+    buttonLayout = FindConsoleFile(0x40, "/dogInfo.bncl");
+    buttonImages = FindConsoleFile(0x40, "/fs_dogInfo_obj.nce.bncd");
+    labelLayout = FindConsoleFile(0x40, "/dogInfo.bnll");
+    buttonPalette = FindConsoleFile(0x40, "/fs_dogInfo_obj.NCLR");
     func_0210350c(2, buttonRects);
     func_02103540(2, buttonLayout);
     func_0210334c(2, buttonImages);
@@ -228,7 +228,7 @@ void InitDogInfoScene(struct DogInfoScene *scene) {
             case 11:
                 if (record->mUnk_70 != -1) {
                     struct Unk020cb9f8 *messages = data_02159e30->mUnk_10;
-                    struct ItemEntry *item = func_020ff59c(0, record->mUnk_70);
+                    struct ItemEntry *item = FindItem(0, record->mUnk_70);
 
                     PrintTextBox(0, labelLayout, gDogInfoBoxIds[i], gDogInfoLabelIds[i],
                                  func_020cbbe8(messages, item->mMessageId, NULL));

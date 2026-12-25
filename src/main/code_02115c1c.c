@@ -50,7 +50,7 @@ void func_02115e04(struct ItemObject *a0) {
         return;
     }
     v1 = a0->mWork;
-    func_020fbf44(v1->mUnk_68, v1->mUnk_64, data_02159e74->mUnk_10, v1->mUnk_a4, 0);
+    DrawCellLayout(v1->mUnk_68, v1->mUnk_64, data_02159e74->mUnk_10, v1->mUnk_a4, 0);
 }
 
 void func_02115c1c(struct ItemObject *a0) {

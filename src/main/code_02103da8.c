@@ -57,7 +57,7 @@ struct SceneHandlers data_02145a60 = {0,
                                       func_02104240};
 
 void func_02104360(struct Unk02104240 *a0) {
-    func_020ff1b4(0x10);
+    LoadConsoleArchive(0x10);
     a0->mUnk_00 = 0;
 }
 

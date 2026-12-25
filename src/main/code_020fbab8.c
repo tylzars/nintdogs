@@ -47,30 +47,30 @@
 #include "screen_data_unpack.h"
 #include "sound_archive_open_and_lookup.h"
 
-void func_020fbab8(s32 a0, struct Unk020fb66c *a1) {
-    NNSG2dBinaryFileHeader *v1;
-    NNSG2dBinaryFileHeader *v2;
-    void *v3;
-    NNSG2dBinaryFileHeader *v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+void LoadDcPointDisplay(s32 archiveId, struct DcPointPanel *dcPoint) {
+    NNSG2dBinaryFileHeader *rects;
+    NNSG2dBinaryFileHeader *cellLayout;
+    void *nceData;
+    NNSG2dBinaryFileHeader *paletteData;
+    s32 distance;
+    s32 totalPoints;
+    s32 framesLeft;
+    s32 roundedFrames;
 
-    v1 = func_020ff0dc(a0, "/dc_point.bnbl");
-    v2 = func_020ff0dc(a0, "/dc_point.bncl");
-    v3 = func_020ff0dc(a0, "/dc_point.nce.bncd");
-    v4 = func_020ff0dc(a0, "/dc_point.NCLR");
-    func_0210350c(0, v1);
-    func_02103540(0, v2);
-    func_0210334c(0, v3);
-    func_021032f0(0, v4);
-    v5 = func_020dc900();
-    v7 = data_02159e74->mUnk_04->mUnk_02;
-    v6 = (u16) data_02159e94->mUnk_56;
-    func_020ecdcc(&a1->mUnk_04, 0, 0, 0x17, 2, 0xa, 1, 0);
-    func_020ecdcc(&a1->mUnk_2c, 0, 0xa, 0x1b, 2, (u16) (v5 >> 0xc), 0, 0);
-    v8 = v7 + 0x3b;
-    func_020ecdcc(&a1->mUnk_54, 0, 0xa, 0x20, 2, (u16) (v8 / 0x3c), 1, 0);
-    func_020ecdcc(&a1->mUnk_7c, 0, 0xa, 0x23, 3, v6, 1, 0);
+    rects = FindConsoleFile(archiveId, "/dc_point.bnbl");
+    cellLayout = FindConsoleFile(archiveId, "/dc_point.bncl");
+    nceData = FindConsoleFile(archiveId, "/dc_point.nce.bncd");
+    paletteData = FindConsoleFile(archiveId, "/dc_point.NCLR");
+    func_0210350c(0, rects);
+    func_02103540(0, cellLayout);
+    func_0210334c(0, nceData);
+    func_021032f0(0, paletteData);
+    distance = func_020dc900();
+    framesLeft = data_02159e74->mUnk_04->mUnk_02;
+    totalPoints = (u16) data_02159e94->mUnk_56;
+    func_020ecdcc(&dcPoint->mNoticeNumber, 0, 0, 0x17, 2, 0xa, 1, 0);
+    func_020ecdcc(&dcPoint->mDistanceNumber, 0, 0xa, 0x1b, 2, (u16) (distance >> 0xc), 0, 0);
+    roundedFrames = framesLeft + 0x3b;
+    func_020ecdcc(&dcPoint->mSecondsNumber, 0, 0xa, 0x20, 2, (u16) (roundedFrames / 0x3c), 1, 0);
+    func_020ecdcc(&dcPoint->mTotalNumber, 0, 0xa, 0x23, 3, totalPoints, 1, 0);
 }

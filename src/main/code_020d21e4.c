@@ -216,14 +216,14 @@ void func_020d29f4(s32 *a0, s32 a1, s32 a2) {
     u32 v4;
     u16 v1;
     u32 v3;
-    struct Unk020d1cdcZ *v2;
+    struct BlockFooter *v2;
 
     v1 = 0;
     *a0 = v1;
-    v2 = (struct Unk020d1cdcZ *) ((u8 *) a0 + a1 - 8);
+    v2 = (struct BlockFooter *) ((u8 *) a0 + a1 - 8);
     if (a2 != 0) {
         v6 = 0;
-        v2->mUnk_00 = 0x444f473f;
+        v2->mMagic = 0x444f473f;
         v7 = a1 - 4;
         if (v7 != 0) {
             do {
@@ -231,11 +231,11 @@ void func_020d29f4(s32 *a0, s32 a1, s32 a2) {
                 v1 += v8;
             } while (v6 < v7);
         }
-        v2->mUnk_04 = v1;
+        v2->mChecksum = v1;
         return;
     }
     v3 = 0;
-    v2->mUnk_00 = 0x544f5458;
+    v2->mMagic = 0x544f5458;
     v4 = a1 - 4;
     if (v4 != 0) {
         do {
@@ -243,7 +243,7 @@ void func_020d29f4(s32 *a0, s32 a1, s32 a2) {
             v1 += v5;
         } while (v3 < v4);
     }
-    v2->mUnk_04 = v1 ^ 0xffff;
+    v2->mChecksum = v1 ^ 0xffff;
 }
 
 void *func_020d29e4(struct SaveArea *a0, s32 a1) {

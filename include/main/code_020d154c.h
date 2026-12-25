@@ -3,24 +3,24 @@
 #include "types.h"
 
 struct SaveArea;
-struct Unk020d17a8Y;
-struct Unk020d1cdcZ;
+struct BlockInfo;
+struct BlockFooter;
 struct OwnerProfile;
 
-struct Unk020d17a8Y {
-    /* 0 */ const char *mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ u16 mUnk_08;
+struct BlockInfo {
+    /* 0 */ const char *mName;
+    /* 4 */ s32 mSize;
+    /* 8 */ u16 mCount;
     /* a */ u8 pad_0a[0x2];
 };
 
-struct Unk020d1cdcZ {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
+struct BlockFooter {
+    /* 0 */ s32 mMagic;
+    /* 4 */ u16 mChecksum;
+    /* 6 */ u16 mFlags;
 };
 
-extern const struct Unk020d17a8Y data_02130e50[];
+extern const struct BlockInfo data_02130e50[];
 
 s32 func_020d154c(struct SaveArea *a0);
 s32 func_020d17a8(struct SaveArea *a0, s32 *a1, s32 a2, s32 a3);

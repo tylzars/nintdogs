@@ -69,12 +69,12 @@ void InitBestRecordsScene(struct BestRecordsScene *scene) {
     for (i = 0; i < 4; i++) {
         scene->mRowHasRecord[i] = FALSE;
     }
-    func_020ff1b4(0x17);
-    rects = func_020ff0dc(0x17, "/bestRecords.bnbl");
-    cellLayout = func_020ff0dc(0x17, "/bestRecords.bncl");
-    nceData = func_020ff0dc(0x17, "/fs_bestRecords_obj.nce.bncd");
-    labelLayout = func_020ff0dc(0x17, "/bestRecords.bnll");
-    palette = func_020ff0dc(0x17, "/fs_bestRecords_obj.NCLR");
+    LoadConsoleArchive(0x17);
+    rects = FindConsoleFile(0x17, "/bestRecords.bnbl");
+    cellLayout = FindConsoleFile(0x17, "/bestRecords.bncl");
+    nceData = FindConsoleFile(0x17, "/fs_bestRecords_obj.nce.bncd");
+    labelLayout = FindConsoleFile(0x17, "/bestRecords.bnll");
+    palette = FindConsoleFile(0x17, "/fs_bestRecords_obj.NCLR");
     func_0210350c(2, rects);
     func_02103540(2, cellLayout);
     func_0210334c(2, nceData);
@@ -101,6 +101,6 @@ void InitBestRecordsScene(struct BestRecordsScene *scene) {
     func_020f97b8();
     func_020f9874();
     SetKeepTouchEnabled(FALSE);
-    NNS_FndRecordStateForFrmHeap(func_020ff0ac(), 0x4e464948);
+    NNS_FndRecordStateForFrmHeap(GetConsoleArchiveHeap(), 0x4e464948);
     func_0208ff8c(0x38);
 }

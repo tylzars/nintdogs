@@ -53,12 +53,12 @@ void InitRecycleGroupScene(struct RecycleGroupScene *scene) {
     void *nceData;
 
     greetingShown = &scene->mGreetingShown;
-    func_020ff1b4(0x22);
-    rects = func_020ff0dc(0x22, "/recycle_group.bnbl");
-    cellLayout = func_020ff0dc(0x22, "/recycle_group.bncl");
-    labelLayout = func_020ff0dc(0x22, "/recycle_group.bnll");
-    nceData = func_020ff0dc(0x22, "/item_group_obj.nce.bncd");
-    palette = func_020ff0dc(0x22, "/item_group_obj.NCLR");
+    LoadConsoleArchive(0x22);
+    rects = FindConsoleFile(0x22, "/recycle_group.bnbl");
+    cellLayout = FindConsoleFile(0x22, "/recycle_group.bncl");
+    labelLayout = FindConsoleFile(0x22, "/recycle_group.bnll");
+    nceData = FindConsoleFile(0x22, "/item_group_obj.nce.bncd");
+    palette = FindConsoleFile(0x22, "/item_group_obj.NCLR");
     func_0210350c(2, rects);
     func_02103540(2, cellLayout);
     func_021034d8(2, labelLayout);
@@ -67,7 +67,7 @@ void InitRecycleGroupScene(struct RecycleGroupScene *scene) {
     LoadConsoleSubBg(0x22, "/recycle_group_bg.NCLR", "/recycle_group_bg.NCGR", "", "/recycle_group.NSCR");
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 5;
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
-    func_020ff1b4(0x33);
+    LoadConsoleArchive(0x33);
     LoadConsoleMainBg(0x33, "/ht_shopUp_bg_02.NCLR", "/ht_shopUp_bg_02.NCGR", "/ht_shopUp_bg_02.NSCR",
                       "/ht_shopUp_bg_02.NSCR");
     SetConsoleMessageFile(2, 0, 3);

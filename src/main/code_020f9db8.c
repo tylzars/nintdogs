@@ -196,7 +196,7 @@ void UpdateDsScript(struct Unk020f4f70 *script) {
             script->mWatchTimeLimit = FALSE;
         } else if ((u32) (roundKind - 1) <= 1) {
             params->mState = 5;
-            func_020fb044(3);
+            RequestPanel(3);
             func_020f4ea0();
             script->mWatchTimeLimit = FALSE;
         }
@@ -337,7 +337,7 @@ void UpdateDsScript(struct Unk020f4f70 *script) {
         case 0x10:
             waitFrames = script->mHoldFrames;
             script->mHoldFrames = waitFrames + 1;
-            if ((u32) waitFrames >= (u32) (data_0215a008->mUnk_160.mUnk_18 * 0x3c)) {
+            if ((u32) waitFrames >= (u32) (gPanel->mUnk_160.mUnk_18 * 0x3c)) {
                 return;
             }
             if (waitFrames < 0x136) {
@@ -388,7 +388,7 @@ void UpdateDsScript(struct Unk020f4f70 *script) {
         case 0x17:
             script->mWatchTimeLimit = FALSE;
             StartScriptLine(script, 0x26);
-            func_020fb044(3);
+            RequestPanel(3);
             func_020f4b5c();
             params->mState = 0x18;
             return;
@@ -399,7 +399,7 @@ void UpdateDsScript(struct Unk020f4f70 *script) {
             params->mState = 0x19;
             script->mJudgeTimer = 0x5a;
             func_020f4bec();
-            func_020fb008();
+            ClosePanel();
             return;
         case 0x19:
             endTimer = script->mJudgeTimer;
@@ -411,7 +411,7 @@ void UpdateDsScript(struct Unk020f4f70 *script) {
             OpenDsJudge();
             return;
         case 0x1a:
-            windows = data_0215a008;
+            windows = gPanel;
             if (windows->mPanelId != 0xa) {
                 return;
             }
@@ -489,7 +489,7 @@ void InitScriptScene(struct Unk020f4f70 *state) {
     if (manager->mMode == 6) {
         manager->mUnk_483c = 0x2000;
     }
-    func_020ff1b4(9);
+    LoadConsoleArchive(9);
     state->mSlideLevel = 0;
     state->mUnk_08 = 0;
     state->mUnk_230 = FALSE;
@@ -510,10 +510,10 @@ void InitScriptScene(struct Unk020f4f70 *state) {
         lineChanged = 1;
     }
     if (lineChanged != 0) {
-        rectFile = func_020ff0dc(9, "/script.bnbl");
-        layoutFile = func_020ff0dc(9, "/script.bncl");
-        cellFile = func_020ff0dc(9, "/script.nce.bncd");
-        paletteFile = func_020ff0dc(9, "/script.NCLR");
+        rectFile = FindConsoleFile(9, "/script.bnbl");
+        layoutFile = FindConsoleFile(9, "/script.bncl");
+        cellFile = FindConsoleFile(9, "/script.nce.bncd");
+        paletteFile = FindConsoleFile(9, "/script.NCLR");
         func_0210350c(2, rectFile);
         func_02103540(2, layoutFile);
         func_0210334c(2, cellFile);

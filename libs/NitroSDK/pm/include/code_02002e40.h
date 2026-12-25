@@ -114,7 +114,7 @@ s32 MIi_CpuClearFast(s32 a0, void *a1, s32 a2);
 
 struct RectTable;
 struct Unk020cb9f8;
-struct Unk020fbde0;
+struct CellLayout;
 struct Unk020cb9f8B;
 struct Unk02003970;
 struct Unk02003fa4X;
@@ -361,7 +361,7 @@ struct IconSlot {
 struct Unk02104164 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ struct Unk0211e344B *mUnk_04;
-    /* 08 */ struct Unk020fbde0 *mUnk_08;
+    /* 08 */ struct CellLayout *mUnk_08;
     /* 0c */ void *mUnk_0c;
     /* 10 */ void *mUnk_10;
     /* 14 */ void *mUnk_14;
@@ -688,7 +688,7 @@ struct PanelState {
 struct CellLayer {
     /* 00 */ s32 mTransferPending;
     /* 04 */ struct RectTable *mRects;
-    /* 08 */ struct Unk020fbde0 *mCellLayout;
+    /* 08 */ struct CellLayout *mCellLayout;
     /* 0c */ Unk02085d14 *mImages;
     /* 10 */ struct Unk02073888B *mPalette;
     /* 14 */ void *mChars;

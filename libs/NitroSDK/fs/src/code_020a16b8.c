@@ -73,12 +73,12 @@ void InitDogHotelTopScene(void) {
     struct HotelCountText countText;
     u16 *chars;
 
-    func_020ff1b4(0x2d);
-    rects = func_020ff0dc(0x2d, "/ht_dogHotelTop_00.bnbl");
-    cellLayout = func_020ff0dc(0x2d, "/ht_dogHotelTop_00.bncl");
-    labelLayout = func_020ff0dc(0x2d, "/ht_dogHotelTop_00.bnll");
-    nceData = func_020ff0dc(0x2d, "/ht_dogHotelTop_obj_00.nce.bncd");
-    palette = func_020ff0dc(0x2d, "/ht_dogHotelTop_obj_00.NCLR");
+    LoadConsoleArchive(0x2d);
+    rects = FindConsoleFile(0x2d, "/ht_dogHotelTop_00.bnbl");
+    cellLayout = FindConsoleFile(0x2d, "/ht_dogHotelTop_00.bncl");
+    labelLayout = FindConsoleFile(0x2d, "/ht_dogHotelTop_00.bnll");
+    nceData = FindConsoleFile(0x2d, "/ht_dogHotelTop_obj_00.nce.bncd");
+    palette = FindConsoleFile(0x2d, "/ht_dogHotelTop_obj_00.NCLR");
     func_0210350c(2, rects);
     func_02103540(2, cellLayout);
     func_021034d8(2, labelLayout);
@@ -88,7 +88,7 @@ void InitDogHotelTopScene(void) {
                      "/ht_dogHotelTop_bg_00.NSCR");
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 5;
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
-    func_020ff1b4(0x36);
+    LoadConsoleArchive(0x36);
     LoadConsoleMainBg(0x36, "/ht_shopUp_bg_04.NCLR", "/ht_shopUp_bg_04.NCGR", "/ht_shopUp_bg_04.NSCR",
                       "/ht_shopUp_bg_04.NSCR");
     SetConsoleMessageFile(2, 1, 8);

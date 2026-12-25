@@ -52,14 +52,14 @@ static inline void DrawConsoleLayer3Cells(struct Console *console) {
     struct CellLayer *part;
     void *oam;
     void *cells;
-    struct Unk020fbde0 *layout;
+    struct CellLayout *layout;
     struct Console *state;
 
     part = &((struct Unk020edfdc *) console->mLayers)->mUnk_7bc;
     oam = console->mSubOamBuffer;
-    if (func_020ff0c8() != 0 && (cells = part->mImages) != 0 && (layout = part->mCellLayout) != 0) {
+    if (IsConsoleHeapRecorded() != 0 && (cells = part->mImages) != 0 && (layout = part->mCellLayout) != 0) {
         state = gConsole;
-        func_020fbf44(cells, layout, oam, &((u8(*)[0x800]) & state->mCellStates)[3], state->mUnk_4848 >> 7);
+        DrawCellLayout(cells, layout, oam, &((u8(*)[0x800]) & state->mCellStates)[3], state->mUnk_4848 >> 7);
     }
 }
 
@@ -67,14 +67,14 @@ static inline void DrawConsoleLayer2Cells(struct Console *console) {
     struct Unk02104164 *part;
     void *oam;
     void *cells;
-    struct Unk020fbde0 *layout;
+    struct CellLayout *layout;
     struct Console *state;
 
     part = &((struct Unk020edfdc *) console->mLayers)->mUnk_528;
     oam = console->mSubOamBuffer;
-    if (func_020ff0c8() != 0 && (cells = part->mUnk_0c) != 0 && (layout = part->mUnk_08) != 0) {
+    if (IsConsoleHeapRecorded() != 0 && (cells = part->mUnk_0c) != 0 && (layout = part->mUnk_08) != 0) {
         state = gConsole;
-        func_020fbf44(cells, layout, oam, &((u8(*)[0x800]) & state->mCellStates)[2], state->mUnk_4844 >> 7);
+        DrawCellLayout(cells, layout, oam, &((u8(*)[0x800]) & state->mCellStates)[2], state->mUnk_4844 >> 7);
     }
 }
 

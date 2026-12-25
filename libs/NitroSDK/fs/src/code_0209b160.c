@@ -66,12 +66,12 @@ void InitKennelTopScene(void) {
     void *nceData;
     NNSG2dBinaryFileHeader *palette;
 
-    func_020ff1b4(0x29);
-    rects = func_020ff0dc(0x29, "/ht_kennelTop_00.bnbl");
-    cellLayout = func_020ff0dc(0x29, "/ht_kennelTop_00.bncl");
-    labelLayout = func_020ff0dc(0x29, "/ht_kennelTop_00.bnll");
-    nceData = func_020ff0dc(0x29, "/ht_kennelTop_obj_00.nce.bncd");
-    palette = func_020ff0dc(0x29, "/ht_kennelTop_obj_00.NCLR");
+    LoadConsoleArchive(0x29);
+    rects = FindConsoleFile(0x29, "/ht_kennelTop_00.bnbl");
+    cellLayout = FindConsoleFile(0x29, "/ht_kennelTop_00.bncl");
+    labelLayout = FindConsoleFile(0x29, "/ht_kennelTop_00.bnll");
+    nceData = FindConsoleFile(0x29, "/ht_kennelTop_obj_00.nce.bncd");
+    palette = FindConsoleFile(0x29, "/ht_kennelTop_obj_00.NCLR");
     func_0210350c(2, rects);
     func_02103540(2, cellLayout);
     func_021034d8(2, labelLayout);

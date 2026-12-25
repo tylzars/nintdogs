@@ -18,61 +18,62 @@
 #include "main/code_02103240.h"
 #include "main/code_02103658.h"
 
-void func_02100c38(s32 a0, s32 a1) {
-    s32 v16;
-    s32 v14;
-    s32 v13;
-    s32 v12;
-    s32 v11;
-    s32 v9;
-    s32 v8;
-    s32 v7;
-    s32 v3;
-    s32 v15;
-    s32 v5;
-    struct ItemEntry *v4;
-    s32 v6;
-    struct Unk020ffcb4 *v2;
-    s32 v10;
-    s32 v1;
-    u16 b16[18];
+// Fills one row of the accessory list
+void SetupAccessoryRow(s32 row, s32 itemIndex) {
+    s32 ownedCount;
+    s32 isWorn;
+    s32 unused6;
+    s32 unused5;
+    s32 unused4;
+    s32 unused3;
+    s32 unused2;
+    s32 unused1;
+    s32 usedCount;
+    s32 buttonImage;
+    s32 dogSlot;
+    struct ItemEntry *item;
+    s32 itemId;
+    struct AccessoryListScene *list;
+    s32 dogNumber;
+    s32 index;
+    u16 rowCells[18];
 
-    v1 = a1;
-    v2 = (struct Unk020ffcb4 *) gConsole->mSceneWork;
-    v3 = 0;
-    func_021013cc((struct Unk02101258B *) b16, a0);
-    if (v1 < 0 || v1 >= 0x46) {
-        v1 = 0;
+    index = itemIndex;
+    list = (struct AccessoryListScene *) gConsole->mSceneWork;
+    usedCount = 0;
+    func_021013cc((struct AccessoryRowCells *) rowCells, row);
+    if (index < 0 || index >= 0x46) {
+        index = 0;
     }
-    v4 = &v2->mUnk_94[v1];
-    func_02101258(v2, (struct Unk02101258B *) b16, v4);
-    func_020ff75c(5, 2, b16[0], v4->mIconName, a0);
-    v6 = v4->mId;
-    for (v5 = 0; v5 < 3; v5++) {
-        v3 += v6 == v2->mUnk_954[v5] ? 1 : 0;
-        v3 += v6 == v2->mUnk_95a[v5] ? 1 : 0;
+    item = &list->mItems[index];
+    func_02101258(list, (struct AccessoryRowCells *) rowCells, item);
+    LoadCellImage(5, 2, rowCells[0], item->mIconName, row);
+    itemId = item->mId;
+    for (dogSlot = 0; dogSlot < 3; dogSlot++) {
+        usedCount += itemId == list->mWornItemIds[dogSlot] ? 1 : 0;
+        usedCount += itemId == list->mOtherWornItemIds[dogSlot] ? 1 : 0;
     }
-    v10 = 0;
-    if (v2->mUnk_00 <= 0) {
+    dogNumber = 0;
+    if (list->mDogCount <= 0) {
         return;
     }
-    v11 = 0x28;
-    v12 = 0;
-    v13 = 0x2a;
+    unused4 = 0x28;
+    unused5 = 0;
+    unused6 = 0x2a;
     do {
-        v14 = (v4->mId == v2->mUnk_954[func_0209a094(v10)]);
-        if (v14 != 0) {
-            v15 = 0x29;
+        isWorn = (item->mId == list->mWornItemIds[func_0209a094(dogNumber)]);
+        if (isWorn != 0) {
+            buttonImage = 0x29;
         } else {
-            v16 = v4->mCount;
-            if (v3 >= v16) {
-                v15 = 0x2a;
+            ownedCount = item->mCount;
+            if (usedCount >= ownedCount) {
+                buttonImage = 0x2a;
             } else {
-                v15 = 0x28;
+                buttonImage = 0x28;
             }
         }
-        func_02102c14(2, b16[v10 + 7], v14);
-        func_02103240(2, b16[v10 + 4], func_02103268(2, v15));
-        v10++;
-    } while (v10 < v2->mUnk_00);
+        func_02102c14(2, rowCells[dogNumber + 7], isWorn);
+        func_02103240(2, rowCells[dogNumber + 4], func_02103268(2, buttonImage));
+        dogNumber++;
+    } while (dogNumber < list->mDogCount);
 }

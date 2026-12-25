@@ -6,5 +6,5 @@
 
 struct Clock3d;
 struct Unk0207d42cB;
-s32 func_020fc51c(void);
-s32 func_020fc3f4(struct Clock3d *a0, struct Unk0207d42cB **a1, s32 a2);
+BOOL IsClockStyleA(void);
+s32 LoadClockFiles(struct Clock3d *clock, struct Unk0207d42cB **heap, s32 newStyle);

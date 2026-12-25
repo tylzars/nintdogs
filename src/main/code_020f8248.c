@@ -56,12 +56,12 @@ void InitLiveTestScene(struct Unk020f8248Z *liveTest) {
     NNSG2dBinaryFileHeader *palette;
     Unk02085d14 *nceData;
 
-    func_020ff1b4(9);
+    LoadConsoleArchive(9);
     func_020f9a28();
-    rects = func_020ff0dc(9, "/script.bnbl");
-    cellLayout = func_020ff0dc(9, "/script.bncl");
-    cells = func_020ff0dc(9, "/script.nce.bncd");
-    palette = func_020ff0dc(9, "/script.NCLR");
+    rects = FindConsoleFile(9, "/script.bnbl");
+    cellLayout = FindConsoleFile(9, "/script.bncl");
+    cells = FindConsoleFile(9, "/script.nce.bncd");
+    palette = FindConsoleFile(9, "/script.NCLR");
     func_0210350c(2, rects);
     func_02103540(2, cellLayout);
     func_0210334c(2, cells);

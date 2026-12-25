@@ -884,7 +884,7 @@ struct Unk0203b934_108 *func_020dcbf0(void *a0, s32 a1) {
             } else {
                 switch (data_02159e7c->mUnk_0c) {
                     case 12:
-                        v4 = func_020ff59c(0, data_02159e7c->mUnk_18);
+                        v4 = FindItem(0, data_02159e7c->mUnk_18);
                         v1->mUnk_26 = 5;
                         RequestItemListScene(v4->mCategory, data_02159e7c->mUnk_18);
                         break;
@@ -894,7 +894,7 @@ struct Unk0203b934_108 *func_020dcbf0(void *a0, s32 a1) {
                             v1->mUnk_26 = 2;
                             RequestHomeScene();
                         } else {
-                            v4 = func_020ff59c(0, data_02159e7c->mUnk_18);
+                            v4 = FindItem(0, data_02159e7c->mUnk_18);
                             v1->mUnk_26 = 5;
                             RequestItemListScene(v4->mCategory, data_02159e7c->mUnk_18);
                         }
@@ -1231,7 +1231,7 @@ struct Unk0203b934_108 **func_020dcbdc(void) {
     return &data_02159e94;
 }
 
-struct Unk020ff4d4Y *func_020dcbd0(s32 a0) {
+struct OwnedItem *func_020dcbd0(s32 a0) {
     return func_020cf4e4(a0);
 }
 

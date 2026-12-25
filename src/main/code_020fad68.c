@@ -50,37 +50,37 @@
 #include "main/code_02108e70.h"
 #include "main/code_02109614.h"
 
-struct PanelHandlers data_02144f5c = {
-    func_020fadac, func_020fada8, func_020fad88, func_020fad84,
-    func_020fada4, func_020fad8c, func_020fad80, func_020fad68,
+struct PanelHandlers gEmptyPanelHandlers = {
+    NopInitEmptyPanel,      NopAdvanceEmptyPanel,  NopSetupEmptyPanelMain,  NopAdvanceEmptyPanelMain,
+    NopSetupEmptyPanelOpen, AdvanceEmptyPanelOpen, NopSetupEmptyPanelClose, AdvanceEmptyPanelClose,
 };
 
-s32 func_020fadb0(s32 a0) {
-    s32 v1;
+BOOL IsCurrentPanel(s32 panelId) {
+    s32 isPanel;
 
-    v1 = 0;
-    if (data_0215a008->mPanelId == a0) {
-        v1 = 1;
+    isPanel = FALSE;
+    if (gPanel->mPanelId == panelId) {
+        isPanel = TRUE;
     }
-    return v1;
+    return isPanel;
 }
 
-void func_020fadac(void) {}
+void NopInitEmptyPanel(void) {}
 
-void func_020fada8(void) {}
+void NopAdvanceEmptyPanel(void) {}
 
-void func_020fada4(void) {}
+void NopSetupEmptyPanelOpen(void) {}
 
-void func_020fad8c(void) {
-    data_0215a008->mOpenDone = 1;
+void AdvanceEmptyPanelOpen(void) {
+    gPanel->mOpenDone = TRUE;
 }
 
-void func_020fad88(void) {}
+void NopSetupEmptyPanelMain(void) {}
 
-void func_020fad84(void) {}
+void NopAdvanceEmptyPanelMain(void) {}
 
-void func_020fad80(void) {}
+void NopSetupEmptyPanelClose(void) {}
 
-void func_020fad68(void) {
-    data_0215a008->mCloseDone = 1;
+void AdvanceEmptyPanelClose(void) {
+    gPanel->mCloseDone = TRUE;
 }

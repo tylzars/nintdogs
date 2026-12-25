@@ -102,14 +102,14 @@ void SetScriptNextOpen(s32 open) {
         return;
     }
     if (open != 0) {
-        if (data_0215a008->mPanelId == 0xd) {
+        if (gPanel->mPanelId == 0xd) {
             return;
         }
-        func_020fb044(0xd);
+        RequestPanel(0xd);
         return;
     }
-    if (data_0215a008->mPanelId != 0xd) {
+    if (gPanel->mPanelId != 0xd) {
         return;
     }
-    func_020fb008();
+    ClosePanel();
 }

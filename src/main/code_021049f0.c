@@ -79,10 +79,10 @@ void func_02105214(struct Unk02105214 *a0) {
     a0->mUnk_10 = 0;
     a0->mUnk_14 = 0;
     a0->mUnk_18 = 0x1000;
-    v1 = func_020ff0dc(0x1a, "/showerMode.bnbl");
-    v2 = func_020ff0dc(0x1a, "/showerMode.bncl");
-    v3 = func_020ff0dc(0x1a, "/showerMode.nce.bncd");
-    v4 = func_020ff0dc(0x1a, "/showerMode_obj.NCLR");
+    v1 = FindConsoleFile(0x1a, "/showerMode.bnbl");
+    v2 = FindConsoleFile(0x1a, "/showerMode.bncl");
+    v3 = FindConsoleFile(0x1a, "/showerMode.nce.bncd");
+    v4 = FindConsoleFile(0x1a, "/showerMode_obj.NCLR");
     func_0210350c(0, v1);
     func_02103540(0, v2);
     func_0210334c(0, v3);
@@ -191,21 +191,21 @@ void func_02104f2c(struct Unk02105214 *a0) {
 void func_02104f28(void) {}
 
 void func_02104f10(void) {
-    data_0215a008->mOpenDone = 1;
+    gPanel->mOpenDone = 1;
 }
 
 void func_02104f0c(void) {}
 
 void func_02104ef4(void) {
-    data_0215a008->mCloseDone = 1;
+    gPanel->mCloseDone = 1;
 }
 
 s32 func_02104ec4(void) {
     s32 v1;
 
     v1 = 0;
-    if (func_020fadb0(8) != 0) {
-        v1 = data_0215a008->mWork.mUnk_00;
+    if (IsCurrentPanel(8) != 0) {
+        v1 = gPanel->mWork.mUnk_00;
     }
     return v1;
 }
@@ -239,7 +239,7 @@ void func_02104c8c(struct Unk02104de0 *a0) {
             func_020ecc78(&a0->mUnk_08, v2->mNow.mDateHour.mMonth);
             func_020ecc78(&a0->mUnk_30, v2->mNow.mDateHour.mDay);
         }
-        func_020fc27c(0, 1, 2, 0xffff);
+        DrawClockHands(0, 1, 2, CLOCK_HAND_NONE);
         if (a0->mUnk_04 == 1) {
             v3 = &gConsole->mClock3d;
             func_0210350c(0, 0);
@@ -295,7 +295,7 @@ void func_02104ab8(void) {
 }
 
 void func_02104aa0(void) {
-    data_0215a008->mOpenDone = 1;
+    gPanel->mOpenDone = 1;
 }
 
 void func_02104a9c(void) {}
@@ -311,5 +311,5 @@ void func_021049f0(void) {
         func_02102c14(0, (u16) (v1 + 4), 0);
     }
     func_02102c14(0, 0xe, 0);
-    data_0215a008->mCloseDone = 1;
+    gPanel->mCloseDone = 1;
 }

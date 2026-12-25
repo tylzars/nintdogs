@@ -4,4 +4,4 @@
 #include "frame_heap_create_allocate_and_free.h"
 #include "screen_data_unpack.h"
 
-void *func_020ff0dc(s32 a0, char *a1);
+void *FindConsoleFile(s32 archiveId, char *name);

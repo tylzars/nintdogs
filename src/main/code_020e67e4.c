@@ -173,7 +173,7 @@ void func_020e67e4(struct DogShowModeWork *a0) {
             }
             return;
         case 0x802:
-            if (data_0215a008->mPanelId != 9) {
+            if (gPanel->mPanelId != 9) {
                 return;
             }
             a0->mState = 0x803;

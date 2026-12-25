@@ -89,13 +89,13 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
     request = &scene->mRequest;
     func_020cf170(&scene->mProfile);
     scene->mRequest.mSavedChoice = -2;
-    func_020ff1b4(0x13);
-    func_020c6c18(func_020ff0ac(), scene->mProfile.mUnk_58B, &scene->mIconImage);
-    buttonRects = func_020ff0dc(0x13, "/ownerInfo.bnbl");
-    buttonLayout = func_020ff0dc(0x13, "/ownerInfo.bncl");
-    buttonImages = func_020ff0dc(0x13, "/fs_ownerInfo_obj.nce.bncd");
-    labelLayout = func_020ff0dc(0x13, "/ownerInfo.bnll");
-    buttonPalette = func_020ff0dc(0x13, "/fs_ownerInfo_obj.NCLR");
+    LoadConsoleArchive(0x13);
+    func_020c6c18(GetConsoleArchiveHeap(), scene->mProfile.mUnk_58B, &scene->mIconImage);
+    buttonRects = FindConsoleFile(0x13, "/ownerInfo.bnbl");
+    buttonLayout = FindConsoleFile(0x13, "/ownerInfo.bncl");
+    buttonImages = FindConsoleFile(0x13, "/fs_ownerInfo_obj.nce.bncd");
+    labelLayout = FindConsoleFile(0x13, "/ownerInfo.bnll");
+    buttonPalette = FindConsoleFile(0x13, "/fs_ownerInfo_obj.NCLR");
     func_0210350c(2, buttonRects);
     func_02103540(2, buttonLayout);
     func_0210334c(2, buttonImages);
@@ -155,15 +155,16 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
             }
         }
     }
-    func_020ff5e8(2, 7, 0xa, scene->mIconImage.mCellLayout, scene->mIconImage.mNceData, scene->mIconImage.mPalette, 0,
-                  0);
+    QueueCellImageUpload(2, 7, 0xa, scene->mIconImage.mCellLayout, scene->mIconImage.mNceData,
+                         scene->mIconImage.mPalette, 0, 0);
     markIndex = 0;
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
         record = func_01ffdb08((s16) dogIndex);
         if (record != NULL) {
             icon = func_020449ac(func_020276f8(record));
             cellId = gOwnerInfoDogCellIds[markIndex];
-            func_020ff5e8(2, cellId, func_02102cd0(2, cellId), icon->mUnk_88, icon->mUnk_8c, icon->mUnk_90, 0, 0);
+            QueueCellImageUpload(2, cellId, func_02102cd0(2, cellId), icon->mUnk_88, icon->mUnk_8c, icon->mUnk_90, 0,
+                                 0);
             markIndex++;
         }
     }
@@ -433,7 +434,7 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
                     struct Unkov006_02162ef8C *screenData;
 
                     scene->mBlendLevel = 0;
-                    if (NNS_G2dGetUnpackedScreenData(func_020ff0dc(0x13, "fs_ownerEdit_bg.NSCR"), &screenData) != 0) {
+                    if (NNS_G2dGetUnpackedScreenData(FindConsoleFile(0x13, "fs_ownerEdit_bg.NSCR"), &screenData) != 0) {
                         NNS_GfdRegisterNewVramTransferTask(0x19, 0, &screenData->mUnk_0c, 0x800);
                     }
                     scene->mInfoBgLoaded = 0;
@@ -615,7 +616,7 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
                     struct Unkov006_02162ef8C *screenData;
 
                     scene->mBlendLevel = 0;
-                    if (NNS_G2dGetUnpackedScreenData(func_020ff0dc(0x13, "fs_ownerInfo_bg.NSCR"), &screenData) != 0) {
+                    if (NNS_G2dGetUnpackedScreenData(FindConsoleFile(0x13, "fs_ownerInfo_bg.NSCR"), &screenData) != 0) {
                         NNS_GfdRegisterNewVramTransferTask(0x19, 0, &screenData->mUnk_0c, 0x800);
                     }
                     scene->mInfoBgLoaded = 1;

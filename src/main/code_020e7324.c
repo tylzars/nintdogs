@@ -40,7 +40,7 @@
 #include "code_02080b4c.h"
 #include "vram_transfer_queue.h"
 
-const struct Unk020e6d60Z data_02131624[5] = {
+const struct RoundInfo data_02131624[5] = {
     {0, 2, 1200}, {1, 2, 1800}, {0, 2, 1200}, {1, 2, 1800}, {2, 2, 1200},
 };
 
@@ -184,10 +184,10 @@ void func_020e76f8(struct DogShowModeWork *a0) {
     s32 v2;
     s32 v3;
     s32 v4;
-    const struct Unk020e6d60Z *v5;
+    const struct RoundInfo *v5;
 
     v5 = &data_02131624[a0->mRoundIndex];
-    a0->mTimer = v5->mUnk_04;
+    a0->mTimer = v5->mFrameCount;
     a0->mMatchCount = 0;
     a0->mUnk_24 = 0;
     a0->mUnk_26 = 0;

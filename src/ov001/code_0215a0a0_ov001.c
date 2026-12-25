@@ -105,7 +105,7 @@ void UpdateTrainingBook(void) {
     ResetOamBuffer_inline(gConsole->mMainOamBuffer);
     ResetOamBuffer_inline(gConsole->mSubOamBuffer);
     work = gTrainingBook;
-    func_020fbf44(work->mUnk_c164, work->mUnk_c160, gConsole->mSubOamBuffer, work->mUnk_c034, 0);
+    DrawCellLayout(work->mUnk_c164, work->mUnk_c160, gConsole->mSubOamBuffer, work->mUnk_c034, 0);
 }
 
 void DrawTrainingBook(void) {

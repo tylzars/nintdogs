@@ -248,7 +248,7 @@ s32 func_020d0928(s32 a0) {
     struct SaveArea *v21;
     u32 v22;
     struct SaveArea *v23;
-    struct Unk020d1cdcZ *v24;
+    struct BlockFooter *v24;
 
     v1 = 0;
     data_02159e38->mUnk_00 = 1;
@@ -265,7 +265,7 @@ s32 func_020d0928(s32 a0) {
     if (v3 != 0) {
         v5 = func_020d28d8(0, 0);
         v24 = v5->mBuffers[0] + v5->mEntrySize - 8;
-        if (v24->mUnk_00 == 0x544f5458) {
+        if (v24->mMagic == 0x544f5458) {
             v1 = 1;
         }
     }

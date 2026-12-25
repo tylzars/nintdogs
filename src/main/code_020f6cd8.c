@@ -172,7 +172,7 @@ void *func_020f72ec(s32 a0) {
     struct Unk020f8f04B *v1;
     s32 v2;
 
-    v1 = &data_0215a008->mUnk_160;
+    v1 = &gPanel->mUnk_160;
     v2 = GetDsRoundKind();
     switch (v2) {
         case 1:
@@ -182,7 +182,7 @@ void *func_020f72ec(s32 a0) {
             if (a0 == 0xa) {
                 return (void *) GetDsTrickText();
             }
-            return func_020f75b0((&data_0215a008->mUnk_160.mUnk_04)[a0]);
+            return func_020f75b0((&gPanel->mUnk_160.mUnk_04)[a0]);
         case 2:
             if (a0 == 0xa) {
                 return (void *) GetDsTrickText();
@@ -367,7 +367,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
             FormatDecimal(func_020e1c8c(data_02159e7c->mUnk_06, data_02159e74->mUnk_00, entry) / 100, data_02159ed8);
             return data_02159ed8;
         case 0x30011:
-            FormatDecimal(data_0215a008->mUnk_160.mUnk_18, gScriptNumberText);
+            FormatDecimal(gPanel->mUnk_160.mUnk_18, gScriptNumberText);
             return gScriptNumberText;
         case 0x3000b:
             FormatDecimal(GetScriptSceneWork(gConsole)->mUnk_234, gScriptNumberText);

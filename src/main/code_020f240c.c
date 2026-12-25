@@ -33,7 +33,7 @@ struct ObjShapeSize gObjShapeSizes[16] = {
     {8, 8},    {0x10, 0x10}, {0x20, 0x20}, {0x40, 0x40}, {0x10, 8}, {0x20, 8}, {0x20, 0x10}, {0x40, 0x20},
     {8, 0x10}, {8, 0x20},    {0x10, 0x20}, {0x20, 0x40}, {0, 0},    {0, 0},    {0, 0},       {0, 0}};
 
-void InitObjTextBox(struct TextBox *box, Unk02085d14 *cells, struct Unk020fbde0 *cellLayout, s32 cellEntry, s32 layer,
+void InitObjTextBox(struct TextBox *box, Unk02085d14 *cells, struct CellLayout *cellLayout, s32 cellEntry, s32 layer,
                     s32 vramBase) {
     s32 i;
     s32 objX;
@@ -53,7 +53,7 @@ void InitObjTextBox(struct TextBox *box, Unk02085d14 *cells, struct Unk020fbde0 
     s32 shape;
 
     chars = gTextBoxPool->mUnk_6b18.mUnk_830;
-    entryIndex = cellLayout->mUnk_08[cellEntry].mUnk_04;
+    entryIndex = cellLayout->mCells[cellEntry].mImage;
     parts = &box->mUnk_18B;
     objCount = GetLayoutEntryRecordCount(cells, entryIndex);
     size = GetLayoutEntry(cells, entryIndex);

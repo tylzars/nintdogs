@@ -150,7 +150,7 @@ s32 func_0209ab74(struct ItemEntry *a0, s32 a1, s32 a2) {
     s32 v4;
     s32 v5;
 
-    v1 = data_021482b8;
+    v1 = gItemTable;
     v2 = a0;
     v3 = 0;
     while (v1->mCategory != -1) {
@@ -204,10 +204,10 @@ s32 func_0209a9fc(struct ItemEntry *a0, s32 a1, s32 a2) {
     s32 v4;
     s32 v11;
 
-    v1 = data_021482b8;
+    v1 = gItemTable;
     v2 = a0;
     v4 = 0;
-    func_020ff4d4();
+    RefreshItemCounts();
     while (v1->mCategory != -1) {
         v6 = 0;
         if (a2 == 4) {
@@ -235,10 +235,10 @@ s32 func_0209a868(struct ItemEntry *a0, s32 a1, s32 a2) {
     s32 v4;
     s32 v11;
 
-    v1 = data_021482b8;
+    v1 = gItemTable;
     v2 = a0;
     v4 = 0;
-    func_020ff4d4();
+    RefreshItemCounts();
     while (v1->mCategory != -1) {
         v6 = 0;
         if (a2 == 4) {
@@ -271,10 +271,10 @@ s32 func_0209a64c(struct ItemEntry *a0, s32 a1, s32 a2) {
     s32 v12;
     s32 v13;
 
-    v1 = data_021482b8;
+    v1 = gItemTable;
     v2 = a0;
     v4 = 0;
-    func_020ff4d4();
+    RefreshItemCounts();
     while (v1->mCategory != -1) {
         v6 = 0;
         if (a2 == 4) {
@@ -307,8 +307,8 @@ s32 func_0209a5a0(struct ItemEntry *a0, s32 a1, s32 a2) {
     v1 = a0;
     v2 = 0;
     v4 = func_020cece8();
-    v3 = data_021482b8;
-    func_020ff4d4();
+    v3 = gItemTable;
+    RefreshItemCounts();
     while (v3->mCategory != -1) {
         if (v3->mKind == a2 && v3->mCount != 0 && ((v3->mShopBits & 0x100) == 0 || v4 != v3->mId)) {
             *v1 = *v3;

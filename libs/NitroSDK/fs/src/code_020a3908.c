@@ -108,12 +108,12 @@ void InitTrickListScene(struct TrickListScene *scene) {
     u16 cellIds[4];
 
     params = scene->mParams;
-    func_020ff1b4(0x42);
-    rects = func_020ff0dc(0x42, "/trickList.bnbl");
-    cellLayout = func_020ff0dc(0x42, "/trickList.bncl");
-    labelLayout = func_020ff0dc(0x42, "/trickList.bnll");
-    nceData = func_020ff0dc(0x42, "/fs_trickList_obj.nce.bncd");
-    palette = func_020ff0dc(0x42, "/fs_trickList_obj.NCLR");
+    LoadConsoleArchive(0x42);
+    rects = FindConsoleFile(0x42, "/trickList.bnbl");
+    cellLayout = FindConsoleFile(0x42, "/trickList.bncl");
+    labelLayout = FindConsoleFile(0x42, "/trickList.bnll");
+    nceData = FindConsoleFile(0x42, "/fs_trickList_obj.nce.bncd");
+    palette = FindConsoleFile(0x42, "/fs_trickList_obj.NCLR");
     func_0210350c(2, rects);
     func_02103540(2, cellLayout);
     func_021034d8(2, labelLayout);
@@ -467,7 +467,7 @@ BOOL TryPickHotelDog(struct HotelSelectScene *scene, s32 rect) {
 void SetupHotelSelectDogs(struct HotelSelectScene *scene) {
     struct HotelSelectScene *self = scene;
     Unk02085d14 *nceData;
-    struct Unk020fbde0 *cellLayout;
+    struct CellLayout *cellLayout;
     struct Unk02085ce8 *labelLayout;
     struct CellLayer *layerData;
     s32 i;
@@ -493,10 +493,11 @@ void SetupHotelSelectDogs(struct HotelSelectScene *scene) {
             if (self->mPickSource == PICK_SOURCE_HOTEL) {
                 homePalette = 2;
             }
-            func_020c6a7c(func_020ff0ac(), homeDog->mUnk_00, homeDog->mUnk_02, &self->mHomeDogIcons[i]);
-            func_020ff5e8(2, self->mHomeDogCells[i].mIconCellId, func_02102cd0(2, self->mHomeDogCells[i].mIconCellId),
-                          self->mHomeDogIcons[i].mCellLayout, self->mHomeDogIcons[i].mNceData,
-                          self->mHomeDogIcons[i].mPalette, sourceIndex, homePalette);
+            func_020c6a7c(GetConsoleArchiveHeap(), homeDog->mUnk_00, homeDog->mUnk_02, &self->mHomeDogIcons[i]);
+            QueueCellImageUpload(2, self->mHomeDogCells[i].mIconCellId,
+                                 func_02102cd0(2, self->mHomeDogCells[i].mIconCellId),
+                                 self->mHomeDogIcons[i].mCellLayout, self->mHomeDogIcons[i].mNceData,
+                                 self->mHomeDogIcons[i].mPalette, sourceIndex, homePalette);
         }
     }
     for (i = 0; i < self->mHotelDogCount; i++) {
@@ -518,11 +519,11 @@ void SetupHotelSelectDogs(struct HotelSelectScene *scene) {
             if (self->mPickSource == PICK_SOURCE_HOME) {
                 hotelPalette = 2;
             }
-            func_020c6a7c(func_020ff0ac(), hotelDog->mUnk_00, hotelDog->mUnk_02, &self->mHotelDogIcons[i]);
-            func_020ff5e8(2, self->mHomeDogCells[entry].mIconCellId,
-                          func_02102cd0(2, self->mHomeDogCells[entry].mIconCellId), self->mHotelDogIcons[i].mCellLayout,
-                          self->mHotelDogIcons[i].mNceData, self->mHotelDogIcons[i].mPalette, hotelSourceIndex,
-                          hotelPalette);
+            func_020c6a7c(GetConsoleArchiveHeap(), hotelDog->mUnk_00, hotelDog->mUnk_02, &self->mHotelDogIcons[i]);
+            QueueCellImageUpload(2, self->mHomeDogCells[entry].mIconCellId,
+                                 func_02102cd0(2, self->mHomeDogCells[entry].mIconCellId),
+                                 self->mHotelDogIcons[i].mCellLayout, self->mHotelDogIcons[i].mNceData,
+                                 self->mHotelDogIcons[i].mPalette, hotelSourceIndex, hotelPalette);
         }
     }
 }

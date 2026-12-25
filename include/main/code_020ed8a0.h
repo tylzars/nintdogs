@@ -5,7 +5,7 @@
 #include "code_02005e68.h"
 #include "code_020033f8.h"
 
-struct Unk020fbde0;
+struct CellLayout;
 struct CellState;
 struct Unk02085ce8;
 struct CellLayer;
@@ -66,7 +66,7 @@ struct Unkov001_0215c540 {
     /* c154 */ s32 mUnk_c154;
     /* c158 */ s32 mUnk_c158;
     /* c15c */ void *mUnk_c15c;
-    /* c160 */ struct Unk020fbde0 *mUnk_c160;
+    /* c160 */ struct CellLayout *mUnk_c160;
     /* c164 */ void *mUnk_c164;
     /* c168 */ struct Unk02085ce8 *mUnk_c168;
     /* c16c */ s32 *mUnk_c16c[14];

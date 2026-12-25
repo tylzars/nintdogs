@@ -1,14 +1,27 @@
 #pragma once
 
 #include "types.h"
+// KeyboardSettings.mLayout
+#define KEYBOARD_LAYOUT_US 0
+#define KEYBOARD_LAYOUT_US_SHIFT 1
+#define KEYBOARD_LAYOUT_US_CAPS 2
+#define KEYBOARD_LAYOUT_JP_3 3
+#define KEYBOARD_LAYOUT_JP_4 4
+#define KEYBOARD_LAYOUT_EURO 5
+#define KEYBOARD_LAYOUT_MARK_6 6
+#define KEYBOARD_LAYOUT_MARK_7 7
+// KeyboardSettings.mSizeKind
+#define KEYBOARD_SIZE_SHORT 0
+#define KEYBOARD_SIZE_MIDDLE 1
+#define KEYBOARD_SIZE_LONG 2
 
-struct Unk020fd7f4;
+struct KeyboardScene;
 struct SceneHandlers;
 
-extern u8 *data_02145340[];
-extern struct SceneHandlers data_02145360;
+extern u8 *gKeyboardLayoutStems[];
+extern struct SceneHandlers gKeyboardSceneHandlers;
 
-void func_020fda08(struct Unk020fd7f4 *a0);
-void func_020fdd04(struct Unk020fd7f4 *a0);
-void func_020fde04(struct Unk020fd7f4 *a0);
-void func_020fdfd4(struct Unk020fd7f4 *a0, s32 a1, s32 a2);
+void InitKeyboardScene(struct KeyboardScene *keyboard);
+void ShowKeyboardTextFrame(struct KeyboardScene *keyboard);
+void InitKeyboardText(struct KeyboardScene *keyboard);
+void SetupKeyboardLayout(struct KeyboardScene *keyboard, s32 layout, s32 playSound);

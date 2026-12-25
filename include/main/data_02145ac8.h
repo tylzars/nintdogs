@@ -8,4 +8,4 @@
 #include "code_020033f8.h"
 
 extern struct SceneHandlers *gConsoleSceneHandlers[];
-extern struct Unk020ff1b4X gConsoleArchiveNames[73];
+extern struct ArchiveName gConsoleArchiveNames[73];

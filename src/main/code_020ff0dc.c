@@ -45,30 +45,31 @@
 #include "screen_data_unpack.h"
 #include "main/data_02146408.h"
 
-char *data_021456a4[10] = {"og0", "og1", "og2", "og3", "og4", "og5", "og6", "og7", "og8", "og9"};
+char *gConsoleMountNames[10] = {"og0", "og1", "og2", "og3", "og4", "og5", "og6", "og7", "og8", "og9"};
 
-void *func_020ff0dc(s32 a0, char *a1) {
-    NNSG2dBinaryFileHeader *v1;
-    NNSG2dBinaryFileHeader *v2;
-    s32 v3;
-    char b0[68];
+// Finds a file, in a mounted console archive when an archive id is given
+void *FindConsoleFile(s32 archiveId, char *name) {
+    NNSG2dBinaryFileHeader *file;
+    NNSG2dBinaryFileHeader *found;
+    s32 slot;
+    char path[68];
 
-    v1 = 0;
-    if ((u8) *a1 == 0) {
-        return v1;
+    file = NULL;
+    if ((u8) *name == 0) {
+        return file;
     }
-    if (a0 == 0) {
-        v1 = func_020c7790(a1);
-    } else if (data_0215a028->mHeapStateRecorded) {
-        for (v3 = 0; v3 < 10; v3++) {
-            if ((void *) (&data_0215a028->mArchives)[v3].mId == (void *) a0) {
-                snprintf(b0, 0x40, "%s:%s", data_021456a4[v3], a1);
-                v2 = ArchiveFileGetAddress(b0);
-                if (v2) {
-                    return v2;
+    if (archiveId == 0) {
+        file = func_020c7790(name);
+    } else if (gConsoleArchives->mHeapStateRecorded) {
+        for (slot = 0; slot < 10; slot++) {
+            if ((void *) (&gConsoleArchives->mArchives)[slot].mId == (void *) archiveId) {
+                snprintf(path, 0x40, "%s:%s", gConsoleMountNames[slot], name);
+                found = ArchiveFileGetAddress(path);
+                if (found) {
+                    return found;
                 }
             }
         }
     }
-    return v1;
+    return file;
 }

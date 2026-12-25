@@ -74,7 +74,7 @@ void SetupHomeSceneMain(struct HomeScene *frames) {
     if (gConsole->mMode != 3) {
         return;
     }
-    func_020fb044(8);
+    RequestPanel(8);
 }
 
 static inline void DisableOtherHomeButtons(struct HomeScene *home, struct TouchButton *pressed) {
@@ -370,7 +370,7 @@ void SetupHomeSceneEnter(struct HomeScene *home) {
         if (dog != 0) {
             cell = slot + 6;
             image = func_020449ac(func_020276f8(dog));
-            func_020ff5e8(2, cell, func_02102cd0(2, cell), image->mUnk_88, image->mUnk_8c, image->mUnk_90, 1, 1);
+            QueueCellImageUpload(2, cell, func_02102cd0(2, cell), image->mUnk_88, image->mUnk_8c, image->mUnk_90, 1, 1);
         }
     }
 }

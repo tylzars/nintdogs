@@ -123,7 +123,7 @@ struct Console *CreateConsole(s32 kind, struct Unk0207d42cB **heap) {
     gConsole = console;
     MIi_CpuClear16(*(u16 *) &b0, console, 0x1116c);
     console->mMode = kind;
-    func_020ff3ac(console, heap);
+    InitConsoleArchives(console, heap);
     InitConsole(console);
     kindSwitch = console->mMode;
     switch (kindSwitch) {
@@ -136,15 +136,15 @@ struct Console *CreateConsole(s32 kind, struct Unk0207d42cB **heap) {
         case 0xc:
         case 0xe:
             console->mUnk_48b0 = 1;
-            func_020fc3f4(&console->mClock3d, heap, func_020ceb98());
+            LoadClockFiles(&console->mClock3d, heap, func_020ceb98());
             if (func_020ceb30() != 0) {
-                if (func_020fc51c() != 0) {
-                    func_020fb044(6);
+                if (IsClockStyleA() != 0) {
+                    RequestPanel(6);
                 } else {
-                    func_020fb044(7);
+                    RequestPanel(7);
                 }
             } else {
-                func_020fb008();
+                ClosePanel();
             }
             break;
         case 1:
@@ -157,7 +157,7 @@ struct Console *CreateConsole(s32 kind, struct Unk0207d42cB **heap) {
         case 0xa:
         case 0xb:
         default:
-            func_020fb044(0);
+            RequestPanel(0);
             console->mUnk_48b0 = 0;
             break;
     }
@@ -280,7 +280,7 @@ void InitConsole(struct Console *console) {
     current = gConsole;
     current->mTransferMask |= -1;
     func_021024a8();
-    func_020fb108(&console->mPanel);
+    InitPanel(&console->mPanel);
     gConsole->mFadeEnabled = 1;
 }
 
@@ -321,7 +321,7 @@ void ChangeConsoleScene(s32 sceneId) {
     console->mActionRequested = 0;
     *(u16 *) &b0 = 0;
     MIi_CpuClear16(*(u16 *) &b0, &gConsole->mSceneWork, 0x1c18);
-    func_020ff358();
+    RecordConsoleHeapState();
     ClearTextBoxChars();
     state = gConsole;
     state->mTransferMask |= -1;
@@ -330,7 +330,7 @@ void ChangeConsoleScene(s32 sceneId) {
     gConsole->mHandlers = handlers;
     gConsole->mTouchBlocked = 0;
     gConsole->mFadeEnabled = 1;
-    func_020ff1b4(0x18);
+    LoadConsoleArchive(0x18);
     state = gConsole;
     if (state->mMode != 1) {
         func_02102340(0x18, state);
@@ -362,7 +362,7 @@ void UpdateConsoleSceneChange(void) {
             left = 1;
             leaving->mPrevScene = leaving->mScene;
             gConsole->mScene = left;
-            func_020ff2b4();
+            ReleaseConsoleArchives();
         }
     }
     state = gConsole;
@@ -444,13 +444,13 @@ static inline void DrawConsoleLayerCells(struct Console *console, s32 layer) {
     struct CellLayer *record;
     void *cells;
     void *oam;
-    struct Unk020fbde0 *layout;
+    struct CellLayout *layout;
 
     record = &console->mLayers[layer];
     cells = record->mImages;
     oam = console->mMainOamBuffer;
     if (cells != 0 && (layout = record->mCellLayout) != 0) {
-        func_020fbf44(cells, layout, oam, console->mCellStates[layer], (&console->mUnk_483c)[layer] >> 7);
+        DrawCellLayout(cells, layout, oam, console->mCellStates[layer], (&console->mUnk_483c)[layer] >> 7);
     }
 }
 
@@ -471,7 +471,7 @@ static inline void QueueConsoleIconUploads(struct CellLayer *layers, s32 layer) 
 }
 
 void UpdateConsoleMainLayers(void) {
-    func_020fadd4();
+    UpdatePanel();
     QueueConsoleIconUploads(gConsole->mLayers, 1);
     QueueObjTextBoxUploads(1);
     QueueBgTextBoxUploads();

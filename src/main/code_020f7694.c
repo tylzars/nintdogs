@@ -478,7 +478,7 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
             branch = GetDsTrickValue();
             break;
         case 0x1772:
-            v20 = data_0215a008;
+            v20 = gPanel;
             v21 = &v20->mUnk_184;
             v22 = v20->mUnk_184.mUnk_00;
             v23 = v21->mUnk_04;

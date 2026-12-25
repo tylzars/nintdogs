@@ -110,12 +110,12 @@ void InitDogReportScene(struct DogReportScene *scene) {
     scene->mState = 0;
     scene->mNextState = scene->mState;
     scene->mSavedChoice = -2;
-    func_020ff1b4(0x41);
-    buttonRects = func_020ff0dc(0x41, "/dogReport.bnbl");
-    buttonLayout = func_020ff0dc(0x41, "/dogReport.bncl");
-    buttonImages = func_020ff0dc(0x41, "/fs_dogReport_obj.nce.bncd");
-    labelLayout = func_020ff0dc(0x41, "/dogReport.bnll");
-    buttonPalette = func_020ff0dc(0x41, "/fs_dogReport_obj.NCLR");
+    LoadConsoleArchive(0x41);
+    buttonRects = FindConsoleFile(0x41, "/dogReport.bnbl");
+    buttonLayout = FindConsoleFile(0x41, "/dogReport.bncl");
+    buttonImages = FindConsoleFile(0x41, "/fs_dogReport_obj.nce.bncd");
+    labelLayout = FindConsoleFile(0x41, "/dogReport.bnll");
+    buttonPalette = FindConsoleFile(0x41, "/fs_dogReport_obj.NCLR");
     func_0210350c(2, buttonRects);
     func_02103540(2, buttonLayout);
     func_0210334c(2, buttonImages);

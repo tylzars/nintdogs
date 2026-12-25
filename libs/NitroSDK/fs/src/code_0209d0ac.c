@@ -170,46 +170,46 @@ void InitShopScene(struct ShopScene *scene) {
     archiveKind = params->mShopKind;
     switch (archiveKind) {
         case 0:
-            func_020ff1b4(1);
-            func_020ff1b4(2);
-            func_020ff1b4(4);
-            func_020ff1b4(5);
-            func_020ff1b4(7);
-            func_020ff1b4(3);
+            LoadConsoleArchive(1);
+            LoadConsoleArchive(2);
+            LoadConsoleArchive(4);
+            LoadConsoleArchive(5);
+            LoadConsoleArchive(7);
+            LoadConsoleArchive(3);
             scene->mArchiveId = 0x1d;
             break;
         case 1:
-            func_020ff1b4(1);
-            func_020ff1b4(2);
-            func_020ff1b4(4);
-            func_020ff1b4(5);
-            func_020ff1b4(7);
-            func_020ff1b4(3);
+            LoadConsoleArchive(1);
+            LoadConsoleArchive(2);
+            LoadConsoleArchive(4);
+            LoadConsoleArchive(5);
+            LoadConsoleArchive(7);
+            LoadConsoleArchive(3);
             scene->mArchiveId = 0x1e;
             break;
         case 2:
             group = params->mItemGroup;
             switch (group) {
                 case 0:
-                    func_020ff1b4(1);
+                    LoadConsoleArchive(1);
                     break;
                 case 1:
-                    func_020ff1b4(2);
+                    LoadConsoleArchive(2);
                     break;
                 case 2:
-                    func_020ff1b4(3);
+                    LoadConsoleArchive(3);
                     break;
                 case 3:
-                    func_020ff1b4(4);
+                    LoadConsoleArchive(4);
                     break;
                 case 4:
-                    func_020ff1b4(5);
+                    LoadConsoleArchive(5);
                     break;
                 case 5:
-                    func_020ff1b4(6);
+                    LoadConsoleArchive(6);
                     break;
                 case 6:
-                    func_020ff1b4(7);
+                    LoadConsoleArchive(7);
                     break;
             }
             scene->mArchiveId = 0x1f;
@@ -222,7 +222,7 @@ void InitShopScene(struct ShopScene *scene) {
             if (scene->mItemCount > 0) {
                 icon = scene->mDogIcons;
                 do {
-                    func_020c6a7c(func_020ff0ac(), (u16) scene->mItems[itemIndex].mId,
+                    func_020c6a7c(GetConsoleArchiveHeap(), (u16) scene->mItems[itemIndex].mId,
                                   scene->mItems[itemIndex].mSellPrice & 0xff, icon);
                     itemIndex++;
                     icon++;
@@ -232,12 +232,12 @@ void InitShopScene(struct ShopScene *scene) {
             break;
     }
     archive = scene->mArchiveId;
-    func_020ff1b4(archive);
-    rects = func_020ff0dc(archive, "/ht_shop_00.bnbl");
-    cellLayout = func_020ff0dc(archive, "/ht_shop_00.bncl");
-    labelLayout = func_020ff0dc(archive, "/ht_shop_00.bnll");
-    nceData = func_020ff0dc(archive, "/ht_shop_obj_00.nce.bncd");
-    palette = func_020ff0dc(archive, fileNames->mObjNclrName);
+    LoadConsoleArchive(archive);
+    rects = FindConsoleFile(archive, "/ht_shop_00.bnbl");
+    cellLayout = FindConsoleFile(archive, "/ht_shop_00.bncl");
+    labelLayout = FindConsoleFile(archive, "/ht_shop_00.bnll");
+    nceData = FindConsoleFile(archive, "/ht_shop_obj_00.nce.bncd");
+    palette = FindConsoleFile(archive, fileNames->mObjNclrName);
     func_0210350c(2, rects);
     func_02103540(2, cellLayout);
     func_021034d8(2, labelLayout);
@@ -267,7 +267,7 @@ void InitShopScene(struct ShopScene *scene) {
                 bgArchive = 0x31;
                 break;
         }
-        func_020ff1b4(bgArchive);
+        LoadConsoleArchive(bgArchive);
         screenName = bgNames->mNscrName;
         LoadConsoleMainBg(bgArchive, bgNames->mNclrName, bgNames->mNcgrName, screenName, screenName);
     }
@@ -683,7 +683,7 @@ u16 *GetShopMessageInsert(s32 insertCode, s32 variant) {
 
     params = &gConsole->mShopParams;
     text = 0;
-    item = func_020ff59c(params->mUnk_08, params->mUnk_0a);
+    item = FindItem(params->mUnk_08, params->mUnk_0a);
     if (insertCode != 0x30005) {
         if (insertCode == 0x30006) {
             shopKind = params->mUnk_00;
@@ -713,7 +713,7 @@ BOOL CanShopTradeOrRefuse(struct ShopDetailScene *scene) {
 
     params = &scene->mShopParams;
     canTrade = 0;
-    price = func_0209b034(func_020ff59c(params->mItemKind, params->mItemId), scene->mShopParams.mShopKind);
+    price = func_0209b034(FindItem(params->mItemKind, params->mItemId), scene->mShopParams.mShopKind);
     if (scene->mQuantity != 0) {
         shopKind = params->mShopKind;
         switch (shopKind) {
@@ -760,7 +760,7 @@ void OpenShopLimitMessage(struct ShopDetailScene *scene) {
     s32 quantity;
 
     params = &scene->mShopParams;
-    price = func_0209b034(func_020ff59c(params->mItemKind, params->mItemId), scene->mShopParams.mShopKind);
+    price = func_0209b034(FindItem(params->mItemKind, params->mItemId), scene->mShopParams.mShopKind);
     messageId = 0;
     messageArg = 0;
     if (scene->mShopParams.mShopKind == 2) {
@@ -782,7 +782,7 @@ void OpenShopLimitMessage(struct ShopDetailScene *scene) {
     func_020d2c64(8, messageId, messageArg, 0, 0);
 }
 
-void InitShopDetailQuantity(struct ShopDetailScene *scene, Unk02085d14 *nceData, struct Unk020fbde0 *cellLayout,
+void InitShopDetailQuantity(struct ShopDetailScene *scene, Unk02085d14 *nceData, struct CellLayout *cellLayout,
                             struct Unk02085ce8 *labelLayout) {
     s32 boxIndex;
     struct ShopParams *params;
@@ -873,7 +873,7 @@ void InitShopDetailQuantity(struct ShopDetailScene *scene, Unk02085d14 *nceData,
     }
     scene->mQuantity = 0;
     priceParams = &scene->mShopParams;
-    price = func_0209b034(func_020ff59c(priceParams->mItemKind, priceParams->mItemId), scene->mShopParams.mShopKind);
+    price = func_0209b034(FindItem(priceParams->mItemKind, priceParams->mItemId), scene->mShopParams.mShopKind);
     if (scene->mShopParams.mShopKind == 2) {
         quantity = scene->mQuantity;
         canAdd = 0;
@@ -906,8 +906,7 @@ void InitShopDetailQuantity(struct ShopDetailScene *scene, Unk02085d14 *nceData,
     func_02102c14(2, 6, 0);
     func_02102c14(2, 7, 0);
     shownParams = &scene->mShopParams;
-    shownPrice =
-        func_0209b034(func_020ff59c(shownParams->mItemKind, shownParams->mItemId), scene->mShopParams.mShopKind);
+    shownPrice = func_0209b034(FindItem(shownParams->mItemKind, shownParams->mItemId), scene->mShopParams.mShopKind);
     if (scene->mShopParams.mShopKind == 2) {
         sellQuantity = scene->mQuantity;
         canAddMore = 0;

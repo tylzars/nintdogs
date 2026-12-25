@@ -31,7 +31,7 @@ struct ObjRecord *func_02102d24(s32 a0, s32 a1, s32 a2) {
     s32 v6;
 
     v1 = &gConsole->mLayers[a0];
-    v2 = v1->mCellLayout->mUnk_08[a1].mUnk_04;
+    v2 = v1->mCellLayout->mCells[a1].mImage;
     v3 = GetLayoutEntryRecordCount(v1->mImages, v2);
     v4 = GetLayoutEntryFirstRecord(gConsole->mLayers[a0].mImages, v2);
     v5 = 0;
@@ -53,7 +53,7 @@ s32 func_02102cd0(s32 a0, s32 a1) {
     struct ObjRecord *v2;
 
     v1 = &gConsole->mLayers[a0];
-    v2 = GetLayoutEntryFirstRecord(v1->mImages, v1->mCellLayout->mUnk_08[a1].mUnk_04);
+    v2 = GetLayoutEntryFirstRecord(v1->mImages, v1->mCellLayout->mCells[a1].mImage);
     return (u32) (v2->mAttr2 << 0x10) >> 0x1c;
 }
 
@@ -65,7 +65,7 @@ void func_02102c34(s32 a0, s32 a1, s32 a2) {
     struct CellLayer *v1;
 
     v1 = &gConsole->mLayers[a0];
-    v2 = v1->mCellLayout->mUnk_08[a1].mUnk_04;
+    v2 = v1->mCellLayout->mCells[a1].mImage;
     v3 = GetLayoutEntryRecordCount(v1->mImages, v2);
     v4 = GetLayoutEntryFirstRecord(v1->mImages, v2);
     v5 = 0;
@@ -123,7 +123,7 @@ void func_02102aec(s32 a0, u16 *a1, s32 a2) {
     do {
         v3 = &gConsole->mLayers[a0];
         v8 = *v1;
-        v5 = v3->mCellLayout->mUnk_08[v8].mUnk_04;
+        v5 = v3->mCellLayout->mCells[v8].mImage;
         v4 = GetLayoutEntryRecordCount(v3->mImages, v5);
         v6 = GetLayoutEntryFirstRecord(GetCellNceData(&gConsole->mLayers[a0].mImages), v5);
         for (v7 = 0; v7 < v4; v7++) {
@@ -252,7 +252,7 @@ void func_02102770(s32 a0, s32 a1) {
     struct Console *v1;
 
     v1 = gConsole;
-    func_020fbde0(v1->mLayers[a0].mCellLayout, v1->mCellStates[a0], a1);
+    SetCellLayoutVisible(v1->mLayers[a0].mCellLayout, v1->mCellStates[a0], a1);
 }
 
 void func_02102704(void) {
@@ -322,7 +322,7 @@ struct CellState *func_02102608(s32 a0, s16 a1) {
 
 void func_02102570(s32 a0, s32 a1, s16 *a2, s16 *a3) {
     enum { func_02102570_enum } v2;
-    struct Unk020fbe04B *v3;
+    struct LayoutCell *v3;
     struct CellState *v4;
     s16 v5;
     s16 v6;
@@ -332,10 +332,10 @@ void func_02102570(s32 a0, s32 a1, s16 *a2, s16 *a3) {
 
     v4 = &gConsole->mCellStates[a0][a1];
     v2 = (s32) &gConsole->mLayers[a0];
-    v9 = a1 * (s32) sizeof(struct Unk020fbe04B);
-    v3 = ((struct CellLayer *) v2)->mCellLayout->mUnk_08;
-    v5 = *(s16 *) &((struct Unk020fbe04B *) ((u8 *) v3 + v9))->mUnk_00 << 0x14 >> 0x14;
-    v6 = *(s16 *) &((struct Unk020fbe04B *) ((u8 *) v3 + v9))->mUnk_02 << 0x14 >> 0x14;
+    v9 = a1 * (s32) sizeof(struct LayoutCell);
+    v3 = ((struct CellLayer *) v2)->mCellLayout->mCells;
+    v5 = *(s16 *) &((struct LayoutCell *) ((u8 *) v3 + v9))->mX << 0x14 >> 0x14;
+    v6 = *(s16 *) &((struct LayoutCell *) ((u8 *) v3 + v9))->mY << 0x14 >> 0x14;
     v7 = v4->mOffsetX + v5;
     v8 = v4->mOffsetY;
     v8 += v6;

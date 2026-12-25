@@ -43,13 +43,14 @@
 #include "main/code_02108cbc.h"
 #include "main/code_02108968.h"
 #include "main/code_02108470.h"
+#include "main/code_020fda08.h"
 
 BOOL IsScriptNextPressed(void) {
     s32 pressed;
     struct PanelState *windows;
 
     pressed = FALSE;
-    windows = data_0215a008;
+    windows = gPanel;
     if (windows->mPanelId != 0xd) {
         return pressed;
     }
@@ -132,17 +133,17 @@ void OpenClockWindow(void) {
     if (mode != 0 && mode != 4 && mode != 0xe) {
         return;
     }
-    if (func_020fc51c() != 0) {
-        if (data_0215a008->mPanelId == 6) {
+    if (IsClockStyleA() != 0) {
+        if (gPanel->mPanelId == 6) {
             return;
         }
-        func_020fb044(6);
+        RequestPanel(6);
         return;
     }
-    if (data_0215a008->mPanelId == 7) {
+    if (gPanel->mPanelId == 7) {
         return;
     }
-    func_020fb044(7);
+    RequestPanel(7);
 }
 
 void CloseClockWindow(void) {
@@ -153,11 +154,11 @@ void CloseClockWindow(void) {
     if (mode != 0 && mode != 4 && mode != 0xe) {
         return;
     }
-    window = data_0215a008->mPanelId;
+    window = gPanel->mPanelId;
     if (window != 6 && window != 7) {
         return;
     }
-    func_020fb008();
+    ClosePanel();
 }
 
 void func_020f98f8(s32 a0) {
@@ -323,13 +324,13 @@ void RequestKeyboardScene(s32 entryKind, s32 a1, void *text) {
     request = &gConsole->mKeyboardSettings;
     request->mUnk_0c = text;
     request->mUnk_08 = a1;
-    keyboardType = 2;
+    keyboardType = KEYBOARD_SIZE_LONG;
     if (entryKind <= 8) {
-        keyboardType = 0;
+        keyboardType = KEYBOARD_SIZE_SHORT;
     } else if (entryKind <= 0xb) {
-        keyboardType = 1;
+        keyboardType = KEYBOARD_SIZE_MIDDLE;
     }
-    func_020fe9bc(keyboardType);
+    SetKeyboardSizeKind(keyboardType);
     mode = gConsole->mMode;
     if (mode <= 0xa) {
         if (mode >= 9) {
@@ -350,7 +351,7 @@ void RequestKeyboardScene(s32 entryKind, s32 a1, void *text) {
     } else if (mode != 0xe) {
         return;
     }
-    func_020fe9a4(0);
+    SetKeyboardStartLayout(KEYBOARD_LAYOUT_US);
     RequestConsoleScene(0x26);
 }
 
@@ -358,14 +359,14 @@ void OpenDcCountNumber(void) {
     if (gConsole->mMode != 5) {
         return;
     }
-    func_020fb044(1);
+    RequestPanel(1);
 }
 
 void OpenDcCountTxt(void) {
     if (gConsole->mMode != 5) {
         return;
     }
-    func_020fb044(3);
+    RequestPanel(3);
     func_020f4ea0();
 }
 
@@ -407,7 +408,7 @@ s32 IsDcCountTxtOpen(void) {
     if ((enum func_020f9390_inline_enum) gConsole->mMode != 5) {
         return v1;
     }
-    return func_020fadb0(3);
+    return IsCurrentPanel(3);
 }
 
 void ShowDcPoints(s32 grade, s32 points) {
@@ -417,7 +418,7 @@ void ShowDcPoints(s32 grade, s32 points) {
     if (gConsole->mMode != 5) {
         return;
     }
-    func_020fb044(2);
+    RequestPanel(2);
     manager = gConsole;
     windowArgs = &manager->mPanel.mUnk_154;
     manager->mPanel.mUnk_154.mUnk_00 = grade;
@@ -432,7 +433,7 @@ void OpenDcEndWindow(s32 place) {
     if (gConsole->mMode != 5) {
         return;
     }
-    func_020fb044(5);
+    RequestPanel(5);
     ordinal = 0;
     switch (place) {
         case 0:
@@ -448,7 +449,7 @@ void OpenDcEndWindow(s32 place) {
             ordinal = 4;
             break;
     }
-    func_020fbcb0(ordinal, &gConsole->mPanel.mWork);
+    LoadDcEndPlaceBg(ordinal, &gConsole->mPanel.mWork);
 }
 
 s32 IsAgScriptCountCue(void) {
@@ -475,7 +476,7 @@ void OpenAgiMapAndCountNumber(void) {
         return;
     }
     RequestConsoleScene(0x28);
-    func_020fb044(1);
+    RequestPanel(1);
 }
 
 void OpenAgPoint(void) {
@@ -485,12 +486,12 @@ void OpenAgPoint(void) {
     if (mode != 7 && mode != 8) {
         return;
     }
-    func_020fb044(0xc);
+    RequestPanel(0xc);
 }
 
 void SetAgPointBg(s32 pointBg) {
     if (gConsole->mScene == 0x28) {
-        data_0215a008->mUnk_1c = pointBg;
+        gPanel->mUnk_1c = pointBg;
     }
 }
 
@@ -500,7 +501,7 @@ void ShowAgTimeOut(void) {
     }
     RequestConsoleScene(2);
     gConsole->mScriptData.mNextLineId = 0x11;
-    func_020fb044(3);
+    RequestPanel(3);
 }
 
 void ShowAgCourseDone(void) {
@@ -509,17 +510,17 @@ void ShowAgCourseDone(void) {
     }
     RequestConsoleScene(2);
     gConsole->mScriptData.mNextLineId = 0x12;
-    func_020fb044(4);
+    RequestPanel(4);
 }
 
 void OpenDsPoint(void) {
     if (gConsole->mMode != 6) {
         return;
     }
-    if (data_0215a008->mPanelId == 9) {
+    if (gPanel->mPanelId == 9) {
         return;
     }
-    func_020fb044(9);
+    RequestPanel(9);
 }
 
 s32 IsDsScriptCountCue(void) {
@@ -541,7 +542,7 @@ void OpenDsCountNumber(void) {
     if (gConsole->mMode != 6) {
         return;
     }
-    func_020fb044(1);
+    RequestPanel(1);
 }
 
 void StartDsListRound(struct DsTrickList *tricks, s32 count) {
@@ -551,12 +552,12 @@ void StartDsListRound(struct DsTrickList *tricks, s32 count) {
     struct PanelState *windows;
     struct Unk020f8f04B *roundParams;
 
-    if (gConsole->mMode == 6 && data_0215a008->mPanelId != 9) {
-        func_020fb044(9);
+    if (gConsole->mMode == 6 && gPanel->mPanelId != 9) {
+        RequestPanel(9);
     }
     gConsole->mScriptData.mState = 8;
     SetDsListCount(count);
-    func_020fb044(9);
+    RequestPanel(9);
     manager = gConsole;
     if (manager->mScene == 2) {
         manager->mScriptData.mUnk_00 = 1;
@@ -567,7 +568,7 @@ void StartDsListRound(struct DsTrickList *tricks, s32 count) {
         }
     }
     func_020f4bfc();
-    windows = data_0215a008;
+    windows = gPanel;
     windows->mUnk_160.mUnk_00 = 1;
     roundParams = &windows->mUnk_160;
     roundParams->mUnk_04 = tricks->mTricks[0];

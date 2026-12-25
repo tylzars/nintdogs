@@ -342,7 +342,7 @@ void RequestItemView3dItem(s32 kind, s32 number) {
     struct ItemView3d *pending;
     struct ItemView3d *shown;
 
-    gItemView3d->mItem = func_020ff59c(kind, (s16) number);
+    gItemView3d->mItem = FindItem(kind, (s16) number);
     found = gItemView3d;
     found->mModelId = found->mItem->mModelId;
     pending = gItemView3d;

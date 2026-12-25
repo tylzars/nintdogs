@@ -264,7 +264,7 @@ void func_ov006_02163050(void) {
             b16.mShiftY = 0;
             b16.mPriority = 1;
             b16.mOffsetY = v18;
-            func_020fbe04(v17->mUnk_15c, v17->mUnk_158, gConsole->mSubOamBuffer, &b16, 0, 0x28);
+            DrawLayoutCell(v17->mUnk_15c, v17->mUnk_158, gConsole->mSubOamBuffer, &b16, 0, 0x28);
         }
     }
     if (data_02159e74->mUnk_00 != 0 && (v19 = data_ov006_02164264->mUnk_00 - 1) >= 0) {
@@ -288,8 +288,8 @@ void func_ov006_02163050(void) {
                     b16.mShiftX = 0;
                     b16.mShiftY = 0;
                     b16.mPriority = 1;
-                    func_020fbe04(v24->mUnk_15c, v24->mUnk_158, gConsole->mSubOamBuffer, &b16, 0,
-                                  v24->mUnk_11a[v19][v20]);
+                    DrawLayoutCell(v24->mUnk_15c, v24->mUnk_158, gConsole->mSubOamBuffer, &b16, 0,
+                                   v24->mUnk_11a[v19][v20]);
                 }
             }
             v19--;
@@ -308,7 +308,7 @@ void func_ov006_02163050(void) {
         b16.mShiftX = 0;
         b16.mShiftY = 0;
         b16.mPriority = 1;
-        func_020fbe04(v31->mUnk_15c, v31->mUnk_158, gConsole->mSubOamBuffer, &b16, 0, v31->mUnk_106[v28]);
+        DrawLayoutCell(v31->mUnk_15c, v31->mUnk_158, gConsole->mSubOamBuffer, &b16, 0, v31->mUnk_106[v28]);
     }
 }
 

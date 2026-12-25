@@ -57,6 +57,7 @@
 #include "main/code_020ff0dc.h"
 #include "main/code_020ff1b4.h"
 #include "main/code_020ff908.h"
+#include "main/code_020fc67c.h"
 
 #pragma explicit_zero_data on
 u16 data_021445e0[2] = L"";
@@ -78,7 +79,7 @@ u16 *func_020e8a10(s32 a0, s32 a1) {
             break;
         case 0x30006:
             v3 = gConsole;
-            v1 = func_020cbbe8(data_02159e30->mUnk_10, func_020ff59c(v3->mItemKind, v3->mItemId)->mMessageId, 0);
+            v1 = func_020cbbe8(data_02159e30->mUnk_10, FindItem(v3->mItemKind, v3->mItemId)->mMessageId, 0);
             break;
     }
     return v1;
@@ -403,11 +404,11 @@ void func_020e81fc(struct Unk0203b934_108 *a0) {
             func_020dec84(a0);
             return;
         case 1:
-            v2 = func_020fe9d4();
+            v2 = GetKeyboardResult();
             v3 = 0;
-            if (v2 != 2) {
-                if (v2 == 3) {
-                    v4 = func_020fc670();
+            if (v2 != KEYBOARD_RESULT_CANCELLED) {
+                if (v2 == KEYBOARD_RESULT_CONFIRMED) {
+                    v4 = GetKeyboardText();
                     v5 = 0;
                     if (*v4 == 0) {
                         v5 = 1;
@@ -416,9 +417,9 @@ void func_020e81fc(struct Unk0203b934_108 *a0) {
                     }
                     if (v5 != 0) {
                         func_020d2c64(2, 0xc3a, 0, func_020e8318, 0);
-                        func_020fe9f4();
+                        ResetKeyboardInput();
                     } else {
-                        func_020ce7e8(func_020fc670());
+                        func_020ce7e8(GetKeyboardText());
                         v3 = 1;
                     }
                 }
@@ -455,11 +456,11 @@ void func_020e814c(struct Unk0203b934_108 *a0) {
             func_020dec84(a0);
             return;
         case 1:
-            v2 = func_020fe9d4();
+            v2 = GetKeyboardResult();
             v3 = 0;
-            if (v2 != 2) {
-                if (v2 == 3) {
-                    func_020ce748(func_020fc670());
+            if (v2 != KEYBOARD_RESULT_CANCELLED) {
+                if (v2 == KEYBOARD_RESULT_CONFIRMED) {
+                    func_020ce748(GetKeyboardText());
                     v3 = 1;
                 }
             } else {

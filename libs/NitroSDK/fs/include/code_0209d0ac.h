@@ -13,7 +13,7 @@ struct Unk0209d0acV;
 struct Unk0209d0acW;
 struct ShopScene;
 struct Unk0209dc90X;
-struct Unk020fbde0;
+struct CellLayout;
 struct Unk020ff1b4Y;
 
 struct Unk0209d0acT {
@@ -44,7 +44,7 @@ struct Unk0209d0acW {
     /* 3 */ s8 mUnk_03;
 };
 
-void InitShopDetailQuantity(struct ShopDetailScene *scene, Unk02085d14 *nceData, struct Unk020fbde0 *cellLayout,
+void InitShopDetailQuantity(struct ShopDetailScene *scene, Unk02085d14 *nceData, struct CellLayout *cellLayout,
                             struct Unk02085ce8 *labelLayout);
 void OpenShopLimitMessage(struct ShopDetailScene *scene);
 BOOL CanShopTradeOrRefuse(struct ShopDetailScene *scene);

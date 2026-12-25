@@ -30,6 +30,7 @@
 #include "main/code_020fbc5c.h"
 #include "main/code_020fe530.h"
 #include "main/code_020ff0dc.h"
+#include "main/code_020fc67c.h"
 
 void func_020eb0d8(struct Unk0203b934_108 *a0) {
     s32 v1;
@@ -203,13 +204,13 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
             a0->mUnk_118 = 0xb;
             func_020decd0(a0, 0x13);
             func_020dec04(a0, 2);
-            func_020fe9f4();
+            ResetKeyboardInput();
             return;
         case 0xb:
-            if (func_020fe9d4() != 3) {
+            if (GetKeyboardResult() != KEYBOARD_RESULT_CONFIRMED) {
                 return;
             }
-            v7 = func_020fc670();
+            v7 = GetKeyboardText();
             v8 = 0;
             if (*v7 == 0) {
                 v8 = 1;
@@ -235,7 +236,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
                 return;
             }
             a0->mUnk_118 = 0xb;
-            func_020fe9f4();
+            ResetKeyboardInput();
             return;
         case 0xd:
             v9 = gMessageWindow;
@@ -251,7 +252,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
                     v12 = func_0202816c(v11);
                     a0->mUnk_118 = 0xe;
                     func_020d2c64(0, 0x4b0, 0, func_020ec610, 0);
-                    func_020d0174(v12, func_020fc670());
+                    func_020d0174(v12, GetKeyboardText());
                     if (func_020ce710() == 1) {
                         func_02027cbc(v11, 5);
                     } else {
@@ -261,7 +262,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
                     return;
                 case 1:
                     a0->mUnk_118 = 0xb;
-                    func_020fe9f4();
+                    ResetKeyboardInput();
                     return;
             }
             break;

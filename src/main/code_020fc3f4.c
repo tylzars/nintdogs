@@ -47,33 +47,34 @@
 #include "screen_data_unpack.h"
 #include "sound_archive_open_and_lookup.h"
 
-struct Unk02145210 data_02145210[8] = {{1, 0}, {1, 1}, {1, 2}, {1, 3}, {1, 4}, {0, 0}, {0, 1}, {0, 2}};
+struct ClockStyle gClockStyles[8] = {{1, 0}, {1, 1}, {1, 2}, {1, 3}, {1, 4}, {0, 0}, {0, 1}, {0, 2}};
 
-s32 func_020fc51c(void) {
-    return data_02145210[gConsole->mClock3d.mClockId].mUnk_00;
+BOOL IsClockStyleA(void) {
+    return gClockStyles[gConsole->mClock3d.mClockId].mIsA;
 }
 
-s32 func_020fc3f4(struct Clock3d *a0, struct Unk0207d42cB **a1, s32 a2) {
-    s32 v1;
-    FSArchive *v2;
-    char b0[64];
-    char b64[64];
-    char b128[68];
+// Loads the layout, characters and palette of one clock style
+s32 LoadClockFiles(struct Clock3d *clock, struct Unk0207d42cB **heap, s32 newStyle) {
+    s32 style;
+    FSArchive *archive;
+    char stem[64];
+    char archivePath[64];
+    char filePath[68];
 
-    a0->mClockId = a2;
-    v1 = gConsole->mClock3d.mClockId;
-    if (data_02145210[v1].mUnk_00 != 0) {
-        snprintf(b0, 0x40, "clock3D_a%02d", data_02145210[v1].mUnk_04);
+    clock->mClockId = newStyle;
+    style = gConsole->mClock3d.mClockId;
+    if (gClockStyles[style].mIsA != 0) {
+        snprintf(stem, 0x40, "clock3D_a%02d", gClockStyles[style].mNumber);
     } else {
-        snprintf(b0, 0x40, "clock3D_d%02d", data_02145210[v1].mUnk_04);
+        snprintf(stem, 0x40, "clock3D_d%02d", gClockStyles[style].mNumber);
     }
-    func_020ff29c(b64, 0x40, b0);
-    v2 = func_020c78f4(a1, "ogC", b64);
-    snprintf(b128, 0x40, "ogC:%s.bncl", b0);
-    a0->mCellLayout = ArchiveFileGetAddress(b128);
-    snprintf(b128, 0x40, "ogC:%s.nce.bncd", b0);
-    a0->mImages = ArchiveFileGetAddress(b128);
-    snprintf(b128, 0x40, "ogC:%s.NCLR", b0);
-    a0->mPalette = ArchiveFileGetAddress(b128);
-    return ArchiveUnload(v2);
+    Build2DArchivePath(archivePath, 0x40, stem);
+    archive = func_020c78f4(heap, "ogC", archivePath);
+    snprintf(filePath, 0x40, "ogC:%s.bncl", stem);
+    clock->mCellLayout = ArchiveFileGetAddress(filePath);
+    snprintf(filePath, 0x40, "ogC:%s.nce.bncd", stem);
+    clock->mImages = ArchiveFileGetAddress(filePath);
+    snprintf(filePath, 0x40, "ogC:%s.NCLR", stem);
+    clock->mPalette = ArchiveFileGetAddress(filePath);
+    return ArchiveUnload(archive);
 }

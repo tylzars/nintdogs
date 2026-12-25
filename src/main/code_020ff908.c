@@ -68,75 +68,76 @@
 #include "registers.h"
 #include "main/data_02145ac8.h"
 
-struct SceneHandlers data_0214575c = {0,
-                                      'st--',
-                                      'AcLi',
-                                      func_021005d8,
-                                      func_021005d4,
-                                      func_021005b0,
-                                      func_020ffcb4,
-                                      func_020ffb1c,
-                                      (s32(*)()) func_020ffab8,
-                                      func_020ffa70,
-                                      func_020ff994,
-                                      func_020ff950,
-                                      func_020ff908};
+struct SceneHandlers gAccessoryListSceneHandlers = {0,
+                                                    'st--',
+                                                    'AcLi',
+                                                    InitAccessoryListScene,
+                                                    NopUpdateAccessoryListScene,
+                                                    SetupAccessoryListSceneMain,
+                                                    UpdateAccessoryListSceneMain,
+                                                    AccessoryListSceneBeforeTransfer,
+                                                    (s32(*)()) AccessoryListSceneAfterTransfer,
+                                                    SetupAccessoryListSceneEnter,
+                                                    UpdateAccessoryListSceneEnter,
+                                                    SetupAccessoryListSceneLeave,
+                                                    UpdateAccessoryListSceneLeave};
 
-void func_021005d8(struct Unk020ffcb4 *a0) {
-    s16 *v1;
-    struct Unk020ffcb4C *v2;
-    NNSG2dBinaryFileHeader *v3;
-    void *v4;
-    NNSG2dBinaryFileHeader *v5;
-    void *v6;
-    NNSG2dBinaryFileHeader *v7;
-    s32 v8;
-    s32 v11;
-    void *v12;
-    s32 v21;
-    s32 v26;
-    s32 v27;
-    u16 *v22;
-    s32 v32;
-    void *v33;
-    struct Unk020c7c48W *v34;
-    s32 v35;
-    s32 v30;
-    struct Unk020cf098 *v37;
-    s32 v36;
-    void *v38;
-    s32 v39;
-    s32 v40;
-    s32 v50;
-    void *v51;
+// Loads the accessory list and records what each dog wears
+void InitAccessoryListScene(struct AccessoryListScene *list) {
+    s16 *focusItemId;
+    struct ListScroll *savedScroll;
+    NNSG2dBinaryFileHeader *rects;
+    void *cellLayout;
+    NNSG2dBinaryFileHeader *labelLayout;
+    void *nceData;
+    NNSG2dBinaryFileHeader *paletteData;
+    s32 labelNumber;
+    s32 dogNumber;
+    void *dog;
+    s32 column;
+    s32 zero6;
+    s32 row;
+    u16 *cells;
+    s32 dogColumn;
+    void *dogModel;
+    struct Unk020c7c48W *icon;
+    s32 iconCell;
+    s32 dogSlot;
+    struct Unk020cf098 *record;
+    s32 saveIndex;
+    void *liveDog;
+    s32 focusId;
+    s32 focusIndex;
+    s32 snapshotSlot;
+    void *snapshotDog;
 
-    v1 = &a0->mUnk_1c80;
-    v2 = &a0->mUnk_1c6c;
-    func_020ff1b4(5);
-    func_020ff1b4(0xe);
-    v3 = func_020ff0dc(0xe, "/item_list_accessories.bnbl");
-    v4 = func_020ff0dc(0xe, "/item_list_accessories.bncl");
-    v5 = func_020ff0dc(0xe, "/item_list_accessories.bnll");
-    v6 = func_020ff0dc(0xe, "/item_list_accessories.nce.bncd");
-    v7 = func_020ff0dc(0xe, "/item_list_accessories.NCLR");
-    func_0210350c(2, v3);
-    func_02103540(2, v4);
-    func_021034d8(2, v5);
-    func_0210334c(2, v6);
-    func_021032f0(2, v7);
+    focusItemId = &list->mFocusItemId;
+    savedScroll = &list->mSavedScroll;
+    LoadConsoleArchive(5);
+    LoadConsoleArchive(0xe);
+    rects = FindConsoleFile(0xe, "/item_list_accessories.bnbl");
+    cellLayout = FindConsoleFile(0xe, "/item_list_accessories.bncl");
+    labelLayout = FindConsoleFile(0xe, "/item_list_accessories.bnll");
+    nceData = FindConsoleFile(0xe, "/item_list_accessories.nce.bncd");
+    paletteData = FindConsoleFile(0xe, "/item_list_accessories.NCLR");
+    func_0210350c(2, rects);
+    func_02103540(2, cellLayout);
+    func_021034d8(2, labelLayout);
+    func_0210334c(2, nceData);
+    func_021032f0(2, paletteData);
     LoadConsoleSubBg(0xe, "/item_list_accessories_bg.NCLR", "/item_list_accessories_bg.NCGR",
                      "/item_list_accessories_mask_bg.NSCR", "/item_list_accessories_scroll_bg.NSCR");
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 7;
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
-    a0->mUnk_1c = 0;
-    a0->mUnk_24 = 0;
+    list->mDetailX = 0;
+    list->mIsDetailBgPending = FALSE;
     SetConsoleMessageFile(2, 0, 3);
     ResetTextBoxes();
-    FindOrCreateObjTextBox(0, v6, v4, 0x18, 0);
+    FindOrCreateObjTextBox(0, nceData, cellLayout, 0x18, 0);
     ClearTextBoxByKey(0, 0x18);
-    for (v8 = 0; v8 < 5; v8++) {
-        FindOrCreateObjTextBox(0, v6, v4, v8 + 0x13, 0);
-        ClearTextBoxByKey(0, v8 + 0x13);
+    for (labelNumber = 0; labelNumber < 5; labelNumber++) {
+        FindOrCreateObjTextBox(0, nceData, cellLayout, labelNumber + 0x13, 0);
+        ClearTextBoxByKey(0, labelNumber + 0x13);
     }
     func_02102608(1, 1);
     func_02102608(0, 1);
@@ -145,57 +146,58 @@ void func_021005d8(struct Unk020ffcb4 *a0) {
     func_02102dd4(2, 0x18, 1);
     func_02102dd4(2, 0x52, 1);
     func_02102dd4(2, 0x53, 1);
-    a0->mUnk_04 = func_020ff42c(4, a0->mUnk_94, 0x46);
-    a0->mUnk_00 = 0;
-    for (v11 = 0; v11 < 3; v11++) {
-        v12 = func_02099ff0(v11);
-        if (v12 != 0) {
-            a0->mUnk_00++;
+    list->mItemCount = CopyOwnedItems(ITEM_CATEGORY_ACCESSORY, list->mItems, 0x46);
+    list->mDogCount = 0;
+    for (dogNumber = 0; dogNumber < 3; dogNumber++) {
+        dog = func_02099ff0(dogNumber);
+        if (dog != NULL) {
+            list->mDogCount++;
         }
     }
     {
-        struct Unk021005d8C b38 = {{0x19, 0x2b, 0x3a, 0x1e, 0x30, 0x3f, 0x23, 0x35, 0x44}};
+        struct DogColumnCells columnCells = {{0x19, 0x2b, 0x3a, 0x1e, 0x30, 0x3f, 0x23, 0x35, 0x44}};
 
-        v21 = 0;
-        if (3 - a0->mUnk_00 > 0) {
-            v22 = b38.mUnk_00;
-            v26 = 0;
+        column = 0;
+        if (3 - list->mDogCount > 0) {
+            cells = columnCells.mCells;
+            zero6 = 0;
             do {
-                for (v27 = 0; v27 < 5; v27++) {
-                    func_02102c14(2, (u16) (v27 + v22[0]), 0);
-                    func_02102c14(2, (u16) (v27 + v22[1]), 0);
-                    func_02102c14(2, (u16) (v27 + v22[2]), 0);
+                for (row = 0; row < 5; row++) {
+                    func_02102c14(2, (u16) (row + cells[0]), 0);
+                    func_02102c14(2, (u16) (row + cells[1]), 0);
+                    func_02102c14(2, (u16) (row + cells[2]), 0);
                 }
-                v21++;
-                v22 += 3;
-            } while (v21 < 3 - a0->mUnk_00);
+                column++;
+                cells += 3;
+            } while (column < 3 - list->mDogCount);
         }
     }
     {
-        struct Unk021005d8B b32 = {{0x44, 0x3f, 0x3a}};
+        struct DogIconCellList iconCells = {{0x44, 0x3f, 0x3a}};
 
-        a0->mUnk_954[2] = -1;
-        a0->mUnk_954[1] = a0->mUnk_954[2];
-        a0->mUnk_954[0] = a0->mUnk_954[1];
-        for (v30 = 0; v30 < a0->mUnk_00; v30++) {
-            v32 = func_0209a094(v30);
-            v33 = func_02099ff0(v30);
-            if (v33 != 0) {
-                v34 = func_020449ac(func_020276f8(v33));
-                v35 = b32.mUnk_00[v30];
-                func_020ff5e8(2, v35, func_02102cd0(2, v35), v34->mUnk_88, v34->mUnk_8c, v34->mUnk_90, 0, 0);
-                a0->mUnk_954[v32] = func_020280c8(v33);
+        list->mWornItemIds[2] = -1;
+        list->mWornItemIds[1] = list->mWornItemIds[2];
+        list->mWornItemIds[0] = list->mWornItemIds[1];
+        for (dogSlot = 0; dogSlot < list->mDogCount; dogSlot++) {
+            dogColumn = func_0209a094(dogSlot);
+            dogModel = func_02099ff0(dogSlot);
+            if (dogModel != NULL) {
+                icon = func_020449ac(func_020276f8(dogModel));
+                iconCell = iconCells.mCells[dogSlot];
+                QueueCellImageUpload(2, iconCell, func_02102cd0(2, iconCell), icon->mUnk_88, icon->mUnk_8c,
+                                     icon->mUnk_90, 0, 0);
+                list->mWornItemIds[dogColumn] = func_020280c8(dogModel);
             }
         }
     }
-    for (v36 = 0; v36 < 3; v36++) {
-        v37 = func_020d049c((s16) v36);
-        v38 = func_01ffdb08((s16) (s32) v36);
-        if (v37 != 0 && v37->mUnk_00 != 0xffff &&
-            (v38 == 0 || func_020449c4((s16) (u32) v36) != 0 || func_02033ed0(v38) != 0)) {
-            a0->mUnk_95a[v36] = v37->mUnk_06;
+    for (saveIndex = 0; saveIndex < 3; saveIndex++) {
+        record = func_020d049c((s16) saveIndex);
+        liveDog = func_01ffdb08((s16) (s32) saveIndex);
+        if (record != NULL && record->mUnk_00 != 0xffff &&
+            (liveDog == NULL || func_020449c4((s16) (u32) saveIndex) != 0 || func_02033ed0(liveDog) != 0)) {
+            list->mOtherWornItemIds[saveIndex] = record->mUnk_06;
         } else {
-            a0->mUnk_95a[v36] = -1;
+            list->mOtherWornItemIds[saveIndex] = -1;
         }
     }
     func_02102c14(2, 5, 0);
@@ -204,281 +206,284 @@ void func_021005d8(struct Unk020ffcb4 *a0) {
     func_02102c14(2, 0x12, 0);
     func_02102c14(2, 0x28, 0);
     func_02102c14(2, 0x29, 0);
-    v39 = *v1;
-    if (v39 != -1 && (v40 = func_0209a558(a0->mUnk_94, a0->mUnk_04, v39)) >= 0) {
-        v2->mUnk_0c = v40;
+    focusId = *focusItemId;
+    if (focusId != -1 && (focusIndex = func_0209a558(list->mItems, list->mItemCount, focusId)) >= 0) {
+        savedScroll->mScroll = focusIndex;
     }
     {
-        struct Unk021005d8D b56 = {{7, 0, 0x13, 0xc, 0x19, 0x1e, 0x23, 0x2b, 0x30, 0x35, 0x3a, 0x3f, 0x44}};
-        struct ScrollBarLayout b84 = {0x49, 0, 0x4c, 0x8a};
+        struct ListRowCells rowCells = {{7, 0, 0x13, 0xc, 0x19, 0x1e, 0x23, 0x2b, 0x30, 0x35, 0x3a, 0x3f, 0x44}};
+        struct ScrollBarLayout area = {0x49, 0, 0x4c, 0x8a};
 
-        InitScrollList(&a0->mUnk_2c, func_02100c38, &b84, b56.mUnk_00, 0xd, 5, 0x30, a0->mUnk_04, (s16) v2->mUnk_0c);
+        InitScrollList(&list->mList, SetupAccessoryRow, &area, rowCells.mCells, 0xd, 5, 0x30, list->mItemCount,
+                       (s16) savedScroll->mScroll);
     }
     func_02102df4(2, 0x18, -0xff, 0);
     func_02102df4(2, 0x52, -0xff, 0);
     func_02102df4(2, 0x53, -0xff, 0);
     SetKeepTouchEnabled(0);
-    for (v50 = 0; v50 < 3; v50++) {
-        v51 = func_01ffdb08((s16) v50);
-        if (v51 != 0 && func_020449c4((s16) (s32) v50) == 0) {
-            a0->mUnk_960[v50] = func_020280c8(v51);
+    for (snapshotSlot = 0; snapshotSlot < 3; snapshotSlot++) {
+        snapshotDog = func_01ffdb08((s16) snapshotSlot);
+        if (snapshotDog != NULL && func_020449c4((s16) (s32) snapshotSlot) == 0) {
+            list->mStartWornItemIds[snapshotSlot] = func_020280c8(snapshotDog);
         } else {
-            a0->mUnk_960[v50] = -1;
+            list->mStartWornItemIds[snapshotSlot] = -1;
         }
     }
 }
 
-void func_021005d4(void) {}
+void NopUpdateAccessoryListScene(void) {}
 
-void func_021005b0(struct Unk020ffcb4 *a0) {
+void SetupAccessoryListSceneMain(struct AccessoryListScene *list) {
     SetKeepTouchEnabled(1);
-    a0->mUnk_08 = 0;
-    a0->mUnk_28 = 0;
+    list->mWaitFrames = 0;
+    list->mState = ACCESSORY_STATE_INPUT;
 }
 
-const u16 data_0213164c[4] = {0x35, 0x30, 0x2b, 0x0};
-const u16 data_02131654[4] = {0x23, 0x1e, 0x19, 0x0};
+const u16 gWornMarkCells[4] = {0x35, 0x30, 0x2b, 0x0};
+const u16 gWearButtonCells[4] = {0x23, 0x1e, 0x19, 0x0};
 
-const u16 data_0213165c[4] = {0x44, 0x3f, 0x3a, 0};
+const u16 gDogIconCells[4] = {0x44, 0x3f, 0x3a, 0};
 
-void func_020ffcb4(struct Unk020ffcb4 *a0) {
-    s32 v1;
-    struct Unk020ffcb4C *v2;
-    struct Console *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    struct ItemEntry *v14;
-    void *v15;
-    void *v16;
-    s32 v18;
-    s32 v17;
-    void *v19;
-    s32 v20;
-    s32 v22;
+// Steps the accessory list: touches, the detail view and going back
+void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
+    s32 state;
+    struct ListScroll *savedScroll;
+    struct Console *console;
+    s32 rect;
+    s32 buttonRow;
+    s32 iconRow;
+    s32 iconRowCell;
+    s32 buttonRowCell;
+    s32 touchY;
+    s32 releasedRow;
+    s32 releasedIconRow;
+    s32 releasedIconRowCell;
+    s32 releasedRowCell;
+    struct ItemEntry *item;
+    void *description;
+    void *name;
+    s32 dogSlot;
+    s32 changed;
+    void *dog;
+    s32 dogIndex;
+    s32 dogIndex2;
 
-    v1 = a0->mUnk_28;
-    v2 = &a0->mUnk_1c6c;
-    switch (v1) {
-        case 0:
-            UpdateScrollList(&a0->mUnk_2c);
-            v3 = gConsole;
-            if (v3->mKeepPress == 1) {
-                v9 = gTouchState.mY;
-                a0->mUnk_1c18 = gTouchState.mX;
-                a0->mUnk_1c1a = v9;
-                a0->mUnk_28 = 3;
+    state = list->mState;
+    savedScroll = &list->mSavedScroll;
+    switch (state) {
+        case ACCESSORY_STATE_INPUT:
+            UpdateScrollList(&list->mList);
+            console = gConsole;
+            if (console->mKeepPress == 1) {
+                touchY = gTouchState.mY;
+                list->mTouchX = gTouchState.mX;
+                list->mTouchY = touchY;
+                list->mState = ACCESSORY_STATE_BACK;
                 return;
             }
-            if (v3->mSubTouchEnabled == 0) {
+            if (console->mSubTouchEnabled == 0) {
                 return;
             }
-            v4 = func_021027bc(2, gTouchState.mX, gTouchState.mY);
-            a0->mUnk_10 = -1;
-            a0->mUnk_14 = -1;
-            a0->mUnk_18 = -1;
+            rect = func_021027bc(2, gTouchState.mX, gTouchState.mY);
+            list->mButtonRow = -1;
+            list->mButtonDog = -1;
+            list->mIconRow = -1;
             if ((gTouchState.mFlags & 2) == 0) {
                 return;
             }
-            switch (v4) {
+            switch (rect) {
                 case 9:
-                    a0->mUnk_10 = 0;
-                    a0->mUnk_14 = 0;
+                    list->mButtonRow = 0;
+                    list->mButtonDog = 0;
                     break;
                 case 0xa:
-                    a0->mUnk_10 = 1;
-                    a0->mUnk_14 = 0;
+                    list->mButtonRow = 1;
+                    list->mButtonDog = 0;
                     break;
                 case 0xb:
-                    a0->mUnk_10 = 2;
-                    a0->mUnk_14 = 0;
+                    list->mButtonRow = 2;
+                    list->mButtonDog = 0;
                     break;
                 case 6:
-                    a0->mUnk_10 = 0;
-                    a0->mUnk_14 = 1;
+                    list->mButtonRow = 0;
+                    list->mButtonDog = 1;
                     break;
                 case 7:
-                    a0->mUnk_10 = 1;
-                    a0->mUnk_14 = 1;
+                    list->mButtonRow = 1;
+                    list->mButtonDog = 1;
                     break;
                 case 8:
-                    a0->mUnk_10 = 2;
-                    a0->mUnk_14 = 1;
+                    list->mButtonRow = 2;
+                    list->mButtonDog = 1;
                     break;
                 case 3:
-                    a0->mUnk_10 = 0;
-                    a0->mUnk_14 = 2;
+                    list->mButtonRow = 0;
+                    list->mButtonDog = 2;
                     break;
                 case 4:
-                    a0->mUnk_10 = 1;
-                    a0->mUnk_14 = 2;
+                    list->mButtonRow = 1;
+                    list->mButtonDog = 2;
                     break;
                 case 5:
-                    a0->mUnk_10 = 2;
-                    a0->mUnk_14 = 2;
+                    list->mButtonRow = 2;
+                    list->mButtonDog = 2;
                     break;
                 case 0xc:
-                    a0->mUnk_18 = 0;
+                    list->mIconRow = 0;
                     break;
                 case 0xd:
-                    a0->mUnk_18 = 1;
+                    list->mIconRow = 1;
                     break;
                 case 0xe:
-                    a0->mUnk_18 = 2;
+                    list->mIconRow = 2;
                     break;
             }
-            v5 = a0->mUnk_10;
-            if (v5 >= 0) {
-                a0->mUnk_0c = GetScrollListItemIndex(&a0->mUnk_2c, v5);
-                if (a0->mUnk_0c < 0) {
+            buttonRow = list->mButtonRow;
+            if (buttonRow >= 0) {
+                list->mEntryIndex = GetScrollListItemIndex(&list->mList, buttonRow);
+                if (list->mEntryIndex < 0) {
                     return;
                 }
-                v8 = GetScrollListRowSlot(&a0->mUnk_2c, a0->mUnk_10);
-                if (func_02100dd8(a0, v8) == 0) {
+                buttonRowCell = GetScrollListRowSlot(&list->mList, list->mButtonRow);
+                if (func_02100dd8(list, buttonRowCell) == 0) {
                     return;
                 }
-                func_02102df4(2, (u16) (v8 + data_0213165c[a0->mUnk_14]), 1, 1);
-                func_02102df4(2, (u16) (v8 + data_02131654[a0->mUnk_14]), 1, 1);
-                func_02102df4(2, (u16) (v8 + data_0213164c[a0->mUnk_14]), 1, 1);
-                a0->mUnk_28 = 1;
+                func_02102df4(2, (u16) (buttonRowCell + gDogIconCells[list->mButtonDog]), 1, 1);
+                func_02102df4(2, (u16) (buttonRowCell + gWearButtonCells[list->mButtonDog]), 1, 1);
+                func_02102df4(2, (u16) (buttonRowCell + gWornMarkCells[list->mButtonDog]), 1, 1);
+                list->mState = ACCESSORY_STATE_PRESSED;
                 SetKeepTouchEnabled(0);
-                v2->mUnk_0c = a0->mUnk_2c.mScroll;
+                savedScroll->mScroll = list->mList.mScroll;
                 return;
             }
-            v6 = a0->mUnk_18;
-            if (v6 < 0) {
+            iconRow = list->mIconRow;
+            if (iconRow < 0) {
                 return;
             }
-            a0->mUnk_0c = GetScrollListItemIndex(&a0->mUnk_2c, v6);
-            if (a0->mUnk_0c < 0) {
+            list->mEntryIndex = GetScrollListItemIndex(&list->mList, iconRow);
+            if (list->mEntryIndex < 0) {
                 return;
             }
-            v7 = GetScrollListRowSlot(&a0->mUnk_2c, a0->mUnk_18);
+            iconRowCell = GetScrollListRowSlot(&list->mList, list->mIconRow);
             func_0208ff8c(0x18);
-            func_02103240(2, v7 + 0xc, func_02103268(2, 0x11));
-            v2->mUnk_0c = a0->mUnk_2c.mScroll;
-            a0->mUnk_28 = 1;
+            func_02103240(2, iconRowCell + 0xc, func_02103268(2, 0x11));
+            savedScroll->mScroll = list->mList.mScroll;
+            list->mState = ACCESSORY_STATE_PRESSED;
             SetKeepTouchEnabled(0);
             return;
-        case 1:
-            a0->mUnk_08++;
-            if (a0->mUnk_08 <= 0xa) {
+        case ACCESSORY_STATE_PRESSED:
+            list->mWaitFrames++;
+            if (list->mWaitFrames <= 0xa) {
                 return;
             }
-            v10 = a0->mUnk_10;
-            if (v10 >= 0) {
-                v13 = GetScrollListRowSlot(&a0->mUnk_2c, v10);
-                func_02102df4(2, (u16) (v13 + data_0213165c[a0->mUnk_14]), 0, 0);
-                func_02102df4(2, (u16) (v13 + data_02131654[a0->mUnk_14]), 0, 0);
-                func_02102df4(2, (u16) (v13 + data_0213164c[a0->mUnk_14]), 0, 0);
-                a0->mUnk_08 = 0;
-                a0->mUnk_28 = 0;
+            releasedRow = list->mButtonRow;
+            if (releasedRow >= 0) {
+                releasedRowCell = GetScrollListRowSlot(&list->mList, releasedRow);
+                func_02102df4(2, (u16) (releasedRowCell + gDogIconCells[list->mButtonDog]), 0, 0);
+                func_02102df4(2, (u16) (releasedRowCell + gWearButtonCells[list->mButtonDog]), 0, 0);
+                func_02102df4(2, (u16) (releasedRowCell + gWornMarkCells[list->mButtonDog]), 0, 0);
+                list->mWaitFrames = 0;
+                list->mState = ACCESSORY_STATE_INPUT;
                 SetKeepTouchEnabled(1);
                 return;
             }
-            v11 = a0->mUnk_18;
-            if (v11 < 0) {
+            releasedIconRow = list->mIconRow;
+            if (releasedIconRow < 0) {
                 return;
             }
-            v12 = GetScrollListRowSlot(&a0->mUnk_2c, v11);
-            func_02103240(2, v12 + 0xc, func_02103268(2, 0x12));
-            a0->mUnk_08 = 0;
-            a0->mUnk_28 = 2;
+            releasedIconRowCell = GetScrollListRowSlot(&list->mList, releasedIconRow);
+            func_02103240(2, releasedIconRowCell + 0xc, func_02103268(2, 0x12));
+            list->mWaitFrames = 0;
+            list->mState = ACCESSORY_STATE_OPEN_DETAIL;
             return;
-        case 2:
-            a0->mUnk_08++;
-            if (a0->mUnk_08 <= 0xa) {
+        case ACCESSORY_STATE_OPEN_DETAIL:
+            list->mWaitFrames++;
+            if (list->mWaitFrames <= 0xa) {
                 return;
             }
-            v14 = &a0->mUnk_94[a0->mUnk_0c];
-            v15 = CopyConsoleMessage(2, 0, v14->mMessageId, 2);
-            FillBgTextBox(0, a0->mUnk_20, 0xb);
-            PrintBgTextBox(0, func_02103290(2), a0->mUnk_20, 0xb, v15);
-            v16 = CopyConsoleMessage(2, 0, v14->mMessageId, 0);
+            item = &list->mItems[list->mEntryIndex];
+            description = CopyConsoleMessage(2, 0, item->mMessageId, 2);
+            FillBgTextBox(0, list->mDetailTextBox, 0xb);
+            PrintBgTextBox(0, func_02103290(2), list->mDetailTextBox, 0xb, description);
+            name = CopyConsoleMessage(2, 0, item->mMessageId, 0);
             ClearTextBoxByKey(0, 0x18);
-            PrintTextBox(0, func_02103290(2), 0x18, 0xa, v16);
-            func_020ff75c(5, 2, 0x53, v14->mIconName, 0xb);
-            a0->mUnk_08 = 0;
-            a0->mUnk_28 = 4;
+            PrintTextBox(0, func_02103290(2), 0x18, 0xa, name);
+            LoadCellImage(5, 2, 0x53, item->mIconName, 0xb);
+            list->mWaitFrames = 0;
+            list->mState = ACCESSORY_STATE_DETAIL_IN;
             return;
-        case 3:
+        case ACCESSORY_STATE_BACK:
             if (gConsole->mKeepPressDone != 1) {
                 return;
             }
-            v17 = 0;
-            for (v18 = 0; v18 < 3; v18++) {
-                v19 = func_01ffdb08((s16) (u32) v18);
-                if (v19 != 0 && func_020449c4((s16) v18) == 0 && a0->mUnk_960[v18] != func_020280c8(v19)) {
-                    v17 = 1;
+            changed = 0;
+            for (dogSlot = 0; dogSlot < 3; dogSlot++) {
+                dog = func_01ffdb08((s16) (u32) dogSlot);
+                if (dog != NULL && func_020449c4((s16) dogSlot) == 0 &&
+                    list->mStartWornItemIds[dogSlot] != func_020280c8(dog)) {
+                    changed = 1;
                     break;
                 }
             }
-            if (v17 != 0) {
-                a0->mUnk_28 = 8;
+            if (changed != 0) {
+                list->mState = ACCESSORY_STATE_CHANGED;
                 func_020d2c64(0, 0x4b0, 0, 0, 0);
                 return;
             }
             RequestItemGroupScene();
             return;
-        case 4:
-            a0->mUnk_1c += 0x20;
-            func_02102df4(2, 0x18, (s16) a0->mUnk_1c, 0);
-            func_02102df4(2, 0x52, (s16) a0->mUnk_1c, 0);
-            func_02102df4(2, 0x53, (s16) a0->mUnk_1c, 0);
-            if (a0->mUnk_1c <= 0) {
+        case ACCESSORY_STATE_DETAIL_IN:
+            list->mDetailX += 0x20;
+            func_02102df4(2, 0x18, (s16) list->mDetailX, 0);
+            func_02102df4(2, 0x52, (s16) list->mDetailX, 0);
+            func_02102df4(2, 0x53, (s16) list->mDetailX, 0);
+            if (list->mDetailX <= 0) {
                 return;
             }
-            a0->mUnk_1c = 0;
-            a0->mUnk_28 = 5;
+            list->mDetailX = 0;
+            list->mState = ACCESSORY_STATE_DETAIL;
             SetKeepTouchEnabled(1);
             return;
-        case 5:
+        case ACCESSORY_STATE_DETAIL:
             if (gConsole->mKeepPressDone != 1) {
                 return;
             }
             SetKeepTouchEnabled(0);
-            a0->mUnk_28 = 6;
+            list->mState = ACCESSORY_STATE_DETAIL_OUT;
             return;
-        case 6:
-            a0->mUnk_1c -= 0x20;
-            func_02102df4(2, 0x18, (s16) a0->mUnk_1c, 0);
-            func_02102df4(2, 0x52, (s16) a0->mUnk_1c, 0);
-            func_02102df4(2, 0x53, (s16) a0->mUnk_1c, 0);
-            if (a0->mUnk_1c < -0xff) {
-                a0->mUnk_1c = -0xff;
-                a0->mUnk_28 = 7;
+        case ACCESSORY_STATE_DETAIL_OUT:
+            list->mDetailX -= 0x20;
+            func_02102df4(2, 0x18, (s16) list->mDetailX, 0);
+            func_02102df4(2, 0x52, (s16) list->mDetailX, 0);
+            func_02102df4(2, 0x53, (s16) list->mDetailX, 0);
+            if (list->mDetailX < -0xff) {
+                list->mDetailX = -0xff;
+                list->mState = ACCESSORY_STATE_DETAIL_END;
             }
             return;
-        case 7:
+        case ACCESSORY_STATE_DETAIL_END:
             SetKeepTouchEnabled(1);
-            a0->mUnk_28 = 0;
+            list->mState = ACCESSORY_STATE_INPUT;
             return;
-        case 8:
+        case ACCESSORY_STATE_CHANGED:
             if (gMessageWindow->mState != 2) {
                 return;
             }
             func_020d1bc4(0, 0, 0);
-            for (v20 = 0; v20 < 3; v20++) {
-                func_02041e98((s8) v20);
-                func_020d1bc4(1, (u16) (s16) v20, 0);
+            for (dogIndex = 0; dogIndex < 3; dogIndex++) {
+                func_02041e98((s8) dogIndex);
+                func_020d1bc4(1, (u16) (s16) dogIndex, 0);
             }
             func_020d08e8();
             func_020d0c6c(0, 0, 0, 1);
-            for (v22 = 0; v22 < 3; v22++) {
-                func_020d0c6c(1, (u16) (s16) v22, 0, 1);
+            for (dogIndex2 = 0; dogIndex2 < 3; dogIndex2++) {
+                func_020d0c6c(1, (u16) (s16) dogIndex2, 0, 1);
             }
             func_020d08c8();
-            a0->mUnk_28 = 9;
+            list->mState = ACCESSORY_STATE_CHANGED_END;
             func_020d2c38();
             return;
-        case 9:
+        case ACCESSORY_STATE_CHANGED_END:
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
@@ -489,35 +494,35 @@ void func_020ffcb4(struct Unk020ffcb4 *a0) {
     }
 }
 
-void func_020ffb1c(struct Unk020ffcb4 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void AccessoryListSceneBeforeTransfer(struct AccessoryListScene *list) {
+    s32 scrollPixels;
+    s32 offset;
+    s32 state;
 
-    v1 = GetScrollListOffsetY(&a0->mUnk_2c);
-    v2 = -0x20 - v1 % 0x60;
+    scrollPixels = GetScrollListOffsetY(&list->mList);
+    offset = -0x20 - scrollPixels % 0x60;
     if (gConsole->mState == 3) {
-        v2 = 0;
+        offset = 0;
     }
-    reg_G2S_DB_BG2OFS = 0x1ff0000 & (v2 << 0x10);
-    if (a0->mUnk_24 != 0) {
+    reg_G2S_DB_BG2OFS = 0x1ff0000 & (offset << 0x10);
+    if (list->mIsDetailBgPending != 0) {
         reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x704;
         reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
-        a0->mUnk_24 = 0;
+        list->mIsDetailBgPending = FALSE;
     }
-    reg_G2S_DB_BG3OFS = -a0->mUnk_1c & 0x1ff;
-    v3 = a0->mUnk_28;
-    switch (v3) {
-        case 4:
-        case 5:
-        case 6:
+    reg_G2S_DB_BG3OFS = -list->mDetailX & 0x1ff;
+    state = list->mState;
+    switch (state) {
+        case ACCESSORY_STATE_DETAIL_IN:
+        case ACCESSORY_STATE_DETAIL:
+        case ACCESSORY_STATE_DETAIL_OUT:
             reg_G2S_DB_WININ = (reg_G2S_DB_WININ & ~0x3f) | 0x18;
             reg_G2S_DB_WINOUT = (reg_G2S_DB_WINOUT & ~0x3f) | 0x17;
-            reg_G2S_DB_WIN0H = (a0->mUnk_1c + 0xff) & 0xff;
+            reg_G2S_DB_WIN0H = (list->mDetailX + 0xff) & 0xff;
             reg_G2S_DB_WIN0V = 0x20b0;
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x2000;
             break;
-        case 7:
+        case ACCESSORY_STATE_DETAIL_END:
             reg_GXS_DB_DISPCNT &= ~0xe000;
             break;
         case 0:
@@ -529,31 +534,31 @@ void func_020ffb1c(struct Unk020ffcb4 *a0) {
     }
 }
 
-void func_020ffab8(struct Unk020ffcb4 *a0) {
-    s32 v1;
+void AccessoryListSceneAfterTransfer(struct AccessoryListScene *list) {
+    s32 shown;
 
-    v1 = 0;
+    shown = 0;
     if (gConsole->mState != 2) {
         return;
     }
-    switch (a0->mUnk_28) {
-        case 4:
-        case 5:
-        case 6:
-            v1 = 1;
+    switch (list->mState) {
+        case ACCESSORY_STATE_DETAIL_IN:
+        case ACCESSORY_STATE_DETAIL:
+        case ACCESSORY_STATE_DETAIL_OUT:
+            shown = 1;
             break;
     }
-    SetConsolePlanesVisible(2, 8, v1);
+    SetConsolePlanesVisible(2, 8, shown);
 }
 
-void func_020ffa70(struct Unk020ffcb4 *a0) {
+void SetupAccessoryListSceneEnter(struct AccessoryListScene *list) {
     if (gConsole->mPrevScene != 0xb) {
         return;
     }
-    func_02102080(0x14, a0->mUnk_1c18, a0->mUnk_1c1a);
+    func_02102080(0x14, list->mTouchX, list->mTouchY);
 }
 
-void func_020ff994(struct Unk020ffcb4 *a0) {
+void UpdateAccessoryListSceneEnter(struct AccessoryListScene *list) {
     if (gConsole->mPrevScene == 0xb && func_02101ff4() == 0) {
         return;
     }
@@ -561,30 +566,31 @@ void func_020ff994(struct Unk020ffcb4 *a0) {
     func_02101fd8();
     LoadConsoleSubScreenMap(0xe, "/item_detail_bg.NSCR", 3);
     func_02103658(3, gConsole->mLayers[2].mBgImage.mScreenMaps[3], 0, 0x800);
-    a0->mUnk_1c = -0xff;
-    a0->mUnk_24 = 1;
-    a0->mUnk_20 = CreateBgTextBox(0, 3, gConsole->mLayers[2].mBgImage.mScreenMaps[3], 5, 0xa, 0x16, 8, 0xe0, 0, 0xe0);
+    list->mDetailX = -0xff;
+    list->mIsDetailBgPending = TRUE;
+    list->mDetailTextBox =
+        CreateBgTextBox(0, 3, gConsole->mLayers[2].mBgImage.mScreenMaps[3], 5, 0xa, 0x16, 8, 0xe0, 0, 0xe0);
 }
 
-void func_020ff950(struct Unk020ffcb4 *a0) {
-    s32 v1;
+void SetupAccessoryListSceneLeave(struct AccessoryListScene *list) {
+    s32 dogSlot;
 
-    a0->mUnk_1c = 0;
+    list->mDetailX = 0;
     LoadConsoleSubScreenMap(0xe, "item_list_accessories_bg.NSCR", 2);
-    for (v1 = 0; v1 < 3; v1++) {
-        func_02041e98((s8) v1);
+    for (dogSlot = 0; dogSlot < 3; dogSlot++) {
+        func_02041e98((s8) dogSlot);
     }
 }
 
-void func_020ff908(void) {
-    struct Console *v1;
+void UpdateAccessoryListSceneLeave(void) {
+    struct Console *console;
 
-    v1 = gConsole;
-    if (v1->mNextScene == 0xb) {
-        if (v1->mFadeLevel == 0) {
-            v1->mLeaveDone = 1;
+    console = gConsole;
+    if (console->mNextScene == 0xb) {
+        if (console->mFadeLevel == 0) {
+            console->mLeaveDone = 1;
         }
     } else {
-        v1->mLeaveDone = 1;
+        console->mLeaveDone = 1;
     }
 }

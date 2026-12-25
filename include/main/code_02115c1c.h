@@ -14,7 +14,7 @@
 #include "code_02089c24.h"
 #include "main/code_02117310.h"
 
-struct Unk020fbde0;
+struct CellLayout;
 struct RectTable;
 struct CellState;
 struct ItemObject;
@@ -56,7 +56,7 @@ struct Unk02116be0 {
     /* 058 */ s32 mUnk_58;
     /* 05c */ s32 mUnk_5c;
     /* 060 */ struct RectTable *mUnk_60;
-    /* 064 */ struct Unk020fbde0 *mUnk_64;
+    /* 064 */ struct CellLayout *mUnk_64;
     /* 068 */ Unk02085d14 *mUnk_68;
     /* 06c */ NNSG2dBinaryFileHeader *mUnk_6c;
     /* 070 */ NNSG2dBinaryFileHeader *mUnk_70;

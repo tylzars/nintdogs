@@ -91,14 +91,14 @@ void InitHotelSelectScene(struct HotelSelectScene *scene) {
     u8 hotelFill[2];
 
     action = &scene->mHotelAction;
-    func_020ff1b4(0x2e);
-    func_020ff1b4(0x36);
-    func_020ff1b4(0x37);
-    rects = func_020ff0dc(0x2e, "/ht_dogHotelSelect_00.bnbl");
-    cellLayout = func_020ff0dc(0x2e, "/ht_dogHotelSelect_00.bncl");
-    labelLayout = func_020ff0dc(0x2e, "/ht_dogHotelSelect_00.bnll");
-    nceData = func_020ff0dc(0x2e, "/ht_dogHotelSelect_obj_00.nce.bncd");
-    palette = func_020ff0dc(0x2e, "/ht_dogHotelSelect_obj_00.NCLR");
+    LoadConsoleArchive(0x2e);
+    LoadConsoleArchive(0x36);
+    LoadConsoleArchive(0x37);
+    rects = FindConsoleFile(0x2e, "/ht_dogHotelSelect_00.bnbl");
+    cellLayout = FindConsoleFile(0x2e, "/ht_dogHotelSelect_00.bncl");
+    labelLayout = FindConsoleFile(0x2e, "/ht_dogHotelSelect_00.bnll");
+    nceData = FindConsoleFile(0x2e, "/ht_dogHotelSelect_obj_00.nce.bncd");
+    palette = FindConsoleFile(0x2e, "/ht_dogHotelSelect_obj_00.NCLR");
     func_0210350c(2, rects);
     func_02103540(2, cellLayout);
     func_021034d8(2, labelLayout);

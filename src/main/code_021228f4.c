@@ -89,13 +89,13 @@ void InitFriendInfoScene(struct FriendInfoScene *scene) {
     struct DogIconImages dogIcon;
 
     self->mUnk_08 = 0;
-    func_020ff1b4(0x16);
-    func_020c6c18(func_020ff0ac(), profile->mUnk_00.mUnk_58B, &ownerIcon);
-    rects = func_020ff0dc(0x16, "/friendInfo.bnbl");
-    cellLayout = func_020ff0dc(0x16, "/friendInfo.bncl");
-    nceData = func_020ff0dc(0x16, "/fs_friendInfo_obj.nce.bncd");
-    labelLayout = func_020ff0dc(0x16, "/friendInfo.bnll");
-    palette = func_020ff0dc(0x16, "/fs_friendInfo_obj.NCLR");
+    LoadConsoleArchive(0x16);
+    func_020c6c18(GetConsoleArchiveHeap(), profile->mUnk_00.mUnk_58B, &ownerIcon);
+    rects = FindConsoleFile(0x16, "/friendInfo.bnbl");
+    cellLayout = FindConsoleFile(0x16, "/friendInfo.bncl");
+    nceData = FindConsoleFile(0x16, "/fs_friendInfo_obj.nce.bncd");
+    labelLayout = FindConsoleFile(0x16, "/friendInfo.bnll");
+    palette = FindConsoleFile(0x16, "/fs_friendInfo_obj.NCLR");
     func_0210350c(2, rects);
     func_02103540(2, cellLayout);
     func_0210334c(2, nceData);
@@ -145,12 +145,12 @@ void InitFriendInfoScene(struct FriendInfoScene *scene) {
             }
         }
     }
-    func_020ff5e8(2, 5, 0xa, ownerIcon.mCellLayout, ownerIcon.mNceData, ownerIcon.mPalette, 0, 0);
+    QueueCellImageUpload(2, 5, 0xa, ownerIcon.mCellLayout, ownerIcon.mNceData, ownerIcon.mPalette, 0, 0);
     for (i = 0; i < 3; i++) {
         if (dogs[i] != NULL) {
-            func_020c6a7c(func_020ff0ac(), dogs[i]->mBreed, dogs[i]->mVariant, &dogIcon);
-            func_020ff5e8(2, gFriendDogCellIds[i], i + 0xb, dogIcon.mCellLayout, dogIcon.mNceData, dogIcon.mPalette, 0,
-                          0);
+            func_020c6a7c(GetConsoleArchiveHeap(), dogs[i]->mBreed, dogs[i]->mVariant, &dogIcon);
+            QueueCellImageUpload(2, gFriendDogCellIds[i], i + 0xb, dogIcon.mCellLayout, dogIcon.mNceData,
+                                 dogIcon.mPalette, 0, 0);
         }
     }
     func_020ecdcc(&self->mBirthMonthText, 2, 0x2b, 0x15, 2, profile->mUnk_00.mBirthMonth, 1, 0);

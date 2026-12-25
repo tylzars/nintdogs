@@ -79,8 +79,8 @@ void PrintBestRecords(struct BestRecordsScene *scene) {
     struct DogIconImages icon;
     u16 text[66];
 
-    NNS_FndFreeByStateToFrmHeap(func_020ff0ac(), 0x4e464948);
-    NNS_FndRecordStateForFrmHeap(func_020ff0ac(), 0x4e464948);
+    NNS_FndFreeByStateToFrmHeap(GetConsoleArchiveHeap(), 0x4e464948);
+    NNS_FndRecordStateForFrmHeap(GetConsoleArchiveHeap(), 0x4e464948);
     for (row = 0; row < 4; row++) {
         record = func_020cd92c(scene->mKind, gBestRecordsRecordNumbers[row]);
         ClearTextBoxByKey(0, gBestRecordsNameCellIds[row]);
@@ -96,9 +96,9 @@ void PrintBestRecords(struct BestRecordsScene *scene) {
             PrintTextBox(0, scene->mLabelLayout, gBestRecordsNameCellIds[row], gBestRecordsNameLabelIds[row],
                          record->mDogName);
             scene->mRowHasRecord[row] = TRUE;
-            func_020c6a7c(func_020ff0ac(), record->mDogBreed, record->mUnk_02, &icon);
-            func_020ff5e8(2, gBestRecordsIconCellIds[row], row + 9, icon.mCellLayout, icon.mNceData, icon.mPalette, 0,
-                          0);
+            func_020c6a7c(GetConsoleArchiveHeap(), record->mDogBreed, record->mUnk_02, &icon);
+            QueueCellImageUpload(2, gBestRecordsIconCellIds[row], row + 9, icon.mCellLayout, icon.mNceData,
+                                 icon.mPalette, 0, 0);
             switch (scene->mKind) {
                 case 0:
                     CopyBestRecordsText(text, GetBestRecordsCountText(record->mScore, 1, 0x588));

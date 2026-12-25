@@ -356,7 +356,7 @@ u16 *func_020ec610(s32 a0, s32 a1) {
             v1 = func_020ce86c();
             break;
         case 0x30002:
-            v1 = a1 != 0 ? func_020fc670() : func_0202816c(func_01ffdb08(data_02159e94->mUnk_11c))->mUnk_78;
+            v1 = a1 != 0 ? GetKeyboardText() : func_0202816c(func_01ffdb08(data_02159e94->mUnk_11c))->mUnk_78;
             break;
         case 0x3000d:
             v3 = &(func_0202816c(func_01ffdb08(data_02159e94->mUnk_11c)))->mUnk_90[data_02159e94->mUnk_11e];

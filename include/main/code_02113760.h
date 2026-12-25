@@ -9,7 +9,7 @@
 #include "screen_data_unpack.h"
 
 struct Unk0214cf5cB;
-struct Unk020fbde0;
+struct CellLayout;
 struct ItemObject;
 struct CellState;
 struct Unk02113760B;
@@ -24,7 +24,7 @@ struct Unk02113760B {
     /* 009 */ u8 mUnk_09;
     /* 00a */ u8 pad_0a[0x2];
     /* 00c */ void *mUnk_0c;
-    /* 010 */ struct Unk020fbde0 *mUnk_10;
+    /* 010 */ struct CellLayout *mUnk_10;
     /* 014 */ void *mUnk_14;
     /* 018 */ NNSG2dBinaryFileHeader *mUnk_18;
     /* 01c */ NNSG2dBinaryFileHeader *mUnk_1c;

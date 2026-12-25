@@ -154,7 +154,7 @@ void SetupDigitalClockOpen(void) {
 }
 
 void AdvanceDigitalClockOpen(void) {
-    data_0215a008->mOpenDone = 1;
+    gPanel->mOpenDone = 1;
 }
 
 void NopDigitalClockSetupClose(void) {}
@@ -171,5 +171,5 @@ void AdvanceDigitalClockClose(void) {
     }
     func_02102c14(0, 0xc, 0);
     func_02102c14(0, 0xd, 0);
-    data_0215a008->mCloseDone = 1;
+    gPanel->mCloseDone = 1;
 }

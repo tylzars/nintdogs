@@ -44,7 +44,7 @@ void func_0210309c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, u16 a6, s32 a
     func_0206670c(&b16, a4, a5);
     func_02066724(&b0, &b16, &b32);
     v3 = &gConsole->mLayers[a0];
-    v4 = GetLayoutEntryFirstRecord(v3->mImages, v3->mCellLayout->mUnk_08[a1].mUnk_04);
+    v4 = GetLayoutEntryFirstRecord(v3->mImages, v3->mCellLayout->mCells[a1].mImage);
     v4->mAttr01 = (v4->mAttr01 & 0xfe00ff00) | (a3 & 0xff) | (a2 & 0x1ff) << 0x10;
     v2->mUnk_06 = b32.mUnk_00 >> 4;
     v2->mUnk_0e = b32.mUnk_04 >> 4;
@@ -55,45 +55,45 @@ void func_0210309c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, u16 a6, s32 a
 }
 
 s32 func_0210306c(s32 a0, s32 a1) {
-    return gConsole->mLayers[a0].mCellLayout->mUnk_08[a1].mUnk_00.mPosition;
+    return gConsole->mLayers[a0].mCellLayout->mCells[a1].mX.mPosition;
 }
 
 s32 func_0210303c(s32 a0, s32 a1) {
-    return gConsole->mLayers[a0].mCellLayout->mUnk_08[a1].mUnk_02.mPosition;
+    return gConsole->mLayers[a0].mCellLayout->mCells[a1].mY.mPosition;
 }
 
 s32 func_02102ff0(s32 a0, s32 a1) {
     struct CellLayer *v1;
 
     v1 = &gConsole->mLayers[a0];
-    return ((struct Unk020fc0ecY *) GetLayoutEntry(v1->mImages, v1->mCellLayout->mUnk_08[a1].mUnk_04))->mUnk_00;
+    return ((struct ImageSize *) GetLayoutEntry(v1->mImages, v1->mCellLayout->mCells[a1].mImage))->mWidth;
 }
 
 s32 func_02102fa4(s32 a0, s32 a1) {
     struct CellLayer *v1;
 
     v1 = &gConsole->mLayers[a0];
-    return ((struct Unk020fc0ecY *) GetLayoutEntry(v1->mImages, v1->mCellLayout->mUnk_08[a1].mUnk_04))->mUnk_01;
+    return ((struct ImageSize *) GetLayoutEntry(v1->mImages, v1->mCellLayout->mCells[a1].mImage))->mHeight;
 }
 
 s32 func_02102f08(struct CellLayer *a0) {
-    struct Unk020fbde0 *v1;
+    struct CellLayout *v1;
     s32 v2;
     s32 v3;
     s32 v7;
-    struct Unk020fbe04B *v8;
+    struct LayoutCell *v8;
     s32 v5;
     s32 v4;
     u16 v6;
     s32 b0[128];
 
     v1 = a0->mCellLayout;
-    v7 = v1->mUnk_06;
+    v7 = v1->mCount;
     v6 = 0;
-    v8 = v1->mUnk_08;
+    v8 = v1->mCells;
     for (v2 = 0; v2 < v7; v2++, v8++) {
         v4 = 1;
-        v5 = v8->mUnk_04;
+        v5 = v8->mImage;
         for (v3 = 0; v3 < v6; v3++) {
             if (v5 == b0[v3]) {
                 v4 = 0;
@@ -122,9 +122,9 @@ s32 func_02102eac(s32 a0, s32 a1) {
 }
 
 void func_02102e30(s32 a0, u16 a1, s32 a2, s32 a3) {
-    struct Unk020fbe04B *v1;
+    struct LayoutCell *v1;
 
-    v1 = gConsole->mLayers[a0].mCellLayout->mUnk_08;
-    v1[a1].mUnk_00.mPosition = (s16) a2;
-    v1[a1].mUnk_02.mPosition = (s16) a3;
+    v1 = gConsole->mLayers[a0].mCellLayout->mCells;
+    v1[a1].mX.mPosition = (s16) a2;
+    v1[a1].mY.mPosition = (s16) a3;
 }

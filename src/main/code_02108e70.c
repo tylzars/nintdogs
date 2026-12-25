@@ -37,6 +37,7 @@
 #include "ov006/code_021612f0.h"
 #include "ov006/code_021609f4.h"
 #include "screen_data_unpack.h"
+#include "main/code_020fadd4.h"
 
 struct PanelHandlers gAgPointHandlers = {InitAgPoint,      AdvanceAgPoint,     SetupAgPointMain,  AdvanceAgPointMain,
                                          SetupAgPointOpen, AdvanceAgPointOpen, SetupAgPointClose, AdvanceAgPointClose};
@@ -109,10 +110,10 @@ void InitAgPoint(struct AgPointScreen *screen) {
         func_021032f0(0, 0);
         return;
     }
-    rects = func_020ff0dc(0, "/ag_point.bnbl");
-    layout = func_020ff0dc(0, "/ag_point.bncl");
-    objBank = func_020ff0dc(0, "/ag_point_obj.nce.bncd");
-    palette = func_020ff0dc(0, "/ag_point_obj.NCLR");
+    rects = FindConsoleFile(0, "/ag_point.bnbl");
+    layout = FindConsoleFile(0, "/ag_point.bncl");
+    objBank = FindConsoleFile(0, "/ag_point_obj.nce.bncd");
+    palette = FindConsoleFile(0, "/ag_point_obj.NCLR");
     func_0210350c(0, rects);
     func_02103540(0, layout);
     func_0210334c(0, objBank);
@@ -140,10 +141,10 @@ void AdvanceAgPoint(struct AgPointScreen *screen) {
     if (gConsole->mMode == 7) {
         UpdateSlide(&screen->mUnk_c4, 1);
         UpdateSlide(&screen->mUnk_e4, 1);
-        panelState = data_0215a008->mState;
+        panelState = gPanel->mState;
         switch (panelState) {
-            case 1:
-            case 2:
+            case PANEL_STATE_SETUP_OPEN:
+            case PANEL_STATE_OPEN:
                 UpdateSlide(&screen->mUnk_104, 0);
                 break;
             default:
@@ -222,7 +223,7 @@ void SetupAgPointOpen(struct AgPointScreen *screen) {
 void AdvanceAgPointOpen(struct AgPointScreen *frames) {
     frames->mStateFrames++;
     if (frames->mStateFrames >= 0x10) {
-        data_0215a008->mOpenDone = 1;
+        gPanel->mOpenDone = 1;
     }
 }
 

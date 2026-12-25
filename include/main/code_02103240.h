@@ -6,14 +6,14 @@
 #include "screen_data_unpack.h"
 
 struct Unk02085ce8;
-struct Unk020fbde0;
+struct CellLayout;
 struct CellLayer;
 
 void func_02103240(s32 a0, s32 a1, s32 a2);
 s32 func_02103268(s32 a0, s32 a1);
 struct Unk02085ce8 *func_02103290(s32 a0);
 Unk02085d14 *func_021032b0(s32 a0);
-struct Unk020fbde0 *func_021032d0(s32 a0);
+struct CellLayout *func_021032d0(s32 a0);
 s32 func_021032f0(s32 a0, NNSG2dBinaryFileHeader *a1);
 void func_0210334c(s32 a0, void *a1);
 void func_021034d8(s32 a0, void *a1);

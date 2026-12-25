@@ -35,6 +35,7 @@
 #include "main/code_020fbc5c.h"
 #include "main/code_020fe530.h"
 #include "main/code_020ff0dc.h"
+#include "main/code_020fc67c.h"
 
 #pragma explicit_zero_data on
 u16 data_021445f0[2] = {0, 0};
@@ -249,7 +250,7 @@ u16 *func_020eac04(s32 a0, s32 a1) {
             }
             break;
         case 0x3000d:
-            v1 = func_020fc670();
+            v1 = GetKeyboardText();
             break;
     }
     return v1;
@@ -312,10 +313,10 @@ void func_020ea99c(struct Unk0203b934_108 *a0) {
             func_020dec84(a0);
             return;
         case 1:
-            if (func_020fe9d4() != 3) {
+            if (GetKeyboardResult() != KEYBOARD_RESULT_CONFIRMED) {
                 return;
             }
-            v2 = func_020fc670();
+            v2 = GetKeyboardText();
             v3 = 0;
             if (*v2 == 0) {
                 v3 = 1;
@@ -364,7 +365,7 @@ void func_020ea908(struct Unk0203b934_108 *a0) {
             }
             func_020decd0(a0, 0x16);
             func_020dec04(a0, 0);
-            func_020fe9f4();
+            ResetKeyboardInput();
             return;
         case 4:
             if (func_020deb98(a0) == 0) {
@@ -415,7 +416,7 @@ void func_020ea6dc(struct Unk0203b934_108 *a0) {
                     v4 = func_01ffdb08(a0->mUnk_112);
                     v5 = func_0202816c(v4);
                     v6 = &v5->mUnk_90[*&a0->mUnk_114];
-                    func_020d0108(v6, func_020fc670());
+                    func_020d0108(v6, GetKeyboardText());
                     v7 = data_0214d750;
                     func_020cfb98(v5, &v7->mUnk_1c, &v7->mUnk_2c);
                     func_02028174(v4);
@@ -423,7 +424,7 @@ void func_020ea6dc(struct Unk0203b934_108 *a0) {
                 case 1:
                     func_020decd0(a0, 0x16);
                     func_020dec04(a0, 0);
-                    func_020fe9f4();
+                    ResetKeyboardInput();
                     return;
             }
             break;

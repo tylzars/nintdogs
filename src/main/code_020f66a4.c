@@ -65,10 +65,10 @@ void InitOpeningScene(struct Unk020f6becZ *opening) {
     NNSG2dBinaryFileHeader *palette;
 
     gConsole->mUnk_483c = 0;
-    rects = func_020ff0dc(0, "/opening_d.bnbl");
-    cellLayout = func_020ff0dc(0, "/opening_d.bncl");
-    cells = func_020ff0dc(0, "/opening_d.nce.bncd");
-    palette = func_020ff0dc(0, "/opening_d.NCLR");
+    rects = FindConsoleFile(0, "/opening_d.bnbl");
+    cellLayout = FindConsoleFile(0, "/opening_d.bncl");
+    cells = FindConsoleFile(0, "/opening_d.nce.bncd");
+    palette = FindConsoleFile(0, "/opening_d.NCLR");
     func_0210350c(0, rects);
     func_02103540(0, cellLayout);
     func_0210334c(0, cells);

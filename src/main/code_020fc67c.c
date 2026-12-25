@@ -17,305 +17,305 @@
 #include "main/code_02102570.h"
 #include "main/data_02146408.h"
 
-void func_020fcc54(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    struct Unk020fda08 *v1;
+void PressEuroOrMarkKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY) {
+    s32 key;
+    s32 layout;
+    s32 currentLayout;
+    struct KeyboardSettings *settings;
 
-    v1 = &a0->mUnk_1c5c;
-    v2 = func_021027bc(2, a1, a2);
-    if (v2 < 0) {
+    settings = &keyboard->mSettings;
+    key = func_021027bc(2, touchX, touchY);
+    if (key < 0) {
         return;
     }
-    if (v2 > 0x41) {
+    if (key > 0x41) {
         return;
     }
-    v3 = v1->mUnk_00;
-    switch (v3) {
-        case 5:
-            a0->mUnk_0c = data_02146960[v2];
+    layout = settings->mLayout;
+    switch (layout) {
+        case KEYBOARD_LAYOUT_EURO:
+            keyboard->mKeyChar = gEuroKeyChars[key];
             break;
-        case 6:
-            a0->mUnk_0c = data_021469e4[v2];
+        case KEYBOARD_LAYOUT_MARK_6:
+            keyboard->mKeyChar = gMarkKeyChars6[key];
             break;
-        case 7:
-            a0->mUnk_0c = data_02146a68[v2];
+        case KEYBOARD_LAYOUT_MARK_7:
+            keyboard->mKeyChar = gMarkKeyChars7[key];
             break;
         default:
-            a0->mUnk_0c = data_02146960[v2];
+            keyboard->mKeyChar = gEuroKeyChars[key];
             break;
     }
-    a0->mUnk_08 = v2;
-    if (v2 != 0xd && ((v4 = v1->mUnk_00) != 5 || v2 < 0x37 || v2 > 0x39)) {
-        if (v2 >= 1 && v2 <= 0x39) {
-            func_020fd5f4(a0);
+    keyboard->mKeyIndex = key;
+    if (key != 0xd && ((currentLayout = settings->mLayout) != KEYBOARD_LAYOUT_EURO || key < 0x37 || key > 0x39)) {
+        if (key >= 1 && key <= 0x39) {
+            AddKeyboardChar(keyboard);
         } else {
-            switch (v2) {
+            switch (key) {
                 case 0:
-                    if (a0->mUnk_30 != 0) {
-                        func_020fd6e4(a0, a0->mUnk_08, 1);
-                        StartKeyboardKeyFlash(a0);
+                    if (keyboard->mTextLength != 0) {
+                        SetKeyboardKeyPalette(keyboard, keyboard->mKeyIndex, 1);
+                        StartKeyboardKeyFlash(keyboard);
                         func_020f4e60();
-                        a0->mUnk_30--;
-                        data_02145394[a0->mUnk_30] = 0;
-                        func_020fd7f4(a0);
+                        keyboard->mTextLength--;
+                        gKeyboardText[keyboard->mTextLength] = 0;
+                        PrintKeyboardText(keyboard);
                     } else {
                         func_020f4e50();
                     }
                     break;
                 case 0x3d:
-                    func_020fdfd4(a0, 3, 1);
+                    SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_JP_3, 1);
                     break;
                 case 0x3c:
-                    func_020fdfd4(a0, 0, 1);
+                    SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_US, 1);
                     break;
                 case 0x3e:
-                    if (v4 == 5) {
+                    if (currentLayout == KEYBOARD_LAYOUT_EURO) {
                         func_020f4e40();
                     } else {
-                        func_020fdfd4(a0, 5, 1);
+                        SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_EURO, 1);
                     }
                     break;
                 case 0x3f:
-                    if (v4 == 6) {
+                    if (currentLayout == KEYBOARD_LAYOUT_MARK_6) {
                         func_020f4e40();
                     } else {
-                        func_020fdfd4(a0, 6, 1);
+                        SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_MARK_6, 1);
                     }
                     break;
                 case 0x40:
-                    if (v4 == 7) {
+                    if (currentLayout == KEYBOARD_LAYOUT_MARK_7) {
                         func_020f4e40();
                     } else {
-                        func_020fdfd4(a0, 7, 1);
+                        SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_MARK_7, 1);
                     }
                     break;
             }
         }
     }
-    if (v1->mUnk_08 != 0) {
-        switch (v2) {
+    if (settings->mCanCancel != 0) {
+        switch (key) {
             default:
                 return;
             case 0x3a:
                 func_020f4e80();
-                a0->mUnk_00 = 2;
+                keyboard->mResult = KEYBOARD_RESULT_CANCELLED;
                 func_02102df4(2, 5, 2, 2);
                 func_02102df4(2, 7, 2, 2);
-                a0->mUnk_870 = 5;
+                keyboard->mButtonTimer = 5;
                 return;
             case 0x3b:
                 func_020f4e90();
-                a0->mUnk_00 = 3;
+                keyboard->mResult = KEYBOARD_RESULT_CONFIRMED;
                 func_02102df4(2, 6, 2, 2);
                 func_02102df4(2, 8, 2, 2);
-                a0->mUnk_870 = 5;
+                keyboard->mButtonTimer = 5;
                 return;
         }
         return;
     }
-    if (func_021028e4(2, 0x41, a1, a2) != 0x41) {
+    if (func_021028e4(2, 0x41, touchX, touchY) != 0x41) {
         return;
     }
     func_020f4e90();
-    a0->mUnk_00 = 3;
+    keyboard->mResult = KEYBOARD_RESULT_CONFIRMED;
     func_02102df4(2, 9, 2, 2);
     func_02102df4(2, 0xa, 2, 2);
-    a0->mUnk_870 = 5;
+    keyboard->mButtonTimer = 5;
 }
 
-void func_020fc804(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
-    s32 v2;
-    s32 v3;
-    struct Unk020fda08 *v1;
+void PressUsKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY) {
+    s32 key;
+    s32 layout;
+    struct KeyboardSettings *settings;
 
-    v1 = &a0->mUnk_1c5c;
-    v2 = func_021027bc(2, a1, a2);
-    if (v2 < 0) {
+    settings = &keyboard->mSettings;
+    key = func_021027bc(2, touchX, touchY);
+    if (key < 0) {
         return;
     }
-    if (v2 > 0x38) {
+    if (key > 0x38) {
         return;
     }
-    v3 = v1->mUnk_00;
-    switch (v3) {
-        case 0:
-            a0->mUnk_0c = data_021467e8[v2];
+    layout = settings->mLayout;
+    switch (layout) {
+        case KEYBOARD_LAYOUT_US:
+            keyboard->mKeyChar = gUsKeyChars[key];
             break;
-        case 1:
-            a0->mUnk_0c = data_02146708[v2];
+        case KEYBOARD_LAYOUT_US_SHIFT:
+            keyboard->mKeyChar = gUsShiftKeyChars[key];
             break;
-        case 2:
-            a0->mUnk_0c = data_02146778[v2];
+        case KEYBOARD_LAYOUT_US_CAPS:
+            keyboard->mKeyChar = gUsCapsKeyChars[key];
             break;
         default:
-            a0->mUnk_0c = data_021467e8[v2];
+            keyboard->mKeyChar = gUsKeyChars[key];
             break;
     }
-    a0->mUnk_08 = v2;
-    switch (v2) {
+    keyboard->mKeyIndex = key;
+    switch (key) {
         case 0x31:
         case 0x32:
         case 0x38:
             break;
         case 3:
-            if (a0->mUnk_30 != 0) {
-                func_020fd6e4(a0, a0->mUnk_08, 1);
-                StartKeyboardKeyFlash(a0);
+            if (keyboard->mTextLength != 0) {
+                SetKeyboardKeyPalette(keyboard, keyboard->mKeyIndex, 1);
+                StartKeyboardKeyFlash(keyboard);
                 func_020f4e60();
-                a0->mUnk_30--;
-                data_02145394[a0->mUnk_30] = 0;
-                func_020fd7f4(a0);
+                keyboard->mTextLength--;
+                gKeyboardText[keyboard->mTextLength] = 0;
+                PrintKeyboardText(keyboard);
             } else {
                 func_020f4e50();
             }
             break;
         case 0x34:
-            func_020fdfd4(a0, 3, 1);
+            SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_JP_3, 1);
             break;
         case 0x33:
             func_020f4e40();
             break;
         case 0x35:
-            func_020fdfd4(a0, 5, 1);
+            SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_EURO, 1);
             break;
         case 0x36:
-            func_020fdfd4(a0, 6, 1);
+            SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_MARK_6, 1);
             break;
         case 0x37:
-            func_020fdfd4(a0, 7, 1);
+            SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_MARK_7, 1);
             break;
         case 1:
-            if (a0->mUnk_864 == 0) {
-                a0->mUnk_864 = 1;
-                func_020fd6e4(a0, 1, 1);
-                if (a0->mUnk_868 != 0) {
-                    a0->mUnk_868 = 0;
-                    func_020fd6e4(a0, 0, 0);
+            if (keyboard->mIsShiftOn == FALSE) {
+                keyboard->mIsShiftOn = TRUE;
+                SetKeyboardKeyPalette(keyboard, 1, 1);
+                if (keyboard->mIsCapsOn != FALSE) {
+                    keyboard->mIsCapsOn = FALSE;
+                    SetKeyboardKeyPalette(keyboard, 0, 0);
                 }
-                func_020fdfd4(a0, 1, 1);
+                SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_US_SHIFT, 1);
             } else {
-                a0->mUnk_864 = 0;
-                func_020fd6e4(a0, 1, 0);
-                func_020fdfd4(a0, 0, 1);
+                keyboard->mIsShiftOn = FALSE;
+                SetKeyboardKeyPalette(keyboard, 1, 0);
+                SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_US, 1);
             }
             break;
         case 0:
-            if (a0->mUnk_868 != 0) {
-                a0->mUnk_868 = 0;
-                func_020fd6e4(a0, 0, 0);
-                func_020fdfd4(a0, 0, 1);
+            if (keyboard->mIsCapsOn != FALSE) {
+                keyboard->mIsCapsOn = FALSE;
+                SetKeyboardKeyPalette(keyboard, 0, 0);
+                SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_US, 1);
             } else {
-                a0->mUnk_868 = 1;
-                func_020fd6e4(a0, 0, 1);
-                func_020fdfd4(a0, 2, 1);
-                if (a0->mUnk_864 != 0) {
-                    a0->mUnk_864 = 0;
-                    func_020fd6e4(a0, 1, 0);
+                keyboard->mIsCapsOn = TRUE;
+                SetKeyboardKeyPalette(keyboard, 0, 1);
+                SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_US_CAPS, 1);
+                if (keyboard->mIsShiftOn != FALSE) {
+                    keyboard->mIsShiftOn = FALSE;
+                    SetKeyboardKeyPalette(keyboard, 1, 0);
                 }
             }
             break;
         default:
-            func_020fd5f4(a0);
-            if (a0->mUnk_864 != 0) {
-                a0->mUnk_864 = 0;
-                func_020fdfd4(a0, 0, 1);
-                func_020fd6e4(a0, 1, 0);
+            AddKeyboardChar(keyboard);
+            if (keyboard->mIsShiftOn != FALSE) {
+                keyboard->mIsShiftOn = FALSE;
+                SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_US, 1);
+                SetKeyboardKeyPalette(keyboard, 1, 0);
             }
             break;
     }
-    if (v1->mUnk_08 != 0) {
-        switch (v2) {
+    if (settings->mCanCancel != 0) {
+        switch (key) {
             default:
                 return;
             case 0x31:
                 func_020f4e80();
-                a0->mUnk_00 = 2;
+                keyboard->mResult = KEYBOARD_RESULT_CANCELLED;
                 func_02102df4(2, 5, 2, 2);
                 func_02102df4(2, 7, 2, 2);
-                a0->mUnk_870 = 5;
+                keyboard->mButtonTimer = 5;
                 return;
             case 0x32:
                 func_020f4e90();
-                a0->mUnk_00 = 3;
+                keyboard->mResult = KEYBOARD_RESULT_CONFIRMED;
                 func_02102df4(2, 6, 2, 2);
                 func_02102df4(2, 8, 2, 2);
-                a0->mUnk_870 = 5;
+                keyboard->mButtonTimer = 5;
                 return;
         }
         return;
     }
-    if (func_021028e4(2, 0x38, a1, a2) != 0x38) {
+    if (func_021028e4(2, 0x38, touchX, touchY) != 0x38) {
         return;
     }
     func_020f4e90();
-    a0->mUnk_00 = 3;
+    keyboard->mResult = KEYBOARD_RESULT_CONFIRMED;
     func_02102df4(2, 9, 2, 2);
     func_02102df4(2, 0xa, 2, 2);
-    a0->mUnk_870 = 5;
+    keyboard->mButtonTimer = 5;
 }
 
-void func_020fc67c(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
-    struct Unk020fc804 *v1;
-    s32 v2;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    struct Unk020fda08 *v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
+void UpdateKeyboardSceneMain(struct KeyboardScene *keyboard, s32 unused1, s32 unused2) {
+    struct KeyFlash *flash;
+    s32 index;
+    s32 timer;
+    s32 cursorShown;
+    s32 inputTimer;
+    struct KeyboardSettings *settings;
+    s32 touchX;
+    s32 touchY;
+    s32 layout;
 
-    v1 = a0->mUnk_38;
-    for (v2 = 0; v2 < 0xa; v2++) {
-        v4 = v1->mUnk_02;
-        if (v4 > 0) {
-            v1->mUnk_02 = v4 - 1;
-            if (v1->mUnk_02 == 0) {
-                func_020fd6e4(a0, v1->mUnk_00, 0);
+    flash = keyboard->mKeyFlashes;
+    for (index = 0; index < 0xa; index++) {
+        timer = flash->mTimer;
+        if (timer > 0) {
+            flash->mTimer = timer - 1;
+            if (flash->mTimer == 0) {
+                SetKeyboardKeyPalette(keyboard, flash->mKeyIndex, 0);
             }
         }
-        v1++;
+        flash++;
     }
-    v5 = (a0->mUnk_886 < 0x1e);
-    func_02102c14(2, 0xe, v5);
-    a0->mUnk_886++;
-    if (a0->mUnk_886 >= 0x3c) {
-        a0->mUnk_886 = 0;
+    cursorShown = (keyboard->mBlinkFrames < 0x1e);
+    func_02102c14(2, 0xe, cursorShown);
+    keyboard->mBlinkFrames++;
+    if (keyboard->mBlinkFrames >= 0x3c) {
+        keyboard->mBlinkFrames = 0;
     }
-    v6 = a0->mUnk_32;
-    if (v6 != 0) {
-        a0->mUnk_32 = v6 - 1;
+    inputTimer = keyboard->mInputTimer;
+    if (inputTimer != 0) {
+        keyboard->mInputTimer = inputTimer - 1;
         return;
     }
     if (gConsole->mSubTouchEnabled == 0) {
         return;
     }
-    if (a0->mUnk_00 != 1) {
+    if (keyboard->mResult != KEYBOARD_RESULT_ACTIVE) {
         return;
     }
-    v7 = &a0->mUnk_1c5c;
-    v8 = gTouchState.mX;
-    v9 = gTouchState.mY;
+    settings = &keyboard->mSettings;
+    touchX = gTouchState.mX;
+    touchY = gTouchState.mY;
     if ((gTouchState.mFlags & 2) == 0) {
         return;
     }
-    v10 = v7->mUnk_00;
-    switch (v10) {
-        case 0:
-        case 1:
-        case 2:
-            func_020fc804(a0, v8, v9);
+    layout = settings->mLayout;
+    switch (layout) {
+        case KEYBOARD_LAYOUT_US:
+        case KEYBOARD_LAYOUT_US_SHIFT:
+        case KEYBOARD_LAYOUT_US_CAPS:
+            PressUsKeyboardKey(keyboard, touchX, touchY);
             break;
-        case 3:
-        case 4:
-            func_020fcfac(a0, v8, v9);
+        case KEYBOARD_LAYOUT_JP_3:
+        case KEYBOARD_LAYOUT_JP_4:
+            PressJpKeyboardKey(keyboard, touchX, touchY);
             break;
-        case 5:
-        case 6:
-        case 7:
-            func_020fcc54(a0, v8, v9);
+        case KEYBOARD_LAYOUT_EURO:
+        case KEYBOARD_LAYOUT_MARK_6:
+        case KEYBOARD_LAYOUT_MARK_7:
+            PressEuroOrMarkKeyboardKey(keyboard, touchX, touchY);
             break;
     }
 }

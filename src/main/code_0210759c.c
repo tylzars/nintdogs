@@ -78,7 +78,7 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
     NNSG2dBinaryFileHeader *labels;
     s32 v9;
     Unk02085d14 *v7;
-    struct Unk020fbde0 *v8;
+    struct CellLayout *v8;
     struct Unk02085ce8 *v10;
     s32 v14;
     s32 v15;
@@ -93,15 +93,15 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
     s32 v28;
     s32 v29;
 
-    func_020ff1b4(0x1c);
+    LoadConsoleArchive(0x1c);
     if (gConsole->mMode == 3) {
-        func_020ff1b4(0x1a);
+        LoadConsoleArchive(0x1a);
     }
-    rects = func_020ff0dc(0x1c, "/clock.bnbl");
-    layout = func_020ff0dc(0x1c, "/clock.bncl");
-    objBank = func_020ff0dc(0x1c, "/fs_home_clock_obj.nce.bncd");
-    palette = func_020ff0dc(0x1c, "/fs_home_clock_obj.NCLR");
-    labels = func_020ff0dc(0x1c, "/clock.bnll");
+    rects = FindConsoleFile(0x1c, "/clock.bnbl");
+    layout = FindConsoleFile(0x1c, "/clock.bncl");
+    objBank = FindConsoleFile(0x1c, "/fs_home_clock_obj.nce.bncd");
+    palette = FindConsoleFile(0x1c, "/fs_home_clock_obj.NCLR");
+    labels = FindConsoleFile(0x1c, "/clock.bnll");
     func_0210350c(2, rects);
     func_02103540(2, layout);
     func_0210334c(2, objBank);
@@ -152,7 +152,7 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
     func_020ecdcc(&clockScene->mHourDigits, 2, 0x15, 0x29, 2, v24->mNow.mDateHour.mHour, 0, 0);
     func_020ecdcc(&clockScene->mMinuteDigits, 2, 0x15, 0x2c, 2, v24->mNow.mMinute, 0, 0);
     func_02102c14(2, 0x1f, 0);
-    v25 = func_020fc51c();
+    v25 = IsClockStyleA();
     func_02102bc0(2, gClockAnalogCells, v25);
     v26 = v25 == 0;
     func_02102bc0(2, gClockDigitalCells, v26);
@@ -190,12 +190,12 @@ void UpdateHomeClockScene(struct HomeClockScene *clock) {
         func_020ecc78(&clock->mYearDigits, time->mNow.mDateHour.mYear);
         func_020ecc78(&clock->mMonthDigits, time->mNow.mDateHour.mMonth);
         func_020ecc78(&clock->mDayDigits, time->mNow.mDateHour.mDay);
-        if (func_020fc51c() == 0) {
+        if (IsClockStyleA() == 0) {
             func_020ecc78(&clock->mHourDigits, time->mNow.mDateHour.mHour);
             func_020ecc78(&clock->mMinuteDigits, time->mNow.mMinute);
         }
     }
-    func_020fc27c(2, 0x11, 0x12, 0xffff);
+    DrawClockHands(2, 0x11, 0x12, CLOCK_HAND_NONE);
     selected = func_020a5d54();
     flags = &selectedDogs;
     for (index = 0; index < 3; index++) {

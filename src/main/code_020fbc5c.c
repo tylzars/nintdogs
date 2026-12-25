@@ -47,158 +47,163 @@
 #include "screen_data_unpack.h"
 #include "sound_archive_open_and_lookup.h"
 
-struct PanelHandlers data_021450cc = {func_020fbca0, func_020fbc9c, func_020fbc98, func_020fbc94,
-                                      func_020fbc90, func_020fbc78, func_020fbc74, func_020fbc5c};
+struct PanelHandlers gDcEndPanelHandlers = {InitDcEndPanel,           NopAdvanceDcEndPanel,   NopSetupDcEndPanelMain,
+                                            NopAdvanceDcEndPanelMain, NopSetupDcEndPanelOpen, AdvanceDcEndPanelOpen,
+                                            NopSetupDcEndPanelClose,  AdvanceDcEndPanelClose};
 
-void func_020fc27c(s32 a0, s32 a1, s32 a2, s32 a3) {
-    struct RTCTime *v5;
-    u16 v3;
-    u16 v2;
-    u32 v1;
-    u16 v4;
+// Turns the three hand cells to the time of the clock
+void DrawClockHands(s32 screen, s32 hourCell, s32 minuteCell, s32 secondCell) {
+    struct RTCTime *time;
+    u16 secondAngle;
+    u16 minuteAngle;
+    u32 hourAngle;
+    u16 hourHandAngle;
 
-    v1 = (((u32) data_0214d750->mUnk_2c.mHour % 12) << 16) / 12;
-    v5 = &data_0214d750->mUnk_2c;
-    v3 = (((u32) v5->mSecond << 16) / 60);
-    v2 = (((u32) v5->mMinute << 16) / 60);
-    v4 = v2 / 12 + v1;
-    if (a1 != 0xffff) {
-        func_0210309c(a0, a1, -0x20, -0x20, 0x1000, 0x1000, v4, 0x1f, 1);
+    hourAngle = (((u32) data_0214d750->mUnk_2c.mHour % 12) << 16) / 12;
+    time = &data_0214d750->mUnk_2c;
+    secondAngle = (((u32) time->mSecond << 16) / 60);
+    minuteAngle = (((u32) time->mMinute << 16) / 60);
+    hourHandAngle = minuteAngle / 12 + hourAngle;
+    if (hourCell != CLOCK_HAND_NONE) {
+        func_0210309c(screen, hourCell, -0x20, -0x20, 0x1000, 0x1000, hourHandAngle, 0x1f, 1);
     }
-    if (a2 != 0xffff) {
-        func_0210309c(a0, a2, -0x20, -0x20, 0x1000, 0x1000, v2, 0x1e, 1);
+    if (minuteCell != CLOCK_HAND_NONE) {
+        func_0210309c(screen, minuteCell, -0x20, -0x20, 0x1000, 0x1000, minuteAngle, 0x1e, 1);
     }
-    if (a3 != 0xffff) {
-        func_0210309c(a0, a3, -0x20, -0x20, 0x1000, 0x1000, v3, 0x1d, 1);
+    if (secondCell != CLOCK_HAND_NONE) {
+        func_0210309c(screen, secondCell, -0x20, -0x20, 0x1000, 0x1000, secondAngle, 0x1d, 1);
     }
 }
 
-s32 func_020fc0ec(Unk02085d14 *a0, struct Unk02006cb4 *a1, LayoutAxis a2, LayoutAxis a3, s32 a4, s32 a5, s32 a6,
-                  s32 a7) {
-    s32 v3;
-    s32 v10;
-    s32 v8;
-    struct Unk020fc0ecY *v2;
-    struct Unk020fc0ecW b4;
-    s32 v6;
-    s32 v4;
-    s32 v7;
-    struct ObjRecord *v9;
+s32 DrawCellImage(Unk02085d14 *nceData, struct Unk02006cb4 *oamBuffer, LayoutAxis baseX, LayoutAxis baseY, s32 image,
+                  s32 charOffset, s32 priority, s32 unused) {
+    s32 width;
+    s32 objIndex;
+    s32 objCount;
+    struct ImageSize *size;
+    struct OamEntry entry;
+    s32 screenX;
+    s32 height;
+    s32 screenY;
+    struct ObjRecord *obj;
 
-    v2 = GetLayoutEntry(a0, a4);
-    v3 = v2->mUnk_00;
-    v4 = v2->mUnk_01;
-    if (v3 == 0) {
-        v3 = 0x100;
+    size = GetLayoutEntry(nceData, image);
+    width = size->mWidth;
+    height = size->mHeight;
+    if (width == 0) {
+        width = 0x100;
     }
-    v6 = GetLayoutAxisStartX(a2, v3);
-    v7 = GetLayoutAxisStartY(a3, v4);
-    if (v6 >= 0x100 || v7 >= 0xc0 || v6 + v3 < 0 || v7 + v4 < 0) {
+    screenX = GetLayoutAxisStartX(baseX, width);
+    screenY = GetLayoutAxisStartY(baseY, height);
+    if (screenX >= 0x100 || screenY >= 0xc0 || screenX + width < 0 || screenY + height < 0) {
         return 0;
     }
-    v8 = GetLayoutEntryRecordCount(a0, a4);
-    v9 = GetLayoutEntryFirstRecord(a0, a4);
-    for (v10 = 0; v10 < v8; v10++, v9++) {
-        b4 = *(struct Unk020fc0ecW *) v9;
-        b4.mUnk_04 = (b4.mUnk_04 & ~0x3ff) | (v9->mCharIndex + a5);
-        b4.mUnk_04 = (b4.mUnk_04 & ~0xc00) | a6 << 0xa;
-        b4.mUnk_02 += v6;
-        b4.mUnk_00 += v7;
-        if (a1->mUnk_02 <= 0x78) {
-            func_02006c64(a1, &b4);
+    objCount = GetLayoutEntryRecordCount(nceData, image);
+    obj = GetLayoutEntryFirstRecord(nceData, image);
+    for (objIndex = 0; objIndex < objCount; objIndex++, obj++) {
+        entry = *(struct OamEntry *) obj;
+        entry.mCharAttr = (entry.mCharAttr & ~0x3ff) | (obj->mCharIndex + charOffset);
+        entry.mCharAttr = (entry.mCharAttr & ~0xc00) | priority << 0xa;
+        entry.mX += screenX;
+        entry.mY += screenY;
+        if (oamBuffer->mUnk_02 <= 0x78) {
+            func_02006c64(oamBuffer, &entry);
         }
     }
-    return v8;
+    return objCount;
 }
 
-s32 func_020fbf44(void *a0, struct Unk020fbde0 *a1, void *a2, void *a3, s32 a4) {
-    s32 v3;
-    LayoutAxis b0;
-    s32 v2;
-    struct CellState *v5;
-    struct Unk020fbe04B *v4;
-    s32 v1;
-    struct CellState *v6;
-    LayoutAxis b2;
+// Draws the shown cells of a layout and returns the OBJ count
+s32 DrawCellLayout(void *nceData, struct CellLayout *layout, void *oamBuffer, void *cellStates, s32 charOffset) {
+    s32 index;
+    LayoutAxis x;
+    s32 count;
+    struct CellState *state;
+    struct LayoutCell *cell;
+    s32 total;
+    struct CellState *states;
+    LayoutAxis y;
 
-    v6 = a3;
-    v1 = 0;
-    if (a1 != 0) {
-        v2 = a1->mUnk_06;
-        v4 = &a1->mUnk_08[v2 - 1];
-        for (v3 = 0; v3 < v2; v3++, v4--) {
-            b0 = v4->mUnk_00;
-            b2 = v4->mUnk_02;
-            if (v6 != 0) {
-                v5 = &v6[v2 - 1 - v3];
-                if (v5->mVisible == 0) {
+    states = cellStates;
+    total = 0;
+    if (layout != NULL) {
+        count = layout->mCount;
+        cell = &layout->mCells[count - 1];
+        for (index = 0; index < count; index++, cell--) {
+            x = cell->mX;
+            y = cell->mY;
+            if (states != NULL) {
+                state = &states[count - 1 - index];
+                if (state->mVisible == 0) {
                     continue;
                 }
-                b0.mPosition += v5->mOffsetX + v5->mShiftX;
-                b2.mPosition += v5->mOffsetY + v5->mShiftY;
-                v1 += func_020fc0ec(a0, a2, b0, b2, v4->mUnk_04, a4, v5->mPriority, 1);
+                x.mPosition += state->mOffsetX + state->mShiftX;
+                y.mPosition += state->mOffsetY + state->mShiftY;
+                total += DrawCellImage(nceData, oamBuffer, x, y, cell->mImage, charOffset, state->mPriority, 1);
             } else {
-                v1 += func_020fc0ec(a0, a2, b0, b2, v4->mUnk_04, a4, 0, 1);
+                total += DrawCellImage(nceData, oamBuffer, x, y, cell->mImage, charOffset, 0, 1);
             }
         }
     }
-    return v1;
+    return total;
 }
 
-s32 func_020fbe04(Unk02085d14 *a0, struct Unk020fbde0 *a1, void *a2, void *a3, s32 a4, s32 a5) {
-    s32 v1;
-    struct Unk020fbe04B *v2;
-    struct CellState *v3;
-    LayoutAxis b0;
-    LayoutAxis b2;
+s32 DrawLayoutCell(Unk02085d14 *nceData, struct CellLayout *layout, void *oamBuffer, void *cellStates, s32 charOffset,
+                   s32 cellIndex) {
+    s32 total;
+    struct LayoutCell *cells;
+    struct CellState *state;
+    LayoutAxis x;
+    LayoutAxis y;
 
-    v1 = 0;
-    if (a1 != 0) {
-        v2 = a1->mUnk_08;
-        b0 = v2[a5].mUnk_00;
-        b2 = v2[a5].mUnk_02;
-        v3 = a3;
-        if (v3 != 0) {
-            if (v3->mVisible != 0) {
-                b0.mPosition = v3->mOffsetX + v3->mShiftX;
-                b2.mPosition = v3->mOffsetY + v3->mShiftY;
-                v1 += func_020fc0ec(a0, a2, b0, b2, v2[a5].mUnk_04, a4, v3->mPriority, 1);
+    total = 0;
+    if (layout != NULL) {
+        cells = layout->mCells;
+        x = cells[cellIndex].mX;
+        y = cells[cellIndex].mY;
+        state = cellStates;
+        if (state != NULL) {
+            if (state->mVisible != 0) {
+                x.mPosition = state->mOffsetX + state->mShiftX;
+                y.mPosition = state->mOffsetY + state->mShiftY;
+                total +=
+                    DrawCellImage(nceData, oamBuffer, x, y, cells[cellIndex].mImage, charOffset, state->mPriority, 1);
             }
         } else {
-            v1 += func_020fc0ec(a0, a2, b0, b2, v2[a5].mUnk_04, a4, v1, 1);
+            total += DrawCellImage(nceData, oamBuffer, x, y, cells[cellIndex].mImage, charOffset, total, 1);
         }
     }
-    return v1;
+    return total;
 }
 
-void func_020fbde0(struct Unk020fbde0 *a0, struct CellState *a1, s32 a2) {
-    s32 v2;
-    s32 v1;
+void SetCellLayoutVisible(struct CellLayout *layout, struct CellState *cellStates, s32 visible) {
+    s32 index;
+    s32 count;
 
-    v1 = a0->mUnk_06;
-    v2 = 0;
-    if (v1 <= 0) {
+    count = layout->mCount;
+    index = 0;
+    if (count <= 0) {
         return;
     }
     do {
-        v2++;
-        a1->mVisible = a2;
-        a1++;
-    } while (v2 < v1);
+        index++;
+        cellStates->mVisible = visible;
+        cellStates++;
+    } while (index < count);
 }
 
-void func_020fbcb0(s32 a0, struct Unk020fbcb0 *a1) {
-    s32 v1;
+void LoadDcEndPlaceBg(s32 place, struct Unk020fbcb0 *dcEnd) {
+    s32 storedPlace;
 
-    a1->mUnk_04 = a0;
-    v1 = a1->mUnk_04;
-    if (v1 < 1) {
+    dcEnd->mUnk_04 = place;
+    storedPlace = dcEnd->mUnk_04;
+    if (storedPlace < 1) {
         return;
     }
-    if (v1 > 4) {
+    if (storedPlace > 4) {
         return;
     }
-    switch (v1) {
+    switch (storedPlace) {
         case 1:
             LoadConsoleMainBg(0, "/dc_end.NCLR", "/dc_end_1st.NCGR", "/dc_end_1st_1.NSCR", "/dc_end_1st_2.NSCR");
             return;
@@ -217,25 +222,25 @@ void func_020fbcb0(s32 a0, struct Unk020fbcb0 *a1) {
     }
 }
 
-void func_020fbca0(struct Unk020fbca0 *a0) {
-    a0->mUnk_00 = 0;
-    a0->mUnk_04 = 0;
+void InitDcEndPanel(struct Unk020fbca0 *dcEnd) {
+    dcEnd->mUnk_00 = 0;
+    dcEnd->mUnk_04 = 0;
 }
 
-void func_020fbc9c(void) {}
+void NopAdvanceDcEndPanel(void) {}
 
-void func_020fbc98(void) {}
+void NopSetupDcEndPanelMain(void) {}
 
-void func_020fbc94(void) {}
+void NopAdvanceDcEndPanelMain(void) {}
 
-void func_020fbc90(void) {}
+void NopSetupDcEndPanelOpen(void) {}
 
-void func_020fbc78(void) {
-    data_0215a008->mOpenDone = 1;
+void AdvanceDcEndPanelOpen(void) {
+    gPanel->mOpenDone = TRUE;
 }
 
-void func_020fbc74(void) {}
+void NopSetupDcEndPanelClose(void) {}
 
-void func_020fbc5c(void) {
-    data_0215a008->mCloseDone = 1;
+void AdvanceDcEndPanelClose(void) {
+    gPanel->mCloseDone = TRUE;
 }

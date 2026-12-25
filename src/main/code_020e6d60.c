@@ -151,7 +151,7 @@ void func_020e6fb0(struct DogShowModeWork *a0) {
 }
 
 void func_020e6d60(struct DogShowModeWork *a0) {
-    const struct Unk020e6d60Z *v1;
+    const struct RoundInfo *v1;
     void *v2;
     s32 v3;
     s32 v4;
@@ -172,10 +172,10 @@ void func_020e6d60(struct DogShowModeWork *a0) {
         a0->mHoldFrames = 0;
         if (v3 != 0) {
             v6 = func_02022cc8(v2);
-            func_020e74d8(a0, v1->mUnk_00, v3, v4, (s16) v6 * 0x3c + (u32) func_0202816c(v2)->mUnk_90 + 0x12);
+            func_020e74d8(a0, v1->mKind, v3, v4, (s16) v6 * 0x3c + (u32) func_0202816c(v2)->mUnk_90 + 0x12);
         } else {
             v7 = func_0203b8e8(a0->mUnk_24, a0->mUnk_26 & 0xff);
-            v8 = v1->mUnk_00;
+            v8 = v1->mKind;
             switch (v8) {
                 case 0:
                     ClearDsRequests();
@@ -194,7 +194,7 @@ void func_020e6d60(struct DogShowModeWork *a0) {
     } else {
         a0->mHoldFrames = func_02027478(v2);
     }
-    v9 = v1->mUnk_00;
+    v9 = v1->mKind;
     v10 = 0;
     switch (v9) {
         case 0:
@@ -217,13 +217,13 @@ void func_020e6d60(struct DogShowModeWork *a0) {
     if (v10 != 0) {
         RequestDsRoundDone();
     }
-    v11 = v1->mUnk_00;
+    v11 = v1->mKind;
     switch (v11) {
         case 0:
-            func_020e7324(a0, v1->mUnk_04);
+            func_020e7324(a0, v1->mFrameCount);
             break;
         case 1:
-            func_020e70f8(a0, v1->mUnk_04);
+            func_020e70f8(a0, v1->mFrameCount);
             break;
         case 2:
             func_020e6fb0(a0);

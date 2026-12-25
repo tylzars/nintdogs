@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk020fbde0;
+struct CellLayout;
 struct ShopDetailScene;
 struct BgFileNames;
 struct ShopDetailFileNames;
@@ -128,4 +128,4 @@ struct Unk0209cfb4Y {
 };
 
 void UpdateShopDetailButtons(struct ShopDetailScene *scene);
-void InitShopDetailSingle(struct ShopDetailScene *scene, Unk02085d14 *nceData, struct Unk020fbde0 *cellLayout);
+void InitShopDetailSingle(struct ShopDetailScene *scene, Unk02085d14 *nceData, struct CellLayout *cellLayout);

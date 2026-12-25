@@ -3,18 +3,32 @@
 #include "types.h"
 
 #include "main/code_020ec1ec.h"
+// Steps of a panel from taking it to closing it
+#define PANEL_STATE_CLOSED 0
+#define PANEL_STATE_SETUP_OPEN 1
+#define PANEL_STATE_OPEN 2
+#define PANEL_STATE_SETUP_MAIN 3
+#define PANEL_STATE_MAIN 4
+#define PANEL_STATE_SETUP_CLOSE 5
+#define PANEL_STATE_CLOSE 6
+// Which picture the count-down panel shows
+#define COUNT_NUMBER_THREE 1
+#define COUNT_NUMBER_TWO 2
+#define COUNT_NUMBER_ONE 3
+#define COUNT_NUMBER_ZERO 4
+#define COUNT_NUMBER_END 5
 
 struct NumberDisplay;
 struct PanelHandlers;
-struct Unk020fb42c;
+struct CountNumberPanel;
 struct Unk020fb590;
-struct Unk020fb66c;
-struct Unk020fb770;
+struct DcPointPanel;
+struct PointNotice;
 struct PanelState;
 
-struct Unk020fb42c {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
+struct CountNumberPanel {
+    /* 0 */ s32 mShownNumber;
+    /* 4 */ s32 mZeroFrames;
 };
 
 struct Unk020fb590 {
@@ -22,28 +36,28 @@ struct Unk020fb590 {
     /* 4 */ s32 mUnk_04;
 };
 
-struct Unk020fb770 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
+struct PointNotice {
+    /* 0 */ s32 mKind;
+    /* 4 */ s32 mPoints;
+    /* 8 */ s32 mTimer;
 };
 
-struct Unk020fb66c {
+struct DcPointPanel {
     /* 000 */ s32 mUnk_00;
-    /* 004 */ struct NumberDisplay mUnk_04;
-    /* 02c */ struct NumberDisplay mUnk_2c;
-    /* 054 */ struct NumberDisplay mUnk_54;
-    /* 07c */ struct NumberDisplay mUnk_7c;
-    /* 0a4 */ u16 mUnk_a4;
-    /* 0a6 */ u16 mUnk_a6;
-    /* 0a8 */ u16 mUnk_a8;
+    /* 004 */ struct NumberDisplay mNoticeNumber;
+    /* 02c */ struct NumberDisplay mDistanceNumber;
+    /* 054 */ struct NumberDisplay mSecondsNumber;
+    /* 07c */ struct NumberDisplay mTotalNumber;
+    /* 0a4 */ u16 mDistance;
+    /* 0a6 */ u16 mSeconds;
+    /* 0a8 */ u16 mTotalPoints;
     /* 0aa */ u8 pad_aa[0x9a];
-    /* 144 */ struct Unk020fb770 mUnk_144;
+    /* 144 */ struct PointNotice mNotice;
 };
 
-extern struct PanelHandlers *data_02144f7c[];
+extern struct PanelHandlers *gPanels[];
 
-void func_020fadd4(void);
-void func_020fb008(void);
-void func_020fb044(s32 a0);
-void func_020fb108(struct PanelState *a0);
+void UpdatePanel(void);
+void ClosePanel(void);
+void RequestPanel(s32 panelId);
+void InitPanel(struct PanelState *panel);

@@ -4,7 +4,7 @@
 #include "code_02085e88.h"
 #include "code_02085d14.h"
 
-struct Unk020fbde0;
+struct CellLayout;
 struct TextBox;
 struct LayoutEntrySize;
 struct ObjShapeSize;
@@ -24,5 +24,5 @@ struct ObjShapeSize {
 
 extern struct ObjShapeSize gObjShapeSizes[];
 
-void InitObjTextBox(struct TextBox *box, Unk02085d14 *cells, struct Unk020fbde0 *cellLayout, s32 cellEntry, s32 layer,
+void InitObjTextBox(struct TextBox *box, Unk02085d14 *cells, struct CellLayout *cellLayout, s32 cellEntry, s32 layer,
                     s32 vramBase);

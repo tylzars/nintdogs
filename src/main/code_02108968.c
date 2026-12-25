@@ -63,10 +63,10 @@ void InitDsJudge(struct DsJudgeScreen *screen) {
     screen->mStateFrames = 0;
     screen->mUnk_00 = 0;
     values = &screen->mUnk_174;
-    rects = func_020ff0dc(0, "/ds_judge.bnbl");
-    layout = func_020ff0dc(0, "/ds_judge.bncl");
-    objBank = func_020ff0dc(0, "/ds_judge_obj.nce.bncd");
-    palette = func_020ff0dc(0, "/ds_judge_obj.NCLR");
+    rects = FindConsoleFile(0, "/ds_judge.bnbl");
+    layout = FindConsoleFile(0, "/ds_judge.bncl");
+    objBank = FindConsoleFile(0, "/ds_judge_obj.nce.bncd");
+    palette = FindConsoleFile(0, "/ds_judge_obj.NCLR");
     func_0210350c(0, rects);
     func_02103540(0, layout);
     func_0210334c(0, objBank);
@@ -134,12 +134,12 @@ void AdvanceDsJudgeOpen(struct DsJudgeScreen *screen, s32 a1) {
     }
     screen->mStateFrames++;
     if (screen->mStateFrames > 0xbe) {
-        data_0215a008->mOpenDone = 1;
+        gPanel->mOpenDone = 1;
     }
 }
 
 void NopSetupDsJudgeClose(void) {}
 
 void AdvanceDsJudgeClose(void) {
-    data_0215a008->mCloseDone = 1;
+    gPanel->mCloseDone = 1;
 }

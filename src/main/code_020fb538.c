@@ -45,43 +45,44 @@
 #include "main/code_02108e70.h"
 #include "main/code_02109614.h"
 
-struct PanelHandlers data_02145014 = {func_020fb590, func_020fb58c, func_020fb588, func_020fb584,
-                                      func_020fb580, func_020fb568, func_020fb550, func_020fb538};
+struct PanelHandlers gCountTxtPanelHandlers = {
+    InitCountTxtPanel,         NopAdvanceCountTxtPanel,  NopSetupCountTxtPanelMain, NopAdvanceCountTxtPanelMain,
+    NopSetupCountTxtPanelOpen, AdvanceCountTxtPanelOpen, SetupCountTxtPanelClose,   AdvanceCountTxtPanelClose};
 
-void func_020fb590(struct Unk020fb590 *a0) {
-    NNSG2dBinaryFileHeader *v1;
-    void *v2;
-    NNSG2dBinaryFileHeader *v3;
+void InitCountTxtPanel(struct Unk020fb590 *countTxt) {
+    NNSG2dBinaryFileHeader *cellLayout;
+    void *nceData;
+    NNSG2dBinaryFileHeader *paletteData;
 
-    a0->mUnk_04 = 0;
-    a0->mUnk_00 = 0;
-    v1 = func_020ff0dc(0, "/count_txt.bncl");
-    v2 = func_020ff0dc(0, "/count_txt.nce.bncd");
-    v3 = func_020ff0dc(0, "/count_txt.NCLR");
+    countTxt->mUnk_04 = 0;
+    countTxt->mUnk_00 = 0;
+    cellLayout = FindConsoleFile(0, "/count_txt.bncl");
+    nceData = FindConsoleFile(0, "/count_txt.nce.bncd");
+    paletteData = FindConsoleFile(0, "/count_txt.NCLR");
     func_0210350c(0, 0);
-    func_02103540(0, v1);
-    func_0210334c(0, v2);
-    func_021032f0(0, v3);
+    func_02103540(0, cellLayout);
+    func_0210334c(0, nceData);
+    func_021032f0(0, paletteData);
     func_02102c14(0, 1, 0);
     func_02102c14(0, 0, 1);
 }
 
-void func_020fb58c(void) {}
+void NopAdvanceCountTxtPanel(void) {}
 
-void func_020fb588(void) {}
+void NopSetupCountTxtPanelMain(void) {}
 
-void func_020fb584(void) {}
+void NopAdvanceCountTxtPanelMain(void) {}
 
-void func_020fb580(void) {}
+void NopSetupCountTxtPanelOpen(void) {}
 
-void func_020fb568(void) {
-    data_0215a008->mOpenDone = 1;
+void AdvanceCountTxtPanelOpen(void) {
+    gPanel->mOpenDone = TRUE;
 }
 
-void func_020fb550(void) {
+void SetupCountTxtPanelClose(void) {
     func_02102c14(0, 0, 0);
 }
 
-void func_020fb538(void) {
-    data_0215a008->mCloseDone = 1;
+void AdvanceCountTxtPanelClose(void) {
+    gPanel->mCloseDone = TRUE;
 }

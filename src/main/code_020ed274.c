@@ -65,7 +65,7 @@ s32 UpdateConsoleAfterTransfer(void) {
 }
 
 struct Console **ReleaseConsole(void) {
-    func_020ff2b4();
+    ReleaseConsoleArchives();
     gConsole = 0;
     return &gConsole;
 }
@@ -138,11 +138,11 @@ BOOL LoadConsoleSubBg(s32 archiveId, char *paletteName, char *charName, char *sc
     NNSG2dBinaryFileHeader *screenFiles[5];
 
     layerBg = &GetConsoleLayer_inline(2)->mBgImage;
-    palette = func_020ff0dc(archiveId, paletteName);
-    charFile = func_020ff0dc(archiveId, charName);
+    palette = FindConsoleFile(archiveId, paletteName);
+    charFile = FindConsoleFile(archiveId, charName);
     screenFiles[0] = 0;
-    screenFiles[1] = func_020ff0dc(archiveId, screenName1);
-    screenFiles[2] = func_020ff0dc(archiveId, screenName2);
+    screenFiles[1] = FindConsoleFile(archiveId, screenName1);
+    screenFiles[2] = FindConsoleFile(archiveId, screenName2);
     screenFiles[3] = 0;
     chars = func_02006b9c(charFile);
     layerBg->mChars = chars->mUnk_14;
@@ -172,10 +172,10 @@ BOOL LoadConsoleMainBg(s32 archiveId, char *paletteName, char *charName, char *s
     s32 screenData;
 
     layerBg = &gConsole->mLayers[0].mBgImage;
-    palette = func_020ff0dc(archiveId, paletteName);
-    charFile = func_020ff0dc(archiveId, charName);
-    screenFiles[0] = func_020ff0dc(archiveId, screenName1);
-    screenFiles[1] = func_020ff0dc(archiveId, screenName2);
+    palette = FindConsoleFile(archiveId, paletteName);
+    charFile = FindConsoleFile(archiveId, charName);
+    screenFiles[0] = FindConsoleFile(archiveId, screenName1);
+    screenFiles[1] = FindConsoleFile(archiveId, screenName2);
     chars = func_02006b9c(charFile);
     layerBg->mChars = chars->mUnk_14;
     layerBg->mCharSize = chars->mUnk_10;
@@ -198,7 +198,7 @@ BOOL LoadConsoleSubScreenMap(s32 archiveId, char *screenName, s32 slot) {
     s32 screenData;
 
     layerBg = &GetConsoleLayer_inline(2)->mBgImage;
-    if (NNS_G2dGetUnpackedScreenData(func_020ff0dc(archiveId, screenName), &screenData) != 0) {
+    if (NNS_G2dGetUnpackedScreenData(FindConsoleFile(archiveId, screenName), &screenData) != 0) {
         layerBg->mScreenMaps[slot] = (u16 *) (screenData + 0xc);
     } else {
         layerBg->mScreenMaps[slot] = 0;

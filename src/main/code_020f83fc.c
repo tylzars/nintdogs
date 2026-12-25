@@ -55,11 +55,11 @@ void StartDsHoldRound(s32 trick, s32 seconds) {
     struct Unk020f9f54 *kindState;
     struct Unk020f8f04B *roundParams;
 
-    if (gConsole->mMode == 6 && data_0215a008->mPanelId != 9) {
-        func_020fb044(9);
+    if (gConsole->mMode == 6 && gPanel->mPanelId != 9) {
+        RequestPanel(9);
     }
     gConsole->mScriptData.mState = 0xe;
-    func_020fb044(9);
+    RequestPanel(9);
     manager = gConsole;
     if (manager->mScene == 2) {
         manager->mScriptData.mUnk_00 = 2;
@@ -70,7 +70,7 @@ void StartDsHoldRound(s32 trick, s32 seconds) {
         }
     }
     func_020f4bfc();
-    roundParams = &data_0215a008->mUnk_160;
+    roundParams = &gPanel->mUnk_160;
     roundParams->mUnk_04 = trick;
     roundParams->mUnk_18 = seconds;
     roundParams->mUnk_1c = GetConsoleMessage(0, 0, 0x1af6, 0);
@@ -83,11 +83,11 @@ void StartDsFreeRound(void) {
     struct Unk020f9f54 *kindState;
     struct Unk020f8f04B *roundParams;
 
-    if (gConsole->mMode == 6 && data_0215a008->mPanelId != 9) {
-        func_020fb044(9);
+    if (gConsole->mMode == 6 && gPanel->mPanelId != 9) {
+        RequestPanel(9);
     }
     gConsole->mScriptData.mState = 0x13;
-    func_020fb044(9);
+    RequestPanel(9);
     manager = gConsole;
     if (manager->mScene == 2) {
         manager->mScriptData.mUnk_00 = 3;
@@ -98,7 +98,7 @@ void StartDsFreeRound(void) {
         }
     }
     func_020f4bfc();
-    roundParams = &data_0215a008->mUnk_160;
+    roundParams = &gPanel->mUnk_160;
     roundParams->mUnk_1c = GetConsoleMessage(0, 0, 0x1af7, 0);
     roundParams->mUnk_20 = TRUE;
 }
@@ -148,13 +148,13 @@ void OpenDsJudge(void) {
     if (gConsole->mMode != 6) {
         return;
     }
-    windows = data_0215a008;
+    windows = gPanel;
     windows->mUnk_184.mUnk_00 = firstScore / 0xa;
     scores = &windows->mUnk_184;
     scores->mUnk_04 = secondScore / 0xa;
     scores->mUnk_08 = thirdScore / 0xa;
     scores->mUnk_0c = overall;
-    func_020fb044(0xa);
+    RequestPanel(0xa);
 }
 
 s32 GetDsTrickValue(void) {
@@ -194,7 +194,7 @@ void RequestDsRoundDone(void) {
 void ShowDsMiss(s32 text) {
     gConsole->mScriptData.mState = 2;
     if (gConsole->mScene == 2) {
-        data_0215a008->mUnk_48 = 1;
+        gPanel->mUnk_48 = 1;
     }
     gConsole->mUnk_11168 = text;
 }
@@ -209,7 +209,7 @@ void ClearDsRequests(void) {
 
 void SetDsPointBg(s32 pointBg) {
     if (gConsole->mScene == 2) {
-        data_0215a008->mUnk_48 = pointBg;
+        gPanel->mUnk_48 = pointBg;
     }
 }
 

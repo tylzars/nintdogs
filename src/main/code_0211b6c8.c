@@ -96,12 +96,12 @@ void InitOptionSystemScene(struct OptionSystemScene *scene) {
     scene->mChangedRow = -2;
     scene->mExitButtonIndex = -1;
     scene->mSavedChoice = -2;
-    func_020ff1b4(0x12);
-    buttonRects = func_020ff0dc(0x12, "/optionSystem.bnbl");
-    buttonLayout = func_020ff0dc(0x12, "/optionSystem.bncl");
-    buttonImages = func_020ff0dc(0x12, "/optionSystem_obj.nce.bncd");
-    labelLayout = func_020ff0dc(0x12, "/optionSystem.bnll");
-    buttonPalette = func_020ff0dc(0x12, "/fs_optionSystem_obj.NCLR");
+    LoadConsoleArchive(0x12);
+    buttonRects = FindConsoleFile(0x12, "/optionSystem.bnbl");
+    buttonLayout = FindConsoleFile(0x12, "/optionSystem.bncl");
+    buttonImages = FindConsoleFile(0x12, "/optionSystem_obj.nce.bncd");
+    labelLayout = FindConsoleFile(0x12, "/optionSystem.bnll");
+    buttonPalette = FindConsoleFile(0x12, "/fs_optionSystem_obj.NCLR");
     func_0210350c(2, buttonRects);
     func_02103540(2, buttonLayout);
     func_0210334c(2, buttonImages);

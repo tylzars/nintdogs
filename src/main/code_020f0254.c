@@ -114,7 +114,7 @@ void DrawItemListRow(s32 row, s32 itemIndex) {
     countText.mOnesDigit = count % 0xa + 0x30;
     countText.mTerminator = 0;
     PrintTextBoxFixedPitch(0, gConsole->mLayers[2].mLabelLayout, boxKey, boxKey, &countText, 7);
-    func_020ff75c(scene->mIconArchiveId, 2, iconCell, item->mIconName, row + 8);
+    LoadCellImage(scene->mIconArchiveId, 2, iconCell, item->mIconName, row + 8);
 }
 
 void InitItemListScene(struct ItemListScene *scene) {
@@ -132,14 +132,14 @@ void InitItemListScene(struct ItemListScene *scene) {
 
     request = &scene->mCategory;
     scrolls = &scene->mSavedScroll;
-    scene->mIconArchiveId = func_020ff8a0(scene->mCategory.mCategory);
-    func_020ff1b4(scene->mIconArchiveId);
-    func_020ff1b4(0xb);
-    rects = func_020ff0dc(0xb, "/item_list.bnbl");
-    cellLayout = func_020ff0dc(0xb, "/item_list.bncl");
-    labelLayout = func_020ff0dc(0xb, "/item_list.bnll");
-    cells = func_020ff0dc(0xb, "/item_list.nce.bncd");
-    palette = func_020ff0dc(0xb, "/item_list.NCLR");
+    scene->mIconArchiveId = GetItemIconArchiveId(scene->mCategory.mCategory);
+    LoadConsoleArchive(scene->mIconArchiveId);
+    LoadConsoleArchive(0xb);
+    rects = FindConsoleFile(0xb, "/item_list.bnbl");
+    cellLayout = FindConsoleFile(0xb, "/item_list.bncl");
+    labelLayout = FindConsoleFile(0xb, "/item_list.bnll");
+    cells = FindConsoleFile(0xb, "/item_list.nce.bncd");
+    palette = FindConsoleFile(0xb, "/item_list.NCLR");
     func_0210350c(2, rects);
     func_02103540(2, cellLayout);
     func_021034d8(2, labelLayout);
@@ -168,7 +168,7 @@ void InitItemListScene(struct ItemListScene *scene) {
     func_02102dd4(2, 0x28, 1);
     source = request->mMode;
     if (source == 0) {
-        scene->mUnk_938 = func_020ff42c(request->mCategory, scene->mItems, 0x46);
+        scene->mUnk_938 = CopyOwnedItems(request->mCategory, scene->mItems, 0x46);
     } else if (source == 2) {
         scene->mUnk_938 = func_0209a64c(scene->mItems, 0x46, request->mCategory);
     } else if (source == 1) {
@@ -350,7 +350,7 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
             name = CopyConsoleMessage(2, 0, detailItem->mMessageId, 0);
             ClearTextBoxByKey(0, 6);
             PrintTextBox(0, func_02103290(2), 6, 0xc, name);
-            func_020ff75c(scene->mIconArchiveId, 2, 0x28, detailItem->mIconName, 7);
+            LoadCellImage(scene->mIconArchiveId, 2, 0x28, detailItem->mIconName, 7);
             scene->mStateFrames = 0;
             scene->mState = 4;
             SetKeepTouchEnabled(0);

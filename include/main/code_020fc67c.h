@@ -2,76 +2,80 @@
 
 #include "types.h"
 #include "code_0209ea14.h"
+// KeyboardScene.mResult
+#define KEYBOARD_RESULT_ACTIVE 1
+#define KEYBOARD_RESULT_CANCELLED 2
+#define KEYBOARD_RESULT_CONFIRMED 3
 
-struct Unk020fc804;
-struct Unk020fd7f4;
-struct Unk020fda08;
+struct KeyFlash;
+struct KeyboardScene;
+struct KeyboardSettings;
 
-struct Unk020fc804 {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
+struct KeyFlash {
+    /* 0 */ s16 mKeyIndex;
+    /* 2 */ s16 mTimer;
 };
 
-struct Unk020fda08 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ u16 *mUnk_0c;
+struct KeyboardSettings {
+    /* 0 */ s32 mLayout;
+    /* 4 */ s32 mSizeKind;
+    /* 8 */ s32 mCanCancel;
+    /* c */ u16 *mInitialText;
 };
 
-struct Unk020fd7f4 {
-    /* 0000 */ s32 mUnk_00;
-    /* 0004 */ s32 mUnk_04;
-    /* 0008 */ s32 mUnk_08;
-    /* 000c */ u16 mUnk_0c;
+struct KeyboardScene {
+    /* 0000 */ s32 mResult;
+    /* 0004 */ s32 mDrawFrames;
+    /* 0008 */ s32 mKeyIndex;
+    /* 000c */ u16 mKeyChar;
     /* 000e */ u8 pad_0e[0x2];
-    /* 0010 */ s32 mUnk_10;
-    /* 0014 */ s32 mUnk_14;
-    /* 0018 */ s32 mUnk_18;
-    /* 001c */ s32 mUnk_1c;
-    /* 0020 */ u16 mUnk_20;
-    /* 0022 */ u16 mUnk_22;
+    /* 0010 */ s32 mTextBox;
+    /* 0014 */ s32 mKeyTextBox;
+    /* 0018 */ s32 mConfirmTextBox;
+    /* 001c */ s32 mCancelTextBox;
+    /* 0020 */ u16 mConfirmCell;
+    /* 0022 */ u16 mCancelCell;
     /* 0024 */ u16 mUnk_24;
     /* 0026 */ u8 pad_26[0xa];
-    /* 0030 */ u16 mUnk_30;
-    /* 0032 */ u16 mUnk_32;
+    /* 0030 */ u16 mTextLength;
+    /* 0032 */ u16 mInputTimer;
     /* 0034 */ u8 pad_34[0x4];
-    /* 0038 */ struct Unk020fc804 mUnk_38[10];
+    /* 0038 */ struct KeyFlash mKeyFlashes[10];
     /* 0060 */ u8 pad_60[0x4];
-    /* 0064 */ u16 mUnk_64[0x400];
-    /* 0864 */ s32 mUnk_864;
-    /* 0868 */ s32 mUnk_868;
-    /* 086c */ s32 mUnk_86c;
-    /* 0870 */ s32 mUnk_870;
-    /* 0874 */ s32 mUnk_874;
-    /* 0878 */ u16 mUnk_878;
-    /* 087a */ u16 mUnk_87a;
-    /* 087c */ u16 mUnk_87c;
-    /* 087e */ u16 mUnk_87e;
-    /* 0880 */ u16 mUnk_880;
-    /* 0882 */ s16 mUnk_882;
-    /* 0884 */ s16 mUnk_884;
-    /* 0886 */ u16 mUnk_886;
+    /* 0064 */ u16 mScreenMap[0x400];
+    /* 0864 */ s32 mIsShiftOn;
+    /* 0868 */ s32 mIsCapsOn;
+    /* 086c */ s32 mAreLabelsPending;
+    /* 0870 */ s32 mButtonTimer;
+    /* 0874 */ s32 mTextCapacity;
+    /* 0878 */ u16 mTextX;
+    /* 087a */ u16 mTextY;
+    /* 087c */ u16 mTextWidth;
+    /* 087e */ u16 mTextHeight;
+    /* 0880 */ u16 mCharsPerRow;
+    /* 0882 */ s16 mCursorX;
+    /* 0884 */ s16 mCursorY;
+    /* 0886 */ u16 mBlinkFrames;
     /* 0888 */ u8 pad_888[0x13d4];
-    /* 1c5c */ struct Unk020fda08 mUnk_1c5c;
+    /* 1c5c */ struct KeyboardSettings mSettings;
 };
 
-void func_020fc67c(struct Unk020fd7f4 *a0, s32 a1, s32 a2);
-void func_020fc804(struct Unk020fd7f4 *a0, s32 a1, s32 a2);
-void func_020fcc54(struct Unk020fd7f4 *a0, s32 a1, s32 a2);
+void UpdateKeyboardSceneMain(struct KeyboardScene *keyboard, s32 unused1, s32 unused2);
+void PressUsKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY);
+void PressEuroOrMarkKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY);
 
-static inline void StartKeyboardKeyFlash(struct Unk020fd7f4 *keyboard) {
+static inline void StartKeyboardKeyFlash(struct KeyboardScene *keyboard) {
     s32 key;
-    struct Unk020fc804 *flash;
+    struct KeyFlash *flash;
     s32 count;
 
-    key = keyboard->mUnk_08;
-    flash = keyboard->mUnk_38;
+    key = keyboard->mKeyIndex;
+    flash = keyboard->mKeyFlashes;
     count = 0;
     do {
-        if (flash->mUnk_02 == 0) {
-            flash->mUnk_00 = key;
-            flash->mUnk_02 = 5;
+        if (flash->mTimer == 0) {
+            flash->mKeyIndex = key;
+            flash->mTimer = 5;
             break;
         }
         count++;

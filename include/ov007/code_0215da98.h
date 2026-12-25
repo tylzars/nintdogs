@@ -4,7 +4,7 @@
 #include "code_02085d14.h"
 #include "ov004/code_0215a0a0_ov004.h"
 
-struct Unk020fbde0;
+struct CellLayout;
 struct RelayDigitPos;
 struct RelayView;
 
@@ -29,7 +29,7 @@ struct RelayView {
     /* 5c */ s16 mStatusPosX;
     /* 5e */ s16 mStatusPosY;
     /* 60 */ Unk02085d14 *mCells;
-    /* 64 */ struct Unk020fbde0 *mCellLayout;
+    /* 64 */ struct CellLayout *mCellLayout;
 };
 
 extern void *gRelayArchiveName;

@@ -69,146 +69,150 @@
 #include "main/data_02145ac8.h"
 #include "main/data_021479ec.h"
 
-struct Unk020fbe04B *data_0215a02c;
+struct LayoutCell *gLastLayoutCell;
 
-struct Console *data_0215a028;
+struct Console *gConsoleArchives;
 
-s32 func_020ff8a0(s32 a0) {
-    s32 v1;
+s32 GetItemIconArchiveId(s32 category) {
+    s32 archiveId;
 
-    v1 = 0;
-    switch (a0) {
-        case 0:
-            v1 = 1;
+    archiveId = 0;
+    switch (category) {
+        case ITEM_CATEGORY_TOY:
+            archiveId = 1;
             break;
-        case 1:
-            v1 = 2;
+        case ITEM_CATEGORY_CARE:
+            archiveId = 2;
             break;
-        case 2:
-            v1 = 3;
+        case ITEM_CATEGORY_MUSIC:
+            archiveId = 3;
             break;
-        case 3:
-            v1 = 4;
+        case ITEM_CATEGORY_SPORTS:
+            archiveId = 4;
             break;
-        case 4:
-            v1 = 5;
+        case ITEM_CATEGORY_ACCESSORY:
+            archiveId = 5;
             break;
-        case 5:
-            v1 = 6;
+        case ITEM_CATEGORY_CLOCK:
+            archiveId = 6;
             break;
-        case 6:
-            v1 = 7;
+        case ITEM_CATEGORY_DUST:
+            archiveId = 7;
             break;
     }
-    return v1;
+    return archiveId;
 }
 
-char *func_020ff880(s32 a0, s32 a1) {
-    char *v1;
-    struct ItemEntry *v2;
+char *GetItemStem(s32 kind, s32 itemId) {
+    char *stem;
+    struct ItemEntry *item;
 
-    v1 = 0;
-    v2 = func_020ff59c(a0, a1);
-    if (v2) {
-        v1 = v2->mIconName;
+    stem = NULL;
+    item = FindItem(kind, itemId);
+    if (item) {
+        stem = item->mIconName;
     }
-    return v1;
+    return stem;
 }
 
-struct ObjRecord *func_020ff788(s32 a0, s32 a1, s32 a2, char *a3, s32 a4, s32 a5, s32 a6) {
-    struct ObjRecord *v1;
-    NNSG2dBinaryFileHeader *v2;
-    void *v3;
-    NNSG2dBinaryFileHeader *v4;
-    char b16[64];
-    char b80[64];
-    char b144[68];
+struct ObjRecord *LoadCellImageEx(s32 archiveId, s32 screen, s32 cell, char *stem, s32 cellPalette, s32 sourceCell,
+                                  s32 paletteIndex) {
+    struct ObjRecord *loaded;
+    NNSG2dBinaryFileHeader *cellLayout;
+    void *nceData;
+    NNSG2dBinaryFileHeader *paletteData;
+    char cellPath[64];
+    char ncePath[64];
+    char palettePath[68];
 
-    v1 = 0;
-    snprintf(b16, 0x40, "/%s.bncl");
-    snprintf(b80, 0x40, "/%s.nce.bncd", a3);
-    snprintf(b144, 0x40, "/%s.nclr", a3);
-    v2 = func_020ff0dc(a0, b16);
-    v3 = func_020ff0dc(a0, b80);
-    v4 = func_020ff0dc(a0, b144);
-    if (v2 != 0 && v3 != 0 && v4 != 0) {
-        func_020ff5e8(a1, a2, a4, v2, v3, func_02006b68(v4), (u16) a5, (u16) a6);
-        v1 = (struct ObjRecord *) 1;
+    loaded = 0;
+    snprintf(cellPath, 0x40, "/%s.bncl");
+    snprintf(ncePath, 0x40, "/%s.nce.bncd", stem);
+    snprintf(palettePath, 0x40, "/%s.nclr", stem);
+    cellLayout = FindConsoleFile(archiveId, cellPath);
+    nceData = FindConsoleFile(archiveId, ncePath);
+    paletteData = FindConsoleFile(archiveId, palettePath);
+    if (cellLayout != NULL && nceData != NULL && paletteData != NULL) {
+        QueueCellImageUpload(screen, cell, cellPalette, cellLayout, nceData, func_02006b68(paletteData),
+                             (u16) sourceCell, (u16) paletteIndex);
+        loaded = (struct ObjRecord *) 1;
     }
-    return v1;
+    return loaded;
 }
 
-struct ObjRecord *func_020ff75c(s32 a0, s32 a1, s32 a2, char *a3, s32 a4) {
-    return func_020ff788(a0, a1, a2, a3, a4, 0, 0);
+struct ObjRecord *LoadCellImage(s32 archiveId, s32 screen, s32 cell, char *stem, s32 cellPalette) {
+    return LoadCellImageEx(archiveId, screen, cell, stem, cellPalette, 0, 0);
 }
 
-struct ObjRecord *func_020ff5e8(s32 a0, s32 a1, s32 a2, NNSG2dBinaryFileHeader *a3, Unk02085d14 *a4,
-                                NNSG2dPaletteData *a5, u16 a6, s32 a7) {
-    struct IconSlot *v4;
-    struct CellLayer *v1;
-    s32 v3;
-    struct IconSlot *v2;
-    struct Unk020fbe04B *v5;
-    s32 v12;
-    s32 v10;
-    s32 v11;
-    s32 v9;
-    s32 v6;
-    u8 *v7;
-    struct Unk020ff5e8Z *v8;
-    struct Unk020fbe04B *v14;
+struct ObjRecord *QueueCellImageUpload(s32 screen, s32 cell, s32 cellPalette, NNSG2dBinaryFileHeader *layout,
+                                       Unk02085d14 *nceData, NNSG2dPaletteData *palette, u16 sourceIndex,
+                                       s32 paletteIndex) {
+    struct IconSlot *freeSlot;
+    struct CellLayer *screenWork;
+    s32 count;
+    struct IconSlot *slot;
+    struct LayoutCell *source;
+    s32 index;
+    s32 unitCount;
+    s32 objs;
+    s32 objCount;
+    s32 image;
+    u8 *objData;
+    struct ImageObjRange *imageRange;
+    struct LayoutCell *destination;
 
-    v1 = &gConsole->mLayers[a0];
-    v2 = v1->mIcons;
-    for (v3 = 0; v3 < 0x12; v3++) {
-        v4 = v2;
-        if (v2->mTransferPending == 0) {
+    screenWork = &gConsole->mLayers[screen];
+    slot = screenWork->mIcons;
+    for (count = 0; count < 0x12; count++) {
+        freeSlot = slot;
+        if (slot->mTransferPending == 0) {
             break;
         }
-        v2++;
+        slot++;
     }
-    v5 = &((struct Unk020fbde0 *) a3)->mUnk_08[a6];
-    data_0215a02c = v5;
-    v6 = v5->mUnk_04;
-    v4->mTransferPending = 1;
-    v7 = (u8 *) GetLayoutObjData(a4);
-    v4->mChars = v7 + (((struct ObjRecord *) GetLayoutEntryFirstRecord(a4, v6))->mCharIndex << 7);
-    v4->mUnk_08 = a3;
-    v4->mUnk_0c = a4;
-    v4->mPalette = a5->mRawData + (a7 << 5);
-    data_0215a02c = v5;
-    v8 = GetLayoutEntry(a4, v5->mUnk_04);
-    v9 = v8->mUnk_00[2];
-    v11 = (s32) a4 + a4->mUnk_0c;
-    v10 = 0;
-    for (v12 = 0; v12 < v9; v12++) {
-        v10 += ((struct Unk020ff5e8W *) v11)[v8->mUnk_00[1] + v12].mUnk_0a;
+    source = &((struct CellLayout *) layout)->mCells[sourceIndex];
+    gLastLayoutCell = source;
+    image = source->mImage;
+    freeSlot->mTransferPending = 1;
+    objData = (u8 *) GetLayoutObjData(nceData);
+    freeSlot->mChars = objData + (((struct ObjRecord *) GetLayoutEntryFirstRecord(nceData, image))->mCharIndex << 7);
+    freeSlot->mUnk_08 = layout;
+    freeSlot->mUnk_0c = nceData;
+    freeSlot->mPalette = palette->mRawData + (paletteIndex << 5);
+    gLastLayoutCell = source;
+    imageRange = GetLayoutEntry(nceData, source->mImage);
+    objCount = imageRange->mUnk_00[2];
+    objs = (s32) nceData + nceData->mUnk_0c;
+    unitCount = 0;
+    for (index = 0; index < objCount; index++) {
+        unitCount += ((struct ImageObj *) objs)[imageRange->mUnk_00[1] + index].mUnitCount;
     }
-    v4->mCharSize = v10 << 7;
-    v4->mPaletteIndex = a2;
-    v14 = &v1->mCellLayout->mUnk_08[a1];
-    data_0215a02c = v14;
-    v4->mCharIndex = ((struct ObjRecord *) GetLayoutEntryFirstRecord(v1->mImages, v14->mUnk_04))->mCharIndex;
-    return func_02102d24(a0, a1, a2);
+    freeSlot->mCharSize = unitCount << 7;
+    freeSlot->mPaletteIndex = cellPalette;
+    destination = &screenWork->mCellLayout->mCells[cell];
+    gLastLayoutCell = destination;
+    freeSlot->mCharIndex =
+        ((struct ObjRecord *) GetLayoutEntryFirstRecord(screenWork->mImages, destination->mImage))->mCharIndex;
+    return func_02102d24(screen, cell, cellPalette);
 }
 
-struct ItemEntry *func_020ff59c(s32 a0, s32 a1) {
-    struct ItemEntry *v1;
+struct ItemEntry *FindItem(s32 kind, s32 itemId) {
+    struct ItemEntry *item;
 
-    v1 = data_021482b8;
-    while (v1->mCategory != -1) {
-        if (v1->mId == a1 && v1->mKind == a0) {
-            return v1;
+    item = gItemTable;
+    while (item->mCategory != -1) {
+        if (item->mId == itemId && item->mKind == kind) {
+            return item;
         }
-        v1++;
+        item++;
     }
-    return 0;
+    return NULL;
 }
 
 static inline struct ItemEntry *FindItemTableEntry(s32 kind, s32 itemId) {
     struct ItemEntry *entry;
 
-    entry = data_021482b8;
+    entry = gItemTable;
     if (entry->mCategory != -1) {
         do {
             if (entry->mId == itemId && entry->mKind == kind) {
@@ -217,154 +221,157 @@ static inline struct ItemEntry *FindItemTableEntry(s32 kind, s32 itemId) {
             entry++;
         } while (entry->mCategory != -1);
     }
-    return 0;
+    return NULL;
 }
 
-void func_020ff4d4(void) {
-    struct ItemEntry *v1;
-    s16 v2;
-    struct Unk020ff4d4Y *v3;
-    struct ItemEntry *v5;
+// Sets every item's owned count from the save data
+void RefreshItemCounts(void) {
+    struct ItemEntry *item;
+    s16 index;
+    struct OwnedItem *owned;
+    struct ItemEntry *found;
 
-    v1 = data_021482b8;
-    switch (v1->mCategory) {
+    item = gItemTable;
+    switch (item->mCategory) {
         case -1:
             break;
         default:
             do {
-                v1->mCount = 0;
-                v1++;
-            } while (v1->mCategory != -1);
+                item->mCount = 0;
+                item++;
+            } while (item->mCategory != -1);
             break;
     }
-    for (v2 = 0; v2 < 0xc8; v2++) {
-        v3 = func_020dcbd0(v2);
-        if (v3->mUnk_00 != -1) {
-            v5 = FindItemTableEntry(v3->mUnk_02, v3->mUnk_00);
-            if (v5) {
-                v5->mCount = v3->mUnk_03;
+    for (index = 0; index < 0xc8; index++) {
+        owned = func_020dcbd0(index);
+        if (owned->mId != -1) {
+            found = FindItemTableEntry(owned->mKind, owned->mId);
+            if (found) {
+                found->mCount = owned->mCount;
             }
         }
     }
 }
 
-s32 func_020ff42c(s32 a0, void *a1, u16 a2) {
-    struct ItemEntry *v1;
-    u16 v2;
-    struct ItemEntry *v3;
+// Lists the owned items of one category
+s32 CopyOwnedItems(s32 category, void *output, u16 capacity) {
+    struct ItemEntry *item;
+    u16 count;
+    struct ItemEntry *next;
 
-    v3 = a1;
-    v1 = data_021482b8;
-    v2 = 0;
-    func_020ff4d4();
-    while (v1->mCategory != -1 && a2 - 1 > 0) {
-        if (v1->mCategory == a0 && v1->mCount != 0) {
-            *v3 = *v1;
-            v3++;
-            a2--;
-            v2++;
+    next = output;
+    item = gItemTable;
+    count = 0;
+    RefreshItemCounts();
+    while (item->mCategory != -1 && capacity - 1 > 0) {
+        if (item->mCategory == category && item->mCount != 0) {
+            *next = *item;
+            next++;
+            capacity--;
+            count++;
         }
-        v1++;
+        item++;
     }
-    v3->mCategory = -1;
-    return v2;
+    next->mCategory = -1;
+    return count;
 }
 
-void func_020ff3ac(struct Console *a0, struct Unk0207d42cB **a1) {
-    s32 v2;
-    s32 v3;
-    volatile u16 b0;
+void InitConsoleArchives(struct Console *archives, struct Unk0207d42cB **heap) {
+    s32 size;
+    s32 mode;
+    volatile u16 zero;
 
-    b0 = 0;
-    data_0215a028 = a0;
-    MIi_CpuClear16(b0, a0, 0xa8);
-    v2 = 0x19000;
-    v3 = gConsole->mMode;
-    if (v3 != 9) {
-        if (v3 == 0xa) {
-            v2 = 0x1b800;
+    zero = 0;
+    gConsoleArchives = archives;
+    MIi_CpuClear16(zero, archives, 0xa8);
+    size = 0x19000;
+    mode = gConsole->mMode;
+    if (mode != 9) {
+        if (mode == 0xa) {
+            size = 0x1b800;
         }
     } else {
-        v2 = 0x40000;
+        size = 0x40000;
     }
-    data_0215a028->mHeap = func_020034f0(a1, v2);
+    gConsoleArchives->mHeap = func_020034f0(heap, size);
 }
 
-s32 func_020ff358(void) {
-    struct Console *v1;
-    s32 v2;
-    struct Console *v3;
+s32 RecordConsoleHeapState(void) {
+    struct Console *archives;
+    s32 recorded;
+    struct Console *current;
 
-    v1 = data_0215a028;
-    v2 = v1->mHeapStateRecorded;
-    if (v2) {
-        return v2;
+    archives = gConsoleArchives;
+    recorded = archives->mHeapStateRecorded;
+    if (recorded) {
+        return recorded;
     }
-    NNS_FndRecordStateForFrmHeap(v1->mHeap, 0x434e535f);
-    v3 = data_0215a028;
-    v3->mHeapStateRecorded = 1;
-    return (s32) v3;
+    NNS_FndRecordStateForFrmHeap(archives->mHeap, 0x434e535f);
+    current = gConsoleArchives;
+    current->mHeapStateRecorded = 1;
+    return (s32) current;
 }
 
-void func_020ff2b4(void) {
-    struct Console *v1;
-    s32 v3;
-    struct ArchiveSlot *v2;
-    volatile u16 b0;
+void ReleaseConsoleArchives(void) {
+    struct Console *archives;
+    s32 index;
+    struct ArchiveSlot *slot;
+    volatile u16 zero;
 
-    v1 = data_0215a028;
-    if (!v1->mHeapStateRecorded) {
+    archives = gConsoleArchives;
+    if (!archives->mHeapStateRecorded) {
         return;
     }
-    v2 = &v1->mArchives;
-    for (v3 = 0; v3 < 0xa; v3++) {
-        if (v2->mMountName != 0) {
-            ArchiveUnload(v2->mArchive);
-            b0 = 0;
-            MIi_CpuClear16(b0, v2, 0x10);
+    slot = &archives->mArchives;
+    for (index = 0; index < 0xa; index++) {
+        if (slot->mMountName != 0) {
+            ArchiveUnload(slot->mArchive);
+            zero = 0;
+            MIi_CpuClear16(zero, slot, 0x10);
         }
-        v2++;
+        slot++;
     }
-    NNS_FndFreeByStateToFrmHeap(data_0215a028->mHeap, 0x434e535f);
-    data_0215a028->mHeapStateRecorded = 0;
+    NNS_FndFreeByStateToFrmHeap(gConsoleArchives->mHeap, 0x434e535f);
+    gConsoleArchives->mHeapStateRecorded = 0;
 }
 
-void func_020ff29c(char *a0, s32 a1, char *a2) {
-    snprintf(a0, a1, "/2D/%s.narc", a2);
+void Build2DArchivePath(char *path, s32 size, char *name) {
+    snprintf(path, size, "/2D/%s.narc", name);
 }
 
-void *func_020ff1b4(s32 a0) {
-    s32 v2;
-    struct Unk020ff1b4X *v1;
-    s32 v3;
-    struct ArchiveSlot *v4;
-    s32 v5;
-    char *v6;
-    FSArchive *v7;
-    char b0[68];
+// Mounts a console archive in a free slot unless it is already mounted
+void *LoadConsoleArchive(s32 archiveId) {
+    s32 entryIndex;
+    struct ArchiveName *entry;
+    s32 slotIndex;
+    struct ArchiveSlot *slot;
+    s32 slotId;
+    char *mountName;
+    FSArchive *archive;
+    char path[68];
 
-    v1 = gConsoleArchiveNames;
-    for (v2 = 0; v2 < 0x49; v2++, v1++) {
-        if (a0 == v1->mUnk_00) {
-            snprintf(b0, 0x40, "/2D/%s.narc", v1->mUnk_04);
+    entry = gConsoleArchiveNames;
+    for (entryIndex = 0; entryIndex < 0x49; entryIndex++, entry++) {
+        if (archiveId == entry->mId) {
+            snprintf(path, 0x40, "/2D/%s.narc", entry->mName);
             break;
         }
     }
-    v4 = &data_0215a028->mArchives;
-    for (v3 = 0; v3 < 0xa; v3++, v4++) {
-        v5 = v4->mId;
-        if (v5 == a0) {
-            return (void *) v5;
+    slot = &gConsoleArchives->mArchives;
+    for (slotIndex = 0; slotIndex < 0xa; slotIndex++, slot++) {
+        slotId = slot->mId;
+        if (slotId == archiveId) {
+            return (void *) slotId;
         }
-        v6 = v4->mMountName;
-        if (!v6) {
-            v4->mMountName = data_021456a4[v3];
-            v7 = func_020c78f4(data_0215a028->mHeap, v4->mMountName, b0);
-            v4->mUnk_04 = ((struct Unk020ff1b4Y *) v7)->mUnk_50->mUnk_08;
-            v4->mId = a0;
-            v4->mArchive = v7;
-            return v7;
+        mountName = slot->mMountName;
+        if (!mountName) {
+            slot->mMountName = gConsoleMountNames[slotIndex];
+            archive = func_020c78f4(gConsoleArchives->mHeap, slot->mMountName, path);
+            slot->mUnk_04 = ((struct Unk020ff1b4Y *) archive)->mUnk_50->mUnk_08;
+            slot->mId = archiveId;
+            slot->mArchive = archive;
+            return archive;
         }
     }
-    return v6;
+    return mountName;
 }

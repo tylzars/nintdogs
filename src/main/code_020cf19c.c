@@ -295,7 +295,7 @@ s32 func_020cf6d4(void) {
     for (v2 = 0; v2 < 0xc8; v2++) {
         v3 = &data_02159e38->mMainData->mUnk_248[v2];
         if (v3->mUnk_03 > 0) {
-            v4 = func_020ff59c(v3->mUnk_02, v3->mUnk_00);
+            v4 = FindItem(v3->mUnk_02, v3->mUnk_00);
             if (v4->mCategory != 7 && v4->mShopBits != 0x80) {
                 v1 = 1;
                 break;

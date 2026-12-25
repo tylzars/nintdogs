@@ -51,7 +51,7 @@ void func_02103540(s32 a0, void *a1) {
     }
     v1->mCellLayout = a1;
     v1->mTransferPending = 1;
-    v1->mCellCount = v1->mCellLayout->mUnk_06;
+    v1->mCellCount = v1->mCellLayout->mCount;
     v1->mImageCount = func_02102f08(v1);
     for (v2 = 0; v2 < (u32) v1->mCellCount; v2++) {
         gConsole->mCellStates[a0][v2].mVisible = 1;
@@ -109,13 +109,13 @@ void func_0210334c(s32 a0, void *a1) {
     }
     for (v2 = 0; v2 < v1->mCellCount; v2++) {
         v3 = &gConsole->mLayers[a0];
-        v4 = (u32) (((struct ObjRecord *) GetLayoutEntryFirstRecord(v3->mImages, v3->mCellLayout->mUnk_08[v2].mUnk_04))
+        v4 = (u32) (((struct ObjRecord *) GetLayoutEntryFirstRecord(v3->mImages, v3->mCellLayout->mCells[v2].mImage))
                         ->mAttr2
                     << 0x10) >>
              0x1c;
         if (v4 <= 1) {
             v5 = &gConsole->mLayers[a0];
-            v6 = v5->mCellLayout->mUnk_08[v2].mUnk_04;
+            v6 = v5->mCellLayout->mCells[v2].mImage;
             v7 = GetLayoutEntryRecordCount(v5->mImages, v6);
             v3 = &gConsole->mLayers[a0];
             v8 = GetLayoutEntryFirstRecord(v3->mImages, v6);
@@ -147,7 +147,7 @@ s32 func_021032f0(s32 a0, NNSG2dBinaryFileHeader *a1) {
     return 0;
 }
 
-struct Unk020fbde0 *func_021032d0(s32 a0) {
+struct CellLayout *func_021032d0(s32 a0) {
     return gConsole->mLayers[a0].mCellLayout;
 }
 
@@ -160,9 +160,9 @@ struct Unk02085ce8 *func_02103290(s32 a0) {
 }
 
 s32 func_02103268(s32 a0, s32 a1) {
-    return gConsole->mLayers[a0].mCellLayout->mUnk_08[a1].mUnk_04;
+    return gConsole->mLayers[a0].mCellLayout->mCells[a1].mImage;
 }
 
 void func_02103240(s32 a0, s32 a1, s32 a2) {
-    gConsole->mLayers[a0].mCellLayout->mUnk_08[a1].mUnk_04 = a2;
+    gConsole->mLayers[a0].mCellLayout->mCells[a1].mImage = a2;
 }

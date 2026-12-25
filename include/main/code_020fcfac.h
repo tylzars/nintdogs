@@ -3,27 +3,27 @@
 #include "types.h"
 
 struct RectTable;
-struct Unk020fd7f4;
-struct Unk0215a020;
+struct KeyboardScene;
+struct KeyCharPair;
 
-struct Unk0215a020 {
-    /* 0 */ u16 *mUnk_00;
-    /* 4 */ u16 *mUnk_04;
+struct KeyCharPair {
+    /* 0 */ u16 *mFirstChar;
+    /* 4 */ u16 *mSecondChar;
 };
 
-extern s32 data_0214529c;
-extern u16 data_0215a00c;
-extern u16 data_0215a010;
-extern u16 data_0215a014;
-extern u16 data_0215a018;
-extern struct Unk020fd7f4 *data_0215a01c;
-extern struct Unk0215a020 *data_0215a020;
-extern s32 data_0215a024;
+extern s32 gIsKeyPairSearching;
+extern u16 gKeyPairFirstChar;
+extern u16 gKeyPairTargetChar;
+extern u16 gKeyPairResultChar;
+extern u16 gKeyPairSecondChar;
+extern struct KeyboardScene *gKeyPairKeyboard;
+extern struct KeyCharPair *gKeyPairCursor;
+extern s32 gKeyPairTextIndex;
 
-void func_020fcfac(struct Unk020fd7f4 *a0, s32 a1, s32 a2);
-void func_020fd4c8(struct Unk020fd7f4 *a0, struct Unk0215a020 *a1);
-void func_020fd5f4(struct Unk020fd7f4 *a0);
-void func_020fd6e4(struct Unk020fd7f4 *a0, s32 a1, s32 a2);
-void func_020fd7f4(struct Unk020fd7f4 *a0);
-void func_020fd940(struct Unk020fd7f4 *a0);
-void func_020fd94c(struct Unk020fd7f4 *a0);
+void PressJpKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY);
+void RemapKeyboardLastChar(struct KeyboardScene *keyboard, struct KeyCharPair *pairs);
+void AddKeyboardChar(struct KeyboardScene *keyboard);
+void SetKeyboardKeyPalette(struct KeyboardScene *keyboard, s32 key, s32 palette);
+void PrintKeyboardText(struct KeyboardScene *keyboard);
+void SetupKeyboardSceneMain(struct KeyboardScene *result);
+void UpdateKeyboardScene(struct KeyboardScene *keyboard);

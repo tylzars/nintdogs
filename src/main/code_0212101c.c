@@ -170,12 +170,12 @@ void InitOptionBirthScene(struct OptionBirthScene *sceneArg) {
     }
     func_020cf170(&sceneArg->mProfile);
     *savedChoice = -2;
-    func_020ff1b4(0x15);
-    buttonRects = func_020ff0dc(0x15, "/birth.bnbl");
-    buttonLayout = func_020ff0dc(0x15, "/birth.bncl");
-    buttonImages = func_020ff0dc(0x15, "/fs_optionBirth.nce.bncd");
-    labelLayout = func_020ff0dc(0x15, "/birth.bnll");
-    buttonPalette = func_020ff0dc(0x15, "/fs_optionBirth_obj.NCLR");
+    LoadConsoleArchive(0x15);
+    buttonRects = FindConsoleFile(0x15, "/birth.bnbl");
+    buttonLayout = FindConsoleFile(0x15, "/birth.bncl");
+    buttonImages = FindConsoleFile(0x15, "/fs_optionBirth.nce.bncd");
+    labelLayout = FindConsoleFile(0x15, "/birth.bnll");
+    buttonPalette = FindConsoleFile(0x15, "/fs_optionBirth_obj.NCLR");
     func_0210350c(2, buttonRects);
     func_02103540(2, buttonLayout);
     func_0210334c(2, buttonImages);

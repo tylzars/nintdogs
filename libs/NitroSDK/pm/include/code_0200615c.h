@@ -23,7 +23,7 @@ s32 func_0200615c(void);
 #include "real_time_clock_requests.h"
 
 struct Unk020068b4Z;
-struct Unk020fc0ecW;
+struct OamEntry;
 struct Unk02006cb4;
 struct Unk02007344;
 struct Unk02073a6cB;
@@ -39,17 +39,17 @@ struct Unk020068b4Z {
     /* 2 */ u16 mUnk_02;
 };
 
-struct Unk020fc0ecW {
+struct OamEntry {
     union {
         /* 0 */ s32 mUnk_00B;
         struct {
-            /* 0 */ u32 mUnk_00 : 8;
+            /* 0 */ u32 mY : 8;
             /* 1 */ u32 mUnk_01 : 8;
-            /* 2 */ u32 mUnk_02 : 9;
+            /* 2 */ u32 mX : 9;
             /* 3 */ u32 mUnk_03_2 : 7;
         };
     };
-    /* 4 */ u16 mUnk_04;
+    /* 4 */ u16 mCharAttr;
     /* 6 */ u16 mUnk_06;
 };
 

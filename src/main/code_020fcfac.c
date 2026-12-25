@@ -20,24 +20,24 @@
 #include "main/code_02102e30.h"
 #include "main/data_02146408.h"
 
-s32 data_0214529c = 1;
-u16 data_0215a018;
-u16 data_0215a014;
-u16 data_0215a010;
-u16 data_0215a00c;
-s32 data_0215a024;
-struct Unk020fd7f4 *data_0215a01c;
-struct Unk0215a020 *data_0215a020;
+s32 gIsKeyPairSearching = TRUE;
+u16 gKeyPairSecondChar;
+u16 gKeyPairResultChar;
+u16 gKeyPairTargetChar;
+u16 gKeyPairFirstChar;
+s32 gKeyPairTextIndex;
+struct KeyboardScene *gKeyPairKeyboard;
+struct KeyCharPair *gKeyPairCursor;
 
-void func_020fd94c(struct Unk020fd7f4 *a0) {
-    s32 v1;
+void UpdateKeyboardScene(struct KeyboardScene *keyboard) {
+    s32 timer;
 
-    v1 = a0->mUnk_870;
-    if (v1 <= 0) {
+    timer = keyboard->mButtonTimer;
+    if (timer <= 0) {
         return;
     }
-    a0->mUnk_870 = v1 - 1;
-    if (a0->mUnk_870 != 0) {
+    keyboard->mButtonTimer = timer - 1;
+    if (keyboard->mButtonTimer != 0) {
         return;
     }
     func_02102df4(2, 5, 0, 0);
@@ -48,52 +48,52 @@ void func_020fd94c(struct Unk020fd7f4 *a0) {
     func_02102df4(2, 0xa, 0, 0);
 }
 
-void func_020fd940(struct Unk020fd7f4 *a0) {
-    a0->mUnk_00 = 1;
+void SetupKeyboardSceneMain(struct KeyboardScene *result) {
+    result->mResult = KEYBOARD_RESULT_ACTIVE;
 }
 
-void func_020fd7f4(struct Unk020fd7f4 *a0) {
-    s32 v1;
-    s32 v3;
-    s32 v6;
-    s32 v4;
-    s32 v5;
-    s32 v7;
-    s32 v8;
-    s32 v10;
-    s32 v11;
-    s32 v12;
+void PrintKeyboardText(struct KeyboardScene *keyboard) {
+    s32 row;
+    s32 unused1;
+    s32 column;
+    s32 unused2;
+    s32 charPos;
+    s32 textX;
+    s32 textY;
+    s32 cursorIndex;
+    s32 maxIndex;
+    s32 charsPerRow;
 
-    a0->mUnk_32 = 1;
-    FillBgTextBox(0, a0->mUnk_10, 0);
-    v3 = 0;
-    v4 = 2;
-    for (v1 = 0; v1 < 2; v1++) {
-        v5 = v1 * 0xd;
-        v6 = 0;
-        v7 = 2;
-        v8 = (v1 << 4) + 5;
+    keyboard->mInputTimer = 1;
+    FillBgTextBox(0, keyboard->mTextBox, 0);
+    unused1 = 0;
+    unused2 = 2;
+    for (row = 0; row < 2; row++) {
+        charPos = row * 0xd;
+        column = 0;
+        textX = 2;
+        textY = (row << 4) + 5;
         do {
-            if (data_02145394[v5] == 0) {
-                v1 = 2;
+            if (gKeyboardText[charPos] == 0) {
+                row = 2;
                 break;
             }
-            PrintBgTextBoxChar(0, a0->mUnk_10, v7, v8, data_02145394[v5], 1);
-            v6++;
-            v5++;
-            v7 += 0x10;
-        } while (v6 < 0xd);
+            PrintBgTextBoxChar(0, keyboard->mTextBox, textX, textY, gKeyboardText[charPos], 1);
+            column++;
+            charPos++;
+            textX += 0x10;
+        } while (column < 0xd);
     }
-    v10 = a0->mUnk_30;
-    v11 = a0->mUnk_874 - 2;
-    if (v10 >= v11) {
-        v10 = v11;
+    cursorIndex = keyboard->mTextLength;
+    maxIndex = keyboard->mTextCapacity - 2;
+    if (cursorIndex >= maxIndex) {
+        cursorIndex = maxIndex;
     }
-    v12 = a0->mUnk_880;
-    a0->mUnk_882 = (a0->mUnk_878 << 3) + ((u16) (v10 % v12) << 4);
-    a0->mUnk_884 = (a0->mUnk_87a << 3) + ((u16) (v10 / v12) << 4) + 3;
+    charsPerRow = keyboard->mCharsPerRow;
+    keyboard->mCursorX = (keyboard->mTextX << 3) + ((u16) (cursorIndex % charsPerRow) << 4);
+    keyboard->mCursorY = (keyboard->mTextY << 3) + ((u16) (cursorIndex / charsPerRow) << 4) + 3;
     func_02102e30(2, 0xe, 0, 0);
-    func_02102df4(2, 0xe, a0->mUnk_882, a0->mUnk_884);
+    func_02102df4(2, 0xe, keyboard->mCursorX, keyboard->mCursorY);
 }
 
 static inline void SetScreenMapPalette(u16 *entries, s32 width, s32 height, u16 paletteBits) {
@@ -110,190 +110,191 @@ static inline void SetScreenMapPalette(u16 *entries, s32 width, s32 height, u16 
     }
 }
 
-void func_020fd6e4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
-    struct Console *v1;
-    struct BgImage *v2;
-    RectTableEntry *v3;
-    s32 v4;
-    s32 v5;
-    s32 v7;
-    s32 v6;
-    u16 *v8;
-    u16 v9;
-    s32 v10;
-    s32 v11;
-    u16 *v12;
+void SetKeyboardKeyPalette(struct KeyboardScene *keyboard, s32 key, s32 palette) {
+    struct Console *console;
+    struct BgImage *screenWork;
+    RectTableEntry *rect;
+    s32 x;
+    s32 y;
+    s32 width;
+    s32 height;
+    u16 *map;
+    u16 paletteBits;
+    s32 unused1;
+    s32 unused2;
+    u16 *unused3;
 
-    v1 = gConsole;
-    v2 = &GetConsoleLayer_inline(2)->mBgImage;
-    v3 = RectTableGetEntry(v1->mLayers[2].mRects, a1);
-    v4 = v3->mAxisX.mPosition;
-    v5 = v3->mAxisY.mPosition;
-    v7 = ((u32) v3->mWidth >> 3) + 1;
-    v6 = ((u32) v3->mHeight >> 3) + 1;
-    v8 = v2->mScreenMaps[2] + v4 / 8 + v5 / 8 * 0x20;
-    v9 = (a2 & 0xf) << 0xc;
-    SetScreenMapPalette(v8, v7, v6, v9);
-    v2->mTransferPending = 1;
+    console = gConsole;
+    screenWork = &GetConsoleLayer_inline(2)->mBgImage;
+    rect = RectTableGetEntry(console->mLayers[2].mRects, key);
+    x = rect->mAxisX.mPosition;
+    y = rect->mAxisY.mPosition;
+    width = ((u32) rect->mWidth >> 3) + 1;
+    height = ((u32) rect->mHeight >> 3) + 1;
+    map = screenWork->mScreenMaps[2] + x / 8 + y / 8 * 0x20;
+    paletteBits = (palette & 0xf) << 0xc;
+    SetScreenMapPalette(map, width, height, paletteBits);
+    screenWork->mTransferPending = 1;
 }
 
-void func_020fd5f4(struct Unk020fd7f4 *a0) {
-    s32 v5;
-    s32 v6;
-    s32 v7;
+void AddKeyboardChar(struct KeyboardScene *keyboard) {
+    s32 maxLength;
+    s32 replaceChar;
+    s32 keyChar;
 
     func_020f4e60();
-    func_020fd6e4(a0, a0->mUnk_08, 1);
-    StartKeyboardKeyFlash(a0);
-    v5 = a0->mUnk_874 - 1;
-    if (a0->mUnk_30 < v5) {
-        v7 = a0->mUnk_0c;
-        if (v7 == 0) {
+    SetKeyboardKeyPalette(keyboard, keyboard->mKeyIndex, 1);
+    StartKeyboardKeyFlash(keyboard);
+    maxLength = keyboard->mTextCapacity - 1;
+    if (keyboard->mTextLength < maxLength) {
+        keyChar = keyboard->mKeyChar;
+        if (keyChar == 0) {
             return;
         }
-        data_02145394[a0->mUnk_30] = v7;
-        data_02145394[a0->mUnk_30 + 1] = 0;
-        a0->mUnk_30++;
-        func_020fd7f4(a0);
+        gKeyboardText[keyboard->mTextLength] = keyChar;
+        gKeyboardText[keyboard->mTextLength + 1] = 0;
+        keyboard->mTextLength++;
+        PrintKeyboardText(keyboard);
         return;
     }
-    if (a0->mUnk_30 != v5) {
+    if (keyboard->mTextLength != maxLength) {
         return;
     }
-    v6 = a0->mUnk_0c;
-    if (v6 == 0) {
+    replaceChar = keyboard->mKeyChar;
+    if (replaceChar == 0) {
         return;
     }
-    data_02145394[a0->mUnk_30 - 1] = v6;
-    func_020fd7f4(a0);
+    gKeyboardText[keyboard->mTextLength - 1] = replaceChar;
+    PrintKeyboardText(keyboard);
 }
 
-void func_020fd4c8(struct Unk020fd7f4 *a0, struct Unk0215a020 *a1) {
-    s32 v1;
-    s32 v2;
-    struct Unk0215a020 *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
+// Exchanges the last typed character for its partner in the pair table
+void RemapKeyboardLastChar(struct KeyboardScene *keyboard, struct KeyCharPair *pairs) {
+    s32 textIndex;
+    s32 target;
+    struct KeyCharPair *pair;
+    s32 first;
+    s32 second;
+    s32 searching;
+    s32 result;
 
     func_020f4e60();
-    data_0215a020 = a1;
-    data_0215a01c = a0;
-    v1 = a0->mUnk_30 - 1;
-    data_0215a024 = v1;
-    if (v1 < 0) {
+    gKeyPairCursor = pairs;
+    gKeyPairKeyboard = keyboard;
+    textIndex = keyboard->mTextLength - 1;
+    gKeyPairTextIndex = textIndex;
+    if (textIndex < 0) {
         return;
     }
-    data_0215a010 = data_02145394[v1];
-    v2 = data_0215a010;
-    data_0215a014 = 0;
-    data_0214529c = 1;
+    gKeyPairTargetChar = gKeyboardText[textIndex];
+    target = gKeyPairTargetChar;
+    gKeyPairResultChar = 0;
+    gIsKeyPairSearching = TRUE;
     do {
-        v3 = data_0215a020;
-        data_0215a00c = *v3->mUnk_00;
-        v4 = data_0215a00c;
-        data_0215a018 = *v3->mUnk_04;
-        if (v4 == 0) {
-            data_0214529c = 0;
-        } else if (v4 == v2) {
-            v5 = data_0215a018;
-            data_0214529c = 0;
-            data_0215a014 = v5;
-        } else if (data_0215a018 == v2) {
-            data_0215a014 = v4;
-            data_0214529c = 0;
+        pair = gKeyPairCursor;
+        gKeyPairFirstChar = *pair->mFirstChar;
+        first = gKeyPairFirstChar;
+        gKeyPairSecondChar = *pair->mSecondChar;
+        if (first == 0) {
+            gIsKeyPairSearching = FALSE;
+        } else if (first == target) {
+            second = gKeyPairSecondChar;
+            gIsKeyPairSearching = FALSE;
+            gKeyPairResultChar = second;
+        } else if (gKeyPairSecondChar == target) {
+            gKeyPairResultChar = first;
+            gIsKeyPairSearching = FALSE;
         }
-        v6 = data_0214529c;
-        data_0215a020++;
-    } while (v6 != 0);
-    v7 = data_0215a014;
-    if (v7 == 0) {
+        searching = gIsKeyPairSearching;
+        gKeyPairCursor++;
+    } while (searching != 0);
+    result = gKeyPairResultChar;
+    if (result == 0) {
         return;
     }
-    data_02145394[v1] = v7;
-    func_020fd7f4(a0);
+    gKeyboardText[textIndex] = result;
+    PrintKeyboardText(keyboard);
 }
 
-void func_020fcfac(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
-    s32 v2;
-    s32 v3;
-    struct Unk020fda08 *v1;
-    struct Unk020fda08 *v4;
-    struct Unk020fda08 *v5;
+void PressJpKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY) {
+    s32 key;
+    s32 layout;
+    struct KeyboardSettings *settings;
+    struct KeyboardSettings *toJp3Settings;
+    struct KeyboardSettings *toJp4Settings;
 
-    v1 = &a0->mUnk_1c5c;
-    v2 = func_021027bc(2, a1, a2);
-    if (v2 < 0) {
+    settings = &keyboard->mSettings;
+    key = func_021027bc(2, touchX, touchY);
+    if (key < 0) {
         return;
     }
-    if (v2 > 0x41) {
+    if (key > 0x41) {
         return;
     }
-    v3 = v1->mUnk_00;
-    switch (v3) {
-        case 3:
-            a0->mUnk_0c = data_02146858[v2];
+    layout = settings->mLayout;
+    switch (layout) {
+        case KEYBOARD_LAYOUT_JP_3:
+            keyboard->mKeyChar = gJpKeyChars3[key];
             break;
-        case 4:
-            a0->mUnk_0c = data_021468dc[v2];
+        case KEYBOARD_LAYOUT_JP_4:
+            keyboard->mKeyChar = gJpKeyChars4[key];
             break;
         default:
-            a0->mUnk_0c = data_02146858[v2];
+            keyboard->mKeyChar = gJpKeyChars3[key];
             break;
     }
-    a0->mUnk_08 = v2;
-    switch (v2) {
+    keyboard->mKeyIndex = key;
+    switch (key) {
         case 5:
         case 6:
         case 0x41:
             break;
         case 9:
-            v4 = &a0->mUnk_1c5c;
+            toJp3Settings = &keyboard->mSettings;
             func_020f4e60();
-            if (a0->mUnk_1c5c.mUnk_00 == 4) {
-                v4->mUnk_00 = 3;
-                func_020fd6e4(a0, 9, 1);
-                func_020fd6e4(a0, 0x15, 0);
-                func_020fdfd4(a0, 3, 1);
+            if (keyboard->mSettings.mLayout == KEYBOARD_LAYOUT_JP_4) {
+                toJp3Settings->mLayout = 3;
+                SetKeyboardKeyPalette(keyboard, 9, 1);
+                SetKeyboardKeyPalette(keyboard, 0x15, 0);
+                SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_JP_3, 1);
             }
             break;
         case 0x15:
-            v5 = &a0->mUnk_1c5c;
+            toJp4Settings = &keyboard->mSettings;
             func_020f4e60();
-            if (a0->mUnk_1c5c.mUnk_00 == 3) {
-                v5->mUnk_00 = 4;
-                func_020fd6e4(a0, 0x15, 1);
-                func_020fd6e4(a0, 9, 0);
-                func_020fdfd4(a0, 4, 1);
+            if (keyboard->mSettings.mLayout == KEYBOARD_LAYOUT_JP_3) {
+                toJp4Settings->mLayout = 4;
+                SetKeyboardKeyPalette(keyboard, 0x15, 1);
+                SetKeyboardKeyPalette(keyboard, 9, 0);
+                SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_JP_4, 1);
             }
             break;
         case 0x20:
             func_020f4e60();
-            func_020fd6e4(a0, a0->mUnk_08, 1);
-            StartKeyboardKeyFlash(a0);
-            func_020fd4c8(a0, data_02146c4c);
+            SetKeyboardKeyPalette(keyboard, keyboard->mKeyIndex, 1);
+            StartKeyboardKeyFlash(keyboard);
+            RemapKeyboardLastChar(keyboard, gKey20CharPairs);
             break;
         case 0x2b:
             func_020f4e60();
-            func_020fd6e4(a0, a0->mUnk_08, 1);
-            StartKeyboardKeyFlash(a0);
-            func_020fd4c8(a0, data_02146aec);
+            SetKeyboardKeyPalette(keyboard, keyboard->mKeyIndex, 1);
+            StartKeyboardKeyFlash(keyboard);
+            RemapKeyboardLastChar(keyboard, gKey2BCharPairs);
             break;
         case 0x36:
             func_020f4e60();
-            func_020fd6e4(a0, a0->mUnk_08, 1);
-            StartKeyboardKeyFlash(a0);
-            func_020fd4c8(a0, data_02146b94);
+            SetKeyboardKeyPalette(keyboard, keyboard->mKeyIndex, 1);
+            StartKeyboardKeyFlash(keyboard);
+            RemapKeyboardLastChar(keyboard, gKey36CharPairs);
             break;
         case 7:
-            if (a0->mUnk_30 != 0) {
-                func_020fd6e4(a0, a0->mUnk_08, 1);
-                StartKeyboardKeyFlash(a0);
+            if (keyboard->mTextLength != 0) {
+                SetKeyboardKeyPalette(keyboard, keyboard->mKeyIndex, 1);
+                StartKeyboardKeyFlash(keyboard);
                 func_020f4e60();
-                a0->mUnk_30--;
-                data_02145394[a0->mUnk_30] = 0;
-                func_020fd7f4(a0);
+                keyboard->mTextLength--;
+                gKeyboardText[keyboard->mTextLength] = 0;
+                PrintKeyboardText(keyboard);
             } else {
                 func_020f4e50();
             }
@@ -302,48 +303,48 @@ void func_020fcfac(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
             func_020f4e40();
             break;
         case 0:
-            func_020fdfd4(a0, 0, 1);
+            SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_US, 1);
             break;
         case 2:
-            func_020fdfd4(a0, 5, 1);
+            SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_EURO, 1);
             break;
         case 3:
-            func_020fdfd4(a0, 6, 1);
+            SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_MARK_6, 1);
             break;
         case 4:
-            func_020fdfd4(a0, 7, 1);
+            SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_MARK_7, 1);
             break;
         default:
-            func_020fd5f4(a0);
+            AddKeyboardChar(keyboard);
             break;
     }
-    if (v1->mUnk_08 != 0) {
-        switch (v2) {
+    if (settings->mCanCancel != 0) {
+        switch (key) {
             default:
                 return;
             case 5:
                 func_020f4e80();
-                a0->mUnk_00 = 2;
+                keyboard->mResult = KEYBOARD_RESULT_CANCELLED;
                 func_02102df4(2, 5, 2, 2);
                 func_02102df4(2, 7, 2, 2);
-                a0->mUnk_870 = 5;
+                keyboard->mButtonTimer = 5;
                 return;
             case 6:
                 func_020f4e90();
-                a0->mUnk_00 = 3;
+                keyboard->mResult = KEYBOARD_RESULT_CONFIRMED;
                 func_02102df4(2, 6, 2, 2);
                 func_02102df4(2, 8, 2, 2);
-                a0->mUnk_870 = 5;
+                keyboard->mButtonTimer = 5;
                 return;
         }
         return;
     }
-    if (func_021028e4(2, 0x41, a1, a2) != 0x41) {
+    if (func_021028e4(2, 0x41, touchX, touchY) != 0x41) {
         return;
     }
     func_020f4e90();
-    a0->mUnk_00 = 3;
+    keyboard->mResult = KEYBOARD_RESULT_CONFIRMED;
     func_02102df4(2, 9, 2, 2);
     func_02102df4(2, 0xa, 2, 2);
-    a0->mUnk_870 = 5;
+    keyboard->mButtonTimer = 5;
 }

@@ -30,16 +30,16 @@
 
 struct RelayView *gRelayView;
 
-static inline struct Unk020fbe04B *GetRelayLayoutEntry(struct Unk020fbde0 *layout, s32 index) {
-    struct Unk020fbe04B *entries = layout->mUnk_08;
+static inline struct LayoutCell *GetRelayLayoutEntry(struct CellLayout *layout, s32 index) {
+    struct LayoutCell *entries = layout->mCells;
     return &entries[index];
 }
 
 void InitRelayView(s32 *heap) {
     s32 i;
-    struct Unk020fbe04B *entries;
+    struct LayoutCell *entries;
     struct RelayView *view;
-    struct Unk020fbde0 *layoutFile;
+    struct CellLayout *layoutFile;
     Unk02085d14 *cellFile;
     NNSG2dBinaryFileHeader *objPaletteFile;
     NNSG2dBinaryFileHeader *screenFile;
@@ -50,9 +50,9 @@ void InitRelayView(s32 *heap) {
     NNSG2dBinaryFileHeader *bgPaletteFile;
     s32 objSize;
     enum func_ov007_0215de54_enum { func_ov007_0215de54_enum_0 } current;
-    struct Unk020fbe04B *animEntry;
-    struct Unk020fbe04B *secondEntry;
-    struct Unk020fbe04B *statusEntry;
+    struct LayoutCell *animEntry;
+    struct LayoutCell *secondEntry;
+    struct LayoutCell *statusEntry;
     s32 gainedIndex;
     s32 countIndex;
     struct RelayView *countView;
@@ -113,26 +113,26 @@ void InitRelayView(s32 *heap) {
         s32 gainedEntries[8] = {5, 6, 7, 8, 9, 0xa, 0xb, 0xc};
         s32 countEntries[8] = {0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x13, 0x14};
 
-        entries = layoutFile->mUnk_08;
+        entries = layoutFile->mCells;
         animEntry = entries + 2;
         secondEntry = entries + 1;
         statusEntry = entries + 31;
-        ((struct RelayView *) current)->mUnk_10 = entries->mUnk_00.mPosition;
-        gRelayView->mUnk_12 = entries->mUnk_02.mPosition;
-        gRelayView->mAnimPosX = animEntry->mUnk_00.mPosition;
-        gRelayView->mAnimPosY = animEntry->mUnk_02.mPosition;
-        gRelayView->mUnk_18 = secondEntry->mUnk_00.mPosition;
-        gRelayView->mUnk_1a = secondEntry->mUnk_02.mPosition;
-        gRelayView->mStatusPosX = statusEntry->mUnk_00.mPosition;
-        gRelayView->mStatusPosY = statusEntry->mUnk_02.mPosition;
+        ((struct RelayView *) current)->mUnk_10 = entries->mX.mPosition;
+        gRelayView->mUnk_12 = entries->mY.mPosition;
+        gRelayView->mAnimPosX = animEntry->mX.mPosition;
+        gRelayView->mAnimPosY = animEntry->mY.mPosition;
+        gRelayView->mUnk_18 = secondEntry->mX.mPosition;
+        gRelayView->mUnk_1a = secondEntry->mY.mPosition;
+        gRelayView->mStatusPosX = statusEntry->mX.mPosition;
+        gRelayView->mStatusPosY = statusEntry->mY.mPosition;
         for (i = 0; i < 8; i++) {
             gainedIndex = gainedEntries[i];
-            gRelayView->mGainedDigitPos[i].mX = GetRelayLayoutEntry(layoutFile, gainedIndex)->mUnk_00.mPosition;
-            gRelayView->mGainedDigitPos[i].mY = GetRelayLayoutEntry(layoutFile, gainedIndex)->mUnk_02.mPosition;
+            gRelayView->mGainedDigitPos[i].mX = GetRelayLayoutEntry(layoutFile, gainedIndex)->mX.mPosition;
+            gRelayView->mGainedDigitPos[i].mY = GetRelayLayoutEntry(layoutFile, gainedIndex)->mY.mPosition;
             countIndex = countEntries[i];
-            gRelayView->mCountDigitPos[i].mX = GetRelayLayoutEntry(layoutFile, countIndex)->mUnk_00.mPosition;
+            gRelayView->mCountDigitPos[i].mX = GetRelayLayoutEntry(layoutFile, countIndex)->mX.mPosition;
             countView = gRelayView;
-            countView->mCountDigitPos[i].mY = GetRelayLayoutEntry(layoutFile, countIndex)->mUnk_02.mPosition;
+            countView->mCountDigitPos[i].mY = GetRelayLayoutEntry(layoutFile, countIndex)->mY.mPosition;
         }
     }
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 1;
@@ -183,17 +183,17 @@ s32 UpdateRelayView(void) {
     firstView = gRelayView;
     sprite.mOffsetX = firstView->mUnk_10;
     sprite.mOffsetY = firstView->mUnk_12;
-    func_020fbe04(firstView->mCells, firstView->mCellLayout, GetRelayOam(), &sprite, 0, 0);
+    DrawLayoutCell(firstView->mCells, firstView->mCellLayout, GetRelayOam(), &sprite, 0, 0);
     animView = gRelayView;
     sprite.mOffsetX = animView->mAnimPosX;
     sprite.mOffsetY = animView->mAnimPosY;
     frame = animView->mAnimFrames;
     anim = frame / 9;
-    func_020fbe04(animView->mCells, animView->mCellLayout, GetRelayOam(), &sprite, 0, anim % 3 + 2);
+    DrawLayoutCell(animView->mCells, animView->mCellLayout, GetRelayOam(), &sprite, 0, anim % 3 + 2);
     secondView = gRelayView;
     sprite.mOffsetX = secondView->mUnk_18;
     sprite.mOffsetY = secondView->mUnk_1a;
-    func_020fbe04(secondView->mCells, secondView->mCellLayout, GetRelayOam(), &sprite, 0, 1);
+    DrawLayoutCell(secondView->mCells, secondView->mCellLayout, GetRelayOam(), &sprite, 0, 1);
     countView = gRelayView;
     if (countView->mCount < func_020ce66c()) {
         countView->mGainedTotal += (func_020ce66c() - countView->mCount);
@@ -215,7 +215,7 @@ s32 UpdateRelayView(void) {
         sprite.mOffsetY = digitView->mGainedDigitPos[i].mY;
         gained = value / 0xa;
         if (i < 7) {
-            func_020fbe04(digitView->mCells, digitView->mCellLayout, GetRelayOam(), &sprite, gainedZero, digit + 0x15);
+            DrawLayoutCell(digitView->mCells, digitView->mCellLayout, GetRelayOam(), &sprite, gainedZero, digit + 0x15);
         }
     }
     gRelayView->mCount = func_020ce66c();
@@ -236,8 +236,8 @@ s32 UpdateRelayView(void) {
         sprite.mOffsetY = countDigitView->mCountDigitPos[i].mY;
         count = countValue / 0xa;
         if (i < 7) {
-            func_020fbe04(countDigitView->mCells, countDigitView->mCellLayout, GetRelayOam(), &sprite, countZero,
-                          countDigit + 0x15);
+            DrawLayoutCell(countDigitView->mCells, countDigitView->mCellLayout, GetRelayOam(), &sprite, countZero,
+                           countDigit + 0x15);
         }
     }
     statusView = gRelayView;
@@ -245,8 +245,8 @@ s32 UpdateRelayView(void) {
     sprite.mOffsetY = statusView->mStatusPosY;
     if (func_020cece0() == 0) {
         offView = gRelayView;
-        return func_020fbe04(offView->mCells, offView->mCellLayout, GetRelayOam(), &sprite, 0, 0x1f);
+        return DrawLayoutCell(offView->mCells, offView->mCellLayout, GetRelayOam(), &sprite, 0, 0x1f);
     }
     onView = gRelayView;
-    return func_020fbe04(onView->mCells, onView->mCellLayout, GetRelayOam(), &sprite, 0, 0x20);
+    return DrawLayoutCell(onView->mCells, onView->mCellLayout, GetRelayOam(), &sprite, 0, 0x20);
 }

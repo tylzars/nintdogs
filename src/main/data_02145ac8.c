@@ -114,7 +114,7 @@
 #include "main/code_0210531c.h"
 #include "main/code_020f7694.h"
 
-struct Unk020ff1b4X gConsoleArchiveNames[73] = {
+struct ArchiveName gConsoleArchiveNames[73] = {
     {1, "icon_item_toy"},
     {2, "icon_item_care"},
     {3, "icon_item_music"},
@@ -201,8 +201,8 @@ struct SceneHandlers *gConsoleSceneHandlers[43] = {&gNullSceneHandlers,
                                                    &gInfoSceneHandlers,
                                                    &gTouchNoteSceneHandlers,
                                                    &gItem2DSceneHandlers,
-                                                   &data_02145598,
-                                                   &data_0214575c,
+                                                   &gItemGroupSceneHandlers,
+                                                   &gAccessoryListSceneHandlers,
                                                    &data_021458fc,
                                                    &data_02145a60,
                                                    &gOptionTopSceneHandlers,
@@ -228,7 +228,7 @@ struct SceneHandlers *gConsoleSceneHandlers[43] = {&gNullSceneHandlers,
                                                    &gOpeningSceneHandlers,
                                                    &gMessageTestSceneDesc,
                                                    &gLiveTestSceneHandlers,
-                                                   &data_02145360,
+                                                   &gKeyboardSceneHandlers,
                                                    &gFightSceneHandlers,
                                                    &gAgiMapSceneHandlers,
                                                    &gIdleSceneHandlers,

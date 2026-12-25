@@ -72,11 +72,11 @@ void func_02104720(struct Unk02104720Z *a0) {
     s16 v9;
     s16 v10;
 
-    func_020ff1b4(0x2c);
-    v1 = func_020ff0dc(0x2c, "/ht_map_01.bnbl");
-    v2 = func_020ff0dc(0x2c, "/ht_map_01.bncl");
-    v3 = func_020ff0dc(0x2c, "/ht_map_obj_01.nce.bncd");
-    v4 = func_020ff0dc(0x2c, "/ht_map_obj_01.NCLR");
+    LoadConsoleArchive(0x2c);
+    v1 = FindConsoleFile(0x2c, "/ht_map_01.bnbl");
+    v2 = FindConsoleFile(0x2c, "/ht_map_01.bncl");
+    v3 = FindConsoleFile(0x2c, "/ht_map_obj_01.nce.bncd");
+    v4 = FindConsoleFile(0x2c, "/ht_map_obj_01.NCLR");
     func_0210350c(2, v1);
     func_02103540(2, v2);
     func_0210334c(2, v3);

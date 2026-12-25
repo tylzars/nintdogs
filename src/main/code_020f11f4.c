@@ -84,9 +84,9 @@ void InitInfoScene(void) {
     NNSG2dBinaryFileHeader *cellLayout;
     void *cells;
 
-    rects = func_020ff0dc(0, "/consoleStat.bnbl");
-    cellLayout = func_020ff0dc(0, "/consoleStat.bncl");
-    cells = func_020ff0dc(0, "/consoleStat.nce.bncd");
+    rects = FindConsoleFile(0, "/consoleStat.bnbl");
+    cellLayout = FindConsoleFile(0, "/consoleStat.bncl");
+    cells = FindConsoleFile(0, "/consoleStat.nce.bncd");
     func_0210350c(2, rects);
     func_02103540(2, cellLayout);
     func_0210334c(2, cells);

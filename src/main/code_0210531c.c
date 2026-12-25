@@ -108,7 +108,7 @@ void ResetHomeButtons(void) {
 }
 
 void InitAgiMapScene(s32 *frames) {
-    func_020ff1b4(0x10);
+    LoadConsoleArchive(0x10);
     *frames = 0;
 }
 

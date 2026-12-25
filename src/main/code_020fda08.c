@@ -35,75 +35,77 @@
 #include "main/code_02103658.h"
 #include "screen_data_unpack.h"
 
-u16 data_02145394[28] = {
+u16 gKeyboardText[28] = {
     0xff1f, 0xff1f, 0xff1f, 0xff1f, 0xff1f, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
     0x0,    0x0,    0x0,    0x0,    0x0,    0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
 };
 
-u8 data_021452c8[] = "/soft_keyboard_us";
-u8 data_021452dc[] = "/soft_keyboard_us";
-u8 data_021452a0[] = "/soft_keyboard_jp";
-u8 data_021452b4[] = "/soft_keyboard_jp";
-u8 data_021452f0[] = "/soft_keyboard_us";
-u8 data_02145318[] = "/soft_keyboard_mark";
-u8 data_0214532c[] = "/soft_keyboard_mark";
-u8 data_02145304[] = "/soft_keyboard_euro";
+u8 gSoftKeyboardUsStem0[] = "/soft_keyboard_us";
+u8 gSoftKeyboardUsStem1[] = "/soft_keyboard_us";
+u8 gSoftKeyboardJpStem3[] = "/soft_keyboard_jp";
+u8 gSoftKeyboardJpStem4[] = "/soft_keyboard_jp";
+u8 gSoftKeyboardUsStem2[] = "/soft_keyboard_us";
+u8 gSoftKeyboardMarkStem6[] = "/soft_keyboard_mark";
+u8 gSoftKeyboardMarkStem7[] = "/soft_keyboard_mark";
+u8 gSoftKeyboardEuroStem[] = "/soft_keyboard_euro";
 
-u8 *data_02145340[8] = {data_021452c8, data_021452dc, data_021452f0, data_021452a0,
-                        data_021452b4, data_02145304, data_02145318, data_0214532c};
+u8 *gKeyboardLayoutStems[8] = {gSoftKeyboardUsStem0,   gSoftKeyboardUsStem1,  gSoftKeyboardUsStem2,
+                               gSoftKeyboardJpStem3,   gSoftKeyboardJpStem4,  gSoftKeyboardEuroStem,
+                               gSoftKeyboardMarkStem6, gSoftKeyboardMarkStem7};
 
-struct SceneHandlers data_02145360 = {0,
-                                      'oard',
-                                      'keyb',
-                                      func_020fda08,
-                                      func_020fd94c,
-                                      func_020fd940,
-                                      func_020fc67c,
-                                      func_020fc584,
-                                      (s32(*)()) func_020fc580,
-                                      func_020fc574,
-                                      func_020fc568,
-                                      func_020fc55c,
-                                      func_020fc540};
+struct SceneHandlers gKeyboardSceneHandlers = {0,
+                                               'oard',
+                                               'keyb',
+                                               InitKeyboardScene,
+                                               UpdateKeyboardScene,
+                                               SetupKeyboardSceneMain,
+                                               UpdateKeyboardSceneMain,
+                                               KeyboardSceneBeforeTransfer,
+                                               (s32(*)()) NopKeyboardSceneAfterTransfer,
+                                               SetupKeyboardSceneEnter,
+                                               UpdateKeyboardSceneEnter,
+                                               SetupKeyboardSceneLeave,
+                                               UpdateKeyboardSceneLeave};
 
-void func_020fdfd4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
-    struct Unk020fda08 *v1;
-    s32 v2;
-    NNSG2dBinaryFileHeader *v3;
-    NNSG2dBinaryFileHeader *v4;
-    NNSG2dBinaryFileHeader *v5;
-    void *v6;
-    NNSG2dBinaryFileHeader *v7;
-    struct BgImage *v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    char b4[64];
-    char b68[64];
-    char b132[68];
+// Loads the files of one key layout and prints its keys
+void SetupKeyboardLayout(struct KeyboardScene *keyboard, s32 layout, s32 playSound) {
+    struct KeyboardSettings *settings;
+    s32 stem;
+    NNSG2dBinaryFileHeader *labelLayout;
+    NNSG2dBinaryFileHeader *rects;
+    NNSG2dBinaryFileHeader *cellLayout;
+    void *nceData;
+    NNSG2dBinaryFileHeader *paletteData;
+    struct BgImage *screenWork;
+    s32 canCancel;
+    s32 cannotCancel;
+    s32 cursorIndex;
+    s32 maxIndex;
+    s32 charsPerRow;
+    char rectsPath[64];
+    char cellPath[64];
+    char labelPath[68];
 
-    gConsole->mKeyboardSettings.mUnk_00 = a1;
-    v1 = &a0->mUnk_1c5c;
-    if (a2 != 0) {
+    gConsole->mKeyboardSettings.mUnk_00 = layout;
+    settings = &keyboard->mSettings;
+    if (playSound != 0) {
         func_020f4e40();
     }
-    v2 = (s32) data_02145340[a1];
-    snprintf(b4, 0x40, "%s.bnbl", v2);
-    snprintf(b68, 0x40, "%s.bncl", v2);
-    snprintf(b132, 0x40, "%s.bnll", v2);
-    v3 = func_020ff0dc(8, b132);
-    v4 = func_020ff0dc(8, b4);
-    v5 = func_020ff0dc(8, b68);
-    v6 = func_020ff0dc(8, "soft_keyboard_obj.nce.bncd");
-    v7 = func_020ff0dc(8, "soft_keyboard_obj.NCLR");
-    func_021034d8(2, v3);
-    func_0210350c(2, v4);
-    func_02103540(2, v5);
-    func_0210334c(2, v6);
-    func_021032f0(2, v7);
-    a0->mUnk_86c = 1;
+    stem = (s32) gKeyboardLayoutStems[layout];
+    snprintf(rectsPath, 0x40, "%s.bnbl", stem);
+    snprintf(cellPath, 0x40, "%s.bncl", stem);
+    snprintf(labelPath, 0x40, "%s.bnll", stem);
+    labelLayout = FindConsoleFile(8, labelPath);
+    rects = FindConsoleFile(8, rectsPath);
+    cellLayout = FindConsoleFile(8, cellPath);
+    nceData = FindConsoleFile(8, "soft_keyboard_obj.nce.bncd");
+    paletteData = FindConsoleFile(8, "soft_keyboard_obj.NCLR");
+    func_021034d8(2, labelLayout);
+    func_0210350c(2, rects);
+    func_02103540(2, cellLayout);
+    func_0210334c(2, nceData);
+    func_021032f0(2, paletteData);
+    keyboard->mAreLabelsPending = TRUE;
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 2;
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     func_02102d24(2, 0, 0);
@@ -115,135 +117,137 @@ void func_020fdfd4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
     func_02102d24(2, 0xc, 2);
     func_02102d24(2, 0xd, 2);
     func_02102d24(2, 0xe, 0);
-    switch (a1) {
-        case 0:
-        case 1:
-        case 2:
+    switch (layout) {
+        case KEYBOARD_LAYOUT_US:
+        case KEYBOARD_LAYOUT_US_SHIFT:
+        case KEYBOARD_LAYOUT_US_CAPS:
             LoadConsoleSubBg(8, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "", "/soft_keyboard_us_base.NSCR");
             func_02102d24(2, 0, 1);
             break;
-        case 3:
-        case 4:
+        case KEYBOARD_LAYOUT_JP_3:
+        case KEYBOARD_LAYOUT_JP_4:
             LoadConsoleSubBg(8, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "", "/soft_keyboard_jp_hiragana.NSCR");
             func_02102d24(2, 1, 1);
             break;
-        case 5:
+        case KEYBOARD_LAYOUT_EURO:
             LoadConsoleSubBg(8, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "", "/soft_keyboard_euro.NSCR");
             func_02102d24(2, 2, 1);
             break;
-        case 6:
+        case KEYBOARD_LAYOUT_MARK_6:
             LoadConsoleSubBg(8, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "", "/soft_keyboard_mark.NSCR");
             func_02102d24(2, 3, 1);
             break;
-        case 7:
+        case KEYBOARD_LAYOUT_MARK_7:
             LoadConsoleSubBg(8, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "", "/soft_keyboard_mark.NSCR");
             func_02102d24(2, 4, 1);
             break;
     }
-    FillBgTextBox(0, a0->mUnk_14, 0);
-    func_020fe530(a0);
-    v8 = &GetConsoleLayer_inline(2)->mBgImage;
-    v8->mScreenMaps[1] = a0->mUnk_64;
-    v8->mTransferPending = 1;
-    switch (a1) {
-        case 3:
-            func_020fd6e4(a0, 9, 1);
-            func_020fd6e4(a0, 0x15, 0);
+    FillBgTextBox(0, keyboard->mKeyTextBox, 0);
+    PrintKeyboardKeys(keyboard);
+    screenWork = &GetConsoleLayer_inline(2)->mBgImage;
+    screenWork->mScreenMaps[1] = keyboard->mScreenMap;
+    screenWork->mTransferPending = 1;
+    switch (layout) {
+        case KEYBOARD_LAYOUT_JP_3:
+            SetKeyboardKeyPalette(keyboard, 9, 1);
+            SetKeyboardKeyPalette(keyboard, 0x15, 0);
             break;
-        case 4:
-            func_020fd6e4(a0, 0x15, 1);
-            func_020fd6e4(a0, 9, 0);
+        case KEYBOARD_LAYOUT_JP_4:
+            SetKeyboardKeyPalette(keyboard, 0x15, 1);
+            SetKeyboardKeyPalette(keyboard, 9, 0);
             break;
-        case 0:
-            a0->mUnk_864 = 0;
-            func_020fd6e4(a0, 1, 0);
-            a0->mUnk_868 = 0;
-            func_020fd6e4(a0, 0, 0);
+        case KEYBOARD_LAYOUT_US:
+            keyboard->mIsShiftOn = FALSE;
+            SetKeyboardKeyPalette(keyboard, 1, 0);
+            keyboard->mIsCapsOn = FALSE;
+            SetKeyboardKeyPalette(keyboard, 0, 0);
             break;
     }
-    func_020fdd04(a0);
-    v9 = v1->mUnk_08;
-    func_02102c14(2, 5, v9);
-    func_02102c14(2, 7, v9);
-    func_02102c14(2, 6, v9);
-    func_02102c14(2, 8, v9);
-    v10 = (v9 == 0);
-    func_02102c14(2, 9, v10);
-    func_02102c14(2, 0xa, v10);
+    ShowKeyboardTextFrame(keyboard);
+    canCancel = settings->mCanCancel;
+    func_02102c14(2, 5, canCancel);
+    func_02102c14(2, 7, canCancel);
+    func_02102c14(2, 6, canCancel);
+    func_02102c14(2, 8, canCancel);
+    cannotCancel = (canCancel == 0);
+    func_02102c14(2, 9, cannotCancel);
+    func_02102c14(2, 0xa, cannotCancel);
     func_02102d24(2, 5, 0);
     func_02102d24(2, 6, 0);
     func_02102d24(2, 9, 0);
-    v11 = a0->mUnk_30;
-    v12 = a0->mUnk_874 - 2;
-    if (v11 >= v12) {
-        v11 = v12;
+    cursorIndex = keyboard->mTextLength;
+    maxIndex = keyboard->mTextCapacity - 2;
+    if (cursorIndex >= maxIndex) {
+        cursorIndex = maxIndex;
     }
-    v13 = a0->mUnk_880;
-    a0->mUnk_882 = (a0->mUnk_878 << 3) + ((u16) (v11 % v13) << 4);
-    a0->mUnk_884 = (a0->mUnk_87a << 3) + ((u16) (v11 / v13) << 4) + 3;
+    charsPerRow = keyboard->mCharsPerRow;
+    keyboard->mCursorX = (keyboard->mTextX << 3) + ((u16) (cursorIndex % charsPerRow) << 4);
+    keyboard->mCursorY = (keyboard->mTextY << 3) + ((u16) (cursorIndex / charsPerRow) << 4) + 3;
     func_02102e30(2, 0xe, 0, 0);
-    func_02102df4(2, 0xe, a0->mUnk_882, a0->mUnk_884);
+    func_02102df4(2, 0xe, keyboard->mCursorX, keyboard->mCursorY);
 }
 
-void func_020fde04(struct Unk020fd7f4 *a0) {
-    s32 v1;
-    u16 *v2;
-    u16 v3;
-    volatile u16 b24;
+void InitKeyboardText(struct KeyboardScene *keyboard) {
+    s32 sizeKind;
+    u16 *screenMap;
+    u16 areaTiles;
+    volatile u16 fill;
 
-    v1 = a0->mUnk_1c5c.mUnk_04;
-    switch (v1) {
-        case 0:
-            a0->mUnk_874 = 8;
-            a0->mUnk_878 = 9;
-            a0->mUnk_87a = 3;
-            a0->mUnk_87c = 0xe;
-            a0->mUnk_87e = 3;
-            a0->mUnk_880 = 7;
+    sizeKind = keyboard->mSettings.mSizeKind;
+    switch (sizeKind) {
+        case KEYBOARD_SIZE_SHORT:
+            keyboard->mTextCapacity = 8;
+            keyboard->mTextX = 9;
+            keyboard->mTextY = 3;
+            keyboard->mTextWidth = 0xe;
+            keyboard->mTextHeight = 3;
+            keyboard->mCharsPerRow = 7;
             break;
-        case 1:
-            a0->mUnk_874 = 0xb;
-            a0->mUnk_878 = 6;
-            a0->mUnk_87a = 3;
-            a0->mUnk_87c = 0x14;
-            a0->mUnk_87e = 3;
-            a0->mUnk_880 = 0xa;
+        case KEYBOARD_SIZE_MIDDLE:
+            keyboard->mTextCapacity = 0xb;
+            keyboard->mTextX = 6;
+            keyboard->mTextY = 3;
+            keyboard->mTextWidth = 0x14;
+            keyboard->mTextHeight = 3;
+            keyboard->mCharsPerRow = 0xa;
             break;
-        case 2:
-            a0->mUnk_874 = 0x1b;
-            a0->mUnk_878 = 3;
-            a0->mUnk_87a = 2;
-            a0->mUnk_87c = 0x1a;
-            a0->mUnk_87e = 5;
-            a0->mUnk_880 = 0xd;
+        case KEYBOARD_SIZE_LONG:
+            keyboard->mTextCapacity = 0x1b;
+            keyboard->mTextX = 3;
+            keyboard->mTextY = 2;
+            keyboard->mTextWidth = 0x1a;
+            keyboard->mTextHeight = 5;
+            keyboard->mCharsPerRow = 0xd;
             break;
     }
-    v2 = a0->mUnk_64;
-    v3 = a0->mUnk_87c * a0->mUnk_87e;
-    b24 = 0x1ff;
-    MIi_CpuClear16(b24, v2, 0x800);
+    screenMap = keyboard->mScreenMap;
+    areaTiles = keyboard->mTextWidth * keyboard->mTextHeight;
+    fill = 0x1ff;
+    MIi_CpuClear16(fill, screenMap, 0x800);
     ResetTextBoxes();
-    a0->mUnk_10 = CreateBgTextBox(0, 1, v2, a0->mUnk_878, a0->mUnk_87a, a0->mUnk_87c, a0->mUnk_87e, 0x232, 2, 0x32);
-    a0->mUnk_14 = CreateBgTextBox(0, 1, v2, 6, 9, 0x18, 0xa, (u16) (v3 + 0x232), 2, (u16) (v3 + 0x32));
-    FillBgTextBox(0, a0->mUnk_10, 0);
+    keyboard->mTextBox = CreateBgTextBox(0, 1, screenMap, keyboard->mTextX, keyboard->mTextY, keyboard->mTextWidth,
+                                         keyboard->mTextHeight, 0x232, 2, 0x32);
+    keyboard->mKeyTextBox =
+        CreateBgTextBox(0, 1, screenMap, 6, 9, 0x18, 0xa, (u16) (areaTiles + 0x232), 2, (u16) (areaTiles + 0x32));
+    FillBgTextBox(0, keyboard->mTextBox, 0);
 }
 
-void func_020fdd04(struct Unk020fd7f4 *a0) {
-    s32 v1;
+void ShowKeyboardTextFrame(struct KeyboardScene *keyboard) {
+    s32 sizeKind;
 
-    v1 = a0->mUnk_1c5c.mUnk_04;
-    switch (v1) {
-        case 0:
+    sizeKind = keyboard->mSettings.mSizeKind;
+    switch (sizeKind) {
+        case KEYBOARD_SIZE_SHORT:
             func_02102c14(2, 0xb, 0);
             func_02102c14(2, 0xc, 1);
             func_02102c14(2, 0xd, 0);
             break;
-        case 1:
+        case KEYBOARD_SIZE_MIDDLE:
             func_02102c14(2, 0xb, 0);
             func_02102c14(2, 0xc, 0);
             func_02102c14(2, 0xd, 1);
             break;
-        case 2:
+        case KEYBOARD_SIZE_LONG:
             func_02102c14(2, 0xb, 1);
             func_02102c14(2, 0xc, 0);
             func_02102c14(2, 0xd, 0);
@@ -254,77 +258,77 @@ void func_020fdd04(struct Unk020fd7f4 *a0) {
     func_02102dd4(2, 0xd, 3);
 }
 
-void func_020fda08(struct Unk020fd7f4 *a0) {
-    struct Unk020fda08 *v1;
-    u16 *v2;
-    s32 v3;
-    Unk02085d14 *v4;
-    struct Unk020fbde0 *v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    volatile u16 b0;
+void InitKeyboardScene(struct KeyboardScene *keyboard) {
+    struct KeyboardSettings *settings;
+    u16 *source;
+    s32 count;
+    Unk02085d14 *nceData;
+    struct CellLayout *cellLayout;
+    s32 textColor;
+    s32 canCancel;
+    s32 cursorIndex;
+    s32 maxIndex;
+    s32 charsPerRow;
+    volatile u16 zero;
 
-    a0->mUnk_04 = 0;
-    a0->mUnk_08 = 0;
-    a0->mUnk_32 = 0;
-    a0->mUnk_00 = 0;
-    v1 = &a0->mUnk_1c5c;
-    b0 = 0;
-    MIi_CpuClear16(b0, a0->mUnk_38, 0x28);
-    a0->mUnk_86c = 0;
-    a0->mUnk_870 = 0;
-    a0->mUnk_20 = 8;
-    a0->mUnk_22 = 7;
-    a0->mUnk_24 = 10;
-    a0->mUnk_874 = 0x1b;
-    a0->mUnk_886 = 0;
-    a0->mUnk_30 = 0;
-    data_02145394[0] = 0;
-    func_020ff1b4(8);
+    keyboard->mDrawFrames = 0;
+    keyboard->mKeyIndex = 0;
+    keyboard->mInputTimer = 0;
+    keyboard->mResult = 0;
+    settings = &keyboard->mSettings;
+    zero = 0;
+    MIi_CpuClear16(zero, keyboard->mKeyFlashes, 0x28);
+    keyboard->mAreLabelsPending = FALSE;
+    keyboard->mButtonTimer = 0;
+    keyboard->mConfirmCell = 8;
+    keyboard->mCancelCell = 7;
+    keyboard->mUnk_24 = 10;
+    keyboard->mTextCapacity = 0x1b;
+    keyboard->mBlinkFrames = 0;
+    keyboard->mTextLength = 0;
+    gKeyboardText[0] = 0;
+    LoadConsoleArchive(8);
     func_020f9a28();
     SetConsoleMessageFile(2, 0, 0);
-    func_020fde04(a0);
-    func_020fdfd4(a0, gConsole->mKeyboardSettings.mUnk_00, 0);
-    v2 = v1->mUnk_0c;
-    if (v2) {
-        for (v3 = 0; *v2 != 0 && v3 < a0->mUnk_874 - 1; v3++, v2++) {
-            data_02145394[v3] = *v2;
+    InitKeyboardText(keyboard);
+    SetupKeyboardLayout(keyboard, gConsole->mKeyboardSettings.mUnk_00, 0);
+    source = settings->mInitialText;
+    if (source) {
+        for (count = 0; *source != 0 && count < keyboard->mTextCapacity - 1; count++, source++) {
+            gKeyboardText[count] = *source;
         }
-        data_02145394[v3] = 0;
-        a0->mUnk_30 = v3;
-        func_020fd7f4(a0);
+        gKeyboardText[count] = 0;
+        keyboard->mTextLength = count;
+        PrintKeyboardText(keyboard);
     }
-    v4 = func_021032b0(2);
-    v5 = func_021032d0(2);
-    v6 = gConsole->mUnk_4844;
-    a0->mUnk_18 = FindOrCreateObjTextBox(0, v4, v5, a0->mUnk_20, v6);
-    FillObjTextBox(a0->mUnk_18, 0);
-    SetObjTextBoxPalette(0, a0->mUnk_18, 0xe);
-    a0->mUnk_1c = FindOrCreateObjTextBox(0, v4, v5, a0->mUnk_22, v6);
-    FillObjTextBox(a0->mUnk_1c, 0);
-    SetObjTextBoxPalette(0, a0->mUnk_1c, 0xe);
-    v7 = v1->mUnk_08;
-    func_02102c14(2, 5, v7);
-    func_02102c14(2, 7, v7);
-    func_02102c14(2, 6, v7);
-    func_02102c14(2, 8, v7);
-    v7 = v7 == 0;
-    func_02102c14(2, 9, v7);
-    func_02102c14(2, 10, v7);
+    nceData = func_021032b0(2);
+    cellLayout = func_021032d0(2);
+    textColor = gConsole->mUnk_4844;
+    keyboard->mConfirmTextBox = FindOrCreateObjTextBox(0, nceData, cellLayout, keyboard->mConfirmCell, textColor);
+    FillObjTextBox(keyboard->mConfirmTextBox, 0);
+    SetObjTextBoxPalette(0, keyboard->mConfirmTextBox, 0xe);
+    keyboard->mCancelTextBox = FindOrCreateObjTextBox(0, nceData, cellLayout, keyboard->mCancelCell, textColor);
+    FillObjTextBox(keyboard->mCancelTextBox, 0);
+    SetObjTextBoxPalette(0, keyboard->mCancelTextBox, 0xe);
+    canCancel = settings->mCanCancel;
+    func_02102c14(2, 5, canCancel);
+    func_02102c14(2, 7, canCancel);
+    func_02102c14(2, 6, canCancel);
+    func_02102c14(2, 8, canCancel);
+    canCancel = canCancel == 0;
+    func_02102c14(2, 9, canCancel);
+    func_02102c14(2, 10, canCancel);
     func_02102d24(2, 5, 0);
     func_02102d24(2, 6, 0);
     func_02102d24(2, 9, 0);
-    v8 = a0->mUnk_30;
-    v9 = a0->mUnk_874 - 2;
-    if (v8 >= v9) {
-        v8 = v9;
+    cursorIndex = keyboard->mTextLength;
+    maxIndex = keyboard->mTextCapacity - 2;
+    if (cursorIndex >= maxIndex) {
+        cursorIndex = maxIndex;
     }
-    v10 = a0->mUnk_880;
-    a0->mUnk_882 = (a0->mUnk_878 << 3) + ((u16) (v8 % v10) << 4);
-    a0->mUnk_884 = (a0->mUnk_87a << 3) + ((u16) (v8 / v10) << 4) + 3;
+    charsPerRow = keyboard->mCharsPerRow;
+    keyboard->mCursorX = (keyboard->mTextX << 3) + ((u16) (cursorIndex % charsPerRow) << 4);
+    keyboard->mCursorY = (keyboard->mTextY << 3) + ((u16) (cursorIndex / charsPerRow) << 4) + 3;
     func_02102e30(2, 0xe, 0, 0);
-    func_02102df4(2, 0xe, a0->mUnk_882, a0->mUnk_884);
+    func_02102df4(2, 0xe, keyboard->mCursorX, keyboard->mCursorY);
 }

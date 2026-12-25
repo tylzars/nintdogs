@@ -65,7 +65,7 @@ static inline void ShowDogColorSelectDogs(void) {
         if (dog != NULL) {
             icon = func_020449ac(func_020276f8(dog));
             cell = cells.mUnk_00[dogIndex];
-            func_020ff5e8(2, cell, func_02102cd0(2, cell), icon->mUnk_88, icon->mUnk_8c, icon->mUnk_90, 1, 1);
+            QueueCellImageUpload(2, cell, func_02102cd0(2, cell), icon->mUnk_88, icon->mUnk_8c, icon->mUnk_90, 1, 1);
             isFirstShown = func_020280f0(dog) == 0 ? 1 : 0;
             func_02102c14(2, (u16) firstCell, isFirstShown);
             func_02102c14(2, (u16) secondCell, isFirstShown == 0 ? 1 : 0);
@@ -87,13 +87,13 @@ void InitDogColorSelectScene(struct DogColorSelectScene *scene) {
     s32 cell;
 
     params = &scene->mShopParams;
-    item = func_020ff59c(params->mItemKind, params->mItemId);
-    func_020ff1b4(0x2a);
-    rects = func_020ff0dc(0x2a, "/ht_shopDogColorSelect_00.bnbl");
-    cellLayout = func_020ff0dc(0x2a, "/ht_shopDogColorSelect_00.bncl");
-    nceData = func_020ff0dc(0x2a, "/ht_shop_obj_00.nce.bncd");
-    palette = func_020ff0dc(0x2a, "/ht_shop_obj_00.NCLR");
-    labelLayout = func_020ff0dc(0x2a, "/ht_shopDogColorSelect_00.bnll");
+    item = FindItem(params->mItemKind, params->mItemId);
+    LoadConsoleArchive(0x2a);
+    rects = FindConsoleFile(0x2a, "/ht_shopDogColorSelect_00.bnbl");
+    cellLayout = FindConsoleFile(0x2a, "/ht_shopDogColorSelect_00.bncl");
+    nceData = FindConsoleFile(0x2a, "/ht_shop_obj_00.nce.bncd");
+    palette = FindConsoleFile(0x2a, "/ht_shop_obj_00.NCLR");
+    labelLayout = FindConsoleFile(0x2a, "/ht_shopDogColorSelect_00.bnll");
     func_0210350c(2, rects);
     func_02103540(2, cellLayout);
     func_0210334c(2, nceData);
@@ -369,8 +369,9 @@ struct ObjRecord *DrawShopRow(s32 slot, s32 itemIndex) {
         return (struct ObjRecord *) rowKind;
     }
     if (rowKind == 4) {
-        return func_020ff5e8(2, dogIconCell, func_02102cd0(2, dogIconCell), sceneData->mDogIcons[itemIndex].mCellLayout,
-                             sceneData->mDogIcons[itemIndex].mNceData, sceneData->mDogIcons[itemIndex].mPalette, 1, 1);
+        return QueueCellImageUpload(
+            2, dogIconCell, func_02102cd0(2, dogIconCell), sceneData->mDogIcons[itemIndex].mCellLayout,
+            sceneData->mDogIcons[itemIndex].mNceData, sceneData->mDogIcons[itemIndex].mPalette, 1, 1);
     }
     group = item->mCategory;
     iconSet = 0;
@@ -397,5 +398,5 @@ struct ObjRecord *DrawShopRow(s32 slot, s32 itemIndex) {
             iconSet = 7;
             break;
     }
-    return func_020ff75c(iconSet, 2, iconCell, item->mIconName, slot + 8);
+    return LoadCellImage(iconSet, 2, iconCell, item->mIconName, slot + 8);
 }

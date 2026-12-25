@@ -52,11 +52,11 @@ BOOL LoadKeepItemIcon(void) {
         if (mainLayout->mUnk_00 != 0) {
             isDone = 0;
         } else {
-            itemStem = func_020ff880(0, itemId);
-            if (func_020ff0c8() != 0) {
-                archiveId = func_020ff8a0(func_020ff59c(0, itemId)->mCategory);
-                func_020ff1b4(archiveId);
-                func_020ff75c(archiveId, 1, 0x1b, itemStem, 2);
+            itemStem = GetItemStem(0, itemId);
+            if (IsConsoleHeapRecorded() != 0) {
+                archiveId = GetItemIconArchiveId(FindItem(0, itemId)->mCategory);
+                LoadConsoleArchive(archiveId);
+                LoadCellImage(archiveId, 1, 0x1b, itemStem, 2);
                 func_02102d24(isDone, 0x1b, 2);
             }
         }

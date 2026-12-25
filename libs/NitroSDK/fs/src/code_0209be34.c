@@ -48,7 +48,7 @@
 #define SHOP_REPEAT_SUBTRACT_TEN 4
 #include "screen_data_unpack.h"
 
-void InitShopDetailSingle(struct ShopDetailScene *scene, Unk02085d14 *nceData, struct Unk020fbde0 *cellLayout) {
+void InitShopDetailSingle(struct ShopDetailScene *scene, Unk02085d14 *nceData, struct CellLayout *cellLayout) {
     s32 entryIndex;
     s32 boxIndex;
     struct Unk0209cfb4Y boxes[5] = {{7, 0, 0}, {8, 1, 1}, {9, 2, 2}, {0xa, 3, 6}, {0xb, 4, 7}};
@@ -81,7 +81,7 @@ void UpdateShopDetailButtons(struct ShopDetailScene *scene) {
     s32 messageId;
 
     params = &scene->mShopParams;
-    func_020ff59c(params->mItemKind, params->mItemId);
+    FindItem(params->mItemKind, params->mItemId);
     if (gConsole->mSubTouchEnabled == 0) {
         return;
     }
@@ -139,7 +139,7 @@ void UpdateShopDetailButtons(struct ShopDetailScene *scene) {
 
 static inline BOOL CanAddShopQuantity(struct ShopDetailScene *scene) {
     struct ShopParams *params = &scene->mShopParams;
-    s32 price = func_0209b034(func_020ff59c(params->mItemKind, params->mItemId), params->mShopKind);
+    s32 price = func_0209b034(FindItem(params->mItemKind, params->mItemId), params->mShopKind);
 
     if (params->mShopKind == 2) {
         return scene->mQuantity < scene->mOwnedCount && (scene->mQuantity + 1) * price + scene->mMoney <= 0x5f5e0ff;
@@ -167,7 +167,7 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
     u16 priceText[14];
 
     params = &scene->mShopParams;
-    item = func_020ff59c(params->mItemKind, params->mItemId);
+    item = FindItem(params->mItemKind, params->mItemId);
     rect = func_021027bc(2, gTouchState.mX, gTouchState.mY);
     pressedOrBlocked = gConsole->mSubTouchEnabled != 0 && (gTouchState.mFlags & 2) != 0;
     isHeld = gConsole->mSubTouchEnabled != 0 && (gTouchState.mFlags & 2) == 0;
@@ -324,7 +324,7 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
     }
     params = &scene->mShopParams;
     singleItem = &scene->mSingleItem;
-    shownItem = func_020ff59c(params->mItemKind, params->mItemId);
+    shownItem = FindItem(params->mItemKind, params->mItemId);
     pressedOrBlocked = scene->mQuantity == 0;
     if (params->mShopKind != 2) {
         pressedOrBlocked |= scene->mMoney < func_0209b034(shownItem, params->mShopKind);
@@ -465,7 +465,7 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
     s32 bgArchive;
     const struct BgFileNames *bgNames;
     NNSG2dBinaryFileHeader *rects;
-    struct Unk020fbde0 *cellLayout;
+    struct CellLayout *cellLayout;
     void *labelLayout;
     void *nceData;
     NNSG2dBinaryFileHeader *palette;
@@ -495,7 +495,7 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
     singleItem = &scene->mSingleItem;
     itemId = params->mItemId;
     dogIndex = &scene->mDogIndex;
-    item = func_020ff59c(itemKind, itemId);
+    item = FindItem(itemKind, itemId);
     value = 0;
     bgArchive = 0;
     bgNames = 0;
@@ -517,12 +517,12 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
             value = 0x28;
             break;
     }
-    func_020ff1b4(value);
-    rects = func_020ff0dc(value, fileNames->mBnblName);
-    cellLayout = func_020ff0dc(value, fileNames->mBnclName);
-    labelLayout = func_020ff0dc(value, fileNames->mBnllName);
-    nceData = func_020ff0dc(value, fileNames->mNceName);
-    palette = func_020ff0dc(value, fileNames->mObjNclrName);
+    LoadConsoleArchive(value);
+    rects = FindConsoleFile(value, fileNames->mBnblName);
+    cellLayout = FindConsoleFile(value, fileNames->mBnclName);
+    labelLayout = FindConsoleFile(value, fileNames->mBnllName);
+    nceData = FindConsoleFile(value, fileNames->mNceName);
+    palette = FindConsoleFile(value, fileNames->mObjNclrName);
     func_0210350c(2, rects);
     func_02103540(2, cellLayout);
     func_021034d8(2, labelLayout);
@@ -588,7 +588,7 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
             break;
     }
     if (bgNames != NULL) {
-        func_020ff1b4(bgArchive);
+        LoadConsoleArchive(bgArchive);
         screenName = bgNames->mNscrName;
         LoadConsoleMainBg(bgArchive, bgNames->mNclrName, bgNames->mNcgrName, screenName, screenName);
     }
@@ -652,7 +652,7 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
     }
     shownParams = &scene->mShopParams;
     singleItemPtr = &scene->mSingleItem;
-    shownItem = func_020ff59c(shownParams->mItemKind, shownParams->mItemId);
+    shownItem = FindItem(shownParams->mItemKind, shownParams->mItemId);
     quantity = scene->mQuantity;
     value = quantity == 0 ? 1 : 0;
     tradeKind = shownParams->mShopKind;

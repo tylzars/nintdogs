@@ -45,36 +45,37 @@
 #include "main/code_02108e70.h"
 #include "main/code_02109614.h"
 
-struct PanelHandlers *data_02144f7c[14] = {
-    &data_02144f5c,    &data_02144fb4,    &data_02145068,      &data_02145014,      &gCountTextFuncs,
-    &data_021450cc,    &data_02146370,    &gDigitalClockFuncs, &data_02146390,      &gDsPointHandlers,
-    &gDsJudgeHandlers, &gAgCountHandlers, &gAgPointHandlers,   &gScriptNextHandlers};
+struct PanelHandlers *gPanels[14] = {&gEmptyPanelHandlers,    &gCountNumberPanelHandlers, &gDcPointPanelHandlers,
+                                     &gCountTxtPanelHandlers, &gCountTextFuncs,           &gDcEndPanelHandlers,
+                                     &data_02146370,          &gDigitalClockFuncs,        &data_02146390,
+                                     &gDsPointHandlers,       &gDsJudgeHandlers,          &gAgCountHandlers,
+                                     &gAgPointHandlers,       &gScriptNextHandlers};
 
-struct PanelState *data_0215a008;
+struct PanelState *gPanel;
 
-void func_020fb108(struct PanelState *a0) {
-    volatile u16 b0;
+void InitPanel(struct PanelState *panel) {
+    volatile u16 zero;
 
-    data_0215a008 = a0;
-    a0->mPanelId = 0;
-    a0->mNextPanelId = 0;
-    a0->mHandlers = data_02144f7c[a0->mPanelId];
-    a0->mState = 0;
-    b0 = 0;
-    MIi_CpuClear16(b0, &a0->mWork, 0x188);
+    gPanel = panel;
+    panel->mPanelId = 0;
+    panel->mNextPanelId = 0;
+    panel->mHandlers = gPanels[panel->mPanelId];
+    panel->mState = PANEL_STATE_CLOSED;
+    zero = 0;
+    MIi_CpuClear16(zero, &panel->mWork, 0x188);
 }
 
 static inline void StartPanel(s32 panelId) {
     struct PanelState *panel;
     volatile u16 zero;
 
-    panel = data_0215a008;
+    panel = gPanel;
     zero = 0;
     MIi_CpuClear16(zero, &panel->mWork, 0x144);
     panel->mPanelId = panelId;
     panel->mNextPanelId = 0;
-    panel->mState = 1;
-    panel->mHandlers = data_02144f7c[panelId];
+    panel->mState = PANEL_STATE_SETUP_OPEN;
+    panel->mHandlers = gPanels[panelId];
     panel->mHandlers->mInit(&panel->mWork);
 }
 
@@ -85,104 +86,106 @@ static inline void RequestPanelClose(struct PanelState *panel) {
         return;
     }
     state = panel->mState;
-    if (state == 0) {
+    if (state == PANEL_STATE_CLOSED) {
         return;
     }
-    if (state == 5) {
+    if (state == PANEL_STATE_SETUP_CLOSE) {
         return;
     }
-    if (state != 6) {
-        panel->mState = 5;
+    if (state != PANEL_STATE_CLOSE) {
+        panel->mState = PANEL_STATE_SETUP_CLOSE;
     }
 }
 
-void func_020fb044(s32 a0) {
-    struct PanelState *v1;
+// Takes the panel now, or closes the current one and takes it afterwards
+void RequestPanel(s32 panelId) {
+    struct PanelState *panel;
 
-    v1 = data_0215a008;
-    if (v1->mPanelId == a0) {
+    panel = gPanel;
+    if (panel->mPanelId == panelId) {
         return;
     }
-    if (v1->mPanelId != 0) {
-        RequestPanelClose(v1);
-        v1->mNextPanelId = a0;
+    if (panel->mPanelId != 0) {
+        RequestPanelClose(panel);
+        panel->mNextPanelId = panelId;
         return;
     }
-    StartPanel(a0);
+    StartPanel(panelId);
 }
 
-void func_020fb008(void) {
-    struct PanelState *v1;
-    s32 v2;
+void ClosePanel(void) {
+    struct PanelState *panel;
+    s32 state;
 
-    v1 = data_0215a008;
-    if (v1->mPanelId == 0) {
+    panel = gPanel;
+    if (panel->mPanelId == 0) {
         return;
     }
-    v2 = v1->mState;
-    if (v2 == 0) {
+    state = panel->mState;
+    if (state == PANEL_STATE_CLOSED) {
         return;
     }
-    if (v2 == 5) {
+    if (state == PANEL_STATE_SETUP_CLOSE) {
         return;
     }
-    if (v2 != 6) {
-        v1->mState = 5;
+    if (state != PANEL_STATE_CLOSE) {
+        panel->mState = PANEL_STATE_SETUP_CLOSE;
     }
 }
 
-void func_020fadd4(void) {
-    struct PanelState *v1;
-    struct PanelHandlers *v2;
-    s32 v4;
-    s32 v14;
+// Runs the current panel one step; a closed panel gives way to the requested one
+void UpdatePanel(void) {
+    struct PanelState *panel;
+    struct PanelHandlers *handlers;
+    s32 state;
+    s32 nextPanelId;
 
-    v1 = data_0215a008;
-    if (v1->mPanelId == 0) {
+    panel = gPanel;
+    if (panel->mPanelId == 0) {
         return;
     }
-    v2 = v1->mHandlers;
-    v2->mAdvance(&v1->mWork);
-    v4 = v1->mState;
-    switch (v4) {
-        case 1:
-            v2->mSetupOpen(&v1->mWork);
-            v1->mOpenDone = 0;
-            v1->mState = 2;
-            v2->mAdvanceOpen(&v1->mWork);
+    handlers = panel->mHandlers;
+    handlers->mAdvance(&panel->mWork);
+    state = panel->mState;
+    switch (state) {
+        case PANEL_STATE_SETUP_OPEN:
+            handlers->mSetupOpen(&panel->mWork);
+            panel->mOpenDone = FALSE;
+            panel->mState = PANEL_STATE_OPEN;
+            handlers->mAdvanceOpen(&panel->mWork);
             return;
-        case 2:
-            v2->mAdvanceOpen(&v1->mWork);
-            if (v1->mOpenDone != 0) {
-                v1->mOpenDone = 0;
-                v1->mState = 3;
+        case PANEL_STATE_OPEN:
+            handlers->mAdvanceOpen(&panel->mWork);
+            if (panel->mOpenDone != FALSE) {
+                panel->mOpenDone = FALSE;
+                panel->mState = PANEL_STATE_SETUP_MAIN;
             }
             return;
-        case 3:
-            v2->mSetupMain(&v1->mWork);
-            v1->mState = 4;
-            v2->mAdvanceMain(&v1->mWork);
+        case PANEL_STATE_SETUP_MAIN:
+            handlers->mSetupMain(&panel->mWork);
+            panel->mState = PANEL_STATE_MAIN;
+            handlers->mAdvanceMain(&panel->mWork);
             return;
-        case 4:
-            v2->mAdvanceMain(&v1->mWork);
+        case PANEL_STATE_MAIN:
+            handlers->mAdvanceMain(&panel->mWork);
             return;
-        case 5:
-            v2->mSetupClose(&v1->mWork);
-            v1->mCloseDone = 0;
-            v1->mState = 6;
-            v2->mAdvanceClose(&v1->mWork);
+        case PANEL_STATE_SETUP_CLOSE:
+            handlers->mSetupClose(&panel->mWork);
+            panel->mCloseDone = FALSE;
+            panel->mState = PANEL_STATE_CLOSE;
+            handlers->mAdvanceClose(&panel->mWork);
             return;
-        case 6:
-            v2->mAdvanceClose(&v1->mWork);
-            if (v1->mCloseDone != 0) {
-                v1->mCloseDone = 0;
-                v1->mState = 0;
+        case PANEL_STATE_CLOSE:
+            handlers->mAdvanceClose(&panel->mWork);
+            if (panel->mCloseDone != FALSE) {
+                panel->mCloseDone = FALSE;
+                panel->mState = PANEL_STATE_CLOSED;
             }
             return;
-        case 0:
-            v14 = v1->mNextPanelId;
-            if (v14 != 0) {
-                StartPanel(v14);
+        case PANEL_STATE_CLOSED:
+            nextPanelId = panel->mNextPanelId;
+            if (nextPanelId != 0) {
+                StartPanel(nextPanelId);
             } else {
                 StartPanel(0);
             }

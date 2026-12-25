@@ -90,7 +90,7 @@ void InitHomeScene(struct HomeScene *homeScene) {
     s32 *hasDog;
     s32 v13;
     Unk02085d14 *v11;
-    struct Unk020fbde0 *v12;
+    struct CellLayout *v12;
     struct Unk02085ce8 *v14;
     s32 v18;
     void *v23;
@@ -104,15 +104,15 @@ void InitHomeScene(struct HomeScene *homeScene) {
     s32 v33;
 
     unlock = &homeScene->mStatus;
-    func_020ff1b4(0x1b);
+    LoadConsoleArchive(0x1b);
     if (gConsole->mMode == 3) {
-        func_020ff1b4(0x1a);
+        LoadConsoleArchive(0x1a);
     }
-    rects = func_020ff0dc(0x1b, "/home.bnbl");
-    layout = func_020ff0dc(0x1b, "/home.bncl");
-    objBank = func_020ff0dc(0x1b, "/fs_home_obj.nce.bncd");
-    palette = func_020ff0dc(0x1b, "/fs_home_obj.NCLR");
-    labels = func_020ff0dc(0x1b, "/home.bnll");
+    rects = FindConsoleFile(0x1b, "/home.bnbl");
+    layout = FindConsoleFile(0x1b, "/home.bncl");
+    objBank = FindConsoleFile(0x1b, "/fs_home_obj.nce.bncd");
+    palette = FindConsoleFile(0x1b, "/fs_home_obj.NCLR");
+    labels = FindConsoleFile(0x1b, "/home.bnll");
     func_0210350c(2, rects);
     func_02103540(2, layout);
     func_0210334c(2, objBank);

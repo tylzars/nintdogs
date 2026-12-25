@@ -101,11 +101,11 @@ void InitDsPoint(struct DsPointScreen *screen) {
     screen->mNextBg = 0;
     screen->mBgTimer = 0;
     screen->mText.mUnk_00 = 0;
-    rects = func_020ff0dc(0, "/ds_point.bnbl");
-    layout = func_020ff0dc(0, "/ds_point.bncl");
-    labels = func_020ff0dc(0, "/ds_point.bnll");
-    objBank = func_020ff0dc(0, "/ds_point_obj.nce.bncd");
-    palette = func_020ff0dc(0, "/ds_point_obj.NCLR");
+    rects = FindConsoleFile(0, "/ds_point.bnbl");
+    layout = FindConsoleFile(0, "/ds_point.bncl");
+    labels = FindConsoleFile(0, "/ds_point.bnll");
+    objBank = FindConsoleFile(0, "/ds_point_obj.nce.bncd");
+    palette = FindConsoleFile(0, "/ds_point_obj.NCLR");
     func_0210350c(0, rects);
     func_02103540(0, layout);
     func_021034d8(0, labels);
@@ -174,7 +174,7 @@ void NopAdvanceDsPointMain(void) {}
 void NopSetupDsPointOpen(void) {}
 
 void AdvanceDsPointOpen(void) {
-    data_0215a008->mOpenDone = 1;
+    gPanel->mOpenDone = 1;
 }
 
 void SetupDsPointClose(struct DsPointScreen *screen) {
@@ -189,5 +189,5 @@ void AdvanceDsPointClose(struct DsPointScreen *screen) {
         return;
     }
     SetConsolePlanesVisible(0, 4, 0);
-    data_0215a008->mCloseDone = 1;
+    gPanel->mCloseDone = 1;
 }

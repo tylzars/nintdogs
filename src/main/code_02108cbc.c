@@ -54,10 +54,10 @@ void InitAgCount(struct AgCountScreen *screen) {
 
     screen->mStateFrames = 0;
     screen->mUnk_00 = 0;
-    rects = func_020ff0dc(0, "/ag_count.bnbl");
-    layout = func_020ff0dc(0, "/ag_count.bncl");
-    objBank = func_020ff0dc(0, "/ag_count_obj.nce.bncd");
-    palette = func_020ff0dc(0, "/ag_count_obj.NCLR");
+    rects = FindConsoleFile(0, "/ag_count.bnbl");
+    layout = FindConsoleFile(0, "/ag_count.bncl");
+    objBank = FindConsoleFile(0, "/ag_count_obj.nce.bncd");
+    palette = FindConsoleFile(0, "/ag_count_obj.NCLR");
     func_0210350c(0, rects);
     func_02103540(0, layout);
     func_0210334c(0, objBank);
@@ -82,17 +82,17 @@ void AdvanceAgCountMain(struct AgCountScreen *screen) {
         return;
     }
     func_02102c14(0, 3, 0);
-    func_020fb008();
+    ClosePanel();
 }
 
 void NopSetupAgCountOpen(void) {}
 
 void AdvanceAgCountOpen(void) {
-    data_0215a008->mOpenDone = 1;
+    gPanel->mOpenDone = 1;
 }
 
 void NopSetupAgCountClose(void) {}
 
 void AdvanceAgCountClose(void) {
-    data_0215a008->mCloseDone = 1;
+    gPanel->mCloseDone = 1;
 }

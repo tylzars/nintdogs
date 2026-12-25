@@ -48,51 +48,51 @@
 #include "screen_data_unpack.h"
 #include "sound_archive_open_and_lookup.h"
 
-u16 *func_020fc670(void) {
-    return data_02145394;
+u16 *GetKeyboardText(void) {
+    return gKeyboardText;
 }
 
-void func_020fc584(struct Unk020fd7f4 *a0) {
-    s32 v1;
-    void *v2;
-    void *v3;
+void KeyboardSceneBeforeTransfer(struct KeyboardScene *keyboard) {
+    s32 frames;
+    void *confirmText;
+    void *cancelText;
 
-    v1 = a0->mUnk_04;
-    if (v1 < 2) {
-        a0->mUnk_04 = v1 + 1;
+    frames = keyboard->mDrawFrames;
+    if (frames < 2) {
+        keyboard->mDrawFrames = frames + 1;
         return;
     }
-    if (a0->mUnk_86c == 0) {
+    if (keyboard->mAreLabelsPending == FALSE) {
         return;
     }
-    a0->mUnk_86c = 0;
-    v2 = CopyConsoleMessage(2, 0, 0xc9, 0);
-    FillObjTextBox(a0->mUnk_18, 0);
-    if (v2) {
-        PrintTextBox(0, func_02103290(2), a0->mUnk_20, 0, v2);
+    keyboard->mAreLabelsPending = FALSE;
+    confirmText = CopyConsoleMessage(2, 0, 0xc9, 0);
+    FillObjTextBox(keyboard->mConfirmTextBox, 0);
+    if (confirmText) {
+        PrintTextBox(0, func_02103290(2), keyboard->mConfirmCell, 0, confirmText);
     }
-    v3 = CopyConsoleMessage(2, 0, 0xc9, 1);
-    FillObjTextBox(a0->mUnk_1c, 0);
-    if (v3) {
-        PrintTextBox(0, func_02103290(2), a0->mUnk_22, 1, v3);
+    cancelText = CopyConsoleMessage(2, 0, 0xc9, 1);
+    FillObjTextBox(keyboard->mCancelTextBox, 0);
+    if (cancelText) {
+        PrintTextBox(0, func_02103290(2), keyboard->mCancelCell, 1, cancelText);
     }
     QueueObjTextBoxUploads(0);
 }
 
-void func_020fc580(void) {}
+void NopKeyboardSceneAfterTransfer(void) {}
 
-void func_020fc574(struct Unk020fd7f4 *a0) {
-    a0->mUnk_04 = 0;
+void SetupKeyboardSceneEnter(struct KeyboardScene *keyboard) {
+    keyboard->mDrawFrames = 0;
 }
 
-void func_020fc568(void) {
+void UpdateKeyboardSceneEnter(void) {
     FinishConsoleSceneEnter();
 }
 
-void func_020fc55c(struct Unk020fd7f4 *a0) {
-    a0->mUnk_04 = 0;
+void SetupKeyboardSceneLeave(struct KeyboardScene *keyboard) {
+    keyboard->mDrawFrames = 0;
 }
 
-void func_020fc540(void) {
+void UpdateKeyboardSceneLeave(void) {
     gConsole->mLeaveDone = 1;
 }

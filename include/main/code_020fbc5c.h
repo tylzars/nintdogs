@@ -4,26 +4,28 @@
 #include "code_02085d14.h"
 #include "code_02085e80.h"
 #include "code_0209b160.h"
+#define CLOCK_HAND_NONE 0xffff
 
 struct Unk02006cb4;
-struct Unk020fbde0;
+struct CellLayout;
 struct CellState;
 struct Unk020fbcb0;
 struct Unk020fbca0;
-extern struct PanelHandlers data_021450cc;
+extern struct PanelHandlers gDcEndPanelHandlers;
 
-void func_020fc27c(s32 a0, s32 a1, s32 a2, s32 a3);
-s32 func_020fc0ec(Unk02085d14 *a0, struct Unk02006cb4 *a1, LayoutAxis a2, LayoutAxis a3, s32 a4, s32 a5, s32 a6,
-                  s32 a7);
-s32 func_020fbf44(void *a0, struct Unk020fbde0 *a1, void *a2, void *a3, s32 a4);
-s32 func_020fbe04(Unk02085d14 *a0, struct Unk020fbde0 *a1, void *a2, void *a3, s32 a4, s32 a5);
-void func_020fbde0(struct Unk020fbde0 *a0, struct CellState *a1, s32 a2);
-void func_020fbcb0(s32 a0, struct Unk020fbcb0 *a1);
-void func_020fbca0(struct Unk020fbca0 *a0);
-void func_020fbc9c(void);
-void func_020fbc98(void);
-void func_020fbc94(void);
-void func_020fbc90(void);
-void func_020fbc78(void);
-void func_020fbc74(void);
-void func_020fbc5c(void);
+void DrawClockHands(s32 screen, s32 hourCell, s32 minuteCell, s32 secondCell);
+s32 DrawCellImage(Unk02085d14 *nceData, struct Unk02006cb4 *oamBuffer, LayoutAxis baseX, LayoutAxis baseY, s32 image,
+                  s32 charOffset, s32 priority, s32 unused);
+s32 DrawCellLayout(void *nceData, struct CellLayout *layout, void *oamBuffer, void *cellStates, s32 charOffset);
+s32 DrawLayoutCell(Unk02085d14 *nceData, struct CellLayout *layout, void *oamBuffer, void *cellStates, s32 charOffset,
+                   s32 cellIndex);
+void SetCellLayoutVisible(struct CellLayout *layout, struct CellState *cellStates, s32 visible);
+void LoadDcEndPlaceBg(s32 place, struct Unk020fbcb0 *dcEnd);
+void InitDcEndPanel(struct Unk020fbca0 *dcEnd);
+void NopAdvanceDcEndPanel(void);
+void NopSetupDcEndPanelMain(void);
+void NopAdvanceDcEndPanelMain(void);
+void NopSetupDcEndPanelOpen(void);
+void AdvanceDcEndPanelOpen(void);
+void NopSetupDcEndPanelClose(void);
+void AdvanceDcEndPanelClose(void);

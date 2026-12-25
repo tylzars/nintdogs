@@ -89,15 +89,15 @@ void InitOwnerIconScene(struct OwnerIconScene *scene) {
     scene->mBlendLevel = 0;
     func_020cf170(&scene->mProfile);
     scene->mSavedChoice = -2;
-    func_020ff1b4(0x14);
+    LoadConsoleArchive(0x14);
     for (index = 1; index <= 8; index++) {
-        func_020c6c18(func_020ff0ac(), (s16) index, &scene->mIconImages[index - 1]);
+        func_020c6c18(GetConsoleArchiveHeap(), (s16) index, &scene->mIconImages[index - 1]);
     }
-    buttonRects = func_020ff0dc(0x14, "/ownerIcon.bnbl");
-    buttonLayout = func_020ff0dc(0x14, "/ownerIcon.bncl");
-    buttonImages = func_020ff0dc(0x14, "/fs_ownerIcon_obj.nce.bncd");
-    labelLayout = func_020ff0dc(0x14, "/ownerIcon.bnll");
-    buttonPalette = func_020ff0dc(0x14, "/fs_ownerIcon_obj.NCLR");
+    buttonRects = FindConsoleFile(0x14, "/ownerIcon.bnbl");
+    buttonLayout = FindConsoleFile(0x14, "/ownerIcon.bncl");
+    buttonImages = FindConsoleFile(0x14, "/fs_ownerIcon_obj.nce.bncd");
+    labelLayout = FindConsoleFile(0x14, "/ownerIcon.bnll");
+    buttonPalette = FindConsoleFile(0x14, "/fs_ownerIcon_obj.NCLR");
     func_0210350c(2, buttonRects);
     func_02103540(2, buttonLayout);
     func_0210334c(2, buttonImages);
@@ -114,8 +114,8 @@ void InitOwnerIconScene(struct OwnerIconScene *scene) {
     LoadConsoleSubBg(0x14, "/fs_ownerIcon_bg.NCLR", "/fs_ownerIcon_bg.NCGR", "/fs_ownerIcon_bg.NSCR",
                      "/fs_option_bg.NSCR");
     for (index = 0; index < 8; index++) {
-        func_020ff5e8(2, gOwnerIconCellIds[index], index + 6, scene->mIconImages[index].mCellLayout,
-                      scene->mIconImages[index].mNceData, scene->mIconImages[index].mPalette, 0, 0);
+        QueueCellImageUpload(2, gOwnerIconCellIds[index], index + 6, scene->mIconImages[index].mCellLayout,
+                             scene->mIconImages[index].mNceData, scene->mIconImages[index].mPalette, 0, 0);
     }
     for (index = 0; index < 8; index++) {
         scene->mMarkerOffsets[index].mX = func_0210306c(2, gOwnerIconSlotCellIds[index]) - func_0210306c(2, 0x14);

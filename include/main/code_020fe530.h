@@ -6,11 +6,16 @@
 #include "code_02002e40.h"
 #include "code_02005e68.h"
 #include "code_020033f8.h"
+// ItemGroupScene.mState
+#define ITEM_GROUP_STATE_INPUT 0
+#define ITEM_GROUP_STATE_PICKED 1
+#define ITEM_GROUP_STATE_BACK 2
+#define ITEM_GROUP_STATE_DONE -1
 
 struct RectTable;
 struct Unk020fe530Y;
-struct Unk020fd7f4;
-struct Unk020fec8c;
+struct KeyboardScene;
+struct ItemGroupScene;
 struct Unk020ff1b4Y;
 struct Console;
 struct SceneHandlers;
@@ -22,33 +27,33 @@ struct Unk020fe530Y {
     /* 24 */ s32 mUnk_24;
 };
 
-struct Unk020fec8c {
-    /* 0000 */ s32 mUnk_00;
+struct ItemGroupScene {
+    /* 0000 */ s32 mWaitFrames;
     /* 0004 */ u8 pad_04[0x4];
-    /* 0008 */ s32 mUnk_08;
-    /* 000c */ s32 mUnk_0c;
+    /* 0008 */ s32 mState;
+    /* 000c */ s32 mEntryIndex;
     /* 0010 */ u8 pad_10[0x1c08];
-    /* 1c18 */ s16 mUnk_1c18;
-    /* 1c1a */ s16 mUnk_1c1a;
+    /* 1c18 */ s16 mTouchX;
+    /* 1c1a */ s16 mTouchY;
 };
 
-extern struct SceneHandlers data_02145598;
-extern struct Console *data_0215a028;
+extern struct SceneHandlers gItemGroupSceneHandlers;
+extern struct Console *gConsoleArchives;
 
-void func_020fe530(struct Unk020fd7f4 *a0);
-void func_020fe9a4(s32 a0);
-void func_020fe9bc(s32 a0);
-s32 func_020fe9d4(void);
-void func_020fe9f4(void);
-void func_020fea64(void);
-void func_020feafc(struct Unk020fec8c *a0);
-void func_020feb34(struct Unk020fec8c *a0);
-void func_020febec(struct Unk020fec8c *a0);
-void func_020fec84(void);
-void func_020fec88(void);
-void func_020fec8c(struct Unk020fec8c *a0);
-void func_020fee58(struct Unk020fec8c *a0);
-void func_020fee7c(void);
-void func_020fee80(struct Unk020fec8c *a0);
-NNSFndHeapHandle func_020ff0ac(void);
-s32 func_020ff0c8(void);
+void PrintKeyboardKeys(struct KeyboardScene *keyboard);
+void SetKeyboardStartLayout(s32 layout);
+void SetKeyboardSizeKind(s32 sizeKind);
+s32 GetKeyboardResult(void);
+void ResetKeyboardInput(void);
+void UpdateItemGroupSceneLeave(void);
+void SetupItemGroupSceneLeave(struct ItemGroupScene *frames);
+void UpdateItemGroupSceneEnter(struct ItemGroupScene *frames);
+void SetupItemGroupSceneEnter(struct ItemGroupScene *work);
+void NopItemGroupSceneAfterTransfer(void);
+void NopItemGroupSceneBeforeTransfer(void);
+void UpdateItemGroupSceneMain(struct ItemGroupScene *work);
+void SetupItemGroupSceneMain(struct ItemGroupScene *work);
+void NopUpdateItemGroupScene(void);
+void InitItemGroupScene(struct ItemGroupScene *param);
+NNSFndHeapHandle GetConsoleArchiveHeap(void);
+s32 IsConsoleHeapRecorded(void);

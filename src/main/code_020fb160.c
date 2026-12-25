@@ -45,148 +45,151 @@
 #include "main/code_02108e70.h"
 #include "main/code_02109614.h"
 
-struct PanelHandlers data_02144fb4 = {func_020fb42c, func_020fb428, func_020fb424, func_020fb220,
-                                      func_020fb21c, func_020fb204, func_020fb200, func_020fb160};
+struct PanelHandlers gCountNumberPanelHandlers = {InitCountNumberPanel,          NopAdvanceCountNumberPanel,
+                                                  NopSetupCountNumberPanelMain,  AdvanceCountNumberPanelMain,
+                                                  NopSetupCountNumberPanelOpen,  AdvanceCountNumberPanelOpen,
+                                                  NopSetupCountNumberPanelClose, AdvanceCountNumberPanelClose};
 
-void func_020fb42c(struct Unk020fb42c *a0) {
-    NNSG2dBinaryFileHeader *v1;
-    void *v2;
-    NNSG2dBinaryFileHeader *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+void InitCountNumberPanel(struct CountNumberPanel *countNumber) {
+    NNSG2dBinaryFileHeader *cellLayout;
+    void *nceData;
+    NNSG2dBinaryFileHeader *paletteData;
+    s32 isThree;
+    s32 isTwo;
+    s32 state;
+    s32 isOne;
+    s32 isZero;
 
-    a0->mUnk_04 = 0;
-    a0->mUnk_00 = 0;
-    v1 = func_020ff0dc(0, "/count_number.bncl");
-    v2 = func_020ff0dc(0, "/count_number.nce.bncd");
-    v3 = func_020ff0dc(0, "/count_number.NCLR");
+    countNumber->mZeroFrames = 0;
+    countNumber->mShownNumber = 0;
+    cellLayout = FindConsoleFile(0, "/count_number.bncl");
+    nceData = FindConsoleFile(0, "/count_number.nce.bncd");
+    paletteData = FindConsoleFile(0, "/count_number.NCLR");
     func_0210350c(0, 0);
-    func_02103540(0, v1);
-    func_0210334c(0, v2);
-    func_021032f0(0, v3);
-    v4 = (a0->mUnk_00 == 1);
-    func_02102c14(0, 2, v4);
-    v5 = (a0->mUnk_00 == 2);
-    func_02102c14(0, 1, v5);
-    v6 = a0->mUnk_00;
-    v7 = (v6 == 3);
-    func_02102c14(0, 0, v7);
-    v8 = (a0->mUnk_00 == 4);
-    func_02102c14(0, 3, v8);
+    func_02103540(0, cellLayout);
+    func_0210334c(0, nceData);
+    func_021032f0(0, paletteData);
+    isThree = (countNumber->mShownNumber == COUNT_NUMBER_THREE);
+    func_02102c14(0, 2, isThree);
+    isTwo = (countNumber->mShownNumber == COUNT_NUMBER_TWO);
+    func_02102c14(0, 1, isTwo);
+    state = countNumber->mShownNumber;
+    isOne = (state == COUNT_NUMBER_ONE);
+    func_02102c14(0, 0, isOne);
+    isZero = (countNumber->mShownNumber == COUNT_NUMBER_ZERO);
+    func_02102c14(0, 3, isZero);
     func_02102c14(0, 4, 0);
 }
 
-void func_020fb428(void) {}
+void NopAdvanceCountNumberPanel(void) {}
 
-void func_020fb424(void) {}
+void NopSetupCountNumberPanelMain(void) {}
 
-void func_020fb220(struct Unk020fb42c *a0) {
-    s32 v1;
-    s32 v2;
-    u16 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
+// Shows 3, 2, 1, 0 as the time runs out, then opens the panel that follows or closes
+void AdvanceCountNumberPanelMain(struct CountNumberPanel *countNumber) {
+    s32 lastState;
+    s32 roundedFrames;
+    u16 secondsLeft;
+    s32 zeroFrames;
+    s32 isThree;
+    s32 isTwo;
+    s32 state;
+    s32 isOne;
+    s32 isZero;
+    s32 consoleMode;
 
-    v1 = a0->mUnk_00;
-    v2 = data_02159e74->mUnk_04->mUnk_08 + 0x3b;
-    v3 = v2 / 0x3c;
-    switch (v3) {
+    lastState = countNumber->mShownNumber;
+    roundedFrames = data_02159e74->mUnk_04->mUnk_08 + 0x3b;
+    secondsLeft = roundedFrames / 0x3c;
+    switch (secondsLeft) {
         case 3:
-            a0->mUnk_00 = 1;
-            if (a0->mUnk_00 != v1) {
+            countNumber->mShownNumber = COUNT_NUMBER_THREE;
+            if (countNumber->mShownNumber != lastState) {
                 func_020f4ec0(3);
             }
             break;
         case 2:
-            a0->mUnk_00 = 2;
-            if (a0->mUnk_00 != v1) {
+            countNumber->mShownNumber = COUNT_NUMBER_TWO;
+            if (countNumber->mShownNumber != lastState) {
                 func_020f4ec0(2);
             }
             break;
         case 1:
-            a0->mUnk_00 = 3;
-            if (a0->mUnk_00 != v1) {
+            countNumber->mShownNumber = COUNT_NUMBER_ONE;
+            if (countNumber->mShownNumber != lastState) {
                 func_020f4ec0(1);
             }
             break;
         case 0:
-            v4 = a0->mUnk_04;
-            if (v4 >= 0x1e || gConsole->mMode == 7) {
-                a0->mUnk_00 = 5;
+            zeroFrames = countNumber->mZeroFrames;
+            if (zeroFrames >= 0x1e || gConsole->mMode == 7) {
+                countNumber->mShownNumber = COUNT_NUMBER_END;
             } else {
-                a0->mUnk_04 = v4 + 1;
-                a0->mUnk_00 = 4;
-                if (a0->mUnk_00 != v1) {
+                countNumber->mZeroFrames = zeroFrames + 1;
+                countNumber->mShownNumber = COUNT_NUMBER_ZERO;
+                if (countNumber->mShownNumber != lastState) {
                     func_020f4eb0();
                 }
             }
             break;
     }
-    v5 = (a0->mUnk_00 == 1);
-    func_02102c14(0, 2, v5);
-    v6 = (a0->mUnk_00 == 2);
-    func_02102c14(0, 1, v6);
-    v7 = a0->mUnk_00;
-    v8 = (v7 == 3);
-    func_02102c14(0, 0, v8);
-    v9 = (a0->mUnk_00 == 4);
-    func_02102c14(0, 3, v9);
+    isThree = (countNumber->mShownNumber == COUNT_NUMBER_THREE);
+    func_02102c14(0, 2, isThree);
+    isTwo = (countNumber->mShownNumber == COUNT_NUMBER_TWO);
+    func_02102c14(0, 1, isTwo);
+    state = countNumber->mShownNumber;
+    isOne = (state == COUNT_NUMBER_ONE);
+    func_02102c14(0, 0, isOne);
+    isZero = (countNumber->mShownNumber == COUNT_NUMBER_ZERO);
+    func_02102c14(0, 3, isZero);
     func_02102c14(0, 4, 0);
-    if (a0->mUnk_00 != 5) {
+    if (countNumber->mShownNumber != COUNT_NUMBER_END) {
         return;
     }
-    v10 = gConsole->mMode;
-    switch (v10) {
+    consoleMode = gConsole->mMode;
+    switch (consoleMode) {
         case 5:
-            func_020fb044(2);
+            RequestPanel(2);
             return;
         case 6:
-            func_020fb044(9);
+            RequestPanel(9);
             return;
         case 7:
-            func_020fb044(0xb);
+            RequestPanel(0xb);
             return;
         default:
-            func_020fb008();
+            ClosePanel();
             return;
     }
 }
 
-void func_020fb21c(void) {}
+void NopSetupCountNumberPanelOpen(void) {}
 
-void func_020fb204(void) {
-    data_0215a008->mOpenDone = 1;
+void AdvanceCountNumberPanelOpen(void) {
+    gPanel->mOpenDone = TRUE;
 }
 
-void func_020fb200(void) {}
+void NopSetupCountNumberPanelClose(void) {}
 
-void func_020fb160(struct Unk020fb42c *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+void AdvanceCountNumberPanelClose(struct CountNumberPanel *countState) {
+    s32 isThree;
+    s32 isTwo;
+    s32 state;
+    s32 isOne;
+    s32 isZero;
 
-    v1 = 1;
-    data_0215a008->mCloseDone = v1;
-    if (a0->mUnk_00 != 1) {
-        v1 = 0;
+    isThree = 1;
+    gPanel->mCloseDone = isThree;
+    if (countState->mShownNumber != COUNT_NUMBER_THREE) {
+        isThree = 0;
     }
-    func_02102c14(0, 2, v1);
-    v2 = (a0->mUnk_00 == 2);
-    func_02102c14(0, 1, v2);
-    v3 = a0->mUnk_00;
-    v4 = (v3 == 3);
-    func_02102c14(0, 0, v4);
-    v5 = (a0->mUnk_00 == 4);
-    func_02102c14(0, 3, v5);
+    func_02102c14(0, 2, isThree);
+    isTwo = (countState->mShownNumber == COUNT_NUMBER_TWO);
+    func_02102c14(0, 1, isTwo);
+    state = countState->mShownNumber;
+    isOne = (state == COUNT_NUMBER_ONE);
+    func_02102c14(0, 0, isOne);
+    isZero = (countState->mShownNumber == COUNT_NUMBER_ZERO);
+    func_02102c14(0, 3, isZero);
     func_02102c14(0, 4, 0);
 }

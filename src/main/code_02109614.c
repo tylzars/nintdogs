@@ -43,7 +43,7 @@ struct PanelHandlers gScriptNextHandlers = {InitScriptNext,        NopAdvanceScr
                                             SetupScriptNextClose,  AdvanceScriptNextClose};
 
 void ClearScriptNextPressed(void) {
-    data_0215a008->mUnk_54 = 0;
+    gPanel->mUnk_54 = 0;
 }
 
 void InitScriptNext(struct ScriptNextScreen *screen) {
@@ -56,10 +56,10 @@ void InitScriptNext(struct ScriptNextScreen *screen) {
     screen->mUnk_00 = 0;
     screen->mNextPressed = 0;
     screen->mNextRequested = 0;
-    rects = func_020ff0dc(9, "/script_next.bnbl");
-    layout = func_020ff0dc(9, "/script_next.bncl");
-    objBank = func_020ff0dc(9, "/script.nce.bncd");
-    palette = func_020ff0dc(9, "/script.NCLR");
+    rects = FindConsoleFile(9, "/script_next.bnbl");
+    layout = FindConsoleFile(9, "/script_next.bncl");
+    objBank = FindConsoleFile(9, "/script.nce.bncd");
+    palette = FindConsoleFile(9, "/script.NCLR");
     func_0210350c(0, rects);
     func_02103540(0, layout);
     func_0210334c(0, objBank);
@@ -127,7 +127,7 @@ void AdvanceScriptNextMain(struct ScriptNextScreen *screen) {
 void NopSetupScriptNextOpen(void) {}
 
 void AdvanceScriptNextOpen(void) {
-    data_0215a008->mOpenDone = 1;
+    gPanel->mOpenDone = 1;
 }
 
 void SetupScriptNextClose(void) {
@@ -138,5 +138,5 @@ void SetupScriptNextClose(void) {
 }
 
 void AdvanceScriptNextClose(void) {
-    data_0215a008->mCloseDone = 1;
+    gPanel->mCloseDone = 1;
 }
