@@ -7,6 +7,9 @@
 #include "ov003/code_02189794.h"
 #include "main/code_020dc7dc.h"
 #include "code_020748c0.h"
+#include "ov003/code_02172200.h"
+#include "ov003/code_0218c834.h"
+#include "code_02006fd8.h"
 
 void UpdateDogPawHeldSit(struct DogObject *dog, s32 side) {
     s32 animOffset;
@@ -57,7 +60,7 @@ void UpdateDogPawHeldSit(struct DogObject *dog, s32 side) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState(dog, 0xef);
+    SetDogState(dog, DOG_STATE_UNTOUCHED_SIT);
 }
 
 void UpdateDogSideHoldByCameraX(struct DogObject *dog, s32 pose, s32 side) {
@@ -333,7 +336,7 @@ void UpdateDogSettleBowStand(struct DogObject *dog) {
     if (!isAnimEnd) {
         return;
     }
-    SetDogState(dog, 0xec);
+    SetDogState(dog, DOG_STATE_UNTOUCHED_STAND);
 }
 
 void UpdateDogSettleBowStandA(struct DogObject *dog) {
@@ -353,7 +356,7 @@ void UpdateDogSettleBowStandA(struct DogObject *dog) {
     if (!isAnimEnd) {
         return;
     }
-    SetDogState(dog, 0xed);
+    SetDogState(dog, DOG_STATE_UNTOUCHED_STAND_A);
 }
 
 void UpdateDogSettleBowStandB(struct DogObject *dog) {
@@ -373,7 +376,7 @@ void UpdateDogSettleBowStandB(struct DogObject *dog) {
     if (!isAnimEnd) {
         return;
     }
-    SetDogState(dog, 0xee);
+    SetDogState(dog, DOG_STATE_UNTOUCHED_STAND_B);
 }
 
 void UpdateDogSettleBowSit(struct DogObject *dog) {
@@ -393,7 +396,7 @@ void UpdateDogSettleBowSit(struct DogObject *dog) {
     if (!isAnimEnd) {
         return;
     }
-    SetDogState(dog, 0xef);
+    SetDogState(dog, DOG_STATE_UNTOUCHED_SIT);
 }
 
 void UpdateDogSettleBowDown(struct DogObject *dog) {
@@ -413,7 +416,7 @@ void UpdateDogSettleBowDown(struct DogObject *dog) {
     if (!isAnimEnd) {
         return;
     }
-    SetDogState(dog, 0xf0);
+    SetDogState(dog, DOG_STATE_UNTOUCHED_DOWN);
 }
 
 void UpdateDogSettleBowLieLeft(struct DogObject *dog) {
@@ -433,5 +436,5 @@ void UpdateDogSettleBowLieLeft(struct DogObject *dog) {
     if (!isAnimEnd) {
         return;
     }
-    SetDogState(dog, 0xf1);
+    SetDogState(dog, DOG_STATE_UNTOUCHED_LIE_LEFT);
 }

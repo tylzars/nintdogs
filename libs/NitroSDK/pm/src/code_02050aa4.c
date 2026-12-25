@@ -1,6 +1,7 @@
 #include "code_02050aa4.h"
 #include "main/code_020208f4.h"
 #include "code_02050fb8.h"
+#include "ov003/code_02172200.h"
 
 static inline s16 IsEvent16OtherOnMinusSide(struct DogObject *dog, struct DogObject *otherDog) {
     Vec3 otherPos;
@@ -20,42 +21,42 @@ BOOL PickDogEvent16LowState(struct DogObject *dog, struct DogObject *otherDog) {
         case 2:
         case 3:
             if (!IsEvent16OtherOnMinusSide(dog, otherDog)) {
-                SetDogState(dog, 0x2b0);
+                SetDogState(dog, DOG_STATE_BESIDE_REPLY_RES_RIGHT_C);
             } else {
-                SetDogState(dog, 0x2af);
+                SetDogState(dog, DOG_STATE_BESIDE_REPLY_RES_LEFT_C);
             }
             return TRUE;
         case 4:
         case 5:
         case 6:
-            SetDogState(dog, 0x2b9);
+            SetDogState(dog, DOG_STATE_BESIDE_REPLY_AL_DOWN_START);
             return TRUE;
         case 7:
         case 9:
         case 0xb:
         case 0xd:
-            SetDogState(dog, 0x2c3);
+            SetDogState(dog, DOG_STATE_BESIDE_REPLY_AL_LIE_LEFT_A);
             return TRUE;
         case 8:
         case 0xa:
         case 0xc:
         case 0xe:
-            SetDogState(dog, 0x2c8);
+            SetDogState(dog, DOG_STATE_BESIDE_REPLY_AL_LIE_RIGHT_A);
             return TRUE;
         case 0:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
                     if (!IsEvent16OtherOnMinusSide(dog, otherDog)) {
-                        SetDogState(dog, 0x2a8);
+                        SetDogState(dog, DOG_STATE_BESIDE_REPLY_REFUSE_RIGHT);
                     } else {
-                        SetDogState(dog, 0x2a7);
+                        SetDogState(dog, DOG_STATE_BESIDE_REPLY_REFUSE_LEFT);
                     }
                     return TRUE;
                 case 1:
                     if (!IsEvent16OtherOnMinusSide(dog, otherDog)) {
-                        SetDogState(dog, 0x2a6);
+                        SetDogState(dog, DOG_STATE_BESIDE_REPLY_RES_RIGHT_B);
                     } else {
-                        SetDogState(dog, 0x2a5);
+                        SetDogState(dog, DOG_STATE_BESIDE_REPLY_RES_LEFT_B);
                     }
                     return TRUE;
             }
@@ -116,13 +117,13 @@ BOOL PickDogBesideAUNextAt250(struct DogObject *dog, struct DogObject *otherDog,
             case 1:
                 switch (fallbackState) {
                     case 0x29a:
-                        SetDogState(dog, 0x29e);
+                        SetDogState(dog, DOG_STATE_BESIDE_AU_END);
                         return TRUE;
                     case 0x29b:
-                        SetDogState(dog, 0x29f);
+                        SetDogState(dog, DOG_STATE_BESIDE_AU_END_MIDWAY);
                         return TRUE;
                     case 0x29c:
-                        SetDogState(dog, 0x2a0);
+                        SetDogState(dog, DOG_STATE_BESIDE_WAIT);
                         return TRUE;
                 }
                 break;

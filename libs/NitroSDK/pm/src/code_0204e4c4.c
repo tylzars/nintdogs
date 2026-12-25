@@ -1,5 +1,6 @@
 #include "code_0204e4c4.h"
 #include "main/code_020208f4.h"
+#include "ov003/code_02172200.h"
 
 BOOL StartRandomDogChase(struct DogObject *dog) {
     s32 level;
@@ -7,16 +8,16 @@ BOOL StartRandomDogChase(struct DogObject *dog) {
     level = PickDogRandomLevel(dog);
     switch (level) {
         case 0:
-            SetDogState(dog, 0x26c);
+            SetDogState(dog, DOG_STATE_CHASE_WALK);
             return TRUE;
         case 1:
-            SetDogState(dog, 0x26d);
+            SetDogState(dog, DOG_STATE_CHASE_TROT);
             return TRUE;
         case 2:
-            SetDogState(dog, 0x26e);
+            SetDogState(dog, DOG_STATE_CHASE_RUN);
             return TRUE;
         case 3:
-            SetDogState(dog, 0x26f);
+            SetDogState(dog, DOG_STATE_CHASE_RUN_FOR_SIZE);
             return TRUE;
         default:
             return FALSE;
@@ -24,22 +25,22 @@ BOOL StartRandomDogChase(struct DogObject *dog) {
 }
 
 BOOL StartDogChaseRun(struct DogObject *dog) {
-    SetDogState(dog, 0x26e);
+    SetDogState(dog, DOG_STATE_CHASE_RUN);
     return TRUE;
 }
 
 BOOL StartDogChaseRunForSize(struct DogObject *dog) {
-    SetDogState(dog, 0x26f);
+    SetDogState(dog, DOG_STATE_CHASE_RUN_FOR_SIZE);
     return TRUE;
 }
 
 BOOL StartDogFleeRun(struct DogObject *dog) {
-    SetDogState(dog, 0x272);
+    SetDogState(dog, DOG_STATE_FLEE_RUN);
     return TRUE;
 }
 
 BOOL StartDogFleeRunForSize(struct DogObject *dog) {
-    SetDogState(dog, 0x273);
+    SetDogState(dog, DOG_STATE_FLEE_RUN_FOR_SIZE);
     return TRUE;
 }
 
@@ -51,7 +52,7 @@ BOOL TryStartDogChase(struct DogObject *dog, struct DogObject *other) {
         return FALSE;
     }
     SetDogTarget(dog, (s16) (s32) other->mDogIndex);
-    SetDogState(dog, 0x26f);
+    SetDogState(dog, DOG_STATE_CHASE_RUN_FOR_SIZE);
     SetDogTarget(other, (s16) (s32) dog->mDogIndex);
     RequestDogEvent(other, 0x18);
     return TRUE;
@@ -61,7 +62,7 @@ static inline BOOL TryStartDogWatchOtherDog_inline(struct DogObject *dog, struct
     FinishDogTarget(dog);
     if (!TryStopDogRun(dog) && other != NULL) {
         dog->mOtherDogIndex = GetDogIndex(other);
-        SetDogState(dog, 0x303);
+        SetDogState(dog, DOG_STATE_WATCH_OTHER_DOG);
         return TRUE;
     }
     return FALSE;
@@ -97,10 +98,10 @@ BOOL TryEndDogChase(struct DogObject *dog, s32 chaseKind) {
                 }
                 switch (PickRandomBelow_inline(2)) {
                     case 0:
-                        SetDogState(dog, 0x2cd);
+                        SetDogState(dog, DOG_STATE_STEP_CALL_START);
                         return TRUE;
                     case 1:
-                        SetDogState(dog, 0x2ce);
+                        SetDogState(dog, DOG_STATE_STEP_HOP_INTO_DOG);
                         return TRUE;
                     default:
                         return FALSE;

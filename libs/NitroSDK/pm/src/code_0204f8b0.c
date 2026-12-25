@@ -2,6 +2,7 @@
 #include "code_02007de4.h"
 #include "main/code_020208f4.h"
 #include "code_020681f8.h"
+#include "ov003/code_02172200.h"
 
 BOOL PickDogEvent17State(struct DogObject *dog) {
     struct DogObject *target;
@@ -17,10 +18,10 @@ BOOL PickDogEvent17State(struct DogObject *dog) {
     roll = PickRandomBelow_inline(2);
     switch (roll) {
         case 0:
-            SetDogState(dog, 0x2cd);
+            SetDogState(dog, DOG_STATE_STEP_CALL_START);
             return TRUE;
         case 1:
-            SetDogState(dog, 0x2ce);
+            SetDogState(dog, DOG_STATE_STEP_HOP_INTO_DOG);
             return TRUE;
         default:
             return FALSE;
@@ -37,29 +38,29 @@ BOOL PickDogEvent18SectorState(struct DogObject *dog, struct DogObject *otherDog
         case 4:
             switch (GetDogAnimSubPose(dog)) {
                 case 0:
-                    SetDogState(dog, 0x2da);
+                    SetDogState(dog, DOG_STATE_STEP_REPLY_REFUSE_RIGHT_A);
                     return TRUE;
                 case 1:
                 case 2:
                 case 3:
-                    SetDogState(dog, 0x2dc);
+                    SetDogState(dog, DOG_STATE_STEP_REPLY_REFUSE_RIGHT_B);
                     return TRUE;
                 case 4:
                 case 5:
                 case 6:
-                    SetDogState(dog, 0x2de);
+                    SetDogState(dog, DOG_STATE_STEP_REPLY_REFUSE_RIGHT_D);
                     return TRUE;
                 case 7:
                 case 9:
                 case 0xb:
                 case 0xd:
-                    SetDogState(dog, 0x2e0);
+                    SetDogState(dog, DOG_STATE_STEP_REPLY_REFUSE_LEFT_RIGHT_E);
                     return TRUE;
                 case 8:
                 case 0xa:
                 case 0xc:
                 case 0xe:
-                    SetDogState(dog, 0x2e2);
+                    SetDogState(dog, DOG_STATE_STEP_REPLY_REFUSE_RIGHT_RIGHT_E);
                     return TRUE;
             }
             break;
@@ -67,34 +68,34 @@ BOOL PickDogEvent18SectorState(struct DogObject *dog, struct DogObject *otherDog
         case 6:
             switch (GetDogAnimSubPose(dog)) {
                 case 0:
-                    SetDogState(dog, 0x2d9);
+                    SetDogState(dog, DOG_STATE_STEP_REPLY_REFUSE_LEFT_A);
                     return TRUE;
                 case 1:
                 case 2:
                 case 3:
-                    SetDogState(dog, 0x2db);
+                    SetDogState(dog, DOG_STATE_STEP_REPLY_REFUSE_LEFT_B);
                     return TRUE;
                 case 4:
                 case 5:
                 case 6:
-                    SetDogState(dog, 0x2dd);
+                    SetDogState(dog, DOG_STATE_STEP_REPLY_REFUSE_LEFT_D);
                     return TRUE;
                 case 7:
                 case 9:
                 case 0xb:
                 case 0xd:
-                    SetDogState(dog, 0x2df);
+                    SetDogState(dog, DOG_STATE_STEP_REPLY_REFUSE_LEFT_LEFT_E);
                     return TRUE;
                 case 8:
                 case 0xa:
                 case 0xc:
                 case 0xe:
-                    SetDogState(dog, 0x2e1);
+                    SetDogState(dog, DOG_STATE_STEP_REPLY_REFUSE_RIGHT_LEFT_E);
                     return TRUE;
             }
             break;
     }
-    SetDogState(dog, 0x2e5);
+    SetDogState(dog, DOG_STATE_STEP_REPLY_BL_DOWN_RIGHT);
     return TRUE;
 }
 
@@ -116,20 +117,20 @@ BOOL PickDogEvent18State(struct DogObject *dog) {
     }
     if (IsDogKindReplaced(dog)) {
         if (!IsEvent18SelfOnMinusSide(dog, target)) {
-            SetDogState(dog, 0x2e5);
+            SetDogState(dog, DOG_STATE_STEP_REPLY_BL_DOWN_RIGHT);
             return TRUE;
         }
-        SetDogState(dog, 0x2e4);
+        SetDogState(dog, DOG_STATE_STEP_REPLY_BL_DOWN_LEFT);
         return TRUE;
     }
     switch (PickDogReaction(dog, target)) {
         case 1:
         case 2:
             if (!IsEvent18SelfOnMinusSide(dog, target)) {
-                SetDogState(dog, 0x2e5);
+                SetDogState(dog, DOG_STATE_STEP_REPLY_BL_DOWN_RIGHT);
                 return TRUE;
             }
-            SetDogState(dog, 0x2e4);
+            SetDogState(dog, DOG_STATE_STEP_REPLY_BL_DOWN_LEFT);
             return TRUE;
         case 0:
             return PickDogEvent18SectorState(dog, target);
@@ -145,28 +146,28 @@ BOOL PickDogStepNext(struct DogObject *dog) {
     roll = PickRandomBelow_inline(0xa);
     switch (roll) {
         case 0:
-            SetDogState(dog, 0x2cf);
+            SetDogState(dog, DOG_STATE_STEP_HOP_FORWARD);
             return TRUE;
         case 1:
-            SetDogState(dog, 0x2d0);
+            SetDogState(dog, DOG_STATE_STEP_HOP_BACK);
             return TRUE;
         case 2:
-            SetDogState(dog, 0x2d1);
+            SetDogState(dog, DOG_STATE_STEP_HOP_LEFT);
             return TRUE;
         case 3:
-            SetDogState(dog, 0x2d2);
+            SetDogState(dog, DOG_STATE_STEP_HOP_RIGHT);
             return TRUE;
         case 4:
-            SetDogState(dog, 0x2d3);
+            SetDogState(dog, DOG_STATE_STEP_HOP);
             return TRUE;
         case 5:
-            SetDogState(dog, 0x2d4);
+            SetDogState(dog, DOG_STATE_STEP_THREATEN);
             return TRUE;
         case 6:
-            SetDogState(dog, 0x2d6);
+            SetDogState(dog, DOG_STATE_STEP_SWING_C);
             return TRUE;
         case 7:
-            SetDogState(dog, 0x2d7);
+            SetDogState(dog, DOG_STATE_STEP_SWING_D);
             return TRUE;
         default:
             target = GetDogTargetDog(dog);
@@ -179,10 +180,10 @@ BOOL PickDogStepNext(struct DogObject *dog) {
             againRoll = PickRandomBelow_inline(2);
             switch (againRoll) {
                 case 0:
-                    SetDogState(dog, 0x2cd);
+                    SetDogState(dog, DOG_STATE_STEP_CALL_START);
                     return TRUE;
                 case 1:
-                    SetDogState(dog, 0x2ce);
+                    SetDogState(dog, DOG_STATE_STEP_HOP_INTO_DOG);
                     return TRUE;
                 default:
                     return FALSE;
@@ -201,6 +202,6 @@ BOOL SetDogEvent19State(struct DogObject *dog) {
     if (target == NULL) {
         return FALSE;
     }
-    SetDogState(dog, 0x2fd);
+    SetDogState(dog, DOG_STATE_PAIR_PLAY_OFFER);
     return TRUE;
 }

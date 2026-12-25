@@ -1,5 +1,7 @@
 #include "ov003/code_0218c400.h"
 #include "main/code_020208f4.h"
+#include "main/code_020dbb00.h"
+#include "ov003/code_02172200.h"
 
 BOOL SetDogStateByConditionKind(struct DogObject *dog) {
     s32 choice;
@@ -7,16 +9,16 @@ BOOL SetDogStateByConditionKind(struct DogObject *dog) {
     choice = GetDogConditionLevel(dog);
     switch (choice) {
         case 0:
-            SetDogState(dog, 0x30a);
+            SetDogState(dog, DOG_STATE_TO_VIEW_SPOT_WALK);
             return TRUE;
         case 1:
-            SetDogState(dog, 0x30c);
+            SetDogState(dog, DOG_STATE_TO_VIEW_SPOT_TROT);
             return TRUE;
         case 2:
-            SetDogState(dog, 0x30d);
+            SetDogState(dog, DOG_STATE_TO_VIEW_SPOT_RUN);
             return TRUE;
         case 3:
-            SetDogState(dog, 0x30e);
+            SetDogState(dog, DOG_STATE_TO_VIEW_SPOT_RUN_FOR_SIZE);
             return TRUE;
         default:
             return FALSE;
@@ -29,16 +31,16 @@ BOOL PickDogWeightedState(struct DogObject *dog) {
     choice = PickDogRandomLevel(dog);
     switch (choice) {
         case 0:
-            SetDogState(dog, 0x30f);
+            SetDogState(dog, DOG_STATE_TO_EDGE_WALK);
             break;
         case 1:
-            SetDogState(dog, 0x311);
+            SetDogState(dog, DOG_STATE_TO_EDGE_TROT);
             break;
         case 2:
-            SetDogState(dog, 0x312);
+            SetDogState(dog, DOG_STATE_TO_EDGE_RUN);
             break;
         case 3:
-            SetDogState(dog, 0x313);
+            SetDogState(dog, DOG_STATE_TO_EDGE_RUN_FOR_SIZE);
             break;
     }
     if (dog->mAction == 1) {
@@ -57,62 +59,62 @@ BOOL SetDogPoseEndState(struct DogObject *dog, s32 pose) {
         case 0:
             mode = gFieldSetup->mMode;
             if (mode == 1 || mode == 4) {
-                SetDogState(dog, 0x3ab);
+                SetDogState(dog, DOG_STATE_SCATTERED_VIEW_SPOT_WALK);
                 return TRUE;
             }
             choice = PickDogRandomLevel(dog);
             switch (choice) {
                 case 0:
-                    SetDogState(dog, 0x3ab);
+                    SetDogState(dog, DOG_STATE_SCATTERED_VIEW_SPOT_WALK);
                     return TRUE;
                 case 1:
-                    SetDogState(dog, 0x3ad);
+                    SetDogState(dog, DOG_STATE_SCATTERED_VIEW_SPOT_TROT);
                     return TRUE;
                 case 2:
-                    SetDogState(dog, 0x3ae);
+                    SetDogState(dog, DOG_STATE_SCATTERED_VIEW_SPOT_RUN_A);
                     return TRUE;
                 case 3:
-                    SetDogState(dog, 0x3af);
+                    SetDogState(dog, DOG_STATE_SCATTERED_VIEW_SPOT_RUN_FOR_SIZE);
                     return TRUE;
                 default:
                     return FALSE;
             }
             break;
         case 1:
-            SetDogState(dog, 0x249);
+            SetDogState(dog, DOG_STATE_STAND_A_TO_VIEW_SPOT);
             return TRUE;
         case 2:
-            SetDogState(dog, 0x24c);
+            SetDogState(dog, DOG_STATE_STAND_B_TO_VIEW_SPOT);
             return TRUE;
         case 3:
-            SetDogState(dog, 0x24d);
+            SetDogState(dog, DOG_STATE_SIT_TO_VIEW_SPOT);
             return TRUE;
         case 4:
-            SetDogState(dog, 0x24e);
+            SetDogState(dog, DOG_STATE_DOWN_TO_VIEW_SPOT);
             return TRUE;
         case 5:
-            SetDogState(dog, 0x24f);
+            SetDogState(dog, DOG_STATE_LIE_LEFT_TO_VIEW_SPOT);
             return TRUE;
         case 6:
-            SetDogState(dog, 0x250);
+            SetDogState(dog, DOG_STATE_LIE_RIGHT_TO_VIEW_SPOT);
             return TRUE;
         case 7:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    SetDogState(dog, 0x251);
+                    SetDogState(dog, DOG_STATE_BELLY_UP_LEFT_TO_VIEW_SPOT_B);
                     return TRUE;
                 case 1:
-                    SetDogState(dog, 0x253);
+                    SetDogState(dog, DOG_STATE_BELLY_UP_LEFT_TO_VIEW_SPOT_C);
                     return TRUE;
             }
             break;
         case 8:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    SetDogState(dog, 0x252);
+                    SetDogState(dog, DOG_STATE_BELLY_UP_RIGHT_TO_VIEW_SPOT_B);
                     return TRUE;
                 case 1:
-                    SetDogState(dog, 0x254);
+                    SetDogState(dog, DOG_STATE_BELLY_UP_RIGHT_TO_VIEW_SPOT_C);
                     return TRUE;
             }
             break;

@@ -95,7 +95,7 @@ BOOL TryFinishFieldEnter(struct FieldControl *control) {
 
 void StartFieldLeave(struct FieldControl *control, s32 screens) {
     control->mLeaveScreens = screens;
-    if (screens & 1) {
+    if (screens & TRUE) {
         StartWipeToFaded();
         if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
             PlayCommonSound(0x28);

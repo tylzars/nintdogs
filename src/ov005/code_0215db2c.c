@@ -4,6 +4,7 @@
 #include "ov005/code_0215e51c.h"
 #include "ov005/code_02164b18.h"
 #include "code_020a54c0.h"
+#include "ov003/code_02172200.h"
 
 void UpdateDogBrushCounters(struct DogObject *dog, Vec3 *point, s32 radiusScale, Vec3 *point2, s32 radiusScale2) {
     struct FieldControl *control;
@@ -226,35 +227,35 @@ void UpdateDogBrushSitToSitLeft(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState(dog, 0x452);
+    SetDogState(dog, DOG_STATE_BRUSH_SIT_LEFT_B);
 }
 
 void UpdateDogBrushSitToSitRight(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState(dog, 0x453);
+    SetDogState(dog, DOG_STATE_BRUSH_SIT_RIGHT_B);
 }
 
 void UpdateDogBrushSitLeftToSit(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState(dog, 0x451);
+    SetDogState(dog, DOG_STATE_BRUSH_SIT_A);
 }
 
 void UpdateDogBrushSitRightToSit(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState(dog, 0x451);
+    SetDogState(dog, DOG_STATE_BRUSH_SIT_A);
 }
 
 void UpdateDogBrushAfterAimAlSitBl(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState(dog, 0x451);
+    SetDogState(dog, DOG_STATE_BRUSH_SIT_A);
 }
 
 void UpdateDogBrushAfterAimSitLeftPaw(struct DogObject *dog) {
@@ -262,21 +263,21 @@ void UpdateDogBrushAfterAimSitLeftPaw(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState(dog, 0x451);
+    SetDogState(dog, DOG_STATE_BRUSH_SIT_A);
 }
 
 void UpdateDogBrushSitRightBll(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState(dog, 0x453);
+    SetDogState(dog, DOG_STATE_BRUSH_SIT_RIGHT_B);
 }
 
 void UpdateDogBrushAfterAimToSitLeftC(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState(dog, 0x45c);
+    SetDogState(dog, DOG_STATE_BRUSH_SIT_LEFT_C);
 }
 
 void UpdateDogBrushSitLeftC(struct DogObject *dog) {
@@ -287,5 +288,5 @@ void UpdateDogBrushSitLeftC(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x14) != 0) {
         return;
     }
-    SetDogState(dog, 0x45d);
+    SetDogState(dog, DOG_STATE_BRUSH_SIT_LEFT_C_TO_SIT_LEFT);
 }

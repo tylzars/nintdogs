@@ -5,6 +5,7 @@
 #include "code_020a54c0.h"
 #include "registers.h"
 #include "main/code_020dc7dc.h"
+#include "ov003/code_02172200.h"
 
 BOOL SetDogStateByTouchSide(struct DogObject *dog) {
     s32 conditionKind;
@@ -60,10 +61,10 @@ BOOL SetDogStateByTouchSide(struct DogObject *dog) {
                     sideZKind2 = dog->mSideAxis.z;
                     if (MUL_FIXED12_ROUNDED(offsetXKind2, sideXKind2) + MUL_FIXED12_ROUNDED(offsetZKind2, sideZKind2) >
                         0) {
-                        SetDogState(dog, 0x37a);
+                        SetDogState(dog, DOG_STATE_UP_WALK_LEFT);
                         return TRUE;
                     }
-                    SetDogState(dog, 0x37b);
+                    SetDogState(dog, DOG_STATE_UP_WALK_RIGHT);
                     return TRUE;
                 case 0:
                 case 1:
@@ -74,10 +75,10 @@ BOOL SetDogStateByTouchSide(struct DogObject *dog) {
                     sideZKind0 = dog->mSideAxis.z;
                     if (MUL_FIXED12_ROUNDED(offsetXKind0, sideXKind0) + MUL_FIXED12_ROUNDED(offsetZKind0, sideZKind0) >
                         0) {
-                        SetDogState(dog, 0x378);
+                        SetDogState(dog, DOG_STATE_UP_C_TOUCH_LEFT);
                         return TRUE;
                     }
-                    SetDogState(dog, 0x379);
+                    SetDogState(dog, DOG_STATE_UP_C_TOUCH_RIGHT);
                     return TRUE;
                 default:
                     return FALSE;
@@ -91,10 +92,10 @@ BOOL SetDogStateByTouchSide(struct DogObject *dog) {
             if (MUL_FIXED12_ROUNDED(offsetXCondition1, sideXCondition1) +
                     MUL_FIXED12_ROUNDED(offsetZCondition1, sideZCondition1) >
                 0) {
-                SetDogState(dog, 0x378);
+                SetDogState(dog, DOG_STATE_UP_C_TOUCH_LEFT);
                 return TRUE;
             }
-            SetDogState(dog, 0x379);
+            SetDogState(dog, DOG_STATE_UP_C_TOUCH_RIGHT);
             return TRUE;
         case 2:
             touchPosCondition2 = gFieldControl->mTouchPos;
@@ -105,10 +106,10 @@ BOOL SetDogStateByTouchSide(struct DogObject *dog) {
             if (MUL_FIXED12_ROUNDED(offsetXCondition2, sideXCondition2) +
                     MUL_FIXED12_ROUNDED(offsetZCondition2, sideZCondition2) >
                 0) {
-                SetDogState(dog, 0x37a);
+                SetDogState(dog, DOG_STATE_UP_WALK_LEFT);
                 return TRUE;
             }
-            SetDogState(dog, 0x37b);
+            SetDogState(dog, DOG_STATE_UP_WALK_RIGHT);
             return TRUE;
         case 3:
             touchPosCondition3 = gFieldControl->mTouchPos;
@@ -119,10 +120,10 @@ BOOL SetDogStateByTouchSide(struct DogObject *dog) {
             if (MUL_FIXED12_ROUNDED(offsetXCondition3, sideXCondition3) +
                     MUL_FIXED12_ROUNDED(offsetZCondition3, sideZCondition3) >
                 0) {
-                SetDogState(dog, 0x37a);
+                SetDogState(dog, DOG_STATE_UP_WALK_LEFT);
                 return TRUE;
             }
-            SetDogState(dog, 0x37b);
+            SetDogState(dog, DOG_STATE_UP_WALK_RIGHT);
             return TRUE;
         case 4:
             touchPosCondition4 = gFieldControl->mTouchPos;
@@ -133,10 +134,10 @@ BOOL SetDogStateByTouchSide(struct DogObject *dog) {
             if (MUL_FIXED12_ROUNDED(offsetXCondition4, sideXCondition4) +
                     MUL_FIXED12_ROUNDED(offsetZCondition4, sideZCondition4) >
                 0) {
-                SetDogState(dog, 0x37a);
+                SetDogState(dog, DOG_STATE_UP_WALK_LEFT);
                 return TRUE;
             }
-            SetDogState(dog, 0x37b);
+            SetDogState(dog, DOG_STATE_UP_WALK_RIGHT);
             return TRUE;
         case 5:
             if (dog->mWinkKind == 4) {
@@ -150,10 +151,10 @@ BOOL SetDogStateByTouchSide(struct DogObject *dog) {
             if (MUL_FIXED12_ROUNDED(offsetXCondition5, sideXCondition5) +
                     MUL_FIXED12_ROUNDED(offsetZCondition5, sideZCondition5) >
                 0) {
-                SetDogState(dog, 0x37a);
+                SetDogState(dog, DOG_STATE_UP_WALK_LEFT);
                 return TRUE;
             }
-            SetDogState(dog, 0x37b);
+            SetDogState(dog, DOG_STATE_UP_WALK_RIGHT);
             return TRUE;
         default:
             return FALSE;
@@ -177,18 +178,18 @@ BOOL SetDogStateByFacing(struct DogObject *dog, s32 pose) {
         switch (pose) {
             case 0:
                 if (facing == 1) {
-                    SetDogState(dog, 0x314);
+                    SetDogState(dog, DOG_STATE_RES_LEFT_B_TO_SHAKE);
                 } else {
-                    SetDogState(dog, 0x315);
+                    SetDogState(dog, DOG_STATE_RES_RIGHT_B_TO_SHAKE);
                 }
                 return TRUE;
             case 1:
             case 2:
             case 3:
                 if (facing == 1) {
-                    SetDogState(dog, 0x316);
+                    SetDogState(dog, DOG_STATE_RES_LEFT_C_TO_SHAKE);
                 } else {
-                    SetDogState(dog, 0x317);
+                    SetDogState(dog, DOG_STATE_RES_RIGHT_C_TO_SHAKE);
                 }
                 return TRUE;
         }
@@ -204,16 +205,16 @@ BOOL SetDogReturnState(struct DogObject *dog, s32 useFallback, s32 fallbackState
         if (useFallback == 0) {
             switch (PickRandomBelow_inline(4)) {
                 case 0:
-                    SetDogState(dog, 0x356);
+                    SetDogState(dog, DOG_STATE_RETURN_RUN_BACKWARD);
                     return TRUE;
                 case 1:
-                    SetDogState(dog, 0x357);
+                    SetDogState(dog, DOG_STATE_RETURN_TURN_POOP);
                     return TRUE;
                 case 2:
-                    SetDogState(dog, 0x358);
+                    SetDogState(dog, DOG_STATE_RETURN_BITE);
                     return TRUE;
                 case 3:
-                    SetDogState(dog, 0x359);
+                    SetDogState(dog, DOG_STATE_RETURN_HOP_B);
                     return TRUE;
             }
         } else {

@@ -1,6 +1,7 @@
 #include "ov003/code_0217cf38.h"
 #include "main/code_020208f4.h"
 #include "ov003/code_0217d608.h"
+#include "ov003/code_02172200.h"
 
 static inline void UpdateDogPoseUntilAnimEnd_inline(struct DogObject *dog) {
     BOOL isAtEnd;
@@ -13,10 +14,10 @@ static inline void UpdateDogPoseUntilAnimEnd_inline(struct DogObject *dog) {
         return;
     }
     if (dog->mEventValue == 0) {
-        SetDogState(dog, 0x20d);
+        SetDogState(dog, DOG_STATE_LIE_BL_BELLY_UP_RIGHT_A);
         return;
     }
-    SetDogState(dog, 0x20e);
+    SetDogState(dog, DOG_STATE_LIE_BL_BELLY_UP_LEFT_A);
 }
 
 static inline void UpdateDogPoseUntilFrame_inline(struct DogObject *dog, s32 frame) {

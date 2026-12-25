@@ -1,5 +1,6 @@
 #include "main/code_020517c0.h"
 #include "main/code_020208f4.h"
+#include "ov003/code_02172200.h"
 
 static inline BOOL StartDogPairState(struct DogObject *dog, struct DogObject *otherDog, s32 state, s32 eventKind) {
     if ((GetDogPairActionMask() & 0x80) == 0) {
@@ -42,7 +43,7 @@ BOOL PickDogFacingHopNextFromValue3(struct DogObject *dog, struct DogObject *oth
                     return RequestPartnerDogEvent(dog, otherDog, 0x11);
             }
             break;
-        case 0x293:
+        case DOG_STATE_FACING_REPLY_HOP:
             reaction659 = PickDogPairReaction(dog, otherDog);
             switch (reaction659) {
                 case 1:
@@ -56,7 +57,7 @@ BOOL PickDogFacingHopNextFromValue3(struct DogObject *dog, struct DogObject *oth
                                 return FALSE;
                             }
                             dog->mEventValue = PickDogReaction(dog, target);
-                            SetDogState(dog, 0x295);
+                            SetDogState(dog, DOG_STATE_BESIDE_APPROACH);
                             return TRUE;
                         case 1:
                             return TryStartDogStepCallOrHop(dog);
@@ -76,7 +77,7 @@ BOOL PickDogFacingHopNextFromValue3(struct DogObject *dog, struct DogObject *oth
                     }
             }
             break;
-        case 0x294:
+        case DOG_STATE_FACING_REPLY_HOP_BACK:
             reaction660 = PickDogPairReaction(dog, otherDog);
             switch (reaction660) {
                 case 1:

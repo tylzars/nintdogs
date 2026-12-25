@@ -3,6 +3,8 @@
 #include "code_02050aa4.h"
 #include "code_02050fb8.h"
 #include "itcm/code_01ff8058.h"
+#include "ov003/code_02172200.h"
+#include "code_02006fd8.h"
 
 static inline BOOL IsBesideAUState_inline(s16 state) {
     if (state >= 0x295 && state <= 0x299) {
@@ -213,9 +215,9 @@ BOOL UpdateDogBesideTarget(struct DogObject *dog, s32 *lookHeight, BOOL skipsRan
         SetDogState(dog, nextState);
         return TRUE;
     }
-    if (other->mState == 0x2a9) {
+    if (other->mState == DOG_STATE_BESIDE_REPLY_WAIT_E) {
         if (PickRandomBelow_inline(100) == 0) {
-            SetDogState(dog, 0x29d);
+            SetDogState(dog, DOG_STATE_BESIDE_HOP_THEN_ROAM);
             return TRUE;
         }
     }

@@ -16,6 +16,8 @@
 #include "main/code_020dc7dc.h"
 #include "main/code_02111ea4.h"
 #include "code_020748c0.h"
+#include "main/code_020dbb00.h"
+#include "ov003/code_02172200.h"
 #define DOG_EMITTER_SLOT_COUNT 7
 
 static inline BOOL TryDogSubPoseAction_inline(struct DogObject *dog, s32 subPose) {
@@ -49,7 +51,7 @@ static inline BOOL TryDogActionOrAnimEnd_inline(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return FALSE;
     }
-    SetDogState(dog, 0);
+    SetDogState(dog, DOG_STATE_WAIT_A);
     return TRUE;
 }
 
@@ -363,7 +365,7 @@ void UpdateDogWaitC(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x64) != 0) {
         return;
     }
-    SetDogState(dog, 0);
+    SetDogState(dog, DOG_STATE_WAIT_A);
 }
 
 void UpdateDogResA(struct DogObject *dog) {
@@ -392,7 +394,7 @@ void UpdateDogResA(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x28) != 0) {
         return;
     }
-    SetDogState(dog, 0);
+    SetDogState(dog, DOG_STATE_WAIT_A);
 }
 
 void UpdateDogSitLeftC(struct DogObject *dog) {
@@ -443,7 +445,7 @@ void UpdateDogSitLeftC(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x64) != 0) {
         return;
     }
-    SetDogState(dog, 0x87);
+    SetDogState(dog, DOG_STATE_SIT_LEFT_C_TO_SIT_LEFT);
 }
 
 void UpdateDogSitRightC(struct DogObject *dog) {
@@ -494,7 +496,7 @@ void UpdateDogSitRightC(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x64) != 0) {
         return;
     }
-    SetDogState(dog, 0x88);
+    SetDogState(dog, DOG_STATE_SIT_RIGHT_C_TO_SIT_RIGHT);
 }
 
 void UpdateDogSitLeftD(struct DogObject *dog) {
@@ -545,7 +547,7 @@ void UpdateDogSitLeftD(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x64) != 0) {
         return;
     }
-    SetDogState(dog, 0x89);
+    SetDogState(dog, DOG_STATE_SIT_LEFT_D_TO_SIT_LEFT);
 }
 
 void UpdateDogSitRightD(struct DogObject *dog) {
@@ -596,7 +598,7 @@ void UpdateDogSitRightD(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x64) != 0) {
         return;
     }
-    SetDogState(dog, 0x8a);
+    SetDogState(dog, DOG_STATE_SIT_RIGHT_D_TO_SIT_RIGHT);
 }
 
 void UpdateDogDownLeftF(struct DogObject *dog) {
@@ -647,7 +649,7 @@ void UpdateDogDownLeftF(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x64) != 0) {
         return;
     }
-    SetDogState(dog, 0x8d);
+    SetDogState(dog, DOG_STATE_DOWN_LEFT_F_TO_DOWN_LEFT);
 }
 
 void UpdateDogDownRightF(struct DogObject *dog) {
@@ -698,7 +700,7 @@ void UpdateDogDownRightF(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x64) != 0) {
         return;
     }
-    SetDogState(dog, 0x8e);
+    SetDogState(dog, DOG_STATE_DOWN_RIGHT_F_TO_DOWN_RIGHT);
 }
 
 void UpdateDogFung(struct DogObject *dog) {
@@ -720,7 +722,7 @@ void UpdateDogFung(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState(dog, 0);
+    SetDogState(dog, DOG_STATE_WAIT_A);
 }
 
 void UpdateDogSubAnimBySubPose(struct DogObject *dog, s32 subPose) {
@@ -936,7 +938,7 @@ void UpdateDogCondition3Stand(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x78) != 0) {
         return;
     }
-    SetDogState(dog, 0x257);
+    SetDogState(dog, DOG_STATE_ROAM);
 }
 
 void UpdateDogCondition3Sit(struct DogObject *dog) {
@@ -966,7 +968,7 @@ void UpdateDogCondition3Sit(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x78) != 0) {
         return;
     }
-    SetDogState(dog, 1);
+    SetDogState(dog, DOG_STATE_SIT_A);
 }
 
 void UpdateDogCondition3SitLeft(struct DogObject *dog) {
@@ -996,7 +998,7 @@ void UpdateDogCondition3SitLeft(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x78) != 0) {
         return;
     }
-    SetDogState(dog, 2);
+    SetDogState(dog, DOG_STATE_SIT_LEFT_B);
 }
 
 void UpdateDogCondition3SitRight(struct DogObject *dog) {
@@ -1026,7 +1028,7 @@ void UpdateDogCondition3SitRight(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x78) != 0) {
         return;
     }
-    SetDogState(dog, 3);
+    SetDogState(dog, DOG_STATE_SIT_RIGHT_B);
 }
 
 void UpdateDogCondition3Down(struct DogObject *dog) {
@@ -1056,7 +1058,7 @@ void UpdateDogCondition3Down(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x78) != 0) {
         return;
     }
-    SetDogState(dog, 4);
+    SetDogState(dog, DOG_STATE_DOWN_A);
 }
 
 void UpdateDogRoamWalk(void *object, BOOL setsState597) {
@@ -1116,7 +1118,7 @@ void UpdateDogRoamWalk(void *object, BOOL setsState597) {
         return;
     }
     if (setsState597) {
-        SetDogState(object, 0x255);
+        SetDogState(object, DOG_STATE_ROAM_SHAKE);
         return;
     }
     PickDogConditionState(object);
@@ -1149,7 +1151,7 @@ void UpdateDogRoamShake(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x78) != 0) {
         return;
     }
-    SetDogState(dog, 0x256);
+    SetDogState(dog, DOG_STATE_ROAM_WALK_B);
 }
 
 void UpdateDogRoamWalkB(struct DogObject *dog) {
@@ -1933,7 +1935,7 @@ void UpdateDogTrickSlipLeft(struct DogObject *dog) {
     if (dog->mPos.y != 0) {
         return;
     }
-    SetDogState(dog, 0x412);
+    SetDogState(dog, DOG_STATE_TRICK_SLIP_END);
 }
 
 void UpdateDogTrickSlipRight(struct DogObject *dog) {
@@ -1949,7 +1951,7 @@ void UpdateDogTrickSlipRight(struct DogObject *dog) {
     if (dog->mPos.y != 0) {
         return;
     }
-    SetDogState(dog, 0x412);
+    SetDogState(dog, DOG_STATE_TRICK_SLIP_END);
 }
 
 void UpdateDogTrickSlipEnd(struct DogObject *dog) {
@@ -2223,7 +2225,7 @@ void UpdateDogBringRunOut(struct DogObject *dog) {
     }
     PlayAmbientEffect(0x3c);
     ClearDogAction(dog);
-    SetDogState(dog, 0x47a);
+    SetDogState(dog, DOG_STATE_BRING_AWAY);
     if (gFieldSetup->mMode != 0) {
         return;
     }
@@ -2296,7 +2298,7 @@ void UpdateDogBringRunIn(struct DogObject *dog) {
         }
     }
     if (GetDogHeldItem(dog) != NULL) {
-        SetDogState(dog, 0x47b);
+        SetDogState(dog, DOG_STATE_BRING_CARRY);
         return;
     }
     dogFlags = &dog->mAbsentFlags;
@@ -2422,7 +2424,7 @@ void UpdateDogBringCarry(struct DogObject *dog) {
         ClearDogAction(dog);
         SetWalkCameraDogSizedView();
     }
-    SetDogState(dog, 0x47c);
+    SetDogState(dog, DOG_STATE_BRING_ARRIVE);
 }
 
 void UpdateDogBringArrive(struct DogObject *dog) {
@@ -2431,7 +2433,7 @@ void UpdateDogBringArrive(struct DogObject *dog) {
     }
     MoveDogTowardCamera(dog);
     if (dog->mStateFrames >= 0x50 || (dog->mMoveState == 0 && dog->mTurnKind == 0)) {
-        SetDogState(dog, 0x47d);
+        SetDogState(dog, DOG_STATE_BRING_WAIT);
     }
 }
 

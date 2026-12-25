@@ -15,6 +15,7 @@
 #include "ov028/code_0215ad58.h"
 #include "code_020c0ec0.h"
 #include "tick_counter_and_alarm_init.h"
+#include "code_0206906c.h"
 
 u8 gJoyTestBlockDataName[32] = "JoyTestBlockData";
 s16 gJoyTestState;
@@ -173,14 +174,14 @@ void ReceiveJoyTestBlockReply(WBTCommand *message) {
     aid = WBT_AidbitmapToAid(message->mPeerBmp);
     command = message->mEvent;
     switch (command) {
-        case 8:
+        case BLOCK_EVENT_SEND_DONE:
             if (message->mData.mPrepareSendData.mBlockId < 0x3e8) {
                 return;
             }
             gJoyTestTransfer.mTransfer->mRequestState = JOY_TEST_REQUEST_NONE;
             gJoyTestTransfer.mTransfer->mSendDone = TRUE;
             return;
-        case 3:
+        case BLOCK_EVENT_BLOCK_COUNT:
             if (message->mTargetBmp != 0) {
                 return;
             }
@@ -190,7 +191,7 @@ void ReceiveJoyTestBlockReply(WBTCommand *message) {
                 gJoyTestTransfer.mTransfer->mRequestState = JOY_TEST_REQUEST_REFUSED;
             }
             return;
-        case 7:
+        case BLOCK_EVENT_BLOCK_NODE:
             if (message->mTargetBmp != 0) {
                 return;
             }
@@ -203,14 +204,14 @@ void ReceiveJoyTestBlockReply(WBTCommand *message) {
             }
             gJoyTestDataRequestTick = OS_GetTick();
             return;
-        case 5:
+        case BLOCK_EVENT_BLOCK_DATA:
             if (message->mTargetBmp != 0) {
                 return;
             }
             gJoyTestTransfer.mTransfer->mRequestState = JOY_TEST_REQUEST_NONE;
             gJoyTestTransfer.mTransfer->mRecvDone = TRUE;
             return;
-        case 0x10:
+        case BLOCK_EVENT_RESET:
             gJoyTestTransfer.mTransfer->mRequestState = JOY_TEST_REQUEST_NONE;
             return;
         case 0:
@@ -219,8 +220,8 @@ void ReceiveJoyTestBlockReply(WBTCommand *message) {
         case 4:
         case 6:
         case 9:
-        case 0xa:
-        case 0xb:
+        case BLOCK_EVENT_USER_BYTE:
+        case BLOCK_EVENT_BYTE_SENT:
         case 0xc:
         case 0xd:
         case 0xe:

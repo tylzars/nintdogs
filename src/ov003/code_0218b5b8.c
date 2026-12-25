@@ -1,15 +1,17 @@
 #include "ov003/code_0218b5b8.h"
 #include "main/code_020208f4.h"
 #include "ov003/code_0218bd5c.h"
+#include "main/code_020dbb00.h"
+#include "ov003/code_02172200.h"
 
 static inline BOOL PickDogCondition4Or5State(struct DogObject *dog) {
     if (!IsDogKindReplaced(dog)) {
         switch (PickRandomBelow_inline(2)) {
             case 0:
-                SetDogState(dog, 0x38c);
+                SetDogState(dog, DOG_STATE_IDLE_WAIT_TOUCH_SIDE);
                 return TRUE;
             case 1:
-                SetDogState(dog, 0x38b);
+                SetDogState(dog, DOG_STATE_IDLE_WAIT_SIDEWAYS);
                 return TRUE;
         }
     } else {
@@ -25,10 +27,10 @@ BOOL PickDogRandomState(struct DogObject *dog) {
     if (mode == 1 || mode == 4) {
         switch (PickRandomBelow_inline(2)) {
             case 0:
-                SetDogState(dog, 0x387);
+                SetDogState(dog, DOG_STATE_IDLE_SUB_TROT);
                 return TRUE;
             case 1:
-                SetDogState(dog, 0x394);
+                SetDogState(dog, DOG_STATE_IDLE_SMELL_TOUCH);
                 return TRUE;
         }
     }
@@ -39,16 +41,16 @@ BOOL PickDogRandomState(struct DogObject *dog) {
             if (!IsDogKindReplaced(dog)) {
                 switch (PickRandomBelow_inline(4)) {
                     case 0:
-                        SetDogState(dog, 0x388);
+                        SetDogState(dog, DOG_STATE_IDLE_HOP_OR_DIG);
                         return TRUE;
                     case 1:
-                        SetDogState(dog, 0x398);
+                        SetDogState(dog, DOG_STATE_IDLE_HOP);
                         return TRUE;
                     case 2:
-                        SetDogState(dog, 0x393);
+                        SetDogState(dog, DOG_STATE_IDLE_CALL_NEAR);
                         return TRUE;
                     case 3:
-                        SetDogState(dog, 0x38e);
+                        SetDogState(dog, DOG_STATE_IDLE_CALL_FAR);
                         return TRUE;
                 }
             } else {
@@ -59,13 +61,13 @@ BOOL PickDogRandomState(struct DogObject *dog) {
             if (!IsDogKindReplaced(dog)) {
                 switch (PickRandomBelow_inline(3)) {
                     case 0:
-                        SetDogState(dog, 0x392);
+                        SetDogState(dog, DOG_STATE_IDLE_THREATEN);
                         return TRUE;
                     case 1:
-                        SetDogState(dog, 0x38d);
+                        SetDogState(dog, DOG_STATE_IDLE_WALK_POOP);
                         return TRUE;
                     case 2:
-                        SetDogState(dog, 0x396);
+                        SetDogState(dog, DOG_STATE_IDLE_WAIT_TOUCH_THEN_BITE);
                         return TRUE;
                 }
             } else {
@@ -74,7 +76,7 @@ BOOL PickDogRandomState(struct DogObject *dog) {
             return FALSE;
         case 3:
             if (!IsDogKindReplaced(dog)) {
-                SetDogState(dog, 0x38c);
+                SetDogState(dog, DOG_STATE_IDLE_WAIT_TOUCH_SIDE);
                 return TRUE;
             }
             return PickDogCurrentKindState(dog);
@@ -91,80 +93,80 @@ BOOL PickDogCondition0State(struct DogObject *dog) {
         case 2:
             switch (PickRandomBelow_inline(4)) {
                 case 0:
-                    SetDogState(dog, 0x369);
+                    SetDogState(dog, DOG_STATE_UP_A_MOUTH_D);
                     return TRUE;
                 case 1:
-                    SetDogState(dog, 0x361);
+                    SetDogState(dog, DOG_STATE_UP_B);
                     return TRUE;
                 case 2:
-                    SetDogState(dog, 0x363);
+                    SetDogState(dog, DOG_STATE_UP_C);
                     return TRUE;
                 case 3:
-                    SetDogState(dog, 0x36d);
+                    SetDogState(dog, DOG_STATE_UP_A_MOUTH_C);
                     return TRUE;
             }
             break;
         case 0:
             switch (PickRandomBelow_inline(4)) {
                 case 0:
-                    SetDogState(dog, 0x369);
+                    SetDogState(dog, DOG_STATE_UP_A_MOUTH_D);
                     return TRUE;
                 case 1:
-                    SetDogState(dog, 0x361);
+                    SetDogState(dog, DOG_STATE_UP_B);
                     return TRUE;
                 case 2:
-                    SetDogState(dog, 0x363);
+                    SetDogState(dog, DOG_STATE_UP_C);
                     return TRUE;
                 case 3:
-                    SetDogState(dog, 0x360);
+                    SetDogState(dog, DOG_STATE_UP_F);
                     return TRUE;
             }
             break;
         case 3:
             switch (PickRandomBelow_inline(4)) {
                 case 0:
-                    SetDogState(dog, 0x369);
+                    SetDogState(dog, DOG_STATE_UP_A_MOUTH_D);
                     return TRUE;
                 case 1:
-                    SetDogState(dog, 0x361);
+                    SetDogState(dog, DOG_STATE_UP_B);
                     return TRUE;
                 case 2:
-                    SetDogState(dog, 0x366);
+                    SetDogState(dog, DOG_STATE_UP_A_RANDOM_SIDE);
                     return TRUE;
                 case 3:
-                    SetDogState(dog, 0x36e);
+                    SetDogState(dog, DOG_STATE_UP_A_DOWN_BR);
                     return TRUE;
             }
             break;
         case 4:
             switch (PickRandomBelow_inline(4)) {
                 case 0:
-                    SetDogState(dog, 0x369);
+                    SetDogState(dog, DOG_STATE_UP_A_MOUTH_D);
                     return TRUE;
                 case 1:
-                    SetDogState(dog, 0x361);
+                    SetDogState(dog, DOG_STATE_UP_B);
                     return TRUE;
                 case 2:
-                    SetDogState(dog, 0x366);
+                    SetDogState(dog, DOG_STATE_UP_A_RANDOM_SIDE);
                     return TRUE;
                 case 3:
-                    SetDogState(dog, 0x36f);
+                    SetDogState(dog, DOG_STATE_UP_A_FUNG);
                     return TRUE;
             }
             break;
         case 1:
             switch (PickRandomBelow_inline(4)) {
                 case 0:
-                    SetDogState(dog, 0x369);
+                    SetDogState(dog, DOG_STATE_UP_A_MOUTH_D);
                     return TRUE;
                 case 1:
-                    SetDogState(dog, 0x361);
+                    SetDogState(dog, DOG_STATE_UP_B);
                     return TRUE;
                 case 2:
-                    SetDogState(dog, 0x363);
+                    SetDogState(dog, DOG_STATE_UP_C);
                     return TRUE;
                 case 3:
-                    SetDogState(dog, 0x360);
+                    SetDogState(dog, DOG_STATE_UP_F);
                     return TRUE;
             }
             break;

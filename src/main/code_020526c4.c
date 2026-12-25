@@ -1,5 +1,6 @@
 #include "main/code_020526c4.h"
 #include "main/code_020208f4.h"
+#include "ov003/code_02172200.h"
 
 BOOL PickDogCallDogNext(struct DogObject *dog, struct DogObject *otherDog) {
     s32 otherState;
@@ -24,7 +25,7 @@ BOOL PickDogCallDogNext(struct DogObject *dog, struct DogObject *otherDog) {
                             if (!target655) {
                                 return FALSE;
                             }
-                            SetDogState(dog, 0x28f);
+                            SetDogState(dog, DOG_STATE_FACING_HOP);
                             return TRUE;
                         case 1:
                             return TryStartDogPairBeside_inline(dog);
@@ -38,10 +39,10 @@ BOOL PickDogCallDogNext(struct DogObject *dog, struct DogObject *otherDog) {
                             }
                             switch (PickRandomBelow_inline(2)) {
                                 case 0:
-                                    SetDogState(dog, 0x2cd);
+                                    SetDogState(dog, DOG_STATE_STEP_CALL_START);
                                     return TRUE;
                                 case 1:
-                                    SetDogState(dog, 0x2ce);
+                                    SetDogState(dog, DOG_STATE_STEP_HOP_INTO_DOG);
                                     return TRUE;
                             }
                             return FALSE;
@@ -56,9 +57,9 @@ BOOL PickDogCallDogNext(struct DogObject *dog, struct DogObject *otherDog) {
                     return TRUE;
             }
             break;
-        case 0x28c:
+        case DOG_STATE_CALL_REPLY_KEEP_AWAY:
             return FALSE;
-        case 0x28d:
+        case DOG_STATE_CALL_REPLY_CALL:
             reaction653 = PickDogPairReaction(dog, otherDog);
             switch (reaction653) {
                 case 1:
@@ -66,7 +67,7 @@ BOOL PickDogCallDogNext(struct DogObject *dog, struct DogObject *otherDog) {
                         case 0:
                             return TryStartDogPairBeside_inline(dog);
                         case 1:
-                            return TryStartDogPairActionState_inline(dog, otherDog, 0x80, 0x26e, 0x17);
+                            return TryStartDogPairActionState_inline(dog, otherDog, 0x80, DOG_STATE_CHASE_RUN, 0x17);
                     }
                     break;
                 case -1:
@@ -77,15 +78,15 @@ BOOL PickDogCallDogNext(struct DogObject *dog, struct DogObject *otherDog) {
                             RequestDogEvent(otherDog, 0xf);
                             return TRUE;
                         case 1:
-                            return TryStartDogPairActionState_inline(dog, otherDog, 0x80, 0x272, 0x15);
+                            return TryStartDogPairActionState_inline(dog, otherDog, 0x80, DOG_STATE_FLEE_RUN, 0x15);
                     }
             }
             break;
-        case 0x28e:
+        case DOG_STATE_CALL_REPLY_HOP_BACK:
             reaction654 = PickDogPairReaction(dog, otherDog);
             switch (reaction654) {
                 case 1:
-                    return TryStartDogPairActionState_inline(dog, otherDog, 0x100, 0x26f, 0x18);
+                    return TryStartDogPairActionState_inline(dog, otherDog, 0x100, DOG_STATE_CHASE_RUN_FOR_SIZE, 0x18);
                 case -1:
                 case 0:
                     switch (PickRandomBelow_inline(2)) {
@@ -94,7 +95,8 @@ BOOL PickDogCallDogNext(struct DogObject *dog, struct DogObject *otherDog) {
                             RequestDogEvent(otherDog, 0x11);
                             return TRUE;
                         case 1:
-                            return TryStartDogPairActionState_inline(dog, otherDog, 0x100, 0x273, 0x16);
+                            return TryStartDogPairActionState_inline(dog, otherDog, 0x100, DOG_STATE_FLEE_RUN_FOR_SIZE,
+                                                                     0x16);
                     }
             }
             break;

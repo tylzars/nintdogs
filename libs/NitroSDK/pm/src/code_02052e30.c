@@ -1,5 +1,6 @@
 #include "code_02052e30.h"
 #include "main/code_020208f4.h"
+#include "ov003/code_02172200.h"
 
 BOOL PickDogCircleHopBackNext(struct DogObject *dog) {
     struct DogObject *target;
@@ -53,7 +54,7 @@ BOOL SetDogEvent11State(struct DogObject *dog) {
     if (target == NULL) {
         return FALSE;
     }
-    SetDogState(dog, 0x289);
+    SetDogState(dog, DOG_STATE_CALL_DOG);
     return TRUE;
 }
 
@@ -71,7 +72,7 @@ BOOL PickDogEvent12State(struct DogObject *dog) {
         return FALSE;
     }
     if (IsDogKindReplaced(dog)) {
-        SetDogState(dog, 0x28c);
+        SetDogState(dog, DOG_STATE_CALL_REPLY_KEEP_AWAY);
         return TRUE;
     }
     reaction = PickDogReaction(dog, target);
@@ -80,7 +81,7 @@ BOOL PickDogEvent12State(struct DogObject *dog) {
             roll = PickRandomBelow_inline(2);
             switch (roll) {
                 case 0:
-                    SetDogState(dog, 0x28d);
+                    SetDogState(dog, DOG_STATE_CALL_REPLY_CALL);
                     return TRUE;
                 case 1:
                     return TryStartDogPairFacingHop_inline(dog);
@@ -89,16 +90,16 @@ BOOL PickDogEvent12State(struct DogObject *dog) {
         case 1:
             targetIndex = GetDogIndex(target);
             if (IsDogChasing_inline(dog, targetIndex)) {
-                SetDogState(dog, 0x28b);
+                SetDogState(dog, DOG_STATE_CALL_REPLY_WAIT);
                 return TRUE;
             }
             if (PickRandomBelow_inline(2) == 0) {
                 return FALSE;
             }
-            SetDogState(dog, 0x28c);
+            SetDogState(dog, DOG_STATE_CALL_REPLY_KEEP_AWAY);
             return TRUE;
         case 0:
-            SetDogState(dog, 0x28e);
+            SetDogState(dog, DOG_STATE_CALL_REPLY_HOP_BACK);
             return TRUE;
     }
     return FALSE;

@@ -1,5 +1,6 @@
 #include "code_02050fb8.h"
 #include "main/code_020208f4.h"
+#include "ov003/code_02172200.h"
 
 BOOL PickDogFacingHopFollowNext(struct DogObject *dog) {
     struct DogObject *target;
@@ -56,7 +57,7 @@ BOOL IsDogBesideReplyStandOrSitState(struct DogObject *dog) {
     s32 state;
 
     state = dog->mState;
-    if (state >= 0x2a1 && state <= 0x2b8) {
+    if (state >= DOG_STATE_BESIDE_REPLY_WAIT_C && state <= DOG_STATE_BESIDE_REPLY_AL_SWITCH_A_RIGHT) {
         return TRUE;
     }
     return FALSE;
@@ -68,7 +69,7 @@ s32 GetDogBodyPointKind(struct DogObject *dog, struct DogObject *otherDog) {
     s32 result;
 
     state = dog->mState;
-    if (state >= 0x2a1 && state <= 0x2ac) {
+    if (state >= DOG_STATE_BESIDE_REPLY_WAIT_C && state <= DOG_STATE_BESIDE_REPLY_SIT_START) {
         return 1;
     }
     if ((s8) dog->mEventValue >= 1) {
@@ -86,7 +87,7 @@ s32 GetDogBodyPointKind(struct DogObject *dog, struct DogObject *otherDog) {
         }
         return 1;
     }
-    if (state == 0x2c4 || state == 0x2c9) {
+    if (state == DOG_STATE_BESIDE_REPLY_AL_LIE_LEFT_B || state == DOG_STATE_BESIDE_REPLY_AL_LIE_RIGHT_B) {
         if (IsDogAnimFrameAtLeast(dog, 8) && IsDogAnimFrameAtMost(dog, 0x30)) {
             return 3;
         }
@@ -95,12 +96,14 @@ s32 GetDogBodyPointKind(struct DogObject *dog, struct DogObject *otherDog) {
     if ((u16) (s16) (state - 0x2bd) <= 1) {
         return 1;
     }
-    if (state == 0x2ba || state == 0x2c3 || state == 0x2c8) {
+    if (state == DOG_STATE_BESIDE_REPLY_AL_DOWN || state == DOG_STATE_BESIDE_REPLY_AL_LIE_LEFT_A ||
+        state == DOG_STATE_BESIDE_REPLY_AL_LIE_RIGHT_A) {
         return 1;
     }
-    if (state == 0x2ab || state == 0x2b5 || state == 0x2bf) {
+    if (state == DOG_STATE_BESIDE_REPLY_TROT_THEN_ROAM || state == DOG_STATE_BESIDE_REPLY_AL_SIT_END ||
+        state == DOG_STATE_BESIDE_REPLY_AL_DOWN_END) {
         isInRange = FALSE;
-    } else if (state >= 0x2a1 && state <= 0x2cc) {
+    } else if (state >= DOG_STATE_BESIDE_REPLY_WAIT_C && state <= DOG_STATE_BESIDE_REPLY_AL_SWITCH_RIGHT_D) {
         isInRange = TRUE;
     } else {
         isInRange = FALSE;
@@ -124,7 +127,7 @@ BOOL SetDogEvent15State(struct DogObject *dog) {
         return FALSE;
     }
     dog->mEventValue = PickDogReaction(dog, target);
-    SetDogState(dog, 0x295);
+    SetDogState(dog, DOG_STATE_BESIDE_APPROACH);
     return TRUE;
 }
 
@@ -143,24 +146,24 @@ BOOL PickDogEvent16HighState(struct DogObject *dog, struct DogObject *otherDog) 
         case 1:
         case 2:
         case 3:
-            SetDogState(dog, 0x2ad);
+            SetDogState(dog, DOG_STATE_BESIDE_REPLY_AL_SIT_START);
             return TRUE;
         case 4:
         case 5:
         case 6:
-            SetDogState(dog, 0x2b9);
+            SetDogState(dog, DOG_STATE_BESIDE_REPLY_AL_DOWN_START);
             return TRUE;
         case 7:
         case 9:
         case 0xb:
         case 0xd:
-            SetDogState(dog, 0x2c3);
+            SetDogState(dog, DOG_STATE_BESIDE_REPLY_AL_LIE_LEFT_A);
             return TRUE;
         case 8:
         case 0xa:
         case 0xc:
         case 0xe:
-            SetDogState(dog, 0x2c8);
+            SetDogState(dog, DOG_STATE_BESIDE_REPLY_AL_LIE_RIGHT_A);
             return TRUE;
         case 0:
             roll = PickRandomBelow_inline(2);
@@ -176,13 +179,13 @@ BOOL PickDogEvent16HighState(struct DogObject *dog, struct DogObject *otherDog) 
                         isMinusSide = 1;
                     }
                     if ((s16) isMinusSide == 0) {
-                        SetDogState(dog, 0x2a4);
+                        SetDogState(dog, DOG_STATE_BESIDE_REPLY_STEP_RIGHT);
                     } else {
-                        SetDogState(dog, 0x2a3);
+                        SetDogState(dog, DOG_STATE_BESIDE_REPLY_STEP_LEFT);
                     }
                     return TRUE;
                 case 1:
-                    SetDogState(dog, 0x2a1);
+                    SetDogState(dog, DOG_STATE_BESIDE_REPLY_WAIT_C);
                     return TRUE;
             }
             break;

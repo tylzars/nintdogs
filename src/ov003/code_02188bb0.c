@@ -7,6 +7,8 @@
 #include "code_020a54c0.h"
 #include "main/code_020dc7dc.h"
 #include "code_020748c0.h"
+#include "ov003/code_02172200.h"
+#include "code_02006fd8.h"
 
 struct DogUntouchedPoseFrameCounts gDogUntouchedPoseFrameCounts = {{0x12c, 0xf0, 0x1e0, 0x168, 0x1a4}};
 struct DogTouchedPoseFrameCounts gDogTouchedPoseFrameCounts = {{0x1518, 0x1518, 0x1c20, 0x1770, 0x19c8}};
@@ -308,16 +310,16 @@ void UpdateDogTouchedPose(struct DogObject *dog, s32 pose, s32 pressMask, Vec3 *
     if (isTimedOut) {
         switch (pose) {
             case 5:
-                SetDogState(dog, 0x381);
+                SetDogState(dog, DOG_STATE_TOUCHED_LIE_LEFT_TO_STAND);
                 return;
             case 6:
-                SetDogState(dog, 0x382);
+                SetDogState(dog, DOG_STATE_TOUCHED_LIE_RIGHT_TO_STAND);
                 return;
             case 7:
-                SetDogState(dog, 0x383);
+                SetDogState(dog, DOG_STATE_TOUCHED_BELLY_UP_LEFT_TO_STAND);
                 return;
             case 8:
-                SetDogState(dog, 0x384);
+                SetDogState(dog, DOG_STATE_TOUCHED_BELLY_UP_RIGHT_TO_STAND);
                 return;
             case 0:
             case 1:
@@ -325,7 +327,7 @@ void UpdateDogTouchedPose(struct DogObject *dog, s32 pose, s32 pressMask, Vec3 *
             case 3:
             case 4:
             default:
-                SetDogState(dog, 0x385);
+                SetDogState(dog, DOG_STATE_TOUCHED_WAIT_E);
                 return;
         }
     }

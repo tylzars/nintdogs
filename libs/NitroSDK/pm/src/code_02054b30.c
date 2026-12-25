@@ -3,6 +3,7 @@
 #include "code_02057764.h"
 #include "main/code_02057148.h"
 #include "main/code_02057d5c.h"
+#include "ov003/code_02172200.h"
 
 BOOL PickDogOtherDogStateByCondition(struct DogObject *dog, struct DogObject *otherDog, s32 extraRollRange) {
     s32 conditionKind;
@@ -38,10 +39,10 @@ BOOL PickDogEvent7State(struct DogObject *dog) {
     roll = PickRandomBelow_inline(2);
     switch (roll) {
         case 0:
-            SetDogState(dog, 0x278);
+            SetDogState(dog, DOG_STATE_APPROACH_DOG);
             return TRUE;
         case 1:
-            SetDogState(dog, 0x279);
+            SetDogState(dog, DOG_STATE_APPROACH_DOG_SECOND_POINT);
             return TRUE;
         default:
             return FALSE;
@@ -54,20 +55,20 @@ static inline BOOL PickDogApproachedState(struct DogObject *dog, struct DogObjec
 
     otherIndex = GetDogIndex(otherDog);
     if (IsDogChasing_inline(dog, otherIndex)) {
-        SetDogState(dog, 0x27c);
+        SetDogState(dog, DOG_STATE_APPROACHED_WAIT);
         return TRUE;
     }
-    if (otherDog->mState != 0x279) {
-        SetDogState(dog, 0x27c);
+    if (otherDog->mState != DOG_STATE_APPROACH_DOG_SECOND_POINT) {
+        SetDogState(dog, DOG_STATE_APPROACHED_WAIT);
         return TRUE;
     }
     roll = PickRandomBelow_inline(3);
     switch (roll) {
         case 0:
-            SetDogState(dog, 0x27c);
+            SetDogState(dog, DOG_STATE_APPROACHED_WAIT);
             return TRUE;
         case 1:
-            SetDogState(dog, 0x27d);
+            SetDogState(dog, DOG_STATE_APPROACHED_RUN_AWAY);
             return TRUE;
         case 2:
             return FALSE;
@@ -94,11 +95,11 @@ BOOL PickDogEvent8State(struct DogObject *dog) {
         reaction = PickDogReaction(dog, target);
         switch (reaction) {
             case 2:
-                if (target->mState == 0x279) {
-                    SetDogState(dog, 0x27f);
+                if (target->mState == DOG_STATE_APPROACH_DOG_SECOND_POINT) {
+                    SetDogState(dog, DOG_STATE_APPROACHED_APPROACH_SECOND_POINT);
                     return TRUE;
                 }
-                SetDogState(dog, 0x27e);
+                SetDogState(dog, DOG_STATE_APPROACHED_APPROACH);
                 return TRUE;
             case 1:
                 return PickDogApproachedState(dog, target);
@@ -115,7 +116,7 @@ BOOL PickDogEvent8State(struct DogObject *dog) {
                         RequestDogEvent(target, 0x1a);
                         break;
                 }
-                SetDogState(dog, 0x280);
+                SetDogState(dog, DOG_STATE_APPROACHED_BITE);
                 return TRUE;
         }
     }
@@ -131,8 +132,8 @@ BOOL PickDogApproachDogNextAt180(struct DogObject *dog, struct DogObject *otherD
     struct DogObject *target661;
 
     otherState = otherDog->mState;
-    if (otherState != 0x27e) {
-        if (otherState != 0x27f) {
+    if (otherState != DOG_STATE_APPROACHED_APPROACH) {
+        if (otherState != DOG_STATE_APPROACHED_APPROACH_SECOND_POINT) {
             return FALSE;
         }
     }
@@ -148,7 +149,7 @@ BOOL PickDogApproachDogNextAt180(struct DogObject *dog, struct DogObject *otherD
                     if (target642 == NULL) {
                         return FALSE;
                     }
-                    SetDogState(dog, 0x282);
+                    SetDogState(dog, DOG_STATE_CIRCLE);
                     return TRUE;
                 case 1:
                     target649 = GetDogTargetDog(dog);
@@ -158,7 +159,7 @@ BOOL PickDogApproachDogNextAt180(struct DogObject *dog, struct DogObject *otherD
                     if (target649 == NULL) {
                         return FALSE;
                     }
-                    SetDogState(dog, 0x289);
+                    SetDogState(dog, DOG_STATE_CALL_DOG);
                     return TRUE;
                 case 2:
                     target655 = GetDogTargetDog(dog);
@@ -168,7 +169,7 @@ BOOL PickDogApproachDogNextAt180(struct DogObject *dog, struct DogObject *otherD
                     if (target655 == NULL) {
                         return FALSE;
                     }
-                    SetDogState(dog, 0x28f);
+                    SetDogState(dog, DOG_STATE_FACING_HOP);
                     return TRUE;
                 case 3:
                     target661 = GetDogTargetDog(dog);
@@ -179,7 +180,7 @@ BOOL PickDogApproachDogNextAt180(struct DogObject *dog, struct DogObject *otherD
                         return FALSE;
                     }
                     dog->mEventValue = PickDogReaction(dog, target661);
-                    SetDogState(dog, 0x295);
+                    SetDogState(dog, DOG_STATE_BESIDE_APPROACH);
                     return TRUE;
             }
             break;

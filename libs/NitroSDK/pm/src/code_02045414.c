@@ -5,6 +5,8 @@
 #include "code_020681f8.h"
 #include "main/code_0204e900.h"
 #include "main/code_0204f168.h"
+#include "ov003/code_02172200.h"
+#include "code_02006fd8.h"
 
 void UpdateDogStepReplyBLRollRandomLeft(struct DogObject *dog) {
     UpdateDogStepReplyRollRandomState(dog, 0);
@@ -138,10 +140,10 @@ void UpdateDogStepReplyRestartBellyUpLeft(struct DogObject *dog) {
         default:
             return;
         case 0:
-            SetDogState(dog, 0x2cd);
+            SetDogState(dog, DOG_STATE_STEP_CALL_START);
             return;
         case 1:
-            SetDogState(dog, 0x2ce);
+            SetDogState(dog, DOG_STATE_STEP_HOP_INTO_DOG);
             return;
     }
 }
@@ -166,10 +168,10 @@ void UpdateDogStepReplyRestartBellyUpRight(struct DogObject *dog) {
         default:
             return;
         case 0:
-            SetDogState(dog, 0x2cd);
+            SetDogState(dog, DOG_STATE_STEP_CALL_START);
             return;
         case 1:
-            SetDogState(dog, 0x2ce);
+            SetDogState(dog, DOG_STATE_STEP_HOP_INTO_DOG);
             return;
     }
 }
@@ -227,7 +229,7 @@ void UpdateDogPairPlayWaitLookAround(struct DogObject *dog) {
     if (TryStartDogTargetState(dog, FALSE)) {
         return;
     }
-    if (targetDog != NULL && targetDog->mState == 0x2fd) {
+    if (targetDog != NULL && targetDog->mState == DOG_STATE_PAIR_PLAY_OFFER) {
         return;
     }
     FinishDogTarget(dog);
@@ -251,7 +253,7 @@ void UpdateDogPairPlayWaitWatch(struct DogObject *dog) {
     if (TryStartDogTargetState(dog, FALSE)) {
         return;
     }
-    if (targetDog != NULL && targetDog->mState == 0x2fd) {
+    if (targetDog != NULL && targetDog->mState == DOG_STATE_PAIR_PLAY_OFFER) {
         return;
     }
     FinishDogTarget(dog);
@@ -296,7 +298,7 @@ void UpdateDogPairPlayWaitBackOffCall(struct DogObject *dog) {
     if (TryStartDogTargetState(dog, FALSE)) {
         return;
     }
-    if (targetDog != NULL && targetDog->mState == 0x2fd) {
+    if (targetDog != NULL && targetDog->mState == DOG_STATE_PAIR_PLAY_OFFER) {
         return;
     }
     FinishDogTarget(dog);

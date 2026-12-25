@@ -12,6 +12,8 @@
 #include "main/code_020d6808.h"
 #include "main/code_020dc7dc.h"
 #include "main/code_02111ea4.h"
+#include "ov003/code_02172200.h"
+#include "code_02006fd8.h"
 
 s8 gAgilityObstacleSkills[8] = {0, 0, 0, 1, 2, 3, 0, 0};
 Vec3 gAgilityTouchPlanePoint = {0, 0x2000, 0};
@@ -56,16 +58,16 @@ static inline BOOL IsAgilityDogWanderOrWaitState(s32 state) {
 }
 
 static inline BOOL IsAgilityDogStartState(s32 state) {
-    if (state == 0x4e7) {
+    if (state == DOG_STATE_AGILITY_HURDLE_WAIT) {
         return TRUE;
     }
-    if (state == 0x4ea) {
+    if (state == DOG_STATE_AGILITY_TUNNEL_WAIT) {
         return TRUE;
     }
-    if (state == 0x4ed) {
+    if (state == DOG_STATE_AGILITY_SEESAW_WAIT) {
         return TRUE;
     }
-    if (state == 0x4ef) {
+    if (state == DOG_STATE_AGILITY_BAR_B_WAIT) {
         return TRUE;
     }
     return FALSE;
@@ -176,7 +178,7 @@ void UpdateAgilityTouch(void) {
         !IsAgilityDogStartState(dog->mState)) {
         if (IsAgilityDogLeapState(dog->mState)) {
             SetAgilityTouchEmitterPos(&gDogManager->mTouchPos, 0);
-        } else if (dog->mState == 0x4e9) {
+        } else if (dog->mState == DOG_STATE_AGILITY_TUNNEL_INSIDE) {
             Vec3 toCamera = gFieldControl->mCamera->mCamera.mPos;
             VEC_Subtract(&toCamera, &gDogManager->mTouchPos, &toCamera);
             toCamera.y -= 0x4000;
@@ -184,9 +186,9 @@ void UpdateAgilityTouch(void) {
             AddScaledVec3(0x8000, &toCamera, &gDogManager->mTouchPos, &gDogManager->mTouchNearPos);
             gDogManager->mTouchFloorPos = gDogManager->mTouchPos;
             gDogManager->mTouchFloorPos.y = 0;
-        } else if (dog->mState == 0x4ee) {
+        } else if (dog->mState == DOG_STATE_AGILITY_BAR_B_WEAVE) {
             SetAgilityEmitterPosAndHeights(&gDogManager->mTouchPos, 0x1000, 0);
-        } else if (dog->mState == 0x4ec) {
+        } else if (dog->mState == DOG_STATE_AGILITY_SEESAW_CROSS) {
             target = GetDogTargetGroup9Entry(dog);
             if (HasAgilityObstaclePath(target)) {
                 Vec3 bottomPos;
@@ -306,28 +308,28 @@ BOOL SetAgilityDogDoneOrRunState(struct DogObject *dog) {
     s32 level;
 
     if (gFieldWork->mCompeClass != 0 && dog->mPartnerDogIndex >= gDogManager->mObstacleCount) {
-        SetDogState(dog, 0x4d4);
+        SetDogState(dog, DOG_STATE_AGILITY_DONE);
         return TRUE;
     }
     level = GetDogScoreLevelRow3(dog, GetDogAgilitySkill(dog, 0));
     switch (level) {
         case 0:
-            SetDogState(dog, 0x4dd);
+            SetDogState(dog, DOG_STATE_AGILITY_RUN_WALK);
             return TRUE;
         case 1:
-            SetDogState(dog, 0x4de);
+            SetDogState(dog, DOG_STATE_AGILITY_RUN_TROT);
             return TRUE;
         case 2:
-            SetDogState(dog, 0x4df);
+            SetDogState(dog, DOG_STATE_AGILITY_RUN_RUN_A);
             return TRUE;
         case 3:
-            SetDogState(dog, 0x4e0);
+            SetDogState(dog, DOG_STATE_AGILITY_RUN_RUN_D);
             return TRUE;
         case 4:
-            SetDogState(dog, 0x4e1);
+            SetDogState(dog, DOG_STATE_AGILITY_RUN_RUN_B);
             return TRUE;
         case 5:
-            SetDogState(dog, 0x4e2);
+            SetDogState(dog, DOG_STATE_AGILITY_RUN_RUN_C);
             return TRUE;
         default:
             return FALSE;
@@ -440,22 +442,22 @@ static inline BOOL StartAgilityDogObstacle(void *dog, struct MapToolEntry *obsta
     switch (obstacle->mKind) {
         case AGILITY_KIND_HURDLE_A:
         case AGILITY_KIND_HURDLE_B:
-            SetDogState(dog, 0x4e3);
+            SetDogState(dog, DOG_STATE_AGILITY_HURDLE_APPROACH);
             return TRUE;
         case AGILITY_KIND_TUNNEL:
-            SetDogState(dog, 0x4e8);
+            SetDogState(dog, DOG_STATE_AGILITY_TUNNEL_APPROACH);
             return TRUE;
         case AGILITY_KIND_SEESAW:
             skill = GetDogAgilitySkill(dog, 2);
             if (skill < PickRandomBelow_inline(0x3e8)) {
-                SetDogState(dog, 0x4ed);
+                SetDogState(dog, DOG_STATE_AGILITY_SEESAW_WAIT);
                 return TRUE;
             } else {
-                SetDogState(dog, 0x4ec);
+                SetDogState(dog, DOG_STATE_AGILITY_SEESAW_CROSS);
                 return TRUE;
             }
         case AGILITY_KIND_BAR_B:
-            SetDogState(dog, 0x4ee);
+            SetDogState(dog, DOG_STATE_AGILITY_BAR_B_WEAVE);
             return TRUE;
     }
     return FALSE;
@@ -534,16 +536,16 @@ void UpdateAgilityDogRun(struct DogObject *dog) {
         if (GetDogTargetSpot(dog) != NULL) {
             switch (PickRandomBelow_inline(4)) {
                 case 0:
-                    SetDogState(dog, 0x4d5);
+                    SetDogState(dog, DOG_STATE_AGILITY_WANDER_WALK);
                     return;
                 case 1:
-                    SetDogState(dog, 0x4d6);
+                    SetDogState(dog, DOG_STATE_AGILITY_WANDER_TROT);
                     return;
                 case 2:
-                    SetDogState(dog, 0x4d7);
+                    SetDogState(dog, DOG_STATE_AGILITY_WANDER_RUN);
                     return;
                 case 3:
-                    SetDogState(dog, 0x4d8);
+                    SetDogState(dog, DOG_STATE_AGILITY_WANDER_SIZE_RUN);
                     return;
             }
         }
@@ -1073,7 +1075,7 @@ void UpdateDogAgilityHurdleApproach(struct DogObject *dog) {
     if (goalDistance < GetDogBodySize(dog) << 4) {
         skill = GetDogAgilitySkill(dog, 0);
         if (skill < PickRandomBelow_inline(0x3e8)) {
-            SetDogState(dog, 0x4e7);
+            SetDogState(dog, DOG_STATE_AGILITY_HURDLE_WAIT);
             return;
         }
         SetDogState(dog, PickAgilityLeapState(dog));
@@ -1082,7 +1084,7 @@ void UpdateDogAgilityHurdleApproach(struct DogObject *dog) {
     if (isLinedUp && distance < leapRange) {
         skill = GetDogAgilitySkill(dog, 0);
         if (skill < PickRandomBelow_inline(0x3e8)) {
-            SetDogState(dog, 0x4e7);
+            SetDogState(dog, DOG_STATE_AGILITY_HURDLE_WAIT);
             return;
         }
         SetDogState(dog, PickAgilityLeapState(dog));
@@ -1366,7 +1368,7 @@ void UpdateDogAgilityTunnelApproach(struct DogObject *dog) {
         SetDogBaseAnimByScoreRow3(dog, GetDogAgilitySkill(dog, 1));
     }
     if (isBehind && distance < enterRange) {
-        SetDogState(dog, 0x4e9);
+        SetDogState(dog, DOG_STATE_AGILITY_TUNNEL_INSIDE);
         return;
     }
     if (distance <= giveUpRange) {
@@ -1672,10 +1674,10 @@ void UpdateDogAgilitySeesawApproach(struct DogObject *dog) {
     if (isBehind && distance < enterRange) {
         skill = GetDogAgilitySkill(dog, 2);
         if (skill < PickRandomBelow_inline(0x3e8)) {
-            SetDogState(dog, 0x4ed);
+            SetDogState(dog, DOG_STATE_AGILITY_SEESAW_WAIT);
             return;
         }
-        SetDogState(dog, 0x4ec);
+        SetDogState(dog, DOG_STATE_AGILITY_SEESAW_CROSS);
         return;
     }
     if (distance <= giveUpRange) {

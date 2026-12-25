@@ -5,12 +5,14 @@
 #include "code_02053508.h"
 #include "code_020681f8.h"
 #include "main/code_0204dd00.h"
+#include "ov003/code_02172200.h"
+#include "code_02006fd8.h"
 
 static inline BOOL IsDogInSmellInviteState_inline(struct DogObject *dog) {
     s32 state;
 
     state = dog->mState;
-    return state >= 0x278 && state <= 0x27b;
+    return state >= DOG_STATE_APPROACH_DOG && state <= DOG_STATE_APPROACH_DOG_RUN_AWAY;
 }
 
 BOOL TryEndDogSmellReply(struct DogObject *dog, struct DogObject *other, BOOL needsInviteState) {
@@ -25,7 +27,7 @@ BOOL TryEndDogSmellReply(struct DogObject *dog, struct DogObject *other, BOOL ne
         return TRUE;
     }
     if (dog->mPendingEventKind == 0x1b) {
-        SetDogState(dog, 0x281);
+        SetDogState(dog, DOG_STATE_APPROACHED_CHASE_TAIL);
         dog->mPendingEventKind = 0;
     } else if (other == NULL || (needsInviteState && IsDogInSmellInviteState_inline(other) == FALSE)) {
         FinishDogTarget(dog);
@@ -41,7 +43,7 @@ void UpdateDogApproachedWait(struct DogObject *dog) {
 
     other = GetDogTargetDog(dog);
     if (other != NULL) {
-        if (other->mState == 0x279 && other->mStep != 0) {
+        if (other->mState == DOG_STATE_APPROACH_DOG_SECOND_POINT && other->mStep != 0) {
             isOtherInviting = TRUE;
         } else {
             isOtherInviting = FALSE;
@@ -190,10 +192,10 @@ void UpdateDogCircle(struct DogObject *dog) {
     }
     eventKind = dog->mPendingEventKind;
     if (eventKind == 0x1c) {
-        SetDogState(dog, 0x283);
+        SetDogState(dog, DOG_STATE_CIRCLE_HOP_BACK);
         dog->mPendingEventKind = 0;
     } else if (eventKind == 0x1d) {
-        SetDogState(dog, 0x284);
+        SetDogState(dog, DOG_STATE_CIRCLE_RUN_AWAY);
         dog->mPendingEventKind = 0;
     }
 }
@@ -303,7 +305,7 @@ void UpdateDogCircleRunAway(struct DogObject *dog) {
                 return;
             }
             SetDogTarget(dog, (s16) (s32) otherDog->mDogIndex);
-            SetDogState(dog, 0x273);
+            SetDogState(dog, DOG_STATE_FLEE_RUN_FOR_SIZE);
             SetDogTarget(otherDog, (s16) (s32) dog->mDogIndex);
             RequestDogEvent(otherDog, 0x16);
             return;

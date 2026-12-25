@@ -1,5 +1,6 @@
 #include "main/code_0204e900.h"
 #include "main/code_020208f4.h"
+#include "ov003/code_02172200.h"
 
 static inline BOOL TryStartDogPairState_inline(struct DogObject *dog, struct DogObject *other, s32 state,
                                                s32 eventKind) {
@@ -22,7 +23,7 @@ static inline BOOL SetDogWalkAwayFromDogState_inline(struct DogObject *dog, stru
         return FALSE;
     }
     dog->mOtherDogIndex = GetDogIndex(other);
-    SetDogState(dog, 0x302);
+    SetDogState(dog, DOG_STATE_WALK_AWAY_FROM_DOG);
     return TRUE;
 }
 
@@ -33,7 +34,7 @@ BOOL TryStartDogPairPlayAt100(struct DogObject *dog, struct DogObject *other) {
 
     otherState = other->mState;
     switch (otherState) {
-        case 0x2fe:
+        case DOG_STATE_PAIR_PLAY_WAIT_LOOK_AROUND:
             reaction = PickDogPairReaction(dog, other);
             switch (reaction) {
                 case 1:
@@ -59,9 +60,9 @@ BOOL TryStartDogPairPlayAt100(struct DogObject *dog, struct DogObject *other) {
                     break;
             }
             break;
-        case 0x2ff:
+        case DOG_STATE_PAIR_PLAY_WAIT_WATCH:
             return SetDogWalkAwayFromDogState_inline(dog, other);
-        case 0x300:
+        case DOG_STATE_PAIR_PLAY_WAIT_BACK_OFF_CALL:
             reaction2 = PickDogPairReaction(dog, other);
             switch (reaction2) {
                 case 1:

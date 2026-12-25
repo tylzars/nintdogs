@@ -7,6 +7,8 @@
 #include "code_020681f8.h"
 #include "itcm/code_01ff8058.h"
 #include "main/code_020517c0.h"
+#include "ov003/code_02172200.h"
+#include "code_02006fd8.h"
 
 void UpdateDogCallReplyHopBack(struct DogObject *dog) {
     struct DogObject *other;
@@ -41,7 +43,7 @@ void UpdateDogCallReplyHopBack(struct DogObject *dog) {
     }
     if (other != NULL) {
         otherState = other->mState;
-        if (otherState >= 0x289 && otherState <= 0x28a) {
+        if (otherState >= DOG_STATE_CALL_DOG && otherState <= DOG_STATE_CALL_DOG_FOLLOW) {
             isInState649Or650 = TRUE;
         } else {
             isInState649Or650 = FALSE;
@@ -135,7 +137,7 @@ void UpdateDogFacingReplyWait(struct DogObject *dog) {
     }
     if (other != NULL) {
         otherState = other->mState;
-        if (otherState >= 0x28f && otherState <= 0x290) {
+        if (otherState >= DOG_STATE_FACING_HOP && otherState <= DOG_STATE_FACING_HOP_FOLLOW) {
             isInState655Or656 = TRUE;
         } else {
             isInState655Or656 = FALSE;
@@ -174,7 +176,7 @@ void UpdateDogFacingReplyKeepAway(struct DogObject *dog) {
     }
     if (other != NULL) {
         otherState = other->mState;
-        if (otherState >= 0x28f && otherState <= 0x290) {
+        if (otherState >= DOG_STATE_FACING_HOP && otherState <= DOG_STATE_FACING_HOP_FOLLOW) {
             isInState655Or656 = TRUE;
         } else {
             isInState655Or656 = FALSE;
@@ -206,7 +208,7 @@ void UpdateDogFacingReplyHop(struct DogObject *dog) {
     }
     if (other != NULL) {
         otherState = other->mState;
-        if (otherState >= 0x28f && otherState <= 0x290) {
+        if (otherState >= DOG_STATE_FACING_HOP && otherState <= DOG_STATE_FACING_HOP_FOLLOW) {
             isInState655Or656 = TRUE;
         } else {
             isInState655Or656 = FALSE;
@@ -252,7 +254,7 @@ void UpdateDogFacingReplyHopBack(struct DogObject *dog) {
     }
     if (other != NULL) {
         otherState = other->mState;
-        if (otherState >= 0x28f && otherState <= 0x290) {
+        if (otherState >= DOG_STATE_FACING_HOP && otherState <= DOG_STATE_FACING_HOP_FOLLOW) {
             isInState655Or656 = TRUE;
         } else {
             isInState655Or656 = FALSE;
@@ -343,5 +345,5 @@ void UpdateDogBesideApproach(struct DogObject *dog) {
         SetDogTarget(other, (s16) (s32) dog->mDogIndex);
         RequestDogEvent(other, 0x10);
     }
-    SetDogState(dog, 0x296);
+    SetDogState(dog, DOG_STATE_BESIDE_AU_START);
 }

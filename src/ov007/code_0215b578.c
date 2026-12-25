@@ -279,7 +279,7 @@ void ReceiveRelayBlockMessage(WBTCommand *message) {
     aid = WBT_AidbitmapToAid(message->mPeerBmp);
     event = message->mEvent;
     switch (event) {
-        case 0xa:
+        case BLOCK_EVENT_USER_BYTE:
             userData = message->mData.mUserData.mData[0];
             switch (userData) {
                 case 1:
@@ -290,14 +290,14 @@ void ReceiveRelayBlockMessage(WBTCommand *message) {
                     break;
             }
             return;
-        case 8:
+        case BLOCK_EVENT_SEND_DONE:
             if (message->mData.mPrepareSendData.mBlockId < 0x3e8) {
                 return;
             }
             gRelayP2pWork->mBtState = BT_STATE_READY;
             gRelayP2pWork->mSendDone = TRUE;
             return;
-        case 3:
+        case BLOCK_EVENT_BLOCK_COUNT:
             if (message->mTargetBmp != 0) {
                 return;
             }
@@ -307,7 +307,7 @@ void ReceiveRelayBlockMessage(WBTCommand *message) {
                 gRelayP2pWork->mBtState = BT_STATE_ERROR;
             }
             return;
-        case 7:
+        case BLOCK_EVENT_BLOCK_NODE:
             if (message->mTargetBmp != 0) {
                 return;
             }
@@ -320,14 +320,14 @@ void ReceiveRelayBlockMessage(WBTCommand *message) {
             }
             gRelayBlockRequestTick = OS_GetTick();
             return;
-        case 5:
+        case BLOCK_EVENT_BLOCK_DATA:
             if (message->mTargetBmp != 0) {
                 return;
             }
             gRelayP2pWork->mBtState = BT_STATE_READY;
             gRelayP2pWork->mRecvDone = TRUE;
             return;
-        case 0xb:
+        case BLOCK_EVENT_BYTE_SENT:
             doneRelay = gRelayP2pWork;
             userValue = doneRelay->mOutgoingUserByte;
             switch (userValue) {
@@ -339,7 +339,7 @@ void ReceiveRelayBlockMessage(WBTCommand *message) {
                     break;
             }
             return;
-        case 0x10:
+        case BLOCK_EVENT_RESET:
             gRelayP2pWork->mBtState = BT_STATE_READY;
             return;
         case 0:

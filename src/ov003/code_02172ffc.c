@@ -1,6 +1,7 @@
 #include "ov003/code_02172ffc.h"
 #include "main/code_020208f4.h"
 #include "ov003/code_021734f8.h"
+#include "ov003/code_02172200.h"
 
 void UpdateDogFollowItemThreaten(struct DogObject *dog) {
     UpdateDogFollowItem(dog, 0x3b0, 0, 0x300, TRUE, TRUE, TRUE, TRUE, FALSE);
@@ -23,7 +24,7 @@ void UpdateDogFollowItemHopBack(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState(dog, 0x3b0);
+    SetDogState(dog, DOG_STATE_FOLLOW_ITEM_THREATEN);
 }
 
 void UpdateDogFollowItemPull(struct DogObject *dog) {
@@ -46,7 +47,7 @@ static inline void UpdateDogFollowItemPullSideState_inline(struct DogObject *dog
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState(dog, 0x3b2);
+    SetDogState(dog, DOG_STATE_FOLLOW_ITEM_PULL);
 }
 
 void UpdateDogFollowItemPullLeft(struct DogObject *dog) {
@@ -72,7 +73,7 @@ void UpdateDogFollowItemHopLeft(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState(dog, 0x3b0);
+    SetDogState(dog, DOG_STATE_FOLLOW_ITEM_THREATEN);
 }
 
 void UpdateDogFollowItemHopRight(struct DogObject *dog) {
@@ -86,5 +87,5 @@ void UpdateDogFollowItemHopRight(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState(dog, 0x3b0);
+    SetDogState(dog, DOG_STATE_FOLLOW_ITEM_THREATEN);
 }

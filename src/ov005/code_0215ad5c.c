@@ -11,6 +11,7 @@
 #include "main/code_020dc7dc.h"
 #include "code_020a60fc.h"
 #include "code_020748c0.h"
+#include "ov003/code_02172200.h"
 
 void UpdateDogBathWaitA(struct DogObject *dog) {
     s32 itemIndex;
@@ -40,10 +41,10 @@ void UpdateDogBathWaitA(struct DogObject *dog) {
         default:
             return;
         case 0:
-            SetDogState(dog, 0x43e);
+            SetDogState(dog, DOG_STATE_BATH_WAIT_B);
             return;
         case 1:
-            SetDogState(dog, 0x43f);
+            SetDogState(dog, DOG_STATE_BATH_WAIT_C);
             return;
     }
 }
@@ -55,7 +56,7 @@ void UpdateDogBathWaitB(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState(dog, 0x43d);
+    SetDogState(dog, DOG_STATE_BATH_WAIT_A);
 }
 
 void UpdateDogBathWaitC(struct DogObject *dog) {
@@ -65,7 +66,7 @@ void UpdateDogBathWaitC(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState(dog, 0x43d);
+    SetDogState(dog, DOG_STATE_BATH_WAIT_A);
 }
 
 void UpdateDogBathWaitE(struct DogObject *dog) {
@@ -73,7 +74,7 @@ void UpdateDogBathWaitE(struct DogObject *dog) {
     if (dog->mStateFrames <= 0x50) {
         return;
     }
-    SetDogState(dog, 0x43d);
+    SetDogState(dog, DOG_STATE_BATH_WAIT_A);
 }
 
 void UpdateDogBathTouch(struct DogObject *dog, Vec3 *point, s32 radiusScale) {
@@ -174,10 +175,10 @@ void UpdateDogBathTouch(struct DogObject *dog, Vec3 *point, s32 radiusScale) {
     awayFrames = dog->mCounters.mOffPointFrames;
     if (awayFrames > 0x14) {
         if ((gFieldControl->mTouch.mFlags & 1) != 0) {
-            SetDogState(dog, 0x43d);
+            SetDogState(dog, DOG_STATE_BATH_WAIT_A);
             return;
         }
-        SetDogState(dog, 0x440);
+        SetDogState(dog, DOG_STATE_BATH_WAIT_E);
         return;
     }
     if (((gFieldControl->mTouch.mFlags & 2) != 0 || awayFrames > 1) && SetDogStateByTouchPoint(dog, TRUE)) {
@@ -208,7 +209,7 @@ void UpdateDogBathTouch(struct DogObject *dog, Vec3 *point, s32 radiusScale) {
     if (stat5 <= GetDogStat5HighLimit(dog)) {
         return;
     }
-    SetDogState(dog, 0x440);
+    SetDogState(dog, DOG_STATE_BATH_WAIT_E);
 }
 
 void UpdateDogBathTouchHead(struct DogObject *dog) {

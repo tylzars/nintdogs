@@ -1,5 +1,6 @@
 #include "main/code_02057d5c.h"
 #include "main/code_020208f4.h"
+#include "ov003/code_02172200.h"
 
 BOOL PickDogCondition0OtherDogState(struct DogObject *dog, struct DogObject *other, s32 extraRollRange) {
     s32 reaction;
@@ -23,12 +24,12 @@ BOOL PickDogCondition0OtherDogState(struct DogObject *dog, struct DogObject *oth
                         return FALSE;
                     }
                     dog->mOtherDogIndex = GetDogIndex(other);
-                    SetDogState(dog, 0x304);
+                    SetDogState(dog, DOG_STATE_SIDE_HOP_AT_OTHER_DOG);
                     return TRUE;
                 case 1:
                     if (other && GetDogAnimSubPose(dog) == 0) {
                         dog->mOtherDogIndex = GetDogIndex(other);
-                        SetDogState(dog, 0x305);
+                        SetDogState(dog, DOG_STATE_PUSH_AT_OTHER_DOG);
                         return TRUE;
                     }
                     return FALSE;
@@ -38,16 +39,16 @@ BOOL PickDogCondition0OtherDogState(struct DogObject *dog, struct DogObject *oth
                         level2 = PickDogRandomLevel(dog);
                         switch (level2) {
                             case 0:
-                                SetDogState(dog, 0x274);
+                                SetDogState(dog, DOG_STATE_SIDESTEP_WALK);
                                 return TRUE;
                             case 1:
-                                SetDogState(dog, 0x275);
+                                SetDogState(dog, DOG_STATE_SIDESTEP_TROT);
                                 return TRUE;
                             case 2:
-                                SetDogState(dog, 0x276);
+                                SetDogState(dog, DOG_STATE_SIDESTEP_RUN);
                                 return TRUE;
                             case 3:
-                                SetDogState(dog, 0x277);
+                                SetDogState(dog, DOG_STATE_SIDESTEP_RUN_FOR_SIZE);
                                 return TRUE;
                         }
                     }
@@ -68,12 +69,12 @@ BOOL PickDogCondition0OtherDogState(struct DogObject *dog, struct DogObject *oth
                         return FALSE;
                     }
                     dog->mOtherDogIndex = GetDogIndex(other);
-                    SetDogState(dog, 0x304);
+                    SetDogState(dog, DOG_STATE_SIDE_HOP_AT_OTHER_DOG);
                     return TRUE;
                 case 1:
                     if (other && GetDogAnimSubPose(dog) == 0) {
                         dog->mOtherDogIndex = GetDogIndex(other);
-                        SetDogState(dog, 0x305);
+                        SetDogState(dog, DOG_STATE_PUSH_AT_OTHER_DOG);
                         return TRUE;
                     }
                     return FALSE;
@@ -83,16 +84,16 @@ BOOL PickDogCondition0OtherDogState(struct DogObject *dog, struct DogObject *oth
                         level1 = PickDogRandomLevel(dog);
                         switch (level1) {
                             case 0:
-                                SetDogState(dog, 0x274);
+                                SetDogState(dog, DOG_STATE_SIDESTEP_WALK);
                                 return TRUE;
                             case 1:
-                                SetDogState(dog, 0x275);
+                                SetDogState(dog, DOG_STATE_SIDESTEP_TROT);
                                 return TRUE;
                             case 2:
-                                SetDogState(dog, 0x276);
+                                SetDogState(dog, DOG_STATE_SIDESTEP_RUN);
                                 return TRUE;
                             case 3:
-                                SetDogState(dog, 0x277);
+                                SetDogState(dog, DOG_STATE_SIDESTEP_RUN_FOR_SIZE);
                                 return TRUE;
                         }
                     }
@@ -113,12 +114,12 @@ BOOL PickDogCondition0OtherDogState(struct DogObject *dog, struct DogObject *oth
                         return FALSE;
                     }
                     dog->mOtherDogIndex = GetDogIndex(other);
-                    SetDogState(dog, 0x304);
+                    SetDogState(dog, DOG_STATE_SIDE_HOP_AT_OTHER_DOG);
                     return TRUE;
                 case 1:
                     if (other && GetDogAnimSubPose(dog) == 0) {
                         dog->mOtherDogIndex = GetDogIndex(other);
-                        SetDogState(dog, 0x305);
+                        SetDogState(dog, DOG_STATE_PUSH_AT_OTHER_DOG);
                         return TRUE;
                     }
                     return FALSE;
@@ -127,14 +128,14 @@ BOOL PickDogCondition0OtherDogState(struct DogObject *dog, struct DogObject *oth
                         return FALSE;
                     }
                     dog->mOtherDogIndex = GetDogIndex(other);
-                    SetDogState(dog, 0x306);
+                    SetDogState(dog, DOG_STATE_FACE_OTHER_DOG);
                     return TRUE;
                 case 3:
                     if (!other) {
                         return FALSE;
                     }
                     dog->mOtherDogIndex = GetDogIndex(other);
-                    SetDogState(dog, 0x307);
+                    SetDogState(dog, DOG_STATE_FACE_OTHER_DOG_BOW);
                     return TRUE;
                 case 4:
                     if (other) {
@@ -142,16 +143,16 @@ BOOL PickDogCondition0OtherDogState(struct DogObject *dog, struct DogObject *oth
                         level0 = PickDogRandomLevel(dog);
                         switch (level0) {
                             case 0:
-                                SetDogState(dog, 0x274);
+                                SetDogState(dog, DOG_STATE_SIDESTEP_WALK);
                                 return TRUE;
                             case 1:
-                                SetDogState(dog, 0x275);
+                                SetDogState(dog, DOG_STATE_SIDESTEP_TROT);
                                 return TRUE;
                             case 2:
-                                SetDogState(dog, 0x276);
+                                SetDogState(dog, DOG_STATE_SIDESTEP_RUN);
                                 return TRUE;
                             case 3:
-                                SetDogState(dog, 0x277);
+                                SetDogState(dog, DOG_STATE_SIDESTEP_RUN_FOR_SIZE);
                                 return TRUE;
                         }
                     }

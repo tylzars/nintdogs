@@ -1,5 +1,7 @@
 #include "ov003/code_0216a460.h"
 #include "main/code_020208f4.h"
+#include "ov003/code_02172200.h"
+#include "code_02006fd8.h"
 
 void EnterDogFocusTouchHeadStand(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
@@ -105,7 +107,8 @@ static inline void EnterDogUntouchedBellyUp_inline(struct DogObject *dog, s32 an
 
     dog->mNextAnimIds[0] = animId;
     prevState = dog->mPrevState;
-    lookMode = prevState == 0x1ce || prevState == 0x1cf ? 0 : 9;
+    lookMode =
+        prevState == DOG_STATE_TRICK_BELLY_UP_M_TO_RIGHT || prevState == DOG_STATE_TRICK_BELLY_UP_M_TO_LEFT ? 0 : 9;
     dog->mLookMode = lookMode;
     dog->mSwingKind = 9;
     SetDogSlowTurnMotion(dog);

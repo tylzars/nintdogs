@@ -5,6 +5,7 @@
 #include "registers.h"
 #include "main/code_020dc7dc.h"
 #include "code_020748c0.h"
+#include "ov003/code_02172200.h"
 
 // Runs one frame of a pose state and says whether it changed the state.
 BOOL UpdateDogPoseTouchState(struct DogObject *dog, s32 pose, BOOL setState) {
@@ -116,7 +117,7 @@ void UpdateDogLieBLDownRight(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState(dog, 0x20d);
+    SetDogState(dog, DOG_STATE_LIE_BL_BELLY_UP_RIGHT_A);
 }
 
 void UpdateDogLieBLDownLeft(struct DogObject *dog) {
@@ -139,7 +140,7 @@ void UpdateDogLieBLDownLeft(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState(dog, 0x20e);
+    SetDogState(dog, DOG_STATE_LIE_BL_BELLY_UP_LEFT_A);
 }
 
 void UpdateDogLieBLBellyUpA(struct DogObject *dog) {
@@ -157,13 +158,13 @@ void UpdateDogLieBLBellyUpA(struct DogObject *dog) {
     roll = PickRandomBelow_inline(0xa);
     switch (roll) {
         case 0:
-            SetDogState(dog, 0x215);
+            SetDogState(dog, DOG_STATE_LIE_BL_ROLL_RANDOM_LEFT);
             return;
         case 1:
-            SetDogState(dog, 0x216);
+            SetDogState(dog, DOG_STATE_LIE_BL_ROLL_RANDOM_RIGHT);
             return;
         case 2:
-            SetDogState(dog, 0x217);
+            SetDogState(dog, DOG_STATE_LIE_BL_KICK);
             return;
         case 3:
             SetDogState(dog, (s16) (dog->mEventValue + 0x218));
@@ -192,7 +193,7 @@ void UpdateDogLieBLRollToWaitLeft(struct DogObject *dog) {
     if (!IsDogAnimFrame(dog, 0x41)) {
         return;
     }
-    SetDogState(dog, 0x211);
+    SetDogState(dog, DOG_STATE_LIE_BL_WAIT_LEFT);
 }
 
 void UpdateDogLieBLRollToWaitRight(struct DogObject *dog) {
@@ -202,7 +203,7 @@ void UpdateDogLieBLRollToWaitRight(struct DogObject *dog) {
     if (!IsDogAnimFrame(dog, 0x10)) {
         return;
     }
-    SetDogState(dog, 0x212);
+    SetDogState(dog, DOG_STATE_LIE_BL_WAIT_RIGHT);
 }
 
 static inline void UpdateDogLieBLWait_inline(struct DogObject *dog) {
@@ -242,7 +243,7 @@ void UpdateDogLieBLRollToBellyUpRight(struct DogObject *dog) {
     if (!IsDogAnimFrame(dog, 0x5e)) {
         return;
     }
-    SetDogState(dog, 0x20d);
+    SetDogState(dog, DOG_STATE_LIE_BL_BELLY_UP_RIGHT_A);
 }
 
 void UpdateDogLieBLRollToBellyUpLeft(struct DogObject *dog) {
@@ -252,7 +253,7 @@ void UpdateDogLieBLRollToBellyUpLeft(struct DogObject *dog) {
     if (!IsDogAnimFrame(dog, 0x2e)) {
         return;
     }
-    SetDogState(dog, 0x20e);
+    SetDogState(dog, DOG_STATE_LIE_BL_BELLY_UP_LEFT_A);
 }
 
 void UpdateDogLieBLRollRandom(struct DogObject *dog, s32 pose) {
@@ -262,19 +263,19 @@ void UpdateDogLieBLRollRandom(struct DogObject *dog, s32 pose) {
     }
     if (dog->mEventValue == 1 && IsDogAnimFrame(dog, 0x10)) {
         if (PickRandomBelow_inline(2) != 0 || dog->mAction == 4) {
-            SetDogState(dog, 0x212);
+            SetDogState(dog, DOG_STATE_LIE_BL_WAIT_RIGHT);
             return;
         }
     }
     if (dog->mEventValue == 1 && IsDogAnimFrame(dog, 0x2e)) {
         if (PickRandomBelow_inline(2) != 0) {
-            SetDogState(dog, 0x20e);
+            SetDogState(dog, DOG_STATE_LIE_BL_BELLY_UP_LEFT_A);
             return;
         }
     }
     if (dog->mEventValue == 0 && IsDogAnimFrame(dog, 0x41)) {
         if (PickRandomBelow_inline(2) != 0 || dog->mAction == 4) {
-            SetDogState(dog, 0x211);
+            SetDogState(dog, DOG_STATE_LIE_BL_WAIT_LEFT);
             return;
         }
     }
@@ -287,7 +288,7 @@ void UpdateDogLieBLRollRandom(struct DogObject *dog, s32 pose) {
     if (PickRandomBelow_inline(2) == 0) {
         return;
     }
-    SetDogState(dog, 0x20d);
+    SetDogState(dog, DOG_STATE_LIE_BL_BELLY_UP_RIGHT_A);
 }
 
 void UpdateDogLieBLRollRandomLeft(struct DogObject *dog) {
@@ -311,8 +312,8 @@ void UpdateDogLieBLKick(struct DogObject *dog) {
         return;
     }
     if (dog->mEventValue == 0) {
-        SetDogState(dog, 0x20d);
+        SetDogState(dog, DOG_STATE_LIE_BL_BELLY_UP_RIGHT_A);
         return;
     }
-    SetDogState(dog, 0x20e);
+    SetDogState(dog, DOG_STATE_LIE_BL_BELLY_UP_LEFT_A);
 }

@@ -1,6 +1,8 @@
 #include "ov003/code_02187360.h"
 #include "ov003/code_0217fa7c.h"
 #include "ov003/code_02189794.h"
+#include "ov003/code_02172200.h"
+#include "ov003/code_0218c834.h"
 
 BOOL UpdateDogPoseState(struct DogObject *dog, s32 pose, s32 pressMask, BOOL isDone) {
     s32 touchedSpot;
@@ -27,16 +29,16 @@ BOOL UpdateDogPoseState(struct DogObject *dog, s32 pose, s32 pressMask, BOOL isD
         if (dog->mConditionKind == 2) {
             switch (pose) {
                 case 5:
-                    SetDogState(dog, 0x37c);
+                    SetDogState(dog, DOG_STATE_POSE_LIE_LEFT_TO_STAND);
                     break;
                 case 6:
-                    SetDogState(dog, 0x37d);
+                    SetDogState(dog, DOG_STATE_POSE_LIE_RIGHT_TO_STAND);
                     break;
                 case 7:
-                    SetDogState(dog, 0x37e);
+                    SetDogState(dog, DOG_STATE_POSE_BELLY_UP_LEFT_TO_STAND);
                     break;
                 case 8:
-                    SetDogState(dog, 0x37f);
+                    SetDogState(dog, DOG_STATE_POSE_BELLY_UP_RIGHT_TO_STAND);
                     break;
                 case 0:
                 case 1:
@@ -44,7 +46,7 @@ BOOL UpdateDogPoseState(struct DogObject *dog, s32 pose, s32 pressMask, BOOL isD
                 case 3:
                 case 4:
                 default:
-                    SetDogState(dog, 0x380);
+                    SetDogState(dog, DOG_STATE_POSE_THREATEN);
                     break;
             }
         } else {

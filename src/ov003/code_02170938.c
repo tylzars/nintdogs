@@ -1,53 +1,54 @@
 #include "ov003/code_02170938.h"
 #include "code_020a5ee4.h"
 #include "ov003/code_02172200.h"
+#include "code_02006fd8.h"
 
 void UpdateDogLessonNotYetSleepRightB(struct DogObject *dog) {
     BOOL done;
     s32 state;
 
-    done = UpdateDogLessonPose(dog, 0x1c, -1, 0x2000);
+    done = UpdateDogLessonPose(dog, DOG_STATE_LESSON_LEARNED_SLEEP_RIGHT_B, -1, 0x2000);
     state = dog->mState;
-    if (state >= 0x10 && state <= 0x1e) {
+    if (state >= DOG_STATE_LESSON_LEARNED_STAND && state <= DOG_STATE_LESSON_LEARNED_BELLY_UP_RIGHT) {
         return;
     }
     if (!done) {
         return;
     }
     RequestDogCameraView2_inline(dog);
-    SetDogStateByTrick_inline(dog, 0xc);
+    SetDogStateByTrick_inline(dog, DOG_STATE_SLEEP_RIGHT_B);
 }
 
 void UpdateDogLessonNotYetBellyUpLeft(struct DogObject *dog) {
     BOOL done;
     s32 state;
 
-    done = UpdateDogLessonPose(dog, 0x1d, 0x189, 0x8000);
+    done = UpdateDogLessonPose(dog, DOG_STATE_LESSON_LEARNED_BELLY_UP_LEFT, 0x189, 0x8000);
     state = dog->mState;
-    if (state >= 0x10 && state <= 0x1e) {
+    if (state >= DOG_STATE_LESSON_LEARNED_STAND && state <= DOG_STATE_LESSON_LEARNED_BELLY_UP_RIGHT) {
         return;
     }
     if (!done) {
         return;
     }
     RequestDogCameraView2_inline(dog);
-    SetDogStateByTrick_inline(dog, 0xd);
+    SetDogStateByTrick_inline(dog, DOG_STATE_BELLY_UP_LEFT_A);
 }
 
 void UpdateDogLessonNotYetBellyUpRight(struct DogObject *dog) {
     BOOL done;
     s32 state;
 
-    done = UpdateDogLessonPose(dog, 0x1e, 0x18a, 0x8000);
+    done = UpdateDogLessonPose(dog, DOG_STATE_LESSON_LEARNED_BELLY_UP_RIGHT, 0x18a, 0x8000);
     state = dog->mState;
-    if (state >= 0x10 && state <= 0x1e) {
+    if (state >= DOG_STATE_LESSON_LEARNED_STAND && state <= DOG_STATE_LESSON_LEARNED_BELLY_UP_RIGHT) {
         return;
     }
     if (!done) {
         return;
     }
     RequestDogCameraView2_inline(dog);
-    SetDogStateByTrick_inline(dog, 0xe);
+    SetDogStateByTrick_inline(dog, DOG_STATE_BELLY_UP_RIGHT_A);
 }
 
 void UpdateDogLessonFailedStand(struct DogObject *dog) {
@@ -55,7 +56,7 @@ void UpdateDogLessonFailedStand(struct DogObject *dog) {
         return;
     }
     RequestDogCameraView2_inline(dog);
-    SetDogStateByTrick_inline(dog, 0);
+    SetDogStateByTrick_inline(dog, DOG_STATE_WAIT_A);
 }
 
 void UpdateDogLessonFailedSit(struct DogObject *dog) {
@@ -63,7 +64,7 @@ void UpdateDogLessonFailedSit(struct DogObject *dog) {
         return;
     }
     RequestDogCameraView2_inline(dog);
-    SetDogStateByTrick_inline(dog, 1);
+    SetDogStateByTrick_inline(dog, DOG_STATE_SIT_A);
 }
 
 void UpdateDogLessonFailedSitLeft(struct DogObject *dog) {
@@ -71,7 +72,7 @@ void UpdateDogLessonFailedSitLeft(struct DogObject *dog) {
         return;
     }
     RequestDogCameraView2_inline(dog);
-    SetDogStateByTrick_inline(dog, 2);
+    SetDogStateByTrick_inline(dog, DOG_STATE_SIT_LEFT_B);
 }
 
 void UpdateDogLessonFailedSitRight(struct DogObject *dog) {
@@ -79,7 +80,7 @@ void UpdateDogLessonFailedSitRight(struct DogObject *dog) {
         return;
     }
     RequestDogCameraView2_inline(dog);
-    SetDogStateByTrick_inline(dog, 3);
+    SetDogStateByTrick_inline(dog, DOG_STATE_SIT_RIGHT_B);
 }
 
 void UpdateDogLessonFailedDown(struct DogObject *dog) {
@@ -87,7 +88,7 @@ void UpdateDogLessonFailedDown(struct DogObject *dog) {
         return;
     }
     RequestDogCameraView2_inline(dog);
-    SetDogStateByTrick_inline(dog, 4);
+    SetDogStateByTrick_inline(dog, DOG_STATE_DOWN_A);
 }
 
 void UpdateDogLessonFailedDownLeft(struct DogObject *dog) {
@@ -95,7 +96,7 @@ void UpdateDogLessonFailedDownLeft(struct DogObject *dog) {
         return;
     }
     RequestDogCameraView2_inline(dog);
-    SetDogStateByTrick_inline(dog, 5);
+    SetDogStateByTrick_inline(dog, DOG_STATE_DOWN_LEFT_A);
 }
 
 void UpdateDogLessonFailedDownRight(struct DogObject *dog) {
@@ -103,7 +104,7 @@ void UpdateDogLessonFailedDownRight(struct DogObject *dog) {
         return;
     }
     RequestDogCameraView2_inline(dog);
-    SetDogStateByTrick_inline(dog, 6);
+    SetDogStateByTrick_inline(dog, DOG_STATE_DOWN_RIGHT_A);
 }
 
 void UpdateDogLessonFailedLieLeft(struct DogObject *dog) {
@@ -111,7 +112,7 @@ void UpdateDogLessonFailedLieLeft(struct DogObject *dog) {
         return;
     }
     RequestDogCameraView2_inline(dog);
-    SetDogStateByTrick_inline(dog, 7);
+    SetDogStateByTrick_inline(dog, DOG_STATE_LIE_LEFT_A);
 }
 
 void UpdateDogLessonFailedLieRight(struct DogObject *dog) {
@@ -119,7 +120,7 @@ void UpdateDogLessonFailedLieRight(struct DogObject *dog) {
         return;
     }
     RequestDogCameraView2_inline(dog);
-    SetDogStateByTrick_inline(dog, 8);
+    SetDogStateByTrick_inline(dog, DOG_STATE_LIE_RIGHT_A);
 }
 
 void UpdateDogLessonFailedSleepLeftA(struct DogObject *dog) {
@@ -127,7 +128,7 @@ void UpdateDogLessonFailedSleepLeftA(struct DogObject *dog) {
         return;
     }
     RequestDogCameraView2_inline(dog);
-    SetDogStateByTrick_inline(dog, 9);
+    SetDogStateByTrick_inline(dog, DOG_STATE_SLEEP_LEFT_A);
 }
 
 void UpdateDogLessonFailedSleepRightA(struct DogObject *dog) {
@@ -135,7 +136,7 @@ void UpdateDogLessonFailedSleepRightA(struct DogObject *dog) {
         return;
     }
     RequestDogCameraView2_inline(dog);
-    SetDogStateByTrick_inline(dog, 0xa);
+    SetDogStateByTrick_inline(dog, DOG_STATE_SLEEP_RIGHT_A);
 }
 
 void UpdateDogLessonFailedSleepLeftB(struct DogObject *dog) {
@@ -143,7 +144,7 @@ void UpdateDogLessonFailedSleepLeftB(struct DogObject *dog) {
         return;
     }
     RequestDogCameraView2_inline(dog);
-    SetDogStateByTrick_inline(dog, 0xb);
+    SetDogStateByTrick_inline(dog, DOG_STATE_SLEEP_LEFT_B);
 }
 
 void UpdateDogLessonFailedSleepRightB(struct DogObject *dog) {
@@ -151,7 +152,7 @@ void UpdateDogLessonFailedSleepRightB(struct DogObject *dog) {
         return;
     }
     RequestDogCameraView2_inline(dog);
-    SetDogStateByTrick_inline(dog, 0xc);
+    SetDogStateByTrick_inline(dog, DOG_STATE_SLEEP_RIGHT_B);
 }
 
 void UpdateDogLessonFailedBellyUpLeft(struct DogObject *dog) {
@@ -159,5 +160,5 @@ void UpdateDogLessonFailedBellyUpLeft(struct DogObject *dog) {
         return;
     }
     RequestDogCameraView2_inline(dog);
-    SetDogStateByTrick_inline(dog, 0xd);
+    SetDogStateByTrick_inline(dog, DOG_STATE_BELLY_UP_LEFT_A);
 }

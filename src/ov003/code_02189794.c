@@ -6,6 +6,8 @@
 #include "ov003/code_0218b5b8.h"
 #include "main/code_020dc7dc.h"
 #include "code_020748c0.h"
+#include "ov003/code_02172200.h"
+#include "code_02006fd8.h"
 
 void UpdateDogTapCameraReset(struct DogObject *dog, BOOL skipTaps) {
     struct DogCamera *camera;
@@ -304,16 +306,16 @@ void UpdateDogFocusTouch(struct DogObject *dog) {
         level = PickDogRandomLevel(dog);
         switch (level) {
             case 0:
-                SetDogState(dog, 0x30f);
+                SetDogState(dog, DOG_STATE_TO_EDGE_WALK);
                 break;
             case 1:
-                SetDogState(dog, 0x311);
+                SetDogState(dog, DOG_STATE_TO_EDGE_TROT);
                 break;
             case 2:
-                SetDogState(dog, 0x312);
+                SetDogState(dog, DOG_STATE_TO_EDGE_RUN);
                 break;
             case 3:
-                SetDogState(dog, 0x313);
+                SetDogState(dog, DOG_STATE_TO_EDGE_RUN_FOR_SIZE);
                 break;
         }
         if (dog->mAction == 1) {
@@ -328,7 +330,7 @@ void UpdateDogFocusTouch(struct DogObject *dog) {
     }
     if (IsAnotherDogFocused(dog)) {
         CancelFocusDogReservation(dog->mDogIndex);
-        SetDogState(dog, 0x35a);
+        SetDogState(dog, DOG_STATE_WATCH_FOCUS_TROT);
         RemoveDogFromFrontRow(dog);
         return;
     }

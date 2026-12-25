@@ -1,5 +1,6 @@
 #include "code_0204f784.h"
 #include "main/code_020208f4.h"
+#include "ov003/code_02172200.h"
 
 BOOL StartDogPairReplyState(struct DogObject *dog) {
     struct DogObject *other;
@@ -14,7 +15,7 @@ BOOL StartDogPairReplyState(struct DogObject *dog) {
     }
     if (IsDogKindReplaced(dog)) {
         if (GetDogAnimSubPose(dog) == 0) {
-            SetDogState(dog, 0x2fe);
+            SetDogState(dog, DOG_STATE_PAIR_PLAY_WAIT_LOOK_AROUND);
         }
         return TRUE;
     }
@@ -22,16 +23,16 @@ BOOL StartDogPairReplyState(struct DogObject *dog) {
     switch (reaction) {
         case 2:
             if (GetDogAnimSubPose(dog) == 0) {
-                SetDogState(dog, 0x2ff);
+                SetDogState(dog, DOG_STATE_PAIR_PLAY_WAIT_WATCH);
             }
             return TRUE;
         case 1:
             if (GetDogAnimSubPose(dog) == 0) {
-                SetDogState(dog, 0x2fe);
+                SetDogState(dog, DOG_STATE_PAIR_PLAY_WAIT_LOOK_AROUND);
             }
             return TRUE;
         case 0:
-            SetDogState(dog, 0x300);
+            SetDogState(dog, DOG_STATE_PAIR_PLAY_WAIT_BACK_OFF_CALL);
             return TRUE;
     }
     return FALSE;

@@ -12,15 +12,6 @@
 #include "code_020bd3bc.h"
 #include "tick_counter_and_alarm_init.h"
 
-#define BLOCK_BT_READY 0
-#define BLOCK_BT_ERROR 2
-#define BLOCK_EVENT_USER_BYTE 0xa
-#define BLOCK_EVENT_SEND_DONE 8
-#define BLOCK_EVENT_BLOCK_COUNT 3
-#define BLOCK_EVENT_BLOCK_NODE 7
-#define BLOCK_EVENT_BLOCK_DATA 5
-#define BLOCK_EVENT_BYTE_SENT 0xb
-#define BLOCK_EVENT_RESET 0x10
 #define BLOCK_ID 0x438
 #define BLOCK_SEND_DONE_ID_MIN 0x3e8
 #define PICTOCHAT_SEEN_FRAMES 0x3c

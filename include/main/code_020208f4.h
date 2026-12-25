@@ -6,6 +6,8 @@
 #include "code_02089c24.h"
 #include "code_02093754.h"
 #include "code_02090d30.h"
+#include "main/code_020dbb00.h"
+#include "ov003/code_02172200.h"
 
 struct DogLoader;
 struct ItemObject;
@@ -1112,22 +1114,22 @@ static inline void SetDogStateByRandomLevel_inline(struct DogObject *dog) {
 
     fieldMode = gFieldSetup->mMode;
     if (fieldMode == 1 || fieldMode == 4) {
-        SetDogState(dog, 0x3ab);
+        SetDogState(dog, DOG_STATE_SCATTERED_VIEW_SPOT_WALK);
         return;
     }
     level = PickDogRandomLevel(dog);
     switch (level) {
         case 0:
-            SetDogState(dog, 0x3ab);
+            SetDogState(dog, DOG_STATE_SCATTERED_VIEW_SPOT_WALK);
             return;
         case 1:
-            SetDogState(dog, 0x3ad);
+            SetDogState(dog, DOG_STATE_SCATTERED_VIEW_SPOT_TROT);
             return;
         case 2:
-            SetDogState(dog, 0x3ae);
+            SetDogState(dog, DOG_STATE_SCATTERED_VIEW_SPOT_RUN_A);
             return;
         case 3:
-            SetDogState(dog, 0x3af);
+            SetDogState(dog, DOG_STATE_SCATTERED_VIEW_SPOT_RUN_FOR_SIZE);
             return;
         default:
             return;
@@ -1154,7 +1156,7 @@ static inline s32 TryStartDogPairBeside_inline(struct DogObject *dog) {
         return 0;
     }
     dog->mEventValue = PickDogReaction(dog, target);
-    SetDogState(dog, 0x295);
+    SetDogState(dog, DOG_STATE_BESIDE_APPROACH);
     return 1;
 }
 
@@ -1168,7 +1170,7 @@ static inline s32 TryStartDogPairCall_inline(struct DogObject *dog) {
     if (!target) {
         return 0;
     }
-    SetDogState(dog, 0x289);
+    SetDogState(dog, DOG_STATE_CALL_DOG);
     return 1;
 }
 
@@ -1182,7 +1184,7 @@ static inline s32 TryStartDogPairFacingHop_inline(struct DogObject *dog) {
     if (!target) {
         return 0;
     }
-    SetDogState(dog, 0x28f);
+    SetDogState(dog, DOG_STATE_FACING_HOP);
     return 1;
 }
 
@@ -1196,7 +1198,7 @@ static inline s32 TryStartDogPairCircle_inline(struct DogObject *dog) {
     if (!target) {
         return 0;
     }
-    SetDogState(dog, 0x282);
+    SetDogState(dog, DOG_STATE_CIRCLE);
     return 1;
 }
 
@@ -1205,7 +1207,7 @@ static inline void SetDogStateByTrick_inline(struct DogObject *dog, s32 state) {
 
     trickId = dog->mLessonTrickId;
     if (trickId >= 0x4f && trickId < 0x63) {
-        SetDogState(dog, 0x438);
+        SetDogState(dog, DOG_STATE_SIT_SING_NOTES);
         return;
     }
     SetDogState(dog, state);
@@ -1239,7 +1241,7 @@ static inline s32 TryStartDogPairChase_inline(struct DogObject *dog, struct DogO
         return 0;
     }
     SetDogTarget(dog, (s16) (s32) otherDog->mDogIndex);
-    SetDogState(dog, 0x26f);
+    SetDogState(dog, DOG_STATE_CHASE_RUN_FOR_SIZE);
     SetDogTarget(otherDog, (s16) (s32) dog->mDogIndex);
     RequestDogEvent(otherDog, 0x18);
     return 1;
@@ -1253,7 +1255,7 @@ static inline s32 TryStartDogPairFlee_inline(struct DogObject *dog, struct DogOb
         return 0;
     }
     SetDogTarget(dog, (s16) (s32) otherDog->mDogIndex);
-    SetDogState(dog, 0x273);
+    SetDogState(dog, DOG_STATE_FLEE_RUN_FOR_SIZE);
     SetDogTarget(otherDog, (s16) (s32) dog->mDogIndex);
     RequestDogEvent(otherDog, 0x16);
     return 1;
@@ -1325,10 +1327,10 @@ static inline BOOL TryStartDogStepCallOrHop(struct DogObject *dog) {
     }
     switch (PickRandomBelow_inline(2)) {
         case 0:
-            SetDogState(dog, 0x2cd);
+            SetDogState(dog, DOG_STATE_STEP_CALL_START);
             return 1;
         case 1:
-            SetDogState(dog, 0x2ce);
+            SetDogState(dog, DOG_STATE_STEP_HOP_INTO_DOG);
             return 1;
     }
     return 0;
@@ -1368,10 +1370,10 @@ static inline s32 TryStartDogStepPlay_inline(struct DogObject *dog) {
     }
     switch (PickRandomBelow_inline(2)) {
         case 0:
-            SetDogState(dog, 0x2cd);
+            SetDogState(dog, DOG_STATE_STEP_CALL_START);
             return 1;
         case 1:
-            SetDogState(dog, 0x2ce);
+            SetDogState(dog, DOG_STATE_STEP_HOP_INTO_DOG);
             return 1;
         default:
             return 0;

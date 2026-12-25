@@ -3,6 +3,8 @@
 #include "code_0204e4c4.h"
 #include "code_02056404.h"
 #include "main/code_020554bc.h"
+#include "ov003/code_02172200.h"
+#include "code_02006fd8.h"
 
 void SetDogRandomGesture(struct DogObject *dog) {
     u16 roll;
@@ -230,9 +232,9 @@ BOOL TryStartDogRunSlip(struct DogObject *dog) {
 
     frames = dog->mStateFrames;
     if (frames > 0xa && frames < 0x1e && (animId = dog->mNextAnimIds[0]) >= 0x14 && animId <= 0x16 &&
-        ((prevState = dog->mPrevState) < 0x25e || prevState > 0x25f)) {
+        ((prevState = dog->mPrevState) < 0x25e || prevState > DOG_STATE_RUN_SLIP_C)) {
         if (PickRandomBelow_inline(0x78) == 0) {
-            SetDogState(dog, 0x25e);
+            SetDogState(dog, DOG_STATE_RUN_SLIP_A);
             return TRUE;
         }
     }
@@ -240,7 +242,7 @@ BOOL TryStartDogRunSlip(struct DogObject *dog) {
         (turnKind = dog->mTurnKind) >= 1 && turnKind <= 2 && (lastTurnKind = dog->mStateValue) >= 3 &&
         lastTurnKind <= 4) {
         if (PickRandomBelow_inline(6) == 0) {
-            SetDogState(dog, 0x25f);
+            SetDogState(dog, DOG_STATE_RUN_SLIP_C);
             return TRUE;
         }
     }

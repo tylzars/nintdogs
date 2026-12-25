@@ -2,6 +2,8 @@
 #include "main/code_020208f4.h"
 #include "main/code_02048fe4.h"
 #include "main/code_02050044.h"
+#include "ov003/code_02172200.h"
+#include "code_02006fd8.h"
 
 void UpdateDogBesideAUStart(struct DogObject *dog) {
     s32 scale;
@@ -15,21 +17,21 @@ void UpdateDogBesideAUStart(struct DogObject *dog) {
     if (IsDogAnimFrameAtLeast(dog, 0x14)) {
         scale = GetDogScale(dog);
         if (targetHeight > MUL_FIXED12_ROUNDED_S64(scale, 0x300c)) {
-            SetDogState(dog, 0x299);
+            SetDogState(dog, DOG_STATE_BESIDE_AU_WAIT);
             return;
         }
     }
     if (IsDogAnimFrameAtLeast(dog, 0x2d)) {
         scale2 = GetDogScale(dog);
         if (targetHeight > MUL_FIXED12_ROUNDED_S64(scale2, 0x1cd4)) {
-            SetDogState(dog, 0x297);
+            SetDogState(dog, DOG_STATE_BESIDE_AU_SIT);
             return;
         }
     }
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState(dog, 0x298);
+    SetDogState(dog, DOG_STATE_BESIDE_AU_DOWN);
 }
 
 void UpdateDogBesideAUSit(struct DogObject *dog) {
@@ -43,14 +45,14 @@ void UpdateDogBesideAUSit(struct DogObject *dog) {
     }
     scale = GetDogScale(dog);
     if (targetHeight > MUL_FIXED12_ROUNDED_S64(scale, 0x300c) + 0xcd0) {
-        SetDogState(dog, 0x299);
+        SetDogState(dog, DOG_STATE_BESIDE_AU_WAIT);
         return;
     }
     scale2 = GetDogScale(dog);
     if (targetHeight >= MUL_FIXED12_ROUNDED_S64(scale2, 0x1cd4) - 0xcd0) {
         return;
     }
-    SetDogState(dog, 0x298);
+    SetDogState(dog, DOG_STATE_BESIDE_AU_DOWN);
 }
 
 void UpdateDogBesideAUDown(struct DogObject *dog) {
@@ -65,7 +67,7 @@ void UpdateDogBesideAUDown(struct DogObject *dog) {
     if (targetHeight <= MUL_FIXED12_ROUNDED_S64(scale, 0x1cd4)) {
         return;
     }
-    SetDogState(dog, 0x297);
+    SetDogState(dog, DOG_STATE_BESIDE_AU_SIT);
 }
 
 void UpdateDogBesideAUWait(struct DogObject *dog) {
@@ -80,7 +82,7 @@ void UpdateDogBesideAUWait(struct DogObject *dog) {
     if (targetHeight >= MUL_FIXED12_ROUNDED_S64(scale, 0x300c)) {
         return;
     }
-    SetDogState(dog, 0x297);
+    SetDogState(dog, DOG_STATE_BESIDE_AU_SIT);
 }
 
 void UpdateDogBesideAUEndThenRoam(struct DogObject *dog) {
@@ -131,10 +133,10 @@ static inline void SetDogStepCallOrHopAtAnimEnd_inline(struct DogObject *dog) {
         default:
             return;
         case 0:
-            SetDogState(dog, 0x2cd);
+            SetDogState(dog, DOG_STATE_STEP_CALL_START);
             return;
         case 1:
-            SetDogState(dog, 0x2ce);
+            SetDogState(dog, DOG_STATE_STEP_HOP_INTO_DOG);
             return;
     }
 }
@@ -171,16 +173,16 @@ static inline void SetDogBesideReplyEndState_inline(struct DogObject *dog, s32 k
         case 1:
         case 2:
         case 3:
-            SetDogState(dog, 0x2b5);
+            SetDogState(dog, DOG_STATE_BESIDE_REPLY_AL_SIT_END);
             return;
         case 4:
-            SetDogState(dog, 0x2bf);
+            SetDogState(dog, DOG_STATE_BESIDE_REPLY_AL_DOWN_END);
             return;
         case 7:
-            SetDogState(dog, 0x2bf);
+            SetDogState(dog, DOG_STATE_BESIDE_REPLY_AL_DOWN_END);
             return;
         case 8:
-            SetDogState(dog, 0x2bf);
+            SetDogState(dog, DOG_STATE_BESIDE_REPLY_AL_DOWN_END);
             return;
     }
 }

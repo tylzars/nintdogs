@@ -6,6 +6,8 @@
 #include "ov004/code_0215a0a0_ov004.h"
 #include "ov004/code_021643d4.h"
 #include "ov004/code_0216ae44.h"
+#include "ov003/code_02172200.h"
+#include "code_02006fd8.h"
 
 void UpdateDogWalkPoopRightEndB(struct DogObject *dog) {
     s32 moveScale;
@@ -33,10 +35,10 @@ void UpdateDogWalkPoopRightEndB(struct DogObject *dog) {
         default:
             return;
         case 0:
-            SetDogState(dog, 0x48d);
+            SetDogState(dog, DOG_STATE_WALK_POOP_END_WAIT_E);
             return;
         case 1:
-            SetDogState(dog, 0x48e);
+            SetDogState(dog, DOG_STATE_WALK_POOP_END_POOP_C);
             return;
     }
 }
@@ -61,10 +63,10 @@ void UpdateDogWalkPoopEndA(struct DogObject *dog) {
         default:
             return;
         case 0:
-            SetDogState(dog, 0x48d);
+            SetDogState(dog, DOG_STATE_WALK_POOP_END_WAIT_E);
             return;
         case 1:
-            SetDogState(dog, 0x48e);
+            SetDogState(dog, DOG_STATE_WALK_POOP_END_POOP_C);
             return;
     }
 }
@@ -82,7 +84,7 @@ void UpdateDogWalkPoopStartD(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState(dog, 0x48a);
+    SetDogState(dog, DOG_STATE_WALK_POOP_D);
 }
 
 void UpdateDogWalkPoopD(struct DogObject *dog) {
@@ -119,7 +121,7 @@ void UpdateDogWalkPoopD(struct DogObject *dog) {
     if (dog->mStateFrames != 0xa0) {
         return;
     }
-    SetDogState(dog, 0x48b);
+    SetDogState(dog, DOG_STATE_WALK_POOP_END_D);
 }
 
 void UpdateDogWalkPoopEndD(struct DogObject *dog) {
@@ -142,10 +144,10 @@ void UpdateDogWalkPoopEndD(struct DogObject *dog) {
         default:
             return;
         case 0:
-            SetDogState(dog, 0x48d);
+            SetDogState(dog, DOG_STATE_WALK_POOP_END_WAIT_E);
             return;
         case 1:
-            SetDogState(dog, 0x48e);
+            SetDogState(dog, DOG_STATE_WALK_POOP_END_POOP_C);
             return;
     }
 }
@@ -279,13 +281,13 @@ void UpdateDogWalkSmellAround(struct DogObject *dog) {
             switch (choice) {
                 case 1:
                 default:
-                    SetDogState(dog, 0x480);
+                    SetDogState(dog, DOG_STATE_WALK_POOP_LEFT_START_B);
                     return;
                 case 2:
-                    SetDogState(dog, 0x481);
+                    SetDogState(dog, DOG_STATE_WALK_POOP_RIGHT_START_B);
                     return;
                 case 3:
-                    SetDogState(dog, 0x482);
+                    SetDogState(dog, DOG_STATE_WALK_POOP_START_A);
                     return;
             }
             break;
@@ -309,7 +311,7 @@ void UpdateDogWalkSmellAround(struct DogObject *dog) {
             PickDogConditionStateForMode(dog);
             return;
         case 0x4f:
-            SetDogState(dog, 0x489);
+            SetDogState(dog, DOG_STATE_WALK_POOP_START_D);
             return;
         default:
             PickDogConditionStateForMode(dog);

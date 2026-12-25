@@ -2,6 +2,9 @@
 #include "code_020a54c0.h"
 #include "ov003/code_02189794.h"
 #include "main/code_020dc7dc.h"
+#include "ov003/code_02172200.h"
+#include "ov003/code_0218c834.h"
+#include "code_02006fd8.h"
 
 void UpdateDogMoveAsideState(struct DogObject *dog) {
     UpdateDogBodyTouch(dog);
@@ -13,7 +16,7 @@ void UpdateDogMoveAsideState(struct DogObject *dog) {
     }
     UpdateDogWalkToTarget(dog, 0x300);
     if (!TryStartDogTouchState(dog, 0, 0x1ff, 0) && dog->mTurnKind == 0) {
-        SetDogState(dog, 0xec);
+        SetDogState(dog, DOG_STATE_UNTOUCHED_STAND);
     }
 }
 

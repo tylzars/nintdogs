@@ -5,6 +5,7 @@
 #include "main/code_020ea53c.h"
 #include "registers.h"
 #include "main/code_020dc7dc.h"
+#include "code_02006fd8.h"
 
 BOOL UpdateDogLessonPose(struct DogObject *dog, s32 learnedState, s32 anim, s32 twistAngle) {
     BOOL done;
@@ -140,63 +141,63 @@ BOOL UpdateDogPoseAnim(struct DogObject *dog, s32 layer, s32 enterAnimA, s32 ent
 }
 
 void UpdateDogLessonLearnedStand(struct DogObject *dog) {
-    if (!UpdateDogLearnedPose_inline(dog, 0)) {
+    if (!UpdateDogLearnedPose_inline(dog, DOG_STATE_WAIT_A)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
 }
 
 void UpdateDogLessonLearnedSit(struct DogObject *dog) {
-    if (!UpdateDogLearnedPose_inline(dog, 1)) {
+    if (!UpdateDogLearnedPose_inline(dog, DOG_STATE_SIT_A)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
 }
 
 void UpdateDogLessonLearnedSitLeft(struct DogObject *dog) {
-    if (!UpdateDogLearnedPose_inline(dog, 2)) {
+    if (!UpdateDogLearnedPose_inline(dog, DOG_STATE_SIT_LEFT_B)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
 }
 
 void UpdateDogLessonLearnedSitRight(struct DogObject *dog) {
-    if (!UpdateDogLearnedPose_inline(dog, 3)) {
+    if (!UpdateDogLearnedPose_inline(dog, DOG_STATE_SIT_RIGHT_B)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
 }
 
 void UpdateDogLessonLearnedDown(struct DogObject *dog) {
-    if (!UpdateDogLearnedPose_inline(dog, 4)) {
+    if (!UpdateDogLearnedPose_inline(dog, DOG_STATE_DOWN_A)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
 }
 
 void UpdateDogLessonLearnedDownLeft(struct DogObject *dog) {
-    if (!UpdateDogLearnedPose_inline(dog, 5)) {
+    if (!UpdateDogLearnedPose_inline(dog, DOG_STATE_DOWN_LEFT_A)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
 }
 
 void UpdateDogLessonLearnedDownRight(struct DogObject *dog) {
-    if (!UpdateDogLearnedPose_inline(dog, 6)) {
+    if (!UpdateDogLearnedPose_inline(dog, DOG_STATE_DOWN_RIGHT_A)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
 }
 
 void UpdateDogLessonLearnedLieLeft(struct DogObject *dog) {
-    if (!UpdateDogLearnedPose_inline(dog, 7)) {
+    if (!UpdateDogLearnedPose_inline(dog, DOG_STATE_LIE_LEFT_A)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
 }
 
 void UpdateDogLessonLearnedLieRight(struct DogObject *dog) {
-    if (!UpdateDogLearnedPose_inline(dog, 8)) {
+    if (!UpdateDogLearnedPose_inline(dog, DOG_STATE_LIE_RIGHT_A)) {
         return;
     }
     RequestDogCameraView2_inline(dog);

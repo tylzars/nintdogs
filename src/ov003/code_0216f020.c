@@ -2,13 +2,14 @@
 #include "main/code_020ea53c.h"
 #include "ov003/code_02172200.h"
 #include "ov003/code_0218c400.h"
+#include "code_02006fd8.h"
 
 static inline void SetDogPoseEndStateByTrick_inline(struct DogObject *dog, s32 pose) {
     u32 trickId;
 
     trickId = dog->mLessonTrickId;
     if (trickId >= 0x4f && trickId < 0x63) {
-        SetDogState(dog, 0x438);
+        SetDogState(dog, DOG_STATE_SIT_SING_NOTES);
         return;
     }
     SetDogPoseEndState(dog, pose);
@@ -21,7 +22,7 @@ static inline void UpdateDogPoseState_inline(struct DogObject *dog, s32 learnedS
 
     isDone = UpdateDogLessonPose(dog, learnedState, animId, twistAngle);
     state = dog->mState;
-    if (state >= 0x119 && state <= 0x121) {
+    if (state >= DOG_STATE_TURNING_LESSON_LEARNED_STAND && state <= DOG_STATE_TURNING_LESSON_LEARNED_BELLY_UP_RIGHT) {
         return;
     }
     if (isDone == FALSE) {

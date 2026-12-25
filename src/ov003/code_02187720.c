@@ -10,6 +10,8 @@
 #include "code_020a54c0.h"
 #include "main/code_020dc7dc.h"
 #include "code_020748c0.h"
+#include "ov003/code_02172200.h"
+#include "code_02006fd8.h"
 
 void UpdateDogTouchWaistStandBToStand(struct DogObject *dog) {
     UpdateDogStandBToUntouchedStand(dog);
@@ -93,7 +95,7 @@ void UpdateDogTouchWaistLieLeft(struct DogObject *dog) {
         SetDogNextAnim(dog, 0, 0x74);
         return;
     }
-    if (dog->mPrevState != 0x103) {
+    if (dog->mPrevState != DOG_STATE_TOUCH_CHEST_LIE_LEFT) {
         return;
     }
     SetDogNextAnim(dog, 0, 0x72);
@@ -111,7 +113,7 @@ void UpdateDogTouchWaistLieRight(struct DogObject *dog) {
         SetDogNextAnim(dog, 0, 0x75);
         return;
     }
-    if (dog->mPrevState != 0x104) {
+    if (dog->mPrevState != DOG_STATE_TOUCH_CHEST_LIE_RIGHT) {
         return;
     }
     SetDogNextAnim(dog, 0, 0x73);
@@ -129,7 +131,7 @@ void UpdateDogTouchWaistBellyUpLeft(struct DogObject *dog) {
         SetDogNextAnim(dog, 0, 0x18f);
         return;
     }
-    if (dog->mPrevState != 0x105) {
+    if (dog->mPrevState != DOG_STATE_TOUCH_CHEST_BELLY_UP_LEFT) {
         return;
     }
     SetDogNextAnim(dog, 0, 0x18d);
@@ -147,7 +149,7 @@ void UpdateDogTouchWaistBellyUpRight(struct DogObject *dog) {
         SetDogNextAnim(dog, 0, 0x190);
         return;
     }
-    if (dog->mPrevState != 0x106) {
+    if (dog->mPrevState != DOG_STATE_TOUCH_CHEST_BELLY_UP_RIGHT) {
         return;
     }
     SetDogNextAnim(dog, 0, 0x18e);

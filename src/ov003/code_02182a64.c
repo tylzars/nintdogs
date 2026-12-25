@@ -4,6 +4,7 @@
 #include "ov003/code_02189794.h"
 #include "ov003/code_0218c400.h"
 #include "ov003/code_0218c834.h"
+#include "ov003/code_02172200.h"
 
 static inline void UpdateDogPreBite_inline(struct DogObject *dog, s32 frame) {
     BOOL isFrameReached;
@@ -20,7 +21,7 @@ static inline void UpdateDogPreBite_inline(struct DogObject *dog, s32 frame) {
         SetDogCameraHoldByFocus(dog);
     }
     dog->mStateCounter2 = 0;
-    SetDogState(dog, 0x3a8);
+    SetDogState(dog, DOG_STATE_CLOSE_UP_BITE);
 }
 
 static inline void UpdateDogTrickBellyUpK_inline(struct DogObject *dog, s32 angle) {
@@ -69,7 +70,7 @@ void UpdateDogTrickBellyUpLeftI(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState(dog, 0xf3);
+    SetDogState(dog, DOG_STATE_UNTOUCHED_BELLY_UP_LEFT);
 }
 
 void UpdateDogTrickBellyUpRightI(struct DogObject *dog) {
@@ -80,7 +81,7 @@ void UpdateDogTrickBellyUpRightI(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState(dog, 0xf4);
+    SetDogState(dog, DOG_STATE_UNTOUCHED_BELLY_UP_RIGHT);
 }
 
 void UpdateDogTrickBellyUpLeftK(struct DogObject *dog) {

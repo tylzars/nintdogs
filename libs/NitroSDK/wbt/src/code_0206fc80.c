@@ -1,6 +1,7 @@
 #include "code_0206fc80.h"
 #include "code_02070054.h"
 #include "code_02065194.h"
+#include "code_020c0ec0.h"
 
 u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);
@@ -23,7 +24,7 @@ s32 CancelRequestForAids(u16 targetBitmap) {
                 if (targetBitmap & (c->mCurrentRequest.mTargetBmp & m)) {
                     c->mCurrentRequest.mTargetBmp &= ~m;
                     r = 1;
-                    c->mCurrentRequest.mEvent = 16;
+                    c->mCurrentRequest.mEvent = BLOCK_EVENT_RESET;
                     c->mCurrentRequest.mPeerBmp = m;
                     if (c->mCurrentRequest.mCallback.mHandler != 0) {
                         c->mCurrentRequest.mCallback.mHandler(&c->mCurrentRequest);

@@ -4,19 +4,20 @@
 #include "ov005/code_0215e51c.h"
 #include "ov005/code_02164b18.h"
 #include "code_020a54c0.h"
+#include "ov003/code_02172200.h"
 
 void UpdateDogBrushSitLeftCToSitLeft(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState(dog, 0x452);
+    SetDogState(dog, DOG_STATE_BRUSH_SIT_LEFT_B);
 }
 
 void UpdateDogBrushSitRightToSitRightD(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState(dog, 0x45f);
+    SetDogState(dog, DOG_STATE_BRUSH_SIT_RIGHT_D);
 }
 
 void UpdateDogBrushSitRightD(struct DogObject *dog) {
@@ -27,21 +28,21 @@ void UpdateDogBrushSitRightD(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x14) != 0) {
         return;
     }
-    SetDogState(dog, 0x460);
+    SetDogState(dog, DOG_STATE_BRUSH_SIT_RIGHT_D_TO_SIT_RIGHT);
 }
 
 void UpdateDogBrushSitRightDToSitRight(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState(dog, 0x453);
+    SetDogState(dog, DOG_STATE_BRUSH_SIT_RIGHT_B);
 }
 
 void UpdateDogBrushSitRightToSitRightE(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState(dog, 0x462);
+    SetDogState(dog, DOG_STATE_BRUSH_SIT_RIGHT_E);
 }
 
 void UpdateDogBrushSitRightE(struct DogObject *dog) {
@@ -53,14 +54,14 @@ void UpdateDogBrushSitRightE(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x14) != 0) {
         return;
     }
-    SetDogState(dog, 0x463);
+    SetDogState(dog, DOG_STATE_BRUSH_SIT_RIGHT_E_TO_SIT_RIGHT);
 }
 
 void UpdateDogBrushSitRightEToSitRight(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState(dog, 0x453);
+    SetDogState(dog, DOG_STATE_BRUSH_SIT_RIGHT_B);
 }
 
 void UpdateDogBrushHead(struct DogObject *dog) {
@@ -111,7 +112,7 @@ void UpdateDogBrushHead(struct DogObject *dog) {
     }
     dog->mStateCounter++;
     if (dog->mCounters.mOffPointFrames > 0x14) {
-        SetDogState(dog, 0x451);
+        SetDogState(dog, DOG_STATE_BRUSH_SIT_A);
         return;
     }
     SetDogStateByHeldItem(dog, 1);
@@ -196,7 +197,7 @@ void UpdateDogBrushBody(struct DogObject *dog) {
     }
     dog->mStateCounter++;
     if (dog->mCounters.mOffPointFrames > 0x14) {
-        SetDogState(dog, 0x451);
+        SetDogState(dog, DOG_STATE_BRUSH_SIT_A);
         return;
     }
     SetDogStateByHeldItem(dog, 1);
@@ -218,7 +219,7 @@ void UpdateDogBrushSitAHeadShake(struct DogObject *dog) {
     if (!timedOut) {
         return;
     }
-    SetDogState(dog, 0x451);
+    SetDogState(dog, DOG_STATE_BRUSH_SIT_A);
 }
 
 void UpdateDogBrushSitAFungOrUp(struct DogObject *dog) {
@@ -235,7 +236,7 @@ void UpdateDogBrushSitAFungOrUp(struct DogObject *dog) {
     if (!animEnded) {
         return;
     }
-    SetDogState(dog, 0x451);
+    SetDogState(dog, DOG_STATE_BRUSH_SIT_A);
 }
 
 void UpdateDogBrushAimLeftPaw(struct DogObject *dog) {
@@ -370,13 +371,13 @@ void UpdateDogBrushAimLeftPaw(struct DogObject *dog) {
         default:
             return;
         case 0:
-            SetDogState(dog, 0x459);
+            SetDogState(dog, DOG_STATE_BRUSH_AFTER_AIM_SIT_LEFT_PAW);
             return;
         case 1:
-            SetDogState(dog, 0x45b);
+            SetDogState(dog, DOG_STATE_BRUSH_AFTER_AIM_TO_SIT_LEFT_C);
             return;
         case 2:
-            SetDogState(dog, 0x458);
+            SetDogState(dog, DOG_STATE_BRUSH_AFTER_AIM_AL_SIT_BL);
             return;
     }
 }

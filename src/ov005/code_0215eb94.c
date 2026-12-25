@@ -1,5 +1,6 @@
 #include "ov005/code_0215eb94.h"
 #include "ov005/code_02164b18.h"
+#include "ov003/code_02172200.h"
 
 BOOL IsHeldItemRubbingDog(struct DogObject *dog) {
     s32 state;
@@ -12,7 +13,7 @@ BOOL IsHeldItemRubbingDog(struct DogObject *dog) {
 
     state = dog->mState;
     nearItem = FALSE;
-    if (state >= 0x451 && state <= 0x46a) {
+    if (state >= DOG_STATE_BRUSH_SIT_A && state <= DOG_STATE_BRUSH_AIM_LEFT_PAW) {
         if (GetHeldStateItemLine(&itemPos, &linePoint)) {
             if (IsNearBrushLine(dog, dog->mWaistTailOffsetPos, &itemPos, &linePoint,
                                 gDogBreedParams[dog->mSaveData->mBreed].mWaistRubRadiusSquared)) {

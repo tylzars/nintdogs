@@ -2,6 +2,7 @@
 #include "ov003/code_02189794.h"
 #include "ov003/code_02181254.h"
 #include "ov003/code_02181da0.h"
+#include "ov003/code_02172200.h"
 
 void UpdateDogDownToUntouchedStand(struct DogObject *dog) {
     UpdateDogFacingUntilAnimEnd(dog, 0xec);
@@ -35,28 +36,28 @@ void UpdateDogLieLeftToUntouchedStand(struct DogObject *dog) {
     s32 scale;
 
     scale = GetDogBodySize(dog);
-    UpdateDogTimedSideMoveState(dog, 2, 0xec, 0x1e, 0x31, -MUL_FIXED12_ROUNDED(scale, 0x102));
+    UpdateDogTimedSideMoveState(dog, 2, DOG_STATE_UNTOUCHED_STAND, 0x1e, 0x31, -MUL_FIXED12_ROUNDED(scale, 0x102));
 }
 
 void UpdateDogLieRightToUntouchedStand(struct DogObject *dog) {
     s32 scale;
 
     scale = GetDogBodySize(dog);
-    UpdateDogTimedSideMoveState(dog, 3, 0xec, 0x1e, 0x31, MUL_FIXED12_ROUNDED(scale, 0x102));
+    UpdateDogTimedSideMoveState(dog, 3, DOG_STATE_UNTOUCHED_STAND, 0x1e, 0x31, MUL_FIXED12_ROUNDED(scale, 0x102));
 }
 
 void UpdateDogLieLeftToUntouchedSit(struct DogObject *dog) {
     s32 scale;
 
     scale = GetDogBodySize(dog);
-    UpdateDogTimedSideMoveState(dog, 1, 0xef, 0x14, 0x32, -MUL_FIXED12_ROUNDED(scale, 0xa3));
+    UpdateDogTimedSideMoveState(dog, 1, DOG_STATE_UNTOUCHED_SIT, 0x14, 0x32, -MUL_FIXED12_ROUNDED(scale, 0xa3));
 }
 
 void UpdateDogLieRightToUntouchedSit(struct DogObject *dog) {
     s32 scale;
 
     scale = GetDogBodySize(dog);
-    UpdateDogTimedSideMoveState(dog, 1, 0xef, 0x14, 0x32, MUL_FIXED12_ROUNDED(scale, 0xa3));
+    UpdateDogTimedSideMoveState(dog, 1, DOG_STATE_UNTOUCHED_SIT, 0x14, 0x32, MUL_FIXED12_ROUNDED(scale, 0xa3));
 }
 
 void UpdateDogLieLeftToUntouchedDown(struct DogObject *dog) {
@@ -136,22 +137,22 @@ static inline void UpdateDogStandToViewSpot(struct DogObject *dog) {
     }
     mode = gFieldSetup->mMode;
     if (mode == 1 || mode == 4) {
-        SetDogState(dog, 0x3ab);
+        SetDogState(dog, DOG_STATE_SCATTERED_VIEW_SPOT_WALK);
         return;
     }
     roll = PickDogRandomLevel(dog);
     switch (roll) {
         case 0:
-            SetDogState(dog, 0x3ab);
+            SetDogState(dog, DOG_STATE_SCATTERED_VIEW_SPOT_WALK);
             return;
         case 1:
-            SetDogState(dog, 0x3ad);
+            SetDogState(dog, DOG_STATE_SCATTERED_VIEW_SPOT_TROT);
             return;
         case 2:
-            SetDogState(dog, 0x3ae);
+            SetDogState(dog, DOG_STATE_SCATTERED_VIEW_SPOT_RUN_A);
             return;
         case 3:
-            SetDogState(dog, 0x3af);
+            SetDogState(dog, DOG_STATE_SCATTERED_VIEW_SPOT_RUN_FOR_SIZE);
             return;
         default:
             return;

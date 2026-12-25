@@ -1,5 +1,6 @@
 #include "ov003/code_02181254.h"
 #include "ov003/code_02189794.h"
+#include "ov003/code_02172200.h"
 
 void UpdateDogTimedSideMoveState(struct DogObject *dog, s32 faceKind, s32 nextState, s32 startFrame, s16 endFrame,
                                  s32 sideSpeed) {
@@ -31,7 +32,7 @@ void UpdateDogStandToUntouchedStandA(struct DogObject *dog) {
     UpdateDogBodyTouch(dog);
     TurnDogToCamera(dog);
     if (IsDogAnimAtEnd(dog)) {
-        SetDogState(dog, 0xed);
+        SetDogState(dog, DOG_STATE_UNTOUCHED_STAND_A);
     }
 }
 
@@ -42,7 +43,7 @@ void UpdateDogStandToUntouchedStandB(struct DogObject *dog) {
     UpdateDogBodyTouch(dog);
     TurnDogToCamera(dog);
     if (IsDogAnimAtEnd(dog)) {
-        SetDogState(dog, 0xee);
+        SetDogState(dog, DOG_STATE_UNTOUCHED_STAND_B);
     }
 }
 
@@ -50,6 +51,6 @@ void UpdateDogStandToUntouchedSit(struct DogObject *dog) {
     UpdateDogBodyTouch(dog);
     TurnDogToCamera(dog);
     if (IsDogAnimAtEnd(dog)) {
-        SetDogState(dog, 0xef);
+        SetDogState(dog, DOG_STATE_UNTOUCHED_SIT);
     }
 }

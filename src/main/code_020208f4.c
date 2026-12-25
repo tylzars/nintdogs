@@ -55,6 +55,7 @@
 #include "itcm/code_01ffe698.h"
 #include "main/code_02111ea4.h"
 #include "ov004/code_0216d79c.h"
+#include "ov003/code_02172200.h"
 
 static inline struct DogObject *GetVoiceDog_inline(s32 i) {
     if (i < 0 || i >= 3) {
@@ -295,10 +296,10 @@ void UpdateDogStartPairAction(struct DogObject *dog) {
                 } else if (target0) {
                     switch (PickDogPairRandom_inline(&gDogManager->mRandomSeed, 2)) {
                         case 0:
-                            SetDogState(dog, 0x278);
+                            SetDogState(dog, DOG_STATE_APPROACH_DOG);
                             break;
                         case 1:
-                            SetDogState(dog, 0x279);
+                            SetDogState(dog, DOG_STATE_APPROACH_DOG_SECOND_POINT);
                             break;
                     }
                 }
@@ -308,7 +309,7 @@ void UpdateDogStartPairAction(struct DogObject *dog) {
                 if ((GetDogPairActionMask() & 2) == 0) {
                     PickDogConditionState(dog);
                 } else if (target1) {
-                    SetDogState(dog, 0x282);
+                    SetDogState(dog, DOG_STATE_CIRCLE);
                 }
                 break;
             case 2:
@@ -316,7 +317,7 @@ void UpdateDogStartPairAction(struct DogObject *dog) {
                 if ((GetDogPairActionMask() & 4) == 0) {
                     PickDogConditionState(dog);
                 } else if (target2) {
-                    SetDogState(dog, 0x289);
+                    SetDogState(dog, DOG_STATE_CALL_DOG);
                 }
                 break;
             case 3:
@@ -324,7 +325,7 @@ void UpdateDogStartPairAction(struct DogObject *dog) {
                 if ((GetDogPairActionMask() & 8) == 0) {
                     PickDogConditionState(dog);
                 } else if (target3) {
-                    SetDogState(dog, 0x28f);
+                    SetDogState(dog, DOG_STATE_FACING_HOP);
                 }
                 break;
             case 4:
@@ -333,7 +334,7 @@ void UpdateDogStartPairAction(struct DogObject *dog) {
                     PickDogConditionState(dog);
                 } else if (target4) {
                     dog->mEventValue = PickDogReaction(dog, target4);
-                    SetDogState(dog, 0x295);
+                    SetDogState(dog, DOG_STATE_BESIDE_APPROACH);
                 }
                 break;
             case 5:
@@ -343,10 +344,10 @@ void UpdateDogStartPairAction(struct DogObject *dog) {
                 } else if (target5) {
                     switch (PickDogPairRandom_inline(&gDogManager->mRandomSeed, 2)) {
                         case 0:
-                            SetDogState(dog, 0x2cd);
+                            SetDogState(dog, DOG_STATE_STEP_CALL_START);
                             break;
                         case 1:
-                            SetDogState(dog, 0x2ce);
+                            SetDogState(dog, DOG_STATE_STEP_HOP_INTO_DOG);
                             break;
                     }
                 }
@@ -356,7 +357,7 @@ void UpdateDogStartPairAction(struct DogObject *dog) {
                 if ((GetDogPairActionMask() & 0x40) == 0) {
                     PickDogConditionState(dog);
                 } else if (target6) {
-                    SetDogState(dog, 0x2fd);
+                    SetDogState(dog, DOG_STATE_PAIR_PLAY_OFFER);
                 }
                 break;
             case 7:
@@ -365,7 +366,7 @@ void UpdateDogStartPairAction(struct DogObject *dog) {
                 } else if ((u32) ((s8) (dog->mConditionKind - 4) & 0xff) > 1 &&
                            (u32) ((s8) (target->mConditionKind - 4) & 0xff) > 1) {
                     SetDogTarget(dog, (s16) (s32) target->mDogIndex);
-                    SetDogState(dog, 0x26e);
+                    SetDogState(dog, DOG_STATE_CHASE_RUN);
                     SetDogTarget(target, (s16) (s32) dog->mDogIndex);
                     RequestDogEvent(target, 0x17);
                 }
@@ -376,7 +377,7 @@ void UpdateDogStartPairAction(struct DogObject *dog) {
                 } else if ((u32) ((s8) (dog->mConditionKind - 4) & 0xff) > 1 &&
                            (u32) ((s8) (target->mConditionKind - 4) & 0xff) > 1) {
                     SetDogTarget(dog, (s16) (s32) target->mDogIndex);
-                    SetDogState(dog, 0x26f);
+                    SetDogState(dog, DOG_STATE_CHASE_RUN_FOR_SIZE);
                     SetDogTarget(target, (s16) (s32) dog->mDogIndex);
                     RequestDogEvent(target, 0x18);
                 }
@@ -1029,10 +1030,11 @@ static inline BOOL IsDogInLesson_inline(struct DogObject *dog) {
     if (dog->mAction == 0x57) {
         return TRUE;
     }
-    if (dog->mState >= 0xf && dog->mState <= 0x4b) {
+    if (dog->mState >= DOG_STATE_WAIT_AFTER_LEARNING && dog->mState <= DOG_STATE_LESSON_OTHER_TRICK_BELLY_UP_RIGHT) {
         return TRUE;
     }
-    if (dog->mState >= 0x119 && dog->mState <= 0x13c) {
+    if (dog->mState >= DOG_STATE_TURNING_LESSON_LEARNED_STAND &&
+        dog->mState <= DOG_STATE_TURNING_LESSON_OTHER_TRICK_BELLY_UP_RIGHT) {
         return TRUE;
     }
     return FALSE;
@@ -1042,10 +1044,10 @@ static inline BOOL IsDogFreeForEvent_inline(struct DogObject *dog) {
     if (IsDogInLesson_inline(dog)) {
         return FALSE;
     }
-    if (dog->mState >= 0x478 && dog->mState <= 0x47e) {
+    if (dog->mState >= DOG_STATE_BRING_RUN_OUT && dog->mState <= DOG_STATE_BRING_END) {
         return FALSE;
     }
-    if (dog->mState >= 0x4c7 && dog->mState <= 0x4ca) {
+    if (dog->mState >= DOG_STATE_WALK_LEAVE_WAIT_A && dog->mState <= DOG_STATE_WALK_LEAVE_RUN) {
         return FALSE;
     }
     if (dog->mAction == 0x53) {
@@ -1197,7 +1199,7 @@ BOOL IsBringingDogWaiting(void) {
     manager = gDogManager;
     dogIndex = manager->mBringingDogIndex;
     dog = dogIndex < 0 || dogIndex >= 3 ? NULL : manager->mDogs[dogIndex];
-    if (dog && dog->mState == 0x47d) {
+    if (dog && dog->mState == DOG_STATE_BRING_WAIT) {
         return TRUE;
     }
     return FALSE;
@@ -1219,7 +1221,7 @@ BOOL TryStartDogBringing(s32 dogIndex) {
             if (dog) {
                 gDogManager->mBringingDogIndex = dogIndex;
                 gDogManager->mBringTimer = 0;
-                dog->mState = 0x478;
+                dog->mState = DOG_STATE_BRING_RUN_OUT;
                 dog->mHasTrickCandidate = FALSE;
                 dog->mCandidateTrickId = 0;
                 dog->mCandidateVariant = 0;
@@ -1998,7 +2000,7 @@ void PlaceDogAfterSleep(struct DogObject *dog) {
         case 1:
         case 2:
         case 3:
-            dog->mState = 0x257;
+            dog->mState = DOG_STATE_ROAM;
             return;
         case 4:
             dog->mState = dog->mDogIndex + 4;
@@ -2096,7 +2098,7 @@ static inline void SetDogConditionState(struct DogObject *dog) {
         case 1:
         case 2:
         case 3:
-            dog->mState = 0x257;
+            dog->mState = DOG_STATE_ROAM;
             break;
         case 4:
             dog->mState = dog->mDogIndex + 4;
@@ -2591,7 +2593,7 @@ void InitOrReleaseDog(struct DogLoader *loader, s32 isRelease) {
         switch (gFieldSetup->mMode) {
             default:
                 SetRandomDogPos(dog);
-                dog->mState = 0x257;
+                dog->mState = DOG_STATE_ROAM;
                 break;
             case 0x11:
                 SetInitDogStat(dog, 0, 0x2710);
@@ -2602,7 +2604,7 @@ void InitOrReleaseDog(struct DogLoader *loader, s32 isRelease) {
                 switch (dog->mSaveData->mSettleProgress) {
                     case 2:
                         SetRandomDogPos(dog);
-                        dog->mState = 0x477;
+                        dog->mState = DOG_STATE_ROAM_WALK_ONLY;
                         break;
                     case 4: {
                         Vec3 cameraDir;
@@ -2618,21 +2620,21 @@ void InitOrReleaseDog(struct DogLoader *loader, s32 isRelease) {
                         dog->mTargetId = 0xa;
                         AddFrontDog(gDogFieldControl, dog->mDogIndex);
                         ClaimFocusDog(dog->mDogIndex);
-                        dog->mState = 0xec;
+                        dog->mState = DOG_STATE_UNTOUCHED_STAND;
                         break;
                     }
                 }
                 break;
             case 0:
                 if (dog->mSaveData->mSettleProgress == 0) {
-                    dog->mState = 0x256;
+                    dog->mState = DOG_STATE_ROAM_WALK_B;
                 } else if (gIsElapsedTimePending) {
                     ApplyElapsedTimeToDog(dog, MeasureSecondsSinceOwnerStamp());
                     SetRandomDogPos(dog);
                     SetDogConditionState(dog);
                 } else if (GetInitFieldDogSlot(dog->mDogIndex)->mFlags & 4) {
                     ClaimBringingDog(dog->mDogIndex);
-                    dog->mState = 0x479;
+                    dog->mState = DOG_STATE_BRING_RUN_IN;
                     if (gFieldSetup->mStat7 >= 0x2329) {
                         dog->mCounters.mEmitter110Timer = 0x13;
                     }
@@ -2644,7 +2646,7 @@ void InitOrReleaseDog(struct DogLoader *loader, s32 isRelease) {
             case 3:
                 ResetDogStats(dog);
                 PlaceDogAtMapEntry_inline(dog, 0, 0);
-                dog->mState = 0x4d3;
+                dog->mState = DOG_STATE_AGILITY_READY;
                 dog->mPartnerDogIndex = 0;
                 dog->mCollisionMask |= 5;
                 ShowAgilityCameraCloseView(dog->mPartnerDogIndex);
@@ -2653,36 +2655,36 @@ void InitOrReleaseDog(struct DogLoader *loader, s32 isRelease) {
                 ResetDogStats(dog);
                 PlaceDogAtMapEntry_inline(dog, 0, 0);
                 dog->mTargetId = 0xa;
-                dog->mState = 0x394;
+                dog->mState = DOG_STATE_IDLE_SMELL_TOUCH;
                 break;
             case 4:
                 ResetDogStats(dog);
                 PlaceDogAtMapEntry_inline(dog, 0, 0);
                 dog->mTargetId = 0xa;
                 ClaimFocusDog(dog->mDogIndex);
-                dog->mState = 0x394;
+                dog->mState = DOG_STATE_IDLE_SMELL_TOUCH;
                 break;
             case 0x8003:
                 ResetDogStats(dog);
                 PlaceDogAtMapEntry_inline(dog, 0, 0);
-                dog->mState = 0;
+                dog->mState = DOG_STATE_WAIT_A;
                 dog->mCollisionMask |= 2;
                 break;
             case 8:
                 PlaceDogAtMapEntry_inline(dog, 0, 0);
                 dog->mTargetId = 0xa;
-                dog->mState = 0x43d;
+                dog->mState = DOG_STATE_BATH_WAIT_A;
                 break;
             case 0x10:
                 PlaceDogAtMapEntry_inline(dog, 0, 0);
                 dog->mTargetId = 0xa;
-                dog->mState = 0x451;
+                dog->mState = DOG_STATE_BRUSH_SIT_A;
                 break;
             case 9:
                 dog->mPos.x = 0xa000;
                 dog->mPos.y = 0;
                 dog->mPos.z = 0xa000;
-                dog->mState = 0x4a5;
+                dog->mState = DOG_STATE_WALK_START;
                 dog->mMoveTargetPos.x = 0xa000;
                 dog->mMoveTargetPos.y = 0x2000;
                 dog->mMoveTargetPos.z = -0x1000;
@@ -2698,17 +2700,17 @@ void InitOrReleaseDog(struct DogLoader *loader, s32 isRelease) {
                     PlaceDogAtMapEntry_inline(dog, 0, 0);
                 }
                 InitDogMeetStats(dog);
-                dog->mState = 0x4cc;
+                dog->mState = DOG_STATE_MEET_CALL;
                 break;
             case 0xa:
                 ResetDogStats(dog);
                 SetDogReactionsFromSetup(dog);
                 SetRandomDogPos(dog);
-                dog->mState = 0x257;
+                dog->mState = DOG_STATE_ROAM;
                 break;
             case 7:
                 PlaceDogAtMapEntry_inline(dog, 0, 0);
-                dog->mState = 0x4b8;
+                dog->mState = DOG_STATE_WALK_ROAD_RUN_B;
                 dog->mMoveTargetPos.x = 0xa000;
                 dog->mMoveTargetPos.y = 0x2000;
                 dog->mMoveTargetPos.z = -0x1000;
@@ -2718,21 +2720,21 @@ void InitOrReleaseDog(struct DogLoader *loader, s32 isRelease) {
                 break;
             case 0xb:
                 if (gDogManager->mIsGuestDog[dog->mDogIndex]) {
-                    dog->mState = 0x479;
+                    dog->mState = DOG_STATE_BRING_RUN_IN;
                 } else {
                     PlaceDogAtMapEntry_inline(dog, 0, 0);
-                    dog->mState = 0x257;
+                    dog->mState = DOG_STATE_ROAM;
                 }
                 break;
             case 0xe:
                 dog->mPos.x = 0;
                 dog->mPos.y = 0;
                 dog->mPos.z = 0;
-                dog->mState = 0x47f;
+                dog->mState = DOG_STATE_HOTEL_SELECT;
                 break;
             case 0x8004:
                 SetRandomDogPos(dog);
-                dog->mState = 0;
+                dog->mState = DOG_STATE_WAIT_A;
                 break;
         }
         gDogStateEnterFuncs[dog->mState](dog);
@@ -2983,7 +2985,7 @@ void UpdateDogShadow(struct DogShadow *shadow) {
 
     dogIndex = shadow->mDogIndex;
     dog = GetVoiceDog_inline(dogIndex);
-    if (dog != NULL && (state = dog->mState) != 0x47a && state != 0x47f) {
+    if (dog != NULL && (state = dog->mState) != 0x47a && state != DOG_STATE_HOTEL_SELECT) {
         isLevel = FALSE;
         shadow->mModelObject.mModelFlags &= ~1;
         dogScale = dog->mSaveData->mScale;
@@ -3567,10 +3569,11 @@ static inline BOOL IsPoseActionActive(const struct DogObject *dog) {
     if (dog->mAction == 0x57) {
         return TRUE;
     }
-    if (dog->mState >= 0xf && dog->mState <= 0x4b) {
+    if (dog->mState >= DOG_STATE_WAIT_AFTER_LEARNING && dog->mState <= DOG_STATE_LESSON_OTHER_TRICK_BELLY_UP_RIGHT) {
         return TRUE;
     }
-    if (dog->mState >= 0x119 && dog->mState <= 0x13c) {
+    if (dog->mState >= DOG_STATE_TURNING_LESSON_LEARNED_STAND &&
+        dog->mState <= DOG_STATE_TURNING_LESSON_OTHER_TRICK_BELLY_UP_RIGHT) {
         return TRUE;
     }
     return FALSE;
@@ -3580,10 +3583,10 @@ static inline BOOL CanSetVoiceAction(const struct DogObject *dog) {
     if (IsPoseActionActive(dog)) {
         return FALSE;
     }
-    if (dog->mState >= 0x478 && dog->mState <= 0x47e) {
+    if (dog->mState >= DOG_STATE_BRING_RUN_OUT && dog->mState <= DOG_STATE_BRING_END) {
         return FALSE;
     }
-    if (dog->mState >= 0x4c7 && dog->mState <= 0x4ca) {
+    if (dog->mState >= DOG_STATE_WALK_LEAVE_WAIT_A && dog->mState <= DOG_STATE_WALK_LEAVE_RUN) {
         return FALSE;
     }
     if (dog->mAction == 0x53) {
@@ -3611,7 +3614,7 @@ static inline void RequestDelayedVoiceAction(struct DogObject *dog, s32 action, 
 }
 
 static inline BOOL IsVoiceIgnoredState(struct DogObject *dog) {
-    if (dog->mState >= 0x4dd && dog->mState <= 0x4ee) {
+    if (dog->mState >= DOG_STATE_AGILITY_RUN_WALK && dog->mState <= DOG_STATE_AGILITY_BAR_B_WEAVE) {
         return TRUE;
     }
     return FALSE;
@@ -3637,15 +3640,15 @@ static inline s16 PickVoiceDelay(struct DogObject *dog) {
 }
 
 static inline BOOL IsAction3LowBlockState(struct DogObject *dog) {
-    return dog->mState >= 0x3ba && dog->mState <= 0x3bf;
+    return dog->mState >= DOG_STATE_BRING_ITEM_WALK && dog->mState <= DOG_STATE_BRING_ITEM_RUN_C;
 }
 
 static inline BOOL IsBusyForAction3Low(struct DogObject *dog) {
-    return dog->mAction == 0x4b || dog->mState == 0x3b9 || IsAction3LowBlockState(dog);
+    return dog->mAction == 0x4b || dog->mState == DOG_STATE_TARGET_HELD_ITEM || IsAction3LowBlockState(dog);
 }
 
 static inline BOOL IsAction3HighBlockState(struct DogObject *dog) {
-    return dog->mState >= 0x413 && dog->mState <= 0x41c;
+    return dog->mState >= DOG_STATE_BRING_ITEM_FINAL_WALK && dog->mState <= DOG_STATE_TUG_ITEM_UP_WALK_RIGHT;
 }
 
 static inline BOOL IsBusyForAction3(struct DogObject *dog) {
@@ -3653,11 +3656,11 @@ static inline BOOL IsBusyForAction3(struct DogObject *dog) {
 }
 
 static inline BOOL IsAction2BlockState(struct DogObject *dog) {
-    return dog->mState >= 0x3c0 && dog->mState <= 0x412;
+    return dog->mState >= DOG_STATE_CHASE_ITEM_WALK && dog->mState <= DOG_STATE_TRICK_SLIP_END;
 }
 
 static inline BOOL IsBusyForAction2(struct DogObject *dog) {
-    return dog->mAction == 0x4b || dog->mState == 0x3b8 || IsAction2BlockState(dog);
+    return dog->mAction == 0x4b || dog->mState == DOG_STATE_TARGET_PLACED_ITEM || IsAction2BlockState(dog);
 }
 
 static inline BOOL IsCondition5State(s16 state) {
@@ -3674,7 +3677,8 @@ static inline BOOL IsDogShowingCondition5(struct DogObject *dog) {
     if (IsCondition5State(dog->mState)) {
         return TRUE;
     }
-    if (dog->mState >= 0x318 && dog->mState <= 0x33b && IsCondition5State(dog->mPrevState)) {
+    if (dog->mState >= DOG_STATE_ATTEND_STAND_CAMERA_FRONT && dog->mState <= DOG_STATE_ATTEND_LIE_RIGHT_TO_STAND &&
+        IsCondition5State(dog->mPrevState)) {
         return TRUE;
     }
     return FALSE;
@@ -3694,7 +3698,8 @@ static inline BOOL IsDogShowingCondition4(struct DogObject *dog) {
     if (IsCondition4State(dog->mState)) {
         return TRUE;
     }
-    if (dog->mState >= 0x318 && dog->mState <= 0x33b && IsCondition4State(dog->mPrevState)) {
+    if (dog->mState >= DOG_STATE_ATTEND_STAND_CAMERA_FRONT && dog->mState <= DOG_STATE_ATTEND_LIE_RIGHT_TO_STAND &&
+        IsCondition4State(dog->mPrevState)) {
         return TRUE;
     }
     return FALSE;
@@ -3777,7 +3782,8 @@ void UpdateDogVoiceReaction(struct DogObject *dog) {
             if (controlItem != NULL && IsItemHeld(controlItem) && dog->mDogIndex == controlItem->mStatus.mHolderIndex) {
                 isHolder = TRUE;
             }
-            if (dog->mState >= 0x35e && dog->mState <= 0x3af) {
+            if (dog->mState >= DOG_STATE_FACE_CAMERA_WAIT &&
+                dog->mState <= DOG_STATE_SCATTERED_VIEW_SPOT_RUN_FOR_SIZE) {
                 dog->mPromptKind = 2;
                 SetVoiceDogAction(dog, 0x4b, 1, TRUE);
             } else if (isHolder) {
@@ -3928,7 +3934,8 @@ static inline BOOL ShouldKeepStateCondition(struct DogObject *dog) {
     if (IsConditionKeptState(dog->mState)) {
         return TRUE;
     }
-    if (dog->mState >= 0x318 && dog->mState <= 0x33b && IsConditionKeptState(dog->mPrevState)) {
+    if (dog->mState >= DOG_STATE_ATTEND_STAND_CAMERA_FRONT && dog->mState <= DOG_STATE_ATTEND_LIE_RIGHT_TO_STAND &&
+        IsConditionKeptState(dog->mPrevState)) {
         return TRUE;
     }
     return FALSE;
@@ -4169,10 +4176,10 @@ static inline BOOL CanSetPerSecondAction(struct DogObject *dog) {
     if (IsDogInLesson_inline(dog)) {
         return FALSE;
     }
-    if (dog->mState >= 0x478 && dog->mState <= 0x47e) {
+    if (dog->mState >= DOG_STATE_BRING_RUN_OUT && dog->mState <= DOG_STATE_BRING_END) {
         return FALSE;
     }
-    if (dog->mState >= 0x4c7 && dog->mState <= 0x4ca) {
+    if (dog->mState >= DOG_STATE_WALK_LEAVE_WAIT_A && dog->mState <= DOG_STATE_WALK_LEAVE_RUN) {
         return FALSE;
     }
     if (dog->mAction == 0x53) {
@@ -4610,7 +4617,7 @@ void UpdateDogStatsPerMinute(struct DogObject *dog) {
             }
             break;
     }
-    if (dog->mState >= 0x3b0 && dog->mState <= 0x3b7) {
+    if (dog->mState >= DOG_STATE_FOLLOW_ITEM_THREATEN && dog->mState <= DOG_STATE_FOLLOW_ITEM_HOP_RIGHT) {
         SetMinuteDogStat(dog, 11, GetDogStat_inline(dog, 11) + 50);
     }
     if (dog->mCounters.mBringDelayTimer != 0) {
@@ -4876,7 +4883,7 @@ BOOL TryStopDogRun(struct DogObject *dog) {
 
     animId = dog->mNextAnimIds[0];
     if (animId >= 0x14 && animId <= 0x16) {
-        dog->mState = 0x260;
+        dog->mState = DOG_STATE_STOP_RUNNING;
         return TRUE;
     }
     return FALSE;
@@ -4910,7 +4917,7 @@ BOOL SetDogDodgeState(void *dogObject, void *otherVec, s32 otherDogIndex) {
     roll = AdvanceDodgeRandom(&gDogManager->mRandomSeed, 5) + 5 - GetDodgeKindBias(dog);
     switch (roll) {
         case 0:
-            dog->mState = 0x259;
+            dog->mState = DOG_STATE_HOP_BACK_TO_PREV;
             dog->mOtherDogIndex = otherDogIndex;
             return TRUE;
         case 1:
@@ -6183,7 +6190,7 @@ s32 GetDogItemReaction(void *dogObject, void *itemObject) {
     reaction = item->mStatus.mReactionOverride;
     score = 0;
     holder = GetVoiceDog_inline(holderIndex);
-    if (holder != NULL && holder != dog && holder->mState == 0x3d5) {
+    if (holder != NULL && holder != dog && holder->mState == DOG_STATE_CALL_PARTNER) {
         switch (dog->mKind) {
             case 0:
                 reaction = 2;
@@ -6623,16 +6630,16 @@ BOOL TrySetDogConditionState(struct DogObject *dog, struct ItemObject *item) {
         return FALSE;
     }
     if (dog->mCounters.mAfterCondition5Timer != 0) {
-        dog->mState = 0x263;
+        dog->mState = DOG_STATE_WANDER;
         return TRUE;
     }
     kind = dog->mConditionKind;
     if (kind == 5) {
-        dog->mState = 0x261;
+        dog->mState = DOG_STATE_GO_TO_IDLE_DOG;
         return TRUE;
     }
     if (kind == 4) {
-        dog->mState = 0x262;
+        dog->mState = DOG_STATE_RETURN_TO_CENTER;
         didSet = TRUE;
     } else {
         didSet = FALSE;
@@ -6672,7 +6679,7 @@ BOOL TryStartDogTargetState(struct DogObject *dog, BOOL allowAll) {
         }
         if (targetId >= 3) {
             dog->mStateCounter = 0;
-            dog->mState = 0x3f0;
+            dog->mState = DOG_STATE_WAIT_BY_ITEM;
             return TRUE;
         }
         if (targetId >= 0) {
@@ -6688,7 +6695,7 @@ BOOL TryStartDogTargetState(struct DogObject *dog, BOOL allowAll) {
         }
     } else if (dog->mTargetId >= 3 && dog->mTargetId < 0xa) {
         dog->mStateCounter = 0;
-        dog->mState = 0x3f0;
+        dog->mState = DOG_STATE_WAIT_BY_ITEM;
         return TRUE;
     }
     return FALSE;
@@ -6798,7 +6805,7 @@ BOOL IsDogIdleInCondition5(struct DogObject *dog) {
     if (IsDogIdleState(state, 0x261)) {
         return TRUE;
     }
-    if (state >= 0x318 && state <= 0x33b) {
+    if (state >= DOG_STATE_ATTEND_STAND_CAMERA_FRONT && state <= DOG_STATE_ATTEND_LIE_RIGHT_TO_STAND) {
         prevState = dog->mPrevState;
         if (IsDogIdleState(prevState, 0x261)) {
             return TRUE;
@@ -6818,7 +6825,7 @@ BOOL IsDogIdleInCondition4(struct DogObject *dog) {
     if (IsDogIdleState(state, 0x262)) {
         return TRUE;
     }
-    if (state >= 0x318 && state <= 0x33b) {
+    if (state >= DOG_STATE_ATTEND_STAND_CAMERA_FRONT && state <= DOG_STATE_ATTEND_LIE_RIGHT_TO_STAND) {
         prevState = dog->mPrevState;
         if (IsDogIdleState(prevState, 0x262)) {
             return TRUE;
@@ -6844,18 +6851,18 @@ void ShiftDogAndEndState(struct DogObject *dog) {
     dog->mPos.x = sinCosTable[angleIndex] * 0xc + dog->mPos.x;
     dog->mPos.z = sinCosTable[angleIndex + 1] * 0xc + dog->mPos.z;
     state = dog->mState;
-    if (state >= 0x35e && state <= 0x37b) {
+    if (state >= DOG_STATE_FACE_CAMERA_WAIT && state <= DOG_STATE_UP_WALK_RIGHT) {
         SetDogStateByConditionKind(dog);
         return;
     }
-    if (state >= 0x386 && state <= 0x39b) {
+    if (state >= DOG_STATE_IDLE_SUB_BOW && state <= DOG_STATE_IDLE_SMELL) {
         SetDogStateByConditionKind(dog);
         return;
     }
-    if (state < 0x413) {
+    if (state < DOG_STATE_BRING_ITEM_FINAL_WALK) {
         return;
     }
-    if (state > 0x41c) {
+    if (state > DOG_STATE_TUG_ITEM_UP_WALK_RIGHT) {
         return;
     }
     item = dog->mHeldItem;
@@ -6881,16 +6888,16 @@ BOOL IsDogReacting(struct DogObject *dog) {
     s32 state;
 
     state = dog->mState;
-    if (state >= 0x309 && state <= 0x30e) {
+    if (state >= DOG_STATE_TO_VIEW_SPOT_PICK_GAIT && state <= DOG_STATE_TO_VIEW_SPOT_RUN_FOR_SIZE) {
         return dog->mPromptKind == 2;
     }
-    if (state >= 0x360 && state <= 0x37b) {
+    if (state >= DOG_STATE_UP_F && state <= DOG_STATE_UP_WALK_RIGHT) {
         return dog->mPromptKind == 2;
     }
-    if (state >= 0x3ba && state <= 0x3bf) {
+    if (state >= DOG_STATE_BRING_ITEM_WALK && state <= DOG_STATE_BRING_ITEM_RUN_C) {
         return dog->mPromptKind == 2;
     }
-    if (state >= 0x413 && state <= 0x41c) {
+    if (state >= DOG_STATE_BRING_ITEM_FINAL_WALK && state <= DOG_STATE_TUG_ITEM_UP_WALK_RIGHT) {
         return dog->mPromptKind == 2;
     }
     return FALSE;
@@ -6920,13 +6927,13 @@ BOOL IsDogUpState(struct DogObject *dog) {
     s32 state;
 
     state = dog->mState;
-    if (state >= 0x413 && state <= 0x414) {
+    if (state >= DOG_STATE_BRING_ITEM_FINAL_WALK && state <= DOG_STATE_BRING_ITEM_AWAIT_TOUCH) {
         return TRUE;
     }
-    if (state >= 0x416 && state <= 0x41c) {
+    if (state >= DOG_STATE_HOLD_ITEM_UP && state <= DOG_STATE_TUG_ITEM_UP_WALK_RIGHT) {
         return TRUE;
     }
-    if (state >= 0x47c && state <= 0x47d) {
+    if (state >= DOG_STATE_BRING_ARRIVE && state <= DOG_STATE_BRING_WAIT) {
         return TRUE;
     }
     return FALSE;
@@ -6940,7 +6947,7 @@ static inline BOOL IsDogSwingAnimFrame(struct DogObject *dog, s32 frame) {
 }
 
 BOOL IsDogSwingFlingFrame(struct DogObject *dog) {
-    if (dog->mState == 0x3d9) {
+    if (dog->mState == DOG_STATE_SWING_ITEM_D) {
         if (IsDogSwingAnimFrame(dog, 0x12) || IsDogSwingAnimFrame(dog, 0x21) || IsDogSwingAnimFrame(dog, 0x2e)) {
             return TRUE;
         }
@@ -6950,13 +6957,13 @@ BOOL IsDogSwingFlingFrame(struct DogObject *dog) {
 
 s32 GetDogSwingIndex(struct DogObject *dog) {
     switch (dog->mState) {
-        case 0x3d6:
+        case DOG_STATE_SWING_ITEM_A:
             return 0;
-        case 0x3d7:
+        case DOG_STATE_SWING_ITEM_B:
             return 1;
-        case 0x3d8:
+        case DOG_STATE_SWING_ITEM_C:
             return 2;
-        case 0x3d9:
+        case DOG_STATE_SWING_ITEM_D:
             return 3;
         default:
             return -1;
@@ -6986,10 +6993,10 @@ BOOL IsDogSkippingItemContact(struct DogObject *dog) {
     BOOL result;
 
     state = dog->mState;
-    if (state >= 0x41d && state <= 0x427) {
+    if (state >= DOG_STATE_BOWL_EAT_A && state <= DOG_STATE_BOWL_EAT_EMPTY) {
         return TRUE;
     }
-    if (state >= 0x3c0 && state <= 0x3c6) {
+    if (state >= DOG_STATE_CHASE_ITEM_WALK && state <= DOG_STATE_AT_ITEM_WALK_BACKWARD) {
         item = GetItemOrNullShort_inline(dog->mTargetId - 3);
         if (item) {
             category = item->mStatus.mCategory;
@@ -7036,69 +7043,69 @@ BOOL IsDogInCatchWindow(struct DogObject *dog) {
     BOOL inWindow;
 
     switch (dog->mState) {
-        case 0x3e2:
+        case DOG_STATE_CATCH_HOP_H:
             return IsCatchAnimAtEnd(dog) == FALSE;
-        case 0x3e3:
-        case 0x3e4:
+        case DOG_STATE_CATCH_JUMP_A_SLOW:
+        case DOG_STATE_CATCH_JUMP_A:
             inWindow = IsDogAnimFromFrame2_inline(dog, 0x19) ? TRUE : FALSE;
             if (inWindow) {
                 inWindow = IsDogAnimUpToFrame_inline(dog, 0x32) ? TRUE : FALSE;
             }
             return inWindow;
-        case 0x3e5:
-        case 0x3e6:
+        case DOG_STATE_CATCH_JUMP_D_SLOW:
+        case DOG_STATE_CATCH_JUMP_D:
             inWindow = IsDogAnimFromFrame2_inline(dog, 0xa) ? TRUE : FALSE;
             if (inWindow) {
                 inWindow = IsDogAnimUpToFrame_inline(dog, 0x27) ? TRUE : FALSE;
             }
             return inWindow;
-        case 0x3e7:
-        case 0x3e8:
+        case DOG_STATE_CATCH_JUMP_E_SLOW:
+        case DOG_STATE_CATCH_JUMP_E:
             inWindow = IsDogAnimFromFrame2_inline(dog, 0xa) ? TRUE : FALSE;
             if (inWindow) {
                 inWindow = IsDogAnimUpToFrame_inline(dog, 0x25) ? TRUE : FALSE;
             }
             return inWindow;
-        case 0x3e9:
+        case DOG_STATE_CATCH_JUMP_J:
             inWindow = IsDogAnimFromFrame2_inline(dog, 0xa) ? TRUE : FALSE;
             if (inWindow) {
                 inWindow = IsDogAnimUpToFrame_inline(dog, 0x32) ? TRUE : FALSE;
             }
             return inWindow;
-        case 0x3ea:
-        case 0x4c2:
+        case DOG_STATE_CATCH_HOP_C:
+        case DOG_STATE_WALK_ITEM_HOP:
             return IsCatchAnimAtEnd(dog) == FALSE;
-        case 0x3eb:
+        case DOG_STATE_CATCH_HOP_G:
             inWindow = IsDogAnimFromFrame2_inline(dog, 0x10) ? TRUE : FALSE;
             if (inWindow) {
                 inWindow = IsDogAnimUpToFrame_inline(dog, 0x1a) ? TRUE : FALSE;
             }
             return inWindow;
-        case 0x3ec:
+        case DOG_STATE_CATCH_HOP_A:
             inWindow = IsDogAnimFromFrame2_inline(dog, 0xa) ? TRUE : FALSE;
             if (inWindow) {
                 inWindow = IsCatchAnimAtEnd(dog) == FALSE;
             }
             return inWindow;
-        case 0x3ed:
+        case DOG_STATE_CATCH_HOP_D:
             inWindow = IsDogAnimFromFrame2_inline(dog, 0x14) ? TRUE : FALSE;
             if (inWindow) {
                 inWindow = IsDogAnimUpToFrame_inline(dog, 0x1e) ? TRUE : FALSE;
             }
             return inWindow;
-        case 0x3ee:
-        case 0x3ef:
+        case DOG_STATE_CATCH_HOP_LEFT:
+        case DOG_STATE_CATCH_HOP_RIGHT:
             inWindow = IsDogAnimFromFrame2_inline(dog, 0x14) ? TRUE : FALSE;
             if (inWindow) {
                 inWindow = IsDogAnimUpToFrame_inline(dog, 0x1e) ? TRUE : FALSE;
             }
             return inWindow;
-        case 0x3f2:
-        case 0x3f3:
-        case 0x3f4:
+        case DOG_STATE_CATCH_SIT:
+        case DOG_STATE_CATCH_JUMP_I:
+        case DOG_STATE_CATCH_CRAWL_START:
             return IsCatchAnimAtEnd(dog) == FALSE;
-        case 0x3f6:
-        case 0x4c1:
+        case DOG_STATE_CATCH_CRAWL_B:
+        case DOG_STATE_WALK_ITEM_CRAWL_B:
             inWindow = IsDogAnimFromFrame2_inline(dog, 0x14) ? TRUE : FALSE;
             if (inWindow) {
                 inWindow = IsCatchAnimAtEnd(dog) == FALSE;
@@ -7192,20 +7199,20 @@ BOOL RollDogHighCatch(struct DogObject *dog) {
 
 BOOL IsDogInHighCatch(struct DogObject *dog) {
     switch (dog->mState) {
-        case 0x3e3:
-        case 0x3e4:
+        case DOG_STATE_CATCH_JUMP_A_SLOW:
+        case DOG_STATE_CATCH_JUMP_A:
             if (dog->mAnimIds[0] == dog->mNextAnimIds[0] && dog->mAnimFrameIndex >= 0xf) {
                 return TRUE;
             }
             return FALSE;
-        case 0x3e5:
-        case 0x3e6:
+        case DOG_STATE_CATCH_JUMP_D_SLOW:
+        case DOG_STATE_CATCH_JUMP_D:
             if (dog->mAnimIds[0] == dog->mNextAnimIds[0] && dog->mAnimFrameIndex >= 1) {
                 return TRUE;
             }
             return FALSE;
-        case 0x3e7:
-        case 0x3e8:
+        case DOG_STATE_CATCH_JUMP_E_SLOW:
+        case DOG_STATE_CATCH_JUMP_E:
             if (dog->mAnimIds[0] == dog->mNextAnimIds[0] && dog->mAnimFrameIndex >= 1) {
                 return TRUE;
             }
@@ -7216,7 +7223,7 @@ BOOL IsDogInHighCatch(struct DogObject *dog) {
 }
 
 BOOL IsDogInCatchJumpJ(struct DogObject *dog) {
-    if (dog->mState == 0x3e9) {
+    if (dog->mState == DOG_STATE_CATCH_JUMP_J) {
         if (dog->mAnimIds[0] == dog->mNextAnimIds[0] && dog->mAnimFrameIndex >= 1) {
             return TRUE;
         }
@@ -7296,7 +7303,8 @@ void SetDogLookTargetPair(struct DogObject *dog) {
     Vec3 axisY;
     MtxFx43 nodeMtx;
 
-    if ((dog->mConditionKind == 2 || dog->mState == 0x4ec) && ((value = dog->mLookTurnState) == 0 || value == 4)) {
+    if ((dog->mConditionKind == 2 || dog->mState == DOG_STATE_AGILITY_SEESAW_CROSS) &&
+        ((value = dog->mLookTurnState) == 0 || value == 4)) {
         AddScaledVec3(0x8000, &dog->mFrontAxis, &dog->mLookTargetPos, &dog->mNeckLookPos);
         frontPoint = &dog->mNeckLookPos;
         AddScaledVec3(-0x8000, &dog->mUpAxis, frontPoint, frontPoint);
@@ -7913,7 +7921,7 @@ BOOL PickNormalRandomState(struct DogObject *dog, s32 subPose) {
                 case 1:
                 case 2:
                 case 3:
-                    dog->mState = 0xa0;
+                    dog->mState = DOG_STATE_STAND_TO_SIT;
                     return TRUE;
                 case 4:
                 case 5:
@@ -7921,7 +7929,7 @@ BOOL PickNormalRandomState(struct DogObject *dog, s32 subPose) {
                 case 7:
                 case 8:
                 case 9:
-                    dog->mState = 0xa1;
+                    dog->mState = DOG_STATE_STAND_TO_SIT_LEFT;
                     return TRUE;
                 case 0xa:
                 case 0xb:
@@ -7929,60 +7937,60 @@ BOOL PickNormalRandomState(struct DogObject *dog, s32 subPose) {
                 case 0xd:
                 case 0xe:
                 case 0xf:
-                    dog->mState = 0xa2;
+                    dog->mState = DOG_STATE_STAND_TO_SIT_RIGHT;
                     return TRUE;
                 case 0x10:
                 case 0x11:
                     if (dog->mConditionKind == 1) {
-                        dog->mState = 0x5c;
+                        dog->mState = DOG_STATE_WAIT_C;
                     } else {
-                        dog->mState = 0;
+                        dog->mState = DOG_STATE_WAIT_A;
                     }
                     return TRUE;
                 case 0x12:
                 case 0x13:
-                    dog->mState = 0x95;
+                    dog->mState = DOG_STATE_FUNG;
                     return TRUE;
                 case 0x14:
                 case 0x15:
-                    dog->mState = 0x5e;
+                    dog->mState = DOG_STATE_STRETCH_A;
                     return TRUE;
                 case 0x16:
                 case 0x17:
-                    dog->mState = 0x5f;
+                    dog->mState = DOG_STATE_YAWN_A;
                     return TRUE;
                 case 0x18:
                 case 0x19:
-                    dog->mState = 0x60;
+                    dog->mState = DOG_STATE_WAIT_E;
                     return TRUE;
                 case 0x1a:
-                    dog->mState = 0xaa;
+                    dog->mState = DOG_STATE_STAND_TO_BELLY_UP_LEFT;
                     return TRUE;
                 case 0x1b:
-                    dog->mState = 0xab;
+                    dog->mState = DOG_STATE_STAND_TO_BELLY_UP_RIGHT;
                     return TRUE;
                 default:
-                    dog->mState = 0x257;
+                    dog->mState = DOG_STATE_ROAM;
                     return TRUE;
             }
             break;
         case 1:
-            dog->mState = 0xac;
+            dog->mState = DOG_STATE_SIT_TO_STAND;
             return TRUE;
         case 2:
             roll2 = PickRandomBelow_inline(0xa);
             switch (roll2) {
                 case 0:
-                    dog->mState = 0x6b;
+                    dog->mState = DOG_STATE_SIT_LEFT_TO_SIT_LEFT_E;
                     return TRUE;
                 case 1:
-                    dog->mState = 0x83;
+                    dog->mState = DOG_STATE_SIT_LEFT_TO_SIT_LEFT_C;
                     return TRUE;
                 case 2:
-                    dog->mState = 0x85;
+                    dog->mState = DOG_STATE_SIT_LEFT_TO_SIT_LEFT_D;
                     return TRUE;
                 default:
-                    dog->mState = 0xb2;
+                    dog->mState = DOG_STATE_SIT_LEFT_TO_STAND;
                     return TRUE;
             }
             break;
@@ -7990,16 +7998,16 @@ BOOL PickNormalRandomState(struct DogObject *dog, s32 subPose) {
             roll3 = PickRandomBelow_inline(0xa);
             switch (roll3) {
                 case 0:
-                    dog->mState = 0x6c;
+                    dog->mState = DOG_STATE_SIT_RIGHT_TO_SIT_RIGHT_E;
                     return TRUE;
                 case 1:
-                    dog->mState = 0x84;
+                    dog->mState = DOG_STATE_SIT_RIGHT_TO_SIT_RIGHT_C;
                     return TRUE;
                 case 2:
-                    dog->mState = 0x86;
+                    dog->mState = DOG_STATE_SIT_RIGHT_TO_SIT_RIGHT_D;
                     return TRUE;
                 default:
-                    dog->mState = 0xb3;
+                    dog->mState = DOG_STATE_SIT_RIGHT_TO_STAND;
                     return TRUE;
             }
             break;
@@ -8007,10 +8015,10 @@ BOOL PickNormalRandomState(struct DogObject *dog, s32 subPose) {
             roll4 = PickRandomBelow_inline(2);
             switch (roll4) {
                 case 0:
-                    dog->mState = 0xba;
+                    dog->mState = DOG_STATE_DOWN_TO_STAND;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xbb;
+                    dog->mState = DOG_STATE_DOWN_TO_SIT;
                     return TRUE;
             }
             break;
@@ -8018,10 +8026,10 @@ BOOL PickNormalRandomState(struct DogObject *dog, s32 subPose) {
             roll5 = PickRandomBelow_inline(2);
             switch (roll5) {
                 case 0:
-                    dog->mState = 0xc0;
+                    dog->mState = DOG_STATE_DOWN_LEFT_TO_STAND;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xc2;
+                    dog->mState = DOG_STATE_DOWN_LEFT_TO_SIT_LEFT;
                     return TRUE;
             }
             break;
@@ -8029,10 +8037,10 @@ BOOL PickNormalRandomState(struct DogObject *dog, s32 subPose) {
             roll6 = PickRandomBelow_inline(2);
             switch (roll6) {
                 case 0:
-                    dog->mState = 0xc1;
+                    dog->mState = DOG_STATE_DOWN_RIGHT_TO_STAND;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xc3;
+                    dog->mState = DOG_STATE_DOWN_RIGHT_TO_SIT_RIGHT;
                     return TRUE;
             }
             break;
@@ -8040,13 +8048,13 @@ BOOL PickNormalRandomState(struct DogObject *dog, s32 subPose) {
             roll7 = PickRandomBelow_inline(3);
             switch (roll7) {
                 case 0:
-                    dog->mState = 0xca;
+                    dog->mState = DOG_STATE_LIE_LEFT_TO_STAND;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xcc;
+                    dog->mState = DOG_STATE_LIE_LEFT_TO_SIT;
                     return TRUE;
                 case 2:
-                    dog->mState = 0xce;
+                    dog->mState = DOG_STATE_LIE_LEFT_TO_SIT_LEFT;
                     return TRUE;
             }
             break;
@@ -8054,42 +8062,42 @@ BOOL PickNormalRandomState(struct DogObject *dog, s32 subPose) {
             roll8 = PickRandomBelow_inline(3);
             switch (roll8) {
                 case 0:
-                    dog->mState = 0xcb;
+                    dog->mState = DOG_STATE_LIE_RIGHT_TO_STAND;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xcd;
+                    dog->mState = DOG_STATE_LIE_RIGHT_TO_SIT;
                     return TRUE;
                 case 2:
-                    dog->mState = 0xcf;
+                    dog->mState = DOG_STATE_LIE_RIGHT_TO_SIT_RIGHT;
                     return TRUE;
             }
             break;
         case 9:
-            dog->mState = 0xdc;
+            dog->mState = DOG_STATE_SLEEP_LEFT_TO_DOWN_LEFT;
             return TRUE;
         case 0xa:
-            dog->mState = 0xdd;
+            dog->mState = DOG_STATE_SLEEP_RIGHT_TO_DOWN_RIGHT;
             return TRUE;
         case 0xb:
-            dog->mState = 0xe0;
+            dog->mState = DOG_STATE_SLEEP_LEFT_B_TO_DOWN_LEFT;
             return TRUE;
         case 0xc:
-            dog->mState = 0xe1;
+            dog->mState = DOG_STATE_SLEEP_RIGHT_B_TO_DOWN_RIGHT;
             return TRUE;
         case 0xd:
             roll13 = PickRandomBelow_inline(4);
             switch (roll13) {
                 case 0:
-                    dog->mState = 0xe4;
+                    dog->mState = DOG_STATE_BELLY_UP_LEFT_TO_STAND;
                     return TRUE;
                 case 1:
-                    dog->mState = 0x73;
+                    dog->mState = DOG_STATE_BELLY_UP_LEFT_TO_BELLY_UP_LEFT_E;
                     return TRUE;
                 case 2:
-                    dog->mState = 0x7f;
+                    dog->mState = DOG_STATE_BELLY_UP_LEFT_B;
                     return TRUE;
                 case 3:
-                    dog->mState = 0x81;
+                    dog->mState = DOG_STATE_BELLY_UP_LEFT_C;
                     return TRUE;
             }
             break;
@@ -8097,16 +8105,16 @@ BOOL PickNormalRandomState(struct DogObject *dog, s32 subPose) {
             roll14 = PickRandomBelow_inline(4);
             switch (roll14) {
                 case 0:
-                    dog->mState = 0xe5;
+                    dog->mState = DOG_STATE_BELLY_UP_RIGHT_TO_STAND;
                     return TRUE;
                 case 1:
-                    dog->mState = 0x74;
+                    dog->mState = DOG_STATE_BELLY_UP_RIGHT_TO_BELLY_UP_RIGHT_E;
                     return TRUE;
                 case 2:
-                    dog->mState = 0x80;
+                    dog->mState = DOG_STATE_BELLY_UP_RIGHT_B;
                     return TRUE;
                 case 3:
-                    dog->mState = 0x82;
+                    dog->mState = DOG_STATE_BELLY_UP_RIGHT_C;
                     return TRUE;
             }
             break;
@@ -8119,192 +8127,192 @@ BOOL PickLowStat7RandomState(struct DogObject *dog, s32 subPose) {
         case 0:
             switch (PickRandomBelow_inline(8)) {
                 case 0:
-                    dog->mState = 0x67;
+                    dog->mState = DOG_STATE_STAND_TO_WAIT_LEFT_D;
                     return TRUE;
                 case 1:
-                    dog->mState = 0x68;
+                    dog->mState = DOG_STATE_STAND_TO_WAIT_RIGHT_D;
                     return TRUE;
                 case 2:
-                    dog->mState = 0xa1;
+                    dog->mState = DOG_STATE_STAND_TO_SIT_LEFT;
                     return TRUE;
                 case 3:
-                    dog->mState = 0xa2;
+                    dog->mState = DOG_STATE_STAND_TO_SIT_RIGHT;
                     return TRUE;
                 case 4:
-                    dog->mState = 0xa4;
+                    dog->mState = DOG_STATE_STAND_TO_DOWN_LEFT;
                     return TRUE;
                 case 5:
-                    dog->mState = 0xa5;
+                    dog->mState = DOG_STATE_STAND_TO_DOWN_RIGHT;
                     return TRUE;
                 case 6:
-                    dog->mState = 0x9c;
+                    dog->mState = DOG_STATE_STAND_TO_BELLY_UP_LEFT_F;
                     return TRUE;
                 case 7:
-                    dog->mState = 0x9d;
+                    dog->mState = DOG_STATE_STAND_TO_BELLY_UP_RIGHT_F;
                     return TRUE;
             }
             break;
         case 1:
             switch (PickRandomBelow_inline(3)) {
                 case 0:
-                    dog->mState = 0xac;
+                    dog->mState = DOG_STATE_SIT_TO_STAND;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xad;
+                    dog->mState = DOG_STATE_SIT_TO_SIT_LEFT;
                     return TRUE;
                 case 2:
-                    dog->mState = 0xae;
+                    dog->mState = DOG_STATE_SIT_TO_SIT_RIGHT;
                     return TRUE;
             }
             break;
         case 2:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    dog->mState = 0xb2;
+                    dog->mState = DOG_STATE_SIT_LEFT_TO_STAND;
                     return TRUE;
                 case 1:
-                    dog->mState = 0x6b;
+                    dog->mState = DOG_STATE_SIT_LEFT_TO_SIT_LEFT_E;
                     return TRUE;
             }
             break;
         case 3:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    dog->mState = 0xb3;
+                    dog->mState = DOG_STATE_SIT_RIGHT_TO_STAND;
                     return TRUE;
                 case 1:
-                    dog->mState = 0x6c;
+                    dog->mState = DOG_STATE_SIT_RIGHT_TO_SIT_RIGHT_E;
                     return TRUE;
             }
             break;
         case 4:
             switch (PickRandomBelow_inline(3)) {
                 case 0:
-                    dog->mState = 0xba;
+                    dog->mState = DOG_STATE_DOWN_TO_STAND;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xbe;
+                    dog->mState = DOG_STATE_DOWN_TO_LIE_LEFT;
                     return TRUE;
                 case 2:
-                    dog->mState = 0xbf;
+                    dog->mState = DOG_STATE_DOWN_TO_LIE_RIGHT;
                     return TRUE;
             }
             break;
         case 5:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    dog->mState = 0xc0;
+                    dog->mState = DOG_STATE_DOWN_LEFT_TO_STAND;
                     return TRUE;
                 case 1:
-                    dog->mState = 0x6f;
+                    dog->mState = DOG_STATE_DOWN_LEFT_TO_DOWN_LEFT_E;
                     return TRUE;
             }
             break;
         case 6:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    dog->mState = 0xc1;
+                    dog->mState = DOG_STATE_DOWN_RIGHT_TO_STAND;
                     return TRUE;
                 case 1:
-                    dog->mState = 0x70;
+                    dog->mState = DOG_STATE_DOWN_RIGHT_TO_DOWN_RIGHT_E;
                     return TRUE;
             }
             break;
         case 7:
             switch (PickRandomBelow_inline(5)) {
                 case 0:
-                    dog->mState = 0xca;
+                    dog->mState = DOG_STATE_LIE_LEFT_TO_STAND;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xce;
+                    dog->mState = DOG_STATE_LIE_LEFT_TO_SIT_LEFT;
                     return TRUE;
                 case 2:
-                    dog->mState = 0xd2;
+                    dog->mState = DOG_STATE_LIE_LEFT_TO_DOWN_LEFT;
                     return TRUE;
                 case 3:
-                    dog->mState = 0xd4;
+                    dog->mState = DOG_STATE_LIE_LEFT_TO_LIE_RIGHT;
                     return TRUE;
                 case 4:
-                    dog->mState = 0x9e;
+                    dog->mState = DOG_STATE_LIE_LEFT_TO_BELLY_UP_LEFT_F;
                     return TRUE;
             }
             break;
         case 8:
             switch (PickRandomBelow_inline(5)) {
                 case 0:
-                    dog->mState = 0xcb;
+                    dog->mState = DOG_STATE_LIE_RIGHT_TO_STAND;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xcf;
+                    dog->mState = DOG_STATE_LIE_RIGHT_TO_SIT_RIGHT;
                     return TRUE;
                 case 2:
-                    dog->mState = 0xd3;
+                    dog->mState = DOG_STATE_LIE_RIGHT_TO_DOWN_RIGHT;
                     return TRUE;
                 case 3:
-                    dog->mState = 0xd5;
+                    dog->mState = DOG_STATE_LIE_RIGHT_TO_LIE_LEFT;
                     return TRUE;
                 case 4:
-                    dog->mState = 0x9f;
+                    dog->mState = DOG_STATE_LIE_RIGHT_TO_BELLY_UP_RIGHT_F;
                     return TRUE;
             }
             break;
         case 9:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    dog->mState = 0xdc;
+                    dog->mState = DOG_STATE_SLEEP_LEFT_TO_DOWN_LEFT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0x9e;
+                    dog->mState = DOG_STATE_LIE_LEFT_TO_BELLY_UP_LEFT_F;
                     return TRUE;
             }
             break;
         case 0xa:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    dog->mState = 0xdd;
+                    dog->mState = DOG_STATE_SLEEP_RIGHT_TO_DOWN_RIGHT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0x9f;
+                    dog->mState = DOG_STATE_LIE_RIGHT_TO_BELLY_UP_RIGHT_F;
                     return TRUE;
             }
             break;
         case 0xb:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    dog->mState = 0xe0;
+                    dog->mState = DOG_STATE_SLEEP_LEFT_B_TO_DOWN_LEFT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0x9e;
+                    dog->mState = DOG_STATE_LIE_LEFT_TO_BELLY_UP_LEFT_F;
                     return TRUE;
             }
             break;
         case 0xc:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    dog->mState = 0xe1;
+                    dog->mState = DOG_STATE_SLEEP_RIGHT_B_TO_DOWN_RIGHT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0x9f;
+                    dog->mState = DOG_STATE_LIE_RIGHT_TO_BELLY_UP_RIGHT_F;
                     return TRUE;
             }
             break;
         case 0xd:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    dog->mState = 0xe4;
+                    dog->mState = DOG_STATE_BELLY_UP_LEFT_TO_STAND;
                     return TRUE;
                 case 1:
-                    dog->mState = 0x7b;
+                    dog->mState = DOG_STATE_BELLY_UP_LEFT_F;
                     return TRUE;
             }
             break;
         case 0xe:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    dog->mState = 0xe5;
+                    dog->mState = DOG_STATE_BELLY_UP_RIGHT_TO_STAND;
                     return TRUE;
                 case 1:
-                    dog->mState = 0x7c;
+                    dog->mState = DOG_STATE_BELLY_UP_RIGHT_F;
                     return TRUE;
             }
             break;
@@ -8317,32 +8325,32 @@ BOOL PickMaxStat3RandomState(struct DogObject *dog, s32 subPose) {
         case 0:
             switch (PickRandomBelow_inline(6)) {
                 case 0:
-                    dog->mState = 0x5b;
+                    dog->mState = DOG_STATE_WAIT_B;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xa1;
+                    dog->mState = DOG_STATE_STAND_TO_SIT_LEFT;
                     return TRUE;
                 case 2:
-                    dog->mState = 0xa2;
+                    dog->mState = DOG_STATE_STAND_TO_SIT_RIGHT;
                     return TRUE;
                 default:
-                    dog->mState = 0x257;
+                    dog->mState = DOG_STATE_ROAM;
                     return TRUE;
             }
             break;
         case 1:
-            dog->mState = 0xac;
+            dog->mState = DOG_STATE_SIT_TO_STAND;
             return TRUE;
         case 2:
             switch (PickRandomBelow_inline(3)) {
                 case 0:
-                    dog->mState = 0x83;
+                    dog->mState = DOG_STATE_SIT_LEFT_TO_SIT_LEFT_C;
                     return TRUE;
                 case 1:
-                    dog->mState = 0x85;
+                    dog->mState = DOG_STATE_SIT_LEFT_TO_SIT_LEFT_D;
                     return TRUE;
                 case 2:
-                    dog->mState = 0xb2;
+                    dog->mState = DOG_STATE_SIT_LEFT_TO_STAND;
                     return TRUE;
                 default:
                     break;
@@ -8351,50 +8359,50 @@ BOOL PickMaxStat3RandomState(struct DogObject *dog, s32 subPose) {
         case 3:
             switch (PickRandomBelow_inline(3)) {
                 case 0:
-                    dog->mState = 0x84;
+                    dog->mState = DOG_STATE_SIT_RIGHT_TO_SIT_RIGHT_C;
                     return TRUE;
                 case 1:
-                    dog->mState = 0x86;
+                    dog->mState = DOG_STATE_SIT_RIGHT_TO_SIT_RIGHT_D;
                     return TRUE;
                 case 2:
-                    dog->mState = 0xb3;
+                    dog->mState = DOG_STATE_SIT_RIGHT_TO_STAND;
                     return TRUE;
                 default:
                     break;
             }
             break;
         case 4:
-            dog->mState = 0xba;
+            dog->mState = DOG_STATE_DOWN_TO_STAND;
             return TRUE;
         case 5:
-            dog->mState = 0xc0;
+            dog->mState = DOG_STATE_DOWN_LEFT_TO_STAND;
             return TRUE;
         case 6:
-            dog->mState = 0xc1;
+            dog->mState = DOG_STATE_DOWN_RIGHT_TO_STAND;
             return TRUE;
         case 7:
-            dog->mState = 0xca;
+            dog->mState = DOG_STATE_LIE_LEFT_TO_STAND;
             return TRUE;
         case 8:
-            dog->mState = 0xcb;
+            dog->mState = DOG_STATE_LIE_RIGHT_TO_STAND;
             return TRUE;
         case 9:
-            dog->mState = 0xdc;
+            dog->mState = DOG_STATE_SLEEP_LEFT_TO_DOWN_LEFT;
             return TRUE;
         case 0xa:
-            dog->mState = 0xdd;
+            dog->mState = DOG_STATE_SLEEP_RIGHT_TO_DOWN_RIGHT;
             return TRUE;
         case 0xb:
-            dog->mState = 0xe0;
+            dog->mState = DOG_STATE_SLEEP_LEFT_B_TO_DOWN_LEFT;
             return TRUE;
         case 0xc:
-            dog->mState = 0xe1;
+            dog->mState = DOG_STATE_SLEEP_RIGHT_B_TO_DOWN_RIGHT;
             return TRUE;
         case 0xd:
-            dog->mState = 0xe4;
+            dog->mState = DOG_STATE_BELLY_UP_LEFT_TO_STAND;
             return TRUE;
         case 0xe:
-            dog->mState = 0xe5;
+            dog->mState = DOG_STATE_BELLY_UP_RIGHT_TO_STAND;
             return TRUE;
         default:
             break;
@@ -8407,36 +8415,36 @@ BOOL PickCondition3RandomState(struct DogObject *dog, s32 subPose) {
         case 0:
             switch (PickRandomBelow_inline(0x64)) {
                 case 0:
-                    dog->mState = 0xa0;
+                    dog->mState = DOG_STATE_STAND_TO_SIT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xa1;
+                    dog->mState = DOG_STATE_STAND_TO_SIT_LEFT;
                     return TRUE;
                 case 2:
-                    dog->mState = 0xa2;
+                    dog->mState = DOG_STATE_STAND_TO_SIT_RIGHT;
                     return TRUE;
                 case 3:
-                    dog->mState = 0xa3;
+                    dog->mState = DOG_STATE_STAND_TO_DOWN;
                     return TRUE;
                 case 4:
-                    dog->mState = 0xa4;
+                    dog->mState = DOG_STATE_STAND_TO_DOWN_LEFT;
                     return TRUE;
                 case 5:
-                    dog->mState = 0xa5;
+                    dog->mState = DOG_STATE_STAND_TO_DOWN_RIGHT;
                     return TRUE;
                 case 6:
-                    dog->mState = 0xaa;
+                    dog->mState = DOG_STATE_STAND_TO_BELLY_UP_LEFT;
                     return TRUE;
                 case 7:
-                    dog->mState = 0xab;
+                    dog->mState = DOG_STATE_STAND_TO_BELLY_UP_RIGHT;
                     return TRUE;
                 default:
                     switch (PickRandomBelow_inline(4)) {
                         case 0:
-                            dog->mState = 0x95;
+                            dog->mState = DOG_STATE_FUNG;
                             return TRUE;
                         default:
-                            dog->mState = 0x96;
+                            dog->mState = DOG_STATE_CONDITION3_STAND;
                             return TRUE;
                     }
                     break;
@@ -8445,80 +8453,80 @@ BOOL PickCondition3RandomState(struct DogObject *dog, s32 subPose) {
         case 1:
             switch (PickRandomBelow_inline(4)) {
                 case 0:
-                    dog->mState = 0xac;
+                    dog->mState = DOG_STATE_SIT_TO_STAND;
                     return TRUE;
                 default:
-                    dog->mState = 0x97;
+                    dog->mState = DOG_STATE_CONDITION3_SIT;
                     return TRUE;
             }
             break;
         case 2:
             switch (PickRandomBelow_inline(4)) {
                 case 0:
-                    dog->mState = 0xb2;
+                    dog->mState = DOG_STATE_SIT_LEFT_TO_STAND;
                     return TRUE;
                 default:
-                    dog->mState = 0x98;
+                    dog->mState = DOG_STATE_CONDITION3_SIT_LEFT;
                     return TRUE;
             }
             break;
         case 3:
             switch (PickRandomBelow_inline(4)) {
                 case 0:
-                    dog->mState = 0xb3;
+                    dog->mState = DOG_STATE_SIT_RIGHT_TO_STAND;
                     return TRUE;
                 default:
-                    dog->mState = 0x99;
+                    dog->mState = DOG_STATE_CONDITION3_SIT_RIGHT;
                     return TRUE;
             }
             break;
         case 4:
             switch (PickRandomBelow_inline(4)) {
                 case 0:
-                    dog->mState = 0xba;
+                    dog->mState = DOG_STATE_DOWN_TO_STAND;
                     return TRUE;
                 default:
-                    dog->mState = 0x9a;
+                    dog->mState = DOG_STATE_CONDITION3_DOWN;
                     return TRUE;
             }
             break;
         case 5:
-            dog->mState = 0xc0;
+            dog->mState = DOG_STATE_DOWN_LEFT_TO_STAND;
             return TRUE;
         case 6:
-            dog->mState = 0xc1;
+            dog->mState = DOG_STATE_DOWN_RIGHT_TO_STAND;
             return TRUE;
         case 7:
-            dog->mState = 0xca;
+            dog->mState = DOG_STATE_LIE_LEFT_TO_STAND;
             return TRUE;
         case 8:
-            dog->mState = 0xcb;
+            dog->mState = DOG_STATE_LIE_RIGHT_TO_STAND;
             return TRUE;
         case 9:
-            dog->mState = 0xdc;
+            dog->mState = DOG_STATE_SLEEP_LEFT_TO_DOWN_LEFT;
             return TRUE;
         case 0xa:
-            dog->mState = 0xdd;
+            dog->mState = DOG_STATE_SLEEP_RIGHT_TO_DOWN_RIGHT;
             return TRUE;
         case 0xb:
-            dog->mState = 0xe0;
+            dog->mState = DOG_STATE_SLEEP_LEFT_B_TO_DOWN_LEFT;
             return TRUE;
         case 0xc:
-            dog->mState = 0xe1;
+            dog->mState = DOG_STATE_SLEEP_RIGHT_B_TO_DOWN_RIGHT;
             return TRUE;
         case 0xd:
             switch (PickRandomBelow_inline(4)) {
                 case 0:
-                    dog->mState = 0xe4;
+                    dog->mState = DOG_STATE_BELLY_UP_LEFT_TO_STAND;
                     return TRUE;
                 case 1:
-                    dog->mState = 0x73;
+                    dog->mState = DOG_STATE_BELLY_UP_LEFT_TO_BELLY_UP_LEFT_E;
                     return TRUE;
                 case 2:
-                    dog->mState = 0x7f;
+                    dog->mState = DOG_STATE_BELLY_UP_LEFT_B;
                     return TRUE;
                 case 3:
-                    dog->mState = 0x81;
+                    dog->mState = DOG_STATE_BELLY_UP_LEFT_C;
                     return TRUE;
                 default:
                     break;
@@ -8527,16 +8535,16 @@ BOOL PickCondition3RandomState(struct DogObject *dog, s32 subPose) {
         case 0xe:
             switch (PickRandomBelow_inline(4)) {
                 case 0:
-                    dog->mState = 0xe5;
+                    dog->mState = DOG_STATE_BELLY_UP_RIGHT_TO_STAND;
                     return TRUE;
                 case 1:
-                    dog->mState = 0x74;
+                    dog->mState = DOG_STATE_BELLY_UP_RIGHT_TO_BELLY_UP_RIGHT_E;
                     return TRUE;
                 case 2:
-                    dog->mState = 0x80;
+                    dog->mState = DOG_STATE_BELLY_UP_RIGHT_B;
                     return TRUE;
                 case 3:
-                    dog->mState = 0x82;
+                    dog->mState = DOG_STATE_BELLY_UP_RIGHT_C;
                     return TRUE;
                 default:
                     break;
@@ -8553,107 +8561,107 @@ BOOL PickCondition4RandomState(struct DogObject *dog, s32 subPose) {
         case 0:
             switch (PickRandomBelow_inline(5)) {
                 case 0:
-                    dog->mState = 0xa1;
+                    dog->mState = DOG_STATE_STAND_TO_SIT_LEFT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xa2;
+                    dog->mState = DOG_STATE_STAND_TO_SIT_RIGHT;
                     return TRUE;
                 case 2:
-                    dog->mState = 0xa3;
+                    dog->mState = DOG_STATE_STAND_TO_DOWN;
                     return TRUE;
                 case 3:
-                    dog->mState = 0xa4;
+                    dog->mState = DOG_STATE_STAND_TO_DOWN_LEFT;
                     return TRUE;
                 case 4:
-                    dog->mState = 0xa5;
+                    dog->mState = DOG_STATE_STAND_TO_DOWN_RIGHT;
                     return TRUE;
             }
             break;
         case 1:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    dog->mState = 0xad;
+                    dog->mState = DOG_STATE_SIT_TO_SIT_LEFT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xae;
+                    dog->mState = DOG_STATE_SIT_TO_SIT_RIGHT;
                     return TRUE;
             }
             break;
         case 2:
             switch (PickRandomBelow_inline(3)) {
                 case 0:
-                    dog->mState = 0xb6;
+                    dog->mState = DOG_STATE_SIT_LEFT_TO_DOWN_LEFT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0x83;
+                    dog->mState = DOG_STATE_SIT_LEFT_TO_SIT_LEFT_C;
                     return TRUE;
                 case 2:
-                    dog->mState = 0x85;
+                    dog->mState = DOG_STATE_SIT_LEFT_TO_SIT_LEFT_D;
                     return TRUE;
             }
         case 3:
             switch (PickRandomBelow_inline(3)) {
                 case 0:
-                    dog->mState = 0xb7;
+                    dog->mState = DOG_STATE_SIT_RIGHT_TO_DOWN_RIGHT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0x84;
+                    dog->mState = DOG_STATE_SIT_RIGHT_TO_SIT_RIGHT_C;
                     return TRUE;
                 case 2:
-                    dog->mState = 0x86;
+                    dog->mState = DOG_STATE_SIT_RIGHT_TO_SIT_RIGHT_D;
                     return TRUE;
             }
         case 4:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    dog->mState = 0xbc;
+                    dog->mState = DOG_STATE_DOWN_TO_DOWN_LEFT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xbd;
+                    dog->mState = DOG_STATE_DOWN_TO_DOWN_RIGHT;
                     return TRUE;
             }
             break;
         case 5:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    dog->mState = 0xc4;
+                    dog->mState = DOG_STATE_DOWN_LEFT_TO_DOWN;
                     return TRUE;
                 case 1:
-                    dog->mState = 0x8b;
+                    dog->mState = DOG_STATE_DOWN_LEFT_TO_DOWN_LEFT_F;
                     return TRUE;
             }
         case 6:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    dog->mState = 0xc5;
+                    dog->mState = DOG_STATE_DOWN_RIGHT_TO_DOWN;
                     return TRUE;
                 case 1:
-                    dog->mState = 0x8c;
+                    dog->mState = DOG_STATE_DOWN_RIGHT_TO_DOWN_RIGHT_F;
                     return TRUE;
             }
         case 7:
-            dog->mState = 0xd2;
+            dog->mState = DOG_STATE_LIE_LEFT_TO_DOWN_LEFT;
             return TRUE;
         case 8:
-            dog->mState = 0xd3;
+            dog->mState = DOG_STATE_LIE_RIGHT_TO_DOWN_RIGHT;
             return TRUE;
         case 9:
-            dog->mState = 0xdc;
+            dog->mState = DOG_STATE_SLEEP_LEFT_TO_DOWN_LEFT;
             return TRUE;
         case 10:
-            dog->mState = 0xdd;
+            dog->mState = DOG_STATE_SLEEP_RIGHT_TO_DOWN_RIGHT;
             return TRUE;
         case 11:
-            dog->mState = 0xe0;
+            dog->mState = DOG_STATE_SLEEP_LEFT_B_TO_DOWN_LEFT;
             return TRUE;
         case 12:
-            dog->mState = 0xe1;
+            dog->mState = DOG_STATE_SLEEP_RIGHT_B_TO_DOWN_RIGHT;
             return TRUE;
         case 13:
-            dog->mState = 0xe6;
+            dog->mState = DOG_STATE_BELLY_UP_LEFT_TO_LIE_LEFT;
             return TRUE;
         case 14:
-            dog->mState = 0xe7;
+            dog->mState = DOG_STATE_BELLY_UP_RIGHT_TO_LIE_RIGHT;
             return TRUE;
     }
     return FALSE;
@@ -8664,176 +8672,176 @@ BOOL PickCondition5RandomState(struct DogObject *dog, s32 subPose) {
         case 0:
             switch (PickRandomBelow_inline(0xc)) {
                 case 0:
-                    dog->mState = 0xa1;
+                    dog->mState = DOG_STATE_STAND_TO_SIT_LEFT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xa2;
+                    dog->mState = DOG_STATE_STAND_TO_SIT_RIGHT;
                     return TRUE;
                 case 2:
-                    dog->mState = 0xa4;
+                    dog->mState = DOG_STATE_STAND_TO_DOWN_LEFT;
                     return TRUE;
                 case 3:
-                    dog->mState = 0xa5;
+                    dog->mState = DOG_STATE_STAND_TO_DOWN_RIGHT;
                     return TRUE;
                 case 4:
-                    dog->mState = 0xa6;
+                    dog->mState = DOG_STATE_STAND_TO_LIE_LEFT;
                     return TRUE;
                 case 5:
-                    dog->mState = 0xa7;
+                    dog->mState = DOG_STATE_STAND_TO_LIE_RIGHT;
                     return TRUE;
                 case 6:
-                    dog->mState = 0xa8;
+                    dog->mState = DOG_STATE_STAND_TO_SLEEP_LEFT;
                     return TRUE;
                 case 7:
-                    dog->mState = 0xa9;
+                    dog->mState = DOG_STATE_STAND_TO_SLEEP_RIGHT;
                     return TRUE;
                 case 8:
                 case 9:
-                    dog->mState = 0x5e;
+                    dog->mState = DOG_STATE_STRETCH_A;
                     return TRUE;
                 case 0xa:
                 case 0xb:
-                    dog->mState = 0x5f;
+                    dog->mState = DOG_STATE_YAWN_A;
                     return TRUE;
             }
             break;
         case 1:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    dog->mState = 0xb0;
+                    dog->mState = DOG_STATE_SIT_TO_LIE_LEFT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xb1;
+                    dog->mState = DOG_STATE_SIT_TO_LIE_RIGHT;
                     return TRUE;
             }
             break;
         case 2:
             switch (PickRandomBelow_inline(3)) {
                 case 0:
-                    dog->mState = 0xb6;
+                    dog->mState = DOG_STATE_SIT_LEFT_TO_DOWN_LEFT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0x83;
+                    dog->mState = DOG_STATE_SIT_LEFT_TO_SIT_LEFT_C;
                     return TRUE;
                 case 2:
-                    dog->mState = 0x85;
+                    dog->mState = DOG_STATE_SIT_LEFT_TO_SIT_LEFT_D;
                     return TRUE;
             }
             break;
         case 3:
             switch (PickRandomBelow_inline(3)) {
                 case 0:
-                    dog->mState = 0xb7;
+                    dog->mState = DOG_STATE_SIT_RIGHT_TO_DOWN_RIGHT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0x84;
+                    dog->mState = DOG_STATE_SIT_RIGHT_TO_SIT_RIGHT_C;
                     return TRUE;
                 case 2:
-                    dog->mState = 0x86;
+                    dog->mState = DOG_STATE_SIT_RIGHT_TO_SIT_RIGHT_D;
                     return TRUE;
             }
             break;
         case 4:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    dog->mState = 0xbe;
+                    dog->mState = DOG_STATE_DOWN_TO_LIE_LEFT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xbf;
+                    dog->mState = DOG_STATE_DOWN_TO_LIE_RIGHT;
                     return TRUE;
             }
             break;
         case 5:
             switch (PickRandomBelow_inline(3)) {
                 case 0:
-                    dog->mState = 0xc6;
+                    dog->mState = DOG_STATE_DOWN_LEFT_TO_LIE_LEFT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xc8;
+                    dog->mState = DOG_STATE_DOWN_LEFT_TO_SLEEP_LEFT;
                     return TRUE;
                 case 2:
-                    dog->mState = 0x8b;
+                    dog->mState = DOG_STATE_DOWN_LEFT_TO_DOWN_LEFT_F;
                     return TRUE;
             }
             break;
         case 6:
             switch (PickRandomBelow_inline(3)) {
                 case 0:
-                    dog->mState = 0xc7;
+                    dog->mState = DOG_STATE_DOWN_RIGHT_TO_LIE_RIGHT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xc9;
+                    dog->mState = DOG_STATE_DOWN_RIGHT_TO_SLEEP_RIGHT;
                     return TRUE;
                 case 2:
-                    dog->mState = 0x8c;
+                    dog->mState = DOG_STATE_DOWN_RIGHT_TO_DOWN_RIGHT_F;
                     return TRUE;
             }
             break;
         case 7:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    dog->mState = 0xd2;
+                    dog->mState = DOG_STATE_LIE_LEFT_TO_DOWN_LEFT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xd6;
+                    dog->mState = DOG_STATE_LIE_LEFT_TO_SLEEP_LEFT;
                     return TRUE;
             }
             break;
         case 8:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    dog->mState = 0xd3;
+                    dog->mState = DOG_STATE_LIE_RIGHT_TO_DOWN_RIGHT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xd7;
+                    dog->mState = DOG_STATE_LIE_RIGHT_TO_SLEEP_RIGHT;
                     return TRUE;
             }
             break;
         case 9:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    dog->mState = 0xdc;
+                    dog->mState = DOG_STATE_SLEEP_LEFT_TO_DOWN_LEFT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xde;
+                    dog->mState = DOG_STATE_SLEEP_LEFT_TO_LIE_LEFT;
                     return TRUE;
             }
             break;
         case 0xa:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    dog->mState = 0xdd;
+                    dog->mState = DOG_STATE_SLEEP_RIGHT_TO_DOWN_RIGHT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xdf;
+                    dog->mState = DOG_STATE_SLEEP_RIGHT_TO_LIE_RIGHT;
                     return TRUE;
             }
             break;
         case 0xb:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    dog->mState = 0xe0;
+                    dog->mState = DOG_STATE_SLEEP_LEFT_B_TO_DOWN_LEFT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xe2;
+                    dog->mState = DOG_STATE_SLEEP_LEFT_B_TO_SLEEP_LEFT;
                     return TRUE;
             }
             break;
         case 0xc:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    dog->mState = 0xe1;
+                    dog->mState = DOG_STATE_SLEEP_RIGHT_B_TO_DOWN_RIGHT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xe3;
+                    dog->mState = DOG_STATE_SLEEP_RIGHT_B_TO_SLEEP_RIGHT;
                     return TRUE;
             }
             break;
         case 0xd:
-            dog->mState = 0xe6;
+            dog->mState = DOG_STATE_BELLY_UP_LEFT_TO_LIE_LEFT;
             return TRUE;
         case 0xe:
-            dog->mState = 0xe7;
+            dog->mState = DOG_STATE_BELLY_UP_RIGHT_TO_LIE_RIGHT;
             return TRUE;
     }
     return FALSE;
@@ -8857,25 +8865,25 @@ BOOL PickHighStat2RandomState(struct DogObject *dog, s32 subPose) {
             roll0 = PickRandomBelow_inline(7);
             switch (roll0) {
                 case 0:
-                    dog->mState = 0xa3;
+                    dog->mState = DOG_STATE_STAND_TO_DOWN;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xa4;
+                    dog->mState = DOG_STATE_STAND_TO_DOWN_LEFT;
                     return TRUE;
                 case 2:
-                    dog->mState = 0xa5;
+                    dog->mState = DOG_STATE_STAND_TO_DOWN_RIGHT;
                     return TRUE;
                 case 3:
-                    dog->mState = 0xa6;
+                    dog->mState = DOG_STATE_STAND_TO_LIE_LEFT;
                     return TRUE;
                 case 4:
-                    dog->mState = 0xa7;
+                    dog->mState = DOG_STATE_STAND_TO_LIE_RIGHT;
                     return TRUE;
                 case 5:
-                    dog->mState = 0xa8;
+                    dog->mState = DOG_STATE_STAND_TO_SLEEP_LEFT;
                     return TRUE;
                 case 6:
-                    dog->mState = 0xa9;
+                    dog->mState = DOG_STATE_STAND_TO_SLEEP_RIGHT;
                     return TRUE;
             }
             break;
@@ -8883,30 +8891,30 @@ BOOL PickHighStat2RandomState(struct DogObject *dog, s32 subPose) {
             roll1 = PickRandomBelow_inline(2);
             switch (roll1) {
                 case 0:
-                    dog->mState = 0xb0;
+                    dog->mState = DOG_STATE_SIT_TO_LIE_LEFT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xb1;
+                    dog->mState = DOG_STATE_SIT_TO_LIE_RIGHT;
                     return TRUE;
             }
             break;
         case 2:
-            dog->mState = 0xb6;
+            dog->mState = DOG_STATE_SIT_LEFT_TO_DOWN_LEFT;
             return TRUE;
         case 3:
-            dog->mState = 0xb7;
+            dog->mState = DOG_STATE_SIT_RIGHT_TO_DOWN_RIGHT;
             return TRUE;
         case 4:
             roll4 = PickRandomBelow_inline(4);
             switch (roll4) {
                 case 0:
-                    dog->mState = 0xbe;
+                    dog->mState = DOG_STATE_DOWN_TO_LIE_LEFT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xbf;
+                    dog->mState = DOG_STATE_DOWN_TO_LIE_RIGHT;
                     return TRUE;
                 case 2:
-                    dog->mState = 0x64;
+                    dog->mState = DOG_STATE_DOWN_B;
                     return TRUE;
             }
             break;
@@ -8914,13 +8922,13 @@ BOOL PickHighStat2RandomState(struct DogObject *dog, s32 subPose) {
             roll5 = PickRandomBelow_inline(3);
             switch (roll5) {
                 case 0:
-                    dog->mState = 0xc6;
+                    dog->mState = DOG_STATE_DOWN_LEFT_TO_LIE_LEFT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xc8;
+                    dog->mState = DOG_STATE_DOWN_LEFT_TO_SLEEP_LEFT;
                     return TRUE;
                 case 2:
-                    dog->mState = 0x65;
+                    dog->mState = DOG_STATE_DOWN_LEFT_B;
                     return TRUE;
             }
             break;
@@ -8928,13 +8936,13 @@ BOOL PickHighStat2RandomState(struct DogObject *dog, s32 subPose) {
             roll6 = PickRandomBelow_inline(3);
             switch (roll6) {
                 case 0:
-                    dog->mState = 0xc7;
+                    dog->mState = DOG_STATE_DOWN_RIGHT_TO_LIE_RIGHT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xc9;
+                    dog->mState = DOG_STATE_DOWN_RIGHT_TO_SLEEP_RIGHT;
                     return TRUE;
                 case 2:
-                    dog->mState = 0x66;
+                    dog->mState = DOG_STATE_DOWN_RIGHT_B;
                     return TRUE;
             }
             break;
@@ -8942,16 +8950,16 @@ BOOL PickHighStat2RandomState(struct DogObject *dog, s32 subPose) {
             roll7 = PickRandomBelow_inline(0x28);
             switch (roll7) {
                 case 0:
-                    dog->mState = 0xd2;
+                    dog->mState = DOG_STATE_LIE_LEFT_TO_DOWN_LEFT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xd4;
+                    dog->mState = DOG_STATE_LIE_LEFT_TO_LIE_RIGHT;
                     return TRUE;
                 case 2:
-                    dog->mState = 0xd6;
+                    dog->mState = DOG_STATE_LIE_LEFT_TO_SLEEP_LEFT;
                     return TRUE;
                 case 3:
-                    dog->mState = 0xd8;
+                    dog->mState = DOG_STATE_LIE_LEFT_TO_SLEEP_LEFT_B;
                     return TRUE;
                 default:
                     return FALSE;
@@ -8961,16 +8969,16 @@ BOOL PickHighStat2RandomState(struct DogObject *dog, s32 subPose) {
             roll8 = PickRandomBelow_inline(0x28);
             switch (roll8) {
                 case 0:
-                    dog->mState = 0xd3;
+                    dog->mState = DOG_STATE_LIE_RIGHT_TO_DOWN_RIGHT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xd5;
+                    dog->mState = DOG_STATE_LIE_RIGHT_TO_LIE_LEFT;
                     return TRUE;
                 case 2:
-                    dog->mState = 0xd7;
+                    dog->mState = DOG_STATE_LIE_RIGHT_TO_SLEEP_RIGHT;
                     return TRUE;
                 case 3:
-                    dog->mState = 0xd9;
+                    dog->mState = DOG_STATE_LIE_RIGHT_TO_SLEEP_RIGHT_B;
                     return TRUE;
                 default:
                     return FALSE;
@@ -8980,10 +8988,10 @@ BOOL PickHighStat2RandomState(struct DogObject *dog, s32 subPose) {
             roll9 = PickRandomBelow_inline(0x14);
             switch (roll9) {
                 case 0:
-                    dog->mState = 0xdc;
+                    dog->mState = DOG_STATE_SLEEP_LEFT_TO_DOWN_LEFT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xde;
+                    dog->mState = DOG_STATE_SLEEP_LEFT_TO_LIE_LEFT;
                     return TRUE;
                 default:
                     return FALSE;
@@ -8993,10 +9001,10 @@ BOOL PickHighStat2RandomState(struct DogObject *dog, s32 subPose) {
             roll10 = PickRandomBelow_inline(0x14);
             switch (roll10) {
                 case 0:
-                    dog->mState = 0xdd;
+                    dog->mState = DOG_STATE_SLEEP_RIGHT_TO_DOWN_RIGHT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xdf;
+                    dog->mState = DOG_STATE_SLEEP_RIGHT_TO_LIE_RIGHT;
                     return TRUE;
                 default:
                     return FALSE;
@@ -9006,10 +9014,10 @@ BOOL PickHighStat2RandomState(struct DogObject *dog, s32 subPose) {
             roll11 = PickRandomBelow_inline(0x14);
             switch (roll11) {
                 case 0:
-                    dog->mState = 0xe0;
+                    dog->mState = DOG_STATE_SLEEP_LEFT_B_TO_DOWN_LEFT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xe2;
+                    dog->mState = DOG_STATE_SLEEP_LEFT_B_TO_SLEEP_LEFT;
                     return TRUE;
                 default:
                     return FALSE;
@@ -9019,20 +9027,20 @@ BOOL PickHighStat2RandomState(struct DogObject *dog, s32 subPose) {
             roll12 = PickRandomBelow_inline(0x14);
             switch (roll12) {
                 case 0:
-                    dog->mState = 0xe1;
+                    dog->mState = DOG_STATE_SLEEP_RIGHT_B_TO_DOWN_RIGHT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xe3;
+                    dog->mState = DOG_STATE_SLEEP_RIGHT_B_TO_SLEEP_RIGHT;
                     return TRUE;
                 default:
                     return FALSE;
             }
             break;
         case 0xd:
-            dog->mState = 0xe6;
+            dog->mState = DOG_STATE_BELLY_UP_LEFT_TO_LIE_LEFT;
             return TRUE;
         case 0xe:
-            dog->mState = 0xe7;
+            dog->mState = DOG_STATE_BELLY_UP_RIGHT_TO_LIE_RIGHT;
             return TRUE;
     }
     return FALSE;
@@ -9043,39 +9051,39 @@ BOOL PickTimedRandomState(struct DogObject *dog, s32 subPose) {
         case 0:
             switch (PickRandomBelow_inline(7)) {
                 case 0:
-                    dog->mState = 0xa1;
+                    dog->mState = DOG_STATE_STAND_TO_SIT_LEFT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xa2;
+                    dog->mState = DOG_STATE_STAND_TO_SIT_RIGHT;
                     return TRUE;
                 case 2:
                 case 3:
-                    dog->mState = 0x5e;
+                    dog->mState = DOG_STATE_STRETCH_A;
                     return TRUE;
                 case 4:
                 case 5:
-                    dog->mState = 0x5f;
+                    dog->mState = DOG_STATE_YAWN_A;
                     return TRUE;
                 case 6:
-                    dog->mState = 0x60;
+                    dog->mState = DOG_STATE_WAIT_E;
                     return TRUE;
                 default:
                     break;
             }
             break;
         case 1:
-            dog->mState = 0xac;
+            dog->mState = DOG_STATE_SIT_TO_STAND;
             return TRUE;
         case 2:
             switch (PickRandomBelow_inline(3)) {
                 case 0:
-                    dog->mState = 0xb2;
+                    dog->mState = DOG_STATE_SIT_LEFT_TO_STAND;
                     return TRUE;
                 case 1:
-                    dog->mState = 0x83;
+                    dog->mState = DOG_STATE_SIT_LEFT_TO_SIT_LEFT_C;
                     return TRUE;
                 case 2:
-                    dog->mState = 0x85;
+                    dog->mState = DOG_STATE_SIT_LEFT_TO_SIT_LEFT_D;
                     return TRUE;
                 default:
                     break;
@@ -9084,40 +9092,40 @@ BOOL PickTimedRandomState(struct DogObject *dog, s32 subPose) {
         case 3:
             switch (PickRandomBelow_inline(3)) {
                 case 0:
-                    dog->mState = 0xb3;
+                    dog->mState = DOG_STATE_SIT_RIGHT_TO_STAND;
                     return TRUE;
                 case 1:
-                    dog->mState = 0x84;
+                    dog->mState = DOG_STATE_SIT_RIGHT_TO_SIT_RIGHT_C;
                     return TRUE;
                 case 2:
-                    dog->mState = 0x86;
+                    dog->mState = DOG_STATE_SIT_RIGHT_TO_SIT_RIGHT_D;
                     return TRUE;
                 default:
                     break;
             }
             break;
         case 4:
-            dog->mState = 0xba;
+            dog->mState = DOG_STATE_DOWN_TO_STAND;
             return TRUE;
         case 5:
-            dog->mState = 0xc0;
+            dog->mState = DOG_STATE_DOWN_LEFT_TO_STAND;
             return TRUE;
         case 6:
-            dog->mState = 0xc1;
+            dog->mState = DOG_STATE_DOWN_RIGHT_TO_STAND;
             return TRUE;
         case 7:
-            dog->mState = 0xca;
+            dog->mState = DOG_STATE_LIE_LEFT_TO_STAND;
             return TRUE;
         case 8:
-            dog->mState = 0xcb;
+            dog->mState = DOG_STATE_LIE_RIGHT_TO_STAND;
             return TRUE;
         case 9:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    dog->mState = 0xdc;
+                    dog->mState = DOG_STATE_SLEEP_LEFT_TO_DOWN_LEFT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xde;
+                    dog->mState = DOG_STATE_SLEEP_LEFT_TO_LIE_LEFT;
                     return TRUE;
                 default:
                     break;
@@ -9126,26 +9134,26 @@ BOOL PickTimedRandomState(struct DogObject *dog, s32 subPose) {
         case 0xa:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    dog->mState = 0xdd;
+                    dog->mState = DOG_STATE_SLEEP_RIGHT_TO_DOWN_RIGHT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0xdf;
+                    dog->mState = DOG_STATE_SLEEP_RIGHT_TO_LIE_RIGHT;
                     return TRUE;
                 default:
                     break;
             }
             break;
         case 0xb:
-            dog->mState = 0xe0;
+            dog->mState = DOG_STATE_SLEEP_LEFT_B_TO_DOWN_LEFT;
             return TRUE;
         case 0xc:
-            dog->mState = 0xe1;
+            dog->mState = DOG_STATE_SLEEP_RIGHT_B_TO_DOWN_RIGHT;
             return TRUE;
         case 0xd:
-            dog->mState = 0xe6;
+            dog->mState = DOG_STATE_BELLY_UP_LEFT_TO_LIE_LEFT;
             return TRUE;
         case 0xe:
-            dog->mState = 0xe7;
+            dog->mState = DOG_STATE_BELLY_UP_RIGHT_TO_LIE_RIGHT;
             return TRUE;
         default:
             break;
@@ -9175,7 +9183,7 @@ s32 PickDogSubPoseConditionState(void *dogArg, s32 subPose) {
     }
     animId = dog->mNextAnimIds[0];
     if (animId >= 0x14 && animId <= 0x16) {
-        dog->mState = 0x260;
+        dog->mState = DOG_STATE_STOP_RUNNING;
         forced = TRUE;
     } else {
         forced = FALSE;
@@ -9274,7 +9282,7 @@ void *GetOtherDog(struct DogObject *dog) {
 }
 
 BOOL SetDogRoamState(struct DogObject *dog) {
-    dog->mState = 0x257;
+    dog->mState = DOG_STATE_ROAM;
     return TRUE;
 }
 
@@ -9288,7 +9296,7 @@ BOOL PickDogTargetState(struct DogObject *dog) {
 
     animId = dog->mNextAnimIds[0];
     if (animId >= 0x14 && animId <= 0x16) {
-        dog->mState = 0x260;
+        dog->mState = DOG_STATE_STOP_RUNNING;
         forced = TRUE;
     } else {
         forced = FALSE;
@@ -9319,14 +9327,14 @@ BOOL PickDogTargetState(struct DogObject *dog) {
     }
     switch (choice) {
         case 0:
-            dog->mState = 0x46c;
+            dog->mState = DOG_STATE_WALK_TO_SPOT;
             return TRUE;
         case 1:
-            dog->mState = 0x46d;
+            dog->mState = DOG_STATE_TROT_TO_SPOT;
             return TRUE;
         case 2:
         case 3:
-            dog->mState = 0x46e;
+            dog->mState = DOG_STATE_RUN_TO_SPOT;
             return TRUE;
         default:
             return FALSE;
@@ -9339,7 +9347,7 @@ BOOL PickDogAtSpotState(struct DogObject *dog) {
 
     command = dog->mAction;
     if (command == 0x34) {
-        dog->mState = 0x473;
+        dog->mState = DOG_STATE_DIG_AT_SPOT;
         dog->mActionPending = FALSE;
         dog->mCounters.mActionDelayTimer = 0;
         dog->mAction = 0x6f;
@@ -9348,7 +9356,7 @@ BOOL PickDogAtSpotState(struct DogObject *dog) {
         return TRUE;
     }
     if (command == 0x35) {
-        dog->mState = 0x472;
+        dog->mState = DOG_STATE_SMELL_SPOT_B;
         dog->mActionPending = FALSE;
         dog->mCounters.mActionDelayTimer = 0;
         dog->mAction = 0x6f;
@@ -9359,16 +9367,16 @@ BOOL PickDogAtSpotState(struct DogObject *dog) {
     roll = PickRandomBelow_inline(4);
     switch (roll) {
         case 0:
-            dog->mState = 0x470;
+            dog->mState = DOG_STATE_SMELL_SPOT_A;
             return TRUE;
         case 1:
-            dog->mState = 0x471;
+            dog->mState = DOG_STATE_WAIT_AT_SPOT;
             return TRUE;
         case 2:
-            dog->mState = 0x472;
+            dog->mState = DOG_STATE_SMELL_SPOT_B;
             return TRUE;
         case 3:
-            dog->mState = 0x473;
+            dog->mState = DOG_STATE_DIG_AT_SPOT;
             return TRUE;
         default:
             return FALSE;
@@ -9500,7 +9508,10 @@ static inline BOOL IsDogActionLocked_inline(struct DogObject *dog) {
         return TRUE;
     }
     state = dog->mState;
-    return (state >= 0xf && state <= 0x4b) ? TRUE : state >= 0x119 && state <= 0x13c;
+    return (state >= DOG_STATE_WAIT_AFTER_LEARNING && state <= DOG_STATE_LESSON_OTHER_TRICK_BELLY_UP_RIGHT)
+               ? TRUE
+               : state >= DOG_STATE_TURNING_LESSON_LEARNED_STAND &&
+                     state <= DOG_STATE_TURNING_LESSON_OTHER_TRICK_BELLY_UP_RIGHT;
 }
 
 static inline BOOL CanLeadPullDog_inline(struct DogObject *dog) {
@@ -9510,10 +9521,10 @@ static inline BOOL CanLeadPullDog_inline(struct DogObject *dog) {
         return FALSE;
     }
     state = dog->mState;
-    if (state >= 0x478 && state <= 0x47e) {
+    if (state >= DOG_STATE_BRING_RUN_OUT && state <= DOG_STATE_BRING_END) {
         return FALSE;
     }
-    if (state >= 0x4c7 && state <= 0x4ca) {
+    if (state >= DOG_STATE_WALK_LEAVE_WAIT_A && state <= DOG_STATE_WALK_LEAVE_RUN) {
         return FALSE;
     }
     if (dog->mAction == 0x53) {
@@ -9533,14 +9544,14 @@ BOOL PickDogRubState(struct DogObject *dog, s32 pose) {
         case 0:
             switch (PickRandomBelow_inline(4)) {
                 case 0:
-                    dog->mState = 0x225;
+                    dog->mState = DOG_STATE_MOVE_ASIDE_RIGHT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0x226;
+                    dog->mState = DOG_STATE_MOVE_ASIDE_LEFT;
                     return TRUE;
                 case 2:
                 case 3:
-                    dog->mState = 0x224;
+                    dog->mState = DOG_STATE_FRONT_ROW_WAIT;
                     if (CanLeadPullDog_inline(dog)) {
                         dog->mActionPending = FALSE;
                         dog->mCounters.mActionDelayTimer = 0;
@@ -9551,29 +9562,29 @@ BOOL PickDogRubState(struct DogObject *dog, s32 pose) {
             }
             break;
         case 1:
-            dog->mState = 0x22f;
+            dog->mState = DOG_STATE_STAND_A_TO_UNTOUCHED_STAND;
             return TRUE;
         case 2:
-            dog->mState = 0x233;
+            dog->mState = DOG_STATE_STAND_B_TO_UNTOUCHED_STAND;
             return TRUE;
         case 3:
-            dog->mState = 0x236;
+            dog->mState = DOG_STATE_SIT_TO_UNTOUCHED_DOWN;
             return TRUE;
         case 4:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    dog->mState = 0x23b;
+                    dog->mState = DOG_STATE_DOWN_TO_UNTOUCHED_LIE_LEFT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0x23c;
+                    dog->mState = DOG_STATE_DOWN_TO_UNTOUCHED_LIE_RIGHT;
                     return TRUE;
             }
             break;
         case 5:
-            dog->mState = 0x243;
+            dog->mState = DOG_STATE_LIE_LEFT_TO_UNTOUCHED_BELLY_UP_LEFT;
             return TRUE;
         case 6:
-            dog->mState = 0x244;
+            dog->mState = DOG_STATE_LIE_RIGHT_TO_UNTOUCHED_BELLY_UP_RIGHT;
             return TRUE;
         case 7:
             return FALSE;
@@ -9589,7 +9600,7 @@ BOOL PickDogCondition45RubState(struct DogObject *dog, s32 pose) {
     }
     switch (pose) {
         case 0:
-            dog->mState = 0x224;
+            dog->mState = DOG_STATE_FRONT_ROW_WAIT;
             if (CanLeadPullDog_inline(dog)) {
                 dog->mActionPending = FALSE;
                 dog->mCounters.mActionDelayTimer = 0;
@@ -9598,21 +9609,21 @@ BOOL PickDogCondition45RubState(struct DogObject *dog, s32 pose) {
             }
             return TRUE;
         case 1:
-            dog->mState = 0x22f;
+            dog->mState = DOG_STATE_STAND_A_TO_UNTOUCHED_STAND;
             return TRUE;
         case 2:
-            dog->mState = 0x233;
+            dog->mState = DOG_STATE_STAND_B_TO_UNTOUCHED_STAND;
             return TRUE;
         case 3:
-            dog->mState = 0x236;
+            dog->mState = DOG_STATE_SIT_TO_UNTOUCHED_DOWN;
             return TRUE;
         case 4:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    dog->mState = 0x23b;
+                    dog->mState = DOG_STATE_DOWN_TO_UNTOUCHED_LIE_LEFT;
                     return TRUE;
                 case 1:
-                    dog->mState = 0x23c;
+                    dog->mState = DOG_STATE_DOWN_TO_UNTOUCHED_LIE_RIGHT;
                     return TRUE;
             }
             break;
@@ -9621,10 +9632,10 @@ BOOL PickDogCondition45RubState(struct DogObject *dog, s32 pose) {
         case 6:
             return FALSE;
         case 7:
-            dog->mState = 0x247;
+            dog->mState = DOG_STATE_BELLY_UP_LEFT_TO_UNTOUCHED_LIE_LEFT;
             return TRUE;
         case 8:
-            dog->mState = 0x248;
+            dog->mState = DOG_STATE_BELLY_UP_RIGHT_TO_UNTOUCHED_LIE_RIGHT;
             return TRUE;
     }
     return FALSE;
@@ -9658,10 +9669,10 @@ static inline BOOL CanReplaceSwipeAction(struct DogObject *dog) {
     if (IsDogInLesson_inline(dog)) {
         return FALSE;
     }
-    if (dog->mState >= 0x478 && dog->mState <= 0x47e) {
+    if (dog->mState >= DOG_STATE_BRING_RUN_OUT && dog->mState <= DOG_STATE_BRING_END) {
         return FALSE;
     }
-    if (dog->mState >= 0x4c7 && dog->mState <= 0x4ca) {
+    if (dog->mState >= DOG_STATE_WALK_LEAVE_WAIT_A && dog->mState <= DOG_STATE_WALK_LEAVE_RUN) {
         return FALSE;
     }
     if (dog->mAction == 0x53) {
@@ -9687,126 +9698,126 @@ BOOL PickDogSwipeState(struct DogObject *dog, s32 pose, u32 angle) {
         case 0:
             if (angle > 0x3000 && angle <= 0x5000) {
                 if (gFieldSetup->mMode == 0x11 && dog->mSaveData->mSettleProgress == 4) {
-                    dog->mState = 0x1e1;
+                    dog->mState = DOG_STATE_REFUSE_LEFT_STAND;
                     return TRUE;
                 }
                 if (dog->mConditionKind != 5) {
-                    dog->mState = 0x225;
+                    dog->mState = DOG_STATE_MOVE_ASIDE_RIGHT;
                     return TRUE;
                 }
-                dog->mState = 0x224;
+                dog->mState = DOG_STATE_FRONT_ROW_WAIT;
                 SetDogSwipeAction(dog, 5);
                 return TRUE;
             }
             if (angle > 0x5000 && angle <= 0xb000) {
                 if (gFieldSetup->mMode == 0x11 && dog->mSaveData->mSettleProgress == 4) {
-                    dog->mState = 0x224;
+                    dog->mState = DOG_STATE_FRONT_ROW_WAIT;
                     SetDogSwipeAction(dog, 3);
                     return TRUE;
                 }
                 if (dog->mConditionKind != 5) {
-                    dog->mState = 0x224;
+                    dog->mState = DOG_STATE_FRONT_ROW_WAIT;
                     SetDogSwipeAction(dog, 3);
                     return TRUE;
                 }
-                dog->mState = 0x224;
+                dog->mState = DOG_STATE_FRONT_ROW_WAIT;
                 SetDogSwipeAction(dog, 4);
                 return TRUE;
             }
             if (angle > 0xb000 && angle <= 0xd000) {
                 if (gFieldSetup->mMode == 0x11 && dog->mSaveData->mSettleProgress == 4) {
-                    dog->mState = 0x1e2;
+                    dog->mState = DOG_STATE_REFUSE_RIGHT_STAND;
                     return TRUE;
                 }
                 if (dog->mConditionKind != 5) {
-                    dog->mState = 0x226;
+                    dog->mState = DOG_STATE_MOVE_ASIDE_LEFT;
                     return TRUE;
                 }
-                dog->mState = 0x224;
+                dog->mState = DOG_STATE_FRONT_ROW_WAIT;
                 SetDogSwipeAction(dog, 6);
                 return TRUE;
             }
             if ((gFieldSetup->mMode == 0x11 && dog->mSaveData->mSettleProgress == 4) ||
                 dog->mSaveData->mPoints < 0x1f4) {
-                dog->mState = 0x1df;
+                dog->mState = DOG_STATE_REFUSE_UP_STAND;
                 return TRUE;
             }
             if (dog->mConditionKind != 5) {
                 if (PickRandomBelow_inline(5) == 0) {
-                    dog->mState = 0x224;
+                    dog->mState = DOG_STATE_FRONT_ROW_WAIT;
                     SetDogSwipeAction(dog, 1);
                     return TRUE;
                 }
-                dog->mState = 0x1df;
+                dog->mState = DOG_STATE_REFUSE_UP_STAND;
                 return TRUE;
             }
             return FALSE;
         case 1:
             if (angle > 0x3000 && angle <= 0x7000) {
-                dog->mState = 0x230;
+                dog->mState = DOG_STATE_STAND_LEFT_TO_UNTOUCHED_STAND;
                 return TRUE;
             }
             if (angle > 0x7000 && angle <= 0x9000) {
-                dog->mState = 0x22f;
+                dog->mState = DOG_STATE_STAND_A_TO_UNTOUCHED_STAND;
                 return TRUE;
             }
             if (angle > 0x9000 && angle <= 0xd000) {
-                dog->mState = 0x231;
+                dog->mState = DOG_STATE_STAND_RIGHT_TO_UNTOUCHED_STAND;
                 return TRUE;
             }
-            dog->mState = 0x1e4;
+            dog->mState = DOG_STATE_REFUSE_F_STAND_A;
             return TRUE;
         case 2:
-            dog->mState = 0x233;
+            dog->mState = DOG_STATE_STAND_B_TO_UNTOUCHED_STAND;
             return TRUE;
         case 3:
             if (angle > 0x3000 && angle <= 0x7000) {
                 if (gFieldSetup->mMode == 0x11 && dog->mSaveData->mSettleProgress == 4) {
-                    dog->mState = 0x1f0;
+                    dog->mState = DOG_STATE_REFUSE_LEFT_SIT;
                     return TRUE;
                 }
-                dog->mState = 0x237;
+                dog->mState = DOG_STATE_SIT_TO_UNTOUCHED_LIE_LEFT;
                 return TRUE;
             }
             if (angle > 0x7000 && angle <= 0x9000) {
                 if (gFieldSetup->mMode == 0x11 && dog->mSaveData->mSettleProgress == 4) {
-                    dog->mState = 0x1ef;
+                    dog->mState = DOG_STATE_REFUSE_DOWN_SIT;
                     return TRUE;
                 }
-                dog->mState = 0x236;
+                dog->mState = DOG_STATE_SIT_TO_UNTOUCHED_DOWN;
                 return TRUE;
             }
             if (angle > 0x9000 && angle <= 0xd000) {
                 if (gFieldSetup->mMode == 0x11 && dog->mSaveData->mSettleProgress == 4) {
-                    dog->mState = 0x1f1;
+                    dog->mState = DOG_STATE_REFUSE_RIGHT_SIT;
                     return TRUE;
                 }
-                dog->mState = 0x238;
+                dog->mState = DOG_STATE_SIT_TO_UNTOUCHED_LIE_RIGHT;
                 return TRUE;
             }
             if (gFieldSetup->mMode == 0x11 && dog->mSaveData->mSettleProgress == 4) {
-                dog->mState = 0x1ee;
+                dog->mState = DOG_STATE_REFUSE_UP_SIT;
                 return TRUE;
             }
             if (dog->mConditionKind != 5) {
-                dog->mState = 0x235;
+                dog->mState = DOG_STATE_SIT_TO_UNTOUCHED_STAND;
                 return TRUE;
             }
             return FALSE;
         case 4:
             if (angle > 0x3000 && angle <= 0x7000) {
-                dog->mState = 0x23b;
+                dog->mState = DOG_STATE_DOWN_TO_UNTOUCHED_LIE_LEFT;
                 return TRUE;
             }
             if (angle > 0x7000 && angle <= 0x9000) {
                 return FALSE;
             }
             if (angle > 0x9000 && angle <= 0xd000) {
-                dog->mState = 0x23c;
+                dog->mState = DOG_STATE_DOWN_TO_UNTOUCHED_LIE_RIGHT;
                 return TRUE;
             }
             if (dog->mConditionKind != 5) {
-                dog->mState = 0x23a;
+                dog->mState = DOG_STATE_DOWN_TO_UNTOUCHED_SIT;
                 return TRUE;
             }
             return FALSE;
@@ -9816,20 +9827,20 @@ BOOL PickDogSwipeState(struct DogObject *dog, s32 pose, u32 angle) {
             }
             if (angle > 0x9000 && angle <= 0xe000) {
                 if (dog->mConditionKind != 5) {
-                    dog->mState = 0x241;
+                    dog->mState = DOG_STATE_LIE_LEFT_TO_UNTOUCHED_DOWN;
                     return TRUE;
                 }
                 return FALSE;
             }
             if (dog->mConditionKind != 5) {
-                dog->mState = 0x243;
+                dog->mState = DOG_STATE_LIE_LEFT_TO_UNTOUCHED_BELLY_UP_LEFT;
                 return TRUE;
             }
             return FALSE;
         case 6:
             if (angle > 0x2000 && angle <= 0x7000) {
                 if (dog->mConditionKind != 5) {
-                    dog->mState = 0x242;
+                    dog->mState = DOG_STATE_LIE_RIGHT_TO_UNTOUCHED_DOWN;
                     return TRUE;
                 }
                 return FALSE;
@@ -9838,7 +9849,7 @@ BOOL PickDogSwipeState(struct DogObject *dog, s32 pose, u32 angle) {
                 return FALSE;
             }
             if (dog->mConditionKind != 5) {
-                dog->mState = 0x244;
+                dog->mState = DOG_STATE_LIE_RIGHT_TO_UNTOUCHED_BELLY_UP_RIGHT;
                 return TRUE;
             }
             return FALSE;
@@ -9847,20 +9858,20 @@ BOOL PickDogSwipeState(struct DogObject *dog, s32 pose, u32 angle) {
                 return FALSE;
             }
             if (angle > 0x8000 && angle <= 0xd000) {
-                dog->mState = 0x247;
+                dog->mState = DOG_STATE_BELLY_UP_LEFT_TO_UNTOUCHED_LIE_LEFT;
                 return TRUE;
             }
-            dog->mState = 0x251;
+            dog->mState = DOG_STATE_BELLY_UP_LEFT_TO_VIEW_SPOT_B;
             return TRUE;
         case 8:
             if (angle > 0x3000 && angle <= 0x8000) {
-                dog->mState = 0x248;
+                dog->mState = DOG_STATE_BELLY_UP_RIGHT_TO_UNTOUCHED_LIE_RIGHT;
                 return TRUE;
             }
             if (angle > 0x8000 && angle <= 0xe000) {
                 return FALSE;
             }
-            dog->mState = 0x252;
+            dog->mState = DOG_STATE_BELLY_UP_RIGHT_TO_VIEW_SPOT_B;
             return TRUE;
     }
     return FALSE;
@@ -10088,10 +10099,10 @@ static inline BOOL CanReplaceAction(const struct DogObject *dog) {
     if (IsPoseActionActive(dog)) {
         return FALSE;
     }
-    if (dog->mState >= 0x478 && dog->mState <= 0x47e) {
+    if (dog->mState >= DOG_STATE_BRING_RUN_OUT && dog->mState <= DOG_STATE_BRING_END) {
         return FALSE;
     }
-    if (dog->mState >= 0x4c7 && dog->mState <= 0x4ca) {
+    if (dog->mState >= DOG_STATE_WALK_LEAVE_WAIT_A && dog->mState <= DOG_STATE_WALK_LEAVE_RUN) {
         return FALSE;
     }
     if (dog->mAction == 0x53) {
@@ -10360,7 +10371,7 @@ BOOL SetDogActionState(struct DogObject *dogArg, s32 subPose, struct ItemObject 
         case 4:
             if (apply) {
                 RequestSubPoseCamera(dog, gDogSubPosePoses[subPose]);
-                dog->mState = 0x224;
+                dog->mState = DOG_STATE_FRONT_ROW_WAIT;
             }
             return TRUE;
         case 5:
@@ -10390,7 +10401,7 @@ BOOL SetDogActionState(struct DogObject *dogArg, s32 subPose, struct ItemObject 
         case 10:
         case 11:
             if (apply) {
-                dog->mState = 0x224;
+                dog->mState = DOG_STATE_FRONT_ROW_WAIT;
             }
             return TRUE;
     }
@@ -10656,16 +10667,16 @@ BOOL ClearDogOtherActionEx(struct DogObject *dog, s32 pose, BOOL giveState) {
             if (giveState) {
                 switch (pose) {
                     case 6:
-                        dog->mState = 0x243;
+                        dog->mState = DOG_STATE_LIE_LEFT_TO_UNTOUCHED_BELLY_UP_LEFT;
                         break;
                     case 5:
-                        dog->mState = 0x244;
+                        dog->mState = DOG_STATE_LIE_RIGHT_TO_UNTOUCHED_BELLY_UP_RIGHT;
                         break;
                     case 8:
-                        dog->mState = 0x247;
+                        dog->mState = DOG_STATE_BELLY_UP_LEFT_TO_UNTOUCHED_LIE_LEFT;
                         break;
                     case 7:
-                        dog->mState = 0x248;
+                        dog->mState = DOG_STATE_BELLY_UP_RIGHT_TO_UNTOUCHED_LIE_RIGHT;
                         break;
                 }
                 return TRUE;
@@ -10676,16 +10687,16 @@ BOOL ClearDogOtherActionEx(struct DogObject *dog, s32 pose, BOOL giveState) {
                 if (giveState) {
                     switch (pose) {
                         case 6:
-                            dog->mState = 0x243;
+                            dog->mState = DOG_STATE_LIE_LEFT_TO_UNTOUCHED_BELLY_UP_LEFT;
                             break;
                         case 5:
-                            dog->mState = 0x244;
+                            dog->mState = DOG_STATE_LIE_RIGHT_TO_UNTOUCHED_BELLY_UP_RIGHT;
                             break;
                         case 8:
-                            dog->mState = 0x247;
+                            dog->mState = DOG_STATE_BELLY_UP_LEFT_TO_UNTOUCHED_LIE_LEFT;
                             break;
                         case 7:
-                            dog->mState = 0x248;
+                            dog->mState = DOG_STATE_BELLY_UP_RIGHT_TO_UNTOUCHED_LIE_RIGHT;
                             break;
                     }
                     return TRUE;
@@ -10842,7 +10853,7 @@ void ProcessDogEvent2(struct DogObject *dog) {
         value = 0x2710;
     }
     saveData->mStats[2] = value;
-    dog->mState = 0x40b;
+    dog->mState = DOG_STATE_EVENT_HOP_F;
     dog->mPendingEventKind = 0;
 }
 
@@ -10860,7 +10871,7 @@ void ProcessDogEvent3(struct DogObject *dog) {
         value = 0x2710;
     }
     saveData->mStats[2] = value;
-    dog->mState = 0x40a;
+    dog->mState = DOG_STATE_EVENT_THREATEN;
     dog->mPendingEventKind = 0;
 }
 
@@ -10897,7 +10908,7 @@ void ProcessDogEvent4(struct DogObject *dog) {
             dog->mPendingEventKind = 0;
             return;
         default:
-            dog->mState = 0x40b;
+            dog->mState = DOG_STATE_EVENT_HOP_F;
             dog->mPendingEventKind = 0;
             return;
     }
@@ -10926,7 +10937,7 @@ static inline void PickDogEvent5State_inline(struct DogObject *dog, s32 first, s
 void ProcessDogEvent5(struct DogObject *dog) {
     Vec3 delta;
 
-    if (dog->mState >= 0x264 && dog->mState <= 0x26b) {
+    if (dog->mState >= DOG_STATE_BUMPED_HOP_FORWARD && dog->mState <= DOG_STATE_BUMPED_RES_RIGHT_C) {
         dog->mPendingEventKind = 0;
         return;
     }
@@ -10937,7 +10948,7 @@ void ProcessDogEvent5(struct DogObject *dog) {
             if (PickRandomBelow_inline(3) == 0) {
                 PickDogEvent5State_inline(dog, 0x266, 0x268, 0x26a);
             } else {
-                dog->mState = 0x264;
+                dog->mState = DOG_STATE_BUMPED_HOP_FORWARD;
             }
             dog->mPendingEventKind = 0;
             break;
@@ -10945,7 +10956,7 @@ void ProcessDogEvent5(struct DogObject *dog) {
             if (PickRandomBelow_inline(3) == 0) {
                 PickDogEvent5State_inline(dog, 0x267, 0x269, 0x26b);
             } else {
-                dog->mState = 0x264;
+                dog->mState = DOG_STATE_BUMPED_HOP_FORWARD;
             }
             dog->mPendingEventKind = 0;
             break;
@@ -10953,7 +10964,7 @@ void ProcessDogEvent5(struct DogObject *dog) {
             if (PickRandomBelow_inline(3) == 0) {
                 PickDogEvent5State_inline(dog, 0x266, 0x268, 0x26a);
             } else {
-                dog->mState = 0x265;
+                dog->mState = DOG_STATE_BUMPED_HOP_BACK;
             }
             dog->mPendingEventKind = 0;
             break;
@@ -10961,14 +10972,14 @@ void ProcessDogEvent5(struct DogObject *dog) {
             if (PickRandomBelow_inline(3) == 0) {
                 PickDogEvent5State_inline(dog, 0x267, 0x269, 0x26b);
             } else {
-                dog->mState = 0x265;
+                dog->mState = DOG_STATE_BUMPED_HOP_BACK;
             }
             dog->mPendingEventKind = 0;
             break;
         case 4:
             switch (PickRandomBelow_inline(3)) {
                 case 0:
-                    dog->mState = 0x264;
+                    dog->mState = DOG_STATE_BUMPED_HOP_FORWARD;
                     break;
                 default:
                     PickDogEvent5State_inline(dog, 0x266, 0x268, 0x26a);
@@ -10979,7 +10990,7 @@ void ProcessDogEvent5(struct DogObject *dog) {
         case 5:
             switch (PickRandomBelow_inline(3)) {
                 case 0:
-                    dog->mState = 0x265;
+                    dog->mState = DOG_STATE_BUMPED_HOP_BACK;
                     break;
                 default:
                     PickDogEvent5State_inline(dog, 0x266, 0x268, 0x26a);
@@ -10990,7 +11001,7 @@ void ProcessDogEvent5(struct DogObject *dog) {
         case 6:
             switch (PickRandomBelow_inline(3)) {
                 case 0:
-                    dog->mState = 0x264;
+                    dog->mState = DOG_STATE_BUMPED_HOP_FORWARD;
                     break;
                 default:
                     PickDogEvent5State_inline(dog, 0x267, 0x269, 0x26b);
@@ -11001,7 +11012,7 @@ void ProcessDogEvent5(struct DogObject *dog) {
         case 7:
             switch (PickRandomBelow_inline(3)) {
                 case 0:
-                    dog->mState = 0x265;
+                    dog->mState = DOG_STATE_BUMPED_HOP_BACK;
                     break;
                 default:
                     PickDogEvent5State_inline(dog, 0x267, 0x269, 0x26b);
@@ -11016,19 +11027,19 @@ BOOL CanDogReactToLead(struct DogObject *dog) {
     s32 state;
 
     state = dog->mState;
-    if (state >= 0x48f && state <= 0x4a3) {
+    if (state >= DOG_STATE_WALK_PULLED_AHEAD_REFUSE_A && state <= DOG_STATE_MEET_UP_C) {
         return FALSE;
     }
-    if (state >= 0x4b9 && state <= 0x4bc) {
+    if (state >= DOG_STATE_WALK_ROAD_JUMP_B && state <= DOG_STATE_WALK_ROAD_JUMP_E) {
         return FALSE;
     }
-    if (state >= 0x4bd && state <= 0x4c2) {
+    if (state >= DOG_STATE_WALK_ITEM_CHASE && state <= DOG_STATE_WALK_ITEM_HOP) {
         return FALSE;
     }
-    if (state >= 0x4c4 && state <= 0x4c6) {
+    if (state >= DOG_STATE_WALK_ITEM_EAT && state <= DOG_STATE_WALK_ITEM_WALK_ON) {
         return FALSE;
     }
-    if (state == 0x48c && dog->mStateFrames < 0x78) {
+    if (state == DOG_STATE_WALK_SMELL_AROUND && dog->mStateFrames < 0x78) {
         return FALSE;
     }
     return TRUE;
@@ -11036,14 +11047,14 @@ BOOL CanDogReactToLead(struct DogObject *dog) {
 
 void StartDogWalkPulledDownSide(struct DogObject *dog, Vec3 *direction) {
     if (IsDotPositive(&dog->mSideAxis, direction)) {
-        dog->mState = 0x497;
+        dog->mState = DOG_STATE_WALK_PULLED_DOWN_LEFT;
     } else {
-        dog->mState = 0x498;
+        dog->mState = DOG_STATE_WALK_PULLED_DOWN_RIGHT;
     }
 }
 
 static inline BOOL IsDogInLeadState_inline(const struct DogObject *dog) {
-    return dog->mState >= 0x480 && dog->mState <= 0x4d2;
+    return dog->mState >= DOG_STATE_WALK_POOP_LEFT_START_B && dog->mState <= DOG_STATE_MEET_BUMPED_RUN;
 }
 
 void ProcessDogEvent6(struct DogObject *dog) {
@@ -11094,28 +11105,28 @@ void ProcessDogEvent6(struct DogObject *dog) {
         if (gFieldSetup->mMode == 0xc && !gDogManager->mIsGuestDog[dog->mDogIndex]) {
             state = dog->mState;
             switch (state) {
-                case 0x4a4:
+                case DOG_STATE_MEET_RUN:
                     if (gFieldControl->mTouchMoveY < -0x1e) {
-                        dog->mState = 0x49f;
+                        dog->mState = DOG_STATE_MEET_HOP_TO_UP_C;
                     }
                     break;
-                case 0x4ce:
-                case 0x4cf:
+                case DOG_STATE_MEET_STAND_TO_DOWN:
+                case DOG_STATE_MEET_DOWN:
                     xAxisY = NNS_G3dGlb.mCameraMtx.mRows[1].x;
                     xAxisZ = NNS_G3dGlb.mCameraMtx.mRows[2].x;
                     cameraXAxis.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
                     cameraXAxis.y = xAxisY;
                     cameraXAxis.z = xAxisZ;
                     if (IsFloorDotPositive(toSourcePtr, &cameraXAxis)) {
-                        dog->mState = 0x49e;
+                        dog->mState = DOG_STATE_MEET_PULLED_REFUSE;
                     }
                     break;
-                case 0x4cb:
-                case 0x4cc:
-                    dog->mState = 0x4a1;
+                case DOG_STATE_MEET_HOP_AT_DOG:
+                case DOG_STATE_MEET_CALL:
+                    dog->mState = DOG_STATE_MEET_HOP_TO_WAIT;
                     break;
-                case 0x4cd:
-                    dog->mState = 0x4a3;
+                case DOG_STATE_MEET_WAIT_C:
+                    dog->mState = DOG_STATE_MEET_UP_C;
                     break;
                 default:
                     if (!IsDogInLeadState_inline(dog)) {
@@ -11124,16 +11135,16 @@ void ProcessDogEvent6(struct DogObject *dog) {
                             case 7:
                             case 9:
                             case 0xb:
-                                dog->mState = 0x497;
+                                dog->mState = DOG_STATE_WALK_PULLED_DOWN_LEFT;
                                 break;
                             case 8:
                             case 0xa:
                             case 0xc:
-                                dog->mState = 0x498;
+                                dog->mState = DOG_STATE_WALK_PULLED_DOWN_RIGHT;
                                 break;
                             case 0xd:
                             case 0xe:
-                                dog->mState = 0x499;
+                                dog->mState = DOG_STATE_WALK_PULLED_BELLY_UP_LEFT_B;
                                 break;
                         }
                     }
@@ -11147,12 +11158,12 @@ void ProcessDogEvent6(struct DogObject *dog) {
             }
             if (item && IsItemUnavailable_inline(item) == 0 && item->mStatus.mCategory == 0x13 &&
                 (itemX = itemPos.x) < 0x6000 && itemX > -0xa000) {
-                dog->mState = 0x4be;
+                dog->mState = DOG_STATE_WALK_ITEM_PULLED_CALL;
             } else {
                 otherSubPose = gDogMainAnims[dog->mNextAnimIds[0]].mSubPose;
                 switch (otherSubPose) {
                     case 0:
-                        if (dog->mState == 0x4b8) {
+                        if (dog->mState == DOG_STATE_WALK_ROAD_RUN_B) {
                             camera = gFieldControl;
                             if (camera->mTouchMoveY > 0xa) {
                                 bodySize = dog->mSaveData->mBodySize;
@@ -11170,14 +11181,14 @@ void ProcessDogEvent6(struct DogObject *dog) {
                                 }
                                 dog->mState = PickRandomBelow_inline(4) + 0x4b9;
                             } else if (camera->mTouchMoveX < -0xc) {
-                                dog->mState = 0x492;
+                                dog->mState = DOG_STATE_WALK_PULLED_BACK_HOP;
                             }
                         } else {
                             direction = GetFourWaySector(&toSource, &dog->mFrontAxis, &dog->mSideAxis);
                             if (gFieldControl->mTouchMoveX > 0xc &&
-                                ((currentState = dog->mState) < 0x480 || currentState > 0x48b)) {
+                                ((currentState = dog->mState) < 0x480 || currentState > DOG_STATE_WALK_POOP_END_D)) {
                                 SetDogRoadTargetAndSpeed(dog);
-                                dog->mState = 0x4b8;
+                                dog->mState = DOG_STATE_WALK_ROAD_RUN_B;
                             } else {
                                 dog->mState = direction + 0x48f;
                             }
@@ -11190,9 +11201,9 @@ void ProcessDogEvent6(struct DogObject *dog) {
                         break;
                     default:
                         if (IsDotPositive(&dog->mSideAxis, &toSource)) {
-                            dog->mState = 0x497;
+                            dog->mState = DOG_STATE_WALK_PULLED_DOWN_LEFT;
                         } else {
-                            dog->mState = 0x498;
+                            dog->mState = DOG_STATE_WALK_PULLED_DOWN_RIGHT;
                         }
                         break;
                 }
@@ -11222,23 +11233,23 @@ BOOL ProcessDogEvent32(struct DogObject *dog) {
         roll = PickRandomBelow_inline(3);
         switch (roll) {
             case 0:
-                dog->mState = 0x42e;
+                dog->mState = DOG_STATE_ROPE_ITEM_HOP_A;
                 return TRUE;
             case 1:
-                dog->mState = 0x42f;
+                dog->mState = DOG_STATE_ROPE_ITEM_HOP_SIDE;
                 return TRUE;
             case 2:
-                dog->mState = 0x430;
+                dog->mState = DOG_STATE_ROPE_ITEM_CRAWL_START;
                 return TRUE;
         }
     }
     coin = PickRandomBelow_inline(2);
     switch (coin) {
         case 0:
-            dog->mState = 0x42c;
+            dog->mState = DOG_STATE_ROPE_ITEM_JUMP_A;
             return TRUE;
         case 1:
-            dog->mState = 0x42d;
+            dog->mState = DOG_STATE_ROPE_ITEM_HOP_H;
             return TRUE;
         default:
             return FALSE;
@@ -11250,10 +11261,10 @@ BOOL StartRandomDogRopeItemRunHop(struct DogObject *dog) {
     coin = PickRandomBelow_inline(2);
     switch (coin) {
         case 0:
-            dog->mState = 0x42a;
+            dog->mState = DOG_STATE_ROPE_ITEM_RUN_HOP_RIGHT;
             return TRUE;
         case 1:
-            dog->mState = 0x42b;
+            dog->mState = DOG_STATE_ROPE_ITEM_RUN_HOP_LEFT;
             return TRUE;
         default:
             return FALSE;
@@ -11277,19 +11288,19 @@ BOOL ProcessDogEvent33(struct DogObject *dog) {
         coin = PickRandomBelow_inline(2);
         switch (coin) {
             case 0:
-                dog->mState = 0x431;
+                dog->mState = DOG_STATE_ROPE_ITEM_SLIP_A;
                 return TRUE;
             case 1:
-                dog->mState = 0x432;
+                dog->mState = DOG_STATE_ROPE_ITEM_SLIP_B;
                 return TRUE;
         }
     } else {
         if (IsFloorDotPositive(&dog->mVelocity, &dog->mSideAxis)) {
             result = 1;
-            dog->mState = 0x434;
+            dog->mState = DOG_STATE_ROPE_ITEM_STEP_LEFT;
         } else {
             result = 1;
-            dog->mState = 0x435;
+            dog->mState = DOG_STATE_ROPE_ITEM_STEP_RIGHT;
         }
         return result;
     }
@@ -11306,14 +11317,14 @@ BOOL StartDogItemState(struct DogObject *dog, void *target) {
     }
     category = item->mStatus.mCategory;
     if (category == 0 && dog->mSaveData->mStats[3] > 0x708) {
-        dog->mState = 0x41d;
+        dog->mState = DOG_STATE_BOWL_EAT_A;
         return TRUE;
     }
     if (category == 1 && dog->mSaveData->mStats[4] > 0x384) {
-        dog->mState = 0x41d;
+        dog->mState = DOG_STATE_BOWL_EAT_A;
         return TRUE;
     }
-    dog->mState = 0x41e;
+    dog->mState = DOG_STATE_BOWL_EAT_B;
     return TRUE;
 }
 
@@ -11359,10 +11370,10 @@ BOOL StartDogStat3State(struct DogObject *dog) {
     s32 result;
 
     if (dog->mSaveData->mStats[3] > 0x708) {
-        dog->mState = 0x420;
+        dog->mState = DOG_STATE_BOWL_TOUCHED_SIT_HEAD_SHAKE;
         result = 1;
     } else {
-        dog->mState = 0x421;
+        dog->mState = DOG_STATE_BOWL_TOUCHED_SIT;
         result = 1;
     }
     return result;
@@ -11597,7 +11608,7 @@ BOOL TryStartDogTouchState(struct DogObject *dog, s32 stateBase, s32 pressMask, 
                     if (IsTouchPressedNear(gDogFieldControl, &dog->mTailTipPos, MUL_FIXED12_ROUNDED(squared8, 0x802)) !=
                         FALSE) {
                         ApplyDogTouchEffect(dog);
-                        dog->mState = 0x1c6;
+                        dog->mState = DOG_STATE_TOUCH_TAIL;
                         return TRUE;
                     }
                 }
@@ -11607,7 +11618,7 @@ BOOL TryStartDogTouchState(struct DogObject *dog, s32 stateBase, s32 pressMask, 
                     if (IsTouchPressedNear(gDogFieldControl, &dog->mWaistTailOffsetPos[1],
                                            MUL_FIXED12_ROUNDED(squared9, 0x334))) {
                         ApplyDogTouchEffect(dog);
-                        dog->mState = 0x1c7;
+                        dog->mState = DOG_STATE_CAMERA_SIDE_WAIT;
                         return TRUE;
                     }
                 }
@@ -11692,7 +11703,7 @@ BOOL TryStartDogBodyTouchState(struct DogObject *dog) {
                                MulBySquare_inline(dog->mSaveData->mScale, 0x19a)) ||
             IsTouchPressedNear(gDogFieldControl, &dog->mTailTipPos,
                                MulBySquare_inline(dog->mSaveData->mScale, 0x802))) {
-            dog->mState = 0x217;
+            dog->mState = DOG_STATE_LIE_BL_KICK;
             return TRUE;
         }
     }
@@ -11833,15 +11844,18 @@ void RequestDogActionIfFree(struct DogObject *dog, s32 action, s32 actionArg) {
         isLocked = TRUE;
     } else {
         state = dog->mState;
-        isLocked = (state >= 0xf && state <= 0x4b) ? TRUE : state >= 0x119 && state <= 0x13c;
+        isLocked = (state >= DOG_STATE_WAIT_AFTER_LEARNING && state <= DOG_STATE_LESSON_OTHER_TRICK_BELLY_UP_RIGHT)
+                       ? TRUE
+                       : state >= DOG_STATE_TURNING_LESSON_LEARNED_STAND &&
+                             state <= DOG_STATE_TURNING_LESSON_OTHER_TRICK_BELLY_UP_RIGHT;
     }
     if (isLocked) {
         isFree = FALSE;
     } else {
         freeState = dog->mState;
-        if (freeState >= 0x478 && freeState <= 0x47e) {
+        if (freeState >= DOG_STATE_BRING_RUN_OUT && freeState <= DOG_STATE_BRING_END) {
             isFree = FALSE;
-        } else if (freeState >= 0x4c7 && freeState <= 0x4ca) {
+        } else if (freeState >= DOG_STATE_WALK_LEAVE_WAIT_A && freeState <= DOG_STATE_WALK_LEAVE_RUN) {
             isFree = FALSE;
         } else if (oldAction == 0x53) {
             isFree = FALSE;
@@ -11883,15 +11897,18 @@ void SetDogActionIfFree(struct DogObject *dog, s32 action, s32 actionArg) {
         isLocked = TRUE;
     } else {
         state = dog->mState;
-        isLocked = (state >= 0xf && state <= 0x4b) ? TRUE : state >= 0x119 && state <= 0x13c;
+        isLocked = (state >= DOG_STATE_WAIT_AFTER_LEARNING && state <= DOG_STATE_LESSON_OTHER_TRICK_BELLY_UP_RIGHT)
+                       ? TRUE
+                       : state >= DOG_STATE_TURNING_LESSON_LEARNED_STAND &&
+                             state <= DOG_STATE_TURNING_LESSON_OTHER_TRICK_BELLY_UP_RIGHT;
     }
     if (isLocked) {
         isFree = FALSE;
     } else {
         freeState = dog->mState;
-        if (freeState >= 0x478 && freeState <= 0x47e) {
+        if (freeState >= DOG_STATE_BRING_RUN_OUT && freeState <= DOG_STATE_BRING_END) {
             isFree = FALSE;
-        } else if (freeState >= 0x4c7 && freeState <= 0x4ca) {
+        } else if (freeState >= DOG_STATE_WALK_LEAVE_WAIT_A && freeState <= DOG_STATE_WALK_LEAVE_RUN) {
             isFree = FALSE;
         } else if (oldAction == 0x53) {
             isFree = FALSE;
@@ -11917,10 +11934,10 @@ static inline BOOL CanSetDogAction_inline(struct DogObject *dog) {
         return FALSE;
     }
     state = dog->mState;
-    if (state >= 0x478 && state <= 0x47e) {
+    if (state >= DOG_STATE_BRING_RUN_OUT && state <= DOG_STATE_BRING_END) {
         return FALSE;
     }
-    if (state >= 0x4c7 && state <= 0x4ca) {
+    if (state >= DOG_STATE_WALK_LEAVE_WAIT_A && state <= DOG_STATE_WALK_LEAVE_RUN) {
         return FALSE;
     }
     if (dog->mAction == 0x53) {
@@ -12135,7 +12152,7 @@ void PullDogByLead(struct DogObject *dog) {
         return;
     }
     state = dog->mState;
-    if (state >= 0x4a5 && state <= 0x4a6) {
+    if (state >= DOG_STATE_WALK_START && state <= DOG_STATE_WALK_START_LOOK_CAMERA) {
         return;
     }
     if (!lead) {
@@ -12938,9 +12955,10 @@ void RequestDogEvent(struct DogObject *dog, s32 event) {
         isBusy = TRUE;
     } else {
         state = dog->mState;
-        if (state >= 0xf && state <= 0x4b) {
+        if (state >= DOG_STATE_WAIT_AFTER_LEARNING && state <= DOG_STATE_LESSON_OTHER_TRICK_BELLY_UP_RIGHT) {
             isBusy = TRUE;
-        } else if (state >= 0x119 && state <= 0x13c) {
+        } else if (state >= DOG_STATE_TURNING_LESSON_LEARNED_STAND &&
+                   state <= DOG_STATE_TURNING_LESSON_OTHER_TRICK_BELLY_UP_RIGHT) {
             isBusy = TRUE;
         } else {
             isBusy = FALSE;
@@ -12950,9 +12968,9 @@ void RequestDogEvent(struct DogObject *dog, s32 event) {
         canAccept = FALSE;
     } else {
         curState = dog->mState;
-        if (curState >= 0x478 && curState <= 0x47e) {
+        if (curState >= DOG_STATE_BRING_RUN_OUT && curState <= DOG_STATE_BRING_END) {
             canAccept = FALSE;
-        } else if (curState >= 0x4c7 && curState <= 0x4ca) {
+        } else if (curState >= DOG_STATE_WALK_LEAVE_WAIT_A && curState <= DOG_STATE_WALK_LEAVE_RUN) {
             canAccept = FALSE;
         } else if (code == 0x53) {
             canAccept = FALSE;
@@ -12971,7 +12989,7 @@ void RequestDogEvent(struct DogObject *dog, s32 event) {
 }
 
 BOOL IsDogInPatternTrickState(struct DogObject *dog) {
-    return dog->mState == 0x438;
+    return dog->mState == DOG_STATE_SIT_SING_NOTES;
 }
 
 BOOL DoesDogTargetOrHoldItem(struct DogObject *dog) {
@@ -13049,7 +13067,7 @@ BOOL ShouldDogStopAttending(struct DogObject *dog) {
 }
 
 BOOL IsDogOnSeesaw(struct DogObject *dog, s32 value) {
-    if (dog->mState == 0x4ec && value == (s16) dog->mEventValue) {
+    if (dog->mState == DOG_STATE_AGILITY_SEESAW_CROSS && value == (s16) dog->mEventValue) {
         return TRUE;
     }
     return FALSE;
@@ -13598,7 +13616,7 @@ void SetDogChaseItemCollision(struct DogObject *dog) {
     dogSize = dog->mSaveData->mScale;
     dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x233c);
     prevState = dog->mPrevState;
-    if (prevState >= 0x3c0 && prevState <= 0x3c6) {
+    if (prevState >= DOG_STATE_CHASE_ITEM_WALK && prevState <= DOG_STATE_AT_ITEM_WALK_BACKWARD) {
         return;
     }
     dog->mPushPriority = 1;
@@ -14027,7 +14045,8 @@ void UpdateDogCollisions(void) {
                 seesawMtx = GetAgilitySeesawMtx((s16) seesaw->mParam);
                 switch (CollideWithOrientedBox(&seesawTestCenter, &prevSeesawTestCenter, dog->mCollisionRadius,
                                                &dog->mPushOffset, seesawMtx, seesaw->mScale.y, seesaw->mScale.x,
-                                               seesaw->mScale.z, dog->mState == 0x4ec ? 1 : 0)) {
+                                               seesaw->mScale.z,
+                                               dog->mState == DOG_STATE_AGILITY_SEESAW_CROSS ? 1 : 0)) {
                     case 1:
                         dog->mCollisionFlags |= 0x20000000;
                         dog->mCollisionFlags |= 0x40000000;
@@ -14414,10 +14433,11 @@ void SetDogTrickCandidate(struct DogObject *dog, u32 trickId, s32 variant, s32 u
         newData = &gDogTrickVariantTables.mTrickVariants[trickId][variant];
     }
     prevState = dog->mPrevState;
-    if (prevState >= 0x3d && prevState <= 0x4b) {
+    if (prevState >= DOG_STATE_LESSON_OTHER_TRICK_STAND && prevState <= DOG_STATE_LESSON_OTHER_TRICK_BELLY_UP_RIGHT) {
         return;
     }
-    if (prevState >= 0x134 && prevState <= 0x13c) {
+    if (prevState >= DOG_STATE_TURNING_LESSON_OTHER_TRICK_STAND &&
+        prevState <= DOG_STATE_TURNING_LESSON_OTHER_TRICK_BELLY_UP_RIGHT) {
         return;
     }
     if (oldData->mIsNinePose == newData->mIsNinePose && oldData->mTargetPose == newData->mTargetPose &&
@@ -16514,10 +16534,10 @@ static inline BOOL IsDogKeepingFront_inline(struct DogObject *dog) {
     if (dog->mAction >= 4 && dog->mAction <= 8) {
         return TRUE;
     }
-    if (dog->mState >= 0x37c && dog->mState <= 0x3af) {
+    if (dog->mState >= DOG_STATE_POSE_LIE_LEFT_TO_STAND && dog->mState <= DOG_STATE_SCATTERED_VIEW_SPOT_RUN_FOR_SIZE) {
         return TRUE;
     }
-    if (dog->mState >= 0xec && dog->mState <= 0x254) {
+    if (dog->mState >= DOG_STATE_UNTOUCHED_STAND && dog->mState <= DOG_STATE_BELLY_UP_RIGHT_TO_VIEW_SPOT_C) {
         return TRUE;
     }
     return FALSE;

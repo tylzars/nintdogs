@@ -12,6 +12,17 @@
 #define BLOCK_STATUS_BUSY_BT 4
 #define BLOCK_STATUS_ERROR 5
 
+#define BLOCK_EVENT_BLOCK_COUNT 3
+#define BLOCK_EVENT_BLOCK_DATA 5
+#define BLOCK_EVENT_BLOCK_NODE 7
+#define BLOCK_EVENT_SEND_DONE 8
+#define BLOCK_EVENT_USER_BYTE 0xa
+#define BLOCK_EVENT_BYTE_SENT 0xb
+#define BLOCK_EVENT_RESET 0x10
+
+#define BLOCK_BT_READY 0
+#define BLOCK_BT_ERROR 2
+
 struct WirelessLinkEvent {
     /* 0 */ u16 mApiId;
     /* 2 */ u8 pad_02[0x2];

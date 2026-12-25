@@ -3,6 +3,7 @@
 #include "itcm/code_01ff8058.h"
 #include "ov005/code_02164b18.h"
 #include "code_020a54c0.h"
+#include "ov003/code_02172200.h"
 
 static inline BOOL IsBrushItem_inline(struct ItemObject *item) {
     if (item != NULL && item->mStatus.mCategory == 8) {
@@ -146,16 +147,16 @@ void UpdateDogBrushEarDragLeft(struct DogObject *dog) {
     roll = PickRandomBelow_inline(6);
     switch (roll) {
         case 0:
-            SetDogState(dog, 0x461);
+            SetDogState(dog, DOG_STATE_BRUSH_SIT_RIGHT_TO_SIT_RIGHT_E);
             return;
         case 1:
         case 2:
-            SetDogState(dog, 0x464);
+            SetDogState(dog, DOG_STATE_BRUSH_SIT_A_HEAD_SHAKE);
             return;
         case 3:
         case 4:
         case 5:
-            SetDogState(dog, 0x465);
+            SetDogState(dog, DOG_STATE_BRUSH_SIT_A_FUNG_OR_UP);
             return;
     }
 }
@@ -217,9 +218,9 @@ void UpdateDogBrushTail(struct DogObject *dog) {
     if (dog->mStep <= 5) {
         return;
     }
-    SetDogState(dog, 0x453);
+    SetDogState(dog, DOG_STATE_BRUSH_SIT_RIGHT_B);
 }
 
 BOOL IsDogInBathWaitE(struct DogObject *dog) {
-    return dog->mState == 0x440;
+    return dog->mState == DOG_STATE_BATH_WAIT_E;
 }

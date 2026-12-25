@@ -1,5 +1,6 @@
 #include "code_020541ac.h"
 #include "main/code_020208f4.h"
+#include "ov003/code_02172200.h"
 
 BOOL PickDogApproachDogNextAt250(struct DogObject *dog, struct DogObject *otherDog) {
     s32 otherState;
@@ -12,12 +13,12 @@ BOOL PickDogApproachDogNextAt250(struct DogObject *dog, struct DogObject *otherD
     switch (otherState) {
         default:
             extraChoices = 0;
-            if (dog->mState == 0x279 && dog->mStep != 0) {
+            if (dog->mState == DOG_STATE_APPROACH_DOG_SECOND_POINT && dog->mStep != 0) {
                 isState633Stepped = TRUE;
             } else {
                 isState633Stepped = FALSE;
             }
-            if (isState633Stepped && otherState == 0x27c) {
+            if (isState633Stepped && otherState == DOG_STATE_APPROACHED_WAIT) {
                 extraChoices = 5;
             }
             reaction = PickDogPairReaction(dog, otherDog);
@@ -27,12 +28,12 @@ BOOL PickDogApproachDogNextAt250(struct DogObject *dog, struct DogObject *otherD
                         case 0:
                             return FALSE;
                         case 1:
-                            SetDogState(dog, 0x301);
+                            SetDogState(dog, DOG_STATE_BACK_OFF_FROM_DOG);
                             SetDogTarget(otherDog, (s16) (s32) dog->mDogIndex);
                             RequestDogEvent(otherDog, 3);
                             return TRUE;
                         default:
-                            SetDogState(dog, 0x301);
+                            SetDogState(dog, DOG_STATE_BACK_OFF_FROM_DOG);
                             SetDogTarget(otherDog, (s16) (s32) dog->mDogIndex);
                             RequestDogEvent(otherDog, 0x1b);
                             return TRUE;
@@ -45,12 +46,12 @@ BOOL PickDogApproachDogNextAt250(struct DogObject *dog, struct DogObject *otherD
                             FinishDogTarget(dog);
                             return SetDogRoamState(dog);
                         case 1:
-                            SetDogState(dog, 0x301);
+                            SetDogState(dog, DOG_STATE_BACK_OFF_FROM_DOG);
                             SetDogTarget(otherDog, (s16) (s32) dog->mDogIndex);
                             RequestDogEvent(otherDog, 3);
                             return TRUE;
                         default:
-                            SetDogState(dog, 0x301);
+                            SetDogState(dog, DOG_STATE_BACK_OFF_FROM_DOG);
                             SetDogTarget(otherDog, (s16) (s32) dog->mDogIndex);
                             RequestDogEvent(otherDog, 0x1b);
                             return TRUE;
@@ -58,10 +59,10 @@ BOOL PickDogApproachDogNextAt250(struct DogObject *dog, struct DogObject *otherD
                     break;
             }
             break;
-        case 0x27d:
+        case DOG_STATE_APPROACHED_RUN_AWAY:
             return FALSE;
-        case 0x27e:
-        case 0x27f:
+        case DOG_STATE_APPROACHED_APPROACH:
+        case DOG_STATE_APPROACHED_APPROACH_SECOND_POINT:
             reaction638 = PickDogPairReaction(dog, otherDog);
             switch (reaction638) {
                 case 1:
@@ -101,9 +102,9 @@ BOOL PickDogApproachDogNextAt250(struct DogObject *dog, struct DogObject *otherD
                     break;
             }
             break;
-        case 0x280:
+        case DOG_STATE_APPROACHED_BITE:
             return FALSE;
-        case 0x281:
+        case DOG_STATE_APPROACHED_CHASE_TAIL:
             FinishDogTarget(dog);
             return SetDogRoamState(dog);
     }
@@ -154,10 +155,10 @@ BOOL PickDogApproachDogNextAt800(struct DogObject *dog, struct DogObject *otherD
                     break;
             }
             break;
-        case 0x27e:
-        case 0x27f:
-        case 0x280:
-        case 0x281:
+        case DOG_STATE_APPROACHED_APPROACH:
+        case DOG_STATE_APPROACHED_APPROACH_SECOND_POINT:
+        case DOG_STATE_APPROACHED_BITE:
+        case DOG_STATE_APPROACHED_CHASE_TAIL:
             return FALSE;
     }
     return FALSE;

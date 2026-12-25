@@ -2,6 +2,7 @@
 #include "code_02007de4.h"
 #include "main/code_020208f4.h"
 #include "ov006/code_0215c4a4.h"
+#include "ov003/code_02172200.h"
 
 void UpdateDogAgilityBarBWait(struct DogObject *dog) {
     UpdateAgilityDogAtStart(dog, 3, 0x4ee, 1, FALSE, TRUE);
@@ -28,16 +29,16 @@ void UpdateAgilityDogWander(struct DogObject *dog) {
     if (dog->mMoveState == 0) {
         switch (PickRandomBelow_inline(4)) {
             case 0:
-                SetDogState(dog, 0x4d9);
+                SetDogState(dog, DOG_STATE_AGILITY_WAIT_SMELL);
                 return;
             case 1:
-                SetDogState(dog, 0x4da);
+                SetDogState(dog, DOG_STATE_AGILITY_WAIT_B);
                 return;
             case 2:
-                SetDogState(dog, 0x4db);
+                SetDogState(dog, DOG_STATE_AGILITY_WAIT_SMELL_FORWARD);
                 return;
             case 3:
-                SetDogState(dog, 0x4dc);
+                SetDogState(dog, DOG_STATE_AGILITY_WAIT_DIG);
                 return;
         }
     } else {
@@ -49,16 +50,16 @@ void UpdateAgilityDogWander(struct DogObject *dog) {
         if (GetDogTargetSpot(dog) != NULL) {
             switch (PickRandomBelow_inline(4)) {
                 case 0:
-                    SetDogState(dog, 0x4d5);
+                    SetDogState(dog, DOG_STATE_AGILITY_WANDER_WALK);
                     return;
                 case 1:
-                    SetDogState(dog, 0x4d6);
+                    SetDogState(dog, DOG_STATE_AGILITY_WANDER_TROT);
                     return;
                 case 2:
-                    SetDogState(dog, 0x4d7);
+                    SetDogState(dog, DOG_STATE_AGILITY_WANDER_RUN);
                     return;
                 case 3:
-                    SetDogState(dog, 0x4d8);
+                    SetDogState(dog, DOG_STATE_AGILITY_WANDER_SIZE_RUN);
                     return;
             }
         }
@@ -93,16 +94,16 @@ void UpdateAgilityDogWait(struct DogObject *dog, BOOL mayChangeWait, BOOL mayWan
     if (mayChangeWait && dog->mStateFrames > 0x3c) {
         switch (PickRandomBelow_inline(4)) {
             case 0:
-                SetDogState(dog, 0x4d9);
+                SetDogState(dog, DOG_STATE_AGILITY_WAIT_SMELL);
                 return;
             case 1:
-                SetDogState(dog, 0x4da);
+                SetDogState(dog, DOG_STATE_AGILITY_WAIT_B);
                 return;
             case 2:
-                SetDogState(dog, 0x4db);
+                SetDogState(dog, DOG_STATE_AGILITY_WAIT_SMELL_FORWARD);
                 return;
             case 3:
-                SetDogState(dog, 0x4dc);
+                SetDogState(dog, DOG_STATE_AGILITY_WAIT_DIG);
                 return;
         }
     } else {
@@ -117,16 +118,16 @@ void UpdateAgilityDogWait(struct DogObject *dog, BOOL mayChangeWait, BOOL mayWan
         if (GetDogTargetSpot(dog) != NULL) {
             switch (PickRandomBelow_inline(4)) {
                 case 0:
-                    SetDogState(dog, 0x4d5);
+                    SetDogState(dog, DOG_STATE_AGILITY_WANDER_WALK);
                     return;
                 case 1:
-                    SetDogState(dog, 0x4d6);
+                    SetDogState(dog, DOG_STATE_AGILITY_WANDER_TROT);
                     return;
                 case 2:
-                    SetDogState(dog, 0x4d7);
+                    SetDogState(dog, DOG_STATE_AGILITY_WANDER_RUN);
                     return;
                 case 3:
-                    SetDogState(dog, 0x4d8);
+                    SetDogState(dog, DOG_STATE_AGILITY_WANDER_SIZE_RUN);
                     return;
             }
         }

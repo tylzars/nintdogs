@@ -1,6 +1,7 @@
 #include "ov003/code_0217fa7c.h"
 #include "ov003/code_02181254.h"
 #include "ov003/code_02189794.h"
+#include "ov003/code_02172200.h"
 
 void UpdateDogStandAToUntouchedStandB(struct DogObject *dog) {
     UpdateDogFacingUntilAnimEnd(dog, 0xee);
@@ -33,12 +34,13 @@ void UpdateDogSitToUntouchedLieLeft(struct DogObject *dog) {
     s32 moveScale;
 
     moveScale = GetDogBodySize(dog);
-    UpdateDogTimedSideMoveState(dog, 2, 0xf1, 0x14, 0x32, MUL_FIXED12_ROUNDED(moveScale, 0xa3));
+    UpdateDogTimedSideMoveState(dog, 2, DOG_STATE_UNTOUCHED_LIE_LEFT, 0x14, 0x32, MUL_FIXED12_ROUNDED(moveScale, 0xa3));
 }
 
 void UpdateDogSitToUntouchedLieRight(struct DogObject *dog) {
     s32 moveScale;
 
     moveScale = GetDogBodySize(dog);
-    UpdateDogTimedSideMoveState(dog, 3, 0xf2, 0x14, 0x32, -MUL_FIXED12_ROUNDED(moveScale, 0xa3));
+    UpdateDogTimedSideMoveState(dog, 3, DOG_STATE_UNTOUCHED_LIE_RIGHT, 0x14, 0x32,
+                                -MUL_FIXED12_ROUNDED(moveScale, 0xa3));
 }

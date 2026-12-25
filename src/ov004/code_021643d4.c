@@ -14,6 +14,7 @@
 #include "sin_cos_table.h"
 #include "ov004/code_0216ae44.h"
 #include "main/code_02111ea4.h"
+#include "ov003/code_02172200.h"
 
 u16 gRoadWaitOrSitOddsByDogKind[5] = {100, 5, 100, 10, 5};
 u16 gRoadLookModeOddsByDogKind[5] = {0x50, 0x64, 0xa, 0xa, 0x3c};
@@ -266,7 +267,7 @@ BOOL SetDogRandomRoadWalkGait(struct DogObject *dog) {
 
     newState = dog->mState;
     if (dog->mStateCounter < 0x64) {
-        newState = 0x4b5;
+        newState = DOG_STATE_WALK_ROAD_WALK;
     } else {
         dogKind = dog->mKind;
         if (IsDogStat3Or4Full(dog)) {
@@ -290,10 +291,10 @@ BOOL SetDogRandomRoadWalkGait(struct DogObject *dog) {
                     case 1:
                     case 2:
                     case 3:
-                        newState = 0x4b7;
+                        newState = DOG_STATE_WALK_ROAD_RUN_A;
                         break;
                     default:
-                        newState = 0x4b6;
+                        newState = DOG_STATE_WALK_ROAD_TROT;
                         break;
                 }
                 break;
@@ -302,14 +303,14 @@ BOOL SetDogRandomRoadWalkGait(struct DogObject *dog) {
                 switch (roll2) {
                     case 0:
                     case 1:
-                        newState = 0x4b7;
+                        newState = DOG_STATE_WALK_ROAD_RUN_A;
                         break;
                     case 2:
                     case 3:
-                        newState = 0x4b5;
+                        newState = DOG_STATE_WALK_ROAD_WALK;
                         break;
                     default:
-                        newState = 0x4b6;
+                        newState = DOG_STATE_WALK_ROAD_TROT;
                         break;
                 }
                 break;
@@ -317,13 +318,13 @@ BOOL SetDogRandomRoadWalkGait(struct DogObject *dog) {
                 roll3 = PickRandomBelow_inline(0xa);
                 switch (roll3) {
                     case 0:
-                        newState = 0x4b7;
+                        newState = DOG_STATE_WALK_ROAD_RUN_A;
                         break;
                     case 1:
-                        newState = 0x4b5;
+                        newState = DOG_STATE_WALK_ROAD_WALK;
                         break;
                     default:
-                        newState = 0x4b6;
+                        newState = DOG_STATE_WALK_ROAD_TROT;
                         break;
                 }
                 break;
@@ -331,15 +332,15 @@ BOOL SetDogRandomRoadWalkGait(struct DogObject *dog) {
                 roll4 = PickRandomBelow_inline(0xa);
                 switch (roll4) {
                     case 0:
-                        newState = 0x4b7;
+                        newState = DOG_STATE_WALK_ROAD_RUN_A;
                         break;
                     case 1:
                     case 2:
                     case 3:
-                        newState = 0x4b5;
+                        newState = DOG_STATE_WALK_ROAD_WALK;
                         break;
                     default:
-                        newState = 0x4b6;
+                        newState = DOG_STATE_WALK_ROAD_TROT;
                         break;
                 }
                 break;
@@ -350,10 +351,10 @@ BOOL SetDogRandomRoadWalkGait(struct DogObject *dog) {
                     case 1:
                     case 2:
                     case 3:
-                        newState = 0x4b5;
+                        newState = DOG_STATE_WALK_ROAD_WALK;
                         break;
                     default:
-                        newState = 0x4b6;
+                        newState = DOG_STATE_WALK_ROAD_TROT;
                         break;
                 }
                 break;
@@ -383,19 +384,19 @@ BOOL SetDogRandomRoadGait(struct DogObject *dog) {
     if (PickRandomBelow_inline(oddsByKind[dog->mKind]) == 0) {
         switch (PickRandomBelow_inline(5)) {
             case 0:
-                SetDogState(dog, 0x4ac);
+                SetDogState(dog, DOG_STATE_WALK_STOP_WAIT);
                 return TRUE;
             case 1:
-                SetDogState(dog, 0x4ad);
+                SetDogState(dog, DOG_STATE_WALK_STOP_WAIT_TO_WAIT_E);
                 return TRUE;
             case 2:
-                SetDogState(dog, 0x4ae);
+                SetDogState(dog, DOG_STATE_WALK_STOP_STAND_TO_SIT);
                 return TRUE;
             case 3:
-                SetDogState(dog, 0x4af);
+                SetDogState(dog, DOG_STATE_WALK_STOP_STAND_TO_SIT_LEFT);
                 return TRUE;
             case 4:
-                SetDogState(dog, 0x4b0);
+                SetDogState(dog, DOG_STATE_WALK_STOP_STAND_TO_SIT_RIGHT);
                 return TRUE;
             default:
                 return FALSE;
@@ -418,7 +419,7 @@ BOOL TryReactToDogCollision(struct DogObject *dog, struct DogObject *otherDog) {
                 count = dog->mStateCounter;
                 dog->mStateCounter = count - 1;
             }
-            SetDogState(dog, 0x4d0);
+            SetDogState(dog, DOG_STATE_MEET_SMELL_DOG);
             return TRUE;
         }
         if (IsDogMeetResultOpen()) {
@@ -444,10 +445,10 @@ BOOL TryReactToDogCollision(struct DogObject *dog, struct DogObject *otherDog) {
                 TryStartDogChase(dog, otherDog);
                 return TRUE;
             }
-            SetDogState(dog, 0x4d1);
+            SetDogState(dog, DOG_STATE_MEET_BUMPED_HOP);
             return TRUE;
         }
-        SetDogState(dog, 0x4d2);
+        SetDogState(dog, DOG_STATE_MEET_BUMPED_RUN);
         return TRUE;
     }
     return FALSE;
@@ -471,7 +472,7 @@ void UpdateDogMeetPulledRefuse(struct DogObject *dog) {
     if (!isAnimAtEnd) {
         return;
     }
-    SetDogState(dog, 0x49d);
+    SetDogState(dog, DOG_STATE_MEET_WALK);
 }
 
 void UpdateDogMeetWalk(struct DogObject *dog) {
@@ -503,13 +504,13 @@ void UpdateDogMeetWalk(struct DogObject *dog) {
             default:
                 return;
             case 0:
-                SetDogState(dog, 0x4cc);
+                SetDogState(dog, DOG_STATE_MEET_CALL);
                 return;
             case 1:
-                SetDogState(dog, 0x4cd);
+                SetDogState(dog, DOG_STATE_MEET_WAIT_C);
                 return;
             case 2:
-                SetDogState(dog, 0x4ce);
+                SetDogState(dog, DOG_STATE_MEET_STAND_TO_DOWN);
                 return;
         }
     } else {
@@ -517,10 +518,10 @@ void UpdateDogMeetWalk(struct DogObject *dog) {
             default:
                 return;
             case 0:
-                SetDogState(dog, 0x4cd);
+                SetDogState(dog, DOG_STATE_MEET_WAIT_C);
                 return;
             case 1:
-                SetDogState(dog, 0x4ce);
+                SetDogState(dog, DOG_STATE_MEET_STAND_TO_DOWN);
                 return;
         }
     }
@@ -544,7 +545,7 @@ void UpdateDogMeetHopToUpC(struct DogObject *dog) {
     if (!isFrameReached) {
         return;
     }
-    SetDogState(dog, 0x4a3);
+    SetDogState(dog, DOG_STATE_MEET_UP_C);
 }
 
 void UpdateDogMeetRefuseUp(struct DogObject *dog) {
@@ -570,13 +571,13 @@ void UpdateDogMeetRefuseUp(struct DogObject *dog) {
             default:
                 return;
             case 0:
-                SetDogState(dog, 0x4cc);
+                SetDogState(dog, DOG_STATE_MEET_CALL);
                 return;
             case 1:
-                SetDogState(dog, 0x4cd);
+                SetDogState(dog, DOG_STATE_MEET_WAIT_C);
                 return;
             case 2:
-                SetDogState(dog, 0x4ce);
+                SetDogState(dog, DOG_STATE_MEET_STAND_TO_DOWN);
                 return;
         }
     } else {
@@ -584,10 +585,10 @@ void UpdateDogMeetRefuseUp(struct DogObject *dog) {
             default:
                 return;
             case 0:
-                SetDogState(dog, 0x4cd);
+                SetDogState(dog, DOG_STATE_MEET_WAIT_C);
                 return;
             case 1:
-                SetDogState(dog, 0x4ce);
+                SetDogState(dog, DOG_STATE_MEET_STAND_TO_DOWN);
                 return;
         }
     }
@@ -611,7 +612,7 @@ void UpdateDogMeetHopToWait(struct DogObject *dog) {
     if (!isAnimAtEnd) {
         return;
     }
-    SetDogState(dog, 0x4a2);
+    SetDogState(dog, DOG_STATE_MEET_WAIT_E);
 }
 
 void UpdateDogMeetWaitE(struct DogObject *dog) {
@@ -638,7 +639,7 @@ void UpdateDogMeetWaitE(struct DogObject *dog) {
     if (!isTimeUp) {
         return;
     }
-    SetDogState(dog, 0x4a4);
+    SetDogState(dog, DOG_STATE_MEET_RUN);
 }
 
 void UpdateDogMeetRun(struct DogObject *dog) {
@@ -668,7 +669,7 @@ void UpdateDogMeetRun(struct DogObject *dog) {
     if (!isTimeUp) {
         return;
     }
-    SetDogState(dog, 0x49f);
+    SetDogState(dog, DOG_STATE_MEET_HOP_TO_UP_C);
 }
 
 void UpdateDogMeetUpC(struct DogObject *dog) {
@@ -697,7 +698,7 @@ void UpdateDogMeetUpC(struct DogObject *dog) {
     if (!shouldChange) {
         return;
     }
-    SetDogState(dog, 0x4a0);
+    SetDogState(dog, DOG_STATE_MEET_REFUSE_UP);
 }
 
 void UpdateDogWalkToDog(struct DogObject *dog, struct DogObject *otherDog) {
@@ -751,13 +752,13 @@ void UpdateDogMeetHopAtDog(struct DogObject *dog) {
                 default:
                     return;
                 case 0:
-                    SetDogState(dog, 0x4cc);
+                    SetDogState(dog, DOG_STATE_MEET_CALL);
                     return;
                 case 1:
-                    SetDogState(dog, 0x4cd);
+                    SetDogState(dog, DOG_STATE_MEET_WAIT_C);
                     return;
                 case 2:
-                    SetDogState(dog, 0x4ce);
+                    SetDogState(dog, DOG_STATE_MEET_STAND_TO_DOWN);
                     return;
             }
         } else {
@@ -765,10 +766,10 @@ void UpdateDogMeetHopAtDog(struct DogObject *dog) {
                 default:
                     return;
                 case 0:
-                    SetDogState(dog, 0x4cd);
+                    SetDogState(dog, DOG_STATE_MEET_WAIT_C);
                     return;
                 case 1:
-                    SetDogState(dog, 0x4ce);
+                    SetDogState(dog, DOG_STATE_MEET_STAND_TO_DOWN);
                     return;
             }
         }
@@ -782,7 +783,7 @@ void UpdateDogMeetHopAtDog(struct DogObject *dog) {
         if (PickRandomBelow_inline(0xc8) != 0) {
             return;
         }
-        SetDogState(dog, 0x4a2);
+        SetDogState(dog, DOG_STATE_MEET_WAIT_E);
     }
 }
 
@@ -903,13 +904,13 @@ void UpdateDogMeetCall(struct DogObject *dog) {
                 default:
                     return;
                 case 0:
-                    SetDogState(dog, 0x4cc);
+                    SetDogState(dog, DOG_STATE_MEET_CALL);
                     return;
                 case 1:
-                    SetDogState(dog, 0x4cd);
+                    SetDogState(dog, DOG_STATE_MEET_WAIT_C);
                     return;
                 case 2:
-                    SetDogState(dog, 0x4ce);
+                    SetDogState(dog, DOG_STATE_MEET_STAND_TO_DOWN);
                     return;
             }
         } else {
@@ -917,10 +918,10 @@ void UpdateDogMeetCall(struct DogObject *dog) {
                 default:
                     return;
                 case 0:
-                    SetDogState(dog, 0x4cd);
+                    SetDogState(dog, DOG_STATE_MEET_WAIT_C);
                     return;
                 case 1:
-                    SetDogState(dog, 0x4ce);
+                    SetDogState(dog, DOG_STATE_MEET_STAND_TO_DOWN);
                     return;
             }
         }
@@ -934,7 +935,7 @@ void UpdateDogMeetCall(struct DogObject *dog) {
         if (PickRandomBelow_inline(0xc8) != 0) {
             return;
         }
-        SetDogState(dog, 0x4a2);
+        SetDogState(dog, DOG_STATE_MEET_WAIT_E);
     }
 }
 
@@ -968,13 +969,13 @@ void UpdateDogMeetWaitC(struct DogObject *dog) {
                 default:
                     return;
                 case 0:
-                    SetDogState(dog, 0x4cc);
+                    SetDogState(dog, DOG_STATE_MEET_CALL);
                     return;
                 case 1:
-                    SetDogState(dog, 0x4cd);
+                    SetDogState(dog, DOG_STATE_MEET_WAIT_C);
                     return;
                 case 2:
-                    SetDogState(dog, 0x4ce);
+                    SetDogState(dog, DOG_STATE_MEET_STAND_TO_DOWN);
                     return;
             }
         } else {
@@ -982,10 +983,10 @@ void UpdateDogMeetWaitC(struct DogObject *dog) {
                 default:
                     return;
                 case 0:
-                    SetDogState(dog, 0x4cd);
+                    SetDogState(dog, DOG_STATE_MEET_WAIT_C);
                     return;
                 case 1:
-                    SetDogState(dog, 0x4ce);
+                    SetDogState(dog, DOG_STATE_MEET_STAND_TO_DOWN);
                     return;
             }
         }
@@ -993,7 +994,7 @@ void UpdateDogMeetWaitC(struct DogObject *dog) {
         if (PickRandomBelow_inline(0xc8) != 0) {
             return;
         }
-        SetDogState(dog, 0x4a3);
+        SetDogState(dog, DOG_STATE_MEET_UP_C);
     }
 }
 
@@ -1013,7 +1014,7 @@ void UpdateDogMeetStandToDown(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState(dog, 0x4cf);
+    SetDogState(dog, DOG_STATE_MEET_DOWN);
 }
 
 void UpdateDogMeetDown(struct DogObject *dog) {
@@ -1040,13 +1041,13 @@ void UpdateDogMeetDown(struct DogObject *dog) {
             default:
                 return;
             case 0:
-                SetDogState(dog, 0x4cc);
+                SetDogState(dog, DOG_STATE_MEET_CALL);
                 return;
             case 1:
-                SetDogState(dog, 0x4cd);
+                SetDogState(dog, DOG_STATE_MEET_WAIT_C);
                 return;
             case 2:
-                SetDogState(dog, 0x4ce);
+                SetDogState(dog, DOG_STATE_MEET_STAND_TO_DOWN);
                 return;
         }
     } else {
@@ -1055,10 +1056,10 @@ void UpdateDogMeetDown(struct DogObject *dog) {
             default:
                 return;
             case 0:
-                SetDogState(dog, 0x4cd);
+                SetDogState(dog, DOG_STATE_MEET_WAIT_C);
                 return;
             case 1:
-                SetDogState(dog, 0x4ce);
+                SetDogState(dog, DOG_STATE_MEET_STAND_TO_DOWN);
                 return;
         }
     }
@@ -1104,13 +1105,13 @@ void UpdateDogMeetSmellDog(struct DogObject *dog) {
             default:
                 return;
             case 0:
-                SetDogState(dog, 0x4cc);
+                SetDogState(dog, DOG_STATE_MEET_CALL);
                 return;
             case 1:
-                SetDogState(dog, 0x4cd);
+                SetDogState(dog, DOG_STATE_MEET_WAIT_C);
                 return;
             case 2:
-                SetDogState(dog, 0x4ce);
+                SetDogState(dog, DOG_STATE_MEET_STAND_TO_DOWN);
                 return;
         }
     } else {
@@ -1118,10 +1119,10 @@ void UpdateDogMeetSmellDog(struct DogObject *dog) {
             default:
                 return;
             case 0:
-                SetDogState(dog, 0x4cd);
+                SetDogState(dog, DOG_STATE_MEET_WAIT_C);
                 return;
             case 1:
-                SetDogState(dog, 0x4ce);
+                SetDogState(dog, DOG_STATE_MEET_STAND_TO_DOWN);
                 return;
         }
     }
@@ -1158,13 +1159,13 @@ void UpdateDogMeetBumpedHop(struct DogObject *dog) {
             default:
                 return;
             case 0:
-                SetDogState(dog, 0x4cc);
+                SetDogState(dog, DOG_STATE_MEET_CALL);
                 return;
             case 1:
-                SetDogState(dog, 0x4cd);
+                SetDogState(dog, DOG_STATE_MEET_WAIT_C);
                 return;
             case 2:
-                SetDogState(dog, 0x4ce);
+                SetDogState(dog, DOG_STATE_MEET_STAND_TO_DOWN);
                 return;
         }
     } else {
@@ -1173,10 +1174,10 @@ void UpdateDogMeetBumpedHop(struct DogObject *dog) {
             default:
                 return;
             case 0:
-                SetDogState(dog, 0x4cd);
+                SetDogState(dog, DOG_STATE_MEET_WAIT_C);
                 return;
             case 1:
-                SetDogState(dog, 0x4ce);
+                SetDogState(dog, DOG_STATE_MEET_STAND_TO_DOWN);
                 return;
         }
     }
@@ -1207,13 +1208,13 @@ void UpdateDogMeetBumpedRun(struct DogObject *dog) {
             default:
                 return;
             case 0:
-                SetDogState(dog, 0x4cc);
+                SetDogState(dog, DOG_STATE_MEET_CALL);
                 return;
             case 1:
-                SetDogState(dog, 0x4cd);
+                SetDogState(dog, DOG_STATE_MEET_WAIT_C);
                 return;
             case 2:
-                SetDogState(dog, 0x4ce);
+                SetDogState(dog, DOG_STATE_MEET_STAND_TO_DOWN);
                 return;
         }
     } else {
@@ -1222,10 +1223,10 @@ void UpdateDogMeetBumpedRun(struct DogObject *dog) {
             default:
                 return;
             case 0:
-                SetDogState(dog, 0x4cd);
+                SetDogState(dog, DOG_STATE_MEET_WAIT_C);
                 return;
             case 1:
-                SetDogState(dog, 0x4ce);
+                SetDogState(dog, DOG_STATE_MEET_STAND_TO_DOWN);
                 return;
         }
     }
@@ -1303,7 +1304,7 @@ static inline BOOL TryStartDogWalkDustChase_inline(struct DogObject *dog, struct
         itemPos = item->mMotion.mPos;
         itemX = itemPos.x;
         if (itemX > 0 && itemX < 0x1000) {
-            SetDogState(dog, 0x4bd);
+            SetDogState(dog, DOG_STATE_WALK_ITEM_CHASE);
             return TRUE;
         }
     }
@@ -1325,19 +1326,19 @@ static inline void SetDogRoadStopOrGait_inline(struct DogObject *dog) {
     if (PickRandomBelow_inline(oddsByKind[dog->mKind]) == 0) {
         switch (PickRandomBelow_inline(5)) {
             case 0:
-                SetDogState(dog, 0x4ac);
+                SetDogState(dog, DOG_STATE_WALK_STOP_WAIT);
                 break;
             case 1:
-                SetDogState(dog, 0x4ad);
+                SetDogState(dog, DOG_STATE_WALK_STOP_WAIT_TO_WAIT_E);
                 break;
             case 2:
-                SetDogState(dog, 0x4ae);
+                SetDogState(dog, DOG_STATE_WALK_STOP_STAND_TO_SIT);
                 break;
             case 3:
-                SetDogState(dog, 0x4af);
+                SetDogState(dog, DOG_STATE_WALK_STOP_STAND_TO_SIT_LEFT);
                 break;
             case 4:
-                SetDogState(dog, 0x4b0);
+                SetDogState(dog, DOG_STATE_WALK_STOP_STAND_TO_SIT_RIGHT);
                 break;
         }
     } else {
@@ -1536,7 +1537,7 @@ void UpdateDogWalkItemWalkOn(struct DogObject *dog) {
         SetDogRoadTargetAndSpeed(dog);
     }
     UpdateDogRoadWalk(dog, FALSE);
-    if (dog->mState == 0x4c6) {
+    if (dog->mState == DOG_STATE_WALK_ITEM_WALK_ON) {
         return;
     }
     SetMusicMode(1);
@@ -1599,7 +1600,7 @@ void UpdateDogWalkRoadJumpB(struct DogObject *dog) {
         return;
     }
     SetDogRoadTargetAndSpeed(dog);
-    SetDogState(dog, 0x4b8);
+    SetDogState(dog, DOG_STATE_WALK_ROAD_RUN_B);
 }
 
 void UpdateDogWalkRoadJumpC(struct DogObject *dog) {
@@ -1628,7 +1629,7 @@ void UpdateDogWalkRoadJumpC(struct DogObject *dog) {
         return;
     }
     SetDogRoadTargetAndSpeed(dog);
-    SetDogState(dog, 0x4b8);
+    SetDogState(dog, DOG_STATE_WALK_ROAD_RUN_B);
 }
 
 void UpdateDogWalkRoadJumpD(struct DogObject *dog) {
@@ -1657,7 +1658,7 @@ void UpdateDogWalkRoadJumpD(struct DogObject *dog) {
         return;
     }
     SetDogRoadTargetAndSpeed(dog);
-    SetDogState(dog, 0x4b8);
+    SetDogState(dog, DOG_STATE_WALK_ROAD_RUN_B);
 }
 
 void UpdateDogWalkRoadJumpE(struct DogObject *dog) {
@@ -1686,7 +1687,7 @@ void UpdateDogWalkRoadJumpE(struct DogObject *dog) {
         return;
     }
     SetDogRoadTargetAndSpeed(dog);
-    SetDogState(dog, 0x4b8);
+    SetDogState(dog, DOG_STATE_WALK_ROAD_RUN_B);
 }
 
 BOOL SetDogStateByItemDistance(void *dog, struct ItemObject *item, s32 distanceSquared, s32 itemRadius) {
@@ -1701,17 +1702,17 @@ BOOL SetDogStateByItemDistance(void *dog, struct ItemObject *item, s32 distanceS
         if (distanceSquared >= GetDogBodySize(dog) << 2) {
             return FALSE;
         }
-        SetDogState(dog, 0x4c3);
+        SetDogState(dog, DOG_STATE_WALK_ITEM_SMELL);
         return TRUE;
     }
     reach = itemRadius + 0x1000;
     bodySize = GetDogBodySize(dog);
     scaledReach = MUL_FIXED12_ROUNDED(reach, bodySize);
     if (distanceSquared > MUL_FIXED12_ROUNDED(scaledReach, scaledReach)) {
-        SetDogState(dog, 0x4c2);
+        SetDogState(dog, DOG_STATE_WALK_ITEM_HOP);
         return TRUE;
     }
-    SetDogState(dog, 0x4c0);
+    SetDogState(dog, DOG_STATE_WALK_ITEM_CRAWL_A);
     return TRUE;
 }
 
@@ -1785,7 +1786,7 @@ void UpdateDogWalkItemChase(struct DogObject *dog) {
         SetDogRoadStopOrGait_inline(dog);
     } else {
         if (IsDogAtMoveTarget(dog)) {
-            SetDogState(dog, 0x4bf);
+            SetDogState(dog, DOG_STATE_WALK_ITEM_WALK_BACKWARD);
             return;
         }
         reach = itemRadius + 0x1e000;
@@ -1839,19 +1840,19 @@ void UpdateDogWalkItemPulledCall(struct DogObject *dog) {
         if (PickRandomBelow_inline(oddsByKind[dog->mKind]) == 0) {
             switch (PickRandomBelow_inline(5)) {
                 case 0:
-                    SetDogState(dog, 0x4ac);
+                    SetDogState(dog, DOG_STATE_WALK_STOP_WAIT);
                     return;
                 case 1:
-                    SetDogState(dog, 0x4ad);
+                    SetDogState(dog, DOG_STATE_WALK_STOP_WAIT_TO_WAIT_E);
                     return;
                 case 2:
-                    SetDogState(dog, 0x4ae);
+                    SetDogState(dog, DOG_STATE_WALK_STOP_STAND_TO_SIT);
                     return;
                 case 3:
-                    SetDogState(dog, 0x4af);
+                    SetDogState(dog, DOG_STATE_WALK_STOP_STAND_TO_SIT_LEFT);
                     return;
                 case 4:
-                    SetDogState(dog, 0x4b0);
+                    SetDogState(dog, DOG_STATE_WALK_STOP_STAND_TO_SIT_RIGHT);
                     return;
             }
         } else {
@@ -1861,7 +1862,7 @@ void UpdateDogWalkItemPulledCall(struct DogObject *dog) {
         if (!IsDogLayerAnimAtEnd(dog, 1)) {
             return;
         }
-        SetDogState(dog, 0x4bd);
+        SetDogState(dog, DOG_STATE_WALK_ITEM_CHASE);
     }
 }
 
@@ -1905,19 +1906,19 @@ void UpdateDogWalkItemWalkBackward(struct DogObject *dog) {
         if (PickRandomBelow_inline(oddsByKind[dog->mKind]) == 0) {
             switch (PickRandomBelow_inline(5)) {
                 case 0:
-                    SetDogState(dog, 0x4ac);
+                    SetDogState(dog, DOG_STATE_WALK_STOP_WAIT);
                     return;
                 case 1:
-                    SetDogState(dog, 0x4ad);
+                    SetDogState(dog, DOG_STATE_WALK_STOP_WAIT_TO_WAIT_E);
                     return;
                 case 2:
-                    SetDogState(dog, 0x4ae);
+                    SetDogState(dog, DOG_STATE_WALK_STOP_STAND_TO_SIT);
                     return;
                 case 3:
-                    SetDogState(dog, 0x4af);
+                    SetDogState(dog, DOG_STATE_WALK_STOP_STAND_TO_SIT_LEFT);
                     return;
                 case 4:
-                    SetDogState(dog, 0x4b0);
+                    SetDogState(dog, DOG_STATE_WALK_STOP_STAND_TO_SIT_RIGHT);
                     return;
             }
         } else {
@@ -1927,7 +1928,7 @@ void UpdateDogWalkItemWalkBackward(struct DogObject *dog) {
         if (IsDogNearMoveTarget(dog)) {
             return;
         }
-        SetDogState(dog, 0x4bd);
+        SetDogState(dog, DOG_STATE_WALK_ITEM_CHASE);
     }
 }
 
@@ -1973,19 +1974,19 @@ void UpdateDogWalkItemCrawlBAndHop(struct DogObject *dog, s32 walkFlags) {
         if (PickRandomBelow_inline(oddsByKind[dog->mKind]) == 0) {
             switch (PickRandomBelow_inline(5)) {
                 case 0:
-                    SetDogState(dog, 0x4ac);
+                    SetDogState(dog, DOG_STATE_WALK_STOP_WAIT);
                     return;
                 case 1:
-                    SetDogState(dog, 0x4ad);
+                    SetDogState(dog, DOG_STATE_WALK_STOP_WAIT_TO_WAIT_E);
                     return;
                 case 2:
-                    SetDogState(dog, 0x4ae);
+                    SetDogState(dog, DOG_STATE_WALK_STOP_STAND_TO_SIT);
                     return;
                 case 3:
-                    SetDogState(dog, 0x4af);
+                    SetDogState(dog, DOG_STATE_WALK_STOP_STAND_TO_SIT_LEFT);
                     return;
                 case 4:
-                    SetDogState(dog, 0x4b0);
+                    SetDogState(dog, DOG_STATE_WALK_STOP_STAND_TO_SIT_RIGHT);
                     return;
             }
         } else {
@@ -1997,7 +1998,7 @@ void UpdateDogWalkItemCrawlBAndHop(struct DogObject *dog, s32 walkFlags) {
         } else {
             SetLoadedDogReadyIfNone(dog->mDogIndex);
             SetDogActionIfFree(dog, 0x53, 1);
-            SetDogState(dog, 0x47b);
+            SetDogState(dog, DOG_STATE_BRING_CARRY);
             isItemTaken = TRUE;
         }
         if (isItemTaken) {
@@ -2006,7 +2007,7 @@ void UpdateDogWalkItemCrawlBAndHop(struct DogObject *dog, s32 walkFlags) {
         if (!IsDogAnimAtEnd(dog)) {
             return;
         }
-        SetDogState(dog, 0x4bd);
+        SetDogState(dog, DOG_STATE_WALK_ITEM_CHASE);
     }
 }
 
@@ -2078,19 +2079,19 @@ void UpdateDogWalkItemCrawlA(struct DogObject *dog) {
         if (PickRandomBelow_inline(oddsByKind[dog->mKind]) == 0) {
             switch (PickRandomBelow_inline(5)) {
                 case 0:
-                    SetDogState(dog, 0x4ac);
+                    SetDogState(dog, DOG_STATE_WALK_STOP_WAIT);
                     return;
                 case 1:
-                    SetDogState(dog, 0x4ad);
+                    SetDogState(dog, DOG_STATE_WALK_STOP_WAIT_TO_WAIT_E);
                     return;
                 case 2:
-                    SetDogState(dog, 0x4ae);
+                    SetDogState(dog, DOG_STATE_WALK_STOP_STAND_TO_SIT);
                     return;
                 case 3:
-                    SetDogState(dog, 0x4af);
+                    SetDogState(dog, DOG_STATE_WALK_STOP_STAND_TO_SIT_LEFT);
                     return;
                 case 4:
-                    SetDogState(dog, 0x4b0);
+                    SetDogState(dog, DOG_STATE_WALK_STOP_STAND_TO_SIT_RIGHT);
                     return;
             }
         } else {
@@ -2102,7 +2103,7 @@ void UpdateDogWalkItemCrawlA(struct DogObject *dog) {
         } else {
             SetLoadedDogReadyIfNone(dog->mDogIndex);
             SetDogActionIfFree(dog, 0x53, 1);
-            SetDogState(dog, 0x47b);
+            SetDogState(dog, DOG_STATE_BRING_CARRY);
             isItemTaken = TRUE;
         }
         if (isItemTaken) {
@@ -2111,7 +2112,7 @@ void UpdateDogWalkItemCrawlA(struct DogObject *dog) {
         reach = itemRadius + 0x10000;
         bodySize = GetDogBodySize(dog);
         if (distanceSquared > MUL_FIXED12_ROUNDED(reach, bodySize)) {
-            SetDogState(dog, 0x4bd);
+            SetDogState(dog, DOG_STATE_WALK_ITEM_CHASE);
             return;
         }
         nearReach = itemRadius + 0x2000;
@@ -2119,7 +2120,7 @@ void UpdateDogWalkItemCrawlA(struct DogObject *dog) {
         if (distanceSquared >= MUL_FIXED12_ROUNDED(nearReach, bodySize2)) {
             return;
         }
-        SetDogState(dog, 0x4c1);
+        SetDogState(dog, DOG_STATE_WALK_ITEM_CRAWL_B);
     }
 }
 
@@ -2235,7 +2236,7 @@ void UpdateDogWalkItemSmell(struct DogObject *dog) {
     if (dog->mStateFrames != 0x64) {
         return;
     }
-    SetDogState(dog, 0x4c4);
+    SetDogState(dog, DOG_STATE_WALK_ITEM_EAT);
 }
 
 void UpdateDogWalkItemEat(struct DogObject *dog) {
@@ -2285,19 +2286,19 @@ void UpdateDogWalkItemEat(struct DogObject *dog) {
         if (PickRandomBelow_inline(oddsByKind[dog->mKind]) == 0) {
             switch (PickRandomBelow_inline(5)) {
                 case 0:
-                    SetDogState(dog, 0x4ac);
+                    SetDogState(dog, DOG_STATE_WALK_STOP_WAIT);
                     return;
                 case 1:
-                    SetDogState(dog, 0x4ad);
+                    SetDogState(dog, DOG_STATE_WALK_STOP_WAIT_TO_WAIT_E);
                     return;
                 case 2:
-                    SetDogState(dog, 0x4ae);
+                    SetDogState(dog, DOG_STATE_WALK_STOP_STAND_TO_SIT);
                     return;
                 case 3:
-                    SetDogState(dog, 0x4af);
+                    SetDogState(dog, DOG_STATE_WALK_STOP_STAND_TO_SIT_LEFT);
                     return;
                 case 4:
-                    SetDogState(dog, 0x4b0);
+                    SetDogState(dog, DOG_STATE_WALK_STOP_STAND_TO_SIT_RIGHT);
                     return;
             }
         } else {
@@ -2307,7 +2308,7 @@ void UpdateDogWalkItemEat(struct DogObject *dog) {
         if (dog->mStateFrames <= 0x96) {
             return;
         }
-        SetDogState(dog, 0x4c5);
+        SetDogState(dog, DOG_STATE_WALK_ITEM_FUNG);
     }
 }
 
@@ -2329,7 +2330,7 @@ void UpdateDogWalkItemFung(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState(dog, 0x4c6);
+    SetDogState(dog, DOG_STATE_WALK_ITEM_WALK_ON);
 }
 
 void UpdateDogWalkLeaveWait(struct DogObject *dog) {
@@ -2362,7 +2363,7 @@ void UpdateDogWalkLeaveWait(struct DogObject *dog) {
         SetLeadTouchEnabled(FALSE);
     }
     HoldWalkCamera();
-    SetDogState(dog, 0x4ca);
+    SetDogState(dog, DOG_STATE_WALK_LEAVE_RUN);
 }
 
 void UpdateDogWalkLeaveWaitA(struct DogObject *dog) {
@@ -2429,7 +2430,7 @@ void UpdateDogWalkLeaveRun(struct DogObject *dog) {
             return;
         case 0x53:
             SetLoadedDogReadyIfNone(dog->mDogIndex);
-            SetDogState(dog, 0x47b);
+            SetDogState(dog, DOG_STATE_BRING_CARRY);
             return;
         case 0x54:
             SetWalkEventReady();
@@ -2513,7 +2514,7 @@ void UpdateDogWalkPoopLeftStartB(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState(dog, 0x483);
+    SetDogState(dog, DOG_STATE_WALK_POOP_LEFT_B);
 }
 
 void UpdateDogWalkPoopRightStartB(struct DogObject *dog) {
@@ -2536,7 +2537,7 @@ void UpdateDogWalkPoopRightStartB(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState(dog, 0x484);
+    SetDogState(dog, DOG_STATE_WALK_POOP_RIGHT_B);
 }
 
 void UpdateDogWalkPoopStartA(struct DogObject *dog) {
@@ -2552,7 +2553,7 @@ void UpdateDogWalkPoopStartA(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState(dog, 0x485);
+    SetDogState(dog, DOG_STATE_WALK_POOP_A);
 }
 
 void UpdateDogWalkPoopLeftB(struct DogObject *dog) {
@@ -2593,10 +2594,10 @@ void UpdateDogWalkPoopLeftEndB(struct DogObject *dog) {
         default:
             return;
         case 0:
-            SetDogState(dog, 0x48d);
+            SetDogState(dog, DOG_STATE_WALK_POOP_END_WAIT_E);
             return;
         case 1:
-            SetDogState(dog, 0x48e);
+            SetDogState(dog, DOG_STATE_WALK_POOP_END_POOP_C);
             return;
     }
 }

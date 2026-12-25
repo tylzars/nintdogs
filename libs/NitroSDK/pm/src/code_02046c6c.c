@@ -3,6 +3,7 @@
 #include "main/code_020208f4.h"
 #include "code_02048360.h"
 #include "code_0204f8b0.h"
+#include "ov003/code_02172200.h"
 
 void UpdateDogBesideReplyALSwitchC(struct DogObject *dog) {
     UpdateDogBesideReply(dog, 1);
@@ -159,7 +160,7 @@ BOOL UpdateDogStepState(struct DogObject *dog, BOOL canInterrupt) {
         return TRUE;
     }
     if (dog->mPendingEventKind == 0x1e) {
-        SetDogState(dog, 0x2d8);
+        SetDogState(dog, DOG_STATE_STEP_BACK_OFF);
         dog->mPendingEventKind = 0;
     }
     return FALSE;
@@ -172,7 +173,7 @@ void UpdateDogStepCallStart(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState(dog, 0x2ce);
+    SetDogState(dog, DOG_STATE_STEP_HOP_INTO_DOG);
 }
 
 void UpdateDogStepHopIntoDog(struct DogObject *dog) {

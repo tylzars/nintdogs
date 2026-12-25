@@ -5,6 +5,7 @@
 #include "code_020523b4.h"
 #include "code_020681f8.h"
 #include "main/code_020526c4.h"
+#include "ov003/code_02172200.h"
 
 static inline BOOL IsDogCircleState_inline(s32 state) {
     if (state >= 0x282 && state <= 0x284) {
@@ -174,8 +175,8 @@ void UpdateDogCallDog(struct DogObject *dog) {
         return;
     }
     if (frames == 0x3c) {
-        if (other->mState == 0x28c) {
-            SetDogState(dog, 0x28a);
+        if (other->mState == DOG_STATE_CALL_REPLY_KEEP_AWAY) {
+            SetDogState(dog, DOG_STATE_CALL_DOG_FOLLOW);
         }
         return;
     }
@@ -233,7 +234,7 @@ void UpdateDogCallReplyWait(struct DogObject *dog) {
     }
     if (other != NULL) {
         otherState = other->mState;
-        if (otherState >= 0x289 && otherState <= 0x28a) {
+        if (otherState >= DOG_STATE_CALL_DOG && otherState <= DOG_STATE_CALL_DOG_FOLLOW) {
             isInState649Or650 = TRUE;
         } else {
             isInState649Or650 = FALSE;
@@ -272,7 +273,7 @@ void UpdateDogCallReplyKeepAway(struct DogObject *dog) {
     }
     if (other != NULL) {
         otherState = other->mState;
-        if (otherState >= 0x289 && otherState <= 0x28a) {
+        if (otherState >= DOG_STATE_CALL_DOG && otherState <= DOG_STATE_CALL_DOG_FOLLOW) {
             isInState649Or650 = TRUE;
         } else {
             isInState649Or650 = FALSE;
@@ -304,7 +305,7 @@ void UpdateDogCallReplyCall(struct DogObject *dog) {
     }
     if (other != NULL) {
         otherState = other->mState;
-        if (otherState >= 0x289 && otherState <= 0x28a) {
+        if (otherState >= DOG_STATE_CALL_DOG && otherState <= DOG_STATE_CALL_DOG_FOLLOW) {
             isInState649Or650 = TRUE;
         } else {
             isInState649Or650 = FALSE;

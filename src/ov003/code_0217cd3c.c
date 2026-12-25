@@ -1,5 +1,7 @@
 #include "ov003/code_0217cd3c.h"
 #include "main/code_020208f4.h"
+#include "ov003/code_02172200.h"
+#include "code_02006fd8.h"
 
 void UpdateDogToViewSpotPickGait(struct DogObject *dog) {
     s32 choice;
@@ -7,16 +9,16 @@ void UpdateDogToViewSpotPickGait(struct DogObject *dog) {
     choice = GetDogConditionLevel(dog);
     switch (choice) {
         case 0:
-            SetDogState(dog, 0x30a);
+            SetDogState(dog, DOG_STATE_TO_VIEW_SPOT_WALK);
             return;
         case 1:
-            SetDogState(dog, 0x30c);
+            SetDogState(dog, DOG_STATE_TO_VIEW_SPOT_TROT);
             return;
         case 2:
-            SetDogState(dog, 0x30d);
+            SetDogState(dog, DOG_STATE_TO_VIEW_SPOT_RUN);
             return;
         case 3:
-            SetDogState(dog, 0x30e);
+            SetDogState(dog, DOG_STATE_TO_VIEW_SPOT_RUN_FOR_SIZE);
             return;
         default:
             return;

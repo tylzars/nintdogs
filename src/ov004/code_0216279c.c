@@ -4,6 +4,7 @@
 #include "main/code_0211c830.h"
 #include "main/code_0211e104.h"
 #include "ov004/code_0215a0a0_ov004.h"
+#include "ov003/code_02172200.h"
 
 static inline void UpdateDogWalkPulledDrag_inline(struct DogObject *dog) {
     Vec3 offset;
@@ -23,7 +24,7 @@ static inline void UpdateDogWalkPulledDrag_inline(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x1e) != 0) {
         return;
     }
-    SetDogState(dog, 0x49c);
+    SetDogState(dog, DOG_STATE_WALK_PULLED_BELLY_UP_LEFT_START_C);
 }
 
 void UpdateDogWalkPulledBellyUpLeftB(struct DogObject *dog) {

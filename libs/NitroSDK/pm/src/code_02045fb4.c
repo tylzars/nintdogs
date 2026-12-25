@@ -2,6 +2,8 @@
 #include "code_02007de4.h"
 #include "main/code_020208f4.h"
 #include "code_020681f8.h"
+#include "ov003/code_02172200.h"
+#include "code_02006fd8.h"
 
 void UpdateDogStepBackOff(struct DogObject *dog) {
     s32 bodySize;
@@ -40,7 +42,7 @@ void UpdateDogStepReplyRefuseState(struct DogObject *dog, s32 turnAngle, s32 tur
         }
         if (IsDogAnimAtEnd(dog)) {
             isAtEnd = TRUE;
-            SetDogState(dog, 0x2e3);
+            SetDogState(dog, DOG_STATE_STEP_REPLY_WAIT_C);
         }
         UpdateDogAnimParticle(dog, isAtEnd);
         return;
@@ -121,10 +123,10 @@ void UpdateDogStepReplyWaitC(struct DogObject *dog) {
         default:
             return;
         case 0:
-            SetDogState(dog, 0x2cd);
+            SetDogState(dog, DOG_STATE_STEP_CALL_START);
             return;
         case 1:
-            SetDogState(dog, 0x2ce);
+            SetDogState(dog, DOG_STATE_STEP_HOP_INTO_DOG);
             return;
     }
 }
@@ -167,7 +169,7 @@ void UpdateDogStepReplyBLDownLeft(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState(dog, 0x2e6);
+    SetDogState(dog, DOG_STATE_STEP_REPLY_BELLY_UP_RIGHT);
 }
 
 void UpdateDogStepReplyBLDownRight(struct DogObject *dog) {
@@ -177,7 +179,7 @@ void UpdateDogStepReplyBLDownRight(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState(dog, 0x2e7);
+    SetDogState(dog, DOG_STATE_STEP_REPLY_BELLY_UP_LEFT);
 }
 
 BOOL TryPickDogStepReplyBellyUpNext(void *dog) {
@@ -185,31 +187,31 @@ BOOL TryPickDogStepReplyBellyUpNext(void *dog) {
     roll = PickRandomBelow_inline(0x14);
     switch (roll) {
         case 0:
-            SetDogState(dog, 0x2e8);
+            SetDogState(dog, DOG_STATE_STEP_REPLY_BL_ROLL_TO_WAIT_LEFT);
             return TRUE;
         case 1:
-            SetDogState(dog, 0x2e9);
+            SetDogState(dog, DOG_STATE_STEP_REPLY_BL_ROLL_TO_WAIT_RIGHT);
             return TRUE;
         case 2:
-            SetDogState(dog, 0x2ee);
+            SetDogState(dog, DOG_STATE_STEP_REPLY_BL_ROLL_RANDOM_LEFT);
             return TRUE;
         case 3:
-            SetDogState(dog, 0x2ef);
+            SetDogState(dog, DOG_STATE_STEP_REPLY_BL_ROLL_RANDOM_RIGHT);
             return TRUE;
         case 4:
-            SetDogState(dog, 0x2f0);
+            SetDogState(dog, DOG_STATE_STEP_REPLY_BL_KICK);
             return TRUE;
         case 5:
-            SetDogState(dog, 0x2f1);
+            SetDogState(dog, DOG_STATE_STEP_REPLY_BELLY_UP_PAW_RIGHT);
             return TRUE;
         case 6:
-            SetDogState(dog, 0x2f2);
+            SetDogState(dog, DOG_STATE_STEP_REPLY_BELLY_UP_PAW_LEFT);
             return TRUE;
         case 7:
-            SetDogState(dog, 0x2f3);
+            SetDogState(dog, DOG_STATE_STEP_REPLY_BELLY_UP_KICK_RIGHT);
             return TRUE;
         case 8:
-            SetDogState(dog, 0x2f4);
+            SetDogState(dog, DOG_STATE_STEP_REPLY_BELLY_UP_KICK_LEFT);
             return TRUE;
         default:
             return FALSE;
@@ -239,7 +241,7 @@ void UpdateDogStepReplyBLRollToWaitLeft(struct DogObject *dog) {
     if (!IsDogAnimFrame(dog, 0x41)) {
         return;
     }
-    SetDogState(dog, 0x2ea);
+    SetDogState(dog, DOG_STATE_STEP_REPLY_BL_WAIT_LEFT);
 }
 
 void UpdateDogStepReplyBLRollToWaitRight(struct DogObject *dog) {
@@ -249,7 +251,7 @@ void UpdateDogStepReplyBLRollToWaitRight(struct DogObject *dog) {
     if (!IsDogAnimFrame(dog, 0x10)) {
         return;
     }
-    SetDogState(dog, 0x2eb);
+    SetDogState(dog, DOG_STATE_STEP_REPLY_BL_WAIT_RIGHT);
 }
 
 void UpdateDogStepReplyBLWaitLeft(struct DogObject *dog) {
@@ -264,13 +266,13 @@ void UpdateDogStepReplyBLWaitLeft(struct DogObject *dog) {
         default:
             return;
         case 0:
-            SetDogState(dog, 0x2ec);
+            SetDogState(dog, DOG_STATE_STEP_REPLY_BL_ROLL_TO_BELLY_UP_RIGHT);
             return;
         case 1:
-            SetDogState(dog, 0x2f5);
+            SetDogState(dog, DOG_STATE_STEP_REPLY_LIE_PAW_RIGHT);
             return;
         case 2:
-            SetDogState(dog, 0x2f7);
+            SetDogState(dog, DOG_STATE_STEP_REPLY_LIE_KICK_RIGHT);
             return;
     }
 }
@@ -287,13 +289,13 @@ void UpdateDogStepReplyBLWaitRight(struct DogObject *dog) {
         default:
             return;
         case 0:
-            SetDogState(dog, 0x2ed);
+            SetDogState(dog, DOG_STATE_STEP_REPLY_BL_ROLL_TO_BELLY_UP_LEFT);
             return;
         case 1:
-            SetDogState(dog, 0x2f6);
+            SetDogState(dog, DOG_STATE_STEP_REPLY_LIE_PAW_LEFT);
             return;
         case 2:
-            SetDogState(dog, 0x2f8);
+            SetDogState(dog, DOG_STATE_STEP_REPLY_LIE_KICK_LEFT);
             return;
     }
 }
@@ -305,7 +307,7 @@ void UpdateDogStepReplyBLRollToBellyUpRight(struct DogObject *dog) {
     if (!IsDogAnimFrame(dog, 0x5e)) {
         return;
     }
-    SetDogState(dog, 0x2e6);
+    SetDogState(dog, DOG_STATE_STEP_REPLY_BELLY_UP_RIGHT);
 }
 
 void UpdateDogStepReplyBLRollToBellyUpLeft(struct DogObject *dog) {
@@ -315,7 +317,7 @@ void UpdateDogStepReplyBLRollToBellyUpLeft(struct DogObject *dog) {
     if (!IsDogAnimFrame(dog, 0x2e)) {
         return;
     }
-    SetDogState(dog, 0x2e7);
+    SetDogState(dog, DOG_STATE_STEP_REPLY_BELLY_UP_LEFT);
 }
 
 void UpdateDogStepReplyRollRandomState(void *dog, s32 variant) {
@@ -325,19 +327,19 @@ void UpdateDogStepReplyRollRandomState(void *dog, s32 variant) {
     }
     if (IsDogAnimFrame(dog, 0x10)) {
         if (PickRandomBelow_inline(2) != 0) {
-            SetDogState(dog, 0x2eb);
+            SetDogState(dog, DOG_STATE_STEP_REPLY_BL_WAIT_RIGHT);
             return;
         }
     }
     if (IsDogAnimFrame(dog, 0x2e)) {
         if (PickRandomBelow_inline(2) != 0) {
-            SetDogState(dog, 0x2e7);
+            SetDogState(dog, DOG_STATE_STEP_REPLY_BELLY_UP_LEFT);
             return;
         }
     }
     if (IsDogAnimFrame(dog, 0x41)) {
         if (PickRandomBelow_inline(2) != 0) {
-            SetDogState(dog, 0x2ea);
+            SetDogState(dog, DOG_STATE_STEP_REPLY_BL_WAIT_LEFT);
             return;
         }
     }
@@ -347,5 +349,5 @@ void UpdateDogStepReplyRollRandomState(void *dog, s32 variant) {
     if (PickRandomBelow_inline(2) == 0) {
         return;
     }
-    SetDogState(dog, 0x2e6);
+    SetDogState(dog, DOG_STATE_STEP_REPLY_BELLY_UP_RIGHT);
 }

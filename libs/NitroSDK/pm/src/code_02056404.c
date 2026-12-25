@@ -1,6 +1,7 @@
 #include "code_02056404.h"
 #include "main/code_020208f4.h"
 #include "code_02057764.h"
+#include "ov003/code_02172200.h"
 
 BOOL PickDogCondition1PairState(struct DogObject *dog, struct DogObject *otherDog) {
     s32 reaction;
@@ -20,10 +21,10 @@ BOOL PickDogCondition1PairState(struct DogObject *dog, struct DogObject *otherDo
                     if (target == NULL) {
                         return FALSE;
                     }
-                    SetDogState(dog, 0x289);
+                    SetDogState(dog, DOG_STATE_CALL_DOG);
                     return TRUE;
                 case 2:
-                    return TryStartDogPairActionState_inline(dog, otherDog, 0x80, 0x26e, 0x17);
+                    return TryStartDogPairActionState_inline(dog, otherDog, 0x80, DOG_STATE_CHASE_RUN, 0x17);
                 default:
                     break;
             }
@@ -48,7 +49,7 @@ BOOL PickDogCondition2PairState(struct DogObject *dog, struct DogObject *otherDo
                 case 1:
                     return TryStartDogStepPlay_inline(dog);
                 case 2:
-                    return TryStartDogPairActionState_inline(dog, otherDog, 0x100, 0x26f, 0x18);
+                    return TryStartDogPairActionState_inline(dog, otherDog, 0x100, DOG_STATE_CHASE_RUN_FOR_SIZE, 0x18);
                 default:
                     break;
             }
@@ -62,7 +63,7 @@ BOOL PickDogCondition2PairState(struct DogObject *dog, struct DogObject *otherDo
                 case 1:
                     return TryStartDogStepPlay_inline(dog);
                 case 2:
-                    return TryStartDogPairActionState_inline(dog, otherDog, 0x100, 0x26f, 0x18);
+                    return TryStartDogPairActionState_inline(dog, otherDog, 0x100, DOG_STATE_CHASE_RUN_FOR_SIZE, 0x18);
                 default:
                     break;
             }

@@ -9,6 +9,8 @@
 #include "code_020a54c0.h"
 #include "main/code_020dc7dc.h"
 #include "code_020748c0.h"
+#include "ov003/code_02172200.h"
+#include "code_02006fd8.h"
 
 void UpdateDogGiveLeftPawStand(struct DogObject *dog) {
     UpdateDogTrickState(dog, 0, 0xa, 1, 0x1f7, 1, 0, 0x16, 0x1a4, 0x1a6);
@@ -214,8 +216,8 @@ void UpdateDogPawHeldStandA(struct DogObject *dog, s32 side) {
         return;
     }
     if (dog->mNextAnimIds[0] == 0x1b) {
-        SetDogState(dog, 0xee);
+        SetDogState(dog, DOG_STATE_UNTOUCHED_STAND_B);
         return;
     }
-    SetDogState(dog, 0xed);
+    SetDogState(dog, DOG_STATE_UNTOUCHED_STAND_A);
 }

@@ -8,6 +8,7 @@
 #include "ov003/code_02189794.h"
 #include "registers.h"
 #include "main/code_020dc7dc.h"
+#include "ov003/code_02172200.h"
 
 void UpdateDogFungOrUpLieLeft(struct DogObject *dog) {
     BOOL secondAnimEnded;
@@ -223,7 +224,7 @@ void UpdateDogNecomaneLeftStandAStart(struct DogObject *dog) {
     if (!frameReached) {
         return;
     }
-    SetDogState(dog, 0x167);
+    SetDogState(dog, DOG_STATE_NECOMANE_LEFT_STAND_A);
 }
 
 void UpdateDogNecomaneRightStandAStart(struct DogObject *dog) {
@@ -248,7 +249,7 @@ void UpdateDogNecomaneRightStandAStart(struct DogObject *dog) {
     if (!frameReached) {
         return;
     }
-    SetDogState(dog, 0x168);
+    SetDogState(dog, DOG_STATE_NECOMANE_RIGHT_STAND_A);
 }
 
 void UpdateDogNecomaneLeftSitStart(struct DogObject *dog) {
@@ -273,7 +274,7 @@ void UpdateDogNecomaneLeftSitStart(struct DogObject *dog) {
     if (!frameReached) {
         return;
     }
-    SetDogState(dog, 0x169);
+    SetDogState(dog, DOG_STATE_NECOMANE_LEFT_SIT);
 }
 
 void UpdateDogNecomaneRightSitStart(struct DogObject *dog) {
@@ -298,7 +299,7 @@ void UpdateDogNecomaneRightSitStart(struct DogObject *dog) {
     if (!frameReached) {
         return;
     }
-    SetDogState(dog, 0x16a);
+    SetDogState(dog, DOG_STATE_NECOMANE_RIGHT_SIT);
 }
 
 void UpdateDogNecomaneLeftDownStart(struct DogObject *dog) {
@@ -323,7 +324,7 @@ void UpdateDogNecomaneLeftDownStart(struct DogObject *dog) {
     if (!frameReached) {
         return;
     }
-    SetDogState(dog, 0x16b);
+    SetDogState(dog, DOG_STATE_NECOMANE_LEFT_DOWN);
 }
 
 void UpdateDogNecomaneRightDownStart(struct DogObject *dog) {
@@ -348,7 +349,7 @@ void UpdateDogNecomaneRightDownStart(struct DogObject *dog) {
     if (!frameReached) {
         return;
     }
-    SetDogState(dog, 0x16c);
+    SetDogState(dog, DOG_STATE_NECOMANE_RIGHT_DOWN);
 }
 
 void UpdateDogNecomaneLeftStandA(struct DogObject *dog) {
@@ -379,7 +380,7 @@ void UpdateDogNecomaneLeftStandA(struct DogObject *dog) {
     if (!chanceHit) {
         return;
     }
-    SetDogState(dog, 0x16d);
+    SetDogState(dog, DOG_STATE_NECOMANE_LEFT_STAND_A_END);
 }
 
 void UpdateDogNecomaneRightStandA(struct DogObject *dog) {
@@ -410,5 +411,5 @@ void UpdateDogNecomaneRightStandA(struct DogObject *dog) {
     if (!chanceHit) {
         return;
     }
-    SetDogState(dog, 0x16e);
+    SetDogState(dog, DOG_STATE_NECOMANE_RIGHT_STAND_A_END);
 }

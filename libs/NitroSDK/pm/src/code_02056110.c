@@ -1,6 +1,7 @@
 #include "code_02056110.h"
 #include "main/code_020208f4.h"
 #include "main/code_02057148.h"
+#include "ov003/code_02172200.h"
 
 BOOL PickDogCondition3To5PairState(struct DogObject *dog, struct DogObject *otherDog) {
     s32 reaction;
@@ -22,7 +23,7 @@ BOOL PickDogCondition3To5PairState(struct DogObject *dog, struct DogObject *othe
                     if (target649 == NULL) {
                         return FALSE;
                     }
-                    SetDogState(dog, 0x289);
+                    SetDogState(dog, DOG_STATE_CALL_DOG);
                     return TRUE;
                 case 1:
                     target655 = GetDogTargetDog(dog);
@@ -32,7 +33,7 @@ BOOL PickDogCondition3To5PairState(struct DogObject *dog, struct DogObject *othe
                     if (target655 == NULL) {
                         return FALSE;
                     }
-                    SetDogState(dog, 0x28f);
+                    SetDogState(dog, DOG_STATE_FACING_HOP);
                     return TRUE;
                 case 2:
                     return TryStartDogPairBeside_inline(dog);

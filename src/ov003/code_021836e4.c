@@ -6,6 +6,9 @@
 #include "ov003/code_02189794.h"
 #include "registers.h"
 #include "main/code_020dc7dc.h"
+#include "ov003/code_02172200.h"
+#include "ov003/code_0218c834.h"
+#include "code_02006fd8.h"
 
 static inline void UpdateDogSettleBow_inline(struct DogObject *dog, s32 nextState) {
     BOOL isAnimAtEnd;
@@ -224,7 +227,7 @@ void UpdateDogTouchTail(struct DogObject *dog) {
     }
     dog->mCursorKind = TRUE;
     if (dog->mStateValue4 > 5) {
-        SetDogState(dog, 0xec);
+        SetDogState(dog, DOG_STATE_UNTOUCHED_STAND);
         return;
     }
     if (IsMode11Settle4Dog(dog)) {
@@ -296,7 +299,7 @@ void UpdateDogTrickHandstandStart(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetDogState(dog, 0x1c9);
+    SetDogState(dog, DOG_STATE_TRICK_HANDSTAND);
 }
 
 void UpdateDogTrickHandstand(struct DogObject *dog) {
@@ -305,13 +308,13 @@ void UpdateDogTrickHandstand(struct DogObject *dog) {
         return;
     }
     if (IsDogDoingAnyTrick(dog) && !IsDogDoingTrick(dog, 0x1c)) {
-        SetDogState(dog, 0x1ca);
+        SetDogState(dog, DOG_STATE_TRICK_HANDSTAND_END);
         return;
     }
     if (dog->mStateFrames <= 0x12c) {
         return;
     }
-    SetDogState(dog, 0x1ca);
+    SetDogState(dog, DOG_STATE_TRICK_HANDSTAND_END);
 }
 
 void UpdateDogTrickHandstandEnd(struct DogObject *dog) {
@@ -326,22 +329,22 @@ void UpdateDogTrickHandstandEnd(struct DogObject *dog) {
     }
     fieldMode = gFieldSetup->mMode;
     if (fieldMode == 1 || fieldMode == 4) {
-        SetDogState(dog, 0x3ab);
+        SetDogState(dog, DOG_STATE_SCATTERED_VIEW_SPOT_WALK);
         return;
     }
     level = PickDogRandomLevel(dog);
     switch (level) {
         case 0:
-            SetDogState(dog, 0x3ab);
+            SetDogState(dog, DOG_STATE_SCATTERED_VIEW_SPOT_WALK);
             return;
         case 1:
-            SetDogState(dog, 0x3ad);
+            SetDogState(dog, DOG_STATE_SCATTERED_VIEW_SPOT_TROT);
             return;
         case 2:
-            SetDogState(dog, 0x3ae);
+            SetDogState(dog, DOG_STATE_SCATTERED_VIEW_SPOT_RUN_A);
             return;
         case 3:
-            SetDogState(dog, 0x3af);
+            SetDogState(dog, DOG_STATE_SCATTERED_VIEW_SPOT_RUN_FOR_SIZE);
             return;
         default:
             return;
@@ -357,7 +360,7 @@ void UpdateDogTrickStandTurnLeft(struct DogObject *dog) {
     if (dog->mStateFrames <= 0xc8) {
         return;
     }
-    SetDogState(dog, 0x230);
+    SetDogState(dog, DOG_STATE_STAND_LEFT_TO_UNTOUCHED_STAND);
 }
 
 void UpdateDogTrickStandTurnRight(struct DogObject *dog) {
@@ -369,7 +372,7 @@ void UpdateDogTrickStandTurnRight(struct DogObject *dog) {
     if (dog->mStateFrames <= 0xc8) {
         return;
     }
-    SetDogState(dog, 0x231);
+    SetDogState(dog, DOG_STATE_STAND_RIGHT_TO_UNTOUCHED_STAND);
 }
 
 void UpdateDogTrickStandD(struct DogObject *dog) {
@@ -380,7 +383,7 @@ void UpdateDogTrickStandD(struct DogObject *dog) {
     if (dog->mStateFrames <= 0xc8) {
         return;
     }
-    SetDogState(dog, 0x233);
+    SetDogState(dog, DOG_STATE_STAND_B_TO_UNTOUCHED_STAND);
 }
 
 void UpdateDogTrickBellyUpM(struct DogObject *dog, s32 side) {

@@ -3,6 +3,7 @@
 #include "code_02056110.h"
 #include "code_02056404.h"
 #include "code_02056b4c.h"
+#include "ov003/code_02172200.h"
 
 static inline BOOL IsPairBesideAUState(s32 state) {
     if (state >= 0x295 && state <= 0x299) {
@@ -107,7 +108,7 @@ static inline BOOL IsDogStateBlockingPick(struct DogObject *dog) {
     if (IsPairStepState(dog->mState)) {
         return TRUE;
     }
-    if (dog->mState == 0x2fd) {
+    if (dog->mState == DOG_STATE_PAIR_PLAY_OFFER) {
         return TRUE;
     }
     return FALSE;
@@ -134,7 +135,7 @@ BOOL PickDogStateWithDog(struct DogObject *dog, struct DogObject *otherDog) {
             return FALSE;
         }
         dog->mOtherDogIndex = GetDogIndex(otherDog);
-        SetDogState(dog, 0x302);
+        SetDogState(dog, DOG_STATE_WALK_AWAY_FROM_DOG);
         return TRUE;
     }
     if (IsDogStateBlockingPick(otherDog)) {
@@ -163,10 +164,10 @@ BOOL PickDogStateWithDog(struct DogObject *dog, struct DogObject *otherDog) {
                             }
                             switch (PickRandomBelow_inline(2)) {
                                 case 0:
-                                    SetDogState(dog, 0x278);
+                                    SetDogState(dog, DOG_STATE_APPROACH_DOG);
                                     return TRUE;
                                 case 1:
-                                    SetDogState(dog, 0x279);
+                                    SetDogState(dog, DOG_STATE_APPROACH_DOG_SECOND_POINT);
                                     return TRUE;
                                 default:
                                     return FALSE;
@@ -180,7 +181,7 @@ BOOL PickDogStateWithDog(struct DogObject *dog, struct DogObject *otherDog) {
                             if (!target642) {
                                 return FALSE;
                             }
-                            SetDogState(dog, 0x282);
+                            SetDogState(dog, DOG_STATE_CIRCLE);
                             return TRUE;
                         case 4:
                             target649 = GetDogTargetDog(dog);
@@ -190,7 +191,7 @@ BOOL PickDogStateWithDog(struct DogObject *dog, struct DogObject *otherDog) {
                             if (!target649) {
                                 return FALSE;
                             }
-                            SetDogState(dog, 0x289);
+                            SetDogState(dog, DOG_STATE_CALL_DOG);
                             return TRUE;
                         case 8:
                             target655 = GetDogTargetDog(dog);
@@ -200,7 +201,7 @@ BOOL PickDogStateWithDog(struct DogObject *dog, struct DogObject *otherDog) {
                             if (!target655) {
                                 return FALSE;
                             }
-                            SetDogState(dog, 0x28f);
+                            SetDogState(dog, DOG_STATE_FACING_HOP);
                             return TRUE;
                         case 0x10:
                             target661 = GetDogTargetDog(dog);
@@ -211,7 +212,7 @@ BOOL PickDogStateWithDog(struct DogObject *dog, struct DogObject *otherDog) {
                                 return FALSE;
                             }
                             dog->mEventValue = PickDogReaction(dog, target661);
-                            SetDogState(dog, 0x295);
+                            SetDogState(dog, DOG_STATE_BESIDE_APPROACH);
                             return TRUE;
                         case 0x20:
                             target717 = GetDogTargetDog(dog);
@@ -223,10 +224,10 @@ BOOL PickDogStateWithDog(struct DogObject *dog, struct DogObject *otherDog) {
                             }
                             switch (PickRandomBelow_inline(2)) {
                                 case 0:
-                                    SetDogState(dog, 0x2cd);
+                                    SetDogState(dog, DOG_STATE_STEP_CALL_START);
                                     return TRUE;
                                 case 1:
-                                    SetDogState(dog, 0x2ce);
+                                    SetDogState(dog, DOG_STATE_STEP_HOP_INTO_DOG);
                                     return TRUE;
                                 default:
                                     return FALSE;
@@ -240,7 +241,7 @@ BOOL PickDogStateWithDog(struct DogObject *dog, struct DogObject *otherDog) {
                             if (!target765) {
                                 return FALSE;
                             }
-                            SetDogState(dog, 0x2fd);
+                            SetDogState(dog, DOG_STATE_PAIR_PLAY_OFFER);
                             return TRUE;
                         case 0x80:
                             if ((GetDogPairActionMask() & 0x80) == 0) {
@@ -251,7 +252,7 @@ BOOL PickDogStateWithDog(struct DogObject *dog, struct DogObject *otherDog) {
                                 return FALSE;
                             }
                             SetDogTarget(dog, (s16) (s32) otherDog->mDogIndex);
-                            SetDogState(dog, 0x26e);
+                            SetDogState(dog, DOG_STATE_CHASE_RUN);
                             SetDogTarget(otherDog, (s16) (s32) dog->mDogIndex);
                             RequestDogEvent(otherDog, 0x17);
                             return TRUE;
@@ -264,7 +265,7 @@ BOOL PickDogStateWithDog(struct DogObject *dog, struct DogObject *otherDog) {
                                 return FALSE;
                             }
                             SetDogTarget(dog, (s16) (s32) otherDog->mDogIndex);
-                            SetDogState(dog, 0x26f);
+                            SetDogState(dog, DOG_STATE_CHASE_RUN_FOR_SIZE);
                             SetDogTarget(otherDog, (s16) (s32) dog->mDogIndex);
                             RequestDogEvent(otherDog, 0x18);
                             return TRUE;
@@ -273,23 +274,23 @@ BOOL PickDogStateWithDog(struct DogObject *dog, struct DogObject *otherDog) {
                                 return FALSE;
                             }
                             dog->mOtherDogIndex = GetDogIndex(otherDog);
-                            SetDogState(dog, 0x304);
+                            SetDogState(dog, DOG_STATE_SIDE_HOP_AT_OTHER_DOG);
                             return TRUE;
                         case 0x400:
                             if (otherDog) {
                                 dog->mOtherDogIndex = GetDogIndex(otherDog);
                                 switch (PickDogRandomLevel(dog)) {
                                     case 0:
-                                        SetDogState(dog, 0x274);
+                                        SetDogState(dog, DOG_STATE_SIDESTEP_WALK);
                                         return TRUE;
                                     case 1:
-                                        SetDogState(dog, 0x275);
+                                        SetDogState(dog, DOG_STATE_SIDESTEP_TROT);
                                         return TRUE;
                                     case 2:
-                                        SetDogState(dog, 0x276);
+                                        SetDogState(dog, DOG_STATE_SIDESTEP_RUN);
                                         return TRUE;
                                     case 3:
-                                        SetDogState(dog, 0x277);
+                                        SetDogState(dog, DOG_STATE_SIDESTEP_RUN_FOR_SIZE);
                                         return TRUE;
                                 }
                             }
@@ -303,7 +304,7 @@ BOOL PickDogStateWithDog(struct DogObject *dog, struct DogObject *otherDog) {
                         case 0x1000:
                             if (otherDog && !GetDogAnimSubPose(dog)) {
                                 dog->mOtherDogIndex = GetDogIndex(otherDog);
-                                SetDogState(dog, 0x305);
+                                SetDogState(dog, DOG_STATE_PUSH_AT_OTHER_DOG);
                                 return TRUE;
                             }
                             return FALSE;
@@ -312,14 +313,14 @@ BOOL PickDogStateWithDog(struct DogObject *dog, struct DogObject *otherDog) {
                                 return FALSE;
                             }
                             dog->mOtherDogIndex = GetDogIndex(otherDog);
-                            SetDogState(dog, 0x306);
+                            SetDogState(dog, DOG_STATE_FACE_OTHER_DOG);
                             return TRUE;
                         case 0x4000:
                             if (!otherDog) {
                                 return FALSE;
                             }
                             dog->mOtherDogIndex = GetDogIndex(otherDog);
-                            SetDogState(dog, 0x307);
+                            SetDogState(dog, DOG_STATE_FACE_OTHER_DOG_BOW);
                             return TRUE;
                         default:
                             continue;

@@ -11,6 +11,7 @@
 #include "main/code_020dc7dc.h"
 #include "code_020a60fc.h"
 #include "code_020748c0.h"
+#include "ov003/code_02172200.h"
 
 static inline void SetDogLookTargetOffset_inline(struct DogObject *dog, s32 factor, Vec3 *axis, Vec3 *base) {
     s32 scale;
@@ -52,10 +53,10 @@ void UpdateDogBathShower(struct DogObject *dog, Vec3 *point, s32 radiusScale) {
     awayFrames = dog->mCounters.mOffPointFrames;
     if (awayFrames > 0x14) {
         if ((gFieldControl->mTouch.mFlags & 1) != 0) {
-            SetDogState(dog, 0x43d);
+            SetDogState(dog, DOG_STATE_BATH_WAIT_A);
             return;
         }
-        SetDogState(dog, 0x440);
+        SetDogState(dog, DOG_STATE_BATH_WAIT_E);
         return;
     }
     if ((gFieldControl->mTouch.mFlags & 2) == 0 && awayFrames <= 1) {
@@ -66,7 +67,7 @@ void UpdateDogBathShower(struct DogObject *dog, Vec3 *point, s32 radiusScale) {
 
 void UpdateDogBathShowerChest(struct DogObject *dog) {
     if (dog->mStateFrames > 0xc8) {
-        SetDogState(dog, 0x448);
+        SetDogState(dog, DOG_STATE_BATH_SHOWER_YAWN_A);
     }
     UpdateDogBathShower(dog, &dog->mChestOffsetPos, 0x2008);
 }
@@ -86,10 +87,10 @@ void UpdateDogBathShowerWaist(struct DogObject *dog) {
         sector = GetFrontOrSideSector(&cameraAxis.mAxis, &dog->mFrontAxis, &dog->mSideAxis);
         switch (sector) {
             case 1:
-                SetDogState(dog, 0x44b);
+                SetDogState(dog, DOG_STATE_BATH_WAIT_LEFT_FOOT);
                 break;
             case 2:
-                SetDogState(dog, 0x44c);
+                SetDogState(dog, DOG_STATE_BATH_WAIT_RIGHT_FOOT);
                 break;
         }
     }
@@ -118,7 +119,7 @@ static inline BOOL TrySetDogBathWaitE_inline(struct DogObject *dog, s16 itemInde
     if (IsSpongeItemInUse_inline(GetItemOrNullShort_inline(itemIndex)) ||
         IsShowerItem_inline(GetItemOrNullShort_inline(itemIndex))) {
         if (dog->mConditionKind == 2 && GetDogStat(dog, 5) > GetDogStat5HighLimit(dog)) {
-            SetDogState(dog, 0x440);
+            SetDogState(dog, DOG_STATE_BATH_WAIT_E);
             return TRUE;
         }
     }
@@ -138,7 +139,7 @@ BOOL UpdateDogBathReaction(struct DogObject *dog, BOOL isDone) {
     }
     if (isDone) {
         if (!TrySetDogBathWaitE_inline(dog, gFieldControl->mItemIndex)) {
-            SetDogState(dog, 0x43d);
+            SetDogState(dog, DOG_STATE_BATH_WAIT_A);
             return TRUE;
         }
     }
@@ -229,7 +230,7 @@ void UpdateDogEarDragState(struct DogObject *dog, s16 earIndex) {
     scaleSquared = MUL_FIXED12_ROUNDED(scale3, scale2);
     releaseRadiusSquared = MUL_FIXED12_ROUNDED(scaleSquared, 0x334);
     if (!IsTouchHeldNear(gDogFieldControl, &dog->mTouchPoints[earIndex], releaseRadiusSquared)) {
-        SetDogState(dog, 0x43d);
+        SetDogState(dog, DOG_STATE_BATH_WAIT_A);
         return;
     }
     itemIndex = gFieldControl->mItemIndex;
@@ -241,7 +242,7 @@ void UpdateDogEarDragState(struct DogObject *dog, s16 earIndex) {
         return;
     }
     if (GetDogStat(dog, 5) > GetDogStat5HighLimit(dog)) {
-        SetDogState(dog, 0x440);
+        SetDogState(dog, DOG_STATE_BATH_WAIT_E);
     }
 }
 
@@ -305,11 +306,11 @@ void UpdateDogBathTouchTail(struct DogObject *dog) {
         }
     }
     if (dog->mStateValue4 > 5) {
-        SetDogState(dog, 0x43d);
+        SetDogState(dog, DOG_STATE_BATH_WAIT_A);
         return;
     }
     if (dog->mStateFrames > 0x3c) {
-        SetDogState(dog, 0x44d);
+        SetDogState(dog, DOG_STATE_BATH_WAIT_ARA);
         return;
     }
     itemIndex = gFieldControl->mItemIndex;
@@ -324,5 +325,5 @@ void UpdateDogBathTouchTail(struct DogObject *dog) {
     if (stat5 <= GetDogStat5HighLimit(dog)) {
         return;
     }
-    SetDogState(dog, 0x440);
+    SetDogState(dog, DOG_STATE_BATH_WAIT_E);
 }
