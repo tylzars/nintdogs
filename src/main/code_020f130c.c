@@ -121,7 +121,7 @@ void PrintBgTextBox(s32 layer, struct Unk02085ce8 *labelLayout, s32 boxIndex, s3
     spaceX = label->mUnk_04;
     spaceY = label->mUnk_05;
     labelFlags = label->mUnk_06;
-    font = data_02159e5c;
+    font = gFont;
     alignX.mUnk_00_0 = 0;
     alignX.mUnk_00_12 = 0;
     alignX.mUnk_00_14 = label->mUnk_00_e;

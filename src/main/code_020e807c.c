@@ -96,7 +96,7 @@ void func_020e88d4(struct Unk0203b934_108 *a0) {
             if (func_020dec84(a0) == 0) {
                 return;
             }
-            func_020d2c64(9, 0x2711, 0, func_020e8a10, 0);
+            OpenMessageWindow(9, 0x2711, 0, func_020e8a10, 0);
             return;
         case 1:
             v2 = gMessageWindow;
@@ -110,7 +110,7 @@ void func_020e88d4(struct Unk0203b934_108 *a0) {
                 case 0:
                     func_020decd0(a0, 0x24);
                     func_020dec04(a0, 2);
-                    func_020d2c64(9, 0x2712, 0, 0, 1);
+                    OpenMessageWindow(9, 0x2712, 0, 0, 1);
                     return;
                 case 1:
                     a0->mUnk_2e = 2;
@@ -164,10 +164,10 @@ void func_020e86b4(struct Unk0203b934_108 *a0) {
                             func_020decd0(a0, 0x23);
                             func_020dec04(a0, 2);
                             func_020f9a28();
-                            func_020d2c38();
+                            CloseMessageWindow();
                             return;
                         case 2:
-                            func_020d2c64(9, 0x2713, 0, func_020e8a10, 0);
+                            OpenMessageWindow(9, 0x2713, 0, func_020e8a10, 0);
                             a0->mUnk_2a = 1;
                             return;
                     }
@@ -190,7 +190,7 @@ void func_020e86b4(struct Unk0203b934_108 *a0) {
                             a0->mUnk_100 = 2;
                             return;
                         case 1:
-                            func_020d2c64(9, 0x2712, 0, 0, 1);
+                            OpenMessageWindow(9, 0x2712, 0, 0, 1);
                             a0->mUnk_2a = 0;
                             gConsole->mActionRequested = 0;
                             ResetItemListSelection();
@@ -416,7 +416,7 @@ void func_020e81fc(struct Unk0203b934_108 *a0) {
                         v5 = 1;
                     }
                     if (v5 != 0) {
-                        func_020d2c64(2, 0xc3a, 0, func_020e8318, 0);
+                        OpenMessageWindow(2, 0xc3a, 0, func_020e8318, 0);
                         ResetKeyboardInput();
                     } else {
                         SetOwnerName(GetKeyboardText());
@@ -496,13 +496,13 @@ struct Unk0200562c *func_020e807c(struct Unk0207d42cB **a0) {
     b12.mUnk_08 = 0;
     b12.mUnk_0a = 0;
     b12.mUnk_0c = 0;
-    func_020d4660(&b12);
+    EnableMessageWindowPlanes(&b12);
     b12.mUnk_0e = 3;
     b12.mUnk_1c = 4;
     b12.mUnk_10 = 0x40;
     v1 = func_0200562c(a0, &b12);
     func_020055a4(&v1->mUnk_2c, 3, 0, 0, 0, 6, 1);
     func_020055a4(&v1->mUnk_78, 3, 0, 0, 0, 6, 1);
-    func_020d45fc(v1);
+    SetMessageWindowBgs(v1);
     return v1;
 }

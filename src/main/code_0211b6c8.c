@@ -323,10 +323,10 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
                     if (scene->mExitButtonIndex == 0 && scene->mSavedSettings.mUnk_28 == 0 &&
                         (u32) ((s8) (scene->mSettings.mUnk_28 - 1) & 0xff) <= 1) {
                         if (IsMacAddressSet() != 0 && func_020c0ab8() != 0) {
-                            func_020d2c64(0xb, 0x30a2, NULL, NULL, NULL);
+                            OpenMessageWindow(0xb, 0x30a2, NULL, NULL, NULL);
                             scene->mNextState = 5;
                         } else {
-                            func_020d2c64(2, 0xc81, NULL, NULL, NULL);
+                            OpenMessageWindow(2, 0xc81, NULL, NULL, NULL);
                             scene->mNextState = 6;
                         }
                     } else {
@@ -393,10 +393,10 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
                 if (scene->mExitButtonIndex == 0) {
                     SetOwnerStatus(&scene->mSettings);
                     if (scene->mSettings.mUnk_29 == 0) {
-                        data_02159e68->mUnk_00 &= ~1;
+                        gSleepState->mFlags &= ~SLEEP_FLAG_BACKLIGHT_AUTO_OFF;
                     } else {
-                        data_02159e68->mUnk_00 |= 1;
-                        data_02159e68->mUnk_08 = 0;
+                        gSleepState->mFlags |= SLEEP_FLAG_BACKLIGHT_AUTO_OFF;
+                        gSleepState->mNoInputFrames = 0;
                     }
                 }
                 if (scene->mExitButtonIndex == 1) {

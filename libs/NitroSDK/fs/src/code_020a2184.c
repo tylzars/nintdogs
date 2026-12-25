@@ -94,7 +94,7 @@ void UpdateHotelSelectSceneEnter(struct HotelSelectScene *scene) {
 }
 
 void SetupHotelSelectSceneLeave(void) {
-    func_020d2c38();
+    CloseMessageWindow();
 }
 
 void UpdateHotelSelectSceneLeave(void) {

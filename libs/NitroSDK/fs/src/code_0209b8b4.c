@@ -158,7 +158,7 @@ void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
                     } else if (confirmKind == 3) {
                         messageId = 0x24b9;
                     }
-                    func_020d2c64(8, messageId, messageArg, GetShopMessageInsert, 0);
+                    OpenMessageWindow(8, messageId, messageArg, GetShopMessageInsert, 0);
                     scene->mState = 3;
                     return;
                 case 1:

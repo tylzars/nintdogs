@@ -93,7 +93,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
             }
             a0->mUnk_118 = 2;
             a0->mUnk_30 = 0;
-            func_020d2c64(2, 0xc27, 0, func_020ec610, 0);
+            OpenMessageWindow(2, 0xc27, 0, func_020ec610, 0);
             SetKeepBlink(0);
             return;
         case 2:
@@ -112,7 +112,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
                 return;
             }
             a0->mUnk_118 = 4;
-            func_020d2c64(2, 0xc31, 0, func_020ec610, 0);
+            OpenMessageWindow(2, 0xc31, 0, func_020ec610, 0);
             return;
         case 4:
             func_02090460(0x45, 0);
@@ -120,7 +120,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
                 return;
             }
             a0->mUnk_118 = 5;
-            func_020d2c64(2, 0xc32, 0, func_020ec610, 0);
+            OpenMessageWindow(2, 0xc32, 0, func_020ec610, 0);
             return;
         case 5:
             if (gMessageWindow->mUnk_ac != 0) {
@@ -130,7 +130,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
                 return;
             }
             a0->mUnk_118 = 6;
-            func_020d2c64(2, 0xc33, 0, func_020ec610, 0);
+            OpenMessageWindow(2, 0xc33, 0, func_020ec610, 0);
             a0->mUnk_3c = -4;
             a0->mUnk_42 = 0;
             a0->mUnk_40 = 0;
@@ -151,7 +151,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
                 return;
             }
             a0->mUnk_118 = 8;
-            func_020d2c38();
+            CloseMessageWindow();
             return;
         case 8:
             if (gMessageWindow->mIsClosed == 0) {
@@ -167,22 +167,22 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
             switch (v6) {
                 case 2:
                     a0->mUnk_118 = 5;
-                    func_020d2c64(2, 0xc35, 0, func_020ec610, 0);
+                    OpenMessageWindow(2, 0xc35, 0, func_020ec610, 0);
                     func_02028fd4(v5, 0x55, 1);
                     return;
                 case 4:
                     a0->mUnk_118 = 5;
-                    func_020d2c64(2, 0xc37, 0, func_020ec610, 0);
+                    OpenMessageWindow(2, 0xc37, 0, func_020ec610, 0);
                     func_02028fd4(v5, 0x55, 1);
                     return;
                 case 3:
                     a0->mUnk_118 = 9;
-                    func_020d2c64(2, 0xc34, 0, func_020ec610, 0);
+                    OpenMessageWindow(2, 0xc34, 0, func_020ec610, 0);
                     func_02028fd4(v5, 0x55, 1);
                     return;
                 case 5:
                     a0->mUnk_118 = 0xa;
-                    func_020d2c64(2, 0xc38, 0, func_020ec610, 0);
+                    OpenMessageWindow(2, 0xc38, 0, func_020ec610, 0);
                     return;
                 case 0:
                 case 1:
@@ -195,7 +195,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
                 return;
             }
             a0->mUnk_118 = 5;
-            func_020d2c64(2, 0xc36, 0, func_020ec610, 0);
+            OpenMessageWindow(2, 0xc36, 0, func_020ec610, 0);
             return;
         case 0xa:
             if (gMessageWindow->mIsClosed == 0) {
@@ -225,11 +225,11 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
                     return;
                 case 0:
                     a0->mUnk_118 = 0xd;
-                    func_020d2c64(2, 0xc39, 0, func_020ec610, 0);
+                    OpenMessageWindow(2, 0xc39, 0, func_020ec610, 0);
                     return;
             }
             a0->mUnk_118 = 0xc;
-            func_020d2c64(2, 0xc3a, 0, func_020ec610, 0);
+            OpenMessageWindow(2, 0xc3a, 0, func_020ec610, 0);
             return;
         case 0xc:
             if (gMessageWindow->mIsClosed == 0) {
@@ -251,7 +251,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
                     v11 = func_01ffdb08(a0->mUnk_11c);
                     v12 = func_0202816c(v11);
                     a0->mUnk_118 = 0xe;
-                    func_020d2c64(0, 0x4b0, 0, func_020ec610, 0);
+                    OpenMessageWindow(0, 0x4b0, 0, func_020ec610, 0);
                     SetDogName(v12, GetKeyboardText());
                     if (GetTutorialStage() == 1) {
                         func_02027cbc(v11, 5);
@@ -272,8 +272,8 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
             }
             v13 = a0->mUnk_11c;
             func_02041e98((s8) v13);
-            func_020d1b74(v13);
-            func_020d1bc4(0, 0, 0);
+            WriteDogSaveFooters(v13);
+            WriteSaveEntryFooter(0, 0, 0);
             StartSaveQueue();
             QueueSaveEntry(0, 0, 0, 1);
             v14 = (u16) data_02159e94->mUnk_11c;
@@ -282,13 +282,13 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
                 QueueSaveEntry(2, v14, v15, 1);
             }
             WaitSaveQueue();
-            func_020d2c38();
+            CloseMessageWindow();
             a0->mUnk_118 = 0xf;
             if (GetTutorialStage() == 1) {
-                func_020d2c64(2, 0xc3b, 1, func_020ec610, 0);
+                OpenMessageWindow(2, 0xc3b, 1, func_020ec610, 0);
                 return;
             }
-            func_020d2c64(2, 0xc3b, 0, func_020ec610, 0);
+            OpenMessageWindow(2, 0xc3b, 0, func_020ec610, 0);
             return;
         case 0xf:
             if (gMessageWindow->mIsClosed == 0) {
@@ -316,7 +316,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
             a0->mUnk_30 = 0;
             SetKeepBlink(2);
             SetKeepTouchEnabled(0);
-            func_020d2c64(2, 0xc4e, 2, func_020ec610, 0);
+            OpenMessageWindow(2, 0xc4e, 2, func_020ec610, 0);
             return;
         case 0x12:
             v16 = a0->mUnk_30;
@@ -324,7 +324,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
                 a0->mUnk_30 = v16 + 1;
             }
             if (a0->mUnk_30 >= 0xf0) {
-                func_020d2c38();
+                CloseMessageWindow();
                 a0->mUnk_30 = -1;
             }
             if (gMessageWindow->mIsClosed == 0) {
@@ -343,7 +343,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
             }
             a0->mUnk_118 = 0x14;
             a0->mUnk_30 = 0;
-            func_020d2c64(2, 0xc50, 0, func_020ec610, 0);
+            OpenMessageWindow(2, 0xc50, 0, func_020ec610, 0);
             return;
         case 0x14:
             func_02090460(0x46, 0);
@@ -352,7 +352,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
             }
             a0->mUnk_118 = 0x15;
             a0->mUnk_30 = 0;
-            func_020d2c64(2, 0xc51, 0, func_020ec610, 0);
+            OpenMessageWindow(2, 0xc51, 0, func_020ec610, 0);
             return;
         case 0x15:
             if (gMessageWindow->mIsClosed == 0) {
@@ -371,7 +371,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
                 a0->mUnk_118 = 0x19;
                 a0->mUnk_30 = 0;
                 a0->mUnk_11e = a0->mUnk_110;
-                func_020d2c38();
+                CloseMessageWindow();
                 return;
             }
             if (a0->mUnk_30 >= 0x2a30) {
@@ -380,7 +380,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
                 func_020dec04(a0, 1);
                 a0->mUnk_118 = 0x18;
                 a0->mUnk_30 = 0;
-                func_020d2c38();
+                CloseMessageWindow();
                 func_02028fd4(v18, 0x56, 1);
                 return;
             }
@@ -390,7 +390,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
             v17 = func_01ffdb08(data_02159e94->mUnk_11c);
             a0->mUnk_118 = 0x17;
             a0->mUnk_30 = 0;
-            func_020d2c64(2, 0xc52, 1, func_020ec610, 0);
+            OpenMessageWindow(2, 0xc52, 1, func_020ec610, 0);
             func_02028fd4(v17, 0x56, 1);
             a0->mUnk_124 = 0;
             return;
@@ -399,7 +399,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
             if (func_02044878() != 0) {
                 a0->mUnk_118 = 0x16;
                 a0->mUnk_30 = 0;
-                func_020d2c64(2, 0xc52, 0, func_020ec610, 0);
+                OpenMessageWindow(2, 0xc52, 0, func_020ec610, 0);
                 return;
             }
             if (a0->mUnk_30 < 0x2a30) {
@@ -410,7 +410,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
             func_020dec04(a0, 1);
             a0->mUnk_118 = 0x18;
             a0->mUnk_30 = 0;
-            func_020d2c38();
+            CloseMessageWindow();
             func_02028fd4(v19, 0x56, 1);
             return;
         case 0x18:
@@ -457,7 +457,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
                 return;
             }
             func_02021fb4();
-            func_020d2c38();
+            CloseMessageWindow();
             return;
         case 0x1b:
             if (gMessageWindow->mIsClosed == 0) {
@@ -477,7 +477,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
             }
             a0->mUnk_118 = 0x1d;
             a0->mUnk_30 = 0;
-            func_020d2c64(0, 0x4b0, 0, func_020ec610, 0);
+            OpenMessageWindow(0, 0x4b0, 0, func_020ec610, 0);
             return;
         case 0x1d:
             if (gMessageWindow->mState != 2) {
@@ -490,8 +490,8 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
             func_02028174(v26);
             func_02041e98((s8) data_02159e94->mUnk_11c);
             func_020ec1ec();
-            func_020d1b74(data_02159e94->mUnk_11c);
-            func_020d1bc4(0, 0, 0);
+            WriteDogSaveFooters(data_02159e94->mUnk_11c);
+            WriteSaveEntryFooter(0, 0, 0);
             StartSaveQueue();
             QueueSaveEntry(0, 0, 0, 1);
             v27 = (u16) data_02159e94->mUnk_11c;
@@ -500,7 +500,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
                 QueueSaveEntry(2, v27, v28, 1);
             }
             WaitSaveQueue();
-            func_020d2c38();
+            CloseMessageWindow();
             a0->mUnk_118 = 0x1f;
             a0->mUnk_2e = 2;
             a0->mUnk_30 = 0;

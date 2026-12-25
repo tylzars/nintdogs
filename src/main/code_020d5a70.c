@@ -66,48 +66,48 @@
 #include "code_02080b4c.h"
 #include "vram_transfer_queue.h"
 
-u8 data_02144280[8] = "FILESYS";
-u8 data_021442b8[8] = "MSGWIN ";
-u8 data_021442b0[8] = "FONT   ";
-u8 data_021442a8[8] = "MESG   ";
-u8 data_021442a0[8] = "DBGFONT";
-u8 data_02144298[8] = "AUDIO  ";
-u8 data_02144290[8] = "SNDCOL ";
-u8 data_02144288[8] = "BACKUP ";
-char data_021442c0[] = "/Kernel/dbgfont.NCGR";
-char data_021442d8[] = "/Kernel/dbgfont.NCLR";
+u8 gFilesysTagName[8] = "FILESYS";
+u8 gMsgwinTagName[8] = "MSGWIN ";
+u8 gFontTagName[8] = "FONT   ";
+u8 gMesgTagName[8] = "MESG   ";
+u8 gDbgfontTagName[8] = "DBGFONT";
+u8 gAudioTagName[8] = "AUDIO  ";
+u8 gSndcolTagName[8] = "SNDCOL ";
+u8 gBackupTagName[8] = "BACKUP ";
+char gDbgfontNcgrPath[] = "/Kernel/dbgfont.NCGR";
+char gDbgfontNclrPath[] = "/Kernel/dbgfont.NCLR";
 
-void func_020d5a70(void) {
-    struct Unk0207d42cB **v1;
+void InitGame(void) {
+    struct Unk0207d42cB **heap;
 
-    v1 = func_02002e48(func_02002e50());
-    func_02006984(v1, 0);
-    func_020066b8(0, data_02144280, 1);
-    func_020066b8(1, data_02144288, 2);
-    func_020066b8(2, data_02144290, 3);
-    func_020066b8(3, data_02144298, 4);
-    func_020066b8(4, data_021442a0, 5);
-    func_020066b8(5, data_021442a8, 6);
-    func_020066b8(6, data_021442b0, 7);
-    func_020066b8(7, data_021442b8, 8);
+    heap = func_02002e48(func_02002e50());
+    func_02006984(heap, 0);
+    func_020066b8(0, gFilesysTagName, 1);
+    func_020066b8(1, gBackupTagName, 2);
+    func_020066b8(2, gSndcolTagName, 3);
+    func_020066b8(3, gAudioTagName, 4);
+    func_020066b8(4, gDbgfontTagName, 5);
+    func_020066b8(5, gMesgTagName, 6);
+    func_020066b8(6, gFontTagName, 7);
+    func_020066b8(7, gMsgwinTagName, 8);
     InitSystemGlobals();
-    InitFileManager(v1);
+    InitFileManager(heap);
     ReadSystemIniWrapper(GetSystemIni());
-    func_020070b0(v1);
-    InitSaveSystem(v1);
-    func_020d5610(v1);
-    InitMicRecognizer(v1);
-    func_02089a4c(v1);
-    func_02006074(v1, data_021442c0, data_021442d8);
+    func_020070b0(heap);
+    InitSaveSystem(heap);
+    CreateSleepState(heap);
+    InitMicRecognizer(heap);
+    func_02089a4c(heap);
+    func_02006074(heap, gDbgfontNcgrPath, gDbgfontNclrPath);
     func_02065194(0x14);
     NNS_G3dGeUseFastDma(1);
     func_020c0e24();
-    func_020d2b80(v1);
-    func_020cbdac(v1);
-    func_020d467c(v1);
-    CARD_SetPulledOutCallback(func_020d5cb0);
-    func_020039b8(0, func_020d5c40);
-    func_020039b8(1, func_020d5c08);
-    func_020039b8(2, func_020d5bfc);
-    func_020039b8(3, func_020d50a4);
+    LoadFont(heap);
+    func_020cbdac(heap);
+    InitMessageWindow(heap);
+    CARD_SetPulledOutCallback(NopCardRemoval);
+    func_020039b8(0, UpdateFrameStart);
+    func_020039b8(1, UpdateBeforeVBlank);
+    func_020039b8(2, UpdateAfterVBlank);
+    func_020039b8(3, UpdateSleep);
 }

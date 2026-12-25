@@ -122,7 +122,7 @@ void UpdateShopDetailButtons(struct ShopDetailScene *scene) {
                 break;
         }
         func_0208ff8c(0x1d);
-        func_020d2c64(8, messageId, messageArg, GetShopMessageInsert, 0);
+        OpenMessageWindow(8, messageId, messageArg, GetShopMessageInsert, 0);
         return;
     }
     if (rect != scene->mCancelRect) {

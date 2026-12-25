@@ -78,12 +78,12 @@ void PrintTrainingPageText(void) {
     struct Unk02085e88 *font;
 
     canvas.mUnk_00 = gTrainingBook->mUnk_34;
-    canvas.mUnk_0c = data_02159e5c;
+    canvas.mUnk_0c = gFont;
     fill = 0;
     MIi_CpuClear16(fill, canvas.mUnk_00, 0x6000);
     label = func_02085ce8(gTrainingBook->mUnk_c168, 0);
     CopyTrainingLabelPos(&labelX, &labelY, label);
-    font = data_02159e5c;
+    font = gFont;
     text = func_020cbbe8(data_02159e30->mUnk_2c, gTrainingBook->mUnk_00 * 100 + 0x2af8 + gTrainingBook->mUnk_0c * 5, 0);
     func_020cacf0(&printer, font, &canvas, labelX, labelY, label->mUnk_04, label->mUnk_05, text, (u8) label->mUnk_06,
                   0);
@@ -91,19 +91,19 @@ void PrintTrainingPageText(void) {
     FormatDecimal(gTrainingBook->mUnk_0c + 1, digits[1]);
     label = func_02085ce8(gTrainingBook->mUnk_c168, 1);
     CopyTrainingLabelPos(&labelX, &labelY, label);
-    func_020cac88(&printer, data_02159e5c, &canvas, labelX, labelY, label->mUnk_04, label->mUnk_05, digits[0],
+    func_020cac88(&printer, gFont, &canvas, labelX, labelY, label->mUnk_04, label->mUnk_05, digits[0],
                   (u8) label->mUnk_06, 0, 6);
     label = func_02085ce8(gTrainingBook->mUnk_c168, 2);
     CopyTrainingLabelPos(&labelX, &labelY, label);
-    func_020cac88(&printer, data_02159e5c, &canvas, labelX, labelY, label->mUnk_04, label->mUnk_05, digits[1],
+    func_020cac88(&printer, gFont, &canvas, labelX, labelY, label->mUnk_04, label->mUnk_05, digits[1],
                   (u8) label->mUnk_06, 0, 6);
     label = func_02085ce8(gTrainingBook->mUnk_c168, 3);
     CopyTrainingLabelPos(&labelX, &labelY, label);
     labelY.mUnk_00_12 = 0;
     labelY.mUnk_00_14 = 0;
     text = func_020cbbe8(data_02159e30->mUnk_2c, gTrainingBook->mUnk_00 * 100 + 0x2af8 + gTrainingBook->mUnk_0c * 5, 1);
-    CenterTrainingLabel(&labelY, func_020cb514(data_02159e5c, text, label->mUnk_05));
-    func_020cacf0(&printer, data_02159e5c, &canvas, labelX, labelY, label->mUnk_04, label->mUnk_05, text, 1, 0);
+    CenterTrainingLabel(&labelY, func_020cb514(gFont, text, label->mUnk_05));
+    func_020cacf0(&printer, gFont, &canvas, labelX, labelY, label->mUnk_04, label->mUnk_05, text, 1, 0);
     NNS_GfdRegisterNewVramTransferTask(0x16, 0, gTrainingBook->mUnk_34, 0x6000);
 }
 

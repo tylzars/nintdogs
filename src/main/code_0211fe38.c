@@ -217,7 +217,7 @@ void UpdateOwnerIconSceneMain(struct OwnerIconScene *scene) {
             if (UpdateButton(&scene->mButton) != NULL) {
                 CopyOwnerProfile(&storedProfile);
                 if (storedProfile.mIconNo >= 9 && scene->mProfile.mIconNo < 9) {
-                    func_020d2c64(0xb, 0x2f79, NULL, NULL, NULL);
+                    OpenMessageWindow(0xb, 0x2f79, NULL, NULL, NULL);
                     scene->mNextState = 3;
                 } else {
                     func_02003c00(0x14);

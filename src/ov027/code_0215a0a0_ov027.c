@@ -132,7 +132,7 @@ void UpdateCompeTextScreen(void) {
 
         specs.mUnk_00 = gCompeTextSpecX;
         specs.mUnk_02 = gCompeTextSpecY;
-        func_020cacf0(drawRecord, data_02159e5c, gCompeTextScreen->mTextChars, specs.mUnk_00, specs.mUnk_02, 1, 1,
+        func_020cacf0(drawRecord, gFont, gCompeTextScreen->mTextChars, specs.mUnk_00, specs.mUnk_02, 1, 1,
                       func_020cbbe8(data_02159e30->mUnk_28, 0x27d8, 0), 1, 0);
     }
 }
@@ -161,7 +161,7 @@ s32 RunCompeTextScreen(void) {
             struct Unk020861a4Z specX = {0x80};
             struct Unk020861a4Z specY = {0xa};
 
-            func_020cacf0(drawRecord, data_02159e5c, gCompeTextScreen->mTextChars, specX, specY, 1, 1,
+            func_020cacf0(drawRecord, gFont, gCompeTextScreen->mTextChars, specX, specY, 1, 1,
                           func_020cbbe8(data_02159e30->mUnk_28, 0x27d8, 0), 1, 0);
         }
         if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {

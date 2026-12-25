@@ -71,25 +71,26 @@ struct OverlayEntry {
 
 extern const struct OverlayEntry gOverlayEntries[30];
 extern s32 gLoadedOverlayIndex;
-extern char *data_02143c64[2];
-extern char *data_02143c6c[2];
-extern char *data_02143c74[2];
-extern struct Unk02085e88 *data_02159e5c;
-extern s32 data_02159e60;
+extern char *gFontNarcPaths[2];
+extern char *gFontArchiveNames[2];
+extern char *gFontStems[2];
+extern struct Unk02085e88 *gFont;
+extern s32 gIsSleeping;
 
-void func_020d21e4(struct OwnerProfile *a0);
-void func_020d2394(struct Unk020cf098 *a0, s32 *a1, s32 a2);
-s32 func_020d25ac(s32 a0);
-void func_020d28b0(s32 a0, void *a1, s32 a2, void (*a3)(void *), void *a4);
-struct SaveArea *func_020d28d8(s32 a0, s32 a1);
-void *func_020d29d4(struct SaveArea *a0, s32 a1);
-void *func_020d29e4(struct SaveArea *a0, s32 a1);
-void func_020d29f4(s32 *a0, s32 a1, s32 a2);
-void func_020d2aa8(void);
-void func_020d2afc(s32 a0);
-s32 func_020d2b28(s32 a0, void *a1);
-void func_020d2b80(struct Unk0207d42cB **a0);
-void func_020d2c10(void);
-void func_020d2c38(void);
-struct MessageWindow *func_020d2c64(s32 a0, s32 a1, s32 a2, u16 *(*a3)(s32, s32), s32 a4);
-void func_020d2d20(void);
+void InitOwnerProfile(struct OwnerProfile *profile);
+void InitRandomDog(struct Unk020cf098 *dog, s32 *seed, s32 breed);
+s32 UpdateSaveQueue(s32 noWait);
+void WriteSaveDataAsync(s32 cardOffset, void *data, s32 size, void (*callback)(void *), void *callbackArg);
+struct SaveArea *GetSaveBlock(s32 kind, s32 index);
+void *GetSaveMirrorData(struct SaveArea *block, s32 index);
+void *GetSaveEntryData(struct SaveArea *block, s32 index);
+void WriteSaveBufferFooter(s32 *buffer, s32 size, s32 isValid);
+void ReleaseOverlayEntry(void);
+void LoadOverlayEntry(s32 entryIndex);
+s32 RunOverlayEntry(s32 entryIndex, void *argument);
+void LoadFont(struct Unk0207d42cB **heap);
+void ResetMessageWindow(void);
+void CloseMessageWindow(void);
+struct MessageWindow *OpenMessageWindow(s32 fileIndex, s32 messageIndex, s32 insertArg,
+                                        u16 *(*insertCallback)(s32, s32), s32 isMainScreen);
+void RunMessageWindowDisplayCallback(void);

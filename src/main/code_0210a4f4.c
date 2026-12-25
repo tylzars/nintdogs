@@ -172,7 +172,7 @@ void UpdateMessageTestMain(struct MessageTestScene *scene) {
     if ((u16) (gKeyState.mPressed & 1) == 0) {
         return;
     }
-    func_020d2c64(7, scene->mMessageId, scene->mVariant, GetTextInsertPlaceholder, 0);
+    OpenMessageWindow(7, scene->mMessageId, scene->mVariant, GetTextInsertPlaceholder, 0);
 }
 
 void NopMessageTestDraw(void) {}

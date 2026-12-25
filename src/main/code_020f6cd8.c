@@ -117,7 +117,7 @@ void *func_020f73ec(s32 a0) {
                 } else {
                     v4 = 0;
                 }
-                v3 = func_020d5df4(a0, v4)->mUnk_04;
+                v3 = FindCompeEntrant(a0, v4)->mUnk_04;
             }
             FormatDecimal(v3, data_02159ec0);
             break;
@@ -135,7 +135,7 @@ void *func_020f73ec(s32 a0) {
                 } else {
                     v7 = 0;
                 }
-                v8 = func_020d5df4(a0, v7);
+                v8 = FindCompeEntrant(a0, v7);
                 v9 = (s16) v8->mUnk_08 * (s16) 0x64;
                 v10 = v9 / 0x3c;
                 v11 = v8->mUnk_04;
@@ -160,7 +160,7 @@ void *func_020f73ec(s32 a0) {
                 } else {
                     v14 = 0;
                 }
-                v13 = func_020d5df4(a0, v14)->mUnk_04;
+                v13 = FindCompeEntrant(a0, v14)->mUnk_04;
             }
             FormatDecimalWithPoint(v13, data_02159ec0, 2);
             break;
@@ -292,7 +292,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
             }
             return func_020cbbe8(
                 data_02159e30->mUnk_38,
-                ((struct NpcDogEntry *) gNpcDogs)[func_020d5df4(entry, isAlternate)->mUnk_02].mNameMessageId, 1);
+                ((struct NpcDogEntry *) gNpcDogs)[FindCompeEntrant(entry, isAlternate)->mUnk_02].mNameMessageId, 1);
         case 0x30002:
             if (entry == 0) {
                 return GetDogName(data_02159e7c->mUnk_0e);
@@ -304,7 +304,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
             }
             return func_020cbbe8(
                 data_02159e30->mUnk_38,
-                ((struct NpcDogEntry *) gNpcDogs)[func_020d5df4(entry, isAlternate)->mUnk_02].mNameMessageId, 0);
+                ((struct NpcDogEntry *) gNpcDogs)[FindCompeEntrant(entry, isAlternate)->mUnk_02].mNameMessageId, 0);
         case 0x30003:
             if (entry == 0) {
                 return func_020cac38(func_020f9b30(data_02159e7c->mUnk_0e));
@@ -314,7 +314,8 @@ void *GetScriptTagText(s32 tag, s32 entry) {
             } else {
                 isAlternate = 0;
             }
-            return func_020cac38(((struct NpcDogEntry *) gNpcDogs)[func_020d5df4(entry, isAlternate)->mUnk_02].mBreed);
+            return func_020cac38(
+                ((struct NpcDogEntry *) gNpcDogs)[FindCompeEntrant(entry, isAlternate)->mUnk_02].mBreed);
         case 0x30005:
             return func_020cabcc(func_020f9b58(data_02159e7c->mUnk_0e), entry);
         case 0x30008:
@@ -356,7 +357,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
                 } else {
                     isAlternate = 0;
                 }
-                FormatDecimalWithPoint((s16) func_020d5df4(entry, isAlternate)->mUnk_06 * (s16) 0x64 / 0x3c,
+                FormatDecimalWithPoint((s16) FindCompeEntrant(entry, isAlternate)->mUnk_06 * (s16) 0x64 / 0x3c,
                                        gScriptTimeText, 2);
             }
             return gScriptTimeText;

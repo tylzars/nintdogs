@@ -302,7 +302,7 @@ void UpdateFriendInfoSceneMain(struct FriendInfoScene *scene) {
             break;
         case FRIEND_INFO_STATE_PRESS:
             if (UpdateButton(&scene->mButton) != NULL) {
-                func_020d2c64(0xb, 0x2fa9, NULL, NULL, NULL);
+                OpenMessageWindow(0xb, 0x2fa9, NULL, NULL, NULL);
                 scene->mNextState = FRIEND_INFO_STATE_CONFIRM_ERASE;
             }
             break;

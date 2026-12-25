@@ -97,7 +97,7 @@ s32 LoadSaveBlock(void *heap, s32 kind, s32 index) {
 
     result = 0;
     cardOffset = 0;
-    block = func_020d28d8(kind, index);
+    block = GetSaveBlock(kind, index);
     switch (kind) {
         case 0:
             cardOffset = AddSaveOffset(0x13e00, 0);
@@ -122,8 +122,8 @@ s32 LoadSaveBlock(void *heap, s32 kind, s32 index) {
             break;
     }
     if (!block->mBuffers[0]) {
-        result = func_020d17a8(block, heap, kind, cardOffset);
-        checkResult = func_020d154c(block);
+        result = ReadSaveBlock(block, heap, kind, cardOffset);
+        checkResult = RepairSaveBlock(block);
         if (result == 0) {
             result = checkResult;
         }
@@ -221,9 +221,9 @@ s32 QueueSaveEntry(s32 kind, s32 index, s32 entry, s32 always) {
     struct SaveArea *block;
 
     queued = 0;
-    block = func_020d28d8(kind, index);
+    block = GetSaveBlock(kind, index);
     if (block->mBuffers[0] && (always != 0 || block->mUnk_0c != gSaveHeap)) {
-        queued = func_020d18ac(block, entry, 0);
+        queued = QueueSaveEntryWrite(block, entry, 0);
     }
     return queued;
 }
@@ -258,51 +258,51 @@ s32 QueueAllSaveData(s32 always) {
     save->mUnk_08 = registryInvalid;
     CARD_LockBackup(gSaveLockId);
     queued = 0;
-    registry = func_020d28d8(queued, queued);
+    registry = GetSaveBlock(queued, queued);
     if (registry->mBuffers[0] != NULL && (always != 0 || registry->mUnk_0c != gSaveHeap)) {
-        queued = func_020d18ac(registry, 0, 0);
+        queued = QueueSaveEntryWrite(registry, 0, 0);
     }
     if (queued != 0) {
-        again = func_020d28d8(0, 0);
+        again = GetSaveBlock(0, 0);
         footer = again->mBuffers[0] + again->mEntrySize - 8;
         if (footer->mMagic == 0x544f5458) {
             registryInvalid = 1;
         }
     }
     for (dogSlot = 0; dogSlot < 3; dogSlot++) {
-        dogBlock = func_020d28d8(1, dogSlot);
+        dogBlock = GetSaveBlock(1, dogSlot);
         if (dogBlock->mBuffers[0] != NULL && (always != 0 || dogBlock->mUnk_0c != gSaveHeap)) {
-            func_020d18ac(dogBlock, 0, 0);
+            QueueSaveEntryWrite(dogBlock, 0, 0);
         }
     }
     for (soundSlot = 0; soundSlot < 3; soundSlot++) {
         for (soundEntry = 0; soundEntry < 0x14; soundEntry++) {
-            soundBlock = func_020d28d8(2, soundSlot);
+            soundBlock = GetSaveBlock(2, soundSlot);
             if (soundBlock->mBuffers[0] != NULL && (always != 0 || soundBlock->mUnk_0c != gSaveHeap)) {
-                func_020d18ac(soundBlock, soundEntry, 0);
+                QueueSaveEntryWrite(soundBlock, soundEntry, 0);
             }
         }
     }
-    friends = func_020d28d8(6, 0);
+    friends = GetSaveBlock(6, 0);
     if (friends->mBuffers[0] != NULL && (always != 0 || friends->mUnk_0c != gSaveHeap)) {
-        func_020d18ac(friends, 0, 0);
+        QueueSaveEntryWrite(friends, 0, 0);
     }
-    voice = func_020d28d8(3, 0);
+    voice = GetSaveBlock(3, 0);
     if (voice->mBuffers[0] != NULL && (always != 0 || voice->mUnk_0c != gSaveHeap)) {
-        func_020d18ac(voice, 0, 0);
+        QueueSaveEntryWrite(voice, 0, 0);
     }
     for (hotelSlot = 0; hotelSlot < 5; hotelSlot++) {
-        hotelBlock = func_020d28d8(4, hotelSlot);
+        hotelBlock = GetSaveBlock(4, hotelSlot);
         if (hotelBlock->mBuffers[0] != NULL && (always != 0 || hotelBlock->mUnk_0c != gSaveHeap)) {
-            func_020d18ac(hotelBlock, 0, 0);
+            QueueSaveEntryWrite(hotelBlock, 0, 0);
         }
     }
     hotelSoundSlot = 0;
     do {
         for (hotelSoundEntry = 0; hotelSoundEntry < 0x14; hotelSoundEntry++) {
-            hotelSoundBlock = func_020d28d8(5, hotelSoundSlot);
+            hotelSoundBlock = GetSaveBlock(5, hotelSoundSlot);
             if (hotelSoundBlock->mBuffers[0] != NULL && (always != 0 || hotelSoundBlock->mUnk_0c != gSaveHeap)) {
-                func_020d18ac(hotelSoundBlock, hotelSoundEntry, 0);
+                QueueSaveEntryWrite(hotelSoundBlock, hotelSoundEntry, 0);
             }
         }
         nextSlot = hotelSoundSlot + 1 << 0x10;
@@ -311,9 +311,9 @@ s32 QueueAllSaveData(s32 always) {
     if (registryInvalid == 0) {
         return nextSlot;
     }
-    last = func_020d28d8(0, 0);
+    last = GetSaveBlock(0, 0);
     if (last->mBuffers[0] == NULL) {
         return (s32) last;
     }
-    return func_020d18ac(last, 0, 1);
+    return QueueSaveEntryWrite(last, 0, 1);
 }

@@ -175,7 +175,7 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
                     case 0:
                         if (func_020cdf80() == 0) {
                             scene->mIsRefused = TRUE;
-                            func_020d2c64(8, 0x2520, 0, 0, 0);
+                            OpenMessageWindow(8, 0x2520, 0, 0, 0);
                         }
                         SetCellVisible(2, 4, 1);
                         *choice = HOTEL_ACTION_SWAP;
@@ -183,10 +183,10 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
                     case 1:
                         if (CountDogs() <= 1) {
                             scene->mIsRefused = TRUE;
-                            func_020d2c64(8, 0x251e, 0, 0, 0);
+                            OpenMessageWindow(8, 0x251e, 0, 0, 0);
                         } else if (func_020cdf80() >= 5) {
                             scene->mIsRefused = TRUE;
-                            func_020d2c64(8, 0x251f, 0, 0, 0);
+                            OpenMessageWindow(8, 0x251f, 0, 0, 0);
                         }
                         SetCellVisible(2, 5, 1);
                         *choice = HOTEL_ACTION_BOARD;
@@ -194,10 +194,10 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
                     case 2:
                         if (func_020cdf80() == 0) {
                             scene->mIsRefused = TRUE;
-                            func_020d2c64(8, 0x2520, 0, 0, 0);
+                            OpenMessageWindow(8, 0x2520, 0, 0, 0);
                         } else if (CountDogs() >= 3) {
                             scene->mIsRefused = TRUE;
-                            func_020d2c64(8, 0x2521, 0, 0, 0);
+                            OpenMessageWindow(8, 0x2521, 0, 0, 0);
                         }
                         SetCellVisible(2, 6, 1);
                         *choice = HOTEL_ACTION_PICK_UP;
@@ -205,7 +205,7 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
                     case 3:
                         if (CountDogs() <= 1 && func_020cdf80() == 0) {
                             scene->mIsRefused = TRUE;
-                            func_020d2c64(8, 0x2522, 0, 0, 0);
+                            OpenMessageWindow(8, 0x2522, 0, 0, 0);
                         }
                         SetCellVisible(2, 7, 1);
                         *choice = HOTEL_ACTION_ERASE;
@@ -246,7 +246,7 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
                 return;
             }
             RequestDogHotelSelectScene();
-            func_020d2c38();
+            CloseMessageWindow();
             return;
         case 6:
             if (gConsole->mKeepPressDone == 1) {
@@ -289,14 +289,14 @@ void SetupDogHotelTopSceneEnter(struct DogHotelTopScene *scene) {
         RequestCircleShrinkWipe(0x14, scene->mTouchX, scene->mTouchY);
     }
     if (IsSaveCardOk() == 0) {
-        func_020d2c64(1, 0x838, 0, 0, 0);
+        OpenMessageWindow(1, 0x838, 0, 0, 0);
         gConsole->mFadeLevel = 0x10;
         return;
     }
     if (menu->mGreetingShown != 0) {
         return;
     }
-    func_020d2c64(8, 0x251c, 0, 0, 1);
+    OpenMessageWindow(8, 0x251c, 0, 0, 1);
     menu->mGreetingShown = TRUE;
 }
 

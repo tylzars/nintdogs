@@ -82,10 +82,10 @@ void func_020e95bc(struct Unk0203b934_108 *a0) {
             }
             a0->mUnk_102 = 1;
             if (data_02159e7c->mUnk_00 != 0xb) {
-                func_020d2c64(2, 0xce5, 0, func_020ea260, 0);
+                OpenMessageWindow(2, 0xce5, 0, func_020ea260, 0);
                 return;
             }
-            func_020d2c64(2, 0xcfa, 0, func_020ea260, 0);
+            OpenMessageWindow(2, 0xcfa, 0, func_020ea260, 0);
             return;
         case 1:
             if (gMessageWindow->mIsClosed == 0) {
@@ -112,7 +112,7 @@ void func_020e95bc(struct Unk0203b934_108 *a0) {
                     break;
             }
             a0->mUnk_102 = 2;
-            func_020d2c64(2, 0xce7, 0, func_020ea260, 0);
+            OpenMessageWindow(2, 0xce7, 0, func_020ea260, 0);
             func_020c2648(v3);
             func_020e0c84(a0);
             func_0208d438(0x1d, 0x7f);
@@ -201,7 +201,7 @@ void func_020e93dc(struct Unk0203b934_108 *a0) {
                         return;
                     }
                     a0->mUnk_2a = 1;
-                    func_020d2c64(2, 0xcfc, 0, func_020e9510, 0);
+                    OpenMessageWindow(2, 0xcfc, 0, func_020e9510, 0);
                     func_02088e24();
                     return;
                 case 1:
@@ -261,7 +261,7 @@ void func_020e9204(struct Unk020e9204 *a0) {
             }
             if (a0->mUnk_0a >= 0) {
                 a0->mUnk_04 = 0xf01;
-                func_020d2c64(0, 0x4b0, 0, 0, 0);
+                OpenMessageWindow(0, 0x4b0, 0, 0, 0);
                 return;
             }
             a0->mUnk_04 = 1;
@@ -277,16 +277,16 @@ void func_020e9204(struct Unk020e9204 *a0) {
             }
             v3 = FindFreeDogSlot();
             AddDog(data_02159e74->mUnk_24[a0->mUnk_0a], v3);
-            func_020d1bc4(0, 0, 0);
+            WriteSaveEntryFooter(0, 0, 0);
             v4 = v3;
-            func_020d1bc4(1, v4, 0);
+            WriteSaveEntryFooter(1, v4, 0);
             StartSaveQueue();
             QueueSaveEntry(0, 0, 0, 1);
             QueueSaveEntry(1, v4, 0, 1);
             WaitSaveQueue();
             a0->mUnk_04 = 1;
             a0->mUnk_0c = 1;
-            func_020d2c38();
+            CloseMessageWindow();
             return;
     }
 }
@@ -384,7 +384,7 @@ void func_020e8c40(struct Unk0203b934_108 *a0) {
             if (func_020dec84(a0) == 0) {
                 return;
             }
-            func_020d2c64(2, 0xd48, 0, func_020e90bc, 0);
+            OpenMessageWindow(2, 0xd48, 0, func_020e90bc, 0);
             return;
         case 1:
             v6 = a0->mUnk_108;
@@ -398,21 +398,21 @@ void func_020e8c40(struct Unk0203b934_108 *a0) {
                     switch (v7) {
                         default:
                             if (v7 == 2) {
-                                func_020d2c64(2, 0xd49, 0, func_020e90bc, 0);
+                                OpenMessageWindow(2, 0xd49, 0, func_020e90bc, 0);
                             }
                             break;
                         case 1:
-                            func_020d2c64(2, 0xd4a, 0, func_020e90bc, 0);
+                            OpenMessageWindow(2, 0xd4a, 0, func_020e90bc, 0);
                             break;
                         case 0:
-                            func_020d2c64(2, 0xd4b, 0, func_020e90bc, 0);
+                            OpenMessageWindow(2, 0xd4b, 0, func_020e90bc, 0);
                             break;
                     }
                     a0->mUnk_108 = 1;
                     a0->mUnk_30 = 0;
                     v8 = data_02159e80->mNpcRecordIndices[0];
                     PickNpcMessage(&b4, v8, func_01ffdb08(data_02159e7c->mUnk_0e));
-                    func_020d2c64(7, b4.mMessageId, b4.mVariant, GetNpcMessageTagText, 0);
+                    OpenMessageWindow(7, b4.mMessageId, b4.mVariant, GetNpcMessageTagText, 0);
                     return;
                 case 1:
                     if (gMessageWindow->mIsClosed == 0) {
@@ -484,13 +484,13 @@ void func_020e8c40(struct Unk0203b934_108 *a0) {
                         default:
                             return;
                         case 2:
-                            func_020d2c64(2, 0xd4c, 0, func_020e90bc, 0);
+                            OpenMessageWindow(2, 0xd4c, 0, func_020e90bc, 0);
                             return;
                         case 1:
-                            func_020d2c64(2, 0xd4d, 0, func_020e90bc, 0);
+                            OpenMessageWindow(2, 0xd4d, 0, func_020e90bc, 0);
                             return;
                         case 0:
-                            func_020d2c64(2, 0xd4e, 0, func_020e90bc, 0);
+                            OpenMessageWindow(2, 0xd4e, 0, func_020e90bc, 0);
                             return;
                     }
                     break;

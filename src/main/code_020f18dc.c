@@ -175,7 +175,7 @@ void PrintBgTextBoxChar(s32 layer, s32 boxIndex, s32 posX, s32 posY, u16 code, s
     struct Unk02085e88 *font;
 
     box = &(&gTextBoxPool->mBoxes)[boxIndex];
-    font = data_02159e5c;
+    font = gFont;
     func_02085e88(font, 0xe011);
     func_020863bc(font, (struct Unk02086528 *) &box->mData.mUnk_0c, posX, posY, code, color);
     box->mData.mBgUploadPending = 1;

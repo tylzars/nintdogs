@@ -31,223 +31,223 @@ static char data_02143c40[] = "HotelSC ";
 static char data_02143c1c[] = "Friend  ";
 static char data_02143c4c[] = "Registory";
 
-const struct BlockInfo data_02130e50[7] = {
+const struct BlockInfo gSaveBlockInfos[7] = {
     {data_02143c4c, 0x6b0, 1}, {data_02143c10, 0x900, 1},    {data_02143c28, 0x188, 0x14}, {data_02143c14, 0x4e44, 1},
     {data_02143c34, 0x900, 1}, {data_02143c40, 0x188, 0x14}, {data_02143c1c, 0x2014, 1}};
 
-static inline void func_020d1bd4_inline(struct OptionSettings *a0, s64 a1) {
-    enum { func_020d1bd4_enum = -1 } v1;
-    s32 v2;
-    s32 v3;
+static inline void SetStampClockOffset(struct OptionSettings *record, s64 clockValue) {
+    enum { func_020d1bd4_enum = -1 } mask;
+    s32 low;
+    s32 high;
 
-    v1 = func_020d1bd4_enum;
-    v2 = (s32) a1 & v1;
-    v3 = (s32) (a1 >> 32) & v1;
-    a0->mUnk_00.mUnk_00 = v2;
-    a0->mUnk_00.mUnk_04 = v3;
+    mask = func_020d1bd4_enum;
+    low = (s32) clockValue & mask;
+    high = (s32) (clockValue >> 32) & mask;
+    record->mUnk_00.mUnk_00 = low;
+    record->mUnk_00.mUnk_04 = high;
 }
 
-static inline void func_020d1db0_inline(struct OptionSettings *a0, s64 a1) {
-    s64 v1 = -1;
+static inline void InitStampClockOffset(struct OptionSettings *record, s64 clockValue) {
+    s64 mask = -1;
 
-    a0->mUnk_00.mUnk_00 = a1 & v1;
-    a0->mUnk_00.mUnk_04 = (a1 >> 32) & v1;
+    record->mUnk_00.mUnk_00 = clockValue & mask;
+    record->mUnk_00.mUnk_04 = (clockValue >> 32) & mask;
 }
 
-static inline void func_020d18ac_inline(s32 a0, void *a1, void *a2, s32 a3, s32 a4) {
-    struct Unk02159e38B *v1;
-    struct SaveEntry *v2;
+static inline void AddSaveEntry(s32 offset, void *data, void *mirrorData, s32 size, s32 hasChecksum) {
+    struct Unk02159e38B *saveData;
+    struct SaveEntry *entry;
 
-    v1 = gSaveData;
-    v2 = &v1->mUnk_0c[v1->mUnk_06];
-    v2->mOffset = a0;
-    v2->mData = a1;
-    v2->mMirrorData = a2;
-    v2->mSize = a3;
-    v2->mHasChecksum = a4;
+    saveData = gSaveData;
+    entry = &saveData->mUnk_0c[saveData->mUnk_06];
+    entry->mOffset = offset;
+    entry->mData = data;
+    entry->mMirrorData = mirrorData;
+    entry->mSize = size;
+    entry->mHasChecksum = hasChecksum;
     gSaveData->mUnk_06++;
 }
 
-static inline u16 func_020d1cdc_inline(u8 *a0, u32 a1) {
-    u32 v3;
-    u16 v1;
-    u32 v2;
-    s32 v4;
+static inline u16 ComputeSaveChecksum(u8 *data, u32 size) {
+    u32 count;
+    u16 sum;
+    u32 pos;
+    s32 value;
 
-    v1 = 0;
-    v2 = 0;
-    a1 -= 4;
-    v3 = a1;
-    if (v3 != 0) {
+    sum = 0;
+    pos = 0;
+    size -= 4;
+    count = size;
+    if (count != 0) {
         do {
-            v4 = a0[v2];
-            v2++;
-            v1 += v4;
-        } while (v2 < v3);
+            value = data[pos];
+            pos++;
+            sum += value;
+        } while (pos < count);
     }
-    return v1;
+    return sum;
 }
 
-static inline s32 func_020d154c_inline(struct BlockFooter *a0) {
-    s32 v1;
+static inline BOOL IsSaveFooter(struct BlockFooter *footer) {
+    s32 isFooter;
 
-    v1 = 0;
-    if (a0->mMagic == 0x444f473f || a0->mMagic == 0x544f5458) {
-        v1 = 1;
+    isFooter = FALSE;
+    if (footer->mMagic == 0x444f473f || footer->mMagic == 0x544f5458) {
+        isFooter = TRUE;
     }
-    return v1;
+    return isFooter;
 }
 
-static inline s32 func_020d154c_inline2(const struct BlockFooter *a0, u8 *a1, u32 a2) {
-    if (a0->mMagic == 0x544f5458) {
-        return 0;
+static inline BOOL IsSaveEntryIntact(const struct BlockFooter *footer, u8 *data, u32 size) {
+    if (footer->mMagic == 0x544f5458) {
+        return FALSE;
     }
-    if (a0->mChecksum != func_020d1cdc_inline(a1, a2)) {
-        return 0;
+    if (footer->mChecksum != ComputeSaveChecksum(data, size)) {
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-void func_020d218c(void) {
-    struct OwnerProfile *v1;
+void InitOwnerProfileIfEmpty(void) {
+    struct OwnerProfile *profileWords;
 
-    v1 = &gSaveData->mMainData->mUnk_04;
-    if (v1->mUnk_00.mUnk_00 == 0 && v1->mUnk_00.mUnk_04 == 0) {
-        func_020d21e4(v1);
+    profileWords = &gSaveData->mMainData->mUnk_04;
+    if (profileWords->mUnk_00.mUnk_00 == 0 && profileWords->mUnk_00.mUnk_04 == 0) {
+        InitOwnerProfile(profileWords);
     }
 }
 
-void func_020d1db0(struct SaveArea *a0, s32 a1) {
-    s32 v1;
-    void *v2;
-    struct BlockFooter *v30;
-    struct Unk020ce118 *v3;
-    struct Unk020d049cZ *v4;
-    struct OptionSettings *v5;
-    s64 v6;
-    s16 v7;
-    s32 v8;
-    s8 *v9;
-    struct Unk020ce154B *v10;
-    struct Unk020ce1d4 *v29;
-    s16 v13;
+void ResetSaveEntryData(struct SaveArea *block, s32 index) {
+    s32 size;
+    void *entry;
+    struct BlockFooter *footer;
+    struct Unk020ce118 *registry;
+    struct Unk020d049cZ *dogEntry;
+    struct OptionSettings *ownerStatus;
+    s64 clockValue;
+    s16 fillIndex;
+    s32 startId;
+    s8 *walkData;
+    struct Unk020ce154B *walkRecord;
+    struct Unk020ce1d4 *unlock;
+    s16 contestRow;
     s32 v14;
-    s16 v15;
+    s16 contestCol;
     s32 v16;
-    struct Unk020ceb98 *v17;
-    s16 v18;
-    s32 v19;
-    s16 v20;
-    s32 v21;
-    s32 v23;
-    s16 v24;
-    s32 v25;
-    s32 v27;
-    s16 v28;
-    s16 v12;
-    volatile u16 b0;
-    volatile u16 b2;
-    volatile u16 b4;
-    struct Unk020d6808W b6;
-    struct RTCDate b12;
-    struct RTCTime b28;
-    OwnerInfo b40;
+    struct Unk020ceb98 *itemSlot;
+    s16 slotIndex;
+    s32 zero;
+    s16 itemPos;
+    s32 itemTotal;
+    s32 itemId;
+    s16 otherPos;
+    s32 otherTotal;
+    s32 otherId;
+    s16 unlockIndex;
+    s16 walkIndex;
+    volatile u16 blockFill;
+    volatile u16 dogFill;
+    volatile u16 hotelFill;
+    struct Unk020d6808W item;
+    struct RTCDate date;
+    struct RTCTime time;
+    OwnerInfo ownerInfo;
 
-    v1 = a0->mEntrySize;
-    v2 = a0->mBuffers[0] + v1 * a1;
-    b0 = 0;
-    MIi_CpuClear16(b0, v2, v1);
-    v30 = v2 + v1 - 8;
-    v30->mFlags |= 1;
-    switch (a0->mUnk_00) {
+    size = block->mEntrySize;
+    entry = block->mBuffers[0] + size * index;
+    blockFill = 0;
+    MIi_CpuClear16(blockFill, entry, size);
+    footer = entry + size - 8;
+    footer->mFlags |= 1;
+    switch (block->mUnk_00) {
         case 1:
-            v4 = v2;
-            b2 = 0;
-            MIi_CpuClear16(b2, &v4->mUnk_04, 0x85c);
-            v4->mUnk_04.mUnk_00 = 0xffff;
+            dogEntry = entry;
+            dogFill = 0;
+            MIi_CpuClear16(dogFill, &dogEntry->mUnk_04, 0x85c);
+            dogEntry->mUnk_04.mUnk_00 = 0xffff;
             return;
         case 0:
-            v3 = v2;
-            v5 = &v3->mUnk_60;
-            func_0200718c(&b12, &b28);
-            v6 = func_02080d64();
-            OS_GetOwnerInfo(&b40);
-            func_020d1db0_inline(v5, v6);
-            OS_GetMacAddress(v5->mUnk_00.mUnk_08);
-            v5->mUnk_00.mUnk_0e = b28.mSecond;
-            v5->mUnk_00.mUnk_0f = b28.mMinute;
-            v5->mUnk_00.mUnk_10 = b28.mHour;
-            v5->mUnk_00.mUnk_11 = b12.mDay;
-            v5->mUnk_00.mUnk_12 = b12.mMonth;
-            v5->mUnk_00.mUnk_13 = b12.mYear;
-            v5->mUnk_18 = data_021314ec;
-            v8 = data_021314e0;
-            v5->mUnk_1c = v8;
-            v5->mUnk_1e = -1;
-            v5->mUnk_20 = 0xffff;
-            v5->mUnk_22 = 0;
-            v5->mUnk_24 = 3;
-            v5->mUnk_25 = 0;
-            v5->mShowClock = 1;
-            v5->mUnk_27 = 0;
-            v5->mUnk_28 = 0;
-            v5->mUnk_29 = 0;
-            v5->pad_2b[0] = 0;
-            v9 = v3->mWalkData;
-            for (v7 = 0; v7 < 4; v7++) {
-                v9[v7] = -1;
+            registry = entry;
+            ownerStatus = &registry->mUnk_60;
+            func_0200718c(&date, &time);
+            clockValue = func_02080d64();
+            OS_GetOwnerInfo(&ownerInfo);
+            InitStampClockOffset(ownerStatus, clockValue);
+            OS_GetMacAddress(ownerStatus->mUnk_00.mUnk_08);
+            ownerStatus->mUnk_00.mUnk_0e = time.mSecond;
+            ownerStatus->mUnk_00.mUnk_0f = time.mMinute;
+            ownerStatus->mUnk_00.mUnk_10 = time.mHour;
+            ownerStatus->mUnk_00.mUnk_11 = date.mDay;
+            ownerStatus->mUnk_00.mUnk_12 = date.mMonth;
+            ownerStatus->mUnk_00.mUnk_13 = date.mYear;
+            ownerStatus->mUnk_18 = data_021314ec;
+            startId = data_021314e0;
+            ownerStatus->mUnk_1c = startId;
+            ownerStatus->mUnk_1e = -1;
+            ownerStatus->mUnk_20 = 0xffff;
+            ownerStatus->mUnk_22 = 0;
+            ownerStatus->mUnk_24 = 3;
+            ownerStatus->mUnk_25 = 0;
+            ownerStatus->mShowClock = 1;
+            ownerStatus->mUnk_27 = 0;
+            ownerStatus->mUnk_28 = 0;
+            ownerStatus->mUnk_29 = 0;
+            ownerStatus->pad_2b[0] = 0;
+            walkData = registry->mWalkData;
+            for (fillIndex = 0; fillIndex < 4; fillIndex++) {
+                walkData[fillIndex] = -1;
             }
-            v10 = (struct Unk020ce154B *) (v9 + 4);
-            for (v12 = 0; v12 < 8; v12++) {
-                v10->mUnk_00 = -1;
-                v10->mUnk_02 = 0;
-                v10->mUnk_04 = 0;
-                v10++;
+            walkRecord = (struct Unk020ce154B *) (walkData + 4);
+            for (walkIndex = 0; walkIndex < 8; walkIndex++) {
+                walkRecord->mUnk_00 = -1;
+                walkRecord->mUnk_02 = 0;
+                walkRecord->mUnk_04 = 0;
+                walkRecord++;
             }
-            for (v13 = 0; v13 < 3; v13++) {
-                for (v15 = 0; v15 < 4; v15++) {
-                    v3->mContestRecords[v13][v15].mDogBreed = 0xffff;
+            for (contestRow = 0; contestRow < 3; contestRow++) {
+                for (contestCol = 0; contestCol < 4; contestCol++) {
+                    registry->mContestRecords[contestRow][contestCol].mDogBreed = 0xffff;
                 }
             }
-            v17 = v3->mUnk_248;
-            v19 = 0;
-            for (v18 = 0; v18 < 0xc8; v18++, v17++) {
-                v17->mUnk_00 = -1;
-                v17->mUnk_02 = -1;
-                v17->mUnk_03 = v19;
+            itemSlot = registry->mUnk_248;
+            zero = 0;
+            for (slotIndex = 0; slotIndex < 0xc8; slotIndex++, itemSlot++) {
+                itemSlot->mUnk_00 = -1;
+                itemSlot->mUnk_02 = -1;
+                itemSlot->mUnk_03 = zero;
             }
-            b6.mUnk_00 = 2;
-            b6.mUnk_02 = v19;
-            AddItem(&b6, 1);
-            b6.mUnk_00 = 3;
-            b6.mUnk_02 = v8;
-            AddItem(&b6, 2);
-            v21 = data_021314dc;
-            for (v20 = 0; v20 < v21; v20++) {
-                v23 = data_021314f0[v20];
-                b6.mUnk_00 = 3;
-                b6.mUnk_02 = v23;
-                AddItem(&b6, 1);
+            item.mUnk_00 = 2;
+            item.mUnk_02 = zero;
+            AddItem(&item, 1);
+            item.mUnk_00 = 3;
+            item.mUnk_02 = startId;
+            AddItem(&item, 2);
+            itemTotal = data_021314dc;
+            for (itemPos = 0; itemPos < itemTotal; itemPos++) {
+                itemId = data_021314f0[itemPos];
+                item.mUnk_00 = 3;
+                item.mUnk_02 = itemId;
+                AddItem(&item, 1);
             }
-            v25 = data_021314d4;
-            for (v24 = 0; v24 < v25; v24++) {
-                v27 = data_021314f8[v24];
-                b6.mUnk_00 = 4;
-                b6.mUnk_02 = v27;
-                AddItem(&b6, 1);
+            otherTotal = data_021314d4;
+            for (otherPos = 0; otherPos < otherTotal; otherPos++) {
+                otherId = data_021314f8[otherPos];
+                item.mUnk_00 = 4;
+                item.mUnk_02 = otherId;
+                AddItem(&item, 1);
             }
-            v29 = v3->mUnk_568;
-            v19 = 0;
-            for (v28 = 0; v28 < 0x14; v28++, v29++) {
-                v29->mUnk_0e = v19;
-                v29->mUnk_0f = -1;
+            unlock = registry->mUnk_568;
+            zero = 0;
+            for (unlockIndex = 0; unlockIndex < 0x14; unlockIndex++, unlock++) {
+                unlock->mUnk_0e = zero;
+                unlock->mUnk_0f = -1;
             }
             return;
         case 4:
-            v4 = v2;
-            b4 = 0;
-            MIi_CpuClear16(b4, &v4->mUnk_04, 0x85c);
-            v4->mUnk_04.mUnk_00 = 0xffff;
+            dogEntry = entry;
+            hotelFill = 0;
+            MIi_CpuClear16(hotelFill, &dogEntry->mUnk_04, 0x85c);
+            dogEntry->mUnk_04.mUnk_00 = 0xffff;
             return;
         case 2:
         case 3:
@@ -258,252 +258,253 @@ void func_020d1db0(struct SaveArea *a0, s32 a1) {
     }
 }
 
-void func_020d1cdc(struct SaveArea *a0, s32 a1, s32 a2) {
-    s32 v1;
-    u8 *v2;
-    struct BlockFooter *v3;
+void WriteSaveFooter(struct SaveArea *block, s32 index, s32 isValid) {
+    s32 size;
+    u8 *entry;
+    struct BlockFooter *footer;
 
-    v1 = a0->mEntrySize;
-    v2 = a0->mBuffers[0] + v1 * a1;
-    v3 = (struct BlockFooter *) (v2 + v1) - 1;
-    if ((v3->mFlags & 1) == 0) {
+    size = block->mEntrySize;
+    entry = block->mBuffers[0] + size * index;
+    footer = (struct BlockFooter *) (entry + size) - 1;
+    if ((footer->mFlags & 1) == 0) {
         return;
     }
-    v3->mFlags &= ~1;
-    *(s32 *) v2 = 0;
-    if (a2 != 0) {
-        v3->mMagic = 0x444f473f;
-        v3->mChecksum = func_020d1cdc_inline(v2, v1);
+    footer->mFlags &= ~1;
+    *(s32 *) entry = 0;
+    if (isValid != 0) {
+        footer->mMagic = 0x444f473f;
+        footer->mChecksum = ComputeSaveChecksum(entry, size);
     } else {
-        v3->mMagic = 0x544f5458;
-        v3->mChecksum = func_020d1cdc_inline(v2, v1) ^ 0xffff;
+        footer->mMagic = 0x544f5458;
+        footer->mChecksum = ComputeSaveChecksum(entry, size) ^ 0xffff;
     }
-    v3->mFlags |= 2;
+    footer->mFlags |= 2;
 }
 
-void func_020d1bd4(s32 a0, s32 a1, s32 a2, s32 a3) {
-    struct Unk0214d750B *v4;
-    struct Unk020ce118 *v5;
-    struct OptionSettings *v6;
-    struct RTCTime *v7;
-    struct RTCDate *v8;
-    s64 v9;
-    struct SaveArea *v10;
-    OwnerInfo b12;
+void WriteSaveEntryFooterEx(s32 kind, s32 blockIndex, s32 entryIndex, s32 isValid) {
+    struct Unk0214d750B *system;
+    struct Unk020ce118 *registry;
+    struct OptionSettings *ownerStatus;
+    struct RTCTime *time;
+    struct RTCDate *date;
+    s64 clockValue;
+    struct SaveArea *block;
+    OwnerInfo ownerInfo;
 
-    if (a0 == 0) {
-        v4 = data_0214d750;
-        v5 = gSaveData->mMainData;
-        v7 = &v4->mUnk_2c;
-        v8 = &v4->mUnk_1c;
-        v6 = &v5->mUnk_60;
-        v9 = func_02080d64();
-        OS_GetOwnerInfo(&b12);
-        func_020d1bd4_inline(v6, v9);
-        OS_GetMacAddress(v6->mUnk_00.mUnk_08);
-        v6->mUnk_00.mUnk_0e = v7->mSecond;
-        v6->mUnk_00.mUnk_0f = v7->mMinute;
-        v6->mUnk_00.mUnk_10 = v4->mUnk_2c.mHour;
-        v6->mUnk_00.mUnk_11 = v8->mDay;
-        v6->mUnk_00.mUnk_12 = v8->mMonth;
-        v6->mUnk_00.mUnk_13 = v4->mUnk_1c.mYear;
-        v5->mDirtyFlags |= 1;
+    if (kind == 0) {
+        system = data_0214d750;
+        registry = gSaveData->mMainData;
+        time = &system->mUnk_2c;
+        date = &system->mUnk_1c;
+        ownerStatus = &registry->mUnk_60;
+        clockValue = func_02080d64();
+        OS_GetOwnerInfo(&ownerInfo);
+        SetStampClockOffset(ownerStatus, clockValue);
+        OS_GetMacAddress(ownerStatus->mUnk_00.mUnk_08);
+        ownerStatus->mUnk_00.mUnk_0e = time->mSecond;
+        ownerStatus->mUnk_00.mUnk_0f = time->mMinute;
+        ownerStatus->mUnk_00.mUnk_10 = system->mUnk_2c.mHour;
+        ownerStatus->mUnk_00.mUnk_11 = date->mDay;
+        ownerStatus->mUnk_00.mUnk_12 = date->mMonth;
+        ownerStatus->mUnk_00.mUnk_13 = system->mUnk_1c.mYear;
+        registry->mDirtyFlags |= 1;
     }
-    v10 = func_020d28d8(a0, a1);
-    if (!v10->mBuffers[0]) {
+    block = GetSaveBlock(kind, blockIndex);
+    if (!block->mBuffers[0]) {
         return;
     }
-    func_020d1cdc(v10, a2, a3);
+    WriteSaveFooter(block, entryIndex, isValid);
 }
 
-void func_020d1bc4(s32 a0, s32 a1, s32 a2) {
-    func_020d1bd4(a0, a1, a2, 1);
+void WriteSaveEntryFooter(s32 kind, s32 blockIndex, s32 entryIndex) {
+    WriteSaveEntryFooterEx(kind, blockIndex, entryIndex, TRUE);
 }
 
-void func_020d1b74(s32 a0) {
-    u16 v1;
-    u16 v2;
+void WriteDogSaveFooters(s32 dogIndex) {
+    u16 blockIndex;
+    u16 entryIndex;
 
-    v1 = a0;
-    func_020d1bc4(1, v1, 0);
-    for (v2 = 0; v2 < 0x14; v2++) {
-        func_020d1bc4(2, v1, v2);
+    blockIndex = dogIndex;
+    WriteSaveEntryFooter(1, blockIndex, 0);
+    for (entryIndex = 0; entryIndex < 0x14; entryIndex++) {
+        WriteSaveEntryFooter(2, blockIndex, entryIndex);
     }
 }
 
-void func_020d1b24(s32 a0) {
-    u16 v1;
-    u16 v2;
+void WriteHotelSaveFooters(s32 dogIndex) {
+    u16 blockIndex;
+    u16 entryIndex;
 
-    v1 = a0;
-    func_020d1bc4(4, v1, 0);
-    for (v2 = 0; v2 < 0x14; v2++) {
-        func_020d1bc4(5, v1, v2);
+    blockIndex = dogIndex;
+    WriteSaveEntryFooter(4, blockIndex, 0);
+    for (entryIndex = 0; entryIndex < 0x14; entryIndex++) {
+        WriteSaveEntryFooter(5, blockIndex, entryIndex);
     }
 }
 
-void func_020d19f0(s32 a0) {
-    u16 v4;
-    u16 v7;
-    u16 v8;
-    u16 v1;
-    u16 v5;
-    u16 v3;
+void WriteAllSaveFooters(s32 isRegistryValid) {
+    u16 soundIndex;
+    u16 hotelSoundDog;
+    u16 hotelSoundIndex;
+    u16 dogIndex;
+    u16 hotelIndex;
+    u16 soundDog;
 
-    for (v1 = 0; v1 < 3; v1++) {
-        func_020d1bc4(1, v1, 0);
+    for (dogIndex = 0; dogIndex < 3; dogIndex++) {
+        WriteSaveEntryFooter(1, dogIndex, 0);
     }
-    for (v3 = 0; v3 < 3; v3++) {
-        for (v4 = 0; v4 < 0x14; v4++) {
-            func_020d1bc4(2, v3, v4);
+    for (soundDog = 0; soundDog < 3; soundDog++) {
+        for (soundIndex = 0; soundIndex < 0x14; soundIndex++) {
+            WriteSaveEntryFooter(2, soundDog, soundIndex);
         }
     }
-    func_020d1bd4(0, 0, 0, a0);
-    func_020d1bc4(6, 0, 0);
-    func_020d1bc4(3, 0, 0);
-    for (v5 = 0; v5 < 5; v5++) {
-        func_020d1bc4(4, v5, 0);
+    WriteSaveEntryFooterEx(0, 0, 0, isRegistryValid);
+    WriteSaveEntryFooter(6, 0, 0);
+    WriteSaveEntryFooter(3, 0, 0);
+    for (hotelIndex = 0; hotelIndex < 5; hotelIndex++) {
+        WriteSaveEntryFooter(4, hotelIndex, 0);
     }
-    for (v7 = 0; v7 < 5; v7++) {
-        for (v8 = 0; v8 < 0x14; v8++) {
-            func_020d1bc4(5, v7, v8);
+    for (hotelSoundDog = 0; hotelSoundDog < 5; hotelSoundDog++) {
+        for (hotelSoundIndex = 0; hotelSoundIndex < 0x14; hotelSoundIndex++) {
+            WriteSaveEntryFooter(5, hotelSoundDog, hotelSoundIndex);
         }
     }
 }
 
-void func_020d19c4(struct SaveArea *a0, s32 a1, s32 a2) {
-    func_020d1db0(a0, a1);
-    func_020d1cdc(a0, a1, a2);
+void ResetSaveEntryWithFooter(struct SaveArea *block, s32 index, s32 isValid) {
+    ResetSaveEntryData(block, index);
+    WriteSaveFooter(block, index, isValid);
 }
 
-s32 func_020d18ac(struct SaveArea *a0, s32 a1, s32 a2) {
-    void *v3;
-    void *v5;
-    s32 v1;
-    struct BlockFooter *v4;
-    s32 v2;
-    enum { func_020d18ac_enum } v6;
+s32 QueueSaveEntryWrite(struct SaveArea *block, s32 index, s32 hasChecksum) {
+    void *data;
+    void *mirrorData;
+    s32 size;
+    struct BlockFooter *footer;
+    s32 offset;
+    enum { func_020d18ac_enum } result;
 
-    v1 = a0->mEntrySize;
-    v2 = v1 * a1;
-    v3 = a0->mBuffers[0] + v2;
-    v5 = a0->mBuffers[1] + v2;
-    v4 = v3 + v1 - 8;
-    v6 = func_020d18ac_enum;
-    if (a2 != 0) {
-        func_020d18ac_inline(a0->mCardOffset + v2, v3, v5, v1, a2);
-        return v6;
+    size = block->mEntrySize;
+    offset = size * index;
+    data = block->mBuffers[0] + offset;
+    mirrorData = block->mBuffers[1] + offset;
+    footer = data + size - 8;
+    result = func_020d18ac_enum;
+    if (hasChecksum != 0) {
+        AddSaveEntry(block->mCardOffset + offset, data, mirrorData, size, hasChecksum);
+        return result;
     }
-    if ((v4->mFlags & 2) == 0) {
-        return v6;
+    if ((footer->mFlags & 2) == 0) {
+        return result;
     }
-    v4->mFlags &= ~2;
-    v4->mFlags = 0;
-    MIi_CpuCopy16(v3, v5, v1);
-    func_020d18ac_inline(a0->mCardOffset + v2, v3, v5, v1, a2);
+    footer->mFlags &= ~2;
+    footer->mFlags = 0;
+    MIi_CpuCopy16(data, mirrorData, size);
+    AddSaveEntry(block->mCardOffset + offset, data, mirrorData, size, hasChecksum);
     return 1;
 }
 
-s32 func_020d17a8(struct SaveArea *a0, s32 *a1, s32 a2, s32 a3) {
-    const struct BlockInfo *v1;
-    s32 v2;
-    s32 v3;
-    void *v4;
-    s32 v7;
-    s32 v8;
+s32 ReadSaveBlock(struct SaveArea *block, s32 *heap, s32 kind, s32 cardOffset) {
+    const struct BlockInfo *info;
+    s32 size;
+    s32 result;
+    void *buffer;
+    s32 readError;
+    s32 mirrorError;
 
-    v1 = &data_02130e50[a2];
-    v2 = v1->mSize * v1->mCount;
-    v3 = 0;
-    v4 = func_020038a8(a1, (v2 << 1));
+    info = &gSaveBlockInfos[kind];
+    size = info->mSize * info->mCount;
+    result = 0;
+    buffer = func_020038a8(heap, (size << 1));
     CARD_LockBackup(gSaveLockId);
-    a0->mUnk_00 = a2;
-    a0->mUnk_02 = v1->mCount;
-    a0->mEntrySize = v1->mSize;
-    a0->mCardOffset = a3;
-    a0->mUnk_0c = a1;
-    a0->mBuffers[0] = v4;
-    a0->mBuffers[1] = v4 + v2;
-    func_020659e4(a3, a0->mBuffers[0], v2, 0, 0, 1);
+    block->mUnk_00 = kind;
+    block->mUnk_02 = info->mCount;
+    block->mEntrySize = info->mSize;
+    block->mCardOffset = cardOffset;
+    block->mUnk_0c = heap;
+    block->mBuffers[0] = buffer;
+    block->mBuffers[1] = buffer + size;
+    func_020659e4(cardOffset, block->mBuffers[0], size, 0, 0, 1);
     CARD_WaitBackupAsync();
-    v7 = CARD_GetResultCode();
-    func_020659e4(a3 + 0x20000, a0->mBuffers[1], v2, 0, 0, 1);
+    readError = CARD_GetResultCode();
+    func_020659e4(cardOffset + 0x20000, block->mBuffers[1], size, 0, 0, 1);
     CARD_WaitBackupAsync();
-    v8 = CARD_GetResultCode();
-    if (v7 != 0 || v8 != 0) {
-        v3 = 3;
+    mirrorError = CARD_GetResultCode();
+    if (readError != 0 || mirrorError != 0) {
+        result = 3;
     }
     CARD_UnlockBackup(gSaveLockId);
-    return v3;
+    return result;
 }
 
-s32 func_020d154c(struct SaveArea *a0) {
-    s32 v3;
-    struct BlockFooter *v21;
-    struct BlockFooter *v30;
-    s32 v4;
-    u16 v1;
-    s32 v14;
-    s32 v15;
-    u8 *v17;
-    u8 *v19;
-    s32 v16;
-    s32 v23;
-    s32 v22;
-    struct BlockFooter *v20;
+// Copies the good card copy of each record over a bad one; a record with no good copy is reset.
+s32 RepairSaveBlock(struct SaveArea *block) {
+    s32 result;
+    struct BlockFooter *footer;
+    struct BlockFooter *mirrorFooter;
+    s32 size;
+    u16 index;
+    s32 intactMask;
+    s32 offset;
+    u8 *data;
+    u8 *mirrorData;
+    s32 hasBadCopy;
+    s32 hasNoFooter;
+    s32 hasFooter;
+    struct BlockFooter *entryEnd;
 
-    v3 = 0;
-    v4 = a0->mEntrySize;
-    for (v1 = 0; v1 < (u32) a0->mUnk_02; v1++) {
-        v14 = 0;
-        v16 = 0;
-        v15 = a0->mEntrySize * v1;
-        v17 = a0->mBuffers[0] + v15;
-        v19 = a0->mBuffers[1] + v15;
-        v20 = (struct BlockFooter *) (v17 + v4);
-        v23 = 0;
-        v22 = 0;
-        v21 = v20 - 1;
-        if (v20[-1].mMagic == 0x444f473f || v20[-1].mMagic == 0x544f5458) {
-            v22 = 1;
+    result = 0;
+    size = block->mEntrySize;
+    for (index = 0; index < (u32) block->mUnk_02; index++) {
+        intactMask = 0;
+        hasBadCopy = 0;
+        offset = block->mEntrySize * index;
+        data = block->mBuffers[0] + offset;
+        mirrorData = block->mBuffers[1] + offset;
+        entryEnd = (struct BlockFooter *) (data + size);
+        hasNoFooter = 0;
+        hasFooter = 0;
+        footer = entryEnd - 1;
+        if (entryEnd[-1].mMagic == 0x444f473f || entryEnd[-1].mMagic == 0x544f5458) {
+            hasFooter = 1;
         }
-        if (v22) {
-            if (func_020d154c_inline2(v21, v17, v4)) {
-                v14 |= 1;
+        if (hasFooter) {
+            if (IsSaveEntryIntact(footer, data, size)) {
+                intactMask |= 1;
             } else {
-                v16 = 1;
+                hasBadCopy = 1;
             }
         } else {
-            v23 = 1;
+            hasNoFooter = 1;
         }
-        v30 = (struct BlockFooter *) (v19 + v4) - 1;
-        if (func_020d154c_inline(v30)) {
-            if (func_020d154c_inline2(v30, v19, v4)) {
-                v14 |= 2;
+        mirrorFooter = (struct BlockFooter *) (mirrorData + size) - 1;
+        if (IsSaveFooter(mirrorFooter)) {
+            if (IsSaveEntryIntact(mirrorFooter, mirrorData, size)) {
+                intactMask |= 2;
             } else {
-                v16 = 1;
+                hasBadCopy = 1;
             }
         } else {
-            v23 = 1;
+            hasNoFooter = 1;
         }
-        switch (v14) {
+        switch (intactMask) {
             case 0:
-                func_020d19c4(a0, v1, 1);
-                if (v16 != 0) {
-                    v3 = 1;
-                } else if (v23 != 0) {
-                    v3 = 2;
+                ResetSaveEntryWithFooter(block, index, TRUE);
+                if (hasBadCopy != 0) {
+                    result = 1;
+                } else if (hasNoFooter != 0) {
+                    result = 2;
                 }
                 break;
             case 1:
-                v30->mFlags |= 1;
-                MIi_CpuCopy16(v17, v19, v4);
+                mirrorFooter->mFlags |= 1;
+                MIi_CpuCopy16(data, mirrorData, size);
                 break;
             case 2:
-                v21->mFlags |= 1;
-                MIi_CpuCopy16(v19, v17, v4);
+                footer->mFlags |= 1;
+                MIi_CpuCopy16(mirrorData, data, size);
                 break;
         }
     }
-    return v3;
+    return result;
 }

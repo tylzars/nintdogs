@@ -44,28 +44,28 @@
 #include "main/code_020ca3a8.h"
 #include "registers.h"
 
-static inline void func_020d6654_inline(void *a0, u32 a1) {
-    vu32 b0;
+static inline void HideOamEntries(void *entries, u32 size) {
+    vu32 fill;
 
-    b0 = 0xc0;
-    MIi_CpuClear32(b0, a0, a1);
+    fill = 0xc0;
+    MIi_CpuClear32(fill, entries, size);
 }
 
-static inline void func_020d6654_inline2(struct Unk02006cb4 *a0) {
-    a0->mUnk_02 = 0;
-    func_020d6654_inline(a0->mUnk_04, a0->mUnk_00 << 3);
+static inline void ResetOamBuffer(struct Unk02006cb4 *oamBuffer) {
+    oamBuffer->mUnk_02 = 0;
+    HideOamEntries(oamBuffer->mUnk_04, oamBuffer->mUnk_00 << 3);
 }
 
-s32 func_020d6654(void) {
-    s32 v5;
-    struct Camera *v6;
-    u16 v7;
-    MtxFx43 b12;
+s32 UpdateField(void) {
+    s32 isRoadLoaded;
+    struct Camera *camera;
+    u16 keyBits;
+    MtxFx43 viewMatrix;
 
     func_020e3c30();
     data_02159e74->mUnk_04->mUnk_10(data_02159e74->mUnk_04);
-    func_020d6654_inline2(data_02159e74->mUnk_0c);
-    func_020d6654_inline2(data_02159e74->mUnk_10);
+    ResetOamBuffer(data_02159e74->mUnk_0c);
+    ResetOamBuffer(data_02159e74->mUnk_10);
     if (gConsole) {
         UpdateConsole();
     }
@@ -74,8 +74,8 @@ s32 func_020d6654(void) {
         func_ov004_0215b964();
         func_ov004_0215ad34();
     }
-    v5 = IsRoadLoaded();
-    if (v5 != 0) {
+    isRoadLoaded = IsRoadLoaded();
+    if (isRoadLoaded != 0) {
         UpdateRoad();
     }
     func_02042324();
@@ -85,20 +85,20 @@ s32 func_020d6654(void) {
         func_ov006_021627e4();
     }
     func_020ca618(data_02159e74->mUnk_08);
-    v6 = func_020ca604(data_02159e74->mUnk_08);
+    camera = func_020ca604(data_02159e74->mUnk_08);
     func_02111f58();
     if ((NNS_G3dGlb.mFlag & 1) == 0) {
         reg_G3_MTX_MODE = 0;
         G3_LoadMtx44(&NNS_G3dGlb.mProjMtx);
     }
-    G3i_LookAt_(&v6->mPos, &v6->mUp, &v6->mTarget, 1, &b12);
-    func_02111f1c(&b12);
+    G3i_LookAt_(&camera->mPos, &camera->mUp, &camera->mTarget, 1, &viewMatrix);
+    func_02111f1c(&viewMatrix);
     if ((data_02159e88->mUnk_04 & 1) != 0) {
         func_020db9a8();
     }
-    v7 = gKeyState.mPressed & 4;
-    if (v7 == 0) {
-        return v7;
+    keyBits = gKeyState.mPressed & 4;
+    if (keyBits == 0) {
+        return keyBits;
     }
     return func_02089240();
 }

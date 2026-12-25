@@ -135,7 +135,7 @@ void func_020e004c(struct Unk0203b934_108 *a0, s32 a1) {
                 return;
             }
             a0->mUnk_2a = 1;
-            func_020d2c64(0, 0x44e, 0, 0, 0);
+            OpenMessageWindow(0, 0x44e, 0, 0, 0);
             return;
         case -1:
             return;
@@ -149,7 +149,7 @@ void func_020e004c(struct Unk0203b934_108 *a0, s32 a1) {
                 return;
             }
             a0->mUnk_2a = 1;
-            func_020d2c64(0, 0x44e, 0, 0, 0);
+            OpenMessageWindow(0, 0x44e, 0, 0, 0);
             return;
         case 0x65:
         case 0x66:
@@ -368,7 +368,7 @@ void func_020dfbf0(struct Unk0203b934_108 *a0) {
                 return;
             }
             a0->mUnk_2a = 1;
-            func_020d2c64(0, 0x44e, 0, 0, 0);
+            OpenMessageWindow(0, 0x44e, 0, 0, 0);
             return;
         case 2:
             func_020decd0(a0, 0xc);
@@ -381,12 +381,12 @@ void func_020dfbf0(struct Unk0203b934_108 *a0) {
         case 4:
             if (IsMacAddressSet() == 0) {
                 a0->mUnk_2a = 1;
-                func_020d2c64(2, 0xc81, 0, 0, 0);
+                OpenMessageWindow(2, 0xc81, 0, 0, 0);
                 return;
             }
             if (func_020dcaec() == 0) {
                 a0->mUnk_2a = 1;
-                func_020d2c64(0, 0x44e, 0, 0, 0);
+                OpenMessageWindow(0, 0x44e, 0, 0, 0);
                 return;
             }
             a0->mUnk_2e = 2;
@@ -401,7 +401,7 @@ void func_020dfbf0(struct Unk0203b934_108 *a0) {
                 return;
             }
             a0->mUnk_2a = 1;
-            func_020d2c64(0, 0x44e, 0, 0, 0);
+            OpenMessageWindow(0, 0x44e, 0, 0, 0);
             break;
     }
 }

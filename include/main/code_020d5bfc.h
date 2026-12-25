@@ -2,20 +2,20 @@
 
 #include "types.h"
 
-void func_020d65a0(void);
-s32 func_020d63d4(void *a0);
-s32 func_020d6384(void);
-void func_020d62d8(s32 a0);
-s32 func_020d626c(void);
-void func_020d61fc(void);
-void func_020d60c8(s32 a0);
-void func_020d5f94(s32 a0);
-void func_020d5e78(s32 a0, s32 a1);
-struct Unk020e3708B *func_020d5df4(s32 a0, s32 a1);
-void func_020d5d94(s32 a0);
-void func_020d5d28(s32 a0);
-void func_020d5cb8(void);
-s32 func_020d5cb0(void);
-void func_020d5c40(void);
-void func_020d5c08(void);
-void func_020d5bfc(void);
+void UploadFieldFrame(void);
+s32 RunField(void *args);
+s32 GetAgLevelSoundId(void);
+void CreateColorSelectDogs(s32 breed);
+BOOL IsColorSelectDogsReady(void);
+void ReleaseColorSelectDogs(void);
+void MoveDogToHotel(s32 dogIndex);
+void MoveDogHome(s32 hotelSlot);
+void SwapHotelDog(s32 dogIndex, s32 hotelSlot);
+struct Unk020e3708B *FindCompeEntrant(s32 key, s32 sameIndex);
+void LoadHomeDogIntoField(s32 dogIndex);
+void LoadHotelDogIntoField(s32 hotelSlot);
+void ReleaseHotelSelectDogs(void);
+s32 NopCardRemoval(void);
+void UpdateFrameStart(void);
+void UpdateBeforeVBlank(void);
+void UpdateAfterVBlank(void);

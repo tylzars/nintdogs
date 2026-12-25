@@ -6,20 +6,23 @@ struct Unk0200562c;
 struct Unk02005e08;
 struct MessageWindow;
 
-extern void *data_02143cd4;
-extern char *data_02143cd8;
-extern char *data_02143cf0[5];
-extern char data_02143d04[];
-extern char data_02143d1c[];
-extern char data_02143d34[];
-extern char data_02143d4c[];
-extern char data_02143d68[];
+// screens a message window is shown on
+#define MESSAGE_WINDOW_SCREEN_MAIN 1
+#define MESSAGE_WINDOW_SCREEN_SUB 2
+extern void *gMsgWinArchiveName;
+extern char *gMsgWinNarcPath;
+extern char *gMsgWinScreenNames[5];
+extern char gSystem00NscrName[];
+extern char gSystem03NscrName[];
+extern char gSystem04NscrName[];
+extern char gSystem0102NscrName[];
+extern char gSystem0507NscrName[];
 
-void func_020d44f4(void);
-void func_020d45fc(struct Unk0200562c *a0);
-void func_020d4660(struct Unk02005e08 *a0);
-void func_020d467c(void *a0);
-void func_020d49c8(struct MessageWindow *a0);
-void func_020d4a88(struct MessageWindow *a0);
-void func_020d4b70(struct MessageWindow *a0);
-void func_020d4cd8(struct MessageWindow *a0);
+void UploadMessageWindow(void);
+void SetMessageWindowBgs(struct Unk0200562c *display);
+void EnableMessageWindowPlanes(struct Unk02005e08 *displayParams);
+void InitMessageWindow(void *heap);
+void FinishMessageWindowSlideOut(struct MessageWindow *window);
+void UpdateMessageWindowSlideOut(struct MessageWindow *window);
+void SetupMessageWindowSlideOut(struct MessageWindow *window);
+void FinishMessageWindowSlideIn(struct MessageWindow *window);

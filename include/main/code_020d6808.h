@@ -40,9 +40,9 @@ struct Unkov005_02165fa4 {
     /* 8c */ s16 mUnk_8c;
 };
 
-extern char *data_02144344[];
+extern char *gFieldTagNames[];
 
-s32 func_020d6808(void *a0);
+s32 LoadField(void *args);
 
 #include "main/code_020208f4.h"
 #include "code_0206b374.h"
@@ -164,7 +164,7 @@ struct Unkov006_02164264 {
     /* 184 */ s32 mUnk_184;
 };
 
-void func_020d73dc(void);
+void ReleaseField(void);
 
 struct Unk02159e80B;
 
@@ -178,7 +178,7 @@ struct Unk02159e80B {
 extern struct Unk02159e80B *data_02159e80;
 extern struct Unk02159ea0B *data_02159ea0;
 
-void *func_020d7678(void *a0);
+void *CreateFieldView3d(void *heap);
 
 #include "main/code_020cd9f0.h"
 #include "main/code_020ce1d4.h"
@@ -212,11 +212,11 @@ struct Unk020e565c {
     /* 74f2 */ u8 mUnk_74f2[0x4];
 };
 
-extern s16 data_021442f0;
-extern s16 data_02159e70;
+extern s16 gForcedAgLevel;
+extern s16 gForcedColNumber;
 
-void func_020d7d24(struct Unk0207d42cB **a0, s32 a1, s32 a2);
-void *func_020d7ef0(s32 a0);
-struct Unk02159e74B *func_020d7f64(void *a0, void *a1);
-void func_020d8514(void);
-void func_020d8568(void);
+void LoadFieldColFile(struct Unk0207d42cB **heap, s32 mapIndex, s32 level);
+void *GetAgLevelName(s32 level);
+struct Unk02159e74B *CreateFieldWork(void *heap, void *args);
+void CompareOwnerMacCallback(void);
+void NopFieldEntryCallback(void);

@@ -194,7 +194,7 @@ void UpdateRecycleGroupSceneEnter(void) {
 
 void SetupRecycleGroupSceneLeave(struct RecycleGroupScene *scene) {
     scene->mStateFrames = 0;
-    func_020d2c38();
+    CloseMessageWindow();
 }
 
 void UpdateRecycleGroupSceneLeave(void) {

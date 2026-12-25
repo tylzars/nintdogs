@@ -119,7 +119,7 @@ void func_02115ea0(struct ItemObject *a0) {
     if (gConsole->mKeepPress == 1 || gConsole->mKeepPress == 4) {
         v2->mUnk_5c = 1;
         if (a0->mStatus.mKind == 0x64) {
-            func_020d2c38();
+            CloseMessageWindow();
         }
     }
     if (a0->mStatus.mKind == 0x64) {
@@ -260,7 +260,7 @@ void func_02115ea0(struct ItemObject *a0) {
             if (v4 != 2) {
                 return;
             }
-            func_020d2c64(2, 0xdac, 0, 0, 0);
+            OpenMessageWindow(2, 0xdac, 0, 0, 0);
             v2->mUnk_00 = 4;
             v2->mUnk_a4[8].mVisible = 1;
             v2->mUnk_a4[9].mVisible = 1;
@@ -402,7 +402,7 @@ void func_02115ea0(struct ItemObject *a0) {
             }
             v2->mUnk_02 = v2->mUnk_00;
             v2->mUnk_00 = 0;
-            func_020d2c64(2, 0xdac, 1, 0, 1);
+            OpenMessageWindow(2, 0xdac, 1, 0, 1);
             break;
     }
 }

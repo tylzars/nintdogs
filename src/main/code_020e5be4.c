@@ -170,7 +170,7 @@ void func_020e63d4(void) {
 
     func_020decd0(data_02159e94, 0x1c);
     func_020dec04(data_02159e94, 0);
-    v1 = func_020d6384();
+    v1 = GetAgLevelSoundId();
     if (v1 >= 0) {
         func_0208e084(v1, 0x7f, 0);
     }

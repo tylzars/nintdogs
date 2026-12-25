@@ -427,7 +427,7 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
             }
             if (changed != 0) {
                 list->mState = ACCESSORY_STATE_CHANGED;
-                func_020d2c64(0, 0x4b0, 0, 0, 0);
+                OpenMessageWindow(0, 0x4b0, 0, 0, 0);
                 return;
             }
             RequestItemGroupScene();
@@ -469,10 +469,10 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
             if (gMessageWindow->mState != 2) {
                 return;
             }
-            func_020d1bc4(0, 0, 0);
+            WriteSaveEntryFooter(0, 0, 0);
             for (dogIndex = 0; dogIndex < 3; dogIndex++) {
                 func_02041e98((s8) dogIndex);
-                func_020d1bc4(1, (u16) (s16) dogIndex, 0);
+                WriteSaveEntryFooter(1, (u16) (s16) dogIndex, 0);
             }
             StartSaveQueue();
             QueueSaveEntry(0, 0, 0, 1);
@@ -481,7 +481,7 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
             }
             WaitSaveQueue();
             list->mState = ACCESSORY_STATE_CHANGED_END;
-            func_020d2c38();
+            CloseMessageWindow();
             return;
         case ACCESSORY_STATE_CHANGED_END:
             if (gMessageWindow->mIsClosed == 0) {

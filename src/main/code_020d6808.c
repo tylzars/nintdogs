@@ -94,326 +94,327 @@
 #include "main/code_020f8f04.h"
 #include "ov004/code_0215a0a0_ov004.h"
 
-s16 data_021442f0 = -1;
-s16 data_02159e70;
+// Level used in place of the requested one unless -1.
+s16 gForcedAgLevel = -1;
+s16 gForcedColNumber;
 
-void func_020d8568(void) {
-    u16 v1;
+void NopFieldEntryCallback(void) {
+    u16 index;
 
-    for (v1 = 0; v1 < 0x14; v1++) {
-        func_020066c0(v1);
+    for (index = 0; index < 0x14; index++) {
+        func_020066c0(index);
     }
 }
 
-void func_020d8514(void) {
-    s64 v1;
-    struct Unk020cd6bc *v2;
-    u8 b8[8];
+void CompareOwnerMacCallback(void) {
+    s64 clockValue;
+    struct Unk020cd6bc *ownerStatus;
+    u8 macAddress[8];
 
-    v1 = func_02080d64();
-    OS_GetMacAddress(b8);
-    v2 = &func_020ce5fc()->mUnk_00;
+    clockValue = func_02080d64();
+    OS_GetMacAddress(macAddress);
+    ownerStatus = &func_020ce5fc()->mUnk_00;
     func_020ce618();
     func_020ce618();
-    func_020ce1a0(v2, 0, 2, b8, v1);
+    func_020ce1a0(ownerStatus, 0, 2, macAddress, clockValue);
 }
 
-struct Unk02159e74B *func_020d7f64(void *a0, void *a1) {
-    struct Unk02159e74B *v1;
-    s32 v2;
-    s16 v3;
-    s16 v4;
-    s32 v6;
-    struct Unk020ce154B *v7;
-    s16 v8;
-    struct Unk020d9938C *v9;
-    s32 v10;
-    s32 v11;
-    s16 v13;
-    s16 v12;
-    s32 v15;
-    struct Unk020d9938C *v16;
-    s32 v17;
-    s32 v18;
-    s16 v19;
-    struct Unk020d9938C *v23;
-    void *v24;
-    s16 v25;
-    u8(*v27)[0x13c];
-    struct Unk020d9938C *v28;
-    s16 v29;
-    struct Unk020d9938C *v32;
-    void *v33;
-    struct Unk020d5e78 *v34;
-    s32 v35;
-    volatile u16 b0;
-    volatile u16 b2;
-    volatile u16 b4;
-    volatile u16 b6;
-    u8(*b8)[0x13c];
+struct Unk02159e74B *CreateFieldWork(void *heap, void *args) {
+    struct Unk02159e74B *work;
+    s32 forcedLevel;
+    s16 index;
+    s16 npcIndex;
+    s32 kind;
+    struct Unk020ce154B *npcRecord;
+    s16 slotIndex;
+    struct Unk020d9938C *dogSlot;
+    s32 slotFlags;
+    s32 recordIndex;
+    s16 walkSlot;
+    s16 dogNumber;
+    s32 walkFlags;
+    struct Unk020d9938C *walkDogSlot;
+    s32 recordValue;
+    s32 dogCount;
+    s16 dogIndex;
+    struct Unk020d9938C *copySlot;
+    void *copyDog;
+    s16 kennelIndex;
+    u8(*noVoices)[0x13c];
+    struct Unk020d9938C *kennelSlot;
+    s16 hotelIndex;
+    struct Unk020d9938C *hotelDogSlot;
+    void *hotelDog;
+    struct Unk020d5e78 *swapBuffer;
+    s32 argsTag;
+    volatile u16 voiceFill;
+    volatile u16 patternFill;
+    volatile u16 swapVoiceFill;
+    volatile u16 swapPatternFill;
+    u8(*voices)[0x13c];
 
-    v1 = (func_020038a8(a0, 0x3c));
-    v1->mUnk_00 = data_02159e7c->mUnk_08;
-    v2 = data_021442f0;
-    if (v2 != -1) {
-        v1->mUnk_00 = v2;
+    work = (func_020038a8(heap, 0x3c));
+    work->mUnk_00 = data_02159e7c->mUnk_08;
+    forcedLevel = gForcedAgLevel;
+    if (forcedLevel != -1) {
+        work->mUnk_00 = forcedLevel;
     }
-    v1->mUnk_04 = func_020dbe24(a0, data_02159e7c->mUnk_00, v1->mUnk_00, a1);
-    v1->mUnk_08 = 0;
-    v1->mUnk_0c = func_02006cb4(a0, 0x80);
-    v1->mUnk_10 = func_02006cb4(a0, 0x80);
-    v1->mUnk_14 = 0;
+    work->mUnk_04 = func_020dbe24(heap, data_02159e7c->mUnk_00, work->mUnk_00, args);
+    work->mUnk_08 = NULL;
+    work->mUnk_0c = func_02006cb4(heap, 0x80);
+    work->mUnk_10 = func_02006cb4(heap, 0x80);
+    work->mUnk_14 = 0;
     if (data_02159e7c->mUnk_00 != 7) {
-        v1->mUnk_18 = 0;
-        v1->mUnk_1c = 0;
+        work->mUnk_18 = NULL;
+        work->mUnk_1c = NULL;
     } else {
-        v1->mUnk_18 = func_020038a8(a0, 0x74f8);
-        v1->mUnk_1c = func_020038a8(a0, 0x74f8);
-        func_020e565c(v1->mUnk_18, data_02159e7c->mUnk_0e, a1 + 8);
-        func_020e58c4(v1->mUnk_1c);
+        work->mUnk_18 = func_020038a8(heap, 0x74f8);
+        work->mUnk_1c = func_020038a8(heap, 0x74f8);
+        func_020e565c(work->mUnk_18, data_02159e7c->mUnk_0e, args + 8);
+        func_020e58c4(work->mUnk_1c);
     }
-    v1->mUnk_20 = 0;
-    for (v3 = 0; v3 < 3; v3++) {
-        v1->mUnk_24[v3] = 0;
+    work->mUnk_20 = 0;
+    for (index = 0; index < 3; index++) {
+        work->mUnk_24[index] = NULL;
     }
-    v4 = 0;
-    v6 = data_02159e7c->mUnk_00;
-    switch (v6) {
+    npcIndex = 0;
+    kind = data_02159e7c->mUnk_00;
+    switch (kind) {
         case 0xc:
-            v7 = func_020ce154(data_02159e80->mNpcRecordIndices[0]);
-            v1->mUnk_20 = 1;
-            v1->mUnk_24[0] = LoadNpcDog(a0, v7->mUnk_00);
-            v9 = data_02159e7c->mUnk_20;
-            for (v8 = 0; v8 < 3; v8++) {
-                v10 = v9->mUnk_00;
-                if ((v10 & 1) != 0 && (v10 & 2) != 0) {
-                    v9->mUnk_04 = v1->mUnk_24[0];
-                    v9->mUnk_10 = data_02159e80->mUnk_08[0];
+            npcRecord = func_020ce154(data_02159e80->mNpcRecordIndices[0]);
+            work->mUnk_20 = 1;
+            work->mUnk_24[0] = LoadNpcDog(heap, npcRecord->mUnk_00);
+            dogSlot = data_02159e7c->mUnk_20;
+            for (slotIndex = 0; slotIndex < 3; slotIndex++) {
+                slotFlags = dogSlot->mUnk_00;
+                if ((slotFlags & 1) != 0 && (slotFlags & 2) != 0) {
+                    dogSlot->mUnk_04 = work->mUnk_24[0];
+                    dogSlot->mUnk_10 = data_02159e80->mUnk_08[0];
                     break;
                 }
-                v9++;
+                dogSlot++;
             }
             break;
         case 0xa:
-            v1->mUnk_20 = 2;
+            work->mUnk_20 = 2;
             do {
-                v11 = data_02159e80->mNpcRecordIndices[v4];
-                if (v11 >= 0) {
-                    v1->mUnk_24[v4] = LoadNpcDog(a0, func_020ce154(v11)->mUnk_00);
+                recordIndex = data_02159e80->mNpcRecordIndices[npcIndex];
+                if (recordIndex >= 0) {
+                    work->mUnk_24[npcIndex] = LoadNpcDog(heap, func_020ce154(recordIndex)->mUnk_00);
                 }
-                v4++;
-            } while (v4 < 2);
-            v12 = 0;
-            for (v13 = 0; v13 < 3; v13++) {
-                v16 = &data_02159e7c->mUnk_20[v13];
-                v15 = v16->mUnk_00;
-                if ((v15 & 1) != 0 && (v15 & 2) != 0 && data_02159e80->mNpcRecordIndices[v12] >= 0) {
-                    v16->mUnk_04 = v1->mUnk_24[v12];
-                    v17 = data_02159e80->mUnk_08[v12];
-                    v16->mUnk_10 = v17;
-                    v12++;
+                npcIndex++;
+            } while (npcIndex < 2);
+            dogNumber = 0;
+            for (walkSlot = 0; walkSlot < 3; walkSlot++) {
+                walkDogSlot = &data_02159e7c->mUnk_20[walkSlot];
+                walkFlags = walkDogSlot->mUnk_00;
+                if ((walkFlags & 1) != 0 && (walkFlags & 2) != 0 && data_02159e80->mNpcRecordIndices[dogNumber] >= 0) {
+                    walkDogSlot->mUnk_04 = work->mUnk_24[dogNumber];
+                    recordValue = data_02159e80->mUnk_08[dogNumber];
+                    walkDogSlot->mUnk_10 = recordValue;
+                    dogNumber++;
                 }
             }
             break;
         case 0xd:
-            v1->mUnk_20 = 3;
-            v18 = v1->mUnk_20;
-            if (v18 > 0) {
+            work->mUnk_20 = 3;
+            dogCount = work->mUnk_20;
+            if (dogCount > 0) {
                 do {
-                    v1->mUnk_24[v4] = func_020038a8(a0, 0x85c);
-                    v18 = v1->mUnk_20;
-                    v4++;
-                } while (v4 < v18);
+                    work->mUnk_24[npcIndex] = func_020038a8(heap, 0x85c);
+                    dogCount = work->mUnk_20;
+                    npcIndex++;
+                } while (npcIndex < dogCount);
             }
-            for (v19 = 0; v19 < v18; v19++) {
-                ResetDogRecord(&v1->mUnk_24[v19]->mUnk_00);
-                v18 = v1->mUnk_20;
+            for (dogIndex = 0; dogIndex < dogCount; dogIndex++) {
+                ResetDogRecord(&work->mUnk_24[dogIndex]->mUnk_00);
+                dogCount = work->mUnk_20;
             }
-            v19 = 0;
-            if (v18 > 0) {
+            dogIndex = 0;
+            if (dogCount > 0) {
                 do {
-                    v23 = &data_02159e7c->mUnk_20[v19];
-                    v24 = v1->mUnk_24[v19];
-                    if ((v23->mUnk_00 & 1) != 0 && (v23->mUnk_00 & 2) != 0) {
-                        v23->mUnk_04 = v24;
+                    copySlot = &data_02159e7c->mUnk_20[dogIndex];
+                    copyDog = work->mUnk_24[dogIndex];
+                    if ((copySlot->mUnk_00 & 1) != 0 && (copySlot->mUnk_00 & 2) != 0) {
+                        copySlot->mUnk_04 = copyDog;
                     }
-                    v19++;
-                } while (v19 < v1->mUnk_20);
+                    dogIndex++;
+                } while (dogIndex < work->mUnk_20);
             }
             break;
         case 0x12:
         case 0x8005:
-            v1->mUnk_20 = 3;
-            v27 = 0;
-            for (v25 = 0; v25 < v1->mUnk_20; v25++) {
-                v28 = &data_02159e7c->mUnk_20[v25];
-                b8 = v27;
-                LoadKennelDog(&v1->mUnk_24[v25], &b8, a0, v25);
-                v28->mUnk_04 = v1->mUnk_24[v25];
-                v28->mUnk_08 = b8;
+            work->mUnk_20 = 3;
+            noVoices = NULL;
+            for (kennelIndex = 0; kennelIndex < work->mUnk_20; kennelIndex++) {
+                kennelSlot = &data_02159e7c->mUnk_20[kennelIndex];
+                voices = noVoices;
+                LoadKennelDog(&work->mUnk_24[kennelIndex], &voices, heap, kennelIndex);
+                kennelSlot->mUnk_04 = work->mUnk_24[kennelIndex];
+                kennelSlot->mUnk_08 = voices;
             }
             break;
         case 0xe:
-            v1->mUnk_20 = 1;
-            v1->mUnk_24[0] = func_020038a8(a0, 0x85c);
-            ResetDogRecord(&v1->mUnk_24[0]->mUnk_00);
-            for (v29 = 0; v29 < v1->mUnk_20; v29++) {
-                v32 = &data_02159e7c->mUnk_20[v29];
-                v33 = v1->mUnk_24[v29];
-                if ((v32->mUnk_00 & 1) != 0 && (v32->mUnk_00 & 2) != 0) {
-                    v32->mUnk_04 = v33;
+            work->mUnk_20 = 1;
+            work->mUnk_24[0] = func_020038a8(heap, 0x85c);
+            ResetDogRecord(&work->mUnk_24[0]->mUnk_00);
+            for (hotelIndex = 0; hotelIndex < work->mUnk_20; hotelIndex++) {
+                hotelDogSlot = &data_02159e7c->mUnk_20[hotelIndex];
+                hotelDog = work->mUnk_24[hotelIndex];
+                if ((hotelDogSlot->mUnk_00 & 1) != 0 && (hotelDogSlot->mUnk_00 & 2) != 0) {
+                    hotelDogSlot->mUnk_04 = hotelDog;
                 }
             }
             break;
     }
-    v1->mUnk_30 = 0;
+    work->mUnk_30 = NULL;
     if (data_02159e7c->mUnk_00 == 0xe) {
-        v1->mUnk_30 = func_020038a8(a0, 0xb54);
-        v34 = v1->mUnk_30;
-        ResetDogRecord(&v34->mUnk_00.mUnk_00);
-        b0 = 0;
-        MIi_CpuClear16(b0, &v34->mUnk_85c, 0x13c);
-        b2 = 0;
-        MIi_CpuClear16(b2, &v34->mUnk_998, 0x40);
-        b4 = 0;
-        MIi_CpuClear16(b4, &v34->mUnk_9d8, 0x13c);
-        b6 = 0;
-        MIi_CpuClear16(b6, &v34->mUnk_b14, 0x40);
+        work->mUnk_30 = func_020038a8(heap, 0xb54);
+        swapBuffer = work->mUnk_30;
+        ResetDogRecord(&swapBuffer->mUnk_00.mUnk_00);
+        voiceFill = 0;
+        MIi_CpuClear16(voiceFill, &swapBuffer->mUnk_85c, 0x13c);
+        patternFill = 0;
+        MIi_CpuClear16(patternFill, &swapBuffer->mUnk_998, 0x40);
+        swapVoiceFill = 0;
+        MIi_CpuClear16(swapVoiceFill, &swapBuffer->mUnk_9d8, 0x13c);
+        swapPatternFill = 0;
+        MIi_CpuClear16(swapPatternFill, &swapBuffer->mUnk_b14, 0x40);
     }
-    v1->mUnk_34 = 0;
-    v1->mUnk_38 = 0;
-    if (a1 != 0) {
-        v35 = *(s32 *) a1;
-        if (v35 == 0x434d5045) {
-            v1->mUnk_34 = a1;
-        } else if (v35 == 0x4e455457) {
-            v1->mUnk_38 = a1;
+    work->mUnk_34 = NULL;
+    work->mUnk_38 = NULL;
+    if (args != NULL) {
+        argsTag = *(s32 *) args;
+        if (argsTag == 0x434d5045) {
+            work->mUnk_34 = args;
+        } else if (argsTag == 0x4e455457) {
+            work->mUnk_38 = args;
         }
     }
-    return v1;
+    return work;
 }
 
-void *func_020d7ef0(s32 a0) {
-    void *v1;
+void *GetAgLevelName(s32 level) {
+    void *name;
 
-    v1 = 0;
-    switch (a0) {
+    name = NULL;
+    switch (level) {
         case 0:
-            v1 = "AG_LV0";
+            name = "AG_LV0";
             break;
         case 1:
-            v1 = "AG_LV1";
+            name = "AG_LV1";
             break;
         case 2:
-            v1 = "AG_LV2";
+            name = "AG_LV2";
             break;
         case 3:
-            v1 = "AG_LV3";
+            name = "AG_LV3";
             break;
         case 4:
-            v1 = "AG_LV4";
+            name = "AG_LV4";
             break;
         case 5:
-            v1 = "AG_LV5";
+            name = "AG_LV5";
             break;
     }
-    return v1;
+    return name;
 }
 
-static inline u16 func_020d7d24_inline(s32 a0) {
-    u32 v1;
+static inline u16 ComputeTickRandom(s32 range) {
+    u32 random;
 
-    v1 = (u32) OS_GetTick() * 0x10dcd + 1;
-    return (u32) ((u16) v1 * a0) >> 0x10;
+    random = (u32) OS_GetTick() * 0x10dcd + 1;
+    return (u32) ((u16) random * range) >> 0x10;
 }
 
-void func_020d7d24(struct Unk0207d42cB **a0, s32 a1, s32 a2) {
-    const struct Unk02130fb0 *v1;
-    struct Unk02159e7cB *v2;
-    s32 v3;
-    char *v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    char b4[68];
+void LoadFieldColFile(struct Unk0207d42cB **heap, s32 mapIndex, s32 level) {
+    const struct Unk02130fb0 *mapInfo;
+    struct Unk02159e7cB *setup;
+    s32 kind;
+    char *colName;
+    s32 colNumber;
+    s32 forcedNumber;
+    s32 courseLevel;
+    char path[68];
 
-    v1 = &data_02130fb0[a1];
-    v2 = data_02159e7c;
-    v3 = v2->mUnk_00;
-    v4 = v1->mUnk_0c;
-    switch (v3) {
+    mapInfo = &data_02130fb0[mapIndex];
+    setup = data_02159e7c;
+    kind = setup->mUnk_00;
+    colName = mapInfo->mUnk_0c;
+    switch (kind) {
         case 3:
         case 0xc002:
-            if (v4 == 0) {
-                v5 = 0;
-                v6 = data_02159e70;
-                if (v6 != 0) {
-                    v5 = v6;
+            if (colName == NULL) {
+                colNumber = 0;
+                forcedNumber = gForcedColNumber;
+                if (forcedNumber != 0) {
+                    colNumber = forcedNumber;
                 }
-                if (v5 == 0) {
-                    if (a2 != 0) {
-                        v5 = (s16) (func_020d7d24_inline(3) + 1);
+                if (colNumber == 0) {
+                    if (level != 0) {
+                        colNumber = (s16) (ComputeTickRandom(3) + 1);
                     } else {
-                        v7 = v2->mUnk_0a;
-                        switch (v7) {
+                        courseLevel = setup->mUnk_0a;
+                        switch (courseLevel) {
                             case 0:
                             case 1:
-                                v5 = 1;
+                                colNumber = 1;
                                 break;
                             case 2:
-                                v5 = 2;
+                                colNumber = 2;
                                 break;
                             case 3:
                             case 4:
                             case 5:
-                                v5 = 3;
+                                colNumber = 3;
                                 break;
                         }
                     }
                 }
-                snprintf(b4, 0x40, "MapData/%s_%d_col_tool.dmp", func_020d7ef0(a2), v5);
+                snprintf(path, 0x40, "MapData/%s_%d_col_tool.dmp", GetAgLevelName(level), colNumber);
             } else {
-                snprintf(b4, 0x40, "MapData/%s_tool.dmp", v4);
+                snprintf(path, 0x40, "MapData/%s_tool.dmp", colName);
             }
             break;
         case 0x10:
-            snprintf(b4, 0x40, "MapData/Brushing_col_tool.dmp");
+            snprintf(path, 0x40, "MapData/Brushing_col_tool.dmp");
             break;
         case 0x8003:
-            snprintf(b4, 0x40, "MapData/%s_tool.dmp", v1->mUnk_10);
+            snprintf(path, 0x40, "MapData/%s_tool.dmp", mapInfo->mUnk_10);
             break;
         default:
-            snprintf(b4, 0x40, "MapData/%s_tool.dmp", v4);
+            snprintf(path, 0x40, "MapData/%s_tool.dmp", colName);
             break;
     }
-    func_0200c4d4(LoadFileToHeap(a0, b4));
+    func_0200c4d4(LoadFileToHeap(heap, path));
 }
 
-static inline const struct Unk02130fb0 *func_020d7678_inline(s32 a0) {
-    return &data_02130fb0[a0];
+static inline const struct Unk02130fb0 *GetFieldMapEntry(s32 index) {
+    return &data_02130fb0[index];
 }
 
-void *func_020d7678(void *a0) {
-    s32 v1;
-    s16 v2;
-    struct Unk020d9938C *v3;
-    s32 v4;
-    struct DogObject *v6;
-    struct Unk0207d42cB **v5;
-    struct Unk02159e7cB *v7;
-    s32 v8;
-    s32 v9;
-    void *v10;
-    struct Unk0207d42cB **v11;
-    struct GroupNode *v12;
-    struct Unk0207d42cB **v13;
-    s32 v14;
-    struct GroupNode *v15;
-    s32 v16;
-    struct View3dParams b0;
+void *CreateFieldView3d(void *heap) {
+    s32 kind;
+    s16 slotIndex;
+    struct Unk020d9938C *dogSlot;
+    s32 slotFlags;
+    struct DogObject *view;
+    struct Unk0207d42cB **viewHeap;
+    struct Unk02159e7cB *setup;
+    s32 setupKind;
+    s32 compeKind;
+    void *dogHeap;
+    struct Unk0207d42cB **fieldHeap;
+    struct GroupNode *firstNode;
+    struct Unk0207d42cB **modelHeap;
+    s32 hasWalkOverlay;
+    struct GroupNode *groupNode;
+    s32 hasBathOverlay;
+    struct View3dParams viewParams;
 
-    InitG3dManager(a0);
-    InitPolygonIdRanges(a0, 4);
+    InitG3dManager(heap);
+    InitPolygonIdRanges(heap, 4);
     SetPolygonIdRange(0, 0, 0xa);
     if (data_02159e7c->mUnk_00 == 8) {
         SetPolygonIdRange(1, 0xa, 2);
@@ -424,26 +425,26 @@ void *func_020d7678(void *a0) {
         SetPolygonIdRange(2, 0x1e, 0x14);
         SetPolygonIdRange(3, 0x3e, 2);
     }
-    SetColAModel(a0, LoadDebugColAModel(a0));
-    SetColBModel(a0, LoadDebugColBModel(a0));
-    func_020d8a40(a0, data_02159e7c->mUnk_04, data_02159e74->mUnk_00);
-    func_020d7d24(a0, data_02159e78->mUnk_06, data_02159e74->mUnk_00);
+    SetColAModel(heap, LoadDebugColAModel(heap));
+    SetColBModel(heap, LoadDebugColBModel(heap));
+    func_020d8a40(heap, data_02159e7c->mUnk_04, data_02159e74->mUnk_00);
+    LoadFieldColFile(heap, data_02159e78->mUnk_06, data_02159e74->mUnk_00);
     if (data_02159e78->mUnk_06 == 0x18) {
         if (data_02159e7c->mUnk_00 == 0xc) {
-            LoadRoad(a0, data_02159e80->mUnk_00);
+            LoadRoad(heap, data_02159e80->mUnk_00);
         } else {
-            LoadRoad(a0, ROAD_AREA_ALL);
+            LoadRoad(heap, ROAD_AREA_ALL);
         }
     }
-    func_020c81b8(a0, func_020d8e00());
-    func_0204386c(a0);
-    func_020a6854(a0);
-    func_02115658(a0);
-    v1 = data_02159e7c->mUnk_00;
-    switch (v1) {
+    func_020c81b8(heap, func_020d8e00());
+    func_0204386c(heap);
+    func_020a6854(heap);
+    func_02115658(heap);
+    kind = data_02159e7c->mUnk_00;
+    switch (kind) {
         case 9:
-            func_ov004_0216ca44(a0);
-            func_ov004_0216c85c(a0);
+            func_ov004_0216ca44(heap);
+            func_ov004_0216c85c(heap);
             func_ov004_0216c814(data_02159ea8->mUnk_02);
             func_ov004_0216c7e8(-1);
             if (data_02159ea8->mUnk_00 != 0) {
@@ -453,41 +454,41 @@ void *func_020d7678(void *a0) {
             }
             break;
         case 0xc:
-            func_ov004_0216ca44(a0);
-            func_ov004_0216c85c(a0);
+            func_ov004_0216ca44(heap);
+            func_ov004_0216c85c(heap);
             func_ov004_0216c814(data_02159ea8->mUnk_02);
-            v3 = data_02159e7c->mUnk_20;
-            for (v2 = 0; v2 < 3; v2++) {
-                v4 = v3->mUnk_00;
-                if ((v4 & 1) != 0 && (v4 & 2) != 0) {
-                    func_ov004_0216c7e8(v2);
+            dogSlot = data_02159e7c->mUnk_20;
+            for (slotIndex = 0; slotIndex < 3; slotIndex++) {
+                slotFlags = dogSlot->mUnk_00;
+                if ((slotFlags & 1) != 0 && (slotFlags & 2) != 0) {
+                    func_ov004_0216c7e8(slotIndex);
                     break;
                 }
-                v3++;
+                dogSlot++;
             }
             func_ov004_0216c680();
             break;
     }
     if (data_02159e7c->mUnk_00 == 8) {
-        func_ov005_02162d60(a0);
+        func_ov005_02162d60(heap);
     }
     if (data_02159e7c->mUnk_00 == 3) {
-        data_02159e74->mUnk_14 = func_ov006_021627e8(a0);
-        func_ov006_0216341c(a0);
+        data_02159e74->mUnk_14 = func_ov006_021627e8(heap);
+        func_ov006_0216341c(heap);
     }
-    func_02112170(func_020d7678_inline(data_02159e78->mUnk_06)->mUnk_1a);
-    InitView3dParams(&b0);
-    b0.mCameraCallback = (struct ObjectNode * (*) ()) func_020a5ee4;
-    b0.mLightCount = 3;
-    b0.mLightCallback = (struct ObjectNode * (*) ()) func_02112180;
-    v5 = func_02003558(a0);
-    v6 = CreateView3d(v5, &b0);
+    func_02112170(GetFieldMapEntry(data_02159e78->mUnk_06)->mUnk_1a);
+    InitView3dParams(&viewParams);
+    viewParams.mCameraCallback = (struct ObjectNode * (*) ()) func_020a5ee4;
+    viewParams.mLightCount = 3;
+    viewParams.mLightCallback = (struct ObjectNode * (*) ()) func_02112180;
+    viewHeap = func_02003558(heap);
+    view = CreateView3d(viewHeap, &viewParams);
     if ((data_02159e7c->mUnk_00 & 0x4000) != 0) {
-        func_020ca604(v6)->mDualScreen = 1;
+        func_020ca604(view)->mDualScreen = 1;
     }
-    v7 = data_02159e7c;
-    v8 = v7->mUnk_00;
-    switch (v8) {
+    setup = data_02159e7c;
+    setupKind = setup->mUnk_00;
+    switch (setupKind) {
         case 0xc000:
             func_020a5de0(5);
             break;
@@ -498,8 +499,8 @@ void *func_020d7678(void *a0) {
             func_020a5de0(8);
             break;
         case 0xc002:
-            v9 = v7->mUnk_04;
-            switch (v9) {
+            compeKind = setup->mUnk_04;
+            switch (compeKind) {
                 case 1:
                     func_020a5de0(6);
                     break;
@@ -557,66 +558,66 @@ void *func_020d7678(void *a0) {
             func_020a5de0(0);
             break;
     }
-    data_02159ea0->mUnk_0c = func_020ca5ec(v6, 0);
-    func_020034bc(v5);
+    data_02159ea0->mUnk_0c = func_020ca5ec(view, 0);
+    func_020034bc(viewHeap);
     func_02043794();
-    v10 = func_02003558(a0);
-    func_020437e0(v10);
-    func_020034bc(v10);
-    v11 = func_02003558(a0);
-    func_020d890c(v11);
-    func_020034bc(v11);
+    dogHeap = func_02003558(heap);
+    func_020437e0(dogHeap);
+    func_020034bc(dogHeap);
+    fieldHeap = func_02003558(heap);
+    func_020d890c(fieldHeap);
+    func_020034bc(fieldHeap);
     SetupModelResList();
-    v12 = func_020ca5d4(v6, 0);
-    func_02042120(a0, v12);
-    v13 = func_02003558(a0);
-    func_020d8674(v13, v12);
-    func_020034bc(v13);
+    firstNode = func_020ca5d4(view, 0);
+    func_02042120(heap, firstNode);
+    modelHeap = func_02003558(heap);
+    func_020d8674(modelHeap, firstNode);
+    func_020034bc(modelHeap);
     if (IsRoadLoaded() != 0) {
-        AddRoadDrawList(v6);
+        AddRoadDrawList(view);
     }
-    func_020436d8(v6);
-    func_020a67f8(v6);
-    func_02115624(v6);
-    v14 = *(&gLoadedOverlayIndex) == 0x16 ? func_ov004_0216cadc() != 0 : 0;
-    if (v14 != 0) {
-        func_ov004_0216c840(v6);
+    func_020436d8(view);
+    func_020a67f8(view);
+    func_02115624(view);
+    hasWalkOverlay = *(&gLoadedOverlayIndex) == 0x16 ? func_ov004_0216cadc() != NULL : 0;
+    if (hasWalkOverlay != 0) {
+        func_ov004_0216c840(view);
     }
-    v15 = CreateGroupNode(a0);
-    func_020ca670(v6, v15);
-    func_02041ffc(a0, v15);
+    groupNode = CreateGroupNode(heap);
+    func_020ca670(view, groupNode);
+    func_02041ffc(heap, groupNode);
     if (data_02159e74->mUnk_14 != 0) {
-        func_ov006_0216278c(v6);
+        func_ov006_0216278c(view);
     }
-    v16 = *(&gLoadedOverlayIndex) == 0x17 ? func_ov005_02162f64() != 0 : 0;
-    if (v16 != 0) {
-        func_ov005_02162d34(v6);
+    hasBathOverlay = *(&gLoadedOverlayIndex) == 0x17 ? func_ov005_02162f64() != NULL : 0;
+    if (hasBathOverlay != 0) {
+        func_ov005_02162d34(view);
     }
-    return v6;
+    return view;
 }
 
-void func_020d73dc(void) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    struct Unk02159e7cB *v4;
+void ReleaseField(void) {
+    s32 hasBathOverlay;
+    s32 hasWalkOverlay;
+    s32 kind;
+    struct Unk02159e7cB *setup;
 
     if ((data_02159e7c->mUnk_00 & 0x8000) == 0) {
         StopMicListening();
     }
     func_02111f90();
-    func_020d2c10();
+    ResetMessageWindow();
     func_020a5ec8();
     if (data_02159e74->mUnk_14 != 0) {
         func_ov006_02163408();
         func_ov006_021627a8();
     }
-    v1 = gLoadedOverlayIndex == 0x17 ? func_ov005_02162f64() != 0 : 0;
-    if (v1 != 0) {
+    hasBathOverlay = gLoadedOverlayIndex == 0x17 ? func_ov005_02162f64() != NULL : 0;
+    if (hasBathOverlay != 0) {
         func_ov005_02162d4c();
     }
-    v2 = gLoadedOverlayIndex == 0x16 ? func_ov004_0216cadc() != 0 : 0;
-    if (v2 != 0) {
+    hasWalkOverlay = gLoadedOverlayIndex == 0x16 ? func_ov004_0216cadc() != NULL : 0;
+    if (hasWalkOverlay != 0) {
         func_ov004_0216ca30();
     }
     func_02115630();
@@ -637,17 +638,17 @@ void func_020d73dc(void) {
     func_020e2db8();
     func_020cbd60();
     ReleaseSceneDirArchive();
-    v3 = data_02159e7c->mUnk_00;
-    switch (v3) {
+    kind = data_02159e7c->mUnk_00;
+    switch (kind) {
         case 6:
-            func_020d1bc4(0, 0, 0);
+            WriteSaveEntryFooter(0, 0, 0);
             StartSaveQueue();
             QueueSaveEntry(0, 0, 0, 1);
             WaitSaveQueue();
             break;
         case 7:
             if (data_02159e74->mUnk_04->mUnk_18 != 0xc) {
-                func_020d1bc4(0, 0, 0);
+                WriteSaveEntryFooter(0, 0, 0);
                 StartSaveQueue();
                 QueueSaveEntry(0, 0, 0, 1);
                 WaitSaveQueue();
@@ -657,8 +658,8 @@ void func_020d73dc(void) {
         case 3:
         case 4:
             if (data_02159e74->mUnk_00 != 0) {
-                func_020d1bc4(0, 0, 0);
-                func_020d1bc4(1, (u16) data_02159e7c->mUnk_0e, 0);
+                WriteSaveEntryFooter(0, 0, 0);
+                WriteSaveEntryFooter(1, (u16) data_02159e7c->mUnk_0e, 0);
                 StartSaveQueue();
                 QueueSaveEntry(1, (u16) data_02159e7c->mUnk_0e, 0, 1);
                 QueueSaveEntry(0, 0, 0, 1);
@@ -668,265 +669,265 @@ void func_020d73dc(void) {
     }
     ResetTempSaveBlocksWrapper();
     ReleaseG3dManager();
-    func_020d56f0();
+    ReleaseBlockExchange();
     func_020dbab8();
     func_020e3c5c();
     func_020075a4();
     func_02006894();
     func_02003498();
-    v4 = data_02159e7c;
-    data_02159e74 = 0;
-    if (v4->mUnk_02 == 0xffff) {
+    setup = data_02159e7c;
+    data_02159e74 = NULL;
+    if (setup->mUnk_02 == 0xffff) {
         return;
     }
-    func_020d2aa8();
+    ReleaseOverlayEntry();
 }
 
-char data_02144334[8] = "ACCE   ";
-char data_0214432c[8] = "EFFECT ";
-char data_02144324[8] = "2D     ";
-char data_02144314[8] = "3DSCENE";
-char data_0214431c[8] = "ITEM   ";
-char data_0214430c[8] = "FIELD  ";
-char data_02144304[8] = "DOG    ";
-char data_021442fc[8] = "DEBUG  ";
-char data_0214433c[8] = "UNKNOWN";
-char data_021442f4[8] = "GAMESYS";
-char *data_02144344[10] = {data_0214433c, data_021442f4, data_02144324, data_02144304, data_0214431c,
-                           data_02144334, data_0214430c, data_02144314, data_021442fc, data_0214432c};
+char gAcceTagName[8] = "ACCE   ";
+char gEffectTagName[8] = "EFFECT ";
+char gTagName2d[8] = "2D     ";
+char gTagName3dscene[8] = "3DSCENE";
+char gItemTagName[8] = "ITEM   ";
+char gFieldTagName[8] = "FIELD  ";
+char gDogTagName[8] = "DOG    ";
+char gDebugTagName[8] = "DEBUG  ";
+char gUnidentifiedTagName[8] = "UNKNOWN";
+char gGamesysTagName[8] = "GAMESYS";
+char *gFieldTagNames[10] = {gUnidentifiedTagName, gGamesysTagName, gTagName2d,      gDogTagName,   gItemTagName,
+                            gAcceTagName,         gFieldTagName,   gTagName3dscene, gDebugTagName, gEffectTagName};
 
-s32 func_020d6808(void *a0) {
-    struct Unk0207d42cB **v1;
-    s32 v2;
-    u16 v3;
-    u16 v4;
-    s32 v5;
-    u16 v6;
-    struct Unk02159e74B *v7;
-    struct Unk02159e7cB *v8;
-    struct Unk02159e7cB *v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    struct Unk02159e7cB *v14;
-    struct Unk02159e7cB *v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    s32 v19;
-    struct Unk020068b4Z b0;
-    struct Unk020d6808W b4;
+s32 LoadField(void *args) {
+    struct Unk0207d42cB **heap;
+    s32 overlayEntry;
+    u16 groupIndex;
+    u16 tagIndex;
+    s32 kind;
+    u16 recordIndex;
+    struct Unk02159e74B *work;
+    struct Unk02159e7cB *setup;
+    struct Unk02159e7cB *sceneSetup;
+    s32 sceneKind;
+    s32 viewKind;
+    s32 hasBathOverlay;
+    s32 itemId;
+    struct Unk02159e7cB *bathSetup;
+    struct Unk02159e7cB *soundSetup;
+    s32 soundKind;
+    s32 activity;
+    s32 slotValue;
+    s32 eventKind;
+    struct Unk020068b4Z groupInfo;
+    struct Unk020d6808W item;
 
-    v1 = func_02002e48(func_02002e50());
-    v2 = data_02159e7c->mUnk_02;
-    if (v2 != 0xffff) {
-        func_020d2afc(v2);
+    heap = func_02002e48(func_02002e50());
+    overlayEntry = data_02159e7c->mUnk_02;
+    if (overlayEntry != 0xffff) {
+        LoadOverlayEntry(overlayEntry);
     }
-    b0.mUnk_00 = 8;
-    b0.mUnk_02 = 0;
-    func_020068b4(v1, &b0);
-    func_020068b0(v1, 0x12);
+    groupInfo.mUnk_00 = 8;
+    groupInfo.mUnk_02 = 0;
+    func_020068b4(heap, &groupInfo);
+    func_020068b0(heap, 0x12);
     func_020066f0(0, func_02006890);
     func_020066f0(1, func_0200688c);
-    func_020066f0(2, func_020d8568);
+    func_020066f0(2, NopFieldEntryCallback);
     func_020066f0(3, func_020067c8);
     func_020066f0(4, func_02006724);
-    func_020066f0(0xf, func_020d8514);
-    func_020066f0(0x11, func_020d5698);
-    func_020068ac(v1, 0x14);
-    for (v3 = 0; v3 < 0x14; v3++) {
-        func_020066c0(v3);
+    func_020066f0(0xf, CompareOwnerMacCallback);
+    func_020066f0(0x11, NopFieldCallback);
+    func_020068ac(heap, 0x14);
+    for (groupIndex = 0; groupIndex < 0x14; groupIndex++) {
+        func_020066c0(groupIndex);
     }
-    func_020068a8(v1, 0xa);
-    for (v4 = 0; v4 < 0xa; v4++) {
-        func_020066bc(v4, data_02144344[v4], v4);
+    func_020068a8(heap, 0xa);
+    for (tagIndex = 0; tagIndex < 0xa; tagIndex++) {
+        func_020066bc(tagIndex, gFieldTagNames[tagIndex], tagIndex);
     }
-    v5 = data_02159e7c->mUnk_00;
-    switch (v5) {
+    kind = data_02159e7c->mUnk_00;
+    switch (kind) {
         case 0xc000:
-            LoadSceneDirArchive(v1, 1);
+            LoadSceneDirArchive(heap, 1);
             break;
         case 0xc002:
-            LoadSceneDirArchive(v1, 5);
+            LoadSceneDirArchive(heap, 5);
             break;
         case 1:
         case 0x8003:
-            func_020cbea0(v1, 4);
-            func_020cbea0(v1, 0xd);
-            LoadSceneDirArchive(v1, 3);
+            func_020cbea0(heap, 4);
+            func_020cbea0(heap, 0xd);
+            LoadSceneDirArchive(heap, 3);
             break;
         case 3:
-            func_020cbea0(v1, 6);
-            func_020cbea0(v1, 0xd);
-            LoadSceneDirArchive(v1, 7);
+            func_020cbea0(heap, 6);
+            func_020cbea0(heap, 0xd);
+            LoadSceneDirArchive(heap, 7);
             break;
         case 4:
-            func_020cbea0(v1, 5);
-            func_020cbea0(v1, 0xa);
-            func_020cbea0(v1, 0xd);
-            LoadSceneDirArchive(v1, 8);
+            func_020cbea0(heap, 5);
+            func_020cbea0(heap, 0xa);
+            func_020cbea0(heap, 0xd);
+            LoadSceneDirArchive(heap, 8);
             break;
         case 6:
-            func_020cbea0(v1, 9);
-            func_020cbea0(v1, 3);
-            LoadSceneDirArchive(v1, 2);
+            func_020cbea0(heap, 9);
+            func_020cbea0(heap, 3);
+            LoadSceneDirArchive(heap, 2);
             break;
         case 7:
-            func_020cbea0(v1, 9);
-            LoadSceneDirArchive(v1, 2);
+            func_020cbea0(heap, 9);
+            LoadSceneDirArchive(heap, 2);
             break;
         case 2:
-            LoadSceneDirArchive(v1, 2);
+            LoadSceneDirArchive(heap, 2);
             break;
         case 9:
         case 0xc:
-            func_020cbea0(v1, 2);
-            func_020cbea0(v1, 7);
-            func_020cbea0(v1, 3);
-            func_020cbea0(v1, 0xd);
+            func_020cbea0(heap, 2);
+            func_020cbea0(heap, 7);
+            func_020cbea0(heap, 3);
+            func_020cbea0(heap, 0xd);
             break;
         case 0xd:
-            LoadSceneDirArchive(v1, 2);
-            func_020cbea0(v1, 2);
-            func_020cbea0(v1, 8);
+            LoadSceneDirArchive(heap, 2);
+            func_020cbea0(heap, 2);
+            func_020cbea0(heap, 8);
             break;
         case 0xe:
-            LoadSceneDirArchive(v1, 2);
-            func_020cbea0(v1, 2);
-            func_020cbea0(v1, 8);
-            func_020cbea0(v1, 1);
-            for (v6 = 0; v6 < 5; v6++) {
-                LoadSaveBlock(v1, 4, v6);
-                LoadSaveBlock(v1, 5, v6);
+            LoadSceneDirArchive(heap, 2);
+            func_020cbea0(heap, 2);
+            func_020cbea0(heap, 8);
+            func_020cbea0(heap, 1);
+            for (recordIndex = 0; recordIndex < 5; recordIndex++) {
+                LoadSaveBlock(heap, 4, recordIndex);
+                LoadSaveBlock(heap, 5, recordIndex);
             }
             break;
         case 0xa:
         case 0x12:
         case 0x8005:
-            LoadSceneDirArchive(v1, 2);
-            func_020cbea0(v1, 2);
-            func_020cbea0(v1, 3);
-            func_020cbea0(v1, 0xb);
-            func_020cbea0(v1, 0xd);
-            func_020cbea0(v1, 8);
+            LoadSceneDirArchive(heap, 2);
+            func_020cbea0(heap, 2);
+            func_020cbea0(heap, 3);
+            func_020cbea0(heap, 0xb);
+            func_020cbea0(heap, 0xd);
+            func_020cbea0(heap, 8);
             break;
         default:
-            LoadSceneDirArchive(v1, 2);
-            func_020cbea0(v1, 2);
-            func_020cbea0(v1, 3);
-            func_020cbea0(v1, 0xb);
-            func_020cbea0(v1, 8);
+            LoadSceneDirArchive(heap, 2);
+            func_020cbea0(heap, 2);
+            func_020cbea0(heap, 3);
+            func_020cbea0(heap, 0xb);
+            func_020cbea0(heap, 8);
             break;
     }
-    func_020dbb00(v1);
-    v7 = func_020d7f64(v1, a0);
-    v8 = data_02159e7c;
-    data_02159e74 = v7;
-    if (v8->mUnk_00 == 7) {
-        func_020d5978(v1, v7->mUnk_1c, 0x74f8);
+    func_020dbb00(heap);
+    work = CreateFieldWork(heap, args);
+    setup = data_02159e7c;
+    data_02159e74 = work;
+    if (setup->mUnk_00 == 7) {
+        CreateBlockExchange(heap, work->mUnk_1c, 0x74f8);
     }
-    func_020e3c70(v1);
-    func_020075b8(v1);
-    v9 = data_02159e7c;
-    v10 = v9->mUnk_00;
-    switch (v10) {
+    func_020e3c70(heap);
+    func_020075b8(heap);
+    sceneSetup = data_02159e7c;
+    sceneKind = sceneSetup->mUnk_00;
+    switch (sceneKind) {
         case 0xc000:
-            CreateConsole(1, v1);
+            CreateConsole(1, heap);
             break;
         case 1:
-            CreateConsole(5, v1);
+            CreateConsole(5, heap);
             RequestScriptScene(7);
             break;
         case 3:
             if (data_02159e74->mUnk_00 == 0) {
-                CreateConsole(8, v1);
+                CreateConsole(8, heap);
                 ResetKeepButtons();
                 RequestAgiMapScene();
             } else {
-                CreateConsole(7, v1);
+                CreateConsole(7, heap);
                 RequestScriptScene(0x10);
                 gConsole->mKeep.mBackButtonBlocked = 1;
             }
             break;
         case 4:
-            CreateConsole(6, v1);
+            CreateConsole(6, heap);
             RequestScriptScene(0x13);
             break;
         case 0xc002:
-            func_020e3078(v1, v9->mUnk_06, data_02159e74->mUnk_00);
+            func_020e3078(heap, sceneSetup->mUnk_06, data_02159e74->mUnk_00);
             break;
         case 0x8003:
-            CreateConsole(5, v1);
+            CreateConsole(5, heap);
             RequestScriptScene(0xf);
             break;
         case 2:
-            CreateConsole(0, v1);
+            CreateConsole(0, heap);
             RequestDogSelectScene();
             ResetKeepButtons();
             break;
         case 7:
-            CreateConsole(0, v1);
+            CreateConsole(0, heap);
             RequestWallpaperScene();
             gConsole->mKeep.mBackButtonBlocked = 1;
             break;
         case 8:
-            CreateConsole(3, v1);
+            CreateConsole(3, heap);
             ConsoleRequestHomeClockScene();
             ResetKeepButtons();
             break;
         case 0x10:
-            CreateConsole(0xc, v1);
+            CreateConsole(0xc, heap);
             func_020f8664();
             ResetKeepButtons();
             break;
         case 9:
-            CreateConsole(0xf, v1);
+            CreateConsole(0xf, heap);
             break;
         case 0xc:
-            CreateConsole(0xb, v1);
+            CreateConsole(0xb, heap);
             ResetKeepButtons();
             gConsole->mKeep.mBackButtonBlocked = 1;
             func_020f97b8();
             break;
         case 0xa:
         case 0xb:
-            CreateConsole(4, v1);
+            CreateConsole(4, heap);
             RequestHomeScene();
             break;
         case 0x12:
-            CreateConsole(0xe, v1);
+            CreateConsole(0xe, heap);
             RequestHomeScene();
             break;
         case 0xd:
-            CreateConsole(0xa, v1);
+            CreateConsole(0xa, heap);
             RequestKennelTopScene();
             break;
         case 0xe:
-            CreateConsole(9, v1);
+            CreateConsole(9, heap);
             RequestDogHotelTopScene();
             break;
         case 0:
-            CreateConsole(0, v1);
+            CreateConsole(0, heap);
             break;
         case 0x11:
-            CreateConsole(0, v1);
+            CreateConsole(0, heap);
             RequestWallpaperScene();
             gConsole->mKeep.mBackButtonBlocked = 1;
             gConsole->mKeep.mOtherButtonsHidden = 1;
             break;
         case 0x8005:
-            CreateConsole(0, v1);
+            CreateConsole(0, heap);
             RequestWallpaperScene();
             gConsole->mKeep.mBackButtonBlocked = 1;
             gConsole->mKeep.mOtherButtonsHidden = 1;
             break;
         case 6:
-            CreateConsole(0, v1);
+            CreateConsole(0, heap);
             RequestWallpaperScene();
             break;
         default:
-            CreateConsole(0, v1);
+            CreateConsole(0, heap);
             RequestHomeScene();
             break;
     }
@@ -939,12 +940,12 @@ s32 func_020d6808(void *a0) {
     if ((data_02159e88->mUnk_04 & 1) != 0) {
         gMessageWindow->mUnk_a8 = 0;
     } else {
-        func_020d44f4();
+        UploadMessageWindow();
     }
-    data_02159e74->mUnk_08 = func_020d7678(v1);
-    v11 = data_02159e7c->mUnk_00;
-    if (v11 == 9 || v11 == 0xc) {
-        func_ov004_02161a8c(v1);
+    data_02159e74->mUnk_08 = CreateFieldView3d(heap);
+    viewKind = data_02159e7c->mUnk_00;
+    if (viewKind == 9 || viewKind == 0xc) {
+        func_ov004_02161a8c(heap);
         if (data_02159ea8->mUnk_04 != 0) {
             func_ov004_0215a61c();
         }
@@ -952,30 +953,30 @@ s32 func_020d6808(void *a0) {
             func_ov004_0215a174();
         }
     }
-    func_02111fc4(v1);
+    func_02111fc4(heap);
     func_02111ea4(0);
-    v12 = gLoadedOverlayIndex == 0x17 ? func_ov005_02162f64() != 0 : 0;
-    if (v12 != 0) {
-        v13 = data_02159e7c->mUnk_10;
-        b4.mUnk_00 = 0;
-        b4.mUnk_02 = v13;
-        AddItem(&b4, -1);
-        v14 = data_02159e7c;
-        func_ov005_02162a24(v14->mUnk_0e, v14->mUnk_10);
+    hasBathOverlay = gLoadedOverlayIndex == 0x17 ? func_ov005_02162f64() != NULL : 0;
+    if (hasBathOverlay != 0) {
+        itemId = data_02159e7c->mUnk_10;
+        item.mUnk_00 = 0;
+        item.mUnk_02 = itemId;
+        AddItem(&item, -1);
+        bathSetup = data_02159e7c;
+        func_ov005_02162a24(bathSetup->mUnk_0e, bathSetup->mUnk_10);
     }
-    func_020034ac(v1);
+    func_020034ac(heap);
     if ((data_02159e7c->mUnk_00 & 0x8000) == 0) {
         StartMicListening();
     }
-    v15 = data_02159e7c;
-    v16 = v15->mUnk_00;
-    switch (v16) {
+    soundSetup = data_02159e7c;
+    soundKind = soundSetup->mUnk_00;
+    switch (soundKind) {
         case 0xa:
             func_0208d438(0x1f, 0x7f);
             break;
         case 0:
-            v17 = v15->mUnk_0c + 1;
-            switch (v17) {
+            activity = soundSetup->mUnk_0c + 1;
+            switch (activity) {
                 case 0:
                 case 9:
                 case 0xa:
@@ -991,7 +992,7 @@ s32 func_020d6808(void *a0) {
                     }
                     break;
                 case 0xc:
-                    if (v15->mUnk_12 != 0) {
+                    if (soundSetup->mUnk_12 != 0) {
                         func_0208d438(0x1f, 0x7f);
                     }
                     break;
@@ -1013,10 +1014,10 @@ s32 func_020d6808(void *a0) {
             }
             break;
         case 0xc:
-            v18 = v15->mUnk_20[v15->mUnk_1c].mUnk_10;
-            switch (v18) {
+            slotValue = soundSetup->mUnk_20[soundSetup->mUnk_1c].mUnk_10;
+            switch (slotValue) {
                 default:
-                    if (v18 == 2) {
+                    if (slotValue == 2) {
                         func_0208e084(0x23, 0x7f, 0);
                     }
                     break;
@@ -1046,8 +1047,8 @@ s32 func_020d6808(void *a0) {
             func_0208f2fc(0, 0x50, 0x3c);
             break;
         case 0x11:
-            v19 = v15->mUnk_1a;
-            switch (v19) {
+            eventKind = soundSetup->mUnk_1a;
+            switch (eventKind) {
                 case 2:
                     func_020893f8(1);
                     break;

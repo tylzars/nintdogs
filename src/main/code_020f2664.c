@@ -146,7 +146,7 @@ void PrintObjTextBox(s32 layer, struct TextBox *boxes, s32 key, struct Unk020861
     struct Unk020861a4Z posY;
     u8 drawState[24];
 
-    font = data_02159e5c;
+    font = gFont;
     ClearHalfwords(&posX, sizeof(posX));
     ClearHalfwords(&posY, sizeof(posY));
     box = boxes;

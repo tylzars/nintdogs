@@ -123,7 +123,7 @@ void InitDogColorSelectScene(struct DogColorSelectScene *scene) {
     SetCellVisible(2, 8, 0);
     SetCellVisible(2, 0x12, 0);
     func_020a5bf0();
-    func_020d2c38();
+    CloseMessageWindow();
     ResetKeepButtons();
     ShowMoneyCounter();
     SetKeepTouchEnabled(0);
@@ -298,7 +298,7 @@ void UpdateDogColorSelectSceneLeave(void) {
         if (func_02003a50() == 0) {
             return;
         }
-        func_020d61fc();
+        ReleaseColorSelectDogs();
         func_020a5bf0();
         gConsole->mLeaveDone = 1;
     } else {

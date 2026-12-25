@@ -170,7 +170,7 @@ void UpdateKennelTopSceneMain(struct KennelTopScene *scene) {
             scene->mStateFrames = 0;
             if (scene->mChoice == 0) {
                 RequestShopScene(4);
-                func_020d2c38();
+                CloseMessageWindow();
                 return;
             }
             data_02159e74->mUnk_04->mUnk_0a = -3;
@@ -185,7 +185,7 @@ void UpdateKennelTopSceneMain(struct KennelTopScene *scene) {
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
-            func_020d2c64(8, 0x238c, 1, 0, 1);
+            OpenMessageWindow(8, 0x238c, 1, 0, 1);
             scene->mState = 2;
             return;
         case 0:
@@ -220,12 +220,12 @@ void SetupKennelTopSceneEnter(struct KennelTopScene *scene) {
     }
     if (*greetingShown == 0) {
         if (HasAnyDog() == 0 && gKennelIntroShown == 0) {
-            func_020d2c64(8, 0x235a, 0, 0, 0);
+            OpenMessageWindow(8, 0x235a, 0, 0, 0);
             gConsole->mFadeLevel = 0x10;
             gKennelIntroShown = TRUE;
             scene->mShowsIntro = TRUE;
         } else {
-            func_020d2c64(8, 0x238c, 0, 0, 1);
+            OpenMessageWindow(8, 0x238c, 0, 0, 1);
         }
         *greetingShown = TRUE;
     }

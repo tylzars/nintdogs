@@ -70,7 +70,7 @@ void func_020e4110(struct Unk0203b934_108 *a0) {
                         a0->mUnk_100 = 3;
                     } else {
                         a0->mUnk_2a = 1;
-                        func_020d2c64(0, 0x452, 0, 0, 0);
+                        OpenMessageWindow(0, 0x452, 0, 0, 0);
                     }
                     break;
                 case 2:

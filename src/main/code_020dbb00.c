@@ -471,7 +471,7 @@ void func_020dbb00(void *a0) {
         b16.mUnk_0c = 3;
     }
     if ((v2->mUnk_00 & 0x4000) == 0) {
-        func_020d4660(&b16);
+        EnableMessageWindowPlanes(&b16);
     }
     b16.mUnk_16 = 3;
     b16.mUnk_18 = 0x10;
@@ -506,7 +506,7 @@ void func_020dbb00(void *a0) {
         func_02005504(&v6->mUnk_78, 0, 0, 1, 0, 0);
     }
     if ((data_02159e7c->mUnk_00 & 0x4000) == 0) {
-        func_020d45fc(v6);
+        SetMessageWindowBgs(v6);
     }
     func_020054cc(v6, 0x10);
     func_020054c4(v6, 0x200010);

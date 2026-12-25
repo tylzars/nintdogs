@@ -55,7 +55,7 @@ struct Unk0200562c *CreateRelayDisplay(struct Unk0207d42cB **heap) {
     params.mUnk_06 = 1;
     params.mUnk_08 = 0;
     params.mUnk_0a = 1;
-    func_020d4660(&params);
+    EnableMessageWindowPlanes(&params);
     params.mUnk_04 = 0x12;
     params.mUnk_0c = 0;
     params.mUnk_16 = 3;
@@ -71,7 +71,7 @@ struct Unk0200562c *CreateRelayDisplay(struct Unk0207d42cB **heap) {
     func_020055cc(&display->mUnk_78, 2, 0, 0, 0, 5, 1, 0);
     func_020054cc(display, 0x10);
     func_020054c4(display, 0x200010);
-    func_020d45fc(display);
+    SetMessageWindowBgs(display);
     return display;
 }
 
@@ -129,7 +129,7 @@ void InitRelayScreen(void) {
     direction = &camera->mForward;
     func_02006a20(direction, direction);
     gRelayScreen->mScene = scene;
-    func_020d44f4();
+    UploadMessageWindow();
     gRelayScreen->mSubOam = func_02006cb4(heap, 0x80);
     oam = gRelayScreen->mSubOam;
     oam->mUnk_02 = 0;
@@ -318,8 +318,8 @@ void UpdateRelayFinish(void) {
             func_020ce664(gRelayRecvRecord);
         }
         func_020ce660();
-        func_020d2c64(0, 0x4b1, 0, 0, 0);
-        func_020d1bc4(0, 0, 0);
+        OpenMessageWindow(0, 0x4b1, 0, 0, 0);
+        WriteSaveEntryFooter(0, 0, 0);
         StartSaveQueue();
         QueueSaveEntry(0, 0, 0, 1);
         gRelayExchangeCount++;
@@ -333,7 +333,7 @@ void UpdateRelayScreen(void) {
     switch (gRelayState) {
         case RELAY_STATE_WAIT_OFF:
             if (IsRelayP2pHardwareOff() != 0 && AdvanceSaveQueue() != 0) {
-                func_020d2c38();
+                CloseMessageWindow();
                 SetRelayState(RELAY_STATE_ENABLE);
             }
             break;

@@ -6,5 +6,5 @@
 
 void main(void) {
     func_0200303c();
-    func_02003008(func_020d59e0);
+    func_02003008(RunGame);
 }

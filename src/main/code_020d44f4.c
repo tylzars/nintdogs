@@ -24,226 +24,226 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
-char *data_02143cd8 = "/MsgWin/msgwin.narc";
-void *data_02143cd4 = "MSW";
-char *data_02143cf0[5] = {
-    data_02143d04, data_02143d4c, data_02143d1c, data_02143d34, data_02143d68,
+char *gMsgWinNarcPath = "/MsgWin/msgwin.narc";
+void *gMsgWinArchiveName = "MSW";
+char *gMsgWinScreenNames[5] = {
+    gSystem00NscrName, gSystem0102NscrName, gSystem03NscrName, gSystem04NscrName, gSystem0507NscrName,
 };
-char data_02143d04[] = "/ht_txt_system_00.NSCR";
-char data_02143d1c[] = "/ht_txt_system_03.NSCR";
-char data_02143d34[] = "/ht_txt_system_04.NSCR";
-char data_02143d4c[] = "/ht_txt_system_01_02.NSCR";
-char data_02143d68[] = "/ht_txt_system_05_07.NSCR";
+char gSystem00NscrName[] = "/ht_txt_system_00.NSCR";
+char gSystem03NscrName[] = "/ht_txt_system_03.NSCR";
+char gSystem04NscrName[] = "/ht_txt_system_04.NSCR";
+char gSystem0102NscrName[] = "/ht_txt_system_01_02.NSCR";
+char gSystem0507NscrName[] = "/ht_txt_system_05_07.NSCR";
 
 struct MessageWindow *gMessageWindow;
 
-void func_020d4cd8(struct MessageWindow *a0) {
-    if ((a0->mUnk_78 & 1) != 0) {
+void FinishMessageWindowSlideIn(struct MessageWindow *window) {
+    if ((window->mUnk_78 & MESSAGE_WINDOW_SCREEN_MAIN) != 0) {
         reg_GX_DISPCNT &= ~0xe000;
-        reg_G2_BG3OFS = 0x1ff0000 & (a0->mUnk_92 << 0x10);
+        reg_G2_BG3OFS = 0x1ff0000 & (window->mUnk_92 << 0x10);
     }
-    if ((a0->mUnk_78 & 2) != 0) {
+    if ((window->mUnk_78 & MESSAGE_WINDOW_SCREEN_SUB) != 0) {
         reg_GXS_DB_DISPCNT &= ~0xe000;
-        reg_G2S_DB_BG0OFS = 0x1ff0000 & (a0->mUnk_92 << 0x10);
+        reg_G2S_DB_BG0OFS = 0x1ff0000 & (window->mUnk_92 << 0x10);
     }
-    if (a0->mUnk_74 != 0) {
-        G2x_ChangeBlendBrightness_(&reg_G2_BLDCNT, a0->mUnk_90);
+    if (window->mUnk_74 != 0) {
+        G2x_ChangeBlendBrightness_(&reg_G2_BLDCNT, window->mUnk_90);
         return;
     }
-    G2x_ChangeBlendBrightness_(&reg_G2S_DB_BLDCNT, a0->mUnk_90);
+    G2x_ChangeBlendBrightness_(&reg_G2S_DB_BLDCNT, window->mUnk_90);
 }
 
-static inline u32 func_020d4b70_inline(u32 a0, u32 a1, s32 a2) {
-    s32 v1;
+static inline u32 ComputeWindowControl(u32 control, u32 planes, s32 hasEffect) {
+    s32 value;
 
-    v1 = (a0 & ~0x3f) | a1;
-    if (a2) {
-        v1 |= 0x20;
+    value = (control & ~0x3f) | planes;
+    if (hasEffect) {
+        value |= 0x20;
     }
-    return v1;
+    return value;
 }
 
-void func_020d4b70(struct MessageWindow *a0) {
-    if ((a0->mUnk_78 & 1) != 0) {
+void SetupMessageWindowSlideOut(struct MessageWindow *window) {
+    if ((window->mUnk_78 & MESSAGE_WINDOW_SCREEN_MAIN) != 0) {
         reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x2000;
-        reg_G2_WININ = func_020d4b70_inline(reg_G2_WININ, 0x1f, 1);
-        reg_G2_WINOUT = func_020d4b70_inline(reg_G2_WINOUT, 0x17, 1);
+        reg_G2_WININ = ComputeWindowControl(reg_G2_WININ, 0x1f, 1);
+        reg_G2_WINOUT = ComputeWindowControl(reg_G2_WINOUT, 0x17, 1);
         reg_G2_WIN0H = 0xff;
         reg_G2_WIN0V = 0xbf;
-        reg_G2_BG3OFS = 0x1ff0000 & (a0->mUnk_92 << 0x10);
+        reg_G2_BG3OFS = 0x1ff0000 & (window->mUnk_92 << 0x10);
     }
-    if ((a0->mUnk_78 & 2) != 0) {
+    if ((window->mUnk_78 & MESSAGE_WINDOW_SCREEN_SUB) != 0) {
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x2000;
-        reg_G2S_DB_WININ = func_020d4b70_inline(reg_G2S_DB_WININ, 0x1f, 1);
-        reg_G2S_DB_WINOUT = func_020d4b70_inline(reg_G2S_DB_WINOUT, 0x1e, 1);
+        reg_G2S_DB_WININ = ComputeWindowControl(reg_G2S_DB_WININ, 0x1f, 1);
+        reg_G2S_DB_WINOUT = ComputeWindowControl(reg_G2S_DB_WINOUT, 0x1e, 1);
         reg_G2S_DB_WIN0H = 0xff;
         reg_G2S_DB_WIN0V = 0xbf;
-        reg_G2S_DB_BG0OFS = 0x1ff0000 & (a0->mUnk_92 << 0x10);
+        reg_G2S_DB_BG0OFS = 0x1ff0000 & (window->mUnk_92 << 0x10);
     }
-    if (a0->mUnk_74 != 0) {
-        G2x_ChangeBlendBrightness_(&reg_G2_BLDCNT, a0->mUnk_90);
+    if (window->mUnk_74 != 0) {
+        G2x_ChangeBlendBrightness_(&reg_G2_BLDCNT, window->mUnk_90);
         return;
     }
-    G2x_ChangeBlendBrightness_(&reg_G2S_DB_BLDCNT, a0->mUnk_90);
+    G2x_ChangeBlendBrightness_(&reg_G2S_DB_BLDCNT, window->mUnk_90);
 }
 
-void func_020d4a88(struct MessageWindow *a0) {
-    s32 v1;
-    s32 v2;
+void UpdateMessageWindowSlideOut(struct MessageWindow *window) {
+    s32 mainBottom;
+    s32 subBottom;
 
-    if ((a0->mUnk_78 & 1) != 0) {
-        v1 = 0xc0 - a0->mUnk_92;
+    if ((window->mUnk_78 & MESSAGE_WINDOW_SCREEN_MAIN) != 0) {
+        mainBottom = 0xc0 - window->mUnk_92;
         reg_G2_WIN0H = 0xff;
-        reg_G2_WIN0V = v1 & 0xff;
-        reg_G2_BG3OFS = 0x1ff0000 & (a0->mUnk_92 << 0x10);
+        reg_G2_WIN0V = mainBottom & 0xff;
+        reg_G2_BG3OFS = 0x1ff0000 & (window->mUnk_92 << 0x10);
     }
-    if ((a0->mUnk_78 & 2) != 0) {
-        v2 = 0xc0 - a0->mUnk_92;
+    if ((window->mUnk_78 & MESSAGE_WINDOW_SCREEN_SUB) != 0) {
+        subBottom = 0xc0 - window->mUnk_92;
         reg_G2S_DB_WIN0H = 0xff;
-        reg_G2S_DB_WIN0V = v2 & 0xff;
-        reg_G2S_DB_BG0OFS = 0x1ff0000 & (a0->mUnk_92 << 0x10);
+        reg_G2S_DB_WIN0V = subBottom & 0xff;
+        reg_G2S_DB_BG0OFS = 0x1ff0000 & (window->mUnk_92 << 0x10);
     }
-    if (a0->mUnk_74 != 0) {
-        G2x_ChangeBlendBrightness_(&reg_G2_BLDCNT, a0->mUnk_90);
+    if (window->mUnk_74 != 0) {
+        G2x_ChangeBlendBrightness_(&reg_G2_BLDCNT, window->mUnk_90);
         return;
     }
-    G2x_ChangeBlendBrightness_(&reg_G2S_DB_BLDCNT, a0->mUnk_90);
+    G2x_ChangeBlendBrightness_(&reg_G2S_DB_BLDCNT, window->mUnk_90);
 }
 
-void func_020d49c8(struct MessageWindow *a0) {
-    if ((a0->mUnk_78 & 1) != 0) {
+void FinishMessageWindowSlideOut(struct MessageWindow *window) {
+    if ((window->mUnk_78 & MESSAGE_WINDOW_SCREEN_MAIN) != 0) {
         reg_GX_DISPCNT &= ~0x800;
         reg_GX_DISPCNT &= ~0xe000;
         reg_G2_BG3OFS = 0;
     }
-    if ((a0->mUnk_78 & 2) != 0) {
+    if ((window->mUnk_78 & MESSAGE_WINDOW_SCREEN_SUB) != 0) {
         reg_GXS_DB_DISPCNT &= ~0x100;
         reg_GXS_DB_DISPCNT &= ~0xe000;
         reg_G2S_DB_BG0OFS = 0;
     }
-    if (a0->mUnk_74 != 0) {
-        G2x_ChangeBlendBrightness_(&reg_G2_BLDCNT, a0->mUnk_90);
+    if (window->mUnk_74 != 0) {
+        G2x_ChangeBlendBrightness_(&reg_G2_BLDCNT, window->mUnk_90);
         return;
     }
-    G2x_ChangeBlendBrightness_(&reg_G2S_DB_BLDCNT, a0->mUnk_90);
+    G2x_ChangeBlendBrightness_(&reg_G2S_DB_BLDCNT, window->mUnk_90);
 }
 
-static inline NNSG2dBinaryFileHeader *func_020d467c_inline(char *a0, const char *a1) {
-    snprintf(a0, 0x40, "%s:%s", data_02143cd4, a1);
-    return ArchiveFileGetAddress(a0);
+static inline NNSG2dBinaryFileHeader *FindMessageWindowFile(char *path, const char *name) {
+    snprintf(path, 0x40, "%s:%s", gMsgWinArchiveName, name);
+    return ArchiveFileGetAddress(path);
 }
 
-void func_020d467c(void *a0) {
-    s32 v24;
-    struct Unk02007344 *v23;
-    struct Unk02007344 *v21;
-    struct MessageWindow *v1;
-    s16 v18;
-    s32 v20;
-    struct Unk02007344 *v16;
+void InitMessageWindow(void *heap) {
+    s32 singleColor;
+    struct Unk02007344 *singleCanvas;
+    struct Unk02007344 *choiceCanvas;
+    struct MessageWindow *window;
+    s16 choiceIndex;
+    s32 choiceColor;
+    struct Unk02007344 *textCanvas;
     s32 v15;
-    u16 *v13;
-    s32 v14;
-    s32 v12;
-    u16 v11;
-    struct Unk0209b160B *v7;
-    u32 v8;
-    s16 v4;
-    struct Unk0209b160B **v5;
-    void *v6;
-    NNSG2dBinaryFileHeader *v3;
-    NNSG2dBinaryFileHeader *v2;
-    const u8 *v17;
-    volatile u16 b4;
-    volatile u16 b6;
-    volatile u16 b8;
-    char b10[64];
-    char b74[64];
-    u8 b138[64];
+    u16 *mapEntries;
+    s32 column;
+    s32 row;
+    u16 tile;
+    struct Unk0209b160B *animScreen;
+    u32 entryIndex;
+    s16 screenIndex;
+    struct Unk0209b160B **screenSlot;
+    void *pathBuffer;
+    NNSG2dBinaryFileHeader *paletteFile;
+    NNSG2dBinaryFileHeader *charFile;
+    const u8 *colorTable;
+    volatile u16 textFill;
+    volatile u16 choiceFill;
+    volatile u16 singleFill;
+    char charPath[64];
+    char palettePath[64];
+    u8 screenPath[64];
 
-    v1 = func_020038a8(a0, 0xb0);
-    LoadArchiveToHeap(a0, data_02143cd4, data_02143cd8);
-    v2 = func_020d467c_inline(b10, "/ht_txt_system_00_01.NCGR");
-    v3 = func_020d467c_inline(b74, "/ht_txt_system_00.NCLR");
-    func_02073978(v2, &v1->mUnk_00);
-    v1->mUnk_18 = func_02006b68(v3);
-    MIi_CpuCopy16(OFFSET_PTR(void, v1->mUnk_18->mRawData, 0x1c0), v1->mUnk_1c, 0x40);
-    v5 = &v1->mUnk_04;
-    v6 = b138;
-    for (v4 = 0; v4 < 5; v4++) {
-        NNS_G2dGetUnpackedScreenData(func_020d467c_inline(v6, data_02143cf0[v4]), v5);
-        if (v4 == 4) {
-            v7 = (&v1->mUnk_04)[v4];
-            for (v8 = 0; v8 < (v7->mUnk_08 >> 1); v8++) {
-                ((u16 *) v7->mUnk_0c)[v8] += 0xc0;
+    window = func_020038a8(heap, 0xb0);
+    LoadArchiveToHeap(heap, gMsgWinArchiveName, gMsgWinNarcPath);
+    charFile = FindMessageWindowFile(charPath, "/ht_txt_system_00_01.NCGR");
+    paletteFile = FindMessageWindowFile(palettePath, "/ht_txt_system_00.NCLR");
+    func_02073978(charFile, &window->mUnk_00);
+    window->mUnk_18 = func_02006b68(paletteFile);
+    MIi_CpuCopy16(OFFSET_PTR(void, window->mUnk_18->mRawData, 0x1c0), window->mUnk_1c, 0x40);
+    screenSlot = &window->mUnk_04;
+    pathBuffer = screenPath;
+    for (screenIndex = 0; screenIndex < 5; screenIndex++) {
+        NNS_G2dGetUnpackedScreenData(FindMessageWindowFile(pathBuffer, gMsgWinScreenNames[screenIndex]), screenSlot);
+        if (screenIndex == 4) {
+            animScreen = (&window->mUnk_04)[screenIndex];
+            for (entryIndex = 0; entryIndex < (animScreen->mUnk_08 >> 1); entryIndex++) {
+                ((u16 *) animScreen->mUnk_0c)[entryIndex] += 0xc0;
             }
         }
-        v5++;
+        screenSlot++;
     }
-    v11 = 0;
-    v13 = (u16 *) v1->mUnk_04->mUnk_0c;
-    for (v12 = 0; v12 < 0xa; v12++) {
-        for (v14 = 0; v14 < 0x12; v14++) {
-            (v13 + ((v12 + 5) << 5) + v14)[7] = v11 | 0xe000;
-            v11++;
+    tile = 0;
+    mapEntries = (u16 *) window->mUnk_04->mUnk_0c;
+    for (row = 0; row < 0xa; row++) {
+        for (column = 0; column < 0x12; column++) {
+            (mapEntries + ((row + 5) << 5) + column)[7] = tile | 0xe000;
+            tile++;
         }
     }
-    v16 = func_020073e4(a0, 0x12, 0xa, 0);
-    b4 = 0xffff;
-    MIi_CpuClear16(b4, v16->mUnk_00.mUnk_00, v16->mUnk_10);
-    v17 = data_02130f94;
-    v1->mUnk_5c = v16;
-    for (v18 = 0; v18 < 2; v18++) {
-        v20 = *v17;
-        v21 = func_020073e4(a0, 8, 2, 0);
-        b6 = v20 | ((v20 << 0xc) | (v20 << 8) | (v20 << 4));
-        MIi_CpuClear16(b6, v21->mUnk_00.mUnk_00, v21->mUnk_10);
-        (&v1->mUnk_60)[v18] = v21;
-        v17++;
+    textCanvas = func_020073e4(heap, 0x12, 0xa, 0);
+    textFill = 0xffff;
+    MIi_CpuClear16(textFill, textCanvas->mUnk_00.mUnk_00, textCanvas->mUnk_10);
+    colorTable = gChoiceColorIndices;
+    window->mUnk_5c = textCanvas;
+    for (choiceIndex = 0; choiceIndex < 2; choiceIndex++) {
+        choiceColor = *colorTable;
+        choiceCanvas = func_020073e4(heap, 8, 2, 0);
+        choiceFill = choiceColor | ((choiceColor << 0xc) | (choiceColor << 8) | (choiceColor << 4));
+        MIi_CpuClear16(choiceFill, choiceCanvas->mUnk_00.mUnk_00, choiceCanvas->mUnk_10);
+        (&window->mUnk_60)[choiceIndex] = choiceCanvas;
+        colorTable++;
     }
-    v23 = func_020073e4(a0, 0x10, 2, 0);
-    v24 = data_02130f94[0];
-    b8 = v24 | ((v24 << 0xc) | (v24 << 8) | (v24 << 4));
-    MIi_CpuClear16(b8, v23->mUnk_00.mUnk_00, v23->mUnk_10);
-    v1->mUnk_68 = v23;
-    v1->mState = 0;
-    v1->mUnk_6e = 0;
-    v1->mUnk_70 = 0;
-    v1->mUnk_72 = 0;
-    v1->mUnk_74 = 0;
-    v1->mUnk_76 = 0;
-    v1->mUnk_78 = 0;
-    v1->mFileIndex = 0xffff;
-    v1->mMessageId = -1;
-    v1->mUnk_80 = -1;
-    v1->mUnk_84 = 0;
-    v1->mMessages = 0;
-    v1->mUnk_8c = 0;
-    v1->mUnk_90 = 0;
-    v1->mUnk_92 = 0;
-    v1->mUnk_94 = -1;
-    v1->mUnk_96 = -1;
-    v1->mUnk_98 = 0;
-    v1->mChoice = -1;
-    v1->mUnk_9c = -1;
-    v1->mUnk_a0 = 0;
-    v1->mIsClosed = 0;
-    v1->mUnk_a8 = 0;
-    v1->mUnk_ac = 0;
-    gMessageWindow = v1;
+    singleCanvas = func_020073e4(heap, 0x10, 2, 0);
+    singleColor = gChoiceColorIndices[0];
+    singleFill = singleColor | ((singleColor << 0xc) | (singleColor << 8) | (singleColor << 4));
+    MIi_CpuClear16(singleFill, singleCanvas->mUnk_00.mUnk_00, singleCanvas->mUnk_10);
+    window->mUnk_68 = singleCanvas;
+    window->mState = 0;
+    window->mUnk_6e = 0;
+    window->mUnk_70 = 0;
+    window->mUnk_72 = 0;
+    window->mUnk_74 = 0;
+    window->mUnk_76 = 0;
+    window->mUnk_78 = 0;
+    window->mFileIndex = 0xffff;
+    window->mMessageId = -1;
+    window->mUnk_80 = -1;
+    window->mUnk_84 = NULL;
+    window->mMessages = NULL;
+    window->mUnk_8c = NULL;
+    window->mUnk_90 = 0;
+    window->mUnk_92 = 0;
+    window->mUnk_94 = -1;
+    window->mUnk_96 = -1;
+    window->mUnk_98 = 0;
+    window->mChoice = -1;
+    window->mUnk_9c = -1;
+    window->mUnk_a0 = 0;
+    window->mIsClosed = 0;
+    window->mUnk_a8 = 0;
+    window->mUnk_ac = 0;
+    gMessageWindow = window;
 }
 
-void func_020d4660(struct Unk02005e08 *a0) {
-    a0->mUnk_02 |= 8;
-    a0->mUnk_04 |= 1;
+void EnableMessageWindowPlanes(struct Unk02005e08 *displayParams) {
+    displayParams->mUnk_02 |= 8;
+    displayParams->mUnk_04 |= 1;
 }
 
-void func_020d45fc(struct Unk0200562c *a0) {
-    func_0200557c(&a0->mUnk_2c, 0, 0, 0, 0, 4, 0);
-    func_020055fc(&a0->mUnk_78, 0, 0, 0, 0, 4, 0, 0);
+void SetMessageWindowBgs(struct Unk0200562c *display) {
+    func_0200557c(&display->mUnk_2c, 0, 0, 0, 0, 4, 0);
+    func_020055fc(&display->mUnk_78, 0, 0, 0, 0, 4, 0, 0);
 }
 
-void func_020d44f4(void) {
+void UploadMessageWindow(void) {
     gMessageWindow->mState = 0;
     gMessageWindow->mFileIndex = 0xffff;
     GX_LoadBGPltt(gMessageWindow->mUnk_1c, 0x1c0, 0x40);

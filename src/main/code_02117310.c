@@ -186,5 +186,5 @@ void func_02117310(struct ItemObject *a0, struct Unk0207d42cB **a1, s32 a2) {
     if (a0->mStatus.mKind != 0x64) {
         return;
     }
-    func_020d2c64(2, 0xdac, 1, 0, 1);
+    OpenMessageWindow(2, 0xdac, 1, 0, 1);
 }

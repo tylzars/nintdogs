@@ -27,228 +27,235 @@
 #include "main/code_020d44f4.h"
 #include "main/code_020d4d94.h"
 
-static inline void func_020d2d84_inline2(s32 a0, struct Unk0209b160B *a1, s32 a2) {
-    if (a0 != 0) {
-        NNS_GfdRegisterNewVramTransferTask(0xb, 0x480, a1->mUnk_0c[0] + a2, 0x180);
+static inline void QueuePromptRows(s32 isMainScreen, struct Unk0209b160B *screen, s32 offset) {
+    if (isMainScreen != 0) {
+        NNS_GfdRegisterNewVramTransferTask(0xb, 0x480, screen->mUnk_0c[0] + offset, 0x180);
     } else {
-        NNS_GfdRegisterNewVramTransferTask(0x18, 0x480, a1->mUnk_0c[0] + a2, 0x180);
+        NNS_GfdRegisterNewVramTransferTask(0x18, 0x480, screen->mUnk_0c[0] + offset, 0x180);
     }
 }
 
-s32 func_020d3bb0(struct MessageWindow *a0) {
-    s32 v1;
-    enum { func_020d3bb0_enum } v5;
-    u16 *v2;
-    struct Unk02007344 *v3;
-    s32 v9;
-    struct Unk0209b160B *v10;
-    struct Unk0214cf5cB *v11;
-    struct Unk0209b160B *v12;
-    s32 v13;
-    struct Unk0214cf5cB *v14;
-    struct Unk0209b160B *v15;
-    struct Unk0209b160B *v16;
-    struct Unk0209b160B *v17;
-    struct Unk0209b160B *v18;
-    struct Unk0214cf5cB *v19;
-    struct Unk0209b160B *v20;
-    s32 v21;
-    struct Unk02007344 *v22;
-    u16 *v24;
-    struct Unk02007344 *v28;
-    struct Unk0209b160B *v29;
-    s16 v31;
-    struct Unk02007344 *v34;
-    u16 *v35;
-    s32 v37;
-    struct Unk02007344 *v39;
-    struct Unk02007344 *v40;
-    struct Unk0209b160B *v41;
-    s32 v44;
-    struct Unk020861a4Z b1;
-    volatile u16 b30;
-    volatile u16 b34;
-    volatile u16 b36;
-    struct Unk020861a4Z b89;
-    struct TagResult b48;
-    struct TagResult b68;
-    struct TagResult b88;
+BOOL PrintMessageWindow(struct MessageWindow *window) {
+    s32 fileIndex;
+    enum { func_020d3bb0_enum } noRequest;
+    u16 *text;
+    struct Unk02007344 *canvas;
+    s32 tagKind;
+    struct Unk0209b160B *waitScreen;
+    struct Unk0214cf5cB *animChars;
+    struct Unk0209b160B *animScreen;
+    s32 isButtonOnOtherScreen;
+    struct Unk0214cf5cB *buttonChars;
+    struct Unk0209b160B *baseScreen;
+    struct Unk0209b160B *buttonScreen;
+    struct Unk0209b160B *promptBaseScreen;
+    struct Unk0209b160B *otherButtonScreen;
+    struct Unk0214cf5cB *choiceChars;
+    struct Unk0209b160B *choiceBase;
+    s32 choiceCount;
+    struct Unk02007344 *singleCanvas;
+    u16 *singleText;
+    struct Unk02007344 *singleView;
+    struct Unk0209b160B *singleScreen;
+    s16 choiceIndex;
+    struct Unk02007344 *choiceCanvas;
+    u16 *choiceText;
+    s32 colorIndex;
+    struct Unk02007344 *leftCanvas;
+    struct Unk02007344 *rightCanvas;
+    struct Unk0209b160B *choiceScreen;
+    s32 soundKind;
+    struct Unk020861a4Z textPosY;
+    volatile u16 fill;
+    volatile u16 singleFill;
+    volatile u16 choiceFill;
+    struct Unk020861a4Z textPosX;
+    struct TagResult tagResult;
+    struct TagResult singleResult;
+    struct TagResult choiceResult;
 
-    v1 = a0->mFileIndex;
-    v5 = func_020d3bb0_enum;
-    if (v1 == 0xffff) {
-        return v5;
+    fileIndex = window->mFileIndex;
+    noRequest = func_020d3bb0_enum;
+    if (fileIndex == 0xffff) {
+        return noRequest;
     }
-    a0->mMessages = data_02159e30->mUnk_04[v1];
-    v2 = func_020cbbe8(a0->mMessages, a0->mMessageId, a0->mUnk_80);
-    v3 = a0->mUnk_5c;
-    b30 = 0xffff;
-    MIi_CpuClear16(b30, v3->mUnk_00.mUnk_00, v3->mUnk_10);
-    b89.mUnk_00 = data_02130f9c;
+    window->mMessages = data_02159e30->mUnk_04[fileIndex];
+    text = func_020cbbe8(window->mMessages, window->mMessageId, window->mUnk_80);
+    canvas = window->mUnk_5c;
+    fill = 0xffff;
+    MIi_CpuClear16(fill, canvas->mUnk_00.mUnk_00, canvas->mUnk_10);
+    textPosX.mUnk_00 = gMessagePosX;
     {
-        struct Unk020861a4Z b2 = {0};
+        struct Unk020861a4Z zeroPosY = {0};
 
-        b1 = b2;
+        textPosY = zeroPosY;
     }
-    b1.mUnk_00_0 = (0x50 - func_020cb534(data_02159e5c, v2, 5, a0->mUnk_84)) / 2;
-    a0->mUnk_a0 = func_020cacf0(&b48, data_02159e5c, a0->mUnk_5c, b89, b1, 1, 5, v2, 9, a0->mUnk_84);
-    a0->mUnk_78 = 0;
-    a0->mUnk_74 = a0->mUnk_76;
-    if (a0->mUnk_74 != 0) {
-        a0->mUnk_78 = a0->mUnk_78 | 1;
+    textPosY.mUnk_00_0 = (0x50 - func_020cb534(gFont, text, 5, window->mUnk_84)) / 2;
+    window->mUnk_a0 =
+        func_020cacf0(&tagResult, gFont, window->mUnk_5c, textPosX, textPosY, 1, 5, text, 9, window->mUnk_84);
+    window->mUnk_78 = 0;
+    window->mUnk_74 = window->mUnk_76;
+    if (window->mUnk_74 != 0) {
+        window->mUnk_78 = window->mUnk_78 | MESSAGE_WINDOW_SCREEN_MAIN;
     } else {
-        a0->mUnk_78 = a0->mUnk_78 | 2;
+        window->mUnk_78 = window->mUnk_78 | MESSAGE_WINDOW_SCREEN_SUB;
     }
-    a0->mUnk_96 = -1;
-    v9 = b48.mKind;
-    switch (v9) {
+    window->mUnk_96 = -1;
+    tagKind = tagResult.mKind;
+    switch (tagKind) {
         case 0:
-            a0->mUnk_94 = 0;
-            a0->mUnk_98 = b48.mUnk_02;
-            v10 = gMessageWindow->mUnk_04;
-            func_020d2d84_inline2(a0->mUnk_74, v10, 0x480);
+            window->mUnk_94 = 0;
+            window->mUnk_98 = tagResult.mUnk_02;
+            waitScreen = gMessageWindow->mUnk_04;
+            QueuePromptRows(window->mUnk_74, waitScreen, 0x480);
             break;
         case 3:
-            a0->mUnk_94 = 5;
-            a0->mUnk_98 = b48.mUnk_02;
-            a0->mUnk_70 = 0;
-            a0->mUnk_72 = 0;
-            v11 = gMessageWindow->mUnk_00;
-            if (a0->mUnk_74 != 0) {
-                NNS_GfdRegisterNewVramTransferTask(7, 0x1800, OFFSET_PTR(void, v11->mUnk_14, 0x800), 0x800);
+            window->mUnk_94 = 5;
+            window->mUnk_98 = tagResult.mUnk_02;
+            window->mUnk_70 = 0;
+            window->mUnk_72 = 0;
+            animChars = gMessageWindow->mUnk_00;
+            if (window->mUnk_74 != 0) {
+                NNS_GfdRegisterNewVramTransferTask(7, 0x1800, OFFSET_PTR(void, animChars->mUnk_14, 0x800), 0x800);
             } else {
-                NNS_GfdRegisterNewVramTransferTask(0x14, 0x1800, OFFSET_PTR(void, v11->mUnk_14, 0x800), 0x800);
+                NNS_GfdRegisterNewVramTransferTask(0x14, 0x1800, OFFSET_PTR(void, animChars->mUnk_14, 0x800), 0x800);
             }
-            v12 = gMessageWindow->mUnk_14;
-            func_020d2d84_inline2(a0->mUnk_74, v12, 0);
+            animScreen = gMessageWindow->mUnk_14;
+            QueuePromptRows(window->mUnk_74, animScreen, 0);
             break;
         case 1:
-            v13 = 0;
-            if (a0->mUnk_74 != 0) {
+            isButtonOnOtherScreen = 0;
+            if (window->mUnk_74 != 0) {
                 if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
-                    v13 = 1;
+                    isButtonOnOtherScreen = 1;
                 }
             } else if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
-                v13 = 1;
+                isButtonOnOtherScreen = 1;
             }
-            a0->mUnk_98 = 0;
-            if (v13 == 0) {
-                a0->mUnk_94 = 1;
-                v14 = gMessageWindow->mUnk_00;
-                if (a0->mUnk_74 != 0) {
-                    NNS_GfdRegisterNewVramTransferTask(7, 0x1800, v14->mUnk_14, 0x800);
+            window->mUnk_98 = 0;
+            if (isButtonOnOtherScreen == 0) {
+                window->mUnk_94 = 1;
+                buttonChars = gMessageWindow->mUnk_00;
+                if (window->mUnk_74 != 0) {
+                    NNS_GfdRegisterNewVramTransferTask(7, 0x1800, buttonChars->mUnk_14, 0x800);
                 } else {
-                    NNS_GfdRegisterNewVramTransferTask(0x14, 0x1800, v14->mUnk_14, 0x800);
+                    NNS_GfdRegisterNewVramTransferTask(0x14, 0x1800, buttonChars->mUnk_14, 0x800);
                 }
-                v15 = gMessageWindow->mUnk_04;
-                if (a0->mUnk_74 != 0) {
-                    NNS_GfdRegisterNewVramTransferTask(0xb, 0, v15->mUnk_0c[0], 0x800);
+                baseScreen = gMessageWindow->mUnk_04;
+                if (window->mUnk_74 != 0) {
+                    NNS_GfdRegisterNewVramTransferTask(0xb, 0, baseScreen->mUnk_0c[0], 0x800);
                 } else {
-                    NNS_GfdRegisterNewVramTransferTask(0x18, 0, v15->mUnk_0c[0], 0x800);
+                    NNS_GfdRegisterNewVramTransferTask(0x18, 0, baseScreen->mUnk_0c[0], 0x800);
                 }
-                v16 = gMessageWindow->mUnk_0c;
-                func_020d2d84_inline2(a0->mUnk_74, v16, 0x480);
+                buttonScreen = gMessageWindow->mUnk_0c;
+                QueuePromptRows(window->mUnk_74, buttonScreen, 0x480);
             } else {
-                a0->mUnk_78 = a0->mUnk_78 | 1;
-                a0->mUnk_78 = a0->mUnk_78 | 2;
-                a0->mUnk_94 = 2;
+                window->mUnk_78 = window->mUnk_78 | MESSAGE_WINDOW_SCREEN_MAIN;
+                window->mUnk_78 = window->mUnk_78 | MESSAGE_WINDOW_SCREEN_SUB;
+                window->mUnk_94 = 2;
                 NNS_GfdRegisterNewVramTransferTask(7, 0x1800, gMessageWindow->mUnk_00->mUnk_14, 0x800);
                 NNS_GfdRegisterNewVramTransferTask(0x14, 0x1800, gMessageWindow->mUnk_00->mUnk_14, 0x800);
-                v17 = gMessageWindow->mUnk_04;
-                func_020d2d84_inline2(a0->mUnk_74, v17, 0x480);
-                v18 = gMessageWindow->mUnk_0c;
-                if (a0->mUnk_74 == 0) {
-                    NNS_GfdRegisterNewVramTransferTask(0xb, 0, v18->mUnk_0c[0], 0x800);
+                promptBaseScreen = gMessageWindow->mUnk_04;
+                QueuePromptRows(window->mUnk_74, promptBaseScreen, 0x480);
+                otherButtonScreen = gMessageWindow->mUnk_0c;
+                if (window->mUnk_74 == 0) {
+                    NNS_GfdRegisterNewVramTransferTask(0xb, 0, otherButtonScreen->mUnk_0c[0], 0x800);
                 } else {
-                    NNS_GfdRegisterNewVramTransferTask(0x18, 0, v18->mUnk_0c[0], 0x800);
+                    NNS_GfdRegisterNewVramTransferTask(0x18, 0, otherButtonScreen->mUnk_0c[0], 0x800);
                 }
             }
             break;
         case 2:
-            a0->mUnk_98 = 0;
-            v19 = gMessageWindow->mUnk_00;
-            if (a0->mUnk_74 != 0) {
-                NNS_GfdRegisterNewVramTransferTask(7, 0x1800, v19->mUnk_14, 0x800);
+            window->mUnk_98 = 0;
+            choiceChars = gMessageWindow->mUnk_00;
+            if (window->mUnk_74 != 0) {
+                NNS_GfdRegisterNewVramTransferTask(7, 0x1800, choiceChars->mUnk_14, 0x800);
             } else {
-                NNS_GfdRegisterNewVramTransferTask(0x14, 0x1800, v19->mUnk_14, 0x800);
+                NNS_GfdRegisterNewVramTransferTask(0x14, 0x1800, choiceChars->mUnk_14, 0x800);
             }
-            v20 = gMessageWindow->mUnk_04;
-            if (a0->mUnk_74 != 0) {
-                NNS_GfdRegisterNewVramTransferTask(0xb, 0, v20->mUnk_0c[0], 0x800);
+            choiceBase = gMessageWindow->mUnk_04;
+            if (window->mUnk_74 != 0) {
+                NNS_GfdRegisterNewVramTransferTask(0xb, 0, choiceBase->mUnk_0c[0], 0x800);
             } else {
-                NNS_GfdRegisterNewVramTransferTask(0x18, 0, v20->mUnk_0c[0], 0x800);
+                NNS_GfdRegisterNewVramTransferTask(0x18, 0, choiceBase->mUnk_0c[0], 0x800);
             }
-            v21 = b48.mArgCount;
-            switch (v21) {
+            choiceCount = tagResult.mArgCount;
+            switch (choiceCount) {
                 case 1: {
-                    struct Unk020861a4Z b90;
-                    struct Unk020861a4Z b91;
+                    struct Unk020861a4Z singlePosX;
+                    struct Unk020861a4Z singlePosY;
 
-                    a0->mUnk_94 = 4;
-                    v22 = a0->mUnk_68;
-                    v24 = func_020cbc18(a0->mMessages, b48.mArgs[0]);
-                    b90.mUnk_00 = data_02130fa0;
-                    b91.mUnk_00 = data_02130fa4;
-                    b34 = data_02130f94[0] |
-                          ((data_02130f94[0] << 0xc) | (data_02130f94[0] << 8) | (data_02130f94[0] << 4));
-                    MIi_CpuClear16(b34, v22->mUnk_00.mUnk_00, v22->mUnk_10);
-                    func_020cacf0(&b68, data_02159e5c, v22, b90, b91, 1, 1, v24, 1, 0);
-                    v28 = a0->mUnk_68;
-                    if (a0->mUnk_74 != 0) {
-                        NNS_GfdRegisterNewVramTransferTask(7, 0x1c00, v28->mUnk_00.mUnk_00, v28->mUnk_10);
+                    window->mUnk_94 = 4;
+                    singleCanvas = window->mUnk_68;
+                    singleText = func_020cbc18(window->mMessages, tagResult.mArgs[0]);
+                    singlePosX.mUnk_00 = gSingleChoicePosX;
+                    singlePosY.mUnk_00 = gSingleChoicePosY;
+                    singleFill =
+                        gChoiceColorIndices[0] | ((gChoiceColorIndices[0] << 0xc) | (gChoiceColorIndices[0] << 8) |
+                                                  (gChoiceColorIndices[0] << 4));
+                    MIi_CpuClear16(singleFill, singleCanvas->mUnk_00.mUnk_00, singleCanvas->mUnk_10);
+                    func_020cacf0(&singleResult, gFont, singleCanvas, singlePosX, singlePosY, 1, 1, singleText, 1, 0);
+                    singleView = window->mUnk_68;
+                    if (window->mUnk_74 != 0) {
+                        NNS_GfdRegisterNewVramTransferTask(7, 0x1c00, singleView->mUnk_00.mUnk_00, singleView->mUnk_10);
                     } else {
-                        NNS_GfdRegisterNewVramTransferTask(0x14, 0x1c00, v28->mUnk_00.mUnk_00, v28->mUnk_10);
+                        NNS_GfdRegisterNewVramTransferTask(0x14, 0x1c00, singleView->mUnk_00.mUnk_00,
+                                                           singleView->mUnk_10);
                     }
-                    v29 = gMessageWindow->mUnk_08;
-                    func_020d2d84_inline2(a0->mUnk_74, v29, 0x180);
+                    singleScreen = gMessageWindow->mUnk_08;
+                    QueuePromptRows(window->mUnk_74, singleScreen, 0x180);
                     break;
                 }
                 case 2:
-                    a0->mUnk_94 = 3;
-                    for (v31 = 0; v31 < 2; v31++) {
-                        struct Unk020861a4Z b92;
-                        struct Unk020861a4Z b93;
+                    window->mUnk_94 = 3;
+                    for (choiceIndex = 0; choiceIndex < 2; choiceIndex++) {
+                        struct Unk020861a4Z choicePosX;
+                        struct Unk020861a4Z choicePosY;
 
-                        v34 = (&a0->mUnk_60)[v31];
-                        v35 = func_020cbc18(a0->mMessages, b48.mArgs[v31]);
-                        b92.mUnk_00 = data_02130fa8;
-                        b93.mUnk_00 = data_02130fac;
-                        v37 = data_02130f94[v31];
-                        b36 = v37 | ((v37 << 0xc) | (v37 << 8) | (v37 << 4));
-                        MIi_CpuClear16(b36, v34->mUnk_00.mUnk_00, v34->mUnk_10);
-                        func_020cacf0(&b88, data_02159e5c, v34, b92, b93, 1, 1, v35, 1, 0);
+                        choiceCanvas = (&window->mUnk_60)[choiceIndex];
+                        choiceText = func_020cbc18(window->mMessages, tagResult.mArgs[choiceIndex]);
+                        choicePosX.mUnk_00 = gChoicePosX;
+                        choicePosY.mUnk_00 = gChoicePosY;
+                        colorIndex = gChoiceColorIndices[choiceIndex];
+                        choiceFill = colorIndex | ((colorIndex << 0xc) | (colorIndex << 8) | (colorIndex << 4));
+                        MIi_CpuClear16(choiceFill, choiceCanvas->mUnk_00.mUnk_00, choiceCanvas->mUnk_10);
+                        func_020cacf0(&choiceResult, gFont, choiceCanvas, choicePosX, choicePosY, 1, 1, choiceText, 1,
+                                      0);
                     }
-                    v39 = a0->mUnk_60;
-                    if (a0->mUnk_74 != 0) {
-                        NNS_GfdRegisterNewVramTransferTask(7, 0x1c00, v39->mUnk_00.mUnk_00, v39->mUnk_10);
+                    leftCanvas = window->mUnk_60;
+                    if (window->mUnk_74 != 0) {
+                        NNS_GfdRegisterNewVramTransferTask(7, 0x1c00, leftCanvas->mUnk_00.mUnk_00, leftCanvas->mUnk_10);
                     } else {
-                        NNS_GfdRegisterNewVramTransferTask(0x14, 0x1c00, v39->mUnk_00.mUnk_00, v39->mUnk_10);
+                        NNS_GfdRegisterNewVramTransferTask(0x14, 0x1c00, leftCanvas->mUnk_00.mUnk_00,
+                                                           leftCanvas->mUnk_10);
                     }
-                    v40 = a0->mUnk_64;
-                    if (a0->mUnk_74 != 0) {
-                        NNS_GfdRegisterNewVramTransferTask(7, 0x1e00, v40->mUnk_00.mUnk_00, v40->mUnk_10);
+                    rightCanvas = window->mUnk_64;
+                    if (window->mUnk_74 != 0) {
+                        NNS_GfdRegisterNewVramTransferTask(7, 0x1e00, rightCanvas->mUnk_00.mUnk_00,
+                                                           rightCanvas->mUnk_10);
                     } else {
-                        NNS_GfdRegisterNewVramTransferTask(0x14, 0x1e00, v40->mUnk_00.mUnk_00, v40->mUnk_10);
+                        NNS_GfdRegisterNewVramTransferTask(0x14, 0x1e00, rightCanvas->mUnk_00.mUnk_00,
+                                                           rightCanvas->mUnk_10);
                     }
-                    v41 = gMessageWindow->mUnk_08;
-                    func_020d2d84_inline2(a0->mUnk_74, v41, 0);
+                    choiceScreen = gMessageWindow->mUnk_08;
+                    QueuePromptRows(window->mUnk_74, choiceScreen, 0);
                     break;
             }
             break;
     }
-    if (a0->mUnk_74 != 0) {
-        NNS_GfdRegisterNewVramTransferTask(7, 0, v3->mUnk_00.mUnk_00, v3->mUnk_10);
+    if (window->mUnk_74 != 0) {
+        NNS_GfdRegisterNewVramTransferTask(7, 0, canvas->mUnk_00.mUnk_00, canvas->mUnk_10);
     } else {
-        NNS_GfdRegisterNewVramTransferTask(0x14, 0, v3->mUnk_00.mUnk_00, v3->mUnk_10);
+        NNS_GfdRegisterNewVramTransferTask(0x14, 0, canvas->mUnk_00.mUnk_00, canvas->mUnk_10);
     }
-    MIi_CpuCopy16(OFFSET_PTR(void, a0->mUnk_18->mRawData, 0x1c0), a0->mUnk_1c, 0x40);
-    if (a0->mUnk_74 != 0) {
-        NNS_GfdRegisterNewVramTransferTask(0xf, 0x1c0, a0->mUnk_1c, 0x40);
+    MIi_CpuCopy16(OFFSET_PTR(void, window->mUnk_18->mRawData, 0x1c0), window->mUnk_1c, 0x40);
+    if (window->mUnk_74 != 0) {
+        NNS_GfdRegisterNewVramTransferTask(0xf, 0x1c0, window->mUnk_1c, 0x40);
     } else {
-        NNS_GfdRegisterNewVramTransferTask(0x1f, 0x1c0, a0->mUnk_1c, 0x40);
+        NNS_GfdRegisterNewVramTransferTask(0x1f, 0x1c0, window->mUnk_1c, 0x40);
     }
-    v44 = b48.mUnk_06;
-    switch (v44) {
+    soundKind = tagResult.mUnk_06;
+    switch (soundKind) {
         case 0:
             func_0208ff8c(9);
             break;
@@ -259,184 +266,186 @@ s32 func_020d3bb0(struct MessageWindow *a0) {
             func_0208ff8c(0xb);
             break;
     }
-    a0->mUnk_76 = 0;
-    a0->mFileIndex = 0xffff;
-    return 1;
+    window->mUnk_76 = 0;
+    window->mFileIndex = 0xffff;
+    return TRUE;
 }
 
-s32 func_020d3b58(void) {
-    s32 v1;
-    u32 v2;
-    u32 v3;
+s32 GetTouchedChoice(void) {
+    s32 choice;
+    u32 y;
+    u32 x;
 
-    v1 = -1;
+    choice = -1;
     if ((gTouchState.mFlags & 2) == 0) {
-        return v1;
+        return choice;
     }
-    v2 = gTouchState.mY;
-    v3 = gTouchState.mX;
-    if (v2 < 0x9a) {
-        return v1;
+    y = gTouchState.mY;
+    x = gTouchState.mX;
+    if (y < 0x9a) {
+        return choice;
     }
-    if (v2 > 0xb7) {
-        return v1;
+    if (y > 0xb7) {
+        return choice;
     }
-    if (v3 >= 0x20 && v3 <= 0x6f) {
+    if (x >= 0x20 && x <= 0x6f) {
         return 0;
     }
-    if (v3 >= 0x90 && v3 <= 0xdf) {
-        v1 = 1;
+    if (x >= 0x90 && x <= 0xdf) {
+        choice = 1;
     }
-    return v1;
+    return choice;
 }
 
-void func_020d3a48(s32 a0, s32 a1, s32 a2) {
-    s16 v1;
-    s16 v2;
-    s16 v3;
-    struct MessageWindow *v4;
-    u16 v5;
-    struct MessageWindow *v6;
-    u16 *v7;
+void BlendChoiceColor(s32 choice, s32 frame, s32 frameCount) {
+    s16 red;
+    s16 green;
+    s16 blue;
+    struct MessageWindow *window;
+    u16 color;
+    struct MessageWindow *uploadWindow;
+    u16 *dest;
 
-    if (a1 == 0) {
-        v1 = 0x14;
-        v2 = 0x1a;
-        v3 = 0x11;
-    } else if (a1 == a2) {
-        v1 = 0xb;
-        v2 = 0x14;
-        v3 = 4;
+    if (frame == 0) {
+        red = 0x14;
+        green = 0x1a;
+        blue = 0x11;
+    } else if (frame == frameCount) {
+        red = 0xb;
+        green = 0x14;
+        blue = 4;
     } else {
-        v1 = a1 * -9 / a2 + 0x14;
-        v2 = a1 * -6 / a2 + 0x1a;
-        v3 = a1 * -0xd / a2 + 0x11;
+        red = frame * -9 / frameCount + 0x14;
+        green = frame * -6 / frameCount + 0x1a;
+        blue = frame * -0xd / frameCount + 0x11;
     }
-    v4 = gMessageWindow;
-    v5 = v1 | (v2 << 5) | (v3 << 0xa);
-    v7 = &v4->mUnk_1c[a0 + 0x1d];
-    v4->mUnk_1c[a0 + 0xd] = v5;
-    *v7 = v5;
-    v6 = gMessageWindow;
-    v7 = v6->mUnk_1c;
-    if (v6->mUnk_74 != 0) {
-        NNS_GfdRegisterNewVramTransferTask(0xf, 0x1c0, v7, 0x40);
+    window = gMessageWindow;
+    color = red | (green << 5) | (blue << 0xa);
+    dest = &window->mUnk_1c[choice + 0x1d];
+    window->mUnk_1c[choice + 0xd] = color;
+    *dest = color;
+    uploadWindow = gMessageWindow;
+    dest = uploadWindow->mUnk_1c;
+    if (uploadWindow->mUnk_74 != 0) {
+        NNS_GfdRegisterNewVramTransferTask(0xf, 0x1c0, dest, 0x40);
         return;
     }
-    NNS_GfdRegisterNewVramTransferTask(0x1f, 0x1c0, v7, 0x40);
+    NNS_GfdRegisterNewVramTransferTask(0x1f, 0x1c0, dest, 0x40);
 }
 
-void func_020d385c(s32 a0, s32 a1) {
-    s16 v1;
-    struct MessageWindow *v2;
-    struct MessageWindow *v3;
-    s32 v4;
-    s16 v5;
-    s16 v6;
-    s16 v7;
-    struct MessageWindow *v8;
-    u8 *v9;
-    u16 v10;
-    u16 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    struct MessageWindow *v15;
-    s32 v16;
-    struct MessageWindow *v18;
-    void *v19;
+void BlendTextColors(s32 frame, s32 frameCount) {
+    s16 colorIndex;
+    struct MessageWindow *endWindow;
+    struct MessageWindow *window;
+    s32 endColor;
+    s16 red;
+    s16 green;
+    s16 blue;
+    struct MessageWindow *midWindow;
+    u8 *colors;
+    u16 endEntry;
+    u16 startEntry;
+    s32 startRed;
+    s32 startGreen;
+    s32 startBlue;
+    struct MessageWindow *startWindow;
+    s32 startColor;
+    struct MessageWindow *uploadWindow;
+    void *buffer;
 
-    for (v1 = 0; v1 < 4; v1++) {
-        if (a0 == 0) {
-            v15 = gMessageWindow;
-            v3 = v15;
-            v16 = *(u16 *) (OFFSET_PTR(u8, v15->mUnk_18->mRawData, 0x1c0) + v1 * 2 + 0x12);
-            v5 = v16 & 0x1f;
-            v6 = (v16 & 0x3e0) >> 5;
-            v7 = (v16 & 0x7c00) >> 0xa;
-        } else if (a0 == a1) {
-            v2 = gMessageWindow;
-            v3 = v2;
-            v4 = *OFFSET_PTR(u16, v2->mUnk_18->mRawData, 0x1de);
-            v5 = v4 & 0x1f;
-            v6 = (v4 & 0x3e0) >> 5;
-            v7 = (v4 & 0x7c00) >> 0xa;
+    for (colorIndex = 0; colorIndex < 4; colorIndex++) {
+        if (frame == 0) {
+            startWindow = gMessageWindow;
+            window = startWindow;
+            startColor = *(u16 *) (OFFSET_PTR(u8, startWindow->mUnk_18->mRawData, 0x1c0) + colorIndex * 2 + 0x12);
+            red = startColor & 0x1f;
+            green = (startColor & 0x3e0) >> 5;
+            blue = (startColor & 0x7c00) >> 0xa;
+        } else if (frame == frameCount) {
+            endWindow = gMessageWindow;
+            window = endWindow;
+            endColor = *OFFSET_PTR(u16, endWindow->mUnk_18->mRawData, 0x1de);
+            red = endColor & 0x1f;
+            green = (endColor & 0x3e0) >> 5;
+            blue = (endColor & 0x7c00) >> 0xa;
         } else {
-            v8 = gMessageWindow;
-            v3 = v8;
-            v9 = OFFSET_PTR(void, v8->mUnk_18->mRawData, 0x1c0);
-            v10 = *(u16 *) (v9 + 0x1e);
-            v11 = *(u16 *) (v9 + v1 * 2 + 0x12);
-            v12 = (v11 & 0x1f) << 0x10;
-            v13 = (v11 & 0x3e0) << 0xb;
-            v5 = a0 * ((s16) (v10 & 0x1f) - (v12 >> 0x10)) / a1 + (v12 >> 0x10);
-            v6 = (s16) (a0 * (((v10 & 0x3e0) << 0xb >> 0x10) - (v13 >> 0x10)) / a1 + (v13 >> 0x10));
-            v14 = (v11 & 0x7c00) << 6;
-            v7 = (s16) (a0 * (((v10 & 0x7c00) << 6 >> 0x10) - (v14 >> 0x10)) / a1 + (v14 >> 0x10));
+            midWindow = gMessageWindow;
+            window = midWindow;
+            colors = OFFSET_PTR(void, midWindow->mUnk_18->mRawData, 0x1c0);
+            endEntry = *(u16 *) (colors + 0x1e);
+            startEntry = *(u16 *) (colors + colorIndex * 2 + 0x12);
+            startRed = (startEntry & 0x1f) << 0x10;
+            startGreen = (startEntry & 0x3e0) << 0xb;
+            red = frame * ((s16) (endEntry & 0x1f) - (startRed >> 0x10)) / frameCount + (startRed >> 0x10);
+            green = (s16) (frame * (((endEntry & 0x3e0) << 0xb >> 0x10) - (startGreen >> 0x10)) / frameCount +
+                           (startGreen >> 0x10));
+            startBlue = (startEntry & 0x7c00) << 6;
+            blue = (s16) (frame * (((endEntry & 0x7c00) << 6 >> 0x10) - (startBlue >> 0x10)) / frameCount +
+                          (startBlue >> 0x10));
         }
-        v3->mUnk_1c[v1 + 9] = v5 | (v6 << 5) | (v7 << 0xa);
+        window->mUnk_1c[colorIndex + 9] = red | (green << 5) | (blue << 0xa);
     }
-    v18 = gMessageWindow;
-    v19 = v18->mUnk_1c;
-    if (v18->mUnk_74 != 0) {
-        NNS_GfdRegisterNewVramTransferTask(0xf, 0x1c0, v19, 0x40);
+    uploadWindow = gMessageWindow;
+    buffer = uploadWindow->mUnk_1c;
+    if (uploadWindow->mUnk_74 != 0) {
+        NNS_GfdRegisterNewVramTransferTask(0xf, 0x1c0, buffer, 0x40);
         return;
     }
-    NNS_GfdRegisterNewVramTransferTask(0x1f, 0x1c0, v19, 0x40);
+    NNS_GfdRegisterNewVramTransferTask(0x1f, 0x1c0, buffer, 0x40);
 }
 
-static inline struct Unk020861a4Z func_020d2d84_inline(void) {
-    struct Unk020861a4Z v1 = {0};
+static inline struct Unk020861a4Z GetZeroTextAnchor(void) {
+    struct Unk020861a4Z pos = {0};
 
-    return v1;
+    return pos;
 }
 
-static inline void func_020d2d84_inline3(s32 a0, struct Unk0209b160B *a1, s32 a2) {
-    if (a0 == 0) {
-        NNS_GfdRegisterNewVramTransferTask(0xb, 0x480, a1->mUnk_0c[0] + a2, 0x180);
+static inline void QueueOtherButtonRows(s32 isMainScreen, struct Unk0209b160B *screen, s32 offset) {
+    if (isMainScreen == 0) {
+        NNS_GfdRegisterNewVramTransferTask(0xb, 0x480, screen->mUnk_0c[0] + offset, 0x180);
     } else {
-        NNS_GfdRegisterNewVramTransferTask(0x18, 0x480, a1->mUnk_0c[0] + a2, 0x180);
+        NNS_GfdRegisterNewVramTransferTask(0x18, 0x480, screen->mUnk_0c[0] + offset, 0x180);
     }
 }
 
-static inline s32 func_020d2d84_inline4(void) {
-    s32 v1;
+static inline s32 GetTouchedSingleChoice(void) {
+    s32 choice;
     u32 x;
     u32 y;
 
-    v1 = -1;
+    choice = -1;
     if ((gTouchState.mFlags & 2) != 0) {
         x = gTouchState.mX;
         y = gTouchState.mY;
         if (x >= 0x38 && x <= 0xc7 && y >= 0x9a && y <= 0xb6) {
-            v1 = 0;
+            choice = 0;
         }
     }
-    return v1;
+    return choice;
 }
 
-void func_020d2d84(void) {
-    s32 v10;
+void UpdateMessageWindow(void) {
+    s32 isDismissed;
     u32 x;
     u32 y;
-    s32 v8;
+    s32 ease;
     struct Unk0209b160B *v6;
-    void *v7;
-    struct Unk02007344 *v5;
+    void *colors;
+    struct Unk02007344 *canvas;
 
-    if (data_02159e60 != 0) {
+    if (gIsSleeping != 0) {
         return;
     }
-    v10 = 0;
-    gMessageWindow->mUnk_ac = v10;
+    isDismissed = 0;
+    gMessageWindow->mUnk_ac = isDismissed;
     switch (gMessageWindow->mState) {
         case 0:
-            if (func_020d3bb0(gMessageWindow) == 0) {
+            if (PrintMessageWindow(gMessageWindow) == 0) {
                 return;
             }
             gMessageWindow->mState = 1;
             gMessageWindow->mUnk_6e = 0;
-            gMessageWindow->mUnk_8c = func_020d4e8c;
+            gMessageWindow->mUnk_8c = SetupMessageWindowSlideIn;
             gMessageWindow->mUnk_90 = 0;
             gMessageWindow->mUnk_92 = -0xc0;
             func_0208d984();
@@ -446,15 +455,15 @@ void func_020d2d84(void) {
             if (gMessageWindow->mUnk_6e >= 0xf) {
                 gMessageWindow->mState = 2;
                 gMessageWindow->mUnk_6e = 0;
-                gMessageWindow->mUnk_8c = func_020d4cd8;
+                gMessageWindow->mUnk_8c = FinishMessageWindowSlideIn;
                 gMessageWindow->mUnk_90 = -8;
                 gMessageWindow->mUnk_92 = 0;
                 return;
             }
-            gMessageWindow->mUnk_8c = func_020d4d94;
+            gMessageWindow->mUnk_8c = UpdateMessageWindowSlideIn;
             gMessageWindow->mUnk_90 = -(gMessageWindow->mUnk_6e * 8) / 15;
-            v8 = data_02134f84.mUnk_18(FX_Div(gMessageWindow->mUnk_6e << 12, 0xf000));
-            gMessageWindow->mUnk_92 = (MUL_FIXED12_ROUNDED(v8, 0xc0000) >> 12) - 0xc0;
+            ease = data_02134f84.mUnk_18(FX_Div(gMessageWindow->mUnk_6e << 12, 0xf000));
+            gMessageWindow->mUnk_92 = (MUL_FIXED12_ROUNDED(ease, 0xc0000) >> 12) - 0xc0;
             break;
         case 2:
             switch (gMessageWindow->mUnk_94) {
@@ -462,7 +471,7 @@ void func_020d2d84(void) {
                     if (gMessageWindow->mUnk_98 > 0) {
                         gMessageWindow->mUnk_98 = gMessageWindow->mUnk_98 - 1;
                         if (gMessageWindow->mUnk_98 <= 0) {
-                            v10 = 1;
+                            isDismissed = 1;
                         }
                     }
                     break;
@@ -471,13 +480,13 @@ void func_020d2d84(void) {
                     if (gMessageWindow->mUnk_70 >= 9) {
                         gMessageWindow->mUnk_70 = 0;
                         gMessageWindow->mUnk_72 = (gMessageWindow->mUnk_72 + 1) % 3;
-                        func_020d2d84_inline2(gMessageWindow->mUnk_74, gMessageWindow->mUnk_14,
-                                              gMessageWindow->mUnk_72 * 0x180u);
+                        QueuePromptRows(gMessageWindow->mUnk_74, gMessageWindow->mUnk_14,
+                                        gMessageWindow->mUnk_72 * 0x180u);
                     }
                     if (gMessageWindow->mUnk_98 > 0) {
                         gMessageWindow->mUnk_98 = gMessageWindow->mUnk_98 - 1;
                         if (gMessageWindow->mUnk_98 <= 0) {
-                            v10 = 1;
+                            isDismissed = 1;
                         }
                     }
                     break;
@@ -486,11 +495,11 @@ void func_020d2d84(void) {
                         x = gTouchState.mX;
                         y = gTouchState.mY;
                         if (x >= 0xc0 && x <= 0xdf && y >= 0x98 && y <= 0xb7) {
-                            v10 = 1;
+                            isDismissed = 1;
                         }
                     }
-                    if (v10 != 0) {
-                        func_020d2d84_inline2(gMessageWindow->mUnk_74, gMessageWindow->mUnk_10, 0x480);
+                    if (isDismissed != 0) {
+                        QueuePromptRows(gMessageWindow->mUnk_74, gMessageWindow->mUnk_10, 0x480);
                         func_0208ff8c(0xe);
                     }
                     break;
@@ -499,11 +508,11 @@ void func_020d2d84(void) {
                         x = gTouchState.mX;
                         y = gTouchState.mY;
                         if (x >= 0xc0 && x <= 0xdf && y >= 0x98 && y <= 0xb7) {
-                            v10 = 1;
+                            isDismissed = 1;
                         }
                     }
-                    if (v10 != 0) {
-                        func_020d2d84_inline3(gMessageWindow->mUnk_74, gMessageWindow->mUnk_10, 0x480);
+                    if (isDismissed != 0) {
+                        QueueOtherButtonRows(gMessageWindow->mUnk_74, gMessageWindow->mUnk_10, 0x480);
                         func_0208ff8c(0xe);
                     }
                     break;
@@ -512,10 +521,10 @@ void func_020d2d84(void) {
                         gMessageWindow->mChoice = gMessageWindow->mUnk_9c;
                         gMessageWindow->mUnk_9c = -1;
                     } else {
-                        gMessageWindow->mChoice = func_020d3b58();
+                        gMessageWindow->mChoice = GetTouchedChoice();
                     }
                     if (gMessageWindow->mChoice >= 0) {
-                        v10 = 1;
+                        isDismissed = 1;
                         if (gMessageWindow->mChoice != 0) {
                             gMessageWindow->mUnk_96 = 0;
                             func_0208ff8c(1);
@@ -527,19 +536,19 @@ void func_020d2d84(void) {
                     break;
                 case 4:
                     if (gMessageWindow->mUnk_9c < 0) {
-                        gMessageWindow->mChoice = func_020d2d84_inline4();
+                        gMessageWindow->mChoice = GetTouchedSingleChoice();
                     } else {
                         gMessageWindow->mChoice = gMessageWindow->mUnk_9c;
                         gMessageWindow->mUnk_9c = -1;
                     }
                     if (gMessageWindow->mChoice >= 0) {
-                        v10 = 1;
+                        isDismissed = 1;
                         gMessageWindow->mUnk_96 = 1;
                         func_0208ff8c(0xc);
                     }
                     break;
             }
-            if (v10 == 0) {
+            if (isDismissed == 0) {
                 return;
             }
             if (gMessageWindow->mState == 2) {
@@ -551,7 +560,7 @@ void func_020d2d84(void) {
         case 3:
             gMessageWindow->mUnk_6e = gMessageWindow->mUnk_6e + 1;
             if (gMessageWindow->mUnk_96 >= 0) {
-                func_020d3a48(gMessageWindow->mUnk_96, gMessageWindow->mUnk_6e, 0xa);
+                BlendChoiceColor(gMessageWindow->mUnk_96, gMessageWindow->mUnk_6e, 0xa);
             }
             if (gMessageWindow->mUnk_6e < 0xa) {
                 return;
@@ -560,18 +569,18 @@ void func_020d2d84(void) {
             gMessageWindow->mUnk_6e = 0;
             switch (gMessageWindow->mUnk_94) {
                 case 1:
-                    func_020d2d84_inline2(gMessageWindow->mUnk_74, gMessageWindow->mUnk_0c, 0x480);
+                    QueuePromptRows(gMessageWindow->mUnk_74, gMessageWindow->mUnk_0c, 0x480);
                     break;
                 case 2:
-                    func_020d2d84_inline3(gMessageWindow->mUnk_74, gMessageWindow->mUnk_0c, 0x480);
+                    QueueOtherButtonRows(gMessageWindow->mUnk_74, gMessageWindow->mUnk_0c, 0x480);
                     break;
             }
             break;
         case 4:
             gMessageWindow->mUnk_6e = gMessageWindow->mUnk_6e + 1;
             if (gMessageWindow->mUnk_96 >= 0) {
-                s16 v4 = 0xa - gMessageWindow->mUnk_6e;
-                func_020d3a48(gMessageWindow->mUnk_96, v4, 0xa);
+                s16 fadeFrame = 0xa - gMessageWindow->mUnk_6e;
+                BlendChoiceColor(gMessageWindow->mUnk_96, fadeFrame, 0xa);
             }
             if (gMessageWindow->mUnk_6e < 0xa) {
                 return;
@@ -579,7 +588,7 @@ void func_020d2d84(void) {
             if (gMessageWindow->mUnk_a0 == 0) {
                 gMessageWindow->mState = 8;
                 gMessageWindow->mUnk_6e = 0;
-                gMessageWindow->mUnk_8c = func_020d4b70;
+                gMessageWindow->mUnk_8c = SetupMessageWindowSlideOut;
                 func_0208d820();
                 return;
             }
@@ -588,7 +597,7 @@ void func_020d2d84(void) {
             break;
         case 5:
             gMessageWindow->mUnk_6e = gMessageWindow->mUnk_6e + 1;
-            func_020d385c(gMessageWindow->mUnk_6e, 0x14);
+            BlendTextColors(gMessageWindow->mUnk_6e, 0x14);
             if (gMessageWindow->mUnk_6e < 0x14) {
                 return;
             }
@@ -596,28 +605,29 @@ void func_020d2d84(void) {
             gMessageWindow->mUnk_6e = 0;
             break;
         case 6: {
-            struct Unk020861a4Z v2;
-            volatile u16 v1;
-            struct Unk020861a4Z v3;
-            struct MessageWindow *a0;
-            s32 v9;
-            u8 b1[24];
+            struct Unk020861a4Z textPosY;
+            volatile u16 fill;
+            struct Unk020861a4Z textPosX;
+            struct MessageWindow *window;
+            s32 nextText;
+            u8 tagResult[24];
 
-            v5 = gMessageWindow->mUnk_5c;
-            v1 = 0xffff;
-            MIi_CpuClear16(v1, v5->mUnk_00.mUnk_00, v5->mUnk_10);
-            a0 = gMessageWindow;
-            v9 = a0->mUnk_a0;
-            v3.mUnk_00 = data_02130f98;
-            v2 = func_020d2d84_inline();
-            v2.mUnk_00_0 = (0x50 - func_020cb534(data_02159e5c, (u16 *) v9, 5, a0->mUnk_84)) / 2;
-            a0->mUnk_a0 = func_020cacf0(b1, data_02159e5c, a0->mUnk_5c, v3, v2, 1, 5, v9, 9, a0->mUnk_84);
+            canvas = gMessageWindow->mUnk_5c;
+            fill = 0xffff;
+            MIi_CpuClear16(fill, canvas->mUnk_00.mUnk_00, canvas->mUnk_10);
+            window = gMessageWindow;
+            nextText = window->mUnk_a0;
+            textPosX.mUnk_00 = gNextPagePosX;
+            textPosY = GetZeroTextAnchor();
+            textPosY.mUnk_00_0 = (0x50 - func_020cb534(gFont, (u16 *) nextText, 5, window->mUnk_84)) / 2;
+            window->mUnk_a0 = func_020cacf0(tagResult, gFont, window->mUnk_5c, textPosX, textPosY, 1, 5, nextText, 9,
+                                            window->mUnk_84);
         }
-            v5 = gMessageWindow->mUnk_5c;
+            canvas = gMessageWindow->mUnk_5c;
             if (gMessageWindow->mUnk_74 != 0) {
-                NNS_GfdRegisterNewVramTransferTask(7, 0, v5->mUnk_00.mUnk_00, v5->mUnk_10);
+                NNS_GfdRegisterNewVramTransferTask(7, 0, canvas->mUnk_00.mUnk_00, canvas->mUnk_10);
             } else {
-                NNS_GfdRegisterNewVramTransferTask(0x14, 0, v5->mUnk_00.mUnk_00, v5->mUnk_10);
+                NNS_GfdRegisterNewVramTransferTask(0x14, 0, canvas->mUnk_00.mUnk_00, canvas->mUnk_10);
             }
             gMessageWindow->mState = 7;
             gMessageWindow->mUnk_6e = 0;
@@ -625,8 +635,8 @@ void func_020d2d84(void) {
         case 7:
             gMessageWindow->mUnk_6e = gMessageWindow->mUnk_6e + 1;
             {
-                s16 v4 = 0x14 - gMessageWindow->mUnk_6e;
-                func_020d385c(v4, 0x14);
+                s16 revealFrame = 0x14 - gMessageWindow->mUnk_6e;
+                BlendTextColors(revealFrame, 0x14);
             }
             if (gMessageWindow->mUnk_6e < 0x14) {
                 return;
@@ -634,11 +644,11 @@ void func_020d2d84(void) {
             gMessageWindow->mState = 2;
             gMessageWindow->mUnk_6e = 0;
             MIi_CpuCopy16(OFFSET_PTR(void, gMessageWindow->mUnk_18->mRawData, 0x1c0), gMessageWindow->mUnk_1c, 0x40);
-            v7 = gMessageWindow->mUnk_1c;
+            colors = gMessageWindow->mUnk_1c;
             if (gMessageWindow->mUnk_74 != 0) {
-                NNS_GfdRegisterNewVramTransferTask(0xf, 0x1c0, v7, 0x40);
+                NNS_GfdRegisterNewVramTransferTask(0xf, 0x1c0, colors, 0x40);
             } else {
-                NNS_GfdRegisterNewVramTransferTask(0x1f, 0x1c0, v7, 0x40);
+                NNS_GfdRegisterNewVramTransferTask(0x1f, 0x1c0, colors, 0x40);
             }
             break;
         case 8:
@@ -646,7 +656,7 @@ void func_020d2d84(void) {
             if (gMessageWindow->mUnk_6e >= 0xf) {
                 gMessageWindow->mState = 0;
                 gMessageWindow->mUnk_6e = 0;
-                gMessageWindow->mUnk_8c = func_020d49c8;
+                gMessageWindow->mUnk_8c = FinishMessageWindowSlideOut;
                 gMessageWindow->mUnk_90 = 0;
                 gMessageWindow->mUnk_92 = 0xc0;
                 if (gMessageWindow->mFileIndex == 0xffff) {
@@ -654,18 +664,18 @@ void func_020d2d84(void) {
                 }
                 return;
             }
-            gMessageWindow->mUnk_8c = func_020d4a88;
+            gMessageWindow->mUnk_8c = UpdateMessageWindowSlideOut;
             gMessageWindow->mUnk_90 = -8 - -(gMessageWindow->mUnk_6e * 8) / 15;
-            v8 = data_02134f84.mUnk_18(FX_Div(gMessageWindow->mUnk_6e << 12, 0xf000));
-            gMessageWindow->mUnk_92 = MUL_FIXED12_ROUNDED(v8, 0xc0000) >> 12;
+            ease = data_02134f84.mUnk_18(FX_Div(gMessageWindow->mUnk_6e << 12, 0xf000));
+            gMessageWindow->mUnk_92 = MUL_FIXED12_ROUNDED(ease, 0xc0000) >> 12;
             break;
     }
 }
 
-const volatile u16 data_02130fa8 = 0x5020;
-const u16 data_02130fa4 = 0x1008;
-const u16 data_02130fa0 = 0x5040;
-const u16 data_02130f9c = 0x5048;
-const u16 data_02130f98 = 0x5048;
-const u8 data_02130f94[2] = {14, 13};
-const volatile u16 data_02130fac = 0x1008;
+const volatile u16 gChoicePosX = 0x5020;
+const u16 gSingleChoicePosY = 0x1008;
+const u16 gSingleChoicePosX = 0x5040;
+const u16 gMessagePosX = 0x5048;
+const u16 gNextPagePosX = 0x5048;
+const u8 gChoiceColorIndices[2] = {14, 13};
+const volatile u16 gChoicePosY = 0x1008;

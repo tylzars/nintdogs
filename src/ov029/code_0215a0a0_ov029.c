@@ -52,13 +52,13 @@ struct Unk0200562c *CreateCompeKind5Display(struct Unk0207d42cB **heap) {
     displayParams.mUnk_10 = 0x60;
     displayParams.mUnk_1c = 0x180;
     displayParams.mUnk_1e = 8;
-    func_020d4660(&displayParams);
+    EnableMessageWindowPlanes(&displayParams);
     display = func_0200562c(heap, &displayParams);
     func_020075b8(heap);
     func_020054cc(display, 0x200010);
     func_020055fc(&display->mUnk_2c, 1, 0, 0, 0, 0, 1, 0);
     func_020055a4(&display->mUnk_78, 2, 0, 0, 0, 2, 1);
-    func_020d45fc(display);
+    SetMessageWindowBgs(display);
     return display;
 }
 
@@ -100,7 +100,7 @@ void InitCompeKind5Screen(void) {
     display = CreateCompeKind5Display(heap);
     CreateCompeKind5Screen(heap, 3);
     func_020042d8(display);
-    func_020d44f4();
+    UploadMessageWindow();
     RequestLiveTestScene();
     func_020058f0();
     reg_GX_POWCNT &= ~0x8000;

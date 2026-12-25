@@ -65,7 +65,7 @@ void func_020e7d7c(void) {
             if (v3 != 0) {
                 func_020ce0a8(v3);
             }
-            func_020d19f0(0);
+            WriteAllSaveFooters(FALSE);
             QueueAllSaveData(1);
             return;
         case 2:
@@ -79,7 +79,7 @@ void func_020e7d7c(void) {
             v1->mUnk_02++;
             v1->mUnk_00 = 4;
             v1->mUnk_02 = 0;
-            func_020d2c64(0, 0x4c5, 0, 0, 0);
+            OpenMessageWindow(0, 0x4c5, 0, 0, 0);
             func_0208ff28(0x43, 0x1e);
             return;
         case 4:
@@ -132,7 +132,7 @@ s32 func_020e7b6c(void) {
                     if (v5 != 0) {
                         func_020ce0a8(v5);
                     }
-                    func_020d19f0(0);
+                    WriteAllSaveFooters(FALSE);
                     QueueAllSaveData(1);
                 }
                 break;
@@ -147,7 +147,7 @@ s32 func_020e7b6c(void) {
                 v3->mUnk_02++;
                 v3->mUnk_00 = 4;
                 v3->mUnk_02 = 0;
-                func_020d2c64(0, 0x4c5, 0, 0, 0);
+                OpenMessageWindow(0, 0x4c5, 0, 0, 0);
                 func_0208ff28(0x43, 0x1e);
                 break;
             case 4:
@@ -179,7 +179,7 @@ s32 func_020e7b6c(void) {
     }
     func_02003aa0(func_020e7d7c, func_020e7d70);
     ResetTempSaveBlocksWrapper();
-    func_020d2c10();
+    ResetMessageWindow();
     ReleaseSceneDirArchive();
     func_020cbd60();
     func_020075a4();

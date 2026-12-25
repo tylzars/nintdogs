@@ -66,19 +66,19 @@
 #include "code_02080b4c.h"
 #include "vram_transfer_queue.h"
 
-void func_020d65a0(void) {
-    struct Unk02006cb4 *v1;
-    struct Unk02006cb4 *v2;
-    void (*v3)(struct Unk0214d758 *);
+void UploadFieldFrame(void) {
+    struct Unk02006cb4 *mainOam;
+    struct Unk02006cb4 *subOam;
+    void (*callback)(struct Unk0214d758 *);
 
-    v1 = data_02159e74->mUnk_0c;
-    GX_LoadOAM(v1->mUnk_04, 0, v1->mUnk_00 << 3);
-    v2 = data_02159e74->mUnk_10;
-    GXS_LoadOAM(v2->mUnk_04, 0, v2->mUnk_00 << 3);
+    mainOam = data_02159e74->mUnk_0c;
+    GX_LoadOAM(mainOam->mUnk_04, 0, mainOam->mUnk_00 << 3);
+    subOam = data_02159e74->mUnk_10;
+    GXS_LoadOAM(subOam->mUnk_04, 0, subOam->mUnk_00 << 3);
     UpdateConsoleBeforeTransfer();
-    v3 = data_0214d758.mUnk_14;
-    if (v3 != 0) {
-        v3(&data_0214d758);
+    callback = data_0214d758.mUnk_14;
+    if (callback != NULL) {
+        callback(&data_0214d758);
     }
     if (IsTakeWalkActive() != 0) {
         func_ov004_0215ac8c();
@@ -93,29 +93,29 @@ void func_020d65a0(void) {
     UpdateConsoleAfterTransfer();
 }
 
-s32 func_020d63d4(void *a0) {
-    struct Unk020e2080 *v1;
-    struct Unk02006cb4 *v2;
-    struct Unk02006cb4 *v3;
-    void (*v4)(struct Unk0214d758 *);
-    s32 v5;
-    s32 v6;
+s32 RunField(void *args) {
+    struct Unk020e2080 *modeWork;
+    struct Unk02006cb4 *mainOam;
+    struct Unk02006cb4 *subOam;
+    void (*callback)(struct Unk0214d758 *);
+    s32 result;
+    s32 kind;
 
-    func_020d6808(a0);
+    LoadField(args);
     func_02096c3c();
     func_02003de8(0xf);
-    for (v1 = data_02159e74->mUnk_04; v1->mUnk_0c == 0; v1 = data_02159e74->mUnk_04) {
+    for (modeWork = data_02159e74->mUnk_04; modeWork->mUnk_0c == 0; modeWork = data_02159e74->mUnk_04) {
         func_0200412c();
-        func_020d6654();
+        UpdateField();
         func_02003fa4();
-        v2 = data_02159e74->mUnk_0c;
-        GX_LoadOAM(v2->mUnk_04, 0, v2->mUnk_00 << 3);
-        v3 = data_02159e74->mUnk_10;
-        GXS_LoadOAM(v3->mUnk_04, 0, v3->mUnk_00 << 3);
+        mainOam = data_02159e74->mUnk_0c;
+        GX_LoadOAM(mainOam->mUnk_04, 0, mainOam->mUnk_00 << 3);
+        subOam = data_02159e74->mUnk_10;
+        GXS_LoadOAM(subOam->mUnk_04, 0, subOam->mUnk_00 << 3);
         UpdateConsoleBeforeTransfer();
-        v4 = data_0214d758.mUnk_14;
-        if (v4 != 0) {
-            v4(&data_0214d758);
+        callback = data_0214d758.mUnk_14;
+        if (callback != NULL) {
+            callback(&data_0214d758);
         }
         if (IsTakeWalkActive() != 0) {
             func_ov004_0215ac8c();
@@ -130,7 +130,7 @@ s32 func_020d63d4(void *a0) {
         UpdateConsoleAfterTransfer();
         func_02003eec();
     }
-    v5 = v1->mUnk_18;
+    result = modeWork->mUnk_18;
     if (data_02159e7c->mUnk_00 == 0x8003) {
         func_02003c90(0x5a);
         func_0208920c(0x5a);
@@ -138,8 +138,8 @@ s32 func_020d63d4(void *a0) {
         func_02003c90(0x1e);
         func_0208920c(0x1e);
     }
-    v6 = data_02159e7c->mUnk_00;
-    switch (v6) {
+    kind = data_02159e7c->mUnk_00;
+    switch (kind) {
         case 1:
         case 3:
         case 0x8003:
@@ -147,243 +147,243 @@ s32 func_020d63d4(void *a0) {
             func_0208f250(0, 0x3c);
             break;
     }
-    func_02003aa0((void (*)()) func_020d6654, func_020d65a0);
+    func_02003aa0((void (*)()) UpdateField, UploadFieldFrame);
     func_02004170(0xa);
-    func_020d73dc();
-    return v5;
+    ReleaseField();
+    return result;
 }
 
-s32 func_020d6384(void) {
-    s32 v1;
+s32 GetAgLevelSoundId(void) {
+    s32 soundId;
 
-    v1 = -1;
+    soundId = -1;
     switch (data_02159e74->mUnk_00) {
         case 1:
         case 2:
-            v1 = 1;
+            soundId = 1;
             break;
         case 3:
         case 4:
-            v1 = 0x19;
+            soundId = 0x19;
             break;
         case 5:
-            v1 = 0x18;
+            soundId = 0x18;
             break;
     }
-    return v1;
+    return soundId;
 }
 
-void func_020d62d8(s32 a0) {
-    s16 v2;
-    struct Unk020cf098 *v4;
-    struct Unk020c7c48W *v5;
-    s32 b0;
+void CreateColorSelectDogs(s32 breed) {
+    s16 index;
+    struct Unk020cf098 *dog;
+    struct Unk020c7c48W *model;
+    s32 seed;
 
-    b0 = OS_GetTick();
-    for (v2 = 0; v2 < data_02159e74->mUnk_20; v2++) {
-        v4 = data_02159e74->mUnk_24[v2];
-        v5 = func_020449ac(v2);
-        func_020d2394(v4, &b0, a0);
-        func_02044710(v2, v4);
-        if (v5) {
-            StartDogArcLoad(v5, v4->mUnk_00, v4->mUnk_02);
+    seed = OS_GetTick();
+    for (index = 0; index < data_02159e74->mUnk_20; index++) {
+        dog = data_02159e74->mUnk_24[index];
+        model = func_020449ac(index);
+        InitRandomDog(dog, &seed, breed);
+        func_02044710(index, dog);
+        if (model) {
+            StartDogArcLoad(model, dog->mUnk_00, dog->mUnk_02);
         }
     }
 }
 
-s32 func_020d626c(void) {
-    s32 v1;
-    s16 v2;
-    struct Unk020c7c48W *v3;
+BOOL IsColorSelectDogsReady(void) {
+    s32 isReady;
+    s16 index;
+    struct Unk020c7c48W *model;
 
-    v1 = 1;
-    for (v2 = 0; v2 < data_02159e74->mUnk_20; v2++) {
-        v3 = func_020449ac(v2);
-        if (v3 && v3->mUnk_94 == 0) {
-            v1 = 0;
+    isReady = TRUE;
+    for (index = 0; index < data_02159e74->mUnk_20; index++) {
+        model = func_020449ac(index);
+        if (model && model->mUnk_94 == NULL) {
+            isReady = FALSE;
             break;
         }
     }
-    return v1;
+    return isReady;
 }
 
-void func_020d61fc(void) {
-    s16 v1;
-    struct Unk020c7c48W *v2;
+void ReleaseColorSelectDogs(void) {
+    s16 index;
+    struct Unk020c7c48W *model;
 
-    for (v1 = 0; v1 < data_02159e74->mUnk_20; v1++) {
-        v2 = func_020449ac(v1);
-        if (v2 != 0) {
-            func_020c7f84(v2);
-            func_02044990((s8) v1);
+    for (index = 0; index < data_02159e74->mUnk_20; index++) {
+        model = func_020449ac(index);
+        if (model != NULL) {
+            func_020c7f84(model);
+            func_02044990((s8) index);
         }
     }
     func_02089dd0();
 }
 
-void func_020d60c8(s32 a0) {
-    s32 v1;
-    struct Unk020d5e78 *v2;
-    s16 v3;
-    volatile u16 b0;
-    volatile u16 b1;
+void MoveDogToHotel(s32 dogIndex) {
+    s32 hotelSlot;
+    struct Unk020d5e78 *buffer;
+    s16 trickIndex;
+    volatile u16 voiceFill;
+    volatile u16 patternFill;
 
-    v1 = func_020cdf30();
-    v2 = data_02159e74->mUnk_30;
-    CopyDog(v2, a0);
-    v2->mUnk_00.mUnk_06 = -1;
-    func_020ce03c(&v2->mUnk_00, v1);
-    ResetDogRecord(&v2->mUnk_00.mUnk_00);
-    SetDog(v2, a0);
-    for (v3 = 0; v3 < 0x14; v3++) {
-        GetDogTrickVoice(&v2->mUnk_85c, a0, v3);
-        SetHotelTrickVoice(&v2->mUnk_85c, v1, v3);
-        b0 = 0;
-        MIi_CpuClear16(b0, &v2->mUnk_85c, 0x13c);
-        SetDogTrickVoice(&v2->mUnk_85c, a0, v3);
-        GetDogTrickPattern(&v2->mUnk_998, a0, v3);
-        SetHotelTrickPattern(&v2->mUnk_998, v1, v3);
-        b1 = 0;
-        MIi_CpuClear16(b1, &v2->mUnk_998, 0x40);
-        SetDogTrickPattern(&v2->mUnk_998, a0, v3);
+    hotelSlot = func_020cdf30();
+    buffer = data_02159e74->mUnk_30;
+    CopyDog(buffer, dogIndex);
+    buffer->mUnk_00.mUnk_06 = -1;
+    func_020ce03c(&buffer->mUnk_00, hotelSlot);
+    ResetDogRecord(&buffer->mUnk_00.mUnk_00);
+    SetDog(buffer, dogIndex);
+    for (trickIndex = 0; trickIndex < 0x14; trickIndex++) {
+        GetDogTrickVoice(&buffer->mUnk_85c, dogIndex, trickIndex);
+        SetHotelTrickVoice(&buffer->mUnk_85c, hotelSlot, trickIndex);
+        voiceFill = 0;
+        MIi_CpuClear16(voiceFill, &buffer->mUnk_85c, 0x13c);
+        SetDogTrickVoice(&buffer->mUnk_85c, dogIndex, trickIndex);
+        GetDogTrickPattern(&buffer->mUnk_998, dogIndex, trickIndex);
+        SetHotelTrickPattern(&buffer->mUnk_998, hotelSlot, trickIndex);
+        patternFill = 0;
+        MIi_CpuClear16(patternFill, &buffer->mUnk_998, 0x40);
+        SetDogTrickPattern(&buffer->mUnk_998, dogIndex, trickIndex);
     }
 }
 
-void func_020d5f94(s32 a0) {
-    s32 v1;
-    struct Unk020d5e78 *v2;
-    s16 v3;
-    volatile u16 b0;
-    volatile u16 b1;
+void MoveDogHome(s32 hotelSlot) {
+    s32 dogIndex;
+    struct Unk020d5e78 *buffer;
+    s16 trickIndex;
+    volatile u16 voiceFill;
+    volatile u16 patternFill;
 
-    v1 = FindFreeDogSlot();
-    v2 = data_02159e74->mUnk_30;
-    MIi_CpuCopy16(func_020ce084(a0), v2, 0x85c);
-    SetDog(v2, v1);
-    ResetDogRecord(&v2->mUnk_00.mUnk_00);
-    func_020ce03c(&v2->mUnk_00, a0);
-    for (v3 = 0; v3 < 0x14; v3++) {
-        GetHotelTrickVoice(&v2->mUnk_85c, a0, v3);
-        SetDogTrickVoice(&v2->mUnk_85c, v1, v3);
-        b0 = 0;
-        MIi_CpuClear16(b0, &v2->mUnk_85c, 0x13c);
-        SetHotelTrickVoice(&v2->mUnk_85c, a0, v3);
-        GetHotelTrickPattern(&v2->mUnk_998, a0, v3);
-        SetDogTrickPattern(&v2->mUnk_998, v1, v3);
-        b1 = 0;
-        MIi_CpuClear16(b1, &v2->mUnk_998, 0x40);
-        SetHotelTrickPattern(&v2->mUnk_998, a0, v3);
+    dogIndex = FindFreeDogSlot();
+    buffer = data_02159e74->mUnk_30;
+    MIi_CpuCopy16(func_020ce084(hotelSlot), buffer, 0x85c);
+    SetDog(buffer, dogIndex);
+    ResetDogRecord(&buffer->mUnk_00.mUnk_00);
+    func_020ce03c(&buffer->mUnk_00, hotelSlot);
+    for (trickIndex = 0; trickIndex < 0x14; trickIndex++) {
+        GetHotelTrickVoice(&buffer->mUnk_85c, hotelSlot, trickIndex);
+        SetDogTrickVoice(&buffer->mUnk_85c, dogIndex, trickIndex);
+        voiceFill = 0;
+        MIi_CpuClear16(voiceFill, &buffer->mUnk_85c, 0x13c);
+        SetHotelTrickVoice(&buffer->mUnk_85c, hotelSlot, trickIndex);
+        GetHotelTrickPattern(&buffer->mUnk_998, hotelSlot, trickIndex);
+        SetDogTrickPattern(&buffer->mUnk_998, dogIndex, trickIndex);
+        patternFill = 0;
+        MIi_CpuClear16(patternFill, &buffer->mUnk_998, 0x40);
+        SetHotelTrickPattern(&buffer->mUnk_998, hotelSlot, trickIndex);
     }
 }
 
-void func_020d5e78(s32 a0, s32 a1) {
-    struct Unk020d5e78 *v1;
-    s16 v2;
+void SwapHotelDog(s32 dogIndex, s32 hotelSlot) {
+    struct Unk020d5e78 *buffer;
+    s16 trickIndex;
 
-    v1 = data_02159e74->mUnk_30;
-    CopyDog(v1, a0);
-    v1->mUnk_00.mUnk_06 = -1;
-    SetDog(func_020ce084(a1), a0);
-    func_020ce03c(&v1->mUnk_00, a1);
-    for (v2 = 0; v2 < 0x14; v2++) {
-        GetDogTrickVoice(&v1->mUnk_85c, a0, v2);
-        GetHotelTrickVoice(&v1->mUnk_9d8, a1, v2);
-        SetDogTrickVoice(&v1->mUnk_9d8, a0, v2);
-        SetHotelTrickVoice(&v1->mUnk_85c, a1, v2);
-        GetDogTrickPattern(&v1->mUnk_998, a0, v2);
-        GetHotelTrickPattern(&v1->mUnk_b14, a1, v2);
-        SetDogTrickPattern(&v1->mUnk_b14, a0, v2);
-        SetHotelTrickPattern(&v1->mUnk_998, a1, v2);
+    buffer = data_02159e74->mUnk_30;
+    CopyDog(buffer, dogIndex);
+    buffer->mUnk_00.mUnk_06 = -1;
+    SetDog(func_020ce084(hotelSlot), dogIndex);
+    func_020ce03c(&buffer->mUnk_00, hotelSlot);
+    for (trickIndex = 0; trickIndex < 0x14; trickIndex++) {
+        GetDogTrickVoice(&buffer->mUnk_85c, dogIndex, trickIndex);
+        GetHotelTrickVoice(&buffer->mUnk_9d8, hotelSlot, trickIndex);
+        SetDogTrickVoice(&buffer->mUnk_9d8, dogIndex, trickIndex);
+        SetHotelTrickVoice(&buffer->mUnk_85c, hotelSlot, trickIndex);
+        GetDogTrickPattern(&buffer->mUnk_998, dogIndex, trickIndex);
+        GetHotelTrickPattern(&buffer->mUnk_b14, hotelSlot, trickIndex);
+        SetDogTrickPattern(&buffer->mUnk_b14, dogIndex, trickIndex);
+        SetHotelTrickPattern(&buffer->mUnk_998, hotelSlot, trickIndex);
     }
 }
 
-struct Unk020e3708B *func_020d5df4(s32 a0, s32 a1) {
-    struct Unk020e3708B *v1;
-    s16 v3;
-    s32 v5;
-    s32 v2;
-    struct Unk020e3708B *v4;
-    s32 v6;
+struct Unk020e3708B *FindCompeEntrant(s32 key, s32 sameIndex) {
+    struct Unk020e3708B *found;
+    s16 index;
+    s32 groupKey;
+    s32 groupPos;
+    struct Unk020e3708B *entrant;
+    s32 entrantKey;
 
-    v1 = 0;
-    v2 = 0;
-    v4 = data_02159e74->mUnk_34->mUnk_18;
-    v5 = -1;
-    for (v3 = 0; v3 < 4; v3++) {
-        v6 = v4->mUnk_00;
-        if (v6 != 0) {
-            if (v5 != v6) {
-                v2 = (s32) v1;
-                v5 = v6;
+    found = NULL;
+    groupPos = 0;
+    entrant = data_02159e74->mUnk_34->mUnk_18;
+    groupKey = -1;
+    for (index = 0; index < 4; index++) {
+        entrantKey = entrant->mUnk_00;
+        if (entrantKey != 0) {
+            if (groupKey != entrantKey) {
+                groupPos = (s32) found;
+                groupKey = entrantKey;
             } else {
-                v2 = (s16) (v2 + 1);
+                groupPos = (s16) (groupPos + 1);
             }
-            if (v6 == a0 && a1 == v2) {
-                v1 = v4;
+            if (entrantKey == key && sameIndex == groupPos) {
+                found = entrant;
                 break;
             }
         }
-        v4++;
+        entrant++;
     }
-    return v1;
+    return found;
 }
 
-void func_020d5d94(s32 a0) {
-    struct Unk020cf098 *v1;
-    struct Unk020c7c48W *v2;
+void LoadHomeDogIntoField(s32 dogIndex) {
+    struct Unk020cf098 *dog;
+    struct Unk020c7c48W *model;
 
-    v1 = data_02159e74->mUnk_24[0];
-    v2 = func_020449ac(0);
-    CopyDog(v1, a0);
-    func_02044710(0, v1);
-    if (!v2) {
+    dog = data_02159e74->mUnk_24[0];
+    model = func_020449ac(0);
+    CopyDog(dog, dogIndex);
+    func_02044710(0, dog);
+    if (!model) {
         return;
     }
-    StartDogArcLoad(v2, v1->mUnk_00, v1->mUnk_02);
+    StartDogArcLoad(model, dog->mUnk_00, dog->mUnk_02);
 }
 
-void func_020d5d28(s32 a0) {
-    struct Unk020cf098 *v1;
-    struct Unk020c7c48W *v2;
+void LoadHotelDogIntoField(s32 hotelSlot) {
+    struct Unk020cf098 *dog;
+    struct Unk020c7c48W *model;
 
-    v1 = data_02159e74->mUnk_24[0];
-    v2 = func_020449ac(0);
-    MIi_CpuCopy16(func_020ce084(a0), v1, 0x85c);
-    func_02044710(0, v1);
-    if (!v2) {
+    dog = data_02159e74->mUnk_24[0];
+    model = func_020449ac(0);
+    MIi_CpuCopy16(func_020ce084(hotelSlot), dog, 0x85c);
+    func_02044710(0, dog);
+    if (!model) {
         return;
     }
-    StartDogArcLoad(v2, v1->mUnk_00, v1->mUnk_02);
+    StartDogArcLoad(model, dog->mUnk_00, dog->mUnk_02);
 }
 
-void func_020d5cb8(void) {
-    s16 v1;
-    struct Unk020c7c48W *v2;
+void ReleaseHotelSelectDogs(void) {
+    s16 index;
+    struct Unk020c7c48W *model;
 
-    for (v1 = 0; v1 < data_02159e74->mUnk_20; v1++) {
-        v2 = func_020449ac(v1);
-        if (v2) {
-            func_020c7f84(v2);
-            func_02044990((s8) v1);
+    for (index = 0; index < data_02159e74->mUnk_20; index++) {
+        model = func_020449ac(index);
+        if (model) {
+            func_020c7f84(model);
+            func_02044990((s8) index);
         }
     }
     func_02089dd0();
 }
 
-s32 func_020d5cb0(void) {
+s32 NopCardRemoval(void) {
     return 0;
 }
 
-void func_020d5c40(void) {
-    s32 v1;
+void UpdateFrameStart(void) {
+    s32 isEndStarted;
 
     if (CARD_IsPulledOut() != 0) {
-        v1 = 0;
+        isEndStarted = 0;
         while (1) {
-            if (v1 == 0 && func_020bf6c4() != 0) {
-                v1 = 1;
+            if (isEndStarted == 0 && func_020bf6c4() != 0) {
+                isEndStarted = 1;
             }
-            if (v1 != 0 && IsMultiBootParentInactive() != 0) {
+            if (isEndStarted != 0 && IsMultiBootParentInactive() != 0) {
                 CARD_TerminateForPulledOut();
             }
             OS_WaitIrq(1, 1);
@@ -394,15 +394,15 @@ void func_020d5c40(void) {
     UpdateMicRecognizer();
 }
 
-void func_020d5c08(void) {
-    func_020d2d84();
+void UpdateBeforeVBlank(void) {
+    UpdateMessageWindow();
     func_02089388();
-    if (data_02159e6c != 0) {
-        func_020d5730();
+    if (gBlockExchange != NULL) {
+        UpdateBlockExchange();
     }
     func_020c089c();
 }
 
-void func_020d5bfc(void) {
-    func_020d2d20();
+void UpdateAfterVBlank(void) {
+    RunMessageWindowDisplayCallback();
 }

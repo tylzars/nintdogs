@@ -254,10 +254,10 @@ void func_020e2284(struct Unk0203b934_108 *a0) {
             if (v2 != -1) {
                 v10 = &data_02144490[v2];
                 a0->mUnk_2a = 1;
-                func_020d2c64(0, v10->mUnk_00, v10->mUnk_02, func_020e279c, 0);
+                OpenMessageWindow(0, v10->mUnk_00, v10->mUnk_02, func_020e279c, 0);
             } else {
                 a0->mUnk_2a = 2;
-                func_020d2c64(0, 0x44d, func_020e2080(data_02159e74->mUnk_04), func_020e279c, 0);
+                OpenMessageWindow(0, 0x44d, func_020e2080(data_02159e74->mUnk_04), func_020e279c, 0);
             }
             func_020a5c0c(GetPickedDogIndex());
             return;

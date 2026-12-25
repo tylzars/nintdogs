@@ -44,147 +44,148 @@
 #include "main/code_020ea53c.h"
 #include "registers.h"
 #include "code_020142a4.h"
+#include "main/code_020d44f4.h"
 
-struct Unk02159e6c *data_02159e6c;
+struct BlockExchange *gBlockExchange;
 
-s32 data_0214427c = 1;
+s32 gBacklightAtStart = 1;
 
-struct Unk02159e68B *data_02159e68;
+struct SleepState *gSleepState;
 
-void func_020d59e0(void) {
-    void *b0;
-    struct Unk02002e48 b4;
+void RunGame(void) {
+    void *bootOutput;
+    struct Unk02002e48 task;
 
-    func_020d5a70();
-    func_02002fc0(&b4, func_020da4a0);
-    if (func_02002e60(&b4, &b0) == 1) {
-        func_02002fc0(&b4, func_020eacb8);
-        func_02002e60(&b4, (void *) 1);
+    InitGame();
+    func_02002fc0(&task, func_020da4a0);
+    if (func_02002e60(&task, &bootOutput) == 1) {
+        func_02002fc0(&task, func_020eacb8);
+        func_02002e60(&task, (void *) 1);
     }
     while (TRUE) {
-        func_02002fc0(&b4, (s32(*)()) func_020d9d10);
-        if (func_02002e60(&b4, b0) != 3) {
+        func_02002fc0(&task, (s32(*)()) func_020d9d10);
+        if (func_02002e60(&task, bootOutput) != 3) {
             continue;
         }
-        func_02002fc0(&b4, func_020da498);
-        func_02002e60(&b4, 0);
+        func_02002fc0(&task, func_020da498);
+        func_02002e60(&task, NULL);
     }
 }
 
-void func_020d5978(struct Unk0207d42cB **a0, void *a1, s32 a2) {
-    struct Unk02159e6c *v1;
+void CreateBlockExchange(struct Unk0207d42cB **heap, void *receiveBuffer, s32 size) {
+    struct BlockExchange *exchange;
 
-    v1 = func_020038a8(a0, 0x14);
-    v1->mUnk_00 = 0;
-    v1->mUnk_02 = 0;
-    v1->mUnk_04 = 0;
-    v1->mUnk_06 = 0;
-    v1->mUnk_08 = 0;
-    v1->mUnk_0c = 0;
-    v1->mUnk_10 = 0;
-    func_020c1b80(a0, a1, a2);
-    data_02159e6c = v1;
+    exchange = func_020038a8(heap, 0x14);
+    exchange->mState = BLOCK_EXCHANGE_STATE_IDLE;
+    exchange->mUnk_02 = 0;
+    exchange->mCompleted = FALSE;
+    exchange->mStep = 0;
+    exchange->mCancelRequested = FALSE;
+    exchange->mData = NULL;
+    exchange->mSize = 0;
+    func_020c1b80(heap, receiveBuffer, size);
+    gBlockExchange = exchange;
 }
 
-s32 func_020d57f4(struct Unk02159e6c *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+s32 UpdateBlockExchangeTransfer(struct BlockExchange *exchange) {
+    s32 interrupts;
+    s32 isBothReady;
+    s32 isOneReady;
+    s32 shouldRestart;
+    s32 step;
+    s32 isReady;
+    s32 endStep;
+    s32 isCancelled;
 
-    v1 = OS_DisableInterrupts();
-    v2 = func_020c1750();
-    v3 = func_020c1794();
-    v4 = IsBlockP2pLinkError20_inline();
-    OS_RestoreInterrupts(v1);
-    v5 = a0->mUnk_06;
-    switch (v5) {
+    interrupts = OS_DisableInterrupts();
+    isBothReady = func_020c1750();
+    isOneReady = func_020c1794();
+    shouldRestart = IsBlockP2pLinkError20_inline();
+    OS_RestoreInterrupts(interrupts);
+    step = exchange->mStep;
+    switch (step) {
         case 1:
             if (func_020c1988() != 0) {
-                func_020c1b28(0);
-                func_020c1b0c(a0->mUnk_0c, a0->mUnk_10);
-                a0->mUnk_06 = 2;
+                func_020c1b28(NULL);
+                func_020c1b0c(exchange->mData, exchange->mSize);
+                exchange->mStep = 2;
             }
             break;
         case 2:
             if (func_020c1a70() != 0) {
-                a0->mUnk_06 = 3;
+                exchange->mStep = 3;
             }
             break;
         case 3:
-            v6 = 0;
+            isReady = 0;
             if (func_020c1848() != 0) {
                 if (func_020c1780() != 0) {
-                    v6 = 1;
+                    isReady = 1;
                 }
             } else if (func_020c1824() != 0) {
-                v6 = 1;
+                isReady = 1;
             }
-            if (v6 != 0 && func_020c17a8() != 0) {
-                a0->mUnk_06 = 4;
+            if (isReady != 0 && func_020c17a8() != 0) {
+                exchange->mStep = 4;
             }
             break;
         case 4:
             if (func_020bee78() != 0) {
-                if (v3 != 0) {
-                    a0->mUnk_06 = 5;
+                if (isOneReady != 0) {
+                    exchange->mStep = 5;
                 }
-            } else if (v2 != 0) {
-                a0->mUnk_06 = 5;
+            } else if (isBothReady != 0) {
+                exchange->mStep = 5;
             }
             break;
         case 5:
-            a0->mUnk_00 = 2;
-            a0->mUnk_04 = 1;
+            exchange->mState = BLOCK_EXCHANGE_STATE_TRANSFERRED;
+            exchange->mCompleted = TRUE;
             func_020c19f4();
             break;
     }
-    v7 = a0->mUnk_06;
-    if (v7 == 5) {
-        return v7;
+    endStep = exchange->mStep;
+    if (endStep == 5) {
+        return endStep;
     }
-    v8 = a0->mUnk_08;
-    if (v8 != 0) {
-        a0->mUnk_00 = 4;
+    isCancelled = exchange->mCancelRequested;
+    if (isCancelled != 0) {
+        exchange->mState = BLOCK_EXCHANGE_STATE_CANCELED;
         return 4;
     }
-    if (v4 == 0) {
-        return v8;
+    if (shouldRestart == 0) {
+        return isCancelled;
     }
     func_020c19f4();
-    a0->mUnk_06 = 2;
+    exchange->mStep = 2;
     return 2;
 }
 
-void func_020d57d4(void) {
-    struct Unk02159e6c *v1;
+void RequestBlockExchangeCancel(void) {
+    struct BlockExchange *exchange;
 
-    v1 = data_02159e6c;
-    if (v1->mUnk_06 != 5) {
-        v1->mUnk_08 = 1;
+    exchange = gBlockExchange;
+    if (exchange->mStep != 5) {
+        exchange->mCancelRequested = TRUE;
     }
 }
 
-void func_020d5730(void) {
-    struct Unk02159e6c *v1;
-    s32 v2;
+void UpdateBlockExchange(void) {
+    struct BlockExchange *exchange;
+    s32 state;
 
-    v1 = data_02159e6c;
-    v2 = v1->mUnk_00;
-    switch (v2) {
-        case 0:
+    exchange = gBlockExchange;
+    state = exchange->mState;
+    switch (state) {
+        case BLOCK_EXCHANGE_STATE_IDLE:
             break;
-        case 1:
-            func_020d57f4(v1);
+        case BLOCK_EXCHANGE_STATE_TRANSFER:
+            UpdateBlockExchangeTransfer(exchange);
             break;
-        case 2:
+        case BLOCK_EXCHANGE_STATE_TRANSFERRED:
             if (func_020c189c() == 1) {
                 func_020bf148();
-                v1->mUnk_00 = 3;
+                exchange->mState = BLOCK_EXCHANGE_STATE_DONE;
             } else if (IsBlockP2pLinkError20_inline() != 0) {
                 func_020c19f4();
             }
@@ -196,104 +197,105 @@ void func_020d5730(void) {
     func_020c19ac();
 }
 
-void func_020d56f0(void) {
-    if (data_02159e6c == 0) {
+void ReleaseBlockExchange(void) {
+    if (gBlockExchange == NULL) {
         return;
     }
     func_020c1b3c();
-    data_02159e6c = 0;
+    gBlockExchange = NULL;
 }
 
-void func_020d569c(void *a0, s32 a1) {
+void StartBlockExchange(void *data, s32 size) {
     func_020bf1c4();
-    data_02159e6c->mUnk_00 = 1;
-    data_02159e6c->mUnk_06 = 1;
-    data_02159e6c->mUnk_0c = a0;
-    data_02159e6c->mUnk_10 = a1;
-    data_02159e6c->mUnk_02 = 1;
+    gBlockExchange->mState = BLOCK_EXCHANGE_STATE_TRANSFER;
+    gBlockExchange->mStep = 1;
+    gBlockExchange->mData = data;
+    gBlockExchange->mSize = size;
+    gBlockExchange->mUnk_02 = 1;
 }
 
-void func_020d5698(void) {}
+void NopFieldCallback(void) {}
 
-void func_020d5610(struct Unk0207d42cB **a0) {
-    struct Unk02159e68B *v1;
-    volatile u16 b0;
-    u32 b4;
+void CreateSleepState(struct Unk0207d42cB **heap) {
+    struct SleepState *sleepState;
+    volatile u16 fill;
+    u32 backlight;
 
-    if (PM_GetBackLight(&b4, 0) == 0) {
-        data_0214427c = b4;
+    if (PM_GetBackLight(&backlight, NULL) == 0) {
+        gBacklightAtStart = backlight;
     }
-    v1 = func_020038a8(a0, 0x24);
-    v1->mUnk_00 = 0;
-    v1->mUnk_02 = 1;
-    v1->mUnk_04 = 0;
-    v1->mUnk_06 = 0;
-    v1->mUnk_08 = 0;
-    v1->mUnk_0c = 0;
-    b0 = 0;
-    MIi_CpuClear16(b0, &v1->mUnk_10, 0x14);
-    data_02159e68 = v1;
+    sleepState = func_020038a8(heap, 0x24);
+    sleepState->mFlags = 0;
+    sleepState->mBacklightOn = TRUE;
+    sleepState->mState = SLEEP_STATE_LID_OPEN;
+    sleepState->mLidClosedFrames = 0;
+    sleepState->mNoInputFrames = 0;
+    sleepState->mUnk_0c = 0;
+    fill = 0;
+    MIi_CpuClear16(fill, &sleepState->mSleepStamp, 0x14);
+    gSleepState = sleepState;
 }
 
-static inline void func_020d5430_inline(void) {
-    s32 v1;
+static inline void DisableLcd(void) {
+    s32 power;
 
     if (PM_GetLCDPower() == 1) {
-        v1 = 0;
-        while (PM_SetLCDPower(v1) == 0) {
+        power = 0;
+        while (PM_SetLCDPower(power) == 0) {
         }
     }
 }
 
-static inline void func_020d5430_inline2(void) {
-    s32 v1;
+static inline void EnableLcd(void) {
+    s32 power;
 
     if (PM_GetLCDPower() == 0) {
-        v1 = 1;
-        while (PM_SetLCDPower(v1) == 0) {
+        power = 1;
+        while (PM_SetLCDPower(power) == 0) {
         }
     }
 }
 
-void func_020d5430(void) {
-    s32 v5;
-    s32 v1;
-    s16 v2;
-    s32 v3;
-    s32 v4;
-    struct Unk02159e6c *v8;
+// Turns the screens off and waits for the lid to open.
+void RunScreenOffLoop(void) {
+    s32 keepRunning;
+    s32 isLcdOn;
+    s16 signalTimer;
+    s32 wakeReason;
+    s32 hasSignalled;
+    struct BlockExchange *exchange;
 
-    v1 = 0;
-    v2 = 0;
-    v3 = 0;
-    v4 = 0;
-    v5 = 1;
-    func_020d5430_inline();
+    isLcdOn = 0;
+    signalTimer = 0;
+    wakeReason = 0;
+    hasSignalled = 0;
+    keepRunning = 1;
+    DisableLcd();
     reg_GX_POWCNT &= 0xfffffdf1;
     do {
         func_0200412c();
         if ((func_020c0e08() != 0 || func_020c186c() != 0) && GetWirelessSearch() == 1) {
-            if (v2 <= 0) {
-                v3 = 1;
-                v2 = 0xe10;
+            if (signalTimer <= 0) {
+                wakeReason = 1;
+                signalTimer = 0xe10;
             }
         } else {
-            v8 = data_02159e6c;
-            if (v8 && v8->mUnk_04 != 0 && v4 == 0) {
-                v3 = 2;
-                v4 = 1;
+            exchange = gBlockExchange;
+            if (exchange && exchange->mCompleted != 0 && hasSignalled == 0) {
+                wakeReason = 2;
+                hasSignalled = 1;
             }
         }
-        if (v2 > 0) {
-            v2--;
+        if (signalTimer > 0) {
+            signalTimer--;
         }
-        if (v1 == 0) {
-            if (v3 != 0) {
-                func_020d5430_inline2();
-                v1 = 1;
+        if (isLcdOn == 0) {
+            if (wakeReason != 0) {
+                EnableLcd();
+                isLcdOn = 1;
             }
         } else {
-            switch (v3) {
+            switch (wakeReason) {
                 case 1:
                     func_0208feac();
                     break;
@@ -301,128 +303,128 @@ void func_020d5430(void) {
                     func_02089098();
                     break;
             }
-            v3 = 0;
+            wakeReason = 0;
             if (func_02089050() == 0) {
-                func_020d5430_inline();
-                v1 = 0;
+                DisableLcd();
+                isLcdOn = 0;
             }
         }
         if ((*(vu16 *) 0x27fffa8 & 0x8000) >> 0xf == 0) {
-            v5 = 0;
+            keepRunning = 0;
         }
         func_02003fa4();
         func_02003e4c();
-    } while (v5 != 0);
+    } while (keepRunning != 0);
     reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;
-    func_020d5430_inline2();
+    EnableLcd();
 }
 
-static inline s32 func_020d50a4_inline2(struct Unk02159e7cB *a0) {
-    s32 v1;
+static inline s32 GetSleepDelayFrames(struct Unk02159e7cB *setup) {
+    s32 kind;
 
-    v1 = a0 != 0 ? a0->mUnk_00 : 0xfff;
-    return v1 == 0 ? 0xb4 : 0x3c;
+    kind = setup != NULL ? setup->mUnk_00 : 0xfff;
+    return kind == 0 ? 0xb4 : 0x3c;
 }
 
-static inline s32 func_020d50a4_inline(struct Unk02159e68B *a0) {
-    if (a0->mUnk_06 < func_020d50a4_inline2(data_02159e7c)) {
-        return 0;
+static inline BOOL ShouldEnterSleep(struct SleepState *sleepState) {
+    if (sleepState->mLidClosedFrames < GetSleepDelayFrames(data_02159e7c)) {
+        return FALSE;
     }
     if (IsSaveQueueBusy() != 0) {
-        return 0;
+        return FALSE;
     }
-    if (data_0214cd98 == 0) {
-        return 0;
+    if (data_0214cd98 == NULL) {
+        return FALSE;
     }
     if (func_02003a00() == 0) {
-        return 0;
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-void func_020d50a4(void) {
-    struct Unk02159e68B *v1;
-    s32 v2;
-    struct Unk02159e7cB *v5;
-    s32 v6;
-    s32 v7;
-    struct Unk0214d750B *v8;
-    s32 v10;
-    s32 v16;
+void UpdateSleep(void) {
+    struct SleepState *sleepState;
+    s32 backlightOn;
+    struct Unk02159e7cB *setup;
+    s32 kind;
+    s32 delayFrames;
+    struct Unk0214d750B *system;
+    s32 shouldWake;
+    s32 sleepWay;
 
-    v1 = data_02159e68;
-    if ((v1->mUnk_00 & 1) != 0 && *(&data_0214427c) == 1) {
-        v2 = v1->mUnk_02;
-        if (v2 != 0) {
-            if (v2 == 1) {
+    sleepState = gSleepState;
+    if ((sleepState->mFlags & SLEEP_FLAG_BACKLIGHT_AUTO_OFF) != 0 && *(&gBacklightAtStart) == 1) {
+        backlightOn = sleepState->mBacklightOn;
+        if (backlightOn != 0) {
+            if (backlightOn == 1) {
                 if ((u16) (gKeyState.mDown & 0xcf3) != 0 || (gTouchState.mFlags & 1) != 0 ||
                     gMicRecognizer->mUnk_10 != 0) {
-                    v1->mUnk_08 = 0;
+                    sleepState->mNoInputFrames = 0;
                 } else {
-                    (v1->mUnk_08)++;
+                    (sleepState->mNoInputFrames)++;
                 }
-                if (data_02159e68->mUnk_08 >= 0x8ca0 && func_020027c0(2, 0) == 0) {
-                    data_02159e68->mUnk_02 = 0;
+                if (gSleepState->mNoInputFrames >= 0x8ca0 && func_020027c0(2, 0) == 0) {
+                    gSleepState->mBacklightOn = FALSE;
                 }
             }
         } else if (((u16) (gKeyState.mDown & 0xcf3) != 0 || (gTouchState.mFlags & 1) != 0 ||
                     gMicRecognizer->mUnk_10 != 0) &&
                    func_020027c0(2, 1) == 0) {
-            data_02159e68->mUnk_02 = 1;
-            data_02159e68->mUnk_08 = 0;
+            gSleepState->mBacklightOn = TRUE;
+            gSleepState->mNoInputFrames = 0;
         }
     }
-    switch (data_02159e68->mUnk_04) {
+    switch (gSleepState->mState) {
         default:
             return;
-        case 0:
+        case SLEEP_STATE_LID_OPEN:
             if ((*(vu16 *) 0x27fffa8 & 0x8000) >> 0xf == 0) {
                 return;
             }
-            data_02159e68->mUnk_04 = 1;
-            data_02159e68->mUnk_06 = 0;
+            gSleepState->mState = SLEEP_STATE_LID_CLOSED;
+            gSleepState->mLidClosedFrames = 0;
             func_0208ff8c(0x7f);
-            v5 = data_02159e7c;
-            v6 = v5 != 0 ? v5->mUnk_00 : 0xfff;
-            v7 = v6 == 0 ? 0xb4 : 0x3c;
-            func_02089150(v7);
-            v8 = data_0214d750;
-            func_020cd624(&data_02159e68->mUnk_10, &v8->mUnk_1c, &v8->mUnk_2c);
-            if (gDogManager == 0) {
+            setup = data_02159e7c;
+            kind = setup != NULL ? setup->mUnk_00 : 0xfff;
+            delayFrames = kind == 0 ? 0xb4 : 0x3c;
+            func_02089150(delayFrames);
+            system = data_0214d750;
+            func_020cd624(&gSleepState->mSleepStamp, &system->mUnk_1c, &system->mUnk_2c);
+            if (gDogManager == NULL) {
                 return;
             }
             func_02043124();
             return;
-        case 1:
-            v10 = 0;
-            if (data_02159e68->mUnk_06 < 0x1770) {
-                (data_02159e68->mUnk_06)++;
+        case SLEEP_STATE_LID_CLOSED:
+            shouldWake = 0;
+            if (gSleepState->mLidClosedFrames < 0x1770) {
+                (gSleepState->mLidClosedFrames)++;
             }
             if ((*(vu16 *) 0x27fffa8 & 0x8000) >> 0xf == 0) {
-                v10 = 1;
-            } else if (func_020d50a4_inline(data_02159e68) != 0) {
+                shouldWake = 1;
+            } else if (ShouldEnterSleep(gSleepState) != 0) {
                 func_0209752c();
-                func_020d5054();
-                v16 = func_020c0ab8() == 0 ? 2 : data_02159e6c != 0 ? 2 : 1;
-                switch (v16) {
+                SetSleeping();
+                sleepWay = func_020c0ab8() == 0 ? 2 : gBlockExchange != NULL ? 2 : 1;
+                switch (sleepWay) {
                     case 1:
                         func_0200245c(0x1c, 0, 0);
                         break;
                     case 2:
-                        func_020d5430();
+                        RunScreenOffLoop();
                         break;
                 }
-                func_020d5040();
+                ClearSleeping();
                 func_02097508();
-                v10 = 1;
+                shouldWake = 1;
             }
-            if (v10 == 0) {
+            if (shouldWake == 0) {
                 return;
             }
-            data_02159e68->mUnk_04 = 0;
-            data_02159e68->mUnk_06 = 0;
+            gSleepState->mState = SLEEP_STATE_LID_OPEN;
+            gSleepState->mLidClosedFrames = 0;
             func_0208ff8c(0x80);
-            if (gDogManager != 0) {
+            if (gDogManager != NULL) {
                 func_02042f1c();
             }
             func_020890f8();
@@ -430,75 +432,75 @@ void func_020d50a4(void) {
     }
 }
 
-s64 func_020d5068(void) {
-    struct RTCDate b0;
-    struct RTCTime b16;
+s64 GetSleepSeconds(void) {
+    struct RTCDate date;
+    struct RTCTime time;
 
-    func_0200718c(&b0, &b16);
-    return func_020cd01c(&data_02159e68->mUnk_10, &b0, &b16);
+    func_0200718c(&date, &time);
+    return func_020cd01c(&gSleepState->mSleepStamp, &date, &time);
 }
 
-s32 *func_020d5054(void) {
-    data_02159e60 = 1;
-    return &data_02159e60;
+s32 *SetSleeping(void) {
+    gIsSleeping = 1;
+    return &gIsSleeping;
 }
 
-s32 *func_020d5040(void) {
-    data_02159e60 = 0;
-    return &data_02159e60;
+s32 *ClearSleeping(void) {
+    gIsSleeping = 0;
+    return &gIsSleeping;
 }
 
-static inline void func_020d4e8c_inline(vu16 *a0, s32 a1, s32 a2) {
-    u32 v1;
+static inline void SetWindowControl(vu16 *reg, s32 planes, s32 hasEffect) {
+    u32 value;
 
-    v1 = (*a0 & ~0x3f) | a1;
-    if (a2) {
-        v1 |= 0x20;
+    value = (*reg & ~0x3f) | planes;
+    if (hasEffect) {
+        value |= 0x20;
     }
-    *a0 = v1;
+    *reg = value;
 }
 
-static inline void func_020d4e8c_inline2(vu16 *a0, vu16 *a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    *a0 = ((a2 << 8) & 0xff00) | (a4 & 0xff);
-    *a1 = ((a3 << 8) & 0xff00) | (a5 & 0xff);
+static inline void SetWindowRect(vu16 *regH, vu16 *regV, s32 left, s32 top, s32 right, s32 bottom) {
+    *regH = ((left << 8) & 0xff00) | (right & 0xff);
+    *regV = ((top << 8) & 0xff00) | (bottom & 0xff);
 }
 
-void func_020d4e8c(struct MessageWindow *a0) {
-    if ((a0->mUnk_78 & 1) != 0) {
+void SetupMessageWindowSlideIn(struct MessageWindow *window) {
+    if ((window->mUnk_78 & MESSAGE_WINDOW_SCREEN_MAIN) != 0) {
         *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 | 0x800;
         *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0xe000) | 0x2000;
-        func_020d4e8c_inline(&reg_G2_WININ, 0x1f, 1);
-        func_020d4e8c_inline(&reg_G2_WINOUT, 0x17, 1);
-        func_020d4e8c_inline2(&reg_G2_WIN0H, &reg_G2_WIN0V, 0, -a0->mUnk_92, 0xff, 0xc0);
-        *(volatile s32 *) 0x400001c = 0x1ff0000 & (a0->mUnk_92 << 0x10);
+        SetWindowControl(&reg_G2_WININ, 0x1f, 1);
+        SetWindowControl(&reg_G2_WINOUT, 0x17, 1);
+        SetWindowRect(&reg_G2_WIN0H, &reg_G2_WIN0V, 0, -window->mUnk_92, 0xff, 0xc0);
+        *(volatile s32 *) 0x400001c = 0x1ff0000 & (window->mUnk_92 << 0x10);
     }
-    if ((a0->mUnk_78 & 2) != 0) {
+    if ((window->mUnk_78 & MESSAGE_WINDOW_SCREEN_SUB) != 0) {
         *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 | 0x100;
         *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0xe000) | 0x2000;
-        func_020d4e8c_inline(&reg_G2S_DB_WININ, 0x1f, 1);
-        func_020d4e8c_inline(&reg_G2S_DB_WINOUT, 0x1e, 1);
-        func_020d4e8c_inline2(&reg_G2S_DB_WIN0H, &reg_G2S_DB_WIN0V, 0, -a0->mUnk_92, 0xff, 0xc0);
-        *(volatile s32 *) 0x4001010 = 0x1ff0000 & (a0->mUnk_92 << 0x10);
+        SetWindowControl(&reg_G2S_DB_WININ, 0x1f, 1);
+        SetWindowControl(&reg_G2S_DB_WINOUT, 0x1e, 1);
+        SetWindowRect(&reg_G2S_DB_WIN0H, &reg_G2S_DB_WIN0V, 0, -window->mUnk_92, 0xff, 0xc0);
+        *(volatile s32 *) 0x4001010 = 0x1ff0000 & (window->mUnk_92 << 0x10);
     }
-    if (a0->mUnk_74 != 0) {
-        G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x37, a0->mUnk_90);
+    if (window->mUnk_74 != 0) {
+        G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x37, window->mUnk_90);
         return;
     }
-    G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 0x3e, a0->mUnk_90);
+    G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 0x3e, window->mUnk_90);
 }
 
-void func_020d4d94(struct MessageWindow *a0) {
-    if ((a0->mUnk_78 & 1) != 0) {
-        func_020d4e8c_inline2(&reg_G2_WIN0H, &reg_G2_WIN0V, 0, -a0->mUnk_92, 0xff, 0xbf);
-        *(volatile s32 *) 0x400001c = 0x1ff0000 & (a0->mUnk_92 << 0x10);
+void UpdateMessageWindowSlideIn(struct MessageWindow *window) {
+    if ((window->mUnk_78 & MESSAGE_WINDOW_SCREEN_MAIN) != 0) {
+        SetWindowRect(&reg_G2_WIN0H, &reg_G2_WIN0V, 0, -window->mUnk_92, 0xff, 0xbf);
+        *(volatile s32 *) 0x400001c = 0x1ff0000 & (window->mUnk_92 << 0x10);
     }
-    if ((a0->mUnk_78 & 2) != 0) {
-        func_020d4e8c_inline2(&reg_G2S_DB_WIN0H, &reg_G2S_DB_WIN0V, 0, -a0->mUnk_92, 0xff, 0xc0);
-        *(volatile s32 *) 0x4001010 = 0x1ff0000 & (a0->mUnk_92 << 0x10);
+    if ((window->mUnk_78 & MESSAGE_WINDOW_SCREEN_SUB) != 0) {
+        SetWindowRect(&reg_G2S_DB_WIN0H, &reg_G2S_DB_WIN0V, 0, -window->mUnk_92, 0xff, 0xc0);
+        *(volatile s32 *) 0x4001010 = 0x1ff0000 & (window->mUnk_92 << 0x10);
     }
-    if (a0->mUnk_74 != 0) {
-        G2x_ChangeBlendBrightness_(&reg_G2_BLDCNT, a0->mUnk_90);
+    if (window->mUnk_74 != 0) {
+        G2x_ChangeBlendBrightness_(&reg_G2_BLDCNT, window->mUnk_90);
         return;
     }
-    G2x_ChangeBlendBrightness_(&reg_G2S_DB_BLDCNT, a0->mUnk_90);
+    G2x_ChangeBlendBrightness_(&reg_G2S_DB_BLDCNT, window->mUnk_90);
 }

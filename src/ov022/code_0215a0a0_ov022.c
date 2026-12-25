@@ -93,7 +93,7 @@ struct Unk0200562c *func_ov022_0215a4e8(struct Unk0207d42cB **a0) {
 
     func_02005e08(&b16);
     b16.mUnk_02 = 1;
-    func_020d4660(&b16);
+    EnableMessageWindowPlanes(&b16);
     b16.mUnk_08 = 0;
     b16.mUnk_0e = 0x20;
     b16.mUnk_16 = 3;
@@ -104,7 +104,7 @@ struct Unk0200562c *func_ov022_0215a4e8(struct Unk0207d42cB **a0) {
     b16.mUnk_1c = 4;
     v1 = func_0200562c(a0, &b16);
     func_020055fc(&v1->mUnk_2c, 1, 0, 0, 1, 5, 1, 0);
-    func_020d45fc(v1);
+    SetMessageWindowBgs(v1);
     return v1;
 }
 
@@ -190,7 +190,7 @@ void func_ov022_0215a180(void) {
     func_020042d8(v2);
     data_ov022_0215a7c0->mUnk_00 = func_ov022_0215a268(v1);
     func_020075b8(v1);
-    func_020d44f4();
+    UploadMessageWindow();
     func_020058f0();
 }
 

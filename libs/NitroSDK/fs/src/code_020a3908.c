@@ -171,7 +171,7 @@ void InitTrickListScene(struct TrickListScene *scene) {
         messageArg = NULL;
         scene->mState = messageArg;
     }
-    func_020d2c64(2, 0xf6f, messageArg, GetTrickListTagText, 1);
+    OpenMessageWindow(2, 0xf6f, messageArg, GetTrickListTagText, 1);
     SetKeepTouchEnabled(FALSE);
 }
 
@@ -213,7 +213,7 @@ void UpdateTrickListSceneMain(struct TrickListScene *scene) {
         case TRICK_LIST_STATE_MAIN:
             UpdateScrollList(&scene->mScrollList);
             if (gMessageWindow->mIsClosed != 0) {
-                func_020d2c64(2, 0xf6f, NULL, GetTrickListTagText, 1);
+                OpenMessageWindow(2, 0xf6f, NULL, GetTrickListTagText, 1);
             }
             if (gConsole->mKeepPress == 1) {
                 scene->mState = TRICK_LIST_STATE_BACK;
@@ -271,7 +271,7 @@ void UpdateTrickListSceneMain(struct TrickListScene *scene) {
             if (scene->mStateFrames <= 0xa) {
                 return;
             }
-            func_020d2c64(2, 0xf70, NULL, GetTrickListTagText, NULL);
+            OpenMessageWindow(2, 0xf70, NULL, GetTrickListTagText, NULL);
             scene->mStateFrames = 0;
             scene->mState = TRICK_LIST_STATE_CONFIRM;
             return;
@@ -287,7 +287,7 @@ void UpdateTrickListSceneMain(struct TrickListScene *scene) {
                 default:
                     return;
                 case 0:
-                    func_020d2c64(2, 0xf71, NULL, GetTrickListTagText, NULL);
+                    OpenMessageWindow(2, 0xf71, NULL, GetTrickListTagText, NULL);
                     scene->mState = TRICK_LIST_STATE_FORGET;
                     return;
                 case 1:
@@ -348,7 +348,7 @@ void UpdateTrickListSceneEnter(void) {
 }
 
 void SetupTrickListSceneLeave(void) {
-    func_020d2c38();
+    CloseMessageWindow();
     func_02003c00(0x14);
 }
 

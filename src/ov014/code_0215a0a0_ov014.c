@@ -196,8 +196,8 @@ void UpdateEventMessageScreen(void) {
             specX.mUnk_00_0 = 0x40;
             specX.mUnk_00_12 = 0;
         }
-        func_02086004(data_02159e5c, &gEventMessageScreen->mTextChars->mUnk_00, specX, *(struct Unk020861a4Z *) &specY,
-                      1, 1, gEventMessageScreen->mWindowState.mUnk_5a, gEventMessageScreen->mWindowState.mUnk_14);
+        func_02086004(gFont, &gEventMessageScreen->mTextChars->mUnk_00, specX, *(struct Unk020861a4Z *) &specY, 1, 1,
+                      gEventMessageScreen->mWindowState.mUnk_5a, gEventMessageScreen->mWindowState.mUnk_14);
     }
     if (gEventMessageScreen->mWindowState.mUnk_02 == 5) {
         choiceSpecX = MakeZeroTextSpec();
@@ -206,8 +206,8 @@ void UpdateEventMessageScreen(void) {
             value = gEventMessageScreen->mWindowState.mUnk_4c[line];
             choiceSpecY.mUnk_00_0 = 0x40 + line * 0xc;
             if (value != -1) {
-                DrawEventMessageChoice(&gEventMessageScreen->mTextChars->mUnk_00, data_02159e5c, choiceSpecX,
-                                       choiceSpecY, gEventMessageScreen->mWindowState.mUnk_4c[line]);
+                DrawEventMessageChoice(&gEventMessageScreen->mTextChars->mUnk_00, gFont, choiceSpecX, choiceSpecY,
+                                       gEventMessageScreen->mWindowState.mUnk_4c[line]);
             }
         }
     }

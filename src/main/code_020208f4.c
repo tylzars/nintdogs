@@ -1151,7 +1151,7 @@ void func_02042f1c(void) {
     if (data_02159e7c->mUnk_00 != 0) {
         return;
     }
-    if (func_020d5068() <= 0x1e) {
+    if (GetSleepSeconds() <= 0x1e) {
         return;
     }
     if (!func_02043124_inline4()) {
@@ -2015,7 +2015,7 @@ void func_02040ea8(struct DogObject *a0) {
     s16 v7;
     s32 v8;
 
-    v1 = func_020d5068();
+    v1 = GetSleepSeconds();
     func_020412ec(a0, v1);
     v2 = gDogManager;
     v3 = v2->mRandomSeed * 0x10dcd + 1;

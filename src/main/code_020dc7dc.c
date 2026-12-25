@@ -240,16 +240,16 @@ void func_020de854(struct Unk0203b934_108 *a0) {
                 switch (v10) {
                     case TRICK_REFUSAL_LESSONS:
                         if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
-                            func_020d2c64(2, 0xc1c, 0, func_020dfa74, 0);
+                            OpenMessageWindow(2, 0xc1c, 0, func_020dfa74, 0);
                         } else {
-                            func_020d2c64(2, 0xc1c, 0, func_020dfa74, 1);
+                            OpenMessageWindow(2, 0xc1c, 0, func_020dfa74, 1);
                         }
                         break;
                     case TRICK_REFUSAL_LIST_FULL:
                         if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
-                            func_020d2c64(2, 0xc1c, 1, func_020dfa74, 0);
+                            OpenMessageWindow(2, 0xc1c, 1, func_020dfa74, 0);
                         } else {
-                            func_020d2c64(2, 0xc1c, 1, func_020dfa74, 1);
+                            OpenMessageWindow(2, 0xc1c, 1, func_020dfa74, 1);
                         }
                         break;
                 }
@@ -1194,7 +1194,7 @@ struct Unk0203b934_108 *func_020dcbf0(void *a0, s32 a1) {
             v1->mUnk_24 = 0;
             if (data_02159ea8->mUnk_00 != 0) {
                 v1->mUnk_26 = 40;
-                func_020d2c64(7, 0x1f41, 0, 0, 1);
+                OpenMessageWindow(7, 0x1f41, 0, 0, 1);
             } else {
                 v1->mUnk_26 = 42;
                 reg_GX_POWCNT &= ~0x8000;
@@ -1247,9 +1247,9 @@ void func_020dcb40(struct Unk0203b934_108 *a0) {
         return;
     }
     if (v1->mUnk_02 != 0) {
-        func_020d2c64(v2, v1->mUnk_04, 0, func_020df8dc, 1);
+        OpenMessageWindow(v2, v1->mUnk_04, 0, func_020df8dc, 1);
     } else {
-        func_020d2c64(v2, v1->mUnk_04, 0, func_020df8dc, 0);
+        OpenMessageWindow(v2, v1->mUnk_04, 0, func_020df8dc, 0);
     }
     v1->mUnk_00 = 0xffff;
     v1->mUnk_02 = 0;
@@ -1289,9 +1289,9 @@ void func_020dca0c(struct Unk0203b934_108 *a0) {
         return;
     }
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
-        func_020d2c64(2, 0xc44, 0, func_020df9f4, 0);
+        OpenMessageWindow(2, 0xc44, 0, func_020df9f4, 0);
     } else {
-        func_020d2c64(2, 0xc44, 0, func_020df9f4, 1);
+        OpenMessageWindow(2, 0xc44, 0, func_020df9f4, 1);
     }
     a0->mUnk_120 = 0x708;
 }

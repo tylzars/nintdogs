@@ -300,7 +300,7 @@ void InitShopScene(struct ShopScene *scene) {
     greetingKind = params->mShopKind;
     if (greetingKind == 1) {
         if (params->mGreetingShown == 0) {
-            func_020d2c64(8, 0x2581, 0, 0, 0);
+            OpenMessageWindow(8, 0x2581, 0, 0, 0);
             params->mGreetingShown = TRUE;
         }
     } else {
@@ -321,7 +321,7 @@ void InitShopScene(struct ShopScene *scene) {
                 break;
         }
         if (params->mGreetingShown == 0 && messageId != 0) {
-            func_020d2c64(8, messageId, messageArg, 0, 1);
+            OpenMessageWindow(8, messageId, messageArg, 0, 1);
             params->mGreetingShown = TRUE;
         }
     }
@@ -408,7 +408,7 @@ void UpdateShopSceneMain(struct ShopScene *scene) {
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
-            func_020d2c64(8, 0x2580, 0, 0, 1);
+            OpenMessageWindow(8, 0x2580, 0, 0, 1);
             scene->mState = 5;
             return;
         case 1:
@@ -422,7 +422,7 @@ void UpdateShopSceneMain(struct ShopScene *scene) {
                     scene->mState = 4;
                     return;
                 }
-                func_020d2c64(8, 0x2582, 0, 0, 0);
+                OpenMessageWindow(8, 0x2582, 0, 0, 0);
                 scene->mState = 3;
                 return;
             }
@@ -626,7 +626,7 @@ void SetupShopSceneLeave(struct ShopScene *scene) {
     s32 nextScene;
 
     LoadConsoleSubScreenMap(scene->mArchiveId, "/ht_shop_bg_00.NSCR", 2);
-    func_020d2c38();
+    CloseMessageWindow();
     nextScene = gConsole->mNextScene;
     if (nextScene != 0x19 && nextScene != 0x1b) {
         return;
@@ -651,7 +651,7 @@ void UpdateShopSceneLeave(struct ShopScene *scene) {
     switch (nextScene) {
         case 0x1b:
             if (scene->mDogLoadStarted != 0) {
-                if (func_020d626c() == 0) {
+                if (IsColorSelectDogsReady() == 0) {
                     return;
                 }
                 gConsole->mLeaveDone = 1;
@@ -660,7 +660,7 @@ void UpdateShopSceneLeave(struct ShopScene *scene) {
             if (func_02003a50() == 0) {
                 return;
             }
-            func_020d62d8(params->mItemId);
+            CreateColorSelectDogs(params->mItemId);
             scene->mDogLoadStarted = TRUE;
             break;
         case 0x19:
@@ -721,30 +721,30 @@ BOOL CanShopTradeOrRefuse(struct ShopDetailScene *scene) {
                 if (scene->mQuantity * price + scene->mMoney <= MONEY_MAX) {
                     canTrade = 1;
                 } else {
-                    func_020d2c64(8, 0x2455, 1, 0, 0);
+                    OpenMessageWindow(8, 0x2455, 1, 0, 0);
                 }
                 break;
             case 4:
                 if (CountDogs() >= 3) {
-                    func_020d2c64(8, 0x2390, 0, 0, 0);
+                    OpenMessageWindow(8, 0x2390, 0, 0, 0);
                 } else if (scene->mMoney - price >= 0) {
                     canTrade = 1;
                 } else {
-                    func_020d2c64(8, 0x2329, 0, 0, 0);
+                    OpenMessageWindow(8, 0x2329, 0, 0, 0);
                 }
                 break;
             case 3:
                 if (scene->mMoney - scene->mQuantity * price >= 0) {
                     canTrade = 1;
                 } else {
-                    func_020d2c64(8, 0x2329, 0, 0, 0);
+                    OpenMessageWindow(8, 0x2329, 0, 0, 0);
                 }
                 break;
             default:
                 if (scene->mMoney - scene->mQuantity * price >= 0) {
                     canTrade = 1;
                 } else {
-                    func_020d2c64(8, 0x2329, 0, 0, 0);
+                    OpenMessageWindow(8, 0x2329, 0, 0, 0);
                 }
                 break;
         }
@@ -779,7 +779,7 @@ void OpenShopLimitMessage(struct ShopDetailScene *scene) {
     if (messageId == 0) {
         return;
     }
-    func_020d2c64(8, messageId, messageArg, 0, 0);
+    OpenMessageWindow(8, messageId, messageArg, 0, 0);
 }
 
 void InitShopDetailQuantity(struct ShopDetailScene *scene, Unk02085d14 *nceData, struct CellLayout *cellLayout,

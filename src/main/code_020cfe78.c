@@ -34,13 +34,13 @@ s32 WaitSaveQueue(void) {
     s32 done;
 
     do {
-        done = func_020d25ac(0);
+        done = UpdateSaveQueue(FALSE);
     } while (done == 0);
     return done;
 }
 
 s32 AdvanceSaveQueue(void) {
-    return func_020d25ac(1);
+    return UpdateSaveQueue(TRUE);
 }
 
 void ResetTempSaveBlocksWrapper(void) {
@@ -50,18 +50,18 @@ void ResetTempSaveBlocksWrapper(void) {
 void ResetSaveEntry(s32 kind, s32 index, s32 entry) {
     struct SaveArea *block;
 
-    block = func_020d28d8(kind, index);
+    block = GetSaveBlock(kind, index);
     if (block->mBuffers[0] != NULL) {
-        func_020d19c4(block, entry, 1);
+        ResetSaveEntryWithFooter(block, entry, TRUE);
     }
 }
 
 void InvalidateSaveEntry(s32 kind, s32 index, s32 entry) {
     struct SaveArea *block;
 
-    block = func_020d28d8(kind, index);
+    block = GetSaveBlock(kind, index);
     if (block->mBuffers[0] != NULL) {
-        func_020d19c4(block, entry, 0);
+        ResetSaveEntryWithFooter(block, entry, FALSE);
     }
 }
 

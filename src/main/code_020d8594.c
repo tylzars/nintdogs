@@ -391,17 +391,17 @@ void func_020db09c(struct Unk02159e84 *a0) {
             }
         }
     }
-    func_020d218c();
+    InitOwnerProfileIfEmpty();
     if (TryFinishInteriorOrder() != 0) {
         func_020dfb04();
     }
     func_020ce0e8(data_02154228);
     func_02096e4c(GetMicGain());
     if (IsBacklightAutoOffEnabled() != 0) {
-        data_02159e68->mUnk_00 |= 1;
-        data_02159e68->mUnk_08 = 0;
+        gSleepState->mFlags |= SLEEP_FLAG_BACKLIGHT_AUTO_OFF;
+        gSleepState->mNoInputFrames = 0;
     } else {
-        data_02159e68->mUnk_00 &= ~1;
+        gSleepState->mFlags &= ~SLEEP_FLAG_BACKLIGHT_AUTO_OFF;
     }
     a0->mUnk_28 = HasAnyDog();
     a0->mUnk_04 = 0xd;
@@ -424,7 +424,7 @@ void func_020dafd8(struct Unk02159e84 *a0) {
             if (IsMacAddressSet() == 0) {
                 a0->mUnk_04 = 0xf;
                 a0->mUnk_06 = 0;
-                func_020d2c64(1, 0x837, 0, 0, 0);
+                OpenMessageWindow(1, 0x837, 0, 0, 0);
                 return;
             }
             a0->mUnk_04 = 0x10;
@@ -449,14 +449,14 @@ struct Unk0200562c *func_020daf08(struct Unk0207d42cB **a0) {
     b12.mUnk_08 = 0;
     b12.mUnk_0a = 0;
     b12.mUnk_0c = 0;
-    func_020d4660(&b12);
+    EnableMessageWindowPlanes(&b12);
     b12.mUnk_0e = 3;
     b12.mUnk_1c = 4;
     b12.mUnk_10 = 0x40;
     v1 = func_0200562c(a0, &b12);
     func_020055a4(&v1->mUnk_2c, 3, 0, 0, 0, 6, 1);
     func_020055a4(&v1->mUnk_78, 3, 0, 0, 0, 6, 1);
-    func_020d45fc(v1);
+    SetMessageWindowBgs(v1);
     return v1;
 }
 
@@ -537,7 +537,7 @@ void func_020dac24(s32 *a0) {
     GXS_LoadBG2Char(data_02159e84->mUnk_1c->mUnk_14, 0, 0x8000);
     GXS_LoadBG2Scr(&data_02159e84->mUnk_24->mUnk_0c, 0, 0x800);
     GXS_LoadBGPltt(data_02159e84->mUnk_20->mRawData, 0, 0x1c0);
-    func_020d44f4();
+    UploadMessageWindow();
     func_020058f0();
 }
 
@@ -546,7 +546,7 @@ static inline void func_020da558_inline(struct Unk02159e84 *a0) {
     if (IsSaveCardOk() != 0) {
         a0->mUnk_04 = 5;
         a0->mUnk_06 = 0;
-        func_020d2c64(1, 0x835, 1, 0, 0);
+        OpenMessageWindow(1, 0x835, 1, 0, 0);
         func_0208ff8c(0x43);
         InvalidateSaveEntry(0, 0, 0);
         StartSaveQueue();
@@ -554,7 +554,7 @@ static inline void func_020da558_inline(struct Unk02159e84 *a0) {
     } else {
         a0->mUnk_04 = 9;
         a0->mUnk_06 = 0;
-        func_020d2c64(1, 0x838, 0, 0, 0);
+        OpenMessageWindow(1, 0x838, 0, 0, 0);
     }
 }
 
@@ -580,7 +580,7 @@ void func_020da558(void) {
             if ((u16) (gKeyState.mDown & 0xf03) == 0xf03) {
                 v1->mUnk_04 = 3;
                 v1->mUnk_06 = 0;
-                func_020d2c64(1, 0x834, 0, 0, 0);
+                OpenMessageWindow(1, 0x834, 0, 0, 0);
             } else if (v1->mUnk_06 >= 10) {
                 v1->mUnk_04 = 8;
                 v1->mUnk_06 = 0;
@@ -596,7 +596,7 @@ void func_020da558(void) {
                 case 0:
                     v1->mUnk_04 = 4;
                     v1->mUnk_06 = 0;
-                    func_020d2c64(1, 0x835, 0, 0, 0);
+                    OpenMessageWindow(1, 0x835, 0, 0, 0);
                     break;
                 case 1:
                     v1->mUnk_04 = 8;
@@ -634,7 +634,7 @@ void func_020da558(void) {
             if (IsRegistryValid() != 0) {
                 v1->mUnk_04 = 10;
                 v1->mUnk_06 = 0;
-                func_020d2c38();
+                CloseMessageWindow();
                 func_0208ff28(0x43, 0x1e);
             } else {
                 v1->mUnk_04 = 7;
@@ -650,7 +650,7 @@ void func_020da558(void) {
             }
             v1->mUnk_04 = 10;
             v1->mUnk_06 = 0;
-            func_020d2c38();
+            CloseMessageWindow();
             func_0208ff28(0x43, 0x1e);
             break;
         case 8: {
@@ -665,11 +665,11 @@ void func_020da558(void) {
                 }
                 v1->mUnk_04 = 11;
                 v1->mUnk_06 = 0;
-                func_020d2c64(0, 0x4ba, 0, 0, 0);
+                OpenMessageWindow(0, 0x4ba, 0, 0, 0);
             } else {
                 v1->mUnk_04 = 9;
                 v1->mUnk_06 = 0;
-                func_020d2c64(1, 0x838, 0, 0, 0);
+                OpenMessageWindow(1, 0x838, 0, 0, 0);
             }
             break;
         }
@@ -680,7 +680,7 @@ void func_020da558(void) {
             }
             v1->mUnk_04 = 12;
             v1->mUnk_06 = 0;
-            func_020d2c64(0, 0x4bb, 0, 0, 0);
+            OpenMessageWindow(0, 0x4bb, 0, 0, 0);
             break;
         case 12:
             if (gMessageWindow->mIsClosed == 0) {
@@ -691,8 +691,8 @@ void func_020da558(void) {
             } else {
                 v1->mUnk_04 = 6;
                 v1->mUnk_06 = 0;
-                func_020d19f0(1);
-                func_020d2c64(1, 0x835, 1, 0, 0);
+                WriteAllSaveFooters(TRUE);
+                OpenMessageWindow(1, 0x835, 1, 0, 0);
                 func_0208ff8c(0x43);
                 QueueAllSaveData(1);
             }
@@ -708,7 +708,7 @@ void func_020da558(void) {
             }
             v1->mUnk_04 = 14;
             v1->mUnk_06 = 0;
-            func_020d2c64(1, 0x836, 0, 0, 0);
+            OpenMessageWindow(1, 0x836, 0, 0, 0);
             break;
         case 14:
             func_020dafd8(v1);
@@ -761,7 +761,7 @@ s32 func_020da4a0(s32 *a0) {
         v1 = 1;
     }
     ResetTempSaveBlocks();
-    func_020d2c10();
+    ResetMessageWindow();
     func_020075a4();
     func_020cbd60();
     ReleaseSceneDirArchive();
@@ -784,19 +784,19 @@ s32 func_020da3c8(void) {
 
     v1 = -1;
     func_020d9518(&b28, 1);
-    func_02002fc0(&b0, func_020d63d4);
+    func_02002fc0(&b0, RunField);
     func_02002e60(&b0, &b28);
     v2 = b28.mUnk_06;
     if (v2 >= 0) {
         v1 = v2;
         func_020d94d0(1, 0, b28.mUnk_08);
-        func_02002fc0(&b0, func_020d63d4);
+        func_02002fc0(&b0, RunField);
         func_02002e60(&b0, 0);
         func_020d9744(&b40, b28.mUnk_06, b28.mUnk_08);
-        func_02002fc0(&b0, func_020d63d4);
+        func_02002fc0(&b0, RunField);
         func_02002e60(&b0, &b40);
         func_020d9464(b28.mUnk_06, 0, b28.mUnk_08, 1);
-        func_02002fc0(&b0, func_020d63d4);
+        func_02002fc0(&b0, RunField);
         func_02002e60(&b0, &b40);
     }
     return v1;
@@ -811,19 +811,19 @@ s32 func_020da2f8(void) {
 
     v1 = -1;
     func_020d9518(&b28, 2);
-    func_02002fc0(&b0, func_020d63d4);
+    func_02002fc0(&b0, RunField);
     func_02002e60(&b0, &b28);
     v2 = b28.mUnk_06;
     if (v2 >= 0) {
         v1 = v2;
         func_020d94d0(2, 1, b28.mUnk_08);
-        func_02002fc0(&b0, func_020d63d4);
+        func_02002fc0(&b0, RunField);
         func_02002e60(&b0, 0);
         func_020d96b8(&b40, b28.mUnk_06, b28.mUnk_08);
-        func_02002fc0(&b0, func_020d63d4);
+        func_02002fc0(&b0, RunField);
         func_02002e60(&b0, &b40);
         func_020d9464(b28.mUnk_06, 1, b28.mUnk_08, 2);
-        func_02002fc0(&b0, func_020d63d4);
+        func_02002fc0(&b0, RunField);
         func_02002e60(&b0, &b40);
     }
     return v1;
@@ -838,19 +838,19 @@ s32 func_020da228(void) {
 
     v1 = -1;
     func_020d9518(&b28, 3);
-    func_02002fc0(&b0, func_020d63d4);
+    func_02002fc0(&b0, RunField);
     func_02002e60(&b0, &b28);
     v2 = b28.mUnk_06;
     if (v2 >= 0) {
         v1 = v2;
         func_020d94d0(3, 2, b28.mUnk_08);
-        func_02002fc0(&b0, func_020d63d4);
+        func_02002fc0(&b0, RunField);
         func_02002e60(&b0, 0);
         func_020d9598(&b40, b28.mUnk_06, b28.mUnk_08);
-        func_02002fc0(&b0, func_020d63d4);
+        func_02002fc0(&b0, RunField);
         func_02002e60(&b0, &b40);
         func_020d9464(b28.mUnk_06, 2, b28.mUnk_08, 3);
-        func_02002fc0(&b0, func_020d63d4);
+        func_02002fc0(&b0, RunField);
         func_02002e60(&b0, &b40);
     }
     return v1;
@@ -897,7 +897,7 @@ void func_020d9d10(void) {
     while (TRUE) {
         s32 v1;
 
-        func_02002fc0(&b0, func_020d63d4);
+        func_02002fc0(&b0, RunField);
         func_020d9938(&b2, &b1);
         v1 = func_02002e60(&b0, &b2);
         func_020d9d10_inline(&b1);
@@ -923,7 +923,7 @@ void func_020d9d10(void) {
                 break;
             case 0xd: {
                 func_020d9518(&b3, 6);
-                func_02002fc0(&b0, func_020d63d4);
+                func_02002fc0(&b0, RunField);
                 func_02002e60(&b0, &b3);
                 b1.mUnk_00 = -1;
                 b1.mUnk_02 = 3;
@@ -947,12 +947,12 @@ void func_020d9d10(void) {
                 v2 = -1;
                 v3 = 0;
                 func_020d9518(&b4, 4);
-                func_02002fc0(&b6, func_020d63d4);
+                func_02002fc0(&b6, RunField);
                 func_02002e60(&b6, &b4);
                 if (b4.mUnk_06 >= 0) {
                     v2 = b4.mUnk_06;
                     func_020d92fc(&b5, v2, v4);
-                    func_02002fc0(&b6, func_020d63d4);
+                    func_02002fc0(&b6, RunField);
                     func_02002e60(&b6, &b5);
                     v3 = b5.mUnk_04;
                 }
@@ -968,12 +968,12 @@ void func_020d9d10(void) {
                 v5 = -1;
                 v6 = 0;
                 func_020d9518(&b7, 5);
-                func_02002fc0(&b9, func_020d63d4);
+                func_02002fc0(&b9, RunField);
                 func_02002e60(&b9, &b7);
                 if (b7.mUnk_06 >= 0) {
                     v5 = b7.mUnk_06;
                     func_020d927c(&b8, v5, v7);
-                    func_02002fc0(&b9, func_020d63d4);
+                    func_02002fc0(&b9, RunField);
                     func_02002e60(&b9, &b8);
                     v6 = b8.mUnk_04;
                 }
@@ -981,7 +981,7 @@ void func_020d9d10(void) {
                 break;
             }
             case 0x18:
-                func_020d2b28(0x19, (void *) b2.mUnk_08);
+                RunOverlayEntry(0x19, (void *) b2.mUnk_08);
                 b1.mUnk_00 = -1;
                 b1.mUnk_02 = 0xc;
                 b1.mUnk_04 = 1;
@@ -989,7 +989,7 @@ void func_020d9d10(void) {
                 break;
             case 0x16: {
                 func_020d921c(b2.mUnk_04, b2.mUnk_06);
-                func_02002fc0(&b10, func_020d63d4);
+                func_02002fc0(&b10, RunField);
                 func_02002e60(&b10, 0);
                 b1.mUnk_00 = -1;
                 b1.mUnk_02 = 0xd;
@@ -1002,7 +1002,7 @@ void func_020d9d10(void) {
                 v8 = -1;
                 v9 = 0;
                 func_020d9518(&b11, 7);
-                func_02002fc0(&b12, func_020d63d4);
+                func_02002fc0(&b12, RunField);
                 func_02002e60(&b12, &b11);
                 if (b11.mUnk_06 >= 0) {
                     func_02002fc0(&b12, func_020e8aac);
@@ -1020,19 +1020,19 @@ void func_020d9d10(void) {
                 break;
             }
             case 0xf:
-                func_020d2b28(0x15, (void *) 3);
+                RunOverlayEntry(0x15, (void *) 3);
                 b1.mUnk_00 = -1;
                 b1.mUnk_02 = 7;
                 b1.mUnk_04 = 1;
                 break;
             case 0x10:
-                func_020d2b28(0x15, 0);
+                RunOverlayEntry(0x15, 0);
                 b1.mUnk_00 = -1;
                 b1.mUnk_02 = 8;
                 b1.mUnk_04 = 1;
                 break;
             case 0x11:
-                func_020d2b28(0x15, (void *) 2);
+                RunOverlayEntry(0x15, (void *) 2);
                 b1.mUnk_00 = -1;
                 b1.mUnk_02 = 9;
                 b1.mUnk_04 = 1;
@@ -1055,7 +1055,7 @@ void func_020d9d10(void) {
 
                 v11 = 0;
                 func_020d8e9c();
-                func_02002fc0(&b0, func_020d63d4);
+                func_02002fc0(&b0, RunField);
                 if (func_02002e60(&b0, 0) != 1) {
                     v11 = 1;
                 }

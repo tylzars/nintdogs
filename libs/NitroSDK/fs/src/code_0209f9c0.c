@@ -86,7 +86,7 @@ void InitRecycleGroupScene(struct RecycleGroupScene *scene) {
     ShowMoneyCounter();
     SetKeepTouchEnabled(0);
     if (*greetingShown == 0) {
-        func_020d2c64(8, 0x2457, 0, 0, 1);
+        OpenMessageWindow(8, 0x2457, 0, 0, 1);
         *greetingShown = TRUE;
     }
     gConsole->mLayers[0].mBgImage.mUnk_20 = 3;

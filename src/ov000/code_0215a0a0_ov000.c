@@ -60,7 +60,7 @@ struct Unk0200562c *CreateShopDisplay(struct Unk0207d42cB **heap) {
     params.mUnk_06 = 1;
     params.mUnk_08 = 0;
     params.mUnk_0a = 1;
-    func_020d4660(&params);
+    EnableMessageWindowPlanes(&params);
     params.mUnk_16 = 3;
     params.mUnk_18 = 0x10;
     params.mUnk_0e = 4;
@@ -70,7 +70,7 @@ struct Unk0200562c *CreateShopDisplay(struct Unk0207d42cB **heap) {
     display = func_0200562c(heap, &params);
     func_020054dc(display, 1, 1);
     func_020055fc(&display->mUnk_2c, 2, 0, 0, 1, 5, 1, 0);
-    func_020d45fc(display);
+    SetMessageWindowBgs(display);
     func_020075b8(heap);
     return display;
 }
@@ -98,7 +98,7 @@ void InitShopScreen(s32 shopKind) {
     func_020066f0(3, NopShopCallback3);
     func_020042d8(CreateShopDisplay(heap));
     reg_GX_POWCNT |= 0x8000;
-    func_020d44f4();
+    UploadMessageWindow();
     InitG3dManager(heap);
     InitView3dParams(&sceneParams);
     func_02112170(2);

@@ -107,7 +107,7 @@ s32 func_020e5984(struct Unk020d9518 *a0) {
     do {
         func_020d9cb4();
         func_020d91bc(a0->mUnk_06);
-        func_02002fc0(v6, func_020d63d4);
+        func_02002fc0(v6, RunField);
         v8 = func_02002e60(v6, 0);
         data_02159ea8->mUnk_00 = 0;
         data_02159ea8->mUnk_04 = 0;
@@ -121,22 +121,22 @@ s32 func_020e5984(struct Unk020d9518 *a0) {
                 break;
             case 6:
                 func_020d9624(0, a0->mUnk_06, a0->mUnk_08);
-                func_02002fc0(v6, func_020d63d4);
+                func_02002fc0(v6, RunField);
                 func_02002e60(v6, 0);
                 break;
             case 0xe:
                 func_020d9844(a0->mUnk_06);
-                func_02002fc0(v6, func_020d63d4);
+                func_02002fc0(v6, RunField);
                 func_02002e60(v6, 0);
                 break;
             case 0x15:
                 func_020d9104(a0->mUnk_06);
-                func_02002fc0(v6, func_020d63d4);
+                func_02002fc0(v6, RunField);
                 func_02002e60(v6, 0);
                 data_02159ea8->mUnk_04 = (s16) ((void *) 1);
                 break;
             case 0x12:
-                func_020d2b28(0x15, (void *) 1);
+                RunOverlayEntry(0x15, (void *) 1);
                 break;
         }
     } while (v3 != 0);
@@ -340,7 +340,7 @@ void func_020e5300(struct Unk0203b934_108 *a0) {
                     if (func_ov005_0216294c() != 0) {
                         a0->mUnk_2a = 1;
                         a0->mUnk_30 = 0;
-                        func_020d2c64(2, 0xdba, 0, func_020e54bc, 1);
+                        OpenMessageWindow(2, 0xdba, 0, func_020e54bc, 1);
                         v5 = data_02159e94;
                         v5->mUnk_20 &= ~1;
                         return;
@@ -413,7 +413,7 @@ void func_020e5188(struct Unk0203b934_108 *a0) {
                     }
                     a0->mUnk_2a = 1;
                     a0->mUnk_30 = 0;
-                    func_020d2c64(2, 0xdba, 0, func_020e54bc, 1);
+                    OpenMessageWindow(2, 0xdba, 0, func_020e54bc, 1);
                     v5 = data_02159e94;
                     v5->mUnk_20 &= ~1;
                     return;

@@ -224,7 +224,7 @@ void func_020e4a84(struct Unk020e4538 *a0) {
     }
     a0->mUnk_04 = 0x901;
     a0->mUnk_06 = 0;
-    func_020d2c64(9, 0x27dc, 0, func_020e4c84, 0);
+    OpenMessageWindow(9, 0x27dc, 0, func_020e4c84, 0);
 }
 
 void func_020e477c(struct Unk020e4538 *a0) {
@@ -233,7 +233,7 @@ void func_020e477c(struct Unk020e4538 *a0) {
     s32 v3;
     struct Unk020e477c *v4;
     s16 *v5;
-    struct Unk02159e6c *v6;
+    struct BlockExchange *v6;
     struct MessageWindow *v7;
 
     v1 = a0->mUnk_20;
@@ -248,7 +248,7 @@ void func_020e477c(struct Unk020e4538 *a0) {
             }
             a0->mUnk_06 = 0;
             a0->mUnk_20 = 1;
-            func_020d2c64(9, 0x27d8, 0, func_020e4c84, 0);
+            OpenMessageWindow(9, 0x27d8, 0, func_020e4c84, 0);
             return;
         case 1:
             v2 = gMessageWindow;
@@ -261,13 +261,13 @@ void func_020e477c(struct Unk020e4538 *a0) {
                     return;
                 case 0:
                     a0->mUnk_20 = 4;
-                    func_020d2c64(9, 0x27da, 0, func_020e4c84, 0);
-                    func_020d569c(data_02159e74->mUnk_18, 0x74f8);
+                    OpenMessageWindow(9, 0x27da, 0, func_020e4c84, 0);
+                    StartBlockExchange(data_02159e74->mUnk_18, 0x74f8);
                     func_0208dae8(1);
                     return;
                 case 1:
                     a0->mUnk_20 = 2;
-                    func_020d2c64(9, 0x27d9, 0, func_020e4c84, 0);
+                    OpenMessageWindow(9, 0x27d9, 0, func_020e4c84, 0);
                     return;
             }
             break;
@@ -291,14 +291,14 @@ void func_020e477c(struct Unk020e4538 *a0) {
             AddItem(v5, 1);
             return;
         case 4:
-            v6 = data_02159e6c;
-            if (v6->mUnk_04 != 0) {
+            v6 = gBlockExchange;
+            if (v6->mCompleted != 0) {
                 a0->mUnk_20 = 5;
                 return;
             }
-            if (v6->mUnk_00 == 4) {
+            if (v6->mState == BLOCK_EXCHANGE_STATE_CANCELED) {
                 a0->mUnk_20 = 2;
-                func_020d2c64(9, 0x27d9, 0, func_020e4c84, 0);
+                OpenMessageWindow(9, 0x27d9, 0, func_020e4c84, 0);
                 return;
             }
             v7 = gMessageWindow;
@@ -308,10 +308,10 @@ void func_020e477c(struct Unk020e4538 *a0) {
             if (v7->mChoice < 0) {
                 return;
             }
-            func_020d57d4();
+            RequestBlockExchangeCancel();
             return;
         case 5:
-            if (data_02159e6c->mUnk_00 != 3) {
+            if (gBlockExchange->mState != BLOCK_EXCHANGE_STATE_DONE) {
                 return;
             }
             if (data_02159e74->mUnk_1c->mUnk_74f0 != 0x7d0) {
@@ -320,7 +320,7 @@ void func_020e477c(struct Unk020e4538 *a0) {
             }
             a0->mUnk_04 = 0x902;
             a0->mUnk_06 = 0;
-            func_020d2c64(9, 0x27d9, 0, func_020e4c84, 0);
+            OpenMessageWindow(9, 0x27d9, 0, func_020e4c84, 0);
             return;
         default:
             return;
@@ -344,7 +344,7 @@ void func_020e4538(struct Unk020e4538 *a0) {
                 return;
             }
             a0->mUnk_04 = 0x903;
-            func_020d2c64(0, 0x4b0, 0, func_020e4c84, 0);
+            OpenMessageWindow(0, 0x4b0, 0, func_020e4c84, 0);
             return;
         case 0x902:
             if (gMessageWindow->mIsClosed == 0) {
@@ -358,9 +358,9 @@ void func_020e4538(struct Unk020e4538 *a0) {
             if (gMessageWindow->mState != 2) {
                 return;
             }
-            func_020d1bc4(0, 0, 0);
-            func_020d1bc4(1, (u16) data_02159e7c->mUnk_0e, 0);
-            func_020d1bc4(6, 0, 0);
+            WriteSaveEntryFooter(0, 0, 0);
+            WriteSaveEntryFooter(1, (u16) data_02159e7c->mUnk_0e, 0);
+            WriteSaveEntryFooter(6, 0, 0);
             StartSaveQueue();
             QueueSaveEntry(0, 0, 0, 1);
             QueueSaveEntry(1, (u16) data_02159e7c->mUnk_0e, 0, 1);
@@ -369,7 +369,7 @@ void func_020e4538(struct Unk020e4538 *a0) {
             a0->mUnk_04 = 0x904;
             a0->mUnk_06 = 0;
             a0->mUnk_18 = 0xc;
-            func_020d2c38();
+            CloseMessageWindow();
             return;
         case 0x904:
             a0->mUnk_06++;
@@ -441,7 +441,7 @@ void func_020e42f4(struct Unk0203b934_108 *a0) {
                         a0->mUnk_100 = 0xc;
                         return;
                     }
-                    func_020d2c64(2, 0xc83, 0, 0, 0);
+                    OpenMessageWindow(2, 0xc83, 0, 0, 0);
                     a0->mUnk_2a = 1;
                     return;
                 case 2:

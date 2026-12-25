@@ -60,13 +60,13 @@ struct Unk0200562c *CreateConsoleTestDisplay(struct Unk0207d42cB **heap) {
     params.mUnk_10 = 0x60;
     params.mUnk_1c = 0x180;
     params.mUnk_1e = 8;
-    func_020d4660(&params);
+    EnableMessageWindowPlanes(&params);
     display = func_0200562c(heap, &params);
     func_020075b8(heap);
     func_020054cc(display, 0x200010);
     func_020055fc(&display->mUnk_2c, 1, 0, 0, 0, 0, 1, 0);
     func_020055a4(&display->mUnk_78, 2, 0, 0, 0, 2, 1);
-    func_020d45fc(display);
+    SetMessageWindowBgs(display);
     return display;
 }
 
@@ -160,7 +160,7 @@ void InitConsoleTestScreen(void) {
     }
     func_020042d8(display);
     gConsoleTestWork->mScene = CreateConsoleTestScene(heap);
-    func_020d44f4();
+    UploadMessageWindow();
     kind = gConsoleTestWork->mKind;
     switch (kind) {
         case 0:

@@ -244,7 +244,7 @@ void func_020e16d8(struct Unk020e16d8Z *a0) {
             v4 = data_02159e94;
             v4->mUnk_20 |= 2;
             func_020e0de4();
-            v5 = func_020d6384();
+            v5 = GetAgLevelSoundId();
             if (v5 >= 0) {
                 func_0208e084(v5, 0x7f, 0);
             }
