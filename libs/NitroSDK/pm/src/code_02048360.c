@@ -6,24 +6,20 @@
 #include "code_02006fd8.h"
 
 void UpdateDogBesideAUStart(struct DogObject *dog) {
-    s32 scale;
-    s32 scale2;
     s32 targetHeight;
 
     targetHeight = 0;
-    if (UpdateDogBesideTarget(dog, &targetHeight, TRUE, DOG_ANIM_A_U_ST, 0xb4, 0x29a)) {
+    if (UpdateDogBesideTarget(dog, &targetHeight, TRUE, DOG_ANIM_A_U_ST, DOG_ANIM_A_U_ST, 0x29a)) {
         return;
     }
     if (IsDogAnimFrameAtLeast(dog, 0x14)) {
-        scale = GetDogScale(dog);
-        if (targetHeight > MUL_FIXED12_ROUNDED_S64(scale, 0x300c)) {
+        if (targetHeight > MUL_FIXED12_ROUNDED_S64(GetDogScale(dog), 0x300c)) {
             SetDogState(dog, DOG_STATE_BESIDE_AU_WAIT);
             return;
         }
     }
     if (IsDogAnimFrameAtLeast(dog, 0x2d)) {
-        scale2 = GetDogScale(dog);
-        if (targetHeight > MUL_FIXED12_ROUNDED_S64(scale2, 0x1cd4)) {
+        if (targetHeight > MUL_FIXED12_ROUNDED_S64(GetDogScale(dog), 0x1cd4)) {
             SetDogState(dog, DOG_STATE_BESIDE_AU_SIT);
             return;
         }
@@ -35,73 +31,57 @@ void UpdateDogBesideAUStart(struct DogObject *dog) {
 }
 
 void UpdateDogBesideAUSit(struct DogObject *dog) {
-    s32 scale;
-    s32 scale2;
     s32 targetHeight;
 
     targetHeight = 0;
     if (UpdateDogBesideTarget(dog, &targetHeight, FALSE, DOG_ANIM_A_U_SIT_A, DOG_ANIM_A_U_SIT_B, 0x29a)) {
         return;
     }
-    scale = GetDogScale(dog);
-    if (targetHeight > MUL_FIXED12_ROUNDED_S64(scale, 0x300c) + 0xcd0) {
+    if (targetHeight > MUL_FIXED12_ROUNDED_S64(GetDogScale(dog), 0x300c) + 0xcd0) {
         SetDogState(dog, DOG_STATE_BESIDE_AU_WAIT);
         return;
     }
-    scale2 = GetDogScale(dog);
-    if (targetHeight >= MUL_FIXED12_ROUNDED_S64(scale2, 0x1cd4) - 0xcd0) {
+    if (targetHeight >= MUL_FIXED12_ROUNDED_S64(GetDogScale(dog), 0x1cd4) - 0xcd0) {
         return;
     }
     SetDogState(dog, DOG_STATE_BESIDE_AU_DOWN);
 }
 
 void UpdateDogBesideAUDown(struct DogObject *dog) {
-    s32 scale;
     s32 targetHeight;
 
     targetHeight = 0;
     if (UpdateDogBesideTarget(dog, &targetHeight, FALSE, DOG_ANIM_A_U_DOWN_A, DOG_ANIM_A_U_DOWN_B, 0x29b)) {
         return;
     }
-    scale = GetDogScale(dog);
-    if (targetHeight <= MUL_FIXED12_ROUNDED_S64(scale, 0x1cd4)) {
+    if (targetHeight <= MUL_FIXED12_ROUNDED_S64(GetDogScale(dog), 0x1cd4)) {
         return;
     }
     SetDogState(dog, DOG_STATE_BESIDE_AU_SIT);
 }
 
 void UpdateDogBesideAUWait(struct DogObject *dog) {
-    s32 scale;
     s32 targetHeight;
 
     targetHeight = 0;
     if (UpdateDogBesideTarget(dog, &targetHeight, FALSE, DOG_ANIM_A_U_WAIT_A, DOG_ANIM_A_U_WAIT_B, 0x29c)) {
         return;
     }
-    scale = GetDogScale(dog);
-    if (targetHeight >= MUL_FIXED12_ROUNDED_S64(scale, 0x300c)) {
+    if (targetHeight >= MUL_FIXED12_ROUNDED_S64(GetDogScale(dog), 0x300c)) {
         return;
     }
     SetDogState(dog, DOG_STATE_BESIDE_AU_SIT);
 }
 
 void UpdateDogBesideAUEndThenRoam(struct DogObject *dog) {
-    s32 bodySize;
-    s32 bodySize2;
-
-    bodySize = GetDogBodySize(dog);
-    if (!AddDogFrontVelocityBetweenFrames(dog, 0xa, 0x14, MUL_FIXED12_ROUNDED_S64(bodySize, 0x28))) {
-        bodySize2 = GetDogBodySize(dog);
-        AddDogFrontVelocityFromFrame(dog, 0x15, MUL_FIXED12_ROUNDED_S64(bodySize2, 0x66));
+    if (!AddDogFrontVelocityBetweenFrames(dog, 0xa, 0x14, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x28))) {
+        AddDogFrontVelocityFromFrame(dog, 0x15, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x66));
     }
     EndDogStateAtAnimEnd_inline(dog);
 }
 
 void UpdateDogBesideAUEndMidwayThenRoam(struct DogObject *dog) {
-    s32 bodySize;
-
-    bodySize = GetDogBodySize(dog);
-    AddDogFrontVelocityFromFrame(dog, 0x15, MUL_FIXED12_ROUNDED_S64(bodySize, 0x66));
+    AddDogFrontVelocityFromFrame(dog, 0x15, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x66));
     EndDogStateAtAnimEnd_inline(dog);
 }
 
@@ -114,31 +94,10 @@ void UpdateDogBesideHopThenRoam(struct DogObject *dog) {
 }
 
 static inline void SetDogStepCallOrHopAtAnimEnd_inline(struct DogObject *dog) {
-    struct DogObject *targetDog;
-    u16 roll;
-
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    targetDog = GetDogTargetDog(dog);
-    if ((GetDogPairActionMask() & 0x20) == 0) {
-        PickDogConditionState(dog);
-        return;
-    }
-    if (targetDog == NULL) {
-        return;
-    }
-    roll = PickRandomBelow_inline(2);
-    switch (roll) {
-        default:
-            return;
-        case 0:
-            SetDogState(dog, DOG_STATE_STEP_CALL_START);
-            return;
-        case 1:
-            SetDogState(dog, DOG_STATE_STEP_HOP_INTO_DOG);
-            return;
-    }
+    TryStartDogStepCallOrHop(dog);
 }
 
 void UpdateDogBesideAUEnd(struct DogObject *dog) {
@@ -214,7 +173,7 @@ void UpdateDogBesideReply(struct DogObject *dog, s32 kind) {
     }
 }
 
-void UpdateDogBesideReplyEx(struct DogObject *dog, s32 kind, BOOL isDone) {
+void UpdateDogBesideReplyEx(struct DogObject *dog, s32 kind, BOOL picksNext) {
     struct DogObject *targetDog;
 
     targetDog = GetDogTargetDog(dog);
@@ -232,7 +191,7 @@ void UpdateDogBesideReplyEx(struct DogObject *dog, s32 kind, BOOL isDone) {
         if (targetDog == NULL || !IsDogBesideAUState_inline(targetDog->mState)) {
             SetDogBesideReplyEndState_inline(dog, kind);
         } else {
-            if (!isDone) {
+            if (!picksNext) {
                 return;
             }
             PickDogBesideReplyNext(dog, targetDog, kind);

@@ -1,4 +1,5 @@
 #include "code_02049a18.h"
+#include "code_0204a660.h"
 #include "main/code_020208f4.h"
 #include "code_0204c904.h"
 #include "code_0204d5d4.h"
@@ -10,27 +11,45 @@
 #include "ov003/code_02172200.h"
 #include "code_02006fd8.h"
 
-void UpdateDogCallReplyHopBack(struct DogObject *dog) {
-    struct DogObject *other;
-    s32 size;
-    s32 otherState;
-    BOOL isInState649Or650;
+static inline BOOL IsDogFacingHopState_inline(s32 state) {
+    if (state >= 0x28f && state <= 0x290) {
+        return TRUE;
+    }
+    return FALSE;
+}
 
-    other = GetDogTargetDog(dog);
+// Roams again once the other dog has left those states.
+static inline void EndDogFacingReply_inline(struct DogObject *dog, struct DogObject *other) {
+    if (other != NULL) {
+        if (IsDogFacingHopState_inline(other->mState)) {
+            return;
+        }
+    }
+    FinishDogTarget(dog);
+    SetDogRoamState(dog);
+}
+
+static inline void UpdateDogHopBackAndThreaten_inline(struct DogObject *dog, struct DogObject *other) {
     if (other != NULL) {
         SetDogMoveTargetToPos(dog);
         GetDogHeadPos(other, &dog->mFaceTargetPos);
         UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_DOGS);
     }
     if (dog->mNextAnimIds[0] == DOG_ANIM_HOPB_A) {
-        size = GetDogBodySize(dog);
-        AddDogFrontVelocityBetweenFrames(dog, 9, 0x11, MUL_FIXED12_ROUNDED(size, -0x276));
+        AddDogFrontVelocityBetweenFrames(dog, 9, 0x11, MUL_FIXED12_ROUNDED(GetDogBodySize(dog), -0x276));
         if (IsDogAnimAtEnd(dog)) {
             SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x111);
             SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, GetDogBreedEarAnimId(dog));
             SetDogTurnMotion(dog);
         }
     }
+}
+
+void UpdateDogCallReplyHopBack(struct DogObject *dog) {
+    struct DogObject *other;
+
+    other = GetDogTargetDog(dog);
+    UpdateDogHopBackAndThreaten_inline(dog, other);
     UpdateDogItemTarget(dog);
     if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         return;
@@ -41,19 +60,7 @@ void UpdateDogCallReplyHopBack(struct DogObject *dog) {
     if (TryStartDogTargetState(dog, FALSE)) {
         return;
     }
-    if (other != NULL) {
-        otherState = other->mState;
-        if (otherState >= DOG_STATE_CALL_DOG && otherState <= DOG_STATE_CALL_DOG_FOLLOW) {
-            isInState649Or650 = TRUE;
-        } else {
-            isInState649Or650 = FALSE;
-        }
-        if (isInState649Or650) {
-            return;
-        }
-    }
-    FinishDogTarget(dog);
-    SetDogRoamState(dog);
+    EndDogCallReply_inline(dog, other);
 }
 
 void UpdateDogFacingHop(struct DogObject *dog) {
@@ -90,7 +97,6 @@ void UpdateDogFacingHop(struct DogObject *dog) {
 
 void UpdateDogFacingHopFollow(struct DogObject *dog) {
     struct DogObject *other;
-    BOOL isDone;
 
     other = GetDogTargetDog(dog);
     if (other != NULL) {
@@ -99,20 +105,7 @@ void UpdateDogFacingHopFollow(struct DogObject *dog) {
         UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_DOGS);
     }
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
-        isDone = TRUE;
-    } else if (TrySetDogConditionState(dog, NULL)) {
-        isDone = TRUE;
-    } else if (TryStartDogTargetState(dog, FALSE)) {
-        isDone = TRUE;
-    } else if (other != NULL) {
-        isDone = FALSE;
-    } else {
-        SetDogRoamState(dog);
-        FinishDogTarget(dog);
-        isDone = TRUE;
-    }
-    if (isDone) {
+    if (TryEndDogPairState_inline(dog, other)) {
         return;
     }
     PickDogFacingHopFollowNext(dog);
@@ -120,8 +113,6 @@ void UpdateDogFacingHopFollow(struct DogObject *dog) {
 
 void UpdateDogFacingReplyWait(struct DogObject *dog) {
     struct DogObject *other;
-    s32 otherState;
-    BOOL isInState655Or656;
 
     other = GetDogTargetDog(dog);
     UpdateDogLookAroundDog(dog, other);
@@ -135,25 +126,11 @@ void UpdateDogFacingReplyWait(struct DogObject *dog) {
     if (TryStartDogTargetState(dog, FALSE)) {
         return;
     }
-    if (other != NULL) {
-        otherState = other->mState;
-        if (otherState >= DOG_STATE_FACING_HOP && otherState <= DOG_STATE_FACING_HOP_FOLLOW) {
-            isInState655Or656 = TRUE;
-        } else {
-            isInState655Or656 = FALSE;
-        }
-        if (isInState655Or656) {
-            return;
-        }
-    }
-    FinishDogTarget(dog);
-    SetDogRoamState(dog);
+    EndDogFacingReply_inline(dog, other);
 }
 
 void UpdateDogFacingReplyKeepAway(struct DogObject *dog) {
     struct DogObject *other;
-    s32 otherState;
-    BOOL isInState655Or656;
     Vec3 otherPos;
 
     other = GetDogTargetDog(dog);
@@ -174,25 +151,11 @@ void UpdateDogFacingReplyKeepAway(struct DogObject *dog) {
     if (TryStartDogTargetState(dog, FALSE)) {
         return;
     }
-    if (other != NULL) {
-        otherState = other->mState;
-        if (otherState >= DOG_STATE_FACING_HOP && otherState <= DOG_STATE_FACING_HOP_FOLLOW) {
-            isInState655Or656 = TRUE;
-        } else {
-            isInState655Or656 = FALSE;
-        }
-        if (isInState655Or656) {
-            return;
-        }
-    }
-    FinishDogTarget(dog);
-    SetDogRoamState(dog);
+    EndDogFacingReply_inline(dog, other);
 }
 
 void UpdateDogFacingReplyHop(struct DogObject *dog) {
     struct DogObject *other;
-    s32 otherState;
-    BOOL isInState655Or656;
 
     other = GetDogTargetDog(dog);
     UpdateDogFacingGesture(dog, other);
@@ -206,42 +169,14 @@ void UpdateDogFacingReplyHop(struct DogObject *dog) {
     if (TryStartDogTargetState(dog, FALSE)) {
         return;
     }
-    if (other != NULL) {
-        otherState = other->mState;
-        if (otherState >= DOG_STATE_FACING_HOP && otherState <= DOG_STATE_FACING_HOP_FOLLOW) {
-            isInState655Or656 = TRUE;
-        } else {
-            isInState655Or656 = FALSE;
-        }
-        if (isInState655Or656) {
-            return;
-        }
-    }
-    FinishDogTarget(dog);
-    SetDogRoamState(dog);
+    EndDogFacingReply_inline(dog, other);
 }
 
 void UpdateDogFacingReplyHopBack(struct DogObject *dog) {
     struct DogObject *other;
-    s32 size;
-    s32 otherState;
-    BOOL isInState655Or656;
 
     other = GetDogTargetDog(dog);
-    if (other != NULL) {
-        SetDogMoveTargetToPos(dog);
-        GetDogHeadPos(other, &dog->mFaceTargetPos);
-        UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_DOGS);
-    }
-    if (dog->mNextAnimIds[0] == DOG_ANIM_HOPB_A) {
-        size = GetDogBodySize(dog);
-        AddDogFrontVelocityBetweenFrames(dog, 9, 0x11, MUL_FIXED12_ROUNDED(size, -0x276));
-        if (IsDogAnimAtEnd(dog)) {
-            SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x111);
-            SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, GetDogBreedEarAnimId(dog));
-            SetDogTurnMotion(dog);
-        }
-    }
+    UpdateDogHopBackAndThreaten_inline(dog, other);
     UpdateDogItemTarget(dog);
     if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         return;
@@ -252,39 +187,14 @@ void UpdateDogFacingReplyHopBack(struct DogObject *dog) {
     if (TryStartDogTargetState(dog, FALSE)) {
         return;
     }
-    if (other != NULL) {
-        otherState = other->mState;
-        if (otherState >= DOG_STATE_FACING_HOP && otherState <= DOG_STATE_FACING_HOP_FOLLOW) {
-            isInState655Or656 = TRUE;
-        } else {
-            isInState655Or656 = FALSE;
-        }
-        if (isInState655Or656) {
-            return;
-        }
-    }
-    FinishDogTarget(dog);
-    SetDogRoamState(dog);
-}
-
-static inline BOOL IsDogBesideReplyState_inline(s32 state) {
-    if (state == 0x2ab || state == 0x2b5 || state == 0x2bf) {
-        return FALSE;
-    }
-    if (state >= 0x2a1 && state <= 0x2cc) {
-        return TRUE;
-    }
-    return FALSE;
+    EndDogFacingReply_inline(dog, other);
 }
 
 void UpdateDogBesideApproach(struct DogObject *dog) {
-    void *other;
-    Vec3 *sideTarget;
-    BOOL side;
-    Vec3 *oppositeTarget;
+    struct DogObject *other;
+    BOOL isOnPlusSide;
     s32 frontOffset;
     s32 sideOffset;
-    struct DogObject *otherDog;
     Vec3 frontAxis;
     Vec3 sideAxis;
     Vec3 otherPos;
@@ -298,17 +208,15 @@ void UpdateDogBesideApproach(struct DogObject *dog) {
         GetDogHeadPos(other, &dog->mLookTargetPos);
         AddScaledVec3(0x5000, &frontAxis, &dog->mPos, &dog->mFaceTargetPos);
         if (sideAxis.x * (otherPos.x - dog->mPos.x) + sideAxis.z * (otherPos.z - dog->mPos.z) > 0) {
-            sideTarget = &dog->mFaceTargetPos;
-            AddScaledVec3(0x4000, &sideAxis, sideTarget, sideTarget);
-            side = TRUE;
+            AddScaledVec3(0x4000, &sideAxis, &dog->mFaceTargetPos, &dog->mFaceTargetPos);
+            isOnPlusSide = TRUE;
         } else {
-            oppositeTarget = &dog->mFaceTargetPos;
-            AddScaledVec3(-0x4000, &sideAxis, oppositeTarget, oppositeTarget);
-            side = FALSE;
+            AddScaledVec3(-0x4000, &sideAxis, &dog->mFaceTargetPos, &dog->mFaceTargetPos);
+            isOnPlusSide = FALSE;
         }
         frontOffset = MUL_FIXED12_ROUNDED(GetDogScale(other), -0xc00);
         sideOffset = MUL_FIXED12_ROUNDED(GetDogScale(other), 0x3c00);
-        if (!side) {
+        if (!isOnPlusSide) {
             dog->mMoveTargetPos.x +=
                 MUL_FIXED12_ROUNDED(frontAxis.x, frontOffset) + MUL_FIXED12_ROUNDED(sideAxis.x, sideOffset);
             dog->mMoveTargetPos.z +=
@@ -331,9 +239,8 @@ void UpdateDogBesideApproach(struct DogObject *dog) {
     if (TryStartDogTargetState(dog, FALSE)) {
         return;
     }
-    otherDog = other;
-    if (other == NULL || IsDogBesideReplyState_inline(otherDog->mState) ||
-        (IsDogBesideAUState_inline(otherDog->mState) && GetDogTargetDog(other) == dog) || dog->mStateFrames > 0xc8) {
+    if (other == NULL || IsDogBesideReplyState_inline(other->mState) ||
+        (IsDogBesideAUState_inline(other->mState) && GetDogTargetDog(other) == dog) || dog->mStateFrames > 0xc8) {
         SetDogRoamState(dog);
         FinishDogTarget(dog);
         return;
@@ -341,7 +248,7 @@ void UpdateDogBesideApproach(struct DogObject *dog) {
     if (!IsDogCollidingWithDog(dog, GetDogIndex(other))) {
         return;
     }
-    if (!IsDogBesideAUState_inline(otherDog->mState)) {
+    if (!IsDogBesideAUState_inline(other->mState)) {
         SetDogTarget(other, (s16) (s32) dog->mDogIndex);
         RequestDogEvent(other, 0x10);
     }

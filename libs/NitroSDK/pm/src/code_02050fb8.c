@@ -4,7 +4,7 @@
 
 BOOL PickDogFacingHopFollowNext(struct DogObject *dog) {
     struct DogObject *target;
-    s32 highKindReaction;
+    s32 replacedReaction;
     s32 reaction;
 
     target = GetDogTargetDog(dog);
@@ -18,8 +18,8 @@ BOOL PickDogFacingHopFollowNext(struct DogObject *dog) {
     }
     if (IsDogCollidingWithDog(dog, GetDogIndex(target))) {
         if (IsDogKindReplaced(target)) {
-            highKindReaction = PickDogPairReaction(dog, target);
-            switch (highKindReaction) {
+            replacedReaction = PickDogPairReaction(dog, target);
+            switch (replacedReaction) {
                 case 1:
                     return TryStartDogStepCallOrHop(dog);
                 case -1:
@@ -65,8 +65,6 @@ BOOL IsDogBesideReplyStandOrSitState(struct DogObject *dog) {
 
 s32 GetDogBodyPointKind(struct DogObject *dog, struct DogObject *otherDog) {
     s32 state;
-    BOOL isInRange;
-    s32 result;
 
     state = dog->mState;
     if (state >= DOG_STATE_BESIDE_REPLY_WAIT_C && state <= DOG_STATE_BESIDE_REPLY_SIT_START) {
@@ -81,7 +79,7 @@ s32 GetDogBodyPointKind(struct DogObject *dog, struct DogObject *otherDog) {
         }
         return 1;
     }
-    if ((u16) (s16) (state + 0xfffffd45) <= 1) {
+    if ((u16) (s16) (state - 0x2bb) <= 1) {
         if (IsDogAnimFrameAtLeast(dog, 0xc) && IsDogAnimFrameAtMost(dog, 0x3a)) {
             return 3;
         }
@@ -96,22 +94,11 @@ s32 GetDogBodyPointKind(struct DogObject *dog, struct DogObject *otherDog) {
     if ((u16) (s16) (state - 0x2bd) <= 1) {
         return 1;
     }
-    if (state == DOG_STATE_BESIDE_REPLY_AL_DOWN || state == DOG_STATE_BESIDE_REPLY_AL_LIE_LEFT_A || state == DOG_STATE_BESIDE_REPLY_AL_LIE_RIGHT_A) {
+    if (state == DOG_STATE_BESIDE_REPLY_AL_DOWN || state == DOG_STATE_BESIDE_REPLY_AL_LIE_LEFT_A ||
+        state == DOG_STATE_BESIDE_REPLY_AL_LIE_RIGHT_A) {
         return 1;
     }
-    if (state == DOG_STATE_BESIDE_REPLY_TROT_THEN_ROAM || state == DOG_STATE_BESIDE_REPLY_AL_SIT_END || state == DOG_STATE_BESIDE_REPLY_AL_DOWN_END) {
-        isInRange = FALSE;
-    } else if (state >= DOG_STATE_BESIDE_REPLY_WAIT_C && state <= DOG_STATE_BESIDE_REPLY_AL_SWITCH_RIGHT_D) {
-        isInRange = TRUE;
-    } else {
-        isInRange = FALSE;
-    }
-    if (isInRange) {
-        result = 1;
-    } else {
-        result = 0;
-    }
-    return (s16) result;
+    return (s16) (IsDogBesideReplyState_inline(state) ? 1 : 0);
 }
 
 BOOL SetDogEvent15State(struct DogObject *dog) {
@@ -136,7 +123,7 @@ BOOL PickDogEvent16HighState(struct DogObject *dog, struct DogObject *otherDog) 
     s32 axisX;
     s32 offsetZ;
     s32 axisZ;
-    s32 isMinusSide;
+    BOOL isMinusSide;
     Vec3 otherPos;
 
     subPose = GetDogAnimSubPose(dog);
@@ -172,11 +159,11 @@ BOOL PickDogEvent16HighState(struct DogObject *dog, struct DogObject *otherDog) 
                     axisX = dog->mSideAxis.x;
                     offsetZ = otherPos.z - dog->mPos.z;
                     axisZ = dog->mSideAxis.z;
-                    isMinusSide = 0;
+                    isMinusSide = FALSE;
                     if (MUL_FIXED12_ROUNDED(offsetX, axisX) + MUL_FIXED12_ROUNDED(offsetZ, axisZ) <= 0) {
-                        isMinusSide = 1;
+                        isMinusSide = TRUE;
                     }
-                    if ((s16) isMinusSide == 0) {
+                    if ((s16) isMinusSide == FALSE) {
                         SetDogState(dog, DOG_STATE_BESIDE_REPLY_STEP_RIGHT);
                     } else {
                         SetDogState(dog, DOG_STATE_BESIDE_REPLY_STEP_LEFT);

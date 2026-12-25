@@ -3,10 +3,7 @@
 #include "ov003/code_02172200.h"
 
 BOOL StartRandomDogChase(struct DogObject *dog) {
-    s32 level;
-
-    level = PickDogRandomLevel(dog);
-    switch (level) {
+    switch (PickDogRandomLevel(dog)) {
         case 0:
             SetDogState(dog, DOG_STATE_CHASE_WALK);
             return TRUE;
@@ -45,17 +42,7 @@ BOOL StartDogFleeRunForSize(struct DogObject *dog) {
 }
 
 BOOL TryStartDogChase(struct DogObject *dog, struct DogObject *other) {
-    if ((GetDogPairActionMask() & 0x100) == 0) {
-        return PickDogConditionState(dog);
-    }
-    if ((u32) ((s8) (dog->mConditionKind - 4) & 0xff) <= 1 || (u32) ((s8) (other->mConditionKind - 4) & 0xff) <= 1) {
-        return FALSE;
-    }
-    SetDogTarget(dog, (s16) (s32) other->mDogIndex);
-    SetDogState(dog, DOG_STATE_CHASE_RUN_FOR_SIZE);
-    SetDogTarget(other, (s16) (s32) dog->mDogIndex);
-    RequestDogEvent(other, DOG_EVENT_FLEE_OWN_GAIT);
-    return TRUE;
+    return TryStartDogPairChase_inline(dog, other);
 }
 
 static inline BOOL TryStartDogWatchOtherDog_inline(struct DogObject *dog, struct DogObject *other) {
@@ -71,7 +58,6 @@ static inline BOOL TryStartDogWatchOtherDog_inline(struct DogObject *dog, struct
 BOOL TryEndDogChase(struct DogObject *dog, s32 chaseKind) {
     u32 frames;
     struct DogObject *other;
-    struct DogObject *otherDog;
 
     other = GetDogTargetDog(dog);
     frames = dog->mStateFrames;
@@ -89,23 +75,7 @@ BOOL TryEndDogChase(struct DogObject *dog, s32 chaseKind) {
         }
         switch (PickDogPairReaction(dog, other)) {
             case 1:
-                otherDog = GetDogTargetDog(dog);
-                if ((GetDogPairActionMask() & 0x20) == 0) {
-                    return PickDogConditionState(dog);
-                }
-                if (otherDog == NULL) {
-                    return FALSE;
-                }
-                switch (PickRandomBelow_inline(2)) {
-                    case 0:
-                        SetDogState(dog, DOG_STATE_STEP_CALL_START);
-                        return TRUE;
-                    case 1:
-                        SetDogState(dog, DOG_STATE_STEP_HOP_INTO_DOG);
-                        return TRUE;
-                    default:
-                        return FALSE;
-                }
+                return TryStartDogStepCallOrHop(dog);
             case 0:
                 return TryStartDogWatchOtherDog_inline(dog, other);
             case -1:

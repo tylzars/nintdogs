@@ -18,25 +18,16 @@ void UpdateDogBesideReplyALSwitchRightBReverse(struct DogObject *dog) {
 }
 
 void UpdateDogBesideReplyALLieLeftA(struct DogObject *dog) {
-    BOOL isDone;
-    isDone = PickRandomBelow_inline(0x32) == 0;
-    UpdateDogBesideReplyEx(dog, 7, isDone);
+    UpdateDogBesideReplyAtRandom_inline(dog, 7);
 }
 
 void UpdateDogBesideReplyALLieLeftB(struct DogObject *dog) {
-    BOOL isDone;
-    isDone = PickRandomBelow_inline(0x32) == 0;
-    UpdateDogBesideReplyEx(dog, 7, isDone);
+    UpdateDogBesideReplyAtRandom_inline(dog, 7);
 }
 
 void UpdateDogBesideReplyALSwitchLeftAReverse(struct DogObject *dog) {
-    s32 bodySize;
-    s32 bodySize2;
-
-    bodySize = GetDogBodySize(dog);
-    if (!AddDogSideVelocityUpToFrame(dog, 0x16, -MUL_FIXED12_ROUNDED(bodySize, 0x5d))) {
-        bodySize2 = GetDogBodySize(dog);
-        AddDogSideVelocityBetweenFrames(dog, 0x17, 0x2c, -MUL_FIXED12_ROUNDED(bodySize2, 0xba));
+    if (!AddDogSideVelocityUpToFrame(dog, 0x16, -MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x5d))) {
+        AddDogSideVelocityBetweenFrames(dog, 0x17, 0x2c, -MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0xba));
     }
     UpdateDogBesideReply(dog, 1);
 }
@@ -50,25 +41,16 @@ void UpdateDogBesideReplyALSwitchLeftD(struct DogObject *dog) {
 }
 
 void UpdateDogBesideReplyALLieRightA(struct DogObject *dog) {
-    BOOL isDone;
-    isDone = PickRandomBelow_inline(0x32) == 0;
-    UpdateDogBesideReplyEx(dog, 8, isDone);
+    UpdateDogBesideReplyAtRandom_inline(dog, 8);
 }
 
 void UpdateDogBesideReplyALLieRightB(struct DogObject *dog) {
-    BOOL isDone;
-    isDone = PickRandomBelow_inline(0x32) == 0;
-    UpdateDogBesideReplyEx(dog, 8, isDone);
+    UpdateDogBesideReplyAtRandom_inline(dog, 8);
 }
 
 void UpdateDogBesideReplyALSwitchRightAReverse(struct DogObject *dog) {
-    s32 bodySize;
-    s32 bodySize2;
-
-    bodySize = GetDogBodySize(dog);
-    if (!AddDogSideVelocityUpToFrame(dog, 0x16, MUL_FIXED12_ROUNDED(bodySize, 0x5d))) {
-        bodySize2 = GetDogBodySize(dog);
-        AddDogSideVelocityBetweenFrames(dog, 0x17, 0x2c, MUL_FIXED12_ROUNDED(bodySize2, 0xba));
+    if (!AddDogSideVelocityUpToFrame(dog, 0x16, MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x5d))) {
+        AddDogSideVelocityBetweenFrames(dog, 0x17, 0x2c, MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0xba));
     }
     UpdateDogBesideReply(dog, 1);
 }
@@ -178,8 +160,6 @@ void UpdateDogStepCallStart(struct DogObject *dog) {
 
 void UpdateDogStepHopIntoDog(struct DogObject *dog) {
     struct DogObject *targetDog;
-    s32 bodySize;
-    s32 bodySize2;
 
     targetDog = GetDogTargetDog(dog);
     if (targetDog != NULL && IsDogCollidingWithDog(dog, GetDogIndex(targetDog)) && IsDogAnimFrameAtMost(dog, 0x28) &&
@@ -188,10 +168,8 @@ void UpdateDogStepHopIntoDog(struct DogObject *dog) {
         SetDogTarget(targetDog, (s16) (s32) dog->mDogIndex);
         RequestDogEvent(targetDog, 0x12);
     }
-    bodySize = GetDogBodySize(dog);
-    if (!AddDogFrontVelocityUpToFrame(dog, 0x12, MUL_FIXED12_ROUNDED(bodySize, 0x500))) {
-        bodySize2 = GetDogBodySize(dog);
-        AddDogFrontVelocityUpToFrame(dog, 0x22, MUL_FIXED12_ROUNDED(bodySize2, 0x140));
+    if (!AddDogFrontVelocityUpToFrame(dog, 0x12, MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x500))) {
+        AddDogFrontVelocityUpToFrame(dog, 0x22, MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x140));
     }
     if (UpdateDogStepState(dog, FALSE)) {
         return;
@@ -203,10 +181,7 @@ void UpdateDogStepHopIntoDog(struct DogObject *dog) {
 }
 
 void UpdateDogStepHopForward(struct DogObject *dog) {
-    s32 bodySize;
-
-    bodySize = GetDogBodySize(dog);
-    AddDogFrontVelocityFromFrame(dog, 9, MUL_FIXED12_ROUNDED(bodySize, 0x200));
+    AddDogFrontVelocityFromFrame(dog, 9, MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x200));
     if (UpdateDogStepState(dog, TRUE)) {
         return;
     }
@@ -217,10 +192,7 @@ void UpdateDogStepHopForward(struct DogObject *dog) {
 }
 
 void UpdateDogStepHopBack(struct DogObject *dog) {
-    s32 bodySize;
-
-    bodySize = GetDogBodySize(dog);
-    AddDogFrontVelocityBetweenFrames(dog, 9, 0x11, MUL_FIXED12_ROUNDED(bodySize, -0x276));
+    AddDogFrontVelocityBetweenFrames(dog, 9, 0x11, MUL_FIXED12_ROUNDED(GetDogBodySize(dog), -0x276));
     if (UpdateDogStepState(dog, TRUE)) {
         return;
     }
@@ -231,10 +203,7 @@ void UpdateDogStepHopBack(struct DogObject *dog) {
 }
 
 void UpdateDogStepHopLeft(struct DogObject *dog) {
-    s32 bodySize;
-
-    bodySize = GetDogBodySize(dog);
-    AddDogSideVelocityFromFrame(dog, 1, MUL_FIXED12_ROUNDED(bodySize, 0x1eb));
+    AddDogSideVelocityFromFrame(dog, 1, MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x1eb));
     if (UpdateDogStepState(dog, TRUE)) {
         return;
     }
@@ -245,10 +214,7 @@ void UpdateDogStepHopLeft(struct DogObject *dog) {
 }
 
 void UpdateDogStepHopRight(struct DogObject *dog) {
-    s32 bodySize;
-
-    bodySize = GetDogBodySize(dog);
-    AddDogSideVelocityFromFrame(dog, 1, -MUL_FIXED12_ROUNDED(bodySize, 0x1eb));
+    AddDogSideVelocityFromFrame(dog, 1, -MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x1eb));
     if (UpdateDogStepState(dog, TRUE)) {
         return;
     }
@@ -269,7 +235,6 @@ void UpdateDogStepHop(struct DogObject *dog) {
 }
 
 void UpdateDogStepThreaten(struct DogObject *dog) {
-
     if (UpdateDogStepState(dog, TRUE)) {
         return;
     }
@@ -280,10 +245,7 @@ void UpdateDogStepThreaten(struct DogObject *dog) {
 }
 
 void UpdateDogStepBite(struct DogObject *dog) {
-    s32 bodySize;
-
-    bodySize = GetDogBodySize(dog);
-    AddDogFrontVelocityBetweenFrames(dog, 0x10, 0x26, MUL_FIXED12_ROUNDED(bodySize, 0x117));
+    AddDogFrontVelocityBetweenFrames(dog, 0x10, 0x26, MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x117));
     if (UpdateDogStepState(dog, TRUE)) {
         return;
     }
@@ -294,7 +256,6 @@ void UpdateDogStepBite(struct DogObject *dog) {
 }
 
 void UpdateDogStepSwingC(struct DogObject *dog) {
-
     if (UpdateDogStepState(dog, TRUE)) {
         return;
     }
@@ -305,7 +266,6 @@ void UpdateDogStepSwingC(struct DogObject *dog) {
 }
 
 void UpdateDogStepSwingD(struct DogObject *dog) {
-
     if (UpdateDogStepState(dog, TRUE)) {
         return;
     }

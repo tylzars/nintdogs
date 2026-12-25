@@ -7,9 +7,7 @@
 #include "code_02006fd8.h"
 
 void SetDogRandomGesture(struct DogObject *dog) {
-    u16 roll;
-    roll = PickRandomBelow_inline(8);
-    switch (roll) {
+    switch (PickRandomBelow_inline(8)) {
         case 0:
             SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x17f);
             SetDogTurnMotion180DecayCD0(dog);
@@ -61,16 +59,9 @@ void SetDogRandomGesture(struct DogObject *dog) {
 }
 
 BOOL UpdateDogRandomGesture(struct DogObject *dog, struct DogObject *other) {
-    s32 gesture;
-    s32 gravitySize;
-    s32 plusRangeSize;
-    s32 minusRangeSize;
-    s32 plusStartSize;
-    s32 minusStartSize;
 
     if (other != NULL) {
-        gesture = dog->mStateValue2;
-        switch (gesture) {
+        switch (dog->mStateValue2) {
             default:
                 SetDogMoveTargetToPos(dog);
                 GetDogHeadPos(other, &dog->mFaceTargetPos);
@@ -108,16 +99,13 @@ BOOL UpdateDogRandomGesture(struct DogObject *dog, struct DogObject *other) {
                 dog->mLookTargetPos = dog->mFaceTargetPos;
                 UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD);
                 if (IsDogAnimFrame(dog, 8)) {
-                    gravitySize = GetDogBodySize(dog);
-                    dog->mGravity = MUL_FIXED12_ROUNDED(gravitySize, -0x31);
+                    dog->mGravity = MUL_FIXED12_ROUNDED(GetDogBodySize(dog), -0x31);
                     dog->mVelocity.y = dog->mGravity * -5;
                 }
                 if (dog->mStateValue2 == 4) {
-                    plusRangeSize = GetDogBodySize(dog);
-                    AddDogSideVelocityBetweenFrames(dog, 8, 0x1a, MUL_FIXED12_ROUNDED(plusRangeSize, 0x13e));
+                    AddDogSideVelocityBetweenFrames(dog, 8, 0x1a, MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x13e));
                 } else {
-                    minusRangeSize = GetDogBodySize(dog);
-                    AddDogSideVelocityBetweenFrames(dog, 8, 0x1a, -MUL_FIXED12_ROUNDED(minusRangeSize, 0x13e));
+                    AddDogSideVelocityBetweenFrames(dog, 8, 0x1a, -MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x13e));
                 }
                 if (IsDogAnimAtEnd(dog)) {
                     SetDogRandomGesture(dog);
@@ -143,11 +131,9 @@ BOOL UpdateDogRandomGesture(struct DogObject *dog, struct DogObject *other) {
                     UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD);
                 }
                 if (dog->mStateValue2 == 7) {
-                    plusStartSize = GetDogBodySize(dog);
-                    AddDogSideVelocityFromFrame(dog, 1, MUL_FIXED12_ROUNDED(plusStartSize, 0x1eb));
+                    AddDogSideVelocityFromFrame(dog, 1, MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x1eb));
                 } else {
-                    minusStartSize = GetDogBodySize(dog);
-                    AddDogSideVelocityFromFrame(dog, 1, -MUL_FIXED12_ROUNDED(minusStartSize, 0x1eb));
+                    AddDogSideVelocityFromFrame(dog, 1, -MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x1eb));
                 }
                 if (IsDogAnimAtEnd(dog)) {
                     SetDogRandomGesture(dog);
@@ -158,27 +144,18 @@ BOOL UpdateDogRandomGesture(struct DogObject *dog, struct DogObject *other) {
     return FALSE;
 }
 
-void UpdateDogFacingGesture(struct DogObject *dog, void *other) {
-    s32 step;
-    s32 *seed;
-    s32 nextSeed;
-    u16 roll;
+void UpdateDogFacingGesture(struct DogObject *dog, struct DogObject *other) {
 
     if (other == NULL) {
         return;
     }
-    step = dog->mStep;
-    switch (step) {
+    switch (dog->mStep) {
         default:
             SetDogMoveTargetToPos(dog);
             GetDogHeadPos(other, &dog->mFaceTargetPos);
             dog->mLookTargetPos = dog->mFaceTargetPos;
             UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD);
-            seed = &gDogManager->mRandomSeed;
-            nextSeed = *seed * 0x10dcd + 1;
-            *seed = nextSeed;
-            roll = (u32) ((u16) nextSeed * 0xa) >> 0x10;
-            switch (roll) {
+            switch (PickRandomBelow_inline(0xa)) {
                 default:
                     return;
                 case 0:
@@ -224,23 +201,19 @@ void UpdateDogFacingGesture(struct DogObject *dog, void *other) {
 
 BOOL TryStartDogRunSlip(struct DogObject *dog) {
     u32 frames;
-    s32 animId;
-    s32 prevState;
-    s32 animId2;
-    s32 turnKind;
-    s32 lastTurnKind;
 
     frames = dog->mStateFrames;
-    if (frames > 0xa && frames < 0x1e && (animId = dog->mNextAnimIds[0]) >= 0x14 && animId <= DOG_ANIM_RUN_C &&
-        ((prevState = dog->mPrevState) < 0x25e || prevState > DOG_STATE_RUN_SLIP_C)) {
+    if (frames > 0xa && frames < 0x1e && dog->mNextAnimIds[0] >= DOG_ANIM_RUN_D &&
+        dog->mNextAnimIds[0] <= DOG_ANIM_RUN_C &&
+        (dog->mPrevState < DOG_STATE_RUN_SLIP_A || dog->mPrevState > DOG_STATE_RUN_SLIP_C)) {
         if (PickRandomBelow_inline(0x78) == 0) {
             SetDogState(dog, DOG_STATE_RUN_SLIP_A);
             return TRUE;
         }
     }
-    if (dog->mStateFrames > 0x64 && (animId2 = dog->mNextAnimIds[0]) >= 0x14 && animId2 <= DOG_ANIM_RUN_C &&
-        (turnKind = dog->mTurnKind) >= 1 && turnKind <= DOG_TURN_MINUS_SIDE && (lastTurnKind = dog->mStateValue) >= 3 &&
-        lastTurnKind <= 4) {
+    if (dog->mStateFrames > 0x64 && dog->mNextAnimIds[0] >= DOG_ANIM_RUN_D && dog->mNextAnimIds[0] <= DOG_ANIM_RUN_C &&
+        dog->mTurnKind >= DOG_TURN_PLUS_SIDE && dog->mTurnKind <= DOG_TURN_MINUS_SIDE && dog->mStateValue >= 3 &&
+        dog->mStateValue <= 4) {
         if (PickRandomBelow_inline(6) == 0) {
             SetDogState(dog, DOG_STATE_RUN_SLIP_C);
             return TRUE;
@@ -277,7 +250,7 @@ void UpdateDogChase(struct DogObject *dog, s32 chaseKind) {
     s32 otherIndex;
     struct DogObject *other;
     s32 distance;
-    void *aheadDog;
+    struct DogObject *aheadDog;
     Vec3 aheadPos;
 
     aheadIndex = -1;
@@ -331,5 +304,4 @@ void UpdateDogChase(struct DogObject *dog, s32 chaseKind) {
         return;
     }
     PickDogStateWithDog(dog, other);
-    return;
 }

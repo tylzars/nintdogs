@@ -5,27 +5,7 @@
 #include "ov003/code_02172200.h"
 
 BOOL PickDogEvent17State(struct DogObject *dog) {
-    struct DogObject *target;
-    u16 roll;
-
-    target = GetDogTargetDog(dog);
-    if ((GetDogPairActionMask() & 0x20) == 0) {
-        return PickDogConditionState(dog);
-    }
-    if (target == NULL) {
-        return FALSE;
-    }
-    roll = PickRandomBelow_inline(2);
-    switch (roll) {
-        case 0:
-            SetDogState(dog, DOG_STATE_STEP_CALL_START);
-            return TRUE;
-        case 1:
-            SetDogState(dog, DOG_STATE_STEP_HOP_INTO_DOG);
-            return TRUE;
-        default:
-            return FALSE;
-    }
+    return TryStartDogStepPlay_inline(dog);
 }
 
 BOOL PickDogEvent18SectorState(struct DogObject *dog, struct DogObject *otherDog) {
@@ -140,11 +120,7 @@ BOOL PickDogEvent18State(struct DogObject *dog) {
 }
 
 BOOL PickDogStepNext(struct DogObject *dog) {
-    u16 roll;
-    struct DogObject *target;
-    u16 againRoll;
-    roll = PickRandomBelow_inline(0xa);
-    switch (roll) {
+    switch (PickRandomBelow_inline(0xa)) {
         case 0:
             SetDogState(dog, DOG_STATE_STEP_HOP_FORWARD);
             return TRUE;
@@ -170,25 +146,7 @@ BOOL PickDogStepNext(struct DogObject *dog) {
             SetDogState(dog, DOG_STATE_STEP_SWING_D);
             return TRUE;
         default:
-            target = GetDogTargetDog(dog);
-            if ((GetDogPairActionMask() & 0x20) == 0) {
-                return PickDogConditionState(dog);
-            }
-            if (target == NULL) {
-                return FALSE;
-            }
-            againRoll = PickRandomBelow_inline(2);
-            switch (againRoll) {
-                case 0:
-                    SetDogState(dog, DOG_STATE_STEP_CALL_START);
-                    return TRUE;
-                case 1:
-                    SetDogState(dog, DOG_STATE_STEP_HOP_INTO_DOG);
-                    return TRUE;
-                default:
-                    return FALSE;
-            }
-            break;
+            return TryStartDogStepPlay_inline(dog);
     }
 }
 

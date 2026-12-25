@@ -36,15 +36,7 @@ void UpdateDogFlee(struct DogObject *dog, BOOL picksOwnLook, BOOL canRunStraight
     s32 radiusSquared;
     s32 xOffset;
     s32 zOffset;
-    s32 *rollSeed;
-    s32 roll;
-    s32 *turnSeed;
-    s32 turn;
-    s32 *pickSeed;
-    s32 pick;
-    s32 step;
-    s32 dogIndex;
-    void *aheadDog;
+    struct DogObject *aheadDog;
     Vec3 otherPos;
     Vec3 aheadPos;
 
@@ -64,25 +56,15 @@ void UpdateDogFlee(struct DogObject *dog, BOOL picksOwnLook, BOOL canRunStraight
             MUL_FIXED12_ROUNDED(radiusSquared, 0x334)) {
             dog->mStep = 0;
         } else {
-            rollSeed = &gDogManager->mRandomSeed;
-            roll = *rollSeed * 0x10dcd + 1;
-            *rollSeed = roll;
-            if ((u16) ((u32) ((u16) roll * 0x96) >> 0x10) == 0) {
+            if (PickRandomBelow_inline(0x96) == 0) {
                 if (canRunStraight) {
-                    pickSeed = &gDogManager->mRandomSeed;
-                    pick = *pickSeed * 0x10dcd + 1;
-                    *pickSeed = pick;
-                    dog->mStep = (u16) ((u32) ((u16) pick * 3) >> 0x10);
+                    dog->mStep = PickRandomBelow_inline(3);
                 } else if (dog->mStep == 0) {
-                    turnSeed = &gDogManager->mRandomSeed;
-                    turn = *turnSeed * 0x10dcd + 1;
-                    *turnSeed = turn;
-                    dog->mStep = (u16) ((u32) (turn << 0x10) >> 0x1f) + 1;
+                    dog->mStep = PickRandomBelow_inline(2) + 1;
                 }
             }
         }
-        step = dog->mStep;
-        switch (step) {
+        switch (dog->mStep) {
             case 0:
                 dog->mMoveTargetPos.x = dog->mPos.x - (xOffset << 1);
                 dog->mMoveTargetPos.y = 0;
@@ -127,8 +109,7 @@ void UpdateDogFlee(struct DogObject *dog, BOOL picksOwnLook, BOOL canRunStraight
         SetDogRoamState(dog);
         return;
     }
-    dogIndex = dog->mDogIndex;
-    if (!IsDogChasing_inline(other, dogIndex)) {
+    if (!IsDogChasing_inline(other, dog->mDogIndex)) {
         if (other == NULL) {
             return;
         }
@@ -170,7 +151,7 @@ void UpdateDogFleeRunForSize(struct DogObject *dog) {
 }
 
 void UpdateDogSidestep(struct DogObject *dog) {
-    void *partner;
+    struct DogObject *partner;
     s32 posX;
     s32 xOffset;
     s32 zOffset;
@@ -276,48 +257,11 @@ void UpdateDogApproachDogSecondPoint(struct DogObject *dog) {
 
 void UpdateDogApproachDogHopBack(struct DogObject *dog) {
     struct DogObject *other;
-    s32 animId;
-    s32 size;
-    BOOL isDone;
 
     other = GetDogTargetDog(dog);
-    if (other != NULL) {
-        SetDogMoveTargetToPos(dog);
-        GetDogHeadPos(other, &dog->mFaceTargetPos);
-        UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_DOGS);
-    }
-    animId = dog->mNextAnimIds[0];
-    switch (animId) {
-        case DOG_ANIM_HOPB_A:
-            size = GetDogBodySize(dog);
-            AddDogFrontVelocityBetweenFrames(dog, 9, 0x11, MUL_FIXED12_ROUNDED(size, -0x276));
-            if (IsDogAnimAtEnd(dog)) {
-                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x17e);
-                SetDogTurnMotion(dog);
-            }
-            break;
-        case DOG_ANIM_CALL_ST:
-            if (IsDogAnimAtEnd(dog)) {
-                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x17f);
-                StopDogMotion(dog);
-            }
-            break;
-    }
+    UpdateDogHopBackFrom_inline(dog, other);
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
-        isDone = TRUE;
-    } else if (TrySetDogConditionState(dog, NULL)) {
-        isDone = TRUE;
-    } else if (TryStartDogTargetState(dog, FALSE)) {
-        isDone = TRUE;
-    } else if (other != NULL) {
-        isDone = FALSE;
-    } else {
-        SetDogRoamState(dog);
-        FinishDogTarget(dog);
-        isDone = TRUE;
-    }
-    if (isDone) {
+    if (TryEndDogPairState_inline(dog, other)) {
         return;
     }
     PickDogApproachDogHopBackNext(dog);

@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020208f4.h"
+#include "code_020681f8.h"
 
 struct DogObject;
 
@@ -20,7 +22,7 @@ void UpdateDogStepReplyWaitC(struct DogObject *dog);
 BOOL TryEndDogStepReplyState(struct DogObject *dog, s32 variant, BOOL lookAtTarget);
 void UpdateDogStepReplyBLDownLeft(struct DogObject *dog);
 void UpdateDogStepReplyBLDownRight(struct DogObject *dog);
-BOOL TryPickDogStepReplyBellyUpNext(void *dog);
+BOOL TryPickDogStepReplyBellyUpNext(struct DogObject *dog);
 void UpdateDogStepReplyBellyUpRight(struct DogObject *dog);
 void UpdateDogStepReplyBellyUpLeft(struct DogObject *dog);
 void UpdateDogStepReplyBLRollToWaitLeft(struct DogObject *dog);
@@ -29,4 +31,17 @@ void UpdateDogStepReplyBLWaitLeft(struct DogObject *dog);
 void UpdateDogStepReplyBLWaitRight(struct DogObject *dog);
 void UpdateDogStepReplyBLRollToBellyUpRight(struct DogObject *dog);
 void UpdateDogStepReplyBLRollToBellyUpLeft(struct DogObject *dog);
-void UpdateDogStepReplyRollRandomState(void *dog, s32 variant);
+void UpdateDogStepReplyRollRandomState(struct DogObject *dog, s32 variant);
+
+// Gives the other dog a quarter of its offset from this dog as velocity.
+static inline void PushDogAway_inline(struct DogObject *dog, struct DogObject *targetDog, s32 event) {
+    Vec3 targetPush;
+
+    GetDogPos(targetDog, &targetPush);
+    VEC_Subtract(&targetPush, &dog->mPos, &targetPush);
+    targetPush.x = MUL_FIXED12_ROUNDED(targetPush.x, 0x400);
+    targetPush.y = MUL_FIXED12_ROUNDED(targetPush.y, 0x400);
+    targetPush.z = MUL_FIXED12_ROUNDED(targetPush.z, 0x400);
+    targetDog->mVelocity = targetPush;
+    RequestDogEvent(targetDog, event);
+}

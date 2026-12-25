@@ -3,31 +3,18 @@
 #include "itcm/code_01ff8058.h"
 #include "code_02006fd8.h"
 
-void UpdateDogCircleDog(struct DogObject *dog, void *other, BOOL canSendEvent) {
-    s32 step;
+void UpdateDogCircleDog(struct DogObject *dog, struct DogObject *other, BOOL canSendEvent) {
     s32 posX;
     s32 xOffset;
     s32 zOffset;
     s32 sideX;
     s32 sideZ;
-    s32 *stopSeed;
-    s32 stopRoll;
-    s32 *condition2Seed;
-    s32 condition2Next;
-    u16 condition2Roll;
-    s32 *elseSeed;
-    s32 elseNext;
-    u16 elseRoll;
-    s32 size;
-    s32 *eventSeed;
-    s32 eventRoll;
     Vec3 otherPos;
 
     if (other == NULL) {
         return;
     }
-    step = dog->mStep;
-    switch (step) {
+    switch (dog->mStep) {
         default:
             return;
         case 0:
@@ -50,10 +37,7 @@ void UpdateDogCircleDog(struct DogObject *dog, void *other, BOOL canSendEvent) {
             SetDogFaceTargetAhead(dog);
             UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_DOGS_LIGHT);
             StartDogBaseAnim(dog);
-            stopSeed = &gDogManager->mRandomSeed;
-            stopRoll = *stopSeed * 0x10dcd + 1;
-            *stopSeed = stopRoll;
-            if ((u16) ((u32) ((u16) stopRoll * 0x64) >> 0x10) != 0 && !IsDogAgainstObstacle(dog)) {
+            if (PickRandomBelow_inline(0x64) != 0 && !IsDogAgainstObstacle(dog)) {
                 return;
             }
             if (MUL_FIXED12_ROUNDED(xOffset, xOffset) + MUL_FIXED12_ROUNDED(zOffset, zOffset) >
@@ -68,11 +52,7 @@ void UpdateDogCircleDog(struct DogObject *dog, void *other, BOOL canSendEvent) {
             SetDogTurnMotion200DecayCD0(dog);
             SetDogWideCollisionPriority2(dog);
             if (dog->mConditionKind == 2) {
-                condition2Seed = &gDogManager->mRandomSeed;
-                condition2Next = *condition2Seed * 0x10dcd + 1;
-                condition2Roll = (u32) ((u16) condition2Next * 6) >> 0x10;
-                *condition2Seed = condition2Next;
-                switch (condition2Roll) {
+                switch (PickRandomBelow_inline(6)) {
                     case 0:
                         SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0x3a);
                         return;
@@ -95,11 +75,7 @@ void UpdateDogCircleDog(struct DogObject *dog, void *other, BOOL canSendEvent) {
                         break;
                 }
             } else {
-                elseSeed = &gDogManager->mRandomSeed;
-                elseNext = *elseSeed * 0x10dcd + 1;
-                elseRoll = (u32) ((u16) elseNext * 6) >> 0x10;
-                *elseSeed = elseNext;
-                switch (elseRoll) {
+                switch (PickRandomBelow_inline(6)) {
                     case 0:
                         SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0x3a);
                         return;
@@ -124,8 +100,7 @@ void UpdateDogCircleDog(struct DogObject *dog, void *other, BOOL canSendEvent) {
             }
             break;
         case 1:
-            size = GetDogBodySize(dog);
-            AddDogFrontVelocityBetweenFrames(dog, 0x10, 0x26, MUL_FIXED12_ROUNDED(size, 0x117));
+            AddDogFrontVelocityBetweenFrames(dog, 0x10, 0x26, MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x117));
         case 2:
             GetDogPos(other, &dog->mMoveTargetPos);
             SetDogFaceTargetAhead(dog);
@@ -147,10 +122,7 @@ void UpdateDogCircleDog(struct DogObject *dog, void *other, BOOL canSendEvent) {
             if (!IsDogCollidingWithDog(dog, GetDogIndex(other))) {
                 return;
             }
-            eventSeed = &gDogManager->mRandomSeed;
-            eventRoll = *eventSeed * 0x10dcd + 1;
-            *eventSeed = eventRoll;
-            if ((u16) ((u32) ((u16) eventRoll * 0xa) >> 0x10) != 0) {
+            if (PickRandomBelow_inline(0xa) != 0) {
                 return;
             }
             RequestDogEvent(other, DOG_EVENT_STEP_AWAY);
@@ -160,42 +132,28 @@ void UpdateDogCircleDog(struct DogObject *dog, void *other, BOOL canSendEvent) {
 }
 
 void UpdateDogLookAroundDog(struct DogObject *dog, struct DogObject *other) {
-    s32 step;
-    Vec3 *sideTarget;
-    Vec3 *oppositeTarget;
-    Vec3 *lowTarget;
-    Vec3 *lowSideTarget;
-    Vec3 *lowTarget2;
-    Vec3 *lowOppositeTarget;
 
     if (other == NULL) {
         return;
     }
-    step = dog->mStep;
-    switch (step) {
+    switch (dog->mStep) {
         case 0:
             GetDogHeadPos(other, &dog->mLookTargetPos);
-            sideTarget = &dog->mLookTargetPos;
-            AddScaledVec3(0x6000, &dog->mSideAxis, sideTarget, sideTarget);
+            AddScaledVec3(0x6000, &dog->mSideAxis, &dog->mLookTargetPos, &dog->mLookTargetPos);
             break;
         case 1:
             GetDogHeadPos(other, &dog->mLookTargetPos);
-            oppositeTarget = &dog->mLookTargetPos;
-            AddScaledVec3(-0x6000, &dog->mSideAxis, oppositeTarget, oppositeTarget);
+            AddScaledVec3(-0x6000, &dog->mSideAxis, &dog->mLookTargetPos, &dog->mLookTargetPos);
             break;
         case 2:
             GetDogHeadPos(other, &dog->mLookTargetPos);
-            lowTarget = &dog->mLookTargetPos;
-            AddScaledVec3(-0x3000, &dog->mUpAxis, lowTarget, lowTarget);
-            lowSideTarget = &dog->mLookTargetPos;
-            AddScaledVec3(0x6000, &dog->mSideAxis, lowSideTarget, lowSideTarget);
+            AddScaledVec3(-0x3000, &dog->mUpAxis, &dog->mLookTargetPos, &dog->mLookTargetPos);
+            AddScaledVec3(0x6000, &dog->mSideAxis, &dog->mLookTargetPos, &dog->mLookTargetPos);
             break;
         case 3:
             GetDogHeadPos(other, &dog->mLookTargetPos);
-            lowTarget2 = &dog->mLookTargetPos;
-            AddScaledVec3(-0x3000, &dog->mUpAxis, lowTarget2, lowTarget2);
-            lowOppositeTarget = &dog->mLookTargetPos;
-            AddScaledVec3(-0x6000, &dog->mSideAxis, lowOppositeTarget, lowOppositeTarget);
+            AddScaledVec3(-0x3000, &dog->mUpAxis, &dog->mLookTargetPos, &dog->mLookTargetPos);
+            AddScaledVec3(-0x6000, &dog->mSideAxis, &dog->mLookTargetPos, &dog->mLookTargetPos);
             break;
     }
     if (PickRandomBelow_inline(0x3c) != 0) {

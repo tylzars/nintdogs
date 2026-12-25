@@ -15,11 +15,8 @@
 #include "ov003/code_02172200.h"
 #include "code_020a6ff8.h"
 
-s32 PickDogHeadShakeOrWaitSubAnim(struct DogObject *dog) {
-    s32 subAnim;
-
-    subAnim = dog->mAnimIds[1];
-    switch (subAnim) {
+static inline s32 PickDogHeadShakeOrWaitSubAnim_inline(struct DogObject *dog) {
+    switch (dog->mAnimIds[1]) {
         case DOG_SUB_ANIM_IYAIYA_A_DOUBLE_SPEED:
             return DOG_SUB_ANIM_WAIT_E;
         case DOG_SUB_ANIM_WAIT_E:
@@ -29,11 +26,12 @@ s32 PickDogHeadShakeOrWaitSubAnim(struct DogObject *dog) {
     }
 }
 
-s32 PickDogFungOrUpSubAnim(struct DogObject *dog) {
-    s32 subAnim;
+s32 PickDogHeadShakeOrWaitSubAnim(struct DogObject *dog) {
+    return PickDogHeadShakeOrWaitSubAnim_inline(dog);
+}
 
-    subAnim = dog->mAnimIds[1];
-    switch (subAnim) {
+s32 PickDogFungOrUpSubAnim(struct DogObject *dog) {
+    switch (dog->mAnimIds[1]) {
         case DOG_SUB_ANIM_FUNG_A:
             return DOG_SUB_ANIM_UP_C;
         case DOG_SUB_ANIM_UP_C:
@@ -44,10 +42,7 @@ s32 PickDogFungOrUpSubAnim(struct DogObject *dog) {
 }
 
 s32 GetDogBreedEarDragMode(struct DogObject *dog) {
-    s32 earType;
-
-    earType = gDogBreedParams[dog->mSaveData->mBreed].mEarType;
-    switch (earType) {
+    switch (gDogBreedParams[dog->mSaveData->mBreed].mEarType) {
         case 0:
             return 3;
         case 1:
@@ -60,7 +55,7 @@ s32 GetDogBreedEarDragMode(struct DogObject *dog) {
     }
 }
 
-void SetDogMouthAForHeldItem(struct DogObject *dog) {
+static inline void SetDogMouthAForHeldItem_inline(struct DogObject *dog) {
     s32 itemIndex;
     struct ItemObject *item;
 
@@ -72,6 +67,10 @@ void SetDogMouthAForHeldItem(struct DogObject *dog) {
     if (dog->mDogIndex == item->mStatus.mHolderIndex) {
         dog->mNextAnimIds[2] = DOG_MOUTH_ANIM_MOUTH_A_STILL;
     }
+}
+
+void SetDogMouthAForHeldItem(struct DogObject *dog) {
+    SetDogMouthAForHeldItem_inline(dog);
 }
 
 void EnterDogWaitA(struct DogObject *dog) {
@@ -686,14 +685,11 @@ void EnterDogFung(struct DogObject *dog) {
 
 void PickDogCondition3Step(struct DogObject *dog) {
     u32 chance;
-    s32 highKind;
-    s32 veryHighKind;
     u16 roll;
 
     chance = 0;
     if (IsDogCondition3VeryHigh(dog)) {
-        veryHighKind = dog->mCurrentKind;
-        switch (veryHighKind) {
+        switch (dog->mCurrentKind) {
             case 1:
                 break;
             case 2:
@@ -707,8 +703,7 @@ void PickDogCondition3Step(struct DogObject *dog) {
                 break;
         }
     } else if (IsDogCondition3High(dog)) {
-        highKind = dog->mCurrentKind;
-        switch (highKind) {
+        switch (dog->mCurrentKind) {
             case 1:
                 break;
             case 2:
@@ -1223,7 +1218,8 @@ void EnterDogRoamShake(struct DogObject *dog) {
     dog->mStep = 1;
 }
 
-void EnterDogRoamWalkB(struct DogObject *dog) {
+// A random point from -10.0 to 10.0 in x and z.
+static inline void PickDogRoamTarget_inline(struct DogObject *dog) {
     struct DogManager *manager;
     s32 seed;
     s16 xRoll;
@@ -1231,11 +1227,6 @@ void EnterDogRoamWalkB(struct DogObject *dog) {
     s32 zSeed;
     s16 zRoll;
 
-    dog->mNextAnimIds[0] = DOG_ANIM_WALK_B;
-    dog->mLookMode = DOG_LOOK_AT_POINT;
-    dog->mWinkKind = DOG_WINK_C;
-    SetDogSpeed39Motion(dog);
-    SetDogWideCollisionPriority1(dog);
     manager = gDogManager;
     seed = manager->mRandomSeed * 0x10dcd + 1;
     xRoll = (u16) (seed & 0xfff);
@@ -1248,41 +1239,35 @@ void EnterDogRoamWalkB(struct DogObject *dog) {
     dog->mMoveTargetPos.z = MUL_FIXED12_ROUNDED(zRoll, 0x14000) - 0xa000;
 }
 
-void EnterDogRoam(struct DogObject *dogArg) {
+void EnterDogRoamWalkB(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = DOG_ANIM_WALK_B;
+    dog->mLookMode = DOG_LOOK_AT_POINT;
+    dog->mWinkKind = DOG_WINK_C;
+    SetDogSpeed39Motion(dog);
+    SetDogWideCollisionPriority1(dog);
+    PickDogRoamTarget_inline(dog);
+}
+
+void EnterDogRoam(struct DogObject *dog) {
     s32 mode;
     s16 entryIndex;
     struct MapToolEntry *entry;
-    struct DogManager *manager;
-    s32 seed;
-    s16 xRoll;
-    struct DogManager *zManager;
-    s32 zSeed;
-    s16 zRoll;
 
-    dogArg->mNextAnimIds[0] = DOG_ANIM_WALK_A;
-    dogArg->mLookMode = DOG_LOOK_AT_POINT;
-    dogArg->mSwingKind = DOG_SWING_BY_CONDITION;
-    SetDogWalkMotion(dogArg);
-    SetDogWideCollisionPriority1(dogArg);
+    dog->mNextAnimIds[0] = DOG_ANIM_WALK_A;
+    dog->mLookMode = DOG_LOOK_AT_POINT;
+    dog->mSwingKind = DOG_SWING_BY_CONDITION;
+    SetDogWalkMotion(dog);
+    SetDogWideCollisionPriority1(dog);
     mode = gFieldSetup->mMode;
     if (mode == FIELD_MODE_WALK_MEET || mode == FIELD_MODE_COMPE_END) {
         entryIndex = PickRandomBelow_inline(gMapToolData->mEntryGroups[0xb].mCount);
         entry = GetMapToolEntry(MAP_GROUP_SPOTS, entryIndex);
         if (entry != NULL) {
-            dogArg->mMoveTargetPos = entry->mPos;
+            dog->mMoveTargetPos = entry->mPos;
         }
         return;
     }
-    manager = gDogManager;
-    seed = manager->mRandomSeed * 0x10dcd + 1;
-    xRoll = (u16) (seed & 0xfff);
-    manager->mRandomSeed = seed;
-    dogArg->mMoveTargetPos.x = MUL_FIXED12_ROUNDED(xRoll, 0x14000) - 0xa000;
-    zManager = gDogManager;
-    zSeed = zManager->mRandomSeed * 0x10dcd + 1;
-    zRoll = (u16) (zSeed & 0xfff);
-    zManager->mRandomSeed = zSeed;
-    dogArg->mMoveTargetPos.z = MUL_FIXED12_ROUNDED(zRoll, 0x14000) - 0xa000;
+    PickDogRoamTarget_inline(dog);
 }
 
 void EnterDogHopForwardToPrev(struct DogObject *dog) {
@@ -1342,21 +1327,11 @@ void EnterDogRunSlipC(struct DogObject *dog) {
 }
 
 void EnterDogStopRunning(struct DogObject *dog) {
-    s32 itemIndex;
-    struct ItemObject *item;
-
     dog->mNextAnimIds[0] = DOG_ANIM_STOP_A;
     dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
-    itemIndex = gFieldControl->mItemIndex;
-    item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
-    if (item == NULL) {
-        return;
-    }
-    if (dog->mDogIndex == item->mStatus.mHolderIndex) {
-        dog->mNextAnimIds[2] = DOG_MOUTH_ANIM_MOUTH_A_STILL;
-    }
+    SetDogMouthAForHeldItem_inline(dog);
 }
 
 void EnterDogGoToIdleDog(struct DogObject *dog) {
@@ -1435,23 +1410,8 @@ void EnterDogBumpedResRightC(struct DogObject *dog) {
 }
 
 void EnterDogEventThreaten(struct DogObject *dog) {
-    s32 subAnimId;
-    s16 nextSubAnimId;
-
     dog->mNextAnimIds[0] = DOG_ANIM_IKAKU_A;
-    subAnimId = dog->mAnimIds[1];
-    switch (subAnimId) {
-        case DOG_SUB_ANIM_IYAIYA_A_DOUBLE_SPEED:
-            nextSubAnimId = DOG_SUB_ANIM_WAIT_E;
-            break;
-        case DOG_SUB_ANIM_WAIT_E:
-            nextSubAnimId = DOG_SUB_ANIM_IYAIYA_A_DOUBLE_SPEED;
-            break;
-        default:
-            nextSubAnimId = PickRandomBelow_inline(2) + DOG_SUB_ANIM_IYAIYA_A_DOUBLE_SPEED;
-            break;
-    }
-    dog->mNextAnimIds[1] = nextSubAnimId;
+    dog->mNextAnimIds[1] = PickDogHeadShakeOrWaitSubAnim_inline(dog);
     dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
     dog->mSwingKind = DOG_SWING_CHAIN_MINUS;
     SetDogTurnMotion(dog);
@@ -1469,71 +1429,31 @@ void EnterDogEventHopF(struct DogObject *dog) {
 }
 
 void EnterDogEventResLeftB(struct DogObject *dog) {
-    s32 itemIndex;
-    struct ItemObject *item;
-
     dog->mNextAnimIds[0] = DOG_ANIM_RESL_B;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
-    itemIndex = gFieldControl->mItemIndex;
-    item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
-    if (item == NULL) {
-        return;
-    }
-    if (dog->mDogIndex == item->mStatus.mHolderIndex) {
-        dog->mNextAnimIds[2] = DOG_MOUTH_ANIM_MOUTH_A_STILL;
-    }
+    SetDogMouthAForHeldItem_inline(dog);
 }
 
 void EnterDogEventResRightB(struct DogObject *dog) {
-    s32 itemIndex;
-    struct ItemObject *item;
-
     dog->mNextAnimIds[0] = DOG_ANIM_RESR_B;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
-    itemIndex = gFieldControl->mItemIndex;
-    item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
-    if (item == NULL) {
-        return;
-    }
-    if (dog->mDogIndex == item->mStatus.mHolderIndex) {
-        dog->mNextAnimIds[2] = DOG_MOUTH_ANIM_MOUTH_A_STILL;
-    }
+    SetDogMouthAForHeldItem_inline(dog);
 }
 
 void EnterDogEventResLeftC(struct DogObject *dog) {
-    s32 itemIndex;
-    struct ItemObject *item;
-
     dog->mNextAnimIds[0] = DOG_ANIM_RESL_C;
     SetDogTurnMotion(dog);
     SetDogCollision160Priority2(dog);
-    itemIndex = gFieldControl->mItemIndex;
-    item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
-    if (item == NULL) {
-        return;
-    }
-    if (dog->mDogIndex == item->mStatus.mHolderIndex) {
-        dog->mNextAnimIds[2] = DOG_MOUTH_ANIM_MOUTH_A_STILL;
-    }
+    SetDogMouthAForHeldItem_inline(dog);
 }
 
 void EnterDogEventResRightC(struct DogObject *dog) {
-    s32 itemIndex;
-    struct ItemObject *item;
-
     dog->mNextAnimIds[0] = DOG_ANIM_RESR_C;
     SetDogTurnMotion(dog);
     SetDogCollision160Priority2(dog);
-    itemIndex = gFieldControl->mItemIndex;
-    item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
-    if (item == NULL) {
-        return;
-    }
-    if (dog->mDogIndex == item->mStatus.mHolderIndex) {
-        dog->mNextAnimIds[2] = DOG_MOUTH_ANIM_MOUTH_A_STILL;
-    }
+    SetDogMouthAForHeldItem_inline(dog);
 }
 
 void EnterDogTrickSlipLeft(struct DogObject *dog) {
@@ -1676,71 +1596,49 @@ void EnterDogBackAwayFromSpotThreaten(struct DogObject *dog) {
 }
 
 void EnterDogRoamWalkOnly(struct DogObject *dog) {
-    struct DogManager *manager;
-    s32 seed;
-    s16 roll;
-    struct DogManager *manager2;
-    s32 seed2;
-    s16 roll2;
-
     dog->mNextAnimIds[0] = DOG_ANIM_WALK_A;
     dog->mLookMode = DOG_LOOK_AT_POINT;
     dog->mSwingKind = DOG_SWING_BY_CONDITION;
     SetDogWalkMotion(dog);
     SetDogWideCollisionPriority1(dog);
-    manager = gDogManager;
-    seed = manager->mRandomSeed * 0x10dcd + 1;
-    roll = (u16) (seed & 0xfff);
-    manager->mRandomSeed = seed;
-    dog->mMoveTargetPos.x = MUL_FIXED12_ROUNDED(roll, 0x14000) - 0xa000;
-    manager2 = gDogManager;
-    seed2 = manager2->mRandomSeed * 0x10dcd + 1;
-    roll2 = (u16) (seed2 & 0xfff);
-    manager2->mRandomSeed = seed2;
-    dog->mMoveTargetPos.z = MUL_FIXED12_ROUNDED(roll2, 0x14000) - 0xa000;
+    PickDogRoamTarget_inline(dog);
     ClearDogAction(dog);
 }
 
 void EnterDogBringRunOut(struct DogObject *dog) {
-    u8 *flags;
+    dog->mNextAnimIds[0] = DOG_ANIM_RUN_A;
+    SetDogRunAMotion(dog);
+    SetDogWideCollisionPriority1(dog);
+    dog->mAbsentFlags |= DOG_FLAG_ABSENT;
+    dog->mAbsentFlags |= DOG_FLAG_AWAY;
+}
+
+void EnterDogBringRunIn(struct DogObject *dog) {
+    struct MapToolEntry *entry;
 
     dog->mNextAnimIds[0] = DOG_ANIM_RUN_A;
     SetDogRunAMotion(dog);
     SetDogWideCollisionPriority1(dog);
-    flags = &dog->mAbsentFlags;
-    *flags = dog->mAbsentFlags | DOG_FLAG_ABSENT;
-    *flags = dog->mAbsentFlags | DOG_FLAG_AWAY;
-}
-
-void EnterDogBringRunIn(struct DogObject *object) {
-    struct MapToolEntry *entry;
-
-    object->mNextAnimIds[0] = DOG_ANIM_RUN_A;
-    SetDogRunAMotion(object);
-    SetDogWideCollisionPriority1(object);
     entry = GetMapToolEntry(0xc, 0);
     if (entry != NULL) {
-        object->mPos = entry->mPos;
-        object->mFrontAxis.x = FX_SinCosTable_[entry->mRotY >> 4 << 1];
-        object->mFrontAxis.y = 0;
-        object->mFrontAxis.z = FX_SinCosTable_[(entry->mRotY >> 4 << 1) + 1];
+        dog->mPos = entry->mPos;
+        dog->mFrontAxis.x = SIN_OF_ANGLE(entry->mRotY);
+        dog->mFrontAxis.y = 0;
+        dog->mFrontAxis.z = COS_OF_ANGLE(entry->mRotY);
     }
-    object->mModelObject.mModelFlags &= ~MODEL_FLAG_HIDDEN;
-    ShowWornAccessories(object->mDogIndex);
-    object->mAbsentFlags |= DOG_FLAG_SKIP_CAMERA_ABSENT_AWAY;
+    dog->mModelObject.mModelFlags &= ~MODEL_FLAG_HIDDEN;
+    ShowWornAccessories(dog->mDogIndex);
+    dog->mAbsentFlags |= DOG_FLAG_SKIP_CAMERA_ABSENT_AWAY;
 }
 
 void EnterDogBringAway(struct DogObject *dog) {
-    u8 *flags;
-
     dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
     StopDogMotion(dog);
     SetDogCollision90Priority5(dog);
     dog->mModelObject.mModelFlags |= MODEL_FLAG_HIDDEN;
     HideWornAccessories(dog->mDogIndex);
-    flags = &dog->mAbsentFlags;
-    *flags = dog->mAbsentFlags | DOG_FLAG_SKIP_CAMERA_ABSENT;
-    *flags = dog->mAbsentFlags & ~DOG_FLAG_AWAY;
+    dog->mAbsentFlags |= DOG_FLAG_SKIP_CAMERA_ABSENT;
+    dog->mAbsentFlags &= ~DOG_FLAG_AWAY;
 }
 
 void EnterDogBringCarry(struct DogObject *dog) {
@@ -1792,27 +1690,22 @@ void EnterDogHotelSelect(struct DogObject *dog) {
         pickSource = GetHotelSelectSceneWork(gConsole)->mPickSource;
     }
     switch (pickSource) {
-        default:
-            if (pickSource == 2) {
-                dog->mStep = 3;
-            }
-            return;
         case 0:
             dog->mStep = 1;
-            return;
+            break;
         case 1:
             dog->mStep = 2;
-            return;
+            break;
+        case 2:
+            dog->mStep = 3;
+            break;
     }
 }
 
 void UpdateDogFaceAndLookByCondition(struct DogObject *dog) {
-    s32 conditionKind;
-    s32 lookMode;
     s32 animId;
 
-    conditionKind = dog->mConditionKind;
-    switch (conditionKind) {
+    switch (dog->mConditionKind) {
         case DOG_CONDITION_SLEEPY:
             SetDogFaceForCondition5(dog);
             if (!IsDogCondition5High(dog)) {
@@ -1827,8 +1720,7 @@ void UpdateDogFaceAndLookByCondition(struct DogObject *dog) {
             break;
         case 3:
             SetDogFaceForCondition3(dog);
-            lookMode = dog->mLookMode;
-            switch (lookMode) {
+            switch (dog->mLookMode) {
                 case DOG_LOOK_AT_POINT_SLOWEST:
                 case DOG_LOOK_AT_POINT:
                 case DOG_LOOK_AT_POINT_WIDE_TURN:
@@ -1875,1880 +1767,773 @@ void UpdateDogFaceAndLookByCondition(struct DogObject *dog) {
 
 void NopDogCameraTurn(void) {}
 
-void UpdateDogWaitThenRoam(struct DogObject *dog) {
+// Ends a pose change: unless a held item event takes over, the dog takes the new state once the animation is over.
+static inline void UpdateDogPoseChange_inline(struct DogObject *dog, s32 nextState) {
+    UpdateDogFaceAndLookByCondition(dog);
+    UpdateDogTarget(dog, TRUE);
+    if (TryDogHeldItemEvent_inline(dog)) {
+        return;
+    }
+    if (!IsDogAnimAtEnd(dog)) {
+        return;
+    }
+    SetDogState(dog, nextState);
+}
+
+static inline void UpdateDogRiseToRoam_inline(struct DogObject *dog) {
     UpdateDogFaceAndLookByCondition(dog);
     UpdateDogTarget(dog, TRUE);
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogRoamState(dog);
+}
+
+void UpdateDogWaitThenRoam(struct DogObject *dog) {
+    UpdateDogRiseToRoam_inline(dog);
 }
 
 void UpdateDogGetUpFromSit(struct DogObject *dog) {
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogRoamState(dog);
+    UpdateDogRiseToRoam_inline(dog);
 }
 
 void UpdateDogGetUpFromSitLeft(struct DogObject *dog) {
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogRoamState(dog);
+    UpdateDogRiseToRoam_inline(dog);
 }
 
 void UpdateDogGetUpFromSitRight(struct DogObject *dog) {
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogRoamState(dog);
+    UpdateDogRiseToRoam_inline(dog);
 }
 
 void UpdateDogGetUpFromDown(struct DogObject *dog) {
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogRoamState(dog);
+    UpdateDogRiseToRoam_inline(dog);
 }
 
 void UpdateDogGetUpFromDownLeft(struct DogObject *dog) {
-    s32 bodySize;
-
-    bodySize = GetDogBodySize(dog);
-    AddDogFrontVelocityUpToFrame(dog, 0x12, -MUL_FIXED12_ROUNDED(bodySize, -0x111));
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogRoamState(dog);
+    AddDogFrontVelocityUpToFrame(dog, 0x12, -MUL_FIXED12_ROUNDED(GetDogBodySize(dog), -0x111));
+    UpdateDogRiseToRoam_inline(dog);
 }
 
 void UpdateDogGetUpFromDownRight(struct DogObject *dog) {
-    s32 bodySize;
-
-    bodySize = GetDogBodySize(dog);
-    AddDogFrontVelocityUpToFrame(dog, 0x12, -MUL_FIXED12_ROUNDED(bodySize, -0x111));
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogRoamState(dog);
+    AddDogFrontVelocityUpToFrame(dog, 0x12, -MUL_FIXED12_ROUNDED(GetDogBodySize(dog), -0x111));
+    UpdateDogRiseToRoam_inline(dog);
 }
 
 void UpdateDogGetUpFromLieLeft(struct DogObject *dog) {
-    s32 bodySize;
-
-    bodySize = GetDogBodySize(dog);
-    AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x31, -MUL_FIXED12_ROUNDED(bodySize, 0x102));
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogRoamState(dog);
+    AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x31, -MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x102));
+    UpdateDogRiseToRoam_inline(dog);
 }
 
 void UpdateDogGetUpFromLieRight(struct DogObject *dog) {
-    s32 bodySize;
-
-    bodySize = GetDogBodySize(dog);
-    AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x31, MUL_FIXED12_ROUNDED(bodySize, 0x102));
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogRoamState(dog);
+    AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x31, MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x102));
+    UpdateDogRiseToRoam_inline(dog);
 }
 
 void UpdateDogGetUpFromSleepLeftA(struct DogObject *dog) {
-    s32 bodySize;
-    s32 bodySize2;
-
-    bodySize = GetDogBodySize(dog);
-    if (!AddDogSideVelocityUpToFrame(dog, 0x18, -MUL_FIXED12_ROUNDED(bodySize, 0x55))) {
-        bodySize2 = GetDogBodySize(dog);
-        AddDogSideVelocityBetweenFrames(dog, 0x18, 0x25, -MUL_FIXED12_ROUNDED(bodySize2, 0x7e));
+    if (!AddDogSideVelocityUpToFrame(dog, 0x18, -MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x55))) {
+        AddDogSideVelocityBetweenFrames(dog, 0x18, 0x25, -MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x7e));
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogRoamState(dog);
+    UpdateDogRiseToRoam_inline(dog);
 }
 
 void UpdateDogGetUpFromSleepRightA(struct DogObject *dog) {
-    s32 bodySize;
-    s32 bodySize2;
-
-    bodySize = GetDogBodySize(dog);
-    if (!AddDogSideVelocityUpToFrame(dog, 0x18, MUL_FIXED12_ROUNDED(bodySize, 0x55))) {
-        bodySize2 = GetDogBodySize(dog);
-        AddDogSideVelocityBetweenFrames(dog, 0x18, 0x25, MUL_FIXED12_ROUNDED(bodySize2, 0x7e));
+    if (!AddDogSideVelocityUpToFrame(dog, 0x18, MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x55))) {
+        AddDogSideVelocityBetweenFrames(dog, 0x18, 0x25, MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x7e));
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogRoamState(dog);
+    UpdateDogRiseToRoam_inline(dog);
 }
 
 void UpdateDogGetUpFromSleepLeftB(struct DogObject *dog) {
-    s32 bodySize;
-
-    bodySize = GetDogBodySize(dog);
-    AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x31, -MUL_FIXED12_ROUNDED(bodySize, 0x102));
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogRoamState(dog);
+    AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x31, -MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x102));
+    UpdateDogRiseToRoam_inline(dog);
 }
 
 void UpdateDogGetUpFromSleepRightB(struct DogObject *dog) {
-    s32 bodySize;
-
-    bodySize = GetDogBodySize(dog);
-    AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x31, MUL_FIXED12_ROUNDED(bodySize, 0x102));
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogRoamState(dog);
+    AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x31, MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x102));
+    UpdateDogRiseToRoam_inline(dog);
 }
 
 void UpdateDogGetUpFromBellyUpLeft(struct DogObject *dog) {
-    s32 bodySize;
-    s32 bodySize2;
-
-    bodySize = GetDogBodySize(dog);
-    if (!AddDogSideVelocityBetweenFrames(dog, 0xb, 0x24, MUL_FIXED12_ROUNDED(bodySize, 0xa3))) {
-        bodySize2 = GetDogBodySize(dog);
-        AddDogSideVelocityBetweenFrames(dog, 0x2e, 0x50, MUL_FIXED12_ROUNDED(bodySize2, 0x5e));
+    if (!AddDogSideVelocityBetweenFrames(dog, 0xb, 0x24, MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0xa3))) {
+        AddDogSideVelocityBetweenFrames(dog, 0x2e, 0x50, MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x5e));
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogRoamState(dog);
+    UpdateDogRiseToRoam_inline(dog);
 }
 
 void UpdateDogGetUpFromBellyUpRight(struct DogObject *dog) {
-    s32 bodySize;
-    s32 bodySize2;
-
-    bodySize = GetDogBodySize(dog);
-    if (!AddDogSideVelocityBetweenFrames(dog, 0xb, 0x24, -MUL_FIXED12_ROUNDED(bodySize, 0xa3))) {
-        bodySize2 = GetDogBodySize(dog);
-        AddDogSideVelocityBetweenFrames(dog, 0x2e, 0x50, -MUL_FIXED12_ROUNDED(bodySize2, 0x5e));
+    if (!AddDogSideVelocityBetweenFrames(dog, 0xb, 0x24, -MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0xa3))) {
+        AddDogSideVelocityBetweenFrames(dog, 0x2e, 0x50, -MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x5e));
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogRoamState(dog);
+    UpdateDogRiseToRoam_inline(dog);
 }
 
 void UpdateDogStandToSit(struct DogObject *dog) {
-    BOOL handled;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_SIT_A);
+    UpdateDogPoseChange_inline(dog, 1);
 }
 
 void UpdateDogStandToSitLeft(struct DogObject *dog) {
-    BOOL handled;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_SIT_LEFT_B);
+    UpdateDogPoseChange_inline(dog, 2);
 }
 
 void UpdateDogStandToSitRight(struct DogObject *dog) {
-    BOOL handled;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_SIT_RIGHT_B);
+    UpdateDogPoseChange_inline(dog, 3);
 }
 
 void UpdateDogStandToDown(struct DogObject *dog) {
-    BOOL handled;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_DOWN_A);
+    UpdateDogPoseChange_inline(dog, 4);
 }
 
 void UpdateDogStandToDownLeft(struct DogObject *dog) {
-    s32 bodySize;
-    BOOL handled;
-
-    bodySize = GetDogBodySize(dog);
-    AddDogFrontVelocityUpToFrame(dog, 0x12, MUL_FIXED12_ROUNDED_S64(bodySize, -0x111));
+    AddDogFrontVelocityUpToFrame(dog, 0x12, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), -0x111));
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_DOWN_LEFT_A);
+    UpdateDogPoseChange_inline(dog, 5);
 }
 
 void UpdateDogStandToDownRight(struct DogObject *dog) {
-    s32 bodySize;
-    BOOL handled;
-
-    bodySize = GetDogBodySize(dog);
-    AddDogFrontVelocityUpToFrame(dog, 0x12, MUL_FIXED12_ROUNDED_S64(bodySize, -0x111));
+    AddDogFrontVelocityUpToFrame(dog, 0x12, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), -0x111));
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_DOWN_RIGHT_A);
+    UpdateDogPoseChange_inline(dog, 6);
 }
 
 void UpdateDogStandToLieLeft(struct DogObject *dog) {
-    s32 bodySize;
-    BOOL handled;
-
-    bodySize = GetDogBodySize(dog);
-    AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x31, MUL_FIXED12_ROUNDED_S64(bodySize, 0x102));
+    AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x31, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x102));
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnRightOfCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_LIE_LEFT_A);
+    UpdateDogPoseChange_inline(dog, 7);
 }
 
 void UpdateDogStandToLieRight(struct DogObject *dog) {
-    s32 bodySize;
-    BOOL handled;
-
-    bodySize = GetDogBodySize(dog);
-    AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x31, -MUL_FIXED12_ROUNDED_S64(bodySize, 0x102));
+    AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x31, -MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x102));
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnLeftOfCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_LIE_RIGHT_A);
+    UpdateDogPoseChange_inline(dog, 8);
 }
 
 void UpdateDogStandToSleepLeft(struct DogObject *dog) {
-    s32 bodySize;
-    s32 bodySize2;
-    BOOL handled;
-
-    bodySize = GetDogBodySize(dog);
-    if (!AddDogSideVelocityUpToFrame(dog, 0x18, MUL_FIXED12_ROUNDED_S64(bodySize, 0x55))) {
-        bodySize2 = GetDogBodySize(dog);
-        AddDogSideVelocityBetweenFrames(dog, 0x18, 0x25, MUL_FIXED12_ROUNDED_S64(bodySize2, 0x7e));
+    if (!AddDogSideVelocityUpToFrame(dog, 0x18, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x55))) {
+        AddDogSideVelocityBetweenFrames(dog, 0x18, 0x25, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x7e));
     }
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnRightOfCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_SLEEP_LEFT_A);
+    UpdateDogPoseChange_inline(dog, 9);
 }
 
 void UpdateDogStandToSleepRight(struct DogObject *dog) {
-    s32 bodySize;
-    s32 bodySize2;
-    BOOL handled;
-
-    bodySize = GetDogBodySize(dog);
-    if (!AddDogSideVelocityUpToFrame(dog, 0x18, -MUL_FIXED12_ROUNDED_S64(bodySize, 0x55))) {
-        bodySize2 = GetDogBodySize(dog);
-        AddDogSideVelocityBetweenFrames(dog, 0x18, 0x25, -MUL_FIXED12_ROUNDED_S64(bodySize2, 0x7e));
+    if (!AddDogSideVelocityUpToFrame(dog, 0x18, -MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x55))) {
+        AddDogSideVelocityBetweenFrames(dog, 0x18, 0x25, -MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x7e));
     }
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnLeftOfCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_SLEEP_RIGHT_A);
+    UpdateDogPoseChange_inline(dog, 0xa);
 }
 
 void DriveDogSideForBellyUpStB(struct DogObject *dog, s32 sideSign) {
-    s32 bodySize;
-    s32 bodySize2;
-
-    bodySize = GetDogBodySize(dog);
-    if (AddDogSideVelocityBetweenFrames(dog, 0xb, 0x24, sideSign * MUL_FIXED12_ROUNDED_S64(bodySize, 0xa3))) {
+    if (AddDogSideVelocityBetweenFrames(dog, 0xb, 0x24,
+                                        sideSign * MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0xa3))) {
         return;
     }
-    bodySize2 = GetDogBodySize(dog);
-    AddDogSideVelocityBetweenFrames(dog, 0x2e, 0x50, sideSign * MUL_FIXED12_ROUNDED_S64(bodySize2, 0x5e));
+    AddDogSideVelocityBetweenFrames(dog, 0x2e, 0x50, sideSign * MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x5e));
 }
 
 void DriveDogFrontAndSideForBellyUpStD(struct DogObject *dog, s32 sideSign) {
-    s32 bodySize;
-    s32 bodySize2;
-    s32 bodySize3;
-    s32 bodySize4;
-
-    bodySize = GetDogBodySize(dog);
-    if (!AddDogFrontVelocityBetweenFrames(dog, 0xb, 0x1a, MUL_FIXED12_ROUNDED_S64(bodySize, 0x95))) {
-        bodySize2 = GetDogBodySize(dog);
-        AddDogFrontVelocityBetweenFrames(dog, 0x2a, 0x3c, MUL_FIXED12_ROUNDED_S64(bodySize2, 0x64));
+    if (!AddDogFrontVelocityBetweenFrames(dog, 0xb, 0x1a, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x95))) {
+        AddDogFrontVelocityBetweenFrames(dog, 0x2a, 0x3c, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x64));
     }
-    bodySize3 = GetDogBodySize(dog);
-    if (AddDogSideVelocityBetweenFrames(dog, 6, 0x1c, sideSign * MUL_FIXED12_ROUNDED_S64(bodySize3, 0x5d))) {
+    if (AddDogSideVelocityBetweenFrames(dog, 6, 0x1c, sideSign * MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x5d))) {
         return;
     }
-    bodySize4 = GetDogBodySize(dog);
-    AddDogSideVelocityBetweenFrames(dog, 0x2b, 0x42, sideSign * MUL_FIXED12_ROUNDED_S64(bodySize4, -0x1a5));
+    AddDogSideVelocityBetweenFrames(dog, 0x2b, 0x42, sideSign * MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), -0x1a5));
 }
 
 void UpdateDogStandToBellyUpLeft(struct DogObject *dog) {
-    s32 bodySize;
-    s32 bodySize2;
-    s32 bodySize3;
-    s32 bodySize4;
-    BOOL handled;
-
-    bodySize = GetDogBodySize(dog);
-    if (!AddDogFrontVelocityBetweenFrames(dog, 0xb, 0x1a, MUL_FIXED12_ROUNDED_S64(bodySize, 0x95))) {
-        bodySize2 = GetDogBodySize(dog);
-        AddDogFrontVelocityBetweenFrames(dog, 0x2a, 0x3c, MUL_FIXED12_ROUNDED_S64(bodySize2, 0x64));
+    if (!AddDogFrontVelocityBetweenFrames(dog, 0xb, 0x1a, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x95))) {
+        AddDogFrontVelocityBetweenFrames(dog, 0x2a, 0x3c, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x64));
     }
-    bodySize3 = GetDogBodySize(dog);
-    if (!AddDogSideVelocityBetweenFrames(dog, 6, 0x1c, -MUL_FIXED12_ROUNDED_S64(bodySize3, 0x5d))) {
-        bodySize4 = GetDogBodySize(dog);
-        AddDogSideVelocityBetweenFrames(dog, 0x2b, 0x42, -MUL_FIXED12_ROUNDED_S64(bodySize4, -0x1a5));
+    if (!AddDogSideVelocityBetweenFrames(dog, 6, 0x1c, -MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x5d))) {
+        AddDogSideVelocityBetweenFrames(dog, 0x2b, 0x42, -MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), -0x1a5));
     }
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnWideRightOfCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_BELLY_UP_LEFT_A);
+    UpdateDogPoseChange_inline(dog, 0xd);
 }
 
 void UpdateDogStandToBellyUpRight(struct DogObject *dog) {
-    s32 bodySize;
-    s32 bodySize2;
-    s32 bodySize3;
-    s32 bodySize4;
-    BOOL handled;
-
-    bodySize = GetDogBodySize(dog);
-    if (!AddDogFrontVelocityBetweenFrames(dog, 0xb, 0x1a, MUL_FIXED12_ROUNDED_S64(bodySize, 0x95))) {
-        bodySize2 = GetDogBodySize(dog);
-        AddDogFrontVelocityBetweenFrames(dog, 0x2a, 0x3c, MUL_FIXED12_ROUNDED_S64(bodySize2, 0x64));
+    if (!AddDogFrontVelocityBetweenFrames(dog, 0xb, 0x1a, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x95))) {
+        AddDogFrontVelocityBetweenFrames(dog, 0x2a, 0x3c, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x64));
     }
-    bodySize3 = GetDogBodySize(dog);
-    if (!AddDogSideVelocityBetweenFrames(dog, 6, 0x1c, MUL_FIXED12_ROUNDED_S64(bodySize3, 0x5d))) {
-        bodySize4 = GetDogBodySize(dog);
-        AddDogSideVelocityBetweenFrames(dog, 0x2b, 0x42, MUL_FIXED12_ROUNDED_S64(bodySize4, -0x1a5));
+    if (!AddDogSideVelocityBetweenFrames(dog, 6, 0x1c, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x5d))) {
+        AddDogSideVelocityBetweenFrames(dog, 0x2b, 0x42, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), -0x1a5));
     }
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnWideLeftOfCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_BELLY_UP_RIGHT_A);
+    UpdateDogPoseChange_inline(dog, 0xe);
 }
 
 void UpdateDogSitToStand(struct DogObject *dog) {
-    BOOL handled;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_WAIT_A);
+    UpdateDogPoseChange_inline(dog, 0);
 }
 
 void UpdateDogSitToSitLeft(struct DogObject *dog) {
-    BOOL handled;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_SIT_LEFT_B);
+    UpdateDogPoseChange_inline(dog, 2);
 }
 
 void UpdateDogSitToSitRight(struct DogObject *dog) {
-    BOOL handled;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_SIT_RIGHT_B);
+    UpdateDogPoseChange_inline(dog, 3);
 }
 
 void UpdateDogSitToDown(struct DogObject *dog) {
-    BOOL handled;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_DOWN_A);
+    UpdateDogPoseChange_inline(dog, 4);
 }
 
 void UpdateDogSitToLieLeft(struct DogObject *dog) {
-    BOOL handled;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnRightOfCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_LIE_LEFT_A);
+    UpdateDogPoseChange_inline(dog, 7);
 }
 
 void UpdateDogSitToLieRight(struct DogObject *dog) {
-    BOOL handled;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnLeftOfCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_LIE_RIGHT_A);
+    UpdateDogPoseChange_inline(dog, 8);
 }
 
 void UpdateDogSitLeftToStand(struct DogObject *dog) {
-    BOOL handled;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_WAIT_A);
+    UpdateDogPoseChange_inline(dog, 0);
 }
 
 void UpdateDogSitRightToStand(struct DogObject *dog) {
-    BOOL handled;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_WAIT_A);
+    UpdateDogPoseChange_inline(dog, 0);
 }
 
 void UpdateDogSitLeftToSit(struct DogObject *dog) {
-    BOOL handled;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_SIT_A);
+    UpdateDogPoseChange_inline(dog, 1);
 }
 
 void UpdateDogSitRightToSit(struct DogObject *dog) {
-    BOOL handled;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_SIT_A);
+    UpdateDogPoseChange_inline(dog, 1);
 }
 
 void UpdateDogSitLeftToDownLeft(struct DogObject *dog) {
-    BOOL handled;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_DOWN_LEFT_A);
+    UpdateDogPoseChange_inline(dog, 5);
 }
 
 void UpdateDogSitRightToDownRight(struct DogObject *dog) {
-    BOOL handled;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_DOWN_RIGHT_A);
+    UpdateDogPoseChange_inline(dog, 6);
 }
 
 void UpdateDogSitLeftToLieLeft(struct DogObject *dog) {
-    BOOL handled;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnRightOfCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_LIE_LEFT_A);
+    UpdateDogPoseChange_inline(dog, 7);
 }
 
 void UpdateDogSitRightToLieRight(struct DogObject *dog) {
-    BOOL handled;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnLeftOfCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_LIE_RIGHT_A);
+    UpdateDogPoseChange_inline(dog, 8);
 }
 
 void UpdateDogDownToStand(struct DogObject *dog) {
-    BOOL handled;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_WAIT_A);
+    UpdateDogPoseChange_inline(dog, 0);
 }
 
 void UpdateDogDownToSit(struct DogObject *dog) {
-    BOOL handled;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_SIT_A);
+    UpdateDogPoseChange_inline(dog, 1);
 }
 
 void UpdateDogDownToDownLeft(struct DogObject *dog) {
-    BOOL handled;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_DOWN_LEFT_A);
+    UpdateDogPoseChange_inline(dog, 5);
 }
 
 void UpdateDogDownToDownRight(struct DogObject *dog) {
-    BOOL handled;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_DOWN_RIGHT_A);
+    UpdateDogPoseChange_inline(dog, 6);
 }
 
 void UpdateDogDownToLieLeft(struct DogObject *dog) {
-    s32 bodySize;
-    s32 bodySize2;
-    BOOL handled;
-
-    bodySize = GetDogBodySize(dog);
-    if (!AddDogSideVelocityBetweenFrames(dog, 0x17, 0x27, MUL_FIXED12_ROUNDED_S64(bodySize, 0x73))) {
-        bodySize2 = GetDogBodySize(dog);
-        AddDogSideVelocityBetweenFrames(dog, 0x2d, 0x45, MUL_FIXED12_ROUNDED_S64(bodySize2, 0x7a));
+    if (!AddDogSideVelocityBetweenFrames(dog, 0x17, 0x27, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x73))) {
+        AddDogSideVelocityBetweenFrames(dog, 0x2d, 0x45, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x7a));
     }
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnRightOfCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_LIE_LEFT_A);
+    UpdateDogPoseChange_inline(dog, 7);
 }
 
 void UpdateDogDownToLieRight(struct DogObject *dog) {
-    s32 bodySize;
-    s32 bodySize2;
-    BOOL handled;
-
-    bodySize = GetDogBodySize(dog);
-    if (!AddDogSideVelocityBetweenFrames(dog, 0x17, 0x27, -MUL_FIXED12_ROUNDED_S64(bodySize, 0x73))) {
-        bodySize2 = GetDogBodySize(dog);
-        AddDogSideVelocityBetweenFrames(dog, 0x2d, 0x45, -MUL_FIXED12_ROUNDED_S64(bodySize2, 0x7a));
+    if (!AddDogSideVelocityBetweenFrames(dog, 0x17, 0x27, -MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x73))) {
+        AddDogSideVelocityBetweenFrames(dog, 0x2d, 0x45, -MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x7a));
     }
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnLeftOfCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_LIE_RIGHT_A);
+    UpdateDogPoseChange_inline(dog, 8);
 }
 
 void UpdateDogDownLeftToStand(struct DogObject *dog) {
-    s32 bodySize;
-    BOOL handled;
-
-    bodySize = GetDogBodySize(dog);
-    AddDogFrontVelocityUpToFrame(dog, 0x12, -MUL_FIXED12_ROUNDED_S64(bodySize, -0x111));
+    AddDogFrontVelocityUpToFrame(dog, 0x12, -MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), -0x111));
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_WAIT_A);
+    UpdateDogPoseChange_inline(dog, 0);
 }
 
 void UpdateDogDownRightToStand(struct DogObject *dog) {
-    s32 bodySize;
-    BOOL handled;
-
-    bodySize = GetDogBodySize(dog);
-    AddDogFrontVelocityUpToFrame(dog, 0x12, -MUL_FIXED12_ROUNDED_S64(bodySize, -0x111));
+    AddDogFrontVelocityUpToFrame(dog, 0x12, -MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), -0x111));
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_WAIT_A);
+    UpdateDogPoseChange_inline(dog, 0);
 }
 
 void UpdateDogDownLeftToSitLeft(struct DogObject *dog) {
-    BOOL handled;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_SIT_LEFT_B);
+    UpdateDogPoseChange_inline(dog, 2);
 }
 
 void UpdateDogDownRightToSitRight(struct DogObject *dog) {
-    BOOL handled;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_SIT_RIGHT_B);
+    UpdateDogPoseChange_inline(dog, DOG_STATE_SIT_RIGHT_B);
 }
 
 void UpdateDogDownLeftToDown(struct DogObject *dog) {
-    BOOL handled;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_DOWN_A);
+    UpdateDogPoseChange_inline(dog, 4);
 }
 
 void UpdateDogDownRightToDown(struct DogObject *dog) {
-    BOOL handled;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_DOWN_A);
+    UpdateDogPoseChange_inline(dog, DOG_STATE_DOWN_A);
 }
 
 void UpdateDogDownLeftToLieLeft(struct DogObject *dog) {
-    s32 bodySize;
-    s32 bodySize2;
-    BOOL handled;
-
-    bodySize = GetDogBodySize(dog);
-    if (!AddDogSideVelocityBetweenFrames(dog, 0x17, 0x25, MUL_FIXED12_ROUNDED_S64(bodySize, 0x62))) {
-        bodySize2 = GetDogBodySize(dog);
-        AddDogSideVelocityBetweenFrames(dog, 0x25, 0x3c, MUL_FIXED12_ROUNDED_S64(bodySize2, 0x2f));
+    if (!AddDogSideVelocityBetweenFrames(dog, 0x17, 0x25, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x62))) {
+        AddDogSideVelocityBetweenFrames(dog, 0x25, 0x3c, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x2f));
     }
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnRightOfCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_LIE_LEFT_A);
+    UpdateDogPoseChange_inline(dog, DOG_STATE_LIE_LEFT_A);
 }
 
 void UpdateDogDownRightToLieRight(struct DogObject *dog) {
-    s32 bodySize;
-    s32 bodySize2;
-    BOOL handled;
-
-    bodySize = GetDogBodySize(dog);
-    if (!AddDogSideVelocityBetweenFrames(dog, 0x17, 0x25, -MUL_FIXED12_ROUNDED_S64(bodySize, 0x62))) {
-        bodySize2 = GetDogBodySize(dog);
-        AddDogSideVelocityBetweenFrames(dog, 0x25, 0x3c, -MUL_FIXED12_ROUNDED_S64(bodySize2, 0x2f));
+    if (!AddDogSideVelocityBetweenFrames(dog, 0x17, 0x25, -MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x62))) {
+        AddDogSideVelocityBetweenFrames(dog, 0x25, 0x3c, -MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x2f));
     }
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnLeftOfCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_LIE_RIGHT_A);
+    UpdateDogPoseChange_inline(dog, DOG_STATE_LIE_RIGHT_A);
 }
 
 void UpdateDogDownLeftToSleepLeft(struct DogObject *dog) {
-    BOOL handled;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnRightOfCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_SLEEP_LEFT_A);
+    UpdateDogPoseChange_inline(dog, 9);
 }
 
 void UpdateDogDownRightToSleepRight(struct DogObject *dog) {
-    BOOL handled;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnLeftOfCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_SLEEP_RIGHT_A);
+    UpdateDogPoseChange_inline(dog, 0xa);
 }
 
 void UpdateDogLieLeftToStand(struct DogObject *dog) {
-    s32 bodySize;
-    BOOL handled;
-
-    bodySize = GetDogBodySize(dog);
-    AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x31, -MUL_FIXED12_ROUNDED_S64(bodySize, 0x102));
+    AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x31, -MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x102));
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_WAIT_A);
+    UpdateDogPoseChange_inline(dog, 0);
 }
 
 void UpdateDogLieRightToStand(struct DogObject *dog) {
-    s32 bodySize;
-    BOOL handled;
-
-    bodySize = GetDogBodySize(dog);
-    AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x31, MUL_FIXED12_ROUNDED_S64(bodySize, 0x102));
+    AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x31, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x102));
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_WAIT_A);
+    UpdateDogPoseChange_inline(dog, DOG_STATE_WAIT_A);
 }
 
 void UpdateDogLieLeftToSit(struct DogObject *dog) {
-    BOOL handled;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_SIT_A);
+    UpdateDogPoseChange_inline(dog, 1);
 }
 
 void UpdateDogLieRightToSit(struct DogObject *dog) {
-    BOOL handled;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_SIT_A);
+    UpdateDogPoseChange_inline(dog, DOG_STATE_SIT_A);
 }
 
 void UpdateDogLieLeftToSitLeft(struct DogObject *dog) {
-    BOOL handled;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_SIT_LEFT_B);
+    UpdateDogPoseChange_inline(dog, 2);
 }
 
 void UpdateDogLieRightToSitRight(struct DogObject *dog) {
-    BOOL handled;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_SIT_RIGHT_B);
+    UpdateDogPoseChange_inline(dog, 3);
 }
 
 void UpdateDogLieLeftToDown(struct DogObject *dog) {
-    s32 bodySize;
-    s32 bodySize2;
-    BOOL handled;
-
-    bodySize = GetDogBodySize(dog);
-    if (!AddDogSideVelocityBetweenFrames(dog, 0x17, 0x27, -MUL_FIXED12_ROUNDED_S64(bodySize, 0x73))) {
-        bodySize2 = GetDogBodySize(dog);
-        AddDogSideVelocityBetweenFrames(dog, 0x2d, 0x45, -MUL_FIXED12_ROUNDED_S64(bodySize2, 0x7a));
+    if (!AddDogSideVelocityBetweenFrames(dog, 0x17, 0x27, -MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x73))) {
+        AddDogSideVelocityBetweenFrames(dog, 0x2d, 0x45, -MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x7a));
     }
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_DOWN_A);
+    UpdateDogPoseChange_inline(dog, 4);
 }
 
 void UpdateDogLieRightToDown(struct DogObject *dog) {
-    s32 bodySize;
-    s32 bodySize2;
-    BOOL handled;
-
-    bodySize = GetDogBodySize(dog);
-    if (!AddDogSideVelocityBetweenFrames(dog, 0x17, 0x27, MUL_FIXED12_ROUNDED_S64(bodySize, 0x73))) {
-        bodySize2 = GetDogBodySize(dog);
-        AddDogSideVelocityBetweenFrames(dog, 0x2d, 0x45, MUL_FIXED12_ROUNDED_S64(bodySize2, 0x7a));
+    if (!AddDogSideVelocityBetweenFrames(dog, 0x17, 0x27, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x73))) {
+        AddDogSideVelocityBetweenFrames(dog, 0x2d, 0x45, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x7a));
     }
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_DOWN_A);
+    UpdateDogPoseChange_inline(dog, 4);
 }
 
 void UpdateDogLieLeftToDownLeft(struct DogObject *dog) {
-    s32 bodySize;
-    s32 bodySize2;
-    BOOL handled;
-
-    bodySize = GetDogBodySize(dog);
-    if (!AddDogSideVelocityBetweenFrames(dog, 0x17, 0x25, -MUL_FIXED12_ROUNDED_S64(bodySize, 0x62))) {
-        bodySize2 = GetDogBodySize(dog);
-        AddDogSideVelocityBetweenFrames(dog, 0x25, 0x3c, -MUL_FIXED12_ROUNDED_S64(bodySize2, 0x2f));
+    if (!AddDogSideVelocityBetweenFrames(dog, 0x17, 0x25, -MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x62))) {
+        AddDogSideVelocityBetweenFrames(dog, 0x25, 0x3c, -MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x2f));
     }
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    handled = TryDogHeldItemEvent_inline(dog);
-    if (handled) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_DOWN_LEFT_A);
+    UpdateDogPoseChange_inline(dog, 5);
 }
 
 void UpdateDogLieRightToDownRight(struct DogObject *dog) {
-    s32 bodySize;
-    s32 bodySize2;
-    BOOL eventTaken;
-
-    bodySize = GetDogBodySize(dog);
-    if (!AddDogSideVelocityBetweenFrames(dog, 0x17, 0x25, MUL_FIXED12_ROUNDED_S64(bodySize, 0x62))) {
-        bodySize2 = GetDogBodySize(dog);
-        AddDogSideVelocityBetweenFrames(dog, 0x25, 0x3c, MUL_FIXED12_ROUNDED_S64(bodySize2, 0x2f));
+    if (!AddDogSideVelocityBetweenFrames(dog, 0x17, 0x25, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x62))) {
+        AddDogSideVelocityBetweenFrames(dog, 0x25, 0x3c, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x2f));
     }
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_DOWN_RIGHT_A);
+    UpdateDogPoseChange_inline(dog, 6);
 }
 
 void UpdateDogLieLeftToLieRight(struct DogObject *dog) {
-    s32 bodySize;
-    BOOL eventTaken;
-
-    bodySize = GetDogBodySize(dog);
-    AddDogSideVelocityUpToFrame(dog, 0x6a, MUL_FIXED12_ROUNDED_S64(bodySize, 0x22));
+    AddDogSideVelocityUpToFrame(dog, 0x6a, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x22));
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnLeftOfCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_LIE_RIGHT_A);
+    UpdateDogPoseChange_inline(dog, 8);
 }
 
 void UpdateDogLieRightToLieLeft(struct DogObject *dog) {
-    s32 bodySize;
-    BOOL eventTaken;
-
-    bodySize = GetDogBodySize(dog);
-    AddDogSideVelocityUpToFrame(dog, 0x6a, -MUL_FIXED12_ROUNDED_S64(bodySize, 0x22));
+    AddDogSideVelocityUpToFrame(dog, 0x6a, -MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x22));
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnRightOfCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_LIE_LEFT_A);
+    UpdateDogPoseChange_inline(dog, 7);
 }
 
 void UpdateDogLieLeftToSleepLeft(struct DogObject *dog) {
-    BOOL eventTaken;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnRightOfCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_SLEEP_LEFT_A);
+    UpdateDogPoseChange_inline(dog, 9);
 }
 
 void UpdateDogLieRightToSleepRight(struct DogObject *dog) {
-    BOOL eventTaken;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnLeftOfCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_SLEEP_RIGHT_A);
+    UpdateDogPoseChange_inline(dog, 0xa);
 }
 
 void UpdateDogLieLeftToSleepLeftB(struct DogObject *dog) {
-    s32 bodySize;
-    s32 bodySize2;
-    BOOL eventTaken;
-
-    bodySize = GetDogBodySize(dog);
-    if (!AddDogSideVelocityUpToFrame(dog, 0x14, MUL_FIXED12_ROUNDED_S64(bodySize, -0x14))) {
-        bodySize2 = GetDogBodySize(dog);
-        AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x41, MUL_FIXED12_ROUNDED_S64(bodySize2, 0xb));
+    if (!AddDogSideVelocityUpToFrame(dog, 0x14, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), -0x14))) {
+        AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x41, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0xb));
     }
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnRightOfCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_SLEEP_LEFT_B);
+    UpdateDogPoseChange_inline(dog, 0xb);
 }
 
 void UpdateDogLieRightToSleepRightB(struct DogObject *dog) {
-    s32 bodySize;
-    s32 bodySize2;
-    BOOL eventTaken;
-
-    bodySize = GetDogBodySize(dog);
-    if (!AddDogSideVelocityUpToFrame(dog, 0x14, -MUL_FIXED12_ROUNDED_S64(bodySize, -0x14))) {
-        bodySize2 = GetDogBodySize(dog);
-        AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x41, -MUL_FIXED12_ROUNDED_S64(bodySize2, 0xb));
+    if (!AddDogSideVelocityUpToFrame(dog, 0x14, -MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), -0x14))) {
+        AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x41, -MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0xb));
     }
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnLeftOfCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_SLEEP_RIGHT_B);
+    UpdateDogPoseChange_inline(dog, 0xc);
 }
 
 void UpdateDogLieLeftToBellyUpLeft(struct DogObject *dog) {
-    s32 bodySize;
-    BOOL eventTaken;
-
-    bodySize = GetDogBodySize(dog);
-    AddDogSideVelocity(dog, MUL_FIXED12_ROUNDED_S64(bodySize, 0x1a));
+    AddDogSideVelocity(dog, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x1a));
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_BELLY_UP_LEFT_A);
+    UpdateDogPoseChange_inline(dog, 0xd);
 }
 
 void UpdateDogLieRightToBellyUpRight(struct DogObject *dog) {
-    s32 bodySize;
-    BOOL eventTaken;
-
-    bodySize = GetDogBodySize(dog);
-    AddDogSideVelocity(dog, -MUL_FIXED12_ROUNDED_S64(bodySize, 0x1a));
+    AddDogSideVelocity(dog, -MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x1a));
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_BELLY_UP_RIGHT_A);
+    UpdateDogPoseChange_inline(dog, 0xe);
 }
 
 void UpdateDogSleepLeftToDownLeft(struct DogObject *dog) {
-    BOOL eventTaken;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_DOWN_LEFT_A);
+    UpdateDogPoseChange_inline(dog, 5);
 }
 
 void UpdateDogSleepRightToDownRight(struct DogObject *dog) {
-    BOOL eventTaken;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_DOWN_RIGHT_A);
+    UpdateDogPoseChange_inline(dog, 6);
 }
 
 void UpdateDogSleepLeftToLieLeft(struct DogObject *dog) {
-    BOOL eventTaken;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnRightOfCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_LIE_LEFT_A);
+    UpdateDogPoseChange_inline(dog, 7);
 }
 
 void UpdateDogSleepRightToLieRight(struct DogObject *dog) {
-    BOOL eventTaken;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnLeftOfCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_LIE_RIGHT_A);
+    UpdateDogPoseChange_inline(dog, 8);
 }
 
 void UpdateDogSleepLeftBToDownLeft(struct DogObject *dog) {
-    BOOL eventTaken;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_DOWN_LEFT_A);
+    UpdateDogPoseChange_inline(dog, 5);
 }
 
 void UpdateDogSleepRightBToDownRight(struct DogObject *dog) {
-    BOOL eventTaken;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_DOWN_RIGHT_A);
+    UpdateDogPoseChange_inline(dog, 6);
 }
 
 void UpdateDogSleepLeftBToSleepLeft(struct DogObject *dog) {
-    BOOL eventTaken;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnRightOfCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_SLEEP_LEFT_A);
+    UpdateDogPoseChange_inline(dog, 9);
 }
 
 void UpdateDogSleepRightBToSleepRight(struct DogObject *dog) {
-    BOOL eventTaken;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnLeftOfCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_SLEEP_RIGHT_A);
+    UpdateDogPoseChange_inline(dog, 0xa);
 }
 
 void UpdateDogBellyUpLeftToStand(struct DogObject *dog) {
-    s32 bodySize;
-    s32 bodySize2;
-    BOOL eventTaken;
-
-    bodySize = GetDogBodySize(dog);
-    if (!AddDogSideVelocityBetweenFrames(dog, 0xb, 0x24, MUL_FIXED12_ROUNDED_S64(bodySize, 0xa3))) {
-        bodySize2 = GetDogBodySize(dog);
-        AddDogSideVelocityBetweenFrames(dog, 0x2e, 0x50, MUL_FIXED12_ROUNDED_S64(bodySize2, 0x5e));
+    if (!AddDogSideVelocityBetweenFrames(dog, 0xb, 0x24, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0xa3))) {
+        AddDogSideVelocityBetweenFrames(dog, 0x2e, 0x50, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x5e));
     }
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_WAIT_A);
+    UpdateDogPoseChange_inline(dog, 0);
 }
 
 void UpdateDogBellyUpRightToStand(struct DogObject *dog) {
-    s32 bodySize;
-    s32 bodySize2;
-    BOOL eventTaken;
-
-    bodySize = GetDogBodySize(dog);
-    if (!AddDogSideVelocityBetweenFrames(dog, 0xb, 0x24, -MUL_FIXED12_ROUNDED_S64(bodySize, 0xa3))) {
-        bodySize2 = GetDogBodySize(dog);
-        AddDogSideVelocityBetweenFrames(dog, 0x2e, 0x50, -MUL_FIXED12_ROUNDED_S64(bodySize2, 0x5e));
+    if (!AddDogSideVelocityBetweenFrames(dog, 0xb, 0x24, -MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0xa3))) {
+        AddDogSideVelocityBetweenFrames(dog, 0x2e, 0x50, -MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x5e));
     }
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_WAIT_A);
+    UpdateDogPoseChange_inline(dog, 0);
 }
 
 void UpdateDogBellyUpLeftToLieLeft(struct DogObject *dog) {
-    s32 bodySize;
-    BOOL eventTaken;
-
-    bodySize = GetDogBodySize(dog);
-    AddDogSideVelocity(dog, -MUL_FIXED12_ROUNDED_S64(bodySize, 0x1a));
+    AddDogSideVelocity(dog, -MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x1a));
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnRightOfCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_LIE_LEFT_A);
+    UpdateDogPoseChange_inline(dog, 7);
 }
 
 void UpdateDogBellyUpRightToLieRight(struct DogObject *dog) {
-    s32 bodySize;
-    BOOL eventTaken;
-
-    bodySize = GetDogBodySize(dog);
-    AddDogSideVelocity(dog, MUL_FIXED12_ROUNDED_S64(bodySize, 0x1a));
+    AddDogSideVelocity(dog, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x1a));
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnLeftOfCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_LIE_RIGHT_A);
+    UpdateDogPoseChange_inline(dog, 8);
 }
 
 void UpdateDogStandToBellyUpLeftF(struct DogObject *dog) {
-    s32 bodySize;
-    s32 bodySize2;
-    s32 bodySize3;
-    s32 bodySize4;
-    BOOL eventTaken;
-
-    bodySize = GetDogBodySize(dog);
-    if (!AddDogFrontVelocityBetweenFrames(dog, 0xb, 0x1a, MUL_FIXED12_ROUNDED_S64(bodySize, 0x95))) {
-        bodySize2 = GetDogBodySize(dog);
-        AddDogFrontVelocityBetweenFrames(dog, 0x2a, 0x3c, MUL_FIXED12_ROUNDED_S64(bodySize2, 0x64));
+    if (!AddDogFrontVelocityBetweenFrames(dog, 0xb, 0x1a, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x95))) {
+        AddDogFrontVelocityBetweenFrames(dog, 0x2a, 0x3c, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x64));
     }
-    bodySize3 = GetDogBodySize(dog);
-    if (!AddDogSideVelocityBetweenFrames(dog, 6, 0x1c, -MUL_FIXED12_ROUNDED_S64(bodySize3, 0x5d))) {
-        bodySize4 = GetDogBodySize(dog);
-        AddDogSideVelocityBetweenFrames(dog, 0x2b, 0x42, -MUL_FIXED12_ROUNDED_S64(bodySize4, -0x1a5));
+    if (!AddDogSideVelocityBetweenFrames(dog, 6, 0x1c, -MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x5d))) {
+        AddDogSideVelocityBetweenFrames(dog, 0x2b, 0x42, -MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), -0x1a5));
     }
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnWideRightOfCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_BELLY_UP_LEFT_F);
+    UpdateDogPoseChange_inline(dog, 0x7b);
 }
 
 void UpdateDogStandToBellyUpRightF(struct DogObject *dog) {
-    s32 bodySize;
-    s32 bodySize2;
-    s32 bodySize3;
-    s32 bodySize4;
-    BOOL eventTaken;
-
-    bodySize = GetDogBodySize(dog);
-    if (!AddDogFrontVelocityBetweenFrames(dog, 0xb, 0x1a, MUL_FIXED12_ROUNDED_S64(bodySize, 0x95))) {
-        bodySize2 = GetDogBodySize(dog);
-        AddDogFrontVelocityBetweenFrames(dog, 0x2a, 0x3c, MUL_FIXED12_ROUNDED_S64(bodySize2, 0x64));
+    if (!AddDogFrontVelocityBetweenFrames(dog, 0xb, 0x1a, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x95))) {
+        AddDogFrontVelocityBetweenFrames(dog, 0x2a, 0x3c, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x64));
     }
-    bodySize3 = GetDogBodySize(dog);
-    if (!AddDogSideVelocityBetweenFrames(dog, 6, 0x1c, MUL_FIXED12_ROUNDED_S64(bodySize3, 0x5d))) {
-        bodySize4 = GetDogBodySize(dog);
-        AddDogSideVelocityBetweenFrames(dog, 0x2b, 0x42, MUL_FIXED12_ROUNDED_S64(bodySize4, -0x1a5));
+    if (!AddDogSideVelocityBetweenFrames(dog, 6, 0x1c, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x5d))) {
+        AddDogSideVelocityBetweenFrames(dog, 0x2b, 0x42, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), -0x1a5));
     }
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnWideLeftOfCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_BELLY_UP_RIGHT_F);
+    UpdateDogPoseChange_inline(dog, 0x7c);
 }
 
 void UpdateDogLieLeftToBellyUpLeftF(struct DogObject *dog) {
-    s32 bodySize;
-    BOOL eventTaken;
-
-    bodySize = GetDogBodySize(dog);
-    AddDogSideVelocity(dog, MUL_FIXED12_ROUNDED_S64(bodySize, 0x1a));
+    AddDogSideVelocity(dog, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x1a));
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnWideRightOfCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_BELLY_UP_LEFT_F);
+    UpdateDogPoseChange_inline(dog, 0x7b);
 }
 
 void UpdateDogLieRightToBellyUpRightF(struct DogObject *dog) {
-    s32 bodySize;
-    BOOL eventTaken;
-
-    bodySize = GetDogBodySize(dog);
-    AddDogSideVelocity(dog, -MUL_FIXED12_ROUNDED_S64(bodySize, 0x1a));
+    AddDogSideVelocity(dog, -MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x1a));
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnWideLeftOfCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_BELLY_UP_RIGHT_F);
+    UpdateDogPoseChange_inline(dog, 0x7c);
 }
 
 void UpdateDogSitLeftToSitLeftC(struct DogObject *dog) {
-    BOOL eventTaken;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_SIT_LEFT_C);
+    UpdateDogPoseChange_inline(dog, 0x8f);
 }
 
 void UpdateDogSitRightToSitRightC(struct DogObject *dog) {
-    BOOL eventTaken;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_SIT_RIGHT_C);
+    UpdateDogPoseChange_inline(dog, 0x90);
 }
 
 void UpdateDogSitLeftToSitLeftD(struct DogObject *dog) {
-    BOOL eventTaken;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_SIT_LEFT_D);
+    UpdateDogPoseChange_inline(dog, 0x91);
 }
 
 void UpdateDogSitRightToSitRightD(struct DogObject *dog) {
-    BOOL eventTaken;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_SIT_RIGHT_D);
+    UpdateDogPoseChange_inline(dog, 0x92);
 }
 
 void UpdateDogSitLeftCToSitLeft(struct DogObject *dog) {
-    BOOL eventTaken;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
     UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
+    if (TryDogHeldItemEvent_inline(dog)) {
         return;
     }
     if (!IsDogAnimNearEnd(dog, 4)) {
@@ -3758,15 +2543,12 @@ void UpdateDogSitLeftCToSitLeft(struct DogObject *dog) {
 }
 
 void UpdateDogSitRightCToSitRight(struct DogObject *dog) {
-    BOOL eventTaken;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
     UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
+    if (TryDogHeldItemEvent_inline(dog)) {
         return;
     }
     if (!IsDogAnimNearEnd(dog, 4)) {
@@ -3776,15 +2558,12 @@ void UpdateDogSitRightCToSitRight(struct DogObject *dog) {
 }
 
 void UpdateDogSitLeftDToSitLeft(struct DogObject *dog) {
-    BOOL eventTaken;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
     UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
+    if (TryDogHeldItemEvent_inline(dog)) {
         return;
     }
     if (!IsDogAnimNearEnd(dog, 5)) {
@@ -3794,15 +2573,12 @@ void UpdateDogSitLeftDToSitLeft(struct DogObject *dog) {
 }
 
 void UpdateDogSitRightDToSitRight(struct DogObject *dog) {
-    BOOL eventTaken;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
     UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
+    if (TryDogHeldItemEvent_inline(dog)) {
         return;
     }
     if (!IsDogAnimNearEnd(dog, 5)) {
@@ -3812,335 +2588,136 @@ void UpdateDogSitRightDToSitRight(struct DogObject *dog) {
 }
 
 void UpdateDogDownLeftToDownLeftF(struct DogObject *dog) {
-    BOOL eventTaken;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_DOWN_LEFT_F);
+    UpdateDogPoseChange_inline(dog, 0x93);
 }
 
 void UpdateDogDownRightToDownRightF(struct DogObject *dog) {
-    BOOL eventTaken;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_DOWN_RIGHT_F);
+    UpdateDogPoseChange_inline(dog, 0x94);
 }
 
 void UpdateDogDownLeftFToDownLeft(struct DogObject *dog) {
-    BOOL eventTaken;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_DOWN_LEFT_A);
+    UpdateDogPoseChange_inline(dog, 5);
 }
 
 void UpdateDogDownRightFToDownRight(struct DogObject *dog) {
-    BOOL eventTaken;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_DOWN_RIGHT_A);
+    UpdateDogPoseChange_inline(dog, 6);
 }
 
 void UpdateDogStandToWaitLeftD(struct DogObject *dog) {
-    BOOL eventTaken;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_WAIT_LEFT_D);
+    UpdateDogPoseChange_inline(dog, 0x75);
 }
 
 void UpdateDogStandToWaitRightD(struct DogObject *dog) {
-    BOOL eventTaken;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_WAIT_RIGHT_D);
+    UpdateDogPoseChange_inline(dog, 0x76);
 }
 
 void UpdateDogWaitLeftDToStand(struct DogObject *dog) {
-    BOOL eventTaken;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_WAIT_A);
+    UpdateDogPoseChange_inline(dog, 0);
 }
 
 void UpdateDogWaitRightDToStand(struct DogObject *dog) {
-    BOOL eventTaken;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_WAIT_A);
+    UpdateDogPoseChange_inline(dog, 0);
 }
 
 void UpdateDogSitLeftToSitLeftE(struct DogObject *dog) {
-    BOOL eventTaken;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_SIT_LEFT_E);
+    UpdateDogPoseChange_inline(dog, 0x77);
 }
 
 void UpdateDogSitRightToSitRightE(struct DogObject *dog) {
-    BOOL eventTaken;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_SIT_RIGHT_E);
+    UpdateDogPoseChange_inline(dog, 0x78);
 }
 
 void UpdateDogSitLeftEToSitLeft(struct DogObject *dog) {
-    BOOL eventTaken;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_SIT_LEFT_B);
+    UpdateDogPoseChange_inline(dog, 2);
 }
 
 void UpdateDogSitRightEToSitRight(struct DogObject *dog) {
-    BOOL eventTaken;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_SIT_RIGHT_B);
+    UpdateDogPoseChange_inline(dog, 3);
 }
 
 void UpdateDogDownLeftToDownLeftE(struct DogObject *dog) {
-    BOOL eventTaken;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_DOWN_LEFT_E);
+    UpdateDogPoseChange_inline(dog, 0x79);
 }
 
 void UpdateDogDownRightToDownRightE(struct DogObject *dog) {
-    BOOL eventTaken;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_DOWN_RIGHT_E);
+    UpdateDogPoseChange_inline(dog, 0x7a);
 }
 
 void UpdateDogDownLeftEToDownLeft(struct DogObject *dog) {
-    BOOL eventTaken;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_DOWN_LEFT_A);
+    UpdateDogPoseChange_inline(dog, DOG_STATE_DOWN_LEFT_A);
 }
 
 void UpdateDogDownRightEToDownRight(struct DogObject *dog) {
-    BOOL eventTaken;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnToCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_DOWN_RIGHT_A);
+    UpdateDogPoseChange_inline(dog, 6);
 }
 
 void UpdateDogBellyUpLeftToBellyUpLeftE(struct DogObject *dog) {
-    BOOL eventTaken;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnWideRightOfCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_BELLY_UP_LEFT_E);
+    UpdateDogPoseChange_inline(dog, 0x7d);
 }
 
 void UpdateDogBellyUpRightToBellyUpRightE(struct DogObject *dog) {
-    BOOL eventTaken;
-
     if (IsDogStayFrontAction(dog)) {
         gDogCameraTurnFuncs.mTurnWideLeftOfCameraCallback(dog);
     }
-    UpdateDogFaceAndLookByCondition(dog);
-    UpdateDogTarget(dog, TRUE);
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    if (eventTaken) {
-        return;
-    }
-    if (!IsDogAnimAtEnd(dog)) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_BELLY_UP_RIGHT_E);
+    UpdateDogPoseChange_inline(dog, 0x7e);
 }
 
 void UpdateDogSubPose(struct DogObject *dog, s32 subPose) {
     BOOL eventTaken;
     BOOL handled;
 
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    handled = eventTaken                               ? TRUE
+    handled = TryDogHeldItemEvent_inline(dog)          ? TRUE
               : TryStartDogAction(dog, subPose, FALSE) ? TRUE
                                                        : SetDogSubPoseActionState(dog, (s16) subPose) != 0;
     if (handled) {
@@ -4166,8 +2743,7 @@ void UpdateDogSubPoseCondition3(struct DogObject *dog, s32 subPose) {
     BOOL eventTaken;
     BOOL handled;
 
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    handled = eventTaken                               ? TRUE
+    handled = TryDogHeldItemEvent_inline(dog)          ? TRUE
               : TryStartDogAction(dog, subPose, FALSE) ? TRUE
                                                        : SetDogSubPoseActionState(dog, (s16) subPose) != 0;
     if (handled) {
@@ -4201,29 +2777,21 @@ void UpdateDogSubPoseCondition3(struct DogObject *dog, s32 subPose) {
 
 void UpdateDogSubPoseCondition4(struct DogObject *dog, s32 subPose) {
     struct ItemObject *heldItem;
-    s32 itemState;
-    s32 kindOnState4;
-    s32 kindOnState7;
     BOOL eventTaken;
     BOOL handled;
-    s32 statShortfall;
-    s32 waitedFrames;
 
     dog->mCounters.mCondition4Frames++;
     heldItem = GetDogHeldItem(dog);
     if (heldItem != NULL) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 1);
-        itemState = heldItem->mStatus.mState;
-        switch (itemState) {
+        switch (heldItem->mStatus.mState) {
             case ITEM_STATE_DOG_CATCH:
-                kindOnState4 = dog->mConditionKind;
-                if (kindOnState4 != DOG_CONDITION_SLEEPY && kindOnState4 != DOG_CONDITION_RECOVERING) {
+                if (dog->mConditionKind != DOG_CONDITION_SLEEPY && dog->mConditionKind != DOG_CONDITION_RECOVERING) {
                     dog->mItemGripFlags = DOG_GRIP_KEEP;
                 }
                 break;
             case ITEM_STATE_DOGS_GRAB:
-                kindOnState7 = dog->mConditionKind;
-                if (kindOnState7 != DOG_CONDITION_SLEEPY && kindOnState7 != DOG_CONDITION_RECOVERING) {
+                if (dog->mConditionKind != DOG_CONDITION_SLEEPY && dog->mConditionKind != DOG_CONDITION_RECOVERING) {
                     dog->mItemGripFlags = DOG_GRIP_SHARED;
                 }
                 break;
@@ -4245,9 +2813,7 @@ void UpdateDogSubPoseCondition4(struct DogObject *dog, s32 subPose) {
             return;
         }
     }
-    statShortfall = 0x2710 - GetDogStat(dog, DOG_STAT_STAMINA);
-    waitedFrames = dog->mCounters.mCondition4Frames;
-    if (waitedFrames <= statShortfall >> 2) {
+    if (dog->mCounters.mCondition4Frames <= (0x2710 - GetDogStat(dog, DOG_STAT_STAMINA)) >> 2) {
         return;
     }
     dog->mCounters.mCondition4Frames = 0;
@@ -4260,16 +2826,15 @@ void UpdateDogSubPoseCondition5(struct DogObject *dog, s32 subPose) {
     BOOL handled;
 
     dog->mCounters.mCondition5Frames++;
-    eventTaken = TryDogHeldItemEvent_inline(dog);
-    handled = eventTaken                               ? TRUE
+    handled = TryDogHeldItemEvent_inline(dog)          ? TRUE
               : TryStartDogAction(dog, subPose, FALSE) ? TRUE
                                                        : SetDogSubPoseActionState(dog, (s16) subPose) != 0;
     if (handled) {
-        if (IsDogSleepTime(dog) && (dog->mSleepEventCount = dog->mSleepEventCount + 1) >= 2) {
+        if (IsDogSleepTime(dog) && ++dog->mSleepEventCount >= 2) {
             ShiftDogBedtime12Hours(dog);
             dog->mSleepEventCount = 0;
         }
-        AddDogStat(dog, DOG_STAT_SLEEPINESS, 0xfffff448);
+        AddDogStat(dog, DOG_STAT_SLEEPINESS, -3000);
         dog->mCounters.mAfterCondition5Timer = 0xa;
         dog->mCounters.mCondition5Frames = 0;
     } else if (dog->mCounters.mCondition5Frames > 0x8ca0) {
@@ -4321,291 +2886,138 @@ void SetDogSubPoseTwistAngle(struct DogObject *dog, s32 subPose) {
     }
 }
 
-void UpdateDogWaitA(struct DogObject *dog) {
-    u32 lookMode;
-    s32 setLook;
+// Look modes 0, 1, 0x17 and 0x18 update the target without setting the look.
+static inline void UpdateDogTargetForLookMode_inline(struct DogObject *dog, u32 lookMode) {
+    BOOL setLook;
 
-    UpdateDogFaceAndLookByCondition(dog);
-    lookMode = dog->mLookModeU;
     setLook = TRUE;
     if (lookMode <= 0x18 && ((setLook << lookMode) & 0x1800003) != 0) {
         setLook = FALSE;
     }
     UpdateDogTarget(dog, setLook);
+}
+
+void UpdateDogWaitA(struct DogObject *dog) {
+    UpdateDogFaceAndLookByCondition(dog);
+    UpdateDogTargetForLookMode_inline(dog, dog->mLookModeU);
     gDogSubPoseUpdateFuncs[dog->mStateConditionKind](dog, 0);
 }
 
 void UpdateDogSitA(struct DogObject *dog) {
-    u32 lookMode;
-    s32 setLook;
-
     UpdateDogFaceAndLookByCondition(dog);
-    lookMode = dog->mLookModeU;
-    setLook = TRUE;
-    if (lookMode <= 0x18 && ((setLook << lookMode) & 0x1800003) != 0) {
-        setLook = FALSE;
-    }
-    UpdateDogTarget(dog, setLook);
-    gDogSubPoseUpdateFuncs[dog->mStateConditionKind](dog, 1);
+    UpdateDogTargetForLookMode_inline(dog, dog->mLookModeU);
+    gDogSubPoseUpdateFuncs[dog->mStateConditionKind](dog, DOG_LOOK_AHEAD_SLOW);
 }
 
 void UpdateDogSitLeftB(struct DogObject *dog) {
-    u32 lookMode;
-    s32 setLook;
-
     UpdateDogFaceAndLookByCondition(dog);
-    lookMode = dog->mLookModeU;
-    setLook = TRUE;
-    if (lookMode <= 0x18 && ((setLook << lookMode) & 0x1800003) != 0) {
-        setLook = FALSE;
-    }
-    UpdateDogTarget(dog, setLook);
+    UpdateDogTargetForLookMode_inline(dog, dog->mLookModeU);
     gDogSubPoseUpdateFuncs[dog->mStateConditionKind](dog, 2);
 }
 
 void UpdateDogSitRightB(struct DogObject *dog) {
-    u32 lookMode;
-    s32 setLook;
-
     UpdateDogFaceAndLookByCondition(dog);
-    lookMode = dog->mLookModeU;
-    setLook = TRUE;
-    if (lookMode <= 0x18 && ((setLook << lookMode) & 0x1800003) != 0) {
-        setLook = FALSE;
-    }
-    UpdateDogTarget(dog, setLook);
+    UpdateDogTargetForLookMode_inline(dog, dog->mLookModeU);
     gDogSubPoseUpdateFuncs[dog->mStateConditionKind](dog, 3);
 }
 
 void UpdateDogDownA(struct DogObject *dog) {
-    u32 lookMode;
-    s32 setLook;
-
     UpdateDogFaceAndLookByCondition(dog);
-    lookMode = dog->mLookModeU;
-    setLook = TRUE;
-    if (lookMode <= 0x18 && ((setLook << lookMode) & 0x1800003) != 0) {
-        setLook = FALSE;
-    }
-    UpdateDogTarget(dog, setLook);
+    UpdateDogTargetForLookMode_inline(dog, dog->mLookModeU);
     gDogSubPoseUpdateFuncs[dog->mStateConditionKind](dog, 4);
 }
 
 void UpdateDogDownLeftA(struct DogObject *dog) {
-    u32 lookMode;
-    s32 setLook;
-
     UpdateDogFaceAndLookByCondition(dog);
-    lookMode = dog->mLookModeU;
-    setLook = TRUE;
-    if (lookMode <= 0x18 && ((setLook << lookMode) & 0x1800003) != 0) {
-        setLook = FALSE;
-    }
-    UpdateDogTarget(dog, setLook);
+    UpdateDogTargetForLookMode_inline(dog, dog->mLookModeU);
     gDogSubPoseUpdateFuncs[dog->mStateConditionKind](dog, 5);
 }
 
 void UpdateDogDownRightA(struct DogObject *dog) {
-    u32 lookMode;
-    s32 setLook;
-
     UpdateDogFaceAndLookByCondition(dog);
-    lookMode = dog->mLookModeU;
-    setLook = TRUE;
-    if (lookMode <= 0x18 && ((setLook << lookMode) & 0x1800003) != 0) {
-        setLook = FALSE;
-    }
-    UpdateDogTarget(dog, setLook);
+    UpdateDogTargetForLookMode_inline(dog, dog->mLookModeU);
     gDogSubPoseUpdateFuncs[dog->mStateConditionKind](dog, 6);
 }
 
-void UpdateDogLieLeftA(struct DogObject *dog) {
+static inline void SetDogHeadTwist_inline(struct DogObject *dog, u16 angle) {
     s32 lookMode;
-    u32 lookModeByte;
-    s32 setLook;
 
-    UpdateDogFaceAndLookByCondition(dog);
     lookMode = dog->mLookMode;
     if (lookMode != DOG_LOOK_AHEAD && lookMode != DOG_LOOK_AHEAD_SLOW && lookMode != DOG_LOOK_AHEAD_FAST &&
         lookMode != 0x18) {
-        dog->mHeadTwistAngle = 0xe000;
+        dog->mHeadTwistAngle = angle;
     }
-    lookModeByte = (u8) dog->mLookMode;
-    setLook = TRUE;
-    if (lookModeByte <= 0x18 && ((setLook << lookModeByte) & 0x1800003) != 0) {
-        setLook = FALSE;
-    }
-    UpdateDogTarget(dog, setLook);
+}
+
+void UpdateDogLieLeftA(struct DogObject *dog) {
+    UpdateDogFaceAndLookByCondition(dog);
+    SetDogHeadTwist_inline(dog, 0xe000);
+    UpdateDogTargetForLookMode_inline(dog, (u8) dog->mLookMode);
     gDogSubPoseUpdateFuncs[dog->mStateConditionKind](dog, 7);
 }
 
 void UpdateDogLieRightA(struct DogObject *dog) {
-    s32 lookMode;
-    u32 lookModeByte;
-    s32 setLook;
-
     UpdateDogFaceAndLookByCondition(dog);
-    lookMode = dog->mLookMode;
-    if (lookMode != DOG_LOOK_AHEAD && lookMode != DOG_LOOK_AHEAD_SLOW && lookMode != DOG_LOOK_AHEAD_FAST &&
-        lookMode != 0x18) {
-        dog->mHeadTwistAngle = 0x2000;
-    }
-    lookModeByte = (u8) dog->mLookMode;
-    setLook = TRUE;
-    if (lookModeByte <= 0x18 && ((setLook << lookModeByte) & 0x1800003) != 0) {
-        setLook = FALSE;
-    }
-    UpdateDogTarget(dog, setLook);
+    SetDogHeadTwist_inline(dog, 0x2000);
+    UpdateDogTargetForLookMode_inline(dog, (u8) dog->mLookMode);
     gDogSubPoseUpdateFuncs[dog->mStateConditionKind](dog, 8);
 }
 
 void UpdateDogSleepLeftA(struct DogObject *dog) {
-    s32 lookMode;
-    u32 lookModeByte;
-    s32 setLook;
-
     UpdateDogFaceAndLookByCondition(dog);
-    lookMode = dog->mLookMode;
-    if (lookMode != DOG_LOOK_AHEAD && lookMode != DOG_LOOK_AHEAD_SLOW && lookMode != DOG_LOOK_AHEAD_FAST &&
-        lookMode != 0x18) {
-        dog->mHeadTwistAngle = 0xe000;
-    }
-    lookModeByte = (u8) dog->mLookMode;
-    setLook = TRUE;
-    if (lookModeByte <= 0x18 && ((setLook << lookModeByte) & 0x1800003) != 0) {
-        setLook = FALSE;
-    }
-    UpdateDogTarget(dog, setLook);
+    SetDogHeadTwist_inline(dog, 0xe000);
+    UpdateDogTargetForLookMode_inline(dog, (u8) dog->mLookMode);
     gDogSubPoseUpdateFuncs[dog->mStateConditionKind](dog, 9);
 }
 
 void UpdateDogSleepRightA(struct DogObject *dog) {
-    s32 lookMode;
-    u32 lookModeByte;
-    s32 setLook;
-
     UpdateDogFaceAndLookByCondition(dog);
-    lookMode = dog->mLookMode;
-    if (lookMode != DOG_LOOK_AHEAD && lookMode != DOG_LOOK_AHEAD_SLOW && lookMode != DOG_LOOK_AHEAD_FAST &&
-        lookMode != 0x18) {
-        dog->mHeadTwistAngle = 0x2000;
-    }
-    lookModeByte = (u8) dog->mLookMode;
-    setLook = TRUE;
-    if (lookModeByte <= 0x18 && ((setLook << lookModeByte) & 0x1800003) != 0) {
-        setLook = FALSE;
-    }
-    UpdateDogTarget(dog, setLook);
+    SetDogHeadTwist_inline(dog, 0x2000);
+    UpdateDogTargetForLookMode_inline(dog, (u8) dog->mLookMode);
     gDogSubPoseUpdateFuncs[dog->mStateConditionKind](dog, 0xa);
 }
 
 void UpdateDogSleepLeftB(struct DogObject *dog) {
-    s32 lookMode;
-    u32 lookModeByte;
-    s32 setLook;
-
     UpdateDogFaceAndLookByCondition(dog);
-    lookMode = dog->mLookMode;
-    if (lookMode != DOG_LOOK_AHEAD && lookMode != DOG_LOOK_AHEAD_SLOW && lookMode != DOG_LOOK_AHEAD_FAST &&
-        lookMode != 0x18) {
-        dog->mHeadTwistAngle = 0xe000;
-    }
-    lookModeByte = (u8) dog->mLookMode;
-    setLook = TRUE;
-    if (lookModeByte <= 0x18 && ((setLook << lookModeByte) & 0x1800003) != 0) {
-        setLook = FALSE;
-    }
-    UpdateDogTarget(dog, setLook);
+    SetDogHeadTwist_inline(dog, 0xe000);
+    UpdateDogTargetForLookMode_inline(dog, (u8) dog->mLookMode);
     gDogSubPoseUpdateFuncs[dog->mStateConditionKind](dog, 0xb);
 }
 
 void UpdateDogSleepRightB(struct DogObject *dog) {
-    s32 lookMode;
-    u32 lookModeByte;
-    s32 setLook;
-
     UpdateDogFaceAndLookByCondition(dog);
-    lookMode = dog->mLookMode;
-    if (lookMode != DOG_LOOK_AHEAD && lookMode != DOG_LOOK_AHEAD_SLOW && lookMode != DOG_LOOK_AHEAD_FAST &&
-        lookMode != 0x18) {
-        dog->mHeadTwistAngle = 0x2000;
-    }
-    lookModeByte = (u8) dog->mLookMode;
-    setLook = TRUE;
-    if (lookModeByte <= 0x18 && ((setLook << lookModeByte) & 0x1800003) != 0) {
-        setLook = FALSE;
-    }
-    UpdateDogTarget(dog, setLook);
+    SetDogHeadTwist_inline(dog, 0x2000);
+    UpdateDogTargetForLookMode_inline(dog, (u8) dog->mLookMode);
     gDogSubPoseUpdateFuncs[dog->mStateConditionKind](dog, 0xc);
 }
 
 void UpdateDogBellyUpLeftA(struct DogObject *dog) {
-    u32 lookMode;
-    s32 setLook;
-
     UpdateDogFaceAndLookByCondition(dog);
-    lookMode = dog->mLookModeU;
-    setLook = TRUE;
-    if (lookMode <= 0x18 && ((setLook << lookMode) & 0x1800003) != 0) {
-        setLook = FALSE;
-    }
-    UpdateDogTarget(dog, setLook);
+    UpdateDogTargetForLookMode_inline(dog, dog->mLookModeU);
     gDogSubPoseUpdateFuncs[dog->mStateConditionKind](dog, 0xd);
 }
 
 void UpdateDogBellyUpRightA(struct DogObject *dog) {
-    u32 lookMode;
-    s32 setLook;
-
     UpdateDogFaceAndLookByCondition(dog);
-    lookMode = dog->mLookModeU;
-    setLook = TRUE;
-    if (lookMode <= 0x18 && ((setLook << lookMode) & 0x1800003) != 0) {
-        setLook = FALSE;
-    }
-    UpdateDogTarget(dog, setLook);
+    UpdateDogTargetForLookMode_inline(dog, dog->mLookModeU);
     gDogSubPoseUpdateFuncs[dog->mStateConditionKind](dog, 0xe);
 }
 
 void UpdateDogDownB(struct DogObject *dog) {
-    u32 lookMode;
-    s32 setLook;
-
     UpdateDogFaceAndLookByCondition(dog);
-    lookMode = dog->mLookModeU;
-    setLook = TRUE;
-    if (lookMode <= 0x18 && ((setLook << lookMode) & 0x1800003) != 0) {
-        setLook = FALSE;
-    }
-    UpdateDogTarget(dog, setLook);
+    UpdateDogTargetForLookMode_inline(dog, dog->mLookModeU);
     gDogSubPoseUpdateFuncs[dog->mStateConditionKind](dog, 4);
 }
 
 void UpdateDogDownLeftB(struct DogObject *dog) {
-    u32 lookMode;
-    s32 setLook;
-
     UpdateDogFaceAndLookByCondition(dog);
-    lookMode = dog->mLookModeU;
-    setLook = TRUE;
-    if (lookMode <= 0x18 && ((setLook << lookMode) & 0x1800003) != 0) {
-        setLook = FALSE;
-    }
-    UpdateDogTarget(dog, setLook);
+    UpdateDogTargetForLookMode_inline(dog, dog->mLookModeU);
     gDogSubPoseUpdateFuncs[dog->mStateConditionKind](dog, 5);
 }
 
 void UpdateDogDownRightB(struct DogObject *dog) {
-    u32 lookMode;
-    s32 setLook;
-
     UpdateDogFaceAndLookByCondition(dog);
-    lookMode = dog->mLookModeU;
-    setLook = TRUE;
-    if (lookMode <= 0x18 && ((setLook << lookMode) & 0x1800003) != 0) {
-        setLook = FALSE;
-    }
-    UpdateDogTarget(dog, setLook);
+    UpdateDogTargetForLookMode_inline(dog, dog->mLookModeU);
     gDogSubPoseUpdateFuncs[dog->mStateConditionKind](dog, 6);
 }
 
@@ -4643,37 +3055,27 @@ struct MapToolData *gMapToolData = NULL;
 #pragma define_section ITCM ".itcm" abs32 RWX
 #pragma section ITCM begin
 
+// Turns the chest joint toward its look point, within the limits of the turn state.
 void PoseDogChestJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
     struct DogObject *dog;
-    s32 lookMode;
     s32 posZ;
     s32 posY;
     s32 xAxisZ;
     s32 xAxisY;
     s32 yAxisZ;
     s32 yAxisY;
-    Vec3 *xAxisPtr;
-    s32 turnStep;
     s32 frontDot;
     s32 frontMin;
-    Vec3 *frontPtr;
     s32 frontDot4;
     s32 frontMin4;
-    Vec3 *frontPtr4;
     s32 sideDot5;
     s32 sideMin5;
-    Vec3 *sidePtr5;
     s32 frontDot5;
     s32 frontMin5;
-    Vec3 *frontPtr5;
     s32 sideDot6;
     s32 sideMin6;
-    Vec3 *sidePtr6;
     s32 frontDot6;
     s32 frontMin6;
-    Vec3 *frontPtr6;
-    Vec3 *sidePtr1;
-    Vec3 *sidePtr2;
     s32 lookBlend;
     s32 savedZ;
     s32 savedY;
@@ -4683,7 +3085,6 @@ void PoseDogChestJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
     s32 aimSideY;
     s32 worldZ;
     s32 worldY;
-    s32 turnStep2;
     s32 xRowY1;
     s32 xRowZ1;
     s32 zRowX;
@@ -4707,8 +3108,7 @@ void PoseDogChestJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
 
     dog = (struct DogObject *) gCurrentModelObject;
     MI_Copy48B(jointMtx, &savedMtx);
-    lookMode = dog->mLookMode;
-    switch (lookMode) {
+    switch (dog->mLookMode) {
         case DOG_LOOK_AHEAD:
         case DOG_LOOK_AHEAD_SLOW:
         case DOG_LOOK_TWIST:
@@ -4738,64 +3138,54 @@ void PoseDogChestJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
             yAxis.y = yAxisY;
             yAxis.z = yAxisZ;
             VEC_Subtract(&dog->mChestLookPos, &dog->mChestPos, &toTarget);
-            xAxisPtr = &xAxis;
-            AddScaledVec3(0x400, &toTarget, xAxisPtr, xAxisPtr);
-            turnStep = dog->mLookTurnState;
-            switch (turnStep) {
+            AddScaledVec3(0x400, &toTarget, &xAxis, &xAxis);
+            switch (dog->mLookTurnState) {
                 case DOG_LOOK_TURN_FRONT:
                     frontDot = VEC_DotProduct(&dog->mFrontAxis, &xAxis);
                     frontMin = GetDogScale(dog);
                     if (frontDot < frontMin) {
-                        frontPtr = &xAxis;
-                        AddScaledVec3(frontMin - frontDot, &dog->mFrontAxis, frontPtr, frontPtr);
+                        AddScaledVec3(frontMin - frontDot, &dog->mFrontAxis, &xAxis, &xAxis);
                     }
                     break;
                 case DOG_LOOK_TURN_THROUGH_FRONT:
                     frontDot4 = VEC_DotProduct(&dog->mFrontAxis, &xAxis);
                     frontMin4 = GetDogScale(dog) << 2;
                     if (frontDot4 < frontMin4) {
-                        frontPtr4 = &xAxis;
-                        AddScaledVec3(frontMin4 - frontDot4, &dog->mFrontAxis, frontPtr4, frontPtr4);
+                        AddScaledVec3(frontMin4 - frontDot4, &dog->mFrontAxis, &xAxis, &xAxis);
                     }
                     break;
                 case DOG_LOOK_TURN_LEAVE_PLUS:
                     sideDot5 = VEC_DotProduct(&dog->mSideAxis, &xAxis);
                     sideMin5 = GetDogScale(dog);
                     if (sideDot5 < sideMin5) {
-                        sidePtr5 = &xAxis;
-                        AddScaledVec3(sideMin5 - sideDot5, &dog->mSideAxis, sidePtr5, sidePtr5);
+                        AddScaledVec3(sideMin5 - sideDot5, &dog->mSideAxis, &xAxis, &xAxis);
                     }
                     frontDot5 = VEC_DotProduct(&dog->mFrontAxis, &xAxis);
                     frontMin5 = GetDogScale(dog) << 2;
                     if (frontDot5 < frontMin5) {
-                        frontPtr5 = &xAxis;
-                        AddScaledVec3(frontMin5 - frontDot5, &dog->mFrontAxis, frontPtr5, frontPtr5);
+                        AddScaledVec3(frontMin5 - frontDot5, &dog->mFrontAxis, &xAxis, &xAxis);
                     }
                     break;
                 case DOG_LOOK_TURN_LEAVE_MINUS:
                     sideDot6 = VEC_DotProduct(&dog->mSideAxis, &xAxis);
                     sideMin6 = GetDogScale(dog);
                     if (sideDot6 > -sideMin6) {
-                        sidePtr6 = &xAxis;
-                        AddScaledVec3(-(sideDot6 + sideMin6), &dog->mSideAxis, sidePtr6, sidePtr6);
+                        AddScaledVec3(-(sideDot6 + sideMin6), &dog->mSideAxis, &xAxis, &xAxis);
                     }
                     frontDot6 = VEC_DotProduct(&dog->mFrontAxis, &xAxis);
                     frontMin6 = GetDogScale(dog) << 2;
                     if (frontDot6 < frontMin6) {
-                        frontPtr6 = &xAxis;
-                        AddScaledVec3(frontMin6 - frontDot6, &dog->mFrontAxis, frontPtr6, frontPtr6);
+                        AddScaledVec3(frontMin6 - frontDot6, &dog->mFrontAxis, &xAxis, &xAxis);
                     }
                     break;
                 case DOG_LOOK_TURN_PLUS_SIDE:
                     if (IsDotPositive(&dog->mSideAxis, &xAxis)) {
-                        sidePtr1 = &xAxis;
-                        AddScaledVec3(GetDogScale(dog) << 3, &dog->mSideAxis, sidePtr1, sidePtr1);
+                        AddScaledVec3(GetDogScale(dog) << 3, &dog->mSideAxis, &xAxis, &xAxis);
                     }
                     break;
                 case DOG_LOOK_TURN_MINUS_SIDE:
                     if (!IsDotPositive(&dog->mSideAxis, &xAxis)) {
-                        sidePtr2 = &xAxis;
-                        AddScaledVec3(-(GetDogScale(dog) << 3), &dog->mSideAxis, sidePtr2, sidePtr2);
+                        AddScaledVec3(-(GetDogScale(dog) << 3), &dog->mSideAxis, &xAxis, &xAxis);
                     }
                     break;
             }
@@ -4851,8 +3241,7 @@ void PoseDogChestJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
         dog->mChestPos.y = worldY;
         dog->mChestPos.z = worldZ;
         TransformPoint(&pointOffset, &worldMtx, &dog->mChestOffsetPos);
-        turnStep2 = dog->mLookTurnState;
-        switch (turnStep2) {
+        switch (dog->mLookTurnState) {
             case DOG_LOOK_TURN_FRONT:
             case DOG_LOOK_TURN_THROUGH_FRONT:
             case DOG_LOOK_TURN_LEAVE_PLUS:
@@ -4868,7 +3257,7 @@ void PoseDogChestJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
                 yRow.x = yRowX;
                 yRow.y = yRowY;
                 yRow.z = yRowZ;
-                AddScaledVec3(0xfffff7fe, &yRow, &xRow, &dog->mLookLimitAxis);
+                AddScaledVec3(-0x802, &yRow, &xRow, &dog->mLookLimitAxis);
                 break;
             case DOG_LOOK_TURN_PLUS_SIDE:
                 xRowY1 = worldMtx.mRows[0].y;
@@ -4882,7 +3271,7 @@ void PoseDogChestJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
                 zRow1.x = zRowX;
                 zRow1.y = zRowY;
                 zRow1.z = zRowZ;
-                AddScaledVec3(0xffffdff8, &zRow1, &xRow1, &dog->mLookTurnLimitAxis);
+                AddScaledVec3(-0x2008, &zRow1, &xRow1, &dog->mLookTurnLimitAxis);
                 return;
             case DOG_LOOK_TURN_MINUS_SIDE:
                 xRowY2 = worldMtx.mRows[0].y;
@@ -4905,34 +3294,25 @@ void PoseDogChestJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
     }
 }
 
+// Turns the neck joint toward its look point, within the limits of the turn state.
 void PoseDogNeckJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
     struct DogObject *dog;
-    s32 lookMode;
     s32 posZ;
     s32 posY;
     s32 yAxisZ;
     s32 yAxisY;
-    s32 turnStep;
     s32 frontDot;
     s32 frontMin;
-    Vec3 *frontPtr;
     s32 frontDot4;
     s32 frontMin4;
-    Vec3 *frontPtr4;
     s32 sideDot5;
     s32 sideMin5;
-    Vec3 *sidePtr5;
     s32 frontDot5;
     s32 frontMin5;
-    Vec3 *frontPtr5;
     s32 sideDot6;
     s32 sideMin6;
-    Vec3 *sidePtr6;
     s32 frontDot6;
     s32 frontMin6;
-    Vec3 *frontPtr6;
-    Vec3 *sidePtr1;
-    Vec3 *sidePtr2;
     s32 lookBlend;
     s32 savedZ;
     s32 savedY;
@@ -4948,8 +3328,7 @@ void PoseDogNeckJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
 
     dog = (struct DogObject *) gCurrentModelObject;
     MI_Copy48B(jointMtx, &savedMtx);
-    lookMode = dog->mLookMode;
-    switch (lookMode) {
+    switch (dog->mLookMode) {
         case DOG_LOOK_AHEAD:
         case DOG_LOOK_AHEAD_SLOW:
         case DOG_LOOK_TWIST:
@@ -4974,62 +3353,53 @@ void PoseDogNeckJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
             yAxis.y = yAxisY;
             yAxis.z = yAxisZ;
             VEC_Subtract(&dog->mNeckLookPos, &dog->mNeckPos, &toTarget);
-            turnStep = dog->mLookTurnState;
-            switch (turnStep) {
+            switch (dog->mLookTurnState) {
                 case DOG_LOOK_TURN_FRONT:
                     frontDot = VEC_DotProduct(&dog->mFrontAxis, &toTarget);
                     frontMin = GetDogScale(dog);
                     if (frontDot < frontMin) {
-                        frontPtr = &toTarget;
-                        AddScaledVec3(frontMin - frontDot, &dog->mFrontAxis, frontPtr, frontPtr);
+                        AddScaledVec3(frontMin - frontDot, &dog->mFrontAxis, &toTarget, &toTarget);
                     }
                     break;
                 case DOG_LOOK_TURN_THROUGH_FRONT:
                     frontDot4 = VEC_DotProduct(&dog->mFrontAxis, &toTarget);
                     frontMin4 = GetDogScale(dog) << 2;
                     if (frontDot4 < frontMin4) {
-                        frontPtr4 = &toTarget;
-                        AddScaledVec3(frontMin4 - frontDot4, &dog->mFrontAxis, frontPtr4, frontPtr4);
+                        AddScaledVec3(frontMin4 - frontDot4, &dog->mFrontAxis, &toTarget, &toTarget);
                     }
                     break;
                 case DOG_LOOK_TURN_LEAVE_PLUS:
                     sideDot5 = VEC_DotProduct(&dog->mSideAxis, &toTarget);
                     sideMin5 = GetDogScale(dog);
                     if (sideDot5 < sideMin5) {
-                        sidePtr5 = &toTarget;
-                        AddScaledVec3(sideMin5 - sideDot5, &dog->mSideAxis, sidePtr5, sidePtr5);
+                        AddScaledVec3(sideMin5 - sideDot5, &dog->mSideAxis, &toTarget, &toTarget);
                     }
                     frontDot5 = VEC_DotProduct(&dog->mFrontAxis, &toTarget);
                     frontMin5 = GetDogScale(dog) << 2;
                     if (frontDot5 < frontMin5) {
-                        frontPtr5 = &toTarget;
-                        AddScaledVec3(frontMin5 - frontDot5, &dog->mFrontAxis, frontPtr5, frontPtr5);
+                        AddScaledVec3(frontMin5 - frontDot5, &dog->mFrontAxis, &toTarget, &toTarget);
                     }
                     break;
                 case DOG_LOOK_TURN_LEAVE_MINUS:
                     sideDot6 = VEC_DotProduct(&dog->mSideAxis, &toTarget);
                     sideMin6 = GetDogScale(dog);
                     if (sideDot6 > -sideMin6) {
-                        sidePtr6 = &toTarget;
-                        AddScaledVec3(-(sideDot6 + sideMin6), &dog->mSideAxis, sidePtr6, sidePtr6);
+                        AddScaledVec3(-(sideDot6 + sideMin6), &dog->mSideAxis, &toTarget, &toTarget);
                     }
                     frontDot6 = VEC_DotProduct(&dog->mFrontAxis, &toTarget);
                     frontMin6 = GetDogScale(dog) << 2;
                     if (frontDot6 < frontMin6) {
-                        frontPtr6 = &toTarget;
-                        AddScaledVec3(frontMin6 - frontDot6, &dog->mFrontAxis, frontPtr6, frontPtr6);
+                        AddScaledVec3(frontMin6 - frontDot6, &dog->mFrontAxis, &toTarget, &toTarget);
                     }
                     break;
                 case DOG_LOOK_TURN_PLUS_SIDE:
                     if (IsDotPositive(&dog->mSideAxis, &toTarget)) {
-                        sidePtr1 = &toTarget;
-                        AddScaledVec3(GetDogScale(dog) << 3, &dog->mSideAxis, sidePtr1, sidePtr1);
+                        AddScaledVec3(GetDogScale(dog) << 3, &dog->mSideAxis, &toTarget, &toTarget);
                     }
                     break;
                 case DOG_LOOK_TURN_MINUS_SIDE:
                     if (!IsDotPositive(&dog->mSideAxis, &toTarget)) {
-                        sidePtr2 = &toTarget;
-                        AddScaledVec3(-(GetDogScale(dog) << 3), &dog->mSideAxis, sidePtr2, sidePtr2);
+                        AddScaledVec3(-(GetDogScale(dog) << 3), &dog->mSideAxis, &toTarget, &toTarget);
                     }
                     break;
             }
@@ -5075,6 +3445,7 @@ void PoseDogNeckJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
     }
 }
 
+// Turns the head joint toward the look target, then applies the head twist.
 void PoseDogHeadJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
     struct DogObject *dog;
     s32 savedX;
@@ -5083,11 +3454,10 @@ void PoseDogHeadJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
     s32 savedZ;
     s32 posZ;
     s32 posY;
-    s32 turnStep;
     s32 frontDot;
     s32 frontMin;
-    s32 limitDot2;
-    s32 limitMin2;
+    s32 restDot;
+    s32 restMin;
     s32 limitDot;
     s32 limitMin;
     s32 frontDot4;
@@ -5106,11 +3476,10 @@ void PoseDogHeadJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
     s32 frontMin6;
     s32 limitDot6;
     s32 limitMin6;
-    s32 limitDot3;
-    s32 limitMin3;
+    s32 turnDot;
+    s32 turnMin;
     s32 xAxisZ;
     s32 xAxisY;
-    s32 angleIndex;
     s32 lookBlend;
     s32 worldZ;
     s32 worldY;
@@ -5145,18 +3514,17 @@ void PoseDogHeadJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
             dog->mHeadPos.y = posY;
             dog->mHeadPos.z = posZ;
             VEC_Subtract(&dog->mLookTargetPos, &dog->mHeadPos, &toTarget);
-            turnStep = dog->mLookTurnState;
-            switch (turnStep) {
+            switch (dog->mLookTurnState) {
                 case DOG_LOOK_TURN_FRONT:
                     frontDot = VEC_DotProduct(&dog->mFrontAxis, &toTarget);
                     frontMin = GetDogScale(dog);
                     if (frontDot < frontMin) {
                         AddScaledVec3(frontMin - frontDot, &dog->mFrontAxis, &toTarget, &toTarget);
                     }
-                    limitDot2 = VEC_DotProduct(&dog->mLookRestLimitAxis, &toTarget);
-                    limitMin2 = GetDogScale(dog) >> 4;
-                    if (limitDot2 < limitMin2) {
-                        AddScaledVec3(limitMin2 - limitDot2, &dog->mLookRestLimitAxis, &toTarget, &toTarget);
+                    restDot = VEC_DotProduct(&dog->mLookRestLimitAxis, &toTarget);
+                    restMin = GetDogScale(dog) >> 4;
+                    if (restDot < restMin) {
+                        AddScaledVec3(restMin - restDot, &dog->mLookRestLimitAxis, &toTarget, &toTarget);
                     }
                     limitDot = VEC_DotProduct(&dog->mLookLimitAxis, &toTarget);
                     limitMin = GetDogScale(dog);
@@ -5212,11 +3580,11 @@ void PoseDogHeadJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
                     break;
                 case DOG_LOOK_TURN_PLUS_SIDE:
                 case DOG_LOOK_TURN_MINUS_SIDE:
-                    limitDot3 = VEC_DotProduct(&dog->mLookTurnLimitAxis, &toTarget);
-                    limitMin3 =
+                    turnDot = VEC_DotProduct(&dog->mLookTurnLimitAxis, &toTarget);
+                    turnMin =
                         dog->mLookMode == DOG_LOOK_AT_POINT_WIDE_TURN ? GetDogScale(dog) : GetDogScale(dog) * 0x14;
-                    if (limitDot3 < limitMin3) {
-                        AddScaledVec3(limitMin3 - limitDot3, &dog->mLookTurnLimitAxis, &toTarget, &toTarget);
+                    if (turnDot < turnMin) {
+                        AddScaledVec3(turnMin - turnDot, &dog->mLookTurnLimitAxis, &toTarget, &toTarget);
                     }
                     break;
             }
@@ -5243,8 +3611,7 @@ void PoseDogHeadJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
         twistAxis.x = jointMtx->mAxes.mRows[0].x;
         twistAxis.z = xAxisZ;
         twistAxis.y = xAxisY;
-        angleIndex = dog->mHeadTwistAngle >> 4 << 1;
-        MTX_RotAxis33(&twistRot, &twistAxis, FX_SinCosTable_[angleIndex], FX_SinCosTable_[angleIndex + 1]);
+        MTX_RotAxis33(&twistRot, &twistAxis, SIN_OF_ANGLE(dog->mHeadTwistAngle), COS_OF_ANGLE(dog->mHeadTwistAngle));
         MTX_Concat33(&jointMtx->mAxes, &twistRot, &jointMtx->mAxes);
     }
     lookBlend = dog->mTwistBlend;
@@ -5272,6 +3639,7 @@ void PoseDogHeadJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
     }
 }
 
+// Drag mode 1 points the ear bone at the drag point, mode 2 away from it, mode 3 bends it at a middle joint.
 void PoseDogEarJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx, s32 side) {
     struct DogObject *dog;
     s32 dragMode;
@@ -5295,7 +3663,6 @@ void PoseDogEarJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx, s32 side) 
     s32 boneLength;
     s32 blend;
     s32 breed;
-    s32 dragLayout;
     s32 offsetLength;
     Vec3 dirToPoint;
     Vec3 yAxis1;
@@ -5426,8 +3793,7 @@ void PoseDogEarJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx, s32 side) 
     jointMtx->mRows[3].z = savedZ;
     MI_Copy48B(jointMtx, &dog->mEarJointMtxs[side]);
     breed = dog->mSaveData->mBreed;
-    dragLayout = gDogBreedParams[breed].mEarType;
-    switch (dragLayout) {
+    switch (gDogBreedParams[breed].mEarType) {
         case 2:
         case 3:
             break;
@@ -5535,8 +3901,6 @@ void PoseDogWaistJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
     s32 savedZ;
     s32 axisZ;
     s32 axisY;
-    const s16 *sinCos;
-    s32 angleIndex;
     s32 worldZ;
     s32 worldY;
     Vec3 axis;
@@ -5551,9 +3915,7 @@ void PoseDogWaistJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
     axis.x = jointMtx->mRows[1].x;
     axis.y = axisY;
     axis.z = axisZ;
-    sinCos = FX_SinCosTable_;
-    angleIndex = (u16) dog->mYawAngle >> 4 << 1;
-    MTX_RotAxis33(&yawRot, &axis, sinCos[angleIndex], sinCos[angleIndex + 1]);
+    MTX_RotAxis33(&yawRot, &axis, SIN_OF_ANGLE((u16) dog->mYawAngle), COS_OF_ANGLE((u16) dog->mYawAngle));
     MTX_Concat33(&jointMtx->mAxes, &yawRot, &jointMtx->mAxes);
     jointMtx->mRows[3].x = savedX;
     jointMtx->mRows[3].y = savedY;
@@ -5596,8 +3958,6 @@ void SwingDogTailJoint(struct DogObject *dog, MtxFx43 *jointMtx, s32 jointIndex)
     s32 zAxisY;
     u16 jointAngle;
     s32 swingAngle;
-    const s16 *sinCosY;
-    const s16 *sinCosZ;
     Vec3 yAxis;
     Vec3 zAxis;
     MtxFx33 swingRot;
@@ -5616,19 +3976,18 @@ void SwingDogTailJoint(struct DogObject *dog, MtxFx43 *jointMtx, s32 jointIndex)
     swingAngle = (u16) dog->mSwingAngle;
     jointAngle = dog->mTailAngles[jointIndex];
     if (jointIndex == 0) {
+// half of the swing angle for the first joint
         swingAngle = (u32) (swingAngle << 0x10 >> 1) >> 0x10;
     }
-    sinCosY = FX_SinCosTable_;
-    MTX_RotAxis33(&swingRot, &yAxis, sinCosY[swingAngle >> 4 << 1], sinCosY[(swingAngle >> 4 << 1) + 1]);
-    sinCosZ = FX_SinCosTable_;
-    MTX_RotAxis33(&chainRot, &zAxis, sinCosZ[jointAngle >> 4 << 1], sinCosZ[(jointAngle >> 4 << 1) + 1]);
+    MTX_RotAxis33(&swingRot, &yAxis, SIN_OF_ANGLE(swingAngle), COS_OF_ANGLE(swingAngle));
+    MTX_RotAxis33(&chainRot, &zAxis, SIN_OF_ANGLE(jointAngle), COS_OF_ANGLE(jointAngle));
     MTX_Concat33(&jointMtx->mAxes, &chainRot, &jointMtx->mAxes);
     MTX_Concat33(&jointMtx->mAxes, &swingRot, &jointMtx->mAxes);
 }
 
 void PoseDogTail1Joint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
     struct DogObject *dog;
-    s32 reachMode;
+    s32 tailMode;
     s32 savedX;
     s32 savedY;
     s32 savedZ;
@@ -5646,11 +4005,11 @@ void PoseDogTail1Joint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
     Vec3 jointPos;
 
     dog = (struct DogObject *) gCurrentModelObject;
-    reachMode = dog->mTailMode;
+    tailMode = dog->mTailMode;
     savedZ = jointMtx->mRows[3].z;
     savedY = jointMtx->mRows[3].y;
     savedX = jointMtx->mRows[3].x;
-    if (reachMode == 0) {
+    if (tailMode == 0) {
         SwingDogTailJoint(dog, jointMtx, 0);
     } else {
         boneLength = MUL_FIXED12_ROUNDED_S64(gDogBreedParams[dog->mSaveData->mBreed].mTailBoneLength, GetDogScale(dog));
@@ -5718,7 +4077,7 @@ void PoseDogTail1Joint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
 
 void PoseDogTail2Joint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
     struct DogObject *dog;
-    s32 reachMode;
+    s32 tailMode;
     s32 savedX;
     s32 savedY;
     s32 savedZ;
@@ -5730,11 +4089,11 @@ void PoseDogTail2Joint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
     Vec3 zAxis;
 
     dog = (struct DogObject *) gCurrentModelObject;
-    reachMode = dog->mTailMode;
+    tailMode = dog->mTailMode;
     savedZ = jointMtx->mRows[3].z;
     savedY = jointMtx->mRows[3].y;
     savedX = jointMtx->mRows[3].x;
-    if (reachMode == 0) {
+    if (tailMode == 0) {
         SwingDogTailJoint(dog, jointMtx, 1);
     } else {
         ConcatMtx43(jointMtx, &dog->mWorldMtx, jointMtx);

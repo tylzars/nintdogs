@@ -6,10 +6,7 @@
 #include "code_02006fd8.h"
 
 void UpdateDogStepBackOff(struct DogObject *dog) {
-    s32 bodySize;
-
-    bodySize = GetDogBodySize(dog);
-    AddDogFrontVelocityBetweenFrames(dog, 9, 0x11, MUL_FIXED12_ROUNDED(bodySize, -0x276));
+    AddDogFrontVelocityBetweenFrames(dog, 9, 0x11, MUL_FIXED12_ROUNDED(GetDogBodySize(dog), -0x276));
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
@@ -18,33 +15,24 @@ void UpdateDogStepBackOff(struct DogObject *dog) {
 
 void UpdateDogStepReplyRefuseState(struct DogObject *dog, s32 turnAngle, s32 turnLastFrame, s32 animStartFrame) {
     struct DogObject *targetDog;
-    BOOL isAtEnd;
-    Vec3 *push;
-    Vec3 targetPush;
+    BOOL isAnimAtEnd;
 
     if (dog->mNextAnimIds[0] == DOG_ANIM_WAIT_E) {
         targetDog = GetDogTargetDog(dog);
-        isAtEnd = FALSE;
+        isAnimAtEnd = FALSE;
         if (IsDogAnimFrame(dog, 6)) {
             SetDogWideCollisionPriority2(dog);
         }
         if (targetDog != NULL && IsDogAnimFrameAtLeast(dog, 0x12) && IsDogAnimFrameAtMost(dog, 0x1c) &&
             IsDogCollidingWithDog(dog, GetDogIndex(targetDog)) && dog->mStep == 0) {
             dog->mStep = 1;
-            GetDogPos(targetDog, &targetPush);
-            push = &targetPush;
-            VEC_Subtract(push, &dog->mPos, push);
-            targetPush.x = MUL_FIXED12_ROUNDED(targetPush.x, 0x400);
-            targetPush.y = MUL_FIXED12_ROUNDED(targetPush.y, 0x400);
-            targetPush.z = MUL_FIXED12_ROUNDED(targetPush.z, 0x400);
-            targetDog->mVelocity = targetPush;
-            RequestDogEvent(targetDog, DOG_EVENT_BUMPED);
+            PushDogAway_inline(dog, targetDog, DOG_EVENT_BUMPED);
         }
         if (IsDogAnimAtEnd(dog)) {
-            isAtEnd = TRUE;
+            isAnimAtEnd = TRUE;
             SetDogState(dog, DOG_STATE_STEP_REPLY_WAIT_C);
         }
-        UpdateDogAnimParticle(dog, isAtEnd);
+        UpdateDogAnimParticle(dog, isAnimAtEnd);
         return;
     }
     if (IsDogAnimFrameAtMost(dog, turnLastFrame)) {
@@ -98,8 +86,6 @@ void UpdateDogStepReplyRefuseRightRightE(struct DogObject *dog) {
 
 void UpdateDogStepReplyWaitC(struct DogObject *dog) {
     struct DogObject *targetDog;
-    struct DogObject *partner;
-    u16 roll;
 
     targetDog = GetDogTargetDog(dog);
     if (targetDog != NULL) {
@@ -110,25 +96,7 @@ void UpdateDogStepReplyWaitC(struct DogObject *dog) {
     if (dog->mStateFrames <= 0x28) {
         return;
     }
-    partner = GetDogTargetDog(dog);
-    if ((GetDogPairActionMask() & 0x20) == 0) {
-        PickDogConditionState(dog);
-        return;
-    }
-    if (partner == NULL) {
-        return;
-    }
-    roll = PickRandomBelow_inline(2);
-    switch (roll) {
-        default:
-            return;
-        case 0:
-            SetDogState(dog, DOG_STATE_STEP_CALL_START);
-            return;
-        case 1:
-            SetDogState(dog, DOG_STATE_STEP_HOP_INTO_DOG);
-            return;
-    }
+    TryStartDogStepCallOrHop(dog);
 }
 
 static inline BOOL IsDogStepState_inline(s32 state) {
@@ -182,10 +150,8 @@ void UpdateDogStepReplyBLDownRight(struct DogObject *dog) {
     SetDogState(dog, DOG_STATE_STEP_REPLY_BELLY_UP_LEFT);
 }
 
-BOOL TryPickDogStepReplyBellyUpNext(void *dog) {
-    u16 roll;
-    roll = PickRandomBelow_inline(0x14);
-    switch (roll) {
+BOOL TryPickDogStepReplyBellyUpNext(struct DogObject *dog) {
+    switch (PickRandomBelow_inline(0x14)) {
         case 0:
             SetDogState(dog, DOG_STATE_STEP_REPLY_BL_ROLL_TO_WAIT_LEFT);
             return TRUE;
@@ -219,7 +185,7 @@ BOOL TryPickDogStepReplyBellyUpNext(void *dog) {
 }
 
 void UpdateDogStepReplyBellyUpRight(struct DogObject *dog) {
-    dog->mHeadTwistAngle = 0x8000;
+    dog->mHeadTwistAngle = ANGLE_HALF_TURN;
     if (TryEndDogStepReplyState(dog, 0, TRUE)) {
         return;
     }
@@ -227,7 +193,7 @@ void UpdateDogStepReplyBellyUpRight(struct DogObject *dog) {
 }
 
 void UpdateDogStepReplyBellyUpLeft(struct DogObject *dog) {
-    dog->mHeadTwistAngle = 0x8000;
+    dog->mHeadTwistAngle = ANGLE_HALF_TURN;
     if (TryEndDogStepReplyState(dog, 1, TRUE)) {
         return;
     }
@@ -255,14 +221,11 @@ void UpdateDogStepReplyBLRollToWaitRight(struct DogObject *dog) {
 }
 
 void UpdateDogStepReplyBLWaitLeft(struct DogObject *dog) {
-    u16 roll;
-
     dog->mHeadTwistAngle = 0x5000;
     if (TryEndDogStepReplyState(dog, 0, TRUE)) {
         return;
     }
-    roll = PickRandomBelow_inline(0x64);
-    switch (roll) {
+    switch (PickRandomBelow_inline(0x64)) {
         default:
             return;
         case 0:
@@ -278,14 +241,11 @@ void UpdateDogStepReplyBLWaitLeft(struct DogObject *dog) {
 }
 
 void UpdateDogStepReplyBLWaitRight(struct DogObject *dog) {
-    u16 roll;
-
     dog->mHeadTwistAngle = 0xb000;
     if (TryEndDogStepReplyState(dog, 1, TRUE)) {
         return;
     }
-    roll = PickRandomBelow_inline(0x64);
-    switch (roll) {
+    switch (PickRandomBelow_inline(0x64)) {
         default:
             return;
         case 0:
@@ -320,28 +280,21 @@ void UpdateDogStepReplyBLRollToBellyUpLeft(struct DogObject *dog) {
     SetDogState(dog, DOG_STATE_STEP_REPLY_BELLY_UP_LEFT);
 }
 
-void UpdateDogStepReplyRollRandomState(void *dog, s32 variant) {
-
+void UpdateDogStepReplyRollRandomState(struct DogObject *dog, s32 variant) {
     if (TryEndDogStepReplyState(dog, variant, FALSE)) {
         return;
     }
-    if (IsDogAnimFrame(dog, 0x10)) {
-        if (PickRandomBelow_inline(2) != 0) {
-            SetDogState(dog, DOG_STATE_STEP_REPLY_BL_WAIT_RIGHT);
-            return;
-        }
+    if (IsDogAnimFrame(dog, 0x10) && PickRandomBelow_inline(2) != 0) {
+        SetDogState(dog, DOG_STATE_STEP_REPLY_BL_WAIT_RIGHT);
+        return;
     }
-    if (IsDogAnimFrame(dog, 0x2e)) {
-        if (PickRandomBelow_inline(2) != 0) {
-            SetDogState(dog, DOG_STATE_STEP_REPLY_BELLY_UP_LEFT);
-            return;
-        }
+    if (IsDogAnimFrame(dog, 0x2e) && PickRandomBelow_inline(2) != 0) {
+        SetDogState(dog, DOG_STATE_STEP_REPLY_BELLY_UP_LEFT);
+        return;
     }
-    if (IsDogAnimFrame(dog, 0x41)) {
-        if (PickRandomBelow_inline(2) != 0) {
-            SetDogState(dog, DOG_STATE_STEP_REPLY_BL_WAIT_LEFT);
-            return;
-        }
+    if (IsDogAnimFrame(dog, 0x41) && PickRandomBelow_inline(2) != 0) {
+        SetDogState(dog, DOG_STATE_STEP_REPLY_BL_WAIT_LEFT);
+        return;
     }
     if (!IsDogAnimFrame(dog, 0x5e)) {
         return;

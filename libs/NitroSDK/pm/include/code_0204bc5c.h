@@ -1,6 +1,9 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020208f4.h"
+#include "code_020681f8.h"
+#include "code_02006fd8.h"
 
 struct DogObject;
 
@@ -23,3 +26,27 @@ void UpdateDogApproachDog(struct DogObject *dog);
 void UpdateDogApproachDogSecondPoint(struct DogObject *dog);
 void UpdateDogApproachDogHopBack(struct DogObject *dog);
 void UpdateDogApproachDogRunAway(struct DogObject *dog);
+
+// Faces the other dog; anim 0x167 backs off, then 0x17e and 0x17f play.
+static inline void UpdateDogHopBackFrom_inline(struct DogObject *dog, struct DogObject *other) {
+    if (other != NULL) {
+        SetDogMoveTargetToPos(dog);
+        GetDogHeadPos(other, &dog->mFaceTargetPos);
+        UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_DOGS);
+    }
+    switch (dog->mNextAnimIds[0]) {
+        case DOG_ANIM_HOPB_A:
+            AddDogFrontVelocityBetweenFrames(dog, 9, 0x11, MUL_FIXED12_ROUNDED(GetDogBodySize(dog), -0x276));
+            if (IsDogAnimAtEnd(dog)) {
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x17e);
+                SetDogTurnMotion(dog);
+            }
+            break;
+        case DOG_ANIM_CALL_ST:
+            if (IsDogAnimAtEnd(dog)) {
+                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x17f);
+                StopDogMotion(dog);
+            }
+            break;
+    }
+}

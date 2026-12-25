@@ -1,4 +1,5 @@
 #include "code_0204b164.h"
+#include "code_0204bc5c.h"
 #include "main/code_020208f4.h"
 #include "code_0204d5d4.h"
 #include "code_02052e30.h"
@@ -107,11 +108,9 @@ void UpdateDogApproachedApproachSecondPoint(struct DogObject *dog) {
 
 void UpdateDogApproachedBite(struct DogObject *dog) {
     struct DogObject *other;
-    s32 size;
 
     other = GetDogTargetDog(dog);
-    size = GetDogBodySize(dog);
-    AddDogFrontVelocityBetweenFrames(dog, 0x10, 0x26, MUL_FIXED12_ROUNDED(size, 0x117));
+    AddDogFrontVelocityBetweenFrames(dog, 0x10, 0x26, MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x117));
     if (other != NULL) {
         SetDogMoveTargetToPos(dog);
         GetDogHeadPos(other, &dog->mFaceTargetPos);
@@ -122,7 +121,7 @@ void UpdateDogApproachedBite(struct DogObject *dog) {
 
 void UpdateDogApproachedChaseTail(struct DogObject *dog) {
     s32 animId;
-    void *other;
+    struct DogObject *other;
 
     other = GetDogTargetDog(dog);
     animId = dog->mNextAnimIds[0];
@@ -202,48 +201,11 @@ void UpdateDogCircle(struct DogObject *dog) {
 
 void UpdateDogCircleHopBack(struct DogObject *dog) {
     struct DogObject *other;
-    s32 animId;
-    s32 size;
-    BOOL isDone;
 
     other = GetDogTargetDog(dog);
-    if (other != NULL) {
-        SetDogMoveTargetToPos(dog);
-        GetDogHeadPos(other, &dog->mFaceTargetPos);
-        UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_DOGS);
-    }
-    animId = dog->mNextAnimIds[0];
-    switch (animId) {
-        case DOG_ANIM_HOPB_A:
-            size = GetDogBodySize(dog);
-            AddDogFrontVelocityBetweenFrames(dog, 9, 0x11, MUL_FIXED12_ROUNDED(size, -0x276));
-            if (IsDogAnimAtEnd(dog)) {
-                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x17e);
-                SetDogTurnMotion(dog);
-            }
-            break;
-        case DOG_ANIM_CALL_ST:
-            if (IsDogAnimAtEnd(dog)) {
-                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x17f);
-                StopDogMotion(dog);
-            }
-            break;
-    }
+    UpdateDogHopBackFrom_inline(dog, other);
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
-        isDone = TRUE;
-    } else if (TrySetDogConditionState(dog, NULL)) {
-        isDone = TRUE;
-    } else if (TryStartDogTargetState(dog, FALSE)) {
-        isDone = TRUE;
-    } else if (other != NULL) {
-        isDone = FALSE;
-    } else {
-        SetDogRoamState(dog);
-        FinishDogTarget(dog);
-        isDone = TRUE;
-    }
-    if (isDone) {
+    if (TryEndDogPairState_inline(dog, other)) {
         return;
     }
     PickDogCircleHopBackNext(dog);

@@ -6691,10 +6691,10 @@ gDogReactionWeights kind:data(any) addr:0x02139014
 gDogKindRelations kind:data(any) addr:0x02139044
 gDogPairReactions kind:data(any) addr:0x021390a8
 gDogBreedRelations kind:data(any) addr:0x0213942c
-@7428 kind:data(any) addr:0x021399d0 local
-@7231 kind:data(any) addr:0x021399dc local
-@7426 kind:data(any) addr:0x021399e8 local
-@7553 kind:data(any) addr:0x021399f4 local
+@5800 kind:data(any) addr:0x021399d0 local
+@5615 kind:data(any) addr:0x021399dc local
+@5798 kind:data(any) addr:0x021399e8 local
+@5922 kind:data(any) addr:0x021399f4 local
 @7616 kind:data(any) addr:0x02139a00 local
 gDogSubPoseUpdateFuncs kind:data(any) addr:0x02139a0c
 gDogCameraTurnFuncs kind:data(any) addr:0x02139a24
