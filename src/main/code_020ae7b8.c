@@ -15,7 +15,6 @@ void HitDogsWithRope(struct ItemObject *item) {
     s16 point;
     s16 dogIndex;
     struct RopeItemWork *rope;
-    s32 pointRadius;
     void *dog;
     s32 dogRadius;
     Vec3 *sphere;
@@ -27,7 +26,6 @@ void HitDogsWithRope(struct ItemObject *item) {
     Vec3 dogVelocity;
 
     rope = item->mWork;
-    pointRadius = 0x800;
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
         Vec3 *pointPos;
         Vec3 *pointVelocity;
@@ -45,6 +43,7 @@ void HitDogsWithRope(struct ItemObject *item) {
                 sphere = &pointSphere;
                 *sphere = *pointPos;
                 if (DoSpheresOverlap(&dogPos, dogRadius, sphere, 0x800)) {
+// the velocities follow the 11 points, so this is the velocity of this point
                     velX = pointVelocity->x;
                     pointPos[11].x = MUL_FIXED12_ROUNDED(velX, 0x800);
                     velY = pointVelocity->y;
@@ -103,7 +102,6 @@ void SignalRopeSweep(struct ItemObject *item) {
 void CheckRopeJumps(struct ItemObject *item) {
     struct RopeItemWork *rope;
     s16 dogIndex;
-    s32 unused;
     void *dog;
     s16 point;
     Vec3 *pointPos;
@@ -115,7 +113,6 @@ void CheckRopeJumps(struct ItemObject *item) {
     Vec3 dogPos;
 
     rope = item->mWork;
-    unused = 0;
     for (dogIndex = 0; dogIndex <= 3; dogIndex++) {
         dog = GetDogObject(dogIndex);
         if (dog != NULL && IsDogJumpState(dog)) {
@@ -161,13 +158,13 @@ s32 gRopeCorrectionScales[11] = {0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
 
 void UpdateRopeItemPoints(struct ItemObject *item) {
     struct RopeItemWork *rope;
-    s32 lengthSq;
+    s32 lengthSquared;
     s32 ratio;
     s32 scaledY;
     s32 swipeY;
     s32 swipeX;
     s32 drive;
-    s32 zSq;
+    s32 zSquared;
     s32 deltaY;
     s16 point;
     Vec3 link;
@@ -197,23 +194,24 @@ void UpdateRopeItemPoints(struct ItemObject *item) {
     for (point = 0; point < 0xb; point++) {
         oldPoints[point] = rope->mPoints[point];
     }
+// hold each link to its length, working out from one end and then back from the other
     for (point = 1; point < 0xa; point++) {
         Vec3 *pointPos = &rope->mPoints[point];
         Vec3 *neighborPos = &rope->mPoints[point - 1];
 
         VEC_Subtract(pointPos, neighborPos, &link);
         deltaY = link.y;
-        zSq = MUL_FIXED12_ROUNDED_S64(link.z, link.z);
-        lengthSq = zSq + (MUL_FIXED12_ROUNDED_S64(link.x, link.x) + MUL_FIXED12_ROUNDED_S64(deltaY, link.y));
-        if (lengthSq > 0x585e) {
-            ratio = FX_Div(0x259a, FX_Sqrt(lengthSq));
+        zSquared = MUL_FIXED12_ROUNDED_S64(link.z, link.z);
+        lengthSquared = zSquared + (MUL_FIXED12_ROUNDED_S64(link.x, link.x) + MUL_FIXED12_ROUNDED_S64(deltaY, link.y));
+        if (lengthSquared > 0x585e) {
+            ratio = FX_Div(0x259a, FX_Sqrt(lengthSquared));
             link.x = MUL_FIXED12_ROUNDED_S64(link.x, ratio);
             scaledY = MUL_FIXED12_ROUNDED_S64(link.y, ratio);
             link.z = MUL_FIXED12_ROUNDED_S64(link.z, ratio);
             link.y = scaledY;
             VEC_Add(neighborPos, &link, pointPos);
-        } else if (lengthSq < 0x4792) {
-            ratio = FX_Div(0x21d7, FX_Sqrt(lengthSq));
+        } else if (lengthSquared < 0x4792) {
+            ratio = FX_Div(0x21d7, FX_Sqrt(lengthSquared));
             link.x = MUL_FIXED12_ROUNDED_S64(link.x, ratio);
             scaledY = MUL_FIXED12_ROUNDED_S64(link.y, ratio);
             link.z = MUL_FIXED12_ROUNDED_S64(link.z, ratio);
@@ -227,18 +225,18 @@ void UpdateRopeItemPoints(struct ItemObject *item) {
 
         VEC_Subtract(pointPos, neighborPos, &backLink);
         deltaY = backLink.y;
-        zSq = MUL_FIXED12_ROUNDED_S64(backLink.z, backLink.z);
-        lengthSq =
-            zSq + (MUL_FIXED12_ROUNDED_S64(backLink.x, backLink.x) + MUL_FIXED12_ROUNDED_S64(deltaY, backLink.y));
-        if (lengthSq > 0x585e) {
-            ratio = FX_Div(0x259a, FX_Sqrt(lengthSq));
+        zSquared = MUL_FIXED12_ROUNDED_S64(backLink.z, backLink.z);
+        lengthSquared =
+            zSquared + (MUL_FIXED12_ROUNDED_S64(backLink.x, backLink.x) + MUL_FIXED12_ROUNDED_S64(deltaY, backLink.y));
+        if (lengthSquared > 0x585e) {
+            ratio = FX_Div(0x259a, FX_Sqrt(lengthSquared));
             backLink.x = MUL_FIXED12_ROUNDED_S64(backLink.x, ratio);
             scaledY = MUL_FIXED12_ROUNDED_S64(backLink.y, ratio);
             backLink.z = MUL_FIXED12_ROUNDED_S64(backLink.z, ratio);
             backLink.y = scaledY;
             VEC_Add(neighborPos, &backLink, pointPos);
-        } else if (lengthSq < 0x4792) {
-            ratio = FX_Div(0x21d7, FX_Sqrt(lengthSq));
+        } else if (lengthSquared < 0x4792) {
+            ratio = FX_Div(0x21d7, FX_Sqrt(lengthSquared));
             backLink.x = MUL_FIXED12_ROUNDED_S64(backLink.x, ratio);
             scaledY = MUL_FIXED12_ROUNDED_S64(backLink.y, ratio);
             backLink.z = MUL_FIXED12_ROUNDED_S64(backLink.z, ratio);

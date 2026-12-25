@@ -179,17 +179,8 @@ s32 LoadAllSaveBlocks(void *heap) {
 }
 
 static inline void ResetTempSaveBlock(struct SaveArea *block) {
-    s16 i;
-
     if (block->mHeap != gSaveHeap) {
-        block->mKind = SAVE_BLOCK_NONE;
-        block->mEntryCount = 0;
-        block->mEntrySize = 0;
-        block->mCardOffset = 0;
-        block->mHeap = NULL;
-        for (i = 0; i < 2; i++) {
-            block->mBuffers[i] = NULL;
-        }
+        ResetSaveBlock(block);
     }
 }
 

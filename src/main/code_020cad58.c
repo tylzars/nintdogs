@@ -6,7 +6,7 @@ struct FlowNode *GetFlowNode(struct MessageFile *file, s32 index) {
     return &file->mFlowNodes[index];
 }
 
-u16 *ProcessMessageTag(struct TagResult *result, struct MessageTag *tag, s32 baseColor, s32 *color, s32 *capitalize,
+u16 *ProcessMessageTag(struct TagResult *result, struct MessageTag *tag, s32 baseColor, s32 *color, BOOL *capitalize,
                        u16 *(*getTagText)(s32, s32)) {
     s32 firstArg;
     u16 *insert;
@@ -44,7 +44,7 @@ u16 *ProcessMessageTag(struct TagResult *result, struct MessageTag *tag, s32 bas
             result->mEndWaitFrameCount = firstArg;
             break;
         case 9:
-            *capitalize = 1;
+            *capitalize = TRUE;
             break;
         case 0xff0000:
             *color = baseColor + firstByte;
@@ -86,7 +86,7 @@ u16 *ProcessMessageTag(struct TagResult *result, struct MessageTag *tag, s32 bas
 }
 
 static inline u16 GetTextUpperCaseChar(u16 code) {
-    if (code >= 0x61 && code <= 0x7a) {
+    if (code >= 'a' && code <= 'z') {
         code -= 0x20;
     } else if (code >= 0xe0 && code <= 0xfd && code != 0xf7) {
         code -= 0x20;
@@ -129,7 +129,7 @@ s32 GetTaggedTextHeightEx(struct Font *font, u16 *text, s32 lineSpacing, u16 *(*
         advance = 2;
         code = *cursor;
         switch (code) {
-            case 0xd:
+            case '\r':
                 break;
             case MESSAGE_CHAR_NEWLINE:
                 if (skipBlankLines) {
@@ -227,7 +227,7 @@ u16 *FindNextLineAndWidth(struct Font *font, u16 *text, s32 *outWidth, s32 charS
         cursor = stack.mStrings[depth];
         code = *cursor;
         switch (code) {
-            case 0xd:
+            case '\r':
                 break;
             case MESSAGE_CHAR_NEWLINE:
                 running = FALSE;
@@ -321,7 +321,7 @@ s32 GetTaggedTextWidth(struct Font *font, u16 *text, s32 charSpacing, u16 *(*get
 }
 
 s32 GetUpperCaseChar(u32 code) {
-    if (code >= 0x61 && code <= 0x7a) {
+    if (code >= 'a' && code <= 'z') {
         return (u16) (code - 0x20);
     }
     if (code < 0xe0) {
@@ -366,14 +366,14 @@ u16 *DrawTaggedText(struct TagResult *result, struct Font *font, struct TextCanv
     u16 *insert;
     u16 *measureText;
     s32 lineWidth;
-    s32 capitalize;
+    BOOL capitalize;
     s32 color;
     s32 textWidth;
     struct TextStack stack;
 
     rest = NULL;
     running = TRUE;
-    capitalize = 0;
+    capitalize = FALSE;
     color = baseColor;
     stack.mDepth = 0;
     for (i = 0; i < 2; i++) {
@@ -413,7 +413,7 @@ u16 *DrawTaggedText(struct TagResult *result, struct Font *font, struct TextCanv
         cursor = stack.mStrings[depth];
         code = *cursor;
         switch (code) {
-            case 0xd:
+            case '\r':
                 break;
             case MESSAGE_CHAR_TAG:
                 advance = cursor[1] & 0xff;
@@ -443,9 +443,9 @@ u16 *DrawTaggedText(struct TagResult *result, struct Font *font, struct TextCanv
                 }
                 break;
             default:
-                if (capitalize != 0) {
+                if (capitalize) {
                     code = GetTextUpperCaseChar(code);
-                    capitalize = 0;
+                    capitalize = FALSE;
                 }
                 DrawChar(font, canvas, drawX - GetCharLeftOffset(font, code), drawY, code, color);
                 drawX = fixedWidth != 0 ? drawX + fixedAdvance : drawX + (charSpacing + GetCharWidth(font, code));

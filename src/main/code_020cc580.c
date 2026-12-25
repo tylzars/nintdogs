@@ -6,7 +6,7 @@ BOOL TryHurryScriptWindow(struct ScriptWindow *window) {
     BOOL hurried;
 
     hurried = FALSE;
-    if (window->mHurryTimer <= 0 && window->mHurryBlocked == 0) {
+    if (window->mHurryTimer <= 0 && !window->mHurryBlocked) {
         hurried = TRUE;
         window->mCharFrameCount = gCharFrameCounts[10];
         window->mHurryTimer = 0x1e;
@@ -221,48 +221,47 @@ BOOL UpdateScriptWindowText(struct ScriptWindow *window) {
         window->mCommand = SCRIPT_WINDOW_EVENT_NEW_MESSAGE;
         window->mTexts[window->mTextDepth] = GetMessageText(window->mMessages, node->mMessageIndex);
         return typed;
-    } else {
-        window->mCharFrames++;
-        if (window->mCharFrames >= window->mCharFrameCount) {
-            window->mCharFrames = ready;
-            ready = TRUE;
-        }
-        if (ready) {
-            code = *window->mTexts[window->mTextDepth];
-            if (code == MESSAGE_CHAR_TAG) {
-                ProcessScriptWindowTag(window);
-            } else {
-                if (window->mCapitalizeNext != 0) {
-                    code = GetUpperCaseChar(code);
-                    window->mCapitalizeNext = 0;
-                }
-                if (code != 0) {
-                    window->mChars[window->mCharCount] = code;
-                    window->mCharCount++;
-                }
-                typed = TRUE;
-                if (code == 0) {
-                    depth = window->mTextDepth;
-                    if (depth == 0) {
-                        if (window->mPageWaitEnabled != TRUE) {
-                            nextNode = node->mParam;
-                            if (nextNode != 0xffff) {
-                                window->mNode = GetFlowNode(window->mMessages, nextNode);
-                                ResetScriptWindowText_inline(window);
-                            } else {
-                                window->mState = SCRIPT_WINDOW_STATE_ENDED;
-                            }
+    }
+    window->mCharFrames++;
+    if (window->mCharFrames >= window->mCharFrameCount) {
+        window->mCharFrames = 0;
+        ready = TRUE;
+    }
+    if (ready) {
+        code = *window->mTexts[window->mTextDepth];
+        if (code == MESSAGE_CHAR_TAG) {
+            ProcessScriptWindowTag(window);
+        } else {
+            if (window->mCapitalizeNext) {
+                code = GetUpperCaseChar(code);
+                window->mCapitalizeNext = 0;
+            }
+            if (code != 0) {
+                window->mChars[window->mCharCount] = code;
+                window->mCharCount++;
+            }
+            typed = TRUE;
+            if (code == 0) {
+                depth = window->mTextDepth;
+                if (depth == 0) {
+                    if (window->mPageWaitEnabled != TRUE) {
+                        nextNode = node->mParam;
+                        if (nextNode != 0xffff) {
+                            window->mNode = GetFlowNode(window->mMessages, nextNode);
+                            ResetScriptWindowText_inline(window);
                         } else {
-                            window->mState = SCRIPT_WINDOW_STATE_END_DELAY;
-                            window->mWaitTimer = window->mPageWaitFrameCount;
+                            window->mState = SCRIPT_WINDOW_STATE_ENDED;
                         }
                     } else {
-                        window->mTexts[depth] = NULL;
-                        window->mTextDepth--;
+                        window->mState = SCRIPT_WINDOW_STATE_END_DELAY;
+                        window->mWaitTimer = window->mPageWaitFrameCount;
                     }
                 } else {
-                    (*(u16 **) ((u8 *) window + window->mTextDepth * 4 + 0x38))++;
+                    window->mTexts[depth] = NULL;
+                    window->mTextDepth--;
                 }
+            } else {
+                window->mTexts[window->mTextDepth] = (u16 *) (2 + (u32) window->mTexts[window->mTextDepth]);
             }
         }
     }

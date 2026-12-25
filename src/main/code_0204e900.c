@@ -28,15 +28,9 @@ static inline BOOL SetDogWalkAwayFromDogState_inline(struct DogObject *dog, stru
 }
 
 BOOL TryStartDogPairPlayAt100(struct DogObject *dog, struct DogObject *other) {
-    s32 otherState;
-    s32 reaction;
-    s32 reaction2;
-
-    otherState = other->mState;
-    switch (otherState) {
+    switch (other->mState) {
         case DOG_STATE_PAIR_PLAY_WAIT_LOOK_AROUND:
-            reaction = PickDogPairReaction(dog, other);
-            switch (reaction) {
+            switch (PickDogPairReaction(dog, other)) {
                 case 1:
                     switch (PickRandomBelow_inline(3)) {
                         case 0:
@@ -63,8 +57,7 @@ BOOL TryStartDogPairPlayAt100(struct DogObject *dog, struct DogObject *other) {
         case DOG_STATE_PAIR_PLAY_WAIT_WATCH:
             return SetDogWalkAwayFromDogState_inline(dog, other);
         case DOG_STATE_PAIR_PLAY_WAIT_BACK_OFF_CALL:
-            reaction2 = PickDogPairReaction(dog, other);
-            switch (reaction2) {
+            switch (PickDogPairReaction(dog, other)) {
                 case 1:
                     switch (PickRandomBelow_inline(2)) {
                         case 0:

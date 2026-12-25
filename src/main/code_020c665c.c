@@ -11,11 +11,11 @@
 struct MicRecognizer *gMicRecognizer;
 
 struct MicRecognizer *InitMicRecognizer(NNSFndHeapHandle heap) {
-    struct MicRecognizer *work;
+    void *voiceWork;
     struct MicRecognizer *recognizer;
 
-    work = HeapAlloc(heap, MIC_RECOGNIZER_WORK_SIZE);
-    recognizer = HeapAlloc(heap, 0x14);
+    voiceWork = HeapAlloc(heap, MIC_RECOGNIZER_WORK_SIZE);
+    recognizer = HeapAlloc(heap, sizeof(*recognizer));
     if (recognizer) {
         recognizer->mResult = -1;
         recognizer->mLastResult = -1;
@@ -24,24 +24,21 @@ struct MicRecognizer *InitMicRecognizer(NNSFndHeapHandle heap) {
         recognizer->mBlowResult = NULL;
         recognizer->mUnmatchedSound = FALSE;
         gMicRecognizer = recognizer;
-        InitVoiceRecognizer(work, MIC_RECOGNIZER_WORK_SIZE, 0);
+        InitVoiceRecognizer(voiceWork, MIC_RECOGNIZER_WORK_SIZE, 0);
     }
     return recognizer;
 }
 
 // Polls the recognition results and keeps the last one that was not empty.
 void UpdateMicRecognizer(void) {
-    BOOL detected;
+    BOOL hasMidBandSound;
     struct MicRecognizer *recognizer;
     s32 timer;
-    struct MicRecognizer *recognizer2;
     s16 slot;
     s32 result;
-    struct MicRecognizer *recognizer3;
-    struct MicRecognizer *recognizer4;
     s32 newResult;
 
-    detected = DetectMicMidBandSound();
+    hasMidBandSound = DetectMicMidBandSound();
     recognizer = gMicRecognizer;
     timer = recognizer->mInputTimer;
     if (timer > 0) {
@@ -52,9 +49,9 @@ void UpdateMicRecognizer(void) {
     } else if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) != 0) {
         gMicRecognizer->mInputTimer = MIC_INPUT_TIMER_FRAMES;
     }
-    recognizer2 = gMicRecognizer;
-    if (recognizer2 != NULL) {
-        recognizer2->mResult = -1;
+    recognizer = gMicRecognizer;
+    if (recognizer != NULL) {
+        recognizer->mResult = -1;
         gMicRecognizer->mResultSlot = -1;
     }
     UpdateVoiceRecognizer();
@@ -67,15 +64,15 @@ void UpdateMicRecognizer(void) {
         }
     }
     gMicRecognizer->mUnmatchedSound = FALSE;
-    recognizer3 = gMicRecognizer;
-    if (recognizer3->mResult < 0 && detected) {
-        recognizer3->mUnmatchedSound = TRUE;
+    recognizer = gMicRecognizer;
+    if (recognizer->mResult < 0 && hasMidBandSound) {
+        recognizer->mUnmatchedSound = TRUE;
     }
     gMicRecognizer->mBlowResult = CheckMicBlow();
-    recognizer4 = gMicRecognizer;
-    newResult = recognizer4->mResult;
+    recognizer = gMicRecognizer;
+    newResult = recognizer->mResult;
     if (newResult != -1) {
-        recognizer4->mLastResult = newResult;
+        recognizer->mLastResult = newResult;
     }
 }
 

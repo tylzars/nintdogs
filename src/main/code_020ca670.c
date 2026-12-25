@@ -43,7 +43,7 @@ u16 *GetDogSexWord(s32 sex, u32 form) {
     struct MessageFile *messages;
 
     sexIndex = 0;
-    variant = NULL;
+    variant = 0;
     if (sex != 0 && sex == 1) {
         sexIndex = 1;
     }
@@ -62,10 +62,10 @@ BOOL IsOnlySpaces(u16 *text) {
 
     code = *text;
     blank = FALSE;
-    if (code == 0x20 || code == 0x3000) {
+    if (code == ' ' || code == 0x3000) {
         blank = TRUE;
         while (code != 0) {
-            if (code != 0x20 && code != 0x3000) {
+            if (code != ' ' && code != 0x3000) {
                 blank = FALSE;
                 break;
             }

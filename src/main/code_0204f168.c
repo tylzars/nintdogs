@@ -3,19 +3,12 @@
 #include "ov003/code_02172200.h"
 
 BOOL TryStartDogPairPlay(struct DogObject *dog, struct DogObject *other) {
-    s32 otherState;
     s32 reaction;
     s32 reaction2;
-    struct DogObject *oteOther;
-    struct DogObject *circleOther;
-    struct DogObject *gestureOther;
-    struct DogObject *facingOther;
-    struct DogObject *walkOther;
-    struct DogObject *lastOther;
+    struct DogObject *target;
     s32 reaction3;
 
-    otherState = other->mState;
-    switch (otherState) {
+    switch (other->mState) {
         default:
             reaction = PickDogPairReaction(dog, other);
             if (reaction != -1 && reaction != 0 && reaction != 1) {
@@ -38,11 +31,11 @@ BOOL TryStartDogPairPlay(struct DogObject *dog, struct DogObject *other) {
                 }
                 switch (PickRandomBelow_inline(6)) {
                     case 0:
-                        oteOther = GetDogTargetDog(dog);
+                        target = GetDogTargetDog(dog);
                         if ((GetDogPairActionMask() & 1) == 0) {
                             return PickDogConditionState(dog);
                         }
-                        if (!oteOther) {
+                        if (!target) {
                             return FALSE;
                         }
                         switch (PickRandomBelow_inline(2)) {
@@ -57,52 +50,52 @@ BOOL TryStartDogPairPlay(struct DogObject *dog, struct DogObject *other) {
                         }
                         break;
                     case 1:
-                        circleOther = GetDogTargetDog(dog);
+                        target = GetDogTargetDog(dog);
                         if ((GetDogPairActionMask() & 2) == 0) {
                             return PickDogConditionState(dog);
                         }
-                        if (!circleOther) {
+                        if (!target) {
                             return FALSE;
                         }
                         SetDogState(dog, DOG_STATE_CIRCLE);
                         return TRUE;
                     case 2:
-                        gestureOther = GetDogTargetDog(dog);
+                        target = GetDogTargetDog(dog);
                         if ((GetDogPairActionMask() & 4) == 0) {
                             return PickDogConditionState(dog);
                         }
-                        if (!gestureOther) {
+                        if (!target) {
                             return FALSE;
                         }
                         SetDogState(dog, DOG_STATE_CALL_DOG);
                         return TRUE;
                     case 3:
-                        facingOther = GetDogTargetDog(dog);
+                        target = GetDogTargetDog(dog);
                         if ((GetDogPairActionMask() & 8) == 0) {
                             return PickDogConditionState(dog);
                         }
-                        if (!facingOther) {
+                        if (!target) {
                             return FALSE;
                         }
                         SetDogState(dog, DOG_STATE_FACING_HOP);
                         return TRUE;
                     case 4:
-                        walkOther = GetDogTargetDog(dog);
+                        target = GetDogTargetDog(dog);
                         if ((GetDogPairActionMask() & 0x10) == 0) {
                             return PickDogConditionState(dog);
                         }
-                        if (!walkOther) {
+                        if (!target) {
                             return FALSE;
                         }
-                        dog->mEventValue = PickDogReaction(dog, walkOther);
+                        dog->mEventValue = PickDogReaction(dog, target);
                         SetDogState(dog, DOG_STATE_BESIDE_APPROACH);
                         return TRUE;
                     case 5:
-                        lastOther = GetDogTargetDog(dog);
+                        target = GetDogTargetDog(dog);
                         if ((GetDogPairActionMask() & 0x20) == 0) {
                             return PickDogConditionState(dog);
                         }
-                        if (!lastOther) {
+                        if (!target) {
                             return FALSE;
                         }
                         switch (PickRandomBelow_inline(2)) {

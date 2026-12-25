@@ -92,10 +92,10 @@ static inline void ReactByCueRecency_inline(void *state, s32 level) {
     reaction->mRecency = level;
 }
 
-static inline void SetPendingCue_inline(struct MusicCueReaction *reaction, s32 cue, s32 setsAction, s32 delay) {
+static inline void SetPendingCue_inline(struct MusicCueReaction *reaction, s32 cue, s32 isLong, s32 delay) {
     reaction->mIsCuePending = TRUE;
     reaction->mPendingCue = cue;
-    reaction->mIsLongCue = setsAction;
+    reaction->mIsLongCue = isLong;
     reaction->mCueDelayTimer = delay;
 }
 
@@ -113,7 +113,7 @@ static inline void SetShortDelayCue_inline(void *state, s32 cue) {
 
 static inline void SetLongDelayCue_inline(void *state, s32 cue) {
     struct MusicCueReaction *reaction = state;
-    enum { MUSIC_CUE_SHORT } setsAction;
+    enum { MUSIC_CUE_SHORT } isLong;
 
     if (cue < 0x1e) {
         return;
@@ -121,8 +121,8 @@ static inline void SetLongDelayCue_inline(void *state, s32 cue) {
     if (cue > 0x24) {
         return;
     }
-    setsAction = 1;
-    SetPendingCue_inline(reaction, cue, setsAction, ((0x64 - gMusic.mSpeedOffset) * 3) >> 2);
+    isLong = 1;
+    SetPendingCue_inline(reaction, cue, isLong, ((0x64 - gMusic.mSpeedOffset) * 3) >> 2);
 }
 
 void ReactDogsToMusicCue(struct NNSSndSeqPlayer **cuePlayer, s16 *lastCue) {
@@ -139,9 +139,9 @@ void ReactDogsToMusicCue(struct NNSSndSeqPlayer **cuePlayer, s16 *lastCue) {
     if (IsItemMusicActive_inline()) {
         return;
     }
-    prevCue = *(lastCue);
+    prevCue = *lastCue;
     NNS_SndPlayerReadVariable(cuePlayer, 0, lastCue);
-    cue = *(lastCue);
+    cue = *lastCue;
     if (cue == prevCue) {
         return;
     }
@@ -170,7 +170,7 @@ void ReactDogsToMusicCue(struct NNSSndSeqPlayer **cuePlayer, s16 *lastCue) {
             RequestAllDogsAction_inline(0, 0);
             return;
     }
-    if (gMusic.mIsReactionLimited != 0) {
+    if (gMusic.mIsReactionLimited) {
         return;
     }
     cueIndex = cue - 0xa;

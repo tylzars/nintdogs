@@ -139,7 +139,7 @@ void ResetDogRecord(struct DogSaveData *dog) {
     volatile u16 zero;
 
     zero = 0;
-    MIi_CpuClear16(zero, dog, 0x85c);
+    MIi_CpuClear16(zero, dog, sizeof(struct DogSaveData));
     dog->mBreed = 0xffff;
 }
 
@@ -162,7 +162,7 @@ void CopyDog(void *dest, s32 dogSlot) {
     struct HotelDogData *block;
 
     block = gSaveData->mDogAndSoundColBlocks[(s16) dogSlot].mBuffers[0];
-    MIi_CpuCopy16(&block->mDog, dest, 0x85c);
+    MIi_CpuCopy16(&block->mDog, dest, sizeof(struct DogSaveData));
 }
 
 struct DogSaveData *GetDog(s32 dogSlot) {
@@ -176,7 +176,7 @@ void SetDog(void *dog, s32 dogSlot) {
     struct HotelDogData *block;
 
     block = gSaveData->mDogAndSoundColBlocks[(s16) dogSlot].mBuffers[0];
-    MIi_CpuCopy16(dog, &block->mDog, 0x85c);
+    MIi_CpuCopy16(dog, &block->mDog, sizeof(struct DogSaveData));
     block->mDirtyFlags |= 1;
 }
 
@@ -186,7 +186,7 @@ void ResetDog(s32 dogSlot) {
 
     block = gSaveData->mDogAndSoundColBlocks[(s16) dogSlot].mBuffers[0];
     zero = 0;
-    MIi_CpuClear16(zero, &block->mDog, 0x85c);
+    MIi_CpuClear16(zero, &block->mDog, sizeof(struct DogSaveData));
     block->mDog.mBreed = 0xffff;
     block->mDirtyFlags |= 1;
 }
@@ -194,10 +194,8 @@ void ResetDog(s32 dogSlot) {
 enum WornItemId { WORN_ITEM_ID_0, WORN_ITEM_ID_1 };
 
 void RemoveDogAccessory(s32 dogSlot) {
-    struct HotelDogData *none;
     struct HotelDogData *block;
     enum WornItemId noItem;
-    none = NULL;
     block = gSaveData->mDogAndSoundColBlocks[(s16) dogSlot].mBuffers[0];
     noItem = (enum WornItemId)(-1);
     block->mDog.mWornItemId = noItem;
@@ -213,7 +211,7 @@ static inline s16 AllocDogSerial(void) {
     status = &registry->mOwnerStatus;
     serial = status->mDogSerial;
     status->mDogSerial = serial + 1;
-    registry->mDirtyFlags = registry->mDirtyFlags | 1;
+    registry->mDirtyFlags |= 1;
     return serial;
 }
 
@@ -225,7 +223,7 @@ void AddDog(struct DogSaveData *source, s32 dogSlot) {
 
     block = gSaveData->mDogAndSoundColBlocks[(s16) dogSlot].mBuffers[0];
     dog = &block->mDog;
-    MIi_CpuCopy16(source, dog, 0x85c);
+    MIi_CpuCopy16(source, dog, sizeof(struct DogSaveData));
     tag = &dog->mOwnerTag;
     tick = OS_GetTick();
     tag->mProfileId = gSaveData->mMainData->mOwnerID.mProfileId;
@@ -341,16 +339,14 @@ void SetTrickName(struct Trick *trick, u16 *name) {
 
 void SetDogContestClass(struct DogSaveData *dog, s32 contest, s32 level) {
     switch (contest) {
-        default:
-            if (contest == COMPE_KIND_DOG_SHOW) {
-                dog->mDogShowClass = level;
-            }
-            return;
         case COMPE_KIND_DISC_DOG:
             dog->mDiscDogClass = level;
             return;
         case COMPE_KIND_AGILITY:
             dog->mAgilityClass = level;
+            return;
+        case COMPE_KIND_DOG_SHOW:
+            dog->mDogShowClass = level;
             return;
     }
 }
@@ -363,16 +359,14 @@ BOOL RecordDogContestResult(struct DogSaveData *dog, s32 contest, s32 level, s32
     changed = FALSE;
     record = NULL;
     switch (contest) {
-        default:
-            if (contest == 2) {
-                record = &dog->mDogShowRecord;
-            }
-            break;
         case 0:
             record = &dog->mDiscDogRecord;
             break;
         case 1:
             record = &dog->mAgilityRecord;
+            break;
+        case 2:
+            record = &dog->mDogShowRecord;
             break;
     }
     oldLevel = record->mClass;
@@ -400,15 +394,13 @@ BOOL RecordDogContestResult(struct DogSaveData *dog, s32 contest, s32 level, s32
 }
 
 void SetDogItem(struct DogSaveData *dog, s32 itemId) {
-    s32 item;
     s32 tick;
 
-    item = itemId;
     tick = OS_GetTick();
-    if (item == -1) {
-        item = (s16) ((u16) ((u32) ((u16) (tick * 0x10dcd + 1) * 0x14) >> 0x10) + 0x75);
+    if (itemId == -1) {
+        itemId = (s16) ((u16) ((u32) ((u16) (tick * 0x10dcd + 1) * 0x14) >> 0x10) + 0x75);
     }
-    dog->mLastItemId = item;
+    dog->mLastItemId = itemId;
 }
 
 s32 LearnTrickFromDog(struct DogSaveData *dog, struct DogSaveData *other) {

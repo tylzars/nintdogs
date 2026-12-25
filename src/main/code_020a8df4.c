@@ -23,7 +23,6 @@ void StartItemGrip(struct ItemObject *item) {
     s32 itemYY;
     s32 itemZZ;
     s32 itemZY;
-    s32 uprightAxis;
     s32 xDot;
     s32 xFlipY;
     s32 xFlipZ;
@@ -122,8 +121,7 @@ void StartItemGrip(struct ItemObject *item) {
     axisZ.x = item->mMotion.mRotation.mRows[2].x;
     axisZ.y = itemZY;
     axisZ.z = itemZZ;
-    uprightAxis = item->mUprightAxis;
-    switch (uprightAxis) {
+    switch (item->mUprightAxis) {
         case 1:
             xDot = VEC_DotProduct(&axisX, &jointZ);
             if (xDot > 0) {
@@ -343,6 +341,7 @@ void StartItemGrip(struct ItemObject *item) {
     item->mMotion.mRotation.mRows[2].y = axisZ.y;
     item->mMotion.mRotation.mRows[2].z = axisZ.z;
     item->mGripMtx = jointRot;
+    // transposing the joint rotation inverts it
     oldXY = item->mGripMtx.mRows[0].y;
     oldXZ = item->mGripMtx.mRows[0].z;
     oldYZ = item->mGripMtx.mRows[1].z;
@@ -352,7 +351,7 @@ void StartItemGrip(struct ItemObject *item) {
     item->mGripMtx.mRows[1].x = oldXY;
     item->mGripMtx.mRows[2].x = oldXZ;
     item->mGripMtx.mRows[2].y = oldYZ;
-    ConcatMtx43(&item->mMotion.mRotation.mRows[0].x, &item->mGripMtx, &item->mGripMtx);
+    ConcatMtx43(&item->mMotion.mRotation, &item->mGripMtx, &item->mGripMtx);
     item->mHoldEaseTimer = ITEM_HOLD_EASE_FRAMES;
     item->mPrevUsedGrip = TRUE;
     item->mPosCopy = item->mMotion.mPos;

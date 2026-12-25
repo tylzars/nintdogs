@@ -31,7 +31,7 @@ void *CreateView3d(NNSFndHeapHandle heap, struct View3dParams *params) {
     struct View3d *view;
     u32 i;
 
-    view = HeapAlloc(heap, 0x48);
+    view = HeapAlloc(heap, sizeof(*view));
     InitView3d(view);
     AddView3dCamera(view, params->mCameraCallback(heap));
     for (i = 0; i < params->mLightCount; i++) {
@@ -55,7 +55,7 @@ void InitSystemGlobals(void) {
 }
 
 static inline void SetPrintFlag(u8 *value, s32 flag) {
-    if (*value == 0x31) {
+    if (*value == '1') {
         gSystemFlags.mPrintFlags |= flag;
     }
 }
@@ -256,7 +256,7 @@ static inline void InitArchiveSlotsWrapper(struct ModelLoader *loader) {
 struct ModelLoader *CreateModelLoader(void *heap) {
     struct ModelLoader *loader;
 
-    loader = HeapAlloc(heap, 0x278);
+    loader = HeapAlloc(heap, sizeof(*loader));
     loader->mState = MODEL_LOADER_STATE_IDLE;
     loader->mFlags = 0;
     InitGroupNode(&loader->mNode);

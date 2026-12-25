@@ -23,17 +23,11 @@ static inline BOOL RequestPartnerDogEvent(struct DogObject *dog, struct DogObjec
 }
 
 BOOL PickDogFacingHopNextFromValue3(struct DogObject *dog, struct DogObject *otherDog) {
-    s32 otherState;
-    s32 reaction;
-    s32 reaction659;
     struct DogObject *target;
-    s32 reaction660;
 
-    otherState = otherDog->mState;
-    switch (otherState) {
+    switch (otherDog->mState) {
         default:
-            reaction = PickDogPairReaction(dog, otherDog);
-            switch (reaction) {
+            switch (PickDogPairReaction(dog, otherDog)) {
                 case 1:
                     return TryStartDogStepCallOrHop(dog);
                 case 0:
@@ -44,8 +38,7 @@ BOOL PickDogFacingHopNextFromValue3(struct DogObject *dog, struct DogObject *oth
             }
             break;
         case DOG_STATE_FACING_REPLY_HOP:
-            reaction659 = PickDogPairReaction(dog, otherDog);
-            switch (reaction659) {
+            switch (PickDogPairReaction(dog, otherDog)) {
                 case 1:
                     switch (PickRandomBelow_inline(3)) {
                         case 0:
@@ -78,8 +71,7 @@ BOOL PickDogFacingHopNextFromValue3(struct DogObject *dog, struct DogObject *oth
             }
             break;
         case DOG_STATE_FACING_REPLY_HOP_BACK:
-            reaction660 = PickDogPairReaction(dog, otherDog);
-            switch (reaction660) {
+            switch (PickDogPairReaction(dog, otherDog)) {
                 case 1:
                     return TryStartDogStepCallOrHop(dog);
                 case 0:

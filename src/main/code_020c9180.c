@@ -24,6 +24,16 @@ static inline s32 GetAnmFrameCount(const struct AnmResourceHeader *resource) {
     return TO_FIXED12(resource->mFrameCount);
 }
 
+static inline void ResetAnimFrameState_inline(struct AnimFrameState *state, s32 frameCount) {
+    state->mPlayMode = 0;
+    state->mEndFlags = 0;
+    state->mStartFrame = 0;
+    state->mFrameCount = frameCount;
+    state->mUnk_06 = 0;
+    state->mSpeed = 0x1000;
+    state->mFrameIndex = 0;
+}
+
 void SetNsbcaAnim(struct NsbcaAnim *anim, void *resource) {
     u32 i;
     s32 frames;
@@ -40,22 +50,10 @@ void SetNsbcaAnim(struct NsbcaAnim *anim, void *resource) {
         }
         NNS_G3dRenderObjAddAnmObj(anim->mRenderObj, anim->mAnmObj);
         frames = GetAnmFrameCount(anim->mAnmObj->mResAnm);
-        anim->mFrameState.mPlayMode = 0;
-        anim->mFrameState.mEndFlags = 0;
-        anim->mFrameState.mStartFrame = 0;
-        anim->mFrameState.mFrameCount = FROM_FIXED12(frames);
-        anim->mFrameState.mUnk_06 = 0;
-        anim->mFrameState.mSpeed = 0x1000;
-        anim->mFrameState.mFrameIndex = 0;
+        ResetAnimFrameState_inline(&anim->mFrameState, FROM_FIXED12(frames));
         return;
     }
-    anim->mFrameState.mPlayMode = 0;
-    anim->mFrameState.mEndFlags = 0;
-    anim->mFrameState.mStartFrame = 0;
-    anim->mFrameState.mFrameCount = 0;
-    anim->mFrameState.mUnk_06 = 0;
-    anim->mFrameState.mSpeed = 0x1000;
-    anim->mFrameState.mFrameIndex = 0;
+    ResetAnimFrameState_inline(&anim->mFrameState, 0);
 }
 
 static inline NNSG3dAnmObj *AllocMatAnmObj(NNSFndHeapHandle heap, NNSG3dRenderObj *renderObj) {
@@ -95,7 +93,7 @@ struct MatAnim *CreateMatAnims(NNSFndHeapHandle heap, s32 kind, s32 count, NNSG3
     NNSG3dAnmObj *anmObj;
     s32 i;
 
-    anims = HeapAlloc(heap, (count << 5));
+    anims = HeapAlloc(heap, count * sizeof(struct MatAnim));
     for (i = 0; i < count; i++) {
         anmObj = AllocMatAnmObj(heap, renderObj);
         InitMatAnim(&anims[i], kind, renderObj, anmObj, tex);
@@ -116,13 +114,7 @@ struct MatAnim *CreateNsbmaAnims(NNSFndHeapHandle heap, s32 count, NNSG3dRenderO
 }
 
 static inline void ResetMatAnim(struct MatAnim *anim, s32 frames) {
-    anim->mPlayMode.mPlayMode = 0;
-    anim->mPlayMode.mEndFlags = 0;
-    anim->mPlayMode.mStartFrame = 0;
-    anim->mPlayMode.mFrameCount = FROM_FIXED12(frames);
-    anim->mPlayMode.mUnk_06 = 0;
-    anim->mPlayMode.mSpeed = 0x1000;
-    anim->mPlayMode.mFrameIndex = 0;
+    ResetAnimFrameState_inline(&anim->mPlayMode, FROM_FIXED12(frames));
 }
 
 void SetMatAnim(struct MatAnim *anim, void *resource) {
@@ -139,7 +131,7 @@ void SetMatAnim(struct MatAnim *anim, void *resource) {
 struct G3dManager *InitG3dManager(NNSFndHeapHandle heap) {
     struct G3dManager *manager;
 
-    gG3dManager = HeapAlloc(heap, 0x44);
+    gG3dManager = HeapAlloc(heap, sizeof(*gG3dManager));
     gSavedNodeDescFunc = NNS_G3dFuncSbcTable.mCommandCallbacks[6];
     NNS_G3dFuncSbcTable.mCommandCallbacks[6] = ProcessNodeDescCommand;
     NNS_G3dGeSetBuffer((s32 *) gGeBuffer);
@@ -169,7 +161,7 @@ void InitPolygonIdRanges(NNSFndHeapHandle heap, s32 count) {
     struct PolygonIdRange *range;
 
     gG3dManager->mPolygonIdRangeCount = count;
-    gG3dManager->mPolygonIdRanges = HeapAlloc(heap, (count << 2));
+    gG3dManager->mPolygonIdRanges = HeapAlloc(heap, count * sizeof(struct PolygonIdRange));
     for (i = 0; i < count; i++) {
         range = &gG3dManager->mPolygonIdRanges->mRanges[i];
         range->mFirstId = 0xff;

@@ -52,7 +52,7 @@ void *GetView3dNode(void *viewPtr, s32 index) {
 struct ObjectNode *CreateObjectNode(NNSFndHeapHandle heap) {
     struct ObjectNode *node;
 
-    node = HeapAlloc(heap, 0x1c);
+    node = HeapAlloc(heap, sizeof(*node));
     node->mNodeKind = 0xff;
     node->mListFlags = 0;
     node->mUnk_02 = 0;
@@ -131,7 +131,7 @@ void SetNodeDrawCallback(struct ObjectNode *node, void (*callback)()) {
 NNSFndList *CreateModelResList(NNSFndHeapHandle heap) {
     NNSFndList *list;
 
-    list = HeapAlloc(heap, 0xc);
+    list = HeapAlloc(heap, sizeof(*list));
     NNS_FndInitList(list, 0x10);
     return list;
 }
@@ -151,7 +151,7 @@ struct ModelRes *FindOrAddModelRes(void *heap, NNSG3dResFileHeader *resFile) {
         }
     }
     if (found == NULL) {
-        found = HeapAlloc(heap, 0x18);
+        found = HeapAlloc(heap, sizeof(*found));
         found->mName = gAddedModelResDefaultName;
         found->mFlags = 0;
         found->mUnk_06 = 0;

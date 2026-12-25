@@ -30,14 +30,12 @@ static inline void *AddByteOffset(u8 *base, s32 offset) {
     return base + offset;
 }
 
-void LocateMessageSections(void *outFile, void *fileData) {
+void LocateMessageSections(struct MessageFile *file, void *fileData) {
     u32 i;
     u8 *section;
-    struct MessageFile *file;
     struct MessageFileHeader *header;
 
     header = fileData;
-    file = outFile;
     i = 0;
     file->mInfSection = NULL;
     file->mTextOffsets = NULL;

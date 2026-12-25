@@ -3,19 +3,14 @@
 #include "ov003/code_02172200.h"
 
 BOOL PickDogCondition3To5OtherDogState(struct DogObject *dog, struct DogObject *other, s32 extraRollRange) {
-    s32 reaction;
     u16 roll2;
-    s32 level2;
     u16 roll1;
-    s32 level1;
     u16 roll0;
-    s32 level0;
     Vec3 otherPos2;
     Vec3 otherPos1;
     Vec3 otherPos0;
 
-    reaction = PickDogReactionAndAdjust(dog, other);
-    switch (reaction) {
+    switch (PickDogReactionAndAdjust(dog, other)) {
         case 2:
             roll2 = PickRandomBelow_inline(extraRollRange + 2);
             switch (roll2) {
@@ -36,8 +31,7 @@ BOOL PickDogCondition3To5OtherDogState(struct DogObject *dog, struct DogObject *
                 case 2:
                     if (other) {
                         dog->mOtherDogIndex = GetDogIndex(other);
-                        level2 = PickDogRandomLevel(dog);
-                        switch (level2) {
+                        switch (PickDogRandomLevel(dog)) {
                             case 0:
                                 SetDogState(dog, DOG_STATE_SIDESTEP_WALK);
                                 return TRUE;
@@ -81,8 +75,7 @@ BOOL PickDogCondition3To5OtherDogState(struct DogObject *dog, struct DogObject *
                 case 2:
                     if (other) {
                         dog->mOtherDogIndex = GetDogIndex(other);
-                        level1 = PickDogRandomLevel(dog);
-                        switch (level1) {
+                        switch (PickDogRandomLevel(dog)) {
                             case 0:
                                 SetDogState(dog, DOG_STATE_SIDESTEP_WALK);
                                 return TRUE;
@@ -126,8 +119,7 @@ BOOL PickDogCondition3To5OtherDogState(struct DogObject *dog, struct DogObject *
                 case 2:
                     if (other) {
                         dog->mOtherDogIndex = GetDogIndex(other);
-                        level0 = PickDogRandomLevel(dog);
-                        switch (level0) {
+                        switch (PickDogRandomLevel(dog)) {
                             case 0:
                                 SetDogState(dog, DOG_STATE_SIDESTEP_WALK);
                                 return TRUE;

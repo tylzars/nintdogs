@@ -39,34 +39,34 @@ s32 PickRandomBranch(struct ScriptWindow *window, u16 branchCount) {
     struct NodePicks *picks;
     s32 branch;
     u16 i;
-    u16 unusedCount;
+    u16 unpickedCount;
     u16 target;
     s32 seed;
 
     branch = 0xffff;
     picks = FindOrAddNodePicks(window, window->mNode);
-    unusedCount = 0;
+    unpickedCount = 0;
     for (i = 0; i < branchCount; i++) {
         if ((picks->mPickedMask & (1 << i)) == 0) {
-            unusedCount++;
+            unpickedCount++;
         }
     }
-    if (unusedCount == 0) {
+    if (unpickedCount == 0) {
         picks->mPickedMask = 0;
-        unusedCount = branchCount;
+        unpickedCount = branchCount;
     }
     seed = window->mRandomSeed * 0x10dcd + 1;
     window->mRandomSeed = seed;
-    target = (u32) (unusedCount * (u16) seed) >> 0x10;
-    unusedCount = 0;
+    target = (u32) (unpickedCount * (u16) seed) >> 0x10;
+    unpickedCount = 0;
     for (i = 0; i < branchCount; i++) {
         if ((picks->mPickedMask & (1 << i)) == 0) {
-            if (unusedCount == target) {
+            if (unpickedCount == target) {
                 branch = i;
                 picks->mPickedMask |= 1 << i;
                 break;
             }
-            unusedCount++;
+            unpickedCount++;
         }
     }
     return branch;
@@ -123,13 +123,11 @@ void ProcessScriptWindowBranch(struct ScriptWindow *window) {
 
 void ProcessScriptWindowEvent(struct ScriptWindow *window) {
     struct FlowNode *node;
-    s32 eventKind;
     struct MessageFile *file;
     s32 nextNode;
 
     node = window->mNode;
-    eventKind = node->mVariant;
-    switch (eventKind) {
+    switch (node->mVariant) {
         case 0:
             window->mCommand = 6;
             break;
@@ -157,8 +155,6 @@ void ProcessScriptWindowEvent(struct ScriptWindow *window) {
 s32 UpdateScriptWindow(struct ScriptWindow *window) {
     BOOL typed;
     s32 hurryTimer;
-    s32 state;
-    s32 nodeKind;
     s32 i;
     s32 clearIndex;
 
@@ -168,12 +164,10 @@ s32 UpdateScriptWindow(struct ScriptWindow *window) {
     if (hurryTimer > 0) {
         window->mHurryTimer = hurryTimer - 1;
     }
-    state = window->mState;
-    switch (state) {
+    switch (window->mState) {
         case SCRIPT_WINDOW_STATE_RUN:
             typed = FALSE;
-            nodeKind = window->mNode->mKind;
-            switch (nodeKind) {
+            switch (window->mNode->mKind) {
                 case FLOW_NODE_MESSAGE:
                     typed = UpdateScriptWindowText(window);
                     break;

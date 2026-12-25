@@ -13,14 +13,14 @@ char *gMessageFileNames[14] = {"stat.bmg",    "etc.bmg",     "main.bmg",    "ite
 void LoadMessageFile(NNSFndHeapHandle heap, s32 fileIndex) {
     struct MessageFile *file;
     enum { MESSAGE_SUB_DIR_NONE } subDir;
-    s32 name;
+    char *name;
     char path[0x40];
 
     if (gMessageFiles->mMessages[fileIndex] != NULL) {
         return;
     }
     file = HeapAlloc(heap, sizeof(struct MessageFile));
-    name = (s32) gMessageFileNames[fileIndex];
+    name = gMessageFileNames[fileIndex];
     subDir = MESSAGE_SUB_DIR_NONE;
     if (subDir != 0) {
         snprintf(path, sizeof(path), "/Message/%s/%s", subDir, name);
@@ -36,7 +36,7 @@ void InitMessageFiles(void *heap) {
     s16 i;
     struct MessageFile *file;
     enum { MESSAGE_SUB_DIR_NONE } subDir;
-    s32 name;
+    char *name;
     char path[0x40];
 
     set = HeapAlloc(heap, sizeof(struct MessageFiles));
@@ -49,7 +49,7 @@ void InitMessageFiles(void *heap) {
         return;
     }
     file = HeapAlloc(heap, sizeof(struct MessageFile));
-    name = (s32) gMessageFileNames[0];
+    name = gMessageFileNames[0];
     subDir = MESSAGE_SUB_DIR_NONE;
     if (subDir != 0) {
         snprintf(path, sizeof(path), "/Message/%s/%s", subDir, name);

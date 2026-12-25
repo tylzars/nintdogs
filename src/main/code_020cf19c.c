@@ -48,17 +48,29 @@ BOOL IsDogRestedForWalk(struct DogSaveData *dog, struct RTCDate *date, struct RT
     return rested;
 }
 
-s32 GetTrickLessonRefusal(struct DogSaveData *dog, struct RTCDate *date, struct RTCTime *time) {
-    struct TimeStamp *stamp;
-    s32 refusal;
+static inline s16 CountKnownTricks_inline(struct DogSaveData *dog) {
     s16 known;
     s16 i;
     struct Trick *trick;
     s32 learned;
+
+    known = 0;
+    trick = dog->mTricks;
+    for (i = 0; i < 0x14; i++) {
+        learned = trick->mVariantVotes[0];
+        trick++;
+        if (learned != 0) {
+            known++;
+        }
+    }
+    return known;
+}
+
+s32 GetTrickLessonRefusal(struct DogSaveData *dog, struct RTCDate *date, struct RTCTime *time) {
+    struct TimeStamp *stamp;
+    s32 refusal;
+    s16 known;
     s16 newDayKnown;
-    s16 j;
-    struct Trick *newDayTrick;
-    s32 newDayLearned;
 
     stamp = &dog->mLessonStamp;
     refusal = TRICK_REFUSAL_NONE;
@@ -67,29 +79,13 @@ s32 GetTrickLessonRefusal(struct DogSaveData *dog, struct RTCDate *date, struct 
             if (dog->mLessonCount >= dog->mLessonMax) {
                 refusal = TRICK_REFUSAL_LESSONS;
             } else {
-                known = 0;
-                trick = dog->mTricks;
-                for (i = 0; i < 0x14; i++) {
-                    learned = trick->mVariantVotes[0];
-                    trick++;
-                    if (learned != 0) {
-                        known++;
-                    }
-                }
+                known = CountKnownTricks_inline(dog);
                 if (known >= 0xf) {
                     refusal = TRICK_REFUSAL_LIST_FULL;
                 }
             }
         } else {
-            newDayKnown = 0;
-            newDayTrick = dog->mTricks;
-            for (j = 0; j < 0x14; j++) {
-                newDayLearned = newDayTrick->mVariantVotes[0];
-                newDayTrick++;
-                if (newDayLearned != 0) {
-                    newDayKnown++;
-                }
-            }
+            newDayKnown = CountKnownTricks_inline(dog);
             if (newDayKnown >= 0xf) {
                 refusal = TRICK_REFUSAL_LIST_FULL;
             }
@@ -102,11 +98,26 @@ static inline u16 PickRandomBelow(u32 seed, s32 range) {
     return (u32) ((u16) (seed * 0x10dcd + 1) * range) >> 0x10;
 }
 
+static inline void FillTimeStamp_inline(struct TimeStamp *stamp, struct RTCDate *date, struct RTCTime *time) {
+    u64 rtcOffset;
+    OwnerInfo ownerInfo;
+
+    rtcOffset = GetClockOffset();
+    OS_GetOwnerInfo(&ownerInfo);
+    stamp->mClockOffsetLow = rtcOffset & 0xffffffff;
+    stamp->mClockOffsetHigh = (rtcOffset >> 32) & 0xffffffff;
+    OS_GetMacAddress(stamp->mMacAddress);
+    stamp->mSecond = time->mSecond;
+    stamp->mMinute = time->mMinute;
+    stamp->mHour = time->mHour;
+    stamp->mDay = date->mDay;
+    stamp->mMonth = date->mMonth;
+    stamp->mYear = date->mYear;
+}
+
 void AddTrickLesson(struct DogSaveData *dog, struct RTCDate *date, struct RTCTime *time) {
     struct TimeStamp *stamp;
     u16 extra;
-    u64 rtcOffset;
-    OwnerInfo ownerInfo;
 
     stamp = &dog->mLessonStamp;
     if (IsTimeStampValid(stamp)) {
@@ -123,17 +134,7 @@ void AddTrickLesson(struct DogSaveData *dog, struct RTCDate *date, struct RTCTim
     } else {
         dog->mLessonCount = 1;
     }
-    rtcOffset = GetClockOffset();
-    OS_GetOwnerInfo(&ownerInfo);
-    stamp->mClockOffsetLow = rtcOffset & 0xffffffff;
-    stamp->mClockOffsetHigh = (rtcOffset >> 32) & 0xffffffff;
-    OS_GetMacAddress(stamp->mMacAddress);
-    stamp->mSecond = time->mSecond;
-    stamp->mMinute = time->mMinute;
-    stamp->mHour = time->mHour;
-    stamp->mDay = date->mDay;
-    stamp->mMonth = date->mMonth;
-    stamp->mYear = date->mYear;
+    FillTimeStamp_inline(stamp, date, time);
 }
 
 BOOL IsContestLimitReached(struct DogSaveData *dog, struct RTCDate *date, struct RTCTime *time) {
@@ -151,8 +152,6 @@ BOOL IsContestLimitReached(struct DogSaveData *dog, struct RTCDate *date, struct
 void AddContestEntry(struct DogSaveData *dog, struct RTCDate *date, struct RTCTime *time) {
     struct TimeStamp *stamp;
     s8 *entries;
-    u64 rtcOffset;
-    OwnerInfo ownerInfo;
 
     stamp = &dog->mContestStamp;
     if (IsTimeStampValid(stamp)) {
@@ -168,20 +167,10 @@ void AddContestEntry(struct DogSaveData *dog, struct RTCDate *date, struct RTCTi
     } else {
         dog->mContestCount = 1;
     }
-    rtcOffset = GetClockOffset();
-    OS_GetOwnerInfo(&ownerInfo);
-    stamp->mClockOffsetLow = rtcOffset & 0xffffffff;
-    stamp->mClockOffsetHigh = (rtcOffset >> 32) & 0xffffffff;
-    OS_GetMacAddress(stamp->mMacAddress);
-    stamp->mSecond = time->mSecond;
-    stamp->mMinute = time->mMinute;
-    stamp->mHour = time->mHour;
-    stamp->mDay = date->mDay;
-    stamp->mMonth = date->mMonth;
-    stamp->mYear = date->mYear;
+    FillTimeStamp_inline(stamp, date, time);
 }
 
-static inline struct TrickSound *GetDogTrickVoice_inline(struct SaveArea *block, s32 trickIndex) {
+static inline struct TrickSound *GetTrickSound_inline(struct SaveArea *block, s32 trickIndex) {
     u8 *data;
 
     data = block->mBuffers[0];
@@ -193,8 +182,8 @@ void GetDogTrickVoice(void *dest, s32 dogSlot, s32 trickIndex) {
     struct TrickSound *sound;
 
     block = &(&gSaveData->mDogAndSoundColBlocks[3])[(s16) dogSlot];
-    sound = GetDogTrickVoice_inline(block, trickIndex);
-    MIi_CpuCopy16(&sound->mVoice, dest, 0x13c);
+    sound = GetTrickSound_inline(block, trickIndex);
+    MIi_CpuCopy16(&sound->mVoice, dest, sizeof(sound->mVoice));
 }
 
 void GetHotelTrickVoice(void *dest, s32 hotelSlot, s32 trickIndex) {
@@ -202,8 +191,8 @@ void GetHotelTrickVoice(void *dest, s32 hotelSlot, s32 trickIndex) {
     struct TrickSound *sound;
 
     block = &gSaveData->mHotelSoundColBlocks[(s16) hotelSlot];
-    sound = GetDogTrickVoice_inline(block, trickIndex);
-    MIi_CpuCopy16(&sound->mVoice, dest, 0x13c);
+    sound = GetTrickSound_inline(block, trickIndex);
+    MIi_CpuCopy16(&sound->mVoice, dest, sizeof(sound->mVoice));
 }
 
 void SetDogTrickVoice(void *voice, s32 dogSlot, s32 trickIndex) {
@@ -211,8 +200,8 @@ void SetDogTrickVoice(void *voice, s32 dogSlot, s32 trickIndex) {
     struct TrickSound *sound;
 
     block = &(&gSaveData->mDogAndSoundColBlocks[3])[(s16) dogSlot];
-    sound = GetDogTrickVoice_inline(block, trickIndex);
-    MIi_CpuCopy16(voice, &sound->mVoice, 0x13c);
+    sound = GetTrickSound_inline(block, trickIndex);
+    MIi_CpuCopy16(voice, &sound->mVoice, sizeof(sound->mVoice));
     sound->mSaveFlags |= 1;
 }
 
@@ -221,8 +210,8 @@ void SetHotelTrickVoice(struct VoicePattern *voice, s32 hotelSlot, s32 trickInde
     struct TrickSound *sound;
 
     block = &gSaveData->mHotelSoundColBlocks[(s16) hotelSlot];
-    sound = GetDogTrickVoice_inline(block, trickIndex);
-    MIi_CpuCopy16(voice, &sound->mVoice, 0x13c);
+    sound = GetTrickSound_inline(block, trickIndex);
+    MIi_CpuCopy16(voice, &sound->mVoice, sizeof(sound->mVoice));
     sound->mSaveFlags |= 1;
 }
 
@@ -231,8 +220,8 @@ void GetDogTrickPattern(void *dest, s32 dogSlot, s32 trickIndex) {
     struct TrickSound *sound;
 
     block = &(&gSaveData->mDogAndSoundColBlocks[3])[(s16) dogSlot];
-    sound = GetDogTrickVoice_inline(block, trickIndex);
-    MIi_CpuCopy16(&sound->mPattern, dest, 0x40);
+    sound = GetTrickSound_inline(block, trickIndex);
+    MIi_CpuCopy16(&sound->mPattern, dest, sizeof(sound->mPattern));
 }
 
 void GetHotelTrickPattern(void *dest, s32 hotelSlot, s32 trickIndex) {
@@ -240,8 +229,8 @@ void GetHotelTrickPattern(void *dest, s32 hotelSlot, s32 trickIndex) {
     struct TrickSound *sound;
 
     block = &gSaveData->mHotelSoundColBlocks[(s16) hotelSlot];
-    sound = GetDogTrickVoice_inline(block, trickIndex);
-    MIi_CpuCopy16(&sound->mPattern, dest, 0x40);
+    sound = GetTrickSound_inline(block, trickIndex);
+    MIi_CpuCopy16(&sound->mPattern, dest, sizeof(sound->mPattern));
 }
 
 void SetDogTrickPattern(void *pattern, s32 dogSlot, s32 trickIndex) {
@@ -249,8 +238,8 @@ void SetDogTrickPattern(void *pattern, s32 dogSlot, s32 trickIndex) {
     struct TrickSound *sound;
 
     block = &(&gSaveData->mDogAndSoundColBlocks[3])[(s16) dogSlot];
-    sound = GetDogTrickVoice_inline(block, trickIndex);
-    MIi_CpuCopy16(pattern, &sound->mPattern, 0x40);
+    sound = GetTrickSound_inline(block, trickIndex);
+    MIi_CpuCopy16(pattern, &sound->mPattern, sizeof(sound->mPattern));
     sound->mSaveFlags |= 1;
 }
 
@@ -259,8 +248,8 @@ void SetHotelTrickPattern(struct TrickPattern *pattern, s32 hotelSlot, s32 trick
     struct TrickSound *sound;
 
     block = &gSaveData->mHotelSoundColBlocks[(s16) hotelSlot];
-    sound = GetDogTrickVoice_inline(block, trickIndex);
-    MIi_CpuCopy16(pattern, &sound->mPattern, 0x40);
+    sound = GetTrickSound_inline(block, trickIndex);
+    MIi_CpuCopy16(pattern, &sound->mPattern, sizeof(sound->mPattern));
     sound->mSaveFlags |= 1;
 }
 
@@ -322,7 +311,7 @@ s32 RefreshDiscId(void) {
     return discId;
 }
 
-static inline s32 CountItem2(s32 kind, s32 itemId) {
+static inline s32 CountOwnedItem_inline(s32 kind, s32 itemId) {
     s32 found;
     s16 i;
 
@@ -351,7 +340,7 @@ static inline s32 CountItem2(s32 kind, s32 itemId) {
 }
 
 s32 GetItemCount(s32 kind, s32 itemId) {
-    return CountItem2(kind, itemId);
+    return CountOwnedItem_inline(kind, itemId);
 }
 
 BOOL HasDisc(void) {
@@ -450,14 +439,14 @@ void AddItem(void *item, s32 amount) {
         slot = &registry->mItems[freeIndex];
         SetItemSlot(slot, key->mItemId, key->mKind, amount);
         if (key->mKind == 0 && key->mItemId == ITEM_KIND_BOOK_A) {
-            if (CountItem2(4, 0x12) <= 0) {
+            if (CountOwnedItem_inline(4, 0x12) <= 0) {
                 bonusKey.mKind = 4;
                 bonusKey.mItemId = BREED_ID_BOOK_REWARD;
                 AddItem(&bonusKey, 1);
             }
         }
         if (key->mKind == 1 && key->mItemId == ACCESSORY_ID_HEAD_Q) {
-            if (CountItem2(4, 0x13) <= 0) {
+            if (CountOwnedItem_inline(4, 0x13) <= 0) {
                 bonusKey2.mKind = 4;
                 bonusKey2.mItemId = BREED_ID_HEAD_Q_REWARD;
                 AddItem(&bonusKey2, 1);

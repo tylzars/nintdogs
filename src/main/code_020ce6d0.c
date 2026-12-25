@@ -7,21 +7,20 @@
 #include "main/data_021314d4.h"
 #include "main/code_020d0928.h"
 
-#define TRAINER_POINTS_MAX 0x1869f
-#define INTERIOR_ORDER_SECONDS 0x15180
-const s32 gTrainerRankMaxPoints[15] = {0x63,   0x12b,  0x3e7,   0x7cf,   0xbb7,
-                                       0x1387, 0x1b57, 0x270f,  0x3a97,  0x4e1f,
-                                       0x752f, 0xc34f, 0x1116f, 0x1869e, TRAINER_POINTS_MAX};
+#define TRAINER_POINTS_MAX 99999
+#define INTERIOR_ORDER_SECONDS SECONDS_PER_DAY
+const s32 gTrainerRankMaxPoints[15] = {
+    99, 299, 999, 1999, 2999, 4999, 6999, 9999, 14999, 19999, 29999, 49999, 69999, 99998, TRAINER_POINTS_MAX};
 
 void CopyOwnerProfile(struct OwnerProfile *dest) {
-    MIi_CpuCopy16(&gSaveData->mMainData->mOwnerID, dest, 0x5c);
+    MIi_CpuCopy16(&gSaveData->mMainData->mOwnerID, dest, sizeof(struct OwnerProfile));
 }
 
 void SetOwnerProfile(struct OwnerProfile *profile) {
     struct RegistrySaveData *registry;
 
     registry = gSaveData->mMainData;
-    MIi_CpuCopy16(profile, &registry->mOwnerID, 0x5c);
+    MIi_CpuCopy16(profile, &registry->mOwnerID, sizeof(struct OwnerProfile));
     registry->mDirtyFlags |= 1;
 }
 
@@ -72,14 +71,14 @@ struct FriendProfile *FindFriendByUnlock(struct UnlockEntry *unlock) {
 }
 
 void CopyOwnerStatus(struct OptionSettings *dest) {
-    MIi_CpuCopy16(&gSaveData->mMainData->mOwnerStatus, dest, 0x54);
+    MIi_CpuCopy16(&gSaveData->mMainData->mOwnerStatus, dest, sizeof(struct OptionSettings));
 }
 
 void SetOwnerStatus(struct OptionSettings *status) {
     struct RegistrySaveData *registry;
 
     registry = gSaveData->mMainData;
-    MIi_CpuCopy16(status, &registry->mOwnerStatus, 0x54);
+    MIi_CpuCopy16(status, &registry->mOwnerStatus, sizeof(struct OptionSettings));
     registry->mDirtyFlags |= 1;
 }
 
@@ -167,7 +166,7 @@ BOOL TryFinishInteriorOrder(void) {
     status = &registry->mOwnerStatus;
     if (status->mOrderedInterior != 0xffff) {
         ReadRtcDateAndTime(&date, &time);
-        if ((MeasureSecondsSinceStamp(&status->mOrderStamp, &date, &time)) >= (INTERIOR_ORDER_SECONDS)) {
+        if (MeasureSecondsSinceStamp(&status->mOrderStamp, &date, &time) >= INTERIOR_ORDER_SECONDS) {
             status->mInterior = status->mOrderedInterior;
             status->mOrderedInterior = 0xffff;
             finished = TRUE;

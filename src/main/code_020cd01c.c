@@ -6,7 +6,7 @@
 #include "reset_interrupts_halt_5.h"
 #include "main/code_020d0928.h"
 
-const s32 gDaysInMonth[13] = {0, 0x1f, 0x1c, 0x1f, 0x1e, 0x1f, 0x1e, 0x1f, 0x1f, 0x1e, 0x1f, 0x1e, 0x1f};
+const s32 gDaysInMonth[13] = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
 
 struct FriendProfile *GetFriendRecord(s32 index) {
     return &gSaveData->mRecordData->mRecords[(s16) index];
@@ -116,7 +116,7 @@ BOOL IsTimeStampValid(struct TimeStamp *stamp) {
         time.mHour = stamp->mHour;
         time.mMinute = stamp->mMinute;
         time.mSecond = stamp->mSecond;
-        valid = IsRtcDateValid(&date) != FALSE && IsRtcTimeValid(&time) != FALSE;
+        valid = IsRtcDateValid(&date) && IsRtcTimeValid(&time);
     }
     return valid;
 }
@@ -148,7 +148,7 @@ static inline BOOL IsLeapYear(s32 year) {
 
     leap = FALSE;
     fullYear = year + CLOCK_BASE_YEAR;
-    if ((fullYear & 3) == 0 && fullYear % 0x64 != 0 || fullYear % 0x190 == 0) {
+    if ((fullYear & 3) == 0 && fullYear % 100 != 0 || fullYear % 400 == 0) {
         leap = TRUE;
     }
     return leap;
@@ -200,7 +200,7 @@ static inline s32 SumYearDays(u32 fromYear, u32 toYear) {
     endYear = toYear + CLOCK_BASE_YEAR;
     if (fromYear < toYear) {
         for (; i <= endYear - 1; i++) {
-            days += 0x16d;
+            days += 365;
             if (IsLeapYear(i)) {
                 days++;
             }

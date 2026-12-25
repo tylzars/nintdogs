@@ -31,14 +31,14 @@ void SetWalkData(struct StoredWalkData *source) {
 }
 
 void CopyStoredVoice(struct VoiceClip *outVoice) {
-    MIi_CpuCopy16(&gSaveData->mVoiceData->mVoice, outVoice, 0x4e38);
+    MIi_CpuCopy16(&gSaveData->mVoiceData->mVoice, outVoice, sizeof(struct VoiceClip));
 }
 
 void SetStoredVoice(struct VoiceClip *voice) {
     struct VoiceSaveData *data;
 
     data = gSaveData->mVoiceData;
-    MIi_CpuCopy16(voice, &data->mVoice, 0x4e38);
+    MIi_CpuCopy16(voice, &data->mVoice, sizeof(struct VoiceClip));
     data->mDirtyFlags |= 1;
 }
 

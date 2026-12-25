@@ -13,12 +13,8 @@
 #include "code_020a60fc.h"
 
 void UpdateDogCamera(struct DogCamera *camera, struct FieldCamera *fieldCamera) {
-    s32 newMode;
-    s32 curMode;
     s32 state;
-    s32 newState;
     s32 dogIndex;
-    s32 viewState;
     struct ItemObject *item;
     s32 aspect18;
     struct ItemObject *item21;
@@ -31,7 +27,6 @@ void UpdateDogCamera(struct DogCamera *camera, struct FieldCamera *fieldCamera) 
     s32 easeTimer;
     s32 elapsed;
     s32 ratio;
-    s32 blend;
     struct CameraView pulled;
     struct CameraView goal;
     Vec3 orbitPos2;
@@ -61,8 +56,7 @@ void UpdateDogCamera(struct DogCamera *camera, struct FieldCamera *fieldCamera) 
     mode = camera->mMode;
     if (mode != camera->mNextMode) {
         camera->mMode = camera->mNextMode;
-        newMode = camera->mMode;
-        switch (newMode) {
+        switch (camera->mMode) {
             case 1:
                 SetupDogCameraMode1(camera);
                 break;
@@ -89,8 +83,7 @@ void UpdateDogCamera(struct DogCamera *camera, struct FieldCamera *fieldCamera) 
                 break;
         }
     }
-    curMode = camera->mMode;
-    switch (curMode) {
+    switch (camera->mMode) {
         case 1:
             UpdateDogCameraMode1(camera);
             break;
@@ -124,8 +117,7 @@ void UpdateDogCamera(struct DogCamera *camera, struct FieldCamera *fieldCamera) 
         camera->mPrevDogIndex = camera->mDogIndex;
         camera->mDogIndex = camera->mNextDogIndex;
         camera->mBlendKind = camera->mNextBlendKind;
-        newState = camera->mState;
-        switch (newState) {
+        switch (camera->mState) {
             case DOG_CAMERA_STATE_RANDOM_ITEM:
                 RandomizeItemView();
                 break;
@@ -173,8 +165,7 @@ void UpdateDogCamera(struct DogCamera *camera, struct FieldCamera *fieldCamera) 
         }
     }
     goal = camera->mView;
-    viewState = camera->mState;
-    switch (viewState) {
+    switch (camera->mState) {
         case DOG_CAMERA_STATE_ALL_DOGS:
             GetCameraOrbitViewPos(&orbitPos2);
             ComputeAllDogsView(&goal, &orbitPos2, GetFieldCamera()->mCamera.mAspect);
@@ -309,8 +300,7 @@ void UpdateDogCamera(struct DogCamera *camera, struct FieldCamera *fieldCamera) 
         camera->mView = goal;
         camera->mCutRequested = FALSE;
     } else {
-        blend = camera->mBlendKind;
-        switch (blend) {
+        switch (camera->mBlendKind) {
             case CAMERA_BLEND_CUT:
                 camera->mView = goal;
                 break;

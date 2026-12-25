@@ -51,7 +51,7 @@ struct MessageIdSection {
 };
 
 s32 ClearMessageFiles(void);
-void LocateMessageSections(void *outFile, void *fileData);
+void LocateMessageSections(struct MessageFile *file, void *fileData);
 u16 *GetMessageText(struct MessageFile *file, s32 index);
 u16 *GetMessageTextById(struct MessageFile *file, s32 messageId, s32 variant);
 void CopyMessageTextEx(struct MessageFile *file, s32 messageId, s32 variant, void *buffer, u32 size, s32 maxChars);

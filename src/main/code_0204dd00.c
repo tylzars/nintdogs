@@ -24,8 +24,7 @@ static inline s32 GetDogSmellHeightLevel_inline(struct DogObject *dog) {
     return 0;
 }
 
-void UpdateDogSmellAtDog(struct DogObject *dog, void *other, BOOL usesSecondPoint, s32 moveKind,
-                         BOOL picksSmellBySide) {
+void UpdateDogSmellAtDog(struct DogObject *dog, void *other, BOOL smellsTail, s32 moveKind, BOOL picksSmellBySide) {
     Vec3 otherPos;
     Vec3 otherSide;
     Vec3 otherFront;
@@ -41,7 +40,7 @@ void UpdateDogSmellAtDog(struct DogObject *dog, void *other, BOOL usesSecondPoin
     if (!other) {
         return;
     }
-    if (usesSecondPoint) {
+    if (smellsTail) {
         GetDogTailOffsetPos(other, &dog->mLookTargetPos);
     } else {
         GetDogHeadFrontPos(other, &dog->mLookTargetPos);

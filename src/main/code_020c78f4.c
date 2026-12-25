@@ -23,7 +23,6 @@ void UpdateDogLoader(struct DogLoader *loader) {
     s16 i;
     struct DogAnmSlot *slot;
     s32 (*loadCallback)();
-    s32 state;
     void *modelHeap;
     FSFile *file;
     s32 (*releaseCallback)();
@@ -42,8 +41,7 @@ void UpdateDogLoader(struct DogLoader *loader) {
         }
         slot++;
     }
-    state = loader->mState;
-    switch (state) {
+    switch (loader->mState) {
         case DOG_LOADER_STATE_READ:
             FinishDogArcLoad(loader);
             return;
@@ -157,12 +155,10 @@ void SwapDogAnimBuffer(struct DogLoader *loader, s32 slot) {
 }
 
 // Drops one use of the slot's buffer and forgets its animation when unused.
-void ReleaseDogAnimBuffer(void *object, s32 slot) {
-    struct DogLoader *loader;
+void ReleaseDogAnimBuffer(struct DogLoader *loader, s32 slot) {
     struct DogAnmSlot *entry;
     struct DogAnmBuffer *buffer;
 
-    loader = object;
     entry = &loader->mAnmSlots[(s16) slot];
     buffer = entry->mBuffers[entry->mBufferIndex];
     if (!buffer) {
@@ -174,11 +170,9 @@ void ReleaseDogAnimBuffer(void *object, s32 slot) {
     }
 }
 
-void *GetNextDogAnm(void *object, s32 slot) {
-    struct DogLoader *loader;
+void *GetNextDogAnm(struct DogLoader *loader, s32 slot) {
     struct DogAnmSlot *entry;
 
-    loader = object;
     entry = &loader->mAnmSlots[(s16) slot];
     return GetFileEntryByIndex((NNSG3dResFileHeader *) entry->mBuffers[entry->mBufferIndex ^ 1], 0);
 }

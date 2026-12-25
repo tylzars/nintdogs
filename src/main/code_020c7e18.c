@@ -16,7 +16,7 @@
 
 char *gDogArcMountName = "DFC";
 
-s32 gDogAnmFileIdsReady;
+BOOL gDogAnmFileIdsReady;
 struct DogAnmBuffer *gDogAnmBufferPool;
 FSFileID gDogAnmFileIds[0x267];
 
@@ -27,18 +27,18 @@ void InitDogAnmFileIds(void) {
     FSFileID *fileId;
     char path[132];
 
-    if (gDogAnmFileIdsReady != 0) {
+    if (gDogAnmFileIdsReady) {
         return;
     }
     for (animId = 0; animId < 0x267; animId++) {
         fileId = &gDogAnmFileIds[animId];
         entry = &gDogAnimData[animId];
-        if (entry->mIsInArchive == 0) {
+        if (!entry->mIsInArchive) {
             snprintf(path, 0x80, "/Dog/Anm/Load/%s.nsbca", entry->mFileName);
             ConvertPathToFileID(fileId, path);
         }
     }
-    gDogAnmFileIdsReady = 1;
+    gDogAnmFileIdsReady = TRUE;
 }
 
 void NopDogAnmBufferCallback(void) {}
@@ -47,15 +47,13 @@ void NopDogAnmBufferCallback(void) {}
 void CreateDogAnmBufferPool(NNSFndHeapHandle heap, s32 dogCount) {
     struct DogAnmBuffer *pool;
     s16 i;
-    struct DogAnmBuffer *buffers;
     struct DogAnmBuffer *buffer;
 
     pool = HeapAlloc(heap, 8);
     pool->mBufferCount = (dogCount << 2) + 1;
     pool->mBuffers = HeapAlloc(heap, (pool->mBufferCount * sizeof(struct DogAnmBuffer)));
     for (i = 0; i < pool->mBufferCount; i++) {
-        buffers = pool->mBuffers;
-        buffer = &buffers[i];
+        buffer = &pool->mBuffers[i];
         {
             vu32 fill = 0;
             MIi_CpuClearFast(fill, buffer, 0x5000);
@@ -82,7 +80,7 @@ struct DogLoader *CreateDogLoader(void *heap, s32 *modelHeap, s32 objectSize, s3
     void *recordHeap;
     struct DogAnmSlot *slot;
 
-    loader = HeapAlloc(heap, 0x108);
+    loader = HeapAlloc(heap, sizeof(*loader));
     loader->mState = DOG_LOADER_STATE_IDLE;
     loader->mUploadFlags = 0;
     InitFile(&loader->mArcFile);
@@ -125,10 +123,7 @@ struct DogLoader *CreateDogLoader(void *heap, s32 *modelHeap, s32 objectSize, s3
     return loader;
 }
 
-void AddDogLoaderToView(void *loaderPtr, struct DogObject *view) {
-    struct DogLoader *loader;
-
-    loader = loaderPtr;
+void AddDogLoaderToView(struct DogLoader *loader, struct DogObject *view) {
     AddView3dNode(view, &loader->mNode);
 }
 

@@ -14,10 +14,10 @@ static inline void RotateCellsToNextPlace(s32 layer, u16 cell, s32 count) {
     firstY = GetCellLayoutY(layer, cell);
     for (slot = 0; slot < count - 1; slot++) {
         value = GetCellLayoutX(layer, (u16) (cell + slot));
-        SetCellLayoutPos(layer, (u16) (u32) (cell + slot), value, GetCellLayoutY(layer, (u16) (cell + slot + 1)));
+        SetCellLayoutPos(layer, (u16) (cell + slot), value, GetCellLayoutY(layer, (u16) (cell + slot + 1)));
     }
     value = cell + count - 1;
-    SetCellLayoutPos(layer, (u16) value, GetCellLayoutX(layer, (u16) (u32) value), firstY);
+    SetCellLayoutPos(layer, (u16) value, GetCellLayoutX(layer, (u16) value), firstY);
 }
 
 static inline void ApplyScrollListShift(struct ScrollList *list) {
@@ -88,10 +88,10 @@ void UpdateScrollListDrag(struct ScrollList *list) {
         if (touchX >= rectX - halfWidth - 0x1e && touchX <= rectX + halfWidth + 0x1e) {
             isOutsideX = FALSE;
         }
-        if (!isOutsideX && touchY >= (rect->mAxisY.mPosition) - halfHeight - 0x1e) {
+        if (!isOutsideX && touchY >= rect->mAxisY.mPosition - halfHeight - 0x1e) {
             isAbove = FALSE;
         }
-        if (!isAbove && touchY <= halfHeight + (rect->mAxisY.mPosition) + 0x1e) {
+        if (!isAbove && touchY <= halfHeight + rect->mAxisY.mPosition + 0x1e) {
             isOutside = FALSE;
         }
         if (!isOutside) {

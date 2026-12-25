@@ -8,34 +8,34 @@ void ComputeVoiceBandLevels(struct VoicePattern *pattern, s16 *samples, u32 samp
     s32 bandPeaks[8];
     u8 history[3][8];
     u32 samplesDone;
-    s32 position;
+    s32 framePosition;
     s32 frameEnd;
     s32 frameStep;
     s32 chunkSize;
-    u8 k;
-    s32 y;
+    u8 historyIndex;
+    s32 peakLevel;
     s32 noiseSum;
-    s32 minLow;
-    s32 x;
-    s32 z;
+    s32 lowestBin;
+    s32 peak;
+    s32 gain;
     s32 floorPeak;
     u32 frameIndex;
     s32 i;
     s32 j;
-    s32 lowPeak;
+    s32 lowBandsPeak;
     u8 level;
 
-    position = 0;
-    k = 0;
+    framePosition = 0;
+    historyIndex = 0;
     chunkSize = 128;
     frameIndex = 0;
     noiseSum = 0;
     if (sampleCount <= 8000) {
         for (i = 0; i < 8; i++) {
-            bandPeaks[i] = position;
-            history[0][i] = position;
-            history[1][i] = position;
-            history[2][i] = position;
+            bandPeaks[i] = framePosition;
+            history[0][i] = framePosition;
+            history[1][i] = framePosition;
+            history[2][i] = framePosition;
         }
     }
     for (i = 0; i < 8; i++) {
@@ -47,7 +47,7 @@ void ComputeVoiceBandLevels(struct VoicePattern *pattern, s16 *samples, u32 samp
         chunkSize = FROM_FIXED12(frameStep) + 1;
     }
     for (samplesDone = 0; samplesDone < sampleCount; samples += chunkSize, samplesDone += chunkSize) {
-        x = 0;
+        peak = 0;
         if (frameIndex >= 30) {
             OS_Terminate();
         }
@@ -55,25 +55,25 @@ void ComputeVoiceBandLevels(struct VoicePattern *pattern, s16 *samples, u32 samp
             ComputeVoiceSpectrum(samples);
         }
         for (i = 1; i < 17; i++) {
-            if (x < gVoiceSpectrum.mBins[i]) {
-                x = gVoiceSpectrum.mBins[i];
+            if (peak < gVoiceSpectrum.mBins[i]) {
+                peak = gVoiceSpectrum.mBins[i];
             }
         }
-        if (x >= 128) {
-            y = 255;
-        } else if (x > 42) {
-            y = x * 255 / 128;
+        if (peak >= 128) {
+            peakLevel = 255;
+        } else if (peak > 42) {
+            peakLevel = peak * 255 / 128;
         }
-        if (x > 42) {
-            z = FX_Div(TO_FIXED12(y), TO_FIXED12(x));
+        if (peak > 42) {
+            gain = FX_Div(TO_FIXED12(peakLevel), TO_FIXED12(peak));
             for (j = 0; j < 32; j++) {
-                gVoiceSpectrum.mBins[j] = FROM_FIXED12(MUL_FIXED12_ROUNDED(z, TO_FIXED12(gVoiceSpectrum.mBins[j])));
+                gVoiceSpectrum.mBins[j] = FROM_FIXED12(MUL_FIXED12_ROUNDED(gain, TO_FIXED12(gVoiceSpectrum.mBins[j])));
                 if (gVoiceSpectrum.mBins[j] > 255) {
                     gVoiceSpectrum.mBins[j] = 255;
                 }
             }
         }
-        if (x > 42) {
+        if (peak > 42) {
             for (i = 1; i < 32; i++) {
                 switch (i) {
                     case 1:
@@ -166,16 +166,16 @@ void ComputeVoiceBandLevels(struct VoicePattern *pattern, s16 *samples, u32 samp
                 }
             }
         }
-        minLow = 0xffff;
+        lowestBin = 0xffff;
         for (i = 1; i < 4; i++) {
-            if (minLow > gVoiceSpectrum.mBins[i]) {
-                minLow = gVoiceSpectrum.mBins[i];
+            if (lowestBin > gVoiceSpectrum.mBins[i]) {
+                lowestBin = gVoiceSpectrum.mBins[i];
             }
         }
-        noiseSum += minLow;
-        position += 0x80000;
-        if (position >= frameEnd) {
-            lowPeak = bandPeaks[0] > bandPeaks[1] ? bandPeaks[0] : bandPeaks[1];
+        noiseSum += lowestBin;
+        framePosition += 0x80000;
+        if (framePosition >= frameEnd) {
+            lowBandsPeak = bandPeaks[0] > bandPeaks[1] ? bandPeaks[0] : bandPeaks[1];
             for (i = 0; i < 8; i++) {
                 switch (i) {
                     case 0:
@@ -199,10 +199,10 @@ void ComputeVoiceBandLevels(struct VoicePattern *pattern, s16 *samples, u32 samp
                         } else {
                             bandPeaks[i] = 0;
                         }
-                        if (bandPeaks[i] > lowPeak) {
+                        if (bandPeaks[i] > lowBandsPeak) {
                             bandPeaks[i] = 255;
                         } else {
-                            bandPeaks[i] = bandPeaks[i] * 255 / lowPeak;
+                            bandPeaks[i] = bandPeaks[i] * 255 / lowBandsPeak;
                         }
                         break;
                     case 5:
@@ -211,10 +211,10 @@ void ComputeVoiceBandLevels(struct VoicePattern *pattern, s16 *samples, u32 samp
                         } else {
                             bandPeaks[i] = 0;
                         }
-                        if (bandPeaks[i] > lowPeak) {
+                        if (bandPeaks[i] > lowBandsPeak) {
                             bandPeaks[i] = 255;
                         } else {
-                            bandPeaks[i] = bandPeaks[i] * 255 / lowPeak;
+                            bandPeaks[i] = bandPeaks[i] * 255 / lowBandsPeak;
                         }
                         break;
                     case 2:
@@ -245,8 +245,9 @@ void ComputeVoiceBandLevels(struct VoicePattern *pattern, s16 *samples, u32 samp
             for (i = 0; i < 8; i++) {
                 level = bandPeaks[i] >> 4;
                 if (sampleCount <= 8000) {
-                    history[k][i] = level;
+                    history[historyIndex][i] = level;
                 } else if (i % 2 == 0) {
+                    // two 4-bit band levels to a byte, the even band in the low half
                     pattern->mBandLevels[frameIndex].mLevels[i / 2] = level;
                 } else {
                     pattern->mBandLevels[frameIndex].mLevels[i / 2] |= level << 4;
@@ -264,9 +265,9 @@ void ComputeVoiceBandLevels(struct VoicePattern *pattern, s16 *samples, u32 samp
                         }
                     }
                 }
-                k++;
-                if (k > 2) {
-                    k = 0;
+                historyIndex++;
+                if (historyIndex > 2) {
+                    historyIndex = 0;
                 }
             }
             frameIndex++;

@@ -67,8 +67,8 @@ char *gSceneDirArchiveNames[9] = {gNinviewNarcName, gGametitleNarcName, gContact
 // Reads one of the /Scene/ archives into the heap and mounts it.
 void LoadSceneDirArchive(void *heap, s32 dirIndex) {
     NNSiFndArchiveHeader *header;
-    s32 arcName;
-    enum { K0 } prefix;
+    char *arcName;
+    enum { PATH_PREFIX_NONE } prefix;
     s32 size;
     char *mountName;
     FSArchive *archive;
@@ -77,8 +77,8 @@ void LoadSceneDirArchive(void *heap, s32 dirIndex) {
     FSFile file;
 
     gFileManager.mFileManager->mSceneDirIndex = dirIndex;
-    arcName = (s32) gSceneDirArchiveNames[dirIndex];
-    prefix = K0;
+    arcName = gSceneDirArchiveNames[dirIndex];
+    prefix = PATH_PREFIX_NONE;
     if (prefix != 0) {
         snprintf(path, 0x40, "/Scene/%s_%s", prefix, arcName);
     } else {
@@ -135,7 +135,7 @@ void *InitFileManager(void *heap) {
     void *table;
     u32 timeSize;
 
-    manager = HeapAlloc(heap, 0x1c);
+    manager = HeapAlloc(heap, sizeof(*manager));
     if (!manager) {
         return manager;
     }
@@ -166,7 +166,7 @@ void *InitFileManager(void *heap) {
         FS_CloseFile(&timeFile);
         manager->mBuildTime = timeText;
         end = (u8 *) timeText;
-        while (*end != 0xd && *end != 0) {
+        while (*end != '\r' && *end != '\0') {
             end++;
         }
         *end = 0;
@@ -184,7 +184,7 @@ u8 *GetSystemIni(void) {
 void *LoadFieldModel(NNSFndHeapHandle heap, s32 field) {
     void *model;
     char *name;
-    enum { K0 } prefix;
+    enum { PATH_PREFIX_NONE } prefix;
     u32 size;
     char path[64];
     FSFile file;
@@ -195,7 +195,7 @@ void *LoadFieldModel(NNSFndHeapHandle heap, s32 field) {
     info = &gFieldTable[field];
     name = info->mModelName;
     if (name != NULL) {
-        prefix = K0;
+        prefix = PATH_PREFIX_NONE;
         if (prefix != 0) {
             snprintf(path, 0x40, "/Field/%s_%s.nsbmd", prefix, name);
         } else {

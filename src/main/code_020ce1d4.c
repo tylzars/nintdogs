@@ -145,16 +145,14 @@ BOOL AddSenderKindUnlock(struct ProfileId *sender, u8 *mac, s32 senderKind, s32 
     added = FALSE;
     itemId = 0xffff;
     switch (senderKind) {
-        default:
-            if (senderKind == 2) {
-                itemId = gSenderKind2UnlockItemId;
-            }
-            break;
         case 0:
             itemId = gSenderKind0UnlockItemId;
             break;
         case 1:
             itemId = gSenderKind1UnlockItemId;
+            break;
+        case 2:
+            itemId = gSenderKind2UnlockItemId;
             break;
     }
     if (itemId != 0xffff) {

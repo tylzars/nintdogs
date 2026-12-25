@@ -44,6 +44,7 @@ void UpdateParticleEmitter(struct SPLManager *mgr, struct ParticleEmitter *emtr,
     animCount = 0;
     flags = header->mFlags;
     behaviorCount = resource->mBehaviorCount;
+    // velocities keep dragFactor / 512 of their value each frame
     dragFactor = header->mDragFactor + 0x180;
     emitFrameCount = header->mEmitFrameCount;
     if ((emitFrameCount == 0 || emtr->mAge < emitFrameCount) && emtr->mAge % emtr->mEmitInterval == 0) {
@@ -188,8 +189,7 @@ void UpdateParticleEmitter(struct SPLManager *mgr, struct ParticleEmitter *emtr,
     }
     emtr->mAge++;
     callback = emtr->mUpdateCallback;
-    if (callback == NULL) {
-        return;
+    if (callback != NULL) {
+        callback(emtr);
     }
-    callback(emtr);
 }

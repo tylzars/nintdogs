@@ -141,7 +141,7 @@ BOOL UpdateDogBesideTarget(struct DogObject *dog, s32 *lookHeight, BOOL skipsRan
         dog->mAimModes[1 - side] = DOG_AIM_NONE;
         GetDogBodyPoint(other, &dog->mAimPoints[side], aimPoint);
         GetDogBodyPoint(other, &dog->mLookTargetPos, lookPoint);
-        *lookHeight = (&dog->mLookTargetPos)->y;
+        *lookHeight = dog->mLookTargetPos.y;
         SetDogLookTargetPair(dog);
         GetDogBodyPoint(other, &dog->mLookTargetPos, amount);
         GetDogChestPos(other, &otherPoint);
