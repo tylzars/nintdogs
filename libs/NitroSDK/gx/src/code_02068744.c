@@ -17,7 +17,7 @@ void GX_InitGXState(void) {
     gVramBankMasks.mLcdc = 0;
     gVramBankMasks.mBg = 0;
     gVramBankMasks.mObj = 0;
-    gVramBankMasks.mUnk_06 = 0;
+    gVramBankMasks.mArm7 = 0;
     gVramBankMasks.mTex = 0;
     gVramBankMasks.mTexPltt = 0;
     gVramBankMasks.mClearImage = 0;

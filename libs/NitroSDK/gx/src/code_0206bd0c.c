@@ -17,9 +17,9 @@ u8 *gClearImageLoadBase;
 u32 gTextureLoadBankMask;
 u32 sTex;
 
-extern const Unk0206c1f8 gTextureBlockTable[16];
+extern const TextureBlockEntry gTextureBlockTable[16];
 
-const Unk0206c1f8 gTextureBlockTable[16] = {
+const TextureBlockEntry gTextureBlockTable[16] = {
     {0, 0, 0},      {0x6800, 0, 0},         {0x6820, 0, 0},         {0x6800, 0, 0},
     {0x6840, 0, 0}, {0x6800, 0x6840, 0x20}, {0x6820, 0, 0},         {0x6800, 0, 0},
     {0x6860, 0, 0}, {0x6800, 0x6860, 0x20}, {0x6820, 0x6860, 0x20}, {0x6800, 0x6860, 0x40},
@@ -29,9 +29,9 @@ void GX_BeginLoadTex(void) {
     s32 r = GX_ResetBankForTex();
 
     gTextureLoadBankMask = r;
-    sTexLCDCBlk1 = gTextureBlockTable[r].mUnk_00 << 12;
-    sTex = gTextureBlockTable[r].mUnk_02 << 12;
-    sTexLCDCBlk2 = gTextureBlockTable[r].mUnk_04 << 12;
+    sTexLCDCBlk1 = gTextureBlockTable[r].mFirstBase << 12;
+    sTex = gTextureBlockTable[r].mSecondBase << 12;
+    sTexLCDCBlk2 = gTextureBlockTable[r].mFirstSize << 12;
 }
 
 extern u32 GXi_DmaId;

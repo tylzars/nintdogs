@@ -47,7 +47,7 @@ void CARDi_ReadRom(u32 dma, u32 src, u8 *dst, u32 len, void (*callback)(void *),
     v1->mFlag |= ACCESS_FLAG_BUSY;
     OS_RestoreInterrupts(v3);
     v1->mDma = dma;
-    v1->mSrc = src + data_0214f200;
+    v1->mSrc = src + gRomBaseOffset;
     v1->mDst = dst;
     v1->mLen = len;
     v1->mCallback = callback;
@@ -87,7 +87,7 @@ void CARD_Init(void) {
     v1->mDma = -1;
     v1->mCallback = NULL;
     v1->mCallbackArg = NULL;
-    data_0214f200 = 0;
+    gRomBaseOffset = 0;
     CARDi_InitCommon();
     gCardRomStat.mReadFunc = ReadCard;
     CARD_InitPulledOutCallback();
@@ -153,7 +153,7 @@ void WriteBackupTask(CARDiCommon *common) {
             len = 0x100;
         }
         MI_CpuCopy8((u8 *) volCommon->mSrc, buf, len);
-        func_0208022c(buf, len);
+        DC_FlushRange(buf, len);
         DC_WaitWriteBufferEmpty();
         common->mCmd->mUnk_0c = buf;
         common->mCmd->mUnk_10 = volCommon->mDst;

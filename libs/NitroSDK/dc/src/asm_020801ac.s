@@ -2,9 +2,9 @@
     .arm
 
 // Writes back and invalidates the whole data cache line by line, by set and way, with interrupts off around each line.
-    .global func_020801ac
-    .type func_020801ac, @function
-func_020801ac:
+    .global DC_FlushAll
+    .type DC_FlushAll, @function
+DC_FlushAll:
     // save r4; r3 = the status register, r4 = the same with IRQ disabled (bit 7)
     stmfd sp!, {r4}
     mrs r3, cpsr
@@ -31,4 +31,4 @@ func_020801ac_each_set:
     bne func_020801ac_each_way
     ldmfd sp!, {r4}
     bx lr
-    .size func_020801ac, . - func_020801ac
+    .size DC_FlushAll, . - DC_FlushAll

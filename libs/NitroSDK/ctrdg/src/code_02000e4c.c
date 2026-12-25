@@ -7,8 +7,8 @@ void CTRDGi_PulledOutCallback(s32 tag, s32 data) {
 
     if ((data & 0x3f) == 0x11) {
         v1 = 0;
-        if (data_0214cbcc != 0) {
-            v1 = data_0214cbcc(v1);
+        if (gCartridgePulledOutCallback != 0) {
+            v1 = gCartridgePulledOutCallback(v1);
         }
         if (v1 != 0) {
             CTRDG_TerminateForPulledOut();

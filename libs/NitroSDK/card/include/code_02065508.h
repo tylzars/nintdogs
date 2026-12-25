@@ -26,4 +26,4 @@ void CARD_WaitRomAsync(void);
 void CARDi_ReadRom(u32 dma, u32 src, u8 *dst, u32 len, void (*callback)(void *), void *callbackArg, s32 isAsync);
 void CARDi_ReadRomSyncCore(CARDiCommon *taskCommon);
 
-extern s32 data_0214f200;
+extern s32 gRomBaseOffset;

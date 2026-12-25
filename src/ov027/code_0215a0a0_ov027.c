@@ -115,7 +115,7 @@ void InitCompeTextScreen(void) {
     InitDisplayFromSettings(display);
     gCompeTextScreen->mView3d = CreateCompeTextView3d(heap);
     GX_LoadBGPltt(gCompeTextPalette, 0, 0x20);
-    func_0208022c(gCompeTextScreen->mScreenMap, 0x600);
+    DC_FlushRange(gCompeTextScreen->mScreenMap, 0x600);
     GX_LoadBG2Scr(gCompeTextScreen->mScreenMap, 0, 0x600);
     WaitIrqAndTurnOnDisplays();
 }
@@ -141,7 +141,7 @@ void UploadCompeText(void) {
     struct SizedTextCanvas *textChars;
 
     textChars = gCompeTextScreen->mTextChars;
-    func_0208022c(textChars->mCanvas.mCharBase, textChars->mCharSize);
+    DC_FlushRange(textChars->mCanvas.mCharBase, textChars->mCharSize);
     UploadTextCanvas(gCompeTextScreen->mTextChars, 0, 0);
 }
 
@@ -169,7 +169,7 @@ s32 RunCompeTextScreen(void) {
         }
         FinishDisplayFrame();
         textChars = gCompeTextScreen->mTextChars;
-        func_0208022c(textChars->mCanvas.mCharBase, textChars->mCharSize);
+        DC_FlushRange(textChars->mCanvas.mCharBase, textChars->mCharSize);
         UploadTextCanvas(gCompeTextScreen->mTextChars, 0, 0);
         RecordFrameTimes();
     } while (running != 0);

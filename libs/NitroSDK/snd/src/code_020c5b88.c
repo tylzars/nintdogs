@@ -2,7 +2,7 @@
 
 AlarmCallbackInfo sCallbackTable[8];
 
-void func_0208022c(const void *a0, u32 a1);
+void DC_FlushRange(const void *a0, u32 a1);
 
 // Clears the status words, the tick counters and sets every variable to -1, then writes the area back to memory.
 void SNDi_InitSharedWork(SNDSharedWork *work) {
@@ -22,7 +22,7 @@ void SNDi_InitSharedWork(SNDSharedWork *work) {
     for (variableNo = 0; variableNo < 16; variableNo++) {
         work->mGlobalVariable[variableNo] = -1;
     }
-    func_0208022c(work, 0x280);
+    DC_FlushRange(work, 0x280);
 }
 
 // Clears the handler, argument and id of each of the 8 alarm table entries.

@@ -1,7 +1,7 @@
 #include "card_rom_read_and_dma.h"
 #include "code_020653c8.h"
 
-s32 data_0214f200;
+s32 gRomBaseOffset;
 RomStat gCardRomStat __attribute__((aligned(32)));
 void MIi_CardDmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size);
 void CARDi_SetRomOp(u32 cmd1, u32 cmd2);

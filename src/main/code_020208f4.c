@@ -2377,7 +2377,7 @@ void InitOrReleaseDog(struct DogLoader *loader, s32 isRelease) {
         ConcatMtx43(&dog->mModelObject.mModelMtx, &dog->mScaleMtx, &dog->mWorldMtx);
         SetVec3_inline(&dog->mWorldMtx.mRows[3], dog->mModelObject.mPos.x, dog->mModelObject.mPos.y,
                        dog->mModelObject.mPos.z);
-        func_02066fe4(&dog->mModelObject.mModelMtx, &dog->mInverseModelMtx);
+        TransposeMtx43AndClearTrans(&dog->mModelObject.mModelMtx, &dog->mInverseModelMtx);
         SetVec3_inline(&dog->mInverseModelMtx.mRows[3], -dog->mModelObject.mPos.x, -dog->mModelObject.mPos.y,
                        -dog->mModelObject.mPos.z);
         dog->mMoveState = 1;
@@ -17519,7 +17519,7 @@ void UpdateDog(void *object) {
     ConcatMtx43(&dog->mModelObject.mModelMtx, &dog->mScaleMtx, &dog->mWorldMtx);
     SetVec3_inline(&dog->mWorldMtx.mRows[3], dog->mModelObject.mPos.x, dog->mModelObject.mPos.y,
                    dog->mModelObject.mPos.z);
-    func_02066fe4(&dog->mModelObject.mModelMtx, &dog->mInverseModelMtx);
+    TransposeMtx43AndClearTrans(&dog->mModelObject.mModelMtx, &dog->mInverseModelMtx);
     SetVec3_inline(&dog->mInverseModelMtx.mRows[3], -dog->mModelObject.mPos.x, -dog->mModelObject.mPos.y,
                    -dog->mModelObject.mPos.z);
     dog->mCollisionPos.x = (dog->mNeckPos.x + dog->mPos.x) >> 1;

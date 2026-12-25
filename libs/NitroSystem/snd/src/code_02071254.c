@@ -74,8 +74,8 @@ s32 func_02071560(s32 a0, void *a1, void *a2, u32 a3, s32 a4, u32 a5, u32 a6, u3
     v2 = 0;
     v3 = -1;
     v1 = &sCapParam;
-    func_0208022c(a1, a3);
-    func_0208022c(a2, a3);
+    DC_FlushRange(a1, a3);
+    DC_FlushRange(a2, a3);
     v4 = a4 == 1;
     v5 = 0x00ffb0ff / a8;
     if (a13 != 0) {
@@ -211,8 +211,8 @@ void func_02071364(void) {
         vu32 v3 = 0;
         MIi_CpuClear32(v3, v1->mBufferR, v1->mBufLen);
     }
-    func_0208022c(v1->mBufferL, v1->mBufLen);
-    func_0208022c(v1->mBufferR, v1->mBufLen);
+    DC_FlushRange(v1->mBufferL, v1->mBufLen);
+    DC_FlushRange(v1->mBufferR, v1->mBufLen);
     SND_StartTimer(v1->mPlayChBitMask, v1->mCapBitMask, v1->mAlarmNo >= 0 ? 1 << v1->mAlarmNo : 0, 0);
 }
 

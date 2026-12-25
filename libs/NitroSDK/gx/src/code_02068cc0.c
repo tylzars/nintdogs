@@ -11,5 +11,5 @@ s32 GetClearImageVramBanks(void) {
 }
 
 s32 GetArm7VramBanks(void) {
-    return gVramBankMasks.mUnk_06;
+    return gVramBankMasks.mArm7;
 }

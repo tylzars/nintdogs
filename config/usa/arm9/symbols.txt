@@ -1929,7 +1929,7 @@ CARDi_PulledOutCallback kind:function(arm,size=0x6c) addr:0x02066588
 CARD_InitPulledOutCallback kind:function(arm,size=0x38) addr:0x020665f4
 CPi_RestoreContext kind:function(arm,size=0x6c) addr:0x0206662c
 CP_SaveContext kind:function(arm,size=0x74) addr:0x02066698
-func_0206670c kind:function(thumb,size=0xc) addr:0x0206670c
+SetScaleMtx22 kind:function(thumb,size=0xc) addr:0x0206670c
 MTX_Rot22_ kind:function(thumb,size=0xc) addr:0x02066718
 ComputeMtx22Product kind:function(arm,size=0xb4) addr:0x02066724
 MTX_Identity33_ kind:function(arm,size=0x24) addr:0x020667d8
@@ -1943,7 +1943,7 @@ MTX_RotAxis33 kind:function(arm,size=0x160) addr:0x02066d64
 MTX_ScaleApply33 kind:function(arm,size=0xc4) addr:0x02066ec4
 MTX_Identity43_ kind:function(arm,size=0x28) addr:0x02066f88
 MTX_Copy43To44_ kind:function(arm,size=0x34) addr:0x02066fb0
-func_02066fe4 kind:function(arm,size=0x2c) addr:0x02066fe4
+TransposeMtx43AndClearTrans kind:function(arm,size=0x2c) addr:0x02066fe4
 MTX_Scale43_ kind:function(thumb,size=0x16) addr:0x02067010
 MTX_MultVec43 kind:function(arm,size=0xb4) addr:0x02067028
 MTX_Concat43 kind:function(arm,size=0x220) addr:0x020670dc
@@ -2755,10 +2755,10 @@ UnlockMutex kind:function(arm,size=0x70) addr:0x02080070
 LockMutex kind:function(arm,size=0x8c) addr:0x020800e0
 InitMutex kind:function(arm,size=0x14) addr:0x0208016c
 DC_StoreAll kind:function(arm,size=0x2c) addr:0x02080180
-func_020801ac kind:function(arm,size=0x48) addr:0x020801ac
+DC_FlushAll kind:function(arm,size=0x48) addr:0x020801ac
 DC_InvalidateRange kind:function(arm,size=0x1c) addr:0x020801f4
 DC_StoreRange kind:function(arm,size=0x1c) addr:0x02080210
-func_0208022c kind:function(arm,size=0x30) addr:0x0208022c
+DC_FlushRange kind:function(arm,size=0x30) addr:0x0208022c
 DC_WaitWriteBufferEmpty kind:function(arm,size=0xc) addr:0x0208025c
 IC_InvalidateRange kind:function(arm,size=0x1c) addr:0x02080268
 InitOs kind:function(arm,size=0x4c) addr:0x02080284
@@ -2775,7 +2775,7 @@ OS_EnableProtectionUnit kind:function(arm,size=0x10) addr:0x020806f4
 OS_DisableProtectionUnit kind:function(arm,size=0x10) addr:0x02080704
 OS_SetProtectionRegion1 kind:function(arm,size=0x8) addr:0x02080714
 OS_SetProtectionRegion2 kind:function(arm,size=0x8) addr:0x0208071c
-func_02080724 kind:function(arm,size=0x8) addr:0x02080724
+GetProtectionRegion2 kind:function(arm,size=0x8) addr:0x02080724
 OSi_ExceptionHandler kind:function(arm,size=0x74) addr:0x0208072c
 OSi_GetAndDisplayContext kind:function(arm,size=0x14) addr:0x020807a0
 OSi_SetExContext kind:function(arm,size=0x90) addr:0x020807b4
@@ -5946,7 +5946,7 @@ gMinNormalizeLengthSquared kind:data(any) addr:0x02124d24
 gLoadBgCharFunctions kind:data(any) addr:0x02124d2c
 gDogEffectFrames7 kind:data(any) addr:0x02124d3c
 gDogEffectFrames11 kind:data(any) addr:0x02124d4c
-data_02124d64 kind:data(any) addr:0x02124d64
+gCharClassFlags kind:data(any) addr:0x02124d64
 FX_SinCosTable_ kind:data(any) addr:0x02124e64
 data_02124f64 kind:data(any) addr:0x02124f64
 data_02125064 kind:data(any) addr:0x02125064
@@ -5954,7 +5954,7 @@ data_02125164 kind:data(any) addr:0x02125164
 data_02125264 kind:data(any) addr:0x02125264
 data_02125364 kind:data(any) addr:0x02125364
 data_02128864 kind:data(any) addr:0x02128864
-data_02128e64 kind:data(any) addr:0x02128e64
+FX_AtanTable_ kind:data(any) addr:0x02128e64
 FX_AtanIdxTable_ kind:data(any) addr:0x02128f64
 gTexturePaletteBaseTable kind:data(any) addr:0x02129064
 gTextureBlockTable kind:data(any) addr:0x02129074
@@ -6780,18 +6780,18 @@ gDogMainAnims kind:data(any) addr:0x0213b3e0
 @18635 kind:data(any) addr:0x0213c700 local
 gStdioFiles kind:data(any) addr:0x0213c70c
 @96 kind:data(any) addr:0x0213c7f0 local
-data_0213c7f4 kind:data(any) addr:0x0213c7f4
-data_0213c7f8 kind:data(any) addr:0x0213c7f8
-data_0213c800 kind:data(any) addr:0x0213c800
-data_0213c808 kind:data(any) addr:0x0213c808
+gLocaleTimeFormatHMS kind:data(any) addr:0x0213c7f4
+gLocaleAmPmNames kind:data(any) addr:0x0213c7f8
+gCharConversionFunctions kind:data(any) addr:0x0213c800
+gLocaleDateFormat kind:data(any) addr:0x0213c808
 gCharConversion kind:data(any) addr:0x0213c814
-data_0213c820 kind:data(any) addr:0x0213c820
-data_0213c82c kind:data(any) addr:0x0213c82c
-data_0213c83c kind:data(any) addr:0x0213c83c
-data_0213c84c kind:data(any) addr:0x0213c84c
-data_0213c86c kind:data(any) addr:0x0213c86c
-data_0213c8c4 kind:data(any) addr:0x0213c8c4
-data_0213c938 kind:data(any) addr:0x0213c938
+gLocaleTime12Format kind:data(any) addr:0x0213c820
+gLocaleDateTimeFormat kind:data(any) addr:0x0213c82c
+gLocaleCharInfo kind:data(any) addr:0x0213c83c
+gLocaleTimeStrings kind:data(any) addr:0x0213c84c
+gLocaleDayNames kind:data(any) addr:0x0213c86c
+gLocaleNameOffsets kind:data(any) addr:0x0213c8c4
+gLocaleMonthNames kind:data(any) addr:0x0213c938
 @840 kind:data(any) addr:0x0213c9c0 local
 @841 kind:data(any) addr:0x0213c9c4 local
 @1104 kind:data(any) addr:0x0213c9c8 local
@@ -10413,10 +10413,10 @@ gBestRecordsSceneHandlers kind:data(any) addr:0x0214bcbc
 @5399 kind:data(any) addr:0x0214cb98 local
 SDK_OVERLAY_DIGEST_END kind:data(any) addr:0x0214cba4
 CTRDGi_Work kind:bss addr:0x0214cbc0
-data_0214cbc4 kind:bss addr:0x0214cbc4
-data_0214cbc8 kind:bss addr:0x0214cbc8
-data_0214cbcc kind:bss addr:0x0214cbcc
-data_0214cbe0 kind:bss addr:0x0214cbe0
+gModuleInfoInitStarted kind:bss addr:0x0214cbc4
+gCartridgeInitStarted kind:bss addr:0x0214cbc8
+gCartridgePulledOutCallback kind:bss addr:0x0214cbcc
+gCartridgeHeaderCopy kind:bss addr:0x0214cbe0
 gTouchPanelInitialized kind:bss addr:0x0214cca0
 gTouchPanelState kind:bss addr:0x0214cca4
 micInitialized kind:bss addr:0x0214ccdc
@@ -10424,9 +10424,9 @@ micWork kind:bss addr:0x0214cce0
 gPowerInitialized kind:bss addr:0x0214ccfc
 PMi_SyncFlag kind:bss addr:0x0214cd00
 PMi_SleepEndFlag kind:bss addr:0x0214cd04
-data_0214cd08 kind:bss addr:0x0214cd08
+PMi_PreSleepCallbackList kind:bss addr:0x0214cd08
 PMi_LCDCount kind:bss addr:0x0214cd0c
-data_0214cd10 kind:bss addr:0x0214cd10
+PMi_PostSleepCallbackList kind:bss addr:0x0214cd10
 PMi_Work kind:bss addr:0x0214cd14
 gPowerMutex kind:bss addr:0x0214cd24
 PMi_RegisterBuffer kind:bss addr:0x0214cd38
@@ -10454,11 +10454,11 @@ gSubCircleWipe kind:bss addr:0x0214d758
 gMapToolData kind:bss addr:0x0214da7c
 gDogFieldControl kind:bss addr:0x0214da80
 gDogManager kind:bss addr:0x0214da84
-data_0214da88 kind:bss addr:0x0214da88
-data_0214da8c kind:bss addr:0x0214da8c
-data_0214da90 kind:bss addr:0x0214da90
-data_0214da94 kind:bss addr:0x0214da94
-data_0214da98 kind:bss addr:0x0214da98
+gExitTailCallback kind:bss addr:0x0214da88
+gExitCallback kind:bss addr:0x0214da8c
+gExitFunctionCount kind:bss addr:0x0214da90
+gAborted kind:bss addr:0x0214da94
+gExitFunctions kind:bss addr:0x0214da98
 data_0214db98 kind:bss addr:0x0214db98
 data_0214dbbc kind:bss addr:0x0214dbbc
 data_0214dbe0 kind:bss addr:0x0214dbe0
@@ -10466,34 +10466,34 @@ data_0214dc6c kind:bss addr:0x0214dc6c
 data_0214dc94 kind:bss addr:0x0214dc94
 data_0214dd94 kind:bss addr:0x0214dd94
 data_0214de94 kind:bss addr:0x0214de94
-data_0214df94 kind:bss addr:0x0214df94
-data_0214dfb0 kind:bss addr:0x0214dfb0
-data_0214dfb4 kind:bss addr:0x0214dfb4
-data_0214dfb8 kind:bss addr:0x0214dfb8
+gRaiseHandlers kind:bss addr:0x0214df94
+gGlobalDestructorChain kind:bss addr:0x0214dfb0
+gFloatStatus kind:bss addr:0x0214dfb4
+gFloatTrapTable kind:bss addr:0x0214dfb8
 wmInitialized kind:bss addr:0x0214dfd0
 wm9buf kind:bss addr:0x0214dfd4
 gWirelessRequestQueue kind:bss addr:0x0214dfd8
 data_0214dfec kind:bss addr:0x0214dfec
 gWirelessPortEvent kind:bss addr:0x0214e014
 data_0214e060 kind:bss addr:0x0214e060
-data_0214ea60 kind:bss addr:0x0214ea60
-data_0214ea80 kind:bss addr:0x0214ea80
-data_0214eac0 kind:bss addr:0x0214eac0
+gCardEnabled kind:bss addr:0x0214ea60
+gRequestBlock kind:bss addr:0x0214ea80
+gRomHeaderCopy kind:bss addr:0x0214eac0
 gAccessState kind:bss addr:0x0214ec20
-data_0214f200 kind:bss addr:0x0214f200
+gRomBaseOffset kind:bss addr:0x0214f200
 gCardRomStat kind:bss addr:0x0214f220
 gRemovalSeen kind:bss addr:0x0214f440
 gRemovalCallback kind:bss addr:0x0214f444
 gVramLockId kind:bss addr:0x0214f448
 gSavedDispMode kind:bss addr:0x0214f44c
 gVramBankMasks kind:bss addr:0x0214f450
-data_0214f46c kind:bss addr:0x0214f46c
+gSubBgExtPaletteLoadBankMask kind:bss addr:0x0214f46c
 gObjExtPaletteLoadBase kind:bss addr:0x0214f470
 sOBJExtPltt kind:bss addr:0x0214f474
 gBgExtPaletteLoadBaseOffset kind:bss addr:0x0214f478
 gBgExtPaletteLoadBase kind:bss addr:0x0214f47c
 sBGExtPltt kind:bss addr:0x0214f480
-data_0214f484 kind:bss addr:0x0214f484
+gSubObjExtPaletteLoadBankMask kind:bss addr:0x0214f484
 gClearImageLoadBankMask kind:bss addr:0x0214f488
 sTexLCDCBlk1 kind:bss addr:0x0214f48c
 sTexPltt kind:bss addr:0x0214f490

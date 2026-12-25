@@ -53,7 +53,7 @@ struct CARDiCommon {
     /* 0d4 */ u16 mBusyQ;
     /* 0d6 */ u8 mUnk_0d6[0xa];
     /* 0e0 */ u8 mBackupCachePageBuf[0x100];
-    /* 1e0 */ u8 mUnk_1e0[0x400];
+    /* 1e0 */ u8 mThreadStack[0x400];
 };
 
 extern CARDiCommon gAccessState;

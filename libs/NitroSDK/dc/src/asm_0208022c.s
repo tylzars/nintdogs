@@ -3,9 +3,9 @@
 
 // Writes back and invalidates the data cache lines covering r1 bytes from address r0, with interrupts off around each
 //   line.
-    .global func_0208022c
-    .type func_0208022c, @function
-func_0208022c:
+    .global DC_FlushRange
+    .type DC_FlushRange, @function
+DC_FlushRange:
     // r3 = the status register, r2 = the same with IRQ disabled (bit 7)
     mrs r3, cpsr
     orr r2, r3, #128
@@ -23,4 +23,4 @@ func_0208022c_each_line:
     cmp r0, r1
     blt func_0208022c_each_line
     bx lr
-    .size func_0208022c, . - func_0208022c
+    .size DC_FlushRange, . - DC_FlushRange

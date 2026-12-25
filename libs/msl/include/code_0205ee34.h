@@ -21,7 +21,7 @@ void FormatRoundDigitChars(struct DecimalDigits *record, s32 keepCount);
 
 #include "code_02061db0.h"
 
-extern const u16 data_02124d64[];
+extern const u16 gCharClassFlags[];
 
 char *FormatDouble(double value, char *end, FmtSpec spec);
 

@@ -131,7 +131,7 @@ void WriteWaveHeader(struct WaveData *wave, s32 format, u8 loop, s32 rate, s32 l
     wave->mTimerPeriod = 0xffb0ff / rate;
     wave->mLoopStart = loopWords;
     wave->mLoopLength = lengthWords;
-    func_0208022c(wave, (lengthWords << 2) + 0xc);
+    DC_FlushRange(wave, (lengthWords << 2) + 0xc);
 }
 
 // Packs 16-bit samples into 4-bit codes, two to a byte.

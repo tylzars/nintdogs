@@ -1885,7 +1885,7 @@ void PlaceAssemblyCube(struct TestItem *item) {
     item->mModelMtx.mRows[2].x = 0;
     item->mModelMtx.mRows[2].y = -0x1000;
     item->mModelMtx.mRows[2].z = 0;
-    func_02066fe4(turnMtx, turnMtx);
+    TransposeMtx43AndClearTrans(turnMtx, turnMtx);
     mtx = &item->mModelMtx;
     ConcatMtx43(mtx, &base->mModelMtx, mtx);
     offset.x = 0;
@@ -1977,7 +1977,7 @@ void PlaceAssemblyPlate(struct TestItem *item) {
     item->mModelMtx.mRows[2].x = 0;
     item->mModelMtx.mRows[2].y = -0x1000;
     item->mModelMtx.mRows[2].z = 0;
-    func_02066fe4(turnMtx, turnMtx);
+    TransposeMtx43AndClearTrans(turnMtx, turnMtx);
     mtx = &item->mModelMtx;
     ConcatMtx43(mtx, &base->mModelMtx, mtx);
     offset.x = 0;
@@ -2071,7 +2071,7 @@ void PlaceAssemblyBar(struct TestItem *item) {
     baseMtx.mRows[2].x = 0;
     baseMtx.mRows[2].y = -0x1000;
     baseMtx.mRows[2].z = 0;
-    func_02066fe4(baseMtxPtr, baseMtxPtr);
+    TransposeMtx43AndClearTrans(baseMtxPtr, baseMtxPtr);
     composedMtx = &baseMtx;
     ConcatMtx43(composedMtx, &base->mModelMtx, composedMtx);
     offset.x = 0;
@@ -2174,7 +2174,7 @@ void PlaceAssemblyBall(struct TestItem *item) {
     item->mModelMtx.mRows[2].x = 0;
     item->mModelMtx.mRows[2].y = -0x1000;
     item->mModelMtx.mRows[2].z = 0;
-    func_02066fe4(turnMtx, turnMtx);
+    TransposeMtx43AndClearTrans(turnMtx, turnMtx);
     mtx = &item->mModelMtx;
     ConcatMtx43(mtx, &base->mModelMtx, mtx);
     offset.x = 0;

@@ -552,8 +552,8 @@ void GX_SetBankForClearImage(u32 clrImg) {
 }
 
 void GX_SetBankForARM7(s32 arm7) {
-    gVramBankMasks.mLcdc = (gVramBankMasks.mLcdc | gVramBankMasks.mUnk_06) & ~arm7;
-    gVramBankMasks.mUnk_06 = arm7;
+    gVramBankMasks.mLcdc = (gVramBankMasks.mLcdc | gVramBankMasks.mArm7) & ~arm7;
+    gVramBankMasks.mArm7 = arm7;
     switch (arm7) {
         case VRAM_BANK_NONE:
             break;

@@ -21,7 +21,7 @@ s32 StartSoundReverb(void *buffer, u32 bufSize, s32 format, s32 sampleRate, s32 
         vu32 zero = 0;
         MIi_CpuClear32(zero, buffer, bufSize);
     }
-    func_0208022c(buffer, bufSize);
+    DC_FlushRange(buffer, bufSize);
     return func_02071560(0, buffer, buffer + (bufSize >> 1), bufSize >> 1, format, 0, 0, 1, sampleRate, volume, 0, 0x7f,
                          0, NULL, NULL);
 }

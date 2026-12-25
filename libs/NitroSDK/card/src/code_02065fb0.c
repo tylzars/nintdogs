@@ -13,7 +13,7 @@
 void CARDi_OnReadCard(void) {
     s32 v1;
     u8 *v2;
-    enum { func_02066104_enum } v3;
+    enum { SOURCE_OFFSET_ZERO } v3;
 
     MI_StopDma(gAccessState.mDma);
     v3 = gAccessState.mSrc;
@@ -57,11 +57,11 @@ s32 CARDi_TryReadCardDma(RomStat *romStat) {
     s32 v5 = 0;
     s32 v6 = 0;
     u32 v2 = (u32) v1->mDst;
-    enum { func_02065fb0_enum = 1 } v7 = 0;
+    enum { DST_AND_DMA_OK = 1 } v7 = 0;
     u32 v11;
 
     if ((v2 & 3) == 0 && v1->mDma <= ROM_CARD_LAST_DMA_CHANNEL) {
-        v7 = func_02065fb0_enum;
+        v7 = DST_AND_DMA_OK;
     }
     if (v7 != 0) {
         v3 = v1->mLen;

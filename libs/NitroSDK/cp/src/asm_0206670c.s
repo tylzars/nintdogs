@@ -2,9 +2,9 @@
     .thumb
 
 // Writes a 2x2 matrix at r0 with r1 and r2 on the diagonal and zeros beside them.
-    .global func_0206670c
-    .type func_0206670c, @function
-func_0206670c:
+    .global SetScaleMtx22
+    .type SetScaleMtx22, @function
+SetScaleMtx22:
     // element 0; r0 moves on to element 1
     stmia r0!, {r1}
     mov r1, #0
@@ -14,4 +14,4 @@ func_0206670c:
     // elements 1 and 2: 0, 0
     stmia r0!, {r1, r2}
     bx lr
-    .size func_0206670c, . - func_0206670c
+    .size SetScaleMtx22, . - SetScaleMtx22

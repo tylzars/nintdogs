@@ -4,12 +4,12 @@
 #include "code_02065194.h"
 
 void FS_EndOverlay(FSOverlayInfo *info) {
-    struct Unk0214dfb0B *keptPrev;
-    struct Unk0214dfb0B *head;
-    struct Unk0214dfb0B *entry;
-    struct Unk0214dfb0B *next;
-    struct Unk0214dfb0B *removedHead;
-    struct Unk0214dfb0B *removedTail;
+    struct MWiDestructorChain *keptPrev;
+    struct MWiDestructorChain *head;
+    struct MWiDestructorChain *entry;
+    struct MWiDestructorChain *next;
+    struct MWiDestructorChain *removedHead;
+    struct MWiDestructorChain *removedTail;
     u32 start;
     u32 end;
     u32 bssEnd;
@@ -27,26 +27,26 @@ void FS_EndOverlay(FSOverlayInfo *info) {
         removedTail = 0;
         enabled = OS_DisableInterrupts();
         keptPrev = 0;
-        head = data_0214dfb0;
+        head = gGlobalDestructorChain;
         entry = head;
         while (entry != 0) {
-            destructor = (u32) entry->mUnk_04;
-            next = entry->mUnk_00;
-            object = entry->mUnk_08;
+            destructor = (u32) entry->mDtor;
+            next = entry->mNext;
+            object = entry->mObj;
             if ((destructor >= start && destructor < end) || (object >= end && object < bssEnd)) {
                 if (removedTail != 0) {
-                    removedTail->mUnk_00 = entry;
+                    removedTail->mNext = entry;
                 } else {
                     removedHead = entry;
                 }
                 if (head == entry) {
-                    data_0214dfb0 = next;
+                    gGlobalDestructorChain = next;
                     head = next;
                 }
-                entry->mUnk_00 = 0;
+                entry->mNext = 0;
                 removedTail = entry;
                 if (keptPrev != 0) {
-                    keptPrev->mUnk_00 = next;
+                    keptPrev->mNext = next;
                 }
             } else {
                 keptPrev = entry;
@@ -58,9 +58,9 @@ void FS_EndOverlay(FSOverlayInfo *info) {
             return;
         }
         do {
-            next = removedHead->mUnk_00;
-            if (removedHead->mUnk_04 != 0) {
-                removedHead->mUnk_04(removedHead->mUnk_08);
+            next = removedHead->mNext;
+            if (removedHead->mDtor != 0) {
+                removedHead->mDtor(removedHead->mObj);
             }
             removedHead = next;
         } while (removedHead != 0);

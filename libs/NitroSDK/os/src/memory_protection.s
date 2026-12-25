@@ -58,10 +58,10 @@ OS_SetProtectionRegion2:
     .size OS_SetProtectionRegion2, . - OS_SetProtectionRegion2
 
 // Reads protection region 2 (base, size and enable bit) through CP15 c6, c2, 0 into r0.
-    .global func_02080724
-    .type func_02080724, @function
-func_02080724:
+    .global GetProtectionRegion2
+    .type GetProtectionRegion2, @function
+GetProtectionRegion2:
     // CP15 c6, c2, 0: the protection region 2 register
     mrc p15, 0, r0, c6, c2, 0
     bx lr
-    .size func_02080724, . - func_02080724
+    .size GetProtectionRegion2, . - GetProtectionRegion2

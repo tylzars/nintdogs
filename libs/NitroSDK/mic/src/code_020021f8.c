@@ -5,17 +5,17 @@
 #include "power_management_commands.h"
 
 void PM_PrependPreSleepCallback(PMSleepCallbackInfo *info) {
-    PMi_PrependList(&data_0214cd08, info);
+    PMi_PrependList(&PMi_PreSleepCallbackList, info);
 }
 
 void PM_AppendPostSleepCallback(PMSleepCallbackInfo *info) {
-    PMi_AppendList(&data_0214cd10, info);
+    PMi_AppendList(&PMi_PostSleepCallbackList, info);
 }
 
 void PM_DeletePreSleepCallback(PMSleepCallbackInfo *info) {
-    PMi_DeleteList(&data_0214cd08, info);
+    PMi_DeleteList(&PMi_PreSleepCallbackList, info);
 }
 
 void PM_DeletePostSleepCallback(PMSleepCallbackInfo *info) {
-    PMi_DeleteList(&data_0214cd10, info);
+    PMi_DeleteList(&PMi_PostSleepCallbackList, info);
 }

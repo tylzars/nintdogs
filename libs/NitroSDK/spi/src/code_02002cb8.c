@@ -19,9 +19,9 @@ PMiWork PMi_Work;
 OSMutex gPowerMutex;
 
 u32 PMi_LCDCount;
-PMSleepCallbackInfo *data_0214cd10;
+PMSleepCallbackInfo *PMi_PostSleepCallbackList;
 
-PMSleepCallbackInfo *data_0214cd08;
+PMSleepCallbackInfo *PMi_PreSleepCallbackList;
 volatile s32 PMi_SleepEndFlag;
 
 void InitPower(void) {

@@ -22,10 +22,10 @@ void GX_BeginLoadTexPltt(void);
 void GX_EndLoadTex(void);
 void GX_LoadTex(const void *src, u32 offset, u32 size);
 
-typedef struct Unk0206c1f8 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-} Unk0206c1f8;
+typedef struct TextureBlockEntry {
+    /* 00 */ u16 mFirstBase;
+    /* 02 */ u16 mSecondBase;
+    /* 04 */ u16 mFirstSize;
+} TextureBlockEntry;
 
 void GX_BeginLoadTex(void);

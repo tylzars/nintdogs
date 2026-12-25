@@ -180,7 +180,7 @@ void UpdateDogAcceLoad(void) {
                     ArchiveLoadFromMemory(arcFile->mUnk_4c, gDogAcceArcNames[loadIndex],
                                           (NNSiFndArchiveHeader *) (arcFile->mUnk_44 + 0x60));
                     FS_CloseFile(&arcFile->mUnk_00);
-                    func_0208022c(arcFile->mUnk_4c, 0x27c0);
+                    DC_FlushRange(arcFile->mUnk_4c, 0x27c0);
                     snprintf(toonPath, 0x40, gDogAcceNkbsdPathFormat, gDogAcceArcNames[loadIndex], arcFile->mUnk_48);
                     arcFile = ArchiveFileGetAddress(toonPath);
                     if (arcFile == NULL) {

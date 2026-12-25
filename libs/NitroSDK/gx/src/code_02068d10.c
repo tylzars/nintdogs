@@ -35,7 +35,7 @@ s32 GX_DisableBankForClearImage(void) {
 }
 
 s32 GX_DisableBankForARM7(void) {
-    return disableBankForX_(&gVramBankMasks.mUnk_06);
+    return disableBankForX_(&gVramBankMasks.mArm7);
 }
 
 void GX_DisableBankForLCDC(void) {

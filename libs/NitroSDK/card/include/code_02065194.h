@@ -16,7 +16,7 @@ struct Unk0207ff40 {
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a0);
-extern s32 data_0214ea60;
+extern s32 gCardEnabled;
 
 s32 SetCardThreadPriority(s32 priority);
 s32 CARD_GetResultCode(void);

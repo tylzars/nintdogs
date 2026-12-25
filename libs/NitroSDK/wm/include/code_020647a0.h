@@ -56,11 +56,11 @@ enum {
 
 typedef struct WirelessConnectRequest {
     /* 00 */ u16 mRequestId;
-    /* 02 */ u8 mUnk_02[2];
+    /* 02 */ u8 mReserved[2];
     /* 04 */ u16 *mInfo;
     /* 08 */ u8 mSsid[0x18];
     /* 20 */ u32 mPowerSave;
-    /* 24 */ u8 mUnk_24[2];
+    /* 24 */ u8 mReserved2[2];
     /* 26 */ u16 mAuthMode;
 } WirelessConnectRequest;
 

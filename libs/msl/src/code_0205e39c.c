@@ -10,21 +10,21 @@
 #include "code_0207f3ec.h"
 #include "critical_regions.h"
 
-void (*data_0214da88)(void);
-s32 data_0214da94;
-s32 (*data_0214da8c)();
-s32 data_0214da90;
-void (*data_0214da98[64])(void);
+void (*gExitTailCallback)(void);
+s32 gAborted;
+s32 (*gExitCallback)();
+s32 gExitFunctionCount;
+void (*gExitFunctions[64])(void);
 
 void exit(s32 status) {
     s32 (*v1)();
 
-    if (data_0214da94 == 0) {
+    if (gAborted == 0) {
         RunGlobalDestructors();
-        v1 = data_0214da8c;
+        v1 = gExitCallback;
         if (v1 != 0) {
             v1();
-            data_0214da8c = 0;
+            gExitCallback = 0;
         }
     }
     ExitTail(status);
@@ -55,13 +55,13 @@ static inline void UnlockExitMutex(s32 lockIndex) {
 
 void ExitTail(void) {
     LockExitMutex(0);
-    while (data_0214da90 > 0) {
-        data_0214da98[--data_0214da90]();
+    while (gExitFunctionCount > 0) {
+        gExitFunctions[--gExitFunctionCount]();
     }
     UnlockExitMutex(0);
-    if (data_0214da88 != 0) {
-        data_0214da88();
-        data_0214da88 = 0;
+    if (gExitTailCallback != 0) {
+        gExitTailCallback();
+        gExitTailCallback = 0;
     }
     ExitViaSwi(fflush(0));
 }

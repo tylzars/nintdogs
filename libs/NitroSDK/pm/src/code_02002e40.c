@@ -131,7 +131,7 @@ void InitStartupLibraries(void) {
     gStartupMemory.mThread = gThreadSystem.mCurrent;
     OS_SetThreadStackWarningOffset(gStartupMemory.mThread, 0x100);
     SetUserExceptionHandler((void (*)()) RunExceptionScreen, NULL);
-    func_020801ac();
+    DC_FlushAll();
     OS_InitTick();
     OS_InitAlarm();
     FX_Init();

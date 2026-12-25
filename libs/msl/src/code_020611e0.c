@@ -61,7 +61,7 @@ const char *ParseFormatSpec(const char *format, u8 **args, FmtSpec *spec) {
         }
         v3 = *(u8 *) ++v2;
     } else {
-        while ((v3 < 0 || v3 >= 128) ? 0 : data_02124d64[v3] & 8) {
+        while ((v3 < 0 || v3 >= 128) ? 0 : gCharClassFlags[v3] & 8) {
             v1.mWidth = v1.mWidth * 10 + (v3 - '0');
             v3 = *(u8 *) ++v2;
         }
@@ -80,7 +80,7 @@ const char *ParseFormatSpec(const char *format, u8 **args, FmtSpec *spec) {
             }
             v3 = *(u8 *) ++v2;
         } else {
-            while ((v3 < 0 || v3 >= 128) ? 0 : data_02124d64[v3] & 8) {
+            while ((v3 < 0 || v3 >= 128) ? 0 : gCharClassFlags[v3] & 8) {
                 v1.mPrec = v1.mPrec * 10 + (v3 - '0');
                 v3 = *(u8 *) ++v2;
             }

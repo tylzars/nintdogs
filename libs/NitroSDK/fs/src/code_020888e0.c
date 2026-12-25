@@ -1,7 +1,7 @@
 #include "code_020888e0.h"
 #include "console_type_detection.h"
 
-void func_0208022c(const void *a0, u32 a1);
+void DC_FlushRange(const void *a0, u32 a1);
 extern OverlayDigest SDK_OVERLAY_DIGEST_END;
 void OS_Terminate(void);
 s32 FSi_GetOverlayBinarySize(FSOverlayInfo *info);
@@ -33,7 +33,7 @@ void FS_StartOverlay(FSOverlayInfo *info) {
     if (info->mCompressedSizeAndFlags.bytes[3] & 1) {
         MIi_UncompressBackward(info->mRamAddress + binarySize);
     }
-    func_0208022c(info->mRamAddress, info->mRamSize);
+    DC_FlushRange(info->mRamAddress, info->mRamSize);
     initFunc = info->mSinitInit;
     initEnd = info->mSinitInitEnd;
     for (; initFunc < initEnd; initFunc++) {

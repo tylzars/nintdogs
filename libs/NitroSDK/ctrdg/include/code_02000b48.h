@@ -13,14 +13,14 @@ typedef struct CTRDGLockByProc {
 typedef union CartridgeHeaderBuffer {
     struct {
         /* 00 */ u8 mUnk_00[4];
-        /* 04 */ u8 mUnk_04[0x9c];
+        /* 04 */ u8 mBiosBytes[0x9c];
     };
     struct {
         /* 00 */ u8 mUnk_00_b[0x80];
         /* 80 */ u8 mUnk_80[0x2c];
         /* ac */ u32 mIdWord;
         /* b0 */ u16 mMakerCode;
-        /* b2 */ u8 mUnk_b2[3];
+        /* b2 */ u8 mIdSelector[3];
         /* b5 */ u8 mExLsiId[3];
         /* b8 */ u8 mUnk_b8[6];
         /* be */ u16 mIdHalfword;

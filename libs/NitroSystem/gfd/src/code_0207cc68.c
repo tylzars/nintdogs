@@ -213,6 +213,6 @@ void DoTransfer_(NNSGfdVramTransferTask *a0) {
     void (*v1)();
 
     v1 = data_0212926c[a0->mType];
-    func_0208022c(a0->mPSrc, a0->mSzByte);
+    DC_FlushRange(a0->mPSrc, a0->mSzByte);
     v1(a0->mPSrc, a0->mDstAddr, a0->mSzByte);
 }

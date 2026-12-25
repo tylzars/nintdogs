@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-extern void (*data_0214df94[])(s32);
+extern void (*gRaiseHandlers[])(s32);
 
 s32 raise(s32 signalNumber);
 char *strchr(const char *string, s32 chr);

@@ -3,13 +3,13 @@
 #include "types.h"
 
 extern u32 GXi_DmaId;
-extern s32 data_0214f484;
+extern s32 gSubObjExtPaletteLoadBankMask;
 
 void GXS_EndLoadOBJExtPltt(void);
 
 void GXS_LoadOBJExtPltt(const void *src, u32 offset, u32 size);
 
-extern s32 data_0214f46c;
+extern s32 gSubBgExtPaletteLoadBankMask;
 
 void GXS_BeginLoadOBJExtPltt(void);
 void GXS_EndLoadBGExtPltt(void);

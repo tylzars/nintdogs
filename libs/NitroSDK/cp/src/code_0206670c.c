@@ -2,7 +2,7 @@
 
 #pragma thumb on
 
-void MTX_Rot22_(struct Unk0206a3dc *dst, s32 sinVal, s32 cosVal) {
+void MTX_Rot22_(struct MtxFx22 *dst, s32 sinVal, s32 cosVal) {
     dst->mUnk_00 = cosVal;
     dst->mUnk_04 = sinVal;
     dst->mUnk_08 = -sinVal;

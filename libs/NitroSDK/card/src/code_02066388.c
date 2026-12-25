@@ -22,7 +22,7 @@ s32 CARDi_Request(CARDiCommon *common, s32 reqType, s32 retryCount) {
         }
         CARDi_Request(common, 0, 1);
     }
-    func_0208022c(common->mCmd, 0x40);
+    DC_FlushRange(common->mCmd, 0x40);
     DC_WaitWriteBufferEmpty();
     do {
         common->mCommand = reqType;

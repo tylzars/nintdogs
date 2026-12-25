@@ -19,9 +19,9 @@ void SetCellTransform(s32 layer, s32 cell, s32 x, s32 y, s32 scaleX, s32 scaleY,
     struct AffineOamGroup *affine;
     struct CellLayer *record;
     struct ObjRecord *attr;
-    struct Unk0206a3dc rotation;
-    struct Unk0206a3dc scale;
-    struct Unk0206a3dc matrix;
+    struct MtxFx22 rotation;
+    struct MtxFx22 scale;
+    struct MtxFx22 matrix;
 
     if (affineIndex < 0) {
         return;
@@ -42,7 +42,7 @@ void SetCellTransform(s32 layer, s32 cell, s32 x, s32 y, s32 scaleX, s32 scaleY,
     }
     affine = &((struct AffineOamGroupTable *) oam->mEntries)->mGroups[affineIndex];
     MTX_Rot22_(&rotation, FX_SinCosTable_[angle >> 4 << 1], FX_SinCosTable_[(angle >> 4 << 1) + 1]);
-    func_0206670c(&scale, scaleX, scaleY);
+    SetScaleMtx22(&scale, scaleX, scaleY);
     ComputeMtx22Product(&rotation, &scale, &matrix);
     record = &gConsole->mLayers[layer];
     attr = GetLayoutEntryFirstRecord(record->mImages, record->mCellLayout->mCells[cell].mImage);

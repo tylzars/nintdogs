@@ -1,18 +1,18 @@
 #include "code_020637b4.h"
 
-struct Unk0214dfb0B *data_0214dfb0;
+struct MWiDestructorChain *gGlobalDestructorChain;
 
 void RunGlobalDestructors(void) {
-    struct Unk0214dfb0B *v1;
+    struct MWiDestructorChain *v1;
 
-    v1 = data_0214dfb0;
+    v1 = gGlobalDestructorChain;
     if (!v1) {
         return;
     }
     do {
-        data_0214dfb0 = v1->mUnk_00;
-        v1->mUnk_04(v1->mUnk_08, -1);
-        v1 = data_0214dfb0;
+        gGlobalDestructorChain = v1->mNext;
+        v1->mDtor(v1->mObj, -1);
+        v1 = gGlobalDestructorChain;
     } while (v1);
 }
 

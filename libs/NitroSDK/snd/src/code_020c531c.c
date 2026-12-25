@@ -139,7 +139,7 @@ SNDCommand *SND_AllocCommand(u32 flags) {
 }
 
 const SNDCommand *SND_RecvCommandReply(u32 flags);
-void func_0208022c(const void *a0, u32 a1);
+void DC_FlushRange(const void *a0, u32 a1);
 s32 PXI_SendWordByFifo(s32 fifotag, u32 data, BOOL err);
 void RequestCommandProc(void);
 extern SNDCommand sCommandArray[256];
@@ -174,7 +174,7 @@ BOOL SND_FlushCommand(u32 flags) {
             SND_RecvCommandReply(1);
         } while (sWaitingCommandListCount >= 8);
     }
-    func_0208022c(sCommandArray, 0x1800);
+    DC_FlushRange(sCommandArray, 0x1800);
     if (PXI_SendWordByFifo(7, (u32) sReserveList, 0) < 0) {
         if (!(flags & 1)) {
             OS_RestoreInterrupts(enabled);

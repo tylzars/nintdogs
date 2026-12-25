@@ -192,7 +192,7 @@ void UpdateGridEditor(void) {
 }
 
 void UploadGridEditorMap(void) {
-    func_0208022c(gGridEditor->mScreenMap, 0x600);
+    DC_FlushRange(gGridEditor->mScreenMap, 0x600);
     GX_LoadBG2Scr(gGridEditor->mScreenMap, 0, 0x600);
 }
 
@@ -209,7 +209,7 @@ s32 RunGridEditor(void) {
             running = FALSE;
         }
         FinishDisplayFrame();
-        func_0208022c(gGridEditor->mScreenMap, 0x600);
+        DC_FlushRange(gGridEditor->mScreenMap, 0x600);
         GX_LoadBG2Scr(gGridEditor->mScreenMap, 0, 0x600);
         RecordFrameTimes();
     }

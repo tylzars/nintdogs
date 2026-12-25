@@ -112,7 +112,7 @@ void InitEventMessageScreen(void) {
             gEventMessageScreen->mScreenMap[row * 0x20 + column] = row * 0x20 + column;
         }
     }
-    func_0208022c(gEventMessageScreen->mScreenMap, 0x600);
+    DC_FlushRange(gEventMessageScreen->mScreenMap, 0x600);
     GX_LoadBG2Scr(gEventMessageScreen->mScreenMap, 0, 0x600);
     WaitIrqAndTurnOnDisplays();
 }
@@ -217,7 +217,7 @@ void UploadEventMessageText(void) {
     struct SizedTextCanvas *textChars;
 
     textChars = gEventMessageScreen->mTextChars;
-    func_0208022c(textChars->mCanvas.mCharBase, textChars->mCharSize);
+    DC_FlushRange(textChars->mCanvas.mCharBase, textChars->mCharSize);
     UploadTextCanvas(gEventMessageScreen->mTextChars, 0, 0);
 }
 
@@ -236,7 +236,7 @@ s32 RunEventMessageScreen(void) {
         }
         FinishDisplayFrame();
         textChars = gEventMessageScreen->mTextChars;
-        func_0208022c(textChars->mCanvas.mCharBase, textChars->mCharSize);
+        DC_FlushRange(textChars->mCanvas.mCharBase, textChars->mCharSize);
         UploadTextCanvas(gEventMessageScreen->mTextChars, 0, 0);
         RecordFrameTimes();
     } while (running != 0);

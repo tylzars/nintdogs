@@ -13,17 +13,17 @@
 
 u16 CTRDGi_Work[2];
 
-u32 data_0214cbc8;
-u32 data_0214cbc4;
-CartridgeHeaderBuffer data_0214cbe0 __attribute__((aligned(32)));
+u32 gCartridgeInitStarted;
+u32 gModuleInfoInitStarted;
+CartridgeHeaderBuffer gCartridgeHeaderCopy __attribute__((aligned(32)));
 
-s32 (*data_0214cbcc)(s32);
+s32 (*gCartridgePulledOutCallback)(s32);
 
 void InitCartridge(void) {
-    if (data_0214cbc8 != 0) {
+    if (gCartridgeInitStarted != 0) {
         return;
     }
-    data_0214cbc8 = 1;
+    gCartridgeInitStarted = 1;
     CTRDGi_InitCommon();
     PXI_Init();
     while (!PXI_IsCallbackReady(13, 1)) {
@@ -32,7 +32,7 @@ void InitCartridge(void) {
     CTRDGi_InitModuleInfo();
     PXI_SetFifoRecvCallback(13, 0);
     PXI_SetFifoRecvCallback(13, CTRDGi_PulledOutCallback);
-    data_0214cbcc = 0;
+    gCartridgePulledOutCallback = 0;
 }
 
 void CTRDGi_InitModuleInfo(void) {
@@ -45,10 +45,10 @@ void CTRDGi_InitModuleInfo(void) {
     CTRDGModuleInfo *v3;
     CartridgeHeaderBuffer *v4;
 
-    if (data_0214cbc4 != 0) {
+    if (gModuleInfoInitStarted != 0) {
         return;
     }
-    data_0214cbc4 = 1;
+    gModuleInfoInitStarted = 1;
     if ((reg_OS_PAUSE & 1) == 0) {
         return;
     }
@@ -59,21 +59,21 @@ void CTRDGi_InitModuleInfo(void) {
     x = (reg_MI_EXMEMCNT & 0x8000) >> 15;
     CTRDGi_ChangeLatestAccessCycle(&v2);
     reg_MI_EXMEMCNT &= ~0x8000;
-    MI_DmaCopy16(1, ((CartridgeHeaderBuffer *) HW_CTRDG_ROM)->mUnk_80, (u8 *) (&data_0214cbe0) + 0x80, 0x40);
+    MI_DmaCopy16(1, ((CartridgeHeaderBuffer *) HW_CTRDG_ROM)->mUnk_80, (u8 *) (&gCartridgeHeaderCopy) + 0x80, 0x40);
     reg_MI_EXMEMCNT = reg_MI_EXMEMCNT & ~0x8000 | x << 15;
     CTRDGi_RestoreAccessCycle(&v2);
     CTRDGi_UnlockByProcessor(CTRDGi_Work[1], &v1);
     v3 = &SYSTEM_WORK_PTR->mCartridgeModuleInfo;
-    v4 = &data_0214cbe0;
+    v4 = &gCartridgeHeaderCopy;
     v3->mIdHalfword = v4->mIdHalfword;
     for (i = 0; i < 3; i++) {
         SYSTEM_WORK_PTR->mCartridgeModuleInfo.mExLsiId[i] = v4->mExLsiId[i];
     }
     v3->mMakerCode = v4->mMakerCode;
     v3->mIdWord = v4->mIdWord;
-    MIi_CpuCopy32((const void *) (HW_BIOS + 0x20), data_0214cbe0.mUnk_04, 0x9c);
-    func_020801ac();
-    CTRDGi_SendtoPxi((u32) (&data_0214cbe0) - 0x2000000 >> 5 << 6 | 1);
+    MIi_CpuCopy32((const void *) (HW_BIOS + 0x20), gCartridgeHeaderCopy.mBiosBytes, 0x9c);
+    DC_FlushAll();
+    CTRDGi_SendtoPxi((u32) (&gCartridgeHeaderCopy) - 0x2000000 >> 5 << 6 | 1);
     while (CTRDGi_Work[0] != 1) {
         WaitByLoop(1);
     }

@@ -3,7 +3,7 @@
 #include "thread_creation_and_scheduling.h"
 
 void CARD_Enable(s32 enable) {
-    data_0214ea60 = enable;
+    gCardEnabled = enable;
 }
 
 s32 CARDi_WaitAsync(void) {

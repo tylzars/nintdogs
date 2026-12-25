@@ -11,5 +11,5 @@ s32 GetSubObjExtPlttVramSize(void) {
 }
 
 s32 GetArm7VramSize(void) {
-    return GX_GetSizeOfX_(gVramBankMasks.mUnk_06);
+    return GX_GetSizeOfX_(gVramBankMasks.mArm7);
 }

@@ -199,7 +199,7 @@ void FormatRoundDigitChars(struct DecimalDigits *record, s32 keepCount) {
     record->mDigitCount = keepCount;
 }
 
-const u16 data_02124d64[128] = {
+const u16 gCharClassFlags[128] = {
     4,     4,     4,     4,     4,     4,     4,     4,     4,     0x106, 0x104, 0x104, 0x104, 0x104, 4,     4,
     4,     4,     4,     4,     4,     4,     4,     4,     4,     4,     4,     4,     4,     4,     4,     4,
     0x142, 0xd0,  0xd0,  0xd0,  0xd0,  0xd0,  0xd0,  0xd0,  0xd0,  0xd0,  0xd0,  0xd0,  0xd0,  0xd0,  0xd0,  0xd0,
@@ -246,14 +246,14 @@ char *FormatDouble(double value, char *end, FmtSpec spec) {
         case 'I':
             if (value < 0.0) {
                 v15 = end - 5;
-                if ((v1 < 0 || v1 >= 128) ? 0 : data_02124d64[v1] & 0x200) {
+                if ((v1 < 0 || v1 >= 128) ? 0 : gCharClassFlags[v1] & 0x200) {
                     strcpy(v15, "-INF");
                 } else {
                     strcpy(v15, "-inf");
                 }
             } else {
                 v15 = end - 4;
-                if ((v1 < 0 || v1 >= 128) ? 0 : data_02124d64[v1] & 0x200) {
+                if ((v1 < 0 || v1 >= 128) ? 0 : gCharClassFlags[v1] & 0x200) {
                     strcpy(v15, "INF");
                 } else {
                     strcpy(v15, "inf");
@@ -263,14 +263,14 @@ char *FormatDouble(double value, char *end, FmtSpec spec) {
         case 'N':
             if (b14.mSign != 0) {
                 v15 = end - 5;
-                if ((v1 < 0 || v1 >= 128) ? 0 : data_02124d64[v1] & 0x200) {
+                if ((v1 < 0 || v1 >= 128) ? 0 : gCharClassFlags[v1] & 0x200) {
                     strcpy(v15, "-NAN");
                 } else {
                     strcpy(v15, "-nan");
                 }
             } else {
                 v15 = end - 4;
-                if ((v1 < 0 || v1 >= 128) ? 0 : data_02124d64[v1] & 0x200) {
+                if ((v1 < 0 || v1 >= 128) ? 0 : gCharClassFlags[v1] & 0x200) {
                     strcpy(v15, "NAN");
                 } else {
                     strcpy(v15, "nan");

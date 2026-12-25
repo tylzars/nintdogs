@@ -6,9 +6,9 @@
 #include "code_0207f3ec.h"
 #include "critical_regions.h"
 
-void (*data_0214df94[7])(s32);
+void (*gRaiseHandlers[7])(s32);
 
-void (*data_0214df94[7])(s32);
+void (*gRaiseHandlers[7])(s32);
 
 char *strcpy(char *dst, const char *src) {
     u8 *v1;
@@ -179,9 +179,9 @@ s32 raise(s32 signalNumber) {
         return -1;
     }
     LockRaiseMutex(7);
-    f = data_0214df94[signalNumber - 1];
+    f = gRaiseHandlers[signalNumber - 1];
     if (f != (void (*)(s32)) 1) {
-        data_0214df94[signalNumber - 1] = 0;
+        gRaiseHandlers[signalNumber - 1] = 0;
     }
     UnlockRaiseMutex(7);
     if (f == (void (*)(s32)) 1 || (f == 0 && signalNumber == 1)) {

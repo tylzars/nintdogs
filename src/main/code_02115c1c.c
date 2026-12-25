@@ -65,8 +65,8 @@ void UpdateRecordDisplay(struct ItemObject *item) {
     const struct RecordBgOffsets *armOffsets;
     const struct RecordPivots *armPivots;
     const struct RecordBgOffsets *bg1Offsets;
-    struct Unk0206a3dc discMtx;
-    struct Unk0206a3dc armMtx;
+    struct MtxFx22 discMtx;
+    struct MtxFx22 armMtx;
 
     player = item->mWork;
     if (player->mIsDisplayPending != 0) {

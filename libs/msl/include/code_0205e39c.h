@@ -4,11 +4,11 @@
 #include "code_0205e340.h"
 #include "thread_creation_and_scheduling.h"
 
-extern void (*data_0214da88)(void);
-extern s32 (*data_0214da8c)();
-extern s32 data_0214da90;
-extern s32 data_0214da94;
-extern void (*data_0214da98[])(void);
+extern void (*gExitTailCallback)(void);
+extern s32 (*gExitCallback)();
+extern s32 gExitFunctionCount;
+extern s32 gAborted;
+extern void (*gExitFunctions[])(void);
 
 void ExitTail();
 void exit(s32 status);

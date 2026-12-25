@@ -1,8 +1,8 @@
 #include "code_02066724.h"
 
-void ComputeMtx22Product(const struct Unk0206a3dc *lhs, const struct Unk0206a3dc *rhs, struct Unk0206a3dc *product) {
-    struct Unk0206a3dc tmp;
-    struct Unk0206a3dc *out;
+void ComputeMtx22Product(const struct MtxFx22 *lhs, const struct MtxFx22 *rhs, struct MtxFx22 *product) {
+    struct MtxFx22 tmp;
+    struct MtxFx22 *out;
     s32 lhs0;
     s32 lhs1;
 
