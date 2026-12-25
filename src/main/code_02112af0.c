@@ -35,6 +35,7 @@
 #include "main/code_021143e8.h"
 #include "main/code_02114674.h"
 #include "code_020852e0.h"
+#include "main/code_02113760.h"
 
 struct Unk0214a098 data_0214a098 = {{-1, 0, 0x19a, 0, 0, 0x334}};
 
@@ -42,8 +43,11 @@ void func_0211374c(struct ItemObject *a0) {
     func_0208ad24(&a0->mSound, 0);
 }
 
-s32 func_02113740(struct Unk02113740 *a0) {
-    return a0->mUnk_214->mUnk_08;
+s32 func_02113740(struct ItemObject *a0) {
+    struct Unk02113760B *v1;
+
+    v1 = a0->mWork;
+    return v1->mUnk_08;
 }
 
 void func_021136a0(struct ItemObject *a0, struct Unk0207d42cB **a1) {
@@ -254,7 +258,7 @@ void func_02113184(struct ItemObject *a0, s32 *a1) {
 }
 
 void func_02113124(struct ItemObject *a0) {
-    struct Unk02113124B *v1;
+    struct Unk021131b4Y *v1;
     struct Unk02081174 *v2;
     struct Unk02111fc4 *v3;
     struct Unk0215a070 *v4;
@@ -403,7 +407,7 @@ void func_02112dd0(struct ItemObject *a0) {
 
 void func_02112cac(struct ItemObject *a0) {
     s32 v1;
-    struct Unk0210c990 *v2;
+    struct Unk021131b4Y *v2;
     struct Unk0213eaa8B *v3;
     s32 v4;
     s32 v5;

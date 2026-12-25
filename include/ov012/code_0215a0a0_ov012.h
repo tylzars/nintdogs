@@ -2,15 +2,15 @@
 
 #include "types.h"
 
+struct Unk020ca6f4;
 struct Unk0200562c;
 struct Unk02006cb4;
 struct Unk0207d42cB;
-struct Unk02159e2c;
 struct Console;
 struct ConsoleTestWork;
 
 struct ConsoleTestWork {
-    /* 00 */ struct Unk02159e2c *mScene;
+    /* 00 */ struct Unk020ca6f4 *mScene;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mKind;
     /* 0c */ s32 mTouching;
@@ -28,7 +28,7 @@ s32 RunConsoleTestScreen(void);
 void DrawConsoleTestWhileFading(void);
 void UpdateConsoleTestWhileFading(void);
 void InitConsoleTestScreen(void);
-struct Unk02159e2c *CreateConsoleTestScene(struct Unk0207d42cB **heap);
+struct Unk020ca6f4 *CreateConsoleTestScene(struct Unk0207d42cB **heap);
 void InitConsoleTestWork(void *heap, s32 archiveKind);
 struct Unk0200562c *CreateConsoleTestDisplay(struct Unk0207d42cB **heap);
 void NopConsoleTestCallback3(void);

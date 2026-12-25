@@ -76,13 +76,8 @@ void func_ov004_02167b38(struct DogObject *a0);
 void func_ov004_02167b4c(struct DogObject *a0);
 void func_ov004_02167b74(struct DogObject *a0);
 
-struct Unkov004_02167b88Z;
 struct Unkov004_02168094Z;
 struct Unkov004_0216836cZ;
-
-struct Unkov004_02167b88Z {
-    /* 0 */ Vec3 mUnk_00;
-};
 
 struct Unkov004_02168094Z {
     /* 0 */ Vec3 mUnk_00;

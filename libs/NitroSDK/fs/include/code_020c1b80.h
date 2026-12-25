@@ -1,12 +1,13 @@
 #pragma once
 
 #include "types.h"
+#include "wireless_library_init_and_messaging.h"
+#include "code_020649cc.h"
 #include "code_020bd3bc.h"
 
 struct Unk021555f4;
 struct Unk020b89fc;
 struct Unk020ba16cB;
-struct Unk020bf57c;
 struct ItemObject;
 struct ItemPickEntry;
 struct Unk02159ea8B;
@@ -30,8 +31,8 @@ struct Unk02159ea8B {
     /* 4 */ s16 mUnk_04;
 };
 
-extern const struct Unk020bf57c data_0212c5c8;
-extern u8 data_02156f0c[];
+extern const ParentParameter data_0212c5c8;
+extern UserGameInfo data_02156f0c;
 extern struct Unk02140bbc data_02140bbc;
 extern struct Unk02159ea8B *data_02159ea8;
 

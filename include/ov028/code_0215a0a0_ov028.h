@@ -27,10 +27,16 @@
 #define JOY_TEST_DATA_SIZE 0x74f8
 // request state after a follow-up request was refused; 1 (TRUE) means a request is out
 #define JOY_TEST_REQUEST_REFUSED 2
+struct Unk020ca6f4;
+struct Unk020e565c;
 struct Unk020c1388Z;
 struct Unkov007_0215c54c;
 struct JoyTestBlockInfo;
-struct Unkov028_0215bfa8;
+struct Unkov028_0215bfac;
+
+struct Unkov028_0215bfac {
+    /* 0 */ struct Unk020ca6f4 *mUnk_00;
+};
 struct JoyTestTransfer;
 struct JoyTestTransferPointer;
 struct JoyTestWireless;
@@ -56,7 +62,7 @@ struct JoyTestTransfer {
     /* 108 */ BOOL mSendDone;
     /* 10c */ BOOL mRecvDone;
     /* 110 */ s32 mRecvSize;
-    /* 114 */ struct Unkov028_0215bfa8 *mSendData;
+    /* 114 */ struct Unk020e565c *mSendData;
     /* 118 */ s32 mSendSize;
     /* 11c */ void *mRecvData;
 };
@@ -85,9 +91,9 @@ struct JoyTestWireless {
 extern u8 gJoyTestBlockDataName[];
 extern s16 gJoyTestState;
 extern s32 gJoyTestStep;
-extern struct Unkov028_0215bfa8 *gJoyTestRecvData;
-extern struct Unkov028_0215bfa8 *gJoyTestView3d;
-extern struct Unkov028_0215bfa8 *gJoyTestSendData;
+extern struct Unk020e565c *gJoyTestRecvData;
+extern struct Unkov028_0215bfac *gJoyTestView3d;
+extern struct Unk020e565c *gJoyTestSendData;
 extern struct JoyTestTransferPointer gJoyTestTransfer;
 extern s64 gJoyTestDataRequestTick;
 

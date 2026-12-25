@@ -14,13 +14,13 @@
 #define SURECHIGAI_TEST_STEP_RECEIVE 2
 #define SURECHIGAI_TEST_STEP_DONE 3
 #define SURECHIGAI_TEST_DATA_SIZE 0x74f8
-struct Unk02159e2c;
+struct Unk020ca6f4;
 
 extern s16 gSurechigaiTestSendCount;
 extern s16 gSurechigaiTestState;
 extern s32 gSurechigaiTestStep;
 extern s32 *gSurechigaiTestRecvData;
-extern struct Unk02159e2c **gSurechigaiTestView3d;
+extern struct Unk020ca6f4 **gSurechigaiTestView3d;
 extern s32 *gSurechigaiTestSendData;
 
 s32 UpdateSurechigaiTestState(void);

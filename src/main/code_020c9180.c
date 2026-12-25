@@ -66,19 +66,19 @@ void func_020c95fc(struct Unk020c95fcV *a0, void *a1) {
         a0->mUnk_14.mUnk_00 = 0;
         a0->mUnk_14.mUnk_01 = 0;
         a0->mUnk_14.mUnk_02 = 0;
-        a0->mUnk_14.mUnk_04 = v1 >> 0xc;
+        a0->mUnk_14.mFrameCount = v1 >> 0xc;
         a0->mUnk_14.mUnk_06 = 0;
         a0->mUnk_14.mUnk_08 = 0x1000;
-        a0->mUnk_14.mUnk_0c = 0;
+        a0->mUnk_14.mFrameIndex = 0;
         return;
     }
     a0->mUnk_14.mUnk_00 = 0;
     a0->mUnk_14.mUnk_01 = 0;
     a0->mUnk_14.mUnk_02 = 0;
-    a0->mUnk_14.mUnk_04 = 0;
+    a0->mUnk_14.mFrameCount = 0;
     a0->mUnk_14.mUnk_06 = 0;
     a0->mUnk_14.mUnk_08 = 0x1000;
-    a0->mUnk_14.mUnk_0c = 0;
+    a0->mUnk_14.mFrameIndex = 0;
 }
 
 static inline NNSG3dAnmObj *func_020c9518_inline2(struct Unk0207d42cB **a0, NNSG3dRenderObj *a1) {

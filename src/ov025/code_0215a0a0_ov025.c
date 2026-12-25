@@ -32,13 +32,13 @@ s16 gSurechigaiTestState;
 s32 gSurechigaiTestStep;
 s32 *gSurechigaiTestSendData;
 s32 *gSurechigaiTestRecvData;
-struct Unk02159e2c **gSurechigaiTestView3d;
+struct Unk020ca6f4 **gSurechigaiTestView3d;
 
 void InitSurechigaiTest(void) {
     void *heap;
     s32 *recvData;
     struct Unk0200562c *display;
-    struct Unk02159e2c **viewSlot;
+    struct Unk020ca6f4 **viewSlot;
     void *view;
     struct Unk020c9e1c *camera;
     Vec3 *target;

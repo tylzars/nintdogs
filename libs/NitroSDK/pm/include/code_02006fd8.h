@@ -392,7 +392,7 @@ struct Unk0210c79cB;
 struct Unk0214a388;
 struct Unk0214a3d0;
 struct Unk02159e78B;
-struct Unk02117e08B;
+struct AnimFrameState;
 
 struct Unk0200cfc8V {
     /* 00 */ s32 pad_00[8];
@@ -508,7 +508,7 @@ struct Unk0210c79c {
     /* 00c */ u8 pad_0c[0x10];
     /* 01c */ s32 mUnk_1c[6];
     /* 034 */ u8 pad_34[0x6c];
-    /* 0a0 */ struct Unk02117e08B *mUnk_a0;
+    /* 0a0 */ struct AnimFrameState *mUnk_a0;
     /* 0a4 */ struct Unk0210c79cB *mUnk_a4;
     /* 0a8 */ s32 mUnk_a8;
     /* 0ac */ s32 mUnk_ac;

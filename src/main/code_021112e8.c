@@ -188,7 +188,7 @@ void func_02111638(struct ItemObject *a0) {
 
 void func_0211158c(struct ItemObject *a0) {
     struct Unk0214a3d0 *v1;
-    struct Unk0210d178B *v2;
+    struct Unk02110abcB *v2;
 
     v2 = a0->mWork;
     v1 = v2->mUnk_00;
@@ -200,7 +200,7 @@ void func_0211158c(struct ItemObject *a0) {
 }
 
 void func_02111430(struct ItemObject *a0) {
-    struct Unk0210d178B *v1;
+    struct Unk02110abcB *v1;
     Vec3 *v2;
     s32 v3;
     s32 v4;

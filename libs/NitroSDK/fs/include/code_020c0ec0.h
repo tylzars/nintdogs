@@ -1,23 +1,9 @@
 #pragma once
 
 #include "types.h"
-
-struct Unk020c1028;
+#include "code_0206dc00.h"
 struct Unk020c1388Z;
 struct Unk02156ec0;
-
-struct Unk020c1028 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u8 pad_0c[0x8];
-    /* 14 */ union {
-        u8 mUnk_14_u8;
-        s16 mUnk_14_s16;
-        u32 mUnk_14_u32;
-    } mUnk_14;
-};
 
 struct Unk020c1388Z {
     /* 0 */ u16 mUnk_00;
@@ -34,7 +20,7 @@ extern s32 data_02156ecc[];
 
 u8 func_020c0ec0(u8 a0);
 u8 func_020c0f74(u8 a0);
-void func_020c1028(struct Unk020c1028 *a0);
+void func_020c1028(Unk0206dc00E *a0);
 void func_020c136c(void);
 void func_020c1388(struct Unk020c1388Z *a0);
 void func_020c16b0(s32 a0, u8 *a1, s32 a2);

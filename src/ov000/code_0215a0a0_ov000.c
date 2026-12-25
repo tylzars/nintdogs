@@ -47,7 +47,7 @@
 #include "registers.h"
 
 struct DualOamBuffers *gShopOamBuffers;
-struct Unk02159e2c *gShopScene;
+struct Unk020ca6f4 *gShopScene;
 
 void NopShopCallback3(void) {}
 
@@ -77,12 +77,12 @@ struct Unk0200562c *CreateShopDisplay(struct Unk0207d42cB **heap) {
 
 void InitShopScreen(s32 shopKind) {
     void *heap;
-    struct Unk02159e2c *scene;
+    struct Unk020ca6f4 *scene;
     struct Unk020c9e1c *camera;
     Vec3 *target;
     Vec3 *position;
     Vec3 *direction;
-    struct Unk02159e2c *sceneAgain;
+    struct Unk020ca6f4 *sceneAgain;
     struct DualOamBuffers *oam;
     struct Unk020068b4Z heapGroup;
     struct Unk020c90bc sceneParams;

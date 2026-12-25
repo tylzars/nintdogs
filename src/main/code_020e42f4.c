@@ -41,6 +41,8 @@
 #include "main/code_020f83fc.h"
 #include "main/code_020f8f04.h"
 
+#include "main/code_020d6808.h"
+
 #pragma explicit_zero_data on
 u16 data_021445d8[2] = L"";
 #pragma explicit_zero_data reset
@@ -116,8 +118,8 @@ void func_020e4db4(struct Unk020e4db4 *a0) {
     }
 }
 
-struct Unk020e4d5c *func_020e4d5c(struct Unk0207d42cB **a0, void *a1) {
-    struct Unk020e4d5c *v1;
+struct Unk020e4db4 *func_020e4d5c(struct Unk0207d42cB **a0, void *a1) {
+    struct Unk020e4db4 *v1;
 
     v1 = func_020038a8(a0, 0x24);
     func_020dc008(v1);
@@ -179,8 +181,8 @@ void func_020e4a84(struct Unk020e4538 *a0) {
     struct Unk020c8d14 *v8;
     struct Unk02154228 *v6;
     s32 v4;
-    struct Unk020cfe48 *v1;
-    struct Unk020e4a84 *v5;
+    struct Unk020cf098 *v1;
+    struct Unk020e565c *v5;
     struct Unk020e85f4B *v2;
     u16 v10;
     void *v3;

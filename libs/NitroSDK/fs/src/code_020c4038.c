@@ -58,7 +58,7 @@ static inline void func_020c4abc_inline(struct Unk020c93d4 *a0) {
 }
 
 void func_020c4abc(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    struct Unk0210c79c *v1;
+    struct Unk020c4abc *v1;
     struct Unk020c95fcV *v2;
     struct Unk020c93d4 *v3;
     void *v4;
@@ -94,7 +94,7 @@ void func_020c4ab0(struct ItemObject *a0) {
 void func_020c4938(struct ItemObject *a0) {
     struct ItemObject *v1 = a0;
     struct Unk020c93d4 *v2;
-    struct Unk0210d178B *v3;
+    struct Unk020c4abc *v3;
     s32 v4;
     s32 v5;
     s32 v6;
@@ -112,7 +112,7 @@ void func_020c4938(struct ItemObject *a0) {
             func_020a7470(a0);
             v2 = v1->mModelObject.mNsbtpAnims;
             v8 = v1->mModelObject.mNsbcaAnims;
-            v8->mUnk_14.mUnk_0c = 0;
+            v8->mUnk_14.mFrameIndex = 0;
             v2->mUnk_0c = 0;
             return;
         case 3:
@@ -120,7 +120,7 @@ void func_020c4938(struct ItemObject *a0) {
             v1->mStatus.mMoveLevel = 0;
             v2 = v1->mModelObject.mNsbtpAnims;
             v8 = v1->mModelObject.mNsbcaAnims;
-            v8->mUnk_14.mUnk_0c = 0x1000;
+            v8->mUnk_14.mFrameIndex = 0x1000;
             v2->mUnk_0c = 0x1000;
             v3->mUnk_04 = 0;
             func_0208b39c(&v1->mSound);
@@ -188,7 +188,7 @@ static inline void func_020c471c_inline2(s32 a0, Vec3 *a1, Vec3 *a2) {
 }
 
 void func_020c471c(struct ItemObject *a0) {
-    struct Unk0210d178B *v1;
+    struct Unk020c4abc *v1;
     struct Unk0214a3d0 *v2;
     s32 v5;
     struct Unk020c93d4 *v10;
@@ -218,7 +218,7 @@ void func_020c471c(struct ItemObject *a0) {
     }
     v10 = a0->mModelObject.mNsbtpAnims;
     v11 = a0->mModelObject.mNsbcaAnims;
-    v11->mUnk_14.mUnk_0c = 0;
+    v11->mUnk_14.mFrameIndex = 0;
     v10->mUnk_0c = 0;
     func_0208b9c8(&a0->mSound, 8);
     v1->mUnk_04 = 0x1;
@@ -226,7 +226,7 @@ void func_020c471c(struct ItemObject *a0) {
 }
 
 void func_020c45c0(struct ItemObject *a0) {
-    struct Unk0210d178B *v1;
+    struct Unk020c4abc *v1;
     Vec3 *v2;
     s32 v3;
     s32 v4;
@@ -339,7 +339,7 @@ void func_020c4408(struct ItemObject *a0) {
 }
 
 void func_020c4394(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    struct Unk0210c79c *v1;
+    struct Unk020c3b7c *v1;
 
     func_020a7924(a0, 0x1d);
     a0->mEnterStateCallback = func_020c3f1c;
@@ -352,7 +352,7 @@ void func_020c4394(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 }
 
 void func_020c4320(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    struct Unk0210c79c *v1;
+    struct Unk020c3b7c *v1;
 
     func_020a7924(a0, 0x1e);
     a0->mEnterStateCallback = func_020c3f1c;
@@ -365,7 +365,7 @@ void func_020c4320(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 }
 
 void func_020c42ac(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    struct Unk0210c79c *v1;
+    struct Unk020c3b7c *v1;
 
     func_020a7924(a0, 0x1f);
     a0->mEnterStateCallback = func_020c3f1c;
@@ -378,7 +378,7 @@ void func_020c42ac(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 }
 
 void func_020c4238(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    struct Unk0210c79c *v1;
+    struct Unk020c3b7c *v1;
 
     func_020a7924(a0, 0x20);
     a0->mEnterStateCallback = func_020c3f1c;

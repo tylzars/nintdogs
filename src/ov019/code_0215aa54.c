@@ -111,10 +111,10 @@ struct Unk020ca3a8 *data_ov019_0215f6a0;
 
 void func_ov019_0215f23c(void) {}
 
-struct Unk02159e2c *func_ov019_0215ef64(void *a0) {
+struct Unk020ca6f4 *func_ov019_0215ef64(void *a0) {
     void *v9;
     NNSG3dResFileHeader *v4;
-    struct Unk02159e2c *v7;
+    struct Unk020ca6f4 *v7;
     NNSG3dResFileHeader *v6;
     struct ModelObject *v16;
     struct ModelObject *v17;

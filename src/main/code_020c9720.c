@@ -164,11 +164,11 @@ static inline NNSG3dResMdl *func_020ca0b4_inline(struct Unk0210efa4B *a0) {
     return v1;
 }
 
-void func_020ca0b4(struct Unk0210efa4B *a0, s32 a1) {
+void func_020ca0b4(struct Unk0210efa4B *a0, struct Unk0207d42cB **a1) {
     MtxFx43 *v1;
     s32 v2;
 
-    a0->mUnk_60 = func_020038a8((void *) a1, (func_020ca0b4_inline(a0)->mInfo.mNumNode * 0x30));
+    a0->mUnk_60 = func_020038a8(a1, (func_020ca0b4_inline(a0)->mInfo.mNumNode * 0x30));
     for (v2 = 0; v2 < func_020ca0b4_inline(a0)->mInfo.mNumNode; v2++) {
         v1 = &a0->mUnk_60[v2];
         MTX_Identity33_(&v1->mAxes);
@@ -461,10 +461,10 @@ static inline void func_020c9720_inline2(struct Unk020c95fcV *a0, NNSG3dRenderOb
     a0->mUnk_14.mUnk_00 = 0;
     a0->mUnk_14.mUnk_01 = 0;
     a0->mUnk_14.mUnk_02 = 0;
-    a0->mUnk_14.mUnk_04 = 0;
+    a0->mUnk_14.mFrameCount = 0;
     a0->mUnk_14.mUnk_06 = 0;
     a0->mUnk_14.mUnk_08 = 0x1000;
-    a0->mUnk_14.mUnk_0c = 0;
+    a0->mUnk_14.mFrameIndex = 0;
 }
 
 struct Unk020c95fcV *func_020c9720(struct Unk0207d42cB **a0, s32 a1, NNSG3dRenderObj *a2) {

@@ -24,7 +24,7 @@
 const u32 data_021317dc[4] = {0x646e6168, 0x656c, 0, 0};
 const u32 data_021317ec[4] = {0x6d757264, 0, 0, 0};
 
-static inline struct Unk02117e08B *func_0211800c_inline(struct Unk020c95fcV *a0) {
+static inline struct AnimFrameState *func_0211800c_inline(struct Unk020c95fcV *a0) {
     return &a0->mUnk_14;
 }
 
@@ -54,8 +54,8 @@ void func_0211800c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
         func_020c95fc(&a0->mModelObject.mNsbcaAnims[2], v1->mUnk_18);
         v1->mUnk_0c = func_0211800c_inline(&a0->mModelObject.mNsbcaAnims[1]);
         v1->mUnk_10 = func_0211800c_inline(&a0->mModelObject.mNsbcaAnims[2]);
-        v1->mUnk_0c->mUnk_0c = 0;
-        v1->mUnk_10->mUnk_0c = 0;
+        v1->mUnk_0c->mFrameIndex = 0;
+        v1->mUnk_10->mFrameIndex = 0;
         v1->mUnk_0c->mUnk_08 = 0;
         v1->mUnk_10->mUnk_08 = 0;
         v1->mUnk_00 = 0;

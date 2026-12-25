@@ -35,10 +35,10 @@
 
 u8 gJoyTestBlockDataName[32] = "JoyTestBlockData";
 s16 gJoyTestState;
-struct Unkov028_0215bfa8 *gJoyTestSendData;
+struct Unk020e565c *gJoyTestSendData;
 struct JoyTestTransferPointer gJoyTestTransfer;
-struct Unkov028_0215bfa8 *gJoyTestRecvData;
-struct Unkov028_0215bfa8 *gJoyTestView3d;
+struct Unk020e565c *gJoyTestRecvData;
+struct Unkov028_0215bfac *gJoyTestView3d;
 s32 gJoyTestStep;
 s64 gJoyTestDataRequestTick;
 
@@ -254,7 +254,7 @@ void InitJoyTest(void) {
     void *heap;
     void *recvData;
     struct Unk0200562c *display;
-    struct Unkov028_0215bfa8 *viewSlot;
+    struct Unkov028_0215bfac *viewSlot;
     void *view;
     struct Unk020c9e1c *camera;
     Vec3 *target;

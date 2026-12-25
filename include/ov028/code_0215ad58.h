@@ -11,6 +11,7 @@
 #define JOY_TEST_WIRELESS_IDLE 1
 #define JOY_TEST_WIRELESS_PARENT 2
 #define JOY_TEST_WIRELESS_BUSY 3
+struct Unk020e565c;
 struct Unk020bd758;
 struct Unk020bd9bc;
 struct Unk020bd8fc;
@@ -19,7 +20,6 @@ struct Unk020bfbe8;
 struct Unk020bfe18;
 struct Unk020c0278;
 struct Unk020c02d0;
-struct Unkov028_0215bfa8;
 struct JoyTestTransfer;
 struct JoyTestWireless;
 
@@ -30,7 +30,7 @@ extern struct JoyTestWireless *gJoyTestWireless;
 void UpdateJoyTestTransfer(void);
 void ResetJoyTestTransfer(void);
 BOOL StartJoyTestTransfer(void);
-void SetJoyTestSendData(struct Unkov028_0215bfa8 *data, s32 size);
+void SetJoyTestSendData(struct Unk020e565c *data, s32 size);
 void *ReleaseJoyTestTransfer(void);
 void InitJoyTestTransfer(s32 *heap, void *recvData, s32 recvSize);
 void NopJoyTestTransferCallback(void);

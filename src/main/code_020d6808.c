@@ -170,7 +170,7 @@ struct Unk02159e74B *func_020d7f64(void *a0, void *a1) {
         v1->mUnk_18 = func_020038a8(a0, 0x74f8);
         v1->mUnk_1c = func_020038a8(a0, 0x74f8);
         func_020e565c(v1->mUnk_18, data_02159e7c->mUnk_0e, a1 + 8);
-        func_020e58c4((struct Unk020e565c *) (v1->mUnk_1c));
+        func_020e58c4(v1->mUnk_1c);
     }
     v1->mUnk_20 = 0;
     for (v3 = 0; v3 < 3; v3++) {

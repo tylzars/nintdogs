@@ -61,9 +61,9 @@ void func_0210ddd0(struct ItemObject *a0) {
 }
 
 void func_0210dd34(struct ItemObject *a0, s32 *a1) {
-    struct Unk020ad6fcB *v1;
-    s32 *v2;
-    s32 v3;
+    struct Unk0210d178B *v1;
+    struct Unk02111fc4 *v2;
+    struct Unk0215a070 *v3;
 
     func_020a7924(a0, 0x31);
     a0->mEnterStateCallback = func_0210db4c;
@@ -75,8 +75,8 @@ void func_0210dd34(struct ItemObject *a0, s32 *a1) {
     if (!v1) {
         return;
     }
-    v2 = (s32 *) data_0215a070;
-    v3 = v2 ? *v2 : 0;
+    v2 = data_0215a070;
+    v3 = v2 ? v2->mUnk_00 : 0;
     v1->mUnk_18 = v3;
     v1->mUnk_10 = 0;
 }

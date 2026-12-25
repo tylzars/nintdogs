@@ -94,15 +94,15 @@ void func_02117e08(struct ItemObject *a0) {
     s32 v8;
 
     v1 = a0->mWork;
-    v2 = v1->mUnk_0c->mUnk_04;
+    v2 = v1->mUnk_0c->mFrameCount;
     v4 = v2 * FX_Div(v1->mUnk_00, 0x100000);
-    if (v4 >= v1->mUnk_10->mUnk_04 << 0xc) {
-        v4 = (v1->mUnk_10->mUnk_04 << 0xc) - 1;
+    if (v4 >= v1->mUnk_10->mFrameCount << 0xc) {
+        v4 = (v1->mUnk_10->mFrameCount << 0xc) - 1;
     }
     for (v7 = v4 << 4; v7 >= v2 << 0xc; v7 -= v2 << 0xc) {
     }
-    v1->mUnk_10->mUnk_0c = (v1->mUnk_10->mUnk_04 << 0xc) - 1 - v4;
-    v1->mUnk_0c->mUnk_0c = v7;
+    v1->mUnk_10->mFrameIndex = (v1->mUnk_10->mFrameCount << 0xc) - 1 - v4;
+    v1->mUnk_0c->mFrameIndex = v7;
     v8 = v1->mUnk_00 - v1->mUnk_04;
     if (v8 > 0x80000) {
         v8 -= 0x100000;

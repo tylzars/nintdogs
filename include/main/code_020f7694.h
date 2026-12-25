@@ -6,18 +6,10 @@
 #include "code_020033f8.h"
 
 struct Unk020cb9f8;
-struct Unk020f7ba4Y;
 struct Unk020f7ba4Z;
 
 struct Unk020f7ba4Z {
     /* 0 */ void *mMessages[165];
-};
-
-struct Unk020f7ba4Y {
-    /* 0000 */ s32 pad_00[2077];
-    /* 2074 */ struct Unk020f7ba4Z mMessageSets[17];
-    /* 4c48 */ s32 pad_4c48[32];
-    /* 4cc8 */ u8 mScriptWindow[0x4];
 };
 
 extern struct SceneHandlers gLiveTestSceneHandlers;

@@ -7,7 +7,6 @@
 struct Unk0202333cX;
 struct Unk020208f4K;
 struct Unk020cf098;
-struct Unk020cfe48;
 struct Unk020d049cZ;
 struct Unk020d0668;
 struct SaveArea;
@@ -21,7 +20,7 @@ struct Unk020d049cZ {
 
 extern u16 data_02159e34;
 
-s32 func_020cfe78(struct Unk020cf098 *a0, struct Unk020cfe48 *a1);
+s32 func_020cfe78(struct Unk020cf098 *a0, struct Unk020cf098 *a1);
 void func_020cffa8(struct Unk020cf098 *a0, s32 a1);
 s32 func_020d0010(struct Unk020cf098 *a0, s32 a1, s32 a2, s32 a3);
 void func_020d00dc(struct Unk020cf098 *a0, s32 a1, s32 a2);

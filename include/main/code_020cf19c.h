@@ -9,7 +9,6 @@ struct RTCTime;
 struct Unk020cd6bc;
 struct Unk020cf098;
 struct Unk020cf9d8;
-struct Unk020cfe48;
 struct Unk020d5e78B;
 struct Unk020d5e78C;
 
@@ -41,4 +40,4 @@ void func_020cfb98(struct Unk020cf098 *a0, struct RTCDate *a1, struct RTCTime *a
 s32 func_020cfcd4(struct Unk020cf098 *a0, struct RTCDate *a1, struct RTCTime *a2);
 s32 func_020cfdc0(struct Unk020cf098 *a0, struct RTCDate *a1, struct RTCTime *a2);
 s32 func_020cfe34(struct Unk020cf098 *a0);
-void func_020cfe48(struct Unk020cfe48 *a0, s32 a1);
+void func_020cfe48(struct Unk020cf098 *a0, s32 a1);

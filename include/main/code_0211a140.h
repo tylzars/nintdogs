@@ -24,7 +24,6 @@ struct Unk0214a3d0;
 struct ItemViewAxisXValues;
 struct ItemViewAxisYValues;
 struct ItemViewAxisZValues;
-struct Unk02159e2c;
 struct ItemView3d;
 
 struct ItemViewAxisZValues {

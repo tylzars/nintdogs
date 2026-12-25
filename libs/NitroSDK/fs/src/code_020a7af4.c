@@ -27,6 +27,7 @@
 #include "main/code_020ca670.h"
 #include "matrix_4x3_basic_2.h"
 #include "sin_cos_table.h"
+#include "code_020b2a54.h"
 
 s32 data_0213e8fc = 0x6000;
 s32 data_0213e8f8 = 0x6000;
@@ -363,16 +364,16 @@ s32 func_020a7d20(Vec3 *a0) {
 }
 
 void func_020a7c84(void) {
-    struct Unk020a7c84Z *v1;
+    struct Unk020b3b60Z *v1;
     struct Unk021555fcB *v2;
     struct Unk020b777cB b4;
     Vec3 b12;
     Vec3 b24;
 
     v1 = func_0200c488(0xd, 0);
-    b12.x = -v1->mUnk_08;
-    b12.y = -v1->mUnk_0c;
-    b12.z = -v1->mUnk_10;
+    b12.x = -v1->mUnk_08.x;
+    b12.y = -v1->mUnk_08.y;
+    b12.z = -v1->mUnk_08.z;
     b12.y = data_0213e8fc;
     v2 = data_021555fc;
     b24.x = 0;

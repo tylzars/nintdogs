@@ -1513,13 +1513,13 @@ void func_020421c4(s32 a0) {
 }
 
 void func_02042120(struct Unk0207d42cB **a0, struct Unk020c9f38 *a1) {
-    struct ItemObject *v1;
+    struct Unk0203b934_108 *v1;
     s32 v2;
     struct DogManager *v3;
 
     v1 = func_020dcbf0(a0, 0);
-    data_0214da80 = (struct Unk0203b934_108 *) v1;
-    func_020ca4f4(a1, &v1->mModelObject.mNode);
+    data_0214da80 = v1;
+    func_020ca4f4(a1, &v1->mUnk_00);
     v2 = data_02159e7c->mUnk_00;
     if (v2 != 0 && v2 != 0x11 && v2 != 8 && v2 != 0x10) {
         return;
@@ -2202,7 +2202,7 @@ static inline struct Unk020d9938C *func_0203ec80_inline17(s32 i) {
     return &data_02159e7c->mUnk_20[(s16) i];
 }
 
-void func_0203ec80(struct Unk0203ec80E *a0, s32 a1) {
+void func_0203ec80(struct Unk020c7c48W *a0, s32 a1) {
     s16 v16;
     s16 v13;
     s16 i;
@@ -2779,7 +2779,7 @@ void func_0203ec80(struct Unk0203ec80E *a0, s32 a1) {
         v5->mStateConditionKind = v5->mConditionKind;
         v5->mUnk_450 = data_0213a47c[v5->mLookMode].mUnk_00;
         v5->mUnk_454 = data_0213a47c[v5->mLookMode].mUnk_08;
-        func_020ca9b8(&v5->mModelObject, (struct Unk0207d42cB **) a0->mUnk_6c, 5);
+        func_020ca9b8(&v5->mModelObject, a0->mUnk_6c, 5);
         func_020caa40(&v5->mModelObject, a0->mUnk_6c);
         v5->mUnk_17c[0] = func_020c7a3c(a0, 0);
         v3 = v5->mModelObject.mNsbcaAnims;
@@ -2792,11 +2792,11 @@ void func_0203ec80(struct Unk0203ec80E *a0, s32 a1) {
 
             func_020ca7f0(&v5->mModelObject, i, data_02139ab4[i]);
             func_020c95fc(v10, v5->mUnk_17c[0]);
-            v10->mUnk_14.mUnk_0c = 0;
+            v10->mUnk_14.mFrameIndex = 0;
             v10->mUnk_14.mUnk_08 = 0x1000;
             v10->mUnk_14.mUnk_00 = 0;
         }
-        func_020ca970(&v5->mModelObject, (struct Unk0207d42cB **) a0->mUnk_6c, 1);
+        func_020ca970(&v5->mModelObject, a0->mUnk_6c, 1);
         v4 = v5->mModelObject.mNsbtpAnims;
         func_020c93d4(v4, func_020c6ea0(data_02139ce4[0]));
         v4->mUnk_00 = 2;
@@ -3121,7 +3121,7 @@ void func_0203e1d4(struct Unk0203e1d4 *a0) {
                 v4->mUnk_04 = 0;
                 v4->mUnk_06 = 5;
             }
-            v4->mUnk_14.mUnk_0c = v2->mMouthAnimFrameIndex << 0xc;
+            v4->mUnk_14.mFrameIndex = v2->mMouthAnimFrameIndex << 0xc;
         } else {
             a0->mUnk_88 = -1;
             a0->mUnk_8a = 0;
@@ -4780,10 +4780,10 @@ static inline s32 func_02039708_inline3(struct DogObject *a0, s32 a1) {
 
     if (a0->mAnimIds[a1] == a0->mNextAnimIds[a1] && (v1 = &a0->mModelObject.mNsbcaAnims[data_02139b78[a1].mUnk_00])) {
         if (a0->mUnk_be[a1] > 0) {
-            if (v1->mUnk_14.mUnk_0c >> 0xc >= v1->mUnk_14.mUnk_04 - 1) {
+            if (v1->mUnk_14.mFrameIndex >> 0xc >= v1->mUnk_14.mFrameCount - 1) {
                 return 1;
             }
-        } else if (v1->mUnk_14.mUnk_0c >> 0xc <= 1) {
+        } else if (v1->mUnk_14.mFrameIndex >> 0xc <= 1) {
             return 1;
         }
     }
@@ -5676,7 +5676,7 @@ void func_02037a8c(struct DogObject *a0, s32 a1) {
 static inline s32 func_02037130_inline(struct DogObject *a0) {
     if (a0->mAnimIds[0] == a0->mNextAnimIds[0] && a0->mModelObject.mNsbcaAnims) {
         if (a0->mUnk_be[0] > 0) {
-            if (a0->mAnimFrameIndex >= a0->mModelObject.mNsbcaAnims->mUnk_14.mUnk_04 - 1) {
+            if (a0->mAnimFrameIndex >= a0->mModelObject.mNsbcaAnims->mUnk_14.mFrameCount - 1) {
                 return 1;
             }
         } else if (a0->mAnimFrameIndex <= 1) {
@@ -6784,7 +6784,7 @@ s32 func_020353bc(struct DogObject *a0, s32 a1) {
 
     if (a0->mAnimIds[0] == a0->mNextAnimIds[0] && (v1 = a0->mModelObject.mNsbcaAnims)) {
         if (a0->mUnk_be[0] > 0) {
-            if (a0->mAnimFrameIndex >= v1->mUnk_14.mUnk_04 - 1 - a1) {
+            if (a0->mAnimFrameIndex >= v1->mUnk_14.mFrameCount - 1 - a1) {
                 return 1;
             }
         } else if (a0->mAnimFrameIndex <= a1 + 1) {
@@ -6799,7 +6799,7 @@ s32 func_0203535c(struct DogObject *a0) {
 
     if (a0->mAnimIds[0] == a0->mNextAnimIds[0] && (v1 = a0->mModelObject.mNsbcaAnims)) {
         if (a0->mUnk_be[0] > 0) {
-            if (a0->mAnimFrameIndex >= v1->mUnk_14.mUnk_04 - 1) {
+            if (a0->mAnimFrameIndex >= v1->mUnk_14.mFrameCount - 1) {
                 return 1;
             }
         } else if (a0->mAnimFrameIndex <= 1) {
@@ -6813,7 +6813,7 @@ s32 func_020352ec(struct DogObject *a0, s32 a1, s32 a2) {
     struct Unk020c95fcV *v1;
 
     v1 = &a0->mModelObject.mNsbcaAnims[(s16) data_02139b78[a1].mUnk_00];
-    if (a0->mAnimIds[a1] == a0->mNextAnimIds[a1] && v1 && v1->mUnk_14.mUnk_0c >> 0xc >= a2) {
+    if (a0->mAnimIds[a1] == a0->mNextAnimIds[a1] && v1 && v1->mUnk_14.mFrameIndex >> 0xc >= a2) {
         return 1;
     }
     return 0;
@@ -6824,10 +6824,10 @@ s32 func_02035264(struct DogObject *a0, s32 a1) {
 
     if (a0->mAnimIds[a1] == a0->mNextAnimIds[a1] && (v1 = &a0->mModelObject.mNsbcaAnims[data_02139b78[a1].mUnk_00])) {
         if (a0->mUnk_be[a1] > 0) {
-            if (v1->mUnk_14.mUnk_0c >> 0xc >= v1->mUnk_14.mUnk_04 - 1) {
+            if (v1->mUnk_14.mFrameIndex >> 0xc >= v1->mUnk_14.mFrameCount - 1) {
                 return 1;
             }
-        } else if (v1->mUnk_14.mUnk_0c >> 0xc <= 1) {
+        } else if (v1->mUnk_14.mFrameIndex >> 0xc <= 1) {
             return 1;
         }
     }
@@ -7070,7 +7070,7 @@ static inline s32 func_020344e8_inline(const struct DogObject *a0) {
 
     if (a0->mAnimIds[0] == a0->mNextAnimIds[0] && (v1 = a0->mModelObject.mNsbcaAnims)) {
         if (a0->mUnk_be[0] > 0) {
-            if (a0->mAnimFrameIndex >= v1->mUnk_14.mUnk_04 - 1) {
+            if (a0->mAnimFrameIndex >= v1->mUnk_14.mFrameCount - 1) {
                 return 1;
             }
         } else if (a0->mAnimFrameIndex <= 1) {
@@ -14170,7 +14170,7 @@ s32 func_02024130(void) {
     return gDogManager->mUnk_0f;
 }
 
-void *func_02024104(struct DogObject *a0, s32 a1) {
+struct Unk020208f4K *func_02024104(struct DogObject *a0, s32 a1) {
     if (a1 < 0 || a1 >= 0x14) {
         return 0;
     }
@@ -16519,19 +16519,19 @@ void func_01ffd8f8(struct DogObject *a0, s32 a1, void *a2, s32 a3, s32 a4, s16 a
         case 1:
             break;
         case 0:
-            v1->mUnk_14.mUnk_0c = a4 << 0xc;
+            v1->mUnk_14.mFrameIndex = a4 << 0xc;
             break;
         case 2:
-            v1->mUnk_14.mUnk_0c = (s16) v1->mUnk_14.mUnk_04 << 0xc;
+            v1->mUnk_14.mFrameIndex = (s16) v1->mUnk_14.mFrameCount << 0xc;
             break;
         case 3:
             if (a4 == -1) {
-                a4 = PickRandomBelow_inline(v1->mUnk_14.mUnk_04);
+                a4 = PickRandomBelow_inline(v1->mUnk_14.mFrameCount);
             }
-            v1->mUnk_14.mUnk_0c = a4 << 0xc;
+            v1->mUnk_14.mFrameIndex = a4 << 0xc;
             break;
         default:
-            v1->mUnk_14.mUnk_0c = a7 - 3 << 0xc;
+            v1->mUnk_14.mFrameIndex = a7 - 3 << 0xc;
             break;
     }
     func_01ffd8f8_inline2(a0, a1, a3, a5);
@@ -16633,11 +16633,11 @@ static inline s32 func_01ffb34c_inline10(struct DogObject *a0, s32 a1) {
         v1 = &a0->mModelObject.mNsbcaAnims[data_02139b78[a1].mUnk_00];
         if (v1) {
             if (a0->mUnk_be[a1] > 0) {
-                if ((v1->mUnk_14.mUnk_0c >> 12) >= (s16) v1->mUnk_14.mUnk_04 - 1) {
+                if ((v1->mUnk_14.mFrameIndex >> 12) >= (s16) v1->mUnk_14.mFrameCount - 1) {
                     return 1;
                 }
             } else {
-                if ((v1->mUnk_14.mUnk_0c >> 12) <= 1) {
+                if ((v1->mUnk_14.mFrameIndex >> 12) <= 1) {
                     return 1;
                 }
             }
@@ -16671,7 +16671,7 @@ static inline void func_01ffb34c_inline13(struct DogObject *a0) {
 
     v1 = &a0->mModelObject.mNsbcaAnims[2];
     if (v1) {
-        a0->mMouthAnimFrameIndex = v1->mUnk_14.mUnk_0c >> 12;
+        a0->mMouthAnimFrameIndex = v1->mUnk_14.mFrameIndex >> 12;
     }
     func_0203e138(gDogManager->mUnk_7420, a0->mDogIndex);
 }
@@ -16770,7 +16770,7 @@ void func_01ffb34c(void *a0) {
             }
         }
         v45->mUnk_9c = 0;
-        v45->mAnimFrameIndex = v11->mUnk_14.mUnk_0c >> 12;
+        v45->mAnimFrameIndex = v11->mUnk_14.mFrameIndex >> 12;
         data_02137084[v45->mState](v45);
         func_01ff832c(v45->mCurrentSpeed, &v45->mFrontAxis, &v45->mVelocity, &v45->mVelocity);
         VEC_Add(&v45->mPos, &v45->mVelocity, &v45->mPos);
@@ -17058,7 +17058,7 @@ void func_01ffb34c(void *a0) {
                     }
                     v26 += 0x4bd;
                 }
-                v23->mUnk_14.mUnk_0c = j << 12;
+                v23->mUnk_14.mFrameIndex = j << 12;
                 v45->mUnk_9d = 0;
                 v45->mMouthAnimFrameIndex = 0;
                 break;
@@ -17271,7 +17271,7 @@ void func_01ffb34c(void *a0) {
                                     }
                                     v31 = v45->mUnk_17c[v39];
                                     v32 = v45->mUnk_172[v39];
-                                    v33 = v45->mModelObject.mNsbcaAnims[(s16) v38].mUnk_14.mUnk_0c >> 12;
+                                    v33 = v45->mModelObject.mNsbcaAnims[(s16) v38].mUnk_14.mFrameIndex >> 12;
                                     v34 = v45->mUnk_be[v39];
                                     v35 = v45->mUnk_c6[v39];
                                     if (v39 == 0) {
@@ -17485,7 +17485,7 @@ void func_01ffb34c(void *a0) {
         s32 v9[3];
 
         for (i = 0; i < 3; i++) {
-            v9[i] = v45->mModelObject.mNsbcaAnims[data_02139a5c[i]].mUnk_14.mUnk_0c;
+            v9[i] = v45->mModelObject.mNsbcaAnims[data_02139a5c[i]].mUnk_14.mFrameIndex;
         }
         func_0208a824(&v45->mSound, &v45->mSoundPos, v9, (u16) v45->mUnk_8d);
     }

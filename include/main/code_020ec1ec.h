@@ -5,25 +5,20 @@
 struct Unk0203b934_108;
 struct Unk0207d42cB;
 struct Unk020dc008;
-struct Unk020ec1ecZ;
-struct Unk020ecadc;
 struct Unk020ecb28;
 struct Unk020ecc60;
 struct NumberDisplay;
 
-struct Unk020ec1ecZ {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ s32 pad_04[1];
-};
-
 struct Unk020ecb28 {
-    /* 00 */ u8 pad_00[0x4];
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u16 mUnk_02;
     /* 04 */ u16 mUnk_04;
     /* 06 */ u16 mUnk_06;
     /* 08 */ u8 pad_08[0x4];
     /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0xc];
+    /* 10 */ void (*mUnk_10)();
+    /* 14 */ void (*mUnk_14)();
+    /* 18 */ u8 pad_18[0x4];
     /* 1c */ s16 mUnk_1c;
 };
 
@@ -59,7 +54,7 @@ void func_020ec844(struct Unk0203b934_108 *a0);
 void func_020ec89c(struct Unk0203b934_108 *a0);
 void func_020ec8f8(struct Unk0203b934_108 *a0);
 s32 func_020ec9bc(void);
-struct Unk020ecadc *func_020ecadc(struct Unk0207d42cB **a0);
+struct Unk020ecb28 *func_020ecadc(struct Unk0207d42cB **a0);
 void func_020ecb28(struct Unk020ecb28 *a0);
 void func_020ecbf4(void);
 void func_020ecbf8(s32 a0);

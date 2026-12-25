@@ -436,7 +436,7 @@ void func_020cffa8(struct Unk020cf098 *a0, s32 a1) {
     a0->mUnk_70 = v1;
 }
 
-s32 func_020cfe78(struct Unk020cf098 *a0, struct Unk020cfe48 *a1) {
+s32 func_020cfe78(struct Unk020cf098 *a0, struct Unk020cf098 *a1) {
     s32 v1;
     s16 v2;
     s32 v3;

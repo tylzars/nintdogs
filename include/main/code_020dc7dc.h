@@ -24,7 +24,7 @@ struct Unk0203b934_108 **func_020dcbdc(void);
 
 struct ItemObject;
 
-struct ItemObject *func_020dcbf0(void *a0, s32 a1);
+struct Unk0203b934_108 *func_020dcbf0(void *a0, s32 a1);
 
 void func_020dd924(struct Unk0203b934_108 *a0);
 

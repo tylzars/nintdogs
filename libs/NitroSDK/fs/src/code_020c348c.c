@@ -47,7 +47,7 @@ void func_020c3b54(struct ItemObject *a0, s32 a1) {
 }
 
 void func_020c39f8(struct ItemObject *a0) {
-    struct Unk0210d178B *v1;
+    struct Unk020c3b7c *v1;
     Vec3 *v2;
     s32 v3;
     s32 v4;
@@ -96,7 +96,7 @@ void func_020c39f8(struct ItemObject *a0) {
 
 void func_020c38e4(struct ItemObject *a0) {
     s32 v1;
-    struct Unk0210c990 *v2;
+    struct Unk020c3b7c *v2;
     struct Unk0214a3d0 *v3;
     struct Unk0203b934_108 *v4;
     s32 v5;

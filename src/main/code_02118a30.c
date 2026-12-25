@@ -4,6 +4,7 @@
 #include "code_020033f8.h"
 #include "code_0200615c.h"
 #include "code_02006fd8.h"
+#include "main/code_0211194c.h"
 #include "code_0200658c.h"
 #include "code_02007de4.h"
 #include "code_0206810c.h"
@@ -604,7 +605,7 @@ void func_02119e98(struct ItemObject *a0) {
 
 void func_02119dec(struct ItemObject *a0) {
     struct Unk0214a3d0 *v1;
-    struct Unk0210d178B *v2;
+    struct Unk02111dac *v2;
 
     v2 = a0->mWork;
     v1 = v2->mUnk_00;
@@ -616,7 +617,7 @@ void func_02119dec(struct ItemObject *a0) {
 }
 
 void func_02119c90(struct ItemObject *a0) {
-    struct Unk0210c990 *v1;
+    struct Unk02111dac *v1;
     Vec3 *v2;
     s32 v3;
     s32 v4;
@@ -704,7 +705,7 @@ void func_02119b48(struct ItemObject *a0) {
     }
 }
 
-static inline struct Unk0210c79c *func_02118ff4_inline(struct ItemObject *a0) {
+static inline struct Unk02111dac *func_02118ff4_inline(struct ItemObject *a0) {
     return a0->mWork;
 }
 
@@ -1073,7 +1074,7 @@ void func_02118d5c(struct ItemObject *a0, s32 a1) {
 }
 
 void func_02118c00(struct ItemObject *a0) {
-    struct Unk0210c990 *v1;
+    struct Unk0210c79c *v1;
     Vec3 *v2;
     s32 v3;
     s32 v4;
@@ -1131,7 +1132,7 @@ void func_02118a30(struct ItemObject *a0) {
     struct Unk0214a3d0 *v2;
     struct Unk0213eaa8B *v3;
     struct Unk0213eaa8B b24;
-    struct Unk0210d178B *v4;
+    struct Unk0210c79c *v4;
 
     v1 = a0->mStatus.mState;
     switch (v1) {

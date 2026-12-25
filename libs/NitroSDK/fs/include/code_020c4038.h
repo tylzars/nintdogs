@@ -3,6 +3,7 @@
 #include "types.h"
 #include "code_020aa218.h"
 
+struct Unk020c4abc;
 struct Unk0207d42cB;
 struct ItemObject;
 struct Unk020b114cB;
@@ -30,3 +31,7 @@ void func_020c4920(struct ItemObject *a0, Vec3 *a1);
 void func_020c4938(struct ItemObject *a0);
 void func_020c4ab0(struct ItemObject *a0);
 void func_020c4abc(struct ItemObject *a0, struct Unk0207d42cB **a1);
+struct Unk020c4abc {
+    /* 0 */ struct Unk0214a3d0 *mUnk_00;
+    /* 4 */ s32 mUnk_04;
+};

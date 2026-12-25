@@ -10,13 +10,13 @@
 #include "ov003/code_02172200.h"
 
 static inline void func_ov003_02170878_inline3(struct DogObject *a0) {
-    struct Unk02024104B *v1;
+    struct Unk020208f4K *v1;
 
     v1 = func_02024104(a0, func_02023770(a0));
     if (!v1) {
         return;
     }
-    func_0202911c(a0, (s16) (v1->mUnk_00 + 0xc), v1->mUnk_28);
+    func_0202911c(a0, (s16) (v1->mUnk_00 + 0xc), v1->mUnk_28[0]);
 }
 
 void func_ov003_02170878(struct DogObject *a0) {

@@ -9,7 +9,6 @@
 struct Unk02081174;
 struct ModelObject;
 struct Unkov006_021600ecZ;
-struct Unkov006_0216018c;
 struct Unkov006_0216029c;
 struct Unkov006_0216029cB;
 struct Unkov006_021603b4;
@@ -107,7 +106,7 @@ extern struct Unkov006_02164260 *data_ov006_02164260;
 
 void func_ov006_02160088(struct Unk02081174 *a0);
 s32 func_ov006_021600ec(void);
-void func_ov006_0216018c(struct Unkov006_0216018c *a0);
+void func_ov006_0216018c(Vec3 *a0);
 s32 func_ov006_021601ac(void);
 s32 func_ov006_021601c0(void);
 s32 func_ov006_021601d4(void);

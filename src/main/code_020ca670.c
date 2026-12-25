@@ -134,7 +134,7 @@ void *func_020caa6c(void *a0, u32 a1, void *a2) {
     return v1;
 }
 
-void func_020caa40(struct ModelObject *a0, s32 a1) {
+void func_020caa40(struct ModelObject *a0, struct Unk0207d42cB **a1) {
     a0->mModelFlags = a0->mModelFlags | 2;
     a0->mModel->mUnk_04.mFuncBlendJnt = func_01ffe32c;
     func_020ca0b4(a0->mModel, a1);

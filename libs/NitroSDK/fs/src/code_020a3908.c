@@ -66,9 +66,9 @@ u16 *GetTrickListTagText(s32 tag, s32 a1) {
             }
             break;
         case 0x3000d:
-            text = func_02024104(
-                       dog, scene->mTrickIndices[GetScrollListItemIndex(&scene->mScrollList, scene->mTouchedRow)]) +
-                   0x12;
+            text = func_02024104(dog,
+                                 scene->mTrickIndices[GetScrollListItemIndex(&scene->mScrollList, scene->mTouchedRow)])
+                       ->mUnk_12;
             break;
     }
     return text;
@@ -78,14 +78,14 @@ void PrintTrickListRow(s32 row, s32 entry) {
     struct TrickListConsoleView *view;
     enum { func_020a4680_enum } sceneAddress;
     void *dog;
-    u8 *trick;
+    struct Unk020208f4K *trick;
 
     view = (struct TrickListConsoleView *) gConsole;
     sceneAddress = (s32) &view->mScene;
     dog = func_01ffdb08((s16) view->mDogIndex);
     trick = func_02024104(dog, ((struct TrickListSceneView *) sceneAddress)->mTrickIndices[entry]);
     ClearTextBoxByKey(0, row + 0x16);
-    PrintTextBox(0, gConsole->mLayers[2].mLabelLayout, row + 0x16, row + 1, trick + 0x12);
+    PrintTextBox(0, gConsole->mLayers[2].mLabelLayout, row + 0x16, row + 1, trick->mUnk_12);
 }
 
 void InitTrickListScene(struct TrickListScene *scene) {
@@ -151,7 +151,7 @@ void InitTrickListScene(struct TrickListScene *scene) {
     scene->mTrickCount = trick;
     count = &scene->mTrickCount;
     do {
-        if (func_02023778(dog, (s16) trick) == 2 && *(u16 *) func_02024104(dog, (s16) (s32) trick) != 1) {
+        if (func_02023778(dog, (s16) trick) == 2 && func_02024104(dog, (s16) (s32) trick)->mUnk_00 != 1) {
             scene->mTrickIndices[scene->mTrickCount] = trick;
             (*count)++;
         }

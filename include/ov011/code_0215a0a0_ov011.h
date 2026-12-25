@@ -5,6 +5,7 @@
 #include "main/code_020208f4.h"
 #include "code_02006fd8.h"
 
+struct Unk020ca6f4;
 struct NNSG3dRS;
 struct Unk0207d42cB;
 struct DogSoundEmitter;
@@ -13,8 +14,6 @@ struct Unk020c7c48W;
 struct Unk020c9f94;
 struct Unkov011_0215ac2cB;
 struct Unkov011_0215b3c4B;
-struct Unk02159e2c;
-
 struct Unkov011_0215ac2cB {
     /* 00 */ struct ModelObject mUnk_00;
     /* 88 */ s32 mUnk_88;
@@ -28,7 +27,7 @@ struct Unkov011_0215ac2cB {
 };
 
 struct Unkov011_0215b3c4B {
-    /* 000 */ struct Unk02159e2c *mUnk_00;
+    /* 000 */ struct Unk020ca6f4 *mUnk_00;
     /* 004 */ struct Unk020c7c48W *mUnk_04;
     /* 008 */ struct Unk020cf098 mUnk_08;
     /* 864 */ u16 mUnk_864;

@@ -4403,7 +4403,7 @@ void func_ov003_0218cbd4(struct DogObject *a0) {
     s32 v6;
     s16 v7;
     s16 v8;
-    struct Unk02024104B *v9;
+    struct Unk020208f4K *v9;
 
     func_020361ac(a0);
     a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;

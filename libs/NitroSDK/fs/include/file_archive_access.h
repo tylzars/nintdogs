@@ -85,7 +85,7 @@ void *func_020bf910(u32 a0);
 void *func_020bf960(u32 a0);
 s32 func_020bf97c(s32 a0);
 void func_020bf9a8(s32 a0);
-void func_020bfa14(s32 a0, void *a1);
+void func_020bfa14(s32 a0, const ParentParameter *a1);
 s32 func_020bfa64(void);
 s32 func_020bfa74(void (*a0)(), u16 a1, u16 *a2);
 s32 func_020bfafc(void);
@@ -116,7 +116,6 @@ struct Unk020c0410;
 struct Unk020c046c;
 struct Unk020c0514;
 struct Unk020c056c;
-struct Unk020c1028B;
 struct Unk02156ec0;
 
 struct Unk020c02d0 {
@@ -129,18 +128,13 @@ struct Unk020c0514 {
     /* 2 */ u16 mUnk_02;
 };
 
-struct Unk020c1028B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
 struct Unk02156ec0 {
     /* 000 */ struct Unk02156ec0 *mUnk_00[1];
     /* 004 */ s32 mUnk_04;
     /* 008 */ WBTBlockInfoList mUnk_08;
     /* 03c */ u8 *mUnk_3c;
     /* 040 */ void *mUnk_40[16];
-    /* 080 */ struct Unk020c1028B *mUnk_80[16];
+    /* 080 */ WBTBlockInfoList *mUnk_80[16];
     /* 0c0 */ void *mUnk_c0[16];
     /* 100 */ u8 mUnk_100;
     /* 101 */ u8 pad_101[0x9];

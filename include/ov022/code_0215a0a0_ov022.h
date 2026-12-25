@@ -2,6 +2,7 @@
 
 #include "types.h"
 
+struct Unk020ca6f4;
 struct ItemObject;
 
 struct Unk0200562c;
@@ -9,7 +10,6 @@ struct Unk0207d42cB;
 struct ModelObject;
 struct Unk020c9990X;
 struct Unk020ca3a8;
-struct Unk02159e2c;
 struct Unkov022_0215a268X;
 struct Unkov022_0215a7c0B;
 
@@ -18,7 +18,7 @@ struct Unkov022_0215a268X {
 };
 
 struct Unkov022_0215a7c0B {
-    /* 0 */ struct Unk02159e2c *mUnk_00;
+    /* 0 */ struct Unk020ca6f4 *mUnk_00;
     /* 4 */ struct ModelObject *mUnk_04;
     /* 8 */ void *mUnk_08;
     /* c */ void *mUnk_0c;
@@ -32,7 +32,7 @@ s32 func_ov022_0215a0a0(void);
 void func_ov022_0215a158(void);
 void func_ov022_0215a164(void);
 void func_ov022_0215a180(void);
-struct Unk02159e2c *func_ov022_0215a268(struct Unk0207d42cB **a0);
+struct Unk020ca6f4 *func_ov022_0215a268(struct Unk0207d42cB **a0);
 struct Unk0200562c *func_ov022_0215a4e8(struct Unk0207d42cB **a0);
 void func_ov022_0215a598(struct ModelObject *a0);
 void func_ov022_0215a5dc(struct ModelObject *a0);

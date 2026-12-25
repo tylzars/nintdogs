@@ -10,12 +10,7 @@ struct Motion;
 struct SoundEmitter;
 struct ItemObject;
 struct Unk0213eaa8B;
-struct Unk020b257cZ;
 struct Unk020b89fc;
-
-struct Unk020b257cZ {
-    /* 0 */ Vec3 mUnk_00;
-};
 
 extern s32 data_0213ec38;
 extern s32 data_0213ec3c;

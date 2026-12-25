@@ -5,23 +5,14 @@
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 
+struct AnimFrameState;
 struct Motion;
 struct ItemObject;
 struct Quaternion;
 struct WindGainTable;
 struct WindUpToyWork;
-struct AnimFrameState;
-
 struct WindGainTable {
     /* 0 */ s32 mGains[11];
-};
-
-struct AnimFrameState {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ s16 mFrameCount;
-    /* 6 */ u8 pad_06[0x2];
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mFrameIndex;
 };
 
 struct WindUpToyWork {

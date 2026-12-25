@@ -277,14 +277,14 @@ void func_020c136c(void) {
     data_02156ec0->mUnk_12c = 0x3c;
 }
 
-void func_020c1028(struct Unk020c1028 *a0) {
+void func_020c1028(Unk0206dc00E *a0) {
     s32 v2;
-    struct Unk020c1028B *v4;
+    WBTBlockInfoList *v4;
 
     v2 = WBT_AidbitmapToAid(a0->mUnk_0a);
     switch (a0->mUnk_04) {
         case 0xa:
-            switch (a0->mUnk_14.mUnk_14_u8) {
+            switch (a0->mUnk_14.c.mUnk_14[0]) {
                 case 1:
                     data_02156ec0->mUnk_124 = 1;
                     break;
@@ -294,7 +294,7 @@ void func_020c1028(struct Unk020c1028 *a0) {
             }
             return;
         case 8:
-            if (a0->mUnk_14.mUnk_14_u32 < 0x3e8) {
+            if (a0->mUnk_14.a.mUnk_14 < 0x3e8) {
                 return;
             }
             data_02156ec0->mUnk_04 = 0;
@@ -302,7 +302,7 @@ void func_020c1028(struct Unk020c1028 *a0) {
             return;
         case 3:
             if (func_020bee78() != 0) {
-                data_02156ec0->mUnk_12e = a0->mUnk_14.mUnk_14_s16;
+                data_02156ec0->mUnk_12e = a0->mUnk_14.b.mUnk_14;
                 data_02156ec0->mUnk_130 = 0;
             }
             if (a0->mUnk_08 != 0) {

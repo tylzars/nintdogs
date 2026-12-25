@@ -10,7 +10,7 @@ struct Unk02085d14B;
 struct SoundEmitter;
 struct ItemObject;
 struct Unk02117e08;
-struct Unk02117e08B;
+struct AnimFrameState;
 struct Unk021317a8;
 
 struct Unk02085d14B {
@@ -25,20 +25,20 @@ struct Unk02117e08 {
     /* 04 */ s32 mUnk_04;
     /* 08 */ u16 mUnk_08;
     /* 0a */ u8 pad_0a[0x2];
-    /* 0c */ struct Unk02117e08B *mUnk_0c;
-    /* 10 */ struct Unk02117e08B *mUnk_10;
+    /* 0c */ struct AnimFrameState *mUnk_0c;
+    /* 10 */ struct AnimFrameState *mUnk_10;
     /* 14 */ void *mUnk_14;
     /* 18 */ void *mUnk_18;
 };
 
-struct Unk02117e08B {
+struct AnimFrameState {
     /* 0 */ u8 mUnk_00;
     /* 1 */ u8 mUnk_01;
     /* 2 */ u16 mUnk_02;
-    /* 4 */ s16 mUnk_04;
+    /* 4 */ s16 mFrameCount;
     /* 6 */ u16 mUnk_06;
     /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
+    /* c */ s32 mFrameIndex;
 };
 
 struct Unk021317a8 {

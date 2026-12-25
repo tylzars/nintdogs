@@ -42,8 +42,9 @@
 #include "ov004/code_0215a0a0_ov004.h"
 #include "scan_text_random.h"
 
-u8 data_02156f0c[0x70];
-const struct Unk020bf57c data_0212c5c8 = {data_02156f0c, 0x70, 0x58, 0x40, 0x10000, 1, {0}, 0xc8, {0}, 0x200, 0x200};
+UserGameInfo data_02156f0c;
+const ParentParameter data_0212c5c8 = {&data_02156f0c, 0x70, {0}, 0x400058, 0,     1,  1, 0, 0, 0,
+                                       0xc8,           {0},  0,   0x200,    0x200, {0}};
 
 static inline u32 func_020c1b80_inline(u32 a0, u32 a1) {
     return ((a0 + a1 - 1) / a1 + 0x1f) & ~3;
@@ -55,7 +56,7 @@ void func_020c1b80(void *a0, void *a1, s32 a2) {
     u32 v2;
     u32 v3;
 
-    func_020bf57c(a0, (struct Unk020bf57c *) &data_0212c5c8);
+    func_020bf57c(a0, &data_0212c5c8);
     data_02156ec0 = func_020038a8(a0, 0x134);
     data_02156ec0->mUnk_120 = a1;
     data_02156ec0->mUnk_114 = a2;

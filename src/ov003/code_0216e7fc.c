@@ -70,7 +70,7 @@ void func_ov003_0216edc0(struct DogObject *a0) {
 }
 
 void func_ov003_0216ed14(struct DogObject *a0) {
-    struct Unk02024104B *v1;
+    struct Unk020208f4K *v1;
 
     if (func_ov003_021728e4(a0, 0, 0x1ee, 0x1ef, 0x1fa, 0x1fb, 0xa) == 0) {
         return;
@@ -80,11 +80,11 @@ void func_ov003_0216ed14(struct DogObject *a0) {
     if (!v1) {
         return;
     }
-    func_02028fd4(a0, (s16) (v1->mUnk_00 + 0xc), v1->mUnk_28);
+    func_02028fd4(a0, (s16) (v1->mUnk_00 + 0xc), v1->mUnk_28[0]);
 }
 
 void func_ov003_0216ec78(struct DogObject *a0) {
-    struct Unk02024104B *v1;
+    struct Unk020208f4K *v1;
 
     if (func_ov003_021728e4(a0, 1, 0x49, 0x4a, 0x4b, 0x4c, 0xa) == 0) {
         return;
@@ -94,11 +94,11 @@ void func_ov003_0216ec78(struct DogObject *a0) {
     if (!v1) {
         return;
     }
-    func_02028fd4(a0, (s16) (v1->mUnk_00 + 0xc), v1->mUnk_28);
+    func_02028fd4(a0, (s16) (v1->mUnk_00 + 0xc), v1->mUnk_28[0]);
 }
 
 void func_ov003_0216ebdc(struct DogObject *a0) {
-    struct Unk02024104B *v1;
+    struct Unk020208f4K *v1;
 
     if (func_ov003_021728e4(a0, 1, 0x49, 0x4a, 0x4b, 0x4c, 0xa) == 0) {
         return;
@@ -108,11 +108,11 @@ void func_ov003_0216ebdc(struct DogObject *a0) {
     if (!v1) {
         return;
     }
-    func_02028fd4(a0, (s16) (v1->mUnk_00 + 0xc), v1->mUnk_28);
+    func_02028fd4(a0, (s16) (v1->mUnk_00 + 0xc), v1->mUnk_28[0]);
 }
 
 void func_ov003_0216eb38(struct DogObject *a0) {
-    struct Unk02024104B *v1;
+    struct Unk020208f4K *v1;
 
     if (func_ov003_021728e4(a0, 0, 0x1f0, 0x1f1, 0x1fc, 0x1fd, 0xa) == 0) {
         return;
@@ -122,11 +122,11 @@ void func_ov003_0216eb38(struct DogObject *a0) {
     if (!v1) {
         return;
     }
-    func_02028fd4(a0, (s16) (v1->mUnk_00 + 0xc), v1->mUnk_28);
+    func_02028fd4(a0, (s16) (v1->mUnk_00 + 0xc), v1->mUnk_28[0]);
 }
 
 void func_ov003_0216ea9c(struct DogObject *a0) {
-    struct Unk02024104B *v1;
+    struct Unk020208f4K *v1;
 
     if (func_ov003_021728e4(a0, 1, 0x49, 0x4a, 0x4b, 0x4c, 0xa) == 0) {
         return;
@@ -136,11 +136,11 @@ void func_ov003_0216ea9c(struct DogObject *a0) {
     if (!v1) {
         return;
     }
-    func_02028fd4(a0, (s16) (v1->mUnk_00 + 0xc), v1->mUnk_28);
+    func_02028fd4(a0, (s16) (v1->mUnk_00 + 0xc), v1->mUnk_28[0]);
 }
 
 void func_ov003_0216e9f0(struct DogObject *a0) {
-    struct Unk02024104B *v1;
+    struct Unk020208f4K *v1;
 
     if (func_ov003_021728e4(a0, 0, 0x1f2, 0x1f3, 0x1fe, 0x1ff, 0xa) == 0) {
         return;
@@ -150,11 +150,11 @@ void func_ov003_0216e9f0(struct DogObject *a0) {
     if (!v1) {
         return;
     }
-    func_02028fd4(a0, (s16) (v1->mUnk_00 + 0xc), v1->mUnk_28);
+    func_02028fd4(a0, (s16) (v1->mUnk_00 + 0xc), v1->mUnk_28[0]);
 }
 
 void func_ov003_0216e94c(struct DogObject *a0) {
-    struct Unk02024104B *v1;
+    struct Unk020208f4K *v1;
 
     if (func_ov003_021728e4(a0, 0, 0x1f4, 0x1f5, 0x200, 0x201, 0xa) == 0) {
         return;
@@ -164,11 +164,11 @@ void func_ov003_0216e94c(struct DogObject *a0) {
     if (!v1) {
         return;
     }
-    func_02028fd4(a0, (s16) (v1->mUnk_00 + 0xc), v1->mUnk_28);
+    func_02028fd4(a0, (s16) (v1->mUnk_00 + 0xc), v1->mUnk_28[0]);
 }
 
 void func_ov003_0216e8a0(struct DogObject *a0) {
-    struct Unk02024104B *v1;
+    struct Unk020208f4K *v1;
 
     if (func_ov003_021728e4(a0, 0, 0x1f6, 0x1f7, 0x202, 0x203, 0xa) == 0) {
         return;
@@ -178,11 +178,11 @@ void func_ov003_0216e8a0(struct DogObject *a0) {
     if (!v1) {
         return;
     }
-    func_02028fd4(a0, (s16) (v1->mUnk_00 + 0xc), v1->mUnk_28);
+    func_02028fd4(a0, (s16) (v1->mUnk_00 + 0xc), v1->mUnk_28[0]);
 }
 
 void func_ov003_0216e7fc(struct DogObject *a0) {
-    struct Unk02024104B *v1;
+    struct Unk020208f4K *v1;
 
     if (func_ov003_021728e4(a0, 0, 0x1f8, 0x1f9, 0x204, 0x205, 0xa) == 0) {
         return;
@@ -192,5 +192,5 @@ void func_ov003_0216e7fc(struct DogObject *a0) {
     if (!v1) {
         return;
     }
-    func_02028fd4(a0, (s16) (v1->mUnk_00 + 0xc), v1->mUnk_28);
+    func_02028fd4(a0, (s16) (v1->mUnk_00 + 0xc), v1->mUnk_28[0]);
 }

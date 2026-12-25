@@ -15,7 +15,6 @@ struct Unk0207d42cB;
 struct KennelDogEntry;
 struct NpcDogEntry;
 struct Unk020c7020Z;
-struct Unk020e565cB;
 struct DogIconImages;
 struct DogBreedInfo;
 struct Unk02140fe8;
@@ -42,11 +41,6 @@ struct NpcDogEntry {
 struct Unk020c7020Z {
     /* 00 */ FSFile mUnk_00;
     /* 44 */ u8 pad_44[0x4];
-};
-
-struct Unk020e565cB {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
 };
 
 struct DogBreedInfo {

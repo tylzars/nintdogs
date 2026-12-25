@@ -8,7 +8,7 @@
 
 struct Unk02155660 *data_02155660;
 
-void func_020bf57c(s32 *a0, struct Unk020bf57c *a1) {
+void func_020bf57c(s32 *a0, const ParentParameter *a1) {
     struct Unk02155660 *v1;
     s32 v2;
     s32 v3;
@@ -23,15 +23,15 @@ void func_020bf57c(s32 *a0, struct Unk020bf57c *a1) {
     data_02155660->mUnk_14 = 0;
     data_02155660->mUnk_18 = 0;
     data_02155660->mUnk_1c = 0;
-    v2 = (a1->mUnk_34 + 0x23) & ~0x1f;
-    v3 = (a1->mUnk_36 + 0x21) & ~0x1f;
+    v2 = (a1->mParentMaxSize + 0x23) & ~0x1f;
+    v3 = (a1->mChildMaxSize + 0x21) & ~0x1f;
     if (v2 <= v3) {
         v2 = v3;
     }
     data_02155660->mUnk_04 = v2;
     data_02155660->mUnk_08 = func_02003850(a0, data_02155660->mUnk_04, 0x20);
-    v4 = ((a1->mUnk_36 + 0xe) * a1->mUnk_10 + 0x29 & ~0x1f) << 1;
-    v5 = ((a1->mUnk_34 + 0x55) & ~0x1f) << 1;
+    v4 = ((a1->mChildMaxSize + 0xe) * a1->mMaxEntry + 0x29 & ~0x1f) << 1;
+    v5 = ((a1->mParentMaxSize + 0x55) & ~0x1f) << 1;
     if (v4 <= v5) {
         v4 = v5;
     }

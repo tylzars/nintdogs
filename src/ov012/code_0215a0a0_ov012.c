@@ -113,8 +113,8 @@ void InitConsoleTestWork(void *heap, s32 archiveKind) {
     gConsoleTestWork = work;
 }
 
-struct Unk02159e2c *CreateConsoleTestScene(struct Unk0207d42cB **heap) {
-    struct Unk02159e2c *scene;
+struct Unk020ca6f4 *CreateConsoleTestScene(struct Unk0207d42cB **heap) {
+    struct Unk020ca6f4 *scene;
     struct Unk020c9e1c *camera;
     Vec3 *direction;
     struct Unk020c90bc sceneParams;

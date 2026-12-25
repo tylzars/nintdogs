@@ -82,7 +82,7 @@ void func_020e5b50(struct Unk0203b934_108 *a0) {
     }
 }
 
-s32 func_020e5984(struct Unk020e5984 *a0) {
+s32 func_020e5984(struct Unk020d9518 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -173,24 +173,24 @@ void func_020e58c4(struct Unk020e565c *a0) {
     func_020e58c4_inline(a0);
 }
 
-void func_020e5830(struct Unkov028_0215bfa8 *a0, s32 a1) {
-    struct Unk020e5830 *v1;
+void func_020e5830(struct Unk020e565c *a0, s32 a1) {
+    struct Unk020cf098 *v1;
     struct Unk020e85f4B b0;
     s32 *v2;
     s32 *v3;
 
     b0.mUnk_00 = 0;
     b0.mUnk_02 = 0x5a;
-    func_020e565c((struct Unk020e565c *) a0, a1, &b0);
+    func_020e565c(a0, a1, &b0);
     v1 = &a0->mUnk_04;
-    v2 = &v1->mUnk_640;
+    v2 = &v1->mUnk_640.mUnk_00;
     v2[0] = 0xbeef;
     v2[1] = 0xbeef;
     v1->mUnk_64c = 0x13a;
     if (v1->mUnk_64c > 0xea5f) {
         v1->mUnk_64c = 0xea5f;
     }
-    v3 = &a0->mUnk_2614;
+    v3 = &a0->mUnk_2614.mUnk_00.mUnk_00.mUnk_00;
     v3[0] = 0xbeef;
     v3[1] = 0xbeef;
     a0->mUnk_74f0 = 2;
@@ -238,23 +238,23 @@ void func_020e565c(struct Unk020e565c *a0, s32 a1, struct Unk020e85f4B *a2) {
     OS_GetMacAddress(a0->mUnk_74f2);
 }
 
-struct Unk020cfe48 *func_020e5654(struct Unk020e4a84 *a0) {
+struct Unk020cf098 *func_020e5654(struct Unk020e565c *a0) {
     return &a0->mUnk_04;
 }
 
-struct Unk020e85f4B *func_020e5644(struct Unk020e4a84 *a0) {
+struct Unk020e85f4B *func_020e5644(struct Unk020e565c *a0) {
     return &a0->mUnk_2610;
 }
 
-struct FriendProfile *func_020e5634(struct Unk020e4a84 *a0) {
+struct FriendProfile *func_020e5634(struct Unk020e565c *a0) {
     return &a0->mUnk_2614;
 }
 
-u8 *func_020e5624(struct Unk020e4a84 *a0) {
+u8 *func_020e5624(struct Unk020e565c *a0) {
     return a0->mUnk_74f2;
 }
 
-void func_020e55fc(struct Unk02154228 *a0, struct Unk020e4a84 *a1) {
+void func_020e55fc(struct Unk02154228 *a0, struct Unk020e565c *a1) {
     MIi_CpuCopy16(&a1->mUnk_26b8, a0, 0x4e38);
 }
 

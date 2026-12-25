@@ -108,8 +108,8 @@ struct Unk0200562c *func_ov022_0215a4e8(struct Unk0207d42cB **a0) {
     return v1;
 }
 
-struct Unk02159e2c *func_ov022_0215a268(struct Unk0207d42cB **a0) {
-    struct Unk02159e2c *v5;
+struct Unk020ca6f4 *func_ov022_0215a268(struct Unk0207d42cB **a0) {
+    struct Unk020ca6f4 *v5;
     struct Unk020ca3a8 *v1;
     struct Unk020ca3a8 *v2;
     struct Unk020ca3a8 *v3;

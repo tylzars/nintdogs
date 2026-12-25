@@ -26,7 +26,7 @@
 #include "code_02080ba4.h"
 #include "code_02080b4c.h"
 
-void func_020cfe48(struct Unk020cfe48 *a0, s32 a1) {
+void func_020cfe48(struct Unk020cf098 *a0, s32 a1) {
     s16 v1;
     s32 v2;
 

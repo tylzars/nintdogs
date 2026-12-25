@@ -82,7 +82,7 @@ void func_020c9f64(struct Unk020c9f94 *a0);
 void func_020c9f94(struct Unk020c9f94 *a0, s32 a1);
 struct Unk020c9f94 *func_020c9ffc(struct Unk0207d42cB **a0, s32 a1);
 void func_020ca070(NNSG3dResFileHeader *a0, void *a1);
-void func_020ca0b4(struct Unk0210efa4B *a0, s32 a1);
+void func_020ca0b4(struct Unk0210efa4B *a0, struct Unk0207d42cB **a1);
 struct Unk0210efa4B *func_020ca148(s32 *a0, struct Unk020ca3a8 *a1, s32 a2);
 void func_020ca1f8(struct Unk020ca3a8 *a0, NNSG3dResFileHeader *a1);
 struct Unk020ca3a8 *func_020ca23c(void *a0, NNSG3dResFileHeader *a1);

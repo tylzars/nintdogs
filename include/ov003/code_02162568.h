@@ -6,13 +6,6 @@
 
 struct DogObject;
 
-struct Unkov003_021625f8X {
-    /* 00 */ s32 pad_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 pad_06;
-    /* 08 */ Vec3 mUnk_08;
-};
-
 void func_ov003_02162568(struct DogObject *a0);
 void func_ov003_021625b0(struct DogObject *a0);
 void func_ov003_021625f8(struct DogObject *a0);

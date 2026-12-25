@@ -25,7 +25,7 @@ u16 *func_020cabcc(s32 a0, u32 a1);
 s32 func_020cab80(u16 *a0);
 s32 func_020caae0(struct ModelObject *a0);
 void *func_020caa6c(void *a0, u32 a1, void *a2);
-void func_020caa40(struct ModelObject *a0, s32 a1);
+void func_020caa40(struct ModelObject *a0, struct Unk0207d42cB **a1);
 void func_020ca9b8(struct ModelObject *a0, void *a1, s32 a2);
 void func_020ca970(struct ModelObject *a0, struct Unk0207d42cB **a1, s32 a2);
 void func_020ca944(struct ModelObject *a0, void *a1, s32 a2);

@@ -5,21 +5,8 @@
 #include "code_02007de4.h"
 
 struct DogObject;
-struct Unkov003_021877e0Y;
 struct Unkov003_02187db0Z;
-struct Unkov003_02187ea0Z;
-
-struct Unkov003_021877e0Y {
-    /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mUnk_02;
-};
-
 struct Unkov003_02187db0Z {
-    /* 0 */ Vec3 mUnk_00;
-    /* c */ s32 pad_0c[1];
-};
-
-struct Unkov003_02187ea0Z {
     /* 0 */ Vec3 mUnk_00;
     /* c */ s32 pad_0c[1];
 };

@@ -113,15 +113,6 @@ void func_ov003_021913c4(struct DogObject *a0);
 void func_ov003_021915ac(struct DogObject *a0);
 void func_ov003_0219178c(struct DogObject *a0);
 
-struct Unkov003_02191cf4U;
-
-struct Unkov003_02191cf4U {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 pad_04[1];
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 pad_0c[1];
-};
-
 void func_ov003_02191844(struct DogObject *a0);
 void func_ov003_021918f4(struct DogObject *a0);
 void func_ov003_02191b1c(struct DogObject *a0);

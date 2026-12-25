@@ -38,7 +38,7 @@
 #include "main/code_020f83fc.h"
 #include "main/code_020f8f04.h"
 
-struct Unk02159e8cB *data_02159e8c;
+struct Unk020dc008 *data_02159e8c;
 
 void func_020dc688(s32 a0) {
     struct Unk0203b934_108 *v1;
@@ -340,8 +340,8 @@ void func_020dc074(struct Unk0203b934_108 *a0) {
 }
 
 void func_020dc03c(void) {
-    struct Unk02159e8cB *v1;
-    s32 (*v2)();
+    struct Unk020dc008 *v1;
+    void (*v2)();
 
     v1 = data_02159e8c;
     v2 = v1->mUnk_14;

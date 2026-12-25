@@ -58,7 +58,7 @@ void func_ov005_02164090(struct Unk02081174 *a0) {
 }
 
 void func_ov005_02164024(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    struct Unkov005_02164024B *v1;
+    struct Unkov005_02163ebc *v1;
 
     func_020a7924(a0, 0x6e);
     a0->mEnterStateCallback = func_ov005_02163e70;
@@ -71,7 +71,7 @@ void func_ov005_02164024(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 }
 
 void func_ov005_02163fc4(struct ItemObject *a0) {
-    struct Unkov005_02163fc4B *v1;
+    struct Unkov005_02163ebc *v1;
     struct Unk02081174 *v2;
     struct Unk02111fc4 *v3;
     struct Unk0215a070 *v4;
@@ -93,6 +93,10 @@ void func_ov005_02163fc4(struct ItemObject *a0) {
     v1->mUnk_04 = 0;
 }
 
+static inline struct Unkov005_02163ebc *func_ov005_02163ebc_inline(struct ItemObject *a0) {
+    return a0->mWork;
+}
+
 void func_ov005_02163ebc(struct ItemObject *a0) {
     struct Unkov005_02163ebc *v1;
     void *v4;
@@ -107,8 +111,7 @@ void func_ov005_02163ebc(struct ItemObject *a0) {
     func_020a7470(a0);
     v1->mUnk_00 = func_020c2b8c(-1);
     a0->mHitRadius =
-        ((s64) data_ov005_02165f14 * func_02028120(func_01ffdb08(((struct Unkov005_02163ebc *) a0->mWork)->mUnk_00)) +
-         0x800) >>
+        ((s64) data_ov005_02165f14 * func_02028120(func_01ffdb08(func_ov005_02163ebc_inline(a0)->mUnk_00)) + 0x800) >>
         12;
     v4 = func_01ffdb08(v1->mUnk_00);
     v1->mUnk_08 = func_020c2b08(v4);

@@ -1312,7 +1312,7 @@ void func_ov004_02168094(struct DogObject *a0) {
 }
 
 static inline s32 func_ov004_02167b88_inline3(struct DogObject *a0, struct ItemObject *a1) {
-    struct Unkov004_02167b88Z b0;
+    struct Unkov004_0216786cZ b0;
     s32 v1;
 
     if (a1 != 0 && IsItemUnavailable_inline(a1) == 0 && a1->mStatus.mCategory == 0x14) {

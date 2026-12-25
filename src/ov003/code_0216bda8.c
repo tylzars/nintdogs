@@ -11,6 +11,7 @@
 #include "code_02099660.h"
 #include "code_02099c68.h"
 #include "sin_cos_table.h"
+#include "code_020b2a54.h"
 
 void func_ov003_0216c940(struct DogObject *a0) {
     struct ItemObject *v1;
@@ -272,7 +273,7 @@ void func_ov003_0216c1a8(struct DogObject *a0) {
 }
 
 void func_ov003_0216c0e8(struct DogObject *a0) {
-    struct Unkov003_021625f8X *v1;
+    struct Unk020b3b60Z *v1;
 
     a0->mNextAnimIds[0] = 0x12;
     a0->mNextAnimIds[2] = 1;

@@ -289,11 +289,10 @@ void UpdateLiveTestSceneLeave(struct Unk020f8248Z *frames) {
 }
 
 void StartScriptMessage(s32 fileSet, s32 fileIndex, s32 messageId, s32 variantIndex) {
-    struct Unk020f7ba4Y *console;
+    struct Console *console;
 
-    console = (struct Unk020f7ba4Y *) gConsole;
-    func_020ccd00((struct Unk020cbf5c *) console->mScriptWindow, console->mMessageSets[fileSet].mMessages[fileIndex],
-                  messageId, variantIndex);
+    console = gConsole;
+    func_020ccd00(&console->mMessageWindow, console->mLayers[fileSet].mMessages[fileIndex], messageId, variantIndex);
 }
 
 void func_020f7b94(void) {

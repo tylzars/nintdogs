@@ -117,22 +117,9 @@ void func_020d9c3c(void);
 void func_020d9c50(struct Unk0207d42cB **a0);
 void func_020d9cb4(void);
 
-struct Unk020e5984;
-struct Unk020e8aac;
 struct Unk0214cf5cB;
 struct Unk02159e84;
 struct Unkov006_02162ef8C;
-
-struct Unk020e5984 {
-    /* 0 */ u8 pad_00[0x6];
-    /* 6 */ s16 mUnk_06;
-    /* 8 */ s16 mUnk_08;
-};
-
-struct Unk020e8aac {
-    /* 0 */ u8 pad_00[0x6];
-    /* 6 */ s16 mUnk_06;
-};
 
 struct Unk02159e84 {
     /* 000 */ s32 *mUnk_00;

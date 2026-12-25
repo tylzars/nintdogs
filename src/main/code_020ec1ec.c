@@ -1,3 +1,4 @@
+#include "main/code_020cd9f0.h"
 #include "main/code_020ec1ec.h"
 #include "code_02002e40.h"
 #include "code_02005e68.h"
@@ -160,8 +161,8 @@ void func_020ecb28(struct Unk020ecb28 *a0) {
     }
 }
 
-struct Unk020ecadc *func_020ecadc(struct Unk0207d42cB **a0) {
-    struct Unk020ecadc *v1;
+struct Unk020ecb28 *func_020ecadc(struct Unk0207d42cB **a0) {
+    struct Unk020ecb28 *v1;
 
     v1 = func_020038a8(a0, 0x20);
     func_020dc008(v1);
@@ -494,7 +495,7 @@ s32 func_020ec38c(struct Unk0203b934_108 *a0) {
 
 void func_020ec1ec(void) {
     struct Unk020cf098 *v1;
-    struct Unk020ec1ecZ b0;
+    struct Unk02131554 b0;
 
     v1 = func_0202816c(func_01ffdb08(data_02159e94->mUnk_11c));
     b0.mUnk_00 = 0;

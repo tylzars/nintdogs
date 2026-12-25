@@ -21,11 +21,10 @@ struct Unk020ca6f4;
 struct Unk02085e88;
 struct Unk02086528;
 struct Unk02140fe8;
-struct Unk02159e2c;
 
 extern u8 data_02142c00[];
 extern s32 data_02159e24;
-extern struct Unk02159e2c *data_02159e2c;
+extern struct Unk020ca6f4 *data_02159e2c;
 
 struct Unk020ca3a8 *func_020ca3a8(void *a0, NNSG3dResFileHeader *a1);
 NNSFndList *func_020ca484(struct Unk0207d42cB **a0);
@@ -38,4 +37,4 @@ struct ObjectNode *func_020ca574(struct Unk0207d42cB **a0);
 void *func_020ca5d4(void *a0, s32 a1);
 void *func_020ca5ec(void *a0, s32 a1);
 struct Unk020c9e1c *func_020ca604(void *a0);
-void func_020ca618(struct Unk02159e2c *a0);
+void func_020ca618(struct Unk020ca6f4 *a0);

@@ -7,11 +7,11 @@
 #include "code_020c2124.h"
 #include "code_020c1ce0.h"
 
+struct Unk020cf098;
 struct CellState;
 struct Unk020fbde0;
 struct Unk0203b934_108;
 struct Unk0207d42cB;
-struct Unk020cfe48;
 struct Unk020dc008;
 struct Unk020e85f4B;
 struct Unk020e9204;
@@ -230,7 +230,7 @@ struct Unkov004_0216e3c0B {
 };
 
 s32 func_020e8bd4(void);
-void func_020e8bfc(struct Unk020cfe48 *a0, struct Unk020e85f4B *a1);
+void func_020e8bfc(struct Unk020cf098 *a0, struct Unk020e85f4B *a1);
 void func_020e8c40(struct Unk0203b934_108 *a0);
 u16 *func_020e90bc(s32 a0, s32 a1);
 struct Unk020dc008 *func_020e91bc(struct Unk0207d42cB **a0);

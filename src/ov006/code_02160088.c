@@ -294,8 +294,8 @@ s32 func_ov006_021601ac(void) {
     return gDogManager->mUnk_36;
 }
 
-void func_ov006_0216018c(struct Unkov006_0216018c *a0) {
-    a0->mUnk_00 = gDogManager->mUnk_74;
+void func_ov006_0216018c(Vec3 *a0) {
+    *a0 = gDogManager->mUnk_74;
 }
 
 s32 func_ov006_021600ec(void) {

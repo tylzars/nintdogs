@@ -40,7 +40,7 @@
 #include "main/code_0211a420.h"
 
 void func_02111dac(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    struct Unk0210c79c *v1;
+    struct Unk02111dac *v1;
 
     func_020a7924(a0, 0x3b);
     a0->mEnterStateCallback = func_02111c54;
@@ -151,7 +151,7 @@ void func_02111b8c(struct ItemObject *a0, s32 a1) {
 }
 
 void func_02111a30(struct ItemObject *a0) {
-    struct Unk0210d178B *v1;
+    struct Unk02111dac *v1;
     Vec3 *v2;
     s32 v3;
     s32 v4;
@@ -201,7 +201,7 @@ void func_02111a30(struct ItemObject *a0) {
 void func_0211194c(struct ItemObject *a0) {
     s32 v1;
     struct Unk0214a3d0 *v2;
-    struct Unk0210d178B *v3;
+    struct Unk02111dac *v3;
 
     v1 = a0->mStatus.mState;
     switch (v1) {

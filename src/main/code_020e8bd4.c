@@ -512,7 +512,7 @@ void func_020e8c40(struct Unk0203b934_108 *a0) {
     }
 }
 
-void func_020e8bfc(struct Unk020cfe48 *a0, struct Unk020e85f4B *a1) {
+void func_020e8bfc(struct Unk020cf098 *a0, struct Unk020e85f4B *a1) {
     struct Unk02159eb0B *v1;
 
     MIi_CpuCopy16(a0, data_02159eb0, 0x260c);

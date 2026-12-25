@@ -84,7 +84,7 @@ void func_ov011_0215aecc(struct Unkov011_0215ac2cB *a0) {
     struct Unkov011_0215b3c4B *v2;
     s32 v3;
     s32 v4;
-    struct Unk02117e08B *v5;
+    struct AnimFrameState *v5;
     s32 v6;
     s32 v21;
     s32 v34;

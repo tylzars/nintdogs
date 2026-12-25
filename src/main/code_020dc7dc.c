@@ -761,7 +761,7 @@ void func_020dd924(struct Unk0203b934_108 *a0) {
     a0->mUnk_110 = -1;
 }
 
-struct ItemObject *func_020dcbf0(void *a0, s32 a1) {
+struct Unk0203b934_108 *func_020dcbf0(void *a0, s32 a1) {
     struct Unk0203b934_108 *v1;
     s16 i;
     s16 j;
@@ -1223,7 +1223,7 @@ struct ItemObject *func_020dcbf0(void *a0, s32 a1) {
     }
     data_02159e94 = v1;
     func_020066f0(9, func_020dfaf8);
-    return (struct ItemObject *) v1;
+    return v1;
 }
 
 s32 data_02159e98;

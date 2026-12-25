@@ -39,13 +39,13 @@ void func_020b89fc(struct Unk020b89fc *a0, struct Unk021555f4 *a1) {
     s32 v8;
     struct ItemObject *v11;
     s32 v12;
-    struct Unk020b47fcV *v15;
-    struct Unk020b3cd8Y *v18;
+    struct ItemObject *v15;
+    struct ItemObject *v18;
     s32 v19;
     s32 v20;
     s32 v21;
-    struct Unk020b35b4 *v24;
-    struct Unk020b35b4 *v27;
+    struct ItemObject *v24;
+    struct ItemObject *v27;
     s32 v28;
     s32 v29;
     s32 v30;
@@ -71,7 +71,7 @@ void func_020b89fc(struct Unk020b89fc *a0, struct Unk021555f4 *a1) {
     Vec3 b280;
     Vec3 b292;
     Vec3 b304;
-    struct Unk020b47fcW b316;
+    Vec3 b316;
     Vec3 b328;
     Vec3 b340;
     enum { func_020b89fc_enum } v1;
@@ -275,7 +275,7 @@ void func_020b89fc(struct Unk020b89fc *a0, struct Unk021555f4 *a1) {
             func_02044980(0);
             v15 = func_020b89fc_inline(data_02159e94->mUnk_7a);
             func_020a7dc0(&b316);
-            func_020b47fc((struct Unk020b47fcX *) (&b48), &b316, v15);
+            func_020b47fc(&b48, &b316, v15);
             break;
         case 0x16:
             func_02044980(0);

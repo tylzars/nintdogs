@@ -381,7 +381,7 @@ void *ReleaseJoyTestTransfer(void) {
     return &gJoyTestTransfer;
 }
 
-void SetJoyTestSendData(struct Unkov028_0215bfa8 *data, s32 size) {
+void SetJoyTestSendData(struct Unk020e565c *data, s32 size) {
     gJoyTestTransfer.mTransfer->mSendData = data;
     gJoyTestTransfer.mTransfer->mSendSize = size;
 }

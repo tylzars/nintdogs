@@ -10,27 +10,11 @@ struct Unk02081174;
 struct ItemObject;
 struct Unk0215a070;
 struct Unkov005_02163ebc;
-struct Unkov005_02163fc4B;
-struct Unkov005_02164024B;
-
 struct Unkov005_02163ebc {
     /* 00 */ s16 mUnk_00;
     /* 02 */ u8 pad_02[0x2];
     /* 04 */ struct Unk02081174 *mUnk_04;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 pad_0c[3];
-    /* 18 */ s16 mUnk_18;
-};
-
-struct Unkov005_02163fc4B {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ struct Unk02081174 *mUnk_04;
-};
-
-struct Unkov005_02164024B {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ u8 pad_02[0x2];
-    /* 4 */ s32 mUnk_04;
 };
 
 extern s16 data_ov005_02165f10;

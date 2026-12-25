@@ -12,20 +12,10 @@ struct Unk020b114cB;
 struct Unk020c2d2c;
 struct Unk0214a3d0;
 struct Unk020c4038;
-struct Unk0210c990;
-
 struct Unk020c4038 {
     /* 0 */ u8 pad_00[0x4];
     /* 4 */ s32 mUnk_04;
     /* 8 */ s32 mUnk_08;
-};
-
-struct Unk0210c990 {
-    /* 00 */ struct Unk0214a3d0 *mUnk_00;
-    /* 04 */ struct Unk02081174 *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0x4];
-    /* 10 */ u16 mUnk_10;
 };
 
 extern s32 data_02156f7c;

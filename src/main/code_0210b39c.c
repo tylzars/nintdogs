@@ -227,7 +227,7 @@ void func_0210c558(struct ItemObject *a0, Vec3 *a1) {
 }
 
 void func_0210c4f0(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2) {
-    struct Unk020c3b7c *v1;
+    struct WindUpToyWork *v1;
     struct Unk0214a3d0 *v2;
 
     v1 = a0->mWork;
@@ -236,9 +236,9 @@ void func_0210c4f0(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2) {
     if (a0->mMotion.mVelocity.y >= 0x148) {
         return;
     }
-    v1->mUnk_10 = TRUE;
+    v1->mIsNearFloor = TRUE;
     if (a0->mMotion.mRotation.mRows[1].y >= 0xe6a) {
-        v1->mUnk_14 = TRUE;
+        v1->mIsUpright = TRUE;
     }
 }
 

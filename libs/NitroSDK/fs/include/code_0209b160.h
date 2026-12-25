@@ -4,6 +4,7 @@
 #include "main/code_020d21e4.h"
 #include "code_02088dd0.h"
 
+struct Unk020ca6f4;
 struct ModelObject;
 #include "graphic_resource_unpack.h"
 #include "code_02006fd8.h"
@@ -23,7 +24,6 @@ struct ShopParams;
 struct Unk0209ba74Z;
 struct ShopTextBox;
 struct MessageWindow;
-struct Unk020cfe48;
 struct Unk0209b160B;
 struct Unk02007344;
 struct Unk020d5e78;
@@ -35,7 +35,6 @@ struct Unk020dcbf0C;
 struct Unk020e2080;
 struct Unk020e565c;
 struct Unk020e251c;
-struct Unk020e4a84;
 struct KeepState;
 struct Unk0214cf5cB;
 struct Unk020cb9f8;
@@ -55,7 +54,6 @@ struct Unk0211e344M;
 struct PanelHandlers;
 struct ItemEntry;
 struct Unk02159e0c;
-struct Unk02159e2c;
 struct Unk02159e74B;
 struct ItemView3d;
 struct SceneHandlers;
@@ -162,12 +160,6 @@ struct MessageWindow {
     /* ac */ s32 mUnk_ac;
 };
 
-struct Unk020cfe48 {
-    /* 000 */ u16 mUnk_00;
-    /* 002 */ u8 pad_02[0x7e6];
-    /* 7e8 */ u16 mUnk_7e8[1];
-};
-
 struct Unk020d5e78B {
     /* 0 */ u8 pad_00[0x1];
 };
@@ -219,17 +211,6 @@ struct Unk020e2080 {
 struct Unk020e251c {
     /* 0 */ u8 pad_00[0x4];
     /* 4 */ s16 mUnk_04;
-};
-
-struct Unk020e4a84 {
-    /* 0000 */ s32 pad_00[1];
-    /* 0004 */ struct Unk020cfe48 mUnk_04;
-    /* 07ee */ u8 pad_7ee[0x1e22];
-    /* 2610 */ struct Unk020e85f4B mUnk_2610;
-    /* 2614 */ struct FriendProfile mUnk_2614;
-    /* 26b8 */ struct Unk02154228 mUnk_26b8;
-    /* 74f0 */ s16 mUnk_74f0;
-    /* 74f2 */ u8 mUnk_74f2[0x4];
 };
 
 struct Unk020f6d34 {
@@ -331,22 +312,16 @@ struct PanelHandlers {
     /* 1c */ void (*mAdvanceClose)();
 };
 
-struct Unk02159e2c {
-    /* 00 */ struct ObjectNode mUnk_00;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-};
-
 struct Unk02159e74B {
     /* 00 */ s16 mUnk_00;
     /* 02 */ u8 pad_02[0x2];
     /* 04 */ struct Unk020e2080 *mUnk_04;
-    /* 08 */ struct Unk02159e2c *mUnk_08;
+    /* 08 */ struct Unk020ca6f4 *mUnk_08;
     /* 0c */ struct Unk02006cb4 *mUnk_0c;
     /* 10 */ struct Unk02006cb4 *mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ struct Unk020e565c *mUnk_18;
-    /* 1c */ struct Unk020e4a84 *mUnk_1c;
+    /* 1c */ struct Unk020e565c *mUnk_1c;
     /* 20 */ s16 mUnk_20;
     /* 22 */ u8 pad_22[0x2];
     /* 24 */ struct Unk020cf098 *mUnk_24[3];

@@ -356,7 +356,7 @@ void func_ov011_0215a184(void) {
         v6 = v1->mUnk_94;
         v10 = v6->mUnk_00.mNsbcaAnims;
         for (v8 = 0; v8 < 3; v8++) {
-            b1[v8] = v10->mUnk_14.mUnk_0c;
+            b1[v8] = v10->mUnk_14.mFrameIndex;
         }
         func_0208a824(&data_ov011_0215b3c4->mUnk_87c, 0, b1, data_ov011_0215b3c4->mUnk_86e);
     }

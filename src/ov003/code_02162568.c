@@ -10,6 +10,7 @@
 #include "code_02074848.h"
 #include "code_020a54c0.h"
 #include "sin_cos_table.h"
+#include "code_020b2a54.h"
 
 void func_ov003_0216315c(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 6;
@@ -328,7 +329,7 @@ void func_ov003_021628cc(struct DogObject *a0) {
 }
 
 void func_ov003_021625f8(struct DogObject *a0) {
-    struct Unkov003_021625f8X *v1;
+    struct Unk020b3b60Z *v1;
     struct DogManager *v2;
     s32 v3;
     s32 v4;

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_020649cc.h"
 
 struct Motion;
 struct Unk020b8774B;
@@ -9,7 +10,6 @@ struct Unk020bd3bcZ;
 struct Unk020bd758;
 struct Unk020bd8fc;
 struct Unk020bd9bc;
-struct Unk020bf57c;
 struct Unk020bfff4;
 struct Unk020c0410;
 struct Unk02155660;
@@ -48,21 +48,6 @@ struct Unk020bd9bc {
     /* a */ u16 mUnk_0a;
 };
 
-struct Unk020bf57c {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u8 pad_12[0x6];
-    /* 18 */ u32 mUnk_18;
-    /* 1c */ u8 pad_1c[0x18];
-    /* 34 */ u16 mUnk_34;
-    /* 36 */ u16 mUnk_36;
-    /* 38 */ u8 pad_38[0x8];
-};
-
 struct Unk020bfff4 {
     /* 0 */ u8 pad_00[0x2];
     /* 2 */ u16 mUnk_02;
@@ -74,7 +59,7 @@ struct Unk020c0410 {
 };
 
 struct Unk02155660 {
-    /* 00 */ struct Unk020bf57c *mUnk_00;
+    /* 00 */ const ParentParameter *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ u8 *mUnk_08;
     /* 0c */ s32 mUnk_0c;

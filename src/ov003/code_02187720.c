@@ -25,11 +25,11 @@ void func_ov003_02187ea0(struct DogObject *a0) {
     s32 v2;
     struct Unk0203b934_108 *v3;
     void *v4;
-    struct Unkov003_02187ea0Z *v5;
+    struct Unkov003_02187db0Z *v5;
     Vec3 *v6;
     Vec3 b8;
     Vec3 b20;
-    struct Unkov003_02187ea0Z b32;
+    struct Unkov003_02187db0Z b32;
 
     v1 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
     v2 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
@@ -163,8 +163,8 @@ void func_ov003_021877e0(struct DogObject *a0, s32 a1) {
     s32 v2;
     s32 v3;
     s32 v7;
-    struct Unkov003_021877e0Y *v8;
-    struct Unkov003_021877e0Y *v9;
+    struct Unk020208f4K *v8;
+    struct Unk020208f4K *v9;
 
     v1 = a0->mUnk_468;
     v2 = 0;

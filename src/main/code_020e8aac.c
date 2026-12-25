@@ -60,7 +60,7 @@
 
 struct Unk02159eb0B *data_02159eb0;
 
-s32 func_020e8aac(struct Unk020e8aac *a0) {
+s32 func_020e8aac(struct Unk020d9518 *a0) {
     struct Unk02159eb0B *v1;
     enum { func_020e8aac_enum } v3;
     s32 v2;

@@ -151,10 +151,10 @@ void func_ov008_0215a444(struct Unkov008_0215a444 *a0) {
     func_01ffe160(a0);
 }
 
-struct Unk02159e2c *func_ov008_0215a2bc(struct Unk0207d42cB **a0) {
+struct Unk020ca6f4 *func_ov008_0215a2bc(struct Unk0207d42cB **a0) {
     struct Unk020ca3a8 *v1;
     struct Unk020ca3a8 *v2;
-    struct Unk02159e2c *v3;
+    struct Unk020ca6f4 *v3;
     struct Unk020c9f38 *v4;
     struct Unkov008_0215a444 *v5;
     struct Unk020c90bc b0;

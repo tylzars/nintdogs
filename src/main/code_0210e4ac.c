@@ -58,8 +58,11 @@ void func_0210f0ac(struct ItemObject *a0) {
     }
 }
 
-s32 func_0210f094(struct Unk020b35b4 *a0) {
-    return a0->mUnk_214->mUnk_04 > 0;
+s32 func_0210f094(struct ItemObject *a0) {
+    struct Unk0210f094 *v1;
+
+    v1 = a0->mWork;
+    return v1->mUnk_04 > 0;
 }
 
 void func_0210efa4(struct Unk02159e0c *a0) {

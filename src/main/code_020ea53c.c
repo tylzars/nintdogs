@@ -180,8 +180,8 @@ void func_020eadcc(struct Unk020eadcc *a0) {
     }
 }
 
-struct Unk020ead7c *func_020ead7c(struct Unk0207d42cB **a0) {
-    struct Unk020ead7c *v1;
+struct Unk020eadcc *func_020ead7c(struct Unk0207d42cB **a0) {
+    struct Unk020eadcc *v1;
 
     v1 = func_020038a8(a0, 0x24);
     func_020dc008(v1);

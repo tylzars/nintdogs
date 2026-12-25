@@ -20,8 +20,8 @@ static inline void func_020b0180_inline3(Vec3 *a0, Vec3 *a1, Vec3 *a2, s32 a3) {
     a0->z = a1->z + ROUND12((s64) a3 * (a2->z - a1->z));
 }
 
-s32 func_020b0180(void *a0, void *a1, void *a2, void *a3, void *a4) {
-    struct Unk020b0180 *v1 = a0;
+s32 func_020b0180(struct ItemObject *a0, void *a1, void *a2, void *a3, void *a4) {
+    struct ItemObject *v1 = a0;
     Vec3 *v2 = a1;
     s32 *v3 = a2;
     Vec3 *v4 = a3;
@@ -37,8 +37,8 @@ s32 func_020b0180(void *a0, void *a1, void *a2, void *a3, void *a4) {
     Vec3 b256[6];
     Vec3 b328[6];
 
-    b64 = v1->mUnk_bc;
-    b76 = v1->mUnk_c8;
+    b64 = v1->mMotion.mPos;
+    b76 = v1->mMotion.mRotation;
     v8 = 0;
     SetVec3_inline(&b124[0], v2->x, 0, 0);
     SetVec3_inline(&b124[1], 0, v2->y, 0);
@@ -133,9 +133,12 @@ s32 func_020b0180(void *a0, void *a1, void *a2, void *a3, void *a4) {
         Vec3 b220[3];
 
         v11 = (FX_Div(VEC_DotProduct(v10, &b160), VEC_Mag(v10)) >> 3) + 0xcc;
-        SetVec3_inline(&b184[0], v1->mUnk_c8.mRows[0].x, v1->mUnk_c8.mRows[0].y, v1->mUnk_c8.mRows[0].z);
-        SetVec3_inline(&b184[1], v1->mUnk_c8.mRows[1].x, v1->mUnk_c8.mRows[1].y, v1->mUnk_c8.mRows[1].z);
-        SetVec3_inline(&b184[2], v1->mUnk_c8.mRows[2].x, v1->mUnk_c8.mRows[2].y, v1->mUnk_c8.mRows[2].z);
+        SetVec3_inline(&b184[0], v1->mMotion.mRotation.mRows[0].x, v1->mMotion.mRotation.mRows[0].y,
+                       v1->mMotion.mRotation.mRows[0].z);
+        SetVec3_inline(&b184[1], v1->mMotion.mRotation.mRows[1].x, v1->mMotion.mRotation.mRows[1].y,
+                       v1->mMotion.mRotation.mRows[1].z);
+        SetVec3_inline(&b184[2], v1->mMotion.mRotation.mRows[2].x, v1->mMotion.mRotation.mRows[2].y,
+                       v1->mMotion.mRotation.mRows[2].z);
         if (v11 > 0x1000) {
             v11 = 0x1000;
         }

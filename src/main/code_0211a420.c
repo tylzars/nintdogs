@@ -83,7 +83,7 @@ BOOL IsItemView3dCreated(void) {
     return created;
 }
 
-struct ItemView3d *CreateItemView3d(struct Unk0207d42cB **heap, struct Unk02159e2c *view) {
+struct ItemView3d *CreateItemView3d(struct Unk0207d42cB **heap, struct Unk020ca6f4 *view) {
     struct ItemView3d *itemView;
 
     gItemView3d = func_020038a8(heap, 0x28);

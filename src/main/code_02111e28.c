@@ -28,7 +28,7 @@
 #include "main/code_0211a420.h"
 
 void func_02111e28(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    struct Unk0210c79c *v1;
+    struct Unk02111dac *v1;
 
     func_020a7924(a0, 0x3a);
     a0->mEnterStateCallback = func_02111c54;

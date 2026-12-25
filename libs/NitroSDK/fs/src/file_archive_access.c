@@ -614,7 +614,7 @@ s32 func_020bfa64(void) {
     return data_02155668;
 }
 
-void func_020bfa14(s32 a0, void *a1) {
+void func_020bfa14(s32 a0, const ParentParameter *a1) {
     s32 v1;
 
     MIi_CpuCopy32(a1, &data_021556a0, 0x40);
