@@ -10,103 +10,103 @@
 #include "ov004/code_0215a0a0_ov004.h"
 #include "ov004/code_021643d4.h"
 
-void func_ov004_02164254(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
-    u16 v5;
+void UpdateDogState1159(struct DogObject *dog) {
+    s32 moveScale;
+    s32 moveScale2;
+    u16 coin;
 
-    v1 = func_02028114(a0);
-    func_0202507c(a0, 1, 0x17, MUL_FIXED12_ROUNDED(v1, 0xba));
-    v2 = func_02028114(a0);
-    func_02024d30(a0, 3, 0x18, -MUL_FIXED12_ROUNDED(v2, 0x3a));
-    a0->mUnk_484 = 0;
-    a0->mPos.x -= a0->mUnk_484;
-    a0->mUnk_3f0[0].x -= a0->mUnk_484;
-    a0->mUnk_3f0[1].x -= a0->mUnk_484;
-    a0->mUnk_488++;
+    moveScale = func_02028114(dog);
+    func_0202507c(dog, 1, 0x17, MUL_FIXED12_ROUNDED(moveScale, 0xba));
+    moveScale2 = func_02028114(dog);
+    func_02024d30(dog, 3, 0x18, -MUL_FIXED12_ROUNDED(moveScale2, 0x3a));
+    dog->mUnk_484 = 0;
+    dog->mPos.x -= dog->mUnk_484;
+    dog->mUnk_3f0[0].x -= dog->mUnk_484;
+    dog->mUnk_3f0[1].x -= dog->mUnk_484;
+    dog->mUnk_488++;
     if (IsRoadLoaded() != 0) {
-        SetRoadScrollSpeed(a0->mUnk_484);
+        SetRoadScrollSpeed(dog->mUnk_484);
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
     func_0208dae8(1);
-    v5 = PickRandomBelow_inline(2);
-    switch (v5) {
+    coin = PickRandomBelow_inline(2);
+    switch (coin) {
         default:
             return;
         case 0:
-            func_0203e5e8(a0, 0x48d);
+            func_0203e5e8(dog, 0x48d);
             return;
         case 1:
-            func_0203e5e8(a0, 0x48e);
+            func_0203e5e8(dog, 0x48e);
             return;
     }
 }
 
-void func_ov004_02164160(struct DogObject *a0) {
-    u16 v3;
+void UpdateDogState1160(struct DogObject *dog) {
+    u16 coin;
 
-    a0->mUnk_484 = 0;
-    a0->mPos.x -= a0->mUnk_484;
-    a0->mUnk_3f0[0].x -= a0->mUnk_484;
-    a0->mUnk_3f0[1].x -= a0->mUnk_484;
-    a0->mUnk_488++;
+    dog->mUnk_484 = 0;
+    dog->mPos.x -= dog->mUnk_484;
+    dog->mUnk_3f0[0].x -= dog->mUnk_484;
+    dog->mUnk_3f0[1].x -= dog->mUnk_484;
+    dog->mUnk_488++;
     if (IsRoadLoaded() != 0) {
-        SetRoadScrollSpeed(a0->mUnk_484);
+        SetRoadScrollSpeed(dog->mUnk_484);
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
     func_0208dae8(1);
-    v3 = PickRandomBelow_inline(2);
-    switch (v3) {
+    coin = PickRandomBelow_inline(2);
+    switch (coin) {
         default:
             return;
         case 0:
-            func_0203e5e8(a0, 0x48d);
+            func_0203e5e8(dog, 0x48d);
             return;
         case 1:
-            func_0203e5e8(a0, 0x48e);
+            func_0203e5e8(dog, 0x48e);
             return;
     }
 }
 
-void func_ov004_021640cc(struct DogObject *a0) {
-    a0->mUnk_484 = 0;
-    a0->mPos.x -= a0->mUnk_484;
-    a0->mUnk_3f0[0].x -= a0->mUnk_484;
-    a0->mUnk_3f0[1].x -= a0->mUnk_484;
-    a0->mUnk_488++;
+void UpdateDogState1161(struct DogObject *dog) {
+    dog->mUnk_484 = 0;
+    dog->mPos.x -= dog->mUnk_484;
+    dog->mUnk_3f0[0].x -= dog->mUnk_484;
+    dog->mUnk_3f0[1].x -= dog->mUnk_484;
+    dog->mUnk_488++;
     if (IsRoadLoaded() != 0) {
-        SetRoadScrollSpeed(a0->mUnk_484);
+        SetRoadScrollSpeed(dog->mUnk_484);
     }
-    func_ov004_02168094(a0);
-    if (func_0203535c(a0) == 0) {
+    func_ov004_02168094(dog);
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 0x48a);
+    func_0203e5e8(dog, 0x48a);
 }
 
-void func_ov004_02163fa0(struct DogObject *a0) {
-    s32 v1;
+void UpdateDogState1162(struct DogObject *dog) {
+    s32 pendingAction;
 
-    a0->mUnk_484 = 0;
-    a0->mPos.x -= a0->mUnk_484;
-    a0->mUnk_3f0[0].x -= a0->mUnk_484;
-    a0->mUnk_3f0[1].x -= a0->mUnk_484;
-    a0->mUnk_488++;
+    dog->mUnk_484 = 0;
+    dog->mPos.x -= dog->mUnk_484;
+    dog->mUnk_3f0[0].x -= dog->mUnk_484;
+    dog->mUnk_3f0[1].x -= dog->mUnk_484;
+    dog->mUnk_488++;
     if (IsRoadLoaded() != 0) {
-        SetRoadScrollSpeed(a0->mUnk_484);
+        SetRoadScrollSpeed(dog->mUnk_484);
     }
-    func_ov004_02168094(a0);
-    if (a0->mStateFrames == 0x50 && IsRoadLoaded() != 0) {
-        CreateRoadEffect(&a0->mUnk_348[1], func_02028120(a0));
+    func_ov004_02168094(dog);
+    if (dog->mStateFrames == 0x50 && IsRoadLoaded() != 0) {
+        CreateRoadEffect(&dog->mUnk_348[1], func_02028120(dog));
     }
-    if (a0->mStateFrames == 0x50 && IsTakeWalkActive() != 0 && a0->mUnk_f0 == 0x4f) {
-        func_02029248(a0);
-        v1 = a0->mUnk_b7B;
-        switch (v1) {
+    if (dog->mStateFrames == 0x50 && IsTakeWalkActive() != 0 && dog->mUnk_f0 == 0x4f) {
+        func_02029248(dog);
+        pendingAction = dog->mUnk_b7B;
+        switch (pendingAction) {
             case 1:
                 func_ov004_0215a38c();
                 break;
@@ -117,186 +117,186 @@ void func_ov004_02163fa0(struct DogObject *a0) {
                 func_ov004_0215a354();
                 break;
         }
-        a0->mUnk_b7 = 0;
+        dog->mUnk_b7 = 0;
     }
-    if (a0->mStateFrames != 0xa0) {
+    if (dog->mStateFrames != 0xa0) {
         return;
     }
-    func_0203e5e8(a0, 0x48b);
+    func_0203e5e8(dog, 0x48b);
 }
 
-void func_ov004_02163eac(struct DogObject *a0) {
-    u16 v3;
+void UpdateDogState1163(struct DogObject *dog) {
+    u16 coin;
 
-    a0->mUnk_484 = 0;
-    a0->mPos.x -= a0->mUnk_484;
-    a0->mUnk_3f0[0].x -= a0->mUnk_484;
-    a0->mUnk_3f0[1].x -= a0->mUnk_484;
-    a0->mUnk_488++;
+    dog->mUnk_484 = 0;
+    dog->mPos.x -= dog->mUnk_484;
+    dog->mUnk_3f0[0].x -= dog->mUnk_484;
+    dog->mUnk_3f0[1].x -= dog->mUnk_484;
+    dog->mUnk_488++;
     if (IsRoadLoaded() != 0) {
-        SetRoadScrollSpeed(a0->mUnk_484);
+        SetRoadScrollSpeed(dog->mUnk_484);
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
     func_0208dae8(1);
-    v3 = PickRandomBelow_inline(2);
-    switch (v3) {
+    coin = PickRandomBelow_inline(2);
+    switch (coin) {
         default:
             return;
         case 0:
-            func_0203e5e8(a0, 0x48d);
+            func_0203e5e8(dog, 0x48d);
             return;
         case 1:
-            func_0203e5e8(a0, 0x48e);
+            func_0203e5e8(dog, 0x48e);
             return;
     }
 }
 
-void func_ov004_021638e0(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v8;
-    s32 v9;
-    u32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
+void UpdateDogState1164(struct DogObject *dog) {
+    s32 step;
+    s32 distanceSquared;
+    s32 size;
+    s32 size2;
+    s32 size3;
+    s32 moveScale;
+    s32 moveScale2;
+    u32 frames;
+    s32 queuedAction;
+    s32 choice;
+    s32 pendingAction;
 
-    a0->mUnk_484 = 0;
-    a0->mPos.x -= a0->mUnk_484;
-    a0->mUnk_3f0[0].x -= a0->mUnk_484;
-    a0->mUnk_3f0[1].x -= a0->mUnk_484;
-    a0->mUnk_488++;
+    dog->mUnk_484 = 0;
+    dog->mPos.x -= dog->mUnk_484;
+    dog->mUnk_3f0[0].x -= dog->mUnk_484;
+    dog->mUnk_3f0[1].x -= dog->mUnk_484;
+    dog->mUnk_488++;
     if (IsRoadLoaded() != 0) {
-        SetRoadScrollSpeed(a0->mUnk_484);
+        SetRoadScrollSpeed(dog->mUnk_484);
     }
-    a0->mLookTargetPos = a0->mMoveTargetPos;
-    v1 = a0->mStep;
-    switch (v1) {
+    dog->mLookTargetPos = dog->mMoveTargetPos;
+    step = dog->mStep;
+    switch (step) {
         case 0:
-            func_0203910c(a0);
-            v2 = func_02037130(a0, 0x314);
-            if (func_02036874(a0, &a0->mLookTargetPos) < 0x3000) {
-                a0->mStep = 1;
-                a0->mUnk_468 = 0;
-                func_0203e5ac(a0, 0, 0);
-                func_02026b9c(a0);
-            } else if (v2 < func_02028114(a0) * 3) {
-                a0->mStep = 3;
-                a0->mUnk_468 = 0;
-                a0->mLookMode = 5;
-                func_0203e5ac(a0, 0, 0x8e);
-                func_02026504(a0);
+            func_0203910c(dog);
+            distanceSquared = func_02037130(dog, 0x314);
+            if (func_02036874(dog, &dog->mLookTargetPos) < 0x3000) {
+                dog->mStep = 1;
+                dog->mUnk_468 = 0;
+                func_0203e5ac(dog, 0, 0);
+                func_02026b9c(dog);
+            } else if (distanceSquared < func_02028114(dog) * 3) {
+                dog->mStep = 3;
+                dog->mUnk_468 = 0;
+                dog->mLookMode = 5;
+                func_0203e5ac(dog, 0, 0x8e);
+                func_02026504(dog);
             }
             break;
         case 1:
-            v3 = func_02028120(a0);
-            if (a0->mLookTargetPos.y > MUL_FIXED12_ROUNDED(v3, 0x300c)) {
-                func_0203e5ac(a0, 0, 0x85);
+            size = func_02028120(dog);
+            if (dog->mLookTargetPos.y > MUL_FIXED12_ROUNDED(size, 0x300c)) {
+                func_0203e5ac(dog, 0, 0x85);
             } else {
-                v4 = func_02028120(a0);
-                if (a0->mLookTargetPos.y > MUL_FIXED12_ROUNDED(v4, 0x2008)) {
-                    func_0203e5ac(a0, 0, 0x86);
+                size2 = func_02028120(dog);
+                if (dog->mLookTargetPos.y > MUL_FIXED12_ROUNDED(size2, 0x2008)) {
+                    func_0203e5ac(dog, 0, 0x86);
                 } else {
-                    func_0203e5ac(a0, 0, 0x87);
+                    func_0203e5ac(dog, 0, 0x87);
                 }
             }
-            v5 = func_02028120(a0);
-            if (func_02036874(a0, &a0->mLookTargetPos) < MUL_FIXED12_ROUNDED(v5, 0x300c)) {
-                a0->mLookMode = 0x10;
+            size3 = func_02028120(dog);
+            if (func_02036874(dog, &dog->mLookTargetPos) < MUL_FIXED12_ROUNDED(size3, 0x300c)) {
+                dog->mLookMode = 0x10;
             } else {
-                a0->mLookMode = 7;
+                dog->mLookMode = 7;
             }
-            a0->mUnk_468++;
-            if (a0->mUnk_468 > 0x3c) {
-                a0->mStep = 2;
-                a0->mUnk_468 = 0;
+            dog->mUnk_468++;
+            if (dog->mUnk_468 > 0x3c) {
+                dog->mStep = 2;
+                dog->mUnk_468 = 0;
                 if (PickRandomBelow_inline(2) != 0) {
-                    v8 = func_02028114(a0);
-                    a0->mUnk_46c = MUL_FIXED12_ROUNDED(v8, 0x120);
+                    moveScale = func_02028114(dog);
+                    dog->mUnk_46c = MUL_FIXED12_ROUNDED(moveScale, 0x120);
                 } else {
-                    v9 = func_02028114(a0);
-                    a0->mUnk_46c = -MUL_FIXED12_ROUNDED(v9, 0x120);
+                    moveScale2 = func_02028114(dog);
+                    dog->mUnk_46c = -MUL_FIXED12_ROUNDED(moveScale2, 0x120);
                 }
-                a0->mLookMode = 5;
-                func_0203e5ac(a0, 0, 0x8e);
-                func_02025dc4(a0);
+                dog->mLookMode = 5;
+                func_0203e5ac(dog, 0, 0x8e);
+                func_02025dc4(dog);
             }
             break;
         case 2:
-            func_02024fe0(a0, a0->mUnk_46c);
-            a0->mFaceTargetPos = a0->mMoveTargetPos;
-            func_02039128(a0);
-            func_02037130(a0, 0x310);
-            a0->mMoveTargetPos = a0->mFaceTargetPos;
-            a0->mUnk_468++;
-            if (a0->mUnk_468 > 0xf) {
-                a0->mStep = 0;
-                a0->mUnk_468 = 0;
-                a0->mLookMode = 5;
-                func_0203e5ac(a0, 0, 0x12);
-                func_0202674c(a0);
+            func_02024fe0(dog, dog->mUnk_46c);
+            dog->mFaceTargetPos = dog->mMoveTargetPos;
+            func_02039128(dog);
+            func_02037130(dog, 0x310);
+            dog->mMoveTargetPos = dog->mFaceTargetPos;
+            dog->mUnk_468++;
+            if (dog->mUnk_468 > 0xf) {
+                dog->mStep = 0;
+                dog->mUnk_468 = 0;
+                dog->mLookMode = 5;
+                func_0203e5ac(dog, 0, 0x12);
+                func_0202674c(dog);
             }
             break;
         case 3:
-            a0->mUnk_468++;
-            if (a0->mUnk_468 > 0x1e) {
-                a0->mStep = 0;
-                a0->mUnk_468 = 0;
-                a0->mLookMode = 5;
-                func_0203e5ac(a0, 0, 0x12);
-                func_0202674c(a0);
+            dog->mUnk_468++;
+            if (dog->mUnk_468 > 0x1e) {
+                dog->mStep = 0;
+                dog->mUnk_468 = 0;
+                dog->mLookMode = 5;
+                func_0203e5ac(dog, 0, 0x12);
+                func_0202674c(dog);
             }
             break;
         case 4:
-            func_02037130(a0, 0x314);
+            func_02037130(dog, 0x314);
             break;
     }
-    if (a0->mStateFrames == 0x96) {
-        a0->mStep = 4;
-        a0->mUnk_468 = 0;
-        a0->mLookMode = 5;
-        func_0203e5ac(a0, 0, 0x11);
-        func_020266e8(a0);
+    if (dog->mStateFrames == 0x96) {
+        dog->mStep = 4;
+        dog->mUnk_468 = 0;
+        dog->mLookMode = 5;
+        func_0203e5ac(dog, 0, 0x11);
+        func_020266e8(dog);
     }
-    v10 = a0->mStateFrames;
-    if (v10 <= 0xc8) {
-        if (v10 <= 0x96) {
+    frames = dog->mStateFrames;
+    if (frames <= 0xc8) {
+        if (frames <= 0x96) {
             return;
         }
-        if (a0->mMoveState != 0) {
+        if (dog->mMoveState != 0) {
             return;
         }
-        if (a0->mUnk_a1 != 0) {
+        if (dog->mUnk_a1 != 0) {
             return;
         }
     }
-    v11 = a0->mUnk_f0;
-    switch (v11) {
+    queuedAction = dog->mUnk_f0;
+    switch (queuedAction) {
         case 0x4e:
-            v12 = a0->mUnk_a5;
-            switch (v12) {
+            choice = dog->mUnk_a5;
+            switch (choice) {
                 case 1:
                 default:
-                    func_0203e5e8(a0, 0x480);
+                    func_0203e5e8(dog, 0x480);
                     return;
                 case 2:
-                    func_0203e5e8(a0, 0x481);
+                    func_0203e5e8(dog, 0x481);
                     return;
                 case 3:
-                    func_0203e5e8(a0, 0x482);
+                    func_0203e5e8(dog, 0x482);
                     return;
             }
             break;
         case 0x4d:
-            func_02029248(a0);
+            func_02029248(dog);
             if (IsTakeWalkActive() != 0) {
-                v13 = a0->mUnk_b7B;
-                switch (v13) {
+                pendingAction = dog->mUnk_b7B;
+                switch (pendingAction) {
                     case 1:
                         func_ov004_0215a38c();
                         break;
@@ -307,35 +307,35 @@ void func_ov004_021638e0(struct DogObject *a0) {
                         func_ov004_0215a354();
                         break;
                 }
-                a0->mUnk_b7 = 0;
+                dog->mUnk_b7 = 0;
             }
-            func_0202fa18(a0);
+            func_0202fa18(dog);
             return;
         case 0x4f:
-            func_0203e5e8(a0, 0x489);
+            func_0203e5e8(dog, 0x489);
             return;
         default:
-            func_0202fa18(a0);
+            func_0202fa18(dog);
             return;
     }
 }
 
-void func_ov004_02163850(struct DogObject *a0) {
-    s32 v1;
+void UpdateDogState1165(struct DogObject *dog) {
+    BOOL animEnded;
 
-    a0->mUnk_484 = 0;
-    a0->mPos.x -= a0->mUnk_484;
-    a0->mUnk_3f0[0].x -= a0->mUnk_484;
-    a0->mUnk_3f0[1].x -= a0->mUnk_484;
-    a0->mUnk_488++;
+    dog->mUnk_484 = 0;
+    dog->mPos.x -= dog->mUnk_484;
+    dog->mUnk_3f0[0].x -= dog->mUnk_484;
+    dog->mUnk_3f0[1].x -= dog->mUnk_484;
+    dog->mUnk_488++;
     if (IsRoadLoaded() != 0) {
-        SetRoadScrollSpeed(a0->mUnk_484);
+        SetRoadScrollSpeed(dog->mUnk_484);
     }
-    if (func_0203535c(a0) == 0) {
-        v1 = 0;
+    if (func_0203535c(dog) == 0) {
+        animEnded = FALSE;
     } else {
-        func_0202fa18(a0);
-        v1 = 1;
+        func_0202fa18(dog);
+        animEnded = TRUE;
     }
-    func_0201408c(a0, v1);
+    func_0201408c(dog, animEnded);
 }

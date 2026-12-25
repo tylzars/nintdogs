@@ -40,7 +40,7 @@ void func_ov005_0215ab98(struct DogObject *a0, Vec3 *a1, s32 a2) {
             func_02027ed0(a0, 5, -0xa);
         }
     }
-    func_ov005_0215bac8(a0, a1, a2);
+    UpdateDogTouchMoveCounters(a0, a1, a2);
     b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     b0.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
     b0.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
@@ -65,7 +65,7 @@ void func_ov005_0215ab98(struct DogObject *a0, Vec3 *a1, s32 a2) {
     if ((data_02159e94->mUnk_82.mFlags & 2) == 0 && v13 <= 1) {
         return;
     }
-    func_ov005_0215bc8c(a0, 1);
+    SetDogStateByTouchPoint(a0, 1);
 }
 
 void func_ov005_0215ab5c(struct DogObject *a0) {
@@ -137,7 +137,7 @@ s32 func_ov005_0215a8f4(struct DogObject *a0, s32 a1) {
     }
     a0->mCounters.mUnk_1c = 1;
     a0->mCounters.mUnk_1e = 0;
-    if (func_ov005_0215bc8c(a0, 0) != 0) {
+    if (SetDogStateByTouchPoint(a0, 0) != 0) {
         return 1;
     }
     if (a1 != 0) {

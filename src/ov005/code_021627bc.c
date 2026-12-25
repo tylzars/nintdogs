@@ -250,8 +250,8 @@ void func_ov005_02162a24(s32 a0, s32 a1) {
     data_ov005_02165fa4->mUnk_24 = a0;
     v1 = func_01ffdb08(a0);
     data_ov005_02165fa4->mUnk_28 = func_020c2b08(v1);
-    func_ov005_0215f7cc();
-    func_ov005_0215f950(a0);
+    DeleteBathEmitters();
+    CreateBathEmitters(a0);
     data_ov005_02165fa4->mUnk_2c = func_02027f68(v1, 7);
     if (data_ov005_02165fa4->mUnk_2c > 0x2328) {
         data_ov005_02165fa4->mUnk_2c = 0x2328;

@@ -69,11 +69,11 @@ void func_ov004_0216c85c(struct Unk0207d42cB **a0) {
     snprintf(b1, 0x40, "%s:coller_a.nsbmd", "EBI");
     data_ov004_0216e3c4->mUnk_18 = func_020ca3a8(a0, ArchiveFileGetAddress(b1));
     ArchiveUnload(v1);
-    data_ov004_0216e3c4->mUnk_00 = func_ov004_0216d79c(a0, data_ov004_0216e3c4->mUnk_10);
+    data_ov004_0216e3c4->mUnk_00 = CreateLead(a0, data_ov004_0216e3c4->mUnk_10);
     func_020ca4f4(&data_ov004_0216e3c4->mUnk_1c, &data_ov004_0216e3c4->mUnk_00->mUnk_00.mNode);
     data_ov004_0216e3c4->mUnk_04 = func_ov004_0216c550(a0, data_ov004_0216e3c4->mUnk_18);
     func_020ca4f4(&data_ov004_0216e3c4->mUnk_1c, &data_ov004_0216e3c4->mUnk_04->mUnk_00.mNode);
-    data_ov004_0216e3c4->mUnk_08 = func_ov004_0216d79c(a0, data_ov004_0216e3c4->mUnk_14);
+    data_ov004_0216e3c4->mUnk_08 = CreateLead(a0, data_ov004_0216e3c4->mUnk_14);
     func_020ca4f4(&data_ov004_0216e3c4->mUnk_1c, &data_ov004_0216e3c4->mUnk_08->mUnk_00.mNode);
     data_ov004_0216e3c4->mUnk_0c = func_ov004_0216c550(a0, data_ov004_0216e3c4->mUnk_18);
     func_020ca4f4(&data_ov004_0216e3c4->mUnk_1c, &data_ov004_0216e3c4->mUnk_0c->mUnk_00.mNode);
@@ -119,17 +119,17 @@ void func_ov004_0216c680(void) {
     if (data_ov004_0216e3c4->mUnk_46 == -1) {
         data_ov004_0216e3c4->mUnk_00->mUnk_00.mModelFlags &= ~1;
         data_ov004_0216e3c4->mUnk_04->mUnk_00.mModelFlags &= ~1;
-        func_ov004_0216d6c0(data_ov004_0216e3c4->mUnk_00);
+        ResetLoneDogLead(data_ov004_0216e3c4->mUnk_00);
         data_ov004_0216e3c4->mUnk_08->mUnk_00.mModelFlags |= 1;
         data_ov004_0216e3c4->mUnk_0c->mUnk_00.mModelFlags |= 1;
-        func_ov004_0216d62c(data_ov004_0216e3c4->mUnk_08);
+        ResetSecondDogLead(data_ov004_0216e3c4->mUnk_08);
     } else {
         data_ov004_0216e3c4->mUnk_00->mUnk_00.mModelFlags &= ~1;
         data_ov004_0216e3c4->mUnk_04->mUnk_00.mModelFlags &= ~1;
-        func_ov004_0216d678(data_ov004_0216e3c4->mUnk_00);
+        ResetFirstDogLead(data_ov004_0216e3c4->mUnk_00);
         data_ov004_0216e3c4->mUnk_08->mUnk_00.mModelFlags &= ~1;
         data_ov004_0216e3c4->mUnk_0c->mUnk_00.mModelFlags &= ~1;
-        func_ov004_0216d62c(data_ov004_0216e3c4->mUnk_08);
+        ResetSecondDogLead(data_ov004_0216e3c4->mUnk_08);
     }
 }
 
@@ -149,7 +149,7 @@ s32 func_ov004_0216c608(void) {
 
     v1 = data_ov004_0216e3c4;
     if (v1 && (v2 = v1->mUnk_00)) {
-        return func_ov004_0216da70(v2);
+        return IsLeadHeld(v2);
     }
     return 0;
 }

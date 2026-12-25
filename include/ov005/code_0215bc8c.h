@@ -4,4 +4,4 @@
 
 struct DogObject;
 
-s32 func_ov005_0215bc8c(struct DogObject *a0, s32 a1);
+BOOL SetDogStateByTouchPoint(struct DogObject *dog, s32 testNearPoints);

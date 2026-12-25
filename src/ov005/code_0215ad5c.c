@@ -18,7 +18,7 @@ void func_ov005_0215b76c(struct DogObject *a0) {
     s32 v4;
     u16 v7;
 
-    if (func_ov005_0215b870(a0) != 0) {
+    if (UpdateDogLookAndTouch(a0) != 0) {
         return;
     }
     v1 = data_02159e94->mUnk_7a;
@@ -49,7 +49,7 @@ void func_ov005_0215b76c(struct DogObject *a0) {
 }
 
 void func_ov005_0215b728(struct DogObject *a0) {
-    if (func_ov005_0215b870(a0) != 0) {
+    if (UpdateDogLookAndTouch(a0) != 0) {
         return;
     }
     if (func_0203535c(a0) == 0) {
@@ -59,7 +59,7 @@ void func_ov005_0215b728(struct DogObject *a0) {
 }
 
 void func_ov005_0215b6e4(struct DogObject *a0) {
-    if (func_ov005_0215b870(a0) != 0) {
+    if (UpdateDogLookAndTouch(a0) != 0) {
         return;
     }
     if (func_0203535c(a0) == 0) {
@@ -180,7 +180,7 @@ void func_ov005_0215b238(struct DogObject *a0, Vec3 *a1, s32 a2) {
         func_0203e5e8(a0, 0x440);
         return;
     }
-    if (((data_02159e94->mUnk_82.mFlags & 2) != 0 || v15 > 1) && func_ov005_0215bc8c(a0, 1) != 0) {
+    if (((data_02159e94->mUnk_82.mFlags & 2) != 0 || v15 > 1) && SetDogStateByTouchPoint(a0, 1) != 0) {
         return;
     }
     v16 = data_02159e94->mUnk_7a;

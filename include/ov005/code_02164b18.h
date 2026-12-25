@@ -43,21 +43,22 @@ void func_ov005_021654d0(struct ItemObject *a0, s32 *a1, s32 a2);
 void func_ov005_02165578(struct Unk02081174 *a0);
 void func_ov005_02165764(struct Unk02081174 *a0);
 
-static inline s32 func_ov005_0215ce94_inline2(s32 a0) {
-    struct ItemObject *v0;
+static inline s32 IsState1130ItemCategory8(s32 itemIndex) {
+    struct ItemObject *item;
 
-    v0 = GetItemOrNull_inline2(a0);
-    if (v0 != 0 && v0->mStatus.mCategory == 8) {
+    item = GetItemOrNull_inline2(itemIndex);
+    if (item != 0 && item->mStatus.mCategory == 8) {
         return 1;
     }
     return 0;
 }
 
-static inline s32 func_ov005_0215ce94_inline4(struct DogObject *a0, void *a1, Vec3 *a2, Vec3 *a3, s32 a4) {
-    s32 v0;
-    s32 v1;
+static inline s32 IsNearState1130Line(struct DogObject *dog, void *point, Vec3 *lineStart, Vec3 *lineEnd, s32 factor) {
+    s32 sizeA;
+    s32 sizeB;
 
-    v0 = func_02028120(a0);
-    v1 = func_02028120(a0);
-    return func_0200b890(a1, a2, a3) < MulFixedRoundedWide_inline(MUL_FIXED12_ROUNDED_S64(v1, v0), a4);
+    sizeA = func_02028120(dog);
+    sizeB = func_02028120(dog);
+    return func_0200b890(point, lineStart, lineEnd) <
+           MulFixedRoundedWide_inline(MUL_FIXED12_ROUNDED_S64(sizeB, sizeA), factor);
 }

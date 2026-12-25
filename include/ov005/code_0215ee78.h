@@ -3,43 +3,43 @@
 #include "types.h"
 
 struct Unk02081174;
-struct Unkov005_02165fa0B;
+struct BathEmitters;
 
-struct Unkov005_02165fa0B {
-    /* 00 */ s16 mUnk_00;
+struct BathEmitters {
+    /* 00 */ s16 mDogIndex;
     /* 02 */ u8 pad_02[0x2];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s16 mUnk_08;
+    /* 04 */ s32 mFacesLeft;
+    /* 08 */ s16 mParticleScale;
     /* 0a */ u8 pad_0a[0x2];
-    /* 0c */ struct Unk02081174 *mUnk_0c;
-    /* 10 */ struct Unk02081174 *mUnk_10;
-    /* 14 */ struct Unk02081174 *mUnk_14;
-    /* 18 */ struct Unk02081174 *mUnk_18;
-    /* 1c */ struct Unk02081174 *mUnk_1c;
-    /* 20 */ struct Unk02081174 *mUnk_20;
-    /* 24 */ struct Unk02081174 *mUnk_24;
-    /* 28 */ struct Unk02081174 *mUnk_28;
-    /* 2c */ struct Unk02081174 *mUnk_2c;
-    /* 30 */ struct Unk02081174 *mUnk_30;
-    /* 34 */ struct Unk02081174 *mUnk_34;
-    /* 38 */ struct Unk02081174 *mUnk_38;
-    /* 3c */ struct Unk02081174 *mUnk_3c;
-    /* 40 */ struct Unk02081174 *mUnk_40;
-    /* 44 */ struct Unk02081174 *mUnk_44;
-    /* 48 */ struct Unk02081174 *mUnk_48;
-    /* 4c */ struct Unk02081174 *mUnk_4c;
-    /* 50 */ struct Unk02081174 *mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ u16 mUnk_64[6];
-    /* 70 */ u16 mUnk_70;
+    /* 0c */ struct Unk02081174 *mEmitter42;
+    /* 10 */ struct Unk02081174 *mEmitter43Part1;
+    /* 14 */ struct Unk02081174 *mEmitter43Part2;
+    /* 18 */ struct Unk02081174 *mEmitter21;
+    /* 1c */ struct Unk02081174 *mEmitter44;
+    /* 20 */ struct Unk02081174 *mEmitter45;
+    /* 24 */ struct Unk02081174 *mEmitter22;
+    /* 28 */ struct Unk02081174 *mEmitter23;
+    /* 2c */ struct Unk02081174 *mEmitter24;
+    /* 30 */ struct Unk02081174 *mEmitter25;
+    /* 34 */ struct Unk02081174 *mEmitter26;
+    /* 38 */ struct Unk02081174 *mEmitter36;
+    /* 3c */ struct Unk02081174 *mEmitter37;
+    /* 40 */ struct Unk02081174 *mEmitter38;
+    /* 44 */ struct Unk02081174 *mEmitter39;
+    /* 48 */ struct Unk02081174 *mEmitter55;
+    /* 4c */ struct Unk02081174 *mEmitter56;
+    /* 50 */ struct Unk02081174 *mEmitter57;
+    /* 54 */ s32 mEmitter36Level;
+    /* 58 */ s32 mEmitter37Level;
+    /* 5c */ s32 mEmitter38Level;
+    /* 60 */ s32 mEmitter39Level;
+    /* 64 */ u16 mPartColors[6];
+    /* 70 */ u16 mRinsedPartMask;
     /* 72 */ u8 pad_72[0x2];
-    /* 74 */ Vec3 mUnk_74;
-    /* 80 */ u16 mUnk_80;
+    /* 74 */ Vec3 mEmitter52Pos;
+    /* 80 */ u16 mEmitter52Color;
 };
 
-extern struct Unkov005_02165fa0B *data_ov005_02165fa0;
+extern struct BathEmitters *gBathEmitters;
 
-void func_ov005_0215ee78(s32 a0);
+void SetBathRinsedParts(s32 partMask);

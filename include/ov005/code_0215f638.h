@@ -4,13 +4,13 @@
 
 struct Unk02081174;
 
-extern s32 data_ov005_02165e80;
+extern s32 gBathParticleScale;
 
-void func_ov005_0215f638(s32 a0);
-void func_ov005_0215f6a8(s32 a0);
-s32 func_ov005_0215f6e4(s32 a0);
-void func_ov005_0215f7cc(void);
-void func_ov005_0215f950(s32 a0);
-void func_ov005_0215fe98(struct Unk02081174 *a0);
-void func_ov005_0215ffbc(struct Unk02081174 *a0);
-void func_ov005_02160104(struct Unk02081174 *a0);
+void SetBathEmitters56And57Emitting(s32 emitting);
+void SetBathEmitter55Emitting(s32 emitting);
+s32 GetBathEmitterColor(s32 ratio);
+void DeleteBathEmitters(void);
+void CreateBathEmitters(s32 dogIndex);
+void UpdateBathEmitter56And57(struct Unk02081174 *emitter);
+void UpdateBathEmitter55(struct Unk02081174 *emitter);
+void UpdateBathEmitter39(struct Unk02081174 *emitter);

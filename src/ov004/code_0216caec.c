@@ -31,227 +31,230 @@
 #include "ov004/code_0216c0c4.h"
 #include "code_02074848.h"
 
-static inline BOOL func_ov004_0216caec_inline2(Vec3 *a0) {
-    if (LENGTH_SQUARED(*a0) < data_02124d24) {
+static inline BOOL TryNormalizeLeadVec3(Vec3 *vec) {
+    if (LENGTH_SQUARED(*vec) < data_02124d24) {
         return FALSE;
     }
-    return func_02006a20(a0, a0);
+    return func_02006a20(vec, vec);
 }
 
-static inline void func_ov004_0216caec_inline4(Vec3 *a0) {
-    a0->x = -a0->x;
-    a0->y = -a0->y;
-    a0->z = -a0->z;
+static inline void NegateLeadVec3(Vec3 *vec) {
+    vec->x = -vec->x;
+    vec->y = -vec->y;
+    vec->z = -vec->z;
 }
 
-static inline void func_ov004_0216caec_inline6(Vec3 *a0) {
-    a0->x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    a0->y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    a0->z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+static inline void GetLeadCameraSideAxis(Vec3 *vec) {
+    vec->x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    vec->y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    vec->z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
 }
 
-static inline void func_ov004_0216caec_inline7(Vec3 *a0) {
-    a0->x = NNS_G3dGlb.mCameraMtx.mRows[0].y;
-    a0->y = NNS_G3dGlb.mCameraMtx.mRows[1].y;
-    a0->z = NNS_G3dGlb.mCameraMtx.mRows[2].y;
+static inline void GetLeadCameraUpAxis(Vec3 *vec) {
+    vec->x = NNS_G3dGlb.mCameraMtx.mRows[0].y;
+    vec->y = NNS_G3dGlb.mCameraMtx.mRows[1].y;
+    vec->z = NNS_G3dGlb.mCameraMtx.mRows[2].y;
 }
 
-void func_ov004_0216caec(struct Unkov004_0216d678 *a0) {
-    struct DogObject *v1;
-    struct Unk0203b934_108 *v2;
-    s32 v3;
-    s32 v5;
-    s32 v4;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+void UpdateLead(struct Unkov004_0216d678 *lead) {
+    struct DogObject *dog;
+    struct Unk0203b934_108 *touchInput;
+    s32 value;
+    s32 xValue;
+    s32 limit;
+    s32 maxSlack;
+    s32 moveX;
+    s32 moveY;
     s32 j;
     s32 i;
-    Vec3 b24;
+    Vec3 collarPos;
 
-    v1 = func_ov004_0216c5a8(a0->mUnk_dc);
-    v2 = func_02044980(0);
-    if ((a0->mUnk_00.mModelFlags & 1) != 0) {
+    dog = func_ov004_0216c5a8(lead->mUnk_dc);
+    touchInput = func_02044980(0);
+    if ((lead->mUnk_00.mModelFlags & 1) != 0) {
         return;
     }
-    if (v1 == 0) {
+    if (dog == NULL) {
         return;
     }
-    v3 = func_02115354(v1);
-    if (v3 == -1) {
-        v3 = 0;
+    value = func_02115354(dog);
+    if (value == -1) {
+        value = 0;
     }
-    func_02115084(&b24, v1, v3);
-    func_020bd04c(a0->mUnk_88, 8, &b24);
-    if (a0->mUnk_a4 == 1) {
-        Vec3 b36 = {0, 0, 0x1000};
-        Vec3 b48 = {0, 0, 0x1000};
+    func_02115084(&collarPos, dog, value);
+    func_020bd04c(lead->mUnk_88, 8, &collarPos);
+    if (lead->mUnk_a4 == TRUE) {
+        Vec3 holdPlanePoint = {0, 0, 0x1000};
+        Vec3 holdPlaneNormal = {0, 0, 0x1000};
 
-        GetTouchPointOnPlane(v2, &a0->mUnk_a8, &b36, &b48);
+        GetTouchPointOnPlane(touchInput, &lead->mUnk_a8, &holdPlanePoint, &holdPlaneNormal);
         if ((data_02159e94->mUnk_82.mFlags & 1) == 0 || func_ov004_0216c5e0() == 0) {
-            a0->mUnk_a4 = 0;
+            lead->mUnk_a4 = FALSE;
         }
-    } else if (a0->mUnk_a4 == 0) {
-        v5 = a0->mUnk_a8.x;
-        v4 = v5 - b24.x;
-        v3 = MulFixedRounded_inline(func_02028120(v1), 0x99a) * 9;
-        if ((v4 > 0 ? v4 : -v4) > v3) {
-            if (v4 > 0) {
-                v5 = b24.x + v3;
+    } else if (lead->mUnk_a4 == FALSE) {
+        xValue = lead->mUnk_a8.x;
+        limit = xValue - collarPos.x;
+        value = MulFixedRounded_inline(func_02028120(dog), 0x99a) * 9;
+        if ((limit > 0 ? limit : -limit) > value) {
+            if (limit > 0) {
+                xValue = collarPos.x + value;
             } else {
-                v5 = b24.x - v3;
+                xValue = collarPos.x - value;
             }
         }
-        a0->mUnk_a8.x += (v5 - a0->mUnk_a8.x) / 10;
+        lead->mUnk_a8.x += (xValue - lead->mUnk_a8.x) / 10;
         if (func_ov004_0216c5e0() != 0) {
-            Vec3 b60;
-            Vec3 b72;
-            Vec3 b84;
-            Vec3 b96;
-            Vec3 b108;
-            Vec3 b120;
-            Vec3 b132;
-            Vec3 b144;
-            Vec3 b156;
-            Vec3 b168;
-            Vec3 b180;
-            Vec3 b192;
-            Vec3 b204;
+            Vec3 cameraPos;
+            Vec3 cameraDir;
+            Vec3 cameraUp;
+            Vec3 raisedPoint;
+            Vec3 topPlanePoint;
+            Vec3 topPlaneNormal;
+            Vec3 eyePos;
+            Vec3 eyeDir;
+            Vec3 cameraSide;
+            Vec3 lowEdge;
+            Vec3 highEdge;
+            Vec3 edgePlanePoint;
+            Vec3 edgePlaneNormal;
 
-            b60 = data_02159e94->mUnk_1c->mUnk_00.mPos;
-            b72 = data_02159e94->mUnk_1c->mUnk_00.mForward;
-            func_ov004_0216caec_inline7(&b84);
-            AddScaledVec3(0x1000, &b72, &b60, &b96);
-            AddScaledVec3(FX_Div(func_020a5fcc()->mUnk_00.mFovSin, func_020a5fcc()->mUnk_00.mFovCos), &b84, &b96, &b96);
-            SetVec3_inline(&b108, 0, 0, a0->mUnk_a8.z);
-            SetVec3_inline(&b120, 0, 0, 0x1000);
-            func_0200b634(&b96, &b60, &b96, &b108, &b120);
-            v4 = b96.y - 0xccd;
-            if (a0->mUnk_a8.y > v4) {
-                a0->mUnk_a8.y += (v4 - a0->mUnk_a8.y) / 10;
+            cameraPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+            cameraDir = data_02159e94->mUnk_1c->mUnk_00.mForward;
+            GetLeadCameraUpAxis(&cameraUp);
+            AddScaledVec3(0x1000, &cameraDir, &cameraPos, &raisedPoint);
+            AddScaledVec3(FX_Div(func_020a5fcc()->mUnk_00.mFovSin, func_020a5fcc()->mUnk_00.mFovCos), &cameraUp,
+                          &raisedPoint, &raisedPoint);
+            SetVec3_inline(&topPlanePoint, 0, 0, lead->mUnk_a8.z);
+            SetVec3_inline(&topPlaneNormal, 0, 0, 0x1000);
+            func_0200b634(&raisedPoint, &cameraPos, &raisedPoint, &topPlanePoint, &topPlaneNormal);
+            limit = raisedPoint.y - 0xccd;
+            if (lead->mUnk_a8.y > limit) {
+                lead->mUnk_a8.y += (limit - lead->mUnk_a8.y) / 10;
             }
-            v5 = MulFixedRounded_inline(FX_Div(func_020a5fcc()->mUnk_00.mFovSin, func_020a5fcc()->mUnk_00.mFovCos),
-                                        func_020a5fcc()->mUnk_00.mAspect);
-            b132 = data_02159e94->mUnk_1c->mUnk_00.mPos;
-            b144 = data_02159e94->mUnk_1c->mUnk_00.mForward;
-            func_ov004_0216caec_inline6(&b156);
-            func_ov004_0216caec_inline4(&b156);
-            AddScaledVec3(0x1000, &b144, &b132, &b180);
-            AddScaledVec3(v5, &b156, &b180, &b168);
-            AddScaledVec3(-v5, &b156, &b180, &b180);
-            SetVec3_inline(&b192, 0, 0, a0->mUnk_a8.z);
-            SetVec3_inline(&b204, 0, 0, 0x1000);
-            func_0200b634(&b168, &b132, &b168, &b192, &b204);
-            func_0200b634(&b180, &b132, &b180, &b192, &b204);
-            v4 = b180.x - 0xccd;
-            if (a0->mUnk_a8.x > v4) {
-                a0->mUnk_a8.x += (v4 - a0->mUnk_a8.x) / 10;
+            xValue = MulFixedRounded_inline(FX_Div(func_020a5fcc()->mUnk_00.mFovSin, func_020a5fcc()->mUnk_00.mFovCos),
+                                            func_020a5fcc()->mUnk_00.mAspect);
+            eyePos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+            eyeDir = data_02159e94->mUnk_1c->mUnk_00.mForward;
+            GetLeadCameraSideAxis(&cameraSide);
+            NegateLeadVec3(&cameraSide);
+            AddScaledVec3(0x1000, &eyeDir, &eyePos, &highEdge);
+            AddScaledVec3(xValue, &cameraSide, &highEdge, &lowEdge);
+            AddScaledVec3(-xValue, &cameraSide, &highEdge, &highEdge);
+            SetVec3_inline(&edgePlanePoint, 0, 0, lead->mUnk_a8.z);
+            SetVec3_inline(&edgePlaneNormal, 0, 0, 0x1000);
+            func_0200b634(&lowEdge, &eyePos, &lowEdge, &edgePlanePoint, &edgePlaneNormal);
+            func_0200b634(&highEdge, &eyePos, &highEdge, &edgePlanePoint, &edgePlaneNormal);
+            limit = highEdge.x - 0xccd;
+            if (lead->mUnk_a8.x > limit) {
+                lead->mUnk_a8.x += (limit - lead->mUnk_a8.x) / 10;
             } else {
-                v4 = b168.x + 0xccd;
-                if (a0->mUnk_a8.x < v4) {
-                    a0->mUnk_a8.x += (v4 - a0->mUnk_a8.x) / 10;
+                limit = lowEdge.x + 0xccd;
+                if (lead->mUnk_a8.x < limit) {
+                    lead->mUnk_a8.x += (limit - lead->mUnk_a8.x) / 10;
                 }
             }
         }
-        if (a0->mUnk_e0 == 0 && func_ov004_0216c5e0() != 0 && IsTouchPressedNear(v2, &a0->mUnk_a8, 0xccd) != 0) {
-            Vec3 b216;
+        if (lead->mUnk_e0 == FALSE && func_ov004_0216c5e0() != 0 &&
+            IsTouchPressedNear(touchInput, &lead->mUnk_a8, 0xccd) != 0) {
+            Vec3 soundPos;
 
-            ComputeViewPos(func_020a5fcc(), &a0->mUnk_a8, &b216);
-            func_0208f0e4(5, &b216);
-            a0->mUnk_a4 = 1;
+            ComputeViewPos(func_020a5fcc(), &lead->mUnk_a8, &soundPos);
+            func_0208f0e4(5, &soundPos);
+            lead->mUnk_a4 = TRUE;
         }
     }
-    if (a0->mUnk_a8.y < 0x333) {
-        a0->mUnk_a8.y = 0x333;
+    if (lead->mUnk_a8.y < 0x333) {
+        lead->mUnk_a8.y = 0x333;
     }
-    if (a0->mUnk_e0 != 0) {
-        func_02028120(v1);
+    if (lead->mUnk_e0 != 0) {
+        func_02028120(dog);
     }
-    VEC_Subtract(&b24, &a0->mUnk_a8, &a0->mUnk_cc);
-    if (!func_ov004_0216caec_inline2(&a0->mUnk_cc)) {
-        a0->mUnk_cc = data_02159e94->mUnk_1c->mUnk_00.mForward;
+    VEC_Subtract(&collarPos, &lead->mUnk_a8, &lead->mUnk_cc);
+    if (!TryNormalizeLeadVec3(&lead->mUnk_cc)) {
+        lead->mUnk_cc = data_02159e94->mUnk_1c->mUnk_00.mForward;
     }
-    SetVec3_inline(&a0->mUnk_c0, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
+    SetVec3_inline(&lead->mUnk_c0, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
                    NNS_G3dGlb.mCameraMtx.mRows[2].y);
-    VEC_CrossProduct(&a0->mUnk_c0, &a0->mUnk_cc, &a0->mUnk_b4);
-    if (!func_ov004_0216caec_inline2(&a0->mUnk_b4)) {
-        SetVec3_inline(&a0->mUnk_b4, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
+    VEC_CrossProduct(&lead->mUnk_c0, &lead->mUnk_cc, &lead->mUnk_b4);
+    if (!TryNormalizeLeadVec3(&lead->mUnk_b4)) {
+        SetVec3_inline(&lead->mUnk_b4, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
                        NNS_G3dGlb.mCameraMtx.mRows[2].x);
-        func_ov004_0216caec_inline4(&a0->mUnk_b4);
+        NegateLeadVec3(&lead->mUnk_b4);
     }
-    VEC_CrossProduct(&a0->mUnk_cc, &a0->mUnk_b4, &a0->mUnk_c0);
+    VEC_CrossProduct(&lead->mUnk_cc, &lead->mUnk_b4, &lead->mUnk_c0);
     {
-        Vec3 b228;
+        Vec3 freeEnd;
 
-        AddScaledVec3(0x1000, &a0->mUnk_cc, &a0->mUnk_a8, &b228);
-        func_020bd04c(a0->mUnk_88, 0, &b228);
+        AddScaledVec3(0x1000, &lead->mUnk_cc, &lead->mUnk_a8, &freeEnd);
+        func_020bd04c(lead->mUnk_88, 0, &freeEnd);
     }
-    if (v1 != 0) {
-        Vec3 b240;
-        Vec3 b252;
-        Vec3 b264[4];
-        s32 b312[4];
-        s32 b328[4];
-        Vec3 b344;
-        Vec3 b356;
-        Vec3 b368;
+    if (dog != NULL) {
+        Vec3 sideShift;
+        Vec3 upShift;
+        Vec3 bodyPoints[4];
+        s32 radii[4];
+        s32 radiiSquared[4];
+        Vec3 chainPoint;
+        Vec3 push;
+        Vec3 apart;
 
-        v6 = MUL_FIXED12_ROUNDED(func_02028120(v1), 0x99a);
-        v7 = data_02159e94->mUnk_94;
-        v8 = data_02159e94->mUnk_98;
-        func_ov004_0216caec_inline6(&b240);
-        func_ov004_0216caec_inline7(&b252);
-        func_ov019_0215cf7c_inline2(&b240, v7);
-        func_ov019_0215cf7c_inline2(&b252, v8);
-        VEC_Add(&b240, &b252, &b240);
-        if (a0->mUnk_a4 == 1 && VEC_DotProduct(&b240, &a0->mUnk_cc) < 0 && v7 * v7 + v8 * v8 > 100) {
-            a0->mUnk_a0 = MulFixedRounded_inline(a0->mUnk_a0, 0x400);
+        maxSlack = MUL_FIXED12_ROUNDED(func_02028120(dog), 0x99a);
+        moveX = data_02159e94->mUnk_94;
+        moveY = data_02159e94->mUnk_98;
+        GetLeadCameraSideAxis(&sideShift);
+        GetLeadCameraUpAxis(&upShift);
+        func_ov019_0215cf7c_inline2(&sideShift, moveX);
+        func_ov019_0215cf7c_inline2(&upShift, moveY);
+        VEC_Add(&sideShift, &upShift, &sideShift);
+        if (lead->mUnk_a4 == TRUE && VEC_DotProduct(&sideShift, &lead->mUnk_cc) < 0 &&
+            moveX * moveX + moveY * moveY > 100) {
+            lead->mUnk_a0 = MulFixedRounded_inline(lead->mUnk_a0, 0x400);
         } else {
-            a0->mUnk_a0 += v6 >> 5;
-            if (a0->mUnk_a0 > v6) {
-                a0->mUnk_a0 = v6;
+            lead->mUnk_a0 += maxSlack >> 5;
+            if (lead->mUnk_a0 > maxSlack) {
+                lead->mUnk_a0 = maxSlack;
             }
         }
-        a0->mUnk_d8 = a0->mUnk_a0 * 9;
-        func_02027644(v1, &b264[0]);
-        func_02027608(v1, &b264[1]);
-        func_020275f4(v1, &b264[2]);
-        func_020275e0(v1, &b264[3]);
-        b312[0] = MulFixedRounded_inline(func_02028120(v1), 0xd00);
-        b312[1] = MulFixedRounded_inline(func_02028120(v1), 0xb00);
-        b312[2] = MulFixedRounded_inline(func_02028120(v1), 0xe00);
-        b312[3] = MulFixedRounded_inline(func_02028120(v1), 0xb00);
+        lead->mUnk_d8 = lead->mUnk_a0 * 9;
+        func_02027644(dog, &bodyPoints[0]);
+        func_02027608(dog, &bodyPoints[1]);
+        func_020275f4(dog, &bodyPoints[2]);
+        func_020275e0(dog, &bodyPoints[3]);
+        radii[0] = MulFixedRounded_inline(func_02028120(dog), 0xd00);
+        radii[1] = MulFixedRounded_inline(func_02028120(dog), 0xb00);
+        radii[2] = MulFixedRounded_inline(func_02028120(dog), 0xe00);
+        radii[3] = MulFixedRounded_inline(func_02028120(dog), 0xb00);
         for (j = 0; j < 4; j++) {
-            b328[j] = MulFixedRounded_inline(b312[j], b312[j]);
+            radiiSquared[j] = MulFixedRounded_inline(radii[j], radii[j]);
         }
         for (i = 0; i < 8; i++) {
-            SetVec3_inline(&b356, 0, 0, 0);
-            func_020bd064(a0->mUnk_88, i, &b344);
+            SetVec3_inline(&push, 0, 0, 0);
+            func_020bd064(lead->mUnk_88, i, &chainPoint);
             for (j = 0; j < 4; j++) {
-                VEC_Subtract(&b344, &b264[j], &b368);
-                if (b368.y < 0) {
-                    b368.y = -b368.y;
+                VEC_Subtract(&chainPoint, &bodyPoints[j], &apart);
+                if (apart.y < 0) {
+                    apart.y = -apart.y;
                 }
-                if (b368.z < 0) {
-                    b368.z = -b368.z;
+                if (apart.z < 0) {
+                    apart.z = -apart.z;
                 }
-                v3 = MulFixedRounded_inline(b368.x, b368.x) + MulFixedRounded_inline(b368.y, b368.y) +
-                     MulFixedRounded_inline(b368.z, b368.z);
-                if (v3 < b328[j]) {
-                    AddScaledVec3(FX_Div(b312[j], FX_Sqrt(v3)), &b368, &b356, &b356);
+                value = MulFixedRounded_inline(apart.x, apart.x) + MulFixedRounded_inline(apart.y, apart.y) +
+                        MulFixedRounded_inline(apart.z, apart.z);
+                if (value < radiiSquared[j]) {
+                    AddScaledVec3(FX_Div(radii[j], FX_Sqrt(value)), &apart, &push, &push);
                 }
             }
-            func_ov019_0215cf7c_inline2(&b356, 0x200);
-            func_020bd018((struct Unk020bcfb0 *) a0->mUnk_88, i, &b356);
+            func_ov019_0215cf7c_inline2(&push, 0x200);
+            func_020bd018((struct Unk020bcfb0 *) lead->mUnk_88, i, &push);
         }
-        if (a0->mUnk_e0 == 0 && func_ov004_0216c5e0() != 0) {
-            func_0202818c(v1);
+        if (lead->mUnk_e0 == FALSE && func_ov004_0216c5e0() != 0) {
+            func_0202818c(dog);
         }
     }
-    func_020bcf5c((struct Unk020bcfb0 *) a0->mUnk_88);
-    func_020bccdc((struct Unk020bcfb0 *) a0->mUnk_88, 0xfd7, 0x7b);
-    func_020bcbb4((struct Unk020bcfb0 *) a0->mUnk_88, 0x19a, 0xccd);
-    func_020bc580((struct Unk020bcfb0 *) a0->mUnk_88);
-    func_020bcdf0((struct Unk020bcfb0 *) a0->mUnk_88, 0xcd);
-    UpdateModelAnims(a0);
+    func_020bcf5c((struct Unk020bcfb0 *) lead->mUnk_88);
+    func_020bccdc((struct Unk020bcfb0 *) lead->mUnk_88, 0xfd7, 0x7b);
+    func_020bcbb4((struct Unk020bcfb0 *) lead->mUnk_88, 0x19a, 0xccd);
+    func_020bc580((struct Unk020bcfb0 *) lead->mUnk_88);
+    func_020bcdf0((struct Unk020bcfb0 *) lead->mUnk_88, 0xcd);
+    UpdateModelAnims(lead);
 }

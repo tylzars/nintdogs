@@ -62,7 +62,7 @@ void func_ov005_02165764(struct Unk02081174 *a0) {
 
     v1 = data_ov005_02165fac;
     v2 = func_01ffdb08(func_ov005_021654d0_inline(v1)->mUnk_00);
-    if (v2 != 0 && func_ov005_0215eb94(v2) != 0) {
+    if (v2 != 0 && IsHeldItemRubbingDog(v2) != 0) {
         v3 = func_02027f68(v2, 7);
         func_ov005_02165308(v1, &b0);
         a0->mUnk_20.x = b0.x + a0->mUnk_18->mHeader->mPositionOffset.x;
@@ -99,7 +99,7 @@ void func_ov005_02165578(struct Unk02081174 *a0) {
 
     v1 = data_ov005_02165fac;
     v2 = func_01ffdb08(func_ov005_021654d0_inline(v1)->mUnk_00);
-    if (v2 != 0 && func_ov005_0215eb94(v2) != 0) {
+    if (v2 != 0 && IsHeldItemRubbingDog(v2) != 0) {
         v3 = func_02027f68(v2, 7);
         func_ov005_02165308(v1, &b0);
         a0->mUnk_20.x = b0.x + a0->mUnk_18->mHeader->mPositionOffset.x;
@@ -408,7 +408,7 @@ void func_ov005_02164d60(struct ItemObject *a0) {
     if ((data_02159e94->mUnk_82.mFlags & 2) != 0) {
         func_0208b9c8(&a0->mSound, 5);
     }
-    if (func_ov005_0215eb94(v2) != 0) {
+    if (IsHeldItemRubbingDog(v2) != 0) {
         v13 = data_02159e94;
         v14 = v13->mUnk_98;
         v15 = v13->mUnk_94;

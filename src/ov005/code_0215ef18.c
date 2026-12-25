@@ -4,104 +4,104 @@
 #include "code_02067c84.h"
 #include "ov005/code_0215ee78.h"
 
-static inline void func_ov005_0215ef18_inline(struct Unk02081174 *v1, s32 a0, s32 a1, s32 a2, s32 a3) {
-    if (a1 == 0) {
-        v1->mUnk_1c = v1->mUnk_1c | 2;
+static inline void SetBathPartEmitter(struct Unk02081174 *emitter, s32 part, s32 level, s32 scale, s32 base) {
+    if (level == 0) {
+        emitter->mUnk_1c = emitter->mUnk_1c | 2;
     } else {
-        v1->mUnk_1c = v1->mUnk_1c & ~2;
-        v1->mUnk_5c = (MUL_FIXED12_ROUNDED_S64(a1, a2) >> 0xc) + a3;
+        emitter->mUnk_1c = emitter->mUnk_1c & ~2;
+        emitter->mUnk_5c = (MUL_FIXED12_ROUNDED_S64(level, scale) >> 0xc) + base;
     }
-    v1->mUnk_5a = data_ov005_02165fa0->mUnk_64[a0];
+    emitter->mUnk_5a = gBathEmitters->mPartColors[part];
 }
 
-void func_ov005_0215ef18(s32 a0, s32 a1, s32 a2) {
-    u16 v1;
-    s32 v2;
-    struct Unk02081174 *v3;
-    struct Unk02081174 *v4;
-    struct Unk02081174 *v5;
-    struct Unk02081174 *v6;
-    struct Unk02081174 *v7;
-    struct Unk02081174 *v8;
-    struct Unk02081174 *v9;
-    struct Unk02081174 *v10;
-    struct Unk02081174 *v11;
-    struct Unk02081174 *v12;
-    struct Unk02081174 *v13;
+void UpdateBathPartEmitters(s32 part, s32 level, s32 ratio) {
+    u16 color;
+    s32 blend;
+    struct Unk02081174 *emitter42;
+    struct Unk02081174 *emitter21;
+    struct Unk02081174 *emitter22;
+    struct Unk02081174 *emitter43;
+    struct Unk02081174 *emitter43b;
+    struct Unk02081174 *emitter23;
+    struct Unk02081174 *emitter24;
+    struct Unk02081174 *emitter25;
+    struct Unk02081174 *emitter26;
+    struct Unk02081174 *emitter44;
+    struct Unk02081174 *emitter45;
 
-    if (a2 < 0xcd) {
-        v1 = 0x3e32;
-    } else if (a2 < 0x99a) {
-        v2 = FX_Div(a2 - 0xcd, 0x8cd);
-        v1 = (MUL_FIXED12_ROUNDED_S64(v2, 0xd000) >> 0xc) + 0x12 & 0xff |
-             ((MUL_FIXED12_ROUNDED_S64(v2, 0xe000) >> 0xc) + 0x11 & 0xff) << 5 |
-             ((MUL_FIXED12_ROUNDED(v2, 0x10000) >> 0xc) + 0xf & 0xff) << 0xa;
+    if (ratio < 0xcd) {
+        color = 0x3e32;
+    } else if (ratio < 0x99a) {
+        blend = FX_Div(ratio - 0xcd, 0x8cd);
+        color = (MUL_FIXED12_ROUNDED_S64(blend, 0xd000) >> 0xc) + 0x12 & 0xff |
+                ((MUL_FIXED12_ROUNDED_S64(blend, 0xe000) >> 0xc) + 0x11 & 0xff) << 5 |
+                ((MUL_FIXED12_ROUNDED(blend, 0x10000) >> 0xc) + 0xf & 0xff) << 0xa;
     } else {
-        v1 = 0x7fff;
+        color = 0x7fff;
     }
-    data_ov005_02165fa0->mUnk_64[a0] = v1;
-    switch (a0) {
+    gBathEmitters->mPartColors[part] = color;
+    switch (part) {
         case 0:
-            v3 = data_ov005_02165fa0->mUnk_0c;
-            if (v3) {
-                func_ov005_0215ef18_inline(v3, a0, a1, -0x6000, 0x19);
+            emitter42 = gBathEmitters->mEmitter42;
+            if (emitter42) {
+                SetBathPartEmitter(emitter42, part, level, -0x6000, 0x19);
             }
-            v4 = data_ov005_02165fa0->mUnk_18;
-            if (v4) {
-                func_ov005_0215ef18_inline(v4, a0, a1, -0x41000, 0x64);
+            emitter21 = gBathEmitters->mEmitter21;
+            if (emitter21) {
+                SetBathPartEmitter(emitter21, part, level, -0x41000, 0x64);
             }
-            v5 = data_ov005_02165fa0->mUnk_24;
-            if (!v5) {
+            emitter22 = gBathEmitters->mEmitter22;
+            if (!emitter22) {
                 return;
             }
-            func_ov005_0215ef18_inline(v5, a0, a1, -0x66000, 0xa7);
+            SetBathPartEmitter(emitter22, part, level, -0x66000, 0xa7);
             return;
         case 1:
-            v6 = data_ov005_02165fa0->mUnk_10;
-            if (!v6) {
+            emitter43 = gBathEmitters->mEmitter43Part1;
+            if (!emitter43) {
                 return;
             }
-            func_ov005_0215ef18_inline(v6, a0, a1, -0x6000, 0x19);
+            SetBathPartEmitter(emitter43, part, level, -0x6000, 0x19);
             return;
         case 2:
-            v7 = data_ov005_02165fa0->mUnk_14;
-            if (!v7) {
+            emitter43b = gBathEmitters->mEmitter43Part2;
+            if (!emitter43b) {
                 return;
             }
-            func_ov005_0215ef18_inline(v7, a0, a1, -0x8000, 0x19);
+            SetBathPartEmitter(emitter43b, part, level, -0x8000, 0x19);
             return;
         case 3:
-            v8 = data_ov005_02165fa0->mUnk_28;
-            if (v8) {
-                func_ov005_0215ef18_inline(v8, a0, a1, -0x66000, 0xa7);
+            emitter23 = gBathEmitters->mEmitter23;
+            if (emitter23) {
+                SetBathPartEmitter(emitter23, part, level, -0x66000, 0xa7);
             }
-            v9 = data_ov005_02165fa0->mUnk_2c;
-            if (!v9) {
+            emitter24 = gBathEmitters->mEmitter24;
+            if (!emitter24) {
                 return;
             }
-            func_ov005_0215ef18_inline(v9, a0, a1, -0x5c000, 0xa7);
+            SetBathPartEmitter(emitter24, part, level, -0x5c000, 0xa7);
             return;
         case 4:
-            v10 = data_ov005_02165fa0->mUnk_30;
-            if (v10) {
-                func_ov005_0215ef18_inline(v10, a0, a1, -0x5e000, 0xa7);
+            emitter25 = gBathEmitters->mEmitter25;
+            if (emitter25) {
+                SetBathPartEmitter(emitter25, part, level, -0x5e000, 0xa7);
             }
-            v11 = data_ov005_02165fa0->mUnk_34;
-            if (!v11) {
+            emitter26 = gBathEmitters->mEmitter26;
+            if (!emitter26) {
                 return;
             }
-            func_ov005_0215ef18_inline(v11, a0, a1, -0x57000, 0xa7);
+            SetBathPartEmitter(emitter26, part, level, -0x57000, 0xa7);
             return;
         case 5:
-            v12 = data_ov005_02165fa0->mUnk_1c;
-            if (v12) {
-                func_ov005_0215ef18_inline(v12, a0, a1, -0x39000, 0xa7);
+            emitter44 = gBathEmitters->mEmitter44;
+            if (emitter44) {
+                SetBathPartEmitter(emitter44, part, level, -0x39000, 0xa7);
             }
-            v13 = data_ov005_02165fa0->mUnk_20;
-            if (!v13) {
+            emitter45 = gBathEmitters->mEmitter45;
+            if (!emitter45) {
                 return;
             }
-            func_ov005_0215ef18_inline(v13, a0, a1, -0xa000, 0xff);
+            SetBathPartEmitter(emitter45, part, level, -0xa000, 0xff);
             return;
         default:
             return;

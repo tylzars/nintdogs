@@ -10,68 +10,68 @@
 #include "code_02099660.h"
 #include "code_02099c68.h"
 
-static inline s32 func_ov005_0215eb94_inline3(Vec3 *a0, Vec3 *a1) {
-    struct Unk0203b934_108 *v0;
-    struct ItemObject *v1;
-    Vec3 b0;
-    s32 v2;
-    s32 v3;
+static inline s32 GetRubbingItemLine(Vec3 *itemPos, Vec3 *linePoint) {
+    struct Unk0203b934_108 *touchInput;
+    struct ItemObject *item;
+    Vec3 cameraFront;
+    s32 itemIndex;
+    s32 unused;
 
-    v0 = data_02159e94;
-    v2 = v0->mUnk_7a;
-    if (func_ov005_0215ce94_inline2(v2) != 0 && (v0->mUnk_82.mFlags & 1) != 0) {
-        v1 = GetItemOrNull_inline2(v2);
-        if (v1 != 0 && func_ov005_02165308(v1, a0) != 0) {
-            b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
-            b0.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
-            b0.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
-            VEC_Add(a0, &b0, a1);
+    touchInput = data_02159e94;
+    itemIndex = touchInput->mUnk_7a;
+    if (IsState1130ItemCategory8(itemIndex) != 0 && (touchInput->mUnk_82.mFlags & 1) != 0) {
+        item = GetItemOrNull_inline2(itemIndex);
+        if (item != 0 && func_ov005_02165308(item, itemPos) != 0) {
+            cameraFront.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
+            cameraFront.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
+            cameraFront.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
+            VEC_Add(itemPos, &cameraFront, linePoint);
             return 1;
         }
     }
     return 0;
 }
 
-s32 func_ov005_0215eb94(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
-    struct Unk0203b934_108 *v36;
-    s32 v37;
-    s32 v38;
-    Vec3 b0;
-    Vec3 b12;
+BOOL IsHeldItemRubbingDog(struct DogObject *dog) {
+    s32 state;
+    BOOL nearItem;
+    struct Unk0203b934_108 *touchInput;
+    s32 moveY;
+    s32 moveX;
+    Vec3 itemPos;
+    Vec3 linePoint;
 
-    v1 = a0->mState;
-    v2 = 0;
-    if (v1 >= 0x451 && v1 <= 0x46a) {
-        if (func_ov005_0215eb94_inline3(&b0, &b12) != 0) {
-            if (func_ov005_0215ce94_inline4(a0, a0->mUnk_348, &b0, &b12,
-                                            data_0213aa1c[a0->mSaveData->mUnk_00].mUnk_60)) {
-                v2 = 1;
+    state = dog->mState;
+    nearItem = FALSE;
+    if (state >= 0x451 && state <= 0x46a) {
+        if (GetRubbingItemLine(&itemPos, &linePoint) != 0) {
+            if (IsNearState1130Line(dog, dog->mUnk_348, &itemPos, &linePoint,
+                                    data_0213aa1c[dog->mSaveData->mUnk_00].mUnk_60)) {
+                nearItem = TRUE;
             }
-            if (func_ov005_0215ce94_inline4(a0, &a0->mUnk_384, &b0, &b12,
-                                            data_0213aa1c[a0->mSaveData->mUnk_00].mUnk_5c)) {
-                v2 = 1;
+            if (IsNearState1130Line(dog, &dog->mUnk_384, &itemPos, &linePoint,
+                                    data_0213aa1c[dog->mSaveData->mUnk_00].mUnk_5c)) {
+                nearItem = TRUE;
             }
-            if (func_ov005_0215ce94_inline4(a0, &a0->mUnk_2dc, &b0, &b12,
-                                            data_0213aa1c[a0->mSaveData->mUnk_00].mUnk_58)) {
-                v2 = 1;
+            if (IsNearState1130Line(dog, &dog->mUnk_2dc, &itemPos, &linePoint,
+                                    data_0213aa1c[dog->mSaveData->mUnk_00].mUnk_58)) {
+                nearItem = TRUE;
             }
         }
     }
-    if (v2 != 0) {
-        v36 = data_02159e94;
-        v37 = v36->mUnk_98;
-        v38 = v36->mUnk_94;
-        if (v37 <= 0) {
-            v37 = -v37;
+    if (nearItem != 0) {
+        touchInput = data_02159e94;
+        moveY = touchInput->mUnk_98;
+        moveX = touchInput->mUnk_94;
+        if (moveY <= 0) {
+            moveY = -moveY;
         }
-        if (v38 <= 0) {
-            v38 = -v38;
+        if (moveX <= 0) {
+            moveX = -moveX;
         }
-        if (v38 + v37 > 3) {
-            return 1;
+        if (moveX + moveY > 3) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }

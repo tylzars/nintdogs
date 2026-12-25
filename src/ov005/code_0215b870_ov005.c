@@ -9,113 +9,114 @@
 #include "ov005/code_02164100.h"
 #include "ov005/code_02164b18.h"
 
-static inline s32 func_ov005_0215bac8_inline2(s32 a0) {
-    struct ItemObject *v1;
+static inline s32 IsTouchCounterItemCategory10(s32 itemIndex) {
+    struct ItemObject *item;
 
-    v1 = GetItemOrNull_inline2(a0);
-    if (v1 && v1->mStatus.mCategory == 0xa) {
+    item = GetItemOrNull_inline2(itemIndex);
+    if (item && item->mStatus.mCategory == 0xa) {
         return 1;
     }
     return 0;
 }
 
-void func_ov005_0215bac8(struct DogObject *a0, Vec3 *a1, s32 a2) {
-    struct ItemObject *v6;
-    s32 v7;
-    s32 v8;
-    struct Unk0203b934_108 *v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    Vec3 b0;
-    Vec3 b12;
+void UpdateDogTouchMoveCounters(struct DogObject *dog, Vec3 *point, s32 factor) {
+    struct ItemObject *item;
+    s32 sizeA;
+    s32 sizeB;
+    struct Unk0203b934_108 *touchInput;
+    s32 moveY;
+    s32 moveX;
+    s32 timer;
+    Vec3 lineStart;
+    Vec3 lineEnd;
 
     if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
-        a0->mCounters.mUnk_1a++;
+        dog->mCounters.mUnk_1a++;
     } else {
-        a0->mCounters.mUnk_1a = 0;
+        dog->mCounters.mUnk_1a = 0;
     }
-    a0->mCounters.mUnk_1c++;
-    if (func_ov005_0215bac8_inline2(data_02159e94->mUnk_7a) != 0) {
-        v6 = GetItemOrNull_inline2(data_02159e94->mUnk_7a);
-        if (v6 && func_ov005_02164960(v6, &b0, &b12) != 0) {
-            v7 = func_02028120(a0);
-            v8 = func_02028120(a0);
-            if (func_0200b890(a1, &b0, &b12) < MulFixedRounded_inline(MulFixedRounded_inline(v8, v7), a2)) {
-                a0->mCounters.mUnk_1c = 0;
+    dog->mCounters.mUnk_1c++;
+    if (IsTouchCounterItemCategory10(data_02159e94->mUnk_7a) != 0) {
+        item = GetItemOrNull_inline2(data_02159e94->mUnk_7a);
+        if (item && func_ov005_02164960(item, &lineStart, &lineEnd) != 0) {
+            sizeA = func_02028120(dog);
+            sizeB = func_02028120(dog);
+            if (func_0200b890(point, &lineStart, &lineEnd) <
+                MulFixedRounded_inline(MulFixedRounded_inline(sizeB, sizeA), factor)) {
+                dog->mCounters.mUnk_1c = 0;
             }
         }
     }
-    v10 = data_02159e94;
-    v11 = v10->mUnk_98;
-    v12 = v10->mUnk_94;
-    if (v11 <= 0) {
-        v11 = -v11;
+    touchInput = data_02159e94;
+    moveY = touchInput->mUnk_98;
+    moveX = touchInput->mUnk_94;
+    if (moveY <= 0) {
+        moveY = -moveY;
     }
-    if (v12 <= 0) {
-        v12 = -v12;
+    if (moveX <= 0) {
+        moveX = -moveX;
     }
-    if (v12 + v11 > 2) {
-        a0->mCounters.mUnk_1e++;
+    if (moveX + moveY > 2) {
+        dog->mCounters.mUnk_1e++;
         return;
     }
-    v13 = a0->mCounters.mUnk_1e;
-    if (v13 != 0) {
-        a0->mCounters.mUnk_1e = v13 - 1;
+    timer = dog->mCounters.mUnk_1e;
+    if (timer != 0) {
+        dog->mCounters.mUnk_1e = timer - 1;
     }
 }
 
-s32 func_ov005_0215b870(struct DogObject *a0) {
-    s32 v5;
-    u16 v8;
-    struct Unk0200c360 *v11;
-    s32 v14;
+BOOL UpdateDogLookAndTouch(struct DogObject *dog) {
+    s32 lookMode;
+    u16 roll;
+    struct Unk0200c360 *target;
+    BOOL stateSet;
 
-    GetTouchTargetPos(data_0214da80, &a0->mLookTargetPos);
+    GetTouchTargetPos(data_0214da80, &dog->mLookTargetPos);
     if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
-        a0->mCounters.mUnk_1a++;
+        dog->mCounters.mUnk_1a++;
     } else {
-        a0->mCounters.mUnk_1a = 0;
+        dog->mCounters.mUnk_1a = 0;
     }
-    a0->mCounters.mUnk_1c = 1;
-    a0->mCounters.mUnk_1e = 0;
-    a0->mUnk_488++;
-    if (func_ov005_0215bac8_inline2(data_02159e94->mUnk_7a) == 0 || (a0->mStep = a0->mStep + 1) > 0x12c) {
-        v5 = a0->mLookMode;
-        switch (v5) {
+    dog->mCounters.mUnk_1c = 1;
+    dog->mCounters.mUnk_1e = 0;
+    dog->mUnk_488++;
+    if (IsTouchCounterItemCategory10(data_02159e94->mUnk_7a) == 0 || (dog->mStep = dog->mStep + 1) > 0x12c) {
+        lookMode = dog->mLookMode;
+        switch (lookMode) {
             case 0:
-                v8 = PickRandomBelow_inline(0x3c);
-                if (v8 != 0) {
-                    if (v8 == 1) {
-                        a0->mLookMode = 5;
+                roll = PickRandomBelow_inline(0x3c);
+                if (roll != 0) {
+                    if (roll == 1) {
+                        dog->mLookMode = 5;
                     }
                 } else {
-                    a0->mLookMode = 3;
+                    dog->mLookMode = 3;
                 }
                 break;
             case 3:
                 if (PickRandomBelow_inline(0x64) == 0) {
-                    a0->mLookMode = 0;
+                    dog->mLookMode = 0;
                 }
                 break;
             case 5:
-                v11 = func_02044824();
-                if (v11 != 0) {
-                    func_0200c0d8(v11, &a0->mLookTargetPos);
+                target = func_02044824();
+                if (target != NULL) {
+                    func_0200c0d8(target, &dog->mLookTargetPos);
                 }
                 if (PickRandomBelow_inline(0x64) == 0) {
-                    a0->mLookMode = 0;
+                    dog->mLookMode = 0;
                 }
                 break;
         }
     } else {
-        a0->mLookMode = 5;
-        AddScaledVec3(func_02028120(a0) << 2, &a0->mFrontAxis, &a0->mPos, &a0->mLookTargetPos);
+        dog->mLookMode = 5;
+        AddScaledVec3(func_02028120(dog) << 2, &dog->mFrontAxis, &dog->mPos, &dog->mLookTargetPos);
     }
-    if (func_ov005_0215bc8c(a0, 1) != 0) {
-        v14 = 1;
+    if (SetDogStateByTouchPoint(dog, 1) != 0) {
+        stateSet = TRUE;
     } else {
-        v14 = 0;
+        stateSet = FALSE;
     }
-    return v14;
+    return stateSet;
 }

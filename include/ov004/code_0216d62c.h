@@ -5,6 +5,6 @@
 
 struct Unkov004_0216d678;
 
-void func_ov004_0216d62c(struct Unkov004_0216d678 *a0);
-void func_ov004_0216d678(struct Unkov004_0216d678 *a0);
-void func_ov004_0216d6c0(struct Unkov004_0216d678 *a0);
+void ResetSecondDogLead(struct Unkov004_0216d678 *lead);
+void ResetFirstDogLead(struct Unkov004_0216d678 *lead);
+void ResetLoneDogLead(struct Unkov004_0216d678 *lead);

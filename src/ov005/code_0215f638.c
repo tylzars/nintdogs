@@ -16,259 +16,259 @@
 #include "ov005/code_02160ecc.h"
 #include "code_020852e0.h"
 
-s32 data_ov005_02165e80 = 0x1800;
+s32 gBathParticleScale = 0x1800;
 
-void func_ov005_02160104(struct Unk02081174 *a0) {
-    void *v1;
-    struct Unkov005_02165fa0B *v2;
-    s32 v3;
-    s32 v4;
-    s32 b0;
-    Vec3 b4;
+void UpdateBathEmitter39(struct Unk02081174 *emitter) {
+    void *dog;
+    struct BathEmitters *bathEmitters;
+    s32 level;
+    s32 size;
+    s32 extent;
+    Vec3 pos;
 
-    v1 = func_01ffdb08(data_ov005_02165fa0->mUnk_00);
-    v2 = data_ov005_02165fa0;
-    func_ov005_02161768(v1, 7, &b4, &b0);
-    a0->mUnk_20.x = b4.x + a0->mUnk_18->mHeader->mPositionOffset.x;
-    a0->mUnk_20.y = b4.y + a0->mUnk_18->mHeader->mPositionOffset.y;
-    a0->mUnk_20.z = b4.z + a0->mUnk_18->mHeader->mPositionOffset.z;
-    v3 = v2->mUnk_60;
-    if (v3 == 0) {
-        a0->mUnk_1c |= 2;
+    dog = func_01ffdb08(gBathEmitters->mDogIndex);
+    bathEmitters = gBathEmitters;
+    func_ov005_02161768(dog, 7, &pos, &extent);
+    emitter->mUnk_20.x = pos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
+    emitter->mUnk_20.y = pos.y + emitter->mUnk_18->mHeader->mPositionOffset.y;
+    emitter->mUnk_20.z = pos.z + emitter->mUnk_18->mHeader->mPositionOffset.z;
+    level = bathEmitters->mEmitter39Level;
+    if (level == 0) {
+        emitter->mUnk_1c |= 2;
     } else {
-        a0->mUnk_1c &= ~2;
-        a0->mUnk_5c = (MUL_FIXED12_ROUNDED(v3, -0x5a000) >> 0xc) + 0x64;
+        emitter->mUnk_1c &= ~2;
+        emitter->mUnk_5c = (MUL_FIXED12_ROUNDED(level, -0x5a000) >> 0xc) + 0x64;
     }
-    a0->mUnk_54 = (s16) func_02028120(v1);
-    v4 = func_02028120(v1);
-    a0->mUnk_44 = (s16) MUL_FIXED12_ROUNDED(v4, 0x30a);
+    emitter->mUnk_54 = (s16) func_02028120(dog);
+    size = func_02028120(dog);
+    emitter->mUnk_44 = (s16) MUL_FIXED12_ROUNDED(size, 0x30a);
 }
 
-void func_ov005_0215ffbc(struct Unk02081174 *a0) {
-    void *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    Vec3 b0;
-    Vec3 b12;
-    Vec3 b24;
-    MtxFx43 b36;
-    Vec3 b84;
+void UpdateBathEmitter55(struct Unk02081174 *emitter) {
+    void *dog;
+    s32 axisY;
+    s32 axisZ;
+    s32 size;
+    s32 size2;
+    s32 size3;
+    Vec3 center;
+    Vec3 end;
+    Vec3 start;
+    MtxFx43 dogMtx;
+    Vec3 axis;
 
-    v1 = func_01ffdb08(data_ov005_02165fa0->mUnk_00);
-    func_020275e0(v1, &b0);
-    func_0202755c(v1, &b36);
-    v2 = b36.mRows[2].y;
-    b84.x = b36.mRows[2].x;
-    v3 = b36.mRows[2].z;
-    b84.y = v2;
-    b84.z = v3;
-    v4 = func_02028120(v1);
-    AddScaledVec3(MUL_FIXED12_ROUNDED(v4, 0xe66), &b84, &b0, &b12);
-    v5 = func_02028120(v1);
-    AddScaledVec3(MUL_FIXED12_ROUNDED(v5, -0xe66), &b84, &b0, &b24);
-    SPLUtil_SetCylinderEmitterDir(a0, &b12, &b24);
-    v6 = func_02028120(v1);
-    a0->mUnk_44 = MUL_FIXED12_ROUNDED(v6, 0xe66);
-    a0->mUnk_54 = (s16) func_02028120(v1);
+    dog = func_01ffdb08(gBathEmitters->mDogIndex);
+    func_020275e0(dog, &center);
+    func_0202755c(dog, &dogMtx);
+    axisY = dogMtx.mRows[2].y;
+    axis.x = dogMtx.mRows[2].x;
+    axisZ = dogMtx.mRows[2].z;
+    axis.y = axisY;
+    axis.z = axisZ;
+    size = func_02028120(dog);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(size, 0xe66), &axis, &center, &end);
+    size2 = func_02028120(dog);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(size2, -0xe66), &axis, &center, &start);
+    SPLUtil_SetCylinderEmitterDir(emitter, &end, &start);
+    size3 = func_02028120(dog);
+    emitter->mUnk_44 = MUL_FIXED12_ROUNDED(size3, 0xe66);
+    emitter->mUnk_54 = (s16) func_02028120(dog);
 }
 
-void func_ov005_0215fe98(struct Unk02081174 *a0) {
-    void *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    Vec3 b0;
-    Vec3 b12;
-    Vec3 b24;
-    MtxFx43 b36;
-    Vec3 b84;
+void UpdateBathEmitter56And57(struct Unk02081174 *emitter) {
+    void *dog;
+    s32 axisY;
+    s32 axisZ;
+    s32 size;
+    s32 size2;
+    Vec3 center;
+    Vec3 end;
+    Vec3 start;
+    MtxFx43 dogMtx;
+    Vec3 axis;
 
-    v1 = func_01ffdb08(data_ov005_02165fa0->mUnk_00);
-    func_ov005_02161dec(v1, 6, &b0);
-    func_0202755c(v1, &b36);
-    v2 = b36.mRows[2].y;
-    b84.x = b36.mRows[2].x;
-    v3 = b36.mRows[2].z;
-    b84.y = v2;
-    b84.z = v3;
-    v4 = func_02028120(v1);
-    AddScaledVec3(MUL_FIXED12_ROUNDED(v4, 0xc00), &b84, &b0, &b12);
-    v5 = func_02028120(v1);
-    AddScaledVec3(MUL_FIXED12_ROUNDED(v5, -0xc00), &b84, &b0, &b24);
-    SPLUtil_SetCylinderEmitterDir(a0, &b12, &b24);
-    a0->mUnk_44 = (s16) func_02028120(v1);
-    a0->mUnk_54 = (s16) func_02028120(v1);
+    dog = func_01ffdb08(gBathEmitters->mDogIndex);
+    func_ov005_02161dec(dog, 6, &center);
+    func_0202755c(dog, &dogMtx);
+    axisY = dogMtx.mRows[2].y;
+    axis.x = dogMtx.mRows[2].x;
+    axisZ = dogMtx.mRows[2].z;
+    axis.y = axisY;
+    axis.z = axisZ;
+    size = func_02028120(dog);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(size, 0xc00), &axis, &center, &end);
+    size2 = func_02028120(dog);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(size2, -0xc00), &axis, &center, &start);
+    SPLUtil_SetCylinderEmitterDir(emitter, &end, &start);
+    emitter->mUnk_44 = (s16) func_02028120(dog);
+    emitter->mUnk_54 = (s16) func_02028120(dog);
 }
 
-static inline struct Unk02081174 *func_ov005_0215f950_inline(s32 a0, Vec3 *a1) {
-    struct Unk02111fc4 *v1;
+static inline struct Unk02081174 *CreateBathEmitter(s32 resourceId, Vec3 *pos) {
+    struct Unk02111fc4 *effects;
 
-    v1 = data_0215a070;
-    return SPLManager_CreateEmitter(v1 ? v1->mUnk_00 : 0, a0, a1);
+    effects = data_0215a070;
+    return SPLManager_CreateEmitter(effects ? effects->mUnk_00 : 0, resourceId, pos);
 }
 
-void func_ov005_0215f950(s32 a0) {
-    void *v1;
-    s32 v2;
-    s32 v3;
-    Vec3 b0;
-    Vec3 *v4;
+void CreateBathEmitters(s32 dogIndex) {
+    void *dog;
+    s32 scale;
+    s32 size;
+    Vec3 zeroPos;
+    Vec3 *posPtr;
 
-    v4 = (Vec3 *) &b0.x;
-    v4->x = 0;
-    v4->y = 0;
-    v4->z = 0;
-    v1 = func_01ffdb08(a0);
-    data_ov005_02165fa0->mUnk_00 = a0;
-    data_ov005_02165fa0->mUnk_04 = func_020c2b08(v1);
-    v2 = data_ov005_02165e80;
-    v3 = func_02028120(v1);
-    data_ov005_02165fa0->mUnk_08 = MUL_FIXED12_ROUNDED(v3, v2);
-    data_ov005_02165fa0->mUnk_0c = func_ov005_0215f950_inline(0x2a, &b0);
-    data_ov005_02165fa0->mUnk_0c->mUnk_6c = func_ov005_02161220;
-    data_ov005_02165fa0->mUnk_10 = func_ov005_0215f950_inline(0x2b, &b0);
-    data_ov005_02165fa0->mUnk_10->mUnk_6c = func_ov005_0216107c;
-    data_ov005_02165fa0->mUnk_14 = func_ov005_0215f950_inline(0x2b, &b0);
-    data_ov005_02165fa0->mUnk_14->mUnk_6c = func_ov005_02160ecc;
-    data_ov005_02165fa0->mUnk_18 = func_ov005_0215f950_inline(0x15, &b0);
-    data_ov005_02165fa0->mUnk_18->mUnk_6c = func_ov005_02160e24;
-    data_ov005_02165fa0->mUnk_1c = func_ov005_0215f950_inline(0x2c, &b0);
-    data_ov005_02165fa0->mUnk_1c->mUnk_6c = func_ov005_02160d18;
-    data_ov005_02165fa0->mUnk_20 = func_ov005_0215f950_inline(0x2d, &b0);
-    data_ov005_02165fa0->mUnk_20->mUnk_6c = func_ov005_02160be8;
-    data_ov005_02165fa0->mUnk_24 = func_ov005_0215f950_inline(0x16, &b0);
-    data_ov005_02165fa0->mUnk_24->mUnk_6c = func_ov005_02160b00;
-    data_ov005_02165fa0->mUnk_28 = func_ov005_0215f950_inline(0x17, &b0);
-    data_ov005_02165fa0->mUnk_28->mUnk_6c = func_ov005_021609d0;
-    data_ov005_02165fa0->mUnk_2c = func_ov005_0215f950_inline(0x18, &b0);
-    data_ov005_02165fa0->mUnk_2c->mUnk_6c = func_ov005_021608a4;
-    data_ov005_02165fa0->mUnk_30 = func_ov005_0215f950_inline(0x19, &b0);
-    data_ov005_02165fa0->mUnk_30->mUnk_6c = func_ov005_0216076c;
-    data_ov005_02165fa0->mUnk_34 = func_ov005_0215f950_inline(0x1a, &b0);
-    data_ov005_02165fa0->mUnk_34->mUnk_6c = func_ov005_02160640;
-    data_ov005_02165fa0->mUnk_38 = func_ov005_0215f950_inline(0x24, &b0);
-    data_ov005_02165fa0->mUnk_38->mUnk_6c = func_ov005_021604fc;
-    data_ov005_02165fa0->mUnk_3c = func_ov005_0215f950_inline(0x25, &b0);
-    data_ov005_02165fa0->mUnk_3c->mUnk_6c = func_ov005_021603b8;
-    data_ov005_02165fa0->mUnk_40 = func_ov005_0215f950_inline(0x26, &b0);
-    data_ov005_02165fa0->mUnk_40->mUnk_6c = func_ov005_02160250;
-    data_ov005_02165fa0->mUnk_44 = func_ov005_0215f950_inline(0x27, &b0);
-    data_ov005_02165fa0->mUnk_44->mUnk_6c = func_ov005_02160104;
-    data_ov005_02165fa0->mUnk_48 = func_ov005_0215f950_inline(0x37, &b0);
-    data_ov005_02165fa0->mUnk_48->mUnk_6c = func_ov005_0215ffbc;
-    data_ov005_02165fa0->mUnk_48->mUnk_1c |= 2;
-    data_ov005_02165fa0->mUnk_4c = func_ov005_0215f950_inline(0x38, &b0);
-    data_ov005_02165fa0->mUnk_4c->mUnk_6c = func_ov005_0215fe98;
-    data_ov005_02165fa0->mUnk_4c->mUnk_1c |= 2;
-    data_ov005_02165fa0->mUnk_50 = func_ov005_0215f950_inline(0x39, &b0);
-    data_ov005_02165fa0->mUnk_50->mUnk_6c = func_ov005_0215fe98;
-    data_ov005_02165fa0->mUnk_50->mUnk_1c |= 2;
+    posPtr = (Vec3 *) &zeroPos.x;
+    posPtr->x = 0;
+    posPtr->y = 0;
+    posPtr->z = 0;
+    dog = func_01ffdb08(dogIndex);
+    gBathEmitters->mDogIndex = dogIndex;
+    gBathEmitters->mFacesLeft = func_020c2b08(dog);
+    scale = gBathParticleScale;
+    size = func_02028120(dog);
+    gBathEmitters->mParticleScale = MUL_FIXED12_ROUNDED(size, scale);
+    gBathEmitters->mEmitter42 = CreateBathEmitter(0x2a, &zeroPos);
+    gBathEmitters->mEmitter42->mUnk_6c = func_ov005_02161220;
+    gBathEmitters->mEmitter43Part1 = CreateBathEmitter(0x2b, &zeroPos);
+    gBathEmitters->mEmitter43Part1->mUnk_6c = func_ov005_0216107c;
+    gBathEmitters->mEmitter43Part2 = CreateBathEmitter(0x2b, &zeroPos);
+    gBathEmitters->mEmitter43Part2->mUnk_6c = func_ov005_02160ecc;
+    gBathEmitters->mEmitter21 = CreateBathEmitter(0x15, &zeroPos);
+    gBathEmitters->mEmitter21->mUnk_6c = UpdateBathEmitter21;
+    gBathEmitters->mEmitter44 = CreateBathEmitter(0x2c, &zeroPos);
+    gBathEmitters->mEmitter44->mUnk_6c = UpdateBathEmitter44;
+    gBathEmitters->mEmitter45 = CreateBathEmitter(0x2d, &zeroPos);
+    gBathEmitters->mEmitter45->mUnk_6c = UpdateBathEmitter45;
+    gBathEmitters->mEmitter22 = CreateBathEmitter(0x16, &zeroPos);
+    gBathEmitters->mEmitter22->mUnk_6c = UpdateBathEmitter22;
+    gBathEmitters->mEmitter23 = CreateBathEmitter(0x17, &zeroPos);
+    gBathEmitters->mEmitter23->mUnk_6c = UpdateBathEmitter23;
+    gBathEmitters->mEmitter24 = CreateBathEmitter(0x18, &zeroPos);
+    gBathEmitters->mEmitter24->mUnk_6c = UpdateBathEmitter24;
+    gBathEmitters->mEmitter25 = CreateBathEmitter(0x19, &zeroPos);
+    gBathEmitters->mEmitter25->mUnk_6c = UpdateBathEmitter25;
+    gBathEmitters->mEmitter26 = CreateBathEmitter(0x1a, &zeroPos);
+    gBathEmitters->mEmitter26->mUnk_6c = UpdateBathEmitter26;
+    gBathEmitters->mEmitter36 = CreateBathEmitter(0x24, &zeroPos);
+    gBathEmitters->mEmitter36->mUnk_6c = UpdateBathEmitter36;
+    gBathEmitters->mEmitter37 = CreateBathEmitter(0x25, &zeroPos);
+    gBathEmitters->mEmitter37->mUnk_6c = UpdateBathEmitter37;
+    gBathEmitters->mEmitter38 = CreateBathEmitter(0x26, &zeroPos);
+    gBathEmitters->mEmitter38->mUnk_6c = UpdateBathEmitter38;
+    gBathEmitters->mEmitter39 = CreateBathEmitter(0x27, &zeroPos);
+    gBathEmitters->mEmitter39->mUnk_6c = UpdateBathEmitter39;
+    gBathEmitters->mEmitter55 = CreateBathEmitter(0x37, &zeroPos);
+    gBathEmitters->mEmitter55->mUnk_6c = UpdateBathEmitter55;
+    gBathEmitters->mEmitter55->mUnk_1c |= 2;
+    gBathEmitters->mEmitter56 = CreateBathEmitter(0x38, &zeroPos);
+    gBathEmitters->mEmitter56->mUnk_6c = UpdateBathEmitter56And57;
+    gBathEmitters->mEmitter56->mUnk_1c |= 2;
+    gBathEmitters->mEmitter57 = CreateBathEmitter(0x39, &zeroPos);
+    gBathEmitters->mEmitter57->mUnk_6c = UpdateBathEmitter56And57;
+    gBathEmitters->mEmitter57->mUnk_1c |= 2;
 }
 
-void func_ov005_0215f7cc(void) {
-    s16 v1;
-    struct Unk02081174 *v2;
-    struct Unk02081174 *v3;
-    struct Unk02111fc4 *v4;
-    struct Unk0215a070 *v5;
-    s16 v6;
-    struct Unk02081174 *v7;
-    struct Unk02081174 *v8;
-    struct Unk02111fc4 *v9;
-    struct Unk0215a070 *v10;
-    struct Unk02081174 *v11;
-    struct Unk02111fc4 *v12;
-    struct Unk0215a070 *v13;
-    struct Unk02081174 *v14;
-    struct Unk02111fc4 *v15;
-    struct Unk0215a070 *v16;
-    struct Unk02081174 *v17;
-    struct Unk02111fc4 *v18;
-    struct Unk0215a070 *v19;
+void DeleteBathEmitters(void) {
+    s16 i;
+    struct Unk02081174 *cleared;
+    struct Unk02081174 *emitter;
+    struct Unk02111fc4 *effects;
+    struct Unk0215a070 *manager;
+    s16 j;
+    struct Unk02081174 *cleared2;
+    struct Unk02081174 *emitter2;
+    struct Unk02111fc4 *effects2;
+    struct Unk0215a070 *manager2;
+    struct Unk02081174 *emitter55;
+    struct Unk02111fc4 *effects55;
+    struct Unk0215a070 *manager55;
+    struct Unk02081174 *emitter56;
+    struct Unk02111fc4 *effects56;
+    struct Unk0215a070 *manager56;
+    struct Unk02081174 *emitter57;
+    struct Unk02111fc4 *effects57;
+    struct Unk0215a070 *manager57;
 
-    v2 = 0;
-    for (v1 = 0; v1 < 0xb; v1++) {
-        v3 = (&data_ov005_02165fa0->mUnk_0c)[v1];
-        if (v3 != 0) {
-            v4 = data_0215a070;
-            v5 = v4 != 0 ? v4->mUnk_00 : 0;
-            SPLManager_DeleteEmitter(v5, v3);
-            (&data_ov005_02165fa0->mUnk_0c)[v1] = v2;
+    cleared = NULL;
+    for (i = 0; i < 0xb; i++) {
+        emitter = (&gBathEmitters->mEmitter42)[i];
+        if (emitter != NULL) {
+            effects = data_0215a070;
+            manager = effects != NULL ? effects->mUnk_00 : NULL;
+            SPLManager_DeleteEmitter(manager, emitter);
+            (&gBathEmitters->mEmitter42)[i] = cleared;
         }
     }
-    v7 = 0;
-    for (v6 = 0; v6 < 4; v6++) {
-        v8 = (&data_ov005_02165fa0->mUnk_38)[v6];
-        if (v8 != 0) {
-            v9 = data_0215a070;
-            v10 = v9 != 0 ? v9->mUnk_00 : 0;
-            SPLManager_DeleteEmitter(v10, v8);
-            (&data_ov005_02165fa0->mUnk_38)[v6] = v7;
+    cleared2 = NULL;
+    for (j = 0; j < 4; j++) {
+        emitter2 = (&gBathEmitters->mEmitter36)[j];
+        if (emitter2 != NULL) {
+            effects2 = data_0215a070;
+            manager2 = effects2 != NULL ? effects2->mUnk_00 : NULL;
+            SPLManager_DeleteEmitter(manager2, emitter2);
+            (&gBathEmitters->mEmitter36)[j] = cleared2;
         }
     }
-    v11 = data_ov005_02165fa0->mUnk_48;
-    if (v11 != 0) {
-        v12 = data_0215a070;
-        v13 = v12 != 0 ? v12->mUnk_00 : 0;
-        SPLManager_DeleteEmitter(v13, v11);
-        data_ov005_02165fa0->mUnk_48 = 0;
+    emitter55 = gBathEmitters->mEmitter55;
+    if (emitter55 != NULL) {
+        effects55 = data_0215a070;
+        manager55 = effects55 != NULL ? effects55->mUnk_00 : NULL;
+        SPLManager_DeleteEmitter(manager55, emitter55);
+        gBathEmitters->mEmitter55 = NULL;
     }
-    v14 = data_ov005_02165fa0->mUnk_4c;
-    if (v14 != 0) {
-        v15 = data_0215a070;
-        v16 = v15 != 0 ? v15->mUnk_00 : 0;
-        SPLManager_DeleteEmitter(v16, v14);
-        data_ov005_02165fa0->mUnk_4c = 0;
+    emitter56 = gBathEmitters->mEmitter56;
+    if (emitter56 != NULL) {
+        effects56 = data_0215a070;
+        manager56 = effects56 != NULL ? effects56->mUnk_00 : NULL;
+        SPLManager_DeleteEmitter(manager56, emitter56);
+        gBathEmitters->mEmitter56 = NULL;
     }
-    v17 = data_ov005_02165fa0->mUnk_50;
-    if (v17 == 0) {
+    emitter57 = gBathEmitters->mEmitter57;
+    if (emitter57 == NULL) {
         return;
     }
-    v18 = data_0215a070;
-    v19 = v18 != 0 ? v18->mUnk_00 : 0;
-    SPLManager_DeleteEmitter(v19, v17);
-    data_ov005_02165fa0->mUnk_50 = 0;
+    effects57 = data_0215a070;
+    manager57 = effects57 != NULL ? effects57->mUnk_00 : NULL;
+    SPLManager_DeleteEmitter(manager57, emitter57);
+    gBathEmitters->mEmitter57 = NULL;
 }
 
-s32 func_ov005_0215f6e4(s32 a0) {
-    s32 v1;
+s32 GetBathEmitterColor(s32 ratio) {
+    s32 blend;
 
-    if (a0 < 0xcd) {
+    if (ratio < 0xcd) {
         return 0x3e32;
     }
-    if (a0 < 0x99a) {
-        v1 = FX_Div(a0 - 0xcd, 0x8cd);
-        return (u16) ((MUL_FIXED12_ROUNDED(v1, 0xd000) >> 0xc) + 0x12 & 0xff |
-                      ((MUL_FIXED12_ROUNDED(v1, 0xe000) >> 0xc) + 0x11 & 0xff) << 5 |
-                      ((MUL_FIXED12_ROUNDED(v1, 0x10000) >> 0xc) + 0xf & 0xff) << 0xa);
+    if (ratio < 0x99a) {
+        blend = FX_Div(ratio - 0xcd, 0x8cd);
+        return (u16) ((MUL_FIXED12_ROUNDED(blend, 0xd000) >> 0xc) + 0x12 & 0xff |
+                      ((MUL_FIXED12_ROUNDED(blend, 0xe000) >> 0xc) + 0x11 & 0xff) << 5 |
+                      ((MUL_FIXED12_ROUNDED(blend, 0x10000) >> 0xc) + 0xf & 0xff) << 0xa);
     }
     return 0x7fff;
 }
 
-void func_ov005_0215f6a8(s32 a0) {
-    struct Unk02081174 *v1;
+void SetBathEmitter55Emitting(s32 emitting) {
+    struct Unk02081174 *emitter;
 
-    v1 = data_ov005_02165fa0->mUnk_48;
-    if (!v1) {
+    emitter = gBathEmitters->mEmitter55;
+    if (!emitter) {
         return;
     }
-    v1->mUnk_1c_1 = a0 == 0;
+    emitter->mUnk_1c_1 = emitting == 0;
 }
 
-void func_ov005_0215f638(s32 a0) {
-    struct Unk02081174 *v1;
+void SetBathEmitters56And57Emitting(s32 emitting) {
+    struct Unk02081174 *emitter;
 
-    v1 = data_ov005_02165fa0->mUnk_4c;
-    if (v1) {
-        v1->mUnk_1c_1 = a0 == 0;
+    emitter = gBathEmitters->mEmitter56;
+    if (emitter) {
+        emitter->mUnk_1c_1 = emitting == 0;
     }
-    v1 = data_ov005_02165fa0->mUnk_50;
-    if (!v1) {
+    emitter = gBathEmitters->mEmitter57;
+    if (!emitter) {
         return;
     }
-    v1->mUnk_1c_1 = a0 == 0;
+    emitter->mUnk_1c_1 = emitting == 0;
 }

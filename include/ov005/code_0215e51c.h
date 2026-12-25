@@ -4,4 +4,4 @@
 
 struct DogObject;
 
-s32 func_ov005_0215e51c(struct DogObject *a0, s32 a1);
+BOOL SetDogStateByHeldItem(struct DogObject *dog, s32 stateSet);

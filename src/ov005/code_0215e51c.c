@@ -7,120 +7,121 @@
 #include "ov005/code_02164b18.h"
 #include "code_02074848.h"
 
-static inline s32 func_ov005_0215e51c_inline3(Vec3 *a0, Vec3 *a1) {
-    struct Unk0203b934_108 *v0;
-    struct ItemObject *v1;
-    Vec3 b0;
-    s32 v2;
-    s32 v3;
+static inline s32 GetHeldStateItemLine(Vec3 *itemPos, Vec3 *linePoint) {
+    struct Unk0203b934_108 *touchInput;
+    struct ItemObject *item;
+    Vec3 cameraFront;
+    s32 itemIndex;
+    s32 unused;
 
-    v0 = data_02159e94;
-    v2 = v0->mUnk_7a;
-    if (func_ov005_0215ce94_inline2(v2) != 0 && (v0->mUnk_82.mFlags & 1) != 0) {
-        v1 = GetItemOrNull_inline2(v2);
-        if (v1 != 0 && func_ov005_02165308(v1, a0) != 0) {
-            b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
-            b0.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
-            b0.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
-            VEC_Add(a0, &b0, a1);
+    touchInput = data_02159e94;
+    itemIndex = touchInput->mUnk_7a;
+    if (IsState1130ItemCategory8(itemIndex) != 0 && (touchInput->mUnk_82.mFlags & 1) != 0) {
+        item = GetItemOrNull_inline2(itemIndex);
+        if (item != 0 && func_ov005_02165308(item, itemPos) != 0) {
+            cameraFront.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
+            cameraFront.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
+            cameraFront.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
+            VEC_Add(itemPos, &cameraFront, linePoint);
             return 1;
         }
     }
     return 0;
 }
 
-static inline s32 func_ov005_0215e51c_inline5(struct DogObject *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, s32 a4) {
-    s32 v0;
-    s32 v1;
+static inline s32 IsNearHeldStateLine(struct DogObject *dog, Vec3 *point, Vec3 *lineStart, Vec3 *lineEnd, s32 factor) {
+    s32 sizeA;
+    s32 sizeB;
 
-    v0 = func_02028120(a0);
-    v1 = func_02028120(a0);
-    return func_0200b890(a1, a2, a3) < MulFixedRoundedWide_inline(MUL_FIXED12_ROUNDED_S64(v1, v0), a4);
+    sizeA = func_02028120(dog);
+    sizeB = func_02028120(dog);
+    return func_0200b890(point, lineStart, lineEnd) <
+           MulFixedRoundedWide_inline(MUL_FIXED12_ROUNDED_S64(sizeB, sizeA), factor);
 }
 
-s32 func_ov005_0215e51c(struct DogObject *a0, s32 a1) {
-    Vec3 b0;
-    Vec3 b12;
+BOOL SetDogStateByHeldItem(struct DogObject *dog, s32 stateSet) {
+    Vec3 itemPos;
+    Vec3 linePoint;
 
-    if (func_ov005_0215e51c_inline3(&b0, &b12) != 0) {
-        if (a1 == 1) {
-            if (func_ov005_0215e51c_inline5(a0, &a0->mTouchPoints[0], &b0, &b12, 0x4ce)) {
-                func_0203e5e8(a0, 0x468);
-                return 1;
+    if (GetHeldStateItemLine(&itemPos, &linePoint) != 0) {
+        if (stateSet == 1) {
+            if (IsNearHeldStateLine(dog, &dog->mTouchPoints[0], &itemPos, &linePoint, 0x4ce)) {
+                func_0203e5e8(dog, 0x468);
+                return TRUE;
             }
         }
-        if (func_ov005_0215e51c_inline5(a0, &a0->mTouchPoints[2], &b0, &b12, 0x334)) {
-            switch (a1) {
+        if (IsNearHeldStateLine(dog, &dog->mTouchPoints[2], &itemPos, &linePoint, 0x334)) {
+            switch (stateSet) {
                 case 1:
-                    func_0203e5e8(a0, 0x46a);
+                    func_0203e5e8(dog, 0x46a);
                     break;
                 case 2:
-                    func_0203e5e8(a0, 0x457);
+                    func_0203e5e8(dog, 0x457);
                     break;
                 case 3:
                     if ((u16) PickRandomBelow_inline(3) == 0) {
-                        func_0203e5e8(a0, 0x45e);
+                        func_0203e5e8(dog, 0x45e);
                     } else {
-                        func_0203e5e8(a0, 0x457);
+                        func_0203e5e8(dog, 0x457);
                     }
                     break;
             }
-            return 1;
+            return TRUE;
         }
-        if (func_ov005_0215e51c_inline5(a0, &a0->mUnk_360, &b0, &b12, 0x802)) {
-            func_0203e5e8(a0, 0x469);
-            return 1;
+        if (IsNearHeldStateLine(dog, &dog->mUnk_360, &itemPos, &linePoint, 0x802)) {
+            func_0203e5e8(dog, 0x469);
+            return TRUE;
         }
-        if (func_ov005_0215e51c_inline5(a0, &a0->mUnk_348[0], &b0, &b12, 0x802)) {
-            switch (a1) {
+        if (IsNearHeldStateLine(dog, &dog->mUnk_348[0], &itemPos, &linePoint, 0x802)) {
+            switch (stateSet) {
                 case 1:
-                    func_0203e5e8(a0, 0x467);
+                    func_0203e5e8(dog, 0x467);
                     break;
                 case 2:
-                    func_0203e5e8(a0, 0x456);
+                    func_0203e5e8(dog, 0x456);
                     break;
                 case 3:
                     if ((u16) PickRandomBelow_inline(3) == 0) {
-                        func_0203e5e8(a0, 0x45a);
+                        func_0203e5e8(dog, 0x45a);
                     } else {
-                        func_0203e5e8(a0, 0x457);
+                        func_0203e5e8(dog, 0x457);
                     }
                     break;
             }
-            return 1;
+            return TRUE;
         }
-        if (func_ov005_0215e51c_inline5(a0, &a0->mUnk_384, &b0, &b12, 0x802)) {
-            switch (a1) {
+        if (IsNearHeldStateLine(dog, &dog->mUnk_384, &itemPos, &linePoint, 0x802)) {
+            switch (stateSet) {
                 case 1:
-                    func_0203e5e8(a0, 0x467);
+                    func_0203e5e8(dog, 0x467);
                     break;
                 case 2:
-                    func_0203e5e8(a0, 0x456);
+                    func_0203e5e8(dog, 0x456);
                     break;
                 case 3:
                     if ((u16) PickRandomBelow_inline(3) == 0) {
-                        func_0203e5e8(a0, 0x461);
+                        func_0203e5e8(dog, 0x461);
                     } else {
-                        func_0203e5e8(a0, 0x457);
+                        func_0203e5e8(dog, 0x457);
                     }
                     break;
             }
-            return 1;
+            return TRUE;
         }
-        if (func_ov005_0215e51c_inline5(a0, &a0->mUnk_2dc, &b0, &b12, 0x668)) {
-            switch (a1) {
+        if (IsNearHeldStateLine(dog, &dog->mUnk_2dc, &itemPos, &linePoint, 0x668)) {
+            switch (stateSet) {
                 case 1:
-                    func_0203e5e8(a0, 0x466);
+                    func_0203e5e8(dog, 0x466);
                     break;
                 case 2:
-                    func_0203e5e8(a0, 0x456);
+                    func_0203e5e8(dog, 0x456);
                     break;
                 case 3:
-                    func_0203e5e8(a0, 0x457);
+                    func_0203e5e8(dog, 0x457);
                     break;
             }
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }

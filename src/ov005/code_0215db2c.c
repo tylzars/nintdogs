@@ -182,7 +182,7 @@ void func_ov005_0215df68(struct DogObject *a0) {
     } else {
         a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
     }
-    func_ov005_0215e51c(a0, 1);
+    SetDogStateByHeldItem(a0, 1);
 }
 
 void func_ov005_0215de54(struct DogObject *a0) {
@@ -204,7 +204,7 @@ void func_ov005_0215de54(struct DogObject *a0) {
     } else {
         a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
     }
-    func_ov005_0215e51c(a0, 2);
+    SetDogStateByHeldItem(a0, 2);
 }
 
 void func_ov005_0215dd40(struct DogObject *a0) {
@@ -226,7 +226,7 @@ void func_ov005_0215dd40(struct DogObject *a0) {
     } else {
         a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
     }
-    func_ov005_0215e51c(a0, 3);
+    SetDogStateByHeldItem(a0, 3);
 }
 
 void func_ov005_0215dd10(struct DogObject *a0) {

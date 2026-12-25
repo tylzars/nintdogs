@@ -2,30 +2,30 @@
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 
-void func_ov005_0215ee78(s32 a0) {
-    s16 v1;
+void SetBathRinsedParts(s32 partMask) {
+    s16 part;
 
-    data_ov005_02165fa0->mUnk_70 = a0;
-    for (v1 = 0; v1 < 6; v1++) {
-        if ((a0 & (1 << v1)) != 0) {
-            switch (v1) {
+    gBathEmitters->mRinsedPartMask = partMask;
+    for (part = 0; part < 6; part++) {
+        if ((partMask & (1 << part)) != 0) {
+            switch (part) {
                 case 0:
                 case 3:
-                    data_ov005_02165fa0->mUnk_58 = 0x1000;
+                    gBathEmitters->mEmitter37Level = 0x1000;
                     break;
                 case 1:
-                    data_ov005_02165fa0->mUnk_54 = 0x1000;
+                    gBathEmitters->mEmitter36Level = 0x1000;
                     break;
                 case 2:
                 case 4:
-                    data_ov005_02165fa0->mUnk_5c = 0x1000;
+                    gBathEmitters->mEmitter38Level = 0x1000;
                     break;
                 case 5:
-                    data_ov005_02165fa0->mUnk_60 = 0x1000;
+                    gBathEmitters->mEmitter39Level = 0x1000;
                     break;
             }
         }
     }
 }
 
-struct Unkov005_02165fa0B *data_ov005_02165fa0;
+struct BathEmitters *gBathEmitters;

@@ -24,181 +24,173 @@
 #include "ov004/code_0216caec.h"
 #include "sin_cos_table.h"
 
-const u8 data_ov004_0216de84[16] = "joint03";
-const u8 data_ov004_0216de74[16] = "joint02";
-const u8 data_ov004_0216de64[16] = "joint06";
-const u8 data_ov004_0216de54[16] = "lead01";
-const u8 data_ov004_0216de44[16] = "joint08";
-const u8 data_ov004_0216de34[16] = "joint04";
-const u8 data_ov004_0216de24[16] = "joint05";
-const u8 data_ov004_0216de94[16] = "joint07";
+const u8 gLeadJoint03Name[16] = "joint03";
+const u8 gLeadJoint02Name[16] = "joint02";
+const u8 gLeadJoint06Name[16] = "joint06";
+const u8 gLead01Name[16] = "lead01";
+const u8 gLeadJoint08Name[16] = "joint08";
+const u8 gLeadJoint04Name[16] = "joint04";
+const u8 gLeadJoint05Name[16] = "joint05";
+const u8 gLeadJoint07Name[16] = "joint07";
 
-void func_ov004_0216dd10(struct NNSG3dRS *a0, MtxFx43 *a1) {
-    struct Unk02027418 *v1;
-    s32 v2;
-    s32 v3;
-    u8 b0[52];
+void SetLead01Mtx(struct NNSG3dRS *unused, MtxFx43 *mtx) {
+    struct Unk02027418 *lead;
+    s32 posZ;
+    s32 posY;
+    u8 scaleMtx[52];
 
-    v1 = data_027c0b64;
-    a1->mRows[0].x = v1->mUnk_b4;
-    a1->mRows[0].y = v1->mUnk_b8;
-    a1->mRows[0].z = v1->mUnk_bc;
-    a1->mRows[1].x = v1->mUnk_c0;
-    a1->mRows[1].y = v1->mUnk_c4;
-    a1->mRows[1].z = v1->mUnk_c8;
-    a1->mRows[2].x = v1->mUnk_cc;
-    a1->mRows[2].y = v1->mUnk_d0;
-    a1->mRows[2].z = v1->mUnk_d4;
-    MTX_Scale43_(b0, 0x666, 0x666, 0x666);
-    ConcatMtx43(b0, a1, a1);
-    v2 = v1->mUnk_b0;
-    v3 = v1->mUnk_ac;
-    a1->mRows[3].x = v1->mUnk_a8;
-    a1->mRows[3].y = v3;
-    a1->mRows[3].z = v2;
+    lead = data_027c0b64;
+    mtx->mRows[0].x = lead->mUnk_b4;
+    mtx->mRows[0].y = lead->mUnk_b8;
+    mtx->mRows[0].z = lead->mUnk_bc;
+    mtx->mRows[1].x = lead->mUnk_c0;
+    mtx->mRows[1].y = lead->mUnk_c4;
+    mtx->mRows[1].z = lead->mUnk_c8;
+    mtx->mRows[2].x = lead->mUnk_cc;
+    mtx->mRows[2].y = lead->mUnk_d0;
+    mtx->mRows[2].z = lead->mUnk_d4;
+    MTX_Scale43_(scaleMtx, 0x666, 0x666, 0x666);
+    ConcatMtx43(scaleMtx, mtx, mtx);
+    posZ = lead->mUnk_b0;
+    posY = lead->mUnk_ac;
+    mtx->mRows[3].x = lead->mUnk_a8;
+    mtx->mRows[3].y = posY;
+    mtx->mRows[3].z = posZ;
 }
 
-static inline s32 func_ov004_0216da84_inline2(s32 a0, s32 a1) {
-    s64 v1;
+static inline s32 MulLeadSegmentFx32(s32 left, s32 right) {
+    s64 product;
 
-    v1 = (s64) a0 * a1;
-    return (v1 + 0x800) >> 12;
+    product = (s64) left * right;
+    return (product + 0x800) >> 12;
 }
 
-void func_ov004_0216da84(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
-    struct Unk02027418 *v1;
-    struct DogObject *v2;
-    s32 v3;
-    enum { func_ov004_0216da84_enum } v4;
-    u16 v7;
-    u16 v6;
-    s32 v8;
-    Vec3 b0;
-    MtxFx43 b12;
-    MtxFx43 b60;
-    Vec3 b108;
-    Vec3 b120;
-    MtxFx43 b132;
-    MtxFx43 b180;
-    MtxFx43 b228;
+void SetLeadSegmentMtx(struct NNSG3dRS *unused, MtxFx43 *mtx, s32 segment) {
+    struct Unk02027418 *lead;
+    struct DogObject *dog;
+    s32 length;
+    enum { func_ov004_0216da84_enum } width;
+    u16 pitch;
+    u16 yaw;
+    s32 roll;
+    Vec3 dir;
+    MtxFx43 rotMtx;
+    MtxFx43 scaleMtx;
+    Vec3 start;
+    Vec3 end;
+    MtxFx43 pitchMtx;
+    MtxFx43 yawMtx;
+    MtxFx43 rollMtx;
 
-    v1 = data_027c0b64;
-    v2 = func_ov004_0216c5a8(v1->mUnk_dc);
-    func_020bd064(&v1->mUnk_88, a2, &b108);
-    func_020bd064(&v1->mUnk_88, a2 + 1, &b120);
-    VEC_Subtract(&b120, &b108, &b0);
-    v3 = VEC_Mag(&b0);
-    if (v2 != 0) {
-        v4 = MUL_FIXED12_ROUNDED_S64(func_02028120(v2), 0xc00);
+    lead = data_027c0b64;
+    dog = func_ov004_0216c5a8(lead->mUnk_dc);
+    func_020bd064(&lead->mUnk_88, segment, &start);
+    func_020bd064(&lead->mUnk_88, segment + 1, &end);
+    VEC_Subtract(&end, &start, &dir);
+    length = VEC_Mag(&dir);
+    if (dog != NULL) {
+        width = MUL_FIXED12_ROUNDED_S64(func_02028120(dog), 0xc00);
     } else {
-        v4 = 0xc00;
+        width = 0xc00;
     }
-    v7 = -(u16) (((s64) FX_Atan2(b0.y, FX_Sqrt(func_ov004_0216da84_inline2(b0.z, b0.z) +
-                                               func_ov004_0216da84_inline2(b0.x, b0.x))) *
-                      0x28be60db9391LL +
-                  0x80000000000LL) >>
-                 44);
-    v6 = ((s64) FX_Atan2(b0.x, b0.z) * 0x28be60db9391LL + 0x80000000000LL) >> 44;
-    if (b0.y > 0) {
-        v8 = -v6;
+    pitch =
+        -(u16) (((s64) FX_Atan2(dir.y, FX_Sqrt(MulLeadSegmentFx32(dir.z, dir.z) + MulLeadSegmentFx32(dir.x, dir.x))) *
+                     0x28be60db9391LL +
+                 0x80000000000LL) >>
+                44);
+    yaw = ((s64) FX_Atan2(dir.x, dir.z) * 0x28be60db9391LL + 0x80000000000LL) >> 44;
+    if (dir.y > 0) {
+        roll = -yaw;
     } else {
-        v8 = v6;
+        roll = yaw;
     }
-    MTX_RotX43_(&b132, FX_SinCosTable_[v7 >> 4 << 1], FX_SinCosTable_[(v7 >> 4 << 1) + 1]);
-    MTX_RotY43_(&b180, FX_SinCosTable_[v6 >> 4 << 1], FX_SinCosTable_[(v6 >> 4 << 1) + 1]);
-    MTX_RotZ43_(&b228, FX_SinCosTable_[(u16) v8 >> 4 << 1], FX_SinCosTable_[((u16) v8 >> 4 << 1) + 1]);
-    ConcatMtx43(&b132, &b180, &b12);
-    ConcatMtx43(&b228, &b12, &b12);
-    MTX_Scale43_(&b60, v4, v4, MUL_FIXED12_ROUNDED_S64(v3, 0x800));
-    MI_Copy48B(&b12, a1);
-    ConcatMtx43(&b60, a1, a1);
-    SetVec3_inline(&a1->mRows[3], b108.x, b108.y, b108.z);
+    MTX_RotX43_(&pitchMtx, FX_SinCosTable_[pitch >> 4 << 1], FX_SinCosTable_[(pitch >> 4 << 1) + 1]);
+    MTX_RotY43_(&yawMtx, FX_SinCosTable_[yaw >> 4 << 1], FX_SinCosTable_[(yaw >> 4 << 1) + 1]);
+    MTX_RotZ43_(&rollMtx, FX_SinCosTable_[(u16) roll >> 4 << 1], FX_SinCosTable_[((u16) roll >> 4 << 1) + 1]);
+    ConcatMtx43(&pitchMtx, &yawMtx, &rotMtx);
+    ConcatMtx43(&rollMtx, &rotMtx, &rotMtx);
+    MTX_Scale43_(&scaleMtx, width, width, MUL_FIXED12_ROUNDED_S64(length, 0x800));
+    MI_Copy48B(&rotMtx, mtx);
+    ConcatMtx43(&scaleMtx, mtx, mtx);
+    SetVec3_inline(&mtx->mRows[3], start.x, start.y, start.z);
 }
 
-s32 func_ov004_0216da70(struct Unkov004_0216d678 *a0) {
-    return a0->mUnk_a4 != 0;
+BOOL IsLeadHeld(struct Unkov004_0216d678 *lead) {
+    return lead->mUnk_a4 != 0;
 }
 
-void func_ov004_0216da60(struct NNSG3dRS *a0, MtxFx43 *a1) {
-    func_ov004_0216da84(a0, a1, 1);
+void SetLeadJoint02Mtx(struct NNSG3dRS *unused, MtxFx43 *mtx) {
+    SetLeadSegmentMtx(unused, mtx, 1);
 }
 
-void func_ov004_0216da50(struct NNSG3dRS *a0, MtxFx43 *a1) {
-    func_ov004_0216da84(a0, a1, 2);
+void SetLeadJoint03Mtx(struct NNSG3dRS *unused, MtxFx43 *mtx) {
+    SetLeadSegmentMtx(unused, mtx, 2);
 }
 
-void func_ov004_0216da40(struct NNSG3dRS *a0, MtxFx43 *a1) {
-    func_ov004_0216da84(a0, a1, 3);
+void SetLeadJoint04Mtx(struct NNSG3dRS *unused, MtxFx43 *mtx) {
+    SetLeadSegmentMtx(unused, mtx, 3);
 }
 
-void func_ov004_0216da30(struct NNSG3dRS *a0, MtxFx43 *a1) {
-    func_ov004_0216da84(a0, a1, 4);
+void SetLeadJoint05Mtx(struct NNSG3dRS *unused, MtxFx43 *mtx) {
+    SetLeadSegmentMtx(unused, mtx, 4);
 }
 
-void func_ov004_0216da20(struct NNSG3dRS *a0, MtxFx43 *a1) {
-    func_ov004_0216da84(a0, a1, 5);
+void SetLeadJoint06Mtx(struct NNSG3dRS *unused, MtxFx43 *mtx) {
+    SetLeadSegmentMtx(unused, mtx, 5);
 }
 
-void func_ov004_0216da10(struct NNSG3dRS *a0, MtxFx43 *a1) {
-    func_ov004_0216da84(a0, a1, 6);
+void SetLeadJoint07Mtx(struct NNSG3dRS *unused, MtxFx43 *mtx) {
+    SetLeadSegmentMtx(unused, mtx, 6);
 }
 
-void func_ov004_0216da00(struct NNSG3dRS *a0, MtxFx43 *a1) {
-    func_ov004_0216da84(a0, a1, 7);
+void SetLeadJoint08Mtx(struct NNSG3dRS *unused, MtxFx43 *mtx) {
+    SetLeadSegmentMtx(unused, mtx, 7);
 }
 
-struct Unkov004_0216d678 *func_ov004_0216d79c(struct Unk0207d42cB **a0, void *a1) {
-    struct Unkov004_0216d678 *v1;
-    Vec3 b0;
+struct Unkov004_0216d678 *CreateLead(struct Unk0207d42cB **heap, void *model) {
+    struct Unkov004_0216d678 *lead;
+    Vec3 dogEndPos;
 
-    v1 = func_020caa6c(a0, 0xe4, a1);
-    func_020ca750(&v1->mUnk_00, 0x39ce);
-    func_020ca78c(&v1->mUnk_00, 0x7fff);
-    func_020ca73c(&v1->mUnk_00, 3);
-    func_020ca4b0(&v1->mUnk_00.mNode, func_ov004_0216caec);
-    v1->mUnk_a4 = 0;
-    v1->mUnk_a8.x = 0;
-    v1->mUnk_a8.y = 0x6000;
-    v1->mUnk_a8.z = 0;
-    func_020bd108((struct Unk020bcfb0 *) v1->mUnk_88, a0, 9, 0x99a);
-    func_020bd080((struct Unk020bcfb0 *) v1->mUnk_88, &v1->mUnk_a8);
-    func_020bcfc0(v1->mUnk_88, 0, &v1->mUnk_a8);
-    b0.x = 0;
-    b0.z = 0;
-    b0.y = 0x5000;
-    func_020bcfc0(v1->mUnk_88, 8, &b0);
-    func_020bd010(v1->mUnk_88, 2);
-    func_020ca7d8(
-        &v1->mUnk_00,
-        (s16) NNS_G3dGetResDictIdxByName(&v1->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, data_ov004_0216de54),
-        func_ov004_0216dd10);
-    func_020ca7d8(
-        &v1->mUnk_00,
-        (s16) NNS_G3dGetResDictIdxByName(&v1->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, data_ov004_0216de74),
-        func_ov004_0216da60);
-    func_020ca7d8(
-        &v1->mUnk_00,
-        (s16) NNS_G3dGetResDictIdxByName(&v1->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, data_ov004_0216de84),
-        func_ov004_0216da50);
-    func_020ca7d8(
-        &v1->mUnk_00,
-        (s16) NNS_G3dGetResDictIdxByName(&v1->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, data_ov004_0216de34),
-        func_ov004_0216da40);
-    func_020ca7d8(
-        &v1->mUnk_00,
-        (s16) NNS_G3dGetResDictIdxByName(&v1->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, data_ov004_0216de24),
-        func_ov004_0216da30);
-    func_020ca7d8(
-        &v1->mUnk_00,
-        (s16) NNS_G3dGetResDictIdxByName(&v1->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, data_ov004_0216de64),
-        func_ov004_0216da20);
-    func_020ca7d8(
-        &v1->mUnk_00,
-        (s16) NNS_G3dGetResDictIdxByName(&v1->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, data_ov004_0216de94),
-        func_ov004_0216da10);
-    func_020ca7d8(
-        &v1->mUnk_00,
-        (s16) NNS_G3dGetResDictIdxByName(&v1->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, data_ov004_0216de44),
-        func_ov004_0216da00);
-    return v1;
+    lead = func_020caa6c(heap, 0xe4, model);
+    func_020ca750(&lead->mUnk_00, 0x39ce);
+    func_020ca78c(&lead->mUnk_00, 0x7fff);
+    func_020ca73c(&lead->mUnk_00, 3);
+    func_020ca4b0(&lead->mUnk_00.mNode, UpdateLead);
+    lead->mUnk_a4 = FALSE;
+    lead->mUnk_a8.x = 0;
+    lead->mUnk_a8.y = 0x6000;
+    lead->mUnk_a8.z = 0;
+    func_020bd108((struct Unk020bcfb0 *) lead->mUnk_88, heap, 9, 0x99a);
+    func_020bd080((struct Unk020bcfb0 *) lead->mUnk_88, &lead->mUnk_a8);
+    func_020bcfc0(lead->mUnk_88, 0, &lead->mUnk_a8);
+    dogEndPos.x = 0;
+    dogEndPos.z = 0;
+    dogEndPos.y = 0x5000;
+    func_020bcfc0(lead->mUnk_88, 8, &dogEndPos);
+    func_020bd010(lead->mUnk_88, 2);
+    func_020ca7d8(&lead->mUnk_00,
+                  (s16) NNS_G3dGetResDictIdxByName(&lead->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, gLead01Name),
+                  SetLead01Mtx);
+    func_020ca7d8(&lead->mUnk_00,
+                  (s16) NNS_G3dGetResDictIdxByName(&lead->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, gLeadJoint02Name),
+                  SetLeadJoint02Mtx);
+    func_020ca7d8(&lead->mUnk_00,
+                  (s16) NNS_G3dGetResDictIdxByName(&lead->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, gLeadJoint03Name),
+                  SetLeadJoint03Mtx);
+    func_020ca7d8(&lead->mUnk_00,
+                  (s16) NNS_G3dGetResDictIdxByName(&lead->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, gLeadJoint04Name),
+                  SetLeadJoint04Mtx);
+    func_020ca7d8(&lead->mUnk_00,
+                  (s16) NNS_G3dGetResDictIdxByName(&lead->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, gLeadJoint05Name),
+                  SetLeadJoint05Mtx);
+    func_020ca7d8(&lead->mUnk_00,
+                  (s16) NNS_G3dGetResDictIdxByName(&lead->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, gLeadJoint06Name),
+                  SetLeadJoint06Mtx);
+    func_020ca7d8(&lead->mUnk_00,
+                  (s16) NNS_G3dGetResDictIdxByName(&lead->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, gLeadJoint07Name),
+                  SetLeadJoint07Mtx);
+    func_020ca7d8(&lead->mUnk_00,
+                  (s16) NNS_G3dGetResDictIdxByName(&lead->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, gLeadJoint08Name),
+                  SetLeadJoint08Mtx);
+    return lead;
 }

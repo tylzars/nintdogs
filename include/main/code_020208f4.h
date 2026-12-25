@@ -1656,7 +1656,7 @@ void func_ov005_021633f4(struct DogObject *a0);
 void func_ov005_021633cc(struct DogObject *a0);
 void func_ov005_02163354(struct DogObject *a0);
 void func_ov005_0216330c(struct DogObject *a0);
-void func_ov004_021632c4(struct DogObject *a0);
+void UpdateDogState1170(struct DogObject *dog);
 void func_ov005_0216327c(struct DogObject *a0);
 void func_ov005_0216323c(struct DogObject *a0);
 void func_ov005_021631f8(struct DogObject *a0);
