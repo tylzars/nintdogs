@@ -24,7 +24,7 @@ static inline void UpdateDogPoseState_inline(struct DogObject *dog, s32 learnedS
     BOOL isDone;
     s32 state;
 
-    isDone = func_ov003_021729a4(dog, learnedState, animId, twistAngle);
+    isDone = UpdateDogLessonPose(dog, learnedState, animId, twistAngle);
     state = dog->mState;
     if (state >= 0x119 && state <= 0x121) {
         return;
@@ -123,35 +123,35 @@ void UpdateDogState298(struct DogObject *dog) {
 }
 
 void UpdateDogState299(struct DogObject *dog) {
-    if (func_ov003_021728e4(dog, 0, 0x1ee, 0x1ef, 0x1fa, 0x1fb, 0x64) == FALSE) {
+    if (UpdateDogPoseAnim(dog, 0, 0x1ee, 0x1ef, 0x1fa, 0x1fb, 0x64) == FALSE) {
         return;
     }
     SetDogPoseEndStateByTrick_inline(dog, 0);
 }
 
 void UpdateDogState300(struct DogObject *dog) {
-    if (func_ov003_021728e4(dog, 1, 0x49, 0x4a, 0x4b, 0x4c, 0x64) == FALSE) {
+    if (UpdateDogPoseAnim(dog, 1, 0x49, 0x4a, 0x4b, 0x4c, 0x64) == FALSE) {
         return;
     }
     SetDogPoseEndStateByTrick_inline(dog, 1);
 }
 
 void UpdateDogState301(struct DogObject *dog) {
-    if (func_ov003_021728e4(dog, 1, 0x49, 0x4a, 0x4b, 0x4c, 0x64) == FALSE) {
+    if (UpdateDogPoseAnim(dog, 1, 0x49, 0x4a, 0x4b, 0x4c, 0x64) == FALSE) {
         return;
     }
     SetDogPoseEndStateByTrick_inline(dog, 2);
 }
 
 void UpdateDogState302(struct DogObject *dog) {
-    if (func_ov003_021728e4(dog, 0, 0x1f0, 0x1f1, 0x1fc, 0x1fd, 0x64) == FALSE) {
+    if (UpdateDogPoseAnim(dog, 0, 0x1f0, 0x1f1, 0x1fc, 0x1fd, 0x64) == FALSE) {
         return;
     }
     SetDogPoseEndStateByTrick_inline(dog, 3);
 }
 
 void UpdateDogState303(struct DogObject *dog) {
-    if (func_ov003_021728e4(dog, 1, 0x49, 0x4a, 0x4b, 0x4c, 0x64) == FALSE) {
+    if (UpdateDogPoseAnim(dog, 1, 0x49, 0x4a, 0x4b, 0x4c, 0x64) == FALSE) {
         return;
     }
     SetDogPoseEndStateByTrick_inline(dog, 4);

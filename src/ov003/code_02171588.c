@@ -8,236 +8,236 @@
 #include "ov003/code_0216fc78.h"
 #include "ov003/code_02172200.h"
 
-void func_ov003_0217213c(struct DogObject *a0) {
-    if (UpdateDogLearnedPose_inline(a0, 9) == 0) {
+void UpdateDogState25(struct DogObject *dog) {
+    if (UpdateDogLearnedPose_inline(dog, 9) == 0) {
         return;
     }
-    RequestDogCameraView2_inline(a0);
+    RequestDogCameraView2_inline(dog);
 }
 
-void func_ov003_02172078(struct DogObject *a0) {
-    if (UpdateDogLearnedPose_inline(a0, 0xa) == 0) {
+void UpdateDogState26(struct DogObject *dog) {
+    if (UpdateDogLearnedPose_inline(dog, 0xa) == 0) {
         return;
     }
-    RequestDogCameraView2_inline(a0);
+    RequestDogCameraView2_inline(dog);
 }
 
-void func_ov003_02171fb4(struct DogObject *a0) {
-    if (UpdateDogLearnedPose_inline(a0, 0xb) == 0) {
+void UpdateDogState27(struct DogObject *dog) {
+    if (UpdateDogLearnedPose_inline(dog, 0xb) == 0) {
         return;
     }
-    RequestDogCameraView2_inline(a0);
+    RequestDogCameraView2_inline(dog);
 }
 
-void func_ov003_02171ef0(struct DogObject *a0) {
-    if (UpdateDogLearnedPose_inline(a0, 0xc) == 0) {
+void UpdateDogState28(struct DogObject *dog) {
+    if (UpdateDogLearnedPose_inline(dog, 0xc) == 0) {
         return;
     }
-    RequestDogCameraView2_inline(a0);
+    RequestDogCameraView2_inline(dog);
 }
 
-void func_ov003_02171e2c(struct DogObject *a0) {
-    if (UpdateDogLearnedPose_inline(a0, 0xd) == 0) {
+void UpdateDogState29(struct DogObject *dog) {
+    if (UpdateDogLearnedPose_inline(dog, 0xd) == 0) {
         return;
     }
-    RequestDogCameraView2_inline(a0);
+    RequestDogCameraView2_inline(dog);
 }
 
-void func_ov003_02171d68(struct DogObject *a0) {
-    if (UpdateDogLearnedPose_inline(a0, 0xe) == 0) {
+void UpdateDogState30(struct DogObject *dog) {
+    if (UpdateDogLearnedPose_inline(dog, 0xe) == 0) {
         return;
     }
-    RequestDogCameraView2_inline(a0);
+    RequestDogCameraView2_inline(dog);
 }
 
-void func_ov003_02171cc0(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
+void UpdateDogState31(struct DogObject *dog) {
+    BOOL done;
+    s32 state;
 
-    v1 = func_ov003_021729a4(a0, 0x10, -1, 0);
-    v2 = a0->mState;
-    if (v2 >= 0x10 && v2 <= 0x1e) {
+    done = UpdateDogLessonPose(dog, 0x10, -1, 0);
+    state = dog->mState;
+    if (state >= 0x10 && state <= 0x1e) {
         return;
     }
-    if (v1 == 0) {
+    if (done == 0) {
         return;
     }
-    RequestDogCameraView2_inline(a0);
-    SetDogStateByTrick_inline(a0, 0);
+    RequestDogCameraView2_inline(dog);
+    SetDogStateByTrick_inline(dog, 0);
 }
 
-void func_ov003_02171c18(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
+void UpdateDogState32(struct DogObject *dog) {
+    BOOL done;
+    s32 state;
 
-    v1 = func_ov003_021729a4(a0, 0x11, 0x27, 0);
-    v2 = a0->mState;
-    if (v2 >= 0x10 && v2 <= 0x1e) {
+    done = UpdateDogLessonPose(dog, 0x11, 0x27, 0);
+    state = dog->mState;
+    if (state >= 0x10 && state <= 0x1e) {
         return;
     }
-    if (v1 == 0) {
+    if (done == 0) {
         return;
     }
-    RequestDogCameraView2_inline(a0);
-    SetDogStateByTrick_inline(a0, 1);
+    RequestDogCameraView2_inline(dog);
+    SetDogStateByTrick_inline(dog, 1);
 }
 
-void func_ov003_02171b70(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
+void UpdateDogState33(struct DogObject *dog) {
+    BOOL done;
+    s32 state;
 
-    v1 = func_ov003_021729a4(a0, 0x12, -1, 0);
-    v2 = a0->mState;
-    if (v2 >= 0x10 && v2 <= 0x1e) {
+    done = UpdateDogLessonPose(dog, 0x12, -1, 0);
+    state = dog->mState;
+    if (state >= 0x10 && state <= 0x1e) {
         return;
     }
-    if (v1 == 0) {
+    if (done == 0) {
         return;
     }
-    RequestDogCameraView2_inline(a0);
-    SetDogStateByTrick_inline(a0, 2);
+    RequestDogCameraView2_inline(dog);
+    SetDogStateByTrick_inline(dog, 2);
 }
 
-void func_ov003_02171ac8(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
+void UpdateDogState34(struct DogObject *dog) {
+    BOOL done;
+    s32 state;
 
-    v1 = func_ov003_021729a4(a0, 0x13, -1, 0);
-    v2 = a0->mState;
-    if (v2 >= 0x10 && v2 <= 0x1e) {
+    done = UpdateDogLessonPose(dog, 0x13, -1, 0);
+    state = dog->mState;
+    if (state >= 0x10 && state <= 0x1e) {
         return;
     }
-    if (v1 == 0) {
+    if (done == 0) {
         return;
     }
-    RequestDogCameraView2_inline(a0);
-    SetDogStateByTrick_inline(a0, 3);
+    RequestDogCameraView2_inline(dog);
+    SetDogStateByTrick_inline(dog, 3);
 }
 
-void func_ov003_02171a20(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
+void UpdateDogState35(struct DogObject *dog) {
+    BOOL done;
+    s32 state;
 
-    v1 = func_ov003_021729a4(a0, 0x14, -1, 0);
-    v2 = a0->mState;
-    if (v2 >= 0x10 && v2 <= 0x1e) {
+    done = UpdateDogLessonPose(dog, 0x14, -1, 0);
+    state = dog->mState;
+    if (state >= 0x10 && state <= 0x1e) {
         return;
     }
-    if (v1 == 0) {
+    if (done == 0) {
         return;
     }
-    RequestDogCameraView2_inline(a0);
-    SetDogStateByTrick_inline(a0, 4);
+    RequestDogCameraView2_inline(dog);
+    SetDogStateByTrick_inline(dog, 4);
 }
 
-void func_ov003_02171978(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
+void UpdateDogState36(struct DogObject *dog) {
+    BOOL done;
+    s32 state;
 
-    v1 = func_ov003_021729a4(a0, 0x15, -1, 0);
-    v2 = a0->mState;
-    if (v2 >= 0x10 && v2 <= 0x1e) {
+    done = UpdateDogLessonPose(dog, 0x15, -1, 0);
+    state = dog->mState;
+    if (state >= 0x10 && state <= 0x1e) {
         return;
     }
-    if (v1 == 0) {
+    if (done == 0) {
         return;
     }
-    RequestDogCameraView2_inline(a0);
-    SetDogStateByTrick_inline(a0, 5);
+    RequestDogCameraView2_inline(dog);
+    SetDogStateByTrick_inline(dog, 5);
 }
 
-void func_ov003_021718d0(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
+void UpdateDogState37(struct DogObject *dog) {
+    BOOL done;
+    s32 state;
 
-    v1 = func_ov003_021729a4(a0, 0x16, -1, 0);
-    v2 = a0->mState;
-    if (v2 >= 0x10 && v2 <= 0x1e) {
+    done = UpdateDogLessonPose(dog, 0x16, -1, 0);
+    state = dog->mState;
+    if (state >= 0x10 && state <= 0x1e) {
         return;
     }
-    if (v1 == 0) {
+    if (done == 0) {
         return;
     }
-    RequestDogCameraView2_inline(a0);
-    SetDogStateByTrick_inline(a0, 6);
+    RequestDogCameraView2_inline(dog);
+    SetDogStateByTrick_inline(dog, 6);
 }
 
-void func_ov003_02171828(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
+void UpdateDogState38(struct DogObject *dog) {
+    BOOL done;
+    s32 state;
 
-    v1 = func_ov003_021729a4(a0, 0x17, 0x68, 0xe000);
-    v2 = a0->mState;
-    if (v2 >= 0x10 && v2 <= 0x1e) {
+    done = UpdateDogLessonPose(dog, 0x17, 0x68, 0xe000);
+    state = dog->mState;
+    if (state >= 0x10 && state <= 0x1e) {
         return;
     }
-    if (v1 == 0) {
+    if (done == 0) {
         return;
     }
-    RequestDogCameraView2_inline(a0);
-    SetDogStateByTrick_inline(a0, 7);
+    RequestDogCameraView2_inline(dog);
+    SetDogStateByTrick_inline(dog, 7);
 }
 
-void func_ov003_02171780(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
+void UpdateDogState39(struct DogObject *dog) {
+    BOOL done;
+    s32 state;
 
-    v1 = func_ov003_021729a4(a0, 0x18, 0x69, 0x2000);
-    v2 = a0->mState;
-    if (v2 >= 0x10 && v2 <= 0x1e) {
+    done = UpdateDogLessonPose(dog, 0x18, 0x69, 0x2000);
+    state = dog->mState;
+    if (state >= 0x10 && state <= 0x1e) {
         return;
     }
-    if (v1 == 0) {
+    if (done == 0) {
         return;
     }
-    RequestDogCameraView2_inline(a0);
-    SetDogStateByTrick_inline(a0, 8);
+    RequestDogCameraView2_inline(dog);
+    SetDogStateByTrick_inline(dog, 8);
 }
 
-void func_ov003_021716d8(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
+void UpdateDogState40(struct DogObject *dog) {
+    BOOL done;
+    s32 state;
 
-    v1 = func_ov003_021729a4(a0, 0x19, -1, 0xe000);
-    v2 = a0->mState;
-    if (v2 >= 0x10 && v2 <= 0x1e) {
+    done = UpdateDogLessonPose(dog, 0x19, -1, 0xe000);
+    state = dog->mState;
+    if (state >= 0x10 && state <= 0x1e) {
         return;
     }
-    if (v1 == 0) {
+    if (done == 0) {
         return;
     }
-    RequestDogCameraView2_inline(a0);
-    SetDogStateByTrick_inline(a0, 9);
+    RequestDogCameraView2_inline(dog);
+    SetDogStateByTrick_inline(dog, 9);
 }
 
-void func_ov003_02171630(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
+void UpdateDogState41(struct DogObject *dog) {
+    BOOL done;
+    s32 state;
 
-    v1 = func_ov003_021729a4(a0, 0x1a, -1, 0x2000);
-    v2 = a0->mState;
-    if (v2 >= 0x10 && v2 <= 0x1e) {
+    done = UpdateDogLessonPose(dog, 0x1a, -1, 0x2000);
+    state = dog->mState;
+    if (state >= 0x10 && state <= 0x1e) {
         return;
     }
-    if (v1 == 0) {
+    if (done == 0) {
         return;
     }
-    RequestDogCameraView2_inline(a0);
-    SetDogStateByTrick_inline(a0, 0xa);
+    RequestDogCameraView2_inline(dog);
+    SetDogStateByTrick_inline(dog, 0xa);
 }
 
-void func_ov003_02171588(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
+void UpdateDogState42(struct DogObject *dog) {
+    BOOL done;
+    s32 state;
 
-    v1 = func_ov003_021729a4(a0, 0x1b, -1, 0xe000);
-    v2 = a0->mState;
-    if (v2 >= 0x10 && v2 <= 0x1e) {
+    done = UpdateDogLessonPose(dog, 0x1b, -1, 0xe000);
+    state = dog->mState;
+    if (state >= 0x10 && state <= 0x1e) {
         return;
     }
-    if (v1 == 0) {
+    if (done == 0) {
         return;
     }
-    RequestDogCameraView2_inline(a0);
-    SetDogStateByTrick_inline(a0, 0xb);
+    RequestDogCameraView2_inline(dog);
+    SetDogStateByTrick_inline(dog, 0xb);
 }
