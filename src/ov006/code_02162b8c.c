@@ -63,21 +63,21 @@ const u8 gAgiMapObstacleCells[5][8] = {{0, 1, 2, 3, 0, 1, 2, 3},
                                        {0xa, 0xa, 0xa, 0xb, 0xb, 0xa, 0xb, 0xb}};
 void *gAgiMapPrefix = "NAM";
 
-void EnterDogState1255(struct DogObject *dog) {
+void EnterDogAgilityHurdleWait(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
     dog->mWinkKind = 2;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority1(dog);
 }
 
-void EnterDogState1256(struct DogObject *dog) {
+void EnterDogAgilityTunnelApproach(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x12;
     dog->mIsDecayForced = TRUE;
     SetDogTrotMotion(dog);
     SetDogWideCollisionPriority1(dog);
 }
 
-void EnterDogState1257(struct DogObject *dog) {
+void EnterDogAgilityTunnelInside(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x11;
     dog->mSwingKind = 6;
     SetDogWalkMotion(dog);
@@ -86,21 +86,21 @@ void EnterDogState1257(struct DogObject *dog) {
     dog->mStep = 1;
 }
 
-void EnterDogState1258(struct DogObject *dog) {
+void EnterDogAgilityTunnelWait(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
     dog->mWinkKind = 2;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority1(dog);
 }
 
-void EnterDogState1259(struct DogObject *dog) {
+void EnterDogAgilitySeesawApproach(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x12;
     dog->mIsDecayForced = TRUE;
     SetDogTrotMotion(dog);
     SetDogWideCollisionPriority1(dog);
 }
 
-void EnterDogState1260(struct DogObject *dog) {
+void EnterDogAgilitySeesawCross(struct DogObject *dog) {
     u8 *mask;
 
     dog->mNextAnimIds[0] = 0x11;
@@ -113,7 +113,7 @@ void EnterDogState1260(struct DogObject *dog) {
     *mask = dog->mCollisionMask & ~1;
 }
 
-void EnterDogState1261(struct DogObject *dog) {
+void EnterDogAgilitySeesawWait(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
     dog->mWinkKind = 2;
     dog->mIsDecayForced = TRUE;
@@ -121,7 +121,7 @@ void EnterDogState1261(struct DogObject *dog) {
     SetDogCollision66Priority1(dog);
 }
 
-void EnterDogState1262(struct DogObject *dog) {
+void EnterDogAgilityBarBWeave(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x11;
     dog->mLookMode = 5;
     SetDogWalkMotion(dog);
@@ -130,7 +130,7 @@ void EnterDogState1262(struct DogObject *dog) {
     dog->mStateValue4 = -1;
 }
 
-void EnterDogState1263(struct DogObject *dog) {
+void EnterDogAgilityBarBWait(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
     dog->mWinkKind = 2;
     SetDogTurnMotion(dog);

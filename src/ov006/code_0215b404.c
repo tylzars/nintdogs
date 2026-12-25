@@ -2,6 +2,6 @@
 #include "ov006/code_0215c4a4.h"
 #include "main/code_020208f4.h"
 
-void UpdateDogState1261(struct DogObject *dog) {
+void UpdateDogAgilitySeesawWait(struct DogObject *dog) {
     UpdateAgilityDogAtStart(dog, 2, 0x4ec, 0, TRUE, TRUE);
 }

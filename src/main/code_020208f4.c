@@ -11034,7 +11034,7 @@ BOOL CanDogReactToLead(struct DogObject *dog) {
     return TRUE;
 }
 
-void StartDogSideState1175(struct DogObject *dog, Vec3 *direction) {
+void StartDogWalkPulledDownSide(struct DogObject *dog, Vec3 *direction) {
     if (IsDotPositive(&dog->mSideAxis, direction)) {
         dog->mState = 0x497;
     } else {

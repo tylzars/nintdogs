@@ -27,7 +27,7 @@ static inline BOOL GetAgilitySeesawPath(struct MapToolEntry *obstacle, struct Ma
 }
 
 // Dog state: walking the seesaw, led by the pen.
-void UpdateDogState1260(struct DogObject *dog) {
+void UpdateDogAgilitySeesawCross(struct DogObject *dog) {
     BOOL reachedPoint;
     BOOL isTooTired;
     BOOL isTouchAlongBoard;

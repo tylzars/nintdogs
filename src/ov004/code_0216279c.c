@@ -5,7 +5,7 @@
 #include "main/code_0211e104.h"
 #include "ov004/code_0215a0a0_ov004.h"
 
-static inline void UpdateDogState1179_inline(struct DogObject *dog) {
+static inline void UpdateDogWalkPulledDrag_inline(struct DogObject *dog) {
     Vec3 offset;
 
     dog->mEventValue = 0;
@@ -26,19 +26,19 @@ static inline void UpdateDogState1179_inline(struct DogObject *dog) {
     SetDogState(dog, 0x49c);
 }
 
-void UpdateDogState1177(struct DogObject *dog) {
-    UpdateDogState1179_inline(dog);
+void UpdateDogWalkPulledBellyUpLeftB(struct DogObject *dog) {
+    UpdateDogWalkPulledDrag_inline(dog);
 }
 
-void UpdateDogState1178(struct DogObject *dog) {
-    UpdateDogState1179_inline(dog);
+void UpdateDogWalkPulledBellyUpLeftA(struct DogObject *dog) {
+    UpdateDogWalkPulledDrag_inline(dog);
 }
 
-void UpdateDogState1179(struct DogObject *dog) {
-    UpdateDogState1179_inline(dog);
+void UpdateDogWalkPulledKick(struct DogObject *dog) {
+    UpdateDogWalkPulledDrag_inline(dog);
 }
 
-void UpdateDogState1180(struct DogObject *dog) {
+void UpdateDogWalkPulledBellyUpLeftStartC(struct DogObject *dog) {
     Vec3 offset;
 
     dog->mEventValue = 0;

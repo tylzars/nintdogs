@@ -46,7 +46,7 @@ static inline struct MapToolPoint *GetAgilityBarBPathPoint(struct MapToolPath *p
 }
 
 // Dog state: weaving through the bars along their path.
-void UpdateDogState1262(struct DogObject *dog) {
+void UpdateDogAgilityBarBWeave(struct DogObject *dog) {
     BOOL isDone;
     BOOL isOutside;
     s32 stamina;

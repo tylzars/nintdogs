@@ -821,7 +821,7 @@ void ProcessDogEvent3(struct DogObject *dog);
 void ProcessDogEvent4(struct DogObject *dog);
 void ProcessDogEvent5(struct DogObject *dog);
 BOOL CanDogReactToLead(struct DogObject *dog);
-void StartDogSideState1175(struct DogObject *dog, Vec3 *direction);
+void StartDogWalkPulledDownSide(struct DogObject *dog, Vec3 *direction);
 void ProcessDogEvent6(struct DogObject *dog);
 BOOL ProcessDogEvent32(struct DogObject *dog);
 BOOL StartRandomDogRopeItemRunHop(struct DogObject *dog);

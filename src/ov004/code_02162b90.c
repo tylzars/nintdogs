@@ -4,7 +4,7 @@
 #include "main/code_0211c830.h"
 #include "main/code_0211e104.h"
 
-void UpdateDogState1166(struct DogObject *dog) {
+void UpdateDogWalkPoopEndPoopC(struct DogObject *dog) {
     dog->mEventValue = 0;
     dog->mPos.x -= dog->mEventValue;
     dog->mAimPoints[0].x -= dog->mEventValue;
@@ -19,7 +19,7 @@ void UpdateDogState1166(struct DogObject *dog) {
     PickDogConditionStateForMode(dog);
 }
 
-void UpdateDogState1167(struct DogObject *dog) {
+void UpdateDogWalkPulledAheadRefuseA(struct DogObject *dog) {
     Vec3 offset;
 
     dog->mEventValue = 0;
@@ -33,7 +33,7 @@ void UpdateDogState1167(struct DogObject *dog) {
     offset = dog->mEventVector;
     if (IsDogAnimFrameAtLeast(dog, 0xc) && IsDogAnimFrameAtMost(dog, 0x12)) {
         if (PickRandomBelow_inline(0xb4) == 0) {
-            StartDogSideState1175(dog, &offset);
+            StartDogWalkPulledDownSide(dog, &offset);
             return;
         }
     }
@@ -44,7 +44,7 @@ void UpdateDogState1167(struct DogObject *dog) {
     PickDogConditionStateForMode(dog);
 }
 
-void UpdateDogState1168(struct DogObject *dog) {
+void UpdateDogWalkPulledLeftRefuseA(struct DogObject *dog) {
     Vec3 offset;
 
     if (IsDogAnimFrameAtMost(dog, 0x12)) {
@@ -61,7 +61,7 @@ void UpdateDogState1168(struct DogObject *dog) {
     offset = dog->mEventVector;
     if (IsDogAnimFrameAtLeast(dog, 0xc) && IsDogAnimFrameAtMost(dog, 0x12)) {
         if (PickRandomBelow_inline(0xb4) == 0) {
-            StartDogSideState1175(dog, &offset);
+            StartDogWalkPulledDownSide(dog, &offset);
             return;
         }
     }
@@ -72,7 +72,7 @@ void UpdateDogState1168(struct DogObject *dog) {
     PickDogConditionStateForMode(dog);
 }
 
-void UpdateDogState1169(struct DogObject *dog) {
+void UpdateDogWalkPulledRightRefuseA(struct DogObject *dog) {
     Vec3 offset;
 
     if (IsDogAnimFrameAtMost(dog, 0x12)) {
@@ -89,7 +89,7 @@ void UpdateDogState1169(struct DogObject *dog) {
     offset = dog->mEventVector;
     if (IsDogAnimFrameAtLeast(dog, 0xc) && IsDogAnimFrameAtMost(dog, 0x12)) {
         if (PickRandomBelow_inline(0xb4) == 0) {
-            StartDogSideState1175(dog, &offset);
+            StartDogWalkPulledDownSide(dog, &offset);
             return;
         }
     }
@@ -100,7 +100,7 @@ void UpdateDogState1169(struct DogObject *dog) {
     PickDogConditionStateForMode(dog);
 }
 
-void UpdateDogState1170(struct DogObject *dog) {
+void UpdateDogWalkPulledBackHop(struct DogObject *dog) {
     Vec3 offset;
 
     dog->mEventValue = 0;
@@ -114,7 +114,7 @@ void UpdateDogState1170(struct DogObject *dog) {
     offset = dog->mEventVector;
     if (IsDogAnimFrameAtLeast(dog, 0xc) && IsDogAnimFrameAtMost(dog, 0x12)) {
         if (PickRandomBelow_inline(0xb4) == 0) {
-            StartDogSideState1175(dog, &offset);
+            StartDogWalkPulledDownSide(dog, &offset);
             return;
         }
     }
@@ -125,7 +125,7 @@ void UpdateDogState1170(struct DogObject *dog) {
     PickDogConditionStateForMode(dog);
 }
 
-void UpdateDogState1171(struct DogObject *dog) {
+void UpdateDogWalkPulledAheadRefuseB(struct DogObject *dog) {
     Vec3 offset;
 
     dog->mEventValue = 0;
@@ -139,7 +139,7 @@ void UpdateDogState1171(struct DogObject *dog) {
     offset = dog->mEventVector;
     if (IsDogAnimFrameAtLeast(dog, 0xc) && IsDogAnimFrameAtMost(dog, 0x12)) {
         if (PickRandomBelow_inline(0xb4) == 0) {
-            StartDogSideState1175(dog, &offset);
+            StartDogWalkPulledDownSide(dog, &offset);
             return;
         }
     }
@@ -150,7 +150,7 @@ void UpdateDogState1171(struct DogObject *dog) {
     PickDogConditionStateForMode(dog);
 }
 
-void UpdateDogState1172(struct DogObject *dog) {
+void UpdateDogWalkPulledLeftRefuseB(struct DogObject *dog) {
     Vec3 offset;
 
     if (IsDogAnimFrameAtMost(dog, 0x16)) {
@@ -167,7 +167,7 @@ void UpdateDogState1172(struct DogObject *dog) {
     offset = dog->mEventVector;
     if (IsDogAnimFrameAtLeast(dog, 0xc) && IsDogAnimFrameAtMost(dog, 0x12)) {
         if (PickRandomBelow_inline(0xb4) == 0) {
-            StartDogSideState1175(dog, &offset);
+            StartDogWalkPulledDownSide(dog, &offset);
             return;
         }
     }
@@ -178,7 +178,7 @@ void UpdateDogState1172(struct DogObject *dog) {
     PickDogConditionStateForMode(dog);
 }
 
-void UpdateDogState1173(struct DogObject *dog) {
+void UpdateDogWalkPulledRightRefuseB(struct DogObject *dog) {
     Vec3 offset;
 
     if (IsDogAnimFrameAtMost(dog, 0x16)) {
@@ -195,7 +195,7 @@ void UpdateDogState1173(struct DogObject *dog) {
     offset = dog->mEventVector;
     if (IsDogAnimFrameAtLeast(dog, 0xc) && IsDogAnimFrameAtMost(dog, 0x12)) {
         if (PickRandomBelow_inline(0xb4) == 0) {
-            StartDogSideState1175(dog, &offset);
+            StartDogWalkPulledDownSide(dog, &offset);
             return;
         }
     }
@@ -206,7 +206,7 @@ void UpdateDogState1173(struct DogObject *dog) {
     PickDogConditionStateForMode(dog);
 }
 
-void UpdateDogState1174(struct DogObject *dog) {
+void UpdateDogWalkPulledBackRefuseB(struct DogObject *dog) {
     Vec3 offset;
 
     dog->mEventValue = 0;
@@ -220,7 +220,7 @@ void UpdateDogState1174(struct DogObject *dog) {
     offset = dog->mEventVector;
     if (IsDogAnimFrameAtLeast(dog, 0xc) && IsDogAnimFrameAtMost(dog, 0x12)) {
         if (PickRandomBelow_inline(0xb4) == 0) {
-            StartDogSideState1175(dog, &offset);
+            StartDogWalkPulledDownSide(dog, &offset);
             return;
         }
     }
@@ -231,7 +231,7 @@ void UpdateDogState1174(struct DogObject *dog) {
     PickDogConditionStateForMode(dog);
 }
 
-void UpdateDogState1175(struct DogObject *dog) {
+void UpdateDogWalkPulledDownLeft(struct DogObject *dog) {
     Vec3 offset;
 
     dog->mEventValue = 0;
@@ -252,7 +252,7 @@ void UpdateDogState1175(struct DogObject *dog) {
     SetDogState(dog, (s16) (PickRandomBelow_inline(3) + 0x499));
 }
 
-void UpdateDogState1176(struct DogObject *dog) {
+void UpdateDogWalkPulledDownRight(struct DogObject *dog) {
     Vec3 offset;
 
     dog->mEventValue = 0;

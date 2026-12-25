@@ -317,7 +317,7 @@ void UpdateDogWalkSmellAround(struct DogObject *dog) {
     }
 }
 
-void UpdateDogState1165(struct DogObject *dog) {
+void UpdateDogWalkPoopEndWaitE(struct DogObject *dog) {
     BOOL animEnded;
 
     dog->mEventValue = 0;

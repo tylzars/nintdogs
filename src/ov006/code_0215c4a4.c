@@ -368,7 +368,7 @@ s32 PickAgilityLeapState(void *dog) {
     return 0x4e4;
 }
 
-void UpdateDogState1235(struct DogObject *dog) {
+void UpdateDogAgilityReady(struct DogObject *dog) {
     if (dog->mAction != 9) {
         return;
     }
@@ -376,7 +376,7 @@ void UpdateDogState1235(struct DogObject *dog) {
     ClearDogAction(dog);
 }
 
-void UpdateDogState1236(struct DogObject *dog) {
+void UpdateDogAgilityDone(struct DogObject *dog) {
     if (dog->mNextAnimIds[0] == 0x209 && IsDogAnimAtEnd(dog)) {
         SetDogNextAnim(dog, 0, 0x28);
     }
@@ -577,27 +577,27 @@ void UpdateAgilityDogRun(struct DogObject *dog) {
     ShowAgilityCameraCloseView(linkedOrder);
 }
 
-void UpdateDogState1245(struct DogObject *dog) {
+void UpdateDogAgilityRunWalk(struct DogObject *dog) {
     UpdateAgilityDogRun(dog);
 }
 
-void UpdateDogState1246(struct DogObject *dog) {
+void UpdateDogAgilityRunTrot(struct DogObject *dog) {
     UpdateAgilityDogRun(dog);
 }
 
-void UpdateDogState1247(struct DogObject *dog) {
+void UpdateDogAgilityRunRunA(struct DogObject *dog) {
     UpdateAgilityDogRun(dog);
 }
 
-void UpdateDogState1248(struct DogObject *dog) {
+void UpdateDogAgilityRunRunD(struct DogObject *dog) {
     UpdateAgilityDogRun(dog);
 }
 
-void UpdateDogState1249(struct DogObject *dog) {
+void UpdateDogAgilityRunRunB(struct DogObject *dog) {
     UpdateAgilityDogRun(dog);
 }
 
-void UpdateDogState1250(struct DogObject *dog) {
+void UpdateDogAgilityRunRunC(struct DogObject *dog) {
     UpdateAgilityDogRun(dog);
 }
 
@@ -987,7 +987,7 @@ void UpdateAgilityDogAtStart(struct DogObject *dog, s32 skillIndex, s32 nextStat
     }
 }
 
-void UpdateDogState1251(struct DogObject *dog) {
+void UpdateDogAgilityHurdleApproach(struct DogObject *dog) {
     struct MapToolEntry *obstacle;
     s32 giveUpRange;
     s32 leapRange;
@@ -1261,7 +1261,7 @@ void UpdateAgilityDogLeap(struct DogObject *dog) {
     SetAgilityDogDoneOrRunState(dog);
 }
 
-void UpdateDogState1252(struct DogObject *dog) {
+void UpdateDogAgilityHurdleShortLeap(struct DogObject *dog) {
     s32 bodySize;
 
     if (IsDogAnimFrameAtLeast(dog, 1)) {
@@ -1275,7 +1275,7 @@ void UpdateDogState1252(struct DogObject *dog) {
     UpdateAgilityDogLeap(dog);
 }
 
-void UpdateDogState1253(struct DogObject *dog) {
+void UpdateDogAgilityHurdleMidLeap(struct DogObject *dog) {
     s32 bodySize;
 
     if (IsDogAnimFrameAtLeast(dog, 0xa)) {
@@ -1289,7 +1289,7 @@ void UpdateDogState1253(struct DogObject *dog) {
     UpdateAgilityDogLeap(dog);
 }
 
-void UpdateDogState1254(struct DogObject *dog) {
+void UpdateDogAgilityHurdleLongLeap(struct DogObject *dog) {
     s32 bodySize;
 
     if (IsDogAnimFrameAtLeast(dog, 0xa)) {
@@ -1303,7 +1303,7 @@ void UpdateDogState1254(struct DogObject *dog) {
     UpdateAgilityDogLeap(dog);
 }
 
-void UpdateDogState1255(struct DogObject *dog) {
+void UpdateDogAgilityHurdleWait(struct DogObject *dog) {
     UpdateAgilityDogAtStart(dog, 0, PickAgilityLeapState(dog), 0, TRUE, TRUE);
 }
 
@@ -1315,7 +1315,7 @@ static inline s32 GetAgilityTunnelRange(struct DogObject *dog) {
     return ranges.mRadii[dog->mBaseAnimId - 0x11];
 }
 
-void UpdateDogState1256(struct DogObject *dog) {
+void UpdateDogAgilityTunnelApproach(struct DogObject *dog) {
     struct MapToolEntry *obstacle;
     s32 distance;
     s32 giveUpRange;
@@ -1414,7 +1414,7 @@ static inline s32 MoveAgilityDogToTunnelPoint(void *dog) {
     return 0;
 }
 
-void UpdateDogState1257(struct DogObject *dog) {
+void UpdateDogAgilityTunnelInside(struct DogObject *dog) {
     BOOL hasArrived;
     BOOL isDone;
     BOOL shouldScore;
@@ -1608,11 +1608,11 @@ void UpdateDogState1257(struct DogObject *dog) {
     SetAgilityDogDoneOrRunState(dog);
 }
 
-void UpdateDogState1258(struct DogObject *dog) {
+void UpdateDogAgilityTunnelWait(struct DogObject *dog) {
     UpdateAgilityDogAtStart(dog, 1, 0x4e9, 1, FALSE, FALSE);
 }
 
-void UpdateDogState1259(struct DogObject *dog) {
+void UpdateDogAgilitySeesawApproach(struct DogObject *dog) {
     struct MapToolEntry *obstacle;
     s32 distance;
     s32 giveUpRange;

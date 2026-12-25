@@ -8,4 +8,4 @@ void UpdateDogWalkPoopStartD(struct DogObject *dog);
 void UpdateDogWalkPoopD(struct DogObject *dog);
 void UpdateDogWalkPoopEndD(struct DogObject *dog);
 void UpdateDogWalkSmellAround(struct DogObject *dog);
-void UpdateDogState1165(struct DogObject *dog);
+void UpdateDogWalkPoopEndWaitE(struct DogObject *dog);

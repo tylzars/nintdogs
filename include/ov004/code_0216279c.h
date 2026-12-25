@@ -4,9 +4,9 @@
 
 struct DogObject;
 
-void UpdateDogState1177(struct DogObject *dog);
-void UpdateDogState1178(struct DogObject *dog);
-void UpdateDogState1179(struct DogObject *dog);
-void UpdateDogState1180(struct DogObject *dog);
+void UpdateDogWalkPulledBellyUpLeftB(struct DogObject *dog);
+void UpdateDogWalkPulledBellyUpLeftA(struct DogObject *dog);
+void UpdateDogWalkPulledKick(struct DogObject *dog);
+void UpdateDogWalkPulledBellyUpLeftStartC(struct DogObject *dog);
 BOOL IsWalkMapLoaded(void);
 void ClearWalkMapPointer(void);

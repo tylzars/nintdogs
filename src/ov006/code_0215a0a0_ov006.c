@@ -3,7 +3,7 @@
 #include "main/code_020208f4.h"
 #include "ov006/code_0215c4a4.h"
 
-void UpdateDogState1263(struct DogObject *dog) {
+void UpdateDogAgilityBarBWait(struct DogObject *dog) {
     UpdateAgilityDogAtStart(dog, 3, 0x4ee, 1, FALSE, TRUE);
 }
 
@@ -66,19 +66,19 @@ void UpdateAgilityDogWander(struct DogObject *dog) {
     }
 }
 
-void UpdateDogState1237(struct DogObject *dog) {
+void UpdateDogAgilityWanderWalk(struct DogObject *dog) {
     UpdateAgilityDogWander(dog);
 }
 
-void UpdateDogState1238(struct DogObject *dog) {
+void UpdateDogAgilityWanderTrot(struct DogObject *dog) {
     UpdateAgilityDogWander(dog);
 }
 
-void UpdateDogState1239(struct DogObject *dog) {
+void UpdateDogAgilityWanderRun(struct DogObject *dog) {
     UpdateAgilityDogWander(dog);
 }
 
-void UpdateDogState1240(struct DogObject *dog) {
+void UpdateDogAgilityWanderSizeRun(struct DogObject *dog) {
     UpdateAgilityDogWander(dog);
 }
 
@@ -134,15 +134,15 @@ void UpdateAgilityDogWait(struct DogObject *dog, BOOL mayChangeWait, BOOL mayWan
     }
 }
 
-void UpdateDogState1241(struct DogObject *dog) {
+void UpdateDogAgilityWaitSmell(struct DogObject *dog) {
     UpdateAgilityDogWait(dog, PickRandomBelow_inline(0xc8) == 0, PickRandomBelow_inline(0xc8) == 0);
 }
 
-void UpdateDogState1242(struct DogObject *dog) {
+void UpdateDogAgilityWaitB(struct DogObject *dog) {
     UpdateAgilityDogWait(dog, PickRandomBelow_inline(0xc8) == 0, PickRandomBelow_inline(0xc8) == 0);
 }
 
-void UpdateDogState1243(struct DogObject *dog) {
+void UpdateDogAgilityWaitSmellForward(struct DogObject *dog) {
     BOOL isPenNear;
     s32 dogSize;
     BOOL mayWander;
@@ -171,6 +171,6 @@ void UpdateDogState1243(struct DogObject *dog) {
     UpdateAgilityDogWait(dog, mayChangeWait, mayWander);
 }
 
-void UpdateDogState1244(struct DogObject *dog) {
+void UpdateDogAgilityWaitDig(struct DogObject *dog) {
     UpdateAgilityDogWait(dog, PickRandomBelow_inline(0xc8) == 0, PickRandomBelow_inline(0xc8) == 0);
 }
