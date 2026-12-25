@@ -1,20 +1,20 @@
-func_ov022_0215a0a0 kind:function(arm,size=0xb8) addr:0x0215a0a0
-func_ov022_0215a158 kind:function(arm,size=0xc) addr:0x0215a158
-func_ov022_0215a164 kind:function(arm,size=0x1c) addr:0x0215a164
-func_ov022_0215a180 kind:function(arm,size=0xe8) addr:0x0215a180
-func_ov022_0215a268 kind:function(arm,size=0x280) addr:0x0215a268
-func_ov022_0215a4e8 kind:function(arm,size=0xb0) addr:0x0215a4e8
-func_ov022_0215a598 kind:function(arm,size=0x44) addr:0x0215a598
-func_ov022_0215a5dc kind:function(arm,size=0x20) addr:0x0215a5dc
-func_ov022_0215a5fc kind:function(arm,size=0xc) addr:0x0215a5fc
-func_ov022_0215a608 kind:function(arm,size=0x68) addr:0x0215a608
-func_ov022_0215a670 kind:function(arm,size=0xb8) addr:0x0215a670
+RunRoadViewer kind:function(arm,size=0xb8) addr:0x0215a0a0
+UploadRoadViewer kind:function(arm,size=0xc) addr:0x0215a158
+UpdateRoadViewerWhileFading kind:function(arm,size=0x1c) addr:0x0215a164
+InitRoadViewer kind:function(arm,size=0xe8) addr:0x0215a180
+CreateRoadViewerView3d kind:function(arm,size=0x280) addr:0x0215a268
+CreateRoadViewerDisplay kind:function(arm,size=0xb0) addr:0x0215a4e8
+UpdateRoadViewerBlock kind:function(arm,size=0x44) addr:0x0215a598
+UpdateRoadViewerRoad kind:function(arm,size=0x20) addr:0x0215a5dc
+UpdateRoadViewerDog kind:function(arm,size=0xc) addr:0x0215a5fc
+CreateRoadViewerCamera kind:function(arm,size=0x68) addr:0x0215a608
+UpdateRoadViewerCamera kind:function(arm,size=0xb8) addr:0x0215a670
 func_ov022_0215a728 kind:function(arm,size=0x4) addr:0x0215a728
-data_ov022_0215a740 kind:data(any) addr:0x0215a740
-data_ov022_0215a744 kind:data(any) addr:0x0215a744
+gRoadViewerTexAnimPerFrame kind:data(any) addr:0x0215a740
+gRoadViewerBlockZPerFrame kind:data(any) addr:0x0215a744
 @4254 kind:data(any) addr:0x0215a748 local
 @4255 kind:data(any) addr:0x0215a760 local
 @4256 kind:data(any) addr:0x0215a778 local
 @4257 kind:data(any) addr:0x0215a790 local
 @4258 kind:data(any) addr:0x0215a7a8 local
-data_ov022_0215a7c0 kind:bss addr:0x0215a7c0
+gRoadViewer kind:bss addr:0x0215a7c0

@@ -23,208 +23,212 @@
 #include "vram_transfer_queue.h"
 #include "sin_cos_table.h"
 
-s32 data_ov022_0215a744 = -128;
-s32 data_ov022_0215a740 = -1024;
-struct Unkov022_0215a7c0B *data_ov022_0215a7c0;
+#define ROAD_VIEWER_BLOCK_COUNT 4
+#define ROAD_VIEWER_BLOCK_MIN_Z -0xc8000
+#define ROAD_VIEWER_BLOCKS_LENGTH 0x190000
+#define ROAD_VIEWER_BLOCK_LENGTH 0x64000
+s32 gRoadViewerBlockZPerFrame = -128;
+s32 gRoadViewerTexAnimPerFrame = -1024;
+struct RoadViewer *gRoadViewer;
 
 void func_ov022_0215a728(void) {}
 
-void func_ov022_0215a670(struct OrbitCamera *a0) {
+void UpdateRoadViewerCamera(struct OrbitCamera *camera) {
     if ((u16) (gKeyState.mDown & 0x40) != 0) {
-        a0->mPitch += 0x100;
-        if (a0->mPitch == 0x4000) {
-            a0->mPitch = 0x3f00;
+        camera->mPitch += 0x100;
+        if (camera->mPitch == 0x4000) {
+            camera->mPitch = 0x3f00;
         }
     }
     if ((u16) (gKeyState.mDown & 0x80) != 0) {
-        a0->mPitch -= 0x100;
-        if (a0->mPitch == 0xc000) {
-            a0->mPitch = 0xc100;
+        camera->mPitch -= 0x100;
+        if (camera->mPitch == 0xc000) {
+            camera->mPitch = 0xc100;
         }
     }
     if ((u16) (gKeyState.mDown & 0x20) != 0) {
-        a0->mYaw -= 0x200;
+        camera->mYaw -= 0x200;
     }
     if ((u16) (gKeyState.mDown & 0x10) != 0) {
-        a0->mYaw += 0x200;
+        camera->mYaw += 0x200;
     }
-    UpdateOrbitCamera(a0);
+    UpdateOrbitCamera(camera);
 }
 
-struct OrbitCamera *func_ov022_0215a608(s32 *a0) {
-    struct OrbitCamera *v1;
+struct OrbitCamera *CreateRoadViewerCamera(s32 *heap) {
+    struct OrbitCamera *camera;
 
-    v1 = CreateOrbitCamera(a0);
-    v1->mCamera.mFovSin = FX_SinCosTable_[0x1c6];
-    v1->mCamera.mFovCos = FX_SinCosTable_[0x1c7];
-    v1->mCamera.mNear = 0x1000;
-    v1->mCamera.mFar = 0x2bc000;
-    v1->mCamera.mTarget.x = 0;
-    v1->mCamera.mTarget.y = 0x2000;
-    v1->mCamera.mTarget.z = 0;
-    SetNodeUpdateCallback(&v1->mCamera.mNode, func_ov022_0215a670);
-    v1->mDistance = 0x19000;
-    return v1;
+    camera = CreateOrbitCamera(heap);
+    camera->mCamera.mFovSin = FX_SinCosTable_[0x1c6];
+    camera->mCamera.mFovCos = FX_SinCosTable_[0x1c7];
+    camera->mCamera.mNear = 0x1000;
+    camera->mCamera.mFar = 0x2bc000;
+    camera->mCamera.mTarget.x = 0;
+    camera->mCamera.mTarget.y = 0x2000;
+    camera->mCamera.mTarget.z = 0;
+    SetNodeUpdateCallback(&camera->mCamera.mNode, UpdateRoadViewerCamera);
+    camera->mDistance = 0x19000;
+    return camera;
 }
 
-void func_ov022_0215a5fc(void *a0) {
-    UpdateModelAnims(a0);
+void UpdateRoadViewerDog(void *dog) {
+    UpdateModelAnims(dog);
 }
 
-void func_ov022_0215a5dc(struct ModelObject *a0) {
-    a0->mNsbtaAnims->mUnk_08 = *(&data_ov022_0215a740);
-    UpdateModelAnims(a0);
+void UpdateRoadViewerRoad(struct ModelObject *road) {
+    road->mNsbtaAnims->mUnk_08 = *(&gRoadViewerTexAnimPerFrame);
+    UpdateModelAnims(road);
 }
 
-void func_ov022_0215a598(struct ModelObject *a0) {
-    s32 *v1;
+void UpdateRoadViewerBlock(struct ModelObject *block) {
+    s32 *blockZ;
 
-    a0->mPos.z += data_ov022_0215a744;
-    v1 = &a0->mPos.z;
-    if (a0->mPos.z < -0xc8000) {
-        *v1 += 0x190000;
+    block->mPos.z += gRoadViewerBlockZPerFrame;
+    blockZ = &block->mPos.z;
+    if (block->mPos.z < ROAD_VIEWER_BLOCK_MIN_Z) {
+        *blockZ += ROAD_VIEWER_BLOCKS_LENGTH;
     }
-    UpdateModelAnims(a0);
+    UpdateModelAnims(block);
 }
 
-struct DisplaySettings *func_ov022_0215a4e8(NNSFndHeapHandle a0) {
-    struct DisplaySettings *v1;
-    struct DisplaySettingsDesc b16;
+struct DisplaySettings *CreateRoadViewerDisplay(NNSFndHeapHandle heap) {
+    struct DisplaySettings *settings;
+    struct DisplaySettingsDesc desc;
 
-    InitDisplaySettingsDesc(&b16);
-    b16.mMainDisplayMask = 1;
-    EnableMessageWindowPlanes(&b16);
-    b16.mMainBgMode = 0;
-    b16.mBankForBG = 0x20;
-    b16.mBankForTex = 3;
-    b16.mBankForTexPltt = 0x10;
-    b16.mBankForOBJ = 0x40;
-    b16.mDispMode = 1;
-    b16.mBg0As = 1;
-    b16.mBankForSubBG = 4;
-    v1 = CreateDisplaySettings(a0, &b16);
-    SetBg0Record(&v1->mMainBgRecords, 1, 0, 0, 1, 5, 1, 0);
-    SetMessageWindowBgs(v1);
-    return v1;
+    InitDisplaySettingsDesc(&desc);
+    desc.mMainDisplayMask = 1;
+    EnableMessageWindowPlanes(&desc);
+    desc.mMainBgMode = 0;
+    desc.mBankForBG = 0x20;
+    desc.mBankForTex = 3;
+    desc.mBankForTexPltt = 0x10;
+    desc.mBankForOBJ = 0x40;
+    desc.mDispMode = 1;
+    desc.mBg0As = 1;
+    desc.mBankForSubBG = 4;
+    settings = CreateDisplaySettings(heap, &desc);
+    SetBg0Record(&settings->mMainBgRecords, 1, 0, 0, 1, 5, 1, 0);
+    SetMessageWindowBgs(settings);
+    return settings;
 }
 
-struct View3d *func_ov022_0215a268(NNSFndHeapHandle a0) {
-    struct View3d *v5;
-    struct Unk020ca3a8 *v1;
-    struct Unk020ca3a8 *v2;
-    struct Unk020ca3a8 *v3;
-    void *v4;
-    struct GroupNode *v6;
-    struct ModelObject *v7;
-    struct Unk020c93d4 *v8;
-    s16 v9;
-    struct ModelObject *v11;
-    struct ModelObject *v12;
-    struct Unkov022_0215a268X b8;
-    struct View3dParams b16;
+struct View3d *CreateRoadViewerView3d(NNSFndHeapHandle heap) {
+    struct View3d *view;
+    struct Unk020ca3a8 *emptyRes;
+    struct Unk020ca3a8 *roadRes;
+    struct Unk020ca3a8 *vrRes;
+    void *newView;
+    struct GroupNode *groupNode;
+    struct ModelObject *road;
+    struct Unk020c93d4 *texAnim;
+    s16 i;
+    struct ModelObject *block;
+    struct ModelObject *dog;
+    struct RoadViewerBlockRes blockRes;
+    struct View3dParams params;
 
-    InitG3dManager(a0);
-    v1 = FindOrAddModelRes(a0, 0);
-    v2 = FindOrAddModelRes(a0, LoadNsbmdFile(a0, "/Field/RD_road_a.nsbmd"));
-    v3 = FindOrAddModelRes(a0, LoadNsbmdFile(a0, "/Field/RD_road_vr.nsbmd"));
-    b8.mUnk_00[0] = FindOrAddModelRes(a0, LoadNsbmdFile(a0, "/Field/RD_block_a.nsbmd"));
-    b8.mUnk_00[1] = FindOrAddModelRes(a0, LoadNsbmdFile(a0, "/Field/RD_block_b.nsbmd"));
-    LoadDogKeepArchive(a0);
-    data_ov022_0215a7c0->mUnk_08 = LoadDogAnm(a0, 0);
-    data_ov022_0215a7c0->mUnk_0c = LoadDogAnm(a0, 4);
+    InitG3dManager(heap);
+    emptyRes = FindOrAddModelRes(heap, NULL);
+    roadRes = FindOrAddModelRes(heap, LoadNsbmdFile(heap, "/Field/RD_road_a.nsbmd"));
+    vrRes = FindOrAddModelRes(heap, LoadNsbmdFile(heap, "/Field/RD_road_vr.nsbmd"));
+    blockRes.mModelRes[0] = FindOrAddModelRes(heap, LoadNsbmdFile(heap, "/Field/RD_block_a.nsbmd"));
+    blockRes.mModelRes[1] = FindOrAddModelRes(heap, LoadNsbmdFile(heap, "/Field/RD_block_b.nsbmd"));
+    LoadDogKeepArchive(heap);
+    gRoadViewer->mWaitAnm = LoadDogAnm(heap, 0);
+    gRoadViewer->mWalkAnm = LoadDogAnm(heap, 4);
     SetupModelResList();
-    InitView3dParams(&b16);
-    b16.mCameraCallback = (struct ObjectNode * (*) ()) func_ov022_0215a608;
-    v4 = CreateView3d(a0, &b16);
-    v5 = v4;
-    v6 = GetView3dNode(v4, 0);
-    AddChildNode(v6, CreateModelObject(a0, 0x88, v3));
-    v7 = CreateModelObject(a0, 0x88, v2);
-    SetNodeUpdateCallback(&v7->mNode, func_ov022_0215a5dc);
-    CreateModelNsbtaAnims(v7, a0, 1);
-    v8 = v7->mNsbtaAnims;
-    SetMatAnim(v8, LoadFirstFileEntry(a0, "/Field/RD_road_a.nsbta"));
-    v8->mUnk_08 = data_ov022_0215a740;
-    v8->mUnk_00 = 0;
-    AddChildNode(v6, &v7->mNode);
-    v9 = 0;
+    InitView3dParams(&params);
+    params.mCameraCallback = (struct ObjectNode * (*) ()) CreateRoadViewerCamera;
+    newView = CreateView3d(heap, &params);
+    view = newView;
+    groupNode = GetView3dNode(newView, 0);
+    AddChildNode(groupNode, CreateModelObject(heap, sizeof(struct ModelObject), vrRes));
+    road = CreateModelObject(heap, sizeof(struct ModelObject), roadRes);
+    SetNodeUpdateCallback(&road->mNode, UpdateRoadViewerRoad);
+    CreateModelNsbtaAnims(road, heap, 1);
+    texAnim = road->mNsbtaAnims;
+    SetMatAnim(texAnim, LoadFirstFileEntry(heap, "/Field/RD_road_a.nsbta"));
+    texAnim->mUnk_08 = gRoadViewerTexAnimPerFrame;
+    texAnim->mUnk_00 = 0;
+    AddChildNode(groupNode, &road->mNode);
+    i = 0;
     do {
-        v11 = CreateModelObject(a0, 0x88, b8.mUnk_00[v9 & 1]);
-        v11->mPos.z = v9 * 0x64000;
-        SetNodeUpdateCallback(&v11->mNode, func_ov022_0215a598);
-        AddChildNode(v6, &v11->mNode);
-        v9 = v9 + 1;
-    } while (v9 < 4);
-    v12 = CreateModelObject(a0, 0x88, v1);
-    data_ov022_0215a7c0->mUnk_04 = v12;
-    AddChildNode(v6, &v12->mNode);
-    SetModelEmission(v12, 0x2108);
-    CreateModelNsbcaAnims(v12, a0, 1);
-    SetModelNsbcaAnim(v12, data_ov022_0215a7c0->mUnk_0c);
-    SetNodeUpdateCallback(&v12->mNode, func_ov022_0215a5fc);
-    return v5;
+        block = CreateModelObject(heap, sizeof(struct ModelObject), blockRes.mModelRes[i & 1]);
+        block->mPos.z = i * ROAD_VIEWER_BLOCK_LENGTH;
+        SetNodeUpdateCallback(&block->mNode, UpdateRoadViewerBlock);
+        AddChildNode(groupNode, &block->mNode);
+        i = i + 1;
+    } while (i < ROAD_VIEWER_BLOCK_COUNT);
+    dog = CreateModelObject(heap, sizeof(struct ModelObject), emptyRes);
+    gRoadViewer->mDog = dog;
+    AddChildNode(groupNode, &dog->mNode);
+    SetModelEmission(dog, 0x2108);
+    CreateModelNsbcaAnims(dog, heap, 1);
+    SetModelNsbcaAnim(dog, gRoadViewer->mWalkAnm);
+    SetNodeUpdateCallback(&dog->mNode, UpdateRoadViewerDog);
+    return view;
 }
 
-void func_ov022_0215a180(void) {
-    void *v1;
-    struct DisplaySettings *v2;
-    struct Unkov022_0215a7c0B *v3;
-    struct Unk020068b4Z b0;
+void InitRoadViewer(void) {
+    void *heap;
+    struct DisplaySettings *settings;
+    struct RoadViewer *viewer;
+    struct Unk020068b4Z monitorParams;
 
-    v1 = GetHeap(GetCurrentHeapCall());
-    b0.mUnk_00 = 0xff;
-    b0.mUnk_02 = 0;
-    func_020068b4(v1, &b0);
-    func_020068b0(v1, 4);
+    heap = GetHeap(GetCurrentHeapCall());
+    monitorParams.mUnk_00 = 0xff;
+    monitorParams.mUnk_02 = 0;
+    func_020068b4(heap, &monitorParams);
+    func_020068b0(heap, 4);
     func_020066f0(0, func_02006890);
     func_020066f0(1, func_020067c8);
     func_020066f0(2, func_02006724);
     func_020066f0(3, func_ov022_0215a728);
-    v2 = func_ov022_0215a4e8(v1);
-    v3 = HeapAlloc(v1, 0x10);
-    v3->mUnk_00 = 0;
-    v3->mUnk_04 = 0;
-    v3->mUnk_08 = 0;
-    v3->mUnk_0c = 0;
-    data_ov022_0215a7c0 = v3;
-    InitDisplayFromSettings(v2);
-    data_ov022_0215a7c0->mUnk_00 = func_ov022_0215a268(v1);
-    func_020075b8(v1);
+    settings = CreateRoadViewerDisplay(heap);
+    viewer = HeapAlloc(heap, 0x10);
+    viewer->mView3d = NULL;
+    viewer->mDog = NULL;
+    viewer->mWaitAnm = NULL;
+    viewer->mWalkAnm = NULL;
+    gRoadViewer = viewer;
+    InitDisplayFromSettings(settings);
+    gRoadViewer->mView3d = CreateRoadViewerView3d(heap);
+    func_020075b8(heap);
     UploadMessageWindow();
     WaitIrqAndTurnOnDisplays();
 }
 
-void func_ov022_0215a164(void) {
-    DrawView3d(data_ov022_0215a7c0->mUnk_00);
+void UpdateRoadViewerWhileFading(void) {
+    DrawView3d(gRoadViewer->mView3d);
 }
 
-void func_ov022_0215a158(void) {
+void UploadRoadViewer(void) {
     NNS_GfdDoVramTransfer();
 }
 
-s32 func_ov022_0215a0a0(void) {
-    s32 v1;
+s32 RunRoadViewer(void) {
+    BOOL running;
 
-    v1 = 1;
-    func_ov022_0215a180();
+    running = TRUE;
+    InitRoadViewer();
     StartFadeToClear(0x1e);
     do {
         PrepareDisplayFrame();
-        DrawView3d(data_ov022_0215a7c0->mUnk_00);
+        DrawView3d(gRoadViewer->mView3d);
         if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
-            v1 = 0;
+            running = FALSE;
         }
         FinishDisplayFrame();
         NNS_GfdDoVramTransfer();
         RecordFrameTimes();
-    } while (v1 != 0);
+    } while (running != 0);
     StartFadeToFadedNegative(0x3c);
-    RunFramesUntilFaded(func_ov022_0215a164, func_ov022_0215a158);
+    RunFramesUntilFaded(UpdateRoadViewerWhileFading, UploadRoadViewer);
     ReleaseDogKeepArchive();
     ReleaseG3dManager();
     DisableAllBanksAndNullDisplaySettings();
     func_020075a4();
     func_02006894();
-    *(&data_ov022_0215a7c0) = 0;
+    *(&gRoadViewer) = NULL;
     return 0;
 }

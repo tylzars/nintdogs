@@ -72,7 +72,7 @@ const struct OverlayEntry gOverlayEntries[30] = {
     {19, (s32(*)()) RunTestRoom},
     {20, RunAccessoryViewer},
     {21, RunObjTest},
-    {22, func_ov022_0215a0a0},
+    {22, RunRoadViewer},
     {23, 0},
     {26, NopOverlayEntry26},
     {17, NopOverlayEntry17},
