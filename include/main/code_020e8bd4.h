@@ -16,7 +16,7 @@ struct FieldModeWork;
 struct ItemKey;
 struct NpcMessageId;
 struct NNSG2dCharacterData;
-struct Unkov004_0215ad34;
+struct WalkTilePos;
 struct WalkRoute;
 struct WalkMap;
 struct WalkRoutePlace;
@@ -27,7 +27,7 @@ struct NpcMessageId {
     /* 2 */ u16 mVariant;
 };
 
-struct Unkov004_0215ad34 {
+struct WalkTilePos {
     /* 0 */ u8 mX;
     /* 1 */ u8 mY;
 };
@@ -44,9 +44,9 @@ struct WalkRoute {
     /* 1264 */ u8 mScreenBlock2[0x800];
     /* 1a64 */ u8 mScreenBlock3[0x800];
     /* 2264 */ s32 mWalkedSteps;
-    /* 2268 */ struct Unkov004_0215ad34 mItemBoxSpots[4];
+    /* 2268 */ struct WalkTilePos mItemBoxSpots[4];
     /* 2270 */ s8 mItemBoxStates[5];
-    /* 2275 */ struct Unkov004_0215ad34 mRoadItemSpots[8];
+    /* 2275 */ struct WalkTilePos mRoadItemSpots[8];
     union {
         /* 2285 */ s8 mRoadItemPresent[8];
         /* 2285 */ s8 mRoadItemPresentPairs[4][2];
@@ -55,7 +55,7 @@ struct WalkRoute {
         /* 228d */ s8 mRoadItemStates[9];
         /* 228d */ s8 mRoadItemStatePairs[4][2];
     };
-    /* 2296 */ struct Unkov004_0215ad34 mMeetSpots[4];
+    /* 2296 */ struct WalkTilePos mMeetSpots[4];
     /* 229e */ s8 mMeetStates[4];
     /* 22a2 */ s8 mMeetIndex;
     /* 22a3 */ s8 mMeetLevel;
@@ -143,7 +143,7 @@ struct WalkMap {
     /* 33b9 */ u8 mResetButtonTimer;
     /* 33ba */ u8 mTrailIndex;
     /* 33bb */ s8 mTrailTimers[6];
-    /* 33c1 */ struct Unkov004_0215ad34 mTrailTiles[6];
+    /* 33c1 */ struct WalkTilePos mTrailTiles[6];
     /* 33cd */ u8 mIsEventReady;
     /* 33ce */ u8 pad_33ce[0x2];
     /* 33d0 */ void *mRects;

@@ -174,7 +174,7 @@ s32 InitNinlogoScreen(void) {
     u8 allocWork[16];
     u8 name[16];
     struct DisplaySettingsDesc params;
-    enum { func_ov009_0215a47c_enum } resFile;
+    enum { LOGO_RES_FILE_NONE } resFile;
 
     heap = GetHeap(GetCurrentHeapCall());
     heapGroup.mGroupId = 0xff;
@@ -211,7 +211,7 @@ s32 InitNinlogoScreen(void) {
     InitDisplayFromSettings(display);
     NNS_GfdInitFrmTexVramManager(4, 1);
     NNS_GfdInitFrmPlttVramManager(0x8000, 1);
-    resFile = func_ov009_0215a47c_enum;
+    resFile = LOGO_RES_FILE_NONE;
     NNS_G3dResDefaultSetup((NNSG3dResFileHeader *) resFile);
     modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) resFile);
     v20 = OFFSET_PTR(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);

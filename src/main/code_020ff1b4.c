@@ -370,7 +370,7 @@ void *LoadConsoleArchive(s32 archiveId) {
         if (!mountName) {
             slot->mMountName = gConsoleMountNames[slotIndex];
             archive = LoadArchiveToHeap(gConsoleArchives->mHeap, slot->mMountName, path);
-            slot->mUnk_04 = ((struct NNSFndArchive *) archive)->mArcBinary->mFileSize;
+            slot->mFileSize = ((struct NNSFndArchive *) archive)->mArcBinary->mFileSize;
             slot->mId = archiveId;
             slot->mArchive = archive;
             return archive;

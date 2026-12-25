@@ -61,7 +61,7 @@ void StartScriptLine(struct ScriptScene *scene, s32 lineId) {
         case 8:
             StartScriptLineMessage(scene, 2, 0x13ee, 1);
             scene->mTimeUpBlocked = 1;
-            scene->mUnk_234++;
+            scene->mThrowCount++;
             return;
         case 9:
             StartScriptLineMessage(scene, 2, 0x13ef, 1);

@@ -373,7 +373,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
             FormatDecimal(gPanel->mDsPointText.mUnk_18, gScriptNumberText);
             return gScriptNumberText;
         case 0x3000b:
-            FormatDecimal(GetScriptSceneWork(gConsole)->mUnk_234, gScriptNumberText);
+            FormatDecimal(GetScriptSceneWork(gConsole)->mThrowCount, gScriptNumberText);
             return gScriptNumberText;
         case 0x30009:
             FormatDecimal(GetScriptSceneWork(gConsole)->mDcPoints, gScriptNumberText);

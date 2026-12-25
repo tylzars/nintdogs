@@ -643,7 +643,7 @@ struct DogObject {
     /* 0a7 */ u8 mLessonVariant;
     /* 0a8 */ u8 mActionPending;
     /* 0a9 */ u8 mReturnState;
-    /* 0aa */ u8 mUnk_aa;
+    /* 0aa */ u8 mPromptKind;
     /* 0ab */ u8 mIsDecayForced;
     /* 0ac */ u8 mIsFirstPush;
     /* 0ad */ u8 mIsMouthAnimPending;
@@ -1107,7 +1107,7 @@ struct DogSaveData {
     };
     /* 64c */ u16 mCameraTargetSeconds;
     /* 64e */ u16 mPoints;
-    /* 650 */ struct DogReactionRecord mUnk_650[16];
+    /* 650 */ struct DogReactionRecord mReactionRecords[16];
     /* 7d0 */ struct DogContestRecord mDiscDogRecord;
     /* 7d6 */ u8 pad_7d6[0x2];
     /* 7d8 */ struct DogContestRecord mAgilityRecord;

@@ -57,7 +57,7 @@ struct ScriptScene {
     /* 00f0 */ struct SlidingCell mSlidingCells;
     /* 0100 */ u8 pad_100[0x130];
     /* 0230 */ s32 mTimeUpBlocked;
-    /* 0234 */ s32 mUnk_234;
+    /* 0234 */ s32 mThrowCount;
     /* 0238 */ s32 mDcPoints;
     /* 023c */ s32 mTimeUpLineStarted;
     /* 0240 */ s32 mWatchTimeLimit;

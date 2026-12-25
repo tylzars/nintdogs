@@ -35,9 +35,9 @@ struct WirelessSsid;
 
 // Measure channel results use mStateCode for the channel and mAid for its load.
 struct WirelessSsid {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ u8 mUnk_02;
+    /* 0 */ u8 mTagFirst;
+    /* 1 */ u8 mTagSecond;
+    /* 2 */ u8 mTagThird;
     /* 3 */ u8 pad_03[0x15];
 };
 

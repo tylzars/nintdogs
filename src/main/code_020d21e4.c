@@ -121,12 +121,12 @@ void RunMessageWindowDisplayCallback(void) {
     gMessageWindow->mDisplayCallback = NULL;
 }
 
-enum func_020d2c64_enum { func_020d2c64_enum_0 };
+enum EndWaitTimer { END_WAIT_TIMER_NONE };
 
 struct MessageWindow *OpenMessageWindow(s32 fileIndex, s32 messageIndex, s32 insertArg,
                                         u16 *(*insertCallback)(s32, s32), s32 isMainScreen) {
     struct MessageWindow *window;
-    enum func_020d2c64_enum zero;
+    enum EndWaitTimer zero;
 
     if (gMessageWindow->mState == 2) {
         if (gMessageWindow->mState == 2) {
@@ -134,7 +134,7 @@ struct MessageWindow *OpenMessageWindow(s32 fileIndex, s32 messageIndex, s32 ins
             gMessageWindow->mStateFrames = 0;
         }
     }
-    zero = func_020d2c64_enum_0;
+    zero = END_WAIT_TIMER_NONE;
     gMessageWindow->mNextIsMainScreen = (u16) isMainScreen;
     gMessageWindow->mFileIndex = fileIndex;
     gMessageWindow->mMessageId = messageIndex;

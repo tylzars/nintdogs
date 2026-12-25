@@ -494,7 +494,7 @@ void InitScriptScene(struct ScriptScene *state) {
     state->mSlideLevel = 0;
     state->mTalkKind = 0;
     state->mTimeUpBlocked = FALSE;
-    state->mUnk_234 = 0;
+    state->mThrowCount = 0;
     state->mDcPoints = 0;
     state->mWatchTimeLimit = FALSE;
     state->mWaitFrames = 0;

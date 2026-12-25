@@ -536,7 +536,7 @@ struct Clock3d {
 
 struct ArchiveSlot {
     /* 0 */ s32 mId;
-    /* 4 */ s32 mUnk_04;
+    /* 4 */ s32 mFileSize;
     /* 8 */ char *mMountName;
     /* c */ FSArchive *mArchive;
 };

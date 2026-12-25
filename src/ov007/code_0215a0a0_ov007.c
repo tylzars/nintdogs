@@ -51,9 +51,9 @@ void ReceiveP2pEndScanReply(WirelessMessage *reply) {
             SetP2pError(result, 0x1e);
             return;
         case P2P_STATE_CHILD:
-            gP2pConnectSsid.mUnk_00 = 3;
-            gP2pConnectSsid.mUnk_01 = 6;
-            gP2pConnectSsid.mUnk_02 = 0;
+            gP2pConnectSsid.mTagFirst = 3;
+            gP2pConnectSsid.mTagSecond = 6;
+            gP2pConnectSsid.mTagThird = 0;
             if (StartWirelessConnect(ReceiveP2pConnectReply, &gP2pConnectSsid, &connectResult) == 0) {
                 return;
             }

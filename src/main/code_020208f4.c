@@ -1133,7 +1133,7 @@ void SetupDogsForSleep(void) {
             for (i = 0; i < 3; i++) {
                 dog = GetVoiceDog_inline(i);
                 if (dog) {
-                    dog->mUnk_aa = 1;
+                    dog->mPromptKind = 1;
                     SetExitDogStat(dog, 6, 0x2710);
                     if (IsDogFreeForEvent_inline(dog)) {
                         dog->mActionPending = 1;
@@ -1192,7 +1192,7 @@ void UpdateDogFirstActionTimer(void) {
         if (dog && dog->mSaveData->mSettleProgress != 0 &&
             dog->mSaveData->mStats[2] <= gDogStat2Limits[dog->mSaveData->mTraits[1] - 1] + 0x3e8 &&
             IsDogFreeForEvent_inline(dog)) {
-            dog->mUnk_aa = 1;
+            dog->mPromptKind = 1;
             dog->mSaveDataPending = 1;
             dog->mSaveData->mStats[6] = 0x2710;
             switch (dog->mCurrentKind) {
@@ -2575,7 +2575,7 @@ void InitOrReleaseDog(struct DogLoader *loader, s32 isRelease) {
         dog->mTouchMoveFrames = 0;
         dog->mTouchStillLongFrames = 0;
         dog->mTouchStillFrames = 0;
-        dog->mUnk_aa = 0;
+        dog->mPromptKind = 0;
         ResetDogEmitterSlots(dog);
         RefreshTrickVoiceMasks(dog);
         for (i = 0; i < 3; i++) {
@@ -2594,7 +2594,7 @@ void InitOrReleaseDog(struct DogLoader *loader, s32 isRelease) {
                     otherTag = &otherSave->mOwnerTag;
                     ClearDateTime(&oldestTime);
                     for (record = 0; record < 0x10; record++) {
-                        struct DogReactionRecord *entry = &dog->mSaveData->mUnk_650[record];
+                        struct DogReactionRecord *entry = &dog->mSaveData->mReactionRecords[record];
 
                         if (entry != NULL) {
                             if (entry->mOwnerTag.mProfileId.mFirstWord == otherTag->mProfileId.mFirstWord &&
@@ -2614,7 +2614,7 @@ void InitOrReleaseDog(struct DogLoader *loader, s32 isRelease) {
                         }
                     }
                     if (found == 0) {
-                        struct DogReactionRecord *oldEntry = &dog->mSaveData->mUnk_650[oldestIndex];
+                        struct DogReactionRecord *oldEntry = &dog->mSaveData->mReactionRecords[oldestIndex];
 
                         if (oldEntry != NULL) {
                             vu16 z = 0;
@@ -2936,7 +2936,7 @@ void SaveDogReactionLevels(struct DogObject *dog) {
     for (otherIndex = 0; otherIndex < 3; otherIndex++) {
         otherDog = GetVoiceDog_inline(otherIndex);
         if (otherIndex != dog->mDogIndex && otherDog != NULL) {
-            record = dog->mSaveData->mUnk_650;
+            record = dog->mSaveData->mReactionRecords;
             for (recordIndex = 0; recordIndex < 0x10; recordIndex++) {
                 if (record != NULL) {
                     ownerTag = &otherDog->mSaveData->mOwnerTag;
@@ -3801,7 +3801,7 @@ void UpdateDogVoiceReaction(struct DogObject *dog) {
             if (heard < 0 || heard >= 20) {
                 return;
             }
-            dog->mUnk_aa = 2;
+            dog->mPromptKind = 2;
             RequestDogTrick(dog, heard, 0);
             break;
         case 3:
@@ -3811,7 +3811,7 @@ void UpdateDogVoiceReaction(struct DogObject *dog) {
             if (IsVoiceIgnoredState(dog)) {
                 return;
             }
-            dog->mUnk_aa = 2;
+            dog->mPromptKind = 2;
             SetVoiceDogAction(dog, 9, 0, 0);
             break;
         case 1: {
@@ -3827,7 +3827,7 @@ void UpdateDogVoiceReaction(struct DogObject *dog) {
                 isHolder = 1;
             }
             if (dog->mState >= 0x35e && dog->mState <= 0x3af) {
-                dog->mUnk_aa = 2;
+                dog->mPromptKind = 2;
                 SetVoiceDogAction(dog, 0x4b, 1, 1);
             } else if (isHolder != 0) {
                 s32 variant = 0;
@@ -3835,7 +3835,7 @@ void UpdateDogVoiceReaction(struct DogObject *dog) {
                 if (IsVoiceTrick1Slot(dog, heard)) {
                     variant = 1;
                 }
-                dog->mUnk_aa = 2;
+                dog->mPromptKind = 2;
                 RequestDelayedVoiceAction(dog, 3, variant, 0);
             } else {
                 ClearRecentTargets(dog);
@@ -3861,7 +3861,7 @@ void UpdateDogVoiceReaction(struct DogObject *dog) {
             if (IsVoiceTrick1Slot(dog, heard)) {
                 return;
             }
-            dog->mUnk_aa = 2;
+            dog->mPromptKind = 2;
             RequestDogTrick(dog, heard, 0);
             break;
         case 0:
@@ -3906,16 +3906,16 @@ void UpdateDogVoiceReaction(struct DogObject *dog) {
                     return;
                 }
                 if (isOwnItem != 0) {
-                    dog->mUnk_aa = 2;
+                    dog->mPromptKind = 2;
                     if (IsBusyForAction3(dog)) {
                         return;
                     }
                     RequestDelayedVoiceAction(dog, 3, hasHeardBit, PickVoiceDelay(dog));
                 } else if (isItemHeld != 0) {
-                    dog->mUnk_aa = 2;
+                    dog->mPromptKind = 2;
                     RequestDelayedVoiceAction(dog, 0, 0, PickVoiceDelay(dog));
                 } else if (isItemState3 != 0 || IsDogShowingCondition5(dog) || IsDogShowingCondition4(dog)) {
-                    dog->mUnk_aa = 2;
+                    dog->mPromptKind = 2;
                     if (IsBusyForAction2(dog)) {
                         return;
                     }
@@ -3926,18 +3926,18 @@ void UpdateDogVoiceReaction(struct DogObject *dog) {
             } else if (heard == -2 || heard == -5) {
                 if (dog->mDogIndex != gDogManager->mFocusDogIndex && (dog->mAction == 0x6f || dog->mAction <= 0)) {
                     if (heardFlag > 0) {
-                        dog->mUnk_aa = 2;
+                        dog->mPromptKind = 2;
                         RequestDogHeardReaction(dog);
                     } else {
-                        dog->mUnk_aa = 2;
+                        dog->mPromptKind = 2;
                         RequestDelayedVoiceAction(dog, 0, 0, PickVoiceDelay(dog));
                     }
                 } else if (HasVoiceDogAction(dog, 0xd, 1)) {
                     if (selectedDog == dog->mDogIndex) {
-                        dog->mUnk_aa = 2;
+                        dog->mPromptKind = 2;
                         SetVoiceDogAction(dog, 0xd, 3, 0);
                     } else {
-                        dog->mUnk_aa = 2;
+                        dog->mPromptKind = 2;
                         SetVoiceDogAction(dog, 0xd, 2, 0);
                     }
                 }
@@ -3948,7 +3948,7 @@ void UpdateDogVoiceReaction(struct DogObject *dog) {
                 if (heard < 0 || heard >= 20) {
                     return;
                 }
-                dog->mUnk_aa = 2;
+                dog->mPromptKind = 2;
                 RequestDogTrick(dog, heard, 0);
             }
             break;
@@ -4398,7 +4398,7 @@ void UpdateDogStatsPerSecond(struct DogObject *dog) {
     }
     item = GetItemOrNull_inline(gFieldControl->mItemIndex);
     if (item && (u16) (s16) (item->mStatus.mState - 4) <= 1 && dog->mDogIndex == item->mStatus.mHolderIndex) {
-        dog->mUnk_aa = 2;
+        dog->mPromptKind = 2;
         if (CanSetPerSecondAction(dog) == 0) {
             return;
         }
@@ -4407,7 +4407,7 @@ void UpdateDogStatsPerSecond(struct DogObject *dog) {
         dog->mAction = 3;
         dog->mActionVariant = 0;
     } else {
-        dog->mUnk_aa = 1;
+        dog->mPromptKind = 1;
         if (CanSetPerSecondAction(dog) == 0) {
             return;
         }
@@ -6934,16 +6934,16 @@ BOOL IsDogReacting(struct DogObject *dog) {
 
     state = dog->mState;
     if (state >= 0x309 && state <= 0x30e) {
-        return dog->mUnk_aa == 2;
+        return dog->mPromptKind == 2;
     }
     if (state >= 0x360 && state <= 0x37b) {
-        return dog->mUnk_aa == 2;
+        return dog->mPromptKind == 2;
     }
     if (state >= 0x3ba && state <= 0x3bf) {
-        return dog->mUnk_aa == 2;
+        return dog->mPromptKind == 2;
     }
     if (state >= 0x413 && state <= 0x41c) {
-        return dog->mUnk_aa == 2;
+        return dog->mPromptKind == 2;
     }
     return FALSE;
 }
@@ -13099,7 +13099,7 @@ s32 func_02026fc8(void) {
 }
 
 void ClearDogReaction(struct DogObject *dog) {
-    dog->mUnk_aa = 0;
+    dog->mPromptKind = 0;
 }
 
 s32 GetDogTouchedSpot(void *object) {
@@ -13138,7 +13138,7 @@ BOOL ShouldDogStopAttending(struct DogObject *dog) {
     if (mode == 2) {
         return FALSE;
     }
-    if (dog->mUnk_aa == 0) {
+    if (dog->mPromptKind == 0) {
         return TRUE;
     }
     if (dog->mTargetId != 0xa) {
@@ -15317,7 +15317,7 @@ BOOL StartDogTrickLesson(struct DogObject *dog) {
                     if (index != dogManager->mTrickDogIndex) {
                         otherDog = GetLessonDog_inline(dogManager, index);
                         if (otherDog != NULL) {
-                            otherDog->mUnk_aa = 0;
+                            otherDog->mPromptKind = 0;
                         }
                     }
                 }

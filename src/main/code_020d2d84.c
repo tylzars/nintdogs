@@ -37,7 +37,7 @@ static inline void QueuePromptRows(s32 isMainScreen, struct Unk0209b160B *screen
 
 BOOL PrintMessageWindow(struct MessageWindow *window) {
     s32 fileIndex;
-    enum { func_020d3bb0_enum } noRequest;
+    enum { PRINT_MESSAGE_SKIPPED } noRequest;
     u16 *text;
     struct SizedTextCanvas *canvas;
     s32 tagKind;
@@ -75,7 +75,7 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
     struct TagResult choiceResult;
 
     fileIndex = window->mFileIndex;
-    noRequest = func_020d3bb0_enum;
+    noRequest = PRINT_MESSAGE_SKIPPED;
     if (fileIndex == 0xffff) {
         return noRequest;
     }
