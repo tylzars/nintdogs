@@ -1,6 +1,6 @@
 #pragma once
 
-#include "archive_memory_load.h"
+#include "archive_header_check.h"
 #include "file_command_handlers.h"
 
 struct ArchiveBlockHeader {

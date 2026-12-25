@@ -1,4 +1,4 @@
-#include "archive_memory_load.h"
+#include "archive_header_check.h"
 
 u32 ArchiveHeaderMatches(NNSiFndArchiveHeader *header) {
     if (header->mSignature != ARCHIVE_HEADER_SIGNATURE) {

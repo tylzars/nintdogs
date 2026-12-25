@@ -1,7 +1,7 @@
 #pragma once
 
 #include "code_02071e20.h"
-#include "thread_creation_and_scheduling.h"
+#include "switch_thread_callback_setter.h"
 
 struct ExceptionContext;
 

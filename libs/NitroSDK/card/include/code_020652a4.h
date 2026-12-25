@@ -1,6 +1,6 @@
 #pragma once
 
-#include "thread_creation_and_scheduling.h"
+#include "switch_thread_callback_setter.h"
 
 // CARDiCommon.mPriority values that place the task thread next to the priority of the thread that starts a task.
 #define THREAD_PRIORITY_CALLER_MINUS_ONE 0x20

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "sound_capture_effect.h"
+#include "sound_capture_state_init.h"
 #include "code_0207fd18.h"
 
 struct EffectInfo {

@@ -9,7 +9,7 @@
 #include "code_0206906c.h"
 #include "code_0206a6b4.h"
 #include "geometry_render_state_2.h"
-#include "model_material_set.h"
+#include "current_matrix_read.h"
 
 s32 WaitIrqAndTurnOnDisplays(void) {
     s32 dispCnt;

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "power_management_commands.h"
+#include "power_callback_lists.h"
 #include "sound_stream_callback.h"
 
 // A stream. mActiveFlag is set while it is set up, mStartFlag while its timers run.

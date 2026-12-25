@@ -2,7 +2,7 @@
 #include "code_0207353c.h"
 #include "code_020737fc.h"
 #include "sound_fader.h"
-#include "finished_command_and_player_status.h"
+#include "channel_volume_from_decibels.h"
 
 NNSSndStrmPlayer sStrmPlayer[4];
 

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "thread_creation_and_scheduling.h"
+#include "switch_thread_callback_setter.h"
 
 extern OSThread gIdleThread;
 extern s32 OSi_RescheduleCount;

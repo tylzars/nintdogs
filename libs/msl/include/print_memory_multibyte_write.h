@@ -1,6 +1,6 @@
 #pragma once
 
-#include "stream_write_and_wide_string_conversion.h"
+#include "file_reset_buffer.h"
 
 #define FILE_KIND_NONE 0
 

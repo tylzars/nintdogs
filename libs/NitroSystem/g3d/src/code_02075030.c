@@ -9,7 +9,7 @@
 #include "geometry_clear_fog_and_matrix_stack.h"
 #include "registers.h"
 #include "background_pointer_getters.h"
-#include "model_material_set.h"
+#include "current_matrix_read.h"
 #include "data_0213cb68.h"
 #include "data_02151ec0.h"
 #include "fixed_divide_and_square_root.h"

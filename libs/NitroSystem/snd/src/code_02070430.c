@@ -1,7 +1,7 @@
 #include "code_020c4f10.h"
 #include "code_020c51d4.h"
 #include "code_020c514c.h"
-#include "finished_command_and_player_status.h"
+#include "channel_volume_from_decibels.h"
 #include "code_020c50ac.h"
 #include "code_020c50d4.h"
 #include "code_020c50fc.h"

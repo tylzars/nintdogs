@@ -1,6 +1,6 @@
 #pragma once
 
-#include "thread_creation_and_scheduling.h"
+#include "switch_thread_callback_setter.h"
 
 s32 FindFreeThreadId(void);
 void InsertThreadToList(OSThread *thread);

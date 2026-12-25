@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "power_management_commands.h"
+#include "power_callback_lists.h"
 
 #define PM_PXI_TAG 8
 #define PM_SHARED_FRAME_COUNT ((vu32 *) 0x027ffc3c)

@@ -2,7 +2,7 @@
 #include "code_0200615c.h"
 #include "code_0206a9a4.h"
 #include "code_020a60fc.h"
-#include "geometry_matrix_commands.h"
+#include "geometry_mtx44_load.h"
 #include "main/code_020e2a94.h"
 #include "main/code_020e3c30.h"
 #include "main/code_020ed8a0.h"

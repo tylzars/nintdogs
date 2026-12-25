@@ -1,6 +1,6 @@
 #pragma once
 
-#include "power_management_commands.h"
+#include "power_callback_lists.h"
 
 void PM_PrependPreSleepCallback(PMSleepCallbackInfo *info);
 void PM_AppendPostSleepCallback(PMSleepCallbackInfo *info);

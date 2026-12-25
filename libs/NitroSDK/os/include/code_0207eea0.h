@@ -1,6 +1,6 @@
 #pragma once
 
-#include "thread_creation_and_scheduling.h"
+#include "switch_thread_callback_setter.h"
 
 extern OSThreadQueue OSi_IrqThreadQueue;
 extern void (*OS_IRQTable[22])(void);

@@ -158,7 +158,7 @@ libs/NitroSDK/mic/src/code_020021f8.c:
     .text       start:0x020021f8 end:0x02002258
 
 // provisional: file name and boundaries
-libs/NitroSDK/pm/src/power_management_commands.c:
+libs/NitroSDK/pm/src/power_callback_lists.c:
     complete
     .text       start:0x02002258 end:0x0200231c
 
@@ -631,7 +631,7 @@ libs/msl/src/code_0205e884.c:
     .text       start:0x0205e884 end:0x0205e920
 
 // provisional: file name and boundaries
-libs/msl/src/stream_write_and_wide_string_conversion.c:
+libs/msl/src/file_reset_buffer.c:
     complete
     .text       start:0x0205e920 end:0x0205e954
 
@@ -785,7 +785,7 @@ libs/NitroSDK/wm/src/wireless_link_level_and_channels.c:
     .text       start:0x020643e8 end:0x02064414
 
 // provisional: file name and boundaries
-libs/NitroSDK/wm/src/wireless_state_connection_and_data_requests.c:
+libs/NitroSDK/wm/src/multiplay_buffer_size_query.c:
     complete
     .text       start:0x02064414 end:0x02064584
 
@@ -1187,7 +1187,7 @@ libs/NitroSDK/gx/src/background_pointer_getters.c:
     .text       start:0x0206a490 end:0x0206a4e4
 
 // provisional: file name and boundaries
-libs/NitroSDK/gx/src/geometry_matrix_commands.c:
+libs/NitroSDK/gx/src/geometry_mtx44_load.c:
     complete
     .text       start:0x0206a4e4 end:0x0206a500
 
@@ -1553,7 +1553,7 @@ libs/NitroSystem/snd/src/code_02071254.c:
     .bss        start:0x02150770 end:0x0215087c
 
 // provisional: file name and boundaries
-libs/NitroSystem/snd/src/sound_capture_effect.c:
+libs/NitroSystem/snd/src/sound_capture_state_init.c:
     complete
     .text       start:0x02071968 end:0x02071988
 
@@ -1846,7 +1846,7 @@ libs/NitroSystem/g3d/src/code_02077d30.c:
     .rodata     start:0x02129148 end:0x02129248
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/model_material_set.c:
+libs/NitroSystem/g3d/src/current_matrix_read.c:
     complete
     .text       start:0x02077e44 end:0x02077f1c
 
@@ -2247,7 +2247,7 @@ libs/NitroSystem/fnd/src/code_0207e154.c:
     .text       start:0x0207e154 end:0x0207e2b0
 
 // provisional: file name and boundaries
-libs/NitroSystem/fnd/src/archive_memory_load.c:
+libs/NitroSystem/fnd/src/archive_header_check.c:
     complete
     .text       start:0x0207e2b0 end:0x0207e2f4
 
@@ -2280,7 +2280,7 @@ libs/NitroSDK/dgt/src/code_0207eb80.c:
     .text       start:0x0207eb80 end:0x0207ec50
 
 // provisional: file name and boundaries
-libs/NitroSDK/os/src/interrupt_callbacks_and_enable_mask.c:
+libs/NitroSDK/os/src/dma2_interrupt_handler.c:
     complete
     .text       start:0x0207ec50 end:0x0207ec60
 
@@ -2379,7 +2379,7 @@ libs/NitroSDK/os/src/code_0207f39c.c:
     .text       start:0x0207f39c end:0x0207f3b0
 
 // provisional: file name and boundaries
-libs/NitroSDK/os/src/thread_creation_and_scheduling.c:
+libs/NitroSDK/os/src/switch_thread_callback_setter.c:
     complete
     .text       start:0x0207f3b0 end:0x0207f3e4
 
@@ -2825,7 +2825,7 @@ libs/NitroSDK/fs/src/code_02087e70.c:
     .text       start:0x02087e70 end:0x02087e90
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/file_open_read_and_seek.c:
+libs/NitroSDK/fs/src/file_cancel.c:
     complete
     .text       start:0x02087e90 end:0x02087edc
 
@@ -3600,7 +3600,7 @@ libs/NitroSDK/snd/src/code_020c5ce8.c:
     .bss        start:0x02158ac0 end:0x02158ac4
 
 // provisional: file name and boundaries
-libs/NitroSDK/snd/src/finished_command_and_player_status.c:
+libs/NitroSDK/snd/src/channel_volume_from_decibels.c:
     complete
     .text       start:0x020c5d98 end:0x020c5e0c
     .rodata     start:0x0212c608 end:0x0212c9dc

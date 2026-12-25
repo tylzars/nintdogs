@@ -2,7 +2,7 @@
 #include "code_02065194.h"
 #include "code_02073090.h"
 #include "code_02087f84.h"
-#include "file_open_read_and_seek.h"
+#include "file_cancel.h"
 #include "reentrant_thread_mutex.h"
 
 NNSFndList sStrmCommandList;

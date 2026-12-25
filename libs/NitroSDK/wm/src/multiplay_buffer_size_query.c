@@ -1,4 +1,4 @@
-#include "wireless_state_connection_and_data_requests.h"
+#include "multiplay_buffer_size_query.h"
 #include "code_020647a0.h"
 
 void DC_InvalidateRange(void *startAddr, u32 nBytes);
