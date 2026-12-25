@@ -1,7 +1,7 @@
 #pragma once
 
-#include "main/code_02107b64.h"
-#include "main/code_021081f0.h"
+#include "Menu/touch_button_and_slide.h"
+#include "Menu/cell_slide_start.h"
 
 struct CompeSelectScene {
     /* 0000 */ s32 mStateFrames;

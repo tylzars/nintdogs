@@ -5,9 +5,9 @@
 #include "main/code_020cbdac.h"
 #include "main/code_020d2aa8.h"
 #include "main/code_020ed0ac.h"
-#include "main/code_020ed8a0.h"
-#include "main/code_020d44f4.h"
-#include "main/code_020ee564.h"
+#include "Menu/console_frame_update.h"
+#include "Menu/message_window_slides.h"
+#include "Menu/console_scene_switching.h"
 #include "Field/field_state_control.h"
 
 void InitMessageTestScene(struct MessageTestScene *scene) {

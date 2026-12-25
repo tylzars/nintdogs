@@ -5,9 +5,9 @@
 #include "main/code_020f48ec.h"
 #include "main/code_020f6cd8.h"
 #include "main/code_020f7694.h"
-#include "main/code_020f94a4.h"
+#include "Menu/kept_button_slides.h"
 #include "Contest/dog_show_trick_result.h"
-#include "main/code_020ee564.h"
+#include "Menu/console_scene_switching.h"
 #include "main/code_020f6a4c.h"
 
 #define TALK_KIND_NONE 0

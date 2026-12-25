@@ -1,8 +1,8 @@
 #include "main/code_02109614.h"
 #include "code_0200658c.h"
 #include "main/code_020f48ec.h"
-#include "main/code_020ff0dc.h"
-#include "main/code_020ee564.h"
+#include "Menu/console_file_lookup.h"
+#include "Menu/console_scene_switching.h"
 
 struct PanelHandlers gScriptNextHandlers = {InitScriptNext,        NopAdvanceScriptNext,   SetupScriptNextMain,
                                             AdvanceScriptNextMain, NopSetupScriptNextOpen, AdvanceScriptNextOpen,

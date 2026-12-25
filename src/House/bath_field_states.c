@@ -6,8 +6,8 @@
 #include "ov004/code_0215a0a0_ov004.h"
 #include "House/bath_body_washing.h"
 #include "Item/brush_item.h"
-#include "main/code_020d44f4.h"
-#include "main/code_020ee564.h"
+#include "Menu/message_window_slides.h"
+#include "Menu/console_scene_switching.h"
 #include "code_02006fd8.h"
 
 #define NEXT_ACTIVITY_QUIT 1

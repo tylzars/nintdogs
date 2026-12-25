@@ -8,12 +8,12 @@
 #include "Field/field_state_entry.h"
 #include "Field/field_item_load_request.h"
 #include "Contest/disc_contest_results.h"
-#include "main/code_020f94a4.h"
+#include "Menu/kept_button_slides.h"
 #include "registers.h"
 #include "Item/item_object_manager.h"
 #include "main/code_020d8594.h"
 #include "Field/field_mode_work.h"
-#include "main/code_020f83fc.h"
+#include "Menu/console_scene_requests.h"
 #include "code_02002e40.h"
 
 #define KENNEL_INTRO_STATE_START 0

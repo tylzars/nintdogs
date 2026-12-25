@@ -12,7 +12,7 @@
 #include "main/code_020d2aa8.h"
 #include "main/code_020e7f0c.h"
 #include "vram_transfer_queue.h"
-#include "main/code_020d44f4.h"
+#include "Menu/message_window_slides.h"
 #include "Field/field_state_control.h"
 
 struct SaveScreen *gSaveScreen;

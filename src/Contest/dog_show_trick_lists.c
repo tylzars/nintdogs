@@ -2,7 +2,7 @@
 #include "Dog/dog_particle_emitters.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "main/code_020e5be4.h"
-#include "main/code_020f83fc.h"
+#include "Menu/console_scene_requests.h"
 #include "Contest/dog_show_cues.h"
 #include "Contest/contest_panel_cues.h"
 #include "tick_counter_timer_reservation.h"

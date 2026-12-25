@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/code_021081f0.h"
+#include "Menu/cell_slide_start.h"
 
 struct TitleScene {
     /* 00 */ s32 mVariant;

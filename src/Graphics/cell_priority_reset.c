@@ -1,5 +1,5 @@
 #include "Graphics/cell_priority_reset.h"
-#include "main/code_020ee564.h"
+#include "Menu/console_scene_switching.h"
 
 static inline void FillCellPriorities_inline(struct CellState *state, s32 value) {
     s32 i;

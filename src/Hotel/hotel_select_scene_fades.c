@@ -1,8 +1,8 @@
 #include "Hotel/hotel_select_scene_fades.h"
 #include "main/code_020d2aa8.h"
-#include "main/code_020ed8a0.h"
-#include "main/code_020ee564.h"
-#include "main/code_02101448.h"
+#include "Menu/console_frame_update.h"
+#include "Menu/console_scene_switching.h"
+#include "Menu/dog_select_scene.h"
 
 void UpdateHotelSelectSceneEnter(struct HotelSelectScene *scene) {
     s32 i;

@@ -3,7 +3,7 @@
 #include "Graphics/cell_state_and_picking.h"
 #include "Graphics/cell_layout_geometry.h"
 #include "main/code_021228f4.h"
-#include "main/code_021081f0.h"
+#include "Menu/cell_slide_start.h"
 #include "main/code_020cd9f0.h"
 
 const u8 gFriendInfoButtonCellId[4] = {0x37, 0, 0, 0};

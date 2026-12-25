@@ -8,11 +8,11 @@
 #include "Contest/disc_contest_results.h"
 #include "main/code_020e5be4.h"
 #include "Contest/dog_show_trick_lists.h"
-#include "main/code_020f83fc.h"
+#include "Menu/console_scene_requests.h"
 #include "Contest/dog_show_cues.h"
 #include "Contest/contest_panel_cues.h"
 #include "Field/field_state_control.h"
-#include "main/code_020fadd4.h"
+#include "Menu/panel_switching.h"
 
 static inline s16 SumJudgePoints_inline(struct DogShowModeWork *work, s16 judge) {
     s16 total;

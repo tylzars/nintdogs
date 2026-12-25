@@ -1,10 +1,10 @@
 #include "Contest/agility_finish_panel.h"
-#include "main/code_020ff0dc.h"
+#include "Menu/console_file_lookup.h"
 #include "Graphics/cell_state_and_picking.h"
 #include "Graphics/cell_layer_resources.h"
 #include "Item/wind_up_toy_item.h"
-#include "main/code_020fadd4.h"
-#include "main/code_020ed274.h"
+#include "Menu/panel_switching.h"
+#include "Menu/console_resource_loading.h"
 
 struct PanelHandlers gSlidingCountTextPanelHandlers = {
     InitCountText,         NopCountTextAdvance,  NopCountTextSetupMain, NopCountTextMain,

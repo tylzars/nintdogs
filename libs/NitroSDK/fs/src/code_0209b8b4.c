@@ -5,16 +5,16 @@
 #include "code_0209be34.h"
 #include "code_0209d0ac.h"
 #include "main/code_020d2aa8.h"
-#include "main/code_020ed8a0.h"
-#include "main/code_020f3ca0.h"
-#include "main/code_0211a420.h"
-#include "main/code_020d44f4.h"
+#include "Menu/console_frame_update.h"
+#include "Menu/keep_item_display.h"
+#include "Menu/item_model_view.h"
+#include "Menu/message_window_slides.h"
 #include "Field/field_loading.h"
 #include "main/code_020d8594.h"
 #include "Field/field_mode_work.h"
-#include "main/code_020ee564.h"
+#include "Menu/console_scene_switching.h"
 #include "Field/field_state_control.h"
-#include "main/code_02101448.h"
+#include "Menu/dog_select_scene.h"
 
 void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
     s32 state;

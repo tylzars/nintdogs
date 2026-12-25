@@ -1,8 +1,8 @@
 #include "Hotel/hotel_select_scene_setup.h"
 #include "main/code_020d2aa8.h"
-#include "main/code_02101448.h"
+#include "Menu/dog_select_scene.h"
 #include "Hotel/hotel_select_scene.h"
-#include "main/code_020d44f4.h"
+#include "Menu/message_window_slides.h"
 #include "Field/field_state_control.h"
 
 void NopHotelSelectSceneBeforeTransfer(void) {}

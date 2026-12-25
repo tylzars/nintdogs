@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_0209fc40.h"
+#include "Menu/scroll_list_state.h"
 
 struct HotelSelectScene;
 

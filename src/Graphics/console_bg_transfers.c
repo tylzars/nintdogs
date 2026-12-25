@@ -1,9 +1,9 @@
 #include "graphics_init_and_modes.h"
-#include "main/code_02103da8.h"
+#include "Menu/wallpaper_scene.h"
 #include "vram_transfer_queue.h"
 #include "registers.h"
 #include "Graphics/bg_transfer_types.h"
-#include "main/code_020ee564.h"
+#include "Menu/console_scene_switching.h"
 
 void SetupSubBg123Chars16Kb(struct BgImage *image) {
     SetupSubBg12Chars16Kb(image);

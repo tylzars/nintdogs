@@ -1,14 +1,14 @@
 #include "main/code_020eeffc.h"
-#include "main/code_020ef7b8.h"
+#include "Menu/main_menu_scene.h"
 #include "code_020039b8.h"
-#include "main/code_020ed8a0.h"
+#include "Menu/console_frame_update.h"
 #include "main/code_020f18dc.h"
 #include "main/code_020f48ec.h"
-#include "main/code_020f94a4.h"
-#include "main/code_020ff0dc.h"
-#include "main/code_020ee564.h"
+#include "Menu/kept_button_slides.h"
+#include "Menu/console_file_lookup.h"
+#include "Menu/console_scene_switching.h"
 #include "Field/field_state_control.h"
-#include "main/code_02101448.h"
+#include "Menu/dog_select_scene.h"
 
 u16 gMapButtonCells4[2] = {4, 0xffff};
 u16 gMapButtonCells1[2] = {1, 0xffff};

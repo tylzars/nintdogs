@@ -3,8 +3,8 @@
 #include "main/code_020cf19c.h"
 #include "Field/field_item_load_request.h"
 #include "Field/field_item_menu_states.h"
-#include "main/code_020f94a4.h"
-#include "main/code_020ee564.h"
+#include "Menu/kept_button_slides.h"
+#include "Menu/console_scene_switching.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "Item/item_object_manager.h"
 

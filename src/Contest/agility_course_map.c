@@ -15,7 +15,7 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 #include "Field/field_state_control.h"
-#include "main/code_020ee564.h"
+#include "Menu/console_scene_switching.h"
 #include "Graphics/cell_layout_drawing.h"
 
 const s8 gAgiMapNumberOffsets[5][8][2][2] = {{{{0, -10}, {0, 10}},

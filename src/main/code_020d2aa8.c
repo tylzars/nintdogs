@@ -29,7 +29,7 @@
 #include "ov028/code_0215a0a0_ov028.h"
 #include "Contest/contest_console_screen.h"
 #include "overlay_load_start_and_unload.h"
-#include "main/code_020d44f4.h"
+#include "Menu/message_window_slides.h"
 #include "code_02002e40.h"
 #include "aligned_text_draw.h"
 #include "font_canvas_glyph_draw.h"

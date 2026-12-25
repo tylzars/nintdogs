@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/code_020f83fc.h"
+#include "Menu/console_scene_requests.h"
 
 struct RecycleGroupScene {
     /* 0000 */ s32 mStateFrames;

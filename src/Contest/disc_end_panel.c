@@ -1,5 +1,5 @@
-#include "main/code_020ed274.h"
-#include "main/code_020fadd4.h"
+#include "Menu/console_resource_loading.h"
+#include "Menu/panel_switching.h"
 
 struct PanelHandlers gDcEndPanelHandlers = {InitDcEndPanel,           NopAdvanceDcEndPanel,   NopSetupDcEndPanelMain,
                                             NopAdvanceDcEndPanelMain, NopSetupDcEndPanelOpen, AdvanceDcEndPanelOpen,

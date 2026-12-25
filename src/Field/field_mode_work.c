@@ -1,7 +1,7 @@
 #include "code_020033f8.h"
 #include "Graphics/brightness_fades.h"
 #include "Graphics/display_settings_setup.h"
-#include "main/code_020d44f4.h"
+#include "Menu/message_window_slides.h"
 #include "Field/field_item_return.h"
 #include "Field/kennel_intro_states.h"
 #include "Contest/disc_contest_results.h"

@@ -1,9 +1,9 @@
 #include "Contest/time_up_panel.h"
-#include "main/code_020fadd4.h"
-#include "main/code_020ff0dc.h"
+#include "Menu/panel_switching.h"
+#include "Menu/console_file_lookup.h"
 #include "Graphics/cell_state_and_picking.h"
 #include "Graphics/cell_layer_resources.h"
-#include "main/code_020ed274.h"
+#include "Menu/console_resource_loading.h"
 
 struct PanelHandlers gCountTxtPanelHandlers = {
     InitCountTxtPanel,         NopAdvanceCountTxtPanel,  NopSetupCountTxtPanelMain, NopAdvanceCountTxtPanelMain,

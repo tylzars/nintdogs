@@ -13,8 +13,8 @@
 #include "Contest/agility_obstacle_lookups.h"
 #include "Contest/agility_map_numbers.h"
 #include "tick_counter_timer_reservation.h"
-#include "main/code_020d44f4.h"
-#include "main/code_020ee564.h"
+#include "Menu/message_window_slides.h"
+#include "Menu/console_scene_switching.h"
 #include "Field/field_state_control.h"
 #include "code_0208cc84.h"
 

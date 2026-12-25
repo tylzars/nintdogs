@@ -10,12 +10,12 @@
 #include "Field/field_state_control.h"
 #include "Field/tutorial_start_states.h"
 #include "Field/field_info_states.h"
-#include "main/code_020f30a4.h"
-#include "main/code_020f94a4.h"
-#include "main/code_020fc540.h"
+#include "Menu/keep_button_update.h"
+#include "Menu/kept_button_slides.h"
+#include "Menu/keyboard_scene_fades.h"
 #include "main/code_020fe530.h"
-#include "main/code_020fc67c.h"
-#include "main/code_020d44f4.h"
+#include "Menu/keyboard_roman_input.h"
+#include "Menu/message_window_slides.h"
 #include "main/code_020cab80.h"
 
 // Runs the new puppy tutorial: naming the dog and teaching it its first trick.

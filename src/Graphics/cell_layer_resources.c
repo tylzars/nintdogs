@@ -1,6 +1,6 @@
 #include "Graphics/oam_cell_loading.h"
 #include "Graphics/cell_layout_geometry.h"
-#include "main/code_020ee564.h"
+#include "Menu/console_scene_switching.h"
 #include "code_0209d0ac.h"
 #include "layout_label_position.h"
 

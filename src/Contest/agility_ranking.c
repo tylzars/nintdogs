@@ -7,7 +7,7 @@
 #include "Field/field_state_control.h"
 #include "Contest/disc_contest_results.h"
 #include "Contest/agility_run_states.h"
-#include "main/code_020f83fc.h"
+#include "Menu/console_scene_requests.h"
 #include "Contest/contest_panel_cues.h"
 #include "Contest/agility_obstacle_lookups.h"
 

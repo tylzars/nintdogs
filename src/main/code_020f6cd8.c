@@ -2,7 +2,7 @@
 #include "Dog/dog_manager_and_behavior.h"
 #include "main/code_020ce6d0.h"
 #include "Contest/disc_contest_results.h"
-#include "main/code_020f94a4.h"
+#include "Menu/kept_button_slides.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
 #include "main/code_020cce14.h"
@@ -11,7 +11,7 @@
 #include "main/code_020f7694.h"
 #include "Dog/npc_dog_table.h"
 #include "Field/field_loading.h"
-#include "main/code_020ee564.h"
+#include "Menu/console_scene_switching.h"
 #include "main/code_020cab80.h"
 #include "Contest/dog_show_cues.h"
 

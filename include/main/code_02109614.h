@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/code_02107b64.h"
+#include "Menu/touch_button_and_slide.h"
 
 struct ScriptNextScreen {
     /* 00 */ s32 mUnk_00;

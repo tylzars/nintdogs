@@ -22,7 +22,7 @@
 #include "Graphics/material_animation_setup.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
-#include "main/code_020d44f4.h"
+#include "Menu/message_window_slides.h"
 #include "code_020c089c.h"
 #include "Dog/dog_anim_buffer_pool.h"
 #include "main/code_020e5984.h"

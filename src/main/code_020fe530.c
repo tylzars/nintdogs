@@ -1,10 +1,10 @@
 #include "main/code_020fe530.h"
-#include "main/code_020fea64.h"
+#include "Menu/item_group_scene.h"
 #include "layout_rect_hit_test.h"
 #include "main/code_020f18dc.h"
-#include "main/code_020fda08.h"
-#include "main/data_02146408.h"
-#include "main/code_020ee564.h"
+#include "Menu/keyboard_layout_setup.h"
+#include "Menu/keyboard_char_tables.h"
+#include "Menu/console_scene_switching.h"
 
 struct SceneHandlers gItemGroupSceneHandlers = {0,
                                                 'Grp@',

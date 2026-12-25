@@ -2,8 +2,8 @@
 #include "main/code_020cab80.h"
 #include "main/code_020cad58.h"
 #include "main/code_020d2aa8.h"
-#include "main/code_020f11f4.h"
-#include "main/code_020f30a4.h"
+#include "Menu/info_screen_scene.h"
+#include "Menu/keep_button_update.h"
 #include "wide_string_functions.h"
 
 struct TextBoxPool *gTextBoxPool;

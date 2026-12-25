@@ -10,9 +10,9 @@
 #include "main/code_020ce6d0.h"
 #include "Field/field_state_control.h"
 #include "Field/field_state_entry.h"
-#include "main/code_020fc540.h"
+#include "Menu/keyboard_scene_fades.h"
 #include "registers.h"
-#include "main/code_020ee564.h"
+#include "Menu/console_scene_switching.h"
 #include "vram_bank_assign.h"
 #include "main/code_020cab80.h"
 

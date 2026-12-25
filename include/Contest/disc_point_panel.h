@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Field/tutorial_start_states.h"
-#include "main/code_020fadd4.h"
+#include "Menu/panel_switching.h"
 
 struct DcPointPanel {
     /* 000 */ s32 mUnk_00;

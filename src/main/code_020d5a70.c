@@ -15,7 +15,7 @@
 #include "main/code_020cbdac.h"
 #include "main/code_020d0928.h"
 #include "main/code_020d2aa8.h"
-#include "main/code_020d44f4.h"
+#include "Menu/message_window_slides.h"
 #include "main/code_020d4d94.h"
 #include "code_02002e40.h"
 #include "main/code_020c8c80.h"

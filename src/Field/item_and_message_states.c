@@ -14,7 +14,7 @@
 #include "House/home_field_states.h"
 #include "Contest/agility_map_scene.h"
 #include "ov004/code_0215a0a0_ov004.h"
-#include "main/code_020d44f4.h"
+#include "Menu/message_window_slides.h"
 #include "Item/item_object_manager.h"
 
 #define KENNEL_WORK_PICK_DOG 0xf00

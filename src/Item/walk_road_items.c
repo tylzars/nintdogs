@@ -1,5 +1,5 @@
 #include "Item/walk_road_items.h"
-#include "main/code_021247cc.h"
+#include "Menu/best_records_cells.h"
 #include "code_020033f8.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "Item/item_update_and_draw.h"

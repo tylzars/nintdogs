@@ -7,7 +7,7 @@
 #include "ov004/code_0215a0a0_ov004.h"
 #include "tick_counter_timer_reservation.h"
 #include "Dog/npc_dog_table.h"
-#include "main/code_020ee564.h"
+#include "Menu/console_scene_switching.h"
 #include "main/code_020cab80.h"
 
 #define NPC_TOPIC_TRAIT 0

@@ -4,12 +4,12 @@
 #include "main/code_020d2aa8.h"
 #include "Field/field_state_control.h"
 #include "main/code_020e8aac.h"
-#include "main/code_020f94a4.h"
+#include "Menu/kept_button_slides.h"
 #include "main/code_0210a4f4.h"
 #include "ov004/code_0215a0a0_ov004.h"
 #include "Dog/npc_dog_table.h"
-#include "main/code_020d44f4.h"
-#include "main/code_020ee564.h"
+#include "Menu/message_window_slides.h"
+#include "Menu/console_scene_switching.h"
 #include "Dog/dog_manager_and_behavior.h"
 
 u16 *GetWalkMeetMessageInsert(s32 tag, s32 variant) {

@@ -1,5 +1,5 @@
 #include "main/code_020f130c.h"
-#include "main/code_020f11f4.h"
+#include "Menu/info_screen_scene.h"
 #include "layout_label_position.h"
 #include "main/code_020cab80.h"
 #include "main/code_020cad58.h"

@@ -4,9 +4,9 @@
 #include "layout_rect_hit_test.h"
 #include "code_0208cc84.h"
 #include "code_0208e824.h"
-#include "main/code_020f94a4.h"
+#include "Menu/kept_button_slides.h"
 #include "ov001/code_0215ae1c.h"
-#include "main/code_020ee564.h"
+#include "Menu/console_scene_switching.h"
 
 void UpdateTrainingState(void) {
     s32 button;

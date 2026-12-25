@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Field/tutorial_start_states.h"
-#include "main/code_021081f0.h"
+#include "Menu/cell_slide_start.h"
 
 struct DogShowJudgeScreen {
     /* 000 */ s32 mUnk_00;

@@ -3,9 +3,9 @@
 #include "main/code_020d2aa8.h"
 #include "Field/field_state_control.h"
 #include "Field/field_state_entry.h"
-#include "main/code_020f94a4.h"
-#include "main/code_020d44f4.h"
-#include "main/code_020ee564.h"
+#include "Menu/kept_button_slides.h"
+#include "Menu/message_window_slides.h"
+#include "Menu/console_scene_switching.h"
 
 void UpdateCompeSelectState(struct FieldControl *control) {
     switch (control->mStep) {

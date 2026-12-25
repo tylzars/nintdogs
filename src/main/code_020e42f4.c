@@ -14,10 +14,10 @@
 #include "House/bath_field_states.h"
 #include "main/code_020e5504.h"
 #include "main/code_020e8bd4.h"
-#include "main/code_020f94a4.h"
+#include "Menu/kept_button_slides.h"
 #include "Field/field_loading.h"
-#include "main/code_020d44f4.h"
-#include "main/code_020ee564.h"
+#include "Menu/message_window_slides.h"
+#include "Menu/console_scene_switching.h"
 #include "main/code_020c8c80.h"
 #include "main/code_020cab80.h"
 

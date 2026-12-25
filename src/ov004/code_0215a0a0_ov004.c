@@ -10,7 +10,7 @@
 #include "Dog/dog_archive_streaming.h"
 #include "Field/field_loading.h"
 #include "main/code_0211c830.h"
-#include "main/code_0211e104.h"
+#include "Menu/owner_info_fades.h"
 #include "tick_counter_timer_reservation.h"
 #include "vram_transfer_queue.h"
 #include "registers.h"

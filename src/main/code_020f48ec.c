@@ -1,7 +1,7 @@
 #include "main/code_020f48ec.h"
 #include "code_0208cc84.h"
 #include "code_0208e824.h"
-#include "main/code_020ee564.h"
+#include "Menu/console_scene_switching.h"
 
 void PlayCommonSoundWrapper(s32 index) {
     PlayCommonSound(index);

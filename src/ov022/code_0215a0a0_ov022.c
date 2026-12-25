@@ -12,7 +12,7 @@
 #include "main/code_020c8c80.h"
 #include "Graphics/material_animation_setup.h"
 #include "Graphics/model_object_setup.h"
-#include "main/code_020d44f4.h"
+#include "Menu/message_window_slides.h"
 #include "vram_transfer_queue.h"
 #include "sin_cos_table.h"
 #include "vram_bank_assign.h"

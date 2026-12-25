@@ -1,10 +1,10 @@
 #include "code_0209f9c0.h"
 #include "main/code_020d2aa8.h"
 #include "main/code_020f18dc.h"
-#include "main/code_020f94a4.h"
-#include "main/code_020ff0dc.h"
+#include "Menu/kept_button_slides.h"
+#include "Menu/console_file_lookup.h"
 #include "code_0209f674.h"
-#include "main/code_020ee564.h"
+#include "Menu/console_scene_switching.h"
 #include "Field/field_state_control.h"
 
 void InitRecycleGroupScene(struct RecycleGroupScene *scene) {

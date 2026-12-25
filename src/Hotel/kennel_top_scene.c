@@ -3,17 +3,17 @@
 #include "code_0209a5a0.h"
 #include "color_blend_and_background_affine.h"
 #include "main/code_020d2aa8.h"
-#include "main/code_020ed8a0.h"
-#include "main/code_020f94a4.h"
-#include "main/code_020ff0dc.h"
+#include "Menu/console_frame_update.h"
+#include "Menu/kept_button_slides.h"
+#include "Menu/console_file_lookup.h"
 #include "registers.h"
-#include "main/code_020d44f4.h"
+#include "Menu/message_window_slides.h"
 #include "Field/field_loading.h"
 #include "main/code_020d8594.h"
 #include "Field/field_mode_work.h"
-#include "main/code_020ee564.h"
+#include "Menu/console_scene_switching.h"
 #include "Field/field_state_control.h"
-#include "main/code_02101448.h"
+#include "Menu/dog_select_scene.h"
 
 #define KENNEL_TOP_STATE_FADE_CELL_2 0
 #define KENNEL_TOP_STATE_FADE_CELL_0 1

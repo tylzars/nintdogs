@@ -4,11 +4,11 @@
 #include "main/code_020d2aa8.h"
 #include "Field/field_state_control.h"
 #include "Field/field_state_entry.h"
-#include "main/code_020fc540.h"
+#include "Menu/keyboard_scene_fades.h"
 #include "main/code_020fe530.h"
-#include "main/code_020d44f4.h"
+#include "Menu/message_window_slides.h"
 #include "main/code_020cab80.h"
-#include "main/code_020fc67c.h"
+#include "Menu/keyboard_roman_input.h"
 
 #pragma explicit_zero_data on
 u16 gEmptyTrickText[2] = {0, 0};

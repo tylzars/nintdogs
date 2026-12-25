@@ -4,7 +4,7 @@
 #include "main/code_020d2aa8.h"
 #include "main/code_020f240c.h"
 #include "vram_transfer_queue.h"
-#include "main/code_020ee564.h"
+#include "Menu/console_scene_switching.h"
 
 static inline s32 FindObjTextBoxIndex(s32 key) {
     s32 found;

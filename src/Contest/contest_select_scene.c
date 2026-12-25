@@ -1,12 +1,12 @@
 #include "Contest/contest_select_scene.h"
 #include "code_020039b8.h"
 #include "code_0200658c.h"
-#include "main/code_020ed8a0.h"
+#include "Menu/console_frame_update.h"
 #include "main/code_020f48ec.h"
-#include "main/code_020f94a4.h"
-#include "main/code_020ff0dc.h"
+#include "Menu/kept_button_slides.h"
+#include "Menu/console_file_lookup.h"
 #include "Graphics/cell_layout_geometry.h"
-#include "main/code_020ee564.h"
+#include "Menu/console_scene_switching.h"
 
 u16 gCompeSelectButton0Cells[2] = {0, 0xffff};
 u16 gCompeSelectButton1Cells[2] = {1, 0xffff};

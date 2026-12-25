@@ -1,7 +1,7 @@
 #include "main/code_020f6a4c.h"
-#include "main/code_020ed8a0.h"
-#include "main/code_020ff0dc.h"
-#include "main/code_020ee564.h"
+#include "Menu/console_frame_update.h"
+#include "Menu/console_file_lookup.h"
+#include "Menu/console_scene_switching.h"
 // Motion states of the opening scene's moving cell
 #define OPENING_STATE_WAIT 0
 // Speed shrinks toward 0

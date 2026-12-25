@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Field/tutorial_start_states.h"
-#include "main/code_02107b64.h"
+#include "Menu/touch_button_and_slide.h"
 
 #define FRIEND_INFO_STATE_BG_IN 0
 #define FRIEND_INFO_STATE_OBJ_IN 1

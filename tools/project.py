@@ -80,15 +80,12 @@ PATH_COMPILERS = {
     "libs/NitroSDK/pm/src/power_": "1.2/base",
     "src/main/code_020f130c.c": "1.2/b56",
     # Files that copy struct arguments without moving sp (docs/compiler.md).
-    "src/main/code_020d2d84.c": "1.2/b56",
     "src/ov001/code_0215ae1c.c": "1.2/b56",
     "src/ov014/code_0215a0a0_ov014.c": "1.2/b56",
-    "src/main/code_020f30a4.c": "1.2/b56",
     "src/main/code_020cad58.c": "1.2/b56",
     "src/main/code_020cab80.c": "1.2/b56",
     "src/main/code_020f18dc.c": "1.2/b56",
     "src/main/code_020f2664.c": "1.2/b56",
-    "src/main/code_0211e344.c": "1.2/b56",
     "libs/NitroSDK/fs/src/directory_path_lookup.c": "1.2/base",
     "libs/NitroSDK/init/src/autoload_callback.c": "1.2/sp2p3",
     "libs/NitroSDK/init/src/backward_decompress_and_autoload.s": "1.2/sp2p3",
@@ -113,6 +110,9 @@ PATH_COMPILERS = {
     "src/Graphics/cell_state_and_picking.c": "1.2/b56",
     "src/Graphics/model_object_setup.c": "1.2/b56",
     "src/Item/record_item_setup.c": "1.2/b56",
+    "src/Menu/keep_button_update.c": "1.2/b56",
+    "src/Menu/message_window_update.c": "1.2/b56",
+    "src/Menu/owner_info_scene.c": "1.2/b56",
 }
 # Flags from CC_FLAGS that sources under these paths must not get.
 PATH_DROP_FLAGS = {

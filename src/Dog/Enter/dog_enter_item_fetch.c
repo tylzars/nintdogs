@@ -1,6 +1,6 @@
 #include "Dog/Enter/dog_enter_item_fetch.h"
 #include "Dog/dog_manager_and_behavior.h"
-#include "main/code_020f83fc.h"
+#include "Menu/console_scene_requests.h"
 #include "code_02006fd8.h"
 
 void EnterDogTargetPlacedItem(struct DogObject *dog) {

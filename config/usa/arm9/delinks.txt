@@ -3104,17 +3104,17 @@ libs/NitroSDK/fs/src/code_0209f9c0.c:
     .data       start:0x0213dfe4 end:0x0213e0fc
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_0209fc40.c:
+src/Menu/scroll_list_state.c:
     complete
     .text       start:0x0209fc40 end:0x020a05c8
 
 // provisional: file name and boundaries
-src/main/code_020a05c8.c:
+src/Menu/scroll_list_dragging.c:
     complete
     .text       start:0x020a05c8 end:0x020a0bf0
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020a0bf0.c:
+src/Menu/scroll_list_input.c:
     complete
     .text       start:0x020a0bf0 end:0x020a166c
 
@@ -3157,13 +3157,13 @@ libs/NitroSDK/fs/src/code_020a3d38.c:
     .data       start:0x0213e4dc end:0x0213e5f8
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020a479c.c:
+src/Menu/friend_list_scene.c:
     complete
     .text       start:0x020a479c end:0x020a5334
     .data       start:0x0213e5f8 end:0x0213e718
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020a5334.c:
+src/Menu/friend_list_row_text.c:
     complete
     .text       start:0x020a5334 end:0x020a54c0
 
@@ -3797,13 +3797,13 @@ src/main/code_020d2aa8.c:
     .bss        start:0x02159e5c end:0x02159e64
 
 // provisional: file name and boundaries
-src/main/code_020d2d84.c:
+src/Menu/message_window_update.c:
     complete
     .text       start:0x020d2d84 end:0x020d44f4
     .rodata     start:0x02130f94 end:0x02130fb0
 
 // provisional: file name and boundaries
-src/main/code_020d44f4.c:
+src/Menu/message_window_slides.c:
     complete
     .text       start:0x020d44f4 end:0x020d4d94
     .data       start:0x02143cd0 end:0x02143dd0
@@ -4008,7 +4008,7 @@ src/main/code_020e7f0c.c:
     .rodata     start:0x02131644 end:0x0213164c
 
 // provisional: file name and boundaries
-src/main/code_020e807c.c:
+src/Menu/option_and_entry_states.c:
     complete
     .text       start:0x020e807c end:0x020e8504
     .data       start:0x021445e0 end:0x021445e4
@@ -4084,24 +4084,24 @@ src/main/code_020ed0ac.c:
     .data       start:0x021446ac end:0x021447d8
 
 // provisional: file name and boundaries
-src/main/code_020ed1e8.c:
+src/Menu/default_console_scene.c:
     complete
     .text       start:0x020ed1e8 end:0x020ed274
     .data       start:0x021447d8 end:0x02144874
 
 // provisional: file name and boundaries
-src/main/code_020ed274.c:
+src/Menu/console_resource_loading.c:
     complete
     .text       start:0x020ed274 end:0x020ed8a0
     .bss        start:0x02159eb4 end:0x02159eb8
 
 // provisional: file name and boundaries
-src/main/code_020ed8a0.c:
+src/Menu/console_frame_update.c:
     complete
     .text       start:0x020ed8a0 end:0x020ee564
 
 // provisional: file name and boundaries
-src/main/code_020ee564.c:
+src/Menu/console_scene_switching.c:
     complete
     .text       start:0x020ee564 end:0x020eeffc
 
@@ -4112,25 +4112,25 @@ src/main/code_020eeffc.c:
     .data       start:0x02144874 end:0x021449a0
 
 // provisional: file name and boundaries
-src/main/code_020ef7b8.c:
+src/Menu/main_menu_scene.c:
     complete
     .text       start:0x020ef7b8 end:0x020f017c
     .data       start:0x021449a0 end:0x02144a9c
 
 // provisional: file name and boundaries
-src/main/code_020f017c.c:
+src/Menu/touch_note_scene.c:
     complete
     .text       start:0x020f017c end:0x020f0254
     .data       start:0x02144a9c end:0x02144b04
 
 // provisional: file name and boundaries
-src/main/code_020f0254.c:
+src/Menu/item_list_scene.c:
     complete
     .text       start:0x020f0254 end:0x020f11f4
     .data       start:0x02144b04 end:0x02144c2c
 
 // provisional: file name and boundaries
-src/main/code_020f11f4.c:
+src/Menu/info_screen_scene.c:
     complete
     .text       start:0x020f11f4 end:0x020f130c
     .data       start:0x02144c2c end:0x02144ca0
@@ -4158,13 +4158,13 @@ src/main/code_020f2664.c:
     .bss        start:0x02159eb8 end:0x02159ebc
 
 // provisional: file name and boundaries
-src/main/code_020f30a4.c:
+src/Menu/keep_button_update.c:
     complete
     .text       start:0x020f30a4 end:0x020f3ca0
     .bss        start:0x02159ebc end:0x02159ec0
 
 // provisional: file name and boundaries
-src/main/code_020f3ca0.c:
+src/Menu/keep_item_display.c:
     complete
     .text       start:0x020f3ca0 end:0x020f48ec
     .data       start:0x02144ce0 end:0x02144d1c
@@ -4216,7 +4216,7 @@ src/main/code_020f8248.c:
     .data       start:0x02144e2c end:0x02144ea4
 
 // provisional: file name and boundaries
-src/main/code_020f83fc.c:
+src/Menu/console_scene_requests.c:
     complete
     .text       start:0x020f83fc end:0x020f8b08
 
@@ -4231,7 +4231,7 @@ src/Contest/contest_panel_cues.c:
     .text       start:0x020f8f04 end:0x020f94a4
 
 // provisional: file name and boundaries
-src/main/code_020f94a4.c:
+src/Menu/kept_button_slides.c:
     complete
     .text       start:0x020f94a4 end:0x020f9bd4
 
@@ -4247,13 +4247,13 @@ src/main/code_020f9db8.c:
     .data       start:0x02144ea4 end:0x02144f5c
 
 // provisional: file name and boundaries
-src/main/code_020fad68.c:
+src/Menu/empty_panel.c:
     complete
     .text       start:0x020fad68 end:0x020fadd4
     .data       start:0x02144f5c end:0x02144f7c
 
 // provisional: file name and boundaries
-src/main/code_020fadd4.c:
+src/Menu/panel_switching.c:
     complete
     .text       start:0x020fadd4 end:0x020fb160
     .data       start:0x02144f7c end:0x02144fb4
@@ -4295,30 +4295,30 @@ src/Graphics/cell_layout_drawing.c:
     .text       start:0x020fbde0 end:0x020fc3f4
 
 // provisional: file name and boundaries
-src/main/code_020fc3f4.c:
+src/Menu/clock_face_files.c:
     complete
     .text       start:0x020fc3f4 end:0x020fc540
     .data       start:0x02145210 end:0x0214529c
 
 // provisional: file name and boundaries
-src/main/code_020fc540.c:
+src/Menu/keyboard_scene_fades.c:
     complete
     .text       start:0x020fc540 end:0x020fc67c
 
 // provisional: file name and boundaries
-src/main/code_020fc67c.c:
+src/Menu/keyboard_roman_input.c:
     complete
     .text       start:0x020fc67c end:0x020fcfac
 
 // provisional: file name and boundaries
-src/main/code_020fcfac.c:
+src/Menu/keyboard_text_typing.c:
     complete
     .text       start:0x020fcfac end:0x020fda08
     .data       start:0x0214529c end:0x021452a0
     .bss        start:0x0215a00c end:0x0215a028
 
 // provisional: file name and boundaries
-src/main/code_020fda08.c:
+src/Menu/keyboard_layout_setup.c:
     complete
     .text       start:0x020fda08 end:0x020fe530
     .data       start:0x021452a0 end:0x02145598
@@ -4330,19 +4330,19 @@ src/main/code_020fe530.c:
     .data       start:0x02145598 end:0x021455cc
 
 // provisional: file name and boundaries
-src/main/code_020fea64.c:
+src/Menu/item_group_scene.c:
     complete
     .text       start:0x020fea64 end:0x020ff0dc
     .data       start:0x021455cc end:0x0214567c
 
 // provisional: file name and boundaries
-src/main/code_020ff0dc.c:
+src/Menu/console_file_lookup.c:
     complete
     .text       start:0x020ff0dc end:0x020ff1b4
     .data       start:0x0214567c end:0x021456d4
 
 // provisional: file name and boundaries
-src/main/code_020ff1b4.c:
+src/Menu/console_archive_mounting.c:
     complete
     .text       start:0x020ff1b4 end:0x020ff42c
     .data       start:0x021456d4 end:0x021456ec
@@ -4356,25 +4356,25 @@ src/Item/item_icons_and_counts.c:
     .bss        start:0x0215a02c end:0x0215a030
 
 // provisional: file name and boundaries
-src/main/code_020ff908.c:
+src/Menu/accessory_list_scene.c:
     complete
     .text       start:0x020ff908 end:0x02100c38
     .rodata     start:0x0213164c end:0x02131664
     .data       start:0x02145714 end:0x021458e4
 
 // provisional: file name and boundaries
-src/main/code_02100c38.c:
+src/Menu/accessory_list_row.c:
     complete
     .text       start:0x02100c38 end:0x02100dd8
 
 // provisional: file name and boundaries
-src/main/code_02100dd8.c:
+src/Menu/accessory_row.c:
     complete
     .text       start:0x02100dd8 end:0x02101448
     .data       start:0x021458e4 end:0x02145930
 
 // provisional: file name and boundaries
-src/main/code_02101448.c:
+src/Menu/dog_select_scene.c:
     complete
     .text       start:0x02101448 end:0x021024a8
     .data       start:0x02145930 end:0x02145a40
@@ -4405,7 +4405,7 @@ src/Graphics/console_bg_transfers.c:
     .text       start:0x02103658 end:0x02103da8
 
 // provisional: file name and boundaries
-src/main/code_02103da8.c:
+src/Menu/wallpaper_scene.c:
     complete
     .text       start:0x02103da8 end:0x02104380
     .data       start:0x02145a60 end:0x02145ac8
@@ -4417,13 +4417,13 @@ src/Contest/contest_select_scene.c:
     .data       start:0x0214628c end:0x02146358
 
 // provisional: file name and boundaries
-src/main/code_021049f0.c:
+src/Menu/analog_clock_panel.c:
     complete
     .text       start:0x021049f0 end:0x02104ec4
     .data       start:0x02146358 end:0x021463b0
 
 // provisional: file name and boundaries
-src/main/code_02104ec4.c:
+src/Menu/shower_mode_panel.c:
     complete
     .text       start:0x02104ec4 end:0x0210531c
     .data       start:0x021463b0 end:0x02146408
@@ -4435,44 +4435,44 @@ src/Contest/agility_map_scene.c:
     .data       start:0x02146dec end:0x02146e54
 
 // provisional: file name and boundaries
-src/main/code_02105578.c:
+src/Menu/home_scene_leave.c:
     complete
     .text       start:0x02105578 end:0x021056b0
 
 // provisional: file name and boundaries
-src/main/code_021056b0.c:
+src/Menu/home_scene_update.c:
     complete
     .text       start:0x021056b0 end:0x02106324
 
 // provisional: file name and boundaries
-src/main/code_02106324.c:
+src/Menu/home_scene_setup.c:
     complete
     .text       start:0x02106324 end:0x02106ae0
     .data       start:0x02146e54 end:0x02146fa4
 
 // provisional: file name and boundaries
-src/main/code_02106ae0.c:
+src/Menu/home_scene_buttons.c:
     complete
     .text       start:0x02106ae0 end:0x021074c4
 
 // provisional: file name and boundaries
-src/main/code_021074c4.c:
+src/Menu/home_clock_fades.c:
     complete
     .text       start:0x021074c4 end:0x0210759c
 
 // provisional: file name and boundaries
-src/main/code_0210759c.c:
+src/Menu/home_clock_scene.c:
     complete
     .text       start:0x0210759c end:0x02107b64
     .data       start:0x02146fa4 end:0x021470cc
 
 // provisional: file name and boundaries
-src/main/code_02107b64.c:
+src/Menu/touch_button_and_slide.c:
     complete
     .text       start:0x02107b64 end:0x021081f0
 
 // provisional: file name and boundaries
-src/main/code_021081f0.c:
+src/Menu/cell_slide_start.c:
     complete
     .text       start:0x021081f0 end:0x02108470
 
@@ -4518,7 +4518,7 @@ src/main/code_021099f4.c:
     .data       start:0x021475ec end:0x02147918
 
 // provisional: file name and boundaries
-src/main/code_02109f60.c:
+src/Menu/digital_clock_panel.c:
     complete
     .text       start:0x02109f60 end:0x0210a4f4
     .data       start:0x02147918 end:0x02147958
@@ -4749,26 +4749,26 @@ src/main/code_0211a140.c:
     .rodata     start:0x02131814 end:0x02131820
 
 // provisional: file name and boundaries
-src/main/code_0211a420.c:
+src/Menu/item_model_view.c:
     complete
     .text       start:0x0211a420 end:0x0211ae24
     .data       start:0x0214b300 end:0x0214b324
     .bss        start:0x0215a07c end:0x0215a080
 
 // provisional: file name and boundaries
-src/main/code_0211ae24.c:
+src/Menu/option_top_scene.c:
     complete
     .text       start:0x0211ae24 end:0x0211b514
     .rodata     start:0x02131820 end:0x02131838
     .data       start:0x0214b324 end:0x0214b3e4
 
 // provisional: file name and boundaries
-src/main/code_0211b514.c:
+src/Menu/option_system_fades.c:
     complete
     .text       start:0x0211b514 end:0x0211b6c8
 
 // provisional: file name and boundaries
-src/main/code_0211b6c8.c:
+src/Menu/option_system_scene.c:
     complete
     .text       start:0x0211b6c8 end:0x0211c2b4
     .rodata     start:0x02131838 end:0x0213187c
@@ -4789,76 +4789,76 @@ src/main/code_0211c830.c:
     .bss        start:0x0215a080 end:0x0215a0a0
 
 // provisional: file name and boundaries
-src/main/code_0211e104.c:
+src/Menu/owner_info_fades.c:
     complete
     .text       start:0x0211e104 end:0x0211e344
 
 // provisional: file name and boundaries
-src/main/code_0211e344.c:
+src/Menu/owner_info_scene.c:
     complete
     .text       start:0x0211e344 end:0x0211fa88
     .data       start:0x0214b68c end:0x0214b7e4
 
 // provisional: file name and boundaries
-src/main/code_0211fa88.c:
+src/Menu/owner_info_cells.c:
     complete
     .text       start:0x0211fa88 end:0x0211fdb4
     .rodata     start:0x02131984 end:0x021319c4
 
 // provisional: file name and boundaries
-src/main/code_0211fdb4.c:
+src/Menu/owner_icon_fades.c:
     complete
     .text       start:0x0211fdb4 end:0x0211fe38
 
 // provisional: file name and boundaries
-src/main/code_0211fe38.c:
+src/Menu/owner_icon_scene.c:
     complete
     .text       start:0x0211fe38 end:0x02120804
     .rodata     start:0x021319c4 end:0x021319f8
     .data       start:0x0214b7e4 end:0x0214b8d8
 
 // provisional: file name and boundaries
-src/main/code_02120804.c:
+src/Menu/option_birthday_fades.c:
     complete
     .text       start:0x02120804 end:0x02120a10
     .data       start:0x0214b8d8 end:0x0214b90c
 
 // provisional: file name and boundaries
-src/main/code_02120a10.c:
+src/Menu/option_birthday_input.c:
     complete
     .text       start:0x02120a10 end:0x02121014
 
 // provisional: file name and boundaries
-src/main/code_02121014.c:
+src/Menu/option_birthday_stubs.c:
     complete
     .text       start:0x02121014 end:0x0212101c
 
 // provisional: file name and boundaries
-src/main/code_0212101c.c:
+src/Menu/option_birthday_scene.c:
     complete
     .text       start:0x0212101c end:0x02121608
     .rodata     start:0x021319f8 end:0x02131a14
     .data       start:0x0214b90c end:0x0214b9c4
 
 // provisional: file name and boundaries
-src/main/code_02121608.c:
+src/Menu/dog_report_scene.c:
     complete
     .text       start:0x02121608 end:0x02121b24
     .rodata     start:0x02131a14 end:0x02131a38
     .data       start:0x0214b9c4 end:0x0214baa8
 
 // provisional: file name and boundaries
-src/main/code_02121b24.c:
+src/Menu/dog_info_fades.c:
     complete
     .text       start:0x02121b24 end:0x02121b98
 
 // provisional: file name and boundaries
-src/main/code_02121b98.c:
+src/Menu/dog_info_input.c:
     complete
     .text       start:0x02121b98 end:0x02121e38
 
 // provisional: file name and boundaries
-src/main/code_02121e38.c:
+src/Menu/dog_info_setup.c:
     complete
     .text       start:0x02121e38 end:0x021228f4
     .rodata     start:0x02131a38 end:0x02131a58
@@ -4877,25 +4877,25 @@ src/main/code_021232d0.c:
     .rodata     start:0x02131a58 end:0x02131a80
 
 // provisional: file name and boundaries
-src/main/code_0212356c.c:
+src/Menu/best_records_scene.c:
     complete
     .text       start:0x0212356c end:0x02123cfc
     .rodata     start:0x02131a80 end:0x02131a88
 
 // provisional: file name and boundaries
-src/main/code_02123cfc.c:
+src/Menu/best_records_text.c:
     complete
     .text       start:0x02123cfc end:0x02124520
     .rodata     start:0x02131a88 end:0x02131aa0
 
 // provisional: file name and boundaries
-src/main/code_02124520.c:
+src/Menu/best_records_setup.c:
     complete
     .text       start:0x02124520 end:0x021247cc
     .data       start:0x0214bcbc end:0x0214bdc4
 
 // provisional: file name and boundaries
-src/main/code_021247cc.c:
+src/Menu/best_records_cells.c:
     complete
     .text       start:0x021247cc end:0x02124a64
     .rodata     start:0x02131aa0 end:0x02131acc
@@ -4907,12 +4907,12 @@ src/Item/walk_road_items.c:
     .rodata     start:0x02131acc end:0x02131ad8
 
 // provisional: file name and boundaries
-src/main/data_02145ac8.c:
+src/Menu/console_scene_tables.c:
     complete
     .data       start:0x02145ac8 end:0x0214628c
 
 // provisional: file name and boundaries
-src/main/data_02146408.c:
+src/Menu/keyboard_char_tables.c:
     complete
     .data       start:0x02146408 end:0x02146dec
 

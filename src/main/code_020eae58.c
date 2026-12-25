@@ -3,8 +3,8 @@
 #include "Field/field_state_control.h"
 #include "Field/field_state_entry.h"
 #include "main/code_020eb0d8.h"
-#include "main/code_020d44f4.h"
-#include "main/code_020ee564.h"
+#include "Menu/message_window_slides.h"
+#include "Menu/console_scene_switching.h"
 #include "Field/field_info_states.h"
 
 #pragma explicit_zero_data off

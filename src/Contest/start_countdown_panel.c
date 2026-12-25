@@ -1,10 +1,10 @@
 #include "Contest/start_countdown_panel.h"
 #include "main/code_020f48ec.h"
-#include "main/code_020ff0dc.h"
+#include "Menu/console_file_lookup.h"
 #include "Field/field_loading.h"
 #include "main/code_020d8594.h"
 #include "Field/field_mode_work.h"
-#include "main/code_020ee564.h"
+#include "Menu/console_scene_switching.h"
 
 struct PanelHandlers gCountNumberPanelHandlers = {InitCountNumberPanel,          NopAdvanceCountNumberPanel,
                                                   NopSetupCountNumberPanelMain,  AdvanceCountNumberPanelMain,

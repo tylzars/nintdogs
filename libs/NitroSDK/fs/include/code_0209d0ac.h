@@ -1,9 +1,9 @@
 #pragma once
 
 #include "main/code_020c6858.h"
-#include "main/code_020f83fc.h"
+#include "Menu/console_scene_requests.h"
 #include "Item/item_table.h"
-#include "code_0209fc40.h"
+#include "Menu/scroll_list_state.h"
 
 struct ShopDetailScene;
 struct CellLayout;

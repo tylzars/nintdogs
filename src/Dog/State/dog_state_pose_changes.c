@@ -10,7 +10,7 @@
 #include "sin_cos_table.h"
 #include "Graphics/model_node_commands.h"
 #include "Field/field_state_control.h"
-#include "main/code_020ee564.h"
+#include "Menu/console_scene_switching.h"
 #include "Item/item_object_manager.h"
 #include "Item/item_update_and_draw.h"
 #include "Field/field_items_and_touch.h"

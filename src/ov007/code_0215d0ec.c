@@ -19,7 +19,7 @@
 #include "main/code_020ce6d0.h"
 #include "main/code_020d0928.h"
 #include "main/code_020d2aa8.h"
-#include "main/code_020d44f4.h"
+#include "Menu/message_window_slides.h"
 #include "ov007/code_0215b578.h"
 #include "ov007/code_0215c0c0.h"
 #include "ov007/code_0215da98.h"

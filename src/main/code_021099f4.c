@@ -1,9 +1,9 @@
 #include "main/code_021099f4.h"
 #include "code_020039b8.h"
-#include "main/code_020f94a4.h"
-#include "main/code_020ff0dc.h"
-#include "main/code_020ed8a0.h"
-#include "main/code_020ee564.h"
+#include "Menu/kept_button_slides.h"
+#include "Menu/console_file_lookup.h"
+#include "Menu/console_frame_update.h"
+#include "Menu/console_scene_switching.h"
 #include "Field/field_info_states.h"
 
 #define TITLE_STATE_SLIDE 0

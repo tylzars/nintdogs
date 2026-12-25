@@ -1,6 +1,6 @@
 #include "Dog/Enter/dog_enter_road_walk.h"
 #include "Dog/dog_manager_and_behavior.h"
-#include "main/code_0211e104.h"
+#include "Menu/owner_info_fades.h"
 #include "Dog/State/dog_state_road_walk.h"
 #include "code_02006fd8.h"
 

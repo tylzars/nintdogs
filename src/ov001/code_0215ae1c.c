@@ -15,7 +15,7 @@
 #include "layout_entry_getters.h"
 #include "frame_heap_state_record.h"
 #include "Dog/dog_archive_streaming.h"
-#include "main/code_020f94a4.h"
+#include "Menu/kept_button_slides.h"
 #include "uncompress_to_halfwords.h"
 
 #define TRAINING_BOOK_DISC 0x65

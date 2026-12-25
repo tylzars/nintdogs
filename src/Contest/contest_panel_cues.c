@@ -1,8 +1,8 @@
 #include "Contest/contest_panel_cues.h"
 #include "main/code_020e5be4.h"
-#include "main/code_020ee564.h"
+#include "Menu/console_scene_switching.h"
 #include "main/code_020f48ec.h"
-#include "main/code_020fad68.h"
+#include "Menu/empty_panel.h"
 
 void OpenDcCountNumber(void) {
     if (gConsole->mMode != CONSOLE_MODE_DISC_DOG_OR_COMPE_END) {

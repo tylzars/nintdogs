@@ -11,7 +11,7 @@
 #include "Item/record_player_display.h"
 #include "Item/record_disc_items.h"
 #include "Item/record_player_pivots.h"
-#include "main/code_020d44f4.h"
+#include "Menu/message_window_slides.h"
 #include "Contest/disc_end_panel.h"
 #include "code_0208cc84.h"
 #include "Field/field_state_control.h"

@@ -1,0 +1,57 @@
+#pragma once
+
+#include "Field/tutorial_start_states.h"
+#include "Menu/touch_button_and_slide.h"
+#include "Menu/cell_slide_start.h"
+
+struct SelectedDogFlags {
+    /* 0 */ BOOL mIsSelected[1];
+    /* 4 */ BOOL mIsSecondSelected;
+    /* 8 */ BOOL mIsThirdSelected;
+};
+
+struct HomeClockScene {
+    /* 00 */ s32 mStateFrames;
+    /* 04 */ u8 pad_04[0x4];
+    /* 08 */ struct NumberDisplay mYearDigits;
+    /* 30 */ struct NumberDisplay mMonthDigits;
+    /* 58 */ struct NumberDisplay mDayDigits;
+    /* 80 */ struct NumberDisplay mHourDigits;
+    /* a8 */ struct NumberDisplay mMinuteDigits;
+};
+
+extern u16 gClockAnalogCells[];
+extern u16 gClockFirstNoDogCells[];
+extern u16 gClockThirdNoDogCells[];
+extern u16 gClockSecondNoDogCells[];
+extern u16 gClockSecondDogCells[];
+extern u16 gClockThirdDogCells[];
+extern u16 gClockFirstDogCells[];
+extern u16 *gClockDogCellLists[];
+extern u16 *gClockNoDogCellLists[];
+extern u16 gClockDigitalCells[];
+extern struct SceneHandlers gHomeClockSceneHandlers;
+
+void InitHomeClockScene(struct HomeClockScene *clockScene);
+void UpdateHomeClockScene(struct HomeClockScene *clock);
+
+static inline void AdvanceSlideAtFrame(struct CellSlide *slide, s32 frame) {
+    s32 frameCount;
+    s32 targetY;
+    s32 targetX;
+    s32 framesRemaining;
+
+    targetX = slide->mHomeX;
+    frameCount = slide->mFrameCount;
+    framesRemaining = frameCount - frame;
+    targetY = slide->mHomeY;
+    AdvanceSlide(slide, (s16) ((slide->mStartX * framesRemaining + targetX * frame) / frameCount - targetX),
+                 (s16) ((slide->mStartY * framesRemaining + targetY * frame) / frameCount - targetY));
+}
+
+static inline void AdvanceSlideUneased(struct CellSlide *slide) {
+    if (!slide->mState) {
+        return;
+    }
+    AdvanceSlideAtFrame(slide, slide->mFrameIndex);
+}

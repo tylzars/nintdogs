@@ -5,9 +5,9 @@
 #include "main/code_020d2aa8.h"
 #include "Field/field_state_control.h"
 #include "Field/field_state_entry.h"
-#include "main/code_020d44f4.h"
+#include "Menu/message_window_slides.h"
 #include "Field/field_loading.h"
-#include "main/code_020ee564.h"
+#include "Menu/console_scene_switching.h"
 #include "Dog/dog_manager_and_behavior.h"
 
 struct DogSelectRefusalMessage gDogSelectRefusalMessages[7] = {{0x44f, 0}, {0x450, 0}, {0x451, 0}, {0x453, 0},

@@ -1,10 +1,10 @@
 #include "Contest/agility_map_scene.h"
 #include "code_020039b8.h"
-#include "main/code_020ed8a0.h"
-#include "main/code_020f94a4.h"
+#include "Menu/console_frame_update.h"
+#include "Menu/kept_button_slides.h"
 #include "Contest/agility_map_numbers.h"
 #include "Contest/agility_course_map.h"
-#include "main/code_020ee564.h"
+#include "Menu/console_scene_switching.h"
 
 struct SceneHandlers gFightSceneHandlers = {0,
                                             't@@@',

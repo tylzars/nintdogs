@@ -1,10 +1,10 @@
 #include "Contest/dog_show_judge_panel.h"
 #include "main/code_020f48ec.h"
-#include "main/code_020fadd4.h"
-#include "main/code_020ff0dc.h"
+#include "Menu/panel_switching.h"
+#include "Menu/console_file_lookup.h"
 #include "Graphics/cell_layer_resources.h"
-#include "main/code_02107b64.h"
-#include "main/code_020ed274.h"
+#include "Menu/touch_button_and_slide.h"
+#include "Menu/console_resource_loading.h"
 #include "Field/field_info_states.h"
 
 struct PanelHandlers gDogShowJudgeHandlers = {

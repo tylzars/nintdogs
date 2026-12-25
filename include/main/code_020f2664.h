@@ -1,7 +1,7 @@
 #pragma once
 
 #include "aligned_text_draw.h"
-#include "main/code_02100dd8.h"
+#include "Menu/accessory_row.h"
 #include "font_canvas_glyph_draw.h"
 
 struct BgTextBoxData {

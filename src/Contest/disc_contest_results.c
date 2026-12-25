@@ -10,7 +10,7 @@
 #include "Field/field_frame_loop.h"
 #include "Field/kennel_intro_states.h"
 #include "Contest/dog_select_state.h"
-#include "main/code_020f83fc.h"
+#include "Menu/console_scene_requests.h"
 #include "Contest/contest_panel_cues.h"
 #include "tick_counter_timer_reservation.h"
 #include "Contest/contest_prize_money.h"

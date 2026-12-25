@@ -8,7 +8,7 @@
 #include "Field/field_loading.h"
 #include "Field/field_state_control.h"
 #include "Field/field_state_entry.h"
-#include "main/code_020f83fc.h"
+#include "Menu/console_scene_requests.h"
 #include "Contest/contest_panel_cues.h"
 #include "Field/time_of_day_light.h"
 #include "registers.h"

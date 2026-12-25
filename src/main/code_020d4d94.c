@@ -18,7 +18,7 @@
 #include "main/code_020d0928.h"
 #include "main/code_020d2aa8.h"
 #include "registers.h"
-#include "main/code_020d44f4.h"
+#include "Menu/message_window_slides.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "code_02006fd8.h"
 

@@ -1,10 +1,10 @@
 #include "Contest/agility_point_panel.h"
 #include "main/code_020f48ec.h"
-#include "main/code_020ff0dc.h"
+#include "Menu/console_file_lookup.h"
 #include "Contest/agility_point_panel_close.h"
 #include "Contest/agility_obstacle_lookups.h"
 #include "Field/field_state_control.h"
-#include "main/code_020ee564.h"
+#include "Menu/console_scene_switching.h"
 #include "Field/field_info_states.h"
 
 struct PanelHandlers gAgPointHandlers = {InitAgPoint,      AdvanceAgPoint,     SetupAgPointMain,  AdvanceAgPointMain,

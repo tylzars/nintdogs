@@ -2,7 +2,7 @@
 #include "main/code_020ce6d0.h"
 #include "main/code_020cf19c.h"
 #include "Item/item_table.h"
-#include "main/code_020ee564.h"
+#include "Menu/console_scene_switching.h"
 #include "main/code_020fe530.h"
 #include "Item/item_icons_and_counts.h"
 

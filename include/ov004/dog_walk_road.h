@@ -2,7 +2,7 @@
 
 #include "Dog/dog_manager_and_behavior.h"
 #include "main/code_0211c830.h"
-#include "main/code_0211e104.h"
+#include "Menu/owner_info_fades.h"
 #include "ov004/code_0215a0a0_ov004.h"
 #include "Dog/Enter/dog_enter_walk_meet.h"
 #include "code_02006fd8.h"

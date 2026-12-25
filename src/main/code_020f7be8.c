@@ -4,11 +4,11 @@
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
 #include "main/code_020ed0ac.h"
-#include "main/code_020ed8a0.h"
+#include "Menu/console_frame_update.h"
 #include "main/code_020f18dc.h"
 #include "main/code_020f8248.h"
 #include "Contest/dog_show_trick_result.h"
-#include "main/code_020ee564.h"
+#include "Menu/console_scene_switching.h"
 
 void NopUpdateLiveTestScene(void) {}
 

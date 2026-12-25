@@ -7,11 +7,11 @@
 #include "Dog/dog_manager_and_behavior.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
-#include "main/code_020f94a4.h"
-#include "main/code_020ff0dc.h"
-#include "main/code_0211a420.h"
-#include "main/code_020d44f4.h"
-#include "main/code_020ee564.h"
+#include "Menu/kept_button_slides.h"
+#include "Menu/console_file_lookup.h"
+#include "Menu/item_model_view.h"
+#include "Menu/message_window_slides.h"
+#include "Menu/console_scene_switching.h"
 #include "Field/field_state_control.h"
 // which held quantity repeat is running
 #define SHOP_REPEAT_NONE 0

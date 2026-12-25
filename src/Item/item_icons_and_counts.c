@@ -1,10 +1,10 @@
 #include "Item/item_icons_and_counts.h"
-#include "main/code_020ff0dc.h"
+#include "Menu/console_file_lookup.h"
 #include "bounded_string_print.h"
 #include "Field/field_state_control.h"
 #include "Item/item_table.h"
 #include "main/code_020cf19c.h"
-#include "main/code_020ee564.h"
+#include "Menu/console_scene_switching.h"
 #include "main/code_020fe530.h"
 #include "Graphics/oam_cell_loading.h"
 

@@ -1,5 +1,5 @@
 #include "Contest/dog_show_trick_result.h"
-#include "main/code_020ee564.h"
+#include "Menu/console_scene_switching.h"
 #include "main/code_020f48ec.h"
 #include "Contest/dog_show_cues.h"
 
