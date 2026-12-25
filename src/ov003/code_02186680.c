@@ -20,7 +20,7 @@ void UpdateDogState331(struct DogObject *dog) {
 
     secondAnimEnded = IsDogLayerAnimAtEnd(dog, 1);
     IncrementDogTrickHeldFrames(dog);
-    func_ov003_0218758c(dog, 5, 0x57, secondAnimEnded);
+    UpdateDogPoseState(dog, 5, 0x57, secondAnimEnded);
 }
 
 void UpdateDogState332(struct DogObject *dog) {
@@ -28,7 +28,7 @@ void UpdateDogState332(struct DogObject *dog) {
 
     secondAnimEnded = IsDogLayerAnimAtEnd(dog, 1);
     IncrementDogTrickHeldFrames(dog);
-    func_ov003_0218758c(dog, 6, 0x2f, secondAnimEnded);
+    UpdateDogPoseState(dog, 6, 0x2f, secondAnimEnded);
 }
 
 void UpdateDogState333(struct DogObject *dog) {
@@ -36,7 +36,7 @@ void UpdateDogState333(struct DogObject *dog) {
 
     secondAnimEnded = IsDogLayerAnimAtEnd(dog, 1);
     IncrementDogTrickHeldFrames(dog);
-    func_ov003_0218758c(dog, 7, 0x7f, secondAnimEnded);
+    UpdateDogPoseState(dog, 7, 0x7f, secondAnimEnded);
 }
 
 void UpdateDogState334(struct DogObject *dog) {
@@ -44,7 +44,7 @@ void UpdateDogState334(struct DogObject *dog) {
 
     secondAnimEnded = IsDogLayerAnimAtEnd(dog, 1);
     IncrementDogTrickHeldFrames(dog);
-    func_ov003_0218758c(dog, 8, 0x7f, secondAnimEnded);
+    UpdateDogPoseState(dog, 8, 0x7f, secondAnimEnded);
 }
 
 void UpdateDogPoseEarDragState(struct DogObject *dog, s32 pose, s32 pointIndex) {

@@ -5,20 +5,20 @@
 #include "code_02007de4.h"
 
 struct DogObject;
-void func_ov003_02187f90(struct DogObject *a0);
-void func_ov003_02187ea0(struct DogObject *a0);
-void func_ov003_02187db0(struct DogObject *a0);
-void func_ov003_02187cf0(struct DogObject *a0);
-void func_ov003_02187c38(struct DogObject *a0);
-void func_ov003_02187b70(struct DogObject *a0);
-void func_ov003_02187aac(struct DogObject *a0);
-void func_ov003_021877e0(struct DogObject *a0, s32 a1);
-void func_ov003_021877d0(struct DogObject *a0);
-void func_ov003_021877c0(struct DogObject *a0);
-void func_ov003_021877b0(struct DogObject *a0);
-void func_ov003_021877a0(struct DogObject *a0);
-void func_ov003_02187790(struct DogObject *a0);
-void func_ov003_02187774(struct DogObject *a0);
-void func_ov003_02187758(struct DogObject *a0);
-void func_ov003_0218773c(struct DogObject *a0);
-void func_ov003_02187720(struct DogObject *a0);
+void UpdateDogState265(struct DogObject *dog);
+void UpdateDogState266(struct DogObject *dog);
+void UpdateDogState267(struct DogObject *dog);
+void UpdateDogState268(struct DogObject *dog);
+void UpdateDogState269(struct DogObject *dog);
+void UpdateDogState270(struct DogObject *dog);
+void UpdateDogState271(struct DogObject *dog);
+void UpdateDogState272To280(struct DogObject *dog, s32 pose);
+void UpdateDogState272(struct DogObject *dog);
+void UpdateDogState273(struct DogObject *dog);
+void UpdateDogState274(struct DogObject *dog);
+void UpdateDogState275(struct DogObject *dog);
+void UpdateDogState276(struct DogObject *dog);
+void UpdateDogState277(struct DogObject *dog);
+void UpdateDogState278(struct DogObject *dog);
+void UpdateDogState279(struct DogObject *dog);
+void UpdateDogState280(struct DogObject *dog);

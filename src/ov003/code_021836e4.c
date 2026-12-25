@@ -292,7 +292,7 @@ void UpdateDogState455(struct DogObject *dog) {
     }
     isAnimAtEnd = IsDogAnimAtEnd(dog);
     IncrementDogTrickHeldFrames(dog);
-    func_ov003_0218758c(dog, 0, 0x1ff, isAnimAtEnd);
+    UpdateDogPoseState(dog, 0, 0x1ff, isAnimAtEnd);
 }
 
 void UpdateDogState456(struct DogObject *dog) {

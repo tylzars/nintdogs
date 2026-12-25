@@ -16,248 +16,248 @@
 #include "code_02074848.h"
 #include "code_020a54c0.h"
 
-void func_ov003_02187f90(struct DogObject *a0) {
-    UpdateDogState563(a0);
+void UpdateDogState265(struct DogObject *dog) {
+    UpdateDogState563(dog);
 }
 
-void func_ov003_02187ea0(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
-    struct Unk0203b934_108 *v3;
-    void *v4;
-    struct Unkov003_02187db0Z *v5;
-    Vec3 *v6;
-    Vec3 b8;
-    Vec3 b20;
-    struct Unkov003_02187db0Z b32;
+void UpdateDogState266(struct DogObject *dog) {
+    s32 xAxisY;
+    s32 xAxisZ;
+    struct Unk0203b934_108 *control;
+    void *offsetPtr;
+    struct DogCameraPos *cameraPosPtr;
+    Vec3 *lookTarget;
+    Vec3 xAxis;
+    Vec3 offset;
+    struct DogCameraPos cameraPos;
 
-    v1 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    v2 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    v3 = gDogFieldControl;
-    b8.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    b8.y = v1;
-    b8.z = v2;
-    GetTouchPointFacingCamera(v3, &b20, &a0->mUnk_2c4);
-    v4 = &b20;
-    VEC_Subtract(v4, &a0->mUnk_2c4, v4);
-    v5 = &b32;
-    v6 = &a0->mLookTargetPos;
-    v5->mUnk_00 = data_02159e94->mUnk_1c->mCamera.mPos;
-    AddScaledVec3(0x3000, &b20, &v5->mUnk_00, v6);
-    a0->mLookTargetPos.y += 0xa000;
-    if (VEC_DotProduct(&b20, &b8) > 0) {
-        a0->mHeadTwistAngle = 0x1000;
+    xAxisY = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    xAxisZ = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+    control = gDogFieldControl;
+    xAxis.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    xAxis.y = xAxisY;
+    xAxis.z = xAxisZ;
+    GetTouchPointFacingCamera(control, &offset, &dog->mUnk_2c4);
+    offsetPtr = &offset;
+    VEC_Subtract(offsetPtr, &dog->mUnk_2c4, offsetPtr);
+    cameraPosPtr = &cameraPos;
+    lookTarget = &dog->mLookTargetPos;
+    cameraPosPtr->mPos = data_02159e94->mUnk_1c->mCamera.mPos;
+    AddScaledVec3(0x3000, &offset, &cameraPosPtr->mPos, lookTarget);
+    dog->mLookTargetPos.y += 0xa000;
+    if (VEC_DotProduct(&offset, &xAxis) > 0) {
+        dog->mHeadTwistAngle = 0x1000;
     } else {
-        a0->mHeadTwistAngle = 0xf000;
+        dog->mHeadTwistAngle = 0xf000;
     }
-    func_ov003_02188bb0(a0, 3, 0x1f, a0->mUnk_348, 0x14d2, 2);
+    func_ov003_02188bb0(dog, 3, 0x1f, dog->mUnk_348, 0x14d2, 2);
 }
 
-void func_ov003_02187db0(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
-    struct Unk0203b934_108 *v3;
-    void *v4;
-    struct Unkov003_02187db0Z *v5;
-    Vec3 *v6;
-    Vec3 b8;
-    Vec3 b20;
-    struct Unkov003_02187db0Z b32;
+void UpdateDogState267(struct DogObject *dog) {
+    s32 xAxisY;
+    s32 xAxisZ;
+    struct Unk0203b934_108 *control;
+    void *offsetPtr;
+    struct DogCameraPos *cameraPosPtr;
+    Vec3 *lookTarget;
+    Vec3 xAxis;
+    Vec3 offset;
+    struct DogCameraPos cameraPos;
 
-    v1 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    v2 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    v3 = gDogFieldControl;
-    b8.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    b8.y = v1;
-    b8.z = v2;
-    GetTouchPointFacingCamera(v3, &b20, &a0->mUnk_2c4);
-    v4 = &b20;
-    VEC_Subtract(v4, &a0->mUnk_2c4, v4);
-    v5 = &b32;
-    v6 = &a0->mLookTargetPos;
-    v5->mUnk_00 = data_02159e94->mUnk_1c->mCamera.mPos;
-    AddScaledVec3(0x3000, &b20, &v5->mUnk_00, v6);
-    a0->mLookTargetPos.y += 0xa000;
-    if (VEC_DotProduct(&b20, &b8) > 0) {
-        a0->mHeadTwistAngle = 0x1000;
+    xAxisY = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    xAxisZ = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+    control = gDogFieldControl;
+    xAxis.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    xAxis.y = xAxisY;
+    xAxis.z = xAxisZ;
+    GetTouchPointFacingCamera(control, &offset, &dog->mUnk_2c4);
+    offsetPtr = &offset;
+    VEC_Subtract(offsetPtr, &dog->mUnk_2c4, offsetPtr);
+    cameraPosPtr = &cameraPos;
+    lookTarget = &dog->mLookTargetPos;
+    cameraPosPtr->mPos = data_02159e94->mUnk_1c->mCamera.mPos;
+    AddScaledVec3(0x3000, &offset, &cameraPosPtr->mPos, lookTarget);
+    dog->mLookTargetPos.y += 0xa000;
+    if (VEC_DotProduct(&offset, &xAxis) > 0) {
+        dog->mHeadTwistAngle = 0x1000;
     } else {
-        a0->mHeadTwistAngle = 0xf000;
+        dog->mHeadTwistAngle = 0xf000;
     }
-    func_ov003_02188bb0(a0, 4, 0x1f, a0->mUnk_348, 0x14d2, 2);
+    func_ov003_02188bb0(dog, 4, 0x1f, dog->mUnk_348, 0x14d2, 2);
 }
 
-void func_ov003_02187cf0(struct DogObject *a0) {
-    void *v1;
-    Vec3 b8;
+void UpdateDogState268(struct DogObject *dog) {
+    void *offsetPtr;
+    Vec3 offset;
 
-    GetTouchPointFacingCamera(gDogFieldControl, &b8, &a0->mUnk_2c4);
-    v1 = &b8;
-    VEC_Subtract(v1, &a0->mUnk_2c4, v1);
-    func_ov003_02188bb0(a0, 5, 0x57, a0->mUnk_348, 0x14d2, 2);
-    if (a0->mCounters.mUnk_1e > 0x28) {
-        SetDogNextAnim(a0, 0, 0x74);
+    GetTouchPointFacingCamera(gDogFieldControl, &offset, &dog->mUnk_2c4);
+    offsetPtr = &offset;
+    VEC_Subtract(offsetPtr, &dog->mUnk_2c4, offsetPtr);
+    func_ov003_02188bb0(dog, 5, 0x57, dog->mUnk_348, 0x14d2, 2);
+    if (dog->mCounters.mUnk_1e > 0x28) {
+        SetDogNextAnim(dog, 0, 0x74);
         return;
     }
-    if (a0->mPrevState != 0x103) {
+    if (dog->mPrevState != 0x103) {
         return;
     }
-    SetDogNextAnim(a0, 0, 0x72);
+    SetDogNextAnim(dog, 0, 0x72);
 }
 
-void func_ov003_02187c38(struct DogObject *a0) {
-    void *v1;
-    Vec3 b8;
+void UpdateDogState269(struct DogObject *dog) {
+    void *offsetPtr;
+    Vec3 offset;
 
-    GetTouchPointFacingCamera(gDogFieldControl, &b8, &a0->mUnk_2c4);
-    v1 = &b8;
-    VEC_Subtract(v1, &a0->mUnk_2c4, v1);
-    func_ov003_02188bb0(a0, 6, 0x2f, a0->mUnk_348, 0x14d2, 2);
-    if (a0->mCounters.mUnk_1e > 0x28) {
-        SetDogNextAnim(a0, 0, 0x75);
+    GetTouchPointFacingCamera(gDogFieldControl, &offset, &dog->mUnk_2c4);
+    offsetPtr = &offset;
+    VEC_Subtract(offsetPtr, &dog->mUnk_2c4, offsetPtr);
+    func_ov003_02188bb0(dog, 6, 0x2f, dog->mUnk_348, 0x14d2, 2);
+    if (dog->mCounters.mUnk_1e > 0x28) {
+        SetDogNextAnim(dog, 0, 0x75);
         return;
     }
-    if (a0->mPrevState != 0x104) {
+    if (dog->mPrevState != 0x104) {
         return;
     }
-    SetDogNextAnim(a0, 0, 0x73);
+    SetDogNextAnim(dog, 0, 0x73);
 }
 
-void func_ov003_02187b70(struct DogObject *a0) {
-    void *v1;
-    Vec3 b8;
+void UpdateDogState270(struct DogObject *dog) {
+    void *offsetPtr;
+    Vec3 offset;
 
-    GetTouchPointFacingCamera(gDogFieldControl, &b8, &a0->mUnk_2c4);
-    v1 = &b8;
-    VEC_Subtract(v1, &a0->mUnk_2c4, v1);
-    func_ov003_02188bb0(a0, 7, 0x7f, a0->mUnk_348, 0x14d2, 2);
-    if (a0->mCounters.mUnk_1e > 0x1e) {
-        SetDogNextAnim(a0, 0, 0x18f);
+    GetTouchPointFacingCamera(gDogFieldControl, &offset, &dog->mUnk_2c4);
+    offsetPtr = &offset;
+    VEC_Subtract(offsetPtr, &dog->mUnk_2c4, offsetPtr);
+    func_ov003_02188bb0(dog, 7, 0x7f, dog->mUnk_348, 0x14d2, 2);
+    if (dog->mCounters.mUnk_1e > 0x1e) {
+        SetDogNextAnim(dog, 0, 0x18f);
         return;
     }
-    if (a0->mPrevState != 0x105) {
+    if (dog->mPrevState != 0x105) {
         return;
     }
-    SetDogNextAnim(a0, 0, 0x18d);
+    SetDogNextAnim(dog, 0, 0x18d);
 }
 
-void func_ov003_02187aac(struct DogObject *a0) {
-    void *v1;
-    Vec3 b8;
+void UpdateDogState271(struct DogObject *dog) {
+    void *offsetPtr;
+    Vec3 offset;
 
-    GetTouchPointFacingCamera(gDogFieldControl, &b8, &a0->mUnk_2c4);
-    v1 = &b8;
-    VEC_Subtract(v1, &a0->mUnk_2c4, v1);
-    func_ov003_02188bb0(a0, 8, 0x7f, a0->mUnk_348, 0x14d2, 2);
-    if (a0->mCounters.mUnk_1e > 0x1e) {
-        SetDogNextAnim(a0, 0, 0x190);
+    GetTouchPointFacingCamera(gDogFieldControl, &offset, &dog->mUnk_2c4);
+    offsetPtr = &offset;
+    VEC_Subtract(offsetPtr, &dog->mUnk_2c4, offsetPtr);
+    func_ov003_02188bb0(dog, 8, 0x7f, dog->mUnk_348, 0x14d2, 2);
+    if (dog->mCounters.mUnk_1e > 0x1e) {
+        SetDogNextAnim(dog, 0, 0x190);
         return;
     }
-    if (a0->mPrevState != 0x106) {
+    if (dog->mPrevState != 0x106) {
         return;
     }
-    SetDogNextAnim(a0, 0, 0x18e);
+    SetDogNextAnim(dog, 0, 0x18e);
 }
 
-void func_ov003_021877e0(struct DogObject *a0, s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v7;
-    struct Trick *v8;
-    struct Trick *v9;
+void UpdateDogState272To280(struct DogObject *dog, s32 pose) {
+    s32 timer;
+    s32 isDone;
+    s32 timeLeft;
+    s32 effectSlot;
+    struct Trick *slotTrick;
+    struct Trick *firstTrick;
 
-    v1 = a0->mStateValue;
-    v2 = 0;
-    if (v1 > 0) {
-        a0->mStateValue = v1 - 1;
-        a0->mWinkKind = 4;
-        v3 = a0->mStateValue;
-        if (v3 == 0x54 || v3 == 0x48 || v3 == 0x3c) {
-            PlayDogEventSound(&a0->mSound, -2, 0);
+    timer = dog->mStateValue;
+    isDone = 0;
+    if (timer > 0) {
+        dog->mStateValue = timer - 1;
+        dog->mWinkKind = 4;
+        timeLeft = dog->mStateValue;
+        if (timeLeft == 0x54 || timeLeft == 0x48 || timeLeft == 0x3c) {
+            PlayDogEventSound(&dog->mSound, -2, 0);
         }
-        if (a0->mStateValue == 0x28) {
-            DeleteDogEmitterByResource(a0, 0x77, 3);
-            SetDogNextAnim(a0, 2, 0x14);
+        if (dog->mStateValue == 0x28) {
+            DeleteDogEmitterByResource(dog, 0x77, 3);
+            SetDogNextAnim(dog, 2, 0x14);
         }
-        v2 = a0->mStateValue == 0;
+        isDone = dog->mStateValue == 0;
     } else {
-        GetTouchPointFacingCamera(gDogFieldControl, &a0->mLookTargetPos, &a0->mUnk_2e8);
+        GetTouchPointFacingCamera(gDogFieldControl, &dog->mLookTargetPos, &dog->mUnk_2e8);
         if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0 &&
-            IsTouchHeldNear(
-                gDogFieldControl, &a0->mUnk_2e8,
-                MulFixedRoundedWide_inline(MulFixedRoundedWide_inline(GetDogScale(a0), GetDogScale(a0)), 0x19a)) != 0) {
-            v7 = GetDogEffectSlot(a0->mDogIndex);
-            if (v7 == 0x14) {
-                AddDogDriftStat(a0, v2, -0x19);
-                AddDogDriftStat(a0, 1, -0x19);
-                AddDogDriftStat(a0, 2, 0x19);
-                AddDogDriftStat(a0, 3, 0x19);
-                AddDogDriftStat(a0, 4, 0x19);
-            } else if (v7 == 0) {
-                v9 = GetDogTrickRecord(a0, v7);
-                if (v9) {
-                    SetDogSavePending(a0);
-                    v9->mCount += 0x32;
+            IsTouchHeldNear(gDogFieldControl, &dog->mUnk_2e8,
+                            MulFixedRoundedWide_inline(MulFixedRoundedWide_inline(GetDogScale(dog), GetDogScale(dog)),
+                                                       0x19a)) != 0) {
+            effectSlot = GetDogEffectSlot(dog->mDogIndex);
+            if (effectSlot == 0x14) {
+                AddDogDriftStat(dog, isDone, -0x19);
+                AddDogDriftStat(dog, 1, -0x19);
+                AddDogDriftStat(dog, 2, 0x19);
+                AddDogDriftStat(dog, 3, 0x19);
+                AddDogDriftStat(dog, 4, 0x19);
+            } else if (effectSlot == 0) {
+                firstTrick = GetDogTrickRecord(dog, effectSlot);
+                if (firstTrick) {
+                    SetDogSavePending(dog);
+                    firstTrick->mCount += 0x32;
                 }
-                AddDogDriftStat(a0, 1, -0xa);
-                AddDogDriftStat(a0, 2, 0xa);
-            } else if (v7 != -1 && (v8 = GetDogTrickRecord(a0, v7))) {
-                SetDogSavePending(a0);
-                v8->mCount += 0x32;
+                AddDogDriftStat(dog, 1, -0xa);
+                AddDogDriftStat(dog, 2, 0xa);
+            } else if (effectSlot != -1 && (slotTrick = GetDogTrickRecord(dog, effectSlot))) {
+                SetDogSavePending(dog);
+                slotTrick->mCount += 0x32;
             }
             StopDogPetOrTouchEffect();
-            CreateDogSizedEmitter(a0, 0x77, 3, 0, 1);
-            SetDogNextAnim(a0, 2, 0xd);
-            a0->mStateValue = 0x5a;
-            v2 = 0;
+            CreateDogSizedEmitter(dog, 0x77, 3, 0, 1);
+            SetDogNextAnim(dog, 2, 0xd);
+            dog->mStateValue = 0x5a;
+            isDone = 0;
         } else if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
-            v2 = 1;
+            isDone = 1;
         }
     }
-    if (v2 == 0) {
+    if (isDone == 0) {
         return;
     }
     StopDogPetOrTouchEffect();
-    DeleteDogEmitterByResource(a0, 0x77, 3);
-    SetDogState(a0, (s16) (a1 + 0xec));
+    DeleteDogEmitterByResource(dog, 0x77, 3);
+    SetDogState(dog, (s16) (pose + 0xec));
 }
 
-void func_ov003_021877d0(struct DogObject *a0) {
-    func_ov003_021877e0(a0, 0);
+void UpdateDogState272(struct DogObject *dog) {
+    UpdateDogState272To280(dog, 0);
 }
 
-void func_ov003_021877c0(struct DogObject *a0) {
-    func_ov003_021877e0(a0, 1);
+void UpdateDogState273(struct DogObject *dog) {
+    UpdateDogState272To280(dog, 1);
 }
 
-void func_ov003_021877b0(struct DogObject *a0) {
-    func_ov003_021877e0(a0, 2);
+void UpdateDogState274(struct DogObject *dog) {
+    UpdateDogState272To280(dog, 2);
 }
 
-void func_ov003_021877a0(struct DogObject *a0) {
-    func_ov003_021877e0(a0, 3);
+void UpdateDogState275(struct DogObject *dog) {
+    UpdateDogState272To280(dog, 3);
 }
 
-void func_ov003_02187790(struct DogObject *a0) {
-    func_ov003_021877e0(a0, 4);
+void UpdateDogState276(struct DogObject *dog) {
+    UpdateDogState272To280(dog, 4);
 }
 
-void func_ov003_02187774(struct DogObject *a0) {
-    a0->mHeadTwistAngle = 0xe000;
-    func_ov003_021877e0(a0, 5);
+void UpdateDogState277(struct DogObject *dog) {
+    dog->mHeadTwistAngle = 0xe000;
+    UpdateDogState272To280(dog, 5);
 }
 
-void func_ov003_02187758(struct DogObject *a0) {
-    a0->mHeadTwistAngle = 0x2000;
-    func_ov003_021877e0(a0, 6);
+void UpdateDogState278(struct DogObject *dog) {
+    dog->mHeadTwistAngle = 0x2000;
+    UpdateDogState272To280(dog, 6);
 }
 
-void func_ov003_0218773c(struct DogObject *a0) {
-    a0->mHeadTwistAngle = 0xa000;
-    func_ov003_021877e0(a0, 7);
+void UpdateDogState279(struct DogObject *dog) {
+    dog->mHeadTwistAngle = 0xa000;
+    UpdateDogState272To280(dog, 7);
 }
 
-void func_ov003_02187720(struct DogObject *a0) {
-    a0->mHeadTwistAngle = 0x6000;
-    func_ov003_021877e0(a0, 8);
+void UpdateDogState280(struct DogObject *dog) {
+    dog->mHeadTwistAngle = 0x6000;
+    UpdateDogState272To280(dog, 8);
 }
