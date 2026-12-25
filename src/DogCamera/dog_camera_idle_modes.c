@@ -1,7 +1,7 @@
 #include "DogCamera/dog_camera_idle_modes.h"
 #include "Camera/field_camera_control.h"
 #include "Item/item_object_manager.h"
-#include "code_0208e824.h"
+#include "Sound/sound_effect_players.h"
 #include "Item/ball_c_item.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "registers.h"

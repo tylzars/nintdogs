@@ -4,7 +4,7 @@
 #include "Graphics/display_settings_setup.h"
 #include "code_020039b8.h"
 #include "Graphics/vram_upload_queue.h"
-#include "code_0208e824.h"
+#include "Sound/sound_effect_players.h"
 #include "main/code_020c6858.h"
 #include "main/code_020cba04.h"
 #include "Save/walk_hotel_friend_records.h"

@@ -1,5 +1,5 @@
 #include "Hotel/kennel_top_scene.h"
-#include "code_0208e824.h"
+#include "Sound/sound_effect_players.h"
 #include "Shop/shop_item_lists.h"
 #include "color_blend_and_background_affine.h"
 #include "main/code_020d2aa8.h"

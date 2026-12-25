@@ -1,6 +1,6 @@
-#include "main/code_020f48ec.h"
-#include "code_0208cc84.h"
-#include "code_0208e824.h"
+#include "Sound/interface_sound_effects.h"
+#include "Sound/music_and_jingles.h"
+#include "Sound/sound_effect_players.h"
 #include "Menu/console_scene_switching.h"
 
 void PlayCommonSoundWrapper(s32 index) {

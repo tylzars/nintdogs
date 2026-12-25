@@ -2,7 +2,7 @@
 #include "code_02006fd8.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "Dog/dog_sound_reactions.h"
-#include "code_0208cc84.h"
+#include "Sound/music_and_jingles.h"
 
 void SetAllDogsRandomCueAction(void) {
     s32 variant;

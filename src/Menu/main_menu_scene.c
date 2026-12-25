@@ -5,7 +5,7 @@
 #include "Menu/kept_button_slides.h"
 #include "Menu/console_file_lookup.h"
 #include "main/code_020eeffc.h"
-#include "main/code_020f48ec.h"
+#include "Sound/interface_sound_effects.h"
 #include "Graphics/cell_layout_geometry.h"
 #include "Menu/console_scene_switching.h"
 

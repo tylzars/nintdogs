@@ -1,6 +1,6 @@
 #include "Menu/message_window_update.h"
-#include "code_0208cc84.h"
-#include "code_0208e824.h"
+#include "Sound/music_and_jingles.h"
+#include "Sound/sound_effect_players.h"
 #include "main/code_020cab80.h"
 #include "main/code_020cad58.h"
 #include "main/code_020cba04.h"

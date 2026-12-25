@@ -1,8 +1,8 @@
 #include "card_common_init.h"
-#include "code_02088dd0.h"
+#include "Sound/sound_setup_and_voices.h"
 #include "bank_instrument_read_write.h"
-#include "main/code_02097cdc.h"
-#include "code_02098c60.h"
+#include "Sound/voice_key_bank_builder.h"
+#include "Sound/voice_clip_recording.h"
 
 const s8 gVoiceStepIndexDeltas[16] = {-1, -1, -1, -1, 2, 4, 6, 8, -1, -1, -1, -1, 2, 4, 6, 8};
 const s16 gVoiceStepSizes[90] = {

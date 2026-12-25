@@ -2,7 +2,7 @@
 #include "Field/field_item_return.h"
 #include "code_020033f8.h"
 #include "Input/key_state_and_streams.h"
-#include "code_0208e824.h"
+#include "Sound/sound_effect_players.h"
 #include "Camera/field_camera_control.h"
 #include "Save/trick_and_item_records.h"
 #include "Field/field_state_entry.h"

@@ -16,7 +16,7 @@
 #include "registers.h"
 #include "Dog/npc_dog_table.h"
 #include "background_data_pointers.h"
-#include "code_0208e824.h"
+#include "Sound/sound_effect_players.h"
 #include "layout_rect_hit_test.h"
 #include "fixed_divide_and_inverse.h"
 #include "Item/wind_up_toy_item.h"

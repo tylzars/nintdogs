@@ -1,6 +1,6 @@
-#include "code_02098c60.h"
+#include "Sound/voice_clip_recording.h"
 #include "card_common_init.h"
-#include "code_02088dd0.h"
+#include "Sound/sound_setup_and_voices.h"
 #include "Input/mic_sample_buffer.h"
 #include "bank_instrument_read_write.h"
 

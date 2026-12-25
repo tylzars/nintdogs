@@ -7,7 +7,7 @@
 #include "code_020039b8.h"
 #include "Input/key_state_and_streams.h"
 #include "code_0200658c.h"
-#include "code_0208e824.h"
+#include "Sound/sound_effect_players.h"
 #include "Input/mic_sample_buffer.h"
 #include "code_020c089c.h"
 #include "code_020c0ec0.h"

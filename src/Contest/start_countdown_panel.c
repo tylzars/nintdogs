@@ -1,5 +1,5 @@
 #include "Contest/start_countdown_panel.h"
-#include "main/code_020f48ec.h"
+#include "Sound/interface_sound_effects.h"
 #include "Menu/console_file_lookup.h"
 #include "Field/field_loading.h"
 #include "main/code_020d8594.h"

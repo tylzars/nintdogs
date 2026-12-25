@@ -1,7 +1,7 @@
 #include "main/code_020eb0d8.h"
 #include "Dog/dog_particle_emitters.h"
 #include "Dog/dog_manager_and_behavior.h"
-#include "code_0208e824.h"
+#include "Sound/sound_effect_players.h"
 #include "DogCamera/camera_dog_search.h"
 #include "Save/unlock_reward_records.h"
 #include "Save/owner_profile_settings.h"

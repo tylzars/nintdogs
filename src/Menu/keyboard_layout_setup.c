@@ -1,7 +1,7 @@
 #include "Menu/keyboard_layout_setup.h"
 #include "bounded_string_print.h"
 #include "main/code_020f18dc.h"
-#include "main/code_020f48ec.h"
+#include "Sound/interface_sound_effects.h"
 #include "Menu/keyboard_scene_fades.h"
 #include "Menu/kept_button_slides.h"
 #include "Menu/keyboard_text_typing.h"

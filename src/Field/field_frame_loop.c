@@ -6,7 +6,7 @@
 #include "Dog/dog_manager_and_behavior.h"
 #include "card_pullout_callback_set.h"
 #include "palette_obj_oam_loading.h"
-#include "code_0208e824.h"
+#include "Sound/sound_effect_players.h"
 #include "code_02094d9c.h"
 #include "Item/item_object_manager.h"
 #include "code_020c089c.h"

@@ -3,9 +3,9 @@
 #include "Dog/State/dog_state_pose_changes.h"
 #include "Save/dog_save_records.h"
 #include "main/code_020d8594.h"
-#include "code_02089c24.h"
+#include "Sound/dog_sound_playback.h"
 #include "code_02093754.h"
-#include "code_02090d30.h"
+#include "Sound/tune_recorder_and_matching.h"
 #include "Field/field_mode_work.h"
 #include "Dog/State/dog_state_lesson_learned.h"
 

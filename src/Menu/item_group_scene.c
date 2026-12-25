@@ -4,7 +4,7 @@
 #include "code_020039b8.h"
 #include "Menu/console_frame_update.h"
 #include "main/code_020f18dc.h"
-#include "main/code_020f48ec.h"
+#include "Sound/interface_sound_effects.h"
 #include "Menu/kept_button_slides.h"
 #include "Menu/console_scene_switching.h"
 #include "Field/field_state_control.h"

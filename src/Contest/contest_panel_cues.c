@@ -1,7 +1,7 @@
 #include "Contest/contest_panel_cues.h"
 #include "main/code_020e5be4.h"
 #include "Menu/console_scene_switching.h"
-#include "main/code_020f48ec.h"
+#include "Sound/interface_sound_effects.h"
 #include "Menu/empty_panel.h"
 
 void OpenDcCountNumber(void) {

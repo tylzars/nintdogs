@@ -8,7 +8,7 @@
 #include "card_enable_and_result.h"
 #include "card_pullout_callback_set.h"
 #include "geometry_display_list_send.h"
-#include "code_02088dd0.h"
+#include "Sound/sound_setup_and_voices.h"
 #include "code_020c089c.h"
 #include "Input/mic_and_key_input.h"
 #include "main/code_020c6858.h"

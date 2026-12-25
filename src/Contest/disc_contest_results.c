@@ -4,7 +4,7 @@
 #include "code_02006fd8.h"
 #include "fixed_divide_and_inverse.h"
 #include "vector_multiply_add.h"
-#include "code_0208e824.h"
+#include "Sound/sound_effect_players.h"
 #include "Camera/field_camera_creation.h"
 #include "Save/friend_contest_records.h"
 #include "Field/field_frame_loop.h"
@@ -18,7 +18,7 @@
 #include "Field/field_state_control.h"
 #include "global_camera_base_transform.h"
 #include "Save/owner_profile_settings.h"
-#include "code_0208cc84.h"
+#include "Sound/music_and_jingles.h"
 
 const u16 gCompePlacePoints[4] = {0x64, 0x46, 0x32, 0x1e};
 const struct CompePrizeTable gDiscDogPrizes = {gDiscDogClass1Prizes, gDiscDogClass2Prizes, gDiscDogClass3Prizes,

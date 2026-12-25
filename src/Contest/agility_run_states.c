@@ -2,7 +2,7 @@
 #include "main/code_020e5be4.h"
 #include "code_020033f8.h"
 #include "Dog/dog_manager_and_behavior.h"
-#include "code_0208e824.h"
+#include "Sound/sound_effect_players.h"
 #include "Field/field_frame_loop.h"
 #include "Field/field_loading.h"
 #include "Field/field_state_entry.h"
@@ -16,7 +16,7 @@
 #include "Menu/message_window_slides.h"
 #include "Menu/console_scene_switching.h"
 #include "Field/field_state_control.h"
-#include "code_0208cc84.h"
+#include "Sound/music_and_jingles.h"
 
 #pragma explicit_zero_data off
 

@@ -1,6 +1,6 @@
 #include "Script/script_next_button.h"
 #include "code_0200658c.h"
-#include "main/code_020f48ec.h"
+#include "Sound/interface_sound_effects.h"
 #include "Menu/console_file_lookup.h"
 #include "Menu/console_scene_switching.h"
 

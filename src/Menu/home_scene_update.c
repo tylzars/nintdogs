@@ -4,7 +4,7 @@
 #include "Camera/field_camera_control.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "Menu/console_frame_update.h"
-#include "main/code_020f48ec.h"
+#include "Sound/interface_sound_effects.h"
 #include "Menu/kept_button_slides.h"
 #include "Menu/home_scene_buttons.h"
 #include "registers.h"

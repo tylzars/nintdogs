@@ -1,7 +1,7 @@
 #include "Menu/option_top_scene.h"
 #include "code_020039b8.h"
 #include "code_0200658c.h"
-#include "code_0208e824.h"
+#include "Sound/sound_effect_players.h"
 #include "Menu/console_scene_switching.h"
 #include "Menu/kept_button_slides.h"
 #include "Menu/console_file_lookup.h"

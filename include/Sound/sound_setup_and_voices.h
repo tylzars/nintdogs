@@ -1,7 +1,7 @@
 #pragma once
 
-#include "code_020976e8.h"
-#include "code_0208cc84.h"
+#include "Sound/voice_sample_codec.h"
+#include "Sound/music_and_jingles.h"
 #include "sequence_player_control.h"
 
 #define FIELD_ID_ROOM1 0

@@ -2,7 +2,7 @@
 #include "code_02093e00.h"
 #include "code_02006fd8.h"
 #include "Dog/dog_manager_and_behavior.h"
-#include "code_0208cc84.h"
+#include "Sound/music_and_jingles.h"
 
 s32 ScoreVoiceBands(struct VoiceEntry *input, struct VoiceEntry *entry) {
     return CompareVoiceBands(input->mPattern, entry->mPattern, &entry->mShift);

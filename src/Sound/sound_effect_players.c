@@ -1,16 +1,16 @@
-#include "code_0208e824.h"
+#include "Sound/sound_effect_players.h"
 #include "code_02006fd8.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "group_sequence_load_wrappers.h"
 #include "sound_archive_sequence_start.h"
-#include "code_02088dd0.h"
+#include "Sound/sound_setup_and_voices.h"
 #include "Dog/dog_sound_reactions.h"
 #include "code_02094d9c.h"
 #include "vector_distance.h"
-#include "data_0212941c.h"
-#include "data_0213cf48.h"
+#include "Sound/area_sound_table.h"
+#include "Sound/item_sound_kind_table.h"
 #include "tick_counter_timer_reservation.h"
-#include "code_0208c3e0.h"
+#include "Sound/record_player_sounds.h"
 
 #define AMBIENT_STATUS_ON 0
 #define AMBIENT_STATUS_SANPO 1

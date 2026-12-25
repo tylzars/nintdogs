@@ -10,7 +10,7 @@
 #include "bounded_string_print.h"
 #include "toon_table_clear_color.h"
 #include "Graphics/model_anim_blending.h"
-#include "code_02088dd0.h"
+#include "Sound/sound_setup_and_voices.h"
 #include "main/code_020c6858.h"
 #include "Dog/dog_archive_streaming.h"
 #include "Dog/dog_anim_buffer_pool.h"

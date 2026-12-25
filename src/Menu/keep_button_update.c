@@ -5,10 +5,10 @@
 #include "Save/owner_profile_settings.h"
 #include "Menu/console_scene_switching.h"
 #include "Menu/keep_item_display.h"
-#include "main/code_020f48ec.h"
+#include "Sound/interface_sound_effects.h"
 #include "registers.h"
 #include "Field/field_state_control.h"
-#include "code_0208e824.h"
+#include "Sound/sound_effect_players.h"
 #include "Field/field_items_and_touch.h"
 
 // Frames the wireless cell keeps showing after a signal

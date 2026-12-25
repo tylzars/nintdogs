@@ -1,5 +1,5 @@
 #include "Item/record_disc_items.h"
-#include "code_02088dd0.h"
+#include "Sound/sound_setup_and_voices.h"
 #include "Item/item_object_init.h"
 #include "Item/item_state_requests.h"
 #include "Contest/dog_show_trick_result.h"
@@ -8,7 +8,7 @@
 #include "vram_transfer_queue.h"
 #include "character_data_unpack.h"
 #include "Save/starting_items_and_unlocks.h"
-#include "code_0208c3e0.h"
+#include "Sound/record_player_sounds.h"
 
 const u16 gRecordDiscColors[4][4] = {{0x14a5, 0x398c, 0x199a, 0x199a},
                                      {0x14a5, 0x398c, 0x7a04, 0x5163},

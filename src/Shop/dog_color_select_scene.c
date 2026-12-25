@@ -1,7 +1,7 @@
 #include "Shop/dog_color_select_scene.h"
 #include "code_020039b8.h"
 #include "Dog/dog_manager_and_behavior.h"
-#include "code_0208e824.h"
+#include "Sound/sound_effect_players.h"
 #include "Camera/field_camera_control.h"
 #include "Shop/item_shop_scene.h"
 #include "main/code_020d2aa8.h"

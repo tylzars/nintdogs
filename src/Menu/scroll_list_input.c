@@ -1,7 +1,7 @@
 #include "Menu/scroll_list_input.h"
 #include "Input/key_state_and_streams.h"
 #include "code_0200658c.h"
-#include "code_0208e824.h"
+#include "Sound/sound_effect_players.h"
 #include "Shop/item_shop_scene.h"
 #include "Graphics/cell_layout_geometry.h"
 #include "Menu/console_scene_switching.h"

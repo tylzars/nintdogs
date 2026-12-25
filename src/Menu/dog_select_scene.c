@@ -11,7 +11,7 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 #include "Menu/console_frame_update.h"
-#include "main/code_020f48ec.h"
+#include "Sound/interface_sound_effects.h"
 #include "Dog/dog_anim_buffer_pool.h"
 #include "Field/field_loading.h"
 #include "Menu/console_scene_switching.h"

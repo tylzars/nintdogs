@@ -8,7 +8,7 @@
 #include "palette_block_lookup.h"
 #include "archive_file_address.h"
 #include "layout_rect_hit_test.h"
-#include "code_0208e824.h"
+#include "Sound/sound_effect_players.h"
 #include "Item/item_object_init.h"
 #include "Item/item_state_requests.h"
 #include "Contest/dog_show_trick_result.h"

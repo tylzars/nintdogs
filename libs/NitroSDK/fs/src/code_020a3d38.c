@@ -8,7 +8,7 @@
 #include "Menu/kept_button_slides.h"
 #include "Menu/console_file_lookup.h"
 #include "registers.h"
-#include "code_0208e824.h"
+#include "Sound/sound_effect_players.h"
 #include "main/code_020cbdac.h"
 #include "Menu/message_window_slides.h"
 #include "Menu/console_scene_switching.h"

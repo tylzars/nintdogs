@@ -4,7 +4,7 @@
 #include "fixed_divide_and_inverse.h"
 #include "vector_cross_product.h"
 #include "vector_add_subtract_dot.h"
-#include "code_0208e824.h"
+#include "Sound/sound_effect_players.h"
 #include "Camera/field_camera_creation.h"
 #include "Item/point_chain_physics.h"
 #include "itcm/code_01ff8058.h"

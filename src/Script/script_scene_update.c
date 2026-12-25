@@ -1,7 +1,7 @@
 #include "code_020039b8.h"
 #include "main/code_020ece5c.h"
 #include "Script/script_line_start.h"
-#include "main/code_020f48ec.h"
+#include "Sound/interface_sound_effects.h"
 #include "Contest/dog_show_trick_result.h"
 #include "Menu/console_frame_update.h"
 #include "Menu/console_scene_switching.h"

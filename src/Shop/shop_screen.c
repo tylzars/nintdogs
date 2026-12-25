@@ -8,7 +8,7 @@
 #include "Graphics/vram_upload_queue.h"
 #include "vector_add_subtract_dot.h"
 #include "palette_obj_oam_loading.h"
-#include "code_02088dd0.h"
+#include "Sound/sound_setup_and_voices.h"
 #include "Graphics/material_animation_setup.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"

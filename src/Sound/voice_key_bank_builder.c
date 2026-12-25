@@ -1,9 +1,9 @@
-#include "main/code_02097cdc.h"
+#include "Sound/voice_key_bank_builder.h"
 #include "card_common_init.h"
-#include "code_02088dd0.h"
-#include "code_020985d0.h"
+#include "Sound/sound_setup_and_voices.h"
+#include "Sound/voice_key_slicing.h"
 #include "bank_instrument_read_write.h"
-#include "code_02098c60.h"
+#include "Sound/voice_clip_recording.h"
 
 // Cuts the recording at its loud stretches and hands the pieces out to the keys of an instrument.
 void SplitVoiceIntoKeys(struct VoiceSplitBuffer *work, struct VoiceClip *voice, s32 bankId, s32 instrument,

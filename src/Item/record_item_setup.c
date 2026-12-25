@@ -13,9 +13,9 @@
 #include "Item/record_player_pivots.h"
 #include "Menu/message_window_slides.h"
 #include "Contest/disc_end_panel.h"
-#include "code_0208cc84.h"
+#include "Sound/music_and_jingles.h"
 #include "Field/field_state_control.h"
-#include "code_0208c3e0.h"
+#include "Sound/record_player_sounds.h"
 
 static inline s32 GetRecordSliderX(const struct RecordPlayer *player) {
     return player->mSpeedSliderX;

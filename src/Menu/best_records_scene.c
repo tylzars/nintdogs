@@ -1,7 +1,7 @@
 #include "Menu/best_records_scene.h"
 #include "main/code_021232d0.h"
 #include "code_0200658c.h"
-#include "code_0208e824.h"
+#include "Sound/sound_effect_players.h"
 #include "color_blend_and_background_affine.h"
 #include "frame_heap_state_record.h"
 #include "Menu/console_frame_update.h"

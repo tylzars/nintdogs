@@ -9,7 +9,7 @@
 #include "vector_length_and_normalize.h"
 #include "vector_add_subtract_dot.h"
 #include "archive_file_address.h"
-#include "code_0208e824.h"
+#include "Sound/sound_effect_players.h"
 #include "itcm/code_01ff8058.h"
 #include "vector_cross_product.h"
 #include "sin_cos_table.h"

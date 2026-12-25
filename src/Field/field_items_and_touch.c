@@ -1,5 +1,5 @@
 #include "Field/wander_box_geometry.h"
-#include "code_0208e824.h"
+#include "Sound/sound_effect_players.h"
 #include "Camera/field_camera_creation.h"
 #include "Item/item_object_manager.h"
 #include "Item/loaded_item_setup.h"

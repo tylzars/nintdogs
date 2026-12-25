@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_020976e8.h"
+#include "Sound/voice_sample_codec.h"
 
 struct VoiceClip;
 

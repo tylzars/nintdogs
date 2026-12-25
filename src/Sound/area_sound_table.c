@@ -1,4 +1,4 @@
-#include "data_0212941c.h"
+#include "Sound/area_sound_table.h"
 
 const u8 gPianoGroupNos[] = "abcdef";
 

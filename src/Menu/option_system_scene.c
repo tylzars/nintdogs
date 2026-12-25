@@ -1,5 +1,5 @@
 #include "Menu/option_system_scene.h"
-#include "code_0208e824.h"
+#include "Sound/sound_effect_players.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
 #include "main/code_020f18dc.h"

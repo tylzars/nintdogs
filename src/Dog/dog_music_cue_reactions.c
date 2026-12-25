@@ -1,6 +1,6 @@
 #include "Dog/dog_music_cue_reactions.h"
 #include "Dog/dog_manager_and_behavior.h"
-#include "code_02088dd0.h"
+#include "Sound/sound_setup_and_voices.h"
 #include "Dog/dog_sound_reactions.h"
 #include "Dog/dog_music_cue_actions.h"
 #include "code_02094d9c.h"

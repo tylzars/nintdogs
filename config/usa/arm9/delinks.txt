@@ -2905,14 +2905,14 @@ libs/NitroSDK/fs/src/overlay_info_image_load.c:
     .text       start:0x02088a84 end:0x02088dd0
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_02088dd0.c:
+src/Sound/sound_setup_and_voices.c:
     complete
     .text       start:0x02088dd0 end:0x02089c24
     .data       start:0x0213ce60 end:0x0213ce90
     .bss        start:0x02154224 end:0x021542fc
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_02089c24.c:
+src/Sound/dog_sound_playback.c:
     complete
     .text       start:0x02089c24 end:0x0208c3e0
     .rodata     start:0x02129374 end:0x02129414
@@ -2920,33 +2920,33 @@ libs/NitroSDK/fs/src/code_02089c24.c:
     .bss        start:0x021542fc end:0x02154330
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_0208c3e0.c:
+src/Sound/record_player_sounds.c:
     complete
     .text       start:0x0208c3e0 end:0x0208cc84
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_0208cc84.c:
+src/Sound/music_and_jingles.c:
     complete
     .text       start:0x0208cc84 end:0x0208e824
     .rodata     start:0x0212aec4 end:0x0212bae4
     .bss        start:0x02154330 end:0x02154460
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_0208e824.c:
+src/Sound/sound_effect_players.c:
     complete
     .text       start:0x0208e824 end:0x02090d30
     .data       start:0x0213ceb0 end:0x0213ceb8
     .bss        start:0x02154460 end:0x021544d8
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_02090d30.c:
+src/Sound/tune_recorder_and_matching.c:
     complete
     .text       start:0x02090d30 end:0x020916f4
     .data       start:0x0213ceb8 end:0x0213cf38
     .bss        start:0x021544d8 end:0x02154578
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020916f4.c:
+src/Sound/music_box_playback.c:
     complete
     .text       start:0x020916f4 end:0x02091bb8
     .data       start:0x0213cf38 end:0x0213cf48
@@ -3019,23 +3019,23 @@ src/Input/mic_sample_buffer.c:
     .bss        start:0x02154a00 end:0x02154e20
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020976e8.c:
+src/Sound/voice_sample_codec.c:
     complete
     .text       start:0x020976e8 end:0x02097cdc
     .rodata     start:0x0212bd0c end:0x0212bdd0
 
 // provisional: file name and boundaries
-src/main/code_02097cdc.c:
+src/Sound/voice_key_bank_builder.c:
     complete
     .text       start:0x02097cdc end:0x020985d0
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020985d0.c:
+src/Sound/voice_key_slicing.c:
     complete
     .text       start:0x020985d0 end:0x02098c60
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_02098c60.c:
+src/Sound/voice_clip_recording.c:
     complete
     .text       start:0x02098c60 end:0x02099660
     .data       start:0x0213d1a8 end:0x0213d1b0
@@ -4170,7 +4170,7 @@ src/Menu/keep_item_display.c:
     .data       start:0x02144ce0 end:0x02144d1c
 
 // provisional: file name and boundaries
-src/main/code_020f48ec.c:
+src/Sound/interface_sound_effects.c:
     complete
     .text       start:0x020f48ec end:0x020f4f70
 
@@ -4927,7 +4927,7 @@ src/Dog/dog_animation_sound_tracks.c:
     .rodata     start:0x021294e4 end:0x0212aec4
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/data_0212941c.c:
+src/Sound/area_sound_table.c:
     complete
     .rodata     start:0x02129414 end:0x021294e4
 
@@ -4948,7 +4948,7 @@ src/Contest/contest_prize_money.c:
     .data       start:0x021445f8 end:0x021446ac
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/data_0213cf48.c:
+src/Sound/item_sound_kind_table.c:
     complete
     .data       start:0x0213cf48 end:0x0213d16c
 

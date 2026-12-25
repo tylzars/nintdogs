@@ -1,14 +1,14 @@
-#include "code_0208c3e0.h"
+#include "Sound/record_player_sounds.h"
 #include "sound_archive_sequence_start.h"
-#include "code_02088dd0.h"
-#include "code_0208e824.h"
-#include "code_02098c60.h"
+#include "Sound/sound_setup_and_voices.h"
+#include "Sound/sound_effect_players.h"
+#include "Sound/voice_clip_recording.h"
 #include "Dog/dog_music_cue_reactions.h"
 #include "card_rom_backup_access.h"
-#include "data_0213cf48.h"
+#include "Sound/item_sound_kind_table.h"
 #include "Field/field_state_control.h"
-#include "code_02089c24.h"
-#include "code_02090d30.h"
+#include "Sound/dog_sound_playback.h"
+#include "Sound/tune_recorder_and_matching.h"
 
 BOOL StartRecordSound(s32 kind, s32 position, s32 volume) {
     const struct ItemSoundKind *soundKind;

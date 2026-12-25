@@ -1,6 +1,6 @@
 #include "Hotel/dog_hotel_top_scene.h"
 #include "code_020039b8.h"
-#include "code_0208e824.h"
+#include "Sound/sound_effect_players.h"
 #include "color_blend_and_background_affine.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"

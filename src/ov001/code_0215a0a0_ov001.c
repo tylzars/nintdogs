@@ -7,7 +7,7 @@
 #include "card_common_init.h"
 #include "palette_obj_oam_loading.h"
 #include "color_blend_and_background_affine.h"
-#include "code_02088dd0.h"
+#include "Sound/sound_setup_and_voices.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
 #include "Menu/console_frame_update.h"

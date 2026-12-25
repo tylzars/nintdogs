@@ -1,6 +1,6 @@
 #include "Contest/dog_show_cues.h"
 #include "Menu/console_scene_switching.h"
-#include "main/code_020f48ec.h"
+#include "Sound/interface_sound_effects.h"
 #include "Field/field_loading.h"
 #include "main/code_020d8594.h"
 

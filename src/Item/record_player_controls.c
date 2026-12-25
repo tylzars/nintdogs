@@ -1,7 +1,7 @@
 #include "Item/record_player_controls.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "layout_rect_hit_test.h"
-#include "code_02088dd0.h"
+#include "Sound/sound_setup_and_voices.h"
 #include "Camera/field_camera_control.h"
 #include "fixed_arctangent.h"
 #include "main/code_020d2aa8.h"
@@ -15,7 +15,7 @@
 #include "Menu/console_scene_switching.h"
 #include "Item/record_item_setup.h"
 #include "Item/item_object_init.h"
-#include "code_0208c3e0.h"
+#include "Sound/record_player_sounds.h"
 
 static inline BOOL IsRecordMessageReady(void) {
     return gMessageWindow->mState != MESSAGE_WINDOW_STATE_CLOSED && gMessageWindow->mIsMainScreen != FALSE;

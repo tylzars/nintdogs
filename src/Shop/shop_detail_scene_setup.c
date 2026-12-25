@@ -1,5 +1,5 @@
 #include "Shop/shop_detail_scene_setup.h"
-#include "code_0208e824.h"
+#include "Sound/sound_effect_players.h"
 #include "Shop/shop_detail_scene_phases.h"
 #include "Shop/item_shop_scene.h"
 #include "main/code_020d2aa8.h"

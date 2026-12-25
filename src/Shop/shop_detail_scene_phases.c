@@ -1,6 +1,6 @@
 #include "Shop/shop_detail_scene_phases.h"
 #include "code_020039b8.h"
-#include "code_02088dd0.h"
+#include "Sound/sound_setup_and_voices.h"
 #include "Dog/dog_slot_lookup.h"
 #include "Shop/shop_detail_scene_setup.h"
 #include "Shop/item_shop_scene.h"

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Save/owner_profile_settings.h"
-#include "code_02088dd0.h"
+#include "Sound/sound_setup_and_voices.h"
 
 struct HotelDogData {
     /* 000 */ s32 pad_00[1];

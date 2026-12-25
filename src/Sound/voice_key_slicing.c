@@ -1,9 +1,9 @@
-#include "code_020985d0.h"
+#include "Sound/voice_key_slicing.h"
 #include "card_rom_backup_access.h"
 #include "fixed_divide_and_inverse.h"
-#include "code_02088dd0.h"
+#include "Sound/sound_setup_and_voices.h"
 #include "bank_instrument_read_write.h"
-#include "code_02098c60.h"
+#include "Sound/voice_clip_recording.h"
 
 void SetVoiceInstrument(struct VoiceClip *voice, s32 bankId, s32 instrument) {
     NNSSndArcBankInfo *info;

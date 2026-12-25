@@ -3,7 +3,7 @@
 #include "Input/mic_sample_buffer.h"
 #include "code_02094d9c.h"
 #include "code_02093754.h"
-#include "code_020976e8.h"
+#include "Sound/voice_sample_codec.h"
 
 s32 gMicWaveSampleLimit;
 s8 *gMicWaveWritePos;

@@ -2,7 +2,7 @@
 #include "Input/key_state_and_streams.h"
 #include "code_02006fd8.h"
 #include "Dog/dog_manager_and_behavior.h"
-#include "code_0208e824.h"
+#include "Sound/sound_effect_players.h"
 #include "DogCamera/camera_dog_search.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"

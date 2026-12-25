@@ -2,7 +2,7 @@
 
 #include "Graphics/model_object_setup.h"
 #include "Save/dog_save_records.h"
-#include "code_02089c24.h"
+#include "Sound/dog_sound_playback.h"
 
 struct DogLoader;
 

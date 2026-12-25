@@ -1,5 +1,5 @@
 #include "Contest/dog_show_judge_panel.h"
-#include "main/code_020f48ec.h"
+#include "Sound/interface_sound_effects.h"
 #include "Menu/panel_switching.h"
 #include "Menu/console_file_lookup.h"
 #include "Graphics/cell_layer_resources.h"

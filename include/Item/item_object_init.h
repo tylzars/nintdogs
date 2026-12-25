@@ -2,7 +2,7 @@
 
 #include "Graphics/vram_upload_queue.h"
 #include "Graphics/model_object_setup.h"
-#include "code_02089c24.h"
+#include "Sound/dog_sound_playback.h"
 #include "Graphics/oam_cell_loading.h"
 
 #define ITEM_STATE_HIDDEN 0
