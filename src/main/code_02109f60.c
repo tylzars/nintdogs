@@ -54,132 +54,133 @@
 #include "main/code_02109614.h"
 #include "main/data_02131330.h"
 
-struct PanelHandlers data_02147938 = {func_0210a3d0, func_0210a23c, func_0210a238, func_0210a0e0,
-                                      func_0210a038, func_0210a020, func_0210a01c, func_02109f60};
+struct PanelHandlers gDigitalClockFuncs = {InitDigitalClock,          AdvanceDigitalClock,     NopDigitalClockSetupMain,
+                                           AdvanceDigitalClockMain,   SetupDigitalClockOpen,   AdvanceDigitalClockOpen,
+                                           NopDigitalClockSetupClose, AdvanceDigitalClockClose};
 
-u16 data_02147918[4] = {0, 1, 0xffff, 0};
-u16 data_02147920[12] = {0xf, 0xe, 0x15, 0x10, 0x12, 0x11, 0x13, 0x14, 0x16, 0x17, 0xffff, 0};
+u16 gDigitalClockPal1Cells[4] = {0, 1, 0xffff, 0};
+u16 gDigitalClockPal0Cells[12] = {0xf, 0xe, 0x15, 0x10, 0x12, 0x11, 0x13, 0x14, 0x16, 0x17, 0xffff, 0};
 
-void func_0210a3d0(struct Unk0210a3d0 *a0) {
-    struct Clock3d *v1;
-    struct ClockState *v2;
+void InitDigitalClock(struct DigitalClock *clock) {
+    struct Clock3d *files;
+    struct ClockState *dateTime;
 
-    v1 = &gConsole->mClock3d;
+    files = &gConsole->mClock3d;
     func_0210350c(0, 0);
-    func_02103540(0, v1->mCellLayout);
-    func_0210334c(0, v1->mImages);
-    func_021032f0(0, v1->mPalette);
-    v2 = &gConsole->mClock;
-    func_020ecdcc(&a0->mUnk_08, 0, 2, 0xe, 2, v2->mNow.mDateHour.mMonth, 0, 0);
-    func_020ecdcc(&a0->mUnk_30, 0, 2, 0x11, 2, v2->mNow.mDateHour.mDay, 0, 0);
-    func_020ecdcc(&a0->mUnk_58, 0, 2, 0x13, 2, v2->mNow.mDateHour.mHour, 0, 0);
-    func_020ecdcc(&a0->mUnk_80, 0, 2, 0x16, 2, v2->mNow.mMinute, 0, 0);
-    a0->mUnk_00 = 0;
-    a0->mUnk_04 = 1;
+    func_02103540(0, files->mCellLayout);
+    func_0210334c(0, files->mImages);
+    func_021032f0(0, files->mPalette);
+    dateTime = &gConsole->mClock;
+    func_020ecdcc(&clock->mMonthNumber, 0, 2, 0xe, 2, dateTime->mNow.mDateHour.mMonth, 0, 0);
+    func_020ecdcc(&clock->mDayNumber, 0, 2, 0x11, 2, dateTime->mNow.mDateHour.mDay, 0, 0);
+    func_020ecdcc(&clock->mHourNumber, 0, 2, 0x13, 2, dateTime->mNow.mDateHour.mHour, 0, 0);
+    func_020ecdcc(&clock->mMinuteNumber, 0, 2, 0x16, 2, dateTime->mNow.mMinute, 0, 0);
+    clock->mUnk_00 = 0;
+    clock->mPrevPowCntBit15Clear = 1;
 }
 
-void func_0210a23c(struct Unk0210a3d0 *a0) {
-    s32 v1;
-    struct ClockState *v2;
-    struct Clock3d *v3;
-    struct ClockState *v4;
+void AdvanceDigitalClock(struct DigitalClock *clock) {
+    s32 bit15Clear;
+    struct ClockState *dateTime;
+    struct Clock3d *files;
+    struct ClockState *reloadTime;
 
-    v1 = (reg_GX_POWCNT & 0x8000) >> 0xf == 0;
-    if (v1 == 0) {
-        v2 = &gConsole->mClock;
-        if (v2->mChanged != 0) {
-            func_020ecc78(&a0->mUnk_08, v2->mNow.mDateHour.mMonth);
-            func_020ecc78(&a0->mUnk_30, v2->mNow.mDateHour.mDay);
-            func_020ecc78(&a0->mUnk_58, v2->mNow.mDateHour.mHour);
-            func_020ecc78(&a0->mUnk_80, v2->mNow.mMinute);
+    bit15Clear = (reg_GX_POWCNT & 0x8000) >> 0xf == 0;
+    if (bit15Clear == 0) {
+        dateTime = &gConsole->mClock;
+        if (dateTime->mChanged != 0) {
+            func_020ecc78(&clock->mMonthNumber, dateTime->mNow.mDateHour.mMonth);
+            func_020ecc78(&clock->mDayNumber, dateTime->mNow.mDateHour.mDay);
+            func_020ecc78(&clock->mHourNumber, dateTime->mNow.mDateHour.mHour);
+            func_020ecc78(&clock->mMinuteNumber, dateTime->mNow.mMinute);
         }
-        if (a0->mUnk_04 == 1) {
-            v3 = &gConsole->mClock3d;
+        if (clock->mPrevPowCntBit15Clear == 1) {
+            files = &gConsole->mClock3d;
             func_0210350c(0, 0);
-            func_02103540(0, v3->mCellLayout);
-            func_0210334c(0, v3->mImages);
-            func_021032f0(0, v3->mPalette);
-            v4 = &gConsole->mClock;
-            func_020ecdcc(&a0->mUnk_08, 0, 2, 0xe, 2, v4->mNow.mDateHour.mMonth, 0, 0);
-            func_020ecdcc(&a0->mUnk_30, 0, 2, 0x11, 2, v4->mNow.mDateHour.mDay, 0, 0);
-            func_020ecdcc(&a0->mUnk_58, 0, 2, 0x13, 2, v4->mNow.mDateHour.mHour, 0, 0);
-            func_020ecdcc(&a0->mUnk_80, 0, 2, 0x16, 2, v4->mNow.mMinute, 0, 0);
+            func_02103540(0, files->mCellLayout);
+            func_0210334c(0, files->mImages);
+            func_021032f0(0, files->mPalette);
+            reloadTime = &gConsole->mClock;
+            func_020ecdcc(&clock->mMonthNumber, 0, 2, 0xe, 2, reloadTime->mNow.mDateHour.mMonth, 0, 0);
+            func_020ecdcc(&clock->mDayNumber, 0, 2, 0x11, 2, reloadTime->mNow.mDateHour.mDay, 0, 0);
+            func_020ecdcc(&clock->mHourNumber, 0, 2, 0x13, 2, reloadTime->mNow.mDateHour.mHour, 0, 0);
+            func_020ecdcc(&clock->mMinuteNumber, 0, 2, 0x16, 2, reloadTime->mNow.mMinute, 0, 0);
         }
     }
-    a0->mUnk_04 = v1;
+    clock->mPrevPowCntBit15Clear = bit15Clear;
 }
 
-void func_0210a238(void) {}
+void NopDigitalClockSetupMain(void) {}
 
-void func_0210a0e0(void) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void AdvanceDigitalClockMain(void) {
+    s32 i;
+    s32 setScreen;
+    s32 j;
+    s32 clearScreen;
 
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
-        func_02102bc0(0, data_02147918, 0);
-        func_02102bc0(0, data_02147920, 0);
-        func_02102aec(0, data_02147918, 1);
-        func_02102aec(0, data_02147920, 0);
-        v3 = 0;
-        v4 = 0;
+        func_02102bc0(0, gDigitalClockPal1Cells, 0);
+        func_02102bc0(0, gDigitalClockPal0Cells, 0);
+        func_02102aec(0, gDigitalClockPal1Cells, 1);
+        func_02102aec(0, gDigitalClockPal0Cells, 0);
+        j = 0;
+        clearScreen = 0;
         do {
-            func_02102c14(v4, (u16) (v3 + 2), v4);
-            v3++;
-        } while (v3 < 0xa);
+            func_02102c14(clearScreen, (u16) (j + 2), clearScreen);
+            j++;
+        } while (j < 0xa);
         func_02102c14(0, 0xc, 0);
         func_02102c14(0, 0xd, 0);
         return;
     }
-    func_02102bc0(0, data_02147918, 1);
-    func_02102bc0(0, data_02147920, 1);
-    func_02102aec(0, data_02147918, 1);
-    func_02102aec(0, data_02147920, 0);
-    v1 = 0;
-    v2 = 0;
+    func_02102bc0(0, gDigitalClockPal1Cells, 1);
+    func_02102bc0(0, gDigitalClockPal0Cells, 1);
+    func_02102aec(0, gDigitalClockPal1Cells, 1);
+    func_02102aec(0, gDigitalClockPal0Cells, 0);
+    i = 0;
+    setScreen = 0;
     do {
-        func_02102c14(v2, (u16) (v1 + 2), v2);
-        v1++;
-    } while (v1 < 0xa);
+        func_02102c14(setScreen, (u16) (i + 2), setScreen);
+        i++;
+    } while (i < 0xa);
     func_02102c14(0, 0xc, 0);
     func_02102c14(0, 0xd, 0);
 }
 
-void func_0210a038(void) {
-    s32 v1;
+void SetupDigitalClockOpen(void) {
+    s32 i;
 
-    func_02102bc0(0, data_02147918, 1);
-    func_02102bc0(0, data_02147920, 1);
-    func_02102aec(0, data_02147918, 1);
-    func_02102aec(0, data_02147920, 0);
-    v1 = 0;
+    func_02102bc0(0, gDigitalClockPal1Cells, 1);
+    func_02102bc0(0, gDigitalClockPal0Cells, 1);
+    func_02102aec(0, gDigitalClockPal1Cells, 1);
+    func_02102aec(0, gDigitalClockPal0Cells, 0);
+    i = 0;
     do {
-        func_02102c14(0, (u16) (v1 + 2), 0);
-        v1++;
-    } while (v1 < 0xa);
+        func_02102c14(0, (u16) (i + 2), 0);
+        i++;
+    } while (i < 0xa);
     func_02102c14(0, 0xc, 0);
     func_02102c14(0, 0xd, 0);
 }
 
-void func_0210a020(void) {
+void AdvanceDigitalClockOpen(void) {
     data_0215a008->mOpenDone = 1;
 }
 
-void func_0210a01c(void) {}
+void NopDigitalClockSetupClose(void) {}
 
-void func_02109f60(void) {
-    s32 v1;
+void AdvanceDigitalClockClose(void) {
+    s32 i;
 
-    func_02102bc0(0, data_02147918, 0);
-    func_02102bc0(0, data_02147920, 0);
-    func_02102aec(0, data_02147918, 1);
-    func_02102aec(0, data_02147920, 0);
-    v1 = 0;
+    func_02102bc0(0, gDigitalClockPal1Cells, 0);
+    func_02102bc0(0, gDigitalClockPal0Cells, 0);
+    func_02102aec(0, gDigitalClockPal1Cells, 1);
+    func_02102aec(0, gDigitalClockPal0Cells, 0);
+    i = 0;
     do {
-        func_02102c14(0, (u16) (v1 + 2), 0);
-        v1++;
-    } while (v1 < 0xa);
+        func_02102c14(0, (u16) (i + 2), 0);
+        i++;
+    } while (i < 0xa);
     func_02102c14(0, 0xc, 0);
     func_02102c14(0, 0xd, 0);
     data_0215a008->mCloseDone = 1;

@@ -30,19 +30,19 @@ void func_020ce1a0(struct Unk020cd6bc *a0, s32 a1, s32 a2, u8 *a3) {
 }
 
 void func_020ce174(void *a0) {
-    MIi_CpuCopy16(data_02159e38->mUnk_141c->mUnk_b4, a0, 0x44);
+    MIi_CpuCopy16(data_02159e38->mMainData->mWalkData, a0, 0x44);
 }
 
 struct Unk020ce154B *func_020ce154(s32 a0) {
-    return &data_02159e38->mUnk_141c->mUnk_b8[a0];
+    return &data_02159e38->mMainData->mUnk_b8[a0];
 }
 
 void func_020ce118(void *a0) {
     struct Unk020ce118 *v1;
 
-    v1 = data_02159e38->mUnk_141c;
-    MIi_CpuCopy16(a0, v1->mUnk_b4, 0x44);
-    v1->mUnk_6ae = v1->mUnk_6ae | 1;
+    v1 = data_02159e38->mMainData;
+    MIi_CpuCopy16(a0, v1->mWalkData, 0x44);
+    v1->mDirtyFlags = v1->mDirtyFlags | 1;
 }
 
 void func_020ce0e8(struct Unk02154228 *a0) {
@@ -54,7 +54,7 @@ void func_020ce0a8(struct Unk02154228 *a0) {
 
     v1 = data_02159e38->mUnk_14dc;
     MIi_CpuCopy16(a0, &v1->mUnk_04, 0x4e38);
-    v1->mUnk_4e42 = v1->mUnk_4e42 | 1;
+    v1->mDirtyFlags = v1->mDirtyFlags | 1;
 }
 
 struct Unk020cf098 *func_020ce084(s32 a0) {
@@ -174,13 +174,13 @@ void func_020cd9f0(struct FriendProfile *a0) {
 
     v1 = -1;
     v2 = -1;
-    v3 = data_02159e38->mUnk_1434;
+    v3 = data_02159e38->mRecordData;
     v5 = a0;
     v6 = -1;
     b4.mUnk_00 = 0;
     b4.mUnk_04 = 0;
     for (v4 = 0; v4 < 0x32; v4++) {
-        v7 = &v3->mUnk_04[v4];
+        v7 = &v3->mRecords[v4];
         if (func_020cd9f0_inline2(v7) != 0) {
             if (v5->mUnk_00.mUnk_00.mUnk_00 == v7->mUnk_00.mUnk_00.mUnk_00 &&
                 v5->mUnk_00.mUnk_00.mUnk_04 == v7->mUnk_00.mUnk_00.mUnk_04) {
@@ -196,14 +196,14 @@ void func_020cd9f0(struct FriendProfile *a0) {
         }
     }
     if (v1 >= 0) {
-        v7 = &v3->mUnk_04[v1];
+        v7 = &v3->mRecords[v1];
         func_020cd9f0_inline(v7, v5);
     } else if (v2 >= 0) {
-        v7 = &v3->mUnk_04[v2];
+        v7 = &v3->mRecords[v2];
         func_020cd9f0_inline(v7, v5);
     } else {
-        v7 = &v3->mUnk_04[v6];
+        v7 = &v3->mRecords[v6];
         func_020cd9f0_inline(v7, v5);
     }
-    v3->mUnk_2012 |= 1;
+    v3->mDirtyFlags |= 1;
 }

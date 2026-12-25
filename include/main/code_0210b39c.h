@@ -7,48 +7,48 @@
 
 struct Motion;
 struct ItemObject;
-struct Unk0210b39c;
-struct Unk0210b9e8X;
-struct Unk0210c360B;
-struct Unk0210c360D;
+struct Quaternion;
+struct WindGainTable;
+struct WindUpToyWork;
+struct AnimFrameState;
 
-struct Unk0210b9e8X {
-    /* 0 */ s32 mUnk_00[11];
+struct WindGainTable {
+    /* 0 */ s32 mGains[11];
 };
 
-struct Unk0210c360D {
+struct AnimFrameState {
     /* 0 */ u8 pad_00[0x4];
-    /* 4 */ s16 mUnk_04;
+    /* 4 */ s16 mFrameCount;
     /* 6 */ u8 pad_06[0x2];
     /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
+    /* c */ s32 mFrameIndex;
 };
 
-struct Unk0210c360B {
+struct WindUpToyWork {
     /* 00 */ struct Unk0214a3d0 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u16 mUnk_18;
+    /* 04 */ s32 mWindAmount;
+    /* 08 */ s32 mWindTurnLength;
+    /* 0c */ BOOL mIsFullyWound;
+    /* 10 */ BOOL mIsNearFloor;
+    /* 14 */ BOOL mIsUpright;
+    /* 18 */ u16 mPrevTouchAngle;
     /* 1a */ u8 pad_1a[0x2];
     /* 1c */ Vec3 mUnk_1c;
-    /* 28 */ Vec3 mUnk_28;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ MtxFx43 mUnk_40;
-    /* 70 */ MtxFx43 mUnk_70;
-    /* a0 */ struct Unk0210c360D *mUnk_a0;
-    /* a4 */ struct Unk0210c360D *mUnk_a4;
-    /* a8 */ void *mUnk_a8;
-    /* ac */ void *mUnk_ac;
+    /* 28 */ Vec3 mEaseStartPos;
+    /* 34 */ BOOL mEaseFromStartPos;
+    /* 38 */ s32 mEaseFrames;
+    /* 3c */ s32 mEaseFrameCount;
+    /* 40 */ MtxFx43 mEaseStartMtx;
+    /* 70 */ MtxFx43 mTargetMtx;
+    /* a0 */ struct AnimFrameState *mWalkAnim;
+    /* a4 */ struct AnimFrameState *mNejiAnim;
+    /* a8 */ void *mWalkAnimRes;
+    /* ac */ void *mNejiAnimRes;
 };
 
-void func_0210b39c(struct Unk0210b39c *a0, struct Unk0210b39c *a1, struct Unk0210b39c *a2, s32 a3);
-void func_0210b580(struct Unk0210b39c *a0, MtxFx43 *a1);
-void func_0210b7f8(struct Unk0210b39c *a0, MtxFx33 *a1);
+void func_0210b39c(struct Quaternion *a0, struct Quaternion *a1, struct Quaternion *a2, s32 a3);
+void func_0210b580(struct Quaternion *a0, MtxFx43 *a1);
+void func_0210b7f8(struct Quaternion *a0, MtxFx33 *a1);
 s32 func_0210b9e0(void);
 void func_0210b9e8(struct ItemObject *a0);
 void func_0210bcb8(struct ItemObject *a0);
@@ -57,7 +57,7 @@ void func_0210bd2c(struct ItemObject *a0);
 struct Unk020b114cB;
 struct Unk0210c360;
 
-extern const u8 data_02131664[];
+extern const u8 gWindUpToyNejiName[];
 
 void func_0210c014(struct ItemObject *a0);
 void func_0210c360(struct ItemObject *a0);

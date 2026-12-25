@@ -12,54 +12,54 @@
 #include "main/code_020cce14.h"
 #include "reset_interrupts_halt_5.h"
 
-const s32 data_02130de0[13] = {0, 0x1f, 0x1c, 0x1f, 0x1e, 0x1f, 0x1e, 0x1f, 0x1f, 0x1e, 0x1f, 0x1e, 0x1f};
+const s32 gDaysInMonth[13] = {0, 0x1f, 0x1c, 0x1f, 0x1e, 0x1f, 0x1e, 0x1f, 0x1f, 0x1e, 0x1f, 0x1e, 0x1f};
 
 struct FriendProfile *func_020cd9cc(s32 a0) {
-    return &data_02159e38->mUnk_1434->mUnk_04[(s16) a0];
+    return &data_02159e38->mRecordData->mRecords[(s16) a0];
 }
 
 void func_020cd974(s32 a0) {
     struct Unk020cd974 *v1;
     volatile u16 v2;
 
-    v1 = data_02159e38->mUnk_1434;
+    v1 = data_02159e38->mRecordData;
     v2 = 0;
-    MIi_CpuClear16(v2, &v1->mUnk_04[(s16) a0], sizeof(struct FriendProfile));
-    v1->mUnk_2012 |= 1;
+    MIi_CpuClear16(v2, &v1->mRecords[(s16) a0], sizeof(struct FriendProfile));
+    v1->mDirtyFlags |= 1;
 }
 
-struct Unk020cd92c *func_020cd92c(s32 a0, s32 a1) {
-    struct Unk020cd92c *v1;
+struct ContestRecord *func_020cd92c(s32 a0, s32 a1) {
+    struct ContestRecord *v1;
 
     v1 = 0;
     if (a1 >= 2 && a1 <= 5) {
-        v1 = &data_02159e38->mUnk_141c->mUnk_f8[(s16) a0][(s16) (a1 - 2)];
+        v1 = &data_02159e38->mMainData->mContestRecords[(s16) a0][(s16) (a1 - 2)];
     }
     return v1;
 }
 
-s32 func_020cd884(struct Unk020cd92c *a0, s32 a1, s32 a2, s32 a3, s16 a4) {
+s32 func_020cd884(struct ContestRecord *a0, s32 a1, s32 a2, s32 a3, s16 a4) {
     s32 v1;
 
     v1 = 0;
-    if (a0->mUnk_00 == 0xffff || a2 < a0->mUnk_14) {
+    if (a0->mDogBreed == 0xffff || a2 < a0->mPlace) {
         v1 = 1;
-    } else if (a2 == a0->mUnk_14) {
+    } else if (a2 == a0->mPlace) {
         switch (a1) {
             case 0:
-                if (a3 > a0->mUnk_16) {
+                if (a3 > a0->mScore) {
                     v1 = 1;
                 }
                 break;
             case 1:
-                if (a3 > a0->mUnk_16) {
+                if (a3 > a0->mScore) {
                     v1 = 1;
-                } else if (a3 == a0->mUnk_16 && a4 < a0->mUnk_18) {
+                } else if (a3 == a0->mScore && a4 < a0->mTime) {
                     v1 = 1;
                 }
                 break;
             case 2:
-                if (a3 > a0->mUnk_16) {
+                if (a3 > a0->mScore) {
                     v1 = 1;
                 }
                 break;
@@ -69,7 +69,7 @@ s32 func_020cd884(struct Unk020cd92c *a0, s32 a1, s32 a2, s32 a3, s16 a4) {
 }
 
 void func_020cd76c(struct Unk020cf098 *a0, s32 a1, s32 a2, s32 a3, s16 a4, s16 a5) {
-    struct Unk020cd92c *v1;
+    struct ContestRecord *v1;
     s16 i;
     u16 v2;
 
@@ -79,26 +79,26 @@ void func_020cd76c(struct Unk020cf098 *a0, s32 a1, s32 a2, s32 a3, s16 a4, s16 a
     if (a2 > 5) {
         return;
     }
-    v1 = &data_02159e38->mUnk_141c->mUnk_f8[(s16) a1][(s16) (a2 - 2)];
+    v1 = &data_02159e38->mMainData->mContestRecords[(s16) a1][(s16) (a2 - 2)];
     if (func_020cd884(v1, a1, a3, a4, a5) == 0) {
         return;
     }
-    v1->mUnk_00 = a0->mUnk_00;
+    v1->mDogBreed = a0->mUnk_00;
     v1->mUnk_02 = a0->mUnk_02;
     v1->mUnk_03 = a0->mUnk_03;
     for (i = 0; i < 8; i++) {
-        v1->mUnk_04[i] = 0;
+        v1->mDogName[i] = 0;
     }
     for (i = 0; i < 7; i++) {
         v2 = a0->mUnk_78[i];
         if (v2 == 0) {
             break;
         }
-        v1->mUnk_04[i] = v2;
+        v1->mDogName[i] = v2;
     }
-    v1->mUnk_14 = a3;
-    v1->mUnk_16 = a4;
-    v1->mUnk_18 = a5;
+    v1->mPlace = a3;
+    v1->mScore = a4;
+    v1->mTime = a5;
 }
 
 s32 func_020cd6bc(struct Unk020cd6bc *a0) {
@@ -168,7 +168,7 @@ static inline s32 func_020cd418_inline2(struct RTCDate *a0) {
     v1 = func_020cd418_inline(a0->mYear) != 0 ? 1 : 0;
     v2 = 0;
     for (i = 1; i <= a0->mMonth - 1; i++) {
-        v2 += data_02130de0[i];
+        v2 += gDaysInMonth[i];
         if (i == 2) {
             v2 += v1;
         }
@@ -188,7 +188,7 @@ static inline s32 func_020cd418_inline4(struct RTCDate *a0) {
     }
     v2 = 0;
     for (i = 1; i <= a0->mMonth - 1; i++) {
-        v2 += data_02130de0[i];
+        v2 += gDaysInMonth[i];
         if (i == 2) {
             v2 += v1;
         }

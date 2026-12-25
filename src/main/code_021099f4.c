@@ -60,99 +60,103 @@
 #include "ov006/code_021612f0.h"
 #include "ov006/code_021609f4.h"
 
-u16 data_021475ec[4] = {1, 2, 0xffff, 0};
+#define TITLE_STATE_SLIDE 0
+#define TITLE_STATE_BLEND 1
+#define TITLE_STATE_HOLD 2
+#define TITLE_STATE_DONE 3
+u16 gTitleSlideCells[4] = {1, 2, 0xffff, 0};
 
-void func_02109b68(struct Unk02109b68 *a0) {
-    s32 v1;
-    s32 v2;
-    NNSG2dBinaryFileHeader *v3;
-    s32 v4;
-    NNSG2dBinaryFileHeader *v5;
-    void *v6;
-    NNSG2dBinaryFileHeader *v7;
-    NNSG2dBinaryFileHeader *v8;
-    s32 v9;
+void InitTitleScene(struct TitleScene *scene) {
+    s32 variant;
+    s32 fileGroup;
+    NNSG2dBinaryFileHeader *rects;
+    s32 fileVariant;
+    NNSG2dBinaryFileHeader *cellLayout;
+    void *objData;
+    NNSG2dBinaryFileHeader *labelLayout;
+    NNSG2dBinaryFileHeader *palette;
+    s32 bgVariant;
 
-    a0->mUnk_28 = 0;
-    a0->mUnk_04 = 0;
-    a0->mUnk_00 = 4;
-    a0->mUnk_00 = 0;
-    v1 = a0->mUnk_00;
-    switch (v1) {
+    scene->mStateFrames = 0;
+    scene->mState = TITLE_STATE_SLIDE;
+    scene->mVariant = 4;
+    scene->mVariant = 0;
+    variant = scene->mVariant;
+    switch (variant) {
         case 2:
-            v2 = 0x46;
+            fileGroup = 0x46;
             break;
         case 1:
-            v2 = 0x45;
+            fileGroup = 0x45;
             break;
         case 0:
-            v2 = 0x44;
+            fileGroup = 0x44;
             break;
         case 3:
-            v2 = 0x47;
+            fileGroup = 0x47;
             break;
     }
-    func_020ff1b4(v2);
-    v3 = 0;
-    v4 = a0->mUnk_00;
-    v5 = 0;
-    v6 = 0;
-    v7 = 0;
-    v8 = 0;
-    switch (v4) {
+    func_020ff1b4(fileGroup);
+    rects = NULL;
+    fileVariant = scene->mVariant;
+    cellLayout = NULL;
+    objData = NULL;
+    labelLayout = NULL;
+    palette = NULL;
+    switch (fileVariant) {
         case 3:
-            v3 = func_020ff0dc(v2, "/ht_title_03.bnbl");
-            v5 = func_020ff0dc(v2, "/ht_title_03.bncl");
-            v6 = func_020ff0dc(v2, "/ht_title_obj_03.nce.bncd");
-            v7 = func_020ff0dc(v2, "/ht_title_03.bnll");
-            v8 = func_020ff0dc(v2, "/ht_title_obj_03.NCLR");
+            rects = func_020ff0dc(fileGroup, "/ht_title_03.bnbl");
+            cellLayout = func_020ff0dc(fileGroup, "/ht_title_03.bncl");
+            objData = func_020ff0dc(fileGroup, "/ht_title_obj_03.nce.bncd");
+            labelLayout = func_020ff0dc(fileGroup, "/ht_title_03.bnll");
+            palette = func_020ff0dc(fileGroup, "/ht_title_obj_03.NCLR");
             break;
         case 0:
-            v3 = func_020ff0dc(v2, "/ht_title_00.bnbl");
-            v5 = func_020ff0dc(v2, "/ht_title_00.bncl");
-            v6 = func_020ff0dc(v2, "/ht_title_obj_00.nce.bncd");
-            v7 = func_020ff0dc(v2, "/ht_title_00.bnll");
-            v8 = func_020ff0dc(v2, "/ht_title_obj_00.NCLR");
+            rects = func_020ff0dc(fileGroup, "/ht_title_00.bnbl");
+            cellLayout = func_020ff0dc(fileGroup, "/ht_title_00.bncl");
+            objData = func_020ff0dc(fileGroup, "/ht_title_obj_00.nce.bncd");
+            labelLayout = func_020ff0dc(fileGroup, "/ht_title_00.bnll");
+            palette = func_020ff0dc(fileGroup, "/ht_title_obj_00.NCLR");
             break;
         case 1:
-            v3 = func_020ff0dc(v2, "/ht_title_01.bnbl");
-            v5 = func_020ff0dc(v2, "/ht_title_01.bncl");
-            v6 = func_020ff0dc(v2, "/ht_title_obj_01.nce.bncd");
-            v7 = func_020ff0dc(v2, "/ht_title_01.bnll");
-            v8 = func_020ff0dc(v2, "/ht_title_obj_01.NCLR");
+            rects = func_020ff0dc(fileGroup, "/ht_title_01.bnbl");
+            cellLayout = func_020ff0dc(fileGroup, "/ht_title_01.bncl");
+            objData = func_020ff0dc(fileGroup, "/ht_title_obj_01.nce.bncd");
+            labelLayout = func_020ff0dc(fileGroup, "/ht_title_01.bnll");
+            palette = func_020ff0dc(fileGroup, "/ht_title_obj_01.NCLR");
             break;
         case 2:
-            v3 = func_020ff0dc(v2, "/ht_title_02.bnbl");
-            v5 = func_020ff0dc(v2, "/ht_title_02.bncl");
-            v6 = func_020ff0dc(v2, "/ht_title_obj_02.nce.bncd");
-            v7 = func_020ff0dc(v2, "/ht_title_02.bnll");
-            v8 = func_020ff0dc(v2, "/ht_title_obj_02.NCLR");
+            rects = func_020ff0dc(fileGroup, "/ht_title_02.bnbl");
+            cellLayout = func_020ff0dc(fileGroup, "/ht_title_02.bncl");
+            objData = func_020ff0dc(fileGroup, "/ht_title_obj_02.nce.bncd");
+            labelLayout = func_020ff0dc(fileGroup, "/ht_title_02.bnll");
+            palette = func_020ff0dc(fileGroup, "/ht_title_obj_02.NCLR");
             break;
     }
-    func_0210350c(2, v3);
-    func_02103540(2, v5);
-    func_0210334c(2, v6);
-    func_021034d8(2, v7);
-    func_021032f0(2, v8);
+    func_0210350c(2, rects);
+    func_02103540(2, cellLayout);
+    func_0210334c(2, objData);
+    func_021034d8(2, labelLayout);
+    func_021032f0(2, palette);
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
-    v9 = a0->mUnk_00;
-    switch (v9) {
+    bgVariant = scene->mVariant;
+    switch (bgVariant) {
         case 3:
-            LoadConsoleSubBg(v2, "/ht_title_bg_03.NCLR", "/ht_title_bg_03.NCGR", "", "/ht_title_bg_03.NSCR");
+            LoadConsoleSubBg(fileGroup, "/ht_title_bg_03.NCLR", "/ht_title_bg_03.NCGR", "", "/ht_title_bg_03.NSCR");
             break;
         case 0:
-            LoadConsoleSubBg(v2, "/ht_title_bg_00.NCLR", "/ht_title_bg_00.NCGR", "", "/ht_title_bg_00.NSCR");
+            LoadConsoleSubBg(fileGroup, "/ht_title_bg_00.NCLR", "/ht_title_bg_00.NCGR", "", "/ht_title_bg_00.NSCR");
             break;
         case 1:
-            LoadConsoleSubBg(v2, "/ht_title_bg_01.NCLR", "/ht_title_bg_01.NCGR", "", "/ht_title_bg_01.NSCR");
+            LoadConsoleSubBg(fileGroup, "/ht_title_bg_01.NCLR", "/ht_title_bg_01.NCGR", "", "/ht_title_bg_01.NSCR");
             break;
         case 2:
-            LoadConsoleSubBg(v2, "/ht_title_bg_02.NCLR", "/ht_title_bg_02.NCGR", "", "/ht_title_bg_02.NSCR");
+            LoadConsoleSubBg(fileGroup, "/ht_title_bg_02.NCLR", "/ht_title_bg_02.NCGR", "", "/ht_title_bg_02.NSCR");
             break;
     }
-    InitSlideByOffset(&a0->mUnk_08, 2, data_021475ec, 1, 0x11b, 0, 0xf);
-    PlaceSlideIn(&a0->mUnk_08);
+    InitSlideByOffset(&scene->mSlide, 2, gTitleSlideCells, 1, 0x11b, 0, 0xf);
+    PlaceSlideIn(&scene->mSlide);
     func_020f9a28();
     gConsole->mFadeEnabled = 0;
     func_02102c14(2, 0, 1);
@@ -160,88 +164,88 @@ void func_02109b68(struct Unk02109b68 *a0) {
     func_020ecbf8(0);
 }
 
-void func_02109b54(struct Unk02109b68 *a0) {
-    UpdateSlide(&a0->mUnk_08, 0);
+void UpdateTitleScene(struct TitleScene *scene) {
+    UpdateSlide(&scene->mSlide, 0);
 }
 
-struct SceneHandlers data_021475f4 = {0,
-                                      'e@@@',
-                                      'Titl',
-                                      func_02109b68,
-                                      func_02109b54,
-                                      func_02109b48,
-                                      func_02109a74,
-                                      func_02109a70,
-                                      (s32(*)()) func_02109a6c,
-                                      func_02109a5c,
-                                      func_02109a30,
-                                      func_02109a24,
-                                      func_021099f4};
+struct SceneHandlers gTitleSceneDesc = {0,
+                                        'e@@@',
+                                        'Titl',
+                                        InitTitleScene,
+                                        UpdateTitleScene,
+                                        SetupTitleSceneMain,
+                                        UpdateTitleSceneMain,
+                                        NopTitleSceneDraw,
+                                        (s32(*)()) NopTitleSceneSlot20,
+                                        SetupTitleSceneFadeIn,
+                                        UpdateTitleSceneFadeIn,
+                                        SetupTitleSceneFadeOut,
+                                        UpdateTitleSceneFadeOut};
 
-void func_02109b48(struct Unk02109b68 *a0) {
-    a0->mUnk_28 = 0;
+void SetupTitleSceneMain(struct TitleScene *scene) {
+    scene->mStateFrames = 0;
 }
 
-void func_02109a74(struct Unk02109b68 *a0) {
-    s32 v1;
-    s32 v2;
+void UpdateTitleSceneMain(struct TitleScene *scene) {
+    s32 state;
+    s32 frames;
 
-    v1 = a0->mUnk_04;
-    switch (v1) {
-        case 0:
-            if (a0->mUnk_28 == 0) {
-                StartSlideOut(&a0->mUnk_08);
+    state = scene->mState;
+    switch (state) {
+        case TITLE_STATE_SLIDE:
+            if (scene->mStateFrames == 0) {
+                StartSlideOut(&scene->mSlide);
             }
-            if (a0->mUnk_28 >= 0x23) {
-                a0->mUnk_04 = 1;
-                a0->mUnk_28 = 0;
+            if (scene->mStateFrames >= 0x23) {
+                scene->mState = TITLE_STATE_BLEND;
+                scene->mStateFrames = 0;
                 func_02102c14(2, 1, 0);
             }
             break;
-        case 1:
-            v2 = a0->mUnk_28;
-            if (v2 > 0x20) {
-                a0->mUnk_04 = 2;
-                a0->mUnk_28 = 0;
+        case TITLE_STATE_BLEND:
+            frames = scene->mStateFrames;
+            if (frames > 0x20) {
+                scene->mState = TITLE_STATE_HOLD;
+                scene->mStateFrames = 0;
                 func_02102c14(2, 0, 0);
-            } else if (v2 <= 0x20) {
-                func_020ecbf8((u16) (v2 + ((u32) v2 >> 0x1f) >> 1));
+            } else if (frames <= 0x20) {
+                func_020ecbf8((u16) (frames + ((u32) frames >> 0x1f) >> 1));
             }
             break;
-        case 2:
-            if (a0->mUnk_28 > 0x3c) {
-                a0->mUnk_28 = 0;
-                a0->mUnk_04 = 3;
+        case TITLE_STATE_HOLD:
+            if (scene->mStateFrames > 0x3c) {
+                scene->mStateFrames = 0;
+                scene->mState = TITLE_STATE_DONE;
             }
             break;
-        case 3:
+        case TITLE_STATE_DONE:
             break;
     }
-    a0->mUnk_28 = a0->mUnk_28 + 1;
+    scene->mStateFrames = scene->mStateFrames + 1;
 }
 
-void func_02109a70(void) {}
+void NopTitleSceneDraw(void) {}
 
-void func_02109a6c(void) {}
+void NopTitleSceneSlot20(void) {}
 
-void func_02109a5c(void) {
+void SetupTitleSceneFadeIn(void) {
     func_02003d80(0xa);
 }
 
-void func_02109a30(void) {
+void UpdateTitleSceneFadeIn(void) {
     if (func_020039c8() == 0) {
         return;
     }
     FinishConsoleSceneEnter();
 }
 
-void func_02109a24(struct Unk02109b68 *a0) {
-    a0->mUnk_28 = 0;
+void SetupTitleSceneFadeOut(struct TitleScene *scene) {
+    scene->mStateFrames = 0;
 }
 
-void func_021099f4(struct Unk02109b68 *a0) {
-    a0->mUnk_28 = a0->mUnk_28 + 1;
-    if (a0->mUnk_28 > 0) {
+void UpdateTitleSceneFadeOut(struct TitleScene *scene) {
+    scene->mStateFrames = scene->mStateFrames + 1;
+    if (scene->mStateFrames > 0) {
         gConsole->mLeaveDone = 1;
     }
 }

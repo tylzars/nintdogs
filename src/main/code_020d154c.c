@@ -111,7 +111,7 @@ static inline s32 func_020d154c_inline2(const struct Unk020d1cdcZ *a0, u8 *a1, u
 void func_020d218c(void) {
     struct OwnerProfile *v1;
 
-    v1 = &data_02159e38->mUnk_141c->mUnk_04;
+    v1 = &data_02159e38->mMainData->mUnk_04;
     if (v1->mUnk_00.mUnk_00 == 0 && v1->mUnk_00.mUnk_04 == 0) {
         func_020d21e4(v1);
     }
@@ -194,7 +194,7 @@ void func_020d1db0(struct SaveArea *a0, s32 a1) {
             v5->mUnk_28 = v7;
             v5->mUnk_29 = v7;
             v5->pad_2b[0] = v7;
-            v9 = v3->mUnk_b4;
+            v9 = v3->mWalkData;
             do {
                 v9[v7] = -1;
                 v7++;
@@ -210,7 +210,7 @@ void func_020d1db0(struct SaveArea *a0, s32 a1) {
             } while (v12 < 8);
             for (v13 = 0; v13 < 3; v13++) {
                 for (v15 = 0; v15 < 4; v15++) {
-                    v3->mUnk_f8[v13][v15].mUnk_00 = 0xffff;
+                    v3->mContestRecords[v13][v15].mDogBreed = 0xffff;
                 }
             }
             v17 = v3->mUnk_248;
@@ -311,7 +311,7 @@ void func_020d1bd4(s32 a0, s32 a1, s32 a2, s32 a3) {
     v3 = a3;
     if (a0 == 0) {
         v4 = data_0214d750;
-        v5 = data_02159e38->mUnk_141c;
+        v5 = data_02159e38->mMainData;
         v7 = &v4->mUnk_2c;
         v8 = &v4->mUnk_1c;
         v6 = &v5->mUnk_60;
@@ -325,7 +325,7 @@ void func_020d1bd4(s32 a0, s32 a1, s32 a2, s32 a3) {
         v6->mUnk_00.mUnk_11 = v8->mDay;
         v6->mUnk_00.mUnk_12 = v8->mMonth;
         v6->mUnk_00.mUnk_13 = v4->mUnk_1c.mYear;
-        v5->mUnk_6ae = v5->mUnk_6ae | 1;
+        v5->mDirtyFlags = v5->mDirtyFlags | 1;
     }
     v10 = func_020d28d8(a0, v1);
     if (!v10->mBuffers[0]) {

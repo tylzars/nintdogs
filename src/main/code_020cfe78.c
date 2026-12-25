@@ -230,11 +230,11 @@ static inline s16 func_020d0304_inline(void) {
     struct OptionSettings *v2;
     s32 v3;
 
-    v1 = data_02159e38->mUnk_141c;
+    v1 = data_02159e38->mMainData;
     v2 = &v1->mUnk_60;
     v3 = v2->mUnk_22;
     v2->mUnk_22 = v3 + 1;
-    v1->mUnk_6ae = v1->mUnk_6ae | 1;
+    v1->mDirtyFlags = v1->mDirtyFlags | 1;
     return v3;
 }
 
@@ -249,7 +249,7 @@ void func_020d0304(struct Unk020cf098 *a0, s32 a1) {
     MIi_CpuCopy16(a0, v2, 0x85c);
     v3 = &v2->mUnk_640B;
     v6 = OS_GetTick();
-    v3->mUnk_00 = data_02159e38->mUnk_141c->mUnk_04.mUnk_00;
+    v3->mUnk_00 = data_02159e38->mMainData->mUnk_04.mUnk_00;
     v3->mUnk_08 = func_020d0304_inline();
     v3->mUnk_0a = v6 * 0x10dcd + 1;
     v1->mUnk_8fe = v1->mUnk_8fe | 1;
@@ -275,7 +275,7 @@ s32 func_020d0298(struct Unk020cf098 *a0) {
     if (v3 == 0) {
         return v6;
     }
-    v4 = data_02159e38->mUnk_141c;
+    v4 = data_02159e38->mMainData;
     v5 = &v4->mUnk_04;
     if (v1 == v4->mUnk_04.mUnk_00.mUnk_00 && v2->mUnk_04 == v5->mUnk_00.mUnk_04) {
         return 1;

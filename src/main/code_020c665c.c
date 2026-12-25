@@ -45,10 +45,10 @@ struct Unk02158ac4 *func_020c67e4(struct Unk0207d42cB **a0) {
     v1 = func_020038a8(a0, 0xe800);
     v2 = func_020038a8(a0, 0x14);
     if (v2) {
-        v2->mUnk_00 = -1;
-        v2->mUnk_04 = -1;
-        v2->mUnk_08 = -1;
-        v2->mUnk_0a = 0;
+        v2->mResult = -1;
+        v2->mLastResult = -1;
+        v2->mResultSlot = -1;
+        v2->mInputTimer = 0;
         v2->mUnk_0c = 0;
         v2->mUnk_10 = 0;
         data_02158ac4 = v2;
@@ -70,39 +70,39 @@ void func_020c66a8(void) {
 
     v1 = func_02099c68();
     v2 = data_02158ac4;
-    v3 = v2->mUnk_0a;
+    v3 = v2->mInputTimer;
     if (v3 > 0) {
-        v2->mUnk_0a = v3 - 1;
+        v2->mInputTimer = v3 - 1;
     }
     if ((u16) (gKeyState.mPressed & 0xc0f) != 0) {
-        data_02158ac4->mUnk_0a = 0xa;
+        data_02158ac4->mInputTimer = 0xa;
     } else if ((gTouchState.mFlags & 2) != 0) {
-        data_02158ac4->mUnk_0a = 0xa;
+        data_02158ac4->mInputTimer = 0xa;
     }
     v4 = data_02158ac4;
     if (v4 != 0) {
-        v4->mUnk_00 = -1;
-        data_02158ac4->mUnk_08 = -1;
+        v4->mResult = -1;
+        data_02158ac4->mResultSlot = -1;
     }
     func_020959b8();
     for (v5 = 0; v5 < 3; v5++) {
         v6 = func_0209572c(v5);
         if (v6 >= 0) {
-            data_02158ac4->mUnk_00 = v6;
-            data_02158ac4->mUnk_08 = v5;
+            data_02158ac4->mResult = v6;
+            data_02158ac4->mResultSlot = v5;
             break;
         }
     }
     data_02158ac4->mUnk_10 = 0;
     v7 = data_02158ac4;
-    if (v7->mUnk_00 < 0 && v1 != 0) {
+    if (v7->mResult < 0 && v1 != 0) {
         v7->mUnk_10 = 1;
     }
     data_02158ac4->mUnk_0c = func_02097278();
     v8 = data_02158ac4;
-    v9 = v8->mUnk_00;
+    v9 = v8->mResult;
     if (v9 != -1) {
-        v8->mUnk_04 = v9;
+        v8->mLastResult = v9;
     }
 }
 

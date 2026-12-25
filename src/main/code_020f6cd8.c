@@ -292,7 +292,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
             }
             return func_020cbbe8(
                 data_02159e30->mUnk_38,
-                ((struct Unk020c69a0Z *) data_02131354)[func_020d5df4(entry, isAlternate)->mUnk_02].mUnk_08, 1);
+                ((struct NpcDogEntry *) gNpcDogs)[func_020d5df4(entry, isAlternate)->mUnk_02].mNameMessageId, 1);
         case 0x30002:
             if (entry == 0) {
                 return GetDogName(data_02159e7c->mUnk_0e);
@@ -304,7 +304,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
             }
             return func_020cbbe8(
                 data_02159e30->mUnk_38,
-                ((struct Unk020c69a0Z *) data_02131354)[func_020d5df4(entry, isAlternate)->mUnk_02].mUnk_08, 0);
+                ((struct NpcDogEntry *) gNpcDogs)[func_020d5df4(entry, isAlternate)->mUnk_02].mNameMessageId, 0);
         case 0x30003:
             if (entry == 0) {
                 return func_020cac38(func_020f9b30(data_02159e7c->mUnk_0e));
@@ -314,8 +314,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
             } else {
                 isAlternate = 0;
             }
-            return func_020cac38(
-                ((struct Unk020c69a0Z *) data_02131354)[func_020d5df4(entry, isAlternate)->mUnk_02].mUnk_00);
+            return func_020cac38(((struct NpcDogEntry *) gNpcDogs)[func_020d5df4(entry, isAlternate)->mUnk_02].mBreed);
         case 0x30005:
             return func_020cabcc(func_020f9b58(data_02159e7c->mUnk_0e), entry);
         case 0x30008:

@@ -5469,52 +5469,52 @@ SetupScriptNextMain kind:function(arm,size=0xc) addr:0x0210989c
 NopAdvanceScriptNext kind:function(arm,size=0x4) addr:0x021098a8
 InitScriptNext kind:function(arm,size=0x130) addr:0x021098ac
 ClearScriptNextPressed kind:function(arm,size=0x18) addr:0x021099dc
-func_021099f4 kind:function(arm,size=0x30) addr:0x021099f4
-func_02109a24 kind:function(arm,size=0xc) addr:0x02109a24
-func_02109a30 kind:function(arm,size=0x2c) addr:0x02109a30
-func_02109a5c kind:function(arm,size=0x10) addr:0x02109a5c
-func_02109a6c kind:function(arm,size=0x4) addr:0x02109a6c
-func_02109a70 kind:function(arm,size=0x4) addr:0x02109a70
-func_02109a74 kind:function(arm,size=0xd4) addr:0x02109a74
-func_02109b48 kind:function(arm,size=0xc) addr:0x02109b48
-func_02109b54 kind:function(arm,size=0x14) addr:0x02109b54
-func_02109b68 kind:function(arm,size=0x3f8) addr:0x02109b68
-func_02109f60 kind:function(arm,size=0xbc) addr:0x02109f60
-func_0210a01c kind:function(arm,size=0x4) addr:0x0210a01c
-func_0210a020 kind:function(arm,size=0x18) addr:0x0210a020
-func_0210a038 kind:function(arm,size=0xa8) addr:0x0210a038
-func_0210a0e0 kind:function(arm,size=0x158) addr:0x0210a0e0
-func_0210a238 kind:function(arm,size=0x4) addr:0x0210a238
-func_0210a23c kind:function(arm,size=0x194) addr:0x0210a23c
-func_0210a3d0 kind:function(arm,size=0x124) addr:0x0210a3d0
-func_0210a4f4 kind:function(arm,size=0x2b0) addr:0x0210a4f4
-func_0210a7a4 kind:function(arm,size=0xbc) addr:0x0210a7a4
-func_0210a860 kind:function(arm,size=0x208) addr:0x0210a860
+UpdateTitleSceneFadeOut kind:function(arm,size=0x30) addr:0x021099f4
+SetupTitleSceneFadeOut kind:function(arm,size=0xc) addr:0x02109a24
+UpdateTitleSceneFadeIn kind:function(arm,size=0x2c) addr:0x02109a30
+SetupTitleSceneFadeIn kind:function(arm,size=0x10) addr:0x02109a5c
+NopTitleSceneSlot20 kind:function(arm,size=0x4) addr:0x02109a6c
+NopTitleSceneDraw kind:function(arm,size=0x4) addr:0x02109a70
+UpdateTitleSceneMain kind:function(arm,size=0xd4) addr:0x02109a74
+SetupTitleSceneMain kind:function(arm,size=0xc) addr:0x02109b48
+UpdateTitleScene kind:function(arm,size=0x14) addr:0x02109b54
+InitTitleScene kind:function(arm,size=0x3f8) addr:0x02109b68
+AdvanceDigitalClockClose kind:function(arm,size=0xbc) addr:0x02109f60
+NopDigitalClockSetupClose kind:function(arm,size=0x4) addr:0x0210a01c
+AdvanceDigitalClockOpen kind:function(arm,size=0x18) addr:0x0210a020
+SetupDigitalClockOpen kind:function(arm,size=0xa8) addr:0x0210a038
+AdvanceDigitalClockMain kind:function(arm,size=0x158) addr:0x0210a0e0
+NopDigitalClockSetupMain kind:function(arm,size=0x4) addr:0x0210a238
+AdvanceDigitalClock kind:function(arm,size=0x194) addr:0x0210a23c
+InitDigitalClock kind:function(arm,size=0x124) addr:0x0210a3d0
+GetNpcMessageTagText kind:function(arm,size=0x2b0) addr:0x0210a4f4
+GetRecordClassText kind:function(arm,size=0xbc) addr:0x0210a7a4
+PickNpcMessageRecord kind:function(arm,size=0x208) addr:0x0210a860
 func_0210aa68 kind:function(arm,size=0x68) addr:0x0210aa68
 func_0210aad0 kind:function(arm,size=0x60) addr:0x0210aad0
 func_0210ab30 kind:function(arm,size=0x68) addr:0x0210ab30
 func_0210ab98 kind:function(arm,size=0x68) addr:0x0210ab98
-func_0210ac00 kind:function(arm,size=0x2e4) addr:0x0210ac00
-func_0210aee4 kind:function(arm,size=0x34) addr:0x0210aee4
-func_0210af18 kind:function(arm,size=0x30) addr:0x0210af18
-func_0210af48 kind:function(arm,size=0xc) addr:0x0210af48
-func_0210af54 kind:function(arm,size=0x38) addr:0x0210af54
-func_0210af8c kind:function(arm,size=0x4) addr:0x0210af8c
-func_0210af90 kind:function(arm,size=0x4) addr:0x0210af90
-func_0210af94 kind:function(arm,size=0x4) addr:0x0210af94
-func_0210af98 kind:function(arm,size=0x204) addr:0x0210af98
-func_0210b19c kind:function(arm,size=0x4) addr:0x0210b19c
-func_0210b1a0 kind:function(arm,size=0x4) addr:0x0210b1a0
-func_0210b1a4 kind:function(arm,size=0x1c) addr:0x0210b1a4
-func_0210b1c0 kind:function(arm,size=0x18) addr:0x0210b1c0
-func_0210b1d8 kind:function(arm,size=0x18) addr:0x0210b1d8
-func_0210b1f0 kind:function(arm,size=0x84) addr:0x0210b1f0
-func_0210b274 kind:function(arm,size=0x4) addr:0x0210b274
-func_0210b278 kind:function(arm,size=0x4) addr:0x0210b278
-func_0210b27c kind:function(arm,size=0x4) addr:0x0210b27c
-func_0210b280 kind:function(arm,size=0x4) addr:0x0210b280
-func_0210b284 kind:function(arm,size=0xbc) addr:0x0210b284
-func_0210b340 kind:function(arm,size=0x5c) addr:0x0210b340
+PickNpcMessage kind:function(arm,size=0x2e4) addr:0x0210ac00
+ResetNpcMessages kind:function(arm,size=0x34) addr:0x0210aee4
+UpdateMessageTestFadeOut kind:function(arm,size=0x30) addr:0x0210af18
+SetupMessageTestFadeOut kind:function(arm,size=0xc) addr:0x0210af48
+UpdateMessageTestFadeIn kind:function(arm,size=0x38) addr:0x0210af54
+NopMessageTestSetupFadeIn kind:function(arm,size=0x4) addr:0x0210af8c
+NopMessageTestSlot20 kind:function(arm,size=0x4) addr:0x0210af90
+NopMessageTestDraw kind:function(arm,size=0x4) addr:0x0210af94
+UpdateMessageTestMain kind:function(arm,size=0x204) addr:0x0210af98
+NopMessageTestSetupMain kind:function(arm,size=0x4) addr:0x0210b19c
+NopMessageTestUpdate kind:function(arm,size=0x4) addr:0x0210b1a0
+InitMessageTestScene kind:function(arm,size=0x1c) addr:0x0210b1a4
+AdvanceCountTextClose kind:function(arm,size=0x18) addr:0x0210b1c0
+SetupCountTextClose kind:function(arm,size=0x18) addr:0x0210b1d8
+AdvanceCountTextOpen kind:function(arm,size=0x84) addr:0x0210b1f0
+NopCountTextSetupOpen kind:function(arm,size=0x4) addr:0x0210b274
+NopCountTextMain kind:function(arm,size=0x4) addr:0x0210b278
+NopCountTextSetupMain kind:function(arm,size=0x4) addr:0x0210b27c
+NopCountTextAdvance kind:function(arm,size=0x4) addr:0x0210b280
+InitCountText kind:function(arm,size=0xbc) addr:0x0210b284
+BlendMtxRotation kind:function(arm,size=0x5c) addr:0x0210b340
 func_0210b39c kind:function(arm,size=0x1e4) addr:0x0210b39c
 func_0210b580 kind:function(arm,size=0x278) addr:0x0210b580
 func_0210b7f8 kind:function(arm,size=0x1e8) addr:0x0210b7f8
@@ -6441,7 +6441,7 @@ data_02130384 kind:data(any) addr:0x02130384
 data_021304b0 kind:data(any) addr:0x021304b0
 data_02130da4 kind:data(any) addr:0x02130da4
 data_02130dbc kind:data(any) addr:0x02130dbc
-data_02130de0 kind:data(any) addr:0x02130de0
+gDaysInMonth kind:data(any) addr:0x02130de0
 data_02130e14 kind:data(any) addr:0x02130e14
 data_02130e50 kind:data(any) addr:0x02130e50
 gOverlayEntries kind:data(any) addr:0x02130ea4
@@ -6453,8 +6453,8 @@ data_02130fa4 kind:data(any) addr:0x02130fa4
 data_02130fa8 kind:data(any) addr:0x02130fa8
 data_02130fac kind:data(any) addr:0x02130fac
 data_02130fb0 kind:data(any) addr:0x02130fb0
-data_02131330 kind:data(any) addr:0x02131330
-data_02131354 kind:data(any) addr:0x02131354
+gKennelDogs kind:data(any) addr:0x02131330
+gNpcDogs kind:data(any) addr:0x02131354
 data_021314d4 kind:data(any) addr:0x021314d4
 data_021314d8 kind:data(any) addr:0x021314d8
 data_021314dc kind:data(any) addr:0x021314dc
@@ -6481,7 +6481,7 @@ data_02131644 kind:data(any) addr:0x02131644
 data_0213164c kind:data(any) addr:0x0213164c
 data_02131654 kind:data(any) addr:0x02131654
 data_0213165c kind:data(any) addr:0x0213165c
-data_02131664 kind:data(any) addr:0x02131664
+gWindUpToyNejiName kind:data(any) addr:0x02131664
 data_02131674 kind:data(any) addr:0x02131674
 data_02131684 kind:data(any) addr:0x02131684
 data_02131694 kind:data(any) addr:0x02131694
@@ -7527,7 +7527,7 @@ data_02140d20 kind:data(any) addr:0x02140d20
 data_02140d30 kind:data(any) addr:0x02140d30
 data_02140d40 kind:data(any) addr:0x02140d40
 data_02140d64 kind:data(any) addr:0x02140d64
-data_02140d88 kind:data(any) addr:0x02140d88
+gOwnerIconCodes kind:data(any) addr:0x02140d88
 @4576 kind:data(any) addr:0x02140dc8 local
 @4577 kind:data(any) addr:0x02140de0 local
 @4584 kind:data(any) addr:0x02140df8 local
@@ -9531,8 +9531,8 @@ gScriptNextHandlers kind:data(any) addr:0x02147580
 @4003 kind:data(any) addr:0x021475b4 local
 @4004 kind:data(any) addr:0x021475c8 local
 @4005 kind:data(any) addr:0x021475dc local
-data_021475ec kind:data(any) addr:0x021475ec
-data_021475f4 kind:data(any) addr:0x021475f4
+gTitleSlideCells kind:data(any) addr:0x021475ec
+gTitleSceneDesc kind:data(any) addr:0x021475f4
 @5667 kind:data(any) addr:0x02147628 local
 @5668 kind:data(any) addr:0x0214763c local
 @5669 kind:data(any) addr:0x02147650 local
@@ -9569,14 +9569,14 @@ data_021475f4 kind:data(any) addr:0x021475f4
 @5700 kind:data(any) addr:0x021478e4 local
 @5701 kind:data(any) addr:0x021478fc local
 @5702 kind:data(any) addr:0x02147900 local
-data_02147918 kind:data(any) addr:0x02147918
-data_02147920 kind:data(any) addr:0x02147920
-data_02147938 kind:data(any) addr:0x02147938
-data_02147958 kind:data(any) addr:0x02147958
-data_0214795c kind:data(any) addr:0x0214795c
-data_02147960 kind:data(any) addr:0x02147960
-data_02147964 kind:data(any) addr:0x02147964
-data_02147998 kind:data(any) addr:0x02147998
+gDigitalClockPal1Cells kind:data(any) addr:0x02147918
+gDigitalClockPal0Cells kind:data(any) addr:0x02147920
+gDigitalClockFuncs kind:data(any) addr:0x02147938
+gRecordCount kind:data(any) addr:0x02147958
+gRecordClass kind:data(any) addr:0x0214795c
+gRecordIndex kind:data(any) addr:0x02147960
+gMessageTestSceneDesc kind:data(any) addr:0x02147964
+gCountTextFuncs kind:data(any) addr:0x02147998
 @4097 kind:data(any) addr:0x021479b8 local
 @4098 kind:data(any) addr:0x021479c8 local
 @4099 kind:data(any) addr:0x021479dc local
@@ -10836,9 +10836,9 @@ data_0215a020 kind:bss addr:0x0215a020
 data_0215a024 kind:bss addr:0x0215a024
 data_0215a028 kind:bss addr:0x0215a028
 data_0215a02c kind:bss addr:0x0215a02c
-data_0215a030 kind:bss addr:0x0215a030
-data_0215a034 kind:bss addr:0x0215a034
-data_0215a038 kind:bss addr:0x0215a038
+gNpcMessageRandom kind:bss addr:0x0215a030
+gNpcMessageDoneFlags kind:bss addr:0x0215a034
+gRecordCountText kind:bss addr:0x0215a038
 data_0215a050 kind:bss addr:0x0215a050
 data_0215a054 kind:bss addr:0x0215a054
 data_0215a060 kind:bss addr:0x0215a060

@@ -170,7 +170,7 @@ struct Unk02159e80B;
 
 struct Unk02159e80B {
     /* 0 */ s32 mUnk_00;
-    /* 4 */ s16 mUnk_04[2];
+    /* 4 */ s16 mNpcRecordIndices[2];
     /* 8 */ s32 mUnk_08[1];
     /* c */ s32 mUnk_0c;
 };

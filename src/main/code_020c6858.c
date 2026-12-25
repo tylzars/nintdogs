@@ -94,7 +94,7 @@ char data_02140c60[] = "HO5";
 char *data_02140d40[9] = {data_02140ca8, data_02140c80, data_02140c5c, data_02140c74, data_02140c78,
                           data_02140c60, data_02140c7c, data_02140c64, data_02140c54};
 char data_02140c88[] = "M_B";
-char *data_02140d88[16] = {
+char *gOwnerIconCodes[16] = {
     data_02140c90, data_02140c8c, data_02140c88, data_02140c58, data_02140cb0, data_02140cac,
     data_02140ca0, data_02140c9c, data_02140c94, data_02140c6c, data_02140c84, data_02140cb4,
     data_02140ca4, data_02140c98, data_02140c68, data_02140c70,
@@ -326,14 +326,14 @@ void *func_020c72e8(struct Unk0207d42cB **a0, s32 a1) {
 }
 
 void func_020c729c(u8 *a0, s32 a1, s32 a2, s32 a3) {
-    snprintf(a0, a1, "%s", data_02130384[a2].mUnk_00);
+    snprintf(a0, a1, "%s", data_02130384[a2].mArcCode);
     a0[4] = a0[4] + a3;
 }
 
 void func_020c722c(char *a0, s32 a1, s32 a2, s32 a3) {
     u8 b0[16];
 
-    snprintf(b0, 0x10, "%s", data_02130384[a2].mUnk_00);
+    snprintf(b0, 0x10, "%s", data_02130384[a2].mArcCode);
     b0[4] = b0[4] + a3;
     snprintf(a0, a1, "/DogArc/%s.narc", b0);
 }
@@ -517,7 +517,7 @@ s32 func_020c6c18(NNSFndHeapHandle a0, s32 a1, struct DogIconImages *a2) {
     char b4[64];
     FSFile b68;
 
-    v1 = data_02140d88[a1];
+    v1 = gOwnerIconCodes[a1];
     v2 = "FCE";
     snprintf(b4, 0x40, "/OwnerIcon/%s.narc", v1);
     v3 = 0;
@@ -556,7 +556,7 @@ void func_020c6a7c(NNSFndHeapHandle a0, s32 a1, s32 a2, struct DogIconImages *a3
     struct Unk020c7020Z b76;
 
     v1 = "NDI";
-    snprintf(b4, 6, "%s", data_02130384[a1].mUnk_00);
+    snprintf(b4, 6, "%s", data_02130384[a1].mArcCode);
     b4[4] = b4[4] + a2;
     snprintf(b10, 0x40, "/DogIconArc/%s.narc", b4);
     v2 = 0;
@@ -585,14 +585,14 @@ void func_020c6a7c(NNSFndHeapHandle a0, s32 a1, s32 a2, struct DogIconImages *a3
 }
 
 struct Unk020cf098 *func_020c69a0(s32 *a0, s32 a1) {
-    const struct Unk020c69a0Z *v2;
+    const struct NpcDogEntry *v2;
     struct Unk020cf098 *v3;
     u32 v4;
     char b4[64];
     FSFile b68;
 
-    v2 = &data_02131354[(s16) a1];
-    snprintf(b4, 0x40, "/NPC/npcdog_%d_%d.dog", v2->mUnk_00, v2->mUnk_02);
+    v2 = &gNpcDogs[(s16) a1];
+    snprintf(b4, 0x40, "/NPC/npcdog_%d_%d.dog", v2->mBreed, v2->mVariant);
     v3 = 0;
     InitFile(&b68);
     if (FS_OpenFile(&b68, b4) != 0) {
@@ -601,7 +601,7 @@ struct Unk020cf098 *func_020c69a0(s32 *a0, s32 a1) {
         func_02087e70(&b68, v3, v4);
         FS_CloseFile(&b68);
     }
-    func_020d0174(v3, func_020cbbe8(data_02159e30->mUnk_38, v2->mUnk_08, 0));
+    func_020d0174(v3, func_020cbbe8(data_02159e30->mUnk_38, v2->mNameMessageId, 0));
     v3->mUnk_66 = v2->mUnk_04;
     func_020d01e0(v3);
     return v3;
@@ -615,9 +615,9 @@ void func_020c6858(struct Unk020cf098 **a0, u8 (**a1)[0x13c], s32 *a2, s32 a3) {
     u32 v5;
     FSFile b132;
     u32 v3;
-    const struct Unk020c6858Z *v1;
+    const struct KennelDogEntry *v1;
 
-    v1 = &data_02131330[(s16) a3];
+    v1 = &gKennelDogs[(s16) a3];
     snprintf(b0, 0x40, "/NPC/kenneldog_%d_2.dog", a3);
     v2 = 0;
     InitFile(&b64);
@@ -627,7 +627,7 @@ void func_020c6858(struct Unk020cf098 **a0, u8 (**a1)[0x13c], s32 *a2, s32 a3) {
         func_02087e70(&b64, v2, v3);
         FS_CloseFile(&b64);
     }
-    func_020d0174(v2, func_020cbbe8(data_02159e30->mUnk_38, v1->mUnk_08, 0));
+    func_020d0174(v2, func_020cbbe8(data_02159e30->mUnk_38, v1->mNameMessageId, 0));
     v2->mUnk_66 = v1->mUnk_04;
     func_020d01e0(v2);
     *a0 = v2;

@@ -1088,7 +1088,7 @@ static inline void func_020d9cb4_inline(void) {
     data_02159e80->mUnk_00 = -1;
     v2 = 0;
     do {
-        data_02159e80->mUnk_04[v2] = -1;
+        data_02159e80->mNpcRecordIndices[v2] = -1;
         data_02159e80->mUnk_08[v2] = 1;
         v2++;
     } while (v2 < 2);

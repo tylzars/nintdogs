@@ -301,7 +301,7 @@ s32 func_020cf6d4(void) {
 
     v1 = 0;
     for (v2 = 0; v2 < 0xc8; v2++) {
-        v3 = &data_02159e38->mUnk_141c->mUnk_248[v2];
+        v3 = &data_02159e38->mMainData->mUnk_248[v2];
         if (v3->mUnk_03 > 0) {
             v4 = func_020ff59c(v3->mUnk_02, v3->mUnk_00);
             if (v4->mCategory != 7 && v4->mShopBits != 0x80) {
@@ -325,10 +325,10 @@ s32 func_020cf600(void) {
     struct Unk020ce118 *v8;
 
     v1 = 0;
-    v3 = data_02159e38->mUnk_141c->mUnk_60.mUnk_1e;
+    v3 = data_02159e38->mMainData->mUnk_60.mUnk_1e;
     v4 = 0x89;
     for (v2 = 0; v2 < 0xc8; v2++) {
-        v5 = &data_02159e38->mUnk_141c->mUnk_248[v2];
+        v5 = &data_02159e38->mMainData->mUnk_248[v2];
         v6 = v5->mUnk_03;
         v9 = v5->mUnk_00;
         v7 = v5->mUnk_02;
@@ -344,9 +344,9 @@ s32 func_020cf600(void) {
     }
     if (v1 == 0) {
         v3 = v4;
-        v8 = data_02159e38->mUnk_141c;
+        v8 = data_02159e38->mMainData;
         v8->mUnk_60.mUnk_1e = v4;
-        v8->mUnk_6ae = v8->mUnk_6ae | 1;
+        v8->mDirtyFlags = v8->mDirtyFlags | 1;
     }
     return v3;
 }
@@ -364,9 +364,9 @@ static inline s32 func_020cf588_inline(s32 a0, s32 a1) {
         s32 v4;
 
         if (v2 != 0) {
-            v7 = (struct Unk020ceb98 *) ((u8 *) data_02159e38->mUnk_141c->mUnk_248 + v8);
+            v7 = (struct Unk020ceb98 *) ((u8 *) data_02159e38->mMainData->mUnk_248 + v8);
         } else {
-            v7 = (struct Unk020ceb98 *) ((u8 *) data_02159e38->mUnk_141c->mUnk_248 + v2 * 4);
+            v7 = (struct Unk020ceb98 *) ((u8 *) data_02159e38->mMainData->mUnk_248 + v2 * 4);
         }
         v5 = v7->mUnk_00;
         v6 = v7->mUnk_02;
@@ -393,7 +393,7 @@ s32 func_020cf504(void) {
 
     v1 = 0;
     for (v2 = 0; v2 < 0xc8; v2++) {
-        v3 = &data_02159e38->mUnk_141c->mUnk_248[v2];
+        v3 = &data_02159e38->mMainData->mUnk_248[v2];
         v6 = v3->mUnk_03;
         v9 = v3->mUnk_00;
         v7 = v3->mUnk_02;
@@ -406,7 +406,7 @@ s32 func_020cf504(void) {
 }
 
 void *func_020cf4e4(s32 a0) {
-    return &data_02159e38->mUnk_141c->mUnk_248[a0];
+    return &data_02159e38->mMainData->mUnk_248[a0];
 }
 
 static inline void func_020cf19c_inline(struct Unk020ceb98 *a0, s16 a1, s32 a2, s8 a3) {
@@ -446,7 +446,7 @@ void func_020cf19c(void *a0, s32 a1) {
     v5 = a0;
     v1 = -1;
     v2 = -1;
-    v3 = data_02159e38->mUnk_141c;
+    v3 = data_02159e38->mMainData;
     for (v4 = 0; v4 < 0xc8; v4++) {
         v7 = &v3->mUnk_248[v4];
         if (v7->mUnk_03 > 0) {
@@ -493,5 +493,5 @@ void func_020cf19c(void *a0, s32 a1) {
             }
         }
     }
-    v3->mUnk_6ae |= 1;
+    v3->mDirtyFlags |= 1;
 }

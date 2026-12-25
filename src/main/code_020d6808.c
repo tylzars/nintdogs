@@ -180,7 +180,7 @@ struct Unk02159e74B *func_020d7f64(void *a0, void *a1) {
     v6 = data_02159e7c->mUnk_00;
     switch (v6) {
         case 0xc:
-            v7 = func_020ce154(data_02159e80->mUnk_04[0]);
+            v7 = func_020ce154(data_02159e80->mNpcRecordIndices[0]);
             v1->mUnk_20 = 1;
             v1->mUnk_24[0] = func_020c69a0(a0, v7->mUnk_00);
             v8 = 0;
@@ -199,7 +199,7 @@ struct Unk02159e74B *func_020d7f64(void *a0, void *a1) {
         case 0xa:
             v1->mUnk_20 = 2;
             do {
-                v11 = data_02159e80->mUnk_04[v4];
+                v11 = data_02159e80->mNpcRecordIndices[v4];
                 if (v11 >= 0) {
                     v1->mUnk_24[v4] = func_020c69a0(a0, func_020ce154(v11)->mUnk_00);
                 }
@@ -209,7 +209,7 @@ struct Unk02159e74B *func_020d7f64(void *a0, void *a1) {
             for (v13 = 0; v13 < 3; v13++) {
                 v16 = &data_02159e7c->mUnk_20[v13];
                 v15 = v16->mUnk_00;
-                if ((v15 & 1) != 0 && (v15 & 2) != 0 && data_02159e80->mUnk_04[v12] >= 0) {
+                if ((v15 & 1) != 0 && (v15 & 2) != 0 && data_02159e80->mNpcRecordIndices[v12] >= 0) {
                     v16->mUnk_04 = v1->mUnk_24[v12];
                     v17 = data_02159e80->mUnk_08[v12];
                     v16->mUnk_10 = v17;

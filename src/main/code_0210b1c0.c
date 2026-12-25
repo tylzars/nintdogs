@@ -41,66 +41,67 @@
 #include "code_02099660.h"
 #include "code_02099c68.h"
 
-struct PanelHandlers data_02147998 = {func_0210b284, func_0210b280, func_0210b27c, func_0210b278,
-                                      func_0210b274, func_0210b1f0, func_0210b1d8, func_0210b1c0};
+struct PanelHandlers gCountTextFuncs = {InitCountText,       NopCountTextAdvance,   NopCountTextSetupMain,
+                                        NopCountTextMain,    NopCountTextSetupOpen, AdvanceCountTextOpen,
+                                        SetupCountTextClose, AdvanceCountTextClose};
 
-void func_0210b340(MtxFx43 *a0, MtxFx43 *a1, MtxFx43 *a2, s32 a3) {
-    struct Unk0210b39c b0;
-    struct Unk0210b39c b16;
-    struct Unk0210b39c b32;
+void BlendMtxRotation(MtxFx43 *fromMtx, MtxFx43 *toMtx, MtxFx43 *outMtx, s32 ratio) {
+    struct Quaternion fromQuat;
+    struct Quaternion toQuat;
+    struct Quaternion outQuat;
 
-    func_0210b7f8(&b0, &a0->mAxes);
-    func_0210b7f8(&b16, &a1->mAxes);
-    func_0210b39c(&b0, &b16, &b32, a3);
-    func_0210b580(&b32, a2);
+    func_0210b7f8(&fromQuat, &fromMtx->mAxes);
+    func_0210b7f8(&toQuat, &toMtx->mAxes);
+    func_0210b39c(&fromQuat, &toQuat, &outQuat, ratio);
+    func_0210b580(&outQuat, outMtx);
 }
 
-void func_0210b284(struct Unk0210b284 *a0) {
-    NNSG2dBinaryFileHeader *v1;
-    void *v2;
-    NNSG2dBinaryFileHeader *v3;
+void InitCountText(struct CountText *text) {
+    NNSG2dBinaryFileHeader *cellLayout;
+    void *objData;
+    NNSG2dBinaryFileHeader *palette;
 
-    a0->mUnk_04 = 0;
-    a0->mUnk_00 = 0;
-    v1 = func_020ff0dc(0, "/count_txt.bncl");
-    v2 = func_020ff0dc(0, "/count_txt.nce.bncd");
-    v3 = func_020ff0dc(0, "/count_txt.NCLR");
+    text->mOpenFrames = 0;
+    text->mUnk_00 = 0;
+    cellLayout = func_020ff0dc(0, "/count_txt.bncl");
+    objData = func_020ff0dc(0, "/count_txt.nce.bncd");
+    palette = func_020ff0dc(0, "/count_txt.NCLR");
     func_0210350c(0, 0);
-    func_02103540(0, v1);
-    func_0210334c(0, v2);
-    func_021032f0(0, v3);
+    func_02103540(0, cellLayout);
+    func_0210334c(0, objData);
+    func_021032f0(0, palette);
     func_02102c14(0, 1, 1);
     func_02102c14(0, 0, 0);
     func_02102640();
     func_02102df4(0, 1, -0x100, 0);
 }
 
-void func_0210b280(void) {}
+void NopCountTextAdvance(void) {}
 
-void func_0210b27c(void) {}
+void NopCountTextSetupMain(void) {}
 
-void func_0210b278(void) {}
+void NopCountTextMain(void) {}
 
-void func_0210b274(void) {}
+void NopCountTextSetupOpen(void) {}
 
-void func_0210b1f0(struct Unk0210b284 *a0) {
-    s32 v1;
-    s32 v2;
+void AdvanceCountTextOpen(struct CountText *text) {
+    s32 frames;
+    s32 offset;
 
-    a0->mUnk_04 = a0->mUnk_04 + 1;
-    v1 = a0->mUnk_04;
-    if (v1 > 0xa) {
+    text->mOpenFrames = text->mOpenFrames + 1;
+    frames = text->mOpenFrames;
+    if (frames > 0xa) {
         data_0215a008->mOpenDone = 1;
         return;
     }
-    v2 = -(0xa - v1 << 8);
-    func_02102df4(0, 1, (s16) (v2 / 0xa), 0);
+    offset = -(0xa - frames << 8);
+    func_02102df4(0, 1, (s16) (offset / 0xa), 0);
 }
 
-void func_0210b1d8(void) {
+void SetupCountTextClose(void) {
     func_02102c14(0, 1, 0);
 }
 
-void func_0210b1c0(void) {
+void AdvanceCountTextClose(void) {
     data_0215a008->mCloseDone = 1;
 }

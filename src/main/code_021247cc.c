@@ -86,7 +86,7 @@ void UpdateBestRecordsRankCells(struct BestRecordsSceneView *scene) {
     rowCells = gBestRecordsRankCellIds;
     row = 0;
     do {
-        place = func_020cd92c(scene->mKind, *recordNumber)->mUnk_14;
+        place = func_020cd92c(scene->mKind, *recordNumber)->mPlace;
         if (place >= 1 && place <= 3) {
             func_02102c14(2, rowCells->mIds[place - 1], TRUE);
         }

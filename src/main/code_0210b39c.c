@@ -82,7 +82,7 @@ void func_0210c8ec(struct ItemObject *a0) {
 }
 
 void func_0210c79c(struct ItemObject *a0, s32 *a1) {
-    struct Unk0210c360B *v1;
+    struct WindUpToyWork *v1;
     char b0[64];
 
     func_020a7924(a0, 0x4b);
@@ -93,18 +93,19 @@ void func_0210c79c(struct ItemObject *a0, s32 *a1) {
     v1 = a0->mWork;
     v1->mUnk_00 = GetItemPhysicsParams(0x20);
     snprintf(b0, 0x40, "%s:Toy_a_walk.nsbca", a0->mArcName);
-    v1->mUnk_a8 = GetFileEntryByIndex(ArchiveFileGetAddress(b0), 0);
+    v1->mWalkAnimRes = GetFileEntryByIndex(ArchiveFileGetAddress(b0), 0);
     snprintf(b0, 0x40, "%s:Toy_a_neji.nsbca", a0->mArcName);
-    v1->mUnk_ac = GetFileEntryByIndex(ArchiveFileGetAddress(b0), 0);
+    v1->mNejiAnimRes = GetFileEntryByIndex(ArchiveFileGetAddress(b0), 0);
     func_020ca9b8(&a0->mModelObject, a1, 2);
     func_020ca7f0(&a0->mModelObject, 1,
                   (s16) NNS_G3dGetResDictIdxByName((void *) ((u8 *) a0->mModelObject.mModel->mUnk_04.mResMdl + 0x40),
-                                                   data_02131664));
-    func_020c95fc((struct Unk020c95fcV *) a0->mModelObject.mNsbcaAnims, v1->mUnk_a8);
-    func_020c95fc((struct Unk020c95fcV *) a0->mModelObject.mNsbcaAnims + 1, v1->mUnk_ac);
-    v1->mUnk_a0 = (struct Unk0210c360D *) ((u8 *) a0->mModelObject.mNsbcaAnims + 0x14);
-    v1->mUnk_a4 = (struct Unk0210c360D *) ((u8 *) ((struct Unk020c95fcV *) a0->mModelObject.mNsbcaAnims + 1) + 0x14);
-    v1->mUnk_08 = v1->mUnk_a4->mUnk_04 << 0xc;
+                                                   gWindUpToyNejiName));
+    func_020c95fc((struct Unk020c95fcV *) a0->mModelObject.mNsbcaAnims, v1->mWalkAnimRes);
+    func_020c95fc((struct Unk020c95fcV *) a0->mModelObject.mNsbcaAnims + 1, v1->mNejiAnimRes);
+    v1->mWalkAnim = (struct AnimFrameState *) ((u8 *) a0->mModelObject.mNsbcaAnims + 0x14);
+    v1->mNejiAnim =
+        (struct AnimFrameState *) ((u8 *) ((struct Unk020c95fcV *) a0->mModelObject.mNsbcaAnims + 1) + 0x14);
+    v1->mWindTurnLength = v1->mNejiAnim->mFrameCount << 0xc;
     ApplyItemPhysicsParams(0x20, a0);
 }
 
@@ -113,7 +114,7 @@ void func_0210c790(struct ItemObject *a0) {
 }
 
 void func_0210c6fc(struct ItemObject *a0) {
-    struct Unk0210c360B *v1;
+    struct WindUpToyWork *v1;
     Vec3 *v2;
 
     v1 = a0->mWork;
@@ -121,24 +122,24 @@ void func_0210c6fc(struct ItemObject *a0) {
     a0->mMotion.mVelocity.y = 0;
     a0->mMotion.mVelocity.z = 0;
     a0->mStatus.mReactionOverride = 0;
-    v1->mUnk_04 = 0;
-    v1->mUnk_0c = 0;
-    v1->mUnk_14 = 0;
-    v1->mUnk_10 = 0;
-    v1->mUnk_38 = 0;
-    v2 = &v1->mUnk_28;
-    if (v1->mUnk_34 != 0) {
-        v1->mUnk_3c = 0xa000;
+    v1->mWindAmount = 0;
+    v1->mIsFullyWound = FALSE;
+    v1->mIsUpright = FALSE;
+    v1->mIsNearFloor = FALSE;
+    v1->mEaseFrames = 0;
+    v2 = &v1->mEaseStartPos;
+    if (v1->mEaseFromStartPos != 0) {
+        v1->mEaseFrameCount = 0xa000;
     } else {
-        v1->mUnk_3c = 0x28000;
+        v1->mEaseFrameCount = 0x28000;
     }
     *v2 = a0->mMotion.mPos;
-    v1->mUnk_40 = a0->mMotion.mRotation;
+    v1->mEaseStartMtx = a0->mMotion.mRotation;
     a0->mStatus.mMoveLevel = 0;
 }
 
 void func_0210c620(struct ItemObject *a0) {
-    struct Unk0210c360B *v1;
+    struct WindUpToyWork *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -182,7 +183,7 @@ void func_0210c620(struct ItemObject *a0) {
 
 void func_0210c568(struct ItemObject *a0) {
     s32 v1;
-    struct Unk0210c360B *v2;
+    struct WindUpToyWork *v2;
     struct ItemObject *v3;
 
     v3 = a0;
@@ -193,12 +194,12 @@ void func_0210c568(struct ItemObject *a0) {
             return;
         case 2:
             v2 = v3->mWork;
-            v2->mUnk_a4->mUnk_0c = 0;
-            v2->mUnk_a4->mUnk_08 = 0;
-            v2->mUnk_a0->mUnk_0c = 0;
-            v2->mUnk_a0->mUnk_08 = 0;
+            v2->mNejiAnim->mFrameIndex = 0;
+            v2->mNejiAnim->mUnk_08 = 0;
+            v2->mWalkAnim->mFrameIndex = 0;
+            v2->mWalkAnim->mUnk_08 = 0;
             func_020a7470(a0);
-            v2->mUnk_34 = 0;
+            v2->mEaseFromStartPos = FALSE;
             return;
         case 3:
             func_0210c6fc(v3);
@@ -211,7 +212,7 @@ void func_0210c568(struct ItemObject *a0) {
             return;
         case 8:
             v2 = v3->mWork;
-            v2->mUnk_34 = 1;
+            v2->mEaseFromStartPos = TRUE;
             return;
         case 5:
         case 6:
@@ -235,9 +236,9 @@ void func_0210c4f0(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2) {
     if (a0->mMotion.mVelocity.y >= 0x148) {
         return;
     }
-    v1->mUnk_10 = 1;
+    v1->mUnk_10 = TRUE;
     if (a0->mMotion.mRotation.mRows[1].y >= 0xe6a) {
-        v1->mUnk_14 = 1;
+        v1->mUnk_14 = TRUE;
     }
 }
 
@@ -247,16 +248,16 @@ void func_0210c4d4(struct ItemObject *a0, Vec3 *a1) {
 }
 
 void func_0210c4b4(struct ItemObject *a0, s32 a1) {
-    struct Unk0210c360B *v1;
+    struct WindUpToyWork *v1;
 
     v1 = a0->mWork;
     func_020b0e44(a0, a1);
-    v1->mUnk_10 = 0;
-    v1->mUnk_14 = 0;
+    v1->mIsNearFloor = FALSE;
+    v1->mIsUpright = FALSE;
 }
 
 void func_0210c360(struct ItemObject *a0) {
-    struct Unk0210c360B *v1;
+    struct WindUpToyWork *v1;
     struct Unk0203b934_108 *v2;
     s32 v3;
     Vec3 *v4;
@@ -278,13 +279,13 @@ void func_0210c360(struct ItemObject *a0) {
     if ((v2->mUnk_82.mFlags & 1) == 0) {
         return;
     }
-    if (v1->mUnk_04 <= 0) {
+    if (v1->mWindAmount <= 0) {
         return;
     }
-    if (v1->mUnk_10 == 0) {
+    if (v1->mIsNearFloor == 0) {
         return;
     }
-    if (v1->mUnk_14 == 0) {
+    if (v1->mIsUpright == 0) {
         return;
     }
     v3 = v2->mUnk_86;
@@ -321,13 +322,13 @@ void func_0210c360(struct ItemObject *a0) {
 }
 
 void func_0210c014(struct ItemObject *a0) {
-    struct Unk0210c360B *v1;
+    struct WindUpToyWork *v1;
     s32 v2;
     void *v3;
     s32 v4;
     s32 v5;
     s32 v6;
-    struct Unk0210c360B *v7;
+    struct WindUpToyWork *v7;
     struct Unk0203b934_108 *v8;
     s32 v9;
     s32 v10;
@@ -354,15 +355,15 @@ void func_0210c014(struct ItemObject *a0) {
     }
     func_020a8128(a0, &b0);
     b0.y += 0xfffffccd;
-    func_020a7fdc(a0, &v1->mUnk_70);
+    func_020a7fdc(a0, &v1->mTargetMtx);
     MTX_RotY43_(&b12, 0, -v2);
-    v3 = &v1->mUnk_70;
+    v3 = &v1->mTargetMtx;
     func_01ff810c(v3, &b12, v3);
-    v4 = v1->mUnk_38;
-    if (v4 < v1->mUnk_3c) {
-        v1->mUnk_38 = v4 + 0x1000;
-        v2 = FX_Div(v1->mUnk_38, v1->mUnk_3c);
-        func_0210b340(&v1->mUnk_40, &v1->mUnk_70, &a0->mMotion.mRotation, v2);
+    v4 = v1->mEaseFrames;
+    if (v4 < v1->mEaseFrameCount) {
+        v1->mEaseFrames = v4 + 0x1000;
+        v2 = FX_Div(v1->mEaseFrames, v1->mEaseFrameCount);
+        BlendMtxRotation(&v1->mEaseStartMtx, &v1->mTargetMtx, &a0->mMotion.mRotation, v2);
     } else {
         v5 = data_02159e94->mUnk_82.mFlags;
         if ((v5 & 4) != 0 || gItemManager->mUnk_24 != 0) {
@@ -370,86 +371,86 @@ void func_0210c014(struct ItemObject *a0) {
             return;
         }
         if ((v5 & 1) != 0) {
-            v6 = v1->mUnk_04;
+            v6 = v1->mWindAmount;
             v7 = a0->mWork;
             func_02044980(a0->mStatus.mUnk_10);
             v8 = data_02159e94;
             v9 = v8->mUnk_86;
             v10 = v8->mUnk_88;
             if (GetAbsValue_inline(v9) < 2 && GetAbsValue_inline(v10) < 2) {
-                v13 = v7->mUnk_18;
+                v13 = v7->mPrevTouchAngle;
             } else {
                 v13 = FX_Atan2Idx(v10, v9);
             }
-            v16 = v13 - v1->mUnk_18;
+            v16 = v13 - v1->mPrevTouchAngle;
             {
-                struct Unk0210b9e8X b60 = {
+                struct WindGainTable b60 = {
                     {0x4010, 0x4010, 0x4010, 0x4010, 0x4010, 0x4010, 0x300c, 0x300c, 0x2008, 0x1004, 0x802}};
 
                 if (v16 < 0) {
                     v16 += 0x10000;
                 }
                 if (v16 > 0x8000) {
-                    v17 = v1->mUnk_04 / v1->mUnk_08;
+                    v17 = v1->mWindAmount / v1->mWindTurnLength;
                     if (v16 < 0xe000) {
                         v16 = 0xe000;
                     }
                     v18 = 0x10000 - v16;
-                    if (v1->mUnk_0c != 0) {
-                        v1->mUnk_04 -= 0x19a;
+                    if (v1->mIsFullyWound != 0) {
+                        v1->mWindAmount -= 0x19a;
                     } else {
-                        v19 = b60.mUnk_00[v17];
+                        v19 = b60.mGains[v17];
                         v20 = (s64) v18 * v19;
-                        v1->mUnk_04 += v20 / 0x2000;
+                        v1->mWindAmount += v20 / 0x2000;
                     }
-                    v21 = v1->mUnk_08;
-                    if (v1->mUnk_04 >= v21 * 0xa + (v21 >> 4)) {
-                        v1->mUnk_0c = 1;
+                    v21 = v1->mWindTurnLength;
+                    if (v1->mWindAmount >= v21 * 0xa + (v21 >> 4)) {
+                        v1->mIsFullyWound = TRUE;
                     }
-                    if (v1->mUnk_04 <= v1->mUnk_08 * 0xa) {
-                        v1->mUnk_0c = 0;
+                    if (v1->mWindAmount <= v1->mWindTurnLength * 0xa) {
+                        v1->mIsFullyWound = FALSE;
                     }
-                    v22 = v1->mUnk_08;
+                    v22 = v1->mWindTurnLength;
                     v23 = v22 * 0xa + (v22 >> 4);
-                    if (v1->mUnk_04 >= v23) {
-                        v1->mUnk_04 = v23 - 0x1000;
+                    if (v1->mWindAmount >= v23) {
+                        v1->mWindAmount = v23 - 0x1000;
                     }
-                    if (v1->mUnk_04 < 0) {
-                        v1->mUnk_04 = 0;
+                    if (v1->mWindAmount < 0) {
+                        v1->mWindAmount = 0;
                     }
-                    v24 = v1->mUnk_04;
-                    v25 = v1->mUnk_08 >> 5;
+                    v24 = v1->mWindAmount;
+                    v25 = v1->mWindTurnLength >> 5;
                     if (v24 / v25 > v6 / v25) {
                         func_0208b948(&a0->mSound, 4, v24 - v6);
                     }
                 }
-                v1->mUnk_18 = v13;
+                v1->mPrevTouchAngle = v13;
             }
         }
     }
-    if (v1->mUnk_34 == 0) {
+    if (v1->mEaseFromStartPos == 0) {
         a0->mMotion.mPos = b0;
         return;
     }
-    a0->mMotion.mPos.x = LerpFixed_inline(v1->mUnk_28.x, b0.x, v2);
-    a0->mMotion.mPos.y = LerpFixed_inline(v1->mUnk_28.y, b0.y, v2);
-    a0->mMotion.mPos.z = LerpFixed_inline(v1->mUnk_28.z, b0.z, v2);
+    a0->mMotion.mPos.x = LerpFixed_inline(v1->mEaseStartPos.x, b0.x, v2);
+    a0->mMotion.mPos.y = LerpFixed_inline(v1->mEaseStartPos.y, b0.y, v2);
+    a0->mMotion.mPos.z = LerpFixed_inline(v1->mEaseStartPos.z, b0.z, v2);
 }
 
 static inline void func_0210b9e8_inline(struct ItemObject *a0) {
-    struct Unk0210c360B *v1 = a0->mWork;
+    struct WindUpToyWork *v1 = a0->mWork;
     s32 b0[11] = {0x19a, 0x334, 0x59b, 0x8cf, 0xb36, 0xcd0, 0xe6a, 0x1004, 0x1004, 0x1004, 0x1004};
-    s32 v2 = b0[v1->mUnk_04 / v1->mUnk_08];
+    s32 v2 = b0[v1->mWindAmount / v1->mWindTurnLength];
 
-    v1->mUnk_04 -= v2;
-    if (v1->mUnk_04 < 0x78000) {
+    v1->mWindAmount -= v2;
+    if (v1->mWindAmount < 0x78000) {
         a0->mStatus.mReactionOverride = 1;
     }
-    if (v1->mUnk_04 < 0) {
-        v1->mUnk_04 = 0;
+    if (v1->mWindAmount < 0) {
+        v1->mWindAmount = 0;
         a0->mStatus.mReactionOverride = 2;
     }
-    if (v1->mUnk_04 > 0) {
+    if (v1->mWindAmount > 0) {
         func_0208d030(v2);
     } else {
         func_0208d030(0);
@@ -494,15 +495,15 @@ static inline void func_0210bd2c_inline(struct ItemObject *a0) {
     a0->mMotion.mRotation.mRows[2].z = b24.z;
 }
 
-static inline void func_0210bd2c_inline2(struct ItemObject *a0, struct Unk0210c360B *a1) {
-    if (a1->mUnk_10 == 0) {
+static inline void func_0210bd2c_inline2(struct ItemObject *a0, struct WindUpToyWork *a1) {
+    if (a1->mIsNearFloor == 0) {
         func_020a7ea0(a0, a1->mUnk_00->mUnk_30[11]);
         func_0210bd2c_inline(a0);
     }
 }
 
 void func_0210bd2c(struct ItemObject *a0) {
-    struct Unk0210c360B *v1;
+    struct WindUpToyWork *v1;
     s32 v3;
     s32 v6;
     s32 v7;
@@ -518,12 +519,12 @@ void func_0210bd2c(struct ItemObject *a0) {
     v17->y = 0;
     v17->z = 0;
     a0->mMotion.mVelocity.y += v1->mUnk_00->mUnk_00[0];
-    if (v1->mUnk_10 != 0 && v1->mUnk_14 != 0 && (v3 = v1->mUnk_04) > 0) {
+    if (v1->mIsNearFloor != 0 && v1->mIsUpright != 0 && (v3 = v1->mWindAmount) > 0) {
         b48 = a0->mModelObject.mModelMtx;
         {
             s32 b96[11] = {0x52, 0xa4, 0x148, 0x1ec, 0x23e, 0x290, 0x2e2, 0x334, 0x334, 0x334, 0x334};
 
-            v6 = b96[v3 / v1->mUnk_08];
+            v6 = b96[v3 / v1->mWindTurnLength];
             v7 = b48.mRows[2].x;
             v9 = b48.mRows[2].z;
             b24.x = MUL_FIXED12_ROUNDED(v7, v6);
@@ -542,7 +543,7 @@ void func_0210bd2c(struct ItemObject *a0) {
                   (s32(*)()) func_0210c4d4, func_0210c4b4);
 }
 
-const u8 data_02131664[16] = "Toy_a_neji";
+const u8 gWindUpToyNejiName[16] = "Toy_a_neji";
 
 void func_0210bcb8(struct ItemObject *a0) {
     func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
@@ -552,15 +553,15 @@ void func_0210bcb8(struct ItemObject *a0) {
 
 void func_0210b9e8(struct ItemObject *a0) {
     s32 v1;
-    struct Unk0210c360B *v2;
+    struct WindUpToyWork *v2;
     struct Unk0203b934_108 *v3;
-    struct Unk0210c360B *v4;
+    struct WindUpToyWork *v4;
     struct Unk0203b934_108 *v5;
     s32 v6;
     s32 v7;
     s32 v10;
     struct Unk0213eaa8B *v11;
-    struct Unk0210c360B *v16;
+    struct WindUpToyWork *v16;
     s32 v17;
     s32 v18;
     s32 v19;
@@ -574,7 +575,7 @@ void func_0210b9e8(struct ItemObject *a0) {
             func_020a8128(a0, &a0->mMotion.mPos);
             a0->mMotion.mPos.y += 0xfffffccd;
             func_020a7fdc(a0, &a0->mMotion.mRotation);
-            v2->mUnk_40 = a0->mMotion.mRotation;
+            v2->mEaseStartMtx = a0->mMotion.mRotation;
             if (v3 != 0) {
                 func_020afbf4(a0);
                 v4 = a0->mWork;
@@ -583,11 +584,11 @@ void func_0210b9e8(struct ItemObject *a0) {
                 v6 = v5->mUnk_86;
                 v7 = v5->mUnk_88;
                 if ((v6 > 0 ? v6 : -v6) < 2 && (v7 > 0 ? v7 : -v7) < 2) {
-                    v10 = v4->mUnk_18;
+                    v10 = v4->mPrevTouchAngle;
                 } else {
                     v10 = FX_Atan2Idx(v7, v6);
                 }
-                v2->mUnk_18 = v10;
+                v2->mPrevTouchAngle = v10;
             }
             break;
         case 3:
@@ -612,23 +613,23 @@ void func_0210b9e8(struct ItemObject *a0) {
             break;
     }
     v16 = a0->mWork;
-    v17 = v16->mUnk_04 % v16->mUnk_08;
+    v17 = v16->mWindAmount % v16->mWindTurnLength;
     v18 = 0;
-    v16->mUnk_a4->mUnk_0c = v17;
+    v16->mNejiAnim->mFrameIndex = v17;
     v19 = a0->mStatus.mState;
     if (v19 != 2 && v19 != 3) {
-        v20 = v16->mUnk_08;
+        v20 = v16->mWindTurnLength;
         for (v18 = v17 << 3; v18 >= v20; v18 -= v20) {
         }
     }
-    v16->mUnk_a0->mUnk_0c = v18;
+    v16->mWalkAnim->mFrameIndex = v18;
 }
 
 s32 func_0210b9e0(void) {
     return 0;
 }
 
-void func_0210b7f8(struct Unk0210b39c *a0, MtxFx33 *a1) {
+void func_0210b7f8(struct Quaternion *a0, MtxFx33 *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -655,11 +656,11 @@ void func_0210b7f8(struct Unk0210b39c *a0, MtxFx33 *a1) {
     v4 = v3 + (v2 + v1);
     if (v4 > 0) {
         v20 = FX_Sqrt(v4 + 0x1000);
-        a0->mUnk_00 = v20 >> 1;
+        a0->mW = v20 >> 1;
         v21 = FX_Div(0x800, v20);
-        a0->mUnk_04 = MulFixedRoundedWide_inline((a1->mRows[1].z - a1->mRows[2].y), v21);
-        a0->mUnk_08 = MulFixedRoundedWide_inline((a1->mRows[2].x - a1->mRows[0].z), v21);
-        a0->mUnk_0c = MulFixedRoundedWide_inline((a1->mRows[0].y - a1->mRows[1].x), v21);
+        a0->mX = MulFixedRoundedWide_inline((a1->mRows[1].z - a1->mRows[2].y), v21);
+        a0->mY = MulFixedRoundedWide_inline((a1->mRows[2].x - a1->mRows[0].z), v21);
+        a0->mZ = MulFixedRoundedWide_inline((a1->mRows[0].y - a1->mRows[1].x), v21);
     } else {
         v5 = 0;
         if (v1 > v2) {
@@ -679,19 +680,19 @@ void func_0210b7f8(struct Unk0210b39c *a0, MtxFx33 *a1) {
             v12 = FX_Div(0x800, v12);
         }
         v13 = v9[v8] - v11[v7];
-        a0->mUnk_00 = MulFixedRoundedWide_inline(v13, v12);
+        a0->mW = MulFixedRoundedWide_inline(v13, v12);
         v15 = b12;
         v16 = v9[v5] + v10[v7];
         v15[v7] = MulFixedRoundedWide_inline(v16, v12);
         v18 = v11[v5] + v10[v8];
         v15[v8] = MulFixedRoundedWide_inline(v18, v12);
-        a0->mUnk_04 = b12[0];
-        a0->mUnk_08 = b12[1];
-        a0->mUnk_0c = b12[2];
+        a0->mX = b12[0];
+        a0->mY = b12[1];
+        a0->mZ = b12[2];
     }
 }
 
-void func_0210b580(struct Unk0210b39c *a0, MtxFx43 *a1) {
+void func_0210b580(struct Quaternion *a0, MtxFx43 *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -723,51 +724,51 @@ void func_0210b580(struct Unk0210b39c *a0, MtxFx43 *a1) {
     s32 v29;
     s32 v30;
 
-    v1 = a0->mUnk_08;
-    v2 = a0->mUnk_0c;
+    v1 = a0->mY;
+    v2 = a0->mZ;
     a1->mRows[0].x = 0x1000 - (MUL_FIXED12_ROUNDED(v1, v1) << 1) - (MUL_FIXED12_ROUNDED(v2, v2) << 1);
-    v3 = a0->mUnk_04;
-    v4 = a0->mUnk_08;
-    v5 = a0->mUnk_00;
-    v6 = a0->mUnk_0c;
+    v3 = a0->mX;
+    v4 = a0->mY;
+    v5 = a0->mW;
+    v6 = a0->mZ;
     a1->mRows[1].x = MUL_FIXED12_ROUNDED(v3, v4) - MUL_FIXED12_ROUNDED(v5, v6) << 1;
-    v7 = a0->mUnk_04;
-    v8 = a0->mUnk_0c;
-    v9 = a0->mUnk_00;
-    v10 = a0->mUnk_08;
+    v7 = a0->mX;
+    v8 = a0->mZ;
+    v9 = a0->mW;
+    v10 = a0->mY;
     a1->mRows[2].x = MUL_FIXED12_ROUNDED(v7, v8) + MUL_FIXED12_ROUNDED(v9, v10) << 1;
-    v11 = a0->mUnk_04;
-    v12 = a0->mUnk_08;
-    v13 = a0->mUnk_00;
-    v14 = a0->mUnk_0c;
+    v11 = a0->mX;
+    v12 = a0->mY;
+    v13 = a0->mW;
+    v14 = a0->mZ;
     a1->mRows[0].y = MUL_FIXED12_ROUNDED(v11, v12) + MUL_FIXED12_ROUNDED(v13, v14) << 1;
-    v15 = a0->mUnk_04;
-    v16 = a0->mUnk_0c;
+    v15 = a0->mX;
+    v16 = a0->mZ;
     a1->mRows[1].y = 0x1000 - (MUL_FIXED12_ROUNDED(v15, v15) << 1) - (MUL_FIXED12_ROUNDED(v16, v16) << 1);
-    v17 = a0->mUnk_08;
-    v18 = a0->mUnk_0c;
-    v19 = a0->mUnk_00;
-    v20 = a0->mUnk_04;
+    v17 = a0->mY;
+    v18 = a0->mZ;
+    v19 = a0->mW;
+    v20 = a0->mX;
     a1->mRows[2].y = MUL_FIXED12_ROUNDED(v17, v18) - MUL_FIXED12_ROUNDED(v19, v20) << 1;
-    v21 = a0->mUnk_04;
-    v22 = a0->mUnk_0c;
-    v23 = a0->mUnk_00;
-    v24 = a0->mUnk_08;
+    v21 = a0->mX;
+    v22 = a0->mZ;
+    v23 = a0->mW;
+    v24 = a0->mY;
     a1->mRows[0].z = MUL_FIXED12_ROUNDED(v21, v22) - MUL_FIXED12_ROUNDED(v23, v24) << 1;
-    v25 = a0->mUnk_08;
-    v26 = a0->mUnk_0c;
-    v27 = a0->mUnk_00;
-    v28 = a0->mUnk_04;
+    v25 = a0->mY;
+    v26 = a0->mZ;
+    v27 = a0->mW;
+    v28 = a0->mX;
     a1->mRows[1].z = MUL_FIXED12_ROUNDED(v25, v26) + MUL_FIXED12_ROUNDED(v27, v28) << 1;
-    v29 = a0->mUnk_08;
-    v30 = a0->mUnk_04;
+    v29 = a0->mY;
+    v30 = a0->mX;
     a1->mRows[2].z = 0x1000 - (MUL_FIXED12_ROUNDED(v30, v30) << 1) - (MUL_FIXED12_ROUNDED(v29, v29) << 1);
     a1->mRows[3].x = 0;
     a1->mRows[3].y = 0;
     a1->mRows[3].z = 0;
 }
 
-void func_0210b39c(struct Unk0210b39c *a0, struct Unk0210b39c *a1, struct Unk0210b39c *a2, s32 a3) {
+void func_0210b39c(struct Quaternion *a0, struct Quaternion *a1, struct Quaternion *a2, s32 a3) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -788,31 +789,31 @@ void func_0210b39c(struct Unk0210b39c *a0, struct Unk0210b39c *a1, struct Unk021
     s32 v18;
 
     v1 = 0x1000 - a3;
-    v2 = a0->mUnk_00;
-    v3 = a1->mUnk_00;
-    a2->mUnk_00 = MUL_FIXED12_ROUNDED(v1, v2) + MUL_FIXED12_ROUNDED(a3, v3);
-    v4 = a0->mUnk_04;
-    v5 = a1->mUnk_04;
-    a2->mUnk_04 = MUL_FIXED12_ROUNDED(v1, v4) + MUL_FIXED12_ROUNDED(a3, v5);
-    v6 = a0->mUnk_08;
-    v7 = a1->mUnk_08;
-    a2->mUnk_08 = MUL_FIXED12_ROUNDED(v1, v6) + MUL_FIXED12_ROUNDED(a3, v7);
-    v8 = a1->mUnk_0c;
-    v9 = a0->mUnk_0c;
-    a2->mUnk_0c = MUL_FIXED12_ROUNDED(v1, v9) + MUL_FIXED12_ROUNDED(a3, v8);
-    v10 = a2->mUnk_00;
-    v11 = a2->mUnk_04;
-    v12 = a2->mUnk_08;
-    v13 = a2->mUnk_0c;
+    v2 = a0->mW;
+    v3 = a1->mW;
+    a2->mW = MUL_FIXED12_ROUNDED(v1, v2) + MUL_FIXED12_ROUNDED(a3, v3);
+    v4 = a0->mX;
+    v5 = a1->mX;
+    a2->mX = MUL_FIXED12_ROUNDED(v1, v4) + MUL_FIXED12_ROUNDED(a3, v5);
+    v6 = a0->mY;
+    v7 = a1->mY;
+    a2->mY = MUL_FIXED12_ROUNDED(v1, v6) + MUL_FIXED12_ROUNDED(a3, v7);
+    v8 = a1->mZ;
+    v9 = a0->mZ;
+    a2->mZ = MUL_FIXED12_ROUNDED(v1, v9) + MUL_FIXED12_ROUNDED(a3, v8);
+    v10 = a2->mW;
+    v11 = a2->mX;
+    v12 = a2->mY;
+    v13 = a2->mZ;
     v14 = FX_Sqrt(FX_Div(
         0x1000, MUL_FIXED12_ROUNDED(v13, v13) +
                     (MUL_FIXED12_ROUNDED(v12, v12) + (MUL_FIXED12_ROUNDED(v10, v10) + MUL_FIXED12_ROUNDED(v11, v11)))));
-    v15 = a2->mUnk_00;
-    a2->mUnk_00 = MUL_FIXED12_ROUNDED(v15, v14);
-    v16 = a2->mUnk_04;
-    a2->mUnk_04 = MUL_FIXED12_ROUNDED(v16, v14);
-    v17 = a2->mUnk_08;
-    a2->mUnk_08 = MUL_FIXED12_ROUNDED(v17, v14);
-    v18 = a2->mUnk_0c;
-    a2->mUnk_0c = MUL_FIXED12_ROUNDED(v18, v14);
+    v15 = a2->mW;
+    a2->mW = MUL_FIXED12_ROUNDED(v15, v14);
+    v16 = a2->mX;
+    a2->mX = MUL_FIXED12_ROUNDED(v16, v14);
+    v17 = a2->mY;
+    a2->mY = MUL_FIXED12_ROUNDED(v17, v14);
+    v18 = a2->mZ;
+    a2->mZ = MUL_FIXED12_ROUNDED(v18, v14);
 }

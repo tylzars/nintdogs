@@ -199,7 +199,7 @@ s32 func_020deb00(void) {
 }
 
 static inline s32 func_020de854_inline(struct Unk02158ac4 *a0) {
-    return a0 ? a0->mUnk_00 : -1;
+    return a0 ? a0->mResult : -1;
 }
 void func_020de854(struct Unk0203b934_108 *a0) {
     s32 v1;
@@ -259,7 +259,7 @@ void func_020de854(struct Unk0203b934_108 *a0) {
         v4 = data_02158ac4;
         if (func_020de854_inline(v4) != -1) {
             a0->mUnk_34 = func_020de854_inline(v4);
-            v6 = data_02158ac4->mUnk_08;
+            v6 = data_02158ac4->mResultSlot;
             if (v6 >= 0) {
                 a0->mUnk_38 = a0->mUnk_38 | (1 << v6);
             }

@@ -149,9 +149,9 @@ void func_ov004_02161a8c(void *a0) {
                 } else {
                     while (v2 == 0) {
                         v3 = func_ov004_02161a8c_inline(0x1f);
-                        if (b158[v3] == 0 && b136[((struct Unk020c69a0Z *) data_02131354)[v3].mUnk_00] == 0) {
+                        if (b158[v3] == 0 && b136[((struct NpcDogEntry *) gNpcDogs)[v3].mBreed] == 0) {
                             b158[v3] = 1;
-                            b136[((struct Unk020c69a0Z *) data_02131354)[v3].mUnk_00] = 1;
+                            b136[((struct NpcDogEntry *) gNpcDogs)[v3].mBreed] = 1;
                             b192.mUnk_04[m].mUnk_00 = v3;
                             v2 = 1;
                         }

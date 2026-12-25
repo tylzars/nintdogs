@@ -65,469 +65,469 @@
 #include "main/code_02109614.h"
 #include "main/data_02131330.h"
 
-struct SceneHandlers data_02147964 = {0,
-                                      '@@@@',
-                                      'Test',
-                                      func_0210b1a4,
-                                      func_0210b1a0,
-                                      func_0210b19c,
-                                      func_0210af98,
-                                      func_0210af94,
-                                      (s32(*)()) func_0210af90,
-                                      func_0210af8c,
-                                      func_0210af54,
-                                      func_0210af48,
-                                      func_0210af18};
+struct SceneHandlers gMessageTestSceneDesc = {0,
+                                              '@@@@',
+                                              'Test',
+                                              InitMessageTestScene,
+                                              NopMessageTestUpdate,
+                                              NopMessageTestSetupMain,
+                                              UpdateMessageTestMain,
+                                              NopMessageTestDraw,
+                                              (s32(*)()) NopMessageTestSlot20,
+                                              NopMessageTestSetupFadeIn,
+                                              UpdateMessageTestFadeIn,
+                                              SetupMessageTestFadeOut,
+                                              UpdateMessageTestFadeOut};
 
-s32 data_02147960 = -1;
-s32 data_0214795c = -1;
-s32 data_02147958 = -1;
+s32 gRecordIndex = -1;
+s32 gRecordClass = -1;
+s32 gRecordCount = -1;
 
-s32 data_0215a034;
-s32 data_0215a030;
+s32 gNpcMessageDoneFlags;
+s32 gNpcMessageRandom;
 
-void func_0210b1a4(struct Unk0210b1a4 *a0) {
-    a0->mUnk_00 = 0;
-    a0->mUnk_08 = 0x1fa4;
-    a0->mUnk_0a = 0;
+void InitMessageTestScene(struct MessageTestScene *a0) {
+    a0->mFadeFrames = 0;
+    a0->mMessageId = 0x1fa4;
+    a0->mVariant = 0;
 }
 
-void func_0210b1a0(void) {}
+void NopMessageTestUpdate(void) {}
 
-void func_0210b19c(void) {}
+void NopMessageTestSetupMain(void) {}
 
-void func_0210af98(struct Unk0210b1a4 *a0) {
-    u16 v3;
-    s32 v4;
-    u16 v5;
-    s32 v6;
-    s32 v8;
-    u16 v9;
-    s32 v10;
-    s32 v11;
-    struct Unk020cb9f8 *v2;
-    u16 v12;
-    s32 v13;
+void UpdateMessageTestMain(struct MessageTestScene *scene) {
+    u16 prevId;
+    s32 prevResult;
+    u16 nextId;
+    s32 nextResult;
+    s32 prevVarId;
+    u16 prevVariant;
+    s32 prevVarResult;
+    s32 nextVarId;
+    struct Unk020cb9f8 *texts;
+    u16 nextVariant;
+    s32 nextVarResult;
 
-    v2 = data_02159e30->mUnk_20;
+    texts = data_02159e30->mUnk_20;
     if ((u16) (gKeyState.mPressed & 0x40) != 0) {
-        v5 = a0->mUnk_08;
+        nextId = scene->mMessageId;
         do {
-            if (v5 < 0x226a) {
-                v5++;
-                v6 = func_020cba74(v2, v5, 0);
+            if (nextId < 0x226a) {
+                nextId++;
+                nextResult = func_020cba74(texts, nextId, 0);
             } else {
-                v5 = a0->mUnk_08;
-                v6 = 0;
+                nextId = scene->mMessageId;
+                nextResult = 0;
             }
-        } while (v6 == -1);
-        a0->mUnk_08 = v5;
-        a0->mUnk_0a = 0;
+        } while (nextResult == -1);
+        scene->mMessageId = nextId;
+        scene->mVariant = 0;
     } else if ((u16) (gKeyState.mPressed & 0x80) != 0) {
-        v3 = a0->mUnk_08;
+        prevId = scene->mMessageId;
         do {
-            if (v3 > 0x1f41) {
-                v3--;
-                v4 = func_020cba74(v2, v3, 0);
+            if (prevId > 0x1f41) {
+                prevId--;
+                prevResult = func_020cba74(texts, prevId, 0);
             } else {
-                v3 = a0->mUnk_08;
-                v4 = 0;
+                prevId = scene->mMessageId;
+                prevResult = 0;
             }
-        } while (v4 == -1);
-        a0->mUnk_08 = v3;
-        a0->mUnk_0a = 0;
+        } while (prevResult == -1);
+        scene->mMessageId = prevId;
+        scene->mVariant = 0;
     }
     if ((u16) (gKeyState.mPressed & 0x10) != 0) {
-        v11 = a0->mUnk_08;
-        v12 = a0->mUnk_0a;
+        nextVarId = scene->mMessageId;
+        nextVariant = scene->mVariant;
         do {
-            if (v12 < 5) {
-                v12++;
-                v13 = func_020cba74(v2, v11, v12);
+            if (nextVariant < 5) {
+                nextVariant++;
+                nextVarResult = func_020cba74(texts, nextVarId, nextVariant);
             } else {
-                v12 = a0->mUnk_0a;
-                v13 = 0;
+                nextVariant = scene->mVariant;
+                nextVarResult = 0;
             }
-        } while (v13 == -1);
-        a0->mUnk_08 = v11;
-        a0->mUnk_0a = v12;
+        } while (nextVarResult == -1);
+        scene->mMessageId = nextVarId;
+        scene->mVariant = nextVariant;
     } else if ((u16) (gKeyState.mPressed & 0x20) != 0) {
-        v8 = a0->mUnk_08;
-        v9 = a0->mUnk_0a;
+        prevVarId = scene->mMessageId;
+        prevVariant = scene->mVariant;
         do {
-            switch (v9) {
+            switch (prevVariant) {
                 default:
-                    v9--;
-                    v10 = func_020cba74(v2, v8, v9);
+                    prevVariant--;
+                    prevVarResult = func_020cba74(texts, prevVarId, prevVariant);
                     break;
                 case 0:
-                    v9 = a0->mUnk_0a;
-                    v10 = 0;
+                    prevVariant = scene->mVariant;
+                    prevVarResult = 0;
                     break;
             }
-        } while (v10 == -1);
-        a0->mUnk_08 = v8;
-        a0->mUnk_0a = v9;
+        } while (prevVarResult == -1);
+        scene->mMessageId = prevVarId;
+        scene->mVariant = prevVariant;
     }
     if ((u16) (gKeyState.mPressed & 1) == 0) {
         return;
     }
-    func_020d2c64(7, a0->mUnk_08, a0->mUnk_0a, GetTextInsertPlaceholder, 0);
+    func_020d2c64(7, scene->mMessageId, scene->mVariant, GetTextInsertPlaceholder, 0);
 }
 
-void func_0210af94(void) {}
+void NopMessageTestDraw(void) {}
 
-void func_0210af90(void) {}
+void NopMessageTestSlot20(void) {}
 
-void func_0210af8c(void) {}
+void NopMessageTestSetupFadeIn(void) {}
 
-void func_0210af54(struct Unk0210b1a4 *a0) {
-    a0->mUnk_00 = a0->mUnk_00 + 1;
-    if (a0->mUnk_00 <= 0x14) {
+void UpdateMessageTestFadeIn(struct MessageTestScene *fadeFrames) {
+    fadeFrames->mFadeFrames = fadeFrames->mFadeFrames + 1;
+    if (fadeFrames->mFadeFrames <= 0x14) {
         return;
     }
     FinishConsoleSceneEnter();
 }
 
-void func_0210af48(struct Unk0210b1a4 *a0) {
-    a0->mUnk_00 = 0;
+void SetupMessageTestFadeOut(struct MessageTestScene *fadeFrames) {
+    fadeFrames->mFadeFrames = 0;
 }
 
-void func_0210af18(struct Unk0210b1a4 *a0) {
-    a0->mUnk_00 = a0->mUnk_00 + 1;
-    if (a0->mUnk_00 > 0x14) {
+void UpdateMessageTestFadeOut(struct MessageTestScene *fadeFrames) {
+    fadeFrames->mFadeFrames = fadeFrames->mFadeFrames + 1;
+    if (fadeFrames->mFadeFrames > 0x14) {
         gConsole->mLeaveDone = 1;
     }
 }
 
-s32 func_0210aee4(void) {
-    s32 v1;
+s32 ResetNpcMessages(void) {
+    s32 tick;
 
-    data_0215a034 = 0;
-    v1 = OS_GetTick();
-    data_0215a030 = v1;
-    return v1;
+    gNpcMessageDoneFlags = 0;
+    tick = OS_GetTick();
+    gNpcMessageRandom = tick;
+    return tick;
 }
 
-static inline u16 func_0210a860_inline(u16 a0) {
-    s32 v1;
+static inline u16 NextNpcMessageRandom(u16 range) {
+    s32 seed;
 
-    v1 = data_0215a030 * 0x10dcd + 1;
-    data_0215a030 = v1;
-    return (u32) (a0 * (u16) v1) >> 0x10;
+    seed = gNpcMessageRandom * 0x10dcd + 1;
+    gNpcMessageRandom = seed;
+    return (u32) (range * (u16) seed) >> 0x10;
 }
 
-void func_0210ac00(struct Unk0210ac00 *a0, s32 a1, struct DogObject *a2) {
-    u16 v1;
-    struct Unk0210a860 *v2;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    struct Unk0210a860 b0;
+void PickNpcMessage(struct NpcMessageId *outMessage, s32 npcIndex, struct DogObject *dog) {
+    u16 baseId;
+    struct NpcMessage *message;
+    s32 dogValue;
+    s32 valueVariant;
+    s32 dogScale;
+    s32 scaleVariant;
+    s32 randomVariant;
+    struct NpcMessage draft;
 
-    b0.mUnk_00.mUnk_02 = 0;
-    v1 = a1 * 0x64 + 0x1fa4;
-    b0.mUnk_00.mUnk_00 = 0x1fa4;
-    b0.mUnk_04 = a2;
-    b0.mUnk_00.mUnk_00 = v1;
-    b0.mUnk_00.mUnk_02 = 0;
-    data_02147960 = -1;
-    data_0214795c = -1;
-    data_02147958 = -1;
-    v2 = &b0;
+    draft.mMessageId.mVariant = 0;
+    baseId = npcIndex * 0x64 + 0x1fa4;
+    draft.mMessageId.mMessageId = 0x1fa4;
+    draft.mDog = dog;
+    draft.mMessageId.mMessageId = baseId;
+    draft.mMessageId.mVariant = 0;
+    gRecordIndex = -1;
+    gRecordClass = -1;
+    gRecordCount = -1;
+    message = &draft;
     if (func_ov004_0215a270() != 0) {
         func_ov004_0215a248();
-    } else if ((data_0215a034 & 1) == 0 && func_02027f68(a2, 3) == 0x2710) {
-        v2->mUnk_00.mUnk_00 = v1 + 1;
-        data_0215a034 = data_0215a034 | 1;
-    } else if ((data_0215a034 & 2) == 0 && func_02027f68(a2, 4) == 0x2710) {
-        v2->mUnk_00.mUnk_00 = v1 + 2;
-        data_0215a034 = data_0215a034 | 2;
-    } else if ((data_0215a034 & 4) == 0 && func_02027f68(a2, 7) == 0) {
-        v2->mUnk_00.mUnk_00 = v1 + 3;
-        data_0215a034 = data_0215a034 | 4;
+    } else if ((gNpcMessageDoneFlags & 1) == 0 && func_02027f68(dog, 3) == 0x2710) {
+        message->mMessageId.mMessageId = baseId + 1;
+        gNpcMessageDoneFlags = gNpcMessageDoneFlags | 1;
+    } else if ((gNpcMessageDoneFlags & 2) == 0 && func_02027f68(dog, 4) == 0x2710) {
+        message->mMessageId.mMessageId = baseId + 2;
+        gNpcMessageDoneFlags = gNpcMessageDoneFlags | 2;
+    } else if ((gNpcMessageDoneFlags & 4) == 0 && func_02027f68(dog, 7) == 0) {
+        message->mMessageId.mMessageId = baseId + 3;
+        gNpcMessageDoneFlags = gNpcMessageDoneFlags | 4;
     } else {
-        if (func_0210a860_inline(0x64) < 0x32) {
-            v2->mUnk_00.mUnk_00 = v1 + 4;
-            switch (a1) {
+        if (NextNpcMessageRandom(0x64) < 0x32) {
+            message->mMessageId.mMessageId = baseId + 4;
+            switch (npcIndex) {
                 case 0:
-                    v4 = func_020280a0(b0.mUnk_04, 3);
-                    v5 = v4 < 2 ? 0 : v4 < 4 ? 1 : 2;
-                    b0.mUnk_00.mUnk_02 = v5;
+                    dogValue = func_020280a0(draft.mDog, 3);
+                    valueVariant = dogValue < 2 ? 0 : dogValue < 4 ? 1 : 2;
+                    draft.mMessageId.mVariant = valueVariant;
                     break;
                 case 1:
-                    func_0210ab98(&b0);
+                    func_0210ab98(&draft);
                     break;
                 case 2:
-                    func_0210ab30(&b0);
+                    func_0210ab30(&draft);
                     break;
                 case 3:
-                    func_0210aad0(&b0);
+                    func_0210aad0(&draft);
                     break;
                 case 4:
-                    func_0210aa68(&b0);
+                    func_0210aa68(&draft);
                     break;
                 case 5:
-                    func_0210a860(&b0);
+                    PickNpcMessageRecord(&draft);
                     break;
                 case 6:
-                    v6 = func_02028120(b0.mUnk_04);
-                    v7 = v6 < 0xccc ? 2 : v6 < 0x1199;
-                    b0.mUnk_00.mUnk_02 = v7;
+                    dogScale = func_02028120(draft.mDog);
+                    scaleVariant = dogScale < 0xccc ? 2 : dogScale < 0x1199;
+                    draft.mMessageId.mVariant = scaleVariant;
                     break;
                 case 7:
-                    func_0210a860(&b0);
+                    PickNpcMessageRecord(&draft);
                     break;
             }
         } else {
-            v8 = func_0210a860_inline(6);
-            b0.mUnk_00.mUnk_00 = b0.mUnk_00.mUnk_00 / 0xa * 0xa + 5;
-            b0.mUnk_00.mUnk_02 = v8;
+            randomVariant = NextNpcMessageRandom(6);
+            draft.mMessageId.mMessageId = draft.mMessageId.mMessageId / 0xa * 0xa + 5;
+            draft.mMessageId.mVariant = randomVariant;
         }
     }
-    *a0 = b0.mUnk_00;
+    *outMessage = draft.mMessageId;
 }
 
-void func_0210ab98(struct Unk0210a860 *a0) {
-    s32 v1;
-    s32 v2;
+void func_0210ab98(struct NpcMessage *message) {
+    s32 variant;
+    s32 value;
 
-    v1 = 0;
-    v2 = func_02027554(a0->mUnk_04);
-    switch (v2) {
+    variant = 0;
+    value = func_02027554(message->mDog);
+    switch (value) {
         case 2:
-            v1 = 0;
+            variant = 0;
             break;
         case 0:
-            v1 = 1;
+            variant = 1;
             break;
         case 3:
-            v1 = 2;
+            variant = 2;
             break;
         case 4:
-            v1 = 3;
+            variant = 3;
             break;
         case 1:
-            v1 = 4;
+            variant = 4;
             break;
     }
-    a0->mUnk_00.mUnk_02 = v1;
+    message->mMessageId.mVariant = variant;
 }
 
-void func_0210ab30(struct Unk0210a860 *a0) {
-    u32 v1;
-    s32 v2;
+void func_0210ab30(struct NpcMessage *message) {
+    u32 value;
+    s32 variant;
 
-    v1 = func_02027c48(a0->mUnk_04);
-    v2 = v1 < 0x12c ? 0 : v1 < 0x3e8 ? 1 : v1 < 0x7d0 ? 2 : v1 < 0x1388 ? 3 : v1 < 0x2710 ? 4 : 5;
-    a0->mUnk_00.mUnk_02 = v2;
+    value = func_02027c48(message->mDog);
+    variant = value < 0x12c ? 0 : value < 0x3e8 ? 1 : value < 0x7d0 ? 2 : value < 0x1388 ? 3 : value < 0x2710 ? 4 : 5;
+    message->mMessageId.mVariant = variant;
 }
 
-void func_0210aad0(struct Unk0210a860 *a0) {
-    s32 v1;
-    s32 v2;
+void func_0210aad0(struct NpcMessage *message) {
+    s32 value;
+    s32 variant;
 
-    v1 = func_020ce8c4();
-    v2 = v1 < 0x3e8 ? 0 : v1 < 0x1388 ? 1 : v1 < 0x3a98 ? 2 : v1 < 0xc350 ? 3 : 4;
-    a0->mUnk_00.mUnk_02 = v2;
+    value = func_020ce8c4();
+    variant = value < 0x3e8 ? 0 : value < 0x1388 ? 1 : value < 0x3a98 ? 2 : value < 0xc350 ? 3 : 4;
+    message->mMessageId.mVariant = variant;
 }
 
-void func_0210aa68(struct Unk0210a860 *a0) {
-    s32 v1;
-    s32 v2;
+void func_0210aa68(struct NpcMessage *message) {
+    s32 value;
+    s32 variant;
 
-    v1 = func_02027f68(a0->mUnk_04, 7);
-    v2 = v1 == 0 ? 0 : v1 <= 0xbb8 ? 1 : v1 <= 0x1770 ? 2 : v1 <= 0x2328 ? 3 : 4;
-    a0->mUnk_00.mUnk_02 = v2;
+    value = func_02027f68(message->mDog, 7);
+    variant = value == 0 ? 0 : value <= 0xbb8 ? 1 : value <= 0x1770 ? 2 : value <= 0x2328 ? 3 : 4;
+    message->mMessageId.mVariant = variant;
 }
 
-void func_0210a860(struct Unk0210a860 *a0) {
-    struct Unk0210a860B b0[3];
-    struct Unk020cf098 *v1;
+void PickNpcMessageRecord(struct NpcMessage *message) {
+    struct RecordPick picks[3];
+    struct Unk020cf098 *dogData;
     s32 i;
-    s32 v2;
-    s32 v4;
-    s32 v3;
-    s32 v5;
-    s32 v6;
-    struct Unk0210a860B *v7;
+    s32 usedCount;
+    s32 place;
+    s32 isRepeated;
+    s32 choice;
+    s32 passed;
+    struct RecordPick *pick;
 
-    v1 = func_0202816c(a0->mUnk_04);
-    v2 = 0;
-    b0[0].mUnk_00 = &v1->mUnk_7d0.mUnk_00;
-    b0[1].mUnk_00 = &v1->mUnk_7d8.mUnk_00;
-    b0[2].mUnk_00 = &v1->mUnk_7e0.mUnk_00;
-    v3 = 0;
-    v4 = -1;
+    dogData = func_0202816c(message->mDog);
+    usedCount = 0;
+    picks[0].mRecord = &dogData->mUnk_7d0.mUnk_00;
+    picks[1].mRecord = &dogData->mUnk_7d8.mUnk_00;
+    picks[2].mRecord = &dogData->mUnk_7e0.mUnk_00;
+    isRepeated = 0;
+    place = -1;
     for (i = 0; i < 3; i++) {
-        b0[i].mUnk_08 = -1;
-        b0[i].mUnk_04 = b0[i].mUnk_00[0] != -1 ? 1 : 0;
-        if (b0[i].mUnk_04 != 0) {
-            v2++;
-            b0[i].mUnk_08 = b0[i].mUnk_00[1];
+        picks[i].mPlace = -1;
+        picks[i].mIsUsed = picks[i].mRecord[0] != -1 ? 1 : 0;
+        if (picks[i].mIsUsed != 0) {
+            usedCount++;
+            picks[i].mPlace = picks[i].mRecord[1];
         }
     }
-    if (v2 == 0) {
-        v5 = func_0210a860_inline(6);
-        a0->mUnk_00.mUnk_00 = a0->mUnk_00.mUnk_00 / 0xa * 0xa + 5;
-        a0->mUnk_00.mUnk_02 = v5;
+    if (usedCount == 0) {
+        choice = NextNpcMessageRandom(6);
+        message->mMessageId.mMessageId = message->mMessageId.mMessageId / 0xa * 0xa + 5;
+        message->mMessageId.mVariant = choice;
         return;
     }
-    v5 = func_0210a860_inline(v2);
-    v6 = 0;
-    v7 = b0;
-    for (i = 0; i < 3; i++, v7++) {
-        if (v7->mUnk_04 != 0) {
-            if (v6 == v5) {
-                v4 = v7->mUnk_08;
-                if (v7->mUnk_00[2] > 1) {
-                    v3 = 1;
+    choice = NextNpcMessageRandom(usedCount);
+    passed = 0;
+    pick = picks;
+    for (i = 0; i < 3; i++, pick++) {
+        if (pick->mIsUsed != 0) {
+            if (passed == choice) {
+                place = pick->mPlace;
+                if (pick->mRecord[2] > 1) {
+                    isRepeated = 1;
                 }
-                data_02147960 = i;
-                data_0214795c = v7->mUnk_00[0];
-                data_02147958 = v7->mUnk_00[2] - 1;
+                gRecordIndex = i;
+                gRecordClass = pick->mRecord[0];
+                gRecordCount = pick->mRecord[2] - 1;
                 break;
             }
-            v6++;
+            passed++;
         }
     }
-    a0->mUnk_00.mUnk_02 = v3 ? 4 : v4 == 1 ? 3 : v4 == 2 ? 2 : v4 == 3 ? 1 : 0;
+    message->mMessageId.mVariant = isRepeated ? 4 : place == 1 ? 3 : place == 2 ? 2 : place == 3 ? 1 : 0;
 }
 
-u16 *func_0210a7a4(void) {
-    s32 v1;
-    struct Unk020cb9f8 *v2;
-    u16 *v3;
+u16 *GetRecordClassText(void) {
+    s32 recordClass;
+    struct Unk020cb9f8 *texts;
+    u16 *text;
 
-    v1 = data_0214795c;
-    v2 = data_02159e30->mUnk_04[0];
-    v3 = 0;
-    switch (v1) {
+    recordClass = gRecordClass;
+    texts = data_02159e30->mUnk_04[0];
+    text = NULL;
+    switch (recordClass) {
         case 1:
-            v3 = func_020cbbe8(v2, 0x57b, 0);
+            text = func_020cbbe8(texts, 0x57b, 0);
             break;
         case 2:
-            v3 = func_020cbbe8(v2, 0x57c, 0);
+            text = func_020cbbe8(texts, 0x57c, 0);
             break;
         case 3:
-            v3 = func_020cbbe8(v2, 0x57d, 0);
+            text = func_020cbbe8(texts, 0x57d, 0);
             break;
         case 4:
-            v3 = func_020cbbe8(v2, 0x57e, 0);
+            text = func_020cbbe8(texts, 0x57e, 0);
             break;
         case 5:
-            v3 = func_020cbbe8(v2, 0x57f, 0);
+            text = func_020cbbe8(texts, 0x57f, 0);
             break;
     }
-    return v3;
+    return text;
 }
 
-u16 data_0215a038[12];
+u16 gRecordCountText[12];
 
-u16 *func_0210a4f4(s32 a0, s32 a1) {
-    u16 *v1;
+u16 *GetNpcMessageTagText(s32 tagId, s32 tagIndex) {
+    u16 *text;
     u32 v14;
-    struct Unk02159e7cB *v2;
-    struct Unk020d9938C *v4;
-    s32 v5;
-    s16 v3;
-    s32 v6;
-    void *v7;
-    struct Unk020cb9f8 *v8;
-    s32 v9;
-    void *v10;
-    s32 v11;
-    struct Unk020cb9f8 *v12;
-    struct Unk020cb9f8 *v13;
+    struct Unk02159e7cB *info;
+    struct Unk020d9938C *entry;
+    s32 flaggedIndex;
+    s16 i;
+    s32 flags;
+    void *dog;
+    struct Unk020cb9f8 *wordTexts;
+    s32 wordKind;
+    void *breedDog;
+    s32 recordIndex;
+    struct Unk020cb9f8 *recordTexts;
+    struct Unk020cb9f8 *nameTexts;
 
-    v1 = 0;
-    v2 = data_02159e7c;
-    v3 = 0;
-    v4 = v2->mUnk_20;
-    v5 = -1;
+    text = NULL;
+    info = data_02159e7c;
+    i = 0;
+    entry = info->mUnk_20;
+    flaggedIndex = -1;
     do {
-        v6 = v4->mUnk_00;
-        if ((v6 & 1) != 0 && (v6 & 2) != 0) {
-            v5 = v3;
+        flags = entry->mUnk_00;
+        if ((flags & 1) != 0 && (flags & 2) != 0) {
+            flaggedIndex = i;
             break;
         }
-        v3++;
-        v4++;
-    } while (v3 < 3);
-    v14 = a0;
+        i++;
+        entry++;
+    } while (i < 3);
+    v14 = tagId;
     switch (v14) {
         case 0x30002:
-            v7 = 0;
-            switch (a1) {
+            dog = NULL;
+            switch (tagIndex) {
                 case 0:
-                    v7 = func_01ffdb08(v2->mUnk_0e);
+                    dog = func_01ffdb08(info->mUnk_0e);
                     break;
                 case 1:
-                    v7 = func_01ffdb08(v5);
+                    dog = func_01ffdb08(flaggedIndex);
                     break;
             }
-            v1 = func_0202816c(v7)->mUnk_78;
+            text = func_0202816c(dog)->mUnk_78;
             break;
         case 0x30005:
-            v1 = 0;
-            v8 = data_02159e30->mUnk_04[0];
-            v9 = func_020280f0(func_01ffdb08(v2->mUnk_0e));
-            switch (v9) {
+            text = NULL;
+            wordTexts = data_02159e30->mUnk_04[0];
+            wordKind = func_020280f0(func_01ffdb08(info->mUnk_0e));
+            switch (wordKind) {
                 case 0:
-                    v1 = func_020cbbe8(v8, 0x546, a1);
+                    text = func_020cbbe8(wordTexts, 0x546, tagIndex);
                     break;
                 case 1:
-                    v1 = func_020cbbe8(v8, 0x547, a1);
+                    text = func_020cbbe8(wordTexts, 0x547, tagIndex);
                     break;
             }
             break;
         case 0x30003:
-            v10 = 0;
-            switch (a1) {
+            breedDog = NULL;
+            switch (tagIndex) {
                 case 0:
-                    v10 = func_01ffdb08(v2->mUnk_0e);
+                    breedDog = func_01ffdb08(info->mUnk_0e);
                     break;
                 case 1:
-                    v10 = func_01ffdb08(v5);
+                    breedDog = func_01ffdb08(flaggedIndex);
                     break;
             }
-            v1 = func_020cac38(func_0202816c(v10)->mUnk_00);
+            text = func_020cac38(func_0202816c(breedDog)->mUnk_00);
             break;
         case 0x3000e:
-            v11 = data_02147960;
-            v12 = data_02159e30->mUnk_04[0];
-            v1 = 0;
-            switch (v11) {
+            recordIndex = gRecordIndex;
+            recordTexts = data_02159e30->mUnk_04[0];
+            text = NULL;
+            switch (recordIndex) {
                 case 0:
-                    v1 = func_020cbbe8(v12, 0x579, 0);
+                    text = func_020cbbe8(recordTexts, 0x579, 0);
                     break;
                 case 1:
-                    v1 = func_020cbbe8(v12, 0x57a, 0);
+                    text = func_020cbbe8(recordTexts, 0x57a, 0);
                     break;
                 case 2:
-                    v1 = func_020cbbe8(v12, 0x578, 0);
+                    text = func_020cbbe8(recordTexts, 0x578, 0);
                     break;
             }
             break;
         case 0x3000f:
-            v1 = func_0210a7a4();
+            text = GetRecordClassText();
             break;
         case 0x30013:
-            FormatDecimal(data_02147958, data_0215a038);
-            v1 = data_0215a038;
+            FormatDecimal(gRecordCount, gRecordCountText);
+            text = gRecordCountText;
             break;
         case 0x30000:
-            if (a1 == 1) {
-                v13 = data_02159e30->mUnk_38;
-                v1 = func_020cbbe8(
-                    v13,
-                    ((struct Unk020c69a0Z *) data_02131354)[(s16) func_020ce154(data_02159e80->mUnk_04[0])->mUnk_00]
-                        .mUnk_08,
+            if (tagIndex == 1) {
+                nameTexts = data_02159e30->mUnk_38;
+                text = func_020cbbe8(
+                    nameTexts,
+                    ((struct NpcDogEntry *) gNpcDogs)[(s16) func_020ce154(data_02159e80->mNpcRecordIndices[0])->mUnk_00]
+                        .mNameMessageId,
                     1);
             }
             break;
     }
-    return v1;
+    return text;
 }

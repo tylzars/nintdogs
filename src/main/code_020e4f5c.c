@@ -103,7 +103,7 @@ s32 func_020e5984(struct Unk020e5984 *a0) {
     v5->mUnk_04 = 0;
     data_02159ea8 = v5;
     func_020d9c50(v4);
-    func_0210aee4();
+    ResetNpcMessages();
     v6 = b4;
     do {
         func_020d9cb4();
@@ -437,7 +437,7 @@ void func_020e5188(struct Unk0203b934_108 *a0) {
 void func_020e5184(void) {}
 
 static inline void func_020e4f5c_inline(s16 a0, s16 a1, s32 a2) {
-    data_02159e80->mUnk_04[a0] = a1;
+    data_02159e80->mNpcRecordIndices[a0] = a1;
     data_02159e80->mUnk_08[a0] = a2;
 }
 
@@ -499,9 +499,9 @@ void func_020e4f5c(struct Unk020e4f08 *a0) {
             func_ov004_0215aaa4(b1, &b8);
             func_020d9c28(func_ov004_0215a93c());
             v2 = b8;
-            data_02159e80->mUnk_04[0] = b1[0];
+            data_02159e80->mNpcRecordIndices[0] = b1[0];
             data_02159e80->mUnk_08[0] = v2;
-            data_02159e80->mUnk_04[1] = -1;
+            data_02159e80->mNpcRecordIndices[1] = -1;
             data_02159e80->mUnk_0c = 1;
             return;
     }

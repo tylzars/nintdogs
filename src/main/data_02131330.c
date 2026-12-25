@@ -36,10 +36,10 @@
 #include "sound_archive_open_and_lookup.h"
 #include "main/data_021294e4.h"
 
-const struct Unk020c6858Z data_02131330[3] = {
+const struct KennelDogEntry gKennelDogs[3] = {
     {{0xffff}, 5, {0, 0}, 0x32fa}, {{0xffff}, 3, {0, 0}, 0x32fb}, {{0xffff}, 0xa, {0, 0}, 0x32fc}};
 
-const struct Unk020c69a0Z data_02131354[32] = {
+const struct NpcDogEntry gNpcDogs[32] = {
     {0, 0, {0}, 8, {0}, 0x32c8},   {0, 1, {0}, 8, {0}, 0x32c9},   {1, 0, {0}, 11, {0}, 0x32ca},
     {1, 1, {0}, 11, {0}, 0x32cb},  {2, 0, {0}, 2, {0}, 0x32cc},   {2, 1, {0}, 2, {0}, 0x32cd},
     {2, 2, {0}, 2, {0}, 0x32ce},   {3, 0, {0}, 10, {0}, 0x32cf},  {3, 1, {0}, 10, {0}, 0x32d0},

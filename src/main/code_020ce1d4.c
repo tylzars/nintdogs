@@ -18,20 +18,20 @@
 #include "main/data_021314d4.h"
 
 s32 func_020ce6b4(void) {
-    return data_02159e38->mUnk_141c->mUnk_60.mUnk_2a;
+    return data_02159e38->mMainData->mUnk_60.mUnk_2a;
 }
 
 void func_020ce674(s32 a0) {
     struct Unk020ce118 *v1;
     struct OptionSettings *v2;
 
-    v1 = data_02159e38->mUnk_141c;
+    v1 = data_02159e38->mMainData;
     v2 = &v1->mUnk_60;
     if (a0 <= v2->mUnk_2a) {
         return;
     }
     v2->mUnk_2a = a0;
-    v1->mUnk_6ae = v1->mUnk_6ae | 1;
+    v1->mDirtyFlags = v1->mDirtyFlags | 1;
 }
 
 s32 func_020ce66c(void) {
@@ -51,13 +51,13 @@ s64 func_020ce618(void) {
     struct RTCDate b0;
     struct RTCTime b16;
 
-    v1 = &data_02159e38->mUnk_141c->mUnk_60;
+    v1 = &data_02159e38->mMainData->mUnk_60;
     func_0200718c(&b0, &b16);
     return func_020cd01c(&v1->mUnk_00, &b0, &b16);
 }
 
 struct OptionSettings *func_020ce5fc(void) {
-    return &data_02159e38->mUnk_141c->mUnk_60;
+    return &data_02159e38->mMainData->mUnk_60;
 }
 
 static inline void func_020ce3dc_inline(struct Unk020ce1d4 *a0, struct Unk020c8d14 *a1, u8 *a2, s32 a3, s32 a4) {
@@ -103,7 +103,7 @@ s32 func_020ce510(struct Unk020c8d14 *a0, u8 *a1) {
 
     v1 = 1;
     for (v2 = 0; v2 < 0x14; v2++) {
-        v3 = &data_02159e38->mUnk_141c->mUnk_568[v2];
+        v3 = &data_02159e38->mMainData->mUnk_568[v2];
         v5 = 0;
         if (v3->mUnk_0e != 0) {
             if ((a0->mUnk_00 == v3->mUnk_00.mUnk_00 && a0->mUnk_04 == v3->mUnk_00.mUnk_04) ||
@@ -129,7 +129,7 @@ s32 func_020ce3dc(struct Unk020c8d14 *a0, u8 *a1, u16 a2, s32 a3) {
     v1 = 0;
     for (v3 = 0; v3 < 0x14; v3++) {
         v2 = &data_02131554[v3];
-        v4 = &data_02159e38->mUnk_141c->mUnk_568[v3];
+        v4 = &data_02159e38->mMainData->mUnk_568[v3];
         if (v2->mUnk_00 == 4 && v2->mUnk_02 == (s16) a2 && v4->mUnk_0e == 0) {
             v1 = 1;
             func_020ce3dc_inline(v4, a0, a1, a3, v3);
@@ -169,7 +169,7 @@ s32 func_020ce250(struct Unk020c8d14 *a0, u8 *a1, s32 a2, s32 a3) {
     if (v2 != 0xffff) {
         for (v5 = 0; v5 < 0x14; v5++) {
             v3 = &data_02131554[v5];
-            v4 = &data_02159e38->mUnk_141c->mUnk_568[v5];
+            v4 = &data_02159e38->mMainData->mUnk_568[v5];
             if (v3->mUnk_00 == 3 && v3->mUnk_02 == (s16) v2 && v4->mUnk_0e == 0) {
                 v1 = 1;
                 func_020ce3dc_inline(v4, a0, a1, a3, v5);
@@ -190,7 +190,7 @@ struct Unk020ce1d4 *func_020ce1f0(void) {
     struct Unk020ce1d4 *v2;
 
     v0 = 0;
-    v2 = data_02159e38->mUnk_141c->mUnk_568;
+    v2 = data_02159e38->mMainData->mUnk_568;
     for (v1 = 0; v1 < 0x14; v1++, v2++) {
         if (v2->mUnk_0e != 0 && v2->mUnk_0f >= 0) {
             v0 = v2;

@@ -142,7 +142,7 @@ void func_ov010_0215a190(void) {
             }
         }
         if (data_ov010_0215ba80->mUnk_663c == 2) {
-            i = data_02158ac4 != 0 ? data_02158ac4->mUnk_04 : -1;
+            i = data_02158ac4 != 0 ? data_02158ac4->mLastResult : -1;
             if (i >= 0 && i < 20) {
                 data_ov010_0215ba80->mUnk_6738 = i;
             }

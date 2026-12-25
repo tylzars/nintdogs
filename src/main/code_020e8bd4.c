@@ -342,7 +342,8 @@ u16 *func_020e90bc(s32 a0, s32 a1) {
         v7 = data_02159e30->mUnk_38;
         v1 = func_020cbbe8(
             v7,
-            ((struct Unk020c69a0Z *) data_02131354)[(s16) func_020ce154(data_02159e80->mUnk_04[0])->mUnk_00].mUnk_08,
+            ((struct NpcDogEntry *) gNpcDogs)[(s16) func_020ce154(data_02159e80->mNpcRecordIndices[0])->mUnk_00]
+                .mNameMessageId,
             1);
     }
     return v1;
@@ -364,7 +365,7 @@ void func_020e8c40(struct Unk0203b934_108 *a0) {
     s32 v13;
     s32 v14;
     s32 v15;
-    struct Unk0210ac00 b4;
+    struct NpcMessageId b4;
 
     v1 = -1;
     v2 = data_02159e7c->mUnk_20;
@@ -413,9 +414,9 @@ void func_020e8c40(struct Unk0203b934_108 *a0) {
                     }
                     a0->mUnk_108 = 1;
                     a0->mUnk_30 = 0;
-                    v8 = data_02159e80->mUnk_04[0];
-                    func_0210ac00(&b4, v8, func_01ffdb08(data_02159e7c->mUnk_0e));
-                    func_020d2c64(7, b4.mUnk_00, b4.mUnk_02, func_0210a4f4, 0);
+                    v8 = data_02159e80->mNpcRecordIndices[0];
+                    PickNpcMessage(&b4, v8, func_01ffdb08(data_02159e7c->mUnk_0e));
+                    func_020d2c64(7, b4.mMessageId, b4.mVariant, GetNpcMessageTagText, 0);
                     return;
                 case 1:
                     if (gMessageWindow->mIsClosed == 0) {

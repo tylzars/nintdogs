@@ -15,7 +15,7 @@ struct Unk020cfe48;
 struct Unk020dc008;
 struct Unk020e85f4B;
 struct Unk020e9204;
-struct Unk0210ac00;
+struct NpcMessageId;
 struct Unk0214cf5cB;
 struct Unkov004_0215ad34;
 struct Unkov004_0215ad34B;
@@ -42,9 +42,9 @@ struct Unk020e9204 {
     /* 18 */ s32 mUnk_18;
 };
 
-struct Unk0210ac00 {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
+struct NpcMessageId {
+    /* 0 */ u16 mMessageId;
+    /* 2 */ u16 mVariant;
 };
 
 struct Unkov004_0215ad34 {

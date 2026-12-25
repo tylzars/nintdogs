@@ -154,7 +154,7 @@ s32 func_020d10ac(void) {
     s32 v1;
 
     v1 = 0;
-    if (data_02159e38->mUnk_141c->mUnk_6a8 == 0x444f473f) {
+    if (data_02159e38->mMainData->mUnk_6a8 == 0x444f473f) {
         v1 = 1;
     }
     return v1;

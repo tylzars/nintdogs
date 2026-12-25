@@ -12,31 +12,31 @@
 
 struct Unk020cf098;
 struct Unk0207d42cB;
-struct Unk020c6858Z;
-struct Unk020c69a0Z;
+struct KennelDogEntry;
+struct NpcDogEntry;
 struct Unk020c7020Z;
 struct Unk020e565cB;
 struct DogIconImages;
-struct Unk02130384;
+struct DogBreedInfo;
 struct Unk02140fe8;
 struct Unk0214cf5cB;
 struct Unk02158ac4;
 struct Unk021549e4;
 
-struct Unk020c6858Z {
+struct KennelDogEntry {
     /* 0 */ s32 pad_00[1];
     /* 4 */ s16 mUnk_04;
     /* 6 */ u8 pad_06[0x2];
-    /* 8 */ s32 mUnk_08;
+    /* 8 */ s32 mNameMessageId;
 };
 
-struct Unk020c69a0Z {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ s8 mUnk_02;
+struct NpcDogEntry {
+    /* 0 */ u16 mBreed;
+    /* 2 */ s8 mVariant;
     /* 3 */ u8 pad_03[0x1];
     /* 4 */ s16 mUnk_04;
     /* 6 */ u8 pad_06[0x2];
-    /* 8 */ s32 mUnk_08;
+    /* 8 */ s32 mNameMessageId;
 };
 
 struct Unk020c7020Z {
@@ -49,23 +49,23 @@ struct Unk020e565cB {
     /* 2 */ u16 mUnk_02;
 };
 
-struct Unk02130384 {
-    /* 0 */ const char *mUnk_00;
-    /* 4 */ const char *mUnk_04;
-    /* 8 */ u16 mUnk_08;
+struct DogBreedInfo {
+    /* 0 */ const char *mArcCode;
+    /* 4 */ const char *mName;
+    /* 8 */ u16 mVariantCount;
     /* a */ u8 pad_0a[0x2];
 };
 
 struct Unk02158ac4 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
+    /* 00 */ s32 mResult;
+    /* 04 */ s32 mLastResult;
+    /* 08 */ s16 mResultSlot;
+    /* 0a */ s16 mInputTimer;
     /* 0c */ struct Unk021549e4 *mUnk_0c;
     /* 10 */ s32 mUnk_10;
 };
 
-extern char *data_02140d88[];
+extern char *gOwnerIconCodes[];
 extern struct Unk02158ac4 *data_02158ac4;
 
 void func_020c665c(void);

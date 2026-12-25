@@ -7,14 +7,14 @@
 #include "main/code_020ec1ec.h"
 #include "code_0209b160.h"
 
-struct Unk0210a3d0;
-extern struct PanelHandlers data_02147938;
+struct DigitalClock;
+extern struct PanelHandlers gDigitalClockFuncs;
 
-void func_0210a3d0(struct Unk0210a3d0 *a0);
-void func_0210a23c(struct Unk0210a3d0 *a0);
-void func_0210a238(void);
-void func_0210a0e0(void);
-void func_0210a038(void);
-void func_0210a020(void);
-void func_0210a01c(void);
-void func_02109f60(void);
+void InitDigitalClock(struct DigitalClock *clock);
+void AdvanceDigitalClock(struct DigitalClock *clock);
+void NopDigitalClockSetupMain(void);
+void AdvanceDigitalClockMain(void);
+void SetupDigitalClockOpen(void);
+void AdvanceDigitalClockOpen(void);
+void NopDigitalClockSetupClose(void);
+void AdvanceDigitalClockClose(void);

@@ -45,10 +45,10 @@
 #include "main/code_02108e70.h"
 #include "main/code_02109614.h"
 
-struct PanelHandlers *data_02144f7c[14] = {&data_02144f5c,    &data_02144fb4,      &data_02145068,    &data_02145014,
-                                           &data_02147998,    &data_021450cc,      &data_02146370,    &data_02147938,
-                                           &data_02146390,    &gDsPointHandlers,   &gDsJudgeHandlers, &gAgCountHandlers,
-                                           &gAgPointHandlers, &gScriptNextHandlers};
+struct PanelHandlers *data_02144f7c[14] = {
+    &data_02144f5c,    &data_02144fb4,    &data_02145068,      &data_02145014,      &gCountTextFuncs,
+    &data_021450cc,    &data_02146370,    &gDigitalClockFuncs, &data_02146390,      &gDsPointHandlers,
+    &gDsJudgeHandlers, &gAgCountHandlers, &gAgPointHandlers,   &gScriptNextHandlers};
 
 struct PanelState *data_0215a008;
 

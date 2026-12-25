@@ -73,7 +73,7 @@ static inline void WriteBestRecordsDigits(u16 *text, s32 pos, s32 value, s32 pad
 
 void PrintBestRecords(struct BestRecordsScene *scene) {
     s32 row;
-    struct Unk020cd92c *record;
+    struct ContestRecord *record;
     s32 pos;
     s32 hundredths;
     struct DogIconImages icon;
@@ -85,7 +85,7 @@ void PrintBestRecords(struct BestRecordsScene *scene) {
         record = func_020cd92c(scene->mKind, gBestRecordsRecordNumbers[row]);
         ClearTextBoxByKey(0, gBestRecordsNameCellIds[row]);
         ClearTextBoxByKey(0, gBestRecordsScoreCellIds[row]);
-        if (record->mUnk_00 == 0xffff) {
+        if (record->mDogBreed == 0xffff) {
             PrintTextBox(0, scene->mLabelLayout, gBestRecordsNameCellIds[row], gBestRecordsNameLabelIds[row],
                          func_020cbbe8(data_02159e30->mUnk_04[0], 0x586, NULL));
             PrintTextBox(0, scene->mLabelLayout, gBestRecordsScoreCellIds[row], gBestRecordsScoreLabelIds[row],
@@ -94,22 +94,22 @@ void PrintBestRecords(struct BestRecordsScene *scene) {
         } else {
             pos = 0;
             PrintTextBox(0, scene->mLabelLayout, gBestRecordsNameCellIds[row], gBestRecordsNameLabelIds[row],
-                         record->mUnk_04);
+                         record->mDogName);
             scene->mRowHasRecord[row] = TRUE;
-            func_020c6a7c(func_020ff0ac(), record->mUnk_00, record->mUnk_02, &icon);
+            func_020c6a7c(func_020ff0ac(), record->mDogBreed, record->mUnk_02, &icon);
             func_020ff5e8(2, gBestRecordsIconCellIds[row], row + 9, icon.mCellLayout, icon.mNceData, icon.mPalette, 0,
                           0);
             switch (scene->mKind) {
                 case 0:
-                    CopyBestRecordsText(text, GetBestRecordsCountText(record->mUnk_16, 1, 0x588));
+                    CopyBestRecordsText(text, GetBestRecordsCountText(record->mScore, 1, 0x588));
                     while (text[pos] != 0x30) {
                         pos++;
                     }
-                    WriteBestRecordsDigits(text, pos, record->mUnk_16, 0x20);
+                    WriteBestRecordsDigits(text, pos, record->mScore, 0x20);
                     break;
                 case 1:
                     CopyBestRecordsText(text, func_020cbbe8(data_02159e30->mUnk_04[0], 0x589, NULL));
-                    hundredths = record->mUnk_18 * 0x64 / 0x3c;
+                    hundredths = record->mTime * 0x64 / 0x3c;
                     while (text[pos] != 0x30) {
                         pos++;
                     }
@@ -123,24 +123,24 @@ void PrintBestRecords(struct BestRecordsScene *scene) {
                     while (text[pos] != 0x30) {
                         pos++;
                     }
-                    WriteBestRecordsDigits(text, pos, -record->mUnk_16 / 0x64, 0x20);
+                    WriteBestRecordsDigits(text, pos, -record->mScore / 0x64, 0x20);
                     pos += 2;
                     while (text[pos] != 0x30) {
                         pos++;
                     }
-                    WriteBestRecordsDigits(text, pos, -record->mUnk_16 % 0x64, 0x30);
+                    WriteBestRecordsDigits(text, pos, -record->mScore % 0x64, 0x30);
                     break;
                 case 2:
-                    CopyBestRecordsText(text, GetBestRecordsCountText(record->mUnk_16, 0x64, 0x58a));
+                    CopyBestRecordsText(text, GetBestRecordsCountText(record->mScore, 0x64, 0x58a));
                     while (text[pos] != 0x30) {
                         pos++;
                     }
-                    WriteBestRecordsDigits(text, pos, record->mUnk_16 / 0x64, 0x20);
+                    WriteBestRecordsDigits(text, pos, record->mScore / 0x64, 0x20);
                     pos += 2;
                     while (text[pos] != 0x30) {
                         pos++;
                     }
-                    WriteBestRecordsDigits(text, pos, record->mUnk_16 % 0x64, 0x30);
+                    WriteBestRecordsDigits(text, pos, record->mScore % 0x64, 0x30);
                     break;
             }
             PrintTextBox(0, scene->mLabelLayout, gBestRecordsScoreCellIds[row], gBestRecordsScoreLabelIds[row], text);

@@ -246,7 +246,7 @@ void func_ov011_0215a184(void) {
     struct Unkov011_0215ac2cB *v6;
     struct Unk020c95fcV *v7;
     s32 v8;
-    const struct Unk02130384 *v9;
+    const struct DogBreedInfo *v9;
     struct Unk020c95fcV *v10;
     s16 v11;
     char b0[0x40];
@@ -260,7 +260,7 @@ void func_ov011_0215a184(void) {
         } else {
             v3 = data_ov011_0215b3c4->mUnk_08.mUnk_00;
             v9 = &data_02130384[v3];
-            if (data_ov011_0215b3c4->mUnk_08.mUnk_02 < v9->mUnk_08 - 1) {
+            if (data_ov011_0215b3c4->mUnk_08.mUnk_02 < v9->mVariantCount - 1) {
                 data_ov011_0215b3c4->mUnk_08.mUnk_02 = data_ov011_0215b3c4->mUnk_08.mUnk_02 + 1;
             } else {
                 data_ov011_0215b3c4->mUnk_08.mUnk_00 = v3 + 1;
