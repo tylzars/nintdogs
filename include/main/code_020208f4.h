@@ -735,7 +735,7 @@ BOOL IsItemFarFromCamera(void *dogArg, struct ItemObject *item, s32 shortRange);
 BOOL RollDogCatch(struct DogObject *dog);
 BOOL RollDogHighCatch(struct DogObject *dog);
 BOOL IsDogInHighCatch(struct DogObject *dog);
-BOOL IsDogInCatchState1001(struct DogObject *dog);
+BOOL IsDogInCatchJumpJ(struct DogObject *dog);
 s32 GetDogCameraSkipBit(struct DogObject *dog);
 s32 GetDogAbsentBit(struct DogObject *dog);
 s32 GetDogKeepsGripBit(struct DogObject *dog);

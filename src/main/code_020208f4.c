@@ -7215,7 +7215,7 @@ BOOL IsDogInHighCatch(struct DogObject *dog) {
     }
 }
 
-BOOL IsDogInCatchState1001(struct DogObject *dog) {
+BOOL IsDogInCatchJumpJ(struct DogObject *dog) {
     if (dog->mState == 0x3e9) {
         if (dog->mAnimIds[0] == dog->mNextAnimIds[0] && dog->mAnimFrameIndex >= 1) {
             return TRUE;

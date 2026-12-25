@@ -1432,7 +1432,7 @@ void EnterDogBumpedResRightC(struct DogObject *dog) {
     SetDogCollision160Priority1(dog);
 }
 
-void EnterDogState1034(struct DogObject *dog) {
+void EnterDogEventThreaten(struct DogObject *dog) {
     s32 subAnimId;
     s16 nextSubAnimId;
 
@@ -1457,7 +1457,7 @@ void EnterDogState1034(struct DogObject *dog) {
     ResetDogLook(dog);
 }
 
-void EnterDogState1035(struct DogObject *dog) {
+void EnterDogEventHopF(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x124;
     dog->mWinkKind = 4;
     SetDogTurnMotion(dog);
@@ -1466,7 +1466,7 @@ void EnterDogState1035(struct DogObject *dog) {
     SetSettledDogTrickCandidate(dog, 0x27, 1);
 }
 
-void EnterDogState1036(struct DogObject *dog) {
+void EnterDogEventResLeftB(struct DogObject *dog) {
     s32 itemIndex;
     struct ItemObject *item;
 
@@ -1483,7 +1483,7 @@ void EnterDogState1036(struct DogObject *dog) {
     }
 }
 
-void EnterDogState1037(struct DogObject *dog) {
+void EnterDogEventResRightB(struct DogObject *dog) {
     s32 itemIndex;
     struct ItemObject *item;
 
@@ -1500,7 +1500,7 @@ void EnterDogState1037(struct DogObject *dog) {
     }
 }
 
-void EnterDogState1038(struct DogObject *dog) {
+void EnterDogEventResLeftC(struct DogObject *dog) {
     s32 itemIndex;
     struct ItemObject *item;
 
@@ -1517,7 +1517,7 @@ void EnterDogState1038(struct DogObject *dog) {
     }
 }
 
-void EnterDogState1039(struct DogObject *dog) {
+void EnterDogEventResRightC(struct DogObject *dog) {
     s32 itemIndex;
     struct ItemObject *item;
 
@@ -1534,7 +1534,7 @@ void EnterDogState1039(struct DogObject *dog) {
     }
 }
 
-void EnterDogState1040(struct DogObject *dog) {
+void EnterDogTrickSlipLeft(struct DogObject *dog) {
     s32 inverseScale;
 
     dog->mNextAnimIds[0] = 0x177;
@@ -1556,7 +1556,7 @@ void EnterDogState1040(struct DogObject *dog) {
     dog->mVelocity.z = dog->mSideAxis.z >> 3;
 }
 
-void EnterDogState1041(struct DogObject *dog) {
+void EnterDogTrickSlipRight(struct DogObject *dog) {
     s32 inverseScale;
 
     dog->mNextAnimIds[0] = 0x178;
@@ -1578,7 +1578,7 @@ void EnterDogState1041(struct DogObject *dog) {
     dog->mVelocity.z = -(dog->mSideAxis.z >> 3);
 }
 
-void EnterDogState1042(struct DogObject *dog) {
+void EnterDogTrickSlipEnd(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x179;
     dog->mWinkKind = 4;
     StopDogMotionSlow(dog);

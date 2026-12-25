@@ -132,7 +132,7 @@ void EnterDogChaseItemWalk(struct DogObject *dog) {
     RemoveDogFromFrontRow(dog);
 }
 
-void EnterDogState961(struct DogObject *dog) {
+void EnterDogChaseItemTrot(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x12;
     dog->mLookMode = 5;
     dog->mSwingKind = 1;
@@ -141,7 +141,7 @@ void EnterDogState961(struct DogObject *dog) {
     RemoveDogFromFrontRow(dog);
 }
 
-void EnterDogState962(struct DogObject *dog) {
+void EnterDogChaseItemRunA(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x13;
     dog->mLookMode = 5;
     dog->mSwingKind = 1;
@@ -150,7 +150,7 @@ void EnterDogState962(struct DogObject *dog) {
     RemoveDogFromFrontRow(dog);
 }
 
-void EnterDogState963(struct DogObject *dog) {
+void EnterDogChaseItemRunD(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x14;
     dog->mLookMode = 5;
     dog->mSwingKind = 1;

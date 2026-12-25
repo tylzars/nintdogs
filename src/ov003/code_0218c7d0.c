@@ -12,5 +12,5 @@ void UpdateDogState1084(struct DogObject *dog) {
     if (dog->mTurnKind != 0) {
         return;
     }
-    TryPickDogState982To985(dog, GetDogHeldItem(dog));
+    TryPickDogSwingItemState(dog, GetDogHeldItem(dog));
 }

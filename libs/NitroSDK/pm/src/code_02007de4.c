@@ -1753,7 +1753,7 @@ void UpdateDogBumpedResRightC(struct DogObject *dog) {
     PickDogConditionState(dog);
 }
 
-void UpdateDogState1036(struct DogObject *dog) {
+void UpdateDogEventResLeftB(struct DogObject *dog) {
     s32 scale;
     BOOL handled;
 
@@ -1770,7 +1770,7 @@ void UpdateDogState1036(struct DogObject *dog) {
     PickDogConditionState(dog);
 }
 
-void UpdateDogState1037(struct DogObject *dog) {
+void UpdateDogEventResRightB(struct DogObject *dog) {
     s32 scale;
     BOOL handled;
 
@@ -1787,7 +1787,7 @@ void UpdateDogState1037(struct DogObject *dog) {
     PickDogConditionState(dog);
 }
 
-void UpdateDogState1038(struct DogObject *dog) {
+void UpdateDogEventResLeftC(struct DogObject *dog) {
     s32 scale;
     struct ItemObject *heldItem;
     s32 itemState;
@@ -1829,7 +1829,7 @@ void UpdateDogState1038(struct DogObject *dog) {
     PickDogConditionState(dog);
 }
 
-void UpdateDogState1039(struct DogObject *dog) {
+void UpdateDogEventResRightC(struct DogObject *dog) {
     s32 scale;
     struct ItemObject *heldItem;
     s32 itemState;
@@ -1871,14 +1871,14 @@ void UpdateDogState1039(struct DogObject *dog) {
     PickDogConditionState(dog);
 }
 
-void UpdateDogState1034(struct DogObject *dog) {
+void UpdateDogEventThreaten(struct DogObject *dog) {
     if (dog->mStateFrames <= 0x3c) {
         return;
     }
     PickDogConditionState(dog);
 }
 
-void UpdateDogState1035(struct DogObject *dog) {
+void UpdateDogEventHopF(struct DogObject *dog) {
     s32 scale;
     s32 riseScale;
     s32 riseSpeed;
@@ -1920,7 +1920,7 @@ void UpdateDogState1035(struct DogObject *dog) {
     PickDogConditionState(dog);
 }
 
-void UpdateDogState1040(struct DogObject *dog) {
+void UpdateDogTrickSlipLeft(struct DogObject *dog) {
     IncrementDogTrickHeldFrames(dog);
     if (dog->mStateFrames > 1 && dog->mStep == 0 && dog->mPos.y == 0) {
         PlayDogSound(GetDogSoundEmitter(dog), 0x44);
@@ -1936,7 +1936,7 @@ void UpdateDogState1040(struct DogObject *dog) {
     SetDogState(dog, 0x412);
 }
 
-void UpdateDogState1041(struct DogObject *dog) {
+void UpdateDogTrickSlipRight(struct DogObject *dog) {
     IncrementDogTrickHeldFrames(dog);
     if (dog->mStateFrames > 1 && dog->mStep == 0 && dog->mPos.y == 0) {
         PlayDogSound(GetDogSoundEmitter(dog), 0x44);
@@ -1952,7 +1952,7 @@ void UpdateDogState1041(struct DogObject *dog) {
     SetDogState(dog, 0x412);
 }
 
-void UpdateDogState1042(struct DogObject *dog) {
+void UpdateDogTrickSlipEnd(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }

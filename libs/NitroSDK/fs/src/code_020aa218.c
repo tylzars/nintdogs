@@ -1156,7 +1156,7 @@ void CatchOrFreeDiscOnDogTouch(struct ItemObject *item, s32 dogIndex) {
             break;
         case 1:
         case 3:
-            if (IsDogInHighCatch(dog) || IsDogInCatchState1001(dog)) {
+            if (IsDogInHighCatch(dog) || IsDogInCatchJumpJ(dog)) {
                 ScoreDiscCatch(2);
             } else {
                 ScoreDiscCatch(1);
@@ -1319,7 +1319,7 @@ s32 UpdateDiscDrag(struct ItemObject *item) {
         item->mMotion.mRotation.mRows[2].z = forwardAxis.z;
         SetDiscMinUpSlope_inline(disc, upAxis.y, GetDiscPlaneLength_inline(upAxis.x, upAxis.z));
         dog = GetDogObject(GetNextDogIndex(-1));
-        if (dog != NULL && IsDogInCatchState1001(dog)) {
+        if (dog != NULL && IsDogInCatchJumpJ(dog)) {
             return CollideItemLongReach(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
                                         ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius),
                                         BounceDiscOffDog, NULL, BounceDiscOnFloor, (s32(*)()) BounceDiscOffWall,
@@ -1379,7 +1379,7 @@ void CollideDisc(struct ItemObject *item) {
     void *dog;
 
     dog = GetDogObject(GetNextDogIndex(-1));
-    if (dog != NULL && IsDogInCatchState1001(dog)) {
+    if (dog != NULL && IsDogInCatchJumpJ(dog)) {
         CollideItemLongReach(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
                              ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceDiscOffDog, NULL,
                              BounceDiscOnFloor, (s32(*)()) BounceDiscOffWall, CatchOrFreeDiscOnDogTouch);
@@ -1420,7 +1420,7 @@ void UpdateDiscState(struct ItemObject *item) {
                     break;
             }
             dog = GetDogObject(GetNextDogIndex(-1));
-            if (dog != NULL && IsDogInCatchState1001(dog)) {
+            if (dog != NULL && IsDogInCatchJumpJ(dog)) {
                 CollideItemLongReach(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
                                      ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius),
                                      BounceDiscOffDog, NULL, BounceDiscOnFloor, (s32(*)()) BounceDiscOffWall,
