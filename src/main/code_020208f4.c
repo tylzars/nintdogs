@@ -11883,103 +11883,6 @@ void RequestDogAction(struct DogObject *dog, s32 action, s32 actionArg) {
     dog->mActionVariant = actionArg;
 }
 
-void RequestDogActionIfFree(struct DogObject *dog, s32 action, s32 actionArg) {
-    s32 oldAction;
-    BOOL isLocked;
-    s32 state;
-    BOOL isFree;
-    s32 freeState;
-
-    oldAction = dog->mAction;
-    if (oldAction >= DOG_ACTION_LESSON_LISTEN && oldAction <= DOG_ACTION_LESSON_LEARNED) {
-        isLocked = TRUE;
-    } else if (oldAction == DOG_ACTION_LEARNED) {
-        isLocked = TRUE;
-    } else {
-        state = dog->mState;
-        isLocked = (state >= DOG_STATE_WAIT_AFTER_LEARNING && state <= DOG_STATE_LESSON_OTHER_TRICK_BELLY_UP_RIGHT)
-                       ? TRUE
-                       : state >= DOG_STATE_TURNING_LESSON_LEARNED_STAND &&
-                             state <= DOG_STATE_TURNING_LESSON_OTHER_TRICK_BELLY_UP_RIGHT;
-    }
-    if (isLocked) {
-        isFree = FALSE;
-    } else {
-        freeState = dog->mState;
-        if (freeState >= DOG_STATE_BRING_RUN_OUT && freeState <= DOG_STATE_BRING_END) {
-            isFree = FALSE;
-        } else if (freeState >= DOG_STATE_WALK_LEAVE_WAIT_A && freeState <= DOG_STATE_WALK_LEAVE_RUN) {
-            isFree = FALSE;
-        } else if (oldAction == DOG_ACTION_FIND_ITEM) {
-            isFree = FALSE;
-        } else if (oldAction == DOG_ACTION_WALK_ARRIVE) {
-            isFree = FALSE;
-        } else {
-            isFree = TRUE;
-        }
-    }
-    if (!isFree) {
-        return;
-    }
-    dog->mActionPending = TRUE;
-    dog->mCounters.mActionDelayTimer = 0;
-    dog->mAction = action;
-    dog->mActionVariant = actionArg;
-}
-
-void SetDogAction(void *object, s32 action, s32 actionArg) {
-    struct DogObject *dog = object;
-
-    dog->mActionPending = FALSE;
-    dog->mCounters.mActionDelayTimer = 0;
-    dog->mAction = action;
-    dog->mActionVariant = actionArg;
-}
-
-void SetDogActionIfFree(struct DogObject *dog, s32 action, s32 actionArg) {
-    s32 oldAction;
-    BOOL isLocked;
-    s32 state;
-    BOOL isFree;
-    s32 freeState;
-
-    oldAction = dog->mAction;
-    if (oldAction >= DOG_ACTION_LESSON_LISTEN && oldAction <= DOG_ACTION_LESSON_LEARNED) {
-        isLocked = TRUE;
-    } else if (oldAction == DOG_ACTION_LEARNED) {
-        isLocked = TRUE;
-    } else {
-        state = dog->mState;
-        isLocked = (state >= DOG_STATE_WAIT_AFTER_LEARNING && state <= DOG_STATE_LESSON_OTHER_TRICK_BELLY_UP_RIGHT)
-                       ? TRUE
-                       : state >= DOG_STATE_TURNING_LESSON_LEARNED_STAND &&
-                             state <= DOG_STATE_TURNING_LESSON_OTHER_TRICK_BELLY_UP_RIGHT;
-    }
-    if (isLocked) {
-        isFree = FALSE;
-    } else {
-        freeState = dog->mState;
-        if (freeState >= DOG_STATE_BRING_RUN_OUT && freeState <= DOG_STATE_BRING_END) {
-            isFree = FALSE;
-        } else if (freeState >= DOG_STATE_WALK_LEAVE_WAIT_A && freeState <= DOG_STATE_WALK_LEAVE_RUN) {
-            isFree = FALSE;
-        } else if (oldAction == DOG_ACTION_FIND_ITEM) {
-            isFree = FALSE;
-        } else if (oldAction == DOG_ACTION_WALK_ARRIVE) {
-            isFree = FALSE;
-        } else {
-            isFree = TRUE;
-        }
-    }
-    if (!isFree) {
-        return;
-    }
-    dog->mActionPending = FALSE;
-    dog->mCounters.mActionDelayTimer = 0;
-    dog->mAction = action;
-    dog->mActionVariant = actionArg;
-}
-
 static inline BOOL CanSetDogAction_inline(struct DogObject *dog) {
     s32 state;
 
@@ -12014,6 +11917,22 @@ static inline void SetDogAction_inline(struct DogObject *dog, s32 action, s32 ac
     dog->mCounters.mActionDelayTimer = 0;
     dog->mAction = action;
     dog->mActionVariant = actionArg;
+}
+
+void RequestDogActionIfFree(struct DogObject *dog, s32 action, s32 actionArg) {
+    if (CanSetDogAction_inline(dog)) {
+        RequestDogAction_inline(dog, action, actionArg);
+    }
+}
+
+void SetDogAction(struct DogObject *dog, s32 action, s32 actionArg) {
+    SetDogAction_inline(dog, action, actionArg);
+}
+
+void SetDogActionIfFree(struct DogObject *dog, s32 action, s32 actionArg) {
+    if (CanSetDogAction_inline(dog)) {
+        SetDogAction_inline(dog, action, actionArg);
+    }
 }
 
 void SetOrRequestDogAction(struct DogObject *dog, s32 action, s32 actionArg) {
@@ -12154,7 +12073,7 @@ void GetDogViewSpot(struct DogObject *dog, Vec3 *spot, Vec3 *viewPos) {
     GetFieldCameraPos(&viewDir);
     angleIndex = FX_Atan2Idx(viewDir.x, viewDir.z) >> 4 << 1;
     sinCosTable = FX_SinCosTable_;
-    radius = gField->mRadius + 0xffffdff8;
+    radius = gField->mRadius - 0x2008;
     sinValue = sinCosTable[angleIndex];
     spot->x = MUL_FIXED12_ROUNDED(radius, sinValue);
     spot->y = 0;
@@ -12260,18 +12179,18 @@ struct DogSaveData *GetDogSaveData(struct DogObject *dog) {
 void ShiftDogBedtime12Hours(struct DogObject *dog) {
     struct DogSaveData *saveData;
     u8 *bytes;
-    u8 *counter;
+    u8 *hour;
 
     saveData = dog->mSaveData;
     dog->mSaveDataPending = TRUE;
     bytes = &saveData->mBedtimeMinute;
-    counter = &bytes[1];
-    *counter = bytes[1] + 0xc;
+    hour = &bytes[1];
+    *hour = bytes[1] + 0xc;
     for (;;) {
         if (bytes[1] < 0x18) {
             break;
         }
-        *counter -= 0x18;
+        *hour -= 0x18;
     }
 }
 
@@ -12279,10 +12198,7 @@ s32 GetDogScale(struct DogObject *dog) {
     return dog->mSaveData->mScale;
 }
 
-s32 GetDogBodySize(void *object) {
-    struct DogObject *dog;
-
-    dog = object;
+s32 GetDogBodySize(struct DogObject *dog) {
     return dog->mSaveData->mBodySize;
 }
 
@@ -12294,10 +12210,7 @@ s32 GetDogVariant(struct DogObject *dog) {
     return dog->mSaveData->mVariant;
 }
 
-s32 GetDogSex(void *object) {
-    struct DogObject *dog;
-
-    dog = object;
+s32 GetDogSex(struct DogObject *dog) {
     return dog->mSaveData->mSex;
 }
 
@@ -12337,7 +12250,7 @@ void AddDogDriftStat(struct DogObject *dog, s32 index, s32 delta) {
     value = delta + current;
     saveData = dog->mSaveData;
     base = saveData->mDriftStatBases[entry];
-    minValue = base + 0xffffec78;
+    minValue = base - 0x1388;
     maxValue = base + 0x1388;
     if (value < minValue) {
         value = minValue;
@@ -12373,7 +12286,7 @@ void AddDogDriftStatFrom5(struct DogObject *dog, s32 index, s32 delta) {
     value = delta + current;
     saveData = dog->mSaveData;
     base = saveData->mDriftStatBases[entry];
-    minValue = base + 0xffffec78;
+    minValue = base - 0x1388;
     maxValue = base + 0x1388;
     if (value < minValue) {
         value = minValue;
@@ -12390,10 +12303,7 @@ void AddDogDriftStatFrom5(struct DogObject *dog, s32 index, s32 delta) {
     saveData->mDriftStats[entry] = value;
 }
 
-s32 GetDogStat(void *object, s32 index) {
-    struct DogObject *dog;
-
-    dog = object;
+s32 GetDogStat(struct DogObject *dog, s32 index) {
     return dog->mSaveData->mStats[(s16) index];
 }
 
@@ -12425,10 +12335,7 @@ void AddDogStat(struct DogObject *object, s32 index, s32 delta) {
     object->mSaveData->mStats[index] = value;
 }
 
-s32 GetDogSkill(void *object, s32 index) {
-    struct DogObject *dog;
-
-    dog = object;
+s32 GetDogSkill(struct DogObject *dog, s32 index) {
     return dog->mSaveData->mStats[(s16) (index + 8)];
 }
 
@@ -12478,7 +12385,7 @@ static inline s32 GetDogDriftStat_inline(struct DogSaveData *saveData, s32 index
     return saveData->mDriftStats[(s16) index];
 }
 
-void SetDogSettleProgress(struct DogObject *dog, s32 kind) {
+void SetDogSettleProgress(struct DogObject *dog, s32 progress) {
     struct DogSaveData *saveData;
     s32 value;
     s8 index;
@@ -12488,7 +12395,7 @@ void SetDogSettleProgress(struct DogObject *dog, s32 kind) {
     dog->mSaveDataPending = TRUE;
     bestIndex = 0;
     bestValue = 0;
-    dog->mSaveData->mSettleProgress = kind;
+    dog->mSaveData->mSettleProgress = progress;
     saveData = dog->mSaveData;
     for (index = 0; index < 5; index++) {
         value = GetDogDriftStat_inline(saveData, index);
@@ -12520,10 +12427,7 @@ void SetDogSettleProgress(struct DogObject *dog, s32 kind) {
     }
 }
 
-BOOL DoesDogPassChance(void *object, s32 row) {
-    struct DogObject *dog;
-
-    dog = object;
+BOOL DoesDogPassChance(struct DogObject *dog, s32 row) {
     return gDogKindLevels[(s16) row][dog->mCurrentKind] - 1 > PickRandomBelow_inline(4);
 }
 
@@ -12592,14 +12496,14 @@ void AddDogCondition2Level(struct DogObject *dog, s32 delta) {
     }
 }
 
-void SetDogReactionLevel(struct DogObject *dog, s32 index, s32 level) {
+void SetDogReactionLevel(struct DogObject *dog, s32 otherIndex, s32 level) {
     s32 base;
     s16 maxValue;
     s16 minValue;
 
-    base = dog->mBaseDogReactionLevels[index];
+    base = dog->mBaseDogReactionLevels[otherIndex];
     maxValue = base + 0x1388;
-    minValue = base + 0xffffec78;
+    minValue = base - 0x1388;
     if (level > maxValue) {
         level = maxValue;
     }
@@ -12612,7 +12516,7 @@ void SetDogReactionLevel(struct DogObject *dog, s32 index, s32 level) {
     if (level < 0) {
         level = 0;
     }
-    dog->mDogReactionLevels[index] = level;
+    dog->mDogReactionLevels[otherIndex] = level;
 }
 
 s32 PickDogReaction(struct DogObject *dog, struct DogObject *other) {
@@ -12683,6 +12587,7 @@ s32 PickDogReaction(struct DogObject *dog, struct DogObject *other) {
     } else {
         level += 0x3e8;
     }
+// gDogReactionWeights: per kind three level bands of three weights (reaction 2, 1, 0)
     weightIndex = kind * 9;
     if (level <= 0xdac) {
         weightIndex += 6;
@@ -12848,10 +12753,7 @@ s32 GetDogCollisionRadius(struct DogObject *dog) {
 }
 
 s32 GetDogFrontRadius(struct DogObject *dog) {
-    s32 dogSize;
-
-    dogSize = dog->mSaveData->mScale;
-    return MUL_FIXED12_ROUNDED(dogSize, 0xcd0);
+    return MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0xcd0);
 }
 
 void SetDogEventValue(struct DogObject *dog, s32 value) {
@@ -12995,45 +12897,7 @@ void GetDogJointRotation(struct DogObject *dog, MtxFx43 *outMtx, s32 joint) {
 }
 
 void RequestDogEvent(struct DogObject *dog, s32 event) {
-    s32 code;
-    BOOL isBusy;
-    s32 state;
-    BOOL canAccept;
-    s32 curState;
-
-    code = dog->mAction;
-    if (code >= DOG_ACTION_LESSON_LISTEN && code <= DOG_ACTION_LESSON_LEARNED) {
-        isBusy = TRUE;
-    } else if (code == DOG_ACTION_LEARNED) {
-        isBusy = TRUE;
-    } else {
-        state = dog->mState;
-        if (state >= DOG_STATE_WAIT_AFTER_LEARNING && state <= DOG_STATE_LESSON_OTHER_TRICK_BELLY_UP_RIGHT) {
-            isBusy = TRUE;
-        } else if (state >= DOG_STATE_TURNING_LESSON_LEARNED_STAND &&
-                   state <= DOG_STATE_TURNING_LESSON_OTHER_TRICK_BELLY_UP_RIGHT) {
-            isBusy = TRUE;
-        } else {
-            isBusy = FALSE;
-        }
-    }
-    if (isBusy) {
-        canAccept = FALSE;
-    } else {
-        curState = dog->mState;
-        if (curState >= DOG_STATE_BRING_RUN_OUT && curState <= DOG_STATE_BRING_END) {
-            canAccept = FALSE;
-        } else if (curState >= DOG_STATE_WALK_LEAVE_WAIT_A && curState <= DOG_STATE_WALK_LEAVE_RUN) {
-            canAccept = FALSE;
-        } else if (code == DOG_ACTION_FIND_ITEM) {
-            canAccept = FALSE;
-        } else if (code == DOG_ACTION_WALK_ARRIVE) {
-            canAccept = FALSE;
-        } else {
-            canAccept = TRUE;
-        }
-    }
-    if (!canAccept) {
+    if (!CanSetDogAction_inline(dog)) {
         return;
     }
     if (gDogEventPriorities.mPriorities[dog->mPendingEventKind] <= gDogEventPriorities.mPriorities[event]) {
@@ -13058,29 +12922,27 @@ BOOL DoesDogTargetOrHoldItem(struct DogObject *dog) {
 }
 
 BOOL IsDogStayFrontAction(struct DogObject *dog) {
-    s32 code;
+    s32 action;
 
-    code = dog->mAction;
-    if (code >= DOG_ACTION_TO_SUB_POSE && code < DOG_ACTION_NONE) {
+    action = dog->mAction;
+    if (action >= DOG_ACTION_TO_SUB_POSE && action < DOG_ACTION_NONE) {
         return TRUE;
     }
     return FALSE;
 }
 
-s32 ReturnFalseDogItemUse(void) {
-    return 0;
+BOOL ReturnFalseDogItemUse(void) {
+    return FALSE;
 }
 
 void ClearDogReaction(struct DogObject *dog) {
     dog->mPromptKind = DOG_PROMPT_NONE;
 }
 
-s32 GetDogTouchedSpot(void *object) {
-    struct DogObject *dog;
+s32 GetDogTouchedSpot(struct DogObject *dog) {
     s32 dogSize;
     s32 sizeSquared;
 
-    dog = object;
     dogSize = dog->mSaveData->mScale;
     sizeSquared = MUL_FIXED12_ROUNDED(dogSize, dogSize);
     if (IsTouchHeldNear(gDogFieldControl, &dog->mHeadTopPos, MUL_FIXED12_ROUNDED(sizeSquared, 0x1004))) {
@@ -13119,8 +12981,8 @@ BOOL ShouldDogStopAttending(struct DogObject *dog) {
     return gDogManager->mItemPlayState == 2;
 }
 
-BOOL IsDogOnSeesaw(struct DogObject *dog, s32 value) {
-    if (dog->mState == DOG_STATE_AGILITY_SEESAW_CROSS && value == (s16) dog->mEventValue) {
+BOOL IsDogOnSeesaw(struct DogObject *dog, s32 seesawIndex) {
+    if (dog->mState == DOG_STATE_AGILITY_SEESAW_CROSS && seesawIndex == (s16) dog->mEventValue) {
         return TRUE;
     }
     return FALSE;
@@ -13133,7 +12995,6 @@ s32 GetDogCursorKind(struct DogObject *dog) {
 BOOL IsDogStateTimeUp(struct DogObject *dog) {
     s32 mode;
     s32 limit;
-    s32 frames;
 
     mode = gFieldSetup->mMode;
     if (mode == FIELD_MODE_DISC_DOG_COMPE) {
@@ -13152,8 +13013,7 @@ BOOL IsDogStateTimeUp(struct DogObject *dog) {
         return FALSE;
     }
     limit = gDogStateTimeLimits[dog->mCurrentKind];
-    frames = dog->mStateCounter;
-    return frames > limit;
+    return dog->mStateCounter > limit;
 }
 
 BOOL IsDogItemTimeUp(struct DogObject *dog, struct ItemObject *item) {
@@ -13224,42 +13084,40 @@ void SetDogTurnMotion200Decay668(struct DogObject *dog) {
 }
 
 void SetDogCrawlAMotion(struct DogObject *dog) {
-    s32 speedScale;
-
-    speedScale = dog->mSaveData->mBodySize;
-    dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x1b);
+    dog->mSpeed = MUL_FIXED12_ROUNDED(dog->mSaveData->mBodySize, 0x1b);
     dog->mTurnSpeed = 0x100;
     dog->mDecayFactor = 0xe6a;
 }
 
 void SetDogRunAMotion(struct DogObject *dog) {
-    s32 speedScale;
-
-    speedScale = dog->mSaveData->mBodySize;
-    dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0xba);
+    dog->mSpeed = MUL_FIXED12_ROUNDED(dog->mSaveData->mBodySize, 0xba);
     dog->mTurnSpeed = 0x180;
     dog->mDecayFactor = 0xcd0;
 }
 
-void SetDogSpeedClassMotion(struct DogObject *dog) {
-    s32 speedScale;
-    s32 speedClass;
+static inline s32 GetDogSizeClass_inline(s32 bodySize) {
+    return bodySize < 0xccd ? 0 : bodySize <= 0x119a ? 1 : 2;
+}
 
-    speedScale = dog->mSaveData->mBodySize;
-    speedClass = speedScale < 0xccd ? 0 : speedScale <= 0x119a ? 1 : 2;
-    switch (speedClass) {
+void SetDogSpeedClassMotion(struct DogObject *dog) {
+    s32 bodySize;
+    s32 sizeClass;
+
+    bodySize = dog->mSaveData->mBodySize;
+    sizeClass = GetDogSizeClass_inline(bodySize);
+    switch (sizeClass) {
         default:
-            if (speedClass == 2) {
-                dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0xcd);
+            if (sizeClass == 2) {
+                dog->mSpeed = MUL_FIXED12_ROUNDED(bodySize, 0xcd);
                 dog->mTurnSpeed = 0x280;
             }
             break;
         case 1:
-            dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x118);
+            dog->mSpeed = MUL_FIXED12_ROUNDED(bodySize, 0x118);
             dog->mTurnSpeed = 0x300;
             break;
         case 0:
-            dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x1b3);
+            dog->mSpeed = MUL_FIXED12_ROUNDED(bodySize, 0x1b3);
             dog->mTurnSpeed = 0x380;
             break;
     }
@@ -13267,37 +13125,25 @@ void SetDogSpeedClassMotion(struct DogObject *dog) {
 }
 
 void SetDogRunDMotion(struct DogObject *dog) {
-    s32 speedScale;
-
-    speedScale = dog->mSaveData->mBodySize;
-    dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0xcd);
+    dog->mSpeed = MUL_FIXED12_ROUNDED(dog->mSaveData->mBodySize, 0xcd);
     dog->mTurnSpeed = 0x280;
     dog->mDecayFactor = 0xcd0;
 }
 
 void SetDogRunBMotion(struct DogObject *dog) {
-    s32 speedScale;
-
-    speedScale = dog->mSaveData->mBodySize;
-    dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x118);
+    dog->mSpeed = MUL_FIXED12_ROUNDED(dog->mSaveData->mBodySize, 0x118);
     dog->mTurnSpeed = 0x300;
     dog->mDecayFactor = 0xcd0;
 }
 
 void SetDogRunCMotion(struct DogObject *dog) {
-    s32 speedScale;
-
-    speedScale = dog->mSaveData->mBodySize;
-    dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x1b3);
+    dog->mSpeed = MUL_FIXED12_ROUNDED(dog->mSaveData->mBodySize, 0x1b3);
     dog->mTurnSpeed = 0x380;
     dog->mDecayFactor = 0xcd0;
 }
 
 void SetDogSlowRunBMotion(struct DogObject *dog) {
-    s32 speedScale;
-
-    speedScale = dog->mSaveData->mBodySize;
-    dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0xcd);
+    dog->mSpeed = MUL_FIXED12_ROUNDED(dog->mSaveData->mBodySize, 0xcd);
     dog->mTurnSpeed = 0x200;
     dog->mDecayFactor = 0xcd0;
 }
@@ -13321,64 +13167,43 @@ void SetDogFixedSpeed80Motion(struct DogObject *dog) {
 }
 
 void SetDogTrotMotion(struct DogObject *dog) {
-    s32 speedScale;
-
-    speedScale = dog->mSaveData->mBodySize;
-    dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x6d);
+    dog->mSpeed = MUL_FIXED12_ROUNDED(dog->mSaveData->mBodySize, 0x6d);
     dog->mTurnSpeed = 0x1c0;
     dog->mDecayFactor = 0xcd0;
 }
 
 void SetDogWalkMotion(struct DogObject *dog) {
-    s32 speedScale;
-
-    speedScale = dog->mSaveData->mBodySize;
-    dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x56);
+    dog->mSpeed = MUL_FIXED12_ROUNDED(dog->mSaveData->mBodySize, 0x56);
     dog->mTurnSpeed = 0x111;
     dog->mDecayFactor = 0xb36;
 }
 
 void SetDogSpeed56Motion(struct DogObject *dog) {
-    s32 speedScale;
-
-    speedScale = dog->mSaveData->mBodySize;
-    dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x56);
+    dog->mSpeed = MUL_FIXED12_ROUNDED(dog->mSaveData->mBodySize, 0x56);
     dog->mTurnSpeed = 0x180;
     dog->mDecayFactor = 0xb36;
 }
 
 void SetDogSpeed39Motion(struct DogObject *dog) {
-    s32 speedScale;
-
-    speedScale = dog->mSaveData->mBodySize;
-    dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x39);
+    dog->mSpeed = MUL_FIXED12_ROUNDED(dog->mSaveData->mBodySize, 0x39);
     dog->mTurnSpeed = 0xa0;
     dog->mDecayFactor = 0xb36;
 }
 
 void SetDogSpeed72Motion(struct DogObject *dog) {
-    s32 speedScale;
-
-    speedScale = dog->mSaveData->mBodySize;
-    dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x72);
+    dog->mSpeed = MUL_FIXED12_ROUNDED(dog->mSaveData->mBodySize, 0x72);
     dog->mTurnSpeed = 0xa0;
     dog->mDecayFactor = 0x668;
 }
 
 void SetDogBackRunMotion(struct DogObject *dog) {
-    s32 speedScale;
-
-    speedScale = dog->mSaveData->mBodySize;
-    dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, -0x4a);
+    dog->mSpeed = MUL_FIXED12_ROUNDED(dog->mSaveData->mBodySize, -0x4a);
     dog->mTurnSpeed = 0x1c0;
     dog->mDecayFactor = 0xe6a;
 }
 
 void SetDogBackWalkMotion(struct DogObject *dog) {
-    s32 speedScale;
-
-    speedScale = dog->mSaveData->mBodySize;
-    dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, -0x4c);
+    dog->mSpeed = MUL_FIXED12_ROUNDED(dog->mSaveData->mBodySize, -0x4c);
     dog->mTurnSpeed = 0x111;
     dog->mDecayFactor = 0xb36;
 }
@@ -13420,20 +13245,20 @@ void SetDogTurnMotion200DecayCD0(struct DogObject *dog) {
 }
 
 void SetDogRunUpMotion(struct DogObject *dog) {
-    s32 speedScale;
-    s32 speedClass;
+    s32 bodySize;
+    s32 sizeClass;
 
-    speedScale = dog->mSaveData->mBodySize;
-    speedClass = speedScale < 0xccd ? 0 : speedScale <= 0x119a ? 1 : 2;
-    switch (speedClass) {
+    bodySize = dog->mSaveData->mBodySize;
+    sizeClass = GetDogSizeClass_inline(bodySize);
+    switch (sizeClass) {
         case 0:
-            dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x118);
+            dog->mSpeed = MUL_FIXED12_ROUNDED(bodySize, 0x118);
             break;
         case 1:
-            dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x100);
+            dog->mSpeed = MUL_FIXED12_ROUNDED(bodySize, 0x100);
             break;
         case 2:
-            dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0xf0);
+            dog->mSpeed = MUL_FIXED12_ROUNDED(bodySize, 0xf0);
             break;
     }
     dog->mTurnSpeed = 0x200;
@@ -13442,38 +13267,38 @@ void SetDogRunUpMotion(struct DogObject *dog) {
 
 void SetDogDashMotion(struct DogObject *dog) {
     s32 mode;
-    s32 speedScale;
-    s32 speedClass;
-    s32 modeSpeedScale;
-    s32 modeSpeedClass;
+    s32 bodySize;
+    s32 sizeClass;
+    s32 modeBodySize;
+    s32 modeSizeClass;
 
     mode = gFieldSetup->mMode;
     if (mode == FIELD_MODE_DISC_DOG_COMPE || mode == FIELD_MODE_AGILITY) {
-        modeSpeedScale = dog->mSaveData->mBodySize;
-        modeSpeedClass = modeSpeedScale < 0xccd ? 0 : modeSpeedScale <= 0x119a ? 1 : 2;
-        switch (modeSpeedClass) {
+        modeBodySize = dog->mSaveData->mBodySize;
+        modeSizeClass = GetDogSizeClass_inline(modeBodySize);
+        switch (modeSizeClass) {
             case 0:
-                dog->mSpeed = MUL_FIXED12_ROUNDED(modeSpeedScale, 0x2d0);
+                dog->mSpeed = MUL_FIXED12_ROUNDED(modeBodySize, 0x2d0);
                 break;
             case 1:
-                dog->mSpeed = MUL_FIXED12_ROUNDED(modeSpeedScale, 0x200);
+                dog->mSpeed = MUL_FIXED12_ROUNDED(modeBodySize, 0x200);
                 break;
             case 2:
-                dog->mSpeed = MUL_FIXED12_ROUNDED(modeSpeedScale, 0x180);
+                dog->mSpeed = MUL_FIXED12_ROUNDED(modeBodySize, 0x180);
                 break;
         }
     } else {
-        speedScale = dog->mSaveData->mBodySize;
-        speedClass = speedScale < 0xccd ? 0 : speedScale <= 0x119a ? 1 : 2;
-        switch (speedClass) {
+        bodySize = dog->mSaveData->mBodySize;
+        sizeClass = GetDogSizeClass_inline(bodySize);
+        switch (sizeClass) {
             case 0:
-                dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x1f0);
+                dog->mSpeed = MUL_FIXED12_ROUNDED(bodySize, 0x1f0);
                 break;
             case 1:
-                dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x160);
+                dog->mSpeed = MUL_FIXED12_ROUNDED(bodySize, 0x160);
                 break;
             case 2:
-                dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x100);
+                dog->mSpeed = MUL_FIXED12_ROUNDED(bodySize, 0x100);
                 break;
         }
     }
@@ -13482,20 +13307,20 @@ void SetDogDashMotion(struct DogObject *dog) {
 }
 
 void SetDogSlowRunUpMotion(struct DogObject *dog) {
-    s32 speedScale;
-    s32 speedClass;
+    s32 bodySize;
+    s32 sizeClass;
 
-    speedScale = dog->mSaveData->mBodySize;
-    speedClass = speedScale < 0xccd ? 0 : speedScale <= 0x119a ? 1 : 2;
-    switch (speedClass) {
+    bodySize = dog->mSaveData->mBodySize;
+    sizeClass = GetDogSizeClass_inline(bodySize);
+    switch (sizeClass) {
         case 0:
-            dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x80);
+            dog->mSpeed = MUL_FIXED12_ROUNDED(bodySize, 0x80);
             break;
         case 1:
-            dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x70);
+            dog->mSpeed = MUL_FIXED12_ROUNDED(bodySize, 0x70);
             break;
         case 2:
-            dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x60);
+            dog->mSpeed = MUL_FIXED12_ROUNDED(bodySize, 0x60);
             break;
     }
     dog->mTurnSpeed = 0x180;
@@ -13503,20 +13328,20 @@ void SetDogSlowRunUpMotion(struct DogObject *dog) {
 }
 
 void SetDogSlowDashMotion(struct DogObject *dog) {
-    s32 speedScale;
-    s32 speedClass;
+    s32 bodySize;
+    s32 sizeClass;
 
-    speedScale = dog->mSaveData->mBodySize;
-    speedClass = speedScale < 0xccd ? 0 : speedScale <= 0x119a ? 1 : 2;
-    switch (speedClass) {
+    bodySize = dog->mSaveData->mBodySize;
+    sizeClass = GetDogSizeClass_inline(bodySize);
+    switch (sizeClass) {
         case 0:
-            dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x174);
+            dog->mSpeed = MUL_FIXED12_ROUNDED(bodySize, 0x174);
             break;
         case 1:
-            dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x108);
+            dog->mSpeed = MUL_FIXED12_ROUNDED(bodySize, 0x108);
             break;
         case 2:
-            dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0xc0);
+            dog->mSpeed = MUL_FIXED12_ROUNDED(bodySize, 0xc0);
             break;
     }
     dog->mTurnSpeed = 0x180;
@@ -13548,10 +13373,7 @@ static inline void AddDogFrontVelocity2_inline(struct DogObject *dog, s32 speed)
 }
 
 void SetDogSpeed20Motion(struct DogObject *dog) {
-    s32 speedScale;
-
-    speedScale = dog->mSaveData->mBodySize;
-    dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x20);
+    dog->mSpeed = MUL_FIXED12_ROUNDED(dog->mSaveData->mBodySize, 0x20);
     dog->mTurnSpeed = 0x200;
     dog->mDecayFactor = 0x99c;
 }
@@ -13623,51 +13445,34 @@ void SetDogTurnMotionA0(struct DogObject *dog) {
 }
 
 void SetDogCollision180Priority3(struct DogObject *dog) {
-    s32 dogSize;
-
-    dogSize = dog->mSaveData->mScale;
-    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x1cd4);
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0x1cd4);
     dog->mPushPriority = 3;
 }
 
 void SetDogCollision180Priority2(struct DogObject *dog) {
-    s32 dogSize;
-
-    dogSize = dog->mSaveData->mScale;
-    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x1cd4);
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0x1cd4);
     dog->mPushPriority = 2;
 }
 
 void SetDogCollision180Priority1(struct DogObject *dog) {
-    s32 dogSize;
-
-    dogSize = dog->mSaveData->mScale;
-    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x1cd4);
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0x1cd4);
     dog->mPushPriority = 1;
 }
 
 void SetDogCollision100Priority0(struct DogObject *dog) {
-    s32 dogSize;
-
-    dogSize = dog->mSaveData->mScale;
-    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x1004);
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0x1004);
     dog->mPushPriority = 0;
 }
 
 void SetDogWideCollisionPriority1(struct DogObject *dog) {
-    s32 dogSize;
-
-    dogSize = dog->mSaveData->mScale;
-    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x233c);
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0x233c);
     dog->mPushPriority = 1;
 }
 
 void SetDogChaseItemCollision(struct DogObject *dog) {
-    s32 dogSize;
     s32 prevState;
 
-    dogSize = dog->mSaveData->mScale;
-    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x233c);
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0x233c);
     prevState = dog->mPrevState;
     if (prevState >= DOG_STATE_CHASE_ITEM_WALK && prevState <= DOG_STATE_AT_ITEM_WALK_BACKWARD) {
         return;
@@ -13676,169 +13481,106 @@ void SetDogChaseItemCollision(struct DogObject *dog) {
 }
 
 void SetDogCollisionRadius190(struct DogObject *dog) {
-    s32 dogSize;
-
-    dogSize = dog->mSaveData->mScale;
-    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x1e6e);
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0x1e6e);
 }
 
 void SetDogCollision160Priority2(struct DogObject *dog) {
-    s32 dogSize;
-
-    dogSize = dog->mSaveData->mScale;
-    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x19a0);
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0x19a0);
     dog->mPushPriority = 2;
 }
 
 void SetDogCollision160Priority1(struct DogObject *dog) {
-    s32 dogSize;
-
-    dogSize = dog->mSaveData->mScale;
-    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x19a0);
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0x19a0);
     dog->mPushPriority = 1;
 }
 
 void SetDogCollision80Priority1(struct DogObject *dog) {
-    s32 dogSize;
-
-    dogSize = dog->mSaveData->mScale;
-    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0xcd0);
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0xcd0);
     dog->mPushPriority = 1;
 }
 
 void SetDogCollision200Priority1(struct DogObject *dog) {
-    s32 dogSize;
-
-    dogSize = dog->mSaveData->mScale;
-    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x2008);
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0x2008);
     dog->mPushPriority = 1;
 }
 
 void SetDogCollision200Priority2(struct DogObject *dog) {
-    s32 dogSize;
-
-    dogSize = dog->mSaveData->mScale;
-    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x2008);
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0x2008);
     dog->mPushPriority = 2;
 }
 
 void SetDogCollision250Priority2(struct DogObject *dog) {
-    s32 dogSize;
-
-    dogSize = dog->mSaveData->mScale;
-    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x280a);
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0x280a);
     dog->mPushPriority = 2;
 }
 
 void SetDogCollision100Priority2(struct DogObject *dog) {
-    s32 dogSize;
-
-    dogSize = dog->mSaveData->mScale;
-    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x1004);
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0x1004);
     dog->mPushPriority = 2;
 }
 
 void SetDogCollision100Priority1(struct DogObject *dog) {
-    s32 dogSize;
-
-    dogSize = dog->mSaveData->mScale;
-    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x1004);
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0x1004);
     dog->mPushPriority = 1;
 }
 
 void SetDogCollision90Priority0(struct DogObject *dog) {
-    s32 dogSize;
-
-    dogSize = dog->mSaveData->mScale;
-    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0xe6a);
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0xe6a);
     dog->mPushPriority = 0;
 }
 
 void SetDogCollision90Priority3(struct DogObject *dog) {
-    s32 dogSize;
-
-    dogSize = dog->mSaveData->mScale;
-    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0xe6a);
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0xe6a);
     dog->mPushPriority = 3;
 }
 
 void SetDogCollision90Priority5(struct DogObject *dog) {
-    s32 dogSize;
-
-    dogSize = dog->mSaveData->mScale;
-    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0xe6a);
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0xe6a);
     dog->mPushPriority = 5;
 }
 
 void SetDogCollision120Priority1(struct DogObject *dog) {
-    s32 dogSize;
-
-    dogSize = dog->mSaveData->mScale;
-    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x1338);
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0x1338);
     dog->mPushPriority = 1;
 }
 
 void SetDogWideCollisionPriority0(struct DogObject *dog) {
-    s32 dogSize;
-
-    dogSize = dog->mSaveData->mScale;
-    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x233c);
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0x233c);
     dog->mPushPriority = 0;
 }
 
 void SetDogCollision180Priority0(struct DogObject *dog) {
-    s32 dogSize;
-
-    dogSize = dog->mSaveData->mScale;
-    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x1cd4);
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0x1cd4);
     dog->mPushPriority = 0;
 }
 
 void SetDogWideCollisionPriority3(struct DogObject *dog) {
-    s32 dogSize;
-
-    dogSize = dog->mSaveData->mScale;
-    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x233c);
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0x233c);
     dog->mPushPriority = 3;
 }
 
 void SetDogWideCollisionPriority2(struct DogObject *dog) {
-    s32 dogSize;
-
-    dogSize = dog->mSaveData->mScale;
-    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x233c);
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0x233c);
     dog->mPushPriority = 2;
 }
 
 void func_020254dc(struct DogObject *dog) {
-    s32 dogSize;
-
-    dogSize = dog->mSaveData->mScale;
-    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x233c);
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0x233c);
     dog->mPushPriority = 2;
 }
 
 void SetDogCollision100Priority3(struct DogObject *dog) {
-    s32 dogSize;
-
-    dogSize = dog->mSaveData->mScale;
-    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x1004);
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0x1004);
     dog->mPushPriority = 3;
 }
 
 void SetDogCollision66Priority1(struct DogObject *dog) {
-    s32 dogSize;
-
-    dogSize = dog->mSaveData->mScale;
-    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0xa92);
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0xa92);
     dog->mPushPriority = 1;
 }
 
 void AgilitySetDogCollision100Priority1(struct DogObject *dog) {
-    s32 dogSize;
-
-    dogSize = dog->mSaveData->mScale;
-    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x1004);
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0x1004);
     dog->mPushPriority = 1;
 }
 
@@ -13881,11 +13623,9 @@ BOOL AddDogFrontVelocityUpToFrame(struct DogObject *dog, s32 lastFrame, s32 spee
 }
 
 BOOL AddDogFrontVelocityBetweenFrames(struct DogObject *dog, s32 firstFrame, s32 lastFrame, s32 speed) {
-    if (IsDogAnimFromFrame2_inline(dog, firstFrame)) {
-        if (IsDogAnimUpToFrame_inline(dog, lastFrame)) {
-            AddDogFrontVelocity2_inline(dog, speed);
-            return TRUE;
-        }
+    if (IsDogAnimFromFrame2_inline(dog, firstFrame) && IsDogAnimUpToFrame_inline(dog, lastFrame)) {
+        AddDogFrontVelocity2_inline(dog, speed);
+        return TRUE;
     }
     return FALSE;
 }
@@ -13911,11 +13651,9 @@ BOOL AddDogSideVelocityUpToFrame(struct DogObject *dog, s32 lastFrame, s32 speed
 }
 
 BOOL AddDogSideVelocityBetweenFrames(struct DogObject *dog, s32 firstFrame, s32 lastFrame, s32 speed) {
-    if (IsDogAnimFromFrame2_inline(dog, firstFrame)) {
-        if (IsDogAnimUpToFrame_inline(dog, lastFrame)) {
-            AddDogSideVelocity_inline(dog, speed);
-            return TRUE;
-        }
+    if (IsDogAnimFromFrame2_inline(dog, firstFrame) && IsDogAnimUpToFrame_inline(dog, lastFrame)) {
+        AddDogSideVelocity_inline(dog, speed);
+        return TRUE;
     }
     return FALSE;
 }
@@ -13991,6 +13729,7 @@ void UpdateDogCollisions(void) {
             }
             distance = FX_Sqrt(distanceOrScale);
             overlapScale = DivideUnlessZero(radiusSum - distance, distance);
+// the higher priority dog stays put; equal ones share the push, each by the other one's scale
             if (dogA->mPushPriority == dogB->mPushPriority) {
                 distanceOrScale = InvertUnlessZero(dogA->mSaveData->mScale + dogB->mSaveData->mScale);
                 weightA = MUL_FIXED12_ROUNDED_S64(distanceOrScale, -dogB->mSaveData->mScale);
@@ -14020,14 +13759,14 @@ void UpdateDogCollisions(void) {
         if (!dog) {
             continue;
         }
-        if (dog->mCollisionMask & DOG_COLLIDE_AREAS) {
+        if (dog->mCollisionMask & DOG_COLLIDE_KEEP_INSIDE) {
             for (k = 0; k < gMapToolData->mEntryGroups[6].mCount; k++) {
                 collider = GetMapToolEntry(MAP_GROUP_BOX_COLLIDERS, k);
                 if (collider && collider->mParam == 1) {
                     if (ClampIntoTurnedBox(&dog->mPos, &dog->mPrevPos, dog->mCollisionRadius, &dog->mPushOffset,
                                            &collider->mPos, collider->mRotY, collider->mScale.y, collider->mScale.x,
                                            collider->mScale.z)) {
-                        dog->mCollisionFlags |= DOG_COLLISION_OBSTACLE;
+                        dog->mCollisionFlags |= DOG_COLLIDED_OBSTACLE;
                     }
                 }
             }
@@ -14044,7 +13783,7 @@ void UpdateDogCollisions(void) {
                     if (CollideWithTurnedBox(&center, &prevCenter, dog->mCollisionRadius, &dog->mPushOffset,
                                              &collider->mPos, collider->mRotY, collider->mScale.y, collider->mScale.x,
                                              collider->mScale.z)) {
-                        dog->mCollisionFlags |= DOG_COLLISION_OBSTACLE;
+                        dog->mCollisionFlags |= DOG_COLLIDED_OBSTACLE;
                     }
                 }
             }
@@ -14080,7 +13819,7 @@ void UpdateDogCollisions(void) {
                 reach = DivideUnlessZero(reach - length, length);
                 dog->mPushOffset.x += MUL_FIXED12_ROUNDED_S64(offsetX, reach);
                 dog->mPushOffset.z += MUL_FIXED12_ROUNDED_S64(offsetZ, reach);
-                dog->mCollisionFlags |= DOG_COLLISION_OBSTACLE;
+                dog->mCollisionFlags |= DOG_COLLIDED_OBSTACLE;
             }
         }
         if (dog->mCollisionMask & DOG_COLLIDE_SEESAWS) {
@@ -14098,20 +13837,19 @@ void UpdateDogCollisions(void) {
                 seesawMtx = GetAgilitySeesawMtx((s16) seesaw->mParam);
                 switch (CollideWithOrientedBox(&seesawTestCenter, &prevSeesawTestCenter, dog->mCollisionRadius,
                                                &dog->mPushOffset, seesawMtx, seesaw->mScale.y, seesaw->mScale.x,
-                                               seesaw->mScale.z,
-                                               dog->mState == DOG_STATE_AGILITY_SEESAW_CROSS ? 1 : 0)) {
+                                               seesaw->mScale.z, dog->mState == DOG_STATE_AGILITY_SEESAW_CROSS)) {
                     case 1:
-                        dog->mCollisionFlags |= DOG_COLLISION_OBSTACLE;
-                        dog->mCollisionFlags |= DOG_COLLISION_FLOOR;
-                        dog->mCollisionFlags |= DOG_COLLISION_ON_SEESAW;
+                        dog->mCollisionFlags |= DOG_COLLIDED_OBSTACLE;
+                        dog->mCollisionFlags |= DOG_COLLIDED_FLOOR;
+                        dog->mCollisionFlags |= DOG_COLLIDED_SEESAW_TOP;
                         dog->mOrientMode = DOG_ORIENT_UP_AXIS;
                         dog->mEventValue = (s16) seesaw->mParam;
                         SetVec3_inline(&dog->mOrientTarget, seesawMtx->mRows[1].x, seesawMtx->mRows[1].y,
                                        seesawMtx->mRows[1].z);
                         break;
                     case 2:
-                        dog->mCollisionFlags |= DOG_COLLISION_OBSTACLE;
-                        dog->mCollisionFlags |= DOG_COLLISION_SEESAW_SIDE;
+                        dog->mCollisionFlags |= DOG_COLLIDED_OBSTACLE;
+                        dog->mCollisionFlags |= DOG_COLLIDED_SEESAW_SIDE;
                         dog->mOrientMode = DOG_ORIENT_UPRIGHT;
                         break;
                     case 0:
@@ -14133,13 +13871,13 @@ void UpdateDogCollisions(void) {
             reach = DivideUnlessZero(reach - length, length);
             dog->mPushOffset.x += MUL_FIXED12_ROUNDED_S64(newX, reach);
             dog->mPushOffset.z += MUL_FIXED12_ROUNDED_S64(newZ, reach);
-            dog->mCollisionFlags |= DOG_COLLISION_BOUNDARY;
+            dog->mCollisionFlags |= DOG_COLLIDED_BOUNDARY;
         }
         if (newY <= dog->mFloorHeight) {
             dog->mPushOffset.y += dog->mFloorHeight - newY;
-            dog->mCollisionFlags |= DOG_COLLISION_FLOOR;
+            dog->mCollisionFlags |= DOG_COLLIDED_FLOOR;
         }
-        if ((dog->mCollisionFlags & DOG_COLLISION_FLOOR) && dog->mVelocity.y < 0) {
+        if ((dog->mCollisionFlags & DOG_COLLIDED_FLOOR) && dog->mVelocity.y < 0) {
             dog->mVelocity.y = 0;
         }
         VEC_Add(&dog->mPos, &dog->mPushOffset, &dog->mPos);
@@ -14211,25 +13949,11 @@ static inline void AddTrickVote_inline(struct Trick *record, s32 variant) {
     }
 }
 
-void WriteNewTrickRecord(struct DogObject *dog) {
-    u32 trickId;
-    s32 variant;
-    s16 slot;
-    struct Trick *record;
+static inline void StampTrickDate_inline(struct Trick *record) {
     struct ClockAndTouch *clock;
     struct RTCDate *date;
     struct RTCTime *time;
-    s32 dogIndex;
-    struct TuneNote *pattern;
 
-    slot = dog->mLessonTrickIndex;
-    trickId = dog->mLessonTrickId;
-    variant = dog->mLessonVariant;
-    record = GetSavedDogTrick_inline(dog, slot);
-    dog->mSaveDataPending = TRUE;
-    dog->mEntrySavePending[slot] = TRUE;
-    record->mCount = 1;
-    record->mId = trickId;
     clock = gClockAndTouch;
     date = &clock->mDate;
     record->mYear = clock->mDate.mYear;
@@ -14241,6 +13965,25 @@ void WriteNewTrickRecord(struct DogObject *dog) {
     record->mSecond = time->mSecond;
     record->mUnk_0e = 0;
     record->mUnk_0f = 0;
+}
+
+void WriteNewTrickRecord(struct DogObject *dog) {
+    u32 trickId;
+    s32 variant;
+    s16 slot;
+    struct Trick *record;
+    s32 dogIndex;
+    struct TuneNote *pattern;
+
+    slot = dog->mLessonTrickIndex;
+    trickId = dog->mLessonTrickId;
+    variant = dog->mLessonVariant;
+    record = GetSavedDogTrick_inline(dog, slot);
+    dog->mSaveDataPending = TRUE;
+    dog->mEntrySavePending[slot] = TRUE;
+    record->mCount = 1;
+    record->mId = trickId;
+    StampTrickDate_inline(record);
     AddVoiceEntryFromInput(dog->mDogIndex, slot);
     if (trickId >= 0x4f && trickId < 0x63) {
         dogIndex = dog->mDogIndex;
@@ -14313,24 +14056,6 @@ static inline s32 CountLearnedTricks_inline(struct DogObject *dog) {
     return count;
 }
 
-static inline void StampTrickDate_inline(struct Trick *record) {
-    struct ClockAndTouch *clock;
-    struct RTCDate *date;
-    struct RTCTime *time;
-
-    clock = gClockAndTouch;
-    date = &clock->mDate;
-    record->mYear = clock->mDate.mYear;
-    record->mMonth = date->mMonth;
-    time = &clock->mTime;
-    record->mDay = date->mDay;
-    record->mHour = clock->mTime.mHour;
-    record->mMinute = time->mMinute;
-    record->mSecond = time->mSecond;
-    record->mUnk_0e = 0;
-    record->mUnk_0f = 0;
-}
-
 static inline void SetPassedDogAction_inline(struct DogObject *dog, s32 action, s32 result) {
     dog->mActionPending = FALSE;
     dog->mCounters.mActionDelayTimer = 0;
@@ -14397,7 +14122,7 @@ void PassTrickLesson(struct DogObject *dog, BOOL fromVoice) {
             SetPassedDogAction_inline(lessonDog, 8, 5);
             return;
         }
-        (record->mCount)--;
+        record->mCount--;
         gDogManager->mTrickLessonResult = TRICK_LESSON_RESULT_LIST_FULL;
         return;
     }
@@ -14446,16 +14171,10 @@ void FailTrickLesson(struct DogObject *dog) {
     if (record->mCount == 0) {
         ClearDogTrickRecord(dog, record);
         AddDogTrickRecord(dog);
-        dog->mActionPending = FALSE;
-        dog->mCounters.mActionDelayTimer = 0;
-        dog->mAction = DOG_ACTION_LESSON_NOT_YET;
-        dog->mActionVariant = 0;
+        SetDogAction_inline(dog, DOG_ACTION_LESSON_NOT_YET, 0);
         gDogManager->mTrickLessonResult = TRICK_LESSON_RESULT_PRACTICE;
     } else {
-        dog->mActionPending = FALSE;
-        dog->mCounters.mActionDelayTimer = 0;
-        dog->mAction = DOG_ACTION_LESSON_FAILED;
-        dog->mActionVariant = 0;
+        SetDogAction_inline(dog, DOG_ACTION_LESSON_FAILED, 0);
         gDogManager->mTrickLessonResult = TRICK_LESSON_RESULT_SETBACK;
     }
 }
@@ -14506,39 +14225,39 @@ void SetDogTrickCandidate(struct DogObject *dog, u32 trickId, s32 variant, s32 u
 }
 
 void SetSettledDogTrickCandidate(struct DogObject *dog, s32 trickId, s32 variant) {
-    s32 saveValue;
+    s32 settleProgress;
 
-    saveValue = dog->mSaveData->mSettleProgress;
-    if (saveValue != DOG_SETTLE_STAGE_SETTLED) {
+    settleProgress = dog->mSaveData->mSettleProgress;
+    if (settleProgress != DOG_SETTLE_STAGE_SETTLED) {
         return;
     }
-    SetDogTrickCandidate(dog, trickId, variant, saveValue);
+    SetDogTrickCandidate(dog, trickId, variant, settleProgress);
 }
 
 void SetMode11Settle2DogTrickCandidate(struct DogObject *dog, s32 trickId, s32 variant) {
-    s32 saveValue;
+    s32 settleProgress;
 
     if (gFieldSetup->mMode != FIELD_MODE_EVENT_DOG) {
         return;
     }
-    saveValue = dog->mSaveData->mSettleProgress;
-    if (saveValue != 2) {
+    settleProgress = dog->mSaveData->mSettleProgress;
+    if (settleProgress != 2) {
         return;
     }
-    SetDogTrickCandidate(dog, trickId, variant, saveValue);
+    SetDogTrickCandidate(dog, trickId, variant, settleProgress);
 }
 
 void SetMode11Settle4DogTrickCandidate(struct DogObject *dog, s32 trickId, s32 variant) {
-    s32 saveValue;
+    s32 settleProgress;
 
     if (gFieldSetup->mMode != FIELD_MODE_EVENT_DOG) {
         return;
     }
-    saveValue = dog->mSaveData->mSettleProgress;
-    if (saveValue != 4) {
+    settleProgress = dog->mSaveData->mSettleProgress;
+    if (settleProgress != 4) {
         return;
     }
-    SetDogTrickCandidate(dog, trickId, variant, saveValue);
+    SetDogTrickCandidate(dog, trickId, variant, settleProgress);
 }
 
 void ClearDogTrickCandidate(struct DogObject *dog) {
@@ -14662,7 +14381,7 @@ s32 GetLearnedPatternTrickMask(struct DogObject *dog) {
 
 s32 GetDogLessonTrickId(struct DogObject *dog, BOOL matchPattern) {
     s32 trickId;
-    s32 anyPatternId;
+    s32 newTrickId;
     s32 patternMask;
     s16 i;
     struct Trick *record;
@@ -14698,11 +14417,11 @@ s32 GetDogLessonTrickId(struct DogObject *dog, BOOL matchPattern) {
             }
         }
         if (IsUnrecognizedTunePlayed(dog)) {
-            anyPatternId = 0x4f;
+            newTrickId = 0x4f;
         } else {
-            anyPatternId = 0;
+            newTrickId = 0;
         }
-        return anyPatternId;
+        return newTrickId;
     }
     return trickId;
 }
@@ -14719,18 +14438,7 @@ BOOL IsDogDoingTrickVariant(struct DogObject *dog, s32 trickId, s32 variant) {
 }
 
 BOOL IsDogDoingAnyTrick(struct DogObject *dog) {
-    s32 action;
-    BOOL isDoing;
-
-    action = dog->mAction;
-    isDoing = FALSE;
-    if (action <= DOG_ACTION_TRICK_BASE) {
-        return isDoing;
-    }
-    if (action < DOG_ACTION_NONE) {
-        isDoing = TRUE;
-    }
-    return isDoing;
+    return IsDogTrickAction_inline(dog);
 }
 
 s32 GetDogTrickId(struct DogObject *dog) {
@@ -14842,13 +14550,10 @@ static inline s16 FindHeldTrickSlot_inline(struct DogObject *dog, u16 trickId, u
     return -1;
 }
 
-s32 GetDogTrickHoldFrames(void *object) {
+s32 GetDogTrickHoldFrames(struct DogObject *dog) {
     struct Trick *record;
     s16 frames;
-    struct DogObject *dog;
     u16 trickId;
-
-    dog = object;
 
     if (IsDogHoldingTrick_inline(dog)) {
         trickId = dog->mAction - 0xc;
@@ -14909,6 +14614,18 @@ void StopDogPetOrTouchEffect(void) {
     StopDogEffects();
 }
 
+static inline void GetCameraAxes_inline(Vec3 *right, Vec3 *up, Vec3 *back) {
+    right->x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    right->y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    right->z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+    up->x = NNS_G3dGlb.mCameraMtx.mRows[0].y;
+    up->y = NNS_G3dGlb.mCameraMtx.mRows[1].y;
+    up->z = NNS_G3dGlb.mCameraMtx.mRows[2].y;
+    back->x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
+    back->y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
+    back->z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
+}
+
 void ComputeScreenPointPos(Vec3 *out, Vec3 *screenPos) {
     struct FieldCamera *camera;
     s32 depth;
@@ -14919,15 +14636,7 @@ void ComputeScreenPointPos(Vec3 *out, Vec3 *screenPos) {
     Vec3 cameraUp;
     Vec3 cameraBack;
 
-    cameraRight.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    cameraRight.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    cameraRight.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    cameraUp.x = NNS_G3dGlb.mCameraMtx.mRows[0].y;
-    cameraUp.y = NNS_G3dGlb.mCameraMtx.mRows[1].y;
-    cameraUp.z = NNS_G3dGlb.mCameraMtx.mRows[2].y;
-    cameraBack.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
-    cameraBack.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
-    cameraBack.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
+    GetCameraAxes_inline(&cameraRight, &cameraUp, &cameraBack);
     camera = GetFieldCamera();
     fovRatio = FX_Div(camera->mCamera.mFovSin, GetFieldCamera()->mCamera.mFovCos);
     depth = -screenPos->z;
@@ -14971,15 +14680,28 @@ static inline void ScaleDogOffset_inline(Vec3 *out, Vec3 *offset, s32 scale) {
     out->z = MUL_FIXED12_ROUNDED(offset->z, scale);
 }
 
+static inline void ComputeDogLessonPoints_inline(struct DogObject *dog, Vec3 *upperPos, Vec3 *lowerPos) {
+    Vec3 cameraRight;
+    Vec3 cameraUp;
+    Vec3 cameraBack;
+
+    GetCameraAxes_inline(&cameraRight, &cameraUp, &cameraBack);
+    *upperPos = dog->mHeadPos;
+    *lowerPos = *upperPos;
+    AddScaledVec3(gDogManager->mLessonUpperOffset.x, &cameraRight, upperPos, upperPos);
+    AddScaledVec3(gDogManager->mLessonUpperOffset.y, &cameraUp, upperPos, upperPos);
+    AddScaledVec3(gDogManager->mLessonUpperOffset.z, &cameraBack, upperPos, upperPos);
+    AddScaledVec3(gDogManager->mLessonLowerOffset.x, &cameraRight, lowerPos, lowerPos);
+    AddScaledVec3(gDogManager->mLessonLowerOffset.y, &cameraUp, lowerPos, lowerPos);
+    AddScaledVec3(gDogManager->mLessonLowerOffset.z, &cameraBack, lowerPos, lowerPos);
+}
+
 void StartDogLessonEffect(struct DogObject *dog) {
     Vec3 upperPos;
     Vec3 lowerPos;
     Vec3 upperOffset = gDogLessonUpperOffset;
     Vec3 lowerOffset = gDogLessonLowerOffset;
     struct DogEmitterResIds emitterIds = gDogEmitterResIds;
-    Vec3 cameraRight;
-    Vec3 cameraUp;
-    Vec3 cameraBack;
     s16 i;
     struct ParticleEmitter *emitter;
     struct DogManager *manager;
@@ -14987,23 +14709,7 @@ void StartDogLessonEffect(struct DogObject *dog) {
     StopDogEffects();
     ScaleDogOffset_inline(&gDogManager->mLessonUpperOffset, &upperOffset, dog->mSaveData->mScale);
     ScaleDogOffset_inline(&gDogManager->mLessonLowerOffset, &lowerOffset, dog->mSaveData->mScale);
-    cameraRight.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    cameraRight.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    cameraRight.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    cameraUp.x = NNS_G3dGlb.mCameraMtx.mRows[0].y;
-    cameraUp.y = NNS_G3dGlb.mCameraMtx.mRows[1].y;
-    cameraUp.z = NNS_G3dGlb.mCameraMtx.mRows[2].y;
-    cameraBack.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
-    cameraBack.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
-    cameraBack.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
-    upperPos = dog->mHeadPos;
-    lowerPos = upperPos;
-    AddScaledVec3(gDogManager->mLessonUpperOffset.x, &cameraRight, &upperPos, &upperPos);
-    AddScaledVec3(gDogManager->mLessonUpperOffset.y, &cameraUp, &upperPos, &upperPos);
-    AddScaledVec3(gDogManager->mLessonUpperOffset.z, &cameraBack, &upperPos, &upperPos);
-    AddScaledVec3(gDogManager->mLessonLowerOffset.x, &cameraRight, &lowerPos, &lowerPos);
-    AddScaledVec3(gDogManager->mLessonLowerOffset.y, &cameraUp, &lowerPos, &lowerPos);
-    AddScaledVec3(gDogManager->mLessonLowerOffset.z, &cameraBack, &lowerPos, &lowerPos);
+    ComputeDogLessonPoints_inline(dog, &upperPos, &lowerPos);
     for (i = 0; i < 9; i++) {
         manager = gDogManager;
         manager->mEffectEmitters[i] =
@@ -15068,14 +14774,12 @@ struct DogKindSleepMinutes gDogSleepMinutes = {{420, 540, 480, 720, 840}};
 void StartDogPetEffect(void *object, s32 dogIndex, s32 kind, s32 slot, BOOL withEmitters) {
     struct DogObject *dog;
     struct DogManager *manager;
-    s32 effectKind;
     s16 emitter;
     Vec3 positions[2];
 
     dog = object;
     manager = gDogManager;
-    effectKind = manager->mEffectState;
-    if (effectKind == DOG_EFFECT_PET) {
+    if (manager->mEffectState == DOG_EFFECT_PET) {
         return;
     }
     StopDogEffects();
@@ -15130,15 +14834,7 @@ void StartDogTouchEffect(s32 dogIndex, s32 slot) {
 }
 
 BOOL IsDogTouchEffectActive(s32 dogIndex) {
-    BOOL isActive;
-    struct DogManager *manager;
-
-    isActive = FALSE;
-    manager = gDogManager;
-    if (dogIndex == manager->mEffectDogIndex && manager->mEffectState == DOG_EFFECT_TOUCH) {
-        isActive = TRUE;
-    }
-    return isActive;
+    return dogIndex == gDogManager->mEffectDogIndex && gDogManager->mEffectState == DOG_EFFECT_TOUCH;
 }
 
 s32 GetDogEffectSlot(s32 dogIndex) {
@@ -15149,10 +14845,7 @@ s32 GetDogEffectSlot(s32 dogIndex) {
 }
 
 void DisableTrickVoice(void) {
-    struct DogManager *manager;
-
-    manager = gDogManager;
-    manager->mIsTrickVoiceEnabled = FALSE;
+    gDogManager->mIsTrickVoiceEnabled = FALSE;
 }
 
 void EnableTrickVoice(void) {
@@ -15267,10 +14960,7 @@ BOOL StartDogTrickLesson(struct DogObject *dog) {
                 dog->mLessonTrickIndex = plainSlot;
                 dog->mLessonTrickId = trickId;
                 dog->mLessonVariant = variant;
-                dog->mActionPending = TRUE;
-                dog->mCounters.mActionDelayTimer = 0;
-                dog->mAction = DOG_ACTION_LESSON_LISTEN;
-                dog->mActionVariant = 0;
+                RequestDogAction_inline(dog, DOG_ACTION_LESSON_LISTEN, 0);
                 gDogManager->mTeachableTrickKind = 0;
                 gDogManager->mTrickLessonResult = TRICK_LESSON_RESULT_STARTED;
                 gDogManager->mTrickTimer = 0xb4;
@@ -15330,30 +15020,6 @@ static inline void EndDogListening_inline(struct DogObject *dog) {
         dog->mIsTrickCommanded = FALSE;
     }
     StopDogEffects();
-}
-
-static inline void ComputeDogLessonPoints_inline(struct DogObject *dog, Vec3 *upperPos, Vec3 *lowerPos) {
-    Vec3 cameraRight;
-    Vec3 cameraUp;
-    Vec3 cameraBack;
-
-    cameraRight.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    cameraRight.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    cameraRight.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    cameraUp.x = NNS_G3dGlb.mCameraMtx.mRows[0].y;
-    cameraUp.y = NNS_G3dGlb.mCameraMtx.mRows[1].y;
-    cameraUp.z = NNS_G3dGlb.mCameraMtx.mRows[2].y;
-    cameraBack.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
-    cameraBack.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
-    cameraBack.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
-    *upperPos = dog->mHeadPos;
-    *lowerPos = *upperPos;
-    AddScaledVec3(gDogManager->mLessonUpperOffset.x, &cameraRight, upperPos, upperPos);
-    AddScaledVec3(gDogManager->mLessonUpperOffset.y, &cameraUp, upperPos, upperPos);
-    AddScaledVec3(gDogManager->mLessonUpperOffset.z, &cameraBack, upperPos, upperPos);
-    AddScaledVec3(gDogManager->mLessonLowerOffset.x, &cameraRight, lowerPos, lowerPos);
-    AddScaledVec3(gDogManager->mLessonLowerOffset.y, &cameraUp, lowerPos, lowerPos);
-    AddScaledVec3(gDogManager->mLessonLowerOffset.z, &cameraBack, lowerPos, lowerPos);
 }
 
 u16 gDogStat0Limits[5] = {0x1388, 0xfa0, 0xbb8, 0x7d0, 0x3e8};
@@ -16183,10 +15849,10 @@ void UpdateDogVoiceAndEffects(void) {
                         dog = GetVoiceDog_inline(i);
                         if (dog != NULL) {
                             SetVoiceEntryMask(dog->mDogIndex, dog->mMasteredTrick1Mask);
-                            SetVoiceDictionaryActive(i, 1);
+                            SetVoiceDictionaryActive(i, TRUE);
                         } else {
                             SetVoiceEntryMask(i, 0);
-                            SetVoiceDictionaryActive(i, 0);
+                            SetVoiceDictionaryActive(i, FALSE);
                         }
                     }
                 } else {
@@ -16195,14 +15861,14 @@ void UpdateDogVoiceAndEffects(void) {
                             dog = GetVoiceDog_inline(i);
                             if (dog != NULL) {
                                 SetVoiceEntryMask(dog->mDogIndex, dog->mMasteredTrickMask);
-                                SetVoiceDictionaryActive(i, 1);
+                                SetVoiceDictionaryActive(i, TRUE);
                             } else {
                                 SetVoiceEntryMask(i, 0);
-                                SetVoiceDictionaryActive(i, 0);
+                                SetVoiceDictionaryActive(i, FALSE);
                             }
                         } else {
                             SetVoiceEntryMask(i, 0);
-                            SetVoiceDictionaryActive(i, 0);
+                            SetVoiceDictionaryActive(i, FALSE);
                         }
                     }
                 }
@@ -16246,7 +15912,7 @@ void UpdateDogVoiceAndEffects(void) {
             } else {
                 for (i = 0; i < 3; i++) {
                     SetVoiceEntryMask(i, 0);
-                    SetVoiceDictionaryActive(i, 0);
+                    SetVoiceDictionaryActive(i, FALSE);
                 }
             }
             break;
@@ -16491,7 +16157,6 @@ static inline void SetDogAnimSounds_inline(struct DogObject *dog, u32 animSlot, 
 void SetDogNsbcaAnim(struct DogObject *dog, s32 animSlot, void *anmData, s32 resourceId, s32 startFrame, s16 frameStep,
                      s32 loopMode, s16 startMode, s16 blendFrames) {
     struct NsbcaAnim *anim;
-    s32 mode;
     s32 linkedSlot;
     s16 linkIndex;
     s16 *linkedSlots;
@@ -16500,10 +16165,10 @@ void SetDogNsbcaAnim(struct DogObject *dog, s32 animSlot, void *anmData, s32 res
     SetNsbcaAnim(anim, anmData);
     anim->mFrameState.mSpeed = TO_FIXED12(frameStep);
     anim->mFrameState.mPlayMode = loopMode;
-    mode = startMode + 1;
     anim->mBlendFrames = 0;
     anim->mBlendFrameCount = blendFrames;
-    switch (mode) {
+// startMode: -1 given frame, 0 keep, 1 last frame, 2 given or random frame, 3 and up is frame startMode - 3
+    switch (startMode + 1) {
         case 1:
             break;
         case 0:
@@ -16523,6 +16188,7 @@ void SetDogNsbcaAnim(struct DogObject *dog, s32 animSlot, void *anmData, s32 res
             break;
     }
     SetDogAnimSounds_inline(dog, animSlot, resourceId, frameStep);
+// the linked slots play the same animation while they have none of their own
     linkedSlot = gDogNsbcaLinkedSlots[animSlot][0];
     linkedSlots = (s16 *) ((u8 *) gDogNsbcaLinkedSlots + animSlot * 12);
     for (linkIndex = 0; linkedSlot != -1; linkIndex++) {
@@ -16677,11 +16343,12 @@ static inline void RemoveDogFromOrder_inline(s32 dogIndex) {
 void UpdateDog(void *object) {
     struct DogObject *dog = object;
     s32 prevLookMode;
-    s32 prevSwayKind;
-    s32 prevBlendKind;
+    s32 shade;
+    s32 prevSwingKind;
+    s32 prevTailMode;
     s32 prevWinkKind;
     s16 i;
-    s16 prevPoseKinds[2];
+    s16 prevEarDragModes[2];
     s16 prevAimModes[2];
     char fileName[0x80];
     struct DogManager *manager;
@@ -16701,12 +16368,12 @@ void UpdateDog(void *object) {
     const struct DogAnimData *resourceEntry;
     struct DogLoader *loader;
 
-    prevSwayKind = dog->mSwingKind;
+    prevSwingKind = dog->mSwingKind;
     prevLookMode = dog->mLookMode;
-    prevBlendKind = dog->mTailMode;
+    prevTailMode = dog->mTailMode;
     prevWinkKind = dog->mWinkKind;
     for (i = 0; i < 2; i++) {
-        prevPoseKinds[i] = dog->mEarDragModes[i];
+        prevEarDragModes[i] = dog->mEarDragModes[i];
         prevAimModes[i] = dog->mAimModes[i];
     }
     dog->mPrevPos = dog->mPos;
@@ -16720,10 +16387,7 @@ void UpdateDog(void *object) {
             ResetCameraWithoutFrontDog_inline();
             RemoveDogFromOrder_inline(dog->mDogIndex);
             if (IsAnyTrickAction_inline(dog->mAction)) {
-                dog->mActionPending = FALSE;
-                dog->mCounters.mActionDelayTimer = 0;
-                dog->mAction = DOG_ACTION_NONE;
-                dog->mActionVariant = 0;
+                SetDogAction_inline(dog, DOG_ACTION_NONE, 0);
                 dog->mIsTrickCommanded = FALSE;
             }
         } else {
@@ -16738,7 +16402,7 @@ void UpdateDog(void *object) {
         s32 phase;
         s32 statValue;
         s32 statLimit;
-        s32 sway;
+        s32 swing;
         s16 j;
 
         UpdateDogVoiceReaction(object);
@@ -16847,27 +16511,27 @@ void UpdateDog(void *object) {
             s16 j;
             struct DogAimBlendRate *blendRow;
             s32 goal;
-            s32 firstStep;
-            s32 secondStep;
+            s32 blendStep;
+            s32 firstBlendStep;
 
             for (j = 0; j < 2; j++) {
                 blendRow = &gDogAimModeBlends[dog->mAimModes[j]];
                 goal = blendRow->mBlendLimit;
-                firstStep = blendRow->mBlendPerFrame;
-                secondStep = blendRow->mFirstBlendPerFrame;
+                blendStep = blendRow->mBlendPerFrame;
+                firstBlendStep = blendRow->mFirstBlendPerFrame;
                 if ((dog->mAimModes[j] != DOG_AIM_NONE || (prevAimModes[j] != 8 && prevAimModes[j] != 8)) &&
                     dog->mAimModes[j] != prevAimModes[j]) {
                     dog->mAimBlends[j] = 0;
                     dog->mAimFirstBlends[j] = 0;
                 }
                 if (dog->mAimBlends[j] < goal) {
-                    dog->mAimBlends[j] += firstStep;
+                    dog->mAimBlends[j] += blendStep;
                     if (dog->mAimBlends[j] > goal) {
                         dog->mAimBlends[j] = goal;
                     }
                 }
                 if (dog->mAimFirstBlends[j] < goal) {
-                    dog->mAimFirstBlends[j] += secondStep;
+                    dog->mAimFirstBlends[j] += firstBlendStep;
                     if (dog->mAimFirstBlends[j] > goal) {
                         dog->mAimFirstBlends[j] = goal;
                     }
@@ -16876,36 +16540,36 @@ void UpdateDog(void *object) {
         }
         {
             s16 j;
-            s32 poseGoal;
-            s32 poseStep;
+            s32 earDragGoal;
+            s32 earDragStep;
 
             for (j = 0; j < 2; j++) {
                 switch (dog->mEarDragModes[j]) {
                     case 0:
-                        poseGoal = 0x1000;
-                        poseStep = 0x80;
+                        earDragGoal = 0x1000;
+                        earDragStep = 0x80;
                         break;
                     default:
-                        poseGoal = 0x400;
-                        poseStep = 0x80;
+                        earDragGoal = 0x400;
+                        earDragStep = 0x80;
                         break;
                 }
-                if (dog->mEarDragModes[j] != prevPoseKinds[j]) {
+                if (dog->mEarDragModes[j] != prevEarDragModes[j]) {
                     dog->mEarDragBlends[j] = 0;
                 }
-                if (dog->mEarDragBlends[j] < poseGoal) {
-                    dog->mEarDragBlends[j] += poseStep;
-                    if (dog->mEarDragBlends[j] > poseGoal) {
-                        dog->mEarDragBlends[j] = poseGoal;
+                if (dog->mEarDragBlends[j] < earDragGoal) {
+                    dog->mEarDragBlends[j] += earDragStep;
+                    if (dog->mEarDragBlends[j] > earDragGoal) {
+                        dog->mEarDragBlends[j] = earDragGoal;
                     }
                 }
             }
         }
         {
-            s32 firstLookGoal = gDogLookModeBlends[dog->mLookMode].mLookBlendGoal;
-            s32 firstLookStep = gDogLookModeBlends[dog->mLookMode].mLookBlendPerFrame;
-            s32 secondLookGoal = gDogLookModeBlends[dog->mLookMode].mTwistBlendGoal;
-            s32 secondLookStep = gDogLookModeBlends[dog->mLookMode].mTwistBlendPerFrame;
+            s32 lookGoal = gDogLookModeBlends[dog->mLookMode].mLookBlendGoal;
+            s32 lookStep = gDogLookModeBlends[dog->mLookMode].mLookBlendPerFrame;
+            s32 twistGoal = gDogLookModeBlends[dog->mLookMode].mTwistBlendGoal;
+            s32 twistStep = gDogLookModeBlends[dog->mLookMode].mTwistBlendPerFrame;
 
             if (gDogLookTargetFuncs[dog->mLookMode]) {
                 gDogLookTargetFuncs[dog->mLookMode](dog);
@@ -16914,105 +16578,105 @@ void UpdateDog(void *object) {
                 dog->mLookBlend = 0;
                 dog->mTwistBlend = 0;
             }
-            if (dog->mLookBlend < firstLookGoal) {
-                dog->mLookBlend += firstLookStep;
-                if (dog->mLookBlend > firstLookGoal) {
-                    dog->mLookBlend = firstLookGoal;
+            if (dog->mLookBlend < lookGoal) {
+                dog->mLookBlend += lookStep;
+                if (dog->mLookBlend > lookGoal) {
+                    dog->mLookBlend = lookGoal;
                 }
             }
-            if (dog->mTwistBlend < secondLookGoal) {
-                dog->mTwistBlend += secondLookStep;
-                if (dog->mTwistBlend > secondLookGoal) {
-                    dog->mTwistBlend = secondLookGoal;
+            if (dog->mTwistBlend < twistGoal) {
+                dog->mTwistBlend += twistStep;
+                if (dog->mTwistBlend > twistGoal) {
+                    dog->mTwistBlend = twistGoal;
                 }
             }
         }
         UpdateDogLookDirection(object);
         {
-            s32 swayOffsets[3] = {0};
+            s32 swingOffsets[3] = {0};
 
-            sway = 0;
+            swing = 0;
             switch (dog->mSwingKind) {
                 case DOG_SWING_SLOW:
                     phase = dog->mAgeFrames + dog->mDogIndex * 2;
-                    sway = MulFixedRounded_inline2(SIN_OF_ANGLE((phase % 24) * 0xaaa), 0x2000);
+                    swing = MulFixedRounded_inline2(SIN_OF_ANGLE((phase % 24) * 0xaaa), 0x2000);
                     break;
                 case DOG_SWING_MEDIUM:
                     phase = dog->mAgeFrames + dog->mDogIndex * 2;
-                    sway = MulFixedRounded_inline2(SIN_OF_ANGLE(TO_FIXED12(phase % 16)), 0x3000);
+                    swing = MulFixedRounded_inline2(SIN_OF_ANGLE(TO_FIXED12(phase % 16)), 0x3000);
                     break;
                 case DOG_SWING_FAST:
                     phase = dog->mAgeFrames + dog->mDogIndex * 2;
-                    sway = MulFixedRounded_inline2(SIN_OF_ANGLE((phase % 8) << 13), 0x4000);
+                    swing = MulFixedRounded_inline2(SIN_OF_ANGLE((phase % 8) << 13), 0x4000);
                     break;
                 case DOG_SWING_CHAIN_WAVE:
                     phase = dog->mAgeFrames + dog->mDogIndex * 2;
-                    swayOffsets[0] = MulFixedRounded_inline2(SIN_OF_ANGLE((phase % 32) << 11), 0x1000);
+                    swingOffsets[0] = MulFixedRounded_inline2(SIN_OF_ANGLE((phase % 32) << 11), 0x1000);
                     for (i = 1; i < 3; i++) {
-                        swayOffsets[i] = swayOffsets[0];
+                        swingOffsets[i] = swingOffsets[0];
                     }
                     break;
                 case DOG_SWING_CHAIN_PLUS:
-                    swayOffsets[0] = 0x800;
+                    swingOffsets[0] = 0x800;
                     break;
                 case DOG_SWING_CHAIN_MINUS:
-                    swayOffsets[0] = -0x800;
+                    swingOffsets[0] = -0x800;
                     break;
                 case DOG_SWING_HELD_MINUS:
-                    sway = -0x1800;
+                    swing = -0x1800;
                     break;
                 case DOG_SWING_HELD_PLUS:
-                    sway = 0x1800;
+                    swing = 0x1800;
                     break;
                 case DOG_SWING_BY_CONDITION:
                     switch (dog->mConditionKind) {
                         case DOG_CONDITION_RECOVERING:
                         case DOG_CONDITION_SLEEPY:
-                            swayOffsets[0] = -0x800;
+                            swingOffsets[0] = -0x800;
                             break;
                         case 2:
-                            swayOffsets[0] = 0x800;
+                            swingOffsets[0] = 0x800;
                             break;
                         default:
                             statValue = dog->mSaveData->mStats[1];
                             statLimit = gDogStat1Limits[dog->mCurrentKind];
                             if (statValue > statLimit) {
                                 phase = dog->mAgeFrames + dog->mDogIndex * 2;
-                                sway = MulFixedRounded_inline2(SIN_OF_ANGLE(TO_FIXED12(phase % 16)), 0x3000);
+                                swing = MulFixedRounded_inline2(SIN_OF_ANGLE(TO_FIXED12(phase % 16)), 0x3000);
                             } else if (statValue > statLimit >> 1) {
                                 phase = dog->mAgeFrames + dog->mDogIndex * 2;
-                                sway = MulFixedRounded_inline2(SIN_OF_ANGLE((phase % 20) * 0xccc), 0x280a);
+                                swing = MulFixedRounded_inline2(SIN_OF_ANGLE((phase % 20) * 0xccc), 0x280a);
                             } else if (statValue > statLimit >> 2) {
                                 phase = dog->mAgeFrames + dog->mDogIndex * 2;
-                                sway = MulFixedRounded_inline2(SIN_OF_ANGLE((phase % 24) * 0xaaa), 0x2000);
+                                swing = MulFixedRounded_inline2(SIN_OF_ANGLE((phase % 24) * 0xaaa), 0x2000);
                             }
                             break;
                     }
                     break;
             }
-            if (dog->mSwingKind != prevSwayKind || dog->mTailPoseIndex != dog->mPrevTailPoseIndex) {
+            if (dog->mSwingKind != prevSwingKind || dog->mTailPoseIndex != dog->mPrevTailPoseIndex) {
                 dog->mSwingBlend = 0;
             }
             if (dog->mSwingBlend < 0x1000) {
                 dog->mSwingBlend += 0x40;
-                dog->mSwingAngle += MulFixedRounded_inline2(sway - dog->mSwingAngle, dog->mSwingBlend);
+                dog->mSwingAngle += MulFixedRounded_inline2(swing - dog->mSwingAngle, dog->mSwingBlend);
                 for (i = 0; i < 3; i++) {
                     dog->mTailAngles[i] += MulFixedRounded_inline2(
-                        swayOffsets[i] +
+                        swingOffsets[i] +
                             gDogBreedParams[dog->mSaveData->mBreed].mTailAngles[(s16) (s32) dog->mTailPoseIndex][i] -
                             dog->mTailAngles[i],
                         dog->mSwingBlend);
                 }
             } else {
-                dog->mSwingAngle = sway;
+                dog->mSwingAngle = swing;
                 for (i = 0; i < 3; i++) {
                     dog->mTailAngles[i] =
-                        swayOffsets[i] +
+                        swingOffsets[i] +
                         gDogBreedParams[dog->mSaveData->mBreed].mTailAngles[(s16) (s32) dog->mTailPoseIndex][i];
                 }
             }
         }
-        if (dog->mTailMode != prevBlendKind) {
+        if (dog->mTailMode != prevTailMode) {
             dog->mTailBlend = 0;
         }
         if (dog->mTailBlend < 0x1000) {
@@ -17144,158 +16808,151 @@ void UpdateDog(void *object) {
                 break;
         }
     }
-    {
+    for (j = 0; j < 4; j++) {
+        loader = gDogManager->mDogLoaders[dog->mDogIndex];
 
-        for (j = 0; j < 4; j++) {
-            loader = gDogManager->mDogLoaders[dog->mDogIndex];
-
-            if (dog->mAnimLoadStates[j] == DOG_ANIM_LOAD_IDLE && dog->mLoadingAnimIds[j] != dog->mNextAnimIds[j]) {
-                variantOffset = 0;
-                resourceEntry = NULL;
-                resourceId = dog->mNextAnimIds[j];
-                switch (j) {
-                    case 0:
-                        resourceId = gDogMainAnims[resourceId].mAnimDataId;
-                        break;
-                    default:
-                        resourceId = gDogLayerAnimTables[j][(s16) resourceId].mDataId;
-                        break;
-                }
-                if (resourceId < 0x267u) {
-                    resourceEntry = &gDogAnimData[resourceId];
-                    if (gDogBreedParams[dog->mSaveData->mBreed].mBodyType == 1) {
-                        variantOffset = resourceEntry->mVariantOffset;
-                        if (variantOffset) {
-                            resourceId = (u16) (resourceId + variantOffset);
-                            resourceEntry = &gDogAnimData[resourceId];
-                        }
+        if (dog->mAnimLoadStates[j] == DOG_ANIM_LOAD_IDLE && dog->mLoadingAnimIds[j] != dog->mNextAnimIds[j]) {
+            variantOffset = 0;
+            resourceEntry = NULL;
+            resourceId = dog->mNextAnimIds[j];
+            switch (j) {
+                case 0:
+                    resourceId = gDogMainAnims[resourceId].mAnimDataId;
+                    break;
+                default:
+                    resourceId = gDogLayerAnimTables[j][(s16) resourceId].mDataId;
+                    break;
+            }
+            if (resourceId < 0x267u) {
+                resourceEntry = &gDogAnimData[resourceId];
+                if (gDogBreedParams[dog->mSaveData->mBreed].mBodyType == 1) {
+                    variantOffset = resourceEntry->mVariantOffset;
+                    if (variantOffset) {
+                        resourceId = (u16) (resourceId + variantOffset);
+                        resourceEntry = &gDogAnimData[resourceId];
                     }
                 }
-                if (!(gDogManager->mIsAnimLoading && resourceId != 0x267 && resourceEntry->mIsInArchive == 0)) {
-                    if (resourceId == 0x267) {
-                        dog->mAnimLoadStates[j] = DOG_ANIM_LOAD_EMPTY;
-                    } else if (resourceEntry->mIsInArchive) {
-                        snprintf(fileName, 0x80, "%s.nsbca", resourceEntry->mFileName);
-                        dog->mAnimResources[j] = FindDogKeepEntry(fileName);
-                        dog->mAnimLoadStates[j] = DOG_ANIM_LOAD_IN_ARCHIVE;
+            }
+            if (!(gDogManager->mIsAnimLoading && resourceId != 0x267 && resourceEntry->mIsInArchive == 0)) {
+                if (resourceId == 0x267) {
+                    dog->mAnimLoadStates[j] = DOG_ANIM_LOAD_EMPTY;
+                } else if (resourceEntry->mIsInArchive) {
+                    snprintf(fileName, 0x80, "%s.nsbca", resourceEntry->mFileName);
+                    dog->mAnimResources[j] = FindDogKeepEntry(fileName);
+                    dog->mAnimLoadStates[j] = DOG_ANIM_LOAD_IN_ARCHIVE;
+                } else {
+                    RequestDogAnim(loader, j, resourceId);
+                    gDogManager->mIsAnimLoading = TRUE;
+                    dog->mAnimLoadStates[j] = DOG_ANIM_LOAD_REQUESTED;
+                }
+                dog->mLoadingAnimIds[j] = dog->mNextAnimIds[j];
+                dog->mLoadingAnimDataIds[j] = resourceId;
+                dog->mLoadingVariantOffsets[j] = variantOffset;
+            }
+        }
+        switch (dog->mAnimLoadStates[j]) {
+            case DOG_ANIM_LOAD_REQUESTED:
+            case DOG_ANIM_LOAD_IN_ARCHIVE:
+            case DOG_ANIM_LOAD_EMPTY:
+                if (dog->mAnimLoadStates[j] == DOG_ANIM_LOAD_EMPTY ||
+                    dog->mAnimLoadStates[j] == DOG_ANIM_LOAD_IN_ARCHIVE || IsNextDogAnmLoaded(loader, j)) {
+                    if (dog->mAnimLoadStates[j] == DOG_ANIM_LOAD_EMPTY) {
+                        if (dog->mAnimAcquired[j]) {
+                            ReleaseDogAnimBuffer(loader, j);
+                        }
+                        dog->mAnimAcquired[j] = FALSE;
+                        dog->mAnimResources[j] = NULL;
+                    } else if (dog->mAnimLoadStates[j] == DOG_ANIM_LOAD_IN_ARCHIVE) {
+                        if (dog->mAnimAcquired[j]) {
+                            ReleaseDogAnimBuffer(loader, j);
+                        }
+                        dog->mAnimAcquired[j] = FALSE;
                     } else {
-                        RequestDogAnim(loader, j, resourceId);
-                        gDogManager->mIsAnimLoading = TRUE;
-                        dog->mAnimLoadStates[j] = DOG_ANIM_LOAD_REQUESTED;
-                    }
-                    dog->mLoadingAnimIds[j] = dog->mNextAnimIds[j];
-                    dog->mLoadingAnimDataIds[j] = resourceId;
-                    dog->mLoadingVariantOffsets[j] = variantOffset;
-                }
-            }
-            switch (dog->mAnimLoadStates[j]) {
-                case DOG_ANIM_LOAD_REQUESTED:
-                case DOG_ANIM_LOAD_IN_ARCHIVE:
-                case DOG_ANIM_LOAD_EMPTY:
-                    if (dog->mAnimLoadStates[j] == DOG_ANIM_LOAD_EMPTY ||
-                        dog->mAnimLoadStates[j] == DOG_ANIM_LOAD_IN_ARCHIVE || IsNextDogAnmLoaded(loader, j)) {
-                        if (dog->mAnimLoadStates[j] == DOG_ANIM_LOAD_EMPTY) {
-                            if (dog->mAnimAcquired[j]) {
-                                ReleaseDogAnimBuffer(loader, j);
-                            }
-                            dog->mAnimAcquired[j] = FALSE;
-                            dog->mAnimResources[j] = NULL;
-                        } else if (dog->mAnimLoadStates[j] == DOG_ANIM_LOAD_IN_ARCHIVE) {
-                            if (dog->mAnimAcquired[j]) {
-                                ReleaseDogAnimBuffer(loader, j);
-                            }
-                            dog->mAnimAcquired[j] = FALSE;
-                        } else {
-                            if (dog->mAnimAcquired[j]) {
-                                ReleaseDogAnimBuffer(loader, j);
-                            }
-                            dog->mAnimAcquired[j] = TRUE;
-                            dog->mAnimResources[j] = GetNextDogAnm(loader, j);
-                            SwapDogAnimBuffer(loader, j);
-                            gDogManager->mIsAnimLoading = FALSE;
+                        if (dog->mAnimAcquired[j]) {
+                            ReleaseDogAnimBuffer(loader, j);
                         }
-                        dog->mAnimLoadStates[j] = DOG_ANIM_LOAD_IDLE;
-                        dog->mAnimIds[j] = dog->mLoadingAnimIds[j];
-                        dog->mAnimDataIds[j] = dog->mLoadingAnimDataIds[j];
-                        dog->mAnimVariantOffsets[j] = dog->mLoadingVariantOffsets[j];
-                        switch (j) {
-                            case 0:
-                                anmData = dog->mAnimResources[j];
+                        dog->mAnimAcquired[j] = TRUE;
+                        dog->mAnimResources[j] = GetNextDogAnm(loader, j);
+                        SwapDogAnimBuffer(loader, j);
+                        gDogManager->mIsAnimLoading = FALSE;
+                    }
+                    dog->mAnimLoadStates[j] = DOG_ANIM_LOAD_IDLE;
+                    dog->mAnimIds[j] = dog->mLoadingAnimIds[j];
+                    dog->mAnimDataIds[j] = dog->mLoadingAnimDataIds[j];
+                    dog->mAnimVariantOffsets[j] = dog->mLoadingVariantOffsets[j];
+                    switch (j) {
+                        case 0:
+                            anmData = dog->mAnimResources[j];
+                            layerResourceId = dog->mAnimDataIds[j];
+                            startFrame = 0;
+                            dog->mAnimSpeeds[j] = gDogMainAnims[dog->mAnimIds[j]].mSpeed;
+                            frameStep = dog->mAnimSpeeds[j];
+                            dog->mAnimLoopModes[j] =
+                                layerResourceId < 0x267u ? gDogAnimData[layerResourceId].mLoopMode : 0;
+                            loopMode = dog->mAnimLoopModes[j];
+                            blendFrames = gDogMainAnims[dog->mAnimIds[j]].mBlendFrames;
+                            startMode = gDogMainAnims[dog->mAnimIds[j]].mStartMode;
+                            if (startMode == 2) {
+                                startFrame = -1;
+                            }
+                            dog->mPrevTailPoseIndex = dog->mTailPoseIndex;
+                            tableIndex = gDogBreedParams[dog->mSaveData->mBreed].mTailPoseColumn;
+                            dog->mTailPoseIndex = layerResourceId < 0x267u
+                                                      ? gDogAnimData[layerResourceId].mTailPoseIndices[tableIndex]
+                                                      : 0;
+                            dog->mCounters.mMainAnimFrames = 0;
+                            break;
+                        case 2:
+                            dog->mIsMouthAnimPending = FALSE;
+                        default:
+                            anmData = dog->mAnimResources[j];
+                            if (anmData) {
+                                startFrame = -1;
+                                frameStep = gDogLayerAnimTables[j][dog->mAnimIds[j]].mSpeed;
                                 layerResourceId = dog->mAnimDataIds[j];
-                                startFrame = 0;
-                                dog->mAnimSpeeds[j] = gDogMainAnims[dog->mAnimIds[j]].mSpeed;
-                                frameStep = dog->mAnimSpeeds[j];
-                                dog->mAnimLoopModes[j] =
-                                    layerResourceId < 0x267u ? gDogAnimData[layerResourceId].mLoopMode : 0;
-                                loopMode = dog->mAnimLoopModes[j];
-                                blendFrames = gDogMainAnims[dog->mAnimIds[j]].mBlendFrames;
-                                startMode = gDogMainAnims[dog->mAnimIds[j]].mStartMode;
-                                if (startMode == 2) {
-                                    startFrame = -1;
+                                loopMode =
+                                    (s8) (layerResourceId < 0x267u ? gDogAnimData[layerResourceId].mLoopMode : 0);
+                                blendFrames = gDogLayerAnimTables[j][dog->mAnimIds[j]].mBlendFrameCount;
+                                startMode = gDogLayerAnimTables[j][dog->mAnimIds[j]].mStartMode;
+                            } else {
+                                for (tableIndex = gDogNsbcaParentSlots[gDogLayerNsbcaSlots[j].mNsbcaIndex];
+                                     tableIndex != -1; tableIndex = gDogNsbcaParentSlots[tableIndex]) {
+                                    if (dog->mAnimResources[gDogLayerAnimSlots[tableIndex]]) {
+                                        sourceLayer = gDogLayerAnimSlots[tableIndex];
+                                        break;
+                                    }
                                 }
-                                dog->mPrevTailPoseIndex = dog->mTailPoseIndex;
-                                tableIndex = gDogBreedParams[dog->mSaveData->mBreed].mTailPoseColumn;
-                                dog->mTailPoseIndex = layerResourceId < 0x267u
-                                                          ? gDogAnimData[layerResourceId].mTailPoseIndices[tableIndex]
-                                                          : 0;
-                                dog->mCounters.mMainAnimFrames = 0;
-                                break;
-                            case 2:
-                                dog->mIsMouthAnimPending = FALSE;
-                            default:
-                                anmData = dog->mAnimResources[j];
-                                if (anmData) {
-                                    startFrame = -1;
-                                    frameStep = gDogLayerAnimTables[j][dog->mAnimIds[j]].mSpeed;
-                                    layerResourceId = dog->mAnimDataIds[j];
-                                    loopMode =
-                                        (s8) (layerResourceId < 0x267u ? gDogAnimData[layerResourceId].mLoopMode : 0);
-                                    blendFrames = gDogLayerAnimTables[j][dog->mAnimIds[j]].mBlendFrameCount;
-                                    startMode = gDogLayerAnimTables[j][dog->mAnimIds[j]].mStartMode;
+                                anmData = dog->mAnimResources[sourceLayer];
+                                layerResourceId = dog->mAnimDataIds[sourceLayer];
+                                startFrame = FROM_FIXED12(
+                                    dog->mModelObject.mNsbcaAnims[(s16) tableIndex].mFrameState.mFrameIndex);
+                                frameStep = dog->mAnimSpeeds[sourceLayer];
+                                loopMode = dog->mAnimLoopModes[sourceLayer];
+                                if (sourceLayer == 0) {
+                                    blendFrames = gDogMainAnims[dog->mAnimIds[sourceLayer]].mBlendFrames;
                                 } else {
-                                    tableIndex = gDogNsbcaParentSlots[gDogLayerNsbcaSlots[j].mNsbcaIndex];
-                                    while (tableIndex != -1) {
-                                        if (dog->mAnimResources[gDogLayerAnimSlots[tableIndex]]) {
-                                            sourceLayer = gDogLayerAnimSlots[tableIndex];
-                                            break;
-                                        }
-                                        tableIndex = gDogNsbcaParentSlots[tableIndex];
-                                    }
-                                    anmData = dog->mAnimResources[sourceLayer];
-                                    layerResourceId = dog->mAnimDataIds[sourceLayer];
-                                    startFrame = FROM_FIXED12(
-                                        dog->mModelObject.mNsbcaAnims[(s16) tableIndex].mFrameState.mFrameIndex);
-                                    frameStep = dog->mAnimSpeeds[sourceLayer];
-                                    loopMode = dog->mAnimLoopModes[sourceLayer];
-                                    if (sourceLayer == 0) {
-                                        blendFrames = gDogMainAnims[dog->mAnimIds[sourceLayer]].mBlendFrames;
-                                    } else {
-                                        blendFrames = gDogLayerAnimTables[sourceLayer][dog->mAnimIds[sourceLayer]]
-                                                          .mBlendFrameCount;
-                                    }
-                                    startMode = -1;
+                                    blendFrames =
+                                        gDogLayerAnimTables[sourceLayer][dog->mAnimIds[sourceLayer]].mBlendFrameCount;
                                 }
-                                dog->mAnimLoopModes[j] = loopMode;
-                                dog->mAnimSpeeds[j] = frameStep;
-                                break;
-                        }
-                        if (dog->mIsFirstAnimPending) {
-                            dog->mIsFirstAnimPending = FALSE;
-                            if (dog->mAgeFrames < 5) {
-                                blendFrames = 1;
+                                startMode = -1;
                             }
-                        }
-                        {
-                            for (k = 0; k < 2; k++) {
-                                if ((&gDogLayerNsbcaSlots[j].mNsbcaIndex)[k] >= 0) {
-                                    SetDogNsbcaAnim(object, (&gDogLayerNsbcaSlots[j].mNsbcaIndex)[k], anmData,
-                                                    layerResourceId, startFrame, frameStep, loopMode, startMode,
-                                                    blendFrames);
-                                }
-                            }
+                            dog->mAnimLoopModes[j] = loopMode;
+                            dog->mAnimSpeeds[j] = frameStep;
+                            break;
+                    }
+                    if (dog->mIsFirstAnimPending) {
+                        dog->mIsFirstAnimPending = FALSE;
+                        if (dog->mAgeFrames < 5) {
+                            blendFrames = 1;
                         }
                     }
-            }
+                    for (k = 0; k < 2; k++) {
+                        if ((&gDogLayerNsbcaSlots[j].mNsbcaIndex)[k] >= 0) {
+                            SetDogNsbcaAnim(object, (&gDogLayerNsbcaSlots[j].mNsbcaIndex)[k], anmData, layerResourceId,
+                                            startFrame, frameStep, loopMode, startMode, blendFrames);
+                        }
+                    }
+                }
         }
     }
     if (dog->mLoadingAnimIds[0] == dog->mNextAnimIds[0] && dog->mAnimLoadStates[0] == DOG_ANIM_LOAD_IDLE) {
@@ -17416,7 +17073,7 @@ void UpdateDog(void *object) {
             } else {
                 if (dog->mHeightInBlend < 0x1000) {
                     s32 scaledValue;
-                    s32 shiftGoal;
+                    s32 heightGoal;
 
                     if (dog->mPrevMainAnimId != dog->mAnimIds[0]) {
                         if (dog->mModelObject.mNsbcaAnims && dog->mModelObject.mNsbcaAnims->mBlendFrameCount) {
@@ -17431,11 +17088,11 @@ void UpdateDog(void *object) {
                         dog->mHeightInBlend = 0x1000;
                     }
                     scaledValue = MulFixedRounded_inline2(dog->mSavedTailBaseHeight, 0x1863);
-                    shiftGoal =
+                    heightGoal =
                         scaledValue + MulFixedRounded_inline2(dog->mTailBaseHeight - scaledValue, dog->mHeightInBlend);
-                    shiftGoal = MulFixedRounded_inline2(shiftGoal, -0x570);
-                    shiftGoal = MulFixedRounded_inline2(shiftGoal, dog->mSaveData->mScale);
-                    dog->mHeightOffset += MulFixedRounded_inline2(shiftGoal - dog->mHeightOffset, dog->mHeightInBlend);
+                    heightGoal = MulFixedRounded_inline2(heightGoal, -0x570);
+                    heightGoal = MulFixedRounded_inline2(heightGoal, dog->mSaveData->mScale);
+                    dog->mHeightOffset += MulFixedRounded_inline2(heightGoal - dog->mHeightOffset, dog->mHeightInBlend);
                 } else {
                     dog->mHeightOffset = MulFixedRounded_inline2(MulFixedRounded_inline2(dog->mTailBaseHeight, -0x570),
                                                                  dog->mSaveData->mScale);
@@ -17473,8 +17130,8 @@ void UpdateDog(void *object) {
     dog->mCollisionPos.y = dog->mPos.y + dog->mCollisionRadius;
     dog->mCollisionPos.z = (dog->mNeckPos.z + dog->mPos.z) >> 1;
     UpdateDogEmitters(object);
-    prevSwayKind = (dog->mSaveData->mStats[7] >> 9) + 0xb;
-    SetModelDiffuse(object, (u16) (prevSwayKind | prevSwayKind << 5 | prevSwayKind << 10));
+    shade = (dog->mSaveData->mStats[7] >> 9) + 0xb;
+    SetModelDiffuse(object, (u16) (shade | shade << 5 | shade << 10));
     if (object) {
         SetModelEmission(object, (u16) (gEmissionColor.mRed | gEmissionColor.mGreen << 5 | gEmissionColor.mBlue << 10));
     }
@@ -17504,18 +17161,18 @@ void PoseDogFrontLegBaseJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 sid
     s32 axisY;
     Vec3 *axisPtr;
     s32 curMode;
-    s32 commonDot;
+    s32 limitDot;
     s32 scale;
-    s32 commonLimit;
-    Vec3 *commonPtr;
-    s32 firstDot;
-    s32 firstScale;
-    s32 firstLimit;
-    Vec3 *firstPtr;
-    s32 secondDot;
-    s32 secondScale;
-    s32 secondLimit;
-    Vec3 *secondPtr;
+    s32 limitMin;
+    Vec3 *limitPtr;
+    s32 leftDot;
+    s32 leftScale;
+    s32 leftLimit;
+    Vec3 *leftPtr;
+    s32 rightDot;
+    s32 rightScale;
+    s32 rightLimit;
+    Vec3 *rightPtr;
     s32 blend;
     Vec3 axisX;
     Vec3 normal;
@@ -17547,28 +17204,28 @@ void PoseDogFrontLegBaseJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 sid
         AddScaledVec3(0x400, &toTarget, axisPtr, axisPtr);
         curMode = *modePtr;
         if (curMode != 6 && curMode != 7) {
-            commonDot = VEC_DotProduct(&dog->mAimLimitAxis, &axisX);
+            limitDot = VEC_DotProduct(&dog->mAimLimitAxis, &axisX);
             scale = GetDogScale(dog);
-            commonLimit = MUL_FIXED12_ROUNDED(scale, 0x1806);
-            if (commonDot < commonLimit) {
-                commonPtr = &axisX;
-                AddScaledVec3(commonLimit - commonDot, &dog->mAimLimitAxis, commonPtr, commonPtr);
+            limitMin = MUL_FIXED12_ROUNDED(scale, 0x1806);
+            if (limitDot < limitMin) {
+                limitPtr = &axisX;
+                AddScaledVec3(limitMin - limitDot, &dog->mAimLimitAxis, limitPtr, limitPtr);
             }
             if (side == 0) {
-                firstDot = VEC_DotProduct(&dog->mAimSideAxis, &axisX);
-                firstScale = GetDogScale(dog);
-                firstLimit = MUL_FIXED12_ROUNDED(firstScale, 0x19a);
-                if (firstDot < firstLimit) {
-                    firstPtr = &axisX;
-                    AddScaledVec3(firstLimit - firstDot, &dog->mAimSideAxis, firstPtr, firstPtr);
+                leftDot = VEC_DotProduct(&dog->mAimSideAxis, &axisX);
+                leftScale = GetDogScale(dog);
+                leftLimit = MUL_FIXED12_ROUNDED(leftScale, 0x19a);
+                if (leftDot < leftLimit) {
+                    leftPtr = &axisX;
+                    AddScaledVec3(leftLimit - leftDot, &dog->mAimSideAxis, leftPtr, leftPtr);
                 }
             } else {
-                secondDot = VEC_DotProduct(&dog->mAimSideAxis, &axisX);
-                secondScale = GetDogScale(dog);
-                secondLimit = MUL_FIXED12_ROUNDED(secondScale, 0x19a);
-                if (secondDot > -secondLimit) {
-                    secondPtr = &axisX;
-                    AddScaledVec3(-(secondDot + secondLimit), &dog->mAimSideAxis, secondPtr, secondPtr);
+                rightDot = VEC_DotProduct(&dog->mAimSideAxis, &axisX);
+                rightScale = GetDogScale(dog);
+                rightLimit = MUL_FIXED12_ROUNDED(rightScale, 0x19a);
+                if (rightDot > -rightLimit) {
+                    rightPtr = &axisX;
+                    AddScaledVec3(-(rightDot + rightLimit), &dog->mAimSideAxis, rightPtr, rightPtr);
                 }
             }
         }
@@ -17617,10 +17274,9 @@ void PoseDogFrontLegUpperJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 si
     s32 yAxisY;
     s32 zAxisZ;
     s32 zAxisY;
-    s32 lowerSize;
-    s32 lowerBase;
-    s32 upperSize;
-    s32 upperBase;
+    s32 lowerScale;
+    s32 lowerLength;
+    s32 upperLength;
     s32 upperScale;
     s32 blend;
     Vec3 boneDir;
@@ -17650,15 +17306,14 @@ void PoseDogFrontLegUpperJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 si
         zAxis.x = jointMtx->mRows[2].x;
         zAxis.y = zAxisY;
         zAxis.z = zAxisZ;
-        lowerSize = GetDogScale(dog);
-        lowerBase = gDogAimBoneLengths[GetDogBreedBodyType(dog)].mLowerLength;
-        upperSize = GetDogScale(dog);
-        upperBase = gDogAimBoneLengths[GetDogBreedBodyType(dog)].mUpperLength;
-        upperScale = upperSize;
+        lowerScale = GetDogScale(dog);
+        lowerLength = gDogAimBoneLengths[GetDogBreedBodyType(dog)].mLowerLength;
+        upperScale = GetDogScale(dog);
+        upperLength = gDogAimBoneLengths[GetDogBreedBodyType(dog)].mUpperLength;
         ComputeMiddleJointPos(&dog->mAimBendPoints[side], worldPos.x, worldPos.y, worldPos.z, dog->mAimPoints[side].x,
                               dog->mAimPoints[side].y, dog->mAimPoints[side].z,
-                              MUL_FIXED12_ROUNDED(upperBase, upperScale), MUL_FIXED12_ROUNDED(lowerBase, lowerSize),
-                              -yAxis.x, -yAxis.y, -yAxis.z);
+                              MUL_FIXED12_ROUNDED(upperLength, upperScale),
+                              MUL_FIXED12_ROUNDED(lowerLength, lowerScale), -yAxis.x, -yAxis.y, -yAxis.z);
         VEC_Subtract(&dog->mAimBendPoints[side], &worldPos, &boneDir);
         TryNormalizeVec3(&boneDir);
         VEC_CrossProduct(&zAxis, &boneDir, &yAxis);

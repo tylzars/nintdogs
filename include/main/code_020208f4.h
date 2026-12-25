@@ -394,6 +394,20 @@ struct DogCounters {
     /* 1e */ u16 mTouchMoveLevel;
 };
 
+// bits of DogObject::mCollisionMask: what the dog collides with
+#define DOG_COLLIDE_BOXES 1
+#define DOG_COLLIDE_KEEP_INSIDE 2
+#define DOG_COLLIDE_SPHERES 4
+#define DOG_COLLIDE_SEESAWS 8
+#define DOG_COLLIDE_BOUNDARY 0x10
+
+// bits of DogObject::mCollisionFlags above the bit per colliding dog: what the dog touched
+#define DOG_COLLIDED_BOUNDARY 0x80000000
+#define DOG_COLLIDED_FLOOR 0x40000000
+#define DOG_COLLIDED_OBSTACLE 0x20000000
+#define DOG_COLLIDED_SEESAW_TOP 0x10000000
+#define DOG_COLLIDED_SEESAW_SIDE 0x8000000
+
 struct DogObject {
     /* 000 */ struct ModelObject mModelObject;
     /* 088 */ s8 mDogIndex;
@@ -678,7 +692,7 @@ struct DogManager {
     /* 0074 */ Vec3 mTouchPos;
     /* 0080 */ Vec3 mTouchNearPos;
     /* 008c */ Vec3 mTouchFloorPos;
-    // raised by a touch and faded otherwise; nothing outside the agility touch update reads it
+// raised by a touch and faded otherwise; nothing outside the agility touch update reads it
     /* 0098 */ s32 mTouchStrength;
     /* 009c */ void *mTouchNearEmitter;
     /* 00a0 */ void *mTouchFloorEmitter;
@@ -1092,7 +1106,7 @@ void RequestDelayedDogAction(struct DogObject *dog, s32 action, s32 actionArg, s
 void RetryRefuseDownDogAction(struct DogObject *dog);
 void RequestDogAction(struct DogObject *dog, s32 action, s32 actionArg);
 void RequestDogActionIfFree(struct DogObject *dog, s32 action, s32 actionArg);
-void SetDogAction(void *object, s32 action, s32 actionArg);
+void SetDogAction(struct DogObject *dog, s32 action, s32 actionArg);
 void SetDogActionIfFree(struct DogObject *dog, s32 action, s32 actionArg);
 void SetOrRequestDogAction(struct DogObject *dog, s32 action, s32 actionArg);
 BOOL TryStartDogActionState(struct DogObject *dog, s32 subPose);
@@ -1106,10 +1120,10 @@ void SetDogSavePending(struct DogObject *dog);
 struct DogSaveData *GetDogSaveData(struct DogObject *dog);
 void ShiftDogBedtime12Hours(struct DogObject *dog);
 s32 GetDogScale(struct DogObject *dog);
-s32 GetDogBodySize(void *object);
+s32 GetDogBodySize(struct DogObject *dog);
 s32 GetDogBreed(struct DogObject *dog);
 s32 GetDogVariant(struct DogObject *dog);
-s32 GetDogSex(void *object);
+s32 GetDogSex(struct DogObject *dog);
 void *GetDogNameText(struct DogObject *dog);
 void *GetDogMapMark(struct DogObject *dog, s32 index);
 s32 GetDogWornItemId(struct DogObject *dog);
@@ -1118,20 +1132,20 @@ s32 GetDogTrait(struct DogObject *dog, s32 index);
 void AddDogDriftStat(struct DogObject *dog, s32 index, s32 delta);
 s32 GetDogDriftStatFrom5(struct DogObject *dog, s32 index);
 void AddDogDriftStatFrom5(struct DogObject *dog, s32 index, s32 delta);
-s32 GetDogStat(void *object, s32 index);
+s32 GetDogStat(struct DogObject *dog, s32 index);
 void SetDogStat(struct DogObject *dog, s32 index, s32 value);
 void AddDogStat(struct DogObject *object, s32 index, s32 delta);
-s32 GetDogSkill(void *object, s32 index);
+s32 GetDogSkill(struct DogObject *dog, s32 index);
 void AddDogSkill(struct DogObject *dog, s32 index, s32 delta);
 s32 GetDogAgilitySkill(struct DogObject *dog, s32 index);
 void AddDogAgilitySkill(struct DogObject *dog, s32 index, s32 delta);
 s32 GetDogSettleProgress(struct DogObject *dog);
-void SetDogSettleProgress(struct DogObject *dog, s32 kind);
-BOOL DoesDogPassChance(void *object, s32 row);
+void SetDogSettleProgress(struct DogObject *dog, s32 progress);
+BOOL DoesDogPassChance(struct DogObject *dog, s32 row);
 s32 GetDogPoints(struct DogObject *dog);
 void AddDogAndTrainerPoints(struct DogObject *dog, s32 points);
 void AddDogCondition2Level(struct DogObject *dog, s32 delta);
-void SetDogReactionLevel(struct DogObject *dog, s32 index, s32 level);
+void SetDogReactionLevel(struct DogObject *dog, s32 otherIndex, s32 level);
 s32 PickDogReaction(struct DogObject *dog, struct DogObject *other);
 s32 PickDogReactionAndAdjust(struct DogObject *dog, struct DogObject *other);
 s32 PickDogPairReaction(void *dog, void *other);
@@ -1178,11 +1192,11 @@ void RequestDogEvent(struct DogObject *dog, s32 event);
 BOOL IsDogInPatternTrickState(struct DogObject *dog);
 BOOL DoesDogTargetOrHoldItem(struct DogObject *dog);
 BOOL IsDogStayFrontAction(struct DogObject *dog);
-s32 ReturnFalseDogItemUse(void);
+BOOL ReturnFalseDogItemUse(void);
 void ClearDogReaction(struct DogObject *dog);
-s32 GetDogTouchedSpot(void *object);
+s32 GetDogTouchedSpot(struct DogObject *dog);
 BOOL ShouldDogStopAttending(struct DogObject *dog);
-BOOL IsDogOnSeesaw(struct DogObject *dog, s32 value);
+BOOL IsDogOnSeesaw(struct DogObject *dog, s32 seesawIndex);
 s32 GetDogCursorKind(struct DogObject *dog);
 BOOL IsDogStateTimeUp(struct DogObject *dog);
 BOOL IsDogItemTimeUp(struct DogObject *dog, struct ItemObject *item);
@@ -1296,7 +1310,7 @@ BOOL IsDogDoingAnyTrick(struct DogObject *dog);
 s32 GetDogTrickId(struct DogObject *dog);
 s32 GetDogTrickVariant(struct DogObject *dog);
 s32 GetDogCommandedSlot(struct DogObject *dog);
-s32 GetDogTrickHoldFrames(void *object);
+s32 GetDogTrickHoldFrames(struct DogObject *dog);
 void IncrementDogTrickHeldFrames(struct DogObject *dog);
 void StopDogEffects(void);
 void StopDogPetOrTouchEffect(void);
