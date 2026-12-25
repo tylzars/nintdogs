@@ -1,4 +1,4 @@
-#include "main/code_020cc580.h"
+#include "Script/script_window_text.h"
 #include "main/code_020cad58.h"
 #include "main/code_020cba04.h"
 

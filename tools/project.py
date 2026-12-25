@@ -81,7 +81,6 @@ PATH_COMPILERS = {
     "src/main/code_020f130c.c": "1.2/b56",
     # Files that copy struct arguments without moving sp (docs/compiler.md).
     "src/ov001/code_0215ae1c.c": "1.2/b56",
-    "src/ov014/code_0215a0a0_ov014.c": "1.2/b56",
     "src/main/code_020cad58.c": "1.2/b56",
     "src/main/code_020cab80.c": "1.2/b56",
     "src/main/code_020f18dc.c": "1.2/b56",
@@ -113,6 +112,7 @@ PATH_COMPILERS = {
     "src/Menu/keep_button_update.c": "1.2/b56",
     "src/Menu/message_window_update.c": "1.2/b56",
     "src/Menu/owner_info_scene.c": "1.2/b56",
+    "src/Script/event_message_screen.c": "1.2/b56",
 }
 # Flags from CC_FLAGS that sources under these paths must not get.
 PATH_DROP_FLAGS = {

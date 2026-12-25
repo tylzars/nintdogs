@@ -13,7 +13,7 @@
 #include "ov011/code_0215a0a0_ov011.h"
 #include "ov012/code_0215a0a0_ov012.h"
 #include "ov013/code_0215a0a0_ov013.h"
-#include "ov014/code_0215a0a0_ov014.h"
+#include "Script/event_message_screen.h"
 #include "ov015/code_0215a0a0_ov015.h"
 #include "ov016/code_0215a0a0_ov016.h"
 #include "ov017/code_0215a0a0_ov017.h"

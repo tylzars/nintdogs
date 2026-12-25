@@ -3,12 +3,12 @@
 #include "code_0208e824.h"
 #include "Camera/field_camera_control.h"
 #include "main/code_020f48ec.h"
-#include "main/code_020f6cd8.h"
-#include "main/code_020f7694.h"
+#include "Script/script_tag_text.h"
+#include "Script/script_message_branches.h"
 #include "Menu/kept_button_slides.h"
 #include "Contest/dog_show_trick_result.h"
 #include "Menu/console_scene_switching.h"
-#include "main/code_020f6a4c.h"
+#include "Script/opening_scene.h"
 
 #define TALK_KIND_NONE 0
 

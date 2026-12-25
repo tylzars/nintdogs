@@ -1,7 +1,7 @@
 #include "Menu/info_screen_scene.h"
 #include "code_0200658c.h"
 #include "Menu/console_frame_update.h"
-#include "main/code_020f6cd8.h"
+#include "Script/script_tag_text.h"
 #include "Menu/console_file_lookup.h"
 #include "Menu/console_scene_switching.h"
 

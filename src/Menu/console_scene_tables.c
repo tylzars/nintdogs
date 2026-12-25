@@ -31,7 +31,7 @@
 #include "main/code_0210a4f4.h"
 #include "Menu/keyboard_layout_setup.h"
 #include "Contest/agility_map_scene.h"
-#include "main/code_020f7694.h"
+#include "Script/script_message_branches.h"
 
 struct ArchiveName gConsoleArchiveNames[73] = {
     {1, "icon_item_toy"},

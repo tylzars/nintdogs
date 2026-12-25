@@ -1,12 +1,12 @@
 #pragma once
 
 #include "Hotel/hotel_select_scene.h"
-#include "main/code_020cc580.h"
+#include "Script/script_window_text.h"
 #include "Menu/console_resource_loading.h"
 #include "main/code_020f2664.h"
 #include "Menu/keep_button_update.h"
 #include "Menu/console_scene_requests.h"
-#include "main/code_020f9db8.h"
+#include "Script/script_scene_update.h"
 #include "Menu/panel_switching.h"
 #include "Menu/clock_face_files.h"
 #include "Menu/keyboard_roman_input.h"

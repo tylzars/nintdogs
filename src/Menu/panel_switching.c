@@ -9,7 +9,7 @@
 #include "Contest/dog_show_judge_panel.h"
 #include "Contest/dog_show_point_panel.h"
 #include "Contest/agility_point_panel.h"
-#include "main/code_02109614.h"
+#include "Script/script_next_button.h"
 #include "cpu_halfword_copy_clear.h"
 
 struct PanelHandlers *gPanels[14] = {&gEmptyPanelHandlers,

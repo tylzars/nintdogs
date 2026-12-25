@@ -6,7 +6,7 @@
 #include "main/code_020ed0ac.h"
 #include "Menu/console_frame_update.h"
 #include "main/code_020f18dc.h"
-#include "main/code_020f8248.h"
+#include "Script/live_test_scene_setup.h"
 #include "Contest/dog_show_trick_result.h"
 #include "Menu/console_scene_switching.h"
 

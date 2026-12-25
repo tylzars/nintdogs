@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/code_020cbf5c.h"
+#include "Script/script_window_flow.h"
 
 struct MessageFile;
 

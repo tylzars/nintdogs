@@ -2,7 +2,7 @@
 
 #include "sound_archive_setup.h"
 #include "main/code_020cba04.h"
-#include "main/code_020cc580.h"
+#include "Script/script_window_text.h"
 
 struct EventMessageScreen {
     /* 000 */ s16 mSelectedChoice;

@@ -1,4 +1,4 @@
-#include "main/code_020f8248.h"
+#include "Script/live_test_scene_setup.h"
 #include "Menu/console_scene_switching.h"
 #include "main/code_020f18dc.h"
 #include "Menu/kept_button_slides.h"

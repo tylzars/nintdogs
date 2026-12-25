@@ -3712,18 +3712,18 @@ src/main/code_020cbdac.c:
     .bss        start:0x02159e30 end:0x02159e34
 
 // provisional: file name and boundaries
-src/main/code_020cbf5c.c:
+src/Script/script_window_flow.c:
     complete
     .text       start:0x020cbf5c end:0x020cc580
     .rodata     start:0x02130da4 end:0x02130dbc
 
 // provisional: file name and boundaries
-src/main/code_020cc580.c:
+src/Script/script_window_text.c:
     complete
     .text       start:0x020cc580 end:0x020cce14
 
 // provisional: file name and boundaries
-src/main/code_020cce14.c:
+src/Script/script_window_init.c:
     complete
     .text       start:0x020cce14 end:0x020cd01c
 
@@ -4175,31 +4175,31 @@ src/main/code_020f48ec.c:
     .text       start:0x020f48ec end:0x020f4f70
 
 // provisional: file name and boundaries
-src/main/code_020f4f70.c:
+src/Script/script_line_start.c:
     complete
     .text       start:0x020f4f70 end:0x020f66a4
 
 // provisional: file name and boundaries
-src/main/code_020f66a4.c:
+src/Script/script_message_commands.c:
     complete
     .text       start:0x020f66a4 end:0x020f6a4c
     .data       start:0x02144d1c end:0x02144d50
 
 // provisional: file name and boundaries
-src/main/code_020f6a4c.c:
+src/Script/opening_scene.c:
     complete
     .text       start:0x020f6a4c end:0x020f6cd8
     .data       start:0x02144d50 end:0x02144dc8
 
 // provisional: file name and boundaries
-src/main/code_020f6cd8.c:
+src/Script/script_tag_text.c:
     complete
     .text       start:0x020f6cd8 end:0x020f7694
     .data       start:0x02144dc8 end:0x02144df8
     .bss        start:0x02159ec0 end:0x0215a008
 
 // provisional: file name and boundaries
-src/main/code_020f7694.c:
+src/Script/script_message_branches.c:
     complete
     .text       start:0x020f7694 end:0x020f7be8
     .data       start:0x02144df8 end:0x02144e2c
@@ -4210,7 +4210,7 @@ src/main/code_020f7be8.c:
     .text       start:0x020f7be8 end:0x020f8248
 
 // provisional: file name and boundaries
-src/main/code_020f8248.c:
+src/Script/live_test_scene_setup.c:
     complete
     .text       start:0x020f8248 end:0x020f83fc
     .data       start:0x02144e2c end:0x02144ea4
@@ -4241,7 +4241,7 @@ src/Contest/dog_show_trick_result.c:
     .text       start:0x020f9bd4 end:0x020f9db8
 
 // provisional: file name and boundaries
-src/main/code_020f9db8.c:
+src/Script/script_scene_update.c:
     complete
     .text       start:0x020f9db8 end:0x020fad68
     .data       start:0x02144ea4 end:0x02144f5c
@@ -4506,7 +4506,7 @@ src/Contest/agility_point_panel.c:
     .data       start:0x0214736c end:0x02147580
 
 // provisional: file name and boundaries
-src/main/code_02109614.c:
+src/Script/script_next_button.c:
     complete
     .text       start:0x02109614 end:0x021099f4
     .data       start:0x02147580 end:0x021475ec

@@ -1,4 +1,4 @@
-#include "main/code_020f6a4c.h"
+#include "Script/opening_scene.h"
 #include "Menu/console_frame_update.h"
 #include "Menu/console_file_lookup.h"
 #include "Menu/console_scene_switching.h"

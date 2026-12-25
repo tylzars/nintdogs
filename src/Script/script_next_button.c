@@ -1,4 +1,4 @@
-#include "main/code_02109614.h"
+#include "Script/script_next_button.h"
 #include "code_0200658c.h"
 #include "main/code_020f48ec.h"
 #include "Menu/console_file_lookup.h"

@@ -4,7 +4,7 @@
 #include "Save/owner_profile_settings.h"
 #include "main/code_020f18dc.h"
 #include "Menu/keep_item_display.h"
-#include "main/code_020f6cd8.h"
+#include "Script/script_tag_text.h"
 #include "Graphics/cell_priority_reset.h"
 #include "vram_transfer_queue.h"
 #include "Menu/console_scene_tables.h"

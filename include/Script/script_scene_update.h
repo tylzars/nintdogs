@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Field/tutorial_start_states.h"
-#include "main/code_020f66a4.h"
+#include "Script/script_message_commands.h"
 #include "code_02002e40.h"
 
 struct DogShowRoundDoneRequest {

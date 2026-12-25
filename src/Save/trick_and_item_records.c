@@ -1,7 +1,7 @@
 #include "clock_offset_getter.h"
 #include "mac_address_getter.h"
 #include "Item/item_object_manager.h"
-#include "main/code_020cce14.h"
+#include "Script/script_window_init.h"
 #include "Save/save_time_stamps.h"
 #include "Item/item_icons_and_counts.h"
 #include "owner_info_getter.h"
