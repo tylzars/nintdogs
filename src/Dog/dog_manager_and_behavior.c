@@ -15,7 +15,7 @@
 #include "Item/lead_and_collar.h"
 #include "Contest/agility_run_control.h"
 #include "matrix_transpose.h"
-#include "code_02094d9c.h"
+#include "Trick/voice_recognizer.h"
 #include "fixed_arctangent.h"
 #include "Save/unlock_reward_records.h"
 #include "Item/worn_accessories.h"

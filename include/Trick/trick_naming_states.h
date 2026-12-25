@@ -2,7 +2,7 @@
 
 #include "Dog/dog_manager_and_behavior.h"
 #include "System/clock_and_touch.h"
-#include "main/code_020eae58.h"
+#include "Trick/tutorial_field_states.h"
 
 struct FieldControl;
 

@@ -1,6 +1,6 @@
-#include "code_02094890.h"
+#include "Trick/voice_dictionary_matcher.h"
 #include "fixed_divide_and_inverse.h"
-#include "code_02093754.h"
+#include "Trick/voice_envelope_scoring.h"
 #include "terminate_by_endless_halt.h"
 #include "fixed_divide_and_square_root.h"
 #include "sin_cos_table.h"

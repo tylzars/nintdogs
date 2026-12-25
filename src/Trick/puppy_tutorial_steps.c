@@ -1,4 +1,4 @@
-#include "main/code_020eb0d8.h"
+#include "Trick/puppy_tutorial_steps.h"
 #include "Dog/dog_particle_emitters.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "Sound/sound_effect_players.h"

@@ -1,4 +1,4 @@
-#include "main/code_020ea53c.h"
+#include "Trick/trick_naming_states.h"
 #include "Save/trick_and_item_records.h"
 #include "Save/save_block_loading.h"
 #include "System/overlay_and_font_loading.h"

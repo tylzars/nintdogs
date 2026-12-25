@@ -8,7 +8,7 @@
 #include "main/code_020e5be4.h"
 #include "Field/item_and_message_states.h"
 #include "House/home_field_states.h"
-#include "main/code_020ea53c.h"
+#include "Trick/trick_naming_states.h"
 #include "Field/field_info_states.h"
 #include "Menu/console_scene_requests.h"
 #include "Menu/kept_button_slides.h"

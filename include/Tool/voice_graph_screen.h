@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02093754.h"
+#include "Trick/voice_envelope_scoring.h"
 
 #define SLOT_GRAPH_MIC_IDLE 0
 #define SLOT_GRAPH_MIC_RECORD 1

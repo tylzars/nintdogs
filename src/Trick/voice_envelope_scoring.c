@@ -1,7 +1,7 @@
-#include "code_02093754.h"
-#include "code_02093e00.h"
+#include "Trick/voice_envelope_scoring.h"
+#include "Trick/voice_input_spectrum.h"
 #include "fixed_divide_and_inverse.h"
-#include "main/code_02092f14.h"
+#include "Trick/voice_band_analysis.h"
 
 static inline void CountLoudPeaks_inline(s32 peak, u32 *loudCount, s32 *fullCount) {
     if (peak >= 0x3fff) {

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02093e00.h"
+#include "Trick/voice_input_spectrum.h"
 #include "sound_archive_setup.h"
 
 // Capture states of the voice recognizer (gVoiceState)

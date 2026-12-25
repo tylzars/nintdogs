@@ -1,8 +1,8 @@
-#include "code_02094890.h"
+#include "Trick/voice_dictionary_matcher.h"
 #include "expanded_heap_block_allocation.h"
 #include "card_common_init.h"
-#include "code_0209295c.h"
-#include "code_02093754.h"
+#include "Trick/voice_band_scoring.h"
+#include "Trick/voice_envelope_scoring.h"
 #include "heap_expanded_allocator.h"
 
 #pragma explicit_zero_data off

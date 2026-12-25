@@ -7,7 +7,7 @@
 #include "card_pullout_callback_set.h"
 #include "palette_obj_oam_loading.h"
 #include "Sound/sound_effect_players.h"
-#include "code_02094d9c.h"
+#include "Trick/voice_recognizer.h"
 #include "Item/item_object_manager.h"
 #include "code_020c089c.h"
 #include "Input/mic_and_key_input.h"

@@ -5,7 +5,7 @@
 #include "sound_archive_sequence_start.h"
 #include "Sound/sound_setup_and_voices.h"
 #include "Dog/dog_sound_reactions.h"
-#include "code_02094d9c.h"
+#include "Trick/voice_recognizer.h"
 #include "vector_distance.h"
 #include "Sound/area_sound_table.h"
 #include "Sound/item_sound_kind_table.h"

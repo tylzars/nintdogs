@@ -1,8 +1,8 @@
-#include "main/code_02092f14.h"
+#include "Trick/voice_band_analysis.h"
 #include "fixed_divide_and_inverse.h"
 #include "terminate_by_endless_halt.h"
-#include "code_02093754.h"
-#include "code_02093e00.h"
+#include "Trick/voice_envelope_scoring.h"
+#include "Trick/voice_input_spectrum.h"
 
 void ComputeVoiceBandLevels(struct VoicePattern *pattern, s16 *samples, u32 sampleCount) {
     s32 bandPeaks[8];

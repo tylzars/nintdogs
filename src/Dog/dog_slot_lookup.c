@@ -1,7 +1,7 @@
 #include "Dog/dog_slot_lookup.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "Input/mic_sample_buffer.h"
-#include "code_02094d9c.h"
+#include "Trick/voice_recognizer.h"
 #include "Save/walk_hotel_friend_records.h"
 #include "Save/trick_and_item_records.h"
 #include "tick_counter_timer_reservation.h"

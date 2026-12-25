@@ -2970,35 +2970,35 @@ src/Dog/dog_music_cue_actions.c:
     .text       start:0x020927e0 end:0x0209295c
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_0209295c.c:
+src/Trick/voice_band_scoring.c:
     complete
     .text       start:0x0209295c end:0x02092f14
 
 // provisional: file name and boundaries
-src/main/code_02092f14.c:
+src/Trick/voice_band_analysis.c:
     complete
     .text       start:0x02092f14 end:0x02093754
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_02093754.c:
+src/Trick/voice_envelope_scoring.c:
     complete
     .text       start:0x02093754 end:0x02093e00
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_02093e00.c:
+src/Trick/voice_input_spectrum.c:
     complete
     .text       start:0x02093e00 end:0x02094890
     .dtcm       start:0x027c005c end:0x027c07e0
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_02094890.c:
+src/Trick/voice_dictionary_matcher.c:
     complete
     .text       start:0x02094890 end:0x02094d9c
     .data       start:0x0213d16c end:0x0213d170
     .bss        start:0x021545d8 end:0x021545e4
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_02094d9c.c:
+src/Trick/voice_recognizer.c:
     complete
     .text       start:0x02094d9c end:0x02097004
     .data       start:0x0213d170 end:0x0213d1a0
@@ -3042,7 +3042,7 @@ src/Sound/voice_clip_recording.c:
     .bss        start:0x02154e20 end:0x02154ef0
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_02099660.c:
+src/Trick/voice_recognize_thread.c:
     complete
     .text       start:0x02099660 end:0x02099c68
     .bss        start:0x02154ef0 end:0x021555e8
@@ -3151,7 +3151,7 @@ src/Hotel/hotel_dog_picking.c:
     .text       start:0x020a3908 end:0x020a3d38
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020a3d38.c:
+src/Trick/trick_list_scene.c:
     complete
     .text       start:0x020a3d38 end:0x020a479c
     .data       start:0x0213e4dc end:0x0213e5f8
@@ -4041,7 +4041,7 @@ src/House/home_field_states.c:
     .data       start:0x021445e4 end:0x021445f0
 
 // provisional: file name and boundaries
-src/main/code_020ea53c.c:
+src/Trick/trick_naming_states.c:
     complete
     .text       start:0x020ea53c end:0x020eacb8
     .data       start:0x021445f0 end:0x021445f4
@@ -4052,12 +4052,12 @@ src/Hotel/hotel_and_kennel_work.c:
     .text       start:0x020eacb8 end:0x020eae58
 
 // provisional: file name and boundaries
-src/main/code_020eae58.c:
+src/Trick/tutorial_field_states.c:
     complete
     .text       start:0x020eae58 end:0x020eb0d8
 
 // provisional: file name and boundaries
-src/main/code_020eb0d8.c:
+src/Trick/puppy_tutorial_steps.c:
     complete
     .text       start:0x020eb0d8 end:0x020ec1ec
 

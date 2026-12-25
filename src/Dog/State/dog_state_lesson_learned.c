@@ -1,6 +1,6 @@
 #include "Dog/dog_particle_emitters.h"
 #include "Camera/field_camera_creation.h"
-#include "main/code_020ea53c.h"
+#include "Trick/trick_naming_states.h"
 #include "registers.h"
 #include "Field/field_state_control.h"
 #include "Field/field_items_and_touch.h"

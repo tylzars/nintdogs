@@ -6,7 +6,7 @@
 #include "graphics_init_and_modes.h"
 #include "vram_bank_reset.h"
 #include "vram_bank_assign.h"
-#include "code_02094d9c.h"
+#include "Trick/voice_recognizer.h"
 #include "Camera/field_camera_creation.h"
 #include "Save/save_time_stamps.h"
 #include "Save/save_block_loading.h"

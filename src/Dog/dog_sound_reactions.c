@@ -4,8 +4,8 @@
 #include "Sound/sound_setup_and_voices.h"
 #include "Sound/sound_effect_players.h"
 #include "Dog/dog_music_cue_actions.h"
-#include "code_0209295c.h"
-#include "code_02094d9c.h"
+#include "Trick/voice_band_scoring.h"
+#include "Trick/voice_recognizer.h"
 #include "Sound/area_sound_table.h"
 
 const u8 gVariantAmbientSeqArcNos[8] = {0x53, 0x54, 0x57, 0x58, 0x55, 0x56, 0x55, 0x55};

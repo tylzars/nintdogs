@@ -1,5 +1,5 @@
 #include "Dog/State/dog_state_lesson_unlearned.h"
-#include "main/code_020ea53c.h"
+#include "Trick/trick_naming_states.h"
 #include "Dog/State/dog_state_lesson_failed.h"
 
 void UpdateDogLessonLearnedSleepLeftA(struct DogObject *dog) {

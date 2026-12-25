@@ -3,7 +3,7 @@
 #include "Input/key_state_and_streams.h"
 #include "System/debug_monitor.h"
 #include "Input/mic_blow_detection.h"
-#include "code_02094d9c.h"
+#include "Trick/voice_recognizer.h"
 #include "Dog/dog_slot_lookup.h"
 
 #define MIC_RECOGNIZER_WORK_SIZE 0xe800

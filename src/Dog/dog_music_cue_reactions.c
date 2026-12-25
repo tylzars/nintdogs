@@ -3,7 +3,7 @@
 #include "Sound/sound_setup_and_voices.h"
 #include "Dog/dog_sound_reactions.h"
 #include "Dog/dog_music_cue_actions.h"
-#include "code_02094d9c.h"
+#include "Trick/voice_recognizer.h"
 #include "Camera/field_camera_control.h"
 #include "Field/field_state_control.h"
 

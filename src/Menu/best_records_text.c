@@ -10,7 +10,7 @@
 #include "Menu/item_group_scene.h"
 #include "Item/item_icons_and_counts.h"
 #include "Menu/best_records_setup.h"
-#include "ov001/code_0215ae1c.h"
+#include "Trick/training_book_pages.h"
 
 const u8 gBestRecordsScoreLabelIds[4] = {4, 5, 6, 7};
 

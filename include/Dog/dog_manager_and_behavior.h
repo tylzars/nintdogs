@@ -4,7 +4,7 @@
 #include "Save/dog_save_records.h"
 #include "System/game_loop_field_setup.h"
 #include "Sound/dog_sound_playback.h"
-#include "code_02093754.h"
+#include "Trick/voice_envelope_scoring.h"
 #include "Sound/tune_recorder_and_matching.h"
 #include "Field/field_mode_work.h"
 #include "Dog/State/dog_state_lesson_learned.h"

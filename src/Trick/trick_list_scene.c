@@ -1,4 +1,4 @@
-#include "code_020a3d38.h"
+#include "Trick/trick_list_scene.h"
 #include "Hotel/hotel_dog_picking.h"
 #include "System/frame_loop_and_fading.h"
 #include "Dog/dog_manager_and_behavior.h"

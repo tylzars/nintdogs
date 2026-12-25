@@ -15,7 +15,7 @@
 #include "Contest/agility_run_states.h"
 #include "main/code_020e8504.h"
 #include "Field/item_and_message_states.h"
-#include "main/code_020ea53c.h"
+#include "Trick/trick_naming_states.h"
 #include "Hotel/hotel_and_kennel_work.h"
 #include "Field/tutorial_start_states.h"
 #include "Field/field_info_states.h"

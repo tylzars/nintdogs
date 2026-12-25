@@ -1,8 +1,8 @@
-#include "code_02099660.h"
+#include "Trick/voice_recognize_thread.h"
 #include "thread_creation_and_scheduling.h"
 #include "Input/mic_sample_buffer.h"
-#include "code_02094d9c.h"
-#include "code_02093754.h"
+#include "Trick/voice_recognizer.h"
+#include "Trick/voice_envelope_scoring.h"
 #include "Sound/voice_sample_codec.h"
 
 s32 gMicWaveSampleLimit;

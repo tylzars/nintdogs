@@ -1,5 +1,5 @@
 #include "Dog/State/dog_state_turning_lesson.h"
-#include "main/code_020ea53c.h"
+#include "Trick/trick_naming_states.h"
 
 static inline void UpdateDogPoseState_inline(struct DogObject *dog, s32 learnedState, s32 animId, s32 twistAngle,
                                              s32 pose) {

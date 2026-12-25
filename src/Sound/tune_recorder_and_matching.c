@@ -2,7 +2,7 @@
 #include "Dog/dog_manager_and_behavior.h"
 #include "bounded_string_print.h"
 #include "file_open_read_and_seek.h"
-#include "code_02094d9c.h"
+#include "Trick/voice_recognizer.h"
 
 #define TUNE_NOTE_GAP_NONE 0xffff
 

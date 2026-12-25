@@ -4,7 +4,7 @@
 #include "archive_file_address.h"
 #include "Dog/dog_archive_streaming.h"
 #include "Shop/shop_screen.h"
-#include "ov001/code_0215a0a0_ov001.h"
+#include "Trick/training_book_screen.h"
 #include "Title/warning_screen.h"
 #include "ov007/code_0215d0ec.h"
 #include "Tool/wink_viewer.h"

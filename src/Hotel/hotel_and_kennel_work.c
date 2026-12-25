@@ -1,5 +1,5 @@
 #include "Hotel/hotel_and_kennel_work.h"
-#include "main/code_020ea53c.h"
+#include "Trick/trick_naming_states.h"
 #include "System/game_heap_helpers.h"
 #include "System/frame_loop_and_fading.h"
 #include "Field/field_frame_loop.h"

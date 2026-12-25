@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02094890.h"
+#include "Trick/voice_dictionary_matcher.h"
 
 struct MicBlowResult;
 struct MicRecognizer;

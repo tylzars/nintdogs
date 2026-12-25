@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02093754.h"
+#include "Trick/voice_envelope_scoring.h"
 
 struct DogSaveData;
 struct RTCDate;

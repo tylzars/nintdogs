@@ -5,7 +5,7 @@
 #include "vector_add_subtract_dot.h"
 #include "texture_pattern_anim_names.h"
 #include "archive_file_address.h"
-#include "code_02099660.h"
+#include "Trick/voice_recognize_thread.h"
 #include "Item/item_update_and_draw.h"
 #include "Item/held_item_motion.h"
 #include "Item/held_item_swing.h"

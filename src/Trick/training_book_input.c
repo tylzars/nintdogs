@@ -1,11 +1,11 @@
-#include "ov001/code_0215a99c.h"
+#include "Trick/training_book_input.h"
 #include "System/frame_loop_and_fading.h"
 #include "System/debug_monitor.h"
 #include "layout_rect_hit_test.h"
 #include "Sound/music_and_jingles.h"
 #include "Sound/sound_effect_players.h"
 #include "Menu/kept_button_slides.h"
-#include "ov001/code_0215ae1c.h"
+#include "Trick/training_book_pages.h"
 #include "Menu/console_scene_switching.h"
 
 void UpdateTrainingState(void) {

@@ -25,7 +25,7 @@
 #include "Shop/recycle_group_scene.h"
 #include "Hotel/dog_hotel_top_scene.h"
 #include "Menu/dog_info_setup.h"
-#include "code_020a3d38.h"
+#include "Trick/trick_list_scene.h"
 #include "Menu/friend_list_scene.h"
 #include "Title/title_scene.h"
 #include "main/code_0210a4f4.h"
