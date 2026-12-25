@@ -26,10 +26,10 @@ void UpdatePianoItemSound(struct ItemObject *item) {
 }
 
 s32 GetPianoCameraDog(struct ItemObject *item) {
-    struct PianoWork *v1;
+    struct PianoWork *work;
 
-    v1 = item->mWork;
-    return v1->mCameraDogIndex;
+    work = item->mWork;
+    return work->mCameraDogIndex;
 }
 
 void InitBallCItem(struct ItemObject *item, NNSFndHeapHandle heap) {

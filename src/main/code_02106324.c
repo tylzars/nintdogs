@@ -48,20 +48,20 @@ void InitHomeScene(struct HomeScene *homeScene) {
     struct Console *system;
     s32 count;
     s32 *hasDog;
-    s32 v13;
-    NceData *v11;
-    struct CellLayout *v12;
-    struct LabelLayout *v14;
-    s32 v18;
-    void *v23;
-    void *v24;
-    struct DogSaveData *v25;
-    s32 v26;
-    BOOL v30;
-    struct TouchButton *v27;
-    void *v31;
-    struct DogSaveData *v32;
-    s32 v33;
+    s32 i;
+    NceData *cellData;
+    struct CellLayout *cellLayout;
+    struct LabelLayout *labelLayout;
+    s32 boxIndex;
+    void *dog;
+    void *dogName;
+    struct DogSaveData *dogData;
+    s32 slot;
+    BOOL isButtonShown;
+    struct TouchButton *button;
+    void *buttonDog;
+    struct DogSaveData *buttonDogData;
+    s32 unlockLevel;
 
     unlock = &homeScene->mStatus;
     LoadConsoleArchive(0x1b);
@@ -101,24 +101,24 @@ void InitHomeScene(struct HomeScene *homeScene) {
     homeScene->mWindowResetPending = TRUE;
     InitHomeButtons(homeScene);
     ResetTextBoxes();
-    v11 = GetLayerNceData(2);
-    v12 = GetLayerCellLayout(2);
-    v14 = GetLayerLabelLayout(2);
-    for (v13 = 0; v13 < 3; v13++) {
-        v18 = FindOrCreateObjTextBox(0, v11, v12, v13 + 0x17, gConsole->mObjCharOffsets[2]);
-        FillObjTextBox(v18, 0);
-        SetObjTextBoxPalette(0, v18, 0xe);
+    cellData = GetLayerNceData(2);
+    cellLayout = GetLayerCellLayout(2);
+    labelLayout = GetLayerLabelLayout(2);
+    for (i = 0; i < 3; i++) {
+        boxIndex = FindOrCreateObjTextBox(0, cellData, cellLayout, i + 0x17, gConsole->mObjCharOffsets[2]);
+        FillObjTextBox(boxIndex, 0);
+        SetObjTextBoxPalette(0, boxIndex, 0xe);
     }
-    for (v13 = 0; v13 < 3; v13++) {
-        v23 = GetDogObject((s16) v13);
-        if (v23 != NULL && (v24 = GetDogNameText(v23)) != NULL) {
-            v25 = GetDogSaveData(v23);
-            if (v25->mOwnerID.mFirstWord == 0xffff && v25->mOwnerID.mSecondWord == 0xffff) {
-                PrintTextBox(0, v14, v13 + 0x17, v13 + 3, v24);
-            } else if (IsOwnDog(v25)) {
-                PrintTextBox(0, v14, v13 + 0x17, v13, v24);
+    for (i = 0; i < 3; i++) {
+        dog = GetDogObject((s16) i);
+        if (dog != NULL && (dogName = GetDogNameText(dog)) != NULL) {
+            dogData = GetDogSaveData(dog);
+            if (dogData->mOwnerID.mFirstWord == 0xffff && dogData->mOwnerID.mSecondWord == 0xffff) {
+                PrintTextBox(0, labelLayout, i + 0x17, i + 3, dogName);
+            } else if (IsOwnDog(dogData)) {
+                PrintTextBox(0, labelLayout, i + 0x17, i, dogName);
             } else {
-                PrintTextBox(0, v14, v13 + 0x17, v13 + 6, v24);
+                PrintTextBox(0, labelLayout, i + 0x17, i + 6, dogName);
             }
         }
     }
@@ -141,35 +141,35 @@ void InitHomeScene(struct HomeScene *homeScene) {
     SetCellVisible(2, 9, TRUE);
     SetCellVisible(2, 0xa, FALSE);
     ShowHomeDogCells(homeScene);
-    v27 = homeScene->mDogInfoButtons;
-    for (v26 = 0; v26 < 3; v26++) {
-        v30 = FALSE;
-        v31 = GetDogObject((s16) v26);
-        if (v31 != NULL) {
-            v32 = GetDogSaveData(v31);
-            if (v32->mName[0] != 0) {
-                if (IsOwnDog(v32)) {
-                    v30 = TRUE;
-                } else if (v32->mOwnerID.mFirstWord != 0xffff || v32->mOwnerID.mSecondWord != 0xffff) {
-                    v30 = TRUE;
+    button = homeScene->mDogInfoButtons;
+    for (slot = 0; slot < 3; slot++) {
+        isButtonShown = FALSE;
+        buttonDog = GetDogObject((s16) slot);
+        if (buttonDog != NULL) {
+            buttonDogData = GetDogSaveData(buttonDog);
+            if (buttonDogData->mName[0] != 0) {
+                if (IsOwnDog(buttonDogData)) {
+                    isButtonShown = TRUE;
+                } else if (buttonDogData->mOwnerID.mFirstWord != 0xffff || buttonDogData->mOwnerID.mSecondWord != 0xffff) {
+                    isButtonShown = TRUE;
                 }
             }
         }
-        if (v30) {
-            SetCellVisible(2, (u16) (v26 + 0x1a), FALSE);
+        if (isButtonShown) {
+            SetCellVisible(2, (u16) (slot + 0x1a), FALSE);
         } else {
-            HideButton(v27);
-            SetCellVisible(2, (u16) (v26 + 0x17), FALSE);
+            HideButton(button);
+            SetCellVisible(2, (u16) (slot + 0x17), FALSE);
         }
-        v27++;
+        button++;
     }
     ResetKeepButtons();
     HideMoneyCounter();
     if (gConsole->mMode != 0) {
         return;
     }
-    v33 = unlock->mUnlockLevel;
-    switch (v33) {
+    unlockLevel = unlock->mUnlockLevel;
+    switch (unlockLevel) {
         default:
             return;
         case 0:

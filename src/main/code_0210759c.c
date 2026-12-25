@@ -41,22 +41,22 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
     void *objBank;
     NNSG2dBinaryFileHeader *palette;
     NNSG2dBinaryFileHeader *labels;
-    s32 v9;
-    NceData *v7;
-    struct CellLayout *v8;
-    struct LabelLayout *v10;
-    s32 v14;
-    s32 v15;
-    void *v18;
-    s32 v19;
-    struct Console *v22;
-    s32 v23;
-    struct ClockState *v24;
-    s32 v25;
-    s32 v26;
-    struct Console *v27;
-    s32 v28;
-    s32 v29;
+    s32 i;
+    NceData *cellData;
+    struct CellLayout *cellLayout;
+    struct LabelLayout *labelLayout;
+    s32 boxIndex;
+    s32 slot;
+    void *dogName;
+    s32 dogSlot;
+    struct Console *system;
+    s32 year;
+    struct ClockState *clockState;
+    s32 isAnalog;
+    s32 isDigital;
+    struct Console *console;
+    s32 mode;
+    s32 unlockLevel;
 
     LoadConsoleArchive(0x1c);
     if (gConsole->mMode == 3) {
@@ -78,60 +78,60 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
     SetLayerCellPriorities(2, 2);
     clockScene->mStateFrames = 0;
     ResetTextBoxes();
-    v7 = GetLayerNceData(2);
-    v8 = GetLayerCellLayout(2);
-    v10 = GetLayerLabelLayout(2);
-    for (v9 = 0; v9 < 3; v9++) {
-        v14 = FindOrCreateObjTextBox(0, v7, v8, v9 + 0xa, gConsole->mObjCharOffsets[2]);
-        FillObjTextBox(v14, 0);
-        SetObjTextBoxPalette(0, v14, 0xe);
+    cellData = GetLayerNceData(2);
+    cellLayout = GetLayerCellLayout(2);
+    labelLayout = GetLayerLabelLayout(2);
+    for (i = 0; i < 3; i++) {
+        boxIndex = FindOrCreateObjTextBox(0, cellData, cellLayout, i + 0xa, gConsole->mObjCharOffsets[2]);
+        FillObjTextBox(boxIndex, 0);
+        SetObjTextBoxPalette(0, boxIndex, 0xe);
     }
-    for (v15 = 0; v15 < 3; v15++) {
-        v18 = GetDogName((s16) v15);
-        if (v18 != NULL) {
-            if (IsHomeClockNotOwnDog(v15)) {
-                PrintTextBox(0, v10, v15 + 0xa, v15 + 3, v18);
+    for (slot = 0; slot < 3; slot++) {
+        dogName = GetDogName((s16) slot);
+        if (dogName != NULL) {
+            if (IsHomeClockNotOwnDog(slot)) {
+                PrintTextBox(0, labelLayout, slot + 0xa, slot + 3, dogName);
             } else {
-                PrintTextBox(0, v10, v15 + 0xa, v15, v18);
+                PrintTextBox(0, labelLayout, slot + 0xa, slot, dogName);
             }
         }
     }
-    for (v19 = 0; v19 < 3; v19++) {
-        if (GetDogObject((s16) v19) != NULL) {
-            SetCellListVisible(2, gClockDogCellLists[v19], TRUE);
-            SetCellListVisible(2, gClockNoDogCellLists[v19], FALSE);
-            if (IsHomeClockNotOwnDog(v19)) {
-                SetCellPalette(2, (u16) (v19 + 4), 2);
+    for (dogSlot = 0; dogSlot < 3; dogSlot++) {
+        if (GetDogObject((s16) dogSlot) != NULL) {
+            SetCellListVisible(2, gClockDogCellLists[dogSlot], TRUE);
+            SetCellListVisible(2, gClockNoDogCellLists[dogSlot], FALSE);
+            if (IsHomeClockNotOwnDog(dogSlot)) {
+                SetCellPalette(2, (u16) (dogSlot + 4), 2);
             }
         } else {
-            SetCellListVisible(2, gClockDogCellLists[v19], FALSE);
-            SetCellListVisible(2, gClockNoDogCellLists[v19], TRUE);
+            SetCellListVisible(2, gClockDogCellLists[dogSlot], FALSE);
+            SetCellListVisible(2, gClockNoDogCellLists[dogSlot], TRUE);
         }
     }
-    v22 = gConsole;
-    v23 = v22->mClock.mNow.mDateHour.mYear;
-    v24 = &v22->mClock;
-    InitNumberDisplay(&clockScene->mYearDigits, 2, 0x15, 0x20, 4, v23, FALSE, 0);
-    InitNumberDisplay(&clockScene->mMonthDigits, 2, 0x15, 0x24, 2, v24->mNow.mDateHour.mMonth, FALSE, 0);
-    InitNumberDisplay(&clockScene->mDayDigits, 2, 0x15, 0x27, 2, v24->mNow.mDateHour.mDay, FALSE, 0);
-    InitNumberDisplay(&clockScene->mHourDigits, 2, 0x15, 0x29, 2, v24->mNow.mDateHour.mHour, FALSE, 0);
-    InitNumberDisplay(&clockScene->mMinuteDigits, 2, 0x15, 0x2c, 2, v24->mNow.mMinute, FALSE, 0);
+    system = gConsole;
+    year = system->mClock.mNow.mDateHour.mYear;
+    clockState = &system->mClock;
+    InitNumberDisplay(&clockScene->mYearDigits, 2, 0x15, 0x20, 4, year, FALSE, 0);
+    InitNumberDisplay(&clockScene->mMonthDigits, 2, 0x15, 0x24, 2, clockState->mNow.mDateHour.mMonth, FALSE, 0);
+    InitNumberDisplay(&clockScene->mDayDigits, 2, 0x15, 0x27, 2, clockState->mNow.mDateHour.mDay, FALSE, 0);
+    InitNumberDisplay(&clockScene->mHourDigits, 2, 0x15, 0x29, 2, clockState->mNow.mDateHour.mHour, FALSE, 0);
+    InitNumberDisplay(&clockScene->mMinuteDigits, 2, 0x15, 0x2c, 2, clockState->mNow.mMinute, FALSE, 0);
     SetCellVisible(2, 0x1f, FALSE);
-    v25 = IsClockStyleA();
-    SetCellListVisible(2, gClockAnalogCells, v25);
-    v26 = v25 == 0;
-    SetCellListVisible(2, gClockDigitalCells, v26);
+    isAnalog = IsClockStyleA();
+    SetCellListVisible(2, gClockAnalogCells, isAnalog);
+    isDigital = isAnalog == 0;
+    SetCellListVisible(2, gClockDigitalCells, isDigital);
     ResetKeepButtons();
     HideMoneyCounter();
-    v27 = gConsole;
-    v28 = v27->mMode;
-    if (v28 != 0) {
-        if (v28 == 4) {
-            v27->mKeep.mOtherButtonsHidden = FALSE;
+    console = gConsole;
+    mode = console->mMode;
+    if (mode != 0) {
+        if (mode == 4) {
+            console->mKeep.mOtherButtonsHidden = FALSE;
         }
     } else {
-        v29 = GetHomeUnlockLevel();
-        switch (v29) {
+        unlockLevel = GetHomeUnlockLevel();
+        switch (unlockLevel) {
             case 0:
             case 1:
                 gConsole->mKeep.mOtherButtonsHidden = TRUE;

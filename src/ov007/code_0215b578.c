@@ -170,17 +170,17 @@ void ReceiveRelayData(s32 aid, u8 *data, s32 size) {
 }
 
 static inline void SendRelayParentData(void) {
-    u16 v1;
+    u16 size;
 
-    v1 = WBT_MpParentSendHook(gRelayP2pWork->mMpSendBuffer, 0x200);
-    SendP2pParentData(gRelayP2pWork->mMpSendBuffer, v1);
+    size = WBT_MpParentSendHook(gRelayP2pWork->mMpSendBuffer, 0x200);
+    SendP2pParentData(gRelayP2pWork->mMpSendBuffer, size);
 }
 
 static inline void SendRelayChildData(void) {
-    u16 v1;
+    u16 size;
 
-    v1 = WBT_MpChildSendHook(gRelayP2pWork->mMpSendBuffer, 0x200);
-    SendP2pChildData(gRelayP2pWork->mMpSendBuffer, v1);
+    size = WBT_MpChildSendHook(gRelayP2pWork->mMpSendBuffer, 0x200);
+    SendP2pChildData(gRelayP2pWork->mMpSendBuffer, size);
 }
 
 static inline void SendRelayData(s32 state) {
@@ -583,7 +583,7 @@ BOOL StartP2pAsChild(void) {
     return TRUE;
 }
 
-void DisconnectP2p(struct RelayP2pWork *a0, struct RelayP2pWork *a1, s32 a2) {
+void DisconnectP2p(struct RelayP2pWork *unused1, struct RelayP2pWork *unused2, s32 zero) {
     s32 state;
     s32 wmState;
     struct P2pWork *resetWork;

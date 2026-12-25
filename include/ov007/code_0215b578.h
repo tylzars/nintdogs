@@ -79,7 +79,7 @@ void UpdateP2p(void);
 BOOL StartP2pHardware(void);
 BOOL StopP2pHardware(void);
 BOOL StartP2pAsChild(void);
-void DisconnectP2p(struct RelayP2pWork *a0, struct RelayP2pWork *a1, s32 a2);
+void DisconnectP2p(struct RelayP2pWork *unused1, struct RelayP2pWork *unused2, s32 zero);
 s32 GetP2pState(void);
 s32 GetP2pAid(void);
 BOOL IsP2pConnected(void);

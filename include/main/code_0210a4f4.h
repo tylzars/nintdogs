@@ -36,7 +36,7 @@ extern s32 gRecordCount;
 extern s32 gRecordIndex;
 extern u16 gRecordCountText[];
 
-void InitMessageTestScene(struct MessageTestScene *a0);
+void InitMessageTestScene(struct MessageTestScene *scene);
 void NopMessageTestUpdate(void);
 void NopMessageTestSetupMain(void);
 void UpdateMessageTestMain(struct MessageTestScene *scene);

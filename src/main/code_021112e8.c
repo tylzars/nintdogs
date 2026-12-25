@@ -101,8 +101,8 @@ void EnterTdogState(struct ItemObject *object) {
 }
 
 void BounceTdogOffDog(struct ItemObject *item, Vec3 *push) {
-    struct TdogWork *v1 = item->mWork;
-    BounceItemOffDog(item, push, v1->mPhysicsParams->mMotionParams[3]);
+    struct TdogWork *work = item->mWork;
+    BounceItemOffDog(item, push, work->mPhysicsParams->mMotionParams[3]);
 }
 
 void BounceTdogOnFloor(struct ItemObject *item, Vec3 *push, struct RestRotation *restRotation) {
@@ -113,8 +113,8 @@ void BounceTdogOnFloor(struct ItemObject *item, Vec3 *push, struct RestRotation 
 }
 
 void BounceTdogOffWall(struct ItemObject *item, Vec3 *push) {
-    struct ItemPhysicsParams **v1 = item->mWork;
-    BounceItemOffWall(item, push, (*v1)->mMotionParams[2], 0);
+    struct ItemPhysicsParams **work = item->mWork;
+    BounceItemOffWall(item, push, (*work)->mMotionParams[2], 0);
 }
 
 void CatchTdogOnDogTouch(struct ItemObject *item, s32 dogIndex) {

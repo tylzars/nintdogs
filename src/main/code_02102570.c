@@ -84,8 +84,8 @@ s32 SetCellListVisible(s32 layer, u16 *cells, BOOL visible) {
 
 enum CellIndex { CELL_INDEX_FIRST };
 
-static inline NceData *GetCellNceData(NceData *const *a0) {
-    return *a0;
+static inline NceData *GetCellNceData(NceData *const *images) {
+    return *images;
 }
 
 void SetCellListPalette(s32 layer, u16 *cells, s32 palette) {
@@ -138,20 +138,20 @@ void SetCellListShift(s32 layer, u16 *cells, s32 x, s32 y) {
     }
 }
 
-static inline s32 FindRectIndexAtPointFrom(RectTable *a0, s32 a1, s32 a2, s32 a3) {
-    RectTableEntry *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+static inline s32 FindRectIndexAtPointFrom(RectTable *table, s32 index, s32 x, s32 y) {
+    RectTableEntry *entry;
+    s32 left;
+    s32 top;
+    s32 right;
+    s32 bottom;
 
-    for (v2 = a0->mEntries + a1; a1 < RectTableGetCount(a0); a1++, v2 = &a0->mEntries[a1]) {
-        v3 = GetLayoutAxisStartX(v2->mAxisX, v2->mWidth);
-        v4 = GetLayoutAxisStartY(v2->mAxisY, v2->mHeight);
-        v5 = v3 + v2->mWidth;
-        v6 = v4 + v2->mHeight;
-        if (v3 <= a2 && a2 <= v5 && v4 <= a3 && a3 <= v6) {
-            return a1;
+    for (entry = table->mEntries + index; index < RectTableGetCount(table); index++, entry = &table->mEntries[index]) {
+        left = GetLayoutAxisStartX(entry->mAxisX, entry->mWidth);
+        top = GetLayoutAxisStartY(entry->mAxisY, entry->mHeight);
+        right = left + entry->mWidth;
+        bottom = top + entry->mHeight;
+        if (left <= x && x <= right && top <= y && y <= bottom) {
+            return index;
         }
     }
     return -1;
@@ -179,22 +179,22 @@ s32 FindRectAtPointFrom(s32 layer, s32 start, s32 x, s32 y) {
     return -1;
 }
 
-static inline s32 FindRectIndexAtPoint(RectTable *a0, s32 a1, s32 a2) {
-    s32 v1;
-    RectTableEntry *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+static inline s32 FindRectIndexAtPoint(RectTable *table, s32 x, s32 y) {
+    s32 index;
+    RectTableEntry *entry;
+    s32 left;
+    s32 top;
+    s32 right;
+    s32 bottom;
 
-    v2 = a0->mEntries;
-    for (v1 = 0; v1 < RectTableGetCount(a0); v1++, v2++) {
-        v3 = GetLayoutAxisStartX(v2->mAxisX, v2->mWidth);
-        v4 = GetLayoutAxisStartY(v2->mAxisY, v2->mHeight);
-        v5 = v3 + v2->mWidth;
-        v6 = v4 + v2->mHeight;
-        if (v3 <= a1 && a1 <= v5 && v4 <= a2 && a2 <= v6) {
-            return v1;
+    entry = table->mEntries;
+    for (index = 0; index < RectTableGetCount(table); index++, entry++) {
+        left = GetLayoutAxisStartX(entry->mAxisX, entry->mWidth);
+        top = GetLayoutAxisStartY(entry->mAxisY, entry->mHeight);
+        right = left + entry->mWidth;
+        bottom = top + entry->mHeight;
+        if (left <= x && x <= right && top <= y && y <= bottom) {
+            return index;
         }
     }
     return -1;
@@ -248,18 +248,18 @@ void ClearAllCellStates(void) {
     }
 }
 
-static inline void ClearLayerCellStates(s32 a0) {
-    s32 v1;
-    struct CellState *v2;
+static inline void ClearLayerCellStates(s32 layer) {
+    s32 i;
+    struct CellState *state;
 
-    v2 = gConsole->mCellStates[a0];
-    for (v1 = 0; v1 < 0x80; v1++, v2++) {
-        v2->mVisible = FALSE;
-        v2->mOffsetX = 0;
-        v2->mOffsetY = 0;
-        v2->mShiftX = 0;
-        v2->mShiftY = 0;
-        v2->mPriority = 0;
+    state = gConsole->mCellStates[layer];
+    for (i = 0; i < 0x80; i++, state++) {
+        state->mVisible = FALSE;
+        state->mOffsetX = 0;
+        state->mOffsetY = 0;
+        state->mShiftX = 0;
+        state->mShiftY = 0;
+        state->mPriority = 0;
     }
 }
 

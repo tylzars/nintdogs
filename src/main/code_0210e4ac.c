@@ -41,10 +41,10 @@ void UpdateCarState(struct ItemObject *item) {
 }
 
 BOOL IsBubblePresent(struct ItemObject *item) {
-    struct BubbleWork *v1;
+    struct BubbleWork *work;
 
-    v1 = item->mWork;
-    return v1->mPresent > 0;
+    work = item->mWork;
+    return work->mPresent > 0;
 }
 
 void CreateBubbleItems(struct ModelLoader *list) {

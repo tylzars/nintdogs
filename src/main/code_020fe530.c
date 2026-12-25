@@ -30,10 +30,10 @@ BOOL IsConsoleHeapRecorded(void) {
 }
 
 NNSFndHeapHandle GetConsoleArchiveHeap(void) {
-    struct Console *v1;
+    struct Console *archives;
 
-    v1 = gConsoleArchives;
-    return v1 ? v1->mHeap : NULL;
+    archives = gConsoleArchives;
+    return archives ? archives->mHeap : NULL;
 }
 
 void InitItemGroupScene(struct ItemGroupScene *param) {

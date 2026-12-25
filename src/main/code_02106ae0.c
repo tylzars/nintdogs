@@ -11,15 +11,15 @@ void QueueHomeClockImages(void) {
     void *dog;
     u16 cell;
     struct DogLoader *image;
-    NNSG2dPaletteData *v6;
-    struct Clock3d *v5;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
+    NNSG2dPaletteData *paletteData;
+    struct Clock3d *clock3d;
+    s32 clockPalette;
+    s32 digitPalette;
+    s32 digit;
+    s32 palette0;
+    s32 palette1;
+    s32 palette2;
+    s32 palette3;
 
     for (slot = 0; slot < 3; slot++) {
         dog = GetDogObject((s16) slot);
@@ -30,35 +30,35 @@ void QueueHomeClockImages(void) {
                                  1, 1);
         }
     }
-    v5 = &gConsole->mClock3d;
-    v6 = LoadNclrData(v5->mPalette);
+    clock3d = &gConsole->mClock3d;
+    paletteData = LoadNclrData(clock3d->mPalette);
     if (IsClockStyleA()) {
-        v11 = GetCellPalette(2, 0x10);
-        v12 = GetCellPalette(2, 0x11);
-        v13 = GetCellPalette(2, 0x12);
-        v14 = GetCellPalette(2, 0x13);
-        QueueCellImageUpload(2, 0x10, v11, v5->mCellLayout, v5->mImages, v6, 0, 1);
-        QueueCellImageUpload(2, 0x11, v12, v5->mCellLayout, v5->mImages, v6, 1, 1);
-        QueueCellImageUpload(2, 0x12, v13, v5->mCellLayout, v5->mImages, v6, 2, 1);
-        QueueCellImageUpload(2, 0x13, v14, v5->mCellLayout, v5->mImages, v6, 3, 1);
+        palette0 = GetCellPalette(2, 0x10);
+        palette1 = GetCellPalette(2, 0x11);
+        palette2 = GetCellPalette(2, 0x12);
+        palette3 = GetCellPalette(2, 0x13);
+        QueueCellImageUpload(2, 0x10, palette0, clock3d->mCellLayout, clock3d->mImages, paletteData, 0, 1);
+        QueueCellImageUpload(2, 0x11, palette1, clock3d->mCellLayout, clock3d->mImages, paletteData, 1, 1);
+        QueueCellImageUpload(2, 0x12, palette2, clock3d->mCellLayout, clock3d->mImages, paletteData, 2, 1);
+        QueueCellImageUpload(2, 0x13, palette3, clock3d->mCellLayout, clock3d->mImages, paletteData, 3, 1);
         SetCellVisible(2, 0x10, TRUE);
         SetCellVisible(2, 0x11, TRUE);
         SetCellVisible(2, 0x12, TRUE);
         SetCellVisible(2, 0x13, TRUE);
         return;
     }
-    v7 = GetCellPalette(2, 0x10);
-    v8 = GetCellPalette(2, 0x15);
+    clockPalette = GetCellPalette(2, 0x10);
+    digitPalette = GetCellPalette(2, 0x15);
     SetCellVisible(2, 0x10, TRUE);
     SetCellVisible(2, 0x11, FALSE);
     SetCellVisible(2, 0x12, FALSE);
     SetCellVisible(2, 0x13, FALSE);
-    QueueCellImageUpload(2, 0x10, v7, v5->mCellLayout, v5->mImages, v6, 0, 1);
-    for (v9 = 0; v9 < 0xa; v9++) {
-        QueueCellImageUpload(2, (u16) (v9 + 0x15), v8, v5->mCellLayout, v5->mImages, v6, v9 + 2, 0);
+    QueueCellImageUpload(2, 0x10, clockPalette, clock3d->mCellLayout, clock3d->mImages, paletteData, 0, 1);
+    for (digit = 0; digit < 0xa; digit++) {
+        QueueCellImageUpload(2, (u16) (digit + 0x15), digitPalette, clock3d->mCellLayout, clock3d->mImages, paletteData, digit + 2, 0);
     }
-    QueueCellImageUpload(2, 0x2b, v8, v5->mCellLayout, v5->mImages, v6, 0xd, 0);
-    QueueCellImageUpload(2, 0x26, v8, v5->mCellLayout, v5->mImages, v6, 0xc, 0);
+    QueueCellImageUpload(2, 0x2b, digitPalette, clock3d->mCellLayout, clock3d->mImages, paletteData, 0xd, 0);
+    QueueCellImageUpload(2, 0x26, digitPalette, clock3d->mCellLayout, clock3d->mImages, paletteData, 0xc, 0);
 }
 
 void UpdateHomeUnlocks(struct HomeScene *home) {

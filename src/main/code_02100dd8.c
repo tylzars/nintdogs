@@ -263,10 +263,10 @@ void ProcessCircleWipeRequest(struct CircleWipe *wipe) {
     wipe->mRequest = 0;
 }
 
-static inline void SetDogColumnVisible(s32 a0, BOOL a1) {
-    SetCellVisible(2, (u16) a0, a1);
-    SetCellVisible(2, (u16) (a0 + 3), a1);
-    SetCellVisible(2, (u16) (a0 + 7), a1);
+static inline void SetDogColumnVisible(s32 column, BOOL visible) {
+    SetCellVisible(2, (u16) column, visible);
+    SetCellVisible(2, (u16) (column + 3), visible);
+    SetCellVisible(2, (u16) (column + 7), visible);
 }
 
 void PrintDogSelectText(void) {
@@ -583,11 +583,11 @@ void ComputeAccessoryRowCells(struct AccessoryRowCells *cells, s32 row) {
     cells->mNameLabel = row;
 }
 
-static inline void ClearAccessoryCountText(u16 *a0) {
-    *a0++ = 0;
-    *a0++ = 0;
-    *a0++ = 0;
-    *a0 = 0;
+static inline void ClearAccessoryCountText(u16 *text) {
+    *text++ = 0;
+    *text++ = 0;
+    *text++ = 0;
+    *text = 0;
 }
 
 void PrintAccessoryRow(struct AccessoryListScene *list, struct AccessoryRowCells *cells, struct ItemEntry *item) {

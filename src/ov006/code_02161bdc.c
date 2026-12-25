@@ -218,7 +218,7 @@ void UpdateAgilityBarBSway(struct AgilityObstacle *obstacle) {
     s32 axisZy;
     s32 axisZComponent;
     s32 velocityZ;
-    s32 v17;
+    s32 axisZSign;
     Vec3 *swayAxis;
     s32 velX;
     s32 velY;
@@ -258,7 +258,7 @@ void UpdateAgilityBarBSway(struct AgilityObstacle *obstacle) {
         velocity->x -= MUL_FIXED12_ROUNDED_S64(axisYx, 0x29);
         axisZComponent = axisY.z;
         velocityZ = velocity->z;
-        v17 = axisZComponent >> 0x1f;
+        axisZSign = axisZComponent >> 0x1f;
         swayAxis = &axisY;
         velocity->z = velocityZ - MUL_FIXED12_ROUNDED(axisZComponent, 0x29);
         VEC_Add(velocity, swayAxis, swayAxis);

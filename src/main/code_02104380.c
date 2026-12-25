@@ -102,15 +102,15 @@ void ResetCompeSelectButtons(void) {
     SetKeepTouchEnabled(TRUE);
 }
 
-static inline void DisableOtherCompeButtons(struct CompeSelectScene *a0, struct TouchButton *a1) {
-    if (a1 != &a0->mButton0) {
-        DisableButton(&a0->mButton0);
+static inline void DisableOtherCompeButtons(struct CompeSelectScene *scene, struct TouchButton *pressedButton) {
+    if (pressedButton != &scene->mButton0) {
+        DisableButton(&scene->mButton0);
     }
-    if (a1 != &a0->mButton1) {
-        DisableButton(&a0->mButton1);
+    if (pressedButton != &scene->mButton1) {
+        DisableButton(&scene->mButton1);
     }
-    if (a1 != &a0->mButton2) {
-        DisableButton(&a0->mButton2);
+    if (pressedButton != &scene->mButton2) {
+        DisableButton(&scene->mButton2);
     }
     SetKeepTouchEnabled(FALSE);
 }

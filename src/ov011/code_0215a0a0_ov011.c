@@ -204,20 +204,20 @@ void InitDogViewer(void) {
     SetKeyRepeat(0xf03, 0x1e, 2);
 }
 
-static inline void SetDogViewerSoundAnim(s32 a0) {
-    struct DogSoundEmitter *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+static inline void SetDogViewerSoundAnim(s32 isReversed) {
+    struct DogSoundEmitter *sound;
+    s32 animIndex;
+    s32 slot;
+    s32 slotAnim;
 
-    v2 = gDogViewer->mAnimIndex;
-    v1 = &gDogViewer->mSound;
-    for (v3 = 0; v3 < DOG_VIEWER_SOUND_SLOT_COUNT; v3++) {
-        v4 = v2;
-        if (gDogViewer->mSoundSlot < DOG_VIEWER_ALL_SOUND_SLOTS && v3 != gDogViewer->mSoundSlot) {
-            v4 = 0;
+    animIndex = gDogViewer->mAnimIndex;
+    sound = &gDogViewer->mSound;
+    for (slot = 0; slot < DOG_VIEWER_SOUND_SLOT_COUNT; slot++) {
+        slotAnim = animIndex;
+        if (gDogViewer->mSoundSlot < DOG_VIEWER_ALL_SOUND_SLOTS && slot != gDogViewer->mSoundSlot) {
+            slotAnim = 0;
         }
-        SetDogSoundAnim(v1, v3, v4, a0);
+        SetDogSoundAnim(sound, slot, slotAnim, isReversed);
     }
 }
 

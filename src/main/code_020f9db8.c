@@ -449,8 +449,8 @@ void InitScriptScene(struct ScriptScene *state) {
     s32 i;
     struct ScriptData *params;
     s32 line;
-    volatile u16 b4;
-    volatile u16 b6;
+    volatile u16 zero;
+    volatile u16 zero2;
 
     manager = gConsole;
     params = &state->mScriptData;
@@ -469,10 +469,10 @@ void InitScriptScene(struct ScriptScene *state) {
     state->mUnk_24c = 0;
     state->mJudgeTimer = 0;
     state->mTimeUpLineStarted = FALSE;
-    b4 = 0;
-    MIi_CpuClear16(b4, &state->mTrickResultRequest, 0x14);
-    b6 = 0;
-    MIi_CpuClear16(b6, &state->mRoundDoneRequest, 8);
+    zero = 0;
+    MIi_CpuClear16(zero, &state->mTrickResultRequest, 0x14);
+    zero2 = 0;
+    MIi_CpuClear16(zero2, &state->mRoundDoneRequest, 8);
     lineChanged = FALSE;
     if (params->mLineId != params->mNextLineId) {
         lineChanged = TRUE;

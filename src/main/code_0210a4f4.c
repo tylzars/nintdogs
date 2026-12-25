@@ -34,10 +34,10 @@ s32 gRecordCount = -1;
 s32 gNpcMessageDoneFlags;
 s32 gNpcMessageRandom;
 
-void InitMessageTestScene(struct MessageTestScene *a0) {
-    a0->mFadeFrames = 0;
-    a0->mMessageId = 0x1fa4;
-    a0->mVariant = 0;
+void InitMessageTestScene(struct MessageTestScene *scene) {
+    scene->mFadeFrames = 0;
+    scene->mMessageId = 0x1fa4;
+    scene->mVariant = 0;
 }
 
 void NopMessageTestUpdate(void) {}
@@ -376,7 +376,7 @@ u16 gRecordCountText[12];
 
 u16 *GetNpcMessageTagText(s32 tagId, s32 tagIndex) {
     u16 *text;
-    u32 v14;
+    u32 unsignedTagId;
     struct FieldSetup *info;
     struct FieldDogSlot *entry;
     s32 flaggedIndex;
@@ -402,8 +402,8 @@ u16 *GetNpcMessageTagText(s32 tagId, s32 tagIndex) {
         }
         entry++;
     }
-    v14 = tagId;
-    switch (v14) {
+    unsignedTagId = tagId;
+    switch (unsignedTagId) {
         case 0x30002:
             dog = NULL;
             switch (tagIndex) {

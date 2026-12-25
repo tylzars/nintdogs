@@ -80,8 +80,8 @@ void RemoveSpongeItem(struct ItemObject *item) {
     work->mEmitter = NULL;
 }
 
-static inline struct SpongeWork *GetSpongeWork_inline(struct ItemObject *a0) {
-    return a0->mWork;
+static inline struct SpongeWork *GetSpongeWork_inline(struct ItemObject *item) {
+    return item->mWork;
 }
 
 void EnterSpongeItemState2(struct ItemObject *item) {

@@ -279,14 +279,14 @@ void RequestLiveTestScene(void) {
     RequestConsoleScene(0x25);
 }
 
-void RequestKeyboardScene(s32 entryKind, s32 a1, void *text) {
+void RequestKeyboardScene(s32 entryKind, s32 canCancel, void *text) {
     struct KeyboardSettings *request;
     s32 keyboardType;
     s32 mode;
 
     request = &gConsole->mKeyboardSettings;
     request->mInitialText = text;
-    request->mCanCancel = a1;
+    request->mCanCancel = canCancel;
     keyboardType = KEYBOARD_SIZE_LONG;
     if (entryKind <= 8) {
         keyboardType = KEYBOARD_SIZE_SHORT;
@@ -366,10 +366,10 @@ BOOL IsDcScriptResultCue(void) {
 enum DcCountTxtAnswer { DC_COUNT_TXT_CLOSED, DC_COUNT_TXT_OPEN };
 
 BOOL IsDcCountTxtOpen(void) {
-    enum DcCountTxtAnswer v1;
-    v1 = 0;
+    enum DcCountTxtAnswer result;
+    result = 0;
     if ((enum DcCountTxtAnswer) gConsole->mMode != 5) {
-        return v1;
+        return result;
     }
     return IsCurrentPanel(3);
 }

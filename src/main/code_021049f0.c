@@ -86,8 +86,8 @@ void AdvanceShowerModePanel(struct ShowerModePanel *panel) {
 
 void NopSetupShowerModePanelMain(void) {}
 
-static inline s32 ComputeRoundedFx32(float a0) {
-    return (s32) (a0 > 0 ? a0 * 4096.0f + 0.5f : a0 * 4096.0f - 0.5f);
+static inline s32 ComputeRoundedFx32(float value) {
+    return (s32) (value > 0 ? value * 4096.0f + 0.5f : value * 4096.0f - 0.5f);
 }
 
 void AdvanceShowerModePanelMain(struct ShowerModePanel *panel) {

@@ -217,14 +217,14 @@ void InitFieldViewer(void) {
     WaitIrqAndTurnOnDisplays();
 }
 
-static inline void AddFieldViewerCameraMove(Vec3 *a0, s32 a1, s32 a2, s32 a3) {
-    s32 v1 = a0->x + a1;
-    s32 v2 = a0->z + a3;
-    s32 v3 = a0->y + a2;
+static inline void AddFieldViewerCameraMove(Vec3 *pos, s32 moveX, s32 moveY, s32 moveZ) {
+    s32 newX = pos->x + moveX;
+    s32 newZ = pos->z + moveZ;
+    s32 newY = pos->y + moveY;
 
-    a0->x = v1;
-    a0->y = v3;
-    a0->z = v2;
+    pos->x = newX;
+    pos->y = newY;
+    pos->z = newZ;
 }
 
 void UpdateFieldViewer(void) {

@@ -96,8 +96,8 @@ void EnterTreatState(struct ItemObject *item) {
 }
 
 void BounceTreatOffDog(struct ItemObject *item, Vec3 *pushVec) {
-    struct ItemPhysicsWork *v1 = item->mWork;
-    BounceItemOffDog(item, pushVec, v1->mPhysicsParams->mMotionParams[3]);
+    struct ItemPhysicsWork *work = item->mWork;
+    BounceItemOffDog(item, pushVec, work->mPhysicsParams->mMotionParams[3]);
 }
 
 void BounceTreatOnFloor(struct ItemObject *item, Vec3 *pushVec, struct RestRotation *rotation) {
@@ -108,8 +108,8 @@ void BounceTreatOnFloor(struct ItemObject *item, Vec3 *pushVec, struct RestRotat
 }
 
 void BounceTreatOffWall(struct ItemObject *item, Vec3 *pushVec) {
-    struct ItemPhysicsParams **v1 = item->mWork;
-    BounceItemOffWall(item, pushVec, (*v1)->mMotionParams[2], 0);
+    struct ItemPhysicsParams **work = item->mWork;
+    BounceItemOffWall(item, pushVec, (*work)->mMotionParams[2], 0);
 }
 
 // gives the treat to a dog that accepts it and removes the item

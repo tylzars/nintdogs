@@ -25,7 +25,7 @@ BOOL SetKeepTouchEnabled(BOOL enabled);
 void RequestOpeningScene(void);
 void RequestTestScene(void);
 void RequestLiveTestScene(void);
-void RequestKeyboardScene(s32 entryKind, s32 a1, void *text);
+void RequestKeyboardScene(s32 entryKind, s32 canCancel, void *text);
 void OpenDcCountNumber(void);
 void OpenDcCountTxt(void);
 BOOL IsDcScriptCountCue(void);

@@ -43,24 +43,24 @@ struct OrbitCamera *CreateDogViewerCamera(s32 *heap) {
     return camera;
 }
 
-static inline void SetDogViewerModelSoundAnim(s32 a0) {
-    struct DogViewer *v1;
-    struct DogSoundEmitter *v3;
-    s32 v2;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+static inline void SetDogViewerModelSoundAnim(s32 isReversed) {
+    struct DogViewer *viewer;
+    struct DogSoundEmitter *sound;
+    s32 animIndex;
+    s32 slot;
+    s32 slotAnim;
+    s32 soundSlot;
 
-    v1 = gDogViewer;
-    v2 = v1->mAnimIndex;
-    v3 = &v1->mSound;
-    for (v4 = 0; v4 < DOG_VIEWER_SOUND_SLOT_COUNT; v4++) {
-        v5 = v2;
-        v6 = gDogViewer->mSoundSlot;
-        if (v6 < DOG_VIEWER_ALL_SOUND_SLOTS && v4 != v6) {
-            v5 = 0;
+    viewer = gDogViewer;
+    animIndex = viewer->mAnimIndex;
+    sound = &viewer->mSound;
+    for (slot = 0; slot < DOG_VIEWER_SOUND_SLOT_COUNT; slot++) {
+        slotAnim = animIndex;
+        soundSlot = gDogViewer->mSoundSlot;
+        if (soundSlot < DOG_VIEWER_ALL_SOUND_SLOTS && slot != soundSlot) {
+            slotAnim = 0;
         }
-        SetDogSoundAnim(v3, v4, v5, a0);
+        SetDogSoundAnim(sound, slot, slotAnim, isReversed);
     }
 }
 
