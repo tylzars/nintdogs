@@ -49,7 +49,7 @@ s32 func_020517c0(struct DogObject *a0, struct DogObject *a1) {
             v7 = func_02027700(a0, a1);
             switch (v7) {
                 case 1:
-                    switch (func_02039708_inline(3)) {
+                    switch (PickRandomBelow_inline(3)) {
                         case 0:
                             v11 = func_02036258(a0);
                             if ((func_0204469c() & 0x10) == 0) {
@@ -69,7 +69,7 @@ s32 func_020517c0(struct DogObject *a0, struct DogObject *a1) {
                     break;
                 case -1:
                 case 0:
-                    switch (func_02039708_inline(3)) {
+                    switch (PickRandomBelow_inline(3)) {
                         case 0:
                             return func_020517c0_inline5(a0, a1, 0xf);
                         case 1:
@@ -85,7 +85,7 @@ s32 func_020517c0(struct DogObject *a0, struct DogObject *a1) {
                 case 1:
                     return func_0205146c_inline2(a0);
                 case 0:
-                    switch (func_02039708_inline(2)) {
+                    switch (PickRandomBelow_inline(2)) {
                         case 0:
                             return func_0205146c_inline2(a0);
                         case 1:

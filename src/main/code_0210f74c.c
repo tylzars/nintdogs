@@ -201,7 +201,7 @@ s32 func_0210fcf4(struct ItemObject *a0, s32 a1) {
 }
 
 static inline s32 func_0210f904_inline2(Vec3 *a0) {
-    return func_020b9384_inline(a0) < data_02124d24 ? 0 : func_02006a20(a0, a0);
+    return GetVecLengthSquared_inline(a0) < data_02124d24 ? 0 : func_02006a20(a0, a0);
 }
 
 void func_0210f904(struct ItemObject *a0, Vec3 *a1) {
@@ -235,10 +235,10 @@ void func_0210f904(struct ItemObject *a0, Vec3 *a1) {
         b60.z = -0x334;
     }
     VEC_Add(&a0->mMotion.mPos, &b60, &a0->mMotion.mPos);
-    func_01ffb34c_inline5(&b48, a0->mMotion.mRotation.mRows[2].x, a0->mMotion.mRotation.mRows[2].y,
-                          a0->mMotion.mRotation.mRows[2].z);
-    a0->mMotion.mVelocity.x += (a1->x >> 1) - func_01ff9600_inline(v1->mUnk_08, b48.x);
-    a0->mMotion.mVelocity.z += (a1->z >> 1) - func_01ff9600_inline(v1->mUnk_08, b48.z);
+    SetVec3_inline(&b48, a0->mMotion.mRotation.mRows[2].x, a0->mMotion.mRotation.mRows[2].y,
+                   a0->mMotion.mRotation.mRows[2].z);
+    a0->mMotion.mVelocity.x += (a1->x >> 1) - MulFixedRounded_inline(v1->mUnk_08, b48.x);
+    a0->mMotion.mVelocity.z += (a1->z >> 1) - MulFixedRounded_inline(v1->mUnk_08, b48.z);
     if (a0->mMotion.mVelocity.x > 0x99c) {
         a0->mMotion.mVelocity.x = 0x99c;
     }
@@ -267,9 +267,9 @@ void func_0210f904(struct ItemObject *a0, Vec3 *a1) {
                     return;
                 }
                 v37 = VEC_DotProduct(&b72, &b48);
-                v40 = func_01ff9600_inline(v37, v1->mUnk_08);
-                func_01ffb34c_inline5(&v1->mUnk_28, a0->mMotion.mRotation.mRows[2].x, a0->mMotion.mRotation.mRows[2].y,
-                                      a0->mMotion.mRotation.mRows[2].z);
+                v40 = MulFixedRounded_inline(v37, v1->mUnk_08);
+                SetVec3_inline(&v1->mUnk_28, a0->mMotion.mRotation.mRows[2].x, a0->mMotion.mRotation.mRows[2].y,
+                               a0->mMotion.mRotation.mRows[2].z);
                 if (v40 >= 0x19a) {
                     if (v40 < 0x333) {
                         func_020b19f8(a0, v29, 2);
@@ -326,13 +326,13 @@ void func_0210f74c(struct ItemObject *a0, Vec3 *a1) {
     v3 = v1->mUnk_08;
     v1->mUnk_08 = v3 - (v3 >> 4);
     b36 = a0->mMotion.mPos;
-    func_01ffb34c_inline5(&b0, a0->mMotion.mRotation.mRows[0].x, a0->mMotion.mRotation.mRows[0].y,
-                          a0->mMotion.mRotation.mRows[0].z);
-    func_01ffb34c_inline5(&b24, a0->mMotion.mRotation.mRows[2].x, a0->mMotion.mRotation.mRows[2].y,
-                          a0->mMotion.mRotation.mRows[2].z);
-    func_01ffb34c_inline5(&b12, a0->mMotion.mRotation.mRows[1].x, a0->mMotion.mRotation.mRows[1].y,
-                          a0->mMotion.mRotation.mRows[1].z);
-    if (func_020b9384_inline(&b36) >= data_02124d24) {
+    SetVec3_inline(&b0, a0->mMotion.mRotation.mRows[0].x, a0->mMotion.mRotation.mRows[0].y,
+                   a0->mMotion.mRotation.mRows[0].z);
+    SetVec3_inline(&b24, a0->mMotion.mRotation.mRows[2].x, a0->mMotion.mRotation.mRows[2].y,
+                   a0->mMotion.mRotation.mRows[2].z);
+    SetVec3_inline(&b12, a0->mMotion.mRotation.mRows[1].x, a0->mMotion.mRotation.mRows[1].y,
+                   a0->mMotion.mRotation.mRows[1].z);
+    if (GetVecLengthSquared_inline(&b36) >= data_02124d24) {
         func_02006a20(&b36, &b36);
     }
     if (v1->mUnk_08 > 0) {

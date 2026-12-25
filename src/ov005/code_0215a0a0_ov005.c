@@ -34,7 +34,7 @@ void func_ov005_0215ab98(struct DogObject *a0, Vec3 *a1, s32 a2) {
 
     v1 = data_02159e94;
     if ((v1->mUnk_82.mFlags & 1) != 0) {
-        if (func_020208f4_inline8(v1->mUnk_94) + func_020208f4_inline8(v1->mUnk_98) > 0xa) {
+        if (GetAbsValue_inline(v1->mUnk_94) + GetAbsValue_inline(v1->mUnk_98) > 0xa) {
             func_02027ed0(a0, 5, 0x1e);
         } else {
             func_02027ed0(a0, 5, -0xa);
@@ -119,8 +119,8 @@ static inline s32 func_ov005_0215a408_inline3(struct ItemObject *a0) {
 }
 
 static inline s32 func_ov005_0215a8f4_inline(struct DogObject *a0, s16 a1) {
-    if (func_ov005_0215a408_inline2(func_02034208_inline(a1)) ||
-        func_ov005_0215a408_inline3(func_02034208_inline(a1))) {
+    if (func_ov005_0215a408_inline2(GetItemOrNullShort_inline(a1)) ||
+        func_ov005_0215a408_inline3(GetItemOrNullShort_inline(a1))) {
         if (a0->mConditionKind == 2 && func_02027f68(a0, 5) > func_02041be4(a0)) {
             func_0203e5e8(a0, 0x440);
             return 1;
@@ -235,8 +235,8 @@ void func_ov005_0215a408(struct DogObject *a0, s16 a1) {
         return;
     }
     v10 = data_02159e94->mUnk_7a;
-    if (!func_ov005_0215a408_inline2(func_02034208_inline(v10)) &&
-        !func_ov005_0215a408_inline3(func_02034208_inline(v10))) {
+    if (!func_ov005_0215a408_inline2(GetItemOrNullShort_inline(v10)) &&
+        !func_ov005_0215a408_inline3(GetItemOrNullShort_inline(v10))) {
         return;
     }
     if (a0->mConditionKind != 2) {
@@ -277,8 +277,8 @@ void func_ov005_0215a0a0(struct DogObject *a0) {
     if (func_020dc448(data_0214da80, &a0->mUnk_360, ((s64) v3 * 0x802 + 0x800) >> 12) != 0) {
         a0->mUnk_474 = 0;
         a0->mUnk_478 = a0->mUnk_478 + 1;
-        a0->mUnk_47c += func_020208f4_inline8(data_02159e94->mUnk_94);
-        a0->mUnk_47c += func_020208f4_inline8(data_02159e94->mUnk_98);
+        a0->mUnk_47c += GetAbsValue_inline(data_02159e94->mUnk_94);
+        a0->mUnk_47c += GetAbsValue_inline(data_02159e94->mUnk_98);
     } else {
         a0->mUnk_474 = a0->mUnk_474 + 1;
     }
@@ -315,8 +315,8 @@ void func_ov005_0215a0a0(struct DogObject *a0) {
         return;
     }
     v12 = data_02159e94->mUnk_7a;
-    if (!func_ov005_0215a408_inline2(func_02034208_inline(v12)) &&
-        !func_ov005_0215a408_inline3(func_02034208_inline(v12))) {
+    if (!func_ov005_0215a408_inline2(GetItemOrNullShort_inline(v12)) &&
+        !func_ov005_0215a408_inline3(GetItemOrNullShort_inline(v12))) {
         return;
     }
     if (a0->mConditionKind != 2) {

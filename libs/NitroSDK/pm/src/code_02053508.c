@@ -49,22 +49,22 @@ s32 func_02053d70(struct DogObject *a0) {
         v2 = func_02027700(a0, v1);
         switch (v2) {
             case 1:
-                switch (func_02039708_inline(2)) {
+                switch (PickRandomBelow_inline(2)) {
                     case 0:
-                        return func_02053154_inline3(a0, v1);
+                        return TryStartDogPairState623_inline(a0, v1);
                     case 1:
                         return func_0205146c_inline2(a0);
                 }
                 break;
             case -1:
             case 0:
-                switch (func_02039708_inline(2)) {
+                switch (PickRandomBelow_inline(2)) {
                     case 0:
                         func_02035fcc(v1, (s16) (s32) a0->mDogIndex);
                         func_0202706c(v1, 0x11);
                         return 1;
                     case 1:
-                        return func_02053154_inline4(a0, v1);
+                        return TryStartDogPairState627_inline(a0, v1);
                 }
                 break;
         }
@@ -114,7 +114,7 @@ s32 func_02053a80(struct DogObject *a0) {
                 func_0203e5e8(a0, 0x285);
                 return 1;
             }
-            if (func_02039708_inline(2) == 0) {
+            if (PickRandomBelow_inline(2) == 0) {
                 return 0;
             }
             func_0203e5e8(a0, 0x286);
@@ -154,13 +154,13 @@ s32 func_02053508(struct DogObject *a0, struct DogObject *a1) {
                     func_02035fd8(a0);
                     return func_0202fa5c(a0);
                 case -1:
-                    switch (func_02039708_inline(2)) {
+                    switch (PickRandomBelow_inline(2)) {
                         case 0:
                             func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
                             func_0202706c(a1, 0x11);
                             return 1;
                         case 1:
-                            return func_02053154_inline4(a0, a1);
+                            return TryStartDogPairState627_inline(a0, a1);
                     }
                     break;
             }
@@ -169,11 +169,11 @@ s32 func_02053508(struct DogObject *a0, struct DogObject *a1) {
             v10 = func_02027700(a0, a1);
             switch (v10) {
                 case 1:
-                    switch (func_02039708_inline(4)) {
+                    switch (PickRandomBelow_inline(4)) {
                         case 0:
-                            return func_02052090_inline4(a0);
+                            return TryStartDogPairState649_inline(a0);
                         case 1:
-                            return func_02052e30_inline4(a0);
+                            return TryStartDogPairState655_inline(a0);
                         case 2:
                             return func_0205146c_inline2(a0);
                         case 3:

@@ -128,7 +128,7 @@ void func_02111c3c(struct ItemObject *a0, Vec3 *a1) {
 void func_02111c08(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2) {
     struct Unk0214a3d0 *v1;
 
-    v1 = func_020c48ec_inline(a0)->mUnk_00;
+    v1 = GetItemPhysicsWork_inline(a0)->mUnk_00;
     func_020b114c(a0, a1, a2, v1->mUnk_00[1], v1->mUnk_00[4], 0);
 }
 

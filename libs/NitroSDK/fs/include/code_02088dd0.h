@@ -222,20 +222,20 @@ extern struct Unk02154350 data_02154350;
 
 #include "code_02070ddc.h"
 
-static inline void func_0208cab8_inline(struct NNSSndSeqPlayer **a0, u32 a1, s32 a2) {
-    struct Unk02154350 *v1;
+static inline void SetTrackVolume_inline(struct NNSSndSeqPlayer **handle, u32 tracks, s32 volume) {
+    struct Unk02154350 *sound;
     s16 i;
 
-    v1 = &data_02154350;
-    NNS_SndPlayerSetTrackVolume(a0, a1, a2);
+    sound = &data_02154350;
+    NNS_SndPlayerSetTrackVolume(handle, tracks, volume);
     for (i = 0; i < 0x10; i++) {
-        if ((u16) (1 << i) & a1) {
-            v1->mUnk_5c[i] = a2 << 0xc;
+        if ((u16) (1 << i) & tracks) {
+            sound->mUnk_5c[i] = volume << 0xc;
         }
     }
 }
 
-static inline s32 func_0208cc84_inline(void) {
+static inline s32 IsItemMusicActive_inline(void) {
     if (data_02154350.mUnk_04 != 0 || data_02154350.mUnk_2c != 0) {
         return 1;
     }

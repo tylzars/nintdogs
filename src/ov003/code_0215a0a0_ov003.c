@@ -11,7 +11,7 @@
 #include "code_020142a4.h"
 
 void func_ov003_0215a9e8(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = func_02039708_inline(2) + 0x1f8;
+    a0->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1f8;
     a0->mWinkKind = 2;
     func_020264e4(a0);
     func_02025594(a0);
@@ -30,79 +30,79 @@ void func_ov003_0215a9e8(struct DogObject *a0) {
 }
 
 void func_ov003_0215a8e0(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = func_02039708_inline(2) + 0x1ee;
+    a0->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1ee;
     a0->mWinkKind = 2;
     func_020264e4(a0);
     func_02025594(a0);
-    func_ov003_0215a8e0_inline(a0, 0);
+    StartDogActionCameraEffect_inline(a0, 0);
 }
 
 void func_ov003_0215a7d4(struct DogObject *a0) {
 
     a0->mNextAnimIds[0] = 0x19;
-    a0->mNextAnimIds[1] = func_02039708_inline(2) + 0x49;
+    a0->mNextAnimIds[1] = PickRandomBelow_inline(2) + 0x49;
     a0->mWinkKind = 2;
     func_020264e4(a0);
     func_02025594(a0);
-    func_ov003_0215a8e0_inline(a0, 1);
+    StartDogActionCameraEffect_inline(a0, 1);
 }
 
 void func_ov003_0215a6c8(struct DogObject *a0) {
 
     a0->mNextAnimIds[0] = 0x1b;
-    a0->mNextAnimIds[1] = func_02039708_inline(2) + 0x49;
+    a0->mNextAnimIds[1] = PickRandomBelow_inline(2) + 0x49;
     a0->mWinkKind = 2;
     func_020264e4(a0);
     func_02025594(a0);
-    func_ov003_0215a8e0_inline(a0, 2);
+    StartDogActionCameraEffect_inline(a0, 2);
 }
 
 void func_ov003_0215a5c4(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = func_02039708_inline(2) + 0x1f0;
+    a0->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1f0;
     a0->mWinkKind = 2;
     func_020264e4(a0);
     func_02025594(a0);
-    func_ov003_0215a8e0_inline(a0, 3);
+    StartDogActionCameraEffect_inline(a0, 3);
 }
 
 void func_ov003_0215a4b8(struct DogObject *a0) {
 
     a0->mNextAnimIds[0] = 0x4f;
-    a0->mNextAnimIds[1] = func_02039708_inline(2) + 0x49;
+    a0->mNextAnimIds[1] = PickRandomBelow_inline(2) + 0x49;
     a0->mWinkKind = 2;
     func_020264e4(a0);
     func_02025594(a0);
-    func_ov003_0215a8e0_inline(a0, 4);
+    StartDogActionCameraEffect_inline(a0, 4);
 }
 
 void func_ov003_0215a3b0(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = func_02039708_inline(2) + 0x1f2;
+    a0->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1f2;
     a0->mWinkKind = 2;
     func_020264e4(a0);
     func_02025594(a0);
-    func_ov003_0215a8e0_inline(a0, 5);
+    StartDogActionCameraEffect_inline(a0, 5);
 }
 
 void func_ov003_0215a2ac(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = func_02039708_inline(2) + 0x1f4;
+    a0->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1f4;
     a0->mWinkKind = 2;
     func_020264e4(a0);
     func_02025594(a0);
-    func_ov003_0215a8e0_inline(a0, 6);
+    StartDogActionCameraEffect_inline(a0, 6);
 }
 
 void func_ov003_0215a1a4(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = func_02039708_inline(2) + 0x1f6;
+    a0->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1f6;
     a0->mWinkKind = 2;
     func_020264e4(a0);
     func_02025594(a0);
-    func_ov003_0215a8e0_inline(a0, 7);
+    StartDogActionCameraEffect_inline(a0, 7);
 }
 
 void func_ov003_0215a0a0(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = func_02039708_inline(2) + 0x1f8;
+    a0->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1f8;
     a0->mWinkKind = 2;
     func_020264e4(a0);
     func_02025594(a0);
-    func_ov003_0215a8e0_inline(a0, 8);
+    StartDogActionCameraEffect_inline(a0, 8);
 }

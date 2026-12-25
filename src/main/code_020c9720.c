@@ -96,7 +96,7 @@ struct Unk020ca3a8 *func_020ca23c(void *a0, NNSG3dResFileHeader *a1) {
     v1->mUnk_08 = a1;
     v1->mUnk_0c = 0;
     if (a1 != 0) {
-        v1->mUnk_0c = func_020ca23c_inline(NNS_G3dGetMdlSet(a1));
+        v1->mUnk_0c = GetFirstResMdl(NNS_G3dGetMdlSet(a1));
     }
     return v1;
 }
@@ -107,7 +107,7 @@ void func_020ca1f8(struct Unk020ca3a8 *a0, NNSG3dResFileHeader *a1) {
     if (a1 == 0) {
         return;
     }
-    a0->mUnk_0c = func_020ca23c_inline(NNS_G3dGetMdlSet(a1));
+    a0->mUnk_0c = GetFirstResMdl(NNS_G3dGetMdlSet(a1));
 }
 
 struct Unk0210efa4B *func_020ca148(s32 *a0, struct Unk020ca3a8 *a1, s32 a2) {
@@ -288,8 +288,8 @@ void func_020c9c4c(void *a0) {
     if (v1->mUnk_24 == 1) {
         v1->mUnk_70 = FX_Div((v1->mUnk_2c << 0xc) / v1->mUnk_2e, data_02142bec + 0x2000);
     }
-    func_020c9c4c_inline(v1->mUnk_6c, v1->mUnk_6e, v1->mUnk_70, v1->mUnk_74, v1->mUnk_78);
-    func_020c9c4c_inline2(&v1->mUnk_30, &v1->mUnk_54, &v1->mUnk_3c);
+    SetCameraProjection(v1->mUnk_6c, v1->mUnk_6e, v1->mUnk_70, v1->mUnk_74, v1->mUnk_78);
+    SetCameraLookAt(&v1->mUnk_30, &v1->mUnk_54, &v1->mUnk_3c);
     if (v1->mUnk_24 != 1) {
         return;
     }

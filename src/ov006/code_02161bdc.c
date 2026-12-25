@@ -160,19 +160,19 @@ void func_ov006_02161f1c(struct Unkov006_02160774_109 *a0) {
         for (v7 = 0; v7 < 3; v7++) {
             switch (v7) {
                 case 0:
-                    v8 = func_01ff9600_inline(func_02028120(v1), 0xb33);
+                    v8 = MulFixedRounded_inline(func_02028120(v1), 0xb33);
                     func_02027644(v1, &b44);
                     break;
                 case 1:
-                    v8 = func_01ff9600_inline(func_02028120(v1), 0xccd);
+                    v8 = MulFixedRounded_inline(func_02028120(v1), 0xccd);
                     func_02027608(v1, &b44);
                     break;
                 case 2:
-                    v8 = func_01ff9600_inline(func_02028120(v1), 0xccd);
+                    v8 = MulFixedRounded_inline(func_02028120(v1), 0xccd);
                     func_020275cc(v1, &b44);
                     break;
             }
-            func_01ffb34c_inline5(&b104, v12->mRows[1].x, v12->mRows[1].y, v12->mRows[1].z);
+            SetVec3_inline(&b104, v12->mRows[1].x, v12->mRows[1].y, v12->mRows[1].z);
             VEC_Add(&v2->mUnk_c4->mPos, &v2->mUnk_04[v6], &b68);
             VEC_Subtract(&b44, &b68, &b80);
             v9 = VEC_DotProduct(&b80, &b104);

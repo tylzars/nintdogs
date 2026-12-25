@@ -101,7 +101,7 @@ void func_020bc45c(struct Unk020b3b60 *a0, struct Unk021555f4 *a1) {
     struct Unk020b8774B b8;
 
     func_02044980(0);
-    v3 = func_02035c9c_inline(data_02159e94->mUnk_7a);
+    v3 = GetItemOrNull_inline2(data_02159e94->mUnk_7a);
     v4 = a0->mUnk_28;
     switch (v4) {
         default:

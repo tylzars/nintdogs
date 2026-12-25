@@ -373,7 +373,7 @@ static inline void func_02059420_inline(struct DogObject *a0) {
     a0->mWinkKind = 1;
     func_02026468(a0);
     func_02025690(a0);
-    a0->mStep = func_02039708_inline(2);
+    a0->mStep = PickRandomBelow_inline(2);
 }
 
 void func_02059420(struct DogObject *a0) {

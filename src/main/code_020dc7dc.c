@@ -1327,7 +1327,7 @@ s32 func_020dc900(void) {
         v3 = data_02159e78;
         v4 = v3->mUnk_0c;
         v8 = func_020dc900_enum;
-        v6 = func_0202a9cc_inline3(v2);
+        v6 = GetItemOrNull_inline(v2);
         if (!v6) {
             return v8;
         }

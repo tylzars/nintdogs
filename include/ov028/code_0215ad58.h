@@ -50,16 +50,16 @@ s32 func_ov028_0215b7f8(void);
 void func_ov028_0215b80c(void);
 s32 func_ov028_0215b964(void);
 
-static inline void func_ov028_0215b32c_inline(u16 a0, u16 a1) {
+static inline void SetJoyTestError(u16 error, u16 api) {
     if (data_ov028_0215c030->mUnk_28 == 1) {
         return;
     }
     data_ov028_0215c030->mUnk_28 = 1;
-    data_ov028_0215c030->mUnk_24 = a0;
-    data_ov028_0215c030->mUnk_26 = a1;
+    data_ov028_0215c030->mUnk_24 = error;
+    data_ov028_0215c030->mUnk_26 = api;
 }
 
-static inline void func_ov028_0215b32c_inline2(void) {
+static inline void SetJoyTestResetPending(void) {
     if (data_ov028_0215c030->mUnk_2c == 0) {
         data_ov028_0215c030->mUnk_2c = 1;
     }
@@ -86,18 +86,18 @@ static inline u16 func_ov028_0215b32c_inline3(u16 a0) {
     return b0;
 }
 
-static inline void func_ov028_0215b32c_inline4(void) {
-    u16 v1;
+static inline void StartJoyTestChannelMeasure_inline(void) {
+    u16 result;
 
     data_ov028_0215c030->mUnk_38 = 0;
     data_ov028_0215c030->mUnk_3a = 0x65;
-    v1 = func_ov028_0215b32c_inline3(1);
-    if (v1 == 0x16) {
-        func_ov028_0215b32c_inline(v1, 0x1e);
+    result = func_ov028_0215b32c_inline3(1);
+    if (result == 0x16) {
+        SetJoyTestError(result, 0x1e);
         return;
     }
-    if (v1 == 2) {
+    if (result == 2) {
         return;
     }
-    func_ov028_0215b32c_inline(v1, 0x1e);
+    SetJoyTestError(result, 0x1e);
 }

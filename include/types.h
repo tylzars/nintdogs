@@ -115,76 +115,76 @@ typedef struct Vec4 {
 // The fraction bits of a 12-bit fixed-point number.
 #define FIXED12_FRACTION_MASK 0xfff
 
-static inline void func_01ffb34c_inline5(Vec3 *a0, s32 a1, s32 a2, s32 a3) {
-    a0->x = a1;
-    a0->y = a2;
-    a0->z = a3;
+static inline void SetVec3_inline(Vec3 *vec, s32 x, s32 y, s32 z) {
+    vec->x = x;
+    vec->y = y;
+    vec->z = z;
 }
 
-static inline s32 func_01ff9600_inline(s32 a0, s32 a1) {
-    return MUL_FIXED12_ROUNDED(a0, a1);
+static inline s32 MulFixedRounded_inline(s32 left, s32 right) {
+    return MUL_FIXED12_ROUNDED(left, right);
 }
 
-static inline s32 func_01ff86bc_inline2(s64 a0, s64 a1) {
-    return (s32) ((a0 * a1 + 0x800) >> 12);
+static inline s32 MulFixedRoundedWide_inline(s64 left, s64 right) {
+    return (s32) ((left * right + 0x800) >> 12);
 }
 
-static inline s32 func_020208f4_inline8(s32 v1) {
-    return v1 > 0 ? v1 : -v1;
+static inline s32 GetAbsValue_inline(s32 value) {
+    return value > 0 ? value : -value;
 }
 
-static inline s32 func_01ffb34c_inline15(s32 a0, s32 a1) {
-    return MUL_FIXED12_ROUNDED_S64(a0, a1);
+static inline s32 MulFixedRounded_inline2(s32 left, s32 right) {
+    return MUL_FIXED12_ROUNDED_S64(left, right);
 }
 
-static inline void func_020a47d0_inline(vu16 *a0, s32 a1, BOOL a2) {
-    u32 v1;
+static inline void SetWindowPlanes_inline(vu16 *control, s32 planes, BOOL setBit5) {
+    u32 value;
 
-    v1 = (*a0 & ~0x3f) | a1;
-    if (a2) {
-        v1 |= 0x20;
+    value = (*control & ~0x3f) | planes;
+    if (setBit5) {
+        value |= 0x20;
     }
-    *a0 = v1;
+    *control = value;
 }
 
-static inline void func_020afc84_inline2(void *a0, s32 a1) {
-    s32 *v1 = a0;
+static inline void FillVec3_inline(void *vec, s32 value) {
+    s32 *words = vec;
 
-    v1[0] = a1;
-    v1[1] = a1;
-    v1[2] = a1;
+    words[0] = value;
+    words[1] = value;
+    words[2] = value;
 }
 
-static inline void func_0210d178_inline(Vec3 *a0, s32 a1) {
-    a0->x = a1;
-    a0->y = a1;
-    a0->z = a1;
+static inline void FillVec3_inline2(Vec3 *vec, s32 value) {
+    vec->x = value;
+    vec->y = value;
+    vec->z = value;
 }
 
-static inline void func_0211576c_inline2(Vec3 *a0, s32 a1) {
-    a0->x = MUL_FIXED12_ROUNDED(a0->x, a1);
-    a0->y = MUL_FIXED12_ROUNDED(a0->y, a1);
-    a0->z = MUL_FIXED12_ROUNDED(a0->z, a1);
+static inline void ScaleVec3_inline(Vec3 *vec, s32 scale) {
+    vec->x = MUL_FIXED12_ROUNDED(vec->x, scale);
+    vec->y = MUL_FIXED12_ROUNDED(vec->y, scale);
+    vec->z = MUL_FIXED12_ROUNDED(vec->z, scale);
 }
 
-static inline s64 func_020b9384_inline(const Vec3 *a0) {
-    return SQUARE_SUM3(a0->x, a0->y, a0->z);
+static inline s64 GetVecLengthSquared_inline(const Vec3 *vec) {
+    return SQUARE_SUM3(vec->x, vec->y, vec->z);
 }
 
-static inline s32 func_020c2fec_inline2(s32 a0) {
-    return (s32) (((s64) a0 * 0xb60b60b60bLL + 0x80000000000) >> 44);
+static inline s32 FixedDegreesToAngle_inline(s32 degrees) {
+    return (s32) (((s64) degrees * 0xb60b60b60bLL + 0x80000000000) >> 44);
 }
 
-static inline s32 func_020387f0_inline2(s32 a0) {
-    return MUL_FIXED12_ROUNDED_S64(a0, a0);
+static inline s32 SquareFixed_inline(s32 value) {
+    return MUL_FIXED12_ROUNDED_S64(value, value);
 }
 
-static inline s32 func_020b89fc_inline2(s32 a0, s32 a1, s32 a2) {
-    return a0 + MUL_FIXED12_ROUNDED(a2, a1 - a0);
+static inline s32 LerpFixed_inline(s32 start, s32 goal, s32 weight) {
+    return start + MUL_FIXED12_ROUNDED(weight, goal - start);
 }
 
 static inline void func_ov019_0215cf7c_inline2(Vec3 *a0, s32 a1) {
-    a0->x = func_01ff9600_inline(a0->x, a1);
-    a0->y = func_01ff9600_inline(a0->y, a1);
-    a0->z = func_01ff9600_inline(a0->z, a1);
+    a0->x = MulFixedRounded_inline(a0->x, a1);
+    a0->y = MulFixedRounded_inline(a0->y, a1);
+    a0->z = MulFixedRounded_inline(a0->z, a1);
 }

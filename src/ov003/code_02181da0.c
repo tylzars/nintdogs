@@ -36,7 +36,7 @@ void func_ov003_02181ffc(struct DogObject *a0) {
 void func_ov003_02181da0(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
     func_02024fe0(a0, a3);
     func_ov003_02181254_inline3(a0);
-    func_ov003_02181254_inline4(a0, a1);
+    TurnDogCameraRelative_inline(a0, a1);
     if (func_0203535c(a0) == 0) {
         return;
     }

@@ -24,11 +24,11 @@ s32 data_0213eebc = 0x1e000;
 
 void func_020b758c(Vec3 *a0, Vec3 *a1, Vec3 *a2, void *a3, void *a4, void *a5) {
     VEC_Subtract(a4, a3, a2);
-    func_020b3708_inline(a2);
+    NormalizeVecUnlessTiny_inline2(a2);
     VEC_CrossProduct(a5, a2, a0);
-    func_020b3708_inline(a0);
+    NormalizeVecUnlessTiny_inline2(a0);
     VEC_CrossProduct(a2, a0, a1);
-    func_020b3708_inline(a1);
+    NormalizeVecUnlessTiny_inline2(a1);
 }
 
 void func_020b70e0(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {

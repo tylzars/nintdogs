@@ -10,7 +10,7 @@ void func_ov003_02181b3c(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s16 a4, s
 
     func_02024d30(a0, a3, a4, a5);
     func_ov003_02181254_inline3(a0);
-    func_ov003_02181254_inline4(a0, a1);
+    TurnDogCameraRelative_inline(a0, a1);
     if (func_0203535c(a0) == 0) {
         return;
     }
@@ -23,7 +23,7 @@ void func_ov003_021818bc(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s16 a4, s
         func_02024d30(a0, a6, a7, a8);
     }
     func_ov003_02181254_inline3(a0);
-    func_ov003_02181254_inline4(a0, a1);
+    TurnDogCameraRelative_inline(a0, a1);
     if (func_0203535c(a0) == 0) {
         return;
     }
@@ -39,8 +39,8 @@ void func_ov003_021816c8(struct DogObject *a0) {
 }
 
 void func_ov003_02181448(struct DogObject *a0) {
-    if (func_0202517c(a0, 0x17, func_01ff86bc_inline2(func_02028114(a0), -249)) == 0) {
-        func_0202507c(a0, 0x18, 0x2d, func_01ff86bc_inline2(func_02028114(a0), 0x4a));
+    if (func_0202517c(a0, 0x17, MulFixedRoundedWide_inline(func_02028114(a0), -249)) == 0) {
+        func_0202507c(a0, 0x18, 0x2d, MulFixedRoundedWide_inline(func_02028114(a0), 0x4a));
     }
     func_ov003_02181254_inline3(a0);
     func_0202f694(a0);

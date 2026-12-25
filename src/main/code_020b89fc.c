@@ -316,9 +316,9 @@ void func_020b89fc(struct Unk020b89fc *a0, struct Unk021555f4 *a1) {
     } else {
         v29 = 0x3c - v28;
         v30 = data_02134f84.mUnk_08((v29 << 0xc) / 0x3c);
-        b48.mUnk_0c.x = func_020b89fc_inline2(a0->mUnk_54.x, b48.mUnk_0c.x, v30);
-        b48.mUnk_0c.y = func_020b89fc_inline2(a0->mUnk_54.y, b48.mUnk_0c.y, v30);
-        b48.mUnk_0c.z = func_020b89fc_inline2(a0->mUnk_54.z, b48.mUnk_0c.z, v30);
+        b48.mUnk_0c.x = LerpFixed_inline(a0->mUnk_54.x, b48.mUnk_0c.x, v30);
+        b48.mUnk_0c.y = LerpFixed_inline(a0->mUnk_54.y, b48.mUnk_0c.y, v30);
+        b48.mUnk_0c.z = LerpFixed_inline(a0->mUnk_54.z, b48.mUnk_0c.z, v30);
     }
     if (a0->mUnk_48 == 0) {
         a0->mUnk_48 = func_020b9480(a0->mUnk_34);

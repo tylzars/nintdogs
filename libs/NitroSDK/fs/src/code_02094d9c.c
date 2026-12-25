@@ -823,8 +823,8 @@ void func_02095290(s16 *a0) {
     v3 = 1;
     data_027c00dc[0] = v2;
     for (i = 1; i < 15; i++) {
-        data_027c00dc[i] = (FX_Sqrt(func_01ff9600_inline(data_027c05e0[i], data_027c05e0[i]) +
-                                    func_01ff9600_inline(data_027c03e0[i], data_027c03e0[i]))
+        data_027c00dc[i] = (FX_Sqrt(MulFixedRounded_inline(data_027c05e0[i], data_027c05e0[i]) +
+                                    MulFixedRounded_inline(data_027c03e0[i], data_027c03e0[i]))
                             << 3) >>
                            12;
         if (i > 1 && data_027c00dc[i] > 5) {

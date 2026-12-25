@@ -97,8 +97,8 @@ void func_ov003_02163564(struct DogObject *a0) {
     func_02026468(a0);
     func_02025538(a0);
     func_02033e78(a0);
-    v5 = func_02039708_inline(0x14) + 0x32;
-    if (func_02039708_inline(2) != 0) {
+    v5 = PickRandomBelow_inline(0x14) + 0x32;
+    if (PickRandomBelow_inline(2) != 0) {
         v5 = -v5;
     }
     b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
@@ -124,8 +124,8 @@ void func_ov003_02163424(struct DogObject *a0) {
     func_02026484(a0);
     func_02025538(a0);
     func_02033e78(a0);
-    v5 = func_02039708_inline(0x78) + 0x1e;
-    if (func_02039708_inline(2) != 0) {
+    v5 = PickRandomBelow_inline(0x78) + 0x1e;
+    if (PickRandomBelow_inline(2) != 0) {
         v5 = -v5;
     }
     b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
@@ -189,8 +189,8 @@ void func_ov003_021631ac(struct DogObject *a0) {
     func_02026484(a0);
     func_02025538(a0);
     func_02033e78(a0);
-    v5 = func_02039708_inline(0x78) + 0x1e;
-    if (func_02039708_inline(2) != 0) {
+    v5 = PickRandomBelow_inline(0x78) + 0x1e;
+    if (PickRandomBelow_inline(2) != 0) {
         v5 = -v5;
     }
     b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;

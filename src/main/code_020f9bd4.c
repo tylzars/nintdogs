@@ -53,7 +53,7 @@ void func_020f9c9c(void) {
     s32 v5;
 
     v1 = data_02159eb4;
-    v2 = func_020f6d34_inline(v1);
+    v2 = GetScriptSceneWork(v1);
     v3 = &v2->mUnk_254;
     if (v2->mUnk_240 == 0) {
         return;

@@ -8,6 +8,6 @@ extern FileCommandData gCurrentDirectory;
 
 void func_02087670(FSArchive *a0);
 
-static inline s32 func_02087354_inline(FSArchive *a0, u32 a1) {
-    return (a0->mFlag & a1) ? 1 : 0;
+static inline s32 HasArchiveFlag_inline(FSArchive *archive, u32 flag) {
+    return (archive->mFlag & flag) ? 1 : 0;
 }

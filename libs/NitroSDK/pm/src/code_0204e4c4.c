@@ -98,7 +98,7 @@ s32 func_0204e4c4(struct DogObject *a0, s32 a1) {
                 if (!v4) {
                     return 0;
                 }
-                switch (func_02039708_inline(2)) {
+                switch (PickRandomBelow_inline(2)) {
                     case 0:
                         func_0203e5e8(a0, 0x2cd);
                         return 1;

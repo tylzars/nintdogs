@@ -36,13 +36,13 @@ void func_020ccd00(struct Unk020cbf5c *a0, struct Unk020cb9f8 *a1, s32 a2, s32 a
     a0->mUnk_2c = a1;
     a0->mUnk_20 = v1;
     a0->mUnk_30 = func_020cb9f8(a1, v1);
-    func_020cc168_inline(a0);
+    ResetScriptWindowText_inline(a0);
 }
 
 void func_020ccc5c(struct Unk020cbf5c *a0) {
     a0->mUnk_00 = 1;
     a0->mUnk_30 = func_020cb9f8(a0->mUnk_2c, a0->mUnk_20);
-    func_020cc168_inline(a0);
+    ResetScriptWindowText_inline(a0);
 }
 
 void func_020cc778(struct Unk020cbf5c *a0) {
@@ -261,7 +261,7 @@ s32 func_020cc580(struct Unk020cbf5c *a0) {
                             v6 = v3->mUnk_04;
                             if (v6 != 0xffff) {
                                 a0->mUnk_30 = func_020cb9f8(a0->mUnk_2c, v6);
-                                func_020cc168_inline(a0);
+                                ResetScriptWindowText_inline(a0);
                             } else {
                                 a0->mUnk_00 = 2;
                             }

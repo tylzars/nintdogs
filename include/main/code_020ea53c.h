@@ -40,17 +40,17 @@ void func_020eaf70(struct Unk0203b934_108 *a0);
 
 #include "main/code_020208f4.h"
 
-static inline s32 func_ov003_0217213c_inline3(struct DogObject *a0, s32 a1) {
-    if (func_02035264(a0, 1) != 0) {
-        func_0203e5ac(a0, 1, 0);
+static inline s32 UpdateDogLearnedPose_inline(struct DogObject *dog, s32 state) {
+    if (func_02035264(dog, 1) != 0) {
+        func_0203e5ac(dog, 1, 0);
     }
-    if (a0->mStateFrames > 0x64) {
-        if (func_0202df7c(a0) != 0) {
+    if (dog->mStateFrames > 0x64) {
+        if (func_0202df7c(dog) != 0) {
             func_020eae58(3);
         }
-        func_020eabdc(a0->mDogIndex, a0->mUnk_f6);
-        func_02028fd4(a0, 0x57, 1);
-        func_0203e5e8(a0, a1);
+        func_020eabdc(dog->mDogIndex, dog->mUnk_f6);
+        func_02028fd4(dog, 0x57, 1);
+        func_0203e5e8(dog, state);
         return 1;
     }
     return 0;

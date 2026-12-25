@@ -82,7 +82,7 @@ void func_ov003_02163c28(struct DogObject *a0) {
 }
 
 void func_ov003_02163bc4(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = func_02039708_inline(4) + 0x9b;
+    a0->mNextAnimIds[0] = PickRandomBelow_inline(4) + 0x9b;
     func_02026484(a0);
     func_02025850(a0);
     func_02033e78(a0);

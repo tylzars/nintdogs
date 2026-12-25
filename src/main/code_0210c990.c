@@ -139,7 +139,7 @@ void func_0210d178(struct ItemObject *a0) {
     a0->mModelObject.mScale.z = a0->mModelObject.mScale.x;
     v9 = a0->mModelObject.mScale.x;
     a0->mStatus.mShadowScale = MUL_FIXED12_ROUNDED(v9, 0xb00);
-    func_0210d178_inline(&a0->mShadow->mModelObject.mScale, a0->mStatus.mShadowScale);
+    FillVec3_inline2(&a0->mShadow->mModelObject.mScale, a0->mStatus.mShadowScale);
 }
 
 void func_0210cfec(struct ItemObject *a0) {

@@ -58,9 +58,9 @@ static inline void func_02107f2c_inline(struct CellSlide *a0, s32 a1) {
     func_02108008(a0, (s16) ((a0->mStartX * v4 + v2 * a1) / v3 - v2), (s16) ((a0->mStartY * v4 + v5 * a1) / v3 - v5));
 }
 
-static inline void func_02107f2c_inline2(struct CellSlide *a0) {
-    if (!a0->mState) {
+static inline void AdvanceSlideUneased(struct CellSlide *slide) {
+    if (!slide->mState) {
         return;
     }
-    func_02107f2c_inline(a0, a0->mFrameIndex);
+    func_02107f2c_inline(slide, slide->mFrameIndex);
 }

@@ -62,8 +62,8 @@ void func_020e2924(void) {
     v7 = MUL_FIXED12_ROUNDED(v3, 0x17000) + 0xc000;
     v8 = data_02124e64[(u16) (v2 * 0x10dcd + 1) >> 4 << 1];
     v9 = data_02124e64[((u16) (v2 * 0x10dcd + 1) >> 4 << 1) + 1];
-    func_01ffb34c_inline5(&b0, MUL_FIXED12_ROUNDED(v7, v8), (s32) ((((s64) v4 << 0x10) + 0x800) >> 12) + 0x16000,
-                          MUL_FIXED12_ROUNDED(v7, v9));
+    SetVec3_inline(&b0, MUL_FIXED12_ROUNDED(v7, v8), (s32) ((((s64) v4 << 0x10) + 0x800) >> 12) + 0x16000,
+                   MUL_FIXED12_ROUNDED(v7, v9));
     v5 = func_020e2924_inline2();
     SPLManager_CreateEmitter(v5, 0xc, &b0);
     SPLManager_CreateEmitter(v5, 0xb, &b0);

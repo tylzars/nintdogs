@@ -25,7 +25,7 @@ static inline void func_ov004_02162890_inline(struct DogObject *a0) {
     func_02039128(a0);
     VEC_Add(&a0->mPos, &b0, &a0->mFaceTargetPos);
     func_02037130(a0, 0x300);
-    if (func_02039708_inline(0x1e) != 0) {
+    if (PickRandomBelow_inline(0x1e) != 0) {
         return;
     }
     func_0203e5e8(a0, 0x49c);

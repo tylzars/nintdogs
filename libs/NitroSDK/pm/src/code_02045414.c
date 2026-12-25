@@ -63,7 +63,7 @@ void func_02045d1c(struct DogObject *a0) {
     s32 v3;
 
     a0->mUnk_12e = 0x8000;
-    v3 = func_02039708_inline(0x32) == 0;
+    v3 = PickRandomBelow_inline(0x32) == 0;
     func_02045da4(a0, 1, 0xc, &a0->mUnk_324[1], v3, 0x2e7);
 }
 
@@ -134,7 +134,7 @@ void func_02045990(struct DogObject *a0) {
     if (!v1) {
         return;
     }
-    v4 = func_02039708_inline(2);
+    v4 = PickRandomBelow_inline(2);
     switch (v4) {
         default:
             return;
@@ -162,7 +162,7 @@ void func_020458ac(struct DogObject *a0) {
     if (!v1) {
         return;
     }
-    v4 = func_02039708_inline(2);
+    v4 = PickRandomBelow_inline(2);
     switch (v4) {
         default:
             return;
@@ -189,7 +189,7 @@ void func_0204573c(struct DogObject *a0) {
         func_0202706c(v1, 0x14);
     }
     func_020358c8(a0);
-    if (func_0204573c_inline(a0, v1)) {
+    if (TryEndDogPairState_inline(a0, v1)) {
         return;
     }
     v3 = func_02036258(a0);

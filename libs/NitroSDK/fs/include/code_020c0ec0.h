@@ -57,7 +57,7 @@ void func_020c1b3c(void);
 
 #include "code_020be950.h"
 
-static inline s32 func_020d57f4_inline(void) {
+static inline s32 IsBlockP2pLinkError20_inline(void) {
     if (func_020c189c() == 5) {
         switch (func_020bee8c()) {
             case 0x14:

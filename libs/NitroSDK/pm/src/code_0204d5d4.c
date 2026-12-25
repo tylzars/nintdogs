@@ -200,8 +200,8 @@ void func_0204d5d4(struct DogObject *a0, struct DogObject *a1) {
             func_01ff832c(-0x6000, &a0->mSideAxis, v7, v7);
             break;
     }
-    if (func_02039708_inline(0x3c) != 0) {
+    if (PickRandomBelow_inline(0x3c) != 0) {
         return;
     }
-    a0->mStep = func_02039708_inline(4);
+    a0->mStep = PickRandomBelow_inline(4);
 }

@@ -393,7 +393,7 @@ void func_0211d2d8(void) {
                 if (v7 <= v8 + (v8 >> 1)) {
                     v4 = data_0215a080->mUnk_50[i][b24].mUnk_00[b28];
                     v4->mNode.mListFlags &= ~1;
-                    v4->mPos.x = v9 + (v8 << 1) + func_01ff86bc_inline2(func_0211cce0_inline(), v9);
+                    v4->mPos.x = v9 + (v8 << 1) + MulFixedRoundedWide_inline(func_0211cce0_inline(), v9);
                 }
             } else {
                 v8 = data_02131888[i];
@@ -401,7 +401,7 @@ void func_0211d2d8(void) {
                 if (v7 <= v9) {
                     v4 = data_0215a080->mUnk_50[i][b24].mUnk_00[b28];
                     v4->mNode.mListFlags &= ~1;
-                    v4->mPos.x = func_01ff86bc_inline2(func_0211cce0_inline(), v9) + (v8 << 1);
+                    v4->mPos.x = MulFixedRoundedWide_inline(func_0211cce0_inline(), v9) + (v8 << 1);
                 }
             }
         }

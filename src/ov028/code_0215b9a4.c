@@ -59,7 +59,7 @@ static inline void func_ov028_0215bc84_inline(void) {
         case 0xb:
             data_ov028_0215c030->mUnk_1c = 3;
             data_ov028_0215c030->mUnk_20 = 1;
-            func_ov028_0215b32c_inline2();
+            SetJoyTestResetPending();
             break;
     }
 }
@@ -133,7 +133,7 @@ static inline s32 func_ov028_0215b9a4_inline(void) {
 
     v1 = SetIndCallback((WirelessMessageCallback) func_ov028_0215b650);
     if (v1 != 0) {
-        func_ov028_0215b32c_inline(v1, 0x80);
+        SetJoyTestError(v1, 0x80);
         return 0;
     }
     return 1;
@@ -145,5 +145,5 @@ void func_ov028_0215b9a4(void) {
     if (func_ov028_0215b9a4_inline() == 0) {
         return;
     }
-    func_ov028_0215b32c_inline4();
+    StartJoyTestChannelMeasure_inline();
 }

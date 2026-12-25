@@ -126,7 +126,7 @@ void func_0210334c(s32 a0, void *a1) {
                 v10 <<= 0xc;
                 do {
                     v9++;
-                    v8->mUnk_04 = func_02102d24_inline(v10, v8);
+                    v8->mUnk_04 = ComputeCellPaletteAttr(v10, v8);
                     v8++;
                 } while (v9 < v7);
             }

@@ -44,7 +44,7 @@ s32 func_020a6080(s32 a0, s32 a1, s32 a2) {
     struct ItemObject *v3;
 
     v1 = func_020a60fc(a1);
-    v3 = func_02035c9c_inline(v1);
+    v3 = GetItemOrNull_inline2(v1);
     if (!v3) {
         return -1;
     }
@@ -63,11 +63,11 @@ void func_020a5fdc(void) {
     v5 = 1;
     v4 = v5 + 6;
     for (v3 = 0; v3 < gItemManager->mItemCount; v3++) {
-        if (func_02035c9c_inline(v3)) {
+        if (GetItemOrNull_inline2(v3)) {
             v4++;
         }
     }
-    v2 = func_02035c9c_inline(0);
+    v2 = GetItemOrNull_inline2(0);
     if (v2) {
         func_020a7124(v2, (u8) (v4 + 1));
     }

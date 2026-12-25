@@ -191,7 +191,7 @@ s32 func_ov003_0218a480(struct DogObject *a0, s32 a1, s32 a2) {
 
     if (a0->mConditionKind == 2) {
         if (a1 == 0) {
-            switch (func_02039708_inline(4)) {
+            switch (PickRandomBelow_inline(4)) {
                 case 0:
                     func_0203e5e8(a0, 0x356);
                     return 1;
@@ -265,7 +265,7 @@ void func_ov003_0218a244(struct DogObject *a0, s32 a1) {
         func_0202801c(a0, 2, 0x19);
         func_0202801c(a0, 3, 0x19);
         func_0202801c(a0, 4, 0x19);
-        v6 = func_02039708_inline(0xa) == 0;
+        v6 = PickRandomBelow_inline(0xa) == 0;
         func_02022124(a0, a0->mDogIndex, a1, 0x14, v6);
     }
     func_02027ed0(a0, 1, -0xa);

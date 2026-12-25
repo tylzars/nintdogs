@@ -67,19 +67,19 @@ void func_020c2fec(struct Unk020c2d2c *a0, s32 a1) {
         switch (a0->mUnk_2c) {
             case 1:
                 a0->mUnk_34 = data_02140c0c;
-                a0->mUnk_38 = func_020c2fec_inline2(func_020c2fec_inline(-data_02140c04, -data_02140c08));
+                a0->mUnk_38 = FixedDegreesToAngle_inline(func_020c2fec_inline(-data_02140c04, -data_02140c08));
                 a0->mUnk_3c = data_02140c00;
                 a0->mUnk_40 = 0x3e8;
                 return;
             case 0:
                 a0->mUnk_34 = data_02140c0c;
-                a0->mUnk_38 = func_020c2fec_inline2(func_020c2fec_inline(data_02140c08, data_02140c04));
+                a0->mUnk_38 = FixedDegreesToAngle_inline(func_020c2fec_inline(data_02140c08, data_02140c04));
                 a0->mUnk_3c = data_02140c00;
                 a0->mUnk_40 = 0x3e8;
                 return;
             case 2:
                 a0->mUnk_34 = data_02140bfc;
-                a0->mUnk_38 = func_020c2fec_inline2(func_020c2fec_inline(data_02140bf4, data_02140bf0));
+                a0->mUnk_38 = FixedDegreesToAngle_inline(func_020c2fec_inline(data_02140bf4, data_02140bf0));
                 a0->mUnk_3c = data_02140bec;
                 a0->mUnk_40 = 0x1f4;
                 return;
@@ -88,19 +88,19 @@ void func_020c2fec(struct Unk020c2d2c *a0, s32 a1) {
         switch (a0->mUnk_2c) {
             case 1:
                 a0->mUnk_34 = data_02140be8;
-                a0->mUnk_38 = func_020c2fec_inline2(func_020c2fec_inline(-data_02140be0, -data_02140be4));
+                a0->mUnk_38 = FixedDegreesToAngle_inline(func_020c2fec_inline(-data_02140be0, -data_02140be4));
                 a0->mUnk_3c = data_02140bdc;
                 a0->mUnk_40 = 0x3e8;
                 return;
             case 0:
                 a0->mUnk_34 = data_02140be8;
-                a0->mUnk_38 = func_020c2fec_inline2(func_020c2fec_inline(data_02140be4, data_02140be0));
+                a0->mUnk_38 = FixedDegreesToAngle_inline(func_020c2fec_inline(data_02140be4, data_02140be0));
                 a0->mUnk_3c = data_02140bdc;
                 a0->mUnk_40 = 0x3e8;
                 return;
             case 2:
                 a0->mUnk_34 = data_02140bd8;
-                a0->mUnk_38 = func_020c2fec_inline2(func_020c2fec_inline(data_02140bd0, data_02140bcc));
+                a0->mUnk_38 = FixedDegreesToAngle_inline(func_020c2fec_inline(data_02140bd0, data_02140bcc));
                 a0->mUnk_3c = data_02140c10;
                 a0->mUnk_40 = 0x1f4;
                 break;
@@ -229,9 +229,9 @@ void func_020c2c3c(Vec3 *a0, s32 a1) {
         return;
     }
     v2 = FX_Div(a1, v1);
-    a0->x = func_01ff9600_inline(a0->x, v2);
-    a0->y = func_01ff9600_inline(a0->y, v2);
-    a0->z = func_01ff9600_inline(a0->z, v2);
+    a0->x = MulFixedRounded_inline(a0->x, v2);
+    a0->y = MulFixedRounded_inline(a0->y, v2);
+    a0->z = MulFixedRounded_inline(a0->z, v2);
 }
 
 void func_020c2be8(MtxFx43 *a0, const void *a1, s32 a2) {

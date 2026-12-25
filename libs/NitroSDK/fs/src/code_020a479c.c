@@ -415,7 +415,7 @@ void func_020a47d0(struct Unk020a4f9c *a0) {
         v1 = a0->mUnk_f0;
         if (v1 == 0 || v1 == 7) {
             v3 = a0->mUnk_74;
-            func_020a47d0_inline(&reg_G2S_DB_WININ, 6, 1);
+            SetWindowPlanes_inline(&reg_G2S_DB_WININ, 6, 1);
             reg_G2S_DB_WINOUT = (reg_G2S_DB_WINOUT & ~0x3f) | 0x14;
             reg_G2S_DB_WIN0H = 0xff;
             reg_G2S_DB_WIN0V = (-v3 << 8) & 0xff00 | 0xc4;

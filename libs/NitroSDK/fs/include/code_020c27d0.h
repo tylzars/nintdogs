@@ -50,5 +50,5 @@ static inline s32 func_020c2fec_inline(s32 a0, s32 a1) {
     s32 v1;
 
     v1 = ((s32) rand() << 12) / 0x7fff;
-    return a0 + func_01ff9600_inline(a1 - a0, v1);
+    return a0 + MulFixedRounded_inline(a1 - a0, v1);
 }

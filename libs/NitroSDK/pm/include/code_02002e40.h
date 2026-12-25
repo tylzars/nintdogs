@@ -932,42 +932,42 @@ extern struct Unk0214d628B *data_0214d628;
 
 void MIi_CpuClear32(u32 a0, void *a1, u32 a2);
 
-static inline void func_ov021_0215a1b0_inline(struct Unk02006cb4 *a0) {
-    vu32 v1;
+static inline void ResetOamBuffer_inline(struct Unk02006cb4 *buffer) {
+    vu32 fillValue;
 
-    a0->mUnk_02 = 0;
-    v1 = 0xc0;
-    MIi_CpuClear32(v1, a0->mUnk_04, a0->mUnk_00 << 3);
+    buffer->mUnk_02 = 0;
+    fillValue = 0xc0;
+    MIi_CpuClear32(fillValue, buffer->mUnk_04, buffer->mUnk_00 << 3);
 }
 
-static inline void func_020cc168_inline(struct Unk020cbf5c *a0) {
+static inline void ResetScriptWindowText_inline(struct Unk020cbf5c *window) {
     s32 i;
     u32 j;
 
-    a0->mUnk_08 = 0;
-    a0->mUnk_1a = 1;
-    a0->mUnk_0c = 0x1e;
-    a0->mUnk_10 = 0;
-    a0->mUnk_14 = 1;
-    a0->mUnk_04 = data_02130da4[5];
-    for (i = 0; i < a0->mUnk_58; i++) {
-        a0->mUnk_5a[i] = 0;
+    window->mUnk_08 = 0;
+    window->mUnk_1a = 1;
+    window->mUnk_0c = 0x1e;
+    window->mUnk_10 = 0;
+    window->mUnk_14 = 1;
+    window->mUnk_04 = data_02130da4[5];
+    for (i = 0; i < window->mUnk_58; i++) {
+        window->mUnk_5a[i] = 0;
     }
-    a0->mUnk_58 = 0;
-    a0->mUnk_34 = 0;
+    window->mUnk_58 = 0;
+    window->mUnk_34 = 0;
     for (j = 0; j < 2; j++) {
-        a0->mUnk_38[j] = 0;
+        window->mUnk_38[j] = 0;
     }
 }
 
-static inline struct Unk020f4f70 *func_020f6d34_inline(struct Console *a0) {
-    return (struct Unk020f4f70 *) a0->mSceneWork;
+static inline struct Unk020f4f70 *GetScriptSceneWork(struct Console *console) {
+    return (struct Unk020f4f70 *) console->mSceneWork;
 }
 
-static inline struct Unk020a2428 *func_0201d370_inline(struct Console *a0) {
-    return (struct Unk020a2428 *) a0->mSceneWork;
+static inline struct Unk020a2428 *GetHotelSelectSceneWork(struct Console *console) {
+    return (struct Unk020a2428 *) console->mSceneWork;
 }
 
-static inline struct Unk02106454X *func_020e9868_inline(struct Console *a0) {
-    return (struct Unk02106454X *) a0->mSceneWork;
+static inline struct Unk02106454X *GetHomeSceneWork(struct Console *console) {
+    return (struct Unk02106454X *) console->mSceneWork;
 }

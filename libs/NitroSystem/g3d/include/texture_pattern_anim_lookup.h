@@ -35,9 +35,9 @@ NNSG3dResDictTexPatAnmData *NNSi_G3dGetTexPatAnmDataByIdx(const NNSG3dResTexPatA
 #include "linked_list_add_remove_and_walk.h"
 #include "model_set_and_texture_getters.h"
 
-static inline void *func_020ca23c_inline(NNSG3dResMdlSet *a0) {
-    NNSG3dResDictEntryHeader *v1;
+static inline void *GetFirstResMdl(NNSG3dResMdlSet *modelSet) {
+    NNSG3dResDictEntryHeader *entry;
 
-    v1 = OFFSET_PTR(NNSG3dResDictEntryHeader, &a0->mDict, a0->mDict.mOfsEntry);
-    return OFFSET_PTR(void, a0, v1->mUnk_04);
+    entry = OFFSET_PTR(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
+    return OFFSET_PTR(void, modelSet, entry->mUnk_04);
 }

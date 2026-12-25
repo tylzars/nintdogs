@@ -70,9 +70,9 @@ void func_ov005_02165764(struct Unk02081174 *a0) {
         a0->mUnk_20.z = b0.z + a0->mUnk_18->mHeader->mPositionOffset.z;
         a0->mUnk_54 = (s16) func_02028120(v2);
         v4 = func_02028120(v2);
-        a0->mUnk_44 = func_01ff86bc_inline2(v4, 0x400);
+        a0->mUnk_44 = MulFixedRoundedWide_inline(v4, 0x400);
         v5 = func_02028120(v2);
-        a0->mUnk_4c = (s16) func_01ff86bc_inline2(v5, 0x29);
+        a0->mUnk_4c = (s16) MulFixedRoundedWide_inline(v5, 0x29);
         if (v3 >= 0x1770) {
             a0->mUnk_1c |= 2;
             return;
@@ -107,9 +107,9 @@ void func_ov005_02165578(struct Unk02081174 *a0) {
         a0->mUnk_20.z = b0.z + a0->mUnk_18->mHeader->mPositionOffset.z;
         a0->mUnk_54 = (s16) func_02028120(v2);
         v4 = func_02028120(v2);
-        a0->mUnk_44 = func_01ff86bc_inline2(v4, 0x733);
+        a0->mUnk_44 = MulFixedRoundedWide_inline(v4, 0x733);
         v6 = func_02028120(v2);
-        a0->mUnk_4c = (s16) func_01ff86bc_inline2(v6, 0x29);
+        a0->mUnk_4c = (s16) MulFixedRoundedWide_inline(v6, 0x29);
         if (v3 >= 0x2328) {
             a0->mUnk_1c &= ~2;
             a0->mUnk_5c = 1;
@@ -197,8 +197,8 @@ s32 func_ov005_02165308(struct ItemObject *a0, Vec3 *a1) {
             b0.y = v4;
             b0.z = v3;
             v6 = func_02028120(v1);
-            v8 = func_01ff86bc_inline2(v6, v5);
-            func_01ff832c(func_01ff86bc_inline2(v8, -0xccd), &b0, &a0->mMotion.mPos, a1);
+            v8 = MulFixedRoundedWide_inline(v6, v5);
+            func_01ff832c(MulFixedRoundedWide_inline(v8, -0xccd), &b0, &a0->mMotion.mPos, a1);
             return 1;
         }
         if (v2 == 0x3e) {
@@ -386,7 +386,7 @@ void func_ov005_02164d60(struct ItemObject *a0) {
     func_02027658(v2, &b24);
     func_01ff832c(((s64) data_ov005_02165f7c * func_02028120(v2) + 0x800) >> 12, &b12, &b24, &b0);
     func_020dc4bc(func_02044980(0), &a0->mMotion.mPos, &b0, &b12);
-    v5 = func_01ffdb08(func_ov005_021639d8_inline(a0)->mUnk_00);
+    v5 = func_01ffdb08(GetGroomItemWork_inline(a0)->mUnk_00);
     v6 = a0->mStatus.mKind;
     if (v6 == 0x3f) {
         v7 = data_ov005_02165f80;
@@ -395,7 +395,7 @@ void func_ov005_02164d60(struct ItemObject *a0) {
     }
     v8 = func_02028120(v5);
     if (a0->mMotion.mPos.y < MUL_FIXED12_ROUNDED(v7, v8)) {
-        v9 = func_01ffdb08(func_ov005_021639d8_inline(a0)->mUnk_00);
+        v9 = func_01ffdb08(GetGroomItemWork_inline(a0)->mUnk_00);
         v10 = a0->mStatus.mKind;
         if (v10 == 0x3f) {
             v11 = data_ov005_02165f80;
@@ -443,7 +443,7 @@ void func_ov005_02164c20(struct ItemObject *a0) {
             v2 = a0->mWork;
             func_02044980(a0->mStatus.mUnk_10);
             v3 = func_01ffdb08(v2->mUnk_00);
-            v4 = func_01ffdb08(func_ov005_021639d8_inline(a0)->mUnk_00);
+            v4 = func_01ffdb08(GetGroomItemWork_inline(a0)->mUnk_00);
             v5 = a0->mStatus.mKind;
             if (v5 == 0x3f) {
                 v6 = data_ov005_02165f80;
@@ -455,7 +455,7 @@ void func_ov005_02164c20(struct ItemObject *a0) {
             func_02027658(v3, &b12);
             b0 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
             v9 = VEC_Distance(&b0, &b12);
-            v9 -= func_01ff9600_inline(data_ov005_02165f7c, func_02028120(v3));
+            v9 -= MulFixedRounded_inline(data_ov005_02165f7c, func_02028120(v3));
             func_020b2748(a0, v9);
             func_ov005_02164f14(a0);
             return;
@@ -480,7 +480,7 @@ void func_ov005_02164b18(struct ItemObject *a0) {
     b0 = data_02159e94->mUnk_1c->mUnk_00.mUnk_48;
     func_01ff832c(data_ov005_02165f7c - data_ov005_02165f78, &b0, &a0->mMotion.mPos, &a0->mShadow->mModelObject.mPos);
     a0->mShadow->mModelObject.mPos.y = 0;
-    v8 = func_ov005_02164b18_inline(data_ov005_02165f70, v2);
+    v8 = ScaleByDogSize(data_ov005_02165f70, v2);
     v9 = &a0->mShadow->mModelObject.mScale;
     v9->x = v8;
     v9->y = v8;

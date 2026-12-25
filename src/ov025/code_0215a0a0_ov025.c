@@ -176,7 +176,7 @@ void func_ov025_0215a244(void) {
     v1 = OS_DisableInterrupts();
     v2 = func_020c1750();
     v3 = func_020c1794();
-    v4 = func_020d57f4_inline();
+    v4 = IsBlockP2pLinkError20_inline();
     OS_RestoreInterrupts(v1);
     v5 = data_ov025_0215a7e8;
     switch (v5) {
@@ -251,7 +251,7 @@ s32 func_ov025_0215a0a0(void) {
                     func_ov025_0215a3cc(0);
                 }
             } else {
-                v2 = func_020d57f4_inline();
+                v2 = IsBlockP2pLinkError20_inline();
                 if (v2 != 0) {
                     func_020c19f4();
                 }
@@ -263,7 +263,7 @@ s32 func_ov025_0215a0a0(void) {
                     func_ov025_0215a3cc(0);
                 }
             } else {
-                v3 = func_020d57f4_inline();
+                v3 = IsBlockP2pLinkError20_inline();
                 if (v3 != 0) {
                     func_020c19f4();
                 }

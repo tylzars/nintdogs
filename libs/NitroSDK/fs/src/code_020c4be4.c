@@ -56,7 +56,7 @@ void func_020c4be4(void *a0) {
     s32 v1;
     struct ItemObject *v4;
 
-    v4 = func_02035c9c_inline(data_02159e94->mUnk_7a);
+    v4 = GetItemOrNull_inline2(data_02159e94->mUnk_7a);
     v1 = func_020b28d8();
     if (!v4) {
         return;

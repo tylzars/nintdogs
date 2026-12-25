@@ -76,12 +76,12 @@ void func_ov003_0217d00c(struct DogObject *a0) {
     if (func_02035450(a0, 0x32) == 0) {
         return;
     }
-    func_ov003_0217cd3c_inline(a0);
+    SetDogStateByRandomLevel_inline(a0);
 }
 
 void func_ov003_0217cf38(struct DogObject *a0) {
     if (func_02035450(a0, 0x32) == 0) {
         return;
     }
-    func_ov003_0217cd3c_inline(a0);
+    SetDogStateByRandomLevel_inline(a0);
 }

@@ -94,7 +94,7 @@ void func_ov004_0216caec(struct Unkov004_0216d678 *a0) {
     } else if (a0->mUnk_a4 == 0) {
         v5 = a0->mUnk_a8.x;
         v4 = v5 - b24.x;
-        v3 = func_01ff9600_inline(func_02028120(v1), 0x99a) * 9;
+        v3 = MulFixedRounded_inline(func_02028120(v1), 0x99a) * 9;
         if ((v4 > 0 ? v4 : -v4) > v3) {
             if (v4 > 0) {
                 v5 = b24.x + v3;
@@ -123,15 +123,15 @@ void func_ov004_0216caec(struct Unkov004_0216d678 *a0) {
             func_ov004_0216caec_inline7(&b84);
             func_01ff832c(0x1000, &b72, &b60, &b96);
             func_01ff832c(FX_Div(func_020a5fcc()->mUnk_00.mUnk_6c, func_020a5fcc()->mUnk_00.mUnk_6e), &b84, &b96, &b96);
-            func_01ffb34c_inline5(&b108, 0, 0, a0->mUnk_a8.z);
-            func_01ffb34c_inline5(&b120, 0, 0, 0x1000);
+            SetVec3_inline(&b108, 0, 0, a0->mUnk_a8.z);
+            SetVec3_inline(&b120, 0, 0, 0x1000);
             func_0200b634(&b96, &b60, &b96, &b108, &b120);
             v4 = b96.y - 0xccd;
             if (a0->mUnk_a8.y > v4) {
                 a0->mUnk_a8.y += (v4 - a0->mUnk_a8.y) / 10;
             }
-            v5 = func_01ff9600_inline(FX_Div(func_020a5fcc()->mUnk_00.mUnk_6c, func_020a5fcc()->mUnk_00.mUnk_6e),
-                                      func_020a5fcc()->mUnk_00.mUnk_70);
+            v5 = MulFixedRounded_inline(FX_Div(func_020a5fcc()->mUnk_00.mUnk_6c, func_020a5fcc()->mUnk_00.mUnk_6e),
+                                        func_020a5fcc()->mUnk_00.mUnk_70);
             b132 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
             b144 = data_02159e94->mUnk_1c->mUnk_00.mUnk_48;
             func_ov004_0216caec_inline6(&b156);
@@ -139,8 +139,8 @@ void func_ov004_0216caec(struct Unkov004_0216d678 *a0) {
             func_01ff832c(0x1000, &b144, &b132, &b180);
             func_01ff832c(v5, &b156, &b180, &b168);
             func_01ff832c(-v5, &b156, &b180, &b180);
-            func_01ffb34c_inline5(&b192, 0, 0, a0->mUnk_a8.z);
-            func_01ffb34c_inline5(&b204, 0, 0, 0x1000);
+            SetVec3_inline(&b192, 0, 0, a0->mUnk_a8.z);
+            SetVec3_inline(&b204, 0, 0, 0x1000);
             func_0200b634(&b168, &b132, &b168, &b192, &b204);
             func_0200b634(&b180, &b132, &b180, &b192, &b204);
             v4 = b180.x - 0xccd;
@@ -171,12 +171,12 @@ void func_ov004_0216caec(struct Unkov004_0216d678 *a0) {
     if (!func_ov004_0216caec_inline2(&a0->mUnk_cc)) {
         a0->mUnk_cc = data_02159e94->mUnk_1c->mUnk_00.mUnk_48;
     }
-    func_01ffb34c_inline5(&a0->mUnk_c0, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
-                          NNS_G3dGlb.mCameraMtx.mRows[2].y);
+    SetVec3_inline(&a0->mUnk_c0, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
+                   NNS_G3dGlb.mCameraMtx.mRows[2].y);
     VEC_CrossProduct(&a0->mUnk_c0, &a0->mUnk_cc, &a0->mUnk_b4);
     if (!func_ov004_0216caec_inline2(&a0->mUnk_b4)) {
-        func_01ffb34c_inline5(&a0->mUnk_b4, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
-                              NNS_G3dGlb.mCameraMtx.mRows[2].x);
+        SetVec3_inline(&a0->mUnk_b4, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
+                       NNS_G3dGlb.mCameraMtx.mRows[2].x);
         func_ov004_0216caec_inline4(&a0->mUnk_b4);
     }
     VEC_CrossProduct(&a0->mUnk_cc, &a0->mUnk_b4, &a0->mUnk_c0);
@@ -205,7 +205,7 @@ void func_ov004_0216caec(struct Unkov004_0216d678 *a0) {
         func_ov019_0215cf7c_inline2(&b252, v8);
         VEC_Add(&b240, &b252, &b240);
         if (a0->mUnk_a4 == 1 && VEC_DotProduct(&b240, &a0->mUnk_cc) < 0 && v7 * v7 + v8 * v8 > 100) {
-            a0->mUnk_a0 = func_01ff9600_inline(a0->mUnk_a0, 0x400);
+            a0->mUnk_a0 = MulFixedRounded_inline(a0->mUnk_a0, 0x400);
         } else {
             a0->mUnk_a0 += v6 >> 5;
             if (a0->mUnk_a0 > v6) {
@@ -217,15 +217,15 @@ void func_ov004_0216caec(struct Unkov004_0216d678 *a0) {
         func_02027608(v1, &b264[1]);
         func_020275f4(v1, &b264[2]);
         func_020275e0(v1, &b264[3]);
-        b312[0] = func_01ff9600_inline(func_02028120(v1), 0xd00);
-        b312[1] = func_01ff9600_inline(func_02028120(v1), 0xb00);
-        b312[2] = func_01ff9600_inline(func_02028120(v1), 0xe00);
-        b312[3] = func_01ff9600_inline(func_02028120(v1), 0xb00);
+        b312[0] = MulFixedRounded_inline(func_02028120(v1), 0xd00);
+        b312[1] = MulFixedRounded_inline(func_02028120(v1), 0xb00);
+        b312[2] = MulFixedRounded_inline(func_02028120(v1), 0xe00);
+        b312[3] = MulFixedRounded_inline(func_02028120(v1), 0xb00);
         for (j = 0; j < 4; j++) {
-            b328[j] = func_01ff9600_inline(b312[j], b312[j]);
+            b328[j] = MulFixedRounded_inline(b312[j], b312[j]);
         }
         for (i = 0; i < 8; i++) {
-            func_01ffb34c_inline5(&b356, 0, 0, 0);
+            SetVec3_inline(&b356, 0, 0, 0);
             func_020bd064(a0->mUnk_88, i, &b344);
             for (j = 0; j < 4; j++) {
                 VEC_Subtract(&b344, &b264[j], &b368);
@@ -235,8 +235,8 @@ void func_ov004_0216caec(struct Unkov004_0216d678 *a0) {
                 if (b368.z < 0) {
                     b368.z = -b368.z;
                 }
-                v3 = func_01ff9600_inline(b368.x, b368.x) + func_01ff9600_inline(b368.y, b368.y) +
-                     func_01ff9600_inline(b368.z, b368.z);
+                v3 = MulFixedRounded_inline(b368.x, b368.x) + MulFixedRounded_inline(b368.y, b368.y) +
+                     MulFixedRounded_inline(b368.z, b368.z);
                 if (v3 < b328[j]) {
                     func_01ff832c(FX_Div(b312[j], FX_Sqrt(v3)), &b368, &b356, &b356);
                 }

@@ -48,7 +48,7 @@ void func_ov003_021829cc(struct DogObject *a0) {
 }
 
 void func_ov003_02182974(struct DogObject *a0) {
-    func_ov003_02182974_inline(a0, 3, 0x1f);
+    UpdateDogTimedPoseWaitState_inline(a0, 3, 0x1f);
 }
 
 void func_ov003_0218293c(struct DogObject *a0) {
@@ -68,7 +68,7 @@ void func_ov003_02182894(struct DogObject *a0) {
 }
 
 void func_ov003_0218283c(struct DogObject *a0) {
-    func_ov003_02182974_inline(a0, 4, 0x1f);
+    UpdateDogTimedPoseWaitState_inline(a0, 4, 0x1f);
 }
 
 void func_ov003_02182804(struct DogObject *a0) {
@@ -88,7 +88,7 @@ void func_ov003_0218275c(struct DogObject *a0) {
 }
 
 void func_ov003_02182704(struct DogObject *a0) {
-    func_ov003_02182974_inline(a0, 5, 0x57);
+    UpdateDogTimedPoseWaitState_inline(a0, 5, 0x57);
 }
 
 void func_ov003_021826cc(struct DogObject *a0) {
@@ -108,7 +108,7 @@ void func_ov003_02182624(struct DogObject *a0) {
 }
 
 void func_ov003_021825cc(struct DogObject *a0) {
-    func_ov003_02182974_inline(a0, 6, 0x2f);
+    UpdateDogTimedPoseWaitState_inline(a0, 6, 0x2f);
 }
 
 void func_ov003_02182594(struct DogObject *a0) {
@@ -128,7 +128,7 @@ void func_ov003_021824ec(struct DogObject *a0) {
 }
 
 void func_ov003_02182494(struct DogObject *a0) {
-    func_ov003_02182974_inline(a0, 7, 0x7f);
+    UpdateDogTimedPoseWaitState_inline(a0, 7, 0x7f);
 }
 
 void func_ov003_0218245c(struct DogObject *a0) {
@@ -148,7 +148,7 @@ void func_ov003_021823b4(struct DogObject *a0) {
 }
 
 void func_ov003_0218235c(struct DogObject *a0) {
-    func_ov003_02182974_inline(a0, 8, 0x7f);
+    UpdateDogTimedPoseWaitState_inline(a0, 8, 0x7f);
 }
 
 void func_ov003_02182324(struct DogObject *a0) {

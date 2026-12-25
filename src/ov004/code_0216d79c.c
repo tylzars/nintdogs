@@ -112,7 +112,7 @@ void func_ov004_0216da84(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
     MTX_Scale43_(&b60, v4, v4, MUL_FIXED12_ROUNDED_S64(v3, 0x800));
     MI_Copy48B(&b12, a1);
     func_01ff810c(&b60, a1, a1);
-    func_01ffb34c_inline5(&a1->mRows[3], b108.x, b108.y, b108.z);
+    SetVec3_inline(&a1->mRows[3], b108.x, b108.y, b108.z);
 }
 
 s32 func_ov004_0216da70(struct Unkov004_0216d678 *a0) {

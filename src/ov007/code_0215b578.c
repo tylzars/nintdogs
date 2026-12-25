@@ -813,15 +813,15 @@ void func_ov007_0215b578(struct Unk020c046c *a0) {
             }
             data_ov007_0215e7e0->mUnk_44 = 0;
             data_ov007_0215e7e0->mUnk_46 = 0x65;
-            v9 = func_ov007_0215b140_inline(1);
+            v9 = MeasureNextP2pChannel(1);
             if (v9 == 0x16) {
-                func_ov007_0215a9cc_inline(v9, 0x1e);
+                SetP2pError(v9, 0x1e);
                 return;
             }
             if (v9 == 2) {
                 return;
             }
-            func_ov007_0215a9cc_inline(v9, 0x1e);
+            SetP2pError(v9, 0x1e);
             return;
         case 3:
             v12 = SetIndCallback((WirelessMessageCallback) func_ov007_0215b544);
@@ -850,7 +850,7 @@ void func_ov007_0215b578(struct Unk020c046c *a0) {
                 return;
             }
             v17 = b2;
-            func_ov007_0215a9cc_inline(v17, 0xa);
+            SetP2pError(v17, 0xa);
             return;
     }
 }

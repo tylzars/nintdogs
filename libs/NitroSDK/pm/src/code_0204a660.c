@@ -23,7 +23,7 @@ static inline s32 func_0204b020_inline3(struct DogObject *a0) {
     if (func_0204b020_inline(v1)) {
         return 1;
     }
-    if (func_0204b020_inline2(v1)) {
+    if (IsDogState601To607_inline(v1)) {
         if (func_0204b020_inline(a0->mPrevState)) {
             return 1;
         }
@@ -161,7 +161,7 @@ void func_0204aa04(struct DogObject *a0) {
         func_0202706c(v1, 0xc);
     }
     func_020358c8(a0);
-    if (func_0204573c_inline(a0, v1) != 0) {
+    if (TryEndDogPairState_inline(a0, v1) != 0) {
         return;
     }
     v1 = func_02036258(a0);

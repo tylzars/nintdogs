@@ -204,12 +204,12 @@ void func_ov004_0216c22c(struct Unkov004_0216c680 *a0) {
             func_02027644(v1, &b0[0]);
         }
         func_02027168(v1, &a0->mUnk_00.mModelMtx, v2);
-        func_01ffb34c_inline5(&b0[1], a0->mUnk_00.mModelMtx.mRows[0].x, a0->mUnk_00.mModelMtx.mRows[0].y,
-                              a0->mUnk_00.mModelMtx.mRows[0].z);
-        func_01ffb34c_inline5(&b0[2], a0->mUnk_00.mModelMtx.mRows[1].x, a0->mUnk_00.mModelMtx.mRows[1].y,
-                              a0->mUnk_00.mModelMtx.mRows[1].z);
-        func_01ffb34c_inline5(&b0[3], a0->mUnk_00.mModelMtx.mRows[2].x, a0->mUnk_00.mModelMtx.mRows[2].y,
-                              a0->mUnk_00.mModelMtx.mRows[2].z);
+        SetVec3_inline(&b0[1], a0->mUnk_00.mModelMtx.mRows[0].x, a0->mUnk_00.mModelMtx.mRows[0].y,
+                       a0->mUnk_00.mModelMtx.mRows[0].z);
+        SetVec3_inline(&b0[2], a0->mUnk_00.mModelMtx.mRows[1].x, a0->mUnk_00.mModelMtx.mRows[1].y,
+                       a0->mUnk_00.mModelMtx.mRows[1].z);
+        SetVec3_inline(&b0[3], a0->mUnk_00.mModelMtx.mRows[2].x, a0->mUnk_00.mModelMtx.mRows[2].y,
+                       a0->mUnk_00.mModelMtx.mRows[2].z);
         v5 = v7->mUnk_01;
         if (v5 == 0) {
             a0->mUnk_00.mScale.x = v4;
@@ -221,9 +221,9 @@ void func_ov004_0216c22c(struct Unkov004_0216c680 *a0) {
             a0->mUnk_00.mScale.y = MUL_FIXED12_ROUNDED(v6->mUnk_02, v4);
             a0->mUnk_00.mScale.z = MUL_FIXED12_ROUNDED(v6->mUnk_04, v4);
         }
-        func_0211576c_inline2(&b0[1], v7->mUnk_04[v3].mUnk_00);
-        func_0211576c_inline2(&b0[2], v7->mUnk_04[v3].mUnk_02);
-        func_0211576c_inline2(&b0[3], v7->mUnk_04[v3].mUnk_04);
+        ScaleVec3_inline(&b0[1], v7->mUnk_04[v3].mUnk_00);
+        ScaleVec3_inline(&b0[2], v7->mUnk_04[v3].mUnk_02);
+        ScaleVec3_inline(&b0[3], v7->mUnk_04[v3].mUnk_04);
         a0->mUnk_00.mPos.x = b0[0].x + MUL_FIXED12_ROUNDED(v4, b0[1].x + b0[2].x + b0[3].x);
         a0->mUnk_00.mPos.y = b0[0].y + MUL_FIXED12_ROUNDED(v4, b0[1].y + b0[2].y + b0[3].y);
         a0->mUnk_00.mPos.z = b0[0].z + MUL_FIXED12_ROUNDED(v4, b0[1].z + b0[2].z + b0[3].z);
@@ -256,7 +256,7 @@ void func_ov004_0216c138(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x12e;
     func_02026b9c(a0);
     func_02025538(a0);
-    a0->mUnk_46c = func_02039708_inline(0x65) + 0x64;
+    a0->mUnk_46c = PickRandomBelow_inline(0x65) + 0x64;
 }
 
 void func_ov004_0216c0c4(struct DogObject *a0) {
@@ -264,5 +264,5 @@ void func_ov004_0216c0c4(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x12f;
     func_02026b9c(a0);
     func_02025538(a0);
-    a0->mUnk_46c = func_02039708_inline(0x65) + 0x64;
+    a0->mUnk_46c = PickRandomBelow_inline(0x65) + 0x64;
 }

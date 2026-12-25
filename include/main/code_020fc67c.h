@@ -60,21 +60,21 @@ void func_020fc67c(struct Unk020fd7f4 *a0, s32 a1, s32 a2);
 void func_020fc804(struct Unk020fd7f4 *a0, s32 a1, s32 a2);
 void func_020fcc54(struct Unk020fd7f4 *a0, s32 a1, s32 a2);
 
-static inline void func_020fcc54_inline(struct Unk020fd7f4 *a0) {
-    s32 v1;
-    struct Unk020fc804 *v2;
-    s32 v3;
+static inline void StartKeyboardKeyFlash(struct Unk020fd7f4 *keyboard) {
+    s32 key;
+    struct Unk020fc804 *flash;
+    s32 count;
 
-    v1 = a0->mUnk_08;
-    v2 = a0->mUnk_38;
-    v3 = 0;
+    key = keyboard->mUnk_08;
+    flash = keyboard->mUnk_38;
+    count = 0;
     do {
-        if (v2->mUnk_02 == 0) {
-            v2->mUnk_00 = v1;
-            v2->mUnk_02 = 5;
+        if (flash->mUnk_02 == 0) {
+            flash->mUnk_00 = key;
+            flash->mUnk_02 = 5;
             break;
         }
-        v3++;
-        v2++;
-    } while (v3 < 0xa);
+        count++;
+        flash++;
+    } while (count < 0xa);
 }

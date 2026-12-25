@@ -162,8 +162,8 @@ void func_ov011_0215ad94(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
     v3 = a1->mRows[3].y;
     v4 = a1->mRows[3].x;
     v5 = data_027c0b64;
-    func_01ffb34c_inline5(&b0, a1->mRows[1].x, a1->mRows[1].y, a1->mRows[1].z);
-    func_01ffb34c_inline5(&b12, a1->mRows[2].x, a1->mRows[2].y, a1->mRows[2].z);
+    SetVec3_inline(&b0, a1->mRows[1].x, a1->mRows[1].y, a1->mRows[1].z);
+    SetVec3_inline(&b12, a1->mRows[2].x, a1->mRows[2].y, a1->mRows[2].z);
     v10 = (u16) ((struct Unk02027418 *) v5)->mUnk_9c;
     v11 = ((struct Unk02027418 *) v5)->mUnk_a0 + func_02044788((s16) v2->mUnk_04->mUnk_7a, v2->mUnk_878, a2);
     if (a2 == 0) {

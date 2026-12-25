@@ -32,7 +32,7 @@ void func_020bdc54(struct Unk020bfff4 *a0) {
             func_020c0448(func_020be920, b0);
             return;
         case 2:
-            func_020bdc54_inline2();
+            StartWirelessChannelMeasure_inline();
             return;
         case 3:
             if (func_020bff2c(func_020bd9bc,
@@ -52,7 +52,7 @@ void func_020bd9bc(struct Unk020bd9bc *a0) {
         switch (data_02155660->mUnk_24) {
             case 1:
             case 2:
-                func_020bd9bc_inline2();
+                RequestWirelessReset_inline();
                 break;
             case 3:
                 switch (a0->mUnk_08) {
@@ -71,7 +71,7 @@ void func_020bd9bc(struct Unk020bd9bc *a0) {
                                       data_02155660->mUnk_08, (u16) data_02155660->mUnk_04, 0, &b12);
                         return;
                     case 9:
-                        func_020bd9bc_inline(0x14, 0xc);
+                        SetWirelessError_inline(0x14, 0xc);
                         return;
                     case 0:
                     case 1:
@@ -87,15 +87,15 @@ void func_020bd9bc(struct Unk020bd9bc *a0) {
         }
     } else {
         if (data_02155660->mUnk_40 == 1) {
-            func_020bd9bc_inline2();
+            RequestWirelessReset_inline();
             return;
         }
         if (a0->mUnk_02 == 0xb) {
-            func_020bd9bc_inline(a0->mUnk_02, a0->mUnk_00);
+            SetWirelessError_inline(a0->mUnk_02, a0->mUnk_00);
         } else if (a0->mUnk_02 == 0xc) {
-            func_020bd9bc_inline(a0->mUnk_02, a0->mUnk_00);
+            SetWirelessError_inline(a0->mUnk_02, a0->mUnk_00);
         } else if (a0->mUnk_02 == 1) {
-            func_020bd9bc_inline(a0->mUnk_02, a0->mUnk_00);
+            SetWirelessError_inline(a0->mUnk_02, a0->mUnk_00);
         }
     }
 }
@@ -108,7 +108,7 @@ void func_020bd8fc(struct Unk020bd8fc *a0) {
         case 0xa:
             switch (data_02155660->mUnk_24) {
                 case 1:
-                    func_020bd9bc_inline2();
+                    RequestWirelessReset_inline();
                     return;
                 case 2:
                 case 3:

@@ -46,15 +46,15 @@ void func_ov007_0215b2ec(struct Unk020bfe18 *a0) {
         case 2:
             v2->mUnk_44 = 0;
             data_ov007_0215e7e0->mUnk_46 = 0x65;
-            v7 = func_ov007_0215b140_inline(1);
+            v7 = MeasureNextP2pChannel(1);
             if (v7 == 0x16) {
-                func_ov007_0215a9cc_inline(v7, 0x1e);
+                SetP2pError(v7, 0x1e);
                 return;
             }
             if (v7 == 2) {
                 return;
             }
-            func_ov007_0215a9cc_inline(v7, 0x1e);
+            SetP2pError(v7, 0x1e);
             return;
         case 3:
             data_ov007_0215e7e0->mUnk_44 = func_020bfba4(v2->mUnk_44);
@@ -67,7 +67,7 @@ void func_ov007_0215b2ec(struct Unk020bfe18 *a0) {
                 return;
             }
             v11 = b2;
-            func_ov007_0215a9cc_inline(v11, 0xa);
+            SetP2pError(v11, 0xa);
             return;
     }
 }
@@ -87,7 +87,7 @@ void func_ov007_0215b140(struct Unk020bd9bc *a0) {
     v1 = a0->mUnk_02;
     if (v1 != 0) {
         v11 = a0->mUnk_00;
-        func_ov007_0215a9cc_inline(v1, v11);
+        SetP2pError(v1, v11);
         return;
     }
     v2 = a0->mUnk_0a;
@@ -97,7 +97,7 @@ void func_ov007_0215b140(struct Unk020bd9bc *a0) {
         v3->mUnk_46 = v2;
         data_ov007_0215e7e0->mUnk_44 = v4;
     }
-    v7 = func_ov007_0215b140_inline(v4 + 1);
+    v7 = MeasureNextP2pChannel(v4 + 1);
     if (v7 == 0x16) {
         v9 = data_ov007_0215e7e0;
         func_020bfa14(v9->mUnk_44, v9->mUnk_00);
@@ -223,7 +223,7 @@ static inline void func_ov007_0215a9cc_inline3(u16 *a0) {
         v1->mUnk_06 = func_020bfb34();
     }
     if (func_020c0088(func_ov007_0215a9cc, a0) == 0) {
-        func_ov007_0215a9cc_inline(*a0, 0xa);
+        SetP2pError(*a0, 0xa);
     }
 }
 

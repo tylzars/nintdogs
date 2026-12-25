@@ -45,13 +45,13 @@ void func_ov005_0215e288(struct DogObject *a0, Vec3 *a1, s32 a2, Vec3 *a3, s32 a
     a0->mCounters.mUnk_1c = a0->mCounters.mUnk_1c + 1;
     v1 = data_02159e94;
     v2 = v1->mUnk_7a;
-    v4 = func_0202a9cc_inline3(v2);
+    v4 = GetItemOrNull_inline(v2);
     if (v4 && v4->mStatus.mCategory == 8) {
         v5 = 1;
     } else {
         v5 = 0;
     }
-    if (v5 != 0 && (v1->mUnk_82.mFlags & 1) != 0 && (v7 = func_0202a9cc_inline3(v2)) != 0 &&
+    if (v5 != 0 && (v1->mUnk_82.mFlags & 1) != 0 && (v7 = GetItemOrNull_inline(v2)) != 0 &&
         func_ov005_02165308(v7, &b0) != 0) {
         v8 = NNS_G3dGlb.mCameraMtx.mRows[1].z;
         v9 = NNS_G3dGlb.mCameraMtx.mRows[2].z;
@@ -174,7 +174,7 @@ void func_ov005_0215df68(struct DogObject *a0) {
     a0->mCounters.mUnk_1c = 1;
     a0->mCounters.mUnk_1e = 0;
     a0->mUnk_488 = a0->mUnk_488 + 1;
-    if (func_02039708_inline(0x12c) == 0) {
+    if (PickRandomBelow_inline(0x12c) == 0) {
         a0->mStep = 1 - a0->mStep;
     }
     if (a0->mStep == 0) {
@@ -196,7 +196,7 @@ void func_ov005_0215de54(struct DogObject *a0) {
     a0->mCounters.mUnk_1c = 1;
     a0->mCounters.mUnk_1e = 0;
     a0->mUnk_488 = a0->mUnk_488 + 1;
-    if (func_02039708_inline(0x12c) == 0) {
+    if (PickRandomBelow_inline(0x12c) == 0) {
         a0->mStep = 1 - a0->mStep;
     }
     if (a0->mStep == 0) {
@@ -218,7 +218,7 @@ void func_ov005_0215dd40(struct DogObject *a0) {
     a0->mCounters.mUnk_1c = 1;
     a0->mCounters.mUnk_1e = 0;
     a0->mUnk_488 = a0->mUnk_488 + 1;
-    if (func_02039708_inline(0x12c) == 0) {
+    if (PickRandomBelow_inline(0x12c) == 0) {
         a0->mStep = 1 - a0->mStep;
     }
     if (a0->mStep == 0) {
@@ -291,7 +291,7 @@ void func_ov005_0215db2c(struct DogObject *a0) {
     if (a0->mStateFrames <= 0x3c) {
         return;
     }
-    if (func_02039708_inline(0x14) != 0) {
+    if (PickRandomBelow_inline(0x14) != 0) {
         return;
     }
     func_0203e5e8(a0, 0x45d);

@@ -93,7 +93,7 @@ s32 func_0208cab8(s32 a0, s32 a1, s32 a2) {
         NNS_SndArcPlayerStartSeq(&v2->mUnk_00, v1->mUnk_02);
         NNS_SndPlayerWriteVariable(&v2->mUnk_00, 0xf, v2->mUnk_30);
         NNS_SndPlayerMoveVolume(&v2->mUnk_00, a2, 0);
-        func_0208cab8_inline(&v2->mUnk_00, 0xffff, 0x7f);
+        SetTrackVolume_inline(&v2->mUnk_00, 0xffff, 0x7f);
         v2->mUnk_40 = 1;
         v2->mUnk_0c = a2;
     }

@@ -31,10 +31,10 @@ void func_020be6c4(struct Unk020bfe18 *a0) {
             func_020c0448(func_020be920, b0);
             return;
         case 2:
-            func_020bdc54_inline2();
+            StartWirelessChannelMeasure_inline();
             return;
         case 3:
-            func_020bde30_inline();
+            StartWirelessNextChannelScan_inline();
             return;
     }
 }
@@ -46,7 +46,7 @@ void func_020be518(struct Unk020bd9bc *a0) {
     u16 b2[3];
 
     if (a0->mUnk_02 != 0) {
-        func_020bd9bc_inline(a0->mUnk_02, a0->mUnk_00);
+        SetWirelessError_inline(a0->mUnk_02, a0->mUnk_00);
         return;
     }
     v2 = a0->mUnk_0a;
@@ -67,7 +67,7 @@ void func_020be518(struct Unk020bd9bc *a0) {
     if (v1 == 2) {
         return;
     }
-    func_020bd9bc_inline(v1, 0x1e);
+    SetWirelessError_inline(v1, 0x1e);
 }
 
 void func_020be4cc(struct Unk020bfbe8 *a0) {
@@ -92,7 +92,7 @@ void func_020be218(struct Unk020be218 *a0) {
         case 0:
             switch (data_02155660->mUnk_24) {
                 case 1:
-                    func_020bd9bc_inline2();
+                    RequestWirelessReset_inline();
                     return;
                 case 2:
                     b12 = SetPortCallback(5, (WirelessMessageCallback) func_020bd758, 0);
@@ -103,7 +103,7 @@ void func_020be218(struct Unk020be218 *a0) {
                                   data_02155660->mUnk_08, (u16) data_02155660->mUnk_04, 0, &b12);
                     return;
                 case 3:
-                    func_020bd9bc_inline2();
+                    RequestWirelessReset_inline();
                     return;
             }
             return;
@@ -117,7 +117,7 @@ void func_020be218(struct Unk020be218 *a0) {
                     if (v2 == 2) {
                         return;
                     }
-                    func_020bd9bc_inline(v2, 0xd);
+                    SetWirelessError_inline(v2, 0xd);
                     return;
                 }
             }
@@ -133,7 +133,7 @@ void func_020be218(struct Unk020be218 *a0) {
             if (func_020c07ec() != 0) {
                 return;
             }
-            func_020bd9bc_inline(0x14, 8);
+            SetWirelessError_inline(0x14, 8);
             return;
     }
 }
@@ -149,7 +149,7 @@ void func_020bde30(struct Unk020bde30 *a0) {
     }
     switch (data_02155660->mUnk_24) {
         case 1:
-            func_020bd9bc_inline2();
+            RequestWirelessReset_inline();
             return;
         case 2:
             func_020c002c(func_020bdc54, b4);
@@ -171,7 +171,7 @@ void func_020bde30(struct Unk020bde30 *a0) {
                         if (func_020bde30_inline2() != 0) {
                             return;
                         }
-                        func_020bde30_inline();
+                        StartWirelessNextChannelScan_inline();
                     }
                     DC_InvalidateRange(func_020c081c(), 0xc0);
                     return;
@@ -179,7 +179,7 @@ void func_020bde30(struct Unk020bde30 *a0) {
                     if (func_020bde30_inline2() != 0) {
                         return;
                     }
-                    func_020bde30_inline();
+                    StartWirelessNextChannelScan_inline();
                     return;
             }
             break;

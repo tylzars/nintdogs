@@ -17,7 +17,7 @@ static inline s32 func_ov005_0215e51c_inline3(Vec3 *a0, Vec3 *a1) {
     v0 = data_02159e94;
     v2 = v0->mUnk_7a;
     if (func_ov005_0215ce94_inline2(v2) != 0 && (v0->mUnk_82.mFlags & 1) != 0) {
-        v1 = func_02035c9c_inline(v2);
+        v1 = GetItemOrNull_inline2(v2);
         if (v1 != 0 && func_ov005_02165308(v1, a0) != 0) {
             b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
             b0.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
@@ -35,7 +35,7 @@ static inline s32 func_ov005_0215e51c_inline5(struct DogObject *a0, Vec3 *a1, Ve
 
     v0 = func_02028120(a0);
     v1 = func_02028120(a0);
-    return func_0200b890(a1, a2, a3) < func_01ff86bc_inline2(MUL_FIXED12_ROUNDED_S64(v1, v0), a4);
+    return func_0200b890(a1, a2, a3) < MulFixedRoundedWide_inline(MUL_FIXED12_ROUNDED_S64(v1, v0), a4);
 }
 
 s32 func_ov005_0215e51c(struct DogObject *a0, s32 a1) {
@@ -58,7 +58,7 @@ s32 func_ov005_0215e51c(struct DogObject *a0, s32 a1) {
                     func_0203e5e8(a0, 0x457);
                     break;
                 case 3:
-                    if ((u16) func_02039708_inline(3) == 0) {
+                    if ((u16) PickRandomBelow_inline(3) == 0) {
                         func_0203e5e8(a0, 0x45e);
                     } else {
                         func_0203e5e8(a0, 0x457);
@@ -80,7 +80,7 @@ s32 func_ov005_0215e51c(struct DogObject *a0, s32 a1) {
                     func_0203e5e8(a0, 0x456);
                     break;
                 case 3:
-                    if ((u16) func_02039708_inline(3) == 0) {
+                    if ((u16) PickRandomBelow_inline(3) == 0) {
                         func_0203e5e8(a0, 0x45a);
                     } else {
                         func_0203e5e8(a0, 0x457);
@@ -98,7 +98,7 @@ s32 func_ov005_0215e51c(struct DogObject *a0, s32 a1) {
                     func_0203e5e8(a0, 0x456);
                     break;
                 case 3:
-                    if ((u16) func_02039708_inline(3) == 0) {
+                    if ((u16) PickRandomBelow_inline(3) == 0) {
                         func_0203e5e8(a0, 0x461);
                     } else {
                         func_0203e5e8(a0, 0x457);

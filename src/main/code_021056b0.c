@@ -258,15 +258,15 @@ void func_02105ac0(struct Unk02106454X *a0) {
             v3 = 0;
         }
         *(volatile s32 *) 0x400101c = (v2 & 0x1ff) | (0x1ff0000 & (v1 << 0x10));
-        func_020a47d0_inline(&reg_G2S_DB_WININ, 8, 0);
-        func_020a47d0_inline(&reg_G2S_DB_WINOUT, 0x17, 0);
-        func_02105ac0_inline2(0, v4, v3, 0xbf);
+        SetWindowPlanes_inline(&reg_G2S_DB_WININ, 8, 0);
+        SetWindowPlanes_inline(&reg_G2S_DB_WINOUT, 0x17, 0);
+        SetSubWindow0Rect_inline(0, v4, v3, 0xbf);
         *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0xe000) | 0x2000;
     } else if (a0->mUnk_300 != 0) {
         a0->mUnk_300 = 0;
         a0->mUnk_304 = 0;
         *(volatile s32 *) 0x400101c = 0;
-        func_02105ac0_inline2(0, 0, 0xff, 0xbf);
+        SetSubWindow0Rect_inline(0, 0, 0xff, 0xbf);
         *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0xe000;
     } else if (a0->mUnk_304 != 0) {
         a0->mUnk_304 = 0;

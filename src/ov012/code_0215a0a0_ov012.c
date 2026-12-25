@@ -205,8 +205,8 @@ void func_ov012_0215a308(void) {
 
 static inline void func_ov012_0215a228_inline2(void) {
     func_020ca618(data_ov012_0215a7c0->mUnk_00);
-    func_ov021_0215a1b0_inline(data_ov012_0215a7c0->mUnk_1c);
-    func_ov021_0215a1b0_inline(data_ov012_0215a7c0->mUnk_20);
+    ResetOamBuffer_inline(data_ov012_0215a7c0->mUnk_1c);
+    ResetOamBuffer_inline(data_ov012_0215a7c0->mUnk_20);
     func_020edc68();
 }
 

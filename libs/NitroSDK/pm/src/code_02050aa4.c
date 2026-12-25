@@ -9,8 +9,8 @@ static inline s16 func_02050cbc_inline3(struct DogObject *a0, struct DogObject *
     Vec3 b0;
 
     func_02027658(a1, &b0);
-    if (func_01ff86bc_inline2(b0.x - a0->mPos.x, a0->mSideAxis.x) +
-            func_01ff86bc_inline2(b0.z - a0->mPos.z, a0->mSideAxis.z) <=
+    if (MulFixedRoundedWide_inline(b0.x - a0->mPos.x, a0->mSideAxis.x) +
+            MulFixedRoundedWide_inline(b0.z - a0->mPos.z, a0->mSideAxis.z) <=
         0) {
         return 1;
     }
@@ -46,7 +46,7 @@ s32 func_02050cbc(struct DogObject *a0, struct DogObject *a1) {
             func_0203e5e8(a0, 0x2c8);
             return 1;
         case 0:
-            switch (func_02039708_inline(2)) {
+            switch (PickRandomBelow_inline(2)) {
                 case 0:
                     if (func_02050cbc_inline3(a0, a1) == 0) {
                         func_0203e5e8(a0, 0x2a8);

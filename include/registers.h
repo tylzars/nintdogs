@@ -154,16 +154,16 @@
 #define REG_G3X_DISP3DCNT_RO_MASK 0x1000
 #define REG_G3X_DISP3DCNT_THS_MASK 0x0002
 
-static inline void func_02105ac0_inline2(s32 a0, s32 a1, s32 a2, s32 a3) {
-    reg_G2S_DB_WIN0H = (u16) (((a0 << 8) & 0xff00) | (a2 & 0xff));
-    reg_G2S_DB_WIN0V = (u16) (((a1 << 8) & 0xff00) | (a3 & 0xff));
+static inline void SetSubWindow0Rect_inline(s32 left, s32 top, s32 right, s32 bottom) {
+    reg_G2S_DB_WIN0H = (u16) (((left << 8) & 0xff00) | (right & 0xff));
+    reg_G2S_DB_WIN0V = (u16) (((top << 8) & 0xff00) | (bottom & 0xff));
 }
 
-static inline void func_0211b548_inline3(s32 a0, s32 a1, s32 a2, s32 a3) {
-    reg_G2S_DB_WIN1H = (u16) (((a0 << 8) & 0xff00) | (a2 & 0xff));
-    reg_G2S_DB_WIN1V = (u16) (((a1 << 8) & 0xff00) | (a3 & 0xff));
+static inline void SetSubWindow1Rect_inline(s32 left, s32 top, s32 right, s32 bottom) {
+    reg_G2S_DB_WIN1H = (u16) (((left << 8) & 0xff00) | (right & 0xff));
+    reg_G2S_DB_WIN1V = (u16) (((top << 8) & 0xff00) | (bottom & 0xff));
 }
 
-static inline void func_0211b548_inline(s32 a0, s32 a1) {
-    reg_G2S_DB_BG1OFS = (a0 & 0x1ff) | (0x1ff0000 & (a1 << 0x10));
+static inline void SetSubBg1Offset_inline(s32 x, s32 y) {
+    reg_G2S_DB_BG1OFS = (x & 0x1ff) | (0x1ff0000 & (y << 0x10));
 }

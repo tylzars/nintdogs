@@ -17,7 +17,7 @@ static inline void func_ov003_02186254_inline(struct DogObject *a0, s32 a1, s32 
 
     v1 = 0;
     if (a0->mStateFrames > 0x3c) {
-        if (func_02039708_inline(0x1e) == 0) {
+        if (PickRandomBelow_inline(0x1e) == 0) {
             v1 = 1;
         }
     }

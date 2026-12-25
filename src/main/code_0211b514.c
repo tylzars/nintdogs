@@ -43,7 +43,7 @@ void func_0211b548(struct Unk0211bed4V *a0) {
     s32 v3;
     s32 v4;
 
-    func_0211b548_inline(0, -a0->mUnk_0c >> 0xc);
+    SetSubBg1Offset_inline(0, -a0->mUnk_0c >> 0xc);
     v1 = a0->mUnk_00;
     if (v1 == 0 || v1 == 7) {
         v3 = a0->mUnk_10 >> 0xc;
@@ -59,8 +59,8 @@ void func_0211b548(struct Unk0211bed4V *a0) {
     reg_G2S_DB_WININ = (u32) ((reg_G2S_DB_WININ & ~0x3f) | 0x1f) | 0x20;
     reg_G2S_DB_WININ = (u32) ((reg_G2S_DB_WININ & ~0x3f00) | 0x1f00) | 0x2000;
     reg_G2S_DB_WINOUT = (u32) ((reg_G2S_DB_WINOUT & ~0x3f) | 0x1d) | 0x20;
-    func_02105ac0_inline2(0x0, a0->mUnk_0c >> 0xc, 0x96, 0xc0);
-    func_0211b548_inline3(0x64, a0->mUnk_0c >> 0xc, 0x0, 0xc0);
+    SetSubWindow0Rect_inline(0x0, a0->mUnk_0c >> 0xc, 0x96, 0xc0);
+    SetSubWindow1Rect_inline(0x64, a0->mUnk_0c >> 0xc, 0x0, 0xc0);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x6000;
 }
 

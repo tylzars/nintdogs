@@ -231,7 +231,7 @@ void func_0210d788(struct ItemObject *a0, s32 a1) {
         v4 = -1;
     }
     while (v3 <= v2) {
-        v6 = func_0202a9cc_inline3(v3);
+        v6 = GetItemOrNull_inline(v3);
         if (v6) {
             v7 = v6->mModelObject.mScale.x;
             v8 = a1 + MUL_FIXED12_ROUNDED(v7, 0x166c);
@@ -315,8 +315,8 @@ void func_0210d688(struct ItemObject *a0, Vec3 *a1) {
         a0->mMotion.mVelocity.z = -0x802;
     }
     a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y + 0x29;
-    v6 = func_020208f4_inline8(a0->mMotion.mVelocity.x) + func_020208f4_inline8(a0->mMotion.mVelocity.y) +
-         func_020208f4_inline8(a0->mMotion.mVelocity.z);
+    v6 = GetAbsValue_inline(a0->mMotion.mVelocity.x) + GetAbsValue_inline(a0->mMotion.mVelocity.y) +
+         GetAbsValue_inline(a0->mMotion.mVelocity.z);
     v7 = a0->mModelObject.mScale.x;
     v8 = MUL_FIXED12_ROUNDED(v6, v7);
     if (v1->mUnk_14 != 0) {

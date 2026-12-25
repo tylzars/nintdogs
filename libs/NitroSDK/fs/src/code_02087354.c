@@ -10,13 +10,13 @@ s32 func_02087354(FSArchive *a0) {
     s32 v3;
 
     v1 = OS_DisableInterrupts();
-    v3 = !func_02087354_inline(a0, 8);
+    v3 = !HasArchiveFlag_inline(a0, 8);
     if (v3 != 0) {
-        if (func_02087354_inline(a0, 0x10)) {
+        if (HasArchiveFlag_inline(a0, 0x10)) {
             a0->mFlag |= 0x40;
             do {
                 SleepThread(&a0->mStatQ);
-            } while (func_02087354_inline(a0, 0x40));
+            } while (HasArchiveFlag_inline(a0, 0x40));
         } else {
             a0->mFlag |= 8;
         }

@@ -161,7 +161,7 @@ void func_ov021_0215a1b0(void) {
         }
         v2->mUnk_1c[1] = b8;
     }
-    func_ov021_0215a1b0_inline(data_ov021_0215a740->mUnk_08);
+    ResetOamBuffer_inline(data_ov021_0215a740->mUnk_08);
     func_02006c04(data_ov021_0215a740->mUnk_08, data_ov021_0215a740->mUnk_18, 0, data_ov021_0215a740->mUnk_1c, 0, 0);
 }
 

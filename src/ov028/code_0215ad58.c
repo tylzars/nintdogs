@@ -58,7 +58,7 @@ void func_ov028_0215b80c(void) {
                 case 0xb:
                     data_ov028_0215c030->mUnk_1c = 3;
                     data_ov028_0215c030->mUnk_20 = 1;
-                    func_ov028_0215b32c_inline2();
+                    SetJoyTestResetPending();
                     break;
             }
             break;
@@ -75,7 +75,7 @@ void func_ov028_0215b80c(void) {
                 case 0xb:
                     data_ov028_0215c030->mUnk_1c = 3;
                     data_ov028_0215c030->mUnk_20 = 1;
-                    func_ov028_0215b32c_inline2();
+                    SetJoyTestResetPending();
                     break;
             }
             break;
@@ -156,7 +156,7 @@ void func_ov028_0215b4b4(struct Unk020bfe18 *a0) {
             data_ov028_0215c030->mUnk_1c = 1;
             return;
         case 2:
-            func_ov028_0215b32c_inline4();
+            StartJoyTestChannelMeasure_inline();
             return;
     }
 }
@@ -168,7 +168,7 @@ void func_ov028_0215b32c(struct Unk020bd9bc *a0) {
     u16 b2[3];
 
     if (a0->mUnk_02 != 0) {
-        func_ov028_0215b32c_inline(a0->mUnk_02, a0->mUnk_00);
+        SetJoyTestError(a0->mUnk_02, a0->mUnk_00);
         return;
     }
     v2 = a0->mUnk_0a;
@@ -186,7 +186,7 @@ void func_ov028_0215b32c(struct Unk020bd9bc *a0) {
     if (v1 == 2) {
         return;
     }
-    func_ov028_0215b32c_inline(v1, 0x1e);
+    SetJoyTestError(v1, 0x1e);
 }
 
 void func_ov028_0215b2f4(struct Unk020bfbe8 *a0) {
@@ -208,7 +208,7 @@ void func_ov028_0215b180(struct Unk020be218 *a0) {
         case 0:
             switch (data_ov028_0215c030->mUnk_20) {
                 case 1:
-                    func_ov028_0215b32c_inline2();
+                    SetJoyTestResetPending();
                     return;
                 case 2:
                     b12 = SetPortCallback(5, (WirelessMessageCallback) func_ov028_0215afa0, 0);

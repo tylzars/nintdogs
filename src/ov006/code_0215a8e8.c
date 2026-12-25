@@ -93,7 +93,7 @@ void func_ov006_0215a8e8(struct DogObject *a0) {
                 a0->mFaceTargetPos = v8->mUnk_00;
                 v10 = func_02028114(a0);
                 if (func_02036c18(a0, 0x100, func_02038514(a0, func_02027e3c(a0, 3))) <
-                    func_01ff9600_inline(v10, 0x1000)) {
+                    MulFixedRounded_inline(v10, 0x1000)) {
                     a0->mStep++;
                     if (a0->mStep >= v6->mUnk_02) {
                         v1 = 1;
@@ -105,9 +105,9 @@ void func_ov006_0215a8e8(struct DogObject *a0) {
                         func_0200b270(&b48, v5->mUnk_08, data_02124e64[(v5->mUnk_04 >> 4) * 2],
                                       data_02124e64[(v5->mUnk_04 >> 4) * 2 + 1], 0xa000, 0x32000) == 0) {
                         a0->mUnk_46c = 1;
-                    } else if (func_02039708_inline(100) == 0) {
-                        if ((v3 < 5000 && v3 + 4000 < func_02039708_inline(10000)) ||
-                            (v3 >= 5000 && v3 + 45000 < func_02039708_inline(50000))) {
+                    } else if (PickRandomBelow_inline(100) == 0) {
+                        if ((v3 < 5000 && v3 + 4000 < PickRandomBelow_inline(10000)) ||
+                            (v3 >= 5000 && v3 + 45000 < PickRandomBelow_inline(50000))) {
                             func_0203e5ac(a0, 0, 8);
                             func_02026c14(a0);
                             a0->mUnk_46c = 2;
@@ -177,9 +177,9 @@ void func_ov006_0215a8e8(struct DogObject *a0) {
         v11 = data_02124e64[(v5->mUnk_04 >> 4) * 2] * (s16) 3;
         v12 = data_02124e64[(v5->mUnk_04 >> 4) * 2 + 1] * (s16) 3;
         if (v4->mUnk_34 != 0) {
-            v13 = -(func_01ff9600_inline(-v12, a0->mPosChange.x) + func_01ff9600_inline(v11, a0->mPosChange.z));
+            v13 = -(MulFixedRounded_inline(-v12, a0->mPosChange.x) + MulFixedRounded_inline(v11, a0->mPosChange.z));
         } else {
-            v13 = func_01ff9600_inline(-v12, a0->mPosChange.x) + func_01ff9600_inline(v11, a0->mPosChange.z);
+            v13 = MulFixedRounded_inline(-v12, a0->mPosChange.x) + MulFixedRounded_inline(v11, a0->mPosChange.z);
         }
         VEC_Subtract(&a0->mPos, &a0->mPosChange, &b60);
         for (j = 0; j < func_ov006_0215a8e8_inline5(v6); j++) {

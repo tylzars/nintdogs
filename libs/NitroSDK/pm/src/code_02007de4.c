@@ -76,7 +76,7 @@ static inline s32 func_02011d60_inline4(struct DogObject *a0, s32 a1) {
     if (v1 != 0) {
         v1 = func_02022ddc(a0, a0->mUnk_f2, a0->mUnk_a6) != 0;
     }
-    v2 = func_0200e3f4_inline(a0);
+    v2 = TryDogHeldItemEvent_inline(a0);
     return v2 != 0 ? 1 : func_02028714(a0, a1, 0) != 0 ? 1 : v1 == 0 && func_0202c9f0(a0, a1) != 0;
 }
 
@@ -84,7 +84,7 @@ static inline void func_02011d60_inline5(struct DogObject *a0, u16 a1, s32 a2) {
     if (a0->mStateFrames <= a1) {
         return;
     }
-    if (func_02039708_inline(a1) != 0) {
+    if (PickRandomBelow_inline(a1) != 0) {
         return;
     }
     func_0203e5e8(a0, a2);
@@ -128,7 +128,7 @@ static inline s32 func_02013a6c_inline(struct DogObject *a0) {
 
 void func_02014188(struct DogObject *a0, s32 a1) {
     if (a1 != 0) {
-        switch (func_02039708_inline(0x1e)) {
+        switch (PickRandomBelow_inline(0x1e)) {
             case 0:
             case 1:
             case 2:
@@ -228,7 +228,7 @@ static inline void func_02011d60_inline2(struct DogObject *a0) {
             case 0x3d:
             case 0x5e:
                 if (func_0203547c(a0, 1) != 0 || func_0203547c(a0, 0xd) != 0) {
-                    if (func_02039708_inline(0x64) < 0x64 - v1 * 0xf) {
+                    if (PickRandomBelow_inline(0x64) < 0x64 - v1 * 0xf) {
                         func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x32, data_021384f8[a0->mDogIndex]);
                     }
                 }
@@ -237,7 +237,7 @@ static inline void func_02011d60_inline2(struct DogObject *a0) {
             case 0x3c:
             case 0x5f:
                 if (func_0203547c(a0, 1) != 0 || func_0203547c(a0, 0xd) != 0) {
-                    if (func_02039708_inline(0x64) < 0x64 - v1 * 0xf) {
+                    if (PickRandomBelow_inline(0x64) < 0x64 - v1 * 0xf) {
                         func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x32, data_02138504[a0->mDogIndex]);
                     }
                 }
@@ -354,7 +354,7 @@ void func_020115cc(struct DogObject *a0) {
     s32 v5;
     s32 v6;
 
-    v5 = func_0200e3f4_inline(a0);
+    v5 = TryDogHeldItemEvent_inline(a0);
     v6 = v5 != 0 ? 1 : func_02028714(a0, 0, 0) != 0 ? 1 : func_0202c9f0(a0, 0) != 0;
     if (v6 != 0) {
         return;
@@ -404,7 +404,7 @@ void func_02011450(struct DogObject *a0) {
     if (a0->mStateFrames <= 0x64) {
         return;
     }
-    if (func_02039708_inline(0x64) != 0) {
+    if (PickRandomBelow_inline(0x64) != 0) {
         return;
     }
     func_0203e5e8(a0, 0);
@@ -421,11 +421,11 @@ void func_02011218(struct DogObject *a0) {
         }
     } else {
         v2 = func_02028120(a0) >> 5;
-        a0->mLookTargetPos.x += v2 * (func_02039708_inline(0xa) - 5);
-        a0->mLookTargetPos.y += v2 * (func_02039708_inline(0xa) - 5);
-        a0->mLookTargetPos.z += v2 * (func_02039708_inline(0xa) - 5);
+        a0->mLookTargetPos.x += v2 * (PickRandomBelow_inline(0xa) - 5);
+        a0->mLookTargetPos.y += v2 * (PickRandomBelow_inline(0xa) - 5);
+        a0->mLookTargetPos.z += v2 * (PickRandomBelow_inline(0xa) - 5);
     }
-    v12 = func_0200e3f4_inline(a0);
+    v12 = TryDogHeldItemEvent_inline(a0);
     v13 = v12 != 0 ? 1 : func_02028714(a0, 0, 0) != 0 ? 1 : func_0202c9f0(a0, 0) != 0;
     if (v13 != 0) {
         return;
@@ -433,7 +433,7 @@ void func_02011218(struct DogObject *a0) {
     if (a0->mStateFrames <= 0x28) {
         return;
     }
-    if (func_02039708_inline(0x28) != 0) {
+    if (PickRandomBelow_inline(0x28) != 0) {
         return;
     }
     func_0203e5e8(a0, 0);
@@ -482,7 +482,7 @@ void func_02011098(struct DogObject *a0) {
     if (a0->mStateFrames <= 0x64) {
         return;
     }
-    if (func_02039708_inline(0x64) != 0) {
+    if (PickRandomBelow_inline(0x64) != 0) {
         return;
     }
     func_0203e5e8(a0, 0x87);
@@ -531,7 +531,7 @@ void func_02010f18(struct DogObject *a0) {
     if (a0->mStateFrames <= 0x64) {
         return;
     }
-    if (func_02039708_inline(0x64) != 0) {
+    if (PickRandomBelow_inline(0x64) != 0) {
         return;
     }
     func_0203e5e8(a0, 0x88);
@@ -580,7 +580,7 @@ void func_02010d98(struct DogObject *a0) {
     if (a0->mStateFrames <= 0x64) {
         return;
     }
-    if (func_02039708_inline(0x64) != 0) {
+    if (PickRandomBelow_inline(0x64) != 0) {
         return;
     }
     func_0203e5e8(a0, 0x89);
@@ -629,7 +629,7 @@ void func_02010c18(struct DogObject *a0) {
     if (a0->mStateFrames <= 0x64) {
         return;
     }
-    if (func_02039708_inline(0x64) != 0) {
+    if (PickRandomBelow_inline(0x64) != 0) {
         return;
     }
     func_0203e5e8(a0, 0x8a);
@@ -678,7 +678,7 @@ void func_02010a98(struct DogObject *a0) {
     if (a0->mStateFrames <= 0x64) {
         return;
     }
-    if (func_02039708_inline(0x64) != 0) {
+    if (PickRandomBelow_inline(0x64) != 0) {
         return;
     }
     func_0203e5e8(a0, 0x8d);
@@ -727,7 +727,7 @@ void func_02010918(struct DogObject *a0) {
     if (a0->mStateFrames <= 0x64) {
         return;
     }
-    if (func_02039708_inline(0x64) != 0) {
+    if (PickRandomBelow_inline(0x64) != 0) {
         return;
     }
     func_0203e5e8(a0, 0x8e);
@@ -742,7 +742,7 @@ void func_020107e0(struct DogObject *a0) {
     if (v1 != 0) {
         v1 = func_02022ddc(a0, a0->mUnk_f2, a0->mUnk_a6) != 0;
     }
-    v6 = func_0200e3f4_inline(a0);
+    v6 = TryDogHeldItemEvent_inline(a0);
     v7 = v6 != 0 ? 1 : func_02028714(a0, 0, 0) != 0 ? 1 : v1 == 0 && func_0202c9f0(a0, 0) != 0;
     if (v7 != 0) {
         return;
@@ -778,7 +778,7 @@ void func_02010464(struct DogObject *a0, s32 a1) {
             v3 = 0;
             switch (v2) {
                 case 0:
-                    v6 = func_02039708_inline(0xa);
+                    v6 = PickRandomBelow_inline(0xa);
                     switch (v6) {
                         case 0:
                         case 1:
@@ -894,7 +894,7 @@ void func_02010464(struct DogObject *a0, s32 a1) {
                     }
                     break;
                 case 1:
-                    v9 = func_02039708_inline(0x64);
+                    v9 = PickRandomBelow_inline(0x64);
                     switch (v9) {
                         case 0:
                         case 1:
@@ -954,7 +954,7 @@ void func_02010300(struct DogObject *a0) {
     }
     func_02010464(a0, 0);
     func_02035780(a0);
-    v7 = func_0200e3f4_inline(a0);
+    v7 = TryDogHeldItemEvent_inline(a0);
     v8 = v7 != 0 ? 1 : func_02028714(a0, 0, 0) != 0 ? 1 : func_0202c9f0(a0, 0) != 0;
     if (v8 != 0) {
         return;
@@ -963,7 +963,7 @@ void func_02010300(struct DogObject *a0) {
     if (v9 <= v2) {
         return;
     }
-    if (func_02039708_inline(0x78) != 0) {
+    if (PickRandomBelow_inline(0x78) != 0) {
         return;
     }
     func_0203e5e8(a0, 0x257);
@@ -984,7 +984,7 @@ void func_020101a0(struct DogObject *a0) {
     }
     func_02010464(a0, 1);
     func_02035780(a0);
-    v7 = func_0200e3f4_inline(a0);
+    v7 = TryDogHeldItemEvent_inline(a0);
     v8 = v7 != 0 ? 1 : func_02028714(a0, 1, 0) != 0 ? 1 : func_0202c9f0(a0, 1) != 0;
     if (v8 != 0) {
         return;
@@ -993,7 +993,7 @@ void func_020101a0(struct DogObject *a0) {
     if (v9 <= v2) {
         return;
     }
-    if (func_02039708_inline(0x78) != 0) {
+    if (PickRandomBelow_inline(0x78) != 0) {
         return;
     }
     func_0203e5e8(a0, 1);
@@ -1014,7 +1014,7 @@ void func_02010040(struct DogObject *a0) {
     }
     func_02010464(a0, 2);
     func_02035780(a0);
-    v7 = func_0200e3f4_inline(a0);
+    v7 = TryDogHeldItemEvent_inline(a0);
     v8 = v7 != 0 ? 1 : func_02028714(a0, 2, 0) != 0 ? 1 : func_0202c9f0(a0, 2) != 0;
     if (v8 != 0) {
         return;
@@ -1023,7 +1023,7 @@ void func_02010040(struct DogObject *a0) {
     if (v9 <= v2) {
         return;
     }
-    if (func_02039708_inline(0x78) != 0) {
+    if (PickRandomBelow_inline(0x78) != 0) {
         return;
     }
     func_0203e5e8(a0, 2);
@@ -1044,7 +1044,7 @@ void func_0200fee0(struct DogObject *a0) {
     }
     func_02010464(a0, 3);
     func_02035780(a0);
-    v7 = func_0200e3f4_inline(a0);
+    v7 = TryDogHeldItemEvent_inline(a0);
     v8 = v7 != 0 ? 1 : func_02028714(a0, 3, 0) != 0 ? 1 : func_0202c9f0(a0, 3) != 0;
     if (v8 != 0) {
         return;
@@ -1053,7 +1053,7 @@ void func_0200fee0(struct DogObject *a0) {
     if (v9 <= v2) {
         return;
     }
-    if (func_02039708_inline(0x78) != 0) {
+    if (PickRandomBelow_inline(0x78) != 0) {
         return;
     }
     func_0203e5e8(a0, 3);
@@ -1074,7 +1074,7 @@ void func_0200fd80(struct DogObject *a0) {
     }
     func_02010464(a0, 4);
     func_02035780(a0);
-    v7 = func_0200e3f4_inline(a0);
+    v7 = TryDogHeldItemEvent_inline(a0);
     v8 = v7 != 0 ? 1 : func_02028714(a0, 4, 0) != 0 ? 1 : func_0202c9f0(a0, 4) != 0;
     if (v8 != 0) {
         return;
@@ -1083,7 +1083,7 @@ void func_0200fd80(struct DogObject *a0) {
     if (v9 <= v2) {
         return;
     }
-    if (func_02039708_inline(0x78) != 0) {
+    if (PickRandomBelow_inline(0x78) != 0) {
         return;
     }
     func_0203e5e8(a0, 4);
@@ -1105,10 +1105,10 @@ void func_0200faec(void *a0, s32 a1) {
 
     v0 = a0;
     func_02035978(a0, 1);
-    if (func_02039708_inline(0x1f4) == 0) {
+    if (PickRandomBelow_inline(0x1f4) == 0) {
         v3 = data_02159e7c->mUnk_00;
         if (v3 == 0xc || v3 == 0x8003) {
-            v15 = func_02039708_inline(data_0214da7c->mUnk_20[11].mUnk_02);
+            v15 = PickRandomBelow_inline(data_0214da7c->mUnk_20[11].mUnk_02);
             v16 = func_0200c488(0xb, v15);
             if (v16 != 0) {
                 v0->mMoveTargetPos = v16->mUnk_08;
@@ -1167,7 +1167,7 @@ void func_0200f988(struct DogObject *a0) {
     }
     func_02010464(a0, 0);
     func_02035780(a0);
-    v7 = func_0200e3f4_inline(a0);
+    v7 = TryDogHeldItemEvent_inline(a0);
     v8 = v7 != 0 ? 1 : func_02028714(a0, 0, 0) != 0 ? 1 : func_0202c9f0(a0, 0) != 0;
     if (v8 != 0) {
         return;
@@ -1176,7 +1176,7 @@ void func_0200f988(struct DogObject *a0) {
     if (v9 <= v2) {
         return;
     }
-    if (func_02039708_inline(0x78) != 0) {
+    if (PickRandomBelow_inline(0x78) != 0) {
         return;
     }
     func_0203e5e8(a0, 0x256);
@@ -1430,7 +1430,7 @@ void func_0200f374(struct DogObject *a0) {
     if (v5 != 0) {
         func_02027644(v5, &a0->mLookTargetPos);
     }
-    v10 = func_0200e3f4_inline(a0);
+    v10 = TryDogHeldItemEvent_inline(a0);
     if (v10 != 0) {
         return;
     }
@@ -1459,7 +1459,7 @@ void func_0200f250(struct DogObject *a0) {
     if (v5 != 0) {
         func_02027644(v5, &a0->mLookTargetPos);
     }
-    v10 = func_0200e3f4_inline(a0);
+    v10 = TryDogHeldItemEvent_inline(a0);
     if (v10 != 0) {
         return;
     }
@@ -1546,7 +1546,7 @@ void func_0200ef08(struct DogObject *a0) {
     if (v5 != 0) {
         func_02027644(v5, &a0->mLookTargetPos);
     }
-    v10 = func_0200e3f4_inline(a0);
+    v10 = TryDogHeldItemEvent_inline(a0);
     if (v10 != 0) {
         return;
     }
@@ -1570,7 +1570,7 @@ void func_0200ed1c(struct DogObject *a0) {
         v2 = func_02028114(a0);
         func_0202517c(a0, 0x1d, MUL_FIXED12_ROUNDED_S64(v2, 0x121));
     }
-    v7 = func_0200e3f4_inline(a0);
+    v7 = TryDogHeldItemEvent_inline(a0);
     if (v7 != 0) {
         return;
     }
@@ -1655,7 +1655,7 @@ void func_0200ea0c(struct DogObject *a0) {
     s32 v10;
 
     func_02035978(a0, 1);
-    if (func_02039708_inline(0x1f4) == 0) {
+    if (PickRandomBelow_inline(0x1f4) == 0) {
         v5 = data_02159e78->mUnk_0c * 3 >> 2;
         v3 = gDogManager;
         v4 = v3->mRandomSeed * 0x10dcd + 1;
@@ -1790,7 +1790,7 @@ void func_0200e500(struct DogObject *a0) {
     v1 = func_02028114(a0);
     func_02024e30(a0, 0xb, MUL_FIXED12_ROUNDED_S64(v1, 0x5d));
     func_020394f8(a0);
-    v6 = func_0200e3f4_inline(a0);
+    v6 = TryDogHeldItemEvent_inline(a0);
     if (v6 != 0) {
         return;
     }
@@ -1807,7 +1807,7 @@ void func_0200e3f4(struct DogObject *a0) {
     v1 = func_02028114(a0);
     func_02024e30(a0, 0xb, -MUL_FIXED12_ROUNDED_S64(v1, 0x5d));
     func_020394f8(a0);
-    v6 = func_0200e3f4_inline(a0);
+    v6 = TryDogHeldItemEvent_inline(a0);
     if (v6 != 0) {
         return;
     }
@@ -1997,7 +1997,7 @@ void func_0200ddd8(struct DogObject *a0) {
         do {
             if (func_0200c488(0xb, v1) != 0) {
                 func_02035fcc(a0, (s16) (v1 + 0xd));
-                if (func_02039708_inline(5) == 0) {
+                if (PickRandomBelow_inline(5) == 0) {
                     break;
                 }
             }
@@ -2117,11 +2117,11 @@ void func_0200da50(struct DogObject *a0, s32 a1, s32 a2) {
 }
 
 void func_0200d9c0(struct DogObject *a0) {
-    func_0200da50(a0, func_02039708_inline(0xc8) == 0, func_02039708_inline(0xc8) == 0);
+    func_0200da50(a0, PickRandomBelow_inline(0xc8) == 0, PickRandomBelow_inline(0xc8) == 0);
 }
 
 void func_0200d930(struct DogObject *a0) {
-    func_0200da50(a0, func_02039708_inline(0xc8) == 0, func_02039708_inline(0xc8) == 0);
+    func_0200da50(a0, PickRandomBelow_inline(0xc8) == 0, PickRandomBelow_inline(0xc8) == 0);
 }
 
 void func_0200d7d0(struct DogObject *a0) {
@@ -2132,19 +2132,19 @@ void func_0200d7d0(struct DogObject *a0) {
         func_0202507c(a0, 0x74, 0x87, MUL_FIXED12_ROUNDED_S64(func_02028114(a0), 0x81)) != 0) {
         v1 = 1;
     }
-    func_0200da50(a0, !v1 && func_02039708_inline(0xc8) == 0, !v1 && func_02039708_inline(0xc8) == 0);
+    func_0200da50(a0, !v1 && PickRandomBelow_inline(0xc8) == 0, !v1 && PickRandomBelow_inline(0xc8) == 0);
 }
 
 void func_0200d740(struct DogObject *a0) {
-    func_0200da50(a0, func_02039708_inline(0xc8) == 0, func_02039708_inline(0xc8) == 0);
+    func_0200da50(a0, PickRandomBelow_inline(0xc8) == 0, PickRandomBelow_inline(0xc8) == 0);
 }
 
 void func_0200d6b0(struct DogObject *a0) {
-    func_0200da50(a0, func_02039708_inline(0xc8) == 0, func_02039708_inline(0xc8) == 0);
+    func_0200da50(a0, PickRandomBelow_inline(0xc8) == 0, PickRandomBelow_inline(0xc8) == 0);
 }
 
 void func_0200d620(struct DogObject *a0) {
-    func_0200da50(a0, func_02039708_inline(0xc8) == 0, func_02039708_inline(0xc8) == 0);
+    func_0200da50(a0, PickRandomBelow_inline(0xc8) == 0, PickRandomBelow_inline(0xc8) == 0);
 }
 
 void func_0200d550(struct DogObject *a0) {
@@ -2178,7 +2178,7 @@ void func_0200d404(struct DogObject *a0) {
 
     func_020235f4(a0, 1, 3);
     func_02035978(a0, 1);
-    if (func_02039708_inline(0x1f4) == 0) {
+    if (PickRandomBelow_inline(0x1f4) == 0) {
         v3 = gDogManager;
         v4 = v3->mRandomSeed * 0x10dcd + 1;
         v5 = (u16) (v4 & 0xfff);
@@ -2479,7 +2479,7 @@ void func_0200c958(struct DogObject *a0) {
             a0->mStep = v1 + 1;
             if (a0->mStep == 0x3c) {
                 func_0203e5ac(a0, 2, 0);
-                func_0203e5ac(a0, 0, (s16) (func_02039708_inline(3) + 0x9c));
+                func_0203e5ac(a0, 0, (s16) (PickRandomBelow_inline(3) + 0x9c));
                 a0->mLookMode = 0;
                 a0->mStep = a0->mStep + 1;
             }
@@ -2489,7 +2489,7 @@ void func_0200c958(struct DogObject *a0) {
                 a0->mStep = a0->mStep + 1;
             }
         } else if (v1 == 0x3e) {
-            v4 = func_02039708_inline(0x12c);
+            v4 = PickRandomBelow_inline(0x12c);
             switch (v4) {
                 case 0:
                     func_0203e5ac(a0, 0, 0x95);
@@ -2551,7 +2551,7 @@ void func_0200c690(struct DogObject *a0) {
                 }
                 func_0203e5ac(a0, 1, 0);
             } else {
-                if (func_02039708_inline(0x64) == 0) {
+                if (PickRandomBelow_inline(0x64) == 0) {
                     func_0203e5ac(a0, 1, 0x61);
                 }
             }
@@ -2578,7 +2578,7 @@ void func_0200c690(struct DogObject *a0) {
 void func_0200c564(struct DogObject *a0, Vec3 *a1) {
     u16 v3;
     s8 v4;
-    v3 = func_02039708_inline(0x64);
+    v3 = PickRandomBelow_inline(0x64);
     switch (v3) {
         case 0:
             if (a0->mUnk_91[0] == 0 && a0->mUnk_91[1] == 0) {
@@ -2792,15 +2792,15 @@ s32 func_0200b890(void *a0, void *a1, void *a2) {
     v17 = b2->z - v3;
     v6 = v17;
     v4 = v16;
-    v14 = func_01ff9600_inline(v6, b0->z - v3);
-    v8 = func_01ff9600_inline(v4, b0->x - v1);
-    v13 = func_01ff9600_inline(v5, b0->y - v2);
-    v9 = func_01ff9600_inline(v4, v4) + func_01ff9600_inline(v5, v5) + func_01ff9600_inline(v6, v6);
+    v14 = MulFixedRounded_inline(v6, b0->z - v3);
+    v8 = MulFixedRounded_inline(v4, b0->x - v1);
+    v13 = MulFixedRounded_inline(v5, b0->y - v2);
+    v9 = MulFixedRounded_inline(v4, v4) + MulFixedRounded_inline(v5, v5) + MulFixedRounded_inline(v6, v6);
     v15 = func_0200b634_inline2(v8, v13, v14, v9);
     v10 = v1 + (s32) ((v4 * v15 + 0x800) >> 12) - b0->x;
     v11 = v2 + MUL_FIXED12_ROUNDED(v5, v15) - b0->y;
     v12 = v3 + (s32) ((v6 * v15 + 0x800) >> 12) - b0->z;
-    return func_01ff9600_inline(v10, v10) + func_01ff9600_inline(v11, v11) + func_01ff9600_inline(v12, v12);
+    return MulFixedRounded_inline(v10, v10) + MulFixedRounded_inline(v11, v11) + MulFixedRounded_inline(v12, v12);
 }
 
 static inline s32 func_0200b634_inline(const Vec3 *a0, const Vec3 *a1, const Vec3 *a2) {
@@ -2829,9 +2829,9 @@ void func_0200b634(void *a0, const void *a1, const void *a2, const void *a3, con
     v1 = MUL_FIXED12_ROUNDED_S64(v8->x, v7->x - v5->x);
     v2 = MUL_FIXED12_ROUNDED_S64(v8->y, v7->y - v5->y);
     v10 = func_0200b634_inline2(v1, v2, v3, v9);
-    v4->x = v5->x + func_01ffb34c_inline15(v6->x - v5->x, v10);
-    v4->y = v5->y + func_01ffb34c_inline15(v6->y - v5->y, v10);
-    v4->z = v5->z + func_01ffb34c_inline15(v6->z - v5->z, v10);
+    v4->x = v5->x + MulFixedRounded_inline2(v6->x - v5->x, v10);
+    v4->y = v5->y + MulFixedRounded_inline2(v6->y - v5->y, v10);
+    v4->z = v5->z + MulFixedRounded_inline2(v6->z - v5->z, v10);
 }
 
 BOOL func_0200b4c0(const void *a0, const void *a1, const void *a2, const void *a3) {
@@ -2959,34 +2959,34 @@ BOOL func_0200aa64(const Vec3 *a0, const Vec3 *a1, s32 a2, Vec3 *a3, const Vec3 
     v13 = data_02124e64[(a5 >> 4) * 2];
     v1 = data_02124e64[(a5 >> 4) * 2 + 1];
     v12 = -v13;
-    v15 = a4->x + func_01ff9600_inline(v1, v10) + func_01ff9600_inline(v13, v11);
-    v17 = a4->z + func_01ff9600_inline(v12, v10) + func_01ff9600_inline(v1, v11);
-    v16 = a4->x - func_01ff9600_inline(v1, v10) - func_01ff9600_inline(v13, v11);
-    v18 = a4->z - func_01ff9600_inline(v12, v10) - func_01ff9600_inline(v1, v11);
-    v2 = func_01ff9600_inline(v1, (v15 - v14.x)) + func_01ff9600_inline(v12, (v17 - v14.z));
-    v3 = func_01ff9600_inline(v13, (v15 - v14.x)) + func_01ff9600_inline(v1, (v17 - v14.z));
-    v4 = func_01ff9600_inline(v1, (v16 - v14.x)) + func_01ff9600_inline(v12, (v18 - v14.z));
-    v5 = func_01ff9600_inline(v13, (v16 - v14.x)) + func_01ff9600_inline(v1, (v18 - v14.z));
+    v15 = a4->x + MulFixedRounded_inline(v1, v10) + MulFixedRounded_inline(v13, v11);
+    v17 = a4->z + MulFixedRounded_inline(v12, v10) + MulFixedRounded_inline(v1, v11);
+    v16 = a4->x - MulFixedRounded_inline(v1, v10) - MulFixedRounded_inline(v13, v11);
+    v18 = a4->z - MulFixedRounded_inline(v12, v10) - MulFixedRounded_inline(v1, v11);
+    v2 = MulFixedRounded_inline(v1, (v15 - v14.x)) + MulFixedRounded_inline(v12, (v17 - v14.z));
+    v3 = MulFixedRounded_inline(v13, (v15 - v14.x)) + MulFixedRounded_inline(v1, (v17 - v14.z));
+    v4 = MulFixedRounded_inline(v1, (v16 - v14.x)) + MulFixedRounded_inline(v12, (v18 - v14.z));
+    v5 = MulFixedRounded_inline(v13, (v16 - v14.x)) + MulFixedRounded_inline(v1, (v18 - v14.z));
     if (v2 >= 0 && v3 >= 0 && v4 <= 0 && v5 <= 0) {
         v6 = v15 - a1->x;
         v8 = v16 - a1->x;
         v9 = v18 - a1->z;
         v7 = v17 - a1->z;
-        if (func_01ff9600_inline(v1, v6) + func_01ff9600_inline(v12, v7) <= 0x1000) {
-            a3->x += func_01ff9600_inline(v1, v2);
-            a3->z += func_01ff9600_inline(v12, v2);
+        if (MulFixedRounded_inline(v1, v6) + MulFixedRounded_inline(v12, v7) <= 0x1000) {
+            a3->x += MulFixedRounded_inline(v1, v2);
+            a3->z += MulFixedRounded_inline(v12, v2);
         }
-        if (func_01ff9600_inline(v13, v6) + func_01ff9600_inline(v1, v7) <= 0x1000) {
-            a3->x += func_01ff9600_inline(v13, v3);
-            a3->z += func_01ff9600_inline(v1, v3);
+        if (MulFixedRounded_inline(v13, v6) + MulFixedRounded_inline(v1, v7) <= 0x1000) {
+            a3->x += MulFixedRounded_inline(v13, v3);
+            a3->z += MulFixedRounded_inline(v1, v3);
         }
-        if (func_01ff9600_inline(v1, v8) + func_01ff9600_inline(v12, v9) >= -0x1000) {
-            a3->x += func_01ff9600_inline(v1, v4);
-            a3->z += func_01ff9600_inline(v12, v4);
+        if (MulFixedRounded_inline(v1, v8) + MulFixedRounded_inline(v12, v9) >= -0x1000) {
+            a3->x += MulFixedRounded_inline(v1, v4);
+            a3->z += MulFixedRounded_inline(v12, v4);
         }
-        if (func_01ff9600_inline(v13, v8) + func_01ff9600_inline(v1, v9) >= -0x1000) {
-            a3->x += func_01ff9600_inline(v13, v5);
-            a3->z += func_01ff9600_inline(v1, v5);
+        if (MulFixedRounded_inline(v13, v8) + MulFixedRounded_inline(v1, v9) >= -0x1000) {
+            a3->x += MulFixedRounded_inline(v13, v5);
+            a3->z += MulFixedRounded_inline(v1, v5);
         }
         return TRUE;
     }
@@ -3106,10 +3106,10 @@ s32 func_02009f80(Vec3 *a0, Vec3 *a1, s32 a2, Vec3 *a3, MtxFx43 *a4, s32 a5, s32
     VEC_Add(a0, a3, &v1);
     v10 = a2 + (a6 >> 1);
     v11 = a2 + (a7 >> 1);
-    func_01ffb34c_inline5(&v2, a4->mRows[3].x, a4->mRows[3].y, a4->mRows[3].z);
-    func_01ffb34c_inline5(&v3, a4->mRows[0].x, a4->mRows[0].y, a4->mRows[0].z);
-    func_01ffb34c_inline5(&v4, a4->mRows[1].x, a4->mRows[1].y, a4->mRows[1].z);
-    func_01ffb34c_inline5(&v5, a4->mRows[2].x, a4->mRows[2].y, a4->mRows[2].z);
+    SetVec3_inline(&v2, a4->mRows[3].x, a4->mRows[3].y, a4->mRows[3].z);
+    SetVec3_inline(&v3, a4->mRows[0].x, a4->mRows[0].y, a4->mRows[0].z);
+    SetVec3_inline(&v4, a4->mRows[1].x, a4->mRows[1].y, a4->mRows[1].z);
+    SetVec3_inline(&v5, a4->mRows[2].x, a4->mRows[2].y, a4->mRows[2].z);
     func_02009f80_inline3(v10, &v3, &v2, &v6);
     func_02009f80_inline3(v11, &v5, &v6, &v6);
     func_02009f80_inline3(-v10, &v3, &v2, &v7);
@@ -3118,10 +3118,10 @@ s32 func_02009f80(Vec3 *a0, Vec3 *a1, s32 a2, Vec3 *a3, MtxFx43 *a4, s32 a5, s32
     v19 = v6.z - v1.z;
     v20 = v7.x - v1.x;
     v21 = v7.z - v1.z;
-    v12 = func_01ff9600_inline(v3.x, v18) + func_01ff9600_inline(v3.z, v19);
-    v13 = func_01ff9600_inline(v5.x, v18) + func_01ff9600_inline(v5.z, v19);
-    v14 = func_01ff9600_inline(v3.x, v20) + func_01ff9600_inline(v3.z, v21);
-    v15 = func_01ff9600_inline(v5.x, v20) + func_01ff9600_inline(v5.z, v21);
+    v12 = MulFixedRounded_inline(v3.x, v18) + MulFixedRounded_inline(v3.z, v19);
+    v13 = MulFixedRounded_inline(v5.x, v18) + MulFixedRounded_inline(v5.z, v19);
+    v14 = MulFixedRounded_inline(v3.x, v20) + MulFixedRounded_inline(v3.z, v21);
+    v15 = MulFixedRounded_inline(v5.x, v20) + MulFixedRounded_inline(v5.z, v21);
     if (v12 >= 0 && v13 >= 0 && v14 <= 0 && v15 <= 0) {
         VEC_Subtract(&v1, &v2, &v8);
         VEC_Subtract(a1, &v2, &v9);
@@ -3142,21 +3142,21 @@ s32 func_02009f80(Vec3 *a0, Vec3 *a1, s32 a2, Vec3 *a3, MtxFx43 *a4, s32 a5, s32
                 v19 = v6.z - a1->z;
                 v20 = v7.x - a1->x;
                 v21 = v7.z - a1->z;
-                if (func_01ff9600_inline(v3.x, v18) + func_01ff9600_inline(v3.z, v19) <= 0x1000) {
-                    a3->x += func_01ff9600_inline(v3.x, v12);
-                    a3->z += func_01ff9600_inline(v3.z, v12);
+                if (MulFixedRounded_inline(v3.x, v18) + MulFixedRounded_inline(v3.z, v19) <= 0x1000) {
+                    a3->x += MulFixedRounded_inline(v3.x, v12);
+                    a3->z += MulFixedRounded_inline(v3.z, v12);
                 }
-                if (func_01ff9600_inline(v5.x, v18) + func_01ff9600_inline(v5.z, v19) <= 0x1000) {
-                    a3->x += func_01ff9600_inline(v5.x, v13);
-                    a3->z += func_01ff9600_inline(v5.z, v13);
+                if (MulFixedRounded_inline(v5.x, v18) + MulFixedRounded_inline(v5.z, v19) <= 0x1000) {
+                    a3->x += MulFixedRounded_inline(v5.x, v13);
+                    a3->z += MulFixedRounded_inline(v5.z, v13);
                 }
-                if (func_01ff9600_inline(v3.x, v20) + func_01ff9600_inline(v3.z, v21) >= -0x1000) {
-                    a3->x += func_01ff9600_inline(v3.x, v14);
-                    a3->z += func_01ff9600_inline(v3.z, v14);
+                if (MulFixedRounded_inline(v3.x, v20) + MulFixedRounded_inline(v3.z, v21) >= -0x1000) {
+                    a3->x += MulFixedRounded_inline(v3.x, v14);
+                    a3->z += MulFixedRounded_inline(v3.z, v14);
                 }
-                if (func_01ff9600_inline(v5.x, v20) + func_01ff9600_inline(v5.z, v21) >= -0x1000) {
-                    a3->x += func_01ff9600_inline(v5.x, v15);
-                    a3->z += func_01ff9600_inline(v5.z, v15);
+                if (MulFixedRounded_inline(v5.x, v20) + MulFixedRounded_inline(v5.z, v21) >= -0x1000) {
+                    a3->x += MulFixedRounded_inline(v5.x, v15);
+                    a3->z += MulFixedRounded_inline(v5.z, v15);
                 }
                 return 2;
             }

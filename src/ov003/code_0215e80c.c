@@ -13,58 +13,58 @@
 
 void func_ov003_0215f23c(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x4d;
-    a0->mNextAnimIds[1] = func_02039708_inline(2) + 0x49;
+    a0->mNextAnimIds[1] = PickRandomBelow_inline(2) + 0x49;
     a0->mWinkKind = 4;
     func_02026c14(a0);
     func_02025538(a0);
     func_0202d6e0(a0, data_02139dd0.mUnk_14);
-    func_ov003_0215b5e0_inline2(a0);
+    StartDogSurroundEffect_inline(a0);
 }
 
 void func_ov003_0215f030(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x4e;
-    a0->mNextAnimIds[1] = func_02039708_inline(2) + 0x49;
+    a0->mNextAnimIds[1] = PickRandomBelow_inline(2) + 0x49;
     a0->mWinkKind = 4;
     func_02026c14(a0);
     func_02025538(a0);
     func_0202d6e0(a0, data_02139dd0.mUnk_18);
-    func_ov003_0215b5e0_inline2(a0);
+    StartDogSurroundEffect_inline(a0);
 }
 
 void func_ov003_0215ee28(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = func_02039708_inline(2) + 0x1f2;
+    a0->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1f2;
     a0->mWinkKind = 4;
     func_02026c14(a0);
     func_02025538(a0);
     func_0202d6e0(a0, data_02139dd0.mUnk_1c);
-    func_ov003_0215b5e0_inline2(a0);
+    StartDogSurroundEffect_inline(a0);
 }
 
 void func_ov003_0215ec24(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = func_02039708_inline(2) + 0x1f4;
+    a0->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1f4;
     a0->mWinkKind = 4;
     func_02026c14(a0);
     func_02025538(a0);
     func_0202d6e0(a0, data_02139dd0.mUnk_20);
-    func_ov003_0215b5e0_inline2(a0);
+    StartDogSurroundEffect_inline(a0);
 }
 
 void func_ov003_0215ea18(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x6a;
-    a0->mNextAnimIds[1] = func_02039708_inline(2) + 0x51;
+    a0->mNextAnimIds[1] = PickRandomBelow_inline(2) + 0x51;
     a0->mWinkKind = 4;
     func_02026c14(a0);
     func_02025538(a0);
     func_0202d6e0(a0, data_02139dd0.mUnk_24);
-    func_ov003_0215b5e0_inline2(a0);
+    StartDogSurroundEffect_inline(a0);
 }
 
 void func_ov003_0215e80c(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x6b;
-    a0->mNextAnimIds[1] = func_02039708_inline(2) + 0x55;
+    a0->mNextAnimIds[1] = PickRandomBelow_inline(2) + 0x55;
     a0->mWinkKind = 4;
     func_02026c14(a0);
     func_02025538(a0);
     func_0202d6e0(a0, data_02139dd0.mUnk_28);
-    func_ov003_0215b5e0_inline2(a0);
+    StartDogSurroundEffect_inline(a0);
 }

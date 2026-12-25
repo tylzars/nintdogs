@@ -16,7 +16,7 @@ s32 func_0204ff68(struct DogObject *a0) {
     if (!v1) {
         return 0;
     }
-    v4 = func_02039708_inline(2);
+    v4 = PickRandomBelow_inline(2);
     switch (v4) {
         case 0:
             func_0203e5e8(a0, 0x2cd);
@@ -104,8 +104,8 @@ static inline s16 func_0204fb34_inline(struct DogObject *a0, struct DogObject *a
     Vec3 b0;
 
     func_02027658(a0, &b0);
-    return func_01ff9600_inline(b0.x - a1->mPos.x, a1->mSideAxis.x) +
-               func_01ff9600_inline(b0.z - a1->mPos.z, a1->mSideAxis.z) <=
+    return MulFixedRounded_inline(b0.x - a1->mPos.x, a1->mSideAxis.x) +
+               MulFixedRounded_inline(b0.z - a1->mPos.z, a1->mSideAxis.z) <=
            0;
 }
 
@@ -144,7 +144,7 @@ s32 func_0204f918(struct DogObject *a0) {
     u16 v3;
     struct DogObject *v4;
     u16 v7;
-    v3 = func_02039708_inline(0xa);
+    v3 = PickRandomBelow_inline(0xa);
     switch (v3) {
         case 0:
             func_0203e5e8(a0, 0x2cf);
@@ -178,7 +178,7 @@ s32 func_0204f918(struct DogObject *a0) {
             if (!v4) {
                 return 0;
             }
-            v7 = func_02039708_inline(2);
+            v7 = PickRandomBelow_inline(2);
             switch (v7) {
                 case 0:
                     func_0203e5e8(a0, 0x2cd);

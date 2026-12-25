@@ -70,8 +70,8 @@ void func_020bd108(struct Unk020bcfb0 *a0, struct Unk0207d42cB **a1, s32 a2, s32
     a0->mUnk_0c = func_020038a8(a1, (a2 << 2));
     a0->mUnk_00 = a2;
     for (i = 0; i < a2; i++) {
-        func_01ffb34c_inline5(&a0->mUnk_04[i], 0, -i * a3, 0);
-        func_01ffb34c_inline5(&a0->mUnk_08[i], 0, 0, 0);
+        SetVec3_inline(&a0->mUnk_04[i], 0, -i * a3, 0);
+        SetVec3_inline(&a0->mUnk_08[i], 0, 0, 0);
         a0->mUnk_0c[i] = 0;
     }
     a0->mUnk_14 = 0;
@@ -82,8 +82,8 @@ void func_020bd080(struct Unk020bcfb0 *a0, Vec3 *a1) {
     s32 i;
 
     for (i = 0; i < a0->mUnk_00; i++) {
-        func_01ffb34c_inline5(&a0->mUnk_04[i], a1->x, a1->y - i * a0->mUnk_18, a1->z);
-        func_01ffb34c_inline5(&a0->mUnk_08[i], 0, 0, 0);
+        SetVec3_inline(&a0->mUnk_04[i], a1->x, a1->y - i * a0->mUnk_18, a1->z);
+        SetVec3_inline(&a0->mUnk_08[i], 0, 0, 0);
     }
 }
 

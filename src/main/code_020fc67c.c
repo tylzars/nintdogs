@@ -55,7 +55,7 @@ void func_020fcc54(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
                 case 0:
                     if (a0->mUnk_30 != 0) {
                         func_020fd6e4(a0, a0->mUnk_08, 1);
-                        func_020fcc54_inline(a0);
+                        StartKeyboardKeyFlash(a0);
                         func_020f4e60();
                         a0->mUnk_30 = a0->mUnk_30 - 1;
                         data_02145394[a0->mUnk_30] = 0;
@@ -162,7 +162,7 @@ void func_020fc804(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
         case 3:
             if (a0->mUnk_30 != 0) {
                 func_020fd6e4(a0, a0->mUnk_08, 1);
-                func_020fcc54_inline(a0);
+                StartKeyboardKeyFlash(a0);
                 func_020f4e60();
                 a0->mUnk_30 = a0->mUnk_30 - 1;
                 data_02145394[a0->mUnk_30] = 0;

@@ -142,7 +142,7 @@ void func_020fdfd4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
     }
     func_020f1da8(0, a0->mUnk_14, 0);
     func_020fe530(a0);
-    v8 = &func_020a3908_inline(2)->mBgImage;
+    v8 = &GetConsoleLayer_inline(2)->mBgImage;
     v8->mScreenMaps[1] = a0->mUnk_64;
     v8->mTransferPending = 1;
     switch (a1) {

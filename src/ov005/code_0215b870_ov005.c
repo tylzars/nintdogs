@@ -12,7 +12,7 @@
 static inline s32 func_ov005_0215bac8_inline2(s32 a0) {
     struct ItemObject *v1;
 
-    v1 = func_02035c9c_inline(a0);
+    v1 = GetItemOrNull_inline2(a0);
     if (v1 && v1->mStatus.mCategory == 0xa) {
         return 1;
     }
@@ -37,11 +37,11 @@ void func_ov005_0215bac8(struct DogObject *a0, Vec3 *a1, s32 a2) {
     }
     a0->mCounters.mUnk_1c = a0->mCounters.mUnk_1c + 1;
     if (func_ov005_0215bac8_inline2(data_02159e94->mUnk_7a) != 0) {
-        v6 = func_02035c9c_inline(data_02159e94->mUnk_7a);
+        v6 = GetItemOrNull_inline2(data_02159e94->mUnk_7a);
         if (v6 && func_ov005_02164960(v6, &b0, &b12) != 0) {
             v7 = func_02028120(a0);
             v8 = func_02028120(a0);
-            if (func_0200b890(a1, &b0, &b12) < func_01ff9600_inline(func_01ff9600_inline(v8, v7), a2)) {
+            if (func_0200b890(a1, &b0, &b12) < MulFixedRounded_inline(MulFixedRounded_inline(v8, v7), a2)) {
                 a0->mCounters.mUnk_1c = 0;
             }
         }
@@ -84,7 +84,7 @@ s32 func_ov005_0215b870(struct DogObject *a0) {
         v5 = a0->mLookMode;
         switch (v5) {
             case 0:
-                v8 = func_02039708_inline(0x3c);
+                v8 = PickRandomBelow_inline(0x3c);
                 if (v8 != 0) {
                     if (v8 == 1) {
                         a0->mLookMode = 5;
@@ -94,7 +94,7 @@ s32 func_ov005_0215b870(struct DogObject *a0) {
                 }
                 break;
             case 3:
-                if (func_02039708_inline(0x64) == 0) {
+                if (PickRandomBelow_inline(0x64) == 0) {
                     a0->mLookMode = 0;
                 }
                 break;
@@ -103,7 +103,7 @@ s32 func_ov005_0215b870(struct DogObject *a0) {
                 if (v11 != 0) {
                     func_0200c0d8(v11, &a0->mLookTargetPos);
                 }
-                if (func_02039708_inline(0x64) == 0) {
+                if (PickRandomBelow_inline(0x64) == 0) {
                     a0->mLookMode = 0;
                 }
                 break;

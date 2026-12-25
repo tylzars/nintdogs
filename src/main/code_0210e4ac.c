@@ -194,7 +194,7 @@ void func_0210ed0c(struct ItemObject *a0) {
             func_020a7460(a0);
             v3 = a0->mShadow;
             v3->mModelObject.mModelFlags = v3->mModelObject.mModelFlags | 1;
-            func_0210d178_inline(&a0->mShadow->mModelObject.mScale, a0->mStatus.mShadowScale);
+            FillVec3_inline2(&a0->mShadow->mModelObject.mScale, a0->mStatus.mShadowScale);
             return;
         case 1:
             v10 = a0->mWork;

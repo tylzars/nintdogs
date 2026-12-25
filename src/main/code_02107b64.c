@@ -49,7 +49,7 @@
 void func_02108154(struct CellSlide *a0) {
     a0->mState = 1;
     a0->mFrameIndex = 0;
-    func_02107f2c_inline2(a0);
+    AdvanceSlideUneased(a0);
 }
 
 void func_021080b8(struct CellSlide *a0) {
@@ -58,7 +58,7 @@ void func_021080b8(struct CellSlide *a0) {
     v1 = a0;
     v1->mState = 3;
     v1->mFrameIndex = v1->mFrameCount;
-    func_02107f2c_inline2(v1);
+    AdvanceSlideUneased(v1);
 }
 
 void func_02108008(struct CellSlide *a0, s32 a1, s32 a2) {

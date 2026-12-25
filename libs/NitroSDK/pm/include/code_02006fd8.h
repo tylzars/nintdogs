@@ -1283,29 +1283,29 @@ struct Unk0215a070 {
 extern void (*data_02138504[])(struct Unk02081174 *);
 extern struct Unk02111fc4 *data_0215a070;
 
-static inline s32 func_0204c448_inline(struct DogObject *a0, s32 a1, s32 a2) {
-    if (a1 >= 0x26c && a1 <= 0x26f && a0->mTargetId == a2) {
+static inline s32 IsDogChasingTarget_inline(struct DogObject *dog, s32 state, s32 targetId) {
+    if (state >= 0x26c && state <= 0x26f && dog->mTargetId == targetId) {
         return 1;
     }
     return 0;
 }
 
-static inline s32 func_020afc84_inline(struct ItemObject *a0, s32 a1, Vec3 *a2) {
-    s32 v1;
+static inline s32 PushAboveFloor_inline(struct ItemObject *item, s32 floorY, Vec3 *offset) {
+    s32 height;
 
-    v1 = a0->mMotion.mPos.y;
-    if (v1 < a1) {
-        a2->y = a2->y + (a1 - v1);
+    height = item->mMotion.mPos.y;
+    if (height < floorY) {
+        offset->y = offset->y + (floorY - height);
         return 1;
     }
     return 0;
 }
 
-static inline void func_0210de64_inline5(struct ItemObject *a0, s32 a1) {
-    Vec3 *v1;
+static inline void SetItemScale_inline(struct ItemObject *item, s32 value) {
+    Vec3 *scale;
 
-    v1 = &a0->mModelObject.mScale;
-    v1->x = a1;
-    v1->y = a1;
-    v1->z = a1;
+    scale = &item->mModelObject.mScale;
+    scale->x = value;
+    scale->y = value;
+    scale->z = value;
 }

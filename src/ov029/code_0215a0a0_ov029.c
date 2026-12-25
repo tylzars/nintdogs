@@ -107,8 +107,8 @@ void func_ov029_0215a2c4(void) {
 }
 
 void func_ov029_0215a248(void) {
-    func_ov021_0215a1b0_inline(data_ov029_0215a540->mUnk_18);
-    func_ov021_0215a1b0_inline(data_ov029_0215a540->mUnk_1c);
+    ResetOamBuffer_inline(data_ov029_0215a540->mUnk_18);
+    ResetOamBuffer_inline(data_ov029_0215a540->mUnk_1c);
     func_020edc68();
 }
 
@@ -135,8 +135,8 @@ s32 func_ov029_0215a0a0(void) {
     func_02003de8(0x1e);
     do {
         func_0200412c();
-        func_ov021_0215a1b0_inline(data_ov029_0215a540->mUnk_18);
-        func_ov021_0215a1b0_inline(data_ov029_0215a540->mUnk_1c);
+        ResetOamBuffer_inline(data_ov029_0215a540->mUnk_18);
+        ResetOamBuffer_inline(data_ov029_0215a540->mUnk_1c);
         func_020edc68();
         if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
             v1 = 0;

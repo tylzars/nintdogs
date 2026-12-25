@@ -13,41 +13,41 @@ struct Unk020c0410;
 
 void func_ov007_0215b140(struct Unk020bd9bc *a0);
 
-static inline u16 func_ov007_0215b140_inline(u16 a0) {
-    u16 v1;
-    s32 v2;
-    u16 b0;
+static inline u16 MeasureNextP2pChannel(u16 first) {
+    u16 channel;
+    s32 allowed;
+    u16 result;
 
-    v1 = a0;
-    v2 = func_020bfa64();
-    if (v2 == 0x8000) {
+    channel = first;
+    allowed = func_020bfa64();
+    if (allowed == 0x8000) {
         return 3;
     }
-    if (v2 == 0) {
+    if (allowed == 0) {
         return 0x15;
     }
-    if (((1 << v1 - 1) & v2) == 0) {
+    if (((1 << channel - 1) & allowed) == 0) {
         while (TRUE) {
-            v1++;
-            if (v1 > 16) {
+            channel++;
+            if (channel > 16) {
                 return 0x16;
             }
-            if ((1 << v1 - 1) & v2) {
+            if ((1 << channel - 1) & allowed) {
                 break;
             }
         }
     }
-    func_020bfa74(func_ov007_0215b140, v1, &b0);
-    return b0;
+    func_020bfa74(func_ov007_0215b140, channel, &result);
+    return result;
 }
 
-static inline void func_ov007_0215a9cc_inline(u16 a0, u16 a1) {
+static inline void SetP2pError(u16 error, u16 api) {
     if (data_ov007_0215e7e0->mUnk_34 == 1) {
         return;
     }
     data_ov007_0215e7e0->mUnk_34 = 1;
-    data_ov007_0215e7e0->mUnk_30 = a0;
-    data_ov007_0215e7e0->mUnk_32 = a1;
+    data_ov007_0215e7e0->mUnk_30 = error;
+    data_ov007_0215e7e0->mUnk_32 = api;
 }
 
 void func_ov007_0215a9cc(struct Unk020bde30 *a0);

@@ -18,7 +18,7 @@ void func_ov003_0215c1e4(struct DogObject *a0) {
     func_020264e4(a0);
     func_02025594(a0);
     func_0202d6e0(a0, 4);
-    func_ov003_0215c1e4_inline(a0);
+    StartDogOverheadEffect_inline(a0);
 }
 
 void func_ov003_0215c064(struct DogObject *a0) {
@@ -27,7 +27,7 @@ void func_ov003_0215c064(struct DogObject *a0) {
     func_020264e4(a0);
     func_02025594(a0);
     func_0202d6e0(a0, 5);
-    func_ov003_0215c1e4_inline(a0);
+    StartDogOverheadEffect_inline(a0);
 }
 
 void func_ov003_0215bee4(struct DogObject *a0) {
@@ -36,7 +36,7 @@ void func_ov003_0215bee4(struct DogObject *a0) {
     func_020264e4(a0);
     func_02025594(a0);
     func_0202d6e0(a0, 6);
-    func_ov003_0215c1e4_inline(a0);
+    StartDogOverheadEffect_inline(a0);
 }
 
 void func_ov003_0215bd68(struct DogObject *a0) {
@@ -45,7 +45,7 @@ void func_ov003_0215bd68(struct DogObject *a0) {
     func_020264e4(a0);
     func_02025594(a0);
     func_0202d6e0(a0, 7);
-    func_ov003_0215c1e4_inline(a0);
+    StartDogOverheadEffect_inline(a0);
 }
 
 void func_ov003_0215bbe8(struct DogObject *a0) {
@@ -54,24 +54,24 @@ void func_ov003_0215bbe8(struct DogObject *a0) {
     func_020264e4(a0);
     func_02025594(a0);
     func_0202d6e0(a0, 8);
-    func_ov003_0215c1e4_inline(a0);
+    StartDogOverheadEffect_inline(a0);
 }
 
 void func_ov003_0215b9e8(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = func_02039708_inline(2) + 0x1ee;
+    a0->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1ee;
     a0->mWinkKind = 2;
     func_020264e4(a0);
     func_02025594(a0);
     func_0202d6e0(a0, 0);
-    func_ov003_0215b5e0_inline2(a0);
+    StartDogSurroundEffect_inline(a0);
 }
 
 void func_ov003_0215b7e4(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x19;
-    a0->mNextAnimIds[1] = func_02039708_inline(2) + 0x49;
+    a0->mNextAnimIds[1] = PickRandomBelow_inline(2) + 0x49;
     a0->mWinkKind = 2;
     func_020264e4(a0);
     func_02025594(a0);
     func_0202d6e0(a0, 1);
-    func_ov003_0215b5e0_inline2(a0);
+    StartDogSurroundEffect_inline(a0);
 }

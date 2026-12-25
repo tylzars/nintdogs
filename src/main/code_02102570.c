@@ -42,7 +42,7 @@ struct Unk02102d24W *func_02102d24(s32 a0, s32 a1, s32 a2) {
     v6 <<= 0xc;
     do {
         v5++;
-        v4->mUnk_04 = func_02102d24_inline(v6, v4);
+        v4->mUnk_04 = ComputeCellPaletteAttr(v6, v4);
         v4++;
     } while (v5 < v3);
     return v4;
@@ -130,7 +130,7 @@ void func_02102aec(s32 a0, u16 *a1, s32 a2) {
         if (v4 > 0) {
             do {
                 v7++;
-                v6->mUnk_04 = func_02102d24_inline(v2, v6);
+                v6->mUnk_04 = ComputeCellPaletteAttr(v2, v6);
                 v6++;
             } while (v7 < v4);
         }

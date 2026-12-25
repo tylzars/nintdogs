@@ -68,13 +68,13 @@ void func_020a98a0(Vec3 *a0, Vec3 *a1, Vec3 *a2, s32 a3, s32 a4, s32 a5, s32 a6,
     a8->x = 0;
     a8->y = 0;
     a8->z = 0;
-    func_01ff832c(-func_01ff9600_inline(a5, a3), a0, a8, a8);
-    func_01ff832c(func_01ff9600_inline(a6, v2 = a4), a1, a8, a8);
+    func_01ff832c(-MulFixedRounded_inline(a5, a3), a0, a8, a8);
+    func_01ff832c(MulFixedRounded_inline(a6, v2 = a4), a1, a8, a8);
 
     if (v2 < 0) {
         v2 = -(v2 >> 1);
     }
-    func_01ff832c(func_01ff9600_inline(a7, v2), a2, a8, a8);
+    func_01ff832c(MulFixedRounded_inline(a7, v2), a2, a8, a8);
 }
 
 static inline void func_020a9734_inline(Vec3 *a2) {

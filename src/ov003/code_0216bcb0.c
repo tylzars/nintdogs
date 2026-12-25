@@ -13,8 +13,8 @@ void func_ov003_0216bcb0(struct DogObject *a0) {
     Vec3 b0;
     Vec3 b12;
 
-    v5 = func_02039708_inline(0x78) + 0x1e;
-    if (func_02039708_inline(2) != 0) {
+    v5 = PickRandomBelow_inline(0x78) + 0x1e;
+    if (PickRandomBelow_inline(2) != 0) {
         v5 = -v5;
     }
     b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;

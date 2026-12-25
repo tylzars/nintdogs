@@ -254,7 +254,7 @@ void func_0204c0a8(struct DogObject *a0, struct DogObject *a1, s32 a2) {
         func_0202706c(a1, 8);
     }
     func_020358c8(a0);
-    if (func_0204573c_inline(a0, a1) != 0) {
+    if (TryEndDogPairState_inline(a0, a1) != 0) {
         return;
     }
     if (func_02054108(a0) != 0) {
@@ -342,7 +342,7 @@ void func_0204bc5c(struct DogObject *a0) {
         func_02037130(a0, 0x302);
     }
     func_020358c8(a0);
-    if (func_0204573c_inline(a0, v1) != 0) {
+    if (TryEndDogPairState_inline(a0, v1) != 0) {
         return;
     }
     v3 = func_02036258(a0);

@@ -197,7 +197,7 @@ void func_02094204(s16 *a0) {
     for (v1 = 1; v1 < 65; v1++) {
         v3 = data_027c03e0[v1];
         v4 = data_027c05e0[v1];
-        data_027c00dc[v1] = (FX_Sqrt(func_01ffb34c_inline15(v4, v4) + func_01ffb34c_inline15(v3, v3)) << 3) >> 12;
+        data_027c00dc[v1] = (FX_Sqrt(MulFixedRounded_inline2(v4, v4) + MulFixedRounded_inline2(v3, v3)) << 3) >> 12;
         if (v1 > 6) {
             v6 = data_027c00dc[v1];
             if (v6 > 5) {

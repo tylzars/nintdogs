@@ -82,7 +82,7 @@ void func_021082b0(struct CellSlide *a0) {
     v1->mState = 2;
     v1->mFrameIndex = 0;
     v1->mDelayTimer = v1->mDelayFrameCount;
-    func_02107f2c_inline2(v1);
+    AdvanceSlideUneased(v1);
 }
 
 void func_021081f0(struct CellSlide *a0) {
@@ -95,5 +95,5 @@ void func_021081f0(struct CellSlide *a0) {
     v1->mState = 4;
     v1->mFrameIndex = v1->mFrameCount;
     v1->mDelayTimer = v1->mDelayFrameCount;
-    func_02107f2c_inline2(v1);
+    AdvanceSlideUneased(v1);
 }

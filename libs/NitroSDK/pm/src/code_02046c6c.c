@@ -20,13 +20,13 @@ void func_0204786c(struct DogObject *a0) {
 
 void func_02047808(struct DogObject *a0) {
     s32 v3;
-    v3 = func_02039708_inline(0x32) == 0;
+    v3 = PickRandomBelow_inline(0x32) == 0;
     func_02048360(a0, 7, v3);
 }
 
 void func_020477a4(struct DogObject *a0) {
     s32 v3;
-    v3 = func_02039708_inline(0x32) == 0;
+    v3 = PickRandomBelow_inline(0x32) == 0;
     func_02048360(a0, 7, v3);
 }
 
@@ -52,13 +52,13 @@ void func_020476d8(struct DogObject *a0) {
 
 void func_02047674(struct DogObject *a0) {
     s32 v3;
-    v3 = func_02039708_inline(0x32) == 0;
+    v3 = PickRandomBelow_inline(0x32) == 0;
     func_02048360(a0, 8, v3);
 }
 
 void func_02047610(struct DogObject *a0) {
     s32 v3;
-    v3 = func_02039708_inline(0x32) == 0;
+    v3 = PickRandomBelow_inline(0x32) == 0;
     func_02048360(a0, 8, v3);
 }
 
@@ -94,7 +94,7 @@ static inline s32 func_0204722c_inline2(struct DogObject *a0) {
         func_02035fd8(a0);
         return func_0202f9a0(a0);
     }
-    if (func_02039708_inline(0x64) == 0) {
+    if (PickRandomBelow_inline(0x64) == 0) {
         if (func_0202dfe4(a0) != 0) {
             return 0;
         }
@@ -108,7 +108,7 @@ static inline s32 func_0204722c_inline2(struct DogObject *a0) {
                 return 1;
         }
         return 0;
-    } else if (func_02039708_inline(0x1f4) == 0) {
+    } else if (PickRandomBelow_inline(0x1f4) == 0) {
         switch (func_02027700(a0, v1)) {
             case -1:
             case 0:
@@ -272,7 +272,7 @@ void func_02046ddc(struct DogObject *a0) {
     if (func_0204722c(a0, 1) != 0) {
         return;
     }
-    if (func_02039708_inline(0x32) != 0) {
+    if (PickRandomBelow_inline(0x32) != 0) {
         return;
     }
     func_0204f918(a0);
@@ -297,7 +297,7 @@ void func_02046ce0(struct DogObject *a0) {
     if (func_0204722c(a0, 1) != 0) {
         return;
     }
-    if (func_02039708_inline(0x32) != 0) {
+    if (PickRandomBelow_inline(0x32) != 0) {
         return;
     }
     func_0204f918(a0);
@@ -308,7 +308,7 @@ void func_02046c6c(struct DogObject *a0) {
     if (func_0204722c(a0, 1) != 0) {
         return;
     }
-    if (func_02039708_inline(0x32) != 0) {
+    if (PickRandomBelow_inline(0x32) != 0) {
         return;
     }
     func_0204f918(a0);

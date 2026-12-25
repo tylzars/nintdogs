@@ -67,10 +67,10 @@ void func_ov003_0218927c(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
         case 7:
         case 8:
             v7 = a1 == 8;
-            func_01ffb34c_inline5(&b0, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
-                                  NNS_G3dGlb.mCameraMtx.mRows[2].x);
-            func_01ffb34c_inline5(&b12, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
-                                  NNS_G3dGlb.mCameraMtx.mRows[2].y);
+            SetVec3_inline(&b0, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
+                           NNS_G3dGlb.mCameraMtx.mRows[2].x);
+            SetVec3_inline(&b12, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
+                           NNS_G3dGlb.mCameraMtx.mRows[2].y);
             a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
             func_01ff832c(v7 != 0 ? -0x5000 : 0x5000, &b0, &a0->mLookTargetPos, &a0->mLookTargetPos);
             v11 = &a0->mLookTargetPos;

@@ -30,7 +30,7 @@ void func_ov005_0215da50(struct DogObject *a0) {
     if (a0->mStateFrames <= 0x3c) {
         return;
     }
-    if (func_02039708_inline(0x14) != 0) {
+    if (PickRandomBelow_inline(0x14) != 0) {
         return;
     }
     func_0203e5e8(a0, 0x460);
@@ -56,7 +56,7 @@ void func_ov005_0215d974(struct DogObject *a0) {
     if (a0->mStateFrames <= 0x3c) {
         return;
     }
-    if (func_02039708_inline(0x14) != 0) {
+    if (PickRandomBelow_inline(0x14) != 0) {
         return;
     }
     func_0203e5e8(a0, 0x463);
@@ -80,10 +80,10 @@ void func_ov005_0215d77c(struct DogObject *a0) {
     Vec3 b4;
     Vec3 b16;
 
-    func_01ffb34c_inline5(&b4, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
-                          NNS_G3dGlb.mCameraMtx.mRows[2].x);
-    func_01ffb34c_inline5(&b16, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
-                          NNS_G3dGlb.mCameraMtx.mRows[2].z);
+    SetVec3_inline(&b4, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
+                   NNS_G3dGlb.mCameraMtx.mRows[2].x);
+    SetVec3_inline(&b16, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
+                   NNS_G3dGlb.mCameraMtx.mRows[2].z);
     v1 = data_02159e94->mUnk_86;
     v2 = func_02028120(a0);
     func_01ff832c(v2 * ((v1 - 0x3c) >> 3), &b16, &a0->mPos, &a0->mLookTargetPos);
@@ -138,8 +138,8 @@ void func_ov005_0215d444(struct DogObject *a0) {
     v2 = a0->mNextAnimIds[0];
     switch (v2) {
         case 0x2d:
-            if (func_02039708_inline(0x2710) < a0->mCounters.mUnk_1e) {
-                v7 = func_02039708_inline(8);
+            if (PickRandomBelow_inline(0x2710) < a0->mCounters.mUnk_1e) {
+                v7 = PickRandomBelow_inline(8);
                 switch (v7) {
                     case 0:
                     case 1:
@@ -280,17 +280,17 @@ void func_ov005_0215ce94(struct DogObject *a0) {
         v3 = data_02159e94;
         v4 = v3->mUnk_7a;
         if (func_ov005_0215ce94_inline2(v4) != 0 && (v3->mUnk_82.mFlags & 1) != 0) {
-            v9 = func_02035c9c_inline(v4);
+            v9 = GetItemOrNull_inline2(v4);
             if (v9 && func_ov005_02165308(v9, &b40) != 0) {
                 func_020271a8(a0, &b64, 2);
                 func_020271a8(a0, &b112, 4);
-                func_01ffb34c_inline5(&b160, b64.mRows[3].x, b64.mRows[3].y, b64.mRows[3].z);
-                func_01ffb34c_inline5(&b172, b112.mRows[3].x, b112.mRows[3].y, b112.mRows[3].z);
+                SetVec3_inline(&b160, b64.mRows[3].x, b64.mRows[3].y, b64.mRows[3].z);
+                SetVec3_inline(&b172, b112.mRows[3].x, b112.mRows[3].y, b112.mRows[3].z);
                 v14 = data_02159e94;
                 v15 = &b4;
                 v15->mUnk_00 = v14->mUnk_1c->mUnk_00.mUnk_30;
-                func_01ffb34c_inline5(&b16, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
-                                      NNS_G3dGlb.mCameraMtx.mRows[2].z);
+                SetVec3_inline(&b16, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
+                               NNS_G3dGlb.mCameraMtx.mRows[2].z);
                 func_0200b634(&b52, v15, &b40, &b160, &b16);
                 if (func_ov005_0215ce94_inline4(a0, &b172, &b40, &b52, 0x2008)) {
                     VEC_Subtract(&b52, &b160, &b28);

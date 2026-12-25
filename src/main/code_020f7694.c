@@ -404,7 +404,7 @@ s32 func_020f7694(s32 a0, s32 a1) {
             }
             break;
         case 0x13ed:
-            v1 = (u16) func_020ae268(func_0202a9cc_inline3(data_02159e94->mUnk_7a));
+            v1 = (u16) func_020ae268(GetItemOrNull_inline(data_02159e94->mUnk_7a));
             break;
         case 0x13ee:
             v10 = data_02159e94->mUnk_58 + 1;

@@ -69,7 +69,7 @@ void func_0204a34c(struct DogObject *a0) {
         func_0202706c(v1, 0xe);
     }
     func_020358c8(a0);
-    if (func_0204573c_inline(a0, v1) != 0) {
+    if (TryEndDogPairState_inline(a0, v1) != 0) {
         return;
     }
     v2 = func_02036258(a0);
@@ -330,7 +330,7 @@ void func_02049a18(struct DogObject *a0) {
     }
     v7 = v1;
     if (v1 == 0 || func_02049a18_inline(v7->mState) != 0 ||
-        (func_02048360_inline2(v7->mState) != 0 && func_02036258(v1) == a0) || (u32) a0->mStateFrames > 0xc8) {
+        (IsDogState661To665_inline(v7->mState) != 0 && func_02036258(v1) == a0) || (u32) a0->mStateFrames > 0xc8) {
         func_0202f9a0(a0);
         func_02035fd8(a0);
         return;
@@ -338,7 +338,7 @@ void func_02049a18(struct DogObject *a0) {
     if (func_0203278c(a0, func_020276f8(v1)) == 0) {
         return;
     }
-    if (func_02048360_inline2(v7->mState) == 0) {
+    if (IsDogState661To665_inline(v7->mState) == 0) {
         func_02035fcc(v1, (s16) (s32) a0->mDogIndex);
         func_0202706c(v1, 0x10);
     }

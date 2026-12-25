@@ -123,7 +123,7 @@ void func_020b9d20(struct Unk02155638 *a0, struct Unk021555f4 *a1) {
             v2->mUnk_18.mUnk_00 = 0xc100;
         }
     }
-    if (func_020b0180_inline(&v2->mUnk_0c) == 0) {
+    if (NormalizeVecUnlessTiny_inline(&v2->mUnk_0c) == 0) {
         v2->mUnk_0c.x = 0;
         v2->mUnk_0c.y = 0x1000;
         v2->mUnk_0c.z = 0;

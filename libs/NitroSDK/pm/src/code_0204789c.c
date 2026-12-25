@@ -11,7 +11,7 @@ void func_02048350(struct DogObject *a0) {
 
 static inline void func_020482ec_inline(struct DogObject *a0, s32 a1) {
     s32 v3;
-    v3 = func_02039708_inline(0x32) == 0;
+    v3 = PickRandomBelow_inline(0x32) == 0;
     func_02048360(a0, a1, v3);
 }
 
@@ -80,7 +80,7 @@ void func_02048060(struct DogObject *a0) {
 
     v1 = func_02028114(a0);
     func_0202532c(a0, MUL_FIXED12_ROUNDED_S64(v1, 0x6d));
-    func_02048060_inline(a0);
+    EndDogStateAtAnimEnd_inline(a0);
 }
 
 void func_02048050(struct DogObject *a0) {
@@ -128,7 +128,7 @@ static inline void func_02047cc0_inline(void *a0, s32 a1, s32 a2, s32 a3, s32 a4
         v2 = func_02028114(a0);
         func_0202507c(a0, a3, a4, MUL_FIXED12_ROUNDED_S64(v2, 0x76));
     }
-    func_02048060_inline(a0);
+    EndDogStateAtAnimEnd_inline(a0);
 }
 
 void func_02047cc0(struct DogObject *a0) {

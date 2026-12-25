@@ -10,7 +10,7 @@ s32 func_ov003_0218bd5c(struct DogObject *a0) {
     v1 = a0->mUnk_8d;
     switch (v1) {
         case 2:
-            switch (func_02039708_inline(5)) {
+            switch (PickRandomBelow_inline(5)) {
                 case 0:
                     func_0203e5e8(a0, 0x387);
                     return 1;
@@ -29,7 +29,7 @@ s32 func_ov003_0218bd5c(struct DogObject *a0) {
             }
             break;
         case 0:
-            switch (func_02039708_inline(6)) {
+            switch (PickRandomBelow_inline(6)) {
                 case 0:
                     func_0203e5e8(a0, 0x387);
                     return 1;
@@ -51,7 +51,7 @@ s32 func_ov003_0218bd5c(struct DogObject *a0) {
             }
             break;
         case 3:
-            switch (func_02039708_inline(7)) {
+            switch (PickRandomBelow_inline(7)) {
                 case 0:
                     func_0203e5e8(a0, 0x387);
                     return 1;
@@ -76,7 +76,7 @@ s32 func_ov003_0218bd5c(struct DogObject *a0) {
             }
             break;
         case 4:
-            switch (func_02039708_inline(4)) {
+            switch (PickRandomBelow_inline(4)) {
                 case 0:
                 default:
                     func_0203e5e8(a0, 0x387);
@@ -87,7 +87,7 @@ s32 func_ov003_0218bd5c(struct DogObject *a0) {
             }
             break;
         case 1:
-            switch (func_02039708_inline(5)) {
+            switch (PickRandomBelow_inline(5)) {
                 case 0:
                     func_0203e5e8(a0, 0x387);
                     return 1;
@@ -106,7 +106,7 @@ s32 func_ov003_0218bd5c(struct DogObject *a0) {
             }
             break;
         case 5:
-            switch (func_02039708_inline(2)) {
+            switch (PickRandomBelow_inline(2)) {
                 case 0:
                     func_0203e5e8(a0, 0x386);
                     return 1;
@@ -117,7 +117,7 @@ s32 func_ov003_0218bd5c(struct DogObject *a0) {
             break;
         case 6:
             if (func_0202df7c(a0) != 0) {
-                switch (func_02039708_inline(2)) {
+                switch (PickRandomBelow_inline(2)) {
                     case 0:
                         func_0203e5e8(a0, 0x386);
                         return 1;
@@ -126,7 +126,7 @@ s32 func_ov003_0218bd5c(struct DogObject *a0) {
                         return 1;
                 }
             } else {
-                switch (func_02039708_inline(2)) {
+                switch (PickRandomBelow_inline(2)) {
                     case 0:
                         func_0203e5e8(a0, 0x387);
                         return 1;
@@ -137,7 +137,7 @@ s32 func_ov003_0218bd5c(struct DogObject *a0) {
             }
             break;
         case 7:
-            switch (func_02039708_inline(2)) {
+            switch (PickRandomBelow_inline(2)) {
                 case 0:
                     func_0203e5e8(a0, 0x399);
                     return 1;
@@ -148,7 +148,7 @@ s32 func_ov003_0218bd5c(struct DogObject *a0) {
             break;
         case 8:
             if (func_0202df7c(a0) != 0) {
-                switch (func_02039708_inline(2)) {
+                switch (PickRandomBelow_inline(2)) {
                     case 0:
                         func_0203e5e8(a0, 0x395);
                         return 1;
@@ -157,7 +157,7 @@ s32 func_ov003_0218bd5c(struct DogObject *a0) {
                         return 1;
                 }
             } else {
-                switch (func_02039708_inline(2)) {
+                switch (PickRandomBelow_inline(2)) {
                     case 0:
                         func_0203e5e8(a0, 0x387);
                         return 1;

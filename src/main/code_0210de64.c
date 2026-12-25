@@ -167,6 +167,6 @@ void func_0210de64(struct ItemObject *a0) {
     } else {
         return;
     }
-    a0->mStatus.mShadowScale = func_01ff9600_inline(v1->mUnk_0c, 0x333);
-    func_0210de64_inline5(a0->mShadow, a0->mStatus.mShadowScale);
+    a0->mStatus.mShadowScale = MulFixedRounded_inline(v1->mUnk_0c, 0x333);
+    SetItemScale_inline(a0->mShadow, a0->mStatus.mShadowScale);
 }

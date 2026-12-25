@@ -681,10 +681,10 @@ s32 func_0208e084(s32 a0, s32 a1, s32 a2) {
             data_02154350.mUnk_10 = 0x64;
         }
     }
-    func_0208cab8_inline(&v1->mUnk_00, 0xffff, 0x7f);
+    SetTrackVolume_inline(&v1->mUnk_00, 0xffff, 0x7f);
     if (a0 == 0x1b) {
-        func_0208cab8_inline(&v1->mUnk_00, 8, 0);
-        func_0208cab8_inline(&v1->mUnk_00, 0x20, 0);
+        SetTrackVolume_inline(&v1->mUnk_00, 8, 0);
+        SetTrackVolume_inline(&v1->mUnk_00, 0x20, 0);
         func_02070e1c(&v1->mUnk_00, 0x10, 1);
         v2->mUnk_00 = 0;
         v2->mUnk_04 = 0;
@@ -692,7 +692,7 @@ s32 func_0208e084(s32 a0, s32 a1, s32 a2) {
     } else {
         v2->mUnk_08 = -1;
         if (a0 == 0x1c) {
-            func_0208cab8_inline(&v1->mUnk_00, 0x400, 0);
+            SetTrackVolume_inline(&v1->mUnk_00, 0x400, 0);
             v1->mUnk_100 = 1;
             v1->mUnk_104 = 0;
         }
@@ -1029,7 +1029,7 @@ void func_0208d0b4(Vec3 *a0) {
     v4 = data_02129424[data_0215422c.mUnk_18].mUnk_05;
     if (v1->mUnk_28 != 0) {
         NNS_SndArcPlayerStartSeq(v2, v1->mUnk_26);
-        func_0208cab8_inline(v2, 0xffff, 0x7f);
+        SetTrackVolume_inline(v2, 0xffff, 0x7f);
         v1->mUnk_22 = 0x7f;
         if (data_0215422c.mUnk_1c != 0) {
             func_0208d540_inline2(0, 0);
@@ -1140,7 +1140,7 @@ void func_0208cdac(s32 a0, s32 a1) {
     v1->mUnk_34 = a1;
     if (v2 == 0x12) {
         if (func_020969e4() != -0xb) {
-            if (func_0208cc84_inline() == 0) {
+            if (IsItemMusicActive_inline() == 0) {
                 func_02091e0c(5);
             }
         }
@@ -1214,7 +1214,7 @@ s32 func_0208cc84(void) {
     if (data_0215422c.mUnk_1c != 0) {
         func_0208d540_inline(0, 0);
     } else if (v4 != 0) {
-        if (func_0208cc84_inline() != 0) {
+        if (IsItemMusicActive_inline() != 0) {
             func_0208cc84_inline2(0x28, 0);
         }
     }

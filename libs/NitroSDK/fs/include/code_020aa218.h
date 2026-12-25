@@ -227,13 +227,13 @@ void func_020ae464(struct ItemObject *a0);
 void func_020ae4c0(struct ItemObject *a0);
 void func_020ae5b4(struct ItemObject *a0);
 
-static inline s32 func_0202a9cc_inline(struct ItemObject *a0) {
-    s32 v1;
+static inline s32 IsItemUnavailable_inline(struct ItemObject *item) {
+    s32 state;
 
-    v1 = a0->mStatus.mState;
-    return v1 == 0 || v1 == 2 ? 1 : a0->mStatus.mKind == 0x35 && func_020abb3c(a0) == 0;
+    state = item->mStatus.mState;
+    return state == 0 || state == 2 ? 1 : item->mStatus.mKind == 0x35 && func_020abb3c(item) == 0;
 }
 
-static inline struct Unkov005_021650cc *func_ov005_021639d8_inline(struct ItemObject *a0) {
-    return a0->mWork;
+static inline struct Unkov005_021650cc *GetGroomItemWork_inline(struct ItemObject *item) {
+    return item->mWork;
 }

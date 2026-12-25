@@ -170,7 +170,7 @@ void func_020c4920(struct ItemObject *a0, Vec3 *a1) {
 void func_020c48ec(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2) {
     struct Unk0214a3d0 *v1;
 
-    v1 = func_020c48ec_inline(a0)->mUnk_00;
+    v1 = GetItemPhysicsWork_inline(a0)->mUnk_00;
     func_020b114c(a0, a1, a2, v1->mUnk_00[1], v1->mUnk_00[4], 0);
 }
 
@@ -203,10 +203,10 @@ void func_020c471c(struct ItemObject *a0) {
                   func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_020c4920, 0, func_020c48ec,
                   (s32(*)()) func_020c48d0, func_020c48c4);
     v5 = data_02140c18;
-    func_01ffb34c_inline5(&b24, a0->mMotion.mRotation.mRows[1].x, a0->mMotion.mRotation.mRows[1].y,
-                          a0->mMotion.mRotation.mRows[1].z);
-    func_01ffb34c_inline5(&b36, a0->mMotion.mRotation.mRows[2].x, a0->mMotion.mRotation.mRows[2].y,
-                          a0->mMotion.mRotation.mRows[2].z);
+    SetVec3_inline(&b24, a0->mMotion.mRotation.mRows[1].x, a0->mMotion.mRotation.mRows[1].y,
+                   a0->mMotion.mRotation.mRows[1].z);
+    SetVec3_inline(&b36, a0->mMotion.mRotation.mRows[2].x, a0->mMotion.mRotation.mRows[2].y,
+                   a0->mMotion.mRotation.mRows[2].z);
     func_020c471c_inline2(v5, &b24, &a0->mMotion.mPos);
     func_020c471c_inline2(data_02140c14, &b36, &a0->mMotion.mPos);
     if ((data_02159e94->mUnk_82.mFlags & 1) != 0 && gItemManager->mUnk_24 == 0 && a0->mNextState == 3 &&

@@ -27,36 +27,36 @@ static inline u16 func_020bdc54_inline(u16 a0) {
     return b4;
 }
 
-static inline void func_020bdc54_inline2(void) {
-    u16 v1;
+static inline void StartWirelessChannelMeasure_inline(void) {
+    u16 result;
 
     data_02155660->mUnk_3c = 0;
     data_02155660->mUnk_3e = 0x65;
-    v1 = func_020bdc54_inline(1);
-    if (v1 == 0x16) {
-        func_020bd9bc_inline(v1, 0x1e);
+    result = func_020bdc54_inline(1);
+    if (result == 0x16) {
+        SetWirelessError_inline(result, 0x1e);
         return;
     }
-    if (v1 == 2) {
+    if (result == 2) {
         return;
     }
-    func_020bd9bc_inline(v1, 0x1e);
+    SetWirelessError_inline(result, 0x1e);
 }
 
-static inline void func_020bde30_inline(void) {
-    struct Unk02155680 *v1;
-    u16 b0;
+static inline void StartWirelessNextChannelScan_inline(void) {
+    struct Unk02155680 *scanParam;
+    u16 result;
 
     data_02155660->mUnk_3c = func_020bfba4(data_02155660->mUnk_3c);
     func_020bf9a8(data_02155660->mUnk_3c);
     if (data_02155660->mUnk_40 == 1) {
-        v1 = func_020c0828();
-        v1->mUnk_06 = func_020bfb34();
+        scanParam = func_020c0828();
+        scanParam->mUnk_06 = func_020bfb34();
     }
-    if (func_020c0088(func_020bde30, &b0) != 0) {
+    if (func_020c0088(func_020bde30, &result) != 0) {
         return;
     }
-    func_020bd9bc_inline(b0, 0xa);
+    SetWirelessError_inline(result, 0xa);
 }
 
 static inline void func_020bde30_inline3(void) {

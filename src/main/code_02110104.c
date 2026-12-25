@@ -74,12 +74,12 @@ void func_02110104(struct ItemObject *a0) {
     v1 = a0->mWork;
     func_02044980(a0->mStatus.mUnk_10);
     v2 = FX_Div(v1->mUnk_04 << 0xc, 0x32000);
-    func_01ffb34c_inline5(&b24, a0->mMotion.mRotation.mRows[0].x, a0->mMotion.mRotation.mRows[0].y,
-                          a0->mMotion.mRotation.mRows[0].z);
-    func_01ffb34c_inline5(&b36, a0->mMotion.mRotation.mRows[1].x, a0->mMotion.mRotation.mRows[1].y,
-                          a0->mMotion.mRotation.mRows[1].z);
-    func_01ffb34c_inline5(&b48, a0->mMotion.mRotation.mRows[2].x, a0->mMotion.mRotation.mRows[2].y,
-                          a0->mMotion.mRotation.mRows[2].z);
+    SetVec3_inline(&b24, a0->mMotion.mRotation.mRows[0].x, a0->mMotion.mRotation.mRows[0].y,
+                   a0->mMotion.mRotation.mRows[0].z);
+    SetVec3_inline(&b36, a0->mMotion.mRotation.mRows[1].x, a0->mMotion.mRotation.mRows[1].y,
+                   a0->mMotion.mRotation.mRows[1].z);
+    SetVec3_inline(&b48, a0->mMotion.mRotation.mRows[2].x, a0->mMotion.mRotation.mRows[2].y,
+                   a0->mMotion.mRotation.mRows[2].z);
     v9 = v1->mUnk_00 + 1;
     v1->mUnk_00 = v9 % 0xffff;
     if ((u16) (gKeyState.mDown & 1) != 0) {
@@ -162,9 +162,9 @@ void func_02110104(struct ItemObject *a0) {
     v32 = -MUL_FIXED12_ROUNDED_S64(v29, v30);
     b60.y = 0;
     v35 = &a0->mMotion.mVelocity;
-    b60.x = func_01ffb34c_inline15(b60.x, v32);
-    b60.y = func_01ffb34c_inline15(b60.y, v32);
-    b60.z = func_01ffb34c_inline15(b60.z, v32);
+    b60.x = MulFixedRounded_inline2(b60.x, v32);
+    b60.y = MulFixedRounded_inline2(b60.y, v32);
+    b60.z = MulFixedRounded_inline2(b60.z, v32);
     VEC_Add(v31, v35, v35);
     v36 = a0->mMotion.mVelocity.z;
     v37 = a0->mMotion.mVelocity.x;
@@ -233,6 +233,6 @@ void func_02110104(struct ItemObject *a0) {
     }
     v52 = FX_Div(a0->mMotion.mPos.y, 0x9f80);
     a0->mStatus.mShadowScale = 0x7d0 - MUL_FIXED12_ROUNDED_S64(v52, 0x3e8);
-    func_0210de64_inline5(a0->mShadow, a0->mStatus.mShadowScale);
+    SetItemScale_inline(a0->mShadow, a0->mStatus.mShadowScale);
     func_0208b3dc(&a0->mSound, 4, v1->mUnk_08);
 }

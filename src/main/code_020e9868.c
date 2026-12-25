@@ -524,7 +524,7 @@ void func_020e9868(struct Unk0203b934_108 *a0) {
             v5 = 0;
             v6 = data_02159eb4;
             if (v6->mScene == 3) {
-                v5 = func_020e9868_inline(v6)->mUnk_300;
+                v5 = GetHomeSceneWork(v6)->mUnk_300;
             }
             if (v5 == 0) {
                 return;

@@ -172,6 +172,6 @@ extern struct SceneHandlers data_0213dd8c;
 
 void func_0209e17c(struct Unk0209dc90W *a0);
 
-static inline s32 func_02102d24_inline(s32 a0, struct Unk02102d24W *a1) {
-    return (a1->mUnk_04 & ~0xf000) | a0;
+static inline s32 ComputeCellPaletteAttr(s32 palette, struct Unk02102d24W *record) {
+    return (record->mUnk_04 & ~0xf000) | palette;
 }

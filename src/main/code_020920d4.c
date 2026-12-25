@@ -148,7 +148,7 @@ void func_020920d4(struct NNSSndSeqPlayer **a0, s16 *a1) {
     if (func_020969e4() == -0xb) {
         return;
     }
-    if (func_0208cc84_inline()) {
+    if (IsItemMusicActive_inline()) {
         return;
     }
     v2 = *(a1);

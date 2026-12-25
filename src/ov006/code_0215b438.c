@@ -89,7 +89,7 @@ void func_ov006_0215b438(struct DogObject *a0) {
                     v7 = func_ov006_02161328((s16) v26);
                     if ((data_02159e94->mUnk_82.mFlags & 1) != 0) {
                         v27 = &gDogManager->mUnk_74;
-                        func_01ffb34c_inline5(&b84, v7->mRows[2].x, v7->mRows[2].y, v7->mRows[2].z);
+                        SetVec3_inline(&b84, v7->mRows[2].x, v7->mRows[2].y, v7->mRows[2].z);
                         VEC_Subtract(&v27[1], &a0->mPos, &b96);
                         if (v27[1].y > 0) {
                             if ((data_02159e94->mUnk_82.mFlags & 2) != 0) {
@@ -109,7 +109,7 @@ void func_ov006_0215b438(struct DogObject *a0) {
                     }
                     v9 = &b132;
                     for (v32 = 0; v32 < v14->mUnk_02; v32++) {
-                        func_01ffb34c_inline5(v9, 0, 0, 0);
+                        SetVec3_inline(v9, 0, 0, 0);
                         v33 = v14->mUnk_02;
                         v34 = v32;
                         if (v34 < 0) {
@@ -270,7 +270,7 @@ void func_ov006_0215b438(struct DogObject *a0) {
                     case 0x154:
                     case 0x155:
                         if (v7 != 0) {
-                            func_01ffb34c_inline5(&b144, v7->mRows[0].x, v7->mRows[0].y, v7->mRows[0].z);
+                            SetVec3_inline(&b144, v7->mRows[0].x, v7->mRows[0].y, v7->mRows[0].z);
                             func_01ff832c(0x2000, &b144, &a0->mFaceTargetPos, &a0->mFaceTargetPos);
                             a0->mLookTargetPos = a0->mFaceTargetPos;
                             a0->mLookTargetPos.y -= 0x3000;
@@ -279,7 +279,7 @@ void func_ov006_0215b438(struct DogObject *a0) {
                 }
                 func_02037130(a0, 0x100);
                 if (func_0203535c(a0) != 0) {
-                    v50 = func_02039708_inline(8);
+                    v50 = PickRandomBelow_inline(8);
                     switch (v50) {
                         case 0:
                             func_0203e5ac(a0, 0, 0);
@@ -357,7 +357,7 @@ void func_ov006_0215b438(struct DogObject *a0) {
                     func_0203e5ac(a0, 0, 0x14);
                     func_02026928(a0);
                     a0->mLookMode = 0;
-                    a0->mUnk_46c = func_02039708_inline(2) + 7;
+                    a0->mUnk_46c = PickRandomBelow_inline(2) + 7;
                 }
                 break;
             case 7:
@@ -384,8 +384,8 @@ void func_ov006_0215b438(struct DogObject *a0) {
     if (a0->mUnk_470 == 0 && func_ov006_021612f0((s16) v10->mUnk_2c) != 0) {
         a0->mUnk_470 = 1;
         func_02027dd8(a0, 2, 0x1e);
-        if (v8 < func_02039708_inline(0x7d0)) {
-            func_0203e5ac(a0, 0, (s16) (func_02039708_inline(2) + 0xc3));
+        if (v8 < PickRandomBelow_inline(0x7d0)) {
+            func_0203e5ac(a0, 0, (s16) (PickRandomBelow_inline(2) + 0xc3));
             func_02026c14(a0);
             a0->mLookMode = 0;
             a0->mUnk_46c = 6;

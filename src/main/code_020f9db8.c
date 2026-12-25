@@ -164,7 +164,7 @@ void func_020faae0(struct Unk020f4f70 *a0) {
 }
 
 s32 func_020faabc(void) {
-    return (s16) (func_020f6d34_inline(data_02159eb4)->mUnk_270 - 1);
+    return (s16) (GetScriptSceneWork(data_02159eb4)->mUnk_270 - 1);
 }
 
 void func_020faa90(s32 a0) {
@@ -172,7 +172,7 @@ void func_020faa90(s32 a0) {
     struct Unk020f4f70 *v2;
 
     v1 = data_02159eb4;
-    v2 = func_020f6d34_inline(v1);
+    v2 = GetScriptSceneWork(v1);
     if (v1->mScene == 2) {
         v2->mUnk_270 = 1;
         v2->mUnk_272 = a0;

@@ -18,7 +18,7 @@ s32 func_ov003_0218b2f8(struct DogObject *a0) {
             v2 = a0->mUnk_2dc.y;
             v3 = 0;
             v4 = a0->mLookTargetPos.y;
-            if (v4 <= func_01ff86bc_inline2(v2, 0x2008)) {
+            if (v4 <= MulFixedRoundedWide_inline(v2, 0x2008)) {
                 v3 = v4 > a0->mUnk_384.y + v2 ? 4 : v4 > a0->mUnk_2c4.y ? 5 : 6;
             }
             switch (v3) {
@@ -39,7 +39,7 @@ s32 func_ov003_0218b2f8(struct DogObject *a0) {
             v2 = a0->mUnk_2dc.y;
             v3 = 0;
             v4 = a0->mLookTargetPos.y;
-            if (v4 <= func_01ff86bc_inline2(v2, 0x2008)) {
+            if (v4 <= MulFixedRoundedWide_inline(v2, 0x2008)) {
                 v3 = v4 > a0->mUnk_384.y + v2 ? 4 : v4 > a0->mUnk_2c4.y ? 5 : 6;
             }
             switch (v3) {
@@ -60,7 +60,7 @@ s32 func_ov003_0218b2f8(struct DogObject *a0) {
             v2 = a0->mUnk_2dc.y;
             v3 = 0;
             v4 = a0->mLookTargetPos.y;
-            if (v4 <= func_01ff86bc_inline2(v2, 0x2008)) {
+            if (v4 <= MulFixedRoundedWide_inline(v2, 0x2008)) {
                 v3 = v4 > a0->mUnk_384.y + v2 ? 4 : v4 > a0->mUnk_2c4.y ? 5 : 6;
             }
             switch (v3) {
@@ -82,7 +82,7 @@ s32 func_ov003_0218b2f8(struct DogObject *a0) {
 
 s32 func_ov003_0218b17c(struct DogObject *a0) {
     if (func_0203571c(a0) != 0) {
-        switch (func_02039708_inline(3)) {
+        switch (PickRandomBelow_inline(3)) {
             case 0:
                 func_0203e5e8(a0, 0x375);
                 return 1;
@@ -94,7 +94,7 @@ s32 func_ov003_0218b17c(struct DogObject *a0) {
                 return 1;
         }
     } else {
-        switch (func_02039708_inline(4)) {
+        switch (PickRandomBelow_inline(4)) {
             case 0:
                 func_0203e5e8(a0, 0x375);
                 return 1;
@@ -120,7 +120,7 @@ static inline s32 func_ov003_0218ac1c_inline(struct DogObject *a0) {
     v1 = a0->mUnk_2dc.y;
     v2 = 0;
     v3 = a0->mLookTargetPos.y;
-    if (v3 <= func_01ff86bc_inline2(v1, 0x2008)) {
+    if (v3 <= MulFixedRoundedWide_inline(v1, 0x2008)) {
         v2 = v3 > a0->mUnk_384.y + v1 ? 4 : v3 > a0->mUnk_2c4.y ? 5 : 6;
     }
     switch (v2) {
@@ -186,7 +186,7 @@ s32 func_ov003_0218ac1c(struct DogObject *a0) {
             case 0:
                 return func_ov003_0218b5b8(a0);
             case 1:
-                switch (func_02039708_inline(4)) {
+                switch (PickRandomBelow_inline(4)) {
                     case 0:
                         func_0203e5e8(a0, 0x363);
                         return 1;

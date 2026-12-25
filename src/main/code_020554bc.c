@@ -150,7 +150,7 @@ s32 func_020554bc(struct DogObject *a0, struct DogObject *a1) {
                 v18++;
             }
         }
-        v18 = func_02039708_inline((u16) v18);
+        v18 = PickRandomBelow_inline((u16) v18);
         for (v19 = 1; v19 < 0x8000; v19 <<= 1) {
             if ((v19 & func_0204469c()) != 0) {
                 v18--;
@@ -164,7 +164,7 @@ s32 func_020554bc(struct DogObject *a0, struct DogObject *a1) {
                             if (!v25) {
                                 return 0;
                             }
-                            switch (func_02039708_inline(2)) {
+                            switch (PickRandomBelow_inline(2)) {
                                 case 0:
                                     func_0203e5e8(a0, 0x278);
                                     return 1;
@@ -224,7 +224,7 @@ s32 func_020554bc(struct DogObject *a0, struct DogObject *a1) {
                             if (!v33) {
                                 return 0;
                             }
-                            switch (func_02039708_inline(2)) {
+                            switch (PickRandomBelow_inline(2)) {
                                 case 0:
                                     func_0203e5e8(a0, 0x2cd);
                                     return 1;

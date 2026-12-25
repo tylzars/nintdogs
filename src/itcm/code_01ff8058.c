@@ -78,9 +78,9 @@ void func_01ff8894(MtxFx43 *a0, MtxFx43 *a1, Vec3 *a2) {
 }
 
 static inline void func_01ff86bc_inline(const Vec3 *a0, const Vec3 *a1, Vec3 *a2, s32 a3) {
-    a2->x = a0->x + func_01ff86bc_inline2(a1->x - a0->x, a3);
-    a2->y = a0->y + func_01ff86bc_inline2(a1->y - a0->y, a3);
-    a2->z = a0->z + func_01ff86bc_inline2(a1->z - a0->z, a3);
+    a2->x = a0->x + MulFixedRoundedWide_inline(a1->x - a0->x, a3);
+    a2->y = a0->y + MulFixedRoundedWide_inline(a1->y - a0->y, a3);
+    a2->z = a0->z + MulFixedRoundedWide_inline(a1->z - a0->z, a3);
 }
 
 static inline void func_01ff86bc_inline3(MtxFx33 *a0) {

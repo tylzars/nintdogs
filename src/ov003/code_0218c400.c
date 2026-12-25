@@ -102,7 +102,7 @@ s32 func_ov003_0218c400(struct DogObject *a0, s32 a1) {
             func_0203e5e8(a0, 0x250);
             return 1;
         case 7:
-            switch (func_02039708_inline(2)) {
+            switch (PickRandomBelow_inline(2)) {
                 case 0:
                     func_0203e5e8(a0, 0x251);
                     return 1;
@@ -112,7 +112,7 @@ s32 func_ov003_0218c400(struct DogObject *a0, s32 a1) {
             }
             break;
         case 8:
-            switch (func_02039708_inline(2)) {
+            switch (PickRandomBelow_inline(2)) {
                 case 0:
                     func_0203e5e8(a0, 0x252);
                     return 1;

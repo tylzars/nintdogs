@@ -20,8 +20,8 @@ void func_ov003_021714e0(struct DogObject *a0) {
     if (v1 == 0) {
         return;
     }
-    func_ov003_02170878_inline(a0);
-    func_ov003_02170878_inline2(a0, 0xc);
+    RequestDogCameraView2_inline(a0);
+    SetDogStateByTrick_inline(a0, 0xc);
 }
 
 void func_ov003_02171434(struct DogObject *a0) {
@@ -36,8 +36,8 @@ void func_ov003_02171434(struct DogObject *a0) {
     if (v1 == 0) {
         return;
     }
-    func_ov003_02170878_inline(a0);
-    func_ov003_02170878_inline2(a0, 0xd);
+    RequestDogCameraView2_inline(a0);
+    SetDogStateByTrick_inline(a0, 0xd);
 }
 
 void func_ov003_02171388(struct DogObject *a0) {
@@ -52,118 +52,118 @@ void func_ov003_02171388(struct DogObject *a0) {
     if (v1 == 0) {
         return;
     }
-    func_ov003_02170878_inline(a0);
-    func_ov003_02170878_inline2(a0, 0xe);
+    RequestDogCameraView2_inline(a0);
+    SetDogStateByTrick_inline(a0, 0xe);
 }
 
 void func_ov003_021712c0(struct DogObject *a0) {
     if (func_ov003_021728e4(a0, 0, 0x1ee, 0x1ef, 0x1fa, 0x1fb, 0x64) == 0) {
         return;
     }
-    func_ov003_02170878_inline(a0);
-    func_ov003_02170878_inline2(a0, 0);
+    RequestDogCameraView2_inline(a0);
+    SetDogStateByTrick_inline(a0, 0);
 }
 
 void func_ov003_02171200(struct DogObject *a0) {
     if (func_ov003_021728e4(a0, 0, 0x1f0, 0x1f1, 0x1fc, 0x1fd, 0x64) == 0) {
         return;
     }
-    func_ov003_02170878_inline(a0);
-    func_ov003_02170878_inline2(a0, 1);
+    RequestDogCameraView2_inline(a0);
+    SetDogStateByTrick_inline(a0, 1);
 }
 
 void func_ov003_02171148(struct DogObject *a0) {
     if (func_ov003_021728e4(a0, 1, 0x4d, 0x4e, 0x4f, 0x50, 0x64) == 0) {
         return;
     }
-    func_ov003_02170878_inline(a0);
-    func_ov003_02170878_inline2(a0, 2);
+    RequestDogCameraView2_inline(a0);
+    SetDogStateByTrick_inline(a0, 2);
 }
 
 void func_ov003_02171090(struct DogObject *a0) {
     if (func_ov003_021728e4(a0, 1, 0x4d, 0x4e, 0x4f, 0x50, 0x64) == 0) {
         return;
     }
-    func_ov003_02170878_inline(a0);
-    func_ov003_02170878_inline2(a0, 3);
+    RequestDogCameraView2_inline(a0);
+    SetDogStateByTrick_inline(a0, 3);
 }
 
 void func_ov003_02170fd8(struct DogObject *a0) {
     if (func_ov003_021728e4(a0, 1, 0x49, 0x4a, 0x4b, 0x4c, 0x64) == 0) {
         return;
     }
-    func_ov003_02170878_inline(a0);
-    func_ov003_02170878_inline2(a0, 4);
+    RequestDogCameraView2_inline(a0);
+    SetDogStateByTrick_inline(a0, 4);
 }
 
 void func_ov003_02170f20(struct DogObject *a0) {
     if (func_ov003_021728e4(a0, 1, 0x49, 0x4a, 0x4b, 0x4c, 0x64) == 0) {
         return;
     }
-    func_ov003_02170878_inline(a0);
-    func_ov003_02170878_inline2(a0, 5);
+    RequestDogCameraView2_inline(a0);
+    SetDogStateByTrick_inline(a0, 5);
 }
 
 void func_ov003_02170e68(struct DogObject *a0) {
     if (func_ov003_021728e4(a0, 1, 0x49, 0x4a, 0x4b, 0x4c, 0x64) == 0) {
         return;
     }
-    func_ov003_02170878_inline(a0);
-    func_ov003_02170878_inline2(a0, 6);
+    RequestDogCameraView2_inline(a0);
+    SetDogStateByTrick_inline(a0, 6);
 }
 
 void func_ov003_02170da0(struct DogObject *a0) {
     if (func_ov003_021728e4(a0, 0, 0x1f2, 0x1f3, 0x1fe, 0x1ff, 0x64) == 0) {
         return;
     }
-    func_ov003_02170878_inline(a0);
-    func_ov003_02170878_inline2(a0, 7);
+    RequestDogCameraView2_inline(a0);
+    SetDogStateByTrick_inline(a0, 7);
 }
 
 void func_ov003_02170ce0(struct DogObject *a0) {
     if (func_ov003_021728e4(a0, 0, 0x1f4, 0x1f5, 0x200, 0x201, 0x64) == 0) {
         return;
     }
-    func_ov003_02170878_inline(a0);
-    func_ov003_02170878_inline2(a0, 8);
+    RequestDogCameraView2_inline(a0);
+    SetDogStateByTrick_inline(a0, 8);
 }
 
 void func_ov003_02170c28(struct DogObject *a0) {
     if (func_ov003_021728e4(a0, 1, 0x51, 0x52, 0x53, 0x54, 0x64) == 0) {
         return;
     }
-    func_ov003_02170878_inline(a0);
-    func_ov003_02170878_inline2(a0, 9);
+    RequestDogCameraView2_inline(a0);
+    SetDogStateByTrick_inline(a0, 9);
 }
 
 void func_ov003_02170b70(struct DogObject *a0) {
     if (func_ov003_021728e4(a0, 1, 0x55, 0x56, 0x57, 0x58, 0x64) == 0) {
         return;
     }
-    func_ov003_02170878_inline(a0);
-    func_ov003_02170878_inline2(a0, 0xa);
+    RequestDogCameraView2_inline(a0);
+    SetDogStateByTrick_inline(a0, 0xa);
 }
 
 void func_ov003_02170ab8(struct DogObject *a0) {
     if (func_ov003_021728e4(a0, 1, 0x51, 0x52, 0x53, 0x54, 0x64) == 0) {
         return;
     }
-    func_ov003_02170878_inline(a0);
-    func_ov003_02170878_inline2(a0, 0xb);
+    RequestDogCameraView2_inline(a0);
+    SetDogStateByTrick_inline(a0, 0xb);
 }
 
 void func_ov003_02170a00(struct DogObject *a0) {
     if (func_ov003_021728e4(a0, 1, 0x55, 0x56, 0x57, 0x58, 0x64) == 0) {
         return;
     }
-    func_ov003_02170878_inline(a0);
-    func_ov003_02170878_inline2(a0, 0xc);
+    RequestDogCameraView2_inline(a0);
+    SetDogStateByTrick_inline(a0, 0xc);
 }
 
 void func_ov003_02170938(struct DogObject *a0) {
     if (func_ov003_021728e4(a0, 0, 0x1f6, 0x1f7, 0x202, 0x203, 0x64) == 0) {
         return;
     }
-    func_ov003_02170878_inline(a0);
-    func_ov003_02170878_inline2(a0, 0xd);
+    RequestDogCameraView2_inline(a0);
+    SetDogStateByTrick_inline(a0, 0xd);
 }

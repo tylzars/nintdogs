@@ -38,13 +38,13 @@ s32 func_02052090(struct DogObject *a0) {
     v2 = func_02027884(a0, v1);
     switch (v2) {
         case 2:
-            v5 = func_02039708_inline(2);
+            v5 = PickRandomBelow_inline(2);
             switch (v5) {
                 case 0:
                     func_0203e5e8(a0, 0x293);
                     return 1;
                 case 1:
-                    return func_02052090_inline4(a0);
+                    return TryStartDogPairState649_inline(a0);
             }
             break;
         case 1:
@@ -53,7 +53,7 @@ s32 func_02052090(struct DogObject *a0) {
                 func_0203e5e8(a0, 0x291);
                 return 1;
             }
-            if (func_02039708_inline(2) == 0) {
+            if (PickRandomBelow_inline(2) == 0) {
                 return 0;
             }
             func_0203e5e8(a0, 0x292);

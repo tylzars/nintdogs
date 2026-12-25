@@ -105,7 +105,7 @@ static inline s32 func_ov003_02183c34_inline3(struct DogObject *a0) {
         case 3:
         case 4:
         default:
-            v2 = func_02039708_inline(2);
+            v2 = PickRandomBelow_inline(2);
             if (v2 != 0) {
                 if (v2 == 1) {
                     v1 = 1;
@@ -254,7 +254,7 @@ void func_ov003_02183c34(struct DogObject *a0) {
         case 3:
         case 4:
         default:
-            v27 = func_02039708_inline(2);
+            v27 = PickRandomBelow_inline(2);
             if (v27 != 0) {
                 if (v27 == 1) {
                     v24 = 1;
@@ -420,7 +420,7 @@ void func_ov003_021836e4(struct DogObject *a0, s32 a1) {
     if (func_0203535c(a0) == 0) {
         return;
     }
-    if (func_02039708_inline(3) == 0) {
+    if (PickRandomBelow_inline(3) == 0) {
         func_0203e5e8(a0, (s16) (a1 + 0xf3));
         return;
     }

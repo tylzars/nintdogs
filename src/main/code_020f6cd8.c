@@ -367,10 +367,10 @@ void *func_020f6d34(s32 a0, s32 a1) {
             func_020ecffc(data_0215a008->mUnk_160.mUnk_18, data_02159f08);
             return data_02159f08;
         case 0x3000b:
-            func_020ecffc(func_020f6d34_inline(data_02159eb4)->mUnk_234, data_02159f08);
+            func_020ecffc(GetScriptSceneWork(data_02159eb4)->mUnk_234, data_02159f08);
             return data_02159f08;
         case 0x30009:
-            func_020ecffc(func_020f6d34_inline(data_02159eb4)->mUnk_238, data_02159f08);
+            func_020ecffc(GetScriptSceneWork(data_02159eb4)->mUnk_238, data_02159f08);
             return data_02159f08;
         case 0x30013:
             return func_020f7178(a1);

@@ -18,7 +18,7 @@ s32 func_020526c4(struct DogObject *a0, struct DogObject *a1) {
             v2 = func_02027700(a0, a1);
             switch (v2) {
                 case 1:
-                    switch (func_02039708_inline(3)) {
+                    switch (PickRandomBelow_inline(3)) {
                         case 0:
                             v6 = func_02036258(a0);
                             if ((func_0204469c() & 8) == 0) {
@@ -30,7 +30,7 @@ s32 func_020526c4(struct DogObject *a0, struct DogObject *a1) {
                             func_0203e5e8(a0, 0x28f);
                             return 1;
                         case 1:
-                            return func_020526c4_inline3(a0);
+                            return TryStartDogPairState661_inline(a0);
                         case 2:
                             v8 = func_02036258(a0);
                             if ((func_0204469c() & 0x20) == 0) {
@@ -39,7 +39,7 @@ s32 func_020526c4(struct DogObject *a0, struct DogObject *a1) {
                             if (!v8) {
                                 return 0;
                             }
-                            switch (func_02039708_inline(2)) {
+                            switch (PickRandomBelow_inline(2)) {
                                 case 0:
                                     func_0203e5e8(a0, 0x2cd);
                                     return 1;
@@ -65,22 +65,22 @@ s32 func_020526c4(struct DogObject *a0, struct DogObject *a1) {
             v12 = func_02027700(a0, a1);
             switch (v12) {
                 case 1:
-                    switch (func_02039708_inline(2)) {
+                    switch (PickRandomBelow_inline(2)) {
                         case 0:
-                            return func_020526c4_inline3(a0);
+                            return TryStartDogPairState661_inline(a0);
                         case 1:
-                            return func_020526c4_inline2(a0, a1, 0x80, 0x26e, 0x17);
+                            return TryStartDogPairActionState_inline(a0, a1, 0x80, 0x26e, 0x17);
                     }
                     break;
                 case -1:
                 case 0:
-                    switch (func_02039708_inline(2)) {
+                    switch (PickRandomBelow_inline(2)) {
                         case 0:
                             func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
                             func_0202706c(a1, 0xf);
                             return 1;
                         case 1:
-                            return func_020526c4_inline2(a0, a1, 0x80, 0x272, 0x15);
+                            return TryStartDogPairActionState_inline(a0, a1, 0x80, 0x272, 0x15);
                     }
             }
             break;
@@ -88,16 +88,16 @@ s32 func_020526c4(struct DogObject *a0, struct DogObject *a1) {
             v20 = func_02027700(a0, a1);
             switch (v20) {
                 case 1:
-                    return func_020526c4_inline2(a0, a1, 0x100, 0x26f, 0x18);
+                    return TryStartDogPairActionState_inline(a0, a1, 0x100, 0x26f, 0x18);
                 case -1:
                 case 0:
-                    switch (func_02039708_inline(2)) {
+                    switch (PickRandomBelow_inline(2)) {
                         case 0:
                             func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
                             func_0202706c(a1, 0x11);
                             return 1;
                         case 1:
-                            return func_020526c4_inline2(a0, a1, 0x100, 0x273, 0x16);
+                            return TryStartDogPairActionState_inline(a0, a1, 0x100, 0x273, 0x16);
                     }
             }
             break;

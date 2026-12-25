@@ -27,7 +27,7 @@ static inline void func_020bf3e0_inline(void) {
         case 0xb:
             data_02155660->mUnk_20 = 4;
             data_02155660->mUnk_24 = 1;
-            func_020bd9bc_inline2();
+            RequestWirelessReset_inline();
             break;
     }
 }
@@ -101,7 +101,7 @@ void func_020bf254(void) {
         return;
     }
     data_02155660->mUnk_24 = 3;
-    func_020bd9bc_inline2();
+    RequestWirelessReset_inline();
 }
 
 s32 func_020bf1c4(void) {
@@ -251,7 +251,7 @@ static inline s32 func_020be950_inline(void) {
 
     v1 = SetIndCallback((WirelessMessageCallback) func_020be91c);
     if (v1 != 0) {
-        func_020bd9bc_inline(v1, 0x80);
+        SetWirelessError_inline(v1, 0x80);
         return 0;
     }
     return 1;
@@ -271,13 +271,13 @@ void func_020be950(struct Unk020c046c *a0) {
             if (func_020be950_inline() == 0) {
                 return;
             }
-            func_020bdc54_inline2();
+            StartWirelessChannelMeasure_inline();
             return;
         case 3:
             if (func_020be950_inline() == 0) {
                 return;
             }
-            func_020bde30_inline();
+            StartWirelessNextChannelScan_inline();
             return;
     }
 }

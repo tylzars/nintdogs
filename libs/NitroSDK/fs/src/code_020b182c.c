@@ -47,7 +47,7 @@ void func_020b1ad0(struct DogObject *a0, struct ItemObject *a1) {
 
     func_02027658(a0, &b0);
     VEC_Subtract(&b0, &a1->mMotion.mPos, &b0);
-    if (func_020b0180_inline(&b0) == 0) {
+    if (NormalizeVecUnlessTiny_inline(&b0) == 0) {
         return;
     }
     func_020b19f8(a1, a0, func_020b1ad0_inline2(&b0, a1));

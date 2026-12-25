@@ -106,8 +106,8 @@ void func_ov001_0215a660(void) {
     }
     func_ov001_0215a99c();
     func_ov001_0215a740();
-    func_ov021_0215a1b0_inline(data_02159eb4->mMainOamBuffer);
-    func_ov021_0215a1b0_inline(data_02159eb4->mSubOamBuffer);
+    ResetOamBuffer_inline(data_02159eb4->mMainOamBuffer);
+    ResetOamBuffer_inline(data_02159eb4->mSubOamBuffer);
     v6 = data_ov001_0215c540;
     func_020fbf44(v6->mUnk_c164, v6->mUnk_c160, data_02159eb4->mSubOamBuffer, v6->mUnk_c034, 0);
 }
@@ -202,8 +202,8 @@ void func_ov001_0215a170(s32 a0) {
     func_020eed44(0xd, v1);
     v2 = func_02006cb4(v1, 0x80);
     v3 = func_02006cb4(v1, 0x80);
-    func_ov021_0215a1b0_inline(v2);
-    func_ov021_0215a1b0_inline(v3);
+    ResetOamBuffer_inline(v2);
+    ResetOamBuffer_inline(v3);
     func_020ed584(v2);
     func_020ed56c(v3);
     func_ov001_0215ae1c(v1, (s16) a0);

@@ -169,7 +169,7 @@ void func_020f8c2c(s32 a0, s32 a1, s32 a2) {
     struct Unk020f4f70 *v1;
     struct Unk020f8c2c *v2;
 
-    v1 = func_020f6d34_inline(data_02159eb4);
+    v1 = GetScriptSceneWork(data_02159eb4);
     v2 = &v1->mUnk_254;
     if (v1->mUnk_268.mUnk_00 != 0) {
         return;
@@ -185,7 +185,7 @@ void func_020f8c04(void) {
     struct Unk020f4f70 *v1;
     struct Unk020fa374 *v2;
 
-    v1 = func_020f6d34_inline(data_02159eb4);
+    v1 = GetScriptSceneWork(data_02159eb4);
     v2 = &v1->mUnk_268;
     v2->mUnk_00 = 1;
     v2->mUnk_04 = 0x1e;
@@ -202,7 +202,7 @@ void func_020f8bb8(s32 a0) {
 void func_020f8b98(void) {
     struct Unk020f4f70 *v1;
 
-    v1 = func_020f6d34_inline(data_02159eb4);
+    v1 = GetScriptSceneWork(data_02159eb4);
     v1->mUnk_254.mUnk_00 = 0;
     v1->mUnk_268.mUnk_00 = 0;
 }
@@ -236,7 +236,7 @@ s32 func_020f8ae8(void) {
     v1 = 0;
     v2 = data_02159eb4;
     if (v2->mScene == 2) {
-        v1 = func_020f6d34_inline(v2)->mUnk_0c.mUnk_18;
+        v1 = GetScriptSceneWork(v2)->mUnk_0c.mUnk_18;
     }
     return v1;
 }
@@ -388,7 +388,7 @@ s32 func_020f875c(void) {
     v1 = 1;
     v2 = data_02159eb4;
     if (v2->mScene == 2) {
-        v1 = func_020f6d34_inline(v2)->mUnk_0c.mUnk_0c;
+        v1 = GetScriptSceneWork(v2)->mUnk_0c.mUnk_0c;
     }
     return v1;
 }

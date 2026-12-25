@@ -184,8 +184,8 @@ void func_ov003_021877e0(struct DogObject *a0, s32 a1) {
         func_020dc53c(data_0214da80, &a0->mLookTargetPos, &a0->mUnk_2e8);
         if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0 &&
             func_020dc448(data_0214da80, &a0->mUnk_2e8,
-                          func_01ff86bc_inline2(func_01ff86bc_inline2(func_02028120(a0), func_02028120(a0)), 0x19a)) !=
-                0) {
+                          MulFixedRoundedWide_inline(MulFixedRoundedWide_inline(func_02028120(a0), func_02028120(a0)),
+                                                     0x19a)) != 0) {
             v7 = func_02021fd0(a0->mDogIndex);
             if (v7 == 0x14) {
                 func_0202801c(a0, v2, -0x19);

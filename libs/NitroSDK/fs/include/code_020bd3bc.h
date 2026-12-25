@@ -130,16 +130,16 @@ struct Unkov007_0215a7d8Y {
 
 extern struct Unk02155660 *data_02155660;
 
-static inline void func_020bd9bc_inline(u16 a0, u16 a1) {
+static inline void SetWirelessError_inline(u16 error, u16 api) {
     if (data_02155660->mUnk_2c == 1) {
         return;
     }
     data_02155660->mUnk_2c = 1;
-    data_02155660->mUnk_28 = a0;
-    data_02155660->mUnk_2a = a1;
+    data_02155660->mUnk_28 = error;
+    data_02155660->mUnk_2a = api;
 }
 
-static inline void func_020bd9bc_inline2(void) {
+static inline void RequestWirelessReset_inline(void) {
     if (data_02155660->mUnk_30 == 0) {
         data_02155660->mUnk_30 = 1;
     }

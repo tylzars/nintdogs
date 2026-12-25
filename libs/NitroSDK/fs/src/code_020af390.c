@@ -63,7 +63,7 @@ s32 func_020afc84(struct ItemObject *a0, s32 a1, void *a2, void *a3, s32 a4, voi
     Vec3 b84;
 
     v1 = 0;
-    func_020afc84_inline2(&b12, 0);
+    FillVec3_inline(&b12, 0);
     v2 = &b12;
     v3 = a0->mStatus.mState;
     v4 = a2;
@@ -106,7 +106,7 @@ s32 func_020afc84(struct ItemObject *a0, s32 a1, void *a2, void *a3, s32 a4, voi
             if (func_020b0180(a0, v4, v5, v12, b36) != 0) {
                 a7(a0, &b24, b36);
             }
-        } else if (func_020afc84_inline(a0, a1, &b24) != 0) {
+        } else if (PushAboveFloor_inline(a0, a1, &b24) != 0) {
             a6(a0, &b24);
         }
     }
@@ -115,7 +115,7 @@ s32 func_020afc84(struct ItemObject *a0, s32 a1, void *a2, void *a3, s32 a4, voi
         return v16;
     }
     v17 = &b84;
-    func_020afc84_inline2(v17, 0);
+    FillVec3_inline(v17, 0);
     v18 = func_020b1bec(&a0->mMotion.mPos, a1, a4, v17, &b12);
     if (v18 == 0) {
         return v18;

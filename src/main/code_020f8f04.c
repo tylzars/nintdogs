@@ -379,7 +379,7 @@ s32 func_020f93fc(void) {
         return v1;
     }
     if (v2->mScene == 2) {
-        v1 = func_020f6d34_inline(v2)->mUnk_0c.mUnk_10;
+        v1 = GetScriptSceneWork(v2)->mUnk_0c.mUnk_10;
     }
     return v1;
 }
@@ -394,7 +394,7 @@ s32 func_020f93d0(void) {
         return v1;
     }
     if (v2->mScene == 2) {
-        v1 = func_020f6d34_inline(v2)->mUnk_0c.mUnk_14;
+        v1 = GetScriptSceneWork(v2)->mUnk_0c.mUnk_14;
     }
     return v1;
 }
@@ -423,7 +423,7 @@ void func_020f931c(s32 a0, s32 a1) {
     v1->mPanel.mUnk_154.mUnk_00 = a0;
     v2->mUnk_04 = a1;
     v2->mUnk_08 = 0x5a;
-    func_020f6d34_inline(data_02159eb4)->mUnk_238 = a1;
+    GetScriptSceneWork(data_02159eb4)->mUnk_238 = a1;
 }
 
 void func_020f9294(s32 a0) {
@@ -461,7 +461,7 @@ s32 func_020f9268(void) {
         return v1;
     }
     if (v2->mScene == 2) {
-        v1 = func_020f6d34_inline(v2)->mUnk_0c.mUnk_10;
+        v1 = GetScriptSceneWork(v2)->mUnk_0c.mUnk_10;
     }
     return v1;
 }
@@ -532,7 +532,7 @@ s32 func_020f9070(void) {
         return v1;
     }
     if (v2->mScene == 2) {
-        v1 = func_020f6d34_inline(v2)->mUnk_0c.mUnk_10;
+        v1 = GetScriptSceneWork(v2)->mUnk_0c.mUnk_10;
     }
     return v1;
 }

@@ -118,7 +118,7 @@ void func_02114ddc(void) {
     v2 = 0;
     for (v1 = 0; v1 < 3; v1++) {
         v3 = &data_0215a074->mUnk_30[v1];
-        if (func_020c85d0_inline(&v3->mUnk_00)) {
+        if (IsFileOpen_inline(&v3->mUnk_00)) {
             CancelFile(&v3->mUnk_00);
             func_02087edc(&v3->mUnk_00);
         }
@@ -176,8 +176,8 @@ void func_0211493c(void) {
         switch (data_0215a074->mUnk_00) {
             case 0:
                 v3 = &data_0215a074->mUnk_30[v1];
-                if (func_020c85d0_inline(&v3->mUnk_00)) {
-                    if (func_020c85d0_inline2(&v3->mUnk_00)) {
+                if (IsFileOpen_inline(&v3->mUnk_00)) {
+                    if (IsFileBusy_inline(&v3->mUnk_00)) {
                         return;
                     }
                     v3->mUnk_4c = (FSArchive *) v3->mUnk_44;

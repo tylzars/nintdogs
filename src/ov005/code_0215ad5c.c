@@ -35,7 +35,7 @@ void func_ov005_0215b76c(struct DogObject *a0) {
     if (v4 != 0) {
         return;
     }
-    v7 = func_02039708_inline(0x64);
+    v7 = PickRandomBelow_inline(0x64);
     switch (v7) {
         default:
             return;
@@ -158,7 +158,7 @@ void func_ov005_0215b238(struct DogObject *a0, Vec3 *a1, s32 a2) {
         v12 = a0->mNextAnimIds[2];
         if (v12 != 0 && v12 != 3) {
             if (v12 == 4) {
-                if (func_02039708_inline(0x3c) == 0) {
+                if (PickRandomBelow_inline(0x3c) == 0) {
                     func_0203e5ac(a0, 2, 3);
                 }
             }
@@ -272,7 +272,7 @@ void func_ov005_0215af78(struct DogObject *a0) {
     b24.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
     b24.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
     v7 = data_02159e94;
-    v10 = func_02035c9c_inline(v7->mUnk_7a);
+    v10 = GetItemOrNull_inline2(v7->mUnk_7a);
     if (v10 && v10->mStatus.mCategory == 9 && v10->mStatus.mState == 3) {
         v11 = 1;
     } else {
@@ -334,7 +334,7 @@ void func_ov005_0215ad5c(struct DogObject *a0) {
     b12.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
     b12.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
     v9 = data_02159e94;
-    v12 = func_02035c9c_inline(v9->mUnk_7a);
+    v12 = GetItemOrNull_inline2(v9->mUnk_7a);
     if (v12 && v12->mStatus.mCategory == 9 && v12->mStatus.mState == 3) {
         v13 = 1;
     } else {

@@ -167,7 +167,7 @@ void func_ov004_0216ae98(struct DogObject *a0, s32 a1) {
             return;
         case 2:
             if (func_020280f0(a0) == 0) {
-                func_02028fd4(a0, 0x4e, func_02039708_inline(2) + 1 & 0xff);
+                func_02028fd4(a0, 0x4e, PickRandomBelow_inline(2) + 1 & 0xff);
             } else {
                 func_02028fd4(a0, 0x4e, 3);
             }

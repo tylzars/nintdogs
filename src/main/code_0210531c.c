@@ -92,7 +92,7 @@ void func_021054e4(void) {
     struct Unk02106454X *v1;
 
     data_02159eb4->mHomeChoice = 0;
-    v1 = func_020e9868_inline(data_02159eb4);
+    v1 = GetHomeSceneWork(data_02159eb4);
     func_02107c74(&v1->mUnk_18);
     func_02107c74(&v1->mUnk_54);
     func_02107c74(&v1->mUnk_90);

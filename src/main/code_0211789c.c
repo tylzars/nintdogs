@@ -183,10 +183,10 @@ void func_02117af4(struct ItemObject *a0) {
     v1 = a0->mWork;
     func_02044980(a0->mStatus.mUnk_10);
     b0 = data_02159e94->mUnk_1c->mUnk_00.mUnk_48;
-    func_01ffb34c_inline5(&b12, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
-                          NNS_G3dGlb.mCameraMtx.mRows[2].x);
-    func_01ffb34c_inline5(&b24, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
-                          NNS_G3dGlb.mCameraMtx.mRows[2].y);
+    SetVec3_inline(&b12, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
+                   NNS_G3dGlb.mCameraMtx.mRows[2].x);
+    SetVec3_inline(&b24, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
+                   NNS_G3dGlb.mCameraMtx.mRows[2].y);
     b36 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
     func_01ff832c(0x4000, &b0, &b36, &a0->mMotion.mPos);
     func_01ff832c(-0x171, &b12, &a0->mMotion.mPos, &a0->mMotion.mPos);
@@ -217,10 +217,10 @@ void func_02117908(struct ItemObject *a0) {
     v1 = a0->mWork;
     func_02044980(a0->mStatus.mUnk_10);
     b0 = data_02159e94->mUnk_1c->mUnk_00.mUnk_48;
-    func_01ffb34c_inline5(&b12, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
-                          NNS_G3dGlb.mCameraMtx.mRows[2].x);
-    func_01ffb34c_inline5(&b24, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
-                          NNS_G3dGlb.mCameraMtx.mRows[2].y);
+    SetVec3_inline(&b12, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
+                   NNS_G3dGlb.mCameraMtx.mRows[2].x);
+    SetVec3_inline(&b24, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
+                   NNS_G3dGlb.mCameraMtx.mRows[2].y);
     b36 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
     func_01ff832c(0x4000, &b0, &b36, &a0->mMotion.mPos);
     func_01ff832c(-0x171, &b12, &a0->mMotion.mPos, &a0->mMotion.mPos);

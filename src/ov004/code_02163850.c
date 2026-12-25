@@ -31,7 +31,7 @@ void func_ov004_02164254(struct DogObject *a0) {
         return;
     }
     func_0208dae8(1);
-    v5 = func_02039708_inline(2);
+    v5 = PickRandomBelow_inline(2);
     switch (v5) {
         default:
             return;
@@ -59,7 +59,7 @@ void func_ov004_02164160(struct DogObject *a0) {
         return;
     }
     func_0208dae8(1);
-    v3 = func_02039708_inline(2);
+    v3 = PickRandomBelow_inline(2);
     switch (v3) {
         default:
             return;
@@ -140,7 +140,7 @@ void func_ov004_02163eac(struct DogObject *a0) {
         return;
     }
     func_0208dae8(1);
-    v3 = func_02039708_inline(2);
+    v3 = PickRandomBelow_inline(2);
     switch (v3) {
         default:
             return;
@@ -215,7 +215,7 @@ void func_ov004_021638e0(struct DogObject *a0) {
             if (a0->mUnk_468 > 0x3c) {
                 a0->mStep = 2;
                 a0->mUnk_468 = 0;
-                if (func_02039708_inline(2) != 0) {
+                if (PickRandomBelow_inline(2) != 0) {
                     v8 = func_02028114(a0);
                     a0->mUnk_46c = ((s64) v8 * 0x120 + 0x800) >> 12;
                 } else {

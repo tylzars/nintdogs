@@ -99,7 +99,7 @@ s32 func_020d57f4(struct Unk02159e6c *a0) {
     v1 = OS_DisableInterrupts();
     v2 = func_020c1750();
     v3 = func_020c1794();
-    v4 = func_020d57f4_inline();
+    v4 = IsBlockP2pLinkError20_inline();
     OS_RestoreInterrupts(v1);
     v5 = a0->mUnk_06;
     switch (v5) {
@@ -185,7 +185,7 @@ void func_020d5730(void) {
             if (func_020c189c() == 1) {
                 func_020bf148();
                 v1->mUnk_00 = 3;
-            } else if (func_020d57f4_inline() != 0) {
+            } else if (IsBlockP2pLinkError20_inline() != 0) {
                 func_020c19f4();
             }
             break;

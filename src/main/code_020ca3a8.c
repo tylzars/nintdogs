@@ -188,7 +188,7 @@ struct Unk020ca3a8 *func_020ca3a8(void *a0, NNSG3dResFileHeader *a1) {
         v2->mUnk_08 = a1;
         v2->mUnk_0c = 0;
         if (a1 != 0) {
-            v2->mUnk_0c = func_020ca23c_inline(NNS_G3dGetMdlSet(a1));
+            v2->mUnk_0c = GetFirstResMdl(NNS_G3dGetMdlSet(a1));
         }
         NNS_FndAppendListObject(v1, v2);
     }

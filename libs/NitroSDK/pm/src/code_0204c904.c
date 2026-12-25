@@ -10,7 +10,7 @@
 
 void func_0204d40c(struct DogObject *a0) {
     u16 v3;
-    v3 = func_02039708_inline(8);
+    v3 = PickRandomBelow_inline(8);
     switch (v3) {
         case 0:
             func_0203e5ac(a0, 0, 0x17f);
@@ -88,7 +88,7 @@ s32 func_0204cfa8(struct DogObject *a0, struct DogObject *a1) {
             case 2:
             case 9:
                 func_02027644(a1, &a0->mLookTargetPos);
-                if (func_02039708_inline(0x50) == 0) {
+                if (PickRandomBelow_inline(0x50) == 0) {
                     func_0204d40c(a0);
                 }
                 return 1;
@@ -235,14 +235,14 @@ s32 func_0204cc30(struct DogObject *a0) {
     v1 = a0->mStateFrames;
     if (v1 > 0xa && v1 < 0x1e && (v2 = a0->mNextAnimIds[0]) >= 0x14 && v2 <= 0x16 &&
         ((v3 = a0->mPrevState) < 0x25e || v3 > 0x25f)) {
-        if (func_02039708_inline(0x78) == 0) {
+        if (PickRandomBelow_inline(0x78) == 0) {
             func_0203e5e8(a0, 0x25e);
             return 1;
         }
     }
     if (a0->mStateFrames > 0x64 && (v6 = a0->mNextAnimIds[0]) >= 0x14 && v6 <= 0x16 && (v7 = a0->mUnk_a1) >= 1 &&
         v7 <= 2 && (v8 = a0->mUnk_468) >= 3 && v8 <= 4) {
-        if (func_02039708_inline(6) == 0) {
+        if (PickRandomBelow_inline(6) == 0) {
             func_0203e5e8(a0, 0x25f);
             return 1;
         }
@@ -265,7 +265,7 @@ static inline s32 func_0204c904_inline3(struct DogObject *a0) {
     if (func_0204c904_inline(v1)) {
         return 1;
     }
-    if (func_0204b020_inline2(v1)) {
+    if (IsDogState601To607_inline(v1)) {
         if (func_0204c904_inline(a0->mPrevState)) {
             return 1;
         }

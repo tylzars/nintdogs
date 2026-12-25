@@ -145,7 +145,7 @@ s32 func_020ed458(s32 a0, char *a1, char *a2, char *a3, char *a4) {
     s32 b0;
     NNSG2dBinaryFileHeader *b4[5];
 
-    v1 = &func_020a3908_inline(2)->mBgImage;
+    v1 = &GetConsoleLayer_inline(2)->mBgImage;
     v2 = func_020ff0dc(a0, a1);
     v3 = func_020ff0dc(a0, a2);
     b4[0] = 0;
@@ -207,7 +207,7 @@ s32 func_020ed2fc(s32 a0, char *a1, s32 a2) {
     struct BgImage *v1;
     s32 b0;
 
-    v1 = &func_020a3908_inline(2)->mBgImage;
+    v1 = &GetConsoleLayer_inline(2)->mBgImage;
     if (NNS_G2dGetUnpackedScreenData(func_020ff0dc(a0, a1), &b0) != 0) {
         v1->mScreenMaps[a2] = (u16 *) (b0 + 0xc);
     } else {

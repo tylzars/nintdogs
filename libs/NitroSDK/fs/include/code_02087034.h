@@ -12,10 +12,10 @@ void func_02087274(FSFile *a0, FSResult a1);
 
 extern s32 (*const data_02129310[])(FSFile *file);
 
-static inline BOOL func_020c85d0_inline(FSFile *a0) {
-    return (a0->mStat & 0x10) ? TRUE : FALSE;
+static inline BOOL IsFileOpen_inline(FSFile *file) {
+    return (file->mStat & 0x10) ? TRUE : FALSE;
 }
 
-static inline BOOL func_020c85d0_inline2(FSFile *a0) {
-    return (a0->mStat & 1) ? TRUE : FALSE;
+static inline BOOL IsFileBusy_inline(FSFile *file) {
+    return (file->mStat & 1) ? TRUE : FALSE;
 }

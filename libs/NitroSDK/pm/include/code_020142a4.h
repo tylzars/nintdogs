@@ -559,34 +559,34 @@ extern struct Unk0214da7c *data_0214da7c;
 extern struct Unk0203b934_108 *data_0214da80;
 extern struct DogManager *gDogManager;
 
-static inline u16 func_02039708_inline(u16 a0) {
-    struct DogManager *v1;
-    s32 v2;
+static inline u16 PickRandomBelow_inline(u16 limit) {
+    struct DogManager *manager;
+    s32 seed;
 
-    v1 = gDogManager;
-    v2 = v1->mRandomSeed * 0x10dcd + 1;
-    v1->mRandomSeed = v2;
-    return (u16) ((u32) (a0 * (u16) v2) >> 0x10);
+    manager = gDogManager;
+    seed = manager->mRandomSeed * 0x10dcd + 1;
+    manager->mRandomSeed = seed;
+    return (u16) ((u32) (limit * (u16) seed) >> 0x10);
 }
 
-static inline struct ItemObject *func_02035c9c_inline(s32 i) {
-    if (i < 0 || gItemManager->mItemCount <= i) {
+static inline struct ItemObject *GetItemOrNull_inline2(s32 index) {
+    if (index < 0 || gItemManager->mItemCount <= index) {
         return 0;
     }
-    return gItemManager->mItems[i];
+    return gItemManager->mItems[index];
 }
 
-static inline struct ItemObject *func_02034208_inline(s16 a0) {
-    if (a0 < 0 || gItemManager->mItemCount <= a0) {
+static inline struct ItemObject *GetItemOrNullShort_inline(s16 index) {
+    if (index < 0 || gItemManager->mItemCount <= index) {
         return 0;
     }
-    return gItemManager->mItems[a0];
+    return gItemManager->mItems[index];
 }
 
-static inline struct ItemObject *func_0202a9cc_inline3(s32 a0) {
-    return a0 < 0 || gItemManager->mItemCount <= a0 ? 0 : gItemManager->mItems[a0];
+static inline struct ItemObject *GetItemOrNull_inline(s32 index) {
+    return index < 0 || gItemManager->mItemCount <= index ? 0 : gItemManager->mItems[index];
 }
 
-static inline struct CellLayer *func_020a3908_inline(s32 a0) {
-    return &data_02159eb4->mLayers[a0];
+static inline struct CellLayer *GetConsoleLayer_inline(s32 layer) {
+    return &data_02159eb4->mLayers[layer];
 }

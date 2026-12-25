@@ -551,7 +551,7 @@ void func_02119fdc(struct ItemObject *a0, Vec3 *a1) {
 void func_02119fa8(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2) {
     struct Unk0214a3d0 *v1;
 
-    v1 = func_020c48ec_inline(a0)->mUnk_00;
+    v1 = GetItemPhysicsWork_inline(a0)->mUnk_00;
     func_020b114c(a0, a1, a2, v1->mUnk_00[1], v1->mUnk_00[4], 0);
 }
 
@@ -578,12 +578,12 @@ void func_02119eb4(struct ItemObject *a0) {
     if (a0->mStatus.mKind != 9) {
         return;
     }
-    func_01ffb34c_inline5(&b0, a0->mMotion.mRotation.mRows[0].x, a0->mMotion.mRotation.mRows[0].y,
-                          a0->mMotion.mRotation.mRows[0].z);
-    func_01ffb34c_inline5(&b1, a0->mMotion.mRotation.mRows[1].x, a0->mMotion.mRotation.mRows[1].y,
-                          a0->mMotion.mRotation.mRows[1].z);
-    func_01ffb34c_inline5(&b2, a0->mMotion.mRotation.mRows[2].x, a0->mMotion.mRotation.mRows[2].y,
-                          a0->mMotion.mRotation.mRows[2].z);
+    SetVec3_inline(&b0, a0->mMotion.mRotation.mRows[0].x, a0->mMotion.mRotation.mRows[0].y,
+                   a0->mMotion.mRotation.mRows[0].z);
+    SetVec3_inline(&b1, a0->mMotion.mRotation.mRows[1].x, a0->mMotion.mRotation.mRows[1].y,
+                   a0->mMotion.mRotation.mRows[1].z);
+    SetVec3_inline(&b2, a0->mMotion.mRotation.mRows[2].x, a0->mMotion.mRotation.mRows[2].y,
+                   a0->mMotion.mRotation.mRows[2].z);
     func_02119eb4_inline((s32 *) &b0);
     func_02119eb4_inline((s32 *) &b2);
     a0->mMotion.mRotation.mRows[0].x = b0.x;
@@ -1059,7 +1059,7 @@ void func_02118db8(struct ItemObject *a0, Vec3 *a1) {
 void func_02118d84(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2) {
     struct Unk0214a3d0 *v1;
 
-    v1 = func_020c48ec_inline(a0)->mUnk_00;
+    v1 = GetItemPhysicsWork_inline(a0)->mUnk_00;
     func_020b114c(a0, a1, a2, v1->mUnk_00[1], v1->mUnk_00[4], 0);
 }
 

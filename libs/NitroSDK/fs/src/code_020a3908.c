@@ -374,7 +374,7 @@ u16 *func_020a3cac(s32 a0, s32 a1) {
     s32 v4;
     s32 v5;
 
-    v1 = func_0201d370_inline(data_02159eb4);
+    v1 = GetHotelSelectSceneWork(data_02159eb4);
     v2 = 0;
     if (a0 != 0x30002) {
         return v2;
@@ -404,7 +404,7 @@ u16 *func_020a3c68(s32 a0, s32 a1) {
     struct Unk020a2428 *v1;
     u16 *v2;
 
-    v1 = func_0201d370_inline(data_02159eb4);
+    v1 = GetHotelSelectSceneWork(data_02159eb4);
     v2 = 0;
     if (a0 == 0x30002) {
         v2 = a1 == 0 ? v1->mUnk_ec[v1->mUnk_0c].mUnk_00 : v1->mUnk_11c[v1->mUnk_10].mUnk_00;
@@ -480,7 +480,7 @@ void func_020a3908(struct Unk020a2428 *a0) {
     struct CellLayer *v4;
     s32 i;
 
-    v4 = func_020a3908_inline(2);
+    v4 = GetConsoleLayer_inline(2);
     v1 = v4->mImages;
     v2 = v4->mCellLayout;
     v3 = v4->mLabelLayout;

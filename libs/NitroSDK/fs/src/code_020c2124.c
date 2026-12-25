@@ -69,9 +69,9 @@ void func_020c26bc(struct ItemObject *a0) {
 }
 
 void func_020c2648(struct ItemObject *a0) {
-    func_020c2648_inline(0x3a, &a0->mMotion.mPos);
-    func_020c2648_inline(0x3b, &a0->mMotion.mPos);
-    func_020c2648_inline(0x3c, &a0->mMotion.mPos);
+    CreateEffectEmitter_inline(0x3a, &a0->mMotion.mPos);
+    CreateEffectEmitter_inline(0x3b, &a0->mMotion.mPos);
+    CreateEffectEmitter_inline(0x3c, &a0->mMotion.mPos);
 }
 
 s32 func_020c260c(struct ItemObject *a0) {
@@ -138,7 +138,7 @@ void func_020c2124(struct Unk020b89fc *a0) {
 
     v1 = func_020b28d8();
     func_02044980(0);
-    v5 = func_02035c9c_inline(data_02159e94->mUnk_7a);
+    v5 = GetItemOrNull_inline2(data_02159e94->mUnk_7a);
     func_020a7de0(1);
     if (!v5) {
         return;

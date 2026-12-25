@@ -130,7 +130,7 @@ void func_020cc288(struct Unk020cbf5c *a0) {
     v12 = v8->mUnk_1c[v1->mUnk_06 + v2];
     if (v12 != 0xffff) {
         a0->mUnk_30 = func_020cb9f8(v8, v12);
-        func_020cc168_inline(a0);
+        ResetScriptWindowText_inline(a0);
     } else {
         a0->mUnk_00 = 2;
     }
@@ -163,7 +163,7 @@ void func_020cc168(struct Unk020cbf5c *a0) {
     v4 = v3->mUnk_1c[v1->mUnk_02];
     if (v4 != 0xffff) {
         a0->mUnk_30 = func_020cb9f8(v3, v4);
-        func_020cc168_inline(a0);
+        ResetScriptWindowText_inline(a0);
     } else {
         a0->mUnk_00 = 2;
     }

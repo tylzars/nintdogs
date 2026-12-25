@@ -153,11 +153,11 @@ static inline void func_020c36c0_inline4(struct Unk020c2d2c *a0, s32 a1) {
         case 2:
             if (data_02159e78->mUnk_06 != 0x12) {
                 a0->mUnk_34 = data_02140bfc;
-                a0->mUnk_38 = func_020c2fec_inline2(func_020c2fec_inline(data_02140bf4, data_02140bf0));
+                a0->mUnk_38 = FixedDegreesToAngle_inline(func_020c2fec_inline(data_02140bf4, data_02140bf0));
                 a0->mUnk_3c = data_02140bec;
             } else {
                 a0->mUnk_34 = data_02140bd8;
-                a0->mUnk_38 = func_020c2fec_inline2(func_020c2fec_inline(data_02140bd0, data_02140bcc));
+                a0->mUnk_38 = FixedDegreesToAngle_inline(func_020c2fec_inline(data_02140bd0, data_02140bcc));
                 a0->mUnk_3c = data_02140c10;
             }
             return;

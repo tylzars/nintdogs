@@ -152,8 +152,8 @@ void func_ov000_0215a29c(void) {
     if (func_0211ad00() != 0) {
         func_0211aaf8();
     }
-    func_ov021_0215a1b0_inline(data_ov000_0215a624->mUnk_00);
-    func_ov021_0215a1b0_inline(data_ov000_0215a624->mUnk_04);
+    ResetOamBuffer_inline(data_ov000_0215a624->mUnk_00);
+    ResetOamBuffer_inline(data_ov000_0215a624->mUnk_04);
     func_020edc68();
 }
 
@@ -189,8 +189,8 @@ s32 func_ov000_0215a0a0(s32 a0) {
         if (func_0211ad00() != 0) {
             func_0211aaf8();
         }
-        func_ov021_0215a1b0_inline(data_ov000_0215a624->mUnk_00);
-        func_ov021_0215a1b0_inline(data_ov000_0215a624->mUnk_04);
+        ResetOamBuffer_inline(data_ov000_0215a624->mUnk_00);
+        ResetOamBuffer_inline(data_ov000_0215a624->mUnk_04);
         func_020edc68();
         func_020ca618(data_ov000_0215a620);
         if (data_02159eb4->mExitRequested != 0) {

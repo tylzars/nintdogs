@@ -156,7 +156,7 @@ void func_020b9384(struct Unk020b8774B *a0, void *a1) {
         return;
     }
     VEC_Subtract(&a0->mUnk_0c, &a0->mUnk_00, &b0);
-    if (func_020b9384_inline((Vec3 *) &b0) >= data_02124d24) {
+    if (GetVecLengthSquared_inline((Vec3 *) &b0) >= data_02124d24) {
         func_02006a20(&b0, &b0);
     }
     v1 = data_0213eedc;

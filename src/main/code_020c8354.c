@@ -89,7 +89,7 @@ void func_020c85d0(struct Unk02159e0c *a0) {
         case 1:
             for (v3 = 0; v3 < a0->mUnk_32; v3++) {
                 v4 = &a0->mUnk_38[v3];
-                if (func_020c85d0_inline(&v4->mUnk_00) && !func_020c85d0_inline2(&v4->mUnk_00)) {
+                if (IsFileOpen_inline(&v4->mUnk_00) && !IsFileBusy_inline(&v4->mUnk_00)) {
                     v15 = (NNSiFndArchiveHeader *) ((u8 *) v4->mUnk_48 + 0x60);
                     FS_CloseFile(&v4->mUnk_00);
                     ArchiveLoadFromMemory(v4->mUnk_48, data_02141080[v3], v15);

@@ -54,7 +54,7 @@ s32 func_ov003_021729a4(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
             func_0203e5ac(a0, 2, 0x14);
         }
         if (a0->mUnk_468 == 0) {
-            if (func_02039708_inline(5) == 0) {
+            if (PickRandomBelow_inline(5) == 0) {
                 func_020239a4(a0, 0);
             }
             if (a0->mUnk_f0 == 8) {
@@ -149,64 +149,64 @@ s32 func_ov003_021728e4(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s16 a4, s1
 }
 
 void func_ov003_02172820(struct DogObject *a0) {
-    if (func_ov003_0217213c_inline3(a0, 0) == 0) {
+    if (UpdateDogLearnedPose_inline(a0, 0) == 0) {
         return;
     }
-    func_ov003_02170878_inline(a0);
+    RequestDogCameraView2_inline(a0);
 }
 
 void func_ov003_0217275c(struct DogObject *a0) {
-    if (func_ov003_0217213c_inline3(a0, 1) == 0) {
+    if (UpdateDogLearnedPose_inline(a0, 1) == 0) {
         return;
     }
-    func_ov003_02170878_inline(a0);
+    RequestDogCameraView2_inline(a0);
 }
 
 void func_ov003_02172698(struct DogObject *a0) {
-    if (func_ov003_0217213c_inline3(a0, 2) == 0) {
+    if (UpdateDogLearnedPose_inline(a0, 2) == 0) {
         return;
     }
-    func_ov003_02170878_inline(a0);
+    RequestDogCameraView2_inline(a0);
 }
 
 void func_ov003_021725d4(struct DogObject *a0) {
-    if (func_ov003_0217213c_inline3(a0, 3) == 0) {
+    if (UpdateDogLearnedPose_inline(a0, 3) == 0) {
         return;
     }
-    func_ov003_02170878_inline(a0);
+    RequestDogCameraView2_inline(a0);
 }
 
 void func_ov003_02172510(struct DogObject *a0) {
-    if (func_ov003_0217213c_inline3(a0, 4) == 0) {
+    if (UpdateDogLearnedPose_inline(a0, 4) == 0) {
         return;
     }
-    func_ov003_02170878_inline(a0);
+    RequestDogCameraView2_inline(a0);
 }
 
 void func_ov003_0217244c(struct DogObject *a0) {
-    if (func_ov003_0217213c_inline3(a0, 5) == 0) {
+    if (UpdateDogLearnedPose_inline(a0, 5) == 0) {
         return;
     }
-    func_ov003_02170878_inline(a0);
+    RequestDogCameraView2_inline(a0);
 }
 
 void func_ov003_02172388(struct DogObject *a0) {
-    if (func_ov003_0217213c_inline3(a0, 6) == 0) {
+    if (UpdateDogLearnedPose_inline(a0, 6) == 0) {
         return;
     }
-    func_ov003_02170878_inline(a0);
+    RequestDogCameraView2_inline(a0);
 }
 
 void func_ov003_021722c4(struct DogObject *a0) {
-    if (func_ov003_0217213c_inline3(a0, 7) == 0) {
+    if (UpdateDogLearnedPose_inline(a0, 7) == 0) {
         return;
     }
-    func_ov003_02170878_inline(a0);
+    RequestDogCameraView2_inline(a0);
 }
 
 void func_ov003_02172200(struct DogObject *a0) {
-    if (func_ov003_0217213c_inline3(a0, 8) == 0) {
+    if (UpdateDogLearnedPose_inline(a0, 8) == 0) {
         return;
     }
-    func_ov003_02170878_inline(a0);
+    RequestDogCameraView2_inline(a0);
 }

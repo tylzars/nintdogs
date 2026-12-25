@@ -16,7 +16,7 @@ void func_ov003_02172e74(struct DogObject *a0) {
         v1 = a0->mLookMode;
         switch (v1) {
             case 0:
-                v4 = func_02039708_inline(0x3c);
+                v4 = PickRandomBelow_inline(0x3c);
                 if (v4 != 0) {
                     if (v4 == 1) {
                         a0->mLookMode = 5;
@@ -26,7 +26,7 @@ void func_ov003_02172e74(struct DogObject *a0) {
                 }
                 break;
             case 3:
-                if (func_02039708_inline(0x64) == 0) {
+                if (PickRandomBelow_inline(0x64) == 0) {
                     a0->mLookMode = 0;
                 }
                 break;
@@ -35,7 +35,7 @@ void func_ov003_02172e74(struct DogObject *a0) {
                 if (v7 != 0) {
                     func_0200c0d8(v7, &a0->mLookTargetPos);
                 }
-                if (func_02039708_inline(0x64) == 0) {
+                if (PickRandomBelow_inline(0x64) == 0) {
                     a0->mLookMode = 0;
                 }
                 break;

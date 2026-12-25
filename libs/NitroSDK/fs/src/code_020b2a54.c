@@ -895,7 +895,7 @@ void func_020b3708(struct Unk020b8774B *a0, struct Unk020b35b4 *a1) {
     b12.z = 0;
     if (b0.y > 0) {
         b0.y = b0.y / 2;
-        func_020b3708_inline(&b0);
+        NormalizeVecUnlessTiny_inline2(&b0);
     }
     func_01ff832c(data_0213ecdc, &b0, &b24, &a0->mUnk_00);
     func_01ff832c(data_0213ecd8, &b12, &a0->mUnk_00, &a0->mUnk_00);
