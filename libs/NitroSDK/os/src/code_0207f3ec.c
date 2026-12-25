@@ -21,18 +21,18 @@ void OS_InitThread(void) {
     s32 stackSize;
     u8 *stackTop;
 
-    if (OSi_IsThreadInitialized != 0) {
+    if (OSi_IsThreadInitialized) {
         return;
     }
-    OSi_IsThreadInitialized = 1;
+    OSi_IsThreadInitialized = TRUE;
     for (i = 0; i < 16; i++) {
-        gThreadSystem.mThreadTable[i] = 0;
+        gThreadSystem.mThreadTable[i] = NULL;
     }
     gCurrentThreadRef = &gThreadSystem.mCurrent;
     OSi_LauncherThread.mPriority = 16;
     OSi_LauncherThread.mId = 0;
     OSi_LauncherThread.mState = 1;
-    OSi_LauncherThread.mNext = 0;
+    OSi_LauncherThread.mNext = NULL;
     OSi_LauncherThread.mProfiler = 0;
     gThreadSystem.mThreadTable[0] = &OSi_LauncherThread;
     gThreadSystem.mList = &OSi_LauncherThread;
@@ -54,8 +54,8 @@ void OS_InitThread(void) {
     gThreadSystem.mIsNeedRescheduling = 0;
     gThreadSystem.mIrqDepth = 0;
     SYSTEM_WORK_PTR->mThreadSystem = &gThreadSystem;
-    SetSwitchThreadCallback(0);
-    CreateThread(&gIdleThread, OSi_IdleThreadProc, 0, OSi_IdleThreadStack + 200 / 4, 200, 31);
+    SetSwitchThreadCallback(NULL);
+    CreateThread(&gIdleThread, OSi_IdleThreadProc, NULL, OSi_IdleThreadStack + 200 / 4, 200, 31);
     gIdleThread.mPriority = 32;
     gIdleThread.mState = 1;
 }
@@ -69,20 +69,20 @@ void MIi_CpuClear32(u32 data, void *dest, u32 size);
 
 void CreateThread(OSThread *thread, void (*proc)(void *), void *arg, void *stackTop, u32 stackSize, u32 priority) {
     u32 enabled = OS_DisableInterrupts();
-    s32 i = FindFreeThreadId();
+    s32 threadId = FindFreeThreadId();
     u8 *top = stackTop;
     u8 *stackBottom;
-    volatile u32 z;
+    volatile u32 zero;
 
-    if (i < 0) {
+    if (threadId < 0) {
         OS_RestoreInterrupts(enabled);
         return;
     }
     thread->mPriority = priority;
-    thread->mId = i;
+    thread->mId = threadId;
     thread->mState = 0;
     thread->mProfiler = 0;
-    gThreadSystem.mThreadTable[i] = thread;
+    gThreadSystem.mThreadTable[threadId] = thread;
     InsertThreadToList(thread);
     thread->mStackTop = top;
     stackBottom = top - stackSize;
@@ -94,11 +94,11 @@ void CreateThread(OSThread *thread, void (*proc)(void *), void *arg, void *stack
     ThreadInitContext(thread, proc, top - 4);
     thread->mR0 = (u32) arg;
     thread->mLr = OS_ExitThread;
-    z = 0;
-    MIi_CpuClear32(z, stackBottom + 4, stackSize - 8);
-    thread->mQueue = 0;
-    thread->mMutexQueue.mHead = 0;
-    thread->mMutexQueue.mTail = 0;
+    zero = 0;
+    MIi_CpuClear32(zero, stackBottom + 4, stackSize - 8);
+    thread->mQueue = NULL;
+    thread->mMutexQueue.mHead = NULL;
+    thread->mMutexQueue.mTail = NULL;
     OS_RestoreInterrupts(enabled);
 }
 
@@ -111,7 +111,7 @@ void OS_ExitThread(void) {
     thread = *gCurrentThreadRef;
     UnlockAllMutex(thread);
     RemoveThreadFromList(thread);
-    gThreadSystem.mThreadTable[thread->mId] = 0;
+    gThreadSystem.mThreadTable[thread->mId] = NULL;
     thread->mState = 2;
     WakeupThread(&thread->mExitQueue);
     OSi_RescheduleThread();
@@ -127,7 +127,7 @@ void SleepThread(u16 *queue) {
     u32 enabled = OS_DisableInterrupts();
     OSThread *thread = *gCurrentThreadRef;
 
-    if (queue != 0) {
+    if (queue != NULL) {
         *queue |= (u16) (1 << thread->mId);
     }
     thread->mState = 0;
@@ -142,7 +142,7 @@ void WakeupThread(u16 *queue) {
     if (waiting != 0) {
         OSThread *thread = gThreadSystem.mList;
 
-        while (thread != 0) {
+        while (thread != NULL) {
             if (waiting & (1 << thread->mId)) {
                 thread->mState = 1;
             }
@@ -165,7 +165,7 @@ void OS_WakeupThreadDirect(OSThread *thread) {
 OSThread *SelectThread(void) {
     OSThread *thread;
 
-    for (thread = gThreadSystem.mList; thread != 0 && thread->mState != 1; thread = thread->mNext) {
+    for (thread = gThreadSystem.mList; thread != NULL && thread->mState != 1; thread = thread->mNext) {
     }
     return thread;
 }
@@ -184,21 +184,21 @@ void OSi_RescheduleThread(void) {
         return;
     }
     if (threadSystem->mIrqDepth != 0 || OS_GetProcMode() == 0x12) {
-        threadSystem->mIsNeedRescheduling = 1;
+        threadSystem->mIsNeedRescheduling = TRUE;
         return;
     }
     current = *gCurrentThreadRef;
     next = SelectThread();
-    if (current == next || next == 0) {
+    if (current == next || next == NULL) {
         return;
     }
     if (OS_SaveContext(current) != 0) {
         return;
     }
-    if (OSi_SystemCallbackInSwitchThread != 0) {
+    if (OSi_SystemCallbackInSwitchThread != NULL) {
         OSi_SystemCallbackInSwitchThread(current, next);
     }
-    if (threadSystem->mSwitchCallback != 0) {
+    if (threadSystem->mSwitchCallback != NULL) {
         threadSystem->mSwitchCallback(current, next);
     }
     gThreadSystem.mCurrent = next;
@@ -216,21 +216,21 @@ u32 OS_DisableInterrupts(void);
 
 OSThread **gCurrentThreadRef;
 
-s32 SetThreadPriority(OSThread *thread, u32 priority) {
+BOOL SetThreadPriority(OSThread *thread, u32 priority) {
     OSThread *entry = gThreadSystem.mList;
-    OSThread *prev = 0;
+    OSThread *prev = NULL;
     u32 enabled = OS_DisableInterrupts();
 
-    while (entry != 0 && entry != thread) {
+    while (entry != NULL && entry != thread) {
         prev = entry;
         entry = entry->mNext;
     }
-    if (entry == 0 || entry == &gIdleThread) {
+    if (entry == NULL || entry == &gIdleThread) {
         OS_RestoreInterrupts(enabled);
-        return 0;
+        return FALSE;
     }
     if (entry->mPriority != priority) {
-        if (prev == 0) {
+        if (prev == NULL) {
             gThreadSystem.mList = thread->mNext;
         } else {
             prev->mNext = thread->mNext;
@@ -240,5 +240,5 @@ s32 SetThreadPriority(OSThread *thread, u32 priority) {
         OSi_RescheduleThread();
     }
     OS_RestoreInterrupts(enabled);
-    return 1;
+    return TRUE;
 }

@@ -5,7 +5,7 @@ s32 FindFreeThreadId(void) {
     s32 i;
 
     for (i = 0; i < 16; i++) {
-        if (gThreadSystem.mThreadTable[i] == 0) {
+        if (gThreadSystem.mThreadTable[i] == NULL) {
             return i;
         }
     }
@@ -14,15 +14,16 @@ s32 FindFreeThreadId(void) {
 
 void InsertThreadToList(OSThread *thread) {
     OSThread *entry;
-    OSThread *prev = 0;
+    OSThread *prev = NULL;
     OSThread *head = gThreadSystem.mList;
+
     entry = head;
-    while (entry != 0 && entry->mPriority < thread->mPriority) {
+    while (entry != NULL && entry->mPriority < thread->mPriority) {
         prev = entry;
         entry = entry->mNext;
     }
 
-    if (prev == 0) {
+    if (prev == NULL) {
         thread->mNext = head;
         gThreadSystem.mList = thread;
     } else {
@@ -33,13 +34,13 @@ void InsertThreadToList(OSThread *thread) {
 
 void RemoveThreadFromList(OSThread *thread) {
     OSThread *entry = gThreadSystem.mList;
-    OSThread *prev = 0;
+    OSThread *prev = NULL;
 
-    while (entry != 0 && entry != thread) {
+    while (entry != NULL && entry != thread) {
         prev = entry;
         entry = entry->mNext;
     }
-    if (prev == 0) {
+    if (prev == NULL) {
         gThreadSystem.mList = thread->mNext;
     } else {
         prev->mNext = thread->mNext;

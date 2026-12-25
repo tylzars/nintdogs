@@ -2,45 +2,45 @@
 #include "code_02070054.h"
 
 extern u32 gLastSentBlockId;
-extern s32 gLastSentChunkIndex;
 extern s32 gPrevSentChunkIndex;
+extern s32 gLastSentChunkIndex;
 WBTBlockInfoList *GetBlockListHead(void);
 
 u32 gLastSentBlockId = 0xffffffff;
-s32 gPrevSentChunkIndex = -1;
 s32 gLastSentChunkIndex = -1;
+s32 gPrevSentChunkIndex = -1;
 
-s32 PickSendChunkIndex(u32 a, s32 b) {
-    s32 j;
-    WBTBlockInfoList *n;
-    s32 s;
+s32 PickSendChunkIndex(u32 blockId, s32 chunkIndex) {
+    s32 skipCount;
+    WBTBlockInfoList *block;
+    s32 chunkSize;
 
-    n = GetBlockListHead();
-    if (a < 1000) {
-        return b;
+    block = GetBlockListHead();
+    if (blockId < 1000) {
+        return chunkIndex;
     }
-    while (n != 0) {
-        if (n->mId == a) {
-            if (a == gLastSentBlockId) {
-                j = 0;
-                while (b == gPrevSentChunkIndex || b == gLastSentChunkIndex) {
-                    b++;
-                    s = WBT_GetOwnPacketLength();
-                    if (b > (n->mBlockSize + s - 1) / WBT_GetOwnPacketLength() - 1) {
-                        b = 0;
+    while (block != NULL) {
+        if (block->mId == blockId) {
+            if (blockId == gLastSentBlockId) {
+                skipCount = 0;
+                while (chunkIndex == gLastSentChunkIndex || chunkIndex == gPrevSentChunkIndex) {
+                    chunkIndex++;
+                    chunkSize = WBT_GetOwnPacketLength();
+                    if (chunkIndex > (block->mBlockSize + chunkSize - 1) / WBT_GetOwnPacketLength() - 1) {
+                        chunkIndex = 0;
                     }
-                    j++;
-                    if (j > 2) {
+                    skipCount++;
+                    if (skipCount > 2) {
                         break;
                     }
                 }
             }
-            gLastSentBlockId = a;
-            gLastSentChunkIndex = gPrevSentChunkIndex;
-            gPrevSentChunkIndex = b;
-            return b;
+            gLastSentBlockId = blockId;
+            gPrevSentChunkIndex = gLastSentChunkIndex;
+            gLastSentChunkIndex = chunkIndex;
+            return chunkIndex;
         }
-        n = n->mNext;
+        block = block->mNext;
     }
     return -1;
 }

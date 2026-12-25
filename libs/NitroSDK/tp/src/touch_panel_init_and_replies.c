@@ -16,16 +16,16 @@ void TP_Init(void) {
     if (gTouchPanelInitialized != 0) {
         return;
     }
-    gTouchPanelInitialized = 1;
+    gTouchPanelInitialized = TRUE;
     PXI_Init();
     gTouchPanelState.mState = 0;
     gTouchPanelState.mBusyFlags = 0;
     gTouchPanelState.mAutoSampleIndex = 0;
-    gTouchPanelState.mCallback = 0;
-    gTouchPanelState.mAutoSampleBuffer = 0;
-    gTouchPanelState.mCalibrated = 0;
+    gTouchPanelState.mCallback = NULL;
+    gTouchPanelState.mAutoSampleBuffer = NULL;
+    gTouchPanelState.mCalibrated = FALSE;
     gTouchPanelState.mErrorFlags = 0;
-    while (PXI_IsCallbackReady(6, 1) == 0) {
+    while (!PXI_IsCallbackReady(6, 1)) {
     }
     PXI_SetFifoRecvCallback(6, TPi_TpCallback);
 }

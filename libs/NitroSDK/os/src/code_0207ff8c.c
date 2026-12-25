@@ -2,24 +2,24 @@
 #include "code_02065194.h"
 #include "code_0207f3ec.h"
 
-s32 OS_TryLockMutex(OSMutex *mutex) {
+BOOL OS_TryLockMutex(OSMutex *mutex) {
     s32 enabled;
     OSThread *holder;
     OSThread *current;
-    s32 acquired;
+    BOOL acquired;
 
     enabled = OS_DisableInterrupts();
     holder = mutex->mHolder;
     current = gThreadSystem.mCurrent;
-    if (holder == 0) {
+    if (holder == NULL) {
         mutex->mHolder = current;
-        acquired = 1;
+        acquired = TRUE;
         mutex->mLockCount++;
     } else if (holder == current) {
-        acquired = 1;
+        acquired = TRUE;
         mutex->mLockCount++;
     } else {
-        acquired = 0;
+        acquired = FALSE;
     }
     OS_RestoreInterrupts(enabled);
     return acquired;
@@ -29,12 +29,12 @@ void OSi_EnqueueTail(OSThread *thread, OSMutex *mutex) {
     OSMutex *tail;
 
     tail = thread->mMutexQueue.mTail;
-    if (!tail) {
+    if (tail == NULL) {
         thread->mMutexQueue.mHead = mutex;
     } else {
         thread->mMutexQueue.mHead->mNext = mutex;
     }
     mutex->mPrev = tail;
-    mutex->mNext = 0;
+    mutex->mNext = NULL;
     thread->mMutexQueue.mTail = mutex;
 }

@@ -3,65 +3,61 @@
 #include "code_0200216c.h"
 
 void MicCommonCallback(u32 tag, u32 data, u32 err) {
-    u32 e;
-    u32 d;
-    u32 g;
-    void (*f)(u32, u32);
+    u32 pxiCommand;
+    u32 status;
+    u32 result;
+    void (*callback)(u32, u32);
+
     if (err != 0) {
         if (micWork.mLock != 0) {
-            micWork.mLock = 0;
+            micWork.mLock = FALSE;
         }
-        f = micWork.mCallback;
-        if (f != 0) {
-            micWork.mCallback = 0;
-            f(6, micWork.mCallbackArg);
+        callback = micWork.mCallback;
+        if (callback != NULL) {
+            micWork.mCallback = NULL;
+            callback(6, micWork.mCallbackArg);
         }
     }
-    d = (u16) (data & 0xff);
-    e = (u16) ((data & 0x7f00) >> 8);
-    switch (d) {
+    status = (u16) (data & 0xff);
+    pxiCommand = (u16) ((data & 0x7f00) >> 8);
+    switch (status) {
         case 0:
-            g = 0;
+            result = 0;
             break;
-
         case 1:
-            g = 4;
+            result = 4;
             break;
-
         case 2:
-            g = 2;
+            result = 2;
             break;
-
         case 3:
-            g = 5;
+            result = 5;
             break;
-
         case 4:
-            g = 1;
+            result = 1;
             break;
-
         default:
-            g = 6;
+            result = 6;
             break;
     }
 
-    if (e == 0x51) {
-        if (micWork.mFull != 0) {
-            micWork.mFull(g, micWork.mFullArg);
+    if (pxiCommand == 0x51) {
+        if (micWork.mFull != NULL) {
+            micWork.mFull(result, micWork.mFullArg);
         }
         return;
     }
-    if (e == 0x40) {
-        if (micWork.mDstBuf != 0) {
+    if (pxiCommand == 0x40) {
+        if (micWork.mDstBuf != NULL) {
             *micWork.mDstBuf = SYSTEM_WORK_PTR->mMicSamplingData;
         }
     }
     if (micWork.mLock != 0) {
-        micWork.mLock = 0;
+        micWork.mLock = FALSE;
     }
-    f = micWork.mCallback;
-    if (f != 0) {
-        micWork.mCallback = 0;
-        f(g, micWork.mCallbackArg);
+    callback = micWork.mCallback;
+    if (callback != NULL) {
+        micWork.mCallback = NULL;
+        callback(result, micWork.mCallbackArg);
     }
 }

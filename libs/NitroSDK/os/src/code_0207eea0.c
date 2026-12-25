@@ -6,17 +6,17 @@
 #include "code_0207ec80.h"
 
 void (*OS_GetIrqFunction(u32 intrBit))(u32) {
-    s32 i;
+    s32 irqNo;
     void (**table)(void);
 
     table = OS_IRQTable;
-    for (i = 0; i < 0x16; i++, intrBit >>= 1, table++) {
+    for (irqNo = 0; irqNo < 0x16; irqNo++, intrBit >>= 1, table++) {
         if ((intrBit & 1) != 0) {
-            if (i >= 8 && i <= 0xb) {
-                return OSi_IrqCallbackInfo[i - 8].mFunc;
+            if (irqNo >= 8 && irqNo <= 0xb) {
+                return OSi_IrqCallbackInfo[irqNo - 8].mFunc;
             }
-            if (i >= 3 && i <= 6) {
-                return OSi_IrqCallbackInfo[i + 1].mFunc;
+            if (irqNo >= 3 && irqNo <= 6) {
+                return OSi_IrqCallbackInfo[irqNo + 1].mFunc;
             }
             return (void (*)(u32)) * table;
         }

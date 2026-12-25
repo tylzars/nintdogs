@@ -40,12 +40,12 @@ void PXIi_HandlerRecvFifoNotEmpty(void) {
             continue;
         }
         callback = FifoRecvCallbackTable[message.mTag];
-        if (callback != 0) {
+        if (callback != NULL) {
             callback(message.mTag, message.mData, message.mErr);
             continue;
         }
-        if (message.mErr == 0) {
-            message.mErr = 1;
+        if (!message.mErr) {
+            message.mErr = TRUE;
             if (reg_PXI_SUBP_FIFO_CNT & 0x4000) {
                 reg_PXI_SUBP_FIFO_CNT |= 0xc000;
                 continue;

@@ -1,27 +1,27 @@
 #include "code_0206f5f4.h"
 #include "code_0206f6c4.h"
 
-void ReceivePacketFromIndex(s32 a, u8 *b, s32 c);
+void ReceivePacketFromIndex(s32 index, u8 *packet, s32 size);
 
-void WBT_MpParentRecvHook(u8 *a, s32 b, s32 c) {
-    if (a == 0) {
+void WBT_MpParentRecvHook(u8 *packet, s32 size, s32 fromIndex) {
+    if (packet == NULL) {
         return;
     }
-    if (b == 0) {
+    if (size == 0) {
         return;
     }
-    if (b == 0xffff) {
+    if (size == 0xffff) {
         return;
     }
-    ReceivePacketFromIndex(c, a, b);
+    ReceivePacketFromIndex(fromIndex, packet, size);
 }
 
-u32 WBT_MpChildSendHook(u8 *a, s32 b) {
-    if (b <= 0) {
+u32 WBT_MpChildSendHook(u8 *buffer, s32 bufferSize) {
+    if (bufferSize <= 0) {
         return;
     }
-    if (a == 0) {
+    if (buffer == NULL) {
         return;
     }
-    BuildChildPacketUnchecked(a, b);
+    BuildChildPacketUnchecked(buffer, bufferSize);
 }

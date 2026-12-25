@@ -16,6 +16,6 @@ void SetReceiveChunkSize(s32 chunkSize);
 void SetSendChunkSize(s32 chunkSize);
 void *GetBlockTransfer(void);
 WBTCommand *GetNextRequestAddress(void);
-s32 TrySetNextRequest(WBTCommand *a);
+BOOL TrySetNextRequest(WBTCommand *request);
 WBTBlockInfoList *GetBlockListHead(void);
 void SetBlockListHead(WBTBlockInfoList *head);

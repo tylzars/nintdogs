@@ -12,7 +12,7 @@ BOOL PMi_Lock(void) {
         OS_RestoreInterrupts(enabled);
         return FALSE;
     }
-    PMi_Work.mLock = 1;
+    PMi_Work.mLock = TRUE;
     OS_RestoreInterrupts(enabled);
     return TRUE;
 }
@@ -36,7 +36,7 @@ void PMi_CallCallbackAndUnlock(u32 result) {
     cb = (&PMi_Work)->mCallback;
     arg = (&PMi_Work)->mCallbackArg;
     if (lock != 0) {
-        (&PMi_Work)->mLock = 0;
+        (&PMi_Work)->mLock = FALSE;
     }
     if (cb == NULL) {
         return;

@@ -16,6 +16,6 @@ typedef struct OSMessageQueue {
 void DequeueItem(OSThread *thread, OSMutex *mutex);
 OSMutex *PopThreadMutex(OSThread *thread);
 void InitMessageQueue(OSMessageQueue *queue, OSMessage *buffer, s32 capacity);
-s32 SendMessage(OSMessageQueue *queue, OSMessage message, s32 flags);
-s32 ReceiveMessage(OSMessageQueue *queue, OSMessage *message, s32 flags);
-s32 JamMessage(OSMessageQueue *queue, OSMessage message, s32 flags);
+BOOL SendMessage(OSMessageQueue *queue, OSMessage message, s32 flags);
+BOOL ReceiveMessage(OSMessageQueue *queue, OSMessage *message, s32 flags);
+BOOL JamMessage(OSMessageQueue *queue, OSMessage message, s32 flags);

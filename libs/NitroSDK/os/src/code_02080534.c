@@ -8,7 +8,7 @@ s32 OS_InitArenaEx(void) {
 
     OS_SetArenaHi(2, OS_GetInitArenaHi(2));
     OS_SetArenaLo(2, GetInitArenaLo(2));
-    if (OSi_MainExArenaEnabled != 0 && SYSTEM_WORK_PTR->mWmBootBuf.mBootType != 2 &&
+    if (OSi_MainExArenaEnabled && SYSTEM_WORK_PTR->mWmBootBuf.mBootType != 2 &&
         (consoleType = OS_GetConsoleType() & 3) != 1) {
         return consoleType;
     }

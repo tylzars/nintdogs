@@ -51,7 +51,7 @@ typedef struct TPCalibrateParam {
     /* 06 */ s16 mYDotSize;
 } TPCalibrateParam;
 
-void SendTouchCommand3(u32 a, u32 data);
+void SendTouchCommand3(u32 command, u32 data);
 u32 TP_CalcCalibrateParam(TPCalibrateParam *calibrate, u16 rawX1, u16 rawY1, u16 dx1, u16 dy1, u16 rawX2, u16 rawY2,
                           u16 dx2, u16 dy2);
 void TP_GetCalibratedPoint(TPData *disp, const TPData *raw);

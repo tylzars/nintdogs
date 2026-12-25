@@ -4,15 +4,15 @@
 #include "code_0207eea0.h"
 #include "linked_list_add_remove_and_walk.h"
 
-s32 OSi_MainExArenaEnabled;
+BOOL OSi_MainExArenaEnabled;
 
 void *OS_GetInitArenaHi(s32 arenaId) {
     switch (arenaId) {
         case 0:
             return (void *) 0x23e0000;
         case 2:
-            if (OSi_MainExArenaEnabled == 0 || (OS_GetConsoleType() & 3) == 1) {
-                return 0;
+            if (!OSi_MainExArenaEnabled || (OS_GetConsoleType() & 3) == 1) {
+                return NULL;
             }
             return (void *) 0x2700000;
         case 3:
@@ -39,7 +39,7 @@ void *OS_GetInitArenaHi(s32 arenaId) {
         case 6:
             return (void *) 0x37f8000;
     }
-    return 0;
+    return NULL;
 }
 
 void *GetInitArenaLo(u32 arenaId) {
@@ -47,8 +47,8 @@ void *GetInitArenaLo(u32 arenaId) {
         case 0:
             return (void *) 0x2198860;
         case 2:
-            if (OSi_MainExArenaEnabled == 0 || (OS_GetConsoleType() & 3) == 1) {
-                return 0;
+            if (!OSi_MainExArenaEnabled || (OS_GetConsoleType() & 3) == 1) {
+                return NULL;
             }
             return (void *) 0x2400000;
         case 3:
@@ -61,6 +61,6 @@ void *GetInitArenaLo(u32 arenaId) {
             return (void *) 0x37f8000;
         case 1:
         default:
-            return 0;
+            return NULL;
     }
 }

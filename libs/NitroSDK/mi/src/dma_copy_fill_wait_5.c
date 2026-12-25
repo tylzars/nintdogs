@@ -5,13 +5,14 @@
 #include "registers.h"
 
 void MIi_DMACallback(u32 arg) {
-    u32 b;
+    u32 callbackArg;
+
     OS_DisableIrqMask(0x200000);
     reg_G3X_GXSTAT = MIi_GXDmaParams.mFifoCond << 30 | reg_G3X_GXSTAT & ~0xc0000000;
     OS_SetIrqFunction(0x200000, MIi_GXDmaParams.mFifoFunc);
-    b = MIi_GXDmaParams.mArg;
-    MIi_GXDmaParams.mIsBusy = 0;
-    if (MIi_GXDmaParams.mCallback != 0) {
-        MIi_GXDmaParams.mCallback(b);
+    callbackArg = MIi_GXDmaParams.mArg;
+    MIi_GXDmaParams.mIsBusy = FALSE;
+    if (MIi_GXDmaParams.mCallback != NULL) {
+        MIi_GXDmaParams.mCallback(callbackArg);
     }
 }

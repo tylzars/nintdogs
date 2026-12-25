@@ -6,8 +6,9 @@ void SND_SetPlayerLocalVariable(int playerNo, int varNo, int var) {
     PushCommand_impl(0xa, playerNo, varNo, var, 0);
 }
 
-void SND_SetPlayerGlobalVariable(u32 a, u32 b) {
-    PushCommand_impl(11, a, b, 0, 0);
+// Sets global variable varNo.
+void SND_SetPlayerGlobalVariable(u32 varNo, u32 var) {
+    PushCommand_impl(0xb, varNo, var, 0, 0);
 }
 
 // Sets the volume of the tracks in trackBitMask (a 2-byte value at offset 0xa).

@@ -9,10 +9,9 @@ u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);
 
 u32 MIC_StartAutoSamplingAsync(MICAutoParam *param, void (*callback)(u32, u32), u32 arg) {
-    OSIntrMode d;
-    u32 e;
-    u8 f;
-    u32 g;
+    OSIntrMode enabled;
+    u32 typeFlags;
+    u8 flags;
 
     if ((u32) param->mBuffer & 0x1f) {
         return 2;
@@ -28,40 +27,39 @@ u32 MIC_StartAutoSamplingAsync(MICAutoParam *param, void (*callback)(u32, u32), 
     }
     switch (param->mType) {
         case 0:
-            e = 0;
+            typeFlags = 0;
             break;
         case 1:
-            e = 1;
+            typeFlags = 1;
             break;
         case 2:
-            e = 2;
+            typeFlags = 2;
             break;
         case 3:
-            e = 3;
+            typeFlags = 3;
             break;
         case 4:
-            e = 5;
+            typeFlags = 5;
             break;
         case 5:
-            e = 7;
+            typeFlags = 7;
             break;
         default:
             return 2;
     }
-    g = (param->mLoopEnable != 0) ? (u8) (e | 0x10) : (u8) e;
-    f = g;
-    d = OS_DisableInterrupts();
+    flags = param->mLoopEnable != 0 ? (typeFlags | 0x10) & 0xff : typeFlags & 0xff;
+    enabled = OS_DisableInterrupts();
     if (micWork.mLock != 0) {
-        OS_RestoreInterrupts(d);
+        OS_RestoreInterrupts(enabled);
         return 1;
     }
-    micWork.mLock = 1;
-    OS_RestoreInterrupts(d);
+    micWork.mLock = TRUE;
+    OS_RestoreInterrupts(enabled);
     micWork.mCallback = callback;
     micWork.mCallbackArg = arg;
     micWork.mFull = param->mFullCallback;
     micWork.mFullArg = param->mFullArg;
-    if (MicStartAutoSampling(param->mBuffer, param->mSize, param->mRate, f) != 0) {
+    if (MicStartAutoSampling(param->mBuffer, param->mSize, param->mRate, flags)) {
         return 0;
     }
     return 3;

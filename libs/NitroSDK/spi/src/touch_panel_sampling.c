@@ -9,13 +9,12 @@ u32 OS_RestoreInterrupts(u32 a);
 // Sends the command word for one sample.
 void TP_RequestSamplingAsync(void) {
     OSIntrMode enabled = OS_DisableInterrupts();
-    s32 sent = PXI_SendWordByFifo(6, 0x3000000, 0);
-    u32 ok = sent >= 0 ? 1 : 0;
+    BOOL isSent = PXI_SendWordByFifo(6, 0x3000000, FALSE) >= 0;
 
-    if (ok == 0) {
+    if (!isSent) {
         OS_RestoreInterrupts(enabled);
         gTouchPanelState.mErrorFlags |= 1;
-        if (gTouchPanelState.mCallback != 0) {
+        if (gTouchPanelState.mCallback != NULL) {
             gTouchPanelState.mCallback(TP_REQUEST_COMMAND_SAMPLING, TP_RESULT_PXI_BUSY, 0);
         }
     } else {

@@ -5,20 +5,21 @@
 void DC_StoreRange(const void *startAddr, u32 nBytes);
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 
-s32 IsScanGameInfoMatch(struct WirelessScanResult *a) {
-    volatile u16 t[4];
-    if (a == 0) {
-        return 0;
+BOOL IsScanGameInfoMatch(struct WirelessScanResult *scanResult) {
+    volatile u16 userGameInfo[4];
+
+    if (scanResult == NULL) {
+        return FALSE;
     }
-    if (a->mGameInfoLength == 0) {
-        return 0;
+    if (scanResult->mGameInfoLength == 0) {
+        return FALSE;
     }
-    MI_CpuCopy8(a->mGameInfo, t, 8);
-    DC_StoreRange(t, 8);
-    if (a->mGgid == 0 && (t[0] == 0x2348 || t[0] == 0xbd8a)) {
-        if (t[3] == 4) {
-            return 1;
+    MI_CpuCopy8(scanResult->mGameInfo, userGameInfo, 8);
+    DC_StoreRange(userGameInfo, 8);
+    if (scanResult->mGgid == 0 && (userGameInfo[0] == 0x2348 || userGameInfo[0] == 0xbd8a)) {
+        if (userGameInfo[3] == 4) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }

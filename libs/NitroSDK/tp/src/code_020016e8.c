@@ -11,8 +11,8 @@ void TP_SetCalibrateParam(const TPCalibrateParam *param) {
     u32 xDotSize;
     u32 yDotSize;
 
-    if (param == 0) {
-        gTouchPanelState.mCalibrated = 0;
+    if (param == NULL) {
+        gTouchPanelState.mCalibrated = FALSE;
         return;
     }
     enabled = OS_DisableInterrupts();
@@ -47,5 +47,5 @@ void TP_SetCalibrateParam(const TPCalibrateParam *param) {
         gTouchPanelState.mCalibration.mYDotSizeInv = 0;
     }
     OS_RestoreInterrupts(enabled);
-    gTouchPanelState.mCalibrated = 1;
+    gTouchPanelState.mCalibrated = TRUE;
 }

@@ -13,12 +13,12 @@ void OSi_IrqCallback(int index) {
     u32 irqMask;
     irqMask = 1 << OSi_IrqCallbackInfoIndex[index];
     callback = OSi_IrqCallbackInfo[index].mFunc;
-    OSi_IrqCallbackInfo[index].mFunc = 0;
-    if (callback != 0) {
+    OSi_IrqCallbackInfo[index].mFunc = NULL;
+    if (callback != NULL) {
         callback(OSi_IrqCallbackInfo[index].mArg);
     }
     IRQ_CHECK_FLAGS |= irqMask;
-    if (OSi_IrqCallbackInfo[index].mEnable == 0) {
+    if (OSi_IrqCallbackInfo[index].mEnable == FALSE) {
         OS_DisableIrqMask(irqMask);
     }
 }

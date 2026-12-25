@@ -12,10 +12,10 @@ void SND_AlarmInit(void);
 u32 sSndInitialized;
 
 void SND_Init(void) {
-    if (sSndInitialized != 0) {
+    if (sSndInitialized) {
         return;
     }
-    sSndInitialized = 1;
+    sSndInitialized = TRUE;
     InitMutex(&sSndMutex);
     SND_CommandInit();
     SND_AlarmInit();

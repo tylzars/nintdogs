@@ -31,8 +31,8 @@ void SND_AlarmInit(void) {
     s32 alarmNo;
 
     for (alarmNo = 0; alarmNo < 8; alarmNo++) {
-        sCallbackTable[alarmNo].mFunc = 0;
-        sCallbackTable[alarmNo].mArg = 0;
+        sCallbackTable[alarmNo].mFunc = NULL;
+        sCallbackTable[alarmNo].mArg = NULL;
         sCallbackTable[alarmNo].mId = 0;
     }
 }
@@ -67,7 +67,7 @@ void SNDi_CallAlarmHandler(int alarmNo) {
     if (((alarmNo >> 8) & 0xff) != info->mId) {
         return;
     }
-    if (info->mFunc == 0) {
+    if (info->mFunc == NULL) {
         return;
     }
     info->mFunc(info->mArg);

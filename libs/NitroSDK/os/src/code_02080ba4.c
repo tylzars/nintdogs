@@ -9,10 +9,10 @@ u32 OSi_VAlarmQueue[2];
 OSIrqMask OS_DisableIrqMask(OSIrqMask intr);
 
 void OS_InitVAlarm(void) {
-    if (OSi_UseVAlarm != 0) {
+    if (OSi_UseVAlarm) {
         return;
     }
-    OSi_UseVAlarm = 1;
+    OSi_UseVAlarm = TRUE;
     OSi_VAlarmQueue[0] = 0;
     OSi_VAlarmQueue[1] = 0;
     OS_DisableIrqMask(4);

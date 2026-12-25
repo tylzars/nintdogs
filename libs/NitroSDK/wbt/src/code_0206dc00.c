@@ -13,31 +13,34 @@
 #include "code_020701a0.h"
 #include "multiboot_parent_state_machine.h"
 
-void SetSendChunkSize(s32 a);
-s32 StoreReceivedChunk(WBTPacketBitmap *a, s32 b, void *c);
+void SetSendChunkSize(s32 chunkSize);
+BOOL StoreReceivedChunk(WBTPacketBitmap *bitmap, s32 chunkIndex, void *chunkData);
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 void WBTi_NotifyCompletionCallback(BlockTransfer *transfer, s32 event, s32 entryIndex);
 u32 WBT_GetOwnAid(void);
-void MarkChunkReceived(WBTPacketBitmap *a, s32 b);
-void WBTi_NotifySystemCallback(BlockTransfer *a, s32 b, s32 c, u16 d);
-s32 IsChunkReceived(WBTPacketBitmap *a, s32 b);
-void SetReceiveChunkSize(s32 a);
+void MarkChunkReceived(WBTPacketBitmap *bitmap, s32 chunkIndex);
+void WBTi_NotifySystemCallback(BlockTransfer *transfer, s32 event, s32 entryIndex, u16 result);
+BOOL IsChunkReceived(WBTPacketBitmap *bitmap, s32 chunkIndex);
+void SetReceiveChunkSize(s32 chunkSize);
 s16 WBT_GetPeerPacketLength(void);
-s32 WriteBlockCountReplyPacket(u8 *a, s32 b, u8 c, s16 d, s16 e, s16 f);
+s32 WriteBlockCountReplyPacket(u8 *buffer, s32 indexMask, u8 requestId, s16 blockCount, s16 sendChunkSize,
+                               s16 receiveChunkSize);
 s16 WBT_GetOwnPacketLength(void);
 s32 WBT_NumOfRegisteredBlock(void);
-s32 WriteNoMissingChunkReplyPacket(u8 *a, s32 b, u8 c, u32 d);
-s32 WriteBytesReplyPacket(u8 *a, s32 b, u8 c);
+s32 WriteNoMissingChunkReplyPacket(u8 *buffer, s32 indexMask, u8 requestId, u32 blockId);
+s32 WriteBytesReplyPacket(u8 *buffer, s32 indexMask, u8 requestId);
 u8 *WBTi_GetPacketBuffer(u32 blockIdOrPosition, s32 chunkIndex);
-s32 WriteBlockDataPacket(u8 *a, s32 b, u8 c, u32 d, u32 e, const void *f, u32 g);
-WBTBlockInfoList *FindBlockById(u32 a);
-s32 PickSendChunkIndex(u32 a, s32 b);
-s32 WriteBlockNodePacket(u8 *a, s32 b, u8 c, u32 d, u32 e, const void *f, u32 g);
-s32 WriteBytesPacket(u8 *a, s32 b, u8 c, const void *d, u8 e);
-s32 WriteBlockCountRequestPacket(u8 *a, s32 b, u8 c, u32 d, u32 e);
-s32 WriteBlockNodeRequestPacket(u8 *a, s32 b, u8 c, u32 d, u32 e);
-s32 WriteBlockDataRequestPacket(u8 *a, s32 b, u8 c, u32 d, u32 e);
-s32 WriteNoMissingChunkPacket(u8 *a, s32 b, u8 c, u32 d);
+s32 WriteBlockDataPacket(u8 *buffer, s32 indexMask, u8 requestId, u32 blockId, u32 chunkIndex, const void *data,
+                         u32 dataSize);
+WBTBlockInfoList *FindBlockById(u32 blockId);
+s32 PickSendChunkIndex(u32 blockId, s32 chunkIndex);
+s32 WriteBlockNodePacket(u8 *buffer, s32 indexMask, u8 requestId, u32 blockId, u32 chunkIndex, const void *data,
+                         u32 dataSize);
+s32 WriteBytesPacket(u8 *buffer, s32 indexMask, u8 requestId, const void *bytes, u8 byteCount);
+s32 WriteBlockCountRequestPacket(u8 *buffer, s32 indexMask, u8 requestId, u32 sendChunkSize, u32 receiveChunkSize);
+s32 WriteBlockNodeRequestPacket(u8 *buffer, s32 indexMask, u8 requestId, u32 blockId, u32 chunkIndex);
+s32 WriteBlockDataRequestPacket(u8 *buffer, s32 indexMask, u8 requestId, u32 blockId, u32 chunkIndex);
+s32 WriteNoMissingChunkPacket(u8 *buffer, s32 indexMask, u8 requestId, u32 blockId);
 s32 WBTi_FindBitmapIndex(WBTPacketBitmap *bitmap);
 void AdvanceRequestId(void);
 void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
@@ -45,141 +48,141 @@ u32 GetRequestId(void);
 void WBTi_InitBitmap(WBTPacketBitmap *bitmap, s32 size, u32 *chunkBitmap, u8 *buffer);
 
 s32 WBT_CallPacketRecvHook(BlockTransfer *transfer, s32 entryIndex, u8 *cursor, s32 packetSize) {
-    s32 n;
-    s32 p;
-    BlockTransferEntry *s;
-    WBTPacketBitmap *q;
-    s32 t;
-    u16 w;
-    u8 i;
+    s32 consumedBytes;
+    s32 parseState;
+    BlockTransferEntry *entry;
+    WBTPacketBitmap *receiveBitmap;
+    BOOL isAddressedToOwnAid;
+    u16 indexMask;
+    u8 packetKind;
 
-    s = &transfer->mEntries[entryIndex];
-    q = &transfer->mEntries[entryIndex].mReceive.mPacketBitmap;
-    s->mState = 1;
-    n = 0;
-    p = 1;
+    entry = &transfer->mEntries[entryIndex];
+    receiveBitmap = &transfer->mEntries[entryIndex].mReceive.mPacketBitmap;
+    entry->mState = 1;
+    consumedBytes = 0;
+    parseState = 1;
     if (packetSize == 0) {
         return 0;
     }
-    while (n < packetSize) {
-        switch (p) {
+    while (consumedBytes < packetSize) {
+        switch (parseState) {
             case 1:
-                MI_CpuCopy8(cursor, &s->mPacketKind, 1);
+                MI_CpuCopy8(cursor, &entry->mPacketKind, 1);
                 cursor += 1;
-                n += 1;
-                p = 2;
+                consumedBytes += 1;
+                parseState = 2;
                 break;
             case 2:
-                MI_CpuCopy8(cursor, &s->mIndexMask, 2);
+                MI_CpuCopy8(cursor, &entry->mIndexMask, 2);
                 cursor += 2;
-                n += 2;
-                w = s->mIndexMask;
+                consumedBytes += 2;
+                indexMask = entry->mIndexMask;
                 if (WBT_GetOwnAid() == -1) {
-                    t = 0;
-                } else if (w & (1 << WBT_GetOwnAid())) {
-                    t = 1;
+                    isAddressedToOwnAid = FALSE;
+                } else if (indexMask & (1 << WBT_GetOwnAid())) {
+                    isAddressedToOwnAid = TRUE;
                 } else {
-                    t = 0;
+                    isAddressedToOwnAid = FALSE;
                 }
-                if (t == 0) {
-                    return n;
+                if (!isAddressedToOwnAid) {
+                    return consumedBytes;
                 }
-                p = 3;
+                parseState = 3;
                 break;
             case 3:
-                MI_CpuCopy8(cursor, &s->mRequestId, 1);
+                MI_CpuCopy8(cursor, &entry->mRequestId, 1);
                 cursor += 1;
-                n += 1;
-                i = s->mPacketKind;
-                switch (i) {
+                consumedBytes += 1;
+                packetKind = entry->mPacketKind;
+                switch (packetKind) {
                     case 1:
-                        return n;
+                        return consumedBytes;
                     case 2:
-                        p = 5;
+                        parseState = 5;
                         break;
                     case 3:
-                        p = 4;
+                        parseState = 4;
                         break;
                     case 11:
                         if (transfer->mCurrentRequest.mCommand == 10) {
-                            WBTi_NotifyCompletionCallback(transfer, i, entryIndex);
+                            WBTi_NotifyCompletionCallback(transfer, packetKind, entryIndex);
                         }
-                        return n;
+                        return consumedBytes;
                     case 10:
-                        p = 10;
+                        parseState = 10;
                         break;
                     default:
-                        p = 7;
+                        parseState = 7;
                         break;
                 }
                 break;
             case 10:
-                MI_CpuCopy8(cursor, &s->mByteCount, 1);
+                MI_CpuCopy8(cursor, &entry->mByteCount, 1);
                 cursor += 1;
-                n += 1;
-                p = 9;
+                consumedBytes += 1;
+                parseState = 9;
                 break;
             case 9:
-                s->mPayload = cursor;
-                WBTi_NotifySystemCallback(transfer, s->mPacketKind, entryIndex, 0);
-                s->mState = 2;
-                return n + 9;
+                entry->mPayload = cursor;
+                WBTi_NotifySystemCallback(transfer, entry->mPacketKind, entryIndex, 0);
+                entry->mState = 2;
+                return consumedBytes + 9;
             case 4:
-                MI_CpuCopy8(cursor, &s->mBlockCount, 2);
+                MI_CpuCopy8(cursor, &entry->mBlockCount, 2);
                 cursor += 2;
-                n += 2;
-                if (s->mPacketKind == 3) {
-                    p = 5;
+                consumedBytes += 2;
+                if (entry->mPacketKind == 3) {
+                    parseState = 5;
                 }
                 break;
             case 5:
-                MI_CpuCopy8(cursor, &s->mPacketSendChunkSize, 2);
-                MI_CpuCopy8(cursor + 2, &s->mPacketReceiveChunkSize, 2);
+                MI_CpuCopy8(cursor, &entry->mPacketSendChunkSize, 2);
+                MI_CpuCopy8(cursor + 2, &entry->mPacketReceiveChunkSize, 2);
                 if (WBT_GetOwnAid() != 0) {
-                    SetSendChunkSize(s->mPacketReceiveChunkSize);
-                    SetReceiveChunkSize(s->mPacketSendChunkSize);
+                    SetSendChunkSize(entry->mPacketReceiveChunkSize);
+                    SetReceiveChunkSize(entry->mPacketSendChunkSize);
                 }
-                i = s->mPacketKind;
-                switch (i) {
+                packetKind = entry->mPacketKind;
+                switch (packetKind) {
                     case 2:
-                        WBTi_NotifySystemCallback(transfer, i, entryIndex, 0);
-                        s->mState = 2;
-                        return n + 4;
+                        WBTi_NotifySystemCallback(transfer, packetKind, entryIndex, 0);
+                        entry->mState = 2;
+                        return consumedBytes + 4;
                     case 3:
                         if (transfer->mCurrentRequest.mCommand == 2) {
-                            WBTi_NotifyCompletionCallback(transfer, i, entryIndex);
+                            WBTi_NotifyCompletionCallback(transfer, packetKind, entryIndex);
                         }
-                        return n + 4;
+                        return consumedBytes + 4;
                     default:
                         WBTi_NotifySystemCallback(transfer, 15, entryIndex, 3);
-                        return n + 4;
+                        return consumedBytes + 4;
                 }
             case 7:
-                MI_CpuCopy8(cursor, &s->mBlockId, 4);
+                MI_CpuCopy8(cursor, &entry->mBlockId, 4);
                 cursor += 4;
-                n += 4;
-                i = s->mPacketKind;
-                switch (i) {
+                consumedBytes += 4;
+                packetKind = entry->mPacketKind;
+                switch (packetKind) {
                     case 8:
-                        WBTi_NotifySystemCallback(transfer, i, entryIndex, 0);
-                        s->mState = 2;
-                        return n;
+                        WBTi_NotifySystemCallback(transfer, packetKind, entryIndex, 0);
+                        entry->mState = 2;
+                        return consumedBytes;
                     case 9:
                         if (transfer->mCurrentRequest.mCommand == 4) {
-                            if (transfer->mCurrentRequest.mData.mPrepareSendData.mBlockId == s->mBlockId) {
+                            if (transfer->mCurrentRequest.mData.mPrepareSendData.mBlockId == entry->mBlockId) {
                                 WBTi_NotifyCompletionCallback(transfer, 5, entryIndex);
                             }
                         } else if (transfer->mCurrentRequest.mCommand == 6) {
-                            if (transfer->mCurrentRequest.mData.mPrepareSendData.mBlockId == s->mBlockId) {
+                            if (transfer->mCurrentRequest.mData.mPrepareSendData.mBlockId == entry->mBlockId) {
                                 WBTi_NotifyCompletionCallback(transfer, 7, entryIndex);
                             }
                         }
-                        return n;
+                        return consumedBytes;
                     case 4:
                     case 5:
                     case 6:
                     case 7:
-                        p = 8;
+                        parseState = 8;
                         break;
                     default:
                         WBTi_NotifySystemCallback(transfer, 15, entryIndex, 3);
@@ -187,23 +190,24 @@ s32 WBT_CallPacketRecvHook(BlockTransfer *transfer, s32 entryIndex, u8 *cursor, 
                 }
                 break;
             case 8:
-                MI_CpuCopy8(cursor, &s->mChunkIndex, 4);
+                MI_CpuCopy8(cursor, &entry->mChunkIndex, 4);
                 cursor += 4;
-                n += 4;
-                switch (s->mPacketKind) {
+                consumedBytes += 4;
+                switch (entry->mPacketKind) {
                     case 4:
                     case 6:
-                        s->mState = 2;
-                        return n;
+                        entry->mState = 2;
+                        return consumedBytes;
                     case 5:
                     case 7:
-                        s->mPayload = cursor;
+                        entry->mPayload = cursor;
                         if (transfer->mCurrentRequest.mCommand == 4 || transfer->mCurrentRequest.mCommand == 6) {
-                            if (s->mBlockId == transfer->mCurrentRequest.mData.mPrepareSendData.mBlockId) {
+                            if (entry->mBlockId == transfer->mCurrentRequest.mData.mPrepareSendData.mBlockId) {
                                 if (transfer->mCurrentRequest.mTargetBmp & (u16) (1 << entryIndex)) {
-                                    if (IsChunkReceived(q, s->mChunkIndex) == 0) {
-                                        if (StoreReceivedChunk(q, s->mChunkIndex, s->mPayload) == 1) {
-                                            MarkChunkReceived(q, s->mChunkIndex);
+                                    if (!IsChunkReceived(receiveBitmap, entry->mChunkIndex)) {
+                                        if (StoreReceivedChunk(receiveBitmap, entry->mChunkIndex, entry->mPayload) ==
+                                            TRUE) {
+                                            MarkChunkReceived(receiveBitmap, entry->mChunkIndex);
                                         } else {
                                             WBTi_NotifySystemCallback(transfer, 15, entryIndex, 6);
                                         }
@@ -211,7 +215,7 @@ s32 WBT_CallPacketRecvHook(BlockTransfer *transfer, s32 entryIndex, u8 *cursor, 
                                 }
                             }
                         }
-                        return n;
+                        return consumedBytes;
                     default:
                         WBTi_NotifySystemCallback(transfer, 15, entryIndex, 3);
                         break;
@@ -223,166 +227,170 @@ s32 WBT_CallPacketRecvHook(BlockTransfer *transfer, s32 entryIndex, u8 *cursor, 
         }
     }
     WBTi_NotifySystemCallback(transfer, 15, entryIndex, 5);
-    return n;
+    return consumedBytes;
 }
 
-s32 ReplyToBlockCountRequest(BlockTransfer *a, s32 b, u8 *c, s32 d) {
-    u16 m;
-    s32 r;
-    u8 e;
-    u8 f;
-    r = 0;
-    f = a->mEntries[b].mState;
-    r = r;
-    m = 1 << b;
-    e = f;
-    if (e == 2) {
-        BlockTransferEntry *s = &a->mEntries[b];
-        if (s->mPacketKind == 2) {
-            r = WriteBlockCountReplyPacket(c, m, s->mRequestId, WBT_NumOfRegisteredBlock(), WBT_GetOwnPacketLength(),
-                                           WBT_GetPeerPacketLength());
-            s->mState = 1;
+s32 ReplyToBlockCountRequest(BlockTransfer *transfer, s32 entryIndex, u8 *buffer, s32 bufferSize) {
+    u16 indexMask;
+    s32 packetSize;
+    u8 state;
+    u8 entryState;
+    packetSize = 0;
+    entryState = transfer->mEntries[entryIndex].mState;
+    packetSize = packetSize;
+    indexMask = 1 << entryIndex;
+    state = entryState;
+    if (state == 2) {
+        BlockTransferEntry *entry = &transfer->mEntries[entryIndex];
+        if (entry->mPacketKind == 2) {
+            packetSize = WriteBlockCountReplyPacket(buffer, indexMask, entry->mRequestId, WBT_NumOfRegisteredBlock(),
+                                                    WBT_GetOwnPacketLength(), WBT_GetPeerPacketLength());
+            entry->mState = 1;
         }
     }
-    return r;
+    return packetSize;
 }
 
-s32 ReplyToNoMissingChunk(BlockTransfer *a, s32 b, u8 *c, s32 d) {
-    BlockTransferEntry *s;
-    u16 m;
-    s32 r;
+s32 ReplyToNoMissingChunk(BlockTransfer *transfer, s32 entryIndex, u8 *buffer, s32 bufferSize) {
+    BlockTransferEntry *entry;
+    u16 indexMask;
+    s32 packetSize;
 
-    s = &a->mEntries[b];
-    m = 1 << b;
-    r = 0;
-    if (s->mState == 2) {
-        if (s->mPacketKind == 8) {
-            r = WriteNoMissingChunkReplyPacket(c, m, s->mRequestId, s->mBlockId);
-            s->mState = 1;
+    entry = &transfer->mEntries[entryIndex];
+    indexMask = 1 << entryIndex;
+    packetSize = 0;
+    if (entry->mState == 2) {
+        if (entry->mPacketKind == 8) {
+            packetSize = WriteNoMissingChunkReplyPacket(buffer, indexMask, entry->mRequestId, entry->mBlockId);
+            entry->mState = 1;
         }
     }
-    return r;
+    return packetSize;
 }
 
-s32 ReplyToBytesPacket(BlockTransfer *a, s32 b, u8 *c, s32 d) {
-    BlockTransferEntry *s;
-    u16 m;
-    s32 r;
+s32 ReplyToBytesPacket(BlockTransfer *transfer, s32 entryIndex, u8 *buffer, s32 bufferSize) {
+    BlockTransferEntry *entry;
+    u16 indexMask;
+    s32 packetSize;
 
-    s = &a->mEntries[b];
-    m = 1 << b;
-    r = 0;
-    if (s->mState == 2) {
-        if (s->mPacketKind == 10) {
-            r = WriteBytesReplyPacket(c, m, s->mRequestId);
-            s->mState = 1;
+    entry = &transfer->mEntries[entryIndex];
+    indexMask = 1 << entryIndex;
+    packetSize = 0;
+    if (entry->mState == 2) {
+        if (entry->mPacketKind == 10) {
+            packetSize = WriteBytesReplyPacket(buffer, indexMask, entry->mRequestId);
+            entry->mState = 1;
         }
     }
-    return r;
+    return packetSize;
 }
 
-s32 ReplyToBlockDataRequest(BlockTransfer *a, s32 b, u8 *c, s32 d) {
-    s32 r;
-    WBTCommand *e;
-    BlockTransferEntry *s;
-    WBTBlockInfoList *n;
-    u8 *p;
-    s32 i;
-    s32 m;
+s32 ReplyToBlockDataRequest(BlockTransfer *transfer, s32 entryIndex, u8 *buffer, s32 bufferSize) {
+    s32 packetSize;
+    WBTCommand *callbackRecord;
+    BlockTransferEntry *entry;
+    WBTBlockInfoList *block;
+    u8 *chunkAddress;
+    s32 chunkIndex;
+    s32 indexMask;
 
-    e = &a->mCallbackRecord;
-    s = &a->mEntries[b];
-    r = 0;
-    if (s->mState == 2) {
+    callbackRecord = &transfer->mCallbackRecord;
+    entry = &transfer->mEntries[entryIndex];
+    packetSize = 0;
+    if (entry->mState == 2) {
         if (WBT_GetOwnAid() == 0) {
-            m = 0xfffe;
+            indexMask = 0xfffe;
         } else {
-            m = 1;
+            indexMask = 1;
         }
-        if (s->mPacketKind == 4) {
-            n = FindBlockById(s->mBlockId);
-            if (n != 0) {
-                i = PickSendChunkIndex(s->mBlockId, s->mChunkIndex);
-                if (i != -1) {
-                    if (n->mBlockType == 0) {
-                        p = WBTi_GetPacketBuffer(s->mBlockId, i);
-                        r = WriteBlockDataPacket(c, m, s->mRequestId, s->mBlockId, i, p, WBT_GetOwnPacketLength());
-                    } else if (n->mBlockType == 1) {
-                        e->mData.mPrepareSendData.mBlockId = s->mBlockId;
-                        e->mData.mPrepareSendData.mBlockSeqNo = i;
-                        e->mData.mPrepareSendData.mOwnPacketSize = WBT_GetOwnPacketLength();
-                        e->mData.mPrepareSendData.mDataPtr = 0;
-                        WBTi_NotifySystemCallback(a, 13, b, 0);
-                        if (e->mData.mPrepareSendData.mDataPtr != 0) {
-                            r = WriteBlockDataPacket(c, m, s->mRequestId, e->mData.mPrepareSendData.mBlockId,
-                                                     e->mData.mPrepareSendData.mBlockSeqNo,
-                                                     e->mData.mPrepareSendData.mDataPtr,
-                                                     e->mData.mPrepareSendData.mOwnPacketSize);
+        if (entry->mPacketKind == 4) {
+            block = FindBlockById(entry->mBlockId);
+            if (block != NULL) {
+                chunkIndex = PickSendChunkIndex(entry->mBlockId, entry->mChunkIndex);
+                if (chunkIndex != -1) {
+                    if (block->mBlockType == 0) {
+                        chunkAddress = WBTi_GetPacketBuffer(entry->mBlockId, chunkIndex);
+                        packetSize = WriteBlockDataPacket(buffer, indexMask, entry->mRequestId, entry->mBlockId,
+                                                          chunkIndex, chunkAddress, WBT_GetOwnPacketLength());
+                    } else if (block->mBlockType == 1) {
+                        callbackRecord->mData.mPrepareSendData.mBlockId = entry->mBlockId;
+                        callbackRecord->mData.mPrepareSendData.mBlockSeqNo = chunkIndex;
+                        callbackRecord->mData.mPrepareSendData.mOwnPacketSize = WBT_GetOwnPacketLength();
+                        callbackRecord->mData.mPrepareSendData.mDataPtr = NULL;
+                        WBTi_NotifySystemCallback(transfer, 13, entryIndex, 0);
+                        if (callbackRecord->mData.mPrepareSendData.mDataPtr != NULL) {
+                            packetSize = WriteBlockDataPacket(buffer, indexMask, entry->mRequestId,
+                                                              callbackRecord->mData.mPrepareSendData.mBlockId,
+                                                              callbackRecord->mData.mPrepareSendData.mBlockSeqNo,
+                                                              callbackRecord->mData.mPrepareSendData.mDataPtr,
+                                                              callbackRecord->mData.mPrepareSendData.mOwnPacketSize);
                         }
                     }
                 }
             }
-            s->mState = 1;
+            entry->mState = 1;
         }
     }
-    return r;
+    return packetSize;
 }
 
-s32 ReplyToBlockNodeRequest(BlockTransfer *a, s32 b, u8 *c, s32 d) {
-    s32 r;
-    s32 m;
-    u8 *p;
-    BlockTransferEntry *s;
+s32 ReplyToBlockNodeRequest(BlockTransfer *transfer, s32 entryIndex, u8 *buffer, s32 bufferSize) {
+    s32 packetSize;
+    s32 indexMask;
+    u8 *chunkAddress;
+    BlockTransferEntry *entry;
 
-    s = &a->mEntries[b];
-    r = 0;
-    if (s->mState == 2) {
+    entry = &transfer->mEntries[entryIndex];
+    packetSize = 0;
+    if (entry->mState == 2) {
         if (WBT_GetOwnAid() == 0) {
-            m = 0xffff;
+            indexMask = 0xffff;
         } else {
-            m = 1;
+            indexMask = 1;
         }
-        if (s->mPacketKind == 6) {
-            p = WBTi_GetPacketBuffer(s->mBlockId, s->mChunkIndex);
-            if (p != 0) {
-                r = WriteBlockNodePacket(c, m, s->mRequestId, s->mBlockId, s->mChunkIndex, p, WBT_GetOwnPacketLength());
-                s->mState = 1;
+        if (entry->mPacketKind == 6) {
+            chunkAddress = WBTi_GetPacketBuffer(entry->mBlockId, entry->mChunkIndex);
+            if (chunkAddress != NULL) {
+                packetSize = WriteBlockNodePacket(buffer, indexMask, entry->mRequestId, entry->mBlockId,
+                                                  entry->mChunkIndex, chunkAddress, WBT_GetOwnPacketLength());
+                entry->mState = 1;
             }
         }
     }
-    return r;
+    return packetSize;
 }
 
-s32 ReplyToBlockNodeRequestAlways(BlockTransfer *a, s32 b, u8 *c, s32 d) {
-    s32 r;
-    s32 m;
-    u8 *p;
-    BlockTransferEntry *s;
+s32 ReplyToBlockNodeRequestAlways(BlockTransfer *transfer, s32 entryIndex, u8 *buffer, s32 bufferSize) {
+    s32 packetSize;
+    s32 indexMask;
+    u8 *chunkAddress;
+    BlockTransferEntry *entry;
 
-    s = &a->mEntries[b];
-    r = 0;
-    if (s->mState == 2) {
+    entry = &transfer->mEntries[entryIndex];
+    packetSize = 0;
+    if (entry->mState == 2) {
         if (WBT_GetOwnAid() == 0) {
-            m = 0xffff;
+            indexMask = 0xffff;
         } else {
-            m = 1;
+            indexMask = 1;
         }
-        if (s->mPacketKind == 6) {
-            p = WBTi_GetPacketBuffer(s->mBlockId, s->mChunkIndex);
-            r = WriteBlockNodePacket(c, m, s->mRequestId, s->mBlockId, s->mChunkIndex, p, WBT_GetOwnPacketLength());
-            s->mState = 1;
+        if (entry->mPacketKind == 6) {
+            chunkAddress = WBTi_GetPacketBuffer(entry->mBlockId, entry->mChunkIndex);
+            packetSize = WriteBlockNodePacket(buffer, indexMask, entry->mRequestId, entry->mBlockId, entry->mChunkIndex,
+                                              chunkAddress, WBT_GetOwnPacketLength());
+            entry->mState = 1;
         }
     }
-    return r;
+    return packetSize;
 }
 
 s32 WBTi_CheckRequest(BlockTransfer *transfer, u8 *buffer, s32 bufferSize) {
-    s32 i;
-    WBTPacketBitmap *q;
-    s32 t;
-    s32 r;
-    u16 d;
-    r = 0;
+    s32 entryIndex;
+    WBTPacketBitmap *receiveBitmap;
+    s32 missingChunkIndex;
+    s32 packetSize;
+    u16 targetBitmap;
+    packetSize = 0;
     switch (transfer->mCurrentRequest.mCommand) {
         case 2:
             return WriteBlockCountRequestPacket(buffer, transfer->mCurrentRequest.mTargetBmp,
@@ -392,28 +400,28 @@ s32 WBTi_CheckRequest(BlockTransfer *transfer, u8 *buffer, s32 bufferSize) {
         case 4:
 
         case 6:
-            for (i = r; i < 16; i++) {
-                q = &transfer->mEntries[i].mReceive.mPacketBitmap;
-                if (transfer->mCurrentRequest.mTargetBmp & (u16) (1 << i)) {
-                    t = WBTi_FindBitmapIndex(q);
-                    d = transfer->mCurrentRequest.mTargetBmp;
-                    if (t == -1) {
-                        r = WriteNoMissingChunkPacket(buffer, (u16) (1 << i), transfer->mCurrentRequest.mMyCmdCounter,
-                                                      transfer->mCurrentRequest.mData.mPrepareSendData.mBlockId);
+            for (entryIndex = 0; entryIndex < 16; entryIndex++) {
+                receiveBitmap = &transfer->mEntries[entryIndex].mReceive.mPacketBitmap;
+                if (transfer->mCurrentRequest.mTargetBmp & (u16) (1 << entryIndex)) {
+                    missingChunkIndex = WBTi_FindBitmapIndex(receiveBitmap);
+                    if (missingChunkIndex == -1) {
+                        packetSize = WriteNoMissingChunkPacket(
+                            buffer, (u16) (1 << entryIndex), transfer->mCurrentRequest.mMyCmdCounter,
+                            transfer->mCurrentRequest.mData.mPrepareSendData.mBlockId);
                     } else {
-                        d = transfer->mCurrentRequest.mTargetBmp;
+                        targetBitmap = transfer->mCurrentRequest.mTargetBmp;
                         if (transfer->mCurrentRequest.mCommand == 4) {
-                            r = WriteBlockDataRequestPacket(buffer, d, transfer->mCurrentRequest.mMyCmdCounter,
-                                                            transfer->mCurrentRequest.mData.mPrepareSendData.mBlockId,
-                                                            t);
+                            packetSize = WriteBlockDataRequestPacket(
+                                buffer, targetBitmap, transfer->mCurrentRequest.mMyCmdCounter,
+                                transfer->mCurrentRequest.mData.mPrepareSendData.mBlockId, missingChunkIndex);
                         } else {
-                            r = WriteBlockNodeRequestPacket(buffer, d, transfer->mCurrentRequest.mMyCmdCounter,
-                                                            transfer->mCurrentRequest.mData.mPrepareSendData.mBlockId,
-                                                            t);
+                            packetSize = WriteBlockNodeRequestPacket(
+                                buffer, targetBitmap, transfer->mCurrentRequest.mMyCmdCounter,
+                                transfer->mCurrentRequest.mData.mPrepareSendData.mBlockId, missingChunkIndex);
                         }
                     }
-                    if (r != 0) {
-                        return r;
+                    if (packetSize != 0) {
+                        return packetSize;
                     }
                 }
             }
@@ -426,81 +434,86 @@ s32 WBTi_CheckRequest(BlockTransfer *transfer, u8 *buffer, s32 bufferSize) {
                 transfer->mCurrentRequest.mData.mUserData.mData, transfer->mCurrentRequest.mData.mUserData.mSize);
     }
 
-    return r;
+    return packetSize;
 }
 
-s32 WBTi_SwitchNextCommand(BlockTransfer *transfer, void *buffer, s32 unused) {
-    s32 r;
-    s32 i;
-    u32 t;
-    BlockReceiveBitmap *p;
-    s32 *q;
+s32 WBTi_SwitchNextCommand(BlockTransfer *transfer, void *buffer, s32 bufferSize) {
+    s32 packetSize;
+    s32 entryIndex;
+    u32 requestId;
+    BlockReceiveBitmap *receive;
+    s32 *nextCommand;
 
-    r = 0;
-    q = &transfer->mNextRequest.mCommand;
+    packetSize = 0;
+    nextCommand = &transfer->mNextRequest.mCommand;
     if (transfer->mCurrentRequest.mCommand != 0) {
-        return r;
+        return packetSize;
     }
-    if (*q == 0) {
-        return r;
+    if (*nextCommand == 0) {
+        return packetSize;
     }
     AdvanceRequestId();
-    t = GetRequestId();
-    switch (*q) {
+    requestId = GetRequestId();
+    switch (*nextCommand) {
         case 2:
-            MIi_CpuCopy32(q, transfer, 0x9c);
-            transfer->mCurrentRequest.mMyCmdCounter = t;
-            r = WBT_GetOwnPacketLength();
-            r = WriteBlockCountRequestPacket(buffer, transfer->mCurrentRequest.mTargetBmp,
-                                             transfer->mCurrentRequest.mMyCmdCounter, r, WBT_GetPeerPacketLength());
+            MIi_CpuCopy32(nextCommand, transfer, 0x9c);
+            transfer->mCurrentRequest.mMyCmdCounter = requestId;
+            packetSize = WBT_GetOwnPacketLength();
+            packetSize = WriteBlockCountRequestPacket(buffer, transfer->mCurrentRequest.mTargetBmp,
+                                                      transfer->mCurrentRequest.mMyCmdCounter, packetSize,
+                                                      WBT_GetPeerPacketLength());
             break;
         case 6:
-            MIi_CpuCopy32(q, transfer, 0x9c);
-            transfer->mCurrentRequest.mMyCmdCounter = t;
-            for (i = 0, p = &transfer->mEntries[0].mReceive; i < 16; i++, p = &transfer->mEntries[i].mReceive) {
-                if ((transfer->mCurrentRequest.mTargetBmp >> i & 1) != 0) {
-                    WBTi_InitBitmap(&p->mPacketBitmap, transfer->mCurrentRequest.mData.mPrepareSendData.mBlockSeqNo,
-                                    p->mBitmapWords, transfer->mCurrentRequest.mData.mGet.mRecvBuf[i]);
+            MIi_CpuCopy32(nextCommand, transfer, 0x9c);
+            transfer->mCurrentRequest.mMyCmdCounter = requestId;
+            for (entryIndex = 0, receive = &transfer->mEntries[0].mReceive; entryIndex < 16;
+                 entryIndex++, receive = &transfer->mEntries[entryIndex].mReceive) {
+                if ((transfer->mCurrentRequest.mTargetBmp >> entryIndex & 1) != 0) {
+                    WBTi_InitBitmap(&receive->mPacketBitmap,
+                                    transfer->mCurrentRequest.mData.mPrepareSendData.mBlockSeqNo, receive->mBitmapWords,
+                                    transfer->mCurrentRequest.mData.mGet.mRecvBuf[entryIndex]);
                 }
             }
-            if (*q == 4) {
-                r = WriteBlockDataRequestPacket(buffer, transfer->mCurrentRequest.mTargetBmp,
-                                                transfer->mCurrentRequest.mMyCmdCounter,
-                                                transfer->mCurrentRequest.mData.mPrepareSendData.mBlockId, 0);
+            if (*nextCommand == 4) {
+                packetSize = WriteBlockDataRequestPacket(buffer, transfer->mCurrentRequest.mTargetBmp,
+                                                         transfer->mCurrentRequest.mMyCmdCounter,
+                                                         transfer->mCurrentRequest.mData.mPrepareSendData.mBlockId, 0);
             } else {
-                r = WriteBlockNodeRequestPacket(buffer, transfer->mCurrentRequest.mTargetBmp,
-                                                transfer->mCurrentRequest.mMyCmdCounter,
-                                                transfer->mCurrentRequest.mData.mPrepareSendData.mBlockId, 0);
+                packetSize = WriteBlockNodeRequestPacket(buffer, transfer->mCurrentRequest.mTargetBmp,
+                                                         transfer->mCurrentRequest.mMyCmdCounter,
+                                                         transfer->mCurrentRequest.mData.mPrepareSendData.mBlockId, 0);
             }
             break;
         case 4:
-            MIi_CpuCopy32(q, transfer, 0x9c);
-            transfer->mCurrentRequest.mMyCmdCounter = t;
-            for (i = 0, p = &transfer->mEntries[0].mReceive; i < 16; i++, p = &transfer->mEntries[i].mReceive) {
-                if ((transfer->mCurrentRequest.mTargetBmp >> i & 1) != 0) {
-                    WBTi_InitBitmap(&p->mPacketBitmap, transfer->mCurrentRequest.mData.mPrepareSendData.mBlockSeqNo,
-                                    transfer->mCurrentRequest.mData.mGet.mPacketBitmap[i],
-                                    transfer->mCurrentRequest.mData.mGet.mRecvBuf[i]);
+            MIi_CpuCopy32(nextCommand, transfer, 0x9c);
+            transfer->mCurrentRequest.mMyCmdCounter = requestId;
+            for (entryIndex = 0, receive = &transfer->mEntries[0].mReceive; entryIndex < 16;
+                 entryIndex++, receive = &transfer->mEntries[entryIndex].mReceive) {
+                if ((transfer->mCurrentRequest.mTargetBmp >> entryIndex & 1) != 0) {
+                    WBTi_InitBitmap(&receive->mPacketBitmap,
+                                    transfer->mCurrentRequest.mData.mPrepareSendData.mBlockSeqNo,
+                                    transfer->mCurrentRequest.mData.mGet.mPacketBitmap[entryIndex],
+                                    transfer->mCurrentRequest.mData.mGet.mRecvBuf[entryIndex]);
                 }
             }
-            if (*q == 4) {
-                r = WriteBlockDataRequestPacket(buffer, transfer->mCurrentRequest.mTargetBmp,
-                                                transfer->mCurrentRequest.mMyCmdCounter,
-                                                transfer->mCurrentRequest.mData.mPrepareSendData.mBlockId, 0);
+            if (*nextCommand == 4) {
+                packetSize = WriteBlockDataRequestPacket(buffer, transfer->mCurrentRequest.mTargetBmp,
+                                                         transfer->mCurrentRequest.mMyCmdCounter,
+                                                         transfer->mCurrentRequest.mData.mPrepareSendData.mBlockId, 0);
             } else {
-                r = WriteBlockNodeRequestPacket(buffer, transfer->mCurrentRequest.mTargetBmp,
-                                                transfer->mCurrentRequest.mMyCmdCounter,
-                                                transfer->mCurrentRequest.mData.mPrepareSendData.mBlockId, 0);
+                packetSize = WriteBlockNodeRequestPacket(buffer, transfer->mCurrentRequest.mTargetBmp,
+                                                         transfer->mCurrentRequest.mMyCmdCounter,
+                                                         transfer->mCurrentRequest.mData.mPrepareSendData.mBlockId, 0);
             }
             break;
         case 10:
-            MIi_CpuCopy32(q, transfer, 0x9c);
-            transfer->mCurrentRequest.mMyCmdCounter = t;
-            r = WriteBytesPacket(buffer, transfer->mCurrentRequest.mTargetBmp, transfer->mCurrentRequest.mMyCmdCounter,
-                                 transfer->mCurrentRequest.mData.mUserData.mData,
-                                 transfer->mCurrentRequest.mData.mUserData.mSize);
+            MIi_CpuCopy32(nextCommand, transfer, 0x9c);
+            transfer->mCurrentRequest.mMyCmdCounter = requestId;
+            packetSize = WriteBytesPacket(
+                buffer, transfer->mCurrentRequest.mTargetBmp, transfer->mCurrentRequest.mMyCmdCounter,
+                transfer->mCurrentRequest.mData.mUserData.mData, transfer->mCurrentRequest.mData.mUserData.mSize);
             break;
     }
-    *q = 0;
-    return r;
+    *nextCommand = 0;
+    return packetSize;
 }

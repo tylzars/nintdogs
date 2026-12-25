@@ -15,12 +15,12 @@ void MIC_Init(void) {
     if (micInitialized != 0) {
         return;
     }
-    micInitialized = 1;
-    micWork.mLock = 0;
-    micWork.mCallback = 0;
+    micInitialized = TRUE;
+    micWork.mLock = FALSE;
+    micWork.mCallback = NULL;
     PXI_Init();
-    while (PXI_IsCallbackReady(9, 1) == 0) {
+    while (!PXI_IsCallbackReady(9, 1)) {
     }
-    SYSTEM_WORK_PTR->mMicLastAddress = 0;
+    SYSTEM_WORK_PTR->mMicLastAddress = NULL;
     PXI_SetFifoRecvCallback(9, MicCommonCallback);
 }

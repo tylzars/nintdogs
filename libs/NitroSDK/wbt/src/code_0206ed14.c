@@ -4,52 +4,52 @@
 #include "code_0206ff7c.h"
 
 WBTBlockInfoList *GetBlockListHead(void);
-s32 WBT_CalcPacketbitmapSize(s32 a);
+s32 WBT_CalcPacketbitmapSize(s32 size);
 void MI_CpuFill8(void *dstp, u32 data, u32 size);
 
 u8 *WBTi_GetPacketBuffer(u32 blockIdOrPosition, s32 chunkIndex) {
-    WBTBlockInfoList *n;
-    u32 i;
-    u8 *q;
+    WBTBlockInfoList *block;
+    u32 position;
+    u8 *data;
 
-    n = GetBlockListHead();
+    block = GetBlockListHead();
     if (blockIdOrPosition < 1000) {
-        i = 0;
+        position = 0;
         while (TRUE) {
-            if (n == 0) {
+            if (block == NULL) {
                 break;
             }
-            if (i == blockIdOrPosition) {
-                return (u8 *) n + chunkIndex * WBT_GetOwnPacketLength();
+            if (position == blockIdOrPosition) {
+                return (u8 *) block + chunkIndex * WBT_GetOwnPacketLength();
             }
-            i++;
-            n = n->mNext;
+            position++;
+            block = block->mNext;
         }
-        return 0;
+        return NULL;
     }
-    while (n != 0) {
-        if (n->mId == blockIdOrPosition) {
-            q = n->mDataPtr;
-            return q + chunkIndex * WBT_GetOwnPacketLength();
+    while (block != NULL) {
+        if (block->mId == blockIdOrPosition) {
+            data = block->mDataPtr;
+            return data + chunkIndex * WBT_GetOwnPacketLength();
         }
-        n = n->mNext;
+        block = block->mNext;
     }
-    return 0;
+    return NULL;
 }
 
 void WBTi_InitBitmap(WBTPacketBitmap *bitmap, s32 size, u32 *chunkBitmap, u8 *buffer) {
-    s32 s;
-    s32 t;
-    s32 q;
+    s32 chunkSize;
+    s32 hasRemainder;
+    s32 chunkCount;
 
-    s = WBT_GetPeerPacketLength();
+    chunkSize = WBT_GetPeerPacketLength();
     bitmap->mLength = size;
     bitmap->mPickedChunkIndex = 0;
     bitmap->mCurrent = 0;
     bitmap->mCount = 0;
-    t = (size % s != 0) ? 1 : 0;
-    q = size / s;
-    bitmap->mTotal = q + t;
+    hasRemainder = (size % chunkSize != 0) ? 1 : 0;
+    chunkCount = size / chunkSize;
+    bitmap->mTotal = chunkCount + hasRemainder;
     bitmap->mBitmap = chunkBitmap;
     bitmap->mBuffer = buffer;
     MI_CpuFill8(chunkBitmap, 0, WBT_CalcPacketbitmapSize(size));

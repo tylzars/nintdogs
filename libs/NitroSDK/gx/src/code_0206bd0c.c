@@ -25,12 +25,12 @@ const TextureBlockEntry gTextureBlockTable[16] = {
     {0x6840, 0, 0}, {0x6800, 0x6840, 0x20}, {0x6820, 0, 0},         {0x6800, 0, 0}};
 
 void GX_BeginLoadTex(void) {
-    s32 r = GX_ResetBankForTex();
+    s32 bankMask = GX_ResetBankForTex();
 
-    gTextureLoadBankMask = r;
-    sTexLCDCBlk1 = gTextureBlockTable[r].mFirstBase << 12;
-    sTex = gTextureBlockTable[r].mSecondBase << 12;
-    sTexLCDCBlk2 = gTextureBlockTable[r].mFirstSize << 12;
+    gTextureLoadBankMask = bankMask;
+    sTexLCDCBlk1 = gTextureBlockTable[bankMask].mFirstBase << 12;
+    sTex = gTextureBlockTable[bankMask].mSecondBase << 12;
+    sTexLCDCBlk2 = gTextureBlockTable[bankMask].mFirstSize << 12;
 }
 
 void GX_LoadTex(const void *src, u32 offset, u32 size) {
@@ -38,7 +38,7 @@ void GX_LoadTex(const void *src, u32 offset, u32 size) {
     u32 dest;
     u8 *secondBlock = (u8 *) sTex;
 
-    if (secondBlock == 0) {
+    if (secondBlock == NULL) {
         dest = sTexLCDCBlk1 + offset;
     } else {
         firstSize = sTexLCDCBlk2;
@@ -86,10 +86,10 @@ extern const u16 gTexturePaletteBaseTable[];
 const u16 gTexturePaletteBaseTable[8] = {0, 0x6880, 0x6890, 0x6880, 0x6894, 0, 0x6890, 0x6880};
 
 void GX_BeginLoadTexPltt(void) {
-    s32 r = GX_ResetBankForTexPltt();
+    s32 bankMask = GX_ResetBankForTexPltt();
 
-    gTexturePaletteLoadBankMask = r;
-    sTexPltt = gTexturePaletteBaseTable[r >> 4] << 12;
+    gTexturePaletteLoadBankMask = bankMask;
+    sTexPltt = gTexturePaletteBaseTable[bankMask >> 4] << 12;
 }
 
 void GX_LoadTexPltt(const void *src, u32 offset, u32 size) {
@@ -118,9 +118,10 @@ void GX_EndLoadTexPltt(void) {
 }
 
 void GX_BeginLoadClearImage(void) {
-    u32 mask = GX_ResetBankForClearImage();
-    gClearImageLoadBankMask = mask;
-    switch (mask) {
+    u32 bankMask = GX_ResetBankForClearImage();
+
+    gClearImageLoadBankMask = bankMask;
+    switch (bankMask) {
         case VRAM_BANK_B:
         case VRAM_BANK_A | VRAM_BANK_B:
             gClearImageLoadBase = (u8 *) HW_LCDC_VRAM_A;
@@ -165,5 +166,5 @@ void GX_EndLoadClearImage(void) {
     }
     GX_SetBankForClearImage(gClearImageLoadBankMask);
     gClearImageLoadBankMask = 0;
-    gClearImageLoadBase = 0;
+    gClearImageLoadBase = NULL;
 }

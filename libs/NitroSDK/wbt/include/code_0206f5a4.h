@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-void WBT_MpChildRecvHook(u8 *a, s32 b);
+void WBT_MpChildRecvHook(u8 *packet, s32 size);

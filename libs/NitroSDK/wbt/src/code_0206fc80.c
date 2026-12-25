@@ -7,33 +7,33 @@ u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);
 u32 gBlockTransferSetupFlag;
 
-s32 CancelRequestForAids(u16 targetBitmap) {
-    u32 s;
+BOOL CancelRequestForAids(u16 targetBitmap) {
+    u32 enabled;
     s32 i;
-    s32 r;
-    BlockTransfer *c;
-    u16 m;
+    BOOL isCancelled;
+    BlockTransfer *transfer;
+    u16 aidBit;
 
-    r = 0;
-    s = OS_DisableInterrupts();
+    isCancelled = FALSE;
+    enabled = OS_DisableInterrupts();
     if (gBlockTransferSetupFlag == TRUE) {
-        c = GetBlockTransfer();
-        if (c->mCurrentRequest.mCommand != 0) {
+        transfer = GetBlockTransfer();
+        if (transfer->mCurrentRequest.mCommand != 0) {
             for (i = 0; i < 16; i++) {
-                m = 1 << i;
-                if (targetBitmap & (c->mCurrentRequest.mTargetBmp & m)) {
-                    c->mCurrentRequest.mTargetBmp &= ~m;
-                    r = 1;
-                    c->mCurrentRequest.mEvent = BLOCK_EVENT_RESET;
-                    c->mCurrentRequest.mPeerBmp = m;
-                    if (c->mCurrentRequest.mCallback.mHandler != 0) {
-                        c->mCurrentRequest.mCallback.mHandler(&c->mCurrentRequest);
+                aidBit = 1 << i;
+                if (targetBitmap & (transfer->mCurrentRequest.mTargetBmp & aidBit)) {
+                    transfer->mCurrentRequest.mTargetBmp &= ~aidBit;
+                    isCancelled = TRUE;
+                    transfer->mCurrentRequest.mEvent = BLOCK_EVENT_RESET;
+                    transfer->mCurrentRequest.mPeerBmp = aidBit;
+                    if (transfer->mCurrentRequest.mCallback.mHandler != NULL) {
+                        transfer->mCurrentRequest.mCallback.mHandler(&transfer->mCurrentRequest);
                     }
                 }
             }
-            c->mCurrentRequest.mCommand = 0;
+            transfer->mCurrentRequest.mCommand = 0;
         }
     }
-    OS_RestoreInterrupts(s);
-    return r;
+    OS_RestoreInterrupts(enabled);
+    return isCancelled;
 }

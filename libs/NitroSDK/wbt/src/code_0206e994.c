@@ -5,7 +5,7 @@ void WBTi_NotifySystemCallback(BlockTransfer *transfer, s32 event, s32 entryInde
     BlockTransferEntry *entry;
     WBTCommand *callbackRecord;
     u32 byteCount;
-    void (*callback)(WBTCommand *a);
+    void (*callback)(WBTCommand *command);
 
     entry = &transfer->mEntries[entryIndex];
     callbackRecord = &transfer->mCallbackRecord;
@@ -42,7 +42,7 @@ void WBTi_NotifySystemCallback(BlockTransfer *transfer, s32 event, s32 entryInde
     }
     callbackRecord->mEvent = event;
     callback = callbackRecord->mCallback.mHandler;
-    if (callback == 0) {
+    if (callback == NULL) {
         return;
     }
     callback(callbackRecord);
@@ -53,7 +53,7 @@ void WBTi_NotifyCompletionCallback(BlockTransfer *transfer, s32 event, s32 entry
     BlockTransferEntry *entry;
     s32 requestId;
     s32 targetBits;
-    void (*callback)(WBTCommand *a);
+    void (*callback)(WBTCommand *command);
 
     entry = &transfer->mEntries[entryIndex];
     entryBit = 1 << entryIndex;
@@ -87,7 +87,7 @@ void WBTi_NotifyCompletionCallback(BlockTransfer *transfer, s32 event, s32 entry
         }
         transfer->mCurrentRequest.mEvent = event;
         callback = transfer->mCurrentRequest.mCallback.mHandler;
-        if (callback != 0) {
+        if (callback != NULL) {
             callback(&transfer->mCurrentRequest);
         }
     }

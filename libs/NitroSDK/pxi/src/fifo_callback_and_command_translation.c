@@ -16,54 +16,54 @@ u16 FifoCtrlInit;
 PXIFifoCallback FifoRecvCallbackTable[32];
 
 void PXI_InitFifo(void) {
-    u32 s;
-    s32 i;
-    s32 n;
-    u32 k;
-    s32 j;
-    OSSystemWork *work = SYSTEM_WORK_PTR;
+    u32 enabled;
+    s32 index;
+    s32 retriesLeft;
+    u32 received;
+    s32 count;
+    OSSystemWork *systemWork = SYSTEM_WORK_PTR;
 
-    s = OS_DisableInterrupts();
+    enabled = OS_DisableInterrupts();
     if (FifoCtrlInit == 0) {
-        FifoCtrlInit = 1;
-        work->mPxiHandleChecker[0] = 0;
-        for (i = 0; i < 32; i++) {
-            FifoRecvCallbackTable[i] = 0;
+        FifoCtrlInit = TRUE;
+        systemWork->mPxiHandleChecker[0] = 0;
+        for (index = 0; index < 32; index++) {
+            FifoRecvCallbackTable[index] = NULL;
         }
         reg_PXI_SUBP_FIFO_CNT = 0xc408;
         OS_ResetRequestIrqMask(0x40000);
         OS_SetIrqFunction(0x40000, (void (*)(u32)) PXIi_HandlerRecvFifoNotEmpty);
         OS_EnableIrqMask(0x40000);
-        j = 0;
+        count = 0;
         for (;;) {
-            k = reg_PXI_SUBPINTF & 15;
-            reg_PXI_SUBPINTF = k << 8;
-            if (k == 0 && j > 4) {
+            received = reg_PXI_SUBPINTF & 15;
+            reg_PXI_SUBPINTF = received << 8;
+            if (received == 0 && count > 4) {
                 break;
             }
-            n = 1000;
-            while ((reg_PXI_SUBPINTF & 15) == k) {
-                if (n <= 0) {
-                    j = 0;
+            retriesLeft = 1000;
+            while ((reg_PXI_SUBPINTF & 15) == received) {
+                if (retriesLeft <= 0) {
+                    count = 0;
                     break;
                 }
-                n--;
+                retriesLeft--;
             }
-            j++;
+            count++;
         }
     }
-    OS_RestoreInterrupts(s);
+    OS_RestoreInterrupts(enabled);
 }
 
 void PXI_SetFifoRecvCallback(s32 fifotag, PXIFifoCallback callback) {
-    u32 s = OS_DisableInterrupts();
-    OSSystemWork *work = SYSTEM_WORK_PTR;
+    u32 enabled = OS_DisableInterrupts();
+    OSSystemWork *systemWork = SYSTEM_WORK_PTR;
 
     FifoRecvCallbackTable[fifotag] = callback;
-    if (callback != 0) {
-        work->mPxiHandleChecker[0] |= 1 << fifotag;
+    if (callback != NULL) {
+        systemWork->mPxiHandleChecker[0] |= 1 << fifotag;
     } else {
-        work->mPxiHandleChecker[0] &= ~(1 << fifotag);
+        systemWork->mPxiHandleChecker[0] &= ~(1 << fifotag);
     }
-    OS_RestoreInterrupts(s);
+    OS_RestoreInterrupts(enabled);
 }

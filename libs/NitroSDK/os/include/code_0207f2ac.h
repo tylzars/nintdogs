@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-extern s32 gLockInitialized;
+extern BOOL gLockInitialized;
 
 void OS_InitLock(void);

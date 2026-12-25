@@ -23,20 +23,20 @@ PMSleepCallbackInfo *PMi_PreSleepCallbackList;
 volatile s32 PMi_SleepEndFlag;
 
 void InitPower(void) {
-    s32 i;
+    s32 bufferIndex;
 
     if (gPowerInitialized != 0) {
         return;
     }
-    gPowerInitialized = 1;
-    PMi_Work.mLock = 0;
-    PMi_Work.mCallback = 0;
+    gPowerInitialized = TRUE;
+    PMi_Work.mLock = FALSE;
+    PMi_Work.mCallback = NULL;
     PXI_Init();
-    while (PXI_IsCallbackReady(8, 1) == 0) {
+    while (!PXI_IsCallbackReady(8, 1)) {
     }
     PXI_SetFifoRecvCallback(8, PMi_CommonCallback);
-    for (i = 0; i < 4; i++) {
-        PMi_RegisterBuffer[i].mFlag = 0;
+    for (bufferIndex = 0; bufferIndex < 4; bufferIndex++) {
+        PMi_RegisterBuffer[bufferIndex].mFlag = 0;
     }
     InitMutex(&gPowerMutex);
     PMi_LCDCount = SYSTEM_WORK_PTR->mVblankCount;

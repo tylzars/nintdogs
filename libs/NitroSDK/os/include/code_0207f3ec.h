@@ -22,7 +22,7 @@ void OS_WakeupThreadDirect(OSThread *thread);
 OSThread *SelectThread(void);
 void OSi_RescheduleThread(void);
 void OS_SetThreadStackWarningOffset(OSThread *thread, s32 offset);
-s32 SetThreadPriority(OSThread *thread, u32 priority);
+BOOL SetThreadPriority(OSThread *thread, u32 priority);
 s32 OS_GetProcMode(void);
 void OS_LoadContext(OSThread *context);
 OSThread *OS_SaveContext(OSThread *context);

@@ -18,12 +18,10 @@ struct SPLManager *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 m
     void *emitterBlock;
     s32 emitterIndex;
     u8 *emitter;
-    struct ParticleList *freeEmitters;
     s32 particlesSize;
     void *particleBlock;
     u8 *particle;
     s32 particleIndex;
-    struct ParticleList *freeParticles;
 
     mgr = alloc(0x3c);
     MI_CpuFill8(mgr, 0, 0x3c);
@@ -46,27 +44,15 @@ struct SPLManager *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 m
     emitterBlock = alloc(emittersSize);
     emitter = emitterBlock;
     MI_CpuFill8(emitterBlock, 0, emittersSize);
-    emitterIndex = 0;
-    if (maxEmitters > 0) {
-        freeEmitters = &mgr->mFreeEmitters;
-        do {
-            SPLList_PushFront(freeEmitters, emitter);
-            emitterIndex++;
-            emitter += 0x78;
-        } while (emitterIndex < maxEmitters);
+    for (emitterIndex = 0; emitterIndex < maxEmitters; emitterIndex++, emitter += 0x78) {
+        SPLList_PushFront(&mgr->mFreeEmitters, emitter);
     }
     particlesSize = maxParticles * 0x44;
     particleBlock = alloc(particlesSize);
     particle = particleBlock;
     MI_CpuFill8(particleBlock, 0, particlesSize);
-    particleIndex = 0;
-    if (maxParticles > 0) {
-        freeParticles = &mgr->mFreeParticles;
-        do {
-            SPLList_PushFront(freeParticles, particle);
-            particleIndex++;
-            particle += 0x44;
-        } while (particleIndex < maxParticles);
+    for (particleIndex = 0; particleIndex < maxParticles; particleIndex++, particle += 0x44) {
+        SPLList_PushFront(&mgr->mFreeParticles, particle);
     }
     mgr->mResources = NULL;
     mgr->mTextures = NULL;
@@ -185,31 +171,19 @@ void SPLManager_LoadResources(struct SPLManager *mgr, void *data) {
 
 s32 SPLManager_UploadTexturesEx(struct SPLManager *mgr, s32 (*vramAlloc)()) {
     s32 index;
-    s32 textureCount;
-    s32 unused;
-    struct ParticleTexture *textures;
     struct ParticleTexture *texture;
     s32 is4x4;
     s32 vramAddr;
     ParticleTextureHeader *textureHeader;
-    s32 currentTextureCount;
 
     GX_BeginLoadTex();
-    index = 0;
-    textureCount = mgr->mTexCount;
-    if (textureCount > 0) {
-        unused = 0;
-        do {
-            textures = mgr->mTextures;
-            texture = &textures[index];
-            textureHeader = texture->mHeader;
-            is4x4 = textureHeader->mImageParam.mFormat == 5;
-            vramAddr = vramAlloc(textureHeader->mTextureSize, is4x4);
-            GX_LoadTex(texture->mHeader->mTextureData, vramAddr, textureHeader->mTextureSize);
-            texture->mTextureVramAddr = vramAddr;
-            index++;
-            currentTextureCount = mgr->mTexCount;
-        } while (index < currentTextureCount);
+    for (index = 0; index < mgr->mTexCount; index++) {
+        texture = &mgr->mTextures[index];
+        textureHeader = texture->mHeader;
+        is4x4 = textureHeader->mImageParam.mFormat == 5;
+        vramAddr = vramAlloc(textureHeader->mTextureSize, is4x4);
+        GX_LoadTex(texture->mHeader->mTextureData, vramAddr, textureHeader->mTextureSize);
+        texture->mTextureVramAddr = vramAddr;
     }
     GX_EndLoadTex();
     return 1;
@@ -218,36 +192,24 @@ s32 SPLManager_UploadTexturesEx(struct SPLManager *mgr, s32 (*vramAlloc)()) {
 s32 SPLManager_UploadPalettesEx(struct SPLManager *mgr, s32 (*vramAlloc)()) {
     s32 index;
     struct ParticleTexture *texture;
-    s32 textureCount;
-    s32 unused;
-    struct ParticleTexture *textures;
     ParticleTextureHeader *textureHeader;
     s32 paletteSize;
     s32 vramAddr;
     s32 isFourColor;
-    s32 currentTextureCount;
 
     GX_BeginLoadTexPltt();
-    index = 0;
-    textureCount = mgr->mTexCount;
-    if (textureCount > 0) {
-        unused = 1;
-        do {
-            textures = mgr->mTextures;
-            vramAddr = 0;
-            texture = &textures[index];
-            textureHeader = texture->mHeader;
-            paletteSize = textureHeader->mPaletteSize;
-            if (paletteSize != 0) {
-                isFourColor = textureHeader->mImageParam.mFormat == 2;
-                vramAddr = vramAlloc(paletteSize, isFourColor);
-                GX_LoadTexPltt((u8 *) texture->mHeader + textureHeader->mPaletteOffset, vramAddr,
-                               textureHeader->mPaletteSize);
-            }
-            texture->mPaletteVramAddr = vramAddr;
-            index++;
-            currentTextureCount = mgr->mTexCount;
-        } while (index < currentTextureCount);
+    for (index = 0; index < mgr->mTexCount; index++) {
+        vramAddr = 0;
+        texture = &mgr->mTextures[index];
+        textureHeader = texture->mHeader;
+        paletteSize = textureHeader->mPaletteSize;
+        if (paletteSize != 0) {
+            isFourColor = textureHeader->mImageParam.mFormat == 2;
+            vramAddr = vramAlloc(paletteSize, isFourColor);
+            GX_LoadTexPltt((u8 *) texture->mHeader + textureHeader->mPaletteOffset, vramAddr,
+                           textureHeader->mPaletteSize);
+        }
+        texture->mPaletteVramAddr = vramAddr;
     }
     GX_EndLoadTexPltt();
     return 1;
@@ -269,10 +231,7 @@ void SPLManager_Update(struct SPLManager *mgr) {
     ParticleResourceHeader *header;
 
     emitter = mgr->mAllocAndEmitters.mActiveEmitters.mFront;
-    if (!emitter) {
-        return;
-    }
-    do {
+    while (emitter != NULL) {
         flags = emitter->mFlags;
         header = emitter->mResource->mHeader;
         next = emitter->mNext;
@@ -290,7 +249,7 @@ void SPLManager_Update(struct SPLManager *mgr) {
             SPLList_PushFront(&mgr->mFreeEmitters, SPLList_Erase(&mgr->mAllocAndEmitters.mActiveEmitters, emitter));
         }
         emitter = next;
-    } while (next);
+    }
 }
 
 void SPLManager_Draw(struct SPLManager *mgr, MtxFx43 *viewMatrix) {
@@ -299,16 +258,13 @@ void SPLManager_Draw(struct SPLManager *mgr, MtxFx43 *viewMatrix) {
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     mgr->mRenderStateViewMatrix = viewMatrix;
     emitter = mgr->mAllocAndEmitters.mActiveEmitters.mFront;
-    if (!emitter) {
-        return;
-    }
-    do {
+    while (emitter != NULL) {
         mgr->mRenderStateEmitter = emitter;
         if (emitter->mHidden == 0) {
             SPLManager_DoDraw(mgr);
         }
         emitter = emitter->mNext;
-    } while (emitter);
+    }
 }
 
 struct ParticleEmitter *SPLManager_CreateEmitter(struct SPLManager *mgr, s32 resourceId, Vec3 *pos) {
@@ -316,7 +272,7 @@ struct ParticleEmitter *SPLManager_CreateEmitter(struct SPLManager *mgr, s32 res
     struct ParticleEmitter *newEmitter;
 
     emitter = NULL;
-    if (mgr->mFreeEmitters.mFront) {
+    if (mgr->mFreeEmitters.mFront != NULL) {
         newEmitter = SPLList_PopFront(&mgr->mFreeEmitters);
         emitter = newEmitter;
         SPLEmitter_Init(newEmitter, &mgr->mResources[resourceId], pos);
@@ -336,7 +292,7 @@ struct ParticleEmitter *CreateEmitterAtOrigin(struct SPLManager *mgr, s32 resour
     Vec3 origin;
 
     emtr = NULL;
-    if (mgr->mFreeEmitters.mFront) {
+    if (mgr->mFreeEmitters.mFront != NULL) {
         pos = (Vec3 *) &origin.x;
         pos->x = 0;
         pos->y = 0;
@@ -356,35 +312,16 @@ struct ParticleEmitter *CreateEmitterAtOrigin(struct SPLManager *mgr, s32 resour
 }
 
 void SPLManager_DeleteEmitter(struct SPLManager *mgr, struct ParticleEmitter *emtr) {
-    struct SPLManager *manager = mgr;
-    struct ParticleEmitter *emitter = emtr;
     struct ParticleInstance *particle;
-    struct ParticleList *freeList;
-    struct ParticleList *particleList;
-    struct ParticleInstance *childParticle;
-    struct ParticleList *freeListForChildren;
-    struct ParticleList *childList;
 
-    particle = SPLList_PopFront(&emitter->mParticles);
-    if (particle != NULL) {
-        freeList = &manager->mFreeParticles;
-        particleList = &emitter->mParticles;
-        do {
-            SPLList_PushFront(freeList, particle);
-            particle = SPLList_PopFront(particleList);
-        } while (particle != NULL);
+    while ((particle = SPLList_PopFront(&emtr->mParticles)) != NULL) {
+        SPLList_PushFront(&mgr->mFreeParticles, particle);
     }
-    childParticle = SPLList_PopFront(&emitter->mChildParticles);
-    if (childParticle != NULL) {
-        freeListForChildren = &manager->mFreeParticles;
-        childList = &emitter->mChildParticles;
-        do {
-            SPLList_PushFront(freeListForChildren, childParticle);
-            childParticle = SPLList_PopFront(childList);
-        } while (childParticle != NULL);
+    while ((particle = SPLList_PopFront(&emtr->mChildParticles)) != NULL) {
+        SPLList_PushFront(&mgr->mFreeParticles, particle);
     }
-    SPLList_Erase(&manager->mAllocAndEmitters.mActiveEmitters, emitter);
-    SPLList_PushFront(&manager->mFreeEmitters, emitter);
+    SPLList_Erase(&mgr->mAllocAndEmitters.mActiveEmitters, emtr);
+    SPLList_PushFront(&mgr->mFreeEmitters, emtr);
 }
 
 void DeleteAllEmitters(struct SPLManager *mgr) {
@@ -392,14 +329,11 @@ void DeleteAllEmitters(struct SPLManager *mgr) {
     struct ParticleEmitter *next;
 
     emtr = mgr->mAllocAndEmitters.mActiveEmitters.mFront;
-    if (!emtr) {
-        return;
-    }
-    do {
+    while (emtr != NULL) {
         next = emtr->mNext;
         SPLManager_DeleteEmitter(mgr, emtr);
         emtr = next;
-    } while (next);
+    }
 }
 
 void EmitParticlesFromFreeList(struct SPLManager *mgr, struct ParticleEmitter *emtr) {

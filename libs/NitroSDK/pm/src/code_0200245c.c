@@ -20,12 +20,12 @@ static inline u32 ReadVblankCount(void) {
 }
 
 void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
-    u32 irq;
-    u32 mask;
-    u32 lcd;
+    u32 enabled;
+    u32 irqMask;
+    u32 lcdPower;
     u32 top;
     u32 bottom;
-    u32 forceOff = 0;
+    u32 forceOff = FALSE;
     u32 dispCnt;
     u32 subDispCnt;
     vu32 vblankCount;
@@ -35,10 +35,10 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
     PMi_ExecuteList(PMi_PreSleepCallbackList);
     ime = reg_OS_IME;
     reg_OS_IME = forceOff;
-    irq = OS_DisableInterrupts();
-    mask = OS_DisableIrqMask(0x3fffff);
+    enabled = OS_DisableInterrupts();
+    irqMask = OS_DisableIrqMask(0x3fffff);
     OS_SetIrqMask(0x40000);
-    OS_RestoreInterrupts(irq);
+    OS_RestoreInterrupts(enabled);
     reg_OS_IME;
     reg_OS_IME = 1;
     if (trigger & 8) {
@@ -53,7 +53,7 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
     }
     dispCnt = reg_GX_DISPCNT;
     subDispCnt = reg_GXS_DB_DISPCNT;
-    lcd = PM_GetLCDPower();
+    lcdPower = PM_GetLCDPower();
     PM_GetBackLight(&top, &bottom);
     PM_SetBackLight(2, 0);
     vblankCount = SYSTEM_WORK_PTR->mVblankCount;
@@ -74,11 +74,11 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
     OS_SpinWait(0x332340);
     if (trigger & 8) {
         if (reg_OS_IF & 0x100000) {
-            forceOff = 1;
+            forceOff = TRUE;
         }
     }
-    if (forceOff == 0) {
-        if (lcd == 1) {
+    if (!forceOff) {
+        if (lcdPower == 1) {
             PMi_SetLCDPower(1, 1, TRUE, FALSE);
             GX_DispOn();
         } else {
@@ -88,11 +88,11 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
         reg_GXS_DB_DISPCNT = subDispCnt;
     }
     OS_DisableInterrupts();
-    OS_SetIrqMask(mask);
-    OS_RestoreInterrupts(irq);
+    OS_SetIrqMask(irqMask);
+    OS_RestoreInterrupts(enabled);
     reg_OS_IME;
     reg_OS_IME = ime;
-    if (forceOff != 0) {
+    if (forceOff) {
         PM_ForceToPowerOff();
     }
     PMi_ExecuteList(PMi_PostSleepCallbackList);

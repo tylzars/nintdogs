@@ -8,14 +8,14 @@ void *GetInitArenaLo(u32 arenaId);
 void OS_SetArenaHi(OSArenaId id, void *newHi);
 
 void OS_InitArena(void) {
-    if (OSi_Initialized != 0) {
+    if (OSi_Initialized) {
         return;
     }
-    OSi_Initialized = 1;
+    OSi_Initialized = TRUE;
     OS_SetArenaHi(0, OS_GetInitArenaHi(0));
     OS_SetArenaLo(0, GetInitArenaLo(0));
-    OS_SetArenaLo(2, 0);
-    OS_SetArenaHi(2, 0);
+    OS_SetArenaLo(2, NULL);
+    OS_SetArenaHi(2, NULL);
     OS_SetArenaHi(3, OS_GetInitArenaHi(3));
     OS_SetArenaLo(3, GetInitArenaLo(3));
     OS_SetArenaHi(4, OS_GetInitArenaHi(4));

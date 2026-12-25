@@ -8,10 +8,10 @@ u32 OSi_AlarmQueue[2];
 OSIrqMask OS_DisableIrqMask(OSIrqMask intr);
 
 void OS_InitAlarm(void) {
-    if (OSi_UseAlarm != 0) {
+    if (OSi_UseAlarm) {
         return;
     }
-    OSi_UseAlarm = 1;
+    OSi_UseAlarm = TRUE;
     OSi_SetTimerReserved(1);
     OSi_AlarmQueue[0] = 0;
     OSi_AlarmQueue[1] = 0;

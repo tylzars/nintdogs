@@ -12,16 +12,16 @@ void MI_SendGXCommandAsync(u32 dmaNo, void *src, u32 commandLength, void (*callb
     u32 enabled;
 
     if (commandLength == 0) {
-        if (callback != 0) {
+        if (callback != NULL) {
             callback(arg);
         }
         return;
     }
-    while (MIi_GXDmaParams.mIsBusy != 0) {
+    while (MIi_GXDmaParams.mIsBusy) {
     }
     while ((((reg_G3X_GXSTAT & 0x7000000) >> 24) & 2) == 0) {
     }
-    MIi_GXDmaParams.mIsBusy = 1;
+    MIi_GXDmaParams.mIsBusy = TRUE;
     MIi_GXDmaParams.mDmaNo = dmaNo;
     MIi_GXDmaParams.mSrc = src;
     MIi_GXDmaParams.mLength = commandLength;

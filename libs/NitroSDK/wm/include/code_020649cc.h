@@ -48,10 +48,12 @@ typedef struct ParentParameter {
     /* 38 */ u8 mUnk_38[0x8];
 } ParentParameter;
 
-s32 MeasureChannel(WirelessMessageCallback callback, u16 b, u16 c, u16 channel, u16 e);
+s32 MeasureChannel(WirelessMessageCallback callback, u16 ccaMode, u16 edThreshold, u16 channel, u16 measureTime);
 s32 StartMPEx(WirelessMessageCallback callback, void *recvBuffer, s32 recvSize, void *sendBuffer, u16 sendSize,
-              u16 csOff, u16 g, u32 h, u32 i, u32 j, u32 k);
-s32 SetMPDataToPortEx(WirelessMessageCallback callback, void *b, void *data, u16 size, u16 aidBits, u16 port, u16 g);
+              u16 mpFreq, u16 defaultRetryCount, u32 minPollBmpMode, u32 singlePacketMode, u32 fixFreqMode,
+              u32 ignoreFatalError);
+s32 SetMPDataToPortEx(WirelessMessageCallback callback, void *arg, void *data, u16 size, u16 aidBits, u16 port,
+                      u16 prio);
 s32 WM_Enable(WirelessMessageCallback callback);
 s32 WM_Disable(WirelessMessageCallback callback);
 s32 WM_PowerOn(WirelessMessageCallback callback);

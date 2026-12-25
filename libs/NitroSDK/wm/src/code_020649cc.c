@@ -13,7 +13,7 @@ void DC_StoreRange(const void *startAddr, u32 nBytes);
 s32 WM_Init(void *wmSysBuf, u16 dmaNo);
 s32 WMi_CheckIdle(void);
 
-s32 MeasureChannel(WirelessMessageCallback callback, u16 b, u16 c, u16 channel, u16 e) {
+s32 MeasureChannel(WirelessMessageCallback callback, u16 ccaMode, u16 edThreshold, u16 channel, u16 measureTime) {
     WMArm9Buf *work;
     u16 *request;
     s32 result;
@@ -26,10 +26,10 @@ s32 MeasureChannel(WirelessMessageCallback callback, u16 b, u16 c, u16 channel, 
     WMi_SetCallbackTable(30, callback);
     request = work->mRequestArea;
     request[0] = 30;
-    request[1] = b;
-    request[2] = c;
+    request[1] = ccaMode;
+    request[2] = edThreshold;
     request[3] = channel;
-    request[4] = e;
+    request[4] = measureTime;
     result = SendWirelessCommand(30, 0);
     if (result == 0) {
         return 2;
@@ -38,7 +38,8 @@ s32 MeasureChannel(WirelessMessageCallback callback, u16 b, u16 c, u16 channel, 
 }
 
 s32 StartMPEx(WirelessMessageCallback callback, void *recvBuffer, s32 recvSize, void *sendBuffer, u16 sendSize,
-              u16 csOff, u16 g, u32 h, u32 i, u32 j, u32 k) {
+              u16 mpFreq, u16 defaultRetryCount, u32 minPollBmpMode, u32 singlePacketMode, u32 fixFreqMode,
+              u32 ignoreFatalError) {
     WMArm9Buf *work;
     s32 result;
 
@@ -71,15 +72,16 @@ s32 StartMPEx(WirelessMessageCallback callback, void *recvBuffer, s32 recvSize, 
         return 6;
     }
     WMi_SetCallbackTable(14, callback);
-    result =
-        SendWirelessCommand(14, 10, recvBuffer, (u32) recvSize >> 1, sendBuffer, (u16) sendSize, csOff, g, h, i, j, k);
+    result = SendWirelessCommand(14, 10, recvBuffer, (u32) recvSize >> 1, sendBuffer, (u16) sendSize, mpFreq,
+                                 defaultRetryCount, minPollBmpMode, singlePacketMode, fixFreqMode, ignoreFatalError);
     if (result == 0) {
         return 2;
     }
     return result;
 }
 
-s32 SetMPDataToPortEx(WirelessMessageCallback callback, void *b, void *data, u16 size, u16 aidBits, u16 port, u16 g) {
+s32 SetMPDataToPortEx(WirelessMessageCallback callback, void *arg, void *data, u16 size, u16 aidBits, u16 port,
+                      u16 prio) {
     WMArm9Buf *work;
     s32 result;
     s32 isParent;
@@ -103,7 +105,7 @@ s32 SetMPDataToPortEx(WirelessMessageCallback callback, void *b, void *data, u16
         childBitmap = status->mConnectedChildren;
         DC_InvalidateRange(&status->mMpReadyBitmap, 2);
     }
-    if (data == 0) {
+    if (data == NULL) {
         return 6;
     }
     if (childBitmap == 0) {
@@ -120,7 +122,7 @@ s32 SetMPDataToPortEx(WirelessMessageCallback callback, void *b, void *data, u16
         return 6;
     }
     DC_StoreRange(data, size);
-    result = SendWirelessCommand(15, 7, data, size, aidBits, port, g, callback, b);
+    result = SendWirelessCommand(15, 7, data, size, aidBits, port, prio, callback, arg);
     if (result == 0) {
         return 2;
     }
@@ -248,11 +250,11 @@ s32 WM_SetParentParameter(WirelessMessageCallback callback, ParentParameter *ppa
     if (result != 0) {
         return result;
     }
-    if (pparaBuf == 0) {
+    if (pparaBuf == NULL) {
         return 6;
     }
     if (pparaBuf->mUserGameInfoLength != 0) {
-        if (pparaBuf->mUserGameInfo == 0) {
+        if (pparaBuf->mUserGameInfo == NULL) {
             return 6;
         }
     }
@@ -275,15 +277,15 @@ s32 WM_SetParentParameter(WirelessMessageCallback callback, ParentParameter *ppa
 
 u32 WmCheckParentParameter(const ParentParameter *param) {
     if (param->mUserGameInfoLength > GAME_INFO_LENGTH_LIMIT) {
-        return 0;
+        return FALSE;
     }
     if (param->mBeaconPeriod < BEACON_PERIOD_MIN || param->mBeaconPeriod > BEACON_PERIOD_MAX) {
-        return 0;
+        return FALSE;
     }
     if (param->mChannel < 1 || param->mChannel > CHANNEL_NUMBER_LIMIT) {
-        return 0;
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
 s32 StartParentEx(WirelessMessageCallback callback, s32 powerSave) {

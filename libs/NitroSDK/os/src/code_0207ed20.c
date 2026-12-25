@@ -2,28 +2,18 @@
 #include "registers.h"
 
 void OSi_EnterDmaCallback(u32 dmaNo, void (*callback)(u32), u32 arg) {
-    u32 savedMask;
-    u32 irqNo;
-    s32 prevMask;
-    OSIrqCallbackInfo *unused;
-    OSIrqCallbackInfo *info;
-    info = OSi_IrqCallbackInfo;
-    info += dmaNo;
-    unused = &OSi_IrqCallbackInfo[dmaNo];
-    irqNo = dmaNo;
-    irqNo += 8;
-    info->mFunc = callback;
+    OSIrqMask irqMask = 1 << (dmaNo + 8);
+
+    OSi_IrqCallbackInfo[dmaNo].mFunc = callback;
     OSi_IrqCallbackInfo[dmaNo].mArg = arg;
-    prevMask = OS_EnableIrqMask(1 << irqNo);
-    savedMask = prevMask;
-    OSi_IrqCallbackInfo[dmaNo].mEnable = savedMask & 1 << irqNo;
+    OSi_IrqCallbackInfo[dmaNo].mEnable = OS_EnableIrqMask(irqMask) & irqMask;
 }
 
 void OSi_EnterTimerCallback(s32 timerNo, void (*callback)(u32), s32 arg) {
     (OSi_IrqCallbackInfo + 4)[timerNo].mFunc = callback;
     (OSi_IrqCallbackInfo + 4)[timerNo].mArg = arg;
     OS_EnableIrqMask(1 << (timerNo + 3));
-    (OSi_IrqCallbackInfo + 4)[timerNo].mEnable = 1;
+    (OSi_IrqCallbackInfo + 4)[timerNo].mEnable = TRUE;
 }
 
 // Writes the interrupt enable mask with interrupts off and returns the previous mask.

@@ -10,7 +10,7 @@ s32 WM_ReadStatus(WMStatus *statusBuf) {
     if (result != 0) {
         return result;
     }
-    if (statusBuf == 0) {
+    if (statusBuf == NULL) {
         return 6;
     }
     DC_InvalidateRange(work->mStatusArea, 0x7b8);

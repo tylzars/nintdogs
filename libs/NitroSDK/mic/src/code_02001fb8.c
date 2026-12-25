@@ -6,11 +6,8 @@ u32 MIC_StartAutoSamplingAsync(MICAutoParam *param, void (*callback)(u32, u32), 
 void MicWaitBusy(void);
 
 u32 MIC_StartAutoSampling(MICAutoParam *param) {
-    u32 b;
-
-    b = MIC_StartAutoSamplingAsync(param, MicGetResultCallback, 0);
-    micWork.mCommonResult = b;
-    if (b == 0) {
+    micWork.mCommonResult = MIC_StartAutoSamplingAsync(param, MicGetResultCallback, 0);
+    if (micWork.mCommonResult == 0) {
         MicWaitBusy();
     }
     return micWork.mCommonResult;

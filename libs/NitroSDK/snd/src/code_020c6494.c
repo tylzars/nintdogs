@@ -13,7 +13,7 @@ void SND_AssignWaveArc(SNDBankData *bank, s32 index, SNDWaveArc *waveArc) {
 
     SNDi_LockMutex();
     oldArc = bank->mWaveArcLink[index].mWaveArc;
-    if (oldArc != 0) {
+    if (oldArc != NULL) {
         if (waveArc == oldArc) {
             SNDi_UnlockMutex();
             return;
@@ -24,7 +24,7 @@ void SND_AssignWaveArc(SNDBankData *bank, s32 index, SNDWaveArc *waveArc) {
             oldArc->mTopLink = bank->mWaveArcLink[index].mNext;
             DC_StoreRange(bank->mWaveArcLink[index].mWaveArc, 0x3c);
         } else {
-            while (cur != 0) {
+            while (cur != NULL) {
                 next = cur->mNext;
                 if (link == next) {
                     break;
@@ -53,16 +53,16 @@ void SND_DestroyBank(SNDBankData *bank) {
     SNDWaveArcLink *next;
 
     SNDi_LockMutex();
-    link = &bank->mWaveArcLink[0];
     for (linkIndex = 0; linkIndex < 4; linkIndex++) {
+        link = &bank->mWaveArcLink[linkIndex];
         waveArchive = bank->mWaveArcLink[linkIndex].mWaveArc;
-        if (waveArchive != 0) {
+        if (waveArchive != NULL) {
             cur = waveArchive->mTopLink;
             if (link == cur) {
                 waveArchive->mTopLink = bank->mWaveArcLink[linkIndex].mNext;
                 DC_StoreRange(waveArchive, 0x3c);
             } else {
-                while (cur != 0) {
+                while (cur != NULL) {
                     next = cur->mNext;
                     if (link == next) {
                         break;
@@ -73,7 +73,6 @@ void SND_DestroyBank(SNDBankData *bank) {
                 DC_StoreRange(cur, 8);
             }
         }
-        link++;
     }
     SNDi_UnlockMutex();
 }
@@ -85,14 +84,12 @@ void SND_DestroyWaveArc(SNDWaveArc *waveArc) {
 
     SNDi_LockMutex();
     cur = waveArc->mTopLink;
-    if (cur != 0) {
-        do {
-            next = cur->mNext;
-            cur->mWaveArc = 0;
-            cur->mNext = 0;
-            DC_StoreRange(cur, 8);
-            cur = next;
-        } while (next != 0);
+    while (cur != NULL) {
+        next = cur->mNext;
+        cur->mWaveArc = NULL;
+        cur->mNext = NULL;
+        DC_StoreRange(cur, 8);
+        cur = next;
     }
     SNDi_UnlockMutex();
 }

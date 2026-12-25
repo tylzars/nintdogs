@@ -4,85 +4,85 @@
 
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 
-s32 IsChunkReceived(WBTPacketBitmap *a, s32 b) {
-    u32 *p;
-    u32 w;
+BOOL IsChunkReceived(WBTPacketBitmap *bitmap, s32 chunkIndex) {
+    u32 *words;
+    u32 word;
 
-    p = a->mBitmap;
-    w = p[b >> 5];
-    if (w & (1 << (b & 31))) {
-        return 1;
+    words = bitmap->mBitmap;
+    word = words[chunkIndex >> 5];
+    if (word & (1 << (chunkIndex & 31))) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void MarkChunkReceived(WBTPacketBitmap *a, s32 b) {
-    a->mCount += 1;
-    a->mCurrent = b;
-    a->mBitmap[b >> 5] |= 1 << (b & 31);
+void MarkChunkReceived(WBTPacketBitmap *bitmap, s32 chunkIndex) {
+    bitmap->mCount++;
+    bitmap->mCurrent = chunkIndex;
+    bitmap->mBitmap[chunkIndex >> 5] |= 1 << (chunkIndex & 31);
 }
 
 s32 WBTi_FindBitmapIndex(WBTPacketBitmap *bitmap) {
-    s32 i;
-    s32 j;
-    s32 k;
-    u32 *p;
-    s32 n;
-    u32 *base;
+    s32 index;
+    s32 startIndex;
+    s32 bitPosition;
+    u32 *wordPtr;
+    s32 total;
+    u32 *bitmapBase;
 
-    i = bitmap->mCurrent + 1;
-    n = bitmap->mTotal;
-    if (i >= n) {
-        i = 0;
+    index = bitmap->mCurrent + 1;
+    total = bitmap->mTotal;
+    if (index >= total) {
+        index = 0;
     }
-    base = bitmap->mBitmap;
-    p = base + (i >> 5);
-    j = i;
-    k = i & 31;
+    bitmapBase = bitmap->mBitmap;
+    wordPtr = bitmapBase + (index >> 5);
+    startIndex = index;
+    bitPosition = index & 31;
     for (;;) {
-        if (*p & (1 << k)) {
-            i++;
-            if (i < n) {
-                k++;
-                if (k > 31) {
-                    k = 0;
-                    p++;
+        if (*wordPtr & (1 << bitPosition)) {
+            index++;
+            if (index < total) {
+                bitPosition++;
+                if (bitPosition > 31) {
+                    bitPosition = 0;
+                    wordPtr++;
                 }
             } else {
-                i = 0;
-                k = 0;
-                p = base;
+                index = 0;
+                bitPosition = 0;
+                wordPtr = bitmapBase;
             }
-            if (i == j) {
+            if (index == startIndex) {
                 break;
             }
         } else {
-            bitmap->mPickedChunkIndex = i;
-            return i;
+            bitmap->mPickedChunkIndex = index;
+            return index;
         }
     }
     return -1;
 }
 
-s32 StoreReceivedChunk(WBTPacketBitmap *a, s32 b, void *c) {
-    s32 s;
-    u8 *d;
-    s32 r;
-    s = WBT_GetPeerPacketLength();
-    d = a->mBuffer;
-    if (b < a->mTotal) {
-        if (b == a->mTotal - 1) {
-            r = a->mLength % s;
-            if (r != 0) {
-                MI_CpuCopy8(c, d + b * s, r);
+BOOL StoreReceivedChunk(WBTPacketBitmap *bitmap, s32 chunkIndex, void *chunkData) {
+    s32 chunkSize;
+    u8 *buffer;
+    s32 remainder;
+    chunkSize = WBT_GetPeerPacketLength();
+    buffer = bitmap->mBuffer;
+    if (chunkIndex < bitmap->mTotal) {
+        if (chunkIndex == bitmap->mTotal - 1) {
+            remainder = bitmap->mLength % chunkSize;
+            if (remainder != 0) {
+                MI_CpuCopy8(chunkData, buffer + chunkIndex * chunkSize, remainder);
             } else {
-                MI_CpuCopy8(c, d + b * s, s);
+                MI_CpuCopy8(chunkData, buffer + chunkIndex * chunkSize, chunkSize);
             }
         } else {
-            MI_CpuCopy8(c, d + b * s, s);
+            MI_CpuCopy8(chunkData, buffer + chunkIndex * chunkSize, chunkSize);
         }
     } else {
-        return 0;
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }

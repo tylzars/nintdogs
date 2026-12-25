@@ -41,23 +41,23 @@ u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
 void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
 
-s32 TrySetNextRequest(WBTCommand *a) {
-    u32 s;
-    WBTCommand *p;
+BOOL TrySetNextRequest(WBTCommand *request) {
+    u32 enabled;
+    WBTCommand *nextRequest;
 
-    s = OS_DisableInterrupts();
+    enabled = OS_DisableInterrupts();
     if (gBlockTransferSetupFlag != TRUE) {
-        OS_RestoreInterrupts(s);
-        return 0;
+        OS_RestoreInterrupts(enabled);
+        return FALSE;
     }
-    p = GetNextRequestAddress();
-    if (p == 0 || p->mCommand != 0) {
-        OS_RestoreInterrupts(s);
-        return 0;
+    nextRequest = GetNextRequestAddress();
+    if (nextRequest == NULL || nextRequest->mCommand != 0) {
+        OS_RestoreInterrupts(enabled);
+        return FALSE;
     }
-    MIi_CpuCopy32(a, &gBlockTransfer.mNextRequest, 156);
-    OS_RestoreInterrupts(s);
-    return 1;
+    MIi_CpuCopy32(request, &gBlockTransfer.mNextRequest, 156);
+    OS_RestoreInterrupts(enabled);
+    return TRUE;
 }
 
 WBTBlockInfoList *gBlockListHead;

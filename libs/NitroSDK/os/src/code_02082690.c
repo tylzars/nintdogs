@@ -30,13 +30,13 @@ void SPLEmitter_Init(struct ParticleEmitter *emtr, struct ParticleResource *res,
     emtr->mEmitInterval = emtr->mResource->mHeader->mEmitInterval;
     emtr->mAlpha = emtr->mResource->mHeader->mAlpha;
     emtr->mUnk_5e = 0;
-    emtr->mPrev = 0;
+    emtr->mPrev = NULL;
     emtr->mNext = emtr->mPrev;
-    emtr->mChildParticles.mFront = 0;
+    emtr->mChildParticles.mFront = NULL;
     emtr->mParticles.mFront = emtr->mChildParticles.mFront;
     emtr->mChildParticles.mCount = 0;
     emtr->mParticles.mCount = emtr->mChildParticles.mCount;
-    emtr->mUpdateCallback = 0;
+    emtr->mUpdateCallback = NULL;
     emtr->mUnk_70 = 0;
     emtr->mUnk_74 = 0;
 }

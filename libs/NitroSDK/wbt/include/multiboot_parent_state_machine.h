@@ -2,7 +2,7 @@
 
 #include "code_0206dc00.h"
 
-s32 IsChunkReceived(WBTPacketBitmap *a, s32 b);
-void MarkChunkReceived(WBTPacketBitmap *a, s32 b);
+BOOL IsChunkReceived(WBTPacketBitmap *bitmap, s32 chunkIndex);
+void MarkChunkReceived(WBTPacketBitmap *bitmap, s32 chunkIndex);
 s32 WBTi_FindBitmapIndex(WBTPacketBitmap *bitmap);
-s32 StoreReceivedChunk(WBTPacketBitmap *a, s32 b, void *c);
+BOOL StoreReceivedChunk(WBTPacketBitmap *bitmap, s32 chunkIndex, void *chunkData);

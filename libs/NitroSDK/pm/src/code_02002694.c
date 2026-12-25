@@ -15,10 +15,10 @@ u32 PM_GetBackLight(u32 *top, u32 *bottom) {
         return result;
     }
     if (top != NULL) {
-        *top = (registerValue & 8) != 0 ? 1 : 0;
+        *top = (registerValue & 8) != 0 ? TRUE : FALSE;
     }
     if (bottom != NULL) {
-        *bottom = (registerValue & 4) != 0 ? 1 : 0;
+        *bottom = (registerValue & 4) != 0 ? TRUE : FALSE;
     }
     return result;
 }

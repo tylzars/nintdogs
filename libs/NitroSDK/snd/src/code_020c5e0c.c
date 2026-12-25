@@ -34,13 +34,13 @@ u32 SND_GetNextInstData(SNDBankData *bank, SNDInstData *inst, SNDInstPos *pos) {
                 inst->mSimple.mKeyAndEnvelope = simple->mKeyAndEnvelope;
                 inst->mSimple.mReleaseAndPan = simple->mReleaseAndPan;
                 pos->mPrgNo++;
-                return 1;
+                return TRUE;
             case INSTRUMENT_KIND_DRUM_SET:
                 drumTable = PTR_AT(InstDrumSet, bank, (entry >> 8));
                 while (pos->mIndex < drumTable->mMax - drumTable->mMin + 1) {
                     *inst = drumTable->mInstOffset[pos->mIndex];
                     pos->mIndex++;
-                    return 1;
+                    return TRUE;
                 }
                 break;
             case INSTRUMENT_KIND_KEY_SPLIT:
@@ -51,14 +51,14 @@ u32 SND_GetNextInstData(SNDBankData *bank, SNDInstData *inst, SNDInstPos *pos) {
                     }
                     *inst = keyTable->mInstOffset[pos->mIndex];
                     pos->mIndex++;
-                    return 1;
+                    return TRUE;
                 }
                 break;
         }
         pos->mPrgNo++;
         pos->mIndex = 0;
     }
-    return 0;
+    return FALSE;
 }
 
 // Returns the number of wave data entries of waveArc.
@@ -85,7 +85,7 @@ void *SND_GetWaveDataAddress(SNDWaveArc *waveArc, u32 index) {
             address = (u8 *) waveArc + entry;
         }
     } else {
-        address = 0;
+        address = NULL;
     }
     SNDi_UnlockMutex();
     return address;

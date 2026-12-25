@@ -25,16 +25,16 @@ void RtcCommonCallback(u32 tag, u32 data, BOOL err) {
     RTCAlarmStatus *alarmStatus;
     RTCCallback callback;
 
-    if (err != 0) {
+    if (err) {
         if (rtcWork.mIndex != 0) {
             rtcWork.mIndex = 0;
         }
         if (rtcWork.mLock != 0) {
-            rtcWork.mLock = 0;
+            rtcWork.mLock = FALSE;
         }
         callback = rtcWork.mCallback;
-        if (callback != 0) {
-            rtcWork.mCallback = 0;
+        if (callback != NULL) {
+            rtcWork.mCallback = NULL;
             callback(RTC_RESULT_FATAL_ERROR, rtcWork.mCallbackArg);
         }
         return;
@@ -42,7 +42,7 @@ void RtcCommonCallback(u32 tag, u32 data, BOOL err) {
     pxiCommand = (data & 0x7f00) >> 8;
     status = data & 0xff;
     if (pxiCommand == 0x30) {
-        if (rtcWork.mInterrupt != 0) {
+        if (rtcWork.mInterrupt != NULL) {
             rtcWork.mInterrupt();
         }
         return;
@@ -124,7 +124,7 @@ void RtcCommonCallback(u32 tag, u32 data, BOOL err) {
                         if (SYSTEM_WORK->mRealTimeClock.mStatus2.mValue.mIntrMode != CLOCK_ALARM_INTR_MODE_ALARM1) {
                             rtcWork.mIndex++;
                             SYSTEM_WORK->mRealTimeClock.mStatus2.mValue.mIntrMode = CLOCK_ALARM_INTR_MODE_ALARM1;
-                            if (RTCi_WriteRawStatus2Async() == 0) {
+                            if (!RTCi_WriteRawStatus2Async()) {
                                 result = RTC_RESULT_SEND_ERROR;
                                 rtcWork.mIndex = 0;
                             }
@@ -133,7 +133,7 @@ void RtcCommonCallback(u32 tag, u32 data, BOOL err) {
                         if (SYSTEM_WORK->mRealTimeClock.mStatus2.mValue.mIntrMode != CLOCK_ALARM_INTR_MODE_NONE) {
                             rtcWork.mIndex++;
                             SYSTEM_WORK->mRealTimeClock.mStatus2.mValue.mIntrMode = CLOCK_ALARM_INTR_MODE_NONE;
-                            if (RTCi_WriteRawStatus2Async() == 0) {
+                            if (!RTCi_WriteRawStatus2Async()) {
                                 result = RTC_RESULT_SEND_ERROR;
                                 rtcWork.mIndex = 0;
                             }
@@ -149,7 +149,7 @@ void RtcCommonCallback(u32 tag, u32 data, BOOL err) {
                         if (SYSTEM_WORK->mRealTimeClock.mStatus2.mValue.mIntr2Mode == 0) {
                             rtcWork.mIndex++;
                             SYSTEM_WORK->mRealTimeClock.mStatus2.mValue.mIntr2Mode = 1;
-                            if (RTCi_WriteRawStatus2Async() == 0) {
+                            if (!RTCi_WriteRawStatus2Async()) {
                                 result = RTC_RESULT_SEND_ERROR;
                                 rtcWork.mIndex = 0;
                             }
@@ -158,7 +158,7 @@ void RtcCommonCallback(u32 tag, u32 data, BOOL err) {
                         if (SYSTEM_WORK->mRealTimeClock.mStatus2.mValue.mIntr2Mode != 0) {
                             rtcWork.mIndex++;
                             SYSTEM_WORK->mRealTimeClock.mStatus2.mValue.mIntr2Mode = 0;
-                            if (RTCi_WriteRawStatus2Async() == 0) {
+                            if (!RTCi_WriteRawStatus2Async()) {
                                 result = RTC_RESULT_SEND_ERROR;
                                 rtcWork.mIndex = 0;
                             }
@@ -196,11 +196,11 @@ void RtcCommonCallback(u32 tag, u32 data, BOOL err) {
         return;
     }
     if (rtcWork.mLock != 0) {
-        rtcWork.mLock = 0;
+        rtcWork.mLock = FALSE;
     }
     callback = rtcWork.mCallback;
-    if (callback != 0) {
-        rtcWork.mCallback = 0;
+    if (callback != NULL) {
+        rtcWork.mCallback = NULL;
         callback(result, rtcWork.mCallbackArg);
     }
 }

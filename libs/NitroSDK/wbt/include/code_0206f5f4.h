@@ -2,5 +2,5 @@
 
 #include "types.h"
 
-void WBT_MpParentRecvHook(u8 *a, s32 b, s32 c);
-u32 WBT_MpChildSendHook(u8 *a, s32 b);
+void WBT_MpParentRecvHook(u8 *packet, s32 size, s32 fromIndex);
+u32 WBT_MpChildSendHook(u8 *buffer, s32 bufferSize);

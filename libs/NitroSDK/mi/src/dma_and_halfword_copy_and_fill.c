@@ -14,13 +14,13 @@ void OS_Terminate(void);
 void MI_DmaCopy32Async(u32 dmaNo, const void *src, void *dest, u32 size, void (*callback)(u32), u32 arg) {
     MIi_CheckDma0SourceAddress(dmaNo, src, size, 0);
     if (size == 0) {
-        if (callback != 0) {
+        if (callback != NULL) {
             callback(arg);
         }
         return;
     }
     MI_WaitDma(dmaNo);
-    if (callback != 0) {
+    if (callback != NULL) {
         OSi_EnterDmaCallback(dmaNo, callback, arg);
         StartDmaTransfer(dmaNo, src, (u32) dest, (size >> 2) | 0xc4000000);
     } else {

@@ -7,16 +7,16 @@ u32 OS_DisableInterrupts(void);
 s32 PXI_SendWordByFifo(s32 fifotag, u32 data, BOOL err);
 u32 OS_RestoreInterrupts(u32 a);
 
-void SendTouchCommand3(u32 a, u32 data) {
+void SendTouchCommand3(u32 command, u32 data) {
     u32 enabled;
-    s32 isSent;
+    BOOL isSent;
 
     enabled = OS_DisableInterrupts();
-    isSent = PXI_SendWordByFifo(6, data | 0x03000300, 0) >= 0 ? 1 : 0;
-    if (isSent == 0) {
+    isSent = PXI_SendWordByFifo(6, data | 0x03000300, FALSE) >= 0;
+    if (!isSent) {
         OS_RestoreInterrupts(enabled);
         gTouchPanelState.mErrorFlags |= 8;
-        if (gTouchPanelState.mCallback != 0) {
+        if (gTouchPanelState.mCallback != NULL) {
             gTouchPanelState.mCallback(3, 4, 0);
         }
     } else {
@@ -28,8 +28,8 @@ void SendTouchCommand3(u32 a, u32 data) {
 
 u32 TP_CalcCalibrateParam(TPCalibrateParam *calibrate, u16 rawX1, u16 rawY1, u16 dx1, u16 dy1, u16 rawX2, u16 rawY2,
                           u16 dx2, u16 dy2) {
-    s32 ryWidth;
-    u32 dyWidth;
+    s32 rawYWidth;
+    u32 dispYWidth;
     s32 value;
     OSIntrMode enabled;
 
@@ -46,14 +46,14 @@ u32 TP_CalcCalibrateParam(TPCalibrateParam *calibrate, u16 rawX1, u16 rawY1, u16
     reg_CP_DIVCNT = 0;
     reg_CP_DIV_NUMER_L = (rawX1 - rawX2) << 8;
     reg_CP_DIV_DENOM = (u32) (dx1 - dx2);
-    ryWidth = rawY1 - rawY2;
-    dyWidth = dy1 - dy2;
+    rawYWidth = rawY1 - rawY2;
+    dispYWidth = dy1 - dy2;
     while (reg_CP_DIVCNT & REG_CP_DIVCNT_BUSY_MASK) {
     }
     value = reg_CP_DIV_RESULT_L;
     reg_CP_DIVCNT = 0;
-    reg_CP_DIV_NUMER_L = ryWidth << 8;
-    reg_CP_DIV_DENOM = dyWidth;
+    reg_CP_DIV_NUMER_L = rawYWidth << 8;
+    reg_CP_DIV_DENOM = dispYWidth;
     if (value >= 0x8000 || value < -0x8000) {
         OS_RestoreInterrupts(enabled);
         return 1;
@@ -84,7 +84,7 @@ u32 TP_CalcCalibrateParam(TPCalibrateParam *calibrate, u16 rawX1, u16 rawY1, u16
 void TP_GetCalibratedPoint(TPData *disp, const TPData *raw) {
     TPiCalibrateParam *calibration;
 
-    if (gTouchPanelState.mCalibrated == 0) {
+    if (!gTouchPanelState.mCalibrated) {
         *disp = *raw;
         return;
     }
@@ -111,8 +111,8 @@ void TP_GetCalibratedPoint(TPData *disp, const TPData *raw) {
 }
 
 void TP_WaitBusy(u32 commandFlgs) {
-    do {
-    } while (gTouchPanelState.mBusyFlags & commandFlgs);
+    while (gTouchPanelState.mBusyFlags & commandFlgs) {
+    }
 }
 
 u32 TP_CheckError(u32 commandFlgs) {

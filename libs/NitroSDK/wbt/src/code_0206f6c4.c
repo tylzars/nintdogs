@@ -123,25 +123,21 @@ void BuildChildPacketUnchecked(u8 *buffer, s32 bufferSize) {
 static inline void ResetBlockTransferState(void (*callback)()) {
     BlockTransfer *transfer;
     s32 i;
-    s32 zero;
     WBTCommand request;
 
     transfer = GetBlockTransfer();
-    i = 0;
-    transfer->mCurrentRequest.mCommand = i;
-    transfer->mCurrentRequest.mTargetBmp = i;
-    transfer->mCurrentRequest.mPeerBmp = i;
-    transfer->mCurrentRequest.mCallback.mHandlerAddress = i;
-    transfer->mCallbackRecord.mCommand = i;
-    transfer->mCallbackRecord.mTargetBmp = i;
-    transfer->mCallbackRecord.mPeerBmp = i;
+    transfer->mCurrentRequest.mCommand = 0;
+    transfer->mCurrentRequest.mTargetBmp = 0;
+    transfer->mCurrentRequest.mPeerBmp = 0;
+    transfer->mCurrentRequest.mCallback.mHandlerAddress = 0;
+    transfer->mCallbackRecord.mCommand = 0;
+    transfer->mCallbackRecord.mTargetBmp = 0;
+    transfer->mCallbackRecord.mPeerBmp = 0;
     transfer->mCallbackRecord.mCallback.mHandler = callback;
-    zero = 0;
-    do {
-        transfer->mEntries[i].mLastCallbackId = zero;
-        i++;
-    } while (i < 0x10);
-    request.mCommand = zero;
+    for (i = 0; i < 16; i++) {
+        transfer->mEntries[i].mLastCallbackId = 0;
+    }
+    request.mCommand = 0;
     TrySetNextRequest(&request);
     ResetRequestId();
 }
@@ -156,7 +152,7 @@ void WBT_InitParent(s32 sendSize, s32 receiveSize, void (*callback)()) {
     }
     gBlockTransferSetupFlag = TRUE;
     WBT_SetOwnAid(0);
-    SetBlockListHead(0);
+    SetBlockListHead(NULL);
     ResetBlockTransferState(callback);
     SetSendChunkSize(sendSize - 0xe);
     SetReceiveChunkSize(receiveSize - 0xe);
@@ -173,7 +169,7 @@ void WBT_InitChild(void (*callback)()) {
     }
     gBlockTransferSetupFlag = TRUE;
     WBT_SetOwnAid(-1);
-    SetBlockListHead(0);
+    SetBlockListHead(NULL);
     ResetBlockTransferState(callback);
     SetSendChunkSize(0);
     SetReceiveChunkSize(0);
@@ -189,8 +185,8 @@ s32 WBT_End(void) {
     }
     gBlockTransferSetupFlag = FALSE;
     WBT_SetOwnAid(-1);
-    SetBlockListHead(0);
-    ResetBlockTransferState(0);
+    SetBlockListHead(NULL);
+    ResetBlockTransferState(NULL);
     SetSendChunkSize(-1);
     SetReceiveChunkSize(-1);
     return OS_RestoreInterrupts(enabled);

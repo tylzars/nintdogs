@@ -19,9 +19,9 @@ u32 OS_GetConsoleType(void) {
 
     if (OSi_ConsoleTypeCache == -1) {
         deviceType = OSi_GetDeviceType();
-        if (OS_IsRunOnEmulator() != 0) {
+        if (OS_IsRunOnEmulator()) {
             consoleType = deviceType | 0x10000000;
-        } else if (OSi_IsRunOnDebugger() != 0) {
+        } else if (OSi_IsRunOnDebugger()) {
             consoleType = deviceType | 0x40000000;
         } else if ((deviceType & 0x1000000) != 0) {
             consoleType = deviceType | 0x20000000;
@@ -33,17 +33,15 @@ u32 OS_GetConsoleType(void) {
     return OSi_ConsoleTypeCache;
 }
 
-// Repeats, each pass between OS_DisableInterrupts and OS_RestoreInterrupts, until OS_UnlockCartridge has been called
-// (it is when OS_TryLockCartridge returns 0). The result has bit 24 set when two words at fixed addresses are
-// 0x544e494e and 0x4f444e45, else bit 25.
+// Bit 24 when the cartridge slot holds a ROM that starts "NINTENDO", bit 25 otherwise; read under the cartridge lock.
 u32 OSi_GetDeviceType(void) {
     u32 deviceType;
-    s32 isDone;
+    BOOL isDone;
     u16 cartLockId;
     s32 lockResult;
     u32 savedInterrupts;
 
-    isDone = 0;
+    isDone = FALSE;
     cartLockId = OS_GetLockID();
     deviceType = 0;
     do {
@@ -58,15 +56,15 @@ u32 OSi_GetDeviceType(void) {
             }
             if (lockResult == 0) {
                 OS_UnlockCartridge(cartLockId);
-                isDone = 1;
+                isDone = TRUE;
             }
         }
         OS_RestoreInterrupts(savedInterrupts);
-    } while (isDone == 0);
+    } while (!isDone);
     return deviceType;
 }
 
-// 1 when a halfword is 1; which of two fixed addresses it is read from depends on whether another halfword is 0.
+// TRUE when the debugger flag halfword is 1; HW_CHECK_DEBUGGER_SW selects which of two buffers holds it.
 u32 OSi_IsRunOnDebugger(void) {
     u16 *address;
 

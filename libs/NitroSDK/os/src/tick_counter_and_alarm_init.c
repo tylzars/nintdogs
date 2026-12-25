@@ -16,10 +16,10 @@ u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
 
 void OS_InitTick(void) {
-    if (OSi_UseTick != 0) {
+    if (OSi_UseTick) {
         return;
     }
-    OSi_UseTick = 1;
+    OSi_UseTick = TRUE;
     OSi_SetTimerReserved(0);
     gTickCount = 0;
     reg_OS_TM0CNT_H = 0;
@@ -27,16 +27,16 @@ void OS_InitTick(void) {
     reg_OS_TM0CNT_H = 0xc1;
     OS_SetIrqFunction(8, (void (*)(u32)) OSi_CountUpTick);
     OS_EnableIrqMask(8);
-    OSi_NeedResetTimer = 0;
+    OSi_NeedResetTimer = FALSE;
 }
 
 void OSi_CountUpTick(void) {
-    gTickCount += 1;
-    if (OSi_NeedResetTimer != 0) {
+    gTickCount++;
+    if (OSi_NeedResetTimer) {
         reg_OS_TM0CNT_H = 0;
         reg_OS_TM0CNT_L = 0;
         reg_OS_TM0CNT_H = 0xc1;
-        OSi_NeedResetTimer = 0;
+        OSi_NeedResetTimer = FALSE;
     }
     OSi_EnterTimerCallback(0, (void (*)(u32)) OSi_CountUpTick, 0);
 }
@@ -49,7 +49,7 @@ u64 OS_GetTick(void) {
     reading.mCounter = reg_OS_TM0CNT_L;
     reading.mOverflowCount = gTickCount & 0xffffffffffffULL;
     if ((reg_OS_IF & 8) != 0 && (reading.mCounter & 0x8000) == 0) {
-        reading.mOverflowCount += 1;
+        reading.mOverflowCount++;
     }
     OS_RestoreInterrupts(enabled);
     return (reading.mOverflowCount << 16) | reading.mCounter;

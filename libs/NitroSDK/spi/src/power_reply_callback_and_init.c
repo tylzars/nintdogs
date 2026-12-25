@@ -24,18 +24,18 @@ void PMi_CommonCallback(u32 tag, u32 data, u32 err) {
 
         value = reply & 0xff;
         buffer = PMi_RegisterBuffer[pxiCommand - 0x70].mBuffer;
-        if (buffer != 0) {
+        if (buffer != NULL) {
             *buffer = value;
         }
-        PMi_RegisterBuffer[pxiCommand - 0x70].mFlag = 1;
+        PMi_RegisterBuffer[pxiCommand - 0x70].mFlag = TRUE;
         reply = 0;
     } else if (pxiCommand == 0x60) {
-        PMi_SyncFlag = 1;
+        PMi_SyncFlag = TRUE;
     } else if (pxiCommand == 0x62) {
-        PMi_SleepEndFlag = 1;
+        PMi_SleepEndFlag = TRUE;
     } else if (pxiCommand == 0x67) {
         work = PMi_Work.mWork;
-        if (work != 0) {
+        if (work != NULL) {
             *work = reply;
         }
         reply = 0;

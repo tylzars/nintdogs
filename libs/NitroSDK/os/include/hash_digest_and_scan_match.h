@@ -4,4 +4,4 @@
 
 struct WirelessScanResult;
 
-s32 IsScanGameInfoMatch(struct WirelessScanResult *a);
+BOOL IsScanGameInfoMatch(struct WirelessScanResult *scanResult);

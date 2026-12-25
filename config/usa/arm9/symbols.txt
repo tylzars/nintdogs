@@ -6827,9 +6827,9 @@ gRandValue kind:data(any) addr:0x0213ca00
 @466 kind:data(any) addr:0x0213cad4 local
 gDispOn kind:data(any) addr:0x0213cad8
 GXi_DmaId kind:data(any) addr:0x0213cadc
-gPrevSentChunkIndex kind:data(any) addr:0x0213cae0
+gLastSentChunkIndex kind:data(any) addr:0x0213cae0
 gLastSentBlockId kind:data(any) addr:0x0213cae4
-gLastSentChunkIndex kind:data(any) addr:0x0213cae8
+gPrevSentChunkIndex kind:data(any) addr:0x0213cae8
 gLastReplyIndex kind:data(any) addr:0x0213caec
 gOwnIndex kind:data(any) addr:0x0213caf0
 NNS_G3dAnmFmtNum kind:data(any) addr:0x0213caf4
@@ -10770,11 +10770,11 @@ sFinishedTag kind:bss addr:0x02156f9c
 sReserveList kind:bss addr:0x02156fa0
 sReserveListEnd kind:bss addr:0x02156fa4
 sFreeListEnd kind:bss addr:0x02156fa8
-sWaitingCommandListQueue kind:bss addr:0x02156fac
+sWaitingCommandListQueueRead kind:bss addr:0x02156fac
 sWaitingCommandListQueueWrite kind:bss addr:0x02156fb0
 sWaitingCommandListCount kind:bss addr:0x02156fb4
 sCurrentTag kind:bss addr:0x02156fb8
-sWaitingCommandListQueueRead kind:bss addr:0x02156fbc
+sWaitingCommandListQueue kind:bss addr:0x02156fbc
 sSharedWork kind:bss addr:0x02156fe0
 sCommandArray kind:bss addr:0x02157260
 sCallbackTable kind:bss addr:0x02158a60

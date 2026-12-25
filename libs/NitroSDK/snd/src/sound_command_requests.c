@@ -62,7 +62,7 @@ void PushCommand_impl(u32 id, u32 firstArg, u32 secondArg, u32 thirdArg, u32 fou
     SNDCommand *command;
 
     command = SND_AllocCommand(1);
-    if (command == 0) {
+    if (command == NULL) {
         return;
     }
     command->mId = id;

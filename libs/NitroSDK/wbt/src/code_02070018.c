@@ -3,15 +3,15 @@
 
 WBTBlockInfoList *GetBlockListHead(void);
 
-WBTBlockInfoList *FindBlockById(u32 a) {
-    WBTBlockInfoList *n;
+WBTBlockInfoList *FindBlockById(u32 blockId) {
+    WBTBlockInfoList *block;
 
-    n = GetBlockListHead();
-    while (n != 0) {
-        if (n->mId == a) {
-            return n;
+    block = GetBlockListHead();
+    while (block != NULL) {
+        if (block->mId == blockId) {
+            return block;
         }
-        n = n->mNext;
+        block = block->mNext;
     }
-    return 0;
+    return NULL;
 }

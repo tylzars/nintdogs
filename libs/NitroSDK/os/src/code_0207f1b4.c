@@ -12,17 +12,17 @@ s32 OSi_DoUnlockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), B
     if (lockID != lockp->mOwnerID) {
         return -2;
     }
-    if (disableFiq != 0) {
+    if (disableFiq) {
         savedIrqState = OS_DisableInterrupts_IrqAndFiq();
     } else {
         savedIrqState = OS_DisableInterrupts();
     }
     lockp->mOwnerID = 0;
-    if (ctrlFuncp != 0) {
+    if (ctrlFuncp != NULL) {
         ctrlFuncp();
     }
     lockp->mLockFlag = 0;
-    if (disableFiq != 0) {
+    if (disableFiq) {
         OS_RestoreInterrupts_IrqAndFiq(savedIrqState);
     } else {
         OS_RestoreInterrupts(savedIrqState);

@@ -9,12 +9,12 @@ void DequeueItem(OSThread *thread, OSMutex *mutex) {
     OSMutex *next = mutex->mNext;
     OSMutex *prev = mutex->mPrev;
 
-    if (next == 0) {
+    if (next == NULL) {
         thread->mMutexQueue.mTail = prev;
     } else {
         next->mPrev = prev;
     }
-    if (prev == 0) {
+    if (prev == NULL) {
         thread->mMutexQueue.mHead = next;
     } else {
         prev->mNext = next;
@@ -25,10 +25,10 @@ OSMutex *PopThreadMutex(OSThread *thread) {
     OSMutex *head = thread->mMutexQueue.mHead;
     OSMutex *next = head->mNext;
 
-    if (next == 0) {
-        thread->mMutexQueue.mTail = 0;
+    if (next == NULL) {
+        thread->mMutexQueue.mTail = NULL;
     } else {
-        next->mPrev = 0;
+        next->mPrev = NULL;
     }
     thread->mMutexQueue.mHead = next;
     return head;
@@ -43,13 +43,13 @@ void InitMessageQueue(OSMessageQueue *queue, OSMessage *buffer, s32 capacity) {
     queue->mCount = 0;
 }
 
-s32 SendMessage(OSMessageQueue *queue, OSMessage message, s32 flags) {
+BOOL SendMessage(OSMessageQueue *queue, OSMessage message, s32 flags) {
     u32 enabled = OS_DisableInterrupts();
 
     while (queue->mCapacity <= queue->mCount) {
         if ((flags & 1) == 0) {
             OS_RestoreInterrupts(enabled);
-            return 0;
+            return FALSE;
         }
         SleepThread(&queue->mFullWaiters);
     }
@@ -57,36 +57,36 @@ s32 SendMessage(OSMessageQueue *queue, OSMessage message, s32 flags) {
     queue->mCount++;
     WakeupThread(&queue->mEmptyWaiters);
     OS_RestoreInterrupts(enabled);
-    return 1;
+    return TRUE;
 }
 
-s32 ReceiveMessage(OSMessageQueue *queue, OSMessage *message, s32 flags) {
+BOOL ReceiveMessage(OSMessageQueue *queue, OSMessage *message, s32 flags) {
     u32 enabled = OS_DisableInterrupts();
 
     while (queue->mCount == 0) {
         if ((flags & 1) == 0) {
             OS_RestoreInterrupts(enabled);
-            return 0;
+            return FALSE;
         }
         SleepThread(&queue->mEmptyWaiters);
     }
-    if (message != 0) {
+    if (message != NULL) {
         *message = queue->mBuffer[queue->mHeadIndex];
     }
     queue->mHeadIndex = (queue->mHeadIndex + 1) % queue->mCapacity;
     queue->mCount--;
     WakeupThread(&queue->mFullWaiters);
     OS_RestoreInterrupts(enabled);
-    return 1;
+    return TRUE;
 }
 
-s32 JamMessage(OSMessageQueue *queue, OSMessage message, s32 flags) {
+BOOL JamMessage(OSMessageQueue *queue, OSMessage message, s32 flags) {
     u32 enabled = OS_DisableInterrupts();
 
     while (queue->mCapacity <= queue->mCount) {
         if ((flags & 1) == 0) {
             OS_RestoreInterrupts(enabled);
-            return 0;
+            return FALSE;
         }
         SleepThread(&queue->mFullWaiters);
     }
@@ -95,5 +95,5 @@ s32 JamMessage(OSMessageQueue *queue, OSMessage message, s32 flags) {
     queue->mCount++;
     WakeupThread(&queue->mEmptyWaiters);
     OS_RestoreInterrupts(enabled);
-    return 1;
+    return TRUE;
 }

@@ -2,25 +2,25 @@
 #include "code_02070054.h"
 
 s32 WBT_AidbitmapToAid(s32 mask) {
-    s32 i;
+    s32 aid;
 
-    for (i = 0; i < 16; i++) {
-        if ((mask >> i) & 1) {
-            return i;
+    for (aid = 0; aid < 16; aid++) {
+        if ((mask >> aid) & 1) {
+            return aid;
         }
     }
     return -1;
 }
 
-s32 WBT_CalcPacketbitmapSize(s32 a) {
-    s32 s;
-    s32 t;
-    s32 u;
-    s32 q;
+s32 WBT_CalcPacketbitmapSize(s32 size) {
+    s32 chunkSize;
+    s32 chunkCount;
+    s32 hasRemainder;
+    s32 quotient;
 
-    s = WBT_GetPeerPacketLength();
-    u = (a % s != 0) ? 1 : 0;
-    q = a / s;
-    t = q + u;
-    return (((t & 31) != 0 ? 1 : 0) + (t >> 5)) * 4;
+    chunkSize = WBT_GetPeerPacketLength();
+    hasRemainder = (size % chunkSize != 0) ? 1 : 0;
+    quotient = size / chunkSize;
+    chunkCount = quotient + hasRemainder;
+    return (((chunkCount & 31) != 0 ? 1 : 0) + (chunkCount >> 5)) * 4;
 }

@@ -9,57 +9,57 @@ void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);
 void MI_CpuFill8(void *dstp, u32 data, u32 size);
-void SetBlockListHead(WBTBlockInfoList *a);
-s32 TrySetNextRequest(WBTCommand *a);
+void SetBlockListHead(WBTBlockInfoList *head);
+BOOL TrySetNextRequest(WBTCommand *request);
 void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
 
 s32 WBT_NumOfRegisteredBlock(void) {
-    WBTBlockInfoList *n;
-    s32 i;
+    WBTBlockInfoList *block;
+    s32 count;
 
-    i = 0;
-    n = GetBlockListHead();
-    while (n != 0) {
-        n = n->mNext;
-        i++;
+    count = 0;
+    block = GetBlockListHead();
+    while (block != NULL) {
+        block = block->mNext;
+        count++;
     }
-    return i;
+    return count;
 }
 
-s32 WBT_RegisterBlock(WBTBlockInfoList *node, u32 blockId, void *userId, void *data, u32 size, u16 permissionBmp) {
-    u32 s;
-    WBTBlockInfoList *t;
+BOOL WBT_RegisterBlock(WBTBlockInfoList *node, u32 blockId, void *userId, void *data, u32 size, u16 permissionBmp) {
+    u32 enabled;
+    WBTBlockInfoList *last;
 
-    s = OS_DisableInterrupts();
-    if (GetBlockListHead() == 0) {
+    enabled = OS_DisableInterrupts();
+    if (GetBlockListHead() == NULL) {
         SetBlockListHead(node);
     } else {
-        t = GetBlockListHead();
-        while (t->mNext != 0) {
-            t = t->mNext;
+        last = GetBlockListHead();
+        while (last->mNext != NULL) {
+            last = last->mNext;
         }
-        t->mNext = node;
+        last->mNext = node;
     }
-    if (data == 0) {
+    if (data == NULL) {
         node->mBlockType = 1;
     } else {
         node->mDataPtr = data;
         node->mBlockType = 0;
     }
-    node->mNext = 0;
+    node->mNext = NULL;
     node->mId = blockId;
     node->mBlockSize = size;
     node->mPermissionBmp = permissionBmp;
-    if (userId != 0) {
+    if (userId != NULL) {
         MI_CpuCopy8(userId, node->mUserId, 32);
     } else {
         MI_CpuFill8(node->mUserId, 0, 32);
     }
-    OS_RestoreInterrupts(s);
-    return 1;
+    OS_RestoreInterrupts(enabled);
+    return TRUE;
 }
 
-s32 TryRequestBlockCount(s32 targetBitmap, u32 messageHandler) {
+BOOL TryRequestBlockCount(s32 targetBitmap, u32 messageHandler) {
     WBTCommand request;
 
     request.mTargetBmp = targetBitmap;
@@ -68,7 +68,7 @@ s32 TryRequestBlockCount(s32 targetBitmap, u32 messageHandler) {
     return TrySetNextRequest(&request);
 }
 
-s32 TryRequestBlockNode(s32 targetBitmap, s32 blockId, void *bufferTable, u32 messageHandler) {
+BOOL TryRequestBlockNode(s32 targetBitmap, s32 blockId, void *bufferTable, u32 messageHandler) {
     WBTCommand request;
 
     request.mData.mGet.mBlockId = blockId;
@@ -80,8 +80,8 @@ s32 TryRequestBlockNode(s32 targetBitmap, s32 blockId, void *bufferTable, u32 me
     return TrySetNextRequest(&request);
 }
 
-s32 TryRequestBlockData(s32 targetBitmap, s32 blockId, void *bufferTable, s32 blockSize, void *bitmapTable,
-                        u32 messageHandler) {
+BOOL TryRequestBlockData(s32 targetBitmap, s32 blockId, void *bufferTable, s32 blockSize, void *bitmapTable,
+                         u32 messageHandler) {
     WBTCommand request;
 
     request.mData.mGet.mBlockId = blockId;

@@ -7,23 +7,23 @@ void ClearThreadWakeBits(void) {
 }
 
 void OS_SetIrqFunction(OSIrqMask intrBit, void (*function)(u32)) {
-    s32 i;
+    s32 irqNo;
     OSIrqCallbackInfo *info;
 
-    for (i = 0; i < 22; i++, intrBit >>= 1) {
+    for (irqNo = 0; irqNo < 22; irqNo++, intrBit >>= 1) {
         if ((intrBit & 1) != 0) {
-            info = 0;
-            if (i >= 8 && i <= 11) {
-                info = &OSi_IrqCallbackInfo[i - 8];
-            } else if (i >= 3 && i <= 6) {
-                info = &OSi_IrqCallbackInfo[i + 1];
+            info = NULL;
+            if (irqNo >= 8 && irqNo <= 11) {
+                info = &OSi_IrqCallbackInfo[irqNo - 8];
+            } else if (irqNo >= 3 && irqNo <= 6) {
+                info = &OSi_IrqCallbackInfo[irqNo + 1];
             } else {
-                ((void (**)(u32)) OS_IRQTable)[i] = function;
+                ((void (**)(u32)) OS_IRQTable)[irqNo] = function;
             }
-            if (info != 0) {
+            if (info != NULL) {
                 info->mFunc = function;
                 info->mArg = 0;
-                info->mEnable = 1;
+                info->mEnable = TRUE;
             }
         }
     }

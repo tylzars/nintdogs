@@ -33,15 +33,10 @@ void SPLManager_DrawParticles(struct SPLManager *mgr) {
             break;
     }
     textureFunc = header->mFlags.mHasTextureAnim ? (void (*)()) SPLUtil_SetTexture : (void (*)()) SPLUtil_SetTextureNop;
-    particle = emitter->mParticles.mFront;
-    if (particle == NULL) {
-        return;
-    }
-    do {
+    for (particle = emitter->mParticles.mFront; particle != NULL; particle = particle->mNext) {
         textureFunc(&mgr->mTextures[particle->mTextureIndex]);
         drawFunc(mgr, particle);
-        particle = particle->mNext;
-    } while (particle != NULL);
+    }
 }
 
 void SPLManager_DrawChildParticles(struct SPLManager *mgr) {
@@ -72,14 +67,9 @@ void SPLManager_DrawChildParticles(struct SPLManager *mgr) {
             drawFunc = SPLDraw_Child_DirectionalBillboard;
             break;
     }
-    particle = emitter->mChildParticles.mFront;
-    if (!particle) {
-        return;
-    }
-    do {
+    for (particle = emitter->mChildParticles.mFront; particle != NULL; particle = particle->mNext) {
         drawFunc(mgr, particle);
-        particle = particle->mNext;
-    } while (particle);
+    }
 }
 
 void SPLManager_DoDraw(struct SPLManager *mgr) {
@@ -104,29 +94,19 @@ void EmitParticlesWrapper(struct ParticleEmitter *emtr, struct ParticleList *lis
 }
 
 void SPLUtil_SetCylinderEmitterDir(struct ParticleEmitter *emtr, Vec3 *pointA, Vec3 *pointB) {
-    s32 sumX;
-    s32 sumY;
-    s32 sumZ;
-    s32 distance;
-    Vec3 *directionRef;
     Vec3 direction;
 
     if ((u32) (emtr->mResource->mHeader->mFlags.mEmitShape - 6) > 1) {
         return;
     }
-    sumX = pointB->x + pointA->x;
-    emtr->mPosition.x = sumX / 2;
-    sumY = pointB->y + pointA->y;
-    emtr->mPosition.y = sumY / 2;
-    sumZ = pointB->z + pointA->z;
-    emtr->mPosition.z = sumZ / 2;
-    distance = VEC_Distance(pointA, pointB);
-    emtr->mHalfLength = distance / 2;
-    directionRef = &direction;
+    emtr->mPosition.x = (pointB->x + pointA->x) / 2;
+    emtr->mPosition.y = (pointB->y + pointA->y) / 2;
+    emtr->mPosition.z = (pointB->z + pointA->z) / 2;
+    emtr->mHalfLength = VEC_Distance(pointA, pointB) / 2;
     direction.x = pointB->x - pointA->x;
     direction.y = pointB->y - pointA->y;
     direction.z = pointB->z - pointA->z;
-    VEC_Normalize(directionRef, directionRef);
+    VEC_Normalize(&direction, &direction);
     emtr->mDirection.x = direction.x;
     emtr->mDirection.y = direction.y;
     emtr->mDirection.z = direction.z;

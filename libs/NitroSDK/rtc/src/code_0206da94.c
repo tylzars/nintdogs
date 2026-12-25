@@ -26,21 +26,21 @@ BOOL RTCi_WriteRawStatus2Async(void) {
 
 // Sends command number command on tag 5; TRUE when the FIFO took the word.
 BOOL RtcSendPxiCommand(u32 command) {
-    return PXI_SendWordByFifo(5, (command << 8) & 0x7f00, 0) >= 0;
+    return PXI_SendWordByFifo(5, (command << 8) & 0x7f00, FALSE) >= 0;
 }
 
 void RTC_Init(void) {
     if (gRtcInitialized != 0) {
         return;
     }
-    gRtcInitialized = 1;
-    rtcWork.mLock = 0;
-    rtcWork.mCallback = 0;
+    gRtcInitialized = TRUE;
+    rtcWork.mLock = FALSE;
+    rtcWork.mCallback = NULL;
     rtcWork.mInterrupt = 0;
     rtcWork.mBuffer[0] = 0;
     rtcWork.mBuffer[1] = 0;
     PXI_Init();
-    while (PXI_IsCallbackReady(5, 1) == 0) {
+    while (!PXI_IsCallbackReady(5, 1)) {
     }
     PXI_SetFifoRecvCallback(5, RtcCommonCallback);
 }
@@ -53,7 +53,7 @@ s32 GetDateAndTimeAsync(void *date, void *time, RTCCallback callback, void *call
         OS_RestoreInterrupts(enabled);
         return RTC_RESULT_BUSY;
     }
-    rtcWork.mLock = 1;
+    rtcWork.mLock = TRUE;
     OS_RestoreInterrupts(enabled);
     rtcWork.mSequence = 2;
     rtcWork.mIndex = 0;
@@ -61,7 +61,7 @@ s32 GetDateAndTimeAsync(void *date, void *time, RTCCallback callback, void *call
     rtcWork.mBuffer[1] = time;
     rtcWork.mCallback = callback;
     rtcWork.mCallbackArg = callbackArg;
-    if (SendReadDateTimeCommand() != 0) {
+    if (SendReadDateTimeCommand()) {
         return RTC_RESULT_SUCCESS;
     }
     return RTC_RESULT_SEND_ERROR;

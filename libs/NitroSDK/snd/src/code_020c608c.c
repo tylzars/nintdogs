@@ -13,12 +13,12 @@ BOOL ReadBankInstData(SNDBankData *bank, s32 prgNo, s32 key, SNDInstData *inst) 
     u32 instOffset;
 
     if (prgNo < 0) {
-        return 0;
+        return FALSE;
     }
     SNDi_LockMutex();
     if (prgNo >= bank->mInstCount) {
         SNDi_UnlockMutex();
-        return 0;
+        return FALSE;
     }
     instOffset = bank->mInstOffset[prgNo];
     inst->mType = instOffset;
@@ -39,7 +39,7 @@ BOOL ReadBankInstData(SNDBankData *bank, s32 prgNo, s32 key, SNDInstData *inst) 
             maxKey = drumSet->mMax;
             if (key < minKey || key > maxKey) {
                 SNDi_UnlockMutex();
-                return 0;
+                return FALSE;
             }
             *inst = drumSet->mInstOffset[key - minKey];
             break;
@@ -50,7 +50,7 @@ BOOL ReadBankInstData(SNDBankData *bank, s32 prgNo, s32 key, SNDInstData *inst) 
                 i++;
                 if (i >= KEY_SPLIT_ARRAY_LENGTH) {
                     SNDi_UnlockMutex();
-                    return 0;
+                    return FALSE;
                 }
             }
             *inst = keySplit->mInstOffset[i];
@@ -58,10 +58,10 @@ BOOL ReadBankInstData(SNDBankData *bank, s32 prgNo, s32 key, SNDInstData *inst) 
         case 0:
         default:
             SNDi_UnlockMutex();
-            return 0;
+            return FALSE;
     }
     SNDi_UnlockMutex();
-    return 1;
+    return TRUE;
 }
 
 // Writes an instrument into the bank at the given program and key.
@@ -75,12 +75,12 @@ BOOL WriteBankInstData(SNDBankData *bank, s32 prgNo, s32 key, SNDInstData *inst)
     u32 instOffset;
 
     if (prgNo < 0) {
-        return 0;
+        return FALSE;
     }
     SNDi_LockMutex();
     if (prgNo >= bank->mInstCount) {
         SNDi_UnlockMutex();
-        return 0;
+        return FALSE;
     }
     instOffset = bank->mInstOffset[prgNo];
     switch (instOffset & 0xff) {
@@ -99,7 +99,7 @@ BOOL WriteBankInstData(SNDBankData *bank, s32 prgNo, s32 key, SNDInstData *inst)
             maxKey = drumSet->mMax;
             if (key < minKey || key > maxKey) {
                 SNDi_UnlockMutex();
-                return 0;
+                return FALSE;
             }
             drumSet->mInstOffset[key - minKey] = *inst;
             break;
@@ -110,7 +110,7 @@ BOOL WriteBankInstData(SNDBankData *bank, s32 prgNo, s32 key, SNDInstData *inst)
                 i++;
                 if (i >= KEY_SPLIT_ARRAY_LENGTH) {
                     SNDi_UnlockMutex();
-                    return 0;
+                    return FALSE;
                 }
             }
             keySplit->mInstOffset[i] = *inst;
@@ -118,9 +118,9 @@ BOOL WriteBankInstData(SNDBankData *bank, s32 prgNo, s32 key, SNDInstData *inst)
         case 0:
         default:
             SNDi_UnlockMutex();
-            return 0;
+            return FALSE;
     }
     SNDi_UnlockMutex();
     DC_StoreRange(bank, bank->mFileSize);
-    return 1;
+    return TRUE;
 }
