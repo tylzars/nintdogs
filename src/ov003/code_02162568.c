@@ -364,7 +364,7 @@ void SetDogScatteredViewSpot(struct DogObject *dog) {
     dog->mMoveTargetPos.z += MUL_FIXED12_ROUNDED(distance, rightZ);
     targetZ = dog->mMoveTargetPos.z;
     targetX = dog->mMoveTargetPos.x;
-    distance = gField->mUnk_0c - MUL_FIXED12_ROUNDED(GetDogScale(dog), 0x14cc);
+    distance = gField->mRadius - MUL_FIXED12_ROUNDED(GetDogScale(dog), 0x14cc);
     if (MUL_FIXED12_ROUNDED(targetX, targetX) + MUL_FIXED12_ROUNDED(targetZ, targetZ) <=
         MUL_FIXED12_ROUNDED(distance, distance)) {
         return;

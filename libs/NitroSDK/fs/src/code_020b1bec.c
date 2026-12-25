@@ -169,14 +169,14 @@ BOOL AddFloorPush(Vec3 *pos, s32 floorY, Vec3 *push) {
 
 // Radius of the circle items are kept inside
 s32 ComputeItemWallRadius(u32 activeFrames, s32 itemRadius) {
-    struct Unk02159e78B *field;
+    struct Field *field;
     s32 doubled;
     s32 fieldRadius;
     s32 shrink;
     s32 wallRadius;
 
     field = gField;
-    fieldRadius = field->mUnk_0c;
+    fieldRadius = field->mRadius;
     wallRadius = fieldRadius + 0x1b34;
     if (itemRadius < 0x800) {
         doubled = itemRadius << 1;

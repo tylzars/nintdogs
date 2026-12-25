@@ -1722,7 +1722,7 @@ struct Unk020c7c48W {
     /* 8c */ Unk02085d14 *mUnk_8c;
     /* 90 */ NNSG2dPaletteData *mUnk_90;
     /* 94 */ void *mUnk_94;
-    /* 98 */ struct Unk020ca3a8 mUnk_98;
+    /* 98 */ struct ModelRes mUnk_98;
     /* b0 */ s32 mUnk_b0;
     /* b4 */ s32 mUnk_b4;
     /* b8 */ s32 mUnk_b8;
@@ -1804,7 +1804,7 @@ void SetDogSaveData(s16 dogIndex, struct DogSaveData *saveData);
 struct Unk0204474c *GetDogTrickPatternEntry(s32 dogIndex, s32 trickIndex);
 s32 GetBreedTailAngle(s32 breed, s32 row, s32 col);
 void GetFlatViewDirection(void *out);
-struct Unk0200c360 *GetDogWanderPoint(void);
+struct WanderPoint *GetDogWanderPoint(void);
 void SetAllDogOnceFlags(s32 unused);
 BOOL func_02044878(void);
 

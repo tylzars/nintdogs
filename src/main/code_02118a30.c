@@ -36,7 +36,7 @@
 #include "main/code_020ca670.h"
 #include "main/code_021181ac.h"
 
-struct Unk0214a3d0 gPhotoFramePhysicsParams[1] = {
+struct ItemPhysicsParams gPhotoFramePhysicsParams[1] = {
     {{-0x52, 0x666, 0x666, 0x800, 0x99a},
      0x19a,
      0x4b0,
@@ -49,7 +49,7 @@ struct Unk0214a3d0 gPhotoFramePhysicsParams[1] = {
      2,
      0},
 };
-struct Unk0214a3d0 gDiamondPhysicsParams[1] = {
+struct ItemPhysicsParams gDiamondPhysicsParams[1] = {
     {{-0x52, 0x666, 0x99a, 0x666, 0x99a},
      0xcd,
      0x148,
@@ -62,7 +62,7 @@ struct Unk0214a3d0 gDiamondPhysicsParams[1] = {
      0,
      2},
 };
-struct Unk0214a3d0 gGoldPhysicsParams[1] = {
+struct ItemPhysicsParams gGoldPhysicsParams[1] = {
     {{-0x52, 0x666, 0x666, 0x800, 0x99a},
      0x4cd,
      0x578,
@@ -75,7 +75,7 @@ struct Unk0214a3d0 gGoldPhysicsParams[1] = {
      1,
      2},
 };
-struct Unk0214a3d0 gTBearPhysicsParams[1] = {
+struct ItemPhysicsParams gTBearPhysicsParams[1] = {
     {{-0x52, 0x666, 0x666, 0x800, 0x99a},
      0x4cd,
      0x960,
@@ -88,7 +88,7 @@ struct Unk0214a3d0 gTBearPhysicsParams[1] = {
      1,
      2},
 };
-struct Unk0214a3d0 gCameraPhysicsParams[1] = {
+struct ItemPhysicsParams gCameraPhysicsParams[1] = {
     {{-0x52, 0x666, 0x666, 0x800, 0x99a},
      0x4cd,
      0x578,
@@ -101,7 +101,7 @@ struct Unk0214a3d0 gCameraPhysicsParams[1] = {
      1,
      2},
 };
-struct Unk0214a3d0 gMeteoPhysicsParams[1] = {
+struct ItemPhysicsParams gMeteoPhysicsParams[1] = {
     {{-0x29, 0x99a, 0x99a, 0x800, 0xf33},
      0x4cd,
      0xb33,
@@ -114,7 +114,7 @@ struct Unk0214a3d0 gMeteoPhysicsParams[1] = {
      1,
      2},
 };
-struct Unk0214a3d0 gMoaiPhysicsParams[1] = {
+struct ItemPhysicsParams gMoaiPhysicsParams[1] = {
     {{-0x7b, 0x666, 0x666, 0x800, 0x99a},
      0x4cd,
      0x7d0,
@@ -127,7 +127,7 @@ struct Unk0214a3d0 gMoaiPhysicsParams[1] = {
      1,
      2},
 };
-struct Unk0214a3d0 gTissuePhysicsParams[1] = {
+struct ItemPhysicsParams gTissuePhysicsParams[1] = {
     {{-0x4a, 0x666, 0x666, 0x800, 0x99a},
      0x4cd,
      0x7d0,
@@ -144,7 +144,7 @@ u8 gDollLlegNodeName[] = "Lleg";
 u8 gDollRarmNodeName[] = "Rarm";
 u8 gDollSklRootNodeName[] = "skl_root";
 u8 gDollLarmNodeName[] = "Larm";
-struct Unk0214a3d0 gShoeBPhysicsParams[1] = {
+struct ItemPhysicsParams gShoeBPhysicsParams[1] = {
     {{-82, 0x4cd, 0x666, 0x666, 0x666},
      0x19a,
      0x960,
@@ -156,7 +156,7 @@ struct Unk0214a3d0 gShoeBPhysicsParams[1] = {
      {0, 0, 0},
      1,
      2}};
-struct Unk0214a3d0 gShoeAPhysicsParams[1] = {
+struct ItemPhysicsParams gShoeAPhysicsParams[1] = {
     {{-82, 0x99a, 0x99a, 0x99a, 0x99a},
      0x4cd,
      0x708,
@@ -170,7 +170,7 @@ struct Unk0214a3d0 gShoeAPhysicsParams[1] = {
      2}};
 u8 gDollNeckNodeName[] = "neck";
 struct PhysicsItemHeldParams gPhysicsItemHeldParams = {{0, 0, 0, 1, 1, 0x4ce}};
-struct Unk0214a3d0 gBoxIAPhysicsParams[1] = {
+struct ItemPhysicsParams gBoxIAPhysicsParams[1] = {
     {{-82, 0x666, 0x666, 0x19a, 0x99a},
      0x4cd,
      0x960,
@@ -182,7 +182,7 @@ struct Unk0214a3d0 gBoxIAPhysicsParams[1] = {
      {0, 0, 0},
      1,
      2}};
-struct Unk0214a3d0 gBoxIBPhysicsParams[1] = {
+struct ItemPhysicsParams gBoxIBPhysicsParams[1] = {
     {{-82, 0x666, 0x666, 0x19a, 0x99a},
      0x4cd,
      0x4b0,
@@ -194,7 +194,7 @@ struct Unk0214a3d0 gBoxIBPhysicsParams[1] = {
      {0, 0, 0},
      1,
      2}};
-struct Unk0214a3d0 gBottlePhysicsParams[1] = {
+struct ItemPhysicsParams gBottlePhysicsParams[1] = {
     {{-82, 0x666, 0x666, 0x333, 0x99a},
      0x4cd,
      0x4b0,
@@ -206,7 +206,7 @@ struct Unk0214a3d0 gBottlePhysicsParams[1] = {
      {0, 0, 0},
      0,
      2}};
-struct Unk0214a3d0 gShoeCPhysicsParams[1] = {
+struct ItemPhysicsParams gShoeCPhysicsParams[1] = {
     {{-82, 0x4cd, 0x666, 0x666, 0x99a},
      0x19a,
      0x960,
@@ -218,7 +218,7 @@ struct Unk0214a3d0 gShoeCPhysicsParams[1] = {
      {0, 0, 0},
      1,
      2}};
-struct Unk0214a3d0 gBoneDPhysicsParams[1] = {
+struct ItemPhysicsParams gBoneDPhysicsParams[1] = {
     {{-82, 0x99a, 0x99a, 0x4cd, 0x99a},
      0x4cd,
      0x708,
@@ -230,7 +230,7 @@ struct Unk0214a3d0 gBoneDPhysicsParams[1] = {
      {0, 0, 0},
      0,
      0}};
-struct Unk0214a3d0 gBoneCPhysicsParams[1] = {
+struct ItemPhysicsParams gBoneCPhysicsParams[1] = {
     {{-82, 0x99a, 0x99a, 0x4cd, 0x99a},
      0x4cd,
      0x708,
@@ -243,11 +243,11 @@ struct Unk0214a3d0 gBoneCPhysicsParams[1] = {
      0,
      0}};
 u8 gDollRlegNodeName[] = "Rleg";
-struct Unk0214a388 gDollNodeLengths[2] = {
+struct DollNodeLengths gDollNodeLengths[2] = {
     {{0, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000}},
     {{0, 0x2000, 0x2000, 0x2000, 0x2000, 0x2000}},
 };
-struct Unk0214a3d0 gTwigPhysicsParams[1] = {
+struct ItemPhysicsParams gTwigPhysicsParams[1] = {
     {{-82, 0x800, 0x99a, 0x4cd, 0x99a},
      0x4cd,
      0x708,
@@ -260,7 +260,7 @@ struct Unk0214a3d0 gTwigPhysicsParams[1] = {
      0,
      0}};
 struct DollHeldParams gDollHeldParams = {{0, 0, 0, 1, 1, 0x4ce}};
-struct Unk0214a3d0 gBoxICPhysicsParams[1] = {
+struct ItemPhysicsParams gBoxICPhysicsParams[1] = {
     {{-82, 0x666, 0x666, 0x19a, 0x99a},
      0x4cd,
      0x4b0,
@@ -272,7 +272,7 @@ struct Unk0214a3d0 gBoxICPhysicsParams[1] = {
      {0, 0, 0},
      1,
      2}};
-struct Unk0214a3d0 gShoeDPhysicsParams[1] = {
+struct ItemPhysicsParams gShoeDPhysicsParams[1] = {
     {{-82, 0x666, 0x666, 0x666, 0x99a},
      0x4cd,
      0x708,
@@ -284,7 +284,7 @@ struct Unk0214a3d0 gShoeDPhysicsParams[1] = {
      {0, 0, 0},
      1,
      2}};
-struct Unk0214a3d0 gItemPhysicsParams[1] = {
+struct ItemPhysicsParams gItemPhysicsParams[1] = {
     {{-82, 0x99a, 0x99a, 0x4cd, 0x99a},
      0x4cd,
      0x708,
@@ -299,7 +299,7 @@ struct Unk0214a3d0 gItemPhysicsParams[1] = {
 u8 *gDollNodeNames[6] = {
     gDollSklRootNodeName, gDollLarmNodeName, gDollRarmNodeName, gDollLlegNodeName, gDollRlegNodeName, gDollNeckNodeName,
 };
-struct Unk0214a3d0 gShuttlePhysicsParams[1] = {
+struct ItemPhysicsParams gShuttlePhysicsParams[1] = {
     {{-20, 0x666, 0x666, 0x19a, 0x99a},
      0x800,
      0xaf0,
@@ -311,7 +311,7 @@ struct Unk0214a3d0 gShuttlePhysicsParams[1] = {
      {0, 0, 0},
      1,
      2}};
-struct Unk0214a3d0 gShoeEPhysicsParams[1] = {
+struct ItemPhysicsParams gShoeEPhysicsParams[1] = {
     {{-0x52, 0x666, 0x666, 0x666, 0x99a},
      0x4cd,
      0x708,
@@ -324,7 +324,7 @@ struct Unk0214a3d0 gShoeEPhysicsParams[1] = {
      1,
      2},
 };
-struct Unk0214a3d0 gBoneBPhysicsParams[1] = {
+struct ItemPhysicsParams gBoneBPhysicsParams[1] = {
     {{-82, 0x99a, 0x99a, 0x4cd, 0x99a},
      0x4cd,
      0x708,
@@ -336,7 +336,7 @@ struct Unk0214a3d0 gBoneBPhysicsParams[1] = {
      {0, 0, 0},
      0,
      0}};
-struct Unk0214a3d0 gEarthPhysicsParams[1] = {
+struct ItemPhysicsParams gEarthPhysicsParams[1] = {
     {{-0x52, 0x666, 0x666, 0x800, 0x99a},
      0x4cd,
      0x7d0,
@@ -350,7 +350,7 @@ struct Unk0214a3d0 gEarthPhysicsParams[1] = {
      2},
 };
 // The rest of the item physics table, from the row of BookA on.
-struct Unk0214a3d0 gItemPhysicsParamsFromBookA[12] = {
+struct ItemPhysicsParams gItemPhysicsParamsFromBookA[12] = {
     {{-0x52, 0x666, 0x666, 0x666, 0x99a},
      0x19a,
      0x578,
@@ -555,19 +555,19 @@ void EnterPhysicsItemState(struct ItemObject *object) {
 
 void BouncePhysicsItemOffDog(struct ItemObject *item, Vec3 *push) {
     struct Unk0210d688 *v1 = item->mWork;
-    BounceItemOffDog(item, push, v1->mUnk_00->mUnk_00[3]);
+    BounceItemOffDog(item, push, v1->mUnk_00->mMotionParams[3]);
 }
 
 void BouncePhysicsItemOnFloor(struct ItemObject *item, Vec3 *push, struct Unk020b114cB *restRotation) {
-    struct Unk0214a3d0 *params;
+    struct ItemPhysicsParams *params;
 
     params = GetItemPhysicsWork_inline(item)->mUnk_00;
-    BounceAndSettleItem(item, push, restRotation, params->mUnk_00[1], params->mUnk_00[4], 0);
+    BounceAndSettleItem(item, push, restRotation, params->mMotionParams[1], params->mMotionParams[4], 0);
 }
 
 void BouncePhysicsItemOffWall(struct ItemObject *item, Vec3 *push) {
-    struct Unk0214a3d0 **v1 = item->mWork;
-    BounceItemOffWall(item, push, (*v1)->mUnk_00[2], 0);
+    struct ItemPhysicsParams **v1 = item->mWork;
+    BounceItemOffWall(item, push, (*v1)->mMotionParams[2], 0);
 }
 
 void CatchOrFreePhysicsItemOnDogTouch(struct ItemObject *item, s32 dogIndex) {
@@ -614,13 +614,14 @@ void UpdateHeldPhysicsItem(struct ItemObject *item) {
 }
 
 void UpdateDraggedPhysicsItem(struct ItemObject *item) {
-    struct Unk0214a3d0 *params;
+    struct ItemPhysicsParams *params;
     struct Unk02111dac *work;
 
     work = item->mWork;
     params = work->mUnk_00;
-    DragOrThrowItem(item, params->mUnk_30[6], params->mUnk_30[7], params->mUnk_30[8], params->mUnk_30[9],
-                    params->mUnk_30[10], 4);
+    DragOrThrowItem(item, params->mFaceThrowRollParams[6], params->mFaceThrowRollParams[7],
+                    params->mFaceThrowRollParams[8], params->mFaceThrowRollParams[9], params->mFaceThrowRollParams[10],
+                    4);
     TurnShuttleAround(item);
     CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
                 ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BouncePhysicsItemOffDog, NULL,
@@ -642,9 +643,9 @@ void UpdatePhysicsItemFlight(struct ItemObject *item) {
 
     work = item->mWork;
     pos = &item->mMotion.mPos;
-    item->mMotion.mVelocity.y += work->mUnk_00->mUnk_00[0];
+    item->mMotion.mVelocity.y += work->mUnk_00->mMotionParams[0];
     VEC_Add(pos, &item->mMotion.mVelocity, pos);
-    RollItem(item, work->mUnk_00->mUnk_30[11]);
+    RollItem(item, work->mUnk_00->mFaceThrowRollParams[11]);
     xAxisZ = item->mMotion.mRotation.mRows[0].z;
     xAxisY = item->mMotion.mRotation.mRows[0].y;
     xAxis.x = item->mMotion.mRotation.mRows[0].x;
@@ -1000,7 +1001,7 @@ void InitDollItem(void *object, s32 *heap, s32 kind, s32 physicsRow, s32 dollKin
         }
     }
     rowIndex = physicsRow;
-    work->mNodeLengths = gDollNodeLengths[dollKind].mUnk_00;
+    work->mNodeLengths = gDollNodeLengths[dollKind].mLengths;
     work->mPhysicsParams = GetItemPhysicsParams(rowIndex);
     ApplyItemPhysicsParams(physicsRow, object);
     item->mModelObject.mModelFlags |= 0x10;
@@ -1055,19 +1056,19 @@ void EnterDollState(struct ItemObject *object) {
 
 void BounceDollOffDog(struct ItemObject *item, Vec3 *push) {
     struct Unk0210d688 *v1 = item->mWork;
-    BounceItemOffDog(item, push, v1->mUnk_00->mUnk_00[3]);
+    BounceItemOffDog(item, push, v1->mUnk_00->mMotionParams[3]);
 }
 
 void BounceDollOnFloor(struct ItemObject *item, Vec3 *push, struct Unk020b114cB *restRotation) {
-    struct Unk0214a3d0 *params;
+    struct ItemPhysicsParams *params;
 
     params = GetItemPhysicsWork_inline(item)->mUnk_00;
-    BounceAndSettleItem(item, push, restRotation, params->mUnk_00[1], params->mUnk_00[4], 0);
+    BounceAndSettleItem(item, push, restRotation, params->mMotionParams[1], params->mMotionParams[4], 0);
 }
 
 void BounceDollOffWall(struct ItemObject *item, Vec3 *push) {
-    struct Unk0214a3d0 **v1 = item->mWork;
-    BounceItemOffWall(item, push, (*v1)->mUnk_00[2], 0);
+    struct ItemPhysicsParams **v1 = item->mWork;
+    BounceItemOffWall(item, push, (*v1)->mMotionParams[2], 0);
 }
 
 void CatchOrFreeDollOnDogTouch(struct ItemObject *item, s32 dogIndex) {
@@ -1089,9 +1090,9 @@ void UpdateDollFlight(struct ItemObject *item) {
 
     work = item->mWork;
     pos = &item->mMotion.mPos;
-    item->mMotion.mVelocity.y += work->mPhysicsParams->mUnk_00[0];
+    item->mMotion.mVelocity.y += work->mPhysicsParams->mMotionParams[0];
     VEC_Add(pos, &item->mMotion.mVelocity, pos);
-    RollItem(item, work->mPhysicsParams->mUnk_30[11]);
+    RollItem(item, work->mPhysicsParams->mFaceThrowRollParams[11]);
     xAxisZ = item->mMotion.mRotation.mRows[0].z;
     xAxisY = item->mMotion.mRotation.mRows[0].y;
     xAxis.x = item->mMotion.mRotation.mRows[0].x;
@@ -1130,7 +1131,7 @@ void CollideDoll(struct ItemObject *item) {
 
 void UpdateDollState(struct ItemObject *item) {
     s32 state;
-    struct Unk0214a3d0 *params;
+    struct ItemPhysicsParams *params;
     struct ItemHeldParams *heldParamsPtr;
     struct ItemHeldParams heldParams;
     struct DollWork *work;
@@ -1143,8 +1144,9 @@ void UpdateDollState(struct ItemObject *item) {
         case 3:
             work = item->mWork;
             params = work->mPhysicsParams;
-            DragOrThrowItem(item, params->mUnk_30[6], params->mUnk_30[7], params->mUnk_30[8], params->mUnk_30[9],
-                            params->mUnk_30[10], 4);
+            DragOrThrowItem(item, params->mFaceThrowRollParams[6], params->mFaceThrowRollParams[7],
+                            params->mFaceThrowRollParams[8], params->mFaceThrowRollParams[9],
+                            params->mFaceThrowRollParams[10], 4);
             CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
                         ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceDollOffDog, NULL,
                         BounceDollOnFloor, (s32(*)()) BounceDollOffWall, CatchOrFreeDollOnDogTouch);

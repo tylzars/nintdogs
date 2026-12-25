@@ -31,7 +31,7 @@
 
 void UpdateAgilityCamera(struct AgilityCamera *camera, struct FieldCamera *out) {
     s32 state;
-    struct Unk020b8774B view;
+    struct CameraView view;
 
     state = camera->mState;
     switch (state) {

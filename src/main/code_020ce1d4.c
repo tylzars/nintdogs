@@ -61,35 +61,35 @@ struct OptionSettings *GetOwnerStatus(void) {
     return &gSaveData->mMainData->mOwnerStatus;
 }
 
-static inline void SetSenderUnlock(struct Unk020ce1d4 *entry, struct Unk020c8d14 *sender, u8 *mac, s32 source,
+static inline void SetSenderUnlock(struct UnlockEntry *entry, struct ProfileId *sender, u8 *mac, s32 source,
                                    s32 index) {
     s16 i;
     volatile u16 zero;
 
     if (sender) {
-        entry->mUnk_00 = *sender;
+        entry->mSenderId = *sender;
     } else {
         zero = 0;
         MIi_CpuClear16(zero, entry, 8);
     }
     for (i = 0; i < 6; i++) {
         if (mac) {
-            entry->mUnk_08[i] = mac[i];
+            entry->mSenderMac[i] = mac[i];
         } else {
-            entry->mUnk_08[i] = 0;
+            entry->mSenderMac[i] = 0;
         }
     }
-    entry->mUnk_0e = source;
-    entry->mUnk_0f = index;
+    entry->mSource = source;
+    entry->mItemIndex = index;
 }
 
-static inline s32 DoesSenderMacMatch(const struct Unk020ce1d4 *entry, const u8 *mac) {
+static inline s32 DoesSenderMacMatch(const struct UnlockEntry *entry, const u8 *mac) {
     BOOL same;
     s16 i;
 
     same = TRUE;
     for (i = 0; i < 6; i++) {
-        if (entry->mUnk_08[i] != mac[i]) {
+        if (entry->mSenderMac[i] != mac[i]) {
             same = FALSE;
             break;
         }
@@ -98,18 +98,19 @@ static inline s32 DoesSenderMacMatch(const struct Unk020ce1d4 *entry, const u8 *
 }
 
 // FALSE when a filled unlock entry already holds this sender id or MAC address.
-s32 IsNewUnlockSender(struct Unk020c8d14 *sender, u8 *mac) {
+s32 IsNewUnlockSender(struct ProfileId *sender, u8 *mac) {
     BOOL isNew;
     s16 i;
     BOOL known;
-    struct Unk020ce1d4 *entry;
+    struct UnlockEntry *entry;
 
     isNew = TRUE;
     for (i = 0; i < 0x14; i++) {
         entry = &gSaveData->mMainData->mUnlocks[i];
         known = FALSE;
-        if (entry->mUnk_0e != 0) {
-            if ((sender->mUnk_00 == entry->mUnk_00.mUnk_00 && sender->mUnk_04 == entry->mUnk_00.mUnk_04) ||
+        if (entry->mSource != 0) {
+            if ((sender->mFirstWord == entry->mSenderId.mFirstWord &&
+                 sender->mSecondWord == entry->mSenderId.mSecondWord) ||
                 DoesSenderMacMatch(entry, mac)) {
                 known = TRUE;
             }
@@ -122,9 +123,9 @@ s32 IsNewUnlockSender(struct Unk020c8d14 *sender, u8 *mac) {
     return isNew;
 }
 
-s32 AddItemAndUnlock(struct Unk020c8d14 *sender, u8 *mac, u16 itemId, s32 source) {
+s32 AddItemAndUnlock(struct ProfileId *sender, u8 *mac, u16 itemId, s32 source) {
     const struct ItemKey *item;
-    struct Unk020ce1d4 *entry;
+    struct UnlockEntry *entry;
     BOOL added;
     s16 i;
     struct ItemKey key;
@@ -133,7 +134,7 @@ s32 AddItemAndUnlock(struct Unk020c8d14 *sender, u8 *mac, u16 itemId, s32 source
     for (i = 0; i < 0x14; i++) {
         item = &data_02131554[i];
         entry = &gSaveData->mMainData->mUnlocks[i];
-        if (item->mKind == 4 && item->mItemId == (s16) itemId && entry->mUnk_0e == 0) {
+        if (item->mKind == 4 && item->mItemId == (s16) itemId && entry->mSource == 0) {
             added = TRUE;
             SetSenderUnlock(entry, sender, mac, source, i);
             break;
@@ -145,10 +146,10 @@ s32 AddItemAndUnlock(struct Unk020c8d14 *sender, u8 *mac, u16 itemId, s32 source
     return added;
 }
 
-s32 AddSenderKindUnlock(struct Unk020c8d14 *sender, u8 *mac, s32 senderKind, s32 source) {
+s32 AddSenderKindUnlock(struct ProfileId *sender, u8 *mac, s32 senderKind, s32 source) {
     u16 itemId;
     const struct ItemKey *item;
-    struct Unk020ce1d4 *entry;
+    struct UnlockEntry *entry;
     BOOL added;
     s16 i;
     s32 addedId;
@@ -173,7 +174,7 @@ s32 AddSenderKindUnlock(struct Unk020c8d14 *sender, u8 *mac, s32 senderKind, s32
         for (i = 0; i < 0x14; i++) {
             item = &data_02131554[i];
             entry = &gSaveData->mMainData->mUnlocks[i];
-            if (item->mKind == 3 && item->mItemId == (s16) itemId && entry->mUnk_0e == 0) {
+            if (item->mKind == 3 && item->mItemId == (s16) itemId && entry->mSource == 0) {
                 added = TRUE;
                 SetSenderUnlock(entry, sender, mac, source, i);
                 addedId = item->mItemId;
@@ -187,15 +188,15 @@ s32 AddSenderKindUnlock(struct Unk020c8d14 *sender, u8 *mac, s32 senderKind, s32
     return added;
 }
 
-struct Unk020ce1d4 *FindNewUnlock(void) {
-    struct Unk020ce1d4 *found;
+struct UnlockEntry *FindNewUnlock(void) {
+    struct UnlockEntry *found;
     s16 i;
-    struct Unk020ce1d4 *entry;
+    struct UnlockEntry *entry;
 
     found = NULL;
     entry = gSaveData->mMainData->mUnlocks;
     for (i = 0; i < 0x14; i++, entry++) {
-        if (entry->mUnk_0e != 0 && entry->mUnk_0f >= 0) {
+        if (entry->mSource != 0 && entry->mItemIndex >= 0) {
             found = entry;
             break;
         }
@@ -203,11 +204,11 @@ struct Unk020ce1d4 *FindNewUnlock(void) {
     return found;
 }
 
-const struct ItemKey *GetUnlockItem(struct Unk020ce1d4 *entry) {
+const struct ItemKey *GetUnlockItem(struct UnlockEntry *entry) {
     s32 index;
     const struct ItemKey *item;
 
-    index = entry->mUnk_0f;
+    index = entry->mItemIndex;
     item = NULL;
     if (index >= 0) {
         item = &data_02131554[index];

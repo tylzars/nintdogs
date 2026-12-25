@@ -24,8 +24,8 @@ static inline void UpdateDogState361To364_inline(struct DogObject *dog, s32 pose
     IncrementDogTrickHeldFrames(dog);
     touchedSpot = GetDogTouchedSpot(dog);
     UpdateDogTapCameraReset(dog, touchedSpot);
-    dog->mCounters.mUnk_1c = 1;
-    dog->mCounters.mUnk_1e = 0;
+    dog->mCounters.mOffPointFrames = 1;
+    dog->mCounters.mTouchMoveLevel = 0;
     if (touchedSpot != 0) {
         dog->mUnk_b9 = TRUE;
     } else {
@@ -237,9 +237,9 @@ void UpdateDogTrickState(struct DogObject *dog, s32 pose, s32 trickId, s32 varia
     sidePoint = &(&dog->mTouchPoints[2])[(s16) side];
     squaredScale = MUL_FIXED12_ROUNDED_S64(otherScale, scale);
     if (IsTouchHeldNear(gDogFieldControl, sidePoint, MUL_FIXED12_ROUNDED(squaredScale, 0xcd)) == 0) {
-        dog->mCounters.mUnk_1c++;
+        dog->mCounters.mOffPointFrames++;
     } else {
-        dog->mCounters.mUnk_1c = 0;
+        dog->mCounters.mOffPointFrames = 0;
     }
     control = data_02159e94;
     moveY = control->mTouchMoveY;
@@ -251,11 +251,11 @@ void UpdateDogTrickState(struct DogObject *dog, s32 pose, s32 trickId, s32 varia
         moveX = -moveX;
     }
     if (moveX + moveY > 2) {
-        dog->mCounters.mUnk_1e++;
+        dog->mCounters.mTouchMoveLevel++;
     } else {
-        movingLevel = dog->mCounters.mUnk_1e;
+        movingLevel = dog->mCounters.mTouchMoveLevel;
         if (movingLevel != 0) {
-            dog->mCounters.mUnk_1e = movingLevel - 1;
+            dog->mCounters.mTouchMoveLevel = movingLevel - 1;
         }
     }
     step = dog->mStep;
@@ -289,7 +289,7 @@ void UpdateDogTrickState(struct DogObject *dog, s32 pose, s32 trickId, s32 varia
     }
     if (isCommanded != 0) {
         dog->mTrickHeldFrames++;
-        if (dog->mCounters.mUnk_1c != 0) {
+        if (dog->mCounters.mOffPointFrames != 0) {
             return;
         }
         if (side == 0) {
@@ -305,7 +305,7 @@ void UpdateDogTrickState(struct DogObject *dog, s32 pose, s32 trickId, s32 varia
     if (dog->mStateFrames <= 1) {
         return;
     }
-    if (dog->mCounters.mUnk_1c == 0) {
+    if (dog->mCounters.mOffPointFrames == 0) {
         if (side == 0) {
             SetDogState(dog, (s16) (pose + 0x199));
             return;

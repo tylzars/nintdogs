@@ -9,28 +9,28 @@
 struct ItemObject;
 struct Unk020b114cB;
 struct ItemHeldParams;
-struct Unk0214a388;
+struct DollNodeLengths;
 struct DollHeldParams;
-struct Unk0214a3d0;
+struct ItemPhysicsParams;
 
 struct DollHeldParams {
     /* 0 */ struct ItemHeldParams mParams;
 };
 
 extern u8 *gDollNodeNames[];
-extern struct Unk0214a388 gDollNodeLengths[];
+extern struct DollNodeLengths gDollNodeLengths[];
 extern struct DollHeldParams gDollHeldParams;
-extern struct Unk0214a3d0 gShoeEPhysicsParams[];
-extern struct Unk0214a3d0 gEarthPhysicsParams[];
-extern struct Unk0214a3d0 gTissuePhysicsParams[];
-extern struct Unk0214a3d0 gMoaiPhysicsParams[];
-extern struct Unk0214a3d0 gMeteoPhysicsParams[];
-extern struct Unk0214a3d0 gCameraPhysicsParams[];
-extern struct Unk0214a3d0 gTBearPhysicsParams[];
-extern struct Unk0214a3d0 gGoldPhysicsParams[];
-extern struct Unk0214a3d0 gDiamondPhysicsParams[];
-extern struct Unk0214a3d0 gPhotoFramePhysicsParams[];
-extern struct Unk0214a3d0 gItemPhysicsParamsFromBookA[];
+extern struct ItemPhysicsParams gShoeEPhysicsParams[];
+extern struct ItemPhysicsParams gEarthPhysicsParams[];
+extern struct ItemPhysicsParams gTissuePhysicsParams[];
+extern struct ItemPhysicsParams gMoaiPhysicsParams[];
+extern struct ItemPhysicsParams gMeteoPhysicsParams[];
+extern struct ItemPhysicsParams gCameraPhysicsParams[];
+extern struct ItemPhysicsParams gTBearPhysicsParams[];
+extern struct ItemPhysicsParams gGoldPhysicsParams[];
+extern struct ItemPhysicsParams gDiamondPhysicsParams[];
+extern struct ItemPhysicsParams gPhotoFramePhysicsParams[];
+extern struct ItemPhysicsParams gItemPhysicsParamsFromBookA[];
 
 void UpdateDollState(struct ItemObject *item);
 void CollideDoll(struct ItemObject *item);
@@ -63,20 +63,20 @@ struct PhysicsItemHeldParams {
 };
 
 extern struct PhysicsItemHeldParams gPhysicsItemHeldParams;
-extern struct Unk0214a3d0 gItemPhysicsParams[];
-extern struct Unk0214a3d0 gBoneBPhysicsParams[];
-extern struct Unk0214a3d0 gBoneCPhysicsParams[];
-extern struct Unk0214a3d0 gBoneDPhysicsParams[];
-extern struct Unk0214a3d0 gTwigPhysicsParams[];
-extern struct Unk0214a3d0 gShuttlePhysicsParams[];
-extern struct Unk0214a3d0 gBoxIAPhysicsParams[];
-extern struct Unk0214a3d0 gBoxIBPhysicsParams[];
-extern struct Unk0214a3d0 gBoxICPhysicsParams[];
-extern struct Unk0214a3d0 gBottlePhysicsParams[];
-extern struct Unk0214a3d0 gShoeAPhysicsParams[];
-extern struct Unk0214a3d0 gShoeBPhysicsParams[];
-extern struct Unk0214a3d0 gShoeCPhysicsParams[];
-extern struct Unk0214a3d0 gShoeDPhysicsParams[];
+extern struct ItemPhysicsParams gItemPhysicsParams[];
+extern struct ItemPhysicsParams gBoneBPhysicsParams[];
+extern struct ItemPhysicsParams gBoneCPhysicsParams[];
+extern struct ItemPhysicsParams gBoneDPhysicsParams[];
+extern struct ItemPhysicsParams gTwigPhysicsParams[];
+extern struct ItemPhysicsParams gShuttlePhysicsParams[];
+extern struct ItemPhysicsParams gBoxIAPhysicsParams[];
+extern struct ItemPhysicsParams gBoxIBPhysicsParams[];
+extern struct ItemPhysicsParams gBoxICPhysicsParams[];
+extern struct ItemPhysicsParams gBottlePhysicsParams[];
+extern struct ItemPhysicsParams gShoeAPhysicsParams[];
+extern struct ItemPhysicsParams gShoeBPhysicsParams[];
+extern struct ItemPhysicsParams gShoeCPhysicsParams[];
+extern struct ItemPhysicsParams gShoeDPhysicsParams[];
 
 void InitShoeDItem(struct ItemObject *item, NNSFndHeapHandle heap);
 void InitShoeCItem(struct ItemObject *item, NNSFndHeapHandle heap);

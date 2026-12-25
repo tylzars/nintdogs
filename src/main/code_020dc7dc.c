@@ -698,7 +698,7 @@ void UpdateFieldControl(struct FieldControl *control) {
             side.x = -forward.z;
             side.y = 0;
             side.z = forward.x;
-            planeDistance = 0x2008 - gField->mUnk_0c;
+            planeDistance = 0x2008 - gField->mRadius;
             planeOffset.x = MUL_FIXED12_ROUNDED_S64(forward.x, planeDistance);
             planeOffset.y = MUL_FIXED12_ROUNDED_S64(forward.y, planeDistance);
             planeOffset.z = MUL_FIXED12_ROUNDED_S64(forward.z, planeDistance);
@@ -1319,7 +1319,7 @@ BOOL TryLeaveIdleField(struct FieldControl *control) {
 s32 GetDiscThrowDistance(void) {
     struct FieldControl *control;
     s32 itemIndex;
-    struct Unk02159e78B *field;
+    struct Field *field;
     s32 v4;
     struct ItemObject *item;
     s32 distance;
@@ -1330,7 +1330,7 @@ s32 GetDiscThrowDistance(void) {
     if (control->mCatchKind == -2) {
         itemIndex = control->mItemIndex;
         field = gField;
-        v4 = field->mUnk_0c;
+        v4 = field->mRadius;
         v8 = func_020dc900_enum;
         item = GetItemOrNull_inline(itemIndex);
         if (!item) {
@@ -1340,7 +1340,7 @@ s32 GetDiscThrowDistance(void) {
             return v8;
         }
         itemPos = item->mMotion.mPos;
-        distance = v4 + field->mUnk_10 - itemPos.z;
+        distance = v4 + field->mOffsetZ - itemPos.z;
         if (distance < 0) {
             distance = 0;
         }
@@ -1350,7 +1350,7 @@ s32 GetDiscThrowDistance(void) {
 }
 
 s32 ComputeDiscCatchPoints(s32 catchKind, s32 *rankOut, s32 *distanceOut) {
-    struct Unk02159e78B *field;
+    struct Field *field;
     s32 itemIndex;
     s16 points;
     s32 distance;
@@ -1364,7 +1364,7 @@ s32 ComputeDiscCatchPoints(s32 catchKind, s32 *rankOut, s32 *distanceOut) {
     itemIndex = data_02159e94->mItemIndex;
     points = 0;
     distance = 0;
-    v5 = field->mUnk_0c;
+    v5 = field->mRadius;
     if (itemIndex < 0 || gItemManager->mItemCount <= itemIndex) {
         item = NULL;
     } else {
@@ -1372,7 +1372,7 @@ s32 ComputeDiscCatchPoints(s32 catchKind, s32 *rankOut, s32 *distanceOut) {
     }
     if (item && item->mStatus.mState != 3) {
         b0 = item->mMotion.mPos;
-        distance = v5 + field->mUnk_10 - b0.z;
+        distance = v5 + field->mOffsetZ - b0.z;
         if (distance < 0) {
             distance = 0;
         }

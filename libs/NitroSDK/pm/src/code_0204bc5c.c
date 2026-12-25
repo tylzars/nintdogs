@@ -61,7 +61,7 @@ void UpdateDogFlee(struct DogObject *dog, s32 picksOwnLook, s32 canRunStraight) 
         GetDogHeadPos(other, &dog->mFaceTargetPos);
         posX = dog->mPos.x;
         posZ = dog->mPos.z;
-        radius = gField->mUnk_0c;
+        radius = gField->mRadius;
         radiusSquared = MUL_FIXED12_ROUNDED(radius, radius);
         xOffset = otherPos.x - posX;
         zOffset = otherPos.z - posZ;

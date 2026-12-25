@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct FieldCamera;
-struct Unk020b8774B;
+struct CameraView;
 struct CameraPathData;
 struct CameraPathKey;
 struct CameraPath;
@@ -13,9 +13,9 @@ struct CameraPath;
 #define CAMERA_PATH_HERMITE 2
 #define CAMERA_PATH_BSPLINE 3
 #define CAMERA_PATH_CATMULL_ROM 4
-void ApplyCameraView(struct Unk020b8774B *view, struct FieldCamera *fieldCamera);
+void ApplyCameraView(struct CameraView *view, struct FieldCamera *fieldCamera);
 s32 PrintCameraPathDebug(void *path, s32 line);
-void GetCameraPathView(struct CameraPath *path, struct Unk020b8774B *view);
+void GetCameraPathView(struct CameraPath *path, struct CameraView *view);
 void ComputeCameraPathView(struct CameraPath *path);
 void ComputeCatmullRomPathView(struct CameraPath *path);
 void ComputeBSplinePathView(struct CameraPath *path);

@@ -7,8 +7,8 @@
 
 struct FieldCamera;
 struct EaseFunctions;
-struct Unk020b89fc;
-struct Unk020b8774B;
+struct DogCamera;
+struct CameraView;
 struct EaseFunctions {
     /* 0 */ s32 (*mLinear)(s32);
     /* 4 */ s32 (*mSineIn)(s32);
@@ -23,4 +23,4 @@ struct EaseFunctions {
 
 extern struct EaseFunctions gEaseFunctions;
 
-void UpdateDogCamera(struct Unk020b89fc *camera, struct FieldCamera *fieldCamera);
+void UpdateDogCamera(struct DogCamera *camera, struct FieldCamera *fieldCamera);

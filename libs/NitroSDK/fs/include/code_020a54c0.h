@@ -16,11 +16,11 @@
 #define FIELD_CAMERA_CONTROL_WALK 9
 
 struct Motion;
-struct Unk020b8774B;
+struct CameraView;
 struct ItemCamera;
 struct CameraOrbitAngles;
 struct TitleCamera;
-struct Unk020b89fc;
+struct DogCamera;
 struct WalkCamera;
 struct CameraPath;
 struct CameraPathData;
@@ -34,21 +34,21 @@ struct CameraPath {
     /* 04 */ s32 mKeyFrames;
     /* 08 */ s32 mKeyIndex;
     /* 0c */ s32 mInterpolation;
-    /* 10 */ struct Unk020b8774B mView;
+    /* 10 */ struct CameraView mView;
     /* 38 */ struct CameraPathData *mFirstData;
 };
 
 struct TitleCamera {
     /* 00 */ u16 mState;
     /* 02 */ u8 pad_02[0x2];
-    /* 04 */ struct Unk020b8774B mView;
+    /* 04 */ struct CameraView mView;
     /* 2c */ struct CameraPath mPath;
     /* 68 */ struct CameraPathData *mSecondData;
     /* 6c */ s32 mBlendTimer;
 };
 
 struct ItemCamera {
-    /* 00 */ struct Unk020b8774B mView;
+    /* 00 */ struct CameraView mView;
     /* 28 */ s32 mState;
 };
 
@@ -56,8 +56,8 @@ struct AgilityCamera {
     /* 00 */ s32 mState;
     /* 04 */ u16 mOrbitAngle;
     /* 06 */ u8 pad_06[0x2];
-    /* 08 */ struct Unk020b8774B mFollowView;
-    /* 30 */ struct Unk020b8774B mCloseView;
+    /* 08 */ struct CameraView mFollowView;
+    /* 30 */ struct CameraView mCloseView;
     /* 58 */ s32 mUseCloseView;
     /* 5c */ s16 mDogIndex;
     /* 5e */ u8 pad_5e[0x2];
@@ -65,7 +65,7 @@ struct AgilityCamera {
 
 struct DogShowCamera {
     /* 00 */ s32 mState;
-    /* 04 */ struct Unk020b8774B mView;
+    /* 04 */ struct CameraView mView;
     /* 2c */ u8 mShotStep;
     /* 2d */ u8 pad_2d[0x3];
     /* 30 */ s32 mUnk_30;
@@ -79,7 +79,7 @@ struct DogShowCamera {
 };
 
 struct WalkCamera {
-    /* 00 */ struct Unk020b8774B mView;
+    /* 00 */ struct CameraView mView;
     /* 28 */ s16 mViewKind;
     /* 2a */ u8 pad_2a[0x2];
 };
@@ -97,7 +97,7 @@ struct FieldCamera {
     /* 082 */ s16 mNextControl;
     /* 084 */ s16 mControl;
     /* 086 */ u16 mPrevControl;
-    /* 088 */ struct Unk020b89fc mDogCamera;
+    /* 088 */ struct DogCamera mDogCamera;
     /* 100 */ struct CameraOrbitAngles mUnk_100;
     /* 108 */ u8 mUnk_108[0x3c];
     /* 144 */ struct TitleCamera mTitleCamera;

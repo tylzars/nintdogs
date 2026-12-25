@@ -54,7 +54,7 @@ void InitOpeningCamera(struct CameraPath *path) {
 }
 
 void UpdateOpeningCamera(struct CameraPath *path, struct FieldCamera *fieldCamera) {
-    struct Unk020b8774B view;
+    struct CameraView view;
 
     IncrementCameraPathFrame(path);
     ComputeCameraPathView(path);
@@ -70,7 +70,7 @@ void PrintOpeningCameraDebug(struct CameraPath *path, s32 line) {
     IsCameraPathAtEnd(path);
 }
 
-void SetupDogCameraMode3(struct Unk020b89fc *camera) {
+void SetupDogCameraMode3(struct DogCamera *camera) {
     struct DogCameraMode3State *modeState;
 
     modeState = &camera->mUnk_60B;
@@ -81,7 +81,7 @@ void SetupDogCameraMode3(struct Unk020b89fc *camera) {
     modeState->mPrevState = DOG_CAMERA_MODE3_DOGS;
 }
 
-void UpdateDogCameraMode3(struct Unk020b89fc *camera) {
+void UpdateDogCameraMode3(struct DogCamera *camera) {
     struct DogCameraMode3State *modeState;
     s32 state;
 
@@ -90,8 +90,8 @@ void UpdateDogCameraMode3(struct Unk020b89fc *camera) {
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
     if (IsAnyItemAwaitOrDrag() != 0) {
         modeState->mNextState = DOG_CAMERA_MODE3_ITEM;
-        camera->mUnk_6c = 0;
-    } else if (camera->mUnk_6c == 1) {
+        camera->mIsHeld = 0;
+    } else if (camera->mIsHeld == 1) {
         modeState->mNextState = DOG_CAMERA_MODE3_HOLD;
     } else if (IsAnyItemInUse() != 0) {
         modeState->mNextState = DOG_CAMERA_MODE3_ITEM;
@@ -150,7 +150,7 @@ static inline s32 IsOtherItemViewChange_inline(const struct ItemObject *item) {
     return 0;
 }
 
-void UpdateItemStateCamera(struct Unk020b89fc *camera, s32 holdFrames, s32 blend, s32 restState) {
+void UpdateItemStateCamera(struct DogCamera *camera, s32 holdFrames, s32 blend, s32 restState) {
     struct ItemObject *item;
     s32 upDogIndex;
 
@@ -179,7 +179,7 @@ void UpdateItemStateCamera(struct Unk020b89fc *camera, s32 holdFrames, s32 blend
     gItemStateCameraHoldTimer = -1;
 }
 
-void UpdateItemCategory6Camera(struct Unk020b89fc *camera, s32 holdFrames, s32 blend) {
+void UpdateItemCategory6Camera(struct DogCamera *camera, s32 holdFrames, s32 blend) {
     struct ItemObject *item;
     s32 upDogIndex;
     s32 holderIndex;

@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk020b8774B;
+struct CameraView;
 struct CameraOrbitAngles;
 
 void ComputeLevelCameraAxes(Vec3 *side, Vec3 *upAxis, Vec3 *forward, Vec3 *eye, Vec3 *target);

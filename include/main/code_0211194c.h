@@ -18,5 +18,5 @@ void UpdateTreatFlight(struct ItemObject *item);
 void UpdateTreatState(struct ItemObject *item);
 
 struct Unk02111dac {
-    /* 0 */ struct Unk0214a3d0 *mUnk_00;
+    /* 0 */ struct ItemPhysicsParams *mUnk_00;
 };

@@ -15,7 +15,7 @@ struct ModelObject;
 struct Unk020c93d4;
 struct Camera;
 struct GroupNode;
-struct Unk020ca3a8;
+struct ModelRes;
 struct Unk020ca530;
 struct View3d;
 struct Font;
@@ -26,7 +26,7 @@ extern u8 gAddedModelResDefaultName[];
 extern s32 data_02159e24;
 extern struct View3d *gCurrentView3d;
 
-struct Unk020ca3a8 *FindOrAddModelRes(void *heap, NNSG3dResFileHeader *resFile);
+struct ModelRes *FindOrAddModelRes(void *heap, NNSG3dResFileHeader *resFile);
 NNSFndList *CreateModelResList(NNSFndHeapHandle heap);
 void SetNodeDrawCallback(struct ObjectNode *node, void (*callback)());
 struct ObjectNode *SetNodeUpdateCallback(struct ObjectNode *node, void (*callback)());

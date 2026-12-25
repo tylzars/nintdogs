@@ -38,11 +38,11 @@ void UpdateDogBrushCounters(struct DogObject *dog, Vec3 *point, s32 radiusScale,
     Vec3 cameraFront;
 
     if ((data_02159e94->mTouch.mFlags & 1) == 0) {
-        dog->mCounters.mUnk_1a++;
+        dog->mCounters.mNoTouchFrames++;
     } else {
-        dog->mCounters.mUnk_1a = 0;
+        dog->mCounters.mNoTouchFrames = 0;
     }
-    dog->mCounters.mUnk_1c++;
+    dog->mCounters.mOffPointFrames++;
     control = data_02159e94;
     itemIndex = control->mItemIndex;
     item = GetItemOrNull_inline(itemIndex);
@@ -70,7 +70,7 @@ void UpdateDogBrushCounters(struct DogObject *dog, Vec3 *point, s32 radiusScale,
             scaleSquared = MUL_FIXED12_ROUNDED(scale2, scale);
             if (MeasureSquaredDistanceToLine(point, &lineStart, &lineEnd) <
                 MUL_FIXED12_ROUNDED(scaleSquared, radiusScale)) {
-                dog->mCounters.mUnk_1c = 0;
+                dog->mCounters.mOffPointFrames = 0;
             }
         }
         if (point2 != NULL) {
@@ -79,7 +79,7 @@ void UpdateDogBrushCounters(struct DogObject *dog, Vec3 *point, s32 radiusScale,
             scaleSquared2 = MUL_FIXED12_ROUNDED(scale4, scale3);
             if (MeasureSquaredDistanceToLine(point2, &lineStart, &lineEnd) <
                 MUL_FIXED12_ROUNDED(scaleSquared2, radiusScale2)) {
-                dog->mCounters.mUnk_1c = 0;
+                dog->mCounters.mOffPointFrames = 0;
             }
         }
     }
@@ -93,14 +93,14 @@ void UpdateDogBrushCounters(struct DogObject *dog, Vec3 *point, s32 radiusScale,
         moveX = -moveX;
     }
     if (moveX + moveY > 2) {
-        dog->mCounters.mUnk_1e++;
+        dog->mCounters.mTouchMoveLevel++;
         return;
     }
-    moveTimer = dog->mCounters.mUnk_1e;
+    moveTimer = dog->mCounters.mTouchMoveLevel;
     if (moveTimer > 0x14) {
-        dog->mCounters.mUnk_1e = moveTimer - 0x14;
+        dog->mCounters.mTouchMoveLevel = moveTimer - 0x14;
     } else {
-        dog->mCounters.mUnk_1e = 0;
+        dog->mCounters.mTouchMoveLevel = 0;
     }
 }
 
@@ -114,7 +114,7 @@ BOOL UpdateDogBrushFace(struct DogObject *dog, s32 anim3Range, s32 pickRange, s3
     s32 seed2;
     s32 pick;
 
-    moveTimer = dog->mCounters.mUnk_1e;
+    moveTimer = dog->mCounters.mTouchMoveLevel;
     isFaceSet = FALSE;
     if (moveTimer > 0x3c) {
         SetDogNextAnim(dog, 3, (s16) (data_0213aa1c[dog->mSaveData->mBreed].mUnk_11 + 2));
@@ -169,12 +169,12 @@ void UpdateDogState1105(struct DogObject *dog) {
 
     GetTouchTargetPos(gDogFieldControl, &dog->mLookTargetPos);
     if ((data_02159e94->mTouch.mFlags & 1) == 0) {
-        dog->mCounters.mUnk_1a++;
+        dog->mCounters.mNoTouchFrames++;
     } else {
-        dog->mCounters.mUnk_1a = 0;
+        dog->mCounters.mNoTouchFrames = 0;
     }
-    dog->mCounters.mUnk_1c = 1;
-    dog->mCounters.mUnk_1e = 0;
+    dog->mCounters.mOffPointFrames = 1;
+    dog->mCounters.mTouchMoveLevel = 0;
     dog->mUnk_488++;
     if (PickRandomBelow_inline(0x12c) == 0) {
         dog->mStep = 1 - dog->mStep;
@@ -191,12 +191,12 @@ void UpdateDogState1106(struct DogObject *dog) {
 
     GetTouchTargetPos(gDogFieldControl, &dog->mLookTargetPos);
     if ((data_02159e94->mTouch.mFlags & 1) == 0) {
-        dog->mCounters.mUnk_1a++;
+        dog->mCounters.mNoTouchFrames++;
     } else {
-        dog->mCounters.mUnk_1a = 0;
+        dog->mCounters.mNoTouchFrames = 0;
     }
-    dog->mCounters.mUnk_1c = 1;
-    dog->mCounters.mUnk_1e = 0;
+    dog->mCounters.mOffPointFrames = 1;
+    dog->mCounters.mTouchMoveLevel = 0;
     dog->mUnk_488++;
     if (PickRandomBelow_inline(0x12c) == 0) {
         dog->mStep = 1 - dog->mStep;
@@ -213,12 +213,12 @@ void UpdateDogState1107(struct DogObject *dog) {
 
     GetTouchTargetPos(gDogFieldControl, &dog->mLookTargetPos);
     if ((data_02159e94->mTouch.mFlags & 1) == 0) {
-        dog->mCounters.mUnk_1a++;
+        dog->mCounters.mNoTouchFrames++;
     } else {
-        dog->mCounters.mUnk_1a = 0;
+        dog->mCounters.mNoTouchFrames = 0;
     }
-    dog->mCounters.mUnk_1c = 1;
-    dog->mCounters.mUnk_1e = 0;
+    dog->mCounters.mOffPointFrames = 1;
+    dog->mCounters.mTouchMoveLevel = 0;
     dog->mUnk_488++;
     if (PickRandomBelow_inline(0x12c) == 0) {
         dog->mStep = 1 - dog->mStep;

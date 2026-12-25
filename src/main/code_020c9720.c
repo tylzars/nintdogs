@@ -53,62 +53,62 @@ void AddModelRes(void *modelRes) {
 // Sets up each listed model resource once, unless it is marked to be skipped.
 void SetupModelResList(void) {
     NNSFndList *list;
-    struct Unk020ca3a8 *modelRes;
+    struct ModelRes *modelRes;
     NNSG3dResFileHeader *resource;
     s32 flags;
 
     list = gG3dManager->mModelResList;
     modelRes = list->mHead;
     while (modelRes) {
-        resource = modelRes->mUnk_08;
+        resource = modelRes->mResFile;
         if (resource != NULL) {
-            flags = modelRes->mUnk_04;
+            flags = modelRes->mFlags;
             if ((flags & 1) == 0 && (flags & 2) == 0) {
                 NNS_G3dResDefaultSetup(resource);
-                modelRes->mUnk_04 |= 2;
+                modelRes->mFlags |= 2;
             }
         }
         modelRes = NNS_FndGetNextListObject(list, modelRes);
     }
 }
 
-void InitModelRes(struct Unk020ca3a8 *modelRes) {
-    modelRes->mUnk_00 = gEmptyModelResName;
-    modelRes->mUnk_04 = 0;
+void InitModelRes(struct ModelRes *modelRes) {
+    modelRes->mName = gEmptyModelResName;
+    modelRes->mFlags = 0;
     modelRes->mUnk_06 = 0;
-    modelRes->mUnk_08 = NULL;
-    modelRes->mUnk_0c = NULL;
-    ClearListLink(&modelRes->mUnk_10);
+    modelRes->mResFile = NULL;
+    modelRes->mResMdl = NULL;
+    ClearListLink(&modelRes->mLink);
 }
 
-struct Unk020ca3a8 *CreateModelRes(void *heap, NNSG3dResFileHeader *resource) {
-    struct Unk020ca3a8 *modelRes;
+struct ModelRes *CreateModelRes(void *heap, NNSG3dResFileHeader *resource) {
+    struct ModelRes *modelRes;
 
     modelRes = HeapAlloc(heap, 0x18);
-    modelRes->mUnk_00 = gDefaultModelResName;
-    modelRes->mUnk_04 = 0;
+    modelRes->mName = gDefaultModelResName;
+    modelRes->mFlags = 0;
     modelRes->mUnk_06 = 0;
-    modelRes->mUnk_08 = NULL;
-    modelRes->mUnk_0c = NULL;
-    ClearListLink(&modelRes->mUnk_10);
-    modelRes->mUnk_08 = resource;
-    modelRes->mUnk_0c = NULL;
+    modelRes->mResFile = NULL;
+    modelRes->mResMdl = NULL;
+    ClearListLink(&modelRes->mLink);
+    modelRes->mResFile = resource;
+    modelRes->mResMdl = NULL;
     if (resource != NULL) {
-        modelRes->mUnk_0c = GetFirstResMdl(NNS_G3dGetMdlSet(resource));
+        modelRes->mResMdl = GetFirstResMdl(NNS_G3dGetMdlSet(resource));
     }
     return modelRes;
 }
 
-void SetModelRes(struct Unk020ca3a8 *modelRes, NNSG3dResFileHeader *resource) {
-    modelRes->mUnk_08 = resource;
-    modelRes->mUnk_0c = NULL;
+void SetModelRes(struct ModelRes *modelRes, NNSG3dResFileHeader *resource) {
+    modelRes->mResFile = resource;
+    modelRes->mResMdl = NULL;
     if (resource == NULL) {
         return;
     }
-    modelRes->mUnk_0c = GetFirstResMdl(NNS_G3dGetMdlSet(resource));
+    modelRes->mResMdl = GetFirstResMdl(NNS_G3dGetMdlSet(resource));
 }
 
-struct Unk0210efa4B *CreateModel(s32 *heap, struct Unk020ca3a8 *modelRes, s32 unused) {
+struct Unk0210efa4B *CreateModel(s32 *heap, struct ModelRes *modelRes, s32 unused) {
     struct Unk0210efa4B *model;
     NNSG3dResMdl *resMdl;
     NNSG3dResMdl *nodeMdl;
@@ -120,13 +120,13 @@ struct Unk0210efa4B *CreateModel(s32 *heap, struct Unk020ca3a8 *modelRes, s32 un
     model->mUnk_00 = modelRes;
     resMdl = NULL;
     if (modelRes != NULL) {
-        resMdl = modelRes->mUnk_0c;
+        resMdl = modelRes->mResMdl;
     }
     NNS_G3dRenderObjInit(&model->mUnk_04, resMdl);
     nodeMdl = NULL;
     model->mUnk_58 = 0;
     if (modelRes != NULL) {
-        nodeMdl = modelRes->mUnk_0c;
+        nodeMdl = modelRes->mResMdl;
     }
     nodeCount = nodeMdl->mInfo.mNumNode;
     nodeAnims = NULL;
@@ -148,7 +148,7 @@ static inline NNSG3dResMdl *GetModelResMdl(struct Unk0210efa4B *model) {
 
     resMdl = NULL;
     if (model->mUnk_00) {
-        resMdl = model->mUnk_00->mUnk_0c;
+        resMdl = model->mUnk_00->mResMdl;
     }
     return resMdl;
 }

@@ -98,7 +98,7 @@ void InitFriendListScene(struct FriendListScene *scene) {
     count = &scene->mFriendCount;
     for (record = 0; record < 0x32; record++) {
         profile = GetFriendRecord((s16) record);
-        if (profile->mUnk_00.mUnk_00.mUnk_00 != 0 || profile->mUnk_00.mUnk_00.mUnk_04 != 0) {
+        if (profile->mUnk_00.mUnk_00.mFirstWord != 0 || profile->mUnk_00.mUnk_00.mSecondWord != 0) {
             index = scene->mFriendCount;
             *count = *count + 1;
             scene->mFriendIndices[index] = record;

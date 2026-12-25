@@ -17,22 +17,22 @@
 
 s32 gCameraPullBackTimer = -2;
 
-void GetDogCameraOrbitPos(struct Unk020b89fc *camera, Vec3 *pos) {
+void GetDogCameraOrbitPos(struct DogCamera *camera, Vec3 *pos) {
     GetCameraOrbitViewPos(pos);
 }
 
-BOOL IsDogCameraEyeLow(struct Unk020b89fc *camera) {
-    if (camera->mUnk_34 == 0x11 && camera->mUnk_00.mUnk_00.y < 0xa000) {
+BOOL IsDogCameraEyeLow(struct DogCamera *camera) {
+    if (camera->mState == 0x11 && camera->mView.mPos.y < 0xa000) {
         return 1;
     }
     return 0;
 }
 
-BOOL IsDogCameraInState18(struct Unk020b89fc *camera) {
-    return camera->mUnk_34 == 0x12;
+BOOL IsDogCameraInState18(struct DogCamera *camera) {
+    return camera->mState == 0x12;
 }
 
-void SetDogCameraSelectedDog(struct Unk020b89fc *camera, s32 dogIndex) {
+void SetDogCameraSelectedDog(struct DogCamera *camera, s32 dogIndex) {
     void *dog;
 
     dog = GetDogObject(dogIndex);
@@ -42,45 +42,45 @@ void SetDogCameraSelectedDog(struct Unk020b89fc *camera, s32 dogIndex) {
     if (GetDogCameraSkipBit(dog) != 0) {
         return;
     }
-    camera->mUnk_6c = 0;
-    camera->mUnk_30 = 4;
-    camera->mUnk_3c = dogIndex;
-    camera->mUnk_44 = CAMERA_BLEND_DEFAULT;
-    camera->mUnk_50 = CAMERA_EASE_FRAME_COUNT;
-    camera->mUnk_54 = camera->mUnk_00.mUnk_0c;
+    camera->mIsHeld = 0;
+    camera->mNextState = 4;
+    camera->mNextDogIndex = dogIndex;
+    camera->mNextBlendKind = CAMERA_BLEND_DEFAULT;
+    camera->mTargetEaseTimer = CAMERA_EASE_FRAME_COUNT;
+    camera->mEaseStartTarget = camera->mView.mTarget;
     ResetDogCameraIdle(camera);
 }
 
-void ClearDogCameraSelectedDog(struct Unk020b89fc *camera) {
-    if (camera->mUnk_6c == 1) {
+void ClearDogCameraSelectedDog(struct DogCamera *camera) {
+    if (camera->mIsHeld == 1) {
         return;
     }
-    camera->mUnk_30 = 2;
-    camera->mUnk_3c = -1;
-    camera->mUnk_44 = CAMERA_BLEND_DEFAULT;
-    camera->mUnk_50 = CAMERA_EASE_FRAME_COUNT;
-    camera->mUnk_54 = camera->mUnk_00.mUnk_0c;
+    camera->mNextState = 2;
+    camera->mNextDogIndex = -1;
+    camera->mNextBlendKind = CAMERA_BLEND_DEFAULT;
+    camera->mTargetEaseTimer = CAMERA_EASE_FRAME_COUNT;
+    camera->mEaseStartTarget = camera->mView.mTarget;
     ResetDogCameraIdle(camera);
 }
 
-void RequestDogCameraState(struct Unk020b89fc *camera, s32 state, s32 dogIndex, s32 blend) {
-    camera->mUnk_30 = state;
-    camera->mUnk_3c = dogIndex;
-    camera->mUnk_44 = blend;
+void RequestDogCameraState(struct DogCamera *camera, s32 state, s32 dogIndex, s32 blend) {
+    camera->mNextState = state;
+    camera->mNextDogIndex = dogIndex;
+    camera->mNextBlendKind = blend;
 }
 
-struct Unk020b89fc *RequestDogCameraCut(struct Unk020b89fc *camera) {
-    camera->mUnk_4c = 1;
+struct DogCamera *RequestDogCameraCut(struct DogCamera *camera) {
+    camera->mCutRequested = 1;
     return camera;
 }
 
-void StartDogCameraTargetEase(struct Unk020b89fc *camera) {
-    camera->mUnk_50 = CAMERA_EASE_FRAME_COUNT;
-    camera->mUnk_54 = camera->mUnk_00.mUnk_0c;
+void StartDogCameraTargetEase(struct DogCamera *camera) {
+    camera->mTargetEaseTimer = CAMERA_EASE_FRAME_COUNT;
+    camera->mEaseStartTarget = camera->mView.mTarget;
 }
 
-void RequestDogCameraMode(struct Unk020b89fc *camera, s32 mode) {
-    camera->mUnk_2c = mode;
+void RequestDogCameraMode(struct DogCamera *camera, s32 mode) {
+    camera->mNextMode = mode;
 }
 
 s32 GetDefaultDogCameraBlend(s32 state) {
@@ -138,7 +138,7 @@ s32 GetDefaultDogCameraBlend(s32 state) {
     }
 }
 
-void ApplyCameraPullBack(struct Unk020b8774B *view, void *result) {
+void ApplyCameraPullBack(struct CameraView *view, void *result) {
     Vec3 viewDir;
     s32 timer;
 
@@ -155,10 +155,10 @@ void ApplyCameraPullBack(struct Unk020b8774B *view, void *result) {
     if (gCameraPullBackTimer <= 0) {
         return;
     }
-    VEC_Subtract(&view->mUnk_0c, &view->mUnk_00, &viewDir);
+    VEC_Subtract(&view->mTarget, &view->mPos, &viewDir);
     if (GetVecLengthSquared_inline((Vec3 *) &viewDir) >= gMinNormalizeLengthSquared) {
         NormalizeAndGetLength(&viewDir, &viewDir);
     }
     timer = gCameraPullBackTimer;
-    AddScaledVec3(timer > 5 ? -((10 - timer) << 11) : -(timer << 11), &viewDir, &view->mUnk_00, result);
+    AddScaledVec3(timer > 5 ? -((10 - timer) << 11) : -(timer << 11), &viewDir, &view->mPos, result);
 }

@@ -20,8 +20,8 @@ static inline void UpdateDogState451Common_inline(struct DogObject *dog, s32 nex
     isAnimAtEnd = IsDogAnimAtEnd(dog);
     touchedSpot = GetDogTouchedSpot(dog);
     UpdateDogTapCameraReset(dog, touchedSpot);
-    dog->mCounters.mUnk_1c = 1;
-    dog->mCounters.mUnk_1e = 0;
+    dog->mCounters.mOffPointFrames = 1;
+    dog->mCounters.mTouchMoveLevel = 0;
     if (touchedSpot != 0) {
         dog->mUnk_b9 = TRUE;
     } else {
@@ -210,7 +210,7 @@ void UpdateDogState454(struct DogObject *dog) {
     }
     AddDogStat(dog, 5, 0xa);
     UpdateDogTapCameraReset(dog, 1);
-    dog->mCounters.mUnk_1c = 0;
+    dog->mCounters.mOffPointFrames = 0;
     fieldControl = data_02159e94;
     moveY = fieldControl->mTouchMoveY;
     moveX = fieldControl->mTouchMoveX;
@@ -221,11 +221,11 @@ void UpdateDogState454(struct DogObject *dog) {
         moveX = -moveX;
     }
     if (moveX + moveY > 2) {
-        dog->mCounters.mUnk_1e = 0xc;
+        dog->mCounters.mTouchMoveLevel = 0xc;
     } else {
-        timer = dog->mCounters.mUnk_1e;
+        timer = dog->mCounters.mTouchMoveLevel;
         if (timer != 0) {
-            dog->mCounters.mUnk_1e = timer - 1;
+            dog->mCounters.mTouchMoveLevel = timer - 1;
         }
     }
     dog->mUnk_b9 = TRUE;

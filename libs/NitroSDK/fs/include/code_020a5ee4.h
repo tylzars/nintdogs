@@ -17,11 +17,11 @@ struct FieldCamera *CreateFieldCamera(NNSFndHeapHandle heap);
 #include "main/code_020208f4.h"
 
 static inline void RequestDogCameraView2_inline(struct DogObject *dog) {
-    struct Unk020b89fc *view;
+    struct DogCamera *view;
 
     if (IsSelectedOrFocusDog(dog) != 0) {
         view = &GetFieldCamera()->mDogCamera;
-        view->mUnk_6c = 0;
+        view->mIsHeld = 0;
         RequestCameraView(2, dog->mDogIndex);
     }
 }

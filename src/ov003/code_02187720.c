@@ -94,7 +94,7 @@ void UpdateDogState268(struct DogObject *dog) {
     offsetPtr = &offset;
     VEC_Subtract(offsetPtr, &dog->mChestPos, offsetPtr);
     UpdateDogTouchedPose(dog, 5, 0x57, dog->mWaistTailOffsetPos, 0x14d2, 2);
-    if (dog->mCounters.mUnk_1e > 0x28) {
+    if (dog->mCounters.mTouchMoveLevel > 0x28) {
         SetDogNextAnim(dog, 0, 0x74);
         return;
     }
@@ -112,7 +112,7 @@ void UpdateDogState269(struct DogObject *dog) {
     offsetPtr = &offset;
     VEC_Subtract(offsetPtr, &dog->mChestPos, offsetPtr);
     UpdateDogTouchedPose(dog, 6, 0x2f, dog->mWaistTailOffsetPos, 0x14d2, 2);
-    if (dog->mCounters.mUnk_1e > 0x28) {
+    if (dog->mCounters.mTouchMoveLevel > 0x28) {
         SetDogNextAnim(dog, 0, 0x75);
         return;
     }
@@ -130,7 +130,7 @@ void UpdateDogState270(struct DogObject *dog) {
     offsetPtr = &offset;
     VEC_Subtract(offsetPtr, &dog->mChestPos, offsetPtr);
     UpdateDogTouchedPose(dog, 7, 0x7f, dog->mWaistTailOffsetPos, 0x14d2, 2);
-    if (dog->mCounters.mUnk_1e > 0x1e) {
+    if (dog->mCounters.mTouchMoveLevel > 0x1e) {
         SetDogNextAnim(dog, 0, 0x18f);
         return;
     }
@@ -148,7 +148,7 @@ void UpdateDogState271(struct DogObject *dog) {
     offsetPtr = &offset;
     VEC_Subtract(offsetPtr, &dog->mChestPos, offsetPtr);
     UpdateDogTouchedPose(dog, 8, 0x7f, dog->mWaistTailOffsetPos, 0x14d2, 2);
-    if (dog->mCounters.mUnk_1e > 0x1e) {
+    if (dog->mCounters.mTouchMoveLevel > 0x1e) {
         SetDogNextAnim(dog, 0, 0x190);
         return;
     }

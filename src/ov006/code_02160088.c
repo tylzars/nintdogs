@@ -66,8 +66,8 @@ static inline void ResetAgilityHurdleABar(struct AgilityHurdleA *hurdle) {
 
 void InitAgilityHurdleA(struct AgilityObstacle *obstacle, s32 *heap, struct Unkov006_0215e870 *placement) {
     struct AgilityHurdleA *hurdle;
-    struct Unk020ca3a8 *hurdleRes;
-    struct Unk020ca3a8 *barRes;
+    struct ModelRes *hurdleRes;
+    struct ModelRes *barRes;
     Vec3 *scale;
     s32 sinIndex;
     char path[64];

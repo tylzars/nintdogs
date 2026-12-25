@@ -79,7 +79,7 @@ struct ItemHeldParams {
 };
 
 struct Unk0210d688 {
-    /* 00 */ struct Unk0214a3d0 *mUnk_00;
+    /* 00 */ struct ItemPhysicsParams *mUnk_00;
     /* 04 */ u8 pad_04[0x10];
     /* 14 */ s32 mUnk_14;
 };

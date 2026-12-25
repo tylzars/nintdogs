@@ -5,13 +5,13 @@
 
 struct View3d;
 struct ModelObject;
-struct Unkov008_0215a444;
+struct ViewerDog;
 
 struct AccessoryViewer;
 
 struct AccessoryViewer {
     /* 00 */ struct View3d *mView3d;
-    /* 04 */ struct Unkov008_0215a444 *mDog;
+    /* 04 */ struct ViewerDog *mDog;
     /* 08 */ void *mWaitAnm;
     /* 0c */ void *mWalkAnm;
     /* 10 */ void *mSitAnm;

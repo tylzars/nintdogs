@@ -33,15 +33,15 @@ s32 gAgilityFollowBlendBase = 0x52;
 s32 gAgilityFollowBlendPerSpeed = 0x19a;
 s32 gAgilityFollowBlendMax = 0x800;
 
-void UpdateAgilityFollowCamera(struct AgilityCamera *camera, struct Unk020b8774B *out) {
+void UpdateAgilityFollowCamera(struct AgilityCamera *camera, struct CameraView *out) {
     void *dog;
     s32 speed;
     s32 blend;
     void *view;
     void *dogView;
-    struct Unk020b8774B goalView;
+    struct CameraView goalView;
     Vec3 velocity;
-    struct Unk020b8774B dogGoal;
+    struct CameraView dogGoal;
 
     camera->mDogIndex = FindNextCameraDog(-1);
     dog = GetDogObject(camera->mDogIndex);

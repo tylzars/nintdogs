@@ -22,13 +22,13 @@ static inline void UpdateDogTouch569(struct DogObject *dog) {
                         MUL_FIXED12_ROUNDED(GetDogScaleSquared_inline(dog), 0x14d2)) != 0 ||
         IsTouchHeldNear(gDogFieldControl, dog->mWaistTailOffsetPos,
                         MUL_FIXED12_ROUNDED(GetDogScaleSquared_inline(dog), 0x14d2)) != 0) {
-        dog->mCounters.mUnk_1c = 0;
-        dog->mCounters.mUnk_1e = 1;
+        dog->mCounters.mOffPointFrames = 0;
+        dog->mCounters.mTouchMoveLevel = 1;
     } else {
-        dog->mCounters.mUnk_1c = 1;
-        dog->mCounters.mUnk_1e = 0;
+        dog->mCounters.mOffPointFrames = 1;
+        dog->mCounters.mTouchMoveLevel = 0;
     }
-    if (dog->mCounters.mUnk_1c == 0) {
+    if (dog->mCounters.mOffPointFrames == 0) {
         dog->mUnk_b9 = 1;
     } else {
         dog->mUnk_b9 = 0;
@@ -52,13 +52,13 @@ static inline void UpdateSideMoveDogTouch(struct DogObject *dog) {
                         MulFixedRoundedWide_inline(GetDogScaleSquared_inline(dog), 0x14d2)) != 0 ||
         IsTouchHeldNear(gDogFieldControl, dog->mWaistTailOffsetPos,
                         MulFixedRoundedWide_inline(GetDogScaleSquared_inline(dog), 0x14d2)) != 0) {
-        dog->mCounters.mUnk_1c = 0;
-        dog->mCounters.mUnk_1e = 1;
+        dog->mCounters.mOffPointFrames = 0;
+        dog->mCounters.mTouchMoveLevel = 1;
     } else {
-        dog->mCounters.mUnk_1c = 1;
-        dog->mCounters.mUnk_1e = 0;
+        dog->mCounters.mOffPointFrames = 1;
+        dog->mCounters.mTouchMoveLevel = 0;
     }
-    if (dog->mCounters.mUnk_1c == 0) {
+    if (dog->mCounters.mOffPointFrames == 0) {
         dog->mUnk_b9 = 1;
     } else {
         dog->mUnk_b9 = 0;

@@ -195,7 +195,7 @@ BOOL TryStartNewItem(void *control) {
 
 BOOL TryShowNewUnlock(struct FieldControl *control) {
     s32 found;
-    struct Unk020ce1d4 *unlock;
+    struct UnlockEntry *unlock;
     const struct ItemKey *unlockItem;
     s32 kind;
     s32 itemKind;
@@ -208,7 +208,7 @@ BOOL TryShowNewUnlock(struct FieldControl *control) {
             unlockItem = GetUnlockItem(unlock);
             control->mUnlockItem = (struct Unk020ea1a0 *) unlockItem;
             control->mUnlock = unlock;
-            kind = unlock->mUnk_0e;
+            kind = unlock->mSource;
             switch (kind) {
                 case 1:
                     if (FindFriendByUnlock(data_02159e94->mUnlock) != NULL) {
@@ -235,7 +235,7 @@ BOOL TryShowNewUnlock(struct FieldControl *control) {
                     }
                     break;
             }
-            unlock->mUnk_0f = -1;
+            unlock->mItemIndex = -1;
             found = 1;
         }
     }

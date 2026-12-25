@@ -123,19 +123,19 @@ void EnterTdogState(struct ItemObject *object) {
 
 void BounceTdogOffDog(struct ItemObject *item, Vec3 *push) {
     struct Unk0210d688 *v1 = item->mWork;
-    BounceItemOffDog(item, push, v1->mUnk_00->mUnk_00[3]);
+    BounceItemOffDog(item, push, v1->mUnk_00->mMotionParams[3]);
 }
 
 void BounceTdogOnFloor(struct ItemObject *item, Vec3 *push, struct Unk020b114cB *restRotation) {
-    struct Unk0214a3d0 *params;
+    struct ItemPhysicsParams *params;
 
     params = GetItemPhysicsWork_inline(item)->mUnk_00;
-    BounceAndSettleItem(item, push, restRotation, params->mUnk_00[1], params->mUnk_00[4], 0);
+    BounceAndSettleItem(item, push, restRotation, params->mMotionParams[1], params->mMotionParams[4], 0);
 }
 
 void BounceTdogOffWall(struct ItemObject *item, Vec3 *push) {
-    struct Unk0214a3d0 **v1 = item->mWork;
-    BounceItemOffWall(item, push, (*v1)->mUnk_00[2], 0);
+    struct ItemPhysicsParams **v1 = item->mWork;
+    BounceItemOffWall(item, push, (*v1)->mMotionParams[2], 0);
 }
 
 void CatchTdogOnDogTouch(struct ItemObject *item, s32 dogIndex) {
@@ -182,13 +182,14 @@ void HoldTdogBeforeCamera(struct ItemObject *item) {
 }
 
 void UpdateDraggedTdog(struct ItemObject *item) {
-    struct Unk0214a3d0 *params;
+    struct ItemPhysicsParams *params;
     struct TdogWork *tdog;
 
     tdog = item->mWork;
     params = tdog->mPhysicsParams;
-    DragOrThrowItem(item, params->mUnk_30[6], params->mUnk_30[7], params->mUnk_30[8], params->mUnk_30[9],
-                    params->mUnk_30[10], 4);
+    DragOrThrowItem(item, params->mFaceThrowRollParams[6], params->mFaceThrowRollParams[7],
+                    params->mFaceThrowRollParams[8], params->mFaceThrowRollParams[9], params->mFaceThrowRollParams[10],
+                    4);
     TurnTdogAxes(item);
     CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
                 ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceTdogOffDog, NULL,
@@ -210,9 +211,9 @@ void UpdateFreeTdog(struct ItemObject *item) {
 
     tdog = item->mWork;
     pos = &item->mMotion.mPos;
-    item->mMotion.mVelocity.y += tdog->mPhysicsParams->mUnk_00[0];
+    item->mMotion.mVelocity.y += tdog->mPhysicsParams->mMotionParams[0];
     VEC_Add(pos, &item->mMotion.mVelocity, pos);
-    RollItem(item, tdog->mPhysicsParams->mUnk_30[11]);
+    RollItem(item, tdog->mPhysicsParams->mFaceThrowRollParams[11]);
     sideZ = item->mMotion.mRotation.mRows[0].z;
     sideY = item->mMotion.mRotation.mRows[0].y;
     side.x = item->mMotion.mRotation.mRows[0].x;

@@ -172,8 +172,8 @@ static inline s32 LerpCameraFx32_inline(s32 from, s32 target, s32 ratio) {
 
 void ComputeLinearPathView(struct CameraPath *path) {
     struct CameraPathData *data;
-    struct Unk020b8774B *view;
-    struct Unk020b8774B *nextView;
+    struct CameraView *view;
+    struct CameraView *nextView;
     s32 index;
     struct CameraPathKey *keys;
     s32 ratio;
@@ -188,19 +188,19 @@ void ComputeLinearPathView(struct CameraPath *path) {
     }
     view = &keys[index].mView;
     nextView = &keys[index + 1].mView;
-    path->mView.mUnk_00.x = LerpCameraFx32_inline(view->mUnk_00.x, nextView->mUnk_00.x, ratio);
-    path->mView.mUnk_00.y = LerpCameraFx32_inline(view->mUnk_00.y, nextView->mUnk_00.y, ratio);
-    path->mView.mUnk_00.z = LerpCameraFx32_inline(view->mUnk_00.z, nextView->mUnk_00.z, ratio);
-    path->mView.mUnk_0c.x = LerpCameraFx32_inline(view->mUnk_0c.x, nextView->mUnk_0c.x, ratio);
-    path->mView.mUnk_0c.y = LerpCameraFx32_inline(view->mUnk_0c.y, nextView->mUnk_0c.y, ratio);
-    path->mView.mUnk_0c.z = LerpCameraFx32_inline(view->mUnk_0c.z, nextView->mUnk_0c.z, ratio);
-    path->mView.mUnk_18.x = LerpCameraFx32_inline(view->mUnk_18.x, nextView->mUnk_18.x, ratio);
-    path->mView.mUnk_18.y = LerpCameraFx32_inline(view->mUnk_18.y, nextView->mUnk_18.y, ratio);
-    path->mView.mUnk_18.z = LerpCameraFx32_inline(view->mUnk_18.z, nextView->mUnk_18.z, ratio);
-    if (LENGTH_SQUARED(path->mView.mUnk_18) >= gMinNormalizeLengthSquared) {
-        NormalizeAndGetLength(&path->mView.mUnk_18, &path->mView.mUnk_18);
+    path->mView.mPos.x = LerpCameraFx32_inline(view->mPos.x, nextView->mPos.x, ratio);
+    path->mView.mPos.y = LerpCameraFx32_inline(view->mPos.y, nextView->mPos.y, ratio);
+    path->mView.mPos.z = LerpCameraFx32_inline(view->mPos.z, nextView->mPos.z, ratio);
+    path->mView.mTarget.x = LerpCameraFx32_inline(view->mTarget.x, nextView->mTarget.x, ratio);
+    path->mView.mTarget.y = LerpCameraFx32_inline(view->mTarget.y, nextView->mTarget.y, ratio);
+    path->mView.mTarget.z = LerpCameraFx32_inline(view->mTarget.z, nextView->mTarget.z, ratio);
+    path->mView.mUp.x = LerpCameraFx32_inline(view->mUp.x, nextView->mUp.x, ratio);
+    path->mView.mUp.y = LerpCameraFx32_inline(view->mUp.y, nextView->mUp.y, ratio);
+    path->mView.mUp.z = LerpCameraFx32_inline(view->mUp.z, nextView->mUp.z, ratio);
+    if (LENGTH_SQUARED(path->mView.mUp) >= gMinNormalizeLengthSquared) {
+        NormalizeAndGetLength(&path->mView.mUp, &path->mView.mUp);
     }
-    path->mView.mUnk_24 = LerpCameraFx32_inline(view->mUnk_24, nextView->mUnk_24, ratio);
+    path->mView.mFov = LerpCameraFx32_inline(view->mFov, nextView->mFov, ratio);
 }
 
 void ComputeHermitePathView(struct CameraPath *path) {
@@ -209,7 +209,7 @@ void ComputeHermitePathView(struct CameraPath *path) {
     Vec3 *target;
     Vec3 *nextTarget;
     struct CameraPathData *data;
-    struct Unk020b8774B *view;
+    struct CameraView *view;
     s32 index;
     s32 frame;
     s32 ratio;
@@ -235,8 +235,8 @@ void ComputeHermitePathView(struct CameraPath *path) {
     }
     nextKey = &keys[index + 1];
     key = &keys[index];
-    target = &key->mView.mUnk_0c;
-    nextTarget = &nextKey->mView.mUnk_0c;
+    target = &key->mView.mTarget;
+    nextTarget = &nextKey->mView.mTarget;
     if (index == 0) {
         prevTime = 0;
         prevKey = 0;
@@ -244,7 +244,7 @@ void ComputeHermitePathView(struct CameraPath *path) {
     } else {
         prevKey = &keys[index - 1];
         prevTime = -key[-1].mFrameCount;
-        prevTarget = &prevKey->mView.mUnk_0c;
+        prevTarget = &prevKey->mView.mTarget;
     }
     if (index + 1 >= data->mKeyCount - 1) {
         afterKey = 0;
@@ -253,24 +253,24 @@ void ComputeHermitePathView(struct CameraPath *path) {
     } else {
         afterKey = &keys[index + 2];
         afterTime = length + (keys + index)[1].mFrameCount;
-        afterTarget = &afterKey->mView.mUnk_0c;
+        afterTarget = &afterKey->mView.mTarget;
     }
-    InterpolateHermiteVec3(&prevKey->mView.mUnk_00, &key->mView.mUnk_00, &nextKey->mView.mUnk_00,
-                           &afterKey->mView.mUnk_00, prevTime, 0, length, afterTime, frame, &view->mUnk_00);
+    InterpolateHermiteVec3(&prevKey->mView.mPos, &key->mView.mPos, &nextKey->mView.mPos, &afterKey->mView.mPos,
+                           prevTime, 0, length, afterTime, frame, &view->mPos);
     InterpolateHermiteVec3(prevTarget, target, nextTarget, afterTarget, prevTime, 0, length, afterTime, frame,
-                           &view->mUnk_0c);
-    view->mUnk_18.x = LerpCameraFx32_inline(key->mView.mUnk_18.x, nextKey->mView.mUnk_18.x, ratio);
-    view->mUnk_18.y = LerpCameraFx32_inline(key->mView.mUnk_18.y, nextKey->mView.mUnk_18.y, ratio);
-    view->mUnk_18.z = LerpCameraFx32_inline(key->mView.mUnk_18.z, nextKey->mView.mUnk_18.z, ratio);
-    if (LENGTH_SQUARED(view->mUnk_18) >= gMinNormalizeLengthSquared) {
-        NormalizeAndGetLength(&view->mUnk_18, &view->mUnk_18);
+                           &view->mTarget);
+    view->mUp.x = LerpCameraFx32_inline(key->mView.mUp.x, nextKey->mView.mUp.x, ratio);
+    view->mUp.y = LerpCameraFx32_inline(key->mView.mUp.y, nextKey->mView.mUp.y, ratio);
+    view->mUp.z = LerpCameraFx32_inline(key->mView.mUp.z, nextKey->mView.mUp.z, ratio);
+    if (LENGTH_SQUARED(view->mUp) >= gMinNormalizeLengthSquared) {
+        NormalizeAndGetLength(&view->mUp, &view->mUp);
     }
-    view->mUnk_24 = LerpCameraFx32_inline(key->mView.mUnk_24, nextKey->mView.mUnk_24, ratio);
+    view->mFov = LerpCameraFx32_inline(key->mView.mFov, nextKey->mView.mFov, ratio);
 }
 
 void ComputeBSplinePathView(struct CameraPath *path) {
     struct CameraPathData *data;
-    struct Unk020b8774B *view;
+    struct CameraView *view;
     s32 index;
     struct CameraPathKey *key;
     struct CameraPathKey *nextKey;
@@ -302,22 +302,22 @@ void ComputeBSplinePathView(struct CameraPath *path) {
     if (index != 0) {
         prevKey = &keys[index - 1];
     }
-    InterpolateBSplineVec3(&prevKey->mView.mUnk_00, &key->mView.mUnk_00, &nextKey->mView.mUnk_00,
-                           &afterKey->mView.mUnk_00, ratio, &view->mUnk_00);
-    InterpolateBSplineVec3(&prevKey->mView.mUnk_0c, &key->mView.mUnk_0c, &nextKey->mView.mUnk_0c,
-                           &afterKey->mView.mUnk_0c, ratio, &view->mUnk_0c);
-    InterpolateBSplineVec3(&prevKey->mView.mUnk_18, &key->mView.mUnk_18, &nextKey->mView.mUnk_18,
-                           &afterKey->mView.mUnk_18, ratio, &view->mUnk_18);
-    if (LENGTH_SQUARED(view->mUnk_18) >= gMinNormalizeLengthSquared) {
-        NormalizeAndGetLength(&view->mUnk_18, &view->mUnk_18);
+    InterpolateBSplineVec3(&prevKey->mView.mPos, &key->mView.mPos, &nextKey->mView.mPos, &afterKey->mView.mPos, ratio,
+                           &view->mPos);
+    InterpolateBSplineVec3(&prevKey->mView.mTarget, &key->mView.mTarget, &nextKey->mView.mTarget,
+                           &afterKey->mView.mTarget, ratio, &view->mTarget);
+    InterpolateBSplineVec3(&prevKey->mView.mUp, &key->mView.mUp, &nextKey->mView.mUp, &afterKey->mView.mUp, ratio,
+                           &view->mUp);
+    if (LENGTH_SQUARED(view->mUp) >= gMinNormalizeLengthSquared) {
+        NormalizeAndGetLength(&view->mUp, &view->mUp);
     }
-    view->mUnk_24 = InterpolateBSpline(prevKey->mView.mUnk_24, key->mView.mUnk_24, nextKey->mView.mUnk_24,
-                                       afterKey->mView.mUnk_24, ratio);
+    view->mFov =
+        InterpolateBSpline(prevKey->mView.mFov, key->mView.mFov, nextKey->mView.mFov, afterKey->mView.mFov, ratio);
 }
 
 void ComputeCatmullRomPathView(struct CameraPath *path) {
     struct CameraPathData *data;
-    struct Unk020b8774B *view;
+    struct CameraView *view;
     s32 index;
     struct CameraPathKey *key;
     struct CameraPathKey *nextKey;
@@ -349,17 +349,17 @@ void ComputeCatmullRomPathView(struct CameraPath *path) {
     if (index != 0) {
         prevKey = &keys[index - 1];
     }
-    InterpolateCatmullRomVec3(&prevKey->mView.mUnk_00, &key->mView.mUnk_00, &nextKey->mView.mUnk_00,
-                              &afterKey->mView.mUnk_00, ratio, &view->mUnk_00);
-    InterpolateCatmullRomVec3(&prevKey->mView.mUnk_0c, &key->mView.mUnk_0c, &nextKey->mView.mUnk_0c,
-                              &afterKey->mView.mUnk_0c, ratio, &view->mUnk_0c);
-    InterpolateCatmullRomVec3(&prevKey->mView.mUnk_18, &key->mView.mUnk_18, &nextKey->mView.mUnk_18,
-                              &afterKey->mView.mUnk_18, ratio, &view->mUnk_18);
-    if (LENGTH_SQUARED(view->mUnk_18) >= gMinNormalizeLengthSquared) {
-        NormalizeAndGetLength(&view->mUnk_18, &view->mUnk_18);
+    InterpolateCatmullRomVec3(&prevKey->mView.mPos, &key->mView.mPos, &nextKey->mView.mPos, &afterKey->mView.mPos,
+                              ratio, &view->mPos);
+    InterpolateCatmullRomVec3(&prevKey->mView.mTarget, &key->mView.mTarget, &nextKey->mView.mTarget,
+                              &afterKey->mView.mTarget, ratio, &view->mTarget);
+    InterpolateCatmullRomVec3(&prevKey->mView.mUp, &key->mView.mUp, &nextKey->mView.mUp, &afterKey->mView.mUp, ratio,
+                              &view->mUp);
+    if (LENGTH_SQUARED(view->mUp) >= gMinNormalizeLengthSquared) {
+        NormalizeAndGetLength(&view->mUp, &view->mUp);
     }
-    view->mUnk_24 = InterpolateCatmullRom(prevKey->mView.mUnk_24, key->mView.mUnk_24, nextKey->mView.mUnk_24,
-                                          afterKey->mView.mUnk_24, ratio);
+    view->mFov =
+        InterpolateCatmullRom(prevKey->mView.mFov, key->mView.mFov, nextKey->mView.mFov, afterKey->mView.mFov, ratio);
 }
 
 void ComputeCameraPathView(struct CameraPath *path) {
@@ -387,7 +387,7 @@ void ComputeCameraPathView(struct CameraPath *path) {
     }
 }
 
-void GetCameraPathView(struct CameraPath *path, struct Unk020b8774B *view) {
+void GetCameraPathView(struct CameraPath *path, struct CameraView *view) {
     *view = path->mView;
 }
 
@@ -395,7 +395,7 @@ s32 PrintCameraPathDebug(void *path, s32 line) {
     return ((line + 1) & 0xff) + 3 & 0xff;
 }
 
-void ApplyCameraView(struct Unk020b8774B *view, struct FieldCamera *fieldCamera) {
+void ApplyCameraView(struct CameraView *view, struct FieldCamera *fieldCamera) {
     Vec3 *applied;
     Vec3 *target;
     s32 degrees;
@@ -403,12 +403,12 @@ void ApplyCameraView(struct Unk020b8774B *view, struct FieldCamera *fieldCamera)
     const s16 *table;
 
     applied = &fieldCamera->mCamera.mPos;
-    *applied = view->mUnk_00;
+    *applied = view->mPos;
     target = &fieldCamera->mCamera.mTarget;
-    *target = view->mUnk_0c;
+    *target = view->mTarget;
     ComputeCameraAxes(&fieldCamera->mCamera.mSide, &fieldCamera->mCamera.mUp, &fieldCamera->mCamera.mForward, applied,
-                      target, &view->mUnk_18);
-    degrees = view->mUnk_24;
+                      target, &view->mUp);
+    degrees = view->mFov;
     angle = DEG_TO_ANGLE(degrees);
     table = FX_SinCosTable_;
     fieldCamera->mCamera.mFovSin = table[angle >> 4 << 1];

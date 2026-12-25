@@ -38,8 +38,8 @@
 #include "scan_text_random.h"
 
 void BouncePotOffWall(struct ItemObject *item, Vec3 *normal) {
-    struct Unk0214a3d0 **v1 = item->mWork;
-    BounceItemOffWall(item, normal, (*v1)->mUnk_00[2], 0);
+    struct ItemPhysicsParams **v1 = item->mWork;
+    BounceItemOffWall(item, normal, (*v1)->mMotionParams[2], 0);
 }
 
 void CatchOrFreePot(struct ItemObject *item, s32 dogIndex) {
@@ -61,9 +61,9 @@ void UpdatePotFlight(struct ItemObject *item) {
 
     work = item->mWork;
     pos = &item->mMotion.mPos;
-    item->mMotion.mVelocity.y += work->mUnk_00->mUnk_00[0];
+    item->mMotion.mVelocity.y += work->mUnk_00->mMotionParams[0];
     VEC_Add(pos, &item->mMotion.mVelocity, pos);
-    RollItem(item, work->mUnk_00->mUnk_30[11]);
+    RollItem(item, work->mUnk_00->mFaceThrowRollParams[11]);
     rowXz = item->mMotion.mRotation.mRows[0].z;
     rowXy = item->mMotion.mRotation.mRows[0].y;
     axisX.x = item->mMotion.mRotation.mRows[0].x;
@@ -97,7 +97,7 @@ void UpdatePotFlight(struct ItemObject *item) {
 void UpdatePotState(struct ItemObject *item) {
     s32 state;
     struct PotWork *work;
-    struct Unk0214a3d0 *physics;
+    struct ItemPhysicsParams *physics;
     struct FieldControl *field;
     s32 penMoveY;
     s32 penMoveX;
@@ -113,8 +113,9 @@ void UpdatePotState(struct ItemObject *item) {
         case 3:
             work = item->mWork;
             physics = work->mUnk_00;
-            DragOrThrowItem(item, physics->mUnk_30[6], physics->mUnk_30[7], physics->mUnk_30[8], physics->mUnk_30[9],
-                            physics->mUnk_30[10], 4);
+            DragOrThrowItem(item, physics->mFaceThrowRollParams[6], physics->mFaceThrowRollParams[7],
+                            physics->mFaceThrowRollParams[8], physics->mFaceThrowRollParams[9],
+                            physics->mFaceThrowRollParams[10], 4);
             CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
                         ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BouncePotOffDog, NULL,
                         CollidePotOnFloor, (s32(*)()) BouncePotOffWall, CatchOrFreePot);
@@ -152,7 +153,7 @@ static inline void EnterDogShowCameraState_inline(struct DogShowCamera *camera, 
             ComputeDogShowView0(&camera->mView, &offset, camera->mDogIndex);
             return;
         case DOG_SHOW_STATE_PULL_BACK:
-            if (gField->mUnk_06 != DOG_SHOW_FIELD_THEATER) {
+            if (gField->mFieldIndex != DOG_SHOW_FIELD_THEATER) {
                 camera->mDistance = gDogShowPullRadius;
                 camera->mAngle = FixedDegreesToAngle_inline(
                     RandomDogShowSweepRange_inline(gDogShowPullAngleMin, gDogShowPullAngleMax));

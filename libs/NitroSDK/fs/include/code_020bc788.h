@@ -8,7 +8,7 @@
 #define CHAIN_ANCHOR_BOTH_END_FIRST 3
 struct FieldCamera;
 struct PointChain;
-struct Unk020b8774B;
+struct CameraView;
 struct AgilityCamera;
 
 extern s32 gAgilityFollowBlendPerSpeed;

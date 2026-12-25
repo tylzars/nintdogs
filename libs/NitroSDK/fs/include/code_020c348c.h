@@ -10,7 +10,7 @@ struct Unk02081174;
 struct ItemObject;
 struct Unk020b114cB;
 struct DogShowCamera;
-struct Unk0214a3d0;
+struct ItemPhysicsParams;
 
 extern s32 gPotBreakVelocity;
 

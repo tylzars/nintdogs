@@ -96,7 +96,7 @@ void EnterPotState(struct ItemObject *item) {
 
 void BouncePotOffDog(struct ItemObject *item, Vec3 *push) {
     struct Unk0210d688 *v1 = item->mWork;
-    BounceItemOffDog(item, push, v1->mUnk_00->mUnk_00[3]);
+    BounceItemOffDog(item, push, v1->mUnk_00->mMotionParams[3]);
 }
 
 // A pot that falls onto the floor breaks and pays its money.
@@ -162,6 +162,7 @@ void CollidePotOnFloor(struct ItemObject *item, Vec3 *normal, struct Unk020b114c
         AddMoney(work->mMoney);
         RequestItemHide(item);
     } else {
-        BounceAndSettleItem(item, normal, rotation, work->mUnk_00->mUnk_00[1], work->mUnk_00->mUnk_00[4], 0);
+        BounceAndSettleItem(item, normal, rotation, work->mUnk_00->mMotionParams[1], work->mUnk_00->mMotionParams[4],
+                            0);
     }
 }

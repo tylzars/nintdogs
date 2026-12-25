@@ -1694,7 +1694,7 @@ BOOL ComputeBowlEdgePush(s32 *pos, Vec3 *push) {
     s32 ratio;
 
     distanceSq = MUL_FIXED12_ROUNDED_S64(pos[0], pos[0]) + MUL_FIXED12_ROUNDED_S64(pos[2], pos[2]);
-    limit = (gField->mUnk_0c << 1) / 3;
+    limit = (gField->mRadius << 1) / 3;
     if (distanceSq > MUL_FIXED12_ROUNDED_S64(limit, limit)) {
         distance = FX_Sqrt(distanceSq);
         ratio = FX_Div(limit - distance, distance);

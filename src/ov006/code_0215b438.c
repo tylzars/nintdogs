@@ -16,7 +16,7 @@
 #include "sin_cos_table.h"
 
 static inline BOOL GetAgilitySeesawPath(struct Unkov006_0215e870 *obstacle, struct Unkov006_0215e870 **outPlacement,
-                                        struct Unk0200cfc8Z **outPath) {
+                                        struct MapToolPath **outPath) {
     struct Unkov006_0215e870 *placement;
     if (obstacle != NULL) {
         placement = GetMapToolEntry(obstacle->mUnk_30, (s16) obstacle->mUnk_2c);
@@ -45,7 +45,7 @@ void UpdateDogState1260(struct DogObject *dog) {
     s32 stamina;
     s16 i;
     s32 hasPath;
-    struct Unk0200cfc8Z *path;
+    struct MapToolPath *path;
     Vec3 *pointPos;
     s32 rowIndex;
     Vec3 *touchPos;
@@ -82,7 +82,7 @@ void UpdateDogState1260(struct DogObject *dog) {
     hasPath = GetAgilitySeesawPath(obstacle, &placement, &path);
     if (hasPath) {
         seesawIndex = (s16) obstacle->mUnk_2c;
-        for (i = 0; i < gMapToolData->mUnk_20[8].mUnk_02; i++) {
+        for (i = 0; i < gMapToolData->mUnk_20[8].mCount; i++) {
             seesawRow = GetMapToolEntry(8, i);
             if (seesawRow != NULL) {
                 rowIndex = seesawRow->mUnk_20;
@@ -109,9 +109,9 @@ void UpdateDogState1260(struct DogObject *dog) {
                         }
                     }
                     offset = &pointOffset;
-                    for (pointIndex = 0; pointIndex < path->mUnk_02; pointIndex++) {
+                    for (pointIndex = 0; pointIndex < path->mPointCount; pointIndex++) {
                         SetVec3_inline(offset, 0, 0, 0);
-                        pointCount = path->mUnk_02;
+                        pointCount = path->mPointCount;
                         clampedIndex = pointIndex;
                         if (clampedIndex < 0) {
                             clampedIndex = 0;
@@ -121,10 +121,11 @@ void UpdateDogState1260(struct DogObject *dog) {
                         }
                         direction = obstacle->mUnk_34;
                         if (direction == 0) {
-                            pointPos = &gMapToolData->mUnk_1c[(s16) (path->mUnk_00 + clampedIndex)].mUnk_00;
+                            pointPos = &gMapToolData->mUnk_1c[(s16) (path->mFirstPointIndex + clampedIndex)].mPos;
                         } else if (direction == 1) {
                             pointPos =
-                                &gMapToolData->mUnk_1c[(s16) (path->mUnk_00 + pointCount - 1 - clampedIndex)].mUnk_00;
+                                &gMapToolData->mUnk_1c[(s16) (path->mFirstPointIndex + pointCount - 1 - clampedIndex)]
+                                     .mPos;
                         }
                         raised = *pointPos;
                         raised.y += 0xa000;
@@ -138,7 +139,7 @@ void UpdateDogState1260(struct DogObject *dog) {
                 }
             }
         }
-        if (dog->mStep >= path->mUnk_02) {
+        if (dog->mStep >= path->mPointCount) {
             dog->mMoveTargetPos = placement->mUnk_08;
             dog->mMoveTargetPos.x += FX_SinCosTable_[placement->mUnk_04 >> 4 << 1] * 0x1e;
             dog->mMoveTargetPos.z += FX_SinCosTable_[(placement->mUnk_04 >> 4 << 1) + 1] * 0x1e;
@@ -412,7 +413,7 @@ void UpdateDogState1260(struct DogObject *dog) {
         case 3:
             break;
         case 1:
-            if (dog->mStep >= path->mUnk_02 && dog->mStateValue3 != 0) {
+            if (dog->mStep >= path->mPointCount && dog->mStateValue3 != 0) {
                 gDogManager->mObstacleResult = AGILITY_RESULT_SEESAW_PASSED;
                 streakManager = gDogManager;
                 streakManager->mClearStreak++;

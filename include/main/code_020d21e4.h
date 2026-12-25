@@ -14,7 +14,7 @@ struct Font;
 
 struct OwnerProfile {
     union {
-        /* 00 */ struct Unk020c8d14 mUnk_00;
+        /* 00 */ struct ProfileId mUnk_00;
         /* 00 */ u8 mUnk_00B[8];
     };
     /* 08 */ s32 mUnk_08;

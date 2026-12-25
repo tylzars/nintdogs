@@ -164,19 +164,19 @@ void EnterToyBirdState(struct ItemObject *ptr) {
 
 void BounceToyBirdOffDog(struct ItemObject *item, Vec3 *push) {
     struct Unk0210d688 *v1 = item->mWork;
-    BounceItemOffDog(item, push, v1->mUnk_00->mUnk_00[3]);
+    BounceItemOffDog(item, push, v1->mUnk_00->mMotionParams[3]);
 }
 
 void BounceToyBirdOnFloor(struct ItemObject *item, Vec3 *normal, struct Unk020b114cB *rotation) {
-    struct Unk0214a3d0 *physics;
+    struct ItemPhysicsParams *physics;
 
     physics = GetItemPhysicsWork_inline(item)->mUnk_00;
-    BounceAndSettleItem(item, normal, rotation, physics->mUnk_00[1], physics->mUnk_00[4], 0);
+    BounceAndSettleItem(item, normal, rotation, physics->mMotionParams[1], physics->mMotionParams[4], 0);
 }
 
 void BounceToyBirdOffWall(struct ItemObject *item, Vec3 *normal) {
-    struct Unk0214a3d0 **v1 = item->mWork;
-    BounceItemOffWall(item, normal, (*v1)->mUnk_00[2], 0);
+    struct ItemPhysicsParams **v1 = item->mWork;
+    BounceItemOffWall(item, normal, (*v1)->mMotionParams[2], 0);
 }
 
 void CatchOrFreeToyBird(struct ItemObject *item, s32 dogIndex) {
@@ -190,7 +190,7 @@ static inline void OffsetToyBirdPos_inline(s32 distance, Vec3 *axis, Vec3 *pos) 
 // A dragged or thrown toy bird; plays the microphone recording back once.
 void UpdateDraggedToyBird(struct ItemObject *item) {
     struct Unk020c4abc *work;
-    struct Unk0214a3d0 *physics;
+    struct ItemPhysicsParams *physics;
     s32 offsetY;
     struct Unk020c93d4 *patternAnim;
     Vec3 axisY;
@@ -199,8 +199,9 @@ void UpdateDraggedToyBird(struct ItemObject *item) {
 
     work = item->mWork;
     physics = work->mUnk_00;
-    DragOrThrowItem(item, physics->mUnk_30[6], physics->mUnk_30[7], physics->mUnk_30[8], physics->mUnk_30[9],
-                    physics->mUnk_30[10], 4);
+    DragOrThrowItem(item, physics->mFaceThrowRollParams[6], physics->mFaceThrowRollParams[7],
+                    physics->mFaceThrowRollParams[8], physics->mFaceThrowRollParams[9],
+                    physics->mFaceThrowRollParams[10], 4);
     CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
                 ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceToyBirdOffDog, NULL,
                 BounceToyBirdOnFloor, (s32(*)()) BounceToyBirdOffWall, CatchOrFreeToyBird);
@@ -242,9 +243,9 @@ void UpdateToyBirdFlight(struct ItemObject *item) {
 
     work = item->mWork;
     pos = &item->mMotion.mPos;
-    item->mMotion.mVelocity.y += work->mUnk_00->mUnk_00[0];
+    item->mMotion.mVelocity.y += work->mUnk_00->mMotionParams[0];
     VEC_Add(pos, &item->mMotion.mVelocity, pos);
-    RollItem(item, work->mUnk_00->mUnk_30[11]);
+    RollItem(item, work->mUnk_00->mFaceThrowRollParams[11]);
     rowXz = item->mMotion.mRotation.mRows[0].z;
     rowXy = item->mMotion.mRotation.mRows[0].y;
     axisX.x = item->mMotion.mRotation.mRows[0].x;

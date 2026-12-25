@@ -39,7 +39,7 @@ struct Unkov015_0215ab50 gSkyAmbientColor = {0x1f, 0x1f, 0x1f};
 struct Unkov015_0215ab50 gSkySpecularColor;
 struct Unkov015_0215ab50 gSkyEmissionColor;
 struct Unkov015_0215ab50 gSkyDiffuseColor;
-struct Unkov008_0215a444 *gFieldViewerFollowTarget;
+struct ViewerDog *gFieldViewerFollowTarget;
 void *gFieldViewerView3d;
 s32 gFieldViewerEffectId;
 struct FieldViewer *gFieldViewer;
@@ -66,10 +66,10 @@ void SetFieldViewerSkyColors(NNSG3dRS *renderState) {
 
 void NopFieldViewerCallback3(void) {}
 
-void UpdateFieldViewerDog(struct Unkov008_0215a444 *dog) {
+void UpdateFieldViewerDog(struct ViewerDog *dog) {
     Vec3 *shiftedPtr;
     Vec3 *pos;
-    struct Unkov008_0215a444 *target;
+    struct ViewerDog *target;
     s32 forwardZ;
     s32 forwardY;
     s32 upZ;
@@ -87,57 +87,57 @@ void UpdateFieldViewerDog(struct Unkov008_0215a444 *dog) {
     if (gFieldViewerFollowTarget != NULL) {
         shiftedPtr = &shifted;
         *shiftedPtr = gFieldViewerFollowOffset;
-        VEC_Add(&dog->mUnk_00.mPos, shiftedPtr, shiftedPtr);
-        VEC_Subtract(&gFieldViewerFollowTarget->mUnk_00.mPos, &shifted, &toTarget);
-        pos = &dog->mUnk_00.mPos;
+        VEC_Add(&dog->mModelObject.mPos, shiftedPtr, shiftedPtr);
+        VEC_Subtract(&gFieldViewerFollowTarget->mModelObject.mPos, &shifted, &toTarget);
+        pos = &dog->mModelObject.mPos;
         AddScaledVec3(0x40, &toTarget, pos, pos);
     }
     target = gFieldViewerFollowTarget;
     if (target != NULL) {
-        forwardZ = dog->mUnk_00.mModelMtx.mRows[2].z;
-        forwardY = dog->mUnk_00.mModelMtx.mRows[2].y;
-        forward.x = dog->mUnk_00.mModelMtx.mRows[2].x;
+        forwardZ = dog->mModelObject.mModelMtx.mRows[2].z;
+        forwardY = dog->mModelObject.mModelMtx.mRows[2].y;
+        forward.x = dog->mModelObject.mModelMtx.mRows[2].x;
         forward.y = forwardY;
         forward.z = forwardZ;
-        upZ = dog->mUnk_00.mModelMtx.mRows[1].z;
-        upY = dog->mUnk_00.mModelMtx.mRows[1].y;
-        upDir.x = dog->mUnk_00.mModelMtx.mRows[1].x;
+        upZ = dog->mModelObject.mModelMtx.mRows[1].z;
+        upY = dog->mModelObject.mModelMtx.mRows[1].y;
+        upDir.x = dog->mModelObject.mModelMtx.mRows[1].x;
         upDir.y = upY;
         upDir.z = upZ;
-        sideZ = dog->mUnk_00.mModelMtx.mRows[0].z;
-        sideY = dog->mUnk_00.mModelMtx.mRows[0].y;
-        side.x = dog->mUnk_00.mModelMtx.mRows[0].x;
+        sideZ = dog->mModelObject.mModelMtx.mRows[0].z;
+        sideY = dog->mModelObject.mModelMtx.mRows[0].y;
+        side.x = dog->mModelObject.mModelMtx.mRows[0].x;
         side.y = sideY;
         side.z = sideZ;
-        VEC_Subtract(&target->mUnk_00.mPos, &dog->mUnk_00.mPos, &facing);
+        VEC_Subtract(&target->mModelObject.mPos, &dog->mModelObject.mPos, &facing);
         if (facing.x != 0 || facing.y != 0 || facing.z != 0) {
             forwardPtr = &forward;
             *forwardPtr = facing;
             NormalizeAndGetLength(forwardPtr, forwardPtr);
             VEC_CrossProduct(&upDir, &forward, &side);
         }
-        dog->mUnk_00.mModelMtx.mRows[0].x = side.x;
-        dog->mUnk_00.mModelMtx.mRows[0].y = side.y;
-        dog->mUnk_00.mModelMtx.mRows[0].z = side.z;
-        dog->mUnk_00.mModelMtx.mRows[1].x = upDir.x;
-        dog->mUnk_00.mModelMtx.mRows[1].y = upDir.y;
-        dog->mUnk_00.mModelMtx.mRows[1].z = upDir.z;
-        dog->mUnk_00.mModelMtx.mRows[2].x = forward.x;
-        dog->mUnk_00.mModelMtx.mRows[2].y = forward.y;
-        dog->mUnk_00.mModelMtx.mRows[2].z = forward.z;
+        dog->mModelObject.mModelMtx.mRows[0].x = side.x;
+        dog->mModelObject.mModelMtx.mRows[0].y = side.y;
+        dog->mModelObject.mModelMtx.mRows[0].z = side.z;
+        dog->mModelObject.mModelMtx.mRows[1].x = upDir.x;
+        dog->mModelObject.mModelMtx.mRows[1].y = upDir.y;
+        dog->mModelObject.mModelMtx.mRows[1].z = upDir.z;
+        dog->mModelObject.mModelMtx.mRows[2].x = forward.x;
+        dog->mModelObject.mModelMtx.mRows[2].y = forward.y;
+        dog->mModelObject.mModelMtx.mRows[2].z = forward.z;
     }
     UpdateModelAnims(dog);
 }
 
 void *CreateFieldViewerView3d(NNSFndHeapHandle heap) {
-    struct Unk020ca3a8 *fieldRes;
-    struct Unk020ca3a8 *emptyRes;
+    struct ModelRes *fieldRes;
+    struct ModelRes *emptyRes;
     void *view3d;
     struct Camera *camera;
     Vec3 *forward;
     struct GroupNode *group;
     struct ModelObject *field;
-    struct Unkov008_0215a444 *dog;
+    struct ViewerDog *dog;
     s32 animKind;
     void *anim;
     struct View3dParams params;
@@ -169,13 +169,13 @@ void *CreateFieldViewerView3d(NNSFndHeapHandle heap) {
     NNS_G3dRenderObjSetCallBack(&field->mModel->mUnk_04, SetFieldViewerSkyColors, NULL, 4, 2);
     AddChildNode(group, &field->mNode);
     dog = CreateModelObject(heap, 0x8c, emptyRes);
-    dog->mUnk_88 = 1;
+    dog->mAnmKind = 1;
     gFieldViewer->mDog = dog;
-    AddChildNode(group, &dog->mUnk_00.mNode);
-    SetModelEmission(&dog->mUnk_00, 0x2108);
-    CreateModelNsbcaAnims(&dog->mUnk_00, heap, 1);
-    CreateModelNsbtpAnims(&dog->mUnk_00, heap, 1);
-    animKind = dog->mUnk_88;
+    AddChildNode(group, &dog->mModelObject.mNode);
+    SetModelEmission(&dog->mModelObject, 0x2108);
+    CreateModelNsbcaAnims(&dog->mModelObject, heap, 1);
+    CreateModelNsbtpAnims(&dog->mModelObject, heap, 1);
+    animKind = dog->mAnmKind;
     anim = NULL;
     switch (animKind) {
         default:
@@ -190,8 +190,8 @@ void *CreateFieldViewerView3d(NNSFndHeapHandle heap) {
             anim = gFieldViewer->mWalkAnm;
             break;
     }
-    SetModelNsbcaAnim(&dog->mUnk_00, anim);
-    SetNodeUpdateCallback(&dog->mUnk_00.mNode, UpdateFieldViewerDog);
+    SetModelNsbcaAnim(&dog->mModelObject, anim);
+    SetNodeUpdateCallback(&dog->mModelObject.mNode, UpdateFieldViewerDog);
     return gFieldViewerView3d;
 }
 

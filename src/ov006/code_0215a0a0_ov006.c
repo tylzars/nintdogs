@@ -47,7 +47,7 @@ void UpdateAgilityDogWander(struct DogObject *dog) {
             return;
         }
         FinishDogTarget(dog);
-        SetDogTarget(dog, (s16) (PickRandomBelow_inline(gMapToolData->mUnk_20[11].mUnk_02) + 0xd));
+        SetDogTarget(dog, (s16) (PickRandomBelow_inline(gMapToolData->mUnk_20[11].mCount) + 0xd));
         if (GetDogTargetSpot(dog) != NULL) {
             switch (PickRandomBelow_inline(4)) {
                 case 0:
@@ -115,7 +115,7 @@ void UpdateAgilityDogWait(struct DogObject *dog, s32 mayChangeWait, s32 mayWande
             return;
         }
         FinishDogTarget(dog);
-        SetDogTarget(dog, (s16) (PickRandomBelow_inline(gMapToolData->mUnk_20[11].mUnk_02) + 0xd));
+        SetDogTarget(dog, (s16) (PickRandomBelow_inline(gMapToolData->mUnk_20[11].mCount) + 0xd));
         if (GetDogTargetSpot(dog) != NULL) {
             switch (PickRandomBelow_inline(4)) {
                 case 0:

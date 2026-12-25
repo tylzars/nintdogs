@@ -286,7 +286,7 @@ void PrintCameraEditorDebug(u8 *unused, s32 line) {
     PrintCameraPathDebug(gCameraEditPath, PrintCameraViewDebug(&gCameraEditKey, (line + 1) & 0xff));
 }
 
-void InitDogCamera(struct Unk020b89fc *camera) {
+void InitDogCamera(struct DogCamera *camera) {
     s32 fieldMode;
     s32 random;
     Vec3 startPos;
@@ -296,32 +296,32 @@ void InitDogCamera(struct Unk020b89fc *camera) {
     Vec3 startPos5;
     Vec3 startPos6;
 
-    camera->mUnk_2c = 1;
-    camera->mUnk_28 = 0;
-    camera->mUnk_30 = 2;
-    camera->mUnk_34 = 0;
-    camera->mUnk_38 = 0;
-    camera->mUnk_3c = -1;
-    camera->mUnk_3e = -1;
-    camera->mUnk_40 = -1;
-    camera->mUnk_44 = CAMERA_BLEND_DEFAULT;
-    camera->mUnk_48 = CAMERA_BLEND_DEFAULT;
-    camera->mUnk_4c = 1;
-    camera->mUnk_50 = 0;
-    camera->mUnk_54 = camera->mUnk_00.mUnk_0c;
+    camera->mNextMode = 1;
+    camera->mMode = 0;
+    camera->mNextState = 2;
+    camera->mState = 0;
+    camera->mPrevState = 0;
+    camera->mNextDogIndex = -1;
+    camera->mDogIndex = -1;
+    camera->mPrevDogIndex = -1;
+    camera->mNextBlendKind = CAMERA_BLEND_DEFAULT;
+    camera->mBlendKind = CAMERA_BLEND_DEFAULT;
+    camera->mCutRequested = 1;
+    camera->mTargetEaseTimer = 0;
+    camera->mEaseStartTarget = camera->mView.mTarget;
     if (DoesAnyDogHaveSetupBit2() != 0) {
-        camera->mUnk_70 = 1;
+        camera->mFieldViewPending = 1;
     } else {
-        camera->mUnk_70 = 0;
+        camera->mFieldViewPending = 0;
     }
-    camera->mUnk_76 = -1;
+    camera->mPrevItemKind = -1;
     fieldMode = GetFieldCameraMode();
     switch (fieldMode) {
         case 0:
             startPos.x = 0;
             startPos.y = 0;
             startPos.z = 0x1000;
-            camera->mUnk_2c = 1;
+            camera->mNextMode = 1;
             SetCameraOrbitFromPos(&startPos);
             random = rand();
             SetCameraOrbitYaw((u16) (random % 8 * 0x1fff));
@@ -330,35 +330,35 @@ void InitDogCamera(struct Unk020b89fc *camera) {
             startPos2.x = 0;
             startPos2.y = 0;
             startPos2.z = 0x1000;
-            camera->mUnk_2c = 4;
+            camera->mNextMode = 4;
             SetCameraOrbitFromPos(&startPos2);
             return;
         case 2:
             startPos3.x = 0x1000;
             startPos3.y = 0;
             startPos3.z = 0x1000;
-            camera->mUnk_2c = 5;
+            camera->mNextMode = 5;
             SetCameraOrbitFromPos(&startPos3);
             return;
         case 3:
             startPos4.x = 0;
             startPos4.y = 0;
             startPos4.z = 0x1000;
-            camera->mUnk_2c = 6;
+            camera->mNextMode = 6;
             SetCameraOrbitFromPos(&startPos4);
             return;
         case 4:
             startPos5.x = 0;
             startPos5.y = 0;
             startPos5.z = 0x1000;
-            camera->mUnk_2c = 7;
+            camera->mNextMode = 7;
             SetCameraOrbitFromPos(&startPos5);
             return;
         case 7:
             startPos6.x = 0;
             startPos6.y = 0;
             startPos6.z = 0x1000;
-            camera->mUnk_2c = 8;
+            camera->mNextMode = 8;
             SetCameraOrbitFromPos(&startPos6);
             return;
         case 5:

@@ -249,7 +249,7 @@ void UpdateDogAcceLoad(void) {
 void UploadDogAcceTextures(void) {
     struct DogAcceManager *manager;
     s32 index;
-    struct Unk020ca3a8 *modelRes;
+    struct ModelRes *modelRes;
     NNSG3dResFileHeader *file;
     NNSG3dResTex *tex;
     u32 texSize;
@@ -263,7 +263,7 @@ void UploadDogAcceTextures(void) {
     }
     modelRes = manager->mModels[index].mModelRes;
     if (modelRes) {
-        file = modelRes->mUnk_08;
+        file = modelRes->mResFile;
         tex = NNS_G3dGetTex(file);
         if (tex) {
             texSize = NNS_G3dTexGetRequiredSize(tex);

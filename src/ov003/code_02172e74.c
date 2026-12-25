@@ -9,7 +9,7 @@
 void UpdateDogState15(struct DogObject *dog) {
     s32 lookMode;
     u16 roll;
-    struct Unk0200c360 *source;
+    struct WanderPoint *source;
 
     dog->mStep++;
     if (dog->mStep > 0x12c) {

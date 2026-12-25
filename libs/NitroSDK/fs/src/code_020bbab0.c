@@ -31,7 +31,7 @@
 #include "main/code_020c78f4.h"
 #include "registers.h"
 
-void RequestItemCategoryCamera(struct Unk020b89fc *camera) {
+void RequestItemCategoryCamera(struct DogCamera *camera) {
     s32 category;
 
     category = GetItemCategory(data_02159e94->mItemId);
@@ -49,7 +49,7 @@ void RequestItemCategoryCamera(struct Unk020b89fc *camera) {
     }
 }
 
-void UpdateItemCategoryCamera(struct Unk020b89fc *camera) {
+void UpdateItemCategoryCamera(struct DogCamera *camera) {
     s32 category;
     s32 state;
     s32 otherState;
@@ -71,13 +71,13 @@ void UpdateItemCategoryCamera(struct Unk020b89fc *camera) {
             return;
         case 0xb:
             SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
-            if (camera->mUnk_34 == 2) {
+            if (camera->mState == 2) {
                 RequestDogCameraState(camera, 0x15, -1, CAMERA_BLEND_DEFAULT);
             }
             if ((u16) (gKeyState.mPressed & 0x200) == 0) {
                 return;
             }
-            state = camera->mUnk_34;
+            state = camera->mState;
             if (state == 0x15) {
                 RequestDogCameraState(camera, 0x1c, -1, CAMERA_BLEND_DEFAULT);
                 RequestDogCameraCut(camera);
@@ -88,13 +88,13 @@ void UpdateItemCategoryCamera(struct Unk020b89fc *camera) {
             return;
         case 0xc:
             SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
-            if (camera->mUnk_34 == 2) {
+            if (camera->mState == 2) {
                 RequestDogCameraState(camera, 3, -1, CAMERA_BLEND_DEFAULT);
             }
             if ((u16) (gKeyState.mPressed & 0x200) == 0) {
                 return;
             }
-            otherState = camera->mUnk_34;
+            otherState = camera->mState;
             if (otherState == 3) {
                 RequestDogCameraState(camera, 0x1b, -1, CAMERA_BLEND_DEFAULT);
                 RequestDogCameraCut(camera);

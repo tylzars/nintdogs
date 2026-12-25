@@ -228,8 +228,8 @@ extern void (*gEmitter50Point1Callbacks[])(struct Unk02081174 *);
 #include "code_0200615c.h"
 #include "code_0200658c.h"
 
-struct Unk020b8774B;
-struct Unk020ce1d4;
+struct CameraView;
+struct UnlockEntry;
 struct PendingMessage;
 struct Unk020a72f0B;
 struct Unk020e85f4B;
@@ -370,19 +370,19 @@ struct FieldControl {
     /* 138 */ s16 mPendingRequest;
     /* 13a */ u8 pad_13a[0x2];
     /* 13c */ struct Unk020ea1a0 *mUnlockItem;
-    /* 140 */ struct Unk020ce1d4 *mUnlock;
+    /* 140 */ struct UnlockEntry *mUnlock;
 };
 
-struct Unk020c8d14 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
+struct ProfileId {
+    /* 0 */ s32 mFirstWord;
+    /* 4 */ s32 mSecondWord;
 };
 
-struct Unk020ce1d4 {
-    /* 0 */ struct Unk020c8d14 mUnk_00;
-    /* 8 */ u8 mUnk_08[0x6];
-    /* e */ s8 mUnk_0e;
-    /* f */ s8 mUnk_0f;
+struct UnlockEntry {
+    /* 0 */ struct ProfileId mSenderId;
+    /* 8 */ u8 mSenderMac[0x6];
+    /* e */ s8 mSource;
+    /* f */ s8 mItemIndex;
 };
 
 struct Unk020ea1a0 {
@@ -393,39 +393,39 @@ struct Unk020ea1a0 {
 extern struct FieldControl *data_02159e94;
 
 struct Unk0200ccc4Z;
-struct Unk0200cfc8X;
-struct Unk0200cfc8Z;
-struct Unk020b89fc;
-struct Unk020bb12c;
+struct MapToolPoint;
+struct MapToolPath;
+struct DogCamera;
+struct DogCameraIdle;
 struct DogCameraMode3State;
 struct ModelObject;
 struct Unk020c93d4;
-struct Unk020ca3a8;
+struct ModelRes;
 struct Unk020ca970;
-struct Unk020d8674;
-struct Unk0214a388;
-struct Unk0214a3d0;
-struct Unk02159e78B;
+struct FieldModel;
+struct DollNodeLengths;
+struct ItemPhysicsParams;
+struct Field;
 struct AnimFrameState;
 
-struct Unk0200cfc8X {
-    /* 00 */ Vec3 mUnk_00;
+struct MapToolPoint {
+    /* 00 */ Vec3 mPos;
     /* 0c */ s32 pad_0c[6];
-    /* 24 */ s32 mUnk_24;
+    /* 24 */ s32 mKind;
     /* 28 */ u8 pad_28[0x1c];
 };
 
-struct Unk0200cfc8Z {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
+struct MapToolPath {
+    /* 0 */ s16 mFirstPointIndex;
+    /* 2 */ s16 mPointCount;
     /* 4 */ u8 pad_04[0x20];
 };
 
-struct Unk020b8774B {
-    /* 00 */ Vec3 mUnk_00;
-    /* 0c */ Vec3 mUnk_0c;
-    /* 18 */ Vec3 mUnk_18;
-    /* 24 */ s32 mUnk_24;
+struct CameraView {
+    /* 00 */ Vec3 mPos;
+    /* 0c */ Vec3 mTarget;
+    /* 18 */ Vec3 mUp;
+    /* 24 */ s32 mFov;
 };
 
 #define DOG_CAMERA_MODE3_HOLD 0
@@ -437,38 +437,38 @@ struct DogCameraMode3State {
     /* 4 */ s16 mPrevState;
 };
 
-struct Unk020bb12c {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s16 mUnk_04;
+struct DogCameraIdle {
+    /* 0 */ s32 mIdleTimer;
+    /* 4 */ s16 mShotTimer;
     /* 6 */ u8 pad_06[0x2];
-    /* 8 */ s32 mUnk_08;
+    /* 8 */ s32 mIsIdle;
 };
 
-struct Unk020b89fc {
-    /* 00 */ struct Unk020b8774B mUnk_00;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s16 mUnk_3c;
-    /* 3e */ s16 mUnk_3e;
-    /* 40 */ s16 mUnk_40;
+struct DogCamera {
+    /* 00 */ struct CameraView mView;
+    /* 28 */ s32 mMode;
+    /* 2c */ s32 mNextMode;
+    /* 30 */ s32 mNextState;
+    /* 34 */ s32 mState;
+    /* 38 */ s32 mPrevState;
+    /* 3c */ s16 mNextDogIndex;
+    /* 3e */ s16 mDogIndex;
+    /* 40 */ s16 mPrevDogIndex;
     /* 42 */ u8 pad_42[0x2];
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ s16 mUnk_50;
+    /* 44 */ s32 mNextBlendKind;
+    /* 48 */ s32 mBlendKind;
+    /* 4c */ s32 mCutRequested;
+    /* 50 */ s16 mTargetEaseTimer;
     /* 52 */ u8 pad_52[0x2];
-    /* 54 */ Vec3 mUnk_54;
+    /* 54 */ Vec3 mEaseStartTarget;
     union {
-        /* 60 */ struct Unk020bb12c mUnk_60;
+        /* 60 */ struct DogCameraIdle mIdle;
         /* 60 */ struct DogCameraMode3State mUnk_60B;
     };
-    /* 6c */ s32 mUnk_6c;
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ u16 mUnk_74;
-    /* 76 */ s16 mUnk_76;
+    /* 6c */ s32 mIsHeld;
+    /* 70 */ s32 mFieldViewPending;
+    /* 74 */ u16 mCircleAngle;
+    /* 76 */ s16 mPrevItemKind;
 };
 
 struct ModelObject {
@@ -492,18 +492,18 @@ struct ModelObject {
     /* 86 */ u16 mShpId;
 };
 
-struct Unkov008_0215a444 {
-    /* 00 */ struct ModelObject mUnk_00;
-    /* 88 */ s32 mUnk_88;
+struct ViewerDog {
+    /* 00 */ struct ModelObject mModelObject;
+    /* 88 */ s32 mAnmKind;
 };
 
-struct Unk020ca3a8 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ u16 mUnk_04;
+struct ModelRes {
+    /* 00 */ void *mName;
+    /* 04 */ u16 mFlags;
     /* 06 */ u16 mUnk_06;
-    /* 08 */ NNSG3dResFileHeader *mUnk_08;
-    /* 0c */ void *mUnk_0c;
-    /* 10 */ NNSFndLink mUnk_10;
+    /* 08 */ NNSG3dResFileHeader *mResFile;
+    /* 0c */ void *mResMdl;
+    /* 10 */ NNSFndLink mLink;
 };
 
 struct Unk020ca970 {
@@ -511,52 +511,52 @@ struct Unk020ca970 {
     /* 8 */ NNSG3dResFileHeader *mUnk_08;
 };
 
-struct Unk020d8674 {
-    /* 00 */ struct ModelObject mUnk_00;
-    /* 88 */ s32 mUnk_88;
-    /* 8c */ void *mUnk_8c;
+struct FieldModel {
+    /* 00 */ struct ModelObject mModelObject;
+    /* 88 */ s32 mRecordPending;
+    /* 8c */ void *mMatRecordBuffer;
 };
 
-struct Unk0214a388 {
-    /* 0 */ s16 mUnk_00[6];
+struct DollNodeLengths {
+    /* 0 */ s16 mLengths[6];
 };
 
-struct Unk0214a3d0 {
-    /* 00 */ s32 mUnk_00[5];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ Vec3 mUnk_20;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30[12];
-    /* 60 */ u8 mUnk_60;
+struct ItemPhysicsParams {
+    /* 00 */ s32 mMotionParams[5];
+    /* 14 */ s32 mGripThickness;
+    /* 18 */ s32 mShadowScale;
+    /* 1c */ s32 mRadius;
+    /* 20 */ Vec3 mHalfExtents;
+    /* 2c */ s32 mGripLength;
+    /* 30 */ s32 mFaceThrowRollParams[12];
+    /* 60 */ u8 mUprightAxis;
     /* 61 */ u8 pad_61[0x3];
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ s32 mUnk_68;
+    /* 64 */ s32 mGripOffsetKind;
+    /* 68 */ s32 mHoldKind;
 };
 
-struct Unk02159e78B {
-    /* 00 */ struct Unk020d8674 *mUnk_00;
+struct Field {
+    /* 00 */ struct FieldModel *mModel;
     /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ struct Unk020ca3a8 *mUnk_18;
-    /* 1c */ struct Unk020ca3a8 *mUnk_1c;
-    /* 20 */ void *mUnk_20;
-    /* 24 */ void *mUnk_24;
-    /* 28 */ void *mUnk_28;
+    /* 06 */ u16 mFieldIndex;
+    /* 08 */ s32 mScale;
+    /* 0c */ s32 mRadius;
+    /* 10 */ s32 mOffsetZ;
+    /* 14 */ s32 mBaseRadius;
+    /* 18 */ struct ModelRes *mModelRes;
+    /* 1c */ struct ModelRes *mVrModelRes;
+    /* 20 */ void *mNsbca;
+    /* 24 */ void *mNsbma;
+    /* 28 */ void *mVrNsbca;
 };
 
-extern struct Unk02159e78B *gField;
+extern struct Field *gField;
 
 #include "code_020742bc.h"
 #include "model_set_and_texture_getters.h"
 
-struct Unk0200c360;
-struct Unk0200c488;
+struct WanderPoint;
+struct MapToolGroup;
 struct ItemStatus;
 struct Unk0204386cB;
 struct Unk0204386cC;
@@ -574,36 +574,36 @@ struct Unk0203e1d4;
 struct Unk0203e3b4;
 struct Unk020c7c48W;
 
-struct Unk0200c360 {
-    /* 00 */ struct ObjectNode mUnk_00;
-    /* 1c */ s16 mUnk_1c;
+struct WanderPoint {
+    /* 00 */ struct ObjectNode mNode;
+    /* 1c */ s16 mEnabled;
     /* 1e */ u8 pad_1e[0x2];
-    /* 20 */ Vec3 mUnk_20;
-    /* 2c */ Vec3 mUnk_2c;
+    /* 20 */ Vec3 mPos;
+    /* 2c */ Vec3 mVelocity;
 };
 
-struct Unk0200c488 {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
+struct MapToolGroup {
+    /* 0 */ s16 mFirstIndex;
+    /* 2 */ s16 mCount;
 };
 
 struct DogCounters {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ s16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ s16 mUnk_14;
-    /* 16 */ s16 mUnk_16;
-    /* 18 */ s16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
-    /* 1c */ u16 mUnk_1c;
-    /* 1e */ u16 mUnk_1e;
+    /* 00 */ u16 mMainAnimFrames;
+    /* 02 */ u16 mPointSeconds;
+    /* 04 */ u16 mAfterCondition5Timer;
+    /* 06 */ u16 mCondition5Frames;
+    /* 08 */ u16 mCondition4Frames;
+    /* 0a */ u16 mEmitter51Timer;
+    /* 0c */ u16 mBringDelayTimer;
+    /* 0e */ u16 mNoWinkFrames;
+    /* 10 */ s16 mEmitter110Timer;
+    /* 12 */ u16 mActionDelayTimer;
+    /* 14 */ s16 mStatDecayMinutes;
+    /* 16 */ s16 mCandidateTimer;
+    /* 18 */ s16 mCommandTimer;
+    /* 1a */ u16 mNoTouchFrames;
+    /* 1c */ u16 mOffPointFrames;
+    /* 1e */ u16 mTouchMoveLevel;
 };
 
 struct DogObject {
@@ -940,7 +940,7 @@ struct Unk020ca148 {
 };
 
 struct Unk0210efa4B {
-    /* 00 */ struct Unk020ca3a8 *mUnk_00;
+    /* 00 */ struct ModelRes *mUnk_00;
     /* 04 */ NNSG3dRenderObj mUnk_04;
     /* 58 */ u16 mUnk_58;
     /* 5a */ u8 pad_5a[0x2];
@@ -993,9 +993,9 @@ struct ItemObject {
 struct Unk0214da7c {
     /* 00 */ s32 pad_00[5];
     /* 14 */ void *mUnk_14;
-    /* 18 */ struct Unk0200cfc8Z *mUnk_18;
-    /* 1c */ struct Unk0200cfc8X *mUnk_1c;
-    /* 20 */ struct Unk0200c488 *mUnk_20;
+    /* 18 */ struct MapToolPath *mUnk_18;
+    /* 1c */ struct MapToolPoint *mUnk_1c;
+    /* 20 */ struct MapToolGroup *mUnk_20;
 };
 
 struct Unk020d0668 {
@@ -1044,7 +1044,7 @@ struct Unk020cd6bc {
 };
 
 struct Unk020d0304 {
-    /* 0 */ struct Unk020c8d14 mUnk_00;
+    /* 0 */ struct ProfileId mUnk_00;
     /* 8 */ u16 mUnk_08;
     /* a */ u16 mUnk_0a;
 };
@@ -1099,7 +1099,7 @@ struct DogSaveData {
     /* 540 */ s32 mMapMarks[0x40];
     union {
         struct {
-            /* 640 */ struct Unk020c8d14 mUnk_640;
+            /* 640 */ struct ProfileId mUnk_640;
             /* 648 */ u16 mUnk_648;
             /* 64a */ u16 mUnk_64a;
         };
@@ -1164,7 +1164,7 @@ struct DogManager {
     /* 0044 */ s32 mPairActionMask;
     /* 0048 */ struct Unk020c7c48W *mDogLoaders[3];
     /* 0054 */ struct DogObject *mDogs[3];
-    /* 0060 */ struct Unk0200c360 *mWanderPoint;
+    /* 0060 */ struct WanderPoint *mWanderPoint;
     /* 0064 */ struct FieldControl *mFieldControl;
     /* 0068 */ Vec3 mUnk_68;
     /* 0074 */ Vec3 mTouchPos;
@@ -1181,10 +1181,10 @@ struct DogManager {
     /* 73d4 */ Vec3 mUnk_73d4;
     /* 73e0 */ struct Unk02081174 *mEffectEmitters[9];
     /* 7404 */ NNSG3dResFileHeader *mUnk_7404;
-    /* 7408 */ struct Unk020ca3a8 *mUnk_7408;
+    /* 7408 */ struct ModelRes *mUnk_7408;
     /* 740c */ struct Unk0203e3b4 *mUnk_740c[3];
     /* 7418 */ NNSG3dResFileHeader *mUnk_7418;
-    /* 741c */ struct Unk020ca3a8 *mUnk_741c;
+    /* 741c */ struct ModelRes *mUnk_741c;
     /* 7420 */ struct Unk0203e1d4 *mUnk_7420;
 };
 

@@ -21,8 +21,8 @@ BOOL UpdateDogPoseState(struct DogObject *dog, s32 pose, s32 pressMask, BOOL isD
 
     touchedSpot = GetDogTouchedSpot(dog);
     UpdateDogTapCameraReset(dog, touchedSpot);
-    dog->mCounters.mUnk_1c = 1;
-    dog->mCounters.mUnk_1e = 0;
+    dog->mCounters.mOffPointFrames = 1;
+    dog->mCounters.mTouchMoveLevel = 0;
     if (touchedSpot != 0) {
         dog->mUnk_b9 = TRUE;
     } else {

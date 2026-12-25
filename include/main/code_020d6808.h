@@ -11,7 +11,7 @@
 #include "main/code_020c9720.h"
 
 struct Unk020c93d4;
-struct Unk020ca3a8;
+struct ModelRes;
 struct Unk0210efa4B;
 struct Unkov005_02165fa4;
 
@@ -28,7 +28,7 @@ struct Unkov005_02165fa4 {
     /* 60 */ s32 mUnk_60[6];
     /* 78 */ s16 mUnk_78;
     /* 7a */ u8 pad_7a[0x2];
-    /* 7c */ struct Unk020ca3a8 *mUnk_7c;
+    /* 7c */ struct ModelRes *mUnk_7c;
     /* 80 */ void *mUnk_80;
     /* 84 */ struct ModelObject *mUnk_84;
     /* 88 */ s32 mUnk_88;
@@ -117,9 +117,9 @@ struct Unkov004_0216e3c4B {
     /* 04 */ struct Unkov004_0216c680 *mUnk_04;
     /* 08 */ struct Unkov004_0216d678 *mUnk_08;
     /* 0c */ struct Unkov004_0216c680 *mUnk_0c;
-    /* 10 */ struct Unk020ca3a8 *mUnk_10;
-    /* 14 */ struct Unk020ca3a8 *mUnk_14;
-    /* 18 */ struct Unk020ca3a8 *mUnk_18;
+    /* 10 */ struct ModelRes *mUnk_10;
+    /* 14 */ struct ModelRes *mUnk_14;
+    /* 18 */ struct ModelRes *mUnk_18;
     /* 1c */ struct GroupNode mUnk_1c;
     /* 40 */ s32 mUnk_40;
     /* 44 */ s16 mUnk_44;

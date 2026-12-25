@@ -35,7 +35,7 @@ struct DogSaveData;
 struct OwnedItem;
 struct Unk02027f7cD;
 struct Unk020d0010;
-struct Unk020c8d14;
+struct ProfileId;
 struct ItemEntry;
 
 struct RecognizeThread {

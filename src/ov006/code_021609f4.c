@@ -41,8 +41,8 @@
 char *gAgilityHurdleBPrefix = "NAG";
 
 void InitAgilityHurdleB(struct AgilityObstacle *obstacle, s32 *heap, struct Unkov006_0215e870 *placement) {
-    struct Unk020ca3a8 *hurdleRes;
-    struct Unk020ca3a8 *barRes;
+    struct ModelRes *hurdleRes;
+    struct ModelRes *barRes;
     Vec3 *scale;
     s32 sinIndex;
     s32 barIndex;

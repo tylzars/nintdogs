@@ -184,14 +184,14 @@ void BuildJoyTestNetData(struct Unk020e565c *data, s32 dogIndex) {
     item.mItemId = 0x5a;
     BuildNetData(data, dogIndex, &item);
     dogData = &data->mUnk_04;
-    dogTestWords = &dogData->mUnk_640.mUnk_00;
+    dogTestWords = &dogData->mUnk_640.mFirstWord;
     dogTestWords[0] = 0xbeef;
     dogTestWords[1] = 0xbeef;
     dogData->mUnk_64c = 0x13a;
     if (dogData->mUnk_64c > 0xea5f) {
         dogData->mUnk_64c = 0xea5f;
     }
-    profileTestWords = &data->mUnk_2614.mUnk_00.mUnk_00.mUnk_00;
+    profileTestWords = &data->mUnk_2614.mUnk_00.mUnk_00.mFirstWord;
     profileTestWords[0] = 0xbeef;
     profileTestWords[1] = 0xbeef;
     data->mUnk_74f0 = 2;

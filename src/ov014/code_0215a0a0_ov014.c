@@ -37,7 +37,7 @@ struct EventMessageScreen *gEventMessageScreen;
 void NopEventMessageCallback(void) {}
 
 void *CreateEventMessageView3d(NNSFndHeapHandle heap) {
-    struct Unk020ca3a8 *modelResource;
+    struct ModelRes *modelResource;
     void *view;
     struct Camera *camera;
     Vec3 *direction;

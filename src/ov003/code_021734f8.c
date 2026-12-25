@@ -66,7 +66,7 @@ void UpdateDogWalkToViewSpotState(struct DogObject *dog) {
     s32 walkDistanceSq;
     s16 otherIndex;
     void *otherDog;
-    struct Unk020b89fc *camera;
+    struct DogCamera *camera;
     s32 bodySize;
     Vec3 cameraAxis;
 
@@ -136,7 +136,7 @@ void UpdateDogWalkToViewSpotState(struct DogObject *dog) {
     if (isDoingVariant3 == 0 && GetSelectedDogIndex() == -1 && GetFocusDogIndex() == -1 && dog->mStep == 0) {
         dog->mStep = 1;
         camera = &GetFieldCamera()->mDogCamera;
-        camera->mUnk_6c = 1;
+        camera->mIsHeld = 1;
         RequestCameraView(0, -1);
     }
     if (isKindReplaced == 0) {
@@ -462,7 +462,7 @@ void UpdateDogSubPoseWaitState(struct DogObject *dog, s32 subPose, s32 fallbackS
         SetDogNextAnim(dog, 3, (s16) (data_0213aa1c[dog->mSaveData->mBreed].mUnk_11 + 8));
         SetDogNextAnim(dog, 2, 0);
     }
-    if (dog->mCounters.mUnk_04 != 0 && (dog->mAction == 1 || IsDogDoingTrick(dog, 1) != 0)) {
+    if (dog->mCounters.mAfterCondition5Timer != 0 && (dog->mAction == 1 || IsDogDoingTrick(dog, 1) != 0)) {
         roll = PickRandomBelow_inline(3);
         switch (roll) {
             case 0:
@@ -1121,7 +1121,7 @@ void UpdateDogWatchFocusDogState(struct DogObject *dog, s32 watchMode) {
                 GetDogPos(focusDog, &focusPos);
                 GetDogHeadPos(focusDog, &dog->mLookTargetPos);
                 distanceSq = MeasureSquaredFloorDistance(&focusPos, &dog->mPos);
-                fieldRadius = gField->mUnk_0c;
+                fieldRadius = gField->mRadius;
                 radiusSq = MUL_FIXED12_ROUNDED(fieldRadius, fieldRadius);
                 if (dog->mStep != 0) {
                     SetDogMoveTargetToPos(dog);
@@ -1358,8 +1358,8 @@ void UpdateDogFaceOrLungeState(struct DogObject *dog, s32 firstLungeFrame, s32 l
             dog->mVelocity.z = MUL_FIXED12_ROUNDED(cosine, lungeLength);
         }
     }
-    dog->mCounters.mUnk_1c = 1;
-    dog->mCounters.mUnk_1e = 0;
+    dog->mCounters.mOffPointFrames = 1;
+    dog->mCounters.mTouchMoveLevel = 0;
     if (dog->mKind == 1) {
         dog->mLookMode = 0x17;
     } else if ((data_02159e94->mTouch.mFlags & 1) != 0) {
@@ -1867,15 +1867,15 @@ void UpdateDogRubbableState(struct DogObject *dog, s32 pose, s32 touchMask, s32 
         touchedSpot = GetDogTouchedSpot(dog);
         UpdateDogTapCameraReset(dog, touchedSpot);
         if (touchedSpot != 0 && IsDogTouchMoving_inline() != 0) {
-            dog->mCounters.mUnk_1e++;
+            dog->mCounters.mTouchMoveLevel++;
         } else {
-            if (dog->mCounters.mUnk_1e != 0) {
-                dog->mCounters.mUnk_1e--;
+            if (dog->mCounters.mTouchMoveLevel != 0) {
+                dog->mCounters.mTouchMoveLevel--;
             }
         }
         if (allowRubAnim != 0) {
             dog->mStep = touchedSpot;
-            rubFrames = dog->mCounters.mUnk_1e;
+            rubFrames = dog->mCounters.mTouchMoveLevel;
             if ((u32) rubFrames > 0x14 && rubFrames > rubLimit - 0x14) {
                 SetDogNextAnim(dog, 1, longRubAnimId);
                 dog->mWinkKind = longRubWinkKind;
@@ -1895,7 +1895,7 @@ void UpdateDogRubbableState(struct DogObject *dog, s32 pose, s32 touchMask, s32 
                 func_02039948(dog);
             }
         } else if (checkPenPos != 0) {
-            if (dog->mCounters.mUnk_1a > 0x64) {
+            if (dog->mCounters.mNoTouchFrames > 0x64) {
                 RequestDogPoseCamera(dog, 0);
             } else {
                 control = data_02159e94;
@@ -1977,7 +1977,7 @@ void UpdateDogRubbableState(struct DogObject *dog, s32 pose, s32 touchMask, s32 
         RemoveDogFromFrontRow(dog);
         return;
     }
-    rubCount = dog->mCounters.mUnk_1e;
+    rubCount = dog->mCounters.mTouchMoveLevel;
     if (rubCount > rubLimit) {
         rubSpot = dog->mStep;
         switch (rubSpot) {
@@ -2831,13 +2831,13 @@ void UpdateDogState548(struct DogObject *dog) {
                         MUL_FIXED12_ROUNDED_S64(GetDogState548ScaleSquared_inline(dog), 0x14d2)) != 0 ||
         IsTouchHeldNear(gDogFieldControl, dog->mWaistTailOffsetPos,
                         MUL_FIXED12_ROUNDED_S64(GetDogState548ScaleSquared_inline(dog), 0x14d2)) != 0) {
-        dog->mCounters.mUnk_1c = 0;
-        dog->mCounters.mUnk_1e = 1;
+        dog->mCounters.mOffPointFrames = 0;
+        dog->mCounters.mTouchMoveLevel = 1;
     } else {
-        dog->mCounters.mUnk_1c = 1;
-        dog->mCounters.mUnk_1e = 0;
+        dog->mCounters.mOffPointFrames = 1;
+        dog->mCounters.mTouchMoveLevel = 0;
     }
-    if (dog->mCounters.mUnk_1c == 0) {
+    if (dog->mCounters.mOffPointFrames == 0) {
         dog->mUnk_b9 = 1;
     } else {
         dog->mUnk_b9 = 0;
@@ -3313,9 +3313,9 @@ void UpdateDogState939To943(struct DogObject *dog) {
     UpdateDogLookTarget(dog);
     UpdateDogTapCameraReset(dog, touchedSpot);
     if (touchedSpot != 0 && GetDogTouchMoveSum_inline(data_02159e94) > 2) {
-        dog->mCounters.mUnk_1e++;
-    } else if (dog->mCounters.mUnk_1e != 0) {
-        dog->mCounters.mUnk_1e--;
+        dog->mCounters.mTouchMoveLevel++;
+    } else if (dog->mCounters.mTouchMoveLevel != 0) {
+        dog->mCounters.mTouchMoveLevel--;
     }
     SetDogFaceByCondition(dog);
     if (dog->mConditionKind != 1) {

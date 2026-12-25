@@ -47,7 +47,7 @@ void SetupAllDogsCamera(void *camera) {
     RequestDogCameraCut(camera);
 }
 
-struct Unk020b89fc *NopUpdateAllDogsCamera(struct Unk020b89fc *camera) {
+struct DogCamera *NopUpdateAllDogsCamera(struct DogCamera *camera) {
     return camera;
 }
 
@@ -58,7 +58,7 @@ void SetupHotelCamera(void *camera) {
 }
 
 // Follows the first camera dog, or shows all dogs when there is none.
-void UpdateHotelCamera(struct Unk020b89fc *camera) {
+void UpdateHotelCamera(struct DogCamera *camera) {
     s32 dogIndex;
     Vec3 offset;
 
@@ -67,7 +67,7 @@ void UpdateHotelCamera(struct Unk020b89fc *camera) {
         RequestDogCameraState(camera, 2, -1, CAMERA_BLEND_DEFAULT);
         return;
     }
-    if (camera->mUnk_34 == 4) {
+    if (camera->mState == 4) {
         return;
     }
     offset.x = 0x1000;
@@ -79,35 +79,35 @@ void UpdateHotelCamera(struct Unk020b89fc *camera) {
     RequestDogCameraState(camera, 4, dogIndex, CAMERA_BLEND_DEFAULT);
 }
 
-void SetupEventDogCamera(struct Unk020b89fc *camera) {
+void SetupEventDogCamera(struct DogCamera *camera) {
     RequestDogCameraState(camera, 4, FindNextCameraDog(-1), CAMERA_BLEND_DEFAULT);
     RequestDogCameraCut(camera);
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
-    camera->mUnk_6c = 1;
+    camera->mIsHeld = 1;
 }
 
-struct Unk020b89fc *NopUpdateEventDogCamera(struct Unk020b89fc *camera) {
+struct DogCamera *NopUpdateEventDogCamera(struct DogCamera *camera) {
     return camera;
 }
 
-void SetupRandomOrbitCamera(struct Unk020b89fc *camera) {
+void SetupRandomOrbitCamera(struct DogCamera *camera) {
     RequestDogCameraState(camera, 2, -1, CAMERA_BLEND_DEFAULT);
     RequestDogCameraCut(camera);
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
-    camera->mUnk_6c = 0;
-    camera->mUnk_60.mUnk_04 = 0;
+    camera->mIsHeld = 0;
+    camera->mIdle.mShotTimer = 0;
 }
 
 // Every so often turns the orbit half round at a random height.
-void UpdateRandomOrbitShot(struct Unk020b89fc *camera) {
-    struct Unk020bb12c *shot;
+void UpdateRandomOrbitShot(struct DogCamera *camera) {
+    struct DogCameraIdle *shot;
     s32 roll;
     s32 minHeight;
 
-    shot = &camera->mUnk_60;
+    shot = &camera->mIdle;
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_FIXED);
-    shot->mUnk_04--;
-    if (shot->mUnk_04 > 0) {
+    shot->mShotTimer--;
+    if (shot->mShotTimer > 0) {
         return;
     }
     roll = rand();
@@ -122,11 +122,11 @@ void UpdateRandomOrbitShot(struct Unk020b89fc *camera) {
     }
     RequestDogCameraState(camera, 2, -1, CAMERA_BLEND_DEFAULT);
     RequestDogCameraCut(camera);
-    shot->mUnk_04 = 0x4b0;
+    shot->mShotTimer = 0x4b0;
 }
 
-void UpdateRandomOrbitCamera(struct Unk020b89fc *camera) {
-    if (camera->mUnk_6c == 1) {
+void UpdateRandomOrbitCamera(struct DogCamera *camera) {
+    if (camera->mIsHeld == 1) {
         SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
         return;
     }
@@ -153,23 +153,23 @@ void PrintBathBrushCameraDebug(void *camera, s32 line) {
 
 void InitWalkCamera(struct WalkCamera *camera) {
     camera->mViewKind = 1;
-    camera->mView.mUnk_00.x = 0;
-    camera->mView.mUnk_00.y = 0x5000;
-    camera->mView.mUnk_00.z = 0xa000;
-    camera->mView.mUnk_0c.x = 0;
-    camera->mView.mUnk_0c.y = 0x5000;
-    camera->mView.mUnk_0c.z = 0;
-    camera->mView.mUnk_18.x = 0;
-    camera->mView.mUnk_18.y = 0x1000;
-    camera->mView.mUnk_18.z = 0;
-    camera->mView.mUnk_24 = 0x14000;
+    camera->mView.mPos.x = 0;
+    camera->mView.mPos.y = 0x5000;
+    camera->mView.mPos.z = 0xa000;
+    camera->mView.mTarget.x = 0;
+    camera->mView.mTarget.y = 0x5000;
+    camera->mView.mTarget.z = 0;
+    camera->mView.mUp.x = 0;
+    camera->mView.mUp.y = 0x1000;
+    camera->mView.mUp.z = 0;
+    camera->mView.mFov = 0x14000;
 }
 
 // Blends the walk camera to the view picked for it.
 void UpdateWalkCamera(struct WalkCamera *camera, struct FieldCamera *fieldCamera) {
     s32 dogIndex;
     s32 distance;
-    struct Unk020b8774B goalView;
+    struct CameraView goalView;
     Vec3 offset;
 
     dogIndex = FindNextCameraDog(-1);

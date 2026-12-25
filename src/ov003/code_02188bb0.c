@@ -82,8 +82,8 @@ void UpdateDogUntouchedPose(struct DogObject *dog, s32 pose, s32 trickId, s32 tr
             break;
     }
     UpdateDogTapCameraReset(dog, FALSE);
-    dog->mCounters.mUnk_1c = 1;
-    dog->mCounters.mUnk_1e = 0;
+    dog->mCounters.mOffPointFrames = 1;
+    dog->mCounters.mTouchMoveLevel = 0;
     UpdateDogPoseFace(dog, pose);
     if (dog->mAction == 4) {
         SetDogNextAnim(dog, 3, (s16) (data_0213aa1c[dog->mSaveData->mBreed].mUnk_11 + 8));
@@ -221,9 +221,9 @@ void UpdateDogTouchedPose(struct DogObject *dog, s32 pose, s32 pressMask, Vec3 *
     scale2 = GetDogScale(dog);
     scaleSquared = MUL_FIXED12_ROUNDED(scale2, scale);
     if (IsTouchHeldNear(gDogFieldControl, point, MUL_FIXED12_ROUNDED(scaleSquared, radiusScale)) == 0) {
-        dog->mCounters.mUnk_1c++;
+        dog->mCounters.mOffPointFrames++;
     } else {
-        dog->mCounters.mUnk_1c = 0;
+        dog->mCounters.mOffPointFrames = 0;
     }
     fieldControl = data_02159e94;
     moveY = fieldControl->mTouchMoveY;
@@ -235,21 +235,21 @@ void UpdateDogTouchedPose(struct DogObject *dog, s32 pose, s32 pressMask, Vec3 *
         moveX = -moveX;
     }
     if (moveX + moveY > 2) {
-        dog->mCounters.mUnk_1e++;
+        dog->mCounters.mTouchMoveLevel++;
     } else {
-        oldMoveFrames = dog->mCounters.mUnk_1e;
+        oldMoveFrames = dog->mCounters.mTouchMoveLevel;
         if (oldMoveFrames != 0) {
-            dog->mCounters.mUnk_1e = oldMoveFrames - 1;
+            dog->mCounters.mTouchMoveLevel = oldMoveFrames - 1;
         }
     }
     UpdateDogPoseFace(dog, pose);
-    if (dog->mCounters.mUnk_1c <= 2) {
+    if (dog->mCounters.mOffPointFrames <= 2) {
         dog->mUnk_b9 = 1;
     } else {
         dog->mUnk_b9 = 0;
     }
     dog->mUnk_488++;
-    moveFrames = dog->mCounters.mUnk_1e;
+    moveFrames = dog->mCounters.mTouchMoveLevel;
     if (pose == 1) {
         holdMask = 3;
     }
@@ -275,12 +275,12 @@ void UpdateDogTouchedPose(struct DogObject *dog, s32 pose, s32 pressMask, Vec3 *
         SetDogState272(dog, pose);
         return;
     }
-    if (dog->mStateFrames == 2 && dog->mCounters.mUnk_1c != 0) {
+    if (dog->mStateFrames == 2 && dog->mCounters.mOffPointFrames != 0) {
         ApplyDogTouchEffect(dog);
         SetDogState(dog, (s16) (pose + 0x13d));
         return;
     }
-    offFrames = dog->mCounters.mUnk_1c;
+    offFrames = dog->mCounters.mOffPointFrames;
     if (offFrames > 0x14 || (reg_GX_POWCNT & 0x8000) >> 0xf != 0) {
         SetDogState(dog, (s16) (pose + 0xec));
         return;
@@ -337,10 +337,10 @@ void UpdateDogTouchedPose(struct DogObject *dog, s32 pose, s32 pressMask, Vec3 *
                 return;
         }
     }
-    if (dog->mCounters.mUnk_1c > 2 && SetDogSwipeState(dog, pose) != 0) {
+    if (dog->mCounters.mOffPointFrames > 2 && SetDogSwipeState(dog, pose) != 0) {
         return;
     }
-    if (SetDogRubState(dog, pose, dog->mCounters.mUnk_1e) != 0) {
+    if (SetDogRubState(dog, pose, dog->mCounters.mTouchMoveLevel) != 0) {
         return;
     }
     TryStartDogCondition2State(dog, pose);

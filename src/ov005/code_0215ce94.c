@@ -116,7 +116,7 @@ void UpdateDogState1126(struct DogObject *dog) {
         SetDogFaceForCondition0(dog);
     }
     dog->mUnk_488++;
-    if (dog->mCounters.mUnk_1c > 0x14) {
+    if (dog->mCounters.mOffPointFrames > 0x14) {
         SetDogState(dog, 0x451);
         return;
     }
@@ -133,11 +133,12 @@ void UpdateDogState1127(struct DogObject *dog) {
 
     AddScaledVec3(GetDogScale(dog) << 1, &dog->mFrontAxis, &dog->mHeadPos, &dog->mLookTargetPos);
     size = GetDogScale(dog);
-    dog->mLookTargetPos.y = (dog->mCounters.mUnk_1e - 0xa) * MUL_FIXED12_ROUNDED(size, 0x40) + dog->mLookTargetPos.y;
+    dog->mLookTargetPos.y =
+        (dog->mCounters.mTouchMoveLevel - 0xa) * MUL_FIXED12_ROUNDED(size, 0x40) + dog->mLookTargetPos.y;
     animId = dog->mNextAnimIds[0];
     switch (animId) {
         case 0x2d:
-            if (PickRandomBelow_inline(0x2710) < dog->mCounters.mUnk_1e) {
+            if (PickRandomBelow_inline(0x2710) < dog->mCounters.mTouchMoveLevel) {
                 roll = PickRandomBelow_inline(8);
                 switch (roll) {
                     case 0:
@@ -200,7 +201,7 @@ void UpdateDogState1127(struct DogObject *dog) {
         SetDogFaceForCondition0(dog);
     }
     dog->mUnk_488++;
-    if (dog->mCounters.mUnk_1c > 0x14) {
+    if (dog->mCounters.mOffPointFrames > 0x14) {
         SetDogState(dog, 0x451);
         return;
     }
@@ -214,12 +215,12 @@ void UpdateDogState1124(struct DogObject *dog) {
     touchBits = data_02159e94->mTouch.mFlags;
     timedOut = dog->mStateFrames > 0x3c;
     if ((touchBits & 1) == 0) {
-        dog->mCounters.mUnk_1a++;
+        dog->mCounters.mNoTouchFrames++;
     } else {
-        dog->mCounters.mUnk_1a = 0;
+        dog->mCounters.mNoTouchFrames = 0;
     }
-    dog->mCounters.mUnk_1c = 1;
-    dog->mCounters.mUnk_1e = 0;
+    dog->mCounters.mOffPointFrames = 1;
+    dog->mCounters.mTouchMoveLevel = 0;
     if (timedOut == 0) {
         return;
     }
@@ -231,12 +232,12 @@ void UpdateDogState1125(struct DogObject *dog) {
 
     animEnded = IsDogAnimAtEnd(dog);
     if ((data_02159e94->mTouch.mFlags & 1) == 0) {
-        dog->mCounters.mUnk_1a++;
+        dog->mCounters.mNoTouchFrames++;
     } else {
-        dog->mCounters.mUnk_1a = 0;
+        dog->mCounters.mNoTouchFrames = 0;
     }
-    dog->mCounters.mUnk_1c = 1;
-    dog->mCounters.mUnk_1e = 0;
+    dog->mCounters.mOffPointFrames = 1;
+    dog->mCounters.mTouchMoveLevel = 0;
     if (animEnded == 0) {
         return;
     }
@@ -346,11 +347,11 @@ void UpdateDogState1130(struct DogObject *dog) {
         }
     }
     if ((data_02159e94->mTouch.mFlags & 1) == 0) {
-        dog->mCounters.mUnk_1a++;
+        dog->mCounters.mNoTouchFrames++;
     } else {
-        dog->mCounters.mUnk_1a = 0;
+        dog->mCounters.mNoTouchFrames = 0;
     }
-    dog->mCounters.mUnk_1c = 0;
+    dog->mCounters.mOffPointFrames = 0;
     touchInput4 = data_02159e94;
     moveY2 = touchInput4->mTouchMoveY;
     moveX2 = touchInput4->mTouchMoveX;
@@ -361,11 +362,11 @@ void UpdateDogState1130(struct DogObject *dog) {
         moveX2 = -moveX2;
     }
     if (moveX2 + moveY2 > 2) {
-        dog->mCounters.mUnk_1e = 0xc;
+        dog->mCounters.mTouchMoveLevel = 0xc;
     } else {
-        timer = dog->mCounters.mUnk_1e;
+        timer = dog->mCounters.mTouchMoveLevel;
         if (timer != 0) {
-            dog->mCounters.mUnk_1e = timer - 1;
+            dog->mCounters.mTouchMoveLevel = timer - 1;
         }
     }
     if (animSet != 0) {

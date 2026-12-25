@@ -76,8 +76,8 @@ const struct RoadAreaModels gRoadAreaModels[8] = {
      {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff}}};
 
 s32 LoadRoad(void *heap, s32 area) {
-    struct Unk020ca3a8 *vrModel;
-    struct Unk020ca3a8 *roadModel;
+    struct ModelRes *vrModel;
+    struct ModelRes *roadModel;
     long row;
     long model;
     long slotIndex;
@@ -85,7 +85,7 @@ s32 LoadRoad(void *heap, s32 area) {
     struct Unk020c93d4 *roadAnim;
     struct Unk020c93d4 *materialAnim;
     char path[64];
-    struct Unk020ca3a8 *models[3][8];
+    struct ModelRes *models[3][8];
     void *anims[3][8];
 
     gRoad = HeapAlloc(heap, 0x258);

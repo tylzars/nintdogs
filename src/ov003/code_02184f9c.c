@@ -120,7 +120,7 @@ BOOL UpdateDogSideHold(struct DogObject *dog, s32 pose, s32 side) {
     }
     AddDogStat(dog, 5, 0xa);
     UpdateDogTapCameraReset(dog, TRUE);
-    dog->mCounters.mUnk_1c = 0;
+    dog->mCounters.mOffPointFrames = 0;
     control = data_02159e94;
     moveY = control->mTouchMoveY;
     moveX = control->mTouchMoveX;
@@ -131,11 +131,11 @@ BOOL UpdateDogSideHold(struct DogObject *dog, s32 pose, s32 side) {
         moveX = -moveX;
     }
     if (moveX + moveY > 2) {
-        dog->mCounters.mUnk_1e = 0xc;
+        dog->mCounters.mTouchMoveLevel = 0xc;
     } else {
-        movingLevel = dog->mCounters.mUnk_1e;
+        movingLevel = dog->mCounters.mTouchMoveLevel;
         if (movingLevel != 0) {
-            dog->mCounters.mUnk_1e = movingLevel - 1;
+            dog->mCounters.mTouchMoveLevel = movingLevel - 1;
         }
     }
     UpdateDogFaceAndLook(dog);

@@ -21,37 +21,37 @@
 #include "itcm/code_01ff8058.h"
 #include "scan_text_random.h"
 
-void BlendCameraView(struct Unk020b8774B *result, struct Unk020b8774B *from, struct Unk020b8774B *goal, s32 posRatio,
+void BlendCameraView(struct CameraView *result, struct CameraView *from, struct CameraView *goal, s32 posRatio,
                      s32 aimRatio, s32 fovRatio) {
-    result->mUnk_00.x = from->mUnk_00.x + MUL_FIXED12_ROUNDED(posRatio, goal->mUnk_00.x - from->mUnk_00.x);
-    result->mUnk_00.y = from->mUnk_00.y + MUL_FIXED12_ROUNDED(posRatio, goal->mUnk_00.y - from->mUnk_00.y);
-    result->mUnk_00.z = from->mUnk_00.z + MUL_FIXED12_ROUNDED(posRatio, goal->mUnk_00.z - from->mUnk_00.z);
-    result->mUnk_0c.x = from->mUnk_0c.x + MUL_FIXED12_ROUNDED(aimRatio, goal->mUnk_0c.x - from->mUnk_0c.x);
-    result->mUnk_0c.y = from->mUnk_0c.y + MUL_FIXED12_ROUNDED(aimRatio, goal->mUnk_0c.y - from->mUnk_0c.y);
-    result->mUnk_0c.z = from->mUnk_0c.z + MUL_FIXED12_ROUNDED(aimRatio, goal->mUnk_0c.z - from->mUnk_0c.z);
-    result->mUnk_18.x = from->mUnk_18.x + MUL_FIXED12_ROUNDED(aimRatio, goal->mUnk_18.x - from->mUnk_18.x);
-    result->mUnk_18.y = from->mUnk_18.y + MUL_FIXED12_ROUNDED(aimRatio, goal->mUnk_18.y - from->mUnk_18.y);
-    result->mUnk_18.z = from->mUnk_18.z + MUL_FIXED12_ROUNDED(aimRatio, goal->mUnk_18.z - from->mUnk_18.z);
-    if (TryNormalizeVec3_inline(&result->mUnk_18) == 0) {
-        result->mUnk_18 = goal->mUnk_18;
+    result->mPos.x = from->mPos.x + MUL_FIXED12_ROUNDED(posRatio, goal->mPos.x - from->mPos.x);
+    result->mPos.y = from->mPos.y + MUL_FIXED12_ROUNDED(posRatio, goal->mPos.y - from->mPos.y);
+    result->mPos.z = from->mPos.z + MUL_FIXED12_ROUNDED(posRatio, goal->mPos.z - from->mPos.z);
+    result->mTarget.x = from->mTarget.x + MUL_FIXED12_ROUNDED(aimRatio, goal->mTarget.x - from->mTarget.x);
+    result->mTarget.y = from->mTarget.y + MUL_FIXED12_ROUNDED(aimRatio, goal->mTarget.y - from->mTarget.y);
+    result->mTarget.z = from->mTarget.z + MUL_FIXED12_ROUNDED(aimRatio, goal->mTarget.z - from->mTarget.z);
+    result->mUp.x = from->mUp.x + MUL_FIXED12_ROUNDED(aimRatio, goal->mUp.x - from->mUp.x);
+    result->mUp.y = from->mUp.y + MUL_FIXED12_ROUNDED(aimRatio, goal->mUp.y - from->mUp.y);
+    result->mUp.z = from->mUp.z + MUL_FIXED12_ROUNDED(aimRatio, goal->mUp.z - from->mUp.z);
+    if (TryNormalizeVec3_inline(&result->mUp) == 0) {
+        result->mUp = goal->mUp;
     }
-    result->mUnk_24 = EaseValueWithMinStep(from->mUnk_24, goal->mUnk_24, fovRatio, 23);
+    result->mFov = EaseValueWithMinStep(from->mFov, goal->mFov, fovRatio, 23);
 }
 
 s32 PrintCameraViewDebug(void *view, s32 line) {
     return line;
 }
 
-void GetCameraEditOrbitView(struct CameraEditOrbit *orbit, struct Unk020b8774B *view) {
-    ComputeOrbitPos(&view->mUnk_00, &orbit->mTarget, orbit->mPitch.mDistance, orbit->mPitch.mPitch, orbit->mPitch.mYaw);
-    view->mUnk_0c = orbit->mTarget;
-    view->mUnk_18 = orbit->mUp;
-    view->mUnk_24 = orbit->mFov;
+void GetCameraEditOrbitView(struct CameraEditOrbit *orbit, struct CameraView *view) {
+    ComputeOrbitPos(&view->mPos, &orbit->mTarget, orbit->mPitch.mDistance, orbit->mPitch.mPitch, orbit->mPitch.mYaw);
+    view->mTarget = orbit->mTarget;
+    view->mUp = orbit->mUp;
+    view->mFov = orbit->mFov;
 }
 
-void SetCameraEditOrbitFromView(struct Unk020b8774B *view, struct CameraEditOrbit *orbit) {
-    ComputeOrbitAngles(&view->mUnk_00, &view->mUnk_0c, &orbit->mPitch.mDistance, &orbit->mPitch, &orbit->mPitch.mYaw);
-    orbit->mTarget = view->mUnk_0c;
-    orbit->mUp = view->mUnk_18;
-    orbit->mFov = view->mUnk_24;
+void SetCameraEditOrbitFromView(struct CameraView *view, struct CameraEditOrbit *orbit) {
+    ComputeOrbitAngles(&view->mPos, &view->mTarget, &orbit->mPitch.mDistance, &orbit->mPitch, &orbit->mPitch.mYaw);
+    orbit->mTarget = view->mTarget;
+    orbit->mUp = view->mUp;
+    orbit->mFov = view->mFov;
 }

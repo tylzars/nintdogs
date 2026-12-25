@@ -6,7 +6,7 @@
 #include "code_020976e8.h"
 
 struct VoiceCodecState;
-struct Unk020ca3a8;
+struct ModelRes;
 struct VoiceClip;
 struct NNSSndSeqPlayer;
 struct SoundWork;

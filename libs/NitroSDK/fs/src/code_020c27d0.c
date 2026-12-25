@@ -64,7 +64,7 @@ s32 gDogShowTheaterPullHeight = 0xa000;
 
 void StartDogShowCameraSweep(struct DogShowCamera *camera, s32 sweepKind) {
     camera->mShotStep = sweepKind;
-    if (gField->mUnk_06 != DOG_SHOW_FIELD_THEATER) {
+    if (gField->mFieldIndex != DOG_SHOW_FIELD_THEATER) {
         switch (camera->mShotStep) {
             case DOG_SHOW_SWEEP_UP:
                 camera->mDistance = gDogShowSweepRadius;
@@ -120,7 +120,7 @@ void UpdateDogShowCameraSweep(struct DogShowCamera *camera, struct FieldCamera *
     s32 radiusStep;
     s32 nextKind;
 
-    radiusStep = gField->mUnk_06 != DOG_SHOW_FIELD_THEATER ? DOG_SHOW_PULL_STEP : DOG_SHOW_THEATER_PULL_STEP;
+    radiusStep = gField->mFieldIndex != DOG_SHOW_FIELD_THEATER ? DOG_SHOW_PULL_STEP : DOG_SHOW_THEATER_PULL_STEP;
     switch (camera->mShotStep) {
         case DOG_SHOW_SWEEP_UP:
             camera->mAngle += 8;
@@ -133,7 +133,7 @@ void UpdateDogShowCameraSweep(struct DogShowCamera *camera, struct FieldCamera *
         case DOG_SHOW_SWEEP_PULL_OUT:
             camera->mDistance += radiusStep;
             ComputeOrbitView(&camera->mView, camera->mDistance, camera->mAngle, camera->mHeight);
-            camera->mView.mUnk_0c.z += 0x14000;
+            camera->mView.mTarget.z += 0x14000;
             break;
     }
     camera->mShotTimer--;
@@ -165,7 +165,7 @@ void UpdateDogShowCamera(struct DogShowCamera *camera, struct FieldCamera *field
     s32 maxRadius;
     s32 radiusStep;
     Vec3 offset;
-    struct Unk020b8774B goalView;
+    struct CameraView goalView;
 
     switch (camera->mState) {
         case DOG_SHOW_STATE_SWEEP:
@@ -197,7 +197,7 @@ void UpdateDogShowCamera(struct DogShowCamera *camera, struct FieldCamera *field
             BlendCameraView(&camera->mView, &camera->mView, &goalView, 0x200, 0x200, 0x100);
             break;
         case DOG_SHOW_STATE_PULL_BACK:
-            if (gField->mUnk_06 != DOG_SHOW_FIELD_THEATER) {
+            if (gField->mFieldIndex != DOG_SHOW_FIELD_THEATER) {
                 maxRadius = gDogShowPullMaxRadius;
                 radiusStep = DOG_SHOW_PULL_STEP;
             } else {
@@ -208,7 +208,7 @@ void UpdateDogShowCamera(struct DogShowCamera *camera, struct FieldCamera *field
                 camera->mDistance += radiusStep;
             }
             ComputeOrbitView(&camera->mView, camera->mDistance, camera->mAngle, camera->mHeight);
-            camera->mView.mUnk_0c.z += 0x14000;
+            camera->mView.mTarget.z += 0x14000;
             break;
     }
     ApplyCameraView(&camera->mView, fieldCamera);

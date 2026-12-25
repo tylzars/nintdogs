@@ -9,12 +9,12 @@ struct ItemObject;
 struct DisplaySettings;
 struct ModelObject;
 struct OrbitCamera;
-struct Unk020ca3a8;
+struct ModelRes;
 struct RoadViewerBlockRes;
 struct RoadViewer;
 
 struct RoadViewerBlockRes {
-    /* 0 */ struct Unk020ca3a8 *mModelRes[2];
+    /* 0 */ struct ModelRes *mModelRes[2];
 };
 
 struct RoadViewer {

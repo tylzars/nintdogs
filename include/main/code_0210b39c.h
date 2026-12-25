@@ -16,7 +16,7 @@ struct WindGainTable {
 };
 
 struct WindUpToyWork {
-    /* 00 */ struct Unk0214a3d0 *mPhysicsParams;
+    /* 00 */ struct ItemPhysicsParams *mPhysicsParams;
     /* 04 */ s32 mWindAmount;
     /* 08 */ s32 mWindTurnLength;
     /* 0c */ BOOL mIsFullyWound;

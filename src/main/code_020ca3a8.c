@@ -166,31 +166,31 @@ NNSFndList *CreateModelResList(NNSFndHeapHandle heap) {
 }
 
 // Returns the record of a resource file in the list, adding one when it is new
-struct Unk020ca3a8 *FindOrAddModelRes(void *heap, NNSG3dResFileHeader *resFile) {
-    struct Unk020ca3a8 *found;
+struct ModelRes *FindOrAddModelRes(void *heap, NNSG3dResFileHeader *resFile) {
+    struct ModelRes *found;
     NNSFndList *list;
-    struct Unk020ca3a8 *modelRes;
+    struct ModelRes *modelRes;
 
     list = gG3dManager->mModelResList;
     found = NULL;
     for (modelRes = list->mHead; modelRes != NULL; modelRes = NNS_FndGetNextListObject(list, modelRes)) {
-        if (modelRes->mUnk_08 == resFile) {
+        if (modelRes->mResFile == resFile) {
             found = modelRes;
             break;
         }
     }
     if (found == NULL) {
         found = HeapAlloc(heap, 0x18);
-        found->mUnk_00 = gAddedModelResDefaultName;
-        found->mUnk_04 = 0;
+        found->mName = gAddedModelResDefaultName;
+        found->mFlags = 0;
         found->mUnk_06 = 0;
-        found->mUnk_08 = NULL;
-        found->mUnk_0c = NULL;
-        ClearListLink(&found->mUnk_10);
-        found->mUnk_08 = resFile;
-        found->mUnk_0c = NULL;
+        found->mResFile = NULL;
+        found->mResMdl = NULL;
+        ClearListLink(&found->mLink);
+        found->mResFile = resFile;
+        found->mResMdl = NULL;
         if (resFile != NULL) {
-            found->mUnk_0c = GetFirstResMdl(NNS_G3dGetMdlSet(resFile));
+            found->mResMdl = GetFirstResMdl(NNS_G3dGetMdlSet(resFile));
         }
         NNS_FndAppendListObject(list, found);
     }

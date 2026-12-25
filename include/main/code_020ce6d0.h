@@ -4,7 +4,7 @@
 
 struct OptionSettings;
 struct OwnerProfile;
-struct Unk020ce1d4;
+struct UnlockEntry;
 struct FriendProfile;
 struct DogSaveData;
 
@@ -41,7 +41,7 @@ s32 GetMoney(void);
 BOOL IsMoneyBelowStart(void);
 void SetOwnerStatus(struct OptionSettings *status);
 void CopyOwnerStatus(struct OptionSettings *dest);
-struct FriendProfile *FindFriendByUnlock(struct Unk020ce1d4 *unlock);
+struct FriendProfile *FindFriendByUnlock(struct UnlockEntry *unlock);
 struct FriendProfile *FindFriendByDogOwner(struct DogSaveData *dog);
 void SetOwnerProfile(struct OwnerProfile *profile);
 void CopyOwnerProfile(struct OwnerProfile *dest);

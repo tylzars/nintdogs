@@ -133,9 +133,9 @@ void (*gTestItemUpdateFuncs[14])() = {UpdateNoItem,      UpdateHoopBall,     Upd
                                       UpdateRimMarker,   UpdateRope,         UpdateRopeLink,     UpdateDomino,
                                       UpdateStick,       UpdateAssemblyBase, UpdateAssemblyCube, UpdateAssemblyPlate,
                                       UpdateAssemblyBar, UpdateAssemblyBall};
-struct Unk020ca3a8 *gTestRoomModelRes;
-struct Unk020ca3a8 *gTestRoomDominoModelRes;
-struct Unk020ca3a8 *gTestRoomShadowModelRes;
+struct ModelRes *gTestRoomModelRes;
+struct ModelRes *gTestRoomDominoModelRes;
+struct ModelRes *gTestRoomShadowModelRes;
 
 void NopTestRoomCallback(void) {}
 
@@ -2248,17 +2248,17 @@ struct TestItem *GetTestItem(s32 index) {
 
 struct TestItem *CreateTestItem(s32 *heap, s32 index) {
     struct TestItem *item;
-    struct Unk020ca3a8 *ballRes;
-    struct Unk020ca3a8 *cubeRes;
-    struct Unk020ca3a8 *dominoRes;
-    struct Unk020ca3a8 *hoopRes;
+    struct ModelRes *ballRes;
+    struct ModelRes *cubeRes;
+    struct ModelRes *dominoRes;
+    struct ModelRes *hoopRes;
     s16 i;
     struct ModelObject *model;
     struct ModelObject *hiddenModel;
     struct ModelObject *unlistedModel;
     struct ModelObject *shadow;
     struct ModelObject *hiddenShadow;
-    struct Unk020ca3a8 *kindRes[12];
+    struct ModelRes *kindRes[12];
 
     item = HeapAlloc(heap, 0xb0);
     if (item) {
@@ -2621,8 +2621,8 @@ BOOL IsTouchNearPoint(struct TestRoomControl *control, Vec3 *point, s32 maxDista
     return FALSE;
 }
 
-struct Unk020ca3a8 *gTestRoomBallModelRes;
+struct ModelRes *gTestRoomBallModelRes;
 struct TestRoomWork *gTestRoom;
 struct TestRoomObjects gTestRoomObjects;
-struct Unk020ca3a8 *gTestRoomCubeModelRes;
-struct Unk020ca3a8 *gTestRoomHoopModelRes;
+struct ModelRes *gTestRoomCubeModelRes;
+struct ModelRes *gTestRoomHoopModelRes;

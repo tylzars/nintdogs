@@ -254,7 +254,7 @@ void SetDogRoadTargetAndSpeed(struct DogObject *dog) {
     z = dog->mMoveTargetPos.z;
     x = dog->mMoveTargetPos.x;
     dogScale = GetDogScale(dog);
-    maxRadius = gField->mUnk_0c - MUL_FIXED12_ROUNDED(dogScale, 0x14cc);
+    maxRadius = gField->mRadius - MUL_FIXED12_ROUNDED(dogScale, 0x14cc);
     if (MUL_FIXED12_ROUNDED(x, x) + MUL_FIXED12_ROUNDED(z, z) > MUL_FIXED12_ROUNDED(maxRadius, maxRadius)) {
         sinCosIndex = FX_Atan2Idx(dog->mMoveTargetPos.x, dog->mMoveTargetPos.z) >> 4 << 1;
         sinCosTable = FX_SinCosTable_;
@@ -1145,7 +1145,7 @@ void UpdateDogState1232(struct DogObject *dog) {
 }
 
 static inline s32 TryRoadStopToStateTrick_inline(struct DogObject *dog, s32 pose) {
-    if (dog->mCounters.mUnk_12 != 0) {
+    if (dog->mCounters.mActionDelayTimer != 0) {
         return 0;
     }
     switch (dog->mAction) {
@@ -1532,7 +1532,7 @@ BOOL UpdateDogRoadWalk(struct DogObject *dog, s32 shouldCheckItem) {
 }
 
 static inline s32 TryStartState1221Trick_inline(struct DogObject *dog, s32 pose) {
-    if (dog->mCounters.mUnk_12 != 0) {
+    if (dog->mCounters.mActionDelayTimer != 0) {
         return 0;
     }
     switch (dog->mAction) {
@@ -1786,7 +1786,7 @@ void UpdateDogState1213(struct DogObject *dog) {
             isOutOfReach = 1;
             dogScale = GetDogScale(dog);
             itemX = dog->mMoveTargetPos.x;
-            if (itemX >= -(gField->mUnk_0c - MUL_FIXED12_ROUNDED(dogScale, 0x14cc)) && itemX <= 0x8000) {
+            if (itemX >= -(gField->mRadius - MUL_FIXED12_ROUNDED(dogScale, 0x14cc)) && itemX <= 0x8000) {
                 isOutOfReach = 0;
             }
         }

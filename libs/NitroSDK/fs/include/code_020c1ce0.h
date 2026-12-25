@@ -3,19 +3,19 @@
 #include "types.h"
 #include "code_020bd3bc.h"
 
-struct Unk020b89fc;
+struct DogCamera;
 struct FieldCamera;
 struct WalkCamera;
 void PrintBlockP2pDebug(void);
 void SetupAllDogsCamera(void *camera);
-struct Unk020b89fc *NopUpdateAllDogsCamera(struct Unk020b89fc *camera);
+struct DogCamera *NopUpdateAllDogsCamera(struct DogCamera *camera);
 void SetupHotelCamera(void *camera);
-void UpdateHotelCamera(struct Unk020b89fc *camera);
-void SetupEventDogCamera(struct Unk020b89fc *camera);
-struct Unk020b89fc *NopUpdateEventDogCamera(struct Unk020b89fc *camera);
-void SetupRandomOrbitCamera(struct Unk020b89fc *camera);
-void UpdateRandomOrbitShot(struct Unk020b89fc *camera);
-void UpdateRandomOrbitCamera(struct Unk020b89fc *camera);
+void UpdateHotelCamera(struct DogCamera *camera);
+void SetupEventDogCamera(struct DogCamera *camera);
+struct DogCamera *NopUpdateEventDogCamera(struct DogCamera *camera);
+void SetupRandomOrbitCamera(struct DogCamera *camera);
+void UpdateRandomOrbitShot(struct DogCamera *camera);
+void UpdateRandomOrbitCamera(struct DogCamera *camera);
 void NopInitBathBrushCamera();
 void UpdateBathBrushCamera(void *view, struct FieldCamera *fieldCamera);
 void PrintBathBrushCameraDebug(void *camera, s32 line);

@@ -16,19 +16,19 @@
 #include "code_02099c68.h"
 
 void UpdateDogTapCameraReset(struct DogObject *dog, BOOL skipTaps) {
-    struct Unk020b89fc *camera;
+    struct DogCamera *camera;
 
     if ((data_02159e94->mTouch.mFlags & 2) != 0 && func_02044878() == 0 && GetTrickLessonResult() == 0 &&
         skipTaps == 0) {
         dog->mTapCount++;
     }
     if ((data_02159e94->mTouch.mFlags & 1) == 0) {
-        dog->mCounters.mUnk_1a++;
-        if (dog->mCounters.mUnk_1a > 0x3c) {
+        dog->mCounters.mNoTouchFrames++;
+        if (dog->mCounters.mNoTouchFrames > 0x3c) {
             dog->mTapCount = 0;
         }
     } else {
-        dog->mCounters.mUnk_1a = 0;
+        dog->mCounters.mNoTouchFrames = 0;
     }
     if (dog->mTapCount < 4) {
         return;
@@ -51,7 +51,7 @@ void UpdateDogTapCameraReset(struct DogObject *dog, BOOL skipTaps) {
     }
     RequestCameraView(1, -1);
     camera = &GetFieldCamera()->mDogCamera;
-    camera->mUnk_6c = 0;
+    camera->mIsHeld = 0;
 }
 
 static inline u16 PickRubFaceRandom_inline(s32 range) {
@@ -69,7 +69,7 @@ BOOL UpdateDogRubFace(struct DogObject *dog, s32 pose, s32 mouthLeaveRange, s32 
     BOOL isRubbed;
     s32 mouthAnimId;
 
-    moveFrames = dog->mCounters.mUnk_1e;
+    moveFrames = dog->mCounters.mTouchMoveLevel;
     isRubbed = FALSE;
     if (moveFrames > 0x3c) {
         SetDogNextAnim(dog, 3, (s16) (data_0213aa1c[dog->mSaveData->mBreed].mUnk_11 + 2));
@@ -161,7 +161,7 @@ void UpdateDogPoseFace(struct DogObject *dog, s32 pose) {
             SetDogFaceForCondition3(dog);
             return;
         case 2:
-            if (dog->mCounters.mUnk_1e > 0x14) {
+            if (dog->mCounters.mTouchMoveLevel > 0x14) {
                 SetDogNextAnim(dog, 2, 0x10);
             } else {
                 SetDogNextAnim(dog, 2, 3);
@@ -209,7 +209,7 @@ void UpdateDogFaceAndLook(struct DogObject *dog) {
             return;
         case 0:
         case 1:
-            if (dog->mCounters.mUnk_1e != 0) {
+            if (dog->mCounters.mTouchMoveLevel != 0) {
                 dog->mWinkKind = 2;
                 dog->mLookTargetPos = dog->mFaceTargetPos;
                 SetDogNextAnim(dog, 2, 4);
@@ -276,9 +276,9 @@ void UpdateDogFocusTouch(struct DogObject *dog) {
     scale2 = GetDogScale(dog);
     scaleSquared = MUL_FIXED12_ROUNDED(scale2, scale);
     if (IsTouchHeldNear(gDogFieldControl, &dog->mHeadTopPos, MUL_FIXED12_ROUNDED(scaleSquared, 0x1004)) == 0) {
-        dog->mCounters.mUnk_1c++;
+        dog->mCounters.mOffPointFrames++;
     } else {
-        dog->mCounters.mUnk_1c = 0;
+        dog->mCounters.mOffPointFrames = 0;
     }
     fieldControl = data_02159e94;
     moveY = fieldControl->mTouchMoveY;
@@ -290,20 +290,20 @@ void UpdateDogFocusTouch(struct DogObject *dog) {
         moveX = -moveX;
     }
     if (moveX + moveY > 2) {
-        dog->mCounters.mUnk_1e++;
+        dog->mCounters.mTouchMoveLevel++;
     } else {
-        oldMoveFrames = dog->mCounters.mUnk_1e;
+        oldMoveFrames = dog->mCounters.mTouchMoveLevel;
         if (oldMoveFrames != 0) {
-            dog->mCounters.mUnk_1e = oldMoveFrames - 1;
+            dog->mCounters.mTouchMoveLevel = oldMoveFrames - 1;
         }
     }
     TurnDogToCamera(dog);
-    if (dog->mCounters.mUnk_1c <= 2) {
+    if (dog->mCounters.mOffPointFrames <= 2) {
         dog->mUnk_b9 = 1;
     } else {
         dog->mUnk_b9 = 0;
     }
-    if (dog->mCounters.mUnk_1c > 0x14) {
+    if (dog->mCounters.mOffPointFrames > 0x14) {
         CancelFocusDogReservation(dog->mDogIndex);
         PickDogNextState(dog);
         return;
@@ -341,7 +341,7 @@ void UpdateDogFocusTouch(struct DogObject *dog) {
         RemoveDogFromFrontRow(dog);
         return;
     }
-    if (dog->mCounters.mUnk_1e <= 0x14) {
+    if (dog->mCounters.mTouchMoveLevel <= 0x14) {
         return;
     }
     StartDogFocus(dog);

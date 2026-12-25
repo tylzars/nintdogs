@@ -50,7 +50,7 @@
 #define PRINT_FLAG_GKY 0x40
 struct ModelLoader *gModelLoader;
 struct SystemFlags gSystemFlags;
-struct Unk020c8d14 gLastProfileId;
+struct ProfileId gLastProfileId;
 
 void InitView3dParams(struct View3dParams *params) {
     params->mLightCount = 1;
@@ -196,16 +196,16 @@ BOOL IsMacAddressSet(void) {
     return IsNvramMacAddressSet();
 }
 
-void SetLastProfileId(struct Unk020c8d14 *profileId) {
+void SetLastProfileId(struct ProfileId *profileId) {
     gLastProfileId = *profileId;
 }
 
-static inline s32 GetIdFirstWord(const struct Unk020c8d14 *profileId) {
-    return profileId->mUnk_00;
+static inline s32 GetIdFirstWord(const struct ProfileId *profileId) {
+    return profileId->mFirstWord;
 }
 
 // A stored ID of all zeros matches nothing.
-BOOL IsLastProfileId(struct Unk020c8d14 *profileId) {
+BOOL IsLastProfileId(struct ProfileId *profileId) {
     BOOL match;
     s32 storedWord;
     BOOL isSet;
@@ -213,10 +213,10 @@ BOOL IsLastProfileId(struct Unk020c8d14 *profileId) {
     match = FALSE;
     storedWord = GetIdFirstWord(&gLastProfileId);
     isSet = TRUE;
-    if (gLastProfileId.mUnk_00 == 0 && gLastProfileId.mUnk_04 == 0) {
+    if (gLastProfileId.mFirstWord == 0 && gLastProfileId.mSecondWord == 0) {
         isSet = FALSE;
     }
-    if (isSet != 0 && storedWord == profileId->mUnk_00 && gLastProfileId.mUnk_04 == profileId->mUnk_04) {
+    if (isSet != 0 && storedWord == profileId->mFirstWord && gLastProfileId.mSecondWord == profileId->mSecondWord) {
         match = TRUE;
     }
     return match;

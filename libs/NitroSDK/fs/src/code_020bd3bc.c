@@ -252,7 +252,7 @@ void SetAgilityCameraState(struct AgilityCamera *camera, s32 state) {
 }
 
 void GetAgilityCameraPos(struct AgilityCamera *camera, Vec3 *out) {
-    *out = camera->mFollowView.mUnk_00;
+    *out = camera->mFollowView.mPos;
 }
 
 void StartAgilityDogView(struct AgilityCamera *camera) {
@@ -284,7 +284,7 @@ void InitAgilityCamera(struct AgilityCamera *camera) {
     }
 }
 
-void ComputeAgilityFixedView(struct AgilityCamera *camera, struct Unk020b8774B *out) {
+void ComputeAgilityFixedView(struct AgilityCamera *camera, struct CameraView *out) {
     struct Unkov006_0215e870 *entry;
     const s16 *table;
     s32 xIndex;

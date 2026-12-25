@@ -8,8 +8,8 @@ struct Motion;
 struct FieldCamera;
 struct CameraOrbitAngles;
 struct TitleCamera;
-struct Unk020b89fc;
-struct Unk020b8774B;
+struct DogCamera;
+struct CameraView;
 struct CameraPath;
 
 extern s32 gTitleCameraBlendFrameCount;
@@ -29,4 +29,4 @@ void StartSecondTitlePath(struct TitleCamera *titleCamera);
 void SeekTitlePathEnd(struct TitleCamera *titleCamera);
 BOOL IsFirstTitlePathAtEnd(struct TitleCamera *titleCamera);
 void GetTitleCameraPos(struct TitleCamera *titleCamera, Vec3 *pos);
-void PrintDogCameraDebug(struct Unk020b89fc *camera, s32 line);
+void PrintDogCameraDebug(struct DogCamera *camera, s32 line);

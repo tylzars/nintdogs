@@ -29,13 +29,13 @@ s32 gTitleCameraBlendFrameCount = 0x3c;
 char gTitle1DgcName[12] = "/title1.dgc";
 char gTitle2DgcName[12] = "/title2.dgc";
 
-void PrintDogCameraDebug(struct Unk020b89fc *camera, s32 line) {
+void PrintDogCameraDebug(struct DogCamera *camera, s32 line) {
     GetFieldControl(0);
     NopItem((line + 6) & 0xff);
 }
 
 void GetTitleCameraPos(struct TitleCamera *titleCamera, Vec3 *pos) {
-    *pos = titleCamera->mView.mUnk_00;
+    *pos = titleCamera->mView.mPos;
 }
 
 BOOL IsFirstTitlePathAtEnd(struct TitleCamera *titleCamera) {
@@ -77,8 +77,8 @@ void UpdateTitleCamera(struct TitleCamera *titleCamera, struct FieldCamera *fiel
     s32 timer;
     s32 length;
     s32 ratio;
-    struct Unk020b8774B *view;
-    struct Unk020b8774B pathView;
+    struct CameraView *view;
+    struct CameraView pathView;
 
     state = titleCamera->mState;
     switch (state) {

@@ -131,8 +131,8 @@ static inline void WriteDateTimeBytes(u8 *bytes, struct RTCDate *date, struct RT
 static inline void WriteFriendRecord(struct FriendProfile *record, struct FriendProfile *profile) {
     s16 i;
 
-    if (record->mUnk_00.mUnk_00.mUnk_00 == profile->mUnk_00.mUnk_00.mUnk_00 &&
-        record->mUnk_00.mUnk_00.mUnk_04 == profile->mUnk_00.mUnk_00.mUnk_04) {
+    if (record->mUnk_00.mUnk_00.mFirstWord == profile->mUnk_00.mUnk_00.mFirstWord &&
+        record->mUnk_00.mUnk_00.mSecondWord == profile->mUnk_00.mUnk_00.mSecondWord) {
         record->mUnk_00 = profile->mUnk_00;
         if (record->mMeetCount < 0x63) {
             record->mMeetCount++;
@@ -154,7 +154,7 @@ static inline s32 IsFriendRecordUsed(struct FriendProfile *record) {
     BOOL used;
 
     used = TRUE;
-    if (record->mUnk_00.mUnk_00.mUnk_00 == 0 && record->mUnk_00.mUnk_00.mUnk_04 == 0) {
+    if (record->mUnk_00.mUnk_00.mFirstWord == 0 && record->mUnk_00.mUnk_00.mSecondWord == 0) {
         used = FALSE;
     }
     return used;
@@ -178,8 +178,8 @@ void AddFriendRecord(struct FriendProfile *profile) {
     for (i = 0; i < 0x32; i++) {
         record = &data->mRecords[i];
         if (IsFriendRecordUsed(record) != 0) {
-            if (profile->mUnk_00.mUnk_00.mUnk_00 == record->mUnk_00.mUnk_00.mUnk_00 &&
-                profile->mUnk_00.mUnk_00.mUnk_04 == record->mUnk_00.mUnk_00.mUnk_04) {
+            if (profile->mUnk_00.mUnk_00.mFirstWord == record->mUnk_00.mUnk_00.mFirstWord &&
+                profile->mUnk_00.mUnk_00.mSecondWord == record->mUnk_00.mUnk_00.mSecondWord) {
                 sameIndex = i;
                 break;
             }

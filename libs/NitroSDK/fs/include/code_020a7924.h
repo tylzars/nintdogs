@@ -12,18 +12,18 @@ struct Motion;
 struct SoundEmitter;
 struct ItemObject;
 struct Unk020ad6fcB;
-struct Unk020b8774B;
-struct Unk020b89fc;
+struct CameraView;
+struct DogCamera;
 struct PotWork;
 struct Unk020c93d4;
 struct UpAxis;
 struct NsbcaAnim;
 struct Unk0213eac0;
-struct Unk0214a3d0;
+struct ItemPhysicsParams;
 struct CameraOrbit;
 
 struct Unk020ad6fcB {
-    /* 00 */ struct Unk0214a3d0 *mUnk_00;
+    /* 00 */ struct ItemPhysicsParams *mUnk_00;
     /* 04 */ s32 mUnk_04[1];
     /* 08 */ s32 pad_08[2];
     /* 10 */ u16 mUnk_10;
@@ -33,7 +33,7 @@ struct Unk020ad6fcB {
 };
 
 struct PotWork {
-    /* 00 */ struct Unk0214a3d0 *mUnk_00;
+    /* 00 */ struct ItemPhysicsParams *mUnk_00;
     /* 04 */ s32 mMoney;
     /* 08 */ s32 mPrizeTier;
 };
@@ -55,7 +55,7 @@ struct CameraOrbit {
     /* 4 */ s32 mHeight;
     /* 8 */ s16 mMode;
     /* a */ u8 pad_0a[0x2];
-    /* c */ struct Unk020b8774B mView;
+    /* c */ struct CameraView mView;
 };
 
 extern const s64 gMinNormalizeLengthSquared;

@@ -167,7 +167,7 @@ void CreateModelNsbcaAnims(struct ModelObject *object, void *heap, s32 count) {
 void CreateModelNsbtpAnims(struct ModelObject *object, NNSFndHeapHandle heap, s32 count) {
     object->mNsbtpAnimCount = count;
     object->mNsbtpAnims =
-        CreateNsbtpAnims(heap, count, &object->mModel->mUnk_04, NNS_G3dGetTex(object->mModel->mUnk_00->mUnk_08));
+        CreateNsbtpAnims(heap, count, &object->mModel->mUnk_04, NNS_G3dGetTex(object->mModel->mUnk_00->mResFile));
 }
 
 void CreateModelNsbtaAnims(struct ModelObject *object, void *heap, s32 count) {

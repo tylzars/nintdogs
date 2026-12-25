@@ -188,7 +188,7 @@ void ApplyNetPartnerData(struct NetConnectModeWork *work) {
     struct NetFieldArgs *args;
     u8 *address;
     s32 senderKind;
-    struct Unk020c8d14 *profile;
+    struct ProfileId *profile;
     struct VoiceClip *voice;
     s32 trickIndex;
     struct DogSaveData *dogData;

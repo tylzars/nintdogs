@@ -127,7 +127,7 @@ NNSG3dResMdlSet *UploadDogModelTex(struct Unk020c7c48W *loader) {
         return (NNSG3dResMdlSet *) flags;
     }
     loader->mUnk_02 = flags & ~1;
-    resource = loader->mUnk_98.mUnk_08;
+    resource = loader->mUnk_98.mResFile;
     tex = NNS_G3dGetTex(resource);
     if (tex != NULL) {
         NNS_G3dTex4x4GetRequiredSize(tex);

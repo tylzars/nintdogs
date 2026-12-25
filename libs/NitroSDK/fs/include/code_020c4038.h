@@ -7,7 +7,7 @@
 struct Unk020c4abc;
 struct ItemObject;
 struct Unk020b114cB;
-struct Unk020b89fc;
+struct DogCamera;
 struct ItemHeldParams;
 
 extern s32 gToyBirdOffsetZ;
@@ -32,6 +32,6 @@ void EnterToyBirdState(struct ItemObject *ptr);
 void RemoveToyBirdItem(struct ItemObject *item);
 void InitToyBirdItem(struct ItemObject *item, NNSFndHeapHandle heap);
 struct Unk020c4abc {
-    /* 0 */ struct Unk0214a3d0 *mUnk_00;
+    /* 0 */ struct ItemPhysicsParams *mUnk_00;
     /* 4 */ s32 mUnk_04;
 };

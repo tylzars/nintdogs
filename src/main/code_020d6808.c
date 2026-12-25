@@ -421,8 +421,8 @@ void *CreateFieldView3d(void *heap) {
     SetColAModel(heap, LoadDebugColAModel(heap));
     SetColBModel(heap, LoadDebugColBModel(heap));
     CreateField(heap, gFieldSetup->mUnk_04, data_02159e74->mUnk_00);
-    LoadFieldColFile(heap, gField->mUnk_06, data_02159e74->mUnk_00);
-    if (gField->mUnk_06 == 0x18) {
+    LoadFieldColFile(heap, gField->mFieldIndex, data_02159e74->mUnk_00);
+    if (gField->mFieldIndex == 0x18) {
         if (gFieldSetup->mUnk_00 == 0xc) {
             LoadRoad(heap, gWalkData->mUnk_00);
         } else {
@@ -469,7 +469,7 @@ void *CreateFieldView3d(void *heap) {
         data_02159e74->mUnk_14 = CreateAgilityObjects(heap);
         func_ov006_0216341c(heap);
     }
-    SetLightingMode(GetFieldTableEntry(gField->mUnk_06)->mUnk_1a);
+    SetLightingMode(GetFieldTableEntry(gField->mFieldIndex)->mUnk_1a);
     InitView3dParams(&viewParams);
     viewParams.mCameraCallback = (struct ObjectNode * (*) ()) CreateFieldCamera;
     viewParams.mLightCount = 3;
@@ -501,7 +501,7 @@ void *CreateFieldView3d(void *heap) {
                     SetFieldCameraMode(9);
                     break;
                 case 3:
-                    if (gField->mUnk_06 == 0x12) {
+                    if (gField->mFieldIndex == 0x12) {
                         SetFieldCameraMode(0xd);
                     } else {
                         SetFieldCameraMode(0xc);

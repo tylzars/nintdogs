@@ -14,7 +14,7 @@
 #include "ov006/code_02160088.h"
 
 static inline BOOL GetAgilityBarBPath(struct Unkov006_0215e870 *obstacle, struct Unkov006_0215e870 **outPlacement,
-                                      struct Unk0200cfc8Z **outPath) {
+                                      struct MapToolPath **outPath) {
     struct Unkov006_0215e870 *placement;
 
     if (obstacle != NULL) {
@@ -30,26 +30,26 @@ static inline BOOL GetAgilityBarBPath(struct Unkov006_0215e870 *obstacle, struct
     return FALSE;
 }
 
-static inline struct Unk0200cfc8X *GetAgilityBarBPathPoint(struct Unk0200cfc8Z *path,
-                                                           struct Unkov006_0215e870 *obstacle, s16 index) {
-    struct Unk0200cfc8X *point;
+static inline struct MapToolPoint *GetAgilityBarBPathPoint(struct MapToolPath *path, struct Unkov006_0215e870 *obstacle,
+                                                           s16 index) {
+    struct MapToolPoint *point;
 
     if (index < 0) {
         index = 0;
     }
-    if (index >= path->mUnk_02) {
-        index = path->mUnk_02 - 1;
+    if (index >= path->mPointCount) {
+        index = path->mPointCount - 1;
     }
     if (obstacle->mUnk_34 == 0) {
-        point = &gMapToolData->mUnk_1c[(s16) (path->mUnk_00 + index)];
+        point = &gMapToolData->mUnk_1c[(s16) (path->mFirstPointIndex + index)];
     } else if (obstacle->mUnk_34 == 1) {
-        point = &gMapToolData->mUnk_1c[(s16) (path->mUnk_00 + path->mUnk_02 - 1 - index)];
+        point = &gMapToolData->mUnk_1c[(s16) (path->mFirstPointIndex + path->mPointCount - 1 - index)];
     }
     return point;
 }
 
-static inline s32 GetAgilityPathCount(const struct Unk0200cfc8Z *path) {
-    return path->mUnk_02;
+static inline s32 GetAgilityPathCount(const struct MapToolPath *path) {
+    return path->mPointCount;
 }
 
 // Dog state: weaving through the bars along their path.
@@ -59,11 +59,11 @@ void UpdateDogState1262(struct DogObject *dog) {
     s32 stamina;
     struct Unkov006_0215e870 *obstacle;
     struct Unkov006_0215e870 *placement;
-    struct Unk0200cfc8Z *path;
-    struct Unk0200cfc8X *point;
-    struct Unk0200cfc8X *nextPoint;
-    struct Unk0200cfc8X *lastPoint;
-    struct Unk0200cfc8X *barPoint;
+    struct MapToolPath *path;
+    struct MapToolPoint *point;
+    struct MapToolPoint *nextPoint;
+    struct MapToolPoint *lastPoint;
+    struct MapToolPoint *barPoint;
     s16 j;
     s32 speed;
     s32 gateDirX;
@@ -89,19 +89,19 @@ void UpdateDogState1262(struct DogObject *dog) {
             case 0:
                 point = GetAgilityBarBPathPoint(path, obstacle, dog->mStep);
                 nextPoint = GetAgilityBarBPathPoint(path, obstacle, dog->mStep + 1);
-                lastPoint = GetAgilityBarBPathPoint(path, obstacle, path->mUnk_02 - 1);
-                dog->mLookTargetPos = lastPoint->mUnk_00;
-                dog->mMoveTargetPos = point->mUnk_00;
-                dog->mFaceTargetPos = nextPoint->mUnk_00;
+                lastPoint = GetAgilityBarBPathPoint(path, obstacle, path->mPointCount - 1);
+                dog->mLookTargetPos = lastPoint->mPos;
+                dog->mMoveTargetPos = point->mPos;
+                dog->mFaceTargetPos = nextPoint->mPos;
                 speed = GetDogBodySize(dog);
                 if (AccelerateDogToTarget(dog, 0x100, GetDogScoreLevelRow2(dog, GetDogAgilitySkill(dog, 3))) <
                     MulFixedRounded_inline(speed, 0x1000)) {
                     dog->mStep++;
-                    if (dog->mStep >= path->mUnk_02) {
+                    if (dog->mStep >= path->mPointCount) {
                         isDone = 1;
                     }
                 }
-                if (dog->mStep >= 3 && dog->mStep < path->mUnk_02 - 3) {
+                if (dog->mStep >= 3 && dog->mStep < path->mPointCount - 3) {
                     touchPos = gDogManager->mTouchPos;
                     if ((data_02159e94->mTouch.mFlags & 1) != 0 &&
                         IsPointInTurnedRect(&touchPos, &placement->mUnk_08, SIN_OF_ANGLE(placement->mUnk_04),
@@ -189,8 +189,8 @@ void UpdateDogState1262(struct DogObject *dog) {
         for (j = 0; j < GetAgilityPathCount(path); j++) {
             if (j != dog->mStateValue4) {
                 barPoint = GetAgilityBarBPathPoint(path, obstacle, j);
-                if (barPoint->mUnk_24 != 0) {
-                    gateEnd = barPoint->mUnk_00;
+                if (barPoint->mKind != 0) {
+                    gateEnd = barPoint->mPos;
                     gateStart = gateEnd;
                     gateEnd.x -= gateDirX;
                     gateEnd.z -= gateDirZ;
@@ -200,7 +200,7 @@ void UpdateDogState1262(struct DogObject *dog) {
                         barBit = 1 << j;
                         if (dog->mStateValue3 > barBit || (dog->mStateValue3 & barBit) != 0 ||
                             ((j & 1) != 0 ? -side : side) > 0) {
-                            dog->mStateValue3 |= 1 << path->mUnk_02;
+                            dog->mStateValue3 |= 1 << path->mPointCount;
                         }
                         dog->mStateValue3 |= barBit;
                         dog->mStateValue4 = j;

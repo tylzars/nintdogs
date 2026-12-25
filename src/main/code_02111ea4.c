@@ -224,14 +224,14 @@ void UpdateEmissionColor(void) {
 }
 
 void UpdateTimeOfDayLight(struct LightNode *light) {
-    struct Unk02159e78B *field;
+    struct Field *field;
     s32 lightSet;
     s32 lightId;
     s32 lightIndex;
 
     field = gField;
     lightSet = 0;
-    if (field && field->mUnk_06 == 0x18) {
+    if (field && field->mFieldIndex == 0x18) {
         lightSet = 1;
     }
     if (gLightingMode == LIGHTING_MODE_CLOCK && light->mLightId == 0) {
@@ -261,7 +261,7 @@ void UpdateTimeOfDayLight(struct LightNode *light) {
 struct LightNode *CreateTimeOfDayLight(NNSFndHeapHandle heap, s32 lightId) {
     struct LightNode *light;
     s32 lightSet;
-    struct Unk02159e78B *field;
+    struct Field *field;
     s32 storedId;
     s32 lightIndex;
 
@@ -269,7 +269,7 @@ struct LightNode *CreateTimeOfDayLight(NNSFndHeapHandle heap, s32 lightId) {
     lightSet = 0;
     InitLight(light, lightId);
     field = gField;
-    if (field && field->mUnk_06 == 0x18) {
+    if (field && field->mFieldIndex == 0x18) {
         lightSet = 1;
     }
     if (light->mLightId == 0) {

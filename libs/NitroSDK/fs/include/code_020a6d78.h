@@ -10,7 +10,7 @@ struct ModelLoader;
 struct ItemObject;
 struct Motion;
 struct SoundEmitter;
-struct Unk0214a3d0;
+struct ItemPhysicsParams;
 struct Unk0210d178B;
 struct ItemScaleLimits;
 struct Unk0215a070;

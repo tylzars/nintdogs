@@ -108,7 +108,7 @@ void InitOwnerProfileIfEmpty(void) {
     struct OwnerProfile *profileWords;
 
     profileWords = &gSaveData->mMainData->mOwnerID;
-    if (profileWords->mUnk_00.mUnk_00 == 0 && profileWords->mUnk_00.mUnk_04 == 0) {
+    if (profileWords->mUnk_00.mFirstWord == 0 && profileWords->mUnk_00.mSecondWord == 0) {
         InitOwnerProfile(profileWords);
     }
 }
@@ -125,7 +125,7 @@ void ResetSaveEntryData(struct SaveArea *block, s32 index) {
     s32 startId;
     struct Unk020ce174 *walkData;
     struct WalkNpcEntry *walkRecord;
-    struct Unk020ce1d4 *unlock;
+    struct UnlockEntry *unlock;
     s16 contestRow;
     s16 contestCol;
     struct OwnedItem *itemSlot;
@@ -233,8 +233,8 @@ void ResetSaveEntryData(struct SaveArea *block, s32 index) {
             unlock = registry->mUnlocks;
             zero = 0;
             for (unlockIndex = 0; unlockIndex < 0x14; unlockIndex++, unlock++) {
-                unlock->mUnk_0e = zero;
-                unlock->mUnk_0f = -1;
+                unlock->mSource = zero;
+                unlock->mItemIndex = -1;
             }
             return;
         case 4:

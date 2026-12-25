@@ -5,11 +5,11 @@
 #include "code_02006fd8.h"
 #include "graphic_resource_unpack.h"
 
-struct Unk020d8674;
+struct FieldModel;
 struct GroupNode;
 struct Unk020d9938C;
 struct NetPartnerData;
-struct Unk02159e78B;
+struct Field;
 
 extern s32 gFieldModelDrop;
 
@@ -17,14 +17,14 @@ s32 DoesFieldScaleThrowBySwipe(void);
 s32 StartKennelFieldAnim(void);
 void CreateFieldModels(NNSFndHeapHandle heap, struct GroupNode *parent);
 void LoadFieldModelFiles(NNSFndHeapHandle heap);
-struct Unk02159e78B **ClearFieldPointer(void);
-struct Unk02159e78B *CreateField(NNSFndHeapHandle heap, s32 fieldKind, s32 dogClass);
-void InitField(struct Unk02159e78B *field, s32 fieldKind, s32 dogClass);
+struct Field **ClearFieldPointer(void);
+struct Field *CreateField(NNSFndHeapHandle heap, s32 fieldKind, s32 dogClass);
+void InitField(struct Field *field, s32 fieldKind, s32 dogClass);
 s32 LookupFieldIndex(s32 fieldKind, s32 dogClass);
 s32 LookupTheaterFieldIndex(s32 dogClass);
 s32 LookupArenaFieldIndex(s32 dogClass);
 s32 LookupParkFieldIndex(s32 dogClass);
-void DrawFieldModel(struct Unk020d8674 *model, s32 unused);
+void DrawFieldModel(struct FieldModel *model, s32 unused);
 void ResetFieldDogSlot(struct Unk020d9938C *slot);
 s32 CountFieldDogs(void);
 void ClearFieldSetupPointer(void);

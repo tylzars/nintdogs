@@ -253,14 +253,14 @@ BOOL IsOwnDog(struct DogSaveData *dog) {
     struct RegistrySaveData *registry;
     BOOL hasOwner;
     enum func_020d0298_enum none;
-    struct Unk020c8d14 *ownerId;
+    struct ProfileId *ownerId;
     s32 owner;
 
     none = func_020d0298_enum_0;
-    owner = dog->mUnk_640.mUnk_00;
+    owner = dog->mUnk_640.mFirstWord;
     ownerId = &dog->mUnk_640;
     hasOwner = TRUE;
-    if (owner == 0 && ownerId->mUnk_04 == 0) {
+    if (owner == 0 && ownerId->mSecondWord == 0) {
         hasOwner = FALSE;
     }
     if (hasOwner == 0) {
@@ -268,7 +268,7 @@ BOOL IsOwnDog(struct DogSaveData *dog) {
     }
     registry = gSaveData->mMainData;
     ownId = &registry->mOwnerID;
-    if (owner == registry->mOwnerID.mUnk_00.mUnk_00 && ownerId->mUnk_04 == ownId->mUnk_00.mUnk_04) {
+    if (owner == registry->mOwnerID.mUnk_00.mFirstWord && ownerId->mSecondWord == ownId->mUnk_00.mSecondWord) {
         return TRUE;
     }
     return FALSE;
@@ -307,11 +307,11 @@ BOOL HasAnyDog(void) {
 }
 
 void ResetDogOwner(struct DogSaveData *dog) {
-    struct Unk020c8d14 *ownerId;
+    struct ProfileId *ownerId;
 
     ownerId = &dog->mUnk_640;
-    ownerId->mUnk_00 = 0xffff;
-    ownerId->mUnk_04 = 0xffff;
+    ownerId->mFirstWord = 0xffff;
+    ownerId->mSecondWord = 0xffff;
 }
 
 struct DogSaveData *SetDogName(struct DogSaveData *dog, u16 *name) {

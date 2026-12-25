@@ -11,7 +11,7 @@
 #include "code_0200658c.h"
 
 struct FieldCamera;
-struct Unk020ca3a8;
+struct ModelRes;
 struct AnimFrameState;
 struct NsbcaAnim;
 struct OrbitCamera;
@@ -84,10 +84,10 @@ void InitLight(struct LightNode *light, s32 lightId);
 struct LightNode *CreateLight(NNSFndHeapHandle heap, s32 lightId);
 void SetupResAndFreeTexData(NNSG3dResFileHeader *resource, void *heap);
 void InitBlendMtxs(struct Unk0210efa4B *model, NNSFndHeapHandle heap);
-struct Unk0210efa4B *CreateModel(s32 *heap, struct Unk020ca3a8 *modelRes, s32 unused);
-void SetModelRes(struct Unk020ca3a8 *modelRes, NNSG3dResFileHeader *resource);
-struct Unk020ca3a8 *CreateModelRes(void *heap, NNSG3dResFileHeader *resource);
-void InitModelRes(struct Unk020ca3a8 *modelRes);
+struct Unk0210efa4B *CreateModel(s32 *heap, struct ModelRes *modelRes, s32 unused);
+void SetModelRes(struct ModelRes *modelRes, NNSG3dResFileHeader *resource);
+struct ModelRes *CreateModelRes(void *heap, NNSG3dResFileHeader *resource);
+void InitModelRes(struct ModelRes *modelRes);
 void SetupModelResList(void);
 void AddModelRes(void *modelRes);
 void RemoveModelRes(void *modelRes);

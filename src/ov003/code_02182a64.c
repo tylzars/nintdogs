@@ -16,8 +16,8 @@ static inline void UpdateDogState469Common_inline(struct DogObject *dog, s32 fra
 
     isFrameReached = IsDogAnimFrameAtLeast(dog, frame);
     UpdateDogTapCameraReset(dog, 0);
-    dog->mCounters.mUnk_1c = 1;
-    dog->mCounters.mUnk_1e = 0;
+    dog->mCounters.mOffPointFrames = 1;
+    dog->mCounters.mTouchMoveLevel = 0;
     if (isFrameReached == FALSE) {
         return;
     }
@@ -162,8 +162,8 @@ BOOL UpdateDogPoseWaitState(struct DogObject *dog, s32 pose, s32 touchMask, BOOL
 
     touchedSpot = GetDogTouchedSpot(dog);
     UpdateDogTapCameraReset(dog, touchedSpot);
-    dog->mCounters.mUnk_1c = 1;
-    dog->mCounters.mUnk_1e = 0;
+    dog->mCounters.mOffPointFrames = 1;
+    dog->mCounters.mTouchMoveLevel = 0;
     UpdateDogPoseFace(dog, pose);
     if (touchedSpot != 0) {
         dog->mUnk_b9 = TRUE;

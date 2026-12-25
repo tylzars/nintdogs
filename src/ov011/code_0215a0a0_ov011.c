@@ -134,9 +134,9 @@ void *CreateDogViewerView3d(NNSFndHeapHandle heap) {
     struct DogViewer *soundViewer;
     struct DogSoundEmitter *sound;
     s32 soundSlot;
-    struct Unk020ca3a8 *fieldRes;
+    struct ModelRes *fieldRes;
     struct DogViewer *viewer;
-    struct Unk020ca3a8 *shadowRes;
+    struct ModelRes *shadowRes;
     struct DogViewer *dogViewer;
     struct GroupNode *group;
     void *view3d;

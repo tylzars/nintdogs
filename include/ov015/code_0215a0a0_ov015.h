@@ -12,7 +12,7 @@ struct Unkov015_0215ab50;
 
 struct FieldViewer {
     /* 00 */ void *mView3d;
-    /* 04 */ struct Unkov008_0215a444 *mDog;
+    /* 04 */ struct ViewerDog *mDog;
     /* 08 */ void *mWaitAnm;
     /* 0c */ void *mWalkAnm;
     /* 10 */ void *mSitAnm;
@@ -30,7 +30,7 @@ extern Vec3s16 gFieldViewerAxisNegX;
 extern s32 gFieldViewerEffectId;
 extern struct Unkov015_0215ab50 gSkyAmbientColor;
 extern Vec3 gFieldViewerFollowOffset;
-extern struct Unkov008_0215a444 *gFieldViewerFollowTarget;
+extern struct ViewerDog *gFieldViewerFollowTarget;
 extern void *gFieldViewerView3d;
 extern struct FieldViewer *gFieldViewer;
 extern struct Unkov015_0215ab50 gSkyDiffuseColor;
@@ -42,6 +42,6 @@ void NopDrawFieldViewerWhileFading(void);
 void UpdateFieldViewer(void);
 void InitFieldViewer(void);
 void *CreateFieldViewerView3d(NNSFndHeapHandle heap);
-void UpdateFieldViewerDog(struct Unkov008_0215a444 *dog);
+void UpdateFieldViewerDog(struct ViewerDog *dog);
 void NopFieldViewerCallback3(void);
 void SetFieldViewerSkyColors(NNSG3dRS *renderState);

@@ -31,7 +31,7 @@ void ComputeCameraAxes(Vec3 *side, Vec3 *upAxis, Vec3 *forward, Vec3 *eye, Vec3 
     NormalizeVecUnlessTiny_inline2(upAxis);
 }
 
-void ComputeAllDogsView(struct Unk020b8774B *view, Vec3 *orbit, s32 aspect) {
+void ComputeAllDogsView(struct CameraView *view, Vec3 *orbit, s32 aspect) {
     void *minDogObject;
     void *maxDogObject;
     s32 frontDepth;
@@ -76,21 +76,21 @@ void ComputeAllDogsView(struct Unk020b8774B *view, Vec3 *orbit, s32 aspect) {
 
     dogCount = ComputeDogCenter(&center);
     if (dogCount == 0) {
-        view->mUnk_00 = *orbit;
-        negatedX = -(&view->mUnk_00)->x;
+        view->mPos = *orbit;
+        negatedX = -(&view->mPos)->x;
         backDir.y = 0;
         backDir.x = negatedX;
-        backDir.z = -(&view->mUnk_00)->z;
+        backDir.z = -(&view->mPos)->z;
         distance = gCameraGroundTargetDistance;
         NormalizeAndGetLength(&backDir, &backDir);
-        flatPos.x = (&view->mUnk_00)->x;
+        flatPos.x = (&view->mPos)->x;
         flatPos.y = 0;
-        flatPos.z = (&view->mUnk_00)->z;
-        AddScaledVec3(distance, &backDir, &flatPos, &view->mUnk_0c);
-        view->mUnk_18.x = 0;
-        view->mUnk_18.y = 0x1000;
-        view->mUnk_18.z = 0;
-        view->mUnk_24 = gFieldViewFov;
+        flatPos.z = (&view->mPos)->z;
+        AddScaledVec3(distance, &backDir, &flatPos, &view->mTarget);
+        view->mUp.x = 0;
+        view->mUp.y = 0x1000;
+        view->mUp.z = 0;
+        view->mFov = gFieldViewFov;
         return;
     }
     eye = *orbit;
@@ -152,15 +152,15 @@ void ComputeAllDogsView(struct Unk020b8774B *view, Vec3 *orbit, s32 aspect) {
         tangent = topTangent;
     }
     angle = ComputeAtanIdx(tangent);
-    view->mUnk_24 = ((s64) angle * 0x1680000 + 0x80000) >> 20;
+    view->mFov = ((s64) angle * 0x1680000 + 0x80000) >> 20;
     if (dogCount == 1) {
-        view->mUnk_24 = gCameraOneDogFov;
+        view->mFov = gCameraOneDogFov;
     }
-    view->mUnk_00 = eye;
-    view->mUnk_0c = center;
-    view->mUnk_18.x = 0;
-    view->mUnk_18.y = 0x1000;
-    view->mUnk_18.z = 0;
+    view->mPos = eye;
+    view->mTarget = center;
+    view->mUp.x = 0;
+    view->mUp.y = 0x1000;
+    view->mUp.z = 0;
 }
 
 void FindViewEdgePoints(Vec3 *minPoint, Vec3 *maxPoint, Vec3 *eye, Vec3 *forward, Vec3 *side, struct ItemObject *item) {
@@ -251,7 +251,7 @@ void FindViewEdgePoints(Vec3 *minPoint, Vec3 *maxPoint, Vec3 *eye, Vec3 *forward
     }
 }
 
-void ComputeDogsAndItemView(struct Unk020b8774B *view, Vec3 *orbit, s32 aspect, struct ItemObject *item) {
+void ComputeDogsAndItemView(struct CameraView *view, Vec3 *orbit, s32 aspect, struct ItemObject *item) {
     s32 dogCount;
     s32 frontDepth;
     s32 frontSide;
@@ -335,18 +335,18 @@ void ComputeDogsAndItemView(struct Unk020b8774B *view, Vec3 *orbit, s32 aspect, 
         tangent = topTangent;
     }
     angle = ComputeAtanIdx(tangent);
-    view->mUnk_24 = ((s64) angle * 0x1680000 + 0x80000) >> 20;
+    view->mFov = ((s64) angle * 0x1680000 + 0x80000) >> 20;
     if (dogCount == 1 && item == 0) {
-        view->mUnk_24 = gCameraOneDogFov;
+        view->mFov = gCameraOneDogFov;
     } else {
         maxFov = gDogsAndItemViewMaxFov;
-        if (view->mUnk_24 > maxFov) {
-            view->mUnk_24 = maxFov;
+        if (view->mFov > maxFov) {
+            view->mFov = maxFov;
         }
     }
-    view->mUnk_00 = eye;
-    view->mUnk_0c = center;
-    view->mUnk_18.x = 0;
-    view->mUnk_18.y = 0x1000;
-    view->mUnk_18.z = 0;
+    view->mPos = eye;
+    view->mTarget = center;
+    view->mUp.x = 0;
+    view->mUp.y = 0x1000;
+    view->mUp.z = 0;
 }

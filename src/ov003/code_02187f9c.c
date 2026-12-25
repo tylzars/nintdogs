@@ -285,7 +285,7 @@ void UpdateDogState258(struct DogObject *dog) {
 
 void UpdateDogState259(struct DogObject *dog) {
     UpdateDogTouchPoint1State(dog, 5, 0x57);
-    if (dog->mCounters.mUnk_1e > 0x28) {
+    if (dog->mCounters.mTouchMoveLevel > 0x28) {
         SetDogNextAnim(dog, 0, 0x72);
         return;
     }
@@ -297,7 +297,7 @@ void UpdateDogState259(struct DogObject *dog) {
 
 void UpdateDogState260(struct DogObject *dog) {
     UpdateDogTouchPoint1State(dog, 6, 0x2f);
-    if (dog->mCounters.mUnk_1e > 0x28) {
+    if (dog->mCounters.mTouchMoveLevel > 0x28) {
         SetDogNextAnim(dog, 0, 0x73);
         return;
     }
@@ -309,7 +309,7 @@ void UpdateDogState260(struct DogObject *dog) {
 
 void UpdateDogState261(struct DogObject *dog) {
     UpdateDogTouchPoint1State(dog, 7, 0x7f);
-    if (dog->mCounters.mUnk_1e > 0x1e) {
+    if (dog->mCounters.mTouchMoveLevel > 0x1e) {
         SetDogNextAnim(dog, 0, 0x18d);
         return;
     }
@@ -321,7 +321,7 @@ void UpdateDogState261(struct DogObject *dog) {
 
 void UpdateDogState262(struct DogObject *dog) {
     UpdateDogTouchPoint1State(dog, 8, 0x7f);
-    if (dog->mCounters.mUnk_1e > 0x1e) {
+    if (dog->mCounters.mTouchMoveLevel > 0x1e) {
         SetDogNextAnim(dog, 0, 0x18e);
         return;
     }

@@ -132,18 +132,18 @@ void UpdateDogState1128(struct DogObject *dog) {
         }
     }
     if ((data_02159e94->mTouch.mFlags & 1) == 0) {
-        dog->mCounters.mUnk_1a++;
+        dog->mCounters.mNoTouchFrames++;
     } else {
-        dog->mCounters.mUnk_1a = 0;
+        dog->mCounters.mNoTouchFrames = 0;
     }
-    dog->mCounters.mUnk_1c = 0;
+    dog->mCounters.mOffPointFrames = 0;
     control3 = data_02159e94;
     if (SumStylusMove_inline(control3) > 2) {
-        dog->mCounters.mUnk_1e = 0xc;
+        dog->mCounters.mTouchMoveLevel = 0xc;
     } else {
-        moveTimer = dog->mCounters.mUnk_1e;
+        moveTimer = dog->mCounters.mTouchMoveLevel;
         if (moveTimer != 0) {
-            dog->mCounters.mUnk_1e = moveTimer - 1;
+            dog->mCounters.mTouchMoveLevel = moveTimer - 1;
         }
     }
     SetDogFaceForCondition2(dog);
@@ -206,18 +206,18 @@ void UpdateDogState1129(struct DogObject *dog) {
         }
     }
     if ((data_02159e94->mTouch.mFlags & 1) == 0) {
-        dog->mCounters.mUnk_1a++;
+        dog->mCounters.mNoTouchFrames++;
     } else {
-        dog->mCounters.mUnk_1a = 0;
+        dog->mCounters.mNoTouchFrames = 0;
     }
-    dog->mCounters.mUnk_1c = 0;
+    dog->mCounters.mOffPointFrames = 0;
     control2 = data_02159e94;
     if (SumStylusMove_inline(control2) > 2) {
-        dog->mCounters.mUnk_1e = 0xc;
+        dog->mCounters.mTouchMoveLevel = 0xc;
     } else {
-        moveTimer = dog->mCounters.mUnk_1e;
+        moveTimer = dog->mCounters.mTouchMoveLevel;
         if (moveTimer != 0) {
-            dog->mCounters.mUnk_1e = moveTimer - 1;
+            dog->mCounters.mTouchMoveLevel = moveTimer - 1;
         }
     }
     SetDogFaceForCondition2(dog);

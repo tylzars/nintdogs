@@ -314,7 +314,7 @@ s32 GetCameraViewDistance(void) {
 }
 
 s32 GetCameraOrbitRadius(void) {
-    return gCameraOrbitBaseRadius + gField->mUnk_0c;
+    return gCameraOrbitBaseRadius + gField->mRadius;
 }
 
 s32 GetCameraOrbitDefaultHeight(void) {
@@ -334,7 +334,7 @@ void SetCameraOrbitMode(s32 mode) {
 }
 
 void GetCameraOrbitViewPos(Vec3 *pos) {
-    *pos = gCameraOrbit->mView.mUnk_00;
+    *pos = gCameraOrbit->mView.mPos;
 }
 
 void SetCameraOrbitYaw(s32 yaw) {
@@ -438,6 +438,6 @@ void UpdateCameraOrbit(void) {
     origin.x = 0;
     origin.y = 0;
     origin.z = 0;
-    ComputeOrbitPos(&gCameraOrbit->mView.mUnk_00, &origin, gCameraOrbitBaseRadius + gField->mUnk_0c, 0, orbit->mYaw);
-    gCameraOrbit->mView.mUnk_00.y = orbit->mHeight;
+    ComputeOrbitPos(&gCameraOrbit->mView.mPos, &origin, gCameraOrbitBaseRadius + gField->mRadius, 0, orbit->mYaw);
+    gCameraOrbit->mView.mPos.y = orbit->mHeight;
 }

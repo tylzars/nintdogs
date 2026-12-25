@@ -123,7 +123,7 @@ static inline s32 TryEndDogStateByCondition_inline(struct DogObject *dog) {
     if (IsDogAnimAtEnd(dog) == 0) {
         return 0;
     }
-    dog->mCounters.mUnk_04 = 0;
+    dog->mCounters.mAfterCondition5Timer = 0;
     SetDogStat(dog, 2, 0);
     SetDogStateByConditionKind(dog);
     return 1;
@@ -1129,13 +1129,13 @@ void UpdateDogState598And599(void *object, BOOL setsState597) {
     if (PickRandomBelow_inline(0x1f4) == 0) {
         mode = gFieldSetup->mUnk_00;
         if (mode == 0xc || mode == 0x8003) {
-            pick = PickRandomBelow_inline(gMapToolData->mUnk_20[11].mUnk_02);
+            pick = PickRandomBelow_inline(gMapToolData->mUnk_20[11].mCount);
             target = GetMapToolEntry(0xb, pick);
             if (target != NULL) {
                 dog->mMoveTargetPos = target->mUnk_08;
             }
         } else {
-            range = gField->mUnk_0c * 3 >> 2;
+            range = gField->mRadius * 3 >> 2;
             xManager = gDogManager;
             xSeed = xManager->mRandomSeed * 0x10dcd + 1;
             xRoll = (u16) (xSeed & 0xfff);
@@ -1153,7 +1153,7 @@ void UpdateDogState598And599(void *object, BOOL setsState597) {
     if (TryStartDogAction(object, 0, 1) != 0) {
         return;
     }
-    if (gFieldSetup->mUnk_00 == 0 && func_0202dfe4(object) == 0 && dog->mCounters.mUnk_0c == 0 &&
+    if (gFieldSetup->mUnk_00 == 0 && func_0202dfe4(object) == 0 && dog->mCounters.mBringDelayTimer == 0 &&
         TryStartDogBringing(dog->mDogIndex) != 0) {
         return;
     }
@@ -1623,7 +1623,7 @@ void UpdateDogState609(struct DogObject *dog) {
     void *otherDog;
 
     touchedIndex = -1;
-    dog->mCounters.mUnk_06++;
+    dog->mCounters.mCondition5Frames++;
     dog->mMoveTargetPos.x = 0;
     dog->mMoveTargetPos.y = 0;
     dog->mMoveTargetPos.z = 0;
@@ -1643,14 +1643,14 @@ void UpdateDogState609(struct DogObject *dog) {
     if (TryStartDogAction(dog, 0, 1) != 0) {
         return;
     }
-    if (dog->mMoveState != 0 && touchedIndex == -1 && dog->mCounters.mUnk_06 <= 0xc8) {
+    if (dog->mMoveState != 0 && touchedIndex == -1 && dog->mCounters.mCondition5Frames <= 0xc8) {
         return;
     }
     PickDogConditionState(dog);
 }
 
 void UpdateDogState610(struct DogObject *dog) {
-    dog->mCounters.mUnk_08++;
+    dog->mCounters.mCondition4Frames++;
     dog->mMoveTargetPos.x = 0;
     dog->mMoveTargetPos.y = 0;
     dog->mMoveTargetPos.z = 0;
@@ -1659,7 +1659,7 @@ void UpdateDogState610(struct DogObject *dog) {
     if (TryStartDogAction(dog, 0, 1) != 0) {
         return;
     }
-    if (dog->mMoveState != 0 && dog->mCounters.mUnk_08 <= 0x64) {
+    if (dog->mMoveState != 0 && dog->mCounters.mCondition4Frames <= 0x64) {
         return;
     }
     PickDogConditionState(dog);
@@ -1677,7 +1677,7 @@ void UpdateDogState611(struct DogObject *dog) {
 
     UpdateDogTarget(dog, 1);
     if (PickRandomBelow_inline(0x1f4) == 0) {
-        range = gField->mUnk_0c * 3 >> 2;
+        range = gField->mRadius * 3 >> 2;
         xManager = gDogManager;
         xSeed = xManager->mRandomSeed * 0x10dcd + 1;
         xRoll = (u16) (xSeed & 0xfff);
@@ -2013,7 +2013,7 @@ void UpdateDogState1042(struct DogObject *dog) {
 void UpdateDogState1131(struct DogObject *dog) {
     s16 i;
 
-    for (i = 0; i < gMapToolData->mUnk_20[11].mUnk_02; i++) {
+    for (i = 0; i < gMapToolData->mUnk_20[11].mCount; i++) {
         if (GetMapToolEntry(0xb, i) != NULL) {
             SetDogTarget(dog, (s16) (i + 0xd));
             if (PickRandomBelow_inline(5) == 0) {
@@ -2217,50 +2217,50 @@ void UpdateDogState1144(struct DogObject *dog) {
     BOOL isPathDone;
     struct Unkov006_0215e870 *entry;
     struct Unk0214da7c *mapData;
-    struct Unk0200cfc8Z *path;
-    struct Unk0200cfc8X *point;
+    struct MapToolPath *path;
+    struct MapToolPoint *point;
     s32 easeRate;
     s32 height;
     s32 heightGap;
     s32 easeFactor;
     s32 distanceSquared;
     s32 nextStep;
-    struct Unk020b89fc *viewPart;
-    struct Unk020b89fc *viewPartAfter;
+    struct DogCamera *viewPart;
+    struct DogCamera *viewPartAfter;
 
     isPathDone = FALSE;
     entry = GetMapToolEntry(0xd, isPathDone);
     if (entry) {
         mapData = gMapToolData;
         path = &mapData->mUnk_18[(s16) entry->mUnk_20];
-        if (path && (point = &mapData->mUnk_1c[(s16) (path->mUnk_00 + dog->mStep)])) {
+        if (path && (point = &mapData->mUnk_1c[(s16) (path->mFirstPointIndex + dog->mStep)])) {
             easeRate = dog->mStateValue + 0x20;
             dog->mStateValue = easeRate;
             height = dog->mFloorHeight;
-            heightGap = point->mUnk_00.y - height;
+            heightGap = point->mPos.y - height;
             easeFactor = dog->mStateValue;
             dog->mFloorHeight = height + MUL_FIXED12_ROUNDED_S64(heightGap, easeFactor);
-            dog->mMoveTargetPos = point->mUnk_00;
+            dog->mMoveTargetPos = point->mPos;
             SetDogFaceTargetAhead(dog);
             distanceSquared = UpdateDogWalkToTarget(dog, 0x102);
             if (distanceSquared < GetDogBodySize(dog) * 0x24) {
                 nextStep = dog->mStep + 1;
                 dog->mStep = nextStep;
                 dog->mStateValue = isPathDone;
-                switch (point->mUnk_24) {
+                switch (point->mKind) {
                     case 1:
                         viewPart = &GetFieldCamera()->mDogCamera;
-                        viewPart->mUnk_6c = 1;
+                        viewPart->mIsHeld = 1;
                         RequestCameraView(0xf, dog->mDogIndex);
                         dog->mUnk_b5 |= 1;
                         break;
                     case 2:
                         RequestCameraView(1, -1);
                         viewPartAfter = &GetFieldCamera()->mDogCamera;
-                        viewPartAfter->mUnk_6c = isPathDone;
+                        viewPartAfter->mIsHeld = isPathDone;
                         break;
                 }
-                if (dog->mStep >= path->mUnk_02) {
+                if (dog->mStep >= path->mPointCount) {
                     isPathDone = TRUE;
                 }
             }
@@ -2286,45 +2286,45 @@ void UpdateDogState1145(struct DogObject *dog) {
     BOOL isPathDone;
     struct Unkov006_0215e870 *entry;
     struct Unk0214da7c *mapData;
-    struct Unk0200cfc8Z *path;
-    struct Unk0200cfc8X *point;
+    struct MapToolPath *path;
+    struct MapToolPoint *point;
     s32 easeRate;
     s32 height;
     s32 heightGap;
     s32 easeFactor;
     s32 distanceSquared;
     s32 nextStep;
-    struct Unk020b89fc *viewPart;
+    struct DogCamera *viewPart;
     s8 i;
     void *otherDog;
     u8 *dogFlags;
-    struct Unk020b89fc *viewPartAfter;
+    struct DogCamera *viewPartAfter;
 
     isPathDone = FALSE;
     entry = GetMapToolEntry(0xc, isPathDone);
     if (entry) {
         mapData = gMapToolData;
         path = &mapData->mUnk_18[(s16) entry->mUnk_20];
-        if (path && (point = &mapData->mUnk_1c[(s16) (path->mUnk_00 + dog->mStep)])) {
+        if (path && (point = &mapData->mUnk_1c[(s16) (path->mFirstPointIndex + dog->mStep)])) {
             easeRate = dog->mStateValue + 0x20;
             dog->mStateValue = easeRate;
             height = dog->mFloorHeight;
-            heightGap = point->mUnk_00.y - height;
+            heightGap = point->mPos.y - height;
             easeFactor = dog->mStateValue;
             dog->mFloorHeight = height + MUL_FIXED12_ROUNDED_S64(heightGap, easeFactor);
-            dog->mMoveTargetPos = point->mUnk_00;
+            dog->mMoveTargetPos = point->mPos;
             SetDogFaceTargetAhead(dog);
             distanceSquared = UpdateDogWalkToTarget(dog, 0x102);
             if (distanceSquared < GetDogBodySize(dog) * 0x24) {
                 nextStep = dog->mStep + 1;
                 dog->mStep = nextStep;
                 dog->mStateValue = isPathDone;
-                if (point->mUnk_24 == 1) {
+                if (point->mKind == 1) {
                     viewPart = &GetFieldCamera()->mDogCamera;
-                    viewPart->mUnk_6c = 1;
+                    viewPart->mIsHeld = 1;
                     RequestCameraView(0xf, dog->mDogIndex);
                 }
-                if (dog->mStep >= path->mUnk_02) {
+                if (dog->mStep >= path->mPointCount) {
                     isPathDone = TRUE;
                 }
             }
@@ -2357,7 +2357,7 @@ void UpdateDogState1145(struct DogObject *dog) {
     ClearBringingDog(dog->mDogIndex);
     RequestCameraView(1, -1);
     viewPartAfter = &GetFieldCamera()->mDogCamera;
-    viewPartAfter->mUnk_6c = 0;
+    viewPartAfter->mIsHeld = 0;
     SetDogState599(dog);
 }
 
@@ -2444,7 +2444,7 @@ s32 MoveDogTowardCamera(struct DogObject *dog) {
         GetFieldCameraPos(&cameraDir);
         angleIndex = FX_Atan2Idx(cameraDir.x, cameraDir.z) >> 4 << 1;
         sinCos = FX_SinCosTable_;
-        radius = gField->mUnk_0c + 0xffffdff8;
+        radius = gField->mRadius + 0xffffdff8;
         sine = sinCos[angleIndex];
         dog->mMoveTargetPos.x = MUL_FIXED12_ROUNDED_S64(radius, sine);
         dog->mMoveTargetPos.y = 0;
@@ -2640,26 +2640,26 @@ void SetMapToolData(void *data) {
         toolData->mUnk_14 = toolData->mUnk_14 + (s32) toolData;
     }
     if (gMapToolData->mUnk_18 != NULL && (u32) gMapToolData->mUnk_18 < 0x80000000) {
-        gMapToolData->mUnk_18 = (struct Unk0200cfc8Z *) ((u8 *) gMapToolData->mUnk_18 + (s32) gMapToolData);
+        gMapToolData->mUnk_18 = (struct MapToolPath *) ((u8 *) gMapToolData->mUnk_18 + (s32) gMapToolData);
     }
     if (gMapToolData->mUnk_1c != NULL && (u32) gMapToolData->mUnk_1c < 0x80000000) {
-        gMapToolData->mUnk_1c = (struct Unk0200cfc8X *) ((u8 *) gMapToolData->mUnk_1c + (s32) gMapToolData);
+        gMapToolData->mUnk_1c = (struct MapToolPoint *) ((u8 *) gMapToolData->mUnk_1c + (s32) gMapToolData);
     }
     if (gMapToolData->mUnk_20 != NULL && (u32) gMapToolData->mUnk_20 < 0x80000000) {
-        gMapToolData->mUnk_20 = (struct Unk0200c488 *) ((u8 *) gMapToolData->mUnk_20 + (s32) gMapToolData);
+        gMapToolData->mUnk_20 = (struct MapToolGroup *) ((u8 *) gMapToolData->mUnk_20 + (s32) gMapToolData);
     }
 }
 
 void *GetMapToolEntry(s32 group, s32 index) {
 
-    if (index < 0 || index >= gMapToolData->mUnk_20[group].mUnk_02) {
+    if (index < 0 || index >= gMapToolData->mUnk_20[group].mCount) {
         return NULL;
     }
-    return gMapToolData->mUnk_14 + (index + gMapToolData->mUnk_20[group].mUnk_00 << 0x10 >> 0xa);
+    return gMapToolData->mUnk_14 + (index + gMapToolData->mUnk_20[group].mFirstIndex << 0x10 >> 0xa);
 }
 
-struct Unk0200c360 *CreateWanderPoint(NNSFndHeapHandle heap) {
-    struct Unk0200c360 *point;
+struct WanderPoint *CreateWanderPoint(NNSFndHeapHandle heap) {
+    struct WanderPoint *point;
     s32 *seedPtr;
     s32 seed;
     s16 randomX;
@@ -2668,23 +2668,23 @@ struct Unk0200c360 *CreateWanderPoint(NNSFndHeapHandle heap) {
     s16 randomZ;
 
     point = HeapAlloc(heap, 0x38);
-    InitObjectNode(&point->mUnk_00, 0xff);
-    point->mUnk_1c = TRUE;
+    InitObjectNode(&point->mNode, 0xff);
+    point->mEnabled = TRUE;
     seedPtr = GetDogManager();
     seed = *seedPtr * 0x10dcd + 1;
     randomX = (u16) (seed & 0xfff);
     *seedPtr = seed;
-    point->mUnk_20.x = MUL_FIXED12_ROUNDED(randomX, 0x14000) - 0xa000;
-    point->mUnk_20.y = 0x3000;
+    point->mPos.x = MUL_FIXED12_ROUNDED(randomX, 0x14000) - 0xa000;
+    point->mPos.y = 0x3000;
     seedPtrZ = GetDogManager();
     seedZ = *seedPtrZ * 0x10dcd + 1;
     randomZ = (u16) (seedZ & 0xfff);
     *seedPtrZ = seedZ;
-    point->mUnk_20.z = MUL_FIXED12_ROUNDED(randomZ, 0x14000) - 0xa000;
-    point->mUnk_2c.x = 0;
-    point->mUnk_2c.y = 0;
-    point->mUnk_2c.z = 0;
-    SetNodeUpdateCallback(&point->mUnk_00, AdvanceWanderPoint);
+    point->mPos.z = MUL_FIXED12_ROUNDED(randomZ, 0x14000) - 0xa000;
+    point->mVelocity.x = 0;
+    point->mVelocity.y = 0;
+    point->mVelocity.z = 0;
+    SetNodeUpdateCallback(&point->mNode, AdvanceWanderPoint);
     return point;
 }
 
@@ -2696,33 +2696,33 @@ static inline s16 AdvanceRandomFraction(void) {
     return (u16) (seed & 0xfff);
 }
 
-void AdvanceWanderPoint(struct Unk0200c360 *point) {
-    if (point->mUnk_1c != TRUE) {
+void AdvanceWanderPoint(struct WanderPoint *point) {
+    if (point->mEnabled != TRUE) {
         return;
     }
-    VEC_Add(&point->mUnk_20, &point->mUnk_2c, &point->mUnk_20);
-    if (point->mUnk_20.y > 0x6000) {
-        point->mUnk_20.y = 0x6000;
+    VEC_Add(&point->mPos, &point->mVelocity, &point->mPos);
+    if (point->mPos.y > 0x6000) {
+        point->mPos.y = 0x6000;
     }
-    if (point->mUnk_20.y < 0) {
-        point->mUnk_20.y = 0;
+    if (point->mPos.y < 0) {
+        point->mPos.y = 0;
     }
-    point->mUnk_2c.x =
-        MUL_FIXED12_ROUNDED_S64(point->mUnk_20.x, -4) +
-        (MUL_FIXED12_ROUNDED_S64(point->mUnk_2c.x, 0xe6a) - 0x80 + MUL_FIXED12_ROUNDED(AdvanceRandomFraction(), 0x100));
-    point->mUnk_2c.y =
-        MUL_FIXED12_ROUNDED_S64(point->mUnk_2c.y, 0xe6a) - 0x80 + MUL_FIXED12_ROUNDED(AdvanceRandomFraction(), 0x100);
-    point->mUnk_2c.z =
-        MUL_FIXED12_ROUNDED_S64(point->mUnk_20.z, -4) +
-        (MUL_FIXED12_ROUNDED_S64(point->mUnk_2c.z, 0xe6a) - 0x80 + MUL_FIXED12_ROUNDED(AdvanceRandomFraction(), 0x100));
+    point->mVelocity.x =
+        MUL_FIXED12_ROUNDED_S64(point->mPos.x, -4) + (MUL_FIXED12_ROUNDED_S64(point->mVelocity.x, 0xe6a) - 0x80 +
+                                                      MUL_FIXED12_ROUNDED(AdvanceRandomFraction(), 0x100));
+    point->mVelocity.y =
+        MUL_FIXED12_ROUNDED_S64(point->mVelocity.y, 0xe6a) - 0x80 + MUL_FIXED12_ROUNDED(AdvanceRandomFraction(), 0x100);
+    point->mVelocity.z =
+        MUL_FIXED12_ROUNDED_S64(point->mPos.z, -4) + (MUL_FIXED12_ROUNDED_S64(point->mVelocity.z, 0xe6a) - 0x80 +
+                                                      MUL_FIXED12_ROUNDED(AdvanceRandomFraction(), 0x100));
 }
 
-s32 IsWanderPointActive(struct Unk0200c360 *point) {
-    return point->mUnk_1c;
+s32 IsWanderPointActive(struct WanderPoint *point) {
+    return point->mEnabled;
 }
 
-void GetWanderPointPos(struct Unk0200c360 *point, Vec3 *pos) {
-    *pos = point->mUnk_20;
+void GetWanderPointPos(struct WanderPoint *point, Vec3 *pos) {
+    *pos = point->mPos;
 }
 
 void ComputeMiddleJointPos(Vec3 *out, s32 startX, s32 startY, s32 startZ, s32 endX, s32 endY, s32 endZ, s32 startLength,

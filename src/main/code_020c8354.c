@@ -72,7 +72,7 @@ void UpdateModelLoader(struct ModelLoader *loader) {
     struct ModelArchiveSlot *archive;
     struct ModelSlot *modelSlot;
     struct ModelObjectSlot *object;
-    struct Unk020ca3a8 *modelRes;
+    struct ModelRes *modelRes;
     NNSG3dResFileHeader *resFile;
     NNSG3dResTex *tex;
     NNSG3dResMdlSet *mdlSet;
@@ -122,7 +122,7 @@ void UpdateModelLoader(struct ModelLoader *loader) {
                     if (modelRes == NULL) {
                         continue;
                     }
-                    resFile = modelRes->mUnk_08;
+                    resFile = modelRes->mResFile;
                     tex = NNS_G3dGetTex(resFile);
                     if (tex != NULL) {
                         texSize = NNS_G3dTexGetRequiredSize(tex);

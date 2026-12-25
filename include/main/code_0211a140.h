@@ -17,7 +17,7 @@ struct OptionTopScene;
 struct ItemTierWeights;
 struct ItemPickTotals;
 struct ItemPickEntry;
-struct Unk0214a3d0;
+struct ItemPhysicsParams;
 struct ItemViewAxisXValues;
 struct ItemViewAxisYValues;
 struct ItemViewAxisZValues;
@@ -72,5 +72,5 @@ extern const struct ItemTierWeights gPickItemTierWeights[];
 extern struct ItemView3d *gItemView3d;
 
 void ApplyItemPhysicsParams(s32 tableIndex, struct ItemObject *item);
-struct Unk0214a3d0 *GetItemPhysicsParams(s32 tableIndex);
+struct ItemPhysicsParams *GetItemPhysicsParams(s32 tableIndex);
 const struct ItemPickEntry *PickRandomItem(s32 statValue, s32 useFirstColumns, s32 source);

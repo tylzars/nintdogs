@@ -72,7 +72,7 @@ void EnterDogState783(struct DogObject *dog) {
     GetDogViewSpot(dog, &dog->mMoveTargetPos, NULL);
     z = dog->mMoveTargetPos.z;
     x = dog->mMoveTargetPos.x;
-    fieldRadius = gField->mUnk_0c;
+    fieldRadius = gField->mRadius;
     scale = DivideUnlessZero(fieldRadius - DOG_FIELD_EDGE_MARGIN,
                              FX_Sqrt(MUL_FIXED12_ROUNDED(x, x) + MUL_FIXED12_ROUNDED(z, z)));
     targetX = dog->mMoveTargetPos.x;
@@ -98,7 +98,7 @@ void EnterDogState784(struct DogObject *dog) {
     GetDogViewSpot(dog, &dog->mMoveTargetPos, NULL);
     z = dog->mMoveTargetPos.z;
     x = dog->mMoveTargetPos.x;
-    fieldRadius = gField->mUnk_0c;
+    fieldRadius = gField->mRadius;
     scale = DivideUnlessZero(fieldRadius - DOG_FIELD_EDGE_MARGIN,
                              FX_Sqrt(MUL_FIXED12_ROUNDED(x, x) + MUL_FIXED12_ROUNDED(z, z)));
     targetX = dog->mMoveTargetPos.x;
@@ -124,7 +124,7 @@ void EnterDogState785(struct DogObject *dog) {
     GetDogViewSpot(dog, &dog->mMoveTargetPos, NULL);
     z = dog->mMoveTargetPos.z;
     x = dog->mMoveTargetPos.x;
-    fieldRadius = gField->mUnk_0c;
+    fieldRadius = gField->mRadius;
     scale = DivideUnlessZero(fieldRadius - DOG_FIELD_EDGE_MARGIN,
                              FX_Sqrt(MUL_FIXED12_ROUNDED(x, x) + MUL_FIXED12_ROUNDED(z, z)));
     targetX = dog->mMoveTargetPos.x;
@@ -150,7 +150,7 @@ void EnterDogState786(struct DogObject *dog) {
     GetDogViewSpot(dog, &dog->mMoveTargetPos, NULL);
     z = dog->mMoveTargetPos.z;
     x = dog->mMoveTargetPos.x;
-    fieldRadius = gField->mUnk_0c;
+    fieldRadius = gField->mRadius;
     scale = DivideUnlessZero(fieldRadius - DOG_FIELD_EDGE_MARGIN,
                              FX_Sqrt(MUL_FIXED12_ROUNDED(x, x) + MUL_FIXED12_ROUNDED(z, z)));
     targetX = dog->mMoveTargetPos.x;

@@ -112,27 +112,27 @@ const struct ItemPickEntry *PickRandomItem(s32 statValue, s32 useFirstColumns, s
     return NULL;
 }
 
-struct Unk0214a3d0 *GetItemPhysicsParams(s32 tableIndex) {
+struct ItemPhysicsParams *GetItemPhysicsParams(s32 tableIndex) {
     return &gItemPhysicsParams[tableIndex];
 }
 
 void ApplyItemPhysicsParams(s32 tableIndex, struct ItemObject *item) {
-    struct Unk0214a3d0 *params;
+    struct ItemPhysicsParams *params;
     s16 index;
     s32 value;
 
     params = &gItemPhysicsParams[tableIndex];
-    item->mRadius = params->mUnk_1c;
-    item->mHalfExtents = params->mUnk_20;
-    item->mHitRadius = params->mUnk_1c;
-    item->mGripLength = params->mUnk_2c;
-    item->mGripThickness = params->mUnk_14;
-    item->mStatus.mShadowScale = params->mUnk_18;
-    item->mUprightAxis = params->mUnk_60;
-    item->mGripOffsetKind = params->mUnk_64;
-    item->mHoldKind = params->mUnk_68;
+    item->mRadius = params->mRadius;
+    item->mHalfExtents = params->mHalfExtents;
+    item->mHitRadius = params->mRadius;
+    item->mGripLength = params->mGripLength;
+    item->mGripThickness = params->mGripThickness;
+    item->mStatus.mShadowScale = params->mShadowScale;
+    item->mUprightAxis = params->mUprightAxis;
+    item->mGripOffsetKind = params->mGripOffsetKind;
+    item->mHoldKind = params->mHoldKind;
     for (index = 0; index < 6; index++) {
-        value = params->mUnk_30[index];
+        value = params->mFaceThrowRollParams[index];
         item->mFaceWeights[index] = value;
     }
 }

@@ -38,7 +38,7 @@ void SetOwnerProfile(struct OwnerProfile *profile) {
 struct FriendProfile *FindFriendByDogOwner(struct DogSaveData *dog) {
     struct FriendProfile *found;
     s16 i;
-    struct Unk020c8d14 *ownerId;
+    struct ProfileId *ownerId;
     BOOL used;
     struct FriendProfile *entry;
 
@@ -47,11 +47,11 @@ struct FriendProfile *FindFriendByDogOwner(struct DogSaveData *dog) {
     entry = gSaveData->mRecordData->mRecords;
     for (i = 0; i < 0x32; i++, entry++) {
         used = TRUE;
-        if (entry->mUnk_00.mUnk_00.mUnk_00 == 0 && entry->mUnk_00.mUnk_00.mUnk_04 == 0) {
+        if (entry->mUnk_00.mUnk_00.mFirstWord == 0 && entry->mUnk_00.mUnk_00.mSecondWord == 0) {
             used = FALSE;
         }
-        if (used && entry->mUnk_00.mUnk_00.mUnk_00 == ownerId->mUnk_00 &&
-            entry->mUnk_00.mUnk_00.mUnk_04 == ownerId->mUnk_04) {
+        if (used && entry->mUnk_00.mUnk_00.mFirstWord == ownerId->mFirstWord &&
+            entry->mUnk_00.mUnk_00.mSecondWord == ownerId->mSecondWord) {
             found = entry;
             break;
         }
@@ -59,7 +59,7 @@ struct FriendProfile *FindFriendByDogOwner(struct DogSaveData *dog) {
     return found;
 }
 
-struct FriendProfile *FindFriendByUnlock(struct Unk020ce1d4 *unlock) {
+struct FriendProfile *FindFriendByUnlock(struct UnlockEntry *unlock) {
     struct FriendProfile *found;
     s16 i;
     BOOL used;
@@ -69,11 +69,11 @@ struct FriendProfile *FindFriendByUnlock(struct Unk020ce1d4 *unlock) {
     entry = gSaveData->mRecordData->mRecords;
     for (i = 0; i < 0x32; i++, entry++) {
         used = TRUE;
-        if (entry->mUnk_00.mUnk_00.mUnk_00 == 0 && entry->mUnk_00.mUnk_00.mUnk_04 == 0) {
+        if (entry->mUnk_00.mUnk_00.mFirstWord == 0 && entry->mUnk_00.mUnk_00.mSecondWord == 0) {
             used = FALSE;
         }
-        if (used && entry->mUnk_00.mUnk_00.mUnk_00 == unlock->mUnk_00.mUnk_00 &&
-            entry->mUnk_00.mUnk_00.mUnk_04 == unlock->mUnk_00.mUnk_04) {
+        if (used && entry->mUnk_00.mUnk_00.mFirstWord == unlock->mSenderId.mFirstWord &&
+            entry->mUnk_00.mUnk_00.mSecondWord == unlock->mSenderId.mSecondWord) {
             found = entry;
             break;
         }
@@ -298,26 +298,26 @@ static inline void SetItemKey(struct ItemKey *key, s16 kind, s16 itemId) {
     key->mItemId = itemId;
 }
 
-static inline void SetUnlock(struct Unk020ce1d4 *unlock, struct Unk020c8d14 *sender, const u8 *mac, s32 state,
+static inline void SetUnlock(struct UnlockEntry *unlock, struct ProfileId *sender, const u8 *mac, s32 state,
                              s32 index) {
     s32 i;
     volatile u16 zero;
 
     if (sender) {
-        unlock->mUnk_00 = *sender;
+        unlock->mSenderId = *sender;
     } else {
         zero = 0;
         MIi_CpuClear16(zero, unlock, 8);
     }
     for (i = 0; i < 6; i = (s16) (i + 1)) {
         if (mac) {
-            unlock->mUnk_08[i] = mac[i];
+            unlock->mSenderMac[i] = mac[i];
         } else {
-            unlock->mUnk_08[i] = 0;
+            unlock->mSenderMac[i] = 0;
         }
     }
-    unlock->mUnk_0e = state;
-    unlock->mUnk_0f = index;
+    unlock->mSource = state;
+    unlock->mItemIndex = index;
 }
 
 void AddTrainerPoints(s32 amount) {
@@ -331,7 +331,7 @@ void AddTrainerPoints(s32 amount) {
     s32 limit;
     s16 level;
     const struct ItemKey *key;
-    struct Unk020ce1d4 *unlock;
+    struct UnlockEntry *unlock;
     struct ItemKey itemKey;
     enum { func_020ce8e0_enum } sender;
     u8 *mac;
@@ -365,10 +365,10 @@ void AddTrainerPoints(s32 amount) {
                 key = &data_02131554[index];
                 unlock = &registry->mUnlocks[index];
                 do {
-                    if (index < 0x14 && key->mKind != -1 && unlock->mUnk_0e == 0) {
+                    if (index < 0x14 && key->mKind != -1 && unlock->mSource == 0) {
                         sender = 0;
                         mac = NULL;
-                        SetUnlock(unlock, (struct Unk020c8d14 *) sender, mac, 2, index);
+                        SetUnlock(unlock, (struct ProfileId *) sender, mac, 2, index);
                         SetItemKey(&itemKey, key->mKind, key->mItemId);
                         AddItem(&itemKey, 1);
                     }

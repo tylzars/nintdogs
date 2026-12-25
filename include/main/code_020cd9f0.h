@@ -8,10 +8,10 @@
 struct FriendProfile;
 struct WalkNpcEntry;
 struct Unk020ce174;
-struct Unk020c8d14;
+struct ProfileId;
 struct FriendDog;
 struct RegistrySaveData;
-struct Unk020ce1d4;
+struct UnlockEntry;
 struct OptionSettings;
 struct DogSaveData;
 struct ItemKey;

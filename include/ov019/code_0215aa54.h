@@ -9,7 +9,7 @@
 
 struct View3d;
 struct Motion;
-struct Unk020ca3a8;
+struct ModelRes;
 struct TouchPointCopy;
 struct TestItem;
 struct TestRoomObjects;
@@ -32,11 +32,11 @@ extern void (*gAssemblyBallUpdateFuncs[])();
 extern void (*gTestItemSetupFuncs[])();
 extern void (*gTestItemEnterFuncs[])();
 extern void (*gTestItemUpdateFuncs[])();
-extern struct Unk020ca3a8 *gTestRoomShadowModelRes;
-extern struct Unk020ca3a8 *gTestRoomHoopModelRes;
-extern struct Unk020ca3a8 *gTestRoomDominoModelRes;
-extern struct Unk020ca3a8 *gTestRoomCubeModelRes;
-extern struct Unk020ca3a8 *gTestRoomBallModelRes;
+extern struct ModelRes *gTestRoomShadowModelRes;
+extern struct ModelRes *gTestRoomHoopModelRes;
+extern struct ModelRes *gTestRoomDominoModelRes;
+extern struct ModelRes *gTestRoomCubeModelRes;
+extern struct ModelRes *gTestRoomBallModelRes;
 
 BOOL IsTouchNearPoint(struct TestRoomControl *control, Vec3 *point, s32 maxDistanceSq);
 void GetTouchFloorPoint(struct TestRoomControl *control, Vec3 *out);
@@ -363,7 +363,7 @@ struct TestRoomWork {
 };
 
 extern void (*gNoItemEnterFuncs[])();
-extern struct Unk020ca3a8 *gTestRoomModelRes;
+extern struct ModelRes *gTestRoomModelRes;
 extern struct TestRoomWork *gTestRoom;
 extern struct TestRoomObjects gTestRoomObjects;
 

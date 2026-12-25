@@ -253,7 +253,7 @@ struct ModelObjectSlot;
 struct ItemObject;
 struct ItemManager;
 struct ModelLoader;
-struct Unk020ca3a8;
+struct ModelRes;
 
 struct ModelArchiveSlot {
     /* 00 */ FSFile mFile;
@@ -266,7 +266,7 @@ struct ModelSlot {
     /* 2 */ u16 mUnk_02;
     /* 4 */ char *mModelName;
     /* 8 */ NNSG3dResFileHeader *mResFile;
-    /* c */ struct Unk020ca3a8 *mModelRes;
+    /* c */ struct ModelRes *mModelRes;
 };
 
 struct ModelObjectSlot {

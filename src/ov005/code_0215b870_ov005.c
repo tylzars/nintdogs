@@ -31,11 +31,11 @@ void UpdateDogTouchMoveCounters(struct DogObject *dog, Vec3 *point, s32 factor) 
     Vec3 lineEnd;
 
     if ((data_02159e94->mTouch.mFlags & 1) == 0) {
-        dog->mCounters.mUnk_1a++;
+        dog->mCounters.mNoTouchFrames++;
     } else {
-        dog->mCounters.mUnk_1a = 0;
+        dog->mCounters.mNoTouchFrames = 0;
     }
-    dog->mCounters.mUnk_1c++;
+    dog->mCounters.mOffPointFrames++;
     if (IsTouchCounterItemCategory10(data_02159e94->mItemIndex) != 0) {
         item = GetItemOrNull_inline2(data_02159e94->mItemIndex);
         if (item && GetShowerSprayLine(item, &lineStart, &lineEnd) != 0) {
@@ -43,7 +43,7 @@ void UpdateDogTouchMoveCounters(struct DogObject *dog, Vec3 *point, s32 factor) 
             sizeB = GetDogScale(dog);
             if (MeasureSquaredDistanceToLine(point, &lineStart, &lineEnd) <
                 MulFixedRounded_inline(MulFixedRounded_inline(sizeB, sizeA), factor)) {
-                dog->mCounters.mUnk_1c = 0;
+                dog->mCounters.mOffPointFrames = 0;
             }
         }
     }
@@ -57,29 +57,29 @@ void UpdateDogTouchMoveCounters(struct DogObject *dog, Vec3 *point, s32 factor) 
         moveX = -moveX;
     }
     if (moveX + moveY > 2) {
-        dog->mCounters.mUnk_1e++;
+        dog->mCounters.mTouchMoveLevel++;
         return;
     }
-    timer = dog->mCounters.mUnk_1e;
+    timer = dog->mCounters.mTouchMoveLevel;
     if (timer != 0) {
-        dog->mCounters.mUnk_1e = timer - 1;
+        dog->mCounters.mTouchMoveLevel = timer - 1;
     }
 }
 
 BOOL UpdateDogLookAndTouch(struct DogObject *dog) {
     s32 lookMode;
     u16 roll;
-    struct Unk0200c360 *target;
+    struct WanderPoint *target;
     BOOL stateSet;
 
     GetTouchTargetPos(gDogFieldControl, &dog->mLookTargetPos);
     if ((data_02159e94->mTouch.mFlags & 1) == 0) {
-        dog->mCounters.mUnk_1a++;
+        dog->mCounters.mNoTouchFrames++;
     } else {
-        dog->mCounters.mUnk_1a = 0;
+        dog->mCounters.mNoTouchFrames = 0;
     }
-    dog->mCounters.mUnk_1c = 1;
-    dog->mCounters.mUnk_1e = 0;
+    dog->mCounters.mOffPointFrames = 1;
+    dog->mCounters.mTouchMoveLevel = 0;
     dog->mUnk_488++;
     if (IsTouchCounterItemCategory10(data_02159e94->mItemIndex) == 0 || (dog->mStep = dog->mStep + 1) > 0x12c) {
         lookMode = dog->mLookMode;

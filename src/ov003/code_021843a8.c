@@ -325,8 +325,8 @@ void UpdateDogState445(struct DogObject *dog) {
     isAnimEnd = IsDogLayerAnimAtEnd(dog, 1);
     touchedSpot = GetDogTouchedSpot(dog);
     UpdateDogTapCameraReset(dog, touchedSpot);
-    dog->mCounters.mUnk_1c = 1;
-    dog->mCounters.mUnk_1e = 0;
+    dog->mCounters.mOffPointFrames = 1;
+    dog->mCounters.mTouchMoveLevel = 0;
     if (touchedSpot != 0) {
         dog->mUnk_b9 = TRUE;
     } else {
@@ -345,8 +345,8 @@ void UpdateDogState446(struct DogObject *dog) {
     isAnimEnd = IsDogLayerAnimAtEnd(dog, 1);
     touchedSpot = GetDogTouchedSpot(dog);
     UpdateDogTapCameraReset(dog, touchedSpot);
-    dog->mCounters.mUnk_1c = 1;
-    dog->mCounters.mUnk_1e = 0;
+    dog->mCounters.mOffPointFrames = 1;
+    dog->mCounters.mTouchMoveLevel = 0;
     if (touchedSpot != 0) {
         dog->mUnk_b9 = TRUE;
     } else {
@@ -365,8 +365,8 @@ void UpdateDogState447(struct DogObject *dog) {
     isAnimEnd = IsDogLayerAnimAtEnd(dog, 1);
     touchedSpot = GetDogTouchedSpot(dog);
     UpdateDogTapCameraReset(dog, touchedSpot);
-    dog->mCounters.mUnk_1c = 1;
-    dog->mCounters.mUnk_1e = 0;
+    dog->mCounters.mOffPointFrames = 1;
+    dog->mCounters.mTouchMoveLevel = 0;
     if (touchedSpot != 0) {
         dog->mUnk_b9 = TRUE;
     } else {
@@ -385,8 +385,8 @@ void UpdateDogState448(struct DogObject *dog) {
     isAnimEnd = IsDogAnimAtEnd(dog);
     touchedSpot = GetDogTouchedSpot(dog);
     UpdateDogTapCameraReset(dog, touchedSpot);
-    dog->mCounters.mUnk_1c = 1;
-    dog->mCounters.mUnk_1e = 0;
+    dog->mCounters.mOffPointFrames = 1;
+    dog->mCounters.mTouchMoveLevel = 0;
     if (touchedSpot != 0) {
         dog->mUnk_b9 = TRUE;
     } else {
@@ -405,8 +405,8 @@ void UpdateDogState449(struct DogObject *dog) {
     isAnimEnd = IsDogLayerAnimAtEnd(dog, 1);
     touchedSpot = GetDogTouchedSpot(dog);
     UpdateDogTapCameraReset(dog, touchedSpot);
-    dog->mCounters.mUnk_1c = 1;
-    dog->mCounters.mUnk_1e = 0;
+    dog->mCounters.mOffPointFrames = 1;
+    dog->mCounters.mTouchMoveLevel = 0;
     if (touchedSpot != 0) {
         dog->mUnk_b9 = TRUE;
     } else {
@@ -425,8 +425,8 @@ void UpdateDogState450(struct DogObject *dog) {
     isAnimEnd = IsDogAnimAtEnd(dog);
     touchedSpot = GetDogTouchedSpot(dog);
     UpdateDogTapCameraReset(dog, touchedSpot);
-    dog->mCounters.mUnk_1c = 1;
-    dog->mCounters.mUnk_1e = 0;
+    dog->mCounters.mOffPointFrames = 1;
+    dog->mCounters.mTouchMoveLevel = 0;
     if (touchedSpot != 0) {
         dog->mUnk_b9 = TRUE;
     } else {

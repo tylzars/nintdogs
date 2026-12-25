@@ -5,7 +5,7 @@
 #include "code_02007de4.h"
 
 struct FieldCamera;
-struct Unk020b8774B;
+struct CameraView;
 struct CameraOrbitAngles;
 struct CameraPathKey;
 struct WalkCamera;
@@ -19,7 +19,7 @@ struct CameraOrbitAngles {
 };
 
 struct CameraPathKey {
-    /* 00 */ struct Unk020b8774B mView;
+    /* 00 */ struct CameraView mView;
     /* 28 */ s32 mFrameCount;
 };
 

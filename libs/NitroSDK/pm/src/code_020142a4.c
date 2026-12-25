@@ -1277,7 +1277,7 @@ void EnterDogState599(struct DogObject *dogArg) {
     func_02025ba0(dogArg);
     mode = gFieldSetup->mUnk_00;
     if (mode == 0xc || mode == 0x8003) {
-        entryIndex = PickRandomBelow_inline(gMapToolData->mUnk_20[0xb].mUnk_02);
+        entryIndex = PickRandomBelow_inline(gMapToolData->mUnk_20[0xb].mCount);
         entry = GetMapToolEntry(0xb, entryIndex);
         if (entry != NULL) {
             dogArg->mMoveTargetPos = entry->mUnk_08;
@@ -4220,7 +4220,7 @@ void UpdateDogSubPoseCondition4(struct DogObject *dog, s32 subPose) {
     s32 statShortfall;
     s32 waitedFrames;
 
-    dog->mCounters.mUnk_08++;
+    dog->mCounters.mCondition4Frames++;
     heldItem = GetDogHeldItem(dog);
     if (heldItem) {
         SetDogNextAnim(dog, 2, 1);
@@ -4247,7 +4247,7 @@ void UpdateDogSubPoseCondition4(struct DogObject *dog, s32 subPose) {
               : TryStartDogAction(dog, subPose, FALSE) != 0 ? TRUE
                                                             : SetDogSubPoseActionState(dog, (s16) subPose) != 0;
     if (handled != 0) {
-        dog->mCounters.mUnk_08 = 0;
+        dog->mCounters.mCondition4Frames = 0;
         return;
     }
     if (dog->mStateFrames > 0x12c) {
@@ -4257,11 +4257,11 @@ void UpdateDogSubPoseCondition4(struct DogObject *dog, s32 subPose) {
         }
     }
     statShortfall = 0x2710 - GetDogStat(dog, 0);
-    waitedFrames = dog->mCounters.mUnk_08;
+    waitedFrames = dog->mCounters.mCondition4Frames;
     if (waitedFrames <= statShortfall >> 2) {
         return;
     }
-    dog->mCounters.mUnk_08 = 0;
+    dog->mCounters.mCondition4Frames = 0;
     SetDogStat(dog, 0, 0x2710);
     SetDogState(dog, (s16) (subPose + 0x4c));
 }
@@ -4270,7 +4270,7 @@ void UpdateDogSubPoseCondition5(struct DogObject *dog, s32 subPose) {
     s32 eventTaken;
     s32 handled;
 
-    dog->mCounters.mUnk_06++;
+    dog->mCounters.mCondition5Frames++;
     eventTaken = TryDogHeldItemEvent_inline(dog);
     handled = eventTaken != 0                               ? TRUE
               : TryStartDogAction(dog, subPose, FALSE) != 0 ? TRUE
@@ -4281,11 +4281,11 @@ void UpdateDogSubPoseCondition5(struct DogObject *dog, s32 subPose) {
             dog->mUnk_b8 = 0;
         }
         AddDogStat(dog, 2, 0xfffff448);
-        dog->mCounters.mUnk_04 = 0xa;
-        dog->mCounters.mUnk_06 = 0;
-    } else if (dog->mCounters.mUnk_06 > 0x8ca0) {
-        dog->mCounters.mUnk_04 = 0x3c;
-        dog->mCounters.mUnk_06 = 0;
+        dog->mCounters.mAfterCondition5Timer = 0xa;
+        dog->mCounters.mCondition5Frames = 0;
+    } else if (dog->mCounters.mCondition5Frames > 0x8ca0) {
+        dog->mCounters.mAfterCondition5Timer = 0x3c;
+        dog->mCounters.mCondition5Frames = 0;
         SetDogState(dog, (s16) (subPose + 0x4c));
     } else if (dog->mStateFrames > 0x12c && PickRandomBelow_inline(0x64) == 0) {
         PickDogSubPoseConditionState(dog, (s16) subPose);
@@ -4632,7 +4632,7 @@ void RewardDogCommandedTrick(struct DogObject *dog, s32 petKind) {
     trickRecord->mCount += 0x32;
     dog->mIsTrickCommanded = FALSE;
     dog->mCommandTrickIndex = -1;
-    dog->mCounters.mUnk_18 = 0;
+    dog->mCounters.mCommandTimer = 0;
 }
 
 struct FieldControl *gDogFieldControl = NULL;

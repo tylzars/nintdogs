@@ -27,7 +27,7 @@ struct ContestRecord;
 struct FriendSaveData;
 struct VoiceSaveData;
 struct RegistrySaveData;
-struct Unk020ce1d4;
+struct UnlockEntry;
 struct OptionSettings;
 struct FriendProfile;
 struct DogSaveData;
@@ -87,7 +87,7 @@ struct RegistrySaveData {
     /* 0b4 */ struct Unk020ce174 mWalkData;
     /* 0f8 */ struct ContestRecord mContestRecords[3][4];
     /* 248 */ struct OwnedItem mItems[0xc8];
-    /* 568 */ struct Unk020ce1d4 mUnlocks[0x14];
+    /* 568 */ struct UnlockEntry mUnlocks[0x14];
     /* 6a8 */ s32 mUnk_6a8;
     /* 6ac */ u8 pad_6ac[0x2];
     /* 6ae */ u16 mDirtyFlags;

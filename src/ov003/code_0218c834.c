@@ -1075,7 +1075,7 @@ void UpdateDogState953(struct DogObject *dog) {
 
 void UpdateDogState954(struct DogObject *dog) {
     s32 distance;
-    struct Unk020b89fc *dogCamera;
+    struct DogCamera *dogCamera;
 
     distance = MoveDogTowardCamera(dog);
     SetDogBaseAnimByScore(dog, GetDogSkill(dog, 4));
@@ -1090,13 +1090,13 @@ void UpdateDogState954(struct DogObject *dog) {
         return;
     }
     dogCamera = &GetFieldCamera()->mDogCamera;
-    dogCamera->mUnk_6c = 0;
+    dogCamera->mIsHeld = 0;
     SetDogState(dog, 0x413);
 }
 
 void UpdateDogState955(struct DogObject *dog) {
     s32 distance;
-    struct Unk020b89fc *dogCamera;
+    struct DogCamera *dogCamera;
 
     distance = MoveDogTowardCamera(dog);
     SetDogBaseAnimByScore(dog, GetDogSkill(dog, 4));
@@ -1111,13 +1111,13 @@ void UpdateDogState955(struct DogObject *dog) {
         return;
     }
     dogCamera = &GetFieldCamera()->mDogCamera;
-    dogCamera->mUnk_6c = 0;
+    dogCamera->mIsHeld = 0;
     SetDogState(dog, 0x413);
 }
 
 void UpdateDogState956(struct DogObject *dog) {
     s32 distance;
-    struct Unk020b89fc *dogCamera;
+    struct DogCamera *dogCamera;
 
     distance = MoveDogTowardCamera(dog);
     SetDogBaseAnimByScore(dog, GetDogSkill(dog, 4));
@@ -1132,13 +1132,13 @@ void UpdateDogState956(struct DogObject *dog) {
         return;
     }
     dogCamera = &GetFieldCamera()->mDogCamera;
-    dogCamera->mUnk_6c = 0;
+    dogCamera->mIsHeld = 0;
     SetDogState(dog, 0x413);
 }
 
 void UpdateDogState957(struct DogObject *dog) {
     s32 distance;
-    struct Unk020b89fc *dogCamera;
+    struct DogCamera *dogCamera;
 
     distance = MoveDogTowardCamera(dog);
     SetDogBaseAnimByScore(dog, GetDogSkill(dog, 4));
@@ -1153,13 +1153,13 @@ void UpdateDogState957(struct DogObject *dog) {
         return;
     }
     dogCamera = &GetFieldCamera()->mDogCamera;
-    dogCamera->mUnk_6c = 0;
+    dogCamera->mIsHeld = 0;
     SetDogState(dog, 0x413);
 }
 
 void UpdateDogState958(struct DogObject *dog) {
     s32 distance;
-    struct Unk020b89fc *dogCamera;
+    struct DogCamera *dogCamera;
 
     distance = MoveDogTowardCamera(dog);
     SetDogBaseAnimByScore(dog, GetDogSkill(dog, 4));
@@ -1174,13 +1174,13 @@ void UpdateDogState958(struct DogObject *dog) {
         return;
     }
     dogCamera = &GetFieldCamera()->mDogCamera;
-    dogCamera->mUnk_6c = 0;
+    dogCamera->mIsHeld = 0;
     SetDogState(dog, 0x413);
 }
 
 void UpdateDogState959(struct DogObject *dog) {
     s32 distance;
-    struct Unk020b89fc *dogCamera;
+    struct DogCamera *dogCamera;
 
     distance = MoveDogTowardCamera(dog);
     SetDogBaseAnimByScore(dog, GetDogSkill(dog, 4));
@@ -1195,7 +1195,7 @@ void UpdateDogState959(struct DogObject *dog) {
         return;
     }
     dogCamera = &GetFieldCamera()->mDogCamera;
-    dogCamera->mUnk_6c = 0;
+    dogCamera->mIsHeld = 0;
     SetDogState(dog, 0x413);
 }
 
@@ -4534,8 +4534,8 @@ void UpdateDogJoinQueueState(struct DogObject *dog) {
 void UpdateDogLeadQueueState(struct DogObject *dog) {
     struct Unkov006_0215e870 *entry;
     struct Unk0214da7c *mapData;
-    struct Unk0200cfc8Z *path;
-    struct Unk0200cfc8X *point;
+    struct MapToolPath *path;
+    struct MapToolPoint *point;
     s32 distanceSquared;
     struct DogGaitLevels gaitLevels;
 
@@ -4543,13 +4543,13 @@ void UpdateDogLeadQueueState(struct DogObject *dog) {
     if (entry != NULL) {
         mapData = gMapToolData;
         path = mapData->mUnk_18 + (s16) entry->mUnk_20;
-        if (path != NULL && (point = mapData->mUnk_1c + (s16) (path->mUnk_00 + dog->mStep)) != NULL) {
-            dog->mMoveTargetPos = point->mUnk_00;
+        if (path != NULL && (point = mapData->mUnk_1c + (s16) (path->mFirstPointIndex + dog->mStep)) != NULL) {
+            dog->mMoveTargetPos = point->mPos;
             SetDogFaceTargetAhead(dog);
             distanceSquared = UpdateDogWalkToTarget(dog, 0x102);
             if (distanceSquared < GetDogBodySize(dog) << 6) {
                 dog->mStep++;
-                if (dog->mStep >= path->mUnk_02) {
+                if (dog->mStep >= path->mPointCount) {
                     dog->mStep = 0;
                 }
             }

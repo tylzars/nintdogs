@@ -5,12 +5,12 @@
 #include "code_02007de4.h"
 
 struct DogObject;
-struct Unk020b8774B;
+struct CameraView;
 struct Motion;
 struct SoundEmitter;
 struct ItemObject;
 struct ItemHeldParams;
-struct Unk020b89fc;
+struct DogCamera;
 
 extern s32 gDogTargetHeightScale;
 extern s32 gDogTargetFrontScale;

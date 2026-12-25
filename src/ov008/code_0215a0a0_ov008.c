@@ -62,7 +62,7 @@ struct OrbitCamera *CreateWinkViewerCamera(s32 *heap) {
     return camera;
 }
 
-void UpdateWinkViewerModel(struct Unkov008_0215a444 *model) {
+void UpdateWinkViewerModel(struct ViewerDog *model) {
     s32 oldAnmIndex;
     s32 anmIndex;
     void *anm;
@@ -80,14 +80,14 @@ void UpdateWinkViewerModel(struct Unkov008_0215a444 *model) {
     Vec3 upAxis;
     Vec3 sideAxis;
 
-    oldAnmIndex = model->mUnk_88;
+    oldAnmIndex = model->mAnmKind;
     if ((u16) (gKeyState.mPressed & 0x40) != 0) {
-        model->mUnk_88 = oldAnmIndex + 1;
+        model->mAnmKind = oldAnmIndex + 1;
     }
     if ((u16) (gKeyState.mPressed & 0x80) != 0) {
-        model->mUnk_88--;
+        model->mAnmKind--;
     }
-    anmIndex = model->mUnk_88;
+    anmIndex = model->mAnmKind;
     if (oldAnmIndex != anmIndex) {
         anm = NULL;
         switch (anmIndex) {
@@ -103,28 +103,28 @@ void UpdateWinkViewerModel(struct Unkov008_0215a444 *model) {
                 anm = gWinkViewer->mWalkAnm;
                 break;
         }
-        SetModelNsbcaAnim(&model->mUnk_00, anm);
+        SetModelNsbcaAnim(&model->mModelObject, anm);
     }
     if ((u16) (gKeyState.mDown & 0x20) != 0) {
-        model->mUnk_00.mPos.x -= 0x200;
+        model->mModelObject.mPos.x -= 0x200;
     }
     if ((u16) (gKeyState.mDown & 0x10) != 0) {
-        model->mUnk_00.mPos.x += 0x200;
+        model->mModelObject.mPos.x += 0x200;
     }
-    frontZ = model->mUnk_00.mModelMtx.mRows[2].z;
-    frontY = model->mUnk_00.mModelMtx.mRows[2].y;
+    frontZ = model->mModelObject.mModelMtx.mRows[2].z;
+    frontY = model->mModelObject.mModelMtx.mRows[2].y;
     turnKey = (gKeyState.mDown & 0x200) << 0x10;
-    frontAxis.x = model->mUnk_00.mModelMtx.mRows[2].x;
+    frontAxis.x = model->mModelObject.mModelMtx.mRows[2].x;
     frontAxis.y = frontY;
     frontAxis.z = frontZ;
-    upZ = model->mUnk_00.mModelMtx.mRows[1].z;
-    upY = model->mUnk_00.mModelMtx.mRows[1].y;
-    upAxis.x = model->mUnk_00.mModelMtx.mRows[1].x;
+    upZ = model->mModelObject.mModelMtx.mRows[1].z;
+    upY = model->mModelObject.mModelMtx.mRows[1].y;
+    upAxis.x = model->mModelObject.mModelMtx.mRows[1].x;
     upAxis.y = upY;
     upAxis.z = upZ;
-    sideZ = model->mUnk_00.mModelMtx.mRows[0].z;
-    sideY = model->mUnk_00.mModelMtx.mRows[0].y;
-    sideAxis.x = model->mUnk_00.mModelMtx.mRows[0].x;
+    sideZ = model->mModelObject.mModelMtx.mRows[0].z;
+    sideY = model->mModelObject.mModelMtx.mRows[0].y;
+    sideAxis.x = model->mModelObject.mModelMtx.mRows[0].x;
     sideAxis.y = sideY;
     sideAxis.z = sideZ;
     if (turnKey >> 0x10 != 0) {
@@ -139,24 +139,24 @@ void UpdateWinkViewerModel(struct Unkov008_0215a444 *model) {
     sideRef = &sideAxis;
     NormalizeAndGetLength(sideRef, sideRef);
     VEC_CrossProduct(&sideAxis, &upAxis, &frontAxis);
-    model->mUnk_00.mModelMtx.mRows[0].x = sideAxis.x;
-    model->mUnk_00.mModelMtx.mRows[0].y = sideAxis.y;
-    model->mUnk_00.mModelMtx.mRows[0].z = sideAxis.z;
-    model->mUnk_00.mModelMtx.mRows[1].x = upAxis.x;
-    model->mUnk_00.mModelMtx.mRows[1].y = upAxis.y;
-    model->mUnk_00.mModelMtx.mRows[1].z = upAxis.z;
-    model->mUnk_00.mModelMtx.mRows[2].x = frontAxis.x;
-    model->mUnk_00.mModelMtx.mRows[2].y = frontAxis.y;
-    model->mUnk_00.mModelMtx.mRows[2].z = frontAxis.z;
+    model->mModelObject.mModelMtx.mRows[0].x = sideAxis.x;
+    model->mModelObject.mModelMtx.mRows[0].y = sideAxis.y;
+    model->mModelObject.mModelMtx.mRows[0].z = sideAxis.z;
+    model->mModelObject.mModelMtx.mRows[1].x = upAxis.x;
+    model->mModelObject.mModelMtx.mRows[1].y = upAxis.y;
+    model->mModelObject.mModelMtx.mRows[1].z = upAxis.z;
+    model->mModelObject.mModelMtx.mRows[2].x = frontAxis.x;
+    model->mModelObject.mModelMtx.mRows[2].y = frontAxis.y;
+    model->mModelObject.mModelMtx.mRows[2].z = frontAxis.z;
     UpdateModelAnims(model);
 }
 
 struct View3d *CreateWinkViewerView3d(NNSFndHeapHandle heap) {
-    struct Unk020ca3a8 *emptyRes;
-    struct Unk020ca3a8 *fieldRes;
+    struct ModelRes *emptyRes;
+    struct ModelRes *fieldRes;
     struct View3d *view;
     struct GroupNode *rootNode;
-    struct Unkov008_0215a444 *model;
+    struct ViewerDog *model;
     struct View3dParams view3dParams;
 
     InitG3dManager(heap);
@@ -173,15 +173,15 @@ struct View3d *CreateWinkViewerView3d(NNSFndHeapHandle heap) {
     rootNode = GetView3dNode(view, 0);
     AddChildNode(rootNode, CreateModelObject(heap, 0x88, fieldRes));
     model = CreateModelObject(heap, 0x8c, emptyRes);
-    model->mUnk_88 = 0;
+    model->mAnmKind = 0;
     gWinkViewer->mModel = model;
-    AddChildNode(rootNode, &model->mUnk_00.mNode);
-    SetModelEmission(&model->mUnk_00, 0x2108);
-    CreateModelNsbcaAnims(&model->mUnk_00, heap, 1);
-    CreateModelNsbtpAnims(&model->mUnk_00, heap, 1);
-    SetModelNsbtpAnim(&model->mUnk_00, FindDogKeepEntry(gWinkNsbtpName));
-    model->mUnk_00.mNsbtpAnims->mUnk_00.mUnk_00 = 0;
-    SetNodeUpdateCallback(&model->mUnk_00.mNode, UpdateWinkViewerModel);
+    AddChildNode(rootNode, &model->mModelObject.mNode);
+    SetModelEmission(&model->mModelObject, 0x2108);
+    CreateModelNsbcaAnims(&model->mModelObject, heap, 1);
+    CreateModelNsbtpAnims(&model->mModelObject, heap, 1);
+    SetModelNsbtpAnim(&model->mModelObject, FindDogKeepEntry(gWinkNsbtpName));
+    model->mModelObject.mNsbtpAnims->mUnk_00.mUnk_00 = 0;
+    SetNodeUpdateCallback(&model->mModelObject.mNode, UpdateWinkViewerModel);
     return view;
 }
 

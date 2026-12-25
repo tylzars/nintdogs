@@ -59,9 +59,9 @@ BOOL UpdateDogPoseTouchState(struct DogObject *dog, s32 pose, s32 setState) {
         }
     }
     if (GetDogTouchedSpot(dog) != 0) {
-        dog->mCounters.mUnk_1c = 0;
+        dog->mCounters.mOffPointFrames = 0;
     } else {
-        dog->mCounters.mUnk_1c++;
+        dog->mCounters.mOffPointFrames++;
     }
     touchNow = data_02159e94;
     delta2 = touchNow->mTouchMoveY;
@@ -73,15 +73,15 @@ BOOL UpdateDogPoseTouchState(struct DogObject *dog, s32 pose, s32 setState) {
         delta1 = -delta1;
     }
     if (delta1 + delta2 > 2) {
-        dog->mCounters.mUnk_1e++;
+        dog->mCounters.mTouchMoveLevel++;
     } else {
-        moves = dog->mCounters.mUnk_1e;
+        moves = dog->mCounters.mTouchMoveLevel;
         if (moves != 0) {
-            dog->mCounters.mUnk_1e = moves - 1;
+            dog->mCounters.mTouchMoveLevel = moves - 1;
         }
     }
     dog->mUnk_488++;
-    if (dog->mCounters.mUnk_1c == 0) {
+    if (dog->mCounters.mOffPointFrames == 0) {
         dog->mUnk_b9 = 1;
     } else {
         dog->mUnk_b9 = 0;

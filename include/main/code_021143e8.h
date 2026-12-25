@@ -32,7 +32,7 @@ struct DogAcceRequest {
 struct DogAcceModel {
     /* 0 */ char *mModelName;
     /* 4 */ NNSG3dResFileHeader *mNsbmdFile;
-    /* 8 */ struct Unk020ca3a8 *mModelRes;
+    /* 8 */ struct ModelRes *mModelRes;
 };
 
 struct DogAcceManager {

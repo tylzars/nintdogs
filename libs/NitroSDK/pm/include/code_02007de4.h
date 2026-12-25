@@ -14,7 +14,7 @@
 #include "model_set_and_texture_getters.h"
 
 struct DogObject;
-struct Unk0200c360;
+struct WanderPoint;
 struct Motion;
 struct Unk02081174;
 void SetRandomDogSubAnimOrAngle(struct DogObject *dog, BOOL isRandom);
@@ -121,10 +121,10 @@ void UpdateDogState1151(struct DogObject *dog);
 void func_0200c564(struct DogObject *dog, Vec3 *target);
 void SetMapToolData(void *data);
 void *GetMapToolEntry(s32 group, s32 index);
-struct Unk0200c360 *CreateWanderPoint();
-void AdvanceWanderPoint(struct Unk0200c360 *point);
-s32 IsWanderPointActive(struct Unk0200c360 *point);
-void GetWanderPointPos(struct Unk0200c360 *point, Vec3 *pos);
+struct WanderPoint *CreateWanderPoint();
+void AdvanceWanderPoint(struct WanderPoint *point);
+s32 IsWanderPointActive(struct WanderPoint *point);
+void GetWanderPointPos(struct WanderPoint *point, Vec3 *pos);
 void ComputeMiddleJointPos(Vec3 *out, s32 startX, s32 startY, s32 startZ, s32 endX, s32 endY, s32 endZ, s32 startLength,
                            s32 endLength, s32 bendX, s32 bendY, s32 bendZ);
 s32 MeasureSquaredDistanceToLine(void *point, void *lineStart, void *lineEnd);

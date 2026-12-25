@@ -6,7 +6,7 @@
 #include "code_020bd3bc.h"
 
 struct FieldCamera;
-struct Unk020b89fc;
+struct DogCamera;
 struct WalkCamera;
 struct ItemObject;
 struct ItemPickEntry;

@@ -38,7 +38,7 @@ struct CompeTextScreen *gCompeTextScreen;
 void NopCompeTextCallback(void) {}
 
 void *CreateCompeTextView3d(NNSFndHeapHandle heap) {
-    struct Unk020ca3a8 *modelResource;
+    struct ModelRes *modelResource;
     void *view;
     struct Camera *camera;
     Vec3 *direction;

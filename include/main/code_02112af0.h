@@ -8,7 +8,7 @@ struct Motion;
 struct Unk02081174;
 struct ItemObject;
 struct Unk020b114cB;
-struct Unk020b89fc;
+struct DogCamera;
 struct TrophyWork;
 struct ItemHeldParams;
 struct TrophyHeldParams;

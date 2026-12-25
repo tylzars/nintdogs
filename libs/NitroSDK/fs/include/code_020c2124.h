@@ -5,10 +5,10 @@
 
 struct ItemObject;
 struct ItemPickEntry;
-struct Unk020b89fc;
+struct DogCamera;
 void UpdateItemBoxState(struct ItemObject *item);
 void EmitItemBoxOpenEffects(struct ItemObject *item);
 const struct ItemPickEntry *GetItemBoxContents(struct ItemObject *item);
-void RequestDogCameraChoice(struct Unk020b89fc *camera, s32 choice);
+void RequestDogCameraChoice(struct DogCamera *camera, s32 choice);
 void SetupDiscCompeCamera(void *camera);
-void UpdateDiscCompeCamera(struct Unk020b89fc *camera);
+void UpdateDiscCompeCamera(struct DogCamera *camera);

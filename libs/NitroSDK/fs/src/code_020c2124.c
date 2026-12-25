@@ -93,7 +93,7 @@ const struct ItemPickEntry *GetItemBoxContents(struct ItemObject *item) {
     return *contents;
 }
 
-void RequestDogCameraChoice(struct Unk020b89fc *camera, s32 choice) {
+void RequestDogCameraChoice(struct DogCamera *camera, s32 choice) {
     switch (choice) {
         default:
             return;
@@ -140,7 +140,7 @@ static inline BOOL IsDiscJustCaughtOrDropped_inline(struct ItemObject *item) {
 }
 
 // Picks the shot of the disc competition from what the disc and the dogs do.
-void UpdateDiscCompeCamera(struct Unk020b89fc *camera) {
+void UpdateDiscCompeCamera(struct DogCamera *camera) {
     s32 upDogIndex;
     s32 signalDogIndex;
     struct ItemObject *item;
@@ -164,7 +164,7 @@ void UpdateDiscCompeCamera(struct Unk020b89fc *camera) {
         RequestDogCameraState(camera, 0x12, item->mStatus.mHolderIndex, CAMERA_BLEND_DEFAULT);
         return;
     }
-    if (camera->mUnk_34 == 0x17) {
+    if (camera->mState == 0x17) {
         if (gDiscCameraTimers.mSignalShotTimer == DISC_CAMERA_TIMER_UNSET) {
             gDiscCameraTimers.mSignalShotTimer = 0x3c;
             return;
@@ -179,7 +179,7 @@ void UpdateDiscCompeCamera(struct Unk020b89fc *camera) {
         gDiscCameraTimers.mItemShotTimer = 0x1e;
         return;
     }
-    if (camera->mUnk_34 == 0x16) {
+    if (camera->mState == 0x16) {
         signalDogIndex = GetDogIndexWithSignal2();
         if (signalDogIndex != -1) {
             RequestDogCameraState(camera, 0x17, signalDogIndex, CAMERA_BLEND_DEFAULT);

@@ -24,58 +24,58 @@
 
 #define DOG_CAMERA_IDLE_FRAME_COUNT 0x4b0
 #define DOG_CAMERA_VIEW_FRAME_COUNT 0x4b0
-static inline void ResetDogCameraIdle_inline(struct Unk020b89fc *camera) {
-    struct Unk020bb12c *idle = &camera->mUnk_60;
+static inline void ResetDogCameraIdle_inline(struct DogCamera *camera) {
+    struct DogCameraIdle *idle = &camera->mIdle;
 
-    idle->mUnk_08 = 0;
-    idle->mUnk_00 = DOG_CAMERA_IDLE_FRAME_COUNT;
+    idle->mIsIdle = 0;
+    idle->mIdleTimer = DOG_CAMERA_IDLE_FRAME_COUNT;
 }
 
-void RequestItemCategory12Camera(struct Unk020b89fc *camera) {
+void RequestItemCategory12Camera(struct DogCamera *camera) {
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
     RequestDogCameraState(camera, 3, -1, CAMERA_BLEND_DEFAULT);
 }
 
-void UpdateItemCategory12Camera(struct Unk020b89fc *camera) {
+void UpdateItemCategory12Camera(struct DogCamera *camera) {
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
-    if (camera->mUnk_34 == 2) {
+    if (camera->mState == 2) {
         RequestDogCameraState(camera, 3, -1, CAMERA_BLEND_DEFAULT);
     }
     if ((u16) (gKeyState.mPressed & 0x200) == 0) {
         return;
     }
-    if (camera->mUnk_34 == 3) {
+    if (camera->mState == 3) {
         RequestDogCameraState(camera, 0x1b, -1, CAMERA_BLEND_DEFAULT);
         RequestDogCameraCut(camera);
-    } else if (camera->mUnk_34 == 0x1b) {
+    } else if (camera->mState == 0x1b) {
         RequestDogCameraState(camera, 3, -1, CAMERA_BLEND_DEFAULT);
         RequestDogCameraCut(camera);
     }
 }
 
-void RequestItemCategory11Camera(struct Unk020b89fc *camera) {
+void RequestItemCategory11Camera(struct DogCamera *camera) {
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
     RequestDogCameraState(camera, 0x15, -1, CAMERA_BLEND_DEFAULT);
 }
 
-void UpdateItemCategory11Camera(struct Unk020b89fc *camera) {
+void UpdateItemCategory11Camera(struct DogCamera *camera) {
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
-    if (camera->mUnk_34 == 2) {
+    if (camera->mState == 2) {
         RequestDogCameraState(camera, 0x15, -1, CAMERA_BLEND_DEFAULT);
     }
     if ((u16) (gKeyState.mPressed & 0x200) == 0) {
         return;
     }
-    if (camera->mUnk_34 == 0x15) {
+    if (camera->mState == 0x15) {
         RequestDogCameraState(camera, 0x1c, -1, CAMERA_BLEND_DEFAULT);
         RequestDogCameraCut(camera);
-    } else if (camera->mUnk_34 == 0x1c) {
+    } else if (camera->mState == 0x1c) {
         RequestDogCameraState(camera, 0x15, -1, CAMERA_BLEND_DEFAULT);
         RequestDogCameraCut(camera);
     }
 }
 
-void ResetDogCameraIdle(struct Unk020b89fc *camera) {
+void ResetDogCameraIdle(struct DogCamera *camera) {
     ResetDogCameraIdle_inline(camera);
 }
 
@@ -86,22 +86,22 @@ static inline s32 GetDefaultCameraState_inline(void) {
     return ((category == 0 || category == 1) && IsAnyItemInUse() != 0) ? 3 : 2;
 }
 
-static inline void SetDogCameraIdle_inline(struct Unk020b89fc *camera) {
-    struct Unk020bb12c *idle = &camera->mUnk_60;
+static inline void SetDogCameraIdle_inline(struct DogCamera *camera) {
+    struct DogCameraIdle *idle = &camera->mIdle;
 
-    idle->mUnk_08 = 1;
-    idle->mUnk_04 = 0;
+    idle->mIsIdle = 1;
+    idle->mShotTimer = 0;
 }
 
-void UpdateDogCameraActive(struct Unk020b89fc *camera) {
-    struct Unk020bb12c *idle;
+void UpdateDogCameraActive(struct DogCamera *camera) {
+    struct DogCameraIdle *idle;
     s32 dogIndex;
     s32 state;
 
-    idle = &camera->mUnk_60;
+    idle = &camera->mIdle;
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_INPUT);
     if ((u16) (gKeyState.mPressed & 0xc03) != 0) {
-        switch (camera->mUnk_34) {
+        switch (camera->mState) {
             case 2:
             case 3:
                 dogIndex = FindNextCameraDog(-1);
@@ -112,7 +112,7 @@ void UpdateDogCameraActive(struct Unk020b89fc *camera) {
                 }
                 break;
             case 4:
-                dogIndex = FindNextCameraDog(camera->mUnk_3e);
+                dogIndex = FindNextCameraDog(camera->mDogIndex);
                 if (dogIndex == -1) {
                     PlayCommonSound(0x50);
                     state = GetDefaultCameraState_inline();
@@ -126,27 +126,27 @@ void UpdateDogCameraActive(struct Unk020b89fc *camera) {
                 break;
         }
     }
-    if ((u16) (gKeyState.mPressed & 0x2fff) != 0 || data_02159e94->mHeardIndex != -1 || camera->mUnk_3e != -1) {
-        idle->mUnk_00 = DOG_CAMERA_IDLE_FRAME_COUNT;
+    if ((u16) (gKeyState.mPressed & 0x2fff) != 0 || data_02159e94->mHeardIndex != -1 || camera->mDogIndex != -1) {
+        idle->mIdleTimer = DOG_CAMERA_IDLE_FRAME_COUNT;
     }
-    idle->mUnk_00--;
-    if (idle->mUnk_00 <= 0) {
+    idle->mIdleTimer--;
+    if (idle->mIdleTimer <= 0) {
         SetDogCameraIdle_inline(camera);
     }
 }
 
-void UpdateDogCameraIdle(struct Unk020b89fc *camera) {
-    struct Unk020bb12c *idle;
+void UpdateDogCameraIdle(struct DogCamera *camera) {
+    struct DogCameraIdle *idle;
     s32 random;
     s32 minHeight;
     s32 heightSum;
     s32 state;
     s32 nextState;
 
-    idle = &camera->mUnk_60;
+    idle = &camera->mIdle;
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_FIXED);
-    idle->mUnk_04--;
-    if (idle->mUnk_04 <= 0) {
+    idle->mShotTimer--;
+    if (idle->mShotTimer <= 0) {
         random = rand();
         SetCameraOrbitYaw((u16) (GetCameraOrbitYaw() + 0x8000));
         if (random < 0x2aaa) {
@@ -161,28 +161,28 @@ void UpdateDogCameraIdle(struct Unk020b89fc *camera) {
         state = GetDefaultCameraState_inline();
         RequestDogCameraState(camera, state, -1, CAMERA_BLEND_DEFAULT);
         RequestDogCameraCut(camera);
-        idle->mUnk_04 = DOG_CAMERA_VIEW_FRAME_COUNT;
+        idle->mShotTimer = DOG_CAMERA_VIEW_FRAME_COUNT;
     }
     if ((u16) (gKeyState.mPressed & 0x2fff) == 0 && data_02159e94->mHeardIndex == -1) {
         return;
     }
     ResetDogCameraIdle_inline(camera);
-    if (idle->mUnk_08 != 1) {
+    if (idle->mIsIdle != 1) {
         return;
     }
     nextState = GetDefaultCameraState_inline();
     RequestDogCameraState(camera, nextState, -1, CAMERA_BLEND_DEFAULT);
 }
 
-void SetupDogCameraMode1(struct Unk020b89fc *camera) {
+void SetupDogCameraMode1(struct DogCamera *camera) {
     s32 state;
     s32 category;
 
     ResetDogCameraIdle_inline(camera);
-    camera->mUnk_60.mUnk_08 = 0;
-    if (camera->mUnk_70 != 0) {
-        camera->mUnk_70 = 0;
-        camera->mUnk_6c = 1;
+    camera->mIdle.mIsIdle = 0;
+    if (camera->mFieldViewPending != 0) {
+        camera->mFieldViewPending = 0;
+        camera->mIsHeld = 1;
         RequestDogCameraState(camera, 0x14, -1, CAMERA_BLEND_DEFAULT);
         RequestDogCameraCut(camera);
         FaceCameraOrbitToMapToolEntry();
@@ -190,7 +190,7 @@ void SetupDogCameraMode1(struct Unk020b89fc *camera) {
     }
     state = GetDefaultCameraState_inline();
     RequestDogCameraState(camera, state, -1, CAMERA_BLEND_DEFAULT);
-    camera->mUnk_6c = 0;
+    camera->mIsHeld = 0;
     if (IsAnyItemInUse() == 0) {
         return;
     }
@@ -227,35 +227,35 @@ static inline void *GetDogCameraMode1Item_inline(s32 index) {
     return gItemManager->mItems[index];
 }
 
-void UpdateDogCameraMode1(struct Unk020b89fc *camera) {
-    struct Unk020bb12c *idle;
+void UpdateDogCameraMode1(struct DogCamera *camera) {
+    struct DogCameraIdle *idle;
     void *item;
     s32 state;
     s32 itemIndex;
     s32 targetDog;
 
-    idle = &camera->mUnk_60;
+    idle = &camera->mIdle;
     GetFieldControl(0);
     if ((reg_GX_POWCNT & 0x8000) >> 15 == 0) {
         RequestDogCameraMode(camera, 3);
         return;
     }
     if (GetItemCategory(data_02159e94->mItemId) == 0x11 || GetItemCategory(data_02159e94->mItemId) == 0x12) {
-        camera->mUnk_6c = 0;
+        camera->mIsHeld = 0;
     }
-    if (IsDogActionCameraState_inline(camera->mUnk_34)) {
+    if (IsDogActionCameraState_inline(camera->mState)) {
         SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
         return;
     }
-    if (camera->mUnk_6c == 1) {
+    if (camera->mIsHeld == 1) {
         SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
         if ((u16) (gKeyState.mPressed & 0x2fff) == 0) {
             return;
         }
-        if (camera->mUnk_34 != 0x11) {
+        if (camera->mState != 0x11) {
             return;
         }
-        camera->mUnk_6c = 0;
+        camera->mIsHeld = 0;
         SetCameraOrbitMode(CAMERA_ORBIT_MODE_INPUT);
         state = GetDefaultCameraState_inline();
         RequestDogCameraState(camera, state, -1, CAMERA_BLEND_DEFAULT);
@@ -263,7 +263,7 @@ void UpdateDogCameraMode1(struct Unk020b89fc *camera) {
     }
     itemIndex = data_02159e94->mItemIndex;
     item = GetDogCameraMode1Item_inline(itemIndex);
-    if (camera->mUnk_76 != data_02159e94->mItemId) {
+    if (camera->mPrevItemKind != data_02159e94->mItemId) {
         switch (GetItemCategory(data_02159e94->mItemId)) {
             case 0xb:
                 RequestItemCategory11Camera(camera);
@@ -309,7 +309,7 @@ void UpdateDogCameraMode1(struct Unk020b89fc *camera) {
             ResetDogCameraIdle_inline(camera);
             break;
     }
-    if (idle->mUnk_08 != 0) {
+    if (idle->mIsIdle != 0) {
         UpdateDogCameraIdle(camera);
     } else {
         UpdateDogCameraActive(camera);

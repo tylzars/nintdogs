@@ -175,7 +175,7 @@ s32 gCircleViewFov = 0x14000;
 s32 gTwoDogViewHeightBase = 0x5ec;
 s32 gOrbitViewFov = 0x14000;
 
-static inline void ComputeDogShowView_inline(struct Unk020b8774B *view, Vec3 *eyePos, s32 dogIndex, s32 *fovScalePtr,
+static inline void ComputeDogShowView_inline(struct CameraView *view, Vec3 *eyePos, s32 dogIndex, s32 *fovScalePtr,
                                              s32 *targetScalePtr, s32 *eyeHeightPtr) {
     s32 eyeHeight;
     s32 targetScale;
@@ -189,22 +189,21 @@ static inline void ComputeDogShowView_inline(struct Unk020b8774B *view, Vec3 *ey
     targetScale = *targetScalePtr;
     eyeHeight = *eyeHeightPtr;
     dog = GetDogObject(dogIndex);
-    view->mUnk_00 = *eyePos;
-    view->mUnk_00.y = eyeHeight;
-    GetDogCameraTarget(dog, &view->mUnk_0c);
+    view->mPos = *eyePos;
+    view->mPos.y = eyeHeight;
+    GetDogCameraTarget(dog, &view->mTarget);
     targetSize = GetDogScale(dog);
-    view->mUnk_0c.y = MUL_FIXED12_ROUNDED(targetScale, targetSize);
-    view->mUnk_18.x = 0;
-    view->mUnk_18.y = 0x1000;
-    view->mUnk_18.z = 0;
+    view->mTarget.y = MUL_FIXED12_ROUNDED(targetScale, targetSize);
+    view->mUp.x = 0;
+    view->mUp.y = 0x1000;
+    view->mUp.z = 0;
     fovSize = GetDogScale(dog);
-    angle =
-        ComputeAtanIdx(FX_Div(MUL_FIXED12_ROUNDED(fovScale, fovSize), VEC_Distance(&view->mUnk_0c, &view->mUnk_00)));
-    view->mUnk_24 = (s32) (((s64) angle * 0x1680000 + 0x80000) >> 20);
+    angle = ComputeAtanIdx(FX_Div(MUL_FIXED12_ROUNDED(fovScale, fovSize), VEC_Distance(&view->mTarget, &view->mPos)));
+    view->mFov = (s32) (((s64) angle * 0x1680000 + 0x80000) >> 20);
 }
 
 // Dog camera views 9 to 15: the same framing of the dog, each with its own constants
-void ComputeDogView9(struct Unk020b8774B *view, Vec3 *eyePos, s32 dogIndex) {
+void ComputeDogView9(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
     void *dog;
 
     dog = GetDogObject(dogIndex);
@@ -217,7 +216,7 @@ void ComputeDogView9(struct Unk020b8774B *view, Vec3 *eyePos, s32 dogIndex) {
     }
 }
 
-void ComputeDogView10(struct Unk020b8774B *view, Vec3 *eyePos, s32 dogIndex) {
+void ComputeDogView10(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
     void *dog;
 
     dog = GetDogObject(dogIndex);
@@ -230,7 +229,7 @@ void ComputeDogView10(struct Unk020b8774B *view, Vec3 *eyePos, s32 dogIndex) {
     }
 }
 
-void ComputeDogView11(struct Unk020b8774B *view, Vec3 *eyePos, s32 dogIndex) {
+void ComputeDogView11(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
     void *dog;
 
     dog = GetDogObject(dogIndex);
@@ -243,7 +242,7 @@ void ComputeDogView11(struct Unk020b8774B *view, Vec3 *eyePos, s32 dogIndex) {
     }
 }
 
-void ComputeDogView12(struct Unk020b8774B *view, Vec3 *eyePos, s32 dogIndex) {
+void ComputeDogView12(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
     void *dog;
 
     dog = GetDogObject(dogIndex);
@@ -256,7 +255,7 @@ void ComputeDogView12(struct Unk020b8774B *view, Vec3 *eyePos, s32 dogIndex) {
     }
 }
 
-void ComputeDogView13(struct Unk020b8774B *view, Vec3 *eyePos, s32 dogIndex) {
+void ComputeDogView13(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
     void *dog;
 
     dog = GetDogObject(dogIndex);
@@ -269,7 +268,7 @@ void ComputeDogView13(struct Unk020b8774B *view, Vec3 *eyePos, s32 dogIndex) {
     }
 }
 
-void ComputeDogView14(struct Unk020b8774B *view, Vec3 *eyePos, s32 dogIndex) {
+void ComputeDogView14(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
     void *dog;
 
     dog = GetDogObject(dogIndex);
@@ -282,7 +281,7 @@ void ComputeDogView14(struct Unk020b8774B *view, Vec3 *eyePos, s32 dogIndex) {
     }
 }
 
-void ComputeDogView15(struct Unk020b8774B *view, Vec3 *eyePos, s32 dogIndex) {
+void ComputeDogView15(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
     s32 angle;
     s32 fovSize;
     s32 targetSize;
@@ -295,22 +294,21 @@ void ComputeDogView15(struct Unk020b8774B *view, Vec3 *eyePos, s32 dogIndex) {
     targetScale = gDogView15TargetHeightScale;
     eyeHeight = gDogView15EyeHeight;
     dog = GetDogObject(dogIndex);
-    view->mUnk_00 = *eyePos;
-    view->mUnk_00.y = eyeHeight;
-    GetDogCameraTarget(dog, &view->mUnk_0c);
+    view->mPos = *eyePos;
+    view->mPos.y = eyeHeight;
+    GetDogCameraTarget(dog, &view->mTarget);
     targetSize = GetDogScale(dog);
-    view->mUnk_0c.y = MUL_FIXED12_ROUNDED(targetScale, targetSize);
-    view->mUnk_18.x = 0;
-    view->mUnk_18.y = 0x1000;
-    view->mUnk_18.z = 0;
+    view->mTarget.y = MUL_FIXED12_ROUNDED(targetScale, targetSize);
+    view->mUp.x = 0;
+    view->mUp.y = 0x1000;
+    view->mUp.z = 0;
     fovSize = GetDogScale(dog);
-    angle =
-        ComputeAtanIdx(FX_Div(MUL_FIXED12_ROUNDED(fovScale, fovSize), VEC_Distance(&view->mUnk_0c, &view->mUnk_00)));
-    view->mUnk_24 = (s32) (((s64) angle * 0x1680000 + 0x80000) >> 20);
+    angle = ComputeAtanIdx(FX_Div(MUL_FIXED12_ROUNDED(fovScale, fovSize), VEC_Distance(&view->mTarget, &view->mPos)));
+    view->mFov = (s32) (((s64) angle * 0x1680000 + 0x80000) >> 20);
 }
 
 // Dog show camera views; the constants differ by the dog's breed flag
-void ComputeDogShowView0(struct Unk020b8774B *view, Vec3 *eyePos, s32 dogIndex) {
+void ComputeDogShowView0(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
     void *dog;
 
     dog = GetDogObject(dogIndex);
@@ -323,7 +321,7 @@ void ComputeDogShowView0(struct Unk020b8774B *view, Vec3 *eyePos, s32 dogIndex) 
     }
 }
 
-void ComputeDogShowView2(struct Unk020b8774B *view, Vec3 *eyePos, s32 dogIndex) {
+void ComputeDogShowView2(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
     void *dog;
 
     dog = GetDogObject(dogIndex);
@@ -336,7 +334,7 @@ void ComputeDogShowView2(struct Unk020b8774B *view, Vec3 *eyePos, s32 dogIndex) 
     }
 }
 
-void ComputeDogShowView3(struct Unk020b8774B *view, Vec3 *eyePos, s32 dogIndex) {
+void ComputeDogShowView3(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
     void *dog;
 
     dog = GetDogObject(dogIndex);
@@ -349,7 +347,7 @@ void ComputeDogShowView3(struct Unk020b8774B *view, Vec3 *eyePos, s32 dogIndex) 
     }
 }
 
-void ComputeDogShowView4(struct Unk020b8774B *view, Vec3 *eyePos, s32 dogIndex) {
+void ComputeDogShowView4(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
     void *dog;
 
     dog = GetDogObject(dogIndex);
@@ -362,7 +360,7 @@ void ComputeDogShowView4(struct Unk020b8774B *view, Vec3 *eyePos, s32 dogIndex) 
     }
 }
 
-void ComputeDogShowView1(struct Unk020b8774B *view, Vec3 *eyePos, s32 dogIndex) {
+void ComputeDogShowView1(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
     void *dog;
 
     dog = GetDogObject(dogIndex);
@@ -381,46 +379,46 @@ s32 gRandomItemViewHeight;
 s32 gFixedViewTargetZ;
 
 // Camera that watches an item
-void ComputeItemView(struct Unk020b8774B *view, Vec3 *eyePos, struct ItemObject *item) {
+void ComputeItemView(struct CameraView *view, Vec3 *eyePos, struct ItemObject *item) {
     if (!item) {
         return;
     }
-    view->mUnk_00 = *eyePos;
-    view->mUnk_0c = item->mMotion.mPos;
-    view->mUnk_18.x = 0;
-    view->mUnk_18.y = 0x1000;
-    view->mUnk_18.z = 0;
-    view->mUnk_24 = 0x14000;
+    view->mPos = *eyePos;
+    view->mTarget = item->mMotion.mPos;
+    view->mUp.x = 0;
+    view->mUp.y = 0x1000;
+    view->mUp.z = 0;
+    view->mFov = 0x14000;
 }
 
 // Camera that looks over the field without following a dog
-void ComputeFieldView(struct Unk020b8774B *view, Vec3 *orbit) {
+void ComputeFieldView(struct CameraView *view, Vec3 *orbit) {
     s32 negX;
     Vec3 *inwardPtr;
     s32 reach;
     Vec3 inward;
     Vec3 eyeFlat;
 
-    view->mUnk_00 = *orbit;
-    negX = -view->mUnk_00.x;
+    view->mPos = *orbit;
+    negX = -view->mPos.x;
     inward.y = 0;
     inward.x = negX;
     inwardPtr = &inward;
-    inward.z = -view->mUnk_00.z;
+    inward.z = -view->mPos.z;
     reach = gCameraGroundTargetDistance;
     NormalizeAndGetLength(inwardPtr, inwardPtr);
-    eyeFlat.x = view->mUnk_00.x;
+    eyeFlat.x = view->mPos.x;
     eyeFlat.y = 0;
-    eyeFlat.z = view->mUnk_00.z;
-    AddScaledVec3(reach, &inward, &eyeFlat, &view->mUnk_0c);
-    view->mUnk_18.x = 0;
-    view->mUnk_18.y = 0x1000;
-    view->mUnk_18.z = 0;
-    view->mUnk_24 = gFieldViewFov;
+    eyeFlat.z = view->mPos.z;
+    AddScaledVec3(reach, &inward, &eyeFlat, &view->mTarget);
+    view->mUp.x = 0;
+    view->mUp.y = 0x1000;
+    view->mUp.z = 0;
+    view->mFov = gFieldViewFov;
 }
 
 // Camera height and view angle grow with the dogs' summed size, by factors for their number
-void ComputeAllDogsSizedView(struct Unk020b8774B *view, Vec3 *orbit, s32 aspect) {
+void ComputeAllDogsSizedView(struct CameraView *view, Vec3 *orbit, s32 aspect) {
     s32 negX;
     Vec3 *inwardPtr;
     s32 reach;
@@ -446,23 +444,23 @@ void ComputeAllDogsSizedView(struct Unk020b8774B *view, Vec3 *orbit, s32 aspect)
     Vec3 inward;
     Vec3 eyeFlat;
 
-    view->mUnk_00 = *orbit;
-    negX = -view->mUnk_00.x;
+    view->mPos = *orbit;
+    negX = -view->mPos.x;
     inward.y = 0;
     inward.x = negX;
     inwardPtr = &inward;
-    inward.z = -view->mUnk_00.z;
+    inward.z = -view->mPos.z;
     reach = gCameraGroundTargetDistance;
     NormalizeAndGetLength(inwardPtr, inwardPtr);
-    eyeFlat.x = view->mUnk_00.x;
+    eyeFlat.x = view->mPos.x;
     eyeFlat.y = 0;
-    eyeFlat.z = view->mUnk_00.z;
-    AddScaledVec3(reach, &inward, &eyeFlat, &view->mUnk_0c);
+    eyeFlat.z = view->mPos.z;
+    AddScaledVec3(reach, &inward, &eyeFlat, &view->mTarget);
     dogCount = 0;
-    view->mUnk_18.x = dogCount;
-    view->mUnk_18.y = 0x1000;
+    view->mUp.x = dogCount;
+    view->mUp.y = 0x1000;
     maxSize = 0;
-    view->mUnk_18.z = dogCount;
+    view->mUp.z = dogCount;
     minSize = 0x64000;
     for (dogSlot = 0; dogSlot < 3; dogSlot++) {
         dog = GetDogObject((s16) dogSlot);
@@ -484,16 +482,16 @@ void ComputeAllDogsSizedView(struct Unk020b8774B *view, Vec3 *orbit, s32 aspect)
         sevenHalves = halfSum * 7;
         frameHeight = sevenHalves / 6;
         scale3 = gThreeDogViewHeightScale;
-        view->mUnk_00.y = gThreeDogViewHeightBase + MUL_FIXED12_ROUNDED(scale3, frameHeight);
+        view->mPos.y = gThreeDogViewHeightBase + MUL_FIXED12_ROUNDED(scale3, frameHeight);
     } else if (dogCount == 2) {
         tripled = halfSum * 3;
         frameHeight = tripled / 2;
         scale2 = gTwoDogViewHeightScale;
-        view->mUnk_00.y = gTwoDogViewHeightBase + MUL_FIXED12_ROUNDED(scale2, frameHeight);
+        view->mPos.y = gTwoDogViewHeightBase + MUL_FIXED12_ROUNDED(scale2, frameHeight);
     } else {
         frameHeight = halfSum << 1;
         scale1 = gOneDogViewHeightScale;
-        view->mUnk_00.y = gOneDogViewHeightBase + MUL_FIXED12_ROUNDED(scale1, frameHeight);
+        view->mPos.y = gOneDogViewHeightBase + MUL_FIXED12_ROUNDED(scale1, frameHeight);
     }
     angle = FX_Atan2Idx(FX_Div(frameHeight, aspect), viewDistance);
     fov = ((s64) angle * 0x1680000 + 0x80000) >> 20;
@@ -505,10 +503,10 @@ void ComputeAllDogsSizedView(struct Unk020b8774B *view, Vec3 *orbit, s32 aspect)
     if (fov > maxFov) {
         fov = maxFov;
     }
-    view->mUnk_24 = fov;
+    view->mFov = fov;
 }
 
-void ComputeDogSizedView(struct Unk020b8774B *view, Vec3 *orbit, s32 aspect, s32 dogIndex) {
+void ComputeDogSizedView(struct CameraView *view, Vec3 *orbit, s32 aspect, s32 dogIndex) {
     s32 negX;
     Vec3 *inwardPtr;
     s32 reach;
@@ -521,49 +519,49 @@ void ComputeDogSizedView(struct Unk020b8774B *view, Vec3 *orbit, s32 aspect, s32
     Vec3 inward;
     Vec3 eyeFlat;
 
-    view->mUnk_00 = *orbit;
-    negX = -view->mUnk_00.x;
+    view->mPos = *orbit;
+    negX = -view->mPos.x;
     inward.y = 0;
     inward.x = negX;
     inwardPtr = &inward;
-    inward.z = -view->mUnk_00.z;
+    inward.z = -view->mPos.z;
     reach = gCameraGroundTargetDistance;
     NormalizeAndGetLength(inwardPtr, inwardPtr);
-    eyeX = view->mUnk_00.x;
+    eyeX = view->mPos.x;
     eyeFlat.y = 0;
     eyeFlat.x = eyeX;
-    eyeFlat.z = view->mUnk_00.z;
-    AddScaledVec3(reach, &inward, &eyeFlat, &view->mUnk_0c);
-    view->mUnk_18.x = 0;
-    view->mUnk_18.y = 0x1000;
-    view->mUnk_18.z = 0;
+    eyeFlat.z = view->mPos.z;
+    AddScaledVec3(reach, &inward, &eyeFlat, &view->mTarget);
+    view->mUp.x = 0;
+    view->mUp.y = 0x1000;
+    view->mUp.z = 0;
     viewDistance = GetCameraViewDistance();
     doubleSize = GetDogScale(GetDogObject(dogIndex)) << 1;
     frameHeight = doubleSize / 2 << 1;
     heightScale = gDogSizedViewHeightScale;
-    view->mUnk_00.y = gDogSizedViewHeightBase + MUL_FIXED12_ROUNDED(heightScale, frameHeight);
+    view->mPos.y = gDogSizedViewHeightBase + MUL_FIXED12_ROUNDED(heightScale, frameHeight);
     angle = FX_Atan2Idx(FX_Div(frameHeight, aspect), viewDistance);
-    view->mUnk_24 = (s32) (((s64) angle * 0x1680000 + 0x80000) >> 20);
+    view->mFov = (s32) (((s64) angle * 0x1680000 + 0x80000) >> 20);
 }
 
 static inline s32 ScaleViewFov_inline(s32 size) {
     return MUL_FIXED12_ROUNDED_S64(gDogView19FovScale, size);
 }
 
-void ComputeDogView19(struct Unk020b8774B *view, Vec3 *eyePos, s32 dogIndex) {
+void ComputeDogView19(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
     void *dog;
     s32 size;
     s32 angle;
 
     dog = GetDogObject(dogIndex);
-    view->mUnk_00 = *eyePos;
-    GetDogCameraTarget(dog, &view->mUnk_0c);
-    view->mUnk_18.x = 0;
-    view->mUnk_18.y = 0x1000;
-    view->mUnk_18.z = 0;
+    view->mPos = *eyePos;
+    GetDogCameraTarget(dog, &view->mTarget);
+    view->mUp.x = 0;
+    view->mUp.y = 0x1000;
+    view->mUp.z = 0;
     size = GetDogScale(dog);
-    angle = ComputeAtanIdx(FX_Div(ScaleViewFov_inline(size), VEC_Distance(&view->mUnk_0c, &view->mUnk_00)));
-    view->mUnk_24 = (s32) (((s64) angle * 0x1680000 + 0x80000) >> 20);
+    angle = ComputeAtanIdx(FX_Div(ScaleViewFov_inline(size), VEC_Distance(&view->mTarget, &view->mPos)));
+    view->mFov = (s32) (((s64) angle * 0x1680000 + 0x80000) >> 20);
 }
 
 void RandomizeDogView(void) {
@@ -590,7 +588,7 @@ void RandomizeDogView(void) {
     }
 }
 
-void ComputeRandomDogView(struct Unk020b8774B *view, s32 dogIndex) {
+void ComputeRandomDogView(struct CameraView *view, s32 dogIndex) {
     void *dog;
     s32 radiusScale;
     s32 size;
@@ -599,25 +597,25 @@ void ComputeRandomDogView(struct Unk020b8774B *view, s32 dogIndex) {
     s32 fieldRadius;
 
     dog = GetDogObject(dogIndex);
-    GetDogCameraTarget(dog, &view->mUnk_0c);
+    GetDogCameraTarget(dog, &view->mTarget);
     radiusScale = gRandomDogViewRadiusScale;
     size = GetDogScale(dog);
-    ComputeOrbitPos(&view->mUnk_00, &view->mUnk_0c, MUL_FIXED12_ROUNDED(size, radiusScale), 0, gRandomDogViewYaw);
-    view->mUnk_00.y = gRandomDogViewHeight;
-    eyeZ = view->mUnk_00.z;
-    eyeX = view->mUnk_00.x;
-    fieldRadius = gField->mUnk_0c;
+    ComputeOrbitPos(&view->mPos, &view->mTarget, MUL_FIXED12_ROUNDED(size, radiusScale), 0, gRandomDogViewYaw);
+    view->mPos.y = gRandomDogViewHeight;
+    eyeZ = view->mPos.z;
+    eyeX = view->mPos.x;
+    fieldRadius = gField->mRadius;
     if (FX_Sqrt(MUL_FIXED12_ROUNDED(eyeX, eyeX) + MUL_FIXED12_ROUNDED(eyeZ, eyeZ)) > fieldRadius) {
-        if (view->mUnk_00.y < 0x8000) {
-            view->mUnk_00.y = 0x8000;
+        if (view->mPos.y < 0x8000) {
+            view->mPos.y = 0x8000;
         }
-    } else if (view->mUnk_00.y < 0x1000) {
-        view->mUnk_00.y = 0x1000;
+    } else if (view->mPos.y < 0x1000) {
+        view->mPos.y = 0x1000;
     }
-    view->mUnk_18.x = 0;
-    view->mUnk_18.y = 0x1000;
-    view->mUnk_18.z = 0;
-    view->mUnk_24 = gRandomDogViewFov;
+    view->mUp.x = 0;
+    view->mUp.y = 0x1000;
+    view->mUp.z = 0;
+    view->mFov = gRandomDogViewFov;
 }
 
 static inline s32 MaxWithFlag_inline(s32 value, s32 other, u32 *tookOther) {
@@ -634,8 +632,8 @@ static inline s32 MaxWithFlag_inline(s32 value, s32 other, u32 *tookOther) {
 }
 
 // Frames two spheres from a given camera position
-void ComputeTwoSphereView(struct Unk020b8774B *view, void *pointA, s32 radiusA, void *pointB, s32 radiusB,
-                          struct Unk020b8774B *eyeView, s32 aspect, s32 minFov, s32 maxFov) {
+void ComputeTwoSphereView(struct CameraView *view, void *pointA, s32 radiusA, void *pointB, s32 radiusB,
+                          struct CameraView *eyeView, s32 aspect, s32 minFov, s32 maxFov) {
     s32 depthA;
     s32 offsetA;
     s32 tanX;
@@ -663,9 +661,9 @@ void ComputeTwoSphereView(struct Unk020b8774B *view, void *pointA, s32 radiusA, 
     middle.x = MUL_FIXED12_ROUNDED_S64(middle.x, 0x800);
     middle.y = MUL_FIXED12_ROUNDED_S64(middle.y, 0x800);
     middle.z = MUL_FIXED12_ROUNDED_S64(middle.z, 0x800);
-    VEC_Subtract(pointA, &eyeView->mUnk_00, &relA);
-    VEC_Subtract(pointB, &eyeView->mUnk_00, &relB);
-    ComputeLevelCameraAxes(&side, &upVector, &forward, &eyeView->mUnk_00, &middle);
+    VEC_Subtract(pointA, &eyeView->mPos, &relA);
+    VEC_Subtract(pointB, &eyeView->mPos, &relB);
+    ComputeLevelCameraAxes(&side, &upVector, &forward, &eyeView->mPos, &middle);
     depthA = VEC_DotProduct(&relA, &forward);
     offsetA = VEC_DotProduct(&relA, &side);
     if (offsetA <= 0) {
@@ -706,12 +704,12 @@ void ComputeTwoSphereView(struct Unk020b8774B *view, void *pointA, s32 radiusA, 
     if (fov > maxFov) {
         fov = maxFov;
     }
-    view->mUnk_00 = eyeView->mUnk_00;
-    view->mUnk_0c = middle;
-    view->mUnk_18.x = 0;
-    view->mUnk_18.y = 0x1000;
-    view->mUnk_18.z = 0;
-    view->mUnk_24 = fov;
+    view->mPos = eyeView->mPos;
+    view->mTarget = middle;
+    view->mUp.x = 0;
+    view->mUp.y = 0x1000;
+    view->mUp.z = 0;
+    view->mFov = fov;
 }
 
 void RandomizeItemView(void) {
@@ -749,12 +747,12 @@ void ComputeRandomItemView(void *view, s32 dogIndex, struct ItemObject *item, s3
     origin.x = 0;
     origin.y = 0;
     origin.z = 0;
-    ComputeOrbitPos(&eyeView, &origin, gField->mUnk_0c, 0, yaw);
+    ComputeOrbitPos(&eyeView, &origin, gField->mRadius, 0, yaw);
     eyeView.y = gRandomItemViewHeight;
     GetDogPos(dog, &dogPos);
     itemPosPtr = &itemPos;
     *itemPosPtr = item->mMotion.mPos;
-    ComputeTwoSphereView(view, &dogPos, 0x1000, itemPosPtr, 0xa000, (struct Unk020b8774B *) (&eyeView), aspect, 0xa000,
+    ComputeTwoSphereView(view, &dogPos, 0x1000, itemPosPtr, 0xa000, (struct CameraView *) (&eyeView), aspect, 0xa000,
                          0x3c000);
 }
 
@@ -762,7 +760,7 @@ u16 gRandomItemViewYaw;
 u16 gRandomDogViewYaw;
 
 // Camera placed by a map tool entry
-void ComputeMapToolView(struct Unk020b8774B *view, s32 entryIndex, s32 reach) {
+void ComputeMapToolView(struct CameraView *view, s32 entryIndex, s32 reach) {
     struct Unkov006_0215e870 *entry;
     const s16 *table;
     s32 pitchIndex;
@@ -782,7 +780,7 @@ void ComputeMapToolView(struct Unk020b8774B *view, s32 entryIndex, s32 reach) {
     MtxFx43 rotation;
 
     entry = GetMapToolEntry(0xf, entryIndex);
-    view->mUnk_00 = entry->mUnk_08;
+    view->mPos = entry->mUnk_08;
     table = FX_SinCosTable_;
     pitchIndex = entry->mUnk_02 >> 4 << 1;
     yaw = entry->mUnk_04;
@@ -797,21 +795,21 @@ void ComputeMapToolView(struct Unk020b8774B *view, s32 entryIndex, s32 reach) {
     matrixPtr2 = &matrix;
     ConcatMtx43(matrixPtr2, &rotation, matrixPtr2);
     aheadX = matrix.mRows[2].x;
-    view->mUnk_0c.x = entry->mUnk_08.x + MUL_FIXED12_ROUNDED(reach, aheadX);
+    view->mTarget.x = entry->mUnk_08.x + MUL_FIXED12_ROUNDED(reach, aheadX);
     aheadY = matrix.mRows[2].y;
-    view->mUnk_0c.y = entry->mUnk_08.y + MUL_FIXED12_ROUNDED(reach, aheadY);
+    view->mTarget.y = entry->mUnk_08.y + MUL_FIXED12_ROUNDED(reach, aheadY);
     aheadZ = matrix.mRows[2].z;
-    view->mUnk_0c.z = entry->mUnk_08.z + MUL_FIXED12_ROUNDED(reach, aheadZ);
+    view->mTarget.z = entry->mUnk_08.z + MUL_FIXED12_ROUNDED(reach, aheadZ);
     upZ = matrix.mRows[1].z;
     upY = matrix.mRows[1].y;
-    view->mUnk_18.x = matrix.mRows[1].x;
-    view->mUnk_18.y = upY;
-    view->mUnk_18.z = upZ;
+    view->mUp.x = matrix.mRows[1].x;
+    view->mUp.y = upY;
+    view->mUp.z = upZ;
     angleFx = entry->mUnk_28 << 0xc;
-    view->mUnk_24 = angleFx / 2;
+    view->mFov = angleFx / 2;
 }
 
-void ComputeDogSizedView2(struct Unk020b8774B *view, Vec3 *orbit, s32 aspect, s32 dogIndex) {
+void ComputeDogSizedView2(struct CameraView *view, Vec3 *orbit, s32 aspect, s32 dogIndex) {
     s32 negX;
     Vec3 *inwardPtr;
     s32 reach;
@@ -825,33 +823,33 @@ void ComputeDogSizedView2(struct Unk020b8774B *view, Vec3 *orbit, s32 aspect, s3
     Vec3 inward;
     Vec3 eyeFlat;
 
-    view->mUnk_00 = *orbit;
-    negX = -view->mUnk_00.x;
+    view->mPos = *orbit;
+    negX = -view->mPos.x;
     inward.y = 0;
     inward.x = negX;
     inwardPtr = &inward;
-    inward.z = -view->mUnk_00.z;
+    inward.z = -view->mPos.z;
     reach = gDogSizedView2Reach;
     NormalizeAndGetLength(inwardPtr, inwardPtr);
-    eyeX = view->mUnk_00.x;
+    eyeX = view->mPos.x;
     eyeFlat.y = 0;
     eyeFlat.x = eyeX;
-    eyeFlat.z = view->mUnk_00.z;
-    AddScaledVec3(reach, &inward, &eyeFlat, &view->mUnk_0c);
-    view->mUnk_18.x = 0;
-    view->mUnk_18.y = 0x1000;
-    view->mUnk_18.z = 0;
+    eyeFlat.z = view->mPos.z;
+    AddScaledVec3(reach, &inward, &eyeFlat, &view->mTarget);
+    view->mUp.x = 0;
+    view->mUp.y = 0x1000;
+    view->mUp.z = 0;
     viewDistance = GetCameraViewDistance();
     size = (GetDogScale(GetDogObject(dogIndex)) << 1) / 2;
     sizeScale = gDogSizedView2SizeScale;
     frameHeight = MUL_FIXED12_ROUNDED(size, sizeScale);
     heightScale = gDogSizedView2HeightScale;
-    view->mUnk_00.y = gDogSizedView2HeightBase + MUL_FIXED12_ROUNDED(heightScale, frameHeight);
+    view->mPos.y = gDogSizedView2HeightBase + MUL_FIXED12_ROUNDED(heightScale, frameHeight);
     angle = FX_Atan2Idx(FX_Div(frameHeight, aspect), viewDistance);
-    view->mUnk_24 = (s32) (((s64) angle * 0x1680000 + 0x80000) >> 20);
+    view->mFov = (s32) (((s64) angle * 0x1680000 + 0x80000) >> 20);
 }
 
-void ComputeDogSizedNearView(struct Unk020b8774B *view, Vec3 *orbit, s32 aspect, s32 dogIndex) {
+void ComputeDogSizedNearView(struct CameraView *view, Vec3 *orbit, s32 aspect, s32 dogIndex) {
     s32 viewDistance;
     void *dog;
     s32 eyeReach;
@@ -881,9 +879,9 @@ void ComputeDogSizedNearView(struct Unk020b8774B *view, Vec3 *orbit, s32 aspect,
     eyeFlat.y = 0;
     eyeFlat.x = eyeX;
     eyeFlat.z = orbit->z;
-    AddScaledVec3(eyeReach, &inward, &eyeFlat, &view->mUnk_00);
+    AddScaledVec3(eyeReach, &inward, &eyeFlat, &view->mPos);
     size = GetDogScale(dog);
-    view->mUnk_00.y = gDogSizedNearViewHeightBase + MUL_FIXED12_ROUNDED(gDogSizedNearViewHeightScale, size);
+    view->mPos.y = gDogSizedNearViewHeightBase + MUL_FIXED12_ROUNDED(gDogSizedNearViewHeightScale, size);
     targetReach = gDogSizedNearViewTargetReach;
     inward2.x = -orbit->x;
     inward2.y = 0;
@@ -894,18 +892,18 @@ void ComputeDogSizedNearView(struct Unk020b8774B *view, Vec3 *orbit, s32 aspect,
     eyeFlat2.y = 0;
     eyeFlat2.x = eyeX2;
     eyeFlat2.z = orbit->z;
-    AddScaledVec3(targetReach, &inward2, &eyeFlat2, &view->mUnk_0c);
-    view->mUnk_0c.y = gDogSizedNearViewTargetHeight;
-    view->mUnk_18.x = 0;
-    view->mUnk_18.y = 0x1000;
-    view->mUnk_18.z = 0;
+    AddScaledVec3(targetReach, &inward2, &eyeFlat2, &view->mTarget);
+    view->mTarget.y = gDogSizedNearViewTargetHeight;
+    view->mUp.x = 0;
+    view->mUp.y = 0x1000;
+    view->mUp.z = 0;
     frameHeight = (GetDogScale(dog) << 1) / 2;
     fovScale = gDogSizedNearViewFovScale;
     angle = FX_Atan2Idx(FX_Div(MUL_FIXED12_ROUNDED(frameHeight, fovScale), aspect), viewDistance);
-    view->mUnk_24 = (s32) (((s64) angle * 0x1680000 + 0x80000) >> 20);
+    view->mFov = (s32) (((s64) angle * 0x1680000 + 0x80000) >> 20);
 }
 
-void ComputeItemHeadingView(struct Unk020b8774B *view, struct ItemObject *item) {
+void ComputeItemHeadingView(struct CameraView *view, struct ItemObject *item) {
     Vec3 axis;
     Vec3 upVector;
     Vec3 itemPos;
@@ -928,17 +926,17 @@ void ComputeItemHeadingView(struct Unk020b8774B *view, struct ItemObject *item) 
         axis.y /= 2;
         NormalizeVecUnlessTiny_inline2(&axis);
     }
-    AddScaledVec3(gHeadingViewEyeAlong, &axis, &itemPos, &view->mUnk_00);
-    AddScaledVec3(gHeadingViewEyeLift, &upVector, &view->mUnk_00, &view->mUnk_00);
-    AddScaledVec3(gHeadingViewTargetAlong, &axis, &itemPos, &view->mUnk_0c);
-    view->mUnk_18.x = 0;
-    view->mUnk_18.y = 0x1000;
-    view->mUnk_18.z = 0;
-    view->mUnk_24 = gHeadingViewFov;
+    AddScaledVec3(gHeadingViewEyeAlong, &axis, &itemPos, &view->mPos);
+    AddScaledVec3(gHeadingViewEyeLift, &upVector, &view->mPos, &view->mPos);
+    AddScaledVec3(gHeadingViewTargetAlong, &axis, &itemPos, &view->mTarget);
+    view->mUp.x = 0;
+    view->mUp.y = 0x1000;
+    view->mUp.z = 0;
+    view->mFov = gHeadingViewFov;
 }
 
 // Camera that follows item kinds 0x40 to 0x42, keeping its offset while a bubble is out
-void ComputeItemFollowView(struct Unk020b8774B *view, struct ItemObject *item) {
+void ComputeItemFollowView(struct CameraView *view, struct ItemObject *item) {
     s32 kind;
     Vec3 *itemPosPtr;
     s32 axisZ;
@@ -958,9 +956,9 @@ void ComputeItemFollowView(struct Unk020b8774B *view, struct ItemObject *item) {
     }
     if (IsBubblePresent(item) != 0) {
         itemPos = item->mMotion.mPos;
-        VEC_Subtract(&itemPos, &view->mUnk_0c, &shift);
-        VEC_Add(&view->mUnk_00, &shift, &view->mUnk_00);
-        view->mUnk_0c = itemPos;
+        VEC_Subtract(&itemPos, &view->mTarget, &shift);
+        VEC_Add(&view->mPos, &shift, &view->mPos);
+        view->mTarget = itemPos;
     } else {
         itemPosPtr = &itemPos;
         *itemPosPtr = item->mMotion.mPos;
@@ -973,17 +971,17 @@ void ComputeItemFollowView(struct Unk020b8774B *view, struct ItemObject *item) {
         upVector.x = 0;
         upVector.y = 0x1000;
         upVector.z = 0;
-        AddScaledVec3(eyeAlong, &axis, itemPosPtr, &view->mUnk_00);
-        AddScaledVec3(gFollowViewEyeLift, &upVector, &view->mUnk_00, &view->mUnk_00);
-        AddScaledVec3(gFollowViewTargetAlong, &axis, &itemPos, &view->mUnk_0c);
+        AddScaledVec3(eyeAlong, &axis, itemPosPtr, &view->mPos);
+        AddScaledVec3(gFollowViewEyeLift, &upVector, &view->mPos, &view->mPos);
+        AddScaledVec3(gFollowViewTargetAlong, &axis, &itemPos, &view->mTarget);
     }
-    view->mUnk_18.x = 0;
-    view->mUnk_18.y = 0x1000;
-    view->mUnk_18.z = 0;
-    view->mUnk_24 = gFollowViewFov;
+    view->mUp.x = 0;
+    view->mUp.y = 0x1000;
+    view->mUp.z = 0;
+    view->mFov = gFollowViewFov;
 }
 
-void ComputeAgilityFollowView(struct Unk020b8774B *view, s32 dogIndex) {
+void ComputeAgilityFollowView(struct CameraView *view, s32 dogIndex) {
     void *dog;
     Vec3 touchPos;
     Vec3 dogTarget;
@@ -995,20 +993,20 @@ void ComputeAgilityFollowView(struct Unk020b8774B *view, s32 dogIndex) {
         GetDogCameraTarget(dog, &dogTarget);
         VEC_Subtract(&touchPos, &dogTarget, &toTouch);
         ClampVecLength(&toTouch, 0x1e000);
-        AddScaledVec3(0x800, &toTouch, &dogTarget, &view->mUnk_0c);
+        AddScaledVec3(0x800, &toTouch, &dogTarget, &view->mTarget);
     } else {
-        view->mUnk_0c = ((struct Unkov006_0215e870 *) GetMapToolEntry(0, 0))->mUnk_08;
+        view->mTarget = ((struct Unkov006_0215e870 *) GetMapToolEntry(0, 0))->mUnk_08;
     }
-    view->mUnk_00 = view->mUnk_0c;
-    view->mUnk_00.y += gAgilityViewEyeUp;
-    view->mUnk_00.z += gAgilityViewEyeBack;
-    view->mUnk_18.x = 0;
-    view->mUnk_18.y = 0x1000;
-    view->mUnk_18.z = 0;
-    view->mUnk_24 = gAgilityFollowViewFov;
+    view->mPos = view->mTarget;
+    view->mPos.y += gAgilityViewEyeUp;
+    view->mPos.z += gAgilityViewEyeBack;
+    view->mUp.x = 0;
+    view->mUp.y = 0x1000;
+    view->mUp.z = 0;
+    view->mFov = gAgilityFollowViewFov;
 }
 
-void ComputeAgilityCloseView(struct Unk020b8774B *view, s32 dogIndex) {
+void ComputeAgilityCloseView(struct CameraView *view, s32 dogIndex) {
     s32 kind;
     s32 wideFov;
     s32 narrowFov;
@@ -1019,28 +1017,28 @@ void ComputeAgilityCloseView(struct Unk020b8774B *view, s32 dogIndex) {
         case 2:
         case 3:
             wideFov = gAgilityCloseViewWideFov;
-            GetDogCameraTarget(GetDogObject(dogIndex), &view->mUnk_0c);
-            view->mUnk_00 = view->mUnk_0c;
-            view->mUnk_00.y += gAgilityViewEyeUp;
-            view->mUnk_00.z += gAgilityViewEyeBack;
-            view->mUnk_18.x = 0;
-            view->mUnk_18.y = 0x1000;
-            view->mUnk_18.z = 0;
-            view->mUnk_24 = wideFov;
+            GetDogCameraTarget(GetDogObject(dogIndex), &view->mTarget);
+            view->mPos = view->mTarget;
+            view->mPos.y += gAgilityViewEyeUp;
+            view->mPos.z += gAgilityViewEyeBack;
+            view->mUp.x = 0;
+            view->mUp.y = 0x1000;
+            view->mUp.z = 0;
+            view->mFov = wideFov;
             return;
     }
     narrowFov = gAgilityCloseViewNarrowFov;
-    GetDogCameraTarget(GetDogObject(dogIndex), &view->mUnk_0c);
-    view->mUnk_00 = view->mUnk_0c;
-    view->mUnk_00.y += gAgilityViewEyeUp;
-    view->mUnk_00.z += gAgilityViewEyeBack;
-    view->mUnk_18.x = 0;
-    view->mUnk_18.y = 0x1000;
-    view->mUnk_18.z = 0;
-    view->mUnk_24 = narrowFov;
+    GetDogCameraTarget(GetDogObject(dogIndex), &view->mTarget);
+    view->mPos = view->mTarget;
+    view->mPos.y += gAgilityViewEyeUp;
+    view->mPos.z += gAgilityViewEyeBack;
+    view->mUp.x = 0;
+    view->mUp.y = 0x1000;
+    view->mUp.z = 0;
+    view->mFov = narrowFov;
 }
 
-void ComputeWalkDogView(struct Unk020b8774B *view, s32 dogIndex) {
+void ComputeWalkDogView(struct CameraView *view, s32 dogIndex) {
     void *dog;
     s32 depthScale;
     s32 size;
@@ -1065,31 +1063,31 @@ void ComputeWalkDogView(struct Unk020b8774B *view, s32 dogIndex) {
     heightScale = gWalkViewHeightScale;
     size2 = GetDogScale(dog);
     eyeY = gWalkViewHeightBase + MUL_FIXED12_ROUNDED(size2, heightScale);
-    view->mUnk_00.x = gWalkViewEyeX;
-    view->mUnk_00.y = eyeY;
-    view->mUnk_00.z = eyeZ;
-    GetDogPos(dog, &view->mUnk_0c);
-    dogX = view->mUnk_0c.x;
+    view->mPos.x = gWalkViewEyeX;
+    view->mPos.y = eyeY;
+    view->mPos.z = eyeZ;
+    GetDogPos(dog, &view->mTarget);
+    dogX = view->mTarget.x;
     xScale = gWalkViewTargetXScale;
-    view->mUnk_0c.x = MUL_FIXED12_ROUNDED(dogX, xScale);
+    view->mTarget.x = MUL_FIXED12_ROUNDED(dogX, xScale);
     yScale = gWalkViewTargetYScale;
     size3 = GetDogScale(dog);
-    view->mUnk_0c.y = gWalkViewTargetYBase + MUL_FIXED12_ROUNDED(size3, yScale);
-    view->mUnk_0c.z = 0;
-    view->mUnk_18.x = 0;
-    view->mUnk_18.y = 0x1000;
-    view->mUnk_18.z = 0;
+    view->mTarget.y = gWalkViewTargetYBase + MUL_FIXED12_ROUNDED(size3, yScale);
+    view->mTarget.z = 0;
+    view->mUp.x = 0;
+    view->mUp.y = 0x1000;
+    view->mUp.z = 0;
     depthScale2 = gWalkViewDepthScale;
     size4 = GetDogScale(dog);
     frameScale = gWalkViewFitHeightScale;
     size5 = GetDogScale(dog);
     angle = ComputeAtanIdx(FX_Div(gWalkViewFitHeightBase + MUL_FIXED12_ROUNDED(size5, frameScale),
                                   gWalkViewDepthBase + MUL_FIXED12_ROUNDED(size4, depthScale2)));
-    view->mUnk_24 = (s32) (((s64) angle * 0x1680000 + 0x80000) >> 20);
+    view->mFov = (s32) (((s64) angle * 0x1680000 + 0x80000) >> 20);
 }
 
 // Camera that never moves
-void ComputeFixedView(struct Unk020b8774B *view) {
+void ComputeFixedView(struct CameraView *view) {
     s32 eyeZ;
     s32 eyeY;
     s32 targetZ;
@@ -1097,21 +1095,21 @@ void ComputeFixedView(struct Unk020b8774B *view) {
 
     eyeZ = gFixedViewEyeZ;
     eyeY = gFixedViewEyeY;
-    view->mUnk_00.x = gFixedViewEyeX;
-    view->mUnk_00.y = eyeY;
-    view->mUnk_00.z = eyeZ;
+    view->mPos.x = gFixedViewEyeX;
+    view->mPos.y = eyeY;
+    view->mPos.z = eyeZ;
     targetZ = gFixedViewTargetZ;
     targetY = gFixedViewTargetY;
-    view->mUnk_0c.x = gFixedViewTargetX;
-    view->mUnk_0c.y = targetY;
-    view->mUnk_0c.z = targetZ;
-    view->mUnk_18.x = 0;
-    view->mUnk_18.y = 0x1000;
-    view->mUnk_18.z = 0;
-    view->mUnk_24 = gFixedViewFov;
+    view->mTarget.x = gFixedViewTargetX;
+    view->mTarget.y = targetY;
+    view->mTarget.z = targetZ;
+    view->mUp.x = 0;
+    view->mUp.y = 0x1000;
+    view->mUp.z = 0;
+    view->mFov = gFixedViewFov;
 }
 
-void ComputeDogFrontView(struct Unk020b8774B *view, s32 dogIndex) {
+void ComputeDogFrontView(struct CameraView *view, s32 dogIndex) {
     void *dog;
     s32 heightScale;
     s32 size;
@@ -1124,27 +1122,27 @@ void ComputeDogFrontView(struct Unk020b8774B *view, s32 dogIndex) {
     s32 angle;
 
     dog = GetDogObject(dogIndex);
-    GetDogCameraTarget(dog, &view->mUnk_0c);
+    GetDogCameraTarget(dog, &view->mTarget);
     heightScale = gFrontViewTargetHeightScale;
     size = GetDogScale(dog);
-    view->mUnk_0c.y = MUL_FIXED12_ROUNDED(size, heightScale);
+    view->mTarget.y = MUL_FIXED12_ROUNDED(size, heightScale);
     depthScale = gFrontViewDepthScale;
     size2 = GetDogScale(dog);
-    eyeZ = view->mUnk_0c.z + MUL_FIXED12_ROUNDED(size2, depthScale);
+    eyeZ = view->mTarget.z + MUL_FIXED12_ROUNDED(size2, depthScale);
     eyeY = gFrontViewEyeHeight;
-    view->mUnk_00.x = view->mUnk_0c.x;
-    view->mUnk_00.y = eyeY;
-    view->mUnk_00.z = eyeZ;
-    view->mUnk_18.x = 0;
-    view->mUnk_18.y = 0x1000;
-    view->mUnk_18.z = 0;
+    view->mPos.x = view->mTarget.x;
+    view->mPos.y = eyeY;
+    view->mPos.z = eyeZ;
+    view->mUp.x = 0;
+    view->mUp.y = 0x1000;
+    view->mUp.z = 0;
     fovScale = gFrontViewFovScale;
     size3 = GetDogScale(dog);
-    angle = ComputeAtanIdx(FX_Div(MUL_FIXED12_ROUNDED(size3, fovScale), VEC_Distance(&view->mUnk_0c, &view->mUnk_00)));
-    view->mUnk_24 = (s32) (((s64) angle * 0x1680000 + 0x80000) >> 20);
+    angle = ComputeAtanIdx(FX_Div(MUL_FIXED12_ROUNDED(size3, fovScale), VEC_Distance(&view->mTarget, &view->mPos)));
+    view->mFov = (s32) (((s64) angle * 0x1680000 + 0x80000) >> 20);
 }
 
-void ComputeFixedEyeDogView(struct Unk020b8774B *view, s32 dogIndex) {
+void ComputeFixedEyeDogView(struct CameraView *view, s32 dogIndex) {
     void *dog;
     s32 eyeZ;
     s32 eyeY;
@@ -1160,80 +1158,80 @@ void ComputeFixedEyeDogView(struct Unk020b8774B *view, s32 dogIndex) {
     dog = GetDogObject(dogIndex);
     eyeZ = gFixedEyeViewEyeZ;
     eyeY = gFixedEyeViewEyeY;
-    view->mUnk_00.x = 0;
-    view->mUnk_00.y = eyeY;
-    view->mUnk_00.z = eyeZ;
-    GetDogCameraTarget(dog, &view->mUnk_0c);
-    GetDogPos(dog, &view->mUnk_0c);
+    view->mPos.x = 0;
+    view->mPos.y = eyeY;
+    view->mPos.z = eyeZ;
+    GetDogCameraTarget(dog, &view->mTarget);
+    GetDogPos(dog, &view->mTarget);
     GetDogFrontAxis(dog, &frontAxis);
     heightScale = gFixedEyeViewTargetHeightScale;
     size = GetDogScale(dog);
-    view->mUnk_0c.y = MUL_FIXED12_ROUNDED(size, heightScale);
+    view->mTarget.y = MUL_FIXED12_ROUNDED(size, heightScale);
     frontScale = gFixedEyeViewFrontScale;
     size2 = GetDogScale(dog);
-    AddScaledVec3(MUL_FIXED12_ROUNDED(size2, frontScale), &frontAxis, &view->mUnk_0c, &view->mUnk_0c);
-    view->mUnk_18.x = 0;
-    view->mUnk_18.y = 0x1000;
-    view->mUnk_18.z = 0;
+    AddScaledVec3(MUL_FIXED12_ROUNDED(size2, frontScale), &frontAxis, &view->mTarget, &view->mTarget);
+    view->mUp.x = 0;
+    view->mUp.y = 0x1000;
+    view->mUp.z = 0;
     fovScale = gFixedEyeViewFovScale;
     size3 = GetDogScale(dog);
-    angle = ComputeAtanIdx(FX_Div(MUL_FIXED12_ROUNDED(size3, fovScale), VEC_Distance(&view->mUnk_0c, &view->mUnk_00)));
-    view->mUnk_24 = (s32) (((s64) angle * 0x1680000 + 0x80000) >> 20);
+    angle = ComputeAtanIdx(FX_Div(MUL_FIXED12_ROUNDED(size3, fovScale), VEC_Distance(&view->mTarget, &view->mPos)));
+    view->mFov = (s32) (((s64) angle * 0x1680000 + 0x80000) >> 20);
 }
 
 // Camera circles the field, looking across it
-void ComputeCircleAcrossView(struct Unk020b8774B *view, u16 yaw) {
+void ComputeCircleAcrossView(struct CameraView *view, u16 yaw) {
     s32 eyeZ;
     Vec3 origin;
 
     origin.x = 0;
     origin.y = 0;
     origin.z = 0;
-    ComputeOrbitPos(&view->mUnk_00, &origin, gField->mUnk_0c, 0, yaw);
-    view->mUnk_00.y = 0x14000;
-    eyeZ = view->mUnk_00.z;
-    view->mUnk_0c.x = -view->mUnk_00.x;
-    view->mUnk_0c.y = 0;
-    view->mUnk_0c.z = -eyeZ;
-    view->mUnk_18.x = 0;
-    view->mUnk_18.y = 0x1000;
-    view->mUnk_18.z = 0;
-    view->mUnk_24 = gCircleViewFov;
+    ComputeOrbitPos(&view->mPos, &origin, gField->mRadius, 0, yaw);
+    view->mPos.y = 0x14000;
+    eyeZ = view->mPos.z;
+    view->mTarget.x = -view->mPos.x;
+    view->mTarget.y = 0;
+    view->mTarget.z = -eyeZ;
+    view->mUp.x = 0;
+    view->mUp.y = 0x1000;
+    view->mUp.z = 0;
+    view->mFov = gCircleViewFov;
 }
 
 // Camera circles the field, looking at its middle
-void ComputeFieldCircleView(struct Unk020b8774B *view, u16 yaw) {
+void ComputeFieldCircleView(struct CameraView *view, u16 yaw) {
     Vec3 origin;
 
     origin.x = 0;
     origin.y = 0;
     origin.z = 0;
-    ComputeOrbitPos(&view->mUnk_00, &origin, gField->mUnk_0c, 0, yaw);
-    view->mUnk_00.y = 0x1e000;
-    view->mUnk_0c.x = 0;
-    view->mUnk_0c.y = 0;
-    view->mUnk_0c.z = 0;
-    view->mUnk_18.x = 0;
-    view->mUnk_18.y = 0x1000;
-    view->mUnk_18.z = 0;
-    view->mUnk_24 = gCircleViewFov;
+    ComputeOrbitPos(&view->mPos, &origin, gField->mRadius, 0, yaw);
+    view->mPos.y = 0x1e000;
+    view->mTarget.x = 0;
+    view->mTarget.y = 0;
+    view->mTarget.z = 0;
+    view->mUp.x = 0;
+    view->mUp.y = 0x1000;
+    view->mUp.z = 0;
+    view->mFov = gCircleViewFov;
 }
 
-void ComputeOrbitView(struct Unk020b8774B *view, s32 radius, u16 yaw, s32 eyeHeight) {
+void ComputeOrbitView(struct CameraView *view, s32 radius, u16 yaw, s32 eyeHeight) {
     Vec3 origin;
 
     origin.x = 0;
     origin.y = 0;
     origin.z = 0;
-    ComputeOrbitPos(&view->mUnk_00, &origin, radius, 0, yaw);
-    view->mUnk_00.y = eyeHeight;
-    view->mUnk_0c.x = 0;
-    view->mUnk_0c.y = 0;
-    view->mUnk_0c.z = 0;
-    view->mUnk_18.x = 0;
-    view->mUnk_18.y = 0x1000;
-    view->mUnk_18.z = 0;
-    view->mUnk_24 = gOrbitViewFov;
+    ComputeOrbitPos(&view->mPos, &origin, radius, 0, yaw);
+    view->mPos.y = eyeHeight;
+    view->mTarget.x = 0;
+    view->mTarget.y = 0;
+    view->mTarget.z = 0;
+    view->mUp.x = 0;
+    view->mUp.y = 0x1000;
+    view->mUp.z = 0;
+    view->mFov = gOrbitViewFov;
 }
 
 s32 ComputeDogCenter(Vec3 *center) {

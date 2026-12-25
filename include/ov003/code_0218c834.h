@@ -6,7 +6,7 @@
 
 struct Unk02081174;
 struct DogObject;
-struct Unk0200cfc8Z;
+struct MapToolPath;
 struct DogQueueGaitTable;
 struct DogGaitLevels;
 struct DogGaitLevels {

@@ -114,9 +114,9 @@ struct DisplaySettings *CreateRoadViewerDisplay(NNSFndHeapHandle heap) {
 
 struct View3d *CreateRoadViewerView3d(NNSFndHeapHandle heap) {
     struct View3d *view;
-    struct Unk020ca3a8 *emptyRes;
-    struct Unk020ca3a8 *roadRes;
-    struct Unk020ca3a8 *vrRes;
+    struct ModelRes *emptyRes;
+    struct ModelRes *roadRes;
+    struct ModelRes *vrRes;
     void *newView;
     struct GroupNode *groupNode;
     struct ModelObject *road;

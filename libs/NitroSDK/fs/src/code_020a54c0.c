@@ -107,7 +107,7 @@ s32 GetSelectedDogIndex(void) {
         control = camera->mControl;
         switch (control) {
             case FIELD_CAMERA_CONTROL_DOG:
-                return camera->mDogCamera.mUnk_3e;
+                return camera->mDogCamera.mDogIndex;
             case FIELD_CAMERA_CONTROL_DOG_SHOW:
                 return FindNextCameraDog(-1);
             default:
@@ -242,7 +242,7 @@ void RequestCameraView(s32 view, s32 dogIndex) {
                 break;
         }
         RequestDogCameraState(&camera->mDogCamera, dogView, dogIndex, CAMERA_BLEND_DEFAULT);
-        if (dogView == 0x13 && gFieldCamera->mDogCamera.mUnk_34 != 0x14) {
+        if (dogView == 0x13 && gFieldCamera->mDogCamera.mState != 0x14) {
             FaceCameraOrbitToMapToolEntry();
             RequestDogCameraCut(&gFieldCamera->mDogCamera);
         }

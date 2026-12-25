@@ -120,19 +120,19 @@ void EnterTreatState(struct ItemObject *item) {
 
 void BounceTreatOffDog(struct ItemObject *item, Vec3 *pushVec) {
     struct Unk0210d688 *v1 = item->mWork;
-    BounceItemOffDog(item, pushVec, v1->mUnk_00->mUnk_00[3]);
+    BounceItemOffDog(item, pushVec, v1->mUnk_00->mMotionParams[3]);
 }
 
 void BounceTreatOnFloor(struct ItemObject *item, Vec3 *pushVec, struct Unk020b114cB *rotation) {
-    struct Unk0214a3d0 *params;
+    struct ItemPhysicsParams *params;
 
     params = GetItemPhysicsWork_inline(item)->mUnk_00;
-    BounceAndSettleItem(item, pushVec, rotation, params->mUnk_00[1], params->mUnk_00[4], 0);
+    BounceAndSettleItem(item, pushVec, rotation, params->mMotionParams[1], params->mMotionParams[4], 0);
 }
 
 void BounceTreatOffWall(struct ItemObject *item, Vec3 *pushVec) {
-    struct Unk0214a3d0 **v1 = item->mWork;
-    BounceItemOffWall(item, pushVec, (*v1)->mUnk_00[2], 0);
+    struct ItemPhysicsParams **v1 = item->mWork;
+    BounceItemOffWall(item, pushVec, (*v1)->mMotionParams[2], 0);
 }
 
 // gives the treat to a dog that accepts it and removes the item
@@ -165,9 +165,9 @@ void UpdateTreatFlight(struct ItemObject *item) {
 
     work = item->mWork;
     position = &item->mMotion.mPos;
-    item->mMotion.mVelocity.y += work->mUnk_00->mUnk_00[0];
+    item->mMotion.mVelocity.y += work->mUnk_00->mMotionParams[0];
     VEC_Add(position, &item->mMotion.mVelocity, position);
-    RollItem(item, work->mUnk_00->mUnk_30[11]);
+    RollItem(item, work->mUnk_00->mFaceThrowRollParams[11]);
     rightZ = item->mMotion.mRotation.mRows[0].z;
     rightY = item->mMotion.mRotation.mRows[0].y;
     right.x = item->mMotion.mRotation.mRows[0].x;
@@ -200,7 +200,7 @@ void UpdateTreatFlight(struct ItemObject *item) {
 
 void UpdateTreatState(struct ItemObject *item) {
     s32 state;
-    struct Unk0214a3d0 *params;
+    struct ItemPhysicsParams *params;
     struct Unk02111dac *work;
 
     state = item->mStatus.mState;
@@ -214,8 +214,9 @@ void UpdateTreatState(struct ItemObject *item) {
         case 3:
             work = item->mWork;
             params = work->mUnk_00;
-            DragOrThrowItem(item, params->mUnk_30[6], params->mUnk_30[7], params->mUnk_30[8], params->mUnk_30[9],
-                            params->mUnk_30[10], 4);
+            DragOrThrowItem(item, params->mFaceThrowRollParams[6], params->mFaceThrowRollParams[7],
+                            params->mFaceThrowRollParams[8], params->mFaceThrowRollParams[9],
+                            params->mFaceThrowRollParams[10], 4);
             CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
                         ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceTreatOffDog, NULL,
                         BounceTreatOnFloor, (s32(*)()) BounceTreatOffWall, FeedTreatToDog);

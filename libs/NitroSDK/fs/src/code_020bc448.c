@@ -99,7 +99,7 @@ void InitItemCamera(struct ItemCamera *itemCamera) {
 void UpdateItemCamera(struct ItemCamera *itemCamera, struct FieldCamera *fieldCamera) {
     struct ItemObject *item;
     s32 state;
-    struct Unk020b8774B goal;
+    struct CameraView goal;
 
     GetFieldControl(0);
     item = GetItemOrNull_inline2(data_02159e94->mItemIndex);

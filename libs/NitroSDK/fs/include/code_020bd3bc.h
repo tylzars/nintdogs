@@ -27,7 +27,7 @@
 #define AGILITY_CAMERA_FOLLOW 2
 
 struct Motion;
-struct Unk020b8774B;
+struct CameraView;
 struct AgilityCamera;
 struct WirelessLinkWork;
 struct WirelessScanResult;
@@ -108,7 +108,7 @@ static inline void RequestWirelessReset_inline(void) {
     }
 }
 
-void ComputeAgilityFixedView(struct AgilityCamera *camera, struct Unk020b8774B *out);
+void ComputeAgilityFixedView(struct AgilityCamera *camera, struct CameraView *out);
 void InitAgilityCamera();
 void StopAgilityDogView(struct AgilityCamera *camera);
 void StartAgilityDogView();

@@ -213,7 +213,7 @@ void func_ov006_02163050(void) {
     s32 v7;
     struct FieldControl *v9;
     void *v15;
-    struct Unk02159e78B *v16;
+    struct Field *v16;
     struct Unkov006_02164264 *v17;
     s32 v18;
     s32 v19;
@@ -256,9 +256,9 @@ void func_ov006_02163050(void) {
         if (v15 != 0) {
             GetDogPos(v15, &b32);
             v16 = gField;
-            b16.mOffsetX = b32.x * 0x84 / v16->mUnk_0c + 0x80;
+            b16.mOffsetX = b32.x * 0x84 / v16->mRadius + 0x80;
             v17 = gAgiMap;
-            v18 = b32.z * 0x64 / v16->mUnk_0c + 0x60;
+            v18 = b32.z * 0x64 / v16->mRadius + 0x60;
             b16.mVisible = 1;
             b16.mShiftX = 0;
             b16.mShiftY = 0;
@@ -350,7 +350,7 @@ void func_ov006_02162b8c(void) {
     struct Unkov006_0215e870 *v20;
     s32 v21;
 
-    v5 = gMapToolData->mUnk_20[9].mUnk_02;
+    v5 = gMapToolData->mUnk_20[9].mCount;
     gAgiMap->mUnk_00 = 0;
     for (v1 = 0; v1 < 0x14; v1++) {
         gAgiMap->mUnk_01[v1][0] = 0;
@@ -382,8 +382,8 @@ void func_ov006_02162b8c(void) {
                 if (v18 == 3 && v20->mUnk_24 == 1) {
                     gAgiMap->mUnk_8e[gAgiMap->mUnk_00][v13] = 1 - gAgiMap->mUnk_8e[gAgiMap->mUnk_00][v13];
                 }
-                gAgiMap->mUnk_b6[gAgiMap->mUnk_00][0] = v20->mUnk_08.x * 0x84 / gField->mUnk_0c + 0x80;
-                gAgiMap->mUnk_b6[gAgiMap->mUnk_00][1] = v20->mUnk_08.z * 0x64 / gField->mUnk_0c + 0x60;
+                gAgiMap->mUnk_b6[gAgiMap->mUnk_00][0] = v20->mUnk_08.x * 0x84 / gField->mRadius + 0x80;
+                gAgiMap->mUnk_b6[gAgiMap->mUnk_00][1] = v20->mUnk_08.z * 0x64 / gField->mRadius + 0x60;
                 switch (v18) {
                     case 1:
                         v21 = 0;

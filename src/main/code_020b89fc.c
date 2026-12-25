@@ -26,7 +26,7 @@
 #include "code_020c4038.h"
 #include "code_020c4be4.h"
 
-void UpdateDogCamera(struct Unk020b89fc *camera, struct FieldCamera *fieldCamera) {
+void UpdateDogCamera(struct DogCamera *camera, struct FieldCamera *fieldCamera) {
     s32 newMode;
     s32 curMode;
     s32 state;
@@ -46,8 +46,8 @@ void UpdateDogCamera(struct Unk020b89fc *camera, struct FieldCamera *fieldCamera
     s32 elapsed;
     s32 ratio;
     s32 blend;
-    struct Unk020b8774B pulled;
-    struct Unk020b8774B goal;
+    struct CameraView pulled;
+    struct CameraView goal;
     Vec3 orbitPos2;
     Vec3 orbitPos3;
     Vec3 orbitPos4;
@@ -72,10 +72,10 @@ void UpdateDogCamera(struct Unk020b89fc *camera, struct FieldCamera *fieldCamera
     Vec3 orbitPos26;
     enum { func_020b89fc_enum } mode;
 
-    mode = camera->mUnk_28;
-    if (mode != camera->mUnk_2c) {
-        camera->mUnk_28 = camera->mUnk_2c;
-        newMode = camera->mUnk_28;
+    mode = camera->mMode;
+    if (mode != camera->mNextMode) {
+        camera->mMode = camera->mNextMode;
+        newMode = camera->mMode;
         switch (newMode) {
             case 1:
                 SetupDogCameraMode1(camera);
@@ -103,7 +103,7 @@ void UpdateDogCamera(struct Unk020b89fc *camera, struct FieldCamera *fieldCamera
                 break;
         }
     }
-    curMode = camera->mUnk_28;
+    curMode = camera->mMode;
     switch (curMode) {
         case 1:
             UpdateDogCameraMode1(camera);
@@ -131,14 +131,14 @@ void UpdateDogCamera(struct Unk020b89fc *camera, struct FieldCamera *fieldCamera
             break;
     }
     UpdateCameraOrbit();
-    state = camera->mUnk_34;
-    if (state != camera->mUnk_30) {
-        camera->mUnk_38 = state;
-        camera->mUnk_34 = camera->mUnk_30;
-        camera->mUnk_40 = camera->mUnk_3e;
-        camera->mUnk_3e = camera->mUnk_3c;
-        camera->mUnk_48 = camera->mUnk_44;
-        newState = camera->mUnk_34;
+    state = camera->mState;
+    if (state != camera->mNextState) {
+        camera->mPrevState = state;
+        camera->mState = camera->mNextState;
+        camera->mPrevDogIndex = camera->mDogIndex;
+        camera->mDogIndex = camera->mNextDogIndex;
+        camera->mBlendKind = camera->mNextBlendKind;
+        newState = camera->mState;
         switch (newState) {
             case 0x16:
                 RandomizeItemView();
@@ -147,7 +147,7 @@ void UpdateDogCamera(struct Unk020b89fc *camera, struct FieldCamera *fieldCamera
                 RandomizeDogView();
                 break;
             case 0x18:
-                camera->mUnk_74 = 0;
+                camera->mCircleAngle = 0;
                 break;
             case 0:
             case 1:
@@ -178,16 +178,16 @@ void UpdateDogCamera(struct Unk020b89fc *camera, struct FieldCamera *fieldCamera
                 break;
         }
     }
-    if (camera->mUnk_34 == 4) {
-        dogIndex = camera->mUnk_3e;
-        if (camera->mUnk_3c != dogIndex) {
-            camera->mUnk_40 = dogIndex;
-            camera->mUnk_3e = camera->mUnk_3c;
-            camera->mUnk_48 = camera->mUnk_44;
+    if (camera->mState == 4) {
+        dogIndex = camera->mDogIndex;
+        if (camera->mNextDogIndex != dogIndex) {
+            camera->mPrevDogIndex = dogIndex;
+            camera->mDogIndex = camera->mNextDogIndex;
+            camera->mBlendKind = camera->mNextBlendKind;
         }
     }
-    goal = camera->mUnk_00;
-    viewState = camera->mUnk_34;
+    goal = camera->mView;
+    viewState = camera->mState;
     switch (viewState) {
         case 2:
             GetCameraOrbitViewPos(&orbitPos2);
@@ -283,8 +283,8 @@ void UpdateDogCamera(struct Unk020b89fc *camera, struct FieldCamera *fieldCamera
             ComputeRandomDogView(&goal, GetSelectedDogIndex());
             break;
         case 0x18:
-            camera->mUnk_74 += 0x20;
-            ComputeCircleAcrossView(&goal, camera->mUnk_74);
+            camera->mCircleAngle += 0x20;
+            ComputeCircleAcrossView(&goal, camera->mCircleAngle);
             break;
         case 0x19:
             GetCameraOrbitViewPos(&orbitPos25);
@@ -305,45 +305,45 @@ void UpdateDogCamera(struct Unk020b89fc *camera, struct FieldCamera *fieldCamera
             ComputeItemFollowView(&goal, item28);
             break;
     }
-    camera->mUnk_50--;
-    easeTimer = camera->mUnk_50;
+    camera->mTargetEaseTimer--;
+    easeTimer = camera->mTargetEaseTimer;
     if (easeTimer <= 0) {
-        camera->mUnk_50 = 0;
+        camera->mTargetEaseTimer = 0;
     } else {
         elapsed = CAMERA_EASE_FRAME_COUNT - easeTimer;
         ratio = gEaseFunctions.mSineOut((elapsed << 0xc) / CAMERA_EASE_FRAME_COUNT);
-        goal.mUnk_0c.x = LerpFixed_inline(camera->mUnk_54.x, goal.mUnk_0c.x, ratio);
-        goal.mUnk_0c.y = LerpFixed_inline(camera->mUnk_54.y, goal.mUnk_0c.y, ratio);
-        goal.mUnk_0c.z = LerpFixed_inline(camera->mUnk_54.z, goal.mUnk_0c.z, ratio);
+        goal.mTarget.x = LerpFixed_inline(camera->mEaseStartTarget.x, goal.mTarget.x, ratio);
+        goal.mTarget.y = LerpFixed_inline(camera->mEaseStartTarget.y, goal.mTarget.y, ratio);
+        goal.mTarget.z = LerpFixed_inline(camera->mEaseStartTarget.z, goal.mTarget.z, ratio);
     }
-    if (camera->mUnk_48 == CAMERA_BLEND_DEFAULT) {
-        camera->mUnk_48 = GetDefaultDogCameraBlend(camera->mUnk_34);
+    if (camera->mBlendKind == CAMERA_BLEND_DEFAULT) {
+        camera->mBlendKind = GetDefaultDogCameraBlend(camera->mState);
     }
-    if (camera->mUnk_4c == 1) {
-        camera->mUnk_00 = goal;
-        camera->mUnk_4c = 0;
+    if (camera->mCutRequested == 1) {
+        camera->mView = goal;
+        camera->mCutRequested = 0;
     } else {
-        blend = camera->mUnk_48;
+        blend = camera->mBlendKind;
         switch (blend) {
             case CAMERA_BLEND_CUT:
-                camera->mUnk_00 = goal;
+                camera->mView = goal;
                 break;
             case CAMERA_BLEND_FAST:
-                BlendCameraView(&camera->mUnk_00, &camera->mUnk_00, &goal, 0x400, 0x400, 0x100);
+                BlendCameraView(&camera->mView, &camera->mView, &goal, 0x400, 0x400, 0x100);
                 break;
             case CAMERA_BLEND_MEDIUM:
-                BlendCameraView(&camera->mUnk_00, &camera->mUnk_00, &goal, 0x200, 0x200, 0x100);
+                BlendCameraView(&camera->mView, &camera->mView, &goal, 0x200, 0x200, 0x100);
                 break;
             case CAMERA_BLEND_SLOW:
-                BlendCameraView(&camera->mUnk_00, &camera->mUnk_00, &goal, 0x80, 0x80, 0x40);
+                BlendCameraView(&camera->mView, &camera->mView, &goal, 0x80, 0x80, 0x40);
                 break;
             case CAMERA_BLEND_SLOWEST:
-                BlendCameraView(&camera->mUnk_00, &camera->mUnk_00, &goal, 0x40, 0x40, 0x20);
+                BlendCameraView(&camera->mView, &camera->mView, &goal, 0x40, 0x40, 0x20);
                 break;
         }
     }
-    pulled = camera->mUnk_00;
-    ApplyCameraPullBack(&camera->mUnk_00, &pulled);
+    pulled = camera->mView;
+    ApplyCameraPullBack(&camera->mView, &pulled);
     ApplyCameraView(&pulled, fieldCamera);
-    camera->mUnk_76 = data_02159e94->mItemId;
+    camera->mPrevItemKind = data_02159e94->mItemId;
 }

@@ -7,14 +7,14 @@
 #include "render_object_resources_2.h"
 #include "code_020703a4.h"
 
-struct Unk020c8d14;
+struct ProfileId;
 struct View3dParams;
 struct ObjectNode;
 struct PolygonIdRangeTable;
 struct PolygonIdRange;
 struct Unk020c93d4;
 struct NsbcaAnim;
-struct Unk020ca3a8;
+struct ModelRes;
 struct View3d;
 struct Unk0213cc90;
 struct ModelLoader;
@@ -61,13 +61,13 @@ struct G3dManager {
     /* 0c */ s32 mTexVramRanges;
     /* 10 */ u8 pad_10[0x24];
     /* 34 */ u32 mPlttVramRange[2];
-    /* 3c */ struct Unk020ca3a8 *mColAModel;
-    /* 40 */ struct Unk020ca3a8 *mColBModel;
+    /* 3c */ struct ModelRes *mColAModel;
+    /* 40 */ struct ModelRes *mColBModel;
 };
 
 extern struct ModelLoader *gModelLoader;
 extern struct SystemFlags gSystemFlags;
-extern struct Unk020c8d14 gLastProfileId;
+extern struct ProfileId gLastProfileId;
 extern void (*gSavedNodeDescFunc)(struct NNSG3dRS *, u32);
 extern struct G3dManager *gG3dManager;
 struct GeBuffer {
@@ -80,8 +80,8 @@ extern struct GeBuffer gGeBuffer[];
 void ReleaseModelLoader(struct ModelLoader *loader);
 struct ModelLoader *CreateModelLoader(void *heap);
 void ReadModelHeapFreeSize(void);
-BOOL IsLastProfileId(struct Unk020c8d14 *profileId);
-void SetLastProfileId(struct Unk020c8d14 *profileId);
+BOOL IsLastProfileId(struct ProfileId *profileId);
+void SetLastProfileId(struct ProfileId *profileId);
 BOOL IsMacAddressSet(void);
 void ReadSystemIniWrapper(void *text);
 void ReadSystemIni(u8 *text);

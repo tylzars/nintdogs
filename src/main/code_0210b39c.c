@@ -226,11 +226,11 @@ void BounceWindUpToyOffDog(struct ItemObject *item, Vec3 *push) {
 
 void BounceWindUpToyOnFloor(struct ItemObject *item, Vec3 *push, struct Unk020b114cB *restRotation) {
     struct WindUpToyWork *toy;
-    struct Unk0214a3d0 *params;
+    struct ItemPhysicsParams *params;
 
     toy = item->mWork;
     params = toy->mPhysicsParams;
-    BounceAndSettleItem(item, push, restRotation, params->mUnk_00[1], params->mUnk_00[4], 0);
+    BounceAndSettleItem(item, push, restRotation, params->mMotionParams[1], params->mMotionParams[4], 0);
     if (item->mMotion.mVelocity.y >= 0x148) {
         return;
     }
@@ -241,8 +241,8 @@ void BounceWindUpToyOnFloor(struct ItemObject *item, Vec3 *push, struct Unk020b1
 }
 
 void BounceWindUpToyOffWall(struct ItemObject *item, Vec3 *push) {
-    struct Unk0214a3d0 **v1 = item->mWork;
-    BounceItemOffWall(item, push, (*v1)->mUnk_00[2], 0);
+    struct ItemPhysicsParams **v1 = item->mWork;
+    BounceItemOffWall(item, push, (*v1)->mMotionParams[2], 0);
 }
 
 void CatchWindUpToyOnDogTouch(struct ItemObject *item, s32 dogIndex) {
@@ -497,7 +497,7 @@ static inline void NormalizeItemRotation_inline(struct ItemObject *item) {
 
 static inline void RollWindUpToyInAir_inline(struct ItemObject *item, struct WindUpToyWork *toy) {
     if (toy->mIsNearFloor == 0) {
-        RollItem(item, toy->mPhysicsParams->mUnk_30[11]);
+        RollItem(item, toy->mPhysicsParams->mFaceThrowRollParams[11]);
         NormalizeItemRotation_inline(item);
     }
 }
@@ -518,7 +518,7 @@ void UpdateFreeWindUpToy(struct ItemObject *item) {
     vec->x = 0;
     vec->y = 0;
     vec->z = 0;
-    item->mMotion.mVelocity.y += toy->mPhysicsParams->mUnk_00[0];
+    item->mMotion.mVelocity.y += toy->mPhysicsParams->mMotionParams[0];
     if (toy->mIsNearFloor != 0 && toy->mIsUpright != 0 && (windAmount = toy->mWindAmount) > 0) {
         modelMtx = item->mModelObject.mModelMtx;
         {

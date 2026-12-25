@@ -4,7 +4,7 @@
 
 struct FieldCamera;
 struct ItemCamera;
-struct Unk020b89fc;
+struct DogCamera;
 struct PointChain;
 struct CameraPath;
 
@@ -15,5 +15,5 @@ extern char gAgilityOpening1DgcName[];
 extern char gDogShowOpening1DgcName[];
 extern char gDogShowOpening2DgcName[];
 
-void UpdateItemCategoryCamera(struct Unk020b89fc *camera);
-void RequestItemCategoryCamera(struct Unk020b89fc *camera);
+void UpdateItemCategoryCamera(struct DogCamera *camera);
+void RequestItemCategoryCamera(struct DogCamera *camera);

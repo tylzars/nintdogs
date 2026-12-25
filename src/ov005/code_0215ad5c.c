@@ -124,17 +124,17 @@ void UpdateDogState1089To1091(struct DogObject *dog, Vec3 *point, s32 radiusScal
         }
     }
     if ((data_02159e94->mTouch.mFlags & 1) == 0) {
-        dog->mCounters.mUnk_1a++;
+        dog->mCounters.mNoTouchFrames++;
     } else {
-        dog->mCounters.mUnk_1a = 0;
+        dog->mCounters.mNoTouchFrames = 0;
     }
     scale = GetDogScale(dog);
     scale2 = GetDogScale(dog);
     scaleSquared = MUL_FIXED12_ROUNDED(scale2, scale);
     if (IsTouchHeldNear(gDogFieldControl, point, MUL_FIXED12_ROUNDED(scaleSquared, radiusScale)) == 0) {
-        dog->mCounters.mUnk_1c++;
+        dog->mCounters.mOffPointFrames++;
     } else {
-        dog->mCounters.mUnk_1c = 0;
+        dog->mCounters.mOffPointFrames = 0;
     }
     control2 = data_02159e94;
     moveY2 = control2->mTouchMoveY;
@@ -146,14 +146,14 @@ void UpdateDogState1089To1091(struct DogObject *dog, Vec3 *point, s32 radiusScal
         moveX2 = -moveX2;
     }
     if (moveX2 + moveY2 > 2) {
-        dog->mCounters.mUnk_1e++;
+        dog->mCounters.mTouchMoveLevel++;
     } else {
-        moveTimer = dog->mCounters.mUnk_1e;
+        moveTimer = dog->mCounters.mTouchMoveLevel;
         if (moveTimer != 0) {
-            dog->mCounters.mUnk_1e = moveTimer - 1;
+            dog->mCounters.mTouchMoveLevel = moveTimer - 1;
         }
     }
-    moveTimer2 = dog->mCounters.mUnk_1e;
+    moveTimer2 = dog->mCounters.mTouchMoveLevel;
     if (moveTimer2 > 0x3c) {
         mouthAnimId = dog->mNextAnimIds[2];
         if (mouthAnimId != 0 && mouthAnimId != 3) {
@@ -171,7 +171,7 @@ void UpdateDogState1089To1091(struct DogObject *dog, Vec3 *point, s32 radiusScal
         dog->mSwingKind = 9;
     }
     dog->mUnk_488++;
-    awayFrames = dog->mCounters.mUnk_1c;
+    awayFrames = dog->mCounters.mOffPointFrames;
     if (awayFrames > 0x14) {
         if ((data_02159e94->mTouch.mFlags & 1) != 0) {
             SetDogState(dog, 0x43d);

@@ -73,11 +73,11 @@ void UpdateAccessoryViewerDogAnims(void *dog) {
 }
 
 struct View3d *CreateAccessoryViewerView3d(NNSFndHeapHandle heap) {
-    struct Unk020ca3a8 *emptyRes;
-    struct Unk020ca3a8 *fieldRes;
+    struct ModelRes *emptyRes;
+    struct ModelRes *fieldRes;
     void *view3d;
     struct GroupNode *group;
-    struct Unkov008_0215a444 *dog;
+    struct ViewerDog *dog;
     struct View3dParams params;
 
     InitG3dManager(heap);
@@ -96,15 +96,15 @@ struct View3d *CreateAccessoryViewerView3d(NNSFndHeapHandle heap) {
     group = GetView3dNode(view3d, 0);
     AddChildNode(group, CreateModelObject(heap, 0x88, fieldRes));
     dog = CreateModelObject(heap, 0x8c, emptyRes);
-    dog->mUnk_88 = 0;
+    dog->mAnmKind = 0;
     gAccessoryViewer->mDog = dog;
-    AddChildNode(group, &dog->mUnk_00.mNode);
-    SetModelEmission(&dog->mUnk_00, 0x2108);
-    CreateModelNsbcaAnims(&dog->mUnk_00, heap, 1);
-    CreateModelNsbtpAnims(&dog->mUnk_00, heap, 1);
-    SetModelNsbtpAnim(&dog->mUnk_00, FindDogKeepEntry(gAccessoryViewerWinkNsbtpName));
-    dog->mUnk_00.mNsbtpAnims->mUnk_00.mUnk_00 = 0;
-    SetNodeUpdateCallback(&dog->mUnk_00.mNode, UpdateAccessoryViewerDogAnims);
+    AddChildNode(group, &dog->mModelObject.mNode);
+    SetModelEmission(&dog->mModelObject, 0x2108);
+    CreateModelNsbcaAnims(&dog->mModelObject, heap, 1);
+    CreateModelNsbtpAnims(&dog->mModelObject, heap, 1);
+    SetModelNsbtpAnim(&dog->mModelObject, FindDogKeepEntry(gAccessoryViewerWinkNsbtpName));
+    dog->mModelObject.mNsbtpAnims->mUnk_00.mUnk_00 = 0;
+    SetNodeUpdateCallback(&dog->mModelObject.mNode, UpdateAccessoryViewerDogAnims);
     AddLeadsToView3d(view3d);
     return view3d;
 }
