@@ -44,7 +44,7 @@ void func_02046a04(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
             v2 = 1;
             func_0203e5e8(a0, 0x2e3);
         }
-        func_0201408c(a0, v2);
+        UpdateDogAnimParticle(a0, v2);
         return;
     }
     if (func_02035424(a0, a2) != 0) {

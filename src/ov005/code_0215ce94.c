@@ -52,7 +52,7 @@ void UpdateDogState1121(struct DogObject *dog) {
 
 void UpdateDogState1122(struct DogObject *dog) {
 
-    func_02012dc8(dog);
+    UpdateDogRandomParticle(dog);
     if (dog->mStateFrames <= 0x3c) {
         return;
     }

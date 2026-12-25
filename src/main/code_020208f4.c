@@ -201,7 +201,7 @@ void func_020450d8(struct DogObject *a0) {
         func_02027644(v4, &a0->mLookTargetPos);
         func_02037130(a0, 0x300);
     }
-    if (func_0200f8d0(a0) != 0) {
+    if (TryDogHeldItemEvent(a0) != 0) {
         return;
     }
     if (func_02028714(a0, 0, 1) != 0) {
@@ -225,7 +225,7 @@ void func_02045040(struct DogObject *a0) {
         func_02027644(v2, &a0->mLookTargetPos);
         func_02037130(a0, 0x300);
     }
-    if (func_0200f8d0(a0) != 0) {
+    if (TryDogHeldItemEvent(a0) != 0) {
         return;
     }
     if (func_02028714(a0, 0, 1) != 0) {
@@ -254,7 +254,7 @@ void func_02044f5c(struct DogObject *a0) {
         func_02027644(v4, &a0->mLookTargetPos);
         func_02037130(a0, 0x300);
     }
-    if (func_0200f8d0(a0) != 0) {
+    if (TryDogHeldItemEvent(a0) != 0) {
         return;
     }
     if (func_02028714(a0, 0, 1) != 0) {
@@ -283,7 +283,7 @@ void func_02044e78(struct DogObject *a0) {
         func_02027644(v4, &a0->mLookTargetPos);
         func_02037130(a0, 0x300);
     }
-    if (func_0200f8d0(a0) != 0) {
+    if (TryDogHeldItemEvent(a0) != 0) {
         return;
     }
     if (func_02028714(a0, 0, 1) != 0) {

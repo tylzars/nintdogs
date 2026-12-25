@@ -1415,7 +1415,7 @@ void func_ov004_02167b74(struct DogObject *a0) {
 }
 
 void func_ov004_02167b4c(struct DogObject *a0) {
-    func_0201408c(a0, func_ov004_02167b88(a0, 0, 1));
+    UpdateDogAnimParticle(a0, func_ov004_02167b88(a0, 0, 1));
 }
 
 void func_ov004_02167b38(struct DogObject *a0) {
@@ -1495,12 +1495,12 @@ void func_ov004_021677a8(struct DogObject *a0) {
 }
 
 void func_ov004_0216777c(struct DogObject *a0) {
-    func_02012dc8(a0);
+    UpdateDogRandomParticle(a0);
     func_ov004_0216786c(a0, 2, 0x4b3, 0);
 }
 
 void func_ov004_02167750(struct DogObject *a0) {
-    func_02012dc8(a0);
+    UpdateDogRandomParticle(a0);
     func_ov004_0216786c(a0, 3, 0x4b4, 0);
 }
 

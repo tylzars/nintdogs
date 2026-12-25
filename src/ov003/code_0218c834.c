@@ -1864,7 +1864,7 @@ void func_ov003_021937f4(struct DogObject *a0) {
             v2->mUnk_948 = 0;
         }
     }
-    func_02014188(a0, 1);
+    SetRandomDogSubAnimOrAngle(a0, TRUE);
     func_0208a418(&a0->mSound, 0x27);
     func_02028714(a0, 0, 1);
     a0->mUnk_488++;
@@ -1930,7 +1930,7 @@ void func_ov003_021934f4(struct DogObject *a0) {
             func_02037130(a0, 0x300);
         }
     }
-    func_02014188(a0, 1);
+    SetRandomDogSubAnimOrAngle(a0, TRUE);
     if (v2 && v2->mState == 0x3de) {
         v5 = func_02028114(a0);
         func_0202507c(a0, 5, 0x11, MUL_FIXED12_ROUNDED(v5, -0x276));
@@ -3599,7 +3599,7 @@ void func_ov003_0218ed04(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
         a0->mVelocity.x += (b0.x >> 6);
         a0->mVelocity.z += (b0.z >> 6);
     }
-    func_02014188(a0, a1);
+    SetRandomDogSubAnimOrAngle(a0, a1);
     func_0208a418(&a0->mSound, 0x27);
     a0->mUnk_48c--;
     if (func_ov003_02195e78(a0) != 0) {

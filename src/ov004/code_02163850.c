@@ -337,5 +337,5 @@ void UpdateDogState1165(struct DogObject *dog) {
         func_0202fa18(dog);
         animEnded = TRUE;
     }
-    func_0201408c(dog, animEnded);
+    UpdateDogAnimParticle(dog, animEnded);
 }

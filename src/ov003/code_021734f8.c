@@ -468,7 +468,7 @@ void func_ov003_0217bda0(struct DogObject *a0, s32 a1, s32 a2) {
                 break;
         }
     }
-    if (func_0200f8d0(a0) != 0) {
+    if (TryDogHeldItemEvent(a0) != 0) {
         return;
     }
     v10 = a0->mStateFrames;
@@ -530,7 +530,7 @@ void func_ov003_0217bd18(struct DogObject *a0) {
     v1 = func_02028114(a0);
     func_02024e30(a0, 0xb, MUL_FIXED12_ROUNDED(v1, 0x5d));
     func_020394f8(a0);
-    if (func_0200f8d0(a0) != 0) {
+    if (TryDogHeldItemEvent(a0) != 0) {
         return;
     }
     if (func_0203535c(a0) == 0) {
@@ -545,7 +545,7 @@ void func_ov003_0217bc8c(struct DogObject *a0) {
     v1 = func_02028114(a0);
     func_02024e30(a0, 0xb, -MUL_FIXED12_ROUNDED(v1, 0x5d));
     func_020394f8(a0);
-    if (func_0200f8d0(a0) != 0) {
+    if (TryDogHeldItemEvent(a0) != 0) {
         return;
     }
     if (func_0203535c(a0) == 0) {
@@ -560,7 +560,7 @@ void func_ov003_0217bc00(struct DogObject *a0) {
     v1 = func_02028114(a0);
     func_02024e30(a0, 0xb, MUL_FIXED12_ROUNDED(v1, 0x5d));
     func_020394f8(a0);
-    if (func_0200f8d0(a0) != 0) {
+    if (TryDogHeldItemEvent(a0) != 0) {
         return;
     }
     if (func_0203535c(a0) == 0) {
@@ -575,7 +575,7 @@ void func_ov003_0217bb70(struct DogObject *a0) {
     v1 = func_02028114(a0);
     func_02024e30(a0, 0xb, -MUL_FIXED12_ROUNDED(v1, 0x5d));
     func_020394f8(a0);
-    if (func_0200f8d0(a0) != 0) {
+    if (TryDogHeldItemEvent(a0) != 0) {
         return;
     }
     if (func_0203535c(a0) == 0) {
@@ -768,7 +768,7 @@ static inline void func_ov003_0217a910_inline(struct DogObject *a0) {
     struct ItemObject *v1;
 
     a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
-    if (func_0200f8d0(a0) != 0) {
+    if (TryDogHeldItemEvent(a0) != 0) {
         return;
     }
     if (func_0203535c(a0) == 0) {
@@ -899,7 +899,7 @@ void func_ov003_0217a83c(struct DogObject *a0) {
 
     func_0201bd9c(a0, -1);
     a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
-    if (func_0200f8d0(a0) != 0) {
+    if (TryDogHeldItemEvent(a0) != 0) {
         return;
     }
     if (func_0203535c(a0) == 0) {
@@ -1090,7 +1090,7 @@ void func_ov003_0217a190(struct DogObject *a0) {
         v1 = 1;
         func_ov003_02179cf4_inline2(a0);
     }
-    func_0201408c(a0, v1);
+    UpdateDogAnimParticle(a0, v1);
 }
 
 void func_ov003_02179cf4(struct DogObject *a0, s32 a1) {
@@ -1288,12 +1288,12 @@ void func_ov003_02179a58(struct DogObject *a0, s32 a1) {
 }
 
 void func_ov003_02179a34(struct DogObject *a0) {
-    func_02010464(a0, 0);
+    UpdateDogSubAnimBySubPose(a0, 0);
     func_ov003_02179a58(a0, 0xa);
 }
 
 void func_ov003_02179a10(struct DogObject *a0) {
-    func_02010464(a0, 0);
+    UpdateDogSubAnimBySubPose(a0, 0);
     func_ov003_02179a58(a0, 1);
 }
 
@@ -3557,7 +3557,7 @@ s32 func_ov003_021734f8(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s3
             func_0200c564(a0, &b40);
         }
     }
-    func_02014188(a0, a4);
+    SetRandomDogSubAnimOrAngle(a0, a4);
     v4 = func_ov003_021734f8_inline3(a0, &b40);
     a0->mUnk_48c++;
     if (v3 == 0) {
