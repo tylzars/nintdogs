@@ -199,9 +199,9 @@ void func_020c471c(struct ItemObject *a0) {
     v1 = a0->mWork;
     v2 = v1->mUnk_00;
     DragOrThrowItem(a0, v2->mUnk_30[6], v2->mUnk_30[7], v2->mUnk_30[8], v2->mUnk_30[9], v2->mUnk_30[10], 4);
-    func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                  ComputeItemWallRadius(a0->mStatus.mActiveFrames, a0->mRadius), func_020c4920, 0, func_020c48ec,
-                  (s32(*)()) func_020c48d0, func_020c48c4);
+    CollideItem(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
+                ComputeItemWallRadius(a0->mStatus.mActiveFrames, a0->mRadius), func_020c4920, 0, func_020c48ec,
+                (s32(*)()) func_020c48d0, func_020c48c4);
     v5 = data_02140c18;
     SetVec3_inline(&b24, a0->mMotion.mRotation.mRows[1].x, a0->mMotion.mRotation.mRows[1].y,
                    a0->mMotion.mRotation.mRows[1].z);
@@ -268,15 +268,15 @@ void func_020c45c0(struct ItemObject *a0) {
     a0->mMotion.mRotation.mRows[2].x = b48.x;
     a0->mMotion.mRotation.mRows[2].y = b48.y;
     a0->mMotion.mRotation.mRows[2].z = b48.z;
-    func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                  ComputeItemWallRadius(a0->mStatus.mActiveFrames, a0->mRadius), func_020c4920, 0, func_020c48ec,
-                  (s32(*)()) func_020c48d0, func_020c48c4);
+    CollideItem(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
+                ComputeItemWallRadius(a0->mStatus.mActiveFrames, a0->mRadius), func_020c4920, 0, func_020c48ec,
+                (s32(*)()) func_020c48d0, func_020c48c4);
 }
 
 void func_020c454c(struct ItemObject *a0) {
-    func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                  ComputeItemWallRadius(a0->mStatus.mActiveFrames, a0->mRadius), func_020c4920, 0, func_020c48ec,
-                  (s32(*)()) func_020c48d0, func_020c48c4);
+    CollideItem(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
+                ComputeItemWallRadius(a0->mStatus.mActiveFrames, a0->mRadius), func_020c4920, 0, func_020c48ec,
+                (s32(*)()) func_020c48d0, func_020c48c4);
 }
 
 void func_020c4408(struct ItemObject *a0) {
@@ -344,7 +344,7 @@ void func_020c4394(struct ItemObject *a0, NNSFndHeapHandle a1) {
     InitItem(a0, 0x1d);
     a0->mEnterStateCallback = func_020c3f1c;
     a0->mUpdateStateCallback = func_020c38e4;
-    a0->mRemoveCallback = func_020c4234;
+    a0->mRemoveCallback = NopRemovePotItem;
     a0->mWork = HeapAlloc(a1, 0xc);
     v1 = a0->mWork;
     v1->mUnk_00 = GetItemPhysicsParams(0x1b);
@@ -357,7 +357,7 @@ void func_020c4320(struct ItemObject *a0, NNSFndHeapHandle a1) {
     InitItem(a0, 0x1e);
     a0->mEnterStateCallback = func_020c3f1c;
     a0->mUpdateStateCallback = func_020c38e4;
-    a0->mRemoveCallback = func_020c4234;
+    a0->mRemoveCallback = NopRemovePotItem;
     a0->mWork = HeapAlloc(a1, 0xc);
     v1 = a0->mWork;
     v1->mUnk_00 = GetItemPhysicsParams(0x1c);
@@ -370,7 +370,7 @@ void func_020c42ac(struct ItemObject *a0, NNSFndHeapHandle a1) {
     InitItem(a0, 0x1f);
     a0->mEnterStateCallback = func_020c3f1c;
     a0->mUpdateStateCallback = func_020c38e4;
-    a0->mRemoveCallback = func_020c4234;
+    a0->mRemoveCallback = NopRemovePotItem;
     a0->mWork = HeapAlloc(a1, 0xc);
     v1 = a0->mWork;
     v1->mUnk_00 = GetItemPhysicsParams(0x1d);
@@ -383,14 +383,14 @@ void func_020c4238(struct ItemObject *a0, NNSFndHeapHandle a1) {
     InitItem(a0, 0x20);
     a0->mEnterStateCallback = func_020c3f1c;
     a0->mUpdateStateCallback = func_020c38e4;
-    a0->mRemoveCallback = func_020c4234;
+    a0->mRemoveCallback = NopRemovePotItem;
     a0->mWork = HeapAlloc(a1, 0xc);
     v1 = a0->mWork;
     v1->mUnk_00 = GetItemPhysicsParams(0x1e);
     ApplyItemPhysicsParams(0x1e, a0);
 }
 
-void func_020c4234(struct ItemObject *a0) {}
+void NopRemovePotItem(struct ItemObject *item) {}
 
 void func_020c4038(struct ItemObject *a0) {
     struct Unk020c3b7c *v1;

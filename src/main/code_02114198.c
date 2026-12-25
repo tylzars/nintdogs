@@ -121,11 +121,11 @@ void UpdateBallFlight(struct ItemObject *item) {
     item->mMotion.mRotation.mRows[2].x = zAxis.x;
     item->mMotion.mRotation.mRows[2].y = zAxis.y;
     item->mMotion.mRotation.mRows[2].z = zAxis.z;
-    func_020aff08(item, item->mRadius, NULL, NULL, ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius),
-                  BounceBallOffDog, BounceBallOnFloor, NULL, (s32(*)()) BounceBallOffWall, CatchOrFreeBallOnDogTouch);
+    CollideItem(item, item->mRadius, NULL, NULL, ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius),
+                BounceBallOffDog, BounceBallOnFloor, NULL, (s32(*)()) BounceBallOffWall, CatchOrFreeBallOnDogTouch);
 }
 
 void CollideBall(struct ItemObject *item) {
-    func_020aff08(item, item->mRadius, NULL, NULL, ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius),
-                  BounceBallOffDog, BounceBallOnFloor, NULL, (s32(*)()) BounceBallOffWall, CatchOrFreeBallOnDogTouch);
+    CollideItem(item, item->mRadius, NULL, NULL, ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius),
+                BounceBallOffDog, BounceBallOnFloor, NULL, (s32(*)()) BounceBallOffWall, CatchOrFreeBallOnDogTouch);
 }

@@ -326,9 +326,8 @@ void UpdateBalloonFlight(struct ItemObject *item) {
         item->mHalfExtents.x = radius;
         item->mHalfExtents.y = radius;
         item->mHalfExtents.z = radius;
-        func_020aff08(item, item->mRadius, NULL, NULL,
-                      ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceBalloonOffDog,
-                      BounceBalloonOnFloor, NULL, (s32(*)()) BounceBalloonOffWall, GrabBalloon);
+        CollideItem(item, item->mRadius, NULL, NULL, ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius),
+                    BounceBalloonOffDog, BounceBalloonOnFloor, NULL, (s32(*)()) BounceBalloonOffWall, GrabBalloon);
     }
     speedX = item->mMotion.mVelocity.x;
     if (speedX > 0x10) {

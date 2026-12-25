@@ -13,7 +13,7 @@ void EnterDogState902(struct DogObject *dog) {
     dog->mNextAnimIds[1] = 7;
     dog->mLookMode = 5;
     dog->mSwingKind = 9;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     AddDogToFrontRow(dog);
     SetDogRandomNearTargets(dog);
@@ -138,33 +138,33 @@ void EnterDogState910(struct DogObject *dog) {
     AddScaledVec3(offset * 0xfffffe66, &cameraRight, &dog->mPos, &dog->mFaceTargetPos);
     faceTarget = &dog->mFaceTargetPos;
     AddScaledVec3(0xffff0fc4, &cameraBack, faceTarget, faceTarget);
-    func_02023644(dog, 0x24, 2);
+    SetSettledDogTrickCandidate(dog, 0x24, 2);
 }
 
 void EnterDogState911(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x144;
     dog->mLookMode = 5;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     AddDogToFrontRow(dog);
-    func_02023644(dog, 0x25, 1);
+    SetSettledDogTrickCandidate(dog, 0x25, 1);
 }
 
 void EnterDogState912(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x8d;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     AddDogToFrontRow(dog);
-    func_02023644(dog, 0x28, 1);
+    SetSettledDogTrickCandidate(dog, 0x28, 1);
 }
 
 void EnterDogState913(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x143;
     dog->mLookMode = 5;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     AddDogToFrontRow(dog);
-    func_02023644(dog, 0x25, 2);
+    SetSettledDogTrickCandidate(dog, 0x25, 2);
 }
 
 void EnterDogState914(struct DogObject *dog) {
@@ -203,5 +203,5 @@ void EnterDogState915(struct DogObject *dog) {
     AddScaledVec3(offset * 0x19a, &cameraRight, &dog->mPos, &dog->mFaceTargetPos);
     faceTarget = &dog->mFaceTargetPos;
     AddScaledVec3(0xf03c, &cameraBack, faceTarget, faceTarget);
-    func_02023644(dog, 0x24, 1);
+    SetSettledDogTrickCandidate(dog, 0x24, 1);
 }

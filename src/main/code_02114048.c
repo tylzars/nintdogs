@@ -68,9 +68,9 @@ void UpdateBallState(struct ItemObject *item) {
             return;
         case 3:
             DragOrThrowItem(item, 0x50, 0x50, 0x70, 0x1ec, 0x800, 4);
-            func_020aff08(item, item->mRadius, NULL, NULL,
-                          ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceBallOffDog,
-                          BounceBallOnFloor, NULL, (s32(*)()) BounceBallOffWall, CatchOrFreeBallOnDogTouch);
+            CollideItem(item, item->mRadius, NULL, NULL,
+                        ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceBallOffDog,
+                        BounceBallOnFloor, NULL, (s32(*)()) BounceBallOffWall, CatchOrFreeBallOnDogTouch);
             return;
         case 1:
             UpdateBallFlight(item);

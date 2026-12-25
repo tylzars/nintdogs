@@ -2177,7 +2177,7 @@ void UpdateDogState1142(struct DogObject *dog) {
     } else {
         SetDogNextAnim(dog, 0, 0x111);
         SetDogNextAnim(dog, 3, GetDogBreedEarAnimId(dog));
-        func_02026b9c(dog);
+        SetDogTurnMotion(dog);
         dog->mLookMode = 0;
         if (IsDogAnimAtEnd(dog) != 0) {
             dog->mStep = 1;
@@ -3901,10 +3901,10 @@ void SetupDog2Emitter50Point0(struct Unk02081174 *emitter) {
     SetupDogSizedEmitter50(emitter, point, dog);
 }
 
-static inline void PlaceDogEmitter50Point_inline(struct Unk02081174 *a0, struct DogObject *a1, s32 a2) {
-    Vec3 *v1 = a1->mUnk_324;
+static inline void PlaceDogEmitter50Point_inline(struct Unk02081174 *emitter, struct DogObject *dog, s32 pointIndex) {
+    Vec3 *points = dog->mUnk_324;
 
-    SetupDogSizedEmitter50(a0, &v1[a2], a1);
+    SetupDogSizedEmitter50(emitter, &points[pointIndex], dog);
 }
 
 void SetupDog0Emitter50Point1(struct Unk02081174 *emitter) {

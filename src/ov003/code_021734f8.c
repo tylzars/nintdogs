@@ -959,7 +959,7 @@ void UpdateDogState854(struct DogObject *dog) {
             if (IsDogAnimAtEnd(dog) != 0) {
                 SetDogNextAnim(dog, isDone, 0x111);
                 SetDogNextAnim(dog, 3, GetDogBreedEarAnimId(dog));
-                func_02026b9c(dog);
+                SetDogTurnMotion(dog);
                 dog->mLookMode = 0xa;
             }
             break;
@@ -2217,7 +2217,7 @@ void UpdateDogState905(struct DogObject *dog) {
     UpdateDogRubbableState(dog, 0, 0x1ff, TRUE, TRUE, TRUE, TRUE, dog->mStateFrames > 0x64, 0x30, 3, 0, 0);
 }
 
-void func_ov003_021774c8(struct DogObject *a0) {}
+void NopUpdateDogState906(struct DogObject *dog) {}
 
 void UpdateDogState907(struct DogObject *dog) {
     Vec3 cameraRight;

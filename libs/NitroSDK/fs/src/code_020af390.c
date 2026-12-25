@@ -40,79 +40,80 @@ const u8 gRopeJoint05Name[16] = "joint05";
 const u8 gRopeJoint08Name[16] = "joint08";
 const u8 gRopeJoint10Name[16] = "joint10";
 
-s32 func_020afc84(struct ItemObject *a0, s32 a1, void *a2, void *a3, s32 a4, void (*a5)(), void (*a6)(), void (*a7)(),
-                  s32 (*a8)(), void (*a9)()) {
-    s16 v7;
-    s32 v1;
-    void *v9;
-    s32 v6;
-    Vec3 *v2;
-    s32 v3;
-    s32 v10;
-    Vec3 *v12;
-    s32 v16;
-    Vec3 *v17;
-    s32 v18;
-    Vec3 b12;
-    Vec3 b24;
-    u8 b36[48];
-    Vec3 b84;
+s32 CollideItemLongReach(struct ItemObject *item, s32 radius, void *halfExtents, void *faceWeights, s32 wallRadius,
+                         void (*onDog)(), void (*onFloor)(), void (*onBoxFloor)(), s32 (*onWall)(), void (*onCatch)()) {
+    s16 i;
+    s32 touched;
+    void *dog;
+    s32 catchRadius;
+    Vec3 *pushPtr;
+    s32 state;
+    s32 holderIndex;
+    Vec3 *floorPushPtr;
+    s32 newState;
+    Vec3 *wallPushPtr;
+    s32 hitWall;
+    Vec3 dogPush;
+    Vec3 floorPush;
+    u8 rotation[48];
+    Vec3 wallPush;
 
-    v1 = 0;
-    FillVec3_inline(&b12, 0);
-    v2 = &b12;
-    v3 = a0->mStatus.mState;
-    if (v3 != 0 && v3 != 2 && v3 != 6 && v3 != 8) {
-        v6 = a1 * 3;
-        for (v7 = 0; v7 < 3; v7++) {
-            v9 = GetDogObject(v7);
-            v10 = a0->mStatus.mHolderIndex;
-            if (v9 != NULL && v7 != v10 && IsDogIkakuState(v9) == 0) {
-                if (PushOutOfDogBody(v9, &a0->mMotion.mPos, a1, v2) != 0) {
-                    a0->mContactFlags |= 1 << (v7 + 3);
-                    v1 = 1;
+    touched = 0;
+    FillVec3_inline(&dogPush, 0);
+    pushPtr = &dogPush;
+    state = item->mStatus.mState;
+    if (state != 0 && state != 2 && state != 6 && state != 8) {
+        catchRadius = radius * 3;
+        for (i = 0; i < 3; i++) {
+            dog = GetDogObject(i);
+            holderIndex = item->mStatus.mHolderIndex;
+            if (dog != NULL && i != holderIndex && IsDogIkakuState(dog) == 0) {
+                if (PushOutOfDogBody(dog, &item->mMotion.mPos, radius, pushPtr) != 0) {
+                    item->mContactFlags |= 1 << (i + 3);
+                    touched = 1;
                 }
-                if (IsDogInCatchWindow(v9) != 0 && a0->mStatus.mContactTimer == 0 && (a0->mContactFlags & 7) == 0 &&
-                    PushOutOfDogFront(v9, &a0->mMotion.mPos, v6, v2) != 0) {
-                    a0->mContactFlags |= (1 << v7);
-                    a9(a0, v7);
-                    v1 = 1;
+                if (IsDogInCatchWindow(dog) != 0 && item->mStatus.mContactTimer == 0 &&
+                    (item->mContactFlags & 7) == 0 &&
+                    PushOutOfDogFront(dog, &item->mMotion.mPos, catchRadius, pushPtr) != 0) {
+                    item->mContactFlags |= (1 << i);
+                    onCatch(item, i);
+                    touched = 1;
                 }
-                if (a0->mStatus.mState == 4 || a0->mNextState == 4) {
-                    b12.x = 0;
-                    b12.y = 0;
-                    b12.z = 0;
+                if (item->mStatus.mState == 4 || item->mNextState == 4) {
+                    dogPush.x = 0;
+                    dogPush.y = 0;
+                    dogPush.z = 0;
                 }
             }
         }
-        if (v1 != 0) {
-            a5(a0, &b12);
+        if (touched != 0) {
+            onDog(item, &dogPush);
         }
     }
-    if (a0->mStatus.mState == 1 && a0->mNextState != 4) {
-        v12 = (Vec3 *) &b24.x;
-        v12->x = 0;
-        v12->y = 0;
-        v12->z = 0;
-        if (a7 != NULL) {
-            if (ComputeItemFloorContact(a0, a2, a3, v12, b36) != 0) {
-                a7(a0, &b24, b36);
+    if (item->mStatus.mState == 1 && item->mNextState != 4) {
+        floorPushPtr = (Vec3 *) &floorPush.x;
+        floorPushPtr->x = 0;
+        floorPushPtr->y = 0;
+        floorPushPtr->z = 0;
+        if (onBoxFloor != NULL) {
+            if (ComputeItemFloorContact(item, halfExtents, faceWeights, floorPushPtr, rotation) != 0) {
+                onBoxFloor(item, &floorPush, rotation);
             }
-        } else if (PushAboveFloor_inline(a0, a1, &b24) != 0) {
-            a6(a0, &b24);
+        } else if (PushAboveFloor_inline(item, radius, &floorPush) != 0) {
+            onFloor(item, &floorPush);
         }
     }
-    v16 = a0->mStatus.mState;
-    if (v16 != 1) {
-        return v16;
+    newState = item->mStatus.mState;
+    if (newState != 1) {
+        return newState;
     }
-    v17 = &b84;
-    FillVec3_inline(v17, 0);
-    v18 = AddUnblockedWallPush(&a0->mMotion.mPos, a1, a4, v17, &b12);
-    if (v18 == 0) {
-        return v18;
+    wallPushPtr = &wallPush;
+    FillVec3_inline(wallPushPtr, 0);
+    hitWall = AddUnblockedWallPush(&item->mMotion.mPos, radius, wallRadius, wallPushPtr, &dogPush);
+    if (hitWall == 0) {
+        return hitWall;
     }
-    return a8(a0, &b84);
+    return onWall(item, &wallPush);
 }
 
 BOOL RequestItemHide(struct ItemObject *item) {
@@ -315,7 +316,7 @@ void InitRopeItem(struct ItemObject *item, s32 *heap) {
     InitItem(item, 0x4e);
     item->mEnterStateCallback = EnterRopeItemState;
     item->mUpdateStateCallback = UpdateRopeItemState;
-    item->mRemoveCallback = func_020af38c;
+    item->mRemoveCallback = NopRemoveRopeItem;
     item->mPlaceCallback = PlaceRopeItem;
     item->mMoveLevelCallback = UpdateRopeMoveLevel;
     item->mGripThickness = 0x19a;

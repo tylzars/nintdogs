@@ -30,7 +30,7 @@ extern struct ModelObject *data_027c0b64;
 
 void UpdateStringToyPoints(struct ItemObject *item, u8 *startPin, u8 *endPin);
 void EnterStringToyState(struct ItemObject *item);
-void func_020aaa7c(struct ItemObject *a0);
+void NopRemoveStringItem(struct ItemObject *item);
 void InitStringToyItem(struct ItemObject *item, NNSFndHeapHandle heap);
 void SetStringToySegment2Mtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx);
 void SetStringToySegment1Mtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx);
@@ -173,7 +173,7 @@ extern struct Unk0213eac0 gDiscShapes[];
 
 void EnterDiscState(struct ItemObject *item);
 void StartDiscCatch(struct ItemObject *item);
-void func_020ad6f8(struct ItemObject *a0);
+void NopRemoveFrisbeeItem(struct ItemObject *item);
 void InitFrisbeeGItem(struct ItemObject *item, NNSFndHeapHandle heap);
 void InitFrisbeeOItem(struct ItemObject *item, NNSFndHeapHandle heap);
 void InitFrisbeeNItem(struct ItemObject *item, NNSFndHeapHandle heap);

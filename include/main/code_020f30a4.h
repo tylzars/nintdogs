@@ -17,6 +17,6 @@ void UpdateKeepCells(struct KeepState *keep);
 void UpdateKeepTouch(struct KeepState *keep);
 void PressKeepBackButton(s32 layout, struct KeepState *keep, s16 touchX, s16 touchY);
 void UpdateKeepWirelessCell(struct KeepState *keep);
-void func_020f3abc(struct KeepState *keep);
+void UpdateKeepTrickButton(struct KeepState *keep);
 void HideKeepBackButton(struct KeepState *keep);
 void EnableKeepTouch(struct KeepState *keep);

@@ -12,4 +12,4 @@ void ChangeConsoleScene(s32 sceneId);
 void RequestConsoleScene(s32 sceneId);
 void InitConsole(struct Console *console);
 struct Console *CreateConsole(s32 kind, NNSFndHeapHandle heap);
-BOOL func_020eefc0(void);
+BOOL IsKeepTrickButtonAllowed(void);

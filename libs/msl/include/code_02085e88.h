@@ -53,6 +53,6 @@ s32 ComputeTextBlockHeight(struct Font *font, u16 *str, s32 lineSpacing);
 s32 ComputeTextBlockWidth(struct Font *font, u16 *str, s32 spacing);
 u16 *ComputeTextLineWidth(struct Font *font, u16 *str, s32 *outWidth, s32 spacing);
 s32 GetCharWidth(struct Font *font, s32 code);
-void func_02086004(struct Font *a0, struct TextCanvas *a1, struct TextAnchor a2, struct TextAnchor a3, s32 a4, s32 a5,
-                   u16 *a6, s32 a7);
+void DrawAlignedText(struct Font *font, struct TextCanvas *canvas, struct TextAnchor anchorX, struct TextAnchor anchorY,
+                     s32 charSpacing, s32 lineSpacing, u16 *text, s32 color);
 s32 GetLineAlignOffset();

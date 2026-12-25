@@ -14,35 +14,35 @@ s32 GetLineAlignOffset(struct TextAnchor anchor, s32 width) {
     return width;
 }
 
-void func_02086004(struct Font *a0, struct TextCanvas *a1, struct TextAnchor a2, struct TextAnchor a3, s32 a4, s32 a5,
-                   u16 *a6, s32 a7) {
-    s32 b0;
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    u16 v7;
-    u16 v8;
+void DrawAlignedText(struct Font *font, struct TextCanvas *canvas, struct TextAnchor anchorX, struct TextAnchor anchorY,
+                     s32 charSpacing, s32 lineSpacing, u16 *text, s32 color) {
+    s32 lineWidth;
+    s32 textWidth;
+    s32 textHeight;
+    s32 startX;
+    s32 originX;
+    s32 drawX;
+    s32 drawY;
+    u16 glyph;
+    u16 code;
 
-    v1 = ComputeTextBlockWidth(a0, a6, a4);
-    v2 = ComputeTextBlockHeight(a0, a6, a5);
-    v3 = GetTextStartX(a2, v1);
-    v6 = GetTextStartY(a3, v2);
-    v4 = v3 + GetLineAlignOffset(a2, v1);
-    v5 = v4;
-    ComputeTextLineWidth(a0, a6, &b0, a4);
-    v5 -= GetLineAlignOffset(a2, b0);
-    for (v8 = *a6; v8 != 0; v8 = *++a6) {
-        if (v8 == 0xa) {
-            ComputeTextLineWidth(a0, a6 + 1, &b0, a4);
-            v5 = v4 - GetLineAlignOffset(a2, b0);
-            v6 += a0->mCellHeight + a5;
-        } else if (v8 != 0xd) {
-            v7 = FindFontGlyphIndex(a0, v8);
-            DrawGlyph(a0, a1, v5 - a0->mCharWidths[v7].mLeftOffset, v6, v7, a7);
-            v5 += a4 + a0->mCharWidths[v7].mWidth;
+    textWidth = ComputeTextBlockWidth(font, text, charSpacing);
+    textHeight = ComputeTextBlockHeight(font, text, lineSpacing);
+    startX = GetTextStartX(anchorX, textWidth);
+    drawY = GetTextStartY(anchorY, textHeight);
+    originX = startX + GetLineAlignOffset(anchorX, textWidth);
+    drawX = originX;
+    ComputeTextLineWidth(font, text, &lineWidth, charSpacing);
+    drawX -= GetLineAlignOffset(anchorX, lineWidth);
+    for (code = *text; code != 0; code = *++text) {
+        if (code == 0xa) {
+            ComputeTextLineWidth(font, text + 1, &lineWidth, charSpacing);
+            drawX = originX - GetLineAlignOffset(anchorX, lineWidth);
+            drawY += font->mCellHeight + lineSpacing;
+        } else if (code != 0xd) {
+            glyph = FindFontGlyphIndex(font, code);
+            DrawGlyph(font, canvas, drawX - font->mCharWidths[glyph].mLeftOffset, drawY, glyph, color);
+            drawX += charSpacing + font->mCharWidths[glyph].mWidth;
         }
     }
 }

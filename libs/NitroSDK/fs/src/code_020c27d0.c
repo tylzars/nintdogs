@@ -209,7 +209,7 @@ void func_020c2d14(struct DogShowCamera *a0, s32 a1) {
     PrintCameraViewDebug(&a0->mView, (a1 + 3) & 0xff);
 }
 
-void func_020c2d10(void) {}
+void NopInitWalkMeetCamera(void) {}
 
 void func_020c2ce4(void *a0, struct FieldCamera *a1) {
     ComputeFixedView(a0);
@@ -277,7 +277,7 @@ void func_020c2a5c(struct ItemObject *a0, s32 *a1, s32 a2) {
     InitItem(a0, (s16) a2);
     a0->mEnterStateCallback = func_020c27d0;
     a0->mUpdateStateCallback = func_020c26bc;
-    a0->mRemoveCallback = func_020c2a38;
+    a0->mRemoveCallback = NopRemoveItemBoxItem;
     a0->mWork = HeapAlloc(a1, 4);
     if (a0->mWork) {
         v1 = a0->mWork;
@@ -302,7 +302,7 @@ void func_020c2a3c(struct ItemObject *a0, s32 *a1) {
     func_020c2a5c(a0, a1, 0x71);
 }
 
-void func_020c2a38(struct ItemObject *a0) {}
+void NopRemoveItemBoxItem(struct ItemObject *item) {}
 
 void func_020c2890(struct ItemObject *a0) {
     struct DogObject *v1;

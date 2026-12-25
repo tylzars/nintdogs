@@ -131,7 +131,7 @@ void func_020c1ea0(struct Unk020b89fc *a0) {
     func_020c1ed8(a0);
 }
 
-void func_020c1e9c(void) {}
+void NopInitBathBrushCamera(void) {}
 
 void func_020c1e3c(void *a0, struct FieldCamera *a1) {
     s32 v1;

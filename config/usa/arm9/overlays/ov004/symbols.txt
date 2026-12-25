@@ -334,7 +334,7 @@ gWalkRouteJoinTiles kind:data(any) addr:0x0216e0f0
 @13047 kind:data(any) addr:0x0216e2d0 local
 gRoadLookModeOddsByDogKind kind:data(any) addr:0x0216e2f0
 gRoadWaitOrSitOddsByDogKind kind:data(any) addr:0x0216e2fc
-@6105 kind:data(any) addr:0x0216e308 local
+@6126 kind:data(any) addr:0x0216e308 local
 @5641 kind:data(any) addr:0x0216e32c local
 @5642 kind:data(any) addr:0x0216e330 local
 @5643 kind:data(any) addr:0x0216e344 local

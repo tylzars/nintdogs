@@ -172,7 +172,7 @@ void UpdateDogSmellAtDog(struct DogObject *dog, void *other, s32 usesSecondPoint
             return;
         }
         SetDogNextAnim(dog, 0, 0);
-        func_02026b9c(dog);
+        SetDogTurnMotion(dog);
         dog->mStep = 1;
     }
 }

@@ -200,10 +200,10 @@ void UpdateDogState410And419(struct DogObject *dog, s32 side) {
                 return;
             }
             if (side == 0) {
-                func_02023644(dog, 0x11, 1);
+                SetSettledDogTrickCandidate(dog, 0x11, 1);
                 return;
             }
-            func_02023644(dog, 0x11, 2);
+            SetSettledDogTrickCandidate(dog, 0x11, 2);
             return;
         }
         if (dog->mNextAnimIds[0] == 0x1b) {

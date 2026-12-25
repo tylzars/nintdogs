@@ -161,14 +161,14 @@ void UpdateBallBFlight(struct ItemObject *item) {
     item->mMotion.mRotation.mRows[2].x = rowZ.x;
     item->mMotion.mRotation.mRows[2].y = rowZ.y;
     item->mMotion.mRotation.mRows[2].z = rowZ.z;
-    func_020aff08(item, item->mRadius, NULL, NULL, ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius),
-                  BounceBallBOffDog, BounceBallBOnFloor, NULL, (s32(*)()) BounceBallBOffWall, GrabBallB);
+    CollideItem(item, item->mRadius, NULL, NULL, ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius),
+                BounceBallBOffDog, BounceBallBOnFloor, NULL, (s32(*)()) BounceBallBOffWall, GrabBallB);
 }
 
 // Runs only the collision step of a ball.
 void CollideBallB(struct ItemObject *item) {
-    func_020aff08(item, item->mRadius, NULL, NULL, ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius),
-                  BounceBallBOffDog, BounceBallBOnFloor, NULL, (s32(*)()) BounceBallBOffWall, GrabBallB);
+    CollideItem(item, item->mRadius, NULL, NULL, ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius),
+                BounceBallBOffDog, BounceBallBOnFloor, NULL, (s32(*)()) BounceBallBOffWall, GrabBallB);
 }
 
 void UpdateBallBState(struct ItemObject *item) {
@@ -183,9 +183,9 @@ void UpdateBallBState(struct ItemObject *item) {
             return;
         case 3:
             DragOrThrowItem(item, 0x50, 0x50, 0x70, 0x1ec, 0x800, 4);
-            func_020aff08(item, item->mRadius, NULL, NULL,
-                          ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceBallBOffDog,
-                          BounceBallBOnFloor, NULL, (s32(*)()) BounceBallBOffWall, GrabBallB);
+            CollideItem(item, item->mRadius, NULL, NULL,
+                        ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceBallBOffDog,
+                        BounceBallBOnFloor, NULL, (s32(*)()) BounceBallBOffWall, GrabBallB);
             return;
         case 1:
             UpdateBallBFlight(item);

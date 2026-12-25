@@ -213,7 +213,8 @@ void PrintObjTextBox(s32 layer, struct TextBox *boxes, s32 key, struct TextAncho
             } else if (pitch > 0) {
                 DrawTextFixedPitch(font, canvas, posX, posY, spaceX, spaceY, text, color, pitch);
             } else {
-                func_020cacf0(drawState, font, canvas, posX, posY, spaceX, spaceY, text, labelColor, insertFunc);
+                DrawTaggedTextProportional(drawState, font, canvas, posX, posY, spaceX, spaceY, text, labelColor,
+                                           insertFunc);
             }
             canvas++;
             obj++;

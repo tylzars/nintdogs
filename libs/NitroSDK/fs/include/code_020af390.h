@@ -42,5 +42,5 @@ BOOL RequestItemFree(struct ItemObject *item);
 BOOL RequestItemDrag(struct ItemObject *item);
 BOOL RequestItemAwaitTouch(struct ItemObject *item);
 BOOL RequestItemHide(struct ItemObject *item);
-s32 func_020afc84(struct ItemObject *a0, s32 a1, void *a2, void *a3, s32 a4, void (*a5)(), void (*a6)(), void (*a7)(),
-                  s32 (*a8)(), void (*a9)());
+s32 CollideItemLongReach(struct ItemObject *item, s32 radius, void *halfExtents, void *faceWeights, s32 wallRadius,
+                         void (*onDog)(), void (*onFloor)(), void (*onBoxFloor)(), s32 (*onWall)(), void (*onCatch)());

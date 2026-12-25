@@ -63,7 +63,7 @@ void InitPianoItem(struct ItemObject *item, s32 *heap) {
     InitItem(item, 0x4f);
     item->mEnterStateCallback = EnterPianoState;
     item->mUpdateStateCallback = UpdatePianoState;
-    item->mRemoveCallback = func_02113e40;
+    item->mRemoveCallback = NopRemovePianoItem;
     item->mPreDrawCallback = DrawPiano;
     item->mDisplayCallback = UpdatePianoDisplay;
     item->mSoundCallback = UpdatePianoItemSound;
@@ -101,7 +101,7 @@ void InitPianoItem(struct ItemObject *item, s32 *heap) {
     work->mCameraDogIndex = -1;
 }
 
-void func_02113e40(struct ItemObject *a0) {}
+void NopRemovePianoItem(struct ItemObject *item) {}
 
 void EnterPianoState(struct ItemObject *item) {
     s32 state;

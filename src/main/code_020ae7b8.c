@@ -159,7 +159,7 @@ void CheckRopeJumps(struct ItemObject *item) {
         landedDog = GetDogObject(landIndex);
         if (landedDog != NULL && IsDogJustLanded(landedDog) != 0) {
             if (rope->mDogPassed[landIndex] == 1 && rope->mDogHit[landIndex] == 0) {
-                func_02028184(landedDog);
+                NopDogJumpedRope(landedDog);
             }
             rope->mDogHit[landIndex] = 0;
             rope->mDogPassed[landIndex] = 0;

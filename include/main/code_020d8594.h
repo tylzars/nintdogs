@@ -13,7 +13,7 @@ struct Unk02159e78B;
 
 extern s32 gFieldModelDrop;
 
-s32 func_020d8594(void);
+s32 DoesFieldScaleThrowBySwipe(void);
 s32 StartKennelFieldAnim(void);
 void CreateFieldModels(NNSFndHeapHandle heap, struct GroupNode *parent);
 void LoadFieldModelFiles(NNSFndHeapHandle heap);

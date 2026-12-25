@@ -29,7 +29,7 @@ void UpdateDogState654(struct DogObject *dog) {
         if (IsDogAnimAtEnd(dog) != 0) {
             SetDogNextAnim(dog, 0, 0x111);
             SetDogNextAnim(dog, 3, GetDogBreedEarAnimId(dog));
-            func_02026b9c(dog);
+            SetDogTurnMotion(dog);
         }
     }
     UpdateDogItemTarget(dog);
@@ -240,7 +240,7 @@ void UpdateDogState660(struct DogObject *dog) {
         if (IsDogAnimAtEnd(dog) != 0) {
             SetDogNextAnim(dog, 0, 0x111);
             SetDogNextAnim(dog, 3, GetDogBreedEarAnimId(dog));
-            func_02026b9c(dog);
+            SetDogTurnMotion(dog);
         }
     }
     UpdateDogItemTarget(dog);

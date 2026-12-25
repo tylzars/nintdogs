@@ -470,7 +470,7 @@ void InitFrisbeeAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x21);
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
-    item->mRemoveCallback = func_020ad6f8;
+    item->mRemoveCallback = NopRemoveFrisbeeItem;
     item->mUnk_210 = func_020abcf0;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
@@ -485,7 +485,7 @@ void InitFrisbeeBItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x22);
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
-    item->mRemoveCallback = func_020ad6f8;
+    item->mRemoveCallback = NopRemoveFrisbeeItem;
     item->mUnk_210 = func_020abcf0;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
@@ -500,7 +500,7 @@ void InitFrisbeeCItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x23);
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
-    item->mRemoveCallback = func_020ad6f8;
+    item->mRemoveCallback = NopRemoveFrisbeeItem;
     item->mUnk_210 = func_020abcf0;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
@@ -515,7 +515,7 @@ void InitFrisbeeDItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x24);
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
-    item->mRemoveCallback = func_020ad6f8;
+    item->mRemoveCallback = NopRemoveFrisbeeItem;
     item->mUnk_210 = func_020abcf0;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
@@ -530,7 +530,7 @@ void InitFrisbeeEItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x25);
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
-    item->mRemoveCallback = func_020ad6f8;
+    item->mRemoveCallback = NopRemoveFrisbeeItem;
     item->mUnk_210 = func_020abcf0;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
@@ -545,7 +545,7 @@ void InitFrisbeeFItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x26);
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
-    item->mRemoveCallback = func_020ad6f8;
+    item->mRemoveCallback = NopRemoveFrisbeeItem;
     item->mUnk_210 = func_020abcf0;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
@@ -560,7 +560,7 @@ void InitFrisbeeHItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x27);
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
-    item->mRemoveCallback = func_020ad6f8;
+    item->mRemoveCallback = NopRemoveFrisbeeItem;
     item->mUnk_210 = func_020abcf0;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
@@ -575,7 +575,7 @@ void InitFrisbeeIItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x28);
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
-    item->mRemoveCallback = func_020ad6f8;
+    item->mRemoveCallback = NopRemoveFrisbeeItem;
     item->mUnk_210 = func_020abcf0;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
@@ -590,7 +590,7 @@ void InitFrisbeeJItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x29);
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
-    item->mRemoveCallback = func_020ad6f8;
+    item->mRemoveCallback = NopRemoveFrisbeeItem;
     item->mUnk_210 = func_020abcf0;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
@@ -605,7 +605,7 @@ void InitFrisbeeKItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x2a);
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
-    item->mRemoveCallback = func_020ad6f8;
+    item->mRemoveCallback = NopRemoveFrisbeeItem;
     item->mUnk_210 = func_020abcf0;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
@@ -620,7 +620,7 @@ void InitFrisbeeLItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x2b);
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
-    item->mRemoveCallback = func_020ad6f8;
+    item->mRemoveCallback = NopRemoveFrisbeeItem;
     item->mUnk_210 = func_020abcf0;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
@@ -635,7 +635,7 @@ void InitFrisbeeMItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x2c);
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
-    item->mRemoveCallback = func_020ad6f8;
+    item->mRemoveCallback = NopRemoveFrisbeeItem;
     item->mUnk_210 = func_020abcf0;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
@@ -650,7 +650,7 @@ void InitFrisbeeNItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x2d);
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
-    item->mRemoveCallback = func_020ad6f8;
+    item->mRemoveCallback = NopRemoveFrisbeeItem;
     item->mUnk_210 = func_020abcf0;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
@@ -665,7 +665,7 @@ void InitFrisbeeOItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x2e);
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
-    item->mRemoveCallback = func_020ad6f8;
+    item->mRemoveCallback = NopRemoveFrisbeeItem;
     item->mUnk_210 = func_020abcf0;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
@@ -680,7 +680,7 @@ void InitFrisbeeGItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x2f);
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
-    item->mRemoveCallback = func_020ad6f8;
+    item->mRemoveCallback = NopRemoveFrisbeeItem;
     item->mUnk_210 = func_020abcf0;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
@@ -689,7 +689,7 @@ void InitFrisbeeGItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     SetDiscShape(6, item);
 }
 
-void func_020ad6f8(struct ItemObject *a0) {}
+void NopRemoveFrisbeeItem(struct ItemObject *item) {}
 
 void StartDiscCatch(struct ItemObject *item) {
     Vec3 sideAxis;
@@ -1345,15 +1345,16 @@ s32 UpdateDiscDrag(struct ItemObject *item) {
         SetDiscMinUpSlope_inline(disc, upAxis.y, GetDiscPlaneLength_inline(upAxis.x, upAxis.z));
         dog = GetDogObject(func_020c2b8c(-1));
         if (dog != NULL && IsDogInCatchState1001(dog) != 0) {
-            return func_020afc84(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
-                                 ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceDiscOffDog,
-                                 NULL, BounceDiscOnFloor, (s32(*)()) BounceDiscOffWall, CatchOrFreeDiscOnDogTouch);
+            return CollideItemLongReach(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
+                                        ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius),
+                                        BounceDiscOffDog, NULL, BounceDiscOnFloor, (s32(*)()) BounceDiscOffWall,
+                                        CatchOrFreeDiscOnDogTouch);
         }
-        return func_020aff08(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
-                             ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceDiscOffDog, NULL,
-                             BounceDiscOnFloor, (s32(*)()) BounceDiscOffWall, CatchOrFreeDiscOnDogTouch);
+        return CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
+                           ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceDiscOffDog, NULL,
+                           BounceDiscOnFloor, (s32(*)()) BounceDiscOffWall, CatchOrFreeDiscOnDogTouch);
     }
-    if (func_020d8594() != 0) {
+    if (DoesFieldScaleThrowBySwipe() != 0) {
         ThrowDiscLerpScales_inline(item, control, &swipeX, &swipeY);
     } else {
         ThrowDiscFixedScales_inline(item, control, &swipeX, &swipeY);
@@ -1366,7 +1367,7 @@ s32 UpdateDiscDrag(struct ItemObject *item) {
                        item->mMotion.mRotation.mRows[1].z);
         ClassifyDiscThrow(item, &item->mMotion, &upRow, swipeX, swipeY);
     }
-    if (func_020d8594() != 0) {
+    if (DoesFieldScaleThrowBySwipe() != 0) {
         if (strength < gDiscSoftSwipe) {
             disc->mGravity = gDiscSoftGravity;
         } else if (strength < gDiscHardSwipe) {
@@ -1404,14 +1405,14 @@ void CollideDisc(struct ItemObject *item) {
 
     dog = GetDogObject(func_020c2b8c(-1));
     if (dog != NULL && IsDogInCatchState1001(dog) != 0) {
-        func_020afc84(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
-                      ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceDiscOffDog, NULL,
-                      BounceDiscOnFloor, (s32(*)()) BounceDiscOffWall, CatchOrFreeDiscOnDogTouch);
+        CollideItemLongReach(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
+                             ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceDiscOffDog, NULL,
+                             BounceDiscOnFloor, (s32(*)()) BounceDiscOffWall, CatchOrFreeDiscOnDogTouch);
         return;
     }
-    func_020aff08(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
-                  ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceDiscOffDog, NULL,
-                  BounceDiscOnFloor, (s32(*)()) BounceDiscOffWall, CatchOrFreeDiscOnDogTouch);
+    CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
+                ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceDiscOffDog, NULL,
+                BounceDiscOnFloor, (s32(*)()) BounceDiscOffWall, CatchOrFreeDiscOnDogTouch);
 }
 
 static inline struct DiscWork *GetDiscWork_inline(struct ItemObject *item) {
@@ -1445,13 +1446,14 @@ void UpdateDiscState(struct ItemObject *item) {
             }
             dog = GetDogObject(func_020c2b8c(-1));
             if (dog != NULL && IsDogInCatchState1001(dog) != 0) {
-                func_020afc84(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
-                              ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceDiscOffDog, NULL,
-                              BounceDiscOnFloor, (s32(*)()) BounceDiscOffWall, CatchOrFreeDiscOnDogTouch);
+                CollideItemLongReach(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
+                                     ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius),
+                                     BounceDiscOffDog, NULL, BounceDiscOnFloor, (s32(*)()) BounceDiscOffWall,
+                                     CatchOrFreeDiscOnDogTouch);
             } else {
-                func_020aff08(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
-                              ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceDiscOffDog, NULL,
-                              BounceDiscOnFloor, (s32(*)()) BounceDiscOffWall, CatchOrFreeDiscOnDogTouch);
+                CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
+                            ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceDiscOffDog, NULL,
+                            BounceDiscOnFloor, (s32(*)()) BounceDiscOffWall, CatchOrFreeDiscOnDogTouch);
             }
             if (gFieldSetup->mUnk_00 != 1) {
                 return;
@@ -2049,7 +2051,7 @@ void InitStringToyItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x30);
     item->mEnterStateCallback = EnterStringToyState;
     item->mUpdateStateCallback = UpdateStringToyItem;
-    item->mRemoveCallback = func_020aaa7c;
+    item->mRemoveCallback = NopRemoveStringItem;
     item->mPlaceCallback = PlaceStringToyItem;
     item->mGripThickness = 0x333;
     item->mGripLength = 0x800;
@@ -2080,7 +2082,7 @@ void InitStringToyItem(struct ItemObject *item, NNSFndHeapHandle heap) {
         SetStringToyEnd1JointMtx);
 }
 
-void func_020aaa7c(struct ItemObject *a0) {}
+void NopRemoveStringItem(struct ItemObject *item) {}
 
 static inline struct PointChain *GetStringToyWork_inline(struct ItemObject *item) {
     return item->mWork;
@@ -2112,7 +2114,7 @@ void EnterStringToyState(struct ItemObject *item) {
         case 4:
             dog = GetDogObject(item->mStatus.mHolderIndex);
             if (item->mIsHolderNotified == 0) {
-                func_02028188(dog);
+                NopDogHoldItem(dog);
                 item->mIsHolderNotified = 1;
             }
             item->mUnk_17c = item->mMotion.mPos;

@@ -622,9 +622,9 @@ void UpdateDraggedPhysicsItem(struct ItemObject *item) {
     DragOrThrowItem(item, params->mUnk_30[6], params->mUnk_30[7], params->mUnk_30[8], params->mUnk_30[9],
                     params->mUnk_30[10], 4);
     TurnShuttleAround(item);
-    func_020aff08(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
-                  ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BouncePhysicsItemOffDog, NULL,
-                  BouncePhysicsItemOnFloor, (s32(*)()) BouncePhysicsItemOffWall, CatchOrFreePhysicsItemOnDogTouch);
+    CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
+                ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BouncePhysicsItemOffDog, NULL,
+                BouncePhysicsItemOnFloor, (s32(*)()) BouncePhysicsItemOffWall, CatchOrFreePhysicsItemOnDogTouch);
 }
 
 void UpdatePhysicsItemFlight(struct ItemObject *item) {
@@ -670,15 +670,15 @@ void UpdatePhysicsItemFlight(struct ItemObject *item) {
     item->mMotion.mRotation.mRows[2].x = zAxis.x;
     item->mMotion.mRotation.mRows[2].y = zAxis.y;
     item->mMotion.mRotation.mRows[2].z = zAxis.z;
-    func_020aff08(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
-                  ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BouncePhysicsItemOffDog, NULL,
-                  BouncePhysicsItemOnFloor, (s32(*)()) BouncePhysicsItemOffWall, CatchOrFreePhysicsItemOnDogTouch);
+    CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
+                ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BouncePhysicsItemOffDog, NULL,
+                BouncePhysicsItemOnFloor, (s32(*)()) BouncePhysicsItemOffWall, CatchOrFreePhysicsItemOnDogTouch);
 }
 
 void CollidePhysicsItem(struct ItemObject *item) {
-    func_020aff08(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
-                  ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BouncePhysicsItemOffDog, NULL,
-                  BouncePhysicsItemOnFloor, (s32(*)()) BouncePhysicsItemOffWall, CatchOrFreePhysicsItemOnDogTouch);
+    CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
+                ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BouncePhysicsItemOffDog, NULL,
+                BouncePhysicsItemOnFloor, (s32(*)()) BouncePhysicsItemOffWall, CatchOrFreePhysicsItemOnDogTouch);
 }
 
 void UpdatePhysicsItemState(struct ItemObject *item) {
@@ -1117,15 +1117,15 @@ void UpdateDollFlight(struct ItemObject *item) {
     item->mMotion.mRotation.mRows[2].x = zAxis.x;
     item->mMotion.mRotation.mRows[2].y = zAxis.y;
     item->mMotion.mRotation.mRows[2].z = zAxis.z;
-    func_020aff08(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
-                  ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceDollOffDog, NULL,
-                  BounceDollOnFloor, (s32(*)()) BounceDollOffWall, CatchOrFreeDollOnDogTouch);
+    CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
+                ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceDollOffDog, NULL,
+                BounceDollOnFloor, (s32(*)()) BounceDollOffWall, CatchOrFreeDollOnDogTouch);
 }
 
 void CollideDoll(struct ItemObject *item) {
-    func_020aff08(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
-                  ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceDollOffDog, NULL,
-                  BounceDollOnFloor, (s32(*)()) BounceDollOffWall, CatchOrFreeDollOnDogTouch);
+    CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
+                ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceDollOffDog, NULL,
+                BounceDollOnFloor, (s32(*)()) BounceDollOffWall, CatchOrFreeDollOnDogTouch);
 }
 
 void UpdateDollState(struct ItemObject *item) {
@@ -1145,9 +1145,9 @@ void UpdateDollState(struct ItemObject *item) {
             params = work->mPhysicsParams;
             DragOrThrowItem(item, params->mUnk_30[6], params->mUnk_30[7], params->mUnk_30[8], params->mUnk_30[9],
                             params->mUnk_30[10], 4);
-            func_020aff08(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
-                          ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceDollOffDog, NULL,
-                          BounceDollOnFloor, (s32(*)()) BounceDollOffWall, CatchOrFreeDollOnDogTouch);
+            CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
+                        ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceDollOffDog, NULL,
+                        BounceDollOnFloor, (s32(*)()) BounceDollOffWall, CatchOrFreeDollOnDogTouch);
             return;
         case 1:
             UpdateDollFlight(item);

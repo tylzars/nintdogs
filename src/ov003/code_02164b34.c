@@ -38,28 +38,28 @@ void EnterDogState787(struct DogObject *dog) {
 
 void EnterDogState788(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xc3;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     SetDogMouthAForHeldItem(dog);
 }
 
 void EnterDogState789(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xc4;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     SetDogMouthAForHeldItem(dog);
 }
 
 void EnterDogState790(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xcd;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025a74(dog);
     SetDogMouthAForHeldItem(dog);
 }
 
 void EnterDogState791(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xce;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025a74(dog);
     SetDogMouthAForHeldItem(dog);
 }
@@ -67,7 +67,7 @@ void EnterDogState791(struct DogObject *dog) {
 void EnterDogState792(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x15c;
     dog->mLookMode = 0xa;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     SetDogMouthAForHeldItem(dog);
 }
@@ -75,7 +75,7 @@ void EnterDogState792(struct DogObject *dog) {
 void EnterDogState793(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x15e;
     dog->mLookMode = 5;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     SetDogMouthAForHeldItem(dog);
 }
@@ -83,14 +83,14 @@ void EnterDogState793(struct DogObject *dog) {
 void EnterDogState794(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x160;
     dog->mLookMode = 5;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     SetDogMouthAForHeldItem(dog);
 }
 
 void EnterDogState795(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     SetDogMouthAForHeldItem(dog);
 }
@@ -98,7 +98,7 @@ void EnterDogState795(struct DogObject *dog) {
 void EnterDogState796(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x27;
     dog->mLookMode = 5;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025a74(dog);
     SetDogMouthAForHeldItem(dog);
 }
@@ -106,7 +106,7 @@ void EnterDogState796(struct DogObject *dog) {
 void EnterDogState797(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x27;
     dog->mLookMode = 5;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025a74(dog);
     SetDogMouthAForHeldItem(dog);
 }
@@ -114,14 +114,14 @@ void EnterDogState797(struct DogObject *dog) {
 void EnterDogState798(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x27;
     dog->mLookMode = 5;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025a74(dog);
     SetDogMouthAForHeldItem(dog);
 }
 
 void EnterDogState799(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x21a;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     SetDogMouthAForHeldItem(dog);
 }
@@ -129,7 +129,7 @@ void EnterDogState799(struct DogObject *dog) {
 void EnterDogState800(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x28;
     dog->mLookMode = 5;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025a74(dog);
     SetDogMouthAForHeldItem(dog);
 }
@@ -137,7 +137,7 @@ void EnterDogState800(struct DogObject *dog) {
 void EnterDogState801(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x28;
     dog->mLookMode = 5;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025a74(dog);
     SetDogMouthAForHeldItem(dog);
 }
@@ -145,14 +145,14 @@ void EnterDogState801(struct DogObject *dog) {
 void EnterDogState802(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x28;
     dog->mLookMode = 5;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025a74(dog);
     SetDogMouthAForHeldItem(dog);
 }
 
 void EnterDogState803(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x221;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025a74(dog);
     SetDogMouthAForHeldItem(dog);
 }
@@ -160,7 +160,7 @@ void EnterDogState803(struct DogObject *dog) {
 void EnterDogState804(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x29;
     dog->mLookMode = 5;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025a74(dog);
     SetDogMouthAForHeldItem(dog);
 }
@@ -168,7 +168,7 @@ void EnterDogState804(struct DogObject *dog) {
 void EnterDogState805(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x29;
     dog->mLookMode = 5;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025a74(dog);
     SetDogMouthAForHeldItem(dog);
 }
@@ -176,14 +176,14 @@ void EnterDogState805(struct DogObject *dog) {
 void EnterDogState806(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x29;
     dog->mLookMode = 5;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025a74(dog);
     SetDogMouthAForHeldItem(dog);
 }
 
 void EnterDogState807(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x222;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025a74(dog);
     SetDogMouthAForHeldItem(dog);
 }
@@ -192,7 +192,7 @@ void EnterDogState808(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x4c;
     dog->mNextAnimIds[1] = 0x18;
     dog->mLookMode = 0xa;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     SetDogMouthAForHeldItem(dog);
 }
@@ -201,7 +201,7 @@ void EnterDogState809(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x4c;
     dog->mNextAnimIds[1] = 0x1a;
     dog->mLookMode = 5;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     SetDogMouthAForHeldItem(dog);
 }
@@ -210,14 +210,14 @@ void EnterDogState810(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x4c;
     dog->mNextAnimIds[1] = 0x1c;
     dog->mLookMode = 5;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     SetDogMouthAForHeldItem(dog);
 }
 
 void EnterDogState811(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x22a;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     SetDogMouthAForHeldItem(dog);
 }
@@ -226,7 +226,7 @@ void EnterDogState812(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x4d;
     dog->mNextAnimIds[1] = 0x18;
     dog->mLookMode = 0xa;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     SetDogMouthAForHeldItem(dog);
 }
@@ -235,7 +235,7 @@ void EnterDogState813(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x4d;
     dog->mNextAnimIds[1] = 0x1a;
     dog->mLookMode = 5;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     SetDogMouthAForHeldItem(dog);
 }
@@ -244,14 +244,14 @@ void EnterDogState814(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x4d;
     dog->mNextAnimIds[1] = 0x1c;
     dog->mLookMode = 5;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     SetDogMouthAForHeldItem(dog);
 }
 
 void EnterDogState815(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x230;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     SetDogMouthAForHeldItem(dog);
 }
@@ -260,7 +260,7 @@ void EnterDogState816(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x4e;
     dog->mNextAnimIds[1] = 0x18;
     dog->mLookMode = 0xa;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     SetDogMouthAForHeldItem(dog);
 }
@@ -269,7 +269,7 @@ void EnterDogState817(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x4e;
     dog->mNextAnimIds[1] = 0x1a;
     dog->mLookMode = 5;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     SetDogMouthAForHeldItem(dog);
 }
@@ -278,14 +278,14 @@ void EnterDogState818(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x4e;
     dog->mNextAnimIds[1] = 0x1c;
     dog->mLookMode = 5;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     SetDogMouthAForHeldItem(dog);
 }
 
 void EnterDogState819(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x231;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     SetDogMouthAForHeldItem(dog);
 }
@@ -293,7 +293,7 @@ void EnterDogState819(struct DogObject *dog) {
 void EnterDogState820(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x68;
     dog->mLookMode = 0xd;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     SetDogMouthAForHeldItem(dog);
 }
@@ -301,7 +301,7 @@ void EnterDogState820(struct DogObject *dog) {
 void EnterDogState821(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x68;
     dog->mLookMode = 0xd;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     SetDogMouthAForHeldItem(dog);
 }
@@ -309,14 +309,14 @@ void EnterDogState821(struct DogObject *dog) {
 void EnterDogState822(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x68;
     dog->mLookMode = 0xd;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     SetDogMouthAForHeldItem(dog);
 }
 
 void EnterDogState823(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x23c;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     SetDogMouthAForHeldItem(dog);
 }
@@ -324,7 +324,7 @@ void EnterDogState823(struct DogObject *dog) {
 void EnterDogState824(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x69;
     dog->mLookMode = 0xd;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     SetDogMouthAForHeldItem(dog);
 }
@@ -332,7 +332,7 @@ void EnterDogState824(struct DogObject *dog) {
 void EnterDogState825(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x69;
     dog->mLookMode = 0xd;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     SetDogMouthAForHeldItem(dog);
 }
@@ -340,14 +340,14 @@ void EnterDogState825(struct DogObject *dog) {
 void EnterDogState826(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x69;
     dog->mLookMode = 0xd;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     SetDogMouthAForHeldItem(dog);
 }
 
 void EnterDogState827(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x23d;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     SetDogMouthAForHeldItem(dog);
 }
@@ -355,7 +355,7 @@ void EnterDogState827(struct DogObject *dog) {
 void EnterDogState828(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x6a;
     dog->mLookMode = 0xe;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     SetDogMouthAForHeldItem(dog);
 }
@@ -363,7 +363,7 @@ void EnterDogState828(struct DogObject *dog) {
 void EnterDogState829(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x6a;
     dog->mLookMode = 0xe;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     SetDogMouthAForHeldItem(dog);
 }
@@ -371,14 +371,14 @@ void EnterDogState829(struct DogObject *dog) {
 void EnterDogState830(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x6a;
     dog->mLookMode = 0xe;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     SetDogMouthAForHeldItem(dog);
 }
 
 void EnterDogState831(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x24e;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     SetDogMouthAForHeldItem(dog);
 }
@@ -386,7 +386,7 @@ void EnterDogState831(struct DogObject *dog) {
 void EnterDogState832(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x6b;
     dog->mLookMode = 0xe;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     SetDogMouthAForHeldItem(dog);
 }
@@ -394,7 +394,7 @@ void EnterDogState832(struct DogObject *dog) {
 void EnterDogState833(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x6b;
     dog->mLookMode = 0xe;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     SetDogMouthAForHeldItem(dog);
 }
@@ -402,14 +402,14 @@ void EnterDogState833(struct DogObject *dog) {
 void EnterDogState834(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x6b;
     dog->mLookMode = 0xe;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     SetDogMouthAForHeldItem(dog);
 }
 
 void EnterDogState835(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x24f;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     SetDogMouthAForHeldItem(dog);
 }
@@ -417,7 +417,7 @@ void EnterDogState835(struct DogObject *dog) {
 void EnterDogState836(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x6c;
     dog->mLookMode = 0xd;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     SetDogMouthAForHeldItem(dog);
 }
@@ -425,7 +425,7 @@ void EnterDogState836(struct DogObject *dog) {
 void EnterDogState837(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x6c;
     dog->mLookMode = 0xd;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     SetDogMouthAForHeldItem(dog);
 }

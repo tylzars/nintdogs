@@ -298,7 +298,7 @@ void UpdateDogState634(struct DogObject *dog) {
             AddDogFrontVelocityBetweenFrames(dog, 9, 0x11, MUL_FIXED12_ROUNDED(size, -0x276));
             if (IsDogAnimAtEnd(dog) != 0) {
                 SetDogNextAnim(dog, 0, 0x17e);
-                func_02026b9c(dog);
+                SetDogTurnMotion(dog);
             }
             break;
         case 0x17e:

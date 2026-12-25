@@ -15,7 +15,7 @@ extern s32 data_02140c18;
 extern struct ItemHeldParams data_02140c1c;
 
 void func_020c4038(struct ItemObject *a0);
-void func_020c4234(struct ItemObject *a0);
+void NopRemovePotItem(struct ItemObject *item);
 void func_020c4238(struct ItemObject *a0, NNSFndHeapHandle a1);
 void func_020c42ac(struct ItemObject *a0, NNSFndHeapHandle a1);
 void func_020c4320(struct ItemObject *a0, NNSFndHeapHandle a1);

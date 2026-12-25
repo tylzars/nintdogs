@@ -34,17 +34,18 @@ void func_020ce674(s32 a0) {
     v1->mDirtyFlags |= 1;
 }
 
-s32 func_020ce66c(void) {
+// always 0
+s32 GetRelayCount(void) {
     return 0;
 }
 
-void func_020ce668(void) {}
+void NopInitRelayRecords(void) {}
 
-s32 func_020ce664(s32 block) {
+s32 NopRelayReceivedRecord(s32 block) {
     return block;
 }
 
-void func_020ce660(void) {}
+void NopUpdateRelayFinish(void) {}
 
 s64 func_020ce618(void) {
     struct OptionSettings *v1;

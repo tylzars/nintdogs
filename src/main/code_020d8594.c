@@ -1960,6 +1960,6 @@ s32 StartKennelFieldAnim(void) {
     return PlaySoundAt(0x31, 3, &worldPos);
 }
 
-s32 func_020d8594(void) {
+s32 DoesFieldScaleThrowBySwipe(void) {
     return GetFieldTableEntry(gField->mUnk_06)->mUnk_18;
 }

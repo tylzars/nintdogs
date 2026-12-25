@@ -6,25 +6,25 @@
 #include "file_archive_access.h"
 #include "code_020c089c.h"
 
-static inline u16 func_020bdc54_inline(u16 a0) {
-    s32 v1;
-    u16 b4;
+static inline u16 func_020bdc54_inline(u16 channel) {
+    s32 allowed;
+    u16 error;
 
-    v1 = func_020bfa64();
-    if (v1 == 0x8000) {
+    allowed = func_020bfa64();
+    if (allowed == 0x8000) {
         return 3;
     }
-    if (v1 == 0) {
+    if (allowed == 0) {
         return 0x15;
     }
-    while (((1 << a0 - 1) & v1) == 0) {
-        a0++;
-        if (a0 > 16) {
+    while (((1 << channel - 1) & allowed) == 0) {
+        channel++;
+        if (channel > 16) {
             return 0x16;
         }
     }
-    func_020bfa74(func_020be518, a0, &b4);
-    return b4;
+    func_020bfa74(func_020be518, channel, &error);
+    return error;
 }
 
 static inline void StartWirelessChannelMeasure_inline(void) {
@@ -60,13 +60,13 @@ static inline void StartWirelessNextChannelScan_inline(void) {
 }
 
 static inline void func_020bde30_inline3(void) {
-    u8 b0[2];
+    u8 errorBuf[2];
 
-    func_020c002c(func_020bdc54, b0);
+    func_020c002c(func_020bdc54, errorBuf);
 }
 
 static inline s32 func_020bde30_inline2(void) {
-    u8 b0[4];
+    u8 unused[4];
 
     if (data_02155660->mUnk_40 != 0 && data_02155660->mUnk_50 <= 0) {
         data_02155660->mUnk_48++;

@@ -12284,9 +12284,9 @@ void PullDogByLead(struct DogObject *dog) {
     dog->mEventVector = toLead;
 }
 
-void func_02028188(void) {}
+void NopDogHoldItem(void) {}
 
-void func_02028184(void) {}
+void NopDogJumpedRope(void) {}
 
 void SetDogSavePending(struct DogObject *dog) {
     dog->mSaveDataPending = TRUE;
@@ -13242,7 +13242,7 @@ void StopDogMotionSlow(struct DogObject *dog) {
     dog->mDecayFactor = 0xe6a;
 }
 
-void func_02026b9c(struct DogObject *dog) {
+void SetDogTurnMotion(struct DogObject *dog) {
     dog->mSpeed = 0;
     dog->mTurnSpeed = 0x111;
     dog->mDecayFactor = 0x99c;
@@ -13420,13 +13420,13 @@ void SetDogBackWalkMotion(struct DogObject *dog) {
     dog->mDecayFactor = 0xb36;
 }
 
-void func_020264e4(struct DogObject *dog) {
+void SetDogSlowTurnMotion(struct DogObject *dog) {
     dog->mSpeed = 0;
     dog->mTurnSpeed = 0x90;
     dog->mDecayFactor = 0x99c;
 }
 
-void func_020264c4(struct DogObject *dog) {
+void SetDogTurnMotion120(struct DogObject *dog) {
     dog->mSpeed = 0;
     dog->mTurnSpeed = 0x120;
     dog->mDecayFactor = 0x99c;
@@ -13838,7 +13838,7 @@ void func_020255f0(struct DogObject *dog) {
     dog->mPushPriority = 0;
 }
 
-void func_02025594(struct DogObject *dog) {
+void SetDogWideCollisionPriority3(struct DogObject *dog) {
     s32 dogSize;
 
     dogSize = dog->mSaveData->mScale;
@@ -14551,7 +14551,7 @@ void SetDogTrickCandidate(struct DogObject *dog, u32 trickId, s32 variant, s32 u
     dog->mCounters.mUnk_16 = 0xb4;
 }
 
-void func_02023644(struct DogObject *dog, s32 trickId, s32 variant) {
+void SetSettledDogTrickCandidate(struct DogObject *dog, s32 trickId, s32 variant) {
     s32 saveValue;
 
     saveValue = dog->mSaveData->mUnk_72;
@@ -14574,7 +14574,7 @@ void func_020235f4(struct DogObject *dog, s32 trickId, s32 variant) {
     SetDogTrickCandidate(dog, trickId, variant, saveValue);
 }
 
-void func_020235a4(struct DogObject *dog, s32 trickId, s32 variant) {
+void SetMode11Settle4DogTrickCandidate(struct DogObject *dog, s32 trickId, s32 variant) {
     s32 saveValue;
 
     if (gFieldSetup->mUnk_00 != 0x11) {

@@ -194,7 +194,7 @@ void InitRelayRecords(NNSFndHeapHandle heap) {
     gRelayRecvRecord = received;
     InitRelayP2p(heap, received, 0x74f8);
     gRelayExchangeCount = 0;
-    func_020ce668(gRelayRecord);
+    NopInitRelayRecords(gRelayRecord);
     empty = 1;
     for (i = 0; i < 6; i++) {
         if (gRelayRecord->mMacAddress[(u32) i] != 0) {
@@ -315,9 +315,9 @@ void UpdateRelayFinish(void) {
     if (GetRelayP2pStatus() == RELAY_P2P_STATUS_HW_ON) {
         if (ReturnFalseSaveData() == 0) {
             MIi_CpuCopy16(gRelayRecvRecord, gRelayRecord, 0x74f8);
-            func_020ce664(gRelayRecvRecord);
+            NopRelayReceivedRecord(gRelayRecvRecord);
         }
-        func_020ce660();
+        NopUpdateRelayFinish();
         OpenMessageWindow(0, 0x4b1, 0, 0, 0);
         WriteSaveEntryFooter(0, 0, 0);
         StartSaveQueue();

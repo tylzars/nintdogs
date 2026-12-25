@@ -44,7 +44,7 @@ s32 GetScriptLine(void);
 void SetScriptLineByTimeLeft(s32 a0);
 void ConsoleRequestHomeClockScene(void);
 s32 GetShowerModeChoice(void);
-void func_020f8664(void);
+void BrushingRequestHomeClockScene(void);
 void ShowMoneyCounter(void);
 void HideMoneyCounter(void);
 void RequestShopScene(s32 shopKind);

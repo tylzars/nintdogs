@@ -107,7 +107,7 @@ void BounceBallCOffWall(struct ItemObject *item, Vec3 *push) {
     }
 }
 
-void func_0211356c(void) {}
+void NopCatchBallC(void) {}
 
 void UpdateBallCFlight(struct ItemObject *item) {
     Vec3 *pos;
@@ -150,8 +150,8 @@ void UpdateBallCFlight(struct ItemObject *item) {
     item->mMotion.mRotation.mRows[2].x = zAxis.x;
     item->mMotion.mRotation.mRows[2].y = zAxis.y;
     item->mMotion.mRotation.mRows[2].z = zAxis.z;
-    func_020aff08(item, item->mRadius, NULL, NULL, ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius),
-                  PushBallCOffDog, BounceBallCOnFloor, NULL, (s32(*)()) BounceBallCOffWall, func_0211356c);
+    CollideItem(item, item->mRadius, NULL, NULL, ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius),
+                PushBallCOffDog, BounceBallCOnFloor, NULL, (s32(*)()) BounceBallCOffWall, NopCatchBallC);
 }
 
 void UpdateBallCState(struct ItemObject *item) {
@@ -167,9 +167,9 @@ void UpdateBallCState(struct ItemObject *item) {
             break;
         case 3:
             DragOrThrowItem(item, 0x40, 0x40, 0x60, 0x1ec, 0x802, 4);
-            func_020aff08(item, item->mRadius, NULL, NULL,
-                          ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), PushBallCOffDog,
-                          BounceBallCOnFloor, NULL, (s32(*)()) BounceBallCOffWall, func_0211356c);
+            CollideItem(item, item->mRadius, NULL, NULL,
+                        ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), PushBallCOffDog,
+                        BounceBallCOnFloor, NULL, (s32(*)()) BounceBallCOffWall, NopCatchBallC);
             break;
         case 0:
         case 4:
@@ -388,9 +388,9 @@ void UpdateTrophyFlight(struct ItemObject *item) {
     item->mMotion.mRotation.mRows[2].x = zAxis.x;
     item->mMotion.mRotation.mRows[2].y = zAxis.y;
     item->mMotion.mRotation.mRows[2].z = zAxis.z;
-    func_020aff08(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
-                  ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), PushTrophyOffDog, NULL,
-                  BounceTrophyOnFloor, (s32(*)()) BounceTrophyOffWall, CatchTrophyOnDogTouch);
+    CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
+                ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), PushTrophyOffDog, NULL,
+                BounceTrophyOnFloor, (s32(*)()) BounceTrophyOffWall, CatchTrophyOnDogTouch);
     item->mStatus.mMoveLevel = 0x1f40000;
     *frames = *frames + 1;
     if (*frames > 0xb4) {
@@ -399,9 +399,9 @@ void UpdateTrophyFlight(struct ItemObject *item) {
 }
 
 void CollideTrophy(struct ItemObject *item) {
-    func_020aff08(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
-                  ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), PushTrophyOffDog, NULL,
-                  BounceTrophyOnFloor, (s32(*)()) BounceTrophyOffWall, CatchTrophyOnDogTouch);
+    CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
+                ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), PushTrophyOffDog, NULL,
+                BounceTrophyOnFloor, (s32(*)()) BounceTrophyOffWall, CatchTrophyOnDogTouch);
 }
 
 void UpdateTrophyState(struct ItemObject *item) {

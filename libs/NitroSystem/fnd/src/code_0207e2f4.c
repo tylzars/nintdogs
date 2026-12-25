@@ -17,7 +17,7 @@ void *AllocFromFrmHeapAllocator(struct Unk0207e314 *allocator, u32 size) {
     return NNS_FndAllocFromFrmHeapEx(allocator->mUnk_04, size, allocator->mUnk_08);
 }
 
-void func_0207e354(void) {}
+void NopFreeToFrmHeapAllocator(void) {}
 
 void *AllocFromAllocator(struct Unk0207e314 *allocator, s32 size) {
     return allocator->mUnk_00->mAlloc(allocator, size);
@@ -37,5 +37,5 @@ void InitFrmHeapAllocator(struct Unk0207e314 *allocator, struct NNSiFndHeapHead 
     allocator->mUnk_0c = 0;
 }
 
-const struct HeapAllocatorFuncs gFrmHeapAllocatorFuncs = {AllocFromFrmHeapAllocator, func_0207e354};
+const struct HeapAllocatorFuncs gFrmHeapAllocatorFuncs = {AllocFromFrmHeapAllocator, NopFreeToFrmHeapAllocator};
 const struct HeapAllocatorFuncs gExpHeapAllocatorFuncs = {AllocFromExpHeapAllocator, FreeToExpHeapAllocator};

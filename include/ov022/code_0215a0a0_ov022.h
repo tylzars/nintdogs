@@ -39,4 +39,4 @@ void UpdateRoadViewerRoad(struct ModelObject *road);
 void UpdateRoadViewerDog(void *dog);
 struct OrbitCamera *CreateRoadViewerCamera(s32 *heap);
 void UpdateRoadViewerCamera(struct OrbitCamera *camera);
-void func_ov022_0215a728(void);
+void NopRoadViewerCallback3(void);

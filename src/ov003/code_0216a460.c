@@ -9,7 +9,7 @@ void EnterDogState232(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
     dog->mLookMode = 9;
     dog->mWinkKind = 4;
-    func_020264e4(dog);
+    SetDogSlowTurnMotion(dog);
     func_02025850(dog);
 }
 
@@ -25,7 +25,7 @@ void EnterDogState233(struct DogObject *dog) {
     dog->mNextAnimIds[0] = animId;
     dog->mLookMode = 9;
     *winkKind = 4;
-    func_020264e4(dog);
+    SetDogSlowTurnMotion(dog);
     func_02025850(dog);
 }
 
@@ -33,14 +33,14 @@ void EnterDogState234(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
     dog->mNextAnimIds[1] = PickDogFungOrUpSubAnim(dog);
     dog->mWinkKind = 4;
-    func_020264e4(dog);
+    SetDogSlowTurnMotion(dog);
     func_02025850(dog);
 }
 
 void EnterDogState235(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x9f;
     dog->mWinkKind = 4;
-    func_020264e4(dog);
+    SetDogSlowTurnMotion(dog);
     func_02025850(dog);
 }
 
@@ -48,17 +48,17 @@ void EnterDogState236(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 1;
     dog->mLookMode = 9;
     dog->mSwingKind = 9;
-    func_020264e4(dog);
-    func_02025594(dog);
+    SetDogSlowTurnMotion(dog);
+    SetDogWideCollisionPriority3(dog);
     RequestDogPoseCamera(dog, 0);
 }
 
 static inline void EnterDogState237Common_inline(struct DogObject *dog, s32 animId, s32 variant) {
     dog->mNextAnimIds[0] = animId;
     dog->mSwingKind = 9;
-    func_020264e4(dog);
-    func_02025594(dog);
-    func_02023644(dog, 9, variant);
+    SetDogSlowTurnMotion(dog);
+    SetDogWideCollisionPriority3(dog);
+    SetSettledDogTrickCandidate(dog, 9, variant);
     RequestDogPoseCamera(dog, variant);
 }
 
@@ -74,10 +74,10 @@ void EnterDogState239(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x2a;
     dog->mLookMode = 9;
     dog->mSwingKind = 9;
-    func_020264e4(dog);
-    func_02025594(dog);
-    func_02023644(dog, 3, 1);
-    func_020235a4(dog, 3, 1);
+    SetDogSlowTurnMotion(dog);
+    SetDogWideCollisionPriority3(dog);
+    SetSettledDogTrickCandidate(dog, 3, 1);
+    SetMode11Settle4DogTrickCandidate(dog, 3, 1);
     RequestDogPoseCamera(dog, 3);
 }
 
@@ -85,9 +85,9 @@ static inline void EnterDogState240Common_inline(struct DogObject *dog, s32 anim
     dog->mNextAnimIds[0] = animId;
     dog->mLookMode = 9;
     dog->mSwingKind = 9;
-    func_020264e4(dog);
-    func_02025594(dog);
-    func_02023644(dog, trickId, 1);
+    SetDogSlowTurnMotion(dog);
+    SetDogWideCollisionPriority3(dog);
+    SetSettledDogTrickCandidate(dog, trickId, 1);
     RequestDogPoseCamera(dog, pose);
 }
 
@@ -112,9 +112,9 @@ static inline void EnterDogState243Common_inline(struct DogObject *dog, s32 anim
     lookMode = prevState == 0x1ce || prevState == 0x1cf ? 0 : 9;
     dog->mLookMode = lookMode;
     dog->mSwingKind = 9;
-    func_020264e4(dog);
-    func_02025594(dog);
-    func_02023644(dog, trickId, 1);
+    SetDogSlowTurnMotion(dog);
+    SetDogWideCollisionPriority3(dog);
+    SetSettledDogTrickCandidate(dog, trickId, 1);
     RequestDogPoseCamera(dog, trickId);
 }
 
@@ -132,8 +132,8 @@ static inline void EnterDogState245Common_inline(struct DogObject *dog, s32 anim
     dog->mLookMode = 9;
     dog->mSwingKind = 9;
     dog->mWinkKind = 3;
-    func_020264e4(dog);
-    func_02025594(dog);
+    SetDogSlowTurnMotion(dog);
+    SetDogWideCollisionPriority3(dog);
     RequestDogPoseCamera(dog, 0);
 }
 
@@ -147,9 +147,9 @@ static inline void EnterDogState246Common_inline(struct DogObject *dog, s32 anim
     dog->mLookMode = 9;
     dog->mSwingKind = 9;
     dog->mWinkKind = 3;
-    func_020264e4(dog);
-    func_02025594(dog);
-    func_02023644(dog, trickId, 1);
+    SetDogSlowTurnMotion(dog);
+    SetDogWideCollisionPriority3(dog);
+    SetSettledDogTrickCandidate(dog, trickId, 1);
     RequestDogPoseCamera(dog, pose);
 }
 
@@ -161,8 +161,8 @@ static inline void EnterDogState247Common_inline(struct DogObject *dog, s32 anim
     dog->mNextAnimIds[0] = animId;
     dog->mSwingKind = 9;
     dog->mWinkKind = 4;
-    func_020264e4(dog);
-    func_02025594(dog);
+    SetDogSlowTurnMotion(dog);
+    SetDogWideCollisionPriority3(dog);
     RequestDogPoseCamera(dog, 0);
 }
 
@@ -176,10 +176,10 @@ static inline void EnterDogState248Common_inline(struct DogObject *dog) {
     dog->mLookMode = 9;
     dog->mSwingKind = 9;
     dog->mWinkKind = 3;
-    func_020264e4(dog);
-    func_02025594(dog);
-    func_02023644(dog, 3, 1);
-    func_020235a4(dog, 3, 1);
+    SetDogSlowTurnMotion(dog);
+    SetDogWideCollisionPriority3(dog);
+    SetSettledDogTrickCandidate(dog, 3, 1);
+    SetMode11Settle4DogTrickCandidate(dog, 3, 1);
     RequestDogPoseCamera(dog, 3);
 }
 
@@ -204,9 +204,9 @@ static inline void EnterDogState252Common_inline(struct DogObject *dog, s32 anim
     dog->mLookMode = 9;
     dog->mSwingKind = 9;
     dog->mWinkKind = 3;
-    func_020264e4(dog);
-    func_02025594(dog);
-    func_02023644(dog, trickId, 1);
+    SetDogSlowTurnMotion(dog);
+    SetDogWideCollisionPriority3(dog);
+    SetSettledDogTrickCandidate(dog, trickId, 1);
     RequestDogPoseCamera(dog, pose);
 }
 

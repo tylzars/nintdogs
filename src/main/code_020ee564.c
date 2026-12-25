@@ -91,7 +91,7 @@
 
 enum func_020eefc0_inline_enum { func_020eefc0_inline_enum_0, func_020eefc0_inline_enum_1 };
 
-BOOL func_020eefc0(void) {
+BOOL IsKeepTrickButtonAllowed(void) {
     struct Console *console;
     s32 kind;
     enum func_020eefc0_inline_enum zero;

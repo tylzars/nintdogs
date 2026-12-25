@@ -3025,7 +3025,7 @@ void UpdateDogState1027(struct DogObject *dog) {
             if (frontDistanceSquared < MUL_FIXED12_ROUNDED(nearRange, nearSize)) {
                 dog->mStep = 1;
                 SetDogNextAnim(dog, 0, 0);
-                func_02026b9c(dog);
+                SetDogTurnMotion(dog);
                 dog->mPushPriority = 2;
             }
         }
@@ -3084,7 +3084,7 @@ void UpdateDogFollowItemState(struct DogObject *dog, s32 nearAnimId) {
             if (frontDistanceSquared < MUL_FIXED12_ROUNDED(nearRange, nearSize)) {
                 dog->mStep = 1;
                 SetDogNextAnim(dog, 0, nearAnimId);
-                func_02026b9c(dog);
+                SetDogTurnMotion(dog);
                 dog->mPushPriority = 2;
             }
         }
@@ -4166,7 +4166,7 @@ void UpdateDogRopeItemState(struct DogObject *dog, s32 skipsEvent33, s32 waitAni
         UpdateDogWalkToTarget(dog, 0x392);
         if (waitAnimId != -1 && dog->mMoveState == 0) {
             SetDogNextAnim(dog, 0, waitAnimId);
-            func_02026b9c(dog);
+            SetDogTurnMotion(dog);
             dog->mSwingKind = 1;
             dog->mStep++;
             if (dog->mStep > 0x12c) {

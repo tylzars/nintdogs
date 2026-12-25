@@ -247,7 +247,7 @@ void EnterDogState990(struct DogObject *dog) {
     dog->mLookMode = 0xa;
     dog->mSwingKind = 1;
     dog->mWinkKind = 1;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     dog->mUnk_948 |= 8;
 }
@@ -259,7 +259,7 @@ void EnterDogState991(struct DogObject *dog) {
     dog->mLookMode = 0xa;
     dog->mSwingKind = 1;
     dog->mWinkKind = 1;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     dog->mUnk_948 |= 8;
 }
@@ -271,7 +271,7 @@ void EnterDogState992(struct DogObject *dog) {
     dog->mLookMode = 0xa;
     dog->mSwingKind = 1;
     dog->mWinkKind = 1;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     dog->mUnk_948 |= 8;
 }

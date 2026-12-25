@@ -107,7 +107,7 @@ void InitRelayView(s32 *heap) {
     NNS_GfdRegisterNewVramTransferTask(0x1f, 0, bgPalette->mRawData, 0x1c0);
     gRelayView->mAnimFrames = 0;
     gRelayView->mGainedTotal = 0;
-    gRelayView->mCount = func_020ce66c();
+    gRelayView->mCount = GetRelayCount();
     current = (s32) gRelayView;
     {
         s32 gainedEntries[8] = {5, 6, 7, 8, 9, 0xa, 0xb, 0xc};
@@ -195,8 +195,8 @@ s32 UpdateRelayView(void) {
     sprite.mOffsetY = secondView->mUnk_1a;
     DrawLayoutCell(secondView->mCells, secondView->mCellLayout, GetRelayOam(), &sprite, 0, 1);
     countView = gRelayView;
-    if (countView->mCount < func_020ce66c()) {
-        countView->mGainedTotal += func_020ce66c() - countView->mCount;
+    if (countView->mCount < GetRelayCount()) {
+        countView->mGainedTotal += GetRelayCount() - countView->mCount;
     }
     clampView = gRelayView;
     if (clampView->mGainedTotal < 0) {
@@ -218,7 +218,7 @@ s32 UpdateRelayView(void) {
             DrawLayoutCell(digitView->mCells, digitView->mCellLayout, GetRelayOam(), &sprite, gainedZero, digit + 0x15);
         }
     }
-    gRelayView->mCount = func_020ce66c();
+    gRelayView->mCount = GetRelayCount();
     minView = gRelayView;
     if (minView->mCount < 0) {
         minView->mCount = 0;

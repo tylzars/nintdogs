@@ -716,28 +716,28 @@ void func_ov006_0215e148(struct DogObject *a0) {
                 case 0:
                     SetDogNextAnim(a0, 0, 0);
                     SetDogNextAnim(a0, 3, 0);
-                    func_02026b9c(a0);
+                    SetDogTurnMotion(a0);
                     a0->mLookMode = 3;
                     a0->mWinkKind = 0;
                     return;
                 case 1:
                     SetDogNextAnim(a0, 0, 0x154);
                     SetDogNextAnim(a0, 3, 0);
-                    func_02026b9c(a0);
+                    SetDogTurnMotion(a0);
                     a0->mLookMode = 2;
                     a0->mWinkKind = 0;
                     return;
                 case 2:
                     SetDogNextAnim(a0, 0, 0x155);
                     SetDogNextAnim(a0, 3, 0);
-                    func_02026b9c(a0);
+                    SetDogTurnMotion(a0);
                     a0->mLookMode = 2;
                     a0->mWinkKind = 0;
                     return;
                 case 3:
                     SetDogNextAnim(a0, 0, 0x111);
                     SetDogNextAnim(a0, 3, GetDogBreedEarAnimId(a0));
-                    func_02026b9c(a0);
+                    SetDogTurnMotion(a0);
                     a0->mLookMode = 0;
                     a0->mWinkKind = 1;
                     return;
@@ -749,28 +749,28 @@ void func_ov006_0215e148(struct DogObject *a0) {
                 case 0:
                     SetDogNextAnim(a0, 0, 0);
                     SetDogNextAnim(a0, 3, 0);
-                    func_02026b9c(a0);
+                    SetDogTurnMotion(a0);
                     a0->mLookMode = 3;
                     a0->mWinkKind = 2;
                     return;
                 case 1:
                     SetDogNextAnim(a0, 0, 0x162);
                     SetDogNextAnim(a0, 3, GetDogBreedEarAnimId(a0));
-                    func_02026b9c(a0);
+                    SetDogTurnMotion(a0);
                     a0->mLookMode = 0;
                     a0->mWinkKind = 2;
                     return;
                 case 2:
                     SetDogNextAnim(a0, 0, 6);
                     SetDogNextAnim(a0, 3, 0);
-                    func_02026b9c(a0);
+                    SetDogTurnMotion(a0);
                     a0->mLookMode = 2;
                     a0->mWinkKind = 2;
                     return;
                 case 3:
                     SetDogNextAnim(a0, 0, 0x155);
                     SetDogNextAnim(a0, 3, 0);
-                    func_02026b9c(a0);
+                    SetDogTurnMotion(a0);
                     a0->mLookMode = 3;
                     a0->mWinkKind = 2;
                     return;
@@ -782,28 +782,28 @@ void func_ov006_0215e148(struct DogObject *a0) {
                 case 0:
                     SetDogNextAnim(a0, 0, 0);
                     SetDogNextAnim(a0, 3, 0);
-                    func_02026b9c(a0);
+                    SetDogTurnMotion(a0);
                     a0->mLookMode = 3;
                     a0->mWinkKind = 2;
                     return;
                 case 1:
                     SetDogNextAnim(a0, 0, 0x162);
                     SetDogNextAnim(a0, 3, GetDogBreedEarAnimId(a0));
-                    func_02026b9c(a0);
+                    SetDogTurnMotion(a0);
                     a0->mLookMode = 0;
                     a0->mWinkKind = 2;
                     return;
                 case 2:
                     SetDogNextAnim(a0, 0, 0x163);
                     SetDogNextAnim(a0, 3, GetDogBreedEarAnimId(a0));
-                    func_02026b9c(a0);
+                    SetDogTurnMotion(a0);
                     a0->mLookMode = 0;
                     a0->mWinkKind = 2;
                     return;
                 case 3:
                     SetDogNextAnim(a0, 0, 6);
                     SetDogNextAnim(a0, 3, 0);
-                    func_02026b9c(a0);
+                    SetDogTurnMotion(a0);
                     a0->mLookMode = 2;
                     a0->mWinkKind = 2;
                     return;
@@ -815,28 +815,28 @@ void func_ov006_0215e148(struct DogObject *a0) {
                 case 0:
                     SetDogNextAnim(a0, 0, 0x84);
                     SetDogNextAnim(a0, 3, 0);
-                    func_02026b9c(a0);
+                    SetDogTurnMotion(a0);
                     a0->mLookMode = 0;
                     a0->mWinkKind = 0;
                     return;
                 case 1:
                     SetDogNextAnim(a0, 0, 0x111);
                     SetDogNextAnim(a0, 3, GetDogBreedEarAnimId(a0));
-                    func_02026b9c(a0);
+                    SetDogTurnMotion(a0);
                     a0->mLookMode = 0;
                     a0->mWinkKind = 0;
                     return;
                 case 2:
                     SetDogNextAnim(a0, 0, 6);
                     SetDogNextAnim(a0, 3, 0);
-                    func_02026b9c(a0);
+                    SetDogTurnMotion(a0);
                     a0->mLookMode = 2;
                     a0->mWinkKind = 0;
                     return;
                 case 3:
                     SetDogNextAnim(a0, 0, 0x8d);
                     SetDogNextAnim(a0, 3, 0);
-                    func_02026b9c(a0);
+                    SetDogTurnMotion(a0);
                     a0->mLookMode = 2;
                     a0->mWinkKind = 0;
                     return;
@@ -848,21 +848,21 @@ void func_ov006_0215e148(struct DogObject *a0) {
                 case 0:
                     SetDogNextAnim(a0, 0, 0);
                     SetDogNextAnim(a0, 3, 0);
-                    func_02026b9c(a0);
+                    SetDogTurnMotion(a0);
                     a0->mLookMode = 3;
                     a0->mWinkKind = 2;
                     return;
                 case 1:
                     SetDogNextAnim(a0, 0, 6);
                     SetDogNextAnim(a0, 3, 0);
-                    func_02026b9c(a0);
+                    SetDogTurnMotion(a0);
                     a0->mLookMode = 2;
                     a0->mWinkKind = 2;
                     return;
                 case 2:
                     SetDogNextAnim(a0, 0, 0x84);
                     SetDogNextAnim(a0, 3, 0);
-                    func_02026b9c(a0);
+                    SetDogTurnMotion(a0);
                     a0->mLookMode = 0;
                     a0->mWinkKind = 2;
                     return;
@@ -881,26 +881,26 @@ static inline s32 func_ov006_0215dc14_inline(struct Unkov006_0215e870 *a0, struc
     return 0;
 }
 
-static inline s32 func_ov006_0215dc14_inline2(struct Unkov006_0215e870 *a0, s32 a1, struct Unk0200cfc8Z **a2,
-                                              Vec3 **a3) {
-    struct Unk0200cfc8Z *v5;
-    s32 v6;
-    s32 v7;
+static inline s32 GetAgilityPathPoint_inline(struct Unkov006_0215e870 *entry, s32 pointIndex,
+                                             struct Unk0200cfc8Z **outPath, Vec3 **outPoint) {
+    struct Unk0200cfc8Z *path;
+    s32 pointCount;
+    s32 reversed;
 
-    if (func_ov006_0215dc14_inline(a0, a2) != 0) {
-        v5 = *a2;
-        v6 = v5->mUnk_02;
-        if (a1 < 0) {
-            a1 = 0;
+    if (func_ov006_0215dc14_inline(entry, outPath) != 0) {
+        path = *outPath;
+        pointCount = path->mUnk_02;
+        if (pointIndex < 0) {
+            pointIndex = 0;
         }
-        if (a1 >= v6) {
-            a1 = (s16) (v6 - 1);
+        if (pointIndex >= pointCount) {
+            pointIndex = (s16) (pointCount - 1);
         }
-        v7 = a0->mUnk_34;
-        if (v7 == 0) {
-            *a3 = &gMapToolData->mUnk_1c[(s16) (v5->mUnk_00 + a1)].mUnk_00;
-        } else if (v7 == 1) {
-            *a3 = &gMapToolData->mUnk_1c[(s16) (v5->mUnk_00 + v6 - 1 - a1)].mUnk_00;
+        reversed = entry->mUnk_34;
+        if (reversed == 0) {
+            *outPoint = &gMapToolData->mUnk_1c[(s16) (path->mUnk_00 + pointIndex)].mUnk_00;
+        } else if (reversed == 1) {
+            *outPoint = &gMapToolData->mUnk_1c[(s16) (path->mUnk_00 + pointCount - 1 - pointIndex)].mUnk_00;
         }
         return 1;
     }
@@ -917,7 +917,7 @@ void func_ov006_0215dc14(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
     Vec3 b0;
 
     v2 = GetDogTargetGroup9Entry(a0);
-    if (func_ov006_0215dc14_inline2(v2, a3, &v5, &v8) != 0) {
+    if (GetAgilityPathPoint_inline(v2, a3, &v5, &v8) != 0) {
         v11 = IsTouchHeldNear(gDogFieldControl, v8, 0x19000);
         switch (a0->mStateValue2) {
             case 0:
@@ -1002,7 +1002,7 @@ void func_ov006_0215dc14(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
                     return;
                 }
                 SetDogNextAnim(a0, 0, 0);
-                func_02026b9c(a0);
+                SetDogTurnMotion(a0);
                 a0->mStateValue2 = 0;
                 return;
             case 3:
@@ -1402,16 +1402,16 @@ void func_ov006_0215cdc8(struct DogObject *a0) {
     func_ov006_0215f3e4(a0);
 }
 
-static inline BOOL func_ov006_0215c720_inline(struct Unkov006_0215e870 *a0, struct Unkov006_0215e870 **a1,
-                                              struct Unk0200cfc8Z **a2) {
-    struct Unkov006_0215e870 *v1;
+static inline BOOL GetAgilityTunnelPath_inline(struct Unkov006_0215e870 *entry, struct Unkov006_0215e870 **outRow,
+                                               struct Unk0200cfc8Z **outPath) {
+    struct Unkov006_0215e870 *row;
 
-    if (a0 != 0) {
-        v1 = GetMapToolEntry(a0->mUnk_30, (s16) a0->mUnk_2c);
-        *a1 = v1;
-        if (v1 != 0) {
-            *a2 = &gMapToolData->mUnk_18[(s16) v1->mUnk_20];
-            if (*a2 != 0) {
+    if (entry != 0) {
+        row = GetMapToolEntry(entry->mUnk_30, (s16) entry->mUnk_2c);
+        *outRow = row;
+        if (row != 0) {
+            *outPath = &gMapToolData->mUnk_18[(s16) row->mUnk_20];
+            if (*outPath != 0) {
                 return TRUE;
             }
         }
@@ -1480,7 +1480,7 @@ void func_ov006_0215c720(struct DogObject *a0) {
     v3 = 0;
     v4 = 0;
     v5 = GetDogTargetGroup9Entry(a0);
-    if (func_ov006_0215c720_inline(v5, &v7, &v8) != 0) {
+    if (GetAgilityTunnelPath_inline(v5, &v7, &v8) != 0) {
         v9 = 0;
         v10 = 0;
         if (func_ov006_0215c720_inline3(v8) > 0) {
@@ -1551,7 +1551,7 @@ void func_ov006_0215c720(struct DogObject *a0) {
             } else {
                 SetDogNextAnim(a0, 0, 0x162);
                 SetDogNextAnim(a0, 3, GetDogBreedEarAnimId(a0));
-                func_02026b9c(a0);
+                SetDogTurnMotion(a0);
             }
         }
         if (v9 != 0) {

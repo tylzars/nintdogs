@@ -11,7 +11,7 @@ void EnterDogState1008(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
     dog->mLookMode = 8;
     dog->mSwingKind = 9;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
 }
 
@@ -19,7 +19,7 @@ void EnterDogState1009(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x208;
     dog->mLookMode = 5;
     dog->mSwingKind = 1;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025a74(dog);
 }
 
@@ -27,7 +27,7 @@ void EnterDogState1010(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x14d;
     dog->mLookMode = 8;
     dog->mSwingKind = 1;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025a74(dog);
 }
 
@@ -44,7 +44,7 @@ void EnterDogState1012(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x14f;
     dog->mLookMode = 8;
     dog->mSwingKind = 1;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025a74(dog);
 }
 
@@ -58,7 +58,7 @@ void EnterDogState1013(struct DogObject *dog) {
 void EnterDogState1014(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x151;
     dog->mLookMode = 0xa;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025ba0(dog);
 }
 
@@ -68,7 +68,7 @@ void EnterDogState1015(struct DogObject *dog) {
 
     dog->mNextAnimIds[0] = 0;
     dog->mNextAnimIds[2] = 0xd;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025908(dog);
     shouldLowerStat = TRUE;
     if (GetDogStat(dog, 3) > 0x7d0) {
@@ -115,7 +115,7 @@ void EnterDogState1015(struct DogObject *dog) {
 void EnterDogState1016(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x164;
     dog->mLookMode = 5;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025ba0(dog);
 }
 
@@ -159,7 +159,7 @@ void EnterDogState1022(struct DogObject *dog) {
     dog->mNextAnimIds[2] = 0x10;
     dog->mLookMode = 5;
     dog->mWinkKind = 1;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
 }
 
@@ -271,7 +271,7 @@ void EnterDogState1044(struct DogObject *dog) {
     dog->mNextAnimIds[2] = 1;
     dog->mLookMode = 5;
     dog->mSwingKind = 1;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025d04(dog);
     dog->mUnk_948 |= 2;
     ReserveFocusDogIfNone(dog->mDogIndex);
@@ -280,7 +280,7 @@ void EnterDogState1044(struct DogObject *dog) {
 void EnterDogState1045(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xa6;
     dog->mSwingKind = 1;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025d04(dog);
 }
 
@@ -291,7 +291,7 @@ void EnterDogState1046(struct DogObject *dog) {
     dog->mLookMode = 8;
     dog->mWinkKind = 1;
     dog->mSwingKind = 6;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025480(dog);
     dog->mUnk_948 |= 0x10;
 }
@@ -303,7 +303,7 @@ void EnterDogState1047(struct DogObject *dog) {
     dog->mLookMode = 8;
     dog->mWinkKind = 1;
     dog->mSwingKind = 6;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025480(dog);
     dog->mUnk_948 |= 0x10;
 }
@@ -315,7 +315,7 @@ void EnterDogState1048(struct DogObject *dog) {
     dog->mLookMode = 8;
     dog->mWinkKind = 1;
     dog->mSwingKind = 6;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025480(dog);
     dog->mUnk_948 |= 0x10;
 }
@@ -326,7 +326,7 @@ void EnterDogState1049(struct DogObject *dog) {
     dog->mLookMode = 0xc;
     dog->mWinkKind = 1;
     dog->mSwingKind = 6;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025480(dog);
     dog->mUnk_948 |= 0x10;
 }
@@ -337,7 +337,7 @@ void EnterDogState1050(struct DogObject *dog) {
     dog->mLookMode = 0xc;
     dog->mWinkKind = 1;
     dog->mSwingKind = 6;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025480(dog);
     dog->mUnk_948 |= 0x10;
 }
@@ -348,7 +348,7 @@ void EnterDogState1051(struct DogObject *dog) {
     dog->mLookMode = 0xc;
     dog->mWinkKind = 1;
     dog->mSwingKind = 6;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025480(dog);
     dog->mUnk_948 |= 0x10;
 }
@@ -359,7 +359,7 @@ void EnterDogState1052(struct DogObject *dog) {
     dog->mLookMode = 0xc;
     dog->mWinkKind = 1;
     dog->mSwingKind = 6;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025480(dog);
     dog->mUnk_948 |= 0x10;
 }

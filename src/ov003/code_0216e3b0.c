@@ -15,13 +15,13 @@
 
 void EnterDogState952(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
 }
 
 void EnterDogState953(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     dog->mUnk_948 |= 1;
 }
@@ -34,7 +34,7 @@ void EnterDogState954(struct DogObject *dog) {
     dog->mLookMode = 5;
     dog->mSwingKind = 1;
     SetDogWalkMotion(dog);
-    func_02025594(dog);
+    SetDogWideCollisionPriority3(dog);
     dog->mUnk_948 |= 1;
     AddDogToFrontRow(dog);
     fieldMode = gFieldSetup->mUnk_00;
@@ -52,7 +52,7 @@ void EnterDogState955(struct DogObject *dog) {
     dog->mLookMode = 5;
     dog->mSwingKind = 1;
     SetDogTrotMotion(dog);
-    func_02025594(dog);
+    SetDogWideCollisionPriority3(dog);
     dog->mUnk_948 |= 1;
     AddDogToFrontRow(dog);
     fieldMode = gFieldSetup->mUnk_00;
@@ -70,7 +70,7 @@ void EnterDogState956(struct DogObject *dog) {
     dog->mLookMode = 5;
     dog->mSwingKind = 1;
     SetDogRunAMotion(dog);
-    func_02025594(dog);
+    SetDogWideCollisionPriority3(dog);
     dog->mUnk_948 |= 1;
     AddDogToFrontRow(dog);
     fieldMode = gFieldSetup->mUnk_00;
@@ -88,7 +88,7 @@ void EnterDogState957(struct DogObject *dog) {
     dog->mLookMode = 5;
     dog->mSwingKind = 1;
     SetDogRunDMotion(dog);
-    func_02025594(dog);
+    SetDogWideCollisionPriority3(dog);
     dog->mUnk_948 |= 1;
     AddDogToFrontRow(dog);
     fieldMode = gFieldSetup->mUnk_00;
@@ -106,7 +106,7 @@ void EnterDogState958(struct DogObject *dog) {
     dog->mLookMode = 5;
     dog->mSwingKind = 1;
     SetDogRunBMotion(dog);
-    func_02025594(dog);
+    SetDogWideCollisionPriority3(dog);
     dog->mUnk_948 |= 1;
     AddDogToFrontRow(dog);
     fieldMode = gFieldSetup->mUnk_00;
@@ -124,7 +124,7 @@ void EnterDogState959(struct DogObject *dog) {
     dog->mLookMode = 5;
     dog->mSwingKind = 1;
     SetDogRunCMotion(dog);
-    func_02025594(dog);
+    SetDogWideCollisionPriority3(dog);
     dog->mUnk_948 |= 1;
     AddDogToFrontRow(dog);
     fieldMode = gFieldSetup->mUnk_00;

@@ -143,8 +143,8 @@ static inline void ClearEventMessageChars(void *dest, u32 size) {
 
 static inline void DrawEventMessageChoice(struct TextCanvas *chars, struct Font *font, struct TextAnchor specX,
                                           struct TextAnchor specY, s32 messageId) {
-    func_02086004(font, chars, specX, specY, 1, 1, func_020cbc18(&gEventMessageScreen->mMessages, messageId),
-                  gEventMessageScreen->mWindowState.mUnk_14);
+    DrawAlignedText(font, chars, specX, specY, 1, 1, func_020cbc18(&gEventMessageScreen->mMessages, messageId),
+                    gEventMessageScreen->mWindowState.mUnk_14);
 }
 
 void UpdateEventMessageScreen(void) {
@@ -196,8 +196,8 @@ void UpdateEventMessageScreen(void) {
             specX.mPosition = 0x40;
             specX.mBlockAlign = 0;
         }
-        func_02086004(gFont, &gEventMessageScreen->mTextChars->mUnk_00, specX, *(struct TextAnchor *) &specY, 1, 1,
-                      gEventMessageScreen->mWindowState.mUnk_5a, gEventMessageScreen->mWindowState.mUnk_14);
+        DrawAlignedText(gFont, &gEventMessageScreen->mTextChars->mUnk_00, specX, *(struct TextAnchor *) &specY, 1, 1,
+                        gEventMessageScreen->mWindowState.mUnk_5a, gEventMessageScreen->mWindowState.mUnk_14);
     }
     if (gEventMessageScreen->mWindowState.mUnk_02 == 5) {
         choiceSpecX = MakeZeroTextSpec();

@@ -51,7 +51,7 @@ void HideKeepBackButton(struct KeepState *keep) {
     }
 }
 
-static inline s32 func_020f3abc_inline(s32 selected, s32 managerFlag) {
+static inline s32 GetKeepTrickButtonState_inline(s32 selected, s32 managerFlag) {
     if (selected != 0) {
         if (managerFlag != 0) {
             return 2;
@@ -61,7 +61,7 @@ static inline s32 func_020f3abc_inline(s32 selected, s32 managerFlag) {
     return 0;
 }
 
-static inline BOOL func_020f3abc_inline2(s32 scene) {
+static inline BOOL IsPiano2DItemScene_inline(s32 scene) {
     s32 special = 0;
 
     switch (scene) {
@@ -74,7 +74,7 @@ static inline BOOL func_020f3abc_inline2(s32 scene) {
     return special;
 }
 
-void func_020f3abc(struct KeepState *keep) {
+void UpdateKeepTrickButton(struct KeepState *keep) {
     s32 onMain;
     s32 mainState;
     s32 subState;
@@ -86,7 +86,7 @@ void func_020f3abc(struct KeepState *keep) {
     mainState = 0;
     subState = 0;
     onMain = keep->mTouchOnMain;
-    if (func_020eefc0() != 0) {
+    if (IsKeepTrickButtonAllowed() != 0) {
         selected = GetSelectedDogIndex() != -1;
         managerFlag = func_02044878();
         console = gConsole;
@@ -103,10 +103,10 @@ void func_020f3abc(struct KeepState *keep) {
                 }
             } else {
                 scene = console->mScene;
-                if (scene != 3 && func_020f3abc_inline2(scene) == 0) {
+                if (scene != 3 && IsPiano2DItemScene_inline(scene) == 0) {
                     subState = 0;
                 } else {
-                    subState = func_020f3abc_inline(selected, managerFlag);
+                    subState = GetKeepTrickButtonState_inline(selected, managerFlag);
                 }
             }
         }
@@ -266,7 +266,8 @@ void UpdateKeepTouch(struct KeepState *keep) {
                 }
                 break;
             case 2:
-                if (keep->mUnk_5c != 0 && func_020eefc0() != 0 && PressButton(&keep->mUnk_15c, touchX, touchY) != 0) {
+                if (keep->mUnk_5c != 0 && IsKeepTrickButtonAllowed() != 0 &&
+                    PressButton(&keep->mUnk_15c, touchX, touchY) != 0) {
                     PlayCommonSoundWrapper(0x29);
                     gConsole->mTouchBlocked = 1;
                 }
@@ -301,7 +302,8 @@ void UpdateKeepTouch(struct KeepState *keep) {
             PressKeepBackButton(3, keep, touchX, touchY);
             break;
         case 2:
-            if (keep->mUnk_60 != 0 && func_020eefc0() != 0 && PressButton(&keep->mUnk_15c, touchX, touchY) != 0) {
+            if (keep->mUnk_60 != 0 && IsKeepTrickButtonAllowed() != 0 &&
+                PressButton(&keep->mUnk_15c, touchX, touchY) != 0) {
                 PlayCommonSoundWrapper(0x29);
                 gConsole->mTouchBlocked = 1;
             }
@@ -344,7 +346,7 @@ void UpdateKeep(struct KeepState *keepArg) {
 void UpdateKeepCells(struct KeepState *keep) {
     UpdateKeepItemCells(keep);
     UpdateKeepBackButton(keep);
-    func_020f3abc(keep);
+    UpdateKeepTrickButton(keep);
     UpdateKeepWirelessCell(keep);
     if (keep->mTouchEnabled != 0) {
         UpdateKeepTouch(keep);

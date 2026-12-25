@@ -185,7 +185,7 @@ void UpdateDogState1164(struct DogObject *dog) {
                 dog->mStep = 1;
                 dog->mStateValue = 0;
                 SetDogNextAnim(dog, 0, 0);
-                func_02026b9c(dog);
+                SetDogTurnMotion(dog);
             } else if (distanceSquared < GetDogBodySize(dog) * 3) {
                 dog->mStep = 3;
                 dog->mStateValue = 0;

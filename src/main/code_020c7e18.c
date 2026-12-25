@@ -65,7 +65,7 @@ void InitDogAnmFileIds(void) {
     gDogAnmFileIdsReady = 1;
 }
 
-void func_020c829c(void) {}
+void NopDogAnmBufferCallback(void) {}
 
 // Allocates the animation buffers the dog loaders share
 void CreateDogAnmBufferPool(NNSFndHeapHandle heap, s32 dogCount) {
@@ -89,7 +89,7 @@ void CreateDogAnmBufferPool(NNSFndHeapHandle heap, s32 dogCount) {
         buffer->mUseCount = 0;
     }
     gDogAnmBufferPool = pool;
-    func_020066f0(0xc, func_020c829c);
+    func_020066f0(0xc, NopDogAnmBufferCallback);
 }
 
 struct DogAnmBuffer **ClearDogAnmBufferPoolPointer(void) {

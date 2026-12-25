@@ -874,7 +874,7 @@ s32 LoadField(void *args) {
             break;
         case 0x10:
             CreateConsole(0xc, heap);
-            func_020f8664();
+            BrushingRequestHomeClockScene();
             ResetKeepButtons();
             break;
         case 9:

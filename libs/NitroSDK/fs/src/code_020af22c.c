@@ -17,7 +17,7 @@
 #include "itcm/code_01ffab98.h"
 #include "code_02074848.h"
 
-void func_020af38c(struct ItemObject *a0) {}
+void NopRemoveRopeItem(struct ItemObject *item) {}
 
 void LayOutRopeItem(struct ItemObject *item) {
     struct RopeItemWork *rope;

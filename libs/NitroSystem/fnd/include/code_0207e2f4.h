@@ -16,7 +16,7 @@ extern const struct HeapAllocatorFuncs gExpHeapAllocatorFuncs;
 void InitFrmHeapAllocator(struct Unk0207e314 *allocator, struct NNSiFndHeapHead *heap, s32 alignment);
 void InitExpHeapAllocator(struct Unk0207e314 *allocator, struct NNSiFndHeapHead *heap, s32 alignment);
 void *AllocFromAllocator(struct Unk0207e314 *allocator, s32 size);
-void func_0207e354(void);
+void NopFreeToFrmHeapAllocator(void);
 void *AllocFromFrmHeapAllocator(struct Unk0207e314 *allocator, u32 size);
 void FreeToExpHeapAllocator(struct Unk0207e314 *allocator, void *block);
 void *AllocFromExpHeapAllocator(struct Unk0207e314 *allocator, u32 size);

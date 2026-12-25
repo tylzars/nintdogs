@@ -378,10 +378,10 @@ void UpdateFieldCamera(struct FieldCamera *camera) {
                 func_020c1de0(&camera->mWalkCamera, camera);
                 break;
             case 0xa:
-                func_020c2d10(camera->mUnk_2f0, camera);
+                NopInitWalkMeetCamera(camera->mUnk_2f0, camera);
                 break;
             case 0xb:
-                func_020c1e9c(camera->mUnk_318, camera);
+                NopInitBathBrushCamera(camera->mUnk_318, camera);
                 break;
         }
     }

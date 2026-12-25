@@ -36,14 +36,18 @@
 #include "texture_pattern_anim_lookup.h"
 #include "code_020742bc.h"
 
-u16 *func_020cacf0(struct TagResult *a0, struct Font *a1, struct TextCanvas *a2, struct TextAnchor a3,
-                   struct TextAnchor a4, s32 a5, s32 a6, u16 *a7, s32 a8, u16 *(*a9)(s32, s32)) {
-    return func_020cad58(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, 0);
+u16 *DrawTaggedTextProportional(struct TagResult *result, struct Font *font, struct TextCanvas *canvas,
+                                struct TextAnchor alignX, struct TextAnchor alignY, s32 charSpacing, s32 lineSpacing,
+                                u16 *text, s32 baseColor, u16 *(*getTagText)(s32, s32)) {
+    return func_020cad58(result, font, canvas, alignX, alignY, charSpacing, lineSpacing, text, baseColor, getTagText,
+                         0);
 }
 
-u16 *func_020cac88(struct TagResult *a0, struct Font *a1, struct TextCanvas *a2, struct TextAnchor a3,
-                   struct TextAnchor a4, s32 a5, s32 a6, u16 *a7, s32 a8, u16 *(*a9)(s32, s32), s32 a10) {
-    return func_020cad58(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
+u16 *DrawTaggedTextWrapper(struct TagResult *result, struct Font *font, struct TextCanvas *canvas,
+                           struct TextAnchor alignX, struct TextAnchor alignY, s32 charSpacing, s32 lineSpacing,
+                           u16 *text, s32 baseColor, u16 *(*getTagText)(s32, s32), s32 fixedWidth) {
+    return func_020cad58(result, font, canvas, alignX, alignY, charSpacing, lineSpacing, text, baseColor, getTagText,
+                         fixedWidth);
 }
 
 // Returns the breed's name from the message data

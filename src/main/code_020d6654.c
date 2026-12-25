@@ -82,7 +82,7 @@ s32 UpdateField(void) {
     UpdateItemLoader();
     UpdateWornAccessories();
     if (data_02159e74->mUnk_14 != 0) {
-        func_ov006_021627e4();
+        NopUpdateAgilityObjects();
     }
     DrawView3d(data_02159e74->mUnk_08);
     camera = GetView3dCamera(data_02159e74->mUnk_08);

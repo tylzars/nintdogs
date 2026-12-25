@@ -89,9 +89,9 @@ void func_020c39f8(struct ItemObject *a0) {
     a0->mMotion.mRotation.mRows[2].x = b48.x;
     a0->mMotion.mRotation.mRows[2].y = b48.y;
     a0->mMotion.mRotation.mRows[2].z = b48.z;
-    func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                  ComputeItemWallRadius(a0->mStatus.mActiveFrames, a0->mRadius), func_020c3f04, 0, func_020c3b7c,
-                  (s32(*)()) func_020c3b60, func_020c3b54);
+    CollideItem(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
+                ComputeItemWallRadius(a0->mStatus.mActiveFrames, a0->mRadius), func_020c3f04, 0, func_020c3b7c,
+                (s32(*)()) func_020c3b60, func_020c3b54);
 }
 
 void func_020c38e4(struct ItemObject *a0) {
@@ -114,9 +114,9 @@ void func_020c38e4(struct ItemObject *a0) {
             v2 = a0->mWork;
             v3 = v2->mUnk_00;
             DragOrThrowItem(a0, v3->mUnk_30[6], v3->mUnk_30[7], v3->mUnk_30[8], v3->mUnk_30[9], v3->mUnk_30[10], 4);
-            func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                          ComputeItemWallRadius(a0->mStatus.mActiveFrames, a0->mRadius), func_020c3f04, 0,
-                          func_020c3b7c, (s32(*)()) func_020c3b60, func_020c3b54);
+            CollideItem(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
+                        ComputeItemWallRadius(a0->mStatus.mActiveFrames, a0->mRadius), func_020c3f04, 0, func_020c3b7c,
+                        (s32(*)()) func_020c3b60, func_020c3b54);
             v4 = data_02159e94;
             v5 = v4->mUnk_98;
             v6 = v4->mUnk_94;

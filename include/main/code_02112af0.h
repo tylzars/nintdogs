@@ -43,7 +43,7 @@ void InitTrophyGDItem(struct ItemObject *item, s32 *heap);
 void InitTrophyItem(struct ItemObject *item, s32 *heap, s32 kind);
 void UpdateBallCState(struct ItemObject *item);
 void UpdateBallCFlight(struct ItemObject *item);
-void func_0211356c(void);
+void NopCatchBallC(void);
 void BounceBallCOffWall(struct ItemObject *item, Vec3 *push);
 void BounceBallCOnFloor(struct ItemObject *item, Vec3 *push);
 void PushBallCOffDog(struct ItemObject *item, Vec3 *push);

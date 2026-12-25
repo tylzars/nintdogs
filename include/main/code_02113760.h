@@ -55,5 +55,5 @@ void DrawPiano(struct ItemObject *item);
 void UpdatePianoState(struct ItemObject *item);
 void UpdatePianoControls(struct ItemObject *item);
 void EnterPianoState(struct ItemObject *item);
-void func_02113e40(struct ItemObject *a0);
+void NopRemovePianoItem(struct ItemObject *item);
 void InitPianoItem(struct ItemObject *item, s32 *heap);

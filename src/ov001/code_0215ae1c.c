@@ -85,18 +85,18 @@ void PrintTrainingPageText(void) {
     font = gFont;
     text = func_020cbbe8(data_02159e30->mUnk_04[10], gTrainingBook->mUnk_00 * 100 + 0x2af8 + gTrainingBook->mUnk_0c * 5,
                          0);
-    func_020cacf0(&printer, font, &canvas, labelX, labelY, label->mUnk_04, label->mUnk_05, text, (u8) label->mUnk_06,
-                  0);
+    DrawTaggedTextProportional(&printer, font, &canvas, labelX, labelY, label->mUnk_04, label->mUnk_05, text,
+                               (u8) label->mUnk_06, 0);
     FormatDecimal(gTrainingPageCounts[gTrainingBook->mUnk_00], digits[0]);
     FormatDecimal(gTrainingBook->mUnk_0c + 1, digits[1]);
     label = GetLayoutLabel(gTrainingBook->mUnk_c168, 1);
     CopyTrainingLabelPos(&labelX, &labelY, label);
-    func_020cac88(&printer, gFont, &canvas, labelX, labelY, label->mUnk_04, label->mUnk_05, digits[0], label->mUnk_06,
-                  0, 6);
+    DrawTaggedTextWrapper(&printer, gFont, &canvas, labelX, labelY, label->mUnk_04, label->mUnk_05, digits[0],
+                          label->mUnk_06, 0, 6);
     label = GetLayoutLabel(gTrainingBook->mUnk_c168, 2);
     CopyTrainingLabelPos(&labelX, &labelY, label);
-    func_020cac88(&printer, gFont, &canvas, labelX, labelY, label->mUnk_04, label->mUnk_05, digits[1], label->mUnk_06,
-                  0, 6);
+    DrawTaggedTextWrapper(&printer, gFont, &canvas, labelX, labelY, label->mUnk_04, label->mUnk_05, digits[1],
+                          label->mUnk_06, 0, 6);
     label = GetLayoutLabel(gTrainingBook->mUnk_c168, 3);
     CopyTrainingLabelPos(&labelX, &labelY, label);
     labelY.mBlockAlign = 0;
@@ -104,7 +104,7 @@ void PrintTrainingPageText(void) {
     text = func_020cbbe8(data_02159e30->mUnk_04[10], gTrainingBook->mUnk_00 * 100 + 0x2af8 + gTrainingBook->mUnk_0c * 5,
                          1);
     CenterTrainingLabel(&labelY, func_020cb514(gFont, text, label->mUnk_05));
-    func_020cacf0(&printer, gFont, &canvas, labelX, labelY, label->mUnk_04, label->mUnk_05, text, 1, 0);
+    DrawTaggedTextProportional(&printer, gFont, &canvas, labelX, labelY, label->mUnk_04, label->mUnk_05, text, 1, 0);
     NNS_GfdRegisterNewVramTransferTask(0x16, 0, gTrainingBook->mUnk_34, 0x6000);
 }
 

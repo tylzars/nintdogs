@@ -202,13 +202,13 @@ void UpdateDogState1260(struct DogObject *dog) {
                     dog->mStateValue2 = 4;
                 } else if (isTouchAcross != 0) {
                     SetDogNextAnim(dog, 0, 0);
-                    func_02026b9c(dog);
+                    SetDogTurnMotion(dog);
                     dog->mLookMode = 3;
                     dog->mStateValue2 = 3;
                 } else if (isTooTired != 0) {
                     SetDogNextAnim(dog, 0, 0x162);
                     SetDogNextAnim(dog, 3, GetDogBreedEarAnimId(dog));
-                    func_02026b9c(dog);
+                    SetDogTurnMotion(dog);
                     dog->mLookMode = 2;
                     dog->mSwingKind = 0;
                     dog->mWinkKind = 2;
@@ -258,7 +258,7 @@ void UpdateDogState1260(struct DogObject *dog) {
                 UpdateDogWalkToTarget(dog, 0x310);
                 if (isTouchAcross != 0) {
                     SetDogNextAnim(dog, 0, 0);
-                    func_02026b9c(dog);
+                    SetDogTurnMotion(dog);
                     dog->mLookMode = 3;
                     dog->mStateValue2 = 3;
                 } else if (isTouchAlongBoard != 0) {
@@ -288,7 +288,7 @@ void UpdateDogState1260(struct DogObject *dog) {
                         case 0:
                             SetDogNextAnim(dog, 0, 0);
                             SetDogNextAnim(dog, 3, 0);
-                            func_02026b9c(dog);
+                            SetDogTurnMotion(dog);
                             dog->mLookMode = 3;
                             dog->mSwingKind = 6;
                             dog->mWinkKind = 2;
@@ -296,7 +296,7 @@ void UpdateDogState1260(struct DogObject *dog) {
                         case 1:
                             SetDogNextAnim(dog, 0, 0x154);
                             SetDogNextAnim(dog, 3, 0);
-                            func_02026b9c(dog);
+                            SetDogTurnMotion(dog);
                             dog->mLookMode = 5;
                             dog->mSwingKind = 6;
                             dog->mWinkKind = 2;
@@ -304,7 +304,7 @@ void UpdateDogState1260(struct DogObject *dog) {
                         case 2:
                             SetDogNextAnim(dog, 0, 0x155);
                             SetDogNextAnim(dog, 3, 0);
-                            func_02026b9c(dog);
+                            SetDogTurnMotion(dog);
                             dog->mLookMode = 5;
                             dog->mSwingKind = 6;
                             dog->mWinkKind = 2;
@@ -312,7 +312,7 @@ void UpdateDogState1260(struct DogObject *dog) {
                         case 3:
                             SetDogNextAnim(dog, 0, 0x162);
                             SetDogNextAnim(dog, 3, GetDogBreedEarAnimId(dog));
-                            func_02026b9c(dog);
+                            SetDogTurnMotion(dog);
                             dog->mLookMode = 2;
                             dog->mSwingKind = 0;
                             dog->mWinkKind = 2;

@@ -538,17 +538,17 @@ void UpdateFreeWindUpToy(struct ItemObject *item) {
     VEC_Add(vec, &move, vec);
     TurnWindUpToyByTouch(item);
     UnwindWindUpToy_inline(item);
-    func_020aff08(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
-                  ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceWindUpToyOffDog, NULL,
-                  BounceWindUpToyOnFloor, (s32(*)()) BounceWindUpToyOffWall, CatchWindUpToyOnDogTouch);
+    CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
+                ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceWindUpToyOffDog, NULL,
+                BounceWindUpToyOnFloor, (s32(*)()) BounceWindUpToyOffWall, CatchWindUpToyOnDogTouch);
 }
 
 const u8 gWindUpToyNejiName[16] = "Toy_a_neji";
 
 void CollideWindUpToy(struct ItemObject *item) {
-    func_020aff08(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
-                  ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceWindUpToyOffDog, NULL,
-                  BounceWindUpToyOnFloor, (s32(*)()) BounceWindUpToyOffWall, CatchWindUpToyOnDogTouch);
+    CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
+                ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceWindUpToyOffDog, NULL,
+                BounceWindUpToyOnFloor, (s32(*)()) BounceWindUpToyOffWall, CatchWindUpToyOnDogTouch);
 }
 
 void UpdateWindUpToyState(struct ItemObject *item) {

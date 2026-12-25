@@ -132,8 +132,8 @@ void UpdateCompeTextScreen(void) {
 
         specs.mUnk_00 = gCompeTextSpecX;
         specs.mUnk_02 = gCompeTextSpecY;
-        func_020cacf0(drawRecord, gFont, gCompeTextScreen->mTextChars, specs.mUnk_00, specs.mUnk_02, 1, 1,
-                      func_020cbbe8(data_02159e30->mUnk_04[9], 0x27d8, 0), 1, 0);
+        DrawTaggedTextProportional(drawRecord, gFont, gCompeTextScreen->mTextChars, specs.mUnk_00, specs.mUnk_02, 1, 1,
+                                   func_020cbbe8(data_02159e30->mUnk_04[9], 0x27d8, 0), 1, 0);
     }
 }
 
@@ -161,8 +161,8 @@ s32 RunCompeTextScreen(void) {
             struct TextAnchor specX = {0x80};
             struct TextAnchor specY = {0xa};
 
-            func_020cacf0(drawRecord, gFont, gCompeTextScreen->mTextChars, specX, specY, 1, 1,
-                          func_020cbbe8(data_02159e30->mUnk_04[9], 0x27d8, 0), 1, 0);
+            DrawTaggedTextProportional(drawRecord, gFont, gCompeTextScreen->mTextChars, specX, specY, 1, 1,
+                                       func_020cbbe8(data_02159e30->mUnk_04[9], 0x27d8, 0), 1, 0);
         }
         if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
             running = FALSE;

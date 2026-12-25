@@ -193,9 +193,9 @@ void UpdateTreatFlight(struct ItemObject *item) {
     item->mMotion.mRotation.mRows[2].x = look.x;
     item->mMotion.mRotation.mRows[2].y = look.y;
     item->mMotion.mRotation.mRows[2].z = look.z;
-    func_020aff08(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
-                  ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceTreatOffDog, NULL,
-                  BounceTreatOnFloor, (s32(*)()) BounceTreatOffWall, FeedTreatToDog);
+    CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
+                ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceTreatOffDog, NULL,
+                BounceTreatOnFloor, (s32(*)()) BounceTreatOffWall, FeedTreatToDog);
 }
 
 void UpdateTreatState(struct ItemObject *item) {
@@ -216,9 +216,9 @@ void UpdateTreatState(struct ItemObject *item) {
             params = work->mUnk_00;
             DragOrThrowItem(item, params->mUnk_30[6], params->mUnk_30[7], params->mUnk_30[8], params->mUnk_30[9],
                             params->mUnk_30[10], 4);
-            func_020aff08(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
-                          ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceTreatOffDog, NULL,
-                          BounceTreatOnFloor, (s32(*)()) BounceTreatOffWall, FeedTreatToDog);
+            CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
+                        ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceTreatOffDog, NULL,
+                        BounceTreatOnFloor, (s32(*)()) BounceTreatOffWall, FeedTreatToDog);
             break;
         case 0:
         default:

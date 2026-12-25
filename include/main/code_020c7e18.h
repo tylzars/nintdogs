@@ -40,5 +40,5 @@ void AddDogLoaderToView(void *loaderPtr, struct DogObject *view);
 struct Unk020c7c48W *CreateDogLoader(void *heap, s32 *modelHeap, s32 objectSize, s32 dogIndex);
 struct DogAnmBuffer **ClearDogAnmBufferPoolPointer(void);
 void CreateDogAnmBufferPool(NNSFndHeapHandle heap, s32 dogCount);
-void func_020c829c(void);
+void NopDogAnmBufferCallback(void);
 void InitDogAnmFileIds(void);

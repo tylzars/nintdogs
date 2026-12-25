@@ -438,7 +438,7 @@ s32 GetShowerModeChoice(void) {
     return GetShowerModeButton();
 }
 
-void func_020f8664(void) {
+void BrushingRequestHomeClockScene(void) {
     RequestConsoleScene(4);
 }
 

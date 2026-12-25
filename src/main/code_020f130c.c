@@ -145,6 +145,7 @@ void PrintBgTextBox(s32 layer, struct Unk02085ce8 *labelLayout, s32 boxIndex, s3
             alignY.mPosition += (box->mHeight << 3) - ComputeTextBlockHeight(font, text, spaceY);
             break;
     }
-    func_020cacf0(drawState, font, canvas, alignX, alignY, spaceX, spaceY, text, labelFlags, GetScriptTagTextWrapper);
+    DrawTaggedTextProportional(drawState, font, canvas, alignX, alignY, spaceX, spaceY, text, labelFlags,
+                               GetScriptTagTextWrapper);
     parts->mBgUploadPending = 1;
 }

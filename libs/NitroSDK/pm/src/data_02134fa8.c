@@ -731,7 +731,7 @@ void (*data_02137084[1264])(struct DogObject *) = {
     UpdateDogState892,   UpdateDogState893,       UpdateDogState894,       UpdateDogState895,
     UpdateDogState896,   UpdateDogState897,       UpdateDogState898,       UpdateDogState899,
     UpdateDogState900,   UpdateDogState901,       UpdateDogState902,       UpdateDogState903,
-    UpdateDogState904,   UpdateDogState905,       func_ov003_021774c8,     UpdateDogState907,
+    UpdateDogState904,   UpdateDogState905,       NopUpdateDogState906,    UpdateDogState907,
     UpdateDogState908,   UpdateDogState909,       UpdateDogState910,       UpdateDogState911,
     UpdateDogState912,   UpdateDogState913,       UpdateDogState914,       UpdateDogState915,
     UpdateDogState916,   UpdateDogState917,       UpdateDogState918,       UpdateDogState919,

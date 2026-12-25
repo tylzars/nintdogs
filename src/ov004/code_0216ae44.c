@@ -22,7 +22,7 @@ void EnterDogState1217(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x151;
     dog->mLookMode = 0xa;
     dog->mSwingKind = 1;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025ba0(dog);
 }
 
@@ -66,7 +66,7 @@ void EnterDogState1221(struct DogObject *dog) {
 void EnterDogState1223(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
     dog->mNextAnimIds[1] = 2;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     dog->mEventValue = 0;
 }
@@ -74,7 +74,7 @@ void EnterDogState1223(struct DogObject *dog) {
 void EnterDogState1224(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 8;
     dog->mNextAnimIds[1] = 8;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     dog->mEventValue = 0;
 }
@@ -82,7 +82,7 @@ void EnterDogState1224(struct DogObject *dog) {
 void EnterDogState1225(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x112;
     dog->mNextAnimIds[3] = GetDogBreedEarAnimId(dog);
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
     dog->mEventValue = 0;
 }

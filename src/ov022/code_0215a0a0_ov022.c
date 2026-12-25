@@ -31,7 +31,7 @@ s32 gRoadViewerBlockZPerFrame = -128;
 s32 gRoadViewerTexAnimPerFrame = -1024;
 struct RoadViewer *gRoadViewer;
 
-void func_ov022_0215a728(void) {}
+void NopRoadViewerCallback3(void) {}
 
 void UpdateRoadViewerCamera(struct OrbitCamera *camera) {
     if ((u16) (gKeyState.mDown & 0x40) != 0) {
@@ -183,7 +183,7 @@ void InitRoadViewer(void) {
     func_020066f0(0, func_02006890);
     func_020066f0(1, func_020067c8);
     func_020066f0(2, func_02006724);
-    func_020066f0(3, func_ov022_0215a728);
+    func_020066f0(3, NopRoadViewerCallback3);
     settings = CreateRoadViewerDisplay(heap);
     viewer = HeapAlloc(heap, 0x10);
     viewer->mView3d = NULL;

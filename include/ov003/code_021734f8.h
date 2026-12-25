@@ -60,7 +60,7 @@ struct Motion;
 
 void UpdateDogState908(struct DogObject *dog);
 void UpdateDogState907(struct DogObject *dog);
-void func_ov003_021774c8(struct DogObject *a0);
+void NopUpdateDogState906(struct DogObject *dog);
 void UpdateDogState905(struct DogObject *dog);
 void UpdateDogState904(struct DogObject *dog);
 void UpdateDogState903(struct DogObject *dog);

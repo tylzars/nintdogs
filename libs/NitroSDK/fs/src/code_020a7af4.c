@@ -96,7 +96,7 @@ void UpdateHeldItem(struct ItemObject *item) {
     if (item->mIsHolderNotified != 0) {
         return;
     }
-    func_02028188(dog);
+    NopDogHoldItem(dog);
     item->mIsHolderNotified = 1;
     return;
 }

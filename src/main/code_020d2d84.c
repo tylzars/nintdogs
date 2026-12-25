@@ -91,8 +91,8 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
         textPosY = zeroPosY;
     }
     textPosY.mPosition = (0x50 - func_020cb534(gFont, text, 5, window->mUnk_84)) / 2;
-    window->mUnk_a0 =
-        func_020cacf0(&tagResult, gFont, window->mUnk_5c, textPosX, textPosY, 1, 5, text, 9, window->mUnk_84);
+    window->mUnk_a0 = DrawTaggedTextProportional(&tagResult, gFont, window->mUnk_5c, textPosX, textPosY, 1, 5, text, 9,
+                                                 window->mUnk_84);
     window->mUnk_78 = 0;
     window->mUnk_74 = window->mUnk_76;
     if (window->mUnk_74 != 0) {
@@ -194,7 +194,8 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
                         gChoiceColorIndices[0] | ((gChoiceColorIndices[0] << 0xc) | (gChoiceColorIndices[0] << 8) |
                                                   (gChoiceColorIndices[0] << 4));
                     MIi_CpuClear16(singleFill, singleCanvas->mUnk_00.mCharBase, singleCanvas->mUnk_10);
-                    func_020cacf0(&singleResult, gFont, singleCanvas, singlePosX, singlePosY, 1, 1, singleText, 1, 0);
+                    DrawTaggedTextProportional(&singleResult, gFont, singleCanvas, singlePosX, singlePosY, 1, 1,
+                                               singleText, 1, 0);
                     singleView = window->mUnk_68;
                     if (window->mUnk_74 != 0) {
                         NNS_GfdRegisterNewVramTransferTask(7, 0x1c00, singleView->mUnk_00.mCharBase,
@@ -220,8 +221,8 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
                         colorIndex = gChoiceColorIndices[choiceIndex];
                         choiceFill = colorIndex | ((colorIndex << 0xc) | (colorIndex << 8) | (colorIndex << 4));
                         MIi_CpuClear16(choiceFill, choiceCanvas->mUnk_00.mCharBase, choiceCanvas->mUnk_10);
-                        func_020cacf0(&choiceResult, gFont, choiceCanvas, choicePosX, choicePosY, 1, 1, choiceText, 1,
-                                      0);
+                        DrawTaggedTextProportional(&choiceResult, gFont, choiceCanvas, choicePosX, choicePosY, 1, 1,
+                                                   choiceText, 1, 0);
                     }
                     leftCanvas = window->mUnk_60;
                     if (window->mUnk_74 != 0) {
@@ -622,8 +623,8 @@ void UpdateMessageWindow(void) {
             textPosX.mValue = gNextPagePosX;
             textPosY = GetZeroTextAnchor();
             textPosY.mPosition = (0x50 - func_020cb534(gFont, nextText, 5, window->mUnk_84)) / 2;
-            window->mUnk_a0 = func_020cacf0(tagResult, gFont, window->mUnk_5c, textPosX, textPosY, 1, 5, nextText, 9,
-                                            window->mUnk_84);
+            window->mUnk_a0 = DrawTaggedTextProportional(tagResult, gFont, window->mUnk_5c, textPosX, textPosY, 1, 5,
+                                                         nextText, 9, window->mUnk_84);
         }
             canvas = gMessageWindow->mUnk_5c;
             if (gMessageWindow->mUnk_74 != 0) {

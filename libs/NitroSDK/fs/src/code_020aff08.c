@@ -9,75 +9,76 @@
 #include "itcm/code_01ffab98.h"
 #include "main/code_020b0180.h"
 
-s32 func_020aff08(struct ItemObject *a0, s32 a1, void *a2, void *a3, s32 a4, void (*a5)(), void (*a6)(), void (*a7)(),
-                  s32 (*a8)(), void (*a9)()) {
-    s16 v6;
-    Vec3 *v1;
-    s32 v2;
-    s32 v3;
-    void *v8;
-    s32 v9;
-    Vec3 *v11;
-    s32 v15;
-    Vec3 *v16;
-    s32 v17;
-    Vec3 b12;
-    Vec3 b24;
-    u8 b36[48];
-    Vec3 b84;
+s32 CollideItem(struct ItemObject *item, s32 radius, void *halfExtents, void *faceWeights, s32 wallRadius,
+                void (*onDog)(), void (*onFloor)(), void (*onBoxFloor)(), s32 (*onWall)(), void (*onCatch)()) {
+    s16 i;
+    Vec3 *pushPtr;
+    s32 touched;
+    s32 state;
+    void *dog;
+    s32 holderIndex;
+    Vec3 *floorPushPtr;
+    s32 newState;
+    Vec3 *wallPushPtr;
+    s32 hitWall;
+    Vec3 dogPush;
+    Vec3 floorPush;
+    u8 rotation[48];
+    Vec3 wallPush;
 
-    v2 = 0;
-    FillVec3_inline(&b12, 0);
-    v1 = &b12;
-    v3 = a0->mStatus.mState;
-    if (v3 != 0 && v3 != 2 && v3 != 6 && v3 != 8) {
-        for (v6 = 0; v6 < 3; v6++) {
-            v8 = GetDogObject(v6);
-            v9 = a0->mStatus.mHolderIndex;
-            if (v8 != NULL && v6 != v9 && IsDogIkakuState(v8) == 0) {
-                if (PushOutOfDogBody(v8, &a0->mMotion.mPos, a1, v1) != 0) {
-                    a0->mContactFlags |= 1 << (v6 + 3);
-                    v2 = 1;
+    touched = 0;
+    FillVec3_inline(&dogPush, 0);
+    pushPtr = &dogPush;
+    state = item->mStatus.mState;
+    if (state != 0 && state != 2 && state != 6 && state != 8) {
+        for (i = 0; i < 3; i++) {
+            dog = GetDogObject(i);
+            holderIndex = item->mStatus.mHolderIndex;
+            if (dog != NULL && i != holderIndex && IsDogIkakuState(dog) == 0) {
+                if (PushOutOfDogBody(dog, &item->mMotion.mPos, radius, pushPtr) != 0) {
+                    item->mContactFlags |= 1 << (i + 3);
+                    touched = 1;
                 }
-                if (IsDogInCatchWindow(v8) != 0 && a0->mStatus.mContactTimer == 0 && (a0->mContactFlags & 7) == 0 &&
-                    PushOutOfDogFront(v8, &a0->mMotion.mPos, a1, v1) != 0) {
-                    a0->mContactFlags |= (1 << v6);
-                    a9(a0, v6);
-                    v2 = 1;
+                if (IsDogInCatchWindow(dog) != 0 && item->mStatus.mContactTimer == 0 &&
+                    (item->mContactFlags & 7) == 0 &&
+                    PushOutOfDogFront(dog, &item->mMotion.mPos, radius, pushPtr) != 0) {
+                    item->mContactFlags |= (1 << i);
+                    onCatch(item, i);
+                    touched = 1;
                 }
-                if (a0->mStatus.mState == 4 || a0->mNextState == 4) {
-                    b12.x = 0;
-                    b12.y = 0;
-                    b12.z = 0;
+                if (item->mStatus.mState == 4 || item->mNextState == 4) {
+                    dogPush.x = 0;
+                    dogPush.y = 0;
+                    dogPush.z = 0;
                 }
             }
         }
-        if (v2 != 0) {
-            a5(a0, &b12);
+        if (touched != 0) {
+            onDog(item, &dogPush);
         }
     }
-    if (a0->mStatus.mState == 1 && a0->mNextState != 4) {
-        v11 = (Vec3 *) &b24.x;
-        v11->x = 0;
-        v11->y = 0;
-        v11->z = 0;
-        if (a7 != NULL) {
-            if (ComputeItemFloorContact(a0, a2, a3, v11, b36) != 0) {
-                a7(a0, &b24, b36);
+    if (item->mStatus.mState == 1 && item->mNextState != 4) {
+        floorPushPtr = (Vec3 *) &floorPush.x;
+        floorPushPtr->x = 0;
+        floorPushPtr->y = 0;
+        floorPushPtr->z = 0;
+        if (onBoxFloor != NULL) {
+            if (ComputeItemFloorContact(item, halfExtents, faceWeights, floorPushPtr, rotation) != 0) {
+                onBoxFloor(item, &floorPush, rotation);
             }
-        } else if (PushAboveFloor_inline(a0, a1, &b24) != 0) {
-            a6(a0, &b24);
+        } else if (PushAboveFloor_inline(item, radius, &floorPush) != 0) {
+            onFloor(item, &floorPush);
         }
     }
-    v15 = a0->mStatus.mState;
-    if (v15 != 1) {
-        return v15;
+    newState = item->mStatus.mState;
+    if (newState != 1) {
+        return newState;
     }
-    v16 = &b84;
-    FillVec3_inline(v16, 0);
-    v17 = AddUnblockedWallPush(&a0->mMotion.mPos, a1, a4, v16, &b12);
-    if (v17 == 0) {
-        return v17;
+    wallPushPtr = &wallPush;
+    FillVec3_inline(wallPushPtr, 0);
+    hitWall = AddUnblockedWallPush(&item->mMotion.mPos, radius, wallRadius, wallPushPtr, &dogPush);
+    if (hitWall == 0) {
+        return hitWall;
     }
-    return a8(a0, &b84);
+    return onWall(item, &wallPush);
 }

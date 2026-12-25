@@ -247,6 +247,6 @@ void UpdateDrivingCar(struct ItemObject *item) {
         }
         PlayItemSoundLoopValue(player, sound, soundSpeed);
     }
-    func_020aff08(item, item->mRadius, NULL, NULL, ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius),
-                  BounceCarOffDog, SnapCarToFloor, NULL, (s32(*)()) BounceCarOffWall, NopGrabCar);
+    CollideItem(item, item->mRadius, NULL, NULL, ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius),
+                BounceCarOffDog, SnapCarToFloor, NULL, (s32(*)()) BounceCarOffWall, NopGrabCar);
 }

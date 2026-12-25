@@ -9,7 +9,7 @@ UpdateRoadViewerRoad kind:function(arm,size=0x20) addr:0x0215a5dc
 UpdateRoadViewerDog kind:function(arm,size=0xc) addr:0x0215a5fc
 CreateRoadViewerCamera kind:function(arm,size=0x68) addr:0x0215a608
 UpdateRoadViewerCamera kind:function(arm,size=0xb8) addr:0x0215a670
-func_ov022_0215a728 kind:function(arm,size=0x4) addr:0x0215a728
+NopRoadViewerCallback3 kind:function(arm,size=0x4) addr:0x0215a728
 gRoadViewerTexAnimPerFrame kind:data(any) addr:0x0215a740
 gRoadViewerBlockZPerFrame kind:data(any) addr:0x0215a744
 @4254 kind:data(any) addr:0x0215a748 local

@@ -7,13 +7,13 @@ void EnterDogState775(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
     dog->mNextAnimIds[1] = 1;
     dog->mLookMode = 5;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_020254dc(dog);
 }
 
 void EnterDogState776(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_020254dc(dog);
 }
 

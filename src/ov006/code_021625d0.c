@@ -37,7 +37,7 @@
 struct AgilityObjects *data_ov006_02164260 = NULL;
 char *data_ov006_02163fd4 = "NAG";
 
-void func_ov006_021627e4(void) {}
+void NopUpdateAgilityObjects(void) {}
 
 void func_ov006_021627a8(void) {
     ArchiveUnload(data_ov006_02164260->mArchive);

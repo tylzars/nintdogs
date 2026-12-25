@@ -190,9 +190,9 @@ void UpdateDraggedTdog(struct ItemObject *item) {
     DragOrThrowItem(item, params->mUnk_30[6], params->mUnk_30[7], params->mUnk_30[8], params->mUnk_30[9],
                     params->mUnk_30[10], 4);
     TurnTdogAxes(item);
-    func_020aff08(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
-                  ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceTdogOffDog, NULL,
-                  BounceTdogOnFloor, (s32(*)()) BounceTdogOffWall, CatchTdogOnDogTouch);
+    CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
+                ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceTdogOffDog, NULL,
+                BounceTdogOnFloor, (s32(*)()) BounceTdogOffWall, CatchTdogOnDogTouch);
 }
 
 void UpdateFreeTdog(struct ItemObject *item) {
@@ -238,15 +238,15 @@ void UpdateFreeTdog(struct ItemObject *item) {
     item->mMotion.mRotation.mRows[2].x = front.x;
     item->mMotion.mRotation.mRows[2].y = front.y;
     item->mMotion.mRotation.mRows[2].z = front.z;
-    func_020aff08(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
-                  ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceTdogOffDog, NULL,
-                  BounceTdogOnFloor, (s32(*)()) BounceTdogOffWall, CatchTdogOnDogTouch);
+    CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
+                ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceTdogOffDog, NULL,
+                BounceTdogOnFloor, (s32(*)()) BounceTdogOffWall, CatchTdogOnDogTouch);
 }
 
 void CollideTdog(struct ItemObject *item) {
-    func_020aff08(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
-                  ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceTdogOffDog, NULL,
-                  BounceTdogOnFloor, (s32(*)()) BounceTdogOffWall, CatchTdogOnDogTouch);
+    CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
+                ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceTdogOffDog, NULL,
+                BounceTdogOnFloor, (s32(*)()) BounceTdogOffWall, CatchTdogOnDogTouch);
 }
 
 void UpdateTdogState(struct ItemObject *item) {

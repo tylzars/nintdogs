@@ -11,8 +11,8 @@
 #include "ov003/code_0215b7e4.h"
 
 static inline void EnterDogState281Common_inline(struct DogObject *dog, s32 pose) {
-    func_020264e4(dog);
-    func_02025594(dog);
+    SetDogSlowTurnMotion(dog);
+    SetDogWideCollisionPriority3(dog);
     RequestDogActionCamera(dog, pose);
     CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
     CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
@@ -86,8 +86,8 @@ static inline void EnterDogState290Common_inline(struct DogObject *dog, s32 pose
     struct DogEmitterPos *posPtr;
     struct DogEmitterPos emitterPos;
 
-    func_020264e4(dog);
-    func_02025594(dog);
+    SetDogSlowTurnMotion(dog);
+    SetDogWideCollisionPriority3(dog);
     RequestDogActionCamera(dog, pose);
     emitterPos.mPos = dog->mHeadPos;
     dogScale = GetDogScale(dog);

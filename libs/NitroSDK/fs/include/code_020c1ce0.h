@@ -16,7 +16,7 @@ struct Unk020b89fc *func_020c1fe0(struct Unk020b89fc *a0);
 void func_020c1fa4(struct Unk020b89fc *a0);
 void func_020c1ed8(struct Unk020b89fc *a0);
 void func_020c1ea0(struct Unk020b89fc *a0);
-void func_020c1e9c();
+void NopInitBathBrushCamera();
 void func_020c1e3c(void *a0, struct FieldCamera *a1);
 void func_020c1e28(void *a0, s32 a1);
 void func_020c1de0();

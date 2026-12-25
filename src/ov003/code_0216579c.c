@@ -12,7 +12,7 @@
 
 void EnterDogState777(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
-    func_02026b9c(dog);
+    SetDogTurnMotion(dog);
     func_02025538(dog);
 }
 

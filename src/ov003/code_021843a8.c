@@ -20,10 +20,10 @@ void UpdateDogState412And421(struct DogObject *dog, s32 side) {
                 return;
             }
             if (side == 0) {
-                func_02023644(dog, 0xb, 1);
+                SetSettledDogTrickCandidate(dog, 0xb, 1);
                 return;
             }
-            func_02023644(dog, 0xb, 2);
+            SetSettledDogTrickCandidate(dog, 0xb, 2);
             return;
         }
         SetDogNextAnim(dog, 0, (s16) (side + 0x1be));
@@ -31,10 +31,10 @@ void UpdateDogState412And421(struct DogObject *dog, s32 side) {
             return;
         }
         if (side == 0) {
-            func_02023644(dog, 0xb, 3);
+            SetSettledDogTrickCandidate(dog, 0xb, 3);
             return;
         }
-        func_02023644(dog, 0xb, 4);
+        SetSettledDogTrickCandidate(dog, 0xb, 4);
         return;
     }
     animOffset = dog->mNextAnimIds[0] - 0x1b8;
@@ -96,7 +96,7 @@ void UpdateDogSideHoldOrExit(struct DogObject *dog, s32 pose, s32 side) {
 
 void UpdateDogState409(struct DogObject *dog) {
     if (dog->mStateFrames > 0x1e) {
-        func_02023644(dog, 0xa, 1);
+        SetSettledDogTrickCandidate(dog, 0xa, 1);
     }
     UpdateDogSideHoldBelowNeck(dog, 0, 0);
 }
@@ -115,7 +115,7 @@ void UpdateDogState412(struct DogObject *dog) {
 
 void UpdateDogState413(struct DogObject *dog) {
     if (dog->mStateFrames > 0x1e) {
-        func_02023644(dog, 0xc, 1);
+        SetSettledDogTrickCandidate(dog, 0xc, 1);
     }
     UpdateDogSideHoldBelowNeck(dog, 4, 0);
 }
@@ -126,28 +126,28 @@ void UpdateDogState414(struct DogObject *dog) {
 
 void UpdateDogState415(struct DogObject *dog) {
     if (dog->mStateFrames > 0x1e) {
-        func_02023644(dog, 0xe, 1);
+        SetSettledDogTrickCandidate(dog, 0xe, 1);
     }
     UpdateDogSideHoldByCameraX(dog, 6, 0);
 }
 
 void UpdateDogState416(struct DogObject *dog) {
     if (dog->mStateFrames > 0x1e) {
-        func_02023644(dog, 0xf, 1);
+        SetSettledDogTrickCandidate(dog, 0xf, 1);
     }
     UpdateDogSideHoldOrExit(dog, 7, 0);
 }
 
 void UpdateDogState417(struct DogObject *dog) {
     if (dog->mStateFrames > 0x1e) {
-        func_02023644(dog, 0x10, 1);
+        SetSettledDogTrickCandidate(dog, 0x10, 1);
     }
     UpdateDogSideHoldOrExit(dog, 8, 0);
 }
 
 void UpdateDogState418(struct DogObject *dog) {
     if (dog->mStateFrames > 0x1e) {
-        func_02023644(dog, 0xa, 2);
+        SetSettledDogTrickCandidate(dog, 0xa, 2);
     }
     UpdateDogSideHoldBelowNeck(dog, 0, 1);
 }
@@ -166,14 +166,14 @@ void UpdateDogState421(struct DogObject *dog) {
 
 void UpdateDogState422(struct DogObject *dog) {
     if (dog->mStateFrames > 0x1e) {
-        func_02023644(dog, 0xc, 2);
+        SetSettledDogTrickCandidate(dog, 0xc, 2);
     }
     UpdateDogSideHoldBelowNeck(dog, 4, 1);
 }
 
 void UpdateDogState423(struct DogObject *dog) {
     if (dog->mStateFrames > 0x1e) {
-        func_02023644(dog, 0xd, 1);
+        SetSettledDogTrickCandidate(dog, 0xd, 1);
     }
     UpdateDogSideHoldByCameraX(dog, 5, 1);
 }
@@ -184,14 +184,14 @@ void UpdateDogState424(struct DogObject *dog) {
 
 void UpdateDogState425(struct DogObject *dog) {
     if (dog->mStateFrames > 0x1e) {
-        func_02023644(dog, 0xf, 2);
+        SetSettledDogTrickCandidate(dog, 0xf, 2);
     }
     UpdateDogSideHoldOrExit(dog, 7, 1);
 }
 
 void UpdateDogState426(struct DogObject *dog) {
     if (dog->mStateFrames > 0x1e) {
-        func_02023644(dog, 0x10, 2);
+        SetSettledDogTrickCandidate(dog, 0x10, 2);
     }
     UpdateDogSideHoldOrExit(dog, 8, 1);
 }
