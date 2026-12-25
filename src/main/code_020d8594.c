@@ -28,7 +28,7 @@
 #include "main/code_020e5984.h"
 #include "main/code_020e7b6c.h"
 #include "main/code_020e8aac.h"
-#include "main/code_020eacb8.h"
+#include "Hotel/hotel_and_kennel_work.h"
 #include "vram_transfer_queue.h"
 #include "all_materials_set.h"
 #include "material_poly_attr_mask.h"

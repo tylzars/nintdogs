@@ -16,7 +16,7 @@
 #include "main/code_020e8504.h"
 #include "Field/item_and_message_states.h"
 #include "main/code_020ea53c.h"
-#include "main/code_020eacb8.h"
+#include "Hotel/hotel_and_kennel_work.h"
 #include "Field/tutorial_start_states.h"
 #include "Field/field_info_states.h"
 #include "vram_bank_assign.h"

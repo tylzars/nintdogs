@@ -3060,7 +3060,7 @@ libs/NitroSDK/fs/src/code_0209a5a0.c:
     .text       start:0x0209a5a0 end:0x0209b160
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_0209b160.c:
+src/Hotel/kennel_top_scene.c:
     complete
     .text       start:0x0209b160 end:0x0209b8b4
     .data       start:0x0213d1d0 end:0x0213d2e0
@@ -3119,34 +3119,34 @@ libs/NitroSDK/fs/src/code_020a0bf0.c:
     .text       start:0x020a0bf0 end:0x020a166c
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020a166c.c:
+src/Hotel/dog_hotel_scene_leave.c:
     complete
     .text       start:0x020a166c end:0x020a16b8
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020a16b8.c:
+src/Hotel/dog_hotel_top_scene.c:
     complete
     .text       start:0x020a16b8 end:0x020a2184
     .data       start:0x0213e0fc end:0x0213e26c
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020a2184.c:
+src/Hotel/hotel_select_scene_fades.c:
     complete
     .text       start:0x020a2184 end:0x020a237c
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020a237c.c:
+src/Hotel/hotel_select_scene_setup.c:
     complete
     .text       start:0x020a237c end:0x020a2428
 
 // provisional: file name and boundaries
-src/main/code_020a2428.c:
+src/Hotel/hotel_select_scene.c:
     complete
     .text       start:0x020a2428 end:0x020a3908
     .data       start:0x0213e26c end:0x0213e4dc
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020a3908.c:
+src/Hotel/hotel_dog_picking.c:
     complete
     .text       start:0x020a3908 end:0x020a3d38
 
@@ -4047,7 +4047,7 @@ src/main/code_020ea53c.c:
     .data       start:0x021445f0 end:0x021445f4
 
 // provisional: file name and boundaries
-src/main/code_020eacb8.c:
+src/Hotel/hotel_and_kennel_work.c:
     complete
     .text       start:0x020eacb8 end:0x020eae58
 

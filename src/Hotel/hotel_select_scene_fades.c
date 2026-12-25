@@ -1,4 +1,4 @@
-#include "code_020a2184.h"
+#include "Hotel/hotel_select_scene_fades.h"
 #include "main/code_020d2aa8.h"
 #include "main/code_020ed8a0.h"
 #include "main/code_020ee564.h"

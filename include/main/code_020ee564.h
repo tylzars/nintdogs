@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/code_020a2428.h"
+#include "Hotel/hotel_select_scene.h"
 #include "main/code_020cc580.h"
 #include "main/code_020ed274.h"
 #include "main/code_020f2664.h"

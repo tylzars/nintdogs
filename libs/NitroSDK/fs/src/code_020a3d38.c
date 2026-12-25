@@ -1,5 +1,5 @@
 #include "code_020a3d38.h"
-#include "code_020a3908.h"
+#include "Hotel/hotel_dog_picking.h"
 #include "code_020039b8.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "main/code_020d2aa8.h"

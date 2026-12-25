@@ -6,7 +6,7 @@
 #include "code_020c0ec0.h"
 #include "code_020c1b80.h"
 #include "main/code_020d5a70.h"
-#include "main/code_020eacb8.h"
+#include "Hotel/hotel_and_kennel_work.h"
 #include "code_02002e40.h"
 #include "main/code_020d8594.h"
 

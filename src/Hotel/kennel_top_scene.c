@@ -1,4 +1,4 @@
-#include "code_0209b160.h"
+#include "Hotel/kennel_top_scene.h"
 #include "code_0208e824.h"
 #include "code_0209a5a0.h"
 #include "color_blend_and_background_affine.h"

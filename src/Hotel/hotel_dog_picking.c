@@ -1,4 +1,4 @@
-#include "code_020a3908.h"
+#include "Hotel/hotel_dog_picking.h"
 #include "main/code_020f18dc.h"
 #include "main/code_020fea64.h"
 #include "Dog/dog_slot_lookup.h"

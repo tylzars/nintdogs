@@ -1,7 +1,7 @@
-#include "code_020a237c.h"
+#include "Hotel/hotel_select_scene_setup.h"
 #include "main/code_020d2aa8.h"
 #include "main/code_02101448.h"
-#include "main/code_020a2428.h"
+#include "Hotel/hotel_select_scene.h"
 #include "main/code_020d44f4.h"
 #include "Field/field_state_control.h"
 
