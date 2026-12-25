@@ -270,7 +270,7 @@ libs/NitroSDK/pm/src/code_02005e68.c:
     .bss        start:0x0214cf54 end:0x0214d5e0
 
 // provisional: file name and boundaries
-libs/NitroSDK/pm/src/code_0200615c.c:
+src/Input/key_state_and_streams.c:
     complete
     .text       start:0x0200615c end:0x0200658c
     .bss        start:0x0214d5e0 end:0x0214d624
@@ -3006,13 +3006,13 @@ libs/NitroSDK/fs/src/code_02094d9c.c:
     .dtcm       start:0x027c07e0 end:0x027c0860
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_02097004.c:
+src/Input/mic_blow_detection.c:
     complete
     .text       start:0x02097004 end:0x020972d4
     .bss        start:0x021549d4 end:0x02154a00
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020972d4.c:
+src/Input/mic_sample_buffer.c:
     complete
     .text       start:0x020972d4 end:0x020976e8
     .data       start:0x0213d1a0 end:0x0213d1a8
@@ -3621,7 +3621,7 @@ libs/NitroSDK/snd/src/sound_bank_wave_archive.c:
     .text       start:0x020c6494 end:0x020c665c
 
 // provisional: file name and boundaries
-src/main/code_020c665c.c:
+src/Input/mic_and_key_input.c:
     complete
     .text       start:0x020c665c end:0x020c6858
     .bss        start:0x02158ac4 end:0x02158ac8

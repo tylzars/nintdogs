@@ -2,7 +2,7 @@
 #include "Graphics/brightness_fades.h"
 #include "Graphics/display_settings_setup.h"
 #include "code_020039b8.h"
-#include "code_0200615c.h"
+#include "Input/key_state_and_streams.h"
 #include "graphics_init_and_modes.h"
 #include "vram_bank_reset.h"
 #include "vram_bank_assign.h"

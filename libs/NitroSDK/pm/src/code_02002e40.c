@@ -1,7 +1,7 @@
 #include "code_02005e68.h"
 #include "code_020033f8.h"
 #include "Graphics/brightness_fades.h"
-#include "code_0200615c.h"
+#include "Input/key_state_and_streams.h"
 #include "code_0200658c.h"
 #include "graphics_init_and_modes.h"
 #include "file_open_read_and_seek.h"

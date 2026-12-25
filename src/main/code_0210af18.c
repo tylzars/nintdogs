@@ -1,6 +1,6 @@
 #include "main/code_0210af18.h"
 #include "main/code_0210a4f4.h"
-#include "code_0200615c.h"
+#include "Input/key_state_and_streams.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
 #include "main/code_020d2aa8.h"

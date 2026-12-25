@@ -10,7 +10,7 @@
 #include "code_02094d9c.h"
 #include "code_020a60fc.h"
 #include "code_020c089c.h"
-#include "main/code_020c665c.h"
+#include "Input/mic_and_key_input.h"
 #include "Dog/dog_archive_streaming.h"
 #include "Dog/dog_anim_buffer_pool.h"
 #include "main/code_020d2aa8.h"

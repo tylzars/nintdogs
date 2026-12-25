@@ -2,7 +2,7 @@
 #include "main/code_0211ae24.h"
 #include "code_020033f8.h"
 #include "code_020039b8.h"
-#include "code_0200615c.h"
+#include "Input/key_state_and_streams.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "itcm/code_01ff8058.h"
 #include "Graphics/model_loader_requests.h"

@@ -1,7 +1,7 @@
 #include "ov010/code_0215a0a0_ov010.h"
 #include "Graphics/display_settings_setup.h"
 #include "code_020039b8.h"
-#include "code_0200615c.h"
+#include "Input/key_state_and_streams.h"
 #include "code_0200658c.h"
 #include "Graphics/material_animation_setup.h"
 #include "main/code_020cfe78.h"

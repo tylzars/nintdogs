@@ -3,10 +3,10 @@
 #include "dma_word_fill_copy.h"
 #include "code_02094d9c.h"
 #include "code_02099660.h"
-#include "main/code_020c665c.h"
+#include "Input/mic_and_key_input.h"
 #include "ov010/code_0215a0a0_ov010.h"
 #include "ov010/code_0215b37c.h"
-#include "code_0200615c.h"
+#include "Input/key_state_and_streams.h"
 
 static inline void DrawSlotGraphUpperCurve(u16 *values, s32 start, s32 count, s32 spacing, s32 shift) {
     s32 i = start;

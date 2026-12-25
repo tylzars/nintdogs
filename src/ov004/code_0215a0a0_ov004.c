@@ -1,6 +1,6 @@
 #include "ov004/code_0215a0a0_ov004.h"
 #include "code_020033f8.h"
-#include "code_0200615c.h"
+#include "Input/key_state_and_streams.h"
 #include "code_02006fd8.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "bounded_string_print.h"

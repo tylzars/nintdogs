@@ -1,5 +1,5 @@
 #include "ov011/code_0215ad84.h"
-#include "code_0200615c.h"
+#include "Input/key_state_and_streams.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "matrix_4x3_concat_multiply.h"
 #include "Graphics/model_anim_blending.h"

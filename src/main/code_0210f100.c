@@ -7,7 +7,7 @@
 #include "main/code_0210f748.h"
 #include "main/code_0210f74c.h"
 #include "code_020a7924.h"
-#include "code_0200615c.h"
+#include "Input/key_state_and_streams.h"
 
 void UpdateDrivingCar(struct ItemObject *item) {
     struct CarWork *work;

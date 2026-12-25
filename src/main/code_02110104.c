@@ -10,7 +10,7 @@
 #include "main/code_0211078c.h"
 #include "main/code_02110960.h"
 #include "code_020a7924.h"
-#include "code_0200615c.h"
+#include "Input/key_state_and_streams.h"
 #define HELI_HEIGHT_MAX 0x9f80
 
 void UpdateHeliFlight(struct ItemObject *item) {

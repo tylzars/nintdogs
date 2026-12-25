@@ -4,7 +4,7 @@
 #include "bounded_string_print.h"
 #include "clock_offset_getter.h"
 #include "mac_address_getter.h"
-#include "main/code_020c665c.h"
+#include "Input/mic_and_key_input.h"
 #include "Dog/dog_archive_streaming.h"
 #include "main/code_020ce1d4.h"
 #include "tick_counter_timer_reservation.h"

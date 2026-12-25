@@ -1,6 +1,6 @@
 #include "code_02094d9c.h"
-#include "code_02097004.h"
-#include "code_020972d4.h"
+#include "Input/mic_blow_detection.h"
+#include "Input/mic_sample_buffer.h"
 #include "code_020976e8.h"
 #include "expanded_heap_block_allocation.h"
 #include "code_02099660.h"
@@ -9,7 +9,7 @@
 #include "code_02093754.h"
 #include "sin_cos_table.h"
 #include "code_0208e824.h"
-#include "main/code_020c665c.h"
+#include "Input/mic_and_key_input.h"
 #include "sequence_player_control.h"
 
 #pragma define_section DTCM ".dtcm" abs32 RWX

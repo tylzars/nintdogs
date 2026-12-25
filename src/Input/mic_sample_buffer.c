@@ -1,4 +1,4 @@
-#include "code_020972d4.h"
+#include "Input/mic_sample_buffer.h"
 #include "microphone_last_sample_address.h"
 #include "microphone_auto_sampling_stop.h"
 #include "microphone_library_init.h"

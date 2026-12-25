@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_0200615c.h"
+#include "Input/key_state_and_streams.h"
 #include "DogCamera/camera_orbit.h"
 #include "DogCamera/dog_camera_requests.h"
 #include "Camera/camera_editor.h"

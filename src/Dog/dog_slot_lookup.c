@@ -1,6 +1,6 @@
 #include "Dog/dog_slot_lookup.h"
 #include "Dog/dog_manager_and_behavior.h"
-#include "code_020972d4.h"
+#include "Input/mic_sample_buffer.h"
 #include "code_02094d9c.h"
 #include "main/code_020cd9f0.h"
 #include "main/code_020cf19c.h"

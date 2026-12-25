@@ -1,7 +1,7 @@
 #include "code_02098c60.h"
 #include "card_common_init.h"
 #include "code_02088dd0.h"
-#include "code_020972d4.h"
+#include "Input/mic_sample_buffer.h"
 #include "bank_instrument_read_write.h"
 
 struct VoiceCodecState gVoiceCheckpoints[VOICE_CHECKPOINT_COUNT];

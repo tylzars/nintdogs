@@ -1,5 +1,5 @@
-#include "code_02097004.h"
-#include "code_020972d4.h"
+#include "Input/mic_blow_detection.h"
+#include "Input/mic_sample_buffer.h"
 
 #pragma explicit_zero_data off
 

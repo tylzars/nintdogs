@@ -1,5 +1,5 @@
 #include "code_020033f8.h"
-#include "code_0200615c.h"
+#include "Input/key_state_and_streams.h"
 #include "Graphics/oam_cell_loading.h"
 #include "Camera/field_camera_control.h"
 #include "fixed_divide_and_inverse.h"

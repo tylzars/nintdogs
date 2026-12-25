@@ -10,7 +10,7 @@
 #include "geometry_display_list_send.h"
 #include "code_02088dd0.h"
 #include "code_020c089c.h"
-#include "main/code_020c665c.h"
+#include "Input/mic_and_key_input.h"
 #include "main/code_020c6858.h"
 #include "main/code_020cbdac.h"
 #include "main/code_020d0928.h"

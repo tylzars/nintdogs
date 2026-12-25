@@ -1,5 +1,5 @@
 #include "code_020033f8.h"
-#include "code_0200615c.h"
+#include "Input/key_state_and_streams.h"
 #include "geometry_buffer_flush.h"
 #include "Graphics/model_anim_blending.h"
 #include "linked_list_ops.h"

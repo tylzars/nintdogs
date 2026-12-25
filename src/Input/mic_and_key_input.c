@@ -1,8 +1,8 @@
-#include "main/code_020c665c.h"
+#include "Input/mic_and_key_input.h"
 #include "code_020033f8.h"
-#include "code_0200615c.h"
+#include "Input/key_state_and_streams.h"
 #include "code_0200658c.h"
-#include "code_02097004.h"
+#include "Input/mic_blow_detection.h"
 #include "code_02094d9c.h"
 #include "Dog/dog_slot_lookup.h"
 

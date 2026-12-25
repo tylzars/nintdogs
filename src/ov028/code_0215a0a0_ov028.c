@@ -3,7 +3,7 @@
 #include "Graphics/brightness_fades.h"
 #include "Graphics/display_settings_setup.h"
 #include "code_020039b8.h"
-#include "code_0200615c.h"
+#include "Input/key_state_and_streams.h"
 #include "code_0200658c.h"
 #include "Graphics/oam_cell_loading.h"
 #include "vector_add_subtract_dot.h"

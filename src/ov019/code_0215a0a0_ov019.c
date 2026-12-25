@@ -1,5 +1,5 @@
 #include "ov019/code_0215a0a0_ov019.h"
-#include "code_0200615c.h"
+#include "Input/key_state_and_streams.h"
 #include "code_0200658c.h"
 #include "Graphics/oam_cell_loading.h"
 #include "Field/wander_box_geometry.h"

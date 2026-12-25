@@ -3,7 +3,7 @@
 #include "Graphics/brightness_fades.h"
 #include "Graphics/display_settings_setup.h"
 #include "code_020039b8.h"
-#include "code_0200615c.h"
+#include "Input/key_state_and_streams.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "code_020c089c.h"
 #include "color_blend_and_background_affine.h"

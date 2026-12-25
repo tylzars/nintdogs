@@ -4,7 +4,7 @@
 #include "Graphics/brightness_fades.h"
 #include "Graphics/display_settings_setup.h"
 #include "code_020039b8.h"
-#include "code_0200615c.h"
+#include "Input/key_state_and_streams.h"
 #include "bounded_string_print.h"
 #include "background_screen_loading.h"
 #include "palette_obj_oam_loading.h"
