@@ -144,11 +144,11 @@ void UpdateDogAgilityBarBWeave(struct DogObject *dog) {
                     }
                     if (dog->mStateValue > 200) {
                         SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 6);
-                        dog->mWinkKind = 2;
+                        dog->mWinkKind = DOG_WINK_C;
                     }
                 } else {
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0);
-                    dog->mWinkKind = 0;
+                    dog->mWinkKind = DOG_WINK_A;
                     dog->mStateValue = 0;
                 }
                 break;

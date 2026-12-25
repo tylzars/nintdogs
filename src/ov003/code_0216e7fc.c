@@ -16,7 +16,7 @@ void UpdateDogTurningLessonFailedLieLeft(struct DogObject *dog) {
         SetDogState(dog, DOG_STATE_SIT_SING_NOTES);
         return;
     }
-    SetDogPoseEndState(dog, 5);
+    SetDogPoseEndState(dog, DOG_POSE_LIE_L);
 }
 
 void UpdateDogTurningLessonFailedLieRight(struct DogObject *dog) {
@@ -31,7 +31,7 @@ void UpdateDogTurningLessonFailedLieRight(struct DogObject *dog) {
         SetDogState(dog, DOG_STATE_SIT_SING_NOTES);
         return;
     }
-    SetDogPoseEndState(dog, 6);
+    SetDogPoseEndState(dog, DOG_POSE_LIE_R);
 }
 
 void UpdateDogTurningLessonFailedBellyUpLeft(struct DogObject *dog) {
@@ -46,7 +46,7 @@ void UpdateDogTurningLessonFailedBellyUpLeft(struct DogObject *dog) {
         SetDogState(dog, DOG_STATE_SIT_SING_NOTES);
         return;
     }
-    SetDogPoseEndState(dog, 7);
+    SetDogPoseEndState(dog, DOG_POSE_BELLY_UP_L);
 }
 
 void UpdateDogTurningLessonFailedBellyUpRight(struct DogObject *dog) {
@@ -61,7 +61,7 @@ void UpdateDogTurningLessonFailedBellyUpRight(struct DogObject *dog) {
         SetDogState(dog, DOG_STATE_SIT_SING_NOTES);
         return;
     }
-    SetDogPoseEndState(dog, 8);
+    SetDogPoseEndState(dog, DOG_POSE_BELLY_UP_R);
 }
 
 void UpdateDogTurningLessonOtherTrickStand(struct DogObject *dog) {

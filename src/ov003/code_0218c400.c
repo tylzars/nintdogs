@@ -56,7 +56,7 @@ BOOL SetDogPoseEndState(struct DogObject *dog, s32 pose) {
     s32 choice;
 
     switch (pose) {
-        case 0:
+        case DOG_POSE_STAND:
             mode = gFieldSetup->mMode;
             if (mode == 1 || mode == 4) {
                 SetDogState(dog, DOG_STATE_SCATTERED_VIEW_SPOT_WALK);
@@ -80,25 +80,25 @@ BOOL SetDogPoseEndState(struct DogObject *dog, s32 pose) {
                     return FALSE;
             }
             break;
-        case 1:
+        case DOG_POSE_STAND_A:
             SetDogState(dog, DOG_STATE_STAND_A_TO_VIEW_SPOT);
             return TRUE;
-        case 2:
+        case DOG_POSE_STAND_B:
             SetDogState(dog, DOG_STATE_STAND_B_TO_VIEW_SPOT);
             return TRUE;
-        case 3:
+        case DOG_POSE_SIT:
             SetDogState(dog, DOG_STATE_SIT_TO_VIEW_SPOT);
             return TRUE;
-        case 4:
+        case DOG_POSE_DOWN:
             SetDogState(dog, DOG_STATE_DOWN_TO_VIEW_SPOT);
             return TRUE;
-        case 5:
+        case DOG_POSE_LIE_L:
             SetDogState(dog, DOG_STATE_LIE_LEFT_TO_VIEW_SPOT);
             return TRUE;
-        case 6:
+        case DOG_POSE_LIE_R:
             SetDogState(dog, DOG_STATE_LIE_RIGHT_TO_VIEW_SPOT);
             return TRUE;
-        case 7:
+        case DOG_POSE_BELLY_UP_L:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
                     SetDogState(dog, DOG_STATE_BELLY_UP_LEFT_TO_VIEW_SPOT_B);
@@ -108,7 +108,7 @@ BOOL SetDogPoseEndState(struct DogObject *dog, s32 pose) {
                     return TRUE;
             }
             break;
-        case 8:
+        case DOG_POSE_BELLY_UP_R:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
                     SetDogState(dog, DOG_STATE_BELLY_UP_RIGHT_TO_VIEW_SPOT_B);

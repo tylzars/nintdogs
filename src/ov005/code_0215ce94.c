@@ -299,19 +299,19 @@ void UpdateDogBrushAimLeftPaw(struct DogObject *dog) {
                     touchY = gFieldControl->mTouchOffsetY;
                     if (touchY > 0x1e) {
                         dog->mStep = 2;
-                        dog->mLookMode = 0;
+                        dog->mLookMode = DOG_LOOK_AHEAD;
                         SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x1c4);
                         animSet = TRUE;
                     } else if (touchY > -0x14) {
                         dog->mStep = 1;
                         if (step <= 1) {
-                            dog->mLookMode = 0;
+                            dog->mLookMode = DOG_LOOK_AHEAD;
                             SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x1c3);
                             animSet = TRUE;
                         }
                     } else {
                         dog->mStep = 0;
-                        dog->mLookMode = 5;
+                        dog->mLookMode = DOG_LOOK_AT_POINT;
                         dog->mLookTargetPos = itemPos;
                         SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x2d);
                         animSet = TRUE;

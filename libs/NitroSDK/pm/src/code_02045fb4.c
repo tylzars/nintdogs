@@ -143,7 +143,7 @@ BOOL TryEndDogStepReplyState(struct DogObject *dog, s32 variant, BOOL lookAtTarg
         GetDogHeadPos(targetDog, &dog->mLookTargetPos);
     }
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0xf, FALSE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_CHECK_ONLY, FALSE)) {
         SetDogState(dog, (s16) (variant + 0x2f9));
         return TRUE;
     }

@@ -55,12 +55,12 @@ void UpdateDogUntouchedPose(struct DogObject *dog, s32 pose, s32 trickId, s32 tr
                 GetTouchTargetPos(gDogFieldControl, &dog->mLookTargetPos);
             }
             break;
-        case 1:
+        case DOG_POSE_STAND_A:
             holdMask = 3;
             break;
-        case 7:
-        case 8:
-            isPose8 = pose == 8;
+        case DOG_POSE_BELLY_UP_L:
+        case DOG_POSE_BELLY_UP_R:
+            isPose8 = pose == DOG_POSE_BELLY_UP_R;
             SetVec3_inline(&cameraRight, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
                            NNS_G3dGlb.mCameraMtx.mRows[2].x);
             SetVec3_inline(&cameraUp, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
@@ -69,7 +69,7 @@ void UpdateDogUntouchedPose(struct DogObject *dog, s32 pose, s32 trickId, s32 tr
             AddScaledVec3(isPose8 ? -0x5000 : 0x5000, &cameraRight, &dog->mLookTargetPos, &dog->mLookTargetPos);
             lookTarget = &dog->mLookTargetPos;
             AddScaledVec3(0x1000, &cameraUp, lookTarget, lookTarget);
-            if (dog->mLookMode != 0) {
+            if (dog->mLookMode != DOG_LOOK_AHEAD) {
                 twistAngle = isPose8 ? 0x6000 : -0x6000;
                 dog->mHeadTwistAngle = twistAngle;
             }
@@ -154,41 +154,41 @@ void UpdateDogUntouchedPose(struct DogObject *dog, s32 pose, s32 trickId, s32 tr
 }
 
 void UpdateDogUntouchedStand(struct DogObject *dog) {
-    UpdateDogUntouchedPose(dog, 0, 0, 1, 0x1ff);
+    UpdateDogUntouchedPose(dog, DOG_POSE_STAND, 0, 1, 0x1ff);
 }
 
 void UpdateDogUntouchedStandA(struct DogObject *dog) {
-    UpdateDogUntouchedPose(dog, 1, 9, 1, 0x1f);
+    UpdateDogUntouchedPose(dog, DOG_POSE_STAND_A, 9, 1, 0x1f);
 }
 
 void UpdateDogUntouchedStandB(struct DogObject *dog) {
-    UpdateDogUntouchedPose(dog, 2, 9, 2, 0x78);
+    UpdateDogUntouchedPose(dog, DOG_POSE_STAND_B, 9, 2, 0x78);
 }
 
 void UpdateDogUntouchedSit(struct DogObject *dog) {
-    UpdateDogUntouchedPose(dog, 3, 3, 1, 0x1f);
+    UpdateDogUntouchedPose(dog, DOG_POSE_SIT, 3, 1, 0x1f);
 }
 
 void UpdateDogUntouchedDown(struct DogObject *dog) {
-    UpdateDogUntouchedPose(dog, 4, 4, 1, 0x1f);
+    UpdateDogUntouchedPose(dog, DOG_POSE_DOWN, 4, 1, 0x1f);
 }
 
 void UpdateDogUntouchedLieLeft(struct DogObject *dog) {
-    UpdateDogUntouchedPose(dog, 5, 5, 1, 0x57);
+    UpdateDogUntouchedPose(dog, DOG_POSE_LIE_L, 5, 1, 0x57);
     dog->mHeadTwistAngle = 0xe000;
 }
 
 void UpdateDogUntouchedLieRight(struct DogObject *dog) {
-    UpdateDogUntouchedPose(dog, 6, 6, 1, 0x2f);
+    UpdateDogUntouchedPose(dog, DOG_POSE_LIE_R, 6, 1, 0x2f);
     dog->mHeadTwistAngle = 0x2000;
 }
 
 void UpdateDogUntouchedBellyUpLeft(struct DogObject *dog) {
-    UpdateDogUntouchedPose(dog, 7, 7, 1, 0x7f);
+    UpdateDogUntouchedPose(dog, DOG_POSE_BELLY_UP_L, 7, 1, 0x7f);
 }
 
 void UpdateDogUntouchedBellyUpRight(struct DogObject *dog) {
-    UpdateDogUntouchedPose(dog, 8, 8, 1, 0x7f);
+    UpdateDogUntouchedPose(dog, DOG_POSE_BELLY_UP_R, 8, 1, 0x7f);
 }
 
 void UpdateDogTouchedPose(struct DogObject *dog, s32 pose, s32 pressMask, Vec3 *point, s32 radiusScale,
@@ -245,7 +245,7 @@ void UpdateDogTouchedPose(struct DogObject *dog, s32 pose, s32 pressMask, Vec3 *
     }
     dog->mStateCounter++;
     moveFrames = dog->mCounters.mTouchMoveLevel;
-    if (pose == 1) {
+    if (pose == DOG_POSE_STAND_A) {
         holdMask = 3;
     }
     if (moveFrames > 0x28) {
@@ -310,23 +310,23 @@ void UpdateDogTouchedPose(struct DogObject *dog, s32 pose, s32 pressMask, Vec3 *
     }
     if (isTimedOut) {
         switch (pose) {
-            case 5:
+            case DOG_POSE_LIE_L:
                 SetDogState(dog, DOG_STATE_TOUCHED_LIE_LEFT_TO_STAND);
                 return;
-            case 6:
+            case DOG_POSE_LIE_R:
                 SetDogState(dog, DOG_STATE_TOUCHED_LIE_RIGHT_TO_STAND);
                 return;
-            case 7:
+            case DOG_POSE_BELLY_UP_L:
                 SetDogState(dog, DOG_STATE_TOUCHED_BELLY_UP_LEFT_TO_STAND);
                 return;
-            case 8:
+            case DOG_POSE_BELLY_UP_R:
                 SetDogState(dog, DOG_STATE_TOUCHED_BELLY_UP_RIGHT_TO_STAND);
                 return;
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-            case 4:
+            case DOG_POSE_STAND:
+            case DOG_POSE_STAND_A:
+            case DOG_POSE_STAND_B:
+            case DOG_POSE_SIT:
+            case DOG_POSE_DOWN:
             default:
                 SetDogState(dog, DOG_STATE_TOUCHED_WAIT_E);
                 return;

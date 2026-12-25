@@ -5,7 +5,7 @@
 void EnterDogLessonFailedSleepLeftB(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_SLEEPL_B;
     dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + DOG_SUB_ANIM_WHATL_ST_C;
-    dog->mWinkKind = 4;
+    dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
     RequestDogActionCamera(dog, gDogSubPosePoses[11]);
@@ -15,7 +15,7 @@ void EnterDogLessonFailedSleepLeftB(struct DogObject *dog) {
 void EnterDogLessonFailedSleepRightB(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_SLEEPR_B;
     dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + DOG_SUB_ANIM_WHATR_ST_C;
-    dog->mWinkKind = 4;
+    dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
     RequestDogActionCamera(dog, gDogSubPosePoses[12]);
@@ -24,7 +24,7 @@ void EnterDogLessonFailedSleepRightB(struct DogObject *dog) {
 
 void EnterDogLessonFailedBellyUpLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + DOG_ANIM_WHATL_ST_D;
-    dog->mWinkKind = 4;
+    dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
     RequestDogActionCamera(dog, gDogSubPosePoses[13]);
@@ -33,7 +33,7 @@ void EnterDogLessonFailedBellyUpLeft(struct DogObject *dog) {
 
 void EnterDogLessonFailedBellyUpRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + DOG_ANIM_WHATR_ST_D;
-    dog->mWinkKind = 4;
+    dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
     RequestDogActionCamera(dog, gDogSubPosePoses[14]);
@@ -53,7 +53,7 @@ static inline void StartDogOtherTrickEffect_inline(struct DogObject *dog) {
 
 void EnterDogLessonOtherTrickStand(struct DogObject *dog) {
     dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + DOG_ANIM_WHATL_ST_A;
-    dog->mWinkKind = 4;
+    dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
     RequestDogActionCamera(dog, gDogSubPosePoses[0]);
@@ -62,7 +62,7 @@ void EnterDogLessonOtherTrickStand(struct DogObject *dog) {
 
 void EnterDogLessonOtherTrickSit(struct DogObject *dog) {
     dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + DOG_ANIM_WHATL_ST_B;
-    dog->mWinkKind = 4;
+    dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
     StopDogMotion(dog);
     SetDogCollision160Priority2(dog);
     RequestDogActionCamera(dog, gDogSubPosePoses[1]);
@@ -72,7 +72,7 @@ void EnterDogLessonOtherTrickSit(struct DogObject *dog) {
 void EnterDogLessonOtherTrickSitLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_SITL_B;
     dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + DOG_SUB_ANIM_WHATL_ST_B;
-    dog->mWinkKind = 4;
+    dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
     StopDogMotion(dog);
     SetDogCollision160Priority2(dog);
     RequestDogActionCamera(dog, gDogSubPosePoses[2]);

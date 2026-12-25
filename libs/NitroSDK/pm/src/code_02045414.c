@@ -220,7 +220,7 @@ void UpdateDogPairPlayWaitLookAround(struct DogObject *dog) {
     targetDog = GetDogTargetDog(dog);
     UpdateDogLookAroundDog(dog, targetDog);
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, TRUE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         return;
     }
     if (TrySetDogConditionState(dog, NULL)) {
@@ -244,7 +244,7 @@ void UpdateDogPairPlayWaitWatch(struct DogObject *dog) {
         GetDogHeadPos(targetDog, &dog->mLookTargetPos);
     }
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, TRUE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         return;
     }
     if (TrySetDogConditionState(dog, NULL)) {
@@ -289,7 +289,7 @@ void UpdateDogPairPlayWaitBackOffCall(struct DogObject *dog) {
             break;
     }
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, TRUE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         return;
     }
     if (TrySetDogConditionState(dog, NULL)) {

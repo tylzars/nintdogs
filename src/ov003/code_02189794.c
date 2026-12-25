@@ -67,7 +67,7 @@ BOOL UpdateDogRubFace(struct DogObject *dog, s32 pose, s32 mouthLeaveRange, s32 
     if (moveFrames > 0x3c) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR,
                        (s16) (gDogBreedParams[dog->mSaveData->mBreed].mEarType + DOG_EAR_ANIM_EARL_A));
-        dog->mWinkKind = 4;
+        dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
         mouthAnimId = dog->mNextAnimIds[2];
         switch (mouthAnimId) {
             case DOG_MOUTH_ANIM_MOUTH_B:
@@ -101,21 +101,21 @@ BOOL UpdateDogRubFace(struct DogObject *dog, s32 pose, s32 mouthLeaveRange, s32 
         isRubbed = TRUE;
     } else if (moveFrames > 0x14) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 4);
-        dog->mWinkKind = 4;
+        dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
         isRubbed = TRUE;
     }
     if (gDogBreedParams[dog->mSaveData->mBreed].mEarType == 3) {
         switch (pose) {
-            case 5:
-            case 7:
+            case DOG_POSE_LIE_L:
+            case DOG_POSE_BELLY_UP_L:
                 if (dog->mTouchPoints[0].y < 0) {
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 6);
                 } else {
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);
                 }
                 break;
-            case 6:
-            case 8:
+            case DOG_POSE_LIE_R:
+            case DOG_POSE_BELLY_UP_R:
                 if (dog->mTouchPoints[1].y < 0) {
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 7);
                 } else {
@@ -125,8 +125,8 @@ BOOL UpdateDogRubFace(struct DogObject *dog, s32 pose, s32 mouthLeaveRange, s32 
         }
     } else {
         switch (pose) {
-            case 7:
-            case 8:
+            case DOG_POSE_BELLY_UP_L:
+            case DOG_POSE_BELLY_UP_R:
                 SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);
                 break;
         }
@@ -160,7 +160,7 @@ void UpdateDogPoseFace(struct DogObject *dog, s32 pose) {
             } else {
                 SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 3);
             }
-            dog->mWinkKind = 1;
+            dog->mWinkKind = DOG_WINK_B;
             return;
         case 1:
             if (UpdateDogRubFace(dog, pose, 0x1e, 6, 0)) {
@@ -186,7 +186,7 @@ void UpdateDogFaceAndLook(struct DogObject *dog) {
     switch (condition) {
         case 5:
             dog->mLookTargetPos = dog->mFaceTargetPos;
-            dog->mSwingKind = 9;
+            dog->mSwingKind = DOG_SWING_BY_CONDITION;
             SetDogFaceForCondition5(dog);
             return;
         case 4:
@@ -198,19 +198,19 @@ void UpdateDogFaceAndLook(struct DogObject *dog) {
         case 2:
             dog->mLookTargetPos = gFieldControl->mCamera->mCamera.mPos;
             SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 0x10);
-            dog->mSwingKind = 9;
-            dog->mWinkKind = 1;
+            dog->mSwingKind = DOG_SWING_BY_CONDITION;
+            dog->mWinkKind = DOG_WINK_B;
             return;
         case 0:
         case 1:
             if (dog->mCounters.mTouchMoveLevel != 0) {
-                dog->mWinkKind = 2;
+                dog->mWinkKind = DOG_WINK_C;
                 dog->mLookTargetPos = dog->mFaceTargetPos;
                 SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 4);
                 SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR,
                                (s16) (gDogBreedParams[dog->mSaveData->mBreed].mEarType + DOG_EAR_ANIM_EARL_A));
             } else {
-                dog->mWinkKind = 0;
+                dog->mWinkKind = DOG_WINK_A;
                 dog->mLookTargetPos = gFieldControl->mCamera->mCamera.mPos;
                 SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 0);
                 SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);
@@ -223,7 +223,7 @@ void StartDogFocus(struct DogObject *dog) {
     dog->mStateCounter = 0;
     PickDogRandomState(dog);
     SetFocusDogIfNone(dog->mDogIndex);
-    RequestDogPoseCamera(dog, 0);
+    RequestDogPoseCamera(dog, DOG_POSE_STAND);
     ClearDogAction(dog);
     ClearDogTrickCandidate(dog);
 }

@@ -17,28 +17,28 @@ void EnterDogAgilityDone(struct DogObject *dog) {
 
 void EnterDogAgilityWanderWalk(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_WALK_A;
-    dog->mLookMode = 5;
+    dog->mLookMode = DOG_LOOK_AT_POINT;
     SetDogWalkMotion(dog);
     SetDogWideCollisionPriority1(dog);
 }
 
 void EnterDogAgilityWanderTrot(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_TROT_A;
-    dog->mLookMode = 5;
+    dog->mLookMode = DOG_LOOK_AT_POINT;
     SetDogTrotMotion(dog);
     SetDogWideCollisionPriority1(dog);
 }
 
 void EnterDogAgilityWanderRun(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_RUN_A;
-    dog->mLookMode = 5;
+    dog->mLookMode = DOG_LOOK_AT_POINT;
     SetDogRunAMotion(dog);
     SetDogWideCollisionPriority1(dog);
 }
 
 void EnterDogAgilityWanderSizeRun(struct DogObject *dog) {
     dog->mNextAnimIds[0] = GetDogRunAnim(dog);
-    dog->mLookMode = 5;
+    dog->mLookMode = DOG_LOOK_AT_POINT;
     SetDogSpeedClassMotion(dog);
     SetDogWideCollisionPriority1(dog);
 }

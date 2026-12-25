@@ -32,7 +32,7 @@ void UpdateDogCallReplyHopBack(struct DogObject *dog) {
         }
     }
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, TRUE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         return;
     }
     if (TrySetDogConditionState(dog, NULL)) {
@@ -99,7 +99,7 @@ void UpdateDogFacingHopFollow(struct DogObject *dog) {
         UpdateDogWalkToTarget(dog, 0x302);
     }
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, TRUE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         isDone = TRUE;
     } else if (TrySetDogConditionState(dog, NULL)) {
         isDone = TRUE;
@@ -126,7 +126,7 @@ void UpdateDogFacingReplyWait(struct DogObject *dog) {
     other = GetDogTargetDog(dog);
     UpdateDogLookAroundDog(dog, other);
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, TRUE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         return;
     }
     if (TrySetDogConditionState(dog, NULL)) {
@@ -165,7 +165,7 @@ void UpdateDogFacingReplyKeepAway(struct DogObject *dog) {
         UpdateDogWalkToTarget(dog, 0x302);
     }
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, TRUE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         return;
     }
     if (TrySetDogConditionState(dog, NULL)) {
@@ -197,7 +197,7 @@ void UpdateDogFacingReplyHop(struct DogObject *dog) {
     other = GetDogTargetDog(dog);
     UpdateDogFacingGesture(dog, other);
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, TRUE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         return;
     }
     if (TrySetDogConditionState(dog, NULL)) {
@@ -243,7 +243,7 @@ void UpdateDogFacingReplyHopBack(struct DogObject *dog) {
         }
     }
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, TRUE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         return;
     }
     if (TrySetDogConditionState(dog, NULL)) {
@@ -322,7 +322,7 @@ void UpdateDogBesideApproach(struct DogObject *dog) {
         UpdateDogWalkToTarget(dog, 0x300);
     }
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, TRUE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         return;
     }
     if (TrySetDogConditionState(dog, NULL)) {

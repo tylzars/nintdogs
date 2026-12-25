@@ -7,6 +7,8 @@
 #include "registers.h"
 #include "main/code_020c9720.h"
 #include "main/code_020ca670.h"
+#include "code_020a6ff8.h"
+#include "code_0207a9f8.h"
 
 const u8 gPivotElementIndices[9][4] = {{4, 5, 7, 8}, {3, 5, 6, 8}, {3, 4, 6, 7}, {1, 2, 7, 8}, {0, 2, 6, 8},
                                        {0, 1, 6, 7}, {1, 2, 4, 5}, {0, 2, 3, 5}, {0, 1, 3, 4}};
@@ -103,7 +105,7 @@ void ProcessNodeDescCommand(NNSG3dRS *renderState, u32 option) {
             translation = (Vec3 *) (nodeBytes + 4);
             if (nodeIndex != 0 && (gCurrentModelObject->mModelFlags & 4) != 0) {
                 if ((((NNSG3dResNodeData *) nodeBytes)->mFlag & 1) != 0) {
-                    jointResult->mFlag |= 4;
+                    jointResult->mFlag |= JOINT_RESULT_NO_MOVE;
                 } else {
                     jointResult->mTrans.x = translation->x;
                     jointResult->mTrans.y = translation->y;
@@ -117,7 +119,7 @@ void ProcessNodeDescCommand(NNSG3dRS *renderState, u32 option) {
             nodeData = (NNSG3dResNodeData *) (nodeInfo + dataOffset);
             cursor = nodeData->mTransRotData;
             if ((nodeData->mFlag & 1) != 0) {
-                jointResult->mFlag |= 4;
+                jointResult->mFlag |= JOINT_RESULT_NO_MOVE;
             } else {
                 jointResult->mTrans.x = *(s32 *) cursor;
                 jointResult->mTrans.y = *(s32 *) (cursor + 2);
@@ -127,7 +129,7 @@ void ProcessNodeDescCommand(NNSG3dRS *renderState, u32 option) {
             }
             nodeFlags = nodeData->mFlag;
             if ((nodeFlags & 2) != 0) {
-                jointResult->mFlag |= 2;
+                jointResult->mFlag |= JOINT_RESULT_NO_ROT;
             } else if ((nodeFlags & 8) != 0) {
                 pivot = (nodeFlags & 0xf0) >> 4;
                 first = *cursor;

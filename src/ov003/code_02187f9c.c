@@ -50,11 +50,11 @@ void UpdateDogTouchPoint0State(struct DogObject *dog, s32 pose, s32 checkMask) {
     cameraPos = gFieldControl->mCamera->mCamera.mPos;
     GetTouchPointFacingCamera(gDogFieldControl, &touchPos, &dog->mHeadPos);
     switch (pose) {
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-        case 4:
+        case DOG_POSE_STAND:
+        case DOG_POSE_STAND_A:
+        case DOG_POSE_STAND_B:
+        case DOG_POSE_SIT:
+        case DOG_POSE_DOWN:
         default:
             rightY = NNS_G3dGlb.mCameraMtx.mRows[1].x;
             rightZ = NNS_G3dGlb.mCameraMtx.mRows[2].x;
@@ -70,12 +70,12 @@ void UpdateDogTouchPoint0State(struct DogObject *dog, s32 pose, s32 checkMask) {
                 dog->mHeadTwistAngle = 0xc00;
             }
             break;
-        case 5:
-        case 6:
+        case DOG_POSE_LIE_L:
+        case DOG_POSE_LIE_R:
             upX = NNS_G3dGlb.mCameraMtx.mRows[0].y;
             upY = NNS_G3dGlb.mCameraMtx.mRows[1].y;
             upZ = NNS_G3dGlb.mCameraMtx.mRows[2].y;
-            mirrored = pose == 6;
+            mirrored = pose == DOG_POSE_LIE_R;
             touchPtr = &touchPos;
             upOffsetPtr = &upOffset;
             pointPtr = &dog->mHeadPos;
@@ -93,9 +93,9 @@ void UpdateDogTouchPoint0State(struct DogObject *dog, s32 pose, s32 checkMask) {
                 dog->mHeadTwistAngle = otherAngle;
             }
             break;
-        case 7:
-        case 8:
-            if (pose == 8) {
+        case DOG_POSE_BELLY_UP_L:
+        case DOG_POSE_BELLY_UP_R:
+            if (pose == DOG_POSE_BELLY_UP_R) {
                 mirrored = TRUE;
             } else {
                 mirrored = FALSE;
@@ -133,11 +133,11 @@ void UpdateDogTouchPoint0State(struct DogObject *dog, s32 pose, s32 checkMask) {
 }
 
 void UpdateDogTouchHeadStand(struct DogObject *dog) {
-    UpdateDogTouchPoint0State(dog, 0, 0x1ff);
+    UpdateDogTouchPoint0State(dog, DOG_POSE_STAND, 0x1ff);
 }
 
 void UpdateDogTouchHeadStandA(struct DogObject *dog) {
-    UpdateDogTouchPoint0State(dog, 1, 0x1f);
+    UpdateDogTouchPoint0State(dog, DOG_POSE_STAND_A, 0x1f);
 }
 
 void UpdateDogTouchHeadStandBToStand(struct DogObject *dog) {
@@ -145,27 +145,27 @@ void UpdateDogTouchHeadStandBToStand(struct DogObject *dog) {
 }
 
 void UpdateDogTouchHeadSit(struct DogObject *dog) {
-    UpdateDogTouchPoint0State(dog, 3, 0x1f);
+    UpdateDogTouchPoint0State(dog, DOG_POSE_SIT, 0x1f);
 }
 
 void UpdateDogTouchHeadDown(struct DogObject *dog) {
-    UpdateDogTouchPoint0State(dog, 4, 0x1f);
+    UpdateDogTouchPoint0State(dog, DOG_POSE_DOWN, 0x1f);
 }
 
 void UpdateDogTouchHeadLieLeft(struct DogObject *dog) {
-    UpdateDogTouchPoint0State(dog, 5, 0x57);
+    UpdateDogTouchPoint0State(dog, DOG_POSE_LIE_L, 0x57);
 }
 
 void UpdateDogTouchHeadLieRight(struct DogObject *dog) {
-    UpdateDogTouchPoint0State(dog, 6, 0x2f);
+    UpdateDogTouchPoint0State(dog, DOG_POSE_LIE_R, 0x2f);
 }
 
 void UpdateDogTouchHeadBellyUpLeft(struct DogObject *dog) {
-    UpdateDogTouchPoint0State(dog, 7, 0x7f);
+    UpdateDogTouchPoint0State(dog, DOG_POSE_BELLY_UP_L, 0x7f);
 }
 
 void UpdateDogTouchHeadBellyUpRight(struct DogObject *dog) {
-    UpdateDogTouchPoint0State(dog, 8, 0x7f);
+    UpdateDogTouchPoint0State(dog, DOG_POSE_BELLY_UP_R, 0x7f);
 }
 
 void UpdateDogTouchPoint1State(struct DogObject *dog, s32 pose, s32 checkMask) {
@@ -186,11 +186,11 @@ void UpdateDogTouchPoint1State(struct DogObject *dog, s32 pose, s32 checkMask) {
     Vec3 thirdTouchOffset;
 
     switch (pose) {
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-        case 4:
+        case DOG_POSE_STAND:
+        case DOG_POSE_STAND_A:
+        case DOG_POSE_STAND_B:
+        case DOG_POSE_SIT:
+        case DOG_POSE_DOWN:
         default:
             cameraPos = gFieldControl->mCamera->mCamera.mPos;
             SetVec3_inline(&rightAxis, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
@@ -205,9 +205,9 @@ void UpdateDogTouchPoint1State(struct DogObject *dog, s32 pose, s32 checkMask) {
                 dog->mHeadTwistAngle = 0xf000;
             }
             break;
-        case 5:
-        case 6:
-            if (pose == 6) {
+        case DOG_POSE_LIE_L:
+        case DOG_POSE_LIE_R:
+            if (pose == DOG_POSE_LIE_R) {
                 mirrored = TRUE;
             } else {
                 mirrored = FALSE;
@@ -232,9 +232,9 @@ void UpdateDogTouchPoint1State(struct DogObject *dog, s32 pose, s32 checkMask) {
                 dog->mHeadTwistAngle = mirrored ? 0x4000 : -0x4000;
             }
             break;
-        case 7:
-        case 8:
-            if (pose == 8) {
+        case DOG_POSE_BELLY_UP_L:
+        case DOG_POSE_BELLY_UP_R:
+            if (pose == DOG_POSE_BELLY_UP_R) {
                 mirrored = TRUE;
             } else {
                 mirrored = FALSE;
@@ -266,11 +266,11 @@ void UpdateDogTouchPoint1State(struct DogObject *dog, s32 pose, s32 checkMask) {
 }
 
 void UpdateDogTouchChestStand(struct DogObject *dog) {
-    UpdateDogTouchPoint1State(dog, 0, 0x1ff);
+    UpdateDogTouchPoint1State(dog, DOG_POSE_STAND, 0x1ff);
 }
 
 void UpdateDogTouchChestStandA(struct DogObject *dog) {
-    UpdateDogTouchPoint1State(dog, 1, 0x1f);
+    UpdateDogTouchPoint1State(dog, DOG_POSE_STAND_A, 0x1f);
 }
 
 void UpdateDogTouchChestStandBToStand(struct DogObject *dog) {
@@ -278,15 +278,15 @@ void UpdateDogTouchChestStandBToStand(struct DogObject *dog) {
 }
 
 void UpdateDogTouchChestSit(struct DogObject *dog) {
-    UpdateDogTouchPoint1State(dog, 3, 0x1f);
+    UpdateDogTouchPoint1State(dog, DOG_POSE_SIT, 0x1f);
 }
 
 void UpdateDogTouchChestDown(struct DogObject *dog) {
-    UpdateDogTouchPoint1State(dog, 4, 0x1f);
+    UpdateDogTouchPoint1State(dog, DOG_POSE_DOWN, 0x1f);
 }
 
 void UpdateDogTouchChestLieLeft(struct DogObject *dog) {
-    UpdateDogTouchPoint1State(dog, 5, 0x57);
+    UpdateDogTouchPoint1State(dog, DOG_POSE_LIE_L, 0x57);
     if (dog->mCounters.mTouchMoveLevel > 0x28) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x72);
         return;
@@ -298,7 +298,7 @@ void UpdateDogTouchChestLieLeft(struct DogObject *dog) {
 }
 
 void UpdateDogTouchChestLieRight(struct DogObject *dog) {
-    UpdateDogTouchPoint1State(dog, 6, 0x2f);
+    UpdateDogTouchPoint1State(dog, DOG_POSE_LIE_R, 0x2f);
     if (dog->mCounters.mTouchMoveLevel > 0x28) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x73);
         return;
@@ -310,7 +310,7 @@ void UpdateDogTouchChestLieRight(struct DogObject *dog) {
 }
 
 void UpdateDogTouchChestBellyUpLeft(struct DogObject *dog) {
-    UpdateDogTouchPoint1State(dog, 7, 0x7f);
+    UpdateDogTouchPoint1State(dog, DOG_POSE_BELLY_UP_L, 0x7f);
     if (dog->mCounters.mTouchMoveLevel > 0x1e) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x18d);
         return;
@@ -322,7 +322,7 @@ void UpdateDogTouchChestBellyUpLeft(struct DogObject *dog) {
 }
 
 void UpdateDogTouchChestBellyUpRight(struct DogObject *dog) {
-    UpdateDogTouchPoint1State(dog, 8, 0x7f);
+    UpdateDogTouchPoint1State(dog, DOG_POSE_BELLY_UP_R, 0x7f);
     if (dog->mCounters.mTouchMoveLevel > 0x1e) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x18e);
         return;
@@ -367,7 +367,7 @@ void UpdateDogTouchWaistStand(struct DogObject *dog) {
     } else {
         dog->mHeadTwistAngle = 0xf000;
     }
-    UpdateDogTouchedPose(dog, 0, 0x1ff, dog->mWaistTailOffsetPos, 0x14d2, 2);
+    UpdateDogTouchedPose(dog, DOG_POSE_STAND, 0x1ff, dog->mWaistTailOffsetPos, 0x14d2, 2);
     depthY = NNS_G3dGlb.mCameraMtx.mRows[1].z;
     depthZ = NNS_G3dGlb.mCameraMtx.mRows[2].z;
     depthAxis.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
@@ -378,13 +378,13 @@ void UpdateDogTouchWaistStand(struct DogObject *dog) {
         case 1:
             SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x1e1);
             SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0);
-            dog->mLookMode = 0;
+            dog->mLookMode = DOG_LOOK_AHEAD;
             dog->mHeadTwistAngle = 0;
             return;
         case 2:
             SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x1e2);
             SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0);
-            dog->mLookMode = 0;
+            dog->mLookMode = DOG_LOOK_AHEAD;
             dog->mHeadTwistAngle = 0;
             return;
         default:
@@ -423,5 +423,5 @@ void UpdateDogTouchWaistStandA(struct DogObject *dog) {
     } else {
         dog->mHeadTwistAngle = 0xf000;
     }
-    UpdateDogTouchedPose(dog, 1, 0x1f, dog->mWaistTailOffsetPos, 0x14d2, 2);
+    UpdateDogTouchedPose(dog, DOG_POSE_STAND_A, 0x1f, dog->mWaistTailOffsetPos, 0x14d2, 2);
 }

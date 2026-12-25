@@ -15,7 +15,7 @@ void UpdateDogFungOrUpLieLeft(struct DogObject *dog) {
 
     secondAnimEnded = IsDogLayerAnimAtEnd(dog, 1);
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogPoseState(dog, 5, 0x57, secondAnimEnded);
+    UpdateDogPoseState(dog, DOG_POSE_LIE_L, 0x57, secondAnimEnded);
 }
 
 void UpdateDogFungOrUpLieRight(struct DogObject *dog) {
@@ -23,7 +23,7 @@ void UpdateDogFungOrUpLieRight(struct DogObject *dog) {
 
     secondAnimEnded = IsDogLayerAnimAtEnd(dog, 1);
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogPoseState(dog, 6, 0x2f, secondAnimEnded);
+    UpdateDogPoseState(dog, DOG_POSE_LIE_R, 0x2f, secondAnimEnded);
 }
 
 void UpdateDogFungOrUpBellyUpLeft(struct DogObject *dog) {
@@ -31,7 +31,7 @@ void UpdateDogFungOrUpBellyUpLeft(struct DogObject *dog) {
 
     secondAnimEnded = IsDogLayerAnimAtEnd(dog, 1);
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogPoseState(dog, 7, 0x7f, secondAnimEnded);
+    UpdateDogPoseState(dog, DOG_POSE_BELLY_UP_L, 0x7f, secondAnimEnded);
 }
 
 void UpdateDogFungOrUpBellyUpRight(struct DogObject *dog) {
@@ -39,7 +39,7 @@ void UpdateDogFungOrUpBellyUpRight(struct DogObject *dog) {
 
     secondAnimEnded = IsDogLayerAnimAtEnd(dog, 1);
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogPoseState(dog, 8, 0x7f, secondAnimEnded);
+    UpdateDogPoseState(dog, DOG_POSE_BELLY_UP_R, 0x7f, secondAnimEnded);
 }
 
 void UpdateDogPoseEarDragState(struct DogObject *dog, s32 pose, s32 pointIndex) {
@@ -115,13 +115,13 @@ void UpdateDogPoseEarDragState(struct DogObject *dog, s32 pose, s32 pointIndex) 
         return;
     }
     switch (pose) {
-        case 1:
+        case DOG_POSE_STAND_A:
             SetDogState(dog, (s16) (pointIndex + 0x161));
             return;
-        case 3:
+        case DOG_POSE_SIT:
             SetDogState(dog, (s16) (pointIndex + 0x163));
             return;
-        case 4:
+        case DOG_POSE_DOWN:
             SetDogState(dog, (s16) (pointIndex + 0x165));
             return;
         default:
@@ -131,11 +131,11 @@ void UpdateDogPoseEarDragState(struct DogObject *dog, s32 pose, s32 pointIndex) 
 }
 
 void UpdateDogEarDragLeftStand(struct DogObject *dog) {
-    UpdateDogPoseEarDragState(dog, 0, 0);
+    UpdateDogPoseEarDragState(dog, DOG_POSE_STAND, 0);
 }
 
 void UpdateDogEarDragLeftStandA(struct DogObject *dog) {
-    UpdateDogPoseEarDragState(dog, 1, 0);
+    UpdateDogPoseEarDragState(dog, DOG_POSE_STAND_A, 0);
 }
 
 void UpdateDogEarDragLeftStandBToStand(struct DogObject *dog) {
@@ -143,35 +143,35 @@ void UpdateDogEarDragLeftStandBToStand(struct DogObject *dog) {
 }
 
 void UpdateDogEarDragLeftSit(struct DogObject *dog) {
-    UpdateDogPoseEarDragState(dog, 3, 0);
+    UpdateDogPoseEarDragState(dog, DOG_POSE_SIT, 0);
 }
 
 void UpdateDogEarDragLeftDown(struct DogObject *dog) {
-    UpdateDogPoseEarDragState(dog, 4, 0);
+    UpdateDogPoseEarDragState(dog, DOG_POSE_DOWN, 0);
 }
 
 void UpdateDogEarDragLeftLieLeft(struct DogObject *dog) {
-    UpdateDogPoseEarDragState(dog, 5, 0);
+    UpdateDogPoseEarDragState(dog, DOG_POSE_LIE_L, 0);
 }
 
 void UpdateDogEarDragLeftLieRight(struct DogObject *dog) {
-    UpdateDogPoseEarDragState(dog, 6, 0);
+    UpdateDogPoseEarDragState(dog, DOG_POSE_LIE_R, 0);
 }
 
 void UpdateDogEarDragLeftBellyUpLeft(struct DogObject *dog) {
-    UpdateDogPoseEarDragState(dog, 7, 0);
+    UpdateDogPoseEarDragState(dog, DOG_POSE_BELLY_UP_L, 0);
 }
 
 void UpdateDogEarDragLeftBellyUpRight(struct DogObject *dog) {
-    UpdateDogPoseEarDragState(dog, 8, 0);
+    UpdateDogPoseEarDragState(dog, DOG_POSE_BELLY_UP_R, 0);
 }
 
 void UpdateDogEarDragRightStand(struct DogObject *dog) {
-    UpdateDogPoseEarDragState(dog, 0, 1);
+    UpdateDogPoseEarDragState(dog, DOG_POSE_STAND, 1);
 }
 
 void UpdateDogEarDragRightStandA(struct DogObject *dog) {
-    UpdateDogPoseEarDragState(dog, 1, 1);
+    UpdateDogPoseEarDragState(dog, DOG_POSE_STAND_A, 1);
 }
 
 void UpdateDogEarDragRightStandBToStand(struct DogObject *dog) {
@@ -179,27 +179,27 @@ void UpdateDogEarDragRightStandBToStand(struct DogObject *dog) {
 }
 
 void UpdateDogEarDragRightSit(struct DogObject *dog) {
-    UpdateDogPoseEarDragState(dog, 3, 1);
+    UpdateDogPoseEarDragState(dog, DOG_POSE_SIT, 1);
 }
 
 void UpdateDogEarDragRightDown(struct DogObject *dog) {
-    UpdateDogPoseEarDragState(dog, 4, 1);
+    UpdateDogPoseEarDragState(dog, DOG_POSE_DOWN, 1);
 }
 
 void UpdateDogEarDragRightLieLeft(struct DogObject *dog) {
-    UpdateDogPoseEarDragState(dog, 5, 1);
+    UpdateDogPoseEarDragState(dog, DOG_POSE_LIE_L, 1);
 }
 
 void UpdateDogEarDragRightLieRight(struct DogObject *dog) {
-    UpdateDogPoseEarDragState(dog, 6, 1);
+    UpdateDogPoseEarDragState(dog, DOG_POSE_LIE_R, 1);
 }
 
 void UpdateDogEarDragRightBellyUpLeft(struct DogObject *dog) {
-    UpdateDogPoseEarDragState(dog, 7, 1);
+    UpdateDogPoseEarDragState(dog, DOG_POSE_BELLY_UP_L, 1);
 }
 
 void UpdateDogEarDragRightBellyUpRight(struct DogObject *dog) {
-    UpdateDogPoseEarDragState(dog, 8, 1);
+    UpdateDogPoseEarDragState(dog, DOG_POSE_BELLY_UP_R, 1);
 }
 
 void UpdateDogNecomaneLeftStandAStart(struct DogObject *dog) {
@@ -217,7 +217,7 @@ void UpdateDogNecomaneLeftStandAStart(struct DogObject *dog) {
     } else {
         dog->mCursorKind = 0;
     }
-    reacted = SetDogTouchActionState(dog, 1) ? TRUE : TryStartDogTouchState(dog, 1, 0x1f, 0) != 0;
+    reacted = SetDogTouchActionState(dog, 1) ? TRUE : TryStartDogTouchState(dog, DOG_POSE_STAND_A, 0x1f, 0) != 0;
     if (reacted) {
         return;
     }
@@ -242,7 +242,7 @@ void UpdateDogNecomaneRightStandAStart(struct DogObject *dog) {
     } else {
         dog->mCursorKind = 0;
     }
-    reacted = SetDogTouchActionState(dog, 1) ? TRUE : TryStartDogTouchState(dog, 1, 0x1f, 0) != 0;
+    reacted = SetDogTouchActionState(dog, 1) ? TRUE : TryStartDogTouchState(dog, DOG_POSE_STAND_A, 0x1f, 0) != 0;
     if (reacted) {
         return;
     }
@@ -267,7 +267,7 @@ void UpdateDogNecomaneLeftSitStart(struct DogObject *dog) {
     } else {
         dog->mCursorKind = 0;
     }
-    reacted = SetDogTouchActionState(dog, 3) ? TRUE : TryStartDogTouchState(dog, 3, 0x1f, 0) != 0;
+    reacted = SetDogTouchActionState(dog, 3) ? TRUE : TryStartDogTouchState(dog, DOG_POSE_SIT, 0x1f, 0) != 0;
     if (reacted) {
         return;
     }
@@ -292,7 +292,7 @@ void UpdateDogNecomaneRightSitStart(struct DogObject *dog) {
     } else {
         dog->mCursorKind = 0;
     }
-    reacted = SetDogTouchActionState(dog, 3) ? TRUE : TryStartDogTouchState(dog, 3, 0x1f, 0) != 0;
+    reacted = SetDogTouchActionState(dog, 3) ? TRUE : TryStartDogTouchState(dog, DOG_POSE_SIT, 0x1f, 0) != 0;
     if (reacted) {
         return;
     }
@@ -317,7 +317,7 @@ void UpdateDogNecomaneLeftDownStart(struct DogObject *dog) {
     } else {
         dog->mCursorKind = 0;
     }
-    reacted = SetDogTouchActionState(dog, 4) ? TRUE : TryStartDogTouchState(dog, 4, 0x1f, 0) != 0;
+    reacted = SetDogTouchActionState(dog, 4) ? TRUE : TryStartDogTouchState(dog, DOG_POSE_DOWN, 0x1f, 0) != 0;
     if (reacted) {
         return;
     }
@@ -342,7 +342,7 @@ void UpdateDogNecomaneRightDownStart(struct DogObject *dog) {
     } else {
         dog->mCursorKind = 0;
     }
-    reacted = SetDogTouchActionState(dog, 4) ? TRUE : TryStartDogTouchState(dog, 4, 0x1f, 0) != 0;
+    reacted = SetDogTouchActionState(dog, 4) ? TRUE : TryStartDogTouchState(dog, DOG_POSE_DOWN, 0x1f, 0) != 0;
     if (reacted) {
         return;
     }
@@ -373,7 +373,7 @@ void UpdateDogNecomaneLeftStandA(struct DogObject *dog) {
     } else {
         dog->mCursorKind = 0;
     }
-    reacted = SetDogTouchActionState(dog, 1) ? TRUE : TryStartDogTouchState(dog, 1, 0x1f, 0) != 0;
+    reacted = SetDogTouchActionState(dog, 1) ? TRUE : TryStartDogTouchState(dog, DOG_POSE_STAND_A, 0x1f, 0) != 0;
     if (reacted) {
         return;
     }
@@ -404,7 +404,7 @@ void UpdateDogNecomaneRightStandA(struct DogObject *dog) {
     } else {
         dog->mCursorKind = 0;
     }
-    reacted = SetDogTouchActionState(dog, 1) ? TRUE : TryStartDogTouchState(dog, 1, 0x1f, 0) != 0;
+    reacted = SetDogTouchActionState(dog, 1) ? TRUE : TryStartDogTouchState(dog, DOG_POSE_STAND_A, 0x1f, 0) != 0;
     if (reacted) {
         return;
     }

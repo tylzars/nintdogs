@@ -281,21 +281,21 @@ void UpdateSpongeItemState(struct ItemObject *item) {
 
 void EnterDogBrushSitA(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_SIT_A_SLOWER_BLEND;
-    dog->mLookMode = 5;
+    dog->mLookMode = DOG_LOOK_AT_POINT;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
 }
 
 void EnterDogBrushSitLeftB(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_SITL_B_SLOW_BLEND;
-    dog->mLookMode = 5;
+    dog->mLookMode = DOG_LOOK_AT_POINT;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
 }
 
 void EnterDogBrushSitRightB(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_SITR_B_SLOW_BLEND;
-    dog->mLookMode = 5;
+    dog->mLookMode = DOG_LOOK_AT_POINT;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
 }
@@ -332,7 +332,7 @@ void EnterDogBrushAfterAimAlSitBl(struct DogObject *dog) {
 
 void EnterDogBrushAfterAimSitLeftPaw(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_SIT_ALH;
-    dog->mLookMode = 5;
+    dog->mLookMode = DOG_LOOK_AT_POINT;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
 }
@@ -381,21 +381,21 @@ void EnterDogBrushSitRightDToSitRight(struct DogObject *dog) {
 
 void EnterDogBrushSitRightToSitRightE(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_SITR_ST_E;
-    dog->mWinkKind = 1;
+    dog->mWinkKind = DOG_WINK_B;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
 void EnterDogBrushSitRightE(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_SITR_E;
-    dog->mWinkKind = 1;
+    dog->mWinkKind = DOG_WINK_B;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
 void EnterDogBrushSitRightEToSitRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_SITR_ST_E_REVERSE;
-    dog->mWinkKind = 1;
+    dog->mWinkKind = DOG_WINK_B;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
@@ -403,18 +403,18 @@ void EnterDogBrushSitRightEToSitRight(struct DogObject *dog) {
 void EnterDogBrushHead(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_SIT_A_SLOWER_BLEND;
     dog->mNextAnimIds[2] = DOG_MOUTH_ANIM_RES_A;
-    dog->mLookMode = 9;
-    dog->mSwingKind = 9;
-    dog->mWinkKind = 1;
+    dog->mLookMode = DOG_LOOK_AT_POINT_SLOW;
+    dog->mSwingKind = DOG_SWING_BY_CONDITION;
+    dog->mWinkKind = DOG_WINK_B;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
 }
 
 void EnterDogBrushBody(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_SIT_A_SLOWER_BLEND;
-    dog->mLookMode = 9;
-    dog->mSwingKind = 9;
-    dog->mWinkKind = 3;
+    dog->mLookMode = DOG_LOOK_AT_POINT_SLOW;
+    dog->mSwingKind = DOG_SWING_BY_CONDITION;
+    dog->mWinkKind = DOG_WINK_A_HOLD_LATE;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
 }
@@ -422,7 +422,7 @@ void EnterDogBrushBody(struct DogObject *dog) {
 void EnterDogBrushSitAHeadShake(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_SIT_A_SLOWER_BLEND;
     dog->mNextAnimIds[1] = PickDogHeadShakeOrWaitSubAnim(dog);
-    dog->mWinkKind = 4;
+    dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
 }
@@ -430,24 +430,24 @@ void EnterDogBrushSitAHeadShake(struct DogObject *dog) {
 void EnterDogBrushSitAFungOrUp(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_SIT_A_SLOWER_BLEND;
     dog->mNextAnimIds[1] = PickDogFungOrUpSubAnim(dog);
-    dog->mWinkKind = 4;
+    dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
 }
 
 void EnterDogBrushAimLeftPaw(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_SIT_ALH;
-    dog->mLookMode = 5;
-    dog->mAimModes[0] = 5;
+    dog->mLookMode = DOG_LOOK_AT_POINT;
+    dog->mAimModes[0] = DOG_AIM_SLOWEST;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
 }
 
 void EnterDogBrushEarDragLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_SIT_A_SLOWER_BLEND;
-    dog->mLookMode = 9;
+    dog->mLookMode = DOG_LOOK_AT_POINT_SLOW;
     dog->mEarDragModes[0] = GetDogBreedEarDragMode(dog);
-    dog->mWinkKind = 1;
+    dog->mWinkKind = DOG_WINK_B;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
 }

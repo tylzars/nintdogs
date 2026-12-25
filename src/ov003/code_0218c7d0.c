@@ -9,7 +9,7 @@ void UpdateDogCarryTrophyToSpot(struct DogObject *dog) {
     if (dog->mMoveState != 0) {
         return;
     }
-    if (dog->mTurnKind != 0) {
+    if (dog->mTurnKind != DOG_TURN_NONE) {
         return;
     }
     TryPickDogSwingItemState(dog, GetDogHeldItem(dog));

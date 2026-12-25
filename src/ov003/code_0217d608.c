@@ -17,18 +17,18 @@ BOOL UpdateDogPoseTouchState(struct DogObject *dog, s32 pose, BOOL setState) {
     s32 heldDelta2;
     struct FieldControl *touch;
 
-    if (dog->mLookMode != 0) {
+    if (dog->mLookMode != DOG_LOOK_AHEAD) {
         switch (pose) {
-            case 7:
-            case 8:
+            case DOG_POSE_BELLY_UP_L:
+            case DOG_POSE_BELLY_UP_R:
                 if (dog->mEventValue == 0) {
                     dog->mHeadTwistAngle = 0x5000;
                 } else {
                     dog->mHeadTwistAngle = 0xb000;
                 }
                 break;
-            case 5:
-            case 6:
+            case DOG_POSE_LIE_L:
+            case DOG_POSE_LIE_R:
                 if (dog->mEventValue == 0) {
                     dog->mHeadTwistAngle = 0x2000;
                 } else {
@@ -111,7 +111,7 @@ void UpdateDogLieBLDownRight(struct DogObject *dog) {
     AddScaledVec3(0x3000, &cameraDir, target, target);
     SetDogMoveTargetToPos(dog);
     UpdateDogWalkToTarget(dog, 0x200);
-    if (UpdateDogPoseTouchState(dog, 7, FALSE)) {
+    if (UpdateDogPoseTouchState(dog, DOG_POSE_BELLY_UP_L, FALSE)) {
         return;
     }
     if (!IsDogAnimAtEnd(dog)) {
@@ -134,7 +134,7 @@ void UpdateDogLieBLDownLeft(struct DogObject *dog) {
     AddScaledVec3(0x3000, &cameraDir, target, target);
     SetDogMoveTargetToPos(dog);
     UpdateDogWalkToTarget(dog, 0x200);
-    if (UpdateDogPoseTouchState(dog, 8, FALSE)) {
+    if (UpdateDogPoseTouchState(dog, DOG_POSE_BELLY_UP_R, FALSE)) {
         return;
     }
     if (!IsDogAnimAtEnd(dog)) {
@@ -187,7 +187,7 @@ void UpdateDogLieBLBellyUpLeftA(struct DogObject *dog) {
 }
 
 void UpdateDogLieBLRollToWaitLeft(struct DogObject *dog) {
-    if (UpdateDogPoseTouchState(dog, 5, FALSE)) {
+    if (UpdateDogPoseTouchState(dog, DOG_POSE_LIE_L, FALSE)) {
         return;
     }
     if (!IsDogAnimFrame(dog, 0x41)) {
@@ -197,7 +197,7 @@ void UpdateDogLieBLRollToWaitLeft(struct DogObject *dog) {
 }
 
 void UpdateDogLieBLRollToWaitRight(struct DogObject *dog) {
-    if (UpdateDogPoseTouchState(dog, 6, FALSE)) {
+    if (UpdateDogPoseTouchState(dog, DOG_POSE_LIE_R, FALSE)) {
         return;
     }
     if (!IsDogAnimFrame(dog, 0x10)) {
@@ -237,7 +237,7 @@ void UpdateDogLieBLWaitRight(struct DogObject *dog) {
 }
 
 void UpdateDogLieBLRollToBellyUpRight(struct DogObject *dog) {
-    if (UpdateDogPoseTouchState(dog, 7, FALSE)) {
+    if (UpdateDogPoseTouchState(dog, DOG_POSE_BELLY_UP_L, FALSE)) {
         return;
     }
     if (!IsDogAnimFrame(dog, 0x5e)) {
@@ -247,7 +247,7 @@ void UpdateDogLieBLRollToBellyUpRight(struct DogObject *dog) {
 }
 
 void UpdateDogLieBLRollToBellyUpLeft(struct DogObject *dog) {
-    if (UpdateDogPoseTouchState(dog, 8, FALSE)) {
+    if (UpdateDogPoseTouchState(dog, DOG_POSE_BELLY_UP_R, FALSE)) {
         return;
     }
     if (!IsDogAnimFrame(dog, 0x2e)) {

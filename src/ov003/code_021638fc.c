@@ -4,7 +4,7 @@
 
 void EnterDogUpE(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_UP_E;
-    dog->mLookMode = 0x13;
+    dog->mLookMode = DOG_LOOK_TWIST_EASE_IN;
     SetDogTurnMotion1C0DecayCD0(dog);
     SetDogCollision100Priority1(dog);
     AddDogToFrontRow(dog);
@@ -13,7 +13,7 @@ void EnterDogUpE(struct DogObject *dog) {
 void EnterDogUpAMouthD(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_UP_A;
     dog->mNextAnimIds[2] = DOG_MOUTH_ANIM_MOUTH_D;
-    dog->mLookMode = 0x13;
+    dog->mLookMode = DOG_LOOK_TWIST_EASE_IN;
     SetDogTurnMotion1C0DecayCD0(dog);
     SetDogCollision100Priority1(dog);
     AddDogToFrontRow(dog);
@@ -21,7 +21,7 @@ void EnterDogUpAMouthD(struct DogObject *dog) {
 
 void EnterDogUpASlowLook(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_UP_A;
-    dog->mLookMode = 0x14;
+    dog->mLookMode = DOG_LOOK_TWIST_SLOWEST;
     SetDogTurnMotion1C0DecayCD0(dog);
     SetDogCollision100Priority1(dog);
     AddDogToFrontRow(dog);
@@ -31,7 +31,7 @@ void EnterDogUpBTouchLow(struct DogObject *dog) {
     s32 scale;
 
     dog->mNextAnimIds[0] = DOG_ANIM_UP_B;
-    dog->mLookMode = 0x13;
+    dog->mLookMode = DOG_LOOK_TWIST_EASE_IN;
     SetDogTurnMotion1C0DecayCD0(dog);
     scale = GetDogScale(dog);
     dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(scale, 0x1338);
@@ -41,7 +41,7 @@ void EnterDogUpBTouchLow(struct DogObject *dog) {
 
 void EnterDogUpA(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_UP_A;
-    dog->mLookMode = 0x13;
+    dog->mLookMode = DOG_LOOK_TWIST_EASE_IN;
     SetDogTurnMotion1C0DecayCD0(dog);
     SetDogCollision100Priority1(dog);
     AddDogToFrontRow(dog);
@@ -50,7 +50,7 @@ void EnterDogUpA(struct DogObject *dog) {
 void EnterDogUpAMouthC(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_UP_A;
     dog->mNextAnimIds[2] = DOG_MOUTH_ANIM_MOUTH_C_COPY;
-    dog->mLookMode = 0x13;
+    dog->mLookMode = DOG_LOOK_TWIST_EASE_IN;
     SetDogTurnMotion1C0DecayCD0(dog);
     SetDogCollision100Priority1(dog);
     AddDogToFrontRow(dog);
@@ -59,8 +59,8 @@ void EnterDogUpAMouthC(struct DogObject *dog) {
 void EnterDogUpADownBR(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_UP_A;
     dog->mNextAnimIds[2] = DOG_MOUTH_ANIM_A_L_DOWN_BR;
-    dog->mLookMode = 0x13;
-    dog->mWinkKind = 2;
+    dog->mLookMode = DOG_LOOK_TWIST_EASE_IN;
+    dog->mWinkKind = DOG_WINK_C;
     SetDogTurnMotion1C0DecayCD0(dog);
     SetDogCollision100Priority1(dog);
     AddDogToFrontRow(dog);
@@ -69,7 +69,7 @@ void EnterDogUpADownBR(struct DogObject *dog) {
 void EnterDogUpAFung(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_UP_A;
     dog->mNextAnimIds[2] = DOG_MOUTH_ANIM_FUNG_A;
-    dog->mLookMode = 0x13;
+    dog->mLookMode = DOG_LOOK_TWIST_EASE_IN;
     SetDogTurnMotion1C0DecayCD0(dog);
     SetDogCollision100Priority1(dog);
     AddDogToFrontRow(dog);
@@ -92,8 +92,8 @@ void EnterDogUpL(struct DogObject *dog) {
 void EnterDogFaceCameraPull(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_PULL_A_QUICK_BLEND;
     dog->mNextAnimIds[2] = DOG_MOUTH_ANIM_MOUTH_B;
-    dog->mLookMode = 0x13;
-    dog->mWinkKind = 4;
+    dog->mLookMode = DOG_LOOK_TWIST_EASE_IN;
+    dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
     SetDogTurnMotion1C0DecayCD0(dog);
     SetDogCollision100Priority2(dog);
     AddDogToFrontRow(dog);
@@ -102,8 +102,8 @@ void EnterDogFaceCameraPull(struct DogObject *dog) {
 void EnterDogUpAMouthB(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_UP_A;
     dog->mNextAnimIds[2] = DOG_MOUTH_ANIM_MOUTH_B;
-    dog->mLookMode = 0x14;
-    dog->mWinkKind = 5;
+    dog->mLookMode = DOG_LOOK_TWIST_SLOWEST;
+    dog->mWinkKind = DOG_WINK_D;
     SetDogTurnMotionA0(dog);
     SetDogCollision100Priority2(dog);
     AddDogToFrontRow(dog);
@@ -112,8 +112,8 @@ void EnterDogUpAMouthB(struct DogObject *dog) {
 void EnterDogUpAMouthCWink(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_UP_A;
     dog->mNextAnimIds[2] = DOG_MOUTH_ANIM_MOUTH_C;
-    dog->mLookMode = 0x13;
-    dog->mWinkKind = 2;
+    dog->mLookMode = DOG_LOOK_TWIST_EASE_IN;
+    dog->mWinkKind = DOG_WINK_C;
     SetDogTurnMotion1C0DecayCD0(dog);
     SetDogCollision100Priority2(dog);
     AddDogToFrontRow(dog);
@@ -129,7 +129,7 @@ void EnterDogUpCOtherSound(struct DogObject *dog) {
 void EnterDogUpDBow(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_UP_D;
     dog->mNextAnimIds[2] = DOG_MOUTH_ANIM_BOW_D;
-    dog->mLookMode = 0x13;
+    dog->mLookMode = DOG_LOOK_TWIST_EASE_IN;
     SetDogTurnMotion1C0DecayCD0(dog);
     SetDogCollision100Priority2(dog);
     AddDogToFrontRow(dog);
@@ -146,7 +146,7 @@ void EnterDogUpLBow(struct DogObject *dog) {
 void EnterDogUpCTouchLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_UP_C;
     dog->mNextAnimIds[2] = DOG_MOUTH_ANIM_WAIT_A;
-    dog->mLookMode = 0x13;
+    dog->mLookMode = DOG_LOOK_TWIST_EASE_IN;
     SetDogTurnMotion1C0DecayCD0(dog);
     SetDogCollision100Priority1(dog);
     AddDogToFrontRow(dog);
@@ -155,7 +155,7 @@ void EnterDogUpCTouchLeft(struct DogObject *dog) {
 void EnterDogUpCTouchRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_UP_C;
     dog->mNextAnimIds[2] = DOG_MOUTH_ANIM_WAIT_A;
-    dog->mLookMode = 0x13;
+    dog->mLookMode = DOG_LOOK_TWIST_EASE_IN;
     SetDogTurnMotion1C0DecayCD0(dog);
     SetDogCollision100Priority1(dog);
     AddDogToFrontRow(dog);
@@ -163,7 +163,7 @@ void EnterDogUpCTouchRight(struct DogObject *dog) {
 
 void EnterDogUpWalkLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_UP_WALKL_A;
-    dog->mLookMode = 0x13;
+    dog->mLookMode = DOG_LOOK_TWIST_EASE_IN;
     SetDogTurnMotion1C0DecayCD0(dog);
     SetDogCollision100Priority1(dog);
     AddDogToFrontRow(dog);
@@ -171,7 +171,7 @@ void EnterDogUpWalkLeft(struct DogObject *dog) {
 
 void EnterDogUpWalkRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_UP_WALKR_A;
-    dog->mLookMode = 0x13;
+    dog->mLookMode = DOG_LOOK_TWIST_EASE_IN;
     SetDogTurnMotion1C0DecayCD0(dog);
     SetDogCollision100Priority1(dog);
     AddDogToFrontRow(dog);

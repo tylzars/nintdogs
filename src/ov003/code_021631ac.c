@@ -8,8 +8,8 @@
 void EnterDogIdleSubBow(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
     dog->mNextAnimIds[1] = DOG_SUB_ANIM_BOW_A;
-    dog->mLookMode = 5;
-    dog->mSwingKind = 9;
+    dog->mLookMode = DOG_LOOK_AT_POINT;
+    dog->mSwingKind = DOG_SWING_BY_CONDITION;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
     AddDogToFrontRow(dog);
@@ -20,8 +20,8 @@ void EnterDogIdleSubTrot(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
     dog->mNextAnimIds[1] = DOG_SUB_ANIM_TROT_A;
     dog->mNextAnimIds[2] = DOG_MOUTH_ANIM_MOUTH_C;
-    dog->mLookMode = 7;
-    dog->mSwingKind = 9;
+    dog->mLookMode = DOG_LOOK_AT_POINT_FAST;
+    dog->mSwingKind = DOG_SWING_BY_CONDITION;
     SetDogTurnMotion180DecayCD0(dog);
     SetDogWideCollisionPriority2(dog);
     AddDogToFrontRow(dog);
@@ -30,8 +30,8 @@ void EnterDogIdleSubTrot(struct DogObject *dog) {
 
 void EnterDogIdleHopOrDig(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
-    dog->mLookMode = 7;
-    dog->mSwingKind = 9;
+    dog->mLookMode = DOG_LOOK_AT_POINT_FAST;
+    dog->mSwingKind = DOG_SWING_BY_CONDITION;
     SetDogTurnMotion1C0DecayCD0(dog);
     SetDogWideCollisionPriority2(dog);
     AddDogToFrontRow(dog);
@@ -40,8 +40,8 @@ void EnterDogIdleHopOrDig(struct DogObject *dog) {
 
 void EnterDogIdleRun(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_RUN_A;
-    dog->mLookMode = 5;
-    dog->mSwingKind = 9;
+    dog->mLookMode = DOG_LOOK_AT_POINT;
+    dog->mSwingKind = DOG_SWING_BY_CONDITION;
     SetDogRunAMotion(dog);
     SetDogWideCollisionPriority2(dog);
     AddDogToFrontRow(dog);
@@ -50,9 +50,9 @@ void EnterDogIdleRun(struct DogObject *dog) {
 
 void EnterDogIdleCallStart(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_CALL_ST;
-    dog->mLookMode = 7;
-    dog->mSwingKind = 5;
-    dog->mWinkKind = 1;
+    dog->mLookMode = DOG_LOOK_AT_POINT_FAST;
+    dog->mSwingKind = DOG_SWING_CHAIN_PLUS;
+    dog->mWinkKind = DOG_WINK_B;
     SetDogTurnMotion1C0DecayCD0(dog);
     SetDogWideCollisionPriority2(dog);
     AddDogToFrontRow(dog);
@@ -62,9 +62,9 @@ void EnterDogIdleCallStart(struct DogObject *dog) {
 void EnterDogIdleWaitSideways(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
     dog->mNextAnimIds[2] = DOG_MOUTH_ANIM_MOUTH_B;
-    dog->mLookMode = 4;
-    dog->mSwingKind = 6;
-    dog->mWinkKind = 5;
+    dog->mLookMode = DOG_LOOK_AT_POINT_SLOWEST;
+    dog->mSwingKind = DOG_SWING_CHAIN_MINUS;
+    dog->mWinkKind = DOG_WINK_D;
     SetDogTurnMotionA0(dog);
     SetDogWideCollisionPriority2(dog);
     AddDogToFrontRow(dog);
@@ -73,9 +73,9 @@ void EnterDogIdleWaitSideways(struct DogObject *dog) {
 void EnterDogIdleWaitTouchSide(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
     dog->mNextAnimIds[2] = DOG_MOUTH_ANIM_MOUTH_B;
-    dog->mLookMode = 4;
-    dog->mSwingKind = 6;
-    dog->mWinkKind = 5;
+    dog->mLookMode = DOG_LOOK_AT_POINT_SLOWEST;
+    dog->mSwingKind = DOG_SWING_CHAIN_MINUS;
+    dog->mWinkKind = DOG_WINK_D;
     SetDogTurnMotionA0(dog);
     SetDogWideCollisionPriority2(dog);
     AddDogToFrontRow(dog);
@@ -88,9 +88,9 @@ void EnterDogIdleWalkPoop(struct DogObject *dog) {
     Vec3 cameraBack;
 
     dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
-    dog->mLookMode = 7;
-    dog->mSwingKind = 5;
-    dog->mWinkKind = 1;
+    dog->mLookMode = DOG_LOOK_AT_POINT_FAST;
+    dog->mSwingKind = DOG_SWING_CHAIN_PLUS;
+    dog->mWinkKind = DOG_WINK_B;
     SetDogTurnMotion180DecayCD0(dog);
     SetDogWideCollisionPriority2(dog);
     AddDogToFrontRow(dog);
@@ -116,8 +116,8 @@ void EnterDogIdleCallFar(struct DogObject *dog) {
     Vec3 cameraBack;
 
     dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
-    dog->mLookMode = 7;
-    dog->mSwingKind = 9;
+    dog->mLookMode = DOG_LOOK_AT_POINT_FAST;
+    dog->mSwingKind = DOG_SWING_BY_CONDITION;
     SetDogTurnMotion1C0DecayCD0(dog);
     SetDogWideCollisionPriority2(dog);
     AddDogToFrontRow(dog);
@@ -140,7 +140,7 @@ void EnterDogIdleCallFar(struct DogObject *dog) {
 
 void EnterDogTrickJumpH(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_JUMP_H;
-    dog->mLookMode = 5;
+    dog->mLookMode = DOG_LOOK_AT_POINT;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
     AddDogToFrontRow(dog);
@@ -157,7 +157,7 @@ void EnterDogIdleDig(struct DogObject *dog) {
 
 void EnterDogTrickJumpG(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_JUMP_G;
-    dog->mLookMode = 5;
+    dog->mLookMode = DOG_LOOK_AT_POINT;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
     AddDogToFrontRow(dog);
@@ -167,8 +167,8 @@ void EnterDogTrickJumpG(struct DogObject *dog) {
 void EnterDogIdleThreaten(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_IKAKU_A;
     dog->mNextAnimIds[3] = GetDogBreedEarAnimId(dog);
-    dog->mLookMode = 5;
-    dog->mWinkKind = 1;
+    dog->mLookMode = DOG_LOOK_AT_POINT;
+    dog->mWinkKind = DOG_WINK_B;
     SetDogTurnMotion1C0DecayCD0(dog);
     SetDogWideCollisionPriority2(dog);
     AddDogToFrontRow(dog);
@@ -181,8 +181,8 @@ void EnterDogIdleCallNear(struct DogObject *dog) {
     Vec3 cameraBack;
 
     dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
-    dog->mLookMode = 7;
-    dog->mSwingKind = 9;
+    dog->mLookMode = DOG_LOOK_AT_POINT_FAST;
+    dog->mSwingKind = DOG_SWING_BY_CONDITION;
     SetDogTurnMotion1C0DecayCD0(dog);
     SetDogWideCollisionPriority2(dog);
     AddDogToFrontRow(dog);

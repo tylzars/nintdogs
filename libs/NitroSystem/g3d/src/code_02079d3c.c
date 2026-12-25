@@ -4,6 +4,7 @@
 #include "code_02079730.h"
 #include "linked_list_add_remove_and_walk.h"
 #include "code_020745a8.h"
+#include "code_0207a9f8.h"
 
 void NNSi_G3dAnmObjInitNsBca(NNSG3dAnmObj *pAnmObj, NNSG3dResJntAnm *pResAnm, const NNSG3dResMdl *pResMdl) {
     u32 nodeIndex;
@@ -38,5 +39,5 @@ void NNSi_G3dAnmCalcNsBca(NNSG3dJntAnmResult *pResult, NNSG3dAnmObj *pAnmObj, u3
         clampedFrame = 0;
     }
     getJntSRTAnmResult_(jntAnm, dataIdx, clampedFrame, pResult, scale);
-    NNS_G3dRS->mFuncJntScale(pResult, scale, NNS_G3dRS->mC, (pResult->mFlag & 1) != 0 ? 4 : 0);
+    NNS_G3dRS->mFuncJntScale(pResult, scale, NNS_G3dRS->mC, (pResult->mFlag & JOINT_RESULT_NO_SCALE) != 0 ? 4 : 0);
 }

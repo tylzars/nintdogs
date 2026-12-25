@@ -4,6 +4,7 @@
 #include "code_02075030.h"
 #include "code_0207874c.h"
 #include "code_02079c6c.h"
+#include "code_0207a9f8.h"
 
 void getMdlRot_(NNSG3dJntAnmResult *out) {
     NNSG3dRS *renderState;
@@ -56,7 +57,7 @@ void getMdlRot_(NNSG3dJntAnmResult *out) {
             out->mRot.mElements[8] = rotData[7];
         }
     } else {
-        out->mFlag |= 2;
+        out->mFlag |= JOINT_RESULT_NO_ROT;
     }
 }
 
@@ -119,7 +120,7 @@ void getJntSRTAnmResult_(const NNSG3dResJntAnm *jntAnm, u32 dataIdx, s32 frame, 
             out->mTrans.z = *cursor++;
         }
     } else if ((flags & 2) != 0) {
-        out->mFlag |= 4;
+        out->mFlag |= JOINT_RESULT_NO_MOVE;
     } else {
         getMdlTrans_(out);
     }
@@ -147,7 +148,7 @@ void getJntSRTAnmResult_(const NNSG3dResJntAnm *jntAnm, u32 dataIdx, s32 frame, 
             cursor += 1;
         }
     } else if ((flags & 0x40) != 0) {
-        out->mFlag |= 2;
+        out->mFlag |= JOINT_RESULT_NO_ROT;
     } else {
         getMdlRot_(out);
     }
@@ -189,7 +190,7 @@ void getJntSRTAnmResult_(const NNSG3dResJntAnm *jntAnm, u32 dataIdx, s32 frame, 
             scale[1].z = cursor[5];
         }
     } else if ((flags & 0x200) != 0) {
-        out->mFlag |= 1;
+        out->mFlag |= JOINT_RESULT_NO_SCALE;
     } else {
         getMdlScale_(out);
     }

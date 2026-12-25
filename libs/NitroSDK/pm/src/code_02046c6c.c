@@ -138,12 +138,12 @@ BOOL UpdateDogStepState(struct DogObject *dog, BOOL canInterrupt) {
         }
         UpdateDogWalkToTarget(dog, 0x300);
         distanceSquared = MeasureSquaredFloorDistance(&dog->mFaceTargetPos, &dog->mHeadPos);
-        if (dog->mLookMode == 5) {
+        if (dog->mLookMode == DOG_LOOK_AT_POINT) {
             dog->mLookTargetPos = dog->mFaceTargetPos;
         }
     }
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, TRUE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         return TRUE;
     }
     if (canInterrupt && TrySetDogConditionState(dog, NULL)) {

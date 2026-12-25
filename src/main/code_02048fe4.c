@@ -105,40 +105,40 @@ BOOL UpdateDogBesideTarget(struct DogObject *dog, s32 *lookHeight, BOOL skipsRan
                 dog->mPushPriority = 4;
                 lookPoint = side + 15;
                 aimPoint = side + 17;
-                dog->mLookMode = 22;
+                dog->mLookMode = DOG_LOOK_KEEP_POINTS_SLOW;
                 amount = 10;
                 break;
             case 3:
                 dog->mPushPriority = 4;
                 lookPoint = side + 11;
                 aimPoint = side + 13;
-                dog->mLookMode = 21;
+                dog->mLookMode = DOG_LOOK_KEEP_POINTS;
                 amount = 1;
                 break;
             case 1:
                 dog->mPushPriority = 4;
                 lookPoint = side + 2;
                 aimPoint = side + 4;
-                dog->mLookMode = 21;
+                dog->mLookMode = DOG_LOOK_KEEP_POINTS;
                 amount = 0;
                 break;
             case 2:
                 dog->mPushPriority = 4;
                 lookPoint = side + 6;
                 aimPoint = side + 8;
-                dog->mLookMode = 21;
+                dog->mLookMode = DOG_LOOK_KEEP_POINTS;
                 amount = 0;
                 break;
             case 0:
                 dog->mPushPriority = 3;
                 lookPoint = side + 11;
                 aimPoint = side + 13;
-                dog->mLookMode = 21;
+                dog->mLookMode = DOG_LOOK_KEEP_POINTS;
                 amount = 0;
                 break;
         }
-        dog->mAimModes[side] = 4;
-        dog->mAimModes[1 - side] = 0;
+        dog->mAimModes[side] = DOG_AIM_SLOW;
+        dog->mAimModes[1 - side] = DOG_AIM_NONE;
         GetDogBodyPoint(other, &dog->mAimPoints[side], aimPoint);
         GetDogBodyPoint(other, &dog->mLookTargetPos, lookPoint);
         *lookHeight = (&dog->mLookTargetPos)->y;
@@ -203,7 +203,7 @@ BOOL UpdateDogBesideTarget(struct DogObject *dog, s32 *lookHeight, BOOL skipsRan
         }
     }
     dog->mWinkKind = PickDogBesideWinkKind_inline(other, dog->mStateFrames);
-    if (TryStartDogAction(dog, 15, FALSE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_CHECK_ONLY, FALSE)) {
         SetDogState(dog, nextState);
         return TRUE;
     }

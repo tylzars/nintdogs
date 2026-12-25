@@ -3,6 +3,7 @@
 #include "code_0207782c.h"
 #include "fixed_divide_and_square_root.h"
 #include "data_02151ec0.h"
+#include "code_0207a9f8.h"
 
 void NNSi_G3dSendTexSRTSi3d(NNSG3dMatAnmResult *matAnmResult) {
     s32 scaleS;
@@ -68,17 +69,17 @@ void NNSi_G3dSendJointSRTMaya(NNSG3dJntAnmResult *jntAnmResult) {
 
     resultFlags = jntAnmResult->mFlag;
     translationPending = 0;
-    if ((resultFlags & 4) == 0) {
+    if ((resultFlags & JOINT_RESULT_NO_MOVE) == 0) {
         translationPending = 1;
     }
-    if ((resultFlags & 0x20) != 0 && (resultFlags & 8) == 0) {
+    if ((resultFlags & 0x20) != 0 && (resultFlags & JOINT_RESULT_NO_SCALE_EX0) == 0) {
         if (translationPending != 0) {
             NNS_G3dGeBufferOP_N(0x1c, &jntAnmResult->mTrans, 3);
             translationPending = 0;
         }
         NNS_G3dGeBufferOP_N(0x1b, &jntAnmResult->mScaleEx0, 3);
     }
-    if ((jntAnmResult->mFlag & 2) == 0) {
+    if ((jntAnmResult->mFlag & JOINT_RESULT_NO_ROT) == 0) {
         if (translationPending != 0) {
             NNS_G3dGeBufferOP_N(0x19, &jntAnmResult->mRot, 0xc);
         } else {
@@ -87,7 +88,7 @@ void NNSi_G3dSendJointSRTMaya(NNSG3dJntAnmResult *jntAnmResult) {
     } else if (translationPending != 0) {
         NNS_G3dGeBufferOP_N(0x1c, &jntAnmResult->mTrans, 3);
     }
-    if ((jntAnmResult->mFlag & 1) != 0) {
+    if ((jntAnmResult->mFlag & JOINT_RESULT_NO_SCALE) != 0) {
         return;
     }
     NNS_G3dGeBufferOP_N(0x1b, &jntAnmResult->mScale, 3);
@@ -102,7 +103,7 @@ void NNSi_G3dGetJointScaleMaya(NNSG3dJntAnmResult *jntAnmResult, void *scaleValu
 
     optionFlags = command[3];
     if ((srtFlags & 4) != 0) {
-        jntAnmResult->mFlag |= 1;
+        jntAnmResult->mFlag |= JOINT_RESULT_NO_SCALE;
         if ((optionFlags & 2) != 0) {
             nodeIndex = command[1];
             NNS_G3dRS->mIsScaleCacheOne[nodeIndex >> 5] |= 1 << (nodeIndex & 0x1f);
@@ -123,12 +124,12 @@ void NNSi_G3dGetJointScaleMaya(NNSG3dJntAnmResult *jntAnmResult, void *scaleValu
         parentIndex = command[2];
         jntAnmResult->mFlag |= 0x20;
         if (((1 << (parentIndex & 0x1f)) & NNS_G3dRS->mIsScaleCacheOne[parentIndex >> 5]) != 0) {
-            jntAnmResult->mFlag |= 8;
+            jntAnmResult->mFlag |= JOINT_RESULT_NO_SCALE_EX0;
         } else {
             jntAnmResult->mScaleEx0 = gScaleCache[parentIndex].mInvScale;
         }
     }
-    jntAnmResult->mFlag |= 0x10;
+    jntAnmResult->mFlag |= JOINT_RESULT_NO_SCALE_EX1;
 }
 
 void texmtxCalc_flag_(MtxFx44 *matrix, NNSG3dMatAnmResult *matAnmResult) {
@@ -167,11 +168,13 @@ void texmtxCalc_flag_(MtxFx44 *matrix, NNSG3dMatAnmResult *matAnmResult) {
     translateScaleS = matAnmResult->mScaleST[0];
     origWidth = matAnmResult->mOrigWidth;
     transS = matAnmResult->mTransST[0];
-    matrix->mRows[3].x = (origWidth * (translateScaleS - (scaleSSin + scaleSCos)) << 3) - origWidth * (s32) ((s64) translateScaleS * transS >> 8);
+    matrix->mRows[3].x = (origWidth * (translateScaleS - (scaleSSin + scaleSCos)) << 3) -
+                         origWidth * (s32) ((s64) translateScaleS * transS >> 8);
     translateScaleT = matAnmResult->mScaleST[1];
     origHeight = matAnmResult->mOrigHeight;
     transT = matAnmResult->mTransST[1];
-    matrix->mRows[3].y = origHeight * (s32) ((s64) translateScaleT * transT >> 8) + (origHeight * (scaleTSin - scaleTCos - translateScaleT + 0x2000) << 3);
+    matrix->mRows[3].y = origHeight * (s32) ((s64) translateScaleT * transT >> 8) +
+                         (origHeight * (scaleTSin - scaleTCos - translateScaleT + 0x2000) << 3);
     matrix->mRows[1].x = scaleSSin * FX_GetDivResult() >> 0xc;
 }
 
@@ -213,6 +216,7 @@ void texmtxCalc_flagR_(MtxFx44 *matrix, NNSG3dMatAnmResult *matAnmResult) {
     scaleT = matAnmResult->mScaleST[1];
     transT = matAnmResult->mTransST[1];
     origHeight = matAnmResult->mOrigHeight;
-    matrix->mRows[3].y = origHeight * (s32) ((s64) scaleT * transT >> 8) + (origHeight * (-scaleT - scaleT + 0x2000) << 3);
+    matrix->mRows[3].y =
+        origHeight * (s32) ((s64) scaleT * transT >> 8) + (origHeight * (-scaleT - scaleT + 0x2000) << 3);
     matrix->mRows[1].x = 0;
 }

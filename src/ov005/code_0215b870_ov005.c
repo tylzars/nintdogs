@@ -83,33 +83,33 @@ BOOL UpdateDogLookAndTouch(struct DogObject *dog) {
     if (!IsTouchCounterItemCategory10(gFieldControl->mItemIndex) || (dog->mStep = dog->mStep + 1) > 0x12c) {
         lookMode = dog->mLookMode;
         switch (lookMode) {
-            case 0:
+            case DOG_LOOK_AHEAD:
                 roll = PickRandomBelow_inline(0x3c);
                 if (roll != 0) {
                     if (roll == 1) {
-                        dog->mLookMode = 5;
+                        dog->mLookMode = DOG_LOOK_AT_POINT;
                     }
                 } else {
-                    dog->mLookMode = 3;
+                    dog->mLookMode = DOG_LOOK_AT_CAMERA;
                 }
                 break;
-            case 3:
+            case DOG_LOOK_AT_CAMERA:
                 if (PickRandomBelow_inline(0x64) == 0) {
-                    dog->mLookMode = 0;
+                    dog->mLookMode = DOG_LOOK_AHEAD;
                 }
                 break;
-            case 5:
+            case DOG_LOOK_AT_POINT:
                 target = GetDogWanderPoint();
                 if (target != NULL) {
                     GetWanderPointPos(target, &dog->mLookTargetPos);
                 }
                 if (PickRandomBelow_inline(0x64) == 0) {
-                    dog->mLookMode = 0;
+                    dog->mLookMode = DOG_LOOK_AHEAD;
                 }
                 break;
         }
     } else {
-        dog->mLookMode = 5;
+        dog->mLookMode = DOG_LOOK_AT_POINT;
         AddScaledVec3(GetDogScale(dog) << 2, &dog->mFrontAxis, &dog->mPos, &dog->mLookTargetPos);
     }
     if (SetDogStateByTouchPoint(dog, TRUE)) {

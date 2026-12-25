@@ -24,18 +24,18 @@ BOOL UpdateDogLessonPose(struct DogObject *dog, s32 learnedState, s32 anim, s32 
     if (anim == DOG_ANIM_ID_UNSET) {
         if (IsDogLayerAnimAtEnd(dog, 1)) {
             dog->mStep = 1;
-            dog->mWinkKind = 0;
+            dog->mWinkKind = DOG_WINK_A;
             SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0);
         }
     } else if (IsDogAnimAtEnd(dog)) {
         dog->mStep = 1;
-        dog->mWinkKind = 0;
+        dog->mWinkKind = DOG_WINK_A;
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, anim);
     }
     reactionFrames = dog->mStateValue;
     if (reactionFrames > 0) {
         dog->mStateValue = reactionFrames - 1;
-        dog->mWinkKind = 4;
+        dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
         framesLeft = dog->mStateValue;
         if (framesLeft == 0x54 || framesLeft == 0x48 || framesLeft == 0x3c) {
             PlayDogEventSound(&dog->mSound, -2, 0);
@@ -87,7 +87,7 @@ BOOL UpdateDogLessonPose(struct DogObject *dog, s32 learnedState, s32 anim, s32 
                     dog->mStateValue = 0x5a;
                 }
                 dog->mLookTargetPos = point;
-                dog->mLookMode = 9;
+                dog->mLookMode = DOG_LOOK_AT_POINT_SLOW;
                 done = FALSE;
                 dog->mHeadTwistAngle = twistAngle;
             }

@@ -42,19 +42,19 @@ void UpdateDogPawHeldSit(struct DogObject *dog, s32 side) {
     switch (animOffset) {
         case 0:
             SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x1ba);
-            dog->mAimModes[0] = 0;
+            dog->mAimModes[0] = DOG_AIM_NONE;
             return;
         case 1:
             SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x1bb);
-            dog->mAimModes[1] = 0;
+            dog->mAimModes[1] = DOG_AIM_NONE;
             return;
         case 6:
             SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x1c0);
-            dog->mAimModes[0] = 0;
+            dog->mAimModes[0] = DOG_AIM_NONE;
             return;
         case 7:
             SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x1c1);
-            dog->mAimModes[1] = 0;
+            dog->mAimModes[1] = DOG_AIM_NONE;
             return;
     }
     if (!IsDogAnimAtEnd(dog)) {
@@ -202,11 +202,11 @@ void UpdateDogTouchLeftFootStand(struct DogObject *dog) {
 
     isAnimEnd = IsDogAnimAtEnd(dog);
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogPoseState(dog, 0, 0x1ff, isAnimEnd);
+    UpdateDogPoseState(dog, DOG_POSE_STAND, 0x1ff, isAnimEnd);
 }
 
 void UpdateDogTouchLeftFootStandA(struct DogObject *dog) {
-    UpdateDogPoseState(dog, 1, 0x1f, IsDogAnimAtEnd(dog));
+    UpdateDogPoseState(dog, DOG_POSE_STAND_A, 0x1f, IsDogAnimAtEnd(dog));
 }
 
 void UpdateDogTouchLeftFootStandBToStand(struct DogObject *dog) {
@@ -217,21 +217,21 @@ void UpdateDogTouchLeftFootSit(struct DogObject *dog) {
     BOOL isTimeUp;
 
     isTimeUp = dog->mStateFrames > 0x28;
-    UpdateDogPoseState(dog, 3, 0x1f, isTimeUp);
+    UpdateDogPoseState(dog, DOG_POSE_SIT, 0x1f, isTimeUp);
 }
 
 void UpdateDogTouchLeftFootDown(struct DogObject *dog) {
     BOOL isTimeUp;
 
     isTimeUp = dog->mStateFrames > 0x28;
-    UpdateDogPoseState(dog, 4, 0x1f, isTimeUp);
+    UpdateDogPoseState(dog, DOG_POSE_DOWN, 0x1f, isTimeUp);
 }
 
 void UpdateDogTouchLeftFootLieLeft(struct DogObject *dog) {
     BOOL isTimeUp;
 
     isTimeUp = dog->mStateFrames > 0x28;
-    UpdateDogPoseState(dog, 5, 0x57, isTimeUp);
+    UpdateDogPoseState(dog, DOG_POSE_LIE_L, 0x57, isTimeUp);
 }
 
 void UpdateDogTouchLeftFootLieRight(struct DogObject *dog) {
@@ -239,7 +239,7 @@ void UpdateDogTouchLeftFootLieRight(struct DogObject *dog) {
 
     isAnimEnd = IsDogAnimAtEnd(dog);
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogPoseState(dog, 6, 0x2f, isAnimEnd);
+    UpdateDogPoseState(dog, DOG_POSE_LIE_R, 0x2f, isAnimEnd);
 }
 
 void UpdateDogTouchLeftFootBellyUpLeft(struct DogObject *dog) {
@@ -247,7 +247,7 @@ void UpdateDogTouchLeftFootBellyUpLeft(struct DogObject *dog) {
 
     isAnimEnd = IsDogAnimAtEnd(dog);
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogPoseState(dog, 7, 0x7f, isAnimEnd);
+    UpdateDogPoseState(dog, DOG_POSE_BELLY_UP_L, 0x7f, isAnimEnd);
 }
 
 void UpdateDogTouchLeftFootBellyUpRight(struct DogObject *dog) {
@@ -255,7 +255,7 @@ void UpdateDogTouchLeftFootBellyUpRight(struct DogObject *dog) {
 
     isAnimEnd = IsDogAnimAtEnd(dog);
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogPoseState(dog, 8, 0x7f, isAnimEnd);
+    UpdateDogPoseState(dog, DOG_POSE_BELLY_UP_R, 0x7f, isAnimEnd);
 }
 
 void UpdateDogTouchRightFootStand(struct DogObject *dog) {
@@ -263,11 +263,11 @@ void UpdateDogTouchRightFootStand(struct DogObject *dog) {
 
     isAnimEnd = IsDogAnimAtEnd(dog);
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogPoseState(dog, 0, 0x1ff, isAnimEnd);
+    UpdateDogPoseState(dog, DOG_POSE_STAND, 0x1ff, isAnimEnd);
 }
 
 void UpdateDogTouchRightFootStandA(struct DogObject *dog) {
-    UpdateDogPoseState(dog, 1, 0x1f, IsDogAnimAtEnd(dog));
+    UpdateDogPoseState(dog, DOG_POSE_STAND_A, 0x1f, IsDogAnimAtEnd(dog));
 }
 
 void UpdateDogTouchRightFootStandBToStand(struct DogObject *dog) {
@@ -278,14 +278,14 @@ void UpdateDogTouchRightFootSit(struct DogObject *dog) {
     BOOL isTimeUp;
 
     isTimeUp = dog->mStateFrames > 0x28;
-    UpdateDogPoseState(dog, 3, 0x1f, isTimeUp);
+    UpdateDogPoseState(dog, DOG_POSE_SIT, 0x1f, isTimeUp);
 }
 
 void UpdateDogTouchRightFootDown(struct DogObject *dog) {
     BOOL isTimeUp;
 
     isTimeUp = dog->mStateFrames > 0x28;
-    UpdateDogPoseState(dog, 4, 0x1f, isTimeUp);
+    UpdateDogPoseState(dog, DOG_POSE_DOWN, 0x1f, isTimeUp);
 }
 
 void UpdateDogTouchRightFootLieLeft(struct DogObject *dog) {
@@ -293,14 +293,14 @@ void UpdateDogTouchRightFootLieLeft(struct DogObject *dog) {
 
     isAnimEnd = IsDogAnimAtEnd(dog);
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogPoseState(dog, 5, 0x57, isAnimEnd);
+    UpdateDogPoseState(dog, DOG_POSE_LIE_L, 0x57, isAnimEnd);
 }
 
 void UpdateDogTouchRightFootLieRight(struct DogObject *dog) {
     BOOL isTimeUp;
 
     isTimeUp = dog->mStateFrames > 0x28;
-    UpdateDogPoseState(dog, 6, 0x2f, isTimeUp);
+    UpdateDogPoseState(dog, DOG_POSE_LIE_R, 0x2f, isTimeUp);
 }
 
 void UpdateDogTouchRightFootBellyUpLeft(struct DogObject *dog) {
@@ -308,7 +308,7 @@ void UpdateDogTouchRightFootBellyUpLeft(struct DogObject *dog) {
 
     isAnimEnd = IsDogAnimAtEnd(dog);
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogPoseState(dog, 7, 0x7f, isAnimEnd);
+    UpdateDogPoseState(dog, DOG_POSE_BELLY_UP_L, 0x7f, isAnimEnd);
 }
 
 void UpdateDogTouchRightFootBellyUpRight(struct DogObject *dog) {
@@ -316,7 +316,7 @@ void UpdateDogTouchRightFootBellyUpRight(struct DogObject *dog) {
 
     isAnimEnd = IsDogAnimAtEnd(dog);
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogPoseState(dog, 8, 0x7f, isAnimEnd);
+    UpdateDogPoseState(dog, DOG_POSE_BELLY_UP_R, 0x7f, isAnimEnd);
 }
 
 void UpdateDogSettleBowStand(struct DogObject *dog) {

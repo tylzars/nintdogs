@@ -239,7 +239,7 @@ BOOL TryStartDogRunSlip(struct DogObject *dog) {
         }
     }
     if (dog->mStateFrames > 0x64 && (animId2 = dog->mNextAnimIds[0]) >= 0x14 && animId2 <= DOG_ANIM_RUN_C &&
-        (turnKind = dog->mTurnKind) >= 1 && turnKind <= 2 && (lastTurnKind = dog->mStateValue) >= 3 &&
+        (turnKind = dog->mTurnKind) >= 1 && turnKind <= DOG_TURN_MINUS_SIDE && (lastTurnKind = dog->mStateValue) >= 3 &&
         lastTurnKind <= 4) {
         if (PickRandomBelow_inline(6) == 0) {
             SetDogState(dog, DOG_STATE_RUN_SLIP_C);
@@ -292,7 +292,7 @@ void UpdateDogChase(struct DogObject *dog, s32 chaseKind) {
         otherIndex = GetDogIndex(other);
     }
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, TRUE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         return;
     }
     if (TrySetDogConditionState(dog, NULL)) {

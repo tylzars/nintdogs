@@ -167,8 +167,8 @@ void UpdateDogAgilitySeesawCross(struct DogObject *dog) {
                 distance = AccelerateDogToTarget(dog, 0x100, pace);
                 reachedPoint = distance < MUL_FIXED12_ROUNDED(dogSize, 0x4000) ? TRUE : FALSE;
                 if (stamina < 0x3e8) {
-                    dog->mLookMode = 5;
-                    dog->mSwingKind = 6;
+                    dog->mLookMode = DOG_LOOK_AT_POINT;
+                    dog->mSwingKind = DOG_SWING_CHAIN_MINUS;
                 }
                 if (isTouched) {
                     switch (pace) {
@@ -201,15 +201,15 @@ void UpdateDogAgilitySeesawCross(struct DogObject *dog) {
                 } else if (isTouchAcross) {
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0);
                     SetDogTurnMotion(dog);
-                    dog->mLookMode = 3;
+                    dog->mLookMode = DOG_LOOK_AT_CAMERA;
                     dog->mStateValue2 = 3;
                 } else if (isTooTired) {
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x162);
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, GetDogBreedEarAnimId(dog));
                     SetDogTurnMotion(dog);
-                    dog->mLookMode = 2;
-                    dog->mSwingKind = 0;
-                    dog->mWinkKind = 2;
+                    dog->mLookMode = DOG_LOOK_AT_TARGET;
+                    dog->mSwingKind = DOG_SWING_NONE;
+                    dog->mWinkKind = DOG_WINK_C;
                     dog->mStateValue2 = 5;
                 }
                 break;
@@ -247,7 +247,7 @@ void UpdateDogAgilitySeesawCross(struct DogObject *dog) {
                 } else if (!isTouchAcross && (dog->mStateValue2 = step - 1) == 0) {
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x11);
                     SetDogWalkMotion(dog);
-                    dog->mLookMode = 0;
+                    dog->mLookMode = DOG_LOOK_AHEAD;
                 }
                 break;
             case 4:
@@ -257,12 +257,12 @@ void UpdateDogAgilitySeesawCross(struct DogObject *dog) {
                 if (isTouchAcross) {
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0);
                     SetDogTurnMotion(dog);
-                    dog->mLookMode = 3;
+                    dog->mLookMode = DOG_LOOK_AT_CAMERA;
                     dog->mStateValue2 = 3;
                 } else if (isTouchAlongBoard) {
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x11);
                     SetDogWalkMotion(dog);
-                    dog->mLookMode = 0;
+                    dog->mLookMode = DOG_LOOK_AHEAD;
                     dog->mStateValue2 = 0;
                 }
                 break;
@@ -287,33 +287,33 @@ void UpdateDogAgilitySeesawCross(struct DogObject *dog) {
                             SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0);
                             SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);
                             SetDogTurnMotion(dog);
-                            dog->mLookMode = 3;
-                            dog->mSwingKind = 6;
-                            dog->mWinkKind = 2;
+                            dog->mLookMode = DOG_LOOK_AT_CAMERA;
+                            dog->mSwingKind = DOG_SWING_CHAIN_MINUS;
+                            dog->mWinkKind = DOG_WINK_C;
                             break;
                         case 1:
                             SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x154);
                             SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);
                             SetDogTurnMotion(dog);
-                            dog->mLookMode = 5;
-                            dog->mSwingKind = 6;
-                            dog->mWinkKind = 2;
+                            dog->mLookMode = DOG_LOOK_AT_POINT;
+                            dog->mSwingKind = DOG_SWING_CHAIN_MINUS;
+                            dog->mWinkKind = DOG_WINK_C;
                             break;
                         case 2:
                             SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x155);
                             SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);
                             SetDogTurnMotion(dog);
-                            dog->mLookMode = 5;
-                            dog->mSwingKind = 6;
-                            dog->mWinkKind = 2;
+                            dog->mLookMode = DOG_LOOK_AT_POINT;
+                            dog->mSwingKind = DOG_SWING_CHAIN_MINUS;
+                            dog->mWinkKind = DOG_WINK_C;
                             break;
                         case 3:
                             SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x162);
                             SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, GetDogBreedEarAnimId(dog));
                             SetDogTurnMotion(dog);
-                            dog->mLookMode = 2;
-                            dog->mSwingKind = 0;
-                            dog->mWinkKind = 2;
+                            dog->mLookMode = DOG_LOOK_AT_TARGET;
+                            dog->mSwingKind = DOG_SWING_NONE;
+                            dog->mWinkKind = DOG_WINK_C;
                             break;
                     }
                 }
@@ -350,7 +350,7 @@ void UpdateDogAgilitySeesawCross(struct DogObject *dog) {
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x11);
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);
                     SetDogWalkMotion(dog);
-                    dog->mLookMode = 0;
+                    dog->mLookMode = DOG_LOOK_AHEAD;
                     dog->mStateValue2 = 0;
                 }
                 break;
@@ -358,7 +358,7 @@ void UpdateDogAgilitySeesawCross(struct DogObject *dog) {
                 if (IsDogAnimAtEnd(dog)) {
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x14);
                     SetDogRunDMotion(dog);
-                    dog->mLookMode = 0;
+                    dog->mLookMode = DOG_LOOK_AHEAD;
                     dog->mStateValue2 = PickRandomBelow_inline(2) + 7;
                 }
                 break;
@@ -391,7 +391,7 @@ void UpdateDogAgilitySeesawCross(struct DogObject *dog) {
         if (stamina < PickRandomBelow_inline(0x7d0)) {
             SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, (s16) (PickRandomBelow_inline(2) + DOG_ANIM_RESL_B));
             StopDogMotion(dog);
-            dog->mLookMode = 0;
+            dog->mLookMode = DOG_LOOK_AHEAD;
             dog->mStateValue2 = 6;
         }
     }

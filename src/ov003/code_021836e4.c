@@ -96,9 +96,9 @@ static inline s32 PickDogSideByLookTurn_inline(struct DogObject *dog) {
 
     side = 0;
     switch (dog->mLookTurnState) {
-        case 0:
+        case DOG_LOOK_TURN_FRONT:
         case 3:
-        case 4:
+        case DOG_LOOK_TURN_THROUGH_FRONT:
         default:
             roll = PickRandomBelow_inline(2);
             if (roll != 0) {
@@ -109,12 +109,12 @@ static inline s32 PickDogSideByLookTurn_inline(struct DogObject *dog) {
                 side = 0;
             }
             break;
-        case 1:
-        case 5:
+        case DOG_LOOK_TURN_PLUS_SIDE:
+        case DOG_LOOK_TURN_LEAVE_PLUS:
             side = 0;
             break;
-        case 2:
-        case 6:
+        case DOG_LOOK_TURN_MINUS_SIDE:
+        case DOG_LOOK_TURN_LEAVE_MINUS:
             side = 1;
             break;
     }
@@ -176,13 +176,13 @@ void UpdateDogTouchTail(struct DogObject *dog) {
         default:
             SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0);
             break;
-        case 1:
+        case DOG_LOOK_TURN_PLUS_SIDE:
             animId = dog->mNextAnimIds[0];
             if (animId != DOG_ANIM_LOOKL_ST_A && animId != DOG_ANIM_LOOKL_A) {
                 SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x15e);
             }
             break;
-        case 2:
+        case DOG_LOOK_TURN_MINUS_SIDE:
             otherAnimId = dog->mNextAnimIds[0];
             if (otherAnimId != DOG_ANIM_LOOKR_ST_A && otherAnimId != DOG_ANIM_LOOKR_A) {
                 SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x160);
@@ -247,9 +247,9 @@ void UpdateDogTouchTail(struct DogObject *dog) {
     conditionIndex = GetDogConditionIndex_inline(conditionKind);
     side = 0;
     switch (dog->mLookTurnState) {
-        case 0:
+        case DOG_LOOK_TURN_FRONT:
         case 3:
-        case 4:
+        case DOG_LOOK_TURN_THROUGH_FRONT:
         default:
             roll = PickRandomBelow_inline(2);
             if (roll != 0) {
@@ -260,12 +260,12 @@ void UpdateDogTouchTail(struct DogObject *dog) {
                 side = 0;
             }
             break;
-        case 1:
-        case 5:
+        case DOG_LOOK_TURN_PLUS_SIDE:
+        case DOG_LOOK_TURN_LEAVE_PLUS:
             side = 0;
             break;
-        case 2:
-        case 6:
+        case DOG_LOOK_TURN_MINUS_SIDE:
+        case DOG_LOOK_TURN_LEAVE_MINUS:
             side = 1;
             break;
     }
@@ -289,11 +289,11 @@ void UpdateDogCameraSideWait(struct DogObject *dog) {
     }
     isAnimAtEnd = IsDogAnimAtEnd(dog);
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogPoseState(dog, 0, 0x1ff, isAnimAtEnd);
+    UpdateDogPoseState(dog, DOG_POSE_STAND, 0x1ff, isAnimAtEnd);
 }
 
 void UpdateDogTrickHandstandStart(struct DogObject *dog) {
-    if (ClearDogOtherAction(dog, 1)) {
+    if (ClearDogOtherAction(dog, DOG_POSE_STAND_A)) {
         return;
     }
     if (!IsDogAnimAtEnd(dog)) {
@@ -304,7 +304,7 @@ void UpdateDogTrickHandstandStart(struct DogObject *dog) {
 
 void UpdateDogTrickHandstand(struct DogObject *dog) {
     IncrementDogTrickHeldFrames(dog);
-    if (ClearDogOtherAction(dog, 1)) {
+    if (ClearDogOtherAction(dog, DOG_POSE_STAND_A)) {
         return;
     }
     if (IsDogDoingAnyTrick(dog) && !IsDogDoingTrick(dog, 0x1c)) {
@@ -321,7 +321,7 @@ void UpdateDogTrickHandstandEnd(struct DogObject *dog) {
     s32 fieldMode;
     s32 level;
 
-    if (ClearDogOtherAction(dog, 1)) {
+    if (ClearDogOtherAction(dog, DOG_POSE_STAND_A)) {
         return;
     }
     if (!IsDogAnimAtEnd(dog)) {
@@ -354,7 +354,7 @@ void UpdateDogTrickHandstandEnd(struct DogObject *dog) {
 void UpdateDogTrickStandTurnLeft(struct DogObject *dog) {
     TurnDogFrontAxis(dog, 0x178);
     IncrementDogTrickHeldFrames(dog);
-    if (SetDogPoseActionState(dog, 1)) {
+    if (SetDogPoseActionState(dog, DOG_POSE_STAND_A)) {
         return;
     }
     if (dog->mStateFrames <= 0xc8) {
@@ -366,7 +366,7 @@ void UpdateDogTrickStandTurnLeft(struct DogObject *dog) {
 void UpdateDogTrickStandTurnRight(struct DogObject *dog) {
     TurnDogFrontAxis(dog, 0xfe88);
     IncrementDogTrickHeldFrames(dog);
-    if (SetDogPoseActionState(dog, 1)) {
+    if (SetDogPoseActionState(dog, DOG_POSE_STAND_A)) {
         return;
     }
     if (dog->mStateFrames <= 0xc8) {
@@ -377,7 +377,7 @@ void UpdateDogTrickStandTurnRight(struct DogObject *dog) {
 
 void UpdateDogTrickStandD(struct DogObject *dog) {
     IncrementDogTrickHeldFrames(dog);
-    if (SetDogPoseActionState(dog, 2)) {
+    if (SetDogPoseActionState(dog, DOG_POSE_STAND_B)) {
         return;
     }
     if (dog->mStateFrames <= 0xc8) {

@@ -215,13 +215,13 @@ void UpdateDogEarDragState(struct DogObject *dog, s16 earIndex) {
         dog->mCounters.mTouchMoveLevel--;
     }
     if (dog->mCounters.mTouchMoveLevel != 0) {
-        dog->mWinkKind = 2;
+        dog->mWinkKind = DOG_WINK_C;
         dog->mLookTargetPos = dog->mFaceTargetPos;
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 4);
         SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR,
                        (s16) (gDogBreedParams[dog->mSaveData->mBreed].mEarType + DOG_EAR_ANIM_EARL_A));
     } else {
-        dog->mWinkKind = 0;
+        dog->mWinkKind = DOG_WINK_A;
         dog->mLookTargetPos = gFieldControl->mCamera->mCamera.mPos;
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 0);
         SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);

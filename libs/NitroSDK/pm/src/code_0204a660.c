@@ -35,7 +35,7 @@ void UpdateDogCircleReplyWait(struct DogObject *dog) {
     other = GetDogTargetDog(dog);
     UpdateDogLookAroundDog(dog, other);
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, TRUE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         return;
     }
     if (TrySetDogConditionState(dog, NULL)) {
@@ -54,7 +54,7 @@ void UpdateDogCircleReplyWait(struct DogObject *dog) {
 }
 
 static inline BOOL TryEndDogCircleReply_inline(struct DogObject *dog, struct DogObject *other) {
-    if (TryStartDogAction(dog, 0, TRUE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         return TRUE;
     }
     if (TrySetDogConditionState(dog, NULL)) {
@@ -99,7 +99,7 @@ void UpdateDogCircleReplyCircle(struct DogObject *dog) {
     other = GetDogTargetDog(dog);
     UpdateDogCircleDog(dog, other, TRUE);
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, TRUE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         return;
     }
     if (TrySetDogConditionState(dog, NULL)) {
@@ -130,7 +130,7 @@ void UpdateDogCircleReplyBite(struct DogObject *dog) {
         UpdateDogWalkToTarget(dog, 0x300);
     }
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, TRUE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         return;
     }
     if (TrySetDogConditionState(dog, NULL)) {
@@ -196,7 +196,7 @@ void UpdateDogCallDogFollow(struct DogObject *dog) {
         UpdateDogWalkToTarget(dog, 0x302);
     }
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, TRUE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         isDone = TRUE;
     } else if (TrySetDogConditionState(dog, NULL)) {
         isDone = TRUE;
@@ -223,7 +223,7 @@ void UpdateDogCallReplyWait(struct DogObject *dog) {
     other = GetDogTargetDog(dog);
     UpdateDogLookAroundDog(dog, other);
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, TRUE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         return;
     }
     if (TrySetDogConditionState(dog, NULL)) {
@@ -262,7 +262,7 @@ void UpdateDogCallReplyKeepAway(struct DogObject *dog) {
         UpdateDogWalkToTarget(dog, 0x302);
     }
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, TRUE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         return;
     }
     if (TrySetDogConditionState(dog, NULL)) {
@@ -294,7 +294,7 @@ void UpdateDogCallReplyCall(struct DogObject *dog) {
     other = GetDogTargetDog(dog);
     UpdateDogRandomGesture(dog, other);
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, TRUE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         return;
     }
     if (TrySetDogConditionState(dog, NULL)) {

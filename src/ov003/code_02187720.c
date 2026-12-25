@@ -47,7 +47,7 @@ void UpdateDogTouchWaistSit(struct DogObject *dog) {
     } else {
         dog->mHeadTwistAngle = 0xf000;
     }
-    UpdateDogTouchedPose(dog, 3, 0x1f, dog->mWaistTailOffsetPos, 0x14d2, 2);
+    UpdateDogTouchedPose(dog, DOG_POSE_SIT, 0x1f, dog->mWaistTailOffsetPos, 0x14d2, 2);
 }
 
 void UpdateDogTouchWaistDown(struct DogObject *dog) {
@@ -80,7 +80,7 @@ void UpdateDogTouchWaistDown(struct DogObject *dog) {
     } else {
         dog->mHeadTwistAngle = 0xf000;
     }
-    UpdateDogTouchedPose(dog, 4, 0x1f, dog->mWaistTailOffsetPos, 0x14d2, 2);
+    UpdateDogTouchedPose(dog, DOG_POSE_DOWN, 0x1f, dog->mWaistTailOffsetPos, 0x14d2, 2);
 }
 
 void UpdateDogTouchWaistLieLeft(struct DogObject *dog) {
@@ -90,7 +90,7 @@ void UpdateDogTouchWaistLieLeft(struct DogObject *dog) {
     GetTouchPointFacingCamera(gDogFieldControl, &offset, &dog->mChestPos);
     offsetPtr = &offset;
     VEC_Subtract(offsetPtr, &dog->mChestPos, offsetPtr);
-    UpdateDogTouchedPose(dog, 5, 0x57, dog->mWaistTailOffsetPos, 0x14d2, 2);
+    UpdateDogTouchedPose(dog, DOG_POSE_LIE_L, 0x57, dog->mWaistTailOffsetPos, 0x14d2, 2);
     if (dog->mCounters.mTouchMoveLevel > 0x28) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x74);
         return;
@@ -108,7 +108,7 @@ void UpdateDogTouchWaistLieRight(struct DogObject *dog) {
     GetTouchPointFacingCamera(gDogFieldControl, &offset, &dog->mChestPos);
     offsetPtr = &offset;
     VEC_Subtract(offsetPtr, &dog->mChestPos, offsetPtr);
-    UpdateDogTouchedPose(dog, 6, 0x2f, dog->mWaistTailOffsetPos, 0x14d2, 2);
+    UpdateDogTouchedPose(dog, DOG_POSE_LIE_R, 0x2f, dog->mWaistTailOffsetPos, 0x14d2, 2);
     if (dog->mCounters.mTouchMoveLevel > 0x28) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x75);
         return;
@@ -126,7 +126,7 @@ void UpdateDogTouchWaistBellyUpLeft(struct DogObject *dog) {
     GetTouchPointFacingCamera(gDogFieldControl, &offset, &dog->mChestPos);
     offsetPtr = &offset;
     VEC_Subtract(offsetPtr, &dog->mChestPos, offsetPtr);
-    UpdateDogTouchedPose(dog, 7, 0x7f, dog->mWaistTailOffsetPos, 0x14d2, 2);
+    UpdateDogTouchedPose(dog, DOG_POSE_BELLY_UP_L, 0x7f, dog->mWaistTailOffsetPos, 0x14d2, 2);
     if (dog->mCounters.mTouchMoveLevel > 0x1e) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x18f);
         return;
@@ -144,7 +144,7 @@ void UpdateDogTouchWaistBellyUpRight(struct DogObject *dog) {
     GetTouchPointFacingCamera(gDogFieldControl, &offset, &dog->mChestPos);
     offsetPtr = &offset;
     VEC_Subtract(offsetPtr, &dog->mChestPos, offsetPtr);
-    UpdateDogTouchedPose(dog, 8, 0x7f, dog->mWaistTailOffsetPos, 0x14d2, 2);
+    UpdateDogTouchedPose(dog, DOG_POSE_BELLY_UP_R, 0x7f, dog->mWaistTailOffsetPos, 0x14d2, 2);
     if (dog->mCounters.mTouchMoveLevel > 0x1e) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x190);
         return;
@@ -167,7 +167,7 @@ void UpdateDogEatFromTouch(struct DogObject *dog, s32 pose) {
     isDone = 0;
     if (timer > 0) {
         dog->mStateValue = timer - 1;
-        dog->mWinkKind = 4;
+        dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
         timeLeft = dog->mStateValue;
         if (timeLeft == 0x54 || timeLeft == 0x48 || timeLeft == 0x3c) {
             PlayDogEventSound(&dog->mSound, -2, 0);

@@ -11,28 +11,28 @@ void UpdateDogWaitAfterLearning(struct DogObject *dog) {
     if (dog->mStep > 0x12c) {
         lookMode = dog->mLookMode;
         switch (lookMode) {
-            case 0:
+            case DOG_LOOK_AHEAD:
                 roll = PickRandomBelow_inline(0x3c);
                 if (roll != 0) {
                     if (roll == 1) {
-                        dog->mLookMode = 5;
+                        dog->mLookMode = DOG_LOOK_AT_POINT;
                     }
                 } else {
-                    dog->mLookMode = 3;
+                    dog->mLookMode = DOG_LOOK_AT_CAMERA;
                 }
                 break;
-            case 3:
+            case DOG_LOOK_AT_CAMERA:
                 if (PickRandomBelow_inline(0x64) == 0) {
-                    dog->mLookMode = 0;
+                    dog->mLookMode = DOG_LOOK_AHEAD;
                 }
                 break;
-            case 5:
+            case DOG_LOOK_AT_POINT:
                 source = GetDogWanderPoint();
                 if (source != NULL) {
                     GetWanderPointPos(source, &dog->mLookTargetPos);
                 }
                 if (PickRandomBelow_inline(0x64) == 0) {
-                    dog->mLookMode = 0;
+                    dog->mLookMode = DOG_LOOK_AHEAD;
                 }
                 break;
         }
@@ -40,7 +40,7 @@ void UpdateDogWaitAfterLearning(struct DogObject *dog) {
     if (IsDogDoingTrick(dog, 0x4b)) {
         return;
     }
-    if (!SetDogSubPoseActionState(dog, 0)) {
+    if (!SetDogSubPoseActionState(dog, DOG_SUB_POSE_STAND)) {
         return;
     }
     ClearDogAction(dog);

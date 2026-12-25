@@ -57,6 +57,13 @@
 #include "ov004/code_0216d79c.h"
 #include "ov003/code_02172200.h"
 
+#define DOG_MOUTH_NONE 0
+#define DOG_MOUTH_BREATH_ST 1
+#define DOG_MOUTH_BREATH 2
+#define DOG_MOUTH_BREATH_END 3
+#define DOG_MOUTH_TASTE_A 4
+#define DOG_MOUTH_TASTE_B 5
+
 static inline struct DogObject *GetVoiceDog_inline(s32 i) {
     if (i < 0 || i >= 3) {
         return NULL;
@@ -96,7 +103,7 @@ void UpdateDogWalkAwayFromDog(struct DogObject *dog) {
         UpdateDogWalkToTarget(dog, 0x302);
     }
     UpdateDogLookTarget(dog);
-    if (TryStartDogAction(dog, 0, TRUE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         dog->mOtherDogIndex = -1;
         return;
     }
@@ -121,7 +128,7 @@ void UpdateDogWatchOtherDog(struct DogObject *dog) {
     if (partner != NULL) {
         GetDogHeadPos(partner, &dog->mLookTargetPos);
     }
-    if (TryStartDogAction(dog, 0, TRUE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         dog->mOtherDogIndex = -1;
         return;
     }
@@ -162,7 +169,7 @@ void UpdateDogSideHopAtOtherDog(struct DogObject *dog) {
     if (TryDogHeldItemEvent(dog)) {
         return;
     }
-    if (TryStartDogAction(dog, 0, TRUE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         return;
     }
     if (!shouldReturn) {
@@ -186,7 +193,7 @@ void UpdateDogPushAtOtherDog(struct DogObject *dog) {
     if (TryDogHeldItemEvent(dog)) {
         return;
     }
-    if (TryStartDogAction(dog, 0, TRUE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         return;
     }
     if (!animDone) {
@@ -215,7 +222,7 @@ void UpdateDogFaceOtherDog(struct DogObject *dog) {
     if (TryDogHeldItemEvent(dog)) {
         return;
     }
-    if (TryStartDogAction(dog, 0, TRUE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         return;
     }
     if (!shouldReturn) {
@@ -244,7 +251,7 @@ void UpdateDogFaceOtherDogBow(struct DogObject *dog) {
     if (TryDogHeldItemEvent(dog)) {
         return;
     }
-    if (TryStartDogAction(dog, 0, TRUE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         return;
     }
     if (!shouldReturn) {
@@ -2241,7 +2248,7 @@ void InitOrReleaseDog(struct DogLoader *loader, s32 isRelease) {
         dog->mItemGripFlags = 0;
         dog->mCursorKind = 0;
         dog->mSleepEventCount = 0;
-        dog->mStateLookMode = 0;
+        dog->mStateLookMode = DOG_LOOK_AHEAD;
         for (i = 0; i < 4; i++) {
             dog->mNextAnimIds[i] = DOG_ANIM_ID_UNSET;
             dog->mLoadingAnimIds[i] = DOG_ANIM_ID_UNSET;
@@ -2261,22 +2268,22 @@ void InitOrReleaseDog(struct DogLoader *loader, s32 isRelease) {
         dog->mBaseAnimId = DOG_ANIM_WAIT_A;
         dog->mPendingMouthAnimId = DOG_MOUTH_ANIM_NONE;
         dog->mIsMouthAnimPending = FALSE;
-        if (dog->mLookMode != 0 && (u32) ((s8) (dog->mConditionKind - 4) & 0xff) <= 1) {
-            dog->mLookMode = 1;
+        if (dog->mLookMode != DOG_LOOK_AHEAD && (u32) ((s8) (dog->mConditionKind - 4) & 0xff) <= 1) {
+            dog->mLookMode = DOG_LOOK_AHEAD_SLOW;
         } else {
-            dog->mLookMode = 0;
+            dog->mLookMode = DOG_LOOK_AHEAD;
         }
-        dog->mLookTurnState = 0;
+        dog->mLookTurnState = DOG_LOOK_TURN_FRONT;
         dog->mLookSide = 0;
-        dog->mSwingKind = 0;
+        dog->mSwingKind = DOG_SWING_NONE;
         dog->mTailMode = FALSE;
         dog->mTailPoseIndex = 0;
         dog->mPrevTailPoseIndex = 0;
         dog->mIsYawSet = FALSE;
-        dog->mWinkKind = 0;
-        dog->mMouthKind = 0;
-        dog->mOrientMode = 0;
-        dog->mPrevOrientMode = 0;
+        dog->mWinkKind = DOG_WINK_A;
+        dog->mMouthKind = DOG_MOUTH_NONE;
+        dog->mOrientMode = DOG_ORIENT_UPRIGHT;
+        dog->mPrevOrientMode = DOG_ORIENT_UPRIGHT;
         dog->mWalkStopKind = 0;
         dog->mAction = 0x6f;
         dog->mActionVariant = 0;
@@ -2340,7 +2347,7 @@ void InitOrReleaseDog(struct DogLoader *loader, s32 isRelease) {
         SetVec3_inline(&dog->mInverseModelMtx.mRows[3], -dog->mModelObject.mPos.x, -dog->mModelObject.mPos.y,
                        -dog->mModelObject.mPos.z);
         dog->mMoveState = 1;
-        dog->mTurnKind = 0;
+        dog->mTurnKind = DOG_TURN_NONE;
         dog->mSpeed = 0;
         dog->mTurnSpeed = 0;
         dog->mTurnFactor = 0;
@@ -2471,7 +2478,7 @@ void InitOrReleaseDog(struct DogLoader *loader, s32 isRelease) {
         MTX_Identity43_(&dog->mWaistJointMtx);
         for (side = 0; side < 2; side++) {
             dog->mEarDragModes[side] = 0;
-            dog->mAimModes[side] = 0;
+            dog->mAimModes[side] = DOG_AIM_NONE;
             dog->mEarDragBlends[side] = 0x1000;
             dog->mAimBlends[side] = 0x1000;
             dog->mAimFirstBlends[side] = 0x1000;
@@ -2993,7 +3000,7 @@ void UpdateDogShadow(struct DogShadow *shadow) {
         shadow->mModelObject.mScale.x = shadowScale;
         shadow->mModelObject.mScale.y = shadowScale;
         shadow->mModelObject.mScale.z = shadowScale;
-        if (dog->mOrientMode != 0 || dog->mOrientBlend < 0x1000) {
+        if (dog->mOrientMode != DOG_ORIENT_UPRIGHT || dog->mOrientBlend < 0x1000) {
             isLevel = TRUE;
         }
         if (isLevel) {
@@ -4015,13 +4022,13 @@ void EnterChangedDogState(struct DogObject *dog) {
     dog->mNextAnimIds[3] = DOG_EAR_ANIM_NONE;
     dog->mEarDragModes[0] = 0;
     dog->mEarDragModes[1] = 0;
-    dog->mAimModes[0] = 0;
-    dog->mAimModes[1] = 0;
-    dog->mLookMode = 0;
-    dog->mWinkKind = 0;
-    dog->mSwingKind = 0;
+    dog->mAimModes[0] = DOG_AIM_NONE;
+    dog->mAimModes[1] = DOG_AIM_NONE;
+    dog->mLookMode = DOG_LOOK_AHEAD;
+    dog->mWinkKind = DOG_WINK_A;
+    dog->mSwingKind = DOG_SWING_NONE;
     dog->mTailMode = FALSE;
-    dog->mOrientMode = 0;
+    dog->mOrientMode = DOG_ORIENT_UPRIGHT;
     dog->mHeadTwistAngle = 0;
     dog->mGravity = -0x148;
     dog->mIsDecayForced = FALSE;
@@ -4769,7 +4776,7 @@ void PlayDogAnimWithVariants(struct DogObject *dog, s32 slot, s32 animId, s32 fi
 }
 
 void SetDogFaceForCondition0(struct DogObject *dog) {
-    dog->mWinkKind = 0;
+    dog->mWinkKind = DOG_WINK_A;
     PlayDogAnimWithVariants(dog, 2, DOG_MOUTH_ANIM_NONE, DOG_MOUTH_ANIM_MOUTH_D, DOG_MOUTH_ANIM_MOUTH_B, 0x64);
 }
 
@@ -4777,30 +4784,30 @@ void SetDogFaceForCondition1(void *dogObject) {
     struct DogObject *dog;
 
     dog = dogObject;
-    dog->mWinkKind = 0;
+    dog->mWinkKind = DOG_WINK_A;
     PlayDogAnimWithVariants(dogObject, 2, DOG_MOUTH_ANIM_MOUTH_C_OTHER_COPY, DOG_MOUTH_ANIM_MOUTH_E,
                             DOG_MOUTH_ANIM_BOW_C, 0x64);
 }
 
 void SetDogFaceForCondition2(struct DogObject *dog) {
-    dog->mWinkKind = 1;
+    dog->mWinkKind = DOG_WINK_B;
     PlayDogAnimWithVariants(dog, 2, DOG_MOUTH_ANIM_WAIT_A, DOG_MOUTH_ANIM_RES_A, DOG_MOUTH_ANIM_MOUTH_C_OTHER_COPY,
                             0x64);
 }
 
 void SetDogFaceForCondition3(struct DogObject *dog) {
-    dog->mWinkKind = 2;
+    dog->mWinkKind = DOG_WINK_C;
     PlayDogAnimWithVariants(dog, 2, DOG_MOUTH_ANIM_WAIT_A, DOG_MOUTH_ANIM_BOW_D, DOG_MOUTH_ANIM_MOUTH_B,
                             gDogCondition3Odds[dog->mCurrentKind]);
 }
 
 void SetDogFaceForCondition4(struct DogObject *dog) {
-    dog->mWinkKind = 2;
+    dog->mWinkKind = DOG_WINK_C;
     PlayDogAnimWithVariants(dog, 2, DOG_MOUTH_ANIM_MOUTH_C, DOG_MOUTH_ANIM_MOUTH_D, DOG_MOUTH_ANIM_WAIT_A, 0xc8);
 }
 
 void SetDogFaceForCondition5(struct DogObject *dog) {
-    dog->mWinkKind = 5;
+    dog->mWinkKind = DOG_WINK_D;
     PlayDogAnimWithVariants(dog, 2, DOG_MOUTH_ANIM_MOUTH_B_SILENT, DOG_MOUTH_ANIM_WAIT_A, DOG_MOUTH_ANIM_MOUTH_D,
                             0x12c);
 }
@@ -5007,10 +5014,10 @@ void TurnDogTowardPos(struct DogObject *dog, Vec3 *pos, s32 *outTurnAngle, s32 *
             }
             if (sideDot > 0x80) {
                 dog->mTurnAnimOffset = gDogMainAnims[dog->mNextAnimIds[0]].mTurnAnimPair << 1;
-                dog->mTurnKind = 1;
+                dog->mTurnKind = DOG_TURN_PLUS_SIDE;
             } else {
                 dog->mTurnAnimOffset = 0;
-                dog->mTurnKind = 0;
+                dog->mTurnKind = DOG_TURN_NONE;
             }
         } else {
             *outOnSideAxis = FALSE;
@@ -5020,10 +5027,10 @@ void TurnDogTowardPos(struct DogObject *dog, Vec3 *pos, s32 *outTurnAngle, s32 *
             }
             if (sideDot < -0x80) {
                 dog->mTurnAnimOffset = (gDogMainAnims[dog->mNextAnimIds[0]].mTurnAnimPair << 1) + 1;
-                dog->mTurnKind = 2;
+                dog->mTurnKind = DOG_TURN_MINUS_SIDE;
             } else {
                 dog->mTurnAnimOffset = 0;
-                dog->mTurnKind = 0;
+                dog->mTurnKind = DOG_TURN_NONE;
             }
         }
         aheadFront = &dog->mFrontAxis;
@@ -5048,7 +5055,7 @@ void TurnDogTowardPos(struct DogObject *dog, Vec3 *pos, s32 *outTurnAngle, s32 *
                       &dog->mFrontAxis);
         *outTurnAngle = dog->mCurrentTurnSpeed * -0x24;
         dog->mTurnAnimOffset = gDogMainAnims[dog->mNextAnimIds[0]].mTurnAnimPair << 1;
-        dog->mTurnKind = 3;
+        dog->mTurnKind = DOG_TURN_BACK_PLUS_SIDE;
         return;
     }
     *outOnSideAxis = FALSE;
@@ -5062,7 +5069,7 @@ void TurnDogTowardPos(struct DogObject *dog, Vec3 *pos, s32 *outTurnAngle, s32 *
     AddScaledVec3(MUL_FIXED12_ROUNDED(negativeSpeed, negativeFactor), &dog->mSideAxis, negativeFront, negativeFront);
     *outTurnAngle = dog->mCurrentTurnSpeed * 0x24;
     dog->mTurnAnimOffset = (gDogMainAnims[dog->mNextAnimIds[0]].mTurnAnimPair << 1) + 1;
-    dog->mTurnKind = 4;
+    dog->mTurnKind = DOG_TURN_BACK_MINUS_SIDE;
 }
 
 static inline s32 GetSizeClass(s32 size) {
@@ -5676,7 +5683,7 @@ s32 UpdateDogWalkToTarget(struct DogObject *dog, s32 flags) {
             }
             if (distanceSq > dog->mSaveData->mBodySize << 1) {
                 dog->mMoveState = 1;
-                dog->mTurnKind = 5;
+                dog->mTurnKind = DOG_TURN_START_OR_STOP;
                 startAnim = dog->mBaseAnimId;
                 if (startAnim >= DOG_ANIM_WALK_A && startAnim <= DOG_ANIM_RUN_C) {
                     dog->mNextAnimIds[0] = startAnim;
@@ -5785,7 +5792,7 @@ s32 UpdateDogWalkToTarget(struct DogObject *dog, s32 flags) {
             }
             if (distanceSq < dog->mSaveData->mBodySize) {
                 dog->mMoveState = 0;
-                dog->mTurnKind = 5;
+                dog->mTurnKind = DOG_TURN_START_OR_STOP;
                 if (isGait) {
                     dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
                     dog->mSpeed = 0;
@@ -5855,7 +5862,7 @@ s32 AccelerateDogToTarget(void *dogObject, s32 flags, s32 speedLevel) {
     switch (dog->mMoveState) {
         case 0:
             dog->mMoveState = 1;
-            dog->mTurnKind = 5;
+            dog->mTurnKind = DOG_TURN_START_OR_STOP;
             break;
         case 1:
             if (flags & 0x80) {
@@ -6077,7 +6084,7 @@ void UpdateDogLookDirection(struct DogObject *dog) {
     headAxis.x = mtx.mRows[0].x;
     headAxis.y = axisY;
     headAxis.z = axisZ;
-    if (dog->mLookMode >= 0xa) {
+    if (dog->mLookMode >= DOG_LOOK_TWIST) {
         dog->mLookSide = 0;
     } else {
         dog->mLookSide = GetFrontOrSideSector(&toTarget, &dog->mFrontAxis, &dog->mSideAxis);
@@ -6089,25 +6096,25 @@ void UpdateDogLookDirection(struct DogObject *dog) {
         case 0:
             frontState = dog->mLookTurnState;
             switch (frontState) {
-                case 1:
-                    dog->mLookTurnState = 5;
+                case DOG_LOOK_TURN_PLUS_SIDE:
+                    dog->mLookTurnState = DOG_LOOK_TURN_LEAVE_PLUS;
                     return;
-                case 2:
-                    dog->mLookTurnState = 6;
+                case DOG_LOOK_TURN_MINUS_SIDE:
+                    dog->mLookTurnState = DOG_LOOK_TURN_LEAVE_MINUS;
                     return;
-                case 4:
+                case DOG_LOOK_TURN_THROUGH_FRONT:
                     if (GetFourWaySector(&headAxis, &dog->mFrontAxis, &dog->mSideAxis) == 0) {
-                        dog->mLookTurnState = 0;
+                        dog->mLookTurnState = DOG_LOOK_TURN_FRONT;
                     }
                     return;
-                case 0:
+                case DOG_LOOK_TURN_FRONT:
                 case 3:
                 default:
                     break;
-                case 5:
-                case 6:
+                case DOG_LOOK_TURN_LEAVE_PLUS:
+                case DOG_LOOK_TURN_LEAVE_MINUS:
                     if (VEC_DotProduct(&headAxis, &dog->mFrontAxis) > 0) {
-                        dog->mLookTurnState = 4;
+                        dog->mLookTurnState = DOG_LOOK_TURN_THROUGH_FRONT;
                     }
                     return;
             }
@@ -6115,26 +6122,26 @@ void UpdateDogLookDirection(struct DogObject *dog) {
         case 1:
             positiveState = dog->mLookTurnState;
             switch (positiveState) {
-                case 0:
-                    dog->mLookTurnState = 4;
+                case DOG_LOOK_TURN_FRONT:
+                    dog->mLookTurnState = DOG_LOOK_TURN_THROUGH_FRONT;
                     return;
-                case 2:
-                    dog->mLookTurnState = 6;
+                case DOG_LOOK_TURN_MINUS_SIDE:
+                    dog->mLookTurnState = DOG_LOOK_TURN_LEAVE_MINUS;
                     return;
-                case 4:
+                case DOG_LOOK_TURN_THROUGH_FRONT:
                     if (VEC_DotProduct(&headAxis, &dog->mSideAxis) > 0) {
-                        dog->mLookTurnState = 1;
+                        dog->mLookTurnState = DOG_LOOK_TURN_PLUS_SIDE;
                     }
                     return;
-                case 5:
-                    dog->mLookTurnState = 1;
+                case DOG_LOOK_TURN_LEAVE_PLUS:
+                    dog->mLookTurnState = DOG_LOOK_TURN_PLUS_SIDE;
                     return;
-                case 6:
+                case DOG_LOOK_TURN_LEAVE_MINUS:
                     if (GetFourWaySector(&headAxis, &dog->mFrontAxis, &dog->mSideAxis) == 0) {
-                        dog->mLookTurnState = 4;
+                        dog->mLookTurnState = DOG_LOOK_TURN_THROUGH_FRONT;
                     }
                     return;
-                case 1:
+                case DOG_LOOK_TURN_PLUS_SIDE:
                 case 3:
                 default:
                     break;
@@ -6143,26 +6150,26 @@ void UpdateDogLookDirection(struct DogObject *dog) {
         case 2:
             negativeState = dog->mLookTurnState;
             switch (negativeState) {
-                case 0:
-                    dog->mLookTurnState = 4;
+                case DOG_LOOK_TURN_FRONT:
+                    dog->mLookTurnState = DOG_LOOK_TURN_THROUGH_FRONT;
                     return;
-                case 1:
-                    dog->mLookTurnState = 5;
+                case DOG_LOOK_TURN_PLUS_SIDE:
+                    dog->mLookTurnState = DOG_LOOK_TURN_LEAVE_PLUS;
                     return;
-                case 4:
+                case DOG_LOOK_TURN_THROUGH_FRONT:
                     if (VEC_DotProduct(&headAxis, &dog->mSideAxis) < 0) {
-                        dog->mLookTurnState = 2;
+                        dog->mLookTurnState = DOG_LOOK_TURN_MINUS_SIDE;
                     }
                     return;
-                case 5:
+                case DOG_LOOK_TURN_LEAVE_PLUS:
                     if (GetFourWaySector(&headAxis, &dog->mFrontAxis, &dog->mSideAxis) == 0) {
-                        dog->mLookTurnState = 4;
+                        dog->mLookTurnState = DOG_LOOK_TURN_THROUGH_FRONT;
                     }
                     return;
-                case 6:
-                    dog->mLookTurnState = 2;
+                case DOG_LOOK_TURN_LEAVE_MINUS:
+                    dog->mLookTurnState = DOG_LOOK_TURN_MINUS_SIDE;
                     return;
-                case 2:
+                case DOG_LOOK_TURN_MINUS_SIDE:
                 case 3:
                 default:
                     return;
@@ -6517,7 +6524,7 @@ void UpdateDogTarget(struct DogObject *dog, BOOL setLook) {
     if (dog->mTargetId != -1) {
         dog->mLookMode = dog->mStateLookMode;
     } else {
-        dog->mLookMode = 0;
+        dog->mLookMode = DOG_LOOK_AHEAD;
     }
 }
 
@@ -6588,7 +6595,7 @@ void UpdateDogLookTarget(struct DogObject *dog) {
     if (dog->mTargetId != -1) {
         dog->mLookMode = dog->mStateLookMode;
     } else {
-        dog->mLookMode = 0;
+        dog->mLookMode = DOG_LOOK_AHEAD;
     }
     dog->mTargetId = oldTarget;
 }
@@ -7308,7 +7315,7 @@ void SetDogLookTargetPair(struct DogObject *dog) {
     MtxFx43 nodeMtx;
 
     if ((dog->mConditionKind == 2 || dog->mState == DOG_STATE_AGILITY_SEESAW_CROSS) &&
-        ((value = dog->mLookTurnState) == 0 || value == 4)) {
+        ((value = dog->mLookTurnState) == 0 || value == DOG_LOOK_TURN_THROUGH_FRONT)) {
         AddScaledVec3(0x8000, &dog->mFrontAxis, &dog->mLookTargetPos, &dog->mNeckLookPos);
         frontPoint = &dog->mNeckLookPos;
         AddScaledVec3(-0x8000, &dog->mUpAxis, frontPoint, frontPoint);
@@ -9545,7 +9552,7 @@ BOOL PickDogRubState(struct DogObject *dog, s32 pose) {
         return FALSE;
     }
     switch (pose) {
-        case 0:
+        case DOG_POSE_STAND:
             switch (PickRandomBelow_inline(4)) {
                 case 0:
                     dog->mState = DOG_STATE_MOVE_ASIDE_RIGHT;
@@ -9565,16 +9572,16 @@ BOOL PickDogRubState(struct DogObject *dog, s32 pose) {
                     return TRUE;
             }
             break;
-        case 1:
+        case DOG_POSE_STAND_A:
             dog->mState = DOG_STATE_STAND_A_TO_UNTOUCHED_STAND;
             return TRUE;
-        case 2:
+        case DOG_POSE_STAND_B:
             dog->mState = DOG_STATE_STAND_B_TO_UNTOUCHED_STAND;
             return TRUE;
-        case 3:
+        case DOG_POSE_SIT:
             dog->mState = DOG_STATE_SIT_TO_UNTOUCHED_DOWN;
             return TRUE;
-        case 4:
+        case DOG_POSE_DOWN:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
                     dog->mState = DOG_STATE_DOWN_TO_UNTOUCHED_LIE_LEFT;
@@ -9584,15 +9591,15 @@ BOOL PickDogRubState(struct DogObject *dog, s32 pose) {
                     return TRUE;
             }
             break;
-        case 5:
+        case DOG_POSE_LIE_L:
             dog->mState = DOG_STATE_LIE_LEFT_TO_UNTOUCHED_BELLY_UP_LEFT;
             return TRUE;
-        case 6:
+        case DOG_POSE_LIE_R:
             dog->mState = DOG_STATE_LIE_RIGHT_TO_UNTOUCHED_BELLY_UP_RIGHT;
             return TRUE;
-        case 7:
+        case DOG_POSE_BELLY_UP_L:
             return FALSE;
-        case 8:
+        case DOG_POSE_BELLY_UP_R:
             return FALSE;
     }
     return FALSE;
@@ -9603,7 +9610,7 @@ BOOL PickDogCondition45RubState(struct DogObject *dog, s32 pose) {
         return FALSE;
     }
     switch (pose) {
-        case 0:
+        case DOG_POSE_STAND:
             dog->mState = DOG_STATE_FRONT_ROW_WAIT;
             if (CanLeadPullDog_inline(dog)) {
                 dog->mActionPending = FALSE;
@@ -9612,16 +9619,16 @@ BOOL PickDogCondition45RubState(struct DogObject *dog, s32 pose) {
                 dog->mActionVariant = 4;
             }
             return TRUE;
-        case 1:
+        case DOG_POSE_STAND_A:
             dog->mState = DOG_STATE_STAND_A_TO_UNTOUCHED_STAND;
             return TRUE;
-        case 2:
+        case DOG_POSE_STAND_B:
             dog->mState = DOG_STATE_STAND_B_TO_UNTOUCHED_STAND;
             return TRUE;
-        case 3:
+        case DOG_POSE_SIT:
             dog->mState = DOG_STATE_SIT_TO_UNTOUCHED_DOWN;
             return TRUE;
-        case 4:
+        case DOG_POSE_DOWN:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
                     dog->mState = DOG_STATE_DOWN_TO_UNTOUCHED_LIE_LEFT;
@@ -9631,14 +9638,14 @@ BOOL PickDogCondition45RubState(struct DogObject *dog, s32 pose) {
                     return TRUE;
             }
             break;
-        case 5:
+        case DOG_POSE_LIE_L:
             return FALSE;
-        case 6:
+        case DOG_POSE_LIE_R:
             return FALSE;
-        case 7:
+        case DOG_POSE_BELLY_UP_L:
             dog->mState = DOG_STATE_BELLY_UP_LEFT_TO_UNTOUCHED_LIE_LEFT;
             return TRUE;
-        case 8:
+        case DOG_POSE_BELLY_UP_R:
             dog->mState = DOG_STATE_BELLY_UP_RIGHT_TO_UNTOUCHED_LIE_RIGHT;
             return TRUE;
     }
@@ -9699,7 +9706,7 @@ static inline void SetDogSwipeAction(struct DogObject *dog, s32 variant) {
 
 BOOL PickDogSwipeState(struct DogObject *dog, s32 pose, u32 angle) {
     switch (pose) {
-        case 0:
+        case DOG_POSE_STAND:
             if (angle > 0x3000 && angle <= 0x5000) {
                 if (gFieldSetup->mMode == 0x11 && dog->mSaveData->mSettleProgress == 4) {
                     dog->mState = DOG_STATE_REFUSE_LEFT_STAND;
@@ -9756,7 +9763,7 @@ BOOL PickDogSwipeState(struct DogObject *dog, s32 pose, u32 angle) {
                 return TRUE;
             }
             return FALSE;
-        case 1:
+        case DOG_POSE_STAND_A:
             if (angle > 0x3000 && angle <= 0x7000) {
                 dog->mState = DOG_STATE_STAND_LEFT_TO_UNTOUCHED_STAND;
                 return TRUE;
@@ -9771,10 +9778,10 @@ BOOL PickDogSwipeState(struct DogObject *dog, s32 pose, u32 angle) {
             }
             dog->mState = DOG_STATE_REFUSE_F_STAND_A;
             return TRUE;
-        case 2:
+        case DOG_POSE_STAND_B:
             dog->mState = DOG_STATE_STAND_B_TO_UNTOUCHED_STAND;
             return TRUE;
-        case 3:
+        case DOG_POSE_SIT:
             if (angle > 0x3000 && angle <= 0x7000) {
                 if (gFieldSetup->mMode == 0x11 && dog->mSaveData->mSettleProgress == 4) {
                     dog->mState = DOG_STATE_REFUSE_LEFT_SIT;
@@ -9808,7 +9815,7 @@ BOOL PickDogSwipeState(struct DogObject *dog, s32 pose, u32 angle) {
                 return TRUE;
             }
             return FALSE;
-        case 4:
+        case DOG_POSE_DOWN:
             if (angle > 0x3000 && angle <= 0x7000) {
                 dog->mState = DOG_STATE_DOWN_TO_UNTOUCHED_LIE_LEFT;
                 return TRUE;
@@ -9825,7 +9832,7 @@ BOOL PickDogSwipeState(struct DogObject *dog, s32 pose, u32 angle) {
                 return TRUE;
             }
             return FALSE;
-        case 5:
+        case DOG_POSE_LIE_L:
             if (angle > 0x3000 && angle <= 0x9000) {
                 return FALSE;
             }
@@ -9841,7 +9848,7 @@ BOOL PickDogSwipeState(struct DogObject *dog, s32 pose, u32 angle) {
                 return TRUE;
             }
             return FALSE;
-        case 6:
+        case DOG_POSE_LIE_R:
             if (angle > 0x2000 && angle <= 0x7000) {
                 if (dog->mConditionKind != 5) {
                     dog->mState = DOG_STATE_LIE_RIGHT_TO_UNTOUCHED_DOWN;
@@ -9857,7 +9864,7 @@ BOOL PickDogSwipeState(struct DogObject *dog, s32 pose, u32 angle) {
                 return TRUE;
             }
             return FALSE;
-        case 7:
+        case DOG_POSE_BELLY_UP_L:
             if (angle > 0x2000 && angle <= 0x8000) {
                 return FALSE;
             }
@@ -9867,7 +9874,7 @@ BOOL PickDogSwipeState(struct DogObject *dog, s32 pose, u32 angle) {
             }
             dog->mState = DOG_STATE_BELLY_UP_LEFT_TO_VIEW_SPOT_B;
             return TRUE;
-        case 8:
+        case DOG_POSE_BELLY_UP_R:
             if (angle > 0x3000 && angle <= 0x8000) {
                 dog->mState = DOG_STATE_BELLY_UP_RIGHT_TO_UNTOUCHED_LIE_RIGHT;
                 return TRUE;
@@ -9883,7 +9890,7 @@ BOOL PickDogSwipeState(struct DogObject *dog, s32 pose, u32 angle) {
 
 s32 GetSwipeSector(s32 pose, u32 angle) {
     switch (pose) {
-        case 0:
+        case DOG_POSE_STAND:
             if (angle > 0x3000 && angle <= 0x5000) {
                 return 3;
             }
@@ -9894,7 +9901,7 @@ s32 GetSwipeSector(s32 pose, u32 angle) {
                 return 4;
             }
             return 1;
-        case 1:
+        case DOG_POSE_STAND_A:
             if (angle > 0x3000 && angle <= 0x5000) {
                 return 3;
             }
@@ -9905,9 +9912,9 @@ s32 GetSwipeSector(s32 pose, u32 angle) {
                 return 4;
             }
             return 1;
-        case 2:
+        case DOG_POSE_STAND_B:
             return 0;
-        case 3:
+        case DOG_POSE_SIT:
             if (angle > 0x4000 && angle <= 0x7000) {
                 return 3;
             }
@@ -9918,7 +9925,7 @@ s32 GetSwipeSector(s32 pose, u32 angle) {
                 return 4;
             }
             return 1;
-        case 4:
+        case DOG_POSE_DOWN:
             if (angle > 0x3000 && angle <= 0x7000) {
                 return 3;
             }
@@ -9929,7 +9936,7 @@ s32 GetSwipeSector(s32 pose, u32 angle) {
                 return 4;
             }
             return 1;
-        case 5:
+        case DOG_POSE_LIE_L:
             if (angle != 0 && angle <= 0x3000) {
                 return 3;
             }
@@ -9940,7 +9947,7 @@ s32 GetSwipeSector(s32 pose, u32 angle) {
                 return 4;
             }
             return 1;
-        case 6:
+        case DOG_POSE_LIE_R:
             if (angle != 0 && angle <= 0x2000) {
                 return 1;
             }
@@ -9951,9 +9958,9 @@ s32 GetSwipeSector(s32 pose, u32 angle) {
                 return 0;
             }
             return 4;
-        case 7:
+        case DOG_POSE_BELLY_UP_L:
             return 0;
-        case 8:
+        case DOG_POSE_BELLY_UP_R:
             return 0;
         default:
             return 0;
@@ -10133,26 +10140,26 @@ static inline void RequestSubPoseCamera(struct DogObject *dog, s32 pose) {
         return;
     }
     switch (pose) {
-        case 0:
-        case 3:
+        case DOG_POSE_STAND:
+        case DOG_POSE_SIT:
         default:
             RequestCameraView(5, dogIndex);
             break;
-        case 1:
+        case DOG_POSE_STAND_A:
             if (dog->mCandidateTrickIdU == 0x1c) {
                 RequestCameraView(0xb, dogIndex);
             } else {
                 RequestCameraView(7, dogIndex);
             }
             break;
-        case 2:
+        case DOG_POSE_STAND_B:
             RequestCameraView(9, dogIndex);
             break;
-        case 4:
-        case 5:
-        case 6:
-        case 7:
-        case 8:
+        case DOG_POSE_DOWN:
+        case DOG_POSE_LIE_L:
+        case DOG_POSE_LIE_R:
+        case DOG_POSE_BELLY_UP_L:
+        case DOG_POSE_BELLY_UP_R:
             RequestCameraView(0xd, dogIndex);
             break;
     }
@@ -10226,8 +10233,8 @@ void RequestDogPoseCamera(struct DogObject *dog, s32 pose) {
         return;
     }
     switch (pose) {
-        case 0:
-        case 3:
+        case DOG_POSE_STAND:
+        case DOG_POSE_SIT:
         default:
             if (dogIndex == gDogManager->mFocusDogIndex) {
                 RequestCameraView(3, dogIndex);
@@ -10235,17 +10242,17 @@ void RequestDogPoseCamera(struct DogObject *dog, s32 pose) {
                 RequestCameraView(2, dogIndex);
             }
             break;
-        case 1:
+        case DOG_POSE_STAND_A:
             RequestCameraView(6, dogIndex);
             break;
-        case 2:
+        case DOG_POSE_STAND_B:
             RequestCameraView(8, dogIndex);
             break;
-        case 4:
-        case 5:
-        case 6:
-        case 7:
-        case 8:
+        case DOG_POSE_DOWN:
+        case DOG_POSE_LIE_L:
+        case DOG_POSE_LIE_R:
+        case DOG_POSE_BELLY_UP_L:
+        case DOG_POSE_BELLY_UP_R:
             RequestCameraView(0xc, dogIndex);
             break;
     }
@@ -10266,26 +10273,26 @@ void RequestDogActionCamera(struct DogObject *dog, s32 pose) {
         return;
     }
     switch (pose) {
-        case 0:
-        case 3:
+        case DOG_POSE_STAND:
+        case DOG_POSE_SIT:
         default:
             RequestCameraView(5, dogIndex);
             break;
-        case 1:
+        case DOG_POSE_STAND_A:
             if (dog->mCandidateTrickIdU == 0x1c) {
                 RequestCameraView(0xb, dogIndex);
             } else {
                 RequestCameraView(7, dogIndex);
             }
             break;
-        case 2:
+        case DOG_POSE_STAND_B:
             RequestCameraView(9, dogIndex);
             break;
-        case 4:
-        case 5:
-        case 6:
-        case 7:
-        case 8:
+        case DOG_POSE_DOWN:
+        case DOG_POSE_LIE_L:
+        case DOG_POSE_LIE_R:
+        case DOG_POSE_BELLY_UP_L:
+        case DOG_POSE_BELLY_UP_R:
             RequestCameraView(0xd, dogIndex);
             break;
     }
@@ -10567,21 +10574,21 @@ static inline void RequestAction4PoseCamera_inline(struct DogObject *dog, s32 po
             default:
                 RequestCameraView(5, dogIndex);
                 break;
-            case 1:
+            case DOG_POSE_STAND_A:
                 if (dog->mCandidateTrickIdU == 0x1c) {
                     RequestCameraView(0xb, dogIndex);
                 } else {
                     RequestCameraView(7, dogIndex);
                 }
                 break;
-            case 2:
+            case DOG_POSE_STAND_B:
                 RequestCameraView(9, dogIndex);
                 break;
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-            case 8:
+            case DOG_POSE_DOWN:
+            case DOG_POSE_LIE_L:
+            case DOG_POSE_LIE_R:
+            case DOG_POSE_BELLY_UP_L:
+            case DOG_POSE_BELLY_UP_R:
                 RequestCameraView(0xd, dogIndex);
                 break;
         }
@@ -10670,16 +10677,16 @@ BOOL ClearDogOtherActionEx(struct DogObject *dog, s32 pose, BOOL giveState) {
             RequestAction4PoseCamera_inline(dog, pose);
             if (giveState) {
                 switch (pose) {
-                    case 6:
+                    case DOG_POSE_LIE_R:
                         dog->mState = DOG_STATE_LIE_LEFT_TO_UNTOUCHED_BELLY_UP_LEFT;
                         break;
-                    case 5:
+                    case DOG_POSE_LIE_L:
                         dog->mState = DOG_STATE_LIE_RIGHT_TO_UNTOUCHED_BELLY_UP_RIGHT;
                         break;
-                    case 8:
+                    case DOG_POSE_BELLY_UP_R:
                         dog->mState = DOG_STATE_BELLY_UP_LEFT_TO_UNTOUCHED_LIE_LEFT;
                         break;
-                    case 7:
+                    case DOG_POSE_BELLY_UP_L:
                         dog->mState = DOG_STATE_BELLY_UP_RIGHT_TO_UNTOUCHED_LIE_RIGHT;
                         break;
                 }
@@ -10690,16 +10697,16 @@ BOOL ClearDogOtherActionEx(struct DogObject *dog, s32 pose, BOOL giveState) {
             if (IsDogTrickAction_inline(dog)) {
                 if (giveState) {
                     switch (pose) {
-                        case 6:
+                        case DOG_POSE_LIE_R:
                             dog->mState = DOG_STATE_LIE_LEFT_TO_UNTOUCHED_BELLY_UP_LEFT;
                             break;
-                        case 5:
+                        case DOG_POSE_LIE_L:
                             dog->mState = DOG_STATE_LIE_RIGHT_TO_UNTOUCHED_BELLY_UP_RIGHT;
                             break;
-                        case 8:
+                        case DOG_POSE_BELLY_UP_R:
                             dog->mState = DOG_STATE_BELLY_UP_LEFT_TO_UNTOUCHED_LIE_LEFT;
                             break;
-                        case 7:
+                        case DOG_POSE_BELLY_UP_L:
                             dog->mState = DOG_STATE_BELLY_UP_RIGHT_TO_UNTOUCHED_LIE_RIGHT;
                             break;
                     }
@@ -10713,7 +10720,7 @@ BOOL ClearDogOtherActionEx(struct DogObject *dog, s32 pose, BOOL giveState) {
 }
 
 void ResetDogLook(struct DogObject *dog) {
-    dog->mLookMode = 0;
+    dog->mLookMode = DOG_LOOK_AHEAD;
     dog->mHeadTwistAngle = 0;
     dog->mTwistBlend = 0x1000;
     dog->mLookBlend = 0x1000;
@@ -11526,7 +11533,7 @@ BOOL TryStartDogTouchState(struct DogObject *dog, s32 stateBase, s32 pressMask, 
         if (dogIndex == GetSelectedDogIndex() && dogIndex == gDogManager->mFocusDogIndex) {
             turnSide = 7;
             quadrant = 7;
-            if (stateBase == 0) {
+            if (stateBase == DOG_POSE_STAND) {
                 zAxisY = NNS_G3dGlb.mCameraMtx.mRows[1].z;
                 zAxisZ = NNS_G3dGlb.mCameraMtx.mRows[2].z;
                 cameraZAxis.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
@@ -12037,7 +12044,7 @@ BOOL TryStartDogAction(void *object, s32 subPose, BOOL canStart) {
         return FALSE;
     }
     if (dog->mActionPending) {
-        if (subPose == 0xf) {
+        if (subPose == DOG_SUB_POSE_CHECK_ONLY) {
             return TRUE;
         }
         if (dog->mConditionKind == 5 && dog->mAction == -1) {
@@ -14055,7 +14062,7 @@ void UpdateDogCollisions(void) {
                         dog->mCollisionFlags |= 0x20000000;
                         dog->mCollisionFlags |= 0x40000000;
                         dog->mCollisionFlags |= 0x10000000;
-                        dog->mOrientMode = 3;
+                        dog->mOrientMode = DOG_ORIENT_UP_AXIS;
                         dog->mEventValue = (s16) seesaw->mParam;
                         SetVec3_inline(&dog->mOrientTarget, seesawMtx->mRows[1].x, seesawMtx->mRows[1].y,
                                        seesawMtx->mRows[1].z);
@@ -14063,10 +14070,10 @@ void UpdateDogCollisions(void) {
                     case 2:
                         dog->mCollisionFlags |= 0x20000000;
                         dog->mCollisionFlags |= 0x8000000;
-                        dog->mOrientMode = 0;
+                        dog->mOrientMode = DOG_ORIENT_UPRIGHT;
                         break;
                     case 0:
-                        dog->mOrientMode = 0;
+                        dog->mOrientMode = DOG_ORIENT_UPRIGHT;
                         break;
                 }
             }
@@ -16718,68 +16725,68 @@ void UpdateDog(void *object) {
         switch (dog->mAnimIds[0]) {
             case DOG_ANIM_WALK_B:
                 if (dog->mCounters.mMainAnimFrames > 0xa && dog->mAnimFrameIndex < 0x1c) {
-                    if (dog->mAimModes[0] != 6) {
+                    if (dog->mAimModes[0] != DOG_AIM_HOLD_SLOW) {
                         dog->mAimPoints[0] = dog->mHandPos[0];
                     }
-                    dog->mAimModes[0] = 6;
+                    dog->mAimModes[0] = DOG_AIM_HOLD_SLOW;
                 } else {
-                    dog->mAimModes[0] = 8;
+                    dog->mAimModes[0] = DOG_AIM_RELEASE_SLOW;
                 }
                 if (dog->mCounters.mMainAnimFrames > 0xa && dog->mAnimFrameIndex >= 0x1e) {
-                    if (dog->mAimModes[1] != 6) {
+                    if (dog->mAimModes[1] != DOG_AIM_HOLD_SLOW) {
                         dog->mAimPoints[1] = dog->mHandPos[1];
                     }
-                    dog->mAimModes[1] = 6;
+                    dog->mAimModes[1] = DOG_AIM_HOLD_SLOW;
                 } else {
-                    dog->mAimModes[1] = 8;
+                    dog->mAimModes[1] = DOG_AIM_RELEASE_SLOW;
                 }
                 break;
             case DOG_ANIM_WALK_A:
                 if (dog->mCounters.mMainAnimFrames > 0xa && dog->mAnimFrameIndex < 0x12) {
-                    if (dog->mAimModes[0] != 6) {
+                    if (dog->mAimModes[0] != DOG_AIM_HOLD_SLOW) {
                         dog->mAimPoints[0] = dog->mHandPos[0];
                     }
-                    dog->mAimModes[0] = 6;
+                    dog->mAimModes[0] = DOG_AIM_HOLD_SLOW;
                 } else {
-                    dog->mAimModes[0] = 8;
+                    dog->mAimModes[0] = DOG_AIM_RELEASE_SLOW;
                 }
                 if (dog->mCounters.mMainAnimFrames > 0xa && dog->mAnimFrameIndex >= 0x14) {
-                    if (dog->mAimModes[1] != 6) {
+                    if (dog->mAimModes[1] != DOG_AIM_HOLD_SLOW) {
                         dog->mAimPoints[1] = dog->mHandPos[1];
                     }
-                    dog->mAimModes[1] = 6;
+                    dog->mAimModes[1] = DOG_AIM_HOLD_SLOW;
                 } else {
-                    dog->mAimModes[1] = 8;
+                    dog->mAimModes[1] = DOG_AIM_RELEASE_SLOW;
                 }
                 break;
             case DOG_ANIM_TROT_A:
                 if (dog->mCounters.mMainAnimFrames > 0xa && dog->mAnimFrameIndex >= 0 && dog->mAnimFrameIndex < 6) {
-                    if (dog->mAimModes[0] != 7) {
+                    if (dog->mAimModes[0] != DOG_AIM_HOLD_FAST) {
                         dog->mAimPoints[0] = dog->mHandPos[0];
                     }
-                    dog->mAimModes[0] = 7;
+                    dog->mAimModes[0] = DOG_AIM_HOLD_FAST;
                 } else {
-                    dog->mAimModes[0] = 9;
+                    dog->mAimModes[0] = DOG_AIM_RELEASE_FAST;
                 }
                 if (dog->mCounters.mMainAnimFrames > 0xa && dog->mAnimFrameIndex >= 0xf &&
                     dog->mAnimFrameIndex < 0x15) {
-                    if (dog->mAimModes[1] != 7) {
+                    if (dog->mAimModes[1] != DOG_AIM_HOLD_FAST) {
                         dog->mAimPoints[1] = dog->mHandPos[1];
                     }
-                    dog->mAimModes[1] = 7;
+                    dog->mAimModes[1] = DOG_AIM_HOLD_FAST;
                 } else {
-                    dog->mAimModes[1] = 9;
+                    dog->mAimModes[1] = DOG_AIM_RELEASE_FAST;
                 }
                 break;
             default: {
                 s16 j;
 
                 for (j = 0; j < 2; j++) {
-                    if (dog->mAimModes[j] == 6) {
-                        dog->mAimModes[j] = 8;
+                    if (dog->mAimModes[j] == DOG_AIM_HOLD_SLOW) {
+                        dog->mAimModes[j] = DOG_AIM_RELEASE_SLOW;
                     }
-                    if (dog->mAimModes[j] == 7) {
-                        dog->mAimModes[j] = 9;
+                    if (dog->mAimModes[j] == DOG_AIM_HOLD_FAST) {
+                        dog->mAimModes[j] = DOG_AIM_RELEASE_FAST;
                     }
                 }
                 break;
@@ -16801,7 +16808,7 @@ void UpdateDog(void *object) {
                 goal = blendRow->mBlendLimit;
                 firstStep = blendRow->mBlendPerFrame;
                 secondStep = blendRow->mFirstBlendPerFrame;
-                if ((dog->mAimModes[j] != 0 || (prevAimModes[j] != 8 && prevAimModes[j] != 8)) &&
+                if ((dog->mAimModes[j] != DOG_AIM_NONE || (prevAimModes[j] != 8 && prevAimModes[j] != 8)) &&
                     dog->mAimModes[j] != prevAimModes[j]) {
                     dog->mAimBlends[j] = 0;
                     dog->mAimFirstBlends[j] = 0;
@@ -16879,38 +16886,38 @@ void UpdateDog(void *object) {
 
             sway = 0;
             switch (dog->mSwingKind) {
-                case 1:
+                case DOG_SWING_SLOW:
                     phase = dog->mAgeFrames + dog->mDogIndex * 2;
                     sway = MulFixedRounded_inline2(SIN_OF_ANGLE((phase % 24) * 0xaaa), 0x2000);
                     break;
-                case 2:
+                case DOG_SWING_MEDIUM:
                     phase = dog->mAgeFrames + dog->mDogIndex * 2;
                     sway = MulFixedRounded_inline2(SIN_OF_ANGLE(TO_FIXED12(phase % 16)), 0x3000);
                     break;
-                case 3:
+                case DOG_SWING_FAST:
                     phase = dog->mAgeFrames + dog->mDogIndex * 2;
                     sway = MulFixedRounded_inline2(SIN_OF_ANGLE((phase % 8) << 13), 0x4000);
                     break;
-                case 4:
+                case DOG_SWING_CHAIN_WAVE:
                     phase = dog->mAgeFrames + dog->mDogIndex * 2;
                     swayOffsets[0] = MulFixedRounded_inline2(SIN_OF_ANGLE((phase % 32) << 11), 0x1000);
                     for (i = 1; i < 3; i++) {
                         swayOffsets[i] = swayOffsets[0];
                     }
                     break;
-                case 5:
+                case DOG_SWING_CHAIN_PLUS:
                     swayOffsets[0] = 0x800;
                     break;
-                case 6:
+                case DOG_SWING_CHAIN_MINUS:
                     swayOffsets[0] = -0x800;
                     break;
-                case 7:
+                case DOG_SWING_HELD_MINUS:
                     sway = -0x1800;
                     break;
-                case 8:
+                case DOG_SWING_HELD_PLUS:
                     sway = 0x1800;
                     break;
-                case 9:
+                case DOG_SWING_BY_CONDITION:
                     switch (dog->mConditionKind) {
                         case 4:
                         case 5:
@@ -16994,39 +17001,39 @@ void UpdateDog(void *object) {
                     angle += 0x4bd;
                 }
                 mouthAnim->mFrameState.mFrameIndex = TO_FIXED12(j);
-                dog->mMouthKind = 0;
+                dog->mMouthKind = DOG_MOUTH_NONE;
                 dog->mMouthAnimFrameIndex = 0;
                 break;
             }
             case DOG_MOUTH_ANIM_MOUTH_ST_C:
-                dog->mMouthKind = 1;
+                dog->mMouthKind = DOG_MOUTH_BREATH_ST;
                 UpdateDogMouthFrame_inline(dog);
                 SetDogMouthLeadInAnim_inline(dog, DOG_MOUTH_ANIM_MOUTH_ST_C_REVERSE);
                 break;
             case DOG_MOUTH_ANIM_MOUTH_C:
-                dog->mMouthKind = 2;
+                dog->mMouthKind = DOG_MOUTH_BREATH;
                 UpdateDogMouthFrame_inline(dog);
                 SetDogMouthLeadInAnim_inline(dog, DOG_MOUTH_ANIM_MOUTH_ST_C_REVERSE);
                 break;
             case DOG_MOUTH_ANIM_MOUTH_ST_C_REVERSE:
-                dog->mMouthKind = 3;
+                dog->mMouthKind = DOG_MOUTH_BREATH_END;
                 UpdateDogMouthFrame_inline(dog);
                 FinishDogMouthAnim_inline(dog);
                 break;
             case DOG_MOUTH_ANIM_MOUTH_D:
-                dog->mMouthKind = 4;
+                dog->mMouthKind = DOG_MOUTH_TASTE_A;
                 UpdateDogMouthFrame_inline(dog);
                 SetDogMouthLeadInAnim_inline(dog, DOG_MOUTH_ANIM_MOUTH_D);
                 FinishDogMouthAnim_inline(dog);
                 break;
             case DOG_MOUTH_ANIM_MOUTH_E:
-                dog->mMouthKind = 5;
+                dog->mMouthKind = DOG_MOUTH_TASTE_B;
                 UpdateDogMouthFrame_inline(dog);
                 SetDogMouthLeadInAnim_inline(dog, DOG_MOUTH_ANIM_MOUTH_E);
                 FinishDogMouthAnim_inline(dog);
                 break;
             default:
-                dog->mMouthKind = 0;
+                dog->mMouthKind = DOG_MOUTH_NONE;
                 dog->mMouthAnimFrameIndex = 0;
                 break;
         }
@@ -17058,8 +17065,8 @@ void UpdateDog(void *object) {
             dog->mCounters.mNoWinkFrames = 0;
         }
         switch (dog->mWinkKind) {
-            case 0:
-            case 5:
+            case DOG_WINK_A:
+            case DOG_WINK_D:
                 if (matAnim->mPlayMode.mSpeed == 0 && dog->mCounters.mNoWinkFrames > 0x3c) {
                     if (RollDogWinkChance_inline(dog->mConditionKind) == 0) {
                         dog->mCounters.mNoWinkFrames = 0;
@@ -17070,19 +17077,19 @@ void UpdateDog(void *object) {
                     }
                 }
                 break;
-            case 4:
+            case DOG_WINK_A_HOLD_EARLY:
                 if (FROM_FIXED12(matAnim->mPlayMode.mFrameIndex) == 5) {
                     dog->mCounters.mNoWinkFrames = 0;
                     matAnim->mPlayMode.mSpeed = 0;
                 }
                 break;
-            case 3:
+            case DOG_WINK_A_HOLD_LATE:
                 if (FROM_FIXED12(matAnim->mPlayMode.mFrameIndex) == 7) {
                     dog->mCounters.mNoWinkFrames = 0;
                     matAnim->mPlayMode.mSpeed = 0;
                 }
                 break;
-            case 6:
+            case DOG_WINK_E:
                 if (FROM_FIXED12(matAnim->mPlayMode.mFrameIndex) == 0xe) {
                     dog->mCounters.mNoWinkFrames = 0;
                     matAnim->mPlayMode.mSpeed = 0;
@@ -17314,7 +17321,7 @@ void UpdateDog(void *object) {
 
         MI_Copy48B(&dog->mModelObject.mModelMtx, &prevMtx);
         switch (dog->mOrientMode) {
-            case 0:
+            case DOG_ORIENT_UPRIGHT:
                 dog->mUpAxis.x = 0;
                 dog->mUpAxis.y = 0x1000;
                 dog->mUpAxis.z = 0;
@@ -17322,7 +17329,7 @@ void UpdateDog(void *object) {
                 TryNormalizeVec3(&dog->mSideAxis);
                 VEC_CrossProduct(&dog->mSideAxis, &dog->mUpAxis, &dog->mFrontAxis);
                 break;
-            case 3:
+            case DOG_ORIENT_UP_AXIS:
                 dog->mUpAxis = dog->mOrientTarget;
                 VEC_CrossProduct(&dog->mUpAxis, &dog->mFrontAxis, &dog->mSideAxis);
                 TryNormalizeVec3(&dog->mSideAxis);
@@ -17579,7 +17586,7 @@ void PoseDogFrontLegUpperJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 si
     posZ = jointMtx->mRows[3].z;
     posY = jointMtx->mRows[3].y;
     posX = jointMtx->mRows[3].x;
-    if (mode != 0 && mode != 8 && mode != 9) {
+    if (mode != DOG_AIM_NONE && mode != DOG_AIM_RELEASE_SLOW && mode != DOG_AIM_RELEASE_FAST) {
         ConcatMtx43(jointMtx, &dog->mWorldMtx, jointMtx);
         worldZ = jointMtx->mRows[3].z;
         worldY = jointMtx->mRows[3].y;
@@ -17657,7 +17664,7 @@ void PoseDogFrontLegLowerJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 si
     posZ = jointMtx->mRows[3].z;
     posY = jointMtx->mRows[3].y;
     posX = jointMtx->mRows[3].x;
-    if (mode != 0 && mode != 8 && mode != 9) {
+    if (mode != DOG_AIM_NONE && mode != DOG_AIM_RELEASE_SLOW && mode != DOG_AIM_RELEASE_FAST) {
         ConcatMtx43(jointMtx, &dog->mWorldMtx, jointMtx);
         zAxisZ = jointMtx->mRows[2].z;
         zAxisY = jointMtx->mRows[2].y;

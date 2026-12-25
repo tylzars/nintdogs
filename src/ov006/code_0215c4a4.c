@@ -688,29 +688,29 @@ void SetAgilityDogWaitAnim(struct DogObject *dog) {
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0);
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);
                     SetDogTurnMotion(dog);
-                    dog->mLookMode = 3;
-                    dog->mWinkKind = 0;
+                    dog->mLookMode = DOG_LOOK_AT_CAMERA;
+                    dog->mWinkKind = DOG_WINK_A;
                     return;
                 case 1:
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x154);
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);
                     SetDogTurnMotion(dog);
-                    dog->mLookMode = 2;
-                    dog->mWinkKind = 0;
+                    dog->mLookMode = DOG_LOOK_AT_TARGET;
+                    dog->mWinkKind = DOG_WINK_A;
                     return;
                 case 2:
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x155);
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);
                     SetDogTurnMotion(dog);
-                    dog->mLookMode = 2;
-                    dog->mWinkKind = 0;
+                    dog->mLookMode = DOG_LOOK_AT_TARGET;
+                    dog->mWinkKind = DOG_WINK_A;
                     return;
                 case 3:
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x111);
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, GetDogBreedEarAnimId(dog));
                     SetDogTurnMotion(dog);
-                    dog->mLookMode = 0;
-                    dog->mWinkKind = 1;
+                    dog->mLookMode = DOG_LOOK_AHEAD;
+                    dog->mWinkKind = DOG_WINK_B;
                     return;
             }
             break;
@@ -721,29 +721,29 @@ void SetAgilityDogWaitAnim(struct DogObject *dog) {
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0);
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);
                     SetDogTurnMotion(dog);
-                    dog->mLookMode = 3;
-                    dog->mWinkKind = 2;
+                    dog->mLookMode = DOG_LOOK_AT_CAMERA;
+                    dog->mWinkKind = DOG_WINK_C;
                     return;
                 case 1:
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x162);
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, GetDogBreedEarAnimId(dog));
                     SetDogTurnMotion(dog);
-                    dog->mLookMode = 0;
-                    dog->mWinkKind = 2;
+                    dog->mLookMode = DOG_LOOK_AHEAD;
+                    dog->mWinkKind = DOG_WINK_C;
                     return;
                 case 2:
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 6);
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);
                     SetDogTurnMotion(dog);
-                    dog->mLookMode = 2;
-                    dog->mWinkKind = 2;
+                    dog->mLookMode = DOG_LOOK_AT_TARGET;
+                    dog->mWinkKind = DOG_WINK_C;
                     return;
                 case 3:
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x155);
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);
                     SetDogTurnMotion(dog);
-                    dog->mLookMode = 3;
-                    dog->mWinkKind = 2;
+                    dog->mLookMode = DOG_LOOK_AT_CAMERA;
+                    dog->mWinkKind = DOG_WINK_C;
                     return;
             }
             break;
@@ -754,29 +754,29 @@ void SetAgilityDogWaitAnim(struct DogObject *dog) {
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0);
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);
                     SetDogTurnMotion(dog);
-                    dog->mLookMode = 3;
-                    dog->mWinkKind = 2;
+                    dog->mLookMode = DOG_LOOK_AT_CAMERA;
+                    dog->mWinkKind = DOG_WINK_C;
                     return;
                 case 1:
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x162);
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, GetDogBreedEarAnimId(dog));
                     SetDogTurnMotion(dog);
-                    dog->mLookMode = 0;
-                    dog->mWinkKind = 2;
+                    dog->mLookMode = DOG_LOOK_AHEAD;
+                    dog->mWinkKind = DOG_WINK_C;
                     return;
                 case 2:
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x163);
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, GetDogBreedEarAnimId(dog));
                     SetDogTurnMotion(dog);
-                    dog->mLookMode = 0;
-                    dog->mWinkKind = 2;
+                    dog->mLookMode = DOG_LOOK_AHEAD;
+                    dog->mWinkKind = DOG_WINK_C;
                     return;
                 case 3:
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 6);
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);
                     SetDogTurnMotion(dog);
-                    dog->mLookMode = 2;
-                    dog->mWinkKind = 2;
+                    dog->mLookMode = DOG_LOOK_AT_TARGET;
+                    dog->mWinkKind = DOG_WINK_C;
                     return;
             }
             break;
@@ -787,29 +787,29 @@ void SetAgilityDogWaitAnim(struct DogObject *dog) {
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x84);
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);
                     SetDogTurnMotion(dog);
-                    dog->mLookMode = 0;
-                    dog->mWinkKind = 0;
+                    dog->mLookMode = DOG_LOOK_AHEAD;
+                    dog->mWinkKind = DOG_WINK_A;
                     return;
                 case 1:
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x111);
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, GetDogBreedEarAnimId(dog));
                     SetDogTurnMotion(dog);
-                    dog->mLookMode = 0;
-                    dog->mWinkKind = 0;
+                    dog->mLookMode = DOG_LOOK_AHEAD;
+                    dog->mWinkKind = DOG_WINK_A;
                     return;
                 case 2:
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 6);
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);
                     SetDogTurnMotion(dog);
-                    dog->mLookMode = 2;
-                    dog->mWinkKind = 0;
+                    dog->mLookMode = DOG_LOOK_AT_TARGET;
+                    dog->mWinkKind = DOG_WINK_A;
                     return;
                 case 3:
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x8d);
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);
                     SetDogTurnMotion(dog);
-                    dog->mLookMode = 2;
-                    dog->mWinkKind = 0;
+                    dog->mLookMode = DOG_LOOK_AT_TARGET;
+                    dog->mWinkKind = DOG_WINK_A;
                     return;
             }
             break;
@@ -820,22 +820,22 @@ void SetAgilityDogWaitAnim(struct DogObject *dog) {
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0);
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);
                     SetDogTurnMotion(dog);
-                    dog->mLookMode = 3;
-                    dog->mWinkKind = 2;
+                    dog->mLookMode = DOG_LOOK_AT_CAMERA;
+                    dog->mWinkKind = DOG_WINK_C;
                     return;
                 case 1:
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 6);
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);
                     SetDogTurnMotion(dog);
-                    dog->mLookMode = 2;
-                    dog->mWinkKind = 2;
+                    dog->mLookMode = DOG_LOOK_AT_TARGET;
+                    dog->mWinkKind = DOG_WINK_C;
                     return;
                 case 2:
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x84);
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, 0);
                     SetDogTurnMotion(dog);
-                    dog->mLookMode = 0;
-                    dog->mWinkKind = 2;
+                    dog->mLookMode = DOG_LOOK_AHEAD;
+                    dog->mWinkKind = DOG_WINK_C;
                     return;
             }
             break;
@@ -896,7 +896,7 @@ void UpdateAgilityDogAtStart(struct DogObject *dog, s32 skillIndex, s32 nextStat
                 dog->mMoveTargetPos = *point;
                 SetDogFaceTargetAhead(dog);
                 UpdateDogWalkToTarget(dog, 0x100);
-                if (dog->mTurnKind == 0) {
+                if (dog->mTurnKind == DOG_TURN_NONE) {
                     SetAgilityDogWaitAnim(dog);
                 }
                 if (isTouched) {
@@ -907,8 +907,8 @@ void UpdateAgilityDogAtStart(struct DogObject *dog, s32 skillIndex, s32 nextStat
                             SetDogWalkMotion(dog);
                         }
                         if (PickRandomBelow_inline(3) == 0) {
-                            dog->mLookMode = 3;
-                            dog->mWinkKind = 0;
+                            dog->mLookMode = DOG_LOOK_AT_CAMERA;
+                            dog->mWinkKind = DOG_WINK_A;
                         }
                     } else {
                         dog->mStateValue += 0xa;
@@ -918,7 +918,7 @@ void UpdateAgilityDogAtStart(struct DogObject *dog, s32 skillIndex, s32 nextStat
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x11);
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 1);
                     SetDogWalkMotion(dog);
-                    dog->mLookMode = 2;
+                    dog->mLookMode = DOG_LOOK_AT_TARGET;
                     dog->mStateValue2 = 3;
                     return;
                 }
@@ -929,8 +929,8 @@ void UpdateAgilityDogAtStart(struct DogObject *dog, s32 skillIndex, s32 nextStat
                     }
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x167);
                     SetDogTurnMotion111DecayCD0(dog);
-                    dog->mLookMode = 0;
-                    dog->mWinkKind = 0;
+                    dog->mLookMode = DOG_LOOK_AHEAD;
+                    dog->mWinkKind = DOG_WINK_A;
                     dog->mStateValue2 = 2;
                     return;
                 }

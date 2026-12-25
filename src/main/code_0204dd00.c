@@ -150,9 +150,9 @@ void UpdateDogSmellAtDog(struct DogObject *dog, void *other, BOOL usesSecondPoin
             }
         }
         if (targetDistanceSquared < MulFixedRounded_inline(GetDogScale(dog), 0x300c)) {
-            dog->mLookMode = 16;
+            dog->mLookMode = DOG_LOOK_NO_TWIST_FAST;
         } else {
-            dog->mLookMode = 7;
+            dog->mLookMode = DOG_LOOK_AT_POINT_FAST;
         }
         if (moveKind) {
             return;
@@ -163,7 +163,7 @@ void UpdateDogSmellAtDog(struct DogObject *dog, void *other, BOOL usesSecondPoin
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x12);
         SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0);
         SetDogTrotMotion(dog);
-        dog->mLookMode = 7;
+        dog->mLookMode = DOG_LOOK_AT_POINT_FAST;
         dog->mStep = 0;
     } else {
         if (targetDistanceSquared >= 0x3000) {

@@ -77,27 +77,27 @@ BOOL ComputeJointAnimResult(NNSG3dJntAnmResult *result, NNSG3dAnmObj *anmObj, s3
 
     zero = 0;
     MIi_CpuClearFast(zero, result, sizeof(NNSG3dJntAnmResult));
-    result->mFlag = 0xffffffff;
+    result->mFlag = JOINT_RESULT_ALL_DEFAULT;
     do {
         mapData = anmObj->mMapData[jointIndex];
         if (mapData & 0x100) {
             anmObj->mFuncAnm(result, anmObj, mapData & 0xff);
-            if (result->mFlag & 1) {
+            if (result->mFlag & JOINT_RESULT_NO_SCALE) {
                 result->mScale.x = 0x1000;
                 result->mScale.y = 0x1000;
                 result->mScale.z = 0x1000;
             }
-            if (result->mFlag & 8) {
+            if (result->mFlag & JOINT_RESULT_NO_SCALE_EX0) {
                 result->mScaleEx0.x = 0x1000;
                 result->mScaleEx0.y = 0x1000;
                 result->mScaleEx0.z = 0x1000;
             }
-            if (result->mFlag & 0x10) {
+            if (result->mFlag & JOINT_RESULT_NO_SCALE_EX1) {
                 result->mScaleEx1.x = 0x1000;
                 result->mScaleEx1.y = 0x1000;
                 result->mScaleEx1.z = 0x1000;
             }
-            if (result->mFlag & 2) {
+            if (result->mFlag & JOINT_RESULT_NO_ROT) {
                 result->mRot.mRows[0].x = 0x1000;
                 result->mRot.mRows[1].y = 0x1000;
                 result->mRot.mRows[2].z = 0x1000;

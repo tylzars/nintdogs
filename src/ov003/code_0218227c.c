@@ -4,7 +4,7 @@
 #include "ov003/code_0218c834.h"
 
 void UpdateDogRefuseFStandA(struct DogObject *dog) {
-    UpdateDogPoseWaitState(dog, 1, 0x1f, IsDogAnimAtEnd(dog), FALSE);
+    UpdateDogPoseWaitState(dog, DOG_POSE_STAND_A, 0x1f, IsDogAnimAtEnd(dog), FALSE);
 }
 
 void UpdateDogRefuseDownStandAToStand(struct DogObject *dog) {
@@ -40,121 +40,121 @@ void UpdateDogRefuseRightStandBToStand(struct DogObject *dog) {
 }
 
 void UpdateDogRefuseHeadShakeSit(struct DogObject *dog) {
-    UpdateDogTimedPoseWaitState_inline(dog, 3, 0x1f);
+    UpdateDogTimedPoseWaitState_inline(dog, DOG_POSE_SIT, 0x1f);
 }
 
 void UpdateDogRefuseUpSit(struct DogObject *dog) {
-    UpdateDogPoseWaitState(dog, 3, 0x1f, IsDogAnimAtEnd(dog), FALSE);
+    UpdateDogPoseWaitState(dog, DOG_POSE_SIT, 0x1f, IsDogAnimAtEnd(dog), FALSE);
 }
 
 void UpdateDogRefuseDownSit(struct DogObject *dog) {
-    UpdateDogPoseWaitState(dog, 3, 0x1f, IsDogAnimAtEnd(dog), FALSE);
+    UpdateDogPoseWaitState(dog, DOG_POSE_SIT, 0x1f, IsDogAnimAtEnd(dog), FALSE);
 }
 
 void UpdateDogRefuseLeftSit(struct DogObject *dog) {
-    UpdateDogPoseWaitState(dog, 3, 0x1f, IsDogAnimAtEnd(dog), FALSE);
+    UpdateDogPoseWaitState(dog, DOG_POSE_SIT, 0x1f, IsDogAnimAtEnd(dog), FALSE);
 }
 
 void UpdateDogRefuseRightSit(struct DogObject *dog) {
-    UpdateDogPoseWaitState(dog, 3, 0x1f, IsDogAnimAtEnd(dog), FALSE);
+    UpdateDogPoseWaitState(dog, DOG_POSE_SIT, 0x1f, IsDogAnimAtEnd(dog), FALSE);
 }
 
 void UpdateDogRefuseHeadShakeDown(struct DogObject *dog) {
-    UpdateDogTimedPoseWaitState_inline(dog, 4, 0x1f);
+    UpdateDogTimedPoseWaitState_inline(dog, DOG_POSE_DOWN, 0x1f);
 }
 
 void UpdateDogRefuseUpDown(struct DogObject *dog) {
-    UpdateDogPoseWaitState(dog, 4, 0x1f, IsDogAnimAtEnd(dog), FALSE);
+    UpdateDogPoseWaitState(dog, DOG_POSE_DOWN, 0x1f, IsDogAnimAtEnd(dog), FALSE);
 }
 
 void UpdateDogRefuseDownWaitDown(struct DogObject *dog) {
-    UpdateDogPoseWaitState(dog, 4, 0x1f, IsDogAnimAtEnd(dog), FALSE);
+    UpdateDogPoseWaitState(dog, DOG_POSE_DOWN, 0x1f, IsDogAnimAtEnd(dog), FALSE);
 }
 
 void UpdateDogRefuseLeftDown(struct DogObject *dog) {
-    UpdateDogPoseWaitState(dog, 4, 0x1f, IsDogAnimAtEnd(dog), FALSE);
+    UpdateDogPoseWaitState(dog, DOG_POSE_DOWN, 0x1f, IsDogAnimAtEnd(dog), FALSE);
 }
 
 void UpdateDogRefuseRightDown(struct DogObject *dog) {
-    UpdateDogPoseWaitState(dog, 4, 0x1f, IsDogAnimAtEnd(dog), FALSE);
+    UpdateDogPoseWaitState(dog, DOG_POSE_DOWN, 0x1f, IsDogAnimAtEnd(dog), FALSE);
 }
 
 void UpdateDogRefuseHeadShakeLieLeft(struct DogObject *dog) {
-    UpdateDogTimedPoseWaitState_inline(dog, 5, 0x57);
+    UpdateDogTimedPoseWaitState_inline(dog, DOG_POSE_LIE_L, 0x57);
 }
 
 void UpdateDogRefuseUpLieLeft(struct DogObject *dog) {
-    UpdateDogPoseWaitState(dog, 5, 0x57, IsDogAnimAtEnd(dog), FALSE);
+    UpdateDogPoseWaitState(dog, DOG_POSE_LIE_L, 0x57, IsDogAnimAtEnd(dog), FALSE);
 }
 
 void UpdateDogRefuseDownHeadShakeLieLeft(struct DogObject *dog) {
-    UpdateDogPoseWaitState(dog, 5, 0x57, IsDogAnimAtEnd(dog), FALSE);
+    UpdateDogPoseWaitState(dog, DOG_POSE_LIE_L, 0x57, IsDogAnimAtEnd(dog), FALSE);
 }
 
 void UpdateDogRefuseLeftLieLeft(struct DogObject *dog) {
-    UpdateDogPoseWaitState(dog, 5, 0x57, IsDogAnimAtEnd(dog), FALSE);
+    UpdateDogPoseWaitState(dog, DOG_POSE_LIE_L, 0x57, IsDogAnimAtEnd(dog), FALSE);
 }
 
 void UpdateDogRefuseRightLieLeft(struct DogObject *dog) {
-    UpdateDogPoseWaitState(dog, 5, 0x57, IsDogAnimAtEnd(dog), FALSE);
+    UpdateDogPoseWaitState(dog, DOG_POSE_LIE_L, 0x57, IsDogAnimAtEnd(dog), FALSE);
 }
 
 void UpdateDogRefuseHeadShakeLieRight(struct DogObject *dog) {
-    UpdateDogTimedPoseWaitState_inline(dog, 6, 0x2f);
+    UpdateDogTimedPoseWaitState_inline(dog, DOG_POSE_LIE_R, 0x2f);
 }
 
 void UpdateDogRefuseUpLieRight(struct DogObject *dog) {
-    UpdateDogPoseWaitState(dog, 6, 0x2f, IsDogAnimAtEnd(dog), FALSE);
+    UpdateDogPoseWaitState(dog, DOG_POSE_LIE_R, 0x2f, IsDogAnimAtEnd(dog), FALSE);
 }
 
 void UpdateDogRefuseDownHeadShakeLieRight(struct DogObject *dog) {
-    UpdateDogPoseWaitState(dog, 6, 0x2f, IsDogAnimAtEnd(dog), FALSE);
+    UpdateDogPoseWaitState(dog, DOG_POSE_LIE_R, 0x2f, IsDogAnimAtEnd(dog), FALSE);
 }
 
 void UpdateDogRefuseLeftLieRight(struct DogObject *dog) {
-    UpdateDogPoseWaitState(dog, 6, 0x2f, IsDogAnimAtEnd(dog), FALSE);
+    UpdateDogPoseWaitState(dog, DOG_POSE_LIE_R, 0x2f, IsDogAnimAtEnd(dog), FALSE);
 }
 
 void UpdateDogRefuseRightLieRight(struct DogObject *dog) {
-    UpdateDogPoseWaitState(dog, 6, 0x2f, IsDogAnimAtEnd(dog), FALSE);
+    UpdateDogPoseWaitState(dog, DOG_POSE_LIE_R, 0x2f, IsDogAnimAtEnd(dog), FALSE);
 }
 
 void UpdateDogRefuseHeadShakeBellyUpLeft(struct DogObject *dog) {
-    UpdateDogTimedPoseWaitState_inline(dog, 7, 0x7f);
+    UpdateDogTimedPoseWaitState_inline(dog, DOG_POSE_BELLY_UP_L, 0x7f);
 }
 
 void UpdateDogRefuseUpHeadShakeBellyUpLeft(struct DogObject *dog) {
-    UpdateDogPoseWaitState(dog, 7, 0x7f, IsDogAnimAtEnd(dog), FALSE);
+    UpdateDogPoseWaitState(dog, DOG_POSE_BELLY_UP_L, 0x7f, IsDogAnimAtEnd(dog), FALSE);
 }
 
 void UpdateDogRefuseDownHeadShakeBellyUpLeft(struct DogObject *dog) {
-    UpdateDogPoseWaitState(dog, 7, 0x7f, IsDogAnimAtEnd(dog), FALSE);
+    UpdateDogPoseWaitState(dog, DOG_POSE_BELLY_UP_L, 0x7f, IsDogAnimAtEnd(dog), FALSE);
 }
 
 void UpdateDogRefuseLeftHeadShakeBellyUpLeft(struct DogObject *dog) {
-    UpdateDogPoseWaitState(dog, 7, 0x7f, IsDogAnimAtEnd(dog), FALSE);
+    UpdateDogPoseWaitState(dog, DOG_POSE_BELLY_UP_L, 0x7f, IsDogAnimAtEnd(dog), FALSE);
 }
 
 void UpdateDogRefuseRightHeadShakeBellyUpLeft(struct DogObject *dog) {
-    UpdateDogPoseWaitState(dog, 7, 0x7f, IsDogAnimAtEnd(dog), FALSE);
+    UpdateDogPoseWaitState(dog, DOG_POSE_BELLY_UP_L, 0x7f, IsDogAnimAtEnd(dog), FALSE);
 }
 
 void UpdateDogRefuseHeadShakeBellyUpRight(struct DogObject *dog) {
-    UpdateDogTimedPoseWaitState_inline(dog, 8, 0x7f);
+    UpdateDogTimedPoseWaitState_inline(dog, DOG_POSE_BELLY_UP_R, 0x7f);
 }
 
 void UpdateDogRefuseUpHeadShakeBellyUpRight(struct DogObject *dog) {
-    UpdateDogPoseWaitState(dog, 8, 0x7f, IsDogAnimAtEnd(dog), FALSE);
+    UpdateDogPoseWaitState(dog, DOG_POSE_BELLY_UP_R, 0x7f, IsDogAnimAtEnd(dog), FALSE);
 }
 
 void UpdateDogRefuseDownHeadShakeBellyUpRight(struct DogObject *dog) {
-    UpdateDogPoseWaitState(dog, 8, 0x7f, IsDogAnimAtEnd(dog), FALSE);
+    UpdateDogPoseWaitState(dog, DOG_POSE_BELLY_UP_R, 0x7f, IsDogAnimAtEnd(dog), FALSE);
 }
 
 void UpdateDogRefuseLeftHeadShakeBellyUpRight(struct DogObject *dog) {
-    UpdateDogPoseWaitState(dog, 8, 0x7f, IsDogAnimAtEnd(dog), FALSE);
+    UpdateDogPoseWaitState(dog, DOG_POSE_BELLY_UP_R, 0x7f, IsDogAnimAtEnd(dog), FALSE);
 }
 
 void UpdateDogRefuseRightHeadShakeBellyUpRight(struct DogObject *dog) {
-    UpdateDogPoseWaitState(dog, 8, 0x7f, IsDogAnimAtEnd(dog), FALSE);
+    UpdateDogPoseWaitState(dog, DOG_POSE_BELLY_UP_R, 0x7f, IsDogAnimAtEnd(dog), FALSE);
 }

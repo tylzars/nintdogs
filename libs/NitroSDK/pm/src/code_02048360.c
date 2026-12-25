@@ -193,7 +193,7 @@ void UpdateDogBesideReply(struct DogObject *dog, s32 kind) {
     targetDog = GetDogTargetDog(dog);
     dog->mWinkKind = PickDogWinkKind_inline(dog, dog->mStateFrames);
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0xf, FALSE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_CHECK_ONLY, FALSE)) {
         SetDogBesideReplyEndState_inline(dog, kind);
     } else {
         if (TrySetDogConditionState(dog, NULL)) {
@@ -220,7 +220,7 @@ void UpdateDogBesideReplyEx(struct DogObject *dog, s32 kind, BOOL isDone) {
     targetDog = GetDogTargetDog(dog);
     dog->mWinkKind = PickDogWinkKind_inline(dog, dog->mStateFrames);
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0xf, FALSE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_CHECK_ONLY, FALSE)) {
         SetDogBesideReplyEndState_inline(dog, kind);
     } else {
         if (TrySetDogConditionState(dog, NULL)) {

@@ -311,7 +311,10 @@ void UpdateDogWaitB(struct DogObject *dog) {
     BOOL reacted;
 
     handled = TryDogHeldItemEvent_inline(dog);
-    reacted = handled ? TRUE : TryStartDogAction(dog, 0, FALSE) ? TRUE : SetDogSubPoseActionState(dog, 0) != 0;
+    reacted = handled ? TRUE
+              : TryStartDogAction(dog, DOG_SUB_POSE_STAND, FALSE)
+                  ? TRUE
+                  : SetDogSubPoseActionState(dog, DOG_SUB_POSE_STAND) != 0;
     if (reacted) {
         return;
     }
@@ -353,9 +356,10 @@ void UpdateDogWaitC(struct DogObject *dog) {
     } else {
         handled = FALSE;
     }
-    reacted = handled                            ? TRUE
-              : TryStartDogAction(dog, 0, FALSE) ? TRUE
-                                                 : !isDoingTrick && SetDogSubPoseActionState(dog, 0);
+    reacted = handled ? TRUE
+              : TryStartDogAction(dog, DOG_SUB_POSE_STAND, FALSE)
+                  ? TRUE
+                  : !isDoingTrick && SetDogSubPoseActionState(dog, DOG_SUB_POSE_STAND);
     if (reacted) {
         return;
     }
@@ -384,7 +388,10 @@ void UpdateDogResA(struct DogObject *dog) {
         dog->mLookTargetPos.z += jitterStep * (PickRandomBelow_inline(0xa) - 5);
     }
     handled = TryDogHeldItemEvent_inline(dog);
-    reacted = handled ? TRUE : TryStartDogAction(dog, 0, FALSE) ? TRUE : SetDogSubPoseActionState(dog, 0) != 0;
+    reacted = handled ? TRUE
+              : TryStartDogAction(dog, DOG_SUB_POSE_STAND, FALSE)
+                  ? TRUE
+                  : SetDogSubPoseActionState(dog, DOG_SUB_POSE_STAND) != 0;
     if (reacted) {
         return;
     }
@@ -433,9 +440,10 @@ void UpdateDogSitLeftC(struct DogObject *dog) {
     } else {
         handled = FALSE;
     }
-    reacted = handled                            ? TRUE
-              : TryStartDogAction(dog, 2, FALSE) ? TRUE
-                                                 : !isDoingTrick && SetDogSubPoseActionState(dog, 2);
+    reacted = handled ? TRUE
+              : TryStartDogAction(dog, DOG_SUB_POSE_SIT_L, FALSE)
+                  ? TRUE
+                  : !isDoingTrick && SetDogSubPoseActionState(dog, DOG_SUB_POSE_SIT_L);
     if (reacted) {
         return;
     }
@@ -484,9 +492,10 @@ void UpdateDogSitRightC(struct DogObject *dog) {
     } else {
         handled = FALSE;
     }
-    reacted = handled                            ? TRUE
-              : TryStartDogAction(dog, 3, FALSE) ? TRUE
-                                                 : !isDoingTrick && SetDogSubPoseActionState(dog, 3);
+    reacted = handled ? TRUE
+              : TryStartDogAction(dog, DOG_SUB_POSE_SIT_R, FALSE)
+                  ? TRUE
+                  : !isDoingTrick && SetDogSubPoseActionState(dog, DOG_SUB_POSE_SIT_R);
     if (reacted) {
         return;
     }
@@ -535,9 +544,10 @@ void UpdateDogSitLeftD(struct DogObject *dog) {
     } else {
         handled = FALSE;
     }
-    reacted = handled                            ? TRUE
-              : TryStartDogAction(dog, 2, FALSE) ? TRUE
-                                                 : !isDoingTrick && SetDogSubPoseActionState(dog, 2);
+    reacted = handled ? TRUE
+              : TryStartDogAction(dog, DOG_SUB_POSE_SIT_L, FALSE)
+                  ? TRUE
+                  : !isDoingTrick && SetDogSubPoseActionState(dog, DOG_SUB_POSE_SIT_L);
     if (reacted) {
         return;
     }
@@ -586,9 +596,10 @@ void UpdateDogSitRightD(struct DogObject *dog) {
     } else {
         handled = FALSE;
     }
-    reacted = handled                            ? TRUE
-              : TryStartDogAction(dog, 3, FALSE) ? TRUE
-                                                 : !isDoingTrick && SetDogSubPoseActionState(dog, 3);
+    reacted = handled ? TRUE
+              : TryStartDogAction(dog, DOG_SUB_POSE_SIT_R, FALSE)
+                  ? TRUE
+                  : !isDoingTrick && SetDogSubPoseActionState(dog, DOG_SUB_POSE_SIT_R);
     if (reacted) {
         return;
     }
@@ -637,9 +648,10 @@ void UpdateDogDownLeftF(struct DogObject *dog) {
     } else {
         handled = FALSE;
     }
-    reacted = handled                            ? TRUE
-              : TryStartDogAction(dog, 5, FALSE) ? TRUE
-                                                 : !isDoingTrick && SetDogSubPoseActionState(dog, 5);
+    reacted = handled ? TRUE
+              : TryStartDogAction(dog, DOG_SUB_POSE_DOWN_L, FALSE)
+                  ? TRUE
+                  : !isDoingTrick && SetDogSubPoseActionState(dog, DOG_SUB_POSE_DOWN_L);
     if (reacted) {
         return;
     }
@@ -688,9 +700,10 @@ void UpdateDogDownRightF(struct DogObject *dog) {
     } else {
         handled = FALSE;
     }
-    reacted = handled                            ? TRUE
-              : TryStartDogAction(dog, 6, FALSE) ? TRUE
-                                                 : !isDoingTrick && SetDogSubPoseActionState(dog, 6);
+    reacted = handled ? TRUE
+              : TryStartDogAction(dog, DOG_SUB_POSE_DOWN_R, FALSE)
+                  ? TRUE
+                  : !isDoingTrick && SetDogSubPoseActionState(dog, DOG_SUB_POSE_DOWN_R);
     if (reacted) {
         return;
     }
@@ -713,9 +726,10 @@ void UpdateDogFung(struct DogObject *dog) {
         isDoingTrick = IsDogDoingTrickVariant(dog, dog->mCandidateTrickId, dog->mCandidateVariant) != 0;
     }
     handled = TryDogHeldItemEvent_inline(dog);
-    reacted = handled                            ? TRUE
-              : TryStartDogAction(dog, 0, FALSE) ? TRUE
-                                                 : !isDoingTrick && SetDogSubPoseActionState(dog, 0);
+    reacted = handled ? TRUE
+              : TryStartDogAction(dog, DOG_SUB_POSE_STAND, FALSE)
+                  ? TRUE
+                  : !isDoingTrick && SetDogSubPoseActionState(dog, DOG_SUB_POSE_STAND);
     if (reacted) {
         return;
     }
@@ -759,106 +773,106 @@ void UpdateDogSubAnimBySubPose(struct DogObject *dog, s32 subPose) {
                                 default:
                                     newSubAnim = DOG_SUB_ANIM_BOW_A_OTHER_SOUND;
                                     break;
-                                case 0xe:
+                                case DOG_SUB_POSE_AOM_R:
                                     newSubAnim = DOG_SUB_ANIM_BOW_AOMR_B;
                                     break;
-                                case 0xd:
+                                case DOG_SUB_POSE_AOM_L:
                                     newSubAnim = DOG_SUB_ANIM_BOW_AOML_B;
                                     break;
                             }
                             break;
                         case 3:
                             switch (subPose) {
-                                case 0:
-                                case 4:
-                                case 5:
-                                case 6:
+                                case DOG_SUB_POSE_STAND:
+                                case DOG_SUB_POSE_DOWN:
+                                case DOG_SUB_POSE_DOWN_L:
+                                case DOG_SUB_POSE_DOWN_R:
                                 default:
                                     newSubAnim = DOG_SUB_ANIM_BOW_B_SLOW_BLEND_COPY;
                                     break;
-                                case 1:
-                                case 2:
-                                case 3:
+                                case DOG_SUB_POSE_SIT:
+                                case DOG_SUB_POSE_SIT_L:
+                                case DOG_SUB_POSE_SIT_R:
                                     newSubAnim = DOG_SUB_ANIM_BOW_SIT_B;
                                     break;
-                                case 7:
-                                case 9:
-                                case 0xb:
+                                case DOG_SUB_POSE_LIE_L:
+                                case DOG_SUB_POSE_SLEEP_L_A:
+                                case DOG_SUB_POSE_SLEEP_L_B:
                                     newSubAnim = DOG_SUB_ANIM_BOW_LIEL_B;
                                     break;
-                                case 0xd:
+                                case DOG_SUB_POSE_AOM_L:
                                     newSubAnim = DOG_SUB_ANIM_BOW_AOML_B;
                                     break;
-                                case 8:
-                                case 0xa:
-                                case 0xc:
+                                case DOG_SUB_POSE_LIE_R:
+                                case DOG_SUB_POSE_SLEEP_R_A:
+                                case DOG_SUB_POSE_SLEEP_R_B:
                                     newSubAnim = DOG_SUB_ANIM_BOW_LIER_B;
                                     break;
-                                case 0xe:
+                                case DOG_SUB_POSE_AOM_R:
                                     newSubAnim = DOG_SUB_ANIM_BOW_AOMR_B;
                                     break;
                             }
                             break;
                         case 4:
                             switch (subPose) {
-                                case 0:
-                                case 4:
-                                case 5:
-                                case 6:
+                                case DOG_SUB_POSE_STAND:
+                                case DOG_SUB_POSE_DOWN:
+                                case DOG_SUB_POSE_DOWN_L:
+                                case DOG_SUB_POSE_DOWN_R:
                                 default:
                                     newSubAnim = DOG_SUB_ANIM_BOW_B_SLOW_BLEND_OTHER_SOUND;
                                     break;
-                                case 1:
-                                case 2:
-                                case 3:
+                                case DOG_SUB_POSE_SIT:
+                                case DOG_SUB_POSE_SIT_L:
+                                case DOG_SUB_POSE_SIT_R:
                                     newSubAnim = DOG_SUB_ANIM_BOW_SIT_B;
                                     break;
-                                case 7:
-                                case 9:
-                                case 0xb:
+                                case DOG_SUB_POSE_LIE_L:
+                                case DOG_SUB_POSE_SLEEP_L_A:
+                                case DOG_SUB_POSE_SLEEP_L_B:
                                     newSubAnim = DOG_SUB_ANIM_BOW_LIEL_B;
                                     break;
-                                case 0xd:
+                                case DOG_SUB_POSE_AOM_L:
                                     newSubAnim = DOG_SUB_ANIM_BOW_AOML_B;
                                     break;
-                                case 8:
-                                case 0xa:
-                                case 0xc:
+                                case DOG_SUB_POSE_LIE_R:
+                                case DOG_SUB_POSE_SLEEP_R_A:
+                                case DOG_SUB_POSE_SLEEP_R_B:
                                     newSubAnim = DOG_SUB_ANIM_BOW_LIER_B;
                                     break;
-                                case 0xe:
+                                case DOG_SUB_POSE_AOM_R:
                                     newSubAnim = DOG_SUB_ANIM_BOW_AOMR_B;
                                     break;
                             }
                             break;
                         case DOG_SUB_ANIM_BOW_C:
                             switch (subPose) {
-                                case 0:
-                                case 4:
-                                case 5:
-                                case 6:
+                                case DOG_SUB_POSE_STAND:
+                                case DOG_SUB_POSE_DOWN:
+                                case DOG_SUB_POSE_DOWN_L:
+                                case DOG_SUB_POSE_DOWN_R:
                                 default:
                                     newSubAnim = DOG_SUB_ANIM_BOW_C;
                                     break;
-                                case 1:
-                                case 2:
-                                case 3:
+                                case DOG_SUB_POSE_SIT:
+                                case DOG_SUB_POSE_SIT_L:
+                                case DOG_SUB_POSE_SIT_R:
                                     newSubAnim = DOG_SUB_ANIM_BOW_SIT_B;
                                     break;
-                                case 7:
-                                case 9:
-                                case 0xb:
+                                case DOG_SUB_POSE_LIE_L:
+                                case DOG_SUB_POSE_SLEEP_L_A:
+                                case DOG_SUB_POSE_SLEEP_L_B:
                                     newSubAnim = DOG_SUB_ANIM_BOW_LIEL_B;
                                     break;
-                                case 0xd:
+                                case DOG_SUB_POSE_AOM_L:
                                     newSubAnim = DOG_SUB_ANIM_BOW_AOML_B;
                                     break;
-                                case 8:
-                                case 0xa:
-                                case 0xc:
+                                case DOG_SUB_POSE_LIE_R:
+                                case DOG_SUB_POSE_SLEEP_R_A:
+                                case DOG_SUB_POSE_SLEEP_R_B:
                                     newSubAnim = DOG_SUB_ANIM_BOW_LIER_B;
                                     break;
-                                case 0xe:
+                                case DOG_SUB_POSE_AOM_R:
                                     newSubAnim = DOG_SUB_ANIM_BOW_AOMR_B;
                                     break;
                             }
@@ -873,32 +887,32 @@ void UpdateDogSubAnimBySubPose(struct DogObject *dog, s32 subPose) {
                         case 2:
                         case 3:
                             switch (subPose) {
-                                case 0:
-                                case 4:
-                                case 5:
-                                case 6:
+                                case DOG_SUB_POSE_STAND:
+                                case DOG_SUB_POSE_DOWN:
+                                case DOG_SUB_POSE_DOWN_L:
+                                case DOG_SUB_POSE_DOWN_R:
                                 default:
                                     newSubAnim = DOG_SUB_ANIM_BOW_D;
                                     break;
-                                case 1:
-                                case 2:
-                                case 3:
+                                case DOG_SUB_POSE_SIT:
+                                case DOG_SUB_POSE_SIT_L:
+                                case DOG_SUB_POSE_SIT_R:
                                     newSubAnim = DOG_SUB_ANIM_BOW_SIT_B;
                                     break;
-                                case 7:
-                                case 9:
-                                case 0xb:
+                                case DOG_SUB_POSE_LIE_L:
+                                case DOG_SUB_POSE_SLEEP_L_A:
+                                case DOG_SUB_POSE_SLEEP_L_B:
                                     newSubAnim = DOG_SUB_ANIM_BOW_LIEL_B;
                                     break;
-                                case 0xd:
+                                case DOG_SUB_POSE_AOM_L:
                                     newSubAnim = DOG_SUB_ANIM_BOW_AOML_B;
                                     break;
-                                case 8:
-                                case 0xa:
-                                case 0xc:
+                                case DOG_SUB_POSE_LIE_R:
+                                case DOG_SUB_POSE_SLEEP_R_A:
+                                case DOG_SUB_POSE_SLEEP_R_B:
                                     newSubAnim = DOG_SUB_ANIM_BOW_LIER_B;
                                     break;
-                                case 0xe:
+                                case DOG_SUB_POSE_AOM_R:
                                     newSubAnim = DOG_SUB_ANIM_BOW_AOMR_B;
                                     break;
                             }
@@ -924,10 +938,13 @@ void UpdateDogCondition3Stand(struct DogObject *dog) {
     } else {
         minFrames = 0;
     }
-    UpdateDogSubAnimBySubPose(dog, 0);
+    UpdateDogSubAnimBySubPose(dog, DOG_SUB_POSE_STAND);
     UpdateDogLookTarget(dog);
     handled = TryDogHeldItemEvent_inline(dog);
-    reacted = handled ? TRUE : TryStartDogAction(dog, 0, FALSE) ? TRUE : SetDogSubPoseActionState(dog, 0) != 0;
+    reacted = handled ? TRUE
+              : TryStartDogAction(dog, DOG_SUB_POSE_STAND, FALSE)
+                  ? TRUE
+                  : SetDogSubPoseActionState(dog, DOG_SUB_POSE_STAND) != 0;
     if (reacted) {
         return;
     }
@@ -954,10 +971,12 @@ void UpdateDogCondition3Sit(struct DogObject *dog) {
     } else {
         minFrames = 0;
     }
-    UpdateDogSubAnimBySubPose(dog, 1);
+    UpdateDogSubAnimBySubPose(dog, DOG_SUB_POSE_SIT);
     UpdateDogLookTarget(dog);
     handled = TryDogHeldItemEvent_inline(dog);
-    reacted = handled ? TRUE : TryStartDogAction(dog, 1, FALSE) ? TRUE : SetDogSubPoseActionState(dog, 1) != 0;
+    reacted = handled                                           ? TRUE
+              : TryStartDogAction(dog, DOG_SUB_POSE_SIT, FALSE) ? TRUE
+                                                                : SetDogSubPoseActionState(dog, DOG_SUB_POSE_SIT) != 0;
     if (reacted) {
         return;
     }
@@ -984,10 +1003,13 @@ void UpdateDogCondition3SitLeft(struct DogObject *dog) {
     } else {
         minFrames = 0;
     }
-    UpdateDogSubAnimBySubPose(dog, 2);
+    UpdateDogSubAnimBySubPose(dog, DOG_SUB_POSE_SIT_L);
     UpdateDogLookTarget(dog);
     handled = TryDogHeldItemEvent_inline(dog);
-    reacted = handled ? TRUE : TryStartDogAction(dog, 2, FALSE) ? TRUE : SetDogSubPoseActionState(dog, 2) != 0;
+    reacted = handled ? TRUE
+              : TryStartDogAction(dog, DOG_SUB_POSE_SIT_L, FALSE)
+                  ? TRUE
+                  : SetDogSubPoseActionState(dog, DOG_SUB_POSE_SIT_L) != 0;
     if (reacted) {
         return;
     }
@@ -1014,10 +1036,13 @@ void UpdateDogCondition3SitRight(struct DogObject *dog) {
     } else {
         minFrames = 0;
     }
-    UpdateDogSubAnimBySubPose(dog, 3);
+    UpdateDogSubAnimBySubPose(dog, DOG_SUB_POSE_SIT_R);
     UpdateDogLookTarget(dog);
     handled = TryDogHeldItemEvent_inline(dog);
-    reacted = handled ? TRUE : TryStartDogAction(dog, 3, FALSE) ? TRUE : SetDogSubPoseActionState(dog, 3) != 0;
+    reacted = handled ? TRUE
+              : TryStartDogAction(dog, DOG_SUB_POSE_SIT_R, FALSE)
+                  ? TRUE
+                  : SetDogSubPoseActionState(dog, DOG_SUB_POSE_SIT_R) != 0;
     if (reacted) {
         return;
     }
@@ -1044,10 +1069,13 @@ void UpdateDogCondition3Down(struct DogObject *dog) {
     } else {
         minFrames = 0;
     }
-    UpdateDogSubAnimBySubPose(dog, 4);
+    UpdateDogSubAnimBySubPose(dog, DOG_SUB_POSE_DOWN);
     UpdateDogLookTarget(dog);
     handled = TryDogHeldItemEvent_inline(dog);
-    reacted = handled ? TRUE : TryStartDogAction(dog, 4, FALSE) ? TRUE : SetDogSubPoseActionState(dog, 4) != 0;
+    reacted = handled ? TRUE
+              : TryStartDogAction(dog, DOG_SUB_POSE_DOWN, FALSE)
+                  ? TRUE
+                  : SetDogSubPoseActionState(dog, DOG_SUB_POSE_DOWN) != 0;
     if (reacted) {
         return;
     }
@@ -1101,7 +1129,7 @@ void UpdateDogRoamWalk(void *object, BOOL setsState597) {
     }
     SetDogFaceTargetAhead(object);
     distanceSquared = UpdateDogWalkToTarget(object, 0x392);
-    if (TryStartDogAction(object, 0, TRUE)) {
+    if (TryStartDogAction(object, DOG_SUB_POSE_STAND, TRUE)) {
         return;
     }
     if (gFieldSetup->mMode == 0 && !IsDogKindReplaced(object) && dog->mCounters.mBringDelayTimer == 0 &&
@@ -1137,10 +1165,13 @@ void UpdateDogRoamShake(struct DogObject *dog) {
     } else {
         minFrames = 0;
     }
-    UpdateDogSubAnimBySubPose(dog, 0);
+    UpdateDogSubAnimBySubPose(dog, DOG_SUB_POSE_STAND);
     UpdateDogLookTarget(dog);
     handled = TryDogHeldItemEvent_inline(dog);
-    reacted = handled ? TRUE : TryStartDogAction(dog, 0, FALSE) ? TRUE : SetDogSubPoseActionState(dog, 0) != 0;
+    reacted = handled ? TRUE
+              : TryStartDogAction(dog, DOG_SUB_POSE_STAND, FALSE)
+                  ? TRUE
+                  : SetDogSubPoseActionState(dog, DOG_SUB_POSE_STAND) != 0;
     if (reacted) {
         return;
     }
@@ -1562,7 +1593,7 @@ void UpdateDogStopRunning(struct DogObject *dog) {
     if (targetObject != NULL && PickDogTargetState(dog)) {
         return;
     }
-    if (hasTarget10 && SetDogStateByFacing(dog, 0)) {
+    if (hasTarget10 && SetDogStateByFacing(dog, DOG_SUB_POSE_STAND)) {
         return;
     }
     PickDogSubPoseConditionState(dog, 0);
@@ -1591,7 +1622,7 @@ void UpdateDogGoToIdleDog(struct DogObject *dog) {
     }
     SetDogFaceTargetAhead(dog);
     UpdateDogWalkToTarget(dog, 0x392);
-    if (TryStartDogAction(dog, 0, TRUE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         return;
     }
     if (dog->mMoveState != 0 && touchedIndex == -1 && dog->mCounters.mCondition5Frames <= 0xc8) {
@@ -1607,7 +1638,7 @@ void UpdateDogReturnToCenter(struct DogObject *dog) {
     dog->mMoveTargetPos.z = 0;
     SetDogFaceTargetAhead(dog);
     UpdateDogWalkToTarget(dog, 0x392);
-    if (TryStartDogAction(dog, 0, TRUE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         return;
     }
     if (dog->mMoveState != 0 && dog->mCounters.mCondition4Frames <= 0x64) {
@@ -1642,7 +1673,7 @@ void UpdateDogWander(struct DogObject *dog) {
     }
     SetDogFaceTargetAhead(dog);
     distanceSquared = UpdateDogWalkToTarget(dog, 0x392);
-    if (TryStartDogAction(dog, 0, TRUE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         return;
     }
     if (dog->mStateFrames < 0x190 && distanceSquared >= GetDogBodySize(dog)) {
@@ -2013,7 +2044,7 @@ void UpdateDogGoToSpot(struct DogObject *dog) {
             }
         }
     }
-    if (TryStartDogAction(dog, 0, TRUE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         ClearDogTrick40Or41_inline(dog);
         return;
     }
@@ -2061,7 +2092,7 @@ void UpdateDogRunToSpotForSize(struct DogObject *dog) {
 
 void UpdateDogAtSpot(struct DogObject *dog, BOOL mayStartState, BOOL mayDropTarget) {
     UpdateDogTarget(dog, FALSE);
-    if (TryStartDogAction(dog, 0, TRUE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         return;
     }
     if (TrySetDogConditionState(dog, NULL)) {
@@ -2123,12 +2154,12 @@ void UpdateDogBackAwayFromSpotThreaten(struct DogObject *dog) {
     if (distanceSquared < GetDogBodySize(dog) * 9) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x90);
         SetDogBackRunMotion(dog);
-        dog->mLookMode = 2;
+        dog->mLookMode = DOG_LOOK_AT_TARGET;
     } else {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x111);
         SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR, GetDogBreedEarAnimId(dog));
         SetDogTurnMotion(dog);
-        dog->mLookMode = 0;
+        dog->mLookMode = DOG_LOOK_AHEAD;
         if (IsDogAnimAtEnd(dog)) {
             dog->mStep = 1;
         }
@@ -2160,7 +2191,7 @@ void UpdateDogRoamWalkOnly(struct DogObject *dog) {
     }
     SetDogFaceTargetAhead(dog);
     UpdateDogWalkToTarget(dog, 0x302);
-    SetDogSubPoseActionState(dog, 0);
+    SetDogSubPoseActionState(dog, DOG_SUB_POSE_STAND);
 }
 
 void UpdateDogBringRunOut(struct DogObject *dog) {
@@ -2315,7 +2346,7 @@ void UpdateDogBringAway(struct DogObject *dog) {
     if (dog->mAction != 0x6f && !IsDogDoingTrick(dog, 0x4d)) {
         ClearDogAction(dog);
     }
-    SetDogSubPoseActionState(dog, 0);
+    SetDogSubPoseActionState(dog, DOG_SUB_POSE_STAND);
 }
 
 BOOL IsDogAtMoveTarget(struct DogObject *dog) {
@@ -2432,7 +2463,7 @@ void UpdateDogBringArrive(struct DogObject *dog) {
         ClearDogAction(dog);
     }
     MoveDogTowardCamera(dog);
-    if (dog->mStateFrames >= 0x50 || (dog->mMoveState == 0 && dog->mTurnKind == 0)) {
+    if (dog->mStateFrames >= 0x50 || (dog->mMoveState == 0 && dog->mTurnKind == DOG_TURN_NONE)) {
         SetDogState(dog, DOG_STATE_BRING_WAIT);
     }
 }
@@ -2448,7 +2479,7 @@ void UpdateDogBringWait(struct DogObject *dog) {
             if (dog->mStep == 0x3c) {
                 SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 0);
                 SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, (s16) (PickRandomBelow_inline(3) + DOG_ANIM_UP_M_EARLY_MIDWAY));
-                dog->mLookMode = 0;
+                dog->mLookMode = DOG_LOOK_AHEAD;
                 dog->mStep++;
             }
         } else if (step == 0x3d) {
@@ -2472,7 +2503,7 @@ void UpdateDogBringWait(struct DogObject *dog) {
         ClearDogAction(dog);
     }
     MoveDogTowardCamera(dog);
-    if (!SetDogSubPoseActionState(dog, 0)) {
+    if (!SetDogSubPoseActionState(dog, DOG_SUB_POSE_STAND)) {
         return;
     }
     ClearDogAction(dog);
@@ -2505,14 +2536,14 @@ void UpdateDogHotelSelect(struct DogObject *dog) {
     switch (dog->mStep) {
         case 1:
             if (dog->mStateFrames > 200) {
-                dog->mLookMode = 3;
-                dog->mWinkKind = 2;
+                dog->mLookMode = DOG_LOOK_AT_CAMERA;
+                dog->mWinkKind = DOG_WINK_C;
             }
             break;
         case 2:
-            dog->mLookMode = 7;
+            dog->mLookMode = DOG_LOOK_AT_POINT_FAST;
             dog->mLookTargetPos = gFieldControl->mCamera->mCamera.mPos;
-            dog->mSwingKind = 1;
+            dog->mSwingKind = DOG_SWING_SLOW;
             if (dog->mNextAnimIds[1] == DOG_SUB_ANIM_HOP_H) {
                 if (!IsDogLayerAnimAtEnd(dog, 1)) {
                     break;
@@ -2526,18 +2557,18 @@ void UpdateDogHotelSelect(struct DogObject *dog) {
             break;
         case 3:
             if (dog->mStateFrames < 200) {
-                dog->mLookMode = 5;
+                dog->mLookMode = DOG_LOOK_AT_POINT;
                 dog->mLookTargetPos = gFieldControl->mCamera->mCamera.mPos;
-                dog->mWinkKind = 2;
+                dog->mWinkKind = DOG_WINK_C;
             } else {
-                dog->mLookMode = 9;
+                dog->mLookMode = DOG_LOOK_AT_POINT_SLOW;
                 cameraBack.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
                 cameraBack.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
                 cameraBack.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
                 AddScaledVec3(GetDogScale(dog) * 10, &dog->mFrontAxis, &dog->mPos, &dog->mLookTargetPos);
                 AddScaledVec3(GetDogScale(dog) * -7, &cameraBack, &dog->mLookTargetPos, &dog->mLookTargetPos);
                 dog->mLookTargetPos.y = GetDogScale(dog) * -5;
-                dog->mWinkKind = 5;
+                dog->mWinkKind = DOG_WINK_D;
             }
             break;
     }
@@ -2549,30 +2580,30 @@ void UpdateDogRandomAim(struct DogObject *dog, Vec3 *target) {
     roll = PickRandomBelow_inline(0x64);
     switch (roll) {
         case 0:
-            if (dog->mAimModes[0] == 0 && dog->mAimModes[1] == 0) {
-                dog->mAimModes[0] = 2;
+            if (dog->mAimModes[0] == DOG_AIM_NONE && dog->mAimModes[1] == DOG_AIM_NONE) {
+                dog->mAimModes[0] = DOG_AIM_MEDIUM;
             }
             break;
         case 1:
-            if (dog->mAimModes[0] == 0 && dog->mAimModes[1] == 0) {
-                dog->mAimModes[1] = 2;
+            if (dog->mAimModes[0] == DOG_AIM_NONE && dog->mAimModes[1] == DOG_AIM_NONE) {
+                dog->mAimModes[1] = DOG_AIM_MEDIUM;
             }
             break;
         case 2:
         case 3:
-            if (dog->mAimModes[0] != 0) {
-                dog->mAimModes[0] = 0;
+            if (dog->mAimModes[0] != DOG_AIM_NONE) {
+                dog->mAimModes[0] = DOG_AIM_NONE;
             }
             break;
         case 4:
         case 5:
-            if (dog->mAimModes[1] != 0) {
-                dog->mAimModes[1] = 0;
+            if (dog->mAimModes[1] != DOG_AIM_NONE) {
+                dog->mAimModes[1] = DOG_AIM_NONE;
             }
             break;
     }
     for (i = 0; i < 2; i++) {
-        if (dog->mAimModes[i] == 2) {
+        if (dog->mAimModes[i] == DOG_AIM_MEDIUM) {
             dog->mAimPoints[i] = *target;
         }
     }

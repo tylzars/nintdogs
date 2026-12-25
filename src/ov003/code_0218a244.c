@@ -140,7 +140,7 @@ BOOL SetDogStateByTouchSide(struct DogObject *dog) {
             SetDogState(dog, DOG_STATE_UP_WALK_RIGHT);
             return TRUE;
         case 5:
-            if (dog->mWinkKind == 4) {
+            if (dog->mWinkKind == DOG_WINK_A_HOLD_EARLY) {
                 return FALSE;
             }
             touchPosCondition5 = gFieldControl->mTouchPos;
@@ -176,16 +176,16 @@ BOOL SetDogStateByFacing(struct DogObject *dog, s32 pose) {
     }
     if (dog->mCurrentKind == 7) {
         switch (pose) {
-            case 0:
+            case DOG_SUB_POSE_STAND:
                 if (facing == 1) {
                     SetDogState(dog, DOG_STATE_RES_LEFT_B_TO_SHAKE);
                 } else {
                     SetDogState(dog, DOG_STATE_RES_RIGHT_B_TO_SHAKE);
                 }
                 return TRUE;
-            case 1:
-            case 2:
-            case 3:
+            case DOG_SUB_POSE_SIT:
+            case DOG_SUB_POSE_SIT_L:
+            case DOG_SUB_POSE_SIT_R:
                 if (facing == 1) {
                     SetDogState(dog, DOG_STATE_RES_LEFT_C_TO_SHAKE);
                 } else {

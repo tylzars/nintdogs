@@ -6,7 +6,7 @@ static inline void EnterDogPoseToViewSpotCommon_inline(struct DogObject *dog, s3
     dog->mNextAnimIds[0] = animId;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
-    RequestDogPoseCamera(dog, 0);
+    RequestDogPoseCamera(dog, DOG_POSE_STAND);
 }
 
 void EnterDogStandAToViewSpot(struct DogObject *dog) {

@@ -4,6 +4,7 @@
 #include "code_0206810c.h"
 #include "code_02074f64.h"
 #include "code_02002e40.h"
+#include "code_0207a9f8.h"
 
 s32 NNSi_G3dAnmBlendJnt(NNSG3dJntAnmResult *result, NNSG3dAnmObj *anmObj, u32 nodeId) {
     s32 singleMapValue;
@@ -52,15 +53,17 @@ s32 NNSi_G3dAnmBlendJnt(NNSG3dJntAnmResult *result, NNSG3dAnmObj *anmObj, u32 no
         if ((mapValue & 0x300) == 0x100 && anmObj->mRatio > 0) {
             anmObj->mFuncAnm(&animResult, anmObj, mapValue & 0xff);
             weight = totalWeight == 0x1000 ? anmObj->mRatio : FX_Div(anmObj->mRatio, totalWeight);
-            blendScaleVec_(&result->mScale, &animResult.mScale, weight, animResult.mFlag & 1);
-            blendScaleVec_(&result->mScaleEx0, &animResult.mScaleEx0, weight, animResult.mFlag & 8);
-            blendScaleVec_(&result->mScaleEx1, &animResult.mScaleEx1, weight, animResult.mFlag & 0x10);
-            if ((animResult.mFlag & 4) == 0) {
+            blendScaleVec_(&result->mScale, &animResult.mScale, weight, animResult.mFlag & JOINT_RESULT_NO_SCALE);
+            blendScaleVec_(&result->mScaleEx0, &animResult.mScaleEx0, weight,
+                           animResult.mFlag & JOINT_RESULT_NO_SCALE_EX0);
+            blendScaleVec_(&result->mScaleEx1, &animResult.mScaleEx1, weight,
+                           animResult.mFlag & JOINT_RESULT_NO_SCALE_EX1);
+            if ((animResult.mFlag & JOINT_RESULT_NO_MOVE) == 0) {
                 result->mTrans.x += (s32) ((s64) weight * animResult.mTrans.x >> 12);
                 result->mTrans.y += (s32) ((s64) weight * animResult.mTrans.y >> 12);
                 result->mTrans.z += (s32) ((s64) weight * animResult.mTrans.z >> 12);
             }
-            if ((animResult.mFlag & 2) == 0) {
+            if ((animResult.mFlag & JOINT_RESULT_NO_ROT) == 0) {
                 result->mRot.mElements[0] += (weight * animResult.mRot.mElements[0] >> 0xc);
                 result->mRot.mElements[1] += (weight * animResult.mRot.mElements[1] >> 0xc);
                 result->mRot.mElements[2] += (weight * animResult.mRot.mElements[2] >> 0xc);

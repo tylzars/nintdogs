@@ -60,6 +60,8 @@
 // Entries of the callback vectors of NNSG3dRS (one per SBC command number).
 #define RENDER_COMMAND_VECTOR_LENGTH 0x20
 
+#define JOINT_RESULT_ALL_DEFAULT 0xffffffff
+
 typedef struct NNSG3dAnmObj NNSG3dAnmObj;
 
 typedef struct NNSG3dRS NNSG3dRS;

@@ -109,7 +109,7 @@ void UpdateDogFlee(struct DogObject *dog, BOOL picksOwnLook, BOOL canRunStraight
     } else {
         UpdateDogLookTarget(dog);
     }
-    if (TryStartDogAction(dog, 0, TRUE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         return;
     }
     if (TrySetDogConditionState(dog, NULL)) {
@@ -200,7 +200,7 @@ void UpdateDogSidestep(struct DogObject *dog) {
         UpdateDogWalkToTarget(dog, 0x302);
     }
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, TRUE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         return;
     }
     if (TrySetDogConditionState(dog, NULL)) {
@@ -304,7 +304,7 @@ void UpdateDogApproachDogHopBack(struct DogObject *dog) {
             break;
     }
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, TRUE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         isDone = TRUE;
     } else if (TrySetDogConditionState(dog, NULL)) {
         isDone = TRUE;

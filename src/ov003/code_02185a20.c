@@ -55,27 +55,27 @@ void UpdateDogNecomaneRightDown(struct DogObject *dog) {
 }
 
 void UpdateDogNecomaneLeftStandAEnd(struct DogObject *dog) {
-    UpdateDogPoseState(dog, 1, 0x1f, IsDogAnimAtEnd(dog));
+    UpdateDogPoseState(dog, DOG_POSE_STAND_A, 0x1f, IsDogAnimAtEnd(dog));
 }
 
 void UpdateDogNecomaneRightStandAEnd(struct DogObject *dog) {
-    UpdateDogPoseState(dog, 1, 0x1f, IsDogAnimAtEnd(dog));
+    UpdateDogPoseState(dog, DOG_POSE_STAND_A, 0x1f, IsDogAnimAtEnd(dog));
 }
 
 void UpdateDogNecomaneLeftSitEnd(struct DogObject *dog) {
-    UpdateDogPoseState(dog, 3, 0x1f, IsDogAnimAtEnd(dog));
+    UpdateDogPoseState(dog, DOG_POSE_SIT, 0x1f, IsDogAnimAtEnd(dog));
 }
 
 void UpdateDogNecomaneRightSitEnd(struct DogObject *dog) {
-    UpdateDogPoseState(dog, 3, 0x1f, IsDogAnimAtEnd(dog));
+    UpdateDogPoseState(dog, DOG_POSE_SIT, 0x1f, IsDogAnimAtEnd(dog));
 }
 
 void UpdateDogNecomaneLeftDownEnd(struct DogObject *dog) {
-    UpdateDogPoseState(dog, 4, 0x1f, IsDogAnimAtEnd(dog));
+    UpdateDogPoseState(dog, DOG_POSE_DOWN, 0x1f, IsDogAnimAtEnd(dog));
 }
 
 void UpdateDogNecomaneRightDownEnd(struct DogObject *dog) {
-    UpdateDogPoseState(dog, 4, 0x1f, IsDogAnimAtEnd(dog));
+    UpdateDogPoseState(dog, DOG_POSE_DOWN, 0x1f, IsDogAnimAtEnd(dog));
 }
 
 void UpdateDogLeftPawTappedStand(struct DogObject *dog) {
@@ -83,7 +83,7 @@ void UpdateDogLeftPawTappedStand(struct DogObject *dog) {
 
     isAnimEnd = IsDogAnimAtEnd(dog);
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogPoseState(dog, 0, 0x1ff, isAnimEnd);
+    UpdateDogPoseState(dog, DOG_POSE_STAND, 0x1ff, isAnimEnd);
 }
 
 void UpdateDogLeftPawTappedStandA(struct DogObject *dog) {
@@ -99,7 +99,7 @@ void UpdateDogLeftPawTappedSit(struct DogObject *dog) {
 
     isAnimEnd = IsDogAnimAtEnd(dog);
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogPoseState(dog, 3, 0x1f, isAnimEnd);
+    UpdateDogPoseState(dog, DOG_POSE_SIT, 0x1f, isAnimEnd);
 }
 
 void UpdateDogLeftPawTappedDown(struct DogObject *dog) {
@@ -107,7 +107,7 @@ void UpdateDogLeftPawTappedDown(struct DogObject *dog) {
 
     isAnimEnd = IsDogAnimAtEnd(dog);
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogPoseState(dog, 4, 0x1f, isAnimEnd);
+    UpdateDogPoseState(dog, DOG_POSE_DOWN, 0x1f, isAnimEnd);
 }
 
 void UpdateDogLeftPawTappedLieLeft(struct DogObject *dog) {
@@ -115,7 +115,7 @@ void UpdateDogLeftPawTappedLieLeft(struct DogObject *dog) {
 
     isTimeUp = dog->mStateFrames > 0x28;
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogPoseState(dog, 5, 0x57, isTimeUp);
+    UpdateDogPoseState(dog, DOG_POSE_LIE_L, 0x57, isTimeUp);
 }
 
 void UpdateDogLeftPawTappedLieRight(struct DogObject *dog) {
@@ -123,7 +123,7 @@ void UpdateDogLeftPawTappedLieRight(struct DogObject *dog) {
 
     isAnimEnd = IsDogAnimAtEnd(dog);
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogPoseState(dog, 6, 0x2f, isAnimEnd);
+    UpdateDogPoseState(dog, DOG_POSE_LIE_R, 0x2f, isAnimEnd);
 }
 
 void UpdateDogLeftPawTappedBellyUpLeft(struct DogObject *dog) {
@@ -131,7 +131,7 @@ void UpdateDogLeftPawTappedBellyUpLeft(struct DogObject *dog) {
 
     isAnimEnd = IsDogAnimAtEnd(dog);
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogPoseState(dog, 7, 0x7f, isAnimEnd);
+    UpdateDogPoseState(dog, DOG_POSE_BELLY_UP_L, 0x7f, isAnimEnd);
 }
 
 void UpdateDogLeftPawTappedBellyUpRight(struct DogObject *dog) {
@@ -139,7 +139,7 @@ void UpdateDogLeftPawTappedBellyUpRight(struct DogObject *dog) {
 
     isAnimEnd = IsDogAnimAtEnd(dog);
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogPoseState(dog, 8, 0x7f, isAnimEnd);
+    UpdateDogPoseState(dog, DOG_POSE_BELLY_UP_R, 0x7f, isAnimEnd);
 }
 
 void UpdateDogRightPawTappedStand(struct DogObject *dog) {
@@ -147,7 +147,7 @@ void UpdateDogRightPawTappedStand(struct DogObject *dog) {
 
     isAnimEnd = IsDogAnimAtEnd(dog);
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogPoseState(dog, 0, 0x1ff, isAnimEnd);
+    UpdateDogPoseState(dog, DOG_POSE_STAND, 0x1ff, isAnimEnd);
 }
 
 void UpdateDogRightPawTappedStandA(struct DogObject *dog) {
@@ -163,7 +163,7 @@ void UpdateDogRightPawTappedSit(struct DogObject *dog) {
 
     isAnimEnd = IsDogAnimAtEnd(dog);
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogPoseState(dog, 3, 0x1f, isAnimEnd);
+    UpdateDogPoseState(dog, DOG_POSE_SIT, 0x1f, isAnimEnd);
 }
 
 void UpdateDogRightPawTappedDown(struct DogObject *dog) {
@@ -171,7 +171,7 @@ void UpdateDogRightPawTappedDown(struct DogObject *dog) {
 
     isAnimEnd = IsDogAnimAtEnd(dog);
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogPoseState(dog, 4, 0x1f, isAnimEnd);
+    UpdateDogPoseState(dog, DOG_POSE_DOWN, 0x1f, isAnimEnd);
 }
 
 void UpdateDogRightPawTappedLieLeft(struct DogObject *dog) {
@@ -179,7 +179,7 @@ void UpdateDogRightPawTappedLieLeft(struct DogObject *dog) {
 
     isAnimEnd = IsDogAnimAtEnd(dog);
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogPoseState(dog, 5, 0x57, isAnimEnd);
+    UpdateDogPoseState(dog, DOG_POSE_LIE_L, 0x57, isAnimEnd);
 }
 
 void UpdateDogRightPawTappedLieRight(struct DogObject *dog) {
@@ -187,7 +187,7 @@ void UpdateDogRightPawTappedLieRight(struct DogObject *dog) {
 
     isTimeUp = dog->mStateFrames > 0x28;
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogPoseState(dog, 6, 0x2f, isTimeUp);
+    UpdateDogPoseState(dog, DOG_POSE_LIE_R, 0x2f, isTimeUp);
 }
 
 void UpdateDogRightPawTappedBellyUpLeft(struct DogObject *dog) {
@@ -195,7 +195,7 @@ void UpdateDogRightPawTappedBellyUpLeft(struct DogObject *dog) {
 
     isAnimEnd = IsDogAnimAtEnd(dog);
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogPoseState(dog, 7, 0x7f, isAnimEnd);
+    UpdateDogPoseState(dog, DOG_POSE_BELLY_UP_L, 0x7f, isAnimEnd);
 }
 
 void UpdateDogRightPawTappedBellyUpRight(struct DogObject *dog) {
@@ -203,7 +203,7 @@ void UpdateDogRightPawTappedBellyUpRight(struct DogObject *dog) {
 
     isAnimEnd = IsDogAnimAtEnd(dog);
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogPoseState(dog, 8, 0x7f, isAnimEnd);
+    UpdateDogPoseState(dog, DOG_POSE_BELLY_UP_R, 0x7f, isAnimEnd);
 }
 
 void UpdateDogTrickState(struct DogObject *dog, s32 pose, s32 trickId, s32 variant, s32 pressMask, s32 holdMask,

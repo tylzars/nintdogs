@@ -168,8 +168,8 @@ void UpdateDogBathTouch(struct DogObject *dog, Vec3 *point, s32 radiusScale) {
         }
     } else if (moveTimer2 > 0x14) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 4);
-        dog->mWinkKind = 4;
-        dog->mSwingKind = 9;
+        dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
+        dog->mSwingKind = DOG_SWING_BY_CONDITION;
     }
     dog->mStateCounter++;
     awayFrames = dog->mCounters.mOffPointFrames;
@@ -347,13 +347,13 @@ void UpdateDogBathTouchWaist(struct DogObject *dog) {
             case 1:
                 SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x1e1);
                 SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0);
-                dog->mLookMode = 0;
+                dog->mLookMode = DOG_LOOK_AHEAD;
                 dog->mHeadTwistAngle = 0;
                 break;
             case 2:
                 SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x1e2);
                 SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0);
-                dog->mLookMode = 0;
+                dog->mLookMode = DOG_LOOK_AHEAD;
                 dog->mHeadTwistAngle = 0;
                 break;
             default:

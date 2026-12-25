@@ -4,29 +4,29 @@
 
 void EnterDogFacingReplyKeepAway(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_WALK_A;
-    dog->mLookMode = 5;
-    dog->mWinkKind = 2;
+    dog->mLookMode = DOG_LOOK_AT_POINT;
+    dog->mWinkKind = DOG_WINK_C;
     SetDogWalkMotion(dog);
     SetDogWideCollisionPriority1(dog);
 }
 
 void EnterDogFacingReplyHop(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_WAIT_C;
-    dog->mLookMode = 5;
+    dog->mLookMode = DOG_LOOK_AT_POINT;
     SetDogTurnMotion1C0DecayCD0(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
 void EnterDogFacingReplyHopBack(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_HOPB_A;
-    dog->mLookMode = 2;
+    dog->mLookMode = DOG_LOOK_AT_TARGET;
     SetDogTurnMotion111DecayCD0(dog);
     SetDogWideCollisionPriority1(dog);
 }
 
 void EnterDogBesideApproach(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_TROT_A;
-    dog->mLookMode = 5;
+    dog->mLookMode = DOG_LOOK_AT_POINT;
     SetDogTrotMotion(dog);
     SetDogCollision90Priority0(dog);
     SetSettledDogTrickCandidate(dog, 0x3a, 1);
@@ -34,28 +34,28 @@ void EnterDogBesideApproach(struct DogObject *dog) {
 
 void EnterDogBesideAUStart(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_A_U_ST;
-    dog->mLookMode = 0x15;
+    dog->mLookMode = DOG_LOOK_KEEP_POINTS;
     SetDogTurnMotion(dog);
     SetDogCollision90Priority3(dog);
 }
 
 void EnterDogBesideAUSit(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_A_U_SIT_A;
-    dog->mLookMode = 0x15;
+    dog->mLookMode = DOG_LOOK_KEEP_POINTS;
     SetDogTurnMotion(dog);
     SetDogCollision90Priority3(dog);
 }
 
 void EnterDogBesideAUDown(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_A_U_DOWN_A;
-    dog->mLookMode = 0x15;
+    dog->mLookMode = DOG_LOOK_KEEP_POINTS;
     SetDogTurnMotion(dog);
     SetDogCollision90Priority3(dog);
 }
 
 void EnterDogBesideAUWait(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_A_U_WAIT_A;
-    dog->mLookMode = 0x15;
+    dog->mLookMode = DOG_LOOK_KEEP_POINTS;
     SetDogTurnMotion(dog);
     SetDogCollision90Priority3(dog);
 }
@@ -368,7 +368,7 @@ void EnterDogBesideReplyALSwitchRightD(struct DogObject *dog) {
 
 static inline void EnterDogRandomStepState(struct DogObject *dog) {
 
-    dog->mWinkKind = 1;
+    dog->mWinkKind = DOG_WINK_B;
     SetDogTurnMotion180DecayCD0(dog);
     SetDogCollision120Priority1(dog);
     dog->mStep = PickRandomBelow_inline(2);

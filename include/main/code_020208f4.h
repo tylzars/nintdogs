@@ -9,6 +9,105 @@
 #include "main/code_020dbb00.h"
 #include "ov003/code_02172200.h"
 
+#define DOG_AIM_NONE 0
+#define DOG_AIM_MEDIUM 2
+#define DOG_AIM_FAST 3
+#define DOG_AIM_SLOW 4
+#define DOG_AIM_SLOWEST 5
+#define DOG_AIM_HOLD_SLOW 6
+#define DOG_AIM_HOLD_FAST 7
+#define DOG_AIM_RELEASE_SLOW 8
+#define DOG_AIM_RELEASE_FAST 9
+
+#define DOG_LOOK_AHEAD 0
+#define DOG_LOOK_AHEAD_SLOW 1
+#define DOG_LOOK_AT_TARGET 2
+#define DOG_LOOK_AT_CAMERA 3
+#define DOG_LOOK_AT_POINT_SLOWEST 4
+#define DOG_LOOK_AT_POINT 5
+#define DOG_LOOK_AT_POINT_WIDE_TURN 6
+#define DOG_LOOK_AT_POINT_FAST 7
+#define DOG_LOOK_AT_POINT_FASTER 8
+#define DOG_LOOK_AT_POINT_SLOW 9
+#define DOG_LOOK_TWIST 0xa
+#define DOG_LOOK_TWIST_FAST 0xc
+#define DOG_LOOK_TWIST_SLOW 0xd
+#define DOG_LOOK_NO_TWIST 0xe
+#define DOG_LOOK_NO_TWIST_FAST 0x10
+#define DOG_LOOK_NO_TWIST_SLOW 0x11
+#define DOG_LOOK_AT_POINT_TWIST_FIRST 0x12
+#define DOG_LOOK_TWIST_EASE_IN 0x13
+#define DOG_LOOK_TWIST_SLOWEST 0x14
+#define DOG_LOOK_KEEP_POINTS 0x15
+#define DOG_LOOK_KEEP_POINTS_SLOW 22
+#define DOG_LOOK_AHEAD_FAST 0x17
+
+#define DOG_LOOK_TURN_FRONT 0
+#define DOG_LOOK_TURN_PLUS_SIDE 1
+#define DOG_LOOK_TURN_MINUS_SIDE 2
+#define DOG_LOOK_TURN_THROUGH_FRONT 4
+#define DOG_LOOK_TURN_LEAVE_PLUS 5
+#define DOG_LOOK_TURN_LEAVE_MINUS 6
+
+#define DOG_ORIENT_UPRIGHT 0
+#define DOG_ORIENT_TOWARD_TARGET 1
+#define DOG_ORIENT_FOLLOW_TARGET 2
+#define DOG_ORIENT_UP_AXIS 3
+
+#define DOG_SWING_NONE 0
+#define DOG_SWING_SLOW 1
+#define DOG_SWING_MEDIUM 2
+#define DOG_SWING_FAST 3
+#define DOG_SWING_CHAIN_WAVE 4
+#define DOG_SWING_CHAIN_PLUS 5
+#define DOG_SWING_CHAIN_MINUS 6
+#define DOG_SWING_HELD_MINUS 7
+#define DOG_SWING_HELD_PLUS 8
+#define DOG_SWING_BY_CONDITION 9
+
+#define DOG_TURN_NONE 0
+#define DOG_TURN_PLUS_SIDE 1
+#define DOG_TURN_MINUS_SIDE 2
+#define DOG_TURN_BACK_PLUS_SIDE 3
+#define DOG_TURN_BACK_MINUS_SIDE 4
+#define DOG_TURN_START_OR_STOP 5
+
+#define DOG_WINK_A 0
+#define DOG_WINK_B 1
+#define DOG_WINK_C 2
+#define DOG_WINK_A_HOLD_LATE 3
+#define DOG_WINK_A_HOLD_EARLY 4
+#define DOG_WINK_D 5
+#define DOG_WINK_E 6
+#define DOG_WINK_F 7
+
+#define DOG_POSE_STAND 0
+#define DOG_POSE_STAND_A 1
+#define DOG_POSE_STAND_B 2
+#define DOG_POSE_SIT 3
+#define DOG_POSE_DOWN 4
+#define DOG_POSE_LIE_L 5
+#define DOG_POSE_LIE_R 6
+#define DOG_POSE_BELLY_UP_L 7
+#define DOG_POSE_BELLY_UP_R 8
+
+#define DOG_SUB_POSE_STAND 0
+#define DOG_SUB_POSE_SIT 1
+#define DOG_SUB_POSE_SIT_L 2
+#define DOG_SUB_POSE_SIT_R 3
+#define DOG_SUB_POSE_DOWN 4
+#define DOG_SUB_POSE_DOWN_L 5
+#define DOG_SUB_POSE_DOWN_R 6
+#define DOG_SUB_POSE_LIE_L 7
+#define DOG_SUB_POSE_LIE_R 8
+#define DOG_SUB_POSE_SLEEP_L_A 9
+#define DOG_SUB_POSE_SLEEP_R_A 0xa
+#define DOG_SUB_POSE_SLEEP_L_B 0xb
+#define DOG_SUB_POSE_SLEEP_R_B 0xc
+#define DOG_SUB_POSE_AOM_L 0xd
+#define DOG_SUB_POSE_AOM_R 0xe
+#define DOG_SUB_POSE_CHECK_ONLY 0xf
+
 struct DogLoader;
 struct ItemObject;
 
@@ -1091,7 +1190,7 @@ s32 MTX_RotX43_(void *dst, s32 sinVal, s32 cosVal);
 s32 MTX_RotZ43_(void *dst, s32 sinVal, s32 cosVal);
 
 static inline s32 TryEndDogPairState_inline(struct DogObject *dog, struct DogObject *otherDog) {
-    if (TryStartDogAction(dog, 0, 1) != 0) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, 1) != 0) {
         return 1;
     }
     if (TrySetDogConditionState(dog, 0) != 0) {

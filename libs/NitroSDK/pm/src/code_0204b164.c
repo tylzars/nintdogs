@@ -17,7 +17,7 @@ static inline BOOL IsDogInSmellInviteState_inline(struct DogObject *dog) {
 
 BOOL TryEndDogSmellReply(struct DogObject *dog, struct DogObject *other, BOOL needsInviteState) {
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, TRUE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         return TRUE;
     }
     if (TrySetDogConditionState(dog, NULL)) {
@@ -129,14 +129,14 @@ void UpdateDogApproachedChaseTail(struct DogObject *dog) {
     if (animId != DOG_ANIM_RUN_B_COPY) {
         if (animId == DOG_ANIM_WAIT_ALA_OTHER_SOUND && IsDogAnimFrameAtLeast(dog, 0x1e)) {
             SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, DOG_ANIM_RUN_B_COPY);
-            dog->mLookMode = 5;
-            dog->mSwingKind = 7;
+            dog->mLookMode = DOG_LOOK_AT_POINT;
+            dog->mSwingKind = DOG_SWING_HELD_MINUS;
             SetDogSlowRunBMotion(dog);
             SetDogWideCollisionPriority1(dog);
         }
     } else {
         dog->mLookTargetPos = dog->mTailTipPos;
-        if (dog->mSwingKind == 7) {
+        if (dog->mSwingKind == DOG_SWING_HELD_MINUS) {
             dog->mMoveTargetPos.x = dog->mPos.x + (dog->mSideAxis.x - (dog->mFrontAxis.x << 1));
             dog->mMoveTargetPos.y = dog->mPos.y;
             dog->mMoveTargetPos.z = dog->mPos.z + (dog->mSideAxis.z - (dog->mFrontAxis.z << 1));
@@ -230,7 +230,7 @@ void UpdateDogCircleHopBack(struct DogObject *dog) {
             break;
     }
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, TRUE)) {
+    if (TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE)) {
         isDone = TRUE;
     } else if (TrySetDogConditionState(dog, NULL)) {
         isDone = TRUE;

@@ -184,15 +184,15 @@ void UpdateDogPawHeldStandA(struct DogObject *dog, s32 side) {
         if (IsDotPositive(&yAxis, &offset)) {
             turnKind = dog->mTurnKind;
             switch (turnKind) {
-                case 0:
+                case DOG_TURN_NONE:
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, (s16) (side + DOG_ANIM_OTEL_G));
                     break;
-                case 1:
-                case 3:
+                case DOG_TURN_PLUS_SIDE:
+                case DOG_TURN_BACK_PLUS_SIDE:
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x1d);
                     break;
-                case 2:
-                case 4:
+                case DOG_TURN_MINUS_SIDE:
+                case DOG_TURN_BACK_MINUS_SIDE:
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x1e);
                     break;
             }

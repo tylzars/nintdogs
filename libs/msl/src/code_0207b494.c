@@ -8,6 +8,7 @@
 #include "code_0207bbf4.h"
 #include "vram_alloc_joint_srt.h"
 #include "data_02151ec0.h"
+#include "code_0207a9f8.h"
 
 void (*gTexMatrixFillTableNoReset[8])() = {
     FillTexMtxNoResetScaleRotateTranslate,
@@ -79,7 +80,7 @@ void NNSi_G3dSendJointSRTSi3d(NNSG3dJntAnmResult *jntAnmResult) {
     if (noScaleExFlags == 0) {
         NNS_G3dGeBufferOP_N(0x1b, &jntAnmResult->mScaleEx1, 3);
     }
-    if ((jntAnmResult->mFlag & 4) == 0) {
+    if ((jntAnmResult->mFlag & JOINT_RESULT_NO_MOVE) == 0) {
         if (noScaleExFlags != 0) {
             translationPending = 1;
         } else {
@@ -95,7 +96,7 @@ void NNSi_G3dSendJointSRTSi3d(NNSG3dJntAnmResult *jntAnmResult) {
             NNS_G3dGeBufferOP_N(0x1c, &scaledTranslation, 3);
         }
     }
-    if ((jntAnmResult->mFlag & 2) == 0) {
+    if ((jntAnmResult->mFlag & JOINT_RESULT_NO_ROT) == 0) {
         if (translationPending != 0) {
             NNS_G3dGeBufferOP_N(0x19, &jntAnmResult->mRot, 0xc);
         } else {
@@ -107,7 +108,7 @@ void NNSi_G3dSendJointSRTSi3d(NNSG3dJntAnmResult *jntAnmResult) {
     if (noScaleExFlags == 0) {
         NNS_G3dGeBufferOP_N(0x1b, &jntAnmResult->mScaleEx0, 3);
     }
-    if ((jntAnmResult->mFlag & 1) != 0) {
+    if ((jntAnmResult->mFlag & JOINT_RESULT_NO_SCALE) != 0) {
         return;
     }
     NNS_G3dGeBufferOP_N(0x1b, &jntAnmResult->mScale, 3);
@@ -121,7 +122,7 @@ void NNSi_G3dGetJointScaleSi3d(NNSG3dJntAnmResult *jntAnmResult, void *scaleValu
     nodeIndex = command[1];
     parentIndex = command[2];
     if ((srtFlags & 4) != 0) {
-        jntAnmResult->mFlag |= 1;
+        jntAnmResult->mFlag |= JOINT_RESULT_NO_SCALE;
         if ((NNS_G3dRS->mIsScaleCacheOne[parentIndex >> 5] & (1 << (parentIndex & 0x1f))) != 0) {
             NNS_G3dRS->mIsScaleCacheOne[nodeIndex >> 5] |= 1 << (nodeIndex & 0x1f);
             jntAnmResult->mFlag |= 0x18;
@@ -142,9 +143,12 @@ void NNSi_G3dGetJointScaleSi3d(NNSG3dJntAnmResult *jntAnmResult, void *scaleValu
             gScaleCache[nodeIndex].mScale.x = (s32) ((s64) scales->mScale.x * gScaleCache[parentIndex].mScale.x >> 12);
             gScaleCache[nodeIndex].mScale.y = (s32) ((s64) scales->mScale.y * gScaleCache[parentIndex].mScale.y >> 12);
             gScaleCache[nodeIndex].mScale.z = (s32) ((s64) scales->mScale.z * gScaleCache[parentIndex].mScale.z >> 12);
-            gScaleCache[nodeIndex].mInvScale.x = (s32) ((s64) scales->mInvScale.x * gScaleCache[parentIndex].mInvScale.x >> 12);
-            gScaleCache[nodeIndex].mInvScale.y = (s32) ((s64) scales->mInvScale.y * gScaleCache[parentIndex].mInvScale.y >> 12);
-            gScaleCache[nodeIndex].mInvScale.z = (s32) ((s64) scales->mInvScale.z * gScaleCache[parentIndex].mInvScale.z >> 12);
+            gScaleCache[nodeIndex].mInvScale.x =
+                (s32) ((s64) scales->mInvScale.x * gScaleCache[parentIndex].mInvScale.x >> 12);
+            gScaleCache[nodeIndex].mInvScale.y =
+                (s32) ((s64) scales->mInvScale.y * gScaleCache[parentIndex].mInvScale.y >> 12);
+            gScaleCache[nodeIndex].mInvScale.z =
+                (s32) ((s64) scales->mInvScale.z * gScaleCache[parentIndex].mInvScale.z >> 12);
             MIi_CpuCopy32(&gScaleCache[parentIndex], &jntAnmResult->mScaleEx0, sizeof(struct JntScale));
         }
     }

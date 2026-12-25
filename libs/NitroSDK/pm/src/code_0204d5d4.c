@@ -64,7 +64,7 @@ void UpdateDogCircleDog(struct DogObject *dog, void *other, BOOL canSendEvent) {
                 dog->mStep = 2;
                 SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x11e);
             }
-            dog->mLookMode = 0;
+            dog->mLookMode = DOG_LOOK_AHEAD;
             SetDogTurnMotion200DecayCD0(dog);
             SetDogWideCollisionPriority2(dog);
             if (dog->mConditionKind == 2) {
@@ -135,7 +135,7 @@ void UpdateDogCircleDog(struct DogObject *dog, void *other, BOOL canSendEvent) {
                 SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0);
                 SetDogRunAMotion(dog);
                 SetDogWideCollisionPriority1(dog);
-                dog->mLookMode = 7;
+                dog->mLookMode = DOG_LOOK_AT_POINT_FAST;
                 dog->mStep = 0;
             }
             if (!canSendEvent) {

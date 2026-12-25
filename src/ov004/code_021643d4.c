@@ -120,7 +120,7 @@ void SetDogRoadTargetAndSpeed(struct DogObject *dog) {
     seed = manager->mRandomSeed * 0x10dcd + 1;
     manager->mRandomSeed = seed;
     if ((u16) ((u32) (oddsByKind[dogKind] * GetDogRandomLow16_inline(seed)) >> 0x10) == 0) {
-        dog->mLookMode = 3;
+        dog->mLookMode = DOG_LOOK_AT_CAMERA;
     }
     manager2 = gDogManager;
     seed2 = manager2->mRandomSeed * 0x10dcd + 1;
@@ -143,19 +143,19 @@ void SetDogRoadTargetAndSpeed(struct DogObject *dog) {
             dog->mEventValue = MUL_FIXED12_ROUNDED(bodySize3, 0x320);
             break;
         case 2:
-            dog->mLookMode = 0;
+            dog->mLookMode = DOG_LOOK_AHEAD;
             dog->mMoveTargetPos.x += 0x14000;
             bodySize4 = GetDogBodySize(dog);
             dog->mEventValue = MUL_FIXED12_ROUNDED(bodySize4, 0x3cf);
             break;
         case 3:
-            dog->mLookMode = 0;
+            dog->mLookMode = DOG_LOOK_AHEAD;
             dog->mMoveTargetPos.x += 0x14000;
             bodySize5 = GetDogBodySize(dog);
             dog->mEventValue = MUL_FIXED12_ROUNDED(bodySize5, 0x579);
             break;
         case 4:
-            dog->mLookMode = 0;
+            dog->mLookMode = DOG_LOOK_AHEAD;
             dog->mMoveTargetPos.x += 0x14000;
             bodySize6 = GetDogBodySize(dog);
             dog->mEventValue = MUL_FIXED12_ROUNDED(bodySize6, 0x880);
@@ -1278,14 +1278,14 @@ void UpdateDogRoadLookAtCamera(struct DogObject *dog) {
             case 5:
             case 6:
                 SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 9);
-                dog->mLookMode = 5;
+                dog->mLookMode = DOG_LOOK_AT_POINT;
                 dog->mLookTargetPos = cameraPos.mPos;
                 break;
             case 1:
             case 2:
             case 3:
                 SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 6);
-                dog->mLookMode = 0xa;
+                dog->mLookMode = DOG_LOOK_TWIST;
                 dog->mLookTargetPos = cameraPos.mPos;
                 break;
         }
@@ -2168,7 +2168,7 @@ void UpdateDogWalkItemSmell(struct DogObject *dog) {
             } else if (distanceSquared < GetDogBodySize(dog) * 3) {
                 dog->mStep = 3;
                 dog->mStateValue = 0;
-                dog->mLookMode = 5;
+                dog->mLookMode = DOG_LOOK_AT_POINT;
                 SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x8e);
                 SetDogBackWalkMotion(dog);
             }
@@ -2187,9 +2187,9 @@ void UpdateDogWalkItemSmell(struct DogObject *dog) {
             }
             dogScale3 = GetDogScale(dog);
             if (GetDogFrontDistanceSquared(dog, &dog->mLookTargetPos) < MUL_FIXED12_ROUNDED(dogScale3, 0x300c)) {
-                dog->mLookMode = 0x10;
+                dog->mLookMode = DOG_LOOK_NO_TWIST_FAST;
             } else {
-                dog->mLookMode = 7;
+                dog->mLookMode = DOG_LOOK_AT_POINT_FAST;
             }
             dog->mStateValue++;
             if (dog->mStateValue > 0x3c) {
@@ -2202,7 +2202,7 @@ void UpdateDogWalkItemSmell(struct DogObject *dog) {
                     bodySize2 = GetDogBodySize(dog);
                     dog->mStateValue2 = -MUL_FIXED12_ROUNDED(bodySize2, 0x120);
                 }
-                dog->mLookMode = 5;
+                dog->mLookMode = DOG_LOOK_AT_POINT;
                 SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x8e);
                 SetDogTurnMotion180(dog);
             }
@@ -2217,7 +2217,7 @@ void UpdateDogWalkItemSmell(struct DogObject *dog) {
             if (dog->mStateValue > 0xf) {
                 dog->mStep = 0;
                 dog->mStateValue = 0;
-                dog->mLookMode = 5;
+                dog->mLookMode = DOG_LOOK_AT_POINT;
                 SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x12);
                 SetDogTrotMotion(dog);
             }
@@ -2227,7 +2227,7 @@ void UpdateDogWalkItemSmell(struct DogObject *dog) {
             if (dog->mStateValue > 0x1e) {
                 dog->mStep = 0;
                 dog->mStateValue = 0;
-                dog->mLookMode = 5;
+                dog->mLookMode = DOG_LOOK_AT_POINT;
                 SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x12);
                 SetDogTrotMotion(dog);
             }
