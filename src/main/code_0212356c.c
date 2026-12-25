@@ -46,7 +46,6 @@ void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
     struct Console *console;
     s32 touchX;
     s32 touchY;
-    s32 unused;
     s32 rect;
     u16 idlePalette;
     u16 pressedPalette;

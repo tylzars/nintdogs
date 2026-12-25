@@ -3048,7 +3048,6 @@ BOOL ClampIntoTurnedBox(const Vec3 *pos, const Vec3 *prevPos, s32 radius, Vec3 *
     s32 cosWidth;
     s32 sinDepth;
     s32 sinWidth;
-    s32 v4;
     s32 highBaseX;
     s32 lowBaseX;
     s32 highBaseZ;

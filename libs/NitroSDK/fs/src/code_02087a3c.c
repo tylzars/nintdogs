@@ -17,10 +17,8 @@ FSFile *NextCommand(FSArchive *arc) {
     FSFile *firstFile;
     s32 isRunning;
     s32 isFirstRun;
-    s32 v11;
     s32 isSync;
     s32 isStillRunning;
-    s32 v14;
     s32 isStopPending;
     FSFile tempFile;
 

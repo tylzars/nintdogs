@@ -83,9 +83,6 @@ s32 LoadRoad(void *heap, s32 area) {
     long slotIndex;
     s32 wanted;
     struct Unk020c93d4 *roadAnim;
-    s32 unused1;
-    s32 unused2;
-    s32 unused3;
     struct Unk020c93d4 *materialAnim;
     char path[64];
     struct Unk020ca3a8 *models[3][8];

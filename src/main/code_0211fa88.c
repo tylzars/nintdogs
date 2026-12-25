@@ -33,13 +33,10 @@ void UpdateOwnerInfoSceneCells(struct OwnerInfoScene *scene) {
     s32 index;
     u8 *cellIdPtr;
     s32 cell;
-    s32 unused1;
     s32 dogCount;
     u32 secondCell;
     u32 firstCell;
-    s32 unused2;
     struct DogObject *dog;
-    s32 unused3;
 
     for (index = 0; index < 4; index++) {
         for (cell = 0; cell < gOwnerInfoButtonCellCounts[index]; cell++) {

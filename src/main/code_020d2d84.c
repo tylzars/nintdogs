@@ -432,7 +432,6 @@ void UpdateMessageWindow(void) {
     u32 x;
     u32 y;
     s32 ease;
-    struct Unk0209b160B *v6;
     void *colors;
     struct Unk02007344 *canvas;
 

@@ -40,7 +40,6 @@ const u8 gFriendInfoCellIds[24] = {0,    1,    2,    3,    4,    5,    0xf,  0x1
 
 void UpdateFriendInfoCells(struct FriendInfoScene *scene) {
     struct FriendProfile *profile;
-    s32 unused;
     s32 dogSlot;
     s32 i;
     const u8 *buttonCell;

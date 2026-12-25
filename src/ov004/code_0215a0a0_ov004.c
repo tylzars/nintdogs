@@ -103,7 +103,6 @@ void InitWalkMap(void *heap) {
     struct DogObject *dog;
     s32 i;
     s32 j;
-    s32 k;
     s32 row;
     s32 found;
     s16 pick;
@@ -2651,7 +2650,6 @@ void DrawWalkFindSpots(void) {
     struct Unkov004_0216e3c0B *map2;
     struct Unkov004_0215b5a4 *route;
     struct Unkov004_0215b5a4 *route2;
-    struct Unkov004_0216e3c0B *v9;
     s32 j;
     struct Unkov004_0216e3c0B *map3;
     struct Unkov004_0215b5a4 *route3;

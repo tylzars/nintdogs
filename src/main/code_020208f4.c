@@ -5259,7 +5259,6 @@ s32 GetDogScoreLevel(struct DogObject *dog, s32 score) {
     s32 sizeClass;
     s16 level;
     s32 threshold;
-    struct DogObject *unused;
 
     row = data_02139ffc[gField->mUnk_06];
     size = dog->mSaveData->mBodySize;
@@ -5516,9 +5515,6 @@ void StartDogBaseAnim(struct DogObject *dog) {
 }
 
 void SetDogBaseAnimByLevel(struct DogObject *dog, s32 level) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
 
     switch (level) {
         case 0:
@@ -5542,9 +5538,6 @@ void SetDogBaseAnim(struct DogObject *dog, s32 gait) {
 
 void SetDogBaseAnimByCondition(struct DogObject *dog) {
     s32 level;
-    s32 v2;
-    s32 v3;
-    s32 v4;
 
     level = GetDogConditionLevel(dog);
     switch (level) {
@@ -5612,9 +5605,6 @@ void SetDogBaseAnimByScoreRow3(struct DogObject *dog, s32 score) {
 
 void SetDogBaseAnimByItem(struct DogObject *dog) {
     s32 level;
-    s32 v2;
-    s32 v3;
-    s32 v4;
 
     level = GetDogTargetItemLevel(dog);
     switch (level) {

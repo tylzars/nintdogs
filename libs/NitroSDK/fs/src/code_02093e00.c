@@ -319,8 +319,6 @@ s32 NormalizeVoiceSamples(s16 *samples, u32 sampleCount, s32 gate, s32 knownPeak
     u32 index;
     s32 peak;
     s32 gain;
-    s32 v4;
-    s32 v5;
     s32 sample;
     s16 magnitude;
     s32 scaled;

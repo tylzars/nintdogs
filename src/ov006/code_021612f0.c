@@ -167,8 +167,6 @@ void UpdateAgilitySeesaw(struct AgilityObstacle *obstacle) {
     s32 endHeight;
     s32 tiltY;
     s32 flatScale;
-    s32 v24;
-    s32 v25;
     s32 orthoXz;
     s32 orthoXy;
     s32 orthoYz;

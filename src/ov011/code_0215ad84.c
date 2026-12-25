@@ -85,7 +85,6 @@ void UpdateDogViewerModel(struct DogViewerModel *model) {
     struct AnimFrameState *playback;
     s32 frameStep;
     s32 repeatKeys;
-    s32 v34;
     s32 angleY;
     s32 deltaY;
     s32 rateY;

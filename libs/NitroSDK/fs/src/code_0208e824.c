@@ -1060,7 +1060,6 @@ void StopAmbient(s32 frames) {
 void UpdateAmbient(void) {
     struct AmbientSound *ambient;
     s16 slot;
-    u16 *v3;
     u16 slotBit;
     NNSSndSeqPlayer **handle;
     struct AmbientSound *state;

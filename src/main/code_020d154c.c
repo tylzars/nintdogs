@@ -127,9 +127,7 @@ void ResetSaveEntryData(struct SaveArea *block, s32 index) {
     struct WalkNpcEntry *walkRecord;
     struct Unk020ce1d4 *unlock;
     s16 contestRow;
-    s32 v14;
     s16 contestCol;
-    s32 v16;
     struct OwnedItem *itemSlot;
     s16 slotIndex;
     s32 zero;

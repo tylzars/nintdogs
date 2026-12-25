@@ -26,8 +26,6 @@ void SendTouchCommand3(u32 a, u32 data) {
 
 u32 TP_CalcCalibrateParam(TPCalibrateParam *calibrate, u16 rawX1, u16 rawY1, u16 dx1, u16 dy1, u16 rawX2, u16 rawY2,
                           u16 dx2, u16 dy2) {
-    s32 rxWidth;
-    s32 dxWidth;
     s32 ryWidth;
     u32 dyWidth;
     s32 value;

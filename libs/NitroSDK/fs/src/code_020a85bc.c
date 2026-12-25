@@ -94,7 +94,6 @@ void SwingHeldItem(struct ItemObject *item) {
     struct BreedItemReach *reach;
     s32 forwardY;
     s32 forwardZ;
-    s32 v6;
     s32 scale;
     s32 flingX;
     s32 flingZ;

@@ -248,13 +248,8 @@ static inline struct ItemObject *GetItemAt_inline(s32 index) {
 
 void ReleaseItems(void) {
     s16 i;
-    struct ItemManager *v2;
     struct ItemObject *item;
-    u8 v4;
     s16 j;
-    struct ItemManager *v6;
-    s32 v7;
-    s32 v8;
 
     for (i = 0; i < 7; i++) {
         item = GetItemAt_inline(i);

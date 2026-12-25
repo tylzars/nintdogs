@@ -25,9 +25,6 @@ void SetupAccessoryRow(s32 row, s32 itemIndex) {
     s32 unused6;
     s32 unused5;
     s32 unused4;
-    s32 unused3;
-    s32 unused2;
-    s32 unused1;
     s32 usedCount;
     s32 buttonImage;
     s32 dogSlot;

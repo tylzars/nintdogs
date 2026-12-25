@@ -139,7 +139,6 @@ void CopyMessageText(struct Unk020cb9f8 *file, s32 messageId, s32 variant, void 
 s32 FindMessageIndex(struct Unk020cb9f8 *file, s32 messageId, s32 variant) {
     s32 found;
     u32 entry;
-    s32 unused;
     u32 i;
     s32 entryId;
     s32 entryVariant;

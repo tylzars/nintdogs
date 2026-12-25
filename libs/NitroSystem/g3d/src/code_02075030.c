@@ -985,7 +985,6 @@ void NNSi_G3dFuncSbc_ENVMAP(NNSG3dRS *a0, u32 a1) {
     u32 v4;
     u32 v5;
     NNSG3dMatAnmResult *v6;
-    u32 v7;
 
     if (!(a0->mFlag & RENDER_STATE_SKIP_DRAW) && (a0->mFlag & RENDER_STATE_NODE_VISIBLE)) {
         if ((a0->mMatAnmResult->mPrmTexImage & 0xc0000000) != TEXCOORD_SOURCE_ENVIRONMENT) {
@@ -1048,7 +1047,6 @@ void NNSi_G3dFuncSbc_PRJMAP(NNSG3dRS *a0, u32 a1) {
     u32 v4;
     u32 v5;
     NNSG3dMatAnmResult *v6;
-    u32 v7;
 
     if (!(a0->mFlag & RENDER_STATE_SKIP_DRAW) && (a0->mFlag & RENDER_STATE_NODE_VISIBLE)) {
         NNS_G3dGetCurrentMtx(&b4, 0);

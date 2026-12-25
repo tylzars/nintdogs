@@ -5641,7 +5641,6 @@ void PoseDogTail1Joint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
     s32 yAxisY;
     s32 zAxisZ;
     s32 zAxisY;
-    s32 unusedValue;
     s32 blend;
     Vec3 boneDir;
     Vec3 yAxis;
@@ -5727,7 +5726,6 @@ void PoseDogTail2Joint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
     s32 savedZ;
     s32 zAxisZ;
     s32 zAxisY;
-    s32 unusedValue;
     s32 blend;
     Vec3 boneDir;
     Vec3 yAxis;

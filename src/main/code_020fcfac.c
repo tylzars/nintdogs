@@ -120,9 +120,6 @@ void SetKeyboardKeyPalette(struct KeyboardScene *keyboard, s32 key, s32 palette)
     s32 height;
     u16 *map;
     u16 paletteBits;
-    s32 unused1;
-    s32 unused2;
-    u16 *unused3;
 
     console = gConsole;
     screenWork = &GetConsoleLayer_inline(2)->mBgImage;
