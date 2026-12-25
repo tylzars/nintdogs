@@ -5,32 +5,32 @@
 #include "code_02007de4.h"
 
 struct DogObject;
-struct Unkov003_021987f0;
-struct Unkov003_021987fc;
+struct DogUntouchedPoseFrameCounts;
+struct DogTouchedPoseFrameCounts;
 
-struct Unkov003_021987f0 {
-    /* 0 */ u16 mUnk_00[5];
+struct DogUntouchedPoseFrameCounts {
+    /* 0 */ u16 mFrameCounts[5];
 };
 
-struct Unkov003_021987fc {
-    /* 0 */ u16 mUnk_00[5];
+struct DogTouchedPoseFrameCounts {
+    /* 0 */ u16 mFrameCounts[5];
 };
 
-extern struct Unkov003_021987f0 data_ov003_021987f0;
-extern struct Unkov003_021987fc data_ov003_021987fc;
+extern struct DogUntouchedPoseFrameCounts gDogUntouchedPoseFrameCounts;
+extern struct DogTouchedPoseFrameCounts gDogTouchedPoseFrameCounts;
 
-void func_ov003_02188bb0(struct DogObject *a0, s32 a1, s32 a2, Vec3 *a3, s32 a4, s32 a5);
-void func_ov003_021890cc(struct DogObject *a0);
-void func_ov003_021890f8(struct DogObject *a0);
-void func_ov003_02189124(struct DogObject *a0);
-void func_ov003_02189160(struct DogObject *a0);
-void func_ov003_0218919c(struct DogObject *a0);
-void func_ov003_021891c8(struct DogObject *a0);
-void func_ov003_021891f4(struct DogObject *a0);
-void func_ov003_02189220(struct DogObject *a0);
-void func_ov003_0218924c(struct DogObject *a0);
-void func_ov003_0218927c(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4);
-void func_ov003_0218972c(struct DogObject *a0);
-void func_ov003_02189738(struct DogObject *a0);
-void func_ov003_02189744(struct DogObject *a0);
-void func_ov003_02189788(struct DogObject *a0);
+void UpdateDogTouchedPose(struct DogObject *dog, s32 pose, s32 pressMask, Vec3 *point, s32 radiusScale, s32 pointIndex);
+void UpdateDogState244(struct DogObject *dog);
+void UpdateDogState243(struct DogObject *dog);
+void UpdateDogState242(struct DogObject *dog);
+void UpdateDogState241(struct DogObject *dog);
+void UpdateDogState240(struct DogObject *dog);
+void UpdateDogState239(struct DogObject *dog);
+void UpdateDogState238(struct DogObject *dog);
+void UpdateDogState237(struct DogObject *dog);
+void UpdateDogState236(struct DogObject *dog);
+void UpdateDogUntouchedPose(struct DogObject *dog, s32 pose, s32 trickId, s32 trickVariant, s32 pressMask);
+void UpdateDogState235(struct DogObject *dog);
+void UpdateDogState234(struct DogObject *dog);
+void UpdateDogState233(struct DogObject *dog);
+void UpdateDogState232(struct DogObject *dog);

@@ -64,7 +64,7 @@ void UpdateDogPoseEarDragState(struct DogObject *dog, s32 pose, s32 pointIndex) 
     Vec3 offset;
 
     AddDogStat(dog, 5, 0xa);
-    func_ov003_0218a0f0(dog, 1);
+    UpdateDogTapCameraReset(dog, 1);
     dog->mCounters.mUnk_1c = 0;
     view = data_02159e94;
     moveY = view->mUnk_98;
@@ -83,7 +83,7 @@ void UpdateDogPoseEarDragState(struct DogObject *dog, s32 pose, s32 pointIndex) 
             dog->mCounters.mUnk_1e = moveTimer - 1;
         }
     }
-    func_ov003_02189b1c(dog);
+    UpdateDogFaceAndLook(dog);
     dog->mUnk_b9 = 1;
     index = (s16) pointIndex;
     cameraDir = data_02159e94->mUnk_1c->mCamera.mForward;
@@ -214,7 +214,7 @@ void UpdateDogState353(struct DogObject *dog) {
 
     frameReached = IsDogAnimFrameAtLeast(dog, 7);
     touchedPoint = GetDogTouchedSpot(dog);
-    func_ov003_0218a0f0(dog, touchedPoint);
+    UpdateDogTapCameraReset(dog, touchedPoint);
     dog->mCounters.mUnk_1c = 1;
     dog->mCounters.mUnk_1e = 0;
     if (touchedPoint != 0) {
@@ -239,7 +239,7 @@ void UpdateDogState354(struct DogObject *dog) {
 
     frameReached = IsDogAnimFrameAtLeast(dog, 7);
     touchedPoint = GetDogTouchedSpot(dog);
-    func_ov003_0218a0f0(dog, touchedPoint);
+    UpdateDogTapCameraReset(dog, touchedPoint);
     dog->mCounters.mUnk_1c = 1;
     dog->mCounters.mUnk_1e = 0;
     if (touchedPoint != 0) {
@@ -264,7 +264,7 @@ void UpdateDogState355(struct DogObject *dog) {
 
     frameReached = IsDogAnimFrameAtLeast(dog, 7);
     touchedPoint = GetDogTouchedSpot(dog);
-    func_ov003_0218a0f0(dog, touchedPoint);
+    UpdateDogTapCameraReset(dog, touchedPoint);
     dog->mCounters.mUnk_1c = 1;
     dog->mCounters.mUnk_1e = 0;
     if (touchedPoint != 0) {
@@ -289,7 +289,7 @@ void UpdateDogState356(struct DogObject *dog) {
 
     frameReached = IsDogAnimFrameAtLeast(dog, 7);
     touchedPoint = GetDogTouchedSpot(dog);
-    func_ov003_0218a0f0(dog, touchedPoint);
+    UpdateDogTapCameraReset(dog, touchedPoint);
     dog->mCounters.mUnk_1c = 1;
     dog->mCounters.mUnk_1e = 0;
     if (touchedPoint != 0) {
@@ -314,7 +314,7 @@ void UpdateDogState357(struct DogObject *dog) {
 
     frameReached = IsDogAnimFrameAtLeast(dog, 4);
     touchedPoint = GetDogTouchedSpot(dog);
-    func_ov003_0218a0f0(dog, touchedPoint);
+    UpdateDogTapCameraReset(dog, touchedPoint);
     dog->mCounters.mUnk_1c = 1;
     dog->mCounters.mUnk_1e = 0;
     if (touchedPoint != 0) {
@@ -339,7 +339,7 @@ void UpdateDogState358(struct DogObject *dog) {
 
     frameReached = IsDogAnimFrameAtLeast(dog, 4);
     touchedPoint = GetDogTouchedSpot(dog);
-    func_ov003_0218a0f0(dog, touchedPoint);
+    UpdateDogTapCameraReset(dog, touchedPoint);
     dog->mCounters.mUnk_1c = 1;
     dog->mCounters.mUnk_1e = 0;
     if (touchedPoint != 0) {
@@ -370,7 +370,7 @@ void UpdateDogState359(struct DogObject *dog) {
     }
     IncrementDogTrickHeldFrames(dog);
     touchedPoint = GetDogTouchedSpot(dog);
-    func_ov003_0218a0f0(dog, touchedPoint);
+    UpdateDogTapCameraReset(dog, touchedPoint);
     dog->mCounters.mUnk_1c = 1;
     dog->mCounters.mUnk_1e = 0;
     if (touchedPoint != 0) {
@@ -401,7 +401,7 @@ void UpdateDogState360(struct DogObject *dog) {
     }
     IncrementDogTrickHeldFrames(dog);
     touchedPoint = GetDogTouchedSpot(dog);
-    func_ov003_0218a0f0(dog, touchedPoint);
+    UpdateDogTapCameraReset(dog, touchedPoint);
     dog->mCounters.mUnk_1c = 1;
     dog->mCounters.mUnk_1e = 0;
     if (touchedPoint != 0) {

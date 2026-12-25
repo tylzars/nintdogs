@@ -50,7 +50,7 @@ void UpdateDogState266(struct DogObject *dog) {
     } else {
         dog->mHeadTwistAngle = 0xf000;
     }
-    func_ov003_02188bb0(dog, 3, 0x1f, dog->mUnk_348, 0x14d2, 2);
+    UpdateDogTouchedPose(dog, 3, 0x1f, dog->mUnk_348, 0x14d2, 2);
 }
 
 void UpdateDogState267(struct DogObject *dog) {
@@ -83,7 +83,7 @@ void UpdateDogState267(struct DogObject *dog) {
     } else {
         dog->mHeadTwistAngle = 0xf000;
     }
-    func_ov003_02188bb0(dog, 4, 0x1f, dog->mUnk_348, 0x14d2, 2);
+    UpdateDogTouchedPose(dog, 4, 0x1f, dog->mUnk_348, 0x14d2, 2);
 }
 
 void UpdateDogState268(struct DogObject *dog) {
@@ -93,7 +93,7 @@ void UpdateDogState268(struct DogObject *dog) {
     GetTouchPointFacingCamera(gDogFieldControl, &offset, &dog->mUnk_2c4);
     offsetPtr = &offset;
     VEC_Subtract(offsetPtr, &dog->mUnk_2c4, offsetPtr);
-    func_ov003_02188bb0(dog, 5, 0x57, dog->mUnk_348, 0x14d2, 2);
+    UpdateDogTouchedPose(dog, 5, 0x57, dog->mUnk_348, 0x14d2, 2);
     if (dog->mCounters.mUnk_1e > 0x28) {
         SetDogNextAnim(dog, 0, 0x74);
         return;
@@ -111,7 +111,7 @@ void UpdateDogState269(struct DogObject *dog) {
     GetTouchPointFacingCamera(gDogFieldControl, &offset, &dog->mUnk_2c4);
     offsetPtr = &offset;
     VEC_Subtract(offsetPtr, &dog->mUnk_2c4, offsetPtr);
-    func_ov003_02188bb0(dog, 6, 0x2f, dog->mUnk_348, 0x14d2, 2);
+    UpdateDogTouchedPose(dog, 6, 0x2f, dog->mUnk_348, 0x14d2, 2);
     if (dog->mCounters.mUnk_1e > 0x28) {
         SetDogNextAnim(dog, 0, 0x75);
         return;
@@ -129,7 +129,7 @@ void UpdateDogState270(struct DogObject *dog) {
     GetTouchPointFacingCamera(gDogFieldControl, &offset, &dog->mUnk_2c4);
     offsetPtr = &offset;
     VEC_Subtract(offsetPtr, &dog->mUnk_2c4, offsetPtr);
-    func_ov003_02188bb0(dog, 7, 0x7f, dog->mUnk_348, 0x14d2, 2);
+    UpdateDogTouchedPose(dog, 7, 0x7f, dog->mUnk_348, 0x14d2, 2);
     if (dog->mCounters.mUnk_1e > 0x1e) {
         SetDogNextAnim(dog, 0, 0x18f);
         return;
@@ -147,7 +147,7 @@ void UpdateDogState271(struct DogObject *dog) {
     GetTouchPointFacingCamera(gDogFieldControl, &offset, &dog->mUnk_2c4);
     offsetPtr = &offset;
     VEC_Subtract(offsetPtr, &dog->mUnk_2c4, offsetPtr);
-    func_ov003_02188bb0(dog, 8, 0x7f, dog->mUnk_348, 0x14d2, 2);
+    UpdateDogTouchedPose(dog, 8, 0x7f, dog->mUnk_348, 0x14d2, 2);
     if (dog->mCounters.mUnk_1e > 0x1e) {
         SetDogNextAnim(dog, 0, 0x190);
         return;

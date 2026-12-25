@@ -324,7 +324,7 @@ void UpdateDogState445(struct DogObject *dog) {
 
     isAnimEnd = IsDogLayerAnimAtEnd(dog, 1);
     touchedSpot = GetDogTouchedSpot(dog);
-    func_ov003_0218a0f0(dog, touchedSpot);
+    UpdateDogTapCameraReset(dog, touchedSpot);
     dog->mCounters.mUnk_1c = 1;
     dog->mCounters.mUnk_1e = 0;
     if (touchedSpot != 0) {
@@ -344,7 +344,7 @@ void UpdateDogState446(struct DogObject *dog) {
 
     isAnimEnd = IsDogLayerAnimAtEnd(dog, 1);
     touchedSpot = GetDogTouchedSpot(dog);
-    func_ov003_0218a0f0(dog, touchedSpot);
+    UpdateDogTapCameraReset(dog, touchedSpot);
     dog->mCounters.mUnk_1c = 1;
     dog->mCounters.mUnk_1e = 0;
     if (touchedSpot != 0) {
@@ -364,7 +364,7 @@ void UpdateDogState447(struct DogObject *dog) {
 
     isAnimEnd = IsDogLayerAnimAtEnd(dog, 1);
     touchedSpot = GetDogTouchedSpot(dog);
-    func_ov003_0218a0f0(dog, touchedSpot);
+    UpdateDogTapCameraReset(dog, touchedSpot);
     dog->mCounters.mUnk_1c = 1;
     dog->mCounters.mUnk_1e = 0;
     if (touchedSpot != 0) {
@@ -384,7 +384,7 @@ void UpdateDogState448(struct DogObject *dog) {
 
     isAnimEnd = IsDogAnimAtEnd(dog);
     touchedSpot = GetDogTouchedSpot(dog);
-    func_ov003_0218a0f0(dog, touchedSpot);
+    UpdateDogTapCameraReset(dog, touchedSpot);
     dog->mCounters.mUnk_1c = 1;
     dog->mCounters.mUnk_1e = 0;
     if (touchedSpot != 0) {
@@ -404,7 +404,7 @@ void UpdateDogState449(struct DogObject *dog) {
 
     isAnimEnd = IsDogLayerAnimAtEnd(dog, 1);
     touchedSpot = GetDogTouchedSpot(dog);
-    func_ov003_0218a0f0(dog, touchedSpot);
+    UpdateDogTapCameraReset(dog, touchedSpot);
     dog->mCounters.mUnk_1c = 1;
     dog->mCounters.mUnk_1e = 0;
     if (touchedSpot != 0) {
@@ -424,7 +424,7 @@ void UpdateDogState450(struct DogObject *dog) {
 
     isAnimEnd = IsDogAnimAtEnd(dog);
     touchedSpot = GetDogTouchedSpot(dog);
-    func_ov003_0218a0f0(dog, touchedSpot);
+    UpdateDogTapCameraReset(dog, touchedSpot);
     dog->mCounters.mUnk_1c = 1;
     dog->mCounters.mUnk_1e = 0;
     if (touchedSpot != 0) {

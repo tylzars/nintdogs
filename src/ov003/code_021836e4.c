@@ -19,7 +19,7 @@ static inline void UpdateDogState451Common_inline(struct DogObject *dog, s32 nex
 
     isAnimAtEnd = IsDogAnimAtEnd(dog);
     touchedSpot = GetDogTouchedSpot(dog);
-    func_ov003_0218a0f0(dog, touchedSpot);
+    UpdateDogTapCameraReset(dog, touchedSpot);
     dog->mCounters.mUnk_1c = 1;
     dog->mCounters.mUnk_1e = 0;
     if (touchedSpot != 0) {
@@ -209,7 +209,7 @@ void UpdateDogState454(struct DogObject *dog) {
         dog->mStateValue4++;
     }
     AddDogStat(dog, 5, 0xa);
-    func_ov003_0218a0f0(dog, 1);
+    UpdateDogTapCameraReset(dog, 1);
     dog->mCounters.mUnk_1c = 0;
     fieldControl = data_02159e94;
     moveY = fieldControl->mUnk_98;

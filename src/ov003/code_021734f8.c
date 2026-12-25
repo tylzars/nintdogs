@@ -230,7 +230,7 @@ void UpdateDogWalkToViewSpotState(struct DogObject *dog) {
         bodySize = GetDogBodySize(dog);
         if (distanceSq < MUL_FIXED12_ROUNDED(nearScale, bodySize)) {
             if (isDoingVariant3 != 0) {
-                func_ov003_02189adc(dog);
+                StartDogFocus(dog);
             } else {
                 dog->mUnk_488 = 0;
                 PickDogNextState(dog);
@@ -1397,7 +1397,7 @@ void UpdateDogFaceOrLungeState(struct DogObject *dog, s32 firstLungeFrame, s32 l
         }
     } else {
         if (IsDogDoingTrick(dog, 1) != 0) {
-            func_ov003_02189adc(dog);
+            StartDogFocus(dog);
             return;
         }
         if (SetDogPoseActionState(dog, 1) != 0) {
@@ -1865,7 +1865,7 @@ void UpdateDogRubbableState(struct DogObject *dog, s32 pose, s32 touchMask, s32 
             SetDogFaceByCondition(dog);
         }
         touchedSpot = GetDogTouchedSpot(dog);
-        func_ov003_0218a0f0(dog, touchedSpot);
+        UpdateDogTapCameraReset(dog, touchedSpot);
         if (touchedSpot != 0 && IsDogTouchMoving_inline() != 0) {
             dog->mCounters.mUnk_1e++;
         } else {
@@ -2842,7 +2842,7 @@ void UpdateDogState548(struct DogObject *dog) {
     } else {
         dog->mUnk_b9 = 0;
     }
-    func_ov003_02189ca8(dog, GetDogAnimPose(dog));
+    UpdateDogPoseFace(dog, GetDogAnimPose(dog));
     TurnDogToCamera(dog);
     if (dog->mTurnKind == 0) {
         SetDogState(dog, 0xec);
@@ -3311,7 +3311,7 @@ void UpdateDogState939To943(struct DogObject *dog) {
         RequestEventForTouchingDogs(dog);
     }
     UpdateDogLookTarget(dog);
-    func_ov003_0218a0f0(dog, touchedSpot);
+    UpdateDogTapCameraReset(dog, touchedSpot);
     if (touchedSpot != 0 && GetDogTouchMoveSum_inline(data_02159e94) > 2) {
         dog->mCounters.mUnk_1e++;
     } else if (dog->mCounters.mUnk_1e != 0) {

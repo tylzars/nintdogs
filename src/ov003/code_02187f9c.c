@@ -127,7 +127,7 @@ void UpdateDogTouchPoint0State(struct DogObject *dog, s32 pose, s32 checkMask) {
             }
             break;
     }
-    func_ov003_02188bb0(dog, pose, checkMask, &dog->mUnk_378, 0x1004, 0);
+    UpdateDogTouchedPose(dog, pose, checkMask, &dog->mUnk_378, 0x1004, 0);
 }
 
 void UpdateDogState245(struct DogObject *dog) {
@@ -260,7 +260,7 @@ void UpdateDogTouchPoint1State(struct DogObject *dog, s32 pose, s32 checkMask) {
             }
             break;
     }
-    func_ov003_02188bb0(dog, pose, checkMask, &dog->mUnk_384, 0x2008, 1);
+    UpdateDogTouchedPose(dog, pose, checkMask, &dog->mUnk_384, 0x2008, 1);
 }
 
 void UpdateDogState254(struct DogObject *dog) {
@@ -365,7 +365,7 @@ void UpdateDogState263(struct DogObject *dog) {
     } else {
         dog->mHeadTwistAngle = 0xf000;
     }
-    func_ov003_02188bb0(dog, 0, 0x1ff, dog->mUnk_348, 0x14d2, 2);
+    UpdateDogTouchedPose(dog, 0, 0x1ff, dog->mUnk_348, 0x14d2, 2);
     depthY = NNS_G3dGlb.mCameraMtx.mRows[1].z;
     depthZ = NNS_G3dGlb.mCameraMtx.mRows[2].z;
     depthAxis.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
@@ -421,5 +421,5 @@ void UpdateDogState264(struct DogObject *dog) {
     } else {
         dog->mHeadTwistAngle = 0xf000;
     }
-    func_ov003_02188bb0(dog, 1, 0x1f, dog->mUnk_348, 0x14d2, 2);
+    UpdateDogTouchedPose(dog, 1, 0x1f, dog->mUnk_348, 0x14d2, 2);
 }

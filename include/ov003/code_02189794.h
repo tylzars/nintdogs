@@ -8,12 +8,12 @@
 
 struct DogObject;
 
-void func_ov003_02189794(struct DogObject *a0);
-void func_ov003_02189adc(struct DogObject *a0);
-void func_ov003_02189b1c(struct DogObject *a0);
-void func_ov003_02189ca8(struct DogObject *a0, s32 a1);
-s32 func_ov003_02189e10(struct DogObject *a0, s32 a1, s32 a2, s32 a3, u16 a4);
-void func_ov003_0218a0f0(struct DogObject *a0, s32 a1);
+void UpdateDogFocusTouch(struct DogObject *dog);
+void StartDogFocus(struct DogObject *dog);
+void UpdateDogFaceAndLook(struct DogObject *dog);
+void UpdateDogPoseFace(struct DogObject *dog, s32 pose);
+BOOL UpdateDogRubFace(struct DogObject *dog, s32 pose, s32 mouthLeaveRange, s32 mouthRange, u16 mouthBase);
+void UpdateDogTapCameraReset(struct DogObject *dog, BOOL skipTaps);
 
 static inline void UpdateDogTouch569(struct DogObject *dog) {
     if (IsTouchHeldNear(gDogFieldControl, &dog->mUnk_378,
@@ -33,7 +33,7 @@ static inline void UpdateDogTouch569(struct DogObject *dog) {
     } else {
         dog->mUnk_b9 = 0;
     }
-    func_ov003_02189ca8(dog, GetDogAnimPose(dog));
+    UpdateDogPoseFace(dog, GetDogAnimPose(dog));
 }
 
 static inline void UpdateSideMoveDogTouch(struct DogObject *dog) {
@@ -54,5 +54,5 @@ static inline void UpdateSideMoveDogTouch(struct DogObject *dog) {
     } else {
         dog->mUnk_b9 = 0;
     }
-    func_ov003_02189ca8(dog, GetDogAnimPose(dog));
+    UpdateDogPoseFace(dog, GetDogAnimPose(dog));
 }

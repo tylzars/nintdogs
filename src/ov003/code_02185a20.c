@@ -23,7 +23,7 @@ static inline void UpdateDogState361To364_inline(struct DogObject *dog, s32 pose
     }
     IncrementDogTrickHeldFrames(dog);
     touchedSpot = GetDogTouchedSpot(dog);
-    func_ov003_0218a0f0(dog, touchedSpot);
+    UpdateDogTapCameraReset(dog, touchedSpot);
     dog->mCounters.mUnk_1c = 1;
     dog->mCounters.mUnk_1e = 0;
     if (touchedSpot != 0) {
@@ -231,7 +231,7 @@ void UpdateDogTrickState(struct DogObject *dog, s32 pose, s32 trickId, s32 varia
     if (isCommanded == 0 && IsDogDoingAnyTrick(dog) != 0) {
         isOtherTrick = TRUE;
     }
-    func_ov003_0218a0f0(dog, TRUE);
+    UpdateDogTapCameraReset(dog, TRUE);
     scale = GetDogScale(dog);
     otherScale = GetDogScale(dog);
     sidePoint = &(&dog->mTouchPoints[2])[(s16) side];

@@ -119,7 +119,7 @@ BOOL UpdateDogSideHold(struct DogObject *dog, s32 pose, s32 side) {
         UpdateDogWalkToTarget(dog, 0x300);
     }
     AddDogStat(dog, 5, 0xa);
-    func_ov003_0218a0f0(dog, TRUE);
+    UpdateDogTapCameraReset(dog, TRUE);
     dog->mCounters.mUnk_1c = 0;
     control = data_02159e94;
     moveY = control->mUnk_98;
@@ -138,7 +138,7 @@ BOOL UpdateDogSideHold(struct DogObject *dog, s32 pose, s32 side) {
             dog->mCounters.mUnk_1e = movingLevel - 1;
         }
     }
-    func_ov003_02189b1c(dog);
+    UpdateDogFaceAndLook(dog);
     dog->mUnk_b9 = TRUE;
     TryStartDogCondition2State(dog, pose);
     isHeld = FALSE;
