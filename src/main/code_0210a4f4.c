@@ -1,5 +1,5 @@
 #include "main/code_0210a4f4.h"
-#include "main/code_0210af18.h"
+#include "Tool/message_test_scene.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "Text/message_file_lookup.h"
 #include "Text/message_file_loading.h"

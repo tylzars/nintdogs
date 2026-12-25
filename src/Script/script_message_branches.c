@@ -1,5 +1,5 @@
 #include "Script/script_message_branches.h"
-#include "main/code_020f7be8.h"
+#include "Tool/live_test_scene.h"
 #include "Item/flying_disc_items.h"
 #include "Script/live_test_scene_setup.h"
 #include "Contest/contest_panel_cues.h"

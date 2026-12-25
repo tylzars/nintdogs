@@ -5,14 +5,14 @@
     .bss        start:0x0215b3c0 end:0x0215b3e0 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov011/code_0215a0a0_ov011.c:
+src/Tool/dog_viewer.c:
     complete
     .text       start:0x0215a0a0 end:0x0215ad84
     .rodata     start:0x0215b328 end:0x0215b398
     .data       start:0x0215b3a0 end:0x0215b3c0
 
 // provisional: file name and boundaries
-src/ov011/code_0215ad84.c:
+src/Tool/dog_viewer_camera_tail.c:
     complete
     .text       start:0x0215ad84 end:0x0215b328
     .bss        start:0x0215b3c0 end:0x0215b3e0

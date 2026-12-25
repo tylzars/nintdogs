@@ -4205,7 +4205,7 @@ src/Script/script_message_branches.c:
     .data       start:0x02144df8 end:0x02144e2c
 
 // provisional: file name and boundaries
-src/main/code_020f7be8.c:
+src/Tool/live_test_scene.c:
     complete
     .text       start:0x020f7be8 end:0x020f8248
 
@@ -4531,7 +4531,7 @@ src/main/code_0210a4f4.c:
     .bss        start:0x0215a030 end:0x0215a050
 
 // provisional: file name and boundaries
-src/main/code_0210af18.c:
+src/Tool/message_test_scene.c:
     complete
     .text       start:0x0210af18 end:0x0210b1c0
 
