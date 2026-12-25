@@ -2,7 +2,7 @@
 
 #include "House/bath_field_states.h"
 #include "Graphics/cell_state_and_picking.h"
-#include "main/data_02131b24.h"
+#include "Walk/item_pick_entries.h"
 #include "palette_data_unpack.h"
 
 struct WalkNpcLevels {

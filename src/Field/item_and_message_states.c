@@ -13,7 +13,7 @@
 #include "main/code_020e8aac.h"
 #include "House/home_field_states.h"
 #include "Contest/agility_map_scene.h"
-#include "ov004/code_0215a0a0_ov004.h"
+#include "Walk/walk_map_route.h"
 #include "Menu/message_window_slides.h"
 #include "Item/item_object_manager.h"
 

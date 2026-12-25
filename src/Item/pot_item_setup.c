@@ -4,7 +4,7 @@
 #include "Item/pot_flight.h"
 #include "Item/pot_entry_and_bounce.h"
 #include "tick_counter_timer_reservation.h"
-#include "main/code_0211a140.h"
+#include "Walk/random_item_pick.h"
 
 void InitPotAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     struct PotWork *work;

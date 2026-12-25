@@ -16,7 +16,7 @@
 #include "System/overlay_and_font_loading.h"
 #include "Field/time_of_day_light.h"
 #include "Item/worn_accessories.h"
-#include "main/code_0211c830.h"
+#include "Walk/walk_road_scenery.h"
 #include "Menu/owner_info_fades.h"
 #include "Item/lead_and_collar.h"
 #include "House/bath_body_washing.h"
@@ -37,10 +37,10 @@
 #include "Menu/console_scene_switching.h"
 #include "Contest/contest_panel_cues.h"
 #include "Menu/kept_button_slides.h"
-#include "ov004/code_0215a0a0_ov004.h"
+#include "Walk/walk_map_route.h"
 #include "System/system_globals_setup.h"
 #include "main/code_020e5504.h"
-#include "main/code_020e5984.h"
+#include "Walk/walk_run_states.h"
 #include "Field/wander_box_geometry.h"
 
 // Level used in place of the requested one unless -1.

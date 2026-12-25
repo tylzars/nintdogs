@@ -1,6 +1,6 @@
 #include "Save/owner_profile_settings.h"
 #include "Menu/console_scene_switching.h"
-#include "main/code_020eeffc.h"
+#include "Walk/map_select_scene.h"
 #include "Menu/keep_item_display.h"
 #include "Contest/contest_select_scene.h"
 #include "Menu/shower_mode_panel.h"

@@ -3,12 +3,12 @@
 #include "Item/item_state_requests.h"
 #include "Item/item_body_push.h"
 #include "Field/field_item_return.h"
-#include "main/code_0211a140.h"
-#include "main/code_0211c830.h"
-#include "ov004/code_0215a0a0_ov004.h"
+#include "Walk/random_item_pick.h"
+#include "Walk/walk_road_scenery.h"
+#include "Walk/walk_map_route.h"
 #include "Field/time_of_day_light.h"
 #include "Field/field_state_control.h"
-#include "main/code_020e5984.h"
+#include "Walk/walk_run_states.h"
 #include "Item/item_object_init.h"
 
 // An item box on the road scrolls until the walking dog gets it or it leaves the screen.

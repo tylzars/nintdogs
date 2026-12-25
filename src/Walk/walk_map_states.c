@@ -1,9 +1,9 @@
-#include "main/code_020e5be4.h"
+#include "Walk/walk_map_states.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "Field/field_state_entry.h"
 #include "Field/field_item_load_request.h"
 #include "House/home_field_states.h"
-#include "ov004/code_0215a0a0_ov004.h"
+#include "Walk/walk_map_route.h"
 #include "Menu/message_window_slides.h"
 #include "Text/dog_name_inserts.h"
 

@@ -1,4 +1,4 @@
-#include "ov004/code_0215a0a0_ov004.h"
+#include "Walk/walk_map_route.h"
 #include "System/game_heap_helpers.h"
 #include "Input/key_state_and_streams.h"
 #include "System/clock_and_touch.h"
@@ -9,7 +9,7 @@
 #include "palette_block_lookup.h"
 #include "Dog/dog_archive_streaming.h"
 #include "Field/field_loading.h"
-#include "main/code_0211c830.h"
+#include "Walk/walk_road_scenery.h"
 #include "Menu/owner_info_fades.h"
 #include "tick_counter_timer_reservation.h"
 #include "vram_transfer_queue.h"
@@ -20,11 +20,11 @@
 #include "layout_rect_hit_test.h"
 #include "fixed_divide_and_inverse.h"
 #include "Item/wind_up_toy_item.h"
-#include "main/code_0211a140.h"
+#include "Walk/random_item_pick.h"
 #include "Dog/Enter/dog_enter_walk_meet.h"
 #include "Graphics/cell_layout_drawing.h"
 #include "Field/field_state_control.h"
-#include "main/code_020e5984.h"
+#include "Walk/walk_run_states.h"
 #define WALK_MAP_STATE_DRAW 0
 #define WALK_MAP_STATE_PAGE_SCROLL 1
 #define WALK_MAP_STATE_CONFIRM 2

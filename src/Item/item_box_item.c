@@ -5,11 +5,11 @@
 #include "Item/item_state_requests.h"
 #include "Item/item_box_opening.h"
 #include "Item/item_mouth_grip.h"
-#include "main/code_0211c830.h"
-#include "ov004/code_0215a0a0_ov004.h"
+#include "Walk/walk_road_scenery.h"
+#include "Walk/walk_map_route.h"
 #include "Item/physics_and_doll_items.h"
 #include "Item/jerky_treat_item.h"
-#include "main/code_020e5984.h"
+#include "Walk/walk_run_states.h"
 #include "Item/item_box_item.h"
 
 void InitItemBoxItem(struct ItemObject *item, s32 *heap, s32 kind) {

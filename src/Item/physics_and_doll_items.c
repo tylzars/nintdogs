@@ -9,7 +9,7 @@
 #include "Item/item_body_push.h"
 #include "Item/pot_item_setup.h"
 #include "Item/item_mouth_grip.h"
-#include "main/code_0211a140.h"
+#include "Walk/random_item_pick.h"
 #include "resource_name_lookup.h"
 #include "bounded_string_print.h"
 #include "Item/doll_swing.h"

@@ -22,7 +22,7 @@
 #include "Contest/agility_finish_panel.h"
 #include "Item/balloon_flight.h"
 #include "Item/trophy_items.h"
-#include "main/code_0211a140.h"
+#include "Walk/random_item_pick.h"
 #include "vector_add_subtract_dot.h"
 #include "Sound/music_and_jingles.h"
 #include "Item/item_collision.h"

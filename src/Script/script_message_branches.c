@@ -7,7 +7,7 @@
 #include "Contest/dog_show_trick_result.h"
 #include "Menu/console_scene_switching.h"
 #include "Field/field_loading.h"
-#include "main/code_020e5be4.h"
+#include "Walk/walk_map_states.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "Field/field_state_control.h"
 #include "Item/item_object_manager.h"

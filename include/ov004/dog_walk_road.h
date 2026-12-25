@@ -1,9 +1,9 @@
 #pragma once
 
 #include "Dog/dog_manager_and_behavior.h"
-#include "main/code_0211c830.h"
+#include "Walk/walk_road_scenery.h"
 #include "Menu/owner_info_fades.h"
-#include "ov004/code_0215a0a0_ov004.h"
+#include "Walk/walk_map_route.h"
 #include "Dog/Enter/dog_enter_walk_meet.h"
 #include "System/clock_and_touch.h"
 

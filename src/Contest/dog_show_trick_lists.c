@@ -1,7 +1,7 @@
 #include "Contest/dog_show_trick_lists.h"
 #include "Dog/dog_particle_emitters.h"
 #include "Dog/dog_manager_and_behavior.h"
-#include "main/code_020e5be4.h"
+#include "Walk/walk_map_states.h"
 #include "Menu/console_scene_requests.h"
 #include "Contest/dog_show_cues.h"
 #include "Contest/contest_panel_cues.h"

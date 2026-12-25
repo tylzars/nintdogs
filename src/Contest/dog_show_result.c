@@ -6,7 +6,7 @@
 #include "Sound/sound_effect_players.h"
 #include "Camera/field_camera_control.h"
 #include "Contest/disc_contest_results.h"
-#include "main/code_020e5be4.h"
+#include "Walk/walk_map_states.h"
 #include "Contest/dog_show_trick_lists.h"
 #include "Menu/console_scene_requests.h"
 #include "Contest/dog_show_cues.h"

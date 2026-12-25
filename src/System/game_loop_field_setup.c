@@ -25,7 +25,7 @@
 #include "Menu/message_window_slides.h"
 #include "code_020c089c.h"
 #include "Dog/dog_anim_buffer_pool.h"
-#include "main/code_020e5984.h"
+#include "Walk/walk_run_states.h"
 #include "Save/save_screen_update.h"
 #include "main/code_020e8aac.h"
 #include "Hotel/hotel_and_kennel_work.h"

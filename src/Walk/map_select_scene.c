@@ -1,4 +1,4 @@
-#include "main/code_020eeffc.h"
+#include "Walk/map_select_scene.h"
 #include "Menu/main_menu_scene.h"
 #include "System/frame_loop_and_fading.h"
 #include "Menu/console_frame_update.h"

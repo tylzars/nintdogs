@@ -2,7 +2,7 @@
 #include "System/game_heap_helpers.h"
 #include "Item/item_object_init.h"
 #include "Item/jerky_treat_item.h"
-#include "main/code_0211a140.h"
+#include "Walk/random_item_pick.h"
 
 void InitBiscuitItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     struct ItemPhysicsWork *work;

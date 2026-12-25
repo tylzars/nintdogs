@@ -39,7 +39,7 @@
 #include "Dog/Choice/dog_call_reply_choice.h"
 #include "Dog/Choice/dog_circle_reply_choice.h"
 #include "Sound/music_and_jingles.h"
-#include "main/code_0211c830.h"
+#include "Walk/walk_road_scenery.h"
 #include "Menu/owner_info_fades.h"
 #include "Dog/Enter/dog_enter_walk_meet.h"
 #include "fixed_divide_and_inverse.h"

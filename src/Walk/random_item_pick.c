@@ -1,9 +1,9 @@
-#include "main/code_0211a140.h"
+#include "Walk/random_item_pick.h"
 #include "Save/owner_profile_settings.h"
 #include "Item/physics_and_doll_items.h"
 #include "tick_counter_timer_reservation.h"
-#include "main/data_02131ad8.h"
-#include "main/data_02131b24.h"
+#include "Walk/item_pick_count.h"
+#include "Walk/item_pick_entries.h"
 #include "Item/item_object_init.h"
 #include "Save/starting_items_and_unlocks.h"
 

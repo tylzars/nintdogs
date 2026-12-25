@@ -3948,7 +3948,7 @@ src/main/code_020e42f4.c:
     .data       start:0x021445d8 end:0x021445dc
 
 // provisional: file name and boundaries
-src/main/code_020e4d5c.c:
+src/Walk/walk_and_bath_work.c:
     complete
     .text       start:0x020e4d5c end:0x020e4f5c
 
@@ -3963,13 +3963,13 @@ src/main/code_020e5504.c:
     .text       start:0x020e5504 end:0x020e5984
 
 // provisional: file name and boundaries
-src/main/code_020e5984.c:
+src/Walk/walk_run_states.c:
     complete
     .text       start:0x020e5984 end:0x020e5be4
     .bss        start:0x02159ea8 end:0x02159eac
 
 // provisional: file name and boundaries
-src/main/code_020e5be4.c:
+src/Walk/walk_map_states.c:
     complete
     .text       start:0x020e5be4 end:0x020e600c
     .data       start:0x021445dc end:0x021445e0
@@ -4025,7 +4025,7 @@ src/main/code_020e8aac.c:
     .bss        start:0x02159eb0 end:0x02159eb4
 
 // provisional: file name and boundaries
-src/main/code_020e8bd4.c:
+src/Walk/walk_meet_states.c:
     complete
     .text       start:0x020e8bd4 end:0x020e91bc
 
@@ -4106,7 +4106,7 @@ src/Menu/console_scene_switching.c:
     .text       start:0x020ee564 end:0x020eeffc
 
 // provisional: file name and boundaries
-src/main/code_020eeffc.c:
+src/Walk/map_select_scene.c:
     complete
     .text       start:0x020eeffc end:0x020ef7b8
     .data       start:0x02144874 end:0x021449a0
@@ -4524,7 +4524,7 @@ src/Menu/digital_clock_panel.c:
     .data       start:0x02147918 end:0x02147958
 
 // provisional: file name and boundaries
-src/main/code_0210a4f4.c:
+src/Walk/npc_dog_messages.c:
     complete
     .text       start:0x0210a4f4 end:0x0210af18
     .data       start:0x02147958 end:0x02147998
@@ -4743,7 +4743,7 @@ src/Item/physics_and_doll_items.c:
     .data       start:0x0214a33c end:0x0214b300
 
 // provisional: file name and boundaries
-src/main/code_0211a140.c:
+src/Walk/random_item_pick.c:
     complete
     .text       start:0x0211a140 end:0x0211a420
     .rodata     start:0x02131814 end:0x02131820
@@ -4781,7 +4781,7 @@ src/Item/ball_b_item.c:
     .data       start:0x0214b4f4 end:0x0214b50c
 
 // provisional: file name and boundaries
-src/main/code_0211c830.c:
+src/Walk/walk_road_scenery.c:
     complete
     .text       start:0x0211c830 end:0x0211e104
     .rodata     start:0x0213187c end:0x02131984
@@ -4997,12 +4997,12 @@ src/Dog/dog_animation_table.c:
     .data       start:0x021410c0 end:0x02142a0c
 
 // provisional: file name and boundaries
-src/main/data_02131ad8.c:
+src/Walk/item_pick_count.c:
     complete
     .rodata     start:0x02131ad8 end:0x02131b24
 
 // provisional: file name and boundaries
-src/main/data_02131b24.c:
+src/Walk/item_pick_entries.c:
     complete
     .rodata     start:0x02131b24 end:0x02132260
 

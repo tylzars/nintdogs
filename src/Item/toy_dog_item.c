@@ -12,7 +12,7 @@
 #include "Item/pot_item_setup.h"
 #include "Item/item_mouth_grip.h"
 #include "Item/toy_dog_swing.h"
-#include "main/code_0211a140.h"
+#include "Walk/random_item_pick.h"
 #include "Graphics/scene_node_objects.h"
 #include "Item/physics_and_doll_items.h"
 

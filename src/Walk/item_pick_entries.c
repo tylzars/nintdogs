@@ -1,4 +1,4 @@
-#include "main/data_02131b24.h"
+#include "Walk/item_pick_entries.h"
 
 const struct ItemPickTotals gItemPickTotals[3] = {
     {{0x163, 0x181, 0x203, 0x1b8, 0x9c9, 0xa78}},

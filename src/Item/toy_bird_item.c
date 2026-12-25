@@ -15,7 +15,7 @@
 #include "System/vector_matrix_math.h"
 #include "Item/item_mouth_grip.h"
 #include "Graphics/material_animation_setup.h"
-#include "main/code_0211a140.h"
+#include "Walk/random_item_pick.h"
 #include "Field/field_state_control.h"
 #include "Item/physics_and_doll_items.h"
 #include "Item/item_object_manager.h"

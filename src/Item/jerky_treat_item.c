@@ -9,7 +9,7 @@
 #include "Item/item_bounce_response.h"
 #include "Item/item_body_push.h"
 #include "Item/pot_item_setup.h"
-#include "main/code_0211a140.h"
+#include "Walk/random_item_pick.h"
 #include "Item/physics_and_doll_items.h"
 #include "Field/field_items_and_touch.h"
 

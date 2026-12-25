@@ -5,9 +5,9 @@
 #include "Item/item_update_and_draw.h"
 #include "Item/item_object_init.h"
 #include "Item/item_state_requests.h"
-#include "main/code_0211c830.h"
+#include "Walk/walk_road_scenery.h"
 #include "House/bath_field_states.h"
-#include "main/code_020e5984.h"
+#include "Walk/walk_run_states.h"
 
 const s32 gWalkItemRadii[3] = {0x829, 0xa3d, 0x9c3};
 

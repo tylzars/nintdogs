@@ -1,5 +1,5 @@
 #include "Contest/agility_run_states.h"
-#include "main/code_020e5be4.h"
+#include "Walk/walk_map_states.h"
 #include "System/game_heap_helpers.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "Sound/sound_effect_players.h"

@@ -1,7 +1,7 @@
 #include "Dog/Enter/dog_enter_walk_meet.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "Menu/best_records_cells.h"
-#include "ov004/code_0215a0a0_ov004.h"
+#include "Walk/walk_map_route.h"
 #include "Field/field_state_control.h"
 #include "Item/item_object_manager.h"
 #include "System/clock_and_touch.h"

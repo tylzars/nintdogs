@@ -13,7 +13,7 @@
 #include "Field/field_state_entry.h"
 #include "House/bath_field_states.h"
 #include "main/code_020e5504.h"
-#include "main/code_020e8bd4.h"
+#include "Walk/walk_meet_states.h"
 #include "Menu/kept_button_slides.h"
 #include "Field/field_loading.h"
 #include "Menu/message_window_slides.h"

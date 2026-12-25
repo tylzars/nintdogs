@@ -1,5 +1,5 @@
 #include "Tool/message_test_scene.h"
-#include "main/code_0210a4f4.h"
+#include "Walk/npc_dog_messages.h"
 #include "Input/key_state_and_streams.h"
 #include "Text/message_file_lookup.h"
 #include "Text/message_file_loading.h"

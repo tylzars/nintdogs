@@ -3,7 +3,7 @@
 #include "color_blend_and_background_affine.h"
 #include "System/overlay_and_font_loading.h"
 #include "Menu/console_frame_update.h"
-#include "main/code_0211c830.h"
+#include "Walk/walk_road_scenery.h"
 #include "Menu/owner_info_scene.h"
 #include "Dog/State/dog_state_pull_kick.h"
 #include "Menu/console_scene_switching.h"
