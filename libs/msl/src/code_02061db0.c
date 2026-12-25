@@ -10,57 +10,57 @@ void (*gRaiseHandlers[7])(s32);
 void (*gRaiseHandlers[7])(s32);
 
 char *strcpy(char *dst, const char *src) {
-    u8 *v1;
-    u8 *v2;
-    u32 v3;
-    u32 v4;
+    u8 *dstCursor;
+    u8 *srcCursor;
+    u32 word;
+    u32 srcAlign;
 
-    v2 = (u8 *) src;
-    v1 = (u8 *) dst;
-    v4 = (u32) v2 & 3;
-    if (((u32) v1 & 3) == v4) {
-        if (v4 != 0) {
-            if ((*v1 = *v2) == 0) {
+    srcCursor = (u8 *) src;
+    dstCursor = (u8 *) dst;
+    srcAlign = (u32) srcCursor & 3;
+    if (((u32) dstCursor & 3) == srcAlign) {
+        if (srcAlign != 0) {
+            if ((*dstCursor = *srcCursor) == 0) {
                 return dst;
             }
-            for (v4 = 3 - v4; v4 != 0; v4--) {
-                if ((*++v1 = *++v2) == 0) {
+            for (srcAlign = 3 - srcAlign; srcAlign != 0; srcAlign--) {
+                if ((*++dstCursor = *++srcCursor) == 0) {
                     return dst;
                 }
             }
-            v1++;
-            v2++;
+            dstCursor++;
+            srcCursor++;
         }
-        v3 = *(u32 *) v2;
-        if (!((v3 + 0xfefefeff) & 0x80808080)) {
-            v1 -= 4;
+        word = *(u32 *) srcCursor;
+        if (!((word + 0xfefefeff) & 0x80808080)) {
+            dstCursor -= 4;
             do {
-                *(u32 *) (v1 += 4) = v3;
-                v2 += 4;
-                v3 = *(u32 *) v2;
-            } while (!((v3 + 0xfefefeff) & 0x80808080));
-            v1 += 4;
+                *(u32 *) (dstCursor += 4) = word;
+                srcCursor += 4;
+                word = *(u32 *) srcCursor;
+            } while (!((word + 0xfefefeff) & 0x80808080));
+            dstCursor += 4;
         }
     }
-    if ((*v1 = *v2) == 0) {
+    if ((*dstCursor = *srcCursor) == 0) {
         return dst;
     }
-    while ((*++v1 = *++v2) != 0) {
+    while ((*++dstCursor = *++srcCursor) != 0) {
     }
     return dst;
 }
 
 char *strncpy(void *dst, const void *src, u32 count) {
-    u8 *v1;
-    const u8 *v2;
+    u8 *dstCursor;
+    const u8 *srcCursor;
 
-    v2 = (const u8 *) src;
-    v1 = (u8 *) dst;
+    srcCursor = (const u8 *) src;
+    dstCursor = (u8 *) dst;
     if (count != 0) {
         do {
-            if ((*v1++ = *v2++) == 0) {
+            if ((*dstCursor++ = *srcCursor++) == 0) {
                 while (--count != 0) {
-                    *v1++ = 0;
+                    *dstCursor++ = 0;
                 }
                 break;
             }
@@ -70,82 +70,82 @@ char *strncpy(void *dst, const void *src, u32 count) {
 }
 
 s32 strcmp(const char *left, const char *right) {
-    const u8 *v1 = (const u8 *) left;
-    const u8 *v2 = (const u8 *) right;
-    u32 v3;
-    u32 v4;
-    u32 v5;
+    const u8 *leftCursor = (const u8 *) left;
+    const u8 *rightCursor = (const u8 *) right;
+    u32 leftValue;
+    u32 rightValue;
+    u32 leftAlign;
 
-    v3 = *v1;
-    v4 = *v2;
-    if (v3 - v4) {
-        return v3 - v4;
+    leftValue = *leftCursor;
+    rightValue = *rightCursor;
+    if (leftValue - rightValue) {
+        return leftValue - rightValue;
     }
-    v5 = (u32) v1 & 3;
-    if (((u32) v2 & 3) == v5) {
-        if (v5 != 0) {
-            if (v3 == 0) {
+    leftAlign = (u32) leftCursor & 3;
+    if (((u32) rightCursor & 3) == leftAlign) {
+        if (leftAlign != 0) {
+            if (leftValue == 0) {
                 return 0;
             }
-            for (v5 = 3 - v5; v5 != 0; v5--) {
-                v3 = *++v1;
-                v4 = *++v2;
-                if (v3 - v4) {
-                    return v3 - v4;
+            for (leftAlign = 3 - leftAlign; leftAlign != 0; leftAlign--) {
+                leftValue = *++leftCursor;
+                rightValue = *++rightCursor;
+                if (leftValue - rightValue) {
+                    return leftValue - rightValue;
                 }
-                if (v3 == 0) {
+                if (leftValue == 0) {
                     return 0;
                 }
             }
-            v1++;
-            v2++;
+            leftCursor++;
+            rightCursor++;
         }
-        v3 = *(u32 *) v1;
-        v4 = *(u32 *) v2;
-        if (!((v3 + 0xfefefeff) & 0x80808080)) {
-            while (v3 == v4) {
-                v3 = *(u32 *) (v1 += 4);
-                v4 = *(u32 *) (v2 += 4);
-                if ((v3 + 0xfefefeff) & 0x80808080) {
+        leftValue = *(u32 *) leftCursor;
+        rightValue = *(u32 *) rightCursor;
+        if (!((leftValue + 0xfefefeff) & 0x80808080)) {
+            while (leftValue == rightValue) {
+                leftValue = *(u32 *) (leftCursor += 4);
+                rightValue = *(u32 *) (rightCursor += 4);
+                if ((leftValue + 0xfefefeff) & 0x80808080) {
                     goto l1;
                 }
             }
-            v1--;
-            v2--;
+            leftCursor--;
+            rightCursor--;
             goto l2;
         }
     l1:
-        v3 = *v1;
-        v4 = *v2;
-        if (v3 - v4) {
-            return v3 - v4;
+        leftValue = *leftCursor;
+        rightValue = *rightCursor;
+        if (leftValue - rightValue) {
+            return leftValue - rightValue;
         }
     }
 l2:
-    if (v3 == 0) {
+    if (leftValue == 0) {
         return 0;
     }
     do {
-        v3 = *++v1;
-        v4 = *++v2;
-        if (v3 - v4) {
-            return v3 - v4;
+        leftValue = *++leftCursor;
+        rightValue = *++rightCursor;
+        if (leftValue - rightValue) {
+            return leftValue - rightValue;
         }
-    } while (v3 != 0);
+    } while (leftValue != 0);
     return 0;
 }
 
 char *strchr(const char *string, s32 chr) {
-    const u8 *v2 = (const u8 *) string;
-    u32 v3 = (u8) chr;
-    u32 v1;
+    const u8 *cursor = (const u8 *) string;
+    u32 target = (u8) chr;
+    u32 currentChar;
 
-    for (v1 = *v2++; v1 != 0; v1 = *v2++) {
-        if (v1 == v3) {
-            return (char *) (v2 - 1);
+    for (currentChar = *cursor++; currentChar != 0; currentChar = *cursor++) {
+        if (currentChar == target) {
+            return (char *) (cursor - 1);
         }
     }
-    return (char *) (v3 != 0 ? 0 : v2 - 1);
+    return (char *) (target != 0 ? 0 : cursor - 1);
 }
 
 static inline u32 GetRaiseThreadId(void) {

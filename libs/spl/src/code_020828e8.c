@@ -47,83 +47,83 @@ static inline void SetPolygonModulatedColor(ParticleInstance *ptcl, s32 emtrColo
 }
 
 s32 SPLDraw_Polygon(struct SPLManager *mgr, ParticleInstance *ptcl) {
-    s32 v2;
-    s32 v3;
-    const s16 *v4;
-    s32 v5;
-    s32 v6;
-    ParticleResourceHeader *v7;
-    s32 v8;
-    s32 v9;
-    ParticleResourceHeader *v16;
-    MtxFx43 b0;
-    MtxFx43 b48;
-    MtxFx43 b96;
+    s32 alpha;
+    s32 polygonAttr;
+    const s16 *sinCosTable;
+    s32 tableIndex;
+    s32 height;
+    ParticleResourceHeader *header;
+    s32 baseScale;
+    s32 width;
+    ParticleResourceHeader *drawHeader;
+    MtxFx43 worldMatrix;
+    MtxFx43 rotationMatrix;
+    MtxFx43 scaleMatrix;
 
-    v2 = ptcl->mBaseAlpha * (ptcl->mAnimAlpha + 1) >> 5;
-    reg_G3_POLYGON_ATTR = (ptcl->mPolygonId << 0x18) | (mgr->mMiscPolygonAttr | 0xc0) | (v2 << 0x10);
-    v3 = reg_G3_POLYGON_ATTR;
-    if (v2 == 0) {
-        return v3;
+    alpha = ptcl->mBaseAlpha * (ptcl->mAnimAlpha + 1) >> 5;
+    reg_G3_POLYGON_ATTR = (ptcl->mPolygonId << 0x18) | (mgr->mMiscPolygonAttr | 0xc0) | (alpha << 0x10);
+    polygonAttr = reg_G3_POLYGON_ATTR;
+    if (alpha == 0) {
+        return polygonAttr;
     }
-    v4 = FX_SinCosTable_;
-    v5 = ptcl->mAngle >> 4 << 1;
-    gSplRotateFunctions[mgr->mRenderStateEmitter->mResource->mHeader->mFlags.mRotateKind](v4[v5], v4[v5 + 1], &b48);
-    v6 = ptcl->mSize;
-    v7 = mgr->mRenderStateEmitter->mResource->mHeader;
-    v8 = v7->mBaseScale;
-    v9 = MUL_FIXED12_ROUNDED_S64(v6, v8);
-    ApplyPolygonAnimScale(ptcl, v7->mDrawParams.mScaleMode, &v6, &v9);
-    MTX_Scale43_(&b96, v9, v6, v6);
-    MTX_Concat43(&b96, &b48, &b0);
-    b0.mRows[3].x = ptcl->mOffset.x + ptcl->mEmitterPosition.x;
-    b0.mRows[3].y = ptcl->mOffset.y + ptcl->mEmitterPosition.y;
-    b0.mRows[3].z = ptcl->mOffset.z + ptcl->mEmitterPosition.z;
+    sinCosTable = FX_SinCosTable_;
+    tableIndex = ptcl->mAngle >> 4 << 1;
+    gSplRotateFunctions[mgr->mRenderStateEmitter->mResource->mHeader->mFlags.mRotateKind](sinCosTable[tableIndex], sinCosTable[tableIndex + 1], &rotationMatrix);
+    height = ptcl->mSize;
+    header = mgr->mRenderStateEmitter->mResource->mHeader;
+    baseScale = header->mBaseScale;
+    width = MUL_FIXED12_ROUNDED_S64(height, baseScale);
+    ApplyPolygonAnimScale(ptcl, header->mDrawParams.mScaleMode, &height, &width);
+    MTX_Scale43_(&scaleMatrix, width, height, height);
+    MTX_Concat43(&scaleMatrix, &rotationMatrix, &worldMatrix);
+    worldMatrix.mRows[3].x = ptcl->mOffset.x + ptcl->mEmitterPosition.x;
+    worldMatrix.mRows[3].y = ptcl->mOffset.y + ptcl->mEmitterPosition.y;
+    worldMatrix.mRows[3].z = ptcl->mOffset.z + ptcl->mEmitterPosition.z;
     G3_LoadMtx43(mgr->mRenderStateViewMatrix);
-    G3_MultMtx43(&b0);
+    G3_MultMtx43(&worldMatrix);
     SetPolygonModulatedColor(ptcl, mgr->mRenderStateEmitter->mColor);
-    v16 = mgr->mRenderStateEmitter->mResource->mHeader;
-    return gSplPlaneDrawFunctions[v16->mFlags.mPlaneKind](v16->mDrawParams.mTexCoordUShift & 0xff,
-                                                          v16->mDrawParams.mTexCoordVShift & 0xff);
+    drawHeader = mgr->mRenderStateEmitter->mResource->mHeader;
+    return gSplPlaneDrawFunctions[drawHeader->mFlags.mPlaneKind](drawHeader->mDrawParams.mTexCoordUShift & 0xff,
+                                                          drawHeader->mDrawParams.mTexCoordVShift & 0xff);
 }
 
 void SPLDraw_Child_Polygon(struct SPLManager *mgr, ParticleInstance *ptcl) {
-    s32 v2;
-    s32 v3;
-    const s16 *v4;
-    s32 v5;
-    s32 v6;
-    ParticleResourceHeader *v7;
-    s32 v8;
-    s32 v9;
-    ParticleChildAnim *v16;
-    MtxFx43 b0;
-    MtxFx43 b48;
-    MtxFx43 b96;
+    s32 alpha;
+    s32 polygonAttr;
+    const s16 *sinCosTable;
+    s32 tableIndex;
+    s32 height;
+    ParticleResourceHeader *header;
+    s32 baseScale;
+    s32 width;
+    ParticleChildAnim *childAnim;
+    MtxFx43 worldMatrix;
+    MtxFx43 rotationMatrix;
+    MtxFx43 scaleMatrix;
 
-    v2 = ptcl->mBaseAlpha * (ptcl->mAnimAlpha + 1) >> 5;
-    reg_G3_POLYGON_ATTR = (ptcl->mPolygonId << 0x18) | (mgr->mMiscPolygonAttr | 0xc0) | (v2 << 0x10);
-    v3 = reg_G3_POLYGON_ATTR;
-    if (v2 == 0) {
+    alpha = ptcl->mBaseAlpha * (ptcl->mAnimAlpha + 1) >> 5;
+    reg_G3_POLYGON_ATTR = (ptcl->mPolygonId << 0x18) | (mgr->mMiscPolygonAttr | 0xc0) | (alpha << 0x10);
+    polygonAttr = reg_G3_POLYGON_ATTR;
+    if (alpha == 0) {
         return;
     }
-    v4 = FX_SinCosTable_;
-    v5 = ptcl->mAngle >> 4 << 1;
-    gSplRotateFunctions[mgr->mRenderStateEmitter->mResource->mChildAnim->mRotateKind](v4[v5], v4[v5 + 1], &b48);
-    v6 = ptcl->mSize;
-    v7 = mgr->mRenderStateEmitter->mResource->mHeader;
-    v8 = v7->mBaseScale;
-    v9 = MUL_FIXED12_ROUNDED_S64(v6, v8);
-    ApplyPolygonAnimScale(ptcl, v7->mDrawParams.mScaleMode, &v6, &v9);
-    MTX_Scale43_(&b96, v9, v6, v6);
-    MTX_Concat43(&b48, &b96, &b0);
-    b0.mRows[3].x = ptcl->mOffset.x + ptcl->mEmitterPosition.x;
-    b0.mRows[3].y = ptcl->mOffset.y + ptcl->mEmitterPosition.y;
-    b0.mRows[3].z = ptcl->mOffset.z + ptcl->mEmitterPosition.z;
+    sinCosTable = FX_SinCosTable_;
+    tableIndex = ptcl->mAngle >> 4 << 1;
+    gSplRotateFunctions[mgr->mRenderStateEmitter->mResource->mChildAnim->mRotateKind](sinCosTable[tableIndex], sinCosTable[tableIndex + 1], &rotationMatrix);
+    height = ptcl->mSize;
+    header = mgr->mRenderStateEmitter->mResource->mHeader;
+    baseScale = header->mBaseScale;
+    width = MUL_FIXED12_ROUNDED_S64(height, baseScale);
+    ApplyPolygonAnimScale(ptcl, header->mDrawParams.mScaleMode, &height, &width);
+    MTX_Scale43_(&scaleMatrix, width, height, height);
+    MTX_Concat43(&rotationMatrix, &scaleMatrix, &worldMatrix);
+    worldMatrix.mRows[3].x = ptcl->mOffset.x + ptcl->mEmitterPosition.x;
+    worldMatrix.mRows[3].y = ptcl->mOffset.y + ptcl->mEmitterPosition.y;
+    worldMatrix.mRows[3].z = ptcl->mOffset.z + ptcl->mEmitterPosition.z;
     G3_LoadMtx43(mgr->mRenderStateViewMatrix);
-    G3_MultMtx43(&b0);
+    G3_MultMtx43(&worldMatrix);
     SetPolygonModulatedColor(ptcl, mgr->mRenderStateEmitter->mColor);
-    v16 = mgr->mRenderStateEmitter->mResource->mChildAnim;
-    gSplPlaneDrawFunctions[v16->mPlaneKind](v16->mTexParams.mTexCoordUShift & 0xff,
-                                            v16->mTexParams.mTexCoordVShift & 0xff);
+    childAnim = mgr->mRenderStateEmitter->mResource->mChildAnim;
+    gSplPlaneDrawFunctions[childAnim->mPlaneKind](childAnim->mTexParams.mTexCoordUShift & 0xff,
+                                            childAnim->mTexParams.mTexCoordVShift & 0xff);
 }

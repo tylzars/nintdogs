@@ -1,14 +1,14 @@
 #include "code_02062294.h"
 
 s32 strlen(const char *string) {
-    s32 v1;
-    s32 v2;
+    s32 length;
+    s32 currentChar;
 
-    v1 = -1;
+    length = -1;
     do {
-        v2 = *(s32 *) string;
+        currentChar = *(s32 *) string;
         string++;
-        v1++;
-    } while ((v2 & 0xff) != 0);
-    return v1;
+        length++;
+    } while ((currentChar & 0xff) != 0);
+    return length;
 }

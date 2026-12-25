@@ -31,8 +31,8 @@ static inline s32 CountMantissaLowZeroBits(double value) {
 }
 
 void DigitsPowerOfTwo(struct DecimalDigits *out, s32 exponent) {
-    struct DecimalDigits b0;
-    struct DecimalDigits b38;
+    struct DecimalDigits factor;
+    struct DecimalDigits savedResult;
 
     switch (exponent) {
         case -0x40:
@@ -99,69 +99,69 @@ void DigitsPowerOfTwo(struct DecimalDigits *out, s32 exponent) {
             DigitsFromString(out, "256", 2);
             return;
         default:
-            DigitsPowerOfTwo(&b0, (s32) (exponent + ((u32) (exponent & 0x80000000) >> 31)) >> 1);
-            DigitsMultiply(out, &b0, &b0);
+            DigitsPowerOfTwo(&factor, (s32) (exponent + ((u32) (exponent & 0x80000000) >> 31)) >> 1);
+            DigitsMultiply(out, &factor, &factor);
             if (exponent & 1) {
-                b38 = *out;
+                savedResult = *out;
                 if (exponent > 0) {
-                    DigitsFromString(&b0, "2", 0);
+                    DigitsFromString(&factor, "2", 0);
                 } else {
-                    DigitsFromString(&b0, "5", -1);
+                    DigitsFromString(&factor, "5", -1);
                 }
-                DigitsMultiply(out, &b38, &b0);
+                DigitsMultiply(out, &savedResult, &factor);
             }
             return;
     }
 }
 
 void DoubleToDigits(struct DecimalDigits *out, double x) {
-    u8 v1;
+    u8 sign;
     s32 e;
-    double v3;
-    s32 v2;
-    struct DecimalDigits b1;
-    struct DecimalDigits b2;
+    double mantissa;
+    s32 mantissaBits;
+    struct DecimalDigits mantissaDigits;
+    struct DecimalDigits powerOfTwo;
 
-    v1 = (__HI(x) & 0x80000000) != 0;
+    sign = (__HI(x) & 0x80000000) != 0;
     if (x == 0.0) {
-        out->mSign = v1;
+        out->mSign = sign;
         out->mExponent = 0;
         out->mDigitCount = 1;
         out->mDigits[0] = 0;
         return;
     }
     if (DigitsFpclassifyd(x) <= FP_INFINITE) {
-        out->mSign = v1;
+        out->mSign = sign;
         out->mExponent = 0;
         out->mDigitCount = 1;
         out->mDigits[0] = DigitsFpclassifyd(x) == FP_NAN ? 'N' : 'I';
         return;
     }
-    if (v1) {
+    if (sign) {
         x = _dsub(0.0, x);
     }
-    v3 = frexp(x, &e);
-    v2 = 53 - CountMantissaLowZeroBits(v3);
-    DigitsPowerOfTwo(&b2, e - v2);
-    DigitsFromU64(&b1, _ll_ufrom_d(ldexp(v3, v2)));
-    DigitsMultiply(out, &b1, &b2);
-    out->mSign = v1;
+    mantissa = frexp(x, &e);
+    mantissaBits = 53 - CountMantissaLowZeroBits(mantissa);
+    DigitsPowerOfTwo(&powerOfTwo, e - mantissaBits);
+    DigitsFromU64(&mantissaDigits, _ll_ufrom_d(ldexp(mantissa, mantissaBits)));
+    DigitsMultiply(out, &mantissaDigits, &powerOfTwo);
+    out->mSign = sign;
 }
 
 void ComputeDoubleDigits(struct DigitFormat *format, double value, struct DecimalDigits *decimal) {
-    s32 v1;
+    s32 digitCount;
     s32 i;
 
-    v1 = format->mDigitCount;
+    digitCount = format->mDigitCount;
     DoubleToDigits(decimal, value);
     if (decimal->mDigits[0] > 9) {
         return;
     }
-    if (v1 > 0x20) {
-        v1 = 0x20;
+    if (digitCount > 0x20) {
+        digitCount = 0x20;
     }
-    DigitsRoundTo(decimal, v1);
-    while (decimal->mDigitCount < v1) {
+    DigitsRoundTo(decimal, digitCount);
+    while (decimal->mDigitCount < digitCount) {
         decimal->mDigits[decimal->mDigitCount++] = 0;
     }
     decimal->mExponent -= decimal->mDigitCount - 1;

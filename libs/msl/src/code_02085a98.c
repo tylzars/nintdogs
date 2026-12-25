@@ -1,61 +1,61 @@
 #include "code_02085a98.h"
 
 void SPLList_PushFront(struct ParticleList *list, void *node) {
-    struct ParticleListNode *v1;
-    struct ParticleListNode *v2 = node;
+    struct ParticleListNode *front;
+    struct ParticleListNode *newNode = node;
 
-    v1 = list->mFront;
-    if (!v1) {
-        list->mFront = v2;
-        v2->mNext = 0;
-        v2->mPrev = v2->mNext;
+    front = list->mFront;
+    if (!front) {
+        list->mFront = newNode;
+        newNode->mNext = 0;
+        newNode->mPrev = newNode->mNext;
     } else {
-        v2->mNext = v1;
-        v2->mPrev = 0;
-        ((struct ParticleListNode *) list->mFront)->mPrev = v2;
-        list->mFront = v2;
+        newNode->mNext = front;
+        newNode->mPrev = 0;
+        ((struct ParticleListNode *) list->mFront)->mPrev = newNode;
+        list->mFront = newNode;
     }
     list->mCount++;
 }
 
 void *SPLList_PopFront(struct ParticleList *list) {
-    struct ParticleListNode *v1;
-    struct ParticleListNode *v2;
-    v2 = 0;
+    struct ParticleListNode *front;
+    struct ParticleListNode *node;
+    node = 0;
 
-    v1 = list->mFront;
-    if (v1) {
-        v2 = v1;
-        list->mFront = v1->mNext;
+    front = list->mFront;
+    if (front) {
+        node = front;
+        list->mFront = front->mNext;
         if (list->mFront) {
-            v1->mNext->mPrev = 0;
+            front->mNext->mPrev = 0;
         }
         list->mCount--;
     }
-    return v2;
+    return node;
 }
 
 void *SPLList_Erase(void *list, void *node) {
-    struct ParticleListNode *v1;
-    struct ParticleList *v2;
-    struct ParticleListNode *v3;
+    struct ParticleListNode *next;
+    struct ParticleList *particleList;
+    struct ParticleListNode *erasedNode;
 
-    v2 = list;
-    v3 = node;
-    v1 = v3->mNext;
-    if (!v1) {
-        if (v2->mFront == v3) {
-            v2->mFront = 0;
+    particleList = list;
+    erasedNode = node;
+    next = erasedNode->mNext;
+    if (!next) {
+        if (particleList->mFront == erasedNode) {
+            particleList->mFront = 0;
         } else {
-            v3->mPrev->mNext = 0;
+            erasedNode->mPrev->mNext = 0;
         }
-    } else if (v2->mFront == v3) {
-        v2->mFront = v1;
-        ((struct ParticleListNode *) v2->mFront)->mPrev = 0;
+    } else if (particleList->mFront == erasedNode) {
+        particleList->mFront = next;
+        ((struct ParticleListNode *) particleList->mFront)->mPrev = 0;
     } else {
-        v1->mPrev = v3->mPrev;
-        v3->mPrev->mNext = v3->mNext;
+        next->mPrev = erasedNode->mPrev;
+        erasedNode->mPrev->mNext = erasedNode->mNext;
     }
-    v2->mCount--;
-    return v3;
+    particleList->mCount--;
+    return erasedNode;
 }

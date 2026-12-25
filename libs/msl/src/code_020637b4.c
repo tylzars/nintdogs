@@ -3,28 +3,28 @@
 struct MWiDestructorChain *gGlobalDestructorChain;
 
 void RunGlobalDestructors(void) {
-    struct MWiDestructorChain *v1;
+    struct MWiDestructorChain *entry;
 
-    v1 = gGlobalDestructorChain;
-    if (!v1) {
+    entry = gGlobalDestructorChain;
+    if (!entry) {
         return;
     }
     do {
-        gGlobalDestructorChain = v1->mNext;
-        v1->mDtor(v1->mObj, -1);
-        v1 = gGlobalDestructorChain;
-    } while (v1);
+        gGlobalDestructorChain = entry->mNext;
+        entry->mDtor(entry->mObj, -1);
+        entry = gGlobalDestructorChain;
+    } while (entry);
 }
 
 s32 SwiReadBytes(s32 fileHandle, u8 *buffer, u32 *countPtr) {
-    u32 v2;
-    u32 v1;
+    u32 index;
+    u32 capacity;
 
-    v1 = *countPtr;
-    for (v2 = 0; v2 < v1; v2++) {
-        buffer[v2] = SwiReadByte();
-        if (buffer[v2] == 0xd || buffer[v2] == 0xa) {
-            *countPtr = v2 + 1;
+    capacity = *countPtr;
+    for (index = 0; index < capacity; index++) {
+        buffer[index] = SwiReadByte();
+        if (buffer[index] == 0xd || buffer[index] == 0xa) {
+            *countPtr = index + 1;
             break;
         }
     }

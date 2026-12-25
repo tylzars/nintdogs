@@ -2,205 +2,205 @@
 #include "code_020611e0.h"
 
 const char *ParseFormatSpec(const char *format, u8 **args, FmtSpec *spec) {
-    FmtSpec v1;
-    const char *v2;
-    s32 v3;
-    s32 v4;
+    FmtSpec parsed;
+    const char *cursor;
+    s32 character;
+    s32 matched;
 
-    v2 = format;
-    v1.mJustify = 1;
-    v1.mSign = 0;
-    v1.mHasPrecision = 0;
-    v1.mAlt = 0;
-    v1.mLen = 0;
-    v1.mWidth = 0;
-    v1.mPrec = 0;
-    if ((v3 = *(u8 *) ++v2) == '%') {
-        v1.mConv = v3;
-        *spec = v1;
-        return v2 + 1;
+    cursor = format;
+    parsed.mJustify = 1;
+    parsed.mSign = 0;
+    parsed.mHasPrecision = 0;
+    parsed.mAlt = 0;
+    parsed.mLen = 0;
+    parsed.mWidth = 0;
+    parsed.mPrec = 0;
+    if ((character = *(u8 *) ++cursor) == '%') {
+        parsed.mConv = character;
+        *spec = parsed;
+        return cursor + 1;
     }
     for (;;) {
-        v4 = 1;
-        switch (v3) {
+        matched = 1;
+        switch (character) {
             case '-':
-                v1.mJustify = 0;
+                parsed.mJustify = 0;
                 break;
             case '+':
-                v1.mSign = 1;
+                parsed.mSign = 1;
                 break;
             case ' ':
-                if (v1.mSign != 1) {
-                    v1.mSign = 2;
+                if (parsed.mSign != 1) {
+                    parsed.mSign = 2;
                 }
                 break;
             case '#':
-                v1.mAlt = 1;
+                parsed.mAlt = 1;
                 break;
             case '0':
-                if (v1.mJustify != 0) {
-                    v1.mJustify = 2;
+                if (parsed.mJustify != 0) {
+                    parsed.mJustify = 2;
                 }
                 break;
             default:
-                v4 = 0;
+                matched = 0;
                 break;
         }
-        if (v4) {
-            v3 = *(u8 *) ++v2;
+        if (matched) {
+            character = *(u8 *) ++cursor;
         } else {
             break;
         }
     }
-    if (v3 == '*') {
-        v1.mWidth = va_arg(*args, s32);
-        if (v1.mWidth < 0) {
-            v1.mJustify = 0;
-            v1.mWidth = -v1.mWidth;
+    if (character == '*') {
+        parsed.mWidth = va_arg(*args, s32);
+        if (parsed.mWidth < 0) {
+            parsed.mJustify = 0;
+            parsed.mWidth = -parsed.mWidth;
         }
-        v3 = *(u8 *) ++v2;
+        character = *(u8 *) ++cursor;
     } else {
-        while ((v3 < 0 || v3 >= 128) ? 0 : gCharClassFlags[v3] & 8) {
-            v1.mWidth = v1.mWidth * 10 + (v3 - '0');
-            v3 = *(u8 *) ++v2;
+        while ((character < 0 || character >= 128) ? 0 : gCharClassFlags[character] & 8) {
+            parsed.mWidth = parsed.mWidth * 10 + (character - '0');
+            character = *(u8 *) ++cursor;
         }
     }
-    if (v1.mWidth > 509) {
-        v1.mConv = 255;
-        *spec = v1;
-        return v2 + 1;
+    if (parsed.mWidth > 509) {
+        parsed.mConv = 255;
+        *spec = parsed;
+        return cursor + 1;
     }
-    if (v3 == '.') {
-        v1.mHasPrecision = 1;
-        if ((v3 = *(u8 *) ++v2) == '*') {
-            v1.mPrec = va_arg(*args, s32);
-            if (v1.mPrec < 0) {
-                v1.mHasPrecision = 0;
+    if (character == '.') {
+        parsed.mHasPrecision = 1;
+        if ((character = *(u8 *) ++cursor) == '*') {
+            parsed.mPrec = va_arg(*args, s32);
+            if (parsed.mPrec < 0) {
+                parsed.mHasPrecision = 0;
             }
-            v3 = *(u8 *) ++v2;
+            character = *(u8 *) ++cursor;
         } else {
-            while ((v3 < 0 || v3 >= 128) ? 0 : gCharClassFlags[v3] & 8) {
-                v1.mPrec = v1.mPrec * 10 + (v3 - '0');
-                v3 = *(u8 *) ++v2;
+            while ((character < 0 || character >= 128) ? 0 : gCharClassFlags[character] & 8) {
+                parsed.mPrec = parsed.mPrec * 10 + (character - '0');
+                character = *(u8 *) ++cursor;
             }
         }
     }
-    v4 = 1;
-    switch (v3) {
+    matched = 1;
+    switch (character) {
         case 'h':
-            v1.mLen = 2;
-            if (*(u8 *) &v2[1] == 'h') {
-                v1.mLen = 1;
-                v3 = *(u8 *) ++v2;
+            parsed.mLen = 2;
+            if (*(u8 *) &cursor[1] == 'h') {
+                parsed.mLen = 1;
+                character = *(u8 *) ++cursor;
             }
             break;
         case 'l':
-            v1.mLen = 3;
-            if (*(u8 *) &v2[1] == 'l') {
-                v1.mLen = 7;
-                v3 = *(u8 *) ++v2;
+            parsed.mLen = 3;
+            if (*(u8 *) &cursor[1] == 'l') {
+                parsed.mLen = 7;
+                character = *(u8 *) ++cursor;
             }
             break;
         case 'L':
-            v1.mLen = 8;
+            parsed.mLen = 8;
             break;
         case 'j':
-            v1.mLen = 4;
+            parsed.mLen = 4;
             break;
         case 'z':
-            v1.mLen = 5;
+            parsed.mLen = 5;
             break;
         case 't':
-            v1.mLen = 6;
+            parsed.mLen = 6;
             break;
         default:
-            v4 = 0;
+            matched = 0;
             break;
     }
-    if (v4) {
-        v3 = *(u8 *) ++v2;
+    if (matched) {
+        character = *(u8 *) ++cursor;
     }
-    v1.mConv = v3;
-    switch (v3) {
+    parsed.mConv = character;
+    switch (character) {
         case 'd':
         case 'i':
         case 'u':
         case 'o':
         case 'x':
         case 'X':
-            if (v1.mLen == 8) {
-                v1.mConv = 255;
+            if (parsed.mLen == 8) {
+                parsed.mConv = 255;
                 break;
             }
-            if (v1.mHasPrecision == 0) {
-                v1.mPrec = 1;
-            } else if (v1.mJustify == 2) {
-                v1.mJustify = 1;
+            if (parsed.mHasPrecision == 0) {
+                parsed.mPrec = 1;
+            } else if (parsed.mJustify == 2) {
+                parsed.mJustify = 1;
             }
             break;
         case 'f':
         case 'F':
-            if (v1.mLen == 2 || v1.mLen == 4 || v1.mLen == 5 || v1.mLen == 6 || v1.mLen == 7) {
-                v1.mConv = 255;
+            if (parsed.mLen == 2 || parsed.mLen == 4 || parsed.mLen == 5 || parsed.mLen == 6 || parsed.mLen == 7) {
+                parsed.mConv = 255;
                 break;
             }
-            if (v1.mHasPrecision == 0) {
-                v1.mPrec = 6;
+            if (parsed.mHasPrecision == 0) {
+                parsed.mPrec = 6;
             }
             break;
         case 'a':
         case 'A':
-            if (v1.mHasPrecision == 0) {
-                v1.mPrec = 13;
+            if (parsed.mHasPrecision == 0) {
+                parsed.mPrec = 13;
             }
-            if (v1.mLen == 2 || v1.mLen == 4 || v1.mLen == 5 || v1.mLen == 6 || v1.mLen == 7 || v1.mLen == 1) {
-                v1.mConv = 255;
+            if (parsed.mLen == 2 || parsed.mLen == 4 || parsed.mLen == 5 || parsed.mLen == 6 || parsed.mLen == 7 || parsed.mLen == 1) {
+                parsed.mConv = 255;
             }
             break;
         case 'g':
         case 'G':
-            if (v1.mPrec == 0) {
-                v1.mPrec = 1;
+            if (parsed.mPrec == 0) {
+                parsed.mPrec = 1;
             }
         case 'e':
         case 'E':
-            if (v1.mLen == 2 || v1.mLen == 4 || v1.mLen == 5 || v1.mLen == 6 || v1.mLen == 7 || v1.mLen == 1) {
-                v1.mConv = 255;
+            if (parsed.mLen == 2 || parsed.mLen == 4 || parsed.mLen == 5 || parsed.mLen == 6 || parsed.mLen == 7 || parsed.mLen == 1) {
+                parsed.mConv = 255;
                 break;
             }
-            if (v1.mHasPrecision == 0) {
-                v1.mPrec = 6;
+            if (parsed.mHasPrecision == 0) {
+                parsed.mPrec = 6;
             }
             break;
         case 'p':
-            v1.mConv = 'x';
-            v1.mAlt = 1;
-            v1.mLen = 3;
-            v1.mPrec = 8;
+            parsed.mConv = 'x';
+            parsed.mAlt = 1;
+            parsed.mLen = 3;
+            parsed.mPrec = 8;
             break;
         case 'c':
-            if (v1.mLen == 3) {
-                v1.mLen = 9;
-            } else if (v1.mHasPrecision != 0 || v1.mLen != 0) {
-                v1.mConv = 255;
+            if (parsed.mLen == 3) {
+                parsed.mLen = 9;
+            } else if (parsed.mHasPrecision != 0 || parsed.mLen != 0) {
+                parsed.mConv = 255;
             }
             break;
         case 's':
-            if (v1.mLen == 3) {
-                v1.mLen = 9;
-            } else if (v1.mLen != 0) {
-                v1.mConv = 255;
+            if (parsed.mLen == 3) {
+                parsed.mLen = 9;
+            } else if (parsed.mLen != 0) {
+                parsed.mConv = 255;
             }
             break;
         case 'n':
-            if (v1.mLen == 8) {
-                v1.mConv = 255;
+            if (parsed.mLen == 8) {
+                parsed.mConv = 255;
             }
             break;
         default:
-            v1.mConv = 255;
+            parsed.mConv = 255;
             break;
     }
-    *spec = v1;
-    return v2 + 1;
+    *spec = parsed;
+    return cursor + 1;
 }

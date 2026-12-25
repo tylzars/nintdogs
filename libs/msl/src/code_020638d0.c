@@ -3,8 +3,8 @@
 s32 gFloatStatus;
 struct FloatTrapTable gFloatTrapTable;
 
-void ExitViaSwi(s32 a0) {
-    SwiCall24(a0);
+void ExitViaSwi(s32 status) {
+    SwiCall24(status);
 }
 
 struct FloatTrapTable *GetFloatTrapTable(void) {
