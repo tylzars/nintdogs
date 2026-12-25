@@ -13,159 +13,159 @@
 #include "ov003/code_0218c400.h"
 #include "ov003/code_0218c7d0.h"
 
-void func_ov003_0216e7d4(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0;
-    func_02026b9c(a0);
-    func_02025538(a0);
+void EnterDogState952(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0;
+    func_02026b9c(dog);
+    func_02025538(dog);
 }
 
-void func_ov003_0216e7a0(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0;
-    func_02026b9c(a0);
-    func_02025538(a0);
-    a0->mUnk_948 |= 1;
+void EnterDogState953(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0;
+    func_02026b9c(dog);
+    func_02025538(dog);
+    dog->mUnk_948 |= 1;
 }
 
-void func_ov003_0216e728(struct DogObject *a0) {
-    s32 v1;
+void EnterDogState954(struct DogObject *dog) {
+    s32 fieldMode;
 
-    a0->mNextAnimIds[0] = 0x11;
-    a0->mNextAnimIds[2] = 1;
-    a0->mLookMode = 5;
-    a0->mSwingKind = 1;
-    SetDogWalkMotion(a0);
-    func_02025594(a0);
-    a0->mUnk_948 |= 1;
-    AddDogToFrontRow(a0);
-    v1 = gFieldSetup->mUnk_00;
-    if (v1 != 1) {
+    dog->mNextAnimIds[0] = 0x11;
+    dog->mNextAnimIds[2] = 1;
+    dog->mLookMode = 5;
+    dog->mSwingKind = 1;
+    SetDogWalkMotion(dog);
+    func_02025594(dog);
+    dog->mUnk_948 |= 1;
+    AddDogToFrontRow(dog);
+    fieldMode = gFieldSetup->mUnk_00;
+    if (fieldMode != 1) {
         return;
     }
-    SetScriptLineByTimeLeft(v1);
+    SetScriptLineByTimeLeft(fieldMode);
 }
 
-void func_ov003_0216e6b0(struct DogObject *a0) {
-    s32 v1;
+void EnterDogState955(struct DogObject *dog) {
+    s32 fieldMode;
 
-    a0->mNextAnimIds[0] = 0x12;
-    a0->mNextAnimIds[2] = 1;
-    a0->mLookMode = 5;
-    a0->mSwingKind = 1;
-    SetDogTrotMotion(a0);
-    func_02025594(a0);
-    a0->mUnk_948 |= 1;
-    AddDogToFrontRow(a0);
-    v1 = gFieldSetup->mUnk_00;
-    if (v1 != 1) {
+    dog->mNextAnimIds[0] = 0x12;
+    dog->mNextAnimIds[2] = 1;
+    dog->mLookMode = 5;
+    dog->mSwingKind = 1;
+    SetDogTrotMotion(dog);
+    func_02025594(dog);
+    dog->mUnk_948 |= 1;
+    AddDogToFrontRow(dog);
+    fieldMode = gFieldSetup->mUnk_00;
+    if (fieldMode != 1) {
         return;
     }
-    SetScriptLineByTimeLeft(v1);
+    SetScriptLineByTimeLeft(fieldMode);
 }
 
-void func_ov003_0216e638(struct DogObject *a0) {
-    s32 v1;
+void EnterDogState956(struct DogObject *dog) {
+    s32 fieldMode;
 
-    a0->mNextAnimIds[0] = 0x13;
-    a0->mNextAnimIds[2] = 1;
-    a0->mLookMode = 5;
-    a0->mSwingKind = 1;
-    SetDogRunAMotion(a0);
-    func_02025594(a0);
-    a0->mUnk_948 |= 1;
-    AddDogToFrontRow(a0);
-    v1 = gFieldSetup->mUnk_00;
-    if (v1 != 1) {
+    dog->mNextAnimIds[0] = 0x13;
+    dog->mNextAnimIds[2] = 1;
+    dog->mLookMode = 5;
+    dog->mSwingKind = 1;
+    SetDogRunAMotion(dog);
+    func_02025594(dog);
+    dog->mUnk_948 |= 1;
+    AddDogToFrontRow(dog);
+    fieldMode = gFieldSetup->mUnk_00;
+    if (fieldMode != 1) {
         return;
     }
-    SetScriptLineByTimeLeft(v1);
+    SetScriptLineByTimeLeft(fieldMode);
 }
 
-void func_ov003_0216e5c0(struct DogObject *a0) {
-    s32 v1;
+void EnterDogState957(struct DogObject *dog) {
+    s32 fieldMode;
 
-    a0->mNextAnimIds[0] = 0x14;
-    a0->mNextAnimIds[2] = 1;
-    a0->mLookMode = 5;
-    a0->mSwingKind = 1;
-    SetDogRunDMotion(a0);
-    func_02025594(a0);
-    a0->mUnk_948 |= 1;
-    AddDogToFrontRow(a0);
-    v1 = gFieldSetup->mUnk_00;
-    if (v1 != 1) {
+    dog->mNextAnimIds[0] = 0x14;
+    dog->mNextAnimIds[2] = 1;
+    dog->mLookMode = 5;
+    dog->mSwingKind = 1;
+    SetDogRunDMotion(dog);
+    func_02025594(dog);
+    dog->mUnk_948 |= 1;
+    AddDogToFrontRow(dog);
+    fieldMode = gFieldSetup->mUnk_00;
+    if (fieldMode != 1) {
         return;
     }
-    SetScriptLineByTimeLeft(v1);
+    SetScriptLineByTimeLeft(fieldMode);
 }
 
-void func_ov003_0216e548(struct DogObject *a0) {
-    s32 v1;
+void EnterDogState958(struct DogObject *dog) {
+    s32 fieldMode;
 
-    a0->mNextAnimIds[0] = 0x15;
-    a0->mNextAnimIds[2] = 1;
-    a0->mLookMode = 5;
-    a0->mSwingKind = 1;
-    SetDogRunBMotion(a0);
-    func_02025594(a0);
-    a0->mUnk_948 |= 1;
-    AddDogToFrontRow(a0);
-    v1 = gFieldSetup->mUnk_00;
-    if (v1 != 1) {
+    dog->mNextAnimIds[0] = 0x15;
+    dog->mNextAnimIds[2] = 1;
+    dog->mLookMode = 5;
+    dog->mSwingKind = 1;
+    SetDogRunBMotion(dog);
+    func_02025594(dog);
+    dog->mUnk_948 |= 1;
+    AddDogToFrontRow(dog);
+    fieldMode = gFieldSetup->mUnk_00;
+    if (fieldMode != 1) {
         return;
     }
-    SetScriptLineByTimeLeft(v1);
+    SetScriptLineByTimeLeft(fieldMode);
 }
 
-void func_ov003_0216e4d0(struct DogObject *a0) {
-    s32 v1;
+void EnterDogState959(struct DogObject *dog) {
+    s32 fieldMode;
 
-    a0->mNextAnimIds[0] = 0x16;
-    a0->mNextAnimIds[2] = 1;
-    a0->mLookMode = 5;
-    a0->mSwingKind = 1;
-    SetDogRunCMotion(a0);
-    func_02025594(a0);
-    a0->mUnk_948 |= 1;
-    AddDogToFrontRow(a0);
-    v1 = gFieldSetup->mUnk_00;
-    if (v1 != 1) {
+    dog->mNextAnimIds[0] = 0x16;
+    dog->mNextAnimIds[2] = 1;
+    dog->mLookMode = 5;
+    dog->mSwingKind = 1;
+    SetDogRunCMotion(dog);
+    func_02025594(dog);
+    dog->mUnk_948 |= 1;
+    AddDogToFrontRow(dog);
+    fieldMode = gFieldSetup->mUnk_00;
+    if (fieldMode != 1) {
         return;
     }
-    SetScriptLineByTimeLeft(v1);
+    SetScriptLineByTimeLeft(fieldMode);
 }
 
-void func_ov003_0216e488(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x11;
-    a0->mLookMode = 5;
-    a0->mSwingKind = 1;
-    SetDogWalkMotion(a0);
-    func_02025b20(a0);
-    RemoveDogFromFrontRow(a0);
+void EnterDogState960(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x11;
+    dog->mLookMode = 5;
+    dog->mSwingKind = 1;
+    SetDogWalkMotion(dog);
+    func_02025b20(dog);
+    RemoveDogFromFrontRow(dog);
 }
 
-void func_ov003_0216e440(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x12;
-    a0->mLookMode = 5;
-    a0->mSwingKind = 1;
-    SetDogTrotMotion(a0);
-    func_02025b20(a0);
-    RemoveDogFromFrontRow(a0);
+void EnterDogState961(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x12;
+    dog->mLookMode = 5;
+    dog->mSwingKind = 1;
+    SetDogTrotMotion(dog);
+    func_02025b20(dog);
+    RemoveDogFromFrontRow(dog);
 }
 
-void func_ov003_0216e3f8(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x13;
-    a0->mLookMode = 5;
-    a0->mSwingKind = 1;
-    SetDogRunAMotion(a0);
-    func_02025b20(a0);
-    RemoveDogFromFrontRow(a0);
+void EnterDogState962(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x13;
+    dog->mLookMode = 5;
+    dog->mSwingKind = 1;
+    SetDogRunAMotion(dog);
+    func_02025b20(dog);
+    RemoveDogFromFrontRow(dog);
 }
 
-void func_ov003_0216e3b0(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x14;
-    a0->mLookMode = 5;
-    a0->mSwingKind = 1;
-    SetDogRunDMotion(a0);
-    func_02025b20(a0);
-    RemoveDogFromFrontRow(a0);
+void EnterDogState963(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x14;
+    dog->mLookMode = 5;
+    dog->mSwingKind = 1;
+    SetDogRunDMotion(dog);
+    func_02025b20(dog);
+    RemoveDogFromFrontRow(dog);
 }

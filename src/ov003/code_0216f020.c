@@ -8,150 +8,151 @@
 #include "ov003/code_0218c400.h"
 #include "ov003/code_0218c7d0.h"
 
-static inline void func_ov003_0216fbf8_inline2(struct DogObject *a0, s32 a1) {
-    u32 v1;
+static inline void SetDogPoseEndStateByTrick_inline(struct DogObject *dog, s32 pose) {
+    u32 trickId;
 
-    v1 = a0->mLessonTrickId;
-    if (v1 >= 0x4f && v1 < 0x63) {
-        SetDogState(a0, 0x438);
+    trickId = dog->mLessonTrickId;
+    if (trickId >= 0x4f && trickId < 0x63) {
+        SetDogState(dog, 0x438);
         return;
     }
-    SetDogPoseEndState(a0, a1);
+    SetDogPoseEndState(dog, pose);
 }
 
-static inline void func_ov003_0216f2f4_inline(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    s32 v1;
-    s32 v2;
+static inline void UpdateDogPoseState_inline(struct DogObject *dog, s32 learnedState, s32 animId, s32 twistAngle,
+                                             s32 pose) {
+    BOOL isDone;
+    s32 state;
 
-    v1 = func_ov003_021729a4(a0, a1, a2, a3);
-    v2 = a0->mState;
-    if (v2 >= 0x119 && v2 <= 0x121) {
+    isDone = func_ov003_021729a4(dog, learnedState, animId, twistAngle);
+    state = dog->mState;
+    if (state >= 0x119 && state <= 0x121) {
         return;
     }
-    if (v1 == 0) {
+    if (isDone == FALSE) {
         return;
     }
-    func_ov003_0216fbf8_inline2(a0, a4);
+    SetDogPoseEndStateByTrick_inline(dog, pose);
 }
 
-static inline void func_ov003_0216f7f8_inline(struct DogObject *a0, s32 a1) {
-    if (IsDogLayerAnimAtEnd(a0, 1) != 0) {
-        SetDogNextAnim(a0, 1, 0);
+static inline void UpdateDogLearnedPoseState_inline(struct DogObject *dog, s32 nextState) {
+    if (IsDogLayerAnimAtEnd(dog, 1) != FALSE) {
+        SetDogNextAnim(dog, 1, 0);
     }
-    if (a0->mStateFrames <= 0x64) {
+    if (dog->mStateFrames <= 0x64) {
         return;
     }
-    if (func_0202df7c(a0) != 0) {
+    if (func_0202df7c(dog) != FALSE) {
         SetTutorialDogAction(3);
     }
-    SetLearnedTrick(a0->mDogIndex, a0->mLessonTrickIndex);
-    SetDogAction(a0, 0x57, 1);
-    SetDogState(a0, a1);
+    SetLearnedTrick(dog->mDogIndex, dog->mLessonTrickIndex);
+    SetDogAction(dog, 0x57, 1);
+    SetDogState(dog, nextState);
 }
 
-void func_ov003_0216fbf8(struct DogObject *a0) {
-    func_ov003_0216f7f8_inline(a0, 0xec);
+void UpdateDogState281(struct DogObject *dog) {
+    UpdateDogLearnedPoseState_inline(dog, 0xec);
 }
 
-void func_ov003_0216fb78(struct DogObject *a0) {
-    func_ov003_0216f7f8_inline(a0, 0xed);
+void UpdateDogState282(struct DogObject *dog) {
+    UpdateDogLearnedPoseState_inline(dog, 0xed);
 }
 
-void func_ov003_0216faf8(struct DogObject *a0) {
-    func_ov003_0216f7f8_inline(a0, 0xee);
+void UpdateDogState283(struct DogObject *dog) {
+    UpdateDogLearnedPoseState_inline(dog, 0xee);
 }
 
-void func_ov003_0216fa78(struct DogObject *a0) {
-    func_ov003_0216f7f8_inline(a0, 0xef);
+void UpdateDogState284(struct DogObject *dog) {
+    UpdateDogLearnedPoseState_inline(dog, 0xef);
 }
 
-void func_ov003_0216f9f8(struct DogObject *a0) {
-    func_ov003_0216f7f8_inline(a0, 0xf0);
+void UpdateDogState285(struct DogObject *dog) {
+    UpdateDogLearnedPoseState_inline(dog, 0xf0);
 }
 
-void func_ov003_0216f978(struct DogObject *a0) {
-    func_ov003_0216f7f8_inline(a0, 0xf1);
+void UpdateDogState286(struct DogObject *dog) {
+    UpdateDogLearnedPoseState_inline(dog, 0xf1);
 }
 
-void func_ov003_0216f8f8(struct DogObject *a0) {
-    func_ov003_0216f7f8_inline(a0, 0xf2);
+void UpdateDogState287(struct DogObject *dog) {
+    UpdateDogLearnedPoseState_inline(dog, 0xf2);
 }
 
-void func_ov003_0216f878(struct DogObject *a0) {
-    func_ov003_0216f7f8_inline(a0, 0xf3);
+void UpdateDogState288(struct DogObject *dog) {
+    UpdateDogLearnedPoseState_inline(dog, 0xf3);
 }
 
-void func_ov003_0216f7f8(struct DogObject *a0) {
-    func_ov003_0216f7f8_inline(a0, 0xf4);
+void UpdateDogState289(struct DogObject *dog) {
+    UpdateDogLearnedPoseState_inline(dog, 0xf4);
 }
 
-void func_ov003_0216f76c(struct DogObject *a0) {
-    func_ov003_0216f2f4_inline(a0, 0x119, -1, 0, 0);
+void UpdateDogState290(struct DogObject *dog) {
+    UpdateDogPoseState_inline(dog, 0x119, -1, 0, 0);
 }
 
-void func_ov003_0216f6dc(struct DogObject *a0) {
-    func_ov003_0216f2f4_inline(a0, 0x11a, -1, 0, 1);
+void UpdateDogState291(struct DogObject *dog) {
+    UpdateDogPoseState_inline(dog, 0x11a, -1, 0, 1);
 }
 
-void func_ov003_0216f64c(struct DogObject *a0) {
-    func_ov003_0216f2f4_inline(a0, 0x11b, -1, 0, 2);
+void UpdateDogState292(struct DogObject *dog) {
+    UpdateDogPoseState_inline(dog, 0x11b, -1, 0, 2);
 }
 
-void func_ov003_0216f5c0(struct DogObject *a0) {
-    func_ov003_0216f2f4_inline(a0, 0x11c, 0x2a, 0, 3);
+void UpdateDogState293(struct DogObject *dog) {
+    UpdateDogPoseState_inline(dog, 0x11c, 0x2a, 0, 3);
 }
 
-void func_ov003_0216f530(struct DogObject *a0) {
-    func_ov003_0216f2f4_inline(a0, 0x11d, -1, 0, 4);
+void UpdateDogState294(struct DogObject *dog) {
+    UpdateDogPoseState_inline(dog, 0x11d, -1, 0, 4);
 }
 
-void func_ov003_0216f4a0(struct DogObject *a0) {
-    func_ov003_0216f2f4_inline(a0, 0x11e, 0x70, 0xe000, 5);
+void UpdateDogState295(struct DogObject *dog) {
+    UpdateDogPoseState_inline(dog, 0x11e, 0x70, 0xe000, 5);
 }
 
-void func_ov003_0216f410(struct DogObject *a0) {
-    func_ov003_0216f2f4_inline(a0, 0x11f, 0x71, 0x2000, 6);
+void UpdateDogState296(struct DogObject *dog) {
+    UpdateDogPoseState_inline(dog, 0x11f, 0x71, 0x2000, 6);
 }
 
-void func_ov003_0216f380(struct DogObject *a0) {
-    func_ov003_0216f2f4_inline(a0, 0x120, 0x18b, 0x8000, 7);
+void UpdateDogState297(struct DogObject *dog) {
+    UpdateDogPoseState_inline(dog, 0x120, 0x18b, 0x8000, 7);
 }
 
-void func_ov003_0216f2f4(struct DogObject *a0) {
-    func_ov003_0216f2f4_inline(a0, 0x121, 0x18c, 0x8000, 8);
+void UpdateDogState298(struct DogObject *dog) {
+    UpdateDogPoseState_inline(dog, 0x121, 0x18c, 0x8000, 8);
 }
 
-void func_ov003_0216f258(struct DogObject *a0) {
-    if (func_ov003_021728e4(a0, 0, 0x1ee, 0x1ef, 0x1fa, 0x1fb, 0x64) == 0) {
+void UpdateDogState299(struct DogObject *dog) {
+    if (func_ov003_021728e4(dog, 0, 0x1ee, 0x1ef, 0x1fa, 0x1fb, 0x64) == FALSE) {
         return;
     }
-    func_ov003_0216fbf8_inline2(a0, 0);
+    SetDogPoseEndStateByTrick_inline(dog, 0);
 }
 
-void func_ov003_0216f1cc(struct DogObject *a0) {
-    if (func_ov003_021728e4(a0, 1, 0x49, 0x4a, 0x4b, 0x4c, 0x64) == 0) {
+void UpdateDogState300(struct DogObject *dog) {
+    if (func_ov003_021728e4(dog, 1, 0x49, 0x4a, 0x4b, 0x4c, 0x64) == FALSE) {
         return;
     }
-    func_ov003_0216fbf8_inline2(a0, 1);
+    SetDogPoseEndStateByTrick_inline(dog, 1);
 }
 
-void func_ov003_0216f140(struct DogObject *a0) {
-    if (func_ov003_021728e4(a0, 1, 0x49, 0x4a, 0x4b, 0x4c, 0x64) == 0) {
+void UpdateDogState301(struct DogObject *dog) {
+    if (func_ov003_021728e4(dog, 1, 0x49, 0x4a, 0x4b, 0x4c, 0x64) == FALSE) {
         return;
     }
-    func_ov003_0216fbf8_inline2(a0, 2);
+    SetDogPoseEndStateByTrick_inline(dog, 2);
 }
 
-void func_ov003_0216f0ac(struct DogObject *a0) {
-    if (func_ov003_021728e4(a0, 0, 0x1f0, 0x1f1, 0x1fc, 0x1fd, 0x64) == 0) {
+void UpdateDogState302(struct DogObject *dog) {
+    if (func_ov003_021728e4(dog, 0, 0x1f0, 0x1f1, 0x1fc, 0x1fd, 0x64) == FALSE) {
         return;
     }
-    func_ov003_0216fbf8_inline2(a0, 3);
+    SetDogPoseEndStateByTrick_inline(dog, 3);
 }
 
-void func_ov003_0216f020(struct DogObject *a0) {
-    if (func_ov003_021728e4(a0, 1, 0x49, 0x4a, 0x4b, 0x4c, 0x64) == 0) {
+void UpdateDogState303(struct DogObject *dog) {
+    if (func_ov003_021728e4(dog, 1, 0x49, 0x4a, 0x4b, 0x4c, 0x64) == FALSE) {
         return;
     }
-    func_ov003_0216fbf8_inline2(a0, 4);
+    SetDogPoseEndStateByTrick_inline(dog, 4);
 }

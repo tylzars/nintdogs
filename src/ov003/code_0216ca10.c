@@ -7,384 +7,384 @@
 #include "code_02099660.h"
 #include "code_02099c68.h"
 
-void func_ov003_0216d68c(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0;
-    a0->mLookMode = 8;
-    a0->mSwingKind = 9;
-    func_02026b9c(a0);
-    func_02025538(a0);
+void EnterDogState1008(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0;
+    dog->mLookMode = 8;
+    dog->mSwingKind = 9;
+    func_02026b9c(dog);
+    func_02025538(dog);
 }
 
-void func_ov003_0216d64c(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x208;
-    a0->mLookMode = 5;
-    a0->mSwingKind = 1;
-    func_02026b9c(a0);
-    func_02025a74(a0);
+void EnterDogState1009(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x208;
+    dog->mLookMode = 5;
+    dog->mSwingKind = 1;
+    func_02026b9c(dog);
+    func_02025a74(dog);
 }
 
-void func_ov003_0216d608(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x14d;
-    a0->mLookMode = 8;
-    a0->mSwingKind = 1;
-    func_02026b9c(a0);
-    func_02025a74(a0);
+void EnterDogState1010(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x14d;
+    dog->mLookMode = 8;
+    dog->mSwingKind = 1;
+    func_02026b9c(dog);
+    func_02025a74(dog);
 }
 
-void func_ov003_0216d5bc(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x14e;
-    a0->mLookMode = 8;
-    a0->mSwingKind = 1;
-    a0->mIsDecayForced = 1;
-    SetDogRunAMotion(a0);
-    func_02025a74(a0);
+void EnterDogState1011(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x14e;
+    dog->mLookMode = 8;
+    dog->mSwingKind = 1;
+    dog->mIsDecayForced = TRUE;
+    SetDogRunAMotion(dog);
+    func_02025a74(dog);
 }
 
-void func_ov003_0216d578(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x14f;
-    a0->mLookMode = 8;
-    a0->mSwingKind = 1;
-    func_02026b9c(a0);
-    func_02025a74(a0);
+void EnterDogState1012(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x14f;
+    dog->mLookMode = 8;
+    dog->mSwingKind = 1;
+    func_02026b9c(dog);
+    func_02025a74(dog);
 }
 
-void func_ov003_0216d544(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x150;
-    a0->mLookMode = 0xa;
-    func_02026af8(a0);
-    func_02025ba0(a0);
+void EnterDogState1013(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x150;
+    dog->mLookMode = 0xa;
+    func_02026af8(dog);
+    func_02025ba0(dog);
 }
 
-void func_ov003_0216d50c(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x151;
-    a0->mLookMode = 0xa;
-    func_02026b9c(a0);
-    func_02025ba0(a0);
+void EnterDogState1014(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x151;
+    dog->mLookMode = 0xa;
+    func_02026b9c(dog);
+    func_02025ba0(dog);
 }
 
-void func_ov003_0216d300(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
+void EnterDogState1015(struct DogObject *dog) {
+    BOOL shouldLowerStat;
+    s32 itemKind;
 
-    a0->mNextAnimIds[0] = 0;
-    a0->mNextAnimIds[2] = 0xd;
-    func_02026b9c(a0);
-    func_02025908(a0);
-    v1 = 1;
-    if (GetDogStat(a0, 3) > 0x7d0) {
-        SetDogStat(a0, 3, 0x7d0);
-        v1 = 0;
+    dog->mNextAnimIds[0] = 0;
+    dog->mNextAnimIds[2] = 0xd;
+    func_02026b9c(dog);
+    func_02025908(dog);
+    shouldLowerStat = TRUE;
+    if (GetDogStat(dog, 3) > 0x7d0) {
+        SetDogStat(dog, 3, 0x7d0);
+        shouldLowerStat = FALSE;
     }
-    v2 = GetDogEventValue(a0);
-    switch (v2) {
+    itemKind = GetDogEventValue(dog);
+    switch (itemKind) {
         default:
             return;
         case 0x3a:
-            CreateDogSizedEmitter(a0, 0x6a, 3, 0, 1);
-            SetDogSavePending(a0);
-            a0->mSaveData->mUnk_70 = 0x3a;
-            AddDogStat(a0, 5, 0xfffff448);
-            if (v1 != 0) {
-                AddDogStat(a0, 3, -0xc8);
+            CreateDogSizedEmitter(dog, 0x6a, 3, NULL, TRUE);
+            SetDogSavePending(dog);
+            dog->mSaveData->mUnk_70 = 0x3a;
+            AddDogStat(dog, 5, 0xfffff448);
+            if (shouldLowerStat != FALSE) {
+                AddDogStat(dog, 3, -0xc8);
             }
-            AddDogDriftStat(a0, 0, 5);
-            AddDogDriftStat(a0, 1, -5);
-            AddDogDriftStat(a0, 2, 5);
-            AddDogDriftStat(a0, 3, 5);
-            AddDogDriftStat(a0, 4, -5);
-            func_02027b28(a0, -0x12c);
+            AddDogDriftStat(dog, 0, 5);
+            AddDogDriftStat(dog, 1, -5);
+            AddDogDriftStat(dog, 2, 5);
+            AddDogDriftStat(dog, 3, 5);
+            AddDogDriftStat(dog, 4, -5);
+            func_02027b28(dog, -0x12c);
             return;
         case 0x3b:
-            CreateDogSizedEmitter(a0, 0x6b, 3, 0, 1);
-            SetDogSavePending(a0);
-            a0->mSaveData->mUnk_70 = 0x3b;
-            SetDogStat(a0, 5, 0);
-            if (v1 != 0) {
-                AddDogStat(a0, 3, -0x190);
+            CreateDogSizedEmitter(dog, 0x6b, 3, NULL, TRUE);
+            SetDogSavePending(dog);
+            dog->mSaveData->mUnk_70 = 0x3b;
+            SetDogStat(dog, 5, 0);
+            if (shouldLowerStat != FALSE) {
+                AddDogStat(dog, 3, -0x190);
             }
-            AddDogDriftStat(a0, 0, 0xa);
-            AddDogDriftStat(a0, 1, -0xa);
-            AddDogDriftStat(a0, 2, 0xa);
-            AddDogDriftStat(a0, 3, 0xa);
-            AddDogDriftStat(a0, 4, -0xa);
-            func_02027b28(a0, -0x258);
+            AddDogDriftStat(dog, 0, 0xa);
+            AddDogDriftStat(dog, 1, -0xa);
+            AddDogDriftStat(dog, 2, 0xa);
+            AddDogDriftStat(dog, 3, 0xa);
+            AddDogDriftStat(dog, 4, -0xa);
+            func_02027b28(dog, -0x258);
             return;
     }
 }
 
-void func_ov003_0216d2cc(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x164;
-    a0->mLookMode = 5;
-    func_02026b9c(a0);
-    func_02025ba0(a0);
+void EnterDogState1016(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x164;
+    dog->mLookMode = 5;
+    func_02026b9c(dog);
+    func_02025ba0(dog);
 }
 
-void func_ov003_0216d294(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x165;
-    a0->mLookMode = 2;
-    func_02025e24(a0);
-    func_02025ba0(a0);
+void EnterDogState1017(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x165;
+    dog->mLookMode = 2;
+    func_02025e24(dog);
+    func_02025ba0(dog);
 }
 
-void func_ov003_0216d25c(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x166;
-    a0->mLookMode = 2;
-    func_02025e24(a0);
-    func_02025ba0(a0);
+void EnterDogState1018(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x166;
+    dog->mLookMode = 2;
+    func_02025e24(dog);
+    func_02025ba0(dog);
 }
 
-void func_ov003_0216d224(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x167;
-    a0->mLookMode = 2;
-    func_02025e24(a0);
-    func_02025ba0(a0);
+void EnterDogState1019(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x167;
+    dog->mLookMode = 2;
+    func_02025e24(dog);
+    func_02025ba0(dog);
 }
 
-void func_ov003_0216d1f0(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x168;
-    a0->mLookMode = 2;
-    func_02025e24(a0);
-    func_02025ba0(a0);
+void EnterDogState1020(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x168;
+    dog->mLookMode = 2;
+    func_02025e24(dog);
+    func_02025ba0(dog);
 }
 
-void func_ov003_0216d1b8(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x169;
-    a0->mLookMode = 2;
-    func_02025e24(a0);
-    func_02025ba0(a0);
+void EnterDogState1021(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x169;
+    dog->mLookMode = 2;
+    func_02025e24(dog);
+    func_02025ba0(dog);
 }
 
-void func_ov003_0216d170(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0;
-    a0->mNextAnimIds[2] = 0x10;
-    a0->mLookMode = 5;
-    a0->mWinkKind = 1;
-    func_02026b9c(a0);
-    func_02025538(a0);
+void EnterDogState1022(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0;
+    dog->mNextAnimIds[2] = 0x10;
+    dog->mLookMode = 5;
+    dog->mWinkKind = 1;
+    func_02026b9c(dog);
+    func_02025538(dog);
 }
 
-void func_ov003_0216d11c(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x111;
-    a0->mNextAnimIds[3] = GetDogBreedEarAnimId(a0);
-    a0->mLookMode = 5;
-    a0->mWinkKind = 1;
-    func_02025dc4(a0);
-    func_02025538(a0);
+void EnterDogState1023(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x111;
+    dog->mNextAnimIds[3] = GetDogBreedEarAnimId(dog);
+    dog->mLookMode = 5;
+    dog->mWinkKind = 1;
+    func_02025dc4(dog);
+    func_02025538(dog);
 }
 
-void func_ov003_0216d0c8(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x162;
-    a0->mNextAnimIds[3] = GetDogBreedEarAnimId(a0);
-    a0->mLookMode = 5;
-    a0->mWinkKind = 2;
-    func_02025dc4(a0);
-    func_02025538(a0);
+void EnterDogState1024(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x162;
+    dog->mNextAnimIds[3] = GetDogBreedEarAnimId(dog);
+    dog->mLookMode = 5;
+    dog->mWinkKind = 2;
+    func_02025dc4(dog);
+    func_02025538(dog);
 }
 
-void func_ov003_0216d088(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x10;
-    a0->mLookMode = 5;
-    a0->mWinkKind = 2;
-    func_02026628(a0);
-    func_02025ba0(a0);
+void EnterDogState1025(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x10;
+    dog->mLookMode = 5;
+    dog->mWinkKind = 2;
+    func_02026628(dog);
+    func_02025ba0(dog);
 }
 
-void func_ov003_0216d00c(struct DogObject *a0) {
-    s32 v1;
+void EnterDogState1026(struct DogObject *dog) {
+    s32 bodySize;
 
-    a0->mNextAnimIds[0] = 0x8e;
-    a0->mSwingKind = 1;
-    v1 = GetDogBodySize(a0);
-    a0->mSpeed = MUL_FIXED12_ROUNDED_S64(v1, -0x4c);
-    a0->mTurnSpeed = 0x111;
-    a0->mDecayFactor = 0xb36;
-    func_02025ba0(a0);
+    dog->mNextAnimIds[0] = 0x8e;
+    dog->mSwingKind = 1;
+    bodySize = GetDogBodySize(dog);
+    dog->mSpeed = MUL_FIXED12_ROUNDED_S64(bodySize, -0x4c);
+    dog->mTurnSpeed = 0x111;
+    dog->mDecayFactor = 0xb36;
+    func_02025ba0(dog);
 }
 
-void func_ov003_0216cfc4(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x11;
-    a0->mNextAnimIds[1] = 0x1e;
-    a0->mLookMode = 0xe;
-    a0->mSwingKind = 9;
-    SetDogWalkMotion(a0);
-    func_02025ba0(a0);
+void EnterDogState1027(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x11;
+    dog->mNextAnimIds[1] = 0x1e;
+    dog->mLookMode = 0xe;
+    dog->mSwingKind = 9;
+    SetDogWalkMotion(dog);
+    func_02025ba0(dog);
 }
 
-void func_ov003_0216cf90(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x11;
-    a0->mLookMode = 2;
-    SetDogWalkMotion(a0);
-    func_02025ba0(a0);
+void EnterDogState1028(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x11;
+    dog->mLookMode = 2;
+    SetDogWalkMotion(dog);
+    func_02025ba0(dog);
 }
 
-void func_ov003_0216cf5c(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x11;
-    a0->mLookMode = 2;
-    SetDogWalkMotion(a0);
-    func_02025ba0(a0);
+void EnterDogState1029(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x11;
+    dog->mLookMode = 2;
+    SetDogWalkMotion(dog);
+    func_02025ba0(dog);
 }
 
-void func_ov003_0216cf1c(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x11;
-    a0->mLookMode = 5;
-    a0->mSwingKind = 9;
-    SetDogWalkMotion(a0);
-    func_02025ba0(a0);
+void EnterDogState1030(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x11;
+    dog->mLookMode = 5;
+    dog->mSwingKind = 9;
+    SetDogWalkMotion(dog);
+    func_02025ba0(dog);
 }
 
-void func_ov003_0216cedc(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x12;
-    a0->mLookMode = 5;
-    a0->mSwingKind = 9;
-    SetDogTrotMotion(a0);
-    func_02025ba0(a0);
+void EnterDogState1031(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x12;
+    dog->mLookMode = 5;
+    dog->mSwingKind = 9;
+    SetDogTrotMotion(dog);
+    func_02025ba0(dog);
 }
 
-void func_ov003_0216ce9c(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x13;
-    a0->mLookMode = 5;
-    a0->mSwingKind = 9;
-    SetDogRunAMotion(a0);
-    func_02025ba0(a0);
+void EnterDogState1032(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x13;
+    dog->mLookMode = 5;
+    dog->mSwingKind = 9;
+    SetDogRunAMotion(dog);
+    func_02025ba0(dog);
 }
 
-void func_ov003_0216ce58(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = GetDogRunAnim(a0);
-    a0->mLookMode = 5;
-    a0->mSwingKind = 9;
-    SetDogSpeedClassMotion(a0);
-    func_02025ba0(a0);
+void EnterDogState1033(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = GetDogRunAnim(dog);
+    dog->mLookMode = 5;
+    dog->mSwingKind = 9;
+    SetDogSpeedClassMotion(dog);
+    func_02025ba0(dog);
 }
 
-void func_ov003_0216ce08(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x11;
-    a0->mNextAnimIds[2] = 1;
-    a0->mLookMode = 5;
-    a0->mSwingKind = 1;
-    func_02026688(a0);
-    func_02025d04(a0);
-    a0->mUnk_948 |= 1;
+void EnterDogState1043(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x11;
+    dog->mNextAnimIds[2] = 1;
+    dog->mLookMode = 5;
+    dog->mSwingKind = 1;
+    func_02026688(dog);
+    func_02025d04(dog);
+    dog->mUnk_948 |= 1;
 }
 
-void func_ov003_0216cdb0(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x91;
-    a0->mNextAnimIds[2] = 1;
-    a0->mLookMode = 5;
-    a0->mSwingKind = 1;
-    func_02026b9c(a0);
-    func_02025d04(a0);
-    a0->mUnk_948 |= 2;
-    ReserveFocusDogIfNone(a0->mDogIndex);
+void EnterDogState1044(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x91;
+    dog->mNextAnimIds[2] = 1;
+    dog->mLookMode = 5;
+    dog->mSwingKind = 1;
+    func_02026b9c(dog);
+    func_02025d04(dog);
+    dog->mUnk_948 |= 2;
+    ReserveFocusDogIfNone(dog->mDogIndex);
 }
 
-void func_ov003_0216cd7c(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0xa6;
-    a0->mSwingKind = 1;
-    func_02026b9c(a0);
-    func_02025d04(a0);
+void EnterDogState1045(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0xa6;
+    dog->mSwingKind = 1;
+    func_02026b9c(dog);
+    func_02025d04(dog);
 }
 
-void func_ov003_0216cd18(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x91;
-    a0->mNextAnimIds[1] = 0x15;
-    a0->mNextAnimIds[2] = 1;
-    a0->mLookMode = 8;
-    a0->mWinkKind = 1;
-    a0->mSwingKind = 6;
-    func_02026b9c(a0);
-    func_02025480(a0);
-    a0->mUnk_948 |= 0x10;
+void EnterDogState1046(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x91;
+    dog->mNextAnimIds[1] = 0x15;
+    dog->mNextAnimIds[2] = 1;
+    dog->mLookMode = 8;
+    dog->mWinkKind = 1;
+    dog->mSwingKind = 6;
+    func_02026b9c(dog);
+    func_02025480(dog);
+    dog->mUnk_948 |= 0x10;
 }
 
-void func_ov003_0216ccb4(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0xa4;
-    a0->mNextAnimIds[1] = 0x15;
-    a0->mNextAnimIds[2] = 1;
-    a0->mLookMode = 8;
-    a0->mWinkKind = 1;
-    a0->mSwingKind = 6;
-    func_02026b9c(a0);
-    func_02025480(a0);
-    a0->mUnk_948 |= 0x10;
+void EnterDogState1047(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0xa4;
+    dog->mNextAnimIds[1] = 0x15;
+    dog->mNextAnimIds[2] = 1;
+    dog->mLookMode = 8;
+    dog->mWinkKind = 1;
+    dog->mSwingKind = 6;
+    func_02026b9c(dog);
+    func_02025480(dog);
+    dog->mUnk_948 |= 0x10;
 }
 
-void func_ov003_0216cc50(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0xa5;
-    a0->mNextAnimIds[1] = 0x15;
-    a0->mNextAnimIds[2] = 1;
-    a0->mLookMode = 8;
-    a0->mWinkKind = 1;
-    a0->mSwingKind = 6;
-    func_02026b9c(a0);
-    func_02025480(a0);
-    a0->mUnk_948 |= 0x10;
+void EnterDogState1048(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0xa5;
+    dog->mNextAnimIds[1] = 0x15;
+    dog->mNextAnimIds[2] = 1;
+    dog->mLookMode = 8;
+    dog->mWinkKind = 1;
+    dog->mSwingKind = 6;
+    func_02026b9c(dog);
+    func_02025480(dog);
+    dog->mUnk_948 |= 0x10;
 }
 
-void func_ov003_0216cbf4(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x91;
-    a0->mNextAnimIds[2] = 1;
-    a0->mLookMode = 0xc;
-    a0->mWinkKind = 1;
-    a0->mSwingKind = 6;
-    func_02026b9c(a0);
-    func_02025480(a0);
-    a0->mUnk_948 |= 0x10;
+void EnterDogState1049(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x91;
+    dog->mNextAnimIds[2] = 1;
+    dog->mLookMode = 0xc;
+    dog->mWinkKind = 1;
+    dog->mSwingKind = 6;
+    func_02026b9c(dog);
+    func_02025480(dog);
+    dog->mUnk_948 |= 0x10;
 }
 
-void func_ov003_0216cb98(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x158;
-    a0->mNextAnimIds[2] = 1;
-    a0->mLookMode = 0xc;
-    a0->mWinkKind = 1;
-    a0->mSwingKind = 6;
-    func_02026b9c(a0);
-    func_02025480(a0);
-    a0->mUnk_948 |= 0x10;
+void EnterDogState1050(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x158;
+    dog->mNextAnimIds[2] = 1;
+    dog->mLookMode = 0xc;
+    dog->mWinkKind = 1;
+    dog->mSwingKind = 6;
+    func_02026b9c(dog);
+    func_02025480(dog);
+    dog->mUnk_948 |= 0x10;
 }
 
-void func_ov003_0216cb3c(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0xa4;
-    a0->mNextAnimIds[2] = 1;
-    a0->mLookMode = 0xc;
-    a0->mWinkKind = 1;
-    a0->mSwingKind = 6;
-    func_02026b9c(a0);
-    func_02025480(a0);
-    a0->mUnk_948 |= 0x10;
+void EnterDogState1051(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0xa4;
+    dog->mNextAnimIds[2] = 1;
+    dog->mLookMode = 0xc;
+    dog->mWinkKind = 1;
+    dog->mSwingKind = 6;
+    func_02026b9c(dog);
+    func_02025480(dog);
+    dog->mUnk_948 |= 0x10;
 }
 
-void func_ov003_0216cae0(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0xa5;
-    a0->mNextAnimIds[2] = 1;
-    a0->mLookMode = 0xc;
-    a0->mWinkKind = 1;
-    a0->mSwingKind = 6;
-    func_02026b9c(a0);
-    func_02025480(a0);
-    a0->mUnk_948 |= 0x10;
+void EnterDogState1052(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0xa5;
+    dog->mNextAnimIds[2] = 1;
+    dog->mLookMode = 0xc;
+    dog->mWinkKind = 1;
+    dog->mSwingKind = 6;
+    func_02026b9c(dog);
+    func_02025480(dog);
+    dog->mUnk_948 |= 0x10;
 }
 
-void func_ov003_0216ca10(struct DogObject *a0) {
-    struct ItemObject *v1;
-    s32 v2;
+void EnterDogState1053(struct DogObject *dog) {
+    struct ItemObject *item;
+    s32 itemKind;
 
-    a0->mNextAnimIds[0] = 0x152;
-    func_02026b58(a0);
-    SetDogCurrentSpeeds(a0);
-    func_02025ad0(a0);
-    v1 = GetDogTargetItem(a0);
-    if (v1 && v1->mStatus.mCategory == 0) {
-        v2 = v1->mStatus.mKind;
-        SetDogSavePending(a0);
-        a0->mSaveData->mUnk_70 = v2;
-        if (GetDogStat(a0, 3) <= 0x7d0) {
+    dog->mNextAnimIds[0] = 0x152;
+    func_02026b58(dog);
+    SetDogCurrentSpeeds(dog);
+    func_02025ad0(dog);
+    item = GetDogTargetItem(dog);
+    if (item && item->mStatus.mCategory == 0) {
+        itemKind = item->mStatus.mKind;
+        SetDogSavePending(dog);
+        dog->mSaveData->mUnk_70 = itemKind;
+        if (GetDogStat(dog, 3) <= 0x7d0) {
             return;
         }
-        SetDogStat(a0, 3, 0x7d0);
+        SetDogStat(dog, 3, 0x7d0);
     } else {
-        if (GetDogStat(a0, 4) <= 0x3e8) {
+        if (GetDogStat(dog, 4) <= 0x3e8) {
             return;
         }
-        SetDogStat(a0, 4, 0x3e8);
+        SetDogStat(dog, 4, 0x3e8);
     }
 }
