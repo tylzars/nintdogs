@@ -26,196 +26,202 @@
 #include "itcm/code_01ffab98.h"
 #include "main/code_020dbb00.h"
 
-static inline s32 func_020b1ddc_inline(Vec3 *a0, Vec3 *a1, s32 a2, Vec3 *a3) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+static inline BOOL PushOutOfSphere_inline(Vec3 *center, Vec3 *point, s32 radius, Vec3 *push) {
+    s32 diffY;
+    s32 diffX;
+    s32 diffZ;
+    s32 distSq;
+    s32 dist;
+    s32 ratio;
 
-    v1 = a1->y - a0->y;
-    if (v1 < a2 && v1 > -a2) {
-        v2 = a1->x - a0->x;
-        if (v2 < a2 && v2 > -a2) {
-            v3 = a1->z - a0->z;
-            if (v3 < a2 && v3 > -a2) {
-                v4 = MUL_FIXED12_ROUNDED(v3, v3) + (MUL_FIXED12_ROUNDED(v2, v2) + MUL_FIXED12_ROUNDED(v1, v1));
-                if (v4 != 0 && v4 < MUL_FIXED12_ROUNDED(a2, a2)) {
-                    v5 = FX_Sqrt(v4);
-                    v6 = FX_Div(a2 - v5, v5);
-                    a3->x += MUL_FIXED12_ROUNDED(v2, v6);
-                    a3->y += MUL_FIXED12_ROUNDED(v1, v6);
-                    a3->z += MUL_FIXED12_ROUNDED(v3, v6);
-                    return 1;
+    diffY = point->y - center->y;
+    if (diffY < radius && diffY > -radius) {
+        diffX = point->x - center->x;
+        if (diffX < radius && diffX > -radius) {
+            diffZ = point->z - center->z;
+            if (diffZ < radius && diffZ > -radius) {
+                distSq = MUL_FIXED12_ROUNDED(diffZ, diffZ) +
+                         (MUL_FIXED12_ROUNDED(diffX, diffX) + MUL_FIXED12_ROUNDED(diffY, diffY));
+                if (distSq != 0 && distSq < MUL_FIXED12_ROUNDED(radius, radius)) {
+                    dist = FX_Sqrt(distSq);
+                    ratio = FX_Div(radius - dist, dist);
+                    push->x += MUL_FIXED12_ROUNDED(diffX, ratio);
+                    push->y += MUL_FIXED12_ROUNDED(diffY, ratio);
+                    push->z += MUL_FIXED12_ROUNDED(diffZ, ratio);
+                    return TRUE;
                 }
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
-void func_020b2360(struct ItemObject *a0, s32 a1) {
-    void *v1;
-    void *v2;
-    s32 v3;
+// Item carried by a dog: a touch near it starts a pen grab
+void UpdateDogHeldItem(struct ItemObject *item, s32 grabArg) {
+    void *holder;
+    void *control;
+    s32 hitRadius;
 
-    v1 = GetDogObject(a0->mStatus.mHolderIndex);
-    v2 = GetFieldControl(0);
-    UpdateHeldItem(a0);
-    v3 = a0->mHitRadius;
-    if (IsTouchPressedNear(v2, &a0->mMotion.mPos, (v3 >> 1) + (v3 >> 3)) != 0) {
-        RequestItemPenGrab(a0, a1);
+    holder = GetDogObject(item->mStatus.mHolderIndex);
+    control = GetFieldControl(0);
+    UpdateHeldItem(item);
+    hitRadius = item->mHitRadius;
+    if (IsTouchPressedNear(control, &item->mMotion.mPos, (hitRadius >> 1) + (hitRadius >> 3)) != 0) {
+        RequestItemPenGrab(item, grabArg);
         return;
     }
-    if (func_02033eb8(v1) != 0) {
+    if (func_02033eb8(holder) != 0) {
         return;
     }
-    RequestItemFree(a0);
+    RequestItemFree(item);
 }
 
-void func_020b2274(struct ItemObject *a0) {
-    void *v1;
-    struct Unk0203b934_108 *v2;
-    Vec3 b0;
+// Item held with the pen: it follows halfway to the touch point each frame
+void UpdatePenGrabbedItem(struct ItemObject *item) {
+    void *holder;
+    struct Unk0203b934_108 *control;
+    Vec3 touchPos;
 
-    v1 = GetDogObject(a0->mStatus.mHolderIndex);
+    holder = GetDogObject(item->mStatus.mHolderIndex);
     GetFieldControl(0);
-    UpdateHeldItem(a0);
-    v2 = data_02159e94;
-    if ((v2->mUnk_82.mFlags & 1) != 0) {
-        b0 = v2->mUnk_9c;
-        a0->mMotion.mPos.x = (a0->mMotion.mPos.x >> 1) + (b0.x >> 1);
-        a0->mMotion.mPos.y = (a0->mMotion.mPos.y >> 1) + (b0.y >> 1);
-        a0->mMotion.mPos.z = (a0->mMotion.mPos.z >> 1) + (b0.z >> 1);
+    UpdateHeldItem(item);
+    control = data_02159e94;
+    if ((control->mUnk_82.mFlags & 1) != 0) {
+        touchPos = control->mUnk_9c;
+        item->mMotion.mPos.x = (item->mMotion.mPos.x >> 1) + (touchPos.x >> 1);
+        item->mMotion.mPos.y = (item->mMotion.mPos.y >> 1) + (touchPos.y >> 1);
+        item->mMotion.mPos.z = (item->mMotion.mPos.z >> 1) + (touchPos.z >> 1);
     }
     if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
-        RequestItemDogHold(a0);
+        RequestItemDogHold(item);
         return;
     }
-    if (func_02033e94(v1) != 0) {
+    if (func_02033e94(holder) != 0) {
         return;
     }
-    RequestItemDrag(a0);
-    PlayItemSound(&a0->mSound, 6);
+    RequestItemDrag(item);
+    PlayItemSound(&item->mSound, 6);
 }
 
-s32 func_020b2188(Vec3 *a0, s32 a1, Vec3 *a2, s32 a3) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
+BOOL DoSpheresOverlap(Vec3 *center, s32 radius, Vec3 *sphere, s32 otherRadius) {
+    s32 reach;
+    s32 diffY;
+    s32 absY;
+    s32 diffX;
+    s32 absX;
+    s32 diffZ;
+    s32 absZ;
 
-    v1 = a1 + a3;
-    v2 = a0->y - a2->y;
-    v3 = v2 > 0 ? v2 : -v2;
-    if (v3 < v1) {
-        v4 = a0->x - a2->x;
-        v5 = v4 > 0 ? v4 : -v4;
-        if (v5 < v1) {
-            v6 = a0->z - a2->z;
-            v7 = v6 > 0 ? v6 : -v6;
-            if (v7 < v1 && MUL_FIXED12_ROUNDED(v6, v6) + (MUL_FIXED12_ROUNDED(v4, v4) + MUL_FIXED12_ROUNDED(v2, v2)) <
-                               MUL_FIXED12_ROUNDED(v1, v1)) {
-                return 1;
+    reach = radius + otherRadius;
+    diffY = center->y - sphere->y;
+    absY = diffY > 0 ? diffY : -diffY;
+    if (absY < reach) {
+        diffX = center->x - sphere->x;
+        absX = diffX > 0 ? diffX : -diffX;
+        if (absX < reach) {
+            diffZ = center->z - sphere->z;
+            absZ = diffZ > 0 ? diffZ : -diffZ;
+            if (absZ < reach && MUL_FIXED12_ROUNDED(diffZ, diffZ) +
+                                        (MUL_FIXED12_ROUNDED(diffX, diffX) + MUL_FIXED12_ROUNDED(diffY, diffY)) <
+                                    MUL_FIXED12_ROUNDED(reach, reach)) {
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_020b1f88(void *a0, void *a1, s32 a2, void *a3) {
-    Vec3 b0;
-    Vec3 b12;
-    Vec3 b24;
-    s32 v1;
-    s32 v2;
+BOOL PushOutOfDogBody(void *dog, void *point, s32 radius, void *push) {
+    Vec3 center;
+    Vec3 bodyPosB;
+    Vec3 bodyPosA;
+    s32 size;
+    s32 size2;
 
-    func_020275e0(a0, &b24);
-    func_02027608(a0, &b12);
-    VEC_Add(&b24, &b12, &b0);
-    b0.x >>= 1;
-    b0.y >>= 1;
-    b0.z >>= 1;
-    v1 = GetDogScale(a0);
-    v2 = GetDogScale(a0);
-    return func_020b1ddc_inline(&b0, a1, a2 + ((v1 << 1) + (v2 >> 2)), a3);
+    func_020275e0(dog, &bodyPosA);
+    func_02027608(dog, &bodyPosB);
+    VEC_Add(&bodyPosA, &bodyPosB, &center);
+    center.x >>= 1;
+    center.y >>= 1;
+    center.z >>= 1;
+    size = GetDogScale(dog);
+    size2 = GetDogScale(dog);
+    return PushOutOfSphere_inline(&center, point, radius + ((size << 1) + (size2 >> 2)), push);
 }
 
-s32 func_020b1ddc(void *a0, void *a1, s32 a2, void *a3) {
-    Vec3 b0;
+BOOL PushOutOfDogFront(void *dog, void *point, s32 radius, void *push) {
+    Vec3 center;
 
-    func_02027630(a0, &b0);
-    return func_020b1ddc_inline(&b0, a1, a2 + func_020274f0(a0), a3);
+    func_02027630(dog, &center);
+    return PushOutOfSphere_inline(&center, point, radius + func_020274f0(dog), push);
 }
 
-s32 func_020b1db4(Vec3 *a0, s32 a1, Vec3 *a2) {
-    s32 v1;
+BOOL AddFloorPush(Vec3 *pos, s32 floorY, Vec3 *push) {
+    s32 height;
 
-    v1 = a0->y;
-    if (v1 < a1) {
-        a2->y += a1 - v1;
-        return 1;
+    height = pos->y;
+    if (height < floorY) {
+        push->y += floorY - height;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_020b1d6c(u32 a0, s32 a1) {
-    struct Unk02159e78B *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+// Radius of the circle items are kept inside
+s32 ComputeItemWallRadius(u32 activeFrames, s32 itemRadius) {
+    struct Unk02159e78B *field;
+    s32 doubled;
+    s32 fieldRadius;
+    s32 shrink;
+    s32 wallRadius;
 
-    v1 = gField;
-    v3 = v1->mUnk_0c;
-    v5 = v3 + 0x1b34;
-    if (a1 < 0x800) {
-        v2 = a1 << 1;
-        v4 = 0x1000 - v2;
-        v5 -= v4;
+    field = gField;
+    fieldRadius = field->mUnk_0c;
+    wallRadius = fieldRadius + 0x1b34;
+    if (itemRadius < 0x800) {
+        doubled = itemRadius << 1;
+        shrink = 0x1000 - doubled;
+        wallRadius -= shrink;
     }
-    if (a0 > 0x3c) {
-        a0 = 0x3c;
+    if (activeFrames > 0x3c) {
+        activeFrames = 0x3c;
     }
-    return v5 + (0x3c - a0) * 0x199;
+    return wallRadius + (0x3c - activeFrames) * 0x199;
 }
 
-s32 func_020b1bec(Vec3 *a0, s32 a1, s32 a2, Vec3 *a3, Vec3 *a4) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
+// Wall push toward the middle, skipping the sides already blocked
+BOOL AddUnblockedWallPush(Vec3 *pos, s32 itemRadius, s32 wallRadius, Vec3 *push, Vec3 *blocked) {
+    s32 posX;
+    s32 posZ;
+    s32 distSq;
+    s32 dist;
+    s32 ratio;
+    s32 sideX;
+    s32 sideZ;
 
-    v2 = a0->z;
-    v1 = a0->x;
-    v3 = MUL_FIXED12_ROUNDED(v1, v1) + MUL_FIXED12_ROUNDED(v2, v2);
-    if (v3 > MUL_FIXED12_ROUNDED(a2, a2)) {
-        v4 = FX_Sqrt(v3);
-        v5 = FX_Div(a2 - v4, v4);
-        v6 = a0->x;
-        if (v6 >= 0) {
-            if (a4->x <= 0) {
-                a3->x += MUL_FIXED12_ROUNDED(v6, v5);
+    posZ = pos->z;
+    posX = pos->x;
+    distSq = MUL_FIXED12_ROUNDED(posX, posX) + MUL_FIXED12_ROUNDED(posZ, posZ);
+    if (distSq > MUL_FIXED12_ROUNDED(wallRadius, wallRadius)) {
+        dist = FX_Sqrt(distSq);
+        ratio = FX_Div(wallRadius - dist, dist);
+        sideX = pos->x;
+        if (sideX >= 0) {
+            if (blocked->x <= 0) {
+                push->x += MUL_FIXED12_ROUNDED(sideX, ratio);
             }
-        } else if (a4->x >= 0) {
-            a3->x += MUL_FIXED12_ROUNDED(v6, v5);
+        } else if (blocked->x >= 0) {
+            push->x += MUL_FIXED12_ROUNDED(sideX, ratio);
         }
-        v7 = a0->z;
-        if (v7 >= 0) {
-            if (a4->z <= 0) {
-                a3->z += MUL_FIXED12_ROUNDED(v7, v5);
+        sideZ = pos->z;
+        if (sideZ >= 0) {
+            if (blocked->z <= 0) {
+                push->z += MUL_FIXED12_ROUNDED(sideZ, ratio);
             }
-        } else if (a4->z >= 0) {
-            a3->z += MUL_FIXED12_ROUNDED(v7, v5);
+        } else if (blocked->z >= 0) {
+            push->z += MUL_FIXED12_ROUNDED(sideZ, ratio);
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }

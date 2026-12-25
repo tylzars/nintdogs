@@ -108,7 +108,7 @@ s32 func_020a5d54(void) {
             case 1:
                 return v1->mUnk_88.mUnk_3e;
             case 8:
-                return func_020b29bc(-1);
+                return FindNextCameraDog(-1);
             default:
                 return -1;
         }

@@ -306,7 +306,7 @@ void func_020b970c(struct Unk020b89fc *a0) {
     a0->mUnk_4c = 1;
     a0->mUnk_50 = 0;
     a0->mUnk_54 = a0->mUnk_00.mUnk_0c;
-    if (func_020b2874() != 0) {
+    if (DoesAnyDogHaveSetupBit2() != 0) {
         a0->mUnk_70 = 1;
     } else {
         a0->mUnk_70 = 0;

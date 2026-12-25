@@ -207,7 +207,7 @@ void UpdateRopeItemState(struct ItemObject *item) {
             for (dogIndex = 0; dogIndex < 3; dogIndex++) {
                 dog = GetDogObject(dogIndex);
                 if (dog != NULL && IsDogInCatchWindow(dog) != 0 &&
-                    func_020b1ddc(dog, &rope->mPoints[10], 0x4000, &push) != 0) {
+                    PushOutOfDogFront(dog, &rope->mPoints[10], 0x4000, &push) != 0) {
                     RequestItemState(item, 6, dogIndex, -1);
                     return;
                 }
@@ -1114,7 +1114,7 @@ void UpdateDiscBounced(struct ItemObject *item) {
 }
 
 void BounceDiscOffDog(struct ItemObject *item, Vec3 *push) {
-    func_020b182c(item, push, -3);
+    PushItemOffDog(item, push, -3);
 }
 
 void BounceDiscOnFloor(struct ItemObject *item, Vec3 *push) {
@@ -1130,9 +1130,9 @@ void BounceDiscOnFloor(struct ItemObject *item, Vec3 *push) {
     }
     if (disc->mFlightMode != DISC_FLIGHT_BOUNCED) {
         disc->mFlightMode = DISC_FLIGHT_BOUNCED;
-        func_020b1314(item, push, gDiscBounceScaleY, gDiscBounceScaleXZ, 0);
+        PushAndBounceDisc(item, push, gDiscBounceScaleY, gDiscBounceScaleXZ, 0);
     } else {
-        func_020b1314(item, push, gDiscBounceScaleY, gDiscBounceScaleXZ, -1);
+        PushAndBounceDisc(item, push, gDiscBounceScaleY, gDiscBounceScaleXZ, -1);
     }
     ScoreDiscCatch(0);
 }
@@ -1167,7 +1167,7 @@ void CatchOrFreeDiscOnDogTouch(struct ItemObject *item, s32 dogIndex) {
     if (dog == NULL) {
         return;
     }
-    if (func_020b0f74(item, dogIndex) == 0) {
+    if (ShouldDogTakeItem(item, dogIndex) == 0) {
         return;
     }
     state = item->mStatus.mState;
@@ -1346,11 +1346,11 @@ s32 UpdateDiscDrag(struct ItemObject *item) {
         dog = GetDogObject(func_020c2b8c(-1));
         if (dog != NULL && IsDogInCatchState1001(dog) != 0) {
             return func_020afc84(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
-                                 func_020b1d6c(item->mStatus.mActiveFrames, item->mRadius), BounceDiscOffDog, NULL,
-                                 BounceDiscOnFloor, (s32(*)()) BounceDiscOffWall, CatchOrFreeDiscOnDogTouch);
+                                 ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceDiscOffDog,
+                                 NULL, BounceDiscOnFloor, (s32(*)()) BounceDiscOffWall, CatchOrFreeDiscOnDogTouch);
         }
         return func_020aff08(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
-                             func_020b1d6c(item->mStatus.mActiveFrames, item->mRadius), BounceDiscOffDog, NULL,
+                             ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceDiscOffDog, NULL,
                              BounceDiscOnFloor, (s32(*)()) BounceDiscOffWall, CatchOrFreeDiscOnDogTouch);
     }
     if (func_020d8594() != 0) {
@@ -1405,13 +1405,13 @@ void CollideDisc(struct ItemObject *item) {
     dog = GetDogObject(func_020c2b8c(-1));
     if (dog != NULL && IsDogInCatchState1001(dog) != 0) {
         func_020afc84(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
-                      func_020b1d6c(item->mStatus.mActiveFrames, item->mRadius), BounceDiscOffDog, NULL,
+                      ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceDiscOffDog, NULL,
                       BounceDiscOnFloor, (s32(*)()) BounceDiscOffWall, CatchOrFreeDiscOnDogTouch);
         return;
     }
     func_020aff08(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
-                  func_020b1d6c(item->mStatus.mActiveFrames, item->mRadius), BounceDiscOffDog, NULL, BounceDiscOnFloor,
-                  (s32(*)()) BounceDiscOffWall, CatchOrFreeDiscOnDogTouch);
+                  ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceDiscOffDog, NULL,
+                  BounceDiscOnFloor, (s32(*)()) BounceDiscOffWall, CatchOrFreeDiscOnDogTouch);
 }
 
 static inline struct DiscWork *GetDiscWork_inline(struct ItemObject *item) {
@@ -1446,11 +1446,11 @@ void UpdateDiscState(struct ItemObject *item) {
             dog = GetDogObject(func_020c2b8c(-1));
             if (dog != NULL && IsDogInCatchState1001(dog) != 0) {
                 func_020afc84(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
-                              func_020b1d6c(item->mStatus.mActiveFrames, item->mRadius), BounceDiscOffDog, NULL,
+                              ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceDiscOffDog, NULL,
                               BounceDiscOnFloor, (s32(*)()) BounceDiscOffWall, CatchOrFreeDiscOnDogTouch);
             } else {
                 func_020aff08(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
-                              func_020b1d6c(item->mStatus.mActiveFrames, item->mRadius), BounceDiscOffDog, NULL,
+                              ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceDiscOffDog, NULL,
                               BounceDiscOnFloor, (s32(*)()) BounceDiscOffWall, CatchOrFreeDiscOnDogTouch);
             }
             if (gFieldSetup->mUnk_00 != 1) {
@@ -1459,7 +1459,7 @@ void UpdateDiscState(struct ItemObject *item) {
             item->mStatus.mMoveLevel += gDiscMoveLevelPerFrame;
             return;
         case 2:
-            func_020b2748(item, 0x7000);
+            HoldItemAheadAtDistance(item, 0x7000);
             return;
         case 3:
             UpdateDiscDrag(item);
@@ -1471,13 +1471,13 @@ void UpdateDiscState(struct ItemObject *item) {
 
                 *params = defaultParams;
             }
-            func_020b23f4(item, CollideDisc, params);
+            UpdateCaughtItem(item, CollideDisc, params);
             return;
         case 5:
-            func_020b2360(item, 0x1000);
+            UpdateDogHeldItem(item, 0x1000);
             return;
         case 8:
-            func_020b2274(item);
+            UpdatePenGrabbedItem(item);
             return;
         case 0:
         case 6:
@@ -1678,11 +1678,11 @@ void EnterBowlState(struct ItemObject *item) {
 }
 
 void BounceBowlOffDog(struct ItemObject *item, Vec3 *push) {
-    func_020b182c(item, push, -4);
+    PushItemOffDog(item, push, -4);
 }
 
 void BounceBowlOffWall(void *item, Vec3 *push) {
-    func_020b103c(item, push, 0, -1);
+    BounceItemOffWall(item, push, 0, -1);
 }
 
 BOOL ComputeBowlEdgePush(s32 *pos, Vec3 *push) {
@@ -1732,7 +1732,7 @@ void UpdatePlacedBowl(struct ItemObject *item) {
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
         dog = GetDogObject(dogIndex);
         if (dog != NULL && IsDogSkippingItemContact(dog) == 0) {
-            isTouching = func_020b1f88(dog, &item->mMotion.mPos.x, bowl->mDogPushRadius[dogIndex], &push);
+            isTouching = PushOutOfDogBody(dog, &item->mMotion.mPos.x, bowl->mDogPushRadius[dogIndex], &push);
             if (isTouching != 0) {
                 item->mContactFlags |= 1 << (dogIndex + 3);
                 isHit = 1;
@@ -2167,7 +2167,7 @@ void UpdateStringToyPoints(struct ItemObject *item, u8 *startPin, u8 *endPin) {
             PlayItemSoundValue(&item->mSound, 0, VEC_Mag(&floorVelocity));
         }
     }
-    if (func_020bcaf0(chain, gStringToyPointRadius, func_020b1d6c(item->mStatus.mActiveFrames, 0x1000)) != 0) {
+    if (func_020bcaf0(chain, gStringToyPointRadius, ComputeItemWallRadius(item->mStatus.mActiveFrames, 0x1000)) != 0) {
         edgeChain = item->mWork;
         if (item->mStatus.mState == 1) {
             func_020bd030(edgeChain, 2, &edgeVelocity);
@@ -2204,7 +2204,7 @@ void CollideStringToyWithDogs(struct ItemObject *item) {
                     speedY = -speedY;
                 }
                 if (speedY > gStringToyDogHitSpeed) {
-                    func_020b19f8(item, dog, 1);
+                    RequestDogHitEvent(item, dog, 1);
                 }
             }
         }

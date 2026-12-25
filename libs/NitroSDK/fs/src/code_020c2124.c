@@ -52,7 +52,7 @@ void func_020c26bc(struct ItemObject *a0) {
         case 1:
             v1 = GetDogObject(gWalkRun->mUnk_02);
             a0->mMotion.mPos.x -= GetRoadScrollPerFrame();
-            if (v1 != 0 && IsDogInCatchWindow(v1) != 0 && func_020b1ddc(v1, &a0->mMotion.mPos, 0x5ec, &b0) != 0) {
+            if (v1 != 0 && IsDogInCatchWindow(v1) != 0 && PushOutOfDogFront(v1, &a0->mMotion.mPos, 0x5ec, &b0) != 0) {
                 RequestItemDogCatch(a0, gWalkRun->mUnk_02);
                 MoveMusicVolumeEx(0, 0x96);
             } else if (a0->mMotion.mPos.x < -GetRoadEdgeX()) {
@@ -95,7 +95,7 @@ void func_020c2578(struct Unk020b89fc *a0, s32 a1) {
             func_020b95c4(a0);
             return;
         case 1:
-            func_020b95d0(a0, 4, func_020b29bc(-1), 0);
+            func_020b95d0(a0, 4, FindNextCameraDog(-1), 0);
             func_020b95c4(a0);
             return;
         case 2:
@@ -136,7 +136,7 @@ void func_020c2124(struct Unk020b89fc *a0) {
     s32 v3;
     struct ItemObject *v5;
 
-    v1 = func_020b28d8();
+    v1 = GetUpStateDogIndex();
     GetFieldControl(0);
     v5 = GetItemOrNull_inline2(data_02159e94->mUnk_7a);
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
@@ -171,7 +171,7 @@ void func_020c2124(struct Unk020b89fc *a0) {
         return;
     }
     if (a0->mUnk_34 == 0x16) {
-        v3 = func_020b2924();
+        v3 = GetDogIndexWithSignal2();
         if (v3 != -1) {
             func_020b95d0(a0, 0x17, v3, 0);
             func_020b95c4(a0);
@@ -206,7 +206,7 @@ void func_020c2124(struct Unk020b89fc *a0) {
         data_02140bbc.mUnk_0c--;
         return;
     }
-    v3 = func_020b2924();
+    v3 = GetDogIndexWithSignal2();
     if (v3 != -1) {
         func_020b95d0(a0, 0x17, v3, 0);
         func_020b95c4(a0);
@@ -214,7 +214,7 @@ void func_020c2124(struct Unk020b89fc *a0) {
         return;
     }
     if (IsItemStillHigh(v5) != 0) {
-        func_020b95d0(a0, 0x16, func_020b29bc(-1), 0);
+        func_020b95d0(a0, 0x16, FindNextCameraDog(-1), 0);
         func_020b95c4(a0);
         data_02140bbc.mUnk_08 = -2;
         data_02140bbc.mUnk_0c = -1;

@@ -82,7 +82,7 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
             SetKeepBlink(1);
             return;
         case 1:
-            if (func_020b2a08() != 0 && control->mUnk_30 <= 0) {
+            if (DoesAnyDogReact() != 0 && control->mUnk_30 <= 0) {
                 control->mUnk_30 = 1;
             }
             frames = control->mUnk_30;

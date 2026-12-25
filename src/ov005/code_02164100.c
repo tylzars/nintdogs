@@ -182,7 +182,7 @@ void UpdateShowerItemState2(struct ItemObject *item) {
     targetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
     distance = VEC_Distance(&targetPos, &dogPos);
     distance -= MulFixedRounded_inline(gShowerPlaneOffset, GetDogScale(dog));
-    func_020b2748(item, distance);
+    HoldItemAheadAtDistance(item, distance);
     {
         Vec3 axis = {0x1000, 0, 0};
 

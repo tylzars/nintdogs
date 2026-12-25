@@ -37,7 +37,7 @@ void func_020bd200(struct Unk020bd200 *a0, struct Unk021555f4 *a1) {
     switch (v1) {
         case 0:
             a0->mUnk_04 += 0x20;
-            func_020b2da0(&b0, a0->mUnk_04);
+            ComputeFieldCircleView(&b0, a0->mUnk_04);
             break;
         case 1:
             func_020bd3bc(a0, &b0);
@@ -201,7 +201,7 @@ s32 func_020bcbb4(struct PointChain *a0, s32 a1, s32 a2) {
         v2.x = 0;
         v2.y = 0;
         v2.z = 0;
-        if (func_020b1db4(&a0->mPositions[i], a1, &v2) != 0) {
+        if (AddFloorPush(&a0->mPositions[i], a1, &v2) != 0) {
             VEC_Add(&a0->mPositions[i], &v2, &a0->mPositions[i]);
             if (a0->mVelocities[i].y < 0) {
                 a0->mVelocities[i].y = 0;
@@ -233,7 +233,7 @@ s32 func_020bcaf0(struct PointChain *a0, s32 a1, s32 a2) {
             v2->x = 0;
             v2->y = 0;
             v2->z = 0;
-            if (func_020b1bec(&v3[i], a1, a2, &b8, v2) != 0) {
+            if (AddUnblockedWallPush(&v3[i], a1, a2, &b8, v2) != 0) {
                 VEC_Add(&a0->mPositions[i], &b8, &a0->mPositions[i]);
                 v1 = 1;
             }
@@ -257,7 +257,7 @@ s32 func_020bc9d4(struct PointChain *a0, s32 a1, s32 a2) {
         v3.x = 0;
         v3.y = 0;
         v3.z = 0;
-        if (func_020b1f88(v2, &a0->mPositions[i], a2, &v3) != 0) {
+        if (PushOutOfDogBody(v2, &a0->mPositions[i], a2, &v3) != 0) {
             if (LENGTH_SQUARED(v3) >= data_02124d24) {
                 VEC_Add(&a0->mPositions[i], &v3, &a0->mPositions[i]);
                 a0->mVelocities[i].x += v3.x >> 3;
@@ -284,7 +284,7 @@ s32 func_020bc938(struct PointChain *a0, s32 a1, s32 a2) {
         v3.x = 0;
         v3.y = 0;
         v3.z = 0;
-        if (func_020b1ddc(v2, &a0->mPositions[i], a2, &v3) != 0) {
+        if (PushOutOfDogFront(v2, &a0->mPositions[i], a2, &v3) != 0) {
             v1 = 1;
         }
     }

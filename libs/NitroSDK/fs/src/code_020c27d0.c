@@ -116,15 +116,15 @@ void func_020c2ea8(struct Unk020c2d2c *a0, struct Unk021555f4 *a1) {
     switch (a0->mUnk_2c) {
         case 1:
             a0->mUnk_38 += 8;
-            func_020b2d2c(&a0->mUnk_04, a0->mUnk_34, a0->mUnk_38, a0->mUnk_3c);
+            ComputeOrbitView(&a0->mUnk_04, a0->mUnk_34, a0->mUnk_38, a0->mUnk_3c);
             break;
         case 0:
             a0->mUnk_38 -= 8;
-            func_020b2d2c(&a0->mUnk_04, a0->mUnk_34, a0->mUnk_38, a0->mUnk_3c);
+            ComputeOrbitView(&a0->mUnk_04, a0->mUnk_34, a0->mUnk_38, a0->mUnk_3c);
             break;
         case 2:
             a0->mUnk_34 += v1;
-            func_020b2d2c(&a0->mUnk_04, a0->mUnk_34, a0->mUnk_38, a0->mUnk_3c);
+            ComputeOrbitView(&a0->mUnk_04, a0->mUnk_34, a0->mUnk_38, a0->mUnk_3c);
             a0->mUnk_04.mUnk_0c.z += 0x14000;
             break;
     }
@@ -170,19 +170,19 @@ void func_020c2d2c(struct Unk020c2d2c *a0, struct Unk021555f4 *a1) {
             b0.y = v2;
             switch (a0->mUnk_44) {
                 case 0:
-                    func_020b50d0(&b12, &b0, a0->mUnk_42);
+                    ComputeDogShowView0(&b12, &b0, a0->mUnk_42);
                     break;
                 case 1:
-                    func_020b4840(&b12, &b0, a0->mUnk_42);
+                    ComputeDogShowView1(&b12, &b0, a0->mUnk_42);
                     break;
                 case 2:
-                    func_020b4eac(&b12, &b0, a0->mUnk_42);
+                    ComputeDogShowView2(&b12, &b0, a0->mUnk_42);
                     break;
                 case 3:
-                    func_020b4c88(&b12, &b0, a0->mUnk_42);
+                    ComputeDogShowView3(&b12, &b0, a0->mUnk_42);
                     break;
                 case 4:
-                    func_020b4a64(&b12, &b0, a0->mUnk_42);
+                    ComputeDogShowView4(&b12, &b0, a0->mUnk_42);
                     break;
             }
             func_020ba16c(&a0->mUnk_04, &a0->mUnk_04, &b12, 0x200, 0x200, 0x100);
@@ -198,7 +198,7 @@ void func_020c2d2c(struct Unk020c2d2c *a0, struct Unk021555f4 *a1) {
             if (a0->mUnk_34 < v4) {
                 a0->mUnk_34 += v3;
             }
-            func_020b2d2c(&a0->mUnk_04, a0->mUnk_34, a0->mUnk_38, a0->mUnk_3c);
+            ComputeOrbitView(&a0->mUnk_04, a0->mUnk_34, a0->mUnk_38, a0->mUnk_3c);
             a0->mUnk_04.mUnk_0c.z += 0x14000;
             break;
     }
@@ -212,7 +212,7 @@ void func_020c2d14(struct Unk020c2d2c *a0, s32 a1) {
 void func_020c2d10(void) {}
 
 void func_020c2ce4(void *a0, struct Unk021555f4 *a1) {
-    func_020b313c(a0);
+    ComputeFixedView(a0);
     func_020ba364(a0, a1);
 }
 

@@ -39,11 +39,11 @@
 
 void func_020c3b60(struct ItemObject *a0, Vec3 *a1) {
     struct Unk0214a3d0 **v1 = a0->mWork;
-    func_020b103c(a0, a1, (*v1)->mUnk_00[2], 0);
+    BounceItemOffWall(a0, a1, (*v1)->mUnk_00[2], 0);
 }
 
 void func_020c3b54(struct ItemObject *a0, s32 a1) {
-    func_020b0e44(a0, a1);
+    CatchOrFreeItemOnDogTouch(a0, a1);
 }
 
 void func_020c39f8(struct ItemObject *a0) {
@@ -90,7 +90,7 @@ void func_020c39f8(struct ItemObject *a0) {
     a0->mMotion.mRotation.mRows[2].y = b48.y;
     a0->mMotion.mRotation.mRows[2].z = b48.z;
     func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                  func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_020c3f04, 0, func_020c3b7c,
+                  ComputeItemWallRadius(a0->mStatus.mActiveFrames, a0->mRadius), func_020c3f04, 0, func_020c3b7c,
                   (s32(*)()) func_020c3b60, func_020c3b54);
 }
 
@@ -108,15 +108,15 @@ void func_020c38e4(struct ItemObject *a0) {
             func_020c39f8(a0);
             break;
         case 2:
-            func_020b27dc(a0);
+            HoldItemAheadOfCamera(a0);
             break;
         case 3:
             v2 = a0->mWork;
             v3 = v2->mUnk_00;
-            func_020b26f0(a0, v3->mUnk_30[6], v3->mUnk_30[7], v3->mUnk_30[8], v3->mUnk_30[9], v3->mUnk_30[10], 4);
+            DragOrThrowItem(a0, v3->mUnk_30[6], v3->mUnk_30[7], v3->mUnk_30[8], v3->mUnk_30[9], v3->mUnk_30[10], 4);
             func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                          func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_020c3f04, 0, func_020c3b7c,
-                          (s32(*)()) func_020c3b60, func_020c3b54);
+                          ComputeItemWallRadius(a0->mStatus.mActiveFrames, a0->mRadius), func_020c3f04, 0,
+                          func_020c3b7c, (s32(*)()) func_020c3b60, func_020c3b54);
             v4 = data_02159e94;
             v5 = v4->mUnk_98;
             v6 = v4->mUnk_94;
@@ -147,8 +147,8 @@ static inline void func_020c36c0_inline4(struct Unk020c2d2c *a0, s32 a1) {
             b0.x = 0;
             b0.z = v1;
             b0.y = v2;
-            a0->mUnk_42 = func_020b29bc(-1);
-            func_020b50d0(&a0->mUnk_04, &b0, a0->mUnk_42);
+            a0->mUnk_42 = FindNextCameraDog(-1);
+            ComputeDogShowView0(&a0->mUnk_04, &b0, a0->mUnk_42);
             return;
         case 2:
             if (gField->mUnk_06 != 0x12) {

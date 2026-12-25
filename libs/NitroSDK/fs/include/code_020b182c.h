@@ -8,6 +8,6 @@
 struct DogObject;
 struct ItemObject;
 
-void func_020b182c(struct ItemObject *a0, Vec3 *a1, s32 a2);
-void func_020b19f8(struct ItemObject *a0, struct DogObject *a1, s32 a2);
-void func_020b1ad0(struct DogObject *a0, struct ItemObject *a1);
+void PushItemOffDog(struct ItemObject *item, Vec3 *push, s32 shift);
+void RequestDogHitEvent(struct ItemObject *item, struct DogObject *dog, s32 level);
+void HitDogWithItem(struct DogObject *dog, struct ItemObject *item);

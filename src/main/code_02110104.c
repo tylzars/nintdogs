@@ -226,8 +226,8 @@ void UpdateHeliFlight(struct ItemObject *item) {
     item->mMotion.mRotation.mRows[2].z = front.z;
     VEC_Add(pos, &item->mMotion.mVelocity, pos);
     func_020aff08(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
-                  func_020b1d6c(item->mStatus.mActiveFrames, item->mRadius), BounceHeliOffDog, NULL, BounceHeliOnFloor,
-                  (s32(*)()) BounceHeliOffWall, DodgeHeliCatch);
+                  ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceHeliOffDog, NULL,
+                  BounceHeliOnFloor, (s32(*)()) BounceHeliOffWall, DodgeHeliCatch);
     if (item->mMotion.mPos.y >= HELI_HEIGHT_MAX) {
         item->mMotion.mPos.y = HELI_HEIGHT_MAX;
         item->mMotion.mVelocity.y = 0;

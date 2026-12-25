@@ -57,7 +57,7 @@ void func_020c4be4(void *a0) {
     struct ItemObject *v4;
 
     v4 = GetItemOrNull_inline2(data_02159e94->mUnk_7a);
-    v1 = func_020b28d8();
+    v1 = GetUpStateDogIndex();
     if (!v4) {
         return;
     }

@@ -220,7 +220,7 @@ void func_0210c568(struct ItemObject *a0) {
 }
 
 void func_0210c558(struct ItemObject *a0, Vec3 *a1) {
-    func_020b182c(a0, a1, -2);
+    PushItemOffDog(a0, a1, -2);
 }
 
 void func_0210c4f0(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2) {
@@ -229,7 +229,7 @@ void func_0210c4f0(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2) {
 
     v1 = a0->mWork;
     v2 = v1->mUnk_00;
-    func_020b114c(a0, a1, a2, v2->mUnk_00[1], v2->mUnk_00[4], 0);
+    BounceAndSettleItem(a0, a1, a2, v2->mUnk_00[1], v2->mUnk_00[4], 0);
     if (a0->mMotion.mVelocity.y >= 0x148) {
         return;
     }
@@ -241,14 +241,14 @@ void func_0210c4f0(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2) {
 
 void func_0210c4d4(struct ItemObject *a0, Vec3 *a1) {
     struct Unk0214a3d0 **v1 = a0->mWork;
-    func_020b103c(a0, a1, (*v1)->mUnk_00[2], 0);
+    BounceItemOffWall(a0, a1, (*v1)->mUnk_00[2], 0);
 }
 
 void func_0210c4b4(struct ItemObject *a0, s32 a1) {
     struct WindUpToyWork *v1;
 
     v1 = a0->mWork;
-    func_020b0e44(a0, a1);
+    CatchOrFreeItemOnDogTouch(a0, a1);
     v1->mIsNearFloor = FALSE;
     v1->mIsUpright = FALSE;
 }
@@ -536,7 +536,7 @@ void func_0210bd2c(struct ItemObject *a0) {
     func_0210c360(a0);
     func_0210b9e8_inline(a0);
     func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                  func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_0210c558, 0, func_0210c4f0,
+                  ComputeItemWallRadius(a0->mStatus.mActiveFrames, a0->mRadius), func_0210c558, 0, func_0210c4f0,
                   (s32(*)()) func_0210c4d4, func_0210c4b4);
 }
 
@@ -544,7 +544,7 @@ const u8 gWindUpToyNejiName[16] = "Toy_a_neji";
 
 void func_0210bcb8(struct ItemObject *a0) {
     func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                  func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_0210c558, 0, func_0210c4f0,
+                  ComputeItemWallRadius(a0->mStatus.mActiveFrames, a0->mRadius), func_0210c558, 0, func_0210c4f0,
                   (s32(*)()) func_0210c4d4, func_0210c4b4);
 }
 
@@ -598,15 +598,15 @@ void func_0210b9e8(struct ItemObject *a0) {
             struct ItemHeldParams b0 = {0, 0, 0, 1, 1, 0x4ce};
 
             v11 = &b0;
-            func_020b23f4(a0, func_0210bcb8, v11);
+            UpdateCaughtItem(a0, func_0210bcb8, v11);
             func_0210b9e8_inline(a0);
         } break;
         case 5:
-            func_020b2360(a0, 0x1000);
+            UpdateDogHeldItem(a0, 0x1000);
             func_0210b9e8_inline(a0);
             break;
         case 8:
-            func_020b2274(a0);
+            UpdatePenGrabbedItem(a0);
             break;
     }
     v16 = a0->mWork;

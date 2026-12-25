@@ -34,13 +34,13 @@ s32 func_020aff08(struct ItemObject *a0, s32 a1, void *a2, void *a3, s32 a4, voi
         for (v6 = 0; v6 < 3; v6++) {
             v8 = GetDogObject(v6);
             v9 = a0->mStatus.mHolderIndex;
-            if (v8 != 0 && v6 != v9 && IsDogIkakuState(v8) == 0) {
-                if (func_020b1f88(v8, &a0->mMotion.mPos, a1, v1) != 0) {
+            if (v8 != NULL && v6 != v9 && IsDogIkakuState(v8) == 0) {
+                if (PushOutOfDogBody(v8, &a0->mMotion.mPos, a1, v1) != 0) {
                     a0->mContactFlags |= 1 << (v6 + 3);
                     v2 = 1;
                 }
                 if (IsDogInCatchWindow(v8) != 0 && a0->mStatus.mContactTimer == 0 && (a0->mContactFlags & 7) == 0 &&
-                    func_020b1ddc(v8, &a0->mMotion.mPos, a1, v1) != 0) {
+                    PushOutOfDogFront(v8, &a0->mMotion.mPos, a1, v1) != 0) {
                     a0->mContactFlags |= (1 << v6);
                     a9(a0, v6);
                     v2 = 1;
@@ -61,8 +61,8 @@ s32 func_020aff08(struct ItemObject *a0, s32 a1, void *a2, void *a3, s32 a4, voi
         v11->x = 0;
         v11->y = 0;
         v11->z = 0;
-        if (a7 != 0) {
-            if (func_020b0180(a0, a2, a3, v11, b36) != 0) {
+        if (a7 != NULL) {
+            if (ComputeItemFloorContact(a0, a2, a3, v11, b36) != 0) {
                 a7(a0, &b24, b36);
             }
         } else if (PushAboveFloor_inline(a0, a1, &b24) != 0) {
@@ -75,7 +75,7 @@ s32 func_020aff08(struct ItemObject *a0, s32 a1, void *a2, void *a3, s32 a4, voi
     }
     v16 = &b84;
     FillVec3_inline(v16, 0);
-    v17 = func_020b1bec(&a0->mMotion.mPos, a1, a4, v16, &b12);
+    v17 = AddUnblockedWallPush(&a0->mMotion.mPos, a1, a4, v16, &b12);
     if (v17 == 0) {
         return v17;
     }

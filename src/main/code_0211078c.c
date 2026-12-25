@@ -47,7 +47,7 @@ void EnterHeliState(struct ItemObject *item) {
 
 // a dog pushes the heli away and lifts it a little
 void BounceHeliOffDog(struct ItemObject *item, Vec3 *pushVec) {
-    func_020b182c(item, pushVec, 3);
+    PushItemOffDog(item, pushVec, 3);
     item->mMotion.mVelocity.y += 0x52;
 }
 
@@ -78,7 +78,7 @@ void BounceHeliOnFloor(struct ItemObject *item, Vec3 *pushVec, MtxFx43 *rotation
 }
 
 void BounceHeliOffWall(struct ItemObject *item, Vec3 *pushVec) {
-    func_020b103c(item, pushVec, 0, 0);
+    BounceItemOffWall(item, pushVec, 0, 0);
 }
 
 // clears all dog contact bits and lifts the heli, so the dog does not take it

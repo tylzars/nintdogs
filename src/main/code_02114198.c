@@ -55,7 +55,7 @@
 #include "registers.h"
 
 void func_021143d8(struct ItemObject *a0, Vec3 *a1) {
-    func_020b15c0(a0, a1, 0xc00);
+    BounceItemOffDog(a0, a1, 0xc00);
 }
 
 void func_02114374(struct ItemObject *a0, Vec3 *a1) {
@@ -66,18 +66,18 @@ void func_02114374(struct ItemObject *a0, Vec3 *a1) {
         v1 = -v1;
     }
     if (v1 < 0xa4) {
-        func_020b1428(a0, a1, 0xc00, 0xfae, 0);
+        BounceItemOnFloor(a0, a1, 0xc00, 0xfae, 0);
         return;
     }
-    func_020b1428(a0, a1, 0xc00, 0xe66, 0);
+    BounceItemOnFloor(a0, a1, 0xc00, 0xe66, 0);
 }
 
 void func_02114360(struct ItemObject *a0, Vec3 *a1) {
-    func_020b103c(a0, a1, 0xc00, 0);
+    BounceItemOffWall(a0, a1, 0xc00, 0);
 }
 
 void func_02114354(struct ItemObject *a0, s32 a1) {
-    func_020b0e44(a0, a1);
+    CatchOrFreeItemOnDogTouch(a0, a1);
 }
 
 void func_02114208(struct ItemObject *a0) {
@@ -121,11 +121,11 @@ void func_02114208(struct ItemObject *a0) {
     a0->mMotion.mRotation.mRows[2].x = b48.x;
     a0->mMotion.mRotation.mRows[2].y = b48.y;
     a0->mMotion.mRotation.mRows[2].z = b48.z;
-    func_020aff08(a0, a0->mRadius, 0, 0, func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_021143d8,
+    func_020aff08(a0, a0->mRadius, 0, 0, ComputeItemWallRadius(a0->mStatus.mActiveFrames, a0->mRadius), func_021143d8,
                   func_02114374, 0, (s32(*)()) func_02114360, func_02114354);
 }
 
 void func_02114198(struct ItemObject *a0) {
-    func_020aff08(a0, a0->mRadius, 0, 0, func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_021143d8,
+    func_020aff08(a0, a0->mRadius, 0, 0, ComputeItemWallRadius(a0->mStatus.mActiveFrames, a0->mRadius), func_021143d8,
                   func_02114374, 0, (s32(*)()) func_02114360, func_02114354);
 }

@@ -74,7 +74,7 @@ void func_020b70e0(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
     Vec3 b276;
     Vec3 b288;
 
-    v1 = func_020b2c40(&b12);
+    v1 = ComputeDogCenter(&b12);
     if (v1 == 0) {
         a0->mUnk_00 = *a1;
         v33 = -(&a0->mUnk_00)->x;
@@ -90,20 +90,20 @@ void func_020b70e0(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
         a0->mUnk_18.x = 0;
         a0->mUnk_18.y = 0x1000;
         a0->mUnk_18.z = 0;
-        a0->mUnk_24 = data_0213ed3c;
+        a0->mUnk_24 = gFieldViewFov;
         return;
     }
     b60 = *a1;
     func_020b7674(&b48, &b36, &b24, &b60, &b12);
-    func_020b2b3c(&b4, &b6, &b60, &b24, &b48);
+    FindOutermostDogs(&b4, &b6, &b60, &b24, &b48);
     GetDogPos(GetDogObject(b4), &b72);
     GetDogPos(GetDogObject(b6), &b84);
     v3 = GetDogObject(b4);
     v4 = GetDogObject(b6);
     GetDogVelocity(v3, &b144);
     GetDogVelocity(v4, &b156);
-    AddScaledVec3(-(func_020b2af4(b4) + 0x2000), &b48, &b72, &b72);
-    AddScaledVec3(func_020b2af4(b6) + 0x2000, &b48, &b84, &b84);
+    AddScaledVec3(-(GetDogViewMargin(b4) + 0x2000), &b48, &b72, &b72);
+    AddScaledVec3(GetDogViewMargin(b6) + 0x2000, &b48, &b84, &b84);
     AddScaledVec3(VEC_DotProduct(&b144, &b48) * 0x1e, &b48, &b72, &b72);
     AddScaledVec3(VEC_DotProduct(&b156, &b48) * 0x1e, &b48, &b84, &b84);
     VEC_Subtract(&b72, &b60, &b96);
@@ -123,11 +123,11 @@ void func_020b70e0(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
         v15 = -v15;
     }
     v17 = FX_Div(v15, v14);
-    func_020b2b3c(&b8, &b10, &b60, &b24, &b36);
-    func_020b2a54(GetDogObject(b8), &b180);
-    func_020b2a54(GetDogObject(b10), &b192);
-    AddScaledVec3(-func_020b2af4(b8), &b36, &b180, &b180);
-    AddScaledVec3(func_020b2af4(b10), &b36, &b192, &b192);
+    FindOutermostDogs(&b8, &b10, &b60, &b24, &b36);
+    GetDogCameraTarget(GetDogObject(b8), &b180);
+    GetDogCameraTarget(GetDogObject(b10), &b192);
+    AddScaledVec3(-GetDogViewMargin(b8), &b36, &b180, &b180);
+    AddScaledVec3(GetDogViewMargin(b10), &b36, &b192, &b192);
     VEC_Subtract(&b180, &b60, &b204);
     VEC_Subtract(&b192, &b60, &b216);
     b228 = b204;
@@ -215,9 +215,9 @@ void func_020b6df0(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4, struct Item
     for (v8 = 0; v8 < 3; v8++) {
         v9 = GetDogObject(v8);
         if (v9 != 0 && GetDogCameraSkipBit(v9) == 0) {
-            func_020b2a54(v9, &b4);
+            GetDogCameraTarget(v9, &b4);
             GetDogVelocity(v9, &b16);
-            v10 = func_020b2af4(v8) + 0x1000;
+            v10 = GetDogViewMargin(v8) + 0x1000;
             AddScaledVec3(-v10, a4, &b4, &b28);
             AddScaledVec3(v10, a4, &b4, &b40);
             v11 = VEC_DotProduct(&b16, a4);
@@ -283,7 +283,7 @@ void func_020b6a24(struct Unk020b8774B *a0, Vec3 *a1, s32 a2, struct ItemObject 
     Vec3 b224;
     Vec3 b236;
 
-    v1 = func_020b2c40(&b8);
+    v1 = ComputeDogCenter(&b8);
     if (v1 == 0) {
         return;
     }

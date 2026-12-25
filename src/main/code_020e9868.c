@@ -252,7 +252,7 @@ void RequestHomeNextState(struct Unk0203b934_108 *control) {
         func_020f9a28();
         return;
     }
-    if (func_020b2a08() != 0) {
+    if (DoesAnyDogReact() != 0) {
         control->mUnk_2e = 3;
         control->mUnk_30 = 0;
         return;

@@ -154,7 +154,7 @@ void func_020bc004(struct Unk020b89fc *a0, s32 a1, s32 a2, s32 a3) {
     s32 v4;
 
     v3 = GetItemOrNull_inline2(data_02159e94->mUnk_7a);
-    v4 = func_020b28d8();
+    v4 = GetUpStateDogIndex();
     if (v3->mStatus.mState == 2 || v3->mStatus.mState == 3 || v3->mStatus.mState == 6) {
         func_020b95d0(a0, 0x10, -1, 0);
         return;
@@ -184,7 +184,7 @@ void func_020bbd7c(struct Unk020b89fc *a0, s32 a1, s32 a2) {
     s32 v5;
 
     v3 = GetItemOrNull_inline2(data_02159e94->mUnk_7a);
-    v4 = func_020b28d8();
+    v4 = GetUpStateDogIndex();
     if ((u16) (s16) (v3->mStatus.mState - 2) <= 1) {
         data_0213ef18[1] = 0;
         func_020b95d0(a0, 0x10, -1, 0);

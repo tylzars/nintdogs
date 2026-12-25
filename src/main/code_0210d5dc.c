@@ -297,7 +297,7 @@ void BounceBalloonOffDog(struct ItemObject *item, Vec3 *contact) {
     s32 volume;
 
     work = item->mWork;
-    func_020b182c(item, contact, 0);
+    PushItemOffDog(item, contact, 0);
     if (item->mMotion.mVelocity.x > 0x802) {
         item->mMotion.mVelocity.x = 0x802;
     }

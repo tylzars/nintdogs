@@ -121,23 +121,23 @@ void func_02111798(struct ItemObject *a0) {
 
 void func_02111780(struct ItemObject *a0, Vec3 *a1) {
     struct Unk0210d688 *v1 = a0->mWork;
-    func_020b15c0(a0, a1, v1->mUnk_00->mUnk_00[3]);
+    BounceItemOffDog(a0, a1, v1->mUnk_00->mUnk_00[3]);
 }
 
 void func_0211174c(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2) {
     struct Unk0214a3d0 *v1;
 
     v1 = GetItemPhysicsWork_inline(a0)->mUnk_00;
-    func_020b114c(a0, a1, a2, v1->mUnk_00[1], v1->mUnk_00[4], 0);
+    BounceAndSettleItem(a0, a1, a2, v1->mUnk_00[1], v1->mUnk_00[4], 0);
 }
 
 void func_02111730(struct ItemObject *a0, Vec3 *a1) {
     struct Unk0214a3d0 **v1 = a0->mWork;
-    func_020b103c(a0, a1, (*v1)->mUnk_00[2], 0);
+    BounceItemOffWall(a0, a1, (*v1)->mUnk_00[2], 0);
 }
 
 void func_02111724(struct ItemObject *a0, s32 a1) {
-    func_020b0e44(a0, a1);
+    CatchOrFreeItemOnDogTouch(a0, a1);
 }
 
 void func_02111654(struct ItemObject *a0) {
@@ -174,7 +174,7 @@ void func_02111654(struct ItemObject *a0) {
 }
 
 void func_02111638(struct ItemObject *a0) {
-    func_020b27dc(a0);
+    HoldItemAheadOfCamera(a0);
     func_02111654(a0);
 }
 
@@ -184,10 +184,10 @@ void func_0211158c(struct ItemObject *a0) {
 
     v2 = a0->mWork;
     v1 = v2->mPhysicsParams;
-    func_020b26f0(a0, v1->mUnk_30[6], v1->mUnk_30[7], v1->mUnk_30[8], v1->mUnk_30[9], v1->mUnk_30[10], 4);
+    DragOrThrowItem(a0, v1->mUnk_30[6], v1->mUnk_30[7], v1->mUnk_30[8], v1->mUnk_30[9], v1->mUnk_30[10], 4);
     func_02111654(a0);
     func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                  func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_02111780, 0, func_0211174c,
+                  ComputeItemWallRadius(a0->mStatus.mActiveFrames, a0->mRadius), func_02111780, 0, func_0211174c,
                   (s32(*)()) func_02111730, func_02111724);
 }
 
@@ -235,13 +235,13 @@ void func_02111430(struct ItemObject *a0) {
     a0->mMotion.mRotation.mRows[2].y = b48.y;
     a0->mMotion.mRotation.mRows[2].z = b48.z;
     func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                  func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_02111780, 0, func_0211174c,
+                  ComputeItemWallRadius(a0->mStatus.mActiveFrames, a0->mRadius), func_02111780, 0, func_0211174c,
                   (s32(*)()) func_02111730, func_02111724);
 }
 
 void func_021113bc(struct ItemObject *a0) {
     func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                  func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_02111780, 0, func_0211174c,
+                  ComputeItemWallRadius(a0->mStatus.mActiveFrames, a0->mRadius), func_02111780, 0, func_0211174c,
                   (s32(*)()) func_02111730, func_02111724);
 }
 
@@ -264,13 +264,13 @@ void func_021112e8(struct ItemObject *a0) {
         case 4:
             v2 = &b0;
             *v2 = data_0214a050.mUnk_00;
-            func_020b23f4(a0, func_021113bc, v2);
+            UpdateCaughtItem(a0, func_021113bc, v2);
             return;
         case 5:
-            func_020b2360(a0, 0x1000);
+            UpdateDogHeldItem(a0, 0x1000);
             return;
         case 8:
-            func_020b2274(a0);
+            UpdatePenGrabbedItem(a0);
             return;
         case 0:
         case 6:

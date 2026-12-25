@@ -13,5 +13,5 @@ s32 AddWallPush(Vec3 *pos, s32 radius, s32 wallRadius, Vec3 *push) {
     blocked->x = 0;
     blocked->y = 0;
     blocked->z = 0;
-    return func_020b1bec(pos, radius, wallRadius, push, blocked);
+    return AddUnblockedWallPush(pos, radius, wallRadius, push, blocked);
 }

@@ -10,10 +10,11 @@
 struct ItemObject;
 struct Unk020b114cB;
 
-void func_020b0e44(struct ItemObject *a0, s32 a1);
-s32 func_020b0f74(struct ItemObject *a0, s32 a1);
-void func_020b103c(struct ItemObject *a0, Vec3 *a1, s32 a2, s32 a3);
-void func_020b114c(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2, s32 a3, s32 a4, s32 a5);
-void func_020b1314(struct ItemObject *a0, Vec3 *a1, s32 a2, s32 a3, s32 a4);
-void func_020b1428(struct ItemObject *a0, Vec3 *a1, s32 a2, s32 a3, s32 a4);
-void func_020b15c0(struct ItemObject *a0, Vec3 *a1, s32 a2);
+void CatchOrFreeItemOnDogTouch(struct ItemObject *item, s32 dogIndex);
+BOOL ShouldDogTakeItem(struct ItemObject *item, s32 dogIndex);
+void BounceItemOffWall(struct ItemObject *item, Vec3 *push, s32 bounce, s32 soundFlag);
+void BounceAndSettleItem(struct ItemObject *item, Vec3 *push, struct Unk020b114cB *restRotation, s32 bounce,
+                         s32 sideScale, s32 soundFlag);
+void PushAndBounceDisc(struct ItemObject *disc, Vec3 *push, s32 bounce, s32 sideScale, s32 soundFlag);
+void BounceItemOnFloor(struct ItemObject *item, Vec3 *push, s32 bounce, s32 sideScale, s32 soundFlag);
+void BounceItemOffDog(struct ItemObject *item, Vec3 *push, s32 restitution);

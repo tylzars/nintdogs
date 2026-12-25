@@ -234,11 +234,11 @@ static inline void func_020bd648_inline(struct Unk020bd200 *a0, s32 a1) {
             a0->mUnk_04 = 0;
             return;
         case 1:
-            a0->mUnk_5c = (s16) func_020b29bc(-1);
+            a0->mUnk_5c = (s16) FindNextCameraDog(-1);
             return;
         case 2:
-            a0->mUnk_5c = (s16) func_020b29bc(-1);
-            func_020b34c8(&a0->mUnk_08, a0->mUnk_5c);
+            a0->mUnk_5c = (s16) FindNextCameraDog(-1);
+            ComputeAgilityFollowView(&a0->mUnk_08, a0->mUnk_5c);
             a0->mUnk_58 = 0;
             return;
     }
@@ -262,7 +262,7 @@ void func_020bd5f0(struct Unk020bd200 *a0) {
     if (v1 == -1) {
         return;
     }
-    func_020b33ac(&a0->mUnk_30, v1);
+    ComputeAgilityCloseView(&a0->mUnk_30, v1);
     a0->mUnk_58 = 1;
 }
 
@@ -319,5 +319,5 @@ void func_020bd3bc(struct Unk020bd200 *a0, struct Unk020b8774B *a1) {
     b12.z = v11;
     VEC_MultAdd(0x1e000, &b12, &v1->mUnk_08, &b0);
     b0.y = 0x5000;
-    func_020b6964(a1, &b0, a0->mUnk_5c);
+    ComputeDogView4(a1, &b0, a0->mUnk_5c);
 }

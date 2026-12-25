@@ -55,7 +55,7 @@ void HitDogsWithRope(struct ItemObject *item) {
                 func_020275e0(dog, &dogPos);
                 sphere = &pointSphere;
                 *sphere = *pointPos;
-                if (func_020b2188(&dogPos, dogRadius, sphere, 0x800) != 0) {
+                if (DoSpheresOverlap(&dogPos, dogRadius, sphere, 0x800) != 0) {
                     velX = pointVelocity->x;
                     pointPos[11].x = MUL_FIXED12_ROUNDED(velX, 0x800);
                     velY = pointVelocity->y;

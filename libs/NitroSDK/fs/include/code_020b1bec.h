@@ -6,11 +6,11 @@
 #include "code_020aa218.h"
 
 struct ItemObject;
-void func_020b2360(struct ItemObject *a0, s32 a1);
-void func_020b2274(struct ItemObject *a0);
-s32 func_020b2188(Vec3 *a0, s32 a1, Vec3 *a2, s32 a3);
-s32 func_020b1f88(void *a0, void *a1, s32 a2, void *a3);
-s32 func_020b1ddc(void *a0, void *a1, s32 a2, void *a3);
-s32 func_020b1db4(Vec3 *a0, s32 a1, Vec3 *a2);
-s32 func_020b1d6c(u32 a0, s32 a1);
-s32 func_020b1bec(Vec3 *a0, s32 a1, s32 a2, Vec3 *a3, Vec3 *a4);
+void UpdateDogHeldItem(struct ItemObject *item, s32 grabArg);
+void UpdatePenGrabbedItem(struct ItemObject *item);
+BOOL DoSpheresOverlap(Vec3 *center, s32 radius, Vec3 *sphere, s32 otherRadius);
+BOOL PushOutOfDogBody(void *dog, void *point, s32 radius, void *push);
+BOOL PushOutOfDogFront(void *dog, void *point, s32 radius, void *push);
+BOOL AddFloorPush(Vec3 *pos, s32 floorY, Vec3 *push);
+s32 ComputeItemWallRadius(u32 activeFrames, s32 itemRadius);
+BOOL AddUnblockedWallPush(Vec3 *pos, s32 itemRadius, s32 wallRadius, Vec3 *push, Vec3 *blocked);

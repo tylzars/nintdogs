@@ -72,7 +72,7 @@ void func_0211361c(struct ItemObject *a0, Vec3 *a1) {
     s32 v2;
     s32 v1;
 
-    func_020b182c(a0, a1, 0);
+    PushItemOffDog(a0, a1, 0);
     v1 = a0->mMotion.mVelocity.z;
     v2 = a0->mMotion.mVelocity.x;
     if (v1 <= 0) {
@@ -93,14 +93,14 @@ void func_021135b4(struct ItemObject *a0, Vec3 *a1) {
 
     v1 = a0->mMotion.mVelocity.y;
     if (v1 < 0xa4 && v1 > -0xa4) {
-        func_020b1428(a0, a1, 0xa40, 0xfb2, 0);
+        BounceItemOnFloor(a0, a1, 0xa40, 0xfb2, 0);
         return;
     }
-    func_020b1428(a0, a1, 0xa40, 0xe6a, 0);
+    BounceItemOnFloor(a0, a1, 0xa40, 0xe6a, 0);
 }
 
 void func_02113570(struct ItemObject *a0, Vec3 *a1) {
-    func_020b103c(a0, a1, 0xa40, 0);
+    BounceItemOffWall(a0, a1, 0xa40, 0);
     a0->mMotion.mVelocity.y += 0x19a;
     if (a0->mMotion.mVelocity.y > 0x666) {
         a0->mMotion.mVelocity.y = 0x666;
@@ -150,7 +150,7 @@ void func_02113420(struct ItemObject *a0) {
     a0->mMotion.mRotation.mRows[2].x = b48.x;
     a0->mMotion.mRotation.mRows[2].y = b48.y;
     a0->mMotion.mRotation.mRows[2].z = b48.z;
-    func_020aff08(a0, a0->mRadius, 0, 0, func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_0211361c,
+    func_020aff08(a0, a0->mRadius, 0, 0, ComputeItemWallRadius(a0->mStatus.mActiveFrames, a0->mRadius), func_0211361c,
                   func_021135b4, 0, (s32(*)()) func_02113570, func_0211356c);
 }
 
@@ -163,12 +163,12 @@ void func_02113334(struct ItemObject *a0) {
             func_02113420(a0);
             break;
         case 2:
-            func_020b27dc(a0);
+            HoldItemAheadOfCamera(a0);
             break;
         case 3:
-            func_020b26f0(a0, 0x40, 0x40, 0x60, 0x1ec, 0x802, 4);
-            func_020aff08(a0, a0->mRadius, 0, 0, func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_0211361c,
-                          func_021135b4, 0, (s32(*)()) func_02113570, func_0211356c);
+            DragOrThrowItem(a0, 0x40, 0x40, 0x60, 0x1ec, 0x802, 4);
+            func_020aff08(a0, a0->mRadius, 0, 0, ComputeItemWallRadius(a0->mStatus.mActiveFrames, a0->mRadius),
+                          func_0211361c, func_021135b4, 0, (s32(*)()) func_02113570, func_0211356c);
             break;
         case 0:
         case 4:
@@ -314,22 +314,22 @@ void func_02113074(struct ItemObject *a0, Vec3 *a1) {
     v1 = &b0;
     *v1 = *a1;
     b0.y = 0;
-    func_020b182c(a0, v1, -3);
+    PushItemOffDog(a0, v1, -3);
 }
 
 void func_02113048(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2) {
-    func_020b114c(a0, a1, a2, 0x99c, 0x99c, 0);
+    BounceAndSettleItem(a0, a1, a2, 0x99c, 0x99c, 0);
 }
 
 void func_02113030(struct ItemObject *a0, Vec3 *a1) {
-    func_020b103c(a0, a1, 0x99c, 0);
+    BounceItemOffWall(a0, a1, 0x99c, 0);
 }
 
 void func_02112fb8(struct ItemObject *a0, s32 a1) {
     s32 v1;
 
     GetDogObject(a1);
-    if (func_020b0f74(a0, a1) == 0) {
+    if (ShouldDogTakeItem(a0, a1) == 0) {
         return;
     }
     v1 = a0->mStatus.mState;
@@ -388,7 +388,7 @@ void func_02112e44(struct ItemObject *a0) {
     a0->mMotion.mRotation.mRows[2].y = b48.y;
     a0->mMotion.mRotation.mRows[2].z = b48.z;
     func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                  func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_02113074, 0, func_02113048,
+                  ComputeItemWallRadius(a0->mStatus.mActiveFrames, a0->mRadius), func_02113074, 0, func_02113048,
                   (s32(*)()) func_02113030, func_02112fb8);
     a0->mStatus.mMoveLevel = 0x1f40000;
     *v2 = *v2 + 1;
@@ -399,7 +399,7 @@ void func_02112e44(struct ItemObject *a0) {
 
 void func_02112dd0(struct ItemObject *a0) {
     func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                  func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_02113074, 0, func_02113048,
+                  ComputeItemWallRadius(a0->mStatus.mActiveFrames, a0->mRadius), func_02113074, 0, func_02113048,
                   (s32(*)()) func_02113030, func_02112fb8);
 }
 
@@ -424,7 +424,7 @@ void func_02112cac(struct ItemObject *a0) {
         case 4:
             v3 = &b24;
             *v3 = data_0214a098.mUnk_00;
-            func_020b23f4(a0, func_02112dd0, v3);
+            UpdateCaughtItem(a0, func_02112dd0, v3);
             break;
         case 0:
         case 2:

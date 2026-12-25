@@ -144,18 +144,18 @@ void SwingHeldItem(struct ItemObject *item) {
         ballPushOut->x = 0;
         ballPushOut->y = 0;
         ballPushOut->z = 0;
-        if (func_020b1db4(&item->mMotion.mPos, item->mRadius, ballPushOut) == 0) {
+        if (AddFloorPush(&item->mMotion.mPos, item->mRadius, ballPushOut) == 0) {
             return;
         }
-        func_020b1428(item, &ballPush, 0x333, 0x99a, -1);
+        BounceItemOnFloor(item, &ballPush, 0x333, 0x99a, -1);
         return;
     }
     boxPushOut = (Vec3 *) &boxPush;
     boxPushOut->x = 0;
     boxPushOut->y = 0;
     boxPushOut->z = 0;
-    if (func_020b0180(item, &item->mHalfExtents, &item->mFaceWeights, boxPushOut, &floorMtx) == 0) {
+    if (ComputeItemFloorContact(item, &item->mHalfExtents, &item->mFaceWeights, boxPushOut, &floorMtx) == 0) {
         return;
     }
-    func_020b114c(item, &boxPush, &floorMtx, 0x333, 0x99a, -1);
+    BounceAndSettleItem(item, &boxPush, &floorMtx, 0x333, 0x99a, -1);
 }

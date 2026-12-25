@@ -43,9 +43,9 @@ void func_020bd278(struct Unk020bd200 *a0, struct Unk020b8774B *a1) {
     Vec3 b48;
     struct Unk020b8774B b60;
 
-    a0->mUnk_5c = func_020b29bc(-1);
+    a0->mUnk_5c = FindNextCameraDog(-1);
     v1 = GetDogObject(a0->mUnk_5c);
-    func_020b34c8(&b8, a0->mUnk_5c);
+    ComputeAgilityFollowView(&b8, a0->mUnk_5c);
     GetDogVelocity(v1, &b48);
     v2 = VEC_Mag(&b48);
     v6 = data_021402c8 + MUL_FIXED12_ROUNDED_S64(v2, data_021402c4);
@@ -57,7 +57,7 @@ void func_020bd278(struct Unk020bd200 *a0, struct Unk020b8774B *a1) {
     if (a0->mUnk_58 == 0) {
         *a1 = a0->mUnk_08;
     } else if (a0->mUnk_58 == 1) {
-        func_020b33ac(&b60, a0->mUnk_5c);
+        ComputeAgilityCloseView(&b60, a0->mUnk_5c);
         v10 = &a0->mUnk_30;
         func_020ba16c(v10, v10, &b60, 0x1000, 0x1000, 0x20);
         *a1 = a0->mUnk_30;

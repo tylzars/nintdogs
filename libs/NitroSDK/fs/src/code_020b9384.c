@@ -142,7 +142,7 @@ void func_020b9384(struct Unk020b8774B *a0, void *a1) {
     Vec3 b0;
     s32 v1;
 
-    if (func_020b2970() != 0) {
+    if (DoesAnyDogSignal1() != 0) {
         data_0213eedc = -1;
     }
     if (data_0213eedc == -1) {

@@ -12,24 +12,27 @@ struct ItemObject;
 struct ItemHeldParams;
 struct Unk020b89fc;
 
-extern s32 data_0213ec38;
-extern s32 data_0213ec3c;
-extern s32 data_0213ec40;
-extern s32 data_0213ec44;
-extern s32 data_0213ec4c;
-extern s32 data_0213ec50;
-extern s32 data_0213ec54;
-extern s32 data_0213ec58;
-extern s32 data_0213ec5c;
+extern s32 gDogTargetHeightScale;
+extern s32 gDogTargetFrontScale;
+extern s32 gOrbitViewFov;
+extern s32 gCircleViewFov;
+extern s32 gFixedEyeViewFrontScale;
+extern s32 gFixedEyeViewTargetHeightScale;
+extern s32 gFixedEyeViewFovScale;
+extern s32 gFixedEyeViewEyeZ;
+extern s32 gFixedEyeViewEyeY;
 
-void func_020b23f4(struct ItemObject *a0, void (*a1)(struct ItemObject *), struct ItemHeldParams *a2);
-void func_020b257c(struct ItemObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
-void func_020b26f0(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-void func_020b2748(struct ItemObject *a0, s32 a1);
-void func_020b27dc(struct ItemObject *a0);
-s32 func_020b2874(void);
-s32 func_020b28d8(void);
-s32 func_020b2924(void);
-s32 func_020b2970(void);
-s32 func_020b29bc(s32 a0);
-s32 func_020b2a08(void);
+void UpdateCaughtItem(struct ItemObject *item, void (*step)(struct ItemObject *),
+                      struct ItemHeldParams *velocityScales);
+void DragOrThrowItemAtDistance(struct ItemObject *item, s32 swipeXScale, s32 swipeYScale, s32 aheadScale, s32 viewScale,
+                               s32 maxSpeedY, s32 soundIndex, s32 distance);
+void DragOrThrowItem(void *item, s32 swipeXScale, s32 swipeYScale, s32 aheadScale, s32 viewScale, s32 maxSpeedY,
+                     s32 soundIndex);
+void HoldItemAheadAtDistance(struct ItemObject *item, s32 distance);
+void HoldItemAheadOfCamera(struct ItemObject *item);
+BOOL DoesAnyDogHaveSetupBit2(void);
+s32 GetUpStateDogIndex(void);
+s32 GetDogIndexWithSignal2(void);
+BOOL DoesAnyDogSignal1(void);
+s32 FindNextCameraDog(s32 dogIndex);
+BOOL DoesAnyDogReact(void);

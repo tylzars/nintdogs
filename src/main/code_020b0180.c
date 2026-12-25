@@ -11,220 +11,222 @@
 #include "code_020a7af4.h"
 #include "itcm/code_01ff8058.h"
 
-Vec3 data_0213ebe4 = {0, -4096, 0};
-Vec3 data_0213ebf0 = {0, 0x1000, 0};
+Vec3 gFloorDownVector = {0, -4096, 0};
+Vec3 gFloorUpVector = {0, 0x1000, 0};
 
-static inline void func_020b0180_inline3(Vec3 *a0, Vec3 *a1, Vec3 *a2, s32 a3) {
-    a0->x = a1->x + ROUND12((s64) a3 * (a2->x - a1->x));
-    a0->y = a1->y + ROUND12((s64) a3 * (a2->y - a1->y));
-    a0->z = a1->z + ROUND12((s64) a3 * (a2->z - a1->z));
+static inline void LerpVec3_inline(Vec3 *out, Vec3 *fromVec, Vec3 *toVec, s32 weight) {
+    out->x = fromVec->x + ROUND12((s64) weight * (toVec->x - fromVec->x));
+    out->y = fromVec->y + ROUND12((s64) weight * (toVec->y - fromVec->y));
+    out->z = fromVec->z + ROUND12((s64) weight * (toVec->z - fromVec->z));
 }
 
-s32 func_020b0180(struct ItemObject *a0, void *a1, void *a2, void *a3, void *a4) {
-    struct ItemObject *v1 = a0;
-    Vec3 *v2 = a1;
-    s32 *v3 = a2;
-    Vec3 *v4 = a3;
-    MtxFx43 *v5 = a4;
-    Vec3 b64;
-    MtxFx43 b76;
+// Tests an item's rotated box against the floor and turns it toward the face that should lie down
+BOOL ComputeItemFloorContact(struct ItemObject *item, void *halfExtents, void *faceWeights, void *push,
+                             void *rotation) {
+    struct ItemObject *body = item;
+    Vec3 *extent = halfExtents;
+    s32 *weights = faceWeights;
+    Vec3 *pushOut = push;
+    MtxFx43 *rotationOut = rotation;
+    Vec3 pos;
+    MtxFx43 itemRotation;
     s32 i;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    Vec3 b124[3];
-    Vec3 b256[6];
-    Vec3 b328[6];
+    s32 lowFace;
+    s32 lowY;
+    s32 lift;
+    s32 weight;
+    Vec3 localAxes[3];
+    Vec3 faces[6];
+    Vec3 weighted[6];
 
-    b64 = v1->mMotion.mPos;
-    b76 = v1->mMotion.mRotation;
-    v8 = 0;
-    SetVec3_inline(&b124[0], v2->x, 0, 0);
-    SetVec3_inline(&b124[1], 0, v2->y, 0);
-    SetVec3_inline(&b124[2], 0, 0, v2->z);
-    v6 = -1;
-    v7 = 0x3e8000;
-    TransformPoint(&b124[0], &b76, &b256[0]);
-    TransformPoint(&b124[1], &b76, &b256[2]);
-    TransformPoint(&b124[2], &b76, &b256[4]);
-    b256[1].x = -b256[0].x;
-    b256[1].y = -b256[0].y;
-    b256[1].z = -b256[0].z;
-    b256[3].x = -b256[2].x;
-    b256[3].y = -b256[2].y;
-    b256[3].z = -b256[2].z;
-    b256[5].x = -b256[4].x;
-    b256[5].y = -b256[4].y;
-    b256[5].z = -b256[4].z;
-    if (v3 != NULL) {
-        v9 = v3[0];
-        b328[0].x = ROUND12((s64) b256[0].x * v9);
-        b328[0].y = ROUND12((s64) b256[0].y * v9);
-        b328[0].z = ROUND12((s64) b256[0].z * v9);
-        v9 = v3[1];
-        b328[1].x = ROUND12((s64) b256[1].x * v9);
-        b328[1].y = ROUND12((s64) b256[1].y * v9);
-        b328[1].z = ROUND12((s64) b256[1].z * v9);
-        v9 = v3[2];
-        b328[2].x = ROUND12((s64) b256[2].x * v9);
-        b328[2].y = ROUND12((s64) b256[2].y * v9);
-        b328[2].z = ROUND12((s64) b256[2].z * v9);
-        v9 = v3[3];
-        b328[3].x = ROUND12((s64) b256[3].x * v9);
-        b328[3].y = ROUND12((s64) b256[3].y * v9);
-        b328[3].z = ROUND12((s64) b256[3].z * v9);
-        v9 = v3[4];
-        b328[4].x = ROUND12((s64) b256[4].x * v9);
-        b328[4].y = ROUND12((s64) b256[4].y * v9);
-        b328[4].z = ROUND12((s64) b256[4].z * v9);
-        v9 = v3[5];
-        b328[5].x = ROUND12((s64) b256[5].x * v9);
-        b328[5].y = ROUND12((s64) b256[5].y * v9);
-        b328[5].z = ROUND12((s64) b256[5].z * v9);
+    pos = body->mMotion.mPos;
+    itemRotation = body->mMotion.mRotation;
+    lift = 0;
+    SetVec3_inline(&localAxes[0], extent->x, 0, 0);
+    SetVec3_inline(&localAxes[1], 0, extent->y, 0);
+    SetVec3_inline(&localAxes[2], 0, 0, extent->z);
+    lowFace = -1;
+    lowY = 0x3e8000;
+    TransformPoint(&localAxes[0], &itemRotation, &faces[0]);
+    TransformPoint(&localAxes[1], &itemRotation, &faces[2]);
+    TransformPoint(&localAxes[2], &itemRotation, &faces[4]);
+    faces[1].x = -faces[0].x;
+    faces[1].y = -faces[0].y;
+    faces[1].z = -faces[0].z;
+    faces[3].x = -faces[2].x;
+    faces[3].y = -faces[2].y;
+    faces[3].z = -faces[2].z;
+    faces[5].x = -faces[4].x;
+    faces[5].y = -faces[4].y;
+    faces[5].z = -faces[4].z;
+    if (weights != NULL) {
+        weight = weights[0];
+        weighted[0].x = ROUND12((s64) faces[0].x * weight);
+        weighted[0].y = ROUND12((s64) faces[0].y * weight);
+        weighted[0].z = ROUND12((s64) faces[0].z * weight);
+        weight = weights[1];
+        weighted[1].x = ROUND12((s64) faces[1].x * weight);
+        weighted[1].y = ROUND12((s64) faces[1].y * weight);
+        weighted[1].z = ROUND12((s64) faces[1].z * weight);
+        weight = weights[2];
+        weighted[2].x = ROUND12((s64) faces[2].x * weight);
+        weighted[2].y = ROUND12((s64) faces[2].y * weight);
+        weighted[2].z = ROUND12((s64) faces[2].z * weight);
+        weight = weights[3];
+        weighted[3].x = ROUND12((s64) faces[3].x * weight);
+        weighted[3].y = ROUND12((s64) faces[3].y * weight);
+        weighted[3].z = ROUND12((s64) faces[3].z * weight);
+        weight = weights[4];
+        weighted[4].x = ROUND12((s64) faces[4].x * weight);
+        weighted[4].y = ROUND12((s64) faces[4].y * weight);
+        weighted[4].z = ROUND12((s64) faces[4].z * weight);
+        weight = weights[5];
+        weighted[5].x = ROUND12((s64) faces[5].x * weight);
+        weighted[5].y = ROUND12((s64) faces[5].y * weight);
+        weighted[5].z = ROUND12((s64) faces[5].z * weight);
     } else {
-        v9 = FX_Div(ROUND12((s64) v2->y * v2->z), v2->x);
-        b328[0].x = ROUND12((s64) b256[0].x * v9);
-        b328[0].y = ROUND12((s64) b256[0].y * v9);
-        b328[0].z = ROUND12((s64) b256[0].z * v9);
-        v9 = FX_Div(ROUND12((s64) v2->z * v2->x), v2->y);
-        b328[2].x = ROUND12((s64) b256[2].x * v9);
-        b328[2].y = ROUND12((s64) b256[2].y * v9);
-        b328[2].z = ROUND12((s64) b256[2].z * v9);
-        v9 = FX_Div(ROUND12((s64) v2->x * v2->y), v2->z);
-        b328[4].x = ROUND12((s64) b256[4].x * v9);
-        b328[4].y = ROUND12((s64) b256[4].y * v9);
-        b328[4].z = ROUND12((s64) b256[4].z * v9);
-        b328[5].x = -b328[4].x;
-        b328[5].y = -b328[4].y;
-        b328[5].z = -b328[4].z;
-        b328[1].x = -b328[0].x;
-        b328[1].y = -b328[0].y;
-        b328[1].z = -b328[0].z;
-        b328[3].x = -b328[2].x;
-        b328[3].y = -b328[2].y;
-        b328[3].z = -b328[2].z;
+        weight = FX_Div(ROUND12((s64) extent->y * extent->z), extent->x);
+        weighted[0].x = ROUND12((s64) faces[0].x * weight);
+        weighted[0].y = ROUND12((s64) faces[0].y * weight);
+        weighted[0].z = ROUND12((s64) faces[0].z * weight);
+        weight = FX_Div(ROUND12((s64) extent->z * extent->x), extent->y);
+        weighted[2].x = ROUND12((s64) faces[2].x * weight);
+        weighted[2].y = ROUND12((s64) faces[2].y * weight);
+        weighted[2].z = ROUND12((s64) faces[2].z * weight);
+        weight = FX_Div(ROUND12((s64) extent->x * extent->y), extent->z);
+        weighted[4].x = ROUND12((s64) faces[4].x * weight);
+        weighted[4].y = ROUND12((s64) faces[4].y * weight);
+        weighted[4].z = ROUND12((s64) faces[4].z * weight);
+        weighted[5].x = -weighted[4].x;
+        weighted[5].y = -weighted[4].y;
+        weighted[5].z = -weighted[4].z;
+        weighted[1].x = -weighted[0].x;
+        weighted[1].y = -weighted[0].y;
+        weighted[1].z = -weighted[0].z;
+        weighted[3].x = -weighted[2].x;
+        weighted[3].y = -weighted[2].y;
+        weighted[3].z = -weighted[2].z;
     }
     for (i = 0; i < 6; i++) {
-        if (b256[i].y < v7) {
-            v7 = b256[i].y;
-            if (b64.y + b256[i].y < 0) {
-                v6 = i;
-                v8 = -(b64.y + b256[i].y);
+        if (faces[i].y < lowY) {
+            lowY = faces[i].y;
+            if (pos.y + faces[i].y < 0) {
+                lowFace = i;
+                lift = -(pos.y + faces[i].y);
             }
         }
     }
-    v4->y += v8;
-    if (v6 >= 0) {
-        v7 = 0x2710000;
+    pushOut->y += lift;
+    if (lowFace >= 0) {
+        lowY = 0x2710000;
         for (i = 0; i < 6; i++) {
-            if (b328[i].y < v7) {
-                v6 = i;
-                v7 = b328[i].y;
+            if (weighted[i].y < lowY) {
+                lowFace = i;
+                lowY = weighted[i].y;
             }
         }
     }
-    if (v6 >= 0) {
-        Vec3 *v10 = &b256[v6];
-        Vec3 b160 = data_0213ebe4;
-        Vec3 b172 = data_0213ebf0;
-        s32 v11;
-        Vec3 b184[3];
-        Vec3 b220[3];
+    if (lowFace >= 0) {
+        Vec3 *face = &faces[lowFace];
+        Vec3 downVec = gFloorDownVector;
+        Vec3 upVec = gFloorUpVector;
+        s32 blend;
+        Vec3 rows[3];
+        Vec3 newRows[3];
 
-        v11 = (FX_Div(VEC_DotProduct(v10, &b160), VEC_Mag(v10)) >> 3) + 0xcc;
-        SetVec3_inline(&b184[0], v1->mMotion.mRotation.mRows[0].x, v1->mMotion.mRotation.mRows[0].y,
-                       v1->mMotion.mRotation.mRows[0].z);
-        SetVec3_inline(&b184[1], v1->mMotion.mRotation.mRows[1].x, v1->mMotion.mRotation.mRows[1].y,
-                       v1->mMotion.mRotation.mRows[1].z);
-        SetVec3_inline(&b184[2], v1->mMotion.mRotation.mRows[2].x, v1->mMotion.mRotation.mRows[2].y,
-                       v1->mMotion.mRotation.mRows[2].z);
-        if (v11 > 0x1000) {
-            v11 = 0x1000;
+        blend = (FX_Div(VEC_DotProduct(face, &downVec), VEC_Mag(face)) >> 3) + 0xcc;
+        SetVec3_inline(&rows[0], body->mMotion.mRotation.mRows[0].x, body->mMotion.mRotation.mRows[0].y,
+                       body->mMotion.mRotation.mRows[0].z);
+        SetVec3_inline(&rows[1], body->mMotion.mRotation.mRows[1].x, body->mMotion.mRotation.mRows[1].y,
+                       body->mMotion.mRotation.mRows[1].z);
+        SetVec3_inline(&rows[2], body->mMotion.mRotation.mRows[2].x, body->mMotion.mRotation.mRows[2].y,
+                       body->mMotion.mRotation.mRows[2].z);
+        if (blend > 0x1000) {
+            blend = 0x1000;
         }
-        switch (v6) {
+        switch (lowFace) {
             case 0:
-                func_020b0180_inline3(&b220[0], &b184[0], &b160, v11);
+                LerpVec3_inline(&newRows[0], &rows[0], &downVec, blend);
                 break;
             case 1:
-                func_020b0180_inline3(&b220[0], &b184[0], &b172, v11);
+                LerpVec3_inline(&newRows[0], &rows[0], &upVec, blend);
                 break;
             case 2:
-                func_020b0180_inline3(&b220[1], &b184[1], &b160, v11);
+                LerpVec3_inline(&newRows[1], &rows[1], &downVec, blend);
                 break;
             case 3:
-                func_020b0180_inline3(&b220[1], &b184[1], &b172, v11);
+                LerpVec3_inline(&newRows[1], &rows[1], &upVec, blend);
                 break;
             case 4:
-                func_020b0180_inline3(&b220[2], &b184[2], &b160, v11);
+                LerpVec3_inline(&newRows[2], &rows[2], &downVec, blend);
                 break;
             case 5:
-                func_020b0180_inline3(&b220[2], &b184[2], &b172, v11);
+                LerpVec3_inline(&newRows[2], &rows[2], &upVec, blend);
                 break;
         }
-        switch (v6) {
+        switch (lowFace) {
             case 0:
             case 1:
-                VEC_Normalize(&b220[0], &b220[0]);
-                VEC_CrossProduct(&b220[0], &b184[1], &b220[2]);
-                if (!NormalizeVecUnlessTiny_inline(&b220[2])) {
-                    if (b220[0].x == 0 && b220[0].y == 0) {
-                        b220[2].x = 0x1000;
-                        b220[2].y = 0;
-                        b220[2].z = 0;
+                VEC_Normalize(&newRows[0], &newRows[0]);
+                VEC_CrossProduct(&newRows[0], &rows[1], &newRows[2]);
+                if (!NormalizeVecUnlessTiny_inline(&newRows[2])) {
+                    if (newRows[0].x == 0 && newRows[0].y == 0) {
+                        newRows[2].x = 0x1000;
+                        newRows[2].y = 0;
+                        newRows[2].z = 0;
                     } else {
-                        SetVec3_inline(&b220[2], b220[0].y, -b220[0].x, 0);
-                        VEC_Normalize(&b220[2], &b220[2]);
+                        SetVec3_inline(&newRows[2], newRows[0].y, -newRows[0].x, 0);
+                        VEC_Normalize(&newRows[2], &newRows[2]);
                     }
                 }
-                VEC_CrossProduct(&b220[2], &b220[0], &b220[1]);
+                VEC_CrossProduct(&newRows[2], &newRows[0], &newRows[1]);
                 break;
             case 2:
             case 3:
-                VEC_Normalize(&b220[1], &b220[1]);
-                VEC_CrossProduct(&b220[1], &b184[2], &b220[0]);
-                if (!NormalizeVecUnlessTiny_inline(&b220[0])) {
-                    if (b220[1].x == 0 && b220[1].y == 0) {
-                        b220[0].x = 0x1000;
-                        b220[0].y = 0;
-                        b220[0].z = 0;
+                VEC_Normalize(&newRows[1], &newRows[1]);
+                VEC_CrossProduct(&newRows[1], &rows[2], &newRows[0]);
+                if (!NormalizeVecUnlessTiny_inline(&newRows[0])) {
+                    if (newRows[1].x == 0 && newRows[1].y == 0) {
+                        newRows[0].x = 0x1000;
+                        newRows[0].y = 0;
+                        newRows[0].z = 0;
                     } else {
-                        SetVec3_inline(&b220[0], b220[1].y, -b220[1].x, 0);
-                        VEC_Normalize(&b220[0], &b220[0]);
+                        SetVec3_inline(&newRows[0], newRows[1].y, -newRows[1].x, 0);
+                        VEC_Normalize(&newRows[0], &newRows[0]);
                     }
                 }
-                VEC_CrossProduct(&b220[0], &b220[1], &b220[2]);
+                VEC_CrossProduct(&newRows[0], &newRows[1], &newRows[2]);
                 break;
             case 4:
             case 5:
-                VEC_Normalize(&b220[2], &b220[2]);
-                VEC_CrossProduct(&b220[2], &b184[0], &b220[1]);
-                if (!NormalizeVecUnlessTiny_inline(&b220[1])) {
-                    if (b220[2].x == 0 && b220[2].y == 0) {
-                        b220[1].x = 0x1000;
-                        b220[1].y = 0;
-                        b220[1].z = 0;
+                VEC_Normalize(&newRows[2], &newRows[2]);
+                VEC_CrossProduct(&newRows[2], &rows[0], &newRows[1]);
+                if (!NormalizeVecUnlessTiny_inline(&newRows[1])) {
+                    if (newRows[2].x == 0 && newRows[2].y == 0) {
+                        newRows[1].x = 0x1000;
+                        newRows[1].y = 0;
+                        newRows[1].z = 0;
                     } else {
-                        SetVec3_inline(&b220[1], b220[2].y, -b220[2].x, 0);
-                        VEC_Normalize(&b220[1], &b220[1]);
+                        SetVec3_inline(&newRows[1], newRows[2].y, -newRows[2].x, 0);
+                        VEC_Normalize(&newRows[1], &newRows[1]);
                     }
                 }
-                VEC_CrossProduct(&b220[1], &b220[2], &b220[0]);
+                VEC_CrossProduct(&newRows[1], &newRows[2], &newRows[0]);
                 break;
         }
-        v5->mRows[0].x = b220[0].x;
-        v5->mRows[0].y = b220[0].y;
-        v5->mRows[0].z = b220[0].z;
-        v5->mRows[1].x = b220[1].x;
-        v5->mRows[1].y = b220[1].y;
-        v5->mRows[1].z = b220[1].z;
-        v5->mRows[2].x = b220[2].x;
-        v5->mRows[2].y = b220[2].y;
-        v5->mRows[2].z = b220[2].z;
-        v5->mRows[3].x = 0;
-        v5->mRows[3].y = 0;
-        v5->mRows[3].z = 0;
-        return 1;
+        rotationOut->mRows[0].x = newRows[0].x;
+        rotationOut->mRows[0].y = newRows[0].y;
+        rotationOut->mRows[0].z = newRows[0].z;
+        rotationOut->mRows[1].x = newRows[1].x;
+        rotationOut->mRows[1].y = newRows[1].y;
+        rotationOut->mRows[1].z = newRows[1].z;
+        rotationOut->mRows[2].x = newRows[2].x;
+        rotationOut->mRows[2].y = newRows[2].y;
+        rotationOut->mRows[2].z = newRows[2].z;
+        rotationOut->mRows[3].x = 0;
+        rotationOut->mRows[3].y = 0;
+        rotationOut->mRows[3].z = 0;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }

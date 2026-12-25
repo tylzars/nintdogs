@@ -167,7 +167,7 @@ void func_ov005_02163d34(struct ItemObject *a0) {
     v4 = VEC_Distance(&b0, &b12);
     v6 = GetDogScale(v2);
     v4 -= MUL_FIXED12_ROUNDED(data_ov005_02165f1c, v6);
-    func_020b2748(a0, v4);
+    HoldItemAheadAtDistance(a0, v4);
     b24 = data_ov005_02165f20;
     GetCameraFacingMtx(a0, &a0->mMotion.mRotation);
     func_020c2be8(&a0->mMotion.mRotation, &b24, 0x2aab);

@@ -5,7 +5,7 @@
 
 struct ItemObject;
 
-extern Vec3 data_0213ebe4;
-extern Vec3 data_0213ebf0;
+extern Vec3 gFloorDownVector;
+extern Vec3 gFloorUpVector;
 
-s32 func_020b0180(struct ItemObject *a0, void *a1, void *a2, void *a3, void *a4);
+BOOL ComputeItemFloorContact(struct ItemObject *item, void *halfExtents, void *faceWeights, void *push, void *rotation);

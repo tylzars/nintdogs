@@ -25,58 +25,59 @@
 #include "fixed_divide_and_square_root.h"
 #include "itcm/code_01ffab98.h"
 #include "main/code_020dbb00.h"
+#include "main/code_020b0180.h"
 
-static inline s32 func_020b1ad0_inline2(Vec3 *a0, struct ItemObject *a1) {
-    s32 v1;
-    s32 v2;
+static inline s32 ComputeDogHitLevel_inline(Vec3 *toDog, struct ItemObject *item) {
+    s32 closing;
+    s32 speedClass;
 
-    v1 = VEC_DotProduct(a0, &a1->mMotion.mVelocity);
-    if (v1 < 0x19a) {
+    closing = VEC_DotProduct(toDog, &item->mMotion.mVelocity);
+    if (closing < 0x19a) {
         return 0;
     }
     {
-        s32 b0[5][3] = {{0, 1, 1}, {0, 1, 2}, {1, 2, 2}, {1, 2, 3}, {3, 3, 4}};
+        s32 levels[5][3] = {{0, 1, 1}, {0, 1, 2}, {1, 2, 2}, {1, 2, 3}, {3, 3, 4}};
 
-        v2 = v1 < 0x4cd ? 0 : v1 < 0x800 ? 1 : 2;
-        return b0[GetItemHitClass(a1->mStatus.mKind)][v2];
+        speedClass = closing < 0x4cd ? 0 : closing < 0x800 ? 1 : 2;
+        return levels[GetItemHitClass(item->mStatus.mKind)][speedClass];
     }
 }
 
-void func_020b1ad0(struct DogObject *a0, struct ItemObject *a1) {
-    Vec3 b0;
+void HitDogWithItem(struct DogObject *dog, struct ItemObject *item) {
+    Vec3 toDog;
 
-    GetDogPos(a0, &b0);
-    VEC_Subtract(&b0, &a1->mMotion.mPos, &b0);
-    if (NormalizeVecUnlessTiny_inline(&b0) == 0) {
+    GetDogPos(dog, &toDog);
+    VEC_Subtract(&toDog, &item->mMotion.mPos, &toDog);
+    if (NormalizeVecUnlessTiny_inline(&toDog) == 0) {
         return;
     }
-    func_020b19f8(a1, a0, func_020b1ad0_inline2(&b0, a1));
+    RequestDogHitEvent(item, dog, ComputeDogHitLevel_inline(&toDog, item));
 }
 
-void func_020b19f8(struct ItemObject *a0, struct DogObject *a1, s32 a2) {
-    if (a0->mStatus.mState != 1) {
+void RequestDogHitEvent(struct ItemObject *item, struct DogObject *dog, s32 level) {
+    if (item->mStatus.mState != 1) {
         return;
     }
     if (gFieldSetup->mUnk_00 == 1) {
         return;
     }
-    if (IsDogInCatchWindow(a1) != 0) {
+    if (IsDogInCatchWindow(dog) != 0) {
         return;
     }
-    switch (a2) {
+    switch (level) {
         case 1:
-            SetDogEventPos(a1, &a0->mMotion.mPos);
-            RequestDogEvent(a1, 4);
+            SetDogEventPos(dog, &item->mMotion.mPos);
+            RequestDogEvent(dog, 4);
             return;
         case 2:
-            RequestDogEvent(a1, 3);
+            RequestDogEvent(dog, 3);
             return;
         case 3:
-            RequestDogEvent(a1, 2);
+            RequestDogEvent(dog, 2);
             return;
         case 4:
-            SetDogEventPos2(a1, &a0->mMotion.mPos);
-            RequestDogEvent(a1, 1);
+            SetDogEventPos2(dog, &item->mMotion.mPos);
+            RequestDogEvent(dog, 1);
             return;
         case 0:
         default:
@@ -84,79 +85,80 @@ void func_020b19f8(struct ItemObject *a0, struct DogObject *a1, s32 a2) {
     }
 }
 
-void func_020b182c(struct ItemObject *a0, Vec3 *a1, s32 a2) {
-    Vec3 *v1;
-    s16 v2;
-    void *v3;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    Vec3 b0;
-    s32 v4;
+// Pushes an item off the dogs without reflecting its speed
+void PushItemOffDog(struct ItemObject *item, Vec3 *push, s32 shift) {
+    Vec3 *pos;
+    s16 dogSlot;
+    void *dog;
+    s32 speedX;
+    s32 speedZ;
+    s32 speedSum;
+    Vec3 clamped;
+    s32 speedY;
 
-    b0 = *a1;
-    if (b0.x > 0x333) {
-        b0.x = 0x333;
+    clamped = *push;
+    if (clamped.x > 0x333) {
+        clamped.x = 0x333;
     }
-    if (b0.y > 0x333) {
-        b0.y = 0x333;
+    if (clamped.y > 0x333) {
+        clamped.y = 0x333;
     }
-    if (b0.z > 0x333) {
-        b0.z = 0x333;
+    if (clamped.z > 0x333) {
+        clamped.z = 0x333;
     }
-    if (b0.x < -0x333) {
-        b0.x = -0x333;
+    if (clamped.x < -0x333) {
+        clamped.x = -0x333;
     }
-    if (b0.y < -0x333) {
-        b0.y = -0x333;
+    if (clamped.y < -0x333) {
+        clamped.y = -0x333;
     }
-    if (b0.z < -0x333) {
-        b0.z = -0x333;
+    if (clamped.z < -0x333) {
+        clamped.z = -0x333;
     }
-    v1 = &a0->mMotion.mPos;
-    VEC_Add(v1, &b0, v1);
-    for (v2 = 0; v2 < 3; v2++) {
-        if ((a0->mContactFlags & (1 << v2 + 3)) != 0 && (v3 = GetDogObject(v2)) != 0) {
-            func_020b1ad0(v3, a0);
+    pos = &item->mMotion.mPos;
+    VEC_Add(pos, &clamped, pos);
+    for (dogSlot = 0; dogSlot < 3; dogSlot++) {
+        if ((item->mContactFlags & (1 << dogSlot + 3)) != 0 && (dog = GetDogObject(dogSlot)) != NULL) {
+            HitDogWithItem(dog, item);
         }
     }
-    if (a0->mStatus.mContactTimer == 0) {
-        a0->mMotion.mVelocity.x += (a1->x << a2);
-        a0->mMotion.mVelocity.z += (a1->z << a2);
+    if (item->mStatus.mContactTimer == 0) {
+        item->mMotion.mVelocity.x += (push->x << shift);
+        item->mMotion.mVelocity.z += (push->z << shift);
     }
-    if (a0->mMotion.mVelocity.x > 0x99a) {
-        a0->mMotion.mVelocity.x = 0x99a;
+    if (item->mMotion.mVelocity.x > 0x99a) {
+        item->mMotion.mVelocity.x = 0x99a;
     }
-    if (a0->mMotion.mVelocity.y > 0x99a) {
-        a0->mMotion.mVelocity.y = 0x99a;
+    if (item->mMotion.mVelocity.y > 0x99a) {
+        item->mMotion.mVelocity.y = 0x99a;
     }
-    if (a0->mMotion.mVelocity.z > 0x99a) {
-        a0->mMotion.mVelocity.z = 0x99a;
+    if (item->mMotion.mVelocity.z > 0x99a) {
+        item->mMotion.mVelocity.z = 0x99a;
     }
-    if (a0->mMotion.mVelocity.x < -0x99a) {
-        a0->mMotion.mVelocity.x = -0x99a;
+    if (item->mMotion.mVelocity.x < -0x99a) {
+        item->mMotion.mVelocity.x = -0x99a;
     }
-    if (a0->mMotion.mVelocity.y < -0x99a) {
-        a0->mMotion.mVelocity.y = -0x99a;
+    if (item->mMotion.mVelocity.y < -0x99a) {
+        item->mMotion.mVelocity.y = -0x99a;
     }
-    if (a0->mMotion.mVelocity.z < -0x99a) {
-        a0->mMotion.mVelocity.z = -0x99a;
+    if (item->mMotion.mVelocity.z < -0x99a) {
+        item->mMotion.mVelocity.z = -0x99a;
     }
-    if (a0->mStatus.mState != 1) {
+    if (item->mStatus.mState != 1) {
         return;
     }
-    v4 = a0->mMotion.mVelocity.y;
-    v5 = a0->mMotion.mVelocity.x;
-    if (v4 <= 0) {
-        v4 = -v4;
+    speedY = item->mMotion.mVelocity.y;
+    speedX = item->mMotion.mVelocity.x;
+    if (speedY <= 0) {
+        speedY = -speedY;
     }
-    if (v5 <= 0) {
-        v5 = -v5;
+    if (speedX <= 0) {
+        speedX = -speedX;
     }
-    v6 = a0->mMotion.mVelocity.z;
-    v7 = v5 + v4;
-    if (v6 <= 0) {
-        v6 = -v6;
+    speedZ = item->mMotion.mVelocity.z;
+    speedSum = speedX + speedY;
+    if (speedZ <= 0) {
+        speedZ = -speedZ;
     }
-    PlayItemSoundValue(&a0->mSound, 2, v6 + v7);
+    PlayItemSoundValue(&item->mSound, 2, speedZ + speedSum);
 }

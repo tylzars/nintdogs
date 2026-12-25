@@ -24,373 +24,380 @@
 #include "code_020c3b7c.h"
 #include "itcm/code_01ff8058.h"
 #include "itcm/code_01ffab98.h"
+#include "main/code_020b0180.h"
 
-static inline s32 func_020b15c0_inline(Vec3 *a0, Vec3 *a1) {
-    if (LENGTH_SQUARED(*a0) < data_02124d24) {
+static inline s32 NormalizeBounceAxis_inline(Vec3 *vec, Vec3 *out) {
+    if (LENGTH_SQUARED(*vec) < data_02124d24) {
         return 0;
     }
-    return func_02006a20(a0, a1);
+    return func_02006a20(vec, out);
 }
 
-void func_020b15c0(struct ItemObject *a0, Vec3 *a1, s32 a2) {
-    Vec3 b0;
-    Vec3 b12;
-    s16 v1;
-    struct DogObject *v2;
-    s32 v3;
-    s32 v5;
-    s32 v4;
+// Bounces an item off the dogs it touches
+void BounceItemOffDog(struct ItemObject *item, Vec3 *push, s32 restitution) {
+    Vec3 pushCopy;
+    Vec3 normal;
+    s16 dogSlot;
+    struct DogObject *dog;
+    s32 speedY;
+    s32 speedZ;
+    s32 speedX;
 
-    b0 = *a1;
-    if (b0.x > 0x333) {
-        b0.x = 0x333;
+    pushCopy = *push;
+    if (pushCopy.x > 0x333) {
+        pushCopy.x = 0x333;
     }
-    if (b0.y > 0x333) {
-        b0.y = 0x333;
+    if (pushCopy.y > 0x333) {
+        pushCopy.y = 0x333;
     }
-    if (b0.z > 0x333) {
-        b0.z = 0x333;
+    if (pushCopy.z > 0x333) {
+        pushCopy.z = 0x333;
     }
-    if (b0.x < -0x333) {
-        b0.x = -0x333;
+    if (pushCopy.x < -0x333) {
+        pushCopy.x = -0x333;
     }
-    if (b0.y < -0x333) {
-        b0.y = -0x333;
+    if (pushCopy.y < -0x333) {
+        pushCopy.y = -0x333;
     }
-    if (b0.z < -0x333) {
-        b0.z = -0x333;
+    if (pushCopy.z < -0x333) {
+        pushCopy.z = -0x333;
     }
-    VEC_Add(&a0->mMotion.mPos, &b0, &a0->mMotion.mPos);
-    for (v1 = 0; v1 < 3; v1++) {
-        if (a0->mContactFlags & (1 << (v1 + 3))) {
-            v2 = GetDogObject(v1);
-            if (v2) {
-                func_020b1ad0(v2, a0);
+    VEC_Add(&item->mMotion.mPos, &pushCopy, &item->mMotion.mPos);
+    for (dogSlot = 0; dogSlot < 3; dogSlot++) {
+        if (item->mContactFlags & (1 << (dogSlot + 3))) {
+            dog = GetDogObject(dogSlot);
+            if (dog) {
+                HitDogWithItem(dog, item);
             }
         }
     }
-    b0 = *a1;
-    if (func_020b15c0_inline(&b0, &b12)) {
-        BounceVelocity(&a0->mMotion.mVelocity, &b12, a2, &a0->mMotion.mVelocity);
+    pushCopy = *push;
+    if (NormalizeBounceAxis_inline(&pushCopy, &normal)) {
+        BounceVelocity(&item->mMotion.mVelocity, &normal, restitution, &item->mMotion.mVelocity);
     }
-    if (a1->x > 0) {
-        a0->mMotion.mVelocity.x += 0x52;
+    if (push->x > 0) {
+        item->mMotion.mVelocity.x += 0x52;
     } else {
-        a0->mMotion.mVelocity.x -= 0x52;
+        item->mMotion.mVelocity.x -= 0x52;
     }
-    if (a1->z > 0) {
-        a0->mMotion.mVelocity.z += 0x52;
+    if (push->z > 0) {
+        item->mMotion.mVelocity.z += 0x52;
     } else {
-        a0->mMotion.mVelocity.z -= 0x52;
+        item->mMotion.mVelocity.z -= 0x52;
     }
-    a0->mMotion.mVelocity.x += a1->x >> 3;
-    a0->mMotion.mVelocity.z += a1->z >> 3;
-    if (a0->mMotion.mVelocity.x > 0x99a) {
-        a0->mMotion.mVelocity.x = 0x99a;
+    item->mMotion.mVelocity.x += push->x >> 3;
+    item->mMotion.mVelocity.z += push->z >> 3;
+    if (item->mMotion.mVelocity.x > 0x99a) {
+        item->mMotion.mVelocity.x = 0x99a;
     }
-    if (a0->mMotion.mVelocity.y > 0x99a) {
-        a0->mMotion.mVelocity.y = 0x99a;
+    if (item->mMotion.mVelocity.y > 0x99a) {
+        item->mMotion.mVelocity.y = 0x99a;
     }
-    if (a0->mMotion.mVelocity.z > 0x99a) {
-        a0->mMotion.mVelocity.z = 0x99a;
+    if (item->mMotion.mVelocity.z > 0x99a) {
+        item->mMotion.mVelocity.z = 0x99a;
     }
-    if (a0->mMotion.mVelocity.x < -0x99a) {
-        a0->mMotion.mVelocity.x = -0x99a;
+    if (item->mMotion.mVelocity.x < -0x99a) {
+        item->mMotion.mVelocity.x = -0x99a;
     }
-    if (a0->mMotion.mVelocity.y < -0x99a) {
-        a0->mMotion.mVelocity.y = -0x99a;
+    if (item->mMotion.mVelocity.y < -0x99a) {
+        item->mMotion.mVelocity.y = -0x99a;
     }
-    if (a0->mMotion.mVelocity.z < -0x99a) {
-        a0->mMotion.mVelocity.z = -0x99a;
+    if (item->mMotion.mVelocity.z < -0x99a) {
+        item->mMotion.mVelocity.z = -0x99a;
     }
-    if (a0->mStatus.mState != 1) {
+    if (item->mStatus.mState != 1) {
         return;
     }
-    v3 = a0->mMotion.mVelocity.y;
-    v4 = a0->mMotion.mVelocity.x;
-    if (v3 <= 0) {
-        v3 = -v3;
+    speedY = item->mMotion.mVelocity.y;
+    speedX = item->mMotion.mVelocity.x;
+    if (speedY <= 0) {
+        speedY = -speedY;
     }
-    if (v4 <= 0) {
-        v4 = -v4;
+    if (speedX <= 0) {
+        speedX = -speedX;
     }
-    v5 = a0->mMotion.mVelocity.z;
-    v4 += v3;
-    if (v5 <= 0) {
-        v5 = -v5;
+    speedZ = item->mMotion.mVelocity.z;
+    speedX += speedY;
+    if (speedZ <= 0) {
+        speedZ = -speedZ;
     }
-    PlayItemSoundValue(&a0->mSound, 2, v5 + v4);
+    PlayItemSoundValue(&item->mSound, 2, speedZ + speedX);
 }
 
-void func_020b1428(struct ItemObject *a0, Vec3 *a1, s32 a2, s32 a3, s32 a4) {
-    Vec3 *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    Vec3 b0;
+// Floor bounce: the fall speed is reflected and the sideways speed damped
+void BounceItemOnFloor(struct ItemObject *item, Vec3 *push, s32 bounce, s32 sideScale, s32 soundFlag) {
+    Vec3 *pos;
+    s32 fallSpeed;
+    s32 velY;
+    s32 absY;
+    s32 velX;
+    s32 absX;
+    s32 velZ;
+    s32 absZ;
+    Vec3 clamped;
 
-    b0 = *a1;
-    if (b0.x > 0x333) {
-        b0.x = 0x333;
+    clamped = *push;
+    if (clamped.x > 0x333) {
+        clamped.x = 0x333;
     }
-    if (b0.y > 0x333) {
-        b0.y = 0x333;
+    if (clamped.y > 0x333) {
+        clamped.y = 0x333;
     }
-    if (b0.z > 0x333) {
-        b0.z = 0x333;
+    if (clamped.z > 0x333) {
+        clamped.z = 0x333;
     }
-    if (b0.x < -0x333) {
-        b0.x = -0x333;
+    if (clamped.x < -0x333) {
+        clamped.x = -0x333;
     }
-    if (b0.y < -0x333) {
-        b0.y = -0x333;
+    if (clamped.y < -0x333) {
+        clamped.y = -0x333;
     }
-    if (b0.z < -0x333) {
-        b0.z = -0x333;
+    if (clamped.z < -0x333) {
+        clamped.z = -0x333;
     }
-    v1 = &a0->mMotion.mPos;
-    VEC_Add(v1, &b0, v1);
-    v2 = a0->mMotion.mVelocity.y;
-    if (v2 >= 0) {
+    pos = &item->mMotion.mPos;
+    VEC_Add(pos, &clamped, pos);
+    fallSpeed = item->mMotion.mVelocity.y;
+    if (fallSpeed >= 0) {
         return;
     }
-    if (a4 >= 0) {
-        if (v2 <= 0) {
-            v2 = -v2;
+    if (soundFlag >= 0) {
+        if (fallSpeed <= 0) {
+            fallSpeed = -fallSpeed;
         }
-        PlayItemSoundValue(&a0->mSound, 0, v2);
+        PlayItemSoundValue(&item->mSound, 0, fallSpeed);
     }
-    v3 = a0->mMotion.mVelocity.y;
-    v4 = v3 > 0 ? v3 : -v3;
-    if (v4 < 0x29) {
-        a0->mMotion.mVelocity.y = 0;
+    velY = item->mMotion.mVelocity.y;
+    absY = velY > 0 ? velY : -velY;
+    if (absY < 0x29) {
+        item->mMotion.mVelocity.y = 0;
     } else {
-        a0->mMotion.mVelocity.y = -MUL_FIXED12_ROUNDED(v3, a2);
+        item->mMotion.mVelocity.y = -MUL_FIXED12_ROUNDED(velY, bounce);
     }
-    v5 = a0->mMotion.mVelocity.x;
-    v6 = v5 > 0 ? v5 : -v5;
-    if (v6 < 0x29) {
-        a0->mMotion.mVelocity.x = 0;
+    velX = item->mMotion.mVelocity.x;
+    absX = velX > 0 ? velX : -velX;
+    if (absX < 0x29) {
+        item->mMotion.mVelocity.x = 0;
     } else {
-        a0->mMotion.mVelocity.x = MUL_FIXED12_ROUNDED(v5, a3);
+        item->mMotion.mVelocity.x = MUL_FIXED12_ROUNDED(velX, sideScale);
     }
-    v7 = a0->mMotion.mVelocity.z;
-    v8 = v7 > 0 ? v7 : -v7;
-    if (v8 < 0x29) {
-        a0->mMotion.mVelocity.z = 0;
+    velZ = item->mMotion.mVelocity.z;
+    absZ = velZ > 0 ? velZ : -velZ;
+    if (absZ < 0x29) {
+        item->mMotion.mVelocity.z = 0;
         return;
     }
-    a0->mMotion.mVelocity.z = MUL_FIXED12_ROUNDED(v7, a3);
+    item->mMotion.mVelocity.z = MUL_FIXED12_ROUNDED(velZ, sideScale);
 }
 
-void func_020b1314(struct ItemObject *a0, Vec3 *a1, s32 a2, s32 a3, s32 a4) {
-    Vec3 *v1;
-    Vec3 *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    struct SoundEmitter *v9;
-    Vec3 b0;
+void PushAndBounceDisc(struct ItemObject *disc, Vec3 *push, s32 bounce, s32 sideScale, s32 soundFlag) {
+    Vec3 *pushPtr;
+    Vec3 *pos;
+    s32 velY;
+    s32 velX;
+    s32 absX;
+    s32 velZ;
+    s32 absZ;
+    s32 speed;
+    struct SoundEmitter *emitter;
+    Vec3 pushCopy;
 
-    v1 = &b0;
-    *v1 = *a1;
-    v2 = &a0->mMotion.mPos;
-    VEC_Add(v2, v1, v2);
-    v3 = a0->mMotion.mVelocity.y;
-    if (v3 >= 0) {
+    pushPtr = &pushCopy;
+    *pushPtr = *push;
+    pos = &disc->mMotion.mPos;
+    VEC_Add(pos, pushPtr, pos);
+    velY = disc->mMotion.mVelocity.y;
+    if (velY >= 0) {
         return;
     }
-    a0->mMotion.mVelocity.y = -MUL_FIXED12_ROUNDED(v3, a2);
-    v4 = a0->mMotion.mVelocity.x;
-    v5 = v4 > 0 ? v4 : -v4;
-    if (v5 < 0x29) {
-        a0->mMotion.mVelocity.x = 0;
+    disc->mMotion.mVelocity.y = -MUL_FIXED12_ROUNDED(velY, bounce);
+    velX = disc->mMotion.mVelocity.x;
+    absX = velX > 0 ? velX : -velX;
+    if (absX < 0x29) {
+        disc->mMotion.mVelocity.x = 0;
     } else {
-        a0->mMotion.mVelocity.x = MUL_FIXED12_ROUNDED(v4, a3);
+        disc->mMotion.mVelocity.x = MUL_FIXED12_ROUNDED(velX, sideScale);
     }
-    v6 = a0->mMotion.mVelocity.z;
-    v7 = v6 > 0 ? v6 : -v6;
-    if (v7 < 0x29) {
-        a0->mMotion.mVelocity.z = 0;
+    velZ = disc->mMotion.mVelocity.z;
+    absZ = velZ > 0 ? velZ : -velZ;
+    if (absZ < 0x29) {
+        disc->mMotion.mVelocity.z = 0;
     } else {
-        a0->mMotion.mVelocity.z = MUL_FIXED12_ROUNDED(v6, a3);
+        disc->mMotion.mVelocity.z = MUL_FIXED12_ROUNDED(velZ, sideScale);
     }
-    if (a4 < 0) {
+    if (soundFlag < 0) {
         return;
     }
-    v8 = a0->mMotion.mVelocity.y;
-    v9 = &a0->mSound;
-    if (v8 <= 0) {
-        v8 = -v8;
+    speed = disc->mMotion.mVelocity.y;
+    emitter = &disc->mSound;
+    if (speed <= 0) {
+        speed = -speed;
     }
-    PlayItemSoundValue(v9, 0, v8);
+    PlayItemSoundValue(emitter, 0, speed);
 }
 
-void func_020b114c(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2, s32 a3, s32 a4, s32 a5) {
-    Vec3 *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    struct SoundEmitter *v8;
-    s32 v9;
-    Vec3 b0;
+// Floor bounce that lets a slow item come to rest at the passed rotation
+void BounceAndSettleItem(struct ItemObject *item, Vec3 *push, struct Unk020b114cB *restRotation, s32 bounce,
+                         s32 sideScale, s32 soundFlag) {
+    Vec3 *pos;
+    s32 velX;
+    s32 absX;
+    s32 velZ;
+    s32 absZ;
+    s32 fallSpeed;
+    s32 speed;
+    struct SoundEmitter *emitter;
+    s32 velY;
+    Vec3 clamped;
 
-    b0 = *a1;
-    if (b0.x > 0x333) {
-        b0.x = 0x333;
+    clamped = *push;
+    if (clamped.x > 0x333) {
+        clamped.x = 0x333;
     }
-    if (b0.y > 0x333) {
-        b0.y = 0x333;
+    if (clamped.y > 0x333) {
+        clamped.y = 0x333;
     }
-    if (b0.z > 0x333) {
-        b0.z = 0x333;
+    if (clamped.z > 0x333) {
+        clamped.z = 0x333;
     }
-    if (b0.x < -0x333) {
-        b0.x = -0x333;
+    if (clamped.x < -0x333) {
+        clamped.x = -0x333;
     }
-    if (b0.y < -0x333) {
-        b0.y = -0x333;
+    if (clamped.y < -0x333) {
+        clamped.y = -0x333;
     }
-    if (b0.z < -0x333) {
-        b0.z = -0x333;
+    if (clamped.z < -0x333) {
+        clamped.z = -0x333;
     }
-    v1 = &a0->mMotion.mPos;
-    VEC_Add(v1, &b0, v1);
-    if (a0->mMotion.mVelocity.y >= 0) {
+    pos = &item->mMotion.mPos;
+    VEC_Add(pos, &clamped, pos);
+    if (item->mMotion.mVelocity.y >= 0) {
         return;
     }
-    v2 = a0->mMotion.mVelocity.x;
-    v3 = v2 > 0 ? v2 : -v2;
-    if (v3 < 0x29) {
-        a0->mMotion.mVelocity.x = 0;
+    velX = item->mMotion.mVelocity.x;
+    absX = velX > 0 ? velX : -velX;
+    if (absX < 0x29) {
+        item->mMotion.mVelocity.x = 0;
     } else {
-        a0->mMotion.mVelocity.x = MUL_FIXED12_ROUNDED(v2, a4);
+        item->mMotion.mVelocity.x = MUL_FIXED12_ROUNDED(velX, sideScale);
     }
-    v4 = a0->mMotion.mVelocity.z;
-    v5 = v4 > 0 ? v4 : -v4;
-    if (v5 < 0x29) {
-        a0->mMotion.mVelocity.z = 0;
+    velZ = item->mMotion.mVelocity.z;
+    absZ = velZ > 0 ? velZ : -velZ;
+    if (absZ < 0x29) {
+        item->mMotion.mVelocity.z = 0;
     } else {
-        a0->mMotion.mVelocity.z = MUL_FIXED12_ROUNDED(v4, a4);
+        item->mMotion.mVelocity.z = MUL_FIXED12_ROUNDED(velZ, sideScale);
     }
-    if (VEC_Mag(&a0->mMotion.mVelocity) > 0x333) {
-        if (a5 >= 0) {
-            v7 = a0->mMotion.mVelocity.y;
-            v8 = &a0->mSound;
-            if (v7 <= 0) {
-                v7 = -v7;
+    if (VEC_Mag(&item->mMotion.mVelocity) > 0x333) {
+        if (soundFlag >= 0) {
+            speed = item->mMotion.mVelocity.y;
+            emitter = &item->mSound;
+            if (speed <= 0) {
+                speed = -speed;
             }
-            PlayItemSoundValue(v8, 0, v7);
+            PlayItemSoundValue(emitter, 0, speed);
         }
-        v9 = a0->mMotion.mVelocity.y;
-        a0->mMotion.mVelocity.y = -MUL_FIXED12_ROUNDED(v9, a3);
+        velY = item->mMotion.mVelocity.y;
+        item->mMotion.mVelocity.y = -MUL_FIXED12_ROUNDED(velY, bounce);
         return;
     }
-    v6 = a0->mMotion.mVelocity.y;
-    a0->mMotion.mVelocity.y = v6 - (v6 >> 2);
-    a0->mMotion.mRotation = a2->mUnk_00;
+    fallSpeed = item->mMotion.mVelocity.y;
+    item->mMotion.mVelocity.y = fallSpeed - (fallSpeed >> 2);
+    item->mMotion.mRotation = restRotation->mUnk_00;
 }
 
-void func_020b103c(struct ItemObject *a0, Vec3 *a1, s32 a2, s32 a3) {
-    s32 v2;
-    s32 v1;
-    s32 v3;
-    Vec3 *v4;
-    s32 v5;
-    Vec3 b0;
-    Vec3 b12;
+// Bounces an item back toward the middle of the field
+void BounceItemOffWall(struct ItemObject *item, Vec3 *push, s32 bounce, s32 soundFlag) {
+    s32 speedX;
+    s32 speedZ;
+    s32 speed;
+    Vec3 *pos;
+    s32 restitution;
+    Vec3 velocity;
+    Vec3 toCenter;
 
-    b0 = a0->mMotion.mVelocity;
-    v1 = a0->mMotion.mVelocity.z;
-    v2 = a0->mMotion.mVelocity.x;
-    if (v1 <= 0) {
-        v1 = -v1;
+    velocity = item->mMotion.mVelocity;
+    speedZ = item->mMotion.mVelocity.z;
+    speedX = item->mMotion.mVelocity.x;
+    if (speedZ <= 0) {
+        speedZ = -speedZ;
     }
-    if (v2 <= 0) {
-        v2 = -v2;
+    if (speedX <= 0) {
+        speedX = -speedX;
     }
-    v3 = v2 + v1;
-    if (a3 >= 0) {
-        PlayItemSoundValue(&a0->mSound, 1, v3);
+    speed = speedX + speedZ;
+    if (soundFlag >= 0) {
+        PlayItemSoundValue(&item->mSound, 1, speed);
     }
-    v4 = &a0->mMotion.mPos;
-    v5 = a2 - 0x400;
-    if (v5 < 0) {
-        v5 = 0;
+    pos = &item->mMotion.mPos;
+    restitution = bounce - 0x400;
+    if (restitution < 0) {
+        restitution = 0;
     }
-    VEC_Add(v4, a1, v4);
-    b12.x = -a0->mMotion.mPos.x;
-    b12.y = -a0->mMotion.mPos.y;
-    b12.z = -a0->mMotion.mPos.z;
-    func_020b15c0_inline(&b12, &b12);
-    b12.y = 0;
-    BounceVelocity(&b0, &b12, v5, &a0->mMotion.mVelocity);
-    AddScaledVec3(0xa4, &b12, &a0->mMotion.mVelocity, &a0->mMotion.mVelocity);
-    if (a0->mStatus.mActiveFrames == 0x3c) {
-        a0->mStatus.mActiveFrames = 0;
+    VEC_Add(pos, push, pos);
+    toCenter.x = -item->mMotion.mPos.x;
+    toCenter.y = -item->mMotion.mPos.y;
+    toCenter.z = -item->mMotion.mPos.z;
+    NormalizeBounceAxis_inline(&toCenter, &toCenter);
+    toCenter.y = 0;
+    BounceVelocity(&velocity, &toCenter, restitution, &item->mMotion.mVelocity);
+    AddScaledVec3(0xa4, &toCenter, &item->mMotion.mVelocity, &item->mMotion.mVelocity);
+    if (item->mStatus.mActiveFrames == 0x3c) {
+        item->mStatus.mActiveFrames = 0;
     }
 }
 
-static inline u16 func_020b0f74_inline(void) {
-    struct ItemManager *v1;
-    s32 v2;
+static inline u16 StepItemRandom_inline(void) {
+    struct ItemManager *manager;
+    s32 seed;
 
-    v1 = gItemManager;
-    v2 = v1->mUnk_00[0] * 0x10dcd + 1;
-    v1->mUnk_00[0] = v2;
-    return v2;
+    manager = gItemManager;
+    seed = manager->mUnk_00[0] * 0x10dcd + 1;
+    manager->mUnk_00[0] = seed;
+    return seed;
 }
 
-static inline s32 func_020b0f74_inline2(struct ItemObject *a0, s32 a1) {
-    void *v1;
+static inline BOOL ShouldDogTakeItem_inline(struct ItemObject *item, s32 dogIndex) {
+    void *dog;
 
-    v1 = GetDogObject(a1);
-    if (v1 != 0 && IsDogBigEnoughForItem(v1, a0) != 0) {
-        if (a0->mMotion.mPos.y < a0->mRadius << 1) {
-            return 1;
+    dog = GetDogObject(dogIndex);
+    if (dog != NULL && IsDogBigEnoughForItem(dog, item) != 0) {
+        if (item->mMotion.mPos.y < item->mRadius << 1) {
+            return TRUE;
         }
-        if (RollDogCatch(v1) != 0) {
-            if (a0->mStatus.mState == 3) {
-                if (func_020b0f74_inline() < 0x4000) {
-                    return 1;
+        if (RollDogCatch(dog) != 0) {
+            if (item->mStatus.mState == 3) {
+                if (StepItemRandom_inline() < 0x4000) {
+                    return TRUE;
                 }
             } else {
-                return 1;
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_020b0f74(struct ItemObject *a0, s32 a1) {
-    return func_020b0f74_inline2(a0, a1);
+// A dog takes an item it is big enough for if the item is low or a catch roll passes (two rolls in state 3)
+BOOL ShouldDogTakeItem(struct ItemObject *item, s32 dogIndex) {
+    return ShouldDogTakeItem_inline(item, dogIndex);
 }
 
-void func_020b0e44(struct ItemObject *a0, s32 a1) {
-    if (GetDogObject(a1) == 0) {
+void CatchOrFreeItemOnDogTouch(struct ItemObject *item, s32 dogIndex) {
+    if (GetDogObject(dogIndex) == NULL) {
         return;
     }
-    if (func_020b0f74_inline2(a0, a1) == 0) {
+    if (ShouldDogTakeItem_inline(item, dogIndex) == 0) {
         return;
     }
-    switch (a0->mStatus.mState) {
+    switch (item->mStatus.mState) {
         case 4:
         case 5:
-            RequestItemFree(a0);
+            RequestItemFree(item);
             return;
         case 1:
         case 3:
-            RequestItemDogCatch(a0, a1);
+            RequestItemDogCatch(item, dogIndex);
             data_02159e94->mUnk_50 = 0;
             break;
         case 8:

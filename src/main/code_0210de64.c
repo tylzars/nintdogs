@@ -67,7 +67,7 @@ static inline void func_0210de64_inline3(struct ItemObject *a0, struct BubbleWor
         v4->z = i;
         for (; i < 3; i++) {
             v1 = GetDogObject(i);
-            if (v1 != 0 && func_020b1f88(v1, &a0->mMotion.mPos, v3, v4) != 0) {
+            if (v1 != 0 && PushOutOfDogBody(v1, &a0->mMotion.mPos, v3, v4) != 0) {
                 BurstBubble(a0);
                 RequestDogEvent(v1, 3);
                 return;
@@ -89,7 +89,7 @@ static inline void func_0210de64_inline3(struct ItemObject *a0, struct BubbleWor
         v5->x = 0;
         v5->y = 0;
         v5->z = 0;
-        if (AddWallPush(&a0->mMotion.mPos, v3, func_020b1d6c(a0->mStatus.mActiveFrames, 0x1000), &b12) != 0) {
+        if (AddWallPush(&a0->mMotion.mPos, v3, ComputeItemWallRadius(a0->mStatus.mActiveFrames, 0x1000), &b12) != 0) {
             a0->mMotion.mVelocity.x = -a0->mMotion.mVelocity.x;
             a0->mMotion.mVelocity.z = -a0->mMotion.mVelocity.z;
         }

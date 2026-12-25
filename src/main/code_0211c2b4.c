@@ -57,7 +57,7 @@ void InitBallBItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 }
 
 void BounceBallBOffDog(struct ItemObject *item, Vec3 *push) {
-    func_020b15c0(item, push, 0xd9d);
+    BounceItemOffDog(item, push, 0xd9d);
 }
 
 void BounceBallBOnFloor(struct ItemObject *item, Vec3 *hit) {
@@ -76,10 +76,10 @@ void BounceBallBOnFloor(struct ItemObject *item, Vec3 *hit) {
         speedY = -speedY;
     }
     if (speedY < 0xa4) {
-        func_020b1428(item, hit, 0xd9d, 0xfb2, 0);
+        BounceItemOnFloor(item, hit, 0xd9d, 0xfb2, 0);
         return;
     }
-    func_020b1428(item, hit, 0xd9d, 0xe6a, 0);
+    BounceItemOnFloor(item, hit, 0xd9d, 0xe6a, 0);
     random = gItemManager;
     seed = random->mUnk_00[0] * 0x10dcd + 1;
     random->mUnk_00[0] = seed;
@@ -113,11 +113,11 @@ void BounceBallBOnFloor(struct ItemObject *item, Vec3 *hit) {
 }
 
 void BounceBallBOffWall(struct ItemObject *item, Vec3 *push) {
-    func_020b103c(item, push, 0xd9d, 0);
+    BounceItemOffWall(item, push, 0xd9d, 0);
 }
 
 void GrabBallB(struct ItemObject *item, s32 dogIndex) {
-    func_020b0e44(item, dogIndex);
+    CatchOrFreeItemOnDogTouch(item, dogIndex);
 }
 
 void UpdateBallBFlight(struct ItemObject *item) {
@@ -161,13 +161,13 @@ void UpdateBallBFlight(struct ItemObject *item) {
     item->mMotion.mRotation.mRows[2].x = rowZ.x;
     item->mMotion.mRotation.mRows[2].y = rowZ.y;
     item->mMotion.mRotation.mRows[2].z = rowZ.z;
-    func_020aff08(item, item->mRadius, NULL, NULL, func_020b1d6c(item->mStatus.mActiveFrames, item->mRadius),
+    func_020aff08(item, item->mRadius, NULL, NULL, ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius),
                   BounceBallBOffDog, BounceBallBOnFloor, NULL, (s32(*)()) BounceBallBOffWall, GrabBallB);
 }
 
 // Runs only the collision step of a ball.
 void CollideBallB(struct ItemObject *item) {
-    func_020aff08(item, item->mRadius, NULL, NULL, func_020b1d6c(item->mStatus.mActiveFrames, item->mRadius),
+    func_020aff08(item, item->mRadius, NULL, NULL, ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius),
                   BounceBallBOffDog, BounceBallBOnFloor, NULL, (s32(*)()) BounceBallBOffWall, GrabBallB);
 }
 
@@ -179,12 +179,13 @@ void UpdateBallBState(struct ItemObject *item) {
     state = item->mStatus.mState;
     switch (state) {
         case 2:
-            func_020b27dc(item);
+            HoldItemAheadOfCamera(item);
             return;
         case 3:
-            func_020b26f0(item, 0x50, 0x50, 0x70, 0x1ec, 0x800, 4);
-            func_020aff08(item, item->mRadius, NULL, NULL, func_020b1d6c(item->mStatus.mActiveFrames, item->mRadius),
-                          BounceBallBOffDog, BounceBallBOnFloor, NULL, (s32(*)()) BounceBallBOffWall, GrabBallB);
+            DragOrThrowItem(item, 0x50, 0x50, 0x70, 0x1ec, 0x800, 4);
+            func_020aff08(item, item->mRadius, NULL, NULL,
+                          ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceBallBOffDog,
+                          BounceBallBOnFloor, NULL, (s32(*)()) BounceBallBOffWall, GrabBallB);
             return;
         case 1:
             UpdateBallBFlight(item);
@@ -192,13 +193,13 @@ void UpdateBallBState(struct ItemObject *item) {
         case 4:
             params = &paramsCopy;
             *params = gBallBHeldParams.mParams;
-            func_020b23f4(item, CollideBallB, params);
+            UpdateCaughtItem(item, CollideBallB, params);
             return;
         case 5:
-            func_020b2360(item, 0x1000);
+            UpdateDogHeldItem(item, 0x1000);
             return;
         case 8:
-            func_020b2274(item);
+            UpdatePenGrabbedItem(item);
             return;
         case 0:
         case 6:

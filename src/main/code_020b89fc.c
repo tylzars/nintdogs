@@ -145,10 +145,10 @@ void func_020b89fc(struct Unk020b89fc *a0, struct Unk021555f4 *a1) {
         v5 = a0->mUnk_34;
         switch (v5) {
             case 0x16:
-                func_020b3dac();
+                RandomizeItemView();
                 break;
             case 0x17:
-                func_020b4230();
+                RandomizeDogView();
                 break;
             case 0x18:
                 a0->mUnk_74 = 0;
@@ -204,109 +204,109 @@ void func_020b89fc(struct Unk020b89fc *a0, struct Unk021555f4 *a1) {
             break;
         case 4:
             GetCameraOrbitViewPos(&b112);
-            func_020b6964(&b48, &b112, func_020a5d54());
+            ComputeDogView4(&b48, &b112, func_020a5d54());
             break;
         case 5:
             GetCameraOrbitViewPos(&b124);
-            func_020b6740(&b48, &b124, func_020a5d54());
+            ComputeDogView5(&b48, &b124, func_020a5d54());
             break;
         case 6:
             GetCameraOrbitViewPos(&b136);
-            func_020b651c(&b48, &b136, func_020a5d54());
+            ComputeDogView6(&b48, &b136, func_020a5d54());
             break;
         case 7:
             GetCameraOrbitViewPos(&b148);
-            func_020b62f8(&b48, &b148, func_020a5d54());
+            ComputeDogView7(&b48, &b148, func_020a5d54());
             break;
         case 8:
             GetCameraOrbitViewPos(&b160);
-            func_020b60d4(&b48, &b160, func_020a5d54());
+            ComputeDogView8(&b48, &b160, func_020a5d54());
             break;
         case 9:
             GetCameraOrbitViewPos(&b172);
-            func_020b5eb0(&b48, &b172, func_020a5d54());
+            ComputeDogView9(&b48, &b172, func_020a5d54());
             break;
         case 0xa:
             GetCameraOrbitViewPos(&b184);
-            func_020b5c8c(&b48, &b184, func_020a5d54());
+            ComputeDogView10(&b48, &b184, func_020a5d54());
             break;
         case 0xb:
             GetCameraOrbitViewPos(&b196);
-            func_020b5a68(&b48, &b196, func_020a5d54());
+            ComputeDogView11(&b48, &b196, func_020a5d54());
             break;
         case 0xc:
             GetCameraOrbitViewPos(&b208);
-            func_020b5844(&b48, &b208, func_020a5d54());
+            ComputeDogView12(&b48, &b208, func_020a5d54());
             break;
         case 0xd:
             GetCameraOrbitViewPos(&b220);
-            func_020b5620(&b48, &b220, func_020a5d54());
+            ComputeDogView13(&b48, &b220, func_020a5d54());
             break;
         case 0xe:
             GetCameraOrbitViewPos(&b232);
-            func_020b53fc(&b48, &b232, func_020a5d54());
+            ComputeDogView14(&b48, &b232, func_020a5d54());
             break;
         case 0xf:
             GetCameraOrbitViewPos(&b244);
-            func_020b52f4(&b48, &b244, func_020a5d54());
+            ComputeDogView15(&b48, &b244, func_020a5d54());
             break;
         case 0x10:
             GetCameraOrbitViewPos(&b256);
-            func_020b4754(&b48, &b256);
+            ComputeFieldView(&b48, &b256);
             break;
         case 0x11:
             GetCameraOrbitViewPos(&b268);
-            func_020b450c(&b48, &b268, func_020a5fcc()->mUnk_00.mAspect);
+            ComputeAllDogsSizedView(&b48, &b268, func_020a5fcc()->mUnk_00.mAspect);
             break;
         case 0x12:
             GetCameraOrbitViewPos(&b280);
             v12 = func_020a5fcc()->mUnk_00.mAspect;
-            func_020b43d0(&b48, &b280, v12, func_020a5d54());
+            ComputeDogSizedView(&b48, &b280, v12, func_020a5d54());
             break;
         case 0x13:
             GetCameraOrbitViewPos(&b292);
-            func_020b4310(&b48, &b292, func_020a5d54());
+            ComputeDogView19(&b48, &b292, func_020a5d54());
             break;
         case 0x14:
             GetCameraOrbitViewPos(&b304);
-            func_020b4754(&b48, &b304);
+            ComputeFieldView(&b48, &b304);
             break;
         case 0x15:
             GetFieldControl(0);
             v15 = func_020b89fc_inline(data_02159e94->mUnk_7a);
             GetCameraOrbitViewPos(&b316);
-            func_020b47fc(&b48, &b316, v15);
+            ComputeItemView(&b48, &b316, v15);
             break;
         case 0x16:
             GetFieldControl(0);
             v18 = func_020b89fc_inline(data_02159e94->mUnk_7a);
             v19 = func_020a5fcc()->mUnk_00.mAspect;
-            func_020b3cd8(&b48, func_020a5d54(), v18, v19);
+            ComputeRandomItemView(&b48, func_020a5d54(), v18, v19);
             break;
         case 0x17:
-            func_020b410c(&b48, func_020a5d54());
+            ComputeRandomDogView(&b48, func_020a5d54());
             break;
         case 0x18:
             a0->mUnk_74 += 0x20;
-            func_020b2e1c(&b48, a0->mUnk_74);
+            ComputeCircleAcrossView(&b48, a0->mUnk_74);
             break;
         case 0x19:
             GetCameraOrbitViewPos(&b328);
             v20 = func_020a5fcc()->mUnk_00.mAspect;
-            func_020b3a08(&b48, &b328, v20, func_020a5d54());
+            ComputeDogSizedView2(&b48, &b328, v20, func_020a5d54());
             break;
         case 0x1a:
             GetCameraOrbitViewPos(&b340);
             v21 = func_020a5fcc()->mUnk_00.mAspect;
-            func_020b382c(&b48, &b340, v21, func_020a5d54());
+            ComputeDogSizedNearView(&b48, &b340, v21, func_020a5d54());
             break;
         case 0x1b:
             v24 = func_020b89fc_inline(data_02159e94->mUnk_7a);
-            func_020b3708(&b48, v24);
+            ComputeItemHeadingView(&b48, v24);
             break;
         case 0x1c:
             v27 = func_020b89fc_inline(data_02159e94->mUnk_7a);
-            func_020b35b4(&b48, v27);
+            ComputeItemFollowView(&b48, v27);
             break;
     }
     a0->mUnk_50--;

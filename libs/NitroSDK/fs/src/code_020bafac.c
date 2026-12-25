@@ -102,7 +102,7 @@ void func_020bb734(struct Unk020b89fc *a0) {
         switch (a0->mUnk_34) {
             case 2:
             case 3:
-                v2 = func_020b29bc(-1);
+                v2 = FindNextCameraDog(-1);
                 if (v2 != -1) {
                     PlayCommonSound(0x4f);
                     func_020b95d0(a0, 4, v2, 0);
@@ -110,7 +110,7 @@ void func_020bb734(struct Unk020b89fc *a0) {
                 }
                 break;
             case 4:
-                v2 = func_020b29bc(a0->mUnk_3e);
+                v2 = FindNextCameraDog(a0->mUnk_3e);
                 if (v2 == -1) {
                     PlayCommonSound(0x50);
                     v4 = func_020bb734_inline2();

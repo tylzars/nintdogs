@@ -27,215 +27,223 @@
 #include "itcm/code_01ff8058.h"
 #include "itcm/code_01ffab98.h"
 #include "main/code_020dbb00.h"
+#include "main/code_020b0180.h"
 
-s32 func_020b2a08(void) {
-    s16 v1;
-    void *v2;
+BOOL DoesAnyDogReact(void) {
+    s16 dogSlot;
+    void *dog;
 
-    for (v1 = 0; v1 < 3; v1++) {
-        v2 = GetDogObject(v1);
-        if (v2 != 0 && func_02034e8c(v2) != 0) {
-            return 1;
+    for (dogSlot = 0; dogSlot < 3; dogSlot++) {
+        dog = GetDogObject(dogSlot);
+        if (dog != NULL && func_02034e8c(dog) != 0) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_020b29bc(s32 a0) {
-    s32 v1;
-    void *v2;
+s32 FindNextCameraDog(s32 dogIndex) {
+    s32 next;
+    void *dog;
 
-    v1 = a0;
+    next = dogIndex;
     do {
-        v1 = (s16) (v1 + 1);
-        v2 = GetDogObject(v1);
-        if (v2 != 0 && GetDogCameraSkipBit(v2) == 0) {
-            return v1;
+        next = (s16) (next + 1);
+        dog = GetDogObject(next);
+        if (dog != NULL && GetDogCameraSkipBit(dog) == 0) {
+            return next;
         }
-    } while (v1 < 3);
+    } while (next < 3);
     return -1;
 }
 
-s32 func_020b2970(void) {
-    s16 v1;
-    void *v2;
+BOOL DoesAnyDogSignal1(void) {
+    s16 dogSlot;
+    void *dog;
 
-    for (v1 = 0; v1 < 3; v1++) {
-        v2 = GetDogObject(v1);
-        if (v2 != 0 && func_02027494(v2) == 1) {
-            return 1;
+    for (dogSlot = 0; dogSlot < 3; dogSlot++) {
+        dog = GetDogObject(dogSlot);
+        if (dog != NULL && func_02027494(dog) == 1) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_020b2924(void) {
-    s16 v1;
-    void *v2;
+s32 GetDogIndexWithSignal2(void) {
+    s16 dogSlot;
+    void *dog;
 
-    for (v1 = 0; v1 < 3; v1++) {
-        v2 = GetDogObject(v1);
-        if (v2 != 0 && func_02027494(v2) == 2) {
-            return v1;
-        }
-    }
-    return -1;
-}
-
-s32 func_020b28d8(void) {
-    s16 v1;
-    void *v2;
-
-    for (v1 = 0; v1 < 3; v1++) {
-        v2 = GetDogObject(v1);
-        if (v2 != 0 && IsDogUpState(v2) != 0) {
-            return v1;
+    for (dogSlot = 0; dogSlot < 3; dogSlot++) {
+        dog = GetDogObject(dogSlot);
+        if (dog != NULL && func_02027494(dog) == 2) {
+            return dogSlot;
         }
     }
     return -1;
 }
 
-s32 func_020b2874(void) {
-    s16 v1;
+s32 GetUpStateDogIndex(void) {
+    s16 dogSlot;
+    void *dog;
 
-    for (v1 = 0; v1 < 3; v1++) {
-        if (GetDogObject(v1) != 0 && (gFieldSetup->mUnk_20[v1].mUnk_00 & 4) != 0) {
-            return 1;
+    for (dogSlot = 0; dogSlot < 3; dogSlot++) {
+        dog = GetDogObject(dogSlot);
+        if (dog != NULL && IsDogUpState(dog) != 0) {
+            return dogSlot;
         }
     }
-    return 0;
+    return -1;
 }
 
-void func_020b27dc(struct ItemObject *a0) {
-    s32 v1;
-    void *v2;
+BOOL DoesAnyDogHaveSetupBit2(void) {
+    s16 dogSlot;
 
-    v1 = GetItemCameraDistance();
-    v2 = GetFieldControl(0);
-    GetPosAheadOfCamera(a0, &a0->mMotion.mPos, v1);
-    GetCameraFacingMtx(a0, &a0->mMotion.mRotation);
+    for (dogSlot = 0; dogSlot < 3; dogSlot++) {
+        if (GetDogObject(dogSlot) != NULL && (gFieldSetup->mUnk_20[dogSlot].mUnk_00 & 4) != 0) {
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+void HoldItemAheadOfCamera(struct ItemObject *item) {
+    s32 distance;
+    void *control;
+
+    distance = GetItemCameraDistance();
+    control = GetFieldControl(0);
+    GetPosAheadOfCamera(item, &item->mMotion.mPos, distance);
+    GetCameraFacingMtx(item, &item->mMotion.mRotation);
     if (gItemManager->mUnk_24 != 0) {
-        RequestItemFree(a0);
+        RequestItemFree(item);
         return;
     }
-    if (IsTouchPressedNear(v2, &a0->mMotion.mPos, a0->mHitRadius) == 0) {
+    if (IsTouchPressedNear(control, &item->mMotion.mPos, item->mHitRadius) == 0) {
         return;
     }
-    RequestItemDrag(a0);
-    PlayItemSound(&a0->mSound, 5);
+    RequestItemDrag(item);
+    PlayItemSound(&item->mSound, 5);
 }
 
-void func_020b2748(struct ItemObject *a0, s32 a1) {
-    void *v1;
+void HoldItemAheadAtDistance(struct ItemObject *item, s32 distance) {
+    void *control;
 
-    v1 = GetFieldControl(0);
-    GetPosAheadOfCamera(a0, &a0->mMotion.mPos, a1);
-    GetCameraFacingMtx(a0, &a0->mMotion.mRotation);
+    control = GetFieldControl(0);
+    GetPosAheadOfCamera(item, &item->mMotion.mPos, distance);
+    GetCameraFacingMtx(item, &item->mMotion.mRotation);
     if (gItemManager->mUnk_24 != 0) {
-        RequestItemFree(a0);
+        RequestItemFree(item);
         return;
     }
-    if (IsTouchPressedNear(v1, &a0->mMotion.mPos, a0->mHitRadius) == 0) {
+    if (IsTouchPressedNear(control, &item->mMotion.mPos, item->mHitRadius) == 0) {
         return;
     }
-    RequestItemDrag(a0);
-    PlayItemSound(&a0->mSound, 5);
+    RequestItemDrag(item);
+    PlayItemSound(&item->mSound, 5);
 }
 
-void func_020b26f0(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
-    func_020b257c(a0, a1, a2, a3, a4, a5, a6, GetItemCameraDistance());
+void DragOrThrowItem(void *item, s32 swipeXScale, s32 swipeYScale, s32 aheadScale, s32 viewScale, s32 maxSpeedY,
+                     s32 soundIndex) {
+    DragOrThrowItemAtDistance(item, swipeXScale, swipeYScale, aheadScale, viewScale, maxSpeedY, soundIndex,
+                              GetItemCameraDistance());
 }
 
-void func_020b257c(struct ItemObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
-    void *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    Vec3 b8;
-    Vec3 b20;
+// Drags the item with the pen and throws it when the pen lifts
+void DragOrThrowItemAtDistance(struct ItemObject *item, s32 swipeXScale, s32 swipeYScale, s32 aheadScale, s32 viewScale,
+                               s32 maxSpeedY, s32 soundIndex, s32 distance) {
+    void *control;
+    s32 viewX;
+    s32 viewZ;
+    s32 minSpeedY;
+    s32 sound;
+    Vec3 viewAxis;
+    Vec3 holdPos;
 
-    v1 = GetFieldControl(0);
-    GetPosAheadOfCamera(a0, &b20, a7);
-    GetTouchPointFacingCamera(v1, &a0->mMotion.mPos, &b20);
-    GetCameraFacingMtx(a0, &a0->mMotion.mRotation);
+    control = GetFieldControl(0);
+    GetPosAheadOfCamera(item, &holdPos, distance);
+    GetTouchPointFacingCamera(control, &item->mMotion.mPos, &holdPos);
+    GetCameraFacingMtx(item, &item->mMotion.mRotation);
     if ((data_02159e94->mUnk_82.mFlags & 1) != 0 && gItemManager->mUnk_24 == 0) {
         return;
     }
-    SetDragVelocity(v1, &a0->mMotion.mPos, a1, a2, a3, &a0->mMotion);
-    b8 = data_02159e94->mUnk_1c->mUnk_00.mForward;
-    v2 = b8.x;
-    a0->mMotion.mVelocity.x += MUL_FIXED12_ROUNDED(v2, a4);
-    v3 = b8.z;
-    a0->mMotion.mVelocity.z += MUL_FIXED12_ROUNDED(v3, a4);
-    if (a0->mMotion.mVelocity.y > a5) {
-        a0->mMotion.mVelocity.y = a5;
+    SetDragVelocity(control, &item->mMotion.mPos, swipeXScale, swipeYScale, aheadScale, &item->mMotion);
+    viewAxis = data_02159e94->mUnk_1c->mUnk_00.mForward;
+    viewX = viewAxis.x;
+    item->mMotion.mVelocity.x += MUL_FIXED12_ROUNDED(viewX, viewScale);
+    viewZ = viewAxis.z;
+    item->mMotion.mVelocity.z += MUL_FIXED12_ROUNDED(viewZ, viewScale);
+    if (item->mMotion.mVelocity.y > maxSpeedY) {
+        item->mMotion.mVelocity.y = maxSpeedY;
     }
-    v4 = -a5;
-    if (a0->mMotion.mVelocity.y < v4) {
-        a0->mMotion.mVelocity.y = v4;
+    minSpeedY = -maxSpeedY;
+    if (item->mMotion.mVelocity.y < minSpeedY) {
+        item->mMotion.mVelocity.y = minSpeedY;
     }
-    RequestItemFree(a0);
-    v5 = a6;
-    if (v5 >= 0) {
-        v5 = PlayItemSoundValue(&a0->mSound, a6, VEC_Mag(&a0->mMotion.mVelocity));
+    RequestItemFree(item);
+    sound = soundIndex;
+    if (sound >= 0) {
+        sound = PlayItemSoundValue(&item->mSound, soundIndex, VEC_Mag(&item->mMotion.mVelocity));
     }
-    SetAllDogOnceFlags(v5);
+    SetAllDogOnceFlags(sound);
 }
 
-void func_020b23f4(struct ItemObject *a0, void (*a1)(struct ItemObject *), struct ItemHeldParams *a2) {
-    void *v1;
+// Item being caught by a dog
+void UpdateCaughtItem(struct ItemObject *item, void (*step)(struct ItemObject *),
+                      struct ItemHeldParams *velocityScales) {
+    void *holder;
 
-    v1 = GetDogObject(a0->mStatus.mHolderIndex);
-    UpdateHeldItem(a0);
-    a1(a0);
-    if ((a0->mContactFlags & 7) != 0) {
-        SetItemBumpVelocity(a0, a2->mKnockShiftXZ, a2->mKnockShiftY, a2->mKnockAddY);
-        if (a0->mMotion.mVelocity.x > 0x99a) {
-            a0->mMotion.mVelocity.x = 0x99a;
+    holder = GetDogObject(item->mStatus.mHolderIndex);
+    UpdateHeldItem(item);
+    step(item);
+    if ((item->mContactFlags & 7) != 0) {
+        SetItemBumpVelocity(item, velocityScales->mKnockShiftXZ, velocityScales->mKnockShiftY,
+                            velocityScales->mKnockAddY);
+        if (item->mMotion.mVelocity.x > 0x99a) {
+            item->mMotion.mVelocity.x = 0x99a;
         }
-        if (a0->mMotion.mVelocity.y > 0x99a) {
-            a0->mMotion.mVelocity.y = 0x99a;
+        if (item->mMotion.mVelocity.y > 0x99a) {
+            item->mMotion.mVelocity.y = 0x99a;
         }
-        if (a0->mMotion.mVelocity.z > 0x99a) {
-            a0->mMotion.mVelocity.z = 0x99a;
+        if (item->mMotion.mVelocity.z > 0x99a) {
+            item->mMotion.mVelocity.z = 0x99a;
         }
-        if (a0->mMotion.mVelocity.x < -0x99a) {
-            a0->mMotion.mVelocity.x = -0x99a;
+        if (item->mMotion.mVelocity.x < -0x99a) {
+            item->mMotion.mVelocity.x = -0x99a;
         }
-        if (a0->mMotion.mVelocity.y < -0x99a) {
-            a0->mMotion.mVelocity.y = -0x99a;
+        if (item->mMotion.mVelocity.y < -0x99a) {
+            item->mMotion.mVelocity.y = -0x99a;
         }
-        if (a0->mMotion.mVelocity.z < -0x99a) {
-            a0->mMotion.mVelocity.z = -0x99a;
+        if (item->mMotion.mVelocity.z < -0x99a) {
+            item->mMotion.mVelocity.z = -0x99a;
         }
         return;
     }
-    if (GetDogKeepsGripBit(v1) != 0) {
+    if (GetDogKeepsGripBit(holder) != 0) {
         return;
     }
-    if (func_02033eb8(v1) != 0) {
-        RequestItemDogHold(a0);
+    if (func_02033eb8(holder) != 0) {
+        RequestItemDogHold(item);
         return;
     }
-    SetItemReleaseVelocity(a0, a2->mDropShiftXZ, a2->mDropShiftY, a2->mDropAddY);
-    if (a0->mMotion.mVelocity.x > 0x99a) {
-        a0->mMotion.mVelocity.x = 0x99a;
+    SetItemReleaseVelocity(item, velocityScales->mDropShiftXZ, velocityScales->mDropShiftY, velocityScales->mDropAddY);
+    if (item->mMotion.mVelocity.x > 0x99a) {
+        item->mMotion.mVelocity.x = 0x99a;
     }
-    if (a0->mMotion.mVelocity.y > 0x99a) {
-        a0->mMotion.mVelocity.y = 0x99a;
+    if (item->mMotion.mVelocity.y > 0x99a) {
+        item->mMotion.mVelocity.y = 0x99a;
     }
-    if (a0->mMotion.mVelocity.z > 0x99a) {
-        a0->mMotion.mVelocity.z = 0x99a;
+    if (item->mMotion.mVelocity.z > 0x99a) {
+        item->mMotion.mVelocity.z = 0x99a;
     }
-    if (a0->mMotion.mVelocity.x < -0x99a) {
-        a0->mMotion.mVelocity.x = -0x99a;
+    if (item->mMotion.mVelocity.x < -0x99a) {
+        item->mMotion.mVelocity.x = -0x99a;
     }
-    if (a0->mMotion.mVelocity.y < -0x99a) {
-        a0->mMotion.mVelocity.y = -0x99a;
+    if (item->mMotion.mVelocity.y < -0x99a) {
+        item->mMotion.mVelocity.y = -0x99a;
     }
-    if (a0->mMotion.mVelocity.z < -0x99a) {
-        a0->mMotion.mVelocity.z = -0x99a;
+    if (item->mMotion.mVelocity.z < -0x99a) {
+        item->mMotion.mVelocity.z = -0x99a;
     }
-    RequestItemFree(a0);
+    RequestItemFree(item);
 }

@@ -272,7 +272,7 @@ void BounceCarOffDog(struct ItemObject *item, Vec3 *push) {
                                item->mMotion.mRotation.mRows[2].z);
                 if (impact >= 0x19a) {
                     if (impact < 0x333) {
-                        func_020b19f8(item, dog, 2);
+                        RequestDogHitEvent(item, dog, 2);
                         work->mSpinTimer = 0x19;
                         if ((item->mMotion.mPos.x & 1) == 0) {
                             work->mSpinTurn = 0x4cd;
@@ -282,7 +282,7 @@ void BounceCarOffDog(struct ItemObject *item, Vec3 *push) {
                         PlayItemSound(&item->mSound, 0xa);
                         work->mUnk_38 = 0xa;
                     } else if (impact < 0x59a) {
-                        func_020b19f8(item, dog, 3);
+                        RequestDogHitEvent(item, dog, 3);
                         work->mSpinTimer = 0x32;
                         if ((item->mMotion.mPos.x & 1) == 0) {
                             work->mSpinTurn = 0x800;
@@ -292,7 +292,7 @@ void BounceCarOffDog(struct ItemObject *item, Vec3 *push) {
                         PlayItemSound(&item->mSound, 9);
                         work->mUnk_38 = 9;
                     } else {
-                        func_020b19f8(item, dog, 4);
+                        RequestDogHitEvent(item, dog, 4);
                         work->mSpinTimer = 0x50;
                         if ((item->mMotion.mPos.x & 1) == 0) {
                             work->mSpinTurn = 0xccd;
@@ -322,7 +322,7 @@ void BounceCarOffWall(struct ItemObject *item, Vec3 *push) {
     Vec3 motion;
 
     work = item->mWork;
-    func_020b103c(item, push, 0x333, 0);
+    BounceItemOffWall(item, push, 0x333, 0);
     speed = work->mSpeed;
     work->mSpeed = speed - (speed >> 4);
     motion = item->mMotion.mPos;

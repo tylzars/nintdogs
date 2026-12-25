@@ -64,12 +64,13 @@ void UpdateBallState(struct ItemObject *item) {
     state = item->mStatus.mState;
     switch (state) {
         case 2:
-            func_020b27dc(item);
+            HoldItemAheadOfCamera(item);
             return;
         case 3:
-            func_020b26f0(item, 0x50, 0x50, 0x70, 0x1ec, 0x800, 4);
-            func_020aff08(item, item->mRadius, NULL, NULL, func_020b1d6c(item->mStatus.mActiveFrames, item->mRadius),
-                          func_021143d8, func_02114374, NULL, (s32(*)()) func_02114360, func_02114354);
+            DragOrThrowItem(item, 0x50, 0x50, 0x70, 0x1ec, 0x800, 4);
+            func_020aff08(item, item->mRadius, NULL, NULL,
+                          ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), func_021143d8,
+                          func_02114374, NULL, (s32(*)()) func_02114360, func_02114354);
             return;
         case 1:
             func_02114208(item);
@@ -77,13 +78,13 @@ void UpdateBallState(struct ItemObject *item) {
         case 4:
             heldParamsPtr = &heldParams;
             *heldParamsPtr = data_0214a200.mUnk_00;
-            func_020b23f4(item, func_02114198, heldParamsPtr);
+            UpdateCaughtItem(item, func_02114198, heldParamsPtr);
             return;
         case 5:
-            func_020b2360(item, 0x1000);
+            UpdateDogHeldItem(item, 0x1000);
             return;
         case 8:
-            func_020b2274(item);
+            UpdatePenGrabbedItem(item);
             return;
         case 0:
         case 6:

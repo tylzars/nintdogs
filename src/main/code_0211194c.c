@@ -120,19 +120,19 @@ void EnterTreatState(struct ItemObject *item) {
 
 void BounceTreatOffDog(struct ItemObject *item, Vec3 *pushVec) {
     struct Unk0210d688 *v1 = item->mWork;
-    func_020b15c0(item, pushVec, v1->mUnk_00->mUnk_00[3]);
+    BounceItemOffDog(item, pushVec, v1->mUnk_00->mUnk_00[3]);
 }
 
 void BounceTreatOnFloor(struct ItemObject *item, Vec3 *pushVec, struct Unk020b114cB *rotation) {
     struct Unk0214a3d0 *params;
 
     params = GetItemPhysicsWork_inline(item)->mUnk_00;
-    func_020b114c(item, pushVec, rotation, params->mUnk_00[1], params->mUnk_00[4], 0);
+    BounceAndSettleItem(item, pushVec, rotation, params->mUnk_00[1], params->mUnk_00[4], 0);
 }
 
 void BounceTreatOffWall(struct ItemObject *item, Vec3 *pushVec) {
     struct Unk0214a3d0 **v1 = item->mWork;
-    func_020b103c(item, pushVec, (*v1)->mUnk_00[2], 0);
+    BounceItemOffWall(item, pushVec, (*v1)->mUnk_00[2], 0);
 }
 
 // gives the treat to a dog that accepts it and removes the item
@@ -194,7 +194,7 @@ void UpdateTreatFlight(struct ItemObject *item) {
     item->mMotion.mRotation.mRows[2].y = look.y;
     item->mMotion.mRotation.mRows[2].z = look.z;
     func_020aff08(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
-                  func_020b1d6c(item->mStatus.mActiveFrames, item->mRadius), BounceTreatOffDog, NULL,
+                  ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceTreatOffDog, NULL,
                   BounceTreatOnFloor, (s32(*)()) BounceTreatOffWall, FeedTreatToDog);
 }
 
@@ -209,15 +209,15 @@ void UpdateTreatState(struct ItemObject *item) {
             UpdateTreatFlight(item);
             break;
         case 2:
-            func_020b27dc(item);
+            HoldItemAheadOfCamera(item);
             break;
         case 3:
             work = item->mWork;
             params = work->mUnk_00;
-            func_020b26f0(item, params->mUnk_30[6], params->mUnk_30[7], params->mUnk_30[8], params->mUnk_30[9],
-                          params->mUnk_30[10], 4);
+            DragOrThrowItem(item, params->mUnk_30[6], params->mUnk_30[7], params->mUnk_30[8], params->mUnk_30[9],
+                            params->mUnk_30[10], 4);
             func_020aff08(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
-                          func_020b1d6c(item->mStatus.mActiveFrames, item->mRadius), BounceTreatOffDog, NULL,
+                          ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceTreatOffDog, NULL,
                           BounceTreatOnFloor, (s32(*)()) BounceTreatOffWall, FeedTreatToDog);
             break;
         case 0:

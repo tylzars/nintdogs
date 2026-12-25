@@ -61,7 +61,7 @@ void func_020c2028(struct Unk020b89fc *a0) {
     s32 v1;
     Vec3 b0;
 
-    v1 = func_020b29bc(-1);
+    v1 = FindNextCameraDog(-1);
     if (v1 == -1) {
         func_020b95d0(a0, 2, -1, 0);
         return;
@@ -79,7 +79,7 @@ void func_020c2028(struct Unk020b89fc *a0) {
 }
 
 void func_020c1fe4(struct Unk020b89fc *a0) {
-    func_020b95d0(a0, 4, func_020b29bc(-1), 0);
+    func_020b95d0(a0, 4, FindNextCameraDog(-1), 0);
     func_020b95c4(a0);
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
     a0->mUnk_6c = 1;
@@ -136,11 +136,11 @@ void func_020c1e9c(void) {}
 void func_020c1e3c(void *a0, struct Unk021555f4 *a1) {
     s32 v1;
 
-    v1 = func_020b29bc(-1);
+    v1 = FindNextCameraDog(-1);
     if (func_020a5dcc() == 0x11) {
-        func_020b300c(a0, v1);
+        ComputeDogFrontView(a0, v1);
     } else if (func_020a5dcc() == 0x12) {
-        func_020b2ea8(a0, v1);
+        ComputeFixedEyeDogView(a0, v1);
     }
     func_020ba364(a0, a1);
 }
@@ -169,11 +169,11 @@ void func_020c1d04(struct Unk020ba16cB *a0, struct Unk021555f4 *a1) {
     struct Unk020b8774B b8;
     Vec3 b48;
 
-    v1 = func_020b29bc(-1);
+    v1 = FindNextCameraDog(-1);
     GetDogObject(v1);
     switch (a0->mUnk_28) {
         case 0:
-            func_020b31c4(&b8, v1);
+            ComputeWalkDogView(&b8, v1);
             func_020ba16c(&a0->mUnk_00, &a0->mUnk_00, &b8, 0x100, 0x100, 0x80);
             break;
         case 1:
@@ -183,7 +183,7 @@ void func_020c1d04(struct Unk020ba16cB *a0, struct Unk021555f4 *a1) {
             b48.x = 0;
             b48.y = 0x3000;
             b48.z = v2;
-            func_020b43d0(&b8, &b48, func_020a5fcc()->mUnk_00.mAspect, v1);
+            ComputeDogSizedView(&b8, &b48, func_020a5fcc()->mUnk_00.mAspect, v1);
             func_020ba16c(&a0->mUnk_00, &a0->mUnk_00, &b8, 0x80, 0x80, 0x40);
             break;
     }
