@@ -10,59 +10,52 @@
 #include "main/code_020dc7dc.h"
 
 // From the far end, keeps each free point 99..100 percent of a link from the next.
-void ConstrainChainFromEnd(struct PointChain *rope) {
+void ConstrainChainFromEnd(struct PointChain *chain) {
     s32 i;
-    s32 maxLength;
-    s32 minLength;
+    s32 spacing;
+    s32 minSpacing;
     s32 length;
     Vec3 *point;
     Vec3 *nextPoint;
-    Vec3 link;
+    Vec3 delta;
 
-    for (i = rope->mPointCount - 2; i >= 0; i--) {
-        if (rope->mPinned[i] == 1) {
+    for (i = chain->mPointCount - 2; i >= 0; i--) {
+        if (chain->mPinned[i] == TRUE) {
             continue;
         }
-        maxLength = rope->mSegmentLength;
-        minLength = rope->mSegmentLength * 99 / 100;
-        point = (Vec3 *) ((u8 *) rope->mPositions + i * (s32) sizeof(Vec3));
-        nextPoint = (Vec3 *) ((u8 *) rope->mPositions + (i + 1) * (s32) sizeof(Vec3));
-        VEC_Subtract(point, nextPoint, &link);
-        length = VEC_Mag(&link);
-        if (length > maxLength) {
-            length = FX_Div(maxLength, length);
-            link.x = MUL_FIXED12_ROUNDED(link.x, length);
-            link.y = MUL_FIXED12_ROUNDED(link.y, length);
-            link.z = MUL_FIXED12_ROUNDED(link.z, length);
-            VEC_Add(nextPoint, &link, point);
-        } else if (length < minLength) {
-            length = FX_Div(minLength, length);
-            link.x = MUL_FIXED12_ROUNDED(link.x, length);
-            link.y = MUL_FIXED12_ROUNDED(link.y, length);
-            link.z = MUL_FIXED12_ROUNDED(link.z, length);
-            VEC_Add(nextPoint, &link, point);
+        spacing = chain->mSegmentLength;
+        minSpacing = chain->mSegmentLength * 99 / 100;
+        point = (Vec3 *) ((u8 *) chain->mPositions + i * (s32) sizeof(Vec3));
+        nextPoint = (Vec3 *) ((u8 *) chain->mPositions + (i + 1) * (s32) sizeof(Vec3));
+        VEC_Subtract(point, nextPoint, &delta);
+        length = VEC_Mag(&delta);
+        if (length > spacing) {
+            length = FX_Div(spacing, length);
+            ScaleChainVector_inline(&delta, length);
+            VEC_Add(nextPoint, &delta, point);
+        } else if (length < minSpacing) {
+            length = FX_Div(minSpacing, length);
+            ScaleChainVector_inline(&delta, length);
+            VEC_Add(nextPoint, &delta, point);
         }
     }
 }
 
-void SolveChainConstraints(struct PointChain *rope) {
-    s32 order;
-
-    order = rope->mAnchorMode;
-    switch (order) {
+void SolveChainConstraints(struct PointChain *chain) {
+    switch (chain->mAnchorMode) {
         case CHAIN_ANCHOR_START:
-            ConstrainChainFromStart(rope);
+            ConstrainChainFromStart(chain);
             return;
         case CHAIN_ANCHOR_END:
-            ConstrainChainFromEnd(rope);
+            ConstrainChainFromEnd(chain);
             return;
         case CHAIN_ANCHOR_BOTH:
-            ConstrainChainFromStart(rope);
-            ConstrainChainFromEnd(rope);
+            ConstrainChainFromStart(chain);
+            ConstrainChainFromEnd(chain);
             return;
         case CHAIN_ANCHOR_BOTH_END_FIRST:
-            ConstrainChainFromEnd(rope);
-            ConstrainChainFromStart(rope);
+            ConstrainChainFromEnd(chain);
+            ConstrainChainFromStart(chain);
             return;
         default:
             return;
@@ -75,13 +68,11 @@ void InitItemCamera(struct ItemCamera *itemCamera) {
 
 void UpdateItemCamera(struct ItemCamera *itemCamera, struct FieldCamera *fieldCamera) {
     struct ItemObject *item;
-    s32 state;
     struct CameraView goal;
 
     GetFieldControl(0);
     item = GetItemOrNull_inline2(gFieldControl->mItemIndex);
-    state = itemCamera->mState;
-    switch (state) {
+    switch (itemCamera->mState) {
         default:
             return;
         case 0:
@@ -102,6 +93,6 @@ void UpdateItemCamera(struct ItemCamera *itemCamera, struct FieldCamera *fieldCa
     }
 }
 
-void PrintItemCameraDebug(void *itemCamera, s32 line) {
-    PrintCameraViewDebug(itemCamera, (line + 2) & 0xff);
+void PrintItemCameraDebug(struct ItemCamera *itemCamera, s32 line) {
+    PrintCameraViewDebug(&itemCamera->mView, (line + 2) & 0xff);
 }

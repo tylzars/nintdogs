@@ -3,10 +3,10 @@
 
 struct WirelessLinkWork *gWirelessLink;
 
-void InitWirelessLink(s32 *heap, const ParentParameter *parentParam) {
+void InitWirelessLink(void *heap, const ParentParameter *parentParam) {
     struct WirelessLinkWork *link;
     s32 sendSize;
-    s32 childSize;
+    s32 childSendSize;
     u32 recvSize;
     u32 childRecvSize;
 
@@ -19,9 +19,9 @@ void InitWirelessLink(s32 *heap, const ParentParameter *parentParam) {
     gWirelessLink->mEventCallback = NULL;
     gWirelessLink->mScanCallback = NULL;
     sendSize = (parentParam->mParentMaxSize + 0x23) & ~0x1f;
-    childSize = (parentParam->mChildMaxSize + 0x21) & ~0x1f;
-    if (sendSize <= childSize) {
-        sendSize = childSize;
+    childSendSize = (parentParam->mChildMaxSize + 0x21) & ~0x1f;
+    if (sendSize <= childSendSize) {
+        sendSize = childSendSize;
     }
     gWirelessLink->mSendSize = sendSize;
     gWirelessLink->mSendBuffer = HeapAllocAligned(heap, gWirelessLink->mSendSize, 0x20);

@@ -11,6 +11,8 @@
 
 struct OamEntry;
 
+#define OAM_BUFFER_CLEAR_VALUE 0xc0
+
 struct EaseFunctions {
     /* 0 */ s32 (*mLinear)(s32);
     /* 4 */ s32 (*mSineIn)(s32);
@@ -59,7 +61,7 @@ struct DebugMonitor {
     /* 1e */ u16 mUnk_1e;
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 *mCallbacks;
+    /* 28 */ void (**mCallbacks)();
     /* 2c */ s32 mEntries;
     /* 30 */ struct DebugMonitorGroup *mGroups;
     /* 34 */ s32 mUnk_34;
@@ -72,13 +74,13 @@ struct DebugMonitorParams {
 };
 
 struct HeapGroupTag {
-    /* 0 */ void *mName;
+    /* 0 */ u8 *mName;
     /* 4 */ u16 mGroupId;
     /* 6 */ u16 mUnk_06;
 };
 
 struct NoneTagEntry {
-    /* 00 */ void *mName;
+    /* 00 */ u8 *mName;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
@@ -137,6 +139,6 @@ static inline void ResetOamBuffer_inline(struct OamBuffer *buffer) {
     vu32 fillValue;
 
     buffer->mEntryCount = 0;
-    fillValue = 0xc0;
+    fillValue = OAM_BUFFER_CLEAR_VALUE;
     MIi_CpuClear32(fillValue, buffer->mEntries, buffer->mMaxEntries << 3);
 }

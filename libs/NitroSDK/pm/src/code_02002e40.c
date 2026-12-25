@@ -26,8 +26,6 @@
 #include "rom_archive_init_and_callbacks.h"
 #include "system_startup_init_calls.h"
 
-enum DisplayRegisterField { DISPLAY_REGISTER_FIELD_0, DISPLAY_REGISTER_FIELD_1 };
-
 #define HEAP_CALL_NO_OVERLAY -1
 const u16 gExceptionScreenKeys[10] = {0x40, 0x80, 0x20, 0x10, 0x400, 2, 0x800, 1, 0x200, 0x100};
 struct HeapCall *gCurrentHeapCall;
@@ -35,17 +33,15 @@ struct StartupMemory gStartupMemory;
 
 // Exception handler: waits for a key sequence, then shows the registers and stops.
 void RunExceptionScreen(struct ExceptionContext *context) {
-    s32 sequenceDone;
+    BOOL sequenceDone;
     s32 matchCount;
-    s32 resetValue;
     s32 pressed;
     s32 key;
     s32 registerIndex;
     s32 column;
 
     sequenceDone = FALSE;
-    matchCount = sequenceDone;
-    resetValue = sequenceDone;
+    matchCount = 0;
     while (!sequenceDone) {
         ReadKeysIntoKeyState();
         pressed = gKeyState.mPressed;
@@ -57,7 +53,7 @@ void RunExceptionScreen(struct ExceptionContext *context) {
                     sequenceDone = TRUE;
                 }
             } else {
-                matchCount = resetValue;
+                matchCount = 0;
             }
         }
         OS_WaitIrq(TRUE, 1);
@@ -148,7 +144,7 @@ void InitStartup(void) {
         gStartupMemory.mArena4RootHeap = NNS_FndCreateExpHeapEx(OS_GetArenaLo(4), arenaSize, 1);
     }
     InitHeapCall(&gStartupMemory.mRootHeapCall, NULL);
-    gStartupMemory.mRootHeapCall.mName = (s32) "MainProc";
+    gStartupMemory.mRootHeapCall.mName = "MainProc";
     ResetKeyState();
 }
 
@@ -165,8 +161,8 @@ NNSFndHeapHandle GetArena4RootHeap(void) {
     return gStartupMemory.mArena4RootHeap;
 }
 
-void InitHeapCall(struct HeapCall *call, s32 (*func)()) {
-    call->mName = 0;
+static inline void InitHeapCall_inline(struct HeapCall *call, s32 (*func)()) {
+    call->mName = NULL;
     call->mFunc = func;
     call->mHeap = NULL;
     call->mArena4Heap = NULL;
@@ -175,14 +171,12 @@ void InitHeapCall(struct HeapCall *call, s32 (*func)()) {
     call->mOverlayId = HEAP_CALL_NO_OVERLAY;
 }
 
+void InitHeapCall(struct HeapCall *call, s32 (*func)()) {
+    InitHeapCall_inline(call, func);
+}
+
 void InitOverlayHeapCall(struct HeapCall *call, s32 (*func)(), s32 overlayId) {
-    call->mName = 0;
-    call->mFunc = func;
-    call->mHeap = NULL;
-    call->mArena4Heap = NULL;
-    call->mThirdHeap = NULL;
-    call->mParent = NULL;
-    call->mOverlayId = HEAP_CALL_NO_OVERLAY;
+    InitHeapCall_inline(call, func);
     call->mOverlayId = overlayId;
 }
 
@@ -191,18 +185,14 @@ void SetHeapCallFunc(struct HeapCall *call, s32 (*func)()) {
 }
 
 // Runs a call with child heaps of its own, and its overlay, if it has one, loaded around it.
-s32 RunHeapCall(void *callPtr, void *argument) {
-    struct HeapCall *call;
+s32 RunHeapCall(struct HeapCall *call, void *argument) {
     struct HeapCall *parent;
     void *outerHeap;
     void *outerArena4Heap;
     void *outerThirdHeap;
     s32 overlayId;
     s32 result;
-    void *arena4Heap;
-    void *thirdHeap;
 
-    call = callPtr;
     call->mParent = gCurrentHeapCall;
     parent = call->mParent;
     if (parent != NULL) {
@@ -237,14 +227,12 @@ s32 RunHeapCall(void *callPtr, void *argument) {
     gCurrentHeapCall = call->mParent;
     HeapDestroy(call->mHeap);
     call->mHeap = NULL;
-    arena4Heap = call->mArena4Heap;
-    if (arena4Heap != NULL) {
-        HeapDestroy(arena4Heap);
+    if (call->mArena4Heap != NULL) {
+        HeapDestroy(call->mArena4Heap);
         call->mArena4Heap = NULL;
     }
-    thirdHeap = call->mThirdHeap;
-    if (thirdHeap != NULL) {
-        HeapDestroy(thirdHeap);
+    if (call->mThirdHeap != NULL) {
+        HeapDestroy(call->mThirdHeap);
         call->mThirdHeap = NULL;
     }
     return result;

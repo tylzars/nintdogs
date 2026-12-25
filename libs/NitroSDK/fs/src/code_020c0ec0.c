@@ -114,18 +114,12 @@ s32 GetBlockP2pStatus(void) {
 
 BOOL IsPictoChatTimerActive(void) {
     struct BlockP2pWork *work;
-    BOOL isActive;
 
     work = gBlockP2p;
     if (work == NULL) {
         return FALSE;
     }
-    if (work->mPictoChatTimer > 0) {
-        isActive = TRUE;
-    } else {
-        isActive = FALSE;
-    }
-    return isActive;
+    return work->mPictoChatTimer > 0;
 }
 
 BOOL IsBlockP2pParent(void) {
@@ -138,7 +132,7 @@ BOOL IsBlockP2pChild(void) {
 
 BOOL StartBlockP2pTransfer(void) {
     struct BlockP2pWork *work;
-    s32 isStarted;
+    BOOL isStarted;
 
     if (!IsWirelessLinkConnected()) {
         return FALSE;
@@ -148,7 +142,7 @@ BOOL StartBlockP2pTransfer(void) {
         return FALSE;
     }
     if (TryRequestBlockCount(work->mTargetMask, (u32) ReceiveBlockP2pMessage)) {
-        isStarted = 1;
+        isStarted = TRUE;
         gBlockP2p->mRequestState = isStarted;
     } else {
         isStarted = FALSE;
@@ -377,7 +371,7 @@ u8 PrintBlockP2pParentData(u8 line) {
     if (WBT_GetCurrentDownloadProgress(BLOCK_ID, WBT_AidbitmapToAid(gBlockP2p->mTargetMask), &first, &second)) {
         line++;
     }
-    line += 1;
+    line++;
     for (i = 0; i < 0x10; i++) {
         if (gBlockP2p->mDataBuffers[i] != NULL) {
             for (j = 0; j < 0xa; j++) {

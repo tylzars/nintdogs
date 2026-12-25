@@ -11,7 +11,6 @@
 #include "code_0200615c.h"
 
 #define DOG_CAMERA_IDLE_FRAME_COUNT 0x4b0
-#define DOG_CAMERA_VIEW_FRAME_COUNT 0x4b0
 static inline void ResetDogCameraIdle_inline(struct DogCamera *camera) {
     struct DogCameraIdle *idle = &camera->mIdle;
 
@@ -25,20 +24,7 @@ void RequestItemCategory12Camera(struct DogCamera *camera) {
 }
 
 void UpdateItemCategory12Camera(struct DogCamera *camera) {
-    SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
-    if (camera->mState == DOG_CAMERA_STATE_ALL_DOGS) {
-        RequestDogCameraState(camera, DOG_CAMERA_STATE_DOGS_AND_ITEM, -1, CAMERA_BLEND_DEFAULT);
-    }
-    if ((u16) (gKeyState.mPressed & KEY_L) == 0) {
-        return;
-    }
-    if (camera->mState == DOG_CAMERA_STATE_DOGS_AND_ITEM) {
-        RequestDogCameraState(camera, DOG_CAMERA_STATE_ITEM_HEADING, -1, CAMERA_BLEND_DEFAULT);
-        RequestDogCameraCut(camera);
-    } else if (camera->mState == DOG_CAMERA_STATE_ITEM_HEADING) {
-        RequestDogCameraState(camera, DOG_CAMERA_STATE_DOGS_AND_ITEM, -1, CAMERA_BLEND_DEFAULT);
-        RequestDogCameraCut(camera);
-    }
+    UpdateItemCategory12Camera_inline(camera);
 }
 
 void RequestItemCategory11Camera(struct DogCamera *camera) {
@@ -47,20 +33,7 @@ void RequestItemCategory11Camera(struct DogCamera *camera) {
 }
 
 void UpdateItemCategory11Camera(struct DogCamera *camera) {
-    SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
-    if (camera->mState == DOG_CAMERA_STATE_ALL_DOGS) {
-        RequestDogCameraState(camera, DOG_CAMERA_STATE_ITEM, -1, CAMERA_BLEND_DEFAULT);
-    }
-    if ((u16) (gKeyState.mPressed & KEY_L) == 0) {
-        return;
-    }
-    if (camera->mState == DOG_CAMERA_STATE_ITEM) {
-        RequestDogCameraState(camera, DOG_CAMERA_STATE_ITEM_FOLLOW, -1, CAMERA_BLEND_DEFAULT);
-        RequestDogCameraCut(camera);
-    } else if (camera->mState == DOG_CAMERA_STATE_ITEM_FOLLOW) {
-        RequestDogCameraState(camera, DOG_CAMERA_STATE_ITEM, -1, CAMERA_BLEND_DEFAULT);
-        RequestDogCameraCut(camera);
-    }
+    UpdateItemCategory11Camera_inline(camera);
 }
 
 void ResetDogCameraIdle(struct DogCamera *camera) {
@@ -71,7 +44,8 @@ static inline s32 GetDefaultCameraState_inline(void) {
     s32 category;
 
     category = GetItemCategory(gFieldControl->mItemId);
-    return ((category == 0 || category == 1) && IsAnyItemInUse()) ? DOG_CAMERA_STATE_DOGS_AND_ITEM : DOG_CAMERA_STATE_ALL_DOGS;
+    return ((category == 0 || category == 1) && IsAnyItemInUse()) ? DOG_CAMERA_STATE_DOGS_AND_ITEM
+                                                                  : DOG_CAMERA_STATE_ALL_DOGS;
 }
 
 static inline void SetDogCameraIdle_inline(struct DogCamera *camera) {
@@ -114,7 +88,8 @@ void UpdateDogCameraActive(struct DogCamera *camera) {
                 break;
         }
     }
-    if ((u16) (gKeyState.mPressed & KEY_MASK_ALL) != 0 || gFieldControl->mHeardIndex != FIELD_HEARD_NONE || camera->mDogIndex != -1) {
+    if ((u16) (gKeyState.mPressed & KEY_MASK_ALL) != 0 || gFieldControl->mHeardIndex != FIELD_HEARD_NONE ||
+        camera->mDogIndex != -1) {
         idle->mIdleTimer = DOG_CAMERA_IDLE_FRAME_COUNT;
     }
     idle->mIdleTimer--;
@@ -126,8 +101,6 @@ void UpdateDogCameraActive(struct DogCamera *camera) {
 void UpdateDogCameraIdle(struct DogCamera *camera) {
     struct DogCameraIdle *idle;
     s32 random;
-    s32 minHeight;
-    s32 heightSum;
     s32 state;
     s32 nextState;
 
@@ -140,9 +113,7 @@ void UpdateDogCameraIdle(struct DogCamera *camera) {
         if (random < 0x2aaa) {
             SetCameraOrbitHeight(GetCameraOrbitMinHeight());
         } else if (random < 0x3fff) {
-            minHeight = GetCameraOrbitMinHeight();
-            heightSum = minHeight + GetCameraOrbitMaxHeight();
-            SetCameraOrbitHeight(heightSum / 2);
+            SetCameraOrbitHeight((GetCameraOrbitMinHeight() + GetCameraOrbitMaxHeight()) / 2);
         } else {
             SetCameraOrbitHeight(GetCameraOrbitMaxHeight());
         }

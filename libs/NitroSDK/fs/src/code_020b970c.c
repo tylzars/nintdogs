@@ -11,9 +11,9 @@
 
 // Camera path editor: nothing in the game stores its path, or a command other than -1.
 s32 gCameraEditCommand = -1;
-s32 gCameraEditFastMove = 1;
+BOOL gCameraEditFastMove = TRUE;
 struct CameraPathKey gCameraEditKey = {{{0, 0, 0x1000}, {0, 0, 0}, {0, 0x1000, 0}, 0x1e000}, 0x3c};
-s32 gCameraEditPlaying;
+BOOL gCameraEditPlaying;
 struct CameraPath *gCameraEditPath;
 struct CameraEditOrbit gCameraEditOrbit;
 
@@ -85,31 +85,31 @@ void UpdateCameraEditOrbit(struct CameraPath *path, struct FieldCamera *fieldCam
         }
     } else {
         if ((u16) (keys & KEY_LEFT) != 0) {
-            orbit->mPitch.mYaw -= angleStep;
+            orbit->mAngles.mYaw -= angleStep;
         }
         if ((u16) (gKeyState.mDown & KEY_RIGHT) != 0) {
-            orbit->mPitch.mYaw += angleStep;
+            orbit->mAngles.mYaw += angleStep;
         }
         if ((u16) (gKeyState.mDown & KEY_DOWN) != 0) {
-            orbit->mPitch.mPitch -= angleStep;
+            orbit->mAngles.mPitch -= angleStep;
         }
         if ((u16) (gKeyState.mDown & KEY_UP) != 0) {
-            orbit->mPitch.mPitch += angleStep;
+            orbit->mAngles.mPitch += angleStep;
         }
         if ((u16) (gKeyState.mDown & KEY_X) != 0) {
-            orbit->mPitch.mDistance -= distanceStep;
+            orbit->mAngles.mDistance -= distanceStep;
         }
         if ((u16) (gKeyState.mDown & KEY_Y) != 0) {
-            orbit->mPitch.mDistance += distanceStep;
+            orbit->mAngles.mDistance += distanceStep;
         }
-        if (orbit->mPitch.mDistance <= 0x1000) {
-            orbit->mPitch.mDistance = 0x1000;
+        if (orbit->mAngles.mDistance <= 0x1000) {
+            orbit->mAngles.mDistance = 0x1000;
         }
-        pitch = orbit->mPitch.mPitch;
+        pitch = orbit->mAngles.mPitch;
         if (pitch > 0x3f00 && pitch <= 0x8000) {
-            orbit->mPitch.mPitch = 0x3f00;
+            orbit->mAngles.mPitch = 0x3f00;
         } else if (pitch < 0xc100 && pitch > 0x8000) {
-            orbit->mPitch.mPitch = 0xc100;
+            orbit->mAngles.mPitch = 0xc100;
         }
     }
     if (NormalizeVecUnlessTiny_inline(&orbit->mUp) == 0) {
@@ -122,8 +122,7 @@ void UpdateCameraEditOrbit(struct CameraPath *path, struct FieldCamera *fieldCam
 }
 
 void UpdateCameraPathEditor(struct CameraPath *path, struct FieldCamera *fieldCamera) {
-    s32 changed;
-    s32 command;
+    BOOL changed;
     struct CameraPath *addPath;
     struct CameraPath *afterPath;
     struct CameraPathData *afterData;
@@ -142,9 +141,8 @@ void UpdateCameraPathEditor(struct CameraPath *path, struct FieldCamera *fieldCa
     struct CameraPathKey shownKey;
     struct CameraPathKey endKey;
 
-    changed = 0;
-    command = gCameraEditCommand + 1;
-    switch (command) {
+    changed = FALSE;
+    switch (gCameraEditCommand + 1) {
         case 1:
             if (AddCameraPathKey(gCameraEditPath->mFirstData, &gCameraEditKey, 0x80)) {
                 addPath = gCameraEditPath;
@@ -171,7 +169,7 @@ void UpdateCameraPathEditor(struct CameraPath *path, struct FieldCamera *fieldCa
             removePath = gCameraEditPath;
             if (RemoveCameraPathKey(removePath->mFirstData, removePath->mKeyIndex)) {
                 DecrementCameraPathKey(gCameraEditPath);
-                changed = 1;
+                changed = TRUE;
             }
             break;
         case 5:
@@ -183,17 +181,17 @@ void UpdateCameraPathEditor(struct CameraPath *path, struct FieldCamera *fieldCa
             }
             break;
         case 6:
-            if (gCameraEditFastMove == 1) {
-                gCameraEditFastMove = changed;
+            if (gCameraEditFastMove == TRUE) {
+                gCameraEditFastMove = FALSE;
             } else {
-                gCameraEditFastMove = 1;
+                gCameraEditFastMove = TRUE;
             }
             break;
         case 8:
-            if (gCameraEditPlaying != 1) {
-                gCameraEditPlaying = 1;
+            if (gCameraEditPlaying != TRUE) {
+                gCameraEditPlaying = TRUE;
             } else {
-                gCameraEditPlaying = changed;
+                gCameraEditPlaying = FALSE;
                 stopPath = gCameraEditPath;
                 GetCameraPathKey(stopPath->mFirstData, stopPath->mKeyIndex, &stopKey);
                 gCameraEditKey.mFrameCount = stopKey.mFrameCount;
@@ -202,43 +200,43 @@ void UpdateCameraPathEditor(struct CameraPath *path, struct FieldCamera *fieldCa
             break;
         case 9:
             RewindCameraPath(gCameraEditPath);
-            changed = 1;
+            changed = TRUE;
             break;
         case 0xa:
             SeekCameraPathEnd(gCameraEditPath);
-            changed = 1;
+            changed = TRUE;
             break;
         case 0xb:
             if (IncrementCameraPathKey(gCameraEditPath)) {
-                changed = 1;
+                changed = TRUE;
             }
             break;
         case 0xc:
             if (DecrementCameraPathKey(gCameraEditPath)) {
-                changed = 1;
+                changed = TRUE;
             }
             break;
         case 0xd:
             if (IncrementCameraPathFrame(gCameraEditPath)) {
-                changed = 1;
+                changed = TRUE;
             }
             break;
         case 0xe:
             if (DecrementCameraPathFrame(gCameraEditPath)) {
-                changed = 1;
+                changed = TRUE;
             }
             break;
         case 0xf:
             if (GetCameraPathMode(gCameraEditPath) == CAMERA_PATH_STEP) {
                 SetCameraPathMode(gCameraEditPath, CAMERA_PATH_BSPLINE);
             } else {
-                SetCameraPathMode(gCameraEditPath, changed);
+                SetCameraPathMode(gCameraEditPath, CAMERA_PATH_STEP);
             }
-            changed = 1;
+            changed = TRUE;
             break;
     }
     gCameraEditCommand = -1;
-    if (changed != 0) {
+    if (changed) {
         ComputeCameraPathView(gCameraEditPath);
         GetCameraPathView(gCameraEditPath, &gCameraEditKey.mView);
         ApplyCameraView(&gCameraEditKey.mView, fieldCamera);
@@ -247,7 +245,7 @@ void UpdateCameraPathEditor(struct CameraPath *path, struct FieldCamera *fieldCa
         gCameraEditKey.mFrameCount = shownKey.mFrameCount;
         SetCameraEditOrbitFromView(&gCameraEditKey.mView, &gCameraEditOrbit);
     }
-    if (gCameraEditPlaying != 0) {
+    if (gCameraEditPlaying) {
         if (IncrementCameraPathFrame(gCameraEditPath)) {
             ComputeCameraPathView(gCameraEditPath);
             GetCameraPathView(gCameraEditPath, &gCameraEditKey.mView);
@@ -255,7 +253,7 @@ void UpdateCameraPathEditor(struct CameraPath *path, struct FieldCamera *fieldCa
             return;
         }
         endPath = gCameraEditPath;
-        gCameraEditPlaying = 0;
+        gCameraEditPlaying = FALSE;
         GetCameraPathKey(endPath->mFirstData, endPath->mKeyIndex, &endKey);
         gCameraEditKey.mFrameCount = endKey.mFrameCount;
         SetCameraEditOrbitFromView(&gCameraEditKey.mView, &gCameraEditOrbit);
@@ -273,7 +271,6 @@ void PrintCameraEditorDebug(u8 *unused, s32 line) {
 }
 
 void InitDogCamera(struct DogCamera *camera) {
-    s32 fieldMode;
     s32 random;
     Vec3 startPos;
     Vec3 startPos2;
@@ -301,8 +298,7 @@ void InitDogCamera(struct DogCamera *camera) {
         camera->mFieldViewPending = FALSE;
     }
     camera->mPrevItemKind = -1;
-    fieldMode = GetFieldCameraMode();
-    switch (fieldMode) {
+    switch (GetFieldCameraMode()) {
         case 0:
             startPos.x = 0;
             startPos.y = 0;

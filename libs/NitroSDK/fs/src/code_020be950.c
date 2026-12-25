@@ -90,7 +90,7 @@ void UpdateWirelessLink(void) {
         gWirelessLink->mTurnIndex = 0;
         gWirelessLink->mPatternIndex = OS_GetTick() & 3;
     }
-    if (gWirelessTurnPatterns[gWirelessLink->mPatternIndex].mIsParentTurn[gWirelessLink->mTurnIndex] != 0) {
+    if (gWirelessTurnPatterns[gWirelessLink->mPatternIndex].mIsParentTurn[gWirelessLink->mTurnIndex]) {
         gWirelessLink->mTurnTimer = WIRELESS_PARENT_TURN_TIME;
         return;
     }

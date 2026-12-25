@@ -133,30 +133,17 @@ BOOL PowerOnWireless(void (*callback)(), void *error) {
     return StartWirelessRequest("WM_PowerOn", WM_PowerOn, callback, error);
 }
 
-static inline void SetWirelessBusyState_inline(s32 busy, s32 state) {
-    gWirelessBusy = busy;
-    gWirelessState = state;
-}
-
-static inline BOOL FinishWirelessPowerOn_inline(u16 errorCode) {
-    if (errorCode != 0) {
-        return FALSE;
+static inline BOOL SetWirelessIdle_inline(u16 resultCode) {
+    if (resultCode == 0) {
+        gWirelessBusy = FALSE;
+        gWirelessState = WIRELESS_STATE_IDLE;
+        return TRUE;
     }
-    SetWirelessBusyState_inline(0, WIRELESS_STATE_IDLE);
-    return TRUE;
+    return FALSE;
 }
 
 BOOL FinishWirelessPowerOn(WirelessMessage *result) {
-    BOOL isSuccess;
-
-    if (result->mResultCode == 0) {
-        gWirelessBusy = FALSE;
-        gWirelessState = WIRELESS_STATE_IDLE;
-        isSuccess = TRUE;
-    } else {
-        isSuccess = FALSE;
-    }
-    if (isSuccess) {
+    if (SetWirelessIdle_inline(result->mResultCode)) {
         if (gWirelessAllowedChannels == 0) {
             gWirelessAllowedChannels = WM_GetAllowedChannel();
         }
@@ -170,8 +157,7 @@ void PowerOffWireless(void (*callback)(), void *error) {
 }
 
 BOOL FinishWirelessPowerOff(WirelessMessage *result) {
-    BOOL failed;
-    if (!(failed = result->mResultCode != 0)) {
+    if (result->mResultCode == 0) {
         gWirelessBusy = FALSE;
         gWirelessState = WIRELESS_STATE_STOP;
         return TRUE;
@@ -198,16 +184,7 @@ BOOL InitWirelessAndPowerOn(void (*callback)(), u16 dmaNo, u16 *error) {
 }
 
 BOOL FinishWirelessInitAndPowerOn(WirelessMessage *result) {
-    BOOL isSuccess;
-
-    if (result->mResultCode == 0) {
-        gWirelessBusy = FALSE;
-        gWirelessState = WIRELESS_STATE_IDLE;
-        isSuccess = TRUE;
-    } else {
-        isSuccess = FALSE;
-    }
-    if (isSuccess) {
+    if (SetWirelessIdle_inline(result->mResultCode)) {
         if (gWirelessAllowedChannels == 0) {
             gWirelessAllowedChannels = WM_GetAllowedChannel();
         }
@@ -625,7 +602,7 @@ s32 GetWirelessAllowedChannels(void) {
 void InitWirelessParentParam(s32 channel, const ParentParameter *param) {
     s32 tgid;
 
-    MIi_CpuCopy32(param, &gWirelessParentParam, 0x40);
+    MIi_CpuCopy32(param, &gWirelessParentParam, sizeof(ParentParameter));
     gWirelessParentParam.mBeaconPeriod = WM_GetDispersionBeaconPeriod();
     tgid = gWirelessTgid;
     gWirelessParentParam.mChannel = channel;
@@ -655,11 +632,11 @@ BOOL IsWirelessScanGgidMatch(s32 ggid) {
     return FALSE;
 }
 
-void *GetWirelessEventName(u32 code) {
+char *GetWirelessEventName(u32 code) {
     return code < 0x17 ? gWirelessEventNames[code] : "N/A";
 }
 
-void *GetWirelessApiName(u32 apiId) {
+char *GetWirelessApiName(u32 apiId) {
     if (apiId < WIRELESS_API_COUNT) {
         return gWirelessApiNames[apiId];
     }
@@ -675,8 +652,8 @@ s32 ReadWirelessStatus(s32 unused, void *unused2, s32 unused3, s32 unused4) {
     return WM_ReadStatus(&status);
 }
 
-s32 GetWirelessStateName(void) {
-    return (s32) gWirelessStateNames[gWirelessState];
+char *GetWirelessStateName(void) {
+    return gWirelessStateNames[gWirelessState];
 }
 
 s32 ReadWirelessStatusWrapper(s32 unused, void *unused2, s32 unused3, s32 unused4) {

@@ -7,6 +7,9 @@ struct FieldCamera;
 struct DogCamera;
 
 extern s32 gItemStateCameraHoldTimer;
+#define CATEGORY6_CAMERA_TIMER 0
+#define CATEGORY6_CAMERA_PULLED 1
+
 extern s32 gItemCategory6CameraHold[];
 extern char gFrisbeeOpening1DgcName[];
 extern char gAgilityOpening1DgcName[];

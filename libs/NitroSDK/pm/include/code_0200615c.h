@@ -42,8 +42,8 @@ struct KeyState {
     /* 16 */ u8 pad_16[0x2];
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mRecording;
-    /* 24 */ s32 mReplaying;
+    /* 20 */ BOOL mRecording;
+    /* 24 */ BOOL mReplaying;
 };
 
 struct KeyStream {

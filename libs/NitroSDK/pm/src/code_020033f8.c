@@ -112,22 +112,16 @@ struct BrightnessFade *InitBrightnessFade(struct BrightnessFade *fade, s32 scree
 
 void UpdateBrightnessFade(struct BrightnessFade *fade) {
     s32 state;
-    s32 inFrameCount;
-    s32 inFrames;
-    s32 outFrameCount;
-    s32 outFrames;
 
     state = fade->mState;
     switch (state) {
         case BRIGHTNESS_FADE_TO_CLEAR:
             fade->mFadeFrames++;
-            inFrameCount = fade->mFadeFrameCount;
-            inFrames = fade->mFadeFrames;
-            if (inFrames >= inFrameCount) {
+            if (fade->mFadeFrames >= fade->mFadeFrameCount) {
                 fade->mState = BRIGHTNESS_FADE_CLEAR;
                 fade->mBrightness = BRIGHTNESS_LEVEL_CLEAR;
             } else {
-                fade->mBrightness = BRIGHTNESS_LEVEL_FADED - (inFrames << 4) / inFrameCount;
+                fade->mBrightness = BRIGHTNESS_LEVEL_FADED - (fade->mFadeFrames << 4) / fade->mFadeFrameCount;
             }
             if (!fade->mPositive) {
                 fade->mBrightness = -fade->mBrightness;
@@ -138,13 +132,11 @@ void UpdateBrightnessFade(struct BrightnessFade *fade) {
             return;
         case BRIGHTNESS_FADE_TO_FADED:
             fade->mFadeFrames++;
-            outFrameCount = fade->mFadeFrameCount;
-            outFrames = fade->mFadeFrames;
-            if (outFrames >= outFrameCount) {
+            if (fade->mFadeFrames >= fade->mFadeFrameCount) {
                 fade->mState = BRIGHTNESS_FADE_FADED;
                 fade->mBrightness = BRIGHTNESS_LEVEL_FADED;
             } else {
-                fade->mBrightness = (outFrames << 4) / outFrameCount;
+                fade->mBrightness = (fade->mFadeFrames << 4) / fade->mFadeFrameCount;
             }
             if (!fade->mPositive) {
                 fade->mBrightness = -fade->mBrightness;
@@ -441,10 +433,10 @@ struct DisplaySettings *CreateDisplaySettings(NNSFndHeapHandle heap, struct Disp
     struct DisplaySettings *settings;
     struct G3xParams *g3xParams;
 
-    settings = HeapAlloc(heap, 0xe0);
+    settings = HeapAlloc(heap, sizeof(struct DisplaySettings));
     InitDisplaySettings(settings, desc);
     if (settings->mDesc.mBg0As == 1) {
-        g3xParams = HeapAlloc(heap, 8);
+        g3xParams = HeapAlloc(heap, sizeof(struct G3xParams));
         g3xParams->mClearColor = DISPLAY_3D_CLEAR_COLOR;
         g3xParams->mSortMode = 1;
         g3xParams->mBufferMode = 1;
@@ -546,6 +538,15 @@ void SetSubObjVRamModeChar(struct DisplaySettings *settings, s32 value) {
     settings->mSubBgRecords.mObjVRamModeChar = value;
 }
 
+static inline void SetBgPriorityAndMosaic(vu16 *cntReg, struct Bg23CntFields *fields) {
+    *cntReg = (*cntReg & ~3) | fields->mBgCntLow2;
+    if (fields->mBgCntMosaic) {
+        *cntReg = *cntReg | 0x40;
+    } else {
+        *cntReg = *cntReg & ~0x40;
+    }
+}
+
 void ApplyBg2Cnt(struct Bg23Cnt *cnt, BOOL isMainScreen) {
     s32 mode;
     struct Bg23CntFields *fields;
@@ -561,71 +562,41 @@ void ApplyBg2Cnt(struct Bg23Cnt *cnt, BOOL isMainScreen) {
     switch (mode) {
         case BG23_MODE_TEXT:
             if (isMainScreen) {
-                *(volatile s32 *) 0x4000018 = 0;
-                reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | fields->mBgCntLow2;
-                if (fields->mBgCntMosaic != 0) {
-                    reg_G2_BG2CNT |= 0x40;
-                } else {
-                    reg_G2_BG2CNT &= ~0x40;
-                }
+                reg_G2_BG2OFS = 0;
+                SetBgPriorityAndMosaic(&reg_G2_BG2CNT, fields);
                 reg_G2_BG2CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2_BG2CNT & 0x43) | (fields->mBgCntVal7Or13 << 7) |
                                 (fields->mBgCntVal8 << 8) | (fields->mBgCntVal2 << 2);
                 return;
             }
             reg_G2S_DB_BG2OFS = 0;
-            reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | fields->mBgCntLow2;
-            if (fields->mBgCntMosaic != 0) {
-                reg_G2S_DB_BG2CNT |= 0x40;
-            } else {
-                reg_G2S_DB_BG2CNT &= ~0x40;
-            }
+            SetBgPriorityAndMosaic(&reg_G2S_DB_BG2CNT, fields);
             reg_G2S_DB_BG2CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2S_DB_BG2CNT & 0x43) |
                                 (fields->mBgCntVal7Or13 << 7) | (fields->mBgCntVal8 << 8) | (fields->mBgCntVal2 << 2);
             return;
         case BG23_MODE_AFFINE:
             if (isMainScreen) {
                 G2x_SetBGyAffine_(&reg_G2_BG2PA, matrix, 0, 0, 0, 0);
-                reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | fields->mBgCntLow2;
-                if (fields->mBgCntMosaic != 0) {
-                    reg_G2_BG2CNT |= 0x40;
-                } else {
-                    reg_G2_BG2CNT &= ~0x40;
-                }
+                SetBgPriorityAndMosaic(&reg_G2_BG2CNT, fields);
                 reg_G2_BG2CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2_BG2CNT & 0x43) | (fields->mBgCntVal8 << 8) |
                                 (fields->mBgCntVal2 << 2) | (fields->mBgCntVal7Or13 << 0xd);
                 return;
             }
             G2x_SetBGyAffine_(&reg_G2S_DB_BG2PA, matrix, 0, 0, 0, 0);
-            reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | fields->mBgCntLow2;
-            if (fields->mBgCntMosaic != 0) {
-                reg_G2S_DB_BG2CNT |= 0x40;
-            } else {
-                reg_G2S_DB_BG2CNT &= ~0x40;
-            }
+            SetBgPriorityAndMosaic(&reg_G2S_DB_BG2CNT, fields);
             reg_G2S_DB_BG2CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2S_DB_BG2CNT & 0x43) | (fields->mBgCntVal8 << 8) |
                                 (fields->mBgCntVal2 << 2) | (fields->mBgCntVal7Or13 << 0xd);
             return;
         case BG23_MODE_AFFINE_NO_CHAR_BASE:
             if (isMainScreen) {
                 G2x_SetBGyAffine_(&reg_G2_BG2PA, matrix, 0, 0, 0, 0);
-                reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | fields->mBgCntLow2;
-                if (fields->mBgCntMosaic != 0) {
-                    reg_G2_BG2CNT |= 0x40;
-                } else {
-                    reg_G2_BG2CNT &= ~0x40;
-                }
+                SetBgPriorityAndMosaic(&reg_G2_BG2CNT, fields);
                 screenBase = fields->mBgCntVal8;
                 reg_G2_BG2CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2_BG2CNT & 0x43) | (screenBase << 8) |
                                 (fields->mBgCntVal7Or13 << 0xd);
                 return;
             }
             G2x_SetBGyAffine_(&reg_G2S_DB_BG2PA, matrix, 0, 0, 0, 0);
-            reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | fields->mBgCntLow2;
-            if (fields->mBgCntMosaic != 0) {
-                reg_G2S_DB_BG2CNT |= 0x40;
-            } else {
-                reg_G2S_DB_BG2CNT &= ~0x40;
-            }
+            SetBgPriorityAndMosaic(&reg_G2S_DB_BG2CNT, fields);
             screenBase = fields->mBgCntVal8;
             reg_G2S_DB_BG2CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2S_DB_BG2CNT & 0x43) | (screenBase << 8) |
                                 (fields->mBgCntVal7Or13 << 0xd);
@@ -633,24 +604,14 @@ void ApplyBg2Cnt(struct Bg23Cnt *cnt, BOOL isMainScreen) {
         case BG23_MODE_256_BMP:
             if (isMainScreen) {
                 G2x_SetBGyAffine_(&reg_G2_BG2PA, matrix, 0, 0, 0, 0);
-                reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | fields->mBgCntLow2;
-                if (fields->mBgCntMosaic != 0) {
-                    reg_G2_BG2CNT |= 0x40;
-                } else {
-                    reg_G2_BG2CNT &= ~0x40;
-                }
+                SetBgPriorityAndMosaic(&reg_G2_BG2CNT, fields);
                 screenBase = fields->mBgCntVal8;
                 reg_G2_BG2CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2_BG2CNT & 0x43) | 0x80 | (screenBase << 8) |
                                 (fields->mBgCntVal7Or13 << 0xd);
                 return;
             }
             G2x_SetBGyAffine_(&reg_G2S_DB_BG2PA, matrix, 0, 0, 0, 0);
-            reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | fields->mBgCntLow2;
-            if (fields->mBgCntMosaic != 0) {
-                reg_G2S_DB_BG2CNT |= 0x40;
-            } else {
-                reg_G2S_DB_BG2CNT &= ~0x40;
-            }
+            SetBgPriorityAndMosaic(&reg_G2S_DB_BG2CNT, fields);
             screenBase = fields->mBgCntVal8;
             reg_G2S_DB_BG2CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2S_DB_BG2CNT & 0x43) | 0x80 | (screenBase << 8) |
                                 (fields->mBgCntVal7Or13 << 0xd);
@@ -658,24 +619,14 @@ void ApplyBg2Cnt(struct Bg23Cnt *cnt, BOOL isMainScreen) {
         case BG23_MODE_DC_BMP:
             if (isMainScreen) {
                 G2x_SetBGyAffine_(&reg_G2_BG2PA, matrix, 0, 0, 0, 0);
-                reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | fields->mBgCntLow2;
-                if (fields->mBgCntMosaic != 0) {
-                    reg_G2_BG2CNT |= 0x40;
-                } else {
-                    reg_G2_BG2CNT &= ~0x40;
-                }
+                SetBgPriorityAndMosaic(&reg_G2_BG2CNT, fields);
                 screenBase = fields->mBgCntVal8;
                 reg_G2_BG2CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2_BG2CNT & 0x43) | 0x84 | (screenBase << 8) |
                                 (fields->mBgCntVal7Or13 << 0xd);
                 return;
             }
             G2x_SetBGyAffine_(&reg_G2S_DB_BG2PA, matrix, 0, 0, 0, 0);
-            reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | fields->mBgCntLow2;
-            if (fields->mBgCntMosaic != 0) {
-                reg_G2S_DB_BG2CNT |= 0x40;
-            } else {
-                reg_G2S_DB_BG2CNT &= ~0x40;
-            }
+            SetBgPriorityAndMosaic(&reg_G2S_DB_BG2CNT, fields);
             screenBase = fields->mBgCntVal8;
             reg_G2S_DB_BG2CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2S_DB_BG2CNT & 0x43) | 0x84 | (screenBase << 8) |
                                 (fields->mBgCntVal7Or13 << 0xd);
@@ -683,15 +634,6 @@ void ApplyBg2Cnt(struct Bg23Cnt *cnt, BOOL isMainScreen) {
         case 0:
         default:
             return;
-    }
-}
-
-static inline void SetBg3PriorityAndMosaic(vu16 *cntReg, struct Bg23CntFields *fields) {
-    *cntReg = (*cntReg & ~3) | fields->mBgCntLow2;
-    if (fields->mBgCntMosaic != 0) {
-        *cntReg = *cntReg | 0x40;
-    } else {
-        *cntReg = *cntReg & ~0x40;
     }
 }
 
@@ -710,41 +652,41 @@ void ApplyBg3Cnt(struct Bg23Cnt *cnt, BOOL isMainScreen) {
     switch (mode) {
         case BG23_MODE_TEXT:
             if (isMainScreen) {
-                *(volatile s32 *) 0x400001c = 0;
-                SetBg3PriorityAndMosaic(&reg_G2_BG3CNT, fields);
+                reg_G2_BG3OFS = 0;
+                SetBgPriorityAndMosaic(&reg_G2_BG3CNT, fields);
                 reg_G2_BG3CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2_BG3CNT & 0x43) | (fields->mBgCntVal7Or13 << 7) |
                                 (fields->mBgCntVal8 << 8) | (fields->mBgCntVal2 << 2);
                 return;
             }
-            *(volatile s32 *) 0x400101c = 0;
-            SetBg3PriorityAndMosaic(&reg_G2S_DB_BG3CNT, fields);
+            reg_G2S_DB_BG3OFS = 0;
+            SetBgPriorityAndMosaic(&reg_G2S_DB_BG3CNT, fields);
             reg_G2S_DB_BG3CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2S_DB_BG3CNT & 0x43) |
                                 (fields->mBgCntVal7Or13 << 7) | (fields->mBgCntVal8 << 8) | (fields->mBgCntVal2 << 2);
             return;
         case BG23_MODE_AFFINE:
             if (isMainScreen) {
                 G2x_SetBGyAffine_(&reg_G2_BG3PA, matrix, 0, 0, 0, 0);
-                SetBg3PriorityAndMosaic(&reg_G2_BG3CNT, fields);
+                SetBgPriorityAndMosaic(&reg_G2_BG3CNT, fields);
                 reg_G2_BG3CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2_BG3CNT & 0x43) | (fields->mBgCntVal8 << 8) |
                                 (fields->mBgCntVal2 << 2) | (fields->mBgCntVal7Or13 << 0xd);
                 return;
             }
             G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, matrix, 0, 0, 0, 0);
-            SetBg3PriorityAndMosaic(&reg_G2S_DB_BG3CNT, fields);
+            SetBgPriorityAndMosaic(&reg_G2S_DB_BG3CNT, fields);
             reg_G2S_DB_BG3CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2S_DB_BG3CNT & 0x43) | (fields->mBgCntVal8 << 8) |
                                 (fields->mBgCntVal2 << 2) | (fields->mBgCntVal7Or13 << 0xd);
             return;
         case BG23_MODE_AFFINE_NO_CHAR_BASE:
             if (isMainScreen) {
                 G2x_SetBGyAffine_(&reg_G2_BG3PA, matrix, 0, 0, 0, 0);
-                SetBg3PriorityAndMosaic(&reg_G2_BG3CNT, fields);
+                SetBgPriorityAndMosaic(&reg_G2_BG3CNT, fields);
                 screenBase = fields->mBgCntVal8;
                 reg_G2_BG3CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2_BG3CNT & 0x43) | (screenBase << 8) |
                                 (fields->mBgCntVal7Or13 << 0xd);
                 return;
             }
             G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, matrix, 0, 0, 0, 0);
-            SetBg3PriorityAndMosaic(&reg_G2S_DB_BG3CNT, fields);
+            SetBgPriorityAndMosaic(&reg_G2S_DB_BG3CNT, fields);
             screenBase = fields->mBgCntVal8;
             reg_G2S_DB_BG3CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2S_DB_BG3CNT & 0x43) | (screenBase << 8) |
                                 (fields->mBgCntVal7Or13 << 0xd);
@@ -752,14 +694,14 @@ void ApplyBg3Cnt(struct Bg23Cnt *cnt, BOOL isMainScreen) {
         case BG23_MODE_256_BMP:
             if (isMainScreen) {
                 G2x_SetBGyAffine_(&reg_G2_BG3PA, matrix, 0, 0, 0, 0);
-                SetBg3PriorityAndMosaic(&reg_G2_BG3CNT, fields);
+                SetBgPriorityAndMosaic(&reg_G2_BG3CNT, fields);
                 screenBase = fields->mBgCntVal8;
                 reg_G2_BG3CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2_BG3CNT & 0x43) | 0x80 | (screenBase << 8) |
                                 (fields->mBgCntVal7Or13 << 0xd);
                 return;
             }
             G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, matrix, 0, 0, 0, 0);
-            SetBg3PriorityAndMosaic(&reg_G2S_DB_BG3CNT, fields);
+            SetBgPriorityAndMosaic(&reg_G2S_DB_BG3CNT, fields);
             screenBase = fields->mBgCntVal8;
             reg_G2S_DB_BG3CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2S_DB_BG3CNT & 0x43) | 0x80 | (screenBase << 8) |
                                 (fields->mBgCntVal7Or13 << 0xd);
@@ -767,14 +709,14 @@ void ApplyBg3Cnt(struct Bg23Cnt *cnt, BOOL isMainScreen) {
         case BG23_MODE_DC_BMP:
             if (isMainScreen) {
                 G2x_SetBGyAffine_(&reg_G2_BG3PA, matrix, 0, 0, 0, 0);
-                SetBg3PriorityAndMosaic(&reg_G2_BG3CNT, fields);
+                SetBgPriorityAndMosaic(&reg_G2_BG3CNT, fields);
                 screenBase = fields->mBgCntVal8;
                 reg_G2_BG3CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2_BG3CNT & 0x43) | 0x84 | (screenBase << 8) |
                                 (fields->mBgCntVal7Or13 << 0xd);
                 return;
             }
             G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, matrix, 0, 0, 0, 0);
-            SetBg3PriorityAndMosaic(&reg_G2S_DB_BG3CNT, fields);
+            SetBgPriorityAndMosaic(&reg_G2S_DB_BG3CNT, fields);
             screenBase = fields->mBgCntVal8;
             reg_G2S_DB_BG3CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2S_DB_BG3CNT & 0x43) | 0x84 | (screenBase << 8) |
                                 (fields->mBgCntVal7Or13 << 0xd);
@@ -814,15 +756,15 @@ static inline void SetSwapBufferBits(enum DisplayRegisterField sortMode, enum Di
     reg_G3_SWAP_BUFFERS = (bufferMode << 1) | sortMode;
 }
 
-static inline void SetDispcntObjVRamModeChar(vu32 *reg, enum DisplayRegisterField bits) {
+static inline void SetObjVramModeCharBits(vu32 *reg, enum DisplayRegisterField bits) {
     *reg = (*reg & 0xffcfffef) | bits;
 }
 
-static inline void SetDisplayObjVramModeBmp(vu32 *reg, enum DisplayRegisterField bits) {
+static inline void SetMainObjVramModeBmpBits(vu32 *reg, enum DisplayRegisterField bits) {
     *reg = (*reg & 0xffbfff9f) | bits;
 }
 
-static inline void SetSubDisplayObjVramModeBmp(vu32 *reg, enum DisplayRegisterField bits) {
+static inline void SetSubObjVramModeBmpBits(vu32 *reg, enum DisplayRegisterField bits) {
     *reg = (*reg & ~0x60) | bits;
 }
 
@@ -925,10 +867,10 @@ s32 InitDisplayFromSettings(struct DisplaySettings *settings) {
         clearColor = settings->mG3xParams->mClearColor;
         G3X_SetClearColor((u16) (clearColor & 0x7fff), (u8) ((clearColor & 0x8000) >> 0xf), 0x7fff, 0x3f, FALSE);
     }
-    if ((settings->mDesc.mMainDisplayMask & DISPLAY_LAYER_BG0) != 0) {
+    if (settings->mDesc.mMainDisplayMask & DISPLAY_LAYER_BG0) {
         mainBg0 = &settings->mMainBgRecords.mBg0;
         reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | settings->mMainBgRecords.mBg0.mBgCntLow2;
-        if (mainBg0->mBgCntMosaic != 0) {
+        if (mainBg0->mBgCntMosaic) {
             reg_G2_BG0CNT |= 0x40;
         } else {
             reg_G2_BG0CNT &= ~0x40;
@@ -941,11 +883,11 @@ s32 InitDisplayFromSettings(struct DisplaySettings *settings) {
                            mainBg0->mBgCntVal2, mainBg0->mBgCntVal13);
         }
     }
-    if ((settings->mDesc.mSubDisplayMask & DISPLAY_LAYER_BG0) != 0) {
+    if (settings->mDesc.mSubDisplayMask & DISPLAY_LAYER_BG0) {
         reg_G2S_DB_BG0OFS = 0;
         subBg0 = &settings->mSubBgRecords.mBg0;
         reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | settings->mSubBgRecords.mBg0.mBgCntLow2;
-        if (subBg0->mBgCntMosaic != 0) {
+        if (subBg0->mBgCntMosaic) {
             reg_G2S_DB_BG0CNT |= 0x40;
         } else {
             reg_G2S_DB_BG0CNT &= ~0x40;
@@ -953,11 +895,11 @@ s32 InitDisplayFromSettings(struct DisplaySettings *settings) {
         SetBg01Control(&reg_G2S_DB_BG0CNT, subBg0->mBgCntVal14, subBg0->mBgCntVal7, subBg0->mBgCntVal8,
                        subBg0->mBgCntVal2, subBg0->mBgCntVal13);
     }
-    if ((settings->mDesc.mMainDisplayMask & DISPLAY_LAYER_BG1) != 0) {
+    if (settings->mDesc.mMainDisplayMask & DISPLAY_LAYER_BG1) {
         reg_G2_BG1OFS = 0;
         mainBg1 = &settings->mMainBgRecords.mBg1;
         reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | settings->mMainBgRecords.mBg1.mBgCntLow2;
-        if (mainBg1->mBgCntMosaic != 0) {
+        if (mainBg1->mBgCntMosaic) {
             reg_G2_BG1CNT |= 0x40;
         } else {
             reg_G2_BG1CNT &= ~0x40;
@@ -965,11 +907,11 @@ s32 InitDisplayFromSettings(struct DisplaySettings *settings) {
         SetBg01Control(&reg_G2_BG1CNT, mainBg1->mBgCntVal14, mainBg1->mBgCntVal7, mainBg1->mBgCntVal8,
                        mainBg1->mBgCntVal2, mainBg1->mBgCntVal13);
     }
-    if ((settings->mDesc.mSubDisplayMask & DISPLAY_LAYER_BG1) != 0) {
+    if (settings->mDesc.mSubDisplayMask & DISPLAY_LAYER_BG1) {
         reg_G2S_DB_BG1OFS = 0;
         subBg1 = &settings->mSubBgRecords.mBg1;
         reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | settings->mSubBgRecords.mBg1.mBgCntLow2;
-        if (subBg1->mBgCntMosaic != 0) {
+        if (subBg1->mBgCntMosaic) {
             reg_G2S_DB_BG1CNT |= 0x40;
         } else {
             reg_G2S_DB_BG1CNT &= ~0x40;
@@ -977,25 +919,25 @@ s32 InitDisplayFromSettings(struct DisplaySettings *settings) {
         SetBg01Control(&reg_G2S_DB_BG1CNT, subBg1->mBgCntVal14, subBg1->mBgCntVal7, subBg1->mBgCntVal8,
                        subBg1->mBgCntVal2, subBg1->mBgCntVal13);
     }
-    if ((settings->mDesc.mMainDisplayMask & DISPLAY_LAYER_BG2) != 0) {
+    if (settings->mDesc.mMainDisplayMask & DISPLAY_LAYER_BG2) {
         ApplyBg2Cnt(&settings->mMainBgRecords.mBg2, TRUE);
     }
-    if ((settings->mDesc.mSubDisplayMask & DISPLAY_LAYER_BG2) != 0) {
+    if (settings->mDesc.mSubDisplayMask & DISPLAY_LAYER_BG2) {
         ApplyBg2Cnt(&settings->mSubBgRecords.mBg2, FALSE);
     }
-    if ((settings->mDesc.mMainDisplayMask & DISPLAY_LAYER_BG3) != 0) {
+    if (settings->mDesc.mMainDisplayMask & DISPLAY_LAYER_BG3) {
         ApplyBg3Cnt(&settings->mMainBgRecords.mBg3, TRUE);
     }
-    if ((settings->mDesc.mSubDisplayMask & DISPLAY_LAYER_BG3) != 0) {
+    if (settings->mDesc.mSubDisplayMask & DISPLAY_LAYER_BG3) {
         ApplyBg3Cnt(&settings->mSubBgRecords.mBg3, FALSE);
     }
-    if ((settings->mDesc.mMainDisplayMask & DISPLAY_LAYER_OBJ) != 0) {
-        SetDispcntObjVRamModeChar(&reg_GX_DISPCNT, settings->mMainBgRecords.mObjVRamModeChar);
-        SetDisplayObjVramModeBmp(&reg_GX_DISPCNT, settings->mMainBgRecords.mObjVRamModeBmp);
+    if (settings->mDesc.mMainDisplayMask & DISPLAY_LAYER_OBJ) {
+        SetObjVramModeCharBits(&reg_GX_DISPCNT, settings->mMainBgRecords.mObjVRamModeChar);
+        SetMainObjVramModeBmpBits(&reg_GX_DISPCNT, settings->mMainBgRecords.mObjVRamModeBmp);
     }
-    if ((settings->mDesc.mSubDisplayMask & DISPLAY_LAYER_OBJ) != 0) {
-        SetDispcntObjVRamModeChar(&reg_GXS_DB_DISPCNT, settings->mSubBgRecords.mObjVRamModeChar);
-        SetSubDisplayObjVramModeBmp(&reg_GXS_DB_DISPCNT, settings->mSubBgRecords.mObjVRamModeBmp);
+    if (settings->mDesc.mSubDisplayMask & DISPLAY_LAYER_OBJ) {
+        SetObjVramModeCharBits(&reg_GXS_DB_DISPCNT, settings->mSubBgRecords.mObjVRamModeChar);
+        SetSubObjVramModeBmpBits(&reg_GXS_DB_DISPCNT, settings->mSubBgRecords.mObjVRamModeBmp);
     }
     powerControl = reg_GX_POWCNT | 0x8000;
     reg_GX_POWCNT = powerControl;
@@ -1021,9 +963,8 @@ struct DisplaySettings **DisableAllBanksAndNullDisplaySettings(void) {
     return &gDisplaySettings;
 }
 
-s32 RunFrames(s32 frameCount) {
-    s32 remaining;
-    struct DisplaySettings *startSettings;
+// Books the finished frame; ticks become microseconds (64000 / 0x82ea).
+static inline s32 RecordFrameTimes_inline(void) {
     s64 tick;
     struct DisplaySettings *countSettings;
     struct DisplaySettings *waitSettings;
@@ -1034,42 +975,51 @@ s32 RunFrames(s32 frameCount) {
     s64 sinceStartScaled;
     s32 frameTime;
 
-    remaining = frameCount;
-    do {
-        startSettings = gDisplaySettings;
-        startSettings->mFrameStartTick = OS_GetTick();
-        if (startSettings->mDesc.mBg0As == 1) {
-            G3X_Reset();
-        }
-        gFrameCallbacks.mPrepareCallback();
-        FinishDisplayFrame();
-        gFrameCallbacks.mFrameEndCallback();
-        tick = OS_GetTick();
-        countSettings = gDisplaySettings;
-        countSettings->mFinishedFrames++;
-        waitSettings = gDisplaySettings;
-        sinceWait = tick - waitSettings->mWaitEndTick;
-        sinceWaitScaled = sinceWait * 0xfa00;
-        waitSettings->mTimeSinceWaitEnd = _ll_udiv(sinceWaitScaled, 0x82ea, 0);
-        totalSettings = gDisplaySettings;
-        sinceStart = tick - totalSettings->mFrameStartTick;
-        sinceStartScaled = sinceStart * 0xfa00;
-        frameTime = _ll_udiv(sinceStartScaled, 0x82ea, 0);
-        remaining--;
-        totalSettings->mTimeSinceFrameStart = frameTime;
-    } while (remaining > 0);
+    tick = OS_GetTick();
+    countSettings = gDisplaySettings;
+    countSettings->mFinishedFrames++;
+    waitSettings = gDisplaySettings;
+    sinceWait = tick - waitSettings->mWaitEndTick;
+    sinceWaitScaled = sinceWait * 0xfa00;
+    waitSettings->mTimeSinceWaitEnd = _ll_udiv(sinceWaitScaled, 0x82ea, 0);
+    totalSettings = gDisplaySettings;
+    sinceStart = tick - totalSettings->mFrameStartTick;
+    sinceStartScaled = sinceStart * 0xfa00;
+    frameTime = _ll_udiv(sinceStartScaled, 0x82ea, 0);
+    totalSettings->mTimeSinceFrameStart = frameTime;
     return frameTime;
 }
 
-s32 PrepareDisplayFrame(void) {
+static inline void StartDisplayFrame_inline(void) {
     struct DisplaySettings *settings;
-    s32 (*callback)();
 
     settings = gDisplaySettings;
     settings->mFrameStartTick = OS_GetTick();
     if (settings->mDesc.mBg0As == 1) {
         G3X_Reset();
     }
+}
+
+s32 RunFrames(s32 frameCount) {
+    s32 remaining;
+    s32 frameTime;
+
+    remaining = frameCount;
+    do {
+        StartDisplayFrame_inline();
+        gFrameCallbacks.mPrepareCallback();
+        FinishDisplayFrame();
+        gFrameCallbacks.mFrameEndCallback();
+        frameTime = RecordFrameTimes_inline();
+        remaining--;
+    } while (remaining > 0);
+    return frameTime;
+}
+
+s32 PrepareDisplayFrame(void) {
+    s32 (*callback)();
+
+    StartDisplayFrame_inline();
     callback = gFrameCallbacks.mPrepareCallback;
     return callback(callback);
 }
@@ -1136,91 +1086,45 @@ s32 FinishDisplayFrame(void) {
 }
 
 s32 RecordFrameTimes(void) {
-    s64 tick;
-    struct DisplaySettings *countSettings;
-    struct DisplaySettings *waitSettings;
-    s64 sinceWait;
-    s64 sinceWaitScaled;
-    struct DisplaySettings *totalSettings;
-    s64 sinceStart;
-    s64 sinceStartScaled;
-    s32 frameTime;
-
     gFrameCallbacks.mFrameEndCallback();
-    tick = OS_GetTick();
-    countSettings = gDisplaySettings;
-    countSettings->mFinishedFrames++;
-    waitSettings = gDisplaySettings;
-    sinceWait = tick - waitSettings->mWaitEndTick;
-    sinceWaitScaled = sinceWait * 0xfa00;
-    waitSettings->mTimeSinceWaitEnd = _ll_udiv(sinceWaitScaled, 0x82ea, 0);
-    totalSettings = gDisplaySettings;
-    sinceStart = tick - totalSettings->mFrameStartTick;
-    sinceStartScaled = sinceStart * 0xfa00;
-    frameTime = _ll_udiv(sinceStartScaled, 0x82ea, 0);
-    totalSettings->mTimeSinceFrameStart = frameTime;
-    return frameTime;
+    return RecordFrameTimes_inline();
 }
 
 s32 RecordFrameTimesNoCallback(void) {
-    s64 tick;
-    struct DisplaySettings *countSettings;
-    struct DisplaySettings *waitSettings;
-    s64 sinceWait;
-    s64 sinceWaitScaled;
-    struct DisplaySettings *totalSettings;
-    s64 sinceStart;
-    s64 sinceStartScaled;
-    s32 frameTime;
+    return RecordFrameTimes_inline();
+}
 
-    tick = OS_GetTick();
-    countSettings = gDisplaySettings;
-    countSettings->mFinishedFrames++;
-    waitSettings = gDisplaySettings;
-    sinceWait = tick - waitSettings->mWaitEndTick;
-    sinceWaitScaled = sinceWait * 0xfa00;
-    waitSettings->mTimeSinceWaitEnd = _ll_udiv(sinceWaitScaled, 0x82ea, 0);
-    totalSettings = gDisplaySettings;
-    sinceStart = tick - totalSettings->mFrameStartTick;
-    sinceStartScaled = sinceStart * 0xfa00;
-    frameTime = _ll_udiv(sinceStartScaled, 0x82ea, 0);
-    totalSettings->mTimeSinceFrameStart = frameTime;
-    return frameTime;
+static inline void SetFadeToClear_inline(struct BrightnessFade *fade, s16 frameCount) {
+    fade->mIsWipe = FALSE;
+    fade->mState = BRIGHTNESS_FADE_TO_CLEAR;
+    fade->mFadeFrames = 0;
+    fade->mFadeFrameCount = frameCount;
+    fade->mUpdateCallback = UpdateBrightnessFade;
+    fade->mWipeDelayTimer = 0;
+}
+
+static inline void SetFadeToFaded_inline(struct BrightnessFade *fade, BOOL positive, s16 frameCount) {
+    fade->mIsWipe = FALSE;
+    fade->mState = BRIGHTNESS_FADE_TO_FADED;
+    fade->mPositive = positive;
+    fade->mFadeFrames = 0;
+    fade->mFadeFrameCount = frameCount;
+    fade->mUpdateCallback = UpdateBrightnessFade;
 }
 
 s32 StartFadeToClear(s16 frameCount) {
-    gMainBrightnessFade.mIsWipe = FALSE;
-    gMainBrightnessFade.mState = BRIGHTNESS_FADE_TO_CLEAR;
-    gMainBrightnessFade.mFadeFrames = 0;
-    gMainBrightnessFade.mFadeFrameCount = frameCount;
-    gMainBrightnessFade.mUpdateCallback = UpdateBrightnessFade;
-    gMainBrightnessFade.mWipeDelayTimer = 0;
-    gSubBrightnessFade.mIsWipe = FALSE;
-    gSubBrightnessFade.mState = BRIGHTNESS_FADE_TO_CLEAR;
-    gSubBrightnessFade.mFadeFrames = 0;
-    gSubBrightnessFade.mFadeFrameCount = frameCount;
-    gSubBrightnessFade.mUpdateCallback = UpdateBrightnessFade;
-    gSubBrightnessFade.mWipeDelayTimer = 0;
+    SetFadeToClear_inline(&gMainBrightnessFade, frameCount);
+    SetFadeToClear_inline(&gSubBrightnessFade, frameCount);
     return frameCount;
 }
 
 s32 StartMainFadeToClear(s16 frameCount) {
-    gMainBrightnessFade.mIsWipe = FALSE;
-    gMainBrightnessFade.mState = BRIGHTNESS_FADE_TO_CLEAR;
-    gMainBrightnessFade.mFadeFrames = 0;
-    gMainBrightnessFade.mFadeFrameCount = frameCount;
-    gMainBrightnessFade.mUpdateCallback = UpdateBrightnessFade;
-    gMainBrightnessFade.mWipeDelayTimer = 0;
+    SetFadeToClear_inline(&gMainBrightnessFade, frameCount);
     return frameCount;
 }
 
 s32 StartSubFadeToClear(s16 frameCount) {
-    gSubBrightnessFade.mIsWipe = FALSE;
-    gSubBrightnessFade.mState = BRIGHTNESS_FADE_TO_CLEAR;
-    gSubBrightnessFade.mFadeFrames = 0;
-    gSubBrightnessFade.mFadeFrameCount = frameCount;
-    gSubBrightnessFade.mUpdateCallback = UpdateBrightnessFade;
-    gSubBrightnessFade.mWipeDelayTimer = 0;
+    SetFadeToClear_inline(&gSubBrightnessFade, frameCount);
     return frameCount;
 }
 
@@ -1230,51 +1134,21 @@ void StartWipeToClear(void) {
 }
 
 void StartFadeToFadedNegative(s16 frameCount) {
-    gMainBrightnessFade.mIsWipe = FALSE;
-    gMainBrightnessFade.mState = BRIGHTNESS_FADE_TO_FADED;
-    gMainBrightnessFade.mPositive = FALSE;
-    gMainBrightnessFade.mFadeFrames = 0;
-    gMainBrightnessFade.mFadeFrameCount = frameCount;
-    gMainBrightnessFade.mUpdateCallback = UpdateBrightnessFade;
-    gSubBrightnessFade.mIsWipe = FALSE;
-    gSubBrightnessFade.mState = BRIGHTNESS_FADE_TO_FADED;
-    gSubBrightnessFade.mPositive = FALSE;
-    gSubBrightnessFade.mFadeFrames = 0;
-    gSubBrightnessFade.mFadeFrameCount = frameCount;
-    gSubBrightnessFade.mUpdateCallback = UpdateBrightnessFade;
+    SetFadeToFaded_inline(&gMainBrightnessFade, FALSE, frameCount);
+    SetFadeToFaded_inline(&gSubBrightnessFade, FALSE, frameCount);
 }
 
 void StartFadeToFadedPositive(s16 frameCount) {
-    gMainBrightnessFade.mIsWipe = FALSE;
-    gMainBrightnessFade.mState = BRIGHTNESS_FADE_TO_FADED;
-    gMainBrightnessFade.mPositive = TRUE;
-    gMainBrightnessFade.mFadeFrames = 0;
-    gMainBrightnessFade.mFadeFrameCount = frameCount;
-    gMainBrightnessFade.mUpdateCallback = UpdateBrightnessFade;
-    gSubBrightnessFade.mIsWipe = FALSE;
-    gSubBrightnessFade.mState = BRIGHTNESS_FADE_TO_FADED;
-    gSubBrightnessFade.mPositive = TRUE;
-    gSubBrightnessFade.mFadeFrames = 0;
-    gSubBrightnessFade.mFadeFrameCount = frameCount;
-    gSubBrightnessFade.mUpdateCallback = UpdateBrightnessFade;
+    SetFadeToFaded_inline(&gMainBrightnessFade, TRUE, frameCount);
+    SetFadeToFaded_inline(&gSubBrightnessFade, TRUE, frameCount);
 }
 
 void StartMainFadeToFadedPositive(s16 frameCount) {
-    gMainBrightnessFade.mIsWipe = FALSE;
-    gMainBrightnessFade.mState = BRIGHTNESS_FADE_TO_FADED;
-    gMainBrightnessFade.mPositive = TRUE;
-    gMainBrightnessFade.mFadeFrames = 0;
-    gMainBrightnessFade.mFadeFrameCount = frameCount;
-    gMainBrightnessFade.mUpdateCallback = UpdateBrightnessFade;
+    SetFadeToFaded_inline(&gMainBrightnessFade, TRUE, frameCount);
 }
 
 void StartSubFadeToFadedPositive(s16 frameCount) {
-    gSubBrightnessFade.mIsWipe = FALSE;
-    gSubBrightnessFade.mState = BRIGHTNESS_FADE_TO_FADED;
-    gSubBrightnessFade.mPositive = TRUE;
-    gSubBrightnessFade.mFadeFrames = 0;
-    gSubBrightnessFade.mFadeFrameCount = frameCount;
-    gSubBrightnessFade.mUpdateCallback = UpdateBrightnessFade;
+    SetFadeToFaded_inline(&gSubBrightnessFade, TRUE, frameCount);
 }
 
 void StartWipeToFaded(void) {
@@ -1285,24 +1159,11 @@ void StartWipeToFaded(void) {
 // Runs frames until both screens are fully faded.
 s32 RunFramesUntilFaded(void (*updateFunc)(), void (*afterFunc)()) {
     void (*update)();
-    struct DisplaySettings *startSettings;
-    s64 tick;
-    struct DisplaySettings *countSettings;
-    struct DisplaySettings *waitSettings;
-    s64 sinceWait;
-    s64 sinceWaitScaled;
-    struct DisplaySettings *totalSettings;
-    s64 sinceStart;
-    s64 sinceStartScaled;
     s32 subState;
 
     update = updateFunc;
     do {
-        startSettings = gDisplaySettings;
-        startSettings->mFrameStartTick = OS_GetTick();
-        if (startSettings->mDesc.mBg0As == 1) {
-            G3X_Reset();
-        }
+        StartDisplayFrame_inline();
         gFrameCallbacks.mPrepareCallback();
         update();
         FinishDisplayFrame();
@@ -1310,17 +1171,7 @@ s32 RunFramesUntilFaded(void (*updateFunc)(), void (*afterFunc)()) {
             afterFunc();
         }
         gFrameCallbacks.mFrameEndCallback();
-        tick = OS_GetTick();
-        countSettings = gDisplaySettings;
-        countSettings->mFinishedFrames++;
-        waitSettings = gDisplaySettings;
-        sinceWait = tick - waitSettings->mWaitEndTick;
-        sinceWaitScaled = sinceWait * 0xfa00;
-        waitSettings->mTimeSinceWaitEnd = _ll_udiv(sinceWaitScaled, 0x82ea, 0);
-        totalSettings = gDisplaySettings;
-        sinceStart = tick - totalSettings->mFrameStartTick;
-        sinceStartScaled = sinceStart * 0xfa00;
-        totalSettings->mTimeSinceFrameStart = _ll_udiv(sinceStartScaled, 0x82ea, 0);
+        RecordFrameTimes_inline();
     } while (gMainBrightnessFade.mState != BRIGHTNESS_FADE_FADED ||
              (subState = gSubBrightnessFade.mState) != BRIGHTNESS_FADE_FADED);
     return subState;
@@ -1357,7 +1208,7 @@ BOOL IsSubBrightnessFadeClear(void) {
 }
 
 void SetFrameCallback(s32 phase, void (*callback)()) {
-    ((s32 *) &gFrameCallbacks)[phase] = (s32) callback;
+    ((void (**)()) & gFrameCallbacks)[phase] = callback;
 }
 
 // Heap visitor that adds up the sizes of the blocks of one group.
@@ -1390,7 +1241,7 @@ void InitHeapAllocator(void *allocator, void *heap, s32 alignment) {
     }
 }
 
-void *HeapAlloc(void *heap, u32 size) {
+static inline void *AllocHeapBlock_inline(void *heap, u32 size) {
     s32 signature;
     void *block;
     NNSiFndHeapHead *heapHead;
@@ -1407,6 +1258,10 @@ void *HeapAlloc(void *heap, u32 size) {
             break;
     }
     return block;
+}
+
+void *HeapAlloc(void *heap, u32 size) {
+    return AllocHeapBlock_inline(heap, size);
 }
 
 void *HeapAllocAligned(void *heap, s32 size, s32 alignment) {
@@ -1467,7 +1322,7 @@ s32 GetHeapGroupSize(NNSFndHeapHandle heap, s32 groupId) {
 
 void HeapDestroy(void *heap) {
     s32 signature;
-    s32 *parentHeap;
+    NNSiFndHeapHead *parentHeap;
     s32 parentSignature;
     NNSiFndHeapHead *heapHead;
 
@@ -1485,10 +1340,10 @@ void HeapDestroy(void *heap) {
     if (parentHeap == NULL) {
         return;
     }
-    parentSignature = *parentHeap;
+    parentSignature = parentHeap->mSignature;
     switch (parentSignature) {
         case HEAP_SIGNATURE_EXP_HEAP:
-            NNS_FndFreeToExpHeap((NNSFndHeapHandle) parentHeap, heap);
+            NNS_FndFreeToExpHeap(parentHeap, heap);
             break;
         case HEAP_SIGNATURE_FRAME_HEAP:
             break;
@@ -1514,85 +1369,41 @@ s32 HeapResizeBlock(void *heap, NNSG3dResFileHeader *block, u32 newSize) {
     return result;
 }
 
-NNSFndHeapHandle CreateExpHeapFromMaxFree(void *parent) {
+static inline s32 GetHeapAllocatableSize_inline(void *heap) {
     s32 signature;
     s32 size;
-    s32 blockSignature;
-    void *block;
     NNSiFndHeapHead *heapHead;
 
-    heapHead = parent;
+    heapHead = heap;
     signature = heapHead->mSignature;
     size = 0;
     switch (signature) {
         case HEAP_SIGNATURE_EXP_HEAP:
-            size = NNS_FndGetAllocatableSizeForExpHeapEx(parent, 4);
+            size = NNS_FndGetAllocatableSizeForExpHeapEx(heap, 4);
             break;
         case HEAP_SIGNATURE_FRAME_HEAP:
-            size = NNS_FndGetAllocatableSizeForFrmHeapEx(parent, 4);
+            size = NNS_FndGetAllocatableSizeForFrmHeapEx(heap, 4);
             break;
     }
-    blockSignature = heapHead->mSignature;
-    block = NULL;
-    switch (blockSignature) {
-        case HEAP_SIGNATURE_EXP_HEAP:
-            block = NNS_FndAllocFromExpHeapEx(parent, size, 4);
-            break;
-        case HEAP_SIGNATURE_FRAME_HEAP:
-            block = NNS_FndAllocFromFrmHeapEx(parent, size, 4);
-            break;
-    }
-    return NNS_FndCreateExpHeapEx(block, size, 1);
+    return size;
+}
+
+NNSFndHeapHandle CreateExpHeapFromMaxFree(void *parent) {
+    s32 size;
+
+    size = GetHeapAllocatableSize_inline(parent);
+    return NNS_FndCreateExpHeapEx(AllocHeapBlock_inline(parent, size), size, 1);
 }
 
 NNSFndHeapHandle CreateFrmHeapFromMaxFree(void *parent) {
-    s32 signature;
     s32 size;
-    s32 blockSignature;
-    void *block;
-    NNSiFndHeapHead *heapHead;
 
-    heapHead = parent;
-    signature = heapHead->mSignature;
-    size = 0;
-    switch (signature) {
-        case HEAP_SIGNATURE_EXP_HEAP:
-            size = NNS_FndGetAllocatableSizeForExpHeapEx(parent, 4);
-            break;
-        case HEAP_SIGNATURE_FRAME_HEAP:
-            size = NNS_FndGetAllocatableSizeForFrmHeapEx(parent, 4);
-            break;
-    }
-    blockSignature = heapHead->mSignature;
-    block = NULL;
-    switch (blockSignature) {
-        case HEAP_SIGNATURE_EXP_HEAP:
-            block = NNS_FndAllocFromExpHeapEx(parent, size, 4);
-            break;
-        case HEAP_SIGNATURE_FRAME_HEAP:
-            block = NNS_FndAllocFromFrmHeapEx(parent, size, 4);
-            break;
-    }
-    return NNS_FndCreateFrmHeapEx(block, size, 1);
+    size = GetHeapAllocatableSize_inline(parent);
+    return NNS_FndCreateFrmHeapEx(AllocHeapBlock_inline(parent, size), size, 1);
 }
 
 void *CreateFrmHeapFromFront(void *parent, s32 size) {
-    s32 signature;
-    void *block;
-    NNSiFndHeapHead *heapHead;
-
-    heapHead = parent;
-    signature = heapHead->mSignature;
-    block = NULL;
-    switch (signature) {
-        case HEAP_SIGNATURE_EXP_HEAP:
-            block = NNS_FndAllocFromExpHeapEx(parent, size, 4);
-            break;
-        case HEAP_SIGNATURE_FRAME_HEAP:
-            block = NNS_FndAllocFromFrmHeapEx(parent, size, 4);
-            break;
-    }
-    return NNS_FndCreateFrmHeapEx(block, size, 1);
+    return NNS_FndCreateFrmHeapEx(AllocHeapBlock_inline(parent, size), size, 1);
 }
 
 s32 FrmHeapShrinkInParent(void *heap) {

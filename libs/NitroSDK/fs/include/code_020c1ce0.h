@@ -9,6 +9,10 @@
 struct DogCamera;
 struct FieldCamera;
 
+#define WALK_CAMERA_VIEW_DOG 0
+#define WALK_CAMERA_VIEW_HOLD 1
+#define WALK_CAMERA_VIEW_DOG_SIZED 2
+
 struct WalkCamera {
     /* 00 */ struct CameraView mView;
     /* 28 */ s16 mViewKind;

@@ -130,67 +130,48 @@ void ReceiveWirelessSendReply(s32 record) {
 }
 
 void ReceiveWirelessPortEvent(WirelessMessage *event) {
-    s32 stateCode;
-    struct WirelessLinkWork *link;
-    s32 linkState;
-    void (*onParent)();
-    void (*onChild)();
-    struct WirelessLinkWork *lostLink;
-    s32 lostLinkState;
-    void (*onParentLost)();
-    void (*onChildLost)();
-
     if (event->mResultCode != 0) {
         return;
     }
-    stateCode = event->mState;
-    if (stateCode == WIRELESS_EVENT_CONNECTED) {
+    if (event->mState == WIRELESS_EVENT_CONNECTED) {
         return;
     }
-    switch (stateCode) {
+    switch (event->mState) {
         default:
             return;
         case WIRELESS_EVENT_PORT_RECV:
-            link = gWirelessLink;
-            linkState = link->mState;
-            switch (linkState) {
+            switch (gWirelessLink->mState) {
                 default:
                     return;
                 case WIRELESS_LINK_PARENT:
-                    onParent = link->mReceiveCallback;
-                    if (onParent == NULL) {
+                    if (gWirelessLink->mReceiveCallback == NULL) {
                         return;
                     }
-                    onParent(event->mAid, event->mData, event->mLength);
+                    gWirelessLink->mReceiveCallback(event->mAid, event->mData, event->mLength);
                     return;
                 case WIRELESS_LINK_CHILD:
-                    onChild = link->mReceiveCallback;
-                    if (onChild == NULL) {
+                    if (gWirelessLink->mReceiveCallback == NULL) {
                         return;
                     }
-                    onChild(0, event->mData, event->mLength);
+                    gWirelessLink->mReceiveCallback(0, event->mData, event->mLength);
                     return;
             }
             break;
         case WIRELESS_EVENT_DISCONNECTED:
-            lostLink = gWirelessLink;
-            lostLinkState = lostLink->mState;
-            switch (lostLinkState) {
+            switch (gWirelessLink->mState) {
                 default:
                     return;
                 case WIRELESS_LINK_PARENT:
-                    onParentLost = lostLink->mReceiveCallback;
-                    if (onParentLost == NULL) {
+                    if (gWirelessLink->mReceiveCallback == NULL) {
                         return;
                     }
-                    onParentLost(event->mAid, 0, 0);
+                    gWirelessLink->mReceiveCallback(event->mAid, 0, 0);
                     return;
                 case WIRELESS_LINK_CHILD:
-                    onChildLost = lostLink->mReceiveCallback;
-                    if (onChildLost == NULL) {
+                    if (gWirelessLink->mReceiveCallback == NULL) {
                         return;
                     }
-                    onChildLost(0, 0, 0);
+                    gWirelessLink->mReceiveCallback(0, 0, 0);
                     return;
             }
             break;
@@ -206,31 +187,28 @@ u8 PrintWirelessLinkStatus(u8 line) {
     if (WM_ReadStatus(&status) == 0) {
         line += 2;
     } else {
-        line += 1;
+        line++;
     }
     line += 6;
     if (gWirelessLink->mAutoConnect == TRUE && gWirelessLink->mState == WIRELESS_LINK_PARENT) {
-        line += 1;
+        line++;
     }
     return line + 1;
 }
 
 static inline void SetAgilityCameraState_inline(struct AgilityCamera *camera, s32 state) {
-    s32 current;
-
     camera->mState = state;
-    current = camera->mState;
-    switch (current) {
+    switch (camera->mState) {
         default:
             return;
         case AGILITY_CAMERA_ORBIT:
             camera->mOrbitAngle = 0;
             return;
         case AGILITY_CAMERA_FIXED:
-            camera->mDogIndex = (s16) FindNextCameraDog(-1);
+            camera->mDogIndex = FindNextCameraDog(-1);
             return;
         case AGILITY_CAMERA_FOLLOW:
-            camera->mDogIndex = (s16) FindNextCameraDog(-1);
+            camera->mDogIndex = FindNextCameraDog(-1);
             ComputeAgilityFollowView(&camera->mFollowView, camera->mDogIndex);
             camera->mUseCloseView = FALSE;
             return;
@@ -266,10 +244,7 @@ void StopAgilityDogView(struct AgilityCamera *camera) {
 void InitAgilityCamera(struct AgilityCamera *camera) {
     if (GetFieldCameraMode() == 0xa) {
         SetAgilityCameraState_inline(camera, AGILITY_CAMERA_ORBIT);
-    } else {
-        if (GetFieldCameraMode() != 0xb) {
-            return;
-        }
+    } else if (GetFieldCameraMode() == 0xb) {
         SetAgilityCameraState_inline(camera, AGILITY_CAMERA_FOLLOW);
     }
 }

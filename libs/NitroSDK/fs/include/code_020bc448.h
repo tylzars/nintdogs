@@ -10,8 +10,8 @@ struct ItemCamera {
     /* 28 */ s32 mState;
 };
 
-void ConstrainChainFromEnd(struct PointChain *rope);
-void SolveChainConstraints(struct PointChain *rope);
+void ConstrainChainFromEnd(struct PointChain *chain);
+void SolveChainConstraints(struct PointChain *chain);
 void InitItemCamera();
 void UpdateItemCamera(struct ItemCamera *itemCamera, struct FieldCamera *fieldCamera);
-void PrintItemCameraDebug(void *itemCamera, s32 line);
+void PrintItemCameraDebug(struct ItemCamera *itemCamera, s32 line);

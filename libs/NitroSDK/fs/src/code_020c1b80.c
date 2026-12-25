@@ -3,11 +3,12 @@
 #include "code_020033f8.h"
 #include "code_0200658c.h"
 #include "code_020bf57c.h"
+#include "code_020bd3bc.h"
 #include "code_020c0ec0.h"
 
 UserGameInfo gBlockGameInfo;
-const ParentParameter gBlockParentParam = {&gBlockGameInfo, 0x70,  {0}, 0x400058, 0, 1, 1, 0, 0, 0, 0xc8, {0}, 0,
-                                           0x200,           0x200, {0}};
+const ParentParameter gBlockParentParam = {
+    &gBlockGameInfo, 0x70, {0}, WIRELESS_LINK_GGID, 0, 1, 1, 0, 0, 0, 0xc8, {0}, 0, 0x200, 0x200, {0}};
 
 static inline u32 ComputeBlockBitmapSize_inline(u32 size, u32 packetSize) {
     return ((size + packetSize - 1) / packetSize + 0x1f) & ~3;
@@ -21,7 +22,7 @@ void InitBlockP2p(void *heap, void *recvData, s32 dataSize) {
     u32 smallPacketBitmap;
 
     InitWirelessLink(heap, &gBlockParentParam);
-    gBlockP2p = HeapAlloc(heap, 0x134);
+    gBlockP2p = HeapAlloc(heap, sizeof(struct BlockP2pWork));
     gBlockP2p->mRecvData = recvData;
     gBlockP2p->mRecvSize = dataSize;
     gBlockP2p->mTargetMask = 1;

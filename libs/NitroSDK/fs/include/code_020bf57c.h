@@ -38,4 +38,4 @@ struct WirelessLinkWork {
 
 extern struct WirelessLinkWork *gWirelessLink;
 
-void InitWirelessLink(s32 *heap, const ParentParameter *parentParam);
+void InitWirelessLink(void *heap, const ParentParameter *parentParam);

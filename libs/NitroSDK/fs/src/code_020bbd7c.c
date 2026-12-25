@@ -12,6 +12,7 @@
 #include "main/code_020dc7dc.h"
 
 s32 gItemStateCameraHoldTimer = -2;
+// [CATEGORY6_CAMERA_PULLED] is set by a long downward drag while the item is held.
 s32 gItemCategory6CameraHold[2] = {-2, 0};
 char gAgilityOpening1DgcName[] = "/AgilityOpening1.dgc";
 char gFrisbeeOpening1DgcName[] = "/FrisbeeOpening1.dgc";
@@ -63,7 +64,6 @@ void SetupDogCameraMode3(struct DogCamera *camera) {
 
 void UpdateDogCameraMode3(struct DogCamera *camera) {
     struct DogCameraMode3State *modeState;
-    s32 state;
 
     modeState = &camera->mMode3;
     GetFieldControl(0);
@@ -81,8 +81,7 @@ void UpdateDogCameraMode3(struct DogCamera *camera) {
     if (modeState->mNextState != modeState->mState) {
         modeState->mPrevState = modeState->mState;
         modeState->mState = modeState->mNextState;
-        state = modeState->mState;
-        switch (state) {
+        switch (modeState->mState) {
             case DOG_CAMERA_MODE3_HOLD:
                 break;
             case DOG_CAMERA_MODE3_ITEM:
@@ -93,8 +92,7 @@ void UpdateDogCameraMode3(struct DogCamera *camera) {
                 break;
         }
     }
-    state = modeState->mState;
-    switch (state) {
+    switch (modeState->mState) {
         case DOG_CAMERA_MODE3_HOLD:
             break;
         case DOG_CAMERA_MODE3_ITEM:
@@ -136,7 +134,8 @@ void UpdateItemStateCamera(struct DogCamera *camera, s32 holdFrames, s32 blend, 
 
     item = GetItemOrNull_inline2(gFieldControl->mItemIndex);
     upDogIndex = GetUpStateDogIndex();
-    if (item->mStatus.mState == ITEM_STATE_AWAIT_TOUCH || item->mStatus.mState == ITEM_STATE_DRAG || item->mStatus.mState == ITEM_STATE_DRAG_GRAB) {
+    if (item->mStatus.mState == ITEM_STATE_AWAIT_TOUCH || item->mStatus.mState == ITEM_STATE_DRAG ||
+        item->mStatus.mState == ITEM_STATE_DRAG_GRAB) {
         RequestDogCameraState(camera, DOG_CAMERA_STATE_FIELD, -1, CAMERA_BLEND_DEFAULT);
         return;
     }
@@ -167,13 +166,13 @@ void UpdateItemCategory6Camera(struct DogCamera *camera, s32 holdFrames, s32 ble
     item = GetItemOrNull_inline2(gFieldControl->mItemIndex);
     upDogIndex = GetUpStateDogIndex();
     if ((u16) (s16) (item->mStatus.mState - 2) <= 1) {
-        gItemCategory6CameraHold[1] = 0;
+        gItemCategory6CameraHold[CATEGORY6_CAMERA_PULLED] = 0;
         RequestDogCameraState(camera, DOG_CAMERA_STATE_FIELD, -1, CAMERA_BLEND_DEFAULT);
         return;
     }
     if (item->mStatus.mState == ITEM_STATE_DRAG_GRAB) {
         holderIndex = item->mStatus.mHolderIndex;
-        if (gItemCategory6CameraHold[1] != 0) {
+        if (gItemCategory6CameraHold[CATEGORY6_CAMERA_PULLED] != 0) {
             RequestDogCameraState(camera, DOG_CAMERA_STATE_DOG_SIZED_NEAR, holderIndex, CAMERA_BLEND_DEFAULT);
             return;
         }
@@ -185,7 +184,7 @@ void UpdateItemCategory6Camera(struct DogCamera *camera, s32 holdFrames, s32 ble
             return;
         }
         if (gFieldControl->mTouchOffsetY > 0x50) {
-            gItemCategory6CameraHold[1] = 1;
+            gItemCategory6CameraHold[CATEGORY6_CAMERA_PULLED] = 1;
         }
         return;
     }
@@ -198,12 +197,12 @@ void UpdateItemCategory6Camera(struct DogCamera *camera, s32 holdFrames, s32 ble
     }
     if (IsItemJustLetGo_inline(item) || IsOtherItemViewChange_inline(item)) {
         RequestDogCameraState(camera, DOG_CAMERA_STATE_ITEM, -1, blend);
-        gItemCategory6CameraHold[0] = (s16) holdFrames;
+        gItemCategory6CameraHold[CATEGORY6_CAMERA_TIMER] = (s16) holdFrames;
         return;
     }
-    if (--gItemCategory6CameraHold[0] > 0) {
+    if (--gItemCategory6CameraHold[CATEGORY6_CAMERA_TIMER] > 0) {
         return;
     }
     RequestDogCameraState(camera, DOG_CAMERA_STATE_ALL_DOGS, -1, CAMERA_BLEND_DEFAULT);
-    gItemCategory6CameraHold[0] = -1;
+    gItemCategory6CameraHold[CATEGORY6_CAMERA_TIMER] = -1;
 }

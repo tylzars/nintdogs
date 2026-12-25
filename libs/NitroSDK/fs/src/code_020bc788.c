@@ -11,11 +11,9 @@
 #include "code_020ba0b0.h"
 
 void UpdateAgilityCamera(struct AgilityCamera *camera, struct FieldCamera *out) {
-    s32 state;
     struct CameraView view;
 
-    state = camera->mState;
-    switch (state) {
+    switch (camera->mState) {
         case AGILITY_CAMERA_ORBIT:
             camera->mOrbitAngle += 0x20;
             ComputeFieldCircleView(&view, camera->mOrbitAngle);
@@ -44,18 +42,18 @@ void InitPointChain(struct PointChain *chain, NNSFndHeapHandle heap, s32 pointCo
     s32 i;
     u32 vecBytes;
 
-    vecBytes = pointCount * 0xc;
+    vecBytes = pointCount * sizeof(Vec3);
     chain->mPositions = HeapAlloc(heap, vecBytes);
     chain->mPrevPositions = HeapAlloc(heap, vecBytes);
     chain->mVelocities = HeapAlloc(heap, vecBytes);
-    chain->mPinned = HeapAlloc(heap, (pointCount << 2));
+    chain->mPinned = HeapAlloc(heap, pointCount * sizeof(BOOL));
     chain->mPointCount = pointCount;
     for (i = 0; i < pointCount; i++) {
         SetVec3_inline(&chain->mPositions[i], 0, -i * spacing, 0);
         SetVec3_inline(&chain->mVelocities[i], 0, 0, 0);
         chain->mPinned[i] = FALSE;
     }
-    chain->mAnchorMode = 0;
+    chain->mAnchorMode = CHAIN_ANCHOR_START;
     chain->mSegmentLength = spacing;
 }
 
@@ -82,10 +80,8 @@ void SetChainPointPos(void *object, s32 index, Vec3 *posArg) {
     chain->mPositions[index] = *pos;
 }
 
-void GetChainPointVelocity(struct PointChain *chain, s32 index, Vec3 *outArg) {
-    Vec3 *out = outArg;
-
-    *out = chain->mVelocities[index];
+void GetChainPointVelocity(struct PointChain *chain, s32 index, Vec3 *velocity) {
+    *velocity = chain->mVelocities[index];
 }
 
 void SetChainPointVelocity(struct PointChain *chain, s32 index, void *velocityArg) {
@@ -123,12 +119,6 @@ void StoreChainPrevPositions(struct PointChain *chain) {
     for (i = 0; i < chain->mPointCount; i++) {
         chain->mPrevPositions[i] = chain->mPositions[i];
     }
-}
-
-static inline void ScaleChainVector_inline(Vec3 *vec, s64 scale) {
-    vec->x = MUL_FIXED12_ROUNDED(vec->x, scale);
-    vec->y = MUL_FIXED12_ROUNDED(vec->y, scale);
-    vec->z = MUL_FIXED12_ROUNDED(vec->z, scale);
 }
 
 void AddChainMoveToVelocity(struct PointChain *chain, s32 scale) {
@@ -198,10 +188,10 @@ BOOL CollideChainFloor(struct PointChain *chain, s32 floorY, s32 friction) {
 BOOL CollideChainWall(struct PointChain *chain, s32 floorY, s32 radius) {
     BOOL hit;
     s32 i;
-    Vec3 *sides;
+    Vec3 *blocked;
     Vec3 *positions;
     Vec3 push;
-    u8 sidesWork[16];
+    u8 blockedWork[16];
 
     hit = FALSE;
     for (i = 0; i < chain->mPointCount; i++) {
@@ -210,11 +200,11 @@ BOOL CollideChainWall(struct PointChain *chain, s32 floorY, s32 radius) {
             push.y = 0;
             push.z = 0;
             positions = chain->mPositions;
-            sides = (Vec3 *) sidesWork;
-            sides->x = 0;
-            sides->y = 0;
-            sides->z = 0;
-            if (AddUnblockedWallPush(&positions[i], floorY, radius, &push, sides)) {
+            blocked = (Vec3 *) blockedWork;
+            blocked->x = 0;
+            blocked->y = 0;
+            blocked->z = 0;
+            if (AddUnblockedWallPush(&positions[i], floorY, radius, &push, blocked)) {
                 VEC_Add(&chain->mPositions[i], &push, &chain->mPositions[i]);
                 hit = TRUE;
             }

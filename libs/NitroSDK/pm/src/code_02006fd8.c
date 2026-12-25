@@ -85,12 +85,48 @@ void InitSubCircleWipe(void) {
     InitCircleWipe(&gSubCircleWipe, TRUE);
 }
 
-void UpdateGrowingCircleWipe(struct CircleWipeState *wipe) {
+static inline void SetCircleWipeEdges_inline(struct CircleWipeState *wipe, s32 radius) {
     s32 i;
-    s32 radius;
     s32 radiusSquared;
     s32 pixelRadius;
     s32 halfWidth;
+
+    radiusSquared = MUL_FIXED12_ROUNDED_S64(radius, radius);
+    pixelRadius = FROM_FIXED12(radius);
+    wipe->mTopLine = wipe->mCenterY - pixelRadius < 0 ? 0 : wipe->mCenterY - pixelRadius;
+    wipe->mBottomLine = wipe->mCenterY + pixelRadius >= CIRCLE_WIPE_LINE_COUNT ? CIRCLE_WIPE_LINE_COUNT - 1
+                                                                               : wipe->mCenterY + pixelRadius;
+    for (i = 0; i < CIRCLE_WIPE_LINE_COUNT; i++) {
+        halfWidth = TO_FIXED12(i - wipe->mCenterY);
+        halfWidth = radiusSquared - MUL_FIXED12_ROUNDED_S64(halfWidth, halfWidth);
+        if (halfWidth > 0) {
+            halfWidth = FX_Sqrt(halfWidth);
+            wipe->mLeftEdges[i] = wipe->mCenterX - FROM_FIXED12(halfWidth);
+            if (wipe->mLeftEdges[i] < 0) {
+                wipe->mLeftEdges[i] = 0;
+            }
+            wipe->mRightEdges[i] = wipe->mCenterX + FROM_FIXED12(halfWidth);
+            if (wipe->mRightEdges[i] >= 0x100) {
+                wipe->mRightEdges[i] = 0xff;
+            }
+        } else {
+            wipe->mRightEdges[i] = wipe->mCenterX;
+            wipe->mLeftEdges[i] = wipe->mRightEdges[i];
+        }
+    }
+}
+
+static inline void FinishCircleWipe_inline(struct CircleWipeState *wipe) {
+    wipe->mState = CIRCLE_WIPE_STATE_DONE;
+    wipe->mHBlankCallback = NULL;
+    wipe->mBeforeTransferCallback = NULL;
+    reg_GXS_DB_DISPCNT &= ~0xe000;
+    reg_G2S_DB_BLDCNT = 0;
+    reg_GXS_DB_DISPCNT &= ~0x800;
+}
+
+void UpdateGrowingCircleWipe(struct CircleWipeState *wipe) {
+    s32 radius;
 
     if (wipe->mState == CIRCLE_WIPE_STATE_IDLE) {
         return;
@@ -101,45 +137,14 @@ void UpdateGrowingCircleWipe(struct CircleWipeState *wipe) {
     wipe->mWipeFrames++;
     if (wipe->mWipeFrames <= wipe->mWipeFrameCount) {
         radius = wipe->mMaxRadius * wipe->mWipeFrames / wipe->mWipeFrameCount;
-        radiusSquared = MUL_FIXED12_ROUNDED_S64(radius, radius);
-        pixelRadius = FROM_FIXED12(radius);
-        wipe->mTopLine = wipe->mCenterY - pixelRadius < 0 ? 0 : wipe->mCenterY - pixelRadius;
-        wipe->mBottomLine =
-            wipe->mCenterY + pixelRadius >= CIRCLE_WIPE_LINE_COUNT ? 0xbf : wipe->mCenterY + pixelRadius;
-        for (i = 0; i < CIRCLE_WIPE_LINE_COUNT; i++) {
-            halfWidth = TO_FIXED12(i - wipe->mCenterY);
-            halfWidth = radiusSquared - MUL_FIXED12_ROUNDED_S64(halfWidth, halfWidth);
-            if (halfWidth > 0) {
-                halfWidth = FX_Sqrt(halfWidth);
-                wipe->mLeftEdges[i] = wipe->mCenterX - FROM_FIXED12(halfWidth);
-                if (wipe->mLeftEdges[i] < 0) {
-                    wipe->mLeftEdges[i] = 0;
-                }
-                wipe->mRightEdges[i] = wipe->mCenterX + FROM_FIXED12(halfWidth);
-                if (wipe->mRightEdges[i] >= 0x100) {
-                    wipe->mRightEdges[i] = 0xff;
-                }
-            } else {
-                wipe->mRightEdges[i] = wipe->mCenterX;
-                wipe->mLeftEdges[i] = wipe->mRightEdges[i];
-            }
-        }
+        SetCircleWipeEdges_inline(wipe, radius);
     } else {
-        wipe->mState = CIRCLE_WIPE_STATE_DONE;
-        wipe->mHBlankCallback = NULL;
-        wipe->mBeforeTransferCallback = NULL;
-        reg_GXS_DB_DISPCNT &= ~0xe000;
-        reg_G2S_DB_BLDCNT = 0;
-        reg_GXS_DB_DISPCNT &= ~0x800;
+        FinishCircleWipe_inline(wipe);
     }
 }
 
 void UpdateShrinkingCircleWipe(struct CircleWipeState *wipe) {
-    s32 i;
     s32 radius;
-    s32 radiusSquared;
-    s32 pixelRadius;
-    s32 halfWidth;
 
     if (wipe->mState == CIRCLE_WIPE_STATE_IDLE) {
         return;
@@ -150,36 +155,9 @@ void UpdateShrinkingCircleWipe(struct CircleWipeState *wipe) {
     wipe->mWipeFrames++;
     if (wipe->mWipeFrames <= wipe->mWipeFrameCount) {
         radius = wipe->mMaxRadius - wipe->mMaxRadius * wipe->mWipeFrames / wipe->mWipeFrameCount;
-        radiusSquared = MUL_FIXED12_ROUNDED_S64(radius, radius);
-        pixelRadius = FROM_FIXED12(radius);
-        wipe->mTopLine = wipe->mCenterY - pixelRadius < 0 ? 0 : wipe->mCenterY - pixelRadius;
-        wipe->mBottomLine =
-            wipe->mCenterY + pixelRadius >= CIRCLE_WIPE_LINE_COUNT ? 0xbf : wipe->mCenterY + pixelRadius;
-        for (i = 0; i < CIRCLE_WIPE_LINE_COUNT; i++) {
-            halfWidth = TO_FIXED12(i - wipe->mCenterY);
-            halfWidth = radiusSquared - MUL_FIXED12_ROUNDED_S64(halfWidth, halfWidth);
-            if (halfWidth > 0) {
-                halfWidth = FX_Sqrt(halfWidth);
-                wipe->mLeftEdges[i] = wipe->mCenterX - FROM_FIXED12(halfWidth);
-                if (wipe->mLeftEdges[i] < 0) {
-                    wipe->mLeftEdges[i] = 0;
-                }
-                wipe->mRightEdges[i] = wipe->mCenterX + FROM_FIXED12(halfWidth);
-                if (wipe->mRightEdges[i] >= 0x100) {
-                    wipe->mRightEdges[i] = 0xff;
-                }
-            } else {
-                wipe->mRightEdges[i] = wipe->mCenterX;
-                wipe->mLeftEdges[i] = wipe->mRightEdges[i];
-            }
-        }
+        SetCircleWipeEdges_inline(wipe, radius);
     } else {
-        wipe->mState = CIRCLE_WIPE_STATE_DONE;
-        wipe->mHBlankCallback = NULL;
-        wipe->mBeforeTransferCallback = NULL;
-        reg_GXS_DB_DISPCNT &= ~0xe000;
-        reg_G2S_DB_BLDCNT = 0;
-        reg_GXS_DB_DISPCNT &= ~0x800;
+        FinishCircleWipe_inline(wipe);
     }
 }
 
@@ -243,8 +221,7 @@ void StartShrinkingCircleWipe(struct CircleWipeState *wipe, s32 centerX, s32 cen
 
     wipe->mStarted = TRUE;
     wipe->mState = CIRCLE_WIPE_STATE_RUNNING;
-    index = 0;
-    wipe->mWipeFrames = index;
+    wipe->mWipeFrames = 0;
     wipe->mWipeFrameCount = frameCount;
     wipe->mUpdateCallback = UpdateShrinkingCircleWipe;
     if (!wipe->mUseWindows) {
@@ -283,7 +260,7 @@ void StartShrinkingSubCircleWipe(s32 frameCount, s32 centerX, s32 centerY) {
 NNSGfdVramTransferTask **CreateVramTransferQueue(NNSFndHeapHandle heap) {
     NNSGfdVramTransferTask *tasks;
 
-    tasks = HeapAlloc(heap, 0x300);
+    tasks = HeapAlloc(heap, VRAM_TRANSFER_TASK_COUNT * sizeof(NNSGfdVramTransferTask));
     NNS_GfdInitVramTransferManager(tasks, VRAM_TRANSFER_TASK_COUNT);
     gVramTransferQueue = tasks;
     return &gVramTransferQueue;
@@ -398,63 +375,49 @@ s32 UploadTextCanvas(struct SizedTextCanvas *canvas, s32 tileX, s32 tileY) {
     return height;
 }
 
-BOOL IsRtcDateValid(struct RTCDate *date) {
-    u32 month;
-    u32 day;
-
-    if (date->mYear >= 0x64) {
-        return FALSE;
-    }
-    month = date->mMonth;
-    if (month < 1 || month > 0xc) {
-        return FALSE;
-    }
-    day = date->mDay;
-    if (day < 1 || day > 0x1f) {
-        return FALSE;
-    }
-    return TRUE;
-}
-
-BOOL IsRtcTimeValid(struct RTCTime *time) {
-    if (time->mHour >= 0x18) {
-        return FALSE;
-    }
-    if (time->mMinute >= 0x3c) {
-        return FALSE;
-    }
-    return time->mSecond < 0x3c;
-}
-
 static inline BOOL IsRtcDateValid_inline(struct RTCDate *date) {
     u32 month;
     u32 day;
 
-    if (date->mYear >= 0x64) {
+    if (date->mYear >= 100) {
         return FALSE;
     }
     month = date->mMonth;
-    if (month < 1 || month > 0xc) {
+    if (month < 1 || month > 12) {
         return FALSE;
     }
     day = date->mDay;
-    if (day < 1 || day > 0x1f) {
+    if (day < 1 || day > 31) {
         return FALSE;
     }
     return TRUE;
 }
 
 static inline BOOL IsRtcTimeValid_inline(struct RTCTime *time) {
-    if (time->mHour >= 0x18) {
+    if (time->mHour >= 24) {
         return FALSE;
     }
-    if (time->mMinute >= 0x3c) {
+    if (time->mMinute >= 60) {
         return FALSE;
     }
-    if (time->mSecond >= 0x3c) {
+    if (time->mSecond >= 60) {
         return FALSE;
     }
     return TRUE;
+}
+
+BOOL IsRtcDateValid(struct RTCDate *date) {
+    return IsRtcDateValid_inline(date);
+}
+
+BOOL IsRtcTimeValid(struct RTCTime *time) {
+    if (time->mHour >= 24) {
+        return FALSE;
+    }
+    if (time->mMinute >= 60) {
+        return FALSE;
+    }
+    return time->mSecond < 60;
 }
 
 void StoreRtcReading(RTCResult result, void *arg) {
@@ -473,9 +436,7 @@ void StoreRtcReading(RTCResult result, void *arg) {
     clock->mTime = clock->mReadTime;
 }
 
-s32 ReadRtcDateAndTime(struct RTCDate *date, struct RTCTime *time) {
-    s32 result;
-
+static inline void ResetRtcReading_inline(struct RTCDate *date, struct RTCTime *time) {
     date->mYear = 0;
     date->mMonth = 1;
     date->mDay = 1;
@@ -483,6 +444,12 @@ s32 ReadRtcDateAndTime(struct RTCDate *date, struct RTCTime *time) {
     time->mHour = 0;
     time->mMinute = 0;
     time->mSecond = 0;
+}
+
+s32 ReadRtcDateAndTime(struct RTCDate *date, struct RTCTime *time) {
+    s32 result;
+
+    ResetRtcReading_inline(date, time);
     while ((result = GetDateAndTime(date, time)) != RTC_RESULT_SUCCESS) {
     }
     return result;
@@ -490,7 +457,6 @@ s32 ReadRtcDateAndTime(struct RTCDate *date, struct RTCTime *time) {
 
 struct ClockAndTouch *InitClockAndTouch(NNSFndHeapHandle heap) {
     struct ClockAndTouch *clock;
-    struct RTCTime *time;
     TPCalibrateParam calibration;
 
     clock = HeapAlloc(heap, sizeof(struct ClockAndTouch));
@@ -501,15 +467,8 @@ struct ClockAndTouch *InitClockAndTouch(NNSFndHeapHandle heap) {
     SendTouchCommand3(3, 0x1e);
     TP_WaitBusy(8);
     TP_CheckError(8);
-    clock->mReadDate.mYear = 0;
-    clock->mReadDate.mMonth = 1;
-    clock->mReadDate.mDay = 1;
-    clock->mReadDate.mWeek = 0;
-    clock->mReadTime.mHour = 0;
-    clock->mReadTime.mMinute = 0;
-    clock->mReadTime.mSecond = 0;
-    time = &clock->mReadTime;
-    while (GetDateAndTime(clock, time) != RTC_RESULT_SUCCESS) {
+    ResetRtcReading_inline(&clock->mReadDate, &clock->mReadTime);
+    while (GetDateAndTime(&clock->mReadDate, &clock->mReadTime) != RTC_RESULT_SUCCESS) {
     }
     clock->mDate = clock->mReadDate;
     clock->mTime = clock->mReadTime;
@@ -517,37 +476,28 @@ struct ClockAndTouch *InitClockAndTouch(NNSFndHeapHandle heap) {
     clock->mTouch.mX = 0;
     clock->mTouch.mY = 0;
     clock->mTouch.mTouch = 0;
-    clock->mTouch.mValidity = 3;
+    clock->mTouch.mValidity = TOUCH_VALIDITY_INVALID;
     gClockAndTouch = clock;
     return clock;
 }
 
 // Takes a touch sample and asks for the date and time, once per main loop pass.
 s32 UpdateClockAndTouch(void) {
-    struct ClockAndTouch *touchRecord;
     struct ClockAndTouch *clock;
     TPData sample;
 
     TP_RequestSamplingAsync();
     if (!TP_WaitCalibratedResult(&sample)) {
-        touchRecord = gClockAndTouch;
-        touchRecord->mTouch = sample;
+        gClockAndTouch->mTouch = sample;
     }
     clock = gClockAndTouch;
-    return GetDateAndTimeAsync(clock, &clock->mReadTime, StoreRtcReading, clock);
+    return GetDateAndTimeAsync(&clock->mReadDate, &clock->mReadTime, StoreRtcReading, clock);
 }
 
 void GetTouchData(TPData *samples, s32 count) {
     s32 index;
-    struct ClockAndTouch *clock;
 
-    index = 0;
-    if (count <= 0) {
-        return;
+    for (index = 0; index < count; index++) {
+        samples[index] = gClockAndTouch->mTouch;
     }
-    clock = gClockAndTouch;
-    do {
-        samples[index] = clock->mTouch;
-        index++;
-    } while (index < count);
 }

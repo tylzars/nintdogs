@@ -26,13 +26,14 @@
 #include "sin_cos_table.h"
 
 #define HEAP_GROUP_TAG_COUNT 8
+#define NONE_TAG_COUNT 7
 u8 gNoneTagName[] = "NONE    ";
 struct EaseFunctions gEaseFunctions = {EaseLinear, EaseSineIn,    EaseSineOut,        EaseSquare,   EaseSquareRoot,
                                        EaseCube,   EaseSineInOut, EaseSineInOutByCos, EaseCubeOutIn};
 u8 gDefaultHeapTagName[] = "UNKNOWN ";
 struct HeapGroupTag gHeapGroupTags[HEAP_GROUP_TAG_COUNT];
 NNSFndHeapHandle gTaggedHeap;
-struct NoneTagEntry gNoneTagTable[7];
+struct NoneTagEntry gNoneTagTable[NONE_TAG_COUNT];
 
 struct TouchState gTouchState;
 
@@ -66,7 +67,7 @@ s32 EaseSineIn(s32 progress) {
     if (progress >= EASE_ONE) {
         return EASE_ONE;
     }
-    return EASE_ONE - FX_SinCosTable_[((u16) (progress << 2) >> 4 << 1) + 1];
+    return EASE_ONE - COS_OF_ANGLE((u16) (progress << 2));
 }
 
 s32 EaseSineInOut(s32 progress) {
@@ -91,8 +92,8 @@ s32 EaseSineInOutByCos(s32 progress) {
     if (progress >= EASE_ONE) {
         return EASE_ONE;
     }
-    cosine = FX_SinCosTable_[((u16) (progress << 3) >> 4 << 1) + 1];
-    return EASE_HALF - MUL_FIXED12_ROUNDED(cosine, 0x800);
+    cosine = COS_OF_ANGLE((u16) (progress << 3));
+    return EASE_HALF - MUL_FIXED12_ROUNDED(cosine, EASE_HALF);
 }
 
 s32 EaseSquare(s32 progress) {
@@ -147,7 +148,6 @@ s32 EaseCubeOutIn(s32 progress) {
     return MUL_FIXED12_ROUNDED(cubed, EASE_HALF) + EASE_HALF;
 }
 
-#define OAM_BUFFER_CLEAR_VALUE 0xc0
 // An OAM buffer: entries are collected here and copied to OAM later.
 struct OamBuffer *CreateOamBuffer(NNSFndHeapHandle heap, s32 maxEntries) {
     struct OamBuffer *buffer;
@@ -219,31 +219,32 @@ NNSG2dPaletteData *LoadNclrData(NNSG2dBinaryFileHeader *file) {
     return paletteData;
 }
 
-// Writes the unit vector of the source and returns the source length.
+// Writes the unit vector of the source and returns the source length. The divider gives 2^56 / length^2 and
+// the square root twice the length, so their product times a component, over 2^45, is that component of the unit.
 s32 NormalizeAndGetLength(void *src, void *dst) {
     const Vec3 *source = src;
     Vec3 *dest = dst;
-    s64 t;
+    s64 wide;
     s32 root;
 
-    t = (s64) source->x * source->x;
-    t += (s64) source->y * source->y;
-    t += (s64) source->z * source->z;
+    wide = (s64) source->x * source->x;
+    wide += (s64) source->y * source->y;
+    wide += (s64) source->z * source->z;
     reg_CP_DIVCNT = 2;
     reg_CP_DIV_NUMER = (u64) 1 << 56;
-    reg_CP_DIV_DENOM = t;
+    reg_CP_DIV_DENOM = wide;
     reg_CP_SQRTCNT = 1;
-    reg_CP_SQRT_PARAM = t << 2;
+    reg_CP_SQRT_PARAM = wide << 2;
     while (reg_CP_SQRTCNT & 0x8000) {
     }
     root = reg_CP_SQRT_RESULT;
     while (reg_CP_DIVCNT & 0x8000) {
     }
-    t = reg_CP_DIV_RESULT;
-    t *= root;
-    dest->x = (s32) ((t * source->x + ((s64) 1 << 44)) >> 45);
-    dest->y = (s32) ((t * source->y + ((s64) 1 << 44)) >> 45);
-    dest->z = (s32) ((t * source->z + ((s64) 1 << 44)) >> 45);
+    wide = reg_CP_DIV_RESULT;
+    wide *= root;
+    dest->x = (s32) ((wide * source->x + ((s64) 1 << 44)) >> 45);
+    dest->y = (s32) ((wide * source->y + ((s64) 1 << 44)) >> 45);
+    dest->z = (s32) ((wide * source->z + ((s64) 1 << 44)) >> 45);
     return (root + 1) >> 1;
 }
 
@@ -256,7 +257,7 @@ void InitHeapGroupTags(void *heap) {
         gHeapGroupTags[index].mGroupId = 0xff;
         gHeapGroupTags[index].mUnk_06 = 0;
     }
-    for (index = 0; index < 7; index++) {
+    for (index = 0; index < NONE_TAG_COUNT; index++) {
         gNoneTagTable[index].mName = gNoneTagName;
         gNoneTagTable[index].mUnk_04 = 0;
         gNoneTagTable[index].mUnk_08 = 0;
@@ -384,13 +385,13 @@ struct DebugMonitor *gDebugMonitor;
 BOOL SetDebugMonitorCallback(u32 index, void (*callback)()) {
     BOOL stored;
     struct DebugMonitor *monitor;
-    s32 *callbacks;
+    void (**callbacks)();
 
     stored = FALSE;
     monitor = gDebugMonitor;
     callbacks = monitor->mCallbacks;
     if (callbacks != NULL && index < monitor->mCallbackCount) {
-        callbacks[index] = (s32) callback;
+        callbacks[index] = callback;
         stored = TRUE;
     }
     return stored;
@@ -438,7 +439,7 @@ void UpdateTouchState(void) {
         gTouchState.mX = sample.mX;
         gTouchState.mY = sample.mY;
         gTouchState.mFlags = 0;
-        if ((prevState.mFlags & TOUCH_STATE_DOWN) != 0) {
+        if (prevState.mFlags & TOUCH_STATE_DOWN) {
             gTouchState.mFlags |= TOUCH_STATE_RELEASED;
         }
         return;

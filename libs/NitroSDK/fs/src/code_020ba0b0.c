@@ -14,7 +14,7 @@ void BlendCameraView(struct CameraView *result, struct CameraView *from, struct 
     result->mUp.x = from->mUp.x + MUL_FIXED12_ROUNDED(aimRatio, goal->mUp.x - from->mUp.x);
     result->mUp.y = from->mUp.y + MUL_FIXED12_ROUNDED(aimRatio, goal->mUp.y - from->mUp.y);
     result->mUp.z = from->mUp.z + MUL_FIXED12_ROUNDED(aimRatio, goal->mUp.z - from->mUp.z);
-    if (TryNormalizeVec3_inline(&result->mUp) == 0) {
+    if (!TryNormalizeVec3_inline(&result->mUp)) {
         result->mUp = goal->mUp;
     }
     result->mFov = EaseValueWithMinStep(from->mFov, goal->mFov, fovRatio, 23);
@@ -25,14 +25,14 @@ s32 PrintCameraViewDebug(void *view, s32 line) {
 }
 
 void GetCameraEditOrbitView(struct CameraEditOrbit *orbit, struct CameraView *view) {
-    ComputeOrbitPos(&view->mPos, &orbit->mTarget, orbit->mPitch.mDistance, orbit->mPitch.mPitch, orbit->mPitch.mYaw);
+    ComputeOrbitPos(&view->mPos, &orbit->mTarget, orbit->mAngles.mDistance, orbit->mAngles.mPitch, orbit->mAngles.mYaw);
     view->mTarget = orbit->mTarget;
     view->mUp = orbit->mUp;
     view->mFov = orbit->mFov;
 }
 
 void SetCameraEditOrbitFromView(struct CameraView *view, struct CameraEditOrbit *orbit) {
-    ComputeOrbitAngles(&view->mPos, &view->mTarget, &orbit->mPitch.mDistance, &orbit->mPitch, &orbit->mPitch.mYaw);
+    ComputeOrbitAngles(&view->mPos, &view->mTarget, &orbit->mAngles.mDistance, &orbit->mAngles, &orbit->mAngles.mYaw);
     orbit->mTarget = view->mTarget;
     orbit->mUp = view->mUp;
     orbit->mFov = view->mFov;

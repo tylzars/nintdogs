@@ -68,7 +68,7 @@
 struct ExceptionContext;
 
 struct HeapCall {
-    /* 00 */ s32 mName;
+    /* 00 */ const char *mName;
     /* 04 */ s32 mOverlayId;
     /* 08 */ s32 (*mFunc)();
     /* 0c */ void *mHeap;
@@ -118,7 +118,7 @@ NNSFndHeapHandle GetArena4RootHeap(void);
 void InitHeapCall(struct HeapCall *call, s32 (*func)());
 void InitOverlayHeapCall(struct HeapCall *call, s32 (*func)(), s32 overlayId);
 void SetHeapCallFunc(struct HeapCall *call, s32 (*func)());
-s32 RunHeapCall(void *callPtr, void *argument);
+s32 RunHeapCall(struct HeapCall *call, void *argument);
 struct HeapCall *GetCurrentHeapCall(void);
 void *GetHeap(struct HeapCall *call);
 void *GetArena4Heap(struct HeapCall *call);

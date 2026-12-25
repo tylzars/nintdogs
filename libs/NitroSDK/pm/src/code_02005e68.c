@@ -18,30 +18,28 @@ NNSG2dPaletteData *gDebugFontPalette;
 u8 gDebugTextBuffer[128];
 u16 gDebugTextScreen[768];
 
+static inline NNSG2dBinaryFileHeader *ReadWholeFile_inline(FSFile *file, void *heap, char *path) {
+    u32 size;
+    NNSG2dBinaryFileHeader *data;
+
+    FS_OpenFile(file, path);
+    size = file->mProp.p.mEndPos - file->mProp.p.mStartPos;
+    data = HeapAlloc(heap, size);
+    FS_ReadFile(file, data, size);
+    FS_CloseFile(file);
+    return data;
+}
+
 // Loads the character and palette files of the debug font once.
 void LoadDebugFont(void *heap, char *charPath, char *palettePath) {
-    u32 charSize;
-    NNSG2dBinaryFileHeader *charFile;
-    u32 paletteSize;
-    NNSG2dBinaryFileHeader *paletteFile;
     FSFile file;
 
     if (gDebugFontChars != NULL) {
         return;
     }
     InitFile(&file);
-    FS_OpenFile(&file, charPath);
-    charSize = file.mProp.p.mEndPos - file.mProp.p.mStartPos;
-    charFile = HeapAlloc(heap, charSize);
-    FS_ReadFile(&file, charFile, charSize);
-    FS_CloseFile(&file);
-    gDebugFontChars = LoadNcgrData(charFile);
-    FS_OpenFile(&file, palettePath);
-    paletteSize = file.mProp.p.mEndPos - file.mProp.p.mStartPos;
-    paletteFile = HeapAlloc(heap, paletteSize);
-    FS_ReadFile(&file, paletteFile, paletteSize);
-    FS_CloseFile(&file);
-    gDebugFontPalette = LoadNclrData(paletteFile);
+    gDebugFontChars = LoadNcgrData(ReadWholeFile_inline(&file, heap, charPath));
+    gDebugFontPalette = LoadNclrData(ReadWholeFile_inline(&file, heap, palettePath));
 }
 
 BOOL *EnableDebugText(void) {
@@ -52,10 +50,10 @@ BOOL *EnableDebugText(void) {
 }
 
 void UploadDebugTextScreen(void) {
-    if (gDebugTextEnabled == FALSE) {
+    if (!gDebugTextEnabled) {
         return;
     }
-    GX_LoadBG1Scr(gDebugTextScreen, 0, 0x600);
+    GX_LoadBG1Scr(gDebugTextScreen, 0, sizeof(gDebugTextScreen));
 }
 
 void DisableDebugText(void) {
@@ -65,15 +63,15 @@ void DisableDebugText(void) {
 void ClearDebugText(void) {
     vu16 blank;
 
-    if (gDebugTextEnabled == FALSE) {
+    if (!gDebugTextEnabled) {
         return;
     }
     blank = 0xf000;
-    MIi_CpuClear16(blank, gDebugTextScreen, 0x600);
+    MIi_CpuClear16(blank, gDebugTextScreen, sizeof(gDebugTextScreen));
 }
 
 static inline void PutDebugChar(s32 x, s32 y, u32 code) {
-    if (gDebugTextEnabled != FALSE && (u32) x < 32 && (u32) y < 24) {
+    if (gDebugTextEnabled && (u32) x < 32 && (u32) y < 24) {
         ((u16(*)[0x400]) gDebugTextScreen)[(x >> 5) + (y >> 5) * 2][((y & 31) << 5) + (x & 31)] =
             ((code - 32) & 0x3fff) | 0xf000;
     }
@@ -83,7 +81,7 @@ static inline void PutDebugString(u8 startX, u8 y, const u8 *text) {
     u8 x;
 
     x = startX;
-    if (gDebugTextEnabled == FALSE) {
+    if (!gDebugTextEnabled) {
         return;
     }
     while (*text != 0) {
@@ -101,12 +99,10 @@ static inline void PutDebugString(u8 startX, u8 y, const u8 *text) {
 void PrintDebugText(u8 x, u8 y, const char *format, ...) {
     va_list args;
 
-    if (gDebugTextEnabled == FALSE) {
+    if (!gDebugTextEnabled) {
         return;
     }
     va_start(args, format);
-    vsnprintf((char *) gDebugTextBuffer, 0x80, format, args);
+    vsnprintf((char *) gDebugTextBuffer, sizeof(gDebugTextBuffer), format, args);
     PutDebugString(x, y, gDebugTextBuffer);
 }
-
-enum DisplayRegisterField { DISPLAY_REGISTER_FIELD_0, DISPLAY_REGISTER_FIELD_1 };

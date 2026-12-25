@@ -14,60 +14,31 @@
 #include "main/code_02118a30.h"
 
 void BouncePotOffWall(struct ItemObject *item, Vec3 *normal) {
-    struct ItemPhysicsParams **work = item->mWork;
-    BounceItemOffWall(item, normal, (*work)->mMotionParams[2], 0);
+    struct PotWork *work = item->mWork;
+    BounceItemOffWall(item, normal, work->mPhysicsParams->mMotionParams[2], 0);
 }
 
 void CatchOrFreePot(struct ItemObject *item, s32 dogIndex) {
     CatchOrFreeItemOnDogTouch(item, dogIndex);
 }
 
+static inline void CollidePot_inline(struct ItemObject *item) {
+    CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
+                ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BouncePotOffDog, NULL,
+                CollidePotOnFloor, (s32(*)()) BouncePotOffWall, CatchOrFreePot);
+}
+
 void UpdatePotFlight(struct ItemObject *item) {
     struct PotWork *work;
     Vec3 *pos;
-    s32 rowXz;
-    s32 rowXy;
-    s32 rowYz;
-    s32 rowYy;
-    Vec3 *pAxisX;
-    Vec3 *pAxisZ;
-    Vec3 axisX;
-    Vec3 axisY;
-    Vec3 axisZ;
 
     work = item->mWork;
     pos = &item->mMotion.mPos;
     item->mMotion.mVelocity.y += work->mPhysicsParams->mMotionParams[0];
     VEC_Add(pos, &item->mMotion.mVelocity, pos);
     RollItem(item, work->mPhysicsParams->mFaceThrowRollParams[11]);
-    rowXz = item->mMotion.mRotation.mRows[0].z;
-    rowXy = item->mMotion.mRotation.mRows[0].y;
-    axisX.x = item->mMotion.mRotation.mRows[0].x;
-    axisX.y = rowXy;
-    axisX.z = rowXz;
-    rowYz = item->mMotion.mRotation.mRows[1].z;
-    rowYy = item->mMotion.mRotation.mRows[1].y;
-    axisY.x = item->mMotion.mRotation.mRows[1].x;
-    axisY.y = rowYy;
-    axisY.z = rowYz;
-    VEC_CrossProduct(&axisX, &axisY, &axisZ);
-    pAxisX = &axisX;
-    NormalizeAndGetLength(pAxisX, pAxisX);
-    pAxisZ = &axisZ;
-    NormalizeAndGetLength(pAxisZ, pAxisZ);
-    VEC_CrossProduct(&axisZ, &axisX, &axisY);
-    item->mMotion.mRotation.mRows[0].x = axisX.x;
-    item->mMotion.mRotation.mRows[0].y = axisX.y;
-    item->mMotion.mRotation.mRows[0].z = axisX.z;
-    item->mMotion.mRotation.mRows[1].x = axisY.x;
-    item->mMotion.mRotation.mRows[1].y = axisY.y;
-    item->mMotion.mRotation.mRows[1].z = axisY.z;
-    item->mMotion.mRotation.mRows[2].x = axisZ.x;
-    item->mMotion.mRotation.mRows[2].y = axisZ.y;
-    item->mMotion.mRotation.mRows[2].z = axisZ.z;
-    CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
-                ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BouncePotOffDog, NULL,
-                CollidePotOnFloor, (s32(*)()) BouncePotOffWall, CatchOrFreePot);
+    OrthonormalizeItemRotation_inline(item);
+    CollidePot_inline(item);
 }
 
 void UpdatePotState(struct ItemObject *item) {
@@ -92,9 +63,7 @@ void UpdatePotState(struct ItemObject *item) {
             DragOrThrowItem(item, physics->mFaceThrowRollParams[6], physics->mFaceThrowRollParams[7],
                             physics->mFaceThrowRollParams[8], physics->mFaceThrowRollParams[9],
                             physics->mFaceThrowRollParams[10], 4);
-            CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
-                        ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BouncePotOffDog, NULL,
-                        CollidePotOnFloor, (s32(*)()) BouncePotOffWall, CatchOrFreePot);
+            CollidePot_inline(item);
             field = gFieldControl;
             penMoveY = field->mTouchMoveY;
             penMoveX = field->mTouchMoveX;

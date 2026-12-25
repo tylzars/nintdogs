@@ -15,7 +15,7 @@ struct PointChain {
     /* 00 */ s32 mPointCount;
     /* 04 */ Vec3 *mPositions;
     /* 08 */ Vec3 *mVelocities;
-    /* 0c */ s32 *mPinned;
+    /* 0c */ BOOL *mPinned;
     /* 10 */ Vec3 *mPrevPositions;
     /* 14 */ s16 mAnchorMode;
     /* 16 */ u8 pad_16[0x2];
@@ -24,13 +24,19 @@ struct PointChain {
     /* 20 */ MtxFx43 mSegmentMtx[3];
 };
 
+static inline void ScaleChainVector_inline(Vec3 *vec, s64 scale) {
+    vec->x = MUL_FIXED12_ROUNDED(vec->x, scale);
+    vec->y = MUL_FIXED12_ROUNDED(vec->y, scale);
+    vec->z = MUL_FIXED12_ROUNDED(vec->z, scale);
+}
+
 void UpdateAgilityCamera(struct AgilityCamera *camera, struct FieldCamera *out);
 void PrintAgilityCameraDebug(struct AgilityCamera *camera, s32 line);
 void InitPointChain(struct PointChain *chain, NNSFndHeapHandle heap, s32 pointCount, s32 spacing);
 void PlacePointChain(struct PointChain *chain, Vec3 *top);
 void GetChainPointPos(void *object, s32 index, void *outArg);
 void SetChainPointPos(void *object, s32 index, Vec3 *posArg);
-void GetChainPointVelocity(struct PointChain *chain, s32 index, Vec3 *outArg);
+void GetChainPointVelocity(struct PointChain *chain, s32 index, Vec3 *velocity);
 void SetChainPointVelocity(struct PointChain *chain, s32 index, void *velocityArg);
 void SetChainAnchorMode(void *object, s32 anchorMode);
 void PinChainPoint(void *object, s32 index, void *posArg);

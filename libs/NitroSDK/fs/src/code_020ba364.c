@@ -354,10 +354,7 @@ void ComputeCatmullRomPathView(struct CameraPath *path) {
 }
 
 void ComputeCameraPathView(struct CameraPath *path) {
-    s32 interpolation;
-
-    interpolation = path->mInterpolation;
-    switch (interpolation) {
+    switch (path->mInterpolation) {
         case CAMERA_PATH_STEP:
             path->mView = path->mData->mKeys[path->mKeyIndex].mView;
             return;
@@ -389,7 +386,6 @@ s32 PrintCameraPathDebug(void *path, s32 line) {
 void ApplyCameraView(struct CameraView *view, struct FieldCamera *fieldCamera) {
     Vec3 *applied;
     Vec3 *target;
-    s32 degrees;
     u16 angle;
     const s16 *table;
 
@@ -399,8 +395,7 @@ void ApplyCameraView(struct CameraView *view, struct FieldCamera *fieldCamera) {
     *target = view->mTarget;
     ComputeCameraAxes(&fieldCamera->mCamera.mSide, &fieldCamera->mCamera.mUp, &fieldCamera->mCamera.mForward, applied,
                       target, &view->mUp);
-    degrees = view->mFov;
-    angle = DEG_TO_ANGLE(degrees);
+    angle = DEG_TO_ANGLE(view->mFov);
     table = FX_SinCosTable_;
     fieldCamera->mCamera.mFovSin = table[angle >> 4 << 1];
     fieldCamera->mCamera.mFovCos = table[(angle >> 4 << 1) + 1];

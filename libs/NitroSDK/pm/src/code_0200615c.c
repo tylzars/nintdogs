@@ -20,17 +20,14 @@ void ClearListLink(struct NNSFndLink *link) {
 }
 
 void UpdateKeyState(s32 keys, struct KeyState *keyState) {
-    s32 repeatState;
-
-    if (keyState->mRecording != 0) {
+    if (keyState->mRecording) {
         WriteKeyBitsToStream(keys);
     }
     keyState->mPressed = keys & (keys ^ keyState->mDown);
     keyState->mReleased = (keys ^ 0xffff) & (keys ^ keyState->mDown);
     keyState->mDown = keys;
     keyState->mRepeat = 0;
-    repeatState = keyState->mRepeatState;
-    switch (repeatState) {
+    switch (keyState->mRepeatState) {
         default:
             return;
         case KEY_REPEAT_STATE_IDLE:
@@ -82,14 +79,14 @@ void ResetKeyState(void) {
     gKeyState.mUnk_14 = 0;
     gKeyState.mUnk_18 = 0;
     gKeyState.mUnk_1c = 0;
-    gKeyState.mRecording = 0;
-    gKeyState.mReplaying = 0;
+    gKeyState.mRecording = FALSE;
+    gKeyState.mReplaying = FALSE;
 }
 
 void ReadKeysIntoKeyState(void) {
     s32 keys;
 
-    if (gKeyState.mReplaying != 0) {
+    if (gKeyState.mReplaying) {
         keys = ReadKeyBitsFromStream();
     } else {
         keys = (u16) (((reg_PAD_KEYINPUT | SYSTEM_WORK_PTR->mButtonXY) ^ 0x2fff) & 0x2fff);

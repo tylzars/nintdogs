@@ -46,7 +46,7 @@ struct FieldCamera;
 struct CameraEditOrbit {
     /* 00 */ Vec3 mTarget;
     /* 0c */ Vec3 mUp;
-    /* 18 */ struct CameraOrbitAngles mPitch;
+    /* 18 */ struct CameraOrbitAngles mAngles;
     /* 20 */ s32 mFov;
 };
 
@@ -91,9 +91,9 @@ struct DogCamera {
 };
 
 extern s32 gCameraEditCommand;
-extern s32 gCameraEditFastMove;
+extern BOOL gCameraEditFastMove;
 extern struct CameraPathKey gCameraEditKey;
-extern s32 gCameraEditPlaying;
+extern BOOL gCameraEditPlaying;
 extern struct CameraPath *gCameraEditPath;
 extern struct CameraEditOrbit gCameraEditOrbit;
 

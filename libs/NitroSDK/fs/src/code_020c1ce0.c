@@ -2,6 +2,7 @@
 #include "code_020a7af4.h"
 #include "code_020b23f4.h"
 #include "code_020b9384.h"
+#include "code_020bafac.h"
 #include "code_020ba0b0.h"
 #include "code_020c089c.h"
 
@@ -65,7 +66,6 @@ void SetupRandomOrbitCamera(struct DogCamera *camera) {
 void UpdateRandomOrbitShot(struct DogCamera *camera) {
     struct DogCameraIdle *shot;
     s32 roll;
-    s32 minHeight;
 
     shot = &camera->mIdle;
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_FIXED);
@@ -78,14 +78,13 @@ void UpdateRandomOrbitShot(struct DogCamera *camera) {
     if (roll < 0x2aaa) {
         SetCameraOrbitHeight(GetCameraOrbitMinHeight());
     } else if (roll < 0x3fff) {
-        minHeight = GetCameraOrbitMinHeight();
-        SetCameraOrbitHeight((minHeight + GetCameraOrbitMaxHeight()) / 2);
+        SetCameraOrbitHeight((GetCameraOrbitMinHeight() + GetCameraOrbitMaxHeight()) / 2);
     } else {
         SetCameraOrbitHeight(GetCameraOrbitMaxHeight());
     }
     RequestDogCameraState(camera, DOG_CAMERA_STATE_ALL_DOGS, -1, CAMERA_BLEND_DEFAULT);
     RequestDogCameraCut(camera);
-    shot->mShotTimer = 0x4b0;
+    shot->mShotTimer = DOG_CAMERA_VIEW_FRAME_COUNT;
 }
 
 void UpdateRandomOrbitCamera(struct DogCamera *camera) {

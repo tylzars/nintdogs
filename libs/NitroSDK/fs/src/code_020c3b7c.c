@@ -15,15 +15,6 @@ s32 gPotBreakVelocity;
 
 void EnterPotState(struct ItemObject *item) {
     s32 state;
-    s32 rowXz;
-    s32 rowXy;
-    s32 rowYz;
-    s32 rowYy;
-    Vec3 *pAxisX;
-    Vec3 *pAxisZ;
-    Vec3 axisX;
-    Vec3 axisY;
-    Vec3 axisZ;
 
     state = item->mStatus.mState;
     switch (state) {
@@ -31,31 +22,7 @@ void EnterPotState(struct ItemObject *item) {
             HideItem(item);
             return;
         case ITEM_STATE_FREE:
-            rowXz = item->mMotion.mRotation.mRows[0].z;
-            rowXy = item->mMotion.mRotation.mRows[0].y;
-            axisX.x = item->mMotion.mRotation.mRows[0].x;
-            axisX.y = rowXy;
-            axisX.z = rowXz;
-            rowYz = item->mMotion.mRotation.mRows[1].z;
-            rowYy = item->mMotion.mRotation.mRows[1].y;
-            axisY.x = item->mMotion.mRotation.mRows[1].x;
-            axisY.y = rowYy;
-            axisY.z = rowYz;
-            VEC_CrossProduct(&axisX, &axisY, &axisZ);
-            pAxisX = &axisX;
-            NormalizeAndGetLength(pAxisX, pAxisX);
-            pAxisZ = &axisZ;
-            NormalizeAndGetLength(pAxisZ, pAxisZ);
-            VEC_CrossProduct(&axisZ, &axisX, &axisY);
-            item->mMotion.mRotation.mRows[0].x = axisX.x;
-            item->mMotion.mRotation.mRows[0].y = axisX.y;
-            item->mMotion.mRotation.mRows[0].z = axisX.z;
-            item->mMotion.mRotation.mRows[1].x = axisY.x;
-            item->mMotion.mRotation.mRows[1].y = axisY.y;
-            item->mMotion.mRotation.mRows[1].z = axisY.z;
-            item->mMotion.mRotation.mRows[2].x = axisZ.x;
-            item->mMotion.mRotation.mRows[2].y = axisZ.y;
-            item->mMotion.mRotation.mRows[2].z = axisZ.z;
+            OrthonormalizeItemRotation_inline(item);
             return;
         case ITEM_STATE_AWAIT_TOUCH:
             RollPotMoney(item);

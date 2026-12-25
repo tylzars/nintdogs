@@ -131,7 +131,7 @@ void UpdateDogShowCameraSweep(struct DogShowCamera *camera, struct FieldCamera *
     switch (camera->mShotStep) {
         default:
             if (camera->mShotStep == DOG_SHOW_SWEEP_PULL_OUT) {
-                nextKind = camera->mStepAfterPull != FALSE;
+                nextKind = camera->mStepAfterPull != DOG_SHOW_SWEEP_DOWN;
             }
             break;
         case DOG_SHOW_SWEEP_UP:
@@ -233,11 +233,9 @@ void ClampVecLength(Vec3 *vec, s32 maxLength) {
 }
 
 void RotateMtxAboutAxis(MtxFx43 *mtx, const void *axis, s32 angle) {
-    const s16 *sinCosTable;
     MtxFx43 rotation;
 
-    sinCosTable = FX_SinCosTable_;
-    MTX_RotAxis43(&rotation, axis, sinCosTable[angle >> 4 << 1], sinCosTable[(angle >> 4 << 1) + 1]);
+    MTX_RotAxis43(&rotation, axis, SIN_OF_ANGLE(angle), COS_OF_ANGLE(angle));
     ConcatMtx43(&rotation, mtx, mtx);
 }
 
@@ -277,7 +275,7 @@ void InitItemBoxItem(struct ItemObject *item, s32 *heap, s32 kind) {
     item->mEnterStateCallback = EnterItemBoxState;
     item->mUpdateStateCallback = UpdateItemBoxState;
     item->mRemoveCallback = NopRemoveItemBoxItem;
-    item->mWork = HeapAlloc(heap, 4);
+    item->mWork = HeapAlloc(heap, sizeof(struct ItemPhysicsWork));
     if (item->mWork != NULL) {
         work = item->mWork;
         work->mPhysicsParams = NULL;
