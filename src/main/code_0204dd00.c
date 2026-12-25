@@ -51,8 +51,8 @@ void UpdateDogSmellAtDog(struct DogObject *dog, void *other, s32 usesSecondPoint
     switch (moveKind) {
         case DOG_OTE_WALK:
             dog->mMoveTargetPos = dog->mLookTargetPos;
-            func_0203910c(dog);
-            func_02037130(dog, 0x304);
+            SetDogFaceTargetAhead(dog);
+            UpdateDogWalkToTarget(dog, 0x304);
             break;
         case DOG_OTE_BESIDE:
             func_02027658(other, &otherPos);
@@ -80,9 +80,9 @@ void UpdateDogSmellAtDog(struct DogObject *dog, void *other, s32 usesSecondPoint
                 dog->mVelocity.x += MulFixedRounded_inline(xOffset, 0x29);
                 dog->mVelocity.z += MulFixedRounded_inline(zOffset, 0x29);
             }
-            func_02039128(dog);
+            SetDogMoveTargetToPos(dog);
             AddScaledVec3(-0x4000, &otherFront, &dog->mPos, &dog->mFaceTargetPos);
-            func_02037130(dog, 0x300);
+            UpdateDogWalkToTarget(dog, 0x300);
             if (distanceSquared > func_02028114(dog) * 25) {
                 SetDogNextAnim(dog, 0, 0x12);
                 dog->mStep = 0;
@@ -94,13 +94,13 @@ void UpdateDogSmellAtDog(struct DogObject *dog, void *other, s32 usesSecondPoint
             }
             break;
         case DOG_OTE_STAY:
-            func_02039128(dog);
-            func_0203910c(dog);
-            func_02037130(dog, 0x300);
+            SetDogMoveTargetToPos(dog);
+            SetDogFaceTargetAhead(dog);
+            UpdateDogWalkToTarget(dog, 0x300);
             dog->mStep = 1;
             break;
     }
-    targetDistanceSquared = func_02036874(dog, &dog->mLookTargetPos);
+    targetDistanceSquared = GetDogFrontDistanceSquared(dog, &dog->mLookTargetPos);
     if (dog->mStep) {
         heightLevel = GetDogSmellHeightLevel_inline(dog);
         if (!dog->mTurnKind) {

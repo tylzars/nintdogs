@@ -323,7 +323,7 @@ void EnterDogState93(struct DogObject *dog) {
 
 void EnterDogState94(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x119;
-    dog->mNextAnimIds[3] = func_02034e44(dog);
+    dog->mNextAnimIds[3] = GetDogBreedEarAnimId(dog);
     StopDogMotion(dog);
     func_02025538(dog);
     func_02023644(dog, 0x32, 1);
@@ -331,7 +331,7 @@ void EnterDogState94(struct DogObject *dog) {
 
 void EnterDogState95(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x11a;
-    dog->mNextAnimIds[3] = func_02034e44(dog);
+    dog->mNextAnimIds[3] = GetDogBreedEarAnimId(dog);
     dog->mWinkKind = 7;
     StopDogMotion(dog);
     func_02025538(dog);
@@ -348,14 +348,14 @@ void EnterDogState96(struct DogObject *dog) {
 
 void EnterDogState97(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x119;
-    dog->mNextAnimIds[3] = func_02034e44(dog);
+    dog->mNextAnimIds[3] = GetDogBreedEarAnimId(dog);
     StopDogMotion(dog);
     func_02025538(dog);
 }
 
 void EnterDogState98(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x11a;
-    dog->mNextAnimIds[3] = func_02034e44(dog);
+    dog->mNextAnimIds[3] = GetDogBreedEarAnimId(dog);
     dog->mWinkKind = 7;
     StopDogMotion(dog);
     func_02025538(dog);
@@ -702,7 +702,7 @@ void PickDogCondition3Step(struct DogObject *dog) {
     u16 roll;
 
     chance = 0;
-    if (func_0203571c(dog) != 0) {
+    if (IsDogCondition3VeryHigh(dog) != 0) {
         veryHighKind = dog->mCurrentKind;
         switch (veryHighKind) {
             case 1:
@@ -717,7 +717,7 @@ void PickDogCondition3Step(struct DogObject *dog) {
                 chance = 0x64;
                 break;
         }
-    } else if (func_020356ec(dog) != 0) {
+    } else if (IsDogCondition3High(dog) != 0) {
         highKind = dog->mCurrentKind;
         switch (highKind) {
             case 1:
@@ -1226,7 +1226,7 @@ void EnterDogState231(struct DogObject *dog) {
 
 void EnterDogState597(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x162;
-    dog->mNextAnimIds[3] = func_02034e44(dog);
+    dog->mNextAnimIds[3] = GetDogBreedEarAnimId(dog);
     dog->mLookMode = 5;
     dog->mWinkKind = 2;
     StopDogMotion(dog);
@@ -1626,7 +1626,7 @@ void EnterDogState1134(struct DogObject *dog) {
 }
 
 void EnterDogState1135(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = func_02037fb8(dog);
+    dog->mNextAnimIds[0] = GetDogRunAnim(dog);
     dog->mLookMode = 5;
     SetDogSpeedClassMotion(dog);
     func_02025ba0(dog);
@@ -1680,7 +1680,7 @@ void EnterDogState1142(struct DogObject *dog) {
     dog->mLookMode = 2;
     SetDogBackRunMotion(dog);
     func_02025ba0(dog);
-    spot = func_02036164(dog);
+    spot = GetDogTargetSpot(dog);
     if (spot) {
         dog->mMoveTargetPos = spot->mUnk_08;
     }
@@ -1825,8 +1825,8 @@ void UpdateDogFaceAndLookByCondition(struct DogObject *dog) {
     conditionKind = dog->mConditionKind;
     switch (conditionKind) {
         case 5:
-            func_02039588(dog);
-            if (func_0203574c(dog) == 0) {
+            SetDogFaceForCondition5(dog);
+            if (IsDogCondition5High(dog) == 0) {
                 return;
             }
             dog->mWinkKind = 6;
@@ -1834,10 +1834,10 @@ void UpdateDogFaceAndLookByCondition(struct DogObject *dog) {
             dog->mLookMode = dog->mStateLookMode;
             break;
         case 4:
-            func_020395c4(dog);
+            SetDogFaceForCondition4(dog);
             break;
         case 3:
-            func_02039600(dog);
+            SetDogFaceForCondition3(dog);
             lookMode = dog->mLookMode;
             switch (lookMode) {
                 case 4:
@@ -1873,13 +1873,13 @@ void UpdateDogFaceAndLookByCondition(struct DogObject *dog) {
             }
             break;
         case 2:
-            func_0203964c(dog);
+            SetDogFaceForCondition2(dog);
             break;
         case 1:
-            func_0203968c(dog);
+            SetDogFaceForCondition1(dog);
             break;
         case 0:
-            func_020396cc(dog);
+            SetDogFaceForCondition0(dog);
             break;
     }
 }
@@ -1888,8 +1888,8 @@ void NopDogCameraTurn(void) {}
 
 void UpdateDogState76(struct DogObject *dog) {
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
-    if (func_0203535c(dog) == 0) {
+    UpdateDogTarget(dog, 1);
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     func_0202f9a0(dog);
@@ -1897,8 +1897,8 @@ void UpdateDogState76(struct DogObject *dog) {
 
 void UpdateDogState77(struct DogObject *dog) {
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
-    if (func_0203535c(dog) == 0) {
+    UpdateDogTarget(dog, 1);
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     func_0202f9a0(dog);
@@ -1906,8 +1906,8 @@ void UpdateDogState77(struct DogObject *dog) {
 
 void UpdateDogState78(struct DogObject *dog) {
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
-    if (func_0203535c(dog) == 0) {
+    UpdateDogTarget(dog, 1);
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     func_0202f9a0(dog);
@@ -1915,8 +1915,8 @@ void UpdateDogState78(struct DogObject *dog) {
 
 void UpdateDogState79(struct DogObject *dog) {
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
-    if (func_0203535c(dog) == 0) {
+    UpdateDogTarget(dog, 1);
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     func_0202f9a0(dog);
@@ -1924,8 +1924,8 @@ void UpdateDogState79(struct DogObject *dog) {
 
 void UpdateDogState80(struct DogObject *dog) {
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
-    if (func_0203535c(dog) == 0) {
+    UpdateDogTarget(dog, 1);
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     func_0202f9a0(dog);
@@ -1937,8 +1937,8 @@ void UpdateDogState81(struct DogObject *dog) {
     bodySize = func_02028114(dog);
     AddDogFrontVelocityUpToFrame(dog, 0x12, -MUL_FIXED12_ROUNDED(bodySize, -0x111));
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
-    if (func_0203535c(dog) == 0) {
+    UpdateDogTarget(dog, 1);
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     func_0202f9a0(dog);
@@ -1950,8 +1950,8 @@ void UpdateDogState82(struct DogObject *dog) {
     bodySize = func_02028114(dog);
     AddDogFrontVelocityUpToFrame(dog, 0x12, -MUL_FIXED12_ROUNDED(bodySize, -0x111));
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
-    if (func_0203535c(dog) == 0) {
+    UpdateDogTarget(dog, 1);
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     func_0202f9a0(dog);
@@ -1963,8 +1963,8 @@ void UpdateDogState83(struct DogObject *dog) {
     bodySize = func_02028114(dog);
     AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x31, -MUL_FIXED12_ROUNDED(bodySize, 0x102));
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
-    if (func_0203535c(dog) == 0) {
+    UpdateDogTarget(dog, 1);
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     func_0202f9a0(dog);
@@ -1976,8 +1976,8 @@ void UpdateDogState84(struct DogObject *dog) {
     bodySize = func_02028114(dog);
     AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x31, MUL_FIXED12_ROUNDED(bodySize, 0x102));
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
-    if (func_0203535c(dog) == 0) {
+    UpdateDogTarget(dog, 1);
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     func_0202f9a0(dog);
@@ -1993,8 +1993,8 @@ void UpdateDogState85(struct DogObject *dog) {
         AddDogSideVelocityBetweenFrames(dog, 0x18, 0x25, -MUL_FIXED12_ROUNDED(bodySize2, 0x7e));
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
-    if (func_0203535c(dog) == 0) {
+    UpdateDogTarget(dog, 1);
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     func_0202f9a0(dog);
@@ -2010,8 +2010,8 @@ void UpdateDogState86(struct DogObject *dog) {
         AddDogSideVelocityBetweenFrames(dog, 0x18, 0x25, MUL_FIXED12_ROUNDED(bodySize2, 0x7e));
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
-    if (func_0203535c(dog) == 0) {
+    UpdateDogTarget(dog, 1);
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     func_0202f9a0(dog);
@@ -2023,8 +2023,8 @@ void UpdateDogState87(struct DogObject *dog) {
     bodySize = func_02028114(dog);
     AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x31, -MUL_FIXED12_ROUNDED(bodySize, 0x102));
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
-    if (func_0203535c(dog) == 0) {
+    UpdateDogTarget(dog, 1);
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     func_0202f9a0(dog);
@@ -2036,8 +2036,8 @@ void UpdateDogState88(struct DogObject *dog) {
     bodySize = func_02028114(dog);
     AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x31, MUL_FIXED12_ROUNDED(bodySize, 0x102));
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
-    if (func_0203535c(dog) == 0) {
+    UpdateDogTarget(dog, 1);
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     func_0202f9a0(dog);
@@ -2053,8 +2053,8 @@ void UpdateDogState89(struct DogObject *dog) {
         AddDogSideVelocityBetweenFrames(dog, 0x2e, 0x50, MUL_FIXED12_ROUNDED(bodySize2, 0x5e));
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
-    if (func_0203535c(dog) == 0) {
+    UpdateDogTarget(dog, 1);
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     func_0202f9a0(dog);
@@ -2070,8 +2070,8 @@ void UpdateDogState90(struct DogObject *dog) {
         AddDogSideVelocityBetweenFrames(dog, 0x2e, 0x50, -MUL_FIXED12_ROUNDED(bodySize2, 0x5e));
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
-    if (func_0203535c(dog) == 0) {
+    UpdateDogTarget(dog, 1);
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     func_0202f9a0(dog);
@@ -2084,12 +2084,12 @@ void UpdateDogState160(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 1);
@@ -2102,12 +2102,12 @@ void UpdateDogState161(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 2);
@@ -2120,12 +2120,12 @@ void UpdateDogState162(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 3);
@@ -2138,12 +2138,12 @@ void UpdateDogState163(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 4);
@@ -2159,12 +2159,12 @@ void UpdateDogState164(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 5);
@@ -2180,12 +2180,12 @@ void UpdateDogState165(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 6);
@@ -2201,12 +2201,12 @@ void UpdateDogState166(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_08(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 7);
@@ -2222,12 +2222,12 @@ void UpdateDogState167(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_0c(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 8);
@@ -2247,12 +2247,12 @@ void UpdateDogState168(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_08(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 9);
@@ -2272,12 +2272,12 @@ void UpdateDogState169(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_0c(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0xa);
@@ -2335,12 +2335,12 @@ void UpdateDogState170(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_10(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0xd);
@@ -2367,12 +2367,12 @@ void UpdateDogState171(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_14(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0xe);
@@ -2385,12 +2385,12 @@ void UpdateDogState172(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0);
@@ -2403,12 +2403,12 @@ void UpdateDogState173(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 2);
@@ -2421,12 +2421,12 @@ void UpdateDogState174(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 3);
@@ -2439,12 +2439,12 @@ void UpdateDogState175(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 4);
@@ -2457,12 +2457,12 @@ void UpdateDogState176(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_08(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 7);
@@ -2475,12 +2475,12 @@ void UpdateDogState177(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_0c(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 8);
@@ -2493,12 +2493,12 @@ void UpdateDogState178(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0);
@@ -2511,12 +2511,12 @@ void UpdateDogState179(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0);
@@ -2529,12 +2529,12 @@ void UpdateDogState180(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 1);
@@ -2547,12 +2547,12 @@ void UpdateDogState181(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 1);
@@ -2565,12 +2565,12 @@ void UpdateDogState182(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 5);
@@ -2583,12 +2583,12 @@ void UpdateDogState183(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 6);
@@ -2601,12 +2601,12 @@ void UpdateDogState184(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_08(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 7);
@@ -2619,12 +2619,12 @@ void UpdateDogState185(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_0c(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 8);
@@ -2637,12 +2637,12 @@ void UpdateDogState186(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0);
@@ -2655,12 +2655,12 @@ void UpdateDogState187(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 1);
@@ -2673,12 +2673,12 @@ void UpdateDogState188(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 5);
@@ -2691,12 +2691,12 @@ void UpdateDogState189(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 6);
@@ -2716,12 +2716,12 @@ void UpdateDogState190(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_08(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 7);
@@ -2741,12 +2741,12 @@ void UpdateDogState191(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_0c(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 8);
@@ -2762,12 +2762,12 @@ void UpdateDogState192(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0);
@@ -2783,12 +2783,12 @@ void UpdateDogState193(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0);
@@ -2801,12 +2801,12 @@ void UpdateDogState194(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 2);
@@ -2819,12 +2819,12 @@ void UpdateDogState195(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 3);
@@ -2837,12 +2837,12 @@ void UpdateDogState196(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 4);
@@ -2855,12 +2855,12 @@ void UpdateDogState197(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 4);
@@ -2880,12 +2880,12 @@ void UpdateDogState198(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_08(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 7);
@@ -2905,12 +2905,12 @@ void UpdateDogState199(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_0c(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 8);
@@ -2923,12 +2923,12 @@ void UpdateDogState200(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_08(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 9);
@@ -2941,12 +2941,12 @@ void UpdateDogState201(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_0c(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0xa);
@@ -2962,12 +2962,12 @@ void UpdateDogState202(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0);
@@ -2983,12 +2983,12 @@ void UpdateDogState203(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0);
@@ -3001,12 +3001,12 @@ void UpdateDogState204(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 1);
@@ -3019,12 +3019,12 @@ void UpdateDogState205(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 1);
@@ -3037,12 +3037,12 @@ void UpdateDogState206(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 2);
@@ -3055,12 +3055,12 @@ void UpdateDogState207(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 3);
@@ -3080,12 +3080,12 @@ void UpdateDogState208(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 4);
@@ -3105,12 +3105,12 @@ void UpdateDogState209(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 4);
@@ -3130,12 +3130,12 @@ void UpdateDogState210(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, 1);
+    UpdateDogTarget(dog, 1);
     handled = TryDogHeldItemEvent_inline(dog);
     if (handled != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 5);
@@ -3155,12 +3155,12 @@ void UpdateDogState211(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 6);
@@ -3176,12 +3176,12 @@ void UpdateDogState212(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_0c(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 8);
@@ -3197,12 +3197,12 @@ void UpdateDogState213(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_08(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 7);
@@ -3215,12 +3215,12 @@ void UpdateDogState214(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_08(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 9);
@@ -3233,12 +3233,12 @@ void UpdateDogState215(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_0c(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0xa);
@@ -3258,12 +3258,12 @@ void UpdateDogState216(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_08(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0xb);
@@ -3283,12 +3283,12 @@ void UpdateDogState217(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_0c(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0xc);
@@ -3304,12 +3304,12 @@ void UpdateDogState218(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0xd);
@@ -3325,12 +3325,12 @@ void UpdateDogState219(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0xe);
@@ -3343,12 +3343,12 @@ void UpdateDogState220(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 5);
@@ -3361,12 +3361,12 @@ void UpdateDogState221(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 6);
@@ -3379,12 +3379,12 @@ void UpdateDogState222(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_08(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 7);
@@ -3397,12 +3397,12 @@ void UpdateDogState223(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_0c(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 8);
@@ -3415,12 +3415,12 @@ void UpdateDogState224(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 5);
@@ -3433,12 +3433,12 @@ void UpdateDogState225(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 6);
@@ -3451,12 +3451,12 @@ void UpdateDogState226(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_08(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 9);
@@ -3469,12 +3469,12 @@ void UpdateDogState227(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_0c(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0xa);
@@ -3494,12 +3494,12 @@ void UpdateDogState228(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0);
@@ -3519,12 +3519,12 @@ void UpdateDogState229(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0);
@@ -3540,12 +3540,12 @@ void UpdateDogState230(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_08(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 7);
@@ -3561,12 +3561,12 @@ void UpdateDogState231(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_0c(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 8);
@@ -3593,12 +3593,12 @@ void UpdateDogState156(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_10(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0x7b);
@@ -3625,12 +3625,12 @@ void UpdateDogState157(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_14(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0x7c);
@@ -3646,12 +3646,12 @@ void UpdateDogState158(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_10(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0x7b);
@@ -3667,12 +3667,12 @@ void UpdateDogState159(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_14(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0x7c);
@@ -3685,12 +3685,12 @@ void UpdateDogState131(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0x8f);
@@ -3703,12 +3703,12 @@ void UpdateDogState132(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0x90);
@@ -3721,12 +3721,12 @@ void UpdateDogState133(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0x91);
@@ -3739,12 +3739,12 @@ void UpdateDogState134(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0x92);
@@ -3757,12 +3757,12 @@ void UpdateDogState135(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_020353bc(dog, 4) == 0) {
+    if (IsDogAnimNearEnd(dog, 4) == 0) {
         return;
     }
     SetDogState(dog, 2);
@@ -3775,12 +3775,12 @@ void UpdateDogState136(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_020353bc(dog, 4) == 0) {
+    if (IsDogAnimNearEnd(dog, 4) == 0) {
         return;
     }
     SetDogState(dog, 3);
@@ -3793,12 +3793,12 @@ void UpdateDogState137(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_020353bc(dog, 5) == 0) {
+    if (IsDogAnimNearEnd(dog, 5) == 0) {
         return;
     }
     SetDogState(dog, 2);
@@ -3811,12 +3811,12 @@ void UpdateDogState138(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_020353bc(dog, 5) == 0) {
+    if (IsDogAnimNearEnd(dog, 5) == 0) {
         return;
     }
     SetDogState(dog, 3);
@@ -3829,12 +3829,12 @@ void UpdateDogState139(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0x93);
@@ -3847,12 +3847,12 @@ void UpdateDogState140(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0x94);
@@ -3865,12 +3865,12 @@ void UpdateDogState141(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 5);
@@ -3883,12 +3883,12 @@ void UpdateDogState142(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 6);
@@ -3901,12 +3901,12 @@ void UpdateDogState103(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0x75);
@@ -3919,12 +3919,12 @@ void UpdateDogState104(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0x76);
@@ -3937,12 +3937,12 @@ void UpdateDogState105(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0);
@@ -3955,12 +3955,12 @@ void UpdateDogState106(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0);
@@ -3973,12 +3973,12 @@ void UpdateDogState107(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0x77);
@@ -3991,12 +3991,12 @@ void UpdateDogState108(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0x78);
@@ -4009,12 +4009,12 @@ void UpdateDogState109(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 2);
@@ -4027,12 +4027,12 @@ void UpdateDogState110(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 3);
@@ -4045,12 +4045,12 @@ void UpdateDogState111(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0x79);
@@ -4063,12 +4063,12 @@ void UpdateDogState112(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0x7a);
@@ -4081,12 +4081,12 @@ void UpdateDogState113(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 5);
@@ -4099,12 +4099,12 @@ void UpdateDogState114(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_04(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 6);
@@ -4117,12 +4117,12 @@ void UpdateDogState115(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_10(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0x7d);
@@ -4135,12 +4135,12 @@ void UpdateDogState116(struct DogObject *dog) {
         gDogCameraTurnFuncs.mUnk_14(dog);
     }
     UpdateDogFaceAndLookByCondition(dog);
-    func_02035978(dog, TRUE);
+    UpdateDogTarget(dog, TRUE);
     eventTaken = TryDogHeldItemEvent_inline(dog);
     if (eventTaken != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0x7e);
@@ -4157,7 +4157,7 @@ void UpdateDogSubPose(struct DogObject *dog, s32 subPose) {
     if (handled != 0) {
         return;
     }
-    if (dog->mStateFrames > 0x64 && func_020354a8(dog, TRUE) != 0) {
+    if (dog->mStateFrames > 0x64 && TryStartDogTargetState(dog, TRUE) != 0) {
         SetDogState(dog, (s16) (subPose + 0x4c));
         return;
     }
@@ -4184,7 +4184,7 @@ void UpdateDogSubPoseCondition3(struct DogObject *dog, s32 subPose) {
     if (handled != 0) {
         return;
     }
-    if (dog->mStateFrames > 0x64 && func_020354a8(dog, TRUE) != 0) {
+    if (dog->mStateFrames > 0x64 && TryStartDogTargetState(dog, TRUE) != 0) {
         SetDogState(dog, (s16) (subPose + 0x4c));
         return;
     }
@@ -4221,7 +4221,7 @@ void UpdateDogSubPoseCondition4(struct DogObject *dog, s32 subPose) {
     s32 waitedFrames;
 
     dog->mCounters.mUnk_08++;
-    heldItem = func_020350fc(dog);
+    heldItem = GetDogHeldItem(dog);
     if (heldItem) {
         SetDogNextAnim(dog, 2, 1);
         itemState = heldItem->mStatus.mState;
@@ -4342,7 +4342,7 @@ void UpdateDogState0(struct DogObject *dog) {
     if (lookMode <= 0x18 && ((setLook << lookMode) & 0x1800003) != 0) {
         setLook = FALSE;
     }
-    func_02035978(dog, setLook);
+    UpdateDogTarget(dog, setLook);
     gDogSubPoseUpdateFuncs[dog->mStateConditionKind](dog, 0);
 }
 
@@ -4356,7 +4356,7 @@ void UpdateDogState1(struct DogObject *dog) {
     if (lookMode <= 0x18 && ((setLook << lookMode) & 0x1800003) != 0) {
         setLook = FALSE;
     }
-    func_02035978(dog, setLook);
+    UpdateDogTarget(dog, setLook);
     gDogSubPoseUpdateFuncs[dog->mStateConditionKind](dog, 1);
 }
 
@@ -4370,7 +4370,7 @@ void UpdateDogState2(struct DogObject *dog) {
     if (lookMode <= 0x18 && ((setLook << lookMode) & 0x1800003) != 0) {
         setLook = FALSE;
     }
-    func_02035978(dog, setLook);
+    UpdateDogTarget(dog, setLook);
     gDogSubPoseUpdateFuncs[dog->mStateConditionKind](dog, 2);
 }
 
@@ -4384,7 +4384,7 @@ void UpdateDogState3(struct DogObject *dog) {
     if (lookMode <= 0x18 && ((setLook << lookMode) & 0x1800003) != 0) {
         setLook = FALSE;
     }
-    func_02035978(dog, setLook);
+    UpdateDogTarget(dog, setLook);
     gDogSubPoseUpdateFuncs[dog->mStateConditionKind](dog, 3);
 }
 
@@ -4398,7 +4398,7 @@ void UpdateDogState4(struct DogObject *dog) {
     if (lookMode <= 0x18 && ((setLook << lookMode) & 0x1800003) != 0) {
         setLook = FALSE;
     }
-    func_02035978(dog, setLook);
+    UpdateDogTarget(dog, setLook);
     gDogSubPoseUpdateFuncs[dog->mStateConditionKind](dog, 4);
 }
 
@@ -4412,7 +4412,7 @@ void UpdateDogState5(struct DogObject *dog) {
     if (lookMode <= 0x18 && ((setLook << lookMode) & 0x1800003) != 0) {
         setLook = FALSE;
     }
-    func_02035978(dog, setLook);
+    UpdateDogTarget(dog, setLook);
     gDogSubPoseUpdateFuncs[dog->mStateConditionKind](dog, 5);
 }
 
@@ -4426,7 +4426,7 @@ void UpdateDogState6(struct DogObject *dog) {
     if (lookMode <= 0x18 && ((setLook << lookMode) & 0x1800003) != 0) {
         setLook = FALSE;
     }
-    func_02035978(dog, setLook);
+    UpdateDogTarget(dog, setLook);
     gDogSubPoseUpdateFuncs[dog->mStateConditionKind](dog, 6);
 }
 
@@ -4445,7 +4445,7 @@ void UpdateDogState7(struct DogObject *dog) {
     if (lookModeByte <= 0x18 && ((setLook << lookModeByte) & 0x1800003) != 0) {
         setLook = FALSE;
     }
-    func_02035978(dog, setLook);
+    UpdateDogTarget(dog, setLook);
     gDogSubPoseUpdateFuncs[dog->mStateConditionKind](dog, 7);
 }
 
@@ -4464,7 +4464,7 @@ void UpdateDogState8(struct DogObject *dog) {
     if (lookModeByte <= 0x18 && ((setLook << lookModeByte) & 0x1800003) != 0) {
         setLook = FALSE;
     }
-    func_02035978(dog, setLook);
+    UpdateDogTarget(dog, setLook);
     gDogSubPoseUpdateFuncs[dog->mStateConditionKind](dog, 8);
 }
 
@@ -4483,7 +4483,7 @@ void UpdateDogState9(struct DogObject *dog) {
     if (lookModeByte <= 0x18 && ((setLook << lookModeByte) & 0x1800003) != 0) {
         setLook = FALSE;
     }
-    func_02035978(dog, setLook);
+    UpdateDogTarget(dog, setLook);
     gDogSubPoseUpdateFuncs[dog->mStateConditionKind](dog, 9);
 }
 
@@ -4502,7 +4502,7 @@ void UpdateDogState10(struct DogObject *dog) {
     if (lookModeByte <= 0x18 && ((setLook << lookModeByte) & 0x1800003) != 0) {
         setLook = FALSE;
     }
-    func_02035978(dog, setLook);
+    UpdateDogTarget(dog, setLook);
     gDogSubPoseUpdateFuncs[dog->mStateConditionKind](dog, 0xa);
 }
 
@@ -4521,7 +4521,7 @@ void UpdateDogState11(struct DogObject *dog) {
     if (lookModeByte <= 0x18 && ((setLook << lookModeByte) & 0x1800003) != 0) {
         setLook = FALSE;
     }
-    func_02035978(dog, setLook);
+    UpdateDogTarget(dog, setLook);
     gDogSubPoseUpdateFuncs[dog->mStateConditionKind](dog, 0xb);
 }
 
@@ -4540,7 +4540,7 @@ void UpdateDogState12(struct DogObject *dog) {
     if (lookModeByte <= 0x18 && ((setLook << lookModeByte) & 0x1800003) != 0) {
         setLook = FALSE;
     }
-    func_02035978(dog, setLook);
+    UpdateDogTarget(dog, setLook);
     gDogSubPoseUpdateFuncs[dog->mStateConditionKind](dog, 0xc);
 }
 
@@ -4554,7 +4554,7 @@ void UpdateDogState13(struct DogObject *dog) {
     if (lookMode <= 0x18 && ((setLook << lookMode) & 0x1800003) != 0) {
         setLook = FALSE;
     }
-    func_02035978(dog, setLook);
+    UpdateDogTarget(dog, setLook);
     gDogSubPoseUpdateFuncs[dog->mStateConditionKind](dog, 0xd);
 }
 
@@ -4568,7 +4568,7 @@ void UpdateDogState14(struct DogObject *dog) {
     if (lookMode <= 0x18 && ((setLook << lookMode) & 0x1800003) != 0) {
         setLook = FALSE;
     }
-    func_02035978(dog, setLook);
+    UpdateDogTarget(dog, setLook);
     gDogSubPoseUpdateFuncs[dog->mStateConditionKind](dog, 0xe);
 }
 
@@ -4582,7 +4582,7 @@ void UpdateDogState100(struct DogObject *dog) {
     if (lookMode <= 0x18 && ((setLook << lookMode) & 0x1800003) != 0) {
         setLook = FALSE;
     }
-    func_02035978(dog, setLook);
+    UpdateDogTarget(dog, setLook);
     gDogSubPoseUpdateFuncs[dog->mStateConditionKind](dog, 4);
 }
 
@@ -4596,7 +4596,7 @@ void UpdateDogState101(struct DogObject *dog) {
     if (lookMode <= 0x18 && ((setLook << lookMode) & 0x1800003) != 0) {
         setLook = FALSE;
     }
-    func_02035978(dog, setLook);
+    UpdateDogTarget(dog, setLook);
     gDogSubPoseUpdateFuncs[dog->mStateConditionKind](dog, 5);
 }
 
@@ -4610,7 +4610,7 @@ void UpdateDogState102(struct DogObject *dog) {
     if (lookMode <= 0x18 && ((setLook << lookMode) & 0x1800003) != 0) {
         setLook = FALSE;
     }
-    func_02035978(dog, setLook);
+    UpdateDogTarget(dog, setLook);
     gDogSubPoseUpdateFuncs[dog->mStateConditionKind](dog, 6);
 }
 

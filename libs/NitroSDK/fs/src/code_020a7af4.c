@@ -55,7 +55,7 @@ void UpdateHeldItem(struct ItemObject *item) {
         return;
     }
     GetDogJointRotation(dog, &jointRot, 0xc);
-    swingIndex = func_02034ca4(dog);
+    swingIndex = GetDogSwingIndex(dog);
     switch (swingIndex) {
         case 3:
             SwingHeldItem(item);

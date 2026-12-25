@@ -42,7 +42,7 @@ void UpdateTutorialFieldState(struct Unk0203b934_108 *control);
 #include "main/code_020208f4.h"
 
 static inline s32 UpdateDogLearnedPose_inline(struct DogObject *dog, s32 state) {
-    if (func_02035264(dog, 1) != 0) {
+    if (IsDogLayerAnimAtEnd(dog, 1) != 0) {
         SetDogNextAnim(dog, 1, 0);
     }
     if (dog->mStateFrames > 0x64) {

@@ -27,12 +27,12 @@ s32 func_ov003_021729a4(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
     v1 = a0->mStep != 0 && a0->mStateFrames > 0x78;
     v2 = 0;
     if (a2 == -1) {
-        if (func_02035264(a0, 1) != 0) {
+        if (IsDogLayerAnimAtEnd(a0, 1) != 0) {
             a0->mStep = 1;
             a0->mWinkKind = 0;
             SetDogNextAnim(a0, 1, 0);
         }
-    } else if (func_0203535c(a0) != 0) {
+    } else if (IsDogAnimAtEnd(a0) != 0) {
         a0->mStep = 1;
         a0->mWinkKind = 0;
         SetDogNextAnim(a0, 0, a2);
@@ -125,11 +125,11 @@ s32 func_ov003_021728e4(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s16 a4, s1
     v1 = a0->mNextAnimIds[a1];
     v2 = 0;
     if (a2 == v1) {
-        if (func_02035264(a0, a1) != 0) {
+        if (IsDogLayerAnimAtEnd(a0, a1) != 0) {
             SetDogNextAnim(a0, a1, a4);
         }
     } else if (a3 == v1) {
-        if (func_02035264(a0, a1) != 0) {
+        if (IsDogLayerAnimAtEnd(a0, a1) != 0) {
             SetDogNextAnim(a0, a1, a5);
         }
     } else if (a4 == v1 || a5 == v1) {

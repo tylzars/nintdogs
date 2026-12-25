@@ -24,7 +24,7 @@ void SetDogRandomFarFaceTarget(struct DogObject *dog) {
     look.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
     look.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
     look.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
-    func_02039128(dog);
+    SetDogMoveTargetToPos(dog);
     AddScaledVec3(sideSteps * 0xfffffe66, &right, &dog->mPos, &dog->mFaceTargetPos);
     target = &dog->mFaceTargetPos;
     AddScaledVec3(0xffff0fc4, &look, target, target);

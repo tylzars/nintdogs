@@ -49,7 +49,7 @@ void func_ov003_02165bb0(struct DogObject *a0) {
 }
 
 void func_ov003_02165b6c(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = func_02037fb8(a0);
+    a0->mNextAnimIds[0] = GetDogRunAnim(a0);
     a0->mLookMode = 7;
     a0->mSwingKind = 1;
     SetDogSpeedClassMotion(a0);

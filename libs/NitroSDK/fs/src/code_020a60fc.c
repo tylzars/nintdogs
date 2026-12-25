@@ -262,7 +262,7 @@ void ReleaseItems(void) {
             ReleaseItem(item);
         }
     }
-    func_02036054();
+    RemoveDogRecentItems();
     if (func_020c8380(gItemManager->mUnk_28) != 0) {
         gItemManager->mUnk_2c = ITEM_LOAD_UNLOADING;
     } else {

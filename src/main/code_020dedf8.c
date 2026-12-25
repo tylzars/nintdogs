@@ -222,7 +222,7 @@ void EnterNextFieldState(struct Unk0203b934_108 *control) {
             break;
         case 6:
             if (prevState == 2) {
-                func_02034f60();
+                ShiftDogsAndEndStates();
             }
             v8 = control->mUnk_7c - 0x4f;
             switch (v8) {

@@ -11,15 +11,15 @@ static inline s32 func_020517c0_inline4(struct DogObject *a0, struct DogObject *
     if ((u32) ((s8) (a0->mConditionKind - 4) & 0xff) <= 1 || (u32) ((s8) (a1->mConditionKind - 4) & 0xff) <= 1) {
         return 0;
     }
-    func_02035fcc(a0, (s16) (s32) a1->mDogIndex);
+    SetDogTarget(a0, (s16) (s32) a1->mDogIndex);
     SetDogState(a0, a2);
-    func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
+    SetDogTarget(a1, (s16) (s32) a0->mDogIndex);
     RequestDogEvent(a1, a3);
     return 1;
 }
 
 static inline s32 func_020517c0_inline5(struct DogObject *a0, struct DogObject *a1, s32 a2) {
-    func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
+    SetDogTarget(a1, (s16) (s32) a0->mDogIndex);
     RequestDogEvent(a1, a2);
     return 1;
 }
@@ -39,7 +39,7 @@ s32 func_020517c0(struct DogObject *a0, struct DogObject *a1) {
                 case 1:
                     return func_0205146c_inline2(a0);
                 case 0:
-                    func_02035fd8(a0);
+                    FinishDogTarget(a0);
                     return func_0202fa5c(a0);
                 case -1:
                     return func_020517c0_inline5(a0, a1, 0x11);
@@ -51,7 +51,7 @@ s32 func_020517c0(struct DogObject *a0, struct DogObject *a1) {
                 case 1:
                     switch (PickRandomBelow_inline(3)) {
                         case 0:
-                            v11 = func_02036258(a0);
+                            v11 = GetDogTargetDog(a0);
                             if ((GetDogPairActionMask() & 0x10) == 0) {
                                 return func_0202fa5c(a0);
                             }

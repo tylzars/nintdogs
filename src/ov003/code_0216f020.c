@@ -35,7 +35,7 @@ static inline void func_ov003_0216f2f4_inline(struct DogObject *a0, s32 a1, s32 
 }
 
 static inline void func_ov003_0216f7f8_inline(struct DogObject *a0, s32 a1) {
-    if (func_02035264(a0, 1) != 0) {
+    if (IsDogLayerAnimAtEnd(a0, 1) != 0) {
         SetDogNextAnim(a0, 1, 0);
     }
     if (a0->mStateFrames <= 0x64) {

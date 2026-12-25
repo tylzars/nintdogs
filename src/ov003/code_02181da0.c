@@ -15,11 +15,11 @@ void UpdateDogMoveAsideState(struct DogObject *dog) {
     UpdateSideMoveDogTouch(dog);
     dog->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
     if (dog->mMoveState == 0) {
-        func_02039128(dog);
+        SetDogMoveTargetToPos(dog);
         SetDogNextAnim(dog, 0, 0);
         func_02025d60(dog);
     }
-    func_02037130(dog, 0x300);
+    UpdateDogWalkToTarget(dog, 0x300);
     if (func_020298c0(dog, 0, 0x1ff, 0) == 0 && dog->mTurnKind == 0) {
         SetDogState(dog, 0xec);
     }
@@ -37,7 +37,7 @@ void UpdateDogSideMoveState(struct DogObject *dog, s32 faceKind, s32 nextState, 
     AddDogSideVelocity(dog, sideSpeed);
     UpdateSideMoveDogTouch(dog);
     TurnDogCameraRelative_inline(dog, faceKind);
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, nextState);

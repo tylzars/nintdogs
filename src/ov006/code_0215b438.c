@@ -78,7 +78,7 @@ void UpdateDogState1260(struct DogObject *dog) {
     seesawIndex = 0;
     boardMtx = NULL;
     stamina = func_02027e3c(dog, 2);
-    obstacle = func_02036188(dog);
+    obstacle = GetDogTargetGroup9Entry(dog);
     hasPath = GetAgilitySeesawPath(obstacle, &placement, &path);
     if (hasPath) {
         seesawIndex = (s16) obstacle->mUnk_2c;
@@ -156,7 +156,7 @@ void UpdateDogState1260(struct DogObject *dog) {
             dog->mStateValue = 0;
         }
         if (stamina >= 0x3e8) {
-            pace = func_02038514(dog, stamina);
+            pace = GetDogScoreLevelRow2(dog, stamina);
         } else {
             AddScaledVec3(func_02028120(dog) << 1, &dog->mFrontAxis, &dog->mPos, &dog->mLookTargetPos);
             isTooTired = dog->mStep > 1 && dog->mStateValue + stamina <= 0x3e8;
@@ -166,7 +166,7 @@ void UpdateDogState1260(struct DogObject *dog) {
         switch (step) {
             case 0:
                 dogSize = func_02028114(dog);
-                distance = func_02036c18(dog, 0x100, pace);
+                distance = AccelerateDogToTarget(dog, 0x100, pace);
                 reachedPoint = distance < MUL_FIXED12_ROUNDED(dogSize, 0x4000) ? 1 : 0;
                 if (stamina < 0x3e8) {
                     dog->mLookMode = 5;
@@ -207,7 +207,7 @@ void UpdateDogState1260(struct DogObject *dog) {
                     dog->mStateValue2 = 3;
                 } else if (isTooTired != 0) {
                     SetDogNextAnim(dog, 0, 0x162);
-                    SetDogNextAnim(dog, 3, func_02034e44(dog));
+                    SetDogNextAnim(dog, 3, GetDogBreedEarAnimId(dog));
                     func_02026b9c(dog);
                     dog->mLookMode = 2;
                     dog->mSwingKind = 0;
@@ -254,8 +254,8 @@ void UpdateDogState1260(struct DogObject *dog) {
                 break;
             case 4:
                 dog->mMoveTargetPos = gDogManager->mTouchPos;
-                func_0203910c(dog);
-                func_02037130(dog, 0x310);
+                SetDogFaceTargetAhead(dog);
+                UpdateDogWalkToTarget(dog, 0x310);
                 if (isTouchAcross != 0) {
                     SetDogNextAnim(dog, 0, 0);
                     func_02026b9c(dog);
@@ -281,8 +281,8 @@ void UpdateDogState1260(struct DogObject *dog) {
                         }
                         break;
                 }
-                func_02037130(dog, 0x100);
-                if (func_0203535c(dog) != 0) {
+                UpdateDogWalkToTarget(dog, 0x100);
+                if (IsDogAnimAtEnd(dog) != 0) {
                     pick = PickRandomBelow_inline(8);
                     switch (pick) {
                         case 0:
@@ -311,7 +311,7 @@ void UpdateDogState1260(struct DogObject *dog) {
                             break;
                         case 3:
                             SetDogNextAnim(dog, 0, 0x162);
-                            SetDogNextAnim(dog, 3, func_02034e44(dog));
+                            SetDogNextAnim(dog, 3, GetDogBreedEarAnimId(dog));
                             func_02026b9c(dog);
                             dog->mLookMode = 2;
                             dog->mSwingKind = 0;
@@ -357,7 +357,7 @@ void UpdateDogState1260(struct DogObject *dog) {
                 }
                 break;
             case 6:
-                if (func_0203535c(dog) != 0) {
+                if (IsDogAnimAtEnd(dog) != 0) {
                     SetDogNextAnim(dog, 0, 0x14);
                     SetDogRunDMotion(dog);
                     dog->mLookMode = 0;
@@ -369,16 +369,16 @@ void UpdateDogState1260(struct DogObject *dog) {
                 dog->mMoveTargetPos.x =
                     FX_SinCosTable_[(placement->mUnk_04 >> 4 << 1) + 1] * 0x1e + dog->mMoveTargetPos.x;
                 dog->mMoveTargetPos.z = -FX_SinCosTable_[placement->mUnk_04 >> 4 << 1] * 0x1e + dog->mMoveTargetPos.z;
-                func_0203910c(dog);
-                func_02037130(dog, 0x310);
+                SetDogFaceTargetAhead(dog);
+                UpdateDogWalkToTarget(dog, 0x310);
                 break;
             case 8:
                 dog->mMoveTargetPos = placement->mUnk_08;
                 dog->mMoveTargetPos.x =
                     FX_SinCosTable_[(placement->mUnk_04 >> 4 << 1) + 1] * -0x1e + dog->mMoveTargetPos.x;
                 dog->mMoveTargetPos.z = -FX_SinCosTable_[placement->mUnk_04 >> 4 << 1] * -0x1e + dog->mMoveTargetPos.z;
-                func_0203910c(dog);
-                func_02037130(dog, 0x310);
+                SetDogFaceTargetAhead(dog);
+                UpdateDogWalkToTarget(dog, 0x310);
                 break;
         }
         if (reachedPoint != 0) {

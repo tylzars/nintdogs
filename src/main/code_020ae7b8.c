@@ -44,7 +44,7 @@ void HitDogsWithRope(struct ItemObject *item) {
         Vec3 *pointVelocity;
         Vec3 *pointVelocityAgain;
         dog = GetDogObject(dogIndex);
-        if (dogIndex != item->mStatus.mHolderIndex && dog != NULL && func_02034c74(dog) != 0) {
+        if (dogIndex != item->mStatus.mHolderIndex && dog != NULL && IsDogRunOrJumpState(dog) != 0) {
             pointVelocity = rope->mVelocities;
             pointVelocity++;
             pointVelocityAgain = pointVelocity;
@@ -129,7 +129,7 @@ void CheckRopeJumps(struct ItemObject *item) {
     unused = 0;
     for (dogIndex = 0; dogIndex <= 3; dogIndex++) {
         dog = GetDogObject(dogIndex);
-        if (dog != NULL && func_02034c44(dog) != 0) {
+        if (dog != NULL && IsDogJumpState(dog) != 0) {
             if (rope->mDogPassed[dogIndex] == 0 && rope->mDogHit[dogIndex] == 0) {
                 func_02027658(dog, &dogPos);
                 pointPos = rope->mPoints;
@@ -157,7 +157,7 @@ void CheckRopeJumps(struct ItemObject *item) {
     }
     for (landIndex = 0; landIndex <= 3; landIndex++) {
         landedDog = GetDogObject(landIndex);
-        if (landedDog != NULL && func_02034be4(landedDog) != 0) {
+        if (landedDog != NULL && IsDogJustLanded(landedDog) != 0) {
             if (rope->mDogPassed[landIndex] == 1 && rope->mDogHit[landIndex] == 0) {
                 func_02028184(landedDog);
             }

@@ -12,7 +12,7 @@
 static inline void UpdateDogUntilAnimEnd569(struct DogObject *dog, s32 nextState) {
     UpdateDogTouch569(dog);
     func_0202f694(dog);
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, nextState);
@@ -150,7 +150,7 @@ static inline void UpdateDogState585And586(struct DogObject *dog) {
     s32 mode;
     s32 roll;
 
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     mode = gFieldSetup->mUnk_00;
@@ -158,7 +158,7 @@ static inline void UpdateDogState585And586(struct DogObject *dog) {
         SetDogState(dog, 0x3ab);
         return;
     }
-    roll = func_020382c4(dog);
+    roll = PickDogRandomLevel(dog);
     switch (roll) {
         case 0:
             SetDogState(dog, 0x3ab);

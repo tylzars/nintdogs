@@ -124,7 +124,7 @@ void SwingHeldItem(struct ItemObject *item) {
     forward.z = forwardZ;
     scale = func_02028120(dog);
     AddScaledVec3(gripLength + MUL_FIXED12_ROUNDED(reach->mSwingReach, scale), &forward, &dogPos, &target);
-    if (func_02034cf8(dog) != 0) {
+    if (IsDogSwingFlingFrame(dog) != 0) {
         GetDogModelMtx(dog, &flingMtx);
         flingX = flingMtx.mRows[2].x;
         flingZ = flingMtx.mRows[2].z;

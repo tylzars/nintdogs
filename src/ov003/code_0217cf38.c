@@ -8,7 +8,7 @@
 static inline void UpdateDogPoseUntilAnimEnd_inline(struct DogObject *a0) {
     s32 v1;
 
-    v1 = func_0203535c(a0);
+    v1 = IsDogAnimAtEnd(a0);
     if (UpdateDogPoseTouchState(a0, (s16) (a0->mEventValue + 7), 0) != 0) {
         return;
     }
@@ -26,7 +26,7 @@ static inline void UpdateDogPoseUntilFrame_inline(struct DogObject *a0, s32 a1) 
     if (UpdateDogPoseTouchState(a0, (s16) (a0->mEventValue + 5), 0) != 0) {
         return;
     }
-    if (func_02035450(a0, a1) == 0) {
+    if (IsDogAnimFrameAtLeast(a0, a1) == 0) {
         return;
     }
     SetDogState(a0, (s16) (a0->mEventValue + 0x211));
@@ -73,14 +73,14 @@ void func_ov003_0217d0e0(struct DogObject *a0) {
 }
 
 void func_ov003_0217d00c(struct DogObject *a0) {
-    if (func_02035450(a0, 0x32) == 0) {
+    if (IsDogAnimFrameAtLeast(a0, 0x32) == 0) {
         return;
     }
     SetDogStateByRandomLevel_inline(a0);
 }
 
 void func_ov003_0217cf38(struct DogObject *a0) {
-    if (func_02035450(a0, 0x32) == 0) {
+    if (IsDogAnimFrameAtLeast(a0, 0x32) == 0) {
         return;
     }
     SetDogStateByRandomLevel_inline(a0);

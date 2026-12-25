@@ -12,14 +12,14 @@
 #include "code_020a54c0.h"
 
 void UpdateDogState1117(struct DogObject *dog) {
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0x452);
 }
 
 void UpdateDogState1118(struct DogObject *dog) {
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0x45f);
@@ -37,14 +37,14 @@ void UpdateDogState1119(struct DogObject *dog) {
 }
 
 void UpdateDogState1120(struct DogObject *dog) {
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0x453);
 }
 
 void UpdateDogState1121(struct DogObject *dog) {
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0x462);
@@ -63,7 +63,7 @@ void UpdateDogState1122(struct DogObject *dog) {
 }
 
 void UpdateDogState1123(struct DogObject *dog) {
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0x453);
@@ -113,7 +113,7 @@ void UpdateDogState1126(struct DogObject *dog) {
     }
     func_ov005_0215e288(dog, &dog->mHeadPos, 0x668, NULL, 0);
     if (func_ov005_0215e07c(dog, 0x3c, 0xc, 0) == 0) {
-        func_020396cc(dog);
+        SetDogFaceForCondition0(dog);
     }
     dog->mUnk_488++;
     if (dog->mCounters.mUnk_1c > 0x14) {
@@ -169,7 +169,7 @@ void UpdateDogState1127(struct DogObject *dog) {
         case 0x1b7:
         case 0x1bc:
         case 0x1bd:
-            if (func_0203535c(dog) != 0) {
+            if (IsDogAnimAtEnd(dog) != 0) {
                 SetDogNextAnim(dog, 0, 0x2d);
             }
             break;
@@ -197,7 +197,7 @@ void UpdateDogState1127(struct DogObject *dog) {
     }
     func_ov005_0215e288(dog, &dog->mUnk_384, 0x802, dog->mUnk_348, 0x802);
     if (func_ov005_0215e07c(dog, 0x3c, 0xc, 0) == 0) {
-        func_020396cc(dog);
+        SetDogFaceForCondition0(dog);
     }
     dog->mUnk_488++;
     if (dog->mCounters.mUnk_1c > 0x14) {
@@ -229,7 +229,7 @@ void UpdateDogState1124(struct DogObject *dog) {
 void UpdateDogState1125(struct DogObject *dog) {
     BOOL animEnded;
 
-    animEnded = func_0203535c(dog);
+    animEnded = IsDogAnimAtEnd(dog);
     if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
         dog->mCounters.mUnk_1a++;
     } else {

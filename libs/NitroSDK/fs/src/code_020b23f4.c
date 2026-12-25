@@ -88,7 +88,7 @@ s32 func_020b28d8(void) {
 
     for (v1 = 0; v1 < 3; v1++) {
         v2 = GetDogObject(v1);
-        if (v2 != 0 && func_02034d9c(v2) != 0) {
+        if (v2 != 0 && IsDogUpState(v2) != 0) {
             return v1;
         }
     }

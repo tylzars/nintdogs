@@ -17,7 +17,7 @@ void func_ov003_021656a4(struct DogObject *a0) {
     s32 v5;
     s32 v6;
 
-    a0->mNextAnimIds[0] = func_02037fb8(a0);
+    a0->mNextAnimIds[0] = GetDogRunAnim(a0);
     a0->mLookMode = 5;
     a0->mSwingKind = 1;
     SetDogSpeedClassMotion(a0);

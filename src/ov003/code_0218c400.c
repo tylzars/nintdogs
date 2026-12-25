@@ -9,7 +9,7 @@
 BOOL SetDogStateByConditionKind(struct DogObject *dog) {
     s32 choice;
 
-    choice = func_0203820c(dog);
+    choice = GetDogConditionLevel(dog);
     switch (choice) {
         case 0:
             SetDogState(dog, 0x30a);
@@ -31,7 +31,7 @@ BOOL SetDogStateByConditionKind(struct DogObject *dog) {
 BOOL PickDogWeightedState(struct DogObject *dog) {
     s32 choice;
 
-    choice = func_020382c4(dog);
+    choice = PickDogRandomLevel(dog);
     switch (choice) {
         case 0:
             SetDogState(dog, 0x30f);
@@ -65,7 +65,7 @@ BOOL SetDogPoseEndState(struct DogObject *dog, s32 pose) {
                 SetDogState(dog, 0x3ab);
                 return TRUE;
             }
-            choice = func_020382c4(dog);
+            choice = PickDogRandomLevel(dog);
             switch (choice) {
                 case 0:
                     SetDogState(dog, 0x3ab);

@@ -7,7 +7,7 @@
 s32 func_0205234c(struct DogObject *a0) {
     struct DogObject *v1;
 
-    v1 = func_02036258(a0);
+    v1 = GetDogTargetDog(a0);
     if ((GetDogPairActionMask() & 8) == 0) {
         return func_0202fa5c(a0);
     }
@@ -24,7 +24,7 @@ s32 func_02052090(struct DogObject *a0) {
     u16 v5;
     s32 v7;
 
-    v1 = func_02036258(a0);
+    v1 = GetDogTargetDog(a0);
     if (!v1) {
         return 0;
     }
@@ -73,7 +73,7 @@ s32 func_02051f4c(void *a0, struct DogObject *a1) {
                 case 1:
                     return 0;
                 case 0:
-                    func_02035fd8(a0);
+                    FinishDogTarget(a0);
                     return func_0202fa5c(a0);
             }
             break;
@@ -84,7 +84,7 @@ s32 func_02051f4c(void *a0, struct DogObject *a1) {
                     return 1;
                 case -1:
                 case 0:
-                    func_02035fd8(a0);
+                    FinishDogTarget(a0);
                     return func_0202fa5c(a0);
             }
             break;
@@ -102,7 +102,7 @@ s32 func_02051f4c(void *a0, struct DogObject *a1) {
                 case 1:
                     return 0;
                 case 0:
-                    func_02035fd8(a0);
+                    FinishDogTarget(a0);
                     return func_0202fa5c(a0);
             }
             break;

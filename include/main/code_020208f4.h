@@ -503,33 +503,33 @@ struct Unk02139b78 {
 extern struct Unk02139b78 data_02139b78[];
 
 s32 func_02034b38(struct DogObject *a0);
-s32 func_02034be4(struct DogObject *a0);
-s32 func_02034c44(struct DogObject *a0);
-s32 func_02034c74(struct DogObject *a0);
-s32 func_02034ca4(struct DogObject *a0);
-s32 func_02034cf8(struct DogObject *a0);
-s32 func_02034d9c(struct DogObject *a0);
-s32 func_02034e14(struct DogObject *a0);
-s32 func_02034e44(void *a0);
-s32 func_02034e8c(struct DogObject *a0);
-void func_02034f60(void);
-void func_02034fc0(struct DogObject *a0);
-void *func_020350fc(struct DogObject *a0);
-s32 func_02035104(struct DogObject *a0);
-s32 func_020351a0(struct DogObject *a0);
-s32 func_0203523c(struct DogObject *a0);
-s32 func_02035250(struct DogObject *a0);
-s32 func_02035264(struct DogObject *a0, s32 a1);
-s32 func_020352ec(struct DogObject *a0, s32 a1, s32 a2);
-s32 func_0203535c(struct DogObject *a0);
-s32 func_020353bc(struct DogObject *a0, s32 a1);
-s32 func_02035424(struct DogObject *a0, s32 a1);
-s32 func_02035450(struct DogObject *a0, s32 a1);
-s32 func_0203547c(struct DogObject *a0, s32 a1);
-s32 func_020354a8(struct DogObject *a0, s32 a1);
-s32 func_0203560c(struct DogObject *a0, struct ItemObject *a1);
-s32 func_020356ec(struct DogObject *a0);
-s32 func_0203571c(struct DogObject *a0);
+s32 IsDogJustLanded(struct DogObject *dog);
+s32 IsDogJumpState(struct DogObject *dog);
+s32 IsDogRunOrJumpState(struct DogObject *dog);
+s32 GetDogSwingIndex(struct DogObject *dog);
+s32 IsDogSwingFlingFrame(struct DogObject *dog);
+s32 IsDogUpState(struct DogObject *dog);
+s32 IsDogIkakuState(struct DogObject *dog);
+s32 GetDogBreedEarAnimId(void *dogObject);
+s32 func_02034e8c(struct DogObject *dog);
+void ShiftDogsAndEndStates(void);
+void ShiftDogAndEndState(struct DogObject *dog);
+void *GetDogHeldItem(struct DogObject *dog);
+s32 IsDogIdleInCondition4(struct DogObject *dog);
+s32 IsDogIdleInCondition5(struct DogObject *dog);
+s32 IsDogInCondition4(struct DogObject *dog);
+s32 IsDogInCondition5(struct DogObject *dog);
+s32 IsDogLayerAnimAtEnd(struct DogObject *dog, s32 layer);
+s32 IsDogLayerAnimFrameAtLeast(struct DogObject *dog, s32 layer, s32 frame);
+s32 IsDogAnimAtEnd(struct DogObject *dog);
+s32 IsDogAnimNearEnd(struct DogObject *dog, s32 margin);
+s32 IsDogAnimFrameAtMost(struct DogObject *dog, s32 frame);
+s32 IsDogAnimFrameAtLeast(struct DogObject *dog, s32 frame);
+s32 IsDogAnimFrame(struct DogObject *dog, s32 frame);
+s32 TryStartDogTargetState(struct DogObject *dog, s32 allowAll);
+s32 TrySetDogConditionState(struct DogObject *dog, struct ItemObject *item);
+s32 IsDogCondition3High(struct DogObject *dog);
+s32 IsDogCondition3VeryHigh(struct DogObject *dog);
 
 struct Unkov006_0215e870;
 
@@ -552,84 +552,86 @@ struct Unkov006_0215e870 {
 
 extern s16 gDogRecentTargetFrameCounts[];
 
-s32 func_0203574c(struct DogObject *a0);
-void func_02035780(struct DogObject *a0);
-void func_020358c8(void *a0);
-void func_02035978(struct DogObject *a0, BOOL a1);
-void func_02035b44(void *a0, s32 *a1, BOOL a2, BOOL a3);
-void func_02035c9c(void *a0, s32 *a1, BOOL a2, BOOL a3);
-void func_02035e18(void *a0, s32 *a1, BOOL a2, BOOL a3);
-void func_02035fcc(struct DogObject *a0, s32 a1);
-void func_02035fd8(void *a0);
-void func_02036054(void);
-s32 func_02036114(struct DogObject *a0, s32 a1);
-s32 func_0203614c(struct DogObject *a0);
-struct Unkov006_0215e870 *func_02036164(struct DogObject *a0);
-struct Unkov006_0215e870 *func_02036188(struct DogObject *a0);
-struct ItemObject *func_020361ac(struct DogObject *a0);
-struct DogObject *func_020361f0(struct DogObject *a0);
-void *func_02036224(struct DogObject *a0);
-struct DogObject *func_02036258(struct DogObject *a0);
+s32 IsDogCondition5High(struct DogObject *dog);
+void UpdateDogLookTarget(struct DogObject *dog);
+void UpdateDogItemTarget(void *dogObject);
+void UpdateDogTarget(struct DogObject *dog, BOOL setLook);
+void PickDogTargetSpot(void *dogObject, s32 *bestScore, BOOL skipRecent, BOOL setLookPos);
+void PickDogTargetItem(void *dogObject, s32 *bestScore, BOOL skipRecent, BOOL setLookPos);
+void PickDogTargetDog(void *dogObject, s32 *bestScore, BOOL skipRecent, BOOL setLookPos);
+void SetDogTarget(struct DogObject *dog, s32 targetId);
+void FinishDogTarget(void *dogObject);
+void RemoveDogRecentItems(void);
+s32 IsDogTargetNotRecent(struct DogObject *dog, s32 targetId);
+s32 IsDogTargetingCamera(struct DogObject *dog);
+struct Unkov006_0215e870 *GetDogTargetSpot(struct DogObject *dog);
+struct Unkov006_0215e870 *GetDogTargetGroup9Entry(struct DogObject *dog);
+struct ItemObject *GetDogTargetItem(struct DogObject *dog);
+struct DogObject *GetDogOtherDog(struct DogObject *dog);
+void *GetDogPartnerDog(struct DogObject *dog);
+struct DogObject *GetDogTargetDog(struct DogObject *dog);
 
-s32 func_020362a8(void *a0, void *a1);
-void func_0203647c(struct DogObject *a0);
-s32 func_02036768(struct DogObject *a0, struct ItemObject *a1, Vec3 *a2, Vec3 *a3, s16 *a4);
-s32 func_02036874(void *a0, void *a1);
-void func_0203688c(void *a0, Vec3 *a1, Vec3 *a2);
-void func_02036b54(struct DogObject *a0, s32 a1);
+s32 GetDogItemReaction(void *dogObject, void *itemObject);
+void UpdateDogLookDirection(struct DogObject *dog);
+s32 PredictDogItemPos(struct DogObject *dog, struct ItemObject *item, Vec3 *pos, Vec3 *outPos, s16 *outKind);
+s32 GetDogFrontDistanceSquared(void *dogObject, void *pos);
+void UpdateDogKeepAway(void *dogObject, Vec3 *threatPos, Vec3 *direction);
+void SetDogNearestPartner(struct DogObject *dog, s32 unused);
 
-s32 func_02036c18(void *a0, s32 a1, s32 a2);
+s32 AccelerateDogToTarget(void *dogObject, s32 flags, s32 speedLevel);
 
 extern void (*data_02139cb4[])(struct DogObject *);
 extern s32 data_02139cfc[];
 extern s32 data_02139d18[];
 extern s32 data_02139d34[];
 
-s32 func_02037130(struct DogObject *a0, s32 a1);
+s32 UpdateDogWalkToTarget(struct DogObject *dog, s32 flags);
 
-void func_02037a8c(struct DogObject *a0, s32 a1);
-void func_02037b2c(struct DogObject *a0);
-void func_02037c00(struct DogObject *a0, s32 a1);
-void func_02037c80(struct DogObject *a0, s32 a1);
-void func_02037d34(struct DogObject *a0);
-void func_02037e08(struct DogObject *a0, s32 a1);
-void func_02037e18(struct DogObject *a0, s32 a1);
-void func_02037ed0(struct DogObject *a0);
-s32 func_02037f28(void);
-s32 func_02037f70(void);
-s32 func_02037fb8(struct DogObject *a0);
-s32 func_0203801c(void);
-s32 func_02038060(struct DogObject *a0);
-s32 func_02038094(struct DogObject *a0);
+void EaseDogTurnAngle(struct DogObject *dog, s32 turnAngle);
+void SetDogBaseAnimByItem(struct DogObject *dog);
+void SetDogBaseAnimByScoreRow3(struct DogObject *dog, s32 score);
+void SetDogBaseAnimByScore(struct DogObject *dog, s32 score);
+void SetDogBaseAnimByCondition(struct DogObject *dog);
+void SetDogBaseAnim(struct DogObject *dog, s32 gait);
+void SetDogBaseAnimByLevel(struct DogObject *dog, s32 level);
+void StartDogBaseAnim(struct DogObject *dog);
+s32 PickDogJumpDOrEAnim(void);
+s32 PickDogJumpBOrCAnim(void);
+s32 GetDogRunAnim(struct DogObject *dog);
+s32 PickDogHopSideAnim(void);
+s32 GetDogSizeClass(struct DogObject *dog);
+s32 GetDogTargetItemLevel(struct DogObject *dog);
 
-s32 func_0203820c(struct DogObject *a0);
-s32 func_020382c4(struct DogObject *a0);
-s32 func_020383b0(struct DogObject *a0);
-s32 func_020384a0(struct DogObject *a0, s32 a1);
-s32 func_02038514(struct DogObject *a0, s32 a1);
-s32 func_02038588(struct DogObject *a0, s32 a1);
-s32 func_02038620(struct DogObject *a0, struct ItemObject *a1);
-void func_020387f0(struct DogObject *a0, s32 *a1, s32 *a2, s32 *a3, s32 a4, s32 a5, s32 a6, s32 a7);
+s32 GetDogConditionLevel(struct DogObject *dog);
+s32 PickDogRandomLevel(struct DogObject *dog);
+s32 PickDogRandomLevelUpperRows(struct DogObject *dog);
+s32 GetDogScoreLevelRow3(struct DogObject *dog, s32 score);
+s32 GetDogScoreLevelRow2(struct DogObject *dog, s32 score);
+s32 GetDogScoreLevel(struct DogObject *dog, s32 score);
+s32 ComputeDogItemScore(struct DogObject *dog, struct ItemObject *item);
+void SteerDogTowardTarget(struct DogObject *dog, s32 *outTurnAngle, s32 *outAhead, s32 *outOnSideAxis, s32 deltaX,
+                          s32 deltaZ, s32 distanceSq, s32 flags);
 
 #include "matrix_4x3_basic_2.h"
 
 void MTX_RotY43_(MtxFx43 *a0, s32 a1, s32 a2);
 
-void func_02038ce8(struct DogObject *a0, Vec3 *a1, s32 *a2, s32 *a3, s32 *a4);
-void func_020390b8(struct DogObject *a0, s32 a1);
-void func_0203910c(void *a0);
-void func_02039128(struct DogObject *a0);
-s32 func_0203913c(void *a0, void *a1, s32 a2);
-void func_02039294(Vec3 *a0, Vec3 *a1, Vec3 *a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
-s32 func_02039268(struct DogObject *a0);
-s32 func_020394dc(struct DogObject *a0);
-void func_020394f8(struct DogObject *a0);
-void func_02039588(struct DogObject *a0);
-void func_020395c4(struct DogObject *a0);
-void func_02039600(struct DogObject *a0);
-void func_0203964c(struct DogObject *a0);
-void func_0203968c(void *a0);
-void func_020396cc(struct DogObject *a0);
+void TurnDogTowardPos(struct DogObject *dog, Vec3 *pos, s32 *outTurnAngle, s32 *outAhead, s32 *outOnSideAxis);
+void TurnDogFrontAxis(struct DogObject *dogObject, s32 angle);
+void SetDogFaceTargetAhead(void *dogObject);
+void SetDogMoveTargetToPos(struct DogObject *dog);
+s32 SetDogDodgeState(void *dogObject, void *otherVec, s32 otherDogIndex);
+void AddAvoidOffset(Vec3 *target, Vec3 *pos, Vec3 *obstaclePos, s32 dirX, s32 dirZ, s32 targetDistance,
+                    s32 targetDistanceSq, s32 radius);
+s32 TryStopDogRun(struct DogObject *dog);
+s32 SetDogStateToPrev(struct DogObject *dog);
+void SetDogFaceByCondition(struct DogObject *dog);
+void SetDogFaceForCondition5(struct DogObject *dog);
+void SetDogFaceForCondition4(struct DogObject *dog);
+void SetDogFaceForCondition3(struct DogObject *dog);
+void SetDogFaceForCondition2(struct DogObject *dog);
+void SetDogFaceForCondition1(void *dogObject);
+void SetDogFaceForCondition0(struct DogObject *dog);
 void PlayDogAnimWithVariants(struct DogObject *dog, s32 slot, s32 animId, s32 firstVariant, s16 secondVariant,
                              u16 odds);
 void func_02039948(struct DogObject *dog);
@@ -1862,17 +1864,17 @@ static inline s32 TryEndDogPairState_inline(struct DogObject *dog, struct DogObj
     if (func_02028714(dog, 0, 1) != 0) {
         return 1;
     }
-    if (func_0203560c(dog, 0) != 0) {
+    if (TrySetDogConditionState(dog, 0) != 0) {
         return 1;
     }
-    if (func_020354a8(dog, 0) != 0) {
+    if (TryStartDogTargetState(dog, 0) != 0) {
         return 1;
     }
     if (otherDog) {
         return 0;
     }
     func_0202f9a0(dog);
-    func_02035fd8(dog);
+    FinishDogTarget(dog);
     return 1;
 }
 
@@ -1885,7 +1887,7 @@ static inline void SetDogStateByRandomLevel_inline(struct DogObject *dog) {
         SetDogState(dog, 0x3ab);
         return;
     }
-    level = func_020382c4(dog);
+    level = PickDogRandomLevel(dog);
     switch (level) {
         case 0:
             SetDogState(dog, 0x3ab);
@@ -1916,7 +1918,7 @@ static inline s32 GetDogScaleSquared_inline(struct DogObject *dog) {
 static inline s32 TryStartDogPairState661_inline(struct DogObject *dog) {
     struct DogObject *target;
 
-    target = func_02036258(dog);
+    target = GetDogTargetDog(dog);
     if ((GetDogPairActionMask() & 0x10) == 0) {
         return func_0202fa5c(dog);
     }
@@ -1931,7 +1933,7 @@ static inline s32 TryStartDogPairState661_inline(struct DogObject *dog) {
 static inline s32 TryStartDogPairState649_inline(struct DogObject *dog) {
     struct DogObject *target;
 
-    target = func_02036258(dog);
+    target = GetDogTargetDog(dog);
     if ((GetDogPairActionMask() & 4) == 0) {
         return func_0202fa5c(dog);
     }
@@ -1945,7 +1947,7 @@ static inline s32 TryStartDogPairState649_inline(struct DogObject *dog) {
 static inline s32 TryStartDogPairState655_inline(struct DogObject *dog) {
     struct DogObject *target;
 
-    target = func_02036258(dog);
+    target = GetDogTargetDog(dog);
     if ((GetDogPairActionMask() & 8) == 0) {
         return func_0202fa5c(dog);
     }
@@ -1959,7 +1961,7 @@ static inline s32 TryStartDogPairState655_inline(struct DogObject *dog) {
 static inline s32 TryStartDogPairState642_inline(struct DogObject *dog) {
     struct DogObject *target;
 
-    target = func_02036258(dog);
+    target = GetDogTargetDog(dog);
     if ((GetDogPairActionMask() & 2) == 0) {
         return func_0202fa5c(dog);
     }
@@ -2008,9 +2010,9 @@ static inline s32 TryStartDogPairState623_inline(struct DogObject *dog, struct D
     if ((u32) ((s8) (dog->mConditionKind - 4) & 0xff) <= 1 || (u32) ((s8) (otherDog->mConditionKind - 4) & 0xff) <= 1) {
         return 0;
     }
-    func_02035fcc(dog, (s16) (s32) otherDog->mDogIndex);
+    SetDogTarget(dog, (s16) (s32) otherDog->mDogIndex);
     SetDogState(dog, 0x26f);
-    func_02035fcc(otherDog, (s16) (s32) dog->mDogIndex);
+    SetDogTarget(otherDog, (s16) (s32) dog->mDogIndex);
     RequestDogEvent(otherDog, 0x18);
     return 1;
 }
@@ -2022,9 +2024,9 @@ static inline s32 TryStartDogPairState627_inline(struct DogObject *dog, struct D
     if ((u32) ((s8) (dog->mConditionKind - 4) & 0xff) <= 1 || (u32) ((s8) (otherDog->mConditionKind - 4) & 0xff) <= 1) {
         return 0;
     }
-    func_02035fcc(dog, (s16) (s32) otherDog->mDogIndex);
+    SetDogTarget(dog, (s16) (s32) otherDog->mDogIndex);
     SetDogState(dog, 0x273);
-    func_02035fcc(otherDog, (s16) (s32) dog->mDogIndex);
+    SetDogTarget(otherDog, (s16) (s32) dog->mDogIndex);
     RequestDogEvent(otherDog, 0x16);
     return 1;
 }
@@ -2037,18 +2039,18 @@ static inline s32 TryStartDogPairActionState_inline(struct DogObject *dog, struc
     if ((u32) ((s8) (dog->mConditionKind - 4) & 0xff) <= 1 || (u32) ((s8) (otherDog->mConditionKind - 4) & 0xff) <= 1) {
         return 0;
     }
-    func_02035fcc(dog, (s16) (s32) otherDog->mDogIndex);
+    SetDogTarget(dog, (s16) (s32) otherDog->mDogIndex);
     SetDogState(dog, state);
-    func_02035fcc(otherDog, (s16) (s32) dog->mDogIndex);
+    SetDogTarget(otherDog, (s16) (s32) dog->mDogIndex);
     RequestDogEvent(otherDog, event);
     return 1;
 }
 
 static inline void EndDogStateAtAnimEnd_inline(struct DogObject *dog) {
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
-    func_02035fd8(dog);
+    FinishDogTarget(dog);
     func_0202f9a0(dog);
 }
 
@@ -2076,7 +2078,7 @@ static inline s32 IsDogState661To665_inline(s32 state) {
 static inline s32 func_0205146c_inline2(struct DogObject *a0) {
     struct DogObject *v1;
 
-    v1 = func_02036258(a0);
+    v1 = GetDogTargetDog(a0);
     if ((GetDogPairActionMask() & 0x20) == 0) {
         return func_0202fa5c(a0);
     }
@@ -2112,7 +2114,7 @@ static inline s32 IsDogChasing_inline(struct DogObject *dog, s32 targetIndex) {
 static inline s32 TryStartDogState717Or718_inline(struct DogObject *dog) {
     struct DogObject *other;
 
-    other = func_02036258(dog);
+    other = GetDogTargetDog(dog);
     if ((GetDogPairActionMask() & 0x20) == 0) {
         return func_0202fa5c(dog);
     }

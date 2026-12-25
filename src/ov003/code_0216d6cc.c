@@ -100,7 +100,7 @@ void func_ov003_0216e0c4(struct DogObject *a0) {
 }
 
 void func_ov003_0216e074(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = func_02037fb8(a0);
+    a0->mNextAnimIds[0] = GetDogRunAnim(a0);
     a0->mLookMode = 5;
     a0->mSwingKind = 6;
     a0->mWinkKind = 2;
@@ -118,7 +118,7 @@ void func_ov003_0216e028(struct DogObject *a0) {
     func_02025ba0(a0);
     v1 = a0->mUnk_948 | 1;
     a0->mUnk_948 = v1;
-    func_02036b54(a0, v1);
+    SetDogNearestPartner(a0, v1);
 }
 
 void func_ov003_0216dfdc(struct DogObject *a0) {
@@ -131,7 +131,7 @@ void func_ov003_0216dfdc(struct DogObject *a0) {
     func_02025ba0(a0);
     v1 = a0->mUnk_948 | 1;
     a0->mUnk_948 = v1;
-    func_02036b54(a0, v1);
+    SetDogNearestPartner(a0, v1);
 }
 
 void func_ov003_0216df90(struct DogObject *a0) {
@@ -144,20 +144,20 @@ void func_ov003_0216df90(struct DogObject *a0) {
     func_02025ba0(a0);
     v1 = a0->mUnk_948 | 1;
     a0->mUnk_948 = v1;
-    func_02036b54(a0, v1);
+    SetDogNearestPartner(a0, v1);
 }
 
 void func_ov003_0216df40(struct DogObject *a0) {
     s32 v1;
 
-    a0->mNextAnimIds[0] = func_02037fb8(a0);
+    a0->mNextAnimIds[0] = GetDogRunAnim(a0);
     a0->mNextAnimIds[2] = 1;
     a0->mSwingKind = 1;
     SetDogSpeedClassMotion(a0);
     func_02025ba0(a0);
     v1 = a0->mUnk_948 | 1;
     a0->mUnk_948 = v1;
-    func_02036b54(a0, v1);
+    SetDogNearestPartner(a0, v1);
 }
 
 void func_ov003_0216dee4(struct DogObject *a0) {
@@ -171,7 +171,7 @@ void func_ov003_0216dee4(struct DogObject *a0) {
     func_020258ac(a0);
     v1 = a0->mUnk_948 | 1;
     a0->mUnk_948 = v1;
-    func_02036b54(a0, v1);
+    SetDogNearestPartner(a0, v1);
 }
 
 void func_ov003_0216dea4(struct DogObject *a0) {

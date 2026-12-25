@@ -24,7 +24,7 @@ void func_ov003_02189788(struct DogObject *a0) {
 }
 
 void func_ov003_02189744(struct DogObject *a0) {
-    if (a0->mNextAnimIds[0] != 0x91 && func_0203535c(a0) != 0) {
+    if (a0->mNextAnimIds[0] != 0x91 && IsDogAnimAtEnd(a0) != 0) {
         SetDogNextAnim(a0, 0, 0x91);
     }
     func_ov003_02189794(a0);
@@ -102,7 +102,7 @@ void func_ov003_0218927c(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     if (IsDogDoingTrickVariant(a0, a2, a3) == 0 && func_0202c55c(a0, a1) != 0) {
         return;
     }
-    if (func_0203614c(a0) == 0 || func_0202a520(a0) != 0) {
+    if (IsDogTargetingCamera(a0) == 0 || func_0202a520(a0) != 0) {
         SetDogPoseEndState(a0, a1);
         return;
     }
@@ -152,7 +152,7 @@ void func_ov003_0218927c(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
         return;
     }
     if (((const struct DogObject *) a0)->mConditionKind != 1) {
-        func_02035fd8(a0);
+        FinishDogTarget(a0);
     }
     SetDogPoseEndState(a0, a1);
     return;
@@ -266,7 +266,7 @@ void func_ov003_02188bb0(struct DogObject *a0, s32 a1, s32 a2, Vec3 *a3, s32 a4,
     if (func_0202c55c(a0, a1) != 0) {
         return;
     }
-    if (func_0203614c(a0) == 0 || func_0202a520(a0) != 0) {
+    if (IsDogTargetingCamera(a0) == 0 || func_0202a520(a0) != 0) {
         SetDogPoseEndState(a0, a1);
         return;
     }

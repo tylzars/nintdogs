@@ -230,7 +230,7 @@ static inline s32 TryDogHeldItemEvent_inline(struct DogObject *dog) {
     s32 condition;
     s32 condition2;
 
-    item = func_020350fc(dog);
+    item = GetDogHeldItem(dog);
     if (item) {
         SetDogNextAnim(dog, 2, 1);
         itemState = item->mStatus.mState;

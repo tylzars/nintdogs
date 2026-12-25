@@ -18,7 +18,7 @@
 void UpdateDogState331(struct DogObject *dog) {
     BOOL secondAnimEnded;
 
-    secondAnimEnded = func_02035264(dog, 1);
+    secondAnimEnded = IsDogLayerAnimAtEnd(dog, 1);
     IncrementDogTrickHeldFrames(dog);
     func_ov003_0218758c(dog, 5, 0x57, secondAnimEnded);
 }
@@ -26,7 +26,7 @@ void UpdateDogState331(struct DogObject *dog) {
 void UpdateDogState332(struct DogObject *dog) {
     BOOL secondAnimEnded;
 
-    secondAnimEnded = func_02035264(dog, 1);
+    secondAnimEnded = IsDogLayerAnimAtEnd(dog, 1);
     IncrementDogTrickHeldFrames(dog);
     func_ov003_0218758c(dog, 6, 0x2f, secondAnimEnded);
 }
@@ -34,7 +34,7 @@ void UpdateDogState332(struct DogObject *dog) {
 void UpdateDogState333(struct DogObject *dog) {
     BOOL secondAnimEnded;
 
-    secondAnimEnded = func_02035264(dog, 1);
+    secondAnimEnded = IsDogLayerAnimAtEnd(dog, 1);
     IncrementDogTrickHeldFrames(dog);
     func_ov003_0218758c(dog, 7, 0x7f, secondAnimEnded);
 }
@@ -42,7 +42,7 @@ void UpdateDogState333(struct DogObject *dog) {
 void UpdateDogState334(struct DogObject *dog) {
     BOOL secondAnimEnded;
 
-    secondAnimEnded = func_02035264(dog, 1);
+    secondAnimEnded = IsDogLayerAnimAtEnd(dog, 1);
     IncrementDogTrickHeldFrames(dog);
     func_ov003_0218758c(dog, 8, 0x7f, secondAnimEnded);
 }
@@ -212,7 +212,7 @@ void UpdateDogState353(struct DogObject *dog) {
     s32 touchedPoint;
     BOOL reacted;
 
-    frameReached = func_02035450(dog, 7);
+    frameReached = IsDogAnimFrameAtLeast(dog, 7);
     touchedPoint = GetDogTouchedSpot(dog);
     func_ov003_0218a0f0(dog, touchedPoint);
     dog->mCounters.mUnk_1c = 1;
@@ -237,7 +237,7 @@ void UpdateDogState354(struct DogObject *dog) {
     s32 touchedPoint;
     BOOL reacted;
 
-    frameReached = func_02035450(dog, 7);
+    frameReached = IsDogAnimFrameAtLeast(dog, 7);
     touchedPoint = GetDogTouchedSpot(dog);
     func_ov003_0218a0f0(dog, touchedPoint);
     dog->mCounters.mUnk_1c = 1;
@@ -262,7 +262,7 @@ void UpdateDogState355(struct DogObject *dog) {
     s32 touchedPoint;
     BOOL reacted;
 
-    frameReached = func_02035450(dog, 7);
+    frameReached = IsDogAnimFrameAtLeast(dog, 7);
     touchedPoint = GetDogTouchedSpot(dog);
     func_ov003_0218a0f0(dog, touchedPoint);
     dog->mCounters.mUnk_1c = 1;
@@ -287,7 +287,7 @@ void UpdateDogState356(struct DogObject *dog) {
     s32 touchedPoint;
     BOOL reacted;
 
-    frameReached = func_02035450(dog, 7);
+    frameReached = IsDogAnimFrameAtLeast(dog, 7);
     touchedPoint = GetDogTouchedSpot(dog);
     func_ov003_0218a0f0(dog, touchedPoint);
     dog->mCounters.mUnk_1c = 1;
@@ -312,7 +312,7 @@ void UpdateDogState357(struct DogObject *dog) {
     s32 touchedPoint;
     BOOL reacted;
 
-    frameReached = func_02035450(dog, 4);
+    frameReached = IsDogAnimFrameAtLeast(dog, 4);
     touchedPoint = GetDogTouchedSpot(dog);
     func_ov003_0218a0f0(dog, touchedPoint);
     dog->mCounters.mUnk_1c = 1;
@@ -337,7 +337,7 @@ void UpdateDogState358(struct DogObject *dog) {
     s32 touchedPoint;
     BOOL reacted;
 
-    frameReached = func_02035450(dog, 4);
+    frameReached = IsDogAnimFrameAtLeast(dog, 4);
     touchedPoint = GetDogTouchedSpot(dog);
     func_ov003_0218a0f0(dog, touchedPoint);
     dog->mCounters.mUnk_1c = 1;

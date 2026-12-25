@@ -131,13 +131,13 @@ void func_ov003_0218745c(struct DogObject *a0) {
 void func_ov003_02187418(struct DogObject *a0) {
     s32 v1;
 
-    v1 = func_02035264(a0, 1);
+    v1 = IsDogLayerAnimAtEnd(a0, 1);
     IncrementDogTrickHeldFrames(a0);
     func_ov003_0218758c(a0, 0, 0x1ff, v1);
 }
 
 void func_ov003_021873ec(struct DogObject *a0) {
-    func_ov003_0218758c(a0, 1, 0x1f, func_02035264(a0, 1));
+    func_ov003_0218758c(a0, 1, 0x1f, IsDogLayerAnimAtEnd(a0, 1));
 }
 
 void func_ov003_021873e0(struct DogObject *a0) {
@@ -147,7 +147,7 @@ void func_ov003_021873e0(struct DogObject *a0) {
 void func_ov003_021873a0(struct DogObject *a0) {
     s32 v1;
 
-    v1 = func_02035264(a0, 1);
+    v1 = IsDogLayerAnimAtEnd(a0, 1);
     IncrementDogTrickHeldFrames(a0);
     func_ov003_0218758c(a0, 3, 0x1f, v1);
 }
@@ -155,7 +155,7 @@ void func_ov003_021873a0(struct DogObject *a0) {
 void func_ov003_02187360(struct DogObject *a0) {
     s32 v1;
 
-    v1 = func_02035264(a0, 1);
+    v1 = IsDogLayerAnimAtEnd(a0, 1);
     IncrementDogTrickHeldFrames(a0);
     func_ov003_0218758c(a0, 4, 0x1f, v1);
 }

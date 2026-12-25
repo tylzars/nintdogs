@@ -56,7 +56,7 @@ void func_ov003_02184d6c(struct DogObject *a0, s32 a1) {
             a0->mAimModes[1] = 0;
             return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (IsDogAnimAtEnd(a0) == 0) {
         return;
     }
     SetDogState(a0, 0xef);
@@ -199,13 +199,13 @@ void func_ov003_02184980(struct DogObject *a0) {
 void func_ov003_02184940(struct DogObject *a0) {
     s32 v1;
 
-    v1 = func_0203535c(a0);
+    v1 = IsDogAnimAtEnd(a0);
     IncrementDogTrickHeldFrames(a0);
     func_ov003_0218758c(a0, 0, 0x1ff, v1);
 }
 
 void func_ov003_02184918(struct DogObject *a0) {
-    func_ov003_0218758c(a0, 1, 0x1f, func_0203535c(a0));
+    func_ov003_0218758c(a0, 1, 0x1f, IsDogAnimAtEnd(a0));
 }
 
 void func_ov003_0218490c(struct DogObject *a0) {
@@ -236,7 +236,7 @@ void func_ov003_021848a0(struct DogObject *a0) {
 void func_ov003_02184864(struct DogObject *a0) {
     s32 v1;
 
-    v1 = func_0203535c(a0);
+    v1 = IsDogAnimAtEnd(a0);
     IncrementDogTrickHeldFrames(a0);
     func_ov003_0218758c(a0, 6, 0x2f, v1);
 }
@@ -244,7 +244,7 @@ void func_ov003_02184864(struct DogObject *a0) {
 void func_ov003_02184828(struct DogObject *a0) {
     s32 v1;
 
-    v1 = func_0203535c(a0);
+    v1 = IsDogAnimAtEnd(a0);
     IncrementDogTrickHeldFrames(a0);
     func_ov003_0218758c(a0, 7, 0x7f, v1);
 }
@@ -252,7 +252,7 @@ void func_ov003_02184828(struct DogObject *a0) {
 void func_ov003_021847ec(struct DogObject *a0) {
     s32 v1;
 
-    v1 = func_0203535c(a0);
+    v1 = IsDogAnimAtEnd(a0);
     IncrementDogTrickHeldFrames(a0);
     func_ov003_0218758c(a0, 8, 0x7f, v1);
 }
@@ -260,13 +260,13 @@ void func_ov003_021847ec(struct DogObject *a0) {
 void func_ov003_021847ac(struct DogObject *a0) {
     s32 v1;
 
-    v1 = func_0203535c(a0);
+    v1 = IsDogAnimAtEnd(a0);
     IncrementDogTrickHeldFrames(a0);
     func_ov003_0218758c(a0, 0, 0x1ff, v1);
 }
 
 void func_ov003_02184784(struct DogObject *a0) {
-    func_ov003_0218758c(a0, 1, 0x1f, func_0203535c(a0));
+    func_ov003_0218758c(a0, 1, 0x1f, IsDogAnimAtEnd(a0));
 }
 
 void func_ov003_02184778(struct DogObject *a0) {
@@ -290,7 +290,7 @@ void func_ov003_02184730(struct DogObject *a0) {
 void func_ov003_021846f4(struct DogObject *a0) {
     s32 v1;
 
-    v1 = func_0203535c(a0);
+    v1 = IsDogAnimAtEnd(a0);
     IncrementDogTrickHeldFrames(a0);
     func_ov003_0218758c(a0, 5, 0x57, v1);
 }
@@ -305,7 +305,7 @@ void func_ov003_021846d0(struct DogObject *a0) {
 void func_ov003_02184694(struct DogObject *a0) {
     s32 v1;
 
-    v1 = func_0203535c(a0);
+    v1 = IsDogAnimAtEnd(a0);
     IncrementDogTrickHeldFrames(a0);
     func_ov003_0218758c(a0, 7, 0x7f, v1);
 }
@@ -313,7 +313,7 @@ void func_ov003_02184694(struct DogObject *a0) {
 void func_ov003_02184658(struct DogObject *a0) {
     s32 v1;
 
-    v1 = func_0203535c(a0);
+    v1 = IsDogAnimAtEnd(a0);
     IncrementDogTrickHeldFrames(a0);
     func_ov003_0218758c(a0, 8, 0x7f, v1);
 }
@@ -322,7 +322,7 @@ void func_ov003_021845e4(struct DogObject *a0) {
     s32 v1;
     s32 v2;
 
-    v1 = func_02035264(a0, 1);
+    v1 = IsDogLayerAnimAtEnd(a0, 1);
     v2 = GetDogTouchedSpot(a0);
     func_ov003_0218a0f0(a0, v2);
     a0->mCounters.mUnk_1c = 1;
@@ -342,7 +342,7 @@ void func_ov003_02184570(struct DogObject *a0) {
     s32 v1;
     s32 v2;
 
-    v1 = func_02035264(a0, 1);
+    v1 = IsDogLayerAnimAtEnd(a0, 1);
     v2 = GetDogTouchedSpot(a0);
     func_ov003_0218a0f0(a0, v2);
     a0->mCounters.mUnk_1c = 1;
@@ -362,7 +362,7 @@ void func_ov003_021844fc(struct DogObject *a0) {
     s32 v1;
     s32 v2;
 
-    v1 = func_02035264(a0, 1);
+    v1 = IsDogLayerAnimAtEnd(a0, 1);
     v2 = GetDogTouchedSpot(a0);
     func_ov003_0218a0f0(a0, v2);
     a0->mCounters.mUnk_1c = 1;
@@ -382,7 +382,7 @@ void func_ov003_0218448c(struct DogObject *a0) {
     s32 v1;
     s32 v2;
 
-    v1 = func_0203535c(a0);
+    v1 = IsDogAnimAtEnd(a0);
     v2 = GetDogTouchedSpot(a0);
     func_ov003_0218a0f0(a0, v2);
     a0->mCounters.mUnk_1c = 1;
@@ -402,7 +402,7 @@ void func_ov003_02184418(struct DogObject *a0) {
     s32 v1;
     s32 v2;
 
-    v1 = func_02035264(a0, 1);
+    v1 = IsDogLayerAnimAtEnd(a0, 1);
     v2 = GetDogTouchedSpot(a0);
     func_ov003_0218a0f0(a0, v2);
     a0->mCounters.mUnk_1c = 1;
@@ -422,7 +422,7 @@ void func_ov003_021843a8(struct DogObject *a0) {
     s32 v1;
     s32 v2;
 
-    v1 = func_0203535c(a0);
+    v1 = IsDogAnimAtEnd(a0);
     v2 = GetDogTouchedSpot(a0);
     func_ov003_0218a0f0(a0, v2);
     a0->mCounters.mUnk_1c = 1;

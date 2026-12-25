@@ -21,7 +21,7 @@ void func_ov003_0216c940(struct DogObject *a0) {
     func_02026b58(a0);
     SetDogCurrentSpeeds(a0);
     func_02025ad0(a0);
-    v1 = func_020361ac(a0);
+    v1 = GetDogTargetItem(a0);
     if (v1 && v1->mStatus.mCategory == 0) {
         v2 = v1->mStatus.mKind;
         func_02028174(a0);
@@ -170,7 +170,7 @@ void func_ov003_0216c51c(struct DogObject *a0) {
 }
 
 void func_ov003_0216c4e4(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = func_0203801c();
+    a0->mNextAnimIds[0] = PickDogHopSideAnim();
     a0->mLookMode = 5;
     func_02026b9c(a0);
     func_02025538(a0);
@@ -239,7 +239,7 @@ void func_ov003_0216c290(struct DogObject *a0) {
     a0->mSwingKind = 1;
     func_02026b9c(a0);
     func_02025a74(a0);
-    func_02035fcc(a0, (s16) (data_02159e94->mUnk_7a + 3));
+    SetDogTarget(a0, (s16) (data_02159e94->mUnk_7a + 3));
 }
 
 void func_ov003_0216c22c(struct DogObject *a0) {
@@ -355,7 +355,7 @@ void func_ov003_0216bda8(struct DogObject *a0) {
     b12.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
     b12.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
     b12.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
-    func_02039128(a0);
+    SetDogMoveTargetToPos(a0);
     AddScaledVec3(v5 * 0x19a, &b0, &a0->mPos, &a0->mFaceTargetPos);
     v12 = &a0->mFaceTargetPos;
     AddScaledVec3(0xf03c, &b12, v12, v12);

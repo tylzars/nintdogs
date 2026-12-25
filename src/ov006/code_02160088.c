@@ -307,7 +307,7 @@ s32 GetAgilityTimeLimit(void) {
     limits = GetMapToolEntry(0x11, 0);
     dog = GetDogObject(gDogManager->mOwnDogIndex);
     if (limits && dog != NULL) {
-        dogClass = func_02038060(dog);
+        dogClass = GetDogSizeClass(dog);
         switch (dogClass) {
             case 0:
                 return (s16) limits->mUnk_20;

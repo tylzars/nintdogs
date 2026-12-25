@@ -24,7 +24,7 @@ void UpdateDogState675(struct DogObject *dog) {
 
     bodySize = func_02028114(dog);
     AddDogSideVelocity(dog, MUL_FIXED12_ROUNDED_S64(bodySize, 0x66));
-    UpdateDogState673To716Ex(dog, 0, func_0203535c(dog));
+    UpdateDogState673To716Ex(dog, 0, IsDogAnimAtEnd(dog));
 }
 
 void UpdateDogState676(struct DogObject *dog) {
@@ -32,7 +32,7 @@ void UpdateDogState676(struct DogObject *dog) {
 
     bodySize = func_02028114(dog);
     AddDogSideVelocity(dog, -MUL_FIXED12_ROUNDED_S64(bodySize, 0x66));
-    UpdateDogState673To716Ex(dog, 0, func_0203535c(dog));
+    UpdateDogState673To716Ex(dog, 0, IsDogAnimAtEnd(dog));
 }
 
 static inline void UpdateDogState677And687_inline(void *dog, s32 kind) {
@@ -40,7 +40,7 @@ static inline void UpdateDogState677And687_inline(void *dog, s32 kind) {
 
     bodySize = func_02028114(dog);
     AddDogSideVelocityUpToFrame(dog, 0xb, MUL_FIXED12_ROUNDED_S64(bodySize, 0x5d));
-    UpdateDogState673To716Ex(dog, kind, func_0203535c(dog));
+    UpdateDogState673To716Ex(dog, kind, IsDogAnimAtEnd(dog));
 }
 
 static inline void UpdateDogState678And688_inline(void *dog, s32 kind) {
@@ -48,7 +48,7 @@ static inline void UpdateDogState678And688_inline(void *dog, s32 kind) {
 
     bodySize = func_02028114(dog);
     AddDogSideVelocityUpToFrame(dog, 0xb, -MUL_FIXED12_ROUNDED_S64(bodySize, 0x5d));
-    UpdateDogState673To716Ex(dog, kind, func_0203535c(dog));
+    UpdateDogState673To716Ex(dog, kind, IsDogAnimAtEnd(dog));
 }
 
 void UpdateDogState677(struct DogObject *dog) {
@@ -60,19 +60,19 @@ void UpdateDogState678(struct DogObject *dog) {
 }
 
 void UpdateDogState679(struct DogObject *dog) {
-    UpdateDogState673To716Ex(dog, 0, func_0203535c(dog));
+    UpdateDogState673To716Ex(dog, 0, IsDogAnimAtEnd(dog));
 }
 
 void UpdateDogState680(struct DogObject *dog) {
-    UpdateDogState673To716Ex(dog, 0, func_0203535c(dog));
+    UpdateDogState673To716Ex(dog, 0, IsDogAnimAtEnd(dog));
 }
 
 void UpdateDogState681(struct DogObject *dog) {
-    UpdateDogState673To716Ex(dog, 0, func_0203535c(dog));
+    UpdateDogState673To716Ex(dog, 0, IsDogAnimAtEnd(dog));
 }
 
 void UpdateDogState682(struct DogObject *dog) {
-    UpdateDogState673To716Ex(dog, 0, func_0203535c(dog));
+    UpdateDogState673To716Ex(dog, 0, IsDogAnimAtEnd(dog));
 }
 
 void UpdateDogState683(struct DogObject *dog) {

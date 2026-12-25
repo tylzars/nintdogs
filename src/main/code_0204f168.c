@@ -23,7 +23,7 @@ BOOL TryStartDogPairPlay(struct DogObject *dog, struct DogObject *other) {
             if (reaction != -1 && reaction != 0 && reaction != 1) {
                 break;
             }
-            func_02035fd8(dog);
+            FinishDogTarget(dog);
             if (!other) {
                 return FALSE;
             }
@@ -40,7 +40,7 @@ BOOL TryStartDogPairPlay(struct DogObject *dog, struct DogObject *other) {
                 }
                 switch (PickRandomBelow_inline(6)) {
                     case 0:
-                        oteOther = func_02036258(dog);
+                        oteOther = GetDogTargetDog(dog);
                         if ((GetDogPairActionMask() & 1) == 0) {
                             return func_0202fa5c(dog);
                         }
@@ -59,7 +59,7 @@ BOOL TryStartDogPairPlay(struct DogObject *dog, struct DogObject *other) {
                         }
                         break;
                     case 1:
-                        circleOther = func_02036258(dog);
+                        circleOther = GetDogTargetDog(dog);
                         if ((GetDogPairActionMask() & 2) == 0) {
                             return func_0202fa5c(dog);
                         }
@@ -69,7 +69,7 @@ BOOL TryStartDogPairPlay(struct DogObject *dog, struct DogObject *other) {
                         SetDogState(dog, 0x282);
                         return TRUE;
                     case 2:
-                        gestureOther = func_02036258(dog);
+                        gestureOther = GetDogTargetDog(dog);
                         if ((GetDogPairActionMask() & 4) == 0) {
                             return func_0202fa5c(dog);
                         }
@@ -79,7 +79,7 @@ BOOL TryStartDogPairPlay(struct DogObject *dog, struct DogObject *other) {
                         SetDogState(dog, 0x289);
                         return TRUE;
                     case 3:
-                        facingOther = func_02036258(dog);
+                        facingOther = GetDogTargetDog(dog);
                         if ((GetDogPairActionMask() & 8) == 0) {
                             return func_0202fa5c(dog);
                         }
@@ -89,7 +89,7 @@ BOOL TryStartDogPairPlay(struct DogObject *dog, struct DogObject *other) {
                         SetDogState(dog, 0x28f);
                         return TRUE;
                     case 4:
-                        walkOther = func_02036258(dog);
+                        walkOther = GetDogTargetDog(dog);
                         if ((GetDogPairActionMask() & 0x10) == 0) {
                             return func_0202fa5c(dog);
                         }
@@ -100,7 +100,7 @@ BOOL TryStartDogPairPlay(struct DogObject *dog, struct DogObject *other) {
                         SetDogState(dog, 0x295);
                         return TRUE;
                     case 5:
-                        lastOther = func_02036258(dog);
+                        lastOther = GetDogTargetDog(dog);
                         if ((GetDogPairActionMask() & 0x20) == 0) {
                             return func_0202fa5c(dog);
                         }
@@ -122,27 +122,27 @@ BOOL TryStartDogPairPlay(struct DogObject *dog, struct DogObject *other) {
             } else {
                 switch (PickRandomBelow_inline(6)) {
                     case 0:
-                        func_02035fcc(other, (s16) (s32) dog->mDogIndex);
+                        SetDogTarget(other, (s16) (s32) dog->mDogIndex);
                         RequestDogEvent(other, 7);
                         return TRUE;
                     case 1:
-                        func_02035fcc(other, (s16) (s32) dog->mDogIndex);
+                        SetDogTarget(other, (s16) (s32) dog->mDogIndex);
                         RequestDogEvent(other, 9);
                         return TRUE;
                     case 2:
-                        func_02035fcc(other, (s16) (s32) dog->mDogIndex);
+                        SetDogTarget(other, (s16) (s32) dog->mDogIndex);
                         RequestDogEvent(other, 0xb);
                         return TRUE;
                     case 3:
-                        func_02035fcc(other, (s16) (s32) dog->mDogIndex);
+                        SetDogTarget(other, (s16) (s32) dog->mDogIndex);
                         RequestDogEvent(other, 0xd);
                         return TRUE;
                     case 4:
-                        func_02035fcc(other, (s16) (s32) dog->mDogIndex);
+                        SetDogTarget(other, (s16) (s32) dog->mDogIndex);
                         RequestDogEvent(other, 0xf);
                         return TRUE;
                     case 5:
-                        func_02035fcc(other, (s16) (s32) dog->mDogIndex);
+                        SetDogTarget(other, (s16) (s32) dog->mDogIndex);
                         RequestDogEvent(other, 0x11);
                         return TRUE;
                 }

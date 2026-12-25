@@ -13,13 +13,13 @@ void UpdateAgilityDogWander(struct DogObject *dog) {
     struct Unkov006_0215e870 *spot;
     Vec3 *spotPos;
 
-    spot = func_02036164(dog);
+    spot = GetDogTargetSpot(dog);
     if (spot != NULL) {
         spotPos = &dog->mLookTargetPos;
         *spotPos = spot->mUnk_08;
         dog->mMoveTargetPos = *spotPos;
-        func_0203910c(dog);
-        func_02037130(dog, 0x392);
+        SetDogFaceTargetAhead(dog);
+        UpdateDogWalkToTarget(dog, 0x392);
     }
     gDogManager->mTouchPos = dog->mPos;
     if (dog->mAction == 9) {
@@ -46,9 +46,9 @@ void UpdateAgilityDogWander(struct DogObject *dog) {
         if (dog->mStateFrames <= 0x12c) {
             return;
         }
-        func_02035fd8(dog);
-        func_02035fcc(dog, (s16) (PickRandomBelow_inline(gMapToolData->mUnk_20[11].mUnk_02) + 0xd));
-        if (func_02036164(dog) != NULL) {
+        FinishDogTarget(dog);
+        SetDogTarget(dog, (s16) (PickRandomBelow_inline(gMapToolData->mUnk_20[11].mUnk_02) + 0xd));
+        if (GetDogTargetSpot(dog) != NULL) {
             switch (PickRandomBelow_inline(4)) {
                 case 0:
                     SetDogState(dog, 0x4d5);
@@ -85,7 +85,7 @@ void UpdateDogState1240(struct DogObject *dog) {
 }
 
 void UpdateAgilityDogWait(struct DogObject *dog, s32 mayChangeWait, s32 mayWander) {
-    func_02035978(dog, 0);
+    UpdateDogTarget(dog, 0);
     gDogManager->mTouchPos = dog->mPos;
     if (dog->mAction == 9) {
         func_ov006_0215f3e4(dog);
@@ -114,9 +114,9 @@ void UpdateAgilityDogWait(struct DogObject *dog, s32 mayChangeWait, s32 mayWande
         if (dog->mStateFrames <= 0x3c) {
             return;
         }
-        func_02035fd8(dog);
-        func_02035fcc(dog, (s16) (PickRandomBelow_inline(gMapToolData->mUnk_20[11].mUnk_02) + 0xd));
-        if (func_02036164(dog) != NULL) {
+        FinishDogTarget(dog);
+        SetDogTarget(dog, (s16) (PickRandomBelow_inline(gMapToolData->mUnk_20[11].mUnk_02) + 0xd));
+        if (GetDogTargetSpot(dog) != NULL) {
             switch (PickRandomBelow_inline(4)) {
                 case 0:
                     SetDogState(dog, 0x4d5);

@@ -165,7 +165,7 @@ void func_ov003_0216d170(struct DogObject *a0) {
 
 void func_ov003_0216d11c(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x111;
-    a0->mNextAnimIds[3] = func_02034e44(a0);
+    a0->mNextAnimIds[3] = GetDogBreedEarAnimId(a0);
     a0->mLookMode = 5;
     a0->mWinkKind = 1;
     func_02025dc4(a0);
@@ -174,7 +174,7 @@ void func_ov003_0216d11c(struct DogObject *a0) {
 
 void func_ov003_0216d0c8(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x162;
-    a0->mNextAnimIds[3] = func_02034e44(a0);
+    a0->mNextAnimIds[3] = GetDogBreedEarAnimId(a0);
     a0->mLookMode = 5;
     a0->mWinkKind = 2;
     func_02025dc4(a0);
@@ -249,7 +249,7 @@ void func_ov003_0216ce9c(struct DogObject *a0) {
 }
 
 void func_ov003_0216ce58(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = func_02037fb8(a0);
+    a0->mNextAnimIds[0] = GetDogRunAnim(a0);
     a0->mLookMode = 5;
     a0->mSwingKind = 9;
     SetDogSpeedClassMotion(a0);
@@ -372,7 +372,7 @@ void func_ov003_0216ca10(struct DogObject *a0) {
     func_02026b58(a0);
     SetDogCurrentSpeeds(a0);
     func_02025ad0(a0);
-    v1 = func_020361ac(a0);
+    v1 = GetDogTargetItem(a0);
     if (v1 && v1->mStatus.mCategory == 0) {
         v2 = v1->mStatus.mKind;
         func_02028174(a0);

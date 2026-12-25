@@ -7,7 +7,7 @@
 BOOL StartRandomDogChase(struct DogObject *dog) {
     s32 level;
 
-    level = func_020382c4(dog);
+    level = PickDogRandomLevel(dog);
     switch (level) {
         case 0:
             SetDogState(dog, 0x26c);
@@ -53,16 +53,16 @@ BOOL TryStartDogChase(struct DogObject *dog, struct DogObject *other) {
     if ((u32) ((s8) (dog->mConditionKind - 4) & 0xff) <= 1 || (u32) ((s8) (other->mConditionKind - 4) & 0xff) <= 1) {
         return FALSE;
     }
-    func_02035fcc(dog, (s16) (s32) other->mDogIndex);
+    SetDogTarget(dog, (s16) (s32) other->mDogIndex);
     SetDogState(dog, 0x26f);
-    func_02035fcc(other, (s16) (s32) dog->mDogIndex);
+    SetDogTarget(other, (s16) (s32) dog->mDogIndex);
     RequestDogEvent(other, 0x18);
     return TRUE;
 }
 
 static inline s32 TrySetDogState771_inline(struct DogObject *dog, struct DogObject *other) {
-    func_02035fd8(dog);
-    if (func_02039268(dog) == 0 && other) {
+    FinishDogTarget(dog);
+    if (TryStopDogRun(dog) == 0 && other) {
         dog->mOtherDogIndex = func_020276f8(other);
         SetDogState(dog, 0x303);
         return 1;
@@ -75,14 +75,14 @@ BOOL TryEndDogChase(struct DogObject *dog, s32 chaseKind) {
     struct DogObject *other;
     struct DogObject *otherDog;
 
-    other = func_02036258(dog);
+    other = GetDogTargetDog(dog);
     frames = dog->mStateFrames;
     if (frames > 0x1f4) {
-        func_02035fd8(dog);
+        FinishDogTarget(dog);
         return func_0202fa5c(dog);
     }
     if (!other) {
-        func_02035fd8(dog);
+        FinishDogTarget(dog);
         return func_0202f9a0(dog);
     }
     if (frames == 0x1f4) {
@@ -91,7 +91,7 @@ BOOL TryEndDogChase(struct DogObject *dog, s32 chaseKind) {
         }
         switch (func_02027700(dog, other)) {
             case 1:
-                otherDog = func_02036258(dog);
+                otherDog = GetDogTargetDog(dog);
                 if ((GetDogPairActionMask() & 0x20) == 0) {
                     return func_0202fa5c(dog);
                 }
@@ -111,7 +111,7 @@ BOOL TryEndDogChase(struct DogObject *dog, s32 chaseKind) {
             case 0:
                 return TrySetDogState771_inline(dog, other);
             case -1:
-                func_02035fcc(other, (s16) (s32) dog->mDogIndex);
+                SetDogTarget(other, (s16) (s32) dog->mDogIndex);
                 RequestDogEvent(other, 0x11);
                 return TRUE;
             default:

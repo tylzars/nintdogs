@@ -81,7 +81,7 @@ BOOL SetDogStateByLookHeight(struct DogObject *dog) {
 }
 
 BOOL PickDogCondition3State(struct DogObject *dog) {
-    if (func_0203571c(dog) != 0) {
+    if (IsDogCondition3VeryHigh(dog) != 0) {
         switch (PickRandomBelow_inline(3)) {
             case 0:
                 SetDogState(dog, 0x375);

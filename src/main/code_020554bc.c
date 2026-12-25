@@ -157,7 +157,7 @@ s32 func_020554bc(struct DogObject *a0, struct DogObject *a1) {
                 if (v18 <= 0) {
                     switch (v19) {
                         case 1:
-                            v25 = func_02036258(a0);
+                            v25 = GetDogTargetDog(a0);
                             if ((GetDogPairActionMask() & 1) == 0) {
                                 return func_0202fa5c(a0);
                             }
@@ -176,7 +176,7 @@ s32 func_020554bc(struct DogObject *a0, struct DogObject *a1) {
                             }
                             break;
                         case 2:
-                            v29 = func_02036258(a0);
+                            v29 = GetDogTargetDog(a0);
                             if ((GetDogPairActionMask() & 2) == 0) {
                                 return func_0202fa5c(a0);
                             }
@@ -186,7 +186,7 @@ s32 func_020554bc(struct DogObject *a0, struct DogObject *a1) {
                             SetDogState(a0, 0x282);
                             return 1;
                         case 4:
-                            v30 = func_02036258(a0);
+                            v30 = GetDogTargetDog(a0);
                             if ((GetDogPairActionMask() & 4) == 0) {
                                 return func_0202fa5c(a0);
                             }
@@ -196,7 +196,7 @@ s32 func_020554bc(struct DogObject *a0, struct DogObject *a1) {
                             SetDogState(a0, 0x289);
                             return 1;
                         case 8:
-                            v31 = func_02036258(a0);
+                            v31 = GetDogTargetDog(a0);
                             if ((GetDogPairActionMask() & 8) == 0) {
                                 return func_0202fa5c(a0);
                             }
@@ -206,7 +206,7 @@ s32 func_020554bc(struct DogObject *a0, struct DogObject *a1) {
                             SetDogState(a0, 0x28f);
                             return 1;
                         case 0x10:
-                            v32 = func_02036258(a0);
+                            v32 = GetDogTargetDog(a0);
                             if ((GetDogPairActionMask() & 0x10) == 0) {
                                 return func_0202fa5c(a0);
                             }
@@ -217,7 +217,7 @@ s32 func_020554bc(struct DogObject *a0, struct DogObject *a1) {
                             SetDogState(a0, 0x295);
                             return 1;
                         case 0x20:
-                            v33 = func_02036258(a0);
+                            v33 = GetDogTargetDog(a0);
                             if ((GetDogPairActionMask() & 0x20) == 0) {
                                 return func_0202fa5c(a0);
                             }
@@ -236,7 +236,7 @@ s32 func_020554bc(struct DogObject *a0, struct DogObject *a1) {
                             }
                             break;
                         case 0x40:
-                            v37 = func_02036258(a0);
+                            v37 = GetDogTargetDog(a0);
                             if ((GetDogPairActionMask() & 0x40) == 0) {
                                 return func_0202fa5c(a0);
                             }
@@ -253,9 +253,9 @@ s32 func_020554bc(struct DogObject *a0, struct DogObject *a1) {
                                 (u32) ((s8) (a1->mConditionKind - 4) & 0xff) <= 1) {
                                 return 0;
                             }
-                            func_02035fcc(a0, (s16) (s32) a1->mDogIndex);
+                            SetDogTarget(a0, (s16) (s32) a1->mDogIndex);
                             SetDogState(a0, 0x26e);
-                            func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
+                            SetDogTarget(a1, (s16) (s32) a0->mDogIndex);
                             RequestDogEvent(a1, 0x17);
                             return 1;
                         case 0x100:
@@ -266,9 +266,9 @@ s32 func_020554bc(struct DogObject *a0, struct DogObject *a1) {
                                 (u32) ((s8) (a1->mConditionKind - 4) & 0xff) <= 1) {
                                 return 0;
                             }
-                            func_02035fcc(a0, (s16) (s32) a1->mDogIndex);
+                            SetDogTarget(a0, (s16) (s32) a1->mDogIndex);
                             SetDogState(a0, 0x26f);
-                            func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
+                            SetDogTarget(a1, (s16) (s32) a0->mDogIndex);
                             RequestDogEvent(a1, 0x18);
                             return 1;
                         case 0x200:
@@ -281,7 +281,7 @@ s32 func_020554bc(struct DogObject *a0, struct DogObject *a1) {
                         case 0x400:
                             if (a1) {
                                 a0->mOtherDogIndex = func_020276f8(a1);
-                                switch (func_020382c4(a0)) {
+                                switch (PickDogRandomLevel(a0)) {
                                     case 0:
                                         SetDogState(a0, 0x274);
                                         return 1;
@@ -302,7 +302,7 @@ s32 func_020554bc(struct DogObject *a0, struct DogObject *a1) {
                                 return 0;
                             }
                             func_02027658(a1, &b0);
-                            return func_0203913c(a0, &b0, func_020276f8(a1));
+                            return SetDogDodgeState(a0, &b0, func_020276f8(a1));
                         case 0x1000:
                             if (a1 && !func_0202daec(a0)) {
                                 a0->mOtherDogIndex = func_020276f8(a1);

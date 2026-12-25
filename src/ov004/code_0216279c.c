@@ -22,9 +22,9 @@ static inline void UpdateDogState1179_inline(struct DogObject *dog) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
     offset = dog->mEventVector;
-    func_02039128(dog);
+    SetDogMoveTargetToPos(dog);
     VEC_Add(&dog->mPos, &offset, &dog->mFaceTargetPos);
-    func_02037130(dog, 0x300);
+    UpdateDogWalkToTarget(dog, 0x300);
     if (PickRandomBelow_inline(0x1e) != 0) {
         return;
     }
@@ -55,10 +55,10 @@ void UpdateDogState1180(struct DogObject *dog) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
     offset = dog->mEventVector;
-    func_02039128(dog);
+    SetDogMoveTargetToPos(dog);
     VEC_Add(&dog->mPos, &offset, &dog->mFaceTargetPos);
-    func_02037130(dog, 0x300);
-    if (func_0203535c(dog) == 0) {
+    UpdateDogWalkToTarget(dog, 0x300);
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     func_0202fa18(dog);

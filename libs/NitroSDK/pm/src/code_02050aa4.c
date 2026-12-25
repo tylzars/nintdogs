@@ -71,7 +71,7 @@ s32 func_02050bfc(struct DogObject *a0) {
     struct DogObject *v1;
     s32 v2;
 
-    v1 = func_02036258(a0);
+    v1 = GetDogTargetDog(a0);
     if (!v1) {
         return 0;
     }

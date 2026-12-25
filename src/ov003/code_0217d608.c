@@ -89,7 +89,7 @@ BOOL UpdateDogPoseTouchState(struct DogObject *dog, s32 pose, s32 setState) {
     if (func_0202bdf0(dog, pose, setState) != 0) {
         return TRUE;
     }
-    if (func_0203614c(dog) == 0 || func_0202a520(dog) != 0) {
+    if (IsDogTargetingCamera(dog) == 0 || func_0202a520(dog) != 0) {
         return SetDogPoseEndState(dog, pose);
     }
     if (PickRandomBelow_inline(0x190) != 0) {
@@ -111,12 +111,12 @@ void UpdateDogState523(struct DogObject *dog) {
     AddScaledVec3(-0x6000, &right, &dog->mPos, &dog->mFaceTargetPos);
     target = &dog->mFaceTargetPos;
     AddScaledVec3(0x3000, &cameraDir, target, target);
-    func_02039128(dog);
-    func_02037130(dog, 0x200);
+    SetDogMoveTargetToPos(dog);
+    UpdateDogWalkToTarget(dog, 0x200);
     if (UpdateDogPoseTouchState(dog, 7, 0) != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0x20d);
@@ -134,12 +134,12 @@ void UpdateDogState524(struct DogObject *dog) {
     AddScaledVec3(0x6000, &right, &dog->mPos, &dog->mFaceTargetPos);
     target = &dog->mFaceTargetPos;
     AddScaledVec3(0x3000, &cameraDir, target, target);
-    func_02039128(dog);
-    func_02037130(dog, 0x200);
+    SetDogMoveTargetToPos(dog);
+    UpdateDogWalkToTarget(dog, 0x200);
     if (UpdateDogPoseTouchState(dog, 8, 0) != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0x20e);
@@ -192,7 +192,7 @@ void UpdateDogState527(struct DogObject *dog) {
     if (UpdateDogPoseTouchState(dog, 5, 0) != 0) {
         return;
     }
-    if (func_0203547c(dog, 0x41) == 0) {
+    if (IsDogAnimFrame(dog, 0x41) == 0) {
         return;
     }
     SetDogState(dog, 0x211);
@@ -202,7 +202,7 @@ void UpdateDogState528(struct DogObject *dog) {
     if (UpdateDogPoseTouchState(dog, 6, 0) != 0) {
         return;
     }
-    if (func_0203547c(dog, 0x10) == 0) {
+    if (IsDogAnimFrame(dog, 0x10) == 0) {
         return;
     }
     SetDogState(dog, 0x212);
@@ -242,7 +242,7 @@ void UpdateDogState531(struct DogObject *dog) {
     if (UpdateDogPoseTouchState(dog, 7, 0) != 0) {
         return;
     }
-    if (func_0203547c(dog, 0x5e) == 0) {
+    if (IsDogAnimFrame(dog, 0x5e) == 0) {
         return;
     }
     SetDogState(dog, 0x20d);
@@ -252,7 +252,7 @@ void UpdateDogState532(struct DogObject *dog) {
     if (UpdateDogPoseTouchState(dog, 8, 0) != 0) {
         return;
     }
-    if (func_0203547c(dog, 0x2e) == 0) {
+    if (IsDogAnimFrame(dog, 0x2e) == 0) {
         return;
     }
     SetDogState(dog, 0x20e);
@@ -263,19 +263,19 @@ void UpdateDogState533And534(struct DogObject *dog, s32 pose) {
     if (UpdateDogPoseTouchState(dog, pose, 0) != 0) {
         return;
     }
-    if (dog->mEventValue == 1 && func_0203547c(dog, 0x10) != 0) {
+    if (dog->mEventValue == 1 && IsDogAnimFrame(dog, 0x10) != 0) {
         if (PickRandomBelow_inline(2) != 0 || dog->mAction == 4) {
             SetDogState(dog, 0x212);
             return;
         }
     }
-    if (dog->mEventValue == 1 && func_0203547c(dog, 0x2e) != 0) {
+    if (dog->mEventValue == 1 && IsDogAnimFrame(dog, 0x2e) != 0) {
         if (PickRandomBelow_inline(2) != 0) {
             SetDogState(dog, 0x20e);
             return;
         }
     }
-    if (dog->mEventValue == 0 && func_0203547c(dog, 0x41) != 0) {
+    if (dog->mEventValue == 0 && IsDogAnimFrame(dog, 0x41) != 0) {
         if (PickRandomBelow_inline(2) != 0 || dog->mAction == 4) {
             SetDogState(dog, 0x211);
             return;
@@ -284,7 +284,7 @@ void UpdateDogState533And534(struct DogObject *dog, s32 pose) {
     if (dog->mEventValue != 0) {
         return;
     }
-    if (func_0203547c(dog, 0x5e) == 0) {
+    if (IsDogAnimFrame(dog, 0x5e) == 0) {
         return;
     }
     if (PickRandomBelow_inline(2) == 0) {

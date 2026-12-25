@@ -9,7 +9,7 @@ s32 func_0204ff68(struct DogObject *a0) {
     struct DogObject *v1;
     u16 v4;
 
-    v1 = func_02036258(a0);
+    v1 = GetDogTargetDog(a0);
     if ((GetDogPairActionMask() & 0x20) == 0) {
         return func_0202fa5c(a0);
     }
@@ -112,7 +112,7 @@ static inline s16 func_0204fb34_inline(struct DogObject *a0, struct DogObject *a
 s32 func_0204fb34(struct DogObject *a0) {
     struct DogObject *v1;
 
-    v1 = func_02036258(a0);
+    v1 = GetDogTargetDog(a0);
     if (!v1) {
         return 0;
     }
@@ -171,7 +171,7 @@ s32 func_0204f918(struct DogObject *a0) {
             SetDogState(a0, 0x2d7);
             return 1;
         default:
-            v4 = func_02036258(a0);
+            v4 = GetDogTargetDog(a0);
             if ((GetDogPairActionMask() & 0x20) == 0) {
                 return func_0202fa5c(a0);
             }
@@ -196,7 +196,7 @@ s32 func_0204f918(struct DogObject *a0) {
 s32 func_0204f8b0(struct DogObject *a0) {
     struct DogObject *v1;
 
-    v1 = func_02036258(a0);
+    v1 = GetDogTargetDog(a0);
     if ((GetDogPairActionMask() & 0x40) == 0) {
         return func_0202fa5c(a0);
     }

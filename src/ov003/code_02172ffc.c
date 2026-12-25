@@ -23,7 +23,7 @@ void UpdateDogState945(struct DogObject *dog) {
     if (func_ov003_021734f8(dog, 0x3b0, 0, 0x300, 1, 0, 1, notPushed, 0) != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0x3b0);
@@ -37,16 +37,16 @@ static inline void UpdateDogState947And948_inline(struct DogObject *dog) {
     s32 scale;
     s32 inRange;
 
-    if (func_0203547c(dog, 3) != 0) {
+    if (IsDogAnimFrame(dog, 3) != 0) {
         scale = func_02028114(dog);
         dog->mGravity = MUL_FIXED12_ROUNDED_S64(scale, -0x20);
         dog->mVelocity.y = -(dog->mGravity << 3);
     }
-    inRange = func_02035450(dog, 3) != 0 && func_02035424(dog, 0x14) != 0;
+    inRange = IsDogAnimFrameAtLeast(dog, 3) != 0 && IsDogAnimFrameAtMost(dog, 0x14) != 0;
     if (func_ov003_021734f8(dog, 0x3b0, 1, 0x200, 0, 0, 0, inRange, 0) != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0x3b2);
@@ -72,7 +72,7 @@ void UpdateDogState950(struct DogObject *dog) {
     if (func_ov003_021734f8(dog, 0x3b0, 0, 0x300, 1, 0, 1, 0, 0) != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0x3b0);
@@ -86,7 +86,7 @@ void UpdateDogState951(struct DogObject *dog) {
     if (func_ov003_021734f8(dog, 0x3b0, 0, 0x300, 1, 0, 1, 0, 0) != 0) {
         return;
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0x3b0);

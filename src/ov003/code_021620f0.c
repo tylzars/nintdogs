@@ -33,7 +33,7 @@ void func_ov003_021624d8(struct DogObject *a0) {
 }
 
 void func_ov003_0216248c(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = func_02037fb8(a0);
+    a0->mNextAnimIds[0] = GetDogRunAnim(a0);
     a0->mLookMode = 5;
     a0->mSwingKind = 9;
     SetDogSpeedClassMotion(a0);
@@ -116,7 +116,7 @@ void func_ov003_02162194(struct DogObject *a0) {
     a0->mEventVector.y = 0;
     a0->mEventVector.z = 0;
     a0->mStep = a0->mEventValue;
-    v1 = func_020361ac(a0);
+    v1 = GetDogTargetItem(a0);
     if (v1 == 0) {
         return;
     }

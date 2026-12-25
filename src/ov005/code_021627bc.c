@@ -127,7 +127,7 @@ void func_ov005_0216316c(struct DogObject *a0) {
 
 void func_ov005_02163124(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x11a;
-    a0->mNextAnimIds[3] = func_02034e44(a0);
+    a0->mNextAnimIds[3] = GetDogBreedEarAnimId(a0);
     a0->mWinkKind = 4;
     func_020264e4(a0);
     func_02025594(a0);

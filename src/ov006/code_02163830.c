@@ -37,7 +37,7 @@ void func_ov006_02163c6c(struct DogObject *a0) {
 }
 
 void func_ov006_02163c34(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = func_02037fb8(a0);
+    a0->mNextAnimIds[0] = GetDogRunAnim(a0);
     a0->mLookMode = 5;
     SetDogSpeedClassMotion(a0);
     func_02025ba0(a0);
@@ -125,7 +125,7 @@ void func_ov006_02163980(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x13e;
     a0->mIsDecayForced = 1;
     func_02025ba0(a0);
-    v1 = func_02036188(a0);
+    v1 = GetDogTargetGroup9Entry(a0);
     if (v1 && (v2 = GetMapToolEntry(v1->mUnk_30, (s16) v1->mUnk_2c))) {
         a0->mMoveTargetPos = v2->mUnk_08;
         v3 = a0->mMoveTargetPos.x;
@@ -142,10 +142,10 @@ void func_ov006_021638d8(struct DogObject *a0) {
     s32 v3;
     s32 v4;
 
-    a0->mNextAnimIds[0] = func_02037f70();
+    a0->mNextAnimIds[0] = PickDogJumpBOrCAnim();
     a0->mIsDecayForced = 1;
     func_02025ba0(a0);
-    v1 = func_02036188(a0);
+    v1 = GetDogTargetGroup9Entry(a0);
     if (v1 && (v2 = GetMapToolEntry(v1->mUnk_30, (s16) v1->mUnk_2c))) {
         a0->mMoveTargetPos = v2->mUnk_08;
         v3 = a0->mMoveTargetPos.x;
@@ -162,10 +162,10 @@ void func_ov006_02163830(struct DogObject *a0) {
     s32 v3;
     s32 v4;
 
-    a0->mNextAnimIds[0] = func_02037f28();
+    a0->mNextAnimIds[0] = PickDogJumpDOrEAnim();
     a0->mIsDecayForced = 1;
     func_02025ba0(a0);
-    v1 = func_02036188(a0);
+    v1 = GetDogTargetGroup9Entry(a0);
     if (v1 && (v2 = GetMapToolEntry(v1->mUnk_30, (s16) v1->mUnk_2c))) {
         a0->mMoveTargetPos = v2->mUnk_08;
         v3 = a0->mMoveTargetPos.x;

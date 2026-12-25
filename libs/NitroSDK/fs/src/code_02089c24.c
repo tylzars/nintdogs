@@ -1165,7 +1165,7 @@ void SetPianoInstrument(s32 instrument) {
     StopTuneRecording();
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
         dog = GetDogObject(dogIndex);
-        if (dog != NULL && func_02035250(dog) == 0 && func_02027050(dog) == 0) {
+        if (dog != NULL && IsDogInCondition5(dog) == 0 && func_02027050(dog) == 0) {
             RequestDogSoundReaction(dog);
         }
     }

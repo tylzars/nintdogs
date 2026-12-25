@@ -85,7 +85,7 @@ s32 func_ov003_02189e10(struct DogObject *a0, s32 a1, s32 a2, s32 a3, u16 a4) {
                 break;
             case 0:
             case 3:
-                if (func_020352ec(a0, 2, 0xa) != 0) {
+                if (IsDogLayerAnimFrameAtLeast(a0, 2, 0xa) != 0) {
                     switch (a4 + func_ov003_02189e10_inline(a3)) {
                         case 0:
                             SetDogNextAnim(a0, 2, 0x15);
@@ -148,16 +148,16 @@ void func_ov003_02189ca8(struct DogObject *a0, s32 a1) {
             if (func_ov003_02189e10(a0, a1, 0x3c, 0xc8, 2)) {
                 return;
             }
-            func_02039588(a0);
+            SetDogFaceForCondition5(a0);
             return;
         case 4:
             if (func_ov003_02189e10(a0, a1, 0x3c, 0x32, 1)) {
                 return;
             }
-            func_020395c4(a0);
+            SetDogFaceForCondition4(a0);
             return;
         case 3:
-            func_02039600(a0);
+            SetDogFaceForCondition3(a0);
             return;
         case 2:
             if (a0->mCounters.mUnk_1e > 0x14) {
@@ -171,13 +171,13 @@ void func_ov003_02189ca8(struct DogObject *a0, s32 a1) {
             if (func_ov003_02189e10(a0, a1, 0x1e, 6, 0)) {
                 return;
             }
-            func_0203968c(a0);
+            SetDogFaceForCondition1(a0);
             return;
         case 0:
             if (func_ov003_02189e10(a0, a1, 0x3c, 0xc, 0)) {
                 return;
             }
-            func_020396cc(a0);
+            SetDogFaceForCondition0(a0);
             return;
         default:
             return;
@@ -192,13 +192,13 @@ void func_ov003_02189b1c(struct DogObject *a0) {
         case 5:
             a0->mLookTargetPos = a0->mFaceTargetPos;
             a0->mSwingKind = 9;
-            func_02039588(a0);
+            SetDogFaceForCondition5(a0);
             return;
         case 4:
-            func_020395c4(a0);
+            SetDogFaceForCondition4(a0);
             return;
         case 3:
-            func_02039600(a0);
+            SetDogFaceForCondition3(a0);
             return;
         case 2:
             a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
@@ -309,7 +309,7 @@ void func_ov003_02189794(struct DogObject *a0) {
     }
     if (func_02026de0(a0) != 0) {
         CancelFocusDogReservation(a0->mDogIndex);
-        v14 = func_020382c4(a0);
+        v14 = PickDogRandomLevel(a0);
         switch (v14) {
             case 0:
                 SetDogState(a0, 0x30f);

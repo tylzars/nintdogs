@@ -80,7 +80,7 @@ void UpdateDogState1262(struct DogObject *dog) {
     isDone = 0;
     isOutside = 0;
     stamina = func_02027e3c(dog, 3);
-    obstacle = func_02036188(dog);
+    obstacle = GetDogTargetGroup9Entry(dog);
     if (GetAgilityBarBPath(obstacle, &placement, &path)) {
         if (stamina < 0x3e8) {
             dog->mStateValue2 = 1;
@@ -94,7 +94,7 @@ void UpdateDogState1262(struct DogObject *dog) {
                 dog->mMoveTargetPos = point->mUnk_00;
                 dog->mFaceTargetPos = nextPoint->mUnk_00;
                 speed = func_02028114(dog);
-                if (func_02036c18(dog, 0x100, func_02038514(dog, func_02027e3c(dog, 3))) <
+                if (AccelerateDogToTarget(dog, 0x100, GetDogScoreLevelRow2(dog, func_02027e3c(dog, 3))) <
                     MulFixedRounded_inline(speed, 0x1000)) {
                     dog->mStep++;
                     if (dog->mStep >= path->mUnk_02) {
@@ -132,11 +132,11 @@ void UpdateDogState1262(struct DogObject *dog) {
                 }
                 dog->mLookTargetPos = dog->mMoveTargetPos;
                 dog->mFaceTargetPos = dog->mLookTargetPos;
-                func_02037130(dog, speed);
+                UpdateDogWalkToTarget(dog, speed);
                 if (stamina < 500) {
-                    func_02037e08(dog, 0);
+                    SetDogBaseAnim(dog, 0);
                 } else {
-                    func_02037e08(dog, 1);
+                    SetDogBaseAnim(dog, 1);
                 }
                 if (dog->mStateFrames > 100 &&
                     IsPointInTurnedRect(&dog->mPos, &placement->mUnk_08, SIN_OF_ANGLE(placement->mUnk_04),

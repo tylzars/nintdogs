@@ -15,21 +15,21 @@ void UpdateDogState662(struct DogObject *dog) {
     if (UpdateDogBesideTarget(dog, &targetHeight, 1, 0xb4, 0xb4, 0x29a) != 0) {
         return;
     }
-    if (func_02035450(dog, 0x14) != 0) {
+    if (IsDogAnimFrameAtLeast(dog, 0x14) != 0) {
         scale = func_02028120(dog);
         if (targetHeight > MUL_FIXED12_ROUNDED_S64(scale, 0x300c)) {
             SetDogState(dog, 0x299);
             return;
         }
     }
-    if (func_02035450(dog, 0x2d) != 0) {
+    if (IsDogAnimFrameAtLeast(dog, 0x2d) != 0) {
         scale2 = func_02028120(dog);
         if (targetHeight > MUL_FIXED12_ROUNDED_S64(scale2, 0x1cd4)) {
             SetDogState(dog, 0x297);
             return;
         }
     }
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
     SetDogState(dog, 0x298);
@@ -118,10 +118,10 @@ static inline void SetDogState717Or718AtAnimEnd_inline(struct DogObject *dog) {
     struct DogObject *targetDog;
     u16 roll;
 
-    if (func_0203535c(dog) == 0) {
+    if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
-    targetDog = func_02036258(dog);
+    targetDog = GetDogTargetDog(dog);
     if ((GetDogPairActionMask() & 0x20) == 0) {
         func_0202fa5c(dog);
         return;
@@ -191,22 +191,22 @@ static inline void SetDogState693Or703_inline(struct DogObject *dog, s32 kind) {
 void UpdateDogState673To716(struct DogObject *dog, s32 kind) {
     struct DogObject *targetDog;
 
-    targetDog = func_02036258(dog);
+    targetDog = GetDogTargetDog(dog);
     dog->mWinkKind = PickDogWinkKind_inline(dog, dog->mStateFrames);
-    func_020358c8(dog);
+    UpdateDogItemTarget(dog);
     if (func_02028714(dog, 0xf, 0) != 0) {
         SetDogState693Or703_inline(dog, kind);
     } else {
-        if (func_0203560c(dog, NULL) != 0) {
+        if (TrySetDogConditionState(dog, NULL) != 0) {
             return;
         }
-        if (func_020354a8(dog, 0) != 0) {
+        if (TryStartDogTargetState(dog, 0) != 0) {
             return;
         }
         if (!targetDog || !IsDogState661To665_inline(targetDog->mState)) {
             SetDogState693Or703_inline(dog, kind);
         } else {
-            if (func_0203535c(dog) == 0) {
+            if (IsDogAnimAtEnd(dog) == 0) {
                 return;
             }
             func_02050044(dog, targetDog, kind);
@@ -218,16 +218,16 @@ void UpdateDogState673To716(struct DogObject *dog, s32 kind) {
 void UpdateDogState673To716Ex(struct DogObject *dog, s32 kind, s32 isDone) {
     struct DogObject *targetDog;
 
-    targetDog = func_02036258(dog);
+    targetDog = GetDogTargetDog(dog);
     dog->mWinkKind = PickDogWinkKind_inline(dog, dog->mStateFrames);
-    func_020358c8(dog);
+    UpdateDogItemTarget(dog);
     if (func_02028714(dog, 0xf, 0) != 0) {
         SetDogState693Or703_inline(dog, kind);
     } else {
-        if (func_0203560c(dog, NULL) != 0) {
+        if (TrySetDogConditionState(dog, NULL) != 0) {
             return;
         }
-        if (func_020354a8(dog, 0) != 0) {
+        if (TryStartDogTargetState(dog, 0) != 0) {
             return;
         }
         if (!targetDog || !IsDogState661To665_inline(targetDog->mState)) {

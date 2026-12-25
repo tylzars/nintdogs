@@ -81,14 +81,14 @@ void func_ov004_0216b1ec(struct DogObject *a0) {
 
 void func_ov004_0216b1a8(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x112;
-    a0->mNextAnimIds[3] = func_02034e44(a0);
+    a0->mNextAnimIds[3] = GetDogBreedEarAnimId(a0);
     func_02026b9c(a0);
     func_02025538(a0);
     a0->mEventValue = 0;
 }
 
 void func_ov004_0216b174(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = func_02037fb8(a0);
+    a0->mNextAnimIds[0] = GetDogRunAnim(a0);
     SetDogSpeedClassMotion(a0);
     func_02025ba0(a0);
     a0->mEventValue = 0;

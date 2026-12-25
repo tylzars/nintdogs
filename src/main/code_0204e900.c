@@ -12,15 +12,15 @@ static inline s32 TryStartDogPairState_inline(struct DogObject *dog, struct DogO
     if ((u32) ((s8) (dog->mConditionKind - 4) & 0xff) <= 1 || (u32) ((s8) (other->mConditionKind - 4) & 0xff) <= 1) {
         return 0;
     }
-    func_02035fcc(dog, (s16) (s32) other->mDogIndex);
+    SetDogTarget(dog, (s16) (s32) other->mDogIndex);
     SetDogState(dog, state);
-    func_02035fcc(other, (s16) (s32) dog->mDogIndex);
+    SetDogTarget(other, (s16) (s32) dog->mDogIndex);
     RequestDogEvent(other, eventKind);
     return 1;
 }
 
 static inline s32 SetDogState770_inline(struct DogObject *dog, struct DogObject *other) {
-    func_02035fd8(dog);
+    FinishDogTarget(dog);
     if (!other) {
         return 0;
     }
@@ -80,7 +80,7 @@ BOOL TryStartDogPairPlayAt100(struct DogObject *dog, struct DogObject *other) {
                 case -1:
                     switch (PickRandomBelow_inline(2)) {
                         case 0:
-                            func_02035fcc(other, (s16) (s32) dog->mDogIndex);
+                            SetDogTarget(other, (s16) (s32) dog->mDogIndex);
                             RequestDogEvent(other, 0x11);
                             return TRUE;
                         case 1:

@@ -132,7 +132,7 @@ s32 func_ov005_0215e07c(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
                 break;
             case 0:
             case 3:
-                if (func_020352ec(a0, 2, 0xa) != 0) {
+                if (IsDogLayerAnimFrameAtLeast(a0, 2, 0xa) != 0) {
                     v6 = &gDogManager->mRandomSeed;
                     v7 = *v6 * 0x10dcd + 1;
                     *v6 = v7;
@@ -230,35 +230,35 @@ void func_ov005_0215dd40(struct DogObject *a0) {
 }
 
 void func_ov005_0215dd10(struct DogObject *a0) {
-    if (func_0203535c(a0) == 0) {
+    if (IsDogAnimAtEnd(a0) == 0) {
         return;
     }
     SetDogState(a0, 0x452);
 }
 
 void func_ov005_0215dce0(struct DogObject *a0) {
-    if (func_0203535c(a0) == 0) {
+    if (IsDogAnimAtEnd(a0) == 0) {
         return;
     }
     SetDogState(a0, 0x453);
 }
 
 void func_ov005_0215dcb0(struct DogObject *a0) {
-    if (func_0203535c(a0) == 0) {
+    if (IsDogAnimAtEnd(a0) == 0) {
         return;
     }
     SetDogState(a0, 0x451);
 }
 
 void func_ov005_0215dc80(struct DogObject *a0) {
-    if (func_0203535c(a0) == 0) {
+    if (IsDogAnimAtEnd(a0) == 0) {
         return;
     }
     SetDogState(a0, 0x451);
 }
 
 void func_ov005_0215dc50(struct DogObject *a0) {
-    if (func_0203535c(a0) == 0) {
+    if (IsDogAnimAtEnd(a0) == 0) {
         return;
     }
     SetDogState(a0, 0x451);
@@ -266,21 +266,21 @@ void func_ov005_0215dc50(struct DogObject *a0) {
 
 void func_ov005_0215dc0c(struct DogObject *a0) {
     a0->mLookTargetPos = a0->mTouchPoints[2];
-    if (func_0203535c(a0) == 0) {
+    if (IsDogAnimAtEnd(a0) == 0) {
         return;
     }
     SetDogState(a0, 0x451);
 }
 
 void func_ov005_0215dbdc(struct DogObject *a0) {
-    if (func_0203535c(a0) == 0) {
+    if (IsDogAnimAtEnd(a0) == 0) {
         return;
     }
     SetDogState(a0, 0x453);
 }
 
 void func_ov005_0215dbac(struct DogObject *a0) {
-    if (func_0203535c(a0) == 0) {
+    if (IsDogAnimAtEnd(a0) == 0) {
         return;
     }
     SetDogState(a0, 0x45c);

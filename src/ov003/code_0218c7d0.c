@@ -7,14 +7,14 @@
 
 void UpdateDogState1084(struct DogObject *dog) {
     if (func_020325f8(dog) != 0) {
-        func_02039128(dog);
+        SetDogMoveTargetToPos(dog);
     }
-    func_02037130(dog, 0x300);
+    UpdateDogWalkToTarget(dog, 0x300);
     if (dog->mMoveState != 0) {
         return;
     }
     if (dog->mTurnKind != 0) {
         return;
     }
-    func_ov003_0219687c(dog, func_020350fc(dog));
+    func_ov003_0219687c(dog, GetDogHeldItem(dog));
 }

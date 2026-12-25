@@ -52,7 +52,7 @@ void func_ov005_0215b728(struct DogObject *a0) {
     if (UpdateDogLookAndTouch(a0) != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (IsDogAnimAtEnd(a0) == 0) {
         return;
     }
     SetDogState(a0, 0x43d);
@@ -62,7 +62,7 @@ void func_ov005_0215b6e4(struct DogObject *a0) {
     if (UpdateDogLookAndTouch(a0) != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (IsDogAnimAtEnd(a0) == 0) {
         return;
     }
     SetDogState(a0, 0x43d);
@@ -162,7 +162,7 @@ void func_ov005_0215b238(struct DogObject *a0, Vec3 *a1, s32 a2) {
                     SetDogNextAnim(a0, 2, 3);
                 }
             }
-        } else if (func_020352ec(a0, 2, 0xa) != 0) {
+        } else if (IsDogLayerAnimFrameAtLeast(a0, 2, 0xa) != 0) {
             SetDogNextAnim(a0, 2, 4);
         }
     } else if (v11 > 0x14) {

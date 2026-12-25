@@ -6,7 +6,7 @@
 
 static inline void EnterDogEarRandomStepState(struct DogObject *dog) {
 
-    dog->mNextAnimIds[3] = func_02034e44(dog);
+    dog->mNextAnimIds[3] = GetDogBreedEarAnimId(dog);
     dog->mLookMode = 5;
     dog->mWinkKind = 1;
     func_02026468(dog);
@@ -378,7 +378,7 @@ void EnterDogState771(struct DogObject *dog) {
 }
 
 void EnterDogState772(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = func_0203801c();
+    dog->mNextAnimIds[0] = PickDogHopSideAnim();
     dog->mLookMode = 5;
     func_02025dc4(dog);
     func_020254dc(dog);

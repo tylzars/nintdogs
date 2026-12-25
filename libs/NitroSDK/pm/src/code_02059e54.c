@@ -29,7 +29,7 @@ void func_0205a6c0(struct DogObject *a0) {
 }
 
 void func_0205a66c(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = func_02037fb8(a0);
+    a0->mNextAnimIds[0] = GetDogRunAnim(a0);
     a0->mLookMode = 5;
     a0->mSwingKind = 9;
     SetDogSpeedClassMotion(a0);
@@ -62,7 +62,7 @@ void func_0205a5ac(struct DogObject *a0) {
 }
 
 void func_0205a574(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = func_02037fb8(a0);
+    a0->mNextAnimIds[0] = GetDogRunAnim(a0);
     a0->mSwingKind = 9;
     SetDogSpeedClassMotion(a0);
     func_02025ba0(a0);
@@ -93,7 +93,7 @@ void func_0205a4b4(struct DogObject *a0) {
 }
 
 void func_0205a470(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = func_02037fb8(a0);
+    a0->mNextAnimIds[0] = GetDogRunAnim(a0);
     a0->mLookMode = 5;
     a0->mSwingKind = 9;
     SetDogSpeedClassMotion(a0);
@@ -163,7 +163,7 @@ void func_0205a288(struct DogObject *a0) {
 
 void func_0205a240(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x11f;
-    a0->mNextAnimIds[3] = func_02034e44(a0);
+    a0->mNextAnimIds[3] = GetDogBreedEarAnimId(a0);
     a0->mWinkKind = 1;
     func_02026b9c(a0);
     func_02025538(a0);
@@ -226,7 +226,7 @@ void func_0205a084(struct DogObject *a0) {
 
 void func_0205a03c(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x11f;
-    a0->mNextAnimIds[3] = func_02034e44(a0);
+    a0->mNextAnimIds[3] = GetDogBreedEarAnimId(a0);
     a0->mWinkKind = 1;
     func_02026b9c(a0);
     func_02025538(a0);

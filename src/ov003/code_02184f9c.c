@@ -114,9 +114,9 @@ s32 func_ov003_02185208(struct DogObject *a0, s32 a1, s32 a2) {
     v4 = func_02028120(a0);
     AddScaledVec3(MUL_FIXED12_ROUNDED(v4, -0x300c), &b0, &a0->mPos, &b12);
     GetTouchPointFacingCamera(gDogFieldControl, &a0->mFaceTargetPos, &b12);
-    func_02039128(a0);
+    SetDogMoveTargetToPos(a0);
     if (a1 <= 4) {
-        func_02037130(a0, 0x300);
+        UpdateDogWalkToTarget(a0, 0x300);
     }
     func_02027ed0(a0, 5, 0xa);
     func_ov003_0218a0f0(a0, 1);
@@ -209,7 +209,7 @@ void func_ov003_02184f9c(struct DogObject *a0, s32 a1) {
             return;
         }
         SetDogNextAnim(a0, 0, (s16) (a1 + 0x1b0));
-        if (func_0203535c(a0) == 0) {
+        if (IsDogAnimAtEnd(a0) == 0) {
             return;
         }
         SetDogNextAnim(a0, 0, 0x1b);

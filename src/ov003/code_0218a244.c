@@ -171,7 +171,7 @@ BOOL SetDogStateByFacing(struct DogObject *dog, s32 pose) {
     VEC_Subtract(&cameraOffset->mOffset, &dog->mPos, &cameraOffset->mOffset);
     facing = GetFrontOrSideSector(&offsetStorage.mOffset, &dog->mFrontAxis, &dog->mSideAxis);
     dog->mReturnState = pose;
-    if (func_02039268(dog) != 0) {
+    if (TryStopDogRun(dog) != 0) {
         return TRUE;
     }
     if (dog->mCurrentKind == 7) {

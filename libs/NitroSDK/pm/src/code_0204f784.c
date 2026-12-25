@@ -7,7 +7,7 @@ BOOL StartDogPairReplyState(struct DogObject *dog) {
     struct DogObject *other;
     s32 reaction;
 
-    other = func_02036258(dog);
+    other = GetDogTargetDog(dog);
     if (!other) {
         return FALSE;
     }

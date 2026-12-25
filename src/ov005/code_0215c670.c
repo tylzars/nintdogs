@@ -143,7 +143,7 @@ void func_ov005_0215c9ac(struct DogObject *a0) {
             a0->mCounters.mUnk_1e = v37 - 1;
         }
     }
-    func_0203964c(a0);
+    SetDogFaceForCondition2(a0);
     if (v2 != 0) {
         return;
     }
@@ -185,7 +185,7 @@ void func_ov005_0215c684(struct DogObject *a0) {
         }
     }
     a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
-    if (a0->mNextAnimIds[0] == 0x21c && func_0203535c(a0) != 0) {
+    if (a0->mNextAnimIds[0] == 0x21c && IsDogAnimAtEnd(a0) != 0) {
         SetDogNextAnim(a0, 0, 0x2f);
     }
     v14 = data_02159e94;
@@ -216,7 +216,7 @@ void func_ov005_0215c684(struct DogObject *a0) {
             a0->mCounters.mUnk_1e = v20 - 1;
         }
     }
-    func_0203964c(a0);
+    SetDogFaceForCondition2(a0);
     if (a0->mStep <= 5) {
         return;
     }

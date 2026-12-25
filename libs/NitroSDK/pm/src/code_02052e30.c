@@ -8,16 +8,16 @@ s32 func_02053154(struct DogObject *a0) {
     struct DogObject *v1;
     s32 v2;
 
-    v1 = func_02036258(a0);
+    v1 = GetDogTargetDog(a0);
     if (a0->mStateFrames > 0xc8) {
-        func_02035fd8(a0);
+        FinishDogTarget(a0);
         return func_0202fa5c(a0);
     }
     if (!v1) {
-        func_02035fd8(a0);
+        FinishDogTarget(a0);
         return func_0202f9a0(a0);
     }
-    if (func_0203535c(v1) != 0) {
+    if (IsDogAnimAtEnd(v1) != 0) {
         v2 = func_02027700(a0, v1);
         switch (v2) {
             case 1:
@@ -29,12 +29,12 @@ s32 func_02053154(struct DogObject *a0) {
                 }
                 break;
             case 0:
-                func_02035fd8(a0);
+                FinishDogTarget(a0);
                 return func_0202fa5c(a0);
             case -1:
                 switch (PickRandomBelow_inline(2)) {
                     case 0:
-                        func_02035fcc(v1, (s16) (s32) a0->mDogIndex);
+                        SetDogTarget(v1, (s16) (s32) a0->mDogIndex);
                         RequestDogEvent(v1, 0x11);
                         return 1;
                     case 1:
@@ -49,7 +49,7 @@ s32 func_02053154(struct DogObject *a0) {
 s32 func_020530ec(struct DogObject *a0) {
     struct DogObject *v1;
 
-    v1 = func_02036258(a0);
+    v1 = GetDogTargetDog(a0);
     if ((GetDogPairActionMask() & 4) == 0) {
         return func_0202fa5c(a0);
     }
@@ -66,7 +66,7 @@ s32 func_02052e30(struct DogObject *a0) {
     u16 v5;
     s32 v7;
 
-    v1 = func_02036258(a0);
+    v1 = GetDogTargetDog(a0);
     if (!v1) {
         return 0;
     }

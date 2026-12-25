@@ -8,7 +8,7 @@
 void UpdateDogState777(struct DogObject *dog) {
     s32 choice;
 
-    choice = func_0203820c(dog);
+    choice = GetDogConditionLevel(dog);
     switch (choice) {
         case 0:
             SetDogState(dog, 0x30a);

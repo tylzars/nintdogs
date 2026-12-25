@@ -37,7 +37,7 @@ void func_ov003_02164390(struct DogObject *a0) {
 
 void func_ov003_02164328(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x111;
-    a0->mNextAnimIds[3] = func_02034e44(a0);
+    a0->mNextAnimIds[3] = GetDogBreedEarAnimId(a0);
     a0->mLookMode = 5;
     a0->mWinkKind = 1;
     a0->mSwingKind = 1;
@@ -104,7 +104,7 @@ void func_ov003_0216416c(struct DogObject *a0) {
 }
 
 void func_ov003_02164134(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = func_0203801c();
+    a0->mNextAnimIds[0] = PickDogHopSideAnim();
     a0->mLookMode = 5;
     func_02026b9c(a0);
     func_020255f0(a0);

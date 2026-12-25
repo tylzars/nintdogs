@@ -50,9 +50,9 @@ void UpdateDogCircleDog(struct DogObject *dog, void *other, s32 canSendEvent) {
                 dog->mMoveTargetPos.y = dog->mPos.y;
                 dog->mMoveTargetPos.z = dog->mPos.z + (zOffset << 1) - xOffset;
             }
-            func_0203910c(dog);
-            func_02037130(dog, 0x304);
-            func_02037ed0(dog);
+            SetDogFaceTargetAhead(dog);
+            UpdateDogWalkToTarget(dog, 0x304);
+            StartDogBaseAnim(dog);
             stopSeed = &gDogManager->mRandomSeed;
             stopRoll = *stopSeed * 0x10dcd + 1;
             *stopSeed = stopRoll;
@@ -131,9 +131,9 @@ void UpdateDogCircleDog(struct DogObject *dog, void *other, s32 canSendEvent) {
             AddDogFrontVelocityBetweenFrames(dog, 0x10, 0x26, MUL_FIXED12_ROUNDED(size, 0x117));
         case 2:
             func_02027658(other, &dog->mMoveTargetPos);
-            func_0203910c(dog);
-            func_02037130(dog, 0x300);
-            if (func_0203535c(dog) != 0) {
+            SetDogFaceTargetAhead(dog);
+            UpdateDogWalkToTarget(dog, 0x300);
+            if (IsDogAnimAtEnd(dog) != 0) {
                 SetDogNextAnim(dog, 0, 0x13);
                 SetDogNextAnim(dog, 1, 0);
                 SetDogRunAMotion(dog);
@@ -144,7 +144,7 @@ void UpdateDogCircleDog(struct DogObject *dog, void *other, s32 canSendEvent) {
             if (canSendEvent == 0) {
                 return;
             }
-            if (func_02035450(dog, 0xa) == 0) {
+            if (IsDogAnimFrameAtLeast(dog, 0xa) == 0) {
                 return;
             }
             if (func_0203278c(dog, func_020276f8(other)) == 0) {

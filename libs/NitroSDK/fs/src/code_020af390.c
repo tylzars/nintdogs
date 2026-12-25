@@ -67,7 +67,7 @@ s32 func_020afc84(struct ItemObject *a0, s32 a1, void *a2, void *a3, s32 a4, voi
         for (v7 = 0; v7 < 3; v7++) {
             v9 = GetDogObject(v7);
             v10 = a0->mStatus.mHolderIndex;
-            if (v9 != NULL && v7 != v10 && func_02034e14(v9) == 0) {
+            if (v9 != NULL && v7 != v10 && IsDogIkakuState(v9) == 0) {
                 if (func_020b1f88(v9, &a0->mMotion.mPos, a1, v2) != 0) {
                     a0->mContactFlags |= 1 << (v7 + 3);
                     v1 = 1;

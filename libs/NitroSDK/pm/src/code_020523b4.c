@@ -8,13 +8,13 @@ s32 func_020523b4(struct DogObject *a0) {
     struct DogObject *v1;
     s32 v6;
 
-    v1 = func_02036258(a0);
+    v1 = GetDogTargetDog(a0);
     if (a0->mStateFrames > 0x78) {
-        func_02035fd8(a0);
+        FinishDogTarget(a0);
         return func_0202fa5c(a0);
     }
     if (!v1) {
-        func_02035fd8(a0);
+        FinishDogTarget(a0);
         return func_0202f9a0(a0);
     }
     if (func_0203278c(a0, func_020276f8(v1)) != 0) {
@@ -26,16 +26,16 @@ s32 func_020523b4(struct DogObject *a0) {
                 case 1:
                     return func_0205146c_inline2(a0);
                 case 0:
-                    func_02035fd8(a0);
+                    FinishDogTarget(a0);
                     return func_0202fa5c(a0);
                 case -1:
                     switch (PickRandomBelow_inline(2)) {
                         case 0:
-                            func_02035fcc(v1, (s16) (s32) a0->mDogIndex);
+                            SetDogTarget(v1, (s16) (s32) a0->mDogIndex);
                             RequestDogEvent(v1, 9);
                             return 1;
                         case 1:
-                            func_02035fcc(v1, (s16) (s32) a0->mDogIndex);
+                            SetDogTarget(v1, (s16) (s32) a0->mDogIndex);
                             RequestDogEvent(v1, 0x11);
                             return 1;
                     }

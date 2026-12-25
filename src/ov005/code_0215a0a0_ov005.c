@@ -157,27 +157,27 @@ void func_ov005_0215a8d8(struct DogObject *a0) {
 }
 
 void func_ov005_0215a8b8(struct DogObject *a0) {
-    func_ov005_0215a8f4(a0, func_0203535c(a0));
+    func_ov005_0215a8f4(a0, IsDogAnimAtEnd(a0));
 }
 
 void func_ov005_0215a898(struct DogObject *a0) {
-    func_ov005_0215a8f4(a0, func_0203535c(a0));
+    func_ov005_0215a8f4(a0, IsDogAnimAtEnd(a0));
 }
 
 void func_ov005_0215a878(struct DogObject *a0) {
-    func_ov005_0215a8f4(a0, func_0203535c(a0));
+    func_ov005_0215a8f4(a0, IsDogAnimAtEnd(a0));
 }
 
 void func_ov005_0215a858(struct DogObject *a0) {
-    func_ov005_0215a8f4(a0, func_0203535c(a0));
+    func_ov005_0215a8f4(a0, IsDogAnimAtEnd(a0));
 }
 
 void func_ov005_0215a838(struct DogObject *a0) {
-    func_ov005_0215a8f4(a0, func_0203535c(a0));
+    func_ov005_0215a8f4(a0, IsDogAnimAtEnd(a0));
 }
 
 void func_ov005_0215a818(struct DogObject *a0) {
-    func_ov005_0215a8f4(a0, func_0203535c(a0));
+    func_ov005_0215a8f4(a0, IsDogAnimAtEnd(a0));
 }
 
 void func_ov005_0215a408(struct DogObject *a0, s16 a1) {
@@ -268,7 +268,7 @@ void func_ov005_0215a0a0(struct DogObject *a0) {
 
     GetTouchPointFacingCamera(gDogFieldControl, &a0->mTailAimPoint, &a0->mUnk_360);
     a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
-    if (a0->mNextAnimIds[0] == 0x15c && func_0203535c(a0) != 0) {
+    if (a0->mNextAnimIds[0] == 0x15c && IsDogAnimAtEnd(a0) != 0) {
         SetDogNextAnim(a0, 0, 0x15d);
     }
     v1 = func_02028120(a0);

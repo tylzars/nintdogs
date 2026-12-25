@@ -22,7 +22,7 @@ static inline BOOL IsBesideState673To716_inline(s16 state) {
 }
 
 static inline s32 TryEndDogBesideState_inline(struct DogObject *dog, s32 nextState) {
-    struct DogObject *other = func_02036258(dog);
+    struct DogObject *other = GetDogTargetDog(dog);
     u32 frames = dog->mStateFrames;
 
     if (frames > 0x1c20) {
@@ -67,7 +67,7 @@ static inline s32 PickDogBesideWinkKind_inline(struct DogObject *other, u16 fram
 
 s32 UpdateDogBesideTarget(struct DogObject *dog, s32 *lookHeight, s32 skipsRange, s32 stillAnim, s16 movingAnim,
                           s32 nextState) {
-    struct DogObject *other = func_02036258(dog);
+    struct DogObject *other = GetDogTargetDog(dog);
     s32 distanceSquared = 0;
 
     if (other != NULL) {
@@ -170,13 +170,13 @@ s32 UpdateDogBesideTarget(struct DogObject *dog, s32 *lookHeight, s32 skipsRange
         if (skipsRange == 0) {
             distanceSquared = MulFixedRounded_inline(x, x) + MulFixedRounded_inline(z, z);
         }
-        func_02039128(dog);
-        func_02037130(dog, 0x300);
+        SetDogMoveTargetToPos(dog);
+        UpdateDogWalkToTarget(dog, 0x300);
         switch (dog->mNextAnimIds[1]) {
             case 34:
             case 35:
             case 36:
-                if (func_02035264(dog, 1) != 0) {
+                if (IsDogLayerAnimAtEnd(dog, 1) != 0) {
                     SetDogNextAnim(dog, 1, 0);
                 }
                 break;
