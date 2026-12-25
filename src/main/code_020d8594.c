@@ -1074,12 +1074,10 @@ static inline void ResetWalkDataFields(void) {
     s16 i;
 
     gWalkData->mUnk_00 = -1;
-    i = 0;
-    do {
+    for (i = 0; i < 2; i++) {
         gWalkData->mNpcRecordIndices[i] = -1;
         gWalkData->mUnk_08[i] = 1;
-        i++;
-    } while (i < 2);
+    }
 }
 
 void ResetWalkData(void) {

@@ -307,12 +307,8 @@ void ShuffleIndices(s16 *indices, u32 count, s32 *seed) {
     s16 other;
     s32 otherValue;
 
-    index = 0;
-    if (count != 0) {
-        do {
-            indices[index] = index;
-            index++;
-        } while (index < count);
+    for (index = 0; index < count; index++) {
+        indices[index] = index;
     }
     position = 0;
     for (; position < count; position++) {
@@ -338,12 +334,8 @@ static inline void ShuffleEntrantIndices(s16 *indices, u32 count, s32 *seed) {
     s16 other;
     s32 otherValue;
 
-    index = 0;
-    if (count != 0) {
-        do {
-            indices[index] = index;
-            index++;
-        } while (index < count);
+    for (index = 0; index < count; index++) {
+        indices[index] = index;
     }
     position = 0;
     for (; position < count; position++) {

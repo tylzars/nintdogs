@@ -258,14 +258,14 @@ static inline BOOL IsP2pStatusConnected(void) {
 }
 
 u8 PrintP2pStatus(u8 line) {
-    u16 wmStatus[0x7b8 / 2];
+    WMStatus wmStatus;
 
     if (gP2pWork == 0) {
         return line;
     }
-    if (WM_ReadStatus((u8 *) wmStatus) == 0) {
-        func_02005e68(0, line, "WM_STAT = %d, %s\n", wmStatus[0], func_020bf960(wmStatus[0]));
-        func_02005e68(1, line + 1, "API = %d, %s\n", wmStatus[1], func_020bf910(wmStatus[1]));
+    if (WM_ReadStatus(&wmStatus) == 0) {
+        func_02005e68(0, line, "WM_STAT = %d, %s\n", wmStatus.mState, func_020bf960(wmStatus.mState));
+        func_02005e68(1, line + 1, "API = %d, %s\n", wmStatus.mUnk_02, func_020bf910(wmStatus.mUnk_02));
         line += 2;
     } else {
         func_02005e68(0, line, "WM not Initialized\n");

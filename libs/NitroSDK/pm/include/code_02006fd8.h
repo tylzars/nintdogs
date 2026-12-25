@@ -335,10 +335,20 @@ struct Unk0203b934_108 {
     /* 108 */ s16 mUnk_108;
     /* 10a */ s16 mUnk_10a;
     /* 10c */ s16 mUnk_10c;
-    /* 10e */ s16 mUnk_10e;
-    /* 110 */ s16 mUnk_110;
-    /* 112 */ s16 mUnk_112;
-    /* 114 */ s16 mUnk_114;
+    union {
+        struct {
+            /* 10e */ s16 mUnk_10e;
+            /* 110 */ s16 mUnk_110;
+        };
+        /* 10e */ struct Unk020e85f4B mUnk_10eB;
+    };
+    union {
+        struct {
+            /* 112 */ s16 mUnk_112;
+            /* 114 */ s16 mUnk_114;
+        };
+        /* 112 */ struct Unk020e85f4B mUnk_112B;
+    };
     /* 116 */ s16 mUnk_116;
     /* 118 */ s16 mUnk_118;
     /* 11a */ s16 mUnk_11a;
@@ -1004,8 +1014,13 @@ struct Unk0214da7c {
 };
 
 struct Unk020d0668 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
+    union {
+        struct {
+            /* 0 */ s32 mUnk_00;
+            /* 4 */ s32 mUnk_04;
+        };
+        /* 0 */ u8 mBytes[8];
+    };
 };
 
 struct Trick {

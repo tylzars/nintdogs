@@ -90,7 +90,10 @@ struct Unkov007_0215c54c {
     /* 08 */ u16 mUnk_08;
     /* 0a */ u16 mUnk_0a;
     /* 0c */ u8 pad_0c[0x8];
-    /* 14 */ u32 mUnk_14;
+    union {
+        /* 14 */ u32 mUnk_14;
+        /* 14 */ u8 mUnk_14b;
+    };
 };
 
 extern u8 gRelayBlockUserId[32];

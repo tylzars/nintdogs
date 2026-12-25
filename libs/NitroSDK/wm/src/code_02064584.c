@@ -2,7 +2,7 @@
 #include "main/code_020208f4.h"
 #include "wireless_library_init_and_messaging.h"
 
-s32 WM_ReadStatus(u8 *statusBuf) {
+s32 WM_ReadStatus(WMStatus *statusBuf) {
     WMArm9Buf *v1;
     s32 v2;
 

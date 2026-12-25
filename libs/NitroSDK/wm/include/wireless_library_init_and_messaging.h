@@ -26,7 +26,8 @@ typedef void (*WirelessMessageCallback)(WirelessMessage *);
 
 typedef struct WMStatus {
     /* 00 */ u16 mState;
-    /* 02 */ u8 mUnk_02[10];
+    /* 02 */ u16 mUnk_02;
+    /* 04 */ u8 mUnk_04[8];
     /* 0c */ u32 mMpFlag;
     /* 10 */ u8 mUnk_10[0x2c];
     /* 3c */ u16 mUnk_3c;
@@ -67,7 +68,7 @@ typedef struct WMStatus {
     /* 18a */ u8 mUnk_18a[0x4];
     /* 18e */ u16 mMpSendSize;
     /* 190 */ u16 mMpRecvSize;
-    /* 192 */ u8 mUnk_192[0x62e];
+    /* 192 */ u8 mUnk_192[0x626];
 } WMStatus;
 
 // Called with the message of the port; each user reads it through its own view of it (for example data sharing, ROM

@@ -93,7 +93,7 @@ void RequestFieldStateEx(struct Unk0203b934_108 *control, s32 state, s32 arg) {
             RequestDogInfoScene(arg);
             return;
         case 0x15:
-            *(struct Unk020e85f4B *) &control->mUnk_112 = *(struct Unk020e85f4B *) &control->mUnk_10e;
+            control->mUnk_112B = control->mUnk_10eB;
             ReturnFieldItem(control);
             return;
         case 0:

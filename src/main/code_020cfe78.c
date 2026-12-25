@@ -33,9 +33,8 @@ void StartSaveQueue(void) {
 s32 WaitSaveQueue(void) {
     s32 done;
 
-    do {
-        done = UpdateSaveQueue(FALSE);
-    } while (done == 0);
+    while ((done = UpdateSaveQueue(FALSE)) == 0) {
+    }
     return done;
 }
 
@@ -137,11 +136,11 @@ BOOL IsDateTimeBefore(struct Unk020d0668 *first, struct Unk020d0668 *second) {
 
     before = FALSE;
     if ((first->mUnk_00 != 0 || first->mUnk_04 != 0) && (second->mUnk_00 != 0 || second->mUnk_04 != 0)) {
-        firstDate = GetDateValue((const u8 *) first);
-        secondDate = GetDateValue((const u8 *) second);
+        firstDate = GetDateValue(first->mBytes);
+        secondDate = GetDateValue(second->mBytes);
         if (firstDate < secondDate) {
             before = TRUE;
-        } else if (firstDate == secondDate && GetTimeValue((const u8 *) first) < GetTimeValue((const u8 *) second)) {
+        } else if (firstDate == secondDate && GetTimeValue(first->mBytes) < GetTimeValue(second->mBytes)) {
             before = TRUE;
         }
     }

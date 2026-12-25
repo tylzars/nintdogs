@@ -102,8 +102,7 @@ void FinishDogShow(struct DogShowModeWork *work) {
     s16 thirdTotal;
 
     penalty = (0x2710 - func_02027f68(GetDogObject(gFieldSetup->mUnk_0e), 7)) * 0xa;
-    judge = 0;
-    do {
+    for (judge = 0; judge < 3; judge = nextJudge) {
         divisor = 0x1f4;
         if (judge >= 2) {
             divisor = 0xfa;
@@ -114,8 +113,7 @@ void FinishDogShow(struct DogShowModeWork *work) {
             deduction = 0;
         }
         work->mJudgePenalties[judge] = -deduction;
-        judge = nextJudge;
-    } while (judge < 3);
+    }
     firstTotal = 0;
     for (round = 0; round < 5; round++) {
         firstTotal += work->mJudges[0].mRoundPoints[round];

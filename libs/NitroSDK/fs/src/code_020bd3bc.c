@@ -35,9 +35,7 @@ void func_020bdc54(WirelessMessage *a0) {
             StartWirelessChannelMeasure_inline();
             return;
         case 3:
-            if (func_020bff2c(func_020bd9bc,
-                              data_02155660->mUnk_54 == 1 ? (struct Unkov007_0215a7d8Y *) data_02155660->mUnk_58 : 0,
-                              b2) == 0) {
+            if (func_020bff2c(func_020bd9bc, data_02155660->mUnk_54 == 1 ? &data_02155660->mUnk_58 : 0, b2) == 0) {
                 return;
             }
             data_02155660->mUnk_3c = func_020c081c()->mUnk_36;
@@ -207,12 +205,12 @@ void func_020bd758(WirelessMessage *a0) {
 }
 
 u8 func_020bd6c4(u8 a0) {
-    u8 b0[0x7b8];
+    WMStatus b0;
 
     if (data_02155660 == 0) {
         return a0;
     }
-    if (WM_ReadStatus(b0) == 0) {
+    if (WM_ReadStatus(&b0) == 0) {
         a0 += 2;
     } else {
         a0 += 1;

@@ -113,7 +113,8 @@ void UpdateLiveTestSceneMain(struct Unk020f8248Z *a0) {
     v2 = gKeyState.mPressed;
     if ((u16) (v2 & 0x40) != 0) {
         v5 = a0->mMessageId;
-        do {
+        v6 = -1;
+        while (v6 == -1) {
             if (v5 < 0x280) {
                 v5++;
                 v6 = func_020cba74(a0->mMessages, v5, 0);
@@ -141,13 +142,14 @@ void UpdateLiveTestSceneMain(struct Unk020f8248Z *a0) {
                 v5 = a0->mMessageId;
                 v6 = 0;
             }
-        } while (v6 == -1);
+        }
         a0->mMessageId = v5;
         a0->mVariantIndex = 0;
         a0->mIsPaging = FALSE;
     } else if ((u16) (v2 & 0x80) != 0) {
         v3 = a0->mMessageId;
-        do {
+        v4 = -1;
+        while (v4 == -1) {
             if (v3 > 0x1b62) {
                 v3--;
                 v4 = func_020cba74(a0->mMessages, v3, 0);
@@ -175,7 +177,7 @@ void UpdateLiveTestSceneMain(struct Unk020f8248Z *a0) {
                 v3 = a0->mMessageId;
                 v4 = 0;
             }
-        } while (v4 == -1);
+        }
         a0->mMessageId = v3;
         a0->mVariantIndex = 0;
         a0->mIsPaging = FALSE;
@@ -184,7 +186,8 @@ void UpdateLiveTestSceneMain(struct Unk020f8248Z *a0) {
     if ((u16) (v7 & 0x10) != 0) {
         v11 = a0->mMessageId;
         v12 = a0->mVariantIndex;
-        do {
+        v13 = -1;
+        while (v13 == -1) {
             if (v12 < 7) {
                 v12++;
                 v13 = func_020cba74(a0->mMessages, v11, v12);
@@ -192,14 +195,15 @@ void UpdateLiveTestSceneMain(struct Unk020f8248Z *a0) {
                 v12 = a0->mVariantIndex;
                 v13 = 0;
             }
-        } while (v13 == -1);
+        }
         a0->mMessageId = v11;
         a0->mVariantIndex = v12;
         a0->mIsPaging = FALSE;
     } else if ((u16) (v7 & 0x20) != 0) {
         v8 = a0->mMessageId;
         v9 = a0->mVariantIndex;
-        do {
+        v10 = -1;
+        while (v10 == -1) {
             if (v9 > 0) {
                 v9--;
                 v10 = func_020cba74(a0->mMessages, v8, v9);
@@ -207,7 +211,7 @@ void UpdateLiveTestSceneMain(struct Unk020f8248Z *a0) {
                 v9 = a0->mVariantIndex;
                 v10 = 0;
             }
-        } while (v10 == -1);
+        }
         a0->mMessageId = v8;
         a0->mVariantIndex = v9;
         a0->mIsPaging = FALSE;
@@ -229,7 +233,7 @@ void UpdateLiveTestSceneMain(struct Unk020f8248Z *a0) {
         v17 = v14;
         v18 = 1;
         v19 = 0;
-        do {
+        while (v18 != 0) {
             if (v17[0] == 0) {
                 v18 = 0;
             } else {
@@ -242,7 +246,7 @@ void UpdateLiveTestSceneMain(struct Unk020f8248Z *a0) {
                 }
             }
             v17++;
-        } while (v18 != 0);
+        }
         a0->mPageCount = v19 + 1;
         if (a0->mPageCount != 0) {
             a0->mIsPaging = TRUE;

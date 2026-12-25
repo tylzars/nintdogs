@@ -160,7 +160,7 @@ void func_020bde30(WirelessMessage *a0) {
                     if (IsScanGameInfoMatch(func_020c081c()) != 0 && data_02155660->mUnk_1c != 0) {
                         data_02155660->mUnk_1c(func_020c081c());
                     }
-                    if (func_02080fe4(0x400058, func_020c081c(), data_02155660->mUnk_58, 5, b18) == 0) {
+                    if (func_02080fe4(0x400058, func_020c081c(), &data_02155660->mUnk_58, 5, b18) == 0) {
                         data_02155660->mUnk_54 = 1;
                         func_020c002c(func_020bdc54, b6);
                     } else if (data_02155660->mUnk_50 <= 0 && func_020bf97c(0x400058) != 0 &&

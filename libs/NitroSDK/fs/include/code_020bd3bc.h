@@ -20,6 +20,13 @@ struct Unk020bd3bcZ {
     /* 8 */ Vec3 mUnk_08;
 };
 
+struct Unkov007_0215a7d8Y {
+    /* 0 */ u8 mUnk_00;
+    /* 1 */ u8 mUnk_01;
+    /* 2 */ u8 mUnk_02;
+    /* 3 */ u8 pad_03[0x15];
+};
+
 struct Unk02155660 {
     /* 00 */ const ParentParameter *mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -50,7 +57,7 @@ struct Unk02155660 {
     /* 50 */ s16 mUnk_50;
     /* 52 */ u8 pad_52[0x2];
     /* 54 */ s32 mUnk_54;
-    /* 58 */ u8 mUnk_58[0x18];
+    /* 58 */ struct Unkov007_0215a7d8Y mUnk_58;
     /* 70 */ s16 mUnk_70;
 };
 
@@ -68,13 +75,6 @@ struct Unk021556e0 {
     /* 4c */ u8 pad_4c[0x2];
     /* 4e */ u16 mUnk_4e;
     /* 50 */ u8 mUnk_50[0x70];
-};
-
-struct Unkov007_0215a7d8Y {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ u8 mUnk_02;
-    /* 3 */ u8 pad_03[0x15];
 };
 
 extern struct Unk02155660 *data_02155660;

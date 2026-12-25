@@ -75,15 +75,11 @@ static inline u16 ComputeSaveChecksum(u8 *data, u32 size) {
     s32 value;
 
     sum = 0;
-    pos = 0;
     size -= 4;
     count = size;
-    if (count != 0) {
-        do {
-            value = data[pos];
-            pos++;
-            sum += value;
-        } while (pos < count);
+    for (pos = 0; pos < count; pos++) {
+        value = data[pos];
+        sum += value;
     }
     return sum;
 }
@@ -127,7 +123,7 @@ void ResetSaveEntryData(struct SaveArea *block, s32 index) {
     s64 clockValue;
     s16 fillIndex;
     s32 startId;
-    s8 *walkData;
+    struct Unk020ce174 *walkData;
     struct Unk020ce154B *walkRecord;
     struct Unk020ce1d4 *unlock;
     s16 contestRow;
@@ -193,11 +189,11 @@ void ResetSaveEntryData(struct SaveArea *block, s32 index) {
             ownerStatus->mUnk_28 = 0;
             ownerStatus->mUnk_29 = 0;
             ownerStatus->pad_2b[0] = 0;
-            walkData = registry->mWalkData.mUnk_00;
+            walkData = &registry->mWalkData;
             for (fillIndex = 0; fillIndex < 4; fillIndex++) {
-                walkData[fillIndex] = -1;
+                walkData->mUnk_00[fillIndex] = -1;
             }
-            walkRecord = (struct Unk020ce154B *) (walkData + 4);
+            walkRecord = walkData->mUnk_04;
             for (walkIndex = 0; walkIndex < 8; walkIndex++) {
                 walkRecord->mUnk_00 = -1;
                 walkRecord->mUnk_02 = 0;

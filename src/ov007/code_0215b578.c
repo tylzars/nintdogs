@@ -270,10 +270,12 @@ void ReceiveRelayEvent(struct Unk020c1388Z *event) {
 }
 
 BOOL ShouldAcceptRelayParent(void) {
-    enum { func_ov007_0215c7d4_enum } skipBssid;
+    u8 *skipBssid;
+    u8 *bssid;
 
-    skipBssid = (s32) gRelayP2pWork->mSkipBssid;
-    return memcmp((u8 *) func_020c081c() + 4, (void *) skipBssid, 6) != 0;
+    skipBssid = gRelayP2pWork->mSkipBssid;
+    bssid = func_020c081c()->mUnk_04;
+    return memcmp(bssid, skipBssid, 6) != 0;
 }
 
 void StartRelayPictTimer(void) {
@@ -294,7 +296,7 @@ void ReceiveRelayBlockMessage(struct Unkov007_0215c54c *message) {
     event = message->mUnk_04;
     switch (event) {
         case 0xa:
-            userData = *(u8 *) &message->mUnk_14;
+            userData = message->mUnk_14b;
             switch (userData) {
                 case 1:
                     gRelayP2pWork->mUnk_124 = 1;
@@ -377,7 +379,7 @@ u8 PrintRelayParentData(u8 line) {
     struct RelayP2pWork *relay;
     s32 received;
     s32 total;
-    u8 *blockSize;
+    s32 blockSize;
 
     if (WBT_GetCurrentDownloadProgress(0x438, WBT_AidbitmapToAid(gRelayP2pWork->mTargetBitmap), &received, &total) !=
         0) {
@@ -395,8 +397,8 @@ u8 PrintRelayParentData(u8 line) {
             func_02005e68(0xf, line, "...");
             for (i = 0; i < 0xa; i++) {
                 relay = gRelayP2pWork;
-                blockSize = (u8 *) relay->mBlockInfos[WBT_AidbitmapToAid(relay->mTargetBitmap)]->mBlockSize;
-                func_02005e68(i + 0x12, line, "%c", (&blockSize[(s32) &gRelayP2pWork->mRecvBuffers[aid][i]])[-0xa]);
+                blockSize = relay->mBlockInfos[WBT_AidbitmapToAid(relay->mTargetBitmap)]->mBlockSize;
+                func_02005e68(i + 0x12, line, "%c", *(gRelayP2pWork->mRecvBuffers[aid] + i + blockSize - 0xa));
             }
             line++;
         }
@@ -410,7 +412,7 @@ u8 PrintRelayChildData(u8 line) {
     struct RelayP2pWork *relay;
     s32 received;
     s32 total;
-    u8 *blockSize;
+    s32 blockSize;
 
     if (WBT_GetCurrentDownloadProgress(0x438, WBT_AidbitmapToAid(gRelayP2pWork->mTargetBitmap), &received, &total) !=
         0) {
@@ -428,8 +430,8 @@ u8 PrintRelayChildData(u8 line) {
             func_02005e68(0xf, line, "...");
             for (i = 0; i < 0xa; i++) {
                 relay = gRelayP2pWork;
-                blockSize = (u8 *) relay->mBlockInfos[WBT_AidbitmapToAid(relay->mTargetBitmap)]->mBlockSize;
-                func_02005e68(i + 0x12, line, "%c", (&blockSize[(s32) &gRelayP2pWork->mRecvBuffers[aid][i]])[-0xa]);
+                blockSize = relay->mBlockInfos[WBT_AidbitmapToAid(relay->mTargetBitmap)]->mBlockSize;
+                func_02005e68(i + 0x12, line, "%c", *(gRelayP2pWork->mRecvBuffers[aid] + i + blockSize - 0xa));
             }
             line++;
         }
@@ -600,22 +602,16 @@ BOOL StartP2pAsChild(void) {
 }
 
 void DisconnectP2p(struct RelayP2pWork *a0, struct RelayP2pWork *a1, s32 a2) {
-    struct P2pWork *work;
-    void *v2;
     s32 state;
     s32 wmState;
     struct P2pWork *resetWork;
     s32 connectedState;
     struct P2pWork *busyWork;
 
-    work = gP2pWork;
-    v2 = (void *) work->mHasError;
-    if (v2 != 0) {
-        a2 = 0;
-        work->mHasError = a2;
-        v2 = gP2pWork;
-        ((struct P2pWork *) v2)->mErrorCode = a2;
-        gP2pWork->mErrorApi = a2;
+    if (gP2pWork->mHasError != 0) {
+        gP2pWork->mHasError = FALSE;
+        gP2pWork->mErrorCode = 0;
+        gP2pWork->mErrorApi = 0;
     }
     state = gP2pWork->mState;
     switch (state) {
@@ -623,7 +619,7 @@ void DisconnectP2p(struct RelayP2pWork *a0, struct RelayP2pWork *a1, s32 a2) {
         case P2P_STATE_HW_ON:
             break;
         case P2P_STATE_BUSY:
-            func_020bf8c0(state, v2, a2, work);
+            func_020bf8c0();
             wmState = func_020c080c();
             switch (wmState) {
                 case 3:
@@ -646,7 +642,7 @@ void DisconnectP2p(struct RelayP2pWork *a0, struct RelayP2pWork *a1, s32 a2) {
             break;
         case P2P_STATE_PARENT:
         case P2P_STATE_CHILD:
-            func_020bf8c0(state, v2, a2, work);
+            func_020bf8c0();
             connectedState = func_020c080c();
             switch (connectedState) {
                 case 3:

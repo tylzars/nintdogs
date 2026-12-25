@@ -662,9 +662,9 @@ void *func_020bf910(u32 a0) {
 }
 
 s32 func_020bf8e8(s32 a0, void *a1, s32 a2, s32 a3) {
-    u8 b0[0x7b8];
+    WMStatus b0;
 
-    return WM_ReadStatus(b0);
+    return WM_ReadStatus(&b0);
 }
 
 s32 func_020bf8cc(void) {
