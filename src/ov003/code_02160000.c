@@ -1,7 +1,7 @@
 #include "ov003/code_02160000.h"
 #include "ov003/code_0215b7e4.h"
 
-void EnterDogState37(struct DogObject *dog) {
+void EnterDogLessonNotYetDownRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x4e;
     dog->mNextAnimIds[1] = 0x43;
     dog->mWinkKind = 4;
@@ -11,7 +11,7 @@ void EnterDogState37(struct DogObject *dog) {
     StartDogOverheadEffect_inline(dog);
 }
 
-void EnterDogState38(struct DogObject *dog) {
+void EnterDogLessonNotYetLieLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x1ea;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
@@ -20,7 +20,7 @@ void EnterDogState38(struct DogObject *dog) {
     StartDogOverheadEffect_inline(dog);
 }
 
-void EnterDogState39(struct DogObject *dog) {
+void EnterDogLessonNotYetLieRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x1eb;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
@@ -29,7 +29,7 @@ void EnterDogState39(struct DogObject *dog) {
     StartDogOverheadEffect_inline(dog);
 }
 
-void EnterDogState40(struct DogObject *dog) {
+void EnterDogLessonNotYetSleepLeftA(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x6a;
     dog->mNextAnimIds[1] = 0x45;
     dog->mWinkKind = 4;
@@ -39,7 +39,7 @@ void EnterDogState40(struct DogObject *dog) {
     StartDogOverheadEffect_inline(dog);
 }
 
-void EnterDogState41(struct DogObject *dog) {
+void EnterDogLessonNotYetSleepRightA(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x6b;
     dog->mNextAnimIds[1] = 0x46;
     dog->mWinkKind = 4;
@@ -49,7 +49,7 @@ void EnterDogState41(struct DogObject *dog) {
     StartDogOverheadEffect_inline(dog);
 }
 
-void EnterDogState42(struct DogObject *dog) {
+void EnterDogLessonNotYetSleepLeftB(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x6c;
     dog->mNextAnimIds[1] = 0x45;
     dog->mWinkKind = 4;
@@ -59,7 +59,7 @@ void EnterDogState42(struct DogObject *dog) {
     StartDogOverheadEffect_inline(dog);
 }
 
-void EnterDogState43(struct DogObject *dog) {
+void EnterDogLessonNotYetSleepRightB(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x6d;
     dog->mNextAnimIds[1] = 0x46;
     dog->mWinkKind = 4;
@@ -69,7 +69,7 @@ void EnterDogState43(struct DogObject *dog) {
     StartDogOverheadEffect_inline(dog);
 }
 
-void EnterDogState44(struct DogObject *dog) {
+void EnterDogLessonNotYetBellyUpLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x1ec;
     dog->mWinkKind = 4;
     StopDogMotion(dog);

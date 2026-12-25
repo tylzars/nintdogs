@@ -2,7 +2,7 @@
 #include "code_02007de4.h"
 #include "main/code_020208f4.h"
 
-void UpdateDogState15(struct DogObject *dog) {
+void UpdateDogWaitAfterLearning(struct DogObject *dog) {
     s32 lookMode;
     u16 roll;
     struct WanderPoint *source;

@@ -2,19 +2,19 @@
 
 struct DogObject;
 
-void UpdateDogState60(struct DogObject *dog);
-void UpdateDogState61(struct DogObject *dog);
-void UpdateDogState62(struct DogObject *dog);
-void UpdateDogState63(struct DogObject *dog);
-void UpdateDogState64(struct DogObject *dog);
-void UpdateDogState65(struct DogObject *dog);
-void UpdateDogState66(struct DogObject *dog);
-void UpdateDogState67(struct DogObject *dog);
-void UpdateDogState68(struct DogObject *dog);
-void UpdateDogState69(struct DogObject *dog);
-void UpdateDogState70(struct DogObject *dog);
-void UpdateDogState71(struct DogObject *dog);
-void UpdateDogState72(struct DogObject *dog);
-void UpdateDogState73(struct DogObject *dog);
-void UpdateDogState74(struct DogObject *dog);
-void UpdateDogState75(struct DogObject *dog);
+void UpdateDogLessonFailedBellyUpRight(struct DogObject *dog);
+void UpdateDogLessonOtherTrickStand(struct DogObject *dog);
+void UpdateDogLessonOtherTrickSit(struct DogObject *dog);
+void UpdateDogLessonOtherTrickSitLeft(struct DogObject *dog);
+void UpdateDogLessonOtherTrickSitRight(struct DogObject *dog);
+void UpdateDogLessonOtherTrickDown(struct DogObject *dog);
+void UpdateDogLessonOtherTrickDownLeft(struct DogObject *dog);
+void UpdateDogLessonOtherTrickDownRight(struct DogObject *dog);
+void UpdateDogLessonOtherTrickLieLeft(struct DogObject *dog);
+void UpdateDogLessonOtherTrickLieRight(struct DogObject *dog);
+void UpdateDogLessonOtherTrickSleepLeftA(struct DogObject *dog);
+void UpdateDogLessonOtherTrickSleepRightA(struct DogObject *dog);
+void UpdateDogLessonOtherTrickSleepLeftB(struct DogObject *dog);
+void UpdateDogLessonOtherTrickSleepRightB(struct DogObject *dog);
+void UpdateDogLessonOtherTrickBellyUpLeft(struct DogObject *dog);
+void UpdateDogLessonOtherTrickBellyUpRight(struct DogObject *dog);

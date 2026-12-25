@@ -2,13 +2,13 @@
 #include "code_0208cc84.h"
 #include "main/code_02111ea4.h"
 
-void EnterDogState15(struct DogObject *dog) {
+void EnterDogWaitAfterLearning(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 8;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState16(struct DogObject *dog) {
+void EnterDogLessonLearnedStand(struct DogObject *dog) {
 
     dog->mNextAnimIds[0] = 0;
     dog->mNextAnimIds[1] = 7;
@@ -22,7 +22,7 @@ void EnterDogState16(struct DogObject *dog) {
     ClearDogTrickCandidate(dog);
 }
 
-void EnterDogState17(struct DogObject *dog) {
+void EnterDogLessonLearnedSit(struct DogObject *dog) {
 
     dog->mNextAnimIds[0] = 0x27;
     dog->mNextAnimIds[1] = 7;
@@ -36,7 +36,7 @@ void EnterDogState17(struct DogObject *dog) {
     ClearDogTrickCandidate(dog);
 }
 
-void EnterDogState18(struct DogObject *dog) {
+void EnterDogLessonLearnedSitLeft(struct DogObject *dog) {
 
     dog->mNextAnimIds[0] = 0x28;
     dog->mNextAnimIds[1] = 7;
@@ -50,7 +50,7 @@ void EnterDogState18(struct DogObject *dog) {
     ClearDogTrickCandidate(dog);
 }
 
-void EnterDogState19(struct DogObject *dog) {
+void EnterDogLessonLearnedSitRight(struct DogObject *dog) {
 
     dog->mNextAnimIds[0] = 0x29;
     dog->mNextAnimIds[1] = 7;
@@ -64,7 +64,7 @@ void EnterDogState19(struct DogObject *dog) {
     ClearDogTrickCandidate(dog);
 }
 
-void EnterDogState20(struct DogObject *dog) {
+void EnterDogLessonLearnedDown(struct DogObject *dog) {
 
     dog->mNextAnimIds[0] = 0x4c;
     dog->mNextAnimIds[1] = 7;
@@ -78,7 +78,7 @@ void EnterDogState20(struct DogObject *dog) {
     ClearDogTrickCandidate(dog);
 }
 
-void EnterDogState21(struct DogObject *dog) {
+void EnterDogLessonLearnedDownLeft(struct DogObject *dog) {
 
     dog->mNextAnimIds[0] = 0x4d;
     dog->mNextAnimIds[1] = 7;
@@ -92,7 +92,7 @@ void EnterDogState21(struct DogObject *dog) {
     ClearDogTrickCandidate(dog);
 }
 
-void EnterDogState22(struct DogObject *dog) {
+void EnterDogLessonLearnedDownRight(struct DogObject *dog) {
 
     dog->mNextAnimIds[0] = 0x4e;
     dog->mNextAnimIds[1] = 7;
@@ -106,7 +106,7 @@ void EnterDogState22(struct DogObject *dog) {
     ClearDogTrickCandidate(dog);
 }
 
-void EnterDogState23(struct DogObject *dog) {
+void EnterDogLessonLearnedLieLeft(struct DogObject *dog) {
 
     dog->mNextAnimIds[0] = 0x68;
     dog->mNextAnimIds[1] = 7;
@@ -120,7 +120,7 @@ void EnterDogState23(struct DogObject *dog) {
     ClearDogTrickCandidate(dog);
 }
 
-void EnterDogState24(struct DogObject *dog) {
+void EnterDogLessonLearnedLieRight(struct DogObject *dog) {
 
     dog->mNextAnimIds[0] = 0x69;
     dog->mNextAnimIds[1] = 7;
@@ -134,7 +134,7 @@ void EnterDogState24(struct DogObject *dog) {
     ClearDogTrickCandidate(dog);
 }
 
-void EnterDogState25(struct DogObject *dog) {
+void EnterDogLessonLearnedSleepLeftA(struct DogObject *dog) {
 
     dog->mNextAnimIds[0] = 0x6a;
     dog->mNextAnimIds[1] = 7;
@@ -148,7 +148,7 @@ void EnterDogState25(struct DogObject *dog) {
     ClearDogTrickCandidate(dog);
 }
 
-void EnterDogState26(struct DogObject *dog) {
+void EnterDogLessonLearnedSleepRightA(struct DogObject *dog) {
 
     dog->mNextAnimIds[0] = 0x6b;
     dog->mNextAnimIds[1] = 7;

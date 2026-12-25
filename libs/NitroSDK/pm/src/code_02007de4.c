@@ -18,7 +18,7 @@
 #include "code_020748c0.h"
 #define DOG_EMITTER_SLOT_COUNT 7
 
-static inline BOOL TryDogSubPoseAction121_inline(struct DogObject *dog, s32 subPose) {
+static inline BOOL TryDogSubPoseAction_inline(struct DogObject *dog, s32 subPose) {
     BOOL isDoingTrick;
     BOOL handled;
 
@@ -32,7 +32,7 @@ static inline BOOL TryDogSubPoseAction121_inline(struct DogObject *dog, s32 subP
                                                     : !isDoingTrick && SetDogSubPoseActionState(dog, subPose);
 }
 
-static inline void SetDogStateAtRandom91_inline(struct DogObject *dog, u16 frames, s32 state) {
+static inline void SetDogStateAtRandomAfter_inline(struct DogObject *dog, u16 frames, s32 state) {
     if (dog->mStateFrames <= frames) {
         return;
     }
@@ -43,7 +43,7 @@ static inline void SetDogStateAtRandom91_inline(struct DogObject *dog, u16 frame
 }
 
 static inline BOOL TryDogActionOrAnimEnd_inline(struct DogObject *dog) {
-    if (TryDogSubPoseAction121_inline(dog, 0)) {
+    if (TryDogSubPoseAction_inline(dog, 0)) {
         return TRUE;
     }
     if (!IsDogAnimAtEnd(dog)) {
@@ -114,17 +114,17 @@ void UpdateDogAnimParticle(struct DogObject *dog, BOOL isLeaving) {
     UpdateDogAnimParticle_inline(dog, isLeaving);
 }
 
-void UpdateDogState94(struct DogObject *dog) {
+void UpdateDogStretchA(struct DogObject *dog) {
     IncrementDogTrickHeldFrames(dog);
     TryDogActionOrAnimEnd_inline(dog);
 }
 
-void UpdateDogState95(struct DogObject *dog) {
+void UpdateDogYawnA(struct DogObject *dog) {
     IncrementDogTrickHeldFrames(dog);
     TryDogActionOrAnimEnd_inline(dog);
 }
 
-void UpdateDogState96(struct DogObject *dog) {
+void UpdateDogWaitE(struct DogObject *dog) {
     BOOL isLeaving;
 
     IncrementDogTrickHeldFrames(dog);
@@ -137,38 +137,38 @@ void UpdateDogState155(struct DogObject *dog) {
     TryDogActionOrAnimEnd_inline(dog);
 }
 
-void UpdateDogState97(struct DogObject *dog) {
+void UpdateDogStretchAfterSleepy(struct DogObject *dog) {
     TryEndDogStateByCondition_inline(dog);
 }
 
-void UpdateDogState98(struct DogObject *dog) {
+void UpdateDogYawnAfterSleepy(struct DogObject *dog) {
     TryEndDogStateByCondition_inline(dog);
 }
 
-void UpdateDogState99(struct DogObject *dog) {
+void UpdateDogWaitEAfterSleepy(struct DogObject *dog) {
     BOOL isLeaving;
 
     isLeaving = TryEndDogStateByCondition_inline(dog);
     UpdateDogAnimParticle_inline(dog, isLeaving);
 }
 
-void UpdateDogState125(struct DogObject *dog) {
+void UpdateDogBellyUpLeftE(struct DogObject *dog) {
     IncrementDogTrickHeldFrames(dog);
-    if (TryDogSubPoseAction121_inline(dog, 0xd)) {
+    if (TryDogSubPoseAction_inline(dog, 0xd)) {
         return;
     }
-    SetDogStateAtRandom91_inline(dog, 0x64, 0xd);
+    SetDogStateAtRandomAfter_inline(dog, 0x64, 0xd);
 }
 
-void UpdateDogState126(struct DogObject *dog) {
+void UpdateDogBellyUpRightE(struct DogObject *dog) {
     IncrementDogTrickHeldFrames(dog);
-    if (TryDogSubPoseAction121_inline(dog, 0xe)) {
+    if (TryDogSubPoseAction_inline(dog, 0xe)) {
         return;
     }
-    SetDogStateAtRandom91_inline(dog, 0x64, 0xe);
+    SetDogStateAtRandomAfter_inline(dog, 0x64, 0xe);
 }
 
-static inline void UpdateDogRandomParticle121_inline(struct DogObject *dog) {
+static inline void UpdateDogDirtParticle_inline(struct DogObject *dog) {
     s32 level;
     s32 animId;
 
@@ -200,111 +200,111 @@ static inline void UpdateDogRandomParticle121_inline(struct DogObject *dog) {
     }
 }
 
-void UpdateDogState127(struct DogObject *dog) {
-    if (TryDogSubPoseAction121_inline(dog, 0xd)) {
+void UpdateDogBellyUpLeftB(struct DogObject *dog) {
+    if (TryDogSubPoseAction_inline(dog, 0xd)) {
         return;
     }
-    SetDogStateAtRandom91_inline(dog, 0x64, 0xd);
+    SetDogStateAtRandomAfter_inline(dog, 0x64, 0xd);
 }
 
-void UpdateDogState128(struct DogObject *dog) {
-    if (TryDogSubPoseAction121_inline(dog, 0xe)) {
+void UpdateDogBellyUpRightB(struct DogObject *dog) {
+    if (TryDogSubPoseAction_inline(dog, 0xe)) {
         return;
     }
-    SetDogStateAtRandom91_inline(dog, 0x64, 0xe);
+    SetDogStateAtRandomAfter_inline(dog, 0x64, 0xe);
 }
 
-void UpdateDogState129(struct DogObject *dog) {
+void UpdateDogBellyUpLeftC(struct DogObject *dog) {
     IncrementDogTrickHeldFrames(dog);
-    if (TryDogSubPoseAction121_inline(dog, 0xd)) {
+    if (TryDogSubPoseAction_inline(dog, 0xd)) {
         return;
     }
-    SetDogStateAtRandom91_inline(dog, 0x64, 0xd);
+    SetDogStateAtRandomAfter_inline(dog, 0x64, 0xd);
 }
 
-void UpdateDogState130(struct DogObject *dog) {
+void UpdateDogBellyUpRightC(struct DogObject *dog) {
     IncrementDogTrickHeldFrames(dog);
-    if (TryDogSubPoseAction121_inline(dog, 0xe)) {
+    if (TryDogSubPoseAction_inline(dog, 0xe)) {
         return;
     }
-    SetDogStateAtRandom91_inline(dog, 0x64, 0xe);
+    SetDogStateAtRandomAfter_inline(dog, 0x64, 0xe);
 }
 
 void UpdateDogRandomParticle(struct DogObject *dog) {
-    UpdateDogRandomParticle121_inline(dog);
+    UpdateDogDirtParticle_inline(dog);
 }
 
-void UpdateDogState117(struct DogObject *dog) {
+void UpdateDogWaitLeftD(struct DogObject *dog) {
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogRandomParticle121_inline(dog);
-    if (TryDogSubPoseAction121_inline(dog, 0)) {
+    UpdateDogDirtParticle_inline(dog);
+    if (TryDogSubPoseAction_inline(dog, 0)) {
         return;
     }
-    SetDogStateAtRandom91_inline(dog, 0x64, 0x69);
+    SetDogStateAtRandomAfter_inline(dog, 0x64, 0x69);
 }
 
-void UpdateDogState118(struct DogObject *dog) {
+void UpdateDogWaitRightD(struct DogObject *dog) {
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogRandomParticle121_inline(dog);
-    if (TryDogSubPoseAction121_inline(dog, 0)) {
+    UpdateDogDirtParticle_inline(dog);
+    if (TryDogSubPoseAction_inline(dog, 0)) {
         return;
     }
-    SetDogStateAtRandom91_inline(dog, 0x64, 0x6a);
+    SetDogStateAtRandomAfter_inline(dog, 0x64, 0x6a);
 }
 
-void UpdateDogState119(struct DogObject *dog) {
+void UpdateDogSitLeftE(struct DogObject *dog) {
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogRandomParticle121_inline(dog);
-    if (TryDogSubPoseAction121_inline(dog, 2)) {
+    UpdateDogDirtParticle_inline(dog);
+    if (TryDogSubPoseAction_inline(dog, 2)) {
         return;
     }
-    SetDogStateAtRandom91_inline(dog, 0x64, 0x6d);
+    SetDogStateAtRandomAfter_inline(dog, 0x64, 0x6d);
 }
 
-void UpdateDogState120(struct DogObject *dog) {
+void UpdateDogSitRightE(struct DogObject *dog) {
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogRandomParticle121_inline(dog);
-    if (TryDogSubPoseAction121_inline(dog, 3)) {
+    UpdateDogDirtParticle_inline(dog);
+    if (TryDogSubPoseAction_inline(dog, 3)) {
         return;
     }
-    SetDogStateAtRandom91_inline(dog, 0x64, 0x6e);
+    SetDogStateAtRandomAfter_inline(dog, 0x64, 0x6e);
 }
 
-void UpdateDogState121(struct DogObject *dog) {
+void UpdateDogDownLeftE(struct DogObject *dog) {
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogRandomParticle121_inline(dog);
-    if (TryDogSubPoseAction121_inline(dog, 5)) {
+    UpdateDogDirtParticle_inline(dog);
+    if (TryDogSubPoseAction_inline(dog, 5)) {
         return;
     }
-    SetDogStateAtRandom91_inline(dog, 0x64, 0x71);
+    SetDogStateAtRandomAfter_inline(dog, 0x64, 0x71);
 }
 
-void UpdateDogState122(struct DogObject *dog) {
+void UpdateDogDownRightE(struct DogObject *dog) {
     IncrementDogTrickHeldFrames(dog);
-    UpdateDogRandomParticle121_inline(dog);
-    if (TryDogSubPoseAction121_inline(dog, 6)) {
+    UpdateDogDirtParticle_inline(dog);
+    if (TryDogSubPoseAction_inline(dog, 6)) {
         return;
     }
-    SetDogStateAtRandom91_inline(dog, 0x64, 0x72);
+    SetDogStateAtRandomAfter_inline(dog, 0x64, 0x72);
 }
 
-void UpdateDogState123(struct DogObject *dog) {
+void UpdateDogBellyUpLeftF(struct DogObject *dog) {
     IncrementDogTrickHeldFrames(dog);
-    if (TryDogSubPoseAction121_inline(dog, 0xd)) {
+    if (TryDogSubPoseAction_inline(dog, 0xd)) {
         return;
     }
-    SetDogStateAtRandom91_inline(dog, 0x64, 0xd);
+    SetDogStateAtRandomAfter_inline(dog, 0x64, 0xd);
 }
 
-void UpdateDogState124(struct DogObject *dog) {
+void UpdateDogBellyUpRightF(struct DogObject *dog) {
     IncrementDogTrickHeldFrames(dog);
-    if (TryDogSubPoseAction121_inline(dog, 0xe)) {
+    if (TryDogSubPoseAction_inline(dog, 0xe)) {
         return;
     }
-    SetDogStateAtRandom91_inline(dog, 0x64, 0xe);
+    SetDogStateAtRandomAfter_inline(dog, 0x64, 0xe);
 }
 
-void UpdateDogState91(struct DogObject *dog) {
+void UpdateDogWaitB(struct DogObject *dog) {
     BOOL handled;
     BOOL reacted;
 
@@ -313,10 +313,10 @@ void UpdateDogState91(struct DogObject *dog) {
     if (reacted) {
         return;
     }
-    SetDogStateAtRandom91_inline(dog, 0x28, 0);
+    SetDogStateAtRandomAfter_inline(dog, 0x28, 0);
 }
 
-void UpdateDogState92(struct DogObject *dog) {
+void UpdateDogWaitC(struct DogObject *dog) {
     BOOL isDoingTrick;
     struct ItemObject *heldItem;
     s32 itemState;
@@ -366,7 +366,7 @@ void UpdateDogState92(struct DogObject *dog) {
     SetDogState(dog, 0);
 }
 
-void UpdateDogState93(struct DogObject *dog) {
+void UpdateDogResA(struct DogObject *dog) {
     s32 jitterStep;
     BOOL handled;
     BOOL reacted;

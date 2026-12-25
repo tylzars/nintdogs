@@ -139,63 +139,63 @@ BOOL UpdateDogPoseAnim(struct DogObject *dog, s32 layer, s32 enterAnimA, s32 ent
     return done;
 }
 
-void UpdateDogState16(struct DogObject *dog) {
+void UpdateDogLessonLearnedStand(struct DogObject *dog) {
     if (!UpdateDogLearnedPose_inline(dog, 0)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
 }
 
-void UpdateDogState17(struct DogObject *dog) {
+void UpdateDogLessonLearnedSit(struct DogObject *dog) {
     if (!UpdateDogLearnedPose_inline(dog, 1)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
 }
 
-void UpdateDogState18(struct DogObject *dog) {
+void UpdateDogLessonLearnedSitLeft(struct DogObject *dog) {
     if (!UpdateDogLearnedPose_inline(dog, 2)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
 }
 
-void UpdateDogState19(struct DogObject *dog) {
+void UpdateDogLessonLearnedSitRight(struct DogObject *dog) {
     if (!UpdateDogLearnedPose_inline(dog, 3)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
 }
 
-void UpdateDogState20(struct DogObject *dog) {
+void UpdateDogLessonLearnedDown(struct DogObject *dog) {
     if (!UpdateDogLearnedPose_inline(dog, 4)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
 }
 
-void UpdateDogState21(struct DogObject *dog) {
+void UpdateDogLessonLearnedDownLeft(struct DogObject *dog) {
     if (!UpdateDogLearnedPose_inline(dog, 5)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
 }
 
-void UpdateDogState22(struct DogObject *dog) {
+void UpdateDogLessonLearnedDownRight(struct DogObject *dog) {
     if (!UpdateDogLearnedPose_inline(dog, 6)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
 }
 
-void UpdateDogState23(struct DogObject *dog) {
+void UpdateDogLessonLearnedLieLeft(struct DogObject *dog) {
     if (!UpdateDogLearnedPose_inline(dog, 7)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
 }
 
-void UpdateDogState24(struct DogObject *dog) {
+void UpdateDogLessonLearnedLieRight(struct DogObject *dog) {
     if (!UpdateDogLearnedPose_inline(dog, 8)) {
         return;
     }

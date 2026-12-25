@@ -1,7 +1,7 @@
 #include "ov003/code_0215cfe0.h"
 #include "main/code_02111ea4.h"
 
-void EnterDogState64(struct DogObject *dog) {
+void EnterDogLessonOtherTrickSitRight(struct DogObject *dog) {
 
     dog->mNextAnimIds[0] = 0x29;
     dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + 0x4d;
@@ -11,7 +11,7 @@ void EnterDogState64(struct DogObject *dog) {
     StartDogActionCameraEffect_inline(dog, gDogSubPosePoses[3]);
 }
 
-void EnterDogState65(struct DogObject *dog) {
+void EnterDogLessonOtherTrickDown(struct DogObject *dog) {
 
     dog->mNextAnimIds[0] = 0x4c;
     dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + 0x49;
@@ -21,7 +21,7 @@ void EnterDogState65(struct DogObject *dog) {
     StartDogActionCameraEffect_inline(dog, gDogSubPosePoses[4]);
 }
 
-void EnterDogState66(struct DogObject *dog) {
+void EnterDogLessonOtherTrickDownLeft(struct DogObject *dog) {
 
     dog->mNextAnimIds[0] = 0x4d;
     dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + 0x49;
@@ -31,7 +31,7 @@ void EnterDogState66(struct DogObject *dog) {
     StartDogActionCameraEffect_inline(dog, gDogSubPosePoses[5]);
 }
 
-void EnterDogState67(struct DogObject *dog) {
+void EnterDogLessonOtherTrickDownRight(struct DogObject *dog) {
 
     dog->mNextAnimIds[0] = 0x4e;
     dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + 0x49;
@@ -41,7 +41,7 @@ void EnterDogState67(struct DogObject *dog) {
     StartDogActionCameraEffect_inline(dog, gDogSubPosePoses[6]);
 }
 
-void EnterDogState68(struct DogObject *dog) {
+void EnterDogLessonOtherTrickLieLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1f2;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
@@ -49,7 +49,7 @@ void EnterDogState68(struct DogObject *dog) {
     StartDogActionCameraEffect_inline(dog, gDogSubPosePoses[7]);
 }
 
-void EnterDogState69(struct DogObject *dog) {
+void EnterDogLessonOtherTrickLieRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1f4;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
@@ -57,7 +57,7 @@ void EnterDogState69(struct DogObject *dog) {
     StartDogActionCameraEffect_inline(dog, gDogSubPosePoses[8]);
 }
 
-void EnterDogState70(struct DogObject *dog) {
+void EnterDogLessonOtherTrickSleepLeftA(struct DogObject *dog) {
 
     dog->mNextAnimIds[0] = 0x6a;
     dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + 0x51;
@@ -67,7 +67,7 @@ void EnterDogState70(struct DogObject *dog) {
     StartDogActionCameraEffect_inline(dog, gDogSubPosePoses[9]);
 }
 
-void EnterDogState71(struct DogObject *dog) {
+void EnterDogLessonOtherTrickSleepRightA(struct DogObject *dog) {
 
     dog->mNextAnimIds[0] = 0x6b;
     dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + 0x55;
@@ -77,7 +77,7 @@ void EnterDogState71(struct DogObject *dog) {
     StartDogActionCameraEffect_inline(dog, gDogSubPosePoses[10]);
 }
 
-void EnterDogState72(struct DogObject *dog) {
+void EnterDogLessonOtherTrickSleepLeftB(struct DogObject *dog) {
 
     dog->mNextAnimIds[0] = 0x6c;
     dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + 0x51;
@@ -87,7 +87,7 @@ void EnterDogState72(struct DogObject *dog) {
     StartDogActionCameraEffect_inline(dog, gDogSubPosePoses[11]);
 }
 
-void EnterDogState73(struct DogObject *dog) {
+void EnterDogLessonOtherTrickSleepRightB(struct DogObject *dog) {
 
     dog->mNextAnimIds[0] = 0x6d;
     dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + 0x55;
@@ -97,7 +97,7 @@ void EnterDogState73(struct DogObject *dog) {
     StartDogActionCameraEffect_inline(dog, gDogSubPosePoses[12]);
 }
 
-void EnterDogState74(struct DogObject *dog) {
+void EnterDogLessonOtherTrickBellyUpLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1f6;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
@@ -105,7 +105,7 @@ void EnterDogState74(struct DogObject *dog) {
     StartDogActionCameraEffect_inline(dog, gDogSubPosePoses[13]);
 }
 
-void EnterDogState75(struct DogObject *dog) {
+void EnterDogLessonOtherTrickBellyUpRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1f8;
     dog->mWinkKind = 4;
     StopDogMotion(dog);

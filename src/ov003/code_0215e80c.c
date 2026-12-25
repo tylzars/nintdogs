@@ -1,7 +1,7 @@
 #include "ov003/code_0215e80c.h"
 #include "main/code_02111ea4.h"
 
-void EnterDogState51(struct DogObject *dog) {
+void EnterDogLessonFailedDownLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x4d;
     dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + 0x49;
     dog->mWinkKind = 4;
@@ -11,7 +11,7 @@ void EnterDogState51(struct DogObject *dog) {
     StartDogSurroundEffect_inline(dog);
 }
 
-void EnterDogState52(struct DogObject *dog) {
+void EnterDogLessonFailedDownRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x4e;
     dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + 0x49;
     dog->mWinkKind = 4;
@@ -21,7 +21,7 @@ void EnterDogState52(struct DogObject *dog) {
     StartDogSurroundEffect_inline(dog);
 }
 
-void EnterDogState53(struct DogObject *dog) {
+void EnterDogLessonFailedLieLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1f2;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
@@ -30,7 +30,7 @@ void EnterDogState53(struct DogObject *dog) {
     StartDogSurroundEffect_inline(dog);
 }
 
-void EnterDogState54(struct DogObject *dog) {
+void EnterDogLessonFailedLieRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1f4;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
@@ -39,7 +39,7 @@ void EnterDogState54(struct DogObject *dog) {
     StartDogSurroundEffect_inline(dog);
 }
 
-void EnterDogState55(struct DogObject *dog) {
+void EnterDogLessonFailedSleepLeftA(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x6a;
     dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + 0x51;
     dog->mWinkKind = 4;
@@ -49,7 +49,7 @@ void EnterDogState55(struct DogObject *dog) {
     StartDogSurroundEffect_inline(dog);
 }
 
-void EnterDogState56(struct DogObject *dog) {
+void EnterDogLessonFailedSleepRightA(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x6b;
     dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + 0x55;
     dog->mWinkKind = 4;

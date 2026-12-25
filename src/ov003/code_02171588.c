@@ -3,49 +3,49 @@
 #include "main/code_020ea53c.h"
 #include "ov003/code_02172200.h"
 
-void UpdateDogState25(struct DogObject *dog) {
+void UpdateDogLessonLearnedSleepLeftA(struct DogObject *dog) {
     if (!UpdateDogLearnedPose_inline(dog, 9)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
 }
 
-void UpdateDogState26(struct DogObject *dog) {
+void UpdateDogLessonLearnedSleepRightA(struct DogObject *dog) {
     if (!UpdateDogLearnedPose_inline(dog, 0xa)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
 }
 
-void UpdateDogState27(struct DogObject *dog) {
+void UpdateDogLessonLearnedSleepLeftB(struct DogObject *dog) {
     if (!UpdateDogLearnedPose_inline(dog, 0xb)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
 }
 
-void UpdateDogState28(struct DogObject *dog) {
+void UpdateDogLessonLearnedSleepRightB(struct DogObject *dog) {
     if (!UpdateDogLearnedPose_inline(dog, 0xc)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
 }
 
-void UpdateDogState29(struct DogObject *dog) {
+void UpdateDogLessonLearnedBellyUpLeft(struct DogObject *dog) {
     if (!UpdateDogLearnedPose_inline(dog, 0xd)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
 }
 
-void UpdateDogState30(struct DogObject *dog) {
+void UpdateDogLessonLearnedBellyUpRight(struct DogObject *dog) {
     if (!UpdateDogLearnedPose_inline(dog, 0xe)) {
         return;
     }
     RequestDogCameraView2_inline(dog);
 }
 
-void UpdateDogState31(struct DogObject *dog) {
+void UpdateDogLessonNotYetStand(struct DogObject *dog) {
     BOOL done;
     s32 state;
 
@@ -61,7 +61,7 @@ void UpdateDogState31(struct DogObject *dog) {
     SetDogStateByTrick_inline(dog, 0);
 }
 
-void UpdateDogState32(struct DogObject *dog) {
+void UpdateDogLessonNotYetSit(struct DogObject *dog) {
     BOOL done;
     s32 state;
 
@@ -77,7 +77,7 @@ void UpdateDogState32(struct DogObject *dog) {
     SetDogStateByTrick_inline(dog, 1);
 }
 
-void UpdateDogState33(struct DogObject *dog) {
+void UpdateDogLessonNotYetSitLeft(struct DogObject *dog) {
     BOOL done;
     s32 state;
 
@@ -93,7 +93,7 @@ void UpdateDogState33(struct DogObject *dog) {
     SetDogStateByTrick_inline(dog, 2);
 }
 
-void UpdateDogState34(struct DogObject *dog) {
+void UpdateDogLessonNotYetSitRight(struct DogObject *dog) {
     BOOL done;
     s32 state;
 
@@ -109,7 +109,7 @@ void UpdateDogState34(struct DogObject *dog) {
     SetDogStateByTrick_inline(dog, 3);
 }
 
-void UpdateDogState35(struct DogObject *dog) {
+void UpdateDogLessonNotYetDown(struct DogObject *dog) {
     BOOL done;
     s32 state;
 
@@ -125,7 +125,7 @@ void UpdateDogState35(struct DogObject *dog) {
     SetDogStateByTrick_inline(dog, 4);
 }
 
-void UpdateDogState36(struct DogObject *dog) {
+void UpdateDogLessonNotYetDownLeft(struct DogObject *dog) {
     BOOL done;
     s32 state;
 
@@ -141,7 +141,7 @@ void UpdateDogState36(struct DogObject *dog) {
     SetDogStateByTrick_inline(dog, 5);
 }
 
-void UpdateDogState37(struct DogObject *dog) {
+void UpdateDogLessonNotYetDownRight(struct DogObject *dog) {
     BOOL done;
     s32 state;
 
@@ -157,7 +157,7 @@ void UpdateDogState37(struct DogObject *dog) {
     SetDogStateByTrick_inline(dog, 6);
 }
 
-void UpdateDogState38(struct DogObject *dog) {
+void UpdateDogLessonNotYetLieLeft(struct DogObject *dog) {
     BOOL done;
     s32 state;
 
@@ -173,7 +173,7 @@ void UpdateDogState38(struct DogObject *dog) {
     SetDogStateByTrick_inline(dog, 7);
 }
 
-void UpdateDogState39(struct DogObject *dog) {
+void UpdateDogLessonNotYetLieRight(struct DogObject *dog) {
     BOOL done;
     s32 state;
 
@@ -189,7 +189,7 @@ void UpdateDogState39(struct DogObject *dog) {
     SetDogStateByTrick_inline(dog, 8);
 }
 
-void UpdateDogState40(struct DogObject *dog) {
+void UpdateDogLessonNotYetSleepLeftA(struct DogObject *dog) {
     BOOL done;
     s32 state;
 
@@ -205,7 +205,7 @@ void UpdateDogState40(struct DogObject *dog) {
     SetDogStateByTrick_inline(dog, 9);
 }
 
-void UpdateDogState41(struct DogObject *dog) {
+void UpdateDogLessonNotYetSleepRightA(struct DogObject *dog) {
     BOOL done;
     s32 state;
 
@@ -221,7 +221,7 @@ void UpdateDogState41(struct DogObject *dog) {
     SetDogStateByTrick_inline(dog, 0xa);
 }
 
-void UpdateDogState42(struct DogObject *dog) {
+void UpdateDogLessonNotYetSleepLeftB(struct DogObject *dog) {
     BOOL done;
     s32 state;
 

@@ -2,4 +2,4 @@
 
 struct DogObject;
 
-void UpdateDogState15(struct DogObject *dog);
+void UpdateDogWaitAfterLearning(struct DogObject *dog);
