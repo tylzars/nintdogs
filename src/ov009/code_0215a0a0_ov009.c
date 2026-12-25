@@ -377,7 +377,7 @@ s32 RunNinlogoScreen(void) {
     running = TRUE;
     InitNinlogoScreen();
     StartWipeToClear();
-    do {
+    while (running != 0) {
         PrepareDisplayFrame();
         UpdateNinlogoScreen();
         if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
@@ -385,7 +385,7 @@ s32 RunNinlogoScreen(void) {
         }
         FinishDisplayFrame();
         RecordFrameTimes();
-    } while (running != 0);
+    }
     StartWipeToFaded();
     RunFramesUntilFaded(UpdateNinlogoScreen, NopDrawNinlogoWhileFading);
     reg_GX_POWCNT |= 0x8000;

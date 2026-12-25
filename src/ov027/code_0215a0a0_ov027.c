@@ -140,7 +140,7 @@ s32 RunCompeTextScreen(void) {
     running = TRUE;
     InitCompeTextScreen();
     StartFadeToClear(0x1e);
-    do {
+    while (running != 0) {
         PrepareDisplayFrame();
         DrawView3d(gCompeTextScreen->mView3d);
         {
@@ -158,7 +158,7 @@ s32 RunCompeTextScreen(void) {
         DC_FlushRange(textChars->mCanvas.mCharBase, textChars->mCharSize);
         UploadTextCanvas(gCompeTextScreen->mTextChars, 0, 0);
         RecordFrameTimes();
-    } while (running != 0);
+    }
     StartFadeToFadedNegative(0x3c);
     RunFramesUntilFaded(UpdateCompeTextScreen, UploadCompeText);
     ReleaseG3dManager();

@@ -71,30 +71,24 @@ void UpdateBestRecordsRankCells(struct BestRecordsScene *scene) {
 
 void UpdateBestRecordsCells(struct BestRecordsScene *scene) {
     s32 i;
-    const u8 *cellId;
 
-    cellId = gBestRecordsButtonCellIds;
     for (i = 0; i < 3; i++) {
-        SetCellShift(2, *cellId, (s16) (scene->mButtonShifts[i].mX >> 12), (s16) (scene->mButtonShifts[i].mY >> 12));
-        cellId++;
+        SetCellShift(2, gBestRecordsButtonCellIds[i], (s16) (scene->mButtonShifts[i].mX >> 12),
+                     (s16) (scene->mButtonShifts[i].mY >> 12));
     }
-    cellId = gBestRecordsCellIds;
     for (i = 0; i < 0x14; i++) {
         if ((u32) (scene->mState - BEST_RECORDS_STATE_OPEN_OBJ) <= 2) {
-            SetCellVisible(2, *cellId, TRUE);
+            SetCellVisible(2, gBestRecordsCellIds[i], TRUE);
         } else {
-            SetCellVisible(2, *cellId, FALSE);
+            SetCellVisible(2, gBestRecordsCellIds[i], FALSE);
         }
-        cellId++;
     }
-    cellId = gBestRecordsIconCellIds;
     for (i = 0; i < 4; i++) {
         if ((u32) (scene->mState - BEST_RECORDS_STATE_OPEN_OBJ) <= 2 && scene->mRowHasRecord[i] != 0) {
-            SetCellVisible(2, *cellId, TRUE);
+            SetCellVisible(2, gBestRecordsIconCellIds[i], TRUE);
         } else {
-            SetCellVisible(2, *cellId, FALSE);
+            SetCellVisible(2, gBestRecordsIconCellIds[i], FALSE);
         }
-        cellId++;
     }
     UpdateBestRecordsRankCells(scene);
 }

@@ -140,14 +140,12 @@ struct View3d *CreateRoadViewerView3d(NNSFndHeapHandle heap) {
     texAnim->mPlayMode.mSpeed = gRoadViewerTexAnimPerFrame;
     texAnim->mPlayMode.mPlayMode = 0;
     AddChildNode(groupNode, &road->mNode);
-    i = 0;
-    do {
+    for (i = 0; i < ROAD_VIEWER_BLOCK_COUNT; i = i + 1) {
         block = CreateModelObject(heap, sizeof(struct ModelObject), blockRes.mModelRes[i & 1]);
         block->mPos.z = i * ROAD_VIEWER_BLOCK_LENGTH;
         SetNodeUpdateCallback(&block->mNode, UpdateRoadViewerBlock);
         AddChildNode(groupNode, &block->mNode);
-        i = i + 1;
-    } while (i < ROAD_VIEWER_BLOCK_COUNT);
+    }
     dog = CreateModelObject(heap, sizeof(struct ModelObject), emptyRes);
     gRoadViewer->mDog = dog;
     AddChildNode(groupNode, &dog->mNode);
@@ -201,7 +199,7 @@ s32 RunRoadViewer(void) {
     running = TRUE;
     InitRoadViewer();
     StartFadeToClear(0x1e);
-    do {
+    while (running != 0) {
         PrepareDisplayFrame();
         DrawView3d(gRoadViewer->mView3d);
         if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
@@ -210,7 +208,7 @@ s32 RunRoadViewer(void) {
         FinishDisplayFrame();
         NNS_GfdDoVramTransfer();
         RecordFrameTimes();
-    } while (running != 0);
+    }
     StartFadeToFadedNegative(0x3c);
     RunFramesUntilFaded(UpdateRoadViewerWhileFading, UploadRoadViewer);
     ReleaseDogKeepArchive();

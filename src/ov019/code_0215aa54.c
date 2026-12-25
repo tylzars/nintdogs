@@ -251,7 +251,7 @@ void RunTestRoom(void) {
     running = TRUE;
     InitTestRoom();
     StartFadeToClear(0x1e);
-    do {
+    while (running != 0) {
         PrepareDisplayFrame();
         DrawView3d(gTestRoom->mView3d);
         if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
@@ -259,7 +259,7 @@ void RunTestRoom(void) {
         }
         FinishDisplayFrame();
         RecordFrameTimes();
-    } while (running != 0);
+    }
     StartFadeToFadedNegative(0x3c);
     RunFramesUntilFaded(UpdateTestRoomWhileFading, NopDrawTestRoomWhileFading);
     ReleaseG3dManager();

@@ -394,8 +394,6 @@ void func_ov006_0215f010(struct DogObject *a0) {
     struct MapToolEntry *v6;
     s32 v7;
     s32 v8;
-    s64 v9;
-    s64 v10;
     s32 v11;
     s32 v12;
     s32 v13;
@@ -412,9 +410,7 @@ void func_ov006_0215f010(struct DogObject *a0) {
             if (IsFloorDotPositive(&b0, &b12) != 0) {
                 v7 = b0.z;
                 v8 = b0.x;
-                v9 = (s64) v7 * v7;
-                v10 = (s64) v8 * v8;
-                v11 = (s32) ((v10 + 0x800) >> 12) + (s32) ((v9 + 0x800) >> 12);
+                v11 = MUL_FIXED12_ROUNDED(v8, v8) + MUL_FIXED12_ROUNDED(v7, v7);
                 if (v11 < v3) {
                     v3 = v11;
                     v1 = v6;

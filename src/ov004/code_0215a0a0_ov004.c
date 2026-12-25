@@ -283,12 +283,12 @@ static inline s32 InitWalkSpots_inline2(const s8 *used, s32 count) {
     s32 found;
 
     found = 0;
-    do {
+    while (found == 0) {
         pick = PickWalkRandomStops_inline((u16) count);
         if (used[pick] == 0) {
             found = 1;
         }
-    } while (found == 0);
+    }
     return pick;
 }
 
@@ -352,12 +352,12 @@ void InitWalkSpots(void) {
         for (k = 0; k < 2; k++) {
             chosen = 0;
             count = findCounts[i];
-            do {
+            while (chosen == 0) {
                 pick = PickWalkRandomStops_inline((u16) count);
                 if (((const s8 *) used)[pick] == 0) {
                     chosen = 1;
                 }
-            } while (chosen == 0);
+            }
             used[pick] = 1;
             (&gWalkMap->mRoute->mRoadItemSpots[i * 2])[k].mX = positions[i][pick][0];
             (&gWalkMap->mRoute->mRoadItemSpots[i * 2])[k].mY = positions[i][pick][1];
@@ -3023,7 +3023,8 @@ void EndWalkMarkStop(s32 leaveMark) {
         }
         if (slot == -1) {
             for (j = 0; j < 0x40; j++) {
-                if (((struct DogMapMark *) GetDogMapMark(dog, (s16) j))->mStrength == 0) {
+                mark = GetDogMapMark(dog, (s16) j);
+                if (mark->mStrength == 0) {
                     slot = j;
                     j = 0x40;
                 }

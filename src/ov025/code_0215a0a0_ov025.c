@@ -94,7 +94,7 @@ s32 RunSurechigaiTest(void) {
     running = TRUE;
     InitSurechigaiTest();
     StartFadeToClear(0x1e);
-    do {
+    while (running != 0) {
         PrepareDisplayFrame();
         DrawView3d(*gSurechigaiTestView3d);
         UpdateSurechigaiTestState();
@@ -104,7 +104,7 @@ s32 RunSurechigaiTest(void) {
         }
         FinishDisplayFrame();
         RecordFrameTimes();
-    } while (running != 0);
+    }
     StartFadeToFadedNegative(0x3c);
     RunFramesUntilFaded(UpdateSurechigaiTestScreen, NopSurechigaiTestUpload);
     ReleaseBlockP2p();

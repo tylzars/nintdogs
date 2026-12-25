@@ -212,7 +212,7 @@ s32 RunEventMessageScreen(void) {
     running = TRUE;
     InitEventMessageScreen();
     StartFadeToClear(0x1e);
-    do {
+    while (running != 0) {
         PrepareDisplayFrame();
         UpdateEventMessageScreen();
         if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
@@ -223,7 +223,7 @@ s32 RunEventMessageScreen(void) {
         DC_FlushRange(textChars->mCanvas.mCharBase, textChars->mCharSize);
         UploadTextCanvas(gEventMessageScreen->mTextChars, 0, 0);
         RecordFrameTimes();
-    } while (running != 0);
+    }
     StartFadeToFadedNegative(0x3c);
     RunFramesUntilFaded(UpdateEventMessageScreen, UploadEventMessageText);
     ReleaseG3dManager();
