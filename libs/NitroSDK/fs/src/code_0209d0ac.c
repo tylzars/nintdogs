@@ -25,6 +25,12 @@
 #include "main/code_020dc7dc.h"
 #include "ov000/code_0215a0a0_ov000.h"
 
+#define CONSOLE_ARCHIVE_SHOP_NORMAL 0x1d
+#define CONSOLE_ARCHIVE_SHOP_DISCOUNT 0x1e
+#define CONSOLE_ARCHIVE_SHOP_RECYCLE 0x1f
+#define CONSOLE_ARCHIVE_SHOP_REFORM 0x20
+#define CONSOLE_ARCHIVE_SHOP_KENNEL 0x21
+
 #define SHOP_STATE_GREET 0
 #define SHOP_STATE_INPUT 1
 #define SHOP_STATE_PRESSED 2
@@ -145,52 +151,52 @@ void InitShopScene(struct ShopScene *scene) {
     archiveKind = params->mShopKind;
     switch (archiveKind) {
         case SHOP_KIND_NORMAL:
-            LoadConsoleArchive(1);
-            LoadConsoleArchive(2);
-            LoadConsoleArchive(4);
-            LoadConsoleArchive(5);
-            LoadConsoleArchive(7);
-            LoadConsoleArchive(3);
-            scene->mArchiveId = 0x1d;
+            LoadConsoleArchive(CONSOLE_ARCHIVE_ICON_ITEM_TOY);
+            LoadConsoleArchive(CONSOLE_ARCHIVE_ICON_ITEM_CARE);
+            LoadConsoleArchive(CONSOLE_ARCHIVE_ICON_ITEM_SPORTS);
+            LoadConsoleArchive(CONSOLE_ARCHIVE_ICON_ITEM_ACCESSORIES);
+            LoadConsoleArchive(CONSOLE_ARCHIVE_ICON_ITEM_DUST);
+            LoadConsoleArchive(CONSOLE_ARCHIVE_ICON_ITEM_MUSIC);
+            scene->mArchiveId = CONSOLE_ARCHIVE_SHOP_NORMAL;
             break;
         case SHOP_KIND_DISCOUNT:
-            LoadConsoleArchive(1);
-            LoadConsoleArchive(2);
-            LoadConsoleArchive(4);
-            LoadConsoleArchive(5);
-            LoadConsoleArchive(7);
-            LoadConsoleArchive(3);
-            scene->mArchiveId = 0x1e;
+            LoadConsoleArchive(CONSOLE_ARCHIVE_ICON_ITEM_TOY);
+            LoadConsoleArchive(CONSOLE_ARCHIVE_ICON_ITEM_CARE);
+            LoadConsoleArchive(CONSOLE_ARCHIVE_ICON_ITEM_SPORTS);
+            LoadConsoleArchive(CONSOLE_ARCHIVE_ICON_ITEM_ACCESSORIES);
+            LoadConsoleArchive(CONSOLE_ARCHIVE_ICON_ITEM_DUST);
+            LoadConsoleArchive(CONSOLE_ARCHIVE_ICON_ITEM_MUSIC);
+            scene->mArchiveId = CONSOLE_ARCHIVE_SHOP_DISCOUNT;
             break;
         case SHOP_KIND_RECYCLE:
             group = params->mItemGroup;
             switch (group) {
                 case 0:
-                    LoadConsoleArchive(1);
+                    LoadConsoleArchive(CONSOLE_ARCHIVE_ICON_ITEM_TOY);
                     break;
                 case 1:
-                    LoadConsoleArchive(2);
+                    LoadConsoleArchive(CONSOLE_ARCHIVE_ICON_ITEM_CARE);
                     break;
                 case 2:
-                    LoadConsoleArchive(3);
+                    LoadConsoleArchive(CONSOLE_ARCHIVE_ICON_ITEM_MUSIC);
                     break;
                 case 3:
-                    LoadConsoleArchive(4);
+                    LoadConsoleArchive(CONSOLE_ARCHIVE_ICON_ITEM_SPORTS);
                     break;
                 case 4:
-                    LoadConsoleArchive(5);
+                    LoadConsoleArchive(CONSOLE_ARCHIVE_ICON_ITEM_ACCESSORIES);
                     break;
                 case 5:
-                    LoadConsoleArchive(6);
+                    LoadConsoleArchive(CONSOLE_ARCHIVE_ICON_ITEM_CLOCK);
                     break;
                 case 6:
-                    LoadConsoleArchive(7);
+                    LoadConsoleArchive(CONSOLE_ARCHIVE_ICON_ITEM_DUST);
                     break;
             }
-            scene->mArchiveId = 0x1f;
+            scene->mArchiveId = CONSOLE_ARCHIVE_SHOP_RECYCLE;
             break;
         case SHOP_KIND_REFORM:
-            scene->mArchiveId = 0x20;
+            scene->mArchiveId = CONSOLE_ARCHIVE_SHOP_REFORM;
             break;
         case SHOP_KIND_KENNEL:
             for (itemIndex = 0; itemIndex < scene->mItemCount; itemIndex++) {
@@ -198,7 +204,7 @@ void InitShopScene(struct ShopScene *scene) {
                 LoadDogIconImage(GetConsoleArchiveHeap(), (u16) scene->mItems[itemIndex].mId,
                                  scene->mItems[itemIndex].mSellPrice & 0xff, icon);
             }
-            scene->mArchiveId = 0x21;
+            scene->mArchiveId = CONSOLE_ARCHIVE_SHOP_KENNEL;
             break;
     }
     archive = scene->mArchiveId;
@@ -209,9 +215,9 @@ void InitShopScene(struct ShopScene *scene) {
     nceData = FindConsoleFile(archive, "/ht_shop_obj_00.nce.bncd");
     palette = FindConsoleFile(archive, fileNames->mObjNclrName);
     SetLayerRects(2, rects);
-    SetLayerCellLayout(2, cellLayout);
+    SetLayerCellLayout(CELL_LAYER_SUB, cellLayout);
     SetLayerLabelLayout(2, labelLayout);
-    SetLayerNceData(2, nceData);
+    SetLayerNceData(CELL_LAYER_SUB, nceData);
     SetLayerPalette(2, palette);
     LoadConsoleSubBg(archive, fileNames->mBgNclrName, fileNames->mBgNcgrName, "/ht_shopMask_bg_00.NSCR",
                      "/ht_shopScroll_bg_00.NSCR");
@@ -295,38 +301,38 @@ void InitShopScene(struct ShopScene *scene) {
             params->mGreetingShown = TRUE;
         }
     }
-    SetCellVisible(2, 0x19, FALSE);
-    SetCellVisible(2, 0x1a, FALSE);
-    SetCellVisible(2, 0x2a, FALSE);
-    SetCellVisible(2, 0x2b, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 0x19, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 0x1a, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 0x2a, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 0x2b, FALSE);
     cellKind = params->mShopKind;
     switch (cellKind) {
         case SHOP_KIND_KENNEL:
             scene->mPressCell = 0x2b;
             for (dogRow = 0; dogRow < 5; dogRow++) {
-                SetCellVisible(2, (u16) (dogRow + 0x14), FALSE);
-                SetCellVisible(2, (u16) (dogRow + 0x1b), FALSE);
-                SetCellVisible(2, (u16) (dogRow + 5), FALSE);
-                SetCellVisible(2, (u16) (dogRow + 0xf), FALSE);
-                SetCellVisible(2, (u16) (dogRow + 0x25), FALSE);
-                SetCellOffset(2, (u16) (dogRow + 0xa), 8, 0xb);
+                SetCellVisible(CELL_LAYER_SUB, (u16) (dogRow + 0x14), FALSE);
+                SetCellVisible(CELL_LAYER_SUB, (u16) (dogRow + 0x1b), FALSE);
+                SetCellVisible(CELL_LAYER_SUB, (u16) (dogRow + 5), FALSE);
+                SetCellVisible(CELL_LAYER_SUB, (u16) (dogRow + 0xf), FALSE);
+                SetCellVisible(CELL_LAYER_SUB, (u16) (dogRow + 0x25), FALSE);
+                SetCellOffset(CELL_LAYER_SUB, (u16) (dogRow + 0xa), 8, 0xb);
             }
             break;
         case SHOP_KIND_REFORM:
             scene->mPressCell = 0x2a;
             for (reformRow = 0; reformRow < 5; reformRow++) {
-                SetCellVisible(2, (u16) (reformRow + 0x14), FALSE);
-                SetCellVisible(2, (u16) (reformRow + 0x1b), FALSE);
-                SetCellVisible(2, (u16) (reformRow + 0x20), FALSE);
-                SetCellVisible(2, (u16) reformRow, FALSE);
+                SetCellVisible(CELL_LAYER_SUB, (u16) (reformRow + 0x14), FALSE);
+                SetCellVisible(CELL_LAYER_SUB, (u16) (reformRow + 0x1b), FALSE);
+                SetCellVisible(CELL_LAYER_SUB, (u16) (reformRow + 0x20), FALSE);
+                SetCellVisible(CELL_LAYER_SUB, (u16) reformRow, FALSE);
             }
             break;
         default:
             scene->mPressCell = 0x2a;
             for (itemRow = 0; itemRow < 5; itemRow++) {
-                SetCellVisible(2, (u16) (itemRow + 0x20), FALSE);
-                SetCellVisible(2, (u16) itemRow, FALSE);
-                SetCellVisible(2, (u16) (itemRow + 0x25), FALSE);
+                SetCellVisible(CELL_LAYER_SUB, (u16) (itemRow + 0x20), FALSE);
+                SetCellVisible(CELL_LAYER_SUB, (u16) itemRow, FALSE);
+                SetCellVisible(CELL_LAYER_SUB, (u16) (itemRow + 0x25), FALSE);
             }
             break;
     }
@@ -401,7 +407,7 @@ void UpdateShopSceneMain(struct ShopScene *scene) {
             }
             touchY = gTouchState.mY;
             touchX = gTouchState.mX;
-            rect = FindRectAtPoint(2, touchX, touchY);
+            rect = FindRectAtPoint(CELL_LAYER_SUB, touchX, touchY);
             row = -1;
             if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0) {
                 return;
@@ -431,9 +437,9 @@ void UpdateShopSceneMain(struct ShopScene *scene) {
             }
             slot = GetScrollListRowSlot(&scene->mList, row);
             PlayCommonSound(COMMON_SOUND_ITEM_OR_SHOWER_PICK);
-            SetCellImage(2, slot + 0x14, GetCellImage(2, 0x19));
-            SetCellOffset(2, scene->mPressCell, 0, (s16) (row * 0x30));
-            SetCellVisible(2, scene->mPressCell, TRUE);
+            SetCellImage(CELL_LAYER_SUB, slot + 0x14, GetCellImage(CELL_LAYER_SUB, 0x19));
+            SetCellOffset(CELL_LAYER_SUB, scene->mPressCell, 0, (s16) (row * 0x30));
+            SetCellVisible(CELL_LAYER_SUB, scene->mPressCell, TRUE);
             scene->mTouchX = touchX;
             scene->mTouchY = touchY;
             SetKeepTouchEnabled(FALSE);
@@ -446,7 +452,7 @@ void UpdateShopSceneMain(struct ShopScene *scene) {
             if (scene->mStateFrames <= 0xa) {
                 return;
             }
-            SetCellVisible(2, scene->mPressCell, FALSE);
+            SetCellVisible(CELL_LAYER_SUB, scene->mPressCell, FALSE);
             scene->mStateFrames = 0;
             scene->mState = SHOP_STATE_DONE;
             shopKind = params->mShopKind;
@@ -525,7 +531,7 @@ void ShopSceneBeforeTransfer(struct ShopScene *scene) {
 
     offsetY = GetScrollListOffsetY(&scene->mList);
     scrollY = -0x20 - offsetY % 0x60;
-    if (gConsole->mState == 3) {
+    if (gConsole->mState == CONSOLE_STATE_LEAVE) {
         scrollY = 0;
     }
     reg_G2S_DB_BG2OFS = 0x1ff0000 & (scrollY << 0x10);
@@ -869,10 +875,10 @@ void InitShopDetailQuantity(struct ShopDetailScene *scene, NceData *nceData, str
                            scene->mTextBoxes[3].mLabel, quantityText, 7);
     scene->mConfirmRect = 2;
     scene->mCancelRect = 3;
-    SetCellVisible(2, 4, FALSE);
-    SetCellVisible(2, 5, FALSE);
-    SetCellVisible(2, 6, FALSE);
-    SetCellVisible(2, 7, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 4, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 5, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 6, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 7, FALSE);
     shownParams = &scene->mShopParams;
     shownPrice = GetShopPrice(FindItem(shownParams->mItemKind, shownParams->mItemId), scene->mShopParams.mShopKind);
     if (scene->mShopParams.mShopKind == SHOP_KIND_RECYCLE) {
@@ -889,13 +895,13 @@ void InitShopDetailQuantity(struct ShopDetailScene *scene, NceData *nceData, str
         }
     }
     if (!canAddMore) {
-        SetCellVisible(2, 6, TRUE);
+        SetCellVisible(CELL_LAYER_SUB, 6, TRUE);
     }
     if (scene->mQuantity <= 0) {
-        SetCellVisible(2, 7, TRUE);
+        SetCellVisible(CELL_LAYER_SUB, 7, TRUE);
     }
-    SetCellVisible(2, 9, FALSE);
-    SetCellVisible(2, 0xa, FALSE);
-    SetCellVisible(2, 0xc, FALSE);
-    SetCellVisible(2, 0xd, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 9, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 0xa, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 0xc, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 0xd, FALSE);
 }

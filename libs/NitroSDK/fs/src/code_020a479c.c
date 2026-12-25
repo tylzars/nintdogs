@@ -35,19 +35,19 @@ void InitFriendListScene(struct FriendListScene *scene) {
     u16 cellIds[4];
 
     savedScroll = &scene->mSavedScroll;
-    LoadConsoleArchive(0x43);
-    rects = FindConsoleFile(0x43, "/friendList.bnbl");
-    cellLayout = FindConsoleFile(0x43, "/friendList.bncl");
-    labelLayout = FindConsoleFile(0x43, "/friendList.bnll");
-    nceData = FindConsoleFile(0x43, "/fs_friendList_obj.nce.bncd");
-    palette = FindConsoleFile(0x43, "/fs_friendList_obj.NCLR");
+    LoadConsoleArchive(CONSOLE_ARCHIVE_FRIEND_LIST);
+    rects = FindConsoleFile(CONSOLE_ARCHIVE_FRIEND_LIST, "/friendList.bnbl");
+    cellLayout = FindConsoleFile(CONSOLE_ARCHIVE_FRIEND_LIST, "/friendList.bncl");
+    labelLayout = FindConsoleFile(CONSOLE_ARCHIVE_FRIEND_LIST, "/friendList.bnll");
+    nceData = FindConsoleFile(CONSOLE_ARCHIVE_FRIEND_LIST, "/fs_friendList_obj.nce.bncd");
+    palette = FindConsoleFile(CONSOLE_ARCHIVE_FRIEND_LIST, "/fs_friendList_obj.NCLR");
     SetLayerRects(2, rects);
-    SetLayerCellLayout(2, cellLayout);
+    SetLayerCellLayout(CELL_LAYER_SUB, cellLayout);
     SetLayerLabelLayout(2, labelLayout);
-    SetLayerNceData(2, nceData);
+    SetLayerNceData(CELL_LAYER_SUB, nceData);
     SetLayerPalette(2, palette);
-    LoadConsoleSubBg(0x43, "/fs_friendList_bg.NCLR", "/fs_friendList_bg.NCGR", "/fs_friendList_scroll_bg.NSCR",
-                     "/fs_option_bg.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_FRIEND_LIST, "/fs_friendList_bg.NCLR", "/fs_friendList_bg.NCGR",
+                     "/fs_friendList_scroll_bg.NSCR", "/fs_option_bg.NSCR");
     gConsole->mTextBoxPool.mSubBgSetupKind = 4;
     gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
     ResetTextBoxes();
@@ -87,12 +87,12 @@ void InitFriendListScene(struct FriendListScene *scene) {
             scene->mRowOffsetX[row] = 0;
         }
         rowX = scene->mRowOffsetX[row];
-        SetCellOffset(2, (u16) (row + 0xd), rowX, 0);
-        SetCellOffset(2, (u16) (row + 1), rowX, 0);
-        SetCellOffset(2, (u16) (row + 7), rowX, 0);
+        SetCellOffset(CELL_LAYER_SUB, (u16) (row + 0xd), rowX, 0);
+        SetCellOffset(CELL_LAYER_SUB, (u16) (row + 1), rowX, 0);
+        SetCellOffset(CELL_LAYER_SUB, (u16) (row + 7), rowX, 0);
     }
     for (barCell = 0; barCell < 9; barCell++) {
-        SetCellOffset(2, (u16) (barCell + 0x12), 0x100, 0);
+        SetCellOffset(CELL_LAYER_SUB, (u16) (barCell + 0x12), 0x100, 0);
     }
     PlaceKeepBackSlideOut();
     StartKeepBackSlideIn();
@@ -127,7 +127,7 @@ static inline void OffsetFriendListScrollBar(s16 offsetX) {
     s32 cell;
 
     for (cell = 0; cell < 9; cell++) {
-        SetCellOffset(2, (u16) (cell + 0x12), offsetX, 0);
+        SetCellOffset(CELL_LAYER_SUB, (u16) (cell + 0x12), offsetX, 0);
     }
 }
 
@@ -186,9 +186,9 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
                     clampedX = -0x100;
                 }
                 offsetX = clampedX;
-                SetCellOffset(2, (u16) (row + 0xd), offsetX, 0);
-                SetCellOffset(2, (u16) (row + 1), offsetX, 0);
-                SetCellOffset(2, (u16) (row + 7), offsetX, 0);
+                SetCellOffset(CELL_LAYER_SUB, (u16) (row + 0xd), offsetX, 0);
+                SetCellOffset(CELL_LAYER_SUB, (u16) (row + 1), offsetX, 0);
+                SetCellOffset(CELL_LAYER_SUB, (u16) (row + 7), offsetX, 0);
                 if (offsetX == 0) {
                     isArrived = arrived;
                 } else {
@@ -217,7 +217,7 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
             if (!console->mSubTouchEnabled) {
                 return;
             }
-            rect = FindRectAtPoint(2, gTouchState.mX, gTouchState.mY);
+            rect = FindRectAtPoint(CELL_LAYER_SUB, gTouchState.mX, gTouchState.mY);
             if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0) {
                 return;
             }
@@ -239,8 +239,8 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
             if (touchedRow >= 0 && GetScrollListItemIndex(&scene->mScrollList, touchedRow) >= 0) {
                 slot = GetScrollListRowSlot(&scene->mScrollList, scene->mTouchedRow);
                 SetCellPalette(2, (u16) (slot + 6), 2);
-                SetCellOffset(2, (u16) (slot + 0xc), 2, 2);
-                SetCellOffset(2, (u16) (u32) (slot + 6), 2, 2);
+                SetCellOffset(CELL_LAYER_SUB, (u16) (slot + 0xc), 2, 2);
+                SetCellOffset(CELL_LAYER_SUB, (u16) (u32) (slot + 6), 2, 2);
                 PlayCommonSound(COMMON_SOUND_SELECT);
                 *savedScroll = scene->mScrollList.mScroll;
                 scene->mState = FRIEND_LIST_STATE_FLASH;
@@ -256,8 +256,8 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
             pressedSlot = GetScrollListRowSlot(&scene->mScrollList, scene->mTouchedRow);
             SetKeepTouchEnabled(FALSE);
             SetCellPalette(2, (u16) (pressedSlot + 6), 1);
-            SetCellOffset(2, (u16) (pressedSlot + 0xc), 0, 0);
-            SetCellOffset(2, (u16) (u32) (pressedSlot + 6), 0, 0);
+            SetCellOffset(CELL_LAYER_SUB, (u16) (pressedSlot + 0xc), 0, 0);
+            SetCellOffset(CELL_LAYER_SUB, (u16) (u32) (pressedSlot + 6), 0, 0);
             scene->mStateFrames = 0;
             scene->mState = FRIEND_LIST_STATE_PICKED;
             return;
@@ -283,9 +283,9 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
             scene->mRowOffsetX[0] -= 0x10;
             leaveX = scene->mRowOffsetX[0];
             for (row = 0; row < 6; row++) {
-                SetCellOffset(2, (u16) (row + 0xc), leaveX, 0);
-                SetCellOffset(2, (u16) row, leaveX, 0);
-                SetCellOffset(2, (u16) (row + 6), leaveX, 0);
+                SetCellOffset(CELL_LAYER_SUB, (u16) (row + 0xc), leaveX, 0);
+                SetCellOffset(CELL_LAYER_SUB, (u16) row, leaveX, 0);
+                SetCellOffset(CELL_LAYER_SUB, (u16) (row + 6), leaveX, 0);
             }
             OffsetFriendListScrollBar(-leaveX / 8);
             if (scene->mRowOffsetX[0] == -0x100) {
@@ -334,8 +334,8 @@ void FriendListSceneBeforeTransfer(struct FriendListScene *scene) {
     s32 scrollY;
     s32 blend;
 
-    if (gConsole->mState == 2) {
-        SetConsolePlanesVisible(2, 2, TRUE);
+    if (gConsole->mState == CONSOLE_STATE_MAIN) {
+        SetConsolePlanesVisible(CONSOLE_LAYER_SUB, CONSOLE_PLANE_BG1, TRUE);
         state = scene->mState;
         if (state == FRIEND_LIST_STATE_ENTER || state == FRIEND_LIST_STATE_LEAVE) {
             scrollY = scene->mBgScrollY;
@@ -354,7 +354,7 @@ void FriendListSceneBeforeTransfer(struct FriendListScene *scene) {
         }
     } else {
         scrollY = 0;
-        SetConsolePlanesVisible(2, 2, scrollY);
+        SetConsolePlanesVisible(CONSOLE_LAYER_SUB, CONSOLE_PLANE_BG1, scrollY);
         reg_GXS_DB_DISPCNT &= ~0xe000;
         reg_G2S_DB_BLDCNT = scrollY;
     }

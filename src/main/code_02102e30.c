@@ -24,12 +24,12 @@ void SetCellTransform(s32 layer, s32 cell, s32 x, s32 y, s32 scaleX, s32 scaleY,
     }
     oam = NULL;
     switch (layer) {
-        case 0:
-        case 1:
+        case CELL_LAYER_MAIN:
+        case CELL_LAYER_MAIN_KEEP:
             oam = gConsole->mMainOamBuffer;
             break;
-        case 2:
-        case 3:
+        case CELL_LAYER_SUB:
+        case CELL_LAYER_SUB_KEEP:
             oam = gConsole->mSubOamBuffer;
             break;
     }

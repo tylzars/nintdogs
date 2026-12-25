@@ -80,19 +80,19 @@ void InitTrickListScene(struct TrickListScene *scene) {
     u16 cellIds[4];
 
     params = scene->mParams;
-    LoadConsoleArchive(0x42);
-    rects = FindConsoleFile(0x42, "/trickList.bnbl");
-    cellLayout = FindConsoleFile(0x42, "/trickList.bncl");
-    labelLayout = FindConsoleFile(0x42, "/trickList.bnll");
-    nceData = FindConsoleFile(0x42, "/fs_trickList_obj.nce.bncd");
-    palette = FindConsoleFile(0x42, "/fs_trickList_obj.NCLR");
+    LoadConsoleArchive(CONSOLE_ARCHIVE_TRICK_LIST);
+    rects = FindConsoleFile(CONSOLE_ARCHIVE_TRICK_LIST, "/trickList.bnbl");
+    cellLayout = FindConsoleFile(CONSOLE_ARCHIVE_TRICK_LIST, "/trickList.bncl");
+    labelLayout = FindConsoleFile(CONSOLE_ARCHIVE_TRICK_LIST, "/trickList.bnll");
+    nceData = FindConsoleFile(CONSOLE_ARCHIVE_TRICK_LIST, "/fs_trickList_obj.nce.bncd");
+    palette = FindConsoleFile(CONSOLE_ARCHIVE_TRICK_LIST, "/fs_trickList_obj.NCLR");
     SetLayerRects(2, rects);
-    SetLayerCellLayout(2, cellLayout);
+    SetLayerCellLayout(CELL_LAYER_SUB, cellLayout);
     SetLayerLabelLayout(2, labelLayout);
-    SetLayerNceData(2, nceData);
+    SetLayerNceData(CELL_LAYER_SUB, nceData);
     SetLayerPalette(2, palette);
-    LoadConsoleSubBg(0x42, "/fs_trickList_bg.NCLR", "/fs_trickList_bg.NCGR", "/fs_trickList_mask_bg.NSCR",
-                     "/fs_trickList_scroll_bg.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_TRICK_LIST, "/fs_trickList_bg.NCLR", "/fs_trickList_bg.NCGR",
+                     "/fs_trickList_mask_bg.NSCR", "/fs_trickList_scroll_bg.NSCR");
     gConsole->mTextBoxPool.mSubBgSetupKind = 4;
     gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
     SetLayerCellPriorities(1, 1);
@@ -136,7 +136,7 @@ void InitTrickListScene(struct TrickListScene *scene) {
     }
     if (IsGuestDog((s16) params[0])) {
         for (hiddenCell = 0; hiddenCell < 6; hiddenCell++) {
-            SetCellVisible(2, (u16) (hiddenCell + 9), FALSE);
+            SetCellVisible(CELL_LAYER_SUB, (u16) (hiddenCell + 9), FALSE);
         }
         scene->mState = TRICK_LIST_STATE_VIEW_ONLY;
         messageArg = 1;
@@ -194,7 +194,7 @@ void UpdateTrickListSceneMain(struct TrickListScene *scene) {
             if (!gConsole->mSubTouchEnabled) {
                 return;
             }
-            rect = FindRectAtPoint(2, gTouchState.mX, gTouchState.mY);
+            rect = FindRectAtPoint(CELL_LAYER_SUB, gTouchState.mX, gTouchState.mY);
             if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0) {
                 return;
             }
@@ -217,8 +217,8 @@ void UpdateTrickListSceneMain(struct TrickListScene *scene) {
             if (row >= 0 && GetScrollListItemIndex(&scene->mScrollList, row) >= 0) {
                 slot = GetScrollListRowSlot(&scene->mScrollList, scene->mTouchedRow);
                 SetCellPalette(2, (u16) (slot + 0xf), 2);
-                SetCellOffset(2, (u16) (slot + 0x16), 2, 2);
-                SetCellOffset(2, (u16) (u32) (slot + 0xf), 2, 2);
+                SetCellOffset(CELL_LAYER_SUB, (u16) (slot + 0x16), 2, 2);
+                SetCellOffset(CELL_LAYER_SUB, (u16) (u32) (slot + 0xf), 2, 2);
                 PlayCommonSound(COMMON_SOUND_SELECT);
                 SetKeepTouchEnabled(FALSE);
                 scene->mState = TRICK_LIST_STATE_FLASH;
@@ -233,8 +233,8 @@ void UpdateTrickListSceneMain(struct TrickListScene *scene) {
             }
             pressedSlot = GetScrollListRowSlot(&scene->mScrollList, scene->mTouchedRow);
             SetCellPalette(2, (u16) (pressedSlot + 0xf), 1);
-            SetCellOffset(2, (u16) (pressedSlot + 0x16), 0, 0);
-            SetCellOffset(2, (u16) (u32) (pressedSlot + 0xf), 0, 0);
+            SetCellOffset(CELL_LAYER_SUB, (u16) (pressedSlot + 0x16), 0, 0);
+            SetCellOffset(CELL_LAYER_SUB, (u16) (u32) (pressedSlot + 0xf), 0, 0);
             scene->mStateFrames = 0;
             scene->mState = TRICK_LIST_STATE_ASK;
             return;

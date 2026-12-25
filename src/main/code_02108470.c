@@ -7,6 +7,7 @@
 #include "main/code_020dbb00.h"
 #include "main/code_020ee564.h"
 #include "code_02085c58.h"
+#include "main/code_020dc7dc.h"
 
 struct PanelHandlers gDogShowPointHandlers = {
     InitDogShowPoint,         AdvanceDogShowPoint,     NopSetupDogShowPointMain, NopAdvanceDogShowPointMain,
@@ -67,22 +68,22 @@ void InitDogShowPoint(struct DogShowPointScreen *screen) {
     screen->mNextBg = 0;
     screen->mBgTimer = 0;
     screen->mText.mUnk_00 = FALSE;
-    rects = FindConsoleFile(0, "/ds_point.bnbl");
-    layout = FindConsoleFile(0, "/ds_point.bncl");
-    labels = FindConsoleFile(0, "/ds_point.bnll");
-    objBank = FindConsoleFile(0, "/ds_point_obj.nce.bncd");
-    palette = FindConsoleFile(0, "/ds_point_obj.NCLR");
+    rects = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/ds_point.bnbl");
+    layout = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/ds_point.bncl");
+    labels = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/ds_point.bnll");
+    objBank = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/ds_point_obj.nce.bncd");
+    palette = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/ds_point_obj.NCLR");
     SetLayerRects(0, rects);
-    SetLayerCellLayout(0, layout);
+    SetLayerCellLayout(CELL_LAYER_MAIN, layout);
     SetLayerLabelLayout(0, labels);
-    SetLayerNceData(0, objBank);
+    SetLayerNceData(CELL_LAYER_MAIN, objBank);
     SetLayerPalette(0, palette);
     SetConsoleMessageFile(0, 0, 5);
     InitNumberDisplay(&screen->mSecondsDigits, 0, 5, 0, 2, screen->mSeconds, FALSE, 0xc);
     screen->mTextBox = FindOrCreateObjTextBox(1, objBank, layout, 4, gConsole->mObjCharOffsets[0]);
     FillObjTextBox(screen->mTextBox, 0);
-    InitSlideByOffset(&screen->mLeftSlide, 0, gDogShowPointLeftSlideCells, 0, -0x40, 0, 0x10);
-    InitSlideByOffset(&screen->mTopSlide, 0, gDogShowPointTopSlideCells, 4, 0, -0x40, 0x10);
+    InitSlideByOffset(&screen->mLeftSlide, CELL_LAYER_MAIN, gDogShowPointLeftSlideCells, 0, -0x40, 0, 0x10);
+    InitSlideByOffset(&screen->mTopSlide, CELL_LAYER_MAIN, gDogShowPointTopSlideCells, 4, 0, -0x40, 0x10);
     PlaceSlideOut(&screen->mLeftSlide);
     PlaceSlideOut(&screen->mTopSlide);
 }
@@ -125,13 +126,13 @@ void AdvanceDogShowPoint(struct DogShowPointScreen *screen) {
     screen->mBgTimer = timer - 1;
     remaining = screen->mBgTimer;
     if (remaining == 0x75) {
-        SetConsolePlanesVisible(0, 4, TRUE);
+        SetConsolePlanesVisible(CONSOLE_LAYER_MAIN, CONSOLE_PLANE_BG2, TRUE);
         return;
     }
     if (remaining != 0) {
         return;
     }
-    SetConsolePlanesVisible(0, 4, FALSE);
+    SetConsolePlanesVisible(CONSOLE_LAYER_MAIN, CONSOLE_PLANE_BG2, FALSE);
 }
 
 void NopSetupDogShowPointMain(void) {}
@@ -155,6 +156,6 @@ void AdvanceDogShowPointClose(struct DogShowPointScreen *screen) {
     if (screen->mStateFrames <= 2) {
         return;
     }
-    SetConsolePlanesVisible(0, 4, FALSE);
+    SetConsolePlanesVisible(CONSOLE_LAYER_MAIN, CONSOLE_PLANE_BG2, FALSE);
     gPanel->mCloseDone = TRUE;
 }

@@ -17,6 +17,11 @@
 #include "main/code_020d44f4.h"
 #include "main/code_020dc7dc.h"
 
+#define OWNER_ICON_STATE_INPUT 1
+#define OWNER_ICON_STATE_BUTTON_PRESS 2
+#define OWNER_ICON_STATE_ASK 3
+#define OWNER_ICON_STATE_SLIDE_OUT 4
+
 struct SceneHandlers gOwnerIconSceneHandlers = {0,
                                                 'Icon',
                                                 'OpPl',
@@ -57,18 +62,18 @@ void InitOwnerIconScene(struct OwnerIconScene *scene) {
     scene->mBlendLevel = 0;
     CopyOwnerProfile(&scene->mProfile);
     scene->mSavedChoice = -2;
-    LoadConsoleArchive(0x14);
+    LoadConsoleArchive(CONSOLE_ARCHIVE_OP_P_ICON);
     for (index = 1; index <= 8; index++) {
         LoadOwnerIconImage(GetConsoleArchiveHeap(), (s16) index, &scene->mIconImages[index - 1]);
     }
-    buttonRects = FindConsoleFile(0x14, "/ownerIcon.bnbl");
-    buttonLayout = FindConsoleFile(0x14, "/ownerIcon.bncl");
-    buttonImages = FindConsoleFile(0x14, "/fs_ownerIcon_obj.nce.bncd");
-    labelLayout = FindConsoleFile(0x14, "/ownerIcon.bnll");
-    buttonPalette = FindConsoleFile(0x14, "/fs_ownerIcon_obj.NCLR");
+    buttonRects = FindConsoleFile(CONSOLE_ARCHIVE_OP_P_ICON, "/ownerIcon.bnbl");
+    buttonLayout = FindConsoleFile(CONSOLE_ARCHIVE_OP_P_ICON, "/ownerIcon.bncl");
+    buttonImages = FindConsoleFile(CONSOLE_ARCHIVE_OP_P_ICON, "/fs_ownerIcon_obj.nce.bncd");
+    labelLayout = FindConsoleFile(CONSOLE_ARCHIVE_OP_P_ICON, "/ownerIcon.bnll");
+    buttonPalette = FindConsoleFile(CONSOLE_ARCHIVE_OP_P_ICON, "/fs_ownerIcon_obj.NCLR");
     SetLayerRects(2, buttonRects);
-    SetLayerCellLayout(2, buttonLayout);
-    SetLayerNceData(2, buttonImages);
+    SetLayerCellLayout(CELL_LAYER_SUB, buttonLayout);
+    SetLayerNceData(CELL_LAYER_SUB, buttonImages);
     SetLayerPalette(2, buttonPalette);
     ResetTextBoxes();
     for (index = 0; index < 2; index++) {
@@ -79,33 +84,34 @@ void InitOwnerIconScene(struct OwnerIconScene *scene) {
     }
     gConsole->mTextBoxPool.mSubBgSetupKind = 4;
     gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
-    LoadConsoleSubBg(0x14, "/fs_ownerIcon_bg.NCLR", "/fs_ownerIcon_bg.NCGR", "/fs_ownerIcon_bg.NSCR",
-                     "/fs_option_bg.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_OP_P_ICON, "/fs_ownerIcon_bg.NCLR", "/fs_ownerIcon_bg.NCGR",
+                     "/fs_ownerIcon_bg.NSCR", "/fs_option_bg.NSCR");
     for (index = 0; index < 8; index++) {
         QueueCellImageUpload(2, gOwnerIconCellIds[index], index + 6, scene->mIconImages[index].mCellLayout,
                              scene->mIconImages[index].mNceData, scene->mIconImages[index].mPalette, 0, 0);
     }
     for (index = 0; index < 8; index++) {
-        scene->mMarkerOffsets[index].mX = GetCellLayoutX(2, gOwnerIconSlotCellIds[index]) - GetCellLayoutX(2, 0x14);
+        scene->mMarkerOffsets[index].mX =
+            GetCellLayoutX(CELL_LAYER_SUB, gOwnerIconSlotCellIds[index]) - GetCellLayoutX(CELL_LAYER_SUB, 0x14);
         scene->mMarkerOffsets[index].mY = GetCellLayoutY(2, gOwnerIconSlotCellIds[index]) - GetCellLayoutY(2, 0x14);
     }
     for (index = 0; index < 0x15; index++) {
-        SetCellVisible(2, (u16) index, FALSE);
+        SetCellVisible(CELL_LAYER_SUB, (u16) index, FALSE);
     }
     PlaceKeepBackSlideOut();
     for (cellIndex = 0; cellIndex < 0x14; cellIndex++) {
-        SetCellVisible(2, gOwnerIconSlideCellIds[cellIndex], TRUE);
+        SetCellVisible(CELL_LAYER_SUB, gOwnerIconSlideCellIds[cellIndex], TRUE);
         SetCellShift(2, gOwnerIconSlideCellIds[cellIndex], 0, scene->mSlideY << 4 >> 0x10);
     }
     iconNo = scene->mProfile.mIconNo;
     if (iconNo >= 1 && iconNo <= 8) {
-        SetCellVisible(2, 0x14, TRUE);
+        SetCellVisible(CELL_LAYER_SUB, 0x14, TRUE);
         marker = iconNo - 1;
         SetCellShift(2, 0x14, scene->mMarkerOffsets[marker].mX,
                      (s16) (scene->mMarkerOffsets[marker].mY + FROM_FIXED12(scene->mSlideY)));
         SetCellShift(2, gOwnerIconCellIds[marker], 2, (s16) (FROM_FIXED12(scene->mSlideY) + 2));
     } else {
-        SetCellVisible(2, 0x14, FALSE);
+        SetCellVisible(CELL_LAYER_SUB, 0x14, FALSE);
     }
     PlayCommonSound(COMMON_SOUND_OWNER_ICON_OPEN);
 }
@@ -149,26 +155,26 @@ void UpdateOwnerIconSceneMain(struct OwnerIconScene *scene) {
                 arrived = FALSE;
             }
             if (arrived) {
-                scene->mNextState = 1;
+                scene->mNextState = OWNER_ICON_STATE_INPUT;
             }
             break;
         case 1:
             if (gConsole->mSubTouchEnabled) {
                 touchX = gTouchState.mX;
                 touchY = gTouchState.mY;
-                rectId = FindRectAtPoint(2, touchX, touchY);
+                rectId = FindRectAtPoint(CELL_LAYER_SUB, touchX, touchY);
                 if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) != 0) {
                     if (rectId == 0) {
-                        InitButton(&scene->mButton, 2, 0, TRUE, 4, 5, FALSE, 0, 0, 0xa, 0);
+                        InitButton(&scene->mButton, CELL_LAYER_SUB, 0, TRUE, 4, 5, FALSE, 0, 0, 0xa, 0);
                         PressButton(&scene->mButton, touchX, touchY);
                         scene->mExitButtonIndex = 0;
-                        scene->mNextState = 2;
+                        scene->mNextState = OWNER_ICON_STATE_BUTTON_PRESS;
                         PlayCommonSound(COMMON_SOUND_CONFIRM);
                     } else if (rectId == 1) {
-                        InitButton(&scene->mButton, 2, 1, TRUE, 4, 5, FALSE, 0, 0, 0xa, 0xa);
+                        InitButton(&scene->mButton, CELL_LAYER_SUB, 1, TRUE, 4, 5, FALSE, 0, 0, 0xa, 0xa);
                         PressButton(&scene->mButton, touchX, touchY);
                         scene->mExitButtonIndex = 1;
-                        scene->mNextState = 2;
+                        scene->mNextState = OWNER_ICON_STATE_BUTTON_PRESS;
                         PlayCommonSound(COMMON_SOUND_CANCEL);
                     } else {
                         for (icon = 0; icon < 8; icon++) {
@@ -186,10 +192,10 @@ void UpdateOwnerIconSceneMain(struct OwnerIconScene *scene) {
                 CopyOwnerProfile(&storedProfile);
                 if (storedProfile.mIconNo >= 9 && scene->mProfile.mIconNo < 9) {
                     OpenMessageWindow(0xb, 0x2f79, NULL, NULL, NULL);
-                    scene->mNextState = 3;
+                    scene->mNextState = OWNER_ICON_STATE_ASK;
                 } else {
                     StartSubFadeToFadedPositive(0x14);
-                    scene->mNextState = 4;
+                    scene->mNextState = OWNER_ICON_STATE_SLIDE_OUT;
                     PlayCommonSound(COMMON_SOUND_OWNER_ICON_LEAVE);
                 }
             }
@@ -202,7 +208,7 @@ void UpdateOwnerIconSceneMain(struct OwnerIconScene *scene) {
                     scene->mProfile.mIconNo = reloadedProfile.mIconNo;
                 }
                 StartSubFadeToFadedPositive(0x14);
-                scene->mNextState = 4;
+                scene->mNextState = OWNER_ICON_STATE_SLIDE_OUT;
                 PlayCommonSound(COMMON_SOUND_OWNER_ICON_LEAVE);
             }
             break;
@@ -230,18 +236,18 @@ void UpdateOwnerIconSceneMain(struct OwnerIconScene *scene) {
             break;
     }
     for (cellIndex = 0; cellIndex < 0x14; cellIndex++) {
-        SetCellVisible(2, gOwnerIconSlideCellIds[cellIndex], TRUE);
+        SetCellVisible(CELL_LAYER_SUB, gOwnerIconSlideCellIds[cellIndex], TRUE);
         SetCellShift(2, gOwnerIconSlideCellIds[cellIndex], 0, scene->mSlideY << 4 >> 0x10);
     }
     iconNo = scene->mProfile.mIconNo;
     if (iconNo >= 1 && iconNo <= 8) {
-        SetCellVisible(2, 0x14, TRUE);
+        SetCellVisible(CELL_LAYER_SUB, 0x14, TRUE);
         marker = iconNo - 1;
         SetCellShift(2, 0x14, scene->mMarkerOffsets[marker].mX,
                      (s16) (scene->mMarkerOffsets[marker].mY + FROM_FIXED12(scene->mSlideY)));
         SetCellShift(2, gOwnerIconCellIds[marker], 2, (s16) (FROM_FIXED12(scene->mSlideY) + 2));
     } else {
-        SetCellVisible(2, 0x14, FALSE);
+        SetCellVisible(CELL_LAYER_SUB, 0x14, FALSE);
     }
 }
 
@@ -250,7 +256,7 @@ void OwnerIconSceneBeforeTransfer(struct OwnerIconScene *scene) {
     s32 alpha;
     s32 windowState;
 
-    if (gConsole->mState == 1) {
+    if (gConsole->mState == CONSOLE_STATE_ENTER) {
         reg_GXS_DB_DISPCNT &= ~0x1200;
     } else {
         reg_GXS_DB_DISPCNT |= 0x1200;

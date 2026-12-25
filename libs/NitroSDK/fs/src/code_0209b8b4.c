@@ -61,7 +61,7 @@ void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
             } else if (scene->mIsCanceled) {
                 buttonCell = 5;
             }
-            SetCellVisible(2, buttonCell, FALSE);
+            SetCellVisible(CELL_LAYER_SUB, buttonCell, FALSE);
             return;
         case SHOP_DETAIL_STATE_RELEASED:
             scene->mStateFrames++;
@@ -138,7 +138,7 @@ void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
                     return;
                 case 1:
                     pressedCell = scene->mSingleItem == 0 ? !scene->mIsCanceled ? 9 : 0xc : !scene->mIsCanceled ? 2 : 5;
-                    SetCellVisible(2, pressedCell, FALSE);
+                    SetCellVisible(CELL_LAYER_SUB, pressedCell, FALSE);
                     scene->mState = SHOP_DETAIL_STATE_INPUT;
                     return;
             }

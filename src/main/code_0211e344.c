@@ -19,6 +19,14 @@
 #include "vram_transfer_queue.h"
 #include "main/code_020c7e18.h"
 
+#define OWNER_INFO_CHOICE_ICON 0
+#define OWNER_INFO_CHOICE_BIRTH 2
+#define OWNER_INFO_CHOICE_BACK (-1)
+
+#define OWNER_INFO_CHOICE_NAME 1
+#define OWNER_INFO_CHOICE_COMMENT 3
+#define OWNER_INFO_CHOICE_EDIT (-2)
+
 void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
     NNSG2dBinaryFileHeader *buttonRects;
     void *buttonLayout;
@@ -57,16 +65,16 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
     request = &scene->mRequest;
     CopyOwnerProfile(&scene->mProfile);
     scene->mRequest.mSavedChoice = -2;
-    LoadConsoleArchive(0x13);
+    LoadConsoleArchive(CONSOLE_ARCHIVE_OP_P_INFO);
     LoadOwnerIconImage(GetConsoleArchiveHeap(), scene->mProfile.mSignedIconNo, &scene->mIconImage);
-    buttonRects = FindConsoleFile(0x13, "/ownerInfo.bnbl");
-    buttonLayout = FindConsoleFile(0x13, "/ownerInfo.bncl");
-    buttonImages = FindConsoleFile(0x13, "/fs_ownerInfo_obj.nce.bncd");
-    labelLayout = FindConsoleFile(0x13, "/ownerInfo.bnll");
-    buttonPalette = FindConsoleFile(0x13, "/fs_ownerInfo_obj.NCLR");
+    buttonRects = FindConsoleFile(CONSOLE_ARCHIVE_OP_P_INFO, "/ownerInfo.bnbl");
+    buttonLayout = FindConsoleFile(CONSOLE_ARCHIVE_OP_P_INFO, "/ownerInfo.bncl");
+    buttonImages = FindConsoleFile(CONSOLE_ARCHIVE_OP_P_INFO, "/fs_ownerInfo_obj.nce.bncd");
+    labelLayout = FindConsoleFile(CONSOLE_ARCHIVE_OP_P_INFO, "/ownerInfo.bnll");
+    buttonPalette = FindConsoleFile(CONSOLE_ARCHIVE_OP_P_INFO, "/fs_ownerInfo_obj.NCLR");
     SetLayerRects(2, buttonRects);
-    SetLayerCellLayout(2, buttonLayout);
-    SetLayerNceData(2, buttonImages);
+    SetLayerCellLayout(CELL_LAYER_SUB, buttonLayout);
+    SetLayerNceData(CELL_LAYER_SUB, buttonImages);
     SetLayerPalette(2, buttonPalette);
     ResetTextBoxes();
     dogCount = 0;
@@ -149,20 +157,20 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
             scene->mButtonShiftY[row] = shiftY;
         }
     }
-    endX = GetCellLayoutX(2, 0x41);
+    endX = GetCellLayoutX(CELL_LAYER_SUB, 0x41);
     scene->mIconShiftX = TO_FIXED12(endX - GetCellLayoutX(2, 7));
     endY = GetCellLayoutY(2, 0x41);
     scene->mIconShiftY = TO_FIXED12(endY - GetCellLayoutY(2, 7));
     for (cellIndex = 0; cellIndex < 0x43; cellIndex++) {
-        SetCellVisible(2, (u16) cellIndex, FALSE);
+        SetCellVisible(CELL_LAYER_SUB, (u16) cellIndex, FALSE);
     }
     gConsole->mTextBoxPool.mSubBgSetupKind = 4;
     gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
-    LoadConsoleSubBg(0x13, "/fs_ownerInfo_bg.NCLR", "/fs_ownerInfo_bg.NCGR", "/fs_ownerInfo_bg.NSCR",
-                     "/fs_option_bg.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_OP_P_INFO, "/fs_ownerInfo_bg.NCLR", "/fs_ownerInfo_bg.NCGR",
+                     "/fs_ownerInfo_bg.NSCR", "/fs_option_bg.NSCR");
     if (gConsole->mPrevScene != SCENE_OPTION_TOP) {
         if (request->mShowInfoPage) {
-            scene->mState = 0;
+            scene->mState = OWNER_INFO_STATE_SLIDE_IN;
             scene->mSlideY = 0;
             scene->mBlendLevel = 0x10000;
             scene->mIconOffsetX = 0;
@@ -181,7 +189,7 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
             scene->mInfoBgLoaded = TRUE;
             StartSubFadeToClear(0x14);
         } else {
-            scene->mState = 6;
+            scene->mState = OWNER_INFO_STATE_EDIT;
             scene->mSlideY = 0;
             scene->mBlendLevel = 0x10000;
             scene->mIconOffsetX = scene->mIconShiftX;
@@ -195,11 +203,11 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
             scene->mEditButtonSlideX = 0x3c000;
             scene->mEditCellsSlideX = 0;
             scene->mInfoBgLoaded = FALSE;
-            LoadConsoleSubScreenMap(0x13, "fs_ownerEdit_bg.NSCR", 1);
+            LoadConsoleSubScreenMap(CONSOLE_ARCHIVE_OP_P_INFO, "fs_ownerEdit_bg.NSCR", 1);
             StartSubFadeToClear(0x14);
         }
     } else {
-        scene->mState = 0;
+        scene->mState = OWNER_INFO_STATE_SLIDE_IN;
         scene->mSlideY = 0xb4000;
         scene->mBlendLevel = 0;
         scene->mIconOffsetX = 0;
@@ -284,7 +292,7 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
     scene->mState = scene->mNextState;
     request = &scene->mRequest;
     switch (scene->mState) {
-        case 0:
+        case OWNER_INFO_STATE_SLIDE_IN:
             if (!IsSubBrightnessFadeClear()) {
                 break;
             }
@@ -322,24 +330,24 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
                 arrived = FALSE;
             }
             if (arrived) {
-                scene->mNextState = 1;
+                scene->mNextState = OWNER_INFO_STATE_EDIT_BUTTON_IN;
                 StartKeepBackSlideIn();
                 if (gConsole->mPrevScene == SCENE_OPTION_TOP) {
                     PlayCommonSound(COMMON_SOUND_OWNER_INFO_PAGE_IN);
                 }
             }
             break;
-        case 1:
+        case OWNER_INFO_STATE_EDIT_BUTTON_IN:
             scene->mEditButtonSlideX = SubtractOwnerInfoFx32(scene->mEditButtonSlideX, 0x6000);
             if (scene->mEditButtonSlideX <= 0) {
                 scene->mEditButtonSlideX = 0;
-                scene->mNextState = 2;
+                scene->mNextState = OWNER_INFO_STATE_INFO;
             }
             break;
-        case 2:
+        case OWNER_INFO_STATE_INFO:
             SetKeepTouchEnabled(TRUE);
             if (gConsole->mKeepPress == KEEP_PRESS_BACK) {
-                scene->mNextState = 3;
+                scene->mNextState = OWNER_INFO_STATE_INFO_BACK;
                 return;
             }
             if (!gConsole->mSubTouchEnabled) {
@@ -347,11 +355,11 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
             }
             firstTouchX = gTouchState.mX;
             firstTouchY = gTouchState.mY;
-            if (FindRectAtPoint(2, firstTouchX, firstTouchY) == 0) {
-                InitButton(&scene->mButton, 2, 0x20, FALSE, 0, 0, TRUE, 2, 2, 0xa, 0xa);
+            if (FindRectAtPoint(CELL_LAYER_SUB, firstTouchX, firstTouchY) == 0) {
+                InitButton(&scene->mButton, CELL_LAYER_SUB, 0x20, FALSE, 0, 0, TRUE, 2, 2, 0xa, 0xa);
                 PressButton(&scene->mButton, firstTouchX, firstTouchY);
-                scene->mChoice = -2;
-                scene->mNextState = 7;
+                scene->mChoice = OWNER_INFO_CHOICE_EDIT;
+                scene->mNextState = OWNER_INFO_STATE_BUTTON_PRESS;
                 SetKeepTouchEnabled(FALSE);
                 SetKeepTouchEnabled(FALSE);
                 PlayCommonSound(COMMON_SOUND_OWNER_INFO_EDIT_BUTTON);
@@ -362,40 +370,40 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
             }
             picked = TRUE;
             if (IsPointInOwnerInfoRect(gConsole->mLayers[2].mRects->mEntries, 5, firstTouchX, firstTouchY)) {
-                scene->mChoice = 0;
+                scene->mChoice = OWNER_INFO_CHOICE_ICON;
             } else if (IsPointInOwnerInfoRect(gConsole->mLayers[2].mRects->mEntries, 6, firstTouchX, firstTouchY)) {
-                scene->mChoice = 1;
+                scene->mChoice = OWNER_INFO_CHOICE_NAME;
             } else if (IsPointInOwnerInfoRect(gConsole->mLayers[2].mRects->mEntries, 7, firstTouchX, firstTouchY)) {
-                scene->mChoice = 2;
+                scene->mChoice = OWNER_INFO_CHOICE_BIRTH;
             } else if (IsPointInOwnerInfoRect(gConsole->mLayers[2].mRects->mEntries, 8, firstTouchX, firstTouchY)) {
-                scene->mChoice = 3;
+                scene->mChoice = OWNER_INFO_CHOICE_COMMENT;
             } else {
                 picked = FALSE;
             }
             if (!picked) {
                 break;
             }
-            if (scene->mChoice == 0) {
-                InitButton(&scene->mButton, 2, 7, FALSE, 0, 0, TRUE, 2, 2, 0xa, 0xa);
-                SetCellVisible(2, 0x42, TRUE);
+            if (scene->mChoice == OWNER_INFO_CHOICE_ICON) {
+                InitButton(&scene->mButton, CELL_LAYER_SUB, 7, FALSE, 0, 0, TRUE, 2, 2, 0xa, 0xa);
+                SetCellVisible(CELL_LAYER_SUB, 0x42, TRUE);
             } else {
-                InitButton(&scene->mButton, 2, gOwnerInfoButtonCells[scene->mChoice].mCellIds[0], TRUE, 4, 5, FALSE, 0,
-                           0, 0xa, 0xa);
+                InitButton(&scene->mButton, CELL_LAYER_SUB, gOwnerInfoButtonCells[scene->mChoice].mCellIds[0], TRUE, 4,
+                           5, FALSE, 0, 0, 0xa, 0xa);
             }
             PressButton(&scene->mButton, firstTouchX, firstTouchY);
             request->mShowInfoPage = TRUE;
-            scene->mNextState = 7;
+            scene->mNextState = OWNER_INFO_STATE_BUTTON_PRESS;
             SetKeepTouchEnabled(FALSE);
             PlayCommonSound(COMMON_SOUND_SELECT);
             break;
-        case 3:
+        case OWNER_INFO_STATE_INFO_BACK:
             if (gConsole->mKeepPressDone == KEEP_PRESS_BACK) {
-                scene->mNextState = 9;
+                scene->mNextState = OWNER_INFO_STATE_SLIDE_OUT;
                 StartKeepBackSlideOut();
                 PlayCommonSound(COMMON_SOUND_OWNER_INFO_LEAVE);
             }
             break;
-        case 4:
+        case OWNER_INFO_STATE_TO_EDIT_OUT:
             arrived = TRUE;
             if (scene->mInfoBgLoaded) {
                 scene->mBlendLevel = SubtractOwnerInfoFx32(scene->mBlendLevel, 0x2492);
@@ -403,7 +411,8 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
                     struct ScreenMapData *screenData;
 
                     scene->mBlendLevel = 0;
-                    if (NNS_G2dGetUnpackedScreenData(FindConsoleFile(0x13, "fs_ownerEdit_bg.NSCR"), &screenData) != 0) {
+                    if (NNS_G2dGetUnpackedScreenData(FindConsoleFile(CONSOLE_ARCHIVE_OP_P_INFO, "fs_ownerEdit_bg.NSCR"),
+                                                     &screenData) != 0) {
                         NNS_GfdRegisterNewVramTransferTask(0x19, 0, screenData->mData, 0x800);
                     }
                     scene->mInfoBgLoaded = FALSE;
@@ -438,10 +447,10 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
                 arrived = FALSE;
             }
             if (arrived) {
-                scene->mNextState = 5;
+                scene->mNextState = OWNER_INFO_STATE_TO_EDIT_IN;
             }
             break;
-        case 5:
+        case OWNER_INFO_STATE_TO_EDIT_IN:
             arrived = TRUE;
             scene->mBlendLevel = AddOwnerInfoFx32(scene->mBlendLevel, 0x2492);
             if (scene->mBlendLevel >= 0x10000) {
@@ -468,14 +477,14 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
                 arrived = FALSE;
             }
             if (arrived) {
-                scene->mNextState = 6;
+                scene->mNextState = OWNER_INFO_STATE_EDIT;
             }
             break;
-        case 6:
+        case OWNER_INFO_STATE_EDIT:
             SetKeepTouchEnabled(TRUE);
             if (gConsole->mKeepPress == KEEP_PRESS_BACK) {
                 PlayCommonSound(COMMON_SOUND_OWNER_EDIT_BACK);
-                scene->mNextState = 8;
+                scene->mNextState = OWNER_INFO_STATE_EDIT_BACK;
                 return;
             }
             if (!gConsole->mSubTouchEnabled) {
@@ -488,47 +497,47 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
             }
             editPicked = TRUE;
             if (IsPointInOwnerInfoRect(gConsole->mLayers[2].mRects->mEntries, 1, editTouchX, editTouchY)) {
-                scene->mChoice = 0;
+                scene->mChoice = OWNER_INFO_CHOICE_ICON;
             } else if (IsPointInOwnerInfoRect(gConsole->mLayers[2].mRects->mEntries, 2, editTouchX, editTouchY)) {
-                scene->mChoice = 1;
+                scene->mChoice = OWNER_INFO_CHOICE_NAME;
             } else if (IsPointInOwnerInfoRect(gConsole->mLayers[2].mRects->mEntries, 3, editTouchX, editTouchY)) {
-                scene->mChoice = 2;
+                scene->mChoice = OWNER_INFO_CHOICE_BIRTH;
             } else if (IsPointInOwnerInfoRect(gConsole->mLayers[2].mRects->mEntries, 4, editTouchX, editTouchY)) {
-                scene->mChoice = 3;
+                scene->mChoice = OWNER_INFO_CHOICE_COMMENT;
             } else {
                 editPicked = FALSE;
             }
             if (!editPicked) {
                 break;
             }
-            InitButton(&scene->mButton, 2, gOwnerInfoButtonCells[scene->mChoice].mCellIds[0], TRUE, 4, 5, FALSE, 0, 0,
-                       0xa, 0xa);
+            InitButton(&scene->mButton, CELL_LAYER_SUB, gOwnerInfoButtonCells[scene->mChoice].mCellIds[0], TRUE, 4, 5,
+                       FALSE, 0, 0, 0xa, 0xa);
             PressButton(&scene->mButton, editTouchX, editTouchY);
             request->mShowInfoPage = FALSE;
-            scene->mNextState = 7;
+            scene->mNextState = OWNER_INFO_STATE_BUTTON_PRESS;
             SetKeepTouchEnabled(FALSE);
             PlayCommonSound(COMMON_SOUND_SELECT);
             break;
-        case 7:
+        case OWNER_INFO_STATE_BUTTON_PRESS:
             if (UpdateButton(&scene->mButton) != NULL) {
-                if (scene->mChoice == -2) {
-                    scene->mNextState = 4;
+                if (scene->mChoice == OWNER_INFO_CHOICE_EDIT) {
+                    scene->mNextState = OWNER_INFO_STATE_TO_EDIT_OUT;
                 } else {
                     StartSubFadeToFadedPositive(0x14);
-                    scene->mNextState = 0xc;
+                    scene->mNextState = OWNER_INFO_STATE_FADE_OUT;
                 }
             }
             if (scene->mButton.mState == BUTTON_STATE_RELEASED) {
-                SetCellVisible(2, 0x42, FALSE);
+                SetCellVisible(CELL_LAYER_SUB, 0x42, FALSE);
             }
             break;
-        case 8:
+        case OWNER_INFO_STATE_EDIT_BACK:
             if (gConsole->mKeepPressDone == KEEP_PRESS_BACK) {
-                scene->mNextState = 0xb;
+                scene->mNextState = OWNER_INFO_STATE_TO_INFO_OUT;
                 SetKeepTouchEnabled(FALSE);
             }
             break;
-        case 9:
+        case OWNER_INFO_STATE_SLIDE_OUT:
             arrived = TRUE;
             scene->mSlideY = AddOwnerInfoFx32(scene->mSlideY, 0x7800);
             if (scene->mSlideY >= 0xb4000) {
@@ -573,11 +582,11 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
                 arrived = FALSE;
             }
             if (arrived) {
-                request->mSavedChoice = -1;
+                request->mSavedChoice = OWNER_INFO_CHOICE_BACK;
                 RequestConsoleScene(SCENE_OPTION_TOP);
             }
             break;
-        case 10:
+        case OWNER_INFO_STATE_TO_INFO_IN:
             arrived = TRUE;
             if (!scene->mInfoBgLoaded) {
                 scene->mBlendLevel = SubtractOwnerInfoFx32(scene->mBlendLevel, 0x2492);
@@ -585,7 +594,8 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
                     struct ScreenMapData *screenData;
 
                     scene->mBlendLevel = 0;
-                    if (NNS_G2dGetUnpackedScreenData(FindConsoleFile(0x13, "fs_ownerInfo_bg.NSCR"), &screenData) != 0) {
+                    if (NNS_G2dGetUnpackedScreenData(FindConsoleFile(CONSOLE_ARCHIVE_OP_P_INFO, "fs_ownerInfo_bg.NSCR"),
+                                                     &screenData) != 0) {
                         NNS_GfdRegisterNewVramTransferTask(0x19, 0, screenData->mData, 0x800);
                     }
                     scene->mInfoBgLoaded = TRUE;
@@ -627,10 +637,10 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
                 arrived = FALSE;
             }
             if (arrived) {
-                scene->mNextState = 2;
+                scene->mNextState = OWNER_INFO_STATE_INFO;
             }
             break;
-        case 11:
+        case OWNER_INFO_STATE_TO_INFO_OUT:
             arrived = TRUE;
             scene->mEditCellsSlideX = SubtractOwnerInfoFx32(scene->mEditCellsSlideX, 0x11111);
             if (scene->mEditCellsSlideX <= -0x100000) {
@@ -651,20 +661,20 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
                 arrived = FALSE;
             }
             if (arrived) {
-                scene->mNextState = 10;
+                scene->mNextState = OWNER_INFO_STATE_TO_INFO_IN;
                 PlayCommonSound(COMMON_SOUND_OWNER_INFO_PAGE_IN);
             }
             break;
-        case 12:
+        case OWNER_INFO_STATE_FADE_OUT:
             if (!IsSubBrightnessFadeFaded()) {
                 break;
             }
             request->mSavedChoice = scene->mChoice;
             switch (request->mSavedChoice) {
-                case 0:
+                case OWNER_INFO_CHOICE_ICON:
                     RequestConsoleScene(SCENE_OWNER_ICON);
                     break;
-                case 2:
+                case OWNER_INFO_CHOICE_BIRTH:
                     RequestConsoleScene(SCENE_OPTION_BIRTH);
                     break;
             }

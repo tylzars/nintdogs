@@ -3,6 +3,7 @@
 #include "main/code_020ff0dc.h"
 #include "main/code_02102570.h"
 #include "main/code_02103240.h"
+#include "main/code_020ed274.h"
 
 struct PanelHandlers gCountTxtPanelHandlers = {
     InitCountTxtPanel,         NopAdvanceCountTxtPanel,  NopSetupCountTxtPanelMain, NopAdvanceCountTxtPanelMain,
@@ -15,15 +16,15 @@ void InitCountTxtPanel(struct CountTxtPanel *countTxt) {
 
     countTxt->mUnk_04 = 0;
     countTxt->mUnk_00 = 0;
-    cellLayout = FindConsoleFile(0, "/count_txt.bncl");
-    nceData = FindConsoleFile(0, "/count_txt.nce.bncd");
-    paletteData = FindConsoleFile(0, "/count_txt.NCLR");
+    cellLayout = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/count_txt.bncl");
+    nceData = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/count_txt.nce.bncd");
+    paletteData = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/count_txt.NCLR");
     SetLayerRects(0, NULL);
-    SetLayerCellLayout(0, cellLayout);
-    SetLayerNceData(0, nceData);
+    SetLayerCellLayout(CELL_LAYER_MAIN, cellLayout);
+    SetLayerNceData(CELL_LAYER_MAIN, nceData);
     SetLayerPalette(0, paletteData);
-    SetCellVisible(0, 1, FALSE);
-    SetCellVisible(0, 0, TRUE);
+    SetCellVisible(CELL_LAYER_MAIN, 1, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN, 0, TRUE);
 }
 
 void NopAdvanceCountTxtPanel(void) {}
@@ -39,7 +40,7 @@ void AdvanceCountTxtPanelOpen(void) {
 }
 
 void SetupCountTxtPanelClose(void) {
-    SetCellVisible(0, 0, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN, 0, FALSE);
 }
 
 void AdvanceCountTxtPanelClose(void) {

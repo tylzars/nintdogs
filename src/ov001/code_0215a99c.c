@@ -16,15 +16,15 @@ void UpdateTrainingState(void) {
 
     gTrainingBook->mState = gTrainingBook->mNextState;
     switch (gTrainingBook->mState) {
-        case 0:
+        case TRAINING_STATE_WAIT_FADE:
             if (IsSubBrightnessFadeClear()) {
-                gTrainingBook->mNextState = 1;
+                gTrainingBook->mNextState = TRAINING_STATE_INPUT;
             }
             break;
-        case 1:
+        case TRAINING_STATE_INPUT:
             SetKeepTouchEnabled(TRUE);
             if (gConsole->mKeepPress == KEEP_PRESS_BACK) {
-                gTrainingBook->mNextState = 5;
+                gTrainingBook->mNextState = TRAINING_STATE_EXIT;
                 return;
             }
             value = -1;
@@ -34,25 +34,25 @@ void UpdateTrainingState(void) {
                 value = RectTableFindContaining(gTrainingBook->mButtonRects, x, y);
             }
             if (value == 1 && gTrainingBook->mPage > 0) {
-                gTrainingBook->mSlideDirection = 0;
+                gTrainingBook->mSlideDirection = TRAINING_TURN_PREV;
                 gTrainingBook->mPrevButtonDown = TRUE;
                 gTrainingBook->mNextPage = gTrainingBook->mPage - 1;
-                gTrainingBook->mNextState = 2;
+                gTrainingBook->mNextState = TRAINING_STATE_PICTURE_OUT;
                 PlaySound(SOUND_ARC_TRAINING_BOOK, 2);
                 SetKeepTouchEnabled(FALSE);
                 SetKeepTouchEnabled(FALSE);
             }
             if (value == 0 && gTrainingBook->mPage < gTrainingPageCounts[gTrainingBook->mCategory] - 1) {
-                gTrainingBook->mSlideDirection = 1;
+                gTrainingBook->mSlideDirection = TRAINING_TURN_NEXT;
                 gTrainingBook->mNextButtonDown = TRUE;
                 gTrainingBook->mNextPage = gTrainingBook->mPage + 1;
-                gTrainingBook->mNextState = 2;
+                gTrainingBook->mNextState = TRAINING_STATE_PICTURE_OUT;
                 PlaySound(SOUND_ARC_TRAINING_BOOK, 3);
                 SetKeepTouchEnabled(FALSE);
                 SetKeepTouchEnabled(FALSE);
             }
             break;
-        case 2:
+        case TRAINING_STATE_PICTURE_OUT:
             gTrainingBook->mTextAlpha -= 0x2aaa;
             if (gTrainingBook->mTextAlpha <= 0) {
                 gTrainingBook->mTextAlpha = 0;
@@ -61,12 +61,12 @@ void UpdateTrainingState(void) {
                     gTrainingBook->mPendingPictureId = value;
                     gTrainingBook->mPendingFrameIndex = 0;
                 }
-                gTrainingBook->mNextState = 3;
+                gTrainingBook->mNextState = TRAINING_STATE_TURN_PAGE;
             }
             break;
-        case 3:
+        case TRAINING_STATE_TURN_PAGE:
             done = TRUE;
-            if (gTrainingBook->mSlideDirection == 0) {
+            if (gTrainingBook->mSlideDirection == TRAINING_TURN_PREV) {
                 gTrainingBook->mSlideX += 0xcccc;
                 if (gTrainingBook->mSlideX >= 0x100000) {
                     gTrainingBook->mSlideX = 0x100000;
@@ -99,10 +99,10 @@ void UpdateTrainingState(void) {
                 gTrainingBook->mPage = gTrainingBook->mNextPage;
                 PrintTrainingPageText();
                 gTrainingBook->mSlideX = 0;
-                gTrainingBook->mNextState = 4;
+                gTrainingBook->mNextState = TRAINING_STATE_PICTURE_IN;
             }
             break;
-        case 4:
+        case TRAINING_STATE_PICTURE_IN:
             done = TRUE;
             gTrainingBook->mTextAlpha += 0x2aaa;
             if (gTrainingBook->mTextAlpha >= 0x10000) {
@@ -127,11 +127,11 @@ void UpdateTrainingState(void) {
                 }
             }
             if (done) {
-                gTrainingBook->mSlideDirection = -1;
-                gTrainingBook->mNextState = 1;
+                gTrainingBook->mSlideDirection = TRAINING_TURN_NONE;
+                gTrainingBook->mNextState = TRAINING_STATE_INPUT;
             }
             break;
-        case 5:
+        case TRAINING_STATE_EXIT:
             if (gConsole->mKeepPressDone == KEEP_PRESS_BACK) {
                 StartFadeToFadedPositive(30);
                 StopMusic(30);

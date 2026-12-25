@@ -63,20 +63,20 @@ void InitHotelSelectScene(struct HotelSelectScene *scene) {
     volatile u16 hotelFill;
 
     action = &scene->mHotelAction;
-    LoadConsoleArchive(0x2e);
-    LoadConsoleArchive(0x36);
-    LoadConsoleArchive(0x37);
-    rects = FindConsoleFile(0x2e, "/ht_dogHotelSelect_00.bnbl");
-    cellLayout = FindConsoleFile(0x2e, "/ht_dogHotelSelect_00.bncl");
-    labelLayout = FindConsoleFile(0x2e, "/ht_dogHotelSelect_00.bnll");
-    nceData = FindConsoleFile(0x2e, "/ht_dogHotelSelect_obj_00.nce.bncd");
-    palette = FindConsoleFile(0x2e, "/ht_dogHotelSelect_obj_00.NCLR");
+    LoadConsoleArchive(CONSOLE_ARCHIVE_HOTEL_SELECT);
+    LoadConsoleArchive(CONSOLE_ARCHIVE_HOTEL_MAINBG);
+    LoadConsoleArchive(CONSOLE_ARCHIVE_HOTEL_MAINBG_BLUR);
+    rects = FindConsoleFile(CONSOLE_ARCHIVE_HOTEL_SELECT, "/ht_dogHotelSelect_00.bnbl");
+    cellLayout = FindConsoleFile(CONSOLE_ARCHIVE_HOTEL_SELECT, "/ht_dogHotelSelect_00.bncl");
+    labelLayout = FindConsoleFile(CONSOLE_ARCHIVE_HOTEL_SELECT, "/ht_dogHotelSelect_00.bnll");
+    nceData = FindConsoleFile(CONSOLE_ARCHIVE_HOTEL_SELECT, "/ht_dogHotelSelect_obj_00.nce.bncd");
+    palette = FindConsoleFile(CONSOLE_ARCHIVE_HOTEL_SELECT, "/ht_dogHotelSelect_obj_00.NCLR");
     SetLayerRects(2, rects);
-    SetLayerCellLayout(2, cellLayout);
+    SetLayerCellLayout(CELL_LAYER_SUB, cellLayout);
     SetLayerLabelLayout(2, labelLayout);
-    SetLayerNceData(2, nceData);
+    SetLayerNceData(CELL_LAYER_SUB, nceData);
     SetLayerPalette(2, palette);
-    LoadConsoleSubBg(0x2e, "/ht_dogHotelSelect_bg_00.NCLR", "/ht_dogHotelSelect_bg_00.NCGR", "",
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_HOTEL_SELECT, "/ht_dogHotelSelect_bg_00.NCLR", "/ht_dogHotelSelect_bg_00.NCGR", "",
                      "/ht_dogHotelSelect_bg_00.NSCR");
     gConsole->mTextBoxPool.mSubBgSetupKind = 5;
     gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
@@ -109,9 +109,9 @@ void InitHotelSelectScene(struct HotelSelectScene *scene) {
                 homeX = 0x80;
             }
             homeRow = row / 2;
-            SetCellOffset(2, scene->mHomeDogCells[homeRow].mButtonCellId, homeX, 0);
-            SetCellOffset(2, scene->mHomeDogCells[homeRow].mIconCellId, homeX, 0);
-            SetCellOffset(2, scene->mHomeDogCells[homeRow].mNameCellId, homeX, 0);
+            SetCellOffset(CELL_LAYER_SUB, scene->mHomeDogCells[homeRow].mButtonCellId, homeX, 0);
+            SetCellOffset(CELL_LAYER_SUB, scene->mHomeDogCells[homeRow].mIconCellId, homeX, 0);
+            SetCellOffset(CELL_LAYER_SUB, scene->mHomeDogCells[homeRow].mNameCellId, homeX, 0);
         }
         hotelX = scene->mRowSlides[row].mOffsetX;
         if (hotelX < -0x80) {
@@ -119,19 +119,19 @@ void InitHotelSelectScene(struct HotelSelectScene *scene) {
         } else if (hotelX > 0x80) {
             hotelX = 0x80;
         }
-        SetCellOffset(2, scene->mHotelDogCells[row].mButtonCellId, hotelX, 0);
-        SetCellOffset(2, scene->mHotelDogCells[row].mIconCellId, hotelX, 0);
-        SetCellOffset(2, scene->mHotelDogCells[row].mNameCellId, hotelX, 0);
+        SetCellOffset(CELL_LAYER_SUB, scene->mHotelDogCells[row].mButtonCellId, hotelX, 0);
+        SetCellOffset(CELL_LAYER_SUB, scene->mHotelDogCells[row].mIconCellId, hotelX, 0);
+        SetCellOffset(CELL_LAYER_SUB, scene->mHotelDogCells[row].mNameCellId, hotelX, 0);
     }
     for (row = scene->mHomeDogCount; row < 3; row++) {
-        SetCellVisible(2, scene->mHomeDogCells[row].mButtonCellId, FALSE);
-        SetCellVisible(2, scene->mHomeDogCells[row].mIconCellId, FALSE);
-        SetCellVisible(2, scene->mHomeDogCells[row].mNameCellId, FALSE);
+        SetCellVisible(CELL_LAYER_SUB, scene->mHomeDogCells[row].mButtonCellId, FALSE);
+        SetCellVisible(CELL_LAYER_SUB, scene->mHomeDogCells[row].mIconCellId, FALSE);
+        SetCellVisible(CELL_LAYER_SUB, scene->mHomeDogCells[row].mNameCellId, FALSE);
     }
     for (row = scene->mHotelDogCount; row < 5; row++) {
-        SetCellVisible(2, scene->mHotelDogCells[row].mButtonCellId, FALSE);
-        SetCellVisible(2, scene->mHotelDogCells[row].mIconCellId, FALSE);
-        SetCellVisible(2, scene->mHotelDogCells[row].mNameCellId, FALSE);
+        SetCellVisible(CELL_LAYER_SUB, scene->mHotelDogCells[row].mButtonCellId, FALSE);
+        SetCellVisible(CELL_LAYER_SUB, scene->mHotelDogCells[row].mIconCellId, FALSE);
+        SetCellVisible(CELL_LAYER_SUB, scene->mHotelDogCells[row].mNameCellId, FALSE);
     }
     shownAction = *action;
     switch (shownAction) {
@@ -146,7 +146,7 @@ void InitHotelSelectScene(struct HotelSelectScene *scene) {
             SetCellPalette(2, 5, 2);
             SetCellPalette(2, 6, 2);
             SetCellPalette(2, 7, 2);
-            LoadConsoleSubScreenMap(0x2e, "/ht_dogHotelSelect_bg_01.NSCR", 2);
+            LoadConsoleSubScreenMap(CONSOLE_ARCHIVE_HOTEL_SELECT, "/ht_dogHotelSelect_bg_01.NSCR", 2);
             break;
         case HOTEL_ACTION_PICK_UP:
             scene->mPickSource = PICK_SOURCE_HOTEL;
@@ -158,7 +158,7 @@ void InitHotelSelectScene(struct HotelSelectScene *scene) {
             SetCellPalette(2, 5, 0);
             SetCellPalette(2, 6, 0);
             SetCellPalette(2, 7, 0);
-            LoadConsoleSubScreenMap(0x2e, "/ht_dogHotelSelect_bg_02.NSCR", 2);
+            LoadConsoleSubScreenMap(CONSOLE_ARCHIVE_HOTEL_SELECT, "/ht_dogHotelSelect_bg_02.NSCR", 2);
             break;
         case HOTEL_ACTION_ERASE:
             scene->mPickSource = PICK_SOURCE_BOTH;
@@ -296,7 +296,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
             if (!console->mSubTouchEnabled) {
                 return;
             }
-            rect = FindRectAtPoint(2, gTouchState.mX, gTouchState.mY);
+            rect = FindRectAtPoint(CELL_LAYER_SUB, gTouchState.mX, gTouchState.mY);
             if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0) {
                 return;
             }
@@ -515,7 +515,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
             SetCellPalette(2, 5, 0);
             SetCellPalette(2, 6, 0);
             SetCellPalette(2, 7, 0);
-            LoadConsoleSubScreenMap(0x2e, "/ht_dogHotelSelect_bg_02.NSCR", 2);
+            LoadConsoleSubScreenMap(CONSOLE_ARCHIVE_HOTEL_SELECT, "/ht_dogHotelSelect_bg_02.NSCR", 2);
             SetupHotelSelectDogs(scene);
             return;
         case HOTEL_SELECT_STATE_SAVE_WAIT:
@@ -618,8 +618,9 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
             if (!IsMainBrightnessFadeFaded()) {
                 return;
             }
-            LoadConsoleMainBg(0x37, "/ht_shopUp_bokasi_bg_04.NCLR", "/ht_shopUp_bokasi_bg_04.NCGR",
-                              "/ht_shopUp_bokasi_bg_04.NSCR", "/ht_shopUp_bokasi_bg_04.NSCR");
+            LoadConsoleMainBg(CONSOLE_ARCHIVE_HOTEL_MAINBG_BLUR, "/ht_shopUp_bokasi_bg_04.NCLR",
+                              "/ht_shopUp_bokasi_bg_04.NCGR", "/ht_shopUp_bokasi_bg_04.NSCR",
+                              "/ht_shopUp_bokasi_bg_04.NSCR");
             StartMainFadeToClear(0xa);
             showSource = scene->mPickSource;
             switch (showSource) {
@@ -652,8 +653,8 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
             if (!IsMainBrightnessFadeFaded()) {
                 return;
             }
-            LoadConsoleMainBg(0x36, "/ht_shopUp_bg_04.NCLR", "/ht_shopUp_bg_04.NCGR", "/ht_shopUp_bg_04.NSCR",
-                              "/ht_shopUp_bg_04.NSCR");
+            LoadConsoleMainBg(CONSOLE_ARCHIVE_HOTEL_MAINBG, "/ht_shopUp_bg_04.NCLR", "/ht_shopUp_bg_04.NCGR",
+                              "/ht_shopUp_bg_04.NSCR", "/ht_shopUp_bg_04.NSCR");
             StartMainFadeToClear(0xa);
             ReleaseHotelSelectDogs();
             scene->mState = HOTEL_SELECT_STATE_HIDE_DOG_WAIT;

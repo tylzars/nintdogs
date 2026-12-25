@@ -19,17 +19,17 @@ void UpdateScrollListSettle(struct ScrollList *list) {
     s32 slot;
     s32 cellIndex;
 
-    SetCellVisible(2, (u16) list->mBarLayout.mFirstCell, TRUE);
-    SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 3), TRUE);
-    SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 2), FALSE);
-    SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 5), FALSE);
+    SetCellVisible(CELL_LAYER_SUB, (u16) list->mBarLayout.mFirstCell, TRUE);
+    SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 3), TRUE);
+    SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 2), FALSE);
+    SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 5), FALSE);
     goal = list->mScrollGoal;
     if (goal == 0) {
-        SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 3), FALSE);
-        SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 5), TRUE);
+        SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 3), FALSE);
+        SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 5), TRUE);
     } else if (goal == list->mItemCount - list->mSlotCount + 2) {
-        SetCellVisible(2, (u16) list->mBarLayout.mFirstCell, FALSE);
-        SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 2), TRUE);
+        SetCellVisible(CELL_LAYER_SUB, (u16) list->mBarLayout.mFirstCell, FALSE);
+        SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 2), TRUE);
     }
     scroll = list->mScroll;
     range = list->mItemCount - list->mSlotCount + 2;
@@ -109,33 +109,33 @@ void InitScrollList(struct ScrollList *list, void (*drawRow)(s32, s32), struct S
             list->mDrawRowCallback(slot, itemIndex);
         }
     }
-    SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 1), FALSE);
-    SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 2), FALSE);
-    SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 4), FALSE);
-    SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 5), FALSE);
-    SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 8), FALSE);
-    SetCellVisible(2, (u16) list->mBarLayout.mFirstCell, TRUE);
-    SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 3), TRUE);
-    SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 2), FALSE);
-    SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 5), FALSE);
+    SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 1), FALSE);
+    SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 2), FALSE);
+    SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 4), FALSE);
+    SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 5), FALSE);
+    SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 8), FALSE);
+    SetCellVisible(CELL_LAYER_SUB, (u16) list->mBarLayout.mFirstCell, TRUE);
+    SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 3), TRUE);
+    SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 2), FALSE);
+    SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 5), FALSE);
     goal = list->mScrollGoal;
     if (goal == 0) {
-        SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 3), FALSE);
-        SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 5), TRUE);
+        SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 3), FALSE);
+        SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 5), TRUE);
     } else if (goal == list->mItemCount - list->mSlotCount + 2) {
-        SetCellVisible(2, (u16) list->mBarLayout.mFirstCell, FALSE);
-        SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 2), TRUE);
+        SetCellVisible(CELL_LAYER_SUB, (u16) list->mBarLayout.mFirstCell, FALSE);
+        SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 2), TRUE);
     }
     if (list->mItemCount <= list->mSlotCount - 2) {
         list->mState = SCROLL_LIST_STATE_FIXED;
-        SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 2), TRUE);
-        SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 5), TRUE);
-        SetCellVisible(2, (u16) list->mBarLayout.mFirstCell, FALSE);
-        SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 3), FALSE);
-        SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 7), FALSE);
+        SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 2), TRUE);
+        SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 5), TRUE);
+        SetCellVisible(CELL_LAYER_SUB, (u16) list->mBarLayout.mFirstCell, FALSE);
+        SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 3), FALSE);
+        SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 7), FALSE);
         for (hiddenSlot = list->mItemCount + 1; hiddenSlot < list->mSlotCount; hiddenSlot++) {
             for (cellIndex = 0; cellIndex < list->mRowCellCount; cellIndex++) {
-                SetCellVisible(2, (u16) (hiddenSlot + list->mRowCells[cellIndex]), FALSE);
+                SetCellVisible(CELL_LAYER_SUB, (u16) (hiddenSlot + list->mRowCells[cellIndex]), FALSE);
             }
         }
     } else {
@@ -209,11 +209,11 @@ void SetScrollListItemCount(struct ScrollList *list, s32 itemCount) {
             slotCount = list->mSlotCount;
             firstY = GetCellLayoutY(2, cell);
             for (slot = 0; slot < slotCount - 1; slot++) {
-                x = GetCellLayoutX(2, (u16) (cell + slot));
+                x = GetCellLayoutX(CELL_LAYER_SUB, (u16) (cell + slot));
                 SetCellLayoutPos(2, cell + slot, x, GetCellLayoutY(2, (u16) (cell + slot + 1)));
             }
             lastCell = cell + slotCount - 1;
-            x = GetCellLayoutX(2, (u16) lastCell);
+            x = GetCellLayoutX(CELL_LAYER_SUB, (u16) lastCell);
             SetCellLayoutPos(2, lastCell, x, firstY);
         }
         list->mTopSlot--;

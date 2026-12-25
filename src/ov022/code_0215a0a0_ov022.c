@@ -86,7 +86,7 @@ struct DisplaySettings *CreateRoadViewerDisplay(NNSFndHeapHandle heap) {
     struct DisplaySettingsDesc desc;
 
     InitDisplaySettingsDesc(&desc);
-    desc.mMainDisplayMask = 1;
+    desc.mMainDisplayMask = DISPLAY_LAYER_BG0;
     EnableMessageWindowPlanes(&desc);
     desc.mMainBgMode = 0;
     desc.mBankForBG = 0x20;

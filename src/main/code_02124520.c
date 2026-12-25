@@ -47,15 +47,15 @@ void InitBestRecordsScene(struct BestRecordsScene *scene) {
     for (i = 0; i < 4; i++) {
         scene->mRowHasRecord[i] = FALSE;
     }
-    LoadConsoleArchive(0x17);
-    rects = FindConsoleFile(0x17, "/bestRecords.bnbl");
-    cellLayout = FindConsoleFile(0x17, "/bestRecords.bncl");
-    nceData = FindConsoleFile(0x17, "/fs_bestRecords_obj.nce.bncd");
-    labelLayout = FindConsoleFile(0x17, "/bestRecords.bnll");
-    palette = FindConsoleFile(0x17, "/fs_bestRecords_obj.NCLR");
+    LoadConsoleArchive(CONSOLE_ARCHIVE_OP_REC);
+    rects = FindConsoleFile(CONSOLE_ARCHIVE_OP_REC, "/bestRecords.bnbl");
+    cellLayout = FindConsoleFile(CONSOLE_ARCHIVE_OP_REC, "/bestRecords.bncl");
+    nceData = FindConsoleFile(CONSOLE_ARCHIVE_OP_REC, "/fs_bestRecords_obj.nce.bncd");
+    labelLayout = FindConsoleFile(CONSOLE_ARCHIVE_OP_REC, "/bestRecords.bnll");
+    palette = FindConsoleFile(CONSOLE_ARCHIVE_OP_REC, "/fs_bestRecords_obj.NCLR");
     SetLayerRects(2, rects);
-    SetLayerCellLayout(2, cellLayout);
-    SetLayerNceData(2, nceData);
+    SetLayerCellLayout(CELL_LAYER_SUB, cellLayout);
+    SetLayerNceData(CELL_LAYER_SUB, nceData);
     SetLayerPalette(2, palette);
     scene->mLabelLayout = labelLayout;
     ResetTextBoxes();
@@ -65,8 +65,8 @@ void InitBestRecordsScene(struct BestRecordsScene *scene) {
     }
     gConsole->mTextBoxPool.mSubBgSetupKind = 4;
     gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
-    LoadConsoleSubBg(0x17, "/fs_bestRecords_bg.NCLR", "/fs_bestRecords_bg.NCGR", "/fs_bestRecords_bg.NSCR",
-                     "/fs_option_bg.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_OP_REC, "/fs_bestRecords_bg.NCLR", "/fs_bestRecords_bg.NCGR",
+                     "/fs_bestRecords_bg.NSCR", "/fs_option_bg.NSCR");
     scene->mTargetY = TO_FIXED12(GetCellLayoutY(2, 0x1b));
     for (i = 0; i < 3; i++) {
         scene->mButtonY[i] = TO_FIXED12(GetCellLayoutY(2, gBestRecordsButtonCellIds[i]));

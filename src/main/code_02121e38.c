@@ -53,15 +53,15 @@ void InitDogInfoScene(struct DogInfoScene *scene) {
     scene->mState = 0;
     scene->mNextState = scene->mState;
     request->mSavedChoice = -2;
-    LoadConsoleArchive(0x40);
-    buttonRects = FindConsoleFile(0x40, "/dogInfo.bnbl");
-    buttonLayout = FindConsoleFile(0x40, "/dogInfo.bncl");
-    buttonImages = FindConsoleFile(0x40, "/fs_dogInfo_obj.nce.bncd");
-    labelLayout = FindConsoleFile(0x40, "/dogInfo.bnll");
-    buttonPalette = FindConsoleFile(0x40, "/fs_dogInfo_obj.NCLR");
+    LoadConsoleArchive(CONSOLE_ARCHIVE_DOG_INFO_TOP);
+    buttonRects = FindConsoleFile(CONSOLE_ARCHIVE_DOG_INFO_TOP, "/dogInfo.bnbl");
+    buttonLayout = FindConsoleFile(CONSOLE_ARCHIVE_DOG_INFO_TOP, "/dogInfo.bncl");
+    buttonImages = FindConsoleFile(CONSOLE_ARCHIVE_DOG_INFO_TOP, "/fs_dogInfo_obj.nce.bncd");
+    labelLayout = FindConsoleFile(CONSOLE_ARCHIVE_DOG_INFO_TOP, "/dogInfo.bnll");
+    buttonPalette = FindConsoleFile(CONSOLE_ARCHIVE_DOG_INFO_TOP, "/fs_dogInfo_obj.NCLR");
     SetLayerRects(2, buttonRects);
-    SetLayerCellLayout(2, buttonLayout);
-    SetLayerNceData(2, buttonImages);
+    SetLayerCellLayout(CELL_LAYER_SUB, buttonLayout);
+    SetLayerNceData(CELL_LAYER_SUB, buttonImages);
     SetLayerPalette(2, buttonPalette);
     ResetTextBoxes();
     for (i = 0; i < 0xe; i++) {
@@ -230,11 +230,12 @@ void InitDogInfoScene(struct DogInfoScene *scene) {
     }
     gConsole->mTextBoxPool.mSubBgSetupKind = 3;
     gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
-    LoadConsoleSubBg(0x40, "/fs_dogInfo_bg.NCLR", "/fs_dogInfo_bg.NCGR", "", "/fs_dogInfo_bg.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_DOG_INFO_TOP, "/fs_dogInfo_bg.NCLR", "/fs_dogInfo_bg.NCGR", "",
+                     "/fs_dogInfo_bg.NSCR");
     if (GetDogSex(dog) == 0) {
-        SetCellVisible(2, 2, FALSE);
+        SetCellVisible(CELL_LAYER_SUB, 2, FALSE);
     } else {
-        SetCellVisible(2, 3, FALSE);
+        SetCellVisible(CELL_LAYER_SUB, 3, FALSE);
     }
     SetKeepTouchEnabled(FALSE);
 }

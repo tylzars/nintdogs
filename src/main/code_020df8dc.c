@@ -222,13 +222,13 @@ void ApplyItemListPick(struct FieldControl *field) {
     pickKind = console->mItemKind;
     pickId = console->mItemId;
     answer = console->mActionRequested;
-    if (answer == 0) {
+    if (answer == CONSOLE_ACTION_NONE) {
         return;
     }
     switch (answer) {
         default:
             return;
-        case 1:
+        case CONSOLE_ACTION_BACK:
             previousState = gItemListPrevState;
             switch (previousState) {
                 default:
@@ -245,7 +245,7 @@ void ApplyItemListPick(struct FieldControl *field) {
                     return;
             }
             break;
-        case 2:
+        case CONSOLE_ACTION_PICK_ITEM:
             GetItemCount(pickKind, pickId);
             switch (pickKind) {
                 default:
@@ -297,7 +297,7 @@ void UpdateItemListState(struct FieldControl *field) {
                     return;
                 }
                 field->mRunStep = 0;
-                gConsole->mActionRequested = 0;
+                gConsole->mActionRequested = CONSOLE_ACTION_NONE;
                 ResetItemListSelection();
                 return;
             }
@@ -333,7 +333,7 @@ void ApplyMainMenuPick(struct FieldControl *field) {
     }
     pick = console->mMainMenuChoice;
     switch (pick) {
-        case 1:
+        case MAIN_MENU_CHOICE_WALK:
             if (IsAnyDogPresent()) {
                 field->mStep = FIELD_STEP_END_FIELD;
                 field->mStateFrames = 0;
@@ -344,15 +344,15 @@ void ApplyMainMenuPick(struct FieldControl *field) {
             field->mRunStep = 1;
             OpenMessageWindow(0, 0x44e, 0, NULL, FALSE);
             return;
-        case 2:
+        case MAIN_MENU_CHOICE_OPTION:
             RequestFieldState(field, FIELD_STATE_OPTION_TOP);
             StartFieldLeave(field, FIELD_LEAVE_NONE);
             return;
-        case 3:
+        case MAIN_MENU_CHOICE_MAP:
             RequestFieldState(field, FIELD_STATE_MAP);
             StartFieldLeave(field, FIELD_LEAVE_NONE);
             return;
-        case 4:
+        case MAIN_MENU_CHOICE_NET_PLAY:
             if (!IsMacAddressSet()) {
                 field->mRunStep = 1;
                 OpenMessageWindow(2, 0xc81, 0, NULL, FALSE);
@@ -368,7 +368,7 @@ void ApplyMainMenuPick(struct FieldControl *field) {
             field->mExitCode = FIELD_EXIT_NET_PLAY;
             RequestConsoleScene(SCENE_IDLE);
             return;
-        case 5:
+        case MAIN_MENU_CHOICE_COMPE:
             if (IsAnyDogPresent()) {
                 RequestFieldState(field, FIELD_STATE_COMPE_SELECT);
                 StartFieldLeave(field, FIELD_LEAVE_NONE);

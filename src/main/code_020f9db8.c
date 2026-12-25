@@ -164,7 +164,7 @@ void UpdateDogShowScript(struct ScriptScene *script) {
             script->mWatchTimeLimit = FALSE;
         } else if ((u32) (roundKind - 1) <= 1) {
             params->mState = 5;
-            RequestPanel(3);
+            RequestPanel(PANEL_ID_TIME_UP);
             PlayTimeUpSound();
             script->mWatchTimeLimit = FALSE;
         }
@@ -356,7 +356,7 @@ void UpdateDogShowScript(struct ScriptScene *script) {
         case 0x17:
             script->mWatchTimeLimit = FALSE;
             StartScriptLine(script, 0x26);
-            RequestPanel(3);
+            RequestPanel(PANEL_ID_TIME_UP);
             PlayDogShowFreeTimeUpMusic();
             params->mState = 0x18;
             return;
@@ -380,7 +380,7 @@ void UpdateDogShowScript(struct ScriptScene *script) {
             return;
         case 0x1a:
             windows = gPanel;
-            if (windows->mPanelId != 0xa) {
+            if (windows->mPanelId != PANEL_ID_DS_JUDGE) {
                 return;
             }
             if (windows->mState != 3) {
@@ -422,16 +422,16 @@ void ShowScriptTalkKindCell(s32 soundKind) {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        SetCellVisible(2, (u16) (i + 5), FALSE);
+        SetCellVisible(CELL_LAYER_SUB, (u16) (i + 5), FALSE);
     }
     switch (soundKind) {
         default:
             return;
         case 1:
-            SetCellVisible(2, 5, TRUE);
+            SetCellVisible(CELL_LAYER_SUB, 5, TRUE);
             return;
         case 2:
-            SetCellVisible(2, 6, TRUE);
+            SetCellVisible(CELL_LAYER_SUB, 6, TRUE);
             return;
     }
 }
@@ -455,10 +455,10 @@ void InitScriptScene(struct ScriptScene *state) {
 
     manager = gConsole;
     params = &state->mScriptData;
-    if (manager->mMode == 6) {
+    if (manager->mMode == CONSOLE_MODE_DOG_SHOW) {
         manager->mObjCharOffsets[0] = 0x2000;
     }
-    LoadConsoleArchive(9);
+    LoadConsoleArchive(CONSOLE_ARCHIVE_SCRIPT);
     state->mSlideLevel = 0;
     state->mTalkKind = 0;
     state->mTimeUpBlocked = FALSE;
@@ -479,17 +479,17 @@ void InitScriptScene(struct ScriptScene *state) {
         lineChanged = TRUE;
     }
     if (lineChanged) {
-        rectFile = FindConsoleFile(9, "/script.bnbl");
-        layoutFile = FindConsoleFile(9, "/script.bncl");
-        cellFile = FindConsoleFile(9, "/script.nce.bncd");
-        paletteFile = FindConsoleFile(9, "/script.NCLR");
+        rectFile = FindConsoleFile(CONSOLE_ARCHIVE_SCRIPT, "/script.bnbl");
+        layoutFile = FindConsoleFile(CONSOLE_ARCHIVE_SCRIPT, "/script.bncl");
+        cellFile = FindConsoleFile(CONSOLE_ARCHIVE_SCRIPT, "/script.nce.bncd");
+        paletteFile = FindConsoleFile(CONSOLE_ARCHIVE_SCRIPT, "/script.NCLR");
         SetLayerRects(2, rectFile);
-        SetLayerCellLayout(2, layoutFile);
-        SetLayerNceData(2, cellFile);
+        SetLayerCellLayout(CELL_LAYER_SUB, layoutFile);
+        SetLayerNceData(CELL_LAYER_SUB, cellFile);
         SetLayerPalette(2, paletteFile);
     }
-    SetCellVisible(2, 3, FALSE);
-    SetCellVisible(2, 4, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 3, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 4, FALSE);
     ResetTextBoxes();
     cellData = GetLayerNceData(2);
     FindOrCreateObjTextBox(0, cellData, GetLayerCellLayout(2), 4, 0);
@@ -503,18 +503,18 @@ void InitScriptScene(struct ScriptScene *state) {
     if (reloadBg) {
         gConsole->mTextBoxPool.mSubBgSetupKind = 1;
         gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
-        LoadConsoleSubBg(9, "/script.NCLR", "/bg_script.NCGR", "", "/bg_script.NSCR");
+        LoadConsoleSubBg(CONSOLE_ARCHIVE_SCRIPT, "/script.NCLR", "/bg_script.NCGR", "", "/bg_script.NSCR");
     }
     objectShown = state->mTalkKind;
     for (i = 0; i < 2; i++) {
-        SetCellVisible(2, (u16) (i + 5), FALSE);
+        SetCellVisible(CELL_LAYER_SUB, (u16) (i + 5), FALSE);
     }
     switch (objectShown) {
         case 1:
-            SetCellVisible(2, 5, TRUE);
+            SetCellVisible(CELL_LAYER_SUB, 5, TRUE);
             break;
         case 2:
-            SetCellVisible(2, 6, TRUE);
+            SetCellVisible(CELL_LAYER_SUB, 6, TRUE);
             break;
     }
     InitScriptSlide(state);
@@ -577,19 +577,19 @@ void UpdateScriptSceneMain(struct ScriptScene *script) {
     UpdateScriptMessage(&script->mScript);
     mode = gConsole->mMode;
     switch (mode) {
-        case 5:
+        case CONSOLE_MODE_DISC_DOG_OR_COMPE_END:
             UpdateDcScript(script);
             return;
-        case 6:
+        case CONSOLE_MODE_DOG_SHOW:
             UpdateDogShowScript(script);
             return;
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-        case 4:
-        case 7:
-        case 8:
+        case CONSOLE_MODE_DEFAULT:
+        case CONSOLE_MODE_OPENING:
+        case CONSOLE_MODE_MESSAGE_TEST:
+        case CONSOLE_MODE_BATH:
+        case CONSOLE_MODE_PARK_OR_NET_PLAY:
+        case CONSOLE_MODE_AGILITY:
+        case CONSOLE_MODE_AGI_MAP:
         default:
             return;
     }

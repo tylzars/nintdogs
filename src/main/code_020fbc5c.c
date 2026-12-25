@@ -160,16 +160,20 @@ void LoadDcEndPlaceBg(s32 place, struct DcEndPanel *dcEnd) {
     }
     switch (storedPlace) {
         case 1:
-            LoadConsoleMainBg(0, "/dc_end.NCLR", "/dc_end_1st.NCGR", "/dc_end_1st_1.NSCR", "/dc_end_1st_2.NSCR");
+            LoadConsoleMainBg(CONSOLE_ARCHIVE_SCENE_DIR, "/dc_end.NCLR", "/dc_end_1st.NCGR", "/dc_end_1st_1.NSCR",
+                              "/dc_end_1st_2.NSCR");
             return;
         case 2:
-            LoadConsoleMainBg(0, "/dc_end.NCLR", "/dc_end_2nd.NCGR", "/dc_end_2nd_1.NSCR", "/dc_end_2nd_2.NSCR");
+            LoadConsoleMainBg(CONSOLE_ARCHIVE_SCENE_DIR, "/dc_end.NCLR", "/dc_end_2nd.NCGR", "/dc_end_2nd_1.NSCR",
+                              "/dc_end_2nd_2.NSCR");
             return;
         case 3:
-            LoadConsoleMainBg(0, "/dc_end.NCLR", "/dc_end_3rd.NCGR", "/dc_end_3rd_1.NSCR", "/dc_end_3rd_2.NSCR");
+            LoadConsoleMainBg(CONSOLE_ARCHIVE_SCENE_DIR, "/dc_end.NCLR", "/dc_end_3rd.NCGR", "/dc_end_3rd_1.NSCR",
+                              "/dc_end_3rd_2.NSCR");
             return;
         case 4:
-            LoadConsoleMainBg(0, "/dc_end.NCLR", "/dc_end_4.NCGR", "/dc_end_4.NSCR", "/dc_end_4.NSCR");
+            LoadConsoleMainBg(CONSOLE_ARCHIVE_SCENE_DIR, "/dc_end.NCLR", "/dc_end_4.NCGR", "/dc_end_4.NSCR",
+                              "/dc_end_4.NSCR");
             return;
         case 0:
         default:

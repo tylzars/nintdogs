@@ -36,8 +36,8 @@ static inline void ShowDogColorSelectDogs(void) {
             QueueCellImageUpload(2, cell, GetCellPalette(2, cell), icon->mCellLayout, icon->mNceData, icon->mPalette, 1,
                                  1);
             isFirstShown = GetDogSex(dog) == 0 ? 1 : 0;
-            SetCellVisible(2, (u16) firstCell, isFirstShown);
-            SetCellVisible(2, (u16) secondCell, isFirstShown == 0 ? TRUE : FALSE);
+            SetCellVisible(CELL_LAYER_SUB, (u16) firstCell, isFirstShown);
+            SetCellVisible(CELL_LAYER_SUB, (u16) secondCell, isFirstShown == 0 ? TRUE : FALSE);
         }
     }
 }
@@ -57,19 +57,19 @@ void InitDogColorSelectScene(struct DogColorSelectScene *scene) {
 
     params = &scene->mShopParams;
     item = FindItem(params->mItemKind, params->mItemId);
-    LoadConsoleArchive(0x2a);
-    rects = FindConsoleFile(0x2a, "/ht_shopDogColorSelect_00.bnbl");
-    cellLayout = FindConsoleFile(0x2a, "/ht_shopDogColorSelect_00.bncl");
-    nceData = FindConsoleFile(0x2a, "/ht_shop_obj_00.nce.bncd");
-    palette = FindConsoleFile(0x2a, "/ht_shop_obj_00.NCLR");
-    labelLayout = FindConsoleFile(0x2a, "/ht_shopDogColorSelect_00.bnll");
+    LoadConsoleArchive(CONSOLE_ARCHIVE_KENNEL_CHOICE);
+    rects = FindConsoleFile(CONSOLE_ARCHIVE_KENNEL_CHOICE, "/ht_shopDogColorSelect_00.bnbl");
+    cellLayout = FindConsoleFile(CONSOLE_ARCHIVE_KENNEL_CHOICE, "/ht_shopDogColorSelect_00.bncl");
+    nceData = FindConsoleFile(CONSOLE_ARCHIVE_KENNEL_CHOICE, "/ht_shop_obj_00.nce.bncd");
+    palette = FindConsoleFile(CONSOLE_ARCHIVE_KENNEL_CHOICE, "/ht_shop_obj_00.NCLR");
+    labelLayout = FindConsoleFile(CONSOLE_ARCHIVE_KENNEL_CHOICE, "/ht_shopDogColorSelect_00.bnll");
     SetLayerRects(2, rects);
-    SetLayerCellLayout(2, cellLayout);
-    SetLayerNceData(2, nceData);
+    SetLayerCellLayout(CELL_LAYER_SUB, cellLayout);
+    SetLayerNceData(CELL_LAYER_SUB, nceData);
     SetLayerPalette(2, palette);
     SetLayerLabelLayout(2, labelLayout);
-    LoadConsoleSubBg(0x2a, "/ht_shopDogColorSelect_bg_00.NCLR", "/ht_shopDogColorSelect_bg_00.NCGR", "",
-                     "/ht_shopDogColorSelect_bg_00.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_KENNEL_CHOICE, "/ht_shopDogColorSelect_bg_00.NCLR",
+                     "/ht_shopDogColorSelect_bg_00.NCGR", "", "/ht_shopDogColorSelect_bg_00.NSCR");
     gConsole->mTextBoxPool.mSubBgSetupKind = 1;
     gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
     SetConsoleMessageFile(2, 1, 8);
@@ -87,10 +87,10 @@ void InitDogColorSelectScene(struct DogColorSelectScene *scene) {
     PrintTextBox(0, labelLayout, 1, 1, CopyConsoleMessage(2, 1, item->mMessageId, 1));
     PrintTextBox(0, labelLayout, 2, 2, CopyConsoleMessage(2, 1, 0x238e, 0));
     ShowDogColorSelectDogs();
-    SetCellVisible(2, 6, FALSE);
-    SetCellVisible(2, 7, FALSE);
-    SetCellVisible(2, 8, FALSE);
-    SetCellVisible(2, 0x12, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 6, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 7, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 8, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 0x12, FALSE);
     ClearSelectedDog();
     CloseMessageWindow();
     ResetKeepButtons();
@@ -131,7 +131,7 @@ void UpdateDogColorSelectSceneMain(struct DogColorSelectScene *scene) {
             }
             touchY = gTouchState.mY;
             touchX = gTouchState.mX;
-            rect = FindRectAtPoint(2, touchX, touchY);
+            rect = FindRectAtPoint(CELL_LAYER_SUB, touchX, touchY);
             if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0) {
                 return;
             }
@@ -159,13 +159,13 @@ void UpdateDogColorSelectSceneMain(struct DogColorSelectScene *scene) {
             scene->mStateFrames = 0;
             scene->mState = 1;
             PlayCommonSound(COMMON_SOUND_DOG_SELECT);
-            SetCellVisible(2, 0x12, TRUE);
-            SetCellVisible(2, (u16) (*dogIndex + 3), FALSE);
-            SetCellVisible(2, (u16) (*dogIndex + 6), TRUE);
-            SetCellOffset(2, 0x12, gDogColorSelectPressCellX[*dogIndex], 0);
-            SetCellOffset(2, (u16) (*dogIndex + 9), 2, 2);
-            SetCellOffset(2, (u16) ((*dogIndex << 1) + 0xc), 2, 2);
-            SetCellOffset(2, (u16) ((*dogIndex << 1) + 0xd), 2, 2);
+            SetCellVisible(CELL_LAYER_SUB, 0x12, TRUE);
+            SetCellVisible(CELL_LAYER_SUB, (u16) (*dogIndex + 3), FALSE);
+            SetCellVisible(CELL_LAYER_SUB, (u16) (*dogIndex + 6), TRUE);
+            SetCellOffset(CELL_LAYER_SUB, 0x12, gDogColorSelectPressCellX[*dogIndex], 0);
+            SetCellOffset(CELL_LAYER_SUB, (u16) (*dogIndex + 9), 2, 2);
+            SetCellOffset(CELL_LAYER_SUB, (u16) ((*dogIndex << 1) + 0xc), 2, 2);
+            SetCellOffset(CELL_LAYER_SUB, (u16) ((*dogIndex << 1) + 0xd), 2, 2);
             scene->mTouchX = touchX;
             scene->mTouchY = touchY;
             SetKeepTouchEnabled(FALSE);
@@ -177,12 +177,12 @@ void UpdateDogColorSelectSceneMain(struct DogColorSelectScene *scene) {
             }
             scene->mStateFrames = 0;
             scene->mState = 2;
-            SetCellVisible(2, 0x12, FALSE);
-            SetCellVisible(2, (u16) (*dogIndex + 3), TRUE);
-            SetCellVisible(2, (u16) (*dogIndex + 6), FALSE);
-            SetCellOffset(2, (u16) (*dogIndex + 9), 0, 0);
-            SetCellOffset(2, (u16) ((*dogIndex << 1) + 0xc), 0, 0);
-            SetCellOffset(2, (u16) ((*dogIndex << 1) + 0xd), 0, 0);
+            SetCellVisible(CELL_LAYER_SUB, 0x12, FALSE);
+            SetCellVisible(CELL_LAYER_SUB, (u16) (*dogIndex + 3), TRUE);
+            SetCellVisible(CELL_LAYER_SUB, (u16) (*dogIndex + 6), FALSE);
+            SetCellOffset(CELL_LAYER_SUB, (u16) (*dogIndex + 9), 0, 0);
+            SetCellOffset(CELL_LAYER_SUB, (u16) ((*dogIndex << 1) + 0xc), 0, 0);
+            SetCellOffset(CELL_LAYER_SUB, (u16) ((*dogIndex << 1) + 0xd), 0, 0);
             return;
         case 2:
             scene->mStateFrames++;

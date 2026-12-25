@@ -55,24 +55,24 @@ void InitDogHotelTopScene(void) {
     struct HotelCountText countText;
     u16 *chars;
 
-    LoadConsoleArchive(0x2d);
-    rects = FindConsoleFile(0x2d, "/ht_dogHotelTop_00.bnbl");
-    cellLayout = FindConsoleFile(0x2d, "/ht_dogHotelTop_00.bncl");
-    labelLayout = FindConsoleFile(0x2d, "/ht_dogHotelTop_00.bnll");
-    nceData = FindConsoleFile(0x2d, "/ht_dogHotelTop_obj_00.nce.bncd");
-    palette = FindConsoleFile(0x2d, "/ht_dogHotelTop_obj_00.NCLR");
+    LoadConsoleArchive(CONSOLE_ARCHIVE_HOTEL_PORTAL);
+    rects = FindConsoleFile(CONSOLE_ARCHIVE_HOTEL_PORTAL, "/ht_dogHotelTop_00.bnbl");
+    cellLayout = FindConsoleFile(CONSOLE_ARCHIVE_HOTEL_PORTAL, "/ht_dogHotelTop_00.bncl");
+    labelLayout = FindConsoleFile(CONSOLE_ARCHIVE_HOTEL_PORTAL, "/ht_dogHotelTop_00.bnll");
+    nceData = FindConsoleFile(CONSOLE_ARCHIVE_HOTEL_PORTAL, "/ht_dogHotelTop_obj_00.nce.bncd");
+    palette = FindConsoleFile(CONSOLE_ARCHIVE_HOTEL_PORTAL, "/ht_dogHotelTop_obj_00.NCLR");
     SetLayerRects(2, rects);
-    SetLayerCellLayout(2, cellLayout);
+    SetLayerCellLayout(CELL_LAYER_SUB, cellLayout);
     SetLayerLabelLayout(2, labelLayout);
-    SetLayerNceData(2, nceData);
+    SetLayerNceData(CELL_LAYER_SUB, nceData);
     SetLayerPalette(2, palette);
-    LoadConsoleSubBg(0x2d, "/ht_dogHotelTop_bg_00.NCLR", "/ht_dogHotelTop_bg_00.NCGR", "",
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_HOTEL_PORTAL, "/ht_dogHotelTop_bg_00.NCLR", "/ht_dogHotelTop_bg_00.NCGR", "",
                      "/ht_dogHotelTop_bg_00.NSCR");
     gConsole->mTextBoxPool.mSubBgSetupKind = 5;
     gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
-    LoadConsoleArchive(0x36);
-    LoadConsoleMainBg(0x36, "/ht_shopUp_bg_04.NCLR", "/ht_shopUp_bg_04.NCGR", "/ht_shopUp_bg_04.NSCR",
-                      "/ht_shopUp_bg_04.NSCR");
+    LoadConsoleArchive(CONSOLE_ARCHIVE_HOTEL_MAINBG);
+    LoadConsoleMainBg(CONSOLE_ARCHIVE_HOTEL_MAINBG, "/ht_shopUp_bg_04.NCLR", "/ht_shopUp_bg_04.NCGR",
+                      "/ht_shopUp_bg_04.NSCR", "/ht_shopUp_bg_04.NSCR");
     SetConsoleMessageFile(2, 1, 8);
     ResetTextBoxes();
     text = GetMessageTextById(gMessageFiles->mMessages[8], 0x251d, 0);
@@ -95,14 +95,14 @@ void InitDogHotelTopScene(void) {
     for (cellIndex = 0; cellIndex < 4; cellIndex++) {
         SetCellBlend(2, (u16) cellIndex, 1);
     }
-    SetCellVisible(2, 0, FALSE);
-    SetCellVisible(2, 1, FALSE);
-    SetCellVisible(2, 2, FALSE);
-    SetCellVisible(2, 3, FALSE);
-    SetCellVisible(2, 4, FALSE);
-    SetCellVisible(2, 5, FALSE);
-    SetCellVisible(2, 6, FALSE);
-    SetCellVisible(2, 7, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 0, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 1, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 2, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 3, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 4, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 5, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 6, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 7, FALSE);
     ResetKeepButtons();
     SetKeepTouchEnabled(FALSE);
     gConsole->mLayers[0].mBgImage.mBgCntLow2 = 3;
@@ -151,7 +151,7 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
             }
             touchX = gTouchState.mX;
             touchY = gTouchState.mY;
-            rect = FindRectAtPoint(2, touchX, touchY);
+            rect = FindRectAtPoint(CELL_LAYER_SUB, touchX, touchY);
             if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) != 0) {
                 switch (rect) {
                     case 0:
@@ -159,7 +159,7 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
                             scene->mIsRefused = TRUE;
                             OpenMessageWindow(8, 0x2520, 0, NULL, FALSE);
                         }
-                        SetCellVisible(2, 4, TRUE);
+                        SetCellVisible(CELL_LAYER_SUB, 4, TRUE);
                         *choice = HOTEL_ACTION_SWAP;
                         break;
                     case 1:
@@ -170,7 +170,7 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
                             scene->mIsRefused = TRUE;
                             OpenMessageWindow(8, 0x251f, 0, NULL, FALSE);
                         }
-                        SetCellVisible(2, 5, TRUE);
+                        SetCellVisible(CELL_LAYER_SUB, 5, TRUE);
                         *choice = HOTEL_ACTION_BOARD;
                         break;
                     case 2:
@@ -181,7 +181,7 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
                             scene->mIsRefused = TRUE;
                             OpenMessageWindow(8, 0x2521, 0, NULL, FALSE);
                         }
-                        SetCellVisible(2, 6, TRUE);
+                        SetCellVisible(CELL_LAYER_SUB, 6, TRUE);
                         *choice = HOTEL_ACTION_PICK_UP;
                         break;
                     case 3:
@@ -189,7 +189,7 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
                             scene->mIsRefused = TRUE;
                             OpenMessageWindow(8, 0x2522, 0, NULL, FALSE);
                         }
-                        SetCellVisible(2, 7, TRUE);
+                        SetCellVisible(CELL_LAYER_SUB, 7, TRUE);
                         *choice = HOTEL_ACTION_ERASE;
                         break;
                 }
@@ -208,10 +208,10 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
             if (scene->mStateFrames <= 0xa) {
                 return;
             }
-            SetCellVisible(2, 4, FALSE);
-            SetCellVisible(2, 5, FALSE);
-            SetCellVisible(2, 6, FALSE);
-            SetCellVisible(2, 7, FALSE);
+            SetCellVisible(CELL_LAYER_SUB, 4, FALSE);
+            SetCellVisible(CELL_LAYER_SUB, 5, FALSE);
+            SetCellVisible(CELL_LAYER_SUB, 6, FALSE);
+            SetCellVisible(CELL_LAYER_SUB, 7, FALSE);
             scene->mStateFrames = 0;
             scene->mState = DOG_HOTEL_TOP_STATE_CHOICE_WAIT;
             return;
@@ -298,7 +298,7 @@ void UpdateDogHotelTopSceneEnter(struct DogHotelTopScene *scene) {
             return;
         }
     }
-    SetCellVisible(2, 2, TRUE);
+    SetCellVisible(CELL_LAYER_SUB, 2, TRUE);
     RequestCircleWipeEnd();
     state = scene->mState;
     switch (state) {
@@ -309,7 +309,7 @@ void UpdateDogHotelTopSceneEnter(struct DogHotelTopScene *scene) {
             }
             SetCellBlend(2, 2, 0);
             SetCellBlend(2, 1, 1);
-            SetCellVisible(2, 1, TRUE);
+            SetCellVisible(CELL_LAYER_SUB, 1, TRUE);
             scene->mFadeFrames = 0;
             scene->mState = DOG_HOTEL_TOP_STATE_FADE_CELL_1;
             break;
@@ -321,8 +321,8 @@ void UpdateDogHotelTopSceneEnter(struct DogHotelTopScene *scene) {
             SetCellBlend(2, 1, 0);
             SetCellBlend(2, 0, 1);
             SetCellBlend(2, 3, 1);
-            SetCellVisible(2, 0, TRUE);
-            SetCellVisible(2, 3, TRUE);
+            SetCellVisible(CELL_LAYER_SUB, 0, TRUE);
+            SetCellVisible(CELL_LAYER_SUB, 3, TRUE);
             scene->mFadeFrames = 0;
             scene->mState = DOG_HOTEL_TOP_STATE_FADE_CELLS_0_3;
             break;
@@ -331,7 +331,7 @@ void UpdateDogHotelTopSceneEnter(struct DogHotelTopScene *scene) {
             if (scene->mFadeFrames > 0x10) {
                 SetCellBlend(2, 0, 0);
                 SetCellBlend(2, 3, 0);
-                SetCellOffset(2, 3, 0, 0);
+                SetCellOffset(CELL_LAYER_SUB, 3, 0, 0);
                 scene->mFadeFrames = 0;
                 scene->mState = DOG_HOTEL_TOP_STATE_INPUT;
                 FinishConsoleSceneEnter();
@@ -340,7 +340,7 @@ void UpdateDogHotelTopSceneEnter(struct DogHotelTopScene *scene) {
             slideX = scene->mSlideX;
             if (slideX < 0) {
                 scene->mSlideX = slideX + 4;
-                SetCellOffset(2, 3, (s16) scene->mSlideX, 0);
+                SetCellOffset(CELL_LAYER_SUB, 3, (s16) scene->mSlideX, 0);
             }
             break;
     }

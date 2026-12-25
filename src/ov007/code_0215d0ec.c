@@ -37,12 +37,12 @@ struct DisplaySettings *CreateRelayDisplay(NNSFndHeapHandle heap) {
     struct DisplaySettingsDesc params;
 
     InitDisplaySettingsDesc(&params);
-    params.mMainDisplayMask = 0x15;
+    params.mMainDisplayMask = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_OBJ;
     params.mDispMode = 1;
     params.mMainBgMode = 0;
     params.mBg0As = 1;
     EnableMessageWindowPlanes(&params);
-    params.mSubDisplayMask = 0x12;
+    params.mSubDisplayMask = DISPLAY_LAYER_BG1 | DISPLAY_LAYER_OBJ;
     params.mSubBgMode = 0;
     params.mBankForTex = 3;
     params.mBankForTexPltt = 0x10;

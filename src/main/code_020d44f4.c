@@ -220,8 +220,8 @@ void InitMessageWindow(void *heap) {
 }
 
 void EnableMessageWindowPlanes(struct DisplaySettingsDesc *displayParams) {
-    displayParams->mMainDisplayMask |= 8;
-    displayParams->mSubDisplayMask |= 1;
+    displayParams->mMainDisplayMask |= DISPLAY_LAYER_BG3;
+    displayParams->mSubDisplayMask |= DISPLAY_LAYER_BG0;
 }
 
 void SetMessageWindowBgs(struct DisplaySettings *display) {

@@ -46,7 +46,7 @@ void InitSurechigaiTest(void) {
     gSurechigaiTestRecvData = recvData;
     InitBlockP2p(heap, recvData, SURECHIGAI_TEST_DATA_SIZE);
     InitDisplaySettingsDesc(&displayParams);
-    displayParams.mMainDisplayMask = 1;
+    displayParams.mMainDisplayMask = DISPLAY_LAYER_BG0;
     displayParams.mDispMode = 1;
     displayParams.mBg0As = 1;
     displayParams.mMainBgMode = 0;

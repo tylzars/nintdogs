@@ -157,7 +157,7 @@ void UpdateDogShowModeWork(struct DogShowModeWork *work) {
             }
             return;
         case DOG_SHOW_STATE_WAIT_PANEL:
-            if (gPanel->mPanelId != 9) {
+            if (gPanel->mPanelId != PANEL_ID_DS_POINT) {
                 return;
             }
             work->mState = DOG_SHOW_STATE_ROUND;

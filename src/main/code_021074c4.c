@@ -6,10 +6,10 @@
 
 void SetupHomeClockSceneMain(struct HomeClockScene *frames) {
     frames->mStateFrames = 0;
-    if (gConsole->mMode != 3) {
+    if (gConsole->mMode != CONSOLE_MODE_BATH) {
         return;
     }
-    RequestPanel(8);
+    RequestPanel(PANEL_ID_SHOWER_MODE);
 }
 
 void NopUpdateHomeClockSceneMain(void) {}

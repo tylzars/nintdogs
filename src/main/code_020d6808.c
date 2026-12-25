@@ -770,101 +770,101 @@ s32 LoadField(void *args) {
     sceneKind = sceneSetup->mMode;
     switch (sceneKind) {
         case FIELD_MODE_KENNEL_INTRO:
-            CreateConsole(1, heap);
+            CreateConsole(CONSOLE_MODE_OPENING, heap);
             break;
         case FIELD_MODE_DISC_DOG_COMPE:
-            CreateConsole(5, heap);
+            CreateConsole(CONSOLE_MODE_DISC_DOG_OR_COMPE_END, heap);
             RequestScriptScene(7);
             break;
         case FIELD_MODE_AGILITY:
             if (gFieldWork->mCompeClass == CONTEST_CLASS_NONE) {
-                CreateConsole(8, heap);
+                CreateConsole(CONSOLE_MODE_AGI_MAP, heap);
                 ResetKeepButtons();
                 RequestAgiMapScene();
             } else {
-                CreateConsole(7, heap);
+                CreateConsole(CONSOLE_MODE_AGILITY, heap);
                 RequestScriptScene(0x10);
                 gConsole->mKeep.mBackButtonBlocked = TRUE;
             }
             break;
         case FIELD_MODE_DOG_SHOW:
-            CreateConsole(6, heap);
+            CreateConsole(CONSOLE_MODE_DOG_SHOW, heap);
             RequestScriptScene(0x13);
             break;
         case FIELD_MODE_COMPE_LOGO:
             CreateCompeLogo(heap, sceneSetup->mCompeKind, gFieldWork->mCompeClass);
             break;
         case FIELD_MODE_COMPE_END:
-            CreateConsole(5, heap);
+            CreateConsole(CONSOLE_MODE_DISC_DOG_OR_COMPE_END, heap);
             RequestScriptScene(0xf);
             break;
         case FIELD_MODE_DOG_SELECT:
-            CreateConsole(0, heap);
+            CreateConsole(CONSOLE_MODE_DEFAULT, heap);
             RequestDogSelectScene();
             ResetKeepButtons();
             break;
         case FIELD_MODE_NET_CONNECT:
-            CreateConsole(0, heap);
+            CreateConsole(CONSOLE_MODE_DEFAULT, heap);
             RequestWallpaperScene();
             gConsole->mKeep.mBackButtonBlocked = TRUE;
             break;
         case FIELD_MODE_BATH:
-            CreateConsole(3, heap);
+            CreateConsole(CONSOLE_MODE_BATH, heap);
             ConsoleRequestHomeClockScene();
             ResetKeepButtons();
             break;
         case FIELD_MODE_BRUSHING:
-            CreateConsole(0xc, heap);
+            CreateConsole(CONSOLE_MODE_BRUSHING, heap);
             BrushingRequestHomeClockScene();
             ResetKeepButtons();
             break;
         case FIELD_MODE_WALK:
-            CreateConsole(0xf, heap);
+            CreateConsole(CONSOLE_MODE_WALK, heap);
             break;
         case FIELD_MODE_WALK_MEET:
-            CreateConsole(0xb, heap);
+            CreateConsole(CONSOLE_MODE_WALK_MEET, heap);
             ResetKeepButtons();
             gConsole->mKeep.mBackButtonBlocked = TRUE;
             PlaceKeepBackSlideOut();
             break;
         case FIELD_MODE_WALK_PARK:
         case FIELD_MODE_NET_PLAY:
-            CreateConsole(4, heap);
+            CreateConsole(CONSOLE_MODE_PARK_OR_NET_PLAY, heap);
             RequestHomeScene();
             break;
         case FIELD_MODE_KENNEL_HOME:
-            CreateConsole(0xe, heap);
+            CreateConsole(CONSOLE_MODE_KENNEL_HOME, heap);
             RequestHomeScene();
             break;
         case FIELD_MODE_KENNEL:
-            CreateConsole(0xa, heap);
+            CreateConsole(CONSOLE_MODE_KENNEL, heap);
             RequestKennelTopScene();
             break;
         case FIELD_MODE_DOG_HOTEL:
-            CreateConsole(9, heap);
+            CreateConsole(CONSOLE_MODE_SHOP_OR_HOTEL, heap);
             RequestDogHotelTopScene();
             break;
         case FIELD_MODE_HOME:
-            CreateConsole(0, heap);
+            CreateConsole(CONSOLE_MODE_DEFAULT, heap);
             break;
         case FIELD_MODE_EVENT_DOG:
-            CreateConsole(0, heap);
+            CreateConsole(CONSOLE_MODE_DEFAULT, heap);
             RequestWallpaperScene();
             gConsole->mKeep.mBackButtonBlocked = TRUE;
             gConsole->mKeep.mOtherButtonsHidden = TRUE;
             break;
         case 0x8005:
-            CreateConsole(0, heap);
+            CreateConsole(CONSOLE_MODE_DEFAULT, heap);
             RequestWallpaperScene();
             gConsole->mKeep.mBackButtonBlocked = TRUE;
             gConsole->mKeep.mOtherButtonsHidden = TRUE;
             break;
         case FIELD_MODE_NET_ITEM:
-            CreateConsole(0, heap);
+            CreateConsole(CONSOLE_MODE_DEFAULT, heap);
             RequestWallpaperScene();
             break;
         default:
-            CreateConsole(0, heap);
+            CreateConsole(CONSOLE_MODE_DEFAULT, heap);
             RequestHomeScene();
             break;
     }

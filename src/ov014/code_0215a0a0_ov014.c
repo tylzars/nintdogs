@@ -69,7 +69,7 @@ void InitEventMessageScreen(void) {
     SetDebugMonitorCallback(3, NopEventMessageCallback);
     LoadSceneDirArchive(heap, SCENE_ARCHIVE_COMPE);
     InitDisplaySettingsDesc(&displayParams);
-    displayParams.mMainDisplayMask = 5;
+    displayParams.mMainDisplayMask = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
     displayParams.mDispMode = 1;
     displayParams.mBg0As = 1;
     displayParams.mMainBgMode = 0;

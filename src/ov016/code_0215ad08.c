@@ -1,5 +1,6 @@
 #include "ov016/code_0215ad08.h"
 #include "code_020033f8.h"
+#include "code_0206906c.h"
 
 void NopGridEditorCallback(void) {}
 
@@ -8,8 +9,8 @@ struct DisplaySettings *CreateGridEditorDisplay(NNSFndHeapHandle heap) {
     struct DisplaySettingsDesc displayParams;
 
     InitDisplaySettingsDesc(&displayParams);
-    displayParams.mMainDisplayMask = 5;
-    displayParams.mSubDisplayMask = 0x14;
+    displayParams.mMainDisplayMask = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
+    displayParams.mSubDisplayMask = DISPLAY_LAYER_BG2 | DISPLAY_LAYER_OBJ;
     displayParams.mBankForTex = 3;
     displayParams.mBankForTexPltt = 0x10;
     displayParams.mDispMode = 1;

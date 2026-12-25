@@ -3,6 +3,7 @@
 #include "main/code_020ff0dc.h"
 #include "main/code_02102570.h"
 #include "main/code_02103240.h"
+#include "main/code_020ed274.h"
 
 struct PanelHandlers gAgCountHandlers = {InitAgCount,          NopAdvanceAgCount,   SetupAgCountMain,
                                          AdvanceAgCountMain,   NopSetupAgCountOpen, AdvanceAgCountOpen,
@@ -16,20 +17,20 @@ void InitAgCount(struct AgCountScreen *screen) {
 
     screen->mStateFrames = 0;
     screen->mUnk_00 = 0;
-    rects = FindConsoleFile(0, "/ag_count.bnbl");
-    layout = FindConsoleFile(0, "/ag_count.bncl");
-    objBank = FindConsoleFile(0, "/ag_count_obj.nce.bncd");
-    palette = FindConsoleFile(0, "/ag_count_obj.NCLR");
+    rects = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/ag_count.bnbl");
+    layout = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/ag_count.bncl");
+    objBank = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/ag_count_obj.nce.bncd");
+    palette = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/ag_count_obj.NCLR");
     SetLayerRects(0, rects);
-    SetLayerCellLayout(0, layout);
-    SetLayerNceData(0, objBank);
+    SetLayerCellLayout(CELL_LAYER_MAIN, layout);
+    SetLayerNceData(CELL_LAYER_MAIN, objBank);
     SetLayerPalette(0, palette);
-    SetCellVisible(0, 0, FALSE);
-    SetCellVisible(0, 1, FALSE);
-    SetCellVisible(0, 2, FALSE);
-    SetCellVisible(0, 4, FALSE);
-    SetCellVisible(0, 5, FALSE);
-    SetCellVisible(0, 3, TRUE);
+    SetCellVisible(CELL_LAYER_MAIN, 0, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN, 1, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN, 2, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN, 4, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN, 5, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN, 3, TRUE);
 }
 
 void NopAdvanceAgCount(void) {}
@@ -43,7 +44,7 @@ void AdvanceAgCountMain(struct AgCountScreen *screen) {
     if (screen->mStateFrames <= 0x78) {
         return;
     }
-    SetCellVisible(0, 3, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN, 3, FALSE);
     ClosePanel();
 }
 

@@ -18,15 +18,16 @@ void OwnerInfoSceneBeforeTransfer(struct OwnerInfoScene *scene) {
 
     SetSubBg1Offset_inline(0, FROM_FIXED12(-scene->mSlideY));
     state = scene->mState;
-    if (state == 0 || state == 9) {
+    if (state == OWNER_INFO_STATE_SLIDE_IN || state == OWNER_INFO_STATE_SLIDE_OUT) {
         alpha = FROM_FIXED12(scene->mBlendLevel);
         G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0x12, 6, alpha, 0x10 - alpha);
-    } else if (state == 5 || state == 0xb || state == 4 || state == 0xa) {
+    } else if (state == OWNER_INFO_STATE_TO_EDIT_IN || state == OWNER_INFO_STATE_TO_INFO_OUT ||
+               state == OWNER_INFO_STATE_TO_EDIT_OUT || state == OWNER_INFO_STATE_TO_INFO_IN) {
         rowAlpha = FROM_FIXED12(scene->mBlendLevel);
         G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 2, 4, rowAlpha, 0x10 - rowAlpha);
     }
     windowState = scene->mState;
-    if (windowState != 0 && windowState != 9) {
+    if (windowState != OWNER_INFO_STATE_SLIDE_IN && windowState != OWNER_INFO_STATE_SLIDE_OUT) {
         return;
     }
     reg_G2S_DB_WININ = (u32) ((reg_G2S_DB_WININ & ~0x3f) | 0x1f) | 0x20;

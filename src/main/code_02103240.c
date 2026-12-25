@@ -79,7 +79,7 @@ void SetLayerNceData(s32 layer, void *nceData) {
     record->mChars = GetLayoutObjData(nceData);
     record->mCharSize = GetLayoutObjDataSize(nceData);
     record->mTransferPending = TRUE;
-    if (layer != 1 && layer != 3) {
+    if (layer != CELL_LAYER_MAIN_KEEP && layer != CELL_LAYER_SUB_KEEP) {
         return;
     }
     for (i = 0; i < record->mCellCount; i++) {

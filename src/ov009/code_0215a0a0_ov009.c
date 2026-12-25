@@ -176,7 +176,7 @@ s32 InitNinlogoScreen(void) {
     NopInitDebugMonitorEntries(heap, 2);
     LoadSceneDirArchive(heap, SCENE_ARCHIVE_NINVIEW);
     InitDisplaySettingsDesc(&params);
-    params.mMainDisplayMask = 1;
+    params.mMainDisplayMask = DISPLAY_LAYER_BG0;
     params.mDispMode = 1;
     params.mBg0As = 1;
     params.mMainBgMode = 0;

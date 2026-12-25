@@ -46,26 +46,27 @@ void InitKennelTopScene(void) {
     void *nceData;
     NNSG2dBinaryFileHeader *palette;
 
-    LoadConsoleArchive(0x29);
-    rects = FindConsoleFile(0x29, "/ht_kennelTop_00.bnbl");
-    cellLayout = FindConsoleFile(0x29, "/ht_kennelTop_00.bncl");
-    labelLayout = FindConsoleFile(0x29, "/ht_kennelTop_00.bnll");
-    nceData = FindConsoleFile(0x29, "/ht_kennelTop_obj_00.nce.bncd");
-    palette = FindConsoleFile(0x29, "/ht_kennelTop_obj_00.NCLR");
+    LoadConsoleArchive(CONSOLE_ARCHIVE_KENNEL_PORTAL);
+    rects = FindConsoleFile(CONSOLE_ARCHIVE_KENNEL_PORTAL, "/ht_kennelTop_00.bnbl");
+    cellLayout = FindConsoleFile(CONSOLE_ARCHIVE_KENNEL_PORTAL, "/ht_kennelTop_00.bncl");
+    labelLayout = FindConsoleFile(CONSOLE_ARCHIVE_KENNEL_PORTAL, "/ht_kennelTop_00.bnll");
+    nceData = FindConsoleFile(CONSOLE_ARCHIVE_KENNEL_PORTAL, "/ht_kennelTop_obj_00.nce.bncd");
+    palette = FindConsoleFile(CONSOLE_ARCHIVE_KENNEL_PORTAL, "/ht_kennelTop_obj_00.NCLR");
     SetLayerRects(2, rects);
-    SetLayerCellLayout(2, cellLayout);
+    SetLayerCellLayout(CELL_LAYER_SUB, cellLayout);
     SetLayerLabelLayout(2, labelLayout);
-    SetLayerNceData(2, nceData);
+    SetLayerNceData(CELL_LAYER_SUB, nceData);
     SetLayerPalette(2, palette);
-    LoadConsoleSubBg(0x29, "/ht_kennelTop_bg_00.NCLR", "/ht_kennelTop_bg_00.NCGR", "", "/ht_kennelTop_bg_00.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_KENNEL_PORTAL, "/ht_kennelTop_bg_00.NCLR", "/ht_kennelTop_bg_00.NCGR", "",
+                     "/ht_kennelTop_bg_00.NSCR");
     gConsole->mTextBoxPool.mSubBgSetupKind = 5;
     gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
     SetCellBlend(2, 0, 1);
     SetCellBlend(2, 2, 1);
-    SetCellVisible(2, 0, FALSE);
-    SetCellVisible(2, 2, FALSE);
-    SetCellVisible(2, 1, FALSE);
-    SetCellVisible(2, 3, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 0, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 2, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 1, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 3, FALSE);
 }
 
 void NopUpdateKennelTopScene(void) {}
@@ -105,7 +106,7 @@ void UpdateKennelTopSceneMain(struct KennelTopScene *scene) {
             }
             touchY = gTouchState.mY;
             touchX = gTouchState.mX;
-            rect = FindRectAtPoint(2, touchX, touchY);
+            rect = FindRectAtPoint(CELL_LAYER_SUB, touchX, touchY);
             if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0) {
                 return;
             }
@@ -115,7 +116,7 @@ void UpdateKennelTopSceneMain(struct KennelTopScene *scene) {
                 case 0:
                     scene->mTouchX = touchX;
                     scene->mTouchY = touchY;
-                    SetCellVisible(2, 1, TRUE);
+                    SetCellVisible(CELL_LAYER_SUB, 1, TRUE);
                     SetKeepTouchEnabled(FALSE);
                     PlayCommonSound(COMMON_SOUND_TOP_CHOICE);
                     scene->mState = KENNEL_TOP_STATE_BUTTON_FLASH;
@@ -124,7 +125,7 @@ void UpdateKennelTopSceneMain(struct KennelTopScene *scene) {
                 case 1:
                     scene->mTouchX = touchX;
                     scene->mTouchY = touchY;
-                    SetCellVisible(2, 3, TRUE);
+                    SetCellVisible(CELL_LAYER_SUB, 3, TRUE);
                     SetKeepTouchEnabled(FALSE);
                     PlayCommonSound(COMMON_SOUND_TOP_CHOICE);
                     scene->mState = KENNEL_TOP_STATE_BUTTON_FLASH;
@@ -137,8 +138,8 @@ void UpdateKennelTopSceneMain(struct KennelTopScene *scene) {
             if (scene->mStateFrames <= 0xa) {
                 return;
             }
-            SetCellVisible(2, 1, FALSE);
-            SetCellVisible(2, 3, FALSE);
+            SetCellVisible(CELL_LAYER_SUB, 1, FALSE);
+            SetCellVisible(CELL_LAYER_SUB, 3, FALSE);
             scene->mStateFrames = 0;
             scene->mState = KENNEL_TOP_STATE_CHOICE_WAIT;
             return;
@@ -225,8 +226,8 @@ void UpdateKennelTopSceneEnter(struct KennelTopScene *scene) {
         scene->mState = KENNEL_TOP_STATE_INTRO;
         SetCellBlend(2, 0, 0);
         SetCellBlend(2, 2, 0);
-        SetCellVisible(2, 0, TRUE);
-        SetCellVisible(2, 2, TRUE);
+        SetCellVisible(CELL_LAYER_SUB, 0, TRUE);
+        SetCellVisible(CELL_LAYER_SUB, 2, TRUE);
         FinishConsoleSceneEnter();
         return;
     }
@@ -234,7 +235,7 @@ void UpdateKennelTopSceneEnter(struct KennelTopScene *scene) {
         return;
     }
     RequestCircleWipeEnd();
-    SetCellVisible(2, 2, TRUE);
+    SetCellVisible(CELL_LAYER_SUB, 2, TRUE);
     state = scene->mState;
     switch (state) {
         default:
@@ -246,7 +247,7 @@ void UpdateKennelTopSceneEnter(struct KennelTopScene *scene) {
             }
             SetCellBlend(2, 2, 0);
             SetCellBlend(2, 0, 1);
-            SetCellVisible(2, 0, TRUE);
+            SetCellVisible(CELL_LAYER_SUB, 0, TRUE);
             scene->mFadeFrames = 0;
             scene->mState = KENNEL_TOP_STATE_FADE_CELL_0;
             return;

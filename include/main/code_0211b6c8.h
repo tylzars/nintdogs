@@ -3,6 +3,15 @@
 #include "main/code_020ce6d0.h"
 #include "main/code_02107b64.h"
 
+#define OPTION_SYSTEM_STATE_SLIDE_IN 0
+#define OPTION_SYSTEM_STATE_ROWS_IN 1
+#define OPTION_SYSTEM_STATE_EXIT_BUTTONS_IN 2
+#define OPTION_SYSTEM_STATE_INPUT 3
+#define OPTION_SYSTEM_STATE_BUTTON_PRESS 4
+#define OPTION_SYSTEM_STATE_SEARCH_ASK 5
+#define OPTION_SYSTEM_STATE_NO_MAC_NOTICE 6
+#define OPTION_SYSTEM_STATE_SLIDE_OUT 7
+
 struct ArrowCellIds {
     /* 0 */ u8 mCellIds[2];
 };

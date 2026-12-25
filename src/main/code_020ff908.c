@@ -64,20 +64,21 @@ void InitAccessoryListScene(struct AccessoryListScene *list) {
 
     focusItemId = &list->mFocusItemId;
     savedScroll = &list->mSavedScroll;
-    LoadConsoleArchive(5);
-    LoadConsoleArchive(0xe);
-    rects = FindConsoleFile(0xe, "/item_list_accessories.bnbl");
-    cellLayout = FindConsoleFile(0xe, "/item_list_accessories.bncl");
-    labelLayout = FindConsoleFile(0xe, "/item_list_accessories.bnll");
-    nceData = FindConsoleFile(0xe, "/item_list_accessories.nce.bncd");
-    paletteData = FindConsoleFile(0xe, "/item_list_accessories.NCLR");
+    LoadConsoleArchive(CONSOLE_ARCHIVE_ICON_ITEM_ACCESSORIES);
+    LoadConsoleArchive(CONSOLE_ARCHIVE_ITEM_LIST_ACCESSORIES);
+    rects = FindConsoleFile(CONSOLE_ARCHIVE_ITEM_LIST_ACCESSORIES, "/item_list_accessories.bnbl");
+    cellLayout = FindConsoleFile(CONSOLE_ARCHIVE_ITEM_LIST_ACCESSORIES, "/item_list_accessories.bncl");
+    labelLayout = FindConsoleFile(CONSOLE_ARCHIVE_ITEM_LIST_ACCESSORIES, "/item_list_accessories.bnll");
+    nceData = FindConsoleFile(CONSOLE_ARCHIVE_ITEM_LIST_ACCESSORIES, "/item_list_accessories.nce.bncd");
+    paletteData = FindConsoleFile(CONSOLE_ARCHIVE_ITEM_LIST_ACCESSORIES, "/item_list_accessories.NCLR");
     SetLayerRects(2, rects);
-    SetLayerCellLayout(2, cellLayout);
+    SetLayerCellLayout(CELL_LAYER_SUB, cellLayout);
     SetLayerLabelLayout(2, labelLayout);
-    SetLayerNceData(2, nceData);
+    SetLayerNceData(CELL_LAYER_SUB, nceData);
     SetLayerPalette(2, paletteData);
-    LoadConsoleSubBg(0xe, "/item_list_accessories_bg.NCLR", "/item_list_accessories_bg.NCGR",
-                     "/item_list_accessories_mask_bg.NSCR", "/item_list_accessories_scroll_bg.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_ITEM_LIST_ACCESSORIES, "/item_list_accessories_bg.NCLR",
+                     "/item_list_accessories_bg.NCGR", "/item_list_accessories_mask_bg.NSCR",
+                     "/item_list_accessories_scroll_bg.NSCR");
     gConsole->mTextBoxPool.mSubBgSetupKind = 7;
     gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
     list->mDetailX = 0;
@@ -114,9 +115,9 @@ void InitAccessoryListScene(struct AccessoryListScene *list) {
             zero6 = 0;
             do {
                 for (row = 0; row < 5; row++) {
-                    SetCellVisible(2, (u16) (row + cells[0]), FALSE);
-                    SetCellVisible(2, (u16) (row + cells[1]), FALSE);
-                    SetCellVisible(2, (u16) (row + cells[2]), FALSE);
+                    SetCellVisible(CELL_LAYER_SUB, (u16) (row + cells[0]), FALSE);
+                    SetCellVisible(CELL_LAYER_SUB, (u16) (row + cells[1]), FALSE);
+                    SetCellVisible(CELL_LAYER_SUB, (u16) (row + cells[2]), FALSE);
                 }
                 column++;
                 cells += 3;
@@ -151,12 +152,12 @@ void InitAccessoryListScene(struct AccessoryListScene *list) {
             list->mOtherWornItemIds[saveIndex] = -1;
         }
     }
-    SetCellVisible(2, 5, FALSE);
-    SetCellVisible(2, 6, FALSE);
-    SetCellVisible(2, 0x11, FALSE);
-    SetCellVisible(2, 0x12, FALSE);
-    SetCellVisible(2, 0x28, FALSE);
-    SetCellVisible(2, 0x29, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 5, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 6, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 0x11, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 0x12, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 0x28, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 0x29, FALSE);
     focusId = *focusItemId;
     if (focusId != -1 && (focusIndex = FindItemIndexById(list->mItems, list->mItemCount, focusId)) >= 0) {
         savedScroll->mScrollByKind[ITEM_CATEGORY_ACCESSORY] = focusIndex;
@@ -168,9 +169,9 @@ void InitAccessoryListScene(struct AccessoryListScene *list) {
         InitScrollList(&list->mList, SetupAccessoryRow, &area, rowCells.mCells, 0xd, 5, 0x30, list->mItemCount,
                        (s16) savedScroll->mScrollByKind[ITEM_CATEGORY_ACCESSORY]);
     }
-    SetCellOffset(2, 0x18, -0xff, 0);
-    SetCellOffset(2, 0x52, -0xff, 0);
-    SetCellOffset(2, 0x53, -0xff, 0);
+    SetCellOffset(CELL_LAYER_SUB, 0x18, -0xff, 0);
+    SetCellOffset(CELL_LAYER_SUB, 0x52, -0xff, 0);
+    SetCellOffset(CELL_LAYER_SUB, 0x53, -0xff, 0);
     SetKeepTouchEnabled(FALSE);
     for (snapshotSlot = 0; snapshotSlot < 3; snapshotSlot++) {
         snapshotDog = GetDogObject((s16) snapshotSlot);
@@ -235,7 +236,7 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
             if (!console->mSubTouchEnabled) {
                 return;
             }
-            rect = FindRectAtPoint(2, gTouchState.mX, gTouchState.mY);
+            rect = FindRectAtPoint(CELL_LAYER_SUB, gTouchState.mX, gTouchState.mY);
             list->mButtonRow = ACCESSORY_BUTTON_NONE;
             list->mButtonDog = ACCESSORY_BUTTON_NONE;
             list->mIconRow = -1;
@@ -299,9 +300,9 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
                 if (!TryToggleDogAccessory(list, buttonRowCell)) {
                     return;
                 }
-                SetCellOffset(2, (u16) (buttonRowCell + gDogIconCells[list->mButtonDog]), 1, 1);
-                SetCellOffset(2, (u16) (buttonRowCell + gWearButtonCells[list->mButtonDog]), 1, 1);
-                SetCellOffset(2, (u16) (buttonRowCell + gWornMarkCells[list->mButtonDog]), 1, 1);
+                SetCellOffset(CELL_LAYER_SUB, (u16) (buttonRowCell + gDogIconCells[list->mButtonDog]), 1, 1);
+                SetCellOffset(CELL_LAYER_SUB, (u16) (buttonRowCell + gWearButtonCells[list->mButtonDog]), 1, 1);
+                SetCellOffset(CELL_LAYER_SUB, (u16) (buttonRowCell + gWornMarkCells[list->mButtonDog]), 1, 1);
                 list->mState = ACCESSORY_STATE_PRESSED;
                 SetKeepTouchEnabled(FALSE);
                 savedScroll->mScrollByKind[ITEM_CATEGORY_ACCESSORY] = list->mList.mScroll;
@@ -317,7 +318,7 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
             }
             iconRowCell = GetScrollListRowSlot(&list->mList, list->mIconRow);
             PlayCommonSound(COMMON_SOUND_ROW_ICON_PRESS);
-            SetCellImage(2, iconRowCell + 0xc, GetCellImage(2, 0x11));
+            SetCellImage(CELL_LAYER_SUB, iconRowCell + 0xc, GetCellImage(CELL_LAYER_SUB, 0x11));
             savedScroll->mScrollByKind[ITEM_CATEGORY_ACCESSORY] = list->mList.mScroll;
             list->mState = ACCESSORY_STATE_PRESSED;
             SetKeepTouchEnabled(FALSE);
@@ -330,9 +331,9 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
             releasedRow = list->mButtonRow;
             if (releasedRow >= 0) {
                 releasedRowCell = GetScrollListRowSlot(&list->mList, releasedRow);
-                SetCellOffset(2, (u16) (releasedRowCell + gDogIconCells[list->mButtonDog]), 0, 0);
-                SetCellOffset(2, (u16) (releasedRowCell + gWearButtonCells[list->mButtonDog]), 0, 0);
-                SetCellOffset(2, (u16) (releasedRowCell + gWornMarkCells[list->mButtonDog]), 0, 0);
+                SetCellOffset(CELL_LAYER_SUB, (u16) (releasedRowCell + gDogIconCells[list->mButtonDog]), 0, 0);
+                SetCellOffset(CELL_LAYER_SUB, (u16) (releasedRowCell + gWearButtonCells[list->mButtonDog]), 0, 0);
+                SetCellOffset(CELL_LAYER_SUB, (u16) (releasedRowCell + gWornMarkCells[list->mButtonDog]), 0, 0);
                 list->mWaitFrames = 0;
                 list->mState = ACCESSORY_STATE_INPUT;
                 SetKeepTouchEnabled(TRUE);
@@ -343,7 +344,7 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
                 return;
             }
             releasedIconRowCell = GetScrollListRowSlot(&list->mList, releasedIconRow);
-            SetCellImage(2, releasedIconRowCell + 0xc, GetCellImage(2, 0x12));
+            SetCellImage(CELL_LAYER_SUB, releasedIconRowCell + 0xc, GetCellImage(CELL_LAYER_SUB, 0x12));
             list->mWaitFrames = 0;
             list->mState = ACCESSORY_STATE_OPEN_DETAIL;
             return;
@@ -385,9 +386,9 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
             return;
         case ACCESSORY_STATE_DETAIL_IN:
             list->mDetailX += 0x20;
-            SetCellOffset(2, 0x18, list->mDetailX, 0);
-            SetCellOffset(2, 0x52, list->mDetailX, 0);
-            SetCellOffset(2, 0x53, list->mDetailX, 0);
+            SetCellOffset(CELL_LAYER_SUB, 0x18, list->mDetailX, 0);
+            SetCellOffset(CELL_LAYER_SUB, 0x52, list->mDetailX, 0);
+            SetCellOffset(CELL_LAYER_SUB, 0x53, list->mDetailX, 0);
             if (list->mDetailX <= 0) {
                 return;
             }
@@ -404,9 +405,9 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
             return;
         case ACCESSORY_STATE_DETAIL_OUT:
             list->mDetailX -= 0x20;
-            SetCellOffset(2, 0x18, list->mDetailX, 0);
-            SetCellOffset(2, 0x52, list->mDetailX, 0);
-            SetCellOffset(2, 0x53, list->mDetailX, 0);
+            SetCellOffset(CELL_LAYER_SUB, 0x18, list->mDetailX, 0);
+            SetCellOffset(CELL_LAYER_SUB, 0x52, list->mDetailX, 0);
+            SetCellOffset(CELL_LAYER_SUB, 0x53, list->mDetailX, 0);
             if (list->mDetailX < -0xff) {
                 list->mDetailX = -0xff;
                 list->mState = ACCESSORY_STATE_DETAIL_END;
@@ -452,7 +453,7 @@ void AccessoryListSceneBeforeTransfer(struct AccessoryListScene *list) {
 
     scrollPixels = GetScrollListOffsetY(&list->mList);
     offset = -0x20 - scrollPixels % 0x60;
-    if (gConsole->mState == 3) {
+    if (gConsole->mState == CONSOLE_STATE_LEAVE) {
         offset = 0;
     }
     reg_G2S_DB_BG2OFS = 0x1ff0000 & (offset << 0x10);
@@ -489,7 +490,7 @@ void AccessoryListSceneAfterTransfer(struct AccessoryListScene *list) {
     BOOL shown;
 
     shown = FALSE;
-    if (gConsole->mState != 2) {
+    if (gConsole->mState != CONSOLE_STATE_MAIN) {
         return;
     }
     switch (list->mState) {
@@ -499,7 +500,7 @@ void AccessoryListSceneAfterTransfer(struct AccessoryListScene *list) {
             shown = TRUE;
             break;
     }
-    SetConsolePlanesVisible(2, 8, shown);
+    SetConsolePlanesVisible(CONSOLE_LAYER_SUB, CONSOLE_PLANE_BG3, shown);
 }
 
 void SetupAccessoryListSceneEnter(struct AccessoryListScene *list) {
@@ -515,7 +516,7 @@ void UpdateAccessoryListSceneEnter(struct AccessoryListScene *list) {
     }
     FinishConsoleSceneEnter();
     RequestCircleWipeEnd();
-    LoadConsoleSubScreenMap(0xe, "/item_detail_bg.NSCR", 3);
+    LoadConsoleSubScreenMap(CONSOLE_ARCHIVE_ITEM_LIST_ACCESSORIES, "/item_detail_bg.NSCR", 3);
     QueueSubBgScreenTransfer(3, gConsole->mLayers[2].mBgImage.mScreenMaps[3], 0, 0x800);
     list->mDetailX = -0xff;
     list->mIsDetailBgPending = TRUE;
@@ -527,7 +528,7 @@ void SetupAccessoryListSceneLeave(struct AccessoryListScene *list) {
     s32 dogSlot;
 
     list->mDetailX = 0;
-    LoadConsoleSubScreenMap(0xe, "item_list_accessories_bg.NSCR", 2);
+    LoadConsoleSubScreenMap(CONSOLE_ARCHIVE_ITEM_LIST_ACCESSORIES, "item_list_accessories_bg.NSCR", 2);
     for (dogSlot = 0; dogSlot < 3; dogSlot++) {
         WriteBackDog((s8) dogSlot);
     }

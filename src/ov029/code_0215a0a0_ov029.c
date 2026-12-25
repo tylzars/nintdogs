@@ -26,7 +26,7 @@ struct DisplaySettings *CreateCompeKind5Display(NNSFndHeapHandle heap) {
     struct DisplaySettingsDesc displayParams;
 
     InitDisplaySettingsDesc(&displayParams);
-    displayParams.mMainDisplayMask = 0x17;
+    displayParams.mMainDisplayMask = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_OBJ;
     displayParams.mDispMode = 1;
     displayParams.mMainBgMode = 0;
     displayParams.mBankForBG = 4;
@@ -59,7 +59,7 @@ void CreateCompeKind5Screen(void *heap, s32 archiveIndex) {
     screen->mUnk_08 = 0;
     screen->mUnk_0c = 0;
     screen->mUnk_10 = 0;
-    screen->mConsole = CreateConsole(5, heap);
+    screen->mConsole = CreateConsole(CONSOLE_MODE_DISC_DOG_OR_COMPE_END, heap);
     screen->mMainOam = CreateOamBuffer(heap, 0x80);
     screen->mSubOam = CreateOamBuffer(heap, 0x80);
     SetConsoleMainOamBuffer(screen->mMainOam);

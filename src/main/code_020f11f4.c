@@ -28,12 +28,12 @@ void InitInfoScene(void) {
     NNSG2dBinaryFileHeader *cellLayout;
     void *cells;
 
-    rects = FindConsoleFile(0, "/consoleStat.bnbl");
-    cellLayout = FindConsoleFile(0, "/consoleStat.bncl");
-    cells = FindConsoleFile(0, "/consoleStat.nce.bncd");
+    rects = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/consoleStat.bnbl");
+    cellLayout = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/consoleStat.bncl");
+    cells = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/consoleStat.nce.bncd");
     SetLayerRects(2, rects);
-    SetLayerCellLayout(2, cellLayout);
-    SetLayerNceData(2, cells);
+    SetLayerCellLayout(CELL_LAYER_SUB, cellLayout);
+    SetLayerNceData(CELL_LAYER_SUB, cells);
 }
 
 void NopUpdateInfoScene(void) {}
@@ -47,7 +47,7 @@ void UpdateInfoSceneMain(void) {
     if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0) {
         return;
     }
-    if (FindRectAtPoint(2, gTouchState.mX, gTouchState.mY) != 0) {
+    if (FindRectAtPoint(CELL_LAYER_SUB, gTouchState.mX, gTouchState.mY) != 0) {
         return;
     }
     RequestMainMenuScene();

@@ -22,8 +22,8 @@ void LoadDcPointDisplay(s32 archiveId, struct DcPointPanel *dcPoint) {
     nceData = FindConsoleFile(archiveId, "/dc_point.nce.bncd");
     paletteData = FindConsoleFile(archiveId, "/dc_point.NCLR");
     SetLayerRects(0, rects);
-    SetLayerCellLayout(0, cellLayout);
-    SetLayerNceData(0, nceData);
+    SetLayerCellLayout(CELL_LAYER_MAIN, cellLayout);
+    SetLayerNceData(CELL_LAYER_MAIN, nceData);
     SetLayerPalette(0, paletteData);
     distance = GetDiscThrowDistance();
     framesLeft = gFieldWork->mModeWork->mTimer;

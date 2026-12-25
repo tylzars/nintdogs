@@ -245,27 +245,27 @@ void RequestHomeNextState(struct FieldControl *control) {
     }
     homeResult = GetHomeResult();
     switch (homeResult) {
-        case 2:
+        case HOME_CHOICE_MAIN_MENU:
             RequestFieldState(control, FIELD_STATE_MAIN_MENU);
             StartFieldLeave(control, FIELD_LEAVE_NONE);
             return;
-        case 3:
+        case HOME_CHOICE_SAVE:
             RequestFieldState(control, FIELD_STATE_SAVE_CONFIRM);
             StartFieldLeave(control, FIELD_LEAVE_NONE);
             return;
-        case 4:
+        case HOME_CHOICE_DOG_INFO_0:
             RequestFieldDogInfo(control, 0);
             StartFieldLeave(control, FIELD_LEAVE_NONE);
             return;
-        case 5:
+        case HOME_CHOICE_DOG_INFO_1:
             RequestFieldDogInfo(control, 1);
             StartFieldLeave(control, FIELD_LEAVE_NONE);
             return;
-        case 6:
+        case HOME_CHOICE_DOG_INFO_2:
             RequestFieldDogInfo(control, 2);
             StartFieldLeave(control, FIELD_LEAVE_NONE);
             return;
-        case 0:
+        case HOME_CHOICE_NONE:
         case 1:
         default:
             return;

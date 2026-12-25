@@ -35,7 +35,7 @@ void InitScanScreen(void) {
     SetDebugMonitorCallback(3, MeasureVramUsage);
     InitPictoChatScan();
     InitDisplaySettingsDesc(&displayParams);
-    displayParams.mMainDisplayMask = 1;
+    displayParams.mMainDisplayMask = DISPLAY_LAYER_BG0;
     displayParams.mDispMode = 1;
     displayParams.mBg0As = 1;
     displayParams.mMainBgMode = 0;

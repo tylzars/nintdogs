@@ -231,7 +231,7 @@ void UpdateConsole(void) {
     }
     UpdateConsoleSceneChange();
     UpdateConsoleDateTime();
-    gConsole->mMainMenuChoice = 0;
+    gConsole->mMainMenuChoice = MAIN_MENU_CHOICE_NONE;
     gConsole->mMapChoice = MAP_CHOICE_NONE;
     gConsole->mTransferAddPending = 0;
     gConsole->mKeepPress = KEEP_PRESS_NONE;
@@ -243,7 +243,7 @@ void UpdateConsole(void) {
 }
 
 void FinishConsoleSceneEnter(void) {
-    gConsole->mState = 0x2;
+    gConsole->mState = CONSOLE_STATE_MAIN;
     gConsole->mSetupMainPending = TRUE;
     gConsole->mEnterDone = TRUE;
 }
@@ -283,15 +283,15 @@ void UpdateConsoleBeforeTransfer(void) {
     }
     if (gConsole->mFadeEnabled) {
         switch (gConsole->mState) {
-            case 1:
-            case 2:
+            case CONSOLE_STATE_ENTER:
+            case CONSOLE_STATE_MAIN:
                 if (gConsole->mFadeLevel < 0x10) {
                     gConsole->mFadeLevel += gConsole->mFadePerFrame;
                     SetSubObjBlendLevel(gConsole->mFadeLevel);
                 }
                 break;
-            case 0:
-            case 3:
+            case CONSOLE_STATE_NONE:
+            case CONSOLE_STATE_LEAVE:
                 if (gConsole->mFadeLevel != 0) {
                     gConsole->mFadeLevel -= gConsole->mFadePerFrame;
                     SetSubObjBlendLevel(gConsole->mFadeLevel);
@@ -313,7 +313,7 @@ void UpdateConsoleBeforeTransfer(void) {
     if (sceneId == SCENE_TRAINING_IDLE) {
         return;
     }
-    if (current->mMode == 0xb) {
+    if (current->mMode == CONSOLE_MODE_WALK_MEET) {
         return;
     }
     if (sceneId == SCENE_WALK_IDLE) {

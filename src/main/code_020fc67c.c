@@ -11,7 +11,7 @@ void PressEuroOrMarkKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 
     struct KeyboardSettings *settings;
 
     settings = &keyboard->mSettings;
-    key = FindRectAtPoint(2, touchX, touchY);
+    key = FindRectAtPoint(CELL_LAYER_SUB, touchX, touchY);
     if (key < 0) {
         return;
     }
@@ -88,27 +88,27 @@ void PressEuroOrMarkKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 
             case 0x3a:
                 PlayKeyboardCancelSound();
                 keyboard->mResult = KEYBOARD_RESULT_CANCELLED;
-                SetCellOffset(2, 5, 2, 2);
-                SetCellOffset(2, 7, 2, 2);
+                SetCellOffset(CELL_LAYER_SUB, 5, 2, 2);
+                SetCellOffset(CELL_LAYER_SUB, 7, 2, 2);
                 keyboard->mButtonTimer = 5;
                 return;
             case 0x3b:
                 PlayKeyboardConfirmSound();
                 keyboard->mResult = KEYBOARD_RESULT_CONFIRMED;
-                SetCellOffset(2, 6, 2, 2);
-                SetCellOffset(2, 8, 2, 2);
+                SetCellOffset(CELL_LAYER_SUB, 6, 2, 2);
+                SetCellOffset(CELL_LAYER_SUB, 8, 2, 2);
                 keyboard->mButtonTimer = 5;
                 return;
         }
         return;
     }
-    if (FindRectAtPointFrom(2, 0x41, touchX, touchY) != 0x41) {
+    if (FindRectAtPointFrom(CELL_LAYER_SUB, 0x41, touchX, touchY) != 0x41) {
         return;
     }
     PlayKeyboardConfirmSound();
     keyboard->mResult = KEYBOARD_RESULT_CONFIRMED;
-    SetCellOffset(2, 9, 2, 2);
-    SetCellOffset(2, 0xa, 2, 2);
+    SetCellOffset(CELL_LAYER_SUB, 9, 2, 2);
+    SetCellOffset(CELL_LAYER_SUB, 0xa, 2, 2);
     keyboard->mButtonTimer = 5;
 }
 
@@ -118,7 +118,7 @@ void PressUsKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY) 
     struct KeyboardSettings *settings;
 
     settings = &keyboard->mSettings;
-    key = FindRectAtPoint(2, touchX, touchY);
+    key = FindRectAtPoint(CELL_LAYER_SUB, touchX, touchY);
     if (key < 0) {
         return;
     }
@@ -176,30 +176,30 @@ void PressUsKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY) 
         case 1:
             if (keyboard->mIsShiftOn == FALSE) {
                 keyboard->mIsShiftOn = TRUE;
-                SetKeyboardKeyPalette(keyboard, 1, 1);
+                SetKeyboardKeyPalette(keyboard, KEYBOARD_KEY_US_SHIFT, 1);
                 if (keyboard->mIsCapsOn != FALSE) {
                     keyboard->mIsCapsOn = FALSE;
-                    SetKeyboardKeyPalette(keyboard, 0, 0);
+                    SetKeyboardKeyPalette(keyboard, KEYBOARD_KEY_US_CAPS, 0);
                 }
                 SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_US_SHIFT, TRUE);
             } else {
                 keyboard->mIsShiftOn = FALSE;
-                SetKeyboardKeyPalette(keyboard, 1, 0);
+                SetKeyboardKeyPalette(keyboard, KEYBOARD_KEY_US_SHIFT, 0);
                 SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_US, TRUE);
             }
             break;
         case 0:
             if (keyboard->mIsCapsOn != FALSE) {
                 keyboard->mIsCapsOn = FALSE;
-                SetKeyboardKeyPalette(keyboard, 0, 0);
+                SetKeyboardKeyPalette(keyboard, KEYBOARD_KEY_US_CAPS, 0);
                 SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_US, TRUE);
             } else {
                 keyboard->mIsCapsOn = TRUE;
-                SetKeyboardKeyPalette(keyboard, 0, 1);
+                SetKeyboardKeyPalette(keyboard, KEYBOARD_KEY_US_CAPS, 1);
                 SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_US_CAPS, TRUE);
                 if (keyboard->mIsShiftOn != FALSE) {
                     keyboard->mIsShiftOn = FALSE;
-                    SetKeyboardKeyPalette(keyboard, 1, 0);
+                    SetKeyboardKeyPalette(keyboard, KEYBOARD_KEY_US_SHIFT, 0);
                 }
             }
             break;
@@ -208,7 +208,7 @@ void PressUsKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY) 
             if (keyboard->mIsShiftOn != FALSE) {
                 keyboard->mIsShiftOn = FALSE;
                 SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_US, TRUE);
-                SetKeyboardKeyPalette(keyboard, 1, 0);
+                SetKeyboardKeyPalette(keyboard, KEYBOARD_KEY_US_SHIFT, 0);
             }
             break;
     }
@@ -219,27 +219,27 @@ void PressUsKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY) 
             case 0x31:
                 PlayKeyboardCancelSound();
                 keyboard->mResult = KEYBOARD_RESULT_CANCELLED;
-                SetCellOffset(2, 5, 2, 2);
-                SetCellOffset(2, 7, 2, 2);
+                SetCellOffset(CELL_LAYER_SUB, 5, 2, 2);
+                SetCellOffset(CELL_LAYER_SUB, 7, 2, 2);
                 keyboard->mButtonTimer = 5;
                 return;
             case 0x32:
                 PlayKeyboardConfirmSound();
                 keyboard->mResult = KEYBOARD_RESULT_CONFIRMED;
-                SetCellOffset(2, 6, 2, 2);
-                SetCellOffset(2, 8, 2, 2);
+                SetCellOffset(CELL_LAYER_SUB, 6, 2, 2);
+                SetCellOffset(CELL_LAYER_SUB, 8, 2, 2);
                 keyboard->mButtonTimer = 5;
                 return;
         }
         return;
     }
-    if (FindRectAtPointFrom(2, 0x38, touchX, touchY) != 0x38) {
+    if (FindRectAtPointFrom(CELL_LAYER_SUB, 0x38, touchX, touchY) != 0x38) {
         return;
     }
     PlayKeyboardConfirmSound();
     keyboard->mResult = KEYBOARD_RESULT_CONFIRMED;
-    SetCellOffset(2, 9, 2, 2);
-    SetCellOffset(2, 0xa, 2, 2);
+    SetCellOffset(CELL_LAYER_SUB, 9, 2, 2);
+    SetCellOffset(CELL_LAYER_SUB, 0xa, 2, 2);
     keyboard->mButtonTimer = 5;
 }
 
@@ -266,7 +266,7 @@ void UpdateKeyboardSceneMain(struct KeyboardScene *keyboard, s32 unused1, s32 un
         flash++;
     }
     cursorShown = (keyboard->mBlinkFrames < 0x1e);
-    SetCellVisible(2, 0xe, cursorShown);
+    SetCellVisible(CELL_LAYER_SUB, 0xe, cursorShown);
     keyboard->mBlinkFrames++;
     if (keyboard->mBlinkFrames >= 0x3c) {
         keyboard->mBlinkFrames = 0;

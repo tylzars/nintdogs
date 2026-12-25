@@ -161,7 +161,7 @@ s32 RunScanStopScreen(void) {
     SetDebugMonitorCallback(running, MeasureHeapUsage);
     SetDebugMonitorCallback(2, MeasureVramUsage);
     InitDisplaySettingsDesc(&setup);
-    setup.mMainDisplayMask = 1;
+    setup.mMainDisplayMask = DISPLAY_LAYER_BG0;
     setup.mDispMode = 1;
     setup.mMainBgMode = 0;
     setup.mBg0As = 0;

@@ -9,6 +9,7 @@
 #include "main/code_020fe530.h"
 #include "main/code_020ff1b4.h"
 #include "main/code_02124520.h"
+#include "ov001/code_0215ae1c.h"
 
 const u8 gBestRecordsScoreLabelIds[4] = {4, 5, 6, 7};
 
@@ -81,14 +82,14 @@ void PrintBestRecords(struct BestRecordsScene *scene) {
             QueueCellImageUpload(2, gBestRecordsIconCellIds[row], row + 9, icon.mCellLayout, icon.mNceData,
                                  icon.mPalette, 0, 0);
             switch (scene->mKind) {
-                case 0:
+                case TRAINING_CATEGORY_DISC:
                     CopyBestRecordsText(text, GetBestRecordsCountText(record->mScore, 1, 0x588));
                     while (text[pos] != 0x30) {
                         pos++;
                     }
                     WriteBestRecordsDigits(text, pos, record->mScore, 0x20);
                     break;
-                case 1:
+                case TRAINING_CATEGORY_AGILITY:
                     CopyBestRecordsText(text, GetMessageTextById(gMessageFiles->mMessages[0], 0x589, NULL));
                     hundredths = record->mTime * 0x64 / 0x3c;
                     while (text[pos] != 0x30) {
@@ -111,7 +112,7 @@ void PrintBestRecords(struct BestRecordsScene *scene) {
                     }
                     WriteBestRecordsDigits(text, pos, -record->mScore % 0x64, 0x30);
                     break;
-                case 2:
+                case TRAINING_CATEGORY_CONTEST:
                     CopyBestRecordsText(text, GetBestRecordsCountText(record->mScore, 0x64, 0x58a));
                     while (text[pos] != 0x30) {
                         pos++;

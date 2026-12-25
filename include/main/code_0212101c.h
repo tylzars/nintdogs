@@ -4,6 +4,15 @@
 #include "main/code_020ec1ec.h"
 #include "main/code_02107b64.h"
 
+#define OPTION_BIRTH_ARROW_MONTH_NEXT 0
+#define OPTION_BIRTH_ARROW_DAY_NEXT 1
+#define OPTION_BIRTH_ARROW_MONTH_PREV 2
+#define OPTION_BIRTH_ARROW_DAY_PREV 3
+
+#define OPTION_BIRTH_EXIT_SAVE 0
+#define OPTION_BIRTH_EXIT_DISCARD 1
+#define OPTION_BIRTH_EXIT_NONE (-1)
+
 struct OptionBirthScene {
     /* 0000 */ s32 mState;
     /* 0004 */ s32 mNextState;

@@ -189,16 +189,16 @@ BOOL LoadConsoleSubScreenMap(s32 archiveId, char *screenName, s32 slot) {
 
 void SetConsolePlanesVisible(s32 layer, s32 planes, BOOL visible) {
     switch (layer) {
-        case 0:
-        case 1:
+        case CONSOLE_LAYER_MAIN:
+        case CONSOLE_LAYER_MAIN_KEEP:
             if (visible) {
                 reg_GX_DISPCNT |= (planes << 8);
                 return;
             }
             reg_GX_DISPCNT &= ~(planes << 8);
             break;
-        case 2:
-        case 3:
+        case CONSOLE_LAYER_SUB:
+        case CONSOLE_LAYER_SUB_KEEP:
             if (visible) {
                 reg_GXS_DB_DISPCNT |= (planes << 8);
             } else {

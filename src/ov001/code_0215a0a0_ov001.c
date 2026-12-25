@@ -136,11 +136,11 @@ struct DisplaySettings *CreateTrainingDisplay(NNSFndHeapHandle heap) {
     struct DisplaySettingsDesc params;
 
     InitDisplaySettingsDesc(&params);
-    params.mMainDisplayMask = 0x1c;
+    params.mMainDisplayMask = DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ;
     params.mDispMode = 1;
     params.mMainBgMode = 5;
     params.mBg0As = 0;
-    params.mSubDisplayMask = 0x16;
+    params.mSubDisplayMask = DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_OBJ;
     params.mSubBgMode = 0;
     params.mBankForBG = 3;
     params.mBankForSubBG = 4;
@@ -178,7 +178,7 @@ void InitTrainingScreen(s32 category) {
     reg_GX_POWCNT |= 0x8000;
     LoadMessageFile(heap, 0xa);
     LoadMessageFile(heap, 0);
-    CreateConsole(0xd, heap);
+    CreateConsole(CONSOLE_MODE_TRAINING, heap);
     mainOam = CreateOamBuffer(heap, 0x80);
     subOam = CreateOamBuffer(heap, 0x80);
     ResetOamBuffer_inline(mainOam);

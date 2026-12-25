@@ -5,6 +5,20 @@
 #include "main/code_020ce6d0.h"
 #include "main/code_02107b64.h"
 
+#define OWNER_INFO_STATE_SLIDE_IN 0
+#define OWNER_INFO_STATE_EDIT_BUTTON_IN 1
+#define OWNER_INFO_STATE_INFO 2
+#define OWNER_INFO_STATE_INFO_BACK 3
+#define OWNER_INFO_STATE_TO_EDIT_OUT 4
+#define OWNER_INFO_STATE_TO_EDIT_IN 5
+#define OWNER_INFO_STATE_EDIT 6
+#define OWNER_INFO_STATE_BUTTON_PRESS 7
+#define OWNER_INFO_STATE_EDIT_BACK 8
+#define OWNER_INFO_STATE_SLIDE_OUT 9
+#define OWNER_INFO_STATE_TO_INFO_IN 10
+#define OWNER_INFO_STATE_TO_INFO_OUT 0xb
+#define OWNER_INFO_STATE_FADE_OUT 12
+
 struct OwnerInfoRequest {
     /* 0 */ s32 mSavedChoice;
     /* 4 */ BOOL mShowInfoPage;

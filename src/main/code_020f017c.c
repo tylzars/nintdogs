@@ -28,13 +28,13 @@ void ResetItemListSelection(void) {
         return;
     }
     for (i = 0; i < 6; i++) {
-        SetCellImage(2, i + 7, GetCellImage(2, 0xe));
+        SetCellImage(CELL_LAYER_SUB, i + 7, GetCellImage(CELL_LAYER_SUB, 0xe));
     }
     GetItemListScene(gConsole)->mState = ITEM_LIST_STATE_INPUT;
 }
 
 void InitTouchNoteScene(void) {
-    LoadConsoleSubBg(0, "/note01.NCLR", "/note01.NCGR", "", "/note01_nsc.bin");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_SCENE_DIR, "/note01.NCLR", "/note01.NCGR", "", "/note01_nsc.bin");
 }
 
 void NopUpdateTouchNoteScene(void) {}

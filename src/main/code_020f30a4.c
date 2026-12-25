@@ -70,7 +70,7 @@ void UpdateKeepTrickButton(struct KeepState *keep) {
         selected = GetSelectedDogIndex() != -1;
         managerFlag = IsDogTrickTeachable();
         console = gConsole;
-        if (console->mMode != 4) {
+        if (console->mMode != CONSOLE_MODE_PARK_OR_NET_PLAY) {
             if (onMain) {
                 if (selected) {
                     if (managerFlag) {
@@ -93,30 +93,30 @@ void UpdateKeepTrickButton(struct KeepState *keep) {
     }
     switch (mainState) {
         case 0:
-            SetCellVisible(1, 0x1e, FALSE);
+            SetCellVisible(CELL_LAYER_MAIN_KEEP, 0x1e, FALSE);
             break;
         case 1:
-            SetCellVisible(1, 0x1e, FALSE);
+            SetCellVisible(CELL_LAYER_MAIN_KEEP, 0x1e, FALSE);
             break;
         case 2:
-            SetCellVisible(1, 0x1e, TRUE);
+            SetCellVisible(CELL_LAYER_MAIN_KEEP, 0x1e, TRUE);
             break;
         case 3:
-            SetCellVisible(1, 0x1e, TRUE);
+            SetCellVisible(CELL_LAYER_MAIN_KEEP, 0x1e, TRUE);
             break;
     }
     switch (subState) {
         case 0:
-            SetCellVisible(3, 0x1e, FALSE);
+            SetCellVisible(CELL_LAYER_SUB_KEEP, 0x1e, FALSE);
             break;
         case 1:
-            SetCellVisible(3, 0x1e, FALSE);
+            SetCellVisible(CELL_LAYER_SUB_KEEP, 0x1e, FALSE);
             break;
         case 2:
-            SetCellVisible(3, 0x1e, TRUE);
+            SetCellVisible(CELL_LAYER_SUB_KEEP, 0x1e, TRUE);
             break;
         case 3:
-            SetCellVisible(3, 0x1e, TRUE);
+            SetCellVisible(CELL_LAYER_SUB_KEEP, 0x1e, TRUE);
             break;
     }
     keep->mMainTrickButtonVisible = mainState;
@@ -166,8 +166,8 @@ void UpdateKeepWirelessCell(struct KeepState *keep) {
             mainVisible = subVisible = FALSE;
         }
     }
-    SetCellVisible(3, 0x23, subVisible);
-    SetCellVisible(1, 0x23, mainVisible);
+    SetCellVisible(CELL_LAYER_SUB_KEEP, 0x23, subVisible);
+    SetCellVisible(CELL_LAYER_MAIN_KEEP, 0x23, mainVisible);
 }
 
 void PressKeepBackButton(s32 layout, struct KeepState *keep, s16 touchX, s16 touchY) {
@@ -225,9 +225,9 @@ void UpdateKeepTouch(struct KeepState *keep) {
     touchX = (s32) gTouchState.mX;
     touchY = (s32) gTouchState.mY;
     if (keep->mTouchOnMain != 0) {
-        mainHit = FindRectAtPoint(1, touchX, touchY);
+        mainHit = FindRectAtPoint(CELL_LAYER_MAIN_KEEP, touchX, touchY);
         isMainNotBack = otherHit;
-        if (FindRectAtPoint(1, touchX, touchY) != 0) {
+        if (FindRectAtPoint(CELL_LAYER_MAIN_KEEP, touchX, touchY) != 0) {
             isMainNotBack = TRUE;
         }
         switch (mainHit) {
@@ -272,9 +272,9 @@ void UpdateKeepTouch(struct KeepState *keep) {
         gConsole->mKeepPress = KEEP_PRESS_OUTSIDE;
         return;
     }
-    subHit = FindRectAtPoint(3, touchX, touchY);
+    subHit = FindRectAtPoint(CELL_LAYER_SUB_KEEP, touchX, touchY);
     isSubNotBack = FALSE;
-    if (FindRectAtPoint(3, touchX, touchY) != 0) {
+    if (FindRectAtPoint(CELL_LAYER_SUB_KEEP, touchX, touchY) != 0) {
         isSubNotBack = TRUE;
     }
     switch (subHit) {
@@ -376,10 +376,10 @@ void SetKeepBlink(s32 blinkKind) {
     keep->mBlinkEnabled = isBlinking;
     keep->mBlinkLayer = layout;
     keep->mBlinkCell = cell;
-    SetCellVisible(3, 0x24, FALSE);
-    SetCellVisible(1, 0x24, FALSE);
-    SetCellVisible(3, 0x25, FALSE);
-    SetCellVisible(1, 0x25, FALSE);
+    SetCellVisible(CELL_LAYER_SUB_KEEP, 0x24, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN_KEEP, 0x24, FALSE);
+    SetCellVisible(CELL_LAYER_SUB_KEEP, 0x25, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN_KEEP, 0x25, FALSE);
 }
 
 static inline s32 FindGlyphIndexForNthDraw(struct Font *font, u16 character) {

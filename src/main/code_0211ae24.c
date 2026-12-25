@@ -9,6 +9,18 @@
 #include "registers.h"
 #include "main/code_0211a420.h"
 
+#define OPTION_TOP_CHOICE_OWNER_INFO 0
+#define OPTION_TOP_CHOICE_FRIEND_LIST 1
+#define OPTION_TOP_CHOICE_BEST_RECORDS 2
+#define OPTION_TOP_CHOICE_SYSTEM 3
+#define OPTION_TOP_CHOICE_NONE (-2)
+
+#define OPTION_TOP_STATE_SLIDE_IN 0
+#define OPTION_TOP_STATE_INPUT 1
+#define OPTION_TOP_STATE_BUTTON_PRESS 2
+#define OPTION_TOP_STATE_BACK 3
+#define OPTION_TOP_STATE_SLIDE_OUT 4
+
 struct SceneHandlers gOptionTopSceneHandlers = {0,
                                                 'oup@',
                                                 'OpGr',
@@ -35,20 +47,21 @@ void InitOptionTopScene(struct OptionTopScene *scene) {
     s32 i;
 
     savedChoice = &scene->mSavedChoice;
-    LoadConsoleArchive(0x11);
-    buttonRects = FindConsoleFile(0x11, "/optionTop.bnbl");
-    buttonLayout = FindConsoleFile(0x11, "/optionTop.bncl");
-    buttonImages = FindConsoleFile(0x11, "/optionTop_obj.nce.bncd");
-    buttonPalette = FindConsoleFile(0x11, "/optionTop_obj.NCLR");
+    LoadConsoleArchive(CONSOLE_ARCHIVE_OPTION_GROUP);
+    buttonRects = FindConsoleFile(CONSOLE_ARCHIVE_OPTION_GROUP, "/optionTop.bnbl");
+    buttonLayout = FindConsoleFile(CONSOLE_ARCHIVE_OPTION_GROUP, "/optionTop.bncl");
+    buttonImages = FindConsoleFile(CONSOLE_ARCHIVE_OPTION_GROUP, "/optionTop_obj.nce.bncd");
+    buttonPalette = FindConsoleFile(CONSOLE_ARCHIVE_OPTION_GROUP, "/optionTop_obj.NCLR");
     SetLayerRects(2, buttonRects);
-    SetLayerCellLayout(2, buttonLayout);
-    SetLayerNceData(2, buttonImages);
+    SetLayerCellLayout(CELL_LAYER_SUB, buttonLayout);
+    SetLayerNceData(CELL_LAYER_SUB, buttonImages);
     SetLayerPalette(2, buttonPalette);
     gConsole->mTextBoxPool.mSubBgSetupKind = 1;
     gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
-    LoadConsoleSubBg(0x11, "/optionTop_bg.NCLR", "/optionTop_bg.NCGR", "", "/optionTop_bg.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_OPTION_GROUP, "/optionTop_bg.NCLR", "/optionTop_bg.NCGR", "",
+                     "/optionTop_bg.NSCR");
     scene->mUnk_04 = 0;
-    scene->mState = 0;
+    scene->mState = OPTION_TOP_STATE_SLIDE_IN;
     scene->mTargetY = GetCellLayoutY(2, 4);
     for (i = 0; i < 4; i++) {
         scene->mButtonBaseY[i] = GetCellLayoutY(2, gOptionTopButtonCellIds[i]);
@@ -68,10 +81,11 @@ void InitOptionTopScene(struct OptionTopScene *scene) {
             scene->mButtonVelocities[i].mX = 0x10;
             scene->mButtonVelocities[i].mY = 0;
         }
-        SetCellOffset(2, gOptionTopButtonCellIds[i], scene->mButtonOffsets[i].mX, (s16) scene->mButtonOffsets[i].mY);
+        SetCellOffset(CELL_LAYER_SUB, gOptionTopButtonCellIds[i], scene->mButtonOffsets[i].mX,
+                      (s16) scene->mButtonOffsets[i].mY);
     }
     *savedChoice = -2;
-    scene->mChoice = -2;
+    scene->mChoice = OPTION_TOP_CHOICE_NONE;
     PlaceKeepBackSlideOut();
     StartKeepBackSlideIn();
     SetKeepTouchEnabled(FALSE);
@@ -95,7 +109,7 @@ void UpdateOptionTopSceneMain(struct OptionTopScene *scene) {
 
     savedChoice = &scene->mSavedChoice;
     switch (scene->mState) {
-        case 0:
+        case OPTION_TOP_STATE_SLIDE_IN:
             arrived = TRUE;
             for (i = 0; i < 4; i++) {
                 scene->mButtonOffsets[i].mX += scene->mButtonVelocities[i].mX;
@@ -110,17 +124,17 @@ void UpdateOptionTopSceneMain(struct OptionTopScene *scene) {
                 } else {
                     arrived = FALSE;
                 }
-                SetCellOffset(2, gOptionTopButtonCellIds[i], scene->mButtonOffsets[i].mX,
+                SetCellOffset(CELL_LAYER_SUB, gOptionTopButtonCellIds[i], scene->mButtonOffsets[i].mX,
                               (s16) scene->mButtonOffsets[i].mY);
             }
             if (arrived) {
-                scene->mState = 1;
+                scene->mState = OPTION_TOP_STATE_INPUT;
             }
             break;
-        case 1:
+        case OPTION_TOP_STATE_INPUT:
             SetKeepTouchEnabled(TRUE);
             if (gConsole->mKeepPress == KEEP_PRESS_BACK) {
-                scene->mState = 3;
+                scene->mState = OPTION_TOP_STATE_BACK;
                 return;
             }
             if (!gConsole->mSubTouchEnabled) {
@@ -128,23 +142,23 @@ void UpdateOptionTopSceneMain(struct OptionTopScene *scene) {
             }
             touchY = gTouchState.mY;
             touchX = gTouchState.mX;
-            rectId = FindRectAtPoint(2, touchX, touchY);
+            rectId = FindRectAtPoint(CELL_LAYER_SUB, touchX, touchY);
             if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0) {
                 return;
             }
             picked = TRUE;
             switch (rectId) {
                 case 0:
-                    scene->mChoice = 0;
+                    scene->mChoice = OPTION_TOP_CHOICE_OWNER_INFO;
                     break;
                 case 1:
-                    scene->mChoice = 1;
+                    scene->mChoice = OPTION_TOP_CHOICE_FRIEND_LIST;
                     break;
                 case 2:
-                    scene->mChoice = 2;
+                    scene->mChoice = OPTION_TOP_CHOICE_BEST_RECORDS;
                     break;
                 case 3:
-                    scene->mChoice = 3;
+                    scene->mChoice = OPTION_TOP_CHOICE_SYSTEM;
                     break;
                 default:
                     picked = FALSE;
@@ -155,13 +169,14 @@ void UpdateOptionTopSceneMain(struct OptionTopScene *scene) {
             }
             i = (s8) scene->mChoice;
             button = &scene->mButtons[i];
-            InitButton(button, 2, gOptionTopButtonCellIds[i], TRUE, i * 2 + 1, i * 2 + 2, FALSE, 0, 0, 0xa, 0xa);
+            InitButton(button, CELL_LAYER_SUB, gOptionTopButtonCellIds[i], TRUE, i * 2 + 1, i * 2 + 2, FALSE, 0, 0, 0xa,
+                       0xa);
             PressButton(button, touchX, touchY);
-            scene->mState = 2;
+            scene->mState = OPTION_TOP_STATE_BUTTON_PRESS;
             SetKeepTouchEnabled(FALSE);
             PlayCommonSound(COMMON_SOUND_OPTION_TOP_BUTTON);
             break;
-        case 2:
+        case OPTION_TOP_STATE_BUTTON_PRESS:
             if (UpdateButton(&scene->mButtons[scene->mChoice]) == NULL) {
                 return;
             }
@@ -174,10 +189,10 @@ void UpdateOptionTopSceneMain(struct OptionTopScene *scene) {
                     scene->mButtonVelocities[i].mY = 0;
                 }
             }
-            scene->mState = 4;
+            scene->mState = OPTION_TOP_STATE_SLIDE_OUT;
             StartKeepBackSlideOut();
             break;
-        case 3:
+        case OPTION_TOP_STATE_BACK:
             if (gConsole->mKeepPressDone != KEEP_PRESS_BACK) {
                 return;
             }
@@ -185,7 +200,7 @@ void UpdateOptionTopSceneMain(struct OptionTopScene *scene) {
             PlayCommonSound(COMMON_SOUND_OPTION_TOP_LEAVE);
             StartSubFadeToFadedPositive(0x14);
             break;
-        case 4:
+        case OPTION_TOP_STATE_SLIDE_OUT:
             gone = TRUE;
             for (i = 0; i < 4; i++) {
                 scene->mButtonOffsets[i].mX += scene->mButtonVelocities[i].mX;
@@ -203,7 +218,7 @@ void UpdateOptionTopSceneMain(struct OptionTopScene *scene) {
                         gone = FALSE;
                     }
                 }
-                SetCellOffset(2, gOptionTopButtonCellIds[i], scene->mButtonOffsets[i].mX,
+                SetCellOffset(CELL_LAYER_SUB, gOptionTopButtonCellIds[i], scene->mButtonOffsets[i].mX,
                               (s16) scene->mButtonOffsets[i].mY);
             }
             if (!gone) {

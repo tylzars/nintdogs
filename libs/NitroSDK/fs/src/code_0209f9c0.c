@@ -5,6 +5,7 @@
 #include "main/code_020ff0dc.h"
 #include "code_0209f674.h"
 #include "main/code_020ee564.h"
+#include "main/code_020dc7dc.h"
 
 void InitRecycleGroupScene(struct RecycleGroupScene *scene) {
     s32 group;
@@ -19,23 +20,24 @@ void InitRecycleGroupScene(struct RecycleGroupScene *scene) {
     void *nceData;
 
     greetingShown = &scene->mGreetingShown;
-    LoadConsoleArchive(0x22);
-    rects = FindConsoleFile(0x22, "/recycle_group.bnbl");
-    cellLayout = FindConsoleFile(0x22, "/recycle_group.bncl");
-    labelLayout = FindConsoleFile(0x22, "/recycle_group.bnll");
-    nceData = FindConsoleFile(0x22, "/item_group_obj.nce.bncd");
-    palette = FindConsoleFile(0x22, "/item_group_obj.NCLR");
+    LoadConsoleArchive(CONSOLE_ARCHIVE_SHOP_GROUP);
+    rects = FindConsoleFile(CONSOLE_ARCHIVE_SHOP_GROUP, "/recycle_group.bnbl");
+    cellLayout = FindConsoleFile(CONSOLE_ARCHIVE_SHOP_GROUP, "/recycle_group.bncl");
+    labelLayout = FindConsoleFile(CONSOLE_ARCHIVE_SHOP_GROUP, "/recycle_group.bnll");
+    nceData = FindConsoleFile(CONSOLE_ARCHIVE_SHOP_GROUP, "/item_group_obj.nce.bncd");
+    palette = FindConsoleFile(CONSOLE_ARCHIVE_SHOP_GROUP, "/item_group_obj.NCLR");
     SetLayerRects(2, rects);
-    SetLayerCellLayout(2, cellLayout);
+    SetLayerCellLayout(CELL_LAYER_SUB, cellLayout);
     SetLayerLabelLayout(2, labelLayout);
-    SetLayerNceData(2, nceData);
+    SetLayerNceData(CELL_LAYER_SUB, nceData);
     SetLayerPalette(2, palette);
-    LoadConsoleSubBg(0x22, "/recycle_group_bg.NCLR", "/recycle_group_bg.NCGR", "", "/recycle_group.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_SHOP_GROUP, "/recycle_group_bg.NCLR", "/recycle_group_bg.NCGR", "",
+                     "/recycle_group.NSCR");
     gConsole->mTextBoxPool.mSubBgSetupKind = 5;
     gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
-    LoadConsoleArchive(0x33);
-    LoadConsoleMainBg(0x33, "/ht_shopUp_bg_02.NCLR", "/ht_shopUp_bg_02.NCGR", "/ht_shopUp_bg_02.NSCR",
-                      "/ht_shopUp_bg_02.NSCR");
+    LoadConsoleArchive(CONSOLE_ARCHIVE_SHOP_MAINBG_RECYCLE);
+    LoadConsoleMainBg(CONSOLE_ARCHIVE_SHOP_MAINBG_RECYCLE, "/ht_shopUp_bg_02.NCLR", "/ht_shopUp_bg_02.NCGR",
+                      "/ht_shopUp_bg_02.NSCR", "/ht_shopUp_bg_02.NSCR");
     SetConsoleMessageFile(2, 0, 3);
     ResetTextBoxes();
     for (group = 0; group < 7; group++) {
@@ -46,7 +48,7 @@ void InitRecycleGroupScene(struct RecycleGroupScene *scene) {
         PrintTextBox(0, labelLayout, cell, cell, text);
     }
     for (hiddenCell = 0; hiddenCell < 7; hiddenCell++) {
-        SetCellVisible(2, (u16) (hiddenCell + 0xe), FALSE);
+        SetCellVisible(CELL_LAYER_SUB, (u16) (hiddenCell + 0xe), FALSE);
     }
     ResetKeepButtons();
     ShowMoneyCounter();

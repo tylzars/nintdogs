@@ -8,6 +8,13 @@
 #define FRAME_CALLBACK_AFTER_WAIT 2
 #define FRAME_CALLBACK_FRAME_END 3
 
+#define DISPLAY_LAYER_NONE 0
+#define DISPLAY_LAYER_BG0 1
+#define DISPLAY_LAYER_BG1 2
+#define DISPLAY_LAYER_BG2 4
+#define DISPLAY_LAYER_BG3 8
+#define DISPLAY_LAYER_OBJ 0x10
+
 struct Bg23CntFields {
     /* 0 */ u16 mBgCntLow2;
     /* 2 */ u16 mBgCntMosaic;

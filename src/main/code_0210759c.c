@@ -58,23 +58,23 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
     s32 mode;
     s32 unlockLevel;
 
-    LoadConsoleArchive(0x1c);
-    if (gConsole->mMode == 3) {
-        LoadConsoleArchive(0x1a);
+    LoadConsoleArchive(CONSOLE_ARCHIVE_HOME_CLOCK);
+    if (gConsole->mMode == CONSOLE_MODE_BATH) {
+        LoadConsoleArchive(CONSOLE_ARCHIVE_SHOWER_MODE);
     }
-    rects = FindConsoleFile(0x1c, "/clock.bnbl");
-    layout = FindConsoleFile(0x1c, "/clock.bncl");
-    objBank = FindConsoleFile(0x1c, "/fs_home_clock_obj.nce.bncd");
-    palette = FindConsoleFile(0x1c, "/fs_home_clock_obj.NCLR");
-    labels = FindConsoleFile(0x1c, "/clock.bnll");
+    rects = FindConsoleFile(CONSOLE_ARCHIVE_HOME_CLOCK, "/clock.bnbl");
+    layout = FindConsoleFile(CONSOLE_ARCHIVE_HOME_CLOCK, "/clock.bncl");
+    objBank = FindConsoleFile(CONSOLE_ARCHIVE_HOME_CLOCK, "/fs_home_clock_obj.nce.bncd");
+    palette = FindConsoleFile(CONSOLE_ARCHIVE_HOME_CLOCK, "/fs_home_clock_obj.NCLR");
+    labels = FindConsoleFile(CONSOLE_ARCHIVE_HOME_CLOCK, "/clock.bnll");
     SetLayerRects(2, rects);
-    SetLayerCellLayout(2, layout);
-    SetLayerNceData(2, objBank);
+    SetLayerCellLayout(CELL_LAYER_SUB, layout);
+    SetLayerNceData(CELL_LAYER_SUB, objBank);
     SetLayerPalette(2, palette);
     SetLayerLabelLayout(2, labels);
     gConsole->mTextBoxPool.mSubBgSetupKind = 1;
     gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
-    LoadConsoleSubBg(0x1c, "/fs_home_bg.NCLR", "/fs_home_bg.NCGR", "", "/fs_home_bg.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_HOME_CLOCK, "/fs_home_bg.NCLR", "/fs_home_bg.NCGR", "", "/fs_home_bg.NSCR");
     SetLayerCellPriorities(2, 2);
     clockScene->mStateFrames = 0;
     ResetTextBoxes();
@@ -116,7 +116,7 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
     InitNumberDisplay(&clockScene->mDayDigits, 2, 0x15, 0x27, 2, clockState->mNow.mDateHour.mDay, FALSE, 0);
     InitNumberDisplay(&clockScene->mHourDigits, 2, 0x15, 0x29, 2, clockState->mNow.mDateHour.mHour, FALSE, 0);
     InitNumberDisplay(&clockScene->mMinuteDigits, 2, 0x15, 0x2c, 2, clockState->mNow.mMinute, FALSE, 0);
-    SetCellVisible(2, 0x1f, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 0x1f, FALSE);
     isAnalog = IsClockStyleA();
     SetCellListVisible(2, gClockAnalogCells, isAnalog);
     isDigital = isAnalog == 0;
@@ -125,8 +125,8 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
     HideMoneyCounter();
     console = gConsole;
     mode = console->mMode;
-    if (mode != 0) {
-        if (mode == 4) {
+    if (mode != CONSOLE_MODE_DEFAULT) {
+        if (mode == CONSOLE_MODE_PARK_OR_NET_PLAY) {
             console->mKeep.mOtherButtonsHidden = FALSE;
         }
     } else {
@@ -169,8 +169,8 @@ void UpdateHomeClockScene(struct HomeClockScene *clock) {
     if (selected >= 0 && selected < 3) {
         flags->mIsSelected[selected] = TRUE;
     }
-    SetCellVisible(2, 0xd, selectedDogs.mIsSelected[0]);
-    SetCellVisible(2, 0xe, selectedDogs.mIsSecondSelected);
-    SetCellVisible(2, 0xf, selectedDogs.mIsThirdSelected);
+    SetCellVisible(CELL_LAYER_SUB, 0xd, selectedDogs.mIsSelected[0]);
+    SetCellVisible(CELL_LAYER_SUB, 0xe, selectedDogs.mIsSecondSelected);
+    SetCellVisible(CELL_LAYER_SUB, 0xf, selectedDogs.mIsThirdSelected);
     UpdateSelectedDogMarks(0xd);
 }

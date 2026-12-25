@@ -23,23 +23,23 @@ void InitCountNumberPanel(struct CountNumberPanel *countNumber) {
 
     countNumber->mZeroFrames = 0;
     countNumber->mShownNumber = 0;
-    cellLayout = FindConsoleFile(0, "/count_number.bncl");
-    nceData = FindConsoleFile(0, "/count_number.nce.bncd");
-    paletteData = FindConsoleFile(0, "/count_number.NCLR");
+    cellLayout = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/count_number.bncl");
+    nceData = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/count_number.nce.bncd");
+    paletteData = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/count_number.NCLR");
     SetLayerRects(0, NULL);
-    SetLayerCellLayout(0, cellLayout);
-    SetLayerNceData(0, nceData);
+    SetLayerCellLayout(CELL_LAYER_MAIN, cellLayout);
+    SetLayerNceData(CELL_LAYER_MAIN, nceData);
     SetLayerPalette(0, paletteData);
     isThree = (countNumber->mShownNumber == COUNT_NUMBER_THREE);
-    SetCellVisible(0, 2, isThree);
+    SetCellVisible(CELL_LAYER_MAIN, 2, isThree);
     isTwo = (countNumber->mShownNumber == COUNT_NUMBER_TWO);
-    SetCellVisible(0, 1, isTwo);
+    SetCellVisible(CELL_LAYER_MAIN, 1, isTwo);
     state = countNumber->mShownNumber;
     isOne = (state == COUNT_NUMBER_ONE);
-    SetCellVisible(0, 0, isOne);
+    SetCellVisible(CELL_LAYER_MAIN, 0, isOne);
     isZero = (countNumber->mShownNumber == COUNT_NUMBER_ZERO);
-    SetCellVisible(0, 3, isZero);
-    SetCellVisible(0, 4, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN, 3, isZero);
+    SetCellVisible(CELL_LAYER_MAIN, 4, FALSE);
 }
 
 void NopAdvanceCountNumberPanel(void) {}
@@ -83,7 +83,7 @@ void AdvanceCountNumberPanelMain(struct CountNumberPanel *countNumber) {
             break;
         case 0:
             zeroFrames = countNumber->mZeroFrames;
-            if (zeroFrames >= 0x1e || gConsole->mMode == 7) {
+            if (zeroFrames >= 0x1e || gConsole->mMode == CONSOLE_MODE_AGILITY) {
                 countNumber->mShownNumber = COUNT_NUMBER_END;
             } else {
                 countNumber->mZeroFrames = zeroFrames + 1;
@@ -95,28 +95,28 @@ void AdvanceCountNumberPanelMain(struct CountNumberPanel *countNumber) {
             break;
     }
     isThree = (countNumber->mShownNumber == COUNT_NUMBER_THREE);
-    SetCellVisible(0, 2, isThree);
+    SetCellVisible(CELL_LAYER_MAIN, 2, isThree);
     isTwo = (countNumber->mShownNumber == COUNT_NUMBER_TWO);
-    SetCellVisible(0, 1, isTwo);
+    SetCellVisible(CELL_LAYER_MAIN, 1, isTwo);
     state = countNumber->mShownNumber;
     isOne = (state == COUNT_NUMBER_ONE);
-    SetCellVisible(0, 0, isOne);
+    SetCellVisible(CELL_LAYER_MAIN, 0, isOne);
     isZero = (countNumber->mShownNumber == COUNT_NUMBER_ZERO);
-    SetCellVisible(0, 3, isZero);
-    SetCellVisible(0, 4, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN, 3, isZero);
+    SetCellVisible(CELL_LAYER_MAIN, 4, FALSE);
     if (countNumber->mShownNumber != COUNT_NUMBER_END) {
         return;
     }
     consoleMode = gConsole->mMode;
     switch (consoleMode) {
-        case 5:
-            RequestPanel(2);
+        case CONSOLE_MODE_DISC_DOG_OR_COMPE_END:
+            RequestPanel(PANEL_ID_DC_POINT);
             return;
-        case 6:
-            RequestPanel(9);
+        case CONSOLE_MODE_DOG_SHOW:
+            RequestPanel(PANEL_ID_DS_POINT);
             return;
-        case 7:
-            RequestPanel(0xb);
+        case CONSOLE_MODE_AGILITY:
+            RequestPanel(PANEL_ID_AG_COUNT);
             return;
         default:
             ClosePanel();
@@ -144,13 +144,13 @@ void AdvanceCountNumberPanelClose(struct CountNumberPanel *countState) {
     if (countState->mShownNumber != COUNT_NUMBER_THREE) {
         isThree = FALSE;
     }
-    SetCellVisible(0, 2, isThree);
+    SetCellVisible(CELL_LAYER_MAIN, 2, isThree);
     isTwo = (countState->mShownNumber == COUNT_NUMBER_TWO);
-    SetCellVisible(0, 1, isTwo);
+    SetCellVisible(CELL_LAYER_MAIN, 1, isTwo);
     state = countState->mShownNumber;
     isOne = (state == COUNT_NUMBER_ONE);
-    SetCellVisible(0, 0, isOne);
+    SetCellVisible(CELL_LAYER_MAIN, 0, isOne);
     isZero = (countState->mShownNumber == COUNT_NUMBER_ZERO);
-    SetCellVisible(0, 3, isZero);
-    SetCellVisible(0, 4, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN, 3, isZero);
+    SetCellVisible(CELL_LAYER_MAIN, 4, FALSE);
 }

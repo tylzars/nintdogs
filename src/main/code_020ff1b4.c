@@ -220,8 +220,8 @@ void InitConsoleArchives(struct Console *archives, NNSFndHeapHandle heap) {
     MIi_CpuClear16(zero, archives, 0xa8);
     size = 0x19000;
     mode = gConsole->mMode;
-    if (mode != 9) {
-        if (mode == 0xa) {
+    if (mode != CONSOLE_MODE_SHOP_OR_HOTEL) {
+        if (mode == CONSOLE_MODE_KENNEL) {
             size = 0x1b800;
         }
     } else {

@@ -2,6 +2,11 @@
 
 #include "types.h"
 
+#define CELL_LAYER_MAIN 0
+#define CELL_LAYER_MAIN_KEEP 1
+#define CELL_LAYER_SUB 2
+#define CELL_LAYER_SUB_KEEP 3
+
 struct DogShowPointText {
     /* 00 */ BOOL mUnk_00;
     /* 04 */ s32 mTrick;

@@ -26,12 +26,12 @@ void UpdateKeyboardScene(struct KeyboardScene *keyboard) {
     if (keyboard->mButtonTimer != 0) {
         return;
     }
-    SetCellOffset(2, 5, 0, 0);
-    SetCellOffset(2, 6, 0, 0);
-    SetCellOffset(2, 9, 0, 0);
-    SetCellOffset(2, 7, 0, 0);
-    SetCellOffset(2, 8, 0, 0);
-    SetCellOffset(2, 0xa, 0, 0);
+    SetCellOffset(CELL_LAYER_SUB, 5, 0, 0);
+    SetCellOffset(CELL_LAYER_SUB, 6, 0, 0);
+    SetCellOffset(CELL_LAYER_SUB, 9, 0, 0);
+    SetCellOffset(CELL_LAYER_SUB, 7, 0, 0);
+    SetCellOffset(CELL_LAYER_SUB, 8, 0, 0);
+    SetCellOffset(CELL_LAYER_SUB, 0xa, 0, 0);
 }
 
 void SetupKeyboardSceneMain(struct KeyboardScene *result) {
@@ -79,7 +79,7 @@ void PrintKeyboardText(struct KeyboardScene *keyboard) {
     keyboard->mCursorX = (keyboard->mTextX << 3) + ((u16) (cursorIndex % charsPerRow) << 4);
     keyboard->mCursorY = (keyboard->mTextY << 3) + ((u16) (cursorIndex / charsPerRow) << 4) + 3;
     SetCellLayoutPos(2, 0xe, 0, 0);
-    SetCellOffset(2, 0xe, keyboard->mCursorX, keyboard->mCursorY);
+    SetCellOffset(CELL_LAYER_SUB, 0xe, keyboard->mCursorX, keyboard->mCursorY);
 }
 
 static inline void SetScreenMapPalette(u16 *entries, s32 width, s32 height, u16 paletteBits) {
@@ -204,7 +204,7 @@ void PressJpKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY) 
     struct KeyboardSettings *toJp4Settings;
 
     settings = &keyboard->mSettings;
-    key = FindRectAtPoint(2, touchX, touchY);
+    key = FindRectAtPoint(CELL_LAYER_SUB, touchX, touchY);
     if (key < 0) {
         return;
     }
@@ -234,8 +234,8 @@ void PressJpKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY) 
             PlayKeyboardKeySound();
             if (keyboard->mSettings.mLayout == KEYBOARD_LAYOUT_JP_4) {
                 toJp3Settings->mLayout = 3;
-                SetKeyboardKeyPalette(keyboard, 9, 1);
-                SetKeyboardKeyPalette(keyboard, 0x15, 0);
+                SetKeyboardKeyPalette(keyboard, KEYBOARD_KEY_JP_3, 1);
+                SetKeyboardKeyPalette(keyboard, KEYBOARD_KEY_JP_4, 0);
                 SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_JP_3, TRUE);
             }
             break;
@@ -244,8 +244,8 @@ void PressJpKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY) 
             PlayKeyboardKeySound();
             if (keyboard->mSettings.mLayout == KEYBOARD_LAYOUT_JP_3) {
                 toJp4Settings->mLayout = 4;
-                SetKeyboardKeyPalette(keyboard, 0x15, 1);
-                SetKeyboardKeyPalette(keyboard, 9, 0);
+                SetKeyboardKeyPalette(keyboard, KEYBOARD_KEY_JP_4, 1);
+                SetKeyboardKeyPalette(keyboard, KEYBOARD_KEY_JP_3, 0);
                 SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_JP_4, TRUE);
             }
             break;
@@ -305,26 +305,26 @@ void PressJpKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY) 
             case 5:
                 PlayKeyboardCancelSound();
                 keyboard->mResult = KEYBOARD_RESULT_CANCELLED;
-                SetCellOffset(2, 5, 2, 2);
-                SetCellOffset(2, 7, 2, 2);
+                SetCellOffset(CELL_LAYER_SUB, 5, 2, 2);
+                SetCellOffset(CELL_LAYER_SUB, 7, 2, 2);
                 keyboard->mButtonTimer = 5;
                 return;
             case 6:
                 PlayKeyboardConfirmSound();
                 keyboard->mResult = KEYBOARD_RESULT_CONFIRMED;
-                SetCellOffset(2, 6, 2, 2);
-                SetCellOffset(2, 8, 2, 2);
+                SetCellOffset(CELL_LAYER_SUB, 6, 2, 2);
+                SetCellOffset(CELL_LAYER_SUB, 8, 2, 2);
                 keyboard->mButtonTimer = 5;
                 return;
         }
         return;
     }
-    if (FindRectAtPointFrom(2, 0x41, touchX, touchY) != 0x41) {
+    if (FindRectAtPointFrom(CELL_LAYER_SUB, 0x41, touchX, touchY) != 0x41) {
         return;
     }
     PlayKeyboardConfirmSound();
     keyboard->mResult = KEYBOARD_RESULT_CONFIRMED;
-    SetCellOffset(2, 9, 2, 2);
-    SetCellOffset(2, 0xa, 2, 2);
+    SetCellOffset(CELL_LAYER_SUB, 9, 2, 2);
+    SetCellOffset(CELL_LAYER_SUB, 0xa, 2, 2);
     keyboard->mButtonTimer = 5;
 }

@@ -20,12 +20,12 @@ void UpdateAgPointBg(s32 archive, struct AgPointScreen *screen) {
 
     showTimer = screen->mBgShowTimer;
     if (showTimer > 0 && (screen->mBgShowTimer = showTimer - 1) == 0) {
-        SetConsolePlanesVisible(0, 4, TRUE);
+        SetConsolePlanesVisible(CONSOLE_LAYER_MAIN, CONSOLE_PLANE_BG2, TRUE);
     }
     background = screen->mNextBg;
     switch (background) {
         case 1:
-            if (gConsole->mMode == 7) {
+            if (gConsole->mMode == CONSOLE_MODE_AGILITY) {
                 LoadConsoleMainBg(archive, "/ag_point_bg.NCLR", "/ag_point_bg.NCGR", "/ag_point_bg_01.NSCR",
                                   "/ag_point_bg_01.NSCR");
             } else {
@@ -70,34 +70,36 @@ void InitAgPoint(struct AgPointScreen *screen) {
     screen->mBgTimer = 0;
     screen->mBgShowTimer = 0;
     screen->mMainStarted = FALSE;
-    if (gConsole->mMode == 8) {
+    if (gConsole->mMode == CONSOLE_MODE_AGI_MAP) {
         SetLayerRects(0, NULL);
-        SetLayerCellLayout(0, NULL);
-        SetLayerNceData(0, NULL);
+        SetLayerCellLayout(CELL_LAYER_MAIN, NULL);
+        SetLayerNceData(CELL_LAYER_MAIN, NULL);
         SetLayerPalette(0, NULL);
         return;
     }
-    rects = FindConsoleFile(0, "/ag_point.bnbl");
-    layout = FindConsoleFile(0, "/ag_point.bncl");
-    objBank = FindConsoleFile(0, "/ag_point_obj.nce.bncd");
-    palette = FindConsoleFile(0, "/ag_point_obj.NCLR");
+    rects = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/ag_point.bnbl");
+    layout = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/ag_point.bncl");
+    objBank = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/ag_point_obj.nce.bncd");
+    palette = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/ag_point_obj.NCLR");
     SetLayerRects(0, rects);
-    SetLayerCellLayout(0, layout);
-    SetLayerNceData(0, objBank);
+    SetLayerCellLayout(CELL_LAYER_MAIN, layout);
+    SetLayerNceData(CELL_LAYER_MAIN, objBank);
     SetLayerPalette(0, palette);
     InitNumberDisplay(&screen->mFaultDigits, 0, 0x18, 2, 2, screen->mFaultPoints, FALSE, 0);
     InitNumberDisplay(&screen->mTimeDigits, 0, 0x18, 7, 4, screen->mTimeHundredths, FALSE, 0);
     InitNumberDisplay(&screen->mTimeLimitDigits, 0, 0x18, 0xd, 4, screen->mTimeLimitHundredths, FALSE, 0);
     InitNumberDisplay(&screen->mOpeningTimeLimitDigits, 0, 0x22, 0x14, 4, screen->mTimeLimitHundredths, FALSE, 0);
-    InitSlideByOffset(&screen->mTopSlide, 0, gAgPointTopSlideCells, 1, 0, -0x40, 0x10);
-    InitSlideByOffset(&screen->mLeftSlide, 0, gAgPointLeftSlideCells, 0, -0x100, 0, 0x10);
-    InitSlideByOffset(&screen->mOpeningTimeLimitInSlide, 0, gAgPointOpeningTimeLimitCells, 0x11, 0, 0xc8, 0x10);
-    InitSlideByOffset(&screen->mOpeningTimeLimitOutSlide, 0, gAgPointOpeningTimeLimitCells, 0x11, 0x28, -0x6e, 0x10);
+    InitSlideByOffset(&screen->mTopSlide, CELL_LAYER_MAIN, gAgPointTopSlideCells, 1, 0, -0x40, 0x10);
+    InitSlideByOffset(&screen->mLeftSlide, CELL_LAYER_MAIN, gAgPointLeftSlideCells, 0, -0x100, 0, 0x10);
+    InitSlideByOffset(&screen->mOpeningTimeLimitInSlide, CELL_LAYER_MAIN, gAgPointOpeningTimeLimitCells, 0x11, 0, 0xc8,
+                      0x10);
+    InitSlideByOffset(&screen->mOpeningTimeLimitOutSlide, CELL_LAYER_MAIN, gAgPointOpeningTimeLimitCells, 0x11, 0x28,
+                      -0x6e, 0x10);
     PlaceSlideOut(&screen->mTopSlide);
     PlaceSlideOut(&screen->mLeftSlide);
     PlaceSlideIn(&screen->mOpeningTimeLimitOutSlide);
     PlaceSlideOut(&screen->mOpeningTimeLimitInSlide);
-    SetCellVisible(0, 0x2c, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN, 0x2c, FALSE);
 }
 
 void AdvanceAgPoint(struct AgPointScreen *screen) {
@@ -105,7 +107,7 @@ void AdvanceAgPoint(struct AgPointScreen *screen) {
     s32 scaledFrames;
     s32 timer;
 
-    if (gConsole->mMode == 7) {
+    if (gConsole->mMode == CONSOLE_MODE_AGILITY) {
         UpdateSlide(&screen->mTopSlide, TRUE);
         UpdateSlide(&screen->mLeftSlide, TRUE);
         panelState = gPanel->mState;
@@ -133,7 +135,7 @@ void AdvanceAgPoint(struct AgPointScreen *screen) {
     if (screen->mBgTimer != 0) {
         return;
     }
-    SetConsolePlanesVisible(0, 4, FALSE);
+    SetConsolePlanesVisible(CONSOLE_LAYER_MAIN, CONSOLE_PLANE_BG2, FALSE);
 }
 
 void SetupAgPointMain(struct AgPointScreen *screen) {
@@ -148,8 +150,8 @@ void AdvanceAgPointMain(struct AgPointScreen *screen) {
 
     firstTimer = screen->mOpeningTimeLimitOutTimer;
     if (firstTimer > 0 && (screen->mOpeningTimeLimitOutTimer = firstTimer - 1) == 0 && (mode = gConsole->mMode) == 7) {
-        if (mode == 7) {
-            SetCellVisible(0, 0, FALSE);
+        if (mode == CONSOLE_MODE_AGILITY) {
+            SetCellVisible(CELL_LAYER_MAIN, 0, FALSE);
         }
         StartSlideOut(&screen->mOpeningTimeLimitOutSlide);
     }
@@ -161,7 +163,7 @@ void AdvanceAgPointMain(struct AgPointScreen *screen) {
     if (screen->mTimeLimitShowTimer != 0) {
         return;
     }
-    if (gConsole->mMode != 7) {
+    if (gConsole->mMode != CONSOLE_MODE_AGILITY) {
         return;
     }
     SetCellListVisible(0, gAgPointOpeningTimeLimitCells, FALSE);
@@ -170,17 +172,17 @@ void AdvanceAgPointMain(struct AgPointScreen *screen) {
 
 void SetupAgPointOpen(struct AgPointScreen *screen) {
     screen->mStateFrames = 0;
-    if (gConsole->mMode == 7) {
+    if (gConsole->mMode == CONSOLE_MODE_AGILITY) {
         StartSlideIn(&screen->mTopSlide);
         StartSlideIn(&screen->mLeftSlide);
         StartSlideIn(&screen->mOpeningTimeLimitInSlide);
     }
     screen->mOpeningTimeLimitOutTimer = 0x3c;
-    if (gConsole->mMode == 7) {
-        SetCellVisible(0, 0, TRUE);
+    if (gConsole->mMode == CONSOLE_MODE_AGILITY) {
+        SetCellVisible(CELL_LAYER_MAIN, 0, TRUE);
     }
     screen->mTimeLimitShowTimer = 0x4c;
-    if (gConsole->mMode != 7) {
+    if (gConsole->mMode != CONSOLE_MODE_AGILITY) {
         return;
     }
     SetCellListVisible(0, gAgPointOpeningTimeLimitCells, TRUE);
@@ -196,12 +198,12 @@ void AdvanceAgPointOpen(struct AgPointScreen *frames) {
 
 void SetupAgPointClose(struct AgPointScreen *screen) {
     screen->mStateFrames = 0;
-    if (gConsole->mMode != 7) {
+    if (gConsole->mMode != CONSOLE_MODE_AGILITY) {
         return;
     }
     StartSlideOut(&screen->mTopSlide);
-    if (gConsole->mMode != 7) {
+    if (gConsole->mMode != CONSOLE_MODE_AGILITY) {
         return;
     }
-    SetCellVisible(0, 0, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN, 0, FALSE);
 }

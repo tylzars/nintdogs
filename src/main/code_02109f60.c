@@ -15,8 +15,8 @@ void InitDigitalClock(struct DigitalClock *clock) {
 
     files = &gConsole->mClock3d;
     SetLayerRects(0, NULL);
-    SetLayerCellLayout(0, files->mCellLayout);
-    SetLayerNceData(0, files->mImages);
+    SetLayerCellLayout(CELL_LAYER_MAIN, files->mCellLayout);
+    SetLayerNceData(CELL_LAYER_MAIN, files->mImages);
     SetLayerPalette(0, files->mPalette);
     dateTime = &gConsole->mClock;
     InitNumberDisplay(&clock->mMonthNumber, 0, 2, 0xe, 2, dateTime->mNow.mDateHour.mMonth, FALSE, 0);
@@ -45,8 +45,8 @@ void AdvanceDigitalClock(struct DigitalClock *clock) {
         if (clock->mPrevPowCntBit15Clear == TRUE) {
             files = &gConsole->mClock3d;
             SetLayerRects(0, NULL);
-            SetLayerCellLayout(0, files->mCellLayout);
-            SetLayerNceData(0, files->mImages);
+            SetLayerCellLayout(CELL_LAYER_MAIN, files->mCellLayout);
+            SetLayerNceData(CELL_LAYER_MAIN, files->mImages);
             SetLayerPalette(0, files->mPalette);
             reloadTime = &gConsole->mClock;
             InitNumberDisplay(&clock->mMonthNumber, 0, 2, 0xe, 2, reloadTime->mNow.mDateHour.mMonth, FALSE, 0);
@@ -70,10 +70,10 @@ void AdvanceDigitalClockMain(void) {
         SetCellListPalette(0, gDigitalClockPal1Cells, 1);
         SetCellListPalette(0, gDigitalClockPal0Cells, 0);
         for (j = 0; j < 0xa; j++) {
-            SetCellVisible(0, (u16) (j + 2), FALSE);
+            SetCellVisible(CELL_LAYER_MAIN, (u16) (j + 2), FALSE);
         }
-        SetCellVisible(0, 0xc, FALSE);
-        SetCellVisible(0, 0xd, FALSE);
+        SetCellVisible(CELL_LAYER_MAIN, 0xc, FALSE);
+        SetCellVisible(CELL_LAYER_MAIN, 0xd, FALSE);
         return;
     }
     SetCellListVisible(0, gDigitalClockPal1Cells, TRUE);
@@ -81,10 +81,10 @@ void AdvanceDigitalClockMain(void) {
     SetCellListPalette(0, gDigitalClockPal1Cells, 1);
     SetCellListPalette(0, gDigitalClockPal0Cells, 0);
     for (i = 0; i < 0xa; i++) {
-        SetCellVisible(0, (u16) (i + 2), FALSE);
+        SetCellVisible(CELL_LAYER_MAIN, (u16) (i + 2), FALSE);
     }
-    SetCellVisible(0, 0xc, FALSE);
-    SetCellVisible(0, 0xd, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN, 0xc, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN, 0xd, FALSE);
 }
 
 void SetupDigitalClockOpen(void) {
@@ -95,10 +95,10 @@ void SetupDigitalClockOpen(void) {
     SetCellListPalette(0, gDigitalClockPal1Cells, 1);
     SetCellListPalette(0, gDigitalClockPal0Cells, 0);
     for (i = 0; i < 0xa; i++) {
-        SetCellVisible(0, (u16) (i + 2), FALSE);
+        SetCellVisible(CELL_LAYER_MAIN, (u16) (i + 2), FALSE);
     }
-    SetCellVisible(0, 0xc, FALSE);
-    SetCellVisible(0, 0xd, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN, 0xc, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN, 0xd, FALSE);
 }
 
 void AdvanceDigitalClockOpen(void) {
@@ -115,9 +115,9 @@ void AdvanceDigitalClockClose(void) {
     SetCellListPalette(0, gDigitalClockPal1Cells, 1);
     SetCellListPalette(0, gDigitalClockPal0Cells, 0);
     for (i = 0; i < 0xa; i++) {
-        SetCellVisible(0, (u16) (i + 2), FALSE);
+        SetCellVisible(CELL_LAYER_MAIN, (u16) (i + 2), FALSE);
     }
-    SetCellVisible(0, 0xc, FALSE);
-    SetCellVisible(0, 0xd, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN, 0xc, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN, 0xd, FALSE);
     gPanel->mCloseDone = TRUE;
 }

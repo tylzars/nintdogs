@@ -16,7 +16,7 @@ void *FindConsoleFile(s32 archiveId, char *name) {
     if ((u8) *name == 0) {
         return file;
     }
-    if (archiveId == 0) {
+    if (archiveId == CONSOLE_ARCHIVE_SCENE_DIR) {
         file = FindSceneDirFile(name);
     } else if (gConsoleArchives->mHeapStateRecorded) {
         for (slot = 0; slot < 10; slot++) {

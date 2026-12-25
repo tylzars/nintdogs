@@ -28,7 +28,7 @@ struct DisplaySettings *CreateConsoleTestDisplay(NNSFndHeapHandle heap) {
     struct DisplaySettingsDesc params;
 
     InitDisplaySettingsDesc(&params);
-    params.mMainDisplayMask = 0x17;
+    params.mMainDisplayMask = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_OBJ;
     params.mMainBgMode = 0;
     params.mDispMode = 1;
     params.mBankForBG = 4;
@@ -63,25 +63,25 @@ void InitConsoleTestWork(void *heap, s32 archiveKind) {
     kind = work->mKind;
     switch (kind) {
         case 0:
-            work->mConsole = CreateConsole(2, heap);
+            work->mConsole = CreateConsole(CONSOLE_MODE_MESSAGE_TEST, heap);
             break;
         case 1:
-            work->mConsole = CreateConsole(9, heap);
+            work->mConsole = CreateConsole(CONSOLE_MODE_SHOP_OR_HOTEL, heap);
             break;
         case 2:
-            work->mConsole = CreateConsole(9, heap);
+            work->mConsole = CreateConsole(CONSOLE_MODE_SHOP_OR_HOTEL, heap);
             break;
         case 3:
-            work->mConsole = CreateConsole(0, heap);
+            work->mConsole = CreateConsole(CONSOLE_MODE_DEFAULT, heap);
             break;
         case 4:
-            work->mConsole = CreateConsole(0, heap);
+            work->mConsole = CreateConsole(CONSOLE_MODE_DEFAULT, heap);
             break;
         case 6:
-            work->mConsole = CreateConsole(1, heap);
+            work->mConsole = CreateConsole(CONSOLE_MODE_OPENING, heap);
             break;
         case 5:
-            work->mConsole = CreateConsole(2, heap);
+            work->mConsole = CreateConsole(CONSOLE_MODE_MESSAGE_TEST, heap);
             break;
     }
     work->mMainOam = CreateOamBuffer(heap, 0x80);

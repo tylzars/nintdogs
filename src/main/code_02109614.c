@@ -22,20 +22,20 @@ void InitScriptNext(struct ScriptNextScreen *screen) {
     screen->mUnk_00 = 0;
     screen->mNextPressed = FALSE;
     screen->mNextRequested = FALSE;
-    rects = FindConsoleFile(9, "/script_next.bnbl");
-    layout = FindConsoleFile(9, "/script_next.bncl");
-    objBank = FindConsoleFile(9, "/script.nce.bncd");
-    palette = FindConsoleFile(9, "/script.NCLR");
+    rects = FindConsoleFile(CONSOLE_ARCHIVE_SCRIPT, "/script_next.bnbl");
+    layout = FindConsoleFile(CONSOLE_ARCHIVE_SCRIPT, "/script_next.bncl");
+    objBank = FindConsoleFile(CONSOLE_ARCHIVE_SCRIPT, "/script.nce.bncd");
+    palette = FindConsoleFile(CONSOLE_ARCHIVE_SCRIPT, "/script.NCLR");
     SetLayerRects(0, rects);
-    SetLayerCellLayout(0, layout);
-    SetLayerNceData(0, objBank);
+    SetLayerCellLayout(CELL_LAYER_MAIN, layout);
+    SetLayerNceData(CELL_LAYER_MAIN, objBank);
     SetLayerPalette(0, palette);
-    InitButton(&screen->mNextButton, 2, 0xffff, FALSE, 0, 0, FALSE, 0, 0, 0xa, 0xa);
+    InitButton(&screen->mNextButton, CELL_LAYER_SUB, BUTTON_CELL_NONE, FALSE, 0, 0, FALSE, 0, 0, 0xa, 0xa);
     screen->mNextButton.mReleaseCallback = ClearScriptNextPressed;
-    SetCellVisible(0, 0, FALSE);
-    SetCellVisible(0, 3, FALSE);
-    SetCellVisible(0, 1, FALSE);
-    SetCellVisible(0, 2, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN, 0, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN, 3, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN, 1, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN, 2, FALSE);
 }
 
 void NopAdvanceScriptNext(void) {}
@@ -51,7 +51,7 @@ void AdvanceScriptNextMain(struct ScriptNextScreen *screen) {
     if (gConsole->mMainTouchEnabled && (gTouchState.mFlags & TOUCH_STATE_PRESSED) != 0) {
         x = (s32) gTouchState.mX;
         y = (s32) gTouchState.mY;
-        if (FindRectAtPoint(0, x, y) == 0 && PressButton(&screen->mNextButton, x, y)) {
+        if (FindRectAtPoint(CELL_LAYER_MAIN, x, y) == 0 && PressButton(&screen->mNextButton, x, y)) {
             screen->mNextPressed = TRUE;
             PlayScriptNextSound();
         }
@@ -65,29 +65,29 @@ void AdvanceScriptNextMain(struct ScriptNextScreen *screen) {
     }
     if (screen->mBlinkFrames > 0x32) {
         if (screen->mNextPressed) {
-            SetCellVisible(0, 0, FALSE);
-            SetCellVisible(0, 3, FALSE);
-            SetCellVisible(0, 1, TRUE);
-            SetCellVisible(0, 2, FALSE);
+            SetCellVisible(CELL_LAYER_MAIN, 0, FALSE);
+            SetCellVisible(CELL_LAYER_MAIN, 3, FALSE);
+            SetCellVisible(CELL_LAYER_MAIN, 1, TRUE);
+            SetCellVisible(CELL_LAYER_MAIN, 2, FALSE);
             return;
         }
-        SetCellVisible(0, 0, TRUE);
-        SetCellVisible(0, 3, FALSE);
-        SetCellVisible(0, 1, FALSE);
-        SetCellVisible(0, 2, FALSE);
+        SetCellVisible(CELL_LAYER_MAIN, 0, TRUE);
+        SetCellVisible(CELL_LAYER_MAIN, 3, FALSE);
+        SetCellVisible(CELL_LAYER_MAIN, 1, FALSE);
+        SetCellVisible(CELL_LAYER_MAIN, 2, FALSE);
         return;
     }
     if (screen->mNextPressed) {
-        SetCellVisible(0, 0, FALSE);
-        SetCellVisible(0, 3, FALSE);
-        SetCellVisible(0, 1, FALSE);
-        SetCellVisible(0, 2, TRUE);
+        SetCellVisible(CELL_LAYER_MAIN, 0, FALSE);
+        SetCellVisible(CELL_LAYER_MAIN, 3, FALSE);
+        SetCellVisible(CELL_LAYER_MAIN, 1, FALSE);
+        SetCellVisible(CELL_LAYER_MAIN, 2, TRUE);
         return;
     }
-    SetCellVisible(0, 0, FALSE);
-    SetCellVisible(0, 3, TRUE);
-    SetCellVisible(0, 1, FALSE);
-    SetCellVisible(0, 2, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN, 0, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN, 3, TRUE);
+    SetCellVisible(CELL_LAYER_MAIN, 1, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN, 2, FALSE);
 }
 
 void NopSetupScriptNextOpen(void) {}
@@ -97,10 +97,10 @@ void AdvanceScriptNextOpen(void) {
 }
 
 void SetupScriptNextClose(void) {
-    SetCellVisible(0, 0, FALSE);
-    SetCellVisible(0, 3, FALSE);
-    SetCellVisible(0, 1, FALSE);
-    SetCellVisible(0, 2, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN, 0, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN, 3, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN, 1, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN, 2, FALSE);
 }
 
 void AdvanceScriptNextClose(void) {

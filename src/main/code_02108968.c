@@ -4,6 +4,7 @@
 #include "main/code_020ff0dc.h"
 #include "main/code_02103240.h"
 #include "main/code_02107b64.h"
+#include "main/code_020ed274.h"
 
 struct PanelHandlers gDogShowJudgeHandlers = {
     InitDogShowJudge,      AdvanceDogShowJudge,     NopSetupDogShowJudgeMain,  NopAdvanceDogShowJudgeMain,
@@ -26,22 +27,22 @@ void InitDogShowJudge(struct DogShowJudgeScreen *screen) {
     screen->mStateFrames = 0;
     screen->mUnk_00 = 0;
     values = &screen->mScores;
-    rects = FindConsoleFile(0, "/ds_judge.bnbl");
-    layout = FindConsoleFile(0, "/ds_judge.bncl");
-    objBank = FindConsoleFile(0, "/ds_judge_obj.nce.bncd");
-    palette = FindConsoleFile(0, "/ds_judge_obj.NCLR");
+    rects = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/ds_judge.bnbl");
+    layout = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/ds_judge.bncl");
+    objBank = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/ds_judge_obj.nce.bncd");
+    palette = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/ds_judge_obj.NCLR");
     SetLayerRects(0, rects);
-    SetLayerCellLayout(0, layout);
-    SetLayerNceData(0, objBank);
+    SetLayerCellLayout(CELL_LAYER_MAIN, layout);
+    SetLayerNceData(CELL_LAYER_MAIN, objBank);
     SetLayerPalette(0, palette);
     InitNumberDisplay(&screen->mFirstJudgeDigits, 0, 0x15, 4, 3, screen->mScores.mFirstJudgeScore, FALSE, 0);
     InitNumberDisplay(&screen->mSecondJudgeDigits, 0, 0x15, 8, 3, values->mSecondJudgeScore, FALSE, 0);
     InitNumberDisplay(&screen->mThirdJudgeDigits, 0, 0x15, 0xc, 3, values->mThirdJudgeScore, FALSE, 0);
     InitNumberDisplay(&screen->mScoreDigits, 0, 0x1f, 0x10, 4, values->mAverageScore, FALSE, 0);
-    InitSlideByOffset(&screen->mFirstJudgeSlide, 0, gDogShowJudgeFirstSlideCells, 0, 0, -0x40, 8);
-    InitSlideByOffset(&screen->mSecondJudgeSlide, 0, gDogShowJudgeSecondSlideCells, 1, 0, -0x40, 8);
-    InitSlideByOffset(&screen->mThirdJudgeSlide, 0, gDogShowJudgeThirdSlideCells, 2, 0, -0x40, 8);
-    InitSlideByOffset(&screen->mScoreSlide, 0, gDogShowJudgeScoreSlideCells, 3, 0x80, 0, 8);
+    InitSlideByOffset(&screen->mFirstJudgeSlide, CELL_LAYER_MAIN, gDogShowJudgeFirstSlideCells, 0, 0, -0x40, 8);
+    InitSlideByOffset(&screen->mSecondJudgeSlide, CELL_LAYER_MAIN, gDogShowJudgeSecondSlideCells, 1, 0, -0x40, 8);
+    InitSlideByOffset(&screen->mThirdJudgeSlide, CELL_LAYER_MAIN, gDogShowJudgeThirdSlideCells, 2, 0, -0x40, 8);
+    InitSlideByOffset(&screen->mScoreSlide, CELL_LAYER_MAIN, gDogShowJudgeScoreSlideCells, 3, 0x80, 0, 8);
     slide = &screen->mFirstJudgeSlide;
     for (index = 0; index < 4; index++) {
         PlaceSlideOut(slide);

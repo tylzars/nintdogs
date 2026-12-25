@@ -150,18 +150,18 @@ void UpdateScrollListDrag(struct ScrollList *list) {
                 -(rowHeight * (touchY - rowY) / (trackTop + knobRange * (scroll + 1) / range - rowY)) % rowHeight;
             ApplyScrollListShift(list);
             if (touchY == list->mBarLayout.mKnobMaxY) {
-                SetCellVisible(2, (u16) list->mBarLayout.mFirstCell, FALSE);
-                SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 2), TRUE);
+                SetCellVisible(CELL_LAYER_SUB, (u16) list->mBarLayout.mFirstCell, FALSE);
+                SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 2), TRUE);
             } else {
-                SetCellVisible(2, (u16) list->mBarLayout.mFirstCell, TRUE);
-                SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 2), FALSE);
+                SetCellVisible(CELL_LAYER_SUB, (u16) list->mBarLayout.mFirstCell, TRUE);
+                SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 2), FALSE);
             }
             if (touchY == list->mBarLayout.mKnobMinY) {
-                SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 3), FALSE);
-                SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 5), TRUE);
+                SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 3), FALSE);
+                SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 5), TRUE);
             } else {
-                SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 3), TRUE);
-                SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 5), FALSE);
+                SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 3), TRUE);
+                SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 5), FALSE);
             }
             return;
         }

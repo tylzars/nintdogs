@@ -38,19 +38,19 @@ void InitShowerModePanel(struct ShowerModePanel *panel) {
     panel->mPulsing = FALSE;
     panel->mPulseAngle = 0;
     panel->mButtonScale = 0x1000;
-    rects = FindConsoleFile(0x1a, "/showerMode.bnbl");
-    cellLayout = FindConsoleFile(0x1a, "/showerMode.bncl");
-    nceData = FindConsoleFile(0x1a, "/showerMode.nce.bncd");
-    paletteFile = FindConsoleFile(0x1a, "/showerMode_obj.NCLR");
+    rects = FindConsoleFile(CONSOLE_ARCHIVE_SHOWER_MODE, "/showerMode.bnbl");
+    cellLayout = FindConsoleFile(CONSOLE_ARCHIVE_SHOWER_MODE, "/showerMode.bncl");
+    nceData = FindConsoleFile(CONSOLE_ARCHIVE_SHOWER_MODE, "/showerMode.nce.bncd");
+    paletteFile = FindConsoleFile(CONSOLE_ARCHIVE_SHOWER_MODE, "/showerMode_obj.NCLR");
     SetLayerRects(0, rects);
-    SetLayerCellLayout(0, cellLayout);
-    SetLayerNceData(0, nceData);
+    SetLayerCellLayout(CELL_LAYER_MAIN, cellLayout);
+    SetLayerNceData(CELL_LAYER_MAIN, nceData);
     SetLayerPalette(0, paletteFile);
     SetCellPalette(0, 1, 1);
     SetCellPalette(0, 0, 1);
     panel->mSelectedButton = BATH_BUTTON_SPONGE;
     panel->mPressedButton = 2;
-    SetCellOffset(0, 0, 2, 2);
+    SetCellOffset(CELL_LAYER_MAIN, 0, 2, 2);
     SetCellPalette(0, 0, 0);
     panel->mPressTimer = 0xa;
 }
@@ -68,7 +68,7 @@ void AdvanceShowerModePanel(struct ShowerModePanel *panel) {
         console->mTouchBlocked = TRUE;
     }
     scale = panel->mButtonScale;
-    SetCellTransform(0, 1, -0x10, -0x10, scale, scale, 0, 0x1f, 1);
+    SetCellTransform(CELL_LAYER_MAIN, 1, -0x10, -0x10, scale, scale, 0, 0x1f, 1);
     selected = panel->mSelectedButton;
     palette = 0;
     switch (selected) {
@@ -98,7 +98,7 @@ void AdvanceShowerModePanelMain(struct ShowerModePanel *panel) {
     s32 rectIndex;
     BOOL isTouched;
 
-    rectIndex = FindRectAtPoint(0, gTouchState.mX, gTouchState.mY);
+    rectIndex = FindRectAtPoint(CELL_LAYER_MAIN, gTouchState.mX, gTouchState.mY);
     isTouched = (gTouchState.mFlags & TOUCH_STATE_PRESSED) != 0;
     panel->mPressedButton = 0;
     if (isTouched) {
@@ -106,7 +106,7 @@ void AdvanceShowerModePanelMain(struct ShowerModePanel *panel) {
             case 0:
                 panel->mSelectedButton = BATH_BUTTON_SPONGE;
                 panel->mPressedButton = 2;
-                SetCellOffset(0, 0, 2, 2);
+                SetCellOffset(CELL_LAYER_MAIN, 0, 2, 2);
                 SetCellPalette(0, 0, 0);
                 panel->mPressTimer = 10;
                 PlayShowerModeSound();
@@ -114,7 +114,7 @@ void AdvanceShowerModePanelMain(struct ShowerModePanel *panel) {
             case 1:
                 panel->mSelectedButton = BATH_BUTTON_SHOWER;
                 panel->mPressedButton = 1;
-                SetCellOffset(0, 1, 2, 2);
+                SetCellOffset(CELL_LAYER_MAIN, 1, 2, 2);
                 SetCellPalette(0, 0, 1);
                 panel->mPressTimer = 10;
                 PlayShowerModeSound();
@@ -124,8 +124,8 @@ void AdvanceShowerModePanelMain(struct ShowerModePanel *panel) {
     if (panel->mPressTimer > 0) {
         panel->mPressTimer--;
         if (panel->mPressTimer <= 0) {
-            SetCellOffset(0, 0, 0, 0);
-            SetCellOffset(0, 1, 0, 0);
+            SetCellOffset(CELL_LAYER_MAIN, 0, 0, 0);
+            SetCellOffset(CELL_LAYER_MAIN, 1, 0, 0);
         }
     }
     if (panel->mSelectedButton == BATH_BUTTON_SHOWER) {
@@ -176,8 +176,8 @@ void InitAnalogClockPanel(struct AnalogClockPanel *panel) {
 
     layout = &gConsole->mClock3d;
     SetLayerRects(0, NULL);
-    SetLayerCellLayout(0, layout->mCellLayout);
-    SetLayerNceData(0, layout->mImages);
+    SetLayerCellLayout(CELL_LAYER_MAIN, layout->mCellLayout);
+    SetLayerNceData(CELL_LAYER_MAIN, layout->mImages);
     SetLayerPalette(0, layout->mPalette);
     time = &gConsole->mClock;
     InitNumberDisplay(&panel->mMonthNumber, 0, 4, 0xf, 2, time->mNow.mDateHour.mMonth, FALSE, 0xc);
@@ -203,8 +203,8 @@ void AdvanceAnalogClockPanel(struct AnalogClockPanel *panel) {
         if (panel->mReloadPending == TRUE) {
             layout = &gConsole->mClock3d;
             SetLayerRects(0, NULL);
-            SetLayerCellLayout(0, layout->mCellLayout);
-            SetLayerNceData(0, layout->mImages);
+            SetLayerCellLayout(CELL_LAYER_MAIN, layout->mCellLayout);
+            SetLayerNceData(CELL_LAYER_MAIN, layout->mImages);
             SetLayerPalette(0, layout->mPalette);
             now = &gConsole->mClock;
             InitNumberDisplay(&panel->mMonthNumber, 0, 4, 0xf, 2, now->mNow.mDateHour.mMonth, FALSE, 0xc);
@@ -226,9 +226,9 @@ void AdvanceAnalogClockPanelMain(void) {
         SetCellListPalette(0, gAnalogClockFaceCells, 1);
         SetCellListPalette(0, gAnalogClockDateCells, 0);
         for (hiddenIndex = 0; hiddenIndex < 0xa; hiddenIndex++) {
-            SetCellVisible(0, (u16) (hiddenIndex + 4), FALSE);
+            SetCellVisible(CELL_LAYER_MAIN, (u16) (hiddenIndex + 4), FALSE);
         }
-        SetCellVisible(0, 0xe, FALSE);
+        SetCellVisible(CELL_LAYER_MAIN, 0xe, FALSE);
         return;
     }
     SetCellListVisible(0, gAnalogClockFaceCells, TRUE);
@@ -236,9 +236,9 @@ void AdvanceAnalogClockPanelMain(void) {
     SetCellListPalette(0, gAnalogClockFaceCells, 1);
     SetCellListPalette(0, gAnalogClockDateCells, 0);
     for (shownIndex = 0; shownIndex < 0xa; shownIndex++) {
-        SetCellVisible(0, (u16) (shownIndex + 4), FALSE);
+        SetCellVisible(CELL_LAYER_MAIN, (u16) (shownIndex + 4), FALSE);
     }
-    SetCellVisible(0, 0xe, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN, 0xe, FALSE);
 }
 
 void SetupAnalogClockPanelOpen(void) {
@@ -249,9 +249,9 @@ void SetupAnalogClockPanelOpen(void) {
     SetCellListPalette(0, gAnalogClockFaceCells, 1);
     SetCellListPalette(0, gAnalogClockDateCells, 0);
     for (i = 0; i < 0xa; i++) {
-        SetCellVisible(0, (u16) (i + 4), FALSE);
+        SetCellVisible(CELL_LAYER_MAIN, (u16) (i + 4), FALSE);
     }
-    SetCellVisible(0, 0xe, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN, 0xe, FALSE);
 }
 
 void AdvanceAnalogClockPanelOpen(void) {
@@ -268,8 +268,8 @@ void AdvanceAnalogClockPanelClose(void) {
     SetCellListPalette(0, gAnalogClockFaceCells, 1);
     SetCellListPalette(0, gAnalogClockDateCells, 0);
     for (i = 0; i < 0xa; i++) {
-        SetCellVisible(0, (u16) (i + 4), FALSE);
+        SetCellVisible(CELL_LAYER_MAIN, (u16) (i + 4), FALSE);
     }
-    SetCellVisible(0, 0xe, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN, 0xe, FALSE);
     gPanel->mCloseDone = TRUE;
 }

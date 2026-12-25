@@ -24,7 +24,7 @@ void InitPanel(struct PanelState *panel) {
     volatile u16 zero;
 
     gPanel = panel;
-    panel->mPanelId = 0;
+    panel->mPanelId = PANEL_ID_NONE;
     panel->mNextPanelId = 0;
     panel->mHandlers = gPanels[panel->mPanelId];
     panel->mState = PANEL_STATE_CLOSED;
@@ -49,7 +49,7 @@ static inline void StartPanel(s32 panelId) {
 static inline void RequestPanelClose(struct PanelState *panel) {
     s32 state;
 
-    if (panel->mPanelId == 0) {
+    if (panel->mPanelId == PANEL_ID_NONE) {
         return;
     }
     state = panel->mState;
@@ -72,7 +72,7 @@ void RequestPanel(s32 panelId) {
     if (panel->mPanelId == panelId) {
         return;
     }
-    if (panel->mPanelId != 0) {
+    if (panel->mPanelId != PANEL_ID_NONE) {
         RequestPanelClose(panel);
         panel->mNextPanelId = panelId;
         return;
@@ -85,7 +85,7 @@ void ClosePanel(void) {
     s32 state;
 
     panel = gPanel;
-    if (panel->mPanelId == 0) {
+    if (panel->mPanelId == PANEL_ID_NONE) {
         return;
     }
     state = panel->mState;
@@ -108,7 +108,7 @@ void UpdatePanel(void) {
     s32 nextPanelId;
 
     panel = gPanel;
-    if (panel->mPanelId == 0) {
+    if (panel->mPanelId == PANEL_ID_NONE) {
         return;
     }
     handlers = panel->mHandlers;

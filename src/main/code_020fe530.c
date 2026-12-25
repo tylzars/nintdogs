@@ -51,22 +51,23 @@ void InitItemGroupScene(struct ItemGroupScene *param) {
     u16 *text;
 
     param->mWaitFrames = 0;
-    LoadConsoleArchive(0xa);
-    rects = FindConsoleFile(0xa, "/item_group.bnbl");
-    cellLayout = FindConsoleFile(0xa, "/item_group.bncl");
-    labelLayout = FindConsoleFile(0xa, "/item_group.bnll");
-    charData = FindConsoleFile(0xa, "/item_group_obj.nce.bncd");
-    nceData = FindConsoleFile(0xa, "/item_group_obj.NCLR");
+    LoadConsoleArchive(CONSOLE_ARCHIVE_ITEM_GROUP);
+    rects = FindConsoleFile(CONSOLE_ARCHIVE_ITEM_GROUP, "/item_group.bnbl");
+    cellLayout = FindConsoleFile(CONSOLE_ARCHIVE_ITEM_GROUP, "/item_group.bncl");
+    labelLayout = FindConsoleFile(CONSOLE_ARCHIVE_ITEM_GROUP, "/item_group.bnll");
+    charData = FindConsoleFile(CONSOLE_ARCHIVE_ITEM_GROUP, "/item_group_obj.nce.bncd");
+    nceData = FindConsoleFile(CONSOLE_ARCHIVE_ITEM_GROUP, "/item_group_obj.NCLR");
     SetLayerRects(2, rects);
-    SetLayerCellLayout(2, cellLayout);
+    SetLayerCellLayout(CELL_LAYER_SUB, cellLayout);
     SetLayerLabelLayout(2, labelLayout);
-    SetLayerNceData(2, charData);
+    SetLayerNceData(CELL_LAYER_SUB, charData);
     SetLayerPalette(2, nceData);
     gConsole->mTextBoxPool.mSubBgSetupKind = 5;
     gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
-    LoadConsoleSubBg(0xa, "/item_group_bg.NCLR", "/item_group_bg.NCGR", "", "/item_group_bg.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_ITEM_GROUP, "/item_group_bg.NCLR", "/item_group_bg.NCGR", "",
+                     "/item_group_bg.NSCR");
     for (groupIndex = 0; groupIndex < 7; groupIndex++) {
-        SetCellVisible(2, (u16) (groupIndex + 0xe), FALSE);
+        SetCellVisible(CELL_LAYER_SUB, (u16) (groupIndex + 0xe), FALSE);
     }
     SetConsoleMessageFile(2, 0, 3);
     ResetTextBoxes();
@@ -117,7 +118,7 @@ void UpdateItemGroupSceneMain(struct ItemGroupScene *work) {
             }
             touchY = gTouchState.mY;
             touchX = gTouchState.mX;
-            rect = FindRectAtPoint(2, touchX, touchY);
+            rect = FindRectAtPoint(CELL_LAYER_SUB, touchX, touchY);
             if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0) {
                 return;
             }
@@ -149,7 +150,7 @@ void UpdateItemGroupSceneMain(struct ItemGroupScene *work) {
             }
             work->mTouchX = touchX;
             work->mTouchY = touchY;
-            SetCellVisible(2, (u16) (rect + 0xe), TRUE);
+            SetCellVisible(CELL_LAYER_SUB, (u16) (rect + 0xe), TRUE);
             PlayItemGroupButtonSound();
             SetKeepTouchEnabled(FALSE);
             work->mState = ITEM_GROUP_STATE_PICKED;
@@ -166,7 +167,7 @@ void UpdateItemGroupSceneMain(struct ItemGroupScene *work) {
         case ITEM_GROUP_STATE_BACK:
             closingConsole = gConsole;
             if (closingConsole->mKeepPressDone == KEEP_PRESS_BACK) {
-                closingConsole->mActionRequested = 1;
+                closingConsole->mActionRequested = CONSOLE_ACTION_BACK;
                 work->mState = ITEM_GROUP_STATE_DONE;
             }
             return;

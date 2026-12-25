@@ -38,20 +38,20 @@ void InitOpeningScene(struct OpeningScene *opening) {
     NNSG2dBinaryFileHeader *palette;
 
     gConsole->mObjCharOffsets[0] = 0;
-    rects = FindConsoleFile(0, "/opening_d.bnbl");
-    cellLayout = FindConsoleFile(0, "/opening_d.bncl");
-    cells = FindConsoleFile(0, "/opening_d.nce.bncd");
-    palette = FindConsoleFile(0, "/opening_d.NCLR");
+    rects = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/opening_d.bnbl");
+    cellLayout = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/opening_d.bncl");
+    cells = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/opening_d.nce.bncd");
+    palette = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/opening_d.NCLR");
     SetLayerRects(0, rects);
-    SetLayerCellLayout(0, cellLayout);
-    SetLayerNceData(0, cells);
+    SetLayerCellLayout(CELL_LAYER_MAIN, cellLayout);
+    SetLayerNceData(CELL_LAYER_MAIN, cells);
     SetLayerPalette(0, palette);
     opening->mStateFrames = 0;
     opening->mBounceCount = 0;
     opening->mOffsetY = 0;
     opening->mVelocityY = 0;
     opening->mState = OPENING_STATE_WAIT;
-    LoadConsoleSubBg(0, "/opening_u.NCLR", "/opening_u.NCGR", "", "/opening_u.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_SCENE_DIR, "/opening_u.NCLR", "/opening_u.NCGR", "", "/opening_u.NSCR");
 }
 
 void UpdateOpeningScene(struct OpeningScene *opening) {
@@ -92,7 +92,7 @@ void UpdateOpeningScene(struct OpeningScene *opening) {
             }
             break;
     }
-    SetCellOffset(0, 0, 0, opening->mOffsetY << 4 >> 0x10);
+    SetCellOffset(CELL_LAYER_MAIN, 0, 0, opening->mOffsetY << 4 >> 0x10);
 }
 
 void NopSetupOpeningSceneMain(void) {}

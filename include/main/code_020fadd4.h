@@ -18,6 +18,21 @@
 #define COUNT_NUMBER_ZERO 4
 #define COUNT_NUMBER_END 5
 
+#define PANEL_ID_NONE 0
+#define PANEL_ID_COUNT_NUMBER 1
+#define PANEL_ID_DC_POINT 2
+#define PANEL_ID_TIME_UP 3
+#define PANEL_ID_COURSE_DONE 4
+#define PANEL_ID_DC_END 5
+#define PANEL_ID_ANALOG_CLOCK 6
+#define PANEL_ID_DIGITAL_CLOCK 7
+#define PANEL_ID_SHOWER_MODE 8
+#define PANEL_ID_DS_POINT 9
+#define PANEL_ID_DS_JUDGE 0xa
+#define PANEL_ID_AG_COUNT 0xb
+#define PANEL_ID_AG_POINT 0xc
+#define PANEL_ID_SCRIPT_NEXT 0xd
+
 struct PanelHandlers {
     /* 00 */ void (*mInit)();
     /* 04 */ void (*mAdvance)();

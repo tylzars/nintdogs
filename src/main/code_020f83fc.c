@@ -16,11 +16,11 @@ void StartDogShowHoldRound(s32 trick, s32 seconds) {
     struct ScriptData *kindState;
     struct DogShowPointText *roundParams;
 
-    if (gConsole->mMode == 6 && gPanel->mPanelId != 9) {
-        RequestPanel(9);
+    if (gConsole->mMode == CONSOLE_MODE_DOG_SHOW && gPanel->mPanelId != PANEL_ID_DS_POINT) {
+        RequestPanel(PANEL_ID_DS_POINT);
     }
     gConsole->mScriptData.mState = 0xe;
-    RequestPanel(9);
+    RequestPanel(PANEL_ID_DS_POINT);
     manager = gConsole;
     if (manager->mScene == SCENE_SCRIPT) {
         manager->mScriptData.mRoundKind = 2;
@@ -44,11 +44,11 @@ void StartDogShowFreeRound(void) {
     struct ScriptData *kindState;
     struct DogShowPointText *roundParams;
 
-    if (gConsole->mMode == 6 && gPanel->mPanelId != 9) {
-        RequestPanel(9);
+    if (gConsole->mMode == CONSOLE_MODE_DOG_SHOW && gPanel->mPanelId != PANEL_ID_DS_POINT) {
+        RequestPanel(PANEL_ID_DS_POINT);
     }
     gConsole->mScriptData.mState = 0x13;
-    RequestPanel(9);
+    RequestPanel(PANEL_ID_DS_POINT);
     manager = gConsole;
     if (manager->mScene == SCENE_SCRIPT) {
         manager->mScriptData.mRoundKind = 3;
@@ -106,7 +106,7 @@ void OpenDogShowJudge(void) {
     secondScore = GetSecondJudgeTotal(result);
     thirdScore = GetThirdJudgeTotal(result);
     overall = GetJudgeAverage(result);
-    if (gConsole->mMode != 6) {
+    if (gConsole->mMode != CONSOLE_MODE_DOG_SHOW) {
         return;
     }
     windows = gPanel;
@@ -115,7 +115,7 @@ void OpenDogShowJudge(void) {
     scores->mSecondJudgeScore = secondScore / 0xa;
     scores->mThirdJudgeScore = thirdScore / 0xa;
     scores->mAverageScore = overall;
-    RequestPanel(0xa);
+    RequestPanel(PANEL_ID_DS_JUDGE);
 }
 
 s32 GetDogShowTrickValue(void) {
@@ -229,8 +229,8 @@ void RequestMainMenuScene(void) {
 }
 
 void ResetMainMenuSelection(void) {
-    gConsole->mLastMainMenuChoice = 0;
-    gConsole->mMainMenuChoice = 0;
+    gConsole->mLastMainMenuChoice = MAIN_MENU_CHOICE_NONE;
+    gConsole->mMainMenuChoice = MAIN_MENU_CHOICE_NONE;
 }
 
 void RequestMapScene(void) {
@@ -409,7 +409,7 @@ void ShowMoneyCounter(void) {
     if (!gConsole) {
         return;
     }
-    SetCellVisible(3, 0, TRUE);
+    SetCellVisible(CELL_LAYER_SUB_KEEP, 0, TRUE);
     money = GetMoney();
     gConsole->mMoney = money;
     ShowKeepNumber(money);
@@ -420,7 +420,7 @@ void HideMoneyCounter(void) {
         return;
     }
     HideKeepNumber();
-    SetCellVisible(3, 0, FALSE);
+    SetCellVisible(CELL_LAYER_SUB_KEEP, 0, FALSE);
 }
 
 void RequestShopScene(s32 shopKind) {

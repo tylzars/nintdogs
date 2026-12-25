@@ -4,6 +4,7 @@
 #include "main/code_02103240.h"
 #include "main/code_0210b39c.h"
 #include "main/code_020fadd4.h"
+#include "main/code_020ed274.h"
 
 struct PanelHandlers gCountTextFuncs = {InitCountText,       NopCountTextAdvance,   NopCountTextSetupMain,
                                         NopCountTextMain,    NopCountTextSetupOpen, AdvanceCountTextOpen,
@@ -27,17 +28,17 @@ void InitCountText(struct CountText *text) {
 
     text->mOpenFrames = 0;
     text->mUnk_00 = 0;
-    cellLayout = FindConsoleFile(0, "/count_txt.bncl");
-    objData = FindConsoleFile(0, "/count_txt.nce.bncd");
-    palette = FindConsoleFile(0, "/count_txt.NCLR");
+    cellLayout = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/count_txt.bncl");
+    objData = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/count_txt.nce.bncd");
+    palette = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/count_txt.NCLR");
     SetLayerRects(0, NULL);
-    SetLayerCellLayout(0, cellLayout);
-    SetLayerNceData(0, objData);
+    SetLayerCellLayout(CELL_LAYER_MAIN, cellLayout);
+    SetLayerNceData(CELL_LAYER_MAIN, objData);
     SetLayerPalette(0, palette);
-    SetCellVisible(0, 1, TRUE);
-    SetCellVisible(0, 0, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN, 1, TRUE);
+    SetCellVisible(CELL_LAYER_MAIN, 0, FALSE);
     ClearAllCellOffsets();
-    SetCellOffset(0, 1, -0x100, 0);
+    SetCellOffset(CELL_LAYER_MAIN, 1, -0x100, 0);
 }
 
 void NopCountTextAdvance(void) {}
@@ -59,11 +60,11 @@ void AdvanceCountTextOpen(struct CountText *text) {
         return;
     }
     offset = -(0xa - frames << 8);
-    SetCellOffset(0, 1, offset / 0xa, 0);
+    SetCellOffset(CELL_LAYER_MAIN, 1, offset / 0xa, 0);
 }
 
 void SetupCountTextClose(void) {
-    SetCellVisible(0, 1, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN, 1, FALSE);
 }
 
 void AdvanceCountTextClose(void) {

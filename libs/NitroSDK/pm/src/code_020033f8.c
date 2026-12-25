@@ -55,8 +55,8 @@ void NopFrameCallback(void) {}
 
 void InitDisplaySettingsDesc(struct DisplaySettingsDesc *desc) {
     desc->mWaitIrqCount = 1;
-    desc->mMainDisplayMask = 0;
-    desc->mSubDisplayMask = 0;
+    desc->mMainDisplayMask = DISPLAY_LAYER_NONE;
+    desc->mSubDisplayMask = DISPLAY_LAYER_NONE;
     desc->mDispMode = 1;
     desc->mMainBgMode = 0;
     desc->mBg0As = 0;
@@ -925,7 +925,7 @@ s32 InitDisplayFromSettings(struct DisplaySettings *settings) {
         clearColor = settings->mG3xParams->mClearColor;
         G3X_SetClearColor((u16) (clearColor & 0x7fff), (u8) ((clearColor & 0x8000) >> 0xf), 0x7fff, 0x3f, FALSE);
     }
-    if ((settings->mDesc.mMainDisplayMask & 1) != 0) {
+    if ((settings->mDesc.mMainDisplayMask & DISPLAY_LAYER_BG0) != 0) {
         mainBg0 = &settings->mMainBgRecords.mBg0;
         reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | settings->mMainBgRecords.mBg0.mBgCntLow2;
         if (mainBg0->mBgCntMosaic != 0) {
@@ -941,7 +941,7 @@ s32 InitDisplayFromSettings(struct DisplaySettings *settings) {
                            mainBg0->mBgCntVal2, mainBg0->mBgCntVal13);
         }
     }
-    if ((settings->mDesc.mSubDisplayMask & 1) != 0) {
+    if ((settings->mDesc.mSubDisplayMask & DISPLAY_LAYER_BG0) != 0) {
         reg_G2S_DB_BG0OFS = 0;
         subBg0 = &settings->mSubBgRecords.mBg0;
         reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | settings->mSubBgRecords.mBg0.mBgCntLow2;
@@ -953,7 +953,7 @@ s32 InitDisplayFromSettings(struct DisplaySettings *settings) {
         SetBg01Control(&reg_G2S_DB_BG0CNT, subBg0->mBgCntVal14, subBg0->mBgCntVal7, subBg0->mBgCntVal8,
                        subBg0->mBgCntVal2, subBg0->mBgCntVal13);
     }
-    if ((settings->mDesc.mMainDisplayMask & 2) != 0) {
+    if ((settings->mDesc.mMainDisplayMask & DISPLAY_LAYER_BG1) != 0) {
         reg_G2_BG1OFS = 0;
         mainBg1 = &settings->mMainBgRecords.mBg1;
         reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | settings->mMainBgRecords.mBg1.mBgCntLow2;
@@ -965,7 +965,7 @@ s32 InitDisplayFromSettings(struct DisplaySettings *settings) {
         SetBg01Control(&reg_G2_BG1CNT, mainBg1->mBgCntVal14, mainBg1->mBgCntVal7, mainBg1->mBgCntVal8,
                        mainBg1->mBgCntVal2, mainBg1->mBgCntVal13);
     }
-    if ((settings->mDesc.mSubDisplayMask & 2) != 0) {
+    if ((settings->mDesc.mSubDisplayMask & DISPLAY_LAYER_BG1) != 0) {
         reg_G2S_DB_BG1OFS = 0;
         subBg1 = &settings->mSubBgRecords.mBg1;
         reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | settings->mSubBgRecords.mBg1.mBgCntLow2;
@@ -977,23 +977,23 @@ s32 InitDisplayFromSettings(struct DisplaySettings *settings) {
         SetBg01Control(&reg_G2S_DB_BG1CNT, subBg1->mBgCntVal14, subBg1->mBgCntVal7, subBg1->mBgCntVal8,
                        subBg1->mBgCntVal2, subBg1->mBgCntVal13);
     }
-    if ((settings->mDesc.mMainDisplayMask & 4) != 0) {
+    if ((settings->mDesc.mMainDisplayMask & DISPLAY_LAYER_BG2) != 0) {
         ApplyBg2Cnt(&settings->mMainBgRecords.mBg2, TRUE);
     }
-    if ((settings->mDesc.mSubDisplayMask & 4) != 0) {
+    if ((settings->mDesc.mSubDisplayMask & DISPLAY_LAYER_BG2) != 0) {
         ApplyBg2Cnt(&settings->mSubBgRecords.mBg2, FALSE);
     }
-    if ((settings->mDesc.mMainDisplayMask & 8) != 0) {
+    if ((settings->mDesc.mMainDisplayMask & DISPLAY_LAYER_BG3) != 0) {
         ApplyBg3Cnt(&settings->mMainBgRecords.mBg3, TRUE);
     }
-    if ((settings->mDesc.mSubDisplayMask & 8) != 0) {
+    if ((settings->mDesc.mSubDisplayMask & DISPLAY_LAYER_BG3) != 0) {
         ApplyBg3Cnt(&settings->mSubBgRecords.mBg3, FALSE);
     }
-    if ((settings->mDesc.mMainDisplayMask & 0x10) != 0) {
+    if ((settings->mDesc.mMainDisplayMask & DISPLAY_LAYER_OBJ) != 0) {
         SetDispcntObjVRamModeChar(&reg_GX_DISPCNT, settings->mMainBgRecords.mObjVRamModeChar);
         SetDisplayObjVramModeBmp(&reg_GX_DISPCNT, settings->mMainBgRecords.mObjVRamModeBmp);
     }
-    if ((settings->mDesc.mSubDisplayMask & 0x10) != 0) {
+    if ((settings->mDesc.mSubDisplayMask & DISPLAY_LAYER_OBJ) != 0) {
         SetDispcntObjVRamModeChar(&reg_GXS_DB_DISPCNT, settings->mSubBgRecords.mObjVRamModeChar);
         SetSubDisplayObjVramModeBmp(&reg_GXS_DB_DISPCNT, settings->mSubBgRecords.mObjVRamModeBmp);
     }

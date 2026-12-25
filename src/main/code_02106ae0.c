@@ -41,21 +41,22 @@ void QueueHomeClockImages(void) {
         QueueCellImageUpload(2, 0x11, palette1, clock3d->mCellLayout, clock3d->mImages, paletteData, 1, 1);
         QueueCellImageUpload(2, 0x12, palette2, clock3d->mCellLayout, clock3d->mImages, paletteData, 2, 1);
         QueueCellImageUpload(2, 0x13, palette3, clock3d->mCellLayout, clock3d->mImages, paletteData, 3, 1);
-        SetCellVisible(2, 0x10, TRUE);
-        SetCellVisible(2, 0x11, TRUE);
-        SetCellVisible(2, 0x12, TRUE);
-        SetCellVisible(2, 0x13, TRUE);
+        SetCellVisible(CELL_LAYER_SUB, 0x10, TRUE);
+        SetCellVisible(CELL_LAYER_SUB, 0x11, TRUE);
+        SetCellVisible(CELL_LAYER_SUB, 0x12, TRUE);
+        SetCellVisible(CELL_LAYER_SUB, 0x13, TRUE);
         return;
     }
     clockPalette = GetCellPalette(2, 0x10);
     digitPalette = GetCellPalette(2, 0x15);
-    SetCellVisible(2, 0x10, TRUE);
-    SetCellVisible(2, 0x11, FALSE);
-    SetCellVisible(2, 0x12, FALSE);
-    SetCellVisible(2, 0x13, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 0x10, TRUE);
+    SetCellVisible(CELL_LAYER_SUB, 0x11, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 0x12, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 0x13, FALSE);
     QueueCellImageUpload(2, 0x10, clockPalette, clock3d->mCellLayout, clock3d->mImages, paletteData, 0, 1);
     for (digit = 0; digit < 0xa; digit++) {
-        QueueCellImageUpload(2, (u16) (digit + 0x15), digitPalette, clock3d->mCellLayout, clock3d->mImages, paletteData, digit + 2, 0);
+        QueueCellImageUpload(2, (u16) (digit + 0x15), digitPalette, clock3d->mCellLayout, clock3d->mImages, paletteData,
+                             digit + 2, 0);
     }
     QueueCellImageUpload(2, 0x2b, digitPalette, clock3d->mCellLayout, clock3d->mImages, paletteData, 0xd, 0);
     QueueCellImageUpload(2, 0x26, digitPalette, clock3d->mCellLayout, clock3d->mImages, paletteData, 0xc, 0);
@@ -97,10 +98,10 @@ void UpdateHomeUnlocks(struct HomeScene *home) {
     }
     if (level == 2) {
         gConsole->mKeep.mOtherButtonsHidden = FALSE;
-        SetCellVisible(2, 0x11, TRUE);
+        SetCellVisible(CELL_LAYER_SUB, 0x11, TRUE);
     } else {
         gConsole->mKeep.mOtherButtonsHidden = TRUE;
-        SetCellVisible(2, 0x11, FALSE);
+        SetCellVisible(CELL_LAYER_SUB, 0x11, FALSE);
     }
     if (level == 2) {
         SetButtonVisible(&home->mMenuButton, TRUE);
@@ -129,25 +130,25 @@ void ShowHomeResult3Cells(void) {
 }
 
 void ShowHomeResult2PressedCell(void) {
-    SetCellVisible(2, 0xa, TRUE);
-    SetCellVisible(2, 9, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 0xa, TRUE);
+    SetCellVisible(CELL_LAYER_SUB, 9, FALSE);
 }
 
 void ShowHomeResult2IdleCell(void) {
-    SetCellVisible(2, 9, TRUE);
-    SetCellVisible(2, 0xa, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 9, TRUE);
+    SetCellVisible(CELL_LAYER_SUB, 0xa, FALSE);
 }
 
 void NopHomeResult2ButtonDone(void) {}
 
 void HideHomeResult2Cells(void) {
-    SetCellVisible(2, 9, FALSE);
-    SetCellVisible(2, 0xa, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 9, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 0xa, FALSE);
 }
 
 void ShowHomeResult2Cells(void) {
-    SetCellVisible(2, 9, TRUE);
-    SetCellVisible(2, 0xa, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 9, TRUE);
+    SetCellVisible(CELL_LAYER_SUB, 0xa, FALSE);
 }
 
 static inline BOOL IsNotOwnDog(s32 dogIndex) {
@@ -188,19 +189,19 @@ void InitHomeButtons(struct HomeScene *home) {
     u16 palette;
     u16 pressedPalette;
 
-    InitButton(&home->mSaveButton, 2, 0xffff, FALSE, 0, 0, TRUE, 2, 2, 0xa, 0xa);
+    InitButton(&home->mSaveButton, CELL_LAYER_SUB, BUTTON_CELL_NONE, FALSE, 0, 0, TRUE, 2, 2, 0xa, 0xa);
     home->mSaveButton.mPressCallback = OffsetHomeResult3Cells;
     home->mSaveButton.mReleaseCallback = ResetHomeResult3Cells;
     home->mSaveButton.mDoneCallback = NopHomeResult3ButtonDone;
     home->mSaveButton.mHideCallback = HideHomeResult3Cells;
     home->mSaveButton.mShowCallback = ShowHomeResult3Cells;
-    InitButton(&home->mMenuButton, 2, 0xffff, FALSE, 9, 0xa, FALSE, 0, 0, 0xa, 0xa);
+    InitButton(&home->mMenuButton, CELL_LAYER_SUB, BUTTON_CELL_NONE, FALSE, 9, 0xa, FALSE, 0, 0, 0xa, 0xa);
     home->mMenuButton.mPressCallback = ShowHomeResult2PressedCell;
     home->mMenuButton.mReleaseCallback = ShowHomeResult2IdleCell;
     home->mMenuButton.mDoneCallback = NopHomeResult2ButtonDone;
     home->mMenuButton.mHideCallback = HideHomeResult2Cells;
     home->mMenuButton.mShowCallback = ShowHomeResult2Cells;
-    InitButton(&home->mResult1Button, 2, 0x13, TRUE, 9, 0xa, TRUE, 2, 2, 3, 0);
+    InitButton(&home->mResult1Button, CELL_LAYER_SUB, 0x13, TRUE, 9, 0xa, TRUE, 2, 2, 3, 0);
     for (i = 0; i < 3; i++) {
         palette = 4;
         pressedPalette = 5;
@@ -210,18 +211,19 @@ void InitHomeButtons(struct HomeScene *home) {
             SetCellPalette(2, (u16) (i + 3), 2);
             SetCellPalette(2, (u16) (i + 0x14), 2);
         }
-        InitButton(&home->mDogSelectButtons[i], 2, (u16) (i + 3), TRUE, palette, pressedPalette, FALSE, 0, 0, 0xa, 0xa);
-        InitButton(&home->mDogInfoButtons[i], 2, (u16) (i + 0x14), TRUE, palette, pressedPalette, FALSE, 0, 0, 0xa,
-                   0xa);
+        InitButton(&home->mDogSelectButtons[i], CELL_LAYER_SUB, (u16) (i + 3), TRUE, palette, pressedPalette, FALSE, 0,
+                   0, 0xa, 0xa);
+        InitButton(&home->mDogInfoButtons[i], CELL_LAYER_SUB, (u16) (i + 0x14), TRUE, palette, pressedPalette, FALSE, 0,
+                   0, 0xa, 0xa);
     }
 }
 
 void UpdateHomeButtons(struct HomeScene *home) {
     if (UpdateButton(&home->mSaveButton)) {
-        gConsole->mHomeChoice = 3;
+        gConsole->mHomeChoice = HOME_CHOICE_SAVE;
     }
     if (UpdateButton(&home->mMenuButton)) {
-        gConsole->mHomeChoice = 2;
+        gConsole->mHomeChoice = HOME_CHOICE_MAIN_MENU;
     }
     if (UpdateButton(&home->mResult1Button)) {
         gConsole->mHomeChoice = 1;
@@ -230,12 +232,12 @@ void UpdateHomeButtons(struct HomeScene *home) {
     UpdateButton(&home->mDogSelectButtons[1]);
     UpdateButton(&home->mDogSelectButtons[2]);
     if (UpdateButton(&home->mDogInfoButtons[0])) {
-        gConsole->mHomeChoice = 4;
+        gConsole->mHomeChoice = HOME_CHOICE_DOG_INFO_0;
     }
     if (UpdateButton(&home->mDogInfoButtons[1])) {
-        gConsole->mHomeChoice = 5;
+        gConsole->mHomeChoice = HOME_CHOICE_DOG_INFO_1;
     }
     if (UpdateButton(&home->mDogInfoButtons[2])) {
-        gConsole->mHomeChoice = 6;
+        gConsole->mHomeChoice = HOME_CHOICE_DOG_INFO_2;
     }
 }

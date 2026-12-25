@@ -24,32 +24,32 @@ void InitMainMenuScene(struct MenuScene *scene) {
     scene->mStateFrames = 0;
     scene->mSelectedCells = NULL;
     scene->mSelectedScale = 0x1000;
-    LoadConsoleArchive(0xd);
-    rects = FindConsoleFile(0xd, "/mainMenu.bnbl");
-    cellLayout = FindConsoleFile(0xd, "/mainMenu.bncl");
-    cells = FindConsoleFile(0xd, "/fs_mainMenu_obj.nce.bncd");
-    palette = FindConsoleFile(0xd, "/fs_mainMenu_obj.NCLR");
+    LoadConsoleArchive(CONSOLE_ARCHIVE_MAIN_MENU);
+    rects = FindConsoleFile(CONSOLE_ARCHIVE_MAIN_MENU, "/mainMenu.bnbl");
+    cellLayout = FindConsoleFile(CONSOLE_ARCHIVE_MAIN_MENU, "/mainMenu.bncl");
+    cells = FindConsoleFile(CONSOLE_ARCHIVE_MAIN_MENU, "/fs_mainMenu_obj.nce.bncd");
+    palette = FindConsoleFile(CONSOLE_ARCHIVE_MAIN_MENU, "/fs_mainMenu_obj.NCLR");
     SetLayerRects(2, rects);
-    SetLayerCellLayout(2, cellLayout);
-    SetLayerNceData(2, cells);
+    SetLayerCellLayout(CELL_LAYER_SUB, cellLayout);
+    SetLayerNceData(CELL_LAYER_SUB, cells);
     SetLayerPalette(2, palette);
-    InitButton(&scene->mButton0, 2, 0, TRUE, 2, 3, FALSE, 0, 0, 0xa, 5);
-    InitButton(&scene->mButton1, 2, 1, TRUE, 4, 5, FALSE, 0, 0, 0xa, 5);
-    InitButton(&scene->mButton2, 2, 2, TRUE, 6, 7, FALSE, 0, 0, 0xa, 5);
-    InitButton(&scene->mButton3, 2, 3, TRUE, 8, 9, FALSE, 0, 0, 0xa, 5);
-    InitButton(&scene->mButton4, 2, 4, TRUE, 0xa, 0xb, FALSE, 0, 0, 0xa, 5);
-    InitSlide(&scene->mButtonSlide0, 2, gMainMenuButtonCells0, 0, 0x80, 0x6b, 0x10);
-    InitSlide(&scene->mButtonSlide1, 2, gMainMenuButtonCells1, 1, 0x80, 0x6b, 0x10);
-    InitSlide(&scene->mButtonSlide2, 2, gMainMenuButtonCells2, 2, 0x80, 0x6b, 0x10);
-    InitSlide(&scene->mButtonSlide3, 2, gMainMenuButtonCells3, 3, 0x80, 0x6b, 0x10);
-    InitSlide(&scene->mButtonSlide4, 2, gMainMenuButtonCells4, 4, 0x120, 0x95, 0x10);
+    InitButton(&scene->mButton0, CELL_LAYER_SUB, 0, TRUE, 2, 3, FALSE, 0, 0, 0xa, 5);
+    InitButton(&scene->mButton1, CELL_LAYER_SUB, 1, TRUE, 4, 5, FALSE, 0, 0, 0xa, 5);
+    InitButton(&scene->mButton2, CELL_LAYER_SUB, 2, TRUE, 6, 7, FALSE, 0, 0, 0xa, 5);
+    InitButton(&scene->mButton3, CELL_LAYER_SUB, 3, TRUE, 8, 9, FALSE, 0, 0, 0xa, 5);
+    InitButton(&scene->mButton4, CELL_LAYER_SUB, 4, TRUE, 0xa, 0xb, FALSE, 0, 0, 0xa, 5);
+    InitSlide(&scene->mButtonSlide0, CELL_LAYER_SUB, gMainMenuButtonCells0, 0, 0x80, 0x6b, 0x10);
+    InitSlide(&scene->mButtonSlide1, CELL_LAYER_SUB, gMainMenuButtonCells1, 1, 0x80, 0x6b, 0x10);
+    InitSlide(&scene->mButtonSlide2, CELL_LAYER_SUB, gMainMenuButtonCells2, 2, 0x80, 0x6b, 0x10);
+    InitSlide(&scene->mButtonSlide3, CELL_LAYER_SUB, gMainMenuButtonCells3, 3, 0x80, 0x6b, 0x10);
+    InitSlide(&scene->mButtonSlide4, CELL_LAYER_SUB, gMainMenuButtonCells4, 4, 0x120, 0x95, 0x10);
     PlaceSlideOut(&scene->mButtonSlide0);
     PlaceSlideOut(&scene->mButtonSlide1);
     PlaceSlideOut(&scene->mButtonSlide2);
     PlaceSlideOut(&scene->mButtonSlide3);
     PlaceSlideOut(&scene->mButtonSlide4);
-    gConsole->mLastMainMenuChoice = 6;
-    gConsole->mMainMenuChoice = 6;
+    gConsole->mLastMainMenuChoice = MAIN_MENU_CHOICE_NO_BUTTON;
+    gConsole->mMainMenuChoice = MAIN_MENU_CHOICE_NO_BUTTON;
     ResetKeepButtons();
 }
 
@@ -66,7 +66,7 @@ void PressMainMenuButtons(struct MenuScene *scene) {
     }
     touchX = (s32) gTouchState.mX;
     touchY = (s32) gTouchState.mY;
-    rect = FindRectAtPoint(2, touchX, touchY);
+    rect = FindRectAtPoint(CELL_LAYER_SUB, touchX, touchY);
     switch (rect) {
         case 3:
             PressButton(&scene->mButton3, touchX, touchY);
@@ -94,8 +94,8 @@ void PressMainMenuButtons(struct MenuScene *scene) {
             scene->mSelectedCells = gMainMenuButtonCells2;
             return;
         default:
-            gConsole->mLastMainMenuChoice = 6;
-            gConsole->mMainMenuChoice = 6;
+            gConsole->mLastMainMenuChoice = MAIN_MENU_CHOICE_NO_BUTTON;
+            gConsole->mMainMenuChoice = MAIN_MENU_CHOICE_NO_BUTTON;
             return;
     }
 }
@@ -128,8 +128,8 @@ void UpdateMainMenuScene(struct MenuScene *scene) {
         return;
     }
     scale = scene->mSelectedScale;
-    SetCellTransform(2, cellPair->mFirstCellId, -0x20, -0x20, scale, scale, 0, 0x1f, 2);
-    SetCellTransform(2, cellPair->mSecondCellId, -0x20, -0x20, scale, scale, 0, 0x1e, 2);
+    SetCellTransform(CELL_LAYER_SUB, cellPair->mFirstCellId, -0x20, -0x20, scale, scale, 0, 0x1f, 2);
+    SetCellTransform(CELL_LAYER_SUB, cellPair->mSecondCellId, -0x20, -0x20, scale, scale, 0, 0x1e, 2);
 }
 
 void NopSetupMainMenuSceneMain(void) {}
@@ -137,26 +137,26 @@ void NopSetupMainMenuSceneMain(void) {}
 void UpdateMainMenuSceneMain(struct MenuScene *scene) {
     PressMainMenuButtons(scene);
     if (UpdateButton(&scene->mButton0)) {
-        gConsole->mLastMainMenuChoice = 3;
-        gConsole->mMainMenuChoice = 3;
+        gConsole->mLastMainMenuChoice = MAIN_MENU_CHOICE_MAP;
+        gConsole->mMainMenuChoice = MAIN_MENU_CHOICE_MAP;
     }
     if (UpdateButton(&scene->mButton1)) {
-        gConsole->mLastMainMenuChoice = 4;
-        gConsole->mMainMenuChoice = 4;
+        gConsole->mLastMainMenuChoice = MAIN_MENU_CHOICE_NET_PLAY;
+        gConsole->mMainMenuChoice = MAIN_MENU_CHOICE_NET_PLAY;
     }
     if (UpdateButton(&scene->mButton2)) {
-        gConsole->mLastMainMenuChoice = 5;
-        gConsole->mMainMenuChoice = 5;
+        gConsole->mLastMainMenuChoice = MAIN_MENU_CHOICE_COMPE;
+        gConsole->mMainMenuChoice = MAIN_MENU_CHOICE_COMPE;
     }
     if (UpdateButton(&scene->mButton3)) {
-        gConsole->mLastMainMenuChoice = 1;
-        gConsole->mMainMenuChoice = 1;
+        gConsole->mLastMainMenuChoice = MAIN_MENU_CHOICE_WALK;
+        gConsole->mMainMenuChoice = MAIN_MENU_CHOICE_WALK;
     }
     if (!UpdateButton(&scene->mButton4)) {
         return;
     }
-    gConsole->mLastMainMenuChoice = 2;
-    gConsole->mMainMenuChoice = 2;
+    gConsole->mLastMainMenuChoice = MAIN_MENU_CHOICE_OPTION;
+    gConsole->mMainMenuChoice = MAIN_MENU_CHOICE_OPTION;
 }
 
 void NopMainMenuSceneBeforeTransfer(void) {}
@@ -167,7 +167,8 @@ void SetupMainMenuSceneEnter(struct MenuScene *scene) {
     scene->mStateFrames = 0;
     gConsole->mTextBoxPool.mSubBgSetupKind = 1;
     gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
-    LoadConsoleSubBg(0xd, "/fs_mainMenu_bg.NCLR", "/fs_mainMenu_bg.NCGR", "", "/fs_mainMenu_bg.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_MAIN_MENU, "/fs_mainMenu_bg.NCLR", "/fs_mainMenu_bg.NCGR", "",
+                     "/fs_mainMenu_bg.NSCR");
     if (gConsole->mPrevScene == SCENE_HOME) {
         StartSlideIn(&scene->mButtonSlide0);
         StartSlideIn(&scene->mButtonSlide1);

@@ -39,19 +39,19 @@ void UpdateDogInfoSceneMain(struct DogInfoScene *scene) {
             }
             touchY = gTouchState.mY;
             touchX = gTouchState.mX;
-            rectId = FindRectAtPoint(2, touchX, touchY);
+            rectId = FindRectAtPoint(CELL_LAYER_SUB, touchX, touchY);
             if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0) {
                 return;
             }
             if (rectId == 0) {
-                InitButton(&scene->mButton, 2, 0, TRUE, 0, 1, FALSE, 0, 0, 0xa, 0);
+                InitButton(&scene->mButton, CELL_LAYER_SUB, 0, TRUE, 0, 1, FALSE, 0, 0, 0xa, 0);
                 PressButton(&scene->mButton, touchX, touchY);
                 scene->mChoice = 0;
                 scene->mNextState = DOG_INFO_STATE_BUTTON_PRESS;
                 SetKeepTouchEnabled(FALSE);
                 PlayCommonSound(COMMON_SOUND_INFO_BUTTON);
             } else if (rectId == 1) {
-                InitButton(&scene->mButton, 2, 1, TRUE, 0, 1, FALSE, 0, 0, 0xa, 0xa);
+                InitButton(&scene->mButton, CELL_LAYER_SUB, 1, TRUE, 0, 1, FALSE, 0, 0, 0xa, 0xa);
                 PressButton(&scene->mButton, touchX, touchY);
                 scene->mChoice = 1;
                 scene->mNextState = DOG_INFO_STATE_BUTTON_PRESS;

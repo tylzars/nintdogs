@@ -28,8 +28,8 @@ static inline void StartScriptLineMessage(struct ScriptScene *scene, s32 fileInd
     scene->mScript.mFinished = FALSE;
     scene->mScript.mMessageFileIndex = fileIndex;
     scene->mScript.mEnabled = TRUE;
-    SetCellVisible(2, 3, TRUE);
-    SetCellVisible(2, 4, TRUE);
+    SetCellVisible(CELL_LAYER_SUB, 3, TRUE);
+    SetCellVisible(CELL_LAYER_SUB, 4, TRUE);
 }
 
 void StartScriptLine(struct ScriptScene *scene, s32 lineId) {

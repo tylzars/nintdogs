@@ -103,7 +103,7 @@ void InitSlotGraphScreen(void) {
     SetDebugMonitorCallback(2, MeasureVramUsage);
     SetDebugMonitorCallback(0, NopSlotGraphCallback0);
     InitDisplaySettingsDesc(&params);
-    params.mMainDisplayMask = 4;
+    params.mMainDisplayMask = DISPLAY_LAYER_BG2;
     params.mDispMode = 1;
     params.mBg0As = 1;
     params.mMainBgMode = 3;

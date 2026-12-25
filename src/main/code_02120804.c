@@ -27,7 +27,7 @@ void OptionBirthSceneBeforeTransfer(struct OptionBirthScene *scene) {
     s32 alpha;
     s32 windowState;
 
-    if (gConsole->mState == 1) {
+    if (gConsole->mState == CONSOLE_STATE_ENTER) {
         reg_GXS_DB_DISPCNT &= ~0x1200;
     } else {
         reg_GXS_DB_DISPCNT |= 0x1200;
@@ -66,7 +66,7 @@ void UpdateOptionBirthSceneEnter(void) {
 void NopSetupOptionBirthSceneLeave(void) {}
 
 void UpdateOptionBirthSceneLeave(struct OptionBirthScene *scene) {
-    if (scene->mExitButtonIndex == 0) {
+    if (scene->mExitButtonIndex == OPTION_BIRTH_EXIT_SAVE) {
         SetOwnerProfile(&scene->mProfile);
     }
     gConsole->mLeaveDone = TRUE;

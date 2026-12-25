@@ -116,19 +116,19 @@ void UpdateNetItemPickFieldState(struct FieldControl *control) {
                     return;
                 case 0:
                     listPick = gConsole->mActionRequested;
-                    if (listPick == 0) {
+                    if (listPick == CONSOLE_ACTION_NONE) {
                         return;
                     }
                     switch (listPick) {
                         default:
                             return;
-                        case 1:
+                        case CONSOLE_ACTION_BACK:
                             RequestFieldState(control, FIELD_STATE_NET_ITEM_ASK);
                             StartFieldLeave(control, FIELD_LEAVE_SUB_FADE);
                             HideKeepBackAndNumber();
                             CloseMessageWindow();
                             return;
-                        case 2:
+                        case CONSOLE_ACTION_PICK_ITEM:
                             OpenMessageWindow(9, 0x2713, NULL, GetNetItemMessageInsert, NULL);
                             control->mRunStep = 1;
                             return;
@@ -154,7 +154,7 @@ void UpdateNetItemPickFieldState(struct FieldControl *control) {
                         case 1:
                             OpenMessageWindow(9, 0x2712, NULL, NULL, TRUE);
                             control->mRunStep = 0;
-                            gConsole->mActionRequested = 0;
+                            gConsole->mActionRequested = CONSOLE_ACTION_NONE;
                             ResetItemListSelection();
                             return;
                     }
@@ -453,8 +453,8 @@ struct DisplaySettings *CreateSaveScreenDisplay(NNSFndHeapHandle heap) {
     struct DisplaySettingsDesc displayArgs;
 
     InitDisplaySettingsDesc(&displayArgs);
-    displayArgs.mMainDisplayMask = 4;
-    displayArgs.mSubDisplayMask = 4;
+    displayArgs.mMainDisplayMask = DISPLAY_LAYER_BG2;
+    displayArgs.mSubDisplayMask = DISPLAY_LAYER_BG2;
     displayArgs.mDispMode = 1;
     displayArgs.mMainBgMode = 0;
     displayArgs.mBg0As = 0;

@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+#define BUTTON_CELL_NONE 0xffff
+
 struct CellSlide;
 
 #define BUTTON_STATE_IDLE 0

@@ -34,10 +34,10 @@ void RotateScrollListRows(struct ScrollList *list) {
         lastY = GetCellLayoutY(2, (u16) (cell + slotCount - 1));
         for (stepsLeft = slotCount - 1; stepsLeft >= 1; stepsLeft--) {
             slotCell = cell + stepsLeft;
-            x = GetCellLayoutX(2, (u16) slotCell);
+            x = GetCellLayoutX(CELL_LAYER_SUB, (u16) slotCell);
             SetCellLayoutPos(2, (u32) slotCell, x, GetCellLayoutY(2, (u16) (slotCell - 1)));
         }
-        SetCellLayoutPos(2, cell, GetCellLayoutX(2, cell), lastY);
+        SetCellLayoutPos(2, cell, GetCellLayoutX(CELL_LAYER_SUB, cell), lastY);
     }
     list->mTopSlot++;
     if (list->mTopSlot >= list->mSlotCount) {
@@ -153,29 +153,29 @@ void UpdateScrollListInput(struct ScrollList *list) {
     s16 knobX;
     s16 knobY;
 
-    SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 3), TRUE);
-    SetCellVisible(2, (u16) list->mBarLayout.mFirstCell, TRUE);
-    SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 1), FALSE);
-    SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 4), FALSE);
-    SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 8), FALSE);
-    SetCellVisible(2, (u16) list->mBarLayout.mFirstCell, TRUE);
-    SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 3), TRUE);
-    SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 2), FALSE);
-    SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 5), FALSE);
+    SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 3), TRUE);
+    SetCellVisible(CELL_LAYER_SUB, (u16) list->mBarLayout.mFirstCell, TRUE);
+    SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 1), FALSE);
+    SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 4), FALSE);
+    SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 8), FALSE);
+    SetCellVisible(CELL_LAYER_SUB, (u16) list->mBarLayout.mFirstCell, TRUE);
+    SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 3), TRUE);
+    SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 2), FALSE);
+    SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 5), FALSE);
     goal = list->mScrollGoal;
     if (goal == 0) {
-        SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 3), FALSE);
-        SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 5), TRUE);
+        SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 3), FALSE);
+        SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 5), TRUE);
     } else if (goal == list->mItemCount - list->mSlotCount + 2) {
-        SetCellVisible(2, (u16) list->mBarLayout.mFirstCell, FALSE);
-        SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 2), TRUE);
+        SetCellVisible(CELL_LAYER_SUB, (u16) list->mBarLayout.mFirstCell, FALSE);
+        SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 2), TRUE);
     }
     if (!gConsole->mSubTouchEnabled) {
         return;
     }
     touchX = gTouchState.mX;
     touchY = gTouchState.mY;
-    rect = FindRectAtPoint(2, touchX, touchY);
+    rect = FindRectAtPoint(CELL_LAYER_SUB, touchX, touchY);
     firstRect = list->mBarLayout.mFirstRect;
     onUp = TRUE;
     if (firstRect + 1 != rect && (u16) (gKeyState.mDown & KEY_UP) == 0) {
@@ -198,8 +198,8 @@ void UpdateScrollListInput(struct ScrollList *list) {
         if (list->mScrollGoal > 0) {
             list->mScrollGoal--;
             StartScrollListStep(list);
-            SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 3), FALSE);
-            SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 4), TRUE);
+            SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 3), FALSE);
+            SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 4), TRUE);
             if (pressedUp) {
                 PlayCommonSound(COMMON_SOUND_LIST_ARROW);
             }
@@ -211,8 +211,8 @@ void UpdateScrollListInput(struct ScrollList *list) {
         if (list->mScrollGoal < list->mItemCount - list->mSlotCount + 2) {
             list->mScrollGoal++;
             StartScrollListStep(list);
-            SetCellVisible(2, (u16) list->mBarLayout.mFirstCell, FALSE);
-            SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 1), TRUE);
+            SetCellVisible(CELL_LAYER_SUB, (u16) list->mBarLayout.mFirstCell, FALSE);
+            SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 1), TRUE);
             if (pressedDown) {
                 PlayCommonSound(COMMON_SOUND_LIST_ARROW);
             }
@@ -233,7 +233,7 @@ void UpdateScrollListInput(struct ScrollList *list) {
             if (IsPointInBox(touchX, touchY, &knobX, &knobY, halfWidth, halfHeight)) {
                 list->mRepeatCount = 0;
                 list->mState = SCROLL_LIST_STATE_DRAG;
-                SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 8), TRUE);
+                SetCellVisible(CELL_LAYER_SUB, (u16) (list->mBarLayout.mFirstCell + 8), TRUE);
                 return;
             }
         }
@@ -276,14 +276,14 @@ void UpdateScrollListStep(struct ScrollList *list) {
             if (slotCount - 1 > 0) {
                 slot = cell;
                 do {
-                    x = GetCellLayoutX(2, (u16) slot);
+                    x = GetCellLayoutX(CELL_LAYER_SUB, (u16) slot);
                     SetCellLayoutPos(2, (u32) slot, x, GetCellLayoutY(2, (u16) (slot + 1)));
                     slot++;
                     stepsDone++;
                 } while (stepsDone < slotCount - 1);
             }
             lastCell = cell + slotCount - 1;
-            SetCellLayoutPos(2, (u32) lastCell, GetCellLayoutX(2, (u16) lastCell), firstY);
+            SetCellLayoutPos(2, (u32) lastCell, GetCellLayoutX(CELL_LAYER_SUB, (u16) lastCell), firstY);
         }
         list->mTopSlot--;
         if (list->mTopSlot < 0) {

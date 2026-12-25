@@ -64,18 +64,18 @@ void InitHomeScene(struct HomeScene *homeScene) {
     s32 unlockLevel;
 
     unlock = &homeScene->mStatus;
-    LoadConsoleArchive(0x1b);
-    if (gConsole->mMode == 3) {
-        LoadConsoleArchive(0x1a);
+    LoadConsoleArchive(CONSOLE_ARCHIVE_HOME);
+    if (gConsole->mMode == CONSOLE_MODE_BATH) {
+        LoadConsoleArchive(CONSOLE_ARCHIVE_SHOWER_MODE);
     }
-    rects = FindConsoleFile(0x1b, "/home.bnbl");
-    layout = FindConsoleFile(0x1b, "/home.bncl");
-    objBank = FindConsoleFile(0x1b, "/fs_home_obj.nce.bncd");
-    palette = FindConsoleFile(0x1b, "/fs_home_obj.NCLR");
-    labels = FindConsoleFile(0x1b, "/home.bnll");
+    rects = FindConsoleFile(CONSOLE_ARCHIVE_HOME, "/home.bnbl");
+    layout = FindConsoleFile(CONSOLE_ARCHIVE_HOME, "/home.bncl");
+    objBank = FindConsoleFile(CONSOLE_ARCHIVE_HOME, "/fs_home_obj.nce.bncd");
+    palette = FindConsoleFile(CONSOLE_ARCHIVE_HOME, "/fs_home_obj.NCLR");
+    labels = FindConsoleFile(CONSOLE_ARCHIVE_HOME, "/home.bnll");
     SetLayerRects(2, rects);
-    SetLayerCellLayout(2, layout);
-    SetLayerNceData(2, objBank);
+    SetLayerCellLayout(CELL_LAYER_SUB, layout);
+    SetLayerNceData(CELL_LAYER_SUB, objBank);
     SetLayerPalette(2, palette);
     SetLayerLabelLayout(2, labels);
     system = gConsole;
@@ -86,7 +86,7 @@ void InitHomeScene(struct HomeScene *homeScene) {
         system->mTextBoxPool.mSubBgSetupKind = 1;
         gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
     }
-    LoadConsoleSubBg(0x1b, "/fs_home_bg.NCLR", "/fs_home_bg.NCGR", "", "/fs_home_bg.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_HOME, "/fs_home_bg.NCLR", "/fs_home_bg.NCGR", "", "/fs_home_bg.NSCR");
     SetLayerCellPriorities(2, 2);
     homeScene->mStateFrames = 0;
     homeScene->mScrolling = FALSE;
@@ -122,12 +122,12 @@ void InitHomeScene(struct HomeScene *homeScene) {
             }
         }
     }
-    InitSlide(&homeScene->mFirstDogSlide, 2, gFirstDogSlideCells, 3, 0x132, 0x98, 0x10);
-    InitSlide(&homeScene->mSecondDogSlide, 2, gSecondDogSlideCells, 4, -0x32, 0x98, 0x10);
-    InitSlide(&homeScene->mThirdDogSlide, 2, gThirdDogSlideCells, 5, 0x132, 0x4b, 0x10);
-    InitSlide(&homeScene->mSaveButtonSlide, 2, gHomeSaveButtonCells, 0xf, -0x2d, 0x12, 0x10);
-    InitSlide(&homeScene->mUnk_2b4, 2, data_02146e58, 0x11, -0x2d, 0x39, 0x10);
-    InitSlide(&homeScene->mMenuButtonSlide, 2, gHomeMenuButtonCells, 9, -0x1a, 0x59, 0x10);
+    InitSlide(&homeScene->mFirstDogSlide, CELL_LAYER_SUB, gFirstDogSlideCells, 3, 0x132, 0x98, 0x10);
+    InitSlide(&homeScene->mSecondDogSlide, CELL_LAYER_SUB, gSecondDogSlideCells, 4, -0x32, 0x98, 0x10);
+    InitSlide(&homeScene->mThirdDogSlide, CELL_LAYER_SUB, gThirdDogSlideCells, 5, 0x132, 0x4b, 0x10);
+    InitSlide(&homeScene->mSaveButtonSlide, CELL_LAYER_SUB, gHomeSaveButtonCells, 0xf, -0x2d, 0x12, 0x10);
+    InitSlide(&homeScene->mUnk_2b4, CELL_LAYER_SUB, data_02146e58, 0x11, -0x2d, 0x39, 0x10);
+    InitSlide(&homeScene->mMenuButtonSlide, CELL_LAYER_SUB, gHomeMenuButtonCells, 9, -0x1a, 0x59, 0x10);
     homeScene->mSaveButtonSlide.mDelayFrameCount = 0;
     homeScene->mUnk_2b4.mDelayFrameCount = 0;
     SetKeepItemSlideDelay(0);
@@ -138,8 +138,8 @@ void InitHomeScene(struct HomeScene *homeScene) {
     PlaceSlideOut(&homeScene->mSaveButtonSlide);
     PlaceSlideOut(&homeScene->mUnk_2b4);
     PlaceSlideOut(&homeScene->mMenuButtonSlide);
-    SetCellVisible(2, 9, TRUE);
-    SetCellVisible(2, 0xa, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 9, TRUE);
+    SetCellVisible(CELL_LAYER_SUB, 0xa, FALSE);
     ShowHomeDogCells(homeScene);
     button = homeScene->mDogInfoButtons;
     for (slot = 0; slot < 3; slot++) {
@@ -157,16 +157,16 @@ void InitHomeScene(struct HomeScene *homeScene) {
             }
         }
         if (isButtonShown) {
-            SetCellVisible(2, (u16) (slot + 0x1a), FALSE);
+            SetCellVisible(CELL_LAYER_SUB, (u16) (slot + 0x1a), FALSE);
         } else {
             HideButton(button);
-            SetCellVisible(2, (u16) (slot + 0x17), FALSE);
+            SetCellVisible(CELL_LAYER_SUB, (u16) (slot + 0x17), FALSE);
         }
         button++;
     }
     ResetKeepButtons();
     HideMoneyCounter();
-    if (gConsole->mMode != 0) {
+    if (gConsole->mMode != CONSOLE_MODE_DEFAULT) {
         return;
     }
     unlockLevel = unlock->mUnlockLevel;
@@ -176,19 +176,19 @@ void InitHomeScene(struct HomeScene *homeScene) {
         case 0:
             SetButtonVisible(&homeScene->mSaveButton, FALSE);
             gConsole->mKeep.mOtherButtonsHidden = TRUE;
-            SetCellVisible(2, 0x11, FALSE);
+            SetCellVisible(CELL_LAYER_SUB, 0x11, FALSE);
             SetButtonVisible(&homeScene->mMenuButton, FALSE);
             return;
         case 1:
             SetButtonVisible(&homeScene->mSaveButton, TRUE);
             gConsole->mKeep.mOtherButtonsHidden = TRUE;
-            SetCellVisible(2, 0x11, FALSE);
+            SetCellVisible(CELL_LAYER_SUB, 0x11, FALSE);
             SetButtonVisible(&homeScene->mMenuButton, FALSE);
             return;
         case 2:
             SetButtonVisible(&homeScene->mSaveButton, TRUE);
             gConsole->mKeep.mOtherButtonsHidden = FALSE;
-            SetCellVisible(2, 0x11, TRUE);
+            SetCellVisible(CELL_LAYER_SUB, 0x11, TRUE);
             SetButtonVisible(&homeScene->mMenuButton, TRUE);
             return;
     }
@@ -226,7 +226,7 @@ void UpdateSelectedDogMarks(s32 firstCell) {
         selectedFlags[selected] = 1;
     }
     for (slot = 0; slot < 3; slot++) {
-        SetCellVisible(2, (u16) cell, selectedFlags[slot]);
+        SetCellVisible(CELL_LAYER_SUB, (u16) cell, selectedFlags[slot]);
         cell++;
     }
 }

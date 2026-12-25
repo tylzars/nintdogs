@@ -52,7 +52,7 @@ void UpdateBestRecordsRankCells(struct BestRecordsScene *scene) {
     s32 place;
     for (hideRow = 0; hideRow < 4; hideRow++) {
         for (i = 0; i < 3; i++) {
-            SetCellVisible(2, gBestRecordsRankCellIds[hideRow].mIds[i], FALSE);
+            SetCellVisible(CELL_LAYER_SUB, gBestRecordsRankCellIds[hideRow].mIds[i], FALSE);
         }
     }
     if ((u32) (scene->mState - BEST_RECORDS_STATE_OPEN_OBJ) > 2) {
@@ -63,7 +63,7 @@ void UpdateBestRecordsRankCells(struct BestRecordsScene *scene) {
     for (row = 0; row < 4; row++) {
         place = GetContestRecord(scene->mKind, *recordNumber)->mPlace;
         if (place >= 1 && place <= 3) {
-            SetCellVisible(2, rowCells->mIds[place - 1], TRUE);
+            SetCellVisible(CELL_LAYER_SUB, rowCells->mIds[place - 1], TRUE);
         }
         recordNumber++;
         rowCells++;
@@ -79,16 +79,16 @@ void UpdateBestRecordsCells(struct BestRecordsScene *scene) {
     }
     for (i = 0; i < 0x14; i++) {
         if ((u32) (scene->mState - BEST_RECORDS_STATE_OPEN_OBJ) <= 2) {
-            SetCellVisible(2, gBestRecordsCellIds[i], TRUE);
+            SetCellVisible(CELL_LAYER_SUB, gBestRecordsCellIds[i], TRUE);
         } else {
-            SetCellVisible(2, gBestRecordsCellIds[i], FALSE);
+            SetCellVisible(CELL_LAYER_SUB, gBestRecordsCellIds[i], FALSE);
         }
     }
     for (i = 0; i < 4; i++) {
         if ((u32) (scene->mState - BEST_RECORDS_STATE_OPEN_OBJ) <= 2 && scene->mRowHasRecord[i] != 0) {
-            SetCellVisible(2, gBestRecordsIconCellIds[i], TRUE);
+            SetCellVisible(CELL_LAYER_SUB, gBestRecordsIconCellIds[i], TRUE);
         } else {
-            SetCellVisible(2, gBestRecordsIconCellIds[i], FALSE);
+            SetCellVisible(CELL_LAYER_SUB, gBestRecordsIconCellIds[i], FALSE);
         }
     }
     UpdateBestRecordsRankCells(scene);

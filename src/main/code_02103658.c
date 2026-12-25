@@ -7,7 +7,7 @@
 
 void SetupSubBg123Chars16Kb(struct BgImage *image) {
     SetupSubBg12Chars16Kb(image);
-    SetConsolePlanesVisible(2, 8, TRUE);
+    SetConsolePlanesVisible(CONSOLE_LAYER_SUB, CONSOLE_PLANE_BG3, TRUE);
     reg_G2S_DB_BG3OFS = 0;
     reg_G2S_DB_BG3CNT &= ~0x40;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
@@ -19,9 +19,9 @@ void SetupSubBg2Chars32Kb(struct BgImage *image) {
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x504;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x604;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x708;
-    SetConsolePlanesVisible(2, 2, FALSE);
-    SetConsolePlanesVisible(2, 4, TRUE);
-    SetConsolePlanesVisible(2, 0x10, TRUE);
+    SetConsolePlanesVisible(CONSOLE_LAYER_SUB, CONSOLE_PLANE_BG1, FALSE);
+    SetConsolePlanesVisible(CONSOLE_LAYER_SUB, CONSOLE_PLANE_BG2, TRUE);
+    SetConsolePlanesVisible(CONSOLE_LAYER_SUB, CONSOLE_PLANE_OBJ, TRUE);
     reg_G2S_DB_WIN0H = 0xff;
     reg_G2S_DB_WIN0V = 0xbf;
     reg_G2S_DB_WIN1H = 0xff;
@@ -43,9 +43,9 @@ void SetupSubBg12Chars32Kb(struct BgImage *image) {
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x504;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x604;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x708;
-    SetConsolePlanesVisible(2, 2, TRUE);
-    SetConsolePlanesVisible(2, 4, TRUE);
-    SetConsolePlanesVisible(2, 0x10, TRUE);
+    SetConsolePlanesVisible(CONSOLE_LAYER_SUB, CONSOLE_PLANE_BG1, TRUE);
+    SetConsolePlanesVisible(CONSOLE_LAYER_SUB, CONSOLE_PLANE_BG2, TRUE);
+    SetConsolePlanesVisible(CONSOLE_LAYER_SUB, CONSOLE_PLANE_OBJ, TRUE);
     reg_G2S_DB_WIN0H = 0xff;
     reg_G2S_DB_WIN0V = 0xbf;
     reg_G2S_DB_WIN1H = 0xff;
@@ -69,9 +69,9 @@ void SetupSubBg12Chars7Kb(struct BgImage *image) {
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x504;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x604;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x708;
-    SetConsolePlanesVisible(2, 2, TRUE);
-    SetConsolePlanesVisible(2, 4, TRUE);
-    SetConsolePlanesVisible(2, 0x10, TRUE);
+    SetConsolePlanesVisible(CONSOLE_LAYER_SUB, CONSOLE_PLANE_BG1, TRUE);
+    SetConsolePlanesVisible(CONSOLE_LAYER_SUB, CONSOLE_PLANE_BG2, TRUE);
+    SetConsolePlanesVisible(CONSOLE_LAYER_SUB, CONSOLE_PLANE_OBJ, TRUE);
     reg_G2S_DB_WIN0H = 0xff;
     reg_G2S_DB_WIN0V = 0xbf;
     reg_G2S_DB_WIN1H = 0xff;
@@ -93,7 +93,7 @@ void SetupSubBg12Chars7Kb(struct BgImage *image) {
 void QueueMainObjTransfer(struct CellLayer *layer) {
     void *chars;
 
-    SetConsolePlanesVisible(0, 0x10, TRUE);
+    SetConsolePlanesVisible(CONSOLE_LAYER_MAIN, CONSOLE_PLANE_OBJ, TRUE);
     chars = layer->mChars;
     if (chars == NULL) {
         return;
@@ -104,7 +104,7 @@ void QueueMainObjTransfer(struct CellLayer *layer) {
 }
 
 void QueueMainBg2Transfer(struct BgImage *image) {
-    SetConsolePlanesVisible(0, 4, TRUE);
+    SetConsolePlanesVisible(CONSOLE_LAYER_MAIN, CONSOLE_PLANE_BG2, TRUE);
     if (image->mChars == NULL) {
         return;
     }
@@ -124,7 +124,7 @@ void QueueMainKeepObjTransfer(struct CellLayer *layer) {
     struct Console *console;
 
     console = gConsole;
-    if ((console->mTransferMask & 0x40000000) == 0) {
+    if ((console->mTransferMask & CONSOLE_TRANSFER_MAIN_KEEP_OBJ) == 0) {
         return;
     }
     NNS_GfdRegisterNewVramTransferTask(0x13, console->mObjCharOffsets[1], layer->mChars, layer->mCharSize);

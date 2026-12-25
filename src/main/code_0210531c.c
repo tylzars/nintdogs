@@ -44,7 +44,7 @@ void ResetHomeButtons(void) {
     struct TouchButton *selectButton;
     struct HomeScene *scene;
 
-    gConsole->mHomeChoice = 0;
+    gConsole->mHomeChoice = HOME_CHOICE_NONE;
     scene = GetHomeSceneWork(gConsole);
     ResetButton(&scene->mSaveButton);
     ResetButton(&scene->mMenuButton);
@@ -61,7 +61,7 @@ void ResetHomeButtons(void) {
 }
 
 void InitAgiMapScene(s32 *frames) {
-    LoadConsoleArchive(0x10);
+    LoadConsoleArchive(CONSOLE_ARCHIVE_WALLPAPER);
     *frames = 0;
 }
 
@@ -85,11 +85,11 @@ void SetupAgiMapSceneEnter(void) {
     StartSubFadeToClear(0x10);
     SetAgiMapVisible(1);
     mode = gConsole->mMode;
-    if (mode == 7) {
+    if (mode == CONSOLE_MODE_AGILITY) {
         SetKeepBackButtonVisible(FALSE);
         return;
     }
-    if (mode != 8) {
+    if (mode != CONSOLE_MODE_AGI_MAP) {
         return;
     }
     SetKeepBackButtonVisible(TRUE);

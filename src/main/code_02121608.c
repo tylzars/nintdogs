@@ -72,15 +72,15 @@ void InitDogReportScene(struct DogReportScene *scene) {
     scene->mState = 0;
     scene->mNextState = scene->mState;
     scene->mSavedChoice = -2;
-    LoadConsoleArchive(0x41);
-    buttonRects = FindConsoleFile(0x41, "/dogReport.bnbl");
-    buttonLayout = FindConsoleFile(0x41, "/dogReport.bncl");
-    buttonImages = FindConsoleFile(0x41, "/fs_dogReport_obj.nce.bncd");
-    labelLayout = FindConsoleFile(0x41, "/dogReport.bnll");
-    buttonPalette = FindConsoleFile(0x41, "/fs_dogReport_obj.NCLR");
+    LoadConsoleArchive(CONSOLE_ARCHIVE_DOG_INFO_COMPE);
+    buttonRects = FindConsoleFile(CONSOLE_ARCHIVE_DOG_INFO_COMPE, "/dogReport.bnbl");
+    buttonLayout = FindConsoleFile(CONSOLE_ARCHIVE_DOG_INFO_COMPE, "/dogReport.bncl");
+    buttonImages = FindConsoleFile(CONSOLE_ARCHIVE_DOG_INFO_COMPE, "/fs_dogReport_obj.nce.bncd");
+    labelLayout = FindConsoleFile(CONSOLE_ARCHIVE_DOG_INFO_COMPE, "/dogReport.bnll");
+    buttonPalette = FindConsoleFile(CONSOLE_ARCHIVE_DOG_INFO_COMPE, "/fs_dogReport_obj.NCLR");
     SetLayerRects(2, buttonRects);
-    SetLayerCellLayout(2, buttonLayout);
-    SetLayerNceData(2, buttonImages);
+    SetLayerCellLayout(CELL_LAYER_SUB, buttonLayout);
+    SetLayerNceData(CELL_LAYER_SUB, buttonImages);
     SetLayerPalette(2, buttonPalette);
     ResetTextBoxes();
     entryBox = gDogReportEntryBoxIds;
@@ -134,18 +134,18 @@ void InitDogReportScene(struct DogReportScene *scene) {
         rowEntry = entries[row];
         for (rank = 0; rank < 3; rank++) {
             if (rowEntry->mClass != -1 && rank + 1 == rowEntry->mPlace) {
-                SetCellVisible(2, rankCells[rank], TRUE);
+                SetCellVisible(CELL_LAYER_SUB, rankCells[rank], TRUE);
             } else {
-                SetCellVisible(2, rankCells[rank], FALSE);
+                SetCellVisible(CELL_LAYER_SUB, rankCells[rank], FALSE);
             }
         }
         countCell = gDogReportCountCellIds[row];
         for (cellNumber = 0; cellNumber < 2; cellNumber++) {
             rowKind = rowEntry->mClass;
             if (rowKind != -1 && rowKind == 5 && rowEntry->mWinStreak > 1) {
-                SetCellVisible(2, *countCell, TRUE);
+                SetCellVisible(CELL_LAYER_SUB, *countCell, TRUE);
             } else {
-                SetCellVisible(2, *countCell, FALSE);
+                SetCellVisible(CELL_LAYER_SUB, *countCell, FALSE);
             }
             countCell++;
         }
@@ -155,7 +155,8 @@ void InitDogReportScene(struct DogReportScene *scene) {
     } while (nextRow < 3);
     gConsole->mTextBoxPool.mSubBgSetupKind = 3;
     gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
-    LoadConsoleSubBg(0x41, "/fs_dogReport_bg.NCLR", "/fs_dogReport_bg.NCGR", "", "/fs_dogReport_bg.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_DOG_INFO_COMPE, "/fs_dogReport_bg.NCLR", "/fs_dogReport_bg.NCGR", "",
+                     "/fs_dogReport_bg.NSCR");
 }
 
 void NopUpdateDogReportScene(void) {}

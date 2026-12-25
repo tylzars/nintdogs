@@ -20,16 +20,16 @@ void DrawOptionBirthScene(struct OptionBirthScene *scene) {
     s32 image;
 
     for (index = 0; index < 0xc; index++) {
-        SetCellVisible(2, gOptionBirthSlideCellIds[index], TRUE);
+        SetCellVisible(CELL_LAYER_SUB, gOptionBirthSlideCellIds[index], TRUE);
         SetCellShift(2, gOptionBirthSlideCellIds[index], 0, scene->mSlideY << 4 >> 0x10);
     }
     for (field = 0; field < 2; field++) {
         for (direction = 0; direction < 2; direction++) {
             for (image = 0; image < 2; image++) {
                 if (image == 0 && scene->mArrowPressed[field][direction]) {
-                    SetCellVisible(2, gOptionBirthArrowCellIds[field][direction][image], FALSE);
+                    SetCellVisible(CELL_LAYER_SUB, gOptionBirthArrowCellIds[field][direction][image], FALSE);
                 } else {
-                    SetCellVisible(2, gOptionBirthArrowCellIds[field][direction][image], TRUE);
+                    SetCellVisible(CELL_LAYER_SUB, gOptionBirthArrowCellIds[field][direction][image], TRUE);
                 }
                 if (direction == 0) {
                     SetCellShift(2, gOptionBirthArrowCellIds[field][direction][image], 0,
@@ -94,7 +94,7 @@ void ChangeOptionBirthDate(u32 arrow, u8 *month, u8 *day) {
     }
     *month = newMonth;
     *day = newDay;
-    if (arrow <= 1) {
+    if (arrow <= OPTION_BIRTH_ARROW_DAY_NEXT) {
         PlayCommonSound(COMMON_SOUND_VALUE_UP_OR_CHOICE);
         return;
     }
@@ -131,15 +131,15 @@ void InitOptionBirthScene(struct OptionBirthScene *sceneArg) {
     }
     CopyOwnerProfile(&sceneArg->mProfile);
     *savedChoice = -2;
-    LoadConsoleArchive(0x15);
-    buttonRects = FindConsoleFile(0x15, "/birth.bnbl");
-    buttonLayout = FindConsoleFile(0x15, "/birth.bncl");
-    buttonImages = FindConsoleFile(0x15, "/fs_optionBirth.nce.bncd");
-    labelLayout = FindConsoleFile(0x15, "/birth.bnll");
-    buttonPalette = FindConsoleFile(0x15, "/fs_optionBirth_obj.NCLR");
+    LoadConsoleArchive(CONSOLE_ARCHIVE_OP_BIRTH);
+    buttonRects = FindConsoleFile(CONSOLE_ARCHIVE_OP_BIRTH, "/birth.bnbl");
+    buttonLayout = FindConsoleFile(CONSOLE_ARCHIVE_OP_BIRTH, "/birth.bncl");
+    buttonImages = FindConsoleFile(CONSOLE_ARCHIVE_OP_BIRTH, "/fs_optionBirth.nce.bncd");
+    labelLayout = FindConsoleFile(CONSOLE_ARCHIVE_OP_BIRTH, "/birth.bnll");
+    buttonPalette = FindConsoleFile(CONSOLE_ARCHIVE_OP_BIRTH, "/fs_optionBirth_obj.NCLR");
     SetLayerRects(2, buttonRects);
-    SetLayerCellLayout(2, buttonLayout);
-    SetLayerNceData(2, buttonImages);
+    SetLayerCellLayout(CELL_LAYER_SUB, buttonLayout);
+    SetLayerNceData(CELL_LAYER_SUB, buttonImages);
     SetLayerPalette(2, buttonPalette);
     ResetTextBoxes();
     boxId = gOptionBirthBoxIds;
@@ -160,10 +160,10 @@ void InitOptionBirthScene(struct OptionBirthScene *sceneArg) {
     PrintTextBox(0, labelLayout, 0x1f, 3, GetMessageTextById(gMessageFiles->mMessages[11], 0x2f77, 0));
     gConsole->mTextBoxPool.mSubBgSetupKind = 4;
     gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
-    LoadConsoleSubBg(0x15, "/fs_optionBirth_bg.NCLR", "/fs_optionBirth_bg.NCGR", "/fs_optionBirth_bg.NSCR",
-                     "/fs_option_bg.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_OP_BIRTH, "/fs_optionBirth_bg.NCLR", "/fs_optionBirth_bg.NCGR",
+                     "/fs_optionBirth_bg.NSCR", "/fs_option_bg.NSCR");
     for (cellIndex = 0; cellIndex < 0x20; cellIndex++) {
-        SetCellVisible(2, (u16) cellIndex, FALSE);
+        SetCellVisible(CELL_LAYER_SUB, (u16) cellIndex, FALSE);
     }
     PlaceKeepBackSlideOut();
     DrawOptionBirthScene(sceneArg);

@@ -145,7 +145,7 @@ void PlayKeepBlinkSound(void) {
 }
 
 void PlayAgPointBg1Or4Sound(void) {
-    if (gConsole->mMode == 7) {
+    if (gConsole->mMode == CONSOLE_MODE_AGILITY) {
         PlayAreaSound(8);
         return;
     }
@@ -153,7 +153,7 @@ void PlayAgPointBg1Or4Sound(void) {
 }
 
 void PlayAgPointBg2Sound(void) {
-    if (gConsole->mMode == 7) {
+    if (gConsole->mMode == CONSOLE_MODE_AGILITY) {
         PlayAreaSound(9);
         return;
     }
@@ -161,7 +161,7 @@ void PlayAgPointBg2Sound(void) {
 }
 
 void PlayAgPointBg3Sound(void) {
-    if (gConsole->mMode == 7) {
+    if (gConsole->mMode == CONSOLE_MODE_AGILITY) {
         PlayAreaSound(0xa);
         return;
     }
@@ -288,12 +288,12 @@ void UpdateKeepBackButton(struct KeepState *keep) {
         showSub = TRUE;
     }
     if (keep->mMainBackButton.mState == BUTTON_STATE_DISABLED) {
-        SetCellVisible(1, 0x17, showMain);
+        SetCellVisible(CELL_LAYER_MAIN_KEEP, 0x17, showMain);
     } else {
         SetButtonVisible(&keep->mMainBackButton, showMain);
     }
     if (keep->mMainBackButton.mState == BUTTON_STATE_DISABLED) {
-        SetCellVisible(3, 0x17, showSub);
+        SetCellVisible(CELL_LAYER_SUB_KEEP, 0x17, showSub);
     } else {
         SetButtonVisible(&keep->mSubBackButton, showSub);
     }
@@ -306,6 +306,6 @@ void UpdateKeepBackButton(struct KeepState *keep) {
     if (!useVariant) {
         return;
     }
-    SetCellVisible(1, 0x18, showMain);
-    SetCellVisible(3, 0x18, showSub);
+    SetCellVisible(CELL_LAYER_MAIN_KEEP, 0x18, showMain);
+    SetCellVisible(CELL_LAYER_SUB_KEEP, 0x18, showSub);
 }

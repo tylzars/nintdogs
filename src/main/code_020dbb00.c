@@ -442,19 +442,19 @@ void CreateFieldDisplay(void *heap) {
     }
     InitDisplaySettingsDesc(&params);
     setup = gFieldSetup;
-    params.mMainDisplayMask = 0x11;
+    params.mMainDisplayMask = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
     params.mDispMode = 1;
     params.mBg0As = 1;
     params.mMainBgMode = 0;
     mode = setup->mMode;
     if (mode == FIELD_MODE_WALK || mode == FIELD_MODE_WALK_MEET) {
-        params.mSubDisplayMask = 0x16;
+        params.mSubDisplayMask = DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_OBJ;
     } else {
-        params.mSubDisplayMask = 0x14;
+        params.mSubDisplayMask = DISPLAY_LAYER_BG2 | DISPLAY_LAYER_OBJ;
     }
     params.mSubBgMode = 0;
     if ((setup->mMode & FIELD_MODE_DUAL_SCREEN) != 0) {
-        params.mSubDisplayMask = 0x18;
+        params.mSubDisplayMask = DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ;
         params.mSubBgMode = 3;
     }
     if ((setup->mMode & FIELD_MODE_DUAL_SCREEN) == 0) {

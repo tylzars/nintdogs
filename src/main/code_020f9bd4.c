@@ -59,13 +59,13 @@ void SetScriptNextOpen(BOOL open) {
         return;
     }
     if (open) {
-        if (gPanel->mPanelId == 0xd) {
+        if (gPanel->mPanelId == PANEL_ID_SCRIPT_NEXT) {
             return;
         }
-        RequestPanel(0xd);
+        RequestPanel(PANEL_ID_SCRIPT_NEXT);
         return;
     }
-    if (gPanel->mPanelId != 0xd) {
+    if (gPanel->mPanelId != PANEL_ID_SCRIPT_NEXT) {
         return;
     }
     ClosePanel();

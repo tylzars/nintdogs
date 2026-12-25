@@ -62,7 +62,7 @@ void NopDefaultSceneAfterTransfer(void) {}
 void NopSetupDefaultSceneEnter(void) {}
 
 void UpdateDefaultSceneEnter(void) {
-    gConsole->mState = 0x2;
+    gConsole->mState = CONSOLE_STATE_MAIN;
     gConsole->mSetupMainPending = TRUE;
     gConsole->mEnterDone = TRUE;
 }

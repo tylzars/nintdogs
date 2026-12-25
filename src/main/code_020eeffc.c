@@ -63,16 +63,16 @@ void InitMapScene(struct MenuScene *work) {
     s32 boxIndex;
     void *message;
 
-    LoadConsoleArchive(0x2b);
-    rects = FindConsoleFile(0x2b, "/ht_map_00.bnbl");
-    cellLayout = FindConsoleFile(0x2b, "/ht_map_00.bncl");
-    labelLayout = FindConsoleFile(0x2b, "/ht_map_00.bnll");
-    cells = FindConsoleFile(0x2b, "/ht_map_obj_00.nce.bncd");
-    palette = FindConsoleFile(0x2b, "/ht_map_obj_00.NCLR");
+    LoadConsoleArchive(CONSOLE_ARCHIVE_MAP_00);
+    rects = FindConsoleFile(CONSOLE_ARCHIVE_MAP_00, "/ht_map_00.bnbl");
+    cellLayout = FindConsoleFile(CONSOLE_ARCHIVE_MAP_00, "/ht_map_00.bncl");
+    labelLayout = FindConsoleFile(CONSOLE_ARCHIVE_MAP_00, "/ht_map_00.bnll");
+    cells = FindConsoleFile(CONSOLE_ARCHIVE_MAP_00, "/ht_map_obj_00.nce.bncd");
+    palette = FindConsoleFile(CONSOLE_ARCHIVE_MAP_00, "/ht_map_obj_00.NCLR");
     SetLayerRects(2, rects);
-    SetLayerCellLayout(2, cellLayout);
+    SetLayerCellLayout(CELL_LAYER_SUB, cellLayout);
     SetLayerLabelLayout(2, labelLayout);
-    SetLayerNceData(2, cells);
+    SetLayerNceData(CELL_LAYER_SUB, cells);
     SetLayerPalette(2, palette);
     SetConsoleMessageFile(2, 0, 0);
     ResetTextBoxes();
@@ -92,11 +92,11 @@ void InitMapScene(struct MenuScene *work) {
     SetLayerCellPriorities(2, 2);
     ShowMoneyCounter();
     SetCellListVisible(2, gMapAllButtonCells, FALSE);
-    InitButton(&work->mButton0, 2, 1, FALSE, 0, 0, FALSE, 0, 0, 0xa, 0xa);
-    InitButton(&work->mButton1, 2, 3, FALSE, 0, 0, FALSE, 0, 0, 0xa, 0xa);
-    InitButton(&work->mButton2, 2, 2, FALSE, 0, 0, FALSE, 0, 0, 0xa, 0xa);
-    InitButton(&work->mButton3, 2, 0, FALSE, 0, 0, FALSE, 0, 0, 0xa, 0xa);
-    InitButton(&work->mButton4, 2, 4, FALSE, 0, 0, FALSE, 0, 0, 0xa, 0xa);
+    InitButton(&work->mButton0, CELL_LAYER_SUB, 1, FALSE, 0, 0, FALSE, 0, 0, 0xa, 0xa);
+    InitButton(&work->mButton1, CELL_LAYER_SUB, 3, FALSE, 0, 0, FALSE, 0, 0, 0xa, 0xa);
+    InitButton(&work->mButton2, CELL_LAYER_SUB, 2, FALSE, 0, 0, FALSE, 0, 0, 0xa, 0xa);
+    InitButton(&work->mButton3, CELL_LAYER_SUB, 0, FALSE, 0, 0, FALSE, 0, 0, 0xa, 0xa);
+    InitButton(&work->mButton4, CELL_LAYER_SUB, 4, FALSE, 0, 0, FALSE, 0, 0, 0xa, 0xa);
 }
 
 void NopUpdateMapScene(void) {}
@@ -142,7 +142,7 @@ void UpdateMapSceneMain(struct MenuScene *work) {
         if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) != 0) {
             touchX = NarrowToS16(gTouchState.mX);
             touchY = NarrowToS16(gTouchState.mY);
-            switch (FindRectAtPoint(2, touchX, touchY)) {
+            switch (FindRectAtPoint(CELL_LAYER_SUB, touchX, touchY)) {
                 case 1:
                     if (PressButton(&work->mButton0, touchX, touchY)) {
                         SetCellListVisible(2, gMapButtonCells1, TRUE);
@@ -197,7 +197,7 @@ void SetupMapSceneEnter(struct MenuScene *frames) {
     frames->mStateFrames = 0;
     gConsole->mTextBoxPool.mSubBgSetupKind = 3;
     gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
-    LoadConsoleSubBg(0x2b, "/ht_map_bg_00.NCLR", "/ht_map_bg_00.NCGR", "", "/ht_map_bg_00.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_MAP_00, "/ht_map_bg_00.NCLR", "/ht_map_bg_00.NCGR", "", "/ht_map_bg_00.NSCR");
     PlayMapEnterSound();
     StartSubFadeToClear(0x10);
 }

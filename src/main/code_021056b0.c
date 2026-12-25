@@ -26,25 +26,25 @@ void UpdateHomeScene(struct HomeScene *home) {
     system = gConsole;
     mode = system->mMode;
     switch (mode) {
-        case 0:
+        case CONSOLE_MODE_DEFAULT:
             UpdateHomeUnlocks(home);
             return;
-        case 4:
+        case CONSOLE_MODE_PARK_OR_NET_PLAY:
             system->mKeep.mOtherButtonsHidden = FALSE;
-            SetCellVisible(2, 0x11, TRUE);
+            SetCellVisible(CELL_LAYER_SUB, 0x11, TRUE);
             return;
         default:
-            SetCellVisible(2, 0x11, FALSE);
+            SetCellVisible(CELL_LAYER_SUB, 0x11, FALSE);
             return;
     }
 }
 
 void SetupHomeSceneMain(struct HomeScene *frames) {
     frames->mStateFrames = 0;
-    if (gConsole->mMode != 3) {
+    if (gConsole->mMode != CONSOLE_MODE_BATH) {
         return;
     }
-    RequestPanel(8);
+    RequestPanel(PANEL_ID_SHOWER_MODE);
 }
 
 static inline void DisableOtherHomeButtons(struct HomeScene *home, struct TouchButton *pressed) {
@@ -95,7 +95,7 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
     if (gConsole->mSubTouchEnabled && (gTouchState.mFlags & TOUCH_STATE_PRESSED) != 0) {
         touchX = (s32) gTouchState.mX;
         touchY = (s32) gTouchState.mY;
-        rectIndex = FindRectAtPoint(2, touchX, touchY);
+        rectIndex = FindRectAtPoint(CELL_LAYER_SUB, touchX, touchY);
         switch (rectIndex) {
             case 8:
                 PressButton(&home->mResult1Button, touchX, touchY);
@@ -284,7 +284,7 @@ void SetupHomeSceneEnter(struct HomeScene *home) {
                     break;
             }
             home->mScrolling = TRUE;
-            SetConsolePlanesVisible(2, 8, TRUE);
+            SetConsolePlanesVisible(CONSOLE_LAYER_SUB, CONSOLE_PLANE_BG3, TRUE);
             break;
         case SCENE_HOME_CLOCK:
         case SCENE_DOG_INFO:
@@ -306,7 +306,7 @@ void SetupHomeSceneEnter(struct HomeScene *home) {
             }
             break;
         case SCENE_ITEM_2D:
-            SetConsolePlanesVisible(2, 8, FALSE);
+            SetConsolePlanesVisible(CONSOLE_LAYER_SUB, CONSOLE_PLANE_BG3, FALSE);
         default:
             StartSlideIn(&home->mFirstDogSlide);
             StartSlideIn(&home->mSecondDogSlide);
@@ -331,11 +331,11 @@ void SetupHomeSceneEnter(struct HomeScene *home) {
             break;
     }
     mode = gConsole->mMode;
-    if (mode == 4 || mode == 0xa || mode == 0xe) {
+    if (mode == CONSOLE_MODE_PARK_OR_NET_PLAY || mode == CONSOLE_MODE_KENNEL || mode == CONSOLE_MODE_KENNEL_HOME) {
         SetKeepBackButtonVisible(TRUE);
         HideButton(&home->mSaveButton);
         HideButton(&home->mMenuButton);
-    } else if (mode == 0) {
+    } else if (mode == CONSOLE_MODE_DEFAULT) {
         SetKeepBackButtonVisible(FALSE);
     }
     for (slot = 0; slot < 3; slot++) {
@@ -358,7 +358,7 @@ void UpdateHomeSceneEnter(struct HomeScene *home) {
 
     if (home->mScrolling) {
         if (home->mStateFrames <= 0x19) {
-            SetConsolePlanesVisible(2, 8, TRUE);
+            SetConsolePlanesVisible(CONSOLE_LAYER_SUB, CONSOLE_PLANE_BG3, TRUE);
             phase = (u32) (home->mStateFrames << 0x10) >> 1;
             depth = FROM_FIXED12((SIN_OF_ANGLE((u16) (phase / 0x19 + 0xc000)) + 0x1000) * 0xc);
             shiftX = depth << 7;
@@ -369,7 +369,7 @@ void UpdateHomeSceneEnter(struct HomeScene *home) {
         } else {
             gConsole->mTextBoxPool.mSubBgSetupKind = 1;
             gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
-            SetConsolePlanesVisible(2, 8, FALSE);
+            SetConsolePlanesVisible(CONSOLE_LAYER_SUB, CONSOLE_PLANE_BG3, FALSE);
             home->mScrolling = FALSE;
             home->mScrollResetPending = TRUE;
             FinishConsoleSceneEnter();

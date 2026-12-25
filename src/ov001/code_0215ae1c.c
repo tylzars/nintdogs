@@ -19,6 +19,13 @@
 #include "main/code_020f8f04.h"
 #include "uncompress_to_halfwords.h"
 
+#define TRAINING_BOOK_DISC 0x65
+#define TRAINING_BOOK_AGILITY 0x66
+#define TRAINING_BOOK_CONTEST 0x67
+#define TRAINING_BOOK_TRICK 0x68
+#define TRAINING_BOOK_CARE 0x69
+#define TRAINING_BOOK_NET 0x6a
+
 static inline void CopyTrainingLabelPos(struct TextAnchor *xOut, struct TextAnchor *yOut, struct LayoutLabel *label) {
     xOut->mPosition = label->mX;
     xOut->mBlockAlign = label->mBlockAlignX;
@@ -134,11 +141,11 @@ void UpdateTrainingCategoryCells(void) {
             if (book->mCategory == category) {
                 book->mCellStates[gTrainingCategoryCells[(u32) category][cell]].mVisible = TRUE;
                 current = gTrainingBook;
-                if (current->mState == 3) {
+                if (current->mState == TRAINING_STATE_TURN_PAGE) {
                     if (cell == 0) {
                         current->mCellStates[gTrainingCategoryCells[(u32) category][cell]].mShiftX =
                             FROM_FIXED12(current->mSlideX);
-                    } else if (current->mSlideDirection == 0) {
+                    } else if (current->mSlideDirection == TRAINING_TURN_PREV) {
                         current->mCellStates[gTrainingCategoryCells[(u32) category][cell]].mShiftX =
                             FROM_FIXED12(current->mSlideX) - 0x100;
                     } else {
@@ -194,26 +201,26 @@ void InitTrainingBook(NNSFndHeapHandle heap, s32 category) {
 
     gTrainingBook = HeapAlloc(heap, 0xc1e4);
     gTrainingBook->mHeap = heap;
-    if (category == 0x65) {
+    if (category == TRAINING_BOOK_DISC) {
         gTrainingBook->mCategory = TRAINING_CATEGORY_DISC;
-    } else if (category == 0x66) {
+    } else if (category == TRAINING_BOOK_AGILITY) {
         gTrainingBook->mCategory = TRAINING_CATEGORY_AGILITY;
-    } else if (category == 0x67) {
+    } else if (category == TRAINING_BOOK_CONTEST) {
         gTrainingBook->mCategory = TRAINING_CATEGORY_CONTEST;
-    } else if (category == 0x68) {
+    } else if (category == TRAINING_BOOK_TRICK) {
         gTrainingBook->mCategory = TRAINING_CATEGORY_TRICK;
-    } else if (category == 0x69) {
+    } else if (category == TRAINING_BOOK_CARE) {
         gTrainingBook->mCategory = TRAINING_CATEGORY_CARE;
-    } else if (category == 0x6a) {
+    } else if (category == TRAINING_BOOK_NET) {
         gTrainingBook->mCategory = TRAINING_CATEGORY_NET;
     }
     gTrainingBook->mDone = FALSE;
-    gTrainingBook->mState = 0;
+    gTrainingBook->mState = TRAINING_STATE_WAIT_FADE;
     gTrainingBook->mNextState = gTrainingBook->mState;
     gTrainingBook->mPage = 0;
     gTrainingBook->mNextPage = gTrainingBook->mPage;
     gTrainingBook->mUnk_14 = 0;
-    gTrainingBook->mSlideDirection = -1;
+    gTrainingBook->mSlideDirection = TRAINING_TURN_NONE;
     gTrainingBook->mSlideX = 0;
     gTrainingBook->mTextAlpha = 0x10000;
     gTrainingBook->mPrevButtonShiftX = -0x28000;

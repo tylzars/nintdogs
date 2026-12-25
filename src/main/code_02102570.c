@@ -163,12 +163,12 @@ s32 FindRectAtPointFrom(s32 layer, s32 start, s32 x, s32 y) {
 
     isEnabled = FALSE;
     switch (layer) {
-        case 0:
-        case 1:
+        case CELL_LAYER_MAIN:
+        case CELL_LAYER_MAIN_KEEP:
             isEnabled = gConsole->mMainTouchEnabled;
             break;
-        case 2:
-        case 3:
+        case CELL_LAYER_SUB:
+        case CELL_LAYER_SUB_KEEP:
             isEnabled = gConsole->mSubTouchEnabled;
             break;
     }
@@ -206,12 +206,12 @@ s32 FindRectAtPoint(s32 layer, s32 x, s32 y) {
 
     isEnabled = FALSE;
     switch (layer) {
-        case 0:
-        case 1:
+        case CELL_LAYER_MAIN:
+        case CELL_LAYER_MAIN_KEEP:
             isEnabled = gConsole->mMainTouchEnabled;
             break;
-        case 2:
-        case 3:
+        case CELL_LAYER_SUB:
+        case CELL_LAYER_SUB_KEEP:
             isEnabled = gConsole->mSubTouchEnabled;
             break;
     }

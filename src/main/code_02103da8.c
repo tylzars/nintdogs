@@ -22,7 +22,7 @@ struct SceneHandlers gWallpaperSceneHandlers = {0,
                                                 UpdateWallpaperSceneLeave};
 
 void InitWallpaperScene(struct WallpaperScene *stateFrames) {
-    LoadConsoleArchive(0x10);
+    LoadConsoleArchive(CONSOLE_ARCHIVE_WALLPAPER);
     stateFrames->mUnk_00 = 0;
 }
 
@@ -39,7 +39,7 @@ void NopWallpaperSceneAfterTransfer(void) {}
 void SetupWallpaperSceneEnter(void) {
     gConsole->mTextBoxPool.mSubBgSetupKind = 3;
     gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
-    LoadConsoleSubBg(0x10, "/wallpaper.NCLR", "/wallpaper.NCGR", "", "/wallpaper.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_WALLPAPER, "/wallpaper.NCLR", "/wallpaper.NCGR", "", "/wallpaper.NSCR");
 }
 
 void UpdateWallpaperSceneEnter(void) {
@@ -68,7 +68,7 @@ void QueueSubKeepObjTransfer(struct CellLayer *layer) {
     struct Console *console;
 
     console = gConsole;
-    if ((console->mTransferMask & 0x10000000) == 0) {
+    if ((console->mTransferMask & CONSOLE_TRANSFER_SUB_KEEP_OBJ) == 0) {
         return;
     }
     NNS_GfdRegisterNewVramTransferTask(0x23, console->mObjCharOffsets[3], layer->mChars, layer->mCharSize);
@@ -86,7 +86,7 @@ void QueueSubObjTransfer(struct CellLayer *layer) {
     if (chars == NULL) {
         return;
     }
-    if ((gConsole->mTransferMask & 1) == 0) {
+    if ((gConsole->mTransferMask & CONSOLE_TRANSFER_SUB_OBJ) == 0) {
         return;
     }
     NNS_GfdRegisterNewVramTransferTask(0x23, 0, chars, layer->mCharSize);
@@ -99,9 +99,9 @@ void InitSubScreenBg2(void) {
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x504;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x604;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x708;
-    SetConsolePlanesVisible(2, 2, FALSE);
-    SetConsolePlanesVisible(2, 4, TRUE);
-    SetConsolePlanesVisible(2, 0x10, TRUE);
+    SetConsolePlanesVisible(CONSOLE_LAYER_SUB, CONSOLE_PLANE_BG1, FALSE);
+    SetConsolePlanesVisible(CONSOLE_LAYER_SUB, CONSOLE_PLANE_BG2, TRUE);
+    SetConsolePlanesVisible(CONSOLE_LAYER_SUB, CONSOLE_PLANE_OBJ, TRUE);
     reg_G2S_DB_WIN0H = 0xff;
     reg_G2S_DB_WIN0V = 0xbf;
     reg_G2S_DB_WIN1H = 0xff;
@@ -116,7 +116,7 @@ void InitSubScreenBg2(void) {
 
 void InitSubScreenBg2And3(void) {
     InitSubScreenBg2();
-    SetConsolePlanesVisible(2, 8, TRUE);
+    SetConsolePlanesVisible(CONSOLE_LAYER_SUB, CONSOLE_PLANE_BG3, TRUE);
     reg_G2S_DB_BG3OFS = 0;
     reg_G2S_DB_BG3CNT &= ~0x40;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
@@ -134,9 +134,9 @@ void SetupSubBg12Chars16Kb(struct BgImage *image) {
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x504;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x604;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x708;
-    SetConsolePlanesVisible(2, 2, TRUE);
-    SetConsolePlanesVisible(2, 4, TRUE);
-    SetConsolePlanesVisible(2, 0x10, TRUE);
+    SetConsolePlanesVisible(CONSOLE_LAYER_SUB, CONSOLE_PLANE_BG1, TRUE);
+    SetConsolePlanesVisible(CONSOLE_LAYER_SUB, CONSOLE_PLANE_BG2, TRUE);
+    SetConsolePlanesVisible(CONSOLE_LAYER_SUB, CONSOLE_PLANE_OBJ, TRUE);
     NNS_GfdRegisterNewVramTransferTask(0x1f, 0, image->mPalette, 0xe0);
     NNS_GfdRegisterNewVramTransferTask(gSubBgCharTransferTypes[1], 0, image->mChars, 0x4000);
     NNS_GfdRegisterNewVramTransferTask(gSubBgScreenTransferTypes[1], 0, image->mScreenMaps[1], 0x800);

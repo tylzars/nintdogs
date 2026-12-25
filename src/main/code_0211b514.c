@@ -13,15 +13,15 @@ void OptionSystemSceneBeforeTransfer(struct OptionSystemScene *scene) {
 
     SetSubBg1Offset_inline(0, FROM_FIXED12(-scene->mSlideY));
     state = scene->mState;
-    if (state == 0 || state == 7) {
+    if (state == OPTION_SYSTEM_STATE_SLIDE_IN || state == OPTION_SYSTEM_STATE_SLIDE_OUT) {
         alpha = FROM_FIXED12(scene->mBlendLevel);
         G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0x12, 6, alpha, 0x10 - alpha);
-    } else if (state == 1) {
+    } else if (state == OPTION_SYSTEM_STATE_ROWS_IN) {
         rowAlpha = FROM_FIXED12(scene->mRowBlendLevel);
         G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0x10, 2, rowAlpha, 0x10 - rowAlpha);
     }
     windowState = scene->mState;
-    if (windowState != 0 && windowState != 7) {
+    if (windowState != OPTION_SYSTEM_STATE_SLIDE_IN && windowState != OPTION_SYSTEM_STATE_SLIDE_OUT) {
         return;
     }
     reg_G2S_DB_WININ = (u32) ((reg_G2S_DB_WININ & ~0x3f) | 0x1f) | 0x20;

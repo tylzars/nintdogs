@@ -3,6 +3,7 @@
 #include "main/code_020f18dc.h"
 #include "main/code_020f8f04.h"
 #include "main/code_020ff0dc.h"
+#include "main/code_020dc7dc.h"
 
 void InitLiveTestScene(struct LiveTestScene *liveTest) {
     NNSG2dBinaryFileHeader *rects;
@@ -11,28 +12,28 @@ void InitLiveTestScene(struct LiveTestScene *liveTest) {
     NNSG2dBinaryFileHeader *palette;
     NceData *nceData;
 
-    LoadConsoleArchive(9);
+    LoadConsoleArchive(CONSOLE_ARCHIVE_SCRIPT);
     HideKeepBackAndNumber();
-    rects = FindConsoleFile(9, "/script.bnbl");
-    cellLayout = FindConsoleFile(9, "/script.bncl");
-    cells = FindConsoleFile(9, "/script.nce.bncd");
-    palette = FindConsoleFile(9, "/script.NCLR");
+    rects = FindConsoleFile(CONSOLE_ARCHIVE_SCRIPT, "/script.bnbl");
+    cellLayout = FindConsoleFile(CONSOLE_ARCHIVE_SCRIPT, "/script.bncl");
+    cells = FindConsoleFile(CONSOLE_ARCHIVE_SCRIPT, "/script.nce.bncd");
+    palette = FindConsoleFile(CONSOLE_ARCHIVE_SCRIPT, "/script.NCLR");
     SetLayerRects(2, rects);
-    SetLayerCellLayout(2, cellLayout);
-    SetLayerNceData(2, cells);
+    SetLayerCellLayout(CELL_LAYER_SUB, cellLayout);
+    SetLayerNceData(CELL_LAYER_SUB, cells);
     SetLayerPalette(2, palette);
     ClearAllCellOffsets();
-    SetCellVisible(2, 3, TRUE);
-    SetCellVisible(2, 4, TRUE);
-    SetCellOffset(2, 3, 0, 0);
-    SetCellOffset(2, 4, 0, 0);
+    SetCellVisible(CELL_LAYER_SUB, 3, TRUE);
+    SetCellVisible(CELL_LAYER_SUB, 4, TRUE);
+    SetCellOffset(CELL_LAYER_SUB, 3, 0, 0);
+    SetCellOffset(CELL_LAYER_SUB, 4, 0, 0);
     ResetTextBoxes();
     nceData = GetLayerNceData(2);
     FindOrCreateObjTextBox(0, nceData, GetLayerCellLayout(2), 4, 0);
     ClearScriptText();
     gConsole->mTextBoxPool.mSubBgSetupKind = 1;
     gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
-    LoadConsoleSubBg(9, "/script.NCLR", "/bg_script.NCGR", "", "/bg_script.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_SCRIPT, "/script.NCLR", "/bg_script.NCGR", "", "/bg_script.NSCR");
     ShowScriptTalkKindCell(1);
     SetConsoleMessageFile(2, 2, 5);
     liveTest->mStateFrames = 0;

@@ -14,7 +14,7 @@ BOOL IsScriptNextPressed(void) {
 
     pressed = FALSE;
     windows = gPanel;
-    if (windows->mPanelId != 0xd) {
+    if (windows->mPanelId != PANEL_ID_SCRIPT_NEXT) {
         return pressed;
     }
     if (windows->mScriptNextRequested != 0) {
@@ -76,37 +76,37 @@ void HideKeepBackAndNumber(void) {
     HideKeepBackButton(&gConsole->mKeep);
     manager = gConsole;
     mode = manager->mMode;
-    if (mode == 9) {
+    if (mode == CONSOLE_MODE_SHOP_OR_HOTEL) {
         return;
     }
-    if (mode == 0xa) {
+    if (mode == CONSOLE_MODE_KENNEL) {
         return;
     }
     if (!manager) {
         return;
     }
     HideKeepNumber();
-    SetCellVisible(3, 0, FALSE);
+    SetCellVisible(CELL_LAYER_SUB_KEEP, 0, FALSE);
 }
 
 void OpenClockWindow(void) {
     s32 mode;
 
     mode = gConsole->mMode;
-    if (mode != 0 && mode != 4 && mode != 0xe) {
+    if (mode != CONSOLE_MODE_DEFAULT && mode != CONSOLE_MODE_PARK_OR_NET_PLAY && mode != CONSOLE_MODE_KENNEL_HOME) {
         return;
     }
     if (IsClockStyleA()) {
-        if (gPanel->mPanelId == 6) {
+        if (gPanel->mPanelId == PANEL_ID_ANALOG_CLOCK) {
             return;
         }
-        RequestPanel(6);
+        RequestPanel(PANEL_ID_ANALOG_CLOCK);
         return;
     }
-    if (gPanel->mPanelId == 7) {
+    if (gPanel->mPanelId == PANEL_ID_DIGITAL_CLOCK) {
         return;
     }
-    RequestPanel(7);
+    RequestPanel(PANEL_ID_DIGITAL_CLOCK);
 }
 
 void CloseClockWindow(void) {
@@ -114,11 +114,11 @@ void CloseClockWindow(void) {
     s32 window;
 
     mode = gConsole->mMode;
-    if (mode != 0 && mode != 4 && mode != 0xe) {
+    if (mode != CONSOLE_MODE_DEFAULT && mode != CONSOLE_MODE_PARK_OR_NET_PLAY && mode != CONSOLE_MODE_KENNEL_HOME) {
         return;
     }
     window = gPanel->mPanelId;
-    if (window != 6 && window != 7) {
+    if (window != PANEL_ID_ANALOG_CLOCK && window != PANEL_ID_DIGITAL_CLOCK) {
         return;
     }
     ClosePanel();
@@ -262,14 +262,14 @@ BOOL SetKeepTouchEnabled(BOOL enabled) {
 }
 
 void RequestOpeningScene(void) {
-    if (gConsole->mMode != 1) {
+    if (gConsole->mMode != CONSOLE_MODE_OPENING) {
         return;
     }
     RequestConsoleScene(SCENE_OPENING);
 }
 
 void RequestTestScene(void) {
-    if (gConsole->mMode != 2) {
+    if (gConsole->mMode != CONSOLE_MODE_MESSAGE_TEST) {
         return;
     }
     RequestConsoleScene(SCENE_MESSAGE_TEST);
@@ -295,23 +295,23 @@ void RequestKeyboardScene(s32 entryKind, s32 canCancel, void *text) {
     }
     SetKeyboardSizeKind(keyboardType);
     mode = gConsole->mMode;
-    if (mode <= 0xa) {
-        if (mode >= 9) {
-            if (mode != 9 && mode != 0xa) {
+    if (mode <= CONSOLE_MODE_KENNEL) {
+        if (mode >= CONSOLE_MODE_SHOP_OR_HOTEL) {
+            if (mode != CONSOLE_MODE_SHOP_OR_HOTEL && mode != CONSOLE_MODE_KENNEL) {
                 return;
             }
         } else {
-            if (mode > 4) {
+            if (mode > CONSOLE_MODE_PARK_OR_NET_PLAY) {
                 return;
             }
             if (mode < 0) {
                 return;
             }
-            if (mode != 0 && mode != 4) {
+            if (mode != CONSOLE_MODE_DEFAULT && mode != CONSOLE_MODE_PARK_OR_NET_PLAY) {
                 return;
             }
         }
-    } else if (mode != 0xe) {
+    } else if (mode != CONSOLE_MODE_KENNEL_HOME) {
         return;
     }
     SetKeyboardStartLayout(KEYBOARD_LAYOUT_US);
@@ -319,17 +319,17 @@ void RequestKeyboardScene(s32 entryKind, s32 canCancel, void *text) {
 }
 
 void OpenDcCountNumber(void) {
-    if (gConsole->mMode != 5) {
+    if (gConsole->mMode != CONSOLE_MODE_DISC_DOG_OR_COMPE_END) {
         return;
     }
-    RequestPanel(1);
+    RequestPanel(PANEL_ID_COUNT_NUMBER);
 }
 
 void OpenDcCountTxt(void) {
-    if (gConsole->mMode != 5) {
+    if (gConsole->mMode != CONSOLE_MODE_DISC_DOG_OR_COMPE_END) {
         return;
     }
-    RequestPanel(3);
+    RequestPanel(PANEL_ID_TIME_UP);
     PlayTimeUpSound();
 }
 
@@ -339,7 +339,7 @@ BOOL IsDcScriptCountCue(void) {
 
     cue = FALSE;
     manager = gConsole;
-    if (manager->mMode != 5) {
+    if (manager->mMode != CONSOLE_MODE_DISC_DOG_OR_COMPE_END) {
         return cue;
     }
     if (manager->mScene == SCENE_SCRIPT) {
@@ -354,7 +354,7 @@ BOOL IsDcScriptResultCue(void) {
 
     cue = FALSE;
     manager = gConsole;
-    if (manager->mMode != 5) {
+    if (manager->mMode != CONSOLE_MODE_DISC_DOG_OR_COMPE_END) {
         return cue;
     }
     if (manager->mScene == SCENE_SCRIPT) {
@@ -368,7 +368,7 @@ enum DcCountTxtAnswer { DC_COUNT_TXT_CLOSED, DC_COUNT_TXT_OPEN };
 BOOL IsDcCountTxtOpen(void) {
     enum DcCountTxtAnswer result;
     result = 0;
-    if ((enum DcCountTxtAnswer) gConsole->mMode != 5) {
+    if ((enum DcCountTxtAnswer) gConsole->mMode != CONSOLE_MODE_DISC_DOG_OR_COMPE_END) {
         return result;
     }
     return IsCurrentPanel(3);
@@ -378,10 +378,10 @@ void ShowDcPoints(s32 grade, s32 points) {
     struct Console *manager;
     struct PointNotice *windowArgs;
 
-    if (gConsole->mMode != 5) {
+    if (gConsole->mMode != CONSOLE_MODE_DISC_DOG_OR_COMPE_END) {
         return;
     }
-    RequestPanel(2);
+    RequestPanel(PANEL_ID_DC_POINT);
     manager = gConsole;
     windowArgs = &manager->mPanel.mDcPointNotice;
     manager->mPanel.mDcPointNotice.mKind = grade;
@@ -393,10 +393,10 @@ void ShowDcPoints(s32 grade, s32 points) {
 void OpenDcEndWindow(s32 place) {
     s32 ordinal;
 
-    if (gConsole->mMode != 5) {
+    if (gConsole->mMode != CONSOLE_MODE_DISC_DOG_OR_COMPE_END) {
         return;
     }
-    RequestPanel(5);
+    RequestPanel(PANEL_ID_DC_END);
     ordinal = 0;
     switch (place) {
         case 0:
@@ -421,7 +421,7 @@ BOOL IsAgScriptCountCue(void) {
 
     cue = FALSE;
     manager = gConsole;
-    if (manager->mMode != 7) {
+    if (manager->mMode != CONSOLE_MODE_AGILITY) {
         return cue;
     }
     if (manager->mScene == SCENE_SCRIPT) {
@@ -435,21 +435,21 @@ void RequestAgiMapScene(void) {
 }
 
 void OpenAgiMapAndCountNumber(void) {
-    if (gConsole->mMode != 7) {
+    if (gConsole->mMode != CONSOLE_MODE_AGILITY) {
         return;
     }
     RequestConsoleScene(SCENE_AGI_MAP);
-    RequestPanel(1);
+    RequestPanel(PANEL_ID_COUNT_NUMBER);
 }
 
 void OpenAgPoint(void) {
     s32 mode;
 
     mode = gConsole->mMode;
-    if (mode != 7 && mode != 8) {
+    if (mode != CONSOLE_MODE_AGILITY && mode != CONSOLE_MODE_AGI_MAP) {
         return;
     }
-    RequestPanel(0xc);
+    RequestPanel(PANEL_ID_AG_POINT);
 }
 
 void SetAgPointBg(s32 pointBg) {
@@ -459,31 +459,31 @@ void SetAgPointBg(s32 pointBg) {
 }
 
 void ShowAgTimeOut(void) {
-    if (gConsole->mMode != 7) {
+    if (gConsole->mMode != CONSOLE_MODE_AGILITY) {
         return;
     }
     RequestConsoleScene(SCENE_SCRIPT);
     gConsole->mScriptData.mNextLineId = 0x11;
-    RequestPanel(3);
+    RequestPanel(PANEL_ID_TIME_UP);
 }
 
 void ShowAgCourseDone(void) {
-    if (gConsole->mMode != 7) {
+    if (gConsole->mMode != CONSOLE_MODE_AGILITY) {
         return;
     }
     RequestConsoleScene(SCENE_SCRIPT);
     gConsole->mScriptData.mNextLineId = 0x12;
-    RequestPanel(4);
+    RequestPanel(PANEL_ID_COURSE_DONE);
 }
 
 void OpenDogShowPoint(void) {
-    if (gConsole->mMode != 6) {
+    if (gConsole->mMode != CONSOLE_MODE_DOG_SHOW) {
         return;
     }
-    if (gPanel->mPanelId == 9) {
+    if (gPanel->mPanelId == PANEL_ID_DS_POINT) {
         return;
     }
-    RequestPanel(9);
+    RequestPanel(PANEL_ID_DS_POINT);
 }
 
 BOOL IsDogShowScriptCountCue(void) {
@@ -492,7 +492,7 @@ BOOL IsDogShowScriptCountCue(void) {
 
     cue = FALSE;
     manager = gConsole;
-    if (manager->mMode != 6) {
+    if (manager->mMode != CONSOLE_MODE_DOG_SHOW) {
         return cue;
     }
     if (manager->mScene == SCENE_SCRIPT) {
@@ -502,10 +502,10 @@ BOOL IsDogShowScriptCountCue(void) {
 }
 
 void OpenDogShowCountNumber(void) {
-    if (gConsole->mMode != 6) {
+    if (gConsole->mMode != CONSOLE_MODE_DOG_SHOW) {
         return;
     }
-    RequestPanel(1);
+    RequestPanel(PANEL_ID_COUNT_NUMBER);
 }
 
 void StartDogShowListRound(struct DogShowTrickList *tricks, s32 count) {
@@ -515,12 +515,12 @@ void StartDogShowListRound(struct DogShowTrickList *tricks, s32 count) {
     struct PanelState *windows;
     struct DogShowPointText *roundParams;
 
-    if (gConsole->mMode == 6 && gPanel->mPanelId != 9) {
-        RequestPanel(9);
+    if (gConsole->mMode == CONSOLE_MODE_DOG_SHOW && gPanel->mPanelId != PANEL_ID_DS_POINT) {
+        RequestPanel(PANEL_ID_DS_POINT);
     }
     gConsole->mScriptData.mState = 8;
     SetDogShowListCount(count);
-    RequestPanel(9);
+    RequestPanel(PANEL_ID_DS_POINT);
     manager = gConsole;
     if (manager->mScene == SCENE_SCRIPT) {
         manager->mScriptData.mRoundKind = 1;

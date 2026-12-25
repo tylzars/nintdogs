@@ -66,7 +66,7 @@ void UpdateRecycleGroupSceneMain(struct RecycleGroupScene *scene) {
             }
             touchY = gTouchState.mY;
             touchX = gTouchState.mX;
-            rect = FindRectAtPoint(2, touchX, touchY);
+            rect = FindRectAtPoint(CELL_LAYER_SUB, touchX, touchY);
             scene->mItemGroup = ITEM_CATEGORY_NONE;
             if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0) {
                 return;
@@ -107,7 +107,7 @@ void UpdateRecycleGroupSceneMain(struct RecycleGroupScene *scene) {
             scene->mTouchX = touchX;
             scene->mTouchY = touchY;
             scene->mState = 1;
-            SetCellVisible(2, scene->mPressCell, TRUE);
+            SetCellVisible(CELL_LAYER_SUB, scene->mPressCell, TRUE);
             PlayCommonSound(COMMON_SOUND_ITEM_GROUP_BUTTON);
             SetKeepTouchEnabled(FALSE);
             return;

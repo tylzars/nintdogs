@@ -79,8 +79,8 @@ void InitTitleScene(struct TitleScene *scene) {
             break;
     }
     SetLayerRects(2, rects);
-    SetLayerCellLayout(2, cellLayout);
-    SetLayerNceData(2, objData);
+    SetLayerCellLayout(CELL_LAYER_SUB, cellLayout);
+    SetLayerNceData(CELL_LAYER_SUB, objData);
     SetLayerLabelLayout(2, labelLayout);
     SetLayerPalette(2, palette);
     gConsole->mTextBoxPool.mSubBgSetupKind = 1;
@@ -100,12 +100,12 @@ void InitTitleScene(struct TitleScene *scene) {
             LoadConsoleSubBg(fileGroup, "/ht_title_bg_02.NCLR", "/ht_title_bg_02.NCGR", "", "/ht_title_bg_02.NSCR");
             break;
     }
-    InitSlideByOffset(&scene->mSlide, 2, gTitleSlideCells, 1, 0x11b, 0, 0xf);
+    InitSlideByOffset(&scene->mSlide, CELL_LAYER_SUB, gTitleSlideCells, 1, 0x11b, 0, 0xf);
     PlaceSlideIn(&scene->mSlide);
     HideKeepBackAndNumber();
     gConsole->mFadeEnabled = FALSE;
-    SetCellVisible(2, 0, TRUE);
-    SetCellVisible(2, 1, TRUE);
+    SetCellVisible(CELL_LAYER_SUB, 0, TRUE);
+    SetCellVisible(CELL_LAYER_SUB, 1, TRUE);
     SetSubBg2BlendLevel(0);
 }
 
@@ -144,7 +144,7 @@ void UpdateTitleSceneMain(struct TitleScene *scene) {
             if (scene->mStateFrames >= 0x23) {
                 scene->mState = TITLE_STATE_BLEND;
                 scene->mStateFrames = 0;
-                SetCellVisible(2, 1, FALSE);
+                SetCellVisible(CELL_LAYER_SUB, 1, FALSE);
             }
             break;
         case TITLE_STATE_BLEND:
@@ -152,7 +152,7 @@ void UpdateTitleSceneMain(struct TitleScene *scene) {
             if (frames > 0x20) {
                 scene->mState = TITLE_STATE_HOLD;
                 scene->mStateFrames = 0;
-                SetCellVisible(2, 0, FALSE);
+                SetCellVisible(CELL_LAYER_SUB, 0, FALSE);
             } else if (frames <= 0x20) {
                 SetSubBg2BlendLevel((u16) (frames + ((u32) frames >> 0x1f) >> 1));
             }

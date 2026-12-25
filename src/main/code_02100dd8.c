@@ -53,7 +53,7 @@ void SetupKeepLayers(s32 archiveId, struct Console *console) {
     } else {
         subRectsLayer->mRects = rects;
     }
-    SetLayerCellLayout(3, cellLayout);
+    SetLayerCellLayout(CELL_LAYER_SUB_KEEP, cellLayout);
     subPaletteLayer = SetupKeepLayers_inline(gConsole->mLayers, 3);
     if (paletteFile == NULL) {
         subPaletteLayer->mPalette = NULL;
@@ -62,14 +62,14 @@ void SetupKeepLayers(s32 archiveId, struct Console *console) {
         subPaletteLayer->mPalette = LoadNclrData(paletteFile)->mRawData;
         subPaletteLayer->mTransferPending = TRUE;
     }
-    SetLayerNceData(3, nceData);
+    SetLayerNceData(CELL_LAYER_SUB_KEEP, nceData);
     mainRectsLayer = SetupKeepLayers_inline(gConsole->mLayers, 1);
     if (rects == NULL) {
         mainRectsLayer->mRects = NULL;
     } else {
         mainRectsLayer->mRects = rects;
     }
-    SetLayerCellLayout(1, cellLayout);
+    SetLayerCellLayout(CELL_LAYER_MAIN_KEEP, cellLayout);
     mainPaletteLayer = SetupKeepLayers_inline(gConsole->mLayers, 1);
     if (paletteFile == NULL) {
         mainPaletteLayer->mPalette = NULL;
@@ -78,7 +78,7 @@ void SetupKeepLayers(s32 archiveId, struct Console *console) {
         mainPaletteLayer->mPalette = LoadNclrData(paletteFile)->mRawData;
         mainPaletteLayer->mTransferPending = TRUE;
     }
-    SetLayerNceData(1, nceData);
+    SetLayerNceData(CELL_LAYER_MAIN_KEEP, nceData);
 }
 
 void SetTouchCursorPos(s32 x, s32 y) {
@@ -132,8 +132,8 @@ void UpdateTouchCursor(BOOL visible) {
             showMain = TRUE;
         }
     }
-    SetCellVisible(3, 0x21, showSub);
-    SetCellVisible(1, 0x21, showMain);
+    SetCellVisible(CELL_LAYER_SUB_KEEP, 0x21, showSub);
+    SetCellVisible(CELL_LAYER_MAIN_KEEP, 0x21, showMain);
     sourceCell = 0x22;
     if (gDogManager) {
         dogSlot = GetReservedFocusDogIndex();
@@ -163,18 +163,18 @@ void UpdateTouchCursor(BOOL visible) {
         }
     }
     if (sourceCell == 0x22) {
-        SetCellVisible(3, 0x21, FALSE);
-        SetCellVisible(1, 0x21, FALSE);
+        SetCellVisible(CELL_LAYER_SUB_KEEP, 0x21, FALSE);
+        SetCellVisible(CELL_LAYER_MAIN_KEEP, 0x21, FALSE);
     }
     offset = 0;
-    image = GetCellImage(1, sourceCell);
-    SetCellImage(1, 0x21, image);
-    SetCellImage(3, 0x21, image);
+    image = GetCellImage(CELL_LAYER_MAIN_KEEP, sourceCell);
+    SetCellImage(CELL_LAYER_MAIN_KEEP, 0x21, image);
+    SetCellImage(CELL_LAYER_SUB_KEEP, 0x21, image);
     if (sourceCell != 0x22) {
         offset = -8;
     }
-    SetCellOffset(1, 0x21, offset, offset);
-    SetCellOffset(3, 0x21, offset, offset);
+    SetCellOffset(CELL_LAYER_MAIN_KEEP, 0x21, offset, offset);
+    SetCellOffset(CELL_LAYER_SUB_KEEP, 0x21, offset, offset);
 }
 
 void ClearCircleWipe(struct CircleWipe *wipe) {
@@ -192,7 +192,7 @@ void RequestCircleGrowWipe(s32 frameCount, s32 x, s32 y) {
     wipe->mFrameCount = frameCount;
     wipe->mCenterX = x;
     wipe->mCenterY = y;
-    SetConsolePlanesVisible(2, 8, TRUE);
+    SetConsolePlanesVisible(CONSOLE_LAYER_SUB, CONSOLE_PLANE_BG3, TRUE);
 }
 
 void RequestCircleShrinkWipe(s32 frameCount, s32 x, s32 y) {
@@ -203,7 +203,7 @@ void RequestCircleShrinkWipe(s32 frameCount, s32 x, s32 y) {
     wipe->mFrameCount = frameCount;
     wipe->mCenterX = x;
     wipe->mCenterY = y;
-    SetConsolePlanesVisible(2, 8, TRUE);
+    SetConsolePlanesVisible(CONSOLE_LAYER_SUB, CONSOLE_PLANE_BG3, TRUE);
 }
 
 BOOL IsCircleWipeDone(void) {
@@ -237,26 +237,26 @@ void ProcessCircleWipeRequest(struct CircleWipe *wipe) {
             QueueSubBgScreenTransfer(3, wipe->mScreenMap, 0, 0x800);
             break;
         case CIRCLE_WIPE_GROW:
-            SetConsolePlanesVisible(2, 8, TRUE);
+            SetConsolePlanesVisible(CONSOLE_LAYER_SUB, CONSOLE_PLANE_BG3, TRUE);
             StartGrowingSubCircleWipe(wipe->mFrameCount, wipe->mCenterX, wipe->mCenterY);
             wipe->mKind = 1;
             break;
         case CIRCLE_WIPE_SHRINK:
-            SetConsolePlanesVisible(2, 8, TRUE);
+            SetConsolePlanesVisible(CONSOLE_LAYER_SUB, CONSOLE_PLANE_BG3, TRUE);
             StartShrinkingSubCircleWipe(wipe->mFrameCount, wipe->mCenterX, wipe->mCenterY);
             wipe->mKind = 2;
             break;
         case CIRCLE_WIPE_END:
-            SetConsolePlanesVisible(2, 8, FALSE);
+            SetConsolePlanesVisible(CONSOLE_LAYER_SUB, CONSOLE_PLANE_BG3, FALSE);
             reg_GXS_DB_DISPCNT &= ~0xe000;
             wipe->mKind = 0;
             break;
         case 0:
         default:
             mode = console->mMode;
-            if (mode != 1 && (sceneId = console->mScene) != 0xa && sceneId != SCENE_HOME &&
-                sceneId != SCENE_WALK_IDLE && mode != 0xb && wipe->mKind == 0) {
-                SetConsolePlanesVisible(2, 8, FALSE);
+            if (mode != CONSOLE_MODE_OPENING && (sceneId = console->mScene) != 0xa && sceneId != SCENE_HOME &&
+                sceneId != SCENE_WALK_IDLE && mode != CONSOLE_MODE_WALK_MEET && wipe->mKind == 0) {
+                SetConsolePlanesVisible(CONSOLE_LAYER_SUB, CONSOLE_PLANE_BG3, FALSE);
             }
             break;
     }
@@ -264,9 +264,9 @@ void ProcessCircleWipeRequest(struct CircleWipe *wipe) {
 }
 
 static inline void SetDogColumnVisible(s32 column, BOOL visible) {
-    SetCellVisible(2, (u16) column, visible);
-    SetCellVisible(2, (u16) (column + 3), visible);
-    SetCellVisible(2, (u16) (column + 7), visible);
+    SetCellVisible(CELL_LAYER_SUB, (u16) column, visible);
+    SetCellVisible(CELL_LAYER_SUB, (u16) (column + 3), visible);
+    SetCellVisible(CELL_LAYER_SUB, (u16) (column + 7), visible);
 }
 
 void PrintDogSelectText(void) {
@@ -353,32 +353,33 @@ void InitDogSelectScene(struct DogSelectScene *scene) {
     scene->mStateFrames = 0;
     pick->mEnabled = TRUE;
     pick->mDogIndex = -1;
-    LoadConsoleArchive(0xf);
-    rects = FindConsoleFile(0xf, "/ht_dogSelect_00.bnbl");
-    cellLayout = FindConsoleFile(0xf, "/ht_dogSelect_00.bncl");
-    labelLayout = FindConsoleFile(0xf, "/ht_dogSelect_00.bnll");
-    nceData = FindConsoleFile(0xf, "/ht_dogSelect_obj_00.nce.bncd");
-    paletteFile = FindConsoleFile(0xf, "/ht_dogSelect_obj_00.NCLR");
+    LoadConsoleArchive(CONSOLE_ARCHIVE_DOG_SELECT);
+    rects = FindConsoleFile(CONSOLE_ARCHIVE_DOG_SELECT, "/ht_dogSelect_00.bnbl");
+    cellLayout = FindConsoleFile(CONSOLE_ARCHIVE_DOG_SELECT, "/ht_dogSelect_00.bncl");
+    labelLayout = FindConsoleFile(CONSOLE_ARCHIVE_DOG_SELECT, "/ht_dogSelect_00.bnll");
+    nceData = FindConsoleFile(CONSOLE_ARCHIVE_DOG_SELECT, "/ht_dogSelect_obj_00.nce.bncd");
+    paletteFile = FindConsoleFile(CONSOLE_ARCHIVE_DOG_SELECT, "/ht_dogSelect_obj_00.NCLR");
     SetLayerRects(2, rects);
-    SetLayerCellLayout(2, cellLayout);
+    SetLayerCellLayout(CELL_LAYER_SUB, cellLayout);
     SetLayerLabelLayout(2, labelLayout);
-    SetLayerNceData(2, nceData);
+    SetLayerNceData(CELL_LAYER_SUB, nceData);
     SetLayerPalette(2, paletteFile);
     gConsole->mTextBoxPool.mSubBgSetupKind = 3;
     gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
-    LoadConsoleSubBg(0xf, "/ht_dogSelect_bg_00.NCLR", "/ht_dogSelect_bg_00.NCGR", "", "/ht_dogSelect_bg_00.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_DOG_SELECT, "/ht_dogSelect_bg_00.NCLR", "/ht_dogSelect_bg_00.NCGR", "",
+                     "/ht_dogSelect_bg_00.NSCR");
     for (i = 0, button = scene->mDogButtons; i < 3; i++, button++) {
-        InitButton(button, 2, (u16) i, TRUE, 0, 1, FALSE, 0, 0, 0xa, 0xa);
+        InitButton(button, CELL_LAYER_SUB, (u16) i, TRUE, 0, 1, FALSE, 0, 0, 0xa, 0xa);
     }
-    startX0 = GetCellLayoutX(2, 3) + 0x80;
-    startX1 = GetCellLayoutX(2, 4) - 0x80;
-    startX2 = GetCellLayoutX(2, 5) + 0x80;
+    startX0 = GetCellLayoutX(CELL_LAYER_SUB, 3) + 0x80;
+    startX1 = GetCellLayoutX(CELL_LAYER_SUB, 4) - 0x80;
+    startX2 = GetCellLayoutX(CELL_LAYER_SUB, 5) + 0x80;
     startY0 = GetCellLayoutY(2, 3);
     startY1 = GetCellLayoutY(2, 4);
     startY2 = GetCellLayoutY(2, 5);
-    InitSlide(&scene->mDog0Slide, 2, gDogSelectDog0Cells, 3, startX0, startY0, 0x14);
-    InitSlide(&scene->mDog1Slide, 2, gDogSelectDog1Cells, 4, startX1, startY1, 0x14);
-    InitSlide(&scene->mDog2Slide, 2, gDogSelectDog2Cells, 5, startX2, startY2, 0x14);
+    InitSlide(&scene->mDog0Slide, CELL_LAYER_SUB, gDogSelectDog0Cells, 3, startX0, startY0, 0x14);
+    InitSlide(&scene->mDog1Slide, CELL_LAYER_SUB, gDogSelectDog1Cells, 4, startX1, startY1, 0x14);
+    InitSlide(&scene->mDog2Slide, CELL_LAYER_SUB, gDogSelectDog2Cells, 5, startX2, startY2, 0x14);
     PlaceSlideOut(&scene->mDog0Slide);
     PlaceSlideOut(&scene->mDog1Slide);
     PlaceSlideOut(&scene->mDog2Slide);
@@ -442,7 +443,7 @@ void UpdateDogSelectSceneMain(struct DogSelectScene *screen) {
     }
     x = (s16) (s32) gTouchState.mX;
     y = (s16) (s32) gTouchState.mY;
-    rectIndex = FindRectAtPoint(2, x, y);
+    rectIndex = FindRectAtPoint(CELL_LAYER_SUB, x, y);
     switch (rectIndex) {
         case 0:
             if (GetDogObject(0) == NULL) {
@@ -490,7 +491,7 @@ void NopDogSelectSceneAfterTransfer(void) {}
 void SetupDogSelectSceneEnter(struct DogSelectScene *scene) {
     scene->mStateFrames = 0;
     if (TrySetOnlyDog(&scene->mPick)) {
-        SetCellVisible(2, 6, FALSE);
+        SetCellVisible(CELL_LAYER_SUB, 6, FALSE);
         return;
     }
     PlayDogSelectEnterSound();
@@ -662,11 +663,11 @@ void RefreshAccessoryRow(struct AccessoryListScene *list, s32 itemId) {
     rowSlot = (list->mList.mTopSlot + foundOffset) % 5;
     ComputeAccessoryRowCells(&cells, rowSlot);
     PrintAccessoryRow(list, &cells, item);
-    SetCellImage(2, rowSlot + gWearButtonCells[list->mButtonDog], GetCellImage(2, 0x28));
-    SetCellVisible(2, (u16) (rowSlot + gWornMarkCells[list->mButtonDog]), FALSE);
+    SetCellImage(CELL_LAYER_SUB, rowSlot + gWearButtonCells[list->mButtonDog], GetCellImage(CELL_LAYER_SUB, 0x28));
+    SetCellVisible(CELL_LAYER_SUB, (u16) (rowSlot + gWornMarkCells[list->mButtonDog]), FALSE);
     for (dogColumn = 0; dogColumn < list->mDogCount; dogColumn++) {
         if (item->mId != list->mWornItemIds[GetNthOwnDogIndex(dogColumn)]) {
-            SetCellImage(2, rowSlot + gWearButtonCells[dogColumn], GetCellImage(2, 0x28));
+            SetCellImage(CELL_LAYER_SUB, rowSlot + gWearButtonCells[dogColumn], GetCellImage(CELL_LAYER_SUB, 0x28));
         }
     }
 }
@@ -702,8 +703,8 @@ BOOL TryToggleDogAccessory(struct AccessoryListScene *list, s32 row) {
         if (itemId == list->mWornItemIds[dogIndex]) {
             UnloadWornAccessory(dogIndex);
             SetDogWornItemId(dog, -1);
-            SetCellVisible(2, (u16) (row + gWornMarkCells[list->mButtonDog]), FALSE);
-            SetCellImage(2, row + gWearButtonCells[list->mButtonDog], GetCellImage(2, 0x28));
+            SetCellVisible(CELL_LAYER_SUB, (u16) (row + gWornMarkCells[list->mButtonDog]), FALSE);
+            SetCellImage(CELL_LAYER_SUB, row + gWearButtonCells[list->mButtonDog], GetCellImage(CELL_LAYER_SUB, 0x28));
             list->mWornItemIds[dogIndex] = -1;
             PlayCommonSound(COMMON_SOUND_ACCESSORY_REMOVE);
             RefreshAccessoryRow(list, wornItemId);
@@ -715,8 +716,9 @@ BOOL TryToggleDogAccessory(struct AccessoryListScene *list, s32 row) {
                 RequestWornAccessory(dogIndex, itemId);
                 SetDogWornItemId(dog, item->mId);
                 PlayJingleByIndex(item->mId);
-                SetCellVisible(2, (u16) (row + gWornMarkCells[list->mButtonDog]), TRUE);
-                SetCellImage(2, row + gWearButtonCells[list->mButtonDog], GetCellImage(2, 0x29));
+                SetCellVisible(CELL_LAYER_SUB, (u16) (row + gWornMarkCells[list->mButtonDog]), TRUE);
+                SetCellImage(CELL_LAYER_SUB, row + gWearButtonCells[list->mButtonDog],
+                             GetCellImage(CELL_LAYER_SUB, 0x29));
                 list->mWornItemIds[dogIndex] = item->mId;
                 PrintAccessoryRow(list, &cells, item);
                 newWornCount = wornCount + 1;
@@ -724,7 +726,8 @@ BOOL TryToggleDogAccessory(struct AccessoryListScene *list, s32 row) {
                 if (limit <= newWornCount) {
                     for (column = 0; column < list->mDogCount; column++) {
                         if (item->mId != list->mWornItemIds[GetNthOwnDogIndex(column)]) {
-                            SetCellImage(2, row + gWearButtonCells[column], GetCellImage(2, 0x2a));
+                            SetCellImage(CELL_LAYER_SUB, row + gWearButtonCells[column],
+                                         GetCellImage(CELL_LAYER_SUB, 0x2a));
                         }
                     }
                 }

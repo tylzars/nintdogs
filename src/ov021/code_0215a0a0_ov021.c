@@ -54,7 +54,7 @@ void InitObjTest(void) {
     SetDebugMonitorCallback(3, NopObjTestCallback);
     LoadSceneDirArchive(heap, SCENE_ARCHIVE_OBJTEST);
     InitDisplaySettingsDesc(&displayParams);
-    displayParams.mMainDisplayMask = 1;
+    displayParams.mMainDisplayMask = DISPLAY_LAYER_BG0;
     displayParams.mDispMode = 1;
     displayParams.mMainBgMode = 0;
     displayParams.mBg0As = 0;

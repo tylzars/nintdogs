@@ -423,8 +423,8 @@ struct DisplaySettings *CreateBootScreenDisplay(NNSFndHeapHandle heap) {
     struct DisplaySettingsDesc params;
 
     InitDisplaySettingsDesc(&params);
-    params.mMainDisplayMask = 4;
-    params.mSubDisplayMask = 4;
+    params.mMainDisplayMask = DISPLAY_LAYER_BG2;
+    params.mSubDisplayMask = DISPLAY_LAYER_BG2;
     params.mDispMode = 1;
     params.mMainBgMode = 0;
     params.mBg0As = 0;

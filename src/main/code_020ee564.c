@@ -23,7 +23,7 @@ BOOL IsKeepTrickButtonAllowed(void) {
         return zero;
     }
     kind = console->mMode;
-    if (kind != 0 && kind != 4) {
+    if (kind != CONSOLE_MODE_DEFAULT && kind != CONSOLE_MODE_PARK_OR_NET_PLAY) {
         return FALSE;
     }
     return TRUE;
@@ -48,42 +48,42 @@ struct Console *CreateConsole(s32 kind, NNSFndHeapHandle heap) {
     InitConsole(console);
     kindSwitch = console->mMode;
     switch (kindSwitch) {
-        case 0xd:
-        case 0xf:
+        case CONSOLE_MODE_TRAINING:
+        case CONSOLE_MODE_WALK:
             break;
-        case 0:
-        case 3:
-        case 4:
-        case 0xc:
-        case 0xe:
+        case CONSOLE_MODE_DEFAULT:
+        case CONSOLE_MODE_BATH:
+        case CONSOLE_MODE_PARK_OR_NET_PLAY:
+        case CONSOLE_MODE_BRUSHING:
+        case CONSOLE_MODE_KENNEL_HOME:
             console->mClockLoaded = TRUE;
             LoadClockFiles(&console->mClock3d, heap, RefreshClockDesign());
             if (IsClockShown()) {
                 if (IsClockStyleA()) {
-                    RequestPanel(6);
+                    RequestPanel(PANEL_ID_ANALOG_CLOCK);
                 } else {
-                    RequestPanel(7);
+                    RequestPanel(PANEL_ID_DIGITAL_CLOCK);
                 }
             } else {
                 ClosePanel();
             }
             break;
-        case 1:
-        case 2:
-        case 5:
-        case 6:
-        case 7:
-        case 8:
-        case 9:
-        case 0xa:
-        case 0xb:
+        case CONSOLE_MODE_OPENING:
+        case CONSOLE_MODE_MESSAGE_TEST:
+        case CONSOLE_MODE_DISC_DOG_OR_COMPE_END:
+        case CONSOLE_MODE_DOG_SHOW:
+        case CONSOLE_MODE_AGILITY:
+        case CONSOLE_MODE_AGI_MAP:
+        case CONSOLE_MODE_SHOP_OR_HOTEL:
+        case CONSOLE_MODE_KENNEL:
+        case CONSOLE_MODE_WALK_MEET:
         default:
-            RequestPanel(0);
+            RequestPanel(PANEL_ID_NONE);
             console->mClockLoaded = FALSE;
             break;
     }
     InitTextBoxPool(&console->mTextBoxPool);
-    if (console->mMode == 1) {
+    if (console->mMode == CONSOLE_MODE_OPENING) {
         InitKeep(&gConsole->mKeep, FALSE);
     } else {
         InitKeep(&gConsole->mKeep, TRUE);
@@ -91,25 +91,25 @@ struct Console *CreateConsole(s32 kind, NNSFndHeapHandle heap) {
     SetDebugMonitorCallback(0xe, CountObjTextBoxTilesWrapper);
     kindForScene = console->mMode;
     switch (kindForScene) {
-        case 1:
+        case CONSOLE_MODE_OPENING:
             first = gConsole;
             if (!first->mUpdateBlocked) {
                 first->mNextScene = SCENE_IDLE;
             }
             break;
-        case 0xd:
+        case CONSOLE_MODE_TRAINING:
             second = gConsole;
             if (!second->mUpdateBlocked) {
                 second->mNextScene = SCENE_TRAINING_IDLE;
             }
             break;
-        case 0xf:
+        case CONSOLE_MODE_WALK:
             third = gConsole;
             if (!third->mUpdateBlocked) {
                 third->mNextScene = SCENE_WALK_IDLE;
             }
             break;
-        case 0xb:
+        case CONSOLE_MODE_WALK_MEET:
             fourth = gConsole;
             if (!fourth->mUpdateBlocked) {
                 fourth->mNextScene = SCENE_FIGHT;
@@ -117,7 +117,7 @@ struct Console *CreateConsole(s32 kind, NNSFndHeapHandle heap) {
             break;
     }
     UpdateConsoleSceneChange();
-    if (console->mMode == 0xf) {
+    if (console->mMode == CONSOLE_MODE_WALK) {
         gConsole->mObjCharOffsets[3] = 0x2400;
         gConsole->mKeep.mBackButtonBlocked = TRUE;
     }
@@ -133,7 +133,7 @@ void InitConsole(struct Console *console) {
     u16 layerFill;
     u16 textFill;
 
-    console->mState = 0;
+    console->mState = CONSOLE_STATE_NONE;
     console->mUpdateBlocked = 0;
     console->mNextScene = 0xffffffff;
     console->mScene = SCENE_NONE;
@@ -151,7 +151,7 @@ void InitConsole(struct Console *console) {
     console->mSetupEnterPending = FALSE;
     console->mSetupLeavePending = FALSE;
     console->mSetupMainPending = FALSE;
-    console->mTransferMask = -1;
+    console->mTransferMask = CONSOLE_TRANSFER_ALL;
     console->mTransferAddPending = 0;
     console->mTransferAddMask = -1;
     console->mTextBoxPool.mSubBgSetupKind = 0;
@@ -190,16 +190,16 @@ void InitConsole(struct Console *console) {
     console->mItemId = -1;
     console->mKeepPress = KEEP_PRESS_NONE;
     console->mKeepPressDone = KEEP_PRESS_NONE;
-    console->mMainMenuChoice = 0;
+    console->mMainMenuChoice = MAIN_MENU_CHOICE_NONE;
     console->mMapChoice = MAP_CHOICE_NONE;
     console->mEnterDone = FALSE;
     console->mLeaveDone = FALSE;
-    console->mActionRequested = 0;
+    console->mActionRequested = CONSOLE_ACTION_NONE;
     textFill = 0;
     MIi_CpuClear16(*(u16 *) &textFill, console->mTextBuffer, 0x400);
     InitScriptWindow();
     current = gConsole;
-    current->mTransferMask |= -1;
+    current->mTransferMask |= CONSOLE_TRANSFER_ALL;
     ResetCellPriorities();
     InitPanel(&console->mPanel);
     gConsole->mFadeEnabled = TRUE;
@@ -235,25 +235,25 @@ void ChangeConsoleScene(s32 sceneId) {
     console->mItemId = -1;
     console->mKeepPress = KEEP_PRESS_NONE;
     console->mKeepPressDone = KEEP_PRESS_NONE;
-    console->mMainMenuChoice = 0;
+    console->mMainMenuChoice = MAIN_MENU_CHOICE_NONE;
     console->mMapChoice = MAP_CHOICE_NONE;
     console->mEnterDone = FALSE;
     console->mLeaveDone = FALSE;
-    console->mActionRequested = 0;
+    console->mActionRequested = CONSOLE_ACTION_NONE;
     sceneFill = 0;
     MIi_CpuClear16(*(u16 *) &sceneFill, &gConsole->mSceneWork, 0x1c18);
     RecordConsoleHeapState();
     ClearTextBoxChars();
     state = gConsole;
-    state->mTransferMask |= -1;
+    state->mTransferMask |= CONSOLE_TRANSFER_ALL;
     gConsole->mNextScene = SCENE_NO_REQUEST;
     gConsole->mScene = sceneId;
     gConsole->mHandlers = handlers;
     gConsole->mTouchBlocked = FALSE;
     gConsole->mFadeEnabled = TRUE;
-    LoadConsoleArchive(0x18);
+    LoadConsoleArchive(CONSOLE_ARCHIVE_KEEP);
     state = gConsole;
-    if (state->mMode != 1) {
+    if (state->mMode != CONSOLE_MODE_OPENING) {
         SetupKeepLayers(0x18, state);
         SetupKeep(&gConsole->mKeep);
     }
@@ -261,7 +261,7 @@ void ChangeConsoleScene(s32 sceneId) {
     ResetCellPriorities();
     gConsole->mLayers[0].mBgImage.mBgCntLow2 = 1;
     handlers->mInit(&gConsole->mSceneWork);
-    gConsole->mState = 1;
+    gConsole->mState = CONSOLE_STATE_ENTER;
     gConsole->mSetupEnterPending = TRUE;
 }
 
@@ -275,7 +275,7 @@ void UpdateConsoleSceneChange(void) {
 
     left = 0;
     console = gConsole;
-    if (console->mState == 3) {
+    if (console->mState == CONSOLE_STATE_LEAVE) {
         if (console->mLeaveDone) {
             console->mLeaveDone = left;
             gConsole->mState = left;
@@ -301,10 +301,10 @@ void UpdateConsoleSceneChange(void) {
         ChangeConsoleScene(requested);
         return;
     }
-    if (state->mState == 3) {
+    if (state->mState == CONSOLE_STATE_LEAVE) {
         return;
     }
-    state->mState = 3;
+    state->mState = CONSOLE_STATE_LEAVE;
     gConsole->mSetupLeavePending = TRUE;
     gConsole->mLeaveDone = FALSE;
     current = gConsole;
@@ -331,7 +331,7 @@ void UpdateConsoleScene(void) {
     switch (phase) {
         default:
             return;
-        case 1:
+        case CONSOLE_STATE_ENTER:
             if (state->mSetupEnterPending) {
                 state->mSetupEnterPending = FALSE;
                 enterStart = gConsole;
@@ -340,7 +340,7 @@ void UpdateConsoleScene(void) {
             enter = gConsole;
             enter->mHandlers->mUpdateEnter(&enter->mSceneWork);
             return;
-        case 2:
+        case CONSOLE_STATE_MAIN:
             if (state->mSetupMainPending) {
                 state->mSetupMainPending = FALSE;
                 runStart = gConsole;
@@ -349,7 +349,7 @@ void UpdateConsoleScene(void) {
             run = gConsole;
             run->mHandlers->mUpdateMain(&run->mSceneWork);
             return;
-        case 3:
+        case CONSOLE_STATE_LEAVE:
             if (state->mSetupLeavePending) {
                 state->mSetupLeavePending = FALSE;
                 leaveStart = gConsole;

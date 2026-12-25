@@ -56,16 +56,16 @@ void InitFriendInfoScene(struct FriendInfoScene *scene) {
     struct DogIconImages dogIcon;
 
     self->mUnk_08 = 0;
-    LoadConsoleArchive(0x16);
+    LoadConsoleArchive(CONSOLE_ARCHIVE_FRIEND_INFO);
     LoadOwnerIconImage(GetConsoleArchiveHeap(), profile->mProfile.mSignedIconNo, &ownerIcon);
-    rects = FindConsoleFile(0x16, "/friendInfo.bnbl");
-    cellLayout = FindConsoleFile(0x16, "/friendInfo.bncl");
-    nceData = FindConsoleFile(0x16, "/fs_friendInfo_obj.nce.bncd");
-    labelLayout = FindConsoleFile(0x16, "/friendInfo.bnll");
-    palette = FindConsoleFile(0x16, "/fs_friendInfo_obj.NCLR");
+    rects = FindConsoleFile(CONSOLE_ARCHIVE_FRIEND_INFO, "/friendInfo.bnbl");
+    cellLayout = FindConsoleFile(CONSOLE_ARCHIVE_FRIEND_INFO, "/friendInfo.bncl");
+    nceData = FindConsoleFile(CONSOLE_ARCHIVE_FRIEND_INFO, "/fs_friendInfo_obj.nce.bncd");
+    labelLayout = FindConsoleFile(CONSOLE_ARCHIVE_FRIEND_INFO, "/friendInfo.bnll");
+    palette = FindConsoleFile(CONSOLE_ARCHIVE_FRIEND_INFO, "/fs_friendInfo_obj.NCLR");
     SetLayerRects(2, rects);
-    SetLayerCellLayout(2, cellLayout);
-    SetLayerNceData(2, nceData);
+    SetLayerCellLayout(CELL_LAYER_SUB, cellLayout);
+    SetLayerNceData(CELL_LAYER_SUB, nceData);
     SetLayerPalette(2, palette);
     ResetTextBoxes();
     dogCount = 0;
@@ -125,12 +125,12 @@ void InitFriendInfoScene(struct FriendInfoScene *scene) {
     InitNumberDisplay(&self->mBirthDayText, 2, 0x2b, 0x18, 2, profile->mProfile.mBirthDay, TRUE, 0);
     InitNumberDisplay(&self->mTrainerPointsText, 2, 0x1f, 0x1a, 5, profile->mProfile.mTrainerPoints, TRUE, 0);
     for (i = 0; i < 0x37; i++) {
-        SetCellVisible(2, (u16) i, FALSE);
+        SetCellVisible(CELL_LAYER_SUB, (u16) i, FALSE);
     }
     gConsole->mTextBoxPool.mSubBgSetupKind = 4;
     gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
-    LoadConsoleSubBg(0x16, "/fs_friendInfo_bg.NCLR", "/fs_friendInfo_bg.NCGR", "/fs_friendInfo_bg.NSCR",
-                     "/fs_option_bg.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_FRIEND_INFO, "/fs_friendInfo_bg.NCLR", "/fs_friendInfo_bg.NCGR",
+                     "/fs_friendInfo_bg.NSCR", "/fs_option_bg.NSCR");
     work = self;
     work->mState = FRIEND_INFO_STATE_BG_IN;
     work->mNextState = work->mState;
@@ -222,9 +222,9 @@ void UpdateFriendInfoSceneMain(struct FriendInfoScene *scene) {
             } else if (console->mSubTouchEnabled && !scene->mBackPressed) {
                 touchX = gTouchState.mX;
                 touchY = gTouchState.mY;
-                rect = FindRectAtPoint(2, touchX, touchY);
+                rect = FindRectAtPoint(CELL_LAYER_SUB, touchX, touchY);
                 if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) != 0 && rect == 0) {
-                    InitButton(&scene->mButton, 2, 0x37, FALSE, 0, 0, TRUE, 2, 2, 0xa, 0);
+                    InitButton(&scene->mButton, CELL_LAYER_SUB, 0x37, FALSE, 0, 0, TRUE, 2, 2, 0xa, 0);
                     PressButton(&scene->mButton, touchX, touchY);
                     scene->mNextState = FRIEND_INFO_STATE_PRESS;
                     SetKeepTouchEnabled(FALSE);

@@ -90,8 +90,8 @@ void InitWarningScreen(void) {
     params.mBg0As = 0;
     params.mSubBgMode = 0;
     params.mBankForBG = 1;
-    params.mMainDisplayMask = 4;
-    params.mSubDisplayMask = 4;
+    params.mMainDisplayMask = DISPLAY_LAYER_BG2;
+    params.mSubDisplayMask = DISPLAY_LAYER_BG2;
     params.mBankForOBJ = 2;
     params.mBankForSubBG = 4;
     params.mBankForSubOBJ = 8;

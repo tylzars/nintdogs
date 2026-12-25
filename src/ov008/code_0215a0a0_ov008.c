@@ -190,7 +190,7 @@ void InitWinkViewer(void) {
     SetDebugMonitorCallback(2, MeasureVramUsage);
     SetDebugMonitorCallback(3, NopWinkViewerCallback);
     InitDisplaySettingsDesc(&fadeParams);
-    fadeParams.mMainDisplayMask = 1;
+    fadeParams.mMainDisplayMask = DISPLAY_LAYER_BG0;
     fadeParams.mDispMode = 1;
     fadeParams.mBg0As = 1;
     fadeParams.mMainBgMode = 0;

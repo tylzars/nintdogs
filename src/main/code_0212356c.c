@@ -70,12 +70,12 @@ void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
                 touchX = gTouchState.mX;
                 touchY = gTouchState.mY;
                 if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) != 0) {
-                    rect = FindRectAtPoint(2, touchX, touchY);
+                    rect = FindRectAtPoint(CELL_LAYER_SUB, touchX, touchY);
                     for (i = 0; i < 3; i++) {
                         if (rect == gBestRecordsButtonRectIds[i]) {
                             idlePalette = i;
                             pressedPalette = i + 6;
-                            InitButton(&scene->mButton, 2, gBestRecordsButtonCellIds[i], TRUE, idlePalette,
+                            InitButton(&scene->mButton, CELL_LAYER_SUB, gBestRecordsButtonCellIds[i], TRUE, idlePalette,
                                        pressedPalette, FALSE, 0, 0, 0xa, 0xa);
                             PressButton(&scene->mButton, touchX, touchY);
                             scene->mKind = i;

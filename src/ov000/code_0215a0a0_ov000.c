@@ -30,7 +30,7 @@ struct DisplaySettings *CreateShopDisplay(NNSFndHeapHandle heap) {
     struct DisplaySettingsDesc params;
 
     InitDisplaySettingsDesc(&params);
-    params.mMainDisplayMask = 0x11;
+    params.mMainDisplayMask = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
     params.mDispMode = 1;
     params.mMainBgMode = 0;
     params.mBg0As = 1;
@@ -103,7 +103,7 @@ void InitShopScreen(s32 shopKind) {
     oam->mMainOam = CreateOamBuffer(heap, 0x80);
     oam->mSubOam = CreateOamBuffer(heap, 0x80);
     gShopOamBuffers = oam;
-    CreateConsole(9, heap);
+    CreateConsole(CONSOLE_MODE_SHOP_OR_HOTEL, heap);
     SetConsoleMainOamBuffer(gShopOamBuffers->mMainOam);
     SetConsoleSubOamBuffer(gShopOamBuffers->mSubOam);
     switch (shopKind) {

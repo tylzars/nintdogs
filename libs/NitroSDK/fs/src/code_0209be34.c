@@ -39,10 +39,10 @@ void InitShopDetailSingle(struct ShopDetailScene *scene, NceData *nceData, struc
     scene->mQuantity = 1;
     scene->mConfirmRect = 0;
     scene->mCancelRect = 1;
-    SetCellVisible(2, 2, FALSE);
-    SetCellVisible(2, 3, FALSE);
-    SetCellVisible(2, 5, FALSE);
-    SetCellVisible(2, 6, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 2, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 3, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 5, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 6, FALSE);
 }
 
 void UpdateShopDetailButtons(struct ShopDetailScene *scene) {
@@ -63,7 +63,7 @@ void UpdateShopDetailButtons(struct ShopDetailScene *scene) {
     }
     touchY = gTouchState.mY;
     touchX = gTouchState.mX;
-    rect = FindRectAtPoint(2, touchX, touchY);
+    rect = FindRectAtPoint(CELL_LAYER_SUB, touchX, touchY);
     if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0) {
         return;
     }
@@ -73,7 +73,7 @@ void UpdateShopDetailButtons(struct ShopDetailScene *scene) {
         }
         messageArg = 0;
         confirmCell = scene->mSingleItem == 0 ? !scene->mIsCanceled ? 9 : 0xc : !scene->mIsCanceled ? 2 : 5;
-        SetCellVisible(2, confirmCell, TRUE);
+        SetCellVisible(CELL_LAYER_SUB, confirmCell, TRUE);
         scene->mTouchX = touchX;
         scene->mTouchY = touchY;
         scene->mIsCanceled = FALSE;
@@ -107,7 +107,7 @@ void UpdateShopDetailButtons(struct ShopDetailScene *scene) {
     scene->mIsCanceled = TRUE;
     scene->mState = SHOP_DETAIL_STATE_PRESSED;
     cancelCell = scene->mSingleItem == 0 ? !scene->mIsCanceled ? 9 : 0xc : !scene->mIsCanceled ? 2 : 5;
-    SetCellVisible(2, cancelCell, TRUE);
+    SetCellVisible(CELL_LAYER_SUB, cancelCell, TRUE);
     PlayCommonSound(COMMON_SOUND_SHOP_CANCEL);
     scene->mTouchX = touchX;
     scene->mTouchY = touchY;
@@ -144,19 +144,19 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
 
     params = &scene->mShopParams;
     item = FindItem(params->mItemKind, params->mItemId);
-    rect = FindRectAtPoint(2, gTouchState.mX, gTouchState.mY);
+    rect = FindRectAtPoint(CELL_LAYER_SUB, gTouchState.mX, gTouchState.mY);
     pressedOrBlocked = gConsole->mSubTouchEnabled && (gTouchState.mFlags & TOUCH_STATE_PRESSED) != 0;
     isHeld = gConsole->mSubTouchEnabled && (gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0;
     changed = 0;
-    SetCellVisible(2, 4, FALSE);
-    SetCellVisible(2, 5, FALSE);
-    SetCellVisible(2, 6, FALSE);
-    SetCellVisible(2, 7, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 4, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 5, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 6, FALSE);
+    SetCellVisible(CELL_LAYER_SUB, 7, FALSE);
     if (!CanAddShopQuantity(scene)) {
-        SetCellVisible(2, 6, TRUE);
+        SetCellVisible(CELL_LAYER_SUB, 6, TRUE);
     }
     if (scene->mQuantity <= 0) {
-        SetCellVisible(2, 7, TRUE);
+        SetCellVisible(CELL_LAYER_SUB, 7, TRUE);
     }
     switch (scene->mRepeatStep) {
         case SHOP_REPEAT_NONE:
@@ -166,7 +166,7 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
                         scene->mQuantity++;
                         changed = 1;
                         scene->mRepeatStep = SHOP_REPEAT_ADD;
-                        SetCellVisible(2, 4, TRUE);
+                        SetCellVisible(CELL_LAYER_SUB, 4, TRUE);
                     } else {
                         PlayCommonSound(COMMON_SOUND_SHOP_QUANTITY_LIMIT);
                         OpenShopLimitMessage(scene);
@@ -177,7 +177,7 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
                         scene->mQuantity--;
                         changed = 1;
                         scene->mRepeatStep = SHOP_REPEAT_SUBTRACT;
-                        SetCellVisible(2, 5, TRUE);
+                        SetCellVisible(CELL_LAYER_SUB, 5, TRUE);
                     } else {
                         PlayCommonSound(COMMON_SOUND_SHOP_QUANTITY_LIMIT);
                     }
@@ -201,7 +201,7 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
                         }
                     }
                 }
-                SetCellVisible(2, 4, TRUE);
+                SetCellVisible(CELL_LAYER_SUB, 4, TRUE);
             } else {
                 scene->mHeldFrames = 0;
                 scene->mRepeatStep = SHOP_REPEAT_NONE;
@@ -225,7 +225,7 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
                         }
                     }
                 }
-                SetCellVisible(2, 5, TRUE);
+                SetCellVisible(CELL_LAYER_SUB, 5, TRUE);
             } else {
                 scene->mHeldFrames = 0;
                 scene->mRepeatStep = SHOP_REPEAT_NONE;
@@ -242,7 +242,7 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
                         changed = one;
                     }
                 }
-                SetCellVisible(2, 4, TRUE);
+                SetCellVisible(CELL_LAYER_SUB, 4, TRUE);
             } else {
                 scene->mHeldFrames = 0;
                 scene->mRepeatStep = SHOP_REPEAT_NONE;
@@ -257,7 +257,7 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
                         changed = 1;
                     }
                 }
-                SetCellVisible(2, 5, TRUE);
+                SetCellVisible(CELL_LAYER_SUB, 5, TRUE);
             } else {
                 scene->mHeldFrames = 0;
                 scene->mRepeatStep = SHOP_REPEAT_NONE;
@@ -306,7 +306,7 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
         pressedOrBlocked |= scene->mMoney < GetShopPrice(shownItem, params->mShopKind);
     }
     buttonCell = *singleItem == 0 ? 0xa : 3;
-    SetCellVisible(2, buttonCell, pressedOrBlocked);
+    SetCellVisible(CELL_LAYER_SUB, buttonCell, pressedOrBlocked);
 }
 
 struct DogMessageVariants {
@@ -503,9 +503,9 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
     nceData = FindConsoleFile(value, fileNames->mNceName);
     palette = FindConsoleFile(value, fileNames->mObjNclrName);
     SetLayerRects(2, rects);
-    SetLayerCellLayout(2, cellLayout);
+    SetLayerCellLayout(CELL_LAYER_SUB, cellLayout);
     SetLayerLabelLayout(2, labelLayout);
-    SetLayerNceData(2, nceData);
+    SetLayerNceData(CELL_LAYER_SUB, nceData);
     SetLayerPalette(2, palette);
     LoadConsoleSubBg(value, fileNames->mBgNclrName, fileNames->mBgNcgrName, "", fileNames->mBgNscrName);
     gConsole->mTextBoxPool.mSubBgSetupKind = 1;
@@ -640,7 +640,7 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
         value |= isShort;
     }
     buttonCell = *singleItemPtr == 0 ? 0xa : 3;
-    SetCellVisible(2, buttonCell, value);
+    SetCellVisible(CELL_LAYER_SUB, buttonCell, value);
     HideKeepBackAndNumber();
     ShowMoneyCounter();
     gConsole->mLayers[0].mBgImage.mBgCntLow2 = 3;

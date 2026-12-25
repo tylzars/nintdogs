@@ -98,7 +98,7 @@ BOOL PressButton(struct TouchButton *button, s16 x, s16 y) {
         button->mTouchX = x;
         button->mTouchY = y;
         cell = button->mCell;
-        if (cell != 0xffff) {
+        if (cell != BUTTON_CELL_NONE) {
             if (button->mChangesPalette) {
                 SetCellPalette(button->mLayer, cell, button->mPressedPalette);
             }
@@ -132,7 +132,7 @@ BOOL UpdateButton(struct TouchButton *button) {
                     button->mState = BUTTON_STATE_RELEASED;
                     button->mTimer = button->mReleaseFrameCount;
                     cell = button->mCell;
-                    if (cell != 0xffff) {
+                    if (cell != BUTTON_CELL_NONE) {
                         if (button->mChangesPalette) {
                             SetCellPalette(button->mLayer, cell, button->mPalette);
                         }
@@ -177,7 +177,7 @@ void ResetButton(struct TouchButton *button) {
         }
     } else {
         cell = button->mCell;
-        if (cell != 0xffff) {
+        if (cell != BUTTON_CELL_NONE) {
             if (button->mChangesPalette) {
                 SetCellPalette(button->mLayer, cell, button->mPalette);
             }
@@ -209,7 +209,7 @@ void HideButton(struct TouchButton *button) {
         }
     }
     cell = button->mCell;
-    if (cell == 0xffff) {
+    if (cell == BUTTON_CELL_NONE) {
         return;
     }
     SetCellVisible(button->mLayer, cell, FALSE);
@@ -230,7 +230,7 @@ void SetButtonVisible(struct TouchButton *button, BOOL visible) {
             }
         }
         shownCell = button->mCell;
-        if (shownCell == 0xffff) {
+        if (shownCell == BUTTON_CELL_NONE) {
             return;
         }
         SetCellVisible(button->mLayer, shownCell, TRUE);
@@ -243,7 +243,7 @@ void SetButtonVisible(struct TouchButton *button, BOOL visible) {
             }
         }
         hiddenCell = button->mCell;
-        if (hiddenCell == 0xffff) {
+        if (hiddenCell == BUTTON_CELL_NONE) {
             return;
         }
         SetCellVisible(button->mLayer, hiddenCell, FALSE);

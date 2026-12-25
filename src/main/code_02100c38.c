@@ -51,7 +51,7 @@ void SetupAccessoryRow(s32 row, s32 itemIndex) {
                 buttonImage = 0x28;
             }
         }
-        SetCellVisible(2, rowCells[dogNumber + 7], isWorn);
-        SetCellImage(2, rowCells[dogNumber + 4], GetCellImage(2, buttonImage));
+        SetCellVisible(CELL_LAYER_SUB, rowCells[dogNumber + 7], isWorn);
+        SetCellImage(CELL_LAYER_SUB, rowCells[dogNumber + 4], GetCellImage(CELL_LAYER_SUB, buttonImage));
     }
 }

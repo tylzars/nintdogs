@@ -58,11 +58,11 @@ void UpdateKeepItemCells(struct KeepState *keep) {
         if (gConsole->mScene == SCENE_IDLE) {
             return;
         }
-        SetCellVisible(1, 0x19, shownState);
-        SetCellVisible(1, 0x1a, shownState);
-        SetCellVisible(1, 0x1b, shownState);
-        SetCellVisible(1, 0x1d, shownState);
-        SetCellVisible(3, 0x1d, shownState);
+        SetCellVisible(CELL_LAYER_MAIN_KEEP, 0x19, shownState);
+        SetCellVisible(CELL_LAYER_MAIN_KEEP, 0x1a, shownState);
+        SetCellVisible(CELL_LAYER_MAIN_KEEP, 0x1b, shownState);
+        SetCellVisible(CELL_LAYER_MAIN_KEEP, 0x1d, shownState);
+        SetCellVisible(CELL_LAYER_SUB_KEEP, 0x1d, shownState);
         HideButton(&keep->mMainItemButton);
         HideButton(&keep->mSubItemButton);
         return;
@@ -107,73 +107,73 @@ void UpdateKeepItemCells(struct KeepState *keep) {
         itemShown = FALSE;
         rememberedShown = FALSE;
     }
-    SetCellVisible(1, 0x19, rememberedShown);
-    SetCellVisible(1, 0x1a, itemShown);
-    SetCellVisible(1, 0x1b, (keep->mItemIconVisible));
+    SetCellVisible(CELL_LAYER_MAIN_KEEP, 0x19, rememberedShown);
+    SetCellVisible(CELL_LAYER_MAIN_KEEP, 0x1a, itemShown);
+    SetCellVisible(CELL_LAYER_MAIN_KEEP, 0x1b, (keep->mItemIconVisible));
     keep->mPrevItemIconVisible = keep->mItemIconVisible;
     onMain = keep->mTouchOnMain;
     buttonState = keep->mMainItemButton.mState;
     onSub = (onMain == FALSE);
     if (buttonState == 4) {
-        SetCellVisible(1, 0x1c, onMain);
+        SetCellVisible(CELL_LAYER_MAIN_KEEP, 0x1c, onMain);
     } else {
         SetButtonVisible(&keep->mMainItemButton, onMain);
     }
     if (keep->mSubItemButton.mState == BUTTON_STATE_DISABLED) {
-        SetCellVisible(3, 0x1c, onSub);
+        SetCellVisible(CELL_LAYER_SUB_KEEP, 0x1c, onSub);
     } else {
         SetButtonVisible(&keep->mSubItemButton, onSub);
     }
     if (gConsole->mScene == SCENE_HOME) {
-        SetCellVisible(1, 0x1d, FALSE);
-        SetCellVisible(3, 0x1d, FALSE);
+        SetCellVisible(CELL_LAYER_MAIN_KEEP, 0x1d, FALSE);
+        SetCellVisible(CELL_LAYER_SUB_KEEP, 0x1d, FALSE);
         return;
     }
-    SetCellVisible(1, 0x1d, keep->mTouchOnMain);
+    SetCellVisible(CELL_LAYER_MAIN_KEEP, 0x1d, keep->mTouchOnMain);
     subVisible = (keep->mTouchOnMain == 0);
-    SetCellVisible(3, 0x1d, subVisible);
+    SetCellVisible(CELL_LAYER_SUB_KEEP, 0x1d, subVisible);
 }
 
 void HideKeepCells(struct KeepState *keep) {
     s32 subIndex;
     s32 mainIndex;
 
-    SetCellVisible(3, 0x19, FALSE);
-    SetCellVisible(3, 0x1a, FALSE);
-    SetCellVisible(3, 0x1b, FALSE);
-    SetCellVisible(1, 0, FALSE);
-    SetCellVisible(1, 1, FALSE);
-    SetCellVisible(1, 2, FALSE);
-    SetCellVisible(1, 3, FALSE);
-    SetCellVisible(1, 4, FALSE);
-    SetCellVisible(1, 5, FALSE);
-    SetCellVisible(1, 6, FALSE);
-    SetCellVisible(1, 7, FALSE);
-    SetCellVisible(1, 8, FALSE);
-    SetCellVisible(1, 9, FALSE);
-    SetCellVisible(1, 0xb, FALSE);
-    SetCellVisible(1, 0xc, FALSE);
-    SetCellVisible(1, 0xa, FALSE);
-    SetCellVisible(1, 0x1b, FALSE);
-    SetCellVisible(3, 0x1f, FALSE);
-    SetCellVisible(3, 0x20, FALSE);
-    SetCellVisible(3, 0x22, FALSE);
-    SetCellVisible(3, 0x21, FALSE);
-    SetCellVisible(3, 0x18, FALSE);
-    SetCellVisible(3, 0x24, FALSE);
-    SetCellVisible(3, 0x25, FALSE);
+    SetCellVisible(CELL_LAYER_SUB_KEEP, 0x19, FALSE);
+    SetCellVisible(CELL_LAYER_SUB_KEEP, 0x1a, FALSE);
+    SetCellVisible(CELL_LAYER_SUB_KEEP, 0x1b, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN_KEEP, 0, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN_KEEP, 1, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN_KEEP, 2, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN_KEEP, 3, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN_KEEP, 4, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN_KEEP, 5, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN_KEEP, 6, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN_KEEP, 7, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN_KEEP, 8, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN_KEEP, 9, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN_KEEP, 0xb, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN_KEEP, 0xc, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN_KEEP, 0xa, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN_KEEP, 0x1b, FALSE);
+    SetCellVisible(CELL_LAYER_SUB_KEEP, 0x1f, FALSE);
+    SetCellVisible(CELL_LAYER_SUB_KEEP, 0x20, FALSE);
+    SetCellVisible(CELL_LAYER_SUB_KEEP, 0x22, FALSE);
+    SetCellVisible(CELL_LAYER_SUB_KEEP, 0x21, FALSE);
+    SetCellVisible(CELL_LAYER_SUB_KEEP, 0x18, FALSE);
+    SetCellVisible(CELL_LAYER_SUB_KEEP, 0x24, FALSE);
+    SetCellVisible(CELL_LAYER_SUB_KEEP, 0x25, FALSE);
     for (subIndex = 0; subIndex < 0xa; subIndex++) {
-        SetCellVisible(3, (u16) (subIndex + 0xd), FALSE);
+        SetCellVisible(CELL_LAYER_SUB_KEEP, (u16) (subIndex + 0xd), FALSE);
     }
-    SetCellVisible(1, 0x1f, FALSE);
-    SetCellVisible(1, 0x20, FALSE);
-    SetCellVisible(1, 0x22, FALSE);
-    SetCellVisible(1, 0x21, FALSE);
-    SetCellVisible(1, 0x18, FALSE);
-    SetCellVisible(1, 0x24, FALSE);
-    SetCellVisible(1, 0x25, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN_KEEP, 0x1f, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN_KEEP, 0x20, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN_KEEP, 0x22, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN_KEEP, 0x21, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN_KEEP, 0x18, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN_KEEP, 0x24, FALSE);
+    SetCellVisible(CELL_LAYER_MAIN_KEEP, 0x25, FALSE);
     for (mainIndex = 0; mainIndex < 0xa; mainIndex++) {
-        SetCellVisible(1, (u16) (mainIndex + 0xd), FALSE);
+        SetCellVisible(CELL_LAYER_MAIN_KEEP, (u16) (mainIndex + 0xd), FALSE);
     }
 }
 
@@ -193,21 +193,22 @@ struct CellState *ShowKeepNumber(u32 value) {
 
     divisor = 1;
     for (index = 0; index < 9; index++) {
-        SetCellVisible(3, digitCells[index], divisor);
+        SetCellVisible(CELL_LAYER_SUB_KEEP, digitCells[index], divisor);
     }
-    SetCellVisible(3, 0xb, TRUE);
-    SetCellVisible(3, 0xc, TRUE);
-    SetCellVisible(3, 0xa, TRUE);
+    SetCellVisible(CELL_LAYER_SUB_KEEP, 0xb, TRUE);
+    SetCellVisible(CELL_LAYER_SUB_KEEP, 0xc, TRUE);
+    SetCellVisible(CELL_LAYER_SUB_KEEP, 0xa, TRUE);
     digitCount = CountDigits(value, 9);
     for (digitIndex = 0; digitIndex < digitCount; digitIndex++) {
-        SetCellImage(3, digitCells[digitIndex], GetCellImage(3, sourceCells[value / divisor % 10]));
+        SetCellImage(CELL_LAYER_SUB_KEEP, digitCells[digitIndex],
+                     GetCellImage(CELL_LAYER_SUB_KEEP, sourceCells[value / divisor % 10]));
         divisor *= 0xa;
     }
     padIndex = digitCount;
     if (digitCount < 9) {
         zeroCell = sourceCells[0];
         do {
-            SetCellImage(3, digitCells[padIndex], GetCellImage(3, zeroCell));
+            SetCellImage(CELL_LAYER_SUB_KEEP, digitCells[padIndex], GetCellImage(CELL_LAYER_SUB_KEEP, zeroCell));
             padIndex++;
         } while (padIndex < 9);
     }
@@ -215,35 +216,35 @@ struct CellState *ShowKeepNumber(u32 value) {
         digitCount = 3;
     }
     for (hideIndex = digitCount; hideIndex < 9; hideIndex++) {
-        SetCellVisible(3, digitCells[hideIndex], FALSE);
+        SetCellVisible(CELL_LAYER_SUB_KEEP, digitCells[hideIndex], FALSE);
     }
-    SetCellVisible(3, 0xc, FALSE);
+    SetCellVisible(CELL_LAYER_SUB_KEEP, 0xc, FALSE);
     if (value < 0x186a0) {
-        SetCellVisible(3, 0xb, FALSE);
+        SetCellVisible(CELL_LAYER_SUB_KEEP, 0xb, FALSE);
     }
-    rightX = GetCellLayoutX(3, 9);
-    shift = rightX - GetCellLayoutX(3, digitCells[digitCount - 1]);
+    rightX = GetCellLayoutX(CELL_LAYER_SUB_KEEP, 9);
+    shift = rightX - GetCellLayoutX(CELL_LAYER_SUB_KEEP, digitCells[digitCount - 1]);
     for (moveIndex = 0; moveIndex < 9; moveIndex++) {
-        SetCellOffset(3, digitCells[moveIndex], shift, 0);
+        SetCellOffset(CELL_LAYER_SUB_KEEP, digitCells[moveIndex], shift, 0);
     }
-    SetCellOffset(3, 0xb, shift, 0);
-    SetCellOffset(3, 0xc, shift, 0);
-    SetCellOffset(3, 0xa, shift, 0);
+    SetCellOffset(CELL_LAYER_SUB_KEEP, 0xb, shift, 0);
+    SetCellOffset(CELL_LAYER_SUB_KEEP, 0xc, shift, 0);
+    SetCellOffset(CELL_LAYER_SUB_KEEP, 0xa, shift, 0);
 }
 
 void HideKeepNumber(void) {
-    SetCellVisible(3, 1, FALSE);
-    SetCellVisible(3, 2, FALSE);
-    SetCellVisible(3, 3, FALSE);
-    SetCellVisible(3, 4, FALSE);
-    SetCellVisible(3, 5, FALSE);
-    SetCellVisible(3, 6, FALSE);
-    SetCellVisible(3, 7, FALSE);
-    SetCellVisible(3, 8, FALSE);
-    SetCellVisible(3, 9, FALSE);
-    SetCellVisible(3, 0xb, FALSE);
-    SetCellVisible(3, 0xc, FALSE);
-    SetCellVisible(3, 0xa, FALSE);
+    SetCellVisible(CELL_LAYER_SUB_KEEP, 1, FALSE);
+    SetCellVisible(CELL_LAYER_SUB_KEEP, 2, FALSE);
+    SetCellVisible(CELL_LAYER_SUB_KEEP, 3, FALSE);
+    SetCellVisible(CELL_LAYER_SUB_KEEP, 4, FALSE);
+    SetCellVisible(CELL_LAYER_SUB_KEEP, 5, FALSE);
+    SetCellVisible(CELL_LAYER_SUB_KEEP, 6, FALSE);
+    SetCellVisible(CELL_LAYER_SUB_KEEP, 7, FALSE);
+    SetCellVisible(CELL_LAYER_SUB_KEEP, 8, FALSE);
+    SetCellVisible(CELL_LAYER_SUB_KEEP, 9, FALSE);
+    SetCellVisible(CELL_LAYER_SUB_KEEP, 0xb, FALSE);
+    SetCellVisible(CELL_LAYER_SUB_KEEP, 0xc, FALSE);
+    SetCellVisible(CELL_LAYER_SUB_KEEP, 0xa, FALSE);
 }
 
 void InitKeep(struct KeepState *keep, BOOL isEnabled) {
@@ -268,11 +269,11 @@ void InitKeep(struct KeepState *keep, BOOL isEnabled) {
     keep->mSubTrickButtonVisible = FALSE;
     keep->mBackButtonVisible = TRUE;
     keep->mUseAltBackButton = FALSE;
-    InitButton(&keep->mSubBackButton, 3, 0x17, FALSE, 0, 0, TRUE, 2, 2, 0xa, 0xa);
-    InitButton(&keep->mMainBackButton, 1, 0x17, FALSE, 0, 0, TRUE, 2, 2, 0xa, 0xa);
-    InitButton(&keep->mSubItemButton, 3, 0x1c, FALSE, 0, 0, TRUE, 2, 2, 0xa, 0xa);
-    InitButton(&keep->mMainItemButton, 1, 0x1c, FALSE, 0, 0, TRUE, 2, 2, 0xa, 0xa);
-    InitButton(&keep->mTrickButton, 1, 0x1e, FALSE, 0, 0, TRUE, 2, 2, 0xa, 0xa);
+    InitButton(&keep->mSubBackButton, CELL_LAYER_SUB_KEEP, 0x17, FALSE, 0, 0, TRUE, 2, 2, 0xa, 0xa);
+    InitButton(&keep->mMainBackButton, CELL_LAYER_MAIN_KEEP, 0x17, FALSE, 0, 0, TRUE, 2, 2, 0xa, 0xa);
+    InitButton(&keep->mSubItemButton, CELL_LAYER_SUB_KEEP, 0x1c, FALSE, 0, 0, TRUE, 2, 2, 0xa, 0xa);
+    InitButton(&keep->mMainItemButton, CELL_LAYER_MAIN_KEEP, 0x1c, FALSE, 0, 0, TRUE, 2, 2, 0xa, 0xa);
+    InitButton(&keep->mTrickButton, CELL_LAYER_MAIN_KEEP, 0x1e, FALSE, 0, 0, TRUE, 2, 2, 0xa, 0xa);
 }
 
 void SetupKeep(struct KeepState *keep) {
@@ -284,10 +285,10 @@ void SetupKeep(struct KeepState *keep) {
         ShowKeepNumber(gConsole->mMoney);
         HideMoneyCounter();
         gConsole->mKeep.mOtherButtonsHidden = TRUE;
-        InitSlideByOffset(&keep->mSubBackSlide, 3, gKeepBackButtonCells, 0x17, -0x40, 0, 0x10);
-        InitSlideByOffset(&keep->mMainBackSlide, 1, gKeepBackButtonCells, 0x17, -0x40, 0, 0x10);
-        InitSlide(&keep->mSubItemSlide, 3, gKeepItemCells, 0x1c, -0x61, 0x36, 0x10);
-        InitSlide(&keep->mMainItemSlide, 1, gKeepItemCells, 0x1c, -0x61, 0x36, 0x10);
+        InitSlideByOffset(&keep->mSubBackSlide, CELL_LAYER_SUB_KEEP, gKeepBackButtonCells, 0x17, -0x40, 0, 0x10);
+        InitSlideByOffset(&keep->mMainBackSlide, CELL_LAYER_MAIN_KEEP, gKeepBackButtonCells, 0x17, -0x40, 0, 0x10);
+        InitSlide(&keep->mSubItemSlide, CELL_LAYER_SUB_KEEP, gKeepItemCells, 0x1c, -0x61, 0x36, 0x10);
+        InitSlide(&keep->mMainItemSlide, CELL_LAYER_MAIN_KEEP, gKeepItemCells, 0x1c, -0x61, 0x36, 0x10);
         PlaceSlideIn(&keep->mSubBackSlide);
         PlaceSlideIn(&keep->mMainBackSlide);
         PlaceSlideIn(&keep->mSubItemSlide);
