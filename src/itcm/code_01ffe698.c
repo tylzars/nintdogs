@@ -1,3 +1,4 @@
+#include "code_02073dc4.h"
 #include "itcm/code_01ffe698.h"
 #include "main/code_020208f4.h"
 #include "code_020742bc.h"
@@ -18,7 +19,7 @@ static inline struct Unk02026bfcB *func_01ffe698_inline(struct Unk02026bfcB *a0,
 }
 
 static inline s32 func_01ffe698_inline2(NNSG3dResDictEntryHeader *a0, u32 a1) {
-    return *(s32 *) &a0->mData[a0->mSizeUnit * a1];
+    return *DICT_ENTRY(s32, a0, a1);
 }
 
 #pragma define_section ITCM ".itcm" abs32 RWX

@@ -1,3 +1,4 @@
+#include "microphone_result_store_callback.h"
 #include "code_020611e0.h"
 #include "code_0205ee34.h"
 
@@ -53,7 +54,7 @@ const char *ParseFormatSpec(const char *format, u8 **args, FmtSpec *spec) {
         }
     }
     if (v3 == '*') {
-        v1.mWidth = *(s32 *) ((*args += 4) - 4);
+        v1.mWidth = va_arg(*args, s32);
         if (v1.mWidth < 0) {
             v1.mJustify = 0;
             v1.mWidth = -v1.mWidth;
@@ -73,7 +74,7 @@ const char *ParseFormatSpec(const char *format, u8 **args, FmtSpec *spec) {
     if (v3 == '.') {
         v1.mHasPrecision = 1;
         if ((v3 = *(u8 *) ++v2) == '*') {
-            v1.mPrec = *(s32 *) ((*args += 4) - 4);
+            v1.mPrec = va_arg(*args, s32);
             if (v1.mPrec < 0) {
                 v1.mHasPrecision = 0;
             }

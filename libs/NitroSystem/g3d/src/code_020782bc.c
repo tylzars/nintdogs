@@ -1,4 +1,5 @@
 #include "code_020782bc.h"
+#include "code_02073dc4.h"
 #include "code_020742bc.h"
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
@@ -18,7 +19,7 @@ void func_020782bc(NNSG3dResMdl *a0, s32 a1, s32 a2) {
     v2 = OFFSET_PTR(NNSG3dResMat, a0, a0->mOfsMat);
     for (v1 = 0; v1 < v0; v1++) {
         v3 = OFFSET_PTR(NNSG3dResDictEntryHeader, &v2->mDict, v2->mDict.mOfsEntry);
-        v4 = OFFSET_PTR(NNSG3dResMatData, v2, *(u32 *) (v3->mData + v3->mSizeUnit * v1));
+        v4 = OFFSET_PTR(NNSG3dResMatData, v2, *DICT_ENTRY(u32, v3, v1));
         if (a1 != 0) {
             v4->mPolyAttrMask |= a2;
         } else {

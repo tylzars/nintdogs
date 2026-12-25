@@ -12,17 +12,17 @@
 
 void CARDi_OnReadCard(void) {
     s32 v1;
-    s32 v2;
+    u8 *v2;
     enum { func_02066104_enum } v3;
 
     MI_StopDma(gAccessState.mDma);
     v3 = gAccessState.mSrc;
-    v2 = (s32) gAccessState.mDst;
+    v2 = gAccessState.mDst;
     v1 = gAccessState.mLen;
     v1 -= ROM_READ_PAGE_SIZE;
     v2 += ROM_READ_PAGE_SIZE;
     gAccessState.mSrc = v3 + ROM_READ_PAGE_SIZE;
-    gAccessState.mDst = (u8 *) v2;
+    gAccessState.mDst = v2;
     gAccessState.mLen = v1;
     if (v1 == 0) {
         OS_DisableIrqMask(CARD_IRQ_MASK);

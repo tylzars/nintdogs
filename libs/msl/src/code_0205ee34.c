@@ -1,3 +1,4 @@
+#include "microphone_result_store_callback.h"
 #include "code_0205ee34.h"
 #include "code_020609e8.h"
 #include "code_0205e954.h"
@@ -436,17 +437,17 @@ s32 func_0205ee34(void *(*a0)(void *, const char *, u32), void *a1, const char *
             case 'd':
             case 'i':
                 if (v5.mLen == 3) {
-                    v6 = *(s32 *) ((a3 += 4) - 4);
+                    v6 = va_arg(a3, s32);
                 } else if (v5.mLen == 7) {
-                    v7 = *(s64 *) ((a3 += 8) - 8);
+                    v7 = va_arg(a3, s64);
                 } else if (v5.mLen == 4) {
-                    v6 = *(s64 *) ((a3 += 8) - 8);
+                    v6 = va_arg(a3, s64);
                 } else if (v5.mLen == 5) {
-                    v6 = *(u32 *) ((a3 += 4) - 4);
+                    v6 = va_arg(a3, u32);
                 } else if (v5.mLen == 6) {
-                    v6 = *(long *) ((a3 += 4) - 4);
+                    v6 = va_arg(a3, long);
                 } else {
-                    v6 = *(int *) ((a3 += 4) - 4);
+                    v6 = va_arg(a3, int);
                 }
                 if (v5.mLen == 2) {
                     v6 = (s16) v6;
@@ -471,17 +472,17 @@ s32 func_0205ee34(void *(*a0)(void *, const char *, u32), void *a1, const char *
             case 'x':
             case 'X':
                 if (v5.mLen == 3) {
-                    v6 = *(s32 *) ((a3 += 4) - 4);
+                    v6 = va_arg(a3, s32);
                 } else if (v5.mLen == 7) {
-                    v7 = *(s64 *) ((a3 += 8) - 8);
+                    v7 = va_arg(a3, s64);
                 } else if (v5.mLen == 4) {
-                    v6 = *(s64 *) ((a3 += 8) - 8);
+                    v6 = va_arg(a3, s64);
                 } else if (v5.mLen == 5) {
-                    v6 = *(u32 *) ((a3 += 4) - 4);
+                    v6 = va_arg(a3, u32);
                 } else if (v5.mLen == 6) {
-                    v6 = *(long *) ((a3 += 4) - 4);
+                    v6 = va_arg(a3, long);
                 } else {
-                    v6 = *(int *) ((a3 += 4) - 4);
+                    v6 = va_arg(a3, int);
                 }
                 if (v5.mLen == 2) {
                     v6 = (u16) v6;
@@ -508,9 +509,9 @@ s32 func_0205ee34(void *(*a0)(void *, const char *, u32), void *a1, const char *
             case 'g':
             case 'G':
                 if (v5.mLen == 8) {
-                    v8 = *(long double *) ((a3 += 8) - 8);
+                    v8 = va_arg(a3, long double);
                 } else {
-                    v8 = *(double *) ((a3 += 8) - 8);
+                    v8 = va_arg(a3, double);
                 }
                 if (!(v10 = FormatDouble(v8, v9 + 512, v5))) {
                     goto error;
@@ -521,9 +522,9 @@ s32 func_0205ee34(void *(*a0)(void *, const char *, u32), void *a1, const char *
             case 'a':
             case 'A':
                 if (v5.mLen == 8) {
-                    v8 = *(long double *) ((a3 += 8) - 8);
+                    v8 = va_arg(a3, long double);
                 } else {
-                    v8 = *(double *) ((a3 += 8) - 8);
+                    v8 = va_arg(a3, double);
                 }
                 if (!(v10 = FormatDoubleHex(v8, v9 + 512, v5))) {
                     goto error;
@@ -533,7 +534,7 @@ s32 func_0205ee34(void *(*a0)(void *, const char *, u32), void *a1, const char *
 
             case 's':
                 if (v5.mLen == 9) {
-                    u16 *v13 = *(u16 **) ((a3 += 4) - 4);
+                    u16 *v13 = va_arg(a3, u16 *);
 
                     if (v13 == NULL) {
                         v13 = (u16 *) L"";
@@ -543,7 +544,7 @@ s32 func_0205ee34(void *(*a0)(void *, const char *, u32), void *a1, const char *
                     }
                     v10 = v9;
                 } else {
-                    v10 = *(char **) ((a3 += 4) - 4);
+                    v10 = va_arg(a3, char *);
                 }
                 if (v10 == NULL) {
                     v10 = "";
@@ -565,7 +566,7 @@ s32 func_0205ee34(void *(*a0)(void *, const char *, u32), void *a1, const char *
                 break;
 
             case 'n':
-                v10 = *(char **) ((a3 += 4) - 4);
+                v10 = va_arg(a3, char *);
                 switch (v5.mLen) {
                     case 0:
                         *(s32 *) v10 = v2;
@@ -584,7 +585,7 @@ s32 func_0205ee34(void *(*a0)(void *, const char *, u32), void *a1, const char *
 
             case 'c':
                 v10 = v9;
-                *v10 = *(s32 *) ((a3 += 4) - 4);
+                *v10 = va_arg(a3, s32);
                 v1 = 1;
                 break;
 

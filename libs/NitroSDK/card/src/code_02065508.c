@@ -274,7 +274,7 @@ void CARDi_IdentifyBackupCore(s32 type) {
                     v1->mProgramPage = 0x9e;
                     return;
                 default:
-                    goto l1;
+                    break;
             }
         } else if ((type & 0xff) == 2) {
             switch (v2) {

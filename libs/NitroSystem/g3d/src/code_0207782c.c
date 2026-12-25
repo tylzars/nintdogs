@@ -52,7 +52,7 @@ void NNS_G3dGeBufferOP_N(s32 command, void *parameters, s32 parameterCount) {
                 if (parameterCount == 0) {
                     return;
                 }
-                MIi_CpuCopyFast(parameters, (u8 *) (data_02153dc0 + 1 + data_02153dc0[0]), parameterCount << 2);
+                MIi_CpuCopyFast(parameters, data_02153dc0 + 1 + data_02153dc0[0], parameterCount << 2);
                 data_02153dc0[0] += parameterCount;
                 return;
             }

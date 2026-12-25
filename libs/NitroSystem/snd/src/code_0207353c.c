@@ -15,11 +15,11 @@
 #include "sound_archive_stream_player.h"
 #include "thread_creation_and_scheduling.h"
 
-u8 data_021508c8[12];
-u8 data_021508d4[20];
+NNSFndList data_021508c8;
+OSMutex data_021508d4;
 
 void func_020735dc(NNSSndStrmPlayer *a0) {
-    LockMutex((OSMutex *) data_021508d4);
+    LockMutex(&data_021508d4);
     if (a0->mPlayFlag != 0) {
         NNS_SndStrmStop(&a0->mStream);
     }
@@ -27,7 +27,7 @@ void func_020735dc(NNSSndStrmPlayer *a0) {
         CancelFile(&a0->mFile);
     }
     func_0207353c(a0);
-    UnlockMutex((OSMutex *) data_021508d4);
+    UnlockMutex(&data_021508d4);
 }
 
 void func_0207353c(NNSSndStrmPlayer *a0) {
@@ -42,9 +42,9 @@ void func_0207353c(NNSSndStrmPlayer *a0) {
     FreeChannel(a0);
     FS_CloseFile(&a0->mFile);
     v1 = OS_DisableInterrupts();
-    v2 = NNS_FndGetNextListObject((NNSFndList *) data_021508c8, 0);
+    v2 = NNS_FndGetNextListObject(&data_021508c8, 0);
     if (v2) {
-        v3 = data_021508c8;
+        v3 = &data_021508c8;
         do {
             v4 = NNS_FndGetNextListObject(v3, v2);
             if (v2->mPlayer == a0) {

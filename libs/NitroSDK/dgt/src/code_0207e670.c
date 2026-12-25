@@ -43,7 +43,7 @@ void OS_WaitIrq(s32 clear, s32 irqFlags) {
     }
     v2 = &v3->mUnk_3ff8;
     do {
-        SleepThread((u16 *) &OSi_IrqThreadQueue);
+        SleepThread(&OSi_IrqThreadQueue.mUnk_00);
     } while ((irqFlags & *v2) == 0);
 }
 

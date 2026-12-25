@@ -33,9 +33,7 @@ s32 func_02066a6c(const MtxFx33 *v1, MtxFx33 *v2) {
     v6 = (s32) CROSS2_Q12_ROUNDED(v1->mRows[1].x, v1->mRows[2].z, v16, v1->mRows[2].x);
     v5 = (s32) CROSS2_Q12_ROUNDED(v18, v1->mRows[2].z, v16, v17);
     v7 = CROSS2_Q12_ROUNDED_S64LAST(v1->mRows[1].x, v1->mRows[2].y, v18, v1->mRows[2].x);
-    v8 =
-        ((s64) v1->mRows[0].x * (s32) v5 - (s64) v1->mRows[0].y * (s32) v6 + (s64) v1->mRows[0].z * (s32) v7 + 0x800) >>
-        12;
+    v8 = ((s64) v1->mRows[0].x * v5 - (s64) v1->mRows[0].y * v6 + (s64) v1->mRows[0].z * v7 + 0x800) >> 12;
     if (v8 == 0) {
         return -1;
     }

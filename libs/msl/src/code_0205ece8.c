@@ -1,3 +1,4 @@
+#include "microphone_result_store_callback.h"
 #include "code_0205ece8.h"
 #include "code_0205ede4.h"
 #include "code_0205ee34.h"
@@ -22,5 +23,8 @@ int vsnprintf(char *buffer, u32 size, const char *format, u8 *args) {
 }
 
 int snprintf(void *buf, u32 size, const void *fmt, ...) {
-    return vsnprintf(buf, size, fmt, (u8 *) (((int) &fmt & ~3) + 4));
+    va_list args;
+
+    va_start(args, fmt);
+    return vsnprintf(buf, size, fmt, args);
 }

@@ -25,7 +25,7 @@
 
 s32 sCaptureClearedWord;
 s32 data_02150770;
-u8 data_02150778[20];
+OSMessageQueue data_02150778;
 CaptureParam sCapParam;
 struct Unk02071254Z data_021507dc[8];
 
@@ -163,7 +163,7 @@ void func_02071464(void) {
         v3 = SND_GetCurrentCommandTag();
         SND_FlushCommand(1);
         SND_WaitForCommandProc(v3);
-        while (ReceiveMessage((OSMessageQueue *) data_02150778, 0, 0) != 0) {
+        while (ReceiveMessage(&data_02150778, 0, 0) != 0) {
         }
     }
     if (v1->mCapBitMask != 0) {
@@ -236,7 +236,7 @@ void func_02071254(void *v8) {
         v6->mUnk_08 = v2;
         v6->mUnk_0c = v3;
         v6->mUnk_10 = v4;
-        SendMessage((OSMessageQueue *) data_02150778, (OSMessage) v6, 0);
+        SendMessage(&data_02150778, (OSMessage) v6, 0);
         v7 = data_02150770 + 1;
         data_02150770 = v7;
         if (v7 >= 8) {

@@ -1,3 +1,4 @@
+#include "microphone_result_store_callback.h"
 #include "wireless_library_init_and_messaging.h"
 #include "arm_fifo_messaging.h"
 #include "code_020645f0.h"
@@ -109,7 +110,7 @@ void WMi_SetCallbackTable(u32 id, WirelessMessageCallback callback) {
 
 s32 SendWirelessCommand(u32 id, u16 paramNum, ...) {
     WirelessRequestBlock *request;
-    char *args;
+    va_list args;
     s32 sendResult;
     s32 paramIndex;
 
@@ -127,11 +128,11 @@ s32 SendWirelessCommand(u32 id, u16 paramNum, ...) {
         MI_DmaCopy32(wm9buf->mDmaNo, wm9buf->mRequestArea, request, 0x100);
     }
     request->mId = id;
-    args = (char *) (((u32) (&paramNum) & ~3) + 4);
+    va_start(args, paramNum);
     paramIndex = 0;
     if ((s32) paramNum > 0) {
         do {
-            request->mParams[paramIndex] = *((u32 *) ((args += 4) - 4));
+            request->mParams[paramIndex] = va_arg(args, u32);
             paramIndex++;
         } while (paramIndex < paramNum);
     }
@@ -175,7 +176,7 @@ s32 WMi_CheckIdle(void) {
 }
 
 s32 WMi_CheckStateEx(s32 paramNum, ...) {
-    char *args;
+    va_list args;
     s32 result;
     s32 state;
     s32 success;
@@ -185,12 +186,12 @@ s32 WMi_CheckStateEx(s32 paramNum, ...) {
     }
     DC_InvalidateRange(wm9buf->mStatusArea, 2);
     state = wm9buf->mStatusArea->mState;
-    args = (char *) (((u32) (&paramNum) & ~3) + 4);
+    va_start(args, paramNum);
     result = 3;
     if (paramNum != 0) {
         success = 0;
         do {
-            if (*((s32 *) ((args += 4) - 4)) == state) {
+            if (va_arg(args, s32) == state) {
                 result = success;
             }
         } while (--paramNum != 0);
@@ -285,7 +286,7 @@ void ReceiveWirelessFifo(u32 tag, WirelessMessage *message, s32 error) {
                 aid = 0;
                 state = message->mReplyState;
                 i = message->mLength;
-                ssid = (u8 *) aid;
+                ssid = 0;
                 peerBytes = message->mMacAddress;
             }
             if (state == 7 || state == 9) {

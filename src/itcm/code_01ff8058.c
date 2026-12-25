@@ -36,7 +36,7 @@ void func_01ff8a30(struct NNSG3dRS *a0, MtxFx43 *a1) {
 }
 
 static inline s32 func_01ff89d0_inline(Vec3 *a0) {
-    if ((s64) a0->x * a0->x + (s64) a0->y * a0->y + (s64) a0->z * a0->z >= *(s64 *) &data_02124d24) {
+    if ((s64) a0->x * a0->x + (s64) a0->y * a0->y + (s64) a0->z * a0->z >= data_02124d24) {
         return func_02006a20(a0, a0);
     }
     return 0;
@@ -93,7 +93,7 @@ static inline void func_01ff86bc_inline(const Vec3 *a0, const Vec3 *a1, Vec3 *a2
 static inline void func_01ff86bc_inline3(MtxFx33 *a0) {
     s64 v2;
 
-    v2 = *(s64 *) &data_02124d24;
+    v2 = data_02124d24;
     if ((s64) a0->mRows[0].x * a0->mRows[0].x + (s64) a0->mRows[0].y * a0->mRows[0].y +
             (s64) a0->mRows[0].z * a0->mRows[0].z >=
         v2) {

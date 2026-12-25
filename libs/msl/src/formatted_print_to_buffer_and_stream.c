@@ -1,6 +1,10 @@
+#include "microphone_result_store_callback.h"
 #include "formatted_print_to_buffer_and_stream.h"
 #include "types.h"
 
 int sprintf(char *buf, const char *fmt, ...) {
-    return vsnprintf(buf, -1, fmt, (u8 *) (((int) &fmt & ~3) + 4));
+    va_list args;
+
+    va_start(args, fmt);
+    return vsnprintf(buf, -1, fmt, args);
 }

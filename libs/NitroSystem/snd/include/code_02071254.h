@@ -5,6 +5,7 @@
 #include "code_02007de4.h"
 #include "code_020703a4.h"
 #include "sound_capture_effect.h"
+#include "wireless_library_init_and_messaging.h"
 
 struct Unk02071254Z;
 
@@ -17,7 +18,7 @@ struct Unk02071254Z {
 };
 
 extern s32 data_02150770;
-extern u8 data_02150778[];
+extern OSMessageQueue data_02150778;
 extern struct Unk02071254Z data_021507dc[];
 extern CaptureParam sCapParam;
 
