@@ -1,6 +1,6 @@
 #include "code_020be950.h"
 #include "code_020645f0.h"
-#include "code_020bde30_inline.h"
+#include "Wireless/wireless_measure_start.h"
 #include "tick_counter_and_alarm_init.h"
 
 const struct WirelessTurnPattern gWirelessTurnPatterns[4] = {

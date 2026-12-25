@@ -1,4 +1,3 @@
-#include "code_020703a4.h"
 #include "code_020c4f10.h"
 #include "code_020c51d4.h"
 #include "code_020c514c.h"
@@ -7,8 +6,6 @@
 #include "code_020c50d4.h"
 #include "code_020c50fc.h"
 #include "code_020c5204.h"
-#include "code_02070ca8.h"
-#include "code_02070ae0.h"
 #include "code_020737fc.h"
 #include "code_020c5ce8.h"
 #include "code_020c531c.h"
@@ -21,6 +18,20 @@
 #include "code_020c5248.h"
 #include "code_02070430.h"
 #include "sound_heap_allocation_and_levels.h"
+
+#define SOUND_SEQ_TYPE_NONE 0
+
+// mStatus values: unused, set up and started, fading out before the stop.
+typedef enum NNSSndSeqPlayerStatus {
+    SEQ_PLAYER_FREE = 0,
+    SEQ_PLAYER_ACTIVE = 1,
+    SEQ_PLAYER_FADING_OUT = 2,
+} NNSSndSeqPlayerStatus;
+
+#define SOUND_SEQ_TYPE_ARCHIVE 2
+
+// Maximum volume of a player or sequence.
+#define SOUND_PLAYER_VOLUME_MAX 0x7f
 
 NNSFndList sFreeSeqPlayerList;
 NNSFndList sPrioList;

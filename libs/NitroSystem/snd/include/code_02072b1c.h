@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02070f98.h"
+#include "sound_heap_dispose_callback.h"
 #include "code_020c5e0c.h"
 #include "sound_fader.h"
 #include "code_02071e20.h"

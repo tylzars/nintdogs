@@ -1,6 +1,6 @@
 #include "geometry_matrix_commands.h"
 #include "registers.h"
-#include "code_0206c29c.h"
+#include "geometry_fifo_send.h"
 
 void GX_SendFifo64B(const void *pSrc, void *pDest);
 

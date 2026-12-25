@@ -1,6 +1,6 @@
 #include "code_02064584.h"
 #include "code_020645f0.h"
-#include "code_020bde30_inline.h"
+#include "Wireless/wireless_measure_start.h"
 
 void ReceiveWirelessEndScanReply(WirelessMessage *result) {
     u8 errorBuf[2];

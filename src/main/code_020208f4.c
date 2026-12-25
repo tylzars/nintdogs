@@ -14,7 +14,7 @@
 #include "main/code_020d6808.h"
 #include "ov004/code_0216c22c.h"
 #include "ov006/code_0215c4a4.h"
-#include "code_02066fe4.h"
+#include "matrix_transpose.h"
 #include "code_02094d9c.h"
 #include "fixed_arctangent.h"
 #include "main/code_020ce1d4.h"

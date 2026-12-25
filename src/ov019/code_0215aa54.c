@@ -17,7 +17,7 @@
 #include "registers.h"
 #include "code_0206810c.h"
 #include "code_02067ef8.h"
-#include "code_02066fe4.h"
+#include "matrix_transpose.h"
 #include "sin_cos_table.h"
 #include "code_020a6ff8.h"
 #include "code_0206906c.h"

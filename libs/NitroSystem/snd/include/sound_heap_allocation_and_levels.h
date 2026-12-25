@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02070f98.h"
+#include "sound_heap_dispose_callback.h"
 #include "code_02071e20.h"
 
 // The header before each block NNS_SndHeapAlloc returns: its link, size, dispose callback and data.

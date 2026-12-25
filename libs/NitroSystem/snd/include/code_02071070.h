@@ -1,7 +1,7 @@
 #pragma once
 
 #include "power_management_commands.h"
-#include "code_02071050.h"
+#include "sound_stream_callback.h"
 
 // A stream. mActiveFlag is set while it is set up, mStartFlag while its timers run.
 typedef struct NNSSndStrm {
