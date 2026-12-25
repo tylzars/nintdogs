@@ -3,7 +3,7 @@
 #include "main/code_0211e104.h"
 #include "ov004/code_021643d4.h"
 
-void EnterDogState1157(struct DogObject *dog) {
+void EnterDogWalkPoopA(struct DogObject *dog) {
 
     dog->mNextAnimIds[0] = 0x133;
     SetDogTurnMotion(dog);
@@ -11,43 +11,43 @@ void EnterDogState1157(struct DogObject *dog) {
     dog->mStateValue2 = PickRandomBelow_inline(0x65) + 0x64;
 }
 
-void EnterDogState1158(struct DogObject *dog) {
+void EnterDogWalkPoopLeftEndB(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x130;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState1159(struct DogObject *dog) {
+void EnterDogWalkPoopRightEndB(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x131;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState1160(struct DogObject *dog) {
+void EnterDogWalkPoopEndA(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x134;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState1161(struct DogObject *dog) {
+void EnterDogWalkPoopStartD(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x135;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState1162(struct DogObject *dog) {
+void EnterDogWalkPoopD(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x136;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState1163(struct DogObject *dog) {
+void EnterDogWalkPoopEndD(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x137;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState1164(struct DogObject *dog) {
+void EnterDogWalkSmellAround(struct DogObject *dog) {
     struct DogManager *dogManager;
     s32 seedX;
     s16 rollX;

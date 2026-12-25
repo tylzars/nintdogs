@@ -4,6 +4,6 @@
 
 struct DogObject;
 
-void UpdateDogState1128(struct DogObject *dog);
-void UpdateDogState1129(struct DogObject *dog);
-BOOL IsDogInState1088(struct DogObject *dog);
+void UpdateDogBrushEarDragLeft(struct DogObject *dog);
+void UpdateDogBrushTail(struct DogObject *dog);
+BOOL IsDogInBathWaitE(struct DogObject *dog);

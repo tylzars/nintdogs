@@ -2,4 +2,4 @@
 
 struct DogObject;
 
-void UpdateDogState1084(struct DogObject *dog);
+void UpdateDogCarryTrophyToSpot(struct DogObject *dog);

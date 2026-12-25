@@ -156,7 +156,7 @@ BOOL UpdateDogBrushFace(struct DogObject *dog, s32 anim3Range, s32 pickRange, s3
     return isFaceSet;
 }
 
-void UpdateDogState1105(struct DogObject *dog) {
+void UpdateDogBrushSitA(struct DogObject *dog) {
 
     GetTouchTargetPos(gDogFieldControl, &dog->mLookTargetPos);
     if ((gFieldControl->mTouch.mFlags & 1) == 0) {
@@ -178,7 +178,7 @@ void UpdateDogState1105(struct DogObject *dog) {
     SetDogStateByHeldItem(dog, 1);
 }
 
-void UpdateDogState1106(struct DogObject *dog) {
+void UpdateDogBrushSitLeftB(struct DogObject *dog) {
 
     GetTouchTargetPos(gDogFieldControl, &dog->mLookTargetPos);
     if ((gFieldControl->mTouch.mFlags & 1) == 0) {
@@ -200,7 +200,7 @@ void UpdateDogState1106(struct DogObject *dog) {
     SetDogStateByHeldItem(dog, 2);
 }
 
-void UpdateDogState1107(struct DogObject *dog) {
+void UpdateDogBrushSitRightB(struct DogObject *dog) {
 
     GetTouchTargetPos(gDogFieldControl, &dog->mLookTargetPos);
     if ((gFieldControl->mTouch.mFlags & 1) == 0) {
@@ -222,42 +222,42 @@ void UpdateDogState1107(struct DogObject *dog) {
     SetDogStateByHeldItem(dog, 3);
 }
 
-void UpdateDogState1108(struct DogObject *dog) {
+void UpdateDogBrushSitToSitLeft(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogState(dog, 0x452);
 }
 
-void UpdateDogState1109(struct DogObject *dog) {
+void UpdateDogBrushSitToSitRight(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogState(dog, 0x453);
 }
 
-void UpdateDogState1110(struct DogObject *dog) {
+void UpdateDogBrushSitLeftToSit(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogState(dog, 0x451);
 }
 
-void UpdateDogState1111(struct DogObject *dog) {
+void UpdateDogBrushSitRightToSit(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogState(dog, 0x451);
 }
 
-void UpdateDogState1112(struct DogObject *dog) {
+void UpdateDogBrushAfterAimAlSitBl(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogState(dog, 0x451);
 }
 
-void UpdateDogState1113(struct DogObject *dog) {
+void UpdateDogBrushAfterAimSitLeftPaw(struct DogObject *dog) {
     dog->mLookTargetPos = dog->mTouchPoints[2];
     if (!IsDogAnimAtEnd(dog)) {
         return;
@@ -265,21 +265,21 @@ void UpdateDogState1113(struct DogObject *dog) {
     SetDogState(dog, 0x451);
 }
 
-void UpdateDogState1114(struct DogObject *dog) {
+void UpdateDogBrushSitRightBll(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogState(dog, 0x453);
 }
 
-void UpdateDogState1115(struct DogObject *dog) {
+void UpdateDogBrushAfterAimToSitLeftC(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogState(dog, 0x45c);
 }
 
-void UpdateDogState1116(struct DogObject *dog) {
+void UpdateDogBrushSitLeftC(struct DogObject *dog) {
 
     if (dog->mStateFrames <= 0x3c) {
         return;

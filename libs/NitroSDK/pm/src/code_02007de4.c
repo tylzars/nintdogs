@@ -1959,7 +1959,7 @@ void UpdateDogTrickSlipEnd(struct DogObject *dog) {
     PickDogConditionState(dog);
 }
 
-void UpdateDogState1131(struct DogObject *dog) {
+void UpdateDogPickSpot(struct DogObject *dog) {
     s16 i;
 
     for (i = 0; i < gMapToolData->mEntryGroups[11].mCount; i++) {
@@ -1971,7 +1971,7 @@ void UpdateDogState1131(struct DogObject *dog) {
         }
     }
     if (GetDogTargetSpot(dog) != NULL) {
-        PickDogState1136To1139(dog);
+        PickDogAtSpotState(dog);
         return;
     }
     SetDogRoamState(dog);
@@ -1983,7 +1983,7 @@ static inline void ClearDogTrick40Or41_inline(struct DogObject *dog) {
     }
 }
 
-void UpdateDogState1132To1135(struct DogObject *dog) {
+void UpdateDogGoToSpot(struct DogObject *dog) {
     struct MapToolEntry *targetObject;
     s32 touchedIndex;
     struct DogObject *otherDog;
@@ -2031,7 +2031,7 @@ void UpdateDogState1132To1135(struct DogObject *dog) {
         return;
     }
     if (dog->mMoveState == 0) {
-        PickDogState1136To1139(dog);
+        PickDogAtSpotState(dog);
         return;
     }
     if (dog->mStateFrames <= 0x190) {
@@ -2041,23 +2041,23 @@ void UpdateDogState1132To1135(struct DogObject *dog) {
     PickDogConditionState(dog);
 }
 
-void UpdateDogState1132(struct DogObject *dog) {
-    UpdateDogState1132To1135(dog);
+void UpdateDogWalkToSpot(struct DogObject *dog) {
+    UpdateDogGoToSpot(dog);
 }
 
-void UpdateDogState1133(struct DogObject *dog) {
-    UpdateDogState1132To1135(dog);
+void UpdateDogTrotToSpot(struct DogObject *dog) {
+    UpdateDogGoToSpot(dog);
 }
 
-void UpdateDogState1134(struct DogObject *dog) {
-    UpdateDogState1132To1135(dog);
+void UpdateDogRunToSpot(struct DogObject *dog) {
+    UpdateDogGoToSpot(dog);
 }
 
-void UpdateDogState1135(struct DogObject *dog) {
-    UpdateDogState1132To1135(dog);
+void UpdateDogRunToSpotForSize(struct DogObject *dog) {
+    UpdateDogGoToSpot(dog);
 }
 
-void UpdateDogState1136To1142(struct DogObject *dog, BOOL mayStartState, BOOL mayDropTarget) {
+void UpdateDogAtSpot(struct DogObject *dog, BOOL mayStartState, BOOL mayDropTarget) {
     UpdateDogTarget(dog, FALSE);
     if (TryStartDogAction(dog, 0, TRUE)) {
         return;
@@ -2069,7 +2069,7 @@ void UpdateDogState1136To1142(struct DogObject *dog, BOOL mayStartState, BOOL ma
         return;
     }
     if (mayStartState && dog->mStateFrames > 0x3c) {
-        PickDogState1136To1139(dog);
+        PickDogAtSpotState(dog);
         return;
     }
     if (!mayDropTarget) {
@@ -2082,15 +2082,15 @@ void UpdateDogState1136To1142(struct DogObject *dog, BOOL mayStartState, BOOL ma
     PickDogConditionState(dog);
 }
 
-void UpdateDogState1136(struct DogObject *dog) {
-    UpdateDogState1136To1142(dog, PickRandomBelow_inline(0xc8) == 0, PickRandomBelow_inline(0xc8) == 0);
+void UpdateDogSmellSpotA(struct DogObject *dog) {
+    UpdateDogAtSpot(dog, PickRandomBelow_inline(0xc8) == 0, PickRandomBelow_inline(0xc8) == 0);
 }
 
-void UpdateDogState1137(struct DogObject *dog) {
-    UpdateDogState1136To1142(dog, PickRandomBelow_inline(0xc8) == 0, PickRandomBelow_inline(0xc8) == 0);
+void UpdateDogWaitAtSpot(struct DogObject *dog) {
+    UpdateDogAtSpot(dog, PickRandomBelow_inline(0xc8) == 0, PickRandomBelow_inline(0xc8) == 0);
 }
 
-void UpdateDogState1138(struct DogObject *dog) {
+void UpdateDogSmellSpotB(struct DogObject *dog) {
     BOOL pushed;
 
     pushed = FALSE;
@@ -2098,23 +2098,22 @@ void UpdateDogState1138(struct DogObject *dog) {
         AddDogFrontVelocityBetweenFrames(dog, 0x74, 0x87, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x81))) {
         pushed = TRUE;
     }
-    UpdateDogState1136To1142(dog, !pushed && PickRandomBelow_inline(0xc8) == 0,
-                             !pushed && PickRandomBelow_inline(0xc8) == 0);
+    UpdateDogAtSpot(dog, !pushed && PickRandomBelow_inline(0xc8) == 0, !pushed && PickRandomBelow_inline(0xc8) == 0);
 }
 
-void UpdateDogState1139(struct DogObject *dog) {
-    UpdateDogState1136To1142(dog, PickRandomBelow_inline(0xc8) == 0, PickRandomBelow_inline(0xc8) == 0);
+void UpdateDogDigAtSpot(struct DogObject *dog) {
+    UpdateDogAtSpot(dog, PickRandomBelow_inline(0xc8) == 0, PickRandomBelow_inline(0xc8) == 0);
 }
 
-void UpdateDogState1140(struct DogObject *dog) {
-    UpdateDogState1136To1142(dog, PickRandomBelow_inline(0xc8) == 0, PickRandomBelow_inline(0xc8) == 0);
+void UpdateDogMouthBowAAtSpot(struct DogObject *dog) {
+    UpdateDogAtSpot(dog, PickRandomBelow_inline(0xc8) == 0, PickRandomBelow_inline(0xc8) == 0);
 }
 
-void UpdateDogState1141(struct DogObject *dog) {
-    UpdateDogState1136To1142(dog, PickRandomBelow_inline(0xc8) == 0, PickRandomBelow_inline(0xc8) == 0);
+void UpdateDogMouthBowBAtSpot(struct DogObject *dog) {
+    UpdateDogAtSpot(dog, PickRandomBelow_inline(0xc8) == 0, PickRandomBelow_inline(0xc8) == 0);
 }
 
-void UpdateDogState1142(struct DogObject *dog) {
+void UpdateDogBackAwayFromSpotThreaten(struct DogObject *dog) {
     s32 distanceSquared;
 
     SetDogFaceTargetAhead(dog);
@@ -2132,10 +2131,10 @@ void UpdateDogState1142(struct DogObject *dog) {
             dog->mStep = 1;
         }
     }
-    UpdateDogState1136To1142(dog, FALSE, dog->mStep);
+    UpdateDogAtSpot(dog, FALSE, dog->mStep);
 }
 
-void UpdateDogState1143(struct DogObject *dog) {
+void UpdateDogRoamWalkOnly(struct DogObject *dog) {
     struct DogManager *managerX;
     s32 seedX;
     s16 randomX;
@@ -2162,7 +2161,7 @@ void UpdateDogState1143(struct DogObject *dog) {
     SetDogSubPoseActionState(dog, 0);
 }
 
-void UpdateDogState1144(struct DogObject *dog) {
+void UpdateDogBringRunOut(struct DogObject *dog) {
     BOOL isPathDone;
     struct MapToolEntry *entry;
     struct MapToolData *mapData;
@@ -2231,7 +2230,7 @@ void UpdateDogState1144(struct DogObject *dog) {
     StartBroughtItemTimer(dog->mDogIndex);
 }
 
-void UpdateDogState1145(struct DogObject *dog) {
+void UpdateDogBringRunIn(struct DogObject *dog) {
     BOOL isPathDone;
     struct MapToolEntry *entry;
     struct MapToolData *mapData;
@@ -2310,7 +2309,7 @@ void UpdateDogState1145(struct DogObject *dog) {
     SetDogRoamState(dog);
 }
 
-void UpdateDogState1146(struct DogObject *dog) {
+void UpdateDogBringAway(struct DogObject *dog) {
     if (dog->mAction != 0x6f && !IsDogDoingTrick(dog, 0x4d)) {
         ClearDogAction(dog);
     }
@@ -2407,7 +2406,7 @@ s32 MoveDogTowardCamera(struct DogObject *dog) {
     return UpdateDogWalkToTarget(dog, 0x300);
 }
 
-void UpdateDogState1147(struct DogObject *dog) {
+void UpdateDogBringCarry(struct DogObject *dog) {
     s32 distanceSquared;
 
     distanceSquared = MoveDogTowardCamera(dog);
@@ -2426,7 +2425,7 @@ void UpdateDogState1147(struct DogObject *dog) {
     SetDogState(dog, 0x47c);
 }
 
-void UpdateDogState1148(struct DogObject *dog) {
+void UpdateDogBringArrive(struct DogObject *dog) {
     if (dog->mAction != 0x6f && !IsDogDoingTrick(dog, 0x46) && !IsDogDoingTrick(dog, 0x4d)) {
         ClearDogAction(dog);
     }
@@ -2436,7 +2435,7 @@ void UpdateDogState1148(struct DogObject *dog) {
     }
 }
 
-void UpdateDogState1149(struct DogObject *dog) {
+void UpdateDogBringWait(struct DogObject *dog) {
     s32 step;
     u16 roll;
 
@@ -2477,7 +2476,7 @@ void UpdateDogState1149(struct DogObject *dog) {
     ClearDogAction(dog);
 }
 
-void UpdateDogState1150(struct DogObject *dog) {
+void UpdateDogBringEnd(struct DogObject *dog) {
     u8 *dogFlags;
 
     if (!IsDogAnimAtEnd(dog)) {
@@ -2498,7 +2497,7 @@ void UpdateDogState1150(struct DogObject *dog) {
     PickDogConditionStateForMode(dog);
 }
 
-void UpdateDogState1151(struct DogObject *dog) {
+void UpdateDogHotelSelect(struct DogObject *dog) {
     Vec3 cameraBack;
 
     switch (dog->mStep) {

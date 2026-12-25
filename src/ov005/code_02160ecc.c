@@ -152,7 +152,7 @@ void UpdateBath(void) {
         foam = foamWork->mFoam[foamPart];
         foamTotal += foam;
     }
-    if (IsDogInState1088(dog)) {
+    if (IsDogInBathWaitE(dog)) {
         gBath->mState1088Frames++;
     } else {
         gBath->mState1088Frames = 0;

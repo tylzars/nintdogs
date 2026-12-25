@@ -7,7 +7,7 @@
 #include "ov004/code_021643d4.h"
 #include "ov004/code_0216ae44.h"
 
-void UpdateDogState1159(struct DogObject *dog) {
+void UpdateDogWalkPoopRightEndB(struct DogObject *dog) {
     s32 moveScale;
     s32 moveScale2;
     u16 coin;
@@ -41,7 +41,7 @@ void UpdateDogState1159(struct DogObject *dog) {
     }
 }
 
-void UpdateDogState1160(struct DogObject *dog) {
+void UpdateDogWalkPoopEndA(struct DogObject *dog) {
     u16 coin;
 
     dog->mEventValue = 0;
@@ -69,7 +69,7 @@ void UpdateDogState1160(struct DogObject *dog) {
     }
 }
 
-void UpdateDogState1161(struct DogObject *dog) {
+void UpdateDogWalkPoopStartD(struct DogObject *dog) {
     dog->mEventValue = 0;
     dog->mPos.x -= dog->mEventValue;
     dog->mAimPoints[0].x -= dog->mEventValue;
@@ -85,7 +85,7 @@ void UpdateDogState1161(struct DogObject *dog) {
     SetDogState(dog, 0x48a);
 }
 
-void UpdateDogState1162(struct DogObject *dog) {
+void UpdateDogWalkPoopD(struct DogObject *dog) {
     s32 pendingAction;
 
     dog->mEventValue = 0;
@@ -122,7 +122,7 @@ void UpdateDogState1162(struct DogObject *dog) {
     SetDogState(dog, 0x48b);
 }
 
-void UpdateDogState1163(struct DogObject *dog) {
+void UpdateDogWalkPoopEndD(struct DogObject *dog) {
     u16 coin;
 
     dog->mEventValue = 0;
@@ -150,7 +150,7 @@ void UpdateDogState1163(struct DogObject *dog) {
     }
 }
 
-void UpdateDogState1164(struct DogObject *dog) {
+void UpdateDogWalkSmellAround(struct DogObject *dog) {
     s32 step;
     s32 distanceSquared;
     s32 size;

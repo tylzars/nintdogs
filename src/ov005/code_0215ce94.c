@@ -5,21 +5,21 @@
 #include "ov005/code_02164b18.h"
 #include "code_020a54c0.h"
 
-void UpdateDogState1117(struct DogObject *dog) {
+void UpdateDogBrushSitLeftCToSitLeft(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogState(dog, 0x452);
 }
 
-void UpdateDogState1118(struct DogObject *dog) {
+void UpdateDogBrushSitRightToSitRightD(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogState(dog, 0x45f);
 }
 
-void UpdateDogState1119(struct DogObject *dog) {
+void UpdateDogBrushSitRightD(struct DogObject *dog) {
 
     if (dog->mStateFrames <= 0x3c) {
         return;
@@ -30,21 +30,21 @@ void UpdateDogState1119(struct DogObject *dog) {
     SetDogState(dog, 0x460);
 }
 
-void UpdateDogState1120(struct DogObject *dog) {
+void UpdateDogBrushSitRightDToSitRight(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogState(dog, 0x453);
 }
 
-void UpdateDogState1121(struct DogObject *dog) {
+void UpdateDogBrushSitRightToSitRightE(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogState(dog, 0x462);
 }
 
-void UpdateDogState1122(struct DogObject *dog) {
+void UpdateDogBrushSitRightE(struct DogObject *dog) {
 
     UpdateDogRandomParticle(dog);
     if (dog->mStateFrames <= 0x3c) {
@@ -56,14 +56,14 @@ void UpdateDogState1122(struct DogObject *dog) {
     SetDogState(dog, 0x463);
 }
 
-void UpdateDogState1123(struct DogObject *dog) {
+void UpdateDogBrushSitRightEToSitRight(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogState(dog, 0x453);
 }
 
-void UpdateDogState1126(struct DogObject *dog) {
+void UpdateDogBrushHead(struct DogObject *dog) {
     s32 touchX;
     s32 size;
     s32 touchY;
@@ -117,7 +117,7 @@ void UpdateDogState1126(struct DogObject *dog) {
     SetDogStateByHeldItem(dog, 1);
 }
 
-void UpdateDogState1127(struct DogObject *dog) {
+void UpdateDogBrushBody(struct DogObject *dog) {
     s32 moveX;
     s32 moveY;
     struct FieldControl *touchInput;
@@ -202,7 +202,7 @@ void UpdateDogState1127(struct DogObject *dog) {
     SetDogStateByHeldItem(dog, 1);
 }
 
-void UpdateDogState1124(struct DogObject *dog) {
+void UpdateDogBrushSitAHeadShake(struct DogObject *dog) {
     s32 touchBits;
     BOOL timedOut;
 
@@ -221,7 +221,7 @@ void UpdateDogState1124(struct DogObject *dog) {
     SetDogState(dog, 0x451);
 }
 
-void UpdateDogState1125(struct DogObject *dog) {
+void UpdateDogBrushSitAFungOrUp(struct DogObject *dog) {
     BOOL animEnded;
 
     animEnded = IsDogAnimAtEnd(dog);
@@ -238,7 +238,7 @@ void UpdateDogState1125(struct DogObject *dog) {
     SetDogState(dog, 0x451);
 }
 
-void UpdateDogState1130(struct DogObject *dog) {
+void UpdateDogBrushAimLeftPaw(struct DogObject *dog) {
     BOOL animSet;
     s32 step;
     struct FieldControl *touchInput;
@@ -286,7 +286,7 @@ void UpdateDogState1130(struct DogObject *dog) {
                 SetVec3_inline(&cameraFront, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
                                NNS_G3dGlb.mCameraMtx.mRows[2].z);
                 ComputeLinePlanePoint(&planePoint, cameraCopy, &itemPos, &jointPosA, &cameraFront);
-                if (IsNearState1130Line(dog, &jointPosB, &itemPos, &planePoint, 0x2008)) {
+                if (IsNearBrushLine(dog, &jointPosB, &itemPos, &planePoint, 0x2008)) {
                     VEC_Subtract(&planePoint, &jointPosA, &toItem);
                     size = GetDogScale(dog);
                     maxX = MUL_FIXED12_ROUNDED(size, -0x200);

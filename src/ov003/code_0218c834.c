@@ -1787,7 +1787,7 @@ void UpdateDogItemWaitDownD(struct DogObject *dog) {
     UpdateDogItemWaitDownState_inline(dog);
 }
 
-static inline BOOL TryGiveUpDogItem1078_inline(struct DogObject *dog, struct ItemObject *item) {
+static inline BOOL TryGiveUpDogRopeItem_inline(struct DogObject *dog, struct ItemObject *item) {
     if (gFieldSetup->mMode == 0x8003) {
         return FALSE;
     }
@@ -1852,7 +1852,7 @@ void UpdateDogTugWithPartnerThreaten(struct DogObject *dog) {
     PlayDogSoundLoop(&dog->mSound, 0x27);
     TryStartDogAction(dog, 0, TRUE);
     dog->mStateCounter++;
-    if (TryGiveUpDogItem1078_inline(dog, item)) {
+    if (TryGiveUpDogRopeItem_inline(dog, item)) {
         dog->mPendingEventKind = 0;
         SetDogPartnerIndex(dog, -1);
         return;
@@ -1920,7 +1920,7 @@ void UpdateDogTugWithPartnerMoveState(struct DogObject *dog) {
         AddDogFrontVelocityBetweenFrames(dog, 5, 0x11, MUL_FIXED12_ROUNDED(bodySize, -0x276));
     }
     dog->mStateCounter++;
-    if (TryGiveUpDogItem1078_inline(dog, item)) {
+    if (TryGiveUpDogRopeItem_inline(dog, item)) {
         dog->mPendingEventKind = 0;
         SetDogPartnerIndex(dog, -1);
         return;
@@ -3813,7 +3813,7 @@ void UpdateDogBowlState(struct DogObject *dog, const s16 *eventFrames, BOOL altD
         }
     }
     (dog->mStateCounter)++;
-    if (TryGiveUpDogItem1078_inline(dog, item)) {
+    if (TryGiveUpDogRopeItem_inline(dog, item)) {
         return;
     }
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
@@ -3863,7 +3863,7 @@ void UpdateDogBowlTouchedSitDown(struct DogObject *dog) {
         dog->mLookTargetPos = item->mMotion.mPos;
     }
     (dog->mStateCounter)++;
-    if (TryGiveUpDogItem1078_inline(dog, item)) {
+    if (TryGiveUpDogRopeItem_inline(dog, item)) {
         return;
     }
     if (!IsDogAnimAtEnd(dog)) {
@@ -3919,7 +3919,7 @@ void UpdateDogTouchedAtBowlState(struct DogObject *dog) {
         dog->mStep = 0;
     }
     dog->mStateCounter++;
-    if (TryGiveUpDogItem1078_inline(dog, item)) {
+    if (TryGiveUpDogRopeItem_inline(dog, item)) {
         return;
     }
     if (dog->mStep > 0x14) {
@@ -4074,7 +4074,7 @@ void UpdateDogCatchBringRun(struct DogObject *dog) {
     }
     UpdateDogLookTarget(dog);
     (dog->mStateCounter)++;
-    if (TryGiveUpDogItem1078_inline(dog, item)) {
+    if (TryGiveUpDogRopeItem_inline(dog, item)) {
         return;
     }
     holderIndex = item->mStatus.mHolderIndex;
@@ -4166,7 +4166,7 @@ void UpdateDogRopeItemState(struct DogObject *dog, BOOL skipsEvent33, s32 waitAn
         dog->mPendingEventKind = 0;
     }
     dog->mStateCounter++;
-    if (TryGiveUpDogItem1078_inline(dog, item)) {
+    if (TryGiveUpDogRopeItem_inline(dog, item)) {
         RemoveDogFromFrontRow(dog);
         return;
     }
@@ -4187,14 +4187,14 @@ void UpdateDogRopeItemState(struct DogObject *dog, BOOL skipsEvent33, s32 waitAn
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    StartRandomDogState1066(dog);
+    StartRandomDogRopeItemRunHop(dog);
 }
 
-void UpdateDogState1066(struct DogObject *dog) {
+void UpdateDogRopeItemRunHopRight(struct DogObject *dog) {
     UpdateDogRopeItemState(dog, FALSE, 0x171);
 }
 
-void UpdateDogState1067(struct DogObject *dog) {
+void UpdateDogRopeItemRunHopLeft(struct DogObject *dog) {
     UpdateDogRopeItemState(dog, FALSE, 0x172);
 }
 
@@ -4217,7 +4217,7 @@ static inline BOOL IsDogStillQueued_inline(struct DogObject *dog) {
     return FALSE;
 }
 
-void UpdateDogState1068(struct DogObject *dog) {
+void UpdateDogRopeItemJumpA(struct DogObject *dog) {
     s32 velocityX;
     s32 factor;
     s32 velocityZ;
@@ -4232,7 +4232,7 @@ void UpdateDogState1068(struct DogObject *dog) {
     UpdateDogRopeItemState(dog, FALSE, -1);
 }
 
-void UpdateDogState1069(struct DogObject *dog) {
+void UpdateDogRopeItemHopH(struct DogObject *dog) {
     s32 velocityX;
     s32 factor;
     s32 velocityZ;
@@ -4247,19 +4247,19 @@ void UpdateDogState1069(struct DogObject *dog) {
     UpdateDogRopeItemState(dog, FALSE, -1);
 }
 
-void UpdateDogState1070(struct DogObject *dog) {
+void UpdateDogRopeItemHopA(struct DogObject *dog) {
     UpdateDogRopeItemState(dog, FALSE, -1);
 }
 
-void UpdateDogState1071(struct DogObject *dog) {
+void UpdateDogRopeItemHopSide(struct DogObject *dog) {
     UpdateDogRopeItemState(dog, FALSE, -1);
 }
 
-void UpdateDogState1072(struct DogObject *dog) {
+void UpdateDogRopeItemCrawlStart(struct DogObject *dog) {
     UpdateDogRopeItemState(dog, FALSE, -1);
 }
 
-void UpdateDogState1073(struct DogObject *dog) {
+void UpdateDogRopeItemSlipA(struct DogObject *dog) {
     if (dog->mPendingEventKind == 0x20) {
         dog->mPendingEventKind = 0;
     }
@@ -4277,7 +4277,7 @@ void UpdateDogState1073(struct DogObject *dog) {
     SetDogState(dog, 0x433);
 }
 
-void UpdateDogState1074(struct DogObject *dog) {
+void UpdateDogRopeItemSlipB(struct DogObject *dog) {
     if (dog->mPendingEventKind == 0x20) {
         dog->mPendingEventKind = 0;
     }
@@ -4295,7 +4295,7 @@ void UpdateDogState1074(struct DogObject *dog) {
     SetDogState(dog, 0x433);
 }
 
-void UpdateDogState1075(struct DogObject *dog) {
+void UpdateDogRopeItemSlipEnd(struct DogObject *dog) {
     if (dog->mPendingEventKind == 0x20) {
         dog->mPendingEventKind = 0;
     }
@@ -4305,15 +4305,15 @@ void UpdateDogState1075(struct DogObject *dog) {
     SetDogState(dog, 0x436);
 }
 
-void UpdateDogState1076(struct DogObject *dog) {
+void UpdateDogRopeItemStepLeft(struct DogObject *dog) {
     UpdateDogRopeItemState(dog, TRUE, 0x171);
 }
 
-void UpdateDogState1077(struct DogObject *dog) {
+void UpdateDogRopeItemStepRight(struct DogObject *dog) {
     UpdateDogRopeItemState(dog, TRUE, 0x172);
 }
 
-void UpdateDogState1078(struct DogObject *dog) {
+void UpdateDogRopeItemRunToCamera(struct DogObject *dog) {
     struct ItemObject *item;
     s32 distanceSquared;
     Vec3 *moveTarget;
@@ -4358,16 +4358,16 @@ void UpdateDogState1078(struct DogObject *dog) {
         dog->mPendingEventKind = 0;
     }
     dog->mStateCounter++;
-    if (TryGiveUpDogItem1078_inline(dog, item)) {
+    if (TryGiveUpDogRopeItem_inline(dog, item)) {
         return;
     }
     if (distanceSquared >= GetDogBodySize(dog) * 0xa) {
         return;
     }
-    StartRandomDogState1066(dog);
+    StartRandomDogRopeItemRunHop(dog);
 }
 
-void UpdateDogState1079(struct DogObject *dog) {
+void UpdateDogPianoSitDown(struct DogObject *dog) {
     struct ItemObject *item;
 
     item = GetDogTargetItem(dog);
@@ -4386,7 +4386,7 @@ void UpdateDogState1079(struct DogObject *dog) {
     SetDogState(dog, 0x438);
 }
 
-void UpdateDogState1080(struct DogObject *dog) {
+void UpdateDogSitSingNotes(struct DogObject *dog) {
     s32 animId;
     s32 timer;
     s32 roll;
@@ -4491,7 +4491,7 @@ void UpdateDogState1080(struct DogObject *dog) {
     SetDogState(dog, 0x4d);
 }
 
-void UpdateDogJoinQueueState(struct DogObject *dog) {
+void UpdateDogJoinQueue(struct DogObject *dog) {
     s32 queuePos;
     s32 dogIndex;
     s32 aheadPos;
@@ -4512,7 +4512,7 @@ void UpdateDogJoinQueueState(struct DogObject *dog) {
     SetDogState(dog, 0x43b);
 }
 
-void UpdateDogLeadQueueState(struct DogObject *dog) {
+void UpdateDogLeadQueue(struct DogObject *dog) {
     struct MapToolEntry *entry;
     struct MapToolData *mapData;
     struct MapToolPath *path;
@@ -4554,7 +4554,7 @@ void UpdateDogLeadQueueState(struct DogObject *dog) {
     SetDogRoamState(dog);
 }
 
-void UpdateDogFollowQueueState(struct DogObject *dog) {
+void UpdateDogFollowQueue(struct DogObject *dog) {
     struct DogObject *targetDog;
     Vec3 frontAxis;
     struct DogGaitLevels gaitLevels;

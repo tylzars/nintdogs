@@ -29,7 +29,7 @@ s32 CollideItem(struct ItemObject *item, s32 radius, void *halfExtents, void *fa
         for (i = 0; i < 3; i++) {
             dog = GetDogObject(i);
             holderIndex = item->mStatus.mHolderIndex;
-            if (dog != NULL && i != holderIndex && !IsDogIkakuState(dog)) {
+            if (dog != NULL && i != holderIndex && !IsDogThreatenState(dog)) {
                 if (PushOutOfDogBody(dog, &item->mMotion.mPos, radius, pushPtr)) {
                     item->mContactFlags |= 1 << (i + 3);
                     touched = TRUE;

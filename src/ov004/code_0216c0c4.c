@@ -225,25 +225,25 @@ void UpdateCollar(struct CollarObject *collar) {
     UpdateModelAnims(collar);
 }
 
-void EnterDogState1152(struct DogObject *dog) {
+void EnterDogWalkPoopLeftStartB(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x12c;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState1153(struct DogObject *dog) {
+void EnterDogWalkPoopRightStartB(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x12d;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState1154(struct DogObject *dog) {
+void EnterDogWalkPoopStartA(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x132;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState1155(struct DogObject *dog) {
+void EnterDogWalkPoopLeftB(struct DogObject *dog) {
 
     dog->mNextAnimIds[0] = 0x12e;
     SetDogTurnMotion(dog);
@@ -251,7 +251,7 @@ void EnterDogState1155(struct DogObject *dog) {
     dog->mStateValue2 = PickRandomBelow_inline(0x65) + 0x64;
 }
 
-void EnterDogState1156(struct DogObject *dog) {
+void EnterDogWalkPoopRightB(struct DogObject *dog) {
 
     dog->mNextAnimIds[0] = 0x12f;
     SetDogTurnMotion(dog);

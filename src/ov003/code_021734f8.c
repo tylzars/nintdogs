@@ -351,7 +351,7 @@ void UpdateDogSubPoseWaitState(struct DogObject *dog, s32 subPose, s32 fallbackS
         case 0:
         case 1:
         case 2:
-            RetryRefusedDogAction(dog);
+            RetryRefuseDownDogAction(dog);
         case 3:
             if (dog->mConditionKind != 2) {
                 longWaitKind = dog->mCurrentKind;
@@ -847,7 +847,7 @@ void UpdateDogAttendSleepRightBToStand(struct DogObject *dog) {
 }
 
 void UpdateDogAttendBellyUpLeftToStand(struct DogObject *dog) {
-    DriveDogSideForAomStB(dog, 1);
+    DriveDogSideForBellyUpStB(dog, 1);
     UpdateDogAnimEndState_inline(dog);
 }
 
@@ -882,7 +882,7 @@ static inline void PickDogWeightedState_inline(struct DogObject *dog) {
 void UpdateDogAttendBellyUpRightToStand(struct DogObject *dog) {
     struct ItemObject *heldItem;
 
-    DriveDogSideForAomStB(dog, -1);
+    DriveDogSideForBellyUpStB(dog, -1);
     dog->mLookTargetPos = gFieldControl->mCamera->mCamera.mPos;
     if (TryDogHeldItemEvent(dog)) {
         return;

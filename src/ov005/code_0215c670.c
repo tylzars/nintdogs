@@ -4,7 +4,7 @@
 #include "ov005/code_02164b18.h"
 #include "code_020a54c0.h"
 
-static inline BOOL IsState1128BrushItem_inline(struct ItemObject *item) {
+static inline BOOL IsBrushItem_inline(struct ItemObject *item) {
     if (item != NULL && item->mStatus.mCategory == 8) {
         return TRUE;
     }
@@ -20,7 +20,7 @@ static inline BOOL GetBrushTipLine_inline(Vec3 *lineStart, Vec3 *lineEnd) {
     control = gFieldControl;
     itemIndex = control->mItemIndex;
     item = GetItemOrNull_inline(itemIndex);
-    if (IsState1128BrushItem_inline(item) && (control->mTouch.mFlags & 1) != 0) {
+    if (IsBrushItem_inline(item) && (control->mTouch.mFlags & 1) != 0) {
         item = GetItemOrNull_inline(itemIndex);
         if (item != NULL && GetBrushTipPos(item, lineStart)) {
             SetVec3_inline(&cameraFront, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
@@ -47,11 +47,11 @@ static inline s32 SumStylusMove_inline(struct FieldControl *control) {
     return moveX + moveY;
 }
 
-static inline s32 MulState1128_inline(s32 left, s32 right) {
+static inline s32 MulBrushLookOffset_inline(s32 left, s32 right) {
     return left * right;
 }
 
-void UpdateDogState1128(struct DogObject *dog) {
+void UpdateDogBrushEarDragLeft(struct DogObject *dog) {
     BOOL isBrushed;
     s32 scale;
     s32 scale2;
@@ -106,10 +106,10 @@ void UpdateDogState1128(struct DogObject *dog) {
                    NNS_G3dGlb.mCameraMtx.mRows[2].z);
     control = gFieldControl;
     stylusX = control->mTouchOffsetX;
-    AddScaledVec3(MulState1128_inline(GetDogScale(dog), stylusX - 0x3c >> 3), &cameraFront, &dog->mPos,
+    AddScaledVec3(MulBrushLookOffset_inline(GetDogScale(dog), stylusX - 0x3c >> 3), &cameraFront, &dog->mPos,
                   &dog->mLookTargetPos);
     stylusY = gFieldControl->mTouchOffsetY;
-    AddScaledVec3(MulState1128_inline(GetDogScale(dog), 0xa - stylusY >> 3), &cameraSide, &dog->mLookTargetPos,
+    AddScaledVec3(MulBrushLookOffset_inline(GetDogScale(dog), 0xa - stylusY >> 3), &cameraSide, &dog->mLookTargetPos,
                   &dog->mLookTargetPos);
     control2 = gFieldControl;
     if ((control2->mTouch.mFlags & 1) != 0) {
@@ -160,7 +160,7 @@ void UpdateDogState1128(struct DogObject *dog) {
     }
 }
 
-void UpdateDogState1129(struct DogObject *dog) {
+void UpdateDogBrushTail(struct DogObject *dog) {
     s32 scale;
     s32 scale2;
     s32 scaleSquared;
@@ -220,6 +220,6 @@ void UpdateDogState1129(struct DogObject *dog) {
     SetDogState(dog, 0x453);
 }
 
-BOOL IsDogInState1088(struct DogObject *dog) {
+BOOL IsDogInBathWaitE(struct DogObject *dog) {
     return dog->mState == 0x440;
 }

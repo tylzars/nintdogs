@@ -21,7 +21,7 @@ void UpdateDogStandToUntouchedLieRight(struct DogObject *dog) {
 }
 
 void UpdateDogStandToUntouchedBellyUpLeft(struct DogObject *dog) {
-    DriveDogFrontAndSideForAomStD(dog, -1);
+    DriveDogFrontAndSideForBellyUpStD(dog, -1);
     UpdateDogBodyTouchCursor(dog);
     TurnDogWideRightOfCamera(dog);
     if (!IsDogAnimAtEnd(dog)) {
@@ -31,7 +31,7 @@ void UpdateDogStandToUntouchedBellyUpLeft(struct DogObject *dog) {
 }
 
 void UpdateDogStandToUntouchedBellyUpRight(struct DogObject *dog) {
-    DriveDogFrontAndSideForAomStD(dog, 1);
+    DriveDogFrontAndSideForBellyUpStD(dog, 1);
     UpdateDogBodyTouchCursor(dog);
     TurnDogWideLeftOfCamera(dog);
     if (!IsDogAnimAtEnd(dog)) {

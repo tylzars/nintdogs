@@ -12,7 +12,7 @@
 #include "code_020a60fc.h"
 #include "code_020748c0.h"
 
-void UpdateDogState1085(struct DogObject *dog) {
+void UpdateDogBathWaitA(struct DogObject *dog) {
     s32 itemIndex;
     struct ItemObject *item;
     BOOL isShower;
@@ -48,7 +48,7 @@ void UpdateDogState1085(struct DogObject *dog) {
     }
 }
 
-void UpdateDogState1086(struct DogObject *dog) {
+void UpdateDogBathWaitB(struct DogObject *dog) {
     if (UpdateDogLookAndTouch(dog)) {
         return;
     }
@@ -58,7 +58,7 @@ void UpdateDogState1086(struct DogObject *dog) {
     SetDogState(dog, 0x43d);
 }
 
-void UpdateDogState1087(struct DogObject *dog) {
+void UpdateDogBathWaitC(struct DogObject *dog) {
     if (UpdateDogLookAndTouch(dog)) {
         return;
     }
@@ -68,7 +68,7 @@ void UpdateDogState1087(struct DogObject *dog) {
     SetDogState(dog, 0x43d);
 }
 
-void UpdateDogState1088(struct DogObject *dog) {
+void UpdateDogBathWaitE(struct DogObject *dog) {
     AddDogStat(dog, 5, -0x32);
     if (dog->mStateFrames <= 0x50) {
         return;
@@ -76,7 +76,7 @@ void UpdateDogState1088(struct DogObject *dog) {
     SetDogState(dog, 0x43d);
 }
 
-void UpdateDogState1089To1091(struct DogObject *dog, Vec3 *point, s32 radiusScale) {
+void UpdateDogBathTouch(struct DogObject *dog, Vec3 *point, s32 radiusScale) {
     struct FieldControl *control;
     s32 moveX;
     s32 scale;
@@ -211,7 +211,7 @@ void UpdateDogState1089To1091(struct DogObject *dog, Vec3 *point, s32 radiusScal
     SetDogState(dog, 0x440);
 }
 
-void UpdateDogState1089(struct DogObject *dog) {
+void UpdateDogBathTouchHead(struct DogObject *dog) {
     s32 sideY;
     s32 sideZ;
     Vec3 cameraPos;
@@ -234,10 +234,10 @@ void UpdateDogState1089(struct DogObject *dog) {
     } else {
         dog->mHeadTwistAngle = 0xc00;
     }
-    UpdateDogState1089To1091(dog, &dog->mHeadTopPos, 0x1004);
+    UpdateDogBathTouch(dog, &dog->mHeadTopPos, 0x1004);
 }
 
-void UpdateDogState1090(struct DogObject *dog) {
+void UpdateDogBathTouchChest(struct DogObject *dog) {
     s32 sideY;
     s32 sideZ;
     struct FieldControl *control;
@@ -292,10 +292,10 @@ void UpdateDogState1090(struct DogObject *dog) {
                 break;
         }
     }
-    UpdateDogState1089To1091(dog, &dog->mChestOffsetPos, 0x2008);
+    UpdateDogBathTouch(dog, &dog->mChestOffsetPos, 0x2008);
 }
 
-void UpdateDogState1091(struct DogObject *dog) {
+void UpdateDogBathTouchWaist(struct DogObject *dog) {
     s32 sideY;
     s32 sideZ;
     struct FieldControl *control;
@@ -360,5 +360,5 @@ void UpdateDogState1091(struct DogObject *dog) {
                 break;
         }
     }
-    UpdateDogState1089To1091(dog, dog->mWaistTailOffsetPos, 0x14d2);
+    UpdateDogBathTouch(dog, dog->mWaistTailOffsetPos, 0x14d2);
 }

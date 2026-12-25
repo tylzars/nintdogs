@@ -6912,7 +6912,7 @@ s32 GetDogBreedEarAnimId(void *dogObject) {
     }
 }
 
-BOOL IsDogIkakuState(struct DogObject *dog) {
+BOOL IsDogThreatenState(struct DogObject *dog) {
     return (u16) (s16) (dog->mState + 0xfffffc22) <= 2;
 }
 
@@ -9333,7 +9333,7 @@ BOOL PickDogTargetState(struct DogObject *dog) {
     }
 }
 
-BOOL PickDogState1136To1139(struct DogObject *dog) {
+BOOL PickDogAtSpotState(struct DogObject *dog) {
     s32 command;
     u16 roll;
 
@@ -11245,7 +11245,7 @@ BOOL ProcessDogEvent32(struct DogObject *dog) {
     }
 }
 
-BOOL StartRandomDogState1066(struct DogObject *dog) {
+BOOL StartRandomDogRopeItemRunHop(struct DogObject *dog) {
     u16 coin;
     coin = PickRandomBelow_inline(2);
     switch (coin) {
@@ -11804,7 +11804,7 @@ void RequestDelayedDogAction(struct DogObject *dog, s32 action, s32 actionArg, s
     dog->mCounters.mActionDelayTimer = delay;
 }
 
-void RetryRefusedDogAction(struct DogObject *dog) {
+void RetryRefuseDownDogAction(struct DogObject *dog) {
     if (!DoesDogAcceptAction(dog, (s16) -dog->mAction, dog->mActionVariant)) {
         return;
     }
@@ -13152,7 +13152,7 @@ void SetDogTurnMotion200Decay668(struct DogObject *dog) {
     dog->mDecayFactor = 0x668;
 }
 
-void SetDogHohukAMotion(struct DogObject *dog) {
+void SetDogCrawlAMotion(struct DogObject *dog) {
     s32 speedScale;
 
     speedScale = dog->mSaveData->mBodySize;

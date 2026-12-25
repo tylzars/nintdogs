@@ -2439,7 +2439,7 @@ void UpdateDogState1226(struct DogObject *dog) {
     }
 }
 
-void UpdateDogState1155To1157(struct DogObject *dog, s32 placeIndex) {
+void UpdateDogWalkPoop(struct DogObject *dog, s32 placeIndex) {
     s32 dogScale;
     s16 emitterScale;
     s16 i;
@@ -2493,7 +2493,7 @@ void UpdateDogState1155To1157(struct DogObject *dog, s32 placeIndex) {
     SetDogState(dog, (s16) (placeIndex + 0x486));
 }
 
-void UpdateDogState1152(struct DogObject *dog) {
+void UpdateDogWalkPoopLeftStartB(struct DogObject *dog) {
     s32 bodySize;
     s32 bodySize2;
 
@@ -2516,7 +2516,7 @@ void UpdateDogState1152(struct DogObject *dog) {
     SetDogState(dog, 0x483);
 }
 
-void UpdateDogState1153(struct DogObject *dog) {
+void UpdateDogWalkPoopRightStartB(struct DogObject *dog) {
     s32 bodySize;
     s32 bodySize2;
 
@@ -2539,7 +2539,7 @@ void UpdateDogState1153(struct DogObject *dog) {
     SetDogState(dog, 0x484);
 }
 
-void UpdateDogState1154(struct DogObject *dog) {
+void UpdateDogWalkPoopStartA(struct DogObject *dog) {
     dog->mEventValue = 0;
     dog->mPos.x -= dog->mEventValue;
     dog->mAimPoints[0].x -= dog->mEventValue;
@@ -2555,19 +2555,19 @@ void UpdateDogState1154(struct DogObject *dog) {
     SetDogState(dog, 0x485);
 }
 
-void UpdateDogState1155(struct DogObject *dog) {
-    UpdateDogState1155To1157(dog, 0);
+void UpdateDogWalkPoopLeftB(struct DogObject *dog) {
+    UpdateDogWalkPoop(dog, 0);
 }
 
-void UpdateDogState1156(struct DogObject *dog) {
-    UpdateDogState1155To1157(dog, 1);
+void UpdateDogWalkPoopRightB(struct DogObject *dog) {
+    UpdateDogWalkPoop(dog, 1);
 }
 
-void UpdateDogState1157(struct DogObject *dog) {
-    UpdateDogState1155To1157(dog, 2);
+void UpdateDogWalkPoopA(struct DogObject *dog) {
+    UpdateDogWalkPoop(dog, 2);
 }
 
-void UpdateDogState1158(struct DogObject *dog) {
+void UpdateDogWalkPoopLeftEndB(struct DogObject *dog) {
     s32 bodySize;
     s32 bodySize2;
     u16 roll;

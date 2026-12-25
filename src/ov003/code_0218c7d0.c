@@ -1,7 +1,7 @@
 #include "ov003/code_0218c7d0.h"
 #include "ov003/code_0218c834.h"
 
-void UpdateDogState1084(struct DogObject *dog) {
+void UpdateDogCarryTrophyToSpot(struct DogObject *dog) {
     if (IsDogAtBoundary(dog)) {
         SetDogMoveTargetToPos(dog);
     }

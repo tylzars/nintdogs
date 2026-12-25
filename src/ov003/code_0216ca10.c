@@ -47,7 +47,7 @@ void EnterDogCatchCrawlStart(struct DogObject *dog) {
 void EnterDogCatchCrawlA(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x150;
     dog->mLookMode = 0xa;
-    SetDogHohukAMotion(dog);
+    SetDogCrawlAMotion(dog);
     SetDogWideCollisionPriority1(dog);
 }
 

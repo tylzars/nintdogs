@@ -58,7 +58,7 @@ static inline BOOL IsState1130ItemCategory8(s32 itemIndex) {
     return FALSE;
 }
 
-static inline BOOL IsNearState1130Line(struct DogObject *dog, void *point, Vec3 *lineStart, Vec3 *lineEnd, s32 factor) {
+static inline BOOL IsNearBrushLine(struct DogObject *dog, void *point, Vec3 *lineStart, Vec3 *lineEnd, s32 factor) {
     s32 sizeA;
     s32 sizeB;
 

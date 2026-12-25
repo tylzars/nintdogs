@@ -8,15 +8,15 @@ struct CameraPosCopy {
     /* 0 */ Vec3 mPos;
 };
 
-void UpdateDogState1117(struct DogObject *dog);
-void UpdateDogState1118(struct DogObject *dog);
-void UpdateDogState1119(struct DogObject *dog);
-void UpdateDogState1120(struct DogObject *dog);
-void UpdateDogState1121(struct DogObject *dog);
-void UpdateDogState1122(struct DogObject *dog);
-void UpdateDogState1123(struct DogObject *dog);
-void UpdateDogState1126(struct DogObject *dog);
-void UpdateDogState1127(struct DogObject *dog);
-void UpdateDogState1124(struct DogObject *dog);
-void UpdateDogState1125(struct DogObject *dog);
-void UpdateDogState1130(struct DogObject *dog);
+void UpdateDogBrushSitLeftCToSitLeft(struct DogObject *dog);
+void UpdateDogBrushSitRightToSitRightD(struct DogObject *dog);
+void UpdateDogBrushSitRightD(struct DogObject *dog);
+void UpdateDogBrushSitRightDToSitRight(struct DogObject *dog);
+void UpdateDogBrushSitRightToSitRightE(struct DogObject *dog);
+void UpdateDogBrushSitRightE(struct DogObject *dog);
+void UpdateDogBrushSitRightEToSitRight(struct DogObject *dog);
+void UpdateDogBrushHead(struct DogObject *dog);
+void UpdateDogBrushBody(struct DogObject *dog);
+void UpdateDogBrushSitAHeadShake(struct DogObject *dog);
+void UpdateDogBrushSitAFungOrUp(struct DogObject *dog);
+void UpdateDogBrushAimLeftPaw(struct DogObject *dog);

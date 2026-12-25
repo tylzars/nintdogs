@@ -4,11 +4,11 @@
 
 struct DogObject;
 
-void UpdateDogState1085(struct DogObject *dog);
-void UpdateDogState1086(struct DogObject *dog);
-void UpdateDogState1087(struct DogObject *dog);
-void UpdateDogState1088(struct DogObject *dog);
-void UpdateDogState1089To1091(struct DogObject *dog, Vec3 *point, s32 radiusScale);
-void UpdateDogState1089(struct DogObject *dog);
-void UpdateDogState1090(struct DogObject *dog);
-void UpdateDogState1091(struct DogObject *dog);
+void UpdateDogBathWaitA(struct DogObject *dog);
+void UpdateDogBathWaitB(struct DogObject *dog);
+void UpdateDogBathWaitC(struct DogObject *dog);
+void UpdateDogBathWaitE(struct DogObject *dog);
+void UpdateDogBathTouch(struct DogObject *dog, Vec3 *point, s32 radiusScale);
+void UpdateDogBathTouchHead(struct DogObject *dog);
+void UpdateDogBathTouchChest(struct DogObject *dog);
+void UpdateDogBathTouchWaist(struct DogObject *dog);

@@ -13,7 +13,7 @@
 #include "main/code_020ee564.h"
 #include "code_020a60fc.h"
 
-s32 PickDogIyaiyaOrWaitSubAnim(struct DogObject *dog) {
+s32 PickDogHeadShakeOrWaitSubAnim(struct DogObject *dog) {
     s32 subAnim;
 
     subAnim = dog->mAnimIds[1];
@@ -1585,82 +1585,82 @@ void EnterDogTrickSlipEnd(struct DogObject *dog) {
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState1131(struct DogObject *dog) {
+void EnterDogPickSpot(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState1132(struct DogObject *dog) {
+void EnterDogWalkToSpot(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x11;
     dog->mLookMode = 5;
     SetDogWalkMotion(dog);
     SetDogWideCollisionPriority1(dog);
 }
 
-void EnterDogState1133(struct DogObject *dog) {
+void EnterDogTrotToSpot(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x12;
     dog->mLookMode = 5;
     SetDogTrotMotion(dog);
     SetDogWideCollisionPriority1(dog);
 }
 
-void EnterDogState1134(struct DogObject *dog) {
+void EnterDogRunToSpot(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x13;
     dog->mLookMode = 5;
     SetDogRunAMotion(dog);
     SetDogWideCollisionPriority1(dog);
 }
 
-void EnterDogState1135(struct DogObject *dog) {
+void EnterDogRunToSpotForSize(struct DogObject *dog) {
     dog->mNextAnimIds[0] = GetDogRunAnim(dog);
     dog->mLookMode = 5;
     SetDogSpeedClassMotion(dog);
     SetDogWideCollisionPriority1(dog);
 }
 
-void EnterDogState1136(struct DogObject *dog) {
+void EnterDogSmellSpotA(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x84;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
     SetSettledDogTrickCandidate(dog, 0x29, 1);
 }
 
-void EnterDogState1137(struct DogObject *dog) {
+void EnterDogWaitAtSpot(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 6;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState1138(struct DogObject *dog) {
+void EnterDogSmellSpotB(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x8b;
     SetDogTurnMotion111DecayB36(dog);
     SetDogWideCollisionPriority1(dog);
     SetSettledDogTrickCandidate(dog, 0x29, 1);
 }
 
-void EnterDogState1139(struct DogObject *dog) {
+void EnterDogDigAtSpot(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x8d;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
     SetSettledDogTrickCandidate(dog, 0x28, 1);
 }
 
-void EnterDogState1140(struct DogObject *dog) {
+void EnterDogMouthBowAAtSpot(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
     dog->mNextAnimIds[2] = 9;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState1141(struct DogObject *dog) {
+void EnterDogMouthBowBAtSpot(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
     dog->mNextAnimIds[2] = 6;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState1142(struct DogObject *dog) {
+void EnterDogBackAwayFromSpotThreaten(struct DogObject *dog) {
     struct MapToolEntry *spot;
 
     dog->mNextAnimIds[0] = 0x90;
@@ -1673,7 +1673,7 @@ void EnterDogState1142(struct DogObject *dog) {
     }
 }
 
-void EnterDogState1143(struct DogObject *dog) {
+void EnterDogRoamWalkOnly(struct DogObject *dog) {
     struct DogManager *manager;
     s32 seed;
     s16 roll;
@@ -1699,7 +1699,7 @@ void EnterDogState1143(struct DogObject *dog) {
     ClearDogAction(dog);
 }
 
-void EnterDogState1144(struct DogObject *dog) {
+void EnterDogBringRunOut(struct DogObject *dog) {
     u8 *flags;
 
     dog->mNextAnimIds[0] = 0x13;
@@ -1710,7 +1710,7 @@ void EnterDogState1144(struct DogObject *dog) {
     *flags = dog->mAbsentFlags | 4;
 }
 
-void EnterDogState1145(struct DogObject *object) {
+void EnterDogBringRunIn(struct DogObject *object) {
     struct MapToolEntry *entry;
 
     object->mNextAnimIds[0] = 0x13;
@@ -1728,7 +1728,7 @@ void EnterDogState1145(struct DogObject *object) {
     object->mAbsentFlags |= 7;
 }
 
-void EnterDogState1146(struct DogObject *dog) {
+void EnterDogBringAway(struct DogObject *dog) {
     u8 *flags;
 
     dog->mNextAnimIds[0] = 0;
@@ -1741,7 +1741,7 @@ void EnterDogState1146(struct DogObject *dog) {
     *flags = dog->mAbsentFlags & ~4;
 }
 
-void EnterDogState1147(struct DogObject *dog) {
+void EnterDogBringCarry(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x13;
     dog->mNextAnimIds[2] = 1;
     dog->mLookMode = 5;
@@ -1752,7 +1752,7 @@ void EnterDogState1147(struct DogObject *dog) {
     AddFrontDog(gDogFieldControl, dog->mDogIndex);
 }
 
-void EnterDogState1148(struct DogObject *dog) {
+void EnterDogBringArrive(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x11;
     dog->mNextAnimIds[2] = 1;
     dog->mLookMode = 5;
@@ -1762,7 +1762,7 @@ void EnterDogState1148(struct DogObject *dog) {
     dog->mItemGripFlags |= 1;
 }
 
-void EnterDogState1149(struct DogObject *dog) {
+void EnterDogBringWait(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x91;
     dog->mNextAnimIds[2] = 1;
     dog->mLookMode = 5;
@@ -1772,14 +1772,14 @@ void EnterDogState1149(struct DogObject *dog) {
     dog->mItemGripFlags |= 2;
 }
 
-void EnterDogState1150(struct DogObject *dog) {
+void EnterDogBringEnd(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xa6;
     dog->mSwingKind = 1;
     SetDogTurnMotion(dog);
     SetDogCollision180Priority3(dog);
 }
 
-void EnterDogState1151(struct DogObject *dog) {
+void EnterDogHotelSelect(struct DogObject *dog) {
     s32 pickSource;
 
     dog->mNextAnimIds[0] = 0;
@@ -2270,7 +2270,7 @@ void UpdateDogStandToSleepRight(struct DogObject *dog) {
     SetDogState(dog, 0xa);
 }
 
-void DriveDogSideForAomStB(struct DogObject *dog, s32 sideSign) {
+void DriveDogSideForBellyUpStB(struct DogObject *dog, s32 sideSign) {
     s32 bodySize;
     s32 bodySize2;
 
@@ -2282,7 +2282,7 @@ void DriveDogSideForAomStB(struct DogObject *dog, s32 sideSign) {
     AddDogSideVelocityBetweenFrames(dog, 0x2e, 0x50, sideSign * MUL_FIXED12_ROUNDED_S64(bodySize2, 0x5e));
 }
 
-void DriveDogFrontAndSideForAomStD(struct DogObject *dog, s32 sideSign) {
+void DriveDogFrontAndSideForBellyUpStD(struct DogObject *dog, s32 sideSign) {
     s32 bodySize;
     s32 bodySize2;
     s32 bodySize3;

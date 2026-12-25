@@ -2,10 +2,10 @@
 
 struct DogObject;
 
-void UpdateDogState1159(struct DogObject *dog);
-void UpdateDogState1160(struct DogObject *dog);
-void UpdateDogState1161(struct DogObject *dog);
-void UpdateDogState1162(struct DogObject *dog);
-void UpdateDogState1163(struct DogObject *dog);
-void UpdateDogState1164(struct DogObject *dog);
+void UpdateDogWalkPoopRightEndB(struct DogObject *dog);
+void UpdateDogWalkPoopEndA(struct DogObject *dog);
+void UpdateDogWalkPoopStartD(struct DogObject *dog);
+void UpdateDogWalkPoopD(struct DogObject *dog);
+void UpdateDogWalkPoopEndD(struct DogObject *dog);
+void UpdateDogWalkSmellAround(struct DogObject *dog);
 void UpdateDogState1165(struct DogObject *dog);

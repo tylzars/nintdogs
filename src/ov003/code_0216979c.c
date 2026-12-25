@@ -3,7 +3,7 @@
 
 void EnterDogHeadShakeStand(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
-    dog->mNextAnimIds[1] = PickDogIyaiyaOrWaitSubAnim(dog);
+    dog->mNextAnimIds[1] = PickDogHeadShakeOrWaitSubAnim(dog);
     dog->mWinkKind = 4;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
@@ -12,7 +12,7 @@ void EnterDogHeadShakeStand(struct DogObject *dog) {
 
 void EnterDogHeadShakeStandA(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x19;
-    dog->mNextAnimIds[1] = PickDogIyaiyaOrWaitSubAnim(dog);
+    dog->mNextAnimIds[1] = PickDogHeadShakeOrWaitSubAnim(dog);
     dog->mWinkKind = 4;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
@@ -30,7 +30,7 @@ void EnterDogHeadShakeStandBToStand(struct DogObject *dog) {
 
 void EnterDogHeadShakeSit(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x27;
-    dog->mNextAnimIds[1] = PickDogIyaiyaOrWaitSubAnim(dog);
+    dog->mNextAnimIds[1] = PickDogHeadShakeOrWaitSubAnim(dog);
     dog->mWinkKind = 4;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
@@ -39,7 +39,7 @@ void EnterDogHeadShakeSit(struct DogObject *dog) {
 
 void EnterDogHeadShakeDown(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x4f;
-    dog->mNextAnimIds[1] = PickDogIyaiyaOrWaitSubAnim(dog);
+    dog->mNextAnimIds[1] = PickDogHeadShakeOrWaitSubAnim(dog);
     dog->mWinkKind = 4;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
@@ -48,7 +48,7 @@ void EnterDogHeadShakeDown(struct DogObject *dog) {
 
 void EnterDogHeadShakeLieLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x70;
-    dog->mNextAnimIds[1] = PickDogIyaiyaOrWaitSubAnim(dog);
+    dog->mNextAnimIds[1] = PickDogHeadShakeOrWaitSubAnim(dog);
     dog->mWinkKind = 4;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
@@ -57,7 +57,7 @@ void EnterDogHeadShakeLieLeft(struct DogObject *dog) {
 
 void EnterDogHeadShakeLieRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x71;
-    dog->mNextAnimIds[1] = PickDogIyaiyaOrWaitSubAnim(dog);
+    dog->mNextAnimIds[1] = PickDogHeadShakeOrWaitSubAnim(dog);
     dog->mWinkKind = 4;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);

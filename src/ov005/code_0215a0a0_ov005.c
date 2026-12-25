@@ -19,7 +19,7 @@ static inline void SetDogLookTargetOffset_inline(struct DogObject *dog, s32 fact
     AddScaledVec3(scale * factor, axis, base, &dog->mLookTargetPos);
 }
 
-void UpdateDogState1092To1094(struct DogObject *dog, Vec3 *point, s32 radiusScale) {
+void UpdateDogBathShower(struct DogObject *dog, Vec3 *point, s32 radiusScale) {
     struct FieldControl *control;
     struct FieldControl *control2;
     s32 stylusX;
@@ -64,14 +64,14 @@ void UpdateDogState1092To1094(struct DogObject *dog, Vec3 *point, s32 radiusScal
     SetDogStateByTouchPoint(dog, TRUE);
 }
 
-void UpdateDogState1092(struct DogObject *dog) {
+void UpdateDogBathShowerChest(struct DogObject *dog) {
     if (dog->mStateFrames > 0xc8) {
         SetDogState(dog, 0x448);
     }
-    UpdateDogState1092To1094(dog, &dog->mChestOffsetPos, 0x2008);
+    UpdateDogBathShower(dog, &dog->mChestOffsetPos, 0x2008);
 }
 
-void UpdateDogState1093(struct DogObject *dog) {
+void UpdateDogBathShowerWaist(struct DogObject *dog) {
     s32 axisY;
     s32 axisZ;
     s32 sector;
@@ -93,11 +93,11 @@ void UpdateDogState1093(struct DogObject *dog) {
                 break;
         }
     }
-    UpdateDogState1092To1094(dog, dog->mWaistTailOffsetPos, 0x14d2);
+    UpdateDogBathShower(dog, dog->mWaistTailOffsetPos, 0x14d2);
 }
 
-void UpdateDogState1094(struct DogObject *dog) {
-    UpdateDogState1092To1094(dog, &dog->mTailTipPos, 0x802);
+void UpdateDogBathShowerTail(struct DogObject *dog) {
+    UpdateDogBathShower(dog, &dog->mTailTipPos, 0x802);
 }
 
 static inline BOOL IsSpongeItemInUse_inline(struct ItemObject *item) {
@@ -114,7 +114,7 @@ static inline BOOL IsShowerItem_inline(struct ItemObject *item) {
     return FALSE;
 }
 
-static inline BOOL TrySetDogState1088_inline(struct DogObject *dog, s16 itemIndex) {
+static inline BOOL TrySetDogBathWaitE_inline(struct DogObject *dog, s16 itemIndex) {
     if (IsSpongeItemInUse_inline(GetItemOrNullShort_inline(itemIndex)) ||
         IsShowerItem_inline(GetItemOrNullShort_inline(itemIndex))) {
         if (dog->mConditionKind == 2 && GetDogStat(dog, 5) > GetDogStat5HighLimit(dog)) {
@@ -125,7 +125,7 @@ static inline BOOL TrySetDogState1088_inline(struct DogObject *dog, s16 itemInde
     return FALSE;
 }
 
-BOOL UpdateDogState1095To1101(struct DogObject *dog, BOOL isDone) {
+BOOL UpdateDogBathReaction(struct DogObject *dog, BOOL isDone) {
     if ((gFieldControl->mTouch.mFlags & 1) == 0) {
         dog->mCounters.mNoTouchFrames++;
     } else {
@@ -137,7 +137,7 @@ BOOL UpdateDogState1095To1101(struct DogObject *dog, BOOL isDone) {
         return TRUE;
     }
     if (isDone) {
-        if (!TrySetDogState1088_inline(dog, gFieldControl->mItemIndex)) {
+        if (!TrySetDogBathWaitE_inline(dog, gFieldControl->mItemIndex)) {
             SetDogState(dog, 0x43d);
             return TRUE;
         }
@@ -145,35 +145,35 @@ BOOL UpdateDogState1095To1101(struct DogObject *dog, BOOL isDone) {
     return FALSE;
 }
 
-void UpdateDogState1095(struct DogObject *dog) {
+void UpdateDogBathWaitAHeadShake(struct DogObject *dog) {
     BOOL isDone;
 
     isDone = dog->mStateFrames > 0x3c;
-    UpdateDogState1095To1101(dog, isDone);
+    UpdateDogBathReaction(dog, isDone);
 }
 
-void UpdateDogState1096(struct DogObject *dog) {
-    UpdateDogState1095To1101(dog, IsDogAnimAtEnd(dog));
+void UpdateDogBathShowerYawnA(struct DogObject *dog) {
+    UpdateDogBathReaction(dog, IsDogAnimAtEnd(dog));
 }
 
-void UpdateDogState1097(struct DogObject *dog) {
-    UpdateDogState1095To1101(dog, IsDogAnimAtEnd(dog));
+void UpdateDogBathWaitLeftPaw(struct DogObject *dog) {
+    UpdateDogBathReaction(dog, IsDogAnimAtEnd(dog));
 }
 
-void UpdateDogState1098(struct DogObject *dog) {
-    UpdateDogState1095To1101(dog, IsDogAnimAtEnd(dog));
+void UpdateDogBathWaitRightPaw(struct DogObject *dog) {
+    UpdateDogBathReaction(dog, IsDogAnimAtEnd(dog));
 }
 
-void UpdateDogState1099(struct DogObject *dog) {
-    UpdateDogState1095To1101(dog, IsDogAnimAtEnd(dog));
+void UpdateDogBathWaitLeftFoot(struct DogObject *dog) {
+    UpdateDogBathReaction(dog, IsDogAnimAtEnd(dog));
 }
 
-void UpdateDogState1100(struct DogObject *dog) {
-    UpdateDogState1095To1101(dog, IsDogAnimAtEnd(dog));
+void UpdateDogBathWaitRightFoot(struct DogObject *dog) {
+    UpdateDogBathReaction(dog, IsDogAnimAtEnd(dog));
 }
 
-void UpdateDogState1101(struct DogObject *dog) {
-    UpdateDogState1095To1101(dog, IsDogAnimAtEnd(dog));
+void UpdateDogBathWaitAra(struct DogObject *dog) {
+    UpdateDogBathReaction(dog, IsDogAnimAtEnd(dog));
 }
 
 void UpdateDogEarDragState(struct DogObject *dog, s16 earIndex) {
@@ -245,15 +245,15 @@ void UpdateDogEarDragState(struct DogObject *dog, s16 earIndex) {
     }
 }
 
-void UpdateDogState1102(struct DogObject *dog) {
+void UpdateDogBathEarDragLeft(struct DogObject *dog) {
     UpdateDogEarDragState(dog, 0);
 }
 
-void UpdateDogState1103(struct DogObject *dog) {
+void UpdateDogBathEarDragRight(struct DogObject *dog) {
     UpdateDogEarDragState(dog, 1);
 }
 
-void UpdateDogState1104(struct DogObject *dog) {
+void UpdateDogBathTouchTail(struct DogObject *dog) {
     s32 scale;
     s32 scale2;
     s32 scaleSquared;
