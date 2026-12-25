@@ -4,7 +4,7 @@
 #include "main/code_020208f4.h"
 #include "code_020142a4.h"
 
-s32 PickDogState650Next(struct DogObject *dog) {
+BOOL PickDogState650Next(struct DogObject *dog) {
     struct DogObject *target;
     s32 reaction;
 

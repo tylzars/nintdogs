@@ -7,7 +7,7 @@
 #include "main/code_02057d5c.h"
 #include "code_020142a4.h"
 
-s32 PickDogOtherDogStateByCondition(struct DogObject *dog, struct DogObject *otherDog, s32 extraRollRange) {
+BOOL PickDogOtherDogStateByCondition(struct DogObject *dog, struct DogObject *otherDog, s32 extraRollRange) {
     s32 conditionKind;
 
     if (!otherDog) {
@@ -27,7 +27,7 @@ s32 PickDogOtherDogStateByCondition(struct DogObject *dog, struct DogObject *oth
     }
 }
 
-s32 PickDogEvent7State(struct DogObject *dog) {
+BOOL PickDogEvent7State(struct DogObject *dog) {
     struct DogObject *target;
     u16 roll;
 
@@ -51,7 +51,7 @@ s32 PickDogEvent7State(struct DogObject *dog) {
     }
 }
 
-static inline s32 PickEvent8State636Or637(struct DogObject *dog, struct DogObject *otherDog) {
+static inline BOOL PickEvent8State636Or637(struct DogObject *dog, struct DogObject *otherDog) {
     s32 otherIndex;
     u16 roll;
 
@@ -79,7 +79,7 @@ static inline s32 PickEvent8State636Or637(struct DogObject *dog, struct DogObjec
     }
 }
 
-s32 PickDogEvent8State(struct DogObject *dog) {
+BOOL PickDogEvent8State(struct DogObject *dog) {
     struct DogObject *target;
     s32 reaction;
     s32 secondReaction;
@@ -125,7 +125,7 @@ s32 PickDogEvent8State(struct DogObject *dog) {
     return FALSE;
 }
 
-s32 PickDogState632To633At180(struct DogObject *dog, struct DogObject *otherDog) {
+BOOL PickDogState632To633At180(struct DogObject *dog, struct DogObject *otherDog) {
     s32 otherState;
     s32 reaction;
     struct DogObject *target642;

@@ -4,7 +4,7 @@
 
 struct DogObject;
 
-s32 PickDogState632To633At180(struct DogObject *dog, struct DogObject *otherDog);
-s32 PickDogEvent8State(struct DogObject *dog);
-s32 PickDogEvent7State(struct DogObject *dog);
-s32 PickDogOtherDogStateByCondition(struct DogObject *dog, struct DogObject *otherDog, s32 extraRollRange);
+BOOL PickDogState632To633At180(struct DogObject *dog, struct DogObject *otherDog);
+BOOL PickDogEvent8State(struct DogObject *dog);
+BOOL PickDogEvent7State(struct DogObject *dog);
+BOOL PickDogOtherDogStateByCondition(struct DogObject *dog, struct DogObject *otherDog, s32 extraRollRange);

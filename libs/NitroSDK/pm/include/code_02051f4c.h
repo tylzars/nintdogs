@@ -4,6 +4,6 @@
 
 struct DogObject;
 
-s32 PickDogState655NextAtValue1(void *dog, struct DogObject *otherDog);
-s32 PickDogEvent14State(struct DogObject *dog);
-s32 SetDogEvent13State(struct DogObject *dog);
+BOOL PickDogState655NextAtValue1(struct DogObject *dog, struct DogObject *otherDog);
+BOOL PickDogEvent14State(struct DogObject *dog);
+BOOL SetDogEvent13State(struct DogObject *dog);

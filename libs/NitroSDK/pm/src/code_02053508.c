@@ -6,7 +6,7 @@
 #include "code_02054b30.h"
 #include "code_020142a4.h"
 
-s32 PickDogState632To633Next(struct DogObject *dog) {
+BOOL PickDogState632To633Next(struct DogObject *dog) {
     u32 frames;
     struct DogObject *target;
 
@@ -32,7 +32,7 @@ s32 PickDogState632To633Next(struct DogObject *dog) {
     return PickDogState632To633At800(dog, target);
 }
 
-s32 PickDogState634Next(struct DogObject *dog) {
+BOOL PickDogState634Next(struct DogObject *dog) {
     struct DogObject *target;
     s32 reaction;
 
@@ -72,7 +72,7 @@ s32 PickDogState634Next(struct DogObject *dog) {
     return FALSE;
 }
 
-s32 SetDogEvent9State(struct DogObject *dog) {
+BOOL SetDogEvent9State(struct DogObject *dog) {
     struct DogObject *target;
 
     target = GetDogTargetDog(dog);
@@ -86,7 +86,7 @@ s32 SetDogEvent9State(struct DogObject *dog) {
     return TRUE;
 }
 
-s32 PickDogEvent10State(struct DogObject *dog) {
+BOOL PickDogEvent10State(struct DogObject *dog) {
     struct DogObject *target;
     s32 reaction;
     s32 targetIndex;
@@ -138,7 +138,7 @@ s32 PickDogEvent10State(struct DogObject *dog) {
     return FALSE;
 }
 
-s32 PickDogState642Next(struct DogObject *dog, struct DogObject *otherDog) {
+BOOL PickDogState642Next(struct DogObject *dog, struct DogObject *otherDog) {
     s32 otherState;
     s32 reaction;
     s32 reaction647;

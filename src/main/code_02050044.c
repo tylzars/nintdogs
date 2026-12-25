@@ -5,7 +5,7 @@
 #include "code_02048360.h"
 #include "code_020142a4.h"
 
-s32 PickDogState673To716Next(struct DogObject *dog, struct DogObject *otherDog, s32 kind) {
+BOOL PickDogState673To716Next(struct DogObject *dog, struct DogObject *otherDog, s32 kind) {
     BOOL isHighReaction;
     u16 highRoll0;
     s32 highOffsetX4;

@@ -5,7 +5,7 @@
 #include "code_02057764.h"
 #include "code_020142a4.h"
 
-s32 PickDogCondition1PairState(struct DogObject *dog, struct DogObject *otherDog) {
+BOOL PickDogCondition1PairState(struct DogObject *dog, struct DogObject *otherDog) {
     s32 reaction;
     struct DogObject *target;
 
@@ -39,7 +39,7 @@ s32 PickDogCondition1PairState(struct DogObject *dog, struct DogObject *otherDog
     return FALSE;
 }
 
-s32 PickDogCondition2PairState(struct DogObject *dog, struct DogObject *otherDog) {
+BOOL PickDogCondition2PairState(struct DogObject *dog, struct DogObject *otherDog) {
     s32 reaction;
 
     reaction = PickDogReactionAndAdjust(dog, otherDog);

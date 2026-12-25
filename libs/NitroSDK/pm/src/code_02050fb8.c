@@ -5,7 +5,7 @@
 #include "code_02050aa4.h"
 #include "code_020142a4.h"
 
-s32 PickDogState656Next(struct DogObject *dog) {
+BOOL PickDogState656Next(struct DogObject *dog) {
     struct DogObject *target;
     s32 highKindReaction;
     s32 reaction;
@@ -56,7 +56,7 @@ s32 PickDogState656Next(struct DogObject *dog) {
     return FALSE;
 }
 
-s32 IsDogState673To696(struct DogObject *dog) {
+BOOL IsDogState673To696(struct DogObject *dog) {
     s32 state;
 
     state = dog->mState;
@@ -66,7 +66,7 @@ s32 IsDogState673To696(struct DogObject *dog) {
     return FALSE;
 }
 
-s32 GetDogBodyPointKind(struct DogObject *dog, void *otherDog) {
+s32 GetDogBodyPointKind(struct DogObject *dog, struct DogObject *otherDog) {
     s32 state;
     BOOL isInRange;
     s32 result;
@@ -117,7 +117,7 @@ s32 GetDogBodyPointKind(struct DogObject *dog, void *otherDog) {
     return (s16) result;
 }
 
-s32 SetDogEvent15State(struct DogObject *dog) {
+BOOL SetDogEvent15State(struct DogObject *dog) {
     struct DogObject *target;
 
     target = GetDogTargetDog(dog);
@@ -132,7 +132,7 @@ s32 SetDogEvent15State(struct DogObject *dog) {
     return TRUE;
 }
 
-s32 PickDogEvent16HighState(struct DogObject *dog, struct DogObject *otherDog) {
+BOOL PickDogEvent16HighState(struct DogObject *dog, struct DogObject *otherDog) {
     s32 subPose;
     u16 roll;
     s32 offsetX;

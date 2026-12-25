@@ -4,7 +4,7 @@
 #include "main/code_020208f4.h"
 #include "code_020142a4.h"
 
-s32 PickDogState632To633At250(struct DogObject *dog, struct DogObject *otherDog) {
+BOOL PickDogState632To633At250(struct DogObject *dog, struct DogObject *otherDog) {
     s32 otherState;
     s32 extraChoices;
     BOOL isState633Stepped;
@@ -113,7 +113,7 @@ s32 PickDogState632To633At250(struct DogObject *dog, struct DogObject *otherDog)
     return FALSE;
 }
 
-s32 PickDogState632To633At800(struct DogObject *dog, struct DogObject *otherDog) {
+BOOL PickDogState632To633At800(struct DogObject *dog, struct DogObject *otherDog) {
     s32 otherState;
     s32 reaction;
 

@@ -4,7 +4,7 @@
 #include "main/code_020208f4.h"
 #include "code_020142a4.h"
 
-s32 SetDogEvent13State(struct DogObject *dog) {
+BOOL SetDogEvent13State(struct DogObject *dog) {
     struct DogObject *target;
 
     target = GetDogTargetDog(dog);
@@ -18,7 +18,7 @@ s32 SetDogEvent13State(struct DogObject *dog) {
     return TRUE;
 }
 
-s32 PickDogEvent14State(struct DogObject *dog) {
+BOOL PickDogEvent14State(struct DogObject *dog) {
     struct DogObject *target;
     s32 reaction;
     u16 roll;
@@ -65,7 +65,7 @@ s32 PickDogEvent14State(struct DogObject *dog) {
     return FALSE;
 }
 
-s32 PickDogState655NextAtValue1(void *dog, struct DogObject *otherDog) {
+BOOL PickDogState655NextAtValue1(struct DogObject *dog, struct DogObject *otherDog) {
     switch (otherDog->mState) {
         default:
             switch (PickDogPairReaction(dog, otherDog)) {

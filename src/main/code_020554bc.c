@@ -116,7 +116,7 @@ static inline BOOL IsDogStateBlockingPick(struct DogObject *dog) {
     return FALSE;
 }
 
-s32 PickDogStateWithDog(struct DogObject *dog, struct DogObject *otherDog) {
+BOOL PickDogStateWithDog(struct DogObject *dog, struct DogObject *otherDog) {
     u32 bit;
     s16 choice;
     struct DogManager *manager;

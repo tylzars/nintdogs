@@ -5,7 +5,7 @@
 #include "main/code_02057148.h"
 #include "code_020142a4.h"
 
-s32 PickDogCondition3To5PairState(struct DogObject *dog, struct DogObject *otherDog) {
+BOOL PickDogCondition3To5PairState(struct DogObject *dog, struct DogObject *otherDog) {
     s32 reaction;
     u16 roll;
     struct DogObject *target649;

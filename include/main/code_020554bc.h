@@ -4,4 +4,4 @@
 
 struct DogObject;
 
-s32 PickDogStateWithDog(struct DogObject *dog, struct DogObject *otherDog);
+BOOL PickDogStateWithDog(struct DogObject *dog, struct DogObject *otherDog);

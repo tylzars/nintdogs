@@ -4,4 +4,4 @@
 
 struct DogObject;
 
-s32 PickDogState650Next(struct DogObject *dog);
+BOOL PickDogState650Next(struct DogObject *dog);

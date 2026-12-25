@@ -4,7 +4,7 @@
 #include "main/code_020208f4.h"
 #include "code_020142a4.h"
 
-static inline s32 StartState655PairState(struct DogObject *dog, struct DogObject *otherDog, s32 state, s32 eventKind) {
+static inline BOOL StartState655PairState(struct DogObject *dog, struct DogObject *otherDog, s32 state, s32 eventKind) {
     if ((GetDogPairActionMask() & 0x80) == 0) {
         return PickDogConditionState(dog);
     }
@@ -18,13 +18,13 @@ static inline s32 StartState655PairState(struct DogObject *dog, struct DogObject
     return TRUE;
 }
 
-static inline s32 RequestState655PartnerEvent(struct DogObject *dog, struct DogObject *otherDog, s32 eventKind) {
+static inline BOOL RequestState655PartnerEvent(struct DogObject *dog, struct DogObject *otherDog, s32 eventKind) {
     SetDogTarget(otherDog, (s16) (s32) dog->mDogIndex);
     RequestDogEvent(otherDog, eventKind);
     return TRUE;
 }
 
-s32 PickDogState655NextFromValue3(struct DogObject *dog, struct DogObject *otherDog) {
+BOOL PickDogState655NextFromValue3(struct DogObject *dog, struct DogObject *otherDog) {
     s32 otherState;
     s32 reaction;
     s32 reaction659;

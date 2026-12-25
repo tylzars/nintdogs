@@ -17,7 +17,7 @@ static inline s16 IsEvent16OtherOnMinusSide(struct DogObject *dog, struct DogObj
     return 0;
 }
 
-s32 PickDogEvent16LowState(struct DogObject *dog, struct DogObject *otherDog) {
+BOOL PickDogEvent16LowState(struct DogObject *dog, struct DogObject *otherDog) {
     switch (GetDogAnimSubPose(dog)) {
         case 1:
         case 2:
@@ -67,7 +67,7 @@ s32 PickDogEvent16LowState(struct DogObject *dog, struct DogObject *otherDog) {
     return FALSE;
 }
 
-s32 PickDogEvent16State(struct DogObject *dog) {
+BOOL PickDogEvent16State(struct DogObject *dog) {
     struct DogObject *target;
     s32 reaction;
 
@@ -93,7 +93,7 @@ s32 PickDogEvent16State(struct DogObject *dog) {
     }
 }
 
-s32 PickDogState662To665At250(void *dog, void *otherDog, s32 fallbackState) {
+BOOL PickDogState662To665At250(struct DogObject *dog, struct DogObject *otherDog, s32 fallbackState) {
     BOOL isOtherHighReaction;
     s32 highPairReaction;
     s32 pairReaction;

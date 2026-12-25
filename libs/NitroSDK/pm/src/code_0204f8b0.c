@@ -5,7 +5,7 @@
 #include "code_020681f8.h"
 #include "code_020142a4.h"
 
-s32 PickDogEvent17State(struct DogObject *dog) {
+BOOL PickDogEvent17State(struct DogObject *dog) {
     struct DogObject *target;
     u16 roll;
 
@@ -29,7 +29,7 @@ s32 PickDogEvent17State(struct DogObject *dog) {
     }
 }
 
-s32 PickDogEvent18SectorState(struct DogObject *dog, struct DogObject *otherDog) {
+BOOL PickDogEvent18SectorState(struct DogObject *dog, struct DogObject *otherDog) {
     Vec3 offset;
 
     GetDogHeadPos(otherDog, &offset);
@@ -109,7 +109,7 @@ static inline s16 IsEvent18SelfOnMinusSide(struct DogObject *dog, struct DogObje
            0;
 }
 
-s32 PickDogEvent18State(struct DogObject *dog) {
+BOOL PickDogEvent18State(struct DogObject *dog) {
     struct DogObject *target;
 
     target = GetDogTargetDog(dog);
@@ -140,7 +140,7 @@ s32 PickDogEvent18State(struct DogObject *dog) {
     }
 }
 
-s32 PickDogState718To727Next(struct DogObject *dog) {
+BOOL PickDogState718To727Next(struct DogObject *dog) {
     u16 roll;
     struct DogObject *target;
     u16 againRoll;
@@ -193,7 +193,7 @@ s32 PickDogState718To727Next(struct DogObject *dog) {
     }
 }
 
-s32 SetDogEvent19State(struct DogObject *dog) {
+BOOL SetDogEvent19State(struct DogObject *dog) {
     struct DogObject *target;
 
     target = GetDogTargetDog(dog);

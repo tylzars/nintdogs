@@ -4,5 +4,5 @@
 
 struct DogObject;
 
-s32 PickDogCondition2PairState(struct DogObject *dog, struct DogObject *otherDog);
-s32 PickDogCondition1PairState(struct DogObject *dog, struct DogObject *otherDog);
+BOOL PickDogCondition2PairState(struct DogObject *dog, struct DogObject *otherDog);
+BOOL PickDogCondition1PairState(struct DogObject *dog, struct DogObject *otherDog);

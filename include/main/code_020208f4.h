@@ -2075,7 +2075,7 @@ static inline s32 IsDogState661To665_inline(s32 state) {
     return 0;
 }
 
-static inline s32 PickState656State717Or718(struct DogObject *dog) {
+static inline BOOL PickState656State717Or718(struct DogObject *dog) {
     struct DogObject *target;
 
     target = GetDogTargetDog(dog);
