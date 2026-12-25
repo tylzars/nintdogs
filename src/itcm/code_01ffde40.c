@@ -183,18 +183,18 @@ void UpdateModelAnims(void *node) {
         for (nsbcaIndex = 0; nsbcaIndex < object->mNsbcaAnimCount; nsbcaIndex++) {
             nsbcaAnim = &object->mNsbcaAnims[nsbcaIndex];
             blending = (object->mModelFlags & 2) ? TRUE : FALSE;
-            AdvanceAnimFrame(&nsbcaAnim->mUnk_14);
+            AdvanceAnimFrame(&nsbcaAnim->mFrameState);
             if (blending) {
-                nsbcaAnim->mUnk_04++;
-                if (nsbcaAnim->mUnk_04 >= nsbcaAnim->mUnk_06) {
-                    nsbcaAnim->mUnk_04 = nsbcaAnim->mUnk_06;
+                nsbcaAnim->mBlendFrames++;
+                if (nsbcaAnim->mBlendFrames >= nsbcaAnim->mBlendFrameCount) {
+                    nsbcaAnim->mBlendFrames = nsbcaAnim->mBlendFrameCount;
                     nsbcaAnim->mBlendRatio = 0x1000;
                 } else {
-                    nsbcaAnim->mBlendRatio = (nsbcaAnim->mUnk_04 << 12) / nsbcaAnim->mUnk_06;
+                    nsbcaAnim->mBlendRatio = (nsbcaAnim->mBlendFrames << 12) / nsbcaAnim->mBlendFrameCount;
                 }
             }
             if (nsbcaAnim->mAnmObj != NULL) {
-                nsbcaAnim->mAnmObj->mFrame = nsbcaAnim->mUnk_14.mFrameIndex;
+                nsbcaAnim->mAnmObj->mFrame = nsbcaAnim->mFrameState.mFrameIndex;
             }
         }
     }
@@ -271,14 +271,14 @@ void RunChildNodeCallbacks(struct ObjectNode *parent) {
     } while (child != first);
 }
 
-BOOL RequestDogAnim(struct Unk020c7c48W *loader, s16 layer, s32 animId) {
-    struct Unk020c7c48 *slot;
+BOOL RequestDogAnim(struct DogLoader *loader, s16 layer, s32 animId) {
+    struct DogAnmSlot *slot;
     struct DogAnmBuffer *buffer;
     struct DogAnmBuffer *entry;
     s16 i;
     s16 j;
 
-    slot = &loader->mUnk_c0[layer];
+    slot = &loader->mAnmSlots[layer];
     buffer = NULL;
     for (i = 0; i < gDogAnmBufferPool->mBufferCount; i++) {
         entry = &gDogAnmBufferPool->mBuffers[i];
@@ -300,8 +300,8 @@ BOOL RequestDogAnim(struct Unk020c7c48W *loader, s16 layer, s32 animId) {
         FS_ReadFileAsync(&buffer->mFile, buffer, buffer->mFile.mProp.w.mUnk_08 - buffer->mFile.mProp.w.mUnk_04);
         buffer->mAnmId = animId;
     }
-    slot->mUnk_02 = 1;
-    slot->mUnk_04[slot->mUnk_00 ^ 1] = buffer;
+    slot->mLoadState = 1;
+    slot->mBuffers[slot->mBufferIndex ^ 1] = buffer;
     buffer->mUseCount++;
     return TRUE;
 }

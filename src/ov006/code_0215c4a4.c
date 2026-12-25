@@ -50,8 +50,8 @@ static inline void func_ov006_0215f7d8_inline3(s32 a0, s32 a1, s32 a2) {
     }
 }
 
-static inline s32 func_ov006_0215f7d8_inline4(struct FieldControl *a0, struct Unkov006_0215e870 *a1, s32 a2) {
-    return IsTouchHeldNear(a0, &a1->mUnk_08, GetAgilityObstacleRadius(a1->mUnk_30, a2));
+static inline s32 func_ov006_0215f7d8_inline4(struct FieldControl *a0, struct MapToolEntry *a1, s32 a2) {
+    return IsTouchHeldNear(a0, &a1->mPos, GetAgilityObstacleRadius(a1->mKind, a2));
 }
 
 static inline void func_ov006_0215f7d8_inline5(Vec3 *a0, s32 a1) {
@@ -102,11 +102,11 @@ static inline BOOL func_ov006_0215f7d8_inline10(s32 a0) {
     return FALSE;
 }
 
-static inline BOOL func_ov006_0215f7d8_inline11(struct Unkov006_0215e870 *a0) {
-    struct Unkov006_0215e870 *v1;
+static inline BOOL func_ov006_0215f7d8_inline11(struct MapToolEntry *a0) {
+    struct MapToolEntry *v1;
 
     if (a0 != 0) {
-        v1 = GetMapToolEntry(a0->mUnk_30, (s16) a0->mUnk_2c);
+        v1 = GetMapToolEntry(a0->mKind, (s16) a0->mKindIndex);
         if (v1 != 0 && &gMapToolData->mPaths[(s16) v1->mUnk_20] != 0) {
             return TRUE;
         }
@@ -147,8 +147,8 @@ void func_ov006_0215f7d8(void) {
     s32 v1;
     struct DogObject *v2;
     s32 v3;
-    struct Unkov006_0215e870 *v4;
-    struct Unkov006_0215e870 *v5;
+    struct MapToolEntry *v4;
+    struct MapToolEntry *v5;
     s16 j;
     MtxFx43 *v6;
     s32 v7;
@@ -180,7 +180,7 @@ void func_ov006_0215f7d8(void) {
     for (i = 0; i < gMapToolData->mEntryGroups[9].mCount; i++) {
         v4 = GetMapToolEntry(9, i);
         if (v4) {
-            v7 = GetDogAgilitySkill(v2, data_ov006_02163e40[v4->mUnk_30]) << 9;
+            v7 = GetDogAgilitySkill(v2, data_ov006_02163e40[v4->mKind]) << 9;
             gDogManager->mObstaclePulls[i] -= 0xa000;
             if (gDogManager->mObstaclePulls[i] < v7) {
                 gDogManager->mObstaclePulls[i] = v7;
@@ -188,10 +188,10 @@ void func_ov006_0215f7d8(void) {
                 gDogManager->mObstaclePulls[i] = 0x4000;
             }
             if (func_ov006_0215f7d8_inline4(gDogFieldControl, v4, 1)) {
-                s32 v13 = MeasureSquaredFloorDistance(&gDogManager->mTouchPos, &v4->mUnk_08);
+                s32 v13 = MeasureSquaredFloorDistance(&gDogManager->mTouchPos, &v4->mPos);
                 if (v13 < v1) {
                     v1 = v13;
-                    func_ov006_0215f7d8_inline5(&v4->mUnk_08, 0);
+                    func_ov006_0215f7d8_inline5(&v4->mPos, 0);
                 }
             }
         }
@@ -219,16 +219,16 @@ void func_ov006_0215f7d8(void) {
                 Vec3 b100 = {0, 0, 0};
 
                 for (j = 0; j < gMapToolData->mEntryGroups[8].mCount; j++) {
-                    struct Unkov006_0215e870 *v14 = GetMapToolEntry(8, j);
-                    if (v14 && v5->mUnk_2c == v14->mUnk_20) {
+                    struct MapToolEntry *v14 = GetMapToolEntry(8, j);
+                    if (v14 && v5->mKindIndex == v14->mUnk_20) {
                         v6 = GetAgilitySeesawMtx((s16) v14->mUnk_20);
                         SetVec3_inline(&b88, v6->mRows[1].x, v6->mRows[1].y, v6->mRows[1].z);
                         GetTouchPointOnPlane(gDogFieldControl, &b64, &v2->mPos, &b88);
                         b76 = b64;
                         b76.y = 0xa000;
                         b64.y = 0;
-                        if (CollideWithOrientedBox(&b64, &b76, 0x2000, &b100, v6, v14->mUnk_14.y, v14->mUnk_14.x,
-                                                   v14->mUnk_14.z, 1)) {
+                        if (CollideWithOrientedBox(&b64, &b76, 0x2000, &b100, v6, v14->mScale.y, v14->mScale.x,
+                                                   v14->mScale.z, 1)) {
                             b100.y -= 0x1c00;
                         }
                         VEC_Add(&b64, &b100, &gDogManager->mTouchNearPos);
@@ -265,7 +265,7 @@ void func_ov006_0215f7d8(void) {
     func_ov006_0215f7d8_inline14();
 }
 
-static inline s16 func_ov006_0215f524_inline(struct DogObject *a0, struct Unkov006_0215e870 *a1) {
+static inline s16 func_ov006_0215f524_inline(struct DogObject *a0, struct MapToolEntry *a1) {
     s16 v1;
 
     v1 = a1->mUnk_20;
@@ -277,7 +277,7 @@ static inline s16 func_ov006_0215f524_inline(struct DogObject *a0, struct Unkov0
 
 void func_ov006_0215f524(struct DogObject *a0, s32 *a1, s32 a2, s32 a3) {
     s16 v2;
-    struct Unkov006_0215e870 *v1;
+    struct MapToolEntry *v1;
     s32 v4;
     struct FieldControl *v5;
     Vec3 b0;
@@ -287,13 +287,13 @@ void func_ov006_0215f524(struct DogObject *a0, s32 *a1, s32 a2, s32 a3) {
         if (v1 == 0) {
             continue;
         }
-        VEC_Subtract(&v1->mUnk_08, &a0->mPos, &b0);
+        VEC_Subtract(&v1->mPos, &a0->mPos, &b0);
         if (IsFloorDotPositive(&a0->mFrontAxis, &b0) == 0) {
             continue;
         }
         v4 = MUL_FIXED12_ROUNDED(b0.x, b0.x) + MUL_FIXED12_ROUNDED(b0.z, b0.z);
         v5 = gDogFieldControl;
-        if (IsTouchHeldNear(v5, &v1->mUnk_08, GetAgilityObstacleRadius(v1->mUnk_30, 1)) != 0) {
+        if (IsTouchHeldNear(v5, &v1->mPos, GetAgilityObstacleRadius(v1->mKind, 1)) != 0) {
             if (gFieldControl->mTouch.mFlags & 2) {
                 if (((struct DogObject *) a0)->mPartnerDogIndex == func_ov006_0215f524_inline(a0, v1)) {
                     gDogManager->mObstaclePulls[v2] += 0x1f40000;
@@ -321,7 +321,7 @@ void func_ov006_0215f524(struct DogObject *a0, s32 *a1, s32 a2, s32 a3) {
             SetDogTarget(a0, (s16) (v2 + 0x2d));
         }
         if (a3 != 0) {
-            a0->mLookTargetPos = v1->mUnk_08;
+            a0->mLookTargetPos = v1->mPos;
         }
     }
 }
@@ -359,13 +359,13 @@ s32 func_ov006_0215f3e4(struct DogObject *a0) {
 }
 
 s32 func_ov006_0215f240(void *a0) {
-    struct Unkov006_0215e870 *v1;
+    struct MapToolEntry *v1;
     u16 *v2;
     s32 v3;
 
     v1 = GetDogTargetGroup9Entry(a0);
     if (v1 != 0) {
-        v2 = GetMapToolEntry(v1->mUnk_30, (s16) v1->mUnk_2c);
+        v2 = GetMapToolEntry(v1->mKind, (s16) v1->mKindIndex);
         if (v2 != 0) {
             v3 = GetDogAgilitySkill(a0, 0);
             if (*v2 == 2) {
@@ -414,8 +414,8 @@ static inline s32 func_ov006_0215f010_inline(s32 a0, s32 a1, s32 a2) {
 void func_ov006_0215f010(struct DogObject *a0) {
     s16 v2;
     s32 v3;
-    struct Unkov006_0215e870 *v1;
-    struct Unkov006_0215e870 *v6;
+    struct MapToolEntry *v1;
+    struct MapToolEntry *v6;
     s32 v7;
     s32 v8;
     s64 v9;
@@ -431,7 +431,7 @@ void func_ov006_0215f010(struct DogObject *a0) {
     for (v2 = 0; v2 < gMapToolData->mEntryGroups[11].mCount; v2++) {
         v6 = GetMapToolEntry(0xb, v2);
         if (v6 != 0) {
-            VEC_Subtract(&v6->mUnk_08, &a0->mPos, &b0);
+            VEC_Subtract(&v6->mPos, &a0->mPos, &b0);
             VEC_Subtract(&gDogManager->mTouchPos, &a0->mPos, &b12);
             if (IsFloorDotPositive(&b0, &b12) != 0) {
                 v7 = b0.z;
@@ -450,22 +450,22 @@ void func_ov006_0215f010(struct DogObject *a0) {
         return;
     }
     v13 = GetDogAgilitySkill(a0, 0);
-    v12 = v1->mUnk_08.x;
+    v12 = v1->mPos.x;
     v13 = (v13 * 0x2752 >> 0xf) + 0x333;
     a0->mMoveTargetPos.x = func_ov006_0215f010_inline(v12, a0->mMoveTargetPos.x, v13);
-    a0->mMoveTargetPos.y = func_ov006_0215f010_inline(v1->mUnk_08.y, a0->mMoveTargetPos.y, v13);
-    a0->mMoveTargetPos.z = func_ov006_0215f010_inline(v1->mUnk_08.z, a0->mMoveTargetPos.z, v13);
+    a0->mMoveTargetPos.y = func_ov006_0215f010_inline(v1->mPos.y, a0->mMoveTargetPos.y, v13);
+    a0->mMoveTargetPos.z = func_ov006_0215f010_inline(v1->mPos.z, a0->mMoveTargetPos.z, v13);
 }
 
 enum func_ov006_0215ead0_enum { func_ov006_0215ead0_enum_0 };
 
-static inline s32 func_ov006_0215ead0_inline2(void *a0, struct Unkov006_0215e870 *a1) {
+static inline s32 func_ov006_0215ead0_inline2(void *a0, struct MapToolEntry *a1) {
     s32 v1;
 
     if (a1 == 0) {
         return 0;
     }
-    switch (a1->mUnk_30) {
+    switch (a1->mKind) {
         case AGILITY_KIND_HURDLE_A:
         case AGILITY_KIND_HURDLE_B:
             SetDogState(a0, 0x4e3);
@@ -489,7 +489,7 @@ static inline s32 func_ov006_0215ead0_inline2(void *a0, struct Unkov006_0215e870
     return 0;
 }
 
-static inline s16 func_ov006_0215ead0_inline3(struct Unkov006_0215e870 *a0, s32 a1) {
+static inline s16 func_ov006_0215ead0_inline3(struct MapToolEntry *a0, s32 a1) {
     s16 v1;
     s32 v2;
 
@@ -508,7 +508,7 @@ void func_ov006_0215ead0(struct DogObject *a0) {
     Vec3 *v2;
     s32 v1;
     s32 v3;
-    struct Unkov006_0215e870 *v4;
+    struct MapToolEntry *v4;
     s16 v7;
     s32 v9;
     enum func_ov006_0215ead0_enum v5;
@@ -516,7 +516,7 @@ void func_ov006_0215ead0(struct DogObject *a0) {
     s32 v12;
     Vec3 *v10;
     s16 v18;
-    struct Unkov006_0215e870 *v20;
+    struct MapToolEntry *v20;
     s16 v21;
     s32 b0;
 
@@ -541,11 +541,11 @@ void func_ov006_0215ead0(struct DogObject *a0) {
     v7 = 0;
     v9 = 0x3e8000;
     if (v4 != 0) {
-        a0->mMoveTargetPos = v4->mUnk_08;
+        a0->mMoveTargetPos = v4->mPos;
         v12 = gFieldControl->mMoveLevel;
         v7 = GetDogAgilitySkill(a0, v5) + (v12 * 3 >> 0xf);
-        v5 = (enum func_ov006_0215ead0_enum) GetAgilityObstacleRadius(v4->mUnk_30, v5);
-        v9 = MeasureSquaredFloorDistance(&v4->mUnk_08, &a0->mPos);
+        v5 = (enum func_ov006_0215ead0_enum) GetAgilityObstacleRadius(v4->mKind, v5);
+        v9 = MeasureSquaredFloorDistance(&v4->mPos, &a0->mPos);
     } else if (v10 != 0) {
         a0->mMoveTargetPos = *v10;
         v11 = gFieldControl->mMoveLevel;
@@ -588,7 +588,7 @@ void func_ov006_0215ead0(struct DogObject *a0) {
         return;
     }
     v18 = func_ov006_0215ead0_inline3(v4, a0->mPartnerDogIndex);
-    v20 = GetMapToolEntry(9, (s16) v4->mUnk_3c);
+    v20 = GetMapToolEntry(9, (s16) v4->mLinkedIndex);
     v21 = -1;
     if (v20 != 0) {
         v21 = func_ov006_0215ead0_inline3(v20, a0->mPartnerDogIndex);
@@ -600,7 +600,7 @@ void func_ov006_0215ead0(struct DogObject *a0) {
     } else {
         gDogManager->mStartedOrder = v18;
     }
-    gDogManager->mStartedKind = v4->mUnk_30;
+    gDogManager->mStartedKind = v4->mKind;
     if (v18 >= 0) {
         ShowAgilityCameraCloseView(v18);
         return;
@@ -632,11 +632,11 @@ void func_ov006_0215ea88(struct DogObject *a0) {
     func_ov006_0215ead0(a0);
 }
 
-s32 func_ov006_0215e870(struct DogObject *a0, struct Unkov006_0215e870 *a1, s32 a2, s32 a3) {
-    struct Unkov006_0215e870 *v3;
+s32 func_ov006_0215e870(struct DogObject *a0, struct MapToolEntry *a1, s32 a2, s32 a3) {
+    struct MapToolEntry *v3;
     s32 v4;
     s16 v5;
-    struct Unkov006_0215e870 *v6;
+    struct MapToolEntry *v6;
     s16 v2;
     s16 v7;
     s32 v8;
@@ -644,13 +644,13 @@ s32 func_ov006_0215e870(struct DogObject *a0, struct Unkov006_0215e870 *a1, s32 
     s32 v11;
     s32 v12;
 
-    v3 = GetMapToolEntry(9, (s16) a1->mUnk_3c);
+    v3 = GetMapToolEntry(9, (s16) a1->mLinkedIndex);
     v2 = a1->mUnk_20;
     if (a0->mPartnerDogIndex > v2 && (v4 = a1->mUnk_24) >= 0) {
         v2 = v4;
     }
     v5 = a1->mUnk_20;
-    v6 = GetMapToolEntry(9, (s16) a1->mUnk_3c);
+    v6 = GetMapToolEntry(9, (s16) a1->mLinkedIndex);
     v7 = -1;
     if (v6 != 0) {
         v7 = v6->mUnk_20;
@@ -668,7 +668,7 @@ s32 func_ov006_0215e870(struct DogObject *a0, struct Unkov006_0215e870 *a1, s32 
         gDogManager->mTouchStrength = 0;
         FinishDogTarget(a0);
         if (v3 != 0) {
-            SetDogTarget(a0, (s16) (a1->mUnk_3c + 0x2d));
+            SetDogTarget(a0, (s16) (a1->mLinkedIndex + 0x2d));
             FinishDogTarget(a0);
         }
     }
@@ -871,18 +871,18 @@ void func_ov006_0215e148(struct DogObject *a0) {
     }
 }
 
-static inline s32 func_ov006_0215dc14_inline(struct Unkov006_0215e870 *a0, struct MapToolPath **a1) {
-    struct Unkov006_0215e870 *v4;
+static inline s32 func_ov006_0215dc14_inline(struct MapToolEntry *a0, struct MapToolPath **a1) {
+    struct MapToolEntry *v4;
 
-    if (a0 != 0 && (v4 = GetMapToolEntry(a0->mUnk_30, (s16) a0->mUnk_2c)) != 0 &&
+    if (a0 != 0 && (v4 = GetMapToolEntry(a0->mKind, (s16) a0->mKindIndex)) != 0 &&
         (*a1 = &gMapToolData->mPaths[(s16) v4->mUnk_20]) != 0) {
         return 1;
     }
     return 0;
 }
 
-static inline s32 GetAgilityPathPoint_inline(struct Unkov006_0215e870 *entry, s32 pointIndex,
-                                             struct MapToolPath **outPath, Vec3 **outPoint) {
+static inline s32 GetAgilityPathPoint_inline(struct MapToolEntry *entry, s32 pointIndex, struct MapToolPath **outPath,
+                                             Vec3 **outPoint) {
     struct MapToolPath *path;
     s32 pointCount;
     s32 reversed;
@@ -896,7 +896,7 @@ static inline s32 GetAgilityPathPoint_inline(struct Unkov006_0215e870 *entry, s3
         if (pointIndex >= pointCount) {
             pointIndex = (s16) (pointCount - 1);
         }
-        reversed = entry->mUnk_34;
+        reversed = entry->mIsReversed;
         if (reversed == 0) {
             *outPoint = &gMapToolData->mPathPoints[(s16) (path->mFirstPointIndex + pointIndex)].mPos;
         } else if (reversed == 1) {
@@ -908,7 +908,7 @@ static inline s32 GetAgilityPathPoint_inline(struct Unkov006_0215e870 *entry, s3
 }
 
 void func_ov006_0215dc14(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    struct Unkov006_0215e870 *v2;
+    struct MapToolEntry *v2;
     struct MapToolPath *v5;
     Vec3 *v8;
     s32 v11;
@@ -1018,13 +1018,13 @@ void func_ov006_0215dc14(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
 }
 
 void func_ov006_0215d798(struct DogObject *a0) {
-    struct Unkov006_0215e870 *v2;
+    struct MapToolEntry *v2;
     s32 v3;
     s32 v4;
     s32 v5;
     s32 v6;
     s32 v1;
-    struct Unkov006_0215e870 *v7;
+    struct MapToolEntry *v7;
     s32 v8;
     s32 v9;
     s32 v10;
@@ -1047,12 +1047,12 @@ void func_ov006_0215d798(struct DogObject *a0) {
     v5 = 0;
     v6 = 0x2710000;
     if (v2 != 0) {
-        v7 = GetMapToolEntry(v2->mUnk_30, (s16) v2->mUnk_2c);
+        v7 = GetMapToolEntry(v2->mKind, (s16) v2->mKindIndex);
         if (v7 != 0) {
-            v8 = (v7->mUnk_04 >> 4) * 2;
+            v8 = (v7->mRotY >> 4) * 2;
             v9 = FX_SinCosTable_[v8];
             v10 = FX_SinCosTable_[v8 + 1];
-            if (v7->mUnk_00 == AGILITY_KIND_HURDLE_B) {
+            if (v7->mType == AGILITY_KIND_HURDLE_B) {
                 s32 b56[6] = {0xa000, 0xa000, 0xa800, 0xa800, 0xb000, 0xb000};
 
                 v3 = 0x110000;
@@ -1065,14 +1065,14 @@ void func_ov006_0215d798(struct DogObject *a0) {
                 v12 = b80[a0->mBaseAnimId - 0x11];
                 v4 = MUL_FIXED12_ROUNDED(v12, v12);
             }
-            v16 = a0->mPos.x - v7->mUnk_08.x;
-            v17 = a0->mPos.z - v7->mUnk_08.z;
+            v16 = a0->mPos.x - v7->mPos.x;
+            v17 = a0->mPos.z - v7->mPos.z;
             if (MUL_FIXED12_ROUNDED(v9, v16) + MUL_FIXED12_ROUNDED(v10, v17) < 0) {
                 v12 = -v12;
             }
             v30 = MulFixedRoundedWide_inline(v9, v12);
             v32 = MulFixedRoundedWide_inline(v10, v12);
-            a0->mMoveTargetPos = v7->mUnk_08;
+            a0->mMoveTargetPos = v7->mPos;
             a0->mMoveTargetPos.x += v30;
             a0->mMoveTargetPos.z += v32;
             b20.z = v10;
@@ -1081,7 +1081,7 @@ void func_ov006_0215d798(struct DogObject *a0) {
             b32.z = v9;
             b20.y = 0;
             b32.y = 0;
-            VEC_Subtract(&v7->mUnk_08, &a0->mPos, &b44);
+            VEC_Subtract(&v7->mPos, &a0->mPos, &b44);
             v34 = GetFourWaySector(&b44, &b20, &b32);
             if ((v34 == 0 || v34 == 3) && ((v35 = GetFourWaySector(&a0->mFrontAxis, &b20, &b32)) == 0 || v35 == 3)) {
                 v5 = 1;
@@ -1097,7 +1097,7 @@ void func_ov006_0215d798(struct DogObject *a0) {
             v6 = UpdateDogWalkToTarget(a0, 0x310);
         }
         SetDogBaseAnimByScoreRow3(a0, GetDogAgilitySkill(a0, 0));
-        v1 = MeasureSquaredFloorDistance(&v2->mUnk_08, &a0->mPos);
+        v1 = MeasureSquaredFloorDistance(&v2->mPos, &a0->mPos);
     }
     if (v6 < GetDogBodySize(a0) << 4) {
         v38 = GetDogAgilitySkill(a0, 0);
@@ -1129,9 +1129,9 @@ void func_ov006_0215d798(struct DogObject *a0) {
 
 void func_ov006_0215d188(struct DogObject *a0) {
     s32 v1;
-    struct Unkov006_0215e870 *v2;
-    struct Unkov006_0215e870 *v4;
-    struct Unkov006_0215e870 *v5;
+    struct MapToolEntry *v2;
+    struct MapToolEntry *v4;
+    struct MapToolEntry *v5;
     s32 v6;
     s32 v7;
     s32 v8;
@@ -1148,7 +1148,7 @@ void func_ov006_0215d188(struct DogObject *a0) {
     s32 v19;
     s32 v40;
     s32 v43;
-    struct Unkov006_0215e870 *v44;
+    struct MapToolEntry *v44;
     s32 v45;
     struct DogManager **v46;
     struct DogManager *v47;
@@ -1163,7 +1163,7 @@ void func_ov006_0215d188(struct DogObject *a0) {
 
     v1 = 0;
     v2 = GetDogTargetGroup9Entry(a0);
-    if (v2 && (v5 = v4 = GetMapToolEntry(v2->mUnk_30, (s16) v2->mUnk_2c)) != 0 &&
+    if (v2 && (v5 = v4 = GetMapToolEntry(v2->mKind, (s16) v2->mKindIndex)) != 0 &&
         &gMapToolData->mPaths[(s16) v4->mUnk_20] != 0) {
         v6 = 1;
     } else {
@@ -1181,30 +1181,30 @@ void func_ov006_0215d188(struct DogObject *a0) {
         }
         SetDogFaceTargetAhead(a0);
         UpdateDogWalkToTarget(a0, 0x300);
-        v11 = v2->mUnk_34;
+        v11 = v2->mIsReversed;
         VEC_Subtract(&a0->mPos, &a0->mPosChange, &b124);
         v13 = FX_SinCosTable_;
-        v14 = v5->mUnk_04 >> 4 << 1;
+        v14 = v5->mRotY >> 4 << 1;
         v15 = v13[v14] >> 1;
         v16 = v13[v14 + 1] >> 1;
-        if (v5->mUnk_00 == AGILITY_KIND_HURDLE_B) {
+        if (v5->mType == AGILITY_KIND_HURDLE_B) {
             b56[0] = 5;
             b56[1] = -5;
-            v17 = v2->mUnk_2c;
+            v17 = v2->mKindIndex;
             v1 = 2;
             v18 = 0x1e;
             if (IsAgilityHurdleBKnockedDown((s16) v17, 0) != 0) {
                 a0->mStep--;
                 a0->mStateValue3 = 1;
             }
-            if (IsAgilityHurdleBKnockedDown((s16) v2->mUnk_2c, 1) != 0) {
+            if (IsAgilityHurdleBKnockedDown((s16) v2->mKindIndex, 1) != 0) {
                 a0->mStep--;
                 a0->mStateValue3 = 1;
             }
         } else {
             b56[0] = 0;
             b56[1] = 0;
-            v19 = v2->mUnk_2c;
+            v19 = v2->mKindIndex;
             v1 = 1;
             v18 = 0x28;
             if (IsAgilityHurdleAKnockedDown((s16) v19) != 0) {
@@ -1213,10 +1213,10 @@ void func_ov006_0215d188(struct DogObject *a0) {
             }
         }
         if (a0->mPartnerDogIndex > v2->mUnk_20 && v2->mUnk_24 >= 0) {
-            v11 = v2->mUnk_38;
+            v11 = v2->mIsSecondReversed;
         }
         for (v20 = 0; v20 < v1; v20++) {
-            b100[v20].mUnk_00 = v5->mUnk_08;
+            b100[v20].mUnk_00 = v5->mPos;
             b76[v20].mUnk_00 = b100[v20].mUnk_00;
             b76[v20].mUnk_00.x += v15 * b56[v20] - (v16 << 3);
             b76[v20].mUnk_00.z += (v15 << 3) + v16 * b56[v20];
@@ -1342,7 +1342,7 @@ static inline s32 func_ov006_0215cdc8_inline(struct DogObject *a0) {
 }
 
 void func_ov006_0215cdc8(struct DogObject *a0) {
-    struct Unkov006_0215e870 *v2;
+    struct MapToolEntry *v2;
     s32 v1;
     s32 v3;
     s32 v4;
@@ -1362,10 +1362,10 @@ void func_ov006_0215cdc8(struct DogObject *a0) {
     v4 = 0;
     v5 = 0;
     if (v2 != 0) {
-        v7 = v2->mUnk_04;
+        v7 = v2->mRotY;
         v9 = SIN_OF_ANGLE(v7);
         v8 = COS_OF_ANGLE(v7);
-        v10 = &v2->mUnk_08;
+        v10 = &v2->mPos;
         v11 = func_ov006_0215cdc8_inline(a0);
         v4 = MUL_FIXED12_ROUNDED(v11, v11);
         a0->mMoveTargetPos = *v10;
@@ -1402,12 +1402,12 @@ void func_ov006_0215cdc8(struct DogObject *a0) {
     func_ov006_0215f3e4(a0);
 }
 
-static inline BOOL GetAgilityTunnelPath_inline(struct Unkov006_0215e870 *entry, struct Unkov006_0215e870 **outRow,
+static inline BOOL GetAgilityTunnelPath_inline(struct MapToolEntry *entry, struct MapToolEntry **outRow,
                                                struct MapToolPath **outPath) {
-    struct Unkov006_0215e870 *row;
+    struct MapToolEntry *row;
 
     if (entry != 0) {
-        row = GetMapToolEntry(entry->mUnk_30, (s16) entry->mUnk_2c);
+        row = GetMapToolEntry(entry->mKind, (s16) entry->mKindIndex);
         *outRow = row;
         if (row != 0) {
             *outPath = &gMapToolData->mPaths[(s16) row->mUnk_20];
@@ -1450,8 +1450,8 @@ void func_ov006_0215c720(struct DogObject *a0) {
     s32 v2;
     s32 v3;
     s32 v4;
-    struct Unkov006_0215e870 *v5;
-    struct Unkov006_0215e870 *v7;
+    struct MapToolEntry *v5;
+    struct MapToolEntry *v7;
     struct MapToolPath *v8;
     Vec3 *v16;
     s16 v10;
@@ -1488,7 +1488,7 @@ void func_ov006_0215c720(struct DogObject *a0) {
             do {
                 v14 = func_ov006_0215c720_inline4(v8, v10);
                 v13 = v8->mPointCount;
-                v15 = v5->mUnk_34;
+                v15 = v5->mIsReversed;
                 if (v15 == 0) {
                     v16 = &gMapToolData->mPathPoints[(s16) (v8->mFirstPointIndex + v14)].mPos;
                 } else if (v15 == 1) {
@@ -1641,7 +1641,7 @@ void func_ov006_0215c6ec(struct DogObject *a0) {
 }
 
 void func_ov006_0215c4a4(struct DogObject *a0) {
-    struct Unkov006_0215e870 *v2;
+    struct MapToolEntry *v2;
     s32 v1;
     s32 v3;
     s32 v4;
@@ -1663,14 +1663,14 @@ void func_ov006_0215c4a4(struct DogObject *a0) {
     v4 = 0;
     v5 = 0;
     if (v2 != 0) {
-        v7 = v2->mUnk_04;
+        v7 = v2->mRotY;
         v16 = (v7 >> 4) * 2;
         {
             struct Unkov006_0215c4a4Z b36 = {{0x3000, 0x3000, 0x3000, 0x4000, 0x4000, 0x4000}};
 
             v9 = FX_SinCosTable_[v16];
             v8 = FX_SinCosTable_[v16 + 1];
-            v10 = &v2->mUnk_08;
+            v10 = &v2->mPos;
             v11 = b36.mUnk_00[a0->mBaseAnimId - 0x11];
             v4 = MUL_FIXED12_ROUNDED(v11, v11);
             a0->mMoveTargetPos = *v10;

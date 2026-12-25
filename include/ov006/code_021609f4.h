@@ -6,9 +6,9 @@
 #include "main/code_020208f4.h"
 #include "matrix_4x3_basic_2.h"
 
-struct Unkov006_0215e870;
+struct MapToolEntry;
 struct AgilityObstacle;
-void InitAgilityHurdleB(struct AgilityObstacle *obstacle, s32 *heap, struct Unkov006_0215e870 *placement);
+void InitAgilityHurdleB(struct AgilityObstacle *obstacle, s32 *heap, struct MapToolEntry *placement);
 void ResetAgilityHurdleBBar(struct AgilityObstacle *obstacle, s32 barIndex);
 void CollideAgilityHurdleB(struct AgilityObstacle *obstacle);
 void UpdateAgilityHurdleB(struct AgilityObstacle *obstacle);

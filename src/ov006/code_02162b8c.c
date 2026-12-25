@@ -342,12 +342,12 @@ void func_ov006_02162b8c(void) {
     s32 v5;
     s32 v4;
     s32 v13;
-    struct Unkov006_0215e870 *v14;
+    struct MapToolEntry *v14;
     s32 v15;
     s32 v16;
     s32 v17;
     s32 v18;
-    struct Unkov006_0215e870 *v20;
+    struct MapToolEntry *v20;
     s32 v21;
 
     v5 = gMapToolData->mEntryGroups[9].mCount;
@@ -369,21 +369,21 @@ void func_ov006_02162b8c(void) {
             }
             v17 = (&v14->mUnk_20)[v16];
             if (v17 >= 0) {
-                v18 = v14->mUnk_30;
-                v20 = GetMapToolEntry(v18, (s16) v14->mUnk_2c);
+                v18 = v14->mKind;
+                v20 = GetMapToolEntry(v18, (s16) v14->mKindIndex);
                 v21 = -1;
                 gAgiMap->mUnk_66[gAgiMap->mUnk_00][v13] = v17;
                 gAgiMap->mUnk_11a[gAgiMap->mUnk_00][v13] = GetAgiMapNumberCell(v17);
                 if (v13 == 0) {
-                    gAgiMap->mUnk_8e[gAgiMap->mUnk_00][v13] = v14->mUnk_34;
+                    gAgiMap->mUnk_8e[gAgiMap->mUnk_00][v13] = v14->mIsReversed;
                 } else {
-                    gAgiMap->mUnk_8e[gAgiMap->mUnk_00][v13] = v14->mUnk_38;
+                    gAgiMap->mUnk_8e[gAgiMap->mUnk_00][v13] = v14->mIsSecondReversed;
                 }
                 if (v18 == 3 && v20->mUnk_24 == 1) {
                     gAgiMap->mUnk_8e[gAgiMap->mUnk_00][v13] = 1 - gAgiMap->mUnk_8e[gAgiMap->mUnk_00][v13];
                 }
-                gAgiMap->mUnk_b6[gAgiMap->mUnk_00][0] = v20->mUnk_08.x * 0x84 / gField->mRadius + 0x80;
-                gAgiMap->mUnk_b6[gAgiMap->mUnk_00][1] = v20->mUnk_08.z * 0x64 / gField->mRadius + 0x60;
+                gAgiMap->mUnk_b6[gAgiMap->mUnk_00][0] = v20->mPos.x * 0x84 / gField->mRadius + 0x80;
+                gAgiMap->mUnk_b6[gAgiMap->mUnk_00][1] = v20->mPos.z * 0x64 / gField->mRadius + 0x60;
                 switch (v18) {
                     case 1:
                         v21 = 0;
@@ -401,7 +401,7 @@ void func_ov006_02162b8c(void) {
                         v21 = 4;
                         break;
                 }
-                gAgiMap->mUnk_142[gAgiMap->mUnk_00] = (u32) (v20->mUnk_04 + 0xfa5 << 0x10) >> 0x1d;
+                gAgiMap->mUnk_142[gAgiMap->mUnk_00] = (u32) (v20->mRotY + 0xfa5 << 0x10) >> 0x1d;
                 gAgiMap->mUnk_106[gAgiMap->mUnk_00] = data_ov006_02163d5c[v21][gAgiMap->mUnk_142[gAgiMap->mUnk_00]];
                 gAgiMap->mUnk_52[gAgiMap->mUnk_00] = v21;
                 v15 = 1;

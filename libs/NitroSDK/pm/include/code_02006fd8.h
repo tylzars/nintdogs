@@ -570,9 +570,9 @@ struct MapToolData;
 struct DogManager;
 struct FieldSetup;
 struct DogCounters;
-struct Unk0203e1d4;
-struct Unk0203e3b4;
-struct Unk020c7c48W;
+struct DogTan;
+struct DogShadow;
+struct DogLoader;
 
 struct WanderPoint {
     /* 00 */ struct ObjectNode mNode;
@@ -1162,7 +1162,7 @@ struct DogManager {
     /* 003e */ u8 pad_3e[0x2];
     /* 0040 */ s32 mBringTimer;
     /* 0044 */ s32 mPairActionMask;
-    /* 0048 */ struct Unk020c7c48W *mDogLoaders[3];
+    /* 0048 */ struct DogLoader *mDogLoaders[3];
     /* 0054 */ struct DogObject *mDogs[3];
     /* 0060 */ struct WanderPoint *mWanderPoint;
     /* 0064 */ struct FieldControl *mFieldControl;
@@ -1182,10 +1182,10 @@ struct DogManager {
     /* 73e0 */ struct ParticleEmitter *mEffectEmitters[9];
     /* 7404 */ NNSG3dResFileHeader *mShadowModel;
     /* 7408 */ struct ModelRes *mShadowModelRes;
-    /* 740c */ struct Unk0203e3b4 *mShadows[3];
+    /* 740c */ struct DogShadow *mShadows[3];
     /* 7418 */ NNSG3dResFileHeader *mTanModel;
     /* 741c */ struct ModelRes *mTanModelRes;
-    /* 7420 */ struct Unk0203e1d4 *mTanObject;
+    /* 7420 */ struct DogTan *mTanObject;
 };
 
 struct FieldSetup {

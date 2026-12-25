@@ -44,7 +44,7 @@ char *gAgilityBarBJointNames[8] = {"Bar_b1", "Bar_b2", "Bar_b3", "Bar_b4", "Bar_
 
 void NopUpdateAgilityTunnel(void) {}
 
-void InitAgilityBarB(struct AgilityObstacle *obstacle, s32 *heap, struct Unkov006_0215e870 *placement) {
+void InitAgilityBarB(struct AgilityObstacle *obstacle, s32 *heap, struct MapToolEntry *placement) {
     struct AgilityBarB *barB;
     s32 jointIndex;
     s32 sinIndex;
@@ -70,9 +70,9 @@ void InitAgilityBarB(struct AgilityObstacle *obstacle, s32 *heap, struct Unkov00
     SetModelDiffuse(barB->mModel, 0x7fff);
     SetModelLightFlags(barB->mModel, 3);
     AddChildNode(&data_ov006_02164260->mRootNode, &barB->mModel->mNode);
-    barB->mModel->mPos = placement->mUnk_08;
-    barB->mModel->mScale = placement->mUnk_14;
-    sinIndex = placement->mUnk_04 >> 4 << 1;
+    barB->mModel->mPos = placement->mPos;
+    barB->mModel->mScale = placement->mScale;
+    sinIndex = placement->mRotY >> 4 << 1;
     MTX_RotY43_(&barB->mModel->mModelMtx, FX_SinCosTable_[sinIndex], FX_SinCosTable_[sinIndex + 1]);
     barB->mInvRotMtx = barB->mModel->mModelMtx;
     sinIndex = barB->mInvRotMtx.mRows[0].y;
@@ -86,7 +86,7 @@ void InitAgilityBarB(struct AgilityObstacle *obstacle, s32 *heap, struct Unkov00
     barB->mInvRotMtx.mRows[2].y = mtx12;
     for (jointIndex = 0; jointIndex < 8; jointIndex++) {
         along = (jointIndex - 4) * 0x5666u + 0x2b33;
-        sinIndex = placement->mUnk_04 >> 4 << 1;
+        sinIndex = placement->mRotY >> 4 << 1;
         barB->mJointOffsets[jointIndex].x = MUL_FIXED12_ROUNDED(along, FX_SinCosTable_[sinIndex]);
         barB->mJointOffsets[jointIndex].y = 0;
         barB->mJointOffsets[jointIndex].z = MUL_FIXED12_ROUNDED(along, FX_SinCosTable_[sinIndex + 1]);

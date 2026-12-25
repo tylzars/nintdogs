@@ -6,9 +6,9 @@ struct DogObject;
 struct DogAccessory;
 struct BreedVec;
 struct DogScaleTable;
-struct Unk021153a0;
+struct WornAccessory;
 struct ItemObject;
-struct Unk0215a078B;
+struct WornAccessorySet;
 
 struct BreedVec {
     /* 0 */ s16 mX;
@@ -30,7 +30,7 @@ struct DogScaleTable {
     /* 00 */ struct BreedVec mBreedScales[23];
 };
 
-extern struct Unk0215a078B *gWornAccessories;
+extern struct WornAccessorySet *gWornAccessories;
 
 void GetDogCollarPos(Vec3 *outPos, void *dog, s32 row);
 s32 GetDogCollarId(struct DogObject *dog);
@@ -41,11 +41,11 @@ BOOL RequestWornAccessory(s32 dogIndex, s32 row);
 void UploadDogAcceTexturesWrapper(void);
 void UpdateWornAccessories(void);
 void AddDogAcceDrawListWrapper(struct DogObject *view);
-struct Unk0215a078B **ReleaseWornAccessories(void);
-struct Unk0215a078B *InitWornAccessories(s32 *heap);
-struct Unk0215a078B *GetWornAccessories(void);
+struct WornAccessorySet **ReleaseWornAccessories(void);
+struct WornAccessorySet *InitWornAccessories(s32 *heap);
+struct WornAccessorySet *GetWornAccessories(void);
 void UpdateWornAccessorySlot(s32 event, s32 slot, s32 row);
-void PlaceWornAccessory(struct Unk021153a0 *object);
-void ClearWornAccessoryDogFlag(struct Unk021153a0 *accessory);
-void SetupWornAccessory(struct Unk021153a0 *accessory, s32 row, s32 dogIndex);
+void PlaceWornAccessory(struct WornAccessory *object);
+void ClearWornAccessoryDogFlag(struct WornAccessory *accessory);
+void SetupWornAccessory(struct WornAccessory *accessory, s32 row, s32 dogIndex);
 void UpdateRecordItemSound(struct ItemObject *item);

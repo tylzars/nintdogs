@@ -37,7 +37,7 @@ struct AgilityHurdleA {
 struct AgilityObstacle {
     /* 00 */ struct ObjectNode mUnk_00;
     /* 1c */ s32 mUnk_1c;
-    /* 20 */ struct Unkov006_0215e870 *mPlacement;
+    /* 20 */ struct MapToolEntry *mPlacement;
     /* 24 */ s32 pad_24[1];
     /* 28 */ s32 (*mUpdateCallback)();
     /* 2c */ void *mWork;
@@ -64,7 +64,7 @@ s32 GetAgilityObstacleRadius(s32 kind, s32 isWide);
 s32 IsAgilityHurdleAKnockedDown(s32 index);
 void UpdateAgilityHurdleA(struct AgilityObstacle *obstacle);
 void CollideAgilityHurdleA(struct AgilityObstacle *obstacle);
-void InitAgilityHurdleA(struct AgilityObstacle *obstacle, s32 *heap, struct Unkov006_0215e870 *placement);
+void InitAgilityHurdleA(struct AgilityObstacle *obstacle, s32 *heap, struct MapToolEntry *placement);
 
 #include "matrix_4x3_basic_2.h"
 

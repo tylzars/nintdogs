@@ -46,8 +46,8 @@
 #define MAT_ANIM_NSBMA 2
 void (*gSavedNodeDescFunc)(NNSG3dRS *, u32);
 
-static inline s32 GetAnmFrameCount(const struct Unk020c95fcX *resource) {
-    return resource->mUnk_04 << 0xc;
+static inline s32 GetAnmFrameCount(const struct AnmResourceHeader *resource) {
+    return resource->mFrameCount << 0xc;
 }
 
 void SetNsbcaAnim(struct NsbcaAnim *anim, void *resource) {
@@ -66,22 +66,22 @@ void SetNsbcaAnim(struct NsbcaAnim *anim, void *resource) {
         }
         NNS_G3dRenderObjAddAnmObj(anim->mRenderObj, anim->mAnmObj);
         frames = GetAnmFrameCount(anim->mAnmObj->mResAnm);
-        anim->mUnk_14.mPlayMode = 0;
-        anim->mUnk_14.mUnk_01 = 0;
-        anim->mUnk_14.mUnk_02 = 0;
-        anim->mUnk_14.mFrameCount = frames >> 0xc;
-        anim->mUnk_14.mUnk_06 = 0;
-        anim->mUnk_14.mUnk_08 = 0x1000;
-        anim->mUnk_14.mFrameIndex = 0;
+        anim->mFrameState.mPlayMode = 0;
+        anim->mFrameState.mUnk_01 = 0;
+        anim->mFrameState.mUnk_02 = 0;
+        anim->mFrameState.mFrameCount = frames >> 0xc;
+        anim->mFrameState.mUnk_06 = 0;
+        anim->mFrameState.mUnk_08 = 0x1000;
+        anim->mFrameState.mFrameIndex = 0;
         return;
     }
-    anim->mUnk_14.mPlayMode = 0;
-    anim->mUnk_14.mUnk_01 = 0;
-    anim->mUnk_14.mUnk_02 = 0;
-    anim->mUnk_14.mFrameCount = 0;
-    anim->mUnk_14.mUnk_06 = 0;
-    anim->mUnk_14.mUnk_08 = 0x1000;
-    anim->mUnk_14.mFrameIndex = 0;
+    anim->mFrameState.mPlayMode = 0;
+    anim->mFrameState.mUnk_01 = 0;
+    anim->mFrameState.mUnk_02 = 0;
+    anim->mFrameState.mFrameCount = 0;
+    anim->mFrameState.mUnk_06 = 0;
+    anim->mFrameState.mUnk_08 = 0x1000;
+    anim->mFrameState.mFrameIndex = 0;
 }
 
 static inline NNSG3dAnmObj *AllocMatAnmObj(NNSFndHeapHandle heap, NNSG3dRenderObj *renderObj) {

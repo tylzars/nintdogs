@@ -48,15 +48,15 @@ void RotateDogViewerTail3(struct NNSG3dRS *unused, MtxFx43 *jointMtx) {
     RotateDogViewerTailJoint(unused, jointMtx, 2);
 }
 
-void SetupDogViewerModel(struct Unk020c7c48W *loader, s32 isUnload) {
+void SetupDogViewerModel(struct DogLoader *loader, s32 isUnload) {
     struct DogViewerModel *model;
     NNSFndHeapHandle heap;
 
     if (isUnload != 0) {
         return;
     }
-    model = loader->mUnk_94;
-    heap = loader->mUnk_6c;
+    model = loader->mModelObject;
+    heap = loader->mHeap;
     model->mModelObject.mModelFlags |= 4;
     SetModelDiffuse(&model->mModelObject, 0x5294);
     SetModelEmission(&model->mModelObject, 0x4210);
@@ -146,7 +146,7 @@ void *CreateDogViewerView3d(NNSFndHeapHandle heap) {
     struct View3dParams params;
 
     InitG3dManager(heap);
-    AddModelRes(&gDogViewer->mDogLoader->mUnk_98);
+    AddModelRes(&gDogViewer->mDogLoader->mModelRes);
     fieldRes = FindOrAddModelRes(heap, LoadFieldModel(heap, 0));
     shadowRes = FindOrAddModelRes(heap, LoadDogShadowModel(heap));
     AllocDogLoaderVram(gDogViewer->mDogLoader);
@@ -237,7 +237,7 @@ static inline void SetDogViewerSoundAnim(s32 a0) {
 }
 
 void UpdateDogViewer(void) {
-    struct Unk020c7c48W *loader;
+    struct DogLoader *loader;
     u16 prevAnim;
     u16 breed;
     s16 *angle;
@@ -254,7 +254,7 @@ void UpdateDogViewer(void) {
     loader = gDogViewer->mDogLoader;
     prevAnim = gDogViewer->mAnimIndex;
     if (gDogViewer->mViewInputEnabled != 0 && (u16) (gKeyState.mPressed & 1) != 0) {
-        if (loader->mUnk_94 != NULL) {
+        if (loader->mModelObject != NULL) {
             RequestDogModelRelease(loader);
         } else {
             breed = gDogViewer->mDog.mBreed;
@@ -309,7 +309,7 @@ void UpdateDogViewer(void) {
                 gDogViewer->mTailJointIndex = DOG_VIEWER_LAST_TAIL_JOINT;
             }
         }
-        breedIndex = gDogViewer->mDogLoader->mUnk_7a;
+        breedIndex = gDogViewer->mDogLoader->mBreed;
         angle = &data_0213aa1c[breedIndex].mUnk_16[gDogViewer->mTailAngleRow][gDogViewer->mTailJointIndex];
         if ((u16) (gKeyState.mRepeat & 1) != 0) {
             (*angle)++;
@@ -335,27 +335,27 @@ void UpdateDogViewer(void) {
             gDogViewer->mAnimIndex = DOG_VIEWER_LAST_ANIM;
         }
     }
-    if (loader->mUnk_94 != NULL && prevAnim != gDogViewer->mAnimIndex) {
+    if (loader->mModelObject != NULL && prevAnim != gDogViewer->mAnimIndex) {
         animInfo = &data_0212c9dc[gDogViewer->mAnimIndex];
         if (animInfo->mIsInArchive == 0) {
             RequestDogAnim(gDogViewer->mDogLoader, 0, gDogViewer->mAnimIndex);
         } else {
-            model = gDogViewer->mDogLoader->mUnk_94;
+            model = gDogViewer->mDogLoader->mModelObject;
             modelAnim = model->mModelObject.mNsbcaAnims;
             snprintf(path, 0x40, gKeepNsbcaPathFormat, animInfo->mFileName);
             SetModelNsbcaAnim(&model->mModelObject, FindDogKeepEntry(path));
             SetDogViewerSoundAnim(0);
-            modelAnim->mUnk_14.mPlayMode = 0;
+            modelAnim->mFrameState.mPlayMode = 0;
         }
     }
     UpdateDogLoader(loader);
     G3X_SetToonTable(gDogViewerToonTable);
     DrawView3d(gDogViewer->mView3d);
-    if (loader->mUnk_94 != NULL) {
-        model = loader->mUnk_94;
+    if (loader->mModelObject != NULL) {
+        model = loader->mModelObject;
         anims = model->mModelObject.mNsbcaAnims;
         for (i = 0; i < DOG_VIEWER_SOUND_SLOT_COUNT; i++) {
-            frames[i] = anims->mUnk_14.mFrameIndex;
+            frames[i] = anims->mFrameState.mFrameIndex;
         }
         UpdateDogAnimSound(&gDogViewer->mSound, NULL, frames, gDogViewer->mUnk_86e);
     }

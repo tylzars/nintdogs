@@ -421,15 +421,15 @@ BOOL SetDogRubState(struct DogObject *dog, s32 pose, u32 rubFrames);
 BOOL PickDogCondition45RubState(struct DogObject *dog, s32 pose);
 BOOL PickDogRubState(struct DogObject *dog, s32 pose);
 
-struct Unk02135154;
-struct Unk02135154B;
+struct DogKindLevelWeights;
+struct DogLevelWeights;
 
-struct Unk02135154B {
-    /* 0 */ s16 mUnk_00[4];
+struct DogLevelWeights {
+    /* 0 */ s16 mWeights[4];
 };
 
-struct Unk02135154 {
-    /* 0 */ struct Unk02135154B mUnk_00[9];
+struct DogKindLevelWeights {
+    /* 0 */ struct DogLevelWeights mKindWeights[9];
 };
 
 extern u16 data_02139acc[];
@@ -493,14 +493,14 @@ BOOL IsItemFarFromCamera(void *dogArg, struct ItemObject *item, s32 shortRange);
 
 BOOL IsDogInCatchWindow(struct DogObject *dog);
 
-struct Unk02139b78;
+struct DogLayerNsbcaAnims;
 
-struct Unk02139b78 {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
+struct DogLayerNsbcaAnims {
+    /* 0 */ s16 mNsbcaIndex;
+    /* 2 */ s16 mSecondNsbcaIndex;
 };
 
-extern struct Unk02139b78 data_02139b78[];
+extern struct DogLayerNsbcaAnims data_02139b78[];
 
 BOOL IsDogSkippingItemContact(struct DogObject *dog);
 BOOL IsDogJustLanded(struct DogObject *dog);
@@ -531,23 +531,23 @@ BOOL TrySetDogConditionState(struct DogObject *dog, struct ItemObject *item);
 BOOL IsDogCondition3High(struct DogObject *dog);
 BOOL IsDogCondition3VeryHigh(struct DogObject *dog);
 
-struct Unkov006_0215e870;
+struct MapToolEntry;
 
-struct Unkov006_0215e870 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ Vec3 mUnk_08;
-    /* 14 */ Vec3 mUnk_14;
+struct MapToolEntry {
+    /* 00 */ u16 mType;
+    /* 02 */ u16 mRotX;
+    /* 04 */ u16 mRotY;
+    /* 06 */ u16 mRotZ;
+    /* 08 */ Vec3 mPos;
+    /* 14 */ Vec3 mScale;
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
+    /* 2c */ s32 mKindIndex;
+    /* 30 */ s32 mKind;
+    /* 34 */ s32 mIsReversed;
+    /* 38 */ s32 mIsSecondReversed;
+    /* 3c */ s32 mLinkedIndex;
 };
 
 extern s16 gDogRecentTargetFrameCounts[];
@@ -564,8 +564,8 @@ void FinishDogTarget(void *dogObject);
 void RemoveDogRecentItems(void);
 BOOL IsDogTargetNotRecent(struct DogObject *dog, s32 targetId);
 BOOL IsDogTargetingCamera(struct DogObject *dog);
-struct Unkov006_0215e870 *GetDogTargetSpot(struct DogObject *dog);
-struct Unkov006_0215e870 *GetDogTargetGroup9Entry(struct DogObject *dog);
+struct MapToolEntry *GetDogTargetSpot(struct DogObject *dog);
+struct MapToolEntry *GetDogTargetGroup9Entry(struct DogObject *dog);
 struct ItemObject *GetDogTargetItem(struct DogObject *dog);
 struct DogObject *GetDogOtherDog(struct DogObject *dog);
 void *GetDogPartnerDog(struct DogObject *dog);
@@ -644,15 +644,15 @@ void UpdateDogStatsPerSecond(struct DogObject *dog);
 
 #include "code_020142a4.h"
 
-struct Unk02139bd0 {
-    /* 00 */ s16 mUnk_00[9];
+struct DogKindStat5Changes {
+    /* 00 */ s16 mKindChanges[9];
 };
 
-struct Unk02135274 {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ s16 mUnk_04;
-    /* 6 */ s16 mUnk_06;
+struct DogStateStatChanges {
+    /* 0 */ s16 mUpdateStat0Change;
+    /* 2 */ s16 mUpdateStat1Change;
+    /* 4 */ s16 mEnterStat0Change;
+    /* 6 */ s16 mEnterStat1Change;
 };
 
 BOOL IsDogStat3Or4Full(struct DogObject *dog);
@@ -1551,26 +1551,26 @@ void RequestDogTrick(struct DogObject *dog, s16 trickIndex, s32 skipTraining);
 
 #include "code_020742bc.h"
 
-struct Unk0203e1d4;
-struct Unk0203e3b4;
+struct DogTan;
+struct DogShadow;
 struct Unk0203e5f0;
 struct NNSSndSeqPlayer;
 struct Unk020a72f0B;
 struct NsbcaAnim;
-struct Unk020c95fcX;
-struct Unk021153a0;
-struct Unk0215a078B;
+struct AnmResourceHeader;
+struct WornAccessory;
+struct WornAccessorySet;
 
-struct Unk0203e3b4 {
-    /* 00 */ struct ModelObject mUnk_00;
-    /* 88 */ s16 mUnk_88;
+struct DogShadow {
+    /* 00 */ struct ModelObject mModelObject;
+    /* 88 */ s16 mDogIndex;
 };
 
-struct Unk0203e1d4 {
-    /* 00 */ struct ModelObject mUnk_00;
-    /* 88 */ s16 mUnk_88;
-    /* 8a */ s16 mUnk_8a;
-    /* 8c */ MtxFx43 mUnk_8c[3];
+struct DogTan {
+    /* 00 */ struct ModelObject mModelObject;
+    /* 88 */ s16 mDogIndex;
+    /* 8a */ s16 mMouthKind;
+    /* 8c */ MtxFx43 mDogRotMtxs[3];
 };
 
 struct Unk020a72f0B {
@@ -1580,30 +1580,30 @@ struct Unk020a72f0B {
 
 struct NsbcaAnim {
     /* 00 */ s32 mNodeMask;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
+    /* 04 */ s16 mBlendFrames;
+    /* 06 */ s16 mBlendFrameCount;
     /* 08 */ s32 mBlendRatio;
     /* 0c */ NNSG3dRenderObj *mRenderObj;
     /* 10 */ NNSG3dAnmObj *mAnmObj;
-    /* 14 */ struct AnimFrameState mUnk_14;
+    /* 14 */ struct AnimFrameState mFrameState;
 };
 
-struct Unk020c95fcX {
+struct AnmResourceHeader {
     /* 0 */ s32 pad_00[1];
-    /* 4 */ u16 mUnk_04;
+    /* 4 */ u16 mFrameCount;
 };
 
-struct Unk021153a0 {
-    /* 00 */ struct ModelObject mUnk_00;
-    /* 88 */ s32 mUnk_88;
-    /* 8c */ s16 mUnk_8c;
+struct WornAccessory {
+    /* 00 */ struct ModelObject mModelObject;
+    /* 88 */ s32 mKind;
+    /* 8c */ s16 mDogIndex;
     /* 8e */ u8 pad_8e[0x2];
-    /* 90 */ s32 mUnk_90;
+    /* 90 */ s32 mArcName;
 };
 
-struct Unk0215a078B {
-    /* 0 */ s16 mUnk_00[4];
-    /* 8 */ struct Unk021153a0 *mUnk_08[1];
+struct WornAccessorySet {
+    /* 0 */ s16 mStates[4];
+    /* 8 */ struct WornAccessory *mAccessories[1];
 };
 
 extern char *data_02139ccc[];
@@ -1611,9 +1611,9 @@ extern char *data_02139ccc[];
 void ResetDogStat6(struct DogObject *dog);
 void SetDogCommandedTrick(struct DogObject *dog, s32 trickIndex);
 void CountDogSettleEvent(struct DogObject *dog, s32 stage);
-void ClaimDogTan(struct Unk0203e1d4 *tan, s32 dogIndex);
-void UpdateDogTan(struct Unk0203e1d4 *tan);
-void UpdateDogShadow(struct Unk0203e3b4 *shadow);
+void ClaimDogTan(struct DogTan *tan, s32 dogIndex);
+void UpdateDogTan(struct DogTan *tan);
+void UpdateDogShadow(struct DogShadow *shadow);
 void SetDogNextAnim(struct DogObject *dog, s32 slot, s32 animId);
 void SetDogState(struct DogObject *dog, s32 state);
 void ReleaseDog(struct DogObject *dog);
@@ -1632,11 +1632,11 @@ struct Unk020aaa80B {
     /* 5c */ s32 mUnk_5c;
 };
 
-struct Unk0203ec80K {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
+struct DogLookBlendParams {
+    /* 0 */ s32 mLookBlendGoal;
+    /* 4 */ s32 mLookBlendPerFrame;
+    /* 8 */ s32 mTwistBlendGoal;
+    /* c */ s32 mTwistBlendPerFrame;
 };
 
 s32 MTX_Scale43_(void *a0, s32 a1, s32 a2, s32 a3);
@@ -1649,9 +1649,9 @@ extern char gWinkDNsbtpName[];
 extern char data_02139b48[];
 extern char gWinkFNsbtpName[];
 extern char *data_02139ce4[];
-extern struct Unk0203ec80K data_0213a47c[25];
+extern struct DogLookBlendParams data_0213a47c[25];
 
-void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease);
+void InitOrReleaseDog(struct DogLoader *loader, s32 isRelease);
 
 void ResetDogBringDelay(struct DogObject *dog);
 void PlaceDogAfterSleep(struct DogObject *dog);
@@ -1661,18 +1661,18 @@ void ResetDogStats(struct DogObject *dog);
 
 void ApplyElapsedTimeToDog(struct DogObject *a0, s64 a1);
 
-struct Unk02139a6c;
-struct Unk02139a78;
+struct DogCondition2Limits;
+struct DogKindSleepMinutes;
 
-struct Unk02139a6c {
-    /* 0 */ s16 mUnk_00[5];
+struct DogCondition2Limits {
+    /* 0 */ s16 mKindLimits[5];
 };
 
-struct Unk02139a78 {
-    /* 0 */ s16 mUnk_00[5];
+struct DogKindSleepMinutes {
+    /* 0 */ s16 mKindMinutes[5];
 };
 
-extern struct Unk02139a78 data_02139a78;
+extern struct DogKindSleepMinutes data_02139a78;
 extern u16 data_02139ac0[];
 extern u16 data_02139ba8[];
 extern u16 gDogStat5Limits[];
@@ -1691,49 +1691,49 @@ s32 GetDogStat5HighLimit(struct DogObject *dog);
 #include "code_020584d0.h"
 #include "code_02058408.h"
 
-struct Unk020c7c48;
-struct Unk020c7c48W;
+struct DogAnmSlot;
+struct DogLoader;
 struct DogAnmBuffer;
 struct ObjectNode;
 struct FileManager;
 struct NNSG2dCharacterData;
 
-struct Unk020c7c48 {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ struct DogAnmBuffer *mUnk_04[2];
+struct DogAnmSlot {
+    /* 0 */ u16 mBufferIndex;
+    /* 2 */ s16 mLoadState;
+    /* 4 */ struct DogAnmBuffer *mBuffers[2];
 };
 
-struct Unk020c7c48W {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ FSFile mUnk_04;
-    /* 48 */ struct GroupNode mUnk_48;
-    /* 6c */ NNSFndHeapHandle mUnk_6c;
-    /* 70 */ NNSFndHeapHandle mUnk_70;
+struct DogLoader {
+    /* 00 */ s16 mState;
+    /* 02 */ u16 mUploadFlags;
+    /* 04 */ FSFile mArcFile;
+    /* 48 */ struct GroupNode mNode;
+    /* 6c */ NNSFndHeapHandle mHeap;
+    /* 70 */ NNSFndHeapHandle mModelHeap;
     /* 74 */ s32 (*mUnk_74)();
-    /* 78 */ s16 mUnk_78;
-    /* 7a */ u16 mUnk_7a;
-    /* 7c */ u16 mUnk_7c;
+    /* 78 */ s16 mDogIndex;
+    /* 7a */ u16 mBreed;
+    /* 7c */ u16 mVariant;
     /* 7e */ u8 pad_7e[0x2];
-    /* 80 */ u32 mUnk_80;
-    /* 84 */ FSArchive *mUnk_84;
-    /* 88 */ NNSG2dBinaryFileHeader *mUnk_88;
-    /* 8c */ Unk02085d14 *mUnk_8c;
-    /* 90 */ NNSG2dPaletteData *mUnk_90;
-    /* 94 */ void *mUnk_94;
-    /* 98 */ struct ModelRes mUnk_98;
-    /* b0 */ s32 mUnk_b0;
+    /* 80 */ u32 mObjectSize;
+    /* 84 */ FSArchive *mArchive;
+    /* 88 */ NNSG2dBinaryFileHeader *mCellLayout;
+    /* 8c */ Unk02085d14 *mNceData;
+    /* 90 */ NNSG2dPaletteData *mPalette;
+    /* 94 */ void *mModelObject;
+    /* 98 */ struct ModelRes mModelRes;
+    /* b0 */ s32 mTexKey;
     /* b4 */ s32 mUnk_b4;
-    /* b8 */ s32 mUnk_b8;
+    /* b8 */ s32 mPlttKey;
     /* bc */ s32 mUnk_bc;
-    /* c0 */ struct Unk020c7c48 mUnk_c0[6];
+    /* c0 */ struct DogAnmSlot mAnmSlots[6];
 };
 
 s32 MTX_RotX43_(void *a0, s32 a1, s32 a2);
 s32 MTX_RotZ43_(void *a0, s32 a1, s32 a2);
 
-struct Unk0203e1d4 *CreateDogTanObject(NNSFndHeapHandle heap);
+struct DogTan *CreateDogTanObject(NNSFndHeapHandle heap);
 struct DogManager **ReleaseDogManager(void);
 void WriteBackDog(s32 dogIndex);
 void CreateDogShadowsAndTan(NNSFndHeapHandle heap, struct GroupNode *node);

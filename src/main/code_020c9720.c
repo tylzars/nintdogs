@@ -443,18 +443,18 @@ static inline NNSG3dAnmObj *AllocJointAnmObj(NNSFndHeapHandle heap, NNSG3dRender
 
 static inline void InitNsbcaAnim(struct NsbcaAnim *anim, NNSG3dRenderObj *renderObj, NNSG3dAnmObj *anmObj) {
     anim->mNodeMask = 0;
-    anim->mUnk_04 = gDefaultBlendFrameCount;
-    anim->mUnk_06 = gDefaultBlendFrameCount;
+    anim->mBlendFrames = gDefaultBlendFrameCount;
+    anim->mBlendFrameCount = gDefaultBlendFrameCount;
     anim->mBlendRatio = 0x1000;
     anim->mRenderObj = renderObj;
     anim->mAnmObj = anmObj;
-    anim->mUnk_14.mPlayMode = 0;
-    anim->mUnk_14.mUnk_01 = 0;
-    anim->mUnk_14.mUnk_02 = 0;
-    anim->mUnk_14.mFrameCount = 0;
-    anim->mUnk_14.mUnk_06 = 0;
-    anim->mUnk_14.mUnk_08 = 0x1000;
-    anim->mUnk_14.mFrameIndex = 0;
+    anim->mFrameState.mPlayMode = 0;
+    anim->mFrameState.mUnk_01 = 0;
+    anim->mFrameState.mUnk_02 = 0;
+    anim->mFrameState.mFrameCount = 0;
+    anim->mFrameState.mUnk_06 = 0;
+    anim->mFrameState.mUnk_08 = 0x1000;
+    anim->mFrameState.mFrameIndex = 0;
 }
 
 struct NsbcaAnim *CreateNsbcaAnims(NNSFndHeapHandle heap, s32 count, NNSG3dRenderObj *renderObj) {

@@ -10,13 +10,13 @@ void UpdateDogState1263(struct DogObject *dog) {
 }
 
 void UpdateAgilityDogWander(struct DogObject *dog) {
-    struct Unkov006_0215e870 *spot;
+    struct MapToolEntry *spot;
     Vec3 *spotPos;
 
     spot = GetDogTargetSpot(dog);
     if (spot != NULL) {
         spotPos = &dog->mLookTargetPos;
-        *spotPos = spot->mUnk_08;
+        *spotPos = spot->mPos;
         dog->mMoveTargetPos = *spotPos;
         SetDogFaceTargetAhead(dog);
         UpdateDogWalkToTarget(dog, 0x392);

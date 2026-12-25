@@ -54,9 +54,9 @@ void func_ov006_0215dc14(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
 
 void func_ov006_0215e148(struct DogObject *a0);
 
-struct Unkov006_0215e870;
+struct MapToolEntry;
 
-s32 func_ov006_0215e870(struct DogObject *a0, struct Unkov006_0215e870 *a1, s32 a2, s32 a3);
+s32 func_ov006_0215e870(struct DogObject *a0, struct MapToolEntry *a1, s32 a2, s32 a3);
 void func_ov006_0215ea88(struct DogObject *a0);
 void func_ov006_0215ea94(struct DogObject *a0);
 void func_ov006_0215eaa0(struct DogObject *a0);

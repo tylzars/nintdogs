@@ -329,7 +329,7 @@ void EnterDogState938(struct DogObject *dog) {
 }
 
 void SetDogScatteredViewSpot(struct DogObject *dog) {
-    struct Unkov006_0215e870 *point;
+    struct MapToolEntry *point;
     struct DogManager *manager;
     s32 seed;
     s32 value;
@@ -342,7 +342,7 @@ void SetDogScatteredViewSpot(struct DogObject *dog) {
     if (gFieldSetup->mMode == 1 || gFieldSetup->mMode == 4) {
         point = GetMapToolEntry(0, 0);
         if (point != NULL) {
-            dog->mMoveTargetPos = point->mUnk_08;
+            dog->mMoveTargetPos = point->mPos;
         }
         dog->mLookTargetPos = gFieldControl->mCamera->mCamera.mPos;
         manager = gDogManager;

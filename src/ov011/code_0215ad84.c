@@ -96,7 +96,7 @@ void UpdateDogViewerModel(struct DogViewerModel *model) {
     viewer = gDogViewer;
     soundSlot = viewer->mSoundSlot;
     prevSoundSlot = viewer->mPrevSoundSlot;
-    playback = &anim->mUnk_14;
+    playback = &anim->mFrameState;
     frameStep = 0x1000;
     if (prevSoundSlot != soundSlot) {
         viewer->mPrevSoundSlot = soundSlot;
@@ -105,7 +105,7 @@ void UpdateDogViewerModel(struct DogViewerModel *model) {
     if (IsNextDogAnmLoaded(gDogViewer->mDogLoader, 0) != 0) {
         SetModelNsbcaAnim(&model->mModelObject, GetNextDogAnm(gDogViewer->mDogLoader, 0));
         SetDogViewerModelSoundAnim(0);
-        anim->mUnk_14.mPlayMode = 0;
+        anim->mFrameState.mPlayMode = 0;
         ReleaseDogAnimBuffer(gDogViewer->mDogLoader, 0);
         SwapDogAnimBuffer(gDogViewer->mDogLoader, 0);
     }
@@ -163,7 +163,7 @@ void RotateDogViewerTailJoint(struct NNSG3dRS *unused, MtxFx43 *jointMtx, s32 jo
     SetVec3_inline(&axisZ, jointMtx->mRows[2].x, jointMtx->mRows[2].y, jointMtx->mRows[2].z);
     turnY = (u16) ((struct DogViewerModel *) ptr)->mTailAngleY;
     turnZ = ((struct DogViewerModel *) ptr)->mTailAngleZ +
-            GetBreedTailAngle((s16) viewer->mDogLoader->mUnk_7a, viewer->mTailAngleRow, joint);
+            GetBreedTailAngle((s16) viewer->mDogLoader->mBreed, viewer->mTailAngleRow, joint);
     if (joint == 0) {
         turnY = (u32) (turnY << 0x10 >> 1) >> 0x10;
     }

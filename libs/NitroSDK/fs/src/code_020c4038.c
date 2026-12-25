@@ -78,7 +78,7 @@ void InitToyBirdItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     file = GetFileEntryByIndex(ArchiveFileGetAddress(jointPath), 0);
     jointAnim = item->mModelObject.mNsbcaAnims;
     SetNsbcaAnim(jointAnim, file);
-    ResetToyBirdAnim_inline(&jointAnim->mUnk_14);
+    ResetToyBirdAnim_inline(&jointAnim->mFrameState);
     CreateModelNsbtpAnims(&item->mModelObject, heap, 1);
     snprintf(patternPath, 0x40, "%s:Tbird.nsbtp", item->mArcName);
     file = GetFileEntryByIndex(ArchiveFileGetAddress(patternPath), 0);
@@ -112,7 +112,7 @@ void EnterToyBirdState(struct ItemObject *ptr) {
             ShowItem(ptr);
             patternAnim = item->mModelObject.mNsbtpAnims;
             jointAnim = item->mModelObject.mNsbcaAnims;
-            jointAnim->mUnk_14.mFrameIndex = 0;
+            jointAnim->mFrameState.mFrameIndex = 0;
             patternAnim->mPlayMode.mFrameIndex = 0;
             return;
         case 3:
@@ -120,7 +120,7 @@ void EnterToyBirdState(struct ItemObject *ptr) {
             item->mStatus.mMoveLevel = 0;
             patternAnim = item->mModelObject.mNsbtpAnims;
             jointAnim = item->mModelObject.mNsbcaAnims;
-            jointAnim->mUnk_14.mFrameIndex = 0x1000;
+            jointAnim->mFrameState.mFrameIndex = 0x1000;
             patternAnim->mPlayMode.mFrameIndex = 0x1000;
             work->mUnk_04 = 0;
             StartItemMicRecording(&item->mSound);
@@ -221,7 +221,7 @@ void UpdateDraggedToyBird(struct ItemObject *item) {
     }
     patternAnim = item->mModelObject.mNsbtpAnims;
     jointAnim = item->mModelObject.mNsbcaAnims;
-    jointAnim->mUnk_14.mFrameIndex = 0;
+    jointAnim->mFrameState.mFrameIndex = 0;
     patternAnim->mPlayMode.mFrameIndex = 0;
     PlayItemSound(&item->mSound, 8);
     work->mUnk_04 = 0x1;

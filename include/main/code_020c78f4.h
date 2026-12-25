@@ -9,12 +9,12 @@
 #include "main/code_020c665c.h"
 #include "main/code_020c6858.h"
 
-struct Unk020c7c48W;
-void UpdateDogLoader(struct Unk020c7c48W *loader);
-NNSG3dResMdlSet *UploadDogModelTex(struct Unk020c7c48W *loader);
-BOOL StartDogArcLoad(struct Unk020c7c48W *loader, s32 breed, s32 variant);
-BOOL IsNextDogAnmLoaded(struct Unk020c7c48W *loader, s32 slot);
-void SwapDogAnimBuffer(struct Unk020c7c48W *loader, s32 slot);
+struct DogLoader;
+void UpdateDogLoader(struct DogLoader *loader);
+NNSG3dResMdlSet *UploadDogModelTex(struct DogLoader *loader);
+BOOL StartDogArcLoad(struct DogLoader *loader, s32 breed, s32 variant);
+BOOL IsNextDogAnmLoaded(struct DogLoader *loader, s32 slot);
+void SwapDogAnimBuffer(struct DogLoader *loader, s32 slot);
 void ReleaseDogAnimBuffer(void *object, s32 slot);
 void *GetNextDogAnm(void *object, s32 slot);
 u32 OpenFileFastWrapper(FSFile *file, FSFileID fileId);

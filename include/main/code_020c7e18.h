@@ -6,7 +6,7 @@
 #include "sound_archive_open_and_lookup.h"
 
 struct DogObject;
-struct Unk020c7c48W;
+struct DogLoader;
 struct DogAnmBuffer;
 struct ModelLoader;
 
@@ -32,12 +32,12 @@ extern struct DogAnmBuffer *gDogAnmBufferPool;
 extern s32 gDogAnmFileIdsReady;
 extern FSFileID gDogAnmFileIds[];
 
-s32 FinishDogArcLoad(struct Unk020c7c48W *loader);
-BOOL RequestDogModelRelease(struct Unk020c7c48W *loader);
-s32 LoadDogArcAndWait(struct Unk020c7c48W *loader, s32 breed, s32 variant);
-s32 AllocDogLoaderVram(struct Unk020c7c48W *loader);
+s32 FinishDogArcLoad(struct DogLoader *loader);
+BOOL RequestDogModelRelease(struct DogLoader *loader);
+s32 LoadDogArcAndWait(struct DogLoader *loader, s32 breed, s32 variant);
+s32 AllocDogLoaderVram(struct DogLoader *loader);
 void AddDogLoaderToView(void *loaderPtr, struct DogObject *view);
-struct Unk020c7c48W *CreateDogLoader(void *heap, s32 *modelHeap, s32 objectSize, s32 dogIndex);
+struct DogLoader *CreateDogLoader(void *heap, s32 *modelHeap, s32 objectSize, s32 dogIndex);
 struct DogAnmBuffer **ClearDogAnmBufferPoolPointer(void);
 void CreateDogAnmBufferPool(NNSFndHeapHandle heap, s32 dogCount);
 void NopDogAnmBufferCallback(void);

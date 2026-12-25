@@ -43,9 +43,9 @@ static inline BOOL IsFileReadBusy(const FSFile *file) {
 }
 
 // Closes finished animation reads, then moves the dog load on by one step.
-void UpdateDogLoader(struct Unk020c7c48W *loader) {
+void UpdateDogLoader(struct DogLoader *loader) {
     s16 i;
-    struct Unk020c7c48 *slot;
+    struct DogAnmSlot *slot;
     s32 (*loadCallback)();
     s32 state;
     void *modelHeap;
@@ -53,33 +53,33 @@ void UpdateDogLoader(struct Unk020c7c48W *loader) {
     s32 (*releaseCallback)();
     void *heap;
 
-    slot = loader->mUnk_c0;
+    slot = loader->mAnmSlots;
     for (i = 0; i < 6; i++) {
-        if (slot->mUnk_02 == 1) {
-            file = &slot->mUnk_04[slot->mUnk_00 ^ 1]->mFile;
+        if (slot->mLoadState == 1) {
+            file = &slot->mBuffers[slot->mBufferIndex ^ 1]->mFile;
             if (IsFileReadBusy(file) == 0) {
                 if (IsFileOpen(file) != 0) {
                     FS_CloseFile(file);
                 }
-                slot->mUnk_02 = 2;
+                slot->mLoadState = 2;
             }
         }
         slot++;
     }
-    state = loader->mUnk_00;
+    state = loader->mState;
     switch (state) {
         case 1:
             FinishDogArcLoad(loader);
             return;
         case 2:
-            if (loader->mUnk_c0[0].mUnk_02 == 2) {
-                loader->mUnk_00 = 3;
+            if (loader->mAnmSlots[0].mLoadState == 2) {
+                loader->mState = 3;
             }
             return;
         case 3:
-            loader->mUnk_00 = 4;
-            loader->mUnk_94 = CreateModelObject(loader->mUnk_70, loader->mUnk_80, &loader->mUnk_98);
-            AddChildNode(&loader->mUnk_48, loader->mUnk_94);
+            loader->mState = 4;
+            loader->mModelObject = CreateModelObject(loader->mModelHeap, loader->mObjectSize, &loader->mModelRes);
+            AddChildNode(&loader->mNode, loader->mModelObject);
             loadCallback = loader->mUnk_74;
             if (loadCallback == NULL) {
                 return;
@@ -87,27 +87,27 @@ void UpdateDogLoader(struct Unk020c7c48W *loader) {
             loadCallback(loader, 0);
             return;
         case 5:
-            loader->mUnk_00 = 0;
+            loader->mState = 0;
             releaseCallback = loader->mUnk_74;
             if (releaseCallback != NULL) {
                 releaseCallback(loader, 1);
             }
-            RemoveChildNode(&loader->mUnk_48, loader->mUnk_94);
-            loader->mUnk_94 = NULL;
-            loader->mUnk_88 = NULL;
-            loader->mUnk_8c = NULL;
-            loader->mUnk_90 = NULL;
-            loader->mUnk_7a = 0xffff;
-            heap = loader->mUnk_70;
-            if (loader->mUnk_6c != heap) {
+            RemoveChildNode(&loader->mNode, loader->mModelObject);
+            loader->mModelObject = NULL;
+            loader->mCellLayout = NULL;
+            loader->mNceData = NULL;
+            loader->mPalette = NULL;
+            loader->mBreed = 0xffff;
+            heap = loader->mModelHeap;
+            if (loader->mHeap != heap) {
                 NNS_FndFreeByStateToFrmHeap((NNSFndHeapHandle) heap, 0x44464357);
             }
-            NNS_FndFreeByStateToFrmHeap((NNSFndHeapHandle) loader->mUnk_6c, 0x4446434d);
-            modelHeap = loader->mUnk_70;
-            if (loader->mUnk_6c != modelHeap) {
+            NNS_FndFreeByStateToFrmHeap((NNSFndHeapHandle) loader->mHeap, 0x4446434d);
+            modelHeap = loader->mModelHeap;
+            if (loader->mHeap != modelHeap) {
                 NNS_FndRecordStateForFrmHeap(modelHeap, 0x44464357);
             }
-            NNS_FndRecordStateForFrmHeap((NNSFndHeapHandle) loader->mUnk_6c, 0x4446434d);
+            NNS_FndRecordStateForFrmHeap((NNSFndHeapHandle) loader->mHeap, 0x4446434d);
             return;
         case 0:
         case 4:
@@ -116,24 +116,24 @@ void UpdateDogLoader(struct Unk020c7c48W *loader) {
     }
 }
 
-NNSG3dResMdlSet *UploadDogModelTex(struct Unk020c7c48W *loader) {
+NNSG3dResMdlSet *UploadDogModelTex(struct DogLoader *loader) {
     s32 flags;
     NNSG3dResFileHeader *resource;
     void *tex;
     NNSG3dResMdlSet *mdlSet;
 
-    flags = loader->mUnk_02;
+    flags = loader->mUploadFlags;
     if ((flags & 1) == 0) {
         return (NNSG3dResMdlSet *) flags;
     }
-    loader->mUnk_02 = flags & ~1;
-    resource = loader->mUnk_98.mResFile;
+    loader->mUploadFlags = flags & ~1;
+    resource = loader->mModelRes.mResFile;
     tex = NNS_G3dGetTex(resource);
     if (tex != NULL) {
         NNS_G3dTex4x4GetRequiredSize(tex);
         NNS_G3dPlttGetRequiredSize(tex);
-        NNS_G3dTexSetTexKey(tex, 0, loader->mUnk_b0);
-        NNS_G3dPlttSetPlttKey(tex, loader->mUnk_b8);
+        NNS_G3dTexSetTexKey(tex, 0, loader->mTexKey);
+        NNS_G3dPlttSetPlttKey(tex, loader->mPlttKey);
         NNS_G3dTexLoad(tex, 1);
         NNS_G3dPlttLoad(tex, 1);
     }
@@ -144,7 +144,7 @@ NNSG3dResMdlSet *UploadDogModelTex(struct Unk020c7c48W *loader) {
     return (NNSG3dResMdlSet *) NNS_G3dBindMdlSet(mdlSet, tex);
 }
 
-BOOL StartDogArcLoad(struct Unk020c7c48W *loader, s32 breed, s32 variant) {
+BOOL StartDogArcLoad(struct DogLoader *loader, s32 breed, s32 variant) {
     BOOL started;
     s32 size;
     u8 *block;
@@ -152,43 +152,43 @@ BOOL StartDogArcLoad(struct Unk020c7c48W *loader, s32 breed, s32 variant) {
 
     started = FALSE;
     BuildDogArcPath(path, 0x40, breed, variant);
-    if (FS_OpenFile(&loader->mUnk_04, path) != 0) {
-        size = loader->mUnk_04.mProp.w.mUnk_08 - loader->mUnk_04.mProp.w.mUnk_04;
-        block = HeapAllocAligned(loader->mUnk_6c, ((size + 0xf) & ~0xf) + 0x60, 0x10);
-        FS_ReadFileAsync(&loader->mUnk_04, block + 0x60, size);
-        loader->mUnk_84 = (FSArchive *) block;
-        loader->mUnk_7a = breed;
-        loader->mUnk_7c = variant;
-        loader->mUnk_00 = 1;
+    if (FS_OpenFile(&loader->mArcFile, path) != 0) {
+        size = loader->mArcFile.mProp.w.mUnk_08 - loader->mArcFile.mProp.w.mUnk_04;
+        block = HeapAllocAligned(loader->mHeap, ((size + 0xf) & ~0xf) + 0x60, 0x10);
+        FS_ReadFileAsync(&loader->mArcFile, block + 0x60, size);
+        loader->mArchive = (FSArchive *) block;
+        loader->mBreed = breed;
+        loader->mVariant = variant;
+        loader->mState = 1;
         RequestDogAnim(loader, 0, 0);
         started = TRUE;
     }
     return started;
 }
 
-BOOL IsNextDogAnmLoaded(struct Unk020c7c48W *loader, s32 slot) {
-    return loader->mUnk_c0[(s16) slot].mUnk_02 == 2;
+BOOL IsNextDogAnmLoaded(struct DogLoader *loader, s32 slot) {
+    return loader->mAnmSlots[(s16) slot].mLoadState == 2;
 }
 
-void SwapDogAnimBuffer(struct Unk020c7c48W *loader, s32 slot) {
-    struct Unk020c7c48 *entry;
+void SwapDogAnimBuffer(struct DogLoader *loader, s32 slot) {
+    struct DogAnmSlot *entry;
 
-    entry = &loader->mUnk_c0[(s16) slot];
-    if (entry->mUnk_02 == 2) {
-        entry->mUnk_00 ^= 1;
-        entry->mUnk_02 = 0;
+    entry = &loader->mAnmSlots[(s16) slot];
+    if (entry->mLoadState == 2) {
+        entry->mBufferIndex ^= 1;
+        entry->mLoadState = 0;
     }
 }
 
 // Drops one use of the slot's buffer and forgets its animation when unused.
 void ReleaseDogAnimBuffer(void *object, s32 slot) {
-    struct Unk020c7c48W *loader;
-    struct Unk020c7c48 *entry;
+    struct DogLoader *loader;
+    struct DogAnmSlot *entry;
     struct DogAnmBuffer *buffer;
 
     loader = object;
-    entry = &loader->mUnk_c0[(s16) slot];
-    buffer = entry->mUnk_04[entry->mUnk_00];
+    entry = &loader->mAnmSlots[(s16) slot];
+    buffer = entry->mBuffers[entry->mBufferIndex];
     if (!buffer) {
         return;
     }
@@ -199,12 +199,12 @@ void ReleaseDogAnimBuffer(void *object, s32 slot) {
 }
 
 void *GetNextDogAnm(void *object, s32 slot) {
-    struct Unk020c7c48W *loader;
-    struct Unk020c7c48 *entry;
+    struct DogLoader *loader;
+    struct DogAnmSlot *entry;
 
     loader = object;
-    entry = &loader->mUnk_c0[(s16) slot];
-    return GetFileEntryByIndex((NNSG3dResFileHeader *) entry->mUnk_04[entry->mUnk_00 ^ 1], 0);
+    entry = &loader->mAnmSlots[(s16) slot];
+    return GetFileEntryByIndex((NNSG3dResFileHeader *) entry->mBuffers[entry->mBufferIndex ^ 1], 0);
 }
 
 u32 OpenFileFastWrapper(FSFile *file, FSFileID fileId) {

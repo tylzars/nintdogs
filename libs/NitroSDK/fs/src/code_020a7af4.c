@@ -366,16 +366,16 @@ s32 SetCameraOrbitFromPos(Vec3 *pos) {
 }
 
 void FaceCameraOrbitToMapToolEntry(void) {
-    struct Unkov006_0215e870 *entry;
+    struct MapToolEntry *entry;
     struct CameraOrbit *orbit;
     struct CameraOrbitAngles angles;
     Vec3 eye;
     Vec3 origin;
 
     entry = GetMapToolEntry(0xd, 0);
-    eye.x = -entry->mUnk_08.x;
-    eye.y = -entry->mUnk_08.y;
-    eye.z = -entry->mUnk_08.z;
+    eye.x = -entry->mPos.x;
+    eye.y = -entry->mPos.y;
+    eye.z = -entry->mPos.z;
     eye.y = gCameraOrbitDefaultHeight;
     orbit = gCameraOrbit;
     origin.x = 0;

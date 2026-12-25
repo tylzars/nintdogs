@@ -100,7 +100,7 @@ void InitAccessoryListScene(struct AccessoryListScene *list) {
     u16 *cells;
     s32 dogColumn;
     void *dogModel;
-    struct Unk020c7c48W *icon;
+    struct DogLoader *icon;
     s32 iconCell;
     s32 dogSlot;
     struct DogSaveData *record;
@@ -184,8 +184,8 @@ void InitAccessoryListScene(struct AccessoryListScene *list) {
             if (dogModel != NULL) {
                 icon = GetDogLoader(GetDogIndex(dogModel));
                 iconCell = iconCells.mCells[dogSlot];
-                QueueCellImageUpload(2, iconCell, GetCellPalette(2, iconCell), icon->mUnk_88, icon->mUnk_8c,
-                                     icon->mUnk_90, 0, 0);
+                QueueCellImageUpload(2, iconCell, GetCellPalette(2, iconCell), icon->mCellLayout, icon->mNceData,
+                                     icon->mPalette, 0, 0);
                 list->mWornItemIds[dogColumn] = GetDogWornItemId(dogModel);
             }
         }

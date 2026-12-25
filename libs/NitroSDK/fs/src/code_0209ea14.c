@@ -55,7 +55,7 @@ static inline void ShowDogColorSelectDogs(void) {
     s32 firstCell;
     s32 secondCell;
     void *dog;
-    struct Unk020c7c48W *icon;
+    struct DogLoader *icon;
     s32 cell;
     s32 dogIndex;
     s32 isFirstShown;
@@ -65,7 +65,8 @@ static inline void ShowDogColorSelectDogs(void) {
         if (dog != NULL) {
             icon = GetDogLoader(GetDogIndex(dog));
             cell = cells.mUnk_00[dogIndex];
-            QueueCellImageUpload(2, cell, GetCellPalette(2, cell), icon->mUnk_88, icon->mUnk_8c, icon->mUnk_90, 1, 1);
+            QueueCellImageUpload(2, cell, GetCellPalette(2, cell), icon->mCellLayout, icon->mNceData, icon->mPalette, 1,
+                                 1);
             isFirstShown = GetDogSex(dog) == 0 ? 1 : 0;
             SetCellVisible(2, (u16) firstCell, isFirstShown);
             SetCellVisible(2, (u16) secondCell, isFirstShown == 0 ? 1 : 0);

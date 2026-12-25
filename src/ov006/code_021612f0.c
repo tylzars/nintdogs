@@ -41,7 +41,7 @@
 
 char *gAgilitySeesawPrefix = "NAG";
 
-void InitAgilitySeesaw(struct AgilityObstacle *obstacle, s32 *heap, struct Unkov006_0215e870 *placement, s32 index) {
+void InitAgilitySeesaw(struct AgilityObstacle *obstacle, s32 *heap, struct MapToolEntry *placement, s32 index) {
     struct AgilitySeesaw *seesaw;
     struct ModelRes *baseRes;
     struct ModelRes *boardRes;
@@ -87,14 +87,14 @@ void InitAgilitySeesaw(struct AgilityObstacle *obstacle, s32 *heap, struct Unkov
     SetModelLightFlags(seesaw->mBoard, 3);
     AddChildNode(&data_ov006_02164260->mRootNode, &seesaw->mBase->mNode);
     AddChildNode(&data_ov006_02164260->mRootNode, &seesaw->mBoard->mNode);
-    pos = &placement->mUnk_08;
+    pos = &placement->mPos;
     seesaw->mBase->mPos = *pos;
     seesaw->mBoard->mPos = *pos;
     seesaw->mBoard->mPos.y += 0x3000;
-    scale = &placement->mUnk_14;
+    scale = &placement->mScale;
     seesaw->mBase->mScale = *scale;
     seesaw->mBoard->mScale = *scale;
-    sinIndex = placement->mUnk_04 >> 4 << 1;
+    sinIndex = placement->mRotY >> 4 << 1;
     MTX_RotY43_(&seesaw->mBase->mModelMtx, FX_SinCosTable_[sinIndex], FX_SinCosTable_[sinIndex + 1]);
     seesaw->mBoard->mModelMtx = seesaw->mBase->mModelMtx;
     seesaw->mTiltPerFrame = 0;
@@ -131,9 +131,9 @@ void InitAgilitySeesaw(struct AgilityObstacle *obstacle, s32 *heap, struct Unkov
     boardMtx->mRows[2].x = axisZ.x;
     boardMtx->mRows[2].y = axisZ.y;
     boardMtx->mRows[2].z = axisZ.z;
-    tiltYOrPosZ = placement->mUnk_08.z;
-    pivotY = placement->mUnk_08.y + 0x3000;
-    seesaw->mPivotPos.x = placement->mUnk_08.x;
+    tiltYOrPosZ = placement->mPos.z;
+    pivotY = placement->mPos.y + 0x3000;
+    seesaw->mPivotPos.x = placement->mPos.x;
     seesaw->mPivotPos.y = pivotY;
     seesaw->mPivotPos.z = tiltYOrPosZ;
     seesaw->mDogFrames = 0;
@@ -319,7 +319,7 @@ void UpdateAgilitySeesawWrapper(struct AgilityObstacle *obstacle) {
 }
 
 MtxFx43 *GetAgilitySeesawMtx(s32 index) {
-    struct Unkov006_0215e870 *placement;
+    struct MapToolEntry *placement;
     struct AgilitySeesaw *seesaw;
     MtxFx43 *mtx;
     s32 pivotZ;
@@ -329,9 +329,9 @@ MtxFx43 *GetAgilitySeesawMtx(s32 index) {
     seesaw = data_ov006_02164260->mObstacles[3][index]->mWork;
     mtx = &seesaw->mBoardMtx;
     seesaw->mBoardMtx = seesaw->mBoard->mModelMtx;
-    pivotZ = placement->mUnk_08.z;
-    pivotY = placement->mUnk_08.y + 0x3000;
-    seesaw->mBoardMtx.mRows[3].x = placement->mUnk_08.x;
+    pivotZ = placement->mPos.z;
+    pivotY = placement->mPos.y + 0x3000;
+    seesaw->mBoardMtx.mRows[3].x = placement->mPos.x;
     seesaw->mBoardMtx.mRows[3].y = pivotY;
     seesaw->mBoardMtx.mRows[3].z = pivotZ;
     return mtx;

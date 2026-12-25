@@ -1201,7 +1201,7 @@ void UpdateDogState1233(struct DogObject *dog) {
 
 void UpdateDogState1234(struct DogObject *dog) {
     struct DogObject *otherDog;
-    struct Unkov006_0215e870 *mapPoint;
+    struct MapToolEntry *mapPoint;
     u16 roll;
     u16 roll2;
 
@@ -1211,7 +1211,7 @@ void UpdateDogState1234(struct DogObject *dog) {
         SetDogNextAnim(dog, 1, 0);
     }
     if (otherDog && mapPoint) {
-        dog->mMoveTargetPos = mapPoint->mUnk_08;
+        dog->mMoveTargetPos = mapPoint->mPos;
         GetDogHeadPos(otherDog, &dog->mFaceTargetPos);
         UpdateDogWalkToTarget(dog, 0x302);
     }

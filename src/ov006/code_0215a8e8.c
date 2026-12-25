@@ -13,12 +13,12 @@
 #include "sin_cos_table.h"
 #include "ov006/code_02160088.h"
 
-static inline BOOL GetAgilityBarBPath(struct Unkov006_0215e870 *obstacle, struct Unkov006_0215e870 **outPlacement,
+static inline BOOL GetAgilityBarBPath(struct MapToolEntry *obstacle, struct MapToolEntry **outPlacement,
                                       struct MapToolPath **outPath) {
-    struct Unkov006_0215e870 *placement;
+    struct MapToolEntry *placement;
 
     if (obstacle != NULL) {
-        placement = GetMapToolEntry(obstacle->mUnk_30, (s16) obstacle->mUnk_2c);
+        placement = GetMapToolEntry(obstacle->mKind, (s16) obstacle->mKindIndex);
         *outPlacement = placement;
         if (placement != NULL) {
             *outPath = &gMapToolData->mPaths[(s16) placement->mUnk_20];
@@ -30,7 +30,7 @@ static inline BOOL GetAgilityBarBPath(struct Unkov006_0215e870 *obstacle, struct
     return FALSE;
 }
 
-static inline struct MapToolPoint *GetAgilityBarBPathPoint(struct MapToolPath *path, struct Unkov006_0215e870 *obstacle,
+static inline struct MapToolPoint *GetAgilityBarBPathPoint(struct MapToolPath *path, struct MapToolEntry *obstacle,
                                                            s16 index) {
     struct MapToolPoint *point;
 
@@ -40,9 +40,9 @@ static inline struct MapToolPoint *GetAgilityBarBPathPoint(struct MapToolPath *p
     if (index >= path->mPointCount) {
         index = path->mPointCount - 1;
     }
-    if (obstacle->mUnk_34 == 0) {
+    if (obstacle->mIsReversed == 0) {
         point = &gMapToolData->mPathPoints[(s16) (path->mFirstPointIndex + index)];
-    } else if (obstacle->mUnk_34 == 1) {
+    } else if (obstacle->mIsReversed == 1) {
         point = &gMapToolData->mPathPoints[(s16) (path->mFirstPointIndex + path->mPointCount - 1 - index)];
     }
     return point;
@@ -57,8 +57,8 @@ void UpdateDogState1262(struct DogObject *dog) {
     s32 isDone;
     s32 isOutside;
     s32 stamina;
-    struct Unkov006_0215e870 *obstacle;
-    struct Unkov006_0215e870 *placement;
+    struct MapToolEntry *obstacle;
+    struct MapToolEntry *placement;
     struct MapToolPath *path;
     struct MapToolPoint *point;
     struct MapToolPoint *nextPoint;
@@ -104,8 +104,8 @@ void UpdateDogState1262(struct DogObject *dog) {
                 if (dog->mStep >= 3 && dog->mStep < path->mPointCount - 3) {
                     touchPos = gDogManager->mTouchPos;
                     if ((gFieldControl->mTouch.mFlags & 1) != 0 &&
-                        IsPointInTurnedRect(&touchPos, &placement->mUnk_08, SIN_OF_ANGLE(placement->mUnk_04),
-                                            COS_OF_ANGLE(placement->mUnk_04), 0xa000, 0x32000) == 0) {
+                        IsPointInTurnedRect(&touchPos, &placement->mPos, SIN_OF_ANGLE(placement->mRotY),
+                                            COS_OF_ANGLE(placement->mRotY), 0xa000, 0x32000) == 0) {
                         dog->mStateValue2 = 1;
                     } else if (PickRandomBelow_inline(100) == 0) {
                         if ((stamina < 5000 && stamina + 4000 < PickRandomBelow_inline(10000)) ||
@@ -139,8 +139,8 @@ void UpdateDogState1262(struct DogObject *dog) {
                     SetDogBaseAnim(dog, 1);
                 }
                 if (dog->mStateFrames > 100 &&
-                    IsPointInTurnedRect(&dog->mPos, &placement->mUnk_08, SIN_OF_ANGLE(placement->mUnk_04),
-                                        COS_OF_ANGLE(placement->mUnk_04), 0xf000, 0x32000) == 0) {
+                    IsPointInTurnedRect(&dog->mPos, &placement->mPos, SIN_OF_ANGLE(placement->mRotY),
+                                        COS_OF_ANGLE(placement->mRotY), 0xf000, 0x32000) == 0) {
                     isOutside = 1;
                 }
                 if ((gFieldControl->mTouch.mFlags & 1) == 0) {
@@ -176,9 +176,9 @@ void UpdateDogState1262(struct DogObject *dog) {
                 }
                 break;
         }
-        gateDirX = SIN_OF_ANGLE(placement->mUnk_04) * 3;
-        gateDirZ = COS_OF_ANGLE(placement->mUnk_04) * 3;
-        if (obstacle->mUnk_34 != 0) {
+        gateDirX = SIN_OF_ANGLE(placement->mRotY) * 3;
+        gateDirZ = COS_OF_ANGLE(placement->mRotY) * 3;
+        if (obstacle->mIsReversed != 0) {
             side = -(MulFixedRounded_inline(-gateDirZ, dog->mPosChange.x) +
                      MulFixedRounded_inline(gateDirX, dog->mPosChange.z));
         } else {

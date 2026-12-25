@@ -8,9 +8,9 @@
 
 struct NNSG3dRS;
 struct AgilityObstacle;
-struct Unkov006_0215e870;
+struct MapToolEntry;
 void NopUpdateAgilityTunnel(void);
-void InitAgilityBarB(struct AgilityObstacle *obstacle, s32 *heap, struct Unkov006_0215e870 *placement);
+void InitAgilityBarB(struct AgilityObstacle *obstacle, s32 *heap, struct MapToolEntry *placement);
 void CollideAgilityBarB(struct AgilityObstacle *obstacle);
 void UpdateAgilityBarBSway(struct AgilityObstacle *obstacle);
 void UpdateAgilityBarB(struct AgilityObstacle *obstacle);

@@ -176,7 +176,7 @@ s32 GetAgLevelSoundId(void) {
 void CreateColorSelectDogs(u16 breed) {
     s16 index;
     struct DogSaveData *dog;
-    struct Unk020c7c48W *model;
+    struct DogLoader *model;
     s32 seed;
 
     seed = OS_GetTick();
@@ -194,12 +194,12 @@ void CreateColorSelectDogs(u16 breed) {
 BOOL IsColorSelectDogsReady(void) {
     s32 isReady;
     s16 index;
-    struct Unk020c7c48W *model;
+    struct DogLoader *model;
 
     isReady = TRUE;
     for (index = 0; index < data_02159e74->mUnk_20; index++) {
         model = GetDogLoader(index);
-        if (model && model->mUnk_94 == NULL) {
+        if (model && model->mModelObject == NULL) {
             isReady = FALSE;
             break;
         }
@@ -209,7 +209,7 @@ BOOL IsColorSelectDogsReady(void) {
 
 void ReleaseColorSelectDogs(void) {
     s16 index;
-    struct Unk020c7c48W *model;
+    struct DogLoader *model;
 
     for (index = 0; index < data_02159e74->mUnk_20; index++) {
         model = GetDogLoader(index);
@@ -330,7 +330,7 @@ struct Unk020e3708B *FindCompeEntrant(s32 key, s32 sameIndex) {
 
 void LoadHomeDogIntoField(s32 dogIndex) {
     struct DogSaveData *dog;
-    struct Unk020c7c48W *model;
+    struct DogLoader *model;
 
     dog = data_02159e74->mUnk_24[0];
     model = GetDogLoader(0);
@@ -344,7 +344,7 @@ void LoadHomeDogIntoField(s32 dogIndex) {
 
 void LoadHotelDogIntoField(s32 hotelSlot) {
     struct DogSaveData *dog;
-    struct Unk020c7c48W *model;
+    struct DogLoader *model;
 
     dog = data_02159e74->mUnk_24[0];
     model = GetDogLoader(0);
@@ -358,7 +358,7 @@ void LoadHotelDogIntoField(s32 hotelSlot) {
 
 void ReleaseHotelSelectDogs(void) {
     s16 index;
-    struct Unk020c7c48W *model;
+    struct DogLoader *model;
 
     for (index = 0; index < data_02159e74->mUnk_20; index++) {
         model = GetDogLoader(index);

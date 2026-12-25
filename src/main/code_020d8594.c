@@ -1892,10 +1892,10 @@ void CreateFieldModels(NNSFndHeapHandle heap, struct GroupNode *parent) {
             SetModelNsbcaAnim(&modelObject->mModelObject, gField->mNsbca);
             jointAnim = modelObject->mModelObject.mNsbcaAnims;
             if (gField->mFieldIndex == 0x1b) {
-                jointAnim->mUnk_14.mPlayMode = 1;
-                jointAnim->mUnk_14.mUnk_08 = 0;
+                jointAnim->mFrameState.mPlayMode = 1;
+                jointAnim->mFrameState.mUnk_08 = 0;
             } else {
-                jointAnim->mUnk_14.mPlayMode = 0;
+                jointAnim->mFrameState.mPlayMode = 0;
             }
         }
         if (gField->mNsbma != NULL) {
@@ -1931,7 +1931,7 @@ void CreateFieldModels(NNSFndHeapHandle heap, struct GroupNode *parent) {
     }
     CreateModelNsbcaAnims(vrObject, heap, 1);
     SetModelNsbcaAnim(vrObject, gField->mVrNsbca);
-    vrObject->mNsbcaAnims->mUnk_14.mPlayMode = 0;
+    vrObject->mNsbcaAnims->mFrameState.mPlayMode = 0;
 }
 
 // Plays the kennel field model's animation with its two sounds
@@ -1942,7 +1942,7 @@ s32 StartKennelFieldAnim(void) {
     Vec3 pos;
     Vec3 worldPos;
 
-    gField->mModel->mModelObject.mNsbcaAnims->mUnk_14.mUnk_08 = 0x1000;
+    gField->mModel->mModelObject.mNsbcaAnims->mFrameState.mUnk_08 = 0x1000;
     camera = GetFieldCamera();
     depth = gField->mOffsetZ;
     pos.x = 0x5000;

@@ -754,8 +754,8 @@ void ResetDogManager(void) {
     s8 slot;
     s8 trick;
     s8 index;
-    struct Unkov006_0215e870 *firstEntry;
-    struct Unkov006_0215e870 *entry;
+    struct MapToolEntry *firstEntry;
+    struct MapToolEntry *entry;
     s16 entryIndex;
     s32 entryCount;
     Vec3 *pos;
@@ -865,7 +865,7 @@ void ResetDogManager(void) {
     }
     firstEntry = GetMapToolEntry(0, 0);
     if (firstEntry != NULL) {
-        gDogManager->mTouchPos = firstEntry->mUnk_08;
+        gDogManager->mTouchPos = firstEntry->mPos;
     }
     entryCount = gMapToolData->mEntryGroups[9].mCount;
     for (entryIndex = 0; entryIndex < entryCount; entryIndex++) {
@@ -949,14 +949,14 @@ struct DogManager *CreateDogManager(NNSFndHeapHandle heap) {
 
 void AddDogModelRes(void *heap) {
     s16 i;
-    struct Unk020c7c48W *loader;
+    struct DogLoader *loader;
     struct DogManager *manager;
     struct DogManager *manager2;
 
     for (i = 0; i < 3; i++) {
         loader = gDogManager->mDogLoaders[i];
         if (loader) {
-            AddModelRes(&loader->mUnk_98);
+            AddModelRes(&loader->mModelRes);
         }
     }
     manager = gDogManager;
@@ -967,7 +967,7 @@ void AddDogModelRes(void *heap) {
 
 void AllocDogVram(void) {
     s16 i;
-    struct Unk020c7c48W *loader;
+    struct DogLoader *loader;
 
     for (i = 0; i < 3; i++) {
         loader = gDogManager->mDogLoaders[i];
@@ -979,9 +979,9 @@ void AllocDogVram(void) {
 
 void LoadDogModels(struct DogObject *node) {
     s16 i;
-    struct Unk020c7c48W *loader;
+    struct DogLoader *loader;
     struct DogSaveData *saveData;
-    struct Unk020c7c48W *dogLoader;
+    struct DogLoader *dogLoader;
     s32 j;
 
     for (i = 0; i < 3; i++) {
@@ -1402,10 +1402,10 @@ void UpdateDogManager(void) {
     s16 j;
     s32 index;
     s32 loadDogIndex;
-    struct Unk020c7c48W *animLoader;
+    struct DogLoader *animLoader;
     struct DogObject *dog;
     struct ItemObject *item;
-    struct Unk020c7c48W *loader;
+    struct DogLoader *loader;
 
     UpdateItemPlayState();
     {
@@ -1471,7 +1471,7 @@ void UpdateDogManager(void) {
 
 void UploadAllDogTextures(void) {
     s16 i;
-    struct Unk020c7c48W *loader;
+    struct DogLoader *loader;
 
     for (i = 0; i < 3; i++) {
         loader = gDogManager->mDogLoaders[i];
@@ -1532,7 +1532,7 @@ void CreateFieldControlAndWanderPoint(NNSFndHeapHandle heap, struct GroupNode *n
 
 void CreateDogShadowsAndTan(NNSFndHeapHandle heap, struct GroupNode *node) {
     void *collisionNode;
-    struct Unk0203e3b4 *shadow;
+    struct DogShadow *shadow;
     s16 i;
     struct DogManager *manager;
 
@@ -1541,19 +1541,19 @@ void CreateDogShadowsAndTan(NNSFndHeapHandle heap, struct GroupNode *node) {
     AddChildNode(node, collisionNode);
     for (i = 0; i < 3; i++) {
         shadow = CreateModelObject(heap, 0x8c, gDogManager->mShadowModelRes);
-        shadow->mUnk_00.mModelFlags |= 8;
-        shadow->mUnk_00.mMatId = 0;
-        shadow->mUnk_00.mShpId = 0;
-        SetNodeUpdateCallback(&shadow->mUnk_00.mNode, UpdateDogShadow);
-        SetModelAlpha(&shadow->mUnk_00, 8);
-        SetModelPolygonId(&shadow->mUnk_00, TakePolygonId(0));
-        shadow->mUnk_88 = i;
+        shadow->mModelObject.mModelFlags |= 8;
+        shadow->mModelObject.mMatId = 0;
+        shadow->mModelObject.mShpId = 0;
+        SetNodeUpdateCallback(&shadow->mModelObject.mNode, UpdateDogShadow);
+        SetModelAlpha(&shadow->mModelObject, 8);
+        SetModelPolygonId(&shadow->mModelObject, TakePolygonId(0));
+        shadow->mDogIndex = i;
         gDogManager->mShadows[i] = shadow;
-        AddChildNode(node, &gDogManager->mShadows[i]->mUnk_00.mNode);
+        AddChildNode(node, &gDogManager->mShadows[i]->mModelObject.mNode);
     }
     manager = gDogManager;
     manager->mTanObject = CreateDogTanObject(heap);
-    AddChildNode(node, &gDogManager->mTanObject->mUnk_00.mNode);
+    AddChildNode(node, &gDogManager->mTanObject->mModelObject.mNode);
 }
 
 void WriteBackDog(s32 dogIndex) {
@@ -1603,9 +1603,9 @@ struct DogManager **ReleaseDogManager(void) {
     return &gDogManager;
 }
 
-struct Unk0203e1d4 *CreateDogTanObject(NNSFndHeapHandle heap) {
-    struct Unk0203e1d4 *tan;
-    struct Unk0203e1d4 *tanAlias;
+struct DogTan *CreateDogTanObject(NNSFndHeapHandle heap) {
+    struct DogTan *tan;
+    struct DogTan *tanAlias;
     struct DogObject *dog;
     s8 i;
     s32 angle;
@@ -1615,8 +1615,8 @@ struct Unk0203e1d4 *CreateDogTanObject(NNSFndHeapHandle heap) {
 
     tan = CreateModelObject(heap, 0x11c, gDogManager->mTanModelRes);
     tanAlias = tan;
-    tan->mUnk_88 = -1;
-    tan->mUnk_8a = 0;
+    tan->mDogIndex = -1;
+    tan->mMouthKind = 0;
     for (i = 0; i < 3; i++) {
         dog = GetVoiceDog_inline(i);
         if (dog) {
@@ -1626,17 +1626,17 @@ struct Unk0203e1d4 *CreateDogTanObject(NNSFndHeapHandle heap) {
             MTX_RotY43_(&rotY, FX_SinCosTable_[angle], FX_SinCosTable_[angle + 1]);
             angle = data_0213aa1c[dog->mSaveData->mBreed].mUnk_2c >> 4 << 1;
             MTX_RotZ43_(&rotZ, FX_SinCosTable_[angle], FX_SinCosTable_[angle + 1]);
-            ConcatMtx43(&rotY, &rotX, &tanAlias->mUnk_8c[i]);
-            ConcatMtx43(&rotZ, &tan->mUnk_8c[i], &tanAlias->mUnk_8c[i]);
+            ConcatMtx43(&rotY, &rotX, &tanAlias->mDogRotMtxs[i]);
+            ConcatMtx43(&rotZ, &tan->mDogRotMtxs[i], &tanAlias->mDogRotMtxs[i]);
         }
     }
-    SetModelDiffuse(&tan->mUnk_00, 0x5294);
-    SetModelAmbient(&tan->mUnk_00, 0);
-    SetModelSpecular(&tan->mUnk_00, 0);
-    SetModelEmission(&tan->mUnk_00, 0x4210);
-    SetModelLightFlags(&tan->mUnk_00, 3);
-    CreateModelNsbcaAnims(&tan->mUnk_00, heap, 1);
-    SetNodeUpdateCallback(&tan->mUnk_00.mNode, UpdateDogTan);
+    SetModelDiffuse(&tan->mModelObject, 0x5294);
+    SetModelAmbient(&tan->mModelObject, 0);
+    SetModelSpecular(&tan->mModelObject, 0);
+    SetModelEmission(&tan->mModelObject, 0x4210);
+    SetModelLightFlags(&tan->mModelObject, 3);
+    CreateModelNsbcaAnims(&tan->mModelObject, heap, 1);
+    SetNodeUpdateCallback(&tan->mModelObject.mNode, UpdateDogTan);
     return tan;
 }
 
@@ -1652,9 +1652,9 @@ struct DogEventPriorities gDogEventPriorities = {{0, 2, 2, 2, 2, 2}, 2, {2, 2, 2
 u16 data_02139a9c[5] = {0x258, 0x384, 0x1e0, 0x12c, 0x384};
 
 static inline s32 GetDogCondition2Limit_inline(s32 kind) {
-    struct Unk02139a6c limits = {{0x1388, 0x9c4, 0x1d4c, 0x1388, 0x2710}};
+    struct DogCondition2Limits limits = {{0x1388, 0x9c4, 0x1d4c, 0x1388, 0x2710}};
 
-    return limits.mUnk_00[kind];
+    return limits.mKindLimits[kind];
 }
 
 void RefreshDogConditionKind(struct DogObject *dog) {
@@ -1722,7 +1722,7 @@ BOOL IsDogSleepTime(struct DogObject *dog) {
     struct DogSaveData *saveData;
     s16 hours;
     s16 minutes;
-    struct Unk02139a78 spans;
+    struct DogKindSleepMinutes spans;
 
     time = &gClockAndTouch->mTime;
     saveData = dog->mSaveData;
@@ -1736,7 +1736,7 @@ BOOL IsDogSleepTime(struct DogObject *dog) {
     if (hours < 0) {
         hours += 0x18;
     }
-    return (s16) (hours * 0x3c + minutes) < spans.mUnk_00[dog->mKind];
+    return (s16) (hours * 0x3c + minutes) < spans.mKindMinutes[dog->mKind];
 }
 
 static inline s16 ClampStatDelta_inline(s64 delta) {
@@ -1826,7 +1826,7 @@ void ApplyElapsedTimeToDog(struct DogObject *a0, s64 a1) {
         struct DogSaveData *v6 = a0->mSaveData;
         s16 v7 = v5->mHour - v6->mBedtimeHour;
         s16 v8 = ComputeMinuteDiff(v5, v6);
-        struct Unk02139a78 b9 = data_02139a78;
+        struct DogKindSleepMinutes b9 = data_02139a78;
 
         if (v8 < 0) {
             v8 += 60;
@@ -1835,7 +1835,7 @@ void ApplyElapsedTimeToDog(struct DogObject *a0, s64 a1) {
         if (v7 < 0) {
             v7 += 24;
         }
-        if ((s16) (v7 * 60 + v8) < b9.mUnk_00[a0->mKind]) {
+        if ((s16) (v7 * 60 + v8) < b9.mKindMinutes[a0->mKind]) {
             a0->mSaveDataPending = 1;
             a0->mSaveData->mStats[2] = 0x2710;
         }
@@ -2099,13 +2099,13 @@ static inline struct Trick *GetSavedDogTrick_inline(struct DogObject *dog, s32 t
 }
 
 static inline void PlaceDogAtMapEntry_inline(struct DogObject *dog, s32 group, s32 index) {
-    struct Unkov006_0215e870 *entry = GetMapToolEntry(group, index);
+    struct MapToolEntry *entry = GetMapToolEntry(group, index);
 
     if (entry != NULL) {
-        dog->mPos = entry->mUnk_08;
-        dog->mFrontAxis.x = SIN_OF_ANGLE(entry->mUnk_04);
+        dog->mPos = entry->mPos;
+        dog->mFrontAxis.x = SIN_OF_ANGLE(entry->mRotY);
         dog->mFrontAxis.y = 0;
-        dog->mFrontAxis.z = COS_OF_ANGLE(entry->mUnk_04);
+        dog->mFrontAxis.z = COS_OF_ANGLE(entry->mRotY);
     }
 }
 
@@ -2205,7 +2205,7 @@ static inline struct FieldDogSlot *GetInitFieldDogSlot(s32 i) {
     return &gFieldSetup->mDogSlots[(s16) i];
 }
 
-void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
+void InitOrReleaseDog(struct DogLoader *loader, s32 isRelease) {
     s16 trickIndex;
     s16 side;
     s16 i;
@@ -2217,8 +2217,8 @@ void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
     struct DateTimeStamp oldestTime;
 
     if (isRelease == 0) {
-        dog = loader->mUnk_94;
-        dog->mSaveData = GetDogSaveData_inline(loader->mUnk_78);
+        dog = loader->mModelObject;
+        dog->mSaveData = GetDogSaveData_inline(loader->mDogIndex);
         SetNodeUpdateCallback(&dog->mModelObject.mNode, UpdateDog);
         SetModelNodeCallback(&dog->mModelObject, 2, PoseDogLeftFrontLegBaseJoint);
         SetModelNodeCallback(&dog->mModelObject, 3, PoseDogLeftFrontLegUpperJoint);
@@ -2274,8 +2274,8 @@ void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
         dog->mModelObject.mScale.x = scale;
         dog->mModelObject.mScale.y = scale;
         dog->mModelObject.mScale.z = scale;
-        dog->mDogIndex = loader->mUnk_78;
-        dog->mLoadedBreed = loader->mUnk_7a & 0xff;
+        dog->mDogIndex = loader->mDogIndex;
+        dog->mLoadedBreed = loader->mBreed & 0xff;
         dog->mItemGripFlags = 0;
         dog->mCursorKind = 0;
         dog->mSleepEventCount = 0;
@@ -2781,26 +2781,26 @@ void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
         dog->mBaseAnimId = dog->mNextAnimIds[0];
         dog->mStateLookMode = dog->mLookMode;
         dog->mStateConditionKind = dog->mConditionKind;
-        dog->mLookBlend = data_0213a47c[dog->mLookMode].mUnk_00;
-        dog->mTwistBlend = data_0213a47c[dog->mLookMode].mUnk_08;
-        CreateModelNsbcaAnims(&dog->mModelObject, loader->mUnk_6c, 5);
-        EnableModelJointBlend(&dog->mModelObject, loader->mUnk_6c);
+        dog->mLookBlend = data_0213a47c[dog->mLookMode].mLookBlendGoal;
+        dog->mTwistBlend = data_0213a47c[dog->mLookMode].mTwistBlendGoal;
+        CreateModelNsbcaAnims(&dog->mModelObject, loader->mHeap, 5);
+        EnableModelJointBlend(&dog->mModelObject, loader->mHeap);
         dog->mAnimResources[0] = GetNextDogAnm(loader, 0);
         jointAnim = dog->mModelObject.mNsbcaAnims;
         SetNsbcaAnim(jointAnim, dog->mAnimResources[0]);
         SwapDogAnimBuffer(loader, 0);
         dog->mAnimAcquired[0] = 1;
-        jointAnim->mUnk_14.mPlayMode = 0;
+        jointAnim->mFrameState.mPlayMode = 0;
         for (i = 1; i < 5; i++) {
             struct NsbcaAnim *anim = &dog->mModelObject.mNsbcaAnims[i];
 
             SetModelNodeAnim(&dog->mModelObject, i, data_02139ab4[i]);
             SetNsbcaAnim(anim, dog->mAnimResources[0]);
-            anim->mUnk_14.mFrameIndex = 0;
-            anim->mUnk_14.mUnk_08 = 0x1000;
-            anim->mUnk_14.mPlayMode = 0;
+            anim->mFrameState.mFrameIndex = 0;
+            anim->mFrameState.mUnk_08 = 0x1000;
+            anim->mFrameState.mPlayMode = 0;
         }
-        CreateModelNsbtpAnims(&dog->mModelObject, loader->mUnk_6c, 1);
+        CreateModelNsbtpAnims(&dog->mModelObject, loader->mHeap, 1);
         matAnim = dog->mModelObject.mNsbtpAnims;
         SetMatAnim(matAnim, FindDogKeepEntry(data_02139ce4[0]));
         matAnim->mPlayMode.mPlayMode = 2;
@@ -2831,11 +2831,11 @@ void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
         for (i = 0; i < 3; i++) {
             SetDogSoundAnim(&dog->mSound, i, 0, 0);
         }
-        gDogManager->mDogs[loader->mUnk_78] = dog;
+        gDogManager->mDogs[loader->mDogIndex] = dog;
         if (gFieldSetup->mMode != 8 && gFieldSetup->mMode != 0x10 && dog->mSaveData->mWornItemId != -1) {
-            RequestWornAccessory(loader->mUnk_78, dog->mSaveData->mWornItemId);
+            RequestWornAccessory(loader->mDogIndex, dog->mSaveData->mWornItemId);
         }
-        trickMask = AttachVoicePatterns(loader->mUnk_78, gDogManager->mTrickVoices[dog->mDogIndex].mVoices);
+        trickMask = AttachVoicePatterns(loader->mDogIndex, gDogManager->mTrickVoices[dog->mDogIndex].mVoices);
         for (trickIndex = 0; trickIndex < 0x14; trickIndex++) {
             struct Trick *trick = GetSavedDogTrick_inline(dog, trickIndex);
 
@@ -2844,8 +2844,8 @@ void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
             }
         }
     } else if (isRelease == 1) {
-        if (loader->mUnk_94 != NULL) {
-            ReleaseDog(loader->mUnk_94);
+        if (loader->mModelObject != NULL) {
+            ReleaseDog(loader->mModelObject);
         }
     }
 }
@@ -2966,7 +2966,7 @@ void SaveDogReactionLevels(struct DogObject *dog) {
 
 void ReleaseDog(struct DogObject *dog) {
     s8 slot;
-    struct Unk020c7c48W *loader;
+    struct DogLoader *loader;
 
     loader = gDogManager->mDogLoaders[dog->mDogIndex];
     for (slot = 0; slot < 4; slot++) {
@@ -3006,7 +3006,7 @@ void SetDogNextAnim(struct DogObject *dog, s32 slot, s32 animId) {
     }
 }
 
-void UpdateDogShadow(struct Unk0203e3b4 *shadow) {
+void UpdateDogShadow(struct DogShadow *shadow) {
     s32 dogIndex;
     struct DogObject *dog;
     s32 state;
@@ -3021,16 +3021,16 @@ void UpdateDogShadow(struct Unk0203e3b4 *shadow) {
     Vec3 upAxis;
     Vec3 front;
 
-    dogIndex = shadow->mUnk_88;
+    dogIndex = shadow->mDogIndex;
     dog = GetVoiceDog_inline(dogIndex);
     if (dog != NULL && (state = dog->mState) != 0x47a && state != 0x47f) {
         isLevel = 0;
-        shadow->mUnk_00.mModelFlags &= ~1;
+        shadow->mModelObject.mModelFlags &= ~1;
         dogScale = dog->mSaveData->mScale;
         shadowScale = MUL_FIXED12_ROUNDED(dogScale, 0xb54);
-        shadow->mUnk_00.mScale.x = shadowScale;
-        shadow->mUnk_00.mScale.y = shadowScale;
-        shadow->mUnk_00.mScale.z = shadowScale;
+        shadow->mModelObject.mScale.x = shadowScale;
+        shadow->mModelObject.mScale.y = shadowScale;
+        shadow->mModelObject.mScale.z = shadowScale;
         if (dog->mOrientMode != 0 || dog->mOrientBlend < 0x1000) {
             isLevel = 1;
         }
@@ -3043,35 +3043,35 @@ void UpdateDogShadow(struct Unk0203e3b4 *shadow) {
             VEC_CrossProduct(&upAxis, frontPtr, &side);
             FlattenDirection(&side);
             VEC_CrossProduct(&side, &upAxis, &front);
-            shadow->mUnk_00.mModelMtx.mRows[0].x = side.x;
-            shadow->mUnk_00.mModelMtx.mRows[0].y = side.y;
-            shadow->mUnk_00.mModelMtx.mRows[0].z = side.z;
-            shadow->mUnk_00.mModelMtx.mRows[1].x = upAxis.x;
-            shadow->mUnk_00.mModelMtx.mRows[1].y = upAxis.y;
-            shadow->mUnk_00.mModelMtx.mRows[1].z = upAxis.z;
-            shadow->mUnk_00.mModelMtx.mRows[2].x = front.x;
-            shadow->mUnk_00.mModelMtx.mRows[2].y = front.y;
-            shadow->mUnk_00.mModelMtx.mRows[2].z = front.z;
+            shadow->mModelObject.mModelMtx.mRows[0].x = side.x;
+            shadow->mModelObject.mModelMtx.mRows[0].y = side.y;
+            shadow->mModelObject.mModelMtx.mRows[0].z = side.z;
+            shadow->mModelObject.mModelMtx.mRows[1].x = upAxis.x;
+            shadow->mModelObject.mModelMtx.mRows[1].y = upAxis.y;
+            shadow->mModelObject.mModelMtx.mRows[1].z = upAxis.z;
+            shadow->mModelObject.mModelMtx.mRows[2].x = front.x;
+            shadow->mModelObject.mModelMtx.mRows[2].y = front.y;
+            shadow->mModelObject.mModelMtx.mRows[2].z = front.z;
         } else {
-            shadow->mUnk_00.mModelMtx = dog->mModelObject.mModelMtx;
+            shadow->mModelObject.mModelMtx = dog->mModelObject.mModelMtx;
         }
-        shadowPos = &shadow->mUnk_00.mPos;
+        shadowPos = &shadow->mModelObject.mPos;
         *shadowPos = dog->mWaistPos;
         pushPtr = &push;
         *pushPtr = dog->mPushOffset;
         VEC_Add(shadowPos, pushPtr, shadowPos);
-        shadow->mUnk_00.mPos.y = dog->mFloorHeight;
+        shadow->mModelObject.mPos.y = dog->mFloorHeight;
     } else {
-        shadow->mUnk_00.mModelFlags |= 1;
+        shadow->mModelObject.mModelFlags |= 1;
     }
     UpdateModelAnims(shadow);
 }
 
-static inline struct NsbcaAnim *GetDogTanAnims(struct Unk0203e1d4 *tan) {
-    return tan->mUnk_00.mNsbcaAnims;
+static inline struct NsbcaAnim *GetDogTanAnims(struct DogTan *tan) {
+    return tan->mModelObject.mNsbcaAnims;
 }
 
-void UpdateDogTan(struct Unk0203e1d4 *tan) {
+void UpdateDogTan(struct DogTan *tan) {
     s32 dogIndex;
     struct DogObject *dog;
     s32 prevAnimKind;
@@ -3085,58 +3085,58 @@ void UpdateDogTan(struct Unk0203e1d4 *tan) {
     Vec3 push;
     Vec3 offset;
 
-    dogIndex = tan->mUnk_88;
+    dogIndex = tan->mDogIndex;
     dog = GetVoiceDog_inline(dogIndex);
     if (dog != NULL) {
-        prevAnimKind = tan->mUnk_8a;
-        tan->mUnk_8a = dog->mMouthKind;
-        if (tan->mUnk_8a != 0) {
+        prevAnimKind = tan->mMouthKind;
+        tan->mMouthKind = dog->mMouthKind;
+        if (tan->mMouthKind != 0) {
             anim = GetDogTanAnims(tan);
-            tan->mUnk_00.mModelFlags &= ~1;
-            tan->mUnk_00.mScale = data_0213aa1c[dog->mSaveData->mBreed].mUnk_30;
-            GetDogJointMtx(dog, &tan->mUnk_00.mModelMtx, 0x11);
-            jointMtx = &tan->mUnk_00.mModelMtx;
+            tan->mModelObject.mModelFlags &= ~1;
+            tan->mModelObject.mScale = data_0213aa1c[dog->mSaveData->mBreed].mUnk_30;
+            GetDogJointMtx(dog, &tan->mModelObject.mModelMtx, 0x11);
+            jointMtx = &tan->mModelObject.mModelMtx;
             ConcatMtx43(jointMtx, &dog->mWorldMtx, jointMtx);
-            mtx = &tan->mUnk_00.mModelMtx;
-            ConcatMtx43(&tan->mUnk_8c[tan->mUnk_88], mtx, mtx);
+            mtx = &tan->mModelObject.mModelMtx;
+            ConcatMtx43(&tan->mDogRotMtxs[tan->mDogIndex], mtx, mtx);
             offsetPtr = &offset;
             *offsetPtr = data_0213aa1c[dog->mSaveData->mBreed].mUnk_3c;
-            TransformPoint(offsetPtr, &tan->mUnk_00.mModelMtx, &tan->mUnk_00.mPos);
-            tan->mUnk_00.mModelMtx.mRows[3].x = 0;
-            tan->mUnk_00.mModelMtx.mRows[3].y = 0;
-            tan->mUnk_00.mModelMtx.mRows[3].z = 0;
+            TransformPoint(offsetPtr, &tan->mModelObject.mModelMtx, &tan->mModelObject.mPos);
+            tan->mModelObject.mModelMtx.mRows[3].x = 0;
+            tan->mModelObject.mModelMtx.mRows[3].y = 0;
+            tan->mModelObject.mModelMtx.mRows[3].z = 0;
             pushPtr = &push;
             *pushPtr = dog->mPushOffset;
-            pos = &tan->mUnk_00.mPos;
+            pos = &tan->mModelObject.mPos;
             VEC_Add(pos, pushPtr, pos);
-            animKind = tan->mUnk_8a;
+            animKind = tan->mMouthKind;
             if (animKind != prevAnimKind) {
                 SetNsbcaAnim(anim, FindDogKeepEntry(data_02139ccc[animKind]));
-                anim->mUnk_14.mUnk_08 = 0;
-                anim->mUnk_14.mPlayMode = 0;
-                anim->mUnk_04 = 0;
-                anim->mUnk_06 = 5;
+                anim->mFrameState.mUnk_08 = 0;
+                anim->mFrameState.mPlayMode = 0;
+                anim->mBlendFrames = 0;
+                anim->mBlendFrameCount = 5;
             }
-            anim->mUnk_14.mFrameIndex = dog->mMouthAnimFrameIndex << 0xc;
+            anim->mFrameState.mFrameIndex = dog->mMouthAnimFrameIndex << 0xc;
         } else {
-            tan->mUnk_88 = -1;
-            tan->mUnk_8a = 0;
-            tan->mUnk_00.mModelFlags |= 1;
+            tan->mDogIndex = -1;
+            tan->mMouthKind = 0;
+            tan->mModelObject.mModelFlags |= 1;
         }
     } else {
-        tan->mUnk_88 = -1;
-        tan->mUnk_8a = 0;
-        tan->mUnk_00.mModelFlags |= 1;
+        tan->mDogIndex = -1;
+        tan->mMouthKind = 0;
+        tan->mModelObject.mModelFlags |= 1;
     }
     UpdateModelAnims(tan);
 }
 
-void ClaimDogTan(struct Unk0203e1d4 *tan, s32 dogIndex) {
+void ClaimDogTan(struct DogTan *tan, s32 dogIndex) {
     s8 i;
     s32 canClaim;
     struct DogObject *dog;
 
-    if (tan->mUnk_88 != -1) {
+    if (tan->mDogIndex != -1) {
         return;
     }
     canClaim = 1;
@@ -3151,8 +3151,8 @@ void ClaimDogTan(struct Unk0203e1d4 *tan, s32 dogIndex) {
         }
     }
     if (canClaim != 0) {
-        tan->mUnk_88 = dogIndex;
-        tan->mUnk_8a = 0;
+        tan->mDogIndex = dogIndex;
+        tan->mMouthKind = 0;
     }
 }
 
@@ -4074,10 +4074,10 @@ void EnterChangedDogState(struct DogObject *dog) {
     data_02135cc4[dog->mState](dog);
     dog->mBaseAnimId = dog->mNextAnimIds[0];
     dog->mStateLookMode = dog->mLookMode;
-    if (data_02135274[data_021357d4[dog->mState]].mUnk_04 < 0 || !IsStateStatFull(dog)) {
-        AddStateDogStat(dog, 0, data_02135274[data_021357d4[dog->mState]].mUnk_04);
+    if (data_02135274[data_021357d4[dog->mState]].mEnterStat0Change < 0 || !IsStateStatFull(dog)) {
+        AddStateDogStat(dog, 0, data_02135274[data_021357d4[dog->mState]].mEnterStat0Change);
     }
-    AddStateDogStat(dog, 1, data_02135274[data_021357d4[dog->mState]].mUnk_06);
+    AddStateDogStat(dog, 1, data_02135274[data_021357d4[dog->mState]].mEnterStat1Change);
 }
 
 void SetDogCurrentSpeeds(struct DogObject *dog) {
@@ -4143,7 +4143,7 @@ struct DogLayerAnim data_0213a7d0[98] = {
 };
 s32 data_02139dd0[15] = {0, 3, 3, 3, 4, 4, 4, 5, 6, 5, 6, 5, 6, 7, 8};
 s32 data_02139a48 = 1;
-struct Unk0203ec80K data_0213a47c[25] = {
+struct DogLookBlendParams data_0213a47c[25] = {
     {0x1000, 0x40, 0x1000, 0x40}, {0x1000, 0x10, 0x1000, 0x10}, {0x200, 0x80, 0x200, 0x80},
     {0x200, 0x80, 0x200, 0x80},   {0x80, 0x40, 0x80, 0x40},     {0x200, 0x80, 0x200, 0x80},
     {0x200, 0x80, 0x200, 0x80},   {0x400, 0x100, 0x400, 0x100}, {0x800, 0x200, 0x800, 0x200},
@@ -4166,14 +4166,14 @@ void UpdateDogStats(struct DogObject *dog) {
     save = self->mSaveData;
     stat7Level = save->mStats[7] >> 9;
     {
-        struct Unk02139bd0 kindDeltas = {{-2, -1, -2, -2, -2, -2, -2, -2, -2}};
+        struct DogKindStat5Changes kindDeltas = {{-2, -1, -2, -2, -2, -2, -2, -2, -2}};
 
-        if (data_02135274[data_021357d4[dog->mState]].mUnk_00 < 0 ||
+        if (data_02135274[data_021357d4[dog->mState]].mUpdateStat0Change < 0 ||
             !(save->mStats[3] >= 0x2710 ? 1 : save->mStats[4] >= 0x2710)) {
-            AddStateDogStat(self, 0, data_02135274[data_021357d4[dog->mState]].mUnk_00);
+            AddStateDogStat(self, 0, data_02135274[data_021357d4[dog->mState]].mUpdateStat0Change);
         }
-        AddStateDogStat(self, 1, data_02135274[data_021357d4[dog->mState]].mUnk_02);
-        AddStateDogStat(self, 5, kindDeltas.mUnk_00[dog->mCurrentKind]);
+        AddStateDogStat(self, 1, data_02135274[data_021357d4[dog->mState]].mUpdateStat1Change);
+        AddStateDogStat(self, 5, kindDeltas.mKindChanges[dog->mCurrentKind]);
     }
     RefreshDogConditionKind(dog);
     if (dog->mCounters.mActionDelayTimer != 0) {
@@ -4546,7 +4546,7 @@ void UpdateDogStatsPerMinute(struct DogObject *dog) {
         struct DogSaveData *save = dog->mSaveData;
         s16 hours = time->mHour - save->mBedtimeHour;
         s16 minutes = ComputeMinuteDiff(time, save);
-        struct Unk02139a78 waitLimits = data_02139a78;
+        struct DogKindSleepMinutes waitLimits = data_02139a78;
 
         if (minutes < 0) {
             minutes += 60;
@@ -4555,7 +4555,7 @@ void UpdateDogStatsPerMinute(struct DogObject *dog) {
         if (hours < 0) {
             hours += 24;
         }
-        if ((s16) (hours * 60 + minutes) < waitLimits.mUnk_00[dog->mKind]) {
+        if ((s16) (hours * 60 + minutes) < waitLimits.mKindMinutes[dog->mKind]) {
             SetMinuteDogStat(dog, 2, save->mStats[2] + 1000);
         } else {
             SetMinuteDogStat(dog, 2, save->mStats[2] + 100);
@@ -4772,12 +4772,12 @@ static inline BOOL IsVariantDogAnimAtEnd(struct DogObject *dog, s32 slot) {
     struct NsbcaAnim *anim;
 
     if (dog->mAnimIds[slot] == dog->mNextAnimIds[slot] &&
-        (anim = &dog->mModelObject.mNsbcaAnims[data_02139b78[slot].mUnk_00])) {
+        (anim = &dog->mModelObject.mNsbcaAnims[data_02139b78[slot].mNsbcaIndex])) {
         if (dog->mAnimSpeeds[slot] > 0) {
-            if (anim->mUnk_14.mFrameIndex >> 0xc >= anim->mUnk_14.mFrameCount - 1) {
+            if (anim->mFrameState.mFrameIndex >> 0xc >= anim->mFrameState.mFrameCount - 1) {
                 return TRUE;
             }
-        } else if (anim->mUnk_14.mFrameIndex >> 0xc <= 1) {
+        } else if (anim->mFrameState.mFrameIndex >> 0xc <= 1) {
             return TRUE;
         }
     }
@@ -5119,7 +5119,7 @@ void SteerDogTowardTarget(struct DogObject *dog, s32 *outTurnAngle, s32 *outAhea
                           s32 deltaZ, s32 distanceSq, s32 flags) {
     Vec3 target;
     struct DogObject *other;
-    struct Unkov006_0215e870 *entry;
+    struct MapToolEntry *entry;
     s32 distance;
     s32 dirX;
     s32 dirZ;
@@ -5167,17 +5167,17 @@ void SteerDogTowardTarget(struct DogObject *dog, s32 *outTurnAngle, s32 *outAhea
         if (flags & 0x10) {
             for (i = 0; i < gMapToolData->mEntryGroups[10].mCount; i++) {
                 entry = GetMapToolEntry(10, i);
-                AddAvoidOffset(&target, &dog->mPos, &entry->mUnk_08, dirX, dirZ, distance, distanceSq, 8);
+                AddAvoidOffset(&target, &dog->mPos, &entry->mPos, dirX, dirZ, distance, distanceSq, 8);
             }
         } else if (flags & 0x20) {
             for (i = 0; i < gMapToolData->mEntryGroups[10].mCount; i++) {
                 entry = GetMapToolEntry(10, i);
-                AddAvoidOffset(&target, &dog->mPos, &entry->mUnk_08, dirX, dirZ, distance, distanceSq, 3);
+                AddAvoidOffset(&target, &dog->mPos, &entry->mPos, dirX, dirZ, distance, distanceSq, 3);
             }
         } else if (flags & 0x40) {
             for (i = 0; i < gMapToolData->mEntryGroups[10].mCount; i++) {
                 entry = GetMapToolEntry(10, i);
-                AddAvoidOffset(&target, &dog->mPos, &entry->mUnk_08, dirX, dirZ, distance, distanceSq, 2);
+                AddAvoidOffset(&target, &dog->mPos, &entry->mPos, dirX, dirZ, distance, distanceSq, 2);
             }
         }
     }
@@ -5321,7 +5321,7 @@ s32 PickDogRandomLevelUpperRows(struct DogObject *dog) {
     row = data_02139ffc[field] + 2;
     roll = PickRandomBelow_inline(0x64);
     for (level = 0; level < 4; level = (s16) (level + 1)) {
-        roll -= data_02135154[row].mUnk_00[dog->mCurrentKind].mUnk_00[level];
+        roll -= data_02135154[row].mKindWeights[dog->mCurrentKind].mWeights[level];
         if (roll < 0) {
             break;
         }
@@ -5351,7 +5351,7 @@ s32 PickDogRandomLevel(struct DogObject *dog) {
     row = data_02139ffc[gField->mFieldIndex];
     roll = PickRandomBelow_inline(0x64);
     for (level = 0; level < 4; level = (s16) (level + 1)) {
-        roll -= data_02135154[row].mUnk_00[dog->mCurrentKind].mUnk_00[level];
+        roll -= data_02135154[row].mKindWeights[dog->mCurrentKind].mWeights[level];
         if (roll < 0) {
             break;
         }
@@ -5660,7 +5660,7 @@ void EaseDogTurnAngle(struct DogObject *dog, s32 turnAngle) {
 static inline BOOL IsDogMoveAnimAtEnd(struct DogObject *dog) {
     if (dog->mAnimIds[0] == dog->mNextAnimIds[0] && dog->mModelObject.mNsbcaAnims) {
         if (dog->mAnimSpeeds[0] > 0) {
-            if (dog->mAnimFrameIndex >= dog->mModelObject.mNsbcaAnims->mUnk_14.mFrameCount - 1) {
+            if (dog->mAnimFrameIndex >= dog->mModelObject.mNsbcaAnims->mFrameState.mFrameCount - 1) {
                 return TRUE;
             }
         } else if (dog->mAnimFrameIndex <= 1) {
@@ -6314,11 +6314,11 @@ struct ItemObject *GetDogTargetItem(struct DogObject *dog) {
     return manager->mItems[index];
 }
 
-struct Unkov006_0215e870 *GetDogTargetGroup9Entry(struct DogObject *dog) {
+struct MapToolEntry *GetDogTargetGroup9Entry(struct DogObject *dog) {
     return GetMapToolEntry(9, (s16) (dog->mTargetId - 0x2d));
 }
 
-struct Unkov006_0215e870 *GetDogTargetSpot(struct DogObject *dog) {
+struct MapToolEntry *GetDogTargetSpot(struct DogObject *dog) {
     return GetMapToolEntry(0xb, (s16) (dog->mTargetId - 0xd));
 }
 
@@ -6477,7 +6477,7 @@ void PickDogTargetItem(void *dogObject, s32 *bestScore, BOOL skipRecent, BOOL se
 void PickDogTargetSpot(void *dogObject, s32 *bestScore, BOOL skipRecent, BOOL setLookPos) {
     s16 i;
     struct DogObject *dog;
-    struct Unkov006_0215e870 *entry;
+    struct MapToolEntry *entry;
     s32 score;
 
     dog = dogObject;
@@ -6486,7 +6486,7 @@ void PickDogTargetSpot(void *dogObject, s32 *bestScore, BOOL skipRecent, BOOL se
         if (entry == 0) {
             continue;
         }
-        score = MeasureSquaredFloorDistance(&entry->mUnk_08, &dog->mPos);
+        score = MeasureSquaredFloorDistance(&entry->mPos, &dog->mPos);
         if (dog->mCurrentKind == 1 && dog->mSaveData->mStats[3] == 10000) {
             score -= 0x3e8000;
         } else {
@@ -6498,7 +6498,7 @@ void PickDogTargetSpot(void *dogObject, s32 *bestScore, BOOL skipRecent, BOOL se
                 dog->mTargetId = i + 0xd;
             }
             if (setLookPos) {
-                dog->mLookTargetPos = entry->mUnk_08;
+                dog->mLookTargetPos = entry->mPos;
             }
         }
     }
@@ -6768,7 +6768,7 @@ BOOL IsDogAnimNearEnd(struct DogObject *dog, s32 margin) {
 
     if (dog->mAnimIds[0] == dog->mNextAnimIds[0] && (anim = dog->mModelObject.mNsbcaAnims)) {
         if (dog->mAnimSpeeds[0] > 0) {
-            if (dog->mAnimFrameIndex >= anim->mUnk_14.mFrameCount - 1 - margin) {
+            if (dog->mAnimFrameIndex >= anim->mFrameState.mFrameCount - 1 - margin) {
                 return TRUE;
             }
         } else if (dog->mAnimFrameIndex <= margin + 1) {
@@ -6783,7 +6783,7 @@ BOOL IsDogAnimAtEnd(struct DogObject *dog) {
 
     if (dog->mAnimIds[0] == dog->mNextAnimIds[0] && (anim = dog->mModelObject.mNsbcaAnims)) {
         if (dog->mAnimSpeeds[0] > 0) {
-            if (dog->mAnimFrameIndex >= anim->mUnk_14.mFrameCount - 1) {
+            if (dog->mAnimFrameIndex >= anim->mFrameState.mFrameCount - 1) {
                 return TRUE;
             }
         } else if (dog->mAnimFrameIndex <= 1) {
@@ -6796,8 +6796,8 @@ BOOL IsDogAnimAtEnd(struct DogObject *dog) {
 BOOL IsDogLayerAnimFrameAtLeast(struct DogObject *dog, s32 layer, s32 frame) {
     struct NsbcaAnim *anim;
 
-    anim = &dog->mModelObject.mNsbcaAnims[data_02139b78[layer].mUnk_00];
-    if (dog->mAnimIds[layer] == dog->mNextAnimIds[layer] && anim && anim->mUnk_14.mFrameIndex >> 0xc >= frame) {
+    anim = &dog->mModelObject.mNsbcaAnims[data_02139b78[layer].mNsbcaIndex];
+    if (dog->mAnimIds[layer] == dog->mNextAnimIds[layer] && anim && anim->mFrameState.mFrameIndex >> 0xc >= frame) {
         return TRUE;
     }
     return FALSE;
@@ -6807,12 +6807,12 @@ BOOL IsDogLayerAnimAtEnd(struct DogObject *dog, s32 layer) {
     struct NsbcaAnim *anim;
 
     if (dog->mAnimIds[layer] == dog->mNextAnimIds[layer] &&
-        (anim = &dog->mModelObject.mNsbcaAnims[data_02139b78[layer].mUnk_00])) {
+        (anim = &dog->mModelObject.mNsbcaAnims[data_02139b78[layer].mNsbcaIndex])) {
         if (dog->mAnimSpeeds[layer] > 0) {
-            if (anim->mUnk_14.mFrameIndex >> 0xc >= anim->mUnk_14.mFrameCount - 1) {
+            if (anim->mFrameState.mFrameIndex >> 0xc >= anim->mFrameState.mFrameCount - 1) {
                 return TRUE;
             }
-        } else if (anim->mUnk_14.mFrameIndex >> 0xc <= 1) {
+        } else if (anim->mFrameState.mFrameIndex >> 0xc <= 1) {
             return TRUE;
         }
     }
@@ -7055,7 +7055,7 @@ static inline BOOL IsCatchAnimAtEnd(const struct DogObject *dog) {
 
     if (dog->mAnimIds[0] == dog->mNextAnimIds[0] && (anim = dog->mModelObject.mNsbcaAnims)) {
         if (dog->mAnimSpeeds[0] > 0) {
-            if (dog->mAnimFrameIndex >= anim->mUnk_14.mFrameCount - 1) {
+            if (dog->mAnimFrameIndex >= anim->mFrameState.mFrameCount - 1) {
                 return TRUE;
             }
         } else if (dog->mAnimFrameIndex <= 1) {
@@ -9346,7 +9346,7 @@ BOOL PickDogTargetState(struct DogObject *dog) {
     tableRow = data_02139ffc[gField->mFieldIndex];
     roll = PickRandomBelow_inline(0x64);
     for (choice = 0; choice < 4; choice = (s16) (choice + 1)) {
-        roll -= data_02135154[tableRow].mUnk_00[dog->mCurrentKind].mUnk_00[choice];
+        roll -= data_02135154[tableRow].mKindWeights[dog->mCurrentKind].mWeights[choice];
         if (roll < 0) {
             break;
         }
@@ -13965,8 +13965,8 @@ void UpdateDogCollisions(void) {
     struct DogObject *dogA;
     struct DogObject *dogB;
     struct DogObject *dog;
-    struct Unkov006_0215e870 *collider;
-    struct Unkov006_0215e870 *seesaw;
+    struct MapToolEntry *collider;
+    struct MapToolEntry *seesaw;
     MtxFx43 *seesawMtx;
     s16 seesawIndex;
     s32 newY;
@@ -14062,8 +14062,8 @@ void UpdateDogCollisions(void) {
                 collider = GetMapToolEntry(6, k);
                 if (collider && collider->mUnk_20 == 1) {
                     if (ClampIntoTurnedBox(&dog->mPos, &dog->mPrevPos, dog->mCollisionRadius, &dog->mPushOffset,
-                                           &collider->mUnk_08, collider->mUnk_04, collider->mUnk_14.y,
-                                           collider->mUnk_14.x, collider->mUnk_14.z)) {
+                                           &collider->mPos, collider->mRotY, collider->mScale.y, collider->mScale.x,
+                                           collider->mScale.z)) {
                         dog->mCollisionFlags |= 0x20000000;
                     }
                 }
@@ -14079,8 +14079,8 @@ void UpdateDogCollisions(void) {
                 collider = GetMapToolEntry(6, k);
                 if (collider && collider->mUnk_20 == 0) {
                     if (CollideWithTurnedBox(&center, &prevCenter, dog->mCollisionRadius, &dog->mPushOffset,
-                                             &collider->mUnk_08, collider->mUnk_04, collider->mUnk_14.y,
-                                             collider->mUnk_14.x, collider->mUnk_14.z)) {
+                                             &collider->mPos, collider->mRotY, collider->mScale.y, collider->mScale.x,
+                                             collider->mScale.z)) {
                         dog->mCollisionFlags |= 0x20000000;
                     }
                 }
@@ -14095,16 +14095,16 @@ void UpdateDogCollisions(void) {
                 if (!collider) {
                     continue;
                 }
-                reach = dog->mCollisionRadius + collider->mUnk_14.x;
-                offsetX = sphereTestCenter.x - collider->mUnk_08.x;
+                reach = dog->mCollisionRadius + collider->mScale.x;
+                offsetX = sphereTestCenter.x - collider->mPos.x;
                 if ((offsetX > 0 ? offsetX : -offsetX) >= reach) {
                     continue;
                 }
-                offsetY = sphereTestCenter.y - collider->mUnk_08.y;
+                offsetY = sphereTestCenter.y - collider->mPos.y;
                 if ((offsetY > 0 ? offsetY : -offsetY) >= reach) {
                     continue;
                 }
-                offsetZ = sphereTestCenter.z - collider->mUnk_08.z;
+                offsetZ = sphereTestCenter.z - collider->mPos.z;
                 if ((offsetZ > 0 ? offsetZ : -offsetZ) >= reach) {
                     continue;
                 }
@@ -14134,8 +14134,8 @@ void UpdateDogCollisions(void) {
                 }
                 seesawMtx = GetAgilitySeesawMtx((s16) seesaw->mUnk_20);
                 switch (CollideWithOrientedBox(&seesawTestCenter, &prevSeesawTestCenter, dog->mCollisionRadius,
-                                               &dog->mPushOffset, seesawMtx, seesaw->mUnk_14.y, seesaw->mUnk_14.x,
-                                               seesaw->mUnk_14.z, dog->mState == 0x4ec ? 1 : 0)) {
+                                               &dog->mPushOffset, seesawMtx, seesaw->mScale.y, seesaw->mScale.x,
+                                               seesaw->mScale.z, dog->mState == 0x4ec ? 1 : 0)) {
                     case 1:
                         dog->mCollisionFlags |= 0x20000000;
                         dog->mCollisionFlags |= 0x40000000;
@@ -14972,7 +14972,7 @@ void ComputeScreenPointPos(Vec3 *out, Vec3 *screenPos) {
     AddScaledVec3(screenPos->z, &cameraBack, out, out);
 }
 
-struct Unk02139b78 data_02139b78[4] = {{0, -1}, {1, -1}, {2, -1}, {3, 4}};
+struct DogLayerNsbcaAnims data_02139b78[4] = {{0, -1}, {1, -1}, {2, -1}, {3, 4}};
 char gDummyNsbcaName[] = "dummy";
 char data_02139c9c[] = "Tan_breath_st_a.nsbca";
 
@@ -15096,7 +15096,7 @@ static inline void CreateDogPetEmitter_inline(struct EffectSystem *effects, s32 
     }
 }
 
-struct Unk02139a78 data_02139a78 = {{420, 540, 480, 720, 840}};
+struct DogKindSleepMinutes data_02139a78 = {{420, 540, 480, 720, 840}};
 
 void StartDogPetEffect(void *object, s32 dogIndex, s32 kind, s32 slot, s32 withEmitters) {
     struct DogObject *dog;
@@ -16545,28 +16545,28 @@ void SetDogNsbcaAnim(struct DogObject *dog, s32 animSlot, void *anmData, s32 res
 
     anim = &dog->mModelObject.mNsbcaAnims[(s16) animSlot];
     SetNsbcaAnim(anim, anmData);
-    anim->mUnk_14.mUnk_08 = frameStep << 0xc;
-    anim->mUnk_14.mPlayMode = loopMode;
+    anim->mFrameState.mUnk_08 = frameStep << 0xc;
+    anim->mFrameState.mPlayMode = loopMode;
     mode = startMode + 1;
-    anim->mUnk_04 = 0;
-    anim->mUnk_06 = blendFrames;
+    anim->mBlendFrames = 0;
+    anim->mBlendFrameCount = blendFrames;
     switch (mode) {
         case 1:
             break;
         case 0:
-            anim->mUnk_14.mFrameIndex = startFrame << 0xc;
+            anim->mFrameState.mFrameIndex = startFrame << 0xc;
             break;
         case 2:
-            anim->mUnk_14.mFrameIndex = anim->mUnk_14.mFrameCount << 0xc;
+            anim->mFrameState.mFrameIndex = anim->mFrameState.mFrameCount << 0xc;
             break;
         case 3:
             if (startFrame == -1) {
-                startFrame = PickRandomBelow_inline(anim->mUnk_14.mFrameCount);
+                startFrame = PickRandomBelow_inline(anim->mFrameState.mFrameCount);
             }
-            anim->mUnk_14.mFrameIndex = startFrame << 0xc;
+            anim->mFrameState.mFrameIndex = startFrame << 0xc;
             break;
         default:
-            anim->mUnk_14.mFrameIndex = startMode - 3 << 0xc;
+            anim->mFrameState.mFrameIndex = startMode - 3 << 0xc;
             break;
     }
     SetDogAnimSounds_inline(dog, animSlot, resourceId, frameStep);
@@ -16661,14 +16661,14 @@ static inline BOOL IsDogAnimAtEnd_inline(struct DogObject *dog, s32 layer) {
     struct NsbcaAnim *anim;
 
     if (dog->mAnimIds[layer] == dog->mNextAnimIds[layer]) {
-        anim = &dog->mModelObject.mNsbcaAnims[data_02139b78[layer].mUnk_00];
+        anim = &dog->mModelObject.mNsbcaAnims[data_02139b78[layer].mNsbcaIndex];
         if (anim) {
             if (dog->mAnimSpeeds[layer] > 0) {
-                if ((anim->mUnk_14.mFrameIndex >> 12) >= (s16) anim->mUnk_14.mFrameCount - 1) {
+                if ((anim->mFrameState.mFrameIndex >> 12) >= (s16) anim->mFrameState.mFrameCount - 1) {
                     return TRUE;
                 }
             } else {
-                if ((anim->mUnk_14.mFrameIndex >> 12) <= 1) {
+                if ((anim->mFrameState.mFrameIndex >> 12) <= 1) {
                     return TRUE;
                 }
             }
@@ -16702,7 +16702,7 @@ static inline void UpdateDogMouthFrame_inline(struct DogObject *dog) {
 
     anim = &dog->mModelObject.mNsbcaAnims[2];
     if (anim) {
-        dog->mMouthAnimFrameIndex = anim->mUnk_14.mFrameIndex >> 12;
+        dog->mMouthAnimFrameIndex = anim->mFrameState.mFrameIndex >> 12;
     }
     ClaimDogTan(gDogManager->mTanObject, dog->mDogIndex);
 }
@@ -16746,7 +16746,7 @@ void UpdateDog(void *object) {
     s32 resourceId;
     s32 variantOffset;
     const struct DogAnimData *resourceEntry;
-    struct Unk020c7c48W *loader;
+    struct DogLoader *loader;
 
     prevSwayKind = dog->mSwingKind;
     prevLookMode = dog->mLookMode;
@@ -16801,7 +16801,7 @@ void UpdateDog(void *object) {
             }
         }
         dog->mIsYawSet = 0;
-        dog->mAnimFrameIndex = jointAnims->mUnk_14.mFrameIndex >> 12;
+        dog->mAnimFrameIndex = jointAnims->mFrameState.mFrameIndex >> 12;
         data_02137084[dog->mState](dog);
         AddScaledVec3(dog->mCurrentSpeed, &dog->mFrontAxis, &dog->mVelocity, &dog->mVelocity);
         VEC_Add(&dog->mPos, &dog->mVelocity, &dog->mPos);
@@ -16949,10 +16949,10 @@ void UpdateDog(void *object) {
             }
         }
         {
-            s32 firstLookGoal = data_0213a47c[dog->mLookMode].mUnk_00;
-            s32 firstLookStep = data_0213a47c[dog->mLookMode].mUnk_04;
-            s32 secondLookGoal = data_0213a47c[dog->mLookMode].mUnk_08;
-            s32 secondLookStep = data_0213a47c[dog->mLookMode].mUnk_0c;
+            s32 firstLookGoal = data_0213a47c[dog->mLookMode].mLookBlendGoal;
+            s32 firstLookStep = data_0213a47c[dog->mLookMode].mLookBlendPerFrame;
+            s32 secondLookGoal = data_0213a47c[dog->mLookMode].mTwistBlendGoal;
+            s32 secondLookStep = data_0213a47c[dog->mLookMode].mTwistBlendPerFrame;
 
             if (data_02139ea8[dog->mLookMode]) {
                 data_02139ea8[dog->mLookMode](dog);
@@ -17094,7 +17094,7 @@ void UpdateDog(void *object) {
                     }
                     angle += 0x4bd;
                 }
-                mouthAnim->mUnk_14.mFrameIndex = j << 12;
+                mouthAnim->mFrameState.mFrameIndex = j << 12;
                 dog->mMouthKind = 0;
                 dog->mMouthAnimFrameIndex = 0;
                 break;
@@ -17299,7 +17299,7 @@ void UpdateDog(void *object) {
                                     blendFrames = data_02139b68[j][dog->mAnimIds[j]].mBlendFrameCount;
                                     startMode = data_02139b68[j][dog->mAnimIds[j]].mStartMode;
                                 } else {
-                                    tableIndex = data_02139aa8[data_02139b78[j].mUnk_00];
+                                    tableIndex = data_02139aa8[data_02139b78[j].mNsbcaIndex];
                                     while (tableIndex != -1) {
                                         if (dog->mAnimResources[gDogLayerAnimSlots[tableIndex]]) {
                                             sourceLayer = gDogLayerAnimSlots[tableIndex];
@@ -17310,7 +17310,7 @@ void UpdateDog(void *object) {
                                     anmData = dog->mAnimResources[sourceLayer];
                                     layerResourceId = dog->mAnimDataIds[sourceLayer];
                                     startFrame =
-                                        dog->mModelObject.mNsbcaAnims[(s16) tableIndex].mUnk_14.mFrameIndex >> 12;
+                                        dog->mModelObject.mNsbcaAnims[(s16) tableIndex].mFrameState.mFrameIndex >> 12;
                                     frameStep = dog->mAnimSpeeds[sourceLayer];
                                     loopMode = dog->mAnimLoopModes[sourceLayer];
                                     if (sourceLayer == 0) {
@@ -17333,9 +17333,10 @@ void UpdateDog(void *object) {
                         }
                         {
                             for (k = 0; k < 2; k++) {
-                                if ((&data_02139b78[j].mUnk_00)[k] >= 0) {
-                                    SetDogNsbcaAnim(object, (&data_02139b78[j].mUnk_00)[k], anmData, layerResourceId,
-                                                    startFrame, frameStep, loopMode, startMode, blendFrames);
+                                if ((&data_02139b78[j].mNsbcaIndex)[k] >= 0) {
+                                    SetDogNsbcaAnim(object, (&data_02139b78[j].mNsbcaIndex)[k], anmData,
+                                                    layerResourceId, startFrame, frameStep, loopMode, startMode,
+                                                    blendFrames);
                                 }
                             }
                         }
@@ -17441,8 +17442,9 @@ void UpdateDog(void *object) {
             if (dog->mAnimVariantOffsets[0]) {
                 if (dog->mHeightOutBlend > 0) {
                     if (dog->mPrevMainAnimId != dog->mAnimIds[0]) {
-                        if (dog->mModelObject.mNsbcaAnims && dog->mModelObject.mNsbcaAnims->mUnk_06) {
-                            dog->mHeightBlendPerFrame = dog->mHeightOutBlend / dog->mModelObject.mNsbcaAnims->mUnk_06;
+                        if (dog->mModelObject.mNsbcaAnims && dog->mModelObject.mNsbcaAnims->mBlendFrameCount) {
+                            dog->mHeightBlendPerFrame =
+                                dog->mHeightOutBlend / dog->mModelObject.mNsbcaAnims->mBlendFrameCount;
                         } else {
                             dog->mHeightBlendPerFrame = 0;
                         }
@@ -17463,9 +17465,9 @@ void UpdateDog(void *object) {
                     s32 shiftGoal;
 
                     if (dog->mPrevMainAnimId != dog->mAnimIds[0]) {
-                        if (dog->mModelObject.mNsbcaAnims && dog->mModelObject.mNsbcaAnims->mUnk_06) {
+                        if (dog->mModelObject.mNsbcaAnims && dog->mModelObject.mNsbcaAnims->mBlendFrameCount) {
                             dog->mHeightBlendPerFrame =
-                                (0x1000 - dog->mHeightInBlend) / dog->mModelObject.mNsbcaAnims->mUnk_06;
+                                (0x1000 - dog->mHeightInBlend) / dog->mModelObject.mNsbcaAnims->mBlendFrameCount;
                         } else {
                             dog->mHeightBlendPerFrame = 0;
                         }
@@ -17528,7 +17530,7 @@ void UpdateDog(void *object) {
         s32 animFrames[3];
 
         for (i = 0; i < 3; i++) {
-            animFrames[i] = dog->mModelObject.mNsbcaAnims[gDogSoundAnimLayers[i]].mUnk_14.mFrameIndex;
+            animFrames[i] = dog->mModelObject.mNsbcaAnims[gDogSoundAnimLayers[i]].mFrameState.mFrameIndex;
         }
         UpdateDogAnimSound(&dog->mSound, &dog->mSoundPos, animFrames, (u16) dog->mCurrentKind);
     }

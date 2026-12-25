@@ -288,7 +288,7 @@ void SetupHomeSceneEnter(struct HomeScene *home) {
     s32 slot;
     void *dog;
     u16 cell;
-    struct Unk020c7c48W *image;
+    struct DogLoader *image;
 
     home->mStateFrames = 0;
     home->mScrolling = 0;
@@ -373,8 +373,8 @@ void SetupHomeSceneEnter(struct HomeScene *home) {
         if (dog != 0) {
             cell = slot + 6;
             image = GetDogLoader(GetDogIndex(dog));
-            QueueCellImageUpload(2, cell, GetCellPalette(2, cell), image->mUnk_88, image->mUnk_8c, image->mUnk_90, 1,
-                                 1);
+            QueueCellImageUpload(2, cell, GetCellPalette(2, cell), image->mCellLayout, image->mNceData, image->mPalette,
+                                 1, 1);
         }
     }
 }

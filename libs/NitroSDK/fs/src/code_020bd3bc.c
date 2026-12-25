@@ -285,7 +285,7 @@ void InitAgilityCamera(struct AgilityCamera *camera) {
 }
 
 void ComputeAgilityFixedView(struct AgilityCamera *camera, struct CameraView *out) {
-    struct Unkov006_0215e870 *entry;
+    struct MapToolEntry *entry;
     const s16 *table;
     s32 xIndex;
     s32 rotY;
@@ -303,9 +303,9 @@ void ComputeAgilityFixedView(struct AgilityCamera *camera, struct CameraView *ou
 
     entry = GetMapToolEntry(0, 0);
     table = FX_SinCosTable_;
-    xIndex = entry->mUnk_02 >> 4 << 1;
-    rotY = entry->mUnk_04;
-    rotZ = entry->mUnk_06;
+    xIndex = entry->mRotX >> 4 << 1;
+    rotY = entry->mRotY;
+    rotZ = entry->mRotZ;
     MTX_RotX43_(&rotation, table[xIndex], table[xIndex + 1]);
     yTable = FX_SinCosTable_;
     MTX_RotY43_(&axisMtx, yTable[rotY >> 4 << 1], yTable[(rotY >> 4 << 1) + 1]);
@@ -320,7 +320,7 @@ void ComputeAgilityFixedView(struct AgilityCamera *camera, struct CameraView *ou
     dirZ = rotation.mRows[2].z;
     dir.y = dirY;
     dir.z = dirZ;
-    VEC_MultAdd(0x1e000, &dir, &entry->mUnk_08, &eye);
+    VEC_MultAdd(0x1e000, &dir, &entry->mPos, &eye);
     eye.y = 0x5000;
     ComputeDogView4(out, &eye, camera->mDogIndex);
 }

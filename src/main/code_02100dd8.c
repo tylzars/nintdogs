@@ -561,7 +561,7 @@ void UpdateDogSelectSceneEnter(struct DogSelectScene *stateFrames) {
     s32 i;
     void *dog;
     u16 cell;
-    struct Unk020c7c48W *icon;
+    struct DogLoader *icon;
 
     frame = stateFrames->mStateFrames;
     if (frame == 1) {
@@ -572,8 +572,8 @@ void UpdateDogSelectSceneEnter(struct DogSelectScene *stateFrames) {
             if (dog != NULL) {
                 cell = i + 3;
                 icon = GetDogLoader(GetDogIndex(dog));
-                QueueCellImageUpload(2, cell, GetCellPalette(2, cell), icon->mUnk_88, icon->mUnk_8c, icon->mUnk_90, 1,
-                                     1);
+                QueueCellImageUpload(2, cell, GetCellPalette(2, cell), icon->mCellLayout, icon->mNceData,
+                                     icon->mPalette, 1, 1);
             }
         }
     }

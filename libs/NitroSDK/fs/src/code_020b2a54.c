@@ -761,7 +761,7 @@ u16 gRandomDogViewYaw;
 
 // Camera placed by a map tool entry
 void ComputeMapToolView(struct CameraView *view, s32 entryIndex, s32 reach) {
-    struct Unkov006_0215e870 *entry;
+    struct MapToolEntry *entry;
     const s16 *table;
     s32 pitchIndex;
     s32 yaw;
@@ -780,11 +780,11 @@ void ComputeMapToolView(struct CameraView *view, s32 entryIndex, s32 reach) {
     MtxFx43 rotation;
 
     entry = GetMapToolEntry(0xf, entryIndex);
-    view->mPos = entry->mUnk_08;
+    view->mPos = entry->mPos;
     table = FX_SinCosTable_;
-    pitchIndex = entry->mUnk_02 >> 4 << 1;
-    yaw = entry->mUnk_04;
-    roll = entry->mUnk_06;
+    pitchIndex = entry->mRotX >> 4 << 1;
+    yaw = entry->mRotY;
+    roll = entry->mRotZ;
     MTX_RotX43_(&matrix, table[pitchIndex], table[pitchIndex + 1]);
     tableY = FX_SinCosTable_;
     MTX_RotY43_(&rotation, tableY[yaw >> 4 << 1], tableY[(yaw >> 4 << 1) + 1]);
@@ -795,11 +795,11 @@ void ComputeMapToolView(struct CameraView *view, s32 entryIndex, s32 reach) {
     matrixPtr2 = &matrix;
     ConcatMtx43(matrixPtr2, &rotation, matrixPtr2);
     aheadX = matrix.mRows[2].x;
-    view->mTarget.x = entry->mUnk_08.x + MUL_FIXED12_ROUNDED(reach, aheadX);
+    view->mTarget.x = entry->mPos.x + MUL_FIXED12_ROUNDED(reach, aheadX);
     aheadY = matrix.mRows[2].y;
-    view->mTarget.y = entry->mUnk_08.y + MUL_FIXED12_ROUNDED(reach, aheadY);
+    view->mTarget.y = entry->mPos.y + MUL_FIXED12_ROUNDED(reach, aheadY);
     aheadZ = matrix.mRows[2].z;
-    view->mTarget.z = entry->mUnk_08.z + MUL_FIXED12_ROUNDED(reach, aheadZ);
+    view->mTarget.z = entry->mPos.z + MUL_FIXED12_ROUNDED(reach, aheadZ);
     upZ = matrix.mRows[1].z;
     upY = matrix.mRows[1].y;
     view->mUp.x = matrix.mRows[1].x;
@@ -995,7 +995,7 @@ void ComputeAgilityFollowView(struct CameraView *view, s32 dogIndex) {
         ClampVecLength(&toTouch, 0x1e000);
         AddScaledVec3(0x800, &toTouch, &dogTarget, &view->mTarget);
     } else {
-        view->mTarget = ((struct Unkov006_0215e870 *) GetMapToolEntry(0, 0))->mUnk_08;
+        view->mTarget = ((struct MapToolEntry *) GetMapToolEntry(0, 0))->mPos;
     }
     view->mPos = view->mTarget;
     view->mPos.y += gAgilityViewEyeUp;

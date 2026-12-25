@@ -1262,7 +1262,7 @@ void EnterDogState598(struct DogObject *dog) {
 void EnterDogState599(struct DogObject *dogArg) {
     s32 mode;
     s16 entryIndex;
-    struct Unkov006_0215e870 *entry;
+    struct MapToolEntry *entry;
     struct DogManager *manager;
     s32 seed;
     s16 xRoll;
@@ -1280,7 +1280,7 @@ void EnterDogState599(struct DogObject *dogArg) {
         entryIndex = PickRandomBelow_inline(gMapToolData->mEntryGroups[0xb].mCount);
         entry = GetMapToolEntry(0xb, entryIndex);
         if (entry != NULL) {
-            dogArg->mMoveTargetPos = entry->mUnk_08;
+            dogArg->mMoveTargetPos = entry->mPos;
         }
         return;
     }
@@ -1674,7 +1674,7 @@ void EnterDogState1141(struct DogObject *dog) {
 }
 
 void EnterDogState1142(struct DogObject *dog) {
-    struct Unkov006_0215e870 *spot;
+    struct MapToolEntry *spot;
 
     dog->mNextAnimIds[0] = 0x90;
     dog->mLookMode = 2;
@@ -1682,7 +1682,7 @@ void EnterDogState1142(struct DogObject *dog) {
     func_02025ba0(dog);
     spot = GetDogTargetSpot(dog);
     if (spot) {
-        dog->mMoveTargetPos = spot->mUnk_08;
+        dog->mMoveTargetPos = spot->mPos;
     }
 }
 
@@ -1724,17 +1724,17 @@ void EnterDogState1144(struct DogObject *dog) {
 }
 
 void EnterDogState1145(struct DogObject *object) {
-    struct Unkov006_0215e870 *entry;
+    struct MapToolEntry *entry;
 
     object->mNextAnimIds[0] = 0x13;
     SetDogRunAMotion(object);
     func_02025ba0(object);
     entry = GetMapToolEntry(0xc, 0);
     if (entry != NULL) {
-        object->mPos = entry->mUnk_08;
-        object->mFrontAxis.x = FX_SinCosTable_[entry->mUnk_04 >> 4 << 1];
+        object->mPos = entry->mPos;
+        object->mFrontAxis.x = FX_SinCosTable_[entry->mRotY >> 4 << 1];
         object->mFrontAxis.y = 0;
-        object->mFrontAxis.z = FX_SinCosTable_[(entry->mUnk_04 >> 4 << 1) + 1];
+        object->mFrontAxis.z = FX_SinCosTable_[(entry->mRotY >> 4 << 1) + 1];
     }
     object->mModelObject.mModelFlags &= ~1;
     ShowWornAccessories(object->mDogIndex);

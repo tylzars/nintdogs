@@ -25,7 +25,7 @@ const u32 gMBoxHandleNodeName[4] = {0x646e6168, 0x656c, 0, 0};
 const u32 gMBoxDrumNodeName[4] = {0x6d757264, 0, 0, 0};
 
 static inline struct AnimFrameState *GetMBoxAnimState(struct NsbcaAnim *anim) {
-    return &anim->mUnk_14;
+    return &anim->mFrameState;
 }
 
 void InitMBoxItem(struct ItemObject *item, NNSFndHeapHandle heap) {

@@ -64,7 +64,7 @@ static inline void ResetAgilityHurdleABar(struct AgilityHurdleA *hurdle) {
     hurdle->mResetTimer = 0;
 }
 
-void InitAgilityHurdleA(struct AgilityObstacle *obstacle, s32 *heap, struct Unkov006_0215e870 *placement) {
+void InitAgilityHurdleA(struct AgilityObstacle *obstacle, s32 *heap, struct MapToolEntry *placement) {
     struct AgilityHurdleA *hurdle;
     struct ModelRes *hurdleRes;
     struct ModelRes *barRes;
@@ -95,11 +95,11 @@ void InitAgilityHurdleA(struct AgilityObstacle *obstacle, s32 *heap, struct Unko
     SetModelLightFlags(hurdle->mBar, 3);
     AddChildNode(&data_ov006_02164260->mRootNode, &hurdle->mHurdle->mNode);
     AddChildNode(&data_ov006_02164260->mRootNode, &hurdle->mBar->mNode);
-    hurdle->mHurdle->mPos = placement->mUnk_08;
-    scale = &placement->mUnk_14;
+    hurdle->mHurdle->mPos = placement->mPos;
+    scale = &placement->mScale;
     hurdle->mHurdle->mScale = *scale;
     hurdle->mBar->mScale = *scale;
-    sinIndex = placement->mUnk_04 >> 4 << 1;
+    sinIndex = placement->mRotY >> 4 << 1;
     MTX_RotY43_(&hurdle->mHurdle->mModelMtx, FX_SinCosTable_[sinIndex], FX_SinCosTable_[sinIndex + 1]);
     hurdle->mBar->mModelMtx = hurdle->mHurdle->mModelMtx;
     ResetAgilityHurdleABar(obstacle->mWork);
@@ -300,7 +300,7 @@ void GetAgilityTouchPos(Vec3 *outPos) {
 }
 
 s32 GetAgilityTimeLimit(void) {
-    struct Unkov006_0215e870 *limits;
+    struct MapToolEntry *limits;
     void *dog;
     s32 dogClass;
 

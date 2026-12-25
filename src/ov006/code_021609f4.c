@@ -40,7 +40,7 @@
 
 char *gAgilityHurdleBPrefix = "NAG";
 
-void InitAgilityHurdleB(struct AgilityObstacle *obstacle, s32 *heap, struct Unkov006_0215e870 *placement) {
+void InitAgilityHurdleB(struct AgilityObstacle *obstacle, s32 *heap, struct MapToolEntry *placement) {
     struct ModelRes *hurdleRes;
     struct ModelRes *barRes;
     Vec3 *scale;
@@ -62,15 +62,15 @@ void InitAgilityHurdleB(struct AgilityObstacle *obstacle, s32 *heap, struct Unko
     hurdleRes = FindOrAddModelRes(heap, ArchiveFileGetAddress(path));
     snprintf(path, 0x40, "%s:Ag_Bar_a.nsbmd", gAgilityHurdleBPrefix);
     barRes = FindOrAddModelRes(heap, ArchiveFileGetAddress(path));
-    hurdle->mAngle = placement->mUnk_04;
+    hurdle->mAngle = placement->mRotY;
     hurdle->mHurdle = CreateModelObject(heap, 0x88, hurdleRes);
     SetModelEmission(hurdle->mHurdle, 0x39ce);
     SetModelDiffuse(hurdle->mHurdle, 0x7fff);
     SetModelLightFlags(hurdle->mHurdle, 3);
-    hurdle->mHurdle->mPos = placement->mUnk_08;
-    scale = &placement->mUnk_14;
+    hurdle->mHurdle->mPos = placement->mPos;
+    scale = &placement->mScale;
     hurdle->mHurdle->mScale = *scale;
-    sinIndex = placement->mUnk_04 >> 4 << 1;
+    sinIndex = placement->mRotY >> 4 << 1;
     MTX_RotY43_(&hurdle->mHurdle->mModelMtx, FX_SinCosTable_[sinIndex], FX_SinCosTable_[sinIndex + 1]);
     AddChildNode(&data_ov006_02164260->mRootNode, &hurdle->mHurdle->mNode);
     for (barIndex = 0; barIndex < 2; barIndex++) {
@@ -79,7 +79,7 @@ void InitAgilityHurdleB(struct AgilityObstacle *obstacle, s32 *heap, struct Unko
         SetModelDiffuse(hurdle->mBars[barIndex], 0x7fff);
         SetModelLightFlags(hurdle->mBars[barIndex], 3);
         AddChildNode(&data_ov006_02164260->mRootNode, &hurdle->mBars[barIndex]->mNode);
-        hurdle->mBars[barIndex]->mScale = placement->mUnk_14;
+        hurdle->mBars[barIndex]->mScale = placement->mScale;
         hurdle->mBars[barIndex]->mModelMtx = hurdle->mHurdle->mModelMtx;
         ResetAgilityHurdleBBar(obstacle, barIndex);
     }

@@ -273,7 +273,7 @@ void EnterDogState1083(struct DogObject *dog) {
 }
 
 void EnterDogState1084(struct DogObject *dog) {
-    struct Unkov006_0215e870 *toolEntry;
+    struct MapToolEntry *toolEntry;
 
     dog->mNextAnimIds[0] = 0x12;
     dog->mNextAnimIds[2] = 1;
@@ -285,10 +285,10 @@ void EnterDogState1084(struct DogObject *dog) {
     if (toolEntry == NULL) {
         return;
     }
-    dog->mMoveTargetPos = toolEntry->mUnk_08;
-    dog->mFaceTargetPos.x = SIN_OF_ANGLE(toolEntry->mUnk_04) * 10 + toolEntry->mUnk_08.x;
-    dog->mFaceTargetPos.y = toolEntry->mUnk_08.y;
-    dog->mFaceTargetPos.z = COS_OF_ANGLE(toolEntry->mUnk_04) * 10 + toolEntry->mUnk_08.z;
+    dog->mMoveTargetPos = toolEntry->mPos;
+    dog->mFaceTargetPos.x = SIN_OF_ANGLE(toolEntry->mRotY) * 10 + toolEntry->mPos.x;
+    dog->mFaceTargetPos.y = toolEntry->mPos.y;
+    dog->mFaceTargetPos.z = COS_OF_ANGLE(toolEntry->mRotY) * 10 + toolEntry->mPos.z;
 }
 
 void SetDogRandomNearTargets(struct DogObject *dog) {

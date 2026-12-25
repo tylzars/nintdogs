@@ -1121,7 +1121,7 @@ void UpdateDogState598And599(void *object, BOOL setsState597) {
     s32 zSeed;
     s16 zRoll;
     s16 pick;
-    struct Unkov006_0215e870 *target;
+    struct MapToolEntry *target;
     s32 distanceSquared;
 
     dog = object;
@@ -1132,7 +1132,7 @@ void UpdateDogState598And599(void *object, BOOL setsState597) {
             pick = PickRandomBelow_inline(gMapToolData->mEntryGroups[11].mCount);
             target = GetMapToolEntry(0xb, pick);
             if (target != NULL) {
-                dog->mMoveTargetPos = target->mUnk_08;
+                dog->mMoveTargetPos = target->mPos;
             }
         } else {
             range = gField->mRadius * 3 >> 2;
@@ -1583,7 +1583,7 @@ void UpdateDogState608(struct DogObject *dog) {
     s32 handled;
     struct DogObject *targetDog;
     struct ItemObject *targetItem;
-    struct Unkov006_0215e870 *targetObject;
+    struct MapToolEntry *targetObject;
     s32 hasTarget10;
 
     scale = GetDogBodySize(dog);
@@ -2035,7 +2035,7 @@ static inline void ClearDogTrick40Or41_inline(struct DogObject *dog) {
 }
 
 void UpdateDogState1132To1135(struct DogObject *dog) {
-    struct Unkov006_0215e870 *targetObject;
+    struct MapToolEntry *targetObject;
     s32 touchedIndex;
     struct DogObject *otherDog;
     s8 i;
@@ -2045,7 +2045,7 @@ void UpdateDogState1132To1135(struct DogObject *dog) {
     touchedIndex = -1;
     otherDog = NULL;
     if (targetObject) {
-        dog->mMoveTargetPos = targetObject->mUnk_08;
+        dog->mMoveTargetPos = targetObject->mPos;
         SetDogFaceTargetAhead(dog);
         UpdateDogWalkToTarget(dog, 0x302);
     }
@@ -2215,7 +2215,7 @@ void UpdateDogState1143(struct DogObject *dog) {
 
 void UpdateDogState1144(struct DogObject *dog) {
     BOOL isPathDone;
-    struct Unkov006_0215e870 *entry;
+    struct MapToolEntry *entry;
     struct MapToolData *mapData;
     struct MapToolPath *path;
     struct MapToolPoint *point;
@@ -2284,7 +2284,7 @@ void UpdateDogState1144(struct DogObject *dog) {
 
 void UpdateDogState1145(struct DogObject *dog) {
     BOOL isPathDone;
-    struct Unkov006_0215e870 *entry;
+    struct MapToolEntry *entry;
     struct MapToolData *mapData;
     struct MapToolPath *path;
     struct MapToolPoint *point;

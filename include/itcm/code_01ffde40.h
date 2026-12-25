@@ -8,10 +8,10 @@
 #include "code_02075030.h"
 #include "code_020742bc.h"
 
-struct Unk020c7c48W;
+struct DogLoader;
 struct ObjectNode;
 
-BOOL RequestDogAnim(struct Unk020c7c48W *loader, s16 layer, s32 animId);
+BOOL RequestDogAnim(struct DogLoader *loader, s16 layer, s32 animId);
 void RunChildNodeCallbacks(struct ObjectNode *parent);
 void DrawModelObject(void *node);
 void UpdateModelAnims(void *node);

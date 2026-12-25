@@ -4532,7 +4532,7 @@ void UpdateDogJoinQueueState(struct DogObject *dog) {
 }
 
 void UpdateDogLeadQueueState(struct DogObject *dog) {
-    struct Unkov006_0215e870 *entry;
+    struct MapToolEntry *entry;
     struct MapToolData *mapData;
     struct MapToolPath *path;
     struct MapToolPoint *point;

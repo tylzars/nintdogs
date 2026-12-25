@@ -70,7 +70,7 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
     struct Unk020cb9f8 *messages;
     s32 markIndex;
     void *record;
-    struct Unk020c7c48W *icon;
+    struct DogLoader *icon;
     s32 cellId;
     s32 row;
     s32 bottomY;
@@ -163,8 +163,8 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
         if (record != NULL) {
             icon = GetDogLoader(GetDogIndex(record));
             cellId = gOwnerInfoDogCellIds[markIndex];
-            QueueCellImageUpload(2, cellId, GetCellPalette(2, cellId), icon->mUnk_88, icon->mUnk_8c, icon->mUnk_90, 0,
-                                 0);
+            QueueCellImageUpload(2, cellId, GetCellPalette(2, cellId), icon->mCellLayout, icon->mNceData,
+                                 icon->mPalette, 0, 0);
             markIndex++;
         }
     }

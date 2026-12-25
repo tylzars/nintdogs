@@ -15,11 +15,11 @@
 #include "code_020142a4.h"
 #include "sin_cos_table.h"
 
-static inline BOOL GetAgilitySeesawPath(struct Unkov006_0215e870 *obstacle, struct Unkov006_0215e870 **outPlacement,
+static inline BOOL GetAgilitySeesawPath(struct MapToolEntry *obstacle, struct MapToolEntry **outPlacement,
                                         struct MapToolPath **outPath) {
-    struct Unkov006_0215e870 *placement;
+    struct MapToolEntry *placement;
     if (obstacle != NULL) {
-        placement = GetMapToolEntry(obstacle->mUnk_30, (s16) obstacle->mUnk_2c);
+        placement = GetMapToolEntry(obstacle->mKind, (s16) obstacle->mKindIndex);
         *outPlacement = placement;
         if (placement != NULL) {
             *outPath = &gMapToolData->mPaths[(s16) placement->mUnk_20];
@@ -40,8 +40,8 @@ void UpdateDogState1260(struct DogObject *dog) {
     s32 isTouched;
     s32 seesawIndex;
     MtxFx43 *boardMtx;
-    struct Unkov006_0215e870 *obstacle;
-    struct Unkov006_0215e870 *placement;
+    struct MapToolEntry *obstacle;
+    struct MapToolEntry *placement;
     s32 stamina;
     s16 i;
     s32 hasPath;
@@ -53,7 +53,7 @@ void UpdateDogState1260(struct DogObject *dog) {
     s32 clampedIndex;
     s32 pointCount;
     s32 direction;
-    struct Unkov006_0215e870 *seesawRow;
+    struct MapToolEntry *seesawRow;
     Vec3 *offset;
     s32 pace;
     s32 step;
@@ -81,12 +81,12 @@ void UpdateDogState1260(struct DogObject *dog) {
     obstacle = GetDogTargetGroup9Entry(dog);
     hasPath = GetAgilitySeesawPath(obstacle, &placement, &path);
     if (hasPath) {
-        seesawIndex = (s16) obstacle->mUnk_2c;
+        seesawIndex = (s16) obstacle->mKindIndex;
         for (i = 0; i < gMapToolData->mEntryGroups[8].mCount; i++) {
             seesawRow = GetMapToolEntry(8, i);
             if (seesawRow != NULL) {
                 rowIndex = seesawRow->mUnk_20;
-                if (obstacle->mUnk_2c == rowIndex) {
+                if (obstacle->mKindIndex == rowIndex) {
                     boardMtx = GetAgilitySeesawMtx((s16) rowIndex);
                     if ((gFieldControl->mTouch.mFlags & 1) != 0) {
                         touchPos = &gDogManager->mTouchPos;
@@ -119,7 +119,7 @@ void UpdateDogState1260(struct DogObject *dog) {
                         if (clampedIndex >= pointCount) {
                             clampedIndex = (s16) (pointCount - 1);
                         }
-                        direction = obstacle->mUnk_34;
+                        direction = obstacle->mIsReversed;
                         if (direction == 0) {
                             pointPos = &gMapToolData->mPathPoints[(s16) (path->mFirstPointIndex + clampedIndex)].mPos;
                         } else if (direction == 1) {
@@ -130,8 +130,8 @@ void UpdateDogState1260(struct DogObject *dog) {
                         }
                         raised = *pointPos;
                         raised.y += 0xa000;
-                        CollideWithOrientedBox(pointPos, &raised, 0x2000, offset, boardMtx, seesawRow->mUnk_14.y,
-                                               seesawRow->mUnk_14.x, seesawRow->mUnk_14.z, 1);
+                        CollideWithOrientedBox(pointPos, &raised, 0x2000, offset, boardMtx, seesawRow->mScale.y,
+                                               seesawRow->mScale.x, seesawRow->mScale.z, 1);
                         VEC_Add(pointPos, offset, &target);
                         if (pointIndex == dog->mStep) {
                             dog->mMoveTargetPos = target;
@@ -141,13 +141,13 @@ void UpdateDogState1260(struct DogObject *dog) {
             }
         }
         if (dog->mStep >= path->mPointCount) {
-            dog->mMoveTargetPos = placement->mUnk_08;
-            dog->mMoveTargetPos.x += FX_SinCosTable_[placement->mUnk_04 >> 4 << 1] * 0x1e;
-            dog->mMoveTargetPos.z += FX_SinCosTable_[(placement->mUnk_04 >> 4 << 1) + 1] * 0x1e;
+            dog->mMoveTargetPos = placement->mPos;
+            dog->mMoveTargetPos.x += FX_SinCosTable_[placement->mRotY >> 4 << 1] * 0x1e;
+            dog->mMoveTargetPos.z += FX_SinCosTable_[(placement->mRotY >> 4 << 1) + 1] * 0x1e;
         }
-        dog->mFaceTargetPos.x = FX_SinCosTable_[placement->mUnk_04 >> 4 << 1] * 0xa + dog->mPos.x;
+        dog->mFaceTargetPos.x = FX_SinCosTable_[placement->mRotY >> 4 << 1] * 0xa + dog->mPos.x;
         dog->mFaceTargetPos.y = dog->mPos.y;
-        dog->mFaceTargetPos.z = FX_SinCosTable_[(placement->mUnk_04 >> 4 << 1) + 1] * 0xa + dog->mPos.z;
+        dog->mFaceTargetPos.z = FX_SinCosTable_[(placement->mRotY >> 4 << 1) + 1] * 0xa + dog->mPos.z;
         if (isTouchAlongBoard == 0 && isTouchAcross == 0) {
             dog->mStateValue -= 0x14;
             if (dog->mStep > 1 && dog->mStateValue3 == 0 && (gFieldControl->mTouch.mFlags & 1) != 0) {
@@ -367,18 +367,18 @@ void UpdateDogState1260(struct DogObject *dog) {
                 }
                 break;
             case 7:
-                dog->mMoveTargetPos = placement->mUnk_08;
+                dog->mMoveTargetPos = placement->mPos;
                 dog->mMoveTargetPos.x =
-                    FX_SinCosTable_[(placement->mUnk_04 >> 4 << 1) + 1] * 0x1e + dog->mMoveTargetPos.x;
-                dog->mMoveTargetPos.z = -FX_SinCosTable_[placement->mUnk_04 >> 4 << 1] * 0x1e + dog->mMoveTargetPos.z;
+                    FX_SinCosTable_[(placement->mRotY >> 4 << 1) + 1] * 0x1e + dog->mMoveTargetPos.x;
+                dog->mMoveTargetPos.z = -FX_SinCosTable_[placement->mRotY >> 4 << 1] * 0x1e + dog->mMoveTargetPos.z;
                 SetDogFaceTargetAhead(dog);
                 UpdateDogWalkToTarget(dog, 0x310);
                 break;
             case 8:
-                dog->mMoveTargetPos = placement->mUnk_08;
+                dog->mMoveTargetPos = placement->mPos;
                 dog->mMoveTargetPos.x =
-                    FX_SinCosTable_[(placement->mUnk_04 >> 4 << 1) + 1] * -0x1e + dog->mMoveTargetPos.x;
-                dog->mMoveTargetPos.z = -FX_SinCosTable_[placement->mUnk_04 >> 4 << 1] * -0x1e + dog->mMoveTargetPos.z;
+                    FX_SinCosTable_[(placement->mRotY >> 4 << 1) + 1] * -0x1e + dog->mMoveTargetPos.x;
+                dog->mMoveTargetPos.z = -FX_SinCosTable_[placement->mRotY >> 4 << 1] * -0x1e + dog->mMoveTargetPos.z;
                 SetDogFaceTargetAhead(dog);
                 UpdateDogWalkToTarget(dog, 0x310);
                 break;
@@ -389,7 +389,7 @@ void UpdateDogState1260(struct DogObject *dog) {
         }
     }
     ClearDogAction(dog);
-    if (dog->mStateValue3 == 0 && IsAgilitySeesawTippedOver((s16) obstacle->mUnk_2c) != 0) {
+    if (dog->mStateValue3 == 0 && IsAgilitySeesawTippedOver((s16) obstacle->mKindIndex) != 0) {
         dog->mStateValue3 = 1;
         AddDogAgilitySkill(dog, 2, 0x1e);
         if (stamina < PickRandomBelow_inline(0x7d0)) {

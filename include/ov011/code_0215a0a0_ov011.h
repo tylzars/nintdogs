@@ -10,7 +10,7 @@ struct View3d;
 struct NNSG3dRS;
 struct DogSoundEmitter;
 struct DogSaveData;
-struct Unk020c7c48W;
+struct DogLoader;
 struct LightNode;
 struct DogViewerModel;
 struct DogViewer;
@@ -28,7 +28,7 @@ struct DogViewerModel {
 
 struct DogViewer {
     /* 000 */ struct View3d *mView3d;
-    /* 004 */ struct Unk020c7c48W *mDogLoader;
+    /* 004 */ struct DogLoader *mDogLoader;
     /* 008 */ struct DogSaveData mDog;
     /* 864 */ u16 mAnimIndex;
     /* 866 */ s16 mSoundSlot;
@@ -68,6 +68,6 @@ void InitDogViewer(void);
 void *CreateDogViewerView3d(NNSFndHeapHandle heap);
 struct LightNode *CreateDogViewerLight(NNSFndHeapHandle heap, s32 lightIndex);
 struct DogViewer *CreateDogViewer(NNSFndHeapHandle heap);
-void SetupDogViewerModel(struct Unk020c7c48W *loader, s32 isUnload);
+void SetupDogViewerModel(struct DogLoader *loader, s32 isUnload);
 void RotateDogViewerTail3(struct NNSG3dRS *unused, MtxFx43 *jointMtx);
 void RotateDogViewerTail2(struct NNSG3dRS *unused, MtxFx43 *jointMtx);

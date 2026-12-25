@@ -66,7 +66,7 @@ void func_ov006_02162718(struct AgilityObstacle *a0) {
     v1(a0);
 }
 
-void func_ov006_021625d0(struct AgilityObstacle *a0, s32 *a1, struct Unkov006_0215e870 *a2) {
+void func_ov006_021625d0(struct AgilityObstacle *a0, s32 *a1, struct MapToolEntry *a2) {
     struct ModelObject **v1;
     s32 v4;
     char b0[64];
@@ -86,8 +86,8 @@ void func_ov006_021625d0(struct AgilityObstacle *a0, s32 *a1, struct Unkov006_02
     SetModelDiffuse(*v1, 0x7fff);
     SetModelLightFlags(*v1, 3);
     AddChildNode(&data_ov006_02164260->mRootNode, &(*v1)->mNode);
-    (*v1)->mPos = a2->mUnk_08;
-    (*v1)->mScale = a2->mUnk_14;
-    v4 = a2->mUnk_04 >> 4 << 1;
+    (*v1)->mPos = a2->mPos;
+    (*v1)->mScale = a2->mScale;
+    v4 = a2->mRotY >> 4 << 1;
     MTX_RotY43_(&(*v1)->mModelMtx, FX_SinCosTable_[v4], FX_SinCosTable_[v4 + 1]);
 }
