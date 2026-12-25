@@ -78,82 +78,76 @@ u16 *GetTrickNameText(s32 trickBit) {
     return GetMessageTextById(gMessageFiles->mMessages[0], messageId, variant);
 }
 
+// TRUE for place 1 when first place is tied: the second of the two tied entries.
+static inline BOOL IsTiedPlace_inline(s32 place) {
+    if (gFieldWork->mCompeArgs->mTiedForFirst && place == 1) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
 // Formats the score of the own entry (place 0) or of the entry in a place.
 void *GetCompeScoreText(s32 place) {
-    s32 compeKind;
-    struct CompeFieldArgs *discEntrant;
+    struct CompeFieldArgs *discArgs;
     s32 points;
     s32 discSameIndex;
-    struct CompeFieldArgs *agilityEntrant;
+    struct CompeFieldArgs *agilityArgs;
     s16 score;
     s32 agilitySameIndex;
     struct CompeEntrant *entrant;
     s32 scaledFrames;
     s16 timeHundredths;
-    s32 fullPoints;
-    struct CompeFieldArgs *showEntrant;
+    s32 entryScore;
+    struct CompeFieldArgs *showArgs;
     s32 showPoints;
     s32 showSameIndex;
 
-    compeKind = gFieldSetup->mCompeKind;
-    switch (compeKind) {
+    switch (gFieldSetup->mCompeKind) {
         case COMPE_KIND_DISC_DOG:
             if (place == 0) {
-                discEntrant = gFieldWork->mCompeArgs;
-                if (discEntrant) {
-                    points = discEntrant->mDiscDogScore;
+                discArgs = gFieldWork->mCompeArgs;
+                if (discArgs) {
+                    points = discArgs->mDiscDogScore;
                 } else {
                     points = 0;
                 }
             } else {
-                if (gFieldWork->mCompeArgs->mTiedForFirst && place == 1) {
-                    discSameIndex = 1;
-                } else {
-                    discSameIndex = 0;
-                }
+                discSameIndex = IsTiedPlace_inline(place);
                 points = FindCompeEntrant(place, discSameIndex)->mScore;
             }
             FormatDecimal(points, gScriptScoreText);
             break;
         case COMPE_KIND_AGILITY:
             if (place == 0) {
-                agilityEntrant = gFieldWork->mCompeArgs;
-                if (agilityEntrant) {
-                    score = agilityEntrant->mAgilityTotal;
+                agilityArgs = gFieldWork->mCompeArgs;
+                if (agilityArgs) {
+                    score = agilityArgs->mAgilityTotal;
                 } else {
                     score = 0;
                 }
             } else {
-                if (gFieldWork->mCompeArgs->mTiedForFirst && place == 1) {
-                    agilitySameIndex = 1;
-                } else {
-                    agilitySameIndex = 0;
-                }
+                agilitySameIndex = IsTiedPlace_inline(place);
                 entrant = FindCompeEntrant(place, agilitySameIndex);
                 scaledFrames = (s16) entrant->mTimeOverLimit * (s16) 0x64;
                 timeHundredths = scaledFrames / 0x3c;
-                fullPoints = entrant->mScore;
+                entryScore = entrant->mScore;
                 if (timeHundredths < 0) {
                     timeHundredths = 0;
                 }
-                score = (s16) fullPoints * 0x64 - timeHundredths;
+                score = (s16) entryScore * 0x64 - timeHundredths;
             }
             FormatDecimalWithPoint((s16) -score, gScriptScoreText, 2);
             break;
         case COMPE_KIND_DOG_SHOW:
             if (place == 0) {
-                showEntrant = gFieldWork->mCompeArgs;
-                if (showEntrant) {
-                    showPoints = showEntrant->mDogShowScore;
+                showArgs = gFieldWork->mCompeArgs;
+                if (showArgs) {
+                    showPoints = showArgs->mDogShowScore;
                 } else {
                     showPoints = 0;
                 }
             } else {
-                if (gFieldWork->mCompeArgs->mTiedForFirst && place == 1) {
-                    showSameIndex = 1;
-                } else {
-                    showSameIndex = 0;
-                }
+                showSameIndex = IsTiedPlace_inline(place);
                 showPoints = FindCompeEntrant(place, showSameIndex)->mScore;
             }
             FormatDecimalWithPoint(showPoints, gScriptScoreText, 2);
@@ -163,15 +157,13 @@ void *GetCompeScoreText(s32 place) {
 }
 
 u16 *GetDogShowRoundTrickText(s32 entry) {
-    struct DogShowPointText *roundParams;
-    s32 roundKind;
+    struct DogShowPointText *pointText;
 
-    roundParams = &gPanel->mDogShowPointText;
-    roundKind = GetDogShowRoundKind();
-    switch (roundKind) {
+    pointText = &gPanel->mDogShowPointText;
+    switch (GetDogShowRoundKind()) {
         case 1:
             if (entry == 0) {
-                return GetTrickNameText((&roundParams->mTrick)[GetDogShowListIndex()]);
+                return GetTrickNameText((&pointText->mTrick)[GetDogShowListIndex()]);
             }
             if (entry == 0xa) {
                 return GetDogShowTrickText();
@@ -181,7 +173,7 @@ u16 *GetDogShowRoundTrickText(s32 entry) {
             if (entry == 0xa) {
                 return GetDogShowTrickText();
             }
-            return GetTrickNameText(roundParams->mTrick);
+            return GetTrickNameText(pointText->mTrick);
         case 3:
             return GetDogShowTrickText();
         case 4:
@@ -267,11 +259,11 @@ void *GetCompeWinStreakText(s32 unused) {
 
 void *GetScriptTagText(s32 tag, s32 entry) {
     void *text;
-    BOOL isAlternate;
+    BOOL isSecondTied;
     s32 value;
     s16 hundredths;
     s32 messageId;
-    struct CompeFieldArgs *record;
+    struct CompeFieldArgs *args;
 
     text = L"[\x30ab\x30cd\x3061\x3083\x3093]";
     switch (tag) {
@@ -279,38 +271,26 @@ void *GetScriptTagText(s32 tag, s32 entry) {
             if (entry == 0) {
                 return GetOwnerName();
             }
-            if (gFieldWork->mCompeArgs->mTiedForFirst && entry == 1) {
-                isAlternate = TRUE;
-            } else {
-                isAlternate = FALSE;
-            }
+            isSecondTied = IsTiedPlace_inline(entry);
             return GetMessageTextById(
                 gMessageFiles->mMessages[13],
-                ((struct NpcDogEntry *) gNpcDogs)[FindCompeEntrant(entry, isAlternate)->mNpcDogIndex].mNameMessageId,
+                ((struct NpcDogEntry *) gNpcDogs)[FindCompeEntrant(entry, isSecondTied)->mNpcDogIndex].mNameMessageId,
                 1);
         case SCRIPT_TAG_DOG_NAME:
             if (entry == 0) {
                 return GetDogName(gFieldSetup->mDogIndex);
             }
-            if (gFieldWork->mCompeArgs->mTiedForFirst && entry == 1) {
-                isAlternate = TRUE;
-            } else {
-                isAlternate = FALSE;
-            }
+            isSecondTied = IsTiedPlace_inline(entry);
             return GetMessageTextById(
                 gMessageFiles->mMessages[13],
-                ((struct NpcDogEntry *) gNpcDogs)[FindCompeEntrant(entry, isAlternate)->mNpcDogIndex].mNameMessageId,
+                ((struct NpcDogEntry *) gNpcDogs)[FindCompeEntrant(entry, isSecondTied)->mNpcDogIndex].mNameMessageId,
                 NULL);
         case SCRIPT_TAG_BREED_NAME:
             if (entry == 0) {
                 return GetBreedName(GetDogBreedBySlot(gFieldSetup->mDogIndex));
             }
-            if (gFieldWork->mCompeArgs->mTiedForFirst && entry == 1) {
-                isAlternate = TRUE;
-            } else {
-                isAlternate = FALSE;
-            }
-            return GetBreedName(gNpcDogs[FindCompeEntrant(entry, isAlternate)->mNpcDogIndex].mBreed);
+            isSecondTied = IsTiedPlace_inline(entry);
+            return GetBreedName(gNpcDogs[FindCompeEntrant(entry, isSecondTied)->mNpcDogIndex].mBreed);
         case SCRIPT_TAG_SEX_WORD:
             return GetDogSexWord(GetDogSexBySlot(gFieldSetup->mDogIndex), entry);
         case SCRIPT_TAG_COMPE_SCORE:
@@ -338,21 +318,17 @@ void *GetScriptTagText(s32 tag, s32 entry) {
             return GetCompeClassText(entry);
         case SCRIPT_TAG_COMPE_TIME:
             if (entry == 0) {
-                record = gFieldWork->mCompeArgs;
-                if (record) {
-                    value = record->mAgilityTime;
+                args = gFieldWork->mCompeArgs;
+                if (args) {
+                    value = args->mAgilityTime;
                 } else {
                     value = 0;
                 }
                 hundredths = (s16) value * 0x64 / 0x3c;
                 FormatDecimalWithPoint(hundredths, gScriptTimeText, 2);
             } else {
-                if (gFieldWork->mCompeArgs->mTiedForFirst && entry == 1) {
-                    isAlternate = TRUE;
-                } else {
-                    isAlternate = FALSE;
-                }
-                FormatDecimalWithPoint(FindCompeEntrant(entry, isAlternate)->mTime * 0x64 / 0x3c, gScriptTimeText, 2);
+                isSecondTied = IsTiedPlace_inline(entry);
+                FormatDecimalWithPoint(FindCompeEntrant(entry, isSecondTied)->mTime * 0x64 / 0x3c, gScriptTimeText, 2);
             }
             return gScriptTimeText;
         case SCRIPT_TAG_PRIZE_MONEY:

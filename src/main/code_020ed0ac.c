@@ -18,6 +18,7 @@
 #define TEXT_TAG_ITEM_NAME_ALTERNATE 0x30014
 #define TEXT_TAG_ITEM_CATEGORY_WORD 0x30015
 
+// Stand-in text of a typical width for each message tag.
 u16 *GetTextInsertPlaceholder(s32 code, s32 variant) {
     void *text;
 

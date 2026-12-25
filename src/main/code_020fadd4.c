@@ -81,30 +81,13 @@ void RequestPanel(s32 panelId) {
 }
 
 void ClosePanel(void) {
-    struct PanelState *panel;
-    s32 state;
-
-    panel = gPanel;
-    if (panel->mPanelId == PANEL_ID_NONE) {
-        return;
-    }
-    state = panel->mState;
-    if (state == PANEL_STATE_CLOSED) {
-        return;
-    }
-    if (state == PANEL_STATE_SETUP_CLOSE) {
-        return;
-    }
-    if (state != PANEL_STATE_CLOSE) {
-        panel->mState = PANEL_STATE_SETUP_CLOSE;
-    }
+    RequestPanelClose(gPanel);
 }
 
 // Runs the current panel one step; a closed panel gives way to the requested one
 void UpdatePanel(void) {
     struct PanelState *panel;
     struct PanelHandlers *handlers;
-    s32 state;
     s32 nextPanelId;
 
     panel = gPanel;
@@ -113,8 +96,7 @@ void UpdatePanel(void) {
     }
     handlers = panel->mHandlers;
     handlers->mAdvance(&panel->mWork);
-    state = panel->mState;
-    switch (state) {
+    switch (panel->mState) {
         case PANEL_STATE_SETUP_OPEN:
             handlers->mSetupOpen(&panel->mWork);
             panel->mOpenDone = FALSE;
@@ -123,7 +105,7 @@ void UpdatePanel(void) {
             return;
         case PANEL_STATE_OPEN:
             handlers->mAdvanceOpen(&panel->mWork);
-            if (panel->mOpenDone != FALSE) {
+            if (panel->mOpenDone) {
                 panel->mOpenDone = FALSE;
                 panel->mState = PANEL_STATE_SETUP_MAIN;
             }
@@ -144,7 +126,7 @@ void UpdatePanel(void) {
             return;
         case PANEL_STATE_CLOSE:
             handlers->mAdvanceClose(&panel->mWork);
-            if (panel->mCloseDone != FALSE) {
+            if (panel->mCloseDone) {
                 panel->mCloseDone = FALSE;
                 panel->mState = PANEL_STATE_CLOSED;
             }

@@ -58,8 +58,6 @@ void InitMapScene(struct MenuScene *work) {
     NNSG2dBinaryFileHeader *palette;
     s32 i;
     struct MapLabel *label;
-    s32 unused1;
-    s32 unused2;
     s32 boxIndex;
     void *message;
 
@@ -77,8 +75,6 @@ void InitMapScene(struct MenuScene *work) {
     SetConsoleMessageFile(2, 0, MESSAGE_FILE_STAT);
     ResetTextBoxes();
     label = gMapLabels;
-    unused1 = 0;
-    unused2 = 0;
     for (i = 0; i < 5; i++) {
         boxIndex = FindOrCreateObjTextBox(0, cells, cellLayout, label->mCellEntry, 0);
         message = CopyConsoleMessage(2, 0, label->mMessageId, 0);
@@ -193,8 +189,8 @@ void NopMapSceneBeforeTransfer(void) {}
 
 void NopMapSceneAfterTransfer(void) {}
 
-void SetupMapSceneEnter(struct MenuScene *frames) {
-    frames->mStateFrames = 0;
+void SetupMapSceneEnter(struct MenuScene *scene) {
+    scene->mStateFrames = 0;
     gConsole->mTextBoxPool.mSubBgSetupKind = 3;
     gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
     LoadConsoleSubBg(CONSOLE_ARCHIVE_MAP_00, "/ht_map_bg_00.NCLR", "/ht_map_bg_00.NCGR", "", "/ht_map_bg_00.NSCR");
@@ -202,25 +198,23 @@ void SetupMapSceneEnter(struct MenuScene *frames) {
     StartSubFadeToClear(0x10);
 }
 
-void UpdateMapSceneEnter(struct MenuScene *frames) {
-    frames->mStateFrames++;
+void UpdateMapSceneEnter(struct MenuScene *scene) {
+    scene->mStateFrames++;
     if (!IsSubBrightnessFadeClear()) {
         return;
     }
     FinishConsoleSceneEnter();
 }
 
-void SetupMapSceneLeave(struct MenuScene *frames) {
+void SetupMapSceneLeave(struct MenuScene *scene) {
     RequestCircleWipeEnd();
-    frames->mStateFrames = 0;
+    scene->mStateFrames = 0;
     StartSubFadeToFadedPositive(0x10);
 }
 
-void UpdateMapSceneLeave(struct MenuScene *frames) {
-    frames->mStateFrames++;
+void UpdateMapSceneLeave(struct MenuScene *scene) {
+    scene->mStateFrames++;
     if (IsSubBrightnessFadeFaded()) {
         gConsole->mLeaveDone = TRUE;
     }
 }
-
-enum TrickButtonAnswer { TRICK_BUTTON_REFUSED, TRICK_BUTTON_ALLOWED };

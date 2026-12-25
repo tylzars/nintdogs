@@ -15,12 +15,12 @@ struct DogHotelModeWork {
     /* 04 */ u16 mState;
     /* 06 */ u16 mStateFrames;
     /* 08 */ u8 pad_08[0x4];
-    /* 0c */ s32 mDone;
+    /* 0c */ BOOL mDone;
     /* 10 */ void (*mUpdate)();
     /* 14 */ void (*mCallback)();
     /* 18 */ s32 mNextActivity;
-    /* 1c */ s32 mBackPressed;
-    /* 20 */ s32 mSelectDone;
+    /* 1c */ BOOL mBackPressed;
+    /* 20 */ BOOL mSelectDone;
 };
 
 extern u16 gEmptyTrickText[];
@@ -32,7 +32,7 @@ void SetTutorialDogAction(s32 action);
 void NopDogHotelModeWork(void);
 void UpdateDogHotelModeWork(struct DogHotelModeWork *work);
 struct DogHotelModeWork *CreateDogHotelModeWork(NNSFndHeapHandle heap);
-s32 RunKennel(s32 withIntro);
+s32 RunKennel(BOOL withIntro);
 u16 *GetTrickMessageInsert(s32 tag, s32 variant);
 s16 *SetLearnedTrick(s32 dogIndex, s32 trickIndex);
 void UpdateTrickLearnedFieldState(struct FieldControl *control);

@@ -13,6 +13,21 @@
 #include "main/code_020dc7dc.h"
 #include "main/code_020fadd4.h"
 
+static inline s16 SumJudgePoints_inline(struct DogShowModeWork *work, s16 judge) {
+    s16 total;
+    s16 round;
+
+    total = 0;
+    for (round = 0; round < 5; round++) {
+        total += work->mJudges[judge].mRoundPoints[round];
+    }
+    total += work->mJudgePenalties[judge];
+    if (total < 0) {
+        total = 0;
+    }
+    return total;
+}
+
 // Averages the three judges' totals.
 s32 ComputeDogShowScore(struct DogShowModeWork *work) {
     s16 total;
@@ -79,49 +94,25 @@ void FinishDogShow(struct DogShowModeWork *work) {
     s32 penalty;
     s32 divisor;
     s16 deduction;
-    s16 round;
-    s32 nextJudge;
     s16 firstTotal;
     s16 secondTotal;
     s16 thirdTotal;
 
     penalty = (0x2710 - GetDogStat(GetDogObject(gFieldSetup->mDogIndex), DOG_STAT_CLEANLINESS)) * 0xa;
-    for (judge = 0; judge < 3; judge = nextJudge) {
+    for (judge = 0; judge < 3; judge++) {
         divisor = 0x1f4;
         if (judge >= 2) {
             divisor = 0xfa;
         }
         deduction = penalty / divisor;
-        nextJudge = judge + 1;
         if (deduction < 0) {
             deduction = 0;
         }
         work->mJudgePenalties[judge] = -deduction;
     }
-    firstTotal = 0;
-    for (round = 0; round < 5; round++) {
-        firstTotal += work->mJudges[0].mRoundPoints[round];
-    }
-    firstTotal += work->mJudgePenalties[0];
-    if (firstTotal < 0) {
-        firstTotal = 0;
-    }
-    secondTotal = 0;
-    for (round = 0; round < 5; round++) {
-        secondTotal += work->mJudges[1].mRoundPoints[round];
-    }
-    secondTotal += work->mJudgePenalties[1];
-    if (secondTotal < 0) {
-        secondTotal = 0;
-    }
-    thirdTotal = 0;
-    for (round = 0; round < 5; round++) {
-        thirdTotal += work->mJudges[2].mRoundPoints[round];
-    }
-    thirdTotal += work->mJudgePenalties[2];
-    if (thirdTotal < 0) {
-        thirdTotal = 0;
-    }
+    firstTotal = SumJudgePoints_inline(work, 0);
+    secondTotal = SumJudgePoints_inline(work, 1);
+    thirdTotal = SumJudgePoints_inline(work, 2);
     SetDogShowPlayerResult(work->mRanking, ComputeDogShowScore(work), firstTotal, secondTotal, thirdTotal);
     ApplyCompeResult(work, work->mRanking);
     work->mState = DOG_SHOW_STATE_WAIT_END_CUE;
@@ -196,7 +187,7 @@ void UpdateDogShowModeWork(struct DogShowModeWork *work) {
         case DOG_SHOW_STATE_WAIT_END_CUE:
             if (IsScriptEndCue()) {
                 work->mState = DOG_SHOW_STATE_DONE;
-                work->mDone = 1;
+                work->mDone = TRUE;
             }
             return;
         default:

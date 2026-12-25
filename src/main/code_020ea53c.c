@@ -19,19 +19,15 @@ u16 gEmptyTrickText[2] = {0, 0};
 #pragma explicit_zero_data off
 
 #define DOG_HOTEL_WORK_RUNNING 0x1000
-void UpdateTutorialFieldState(struct FieldControl *control) {
-    s32 phase;
-    s32 stepIndex;
 
-    phase = control->mStep;
-    switch (phase) {
+void UpdateTutorialFieldState(struct FieldControl *control) {
+    switch (control->mStep) {
         case FIELD_STEP_ENTER:
             if (!TryFinishFieldEnter(control)) {
                 return;
             }
             OpenPendingFieldMessage(control);
-            stepIndex = control->mTutorialStep - 0x13;
-            switch (stepIndex) {
+            switch (control->mTutorialStep - 0x13) {
                 case 0:
                     OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc4f, NULL, GetFieldTagText, NULL);
                     return;
@@ -71,10 +67,7 @@ void UpdateTutorialFieldState(struct FieldControl *control) {
 }
 
 void UpdateTutorialKeyboardFieldState(struct FieldControl *control) {
-    s32 phase;
-
-    phase = control->mStep;
-    switch (phase) {
+    switch (control->mStep) {
         case FIELD_STEP_ENTER:
             if (gConsole->mScene != SCENE_KEYBOARD) {
                 return;
@@ -98,10 +91,7 @@ void UpdateTutorialKeyboardFieldState(struct FieldControl *control) {
 }
 
 void UpdateTutorialPracticeFieldState(struct FieldControl *control) {
-    s32 phase;
-
-    phase = control->mStep;
-    switch (phase) {
+    switch (control->mStep) {
         case FIELD_STEP_ENTER:
             TryFinishFieldEnter(control);
             return;
@@ -131,10 +121,7 @@ void SetTutorialDogAction(s32 action) {
 void NopDogHotelModeWork(void) {}
 
 void UpdateDogHotelModeWork(struct DogHotelModeWork *work) {
-    s32 state;
-
-    state = work->mState;
-    switch (state) {
+    switch (work->mState) {
         default:
             return;
         case 0:
@@ -144,15 +131,15 @@ void UpdateDogHotelModeWork(struct DogHotelModeWork *work) {
             }
             return;
         case DOG_HOTEL_WORK_RUNNING:
-            if (work->mBackPressed != 0) {
+            if (work->mBackPressed) {
                 work->mState = 1;
-                work->mDone = 1;
+                work->mDone = TRUE;
                 work->mNextActivity = 1;
                 return;
             }
-            if (work->mSelectDone != 0) {
+            if (work->mSelectDone) {
                 work->mState = 1;
-                work->mDone = 1;
+                work->mDone = TRUE;
                 work->mNextActivity = 9;
             }
             return;
@@ -168,12 +155,12 @@ struct DogHotelModeWork *CreateDogHotelModeWork(NNSFndHeapHandle heap) {
     work->mUpdate = UpdateDogHotelModeWork;
     work->mCallback = NopDogHotelModeWork;
     work->mTimer = 0;
-    work->mBackPressed = 0;
-    work->mSelectDone = 0;
+    work->mBackPressed = FALSE;
+    work->mSelectDone = FALSE;
     return work;
 }
 
-s32 RunKennel(s32 withIntro) {
+s32 RunKennel(BOOL withIntro) {
     s32 result;
     BOOL running;
     NNSFndHeapHandle heap;
@@ -183,10 +170,10 @@ s32 RunKennel(s32 withIntro) {
     result = 0;
     running = TRUE;
     heap = GetHeap(GetCurrentHeapCall());
-    if (withIntro != 0) {
+    if (withIntro) {
         CreateFieldSetup(heap);
     }
-    if (withIntro != 0) {
+    if (withIntro) {
         SetupKennelIntroField();
         InitHeapCall(&task, RunField);
         RunHeapCall(&task, NULL);
@@ -206,7 +193,7 @@ s32 RunKennel(s32 withIntro) {
             }
         }
     }
-    if (withIntro != 0) {
+    if (withIntro) {
         ClearFieldSetupPointer();
     }
     return result;
@@ -246,10 +233,7 @@ s16 *SetLearnedTrick(s32 dogIndex, s32 trickIndex) {
 }
 
 void UpdateTrickLearnedFieldState(struct FieldControl *control) {
-    s32 phase;
-
-    phase = control->mStep;
-    switch (phase) {
+    switch (control->mStep) {
         case FIELD_STEP_ENTER:
             if (!TryFinishFieldEnter(control)) {
                 return;
@@ -281,12 +265,10 @@ void UpdateTrickLearnedFieldState(struct FieldControl *control) {
 }
 
 void UpdateTrickNameEntryFieldState(struct FieldControl *control) {
-    s32 phase;
     u16 *text;
     s32 unusable;
 
-    phase = control->mStep;
-    switch (phase) {
+    switch (control->mStep) {
         case FIELD_STEP_ENTER:
             TryFinishFieldEnter(control);
             return;
@@ -330,10 +312,7 @@ void UpdateTrickNameEntryFieldState(struct FieldControl *control) {
 }
 
 void UpdateTrickNameRetryFieldState(struct FieldControl *control) {
-    s32 phase;
-
-    phase = control->mStep;
-    switch (phase) {
+    switch (control->mStep) {
         case FIELD_STEP_ENTER:
             TryFinishFieldEnter(control);
             return;
@@ -359,19 +338,15 @@ void UpdateTrickNameRetryFieldState(struct FieldControl *control) {
 }
 
 void UpdateTrickNameConfirmStep(struct FieldControl *control) {
-    s32 step;
     struct MessageWindow *window;
-    s32 choice;
     void *dog;
     struct DogSaveData *dogData;
     struct Trick *trick;
-    struct ClockAndTouch *saveData;
     s32 dogIndex;
     u16 slot;
     u16 i;
 
-    step = control->mRunStep;
-    switch (step) {
+    switch (control->mRunStep) {
         default:
             return;
         case 0:
@@ -379,8 +354,7 @@ void UpdateTrickNameConfirmStep(struct FieldControl *control) {
             if (!window->mIsClosed) {
                 return;
             }
-            choice = window->mChoice;
-            switch (choice) {
+            switch (window->mChoice) {
                 default:
                     return;
                 case MESSAGE_CHOICE_FIRST:
@@ -395,8 +369,7 @@ void UpdateTrickNameConfirmStep(struct FieldControl *control) {
                     dogData = GetDogSaveData(dog);
                     trick = &dogData->mTricks[control->mNamedTrickIndex];
                     SetTrickName(trick, GetKeyboardText());
-                    saveData = gClockAndTouch;
-                    AddTrickLesson(dogData, &saveData->mDate, &saveData->mTime);
+                    AddTrickLesson(dogData, &gClockAndTouch->mDate, &gClockAndTouch->mTime);
                     SetDogSavePending(dog);
                     return;
                 case MESSAGE_CHOICE_SECOND:
@@ -430,10 +403,7 @@ void UpdateTrickNameConfirmStep(struct FieldControl *control) {
 }
 
 void UpdateTrickNameConfirmFieldState(struct FieldControl *control) {
-    s32 phase;
-
-    phase = control->mStep;
-    switch (phase) {
+    switch (control->mStep) {
         case FIELD_STEP_ENTER:
             if (!TryFinishFieldEnter(control)) {
                 return;
@@ -458,11 +428,9 @@ void UpdateTrickNameConfirmFieldState(struct FieldControl *control) {
 }
 
 void UpdateTrickNamedFieldState(struct FieldControl *control) {
-    s32 phase;
     void *dog;
 
-    phase = control->mStep;
-    switch (phase) {
+    switch (control->mStep) {
         case FIELD_STEP_ENTER:
             TryFinishFieldEnter(control);
             return;

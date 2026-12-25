@@ -11,35 +11,40 @@ struct PanelHandlers gCountNumberPanelHandlers = {InitCountNumberPanel,         
                                                   NopSetupCountNumberPanelOpen,  AdvanceCountNumberPanelOpen,
                                                   NopSetupCountNumberPanelClose, AdvanceCountNumberPanelClose};
 
-void InitCountNumberPanel(struct CountNumberPanel *countNumber) {
-    NNSG2dBinaryFileHeader *cellLayout;
-    void *nceData;
-    NNSG2dBinaryFileHeader *paletteData;
+static inline void ShowCountNumber_inline(struct CountNumberPanel *countNumber) {
     BOOL isThree;
     BOOL isTwo;
     s32 state;
     BOOL isOne;
     BOOL isZero;
 
-    countNumber->mZeroFrames = 0;
-    countNumber->mShownNumber = 0;
-    cellLayout = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/count_number.bncl");
-    nceData = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/count_number.nce.bncd");
-    paletteData = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/count_number.NCLR");
-    SetLayerRects(0, NULL);
-    SetLayerCellLayout(CELL_LAYER_MAIN, cellLayout);
-    SetLayerNceData(CELL_LAYER_MAIN, nceData);
-    SetLayerPalette(0, paletteData);
     isThree = (countNumber->mShownNumber == COUNT_NUMBER_THREE);
-    SetCellVisible(CELL_LAYER_MAIN, 2, isThree);
+    SetCellVisible(CONSOLE_ARCHIVE_SCENE_DIR, 2, isThree);
     isTwo = (countNumber->mShownNumber == COUNT_NUMBER_TWO);
-    SetCellVisible(CELL_LAYER_MAIN, 1, isTwo);
+    SetCellVisible(CONSOLE_ARCHIVE_SCENE_DIR, 1, isTwo);
     state = countNumber->mShownNumber;
     isOne = (state == COUNT_NUMBER_ONE);
     SetCellVisible(CELL_LAYER_MAIN, 0, isOne);
     isZero = (countNumber->mShownNumber == COUNT_NUMBER_ZERO);
     SetCellVisible(CELL_LAYER_MAIN, 3, isZero);
     SetCellVisible(CELL_LAYER_MAIN, 4, FALSE);
+}
+
+void InitCountNumberPanel(struct CountNumberPanel *countNumber) {
+    NNSG2dBinaryFileHeader *cellLayout;
+    void *nceData;
+    NNSG2dBinaryFileHeader *paletteData;
+
+    countNumber->mZeroFrames = 0;
+    countNumber->mShownNumber = 0;
+    cellLayout = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/count_number.bncl");
+    nceData = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/count_number.nce.bncd");
+    paletteData = FindConsoleFile(CONSOLE_ARCHIVE_SCENE_DIR, "/count_number.NCLR");
+    SetLayerRects(CELL_LAYER_MAIN, NULL);
+    SetLayerCellLayout(CELL_LAYER_MAIN, cellLayout);
+    SetLayerNceData(CELL_LAYER_MAIN, nceData);
+    SetLayerPalette(0, paletteData);
+    ShowCountNumber_inline(countNumber);
 }
 
 void NopAdvanceCountNumberPanel(void) {}
@@ -52,12 +57,6 @@ void AdvanceCountNumberPanelMain(struct CountNumberPanel *countNumber) {
     s32 roundedFrames;
     u16 secondsLeft;
     s32 zeroFrames;
-    BOOL isThree;
-    BOOL isTwo;
-    s32 state;
-    BOOL isOne;
-    BOOL isZero;
-    s32 consoleMode;
 
     lastState = countNumber->mShownNumber;
     roundedFrames = gFieldWork->mModeWork->mStartTimer + 0x3b;
@@ -94,21 +93,11 @@ void AdvanceCountNumberPanelMain(struct CountNumberPanel *countNumber) {
             }
             break;
     }
-    isThree = (countNumber->mShownNumber == COUNT_NUMBER_THREE);
-    SetCellVisible(CELL_LAYER_MAIN, 2, isThree);
-    isTwo = (countNumber->mShownNumber == COUNT_NUMBER_TWO);
-    SetCellVisible(CELL_LAYER_MAIN, 1, isTwo);
-    state = countNumber->mShownNumber;
-    isOne = (state == COUNT_NUMBER_ONE);
-    SetCellVisible(CELL_LAYER_MAIN, 0, isOne);
-    isZero = (countNumber->mShownNumber == COUNT_NUMBER_ZERO);
-    SetCellVisible(CELL_LAYER_MAIN, 3, isZero);
-    SetCellVisible(CELL_LAYER_MAIN, 4, FALSE);
+    ShowCountNumber_inline(countNumber);
     if (countNumber->mShownNumber != COUNT_NUMBER_END) {
         return;
     }
-    consoleMode = gConsole->mMode;
-    switch (consoleMode) {
+    switch (gConsole->mMode) {
         case CONSOLE_MODE_DISC_DOG_OR_COMPE_END:
             RequestPanel(PANEL_ID_DC_POINT);
             return;

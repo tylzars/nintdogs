@@ -15,7 +15,7 @@ void PrintTextBoxAt(s32 layer, struct LabelLayout *labelLayout, s32 boxKey, s32 
     struct TextBox *box;
 
     label = GetLayoutLabel(labelLayout, labelIndex);
-    box = &gTextBoxPool->mBoxes;
+    box = gTextBoxPool->mBoxes;
     alignX.mPosition = posX;
     alignX.mBlockAlign = label->mBlockAlignX;
     alignX.mLineAlign = label->mLineAlignX;
@@ -35,7 +35,7 @@ void PrintTextBoxFixedPitchAt(s32 layer, struct LabelLayout *labelLayout, s32 bo
     struct TextBox *box;
 
     label = GetLayoutLabel(labelLayout, labelIndex);
-    box = &gTextBoxPool->mBoxes;
+    box = gTextBoxPool->mBoxes;
     alignX.mPosition = posX;
     alignX.mBlockAlign = label->mBlockAlignX;
     alignX.mLineAlign = label->mLineAlignX;
@@ -60,7 +60,7 @@ void PrintBgTextBox(s32 layer, struct LabelLayout *labelLayout, s32 boxIndex, s3
     struct TextAnchor alignY;
     s32 drawState[5];
 
-    box = &(&gTextBoxPool->mBoxes)[boxIndex];
+    box = &gTextBoxPool->mBoxes[boxIndex];
     parts = &box->mData;
     canvas = &parts->mCanvas;
     label = GetLayoutLabel(labelLayout, labelIndex);

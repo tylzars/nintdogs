@@ -56,7 +56,7 @@ void SetDogShowListCount(s32 count);
 void UpdateDogShowScript(struct ScriptScene *script);
 void ClearScriptText(void);
 void ShowScriptTalkKindCell(s32 soundKind);
-void InitScriptScene(struct ScriptScene *state);
+void InitScriptScene(struct ScriptScene *script);
 void UpdateScriptScene(struct ScriptScene *script);
 void NopSetupScriptSceneMain(void);
 void UpdateScriptSceneMain(struct ScriptScene *script);

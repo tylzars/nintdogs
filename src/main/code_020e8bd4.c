@@ -26,23 +26,21 @@
 
 #define KENNEL_WORK_PICK_DOG 0xf00
 #define KENNEL_WORK_SAVING 0xf01
+
 static inline struct ItemObject *GetNewItemObject_inline(s32 itemIndex) {
     return itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
 }
 
 void UpdateNewItemStep(struct FieldControl *control) {
     struct ItemObject *object;
-    s32 step;
-    s32 mode;
-    struct ItemPickEntry *walkFind;
-    s32 findItemId;
+    struct ItemPickEntry *found;
+    s32 foundId;
     struct NetPartnerData *partner;
-    const struct ItemPickEntry *itemIds;
+    const struct ItemPickEntry *contents;
     s32 itemId;
 
     object = GetNewItemObject_inline(control->mItemIndex);
-    step = control->mNewItemStep;
-    switch (step) {
+    switch (control->mNewItemStep) {
         case NEW_ITEM_STEP_WAIT_DOG:
             if (!IsBringingDogWaiting()) {
                 return;
@@ -58,13 +56,12 @@ void UpdateNewItemStep(struct FieldControl *control) {
             if (!gMessageWindow->mIsClosed) {
                 return;
             }
-            mode = gFieldSetup->mMode;
-            switch (mode) {
+            switch (gFieldSetup->mMode) {
                 case FIELD_MODE_WALK:
-                    walkFind = GetWalkFoundItem();
-                    findItemId = walkFind->mId;
-                    control->mNewItem.mKind = walkFind->mKind;
-                    control->mNewItem.mItemId = findItemId;
+                    found = GetWalkFoundItem();
+                    foundId = found->mId;
+                    control->mNewItem.mKind = found->mKind;
+                    control->mNewItem.mItemId = foundId;
                     CollectWalkFind();
                     break;
                 case FIELD_MODE_NET_PLAY:
@@ -72,9 +69,9 @@ void UpdateNewItemStep(struct FieldControl *control) {
                     control->mNewItem = partner->mItem;
                     break;
                 default:
-                    itemIds = GetItemBoxContents(object);
-                    itemId = itemIds->mId;
-                    control->mNewItem.mKind = itemIds->mKind;
+                    contents = GetItemBoxContents(object);
+                    itemId = contents->mId;
+                    control->mNewItem.mKind = contents->mKind;
                     control->mNewItem.mItemId = itemId;
                     break;
             }
@@ -99,7 +96,7 @@ void UpdateNewItemStep(struct FieldControl *control) {
             StartFieldLeave(control, FIELD_LEAVE_NONE);
             FinishDogBringing();
             if (gFieldSetup->mMode != FIELD_MODE_NET_PLAY) {
-                AddItem(&control->mNewItem.mKind, 1);
+                AddItem(&control->mNewItem, 1);
             }
             control->mNewItem.mKind = -1;
             control->mNewItem.mItemId = -1;
@@ -114,10 +111,7 @@ void UpdateNewItemStep(struct FieldControl *control) {
 }
 
 void UpdateNewItemFieldState(struct FieldControl *control) {
-    s32 phase;
-
-    phase = control->mStep;
-    switch (phase) {
+    switch (control->mStep) {
         case FIELD_STEP_ENTER:
             TryFinishFieldEnter(control);
             return;
@@ -148,19 +142,14 @@ u16 *GetVoiceMessageInsert(s32 tag, s32 variant) {
 }
 
 void UpdateVoiceMessageFieldState(struct FieldControl *control) {
-    s32 phase;
-    s32 step;
-
-    phase = control->mStep;
-    switch (phase) {
+    switch (control->mStep) {
         case FIELD_STEP_ENTER:
             if (TryFinishFieldEnter(control)) {
                 control->mRunStep = 0;
             }
             return;
         case FIELD_STEP_MAIN:
-            step = control->mRunStep;
-            switch (step) {
+            switch (control->mRunStep) {
                 default:
                     return;
                 case 0:
@@ -198,13 +187,11 @@ void UpdateVoiceMessageFieldState(struct FieldControl *control) {
 void NopKennelModeWork(void) {}
 
 void UpdateKennelModeWork(struct FieldModeWork *work) {
-    s32 state;
     s32 choice;
     s32 freeSlot;
     u16 slot;
 
-    state = work->mState;
-    switch (state) {
+    switch (work->mState) {
         default:
             return;
         case FIELD_WORK_STATE_START:
@@ -319,17 +306,12 @@ void UpdateWalkMeetFieldState(struct FieldControl *control) {
     s16 i;
     struct FieldDogSlot *slot;
     s32 flags;
-    s32 phase;
-    s32 step;
     s32 relation;
     s32 record;
-    struct FieldControl *fieldControl;
-    struct FieldControl *inputControl;
     BOOL finished;
     s32 keepPress;
     s32 firstResult;
     s32 lateResult;
-    s32 meetResult;
     struct NpcMessageId message;
 
     guestSlot = -1;
@@ -342,8 +324,7 @@ void UpdateWalkMeetFieldState(struct FieldControl *control) {
         }
         slot++;
     }
-    phase = control->mStep;
-    switch (phase) {
+    switch (control->mStep) {
         default:
         case FIELD_STEP_END_FIELD:
             return;
@@ -354,8 +335,7 @@ void UpdateWalkMeetFieldState(struct FieldControl *control) {
             OpenMessageWindow(MESSAGE_FILE_MAIN, 0xd48, 0, GetWalkMeetMessageInsert, FALSE);
             return;
         case FIELD_STEP_MAIN:
-            step = control->mWalkMeetStep;
-            switch (step) {
+            switch (control->mWalkMeetStep) {
                 case WALK_MEET_STEP_START:
                     if (!gMessageWindow->mIsClosed) {
                         return;
@@ -388,10 +368,8 @@ void UpdateWalkMeetFieldState(struct FieldControl *control) {
                     }
                     control->mWalkMeetStep = WALK_MEET_STEP_SHOW_BACK;
                     control->mStateFrames = 0;
-                    fieldControl = gFieldControl;
-                    fieldControl->mFlags |= FIELD_FLAG_TOUCH;
-                    inputControl = gFieldControl;
-                    inputControl->mFlags |= FIELD_FLAG_HEARING;
+                    gFieldControl->mFlags |= FIELD_FLAG_TOUCH;
+                    gFieldControl->mFlags |= FIELD_FLAG_HEARING;
                     return;
                 case WALK_MEET_STEP_SHOW_BACK:
                     control->mWalkMeetStep = WALK_MEET_STEP_WAIT_END;
@@ -447,8 +425,7 @@ void UpdateWalkMeetFieldState(struct FieldControl *control) {
                     }
                     StartKeepBackSlideOut();
                     AddWalkMeetStepGain(control->mMeetResult);
-                    meetResult = control->mMeetResult;
-                    switch (meetResult) {
+                    switch (control->mMeetResult) {
                         default:
                             return;
                         case 2:

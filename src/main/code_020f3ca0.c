@@ -16,26 +16,26 @@ u16 gKeepItemCells[6] = {0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0xffff};
 BOOL LoadKeepItemIcon(void) {
     struct Console *console;
     struct CellLayer *layers;
-    s32 isDone;
-    struct CellLayer *mainLayout;
+    BOOL isDone;
+    struct CellLayer *mainLayer;
     s32 itemId;
     char *itemStem;
     s32 archiveId;
 
     console = gConsole;
-    isDone = 1;
+    isDone = TRUE;
     layers = console->mLayers;
-    mainLayout = &layers[1];
+    mainLayer = &layers[1];
     if (!console->mKeep.mOtherButtonsHidden && (itemId = gFieldControl->mSavedItemId) >= 0) {
-        if (mainLayout->mTransferPending) {
-            isDone = 0;
+        if (mainLayer->mTransferPending) {
+            isDone = FALSE;
         } else {
             itemStem = GetItemStem(0, itemId);
             if (IsConsoleHeapRecorded()) {
                 archiveId = GetItemIconArchiveId(FindItem(0, itemId)->mCategory);
                 LoadConsoleArchive(archiveId);
                 LoadCellImage(archiveId, 1, 0x1b, itemStem, 2);
-                SetCellPalette(isDone, 0x1b, 2);
+                SetCellPalette(1, 0x1b, 2);
             }
         }
     }
@@ -46,8 +46,8 @@ BOOL LoadKeepItemIcon(void) {
 void UpdateKeepItemCells(struct KeepState *keep) {
     s32 shownState;
     s32 itemState;
-    BOOL rememberedShown;
-    BOOL itemShown;
+    BOOL state2CellShown;
+    BOOL state1CellShown;
     BOOL onMain;
     s32 buttonState;
     BOOL onSub;
@@ -81,7 +81,7 @@ void UpdateKeepItemCells(struct KeepState *keep) {
             break;
         case 2:
             shownState = 2;
-            if (keep->mTouchOnMain != 0) {
+            if (keep->mTouchOnMain) {
                 keep->mItemIconVisible = TRUE;
                 if (!keep->mPrevItemIconVisible) {
                     keep->mItemIconPending = TRUE;
@@ -94,22 +94,22 @@ void UpdateKeepItemCells(struct KeepState *keep) {
     if (keep->mItemIconPending && LoadKeepItemIcon()) {
         keep->mItemIconPending = FALSE;
     }
-    rememberedShown = FALSE;
-    itemShown = FALSE;
+    state2CellShown = FALSE;
+    state1CellShown = FALSE;
     if (shownState != 1) {
         if (shownState == 2) {
-            rememberedShown = TRUE;
+            state2CellShown = TRUE;
         }
     } else {
-        itemShown = TRUE;
+        state1CellShown = TRUE;
     }
-    if (keep->mTouchOnMain == 0) {
-        itemShown = FALSE;
-        rememberedShown = FALSE;
+    if (!keep->mTouchOnMain) {
+        state1CellShown = FALSE;
+        state2CellShown = FALSE;
     }
-    SetCellVisible(CELL_LAYER_MAIN_KEEP, 0x19, rememberedShown);
-    SetCellVisible(CELL_LAYER_MAIN_KEEP, 0x1a, itemShown);
-    SetCellVisible(CELL_LAYER_MAIN_KEEP, 0x1b, (keep->mItemIconVisible));
+    SetCellVisible(CELL_LAYER_MAIN_KEEP, 0x19, state2CellShown);
+    SetCellVisible(CELL_LAYER_MAIN_KEEP, 0x1a, state1CellShown);
+    SetCellVisible(CELL_LAYER_MAIN_KEEP, 0x1b, keep->mItemIconVisible);
     keep->mPrevItemIconVisible = keep->mItemIconVisible;
     onMain = keep->mTouchOnMain;
     buttonState = keep->mMainItemButton.mState;
@@ -177,7 +177,7 @@ void HideKeepCells(struct KeepState *keep) {
     }
 }
 
-struct CellState *ShowKeepNumber(u32 value) {
+void ShowKeepNumber(u32 value) {
     s32 index;
     s32 digitCount;
     u32 divisor;
@@ -200,7 +200,8 @@ struct CellState *ShowKeepNumber(u32 value) {
     SetCellVisible(CELL_LAYER_SUB_KEEP, 0xa, TRUE);
     digitCount = CountDigits(value, 9);
     for (digitIndex = 0; digitIndex < digitCount; digitIndex++) {
-        SetCellImage(CELL_LAYER_SUB_KEEP, digitCells[digitIndex], GetCellImage(CELL_LAYER_SUB_KEEP, sourceCells[value / divisor % 10]));
+        SetCellImage(CELL_LAYER_SUB_KEEP, digitCells[digitIndex],
+                     GetCellImage(CELL_LAYER_SUB_KEEP, sourceCells[value / divisor % 10]));
         divisor *= 0xa;
     }
     padIndex = digitCount;

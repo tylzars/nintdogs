@@ -11,6 +11,14 @@ struct DogShowModeWork;
 #define SAVE_SCREEN_ASK_POWER_OFF 4
 #define SAVE_SCREEN_DONE 5
 
+static inline u16 GetRandomBelow_inline(s32 *seed, u16 bound) {
+    s32 next;
+
+    next = *seed * 0x10dcd + 1;
+    *seed = next;
+    return (u32) (bound * (u16) next) >> 0x10;
+}
+
 struct RoundInfo {
     /* 0 */ s16 mKind;
     /* 2 */ s16 mUnk_02;
@@ -28,5 +36,5 @@ extern const struct RoundInfo gDogShowRounds[];
 void PickDogShowTrickList(struct DogShowModeWork *work, s32 count, s32 dogClass);
 void PickDogShowHoldTrick(struct DogShowModeWork *work, s32 holdRound, s32 dogClass);
 void StartDogShowRound(struct DogShowModeWork *work);
-void AddDogShowTrick(struct DogShowModeWork *work, s32 roundType, s32 action, s32 sub, u16 *text);
+void AddDogShowTrick(struct DogShowModeWork *work, s32 roundType, s32 trickId, s32 variant, u16 *text);
 void ScoreDogShowListRound(struct DogShowModeWork *work, s32 frames);

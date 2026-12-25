@@ -57,10 +57,7 @@ void InitOpeningScene(struct OpeningScene *opening) {
 }
 
 void UpdateOpeningScene(struct OpeningScene *opening) {
-    s32 state;
-
-    state = opening->mState;
-    switch (state) {
+    switch (opening->mState) {
         case OPENING_STATE_WAIT:
             opening->mStateFrames++;
             if (opening->mStateFrames == 0x4b) {
@@ -107,9 +104,9 @@ void NopOpeningSceneAfterTransfer(void) {}
 
 void NopSetupOpeningSceneEnter(void) {}
 
-void UpdateOpeningSceneEnter(struct OpeningScene *frames) {
-    frames->mStateFrames++;
-    if (frames->mStateFrames <= 0x10) {
+void UpdateOpeningSceneEnter(struct OpeningScene *opening) {
+    opening->mStateFrames++;
+    if (opening->mStateFrames <= 0x10) {
         return;
     }
     FinishConsoleSceneEnter();
@@ -117,9 +114,9 @@ void UpdateOpeningSceneEnter(struct OpeningScene *frames) {
 
 void NopSetupOpeningSceneLeave(void) {}
 
-void UpdateOpeningSceneLeave(struct OpeningScene *frames) {
-    frames->mStateFrames++;
-    if (frames->mStateFrames > 0x10) {
+void UpdateOpeningSceneLeave(struct OpeningScene *opening) {
+    opening->mStateFrames++;
+    if (opening->mStateFrames > 0x10) {
         gConsole->mLeaveDone = TRUE;
     }
 }
@@ -152,18 +149,11 @@ void InitScriptMessage(struct ScriptMessage *player) {
 
 // Sets the camera view that the script choice picks, by the current camera mode.
 void ApplyScriptCameraChoice(struct ScriptWindow *window) {
-    s32 cameraMode;
-    s32 followChoice;
-    s32 viewChoice;
-    s32 showChoice;
-
-    cameraMode = GetFieldCameraMode();
-    switch (cameraMode) {
+    switch (GetFieldCameraMode()) {
         default:
             return;
         case 7:
-            followChoice = window->mCameraChoice;
-            switch (followChoice) {
+            switch (window->mCameraChoice) {
                 default:
                     return;
                 case 0:
@@ -175,8 +165,7 @@ void ApplyScriptCameraChoice(struct ScriptWindow *window) {
             }
             break;
         case 0xa:
-            viewChoice = window->mCameraChoice;
-            switch (viewChoice) {
+            switch (window->mCameraChoice) {
                 default:
                     return;
                 case 0:
@@ -188,8 +177,7 @@ void ApplyScriptCameraChoice(struct ScriptWindow *window) {
             }
             break;
         case 0xe:
-            showChoice = window->mCameraChoice;
-            switch (showChoice) {
+            switch (window->mCameraChoice) {
                 default:
                     return;
                 case 0:
@@ -204,18 +192,13 @@ void ApplyScriptCameraChoice(struct ScriptWindow *window) {
 }
 
 void ProcessScriptCommand(struct ScriptMessage *player, struct ScriptWindow *window) {
-    s32 command;
-    s32 argument;
-
-    command = window->mCommand;
-    switch (command) {
+    switch (window->mCommand) {
         case SCRIPT_WINDOW_EVENT_TEXT_CLEARED:
         case SCRIPT_WINDOW_EVENT_NEW_MESSAGE:
             ClearScriptText();
             break;
         case SCRIPT_WINDOW_EVENT_TALK_KIND:
-            argument = window->mTalkTag;
-            switch (argument) {
+            switch (window->mTalkTag) {
                 case 1:
                     player->mTalkKind = 1;
                     break;

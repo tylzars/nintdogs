@@ -11,57 +11,35 @@
 #include "ov000/code_0215a0a0_ov000.h"
 
 void StartDogShowHoldRound(s32 trick, s32 seconds) {
-    struct Console *manager;
-    s32 kind;
-    struct ScriptData *kindState;
-    struct DogShowPointText *roundParams;
+    struct DogShowPointText *pointText;
 
     if (gConsole->mMode == CONSOLE_MODE_DOG_SHOW && gPanel->mPanelId != PANEL_ID_DS_POINT) {
         RequestPanel(PANEL_ID_DS_POINT);
     }
     gConsole->mScriptData.mState = DS_SCRIPT_STATE_HOLD_START;
     RequestPanel(PANEL_ID_DS_POINT);
-    manager = gConsole;
-    if (manager->mScene == SCENE_SCRIPT) {
-        manager->mScriptData.mRoundKind = 2;
-        kind = manager->mScriptData.mRoundKind;
-        kindState = &manager->mScriptData;
-        if (kind != 4) {
-            kindState->mLastRoundKind = kind;
-        }
-    }
+    SetScriptRoundKind_inline(SCENE_SCRIPT);
     PlayDogShowRoundMusic();
-    roundParams = &gPanel->mDogShowPointText;
-    roundParams->mTrick = trick;
-    roundParams->mHoldSeconds = seconds;
-    roundParams->mText = GetConsoleMessage(0, 0, 0x1af6, 0);
-    roundParams->mTextRequested = TRUE;
+    pointText = &gPanel->mDogShowPointText;
+    pointText->mTrick = trick;
+    pointText->mHoldSeconds = seconds;
+    pointText->mText = GetConsoleMessage(0, 0, 0x1af6, 0);
+    pointText->mTextRequested = TRUE;
 }
 
 void StartDogShowFreeRound(void) {
-    struct Console *manager;
-    s32 kind;
-    struct ScriptData *kindState;
-    struct DogShowPointText *roundParams;
+    struct DogShowPointText *pointText;
 
     if (gConsole->mMode == CONSOLE_MODE_DOG_SHOW && gPanel->mPanelId != PANEL_ID_DS_POINT) {
         RequestPanel(PANEL_ID_DS_POINT);
     }
     gConsole->mScriptData.mState = DS_SCRIPT_STATE_FREE_START;
     RequestPanel(PANEL_ID_DS_POINT);
-    manager = gConsole;
-    if (manager->mScene == SCENE_SCRIPT) {
-        manager->mScriptData.mRoundKind = 3;
-        kind = manager->mScriptData.mRoundKind;
-        kindState = &manager->mScriptData;
-        if (kind != 4) {
-            kindState->mLastRoundKind = kind;
-        }
-    }
+    SetScriptRoundKind_inline(3);
     PlayDogShowRoundMusic();
-    roundParams = &gPanel->mDogShowPointText;
-    roundParams->mText = GetConsoleMessage(0, 0, 0x1af7, 0);
-    roundParams->mTextRequested = TRUE;
+    pointText = &gPanel->mDogShowPointText;
+    pointText->mText = GetConsoleMessage(0, 0, 0x1af7, 0);
+    pointText->mTextRequested = TRUE;
 }
 
 static inline s16 GetFirstJudgeTotal(struct CompeFieldArgs *result) {
@@ -94,8 +72,8 @@ static inline s16 GetJudgeAverage(struct CompeFieldArgs *result) {
 
 void OpenDogShowJudge(void) {
     struct DsJudgeScores *scores;
-    struct PanelState *windows;
-    s32 overall;
+    struct PanelState *panel;
+    s32 average;
     u32 thirdScore;
     u32 secondScore;
     u32 firstScore;
@@ -105,16 +83,16 @@ void OpenDogShowJudge(void) {
     firstScore = GetFirstJudgeTotal(result);
     secondScore = GetSecondJudgeTotal(result);
     thirdScore = GetThirdJudgeTotal(result);
-    overall = GetJudgeAverage(result);
+    average = GetJudgeAverage(result);
     if (gConsole->mMode != CONSOLE_MODE_DOG_SHOW) {
         return;
     }
-    windows = gPanel;
-    windows->mDogShowJudgeScores.mFirstJudgeScore = firstScore / 0xa;
-    scores = &windows->mDogShowJudgeScores;
+    panel = gPanel;
+    panel->mDogShowJudgeScores.mFirstJudgeScore = firstScore / 0xa;
+    scores = &panel->mDogShowJudgeScores;
     scores->mSecondJudgeScore = secondScore / 0xa;
     scores->mThirdJudgeScore = thirdScore / 0xa;
-    scores->mAverageScore = overall;
+    scores->mAverageScore = average;
     RequestPanel(PANEL_ID_DS_JUDGE);
 }
 
@@ -126,7 +104,7 @@ u16 *GetDogShowTrickText(void) {
     return gConsole->mDogShowTrickText;
 }
 
-void RequestDogShowTrickResult(s32 kind, s32 value, u16 *text) {
+void RequestDogShowTrickResult(s32 roundType, s32 value, u16 *text) {
     struct ScriptScene *script;
     struct DogShowTrickResultRequest *request;
 
@@ -137,7 +115,7 @@ void RequestDogShowTrickResult(s32 kind, s32 value, u16 *text) {
     }
     request->mEnabled = TRUE;
     request->mTimer = 0x1e;
-    request->mRoundType = kind;
+    request->mRoundType = roundType;
     request->mTrickValue = value;
     request->mTrickText = text;
 }
@@ -175,10 +153,7 @@ void SetDogShowPointBg(s32 pointBg) {
 }
 
 void ShowDogShowRoundEnd(void) {
-    s32 kind;
-
-    kind = GetDogShowRoundKind();
-    switch (kind) {
+    switch (GetDogShowRoundKind()) {
         default:
             return;
         case 2:
@@ -192,12 +167,12 @@ void ShowDogShowRoundEnd(void) {
 
 BOOL IsScriptEndCue(void) {
     BOOL cue;
-    struct Console *manager;
+    struct Console *console;
 
     cue = FALSE;
-    manager = gConsole;
-    if (manager->mScene == SCENE_SCRIPT) {
-        cue = GetScriptSceneWork(manager)->mScript.mEndCue;
+    console = gConsole;
+    if (console->mScene == SCENE_SCRIPT) {
+        cue = GetScriptSceneWork(console)->mScript.mEndCue;
     }
     return cue;
 }
@@ -265,9 +240,9 @@ void RequestItemListScene(s32 category, s32 itemId) {
     gConsole->mItemListStartItemId = itemId;
 }
 
-void SetPickedItem(s32 itemKind, s32 itemNumber) {
+void SetPickedItem(s32 itemKind, s32 itemId) {
     gConsole->mItemKind = itemKind;
-    gConsole->mItemId = itemNumber;
+    gConsole->mItemId = itemId;
 }
 
 void RequestOptionTopScene(void) {
@@ -278,9 +253,9 @@ void RequestOwnerInfoScene(void) {
     RequestConsoleScene(SCENE_OWNER_INFO);
 }
 
-void RequestFriendInfoScene(s32 friendEntry) {
+void RequestFriendInfoScene(s32 friendIndex) {
     RequestConsoleScene(SCENE_FRIEND_INFO);
-    gConsole->mFriendIndex = friendEntry;
+    gConsole->mFriendIndex = friendIndex;
 }
 
 void RequestDogInfoScene(s32 dogIndex) {
@@ -298,22 +273,22 @@ void RequestDogSelectScene(void) {
 }
 
 void ResetDogSelection(void) {
-    struct Console *manager;
-    struct DogSelectPick *selection;
-    struct Console *reloadedManager;
-    struct KeepState *buttons;
+    struct Console *console;
+    struct DogSelectPick *pick;
+    struct Console *reloadedConsole;
+    struct KeepState *keep;
 
-    manager = gConsole;
-    if (manager->mScene != SCENE_DOG_SELECT) {
+    console = gConsole;
+    if (console->mScene != SCENE_DOG_SELECT) {
         return;
     }
-    selection = &manager->mDogSelectPick;
-    selection->mEnabled = TRUE;
-    selection->mDogIndex = -1;
-    reloadedManager = gConsole;
-    buttons = &reloadedManager->mKeep;
-    if (reloadedManager->mKeep.mEnabled) {
-        buttons->mTouchEnabled = TRUE;
+    pick = &console->mDogSelectPick;
+    pick->mEnabled = TRUE;
+    pick->mDogIndex = -1;
+    reloadedConsole = gConsole;
+    keep = &reloadedConsole->mKeep;
+    if (reloadedConsole->mKeep.mEnabled) {
+        keep->mTouchEnabled = TRUE;
     }
 }
 
@@ -323,12 +298,12 @@ void RequestWallpaperScene(void) {
 
 s32 GetPickedDogIndex(void) {
     s32 slot;
-    struct Console *manager;
+    struct Console *console;
 
     slot = -1;
-    manager = gConsole;
-    if (manager->mScene == SCENE_DOG_SELECT) {
-        slot = manager->mDogSelectPick.mDogIndex;
+    console = gConsole;
+    if (console->mScene == SCENE_DOG_SELECT) {
+        slot = console->mDogSelectPick.mDogIndex;
     }
     return slot;
 }
@@ -344,12 +319,12 @@ void SetScriptLine(s32 line) {
 
 BOOL IsScriptTextDone(void) {
     BOOL done;
-    struct Console *manager;
+    struct Console *console;
 
     done = TRUE;
-    manager = gConsole;
-    if (manager->mScene == SCENE_SCRIPT) {
-        done = GetScriptSceneWork(manager)->mScript.mFinished;
+    console = gConsole;
+    if (console->mScene == SCENE_SCRIPT) {
+        done = GetScriptSceneWork(console)->mScript.mFinished;
     }
     return done;
 }
@@ -373,12 +348,12 @@ BOOL IsIdleScene(void) {
 
 s32 GetScriptLine(void) {
     s32 line;
-    struct Console *manager;
+    struct Console *console;
 
     line = SCRIPT_LINE_NONE;
-    manager = gConsole;
-    if (manager->mScene == SCENE_SCRIPT) {
-        line = manager->mScriptData.mLineId;
+    console = gConsole;
+    if (console->mScene == SCENE_SCRIPT) {
+        line = console->mScriptData.mLineId;
     }
     return line;
 }

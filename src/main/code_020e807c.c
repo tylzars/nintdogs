@@ -28,7 +28,6 @@ u16 gEmptyInsertText[2] = L"";
 u16 *GetNetItemMessageInsert(s32 tag, s32 variant) {
     u16 *text;
     void *dog;
-    struct Console *console;
 
     text = NULL;
     switch (tag) {
@@ -39,21 +38,17 @@ u16 *GetNetItemMessageInsert(s32 tag, s32 variant) {
             }
             break;
         case 0x30006:
-            console = gConsole;
             text = GetMessageTextById(gMessageFiles->mMessages[3],
-                                      FindItem(console->mItemKind, console->mItemId)->mMessageId, 0);
+                                      FindItem(gConsole->mItemKind, gConsole->mItemId)->mMessageId, 0);
             break;
     }
     return text;
 }
 
 void UpdateNetItemAskFieldState(struct FieldControl *control) {
-    s32 phase;
     struct MessageWindow *window;
-    s32 choice;
 
-    phase = control->mStep;
-    switch (phase) {
+    switch (control->mStep) {
         case FIELD_STEP_ENTER:
             if (!TryFinishFieldEnter(control)) {
                 return;
@@ -65,8 +60,7 @@ void UpdateNetItemAskFieldState(struct FieldControl *control) {
             if (!window->mIsClosed) {
                 return;
             }
-            choice = window->mChoice;
-            switch (choice) {
+            switch (window->mChoice) {
                 default:
                     return;
                 case MESSAGE_CHOICE_FIRST:
@@ -95,23 +89,18 @@ void UpdateNetItemAskFieldState(struct FieldControl *control) {
 }
 
 void UpdateNetItemPickFieldState(struct FieldControl *control) {
-    s32 phase;
-    s32 step;
     s16 listPick;
     struct MessageWindow *window;
-    s32 choice;
     struct ItemKey *item;
 
-    phase = control->mStep;
-    switch (phase) {
+    switch (control->mStep) {
         case FIELD_STEP_ENTER:
             if (TryFinishFieldEnter(control)) {
                 control->mRunStep = 0;
             }
             return;
         case FIELD_STEP_MAIN:
-            step = control->mRunStep;
-            switch (step) {
+            switch (control->mRunStep) {
                 default:
                     return;
                 case 0:
@@ -139,8 +128,7 @@ void UpdateNetItemPickFieldState(struct FieldControl *control) {
                     if (!window->mIsClosed) {
                         return;
                     }
-                    choice = window->mChoice;
-                    switch (choice) {
+                    switch (window->mChoice) {
                         default:
                             return;
                         case MESSAGE_CHOICE_FIRST:
@@ -179,13 +167,11 @@ void NopNetItemModeWork(void) {}
 
 // Gives the picked item away once the field leaves with exit code 2.
 void UpdateNetItemModeWork(struct NetItemModeWork *work) {
-    s32 state;
     struct NetFieldArgs *args;
     struct FieldControl *control;
     struct ItemKey *item;
 
-    state = work->mState;
-    switch (state) {
+    switch (work->mState) {
         default:
             return;
         case 0:
@@ -199,7 +185,7 @@ void UpdateNetItemModeWork(struct NetItemModeWork *work) {
                 return;
             }
             work->mState = 1;
-            work->mDone = 1;
+            work->mDone = TRUE;
             args = work->mArgs;
             if (!args) {
                 return;
@@ -231,10 +217,7 @@ struct FieldModeWork *CreateNetItemModeWork(NNSFndHeapHandle heap, void *args) {
 void NopWalkMeetModeWork(void) {}
 
 void UpdateWalkMeetModeWork(struct WalkMeetModeWork *work) {
-    s32 state;
-
-    state = work->mState;
-    switch (state) {
+    switch (work->mState) {
         default:
             return;
         case 0:
@@ -244,7 +227,7 @@ void UpdateWalkMeetModeWork(struct WalkMeetModeWork *work) {
         case WALK_MEET_WORK_RUNNING:
             if (gFieldControl->mExitCode == FIELD_EXIT_DONE) {
                 work->mState = 1;
-                work->mDone = 1;
+                work->mDone = TRUE;
             }
             return;
     }
@@ -262,11 +245,7 @@ struct FieldModeWork *CreateWalkMeetModeWork(NNSFndHeapHandle heap) {
 }
 
 void UpdateOptionTopFieldState(struct FieldControl *control) {
-    s32 phase;
-    s32 choice;
-
-    phase = control->mStep;
-    switch (phase) {
+    switch (control->mStep) {
         case FIELD_STEP_ENTER:
             TryFinishFieldEnter(control);
             return;
@@ -274,8 +253,7 @@ void UpdateOptionTopFieldState(struct FieldControl *control) {
             if (TryLeaveIdleField(control)) {
                 return;
             }
-            choice = gConsole->mSavedOptionTopChoice + 1;
-            switch (choice) {
+            switch (gConsole->mSavedOptionTopChoice + 1) {
                 case 0:
                     RequestFieldState(control, FIELD_STATE_MAIN_MENU);
                     StartFieldLeave(control, FIELD_LEAVE_NONE);
@@ -305,11 +283,7 @@ void UpdateOptionTopFieldState(struct FieldControl *control) {
 }
 
 void UpdateOwnerInfoFieldState(struct FieldControl *control) {
-    s32 phase;
-    s32 choice;
-
-    phase = control->mStep;
-    switch (phase) {
+    switch (control->mStep) {
         case FIELD_STEP_ENTER:
             TryFinishFieldEnter(control);
             return;
@@ -317,8 +291,7 @@ void UpdateOwnerInfoFieldState(struct FieldControl *control) {
             if (TryLeaveIdleField(control)) {
                 return;
             }
-            choice = gConsole->mSavedOwnerInfoChoice + 1;
-            switch (choice) {
+            switch (gConsole->mSavedOwnerInfoChoice + 1) {
                 case 0:
                     RequestFieldState(control, FIELD_STATE_OPTION_TOP);
                     StartFieldLeave(control, FIELD_LEAVE_NONE);
@@ -355,14 +328,12 @@ u16 *GetEmptyMessageInsert(s32 tag, s32 variant) {
 }
 
 void UpdateNameEntryFieldState(struct FieldControl *control) {
-    s32 phase;
     s32 keyResult;
     BOOL accepted;
     u16 *text;
     BOOL unusable;
 
-    phase = control->mStep;
-    switch (phase) {
+    switch (control->mStep) {
         case FIELD_STEP_ENTER:
             TryFinishFieldEnter(control);
             return;
@@ -409,12 +380,10 @@ void UpdateNameEntryFieldState(struct FieldControl *control) {
 }
 
 void UpdateCommentEntryFieldState(struct FieldControl *control) {
-    s32 phase;
     s32 keyResult;
     BOOL accepted;
 
-    phase = control->mStep;
-    switch (phase) {
+    switch (control->mStep) {
         case FIELD_STEP_ENTER:
             TryFinishFieldEnter(control);
             return;

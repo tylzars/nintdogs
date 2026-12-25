@@ -56,7 +56,6 @@ void InitMainMenuScene(struct MenuScene *scene) {
 void PressMainMenuButtons(struct MenuScene *scene) {
     s16 touchX;
     s16 touchY;
-    s32 rect;
 
     if (!gConsole->mSubTouchEnabled) {
         return;
@@ -66,8 +65,7 @@ void PressMainMenuButtons(struct MenuScene *scene) {
     }
     touchX = (s32) gTouchState.mX;
     touchY = (s32) gTouchState.mY;
-    rect = FindRectAtPoint(CELL_LAYER_SUB, touchX, touchY);
-    switch (rect) {
+    switch (FindRectAtPoint(CELL_LAYER_SUB, touchX, touchY)) {
         case 3:
             PressButton(&scene->mButton3, touchX, touchY);
             PlayMainMenuButtonSound();
@@ -167,7 +165,8 @@ void SetupMainMenuSceneEnter(struct MenuScene *scene) {
     scene->mStateFrames = 0;
     gConsole->mTextBoxPool.mSubBgSetupKind = 1;
     gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
-    LoadConsoleSubBg(CONSOLE_ARCHIVE_MAIN_MENU, "/fs_mainMenu_bg.NCLR", "/fs_mainMenu_bg.NCGR", "", "/fs_mainMenu_bg.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_MAIN_MENU, "/fs_mainMenu_bg.NCLR", "/fs_mainMenu_bg.NCGR", "",
+                     "/fs_mainMenu_bg.NSCR");
     if (gConsole->mPrevScene == SCENE_HOME) {
         StartSlideIn(&scene->mButtonSlide0);
         StartSlideIn(&scene->mButtonSlide1);
@@ -194,11 +193,8 @@ void UpdateMainMenuSceneEnter(struct MenuScene *scene) {
 }
 
 void SetupMainMenuSceneLeave(struct MenuScene *scene) {
-    s32 choice;
-
     scene->mStateFrames = 0;
-    choice = scene->mChoice;
-    switch (choice) {
+    switch (scene->mChoice) {
         case 2:
         case 3:
         case 5:

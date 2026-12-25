@@ -62,10 +62,10 @@ void DrawItemListRow(s32 row, s32 itemIndex) {
     text = CopyConsoleMessage(2, 0, item->mMessageId, 0);
     ClearTextBoxByKey(0, boxKey);
     PrintTextBox(0, gConsole->mLayers[2].mLabelLayout, boxKey, labelIndex, text);
-    countText.mTimesSign = 0x78;
+    countText.mTimesSign = 'x';
     tens = count / 0xa;
-    countText.mTensDigit = tens % 0xa + 0x30;
-    countText.mOnesDigit = count % 0xa + 0x30;
+    countText.mTensDigit = tens % 0xa + '0';
+    countText.mOnesDigit = count % 0xa + '0';
     countText.mTerminator = 0;
     PrintTextBoxFixedPitch(0, gConsole->mLayers[2].mLabelLayout, boxKey, boxKey, &countText, 7);
     LoadCellImage(scene->mIconArchiveId, 2, iconCell, item->mIconName, row + 8);
@@ -80,13 +80,13 @@ void InitItemListScene(struct ItemListScene *scene) {
     NNSG2dBinaryFileHeader *labelLayout;
     void *cells;
     NNSG2dBinaryFileHeader *palette;
-    s32 source;
+    s32 mode;
     s32 startItemId;
     s32 startIndex;
 
-    request = &scene->mCategory;
+    request = &scene->mRequest;
     scrolls = &scene->mSavedScroll;
-    scene->mIconArchiveId = GetItemIconArchiveId(scene->mCategory.mCategory);
+    scene->mIconArchiveId = GetItemIconArchiveId(scene->mRequest.mCategory);
     LoadConsoleArchive(scene->mIconArchiveId);
     LoadConsoleArchive(CONSOLE_ARCHIVE_ITEM_LIST);
     rects = FindConsoleFile(CONSOLE_ARCHIVE_ITEM_LIST, "/item_list.bnbl");
@@ -120,12 +120,12 @@ void InitItemListScene(struct ItemListScene *scene) {
     SetLayerCellPriority(2, 6, 1);
     SetLayerCellPriority(2, 0x27, 1);
     SetLayerCellPriority(2, 0x28, 1);
-    source = request->mMode;
-    if (source == 0) {
+    mode = request->mMode;
+    if (mode == 0) {
         scene->mItemCount = CopyOwnedItems(request->mCategory, scene->mItems, 0x46);
-    } else if (source == 2) {
+    } else if (mode == 2) {
         scene->mItemCount = CollectFilteredItems(scene->mItems, 0x46, request->mCategory);
-    } else if (source == 1) {
+    } else if (mode == 1) {
         scene->mItemCount = CollectUnwornItems(scene->mItems, 0x46, request->mCategory);
     }
     startItemId = request->mStartItemId;
@@ -151,15 +151,15 @@ void InitItemListScene(struct ItemListScene *scene) {
 
 void NopUpdateItemListScene(void) {}
 
-void SetupItemListSceneMain(struct ItemListScene *screen) {
+void SetupItemListSceneMain(struct ItemListScene *scene) {
     SetKeepTouchEnabled(TRUE);
-    screen->mStateFrames = 0;
-    screen->mState = ITEM_LIST_STATE_INPUT;
+    scene->mStateFrames = 0;
+    scene->mState = ITEM_LIST_STATE_INPUT;
 }
 
 void UpdateItemListSceneMain(struct ItemListScene *scene) {
     s32 state;
-    s32 *kind;
+    s32 *category;
     struct ItemScrollTable *scrolls;
     BOOL busy;
     s32 boxState;
@@ -179,7 +179,7 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
     u16 *name;
 
     state = scene->mState;
-    kind = &scene->mCategory.mCategory;
+    category = &scene->mRequest.mCategory;
     scrolls = &scene->mSavedScroll;
     switch (state) {
         case ITEM_LIST_STATE_INPUT:
@@ -249,7 +249,7 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
                 SetCellOffset(CELL_LAYER_SUB, 0x1d, 0, (s16) (scene->mTouchedRow * 0x24));
                 SetCellVisible(CELL_LAYER_SUB, 0x1d, TRUE);
                 SetCellImage(CELL_LAYER_SUB, rowSlot + 7, GetCellImage(CELL_LAYER_SUB, 0xd));
-                scrolls->mScrollByKind[*kind] = scene->mList.mScroll;
+                scrolls->mScrollByKind[*category] = scene->mList.mScroll;
                 scene->mState = ITEM_LIST_STATE_PRESSED;
                 SetKeepTouchEnabled(FALSE);
                 return;
@@ -265,12 +265,12 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
             detailSlot = GetScrollListRowSlot(&scene->mList, scene->mTouchedDetailRow);
             PlayCommonSound(COMMON_SOUND_ROW_ICON_PRESS);
             SetCellImage(CELL_LAYER_SUB, detailSlot + 0x15, GetCellImage(CELL_LAYER_SUB, 0x1b));
-            scrolls->mScrollByKind[*kind] = scene->mList.mScroll;
+            scrolls->mScrollByKind[*category] = scene->mList.mScroll;
             scene->mState = ITEM_LIST_STATE_PRESSED;
             SetKeepTouchEnabled(FALSE);
             return;
         case ITEM_LIST_STATE_PRESSED:
-            scene->mStateFrames += 1u;
+            scene->mStateFrames++;
             if (scene->mStateFrames <= 0xa) {
                 return;
             }
@@ -293,7 +293,7 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
             scene->mState = ITEM_LIST_STATE_OPEN_DETAIL;
             return;
         case ITEM_LIST_STATE_OPEN_DETAIL:
-            scene->mStateFrames += 1u;
+            scene->mStateFrames++;
             if (scene->mStateFrames <= 0xa) {
                 return;
             }
@@ -316,7 +316,7 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
             RequestItemGroupScene();
             return;
         case ITEM_LIST_STATE_DETAIL_IN:
-            scene->mPanelScrollX += 0x20u;
+            scene->mPanelScrollX += 0x20;
             SetCellOffset(CELL_LAYER_SUB, 6, scene->mPanelScrollX, 0);
             SetCellOffset(CELL_LAYER_SUB, 0x27, scene->mPanelScrollX, 0);
             SetCellOffset(CELL_LAYER_SUB, 0x28, scene->mPanelScrollX, 0);
@@ -335,7 +335,7 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
             scene->mState = ITEM_LIST_STATE_DETAIL_OUT;
             return;
         case ITEM_LIST_STATE_DETAIL_OUT:
-            scene->mPanelScrollX -= 0x20u;
+            scene->mPanelScrollX -= 0x20;
             SetCellOffset(CELL_LAYER_SUB, 6, scene->mPanelScrollX, 0);
             SetCellOffset(CELL_LAYER_SUB, 0x27, scene->mPanelScrollX, 0);
             SetCellOffset(CELL_LAYER_SUB, 0x28, scene->mPanelScrollX, 0);
@@ -356,7 +356,6 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
 void ItemListSceneBeforeTransfer(struct ItemListScene *scene) {
     s32 listPos;
     s32 offsetY;
-    s32 state;
 
     listPos = GetScrollListOffsetY(&scene->mList);
     offsetY = -0x20 - listPos % 0x48;
@@ -370,8 +369,7 @@ void ItemListSceneBeforeTransfer(struct ItemListScene *scene) {
         scene->mPanelSetupPending = FALSE;
     }
     reg_G2S_DB_BG3OFS = -scene->mPanelScrollX & 0x1ff;
-    state = scene->mState;
-    switch (state) {
+    switch (scene->mState) {
         case ITEM_LIST_STATE_DETAIL_IN:
         case ITEM_LIST_STATE_DETAIL:
         case ITEM_LIST_STATE_DETAIL_OUT:

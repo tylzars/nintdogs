@@ -13,6 +13,7 @@
 #include "main/code_020ee564.h"
 #include "main/code_020d6808.h"
 #include "main/code_020dbb00.h"
+#include "main/code_020e5be4.h"
 
 #define SCRIPT_BRANCH_BREED 4
 #define SCRIPT_BRANCH_COMPE_CLASS 5
@@ -188,7 +189,7 @@ void UpdateLiveTestSceneMain(struct LiveTestScene *scene) {
     }
     text = GetMessageTextById(scene->mMessages, scene->mMessageId, scene->mVariantIndex);
     if (scene->mIsPaging) {
-        (scene->mPageIndex)++;
+        scene->mPageIndex++;
         lastPage = scene->mPageCount - 1;
         pageIndex = scene->mPageIndex;
         if (pageIndex >= lastPage) {
@@ -235,26 +236,26 @@ void NopLiveTestSceneBeforeTransfer(void) {}
 
 void NopLiveTestSceneAfterTransfer(void) {}
 
-void SetupLiveTestSceneEnter(struct LiveTestScene *frames) {
-    frames->mStateFrames = 0;
+void SetupLiveTestSceneEnter(struct LiveTestScene *scene) {
+    scene->mStateFrames = 0;
     StartSubFadeToClear(0x14);
 }
 
-void UpdateLiveTestSceneEnter(struct LiveTestScene *frames) {
-    frames->mStateFrames++;
-    if (frames->mStateFrames <= 0x14) {
+void UpdateLiveTestSceneEnter(struct LiveTestScene *scene) {
+    scene->mStateFrames++;
+    if (scene->mStateFrames <= 0x14) {
         return;
     }
     FinishConsoleSceneEnter();
 }
 
-void SetupLiveTestSceneLeave(struct LiveTestScene *frames) {
-    frames->mStateFrames = 0;
+void SetupLiveTestSceneLeave(struct LiveTestScene *scene) {
+    scene->mStateFrames = 0;
 }
 
-void UpdateLiveTestSceneLeave(struct LiveTestScene *frames) {
-    frames->mStateFrames++;
-    if (frames->mStateFrames > 0x14) {
+void UpdateLiveTestSceneLeave(struct LiveTestScene *scene) {
+    scene->mStateFrames++;
+    if (scene->mStateFrames > 0x14) {
         gConsole->mLeaveDone = TRUE;
     }
 }
@@ -308,16 +309,13 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
     s32 compeKind;
     struct DogObject *dog;
     u32 dogPoints;
-    s32 catchCase;
     u16 distance;
     s32 roundedFrames;
     u16 seconds;
-    struct FieldControl *control;
     s32 catchPoints;
     s32 catchKind;
-    s32 compeClass;
     struct FieldModeWork *modeWork;
-    s32 modeValue;
+    s32 roundIndex;
     struct PanelState *panel;
     struct DsJudgeScores *scores;
     u32 firstScore;
@@ -380,8 +378,7 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
             branch = (u16) GetRopeItemPoint1Height(GetItemOrNull_inline(gFieldControl->mItemIndex));
             break;
         case SCRIPT_BRANCH_DC_CATCH_KIND:
-            catchCase = gFieldControl->mCatchKind + 1;
-            switch (catchCase) {
+            switch (gFieldControl->mCatchKind + 1) {
                 case 3:
                     branch = 0;
                     break;
@@ -406,18 +403,16 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
             branch = seconds == 0 ? 0 : seconds <= 0xa ? 1 : seconds <= 0x14 ? 2 : seconds <= 0x1e ? 3 : 4;
             break;
         case SCRIPT_BRANCH_DC_CATCH_POINTS:
-            control = gFieldControl;
-            catchPoints = control->mCatchPoints;
+            catchPoints = gFieldControl->mCatchPoints;
             if (catchPoints == 0) {
-                catchKind = control->mCatchKind;
+                catchKind = gFieldControl->mCatchKind;
                 branch = catchKind == -1 || catchKind == 0;
             } else {
                 branch = catchPoints <= 6 ? 2 : 3;
             }
             break;
         case SCRIPT_BRANCH_COMPE_CLASS:
-            compeClass = gFieldWork->mCompeClass;
-            switch (compeClass) {
+            switch (gFieldWork->mCompeClass) {
                 case 1:
                     branch = 0;
                     break;
@@ -444,8 +439,9 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
             break;
         case 0x1770:
             modeWork = gFieldWork->mModeWork;
-            modeValue = modeWork->mKind == FIELD_WORK_KIND_DOG_SHOW ? modeWork->mUnk_20 : 0;
-            branch = (u16) modeValue;
+            roundIndex =
+                modeWork->mKind == FIELD_WORK_KIND_DOG_SHOW ? ((struct DogShowModeWork *) modeWork)->mRoundIndex : 0;
+            branch = (u16) roundIndex;
             break;
         case SCRIPT_BRANCH_DS_TRICK_VALUE:
             branch = GetDogShowTrickValue();

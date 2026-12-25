@@ -50,8 +50,8 @@ struct TextBox {
 struct TextBoxPool {
     /* 0000 */ s16 mObjCount;
     /* 0002 */ u8 pad_02[0x2];
-    /* 0004 */ struct TextBox mBoxes;
-    /* 01bc */ u8 pad_1bc[0x278c];
+    /* 0004 */ struct TextBox mBoxes[24];
+    /* 2944 */ u8 pad_2944[0x4];
     /* 2948 */ u8 mCharBuffer[0x4a00];
     /* 7348 */ u8 *mNextChars;
     /* 734c */ u8 pad_734c[0x4];
@@ -65,11 +65,12 @@ extern struct TextBoxPool *gTextBoxPool;
 void DrawTextFixedPitch(struct Font *font, struct TextCanvas *canvas, struct TextAnchor alignX,
                         struct TextAnchor alignY, s32 spaceX, s32 spaceY, u16 *text, s32 color, s32 charWidth);
 void PrintObjTextBox(s32 layer, struct TextBox *boxes, s32 key, struct TextAnchor alignX, struct TextAnchor alignY,
-                     s32 spaceX, s32 spaceY, u16 *text, s32 color, s32 style, s32 pitch, u16 *(*insertFunc)(s32, s32));
+                     s32 spaceX, s32 spaceY, u16 *text, s32 color, s32 charNumber, s32 pitch,
+                     u16 *(*insertFunc)(s32, s32));
 void PrintTextBoxAtWithInsert(s32 layer, s32 key, s32 posX, s32 posY, s32 spaceX, s32 spaceY, u16 *text, s32 color,
                               u16 *(*insertFunc)(s32, s32));
 void PrintObjTextBoxNthChar(s32 layer, s32 key, s32 posX, s32 posY, s32 spaceX, s32 spaceY, u16 *text, s32 color,
-                            s32 style, s32 alignKind);
+                            s32 charNumber, s32 lineAlign);
 void ClearTextBoxChars(void);
 void ResetTextBoxes(void);
 void InitTextBoxPool(struct TextBoxPool *pool);

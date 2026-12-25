@@ -15,9 +15,9 @@ struct KeepState {
     /* 004 */ BOOL mTouchEnabled;
     /* 008 */ BOOL mBackButtonBlocked;
     /* 00c */ BOOL mOtherButtonsHidden;
-    /* 010 */ s32 mTrickButtonBlocked;
-    /* 014 */ s32 mTouchOnMain;
-    /* 018 */ s32 mPrevTouchOnMain;
+    /* 010 */ BOOL mTrickButtonBlocked;
+    /* 014 */ BOOL mTouchOnMain;
+    /* 018 */ BOOL mPrevTouchOnMain;
     /* 01c */ BOOL mTouchOnMainChanged;
     /* 020 */ u8 pad_20[0x28];
     /* 048 */ BOOL mWirelessCellBlinking;
@@ -53,9 +53,9 @@ void EnableKeepTouch(struct KeepState *keep);
 void HideKeepBackButton(struct KeepState *keep);
 void UpdateKeepTrickButton(struct KeepState *keep);
 void UpdateKeepWirelessCell(struct KeepState *keep);
-void PressKeepBackButton(s32 layout, struct KeepState *keep, s16 touchX, s16 touchY);
+void PressKeepBackButton(s32 layer, struct KeepState *keep, s16 touchX, s16 touchY);
 void UpdateKeepTouch(struct KeepState *keep);
-void UpdateKeep(struct KeepState *keepArg);
+void UpdateKeep(struct KeepState *keep);
 void UpdateKeepCells(struct KeepState *keep);
 void SetKeepBlink(s32 blinkKind);
 void DrawNthTextChar(struct Font *font, struct TextCanvas *canvas, struct TextAnchor posX, struct TextAnchor posY,

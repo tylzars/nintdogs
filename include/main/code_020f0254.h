@@ -41,7 +41,7 @@ struct ItemListScene {
     /* 1c18 */ s16 mTouchX;
     /* 1c1a */ s16 mTouchY;
     /* 1c1c */ u8 pad_1c1c[0xc];
-    /* 1c28 */ struct ItemListSceneRequest mCategory;
+    /* 1c28 */ struct ItemListSceneRequest mRequest;
     /* 1c34 */ u8 pad_1c34[0x38];
     /* 1c6c */ struct ItemScrollTable mSavedScroll;
 };

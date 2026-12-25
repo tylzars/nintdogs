@@ -19,14 +19,6 @@ const s16 gDogShowHoldTricksClass3Up[6] = {1, 4, 0x10, 0x20, 8, 0};
 const s16 gDogShowListTricksClass2[6] = {1, 2, 4, 0x10, 0x20, 0};
 const s16 gDogShowListTricksClass3Up[8] = {1, 2, 4, 0x10, 0x20, 0x40, 8, 0};
 
-static inline u16 GetRandomBelow_inline(s32 *seed, u16 bound) {
-    s32 next;
-
-    next = *seed * 0x10dcd + 1;
-    *seed = next;
-    return (u32) (bound * (u16) next) >> 0x10;
-}
-
 // Picks the tricks asked for in turn, never the same twice in a row.
 void PickDogShowTrickList(struct DogShowModeWork *work, s32 count, s32 dogClass) {
     s32 poolSize;
@@ -144,10 +136,8 @@ void PickDogShowHoldTrick(struct DogShowModeWork *work, s32 holdRound, s32 dogCl
 }
 
 void StartDogShowRound(struct DogShowModeWork *work) {
-    s32 roundIndex;
     s32 frames;
     s32 holdFrames;
-    s32 dogClass;
     const struct RoundInfo *round;
 
     round = &gDogShowRounds[work->mRoundIndex];
@@ -157,8 +147,7 @@ void StartDogShowRound(struct DogShowModeWork *work) {
     work->mLastTrickVariant = 0;
     work->mHoldFrames = 0;
     work->mMissCount = 0;
-    roundIndex = work->mRoundIndex;
-    switch (roundIndex) {
+    switch (work->mRoundIndex) {
         case 0:
             PickDogShowTrickList(work, 2, gFieldWork->mCompeClass);
             StartDogShowListRound(&work->mTrickList, work->mListCount);
@@ -178,8 +167,7 @@ void StartDogShowRound(struct DogShowModeWork *work) {
             StartDogShowHoldRound(work->mHoldTrick, (s16) (holdFrames / 0x3c));
             break;
         case 4:
-            dogClass = gFieldWork->mCompeClass;
-            switch (dogClass) {
+            switch (gFieldWork->mCompeClass) {
                 case 1:
                     work->mValueLimit = 3;
                     break;
@@ -203,22 +191,22 @@ void StartDogShowRound(struct DogShowModeWork *work) {
 }
 
 // Records a trick the dog did, by round type.
-void AddDogShowTrick(struct DogShowModeWork *work, s32 roundType, s32 action, s32 sub, u16 *text) {
+void AddDogShowTrick(struct DogShowModeWork *work, s32 roundType, s32 trickId, s32 variant, u16 *text) {
     struct ActionTrick *trick;
     s32 doneCount;
     s32 listCount;
     s32 sameSlot;
     s32 freeSlot;
     s32 replaceSlot;
-    s32 lowValue;
+    s32 lowestValue;
     s16 i;
-    struct DogShowFreeTrick *find;
-    s32 findAction;
+    struct DogShowFreeTrick *freeTrick;
+    s32 otherTrickId;
     s32 trickValue;
     s32 replaceValue;
     s32 newValue;
 
-    trick = LookupActionTrick(action, sub);
+    trick = LookupActionTrick(trickId, variant);
     switch (roundType) {
         default:
             return;
@@ -255,62 +243,56 @@ void AddDogShowTrick(struct DogShowModeWork *work, s32 roundType, s32 action, s3
             sameSlot = -1;
             freeSlot = -1;
             replaceSlot = -1;
-            lowValue = 0x3e8;
+            lowestValue = 0x3e8;
             RequestDogShowTrickResult(2, trick->mValue, text);
-            find = &work->mFreeTricks[0];
+            freeTrick = &work->mFreeTricks[0];
             for (i = 0; i < 3; i++) {
-                findAction = find->mTrickId;
-                if (findAction == action && find->mTrickVariant == sub) {
+                otherTrickId = freeTrick->mTrickId;
+                if (otherTrickId == trickId && freeTrick->mTrickVariant == variant) {
                     sameSlot = i;
                     break;
                 }
-                if (findAction == 0) {
+                if (otherTrickId == 0) {
                     if (freeSlot < 0) {
                         freeSlot = i;
                     }
                 } else {
                     trickValue = trick->mValue;
-                    if (trickValue < lowValue) {
+                    if (trickValue < lowestValue) {
                         replaceSlot = i;
-                        lowValue = trickValue;
+                        lowestValue = trickValue;
                     }
                 }
-                find++;
+                freeTrick++;
             }
             if (sameSlot >= 0) {
                 return;
             }
             if (freeSlot >= 0) {
                 newValue = trick->mValue;
-                work->mFreeTricks[freeSlot].mTrickId = action;
-                work->mFreeTricks[freeSlot].mTrickVariant = sub;
+                work->mFreeTricks[freeSlot].mTrickId = trickId;
+                work->mFreeTricks[freeSlot].mTrickVariant = variant;
                 work->mFreeTricks[freeSlot].mValue = newValue;
                 return;
             }
             replaceValue = trick->mValue;
-            work->mFreeTricks[replaceSlot].mTrickId = action;
-            work->mFreeTricks[replaceSlot].mTrickVariant = sub;
+            work->mFreeTricks[replaceSlot].mTrickId = trickId;
+            work->mFreeTricks[replaceSlot].mTrickVariant = variant;
             work->mFreeTricks[replaceSlot].mValue = replaceValue;
             return;
     }
 }
 
 void ScoreDogShowListRound(struct DogShowModeWork *work, s32 frames) {
-    s32 thirdMissCount;
-    s32 thirdLeft;
     s16 judge;
     s16 overtime;
     s32 doneCount;
-    s32 secondDoneCount;
     s16 allowance;
     s16 *points;
-    s32 thirdDoneCount;
     struct DogShowJudge *judgePoints;
-    s32 scaledFrames;
 
-    scaledFrames = frames << 1;
     judgePoints = work->mJudges;
-    allowance = scaledFrames / 3;
+    allowance = (frames << 1) / 3;
     for (judge = 0; judge < 3; judge++) {
         points = &judgePoints->mRoundPoints[work->mRoundIndex];
         switch (judge) {
@@ -329,22 +311,20 @@ void ScoreDogShowListRound(struct DogShowModeWork *work, s32 frames) {
                     overtime = 0;
                 }
                 *points -= overtime / 0x3c * 0xa;
-                secondDoneCount = work->mMatchCount;
-                if (secondDoneCount == 0) {
+                doneCount = work->mMatchCount;
+                if (doneCount == 0) {
                     *points -= 0xc8;
                 } else {
-                    *points -= (work->mListCount - secondDoneCount) * 0x14;
+                    *points -= (work->mListCount - doneCount) * 0x14;
                 }
                 break;
             case 2:
-                thirdMissCount = work->mMissCount;
-                *points -= thirdMissCount / 2 * 0xa;
-                thirdDoneCount = work->mMatchCount;
-                if (thirdDoneCount == 0) {
+                *points -= work->mMissCount / 2 * 0xa;
+                doneCount = work->mMatchCount;
+                if (doneCount == 0) {
                     *points -= 0xc8;
                 } else {
-                    thirdLeft = work->mListCount - thirdDoneCount;
-                    *points -= thirdLeft / 2 * 0x14;
+                    *points -= (work->mListCount - doneCount) / 2 * 0x14;
                 }
                 break;
         }

@@ -245,7 +245,7 @@ struct Console {
 };
 
 BOOL IsKeepTrickButtonAllowed(void);
-struct Console *CreateConsole(s32 kind, NNSFndHeapHandle heap);
+struct Console *CreateConsole(s32 mode, NNSFndHeapHandle heap);
 void InitConsole(struct Console *console);
 void RequestConsoleScene(s32 sceneId);
 void ChangeConsoleScene(s32 sceneId);
@@ -267,4 +267,21 @@ static inline struct HomeScene *GetHomeSceneWork(struct Console *console) {
 
 static inline struct CellLayer *GetConsoleLayer_inline(s32 layer) {
     return &gConsole->mLayers[layer];
+}
+
+// Sets the round kind while the script scene is up; kind 4 is not remembered as the last one.
+static inline void SetScriptRoundKind_inline(s32 roundKind) {
+    struct Console *console;
+    struct ScriptData *scriptData;
+    s32 kind;
+
+    console = gConsole;
+    if (console->mScene == SCENE_SCRIPT) {
+        console->mScriptData.mRoundKind = roundKind;
+        kind = console->mScriptData.mRoundKind;
+        scriptData = &console->mScriptData;
+        if (kind != 4) {
+            scriptData->mLastRoundKind = kind;
+        }
+    }
 }

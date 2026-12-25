@@ -3,23 +3,21 @@
 #include "main/code_020f48ec.h"
 
 void ProcessDogShowTrickResult(void) {
-    struct Console *manager;
+    struct Console *console;
     struct ScriptScene *script;
     struct DogShowTrickResultRequest *request;
     u16 *text;
-    s32 kind;
 
-    manager = gConsole;
-    script = GetScriptSceneWork(manager);
+    console = gConsole;
+    script = GetScriptSceneWork(console);
     request = &script->mTrickResultRequest;
     if (!script->mWatchTimeLimit) {
         return;
     }
     text = request->mTrickText;
-    manager->mDogShowTrickValue = request->mTrickValue;
+    console->mDogShowTrickValue = request->mTrickValue;
     gConsole->mDogShowTrickText = text;
-    kind = request->mRoundType;
-    switch (kind) {
+    switch (request->mRoundType) {
         default:
             return;
         case 0:

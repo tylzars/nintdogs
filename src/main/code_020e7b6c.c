@@ -19,14 +19,12 @@ struct SaveScreen *gSaveScreen;
 
 void UpdateSaveScreen(void) {
     struct SaveScreen *screen;
-    s32 state;
     struct VoiceClip *voice;
     struct MessageWindow *window;
     s32 choice;
 
     screen = gSaveScreen;
-    state = screen->mState;
-    switch (state) {
+    switch (screen->mState) {
         case SAVE_SCREEN_WAIT:
             voice = GetChangedVoice();
             if (!AreBrightnessFadesClear()) {
@@ -86,7 +84,6 @@ void UploadSaveScreen(void) {
 
 s32 RunSaveScreen(void) {
     struct SaveScreen *screen;
-    s32 state;
     struct VoiceClip *voice;
     struct MessageWindow *window;
     s32 choice;
@@ -97,8 +94,7 @@ s32 RunSaveScreen(void) {
     do {
         PrepareDisplayFrame();
         screen = gSaveScreen;
-        state = screen->mState;
-        switch (state) {
+        switch (screen->mState) {
             case SAVE_SCREEN_WAIT:
                 voice = GetChangedVoice();
                 if (AreBrightnessFadesClear() && gMessageWindow->mState == MESSAGE_WINDOW_STATE_WAIT) {

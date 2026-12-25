@@ -10,14 +10,14 @@
 
 BOOL IsScriptNextPressed(void) {
     BOOL pressed;
-    struct PanelState *windows;
+    struct PanelState *panel;
 
     pressed = FALSE;
-    windows = gPanel;
-    if (windows->mPanelId != PANEL_ID_SCRIPT_NEXT) {
+    panel = gPanel;
+    if (panel->mPanelId != PANEL_ID_SCRIPT_NEXT) {
         return pressed;
     }
-    if (windows->mScriptNextRequested != 0) {
+    if (panel->mScriptNextRequested != 0) {
         pressed = TRUE;
     }
     return pressed;
@@ -36,27 +36,27 @@ void *GetDogName(s32 slot) {
 }
 
 s32 GetDogSexBySlot(s32 slot) {
-    s32 value;
+    s32 sex;
     struct DogObject *dog;
 
-    value = 0;
+    sex = 0;
     dog = GetDogObject(slot);
     if (dog != NULL) {
-        value = GetDogSex(dog);
+        sex = GetDogSex(dog);
     }
-    return value;
+    return sex;
 }
 
 s32 GetDogBreedBySlot(s32 slot) {
-    s32 value;
+    s32 breed;
     void *dog;
 
-    value = 0;
+    breed = 0;
     dog = GetDogObject(slot);
     if (dog != NULL) {
-        value = GetDogBreed(dog);
+        breed = GetDogBreed(dog);
     }
-    return value;
+    return breed;
 }
 
 void ResetKeepButtons(void) {
@@ -70,19 +70,19 @@ void ConsoleResetKeepButtons(void) {
 }
 
 void HideKeepBackAndNumber(void) {
-    struct Console *manager;
+    struct Console *console;
     s32 mode;
 
     HideKeepBackButton(&gConsole->mKeep);
-    manager = gConsole;
-    mode = manager->mMode;
+    console = gConsole;
+    mode = console->mMode;
     if (mode == CONSOLE_MODE_SHOP_OR_HOTEL) {
         return;
     }
     if (mode == CONSOLE_MODE_KENNEL) {
         return;
     }
-    if (!manager) {
+    if (!console) {
         return;
     }
     HideKeepNumber();
@@ -144,30 +144,25 @@ static inline void StartSlidePairIn_inline(struct CellSlide *subSlide, struct Ce
 }
 
 void StartKeepBackSlideIn(void) {
-    struct Console *manager;
-    struct KeepState *buttons;
+    struct Console *console;
+    struct KeepState *keep;
 
-    manager = gConsole;
-    buttons = &manager->mKeep;
-    if (!manager->mKeep.mEnabled) {
+    console = gConsole;
+    keep = &console->mKeep;
+    if (!console->mKeep.mEnabled) {
         return;
     }
-    StartSlidePairIn_inline(&buttons->mSubBackSlide, &buttons->mMainBackSlide);
+    StartSlidePairIn_inline(&keep->mSubBackSlide, &keep->mMainBackSlide);
 }
 
 static inline void StartSlidePairOut_inline(struct CellSlide *subSlide, struct CellSlide *mainSlide) {
-    s32 subState;
-    s32 mainState;
-
-    subState = subSlide->mState;
-    switch (subState) {
+    switch (subSlide->mState) {
         case SLIDE_STATE_ENTERING:
         case SLIDE_STATE_IN:
             StartSlideOut(subSlide);
             break;
     }
-    mainState = mainSlide->mState;
-    switch (mainState) {
+    switch (mainSlide->mState) {
         case SLIDE_STATE_ENTERING:
         case SLIDE_STATE_IN:
             StartSlideOut(mainSlide);
@@ -176,87 +171,87 @@ static inline void StartSlidePairOut_inline(struct CellSlide *subSlide, struct C
 }
 
 void StartKeepBackSlideOut(void) {
-    struct Console *manager;
-    struct KeepState *buttons;
+    struct Console *console;
+    struct KeepState *keep;
 
-    manager = gConsole;
-    buttons = &manager->mKeep;
-    if (!manager->mKeep.mEnabled) {
+    console = gConsole;
+    keep = &console->mKeep;
+    if (!console->mKeep.mEnabled) {
         return;
     }
-    StartSlidePairOut_inline(&buttons->mSubBackSlide, &buttons->mMainBackSlide);
+    StartSlidePairOut_inline(&keep->mSubBackSlide, &keep->mMainBackSlide);
 }
 
 void PlaceKeepBackSlideOut(void) {
-    struct Console *manager;
-    struct KeepState *buttons;
+    struct Console *console;
+    struct KeepState *keep;
 
-    manager = gConsole;
-    buttons = &manager->mKeep;
-    if (!manager->mKeep.mEnabled) {
+    console = gConsole;
+    keep = &console->mKeep;
+    if (!console->mKeep.mEnabled) {
         return;
     }
-    PlaceSlideOut(&buttons->mSubBackSlide);
-    PlaceSlideOut(&buttons->mMainBackSlide);
+    PlaceSlideOut(&keep->mSubBackSlide);
+    PlaceSlideOut(&keep->mMainBackSlide);
 }
 
 void StartKeepItemSlideIn(void) {
-    struct Console *manager;
-    struct KeepState *buttons;
+    struct Console *console;
+    struct KeepState *keep;
 
-    manager = gConsole;
-    buttons = &manager->mKeep;
-    if (!manager->mKeep.mEnabled) {
+    console = gConsole;
+    keep = &console->mKeep;
+    if (!console->mKeep.mEnabled) {
         return;
     }
-    StartSlidePairIn_inline(&buttons->mSubItemSlide, &buttons->mMainItemSlide);
+    StartSlidePairIn_inline(&keep->mSubItemSlide, &keep->mMainItemSlide);
 }
 
 void StartKeepItemSlideOut(void) {
-    struct Console *manager;
-    struct KeepState *buttons;
+    struct Console *console;
+    struct KeepState *keep;
 
-    manager = gConsole;
-    buttons = &manager->mKeep;
-    if (!manager->mKeep.mEnabled) {
+    console = gConsole;
+    keep = &console->mKeep;
+    if (!console->mKeep.mEnabled) {
         return;
     }
-    StartSlidePairOut_inline(&buttons->mSubItemSlide, &buttons->mMainItemSlide);
+    StartSlidePairOut_inline(&keep->mSubItemSlide, &keep->mMainItemSlide);
 }
 
 void PlaceKeepItemSlideOut(void) {
-    struct Console *manager;
-    struct KeepState *buttons;
+    struct Console *console;
+    struct KeepState *keep;
 
-    manager = gConsole;
-    buttons = &manager->mKeep;
-    if (!manager->mKeep.mEnabled) {
+    console = gConsole;
+    keep = &console->mKeep;
+    if (!console->mKeep.mEnabled) {
         return;
     }
-    PlaceSlideOut(&buttons->mSubItemSlide);
-    PlaceSlideOut(&buttons->mMainItemSlide);
+    PlaceSlideOut(&keep->mSubItemSlide);
+    PlaceSlideOut(&keep->mMainItemSlide);
 }
 
 void SetKeepItemSlideDelay(s32 frames) {
-    struct Console *manager;
-    struct KeepState *buttons;
+    struct Console *console;
+    struct KeepState *keep;
 
-    manager = gConsole;
-    buttons = &manager->mKeep;
-    if (manager->mKeep.mEnabled) {
-        buttons->mSubItemSlide.mDelayFrameCount = (s64) frames;
-        buttons->mMainItemSlide.mDelayFrameCount = frames;
+    console = gConsole;
+    keep = &console->mKeep;
+    if (console->mKeep.mEnabled) {
+        keep->mSubItemSlide.mDelayFrameCount = (s64) frames;
+        keep->mMainItemSlide.mDelayFrameCount = frames;
     }
 }
 
 BOOL SetKeepTouchEnabled(BOOL enabled) {
-    struct Console *manager;
-    struct KeepState *buttons;
+    struct Console *console;
+    struct KeepState *keep;
 
-    manager = gConsole;
-    buttons = &manager->mKeep;
-    if (manager->mKeep.mEnabled) {
-        buttons->mTouchEnabled = enabled;
+    console = gConsole;
+    keep = &console->mKeep;
+    if (console->mKeep.mEnabled) {
+        keep->mTouchEnabled = enabled;
     }
     return enabled;
 }
@@ -281,19 +276,19 @@ void RequestLiveTestScene(void) {
 
 void RequestKeyboardScene(s32 entryKind, s32 canCancel, void *text) {
     struct KeyboardSettings *request;
-    s32 keyboardType;
+    s32 sizeKind;
     s32 mode;
 
     request = &gConsole->mKeyboardSettings;
     request->mInitialText = text;
     request->mCanCancel = canCancel;
-    keyboardType = KEYBOARD_SIZE_LONG;
+    sizeKind = KEYBOARD_SIZE_LONG;
     if (entryKind <= 8) {
-        keyboardType = KEYBOARD_SIZE_SHORT;
+        sizeKind = KEYBOARD_SIZE_SHORT;
     } else if (entryKind <= 0xb) {
-        keyboardType = KEYBOARD_SIZE_MIDDLE;
+        sizeKind = KEYBOARD_SIZE_MIDDLE;
     }
-    SetKeyboardSizeKind(keyboardType);
+    SetKeyboardSizeKind(sizeKind);
     mode = gConsole->mMode;
     if (mode <= CONSOLE_MODE_KENNEL) {
         if (mode >= CONSOLE_MODE_SHOP_OR_HOTEL) {
@@ -335,30 +330,30 @@ void OpenDcCountTxt(void) {
 
 BOOL IsDcScriptCountCue(void) {
     BOOL cue;
-    struct Console *manager;
+    struct Console *console;
 
     cue = FALSE;
-    manager = gConsole;
-    if (manager->mMode != CONSOLE_MODE_DISC_DOG_OR_COMPE_END) {
+    console = gConsole;
+    if (console->mMode != CONSOLE_MODE_DISC_DOG_OR_COMPE_END) {
         return cue;
     }
-    if (manager->mScene == SCENE_SCRIPT) {
-        cue = GetScriptSceneWork(manager)->mScript.mCountCue;
+    if (console->mScene == SCENE_SCRIPT) {
+        cue = GetScriptSceneWork(console)->mScript.mCountCue;
     }
     return cue;
 }
 
 BOOL IsDcScriptResultCue(void) {
     BOOL cue;
-    struct Console *manager;
+    struct Console *console;
 
     cue = FALSE;
-    manager = gConsole;
-    if (manager->mMode != CONSOLE_MODE_DISC_DOG_OR_COMPE_END) {
+    console = gConsole;
+    if (console->mMode != CONSOLE_MODE_DISC_DOG_OR_COMPE_END) {
         return cue;
     }
-    if (manager->mScene == SCENE_SCRIPT) {
-        cue = GetScriptSceneWork(manager)->mScript.mResultCue;
+    if (console->mScene == SCENE_SCRIPT) {
+        cue = GetScriptSceneWork(console)->mScript.mResultCue;
     }
     return cue;
 }
@@ -367,7 +362,7 @@ enum DcCountTxtAnswer { DC_COUNT_TXT_CLOSED, DC_COUNT_TXT_OPEN };
 
 BOOL IsDcCountTxtOpen(void) {
     enum DcCountTxtAnswer result;
-    result = 0;
+    result = DC_COUNT_TXT_CLOSED;
     if ((enum DcCountTxtAnswer) gConsole->mMode != CONSOLE_MODE_DISC_DOG_OR_COMPE_END) {
         return result;
     }
@@ -375,18 +370,18 @@ BOOL IsDcCountTxtOpen(void) {
 }
 
 void ShowDcPoints(s32 grade, s32 points) {
-    struct Console *manager;
-    struct PointNotice *windowArgs;
+    struct Console *console;
+    struct PointNotice *notice;
 
     if (gConsole->mMode != CONSOLE_MODE_DISC_DOG_OR_COMPE_END) {
         return;
     }
     RequestPanel(PANEL_ID_DC_POINT);
-    manager = gConsole;
-    windowArgs = &manager->mPanel.mDcPointNotice;
-    manager->mPanel.mDcPointNotice.mKind = grade;
-    windowArgs->mPoints = points;
-    windowArgs->mTimer = 0x5a;
+    console = gConsole;
+    notice = &console->mPanel.mDcPointNotice;
+    console->mPanel.mDcPointNotice.mKind = grade;
+    notice->mPoints = points;
+    notice->mTimer = 0x5a;
     GetScriptSceneWork(gConsole)->mDcPoints = points;
 }
 
@@ -417,15 +412,15 @@ void OpenDcEndWindow(s32 place) {
 
 BOOL IsAgScriptCountCue(void) {
     BOOL cue;
-    struct Console *manager;
+    struct Console *console;
 
     cue = FALSE;
-    manager = gConsole;
-    if (manager->mMode != CONSOLE_MODE_AGILITY) {
+    console = gConsole;
+    if (console->mMode != CONSOLE_MODE_AGILITY) {
         return cue;
     }
-    if (manager->mScene == SCENE_SCRIPT) {
-        cue = GetScriptSceneWork(manager)->mScript.mCountCue;
+    if (console->mScene == SCENE_SCRIPT) {
+        cue = GetScriptSceneWork(console)->mScript.mCountCue;
     }
     return cue;
 }
@@ -488,15 +483,15 @@ void OpenDogShowPoint(void) {
 
 BOOL IsDogShowScriptCountCue(void) {
     BOOL cue;
-    struct Console *manager;
+    struct Console *console;
 
     cue = FALSE;
-    manager = gConsole;
-    if (manager->mMode != CONSOLE_MODE_DOG_SHOW) {
+    console = gConsole;
+    if (console->mMode != CONSOLE_MODE_DOG_SHOW) {
         return cue;
     }
-    if (manager->mScene == SCENE_SCRIPT) {
-        cue = GetScriptSceneWork(manager)->mScript.mCountCue;
+    if (console->mScene == SCENE_SCRIPT) {
+        cue = GetScriptSceneWork(console)->mScript.mCountCue;
     }
     return cue;
 }
@@ -509,11 +504,8 @@ void OpenDogShowCountNumber(void) {
 }
 
 void StartDogShowListRound(struct DogShowTrickList *tricks, s32 count) {
-    struct Console *manager;
-    s32 kind;
-    struct ScriptData *kindState;
-    struct PanelState *windows;
-    struct DogShowPointText *roundParams;
+    struct PanelState *panel;
+    struct DogShowPointText *pointText;
 
     if (gConsole->mMode == CONSOLE_MODE_DOG_SHOW && gPanel->mPanelId != PANEL_ID_DS_POINT) {
         RequestPanel(PANEL_ID_DS_POINT);
@@ -521,28 +513,20 @@ void StartDogShowListRound(struct DogShowTrickList *tricks, s32 count) {
     gConsole->mScriptData.mState = DS_SCRIPT_STATE_LIST_START;
     SetDogShowListCount(count);
     RequestPanel(PANEL_ID_DS_POINT);
-    manager = gConsole;
-    if (manager->mScene == SCENE_SCRIPT) {
-        manager->mScriptData.mRoundKind = 1;
-        kind = manager->mScriptData.mRoundKind;
-        kindState = &manager->mScriptData;
-        if (kind != 4) {
-            kindState->mLastRoundKind = kind;
-        }
-    }
+    SetScriptRoundKind_inline(1);
     PlayDogShowRoundMusic();
-    windows = gPanel;
-    windows->mDogShowPointText.mUnk_00 = TRUE;
-    roundParams = &windows->mDogShowPointText;
-    roundParams->mTrick = tricks->mTricks[0];
-    roundParams->mFirstListTrick = tricks->mTricks[0];
-    roundParams->mSecondListTrick = tricks->mTricks[1];
-    roundParams->mThirdListTrick = tricks->mTricks[2];
-    roundParams->mTrickCount = count;
+    panel = gPanel;
+    panel->mDogShowPointText.mUnk_00 = TRUE;
+    pointText = &panel->mDogShowPointText;
+    pointText->mTrick = tricks->mTricks[0];
+    pointText->mFirstListTrick = tricks->mTricks[0];
+    pointText->mSecondListTrick = tricks->mTricks[1];
+    pointText->mThirdListTrick = tricks->mTricks[2];
+    pointText->mTrickCount = count;
     if (count == 2) {
-        roundParams->mText = GetConsoleMessage(0, 0, 0x1af4, 0);
+        pointText->mText = GetConsoleMessage(0, 0, 0x1af4, 0);
     } else {
-        roundParams->mText = GetConsoleMessage(0, 0, 0x1af5, 0);
+        pointText->mText = GetConsoleMessage(0, 0, 0x1af5, 0);
     }
-    roundParams->mTextRequested = TRUE;
+    pointText->mTextRequested = TRUE;
 }

@@ -9,7 +9,7 @@ struct WalkMeetModeWork {
     /* 4 */ u16 mState;
     /* 6 */ u16 mStateFrames;
     /* 8 */ u8 pad_08[0x4];
-    /* c */ s32 mDone;
+    /* c */ BOOL mDone;
 };
 
 struct NetItemModeWork {
@@ -17,7 +17,7 @@ struct NetItemModeWork {
     /* 04 */ u16 mState;
     /* 06 */ u16 mStateFrames;
     /* 08 */ u8 pad_08[0x4];
-    /* 0c */ s32 mDone;
+    /* 0c */ BOOL mDone;
     /* 10 */ u8 pad_10[0xc];
     /* 1c */ struct NetFieldArgs *mArgs;
 };

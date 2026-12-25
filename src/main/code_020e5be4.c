@@ -10,6 +10,7 @@
 #include "main/code_020df848.h"
 #include "main/code_020e11cc.h"
 #include "main/code_020e67e4.h"
+#include "main/code_020e7324.h"
 #include "main/code_020e9868.h"
 #include "main/code_020f8f04.h"
 #include "ov004/code_0215a0a0_ov004.h"
@@ -25,15 +26,8 @@ u16 gEmptyWalkReturnText[2] = {0, 0};
 
 // Gives the three other entrants a random name and a score by class, highest first.
 void SetDogShowEntrants(struct CompeFieldArgs *args, s32 dogClass) {
-    s32 otherSeed;
     s16 gap;
-    s32 leaderSeed;
     s16 i;
-    s32 seedFive;
-    s32 seedFour;
-    s32 seedThree;
-    s32 seedTwo;
-    s32 seedOne;
     s16 score;
     struct CompeEntrant *entrant;
     s32 seed;
@@ -44,29 +38,19 @@ void SetDogShowEntrants(struct CompeFieldArgs *args, s32 dogClass) {
     score = 0;
     switch (dogClass) {
         case 1:
-            seedOne = seed * 0x10dcd + 1;
-            seed = seedOne;
-            score = (u16) ((u32) ((u16) seedOne * 0x33) >> 0x10) + 0x352;
+            score = GetRandomBelow_inline(&seed, 0x33) + 0x352;
             break;
         case 2:
-            seedTwo = seed * 0x10dcd + 1;
-            seed = seedTwo;
-            score = (u16) ((u32) ((u16) seedTwo * 0x33) >> 0x10) + 0x352;
+            score = GetRandomBelow_inline(&seed, 0x33) + 0x352;
             break;
         case 3:
-            seedThree = seed * 0x10dcd + 1;
-            seed = seedThree;
-            score = (u16) ((u32) ((u16) seedThree * 0x33) >> 0x10) + 0x352;
+            score = GetRandomBelow_inline(&seed, 0x33) + 0x352;
             break;
         case 4:
-            seedFour = seed * 0x10dcd + 1;
-            seed = seedFour;
-            score = (u16) ((u32) ((u16) seedFour * 0x29) >> 0x10) + 0x384;
+            score = GetRandomBelow_inline(&seed, 0x29) + 0x384;
             break;
         case 5:
-            seedFive = seed * 0x10dcd + 1;
-            seed = seedFive;
-            score = (u16) ((u32) ((u16) seedFive * 0x15) >> 0x10) + 0x3b6;
+            score = GetRandomBelow_inline(&seed, 0x15) + 0x3b6;
             break;
     }
     entrant = args->mEntrants;
@@ -76,13 +60,9 @@ void SetDogShowEntrants(struct CompeFieldArgs *args, s32 dogClass) {
             entrant->mScore = score;
             entrant->mNpcDogIndex = nameIds[i];
             if (entrant->mPlace == 1) {
-                leaderSeed = seed * 0x10dcd + 1;
-                seed = leaderSeed;
-                gap = (u16) ((u32) ((u16) leaderSeed * 3) >> 0x10) * 0xa + 0x1e;
+                gap = GetRandomBelow_inline(&seed, 3) * 0xa + 0x1e;
             } else {
-                otherSeed = seed * 0x10dcd + 1;
-                seed = otherSeed;
-                gap = (u16) ((u32) ((u16) otherSeed * 3) >> 0x10) * 0xa + 0x1e;
+                gap = GetRandomBelow_inline(&seed, 3) * 0xa + 0x1e;
             }
             score -= gap;
         }
@@ -90,20 +70,19 @@ void SetDogShowEntrants(struct CompeFieldArgs *args, s32 dogClass) {
     }
 }
 
-static inline void ResetDogShowFreeTricks_inline(struct DogShowFreeTrick *finds) {
+static inline void ResetDogShowFreeTricks_inline(struct DogShowFreeTrick *tricks) {
     s16 i;
 
     for (i = 0; i < 3; i++) {
-        finds->mTrickId = 0;
-        finds->mTrickVariant = 0;
-        finds->mValue = 0;
-        finds++;
+        tricks->mTrickId = 0;
+        tricks->mTrickVariant = 0;
+        tricks->mValue = 0;
+        tricks++;
     }
 }
 
 void *CreateDogShowModeWork(void *heap, s32 dogClass, struct CompeFieldArgs *args) {
     struct DogShowModeWork *work;
-    struct CompeFieldArgs *entrantArgs;
     s16 i;
     s16 judge;
     s16 round;
@@ -115,9 +94,8 @@ void *CreateDogShowModeWork(void *heap, s32 dogClass, struct CompeFieldArgs *arg
     work->mTimer = 0;
     work->mStartTimer = 0xb4;
     work->mRanking = args;
-    entrantArgs = work->mRanking;
-    if (entrantArgs != NULL) {
-        SetDogShowEntrants(entrantArgs, dogClass);
+    if (work->mRanking != NULL) {
+        SetDogShowEntrants(work->mRanking, dogClass);
     }
     work->mRoundIndex = 0;
     work->mMatchCount = 0;
@@ -143,23 +121,20 @@ void *CreateDogShowModeWork(void *heap, s32 dogClass, struct CompeFieldArgs *arg
 }
 
 void StartAgilityRun(void) {
-    s32 soundId;
+    s32 musicId;
 
     RequestFieldState(gFieldControl, FIELD_STATE_AGILITY_RUN);
     StartFieldLeave(gFieldControl, FIELD_LEAVE_NONE);
-    soundId = GetAgLevelSoundId();
-    if (soundId >= 0) {
-        PlayMusicEx(soundId, 0x7f, 0);
+    musicId = GetAgLevelSoundId();
+    if (musicId >= 0) {
+        PlayMusicEx(musicId, 0x7f, 0);
     }
     OpenAgPoint();
     gFieldControl->mCourseFrames = 0;
 }
 
 void UpdateAgilityWaitFieldState(struct FieldControl *control) {
-    s32 phase;
-
-    phase = control->mStep;
-    switch (phase) {
+    switch (control->mStep) {
         case FIELD_STEP_ENTER:
             TryFinishFieldEnter(control);
             return;
@@ -175,10 +150,7 @@ void UpdateAgilityWaitFieldState(struct FieldControl *control) {
 }
 
 void UpdateAgilityEndFieldState(struct FieldControl *control) {
-    s32 phase;
-
-    phase = control->mStep;
-    switch (phase) {
+    switch (control->mStep) {
         case FIELD_STEP_ENTER:
             TryFinishFieldEnter(control);
             return;
@@ -202,16 +174,12 @@ void UpdateAgilityRunCourse(struct FieldControl *control) {
     s32 obstacleCount;
     s32 obstacleIndex;
     s32 frames;
-    struct FieldControl *fieldControl;
-    struct FieldControl *inputControl;
 
     if (gConsole->mKeepPressDone == KEEP_PRESS_BACK) {
         RequestFieldState(control, FIELD_STATE_LEAVE_CONFIRM);
         StartFieldLeave(control, FIELD_LEAVE_NONE);
-        fieldControl = gFieldControl;
-        fieldControl->mFlags &= ~FIELD_FLAG_TOUCH;
-        inputControl = gFieldControl;
-        inputControl->mFlags &= ~FIELD_FLAG_HEARING;
+        gFieldControl->mFlags &= ~FIELD_FLAG_TOUCH;
+        gFieldControl->mFlags &= ~FIELD_FLAG_HEARING;
         return;
     }
     courseEvent = GetAgilityObstacleResult();
@@ -240,9 +208,8 @@ void UpdateAgilityRunCourse(struct FieldControl *control) {
             }
         }
         if (control->mCourseResult == AGILITY_END_NONE) {
-            frames = control->mCourseFrames;
-            if (frames >= 0) {
-                control->mCourseFrames = frames + 1;
+            if (control->mCourseFrames >= 0) {
+                control->mCourseFrames++;
                 if (control->mCourseFrames >= 0x1770) {
                     control->mCourseResult = AGILITY_END_TIME_OUT;
                     PlayAreaSound(AREA_SOUND_TIME_UP);
@@ -259,15 +226,8 @@ void UpdateAgilityRunCourse(struct FieldControl *control) {
 }
 
 void UpdateAgilityRunFieldState(struct FieldControl *control) {
-    s32 phase;
-    s32 step;
-    struct FieldControl *fieldControl;
-    struct FieldControl *inputControl;
-    struct FieldControl *startControl;
-    struct FieldControl *endControl;
 
-    phase = control->mStep;
-    switch (phase) {
+    switch (control->mStep) {
         case FIELD_STEP_ENTER:
             if (!TryFinishFieldEnter(control)) {
                 return;
@@ -280,18 +240,15 @@ void UpdateAgilityRunFieldState(struct FieldControl *control) {
             }
             return;
         case FIELD_STEP_MAIN:
-            step = control->mRunStep;
-            switch (step) {
+            switch (control->mRunStep) {
                 default:
                     return;
                 case 0:
                     if (control->mLeaveTimer == FIELD_TIMER_EXPIRED) {
                         RequestFieldState(control, FIELD_STATE_LEAVE_CONFIRM);
                         StartFieldLeave(control, FIELD_LEAVE_NONE);
-                        fieldControl = gFieldControl;
-                        fieldControl->mFlags &= ~FIELD_FLAG_TOUCH;
-                        inputControl = gFieldControl;
-                        inputControl->mFlags &= ~FIELD_FLAG_HEARING;
+                        gFieldControl->mFlags &= ~FIELD_FLAG_TOUCH;
+                        gFieldControl->mFlags &= ~FIELD_FLAG_HEARING;
                         return;
                     }
                     UpdateAgilityRunCourse(control);
@@ -304,10 +261,8 @@ void UpdateAgilityRunFieldState(struct FieldControl *control) {
                     if (control->mLeaveTimer == FIELD_TIMER_ARMED) {
                         control->mLeaveTimer = 0x8ca0;
                     }
-                    startControl = gFieldControl;
-                    startControl->mFlags |= FIELD_FLAG_TOUCH;
-                    endControl = gFieldControl;
-                    endControl->mFlags |= FIELD_FLAG_HEARING;
+                    gFieldControl->mFlags |= FIELD_FLAG_TOUCH;
+                    gFieldControl->mFlags |= FIELD_FLAG_HEARING;
                     return;
             }
             break;
@@ -327,7 +282,7 @@ void UpdateAgilityRunFieldState(struct FieldControl *control) {
 u16 *GetWalkReturnMessageInsert(s32 tag, s32 variant) {
     u16 *text;
     void *dog;
-    struct DogObject *trickDog;
+    struct DogObject *sexDog;
 
     text = gEmptyWalkReturnText;
     switch (tag) {
@@ -337,9 +292,9 @@ u16 *GetWalkReturnMessageInsert(s32 tag, s32 variant) {
             }
             break;
         case 0x30005:
-            trickDog = GetDogObject(gFieldSetup->mDogIndex);
-            if (trickDog != NULL) {
-                text = GetDogSexWord(GetDogSex(trickDog), variant);
+            sexDog = GetDogObject(gFieldSetup->mDogIndex);
+            if (sexDog != NULL) {
+                text = GetDogSexWord(GetDogSex(sexDog), variant);
             }
             break;
     }
@@ -378,12 +333,9 @@ void UpdateWalkRouteFieldState(struct FieldControl *control) {
 }
 
 void UpdateWalkRouteConfirmFieldState(struct FieldControl *control) {
-    s32 phase;
     struct MessageWindow *window;
-    s32 choice;
 
-    phase = control->mStep;
-    switch (phase) {
+    switch (control->mStep) {
         case FIELD_STEP_ENTER:
             TryFinishFieldEnter(control);
             return;
@@ -392,8 +344,7 @@ void UpdateWalkRouteConfirmFieldState(struct FieldControl *control) {
             if (!window->mIsClosed) {
                 return;
             }
-            choice = window->mChoice;
-            switch (choice) {
+            switch (window->mChoice) {
                 default:
                     return;
                 case MESSAGE_CHOICE_FIRST:
@@ -459,23 +410,16 @@ BOOL TryLeaveWalkMap(struct FieldControl *control) {
 }
 
 void UpdateWalkMapFieldState(struct FieldControl *control) {
-    s32 phase;
-    struct FieldControl *fieldControl;
-    struct FieldControl *inputControl;
-    s32 step;
     s16 roadItemId;
 
-    phase = control->mStep;
-    switch (phase) {
+    switch (control->mStep) {
         case FIELD_STEP_ENTER:
             if (!TryFinishFieldEnter(control)) {
                 return;
             }
             SetWalkDogAction82();
-            fieldControl = gFieldControl;
-            fieldControl->mFlags |= FIELD_FLAG_TOUCH;
-            inputControl = gFieldControl;
-            inputControl->mFlags |= FIELD_FLAG_HEARING;
+            gFieldControl->mFlags |= FIELD_FLAG_TOUCH;
+            gFieldControl->mFlags |= FIELD_FLAG_HEARING;
             return;
         case FIELD_STEP_MAIN:
             if (TryStartNewItem(control)) {
@@ -484,8 +428,7 @@ void UpdateWalkMapFieldState(struct FieldControl *control) {
             if (TryLeaveWalkMap(control)) {
                 return;
             }
-            step = control->mRunStep;
-            switch (step) {
+            switch (control->mRunStep) {
                 default:
                     return;
                 case 0:

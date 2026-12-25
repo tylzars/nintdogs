@@ -41,22 +41,16 @@ void InitNumberDisplay(struct NumberDisplay *display, s32 layer, s32 glyphEntry,
 
 void SetNumberDisplayValue(struct NumberDisplay *display, u32 value) {
     s32 position;
-    s32 digitCount;
     u32 divisor;
     s16 shift;
-    s32 unused;
     u32 quotient;
     BOOL visible;
     u16 digit;
-    BOOL hideZeros;
     s32 j;
 
-    digitCount = display->mDigitCount;
     shift = 0;
-    position = 0;
     divisor = 1;
-    unused = 0;
-    while (position < digitCount) {
+    for (position = 0; position < display->mDigitCount; position++) {
         quotient = value / divisor;
         visible = TRUE;
         digit = quotient % 0xa;
@@ -67,15 +61,11 @@ void SetNumberDisplayValue(struct NumberDisplay *display, u32 value) {
         SetCellImage(display->mLayer, (u16) (display->mFirstEntry + position), display->mDigitCells[digit]);
         SetCellVisible(display->mLayer, (u16) (display->mFirstEntry + position), visible);
         divisor *= 0xa;
-        position++;
-        digitCount = display->mDigitCount;
     }
-    hideZeros = display->mHideLeadingZeros;
-    if (!hideZeros) {
+    if (!display->mHideLeadingZeros) {
         return;
     }
-    j = 0;
-    for (; j < digitCount; j++, digitCount = display->mDigitCount) {
+    for (j = 0; j < display->mDigitCount; j++) {
         SetCellOffset(display->mLayer, (u16) (display->mFirstEntry + j), shift, 0);
     }
 }
@@ -98,11 +88,9 @@ void SetSubBg2BlendLevel(s32 level) {
 void NopFieldMode8005Work(void) {}
 
 void UpdateFieldMode8005Work(struct FieldMode8005Work *work) {
-    s32 state;
     BOOL finished;
 
-    state = work->mState;
-    switch (state) {
+    switch (work->mState) {
         default:
             return;
         case 0:
@@ -125,7 +113,7 @@ void UpdateFieldMode8005Work(struct FieldMode8005Work *work) {
             }
             if (finished) {
                 work->mState = 1;
-                work->mDone = 1;
+                work->mDone = TRUE;
             }
             return;
     }
@@ -145,37 +133,37 @@ struct FieldMode8005Work *CreateFieldMode8005Work(NNSFndHeapHandle heap) {
 }
 
 s32 RunScanStopScreen(void) {
-    s32 running;
+    BOOL running;
     NNSFndHeapHandle heap;
-    struct DisplaySettings *object;
-    struct DebugMonitorParams config;
-    struct DisplaySettingsDesc setup;
+    struct DisplaySettings *display;
+    struct DebugMonitorParams monitorParams;
+    struct DisplaySettingsDesc displayDesc;
 
-    running = 1;
+    running = TRUE;
     heap = GetHeap(GetCurrentHeapCall());
-    config.mGroupId = 0xff;
-    config.mUnk_02 = 0;
-    CreateDebugMonitor(heap, &config);
+    monitorParams.mGroupId = 0xff;
+    monitorParams.mUnk_02 = 0;
+    CreateDebugMonitor(heap, &monitorParams);
     NopInitDebugMonitorCallbacks(heap, 4);
     SetDebugMonitorCallback(0, NopDebugMonitorCallback);
-    SetDebugMonitorCallback(running, MeasureHeapUsage);
+    SetDebugMonitorCallback(1, MeasureHeapUsage);
     SetDebugMonitorCallback(2, MeasureVramUsage);
-    InitDisplaySettingsDesc(&setup);
-    setup.mMainDisplayMask = DISPLAY_LAYER_BG0;
-    setup.mDispMode = 1;
-    setup.mMainBgMode = 0;
-    setup.mBg0As = 0;
-    setup.mBankForBG = VRAM_BANK_A | VRAM_BANK_B | VRAM_BANK_C | VRAM_BANK_D;
-    setup.mBankForOBJ = VRAM_BANK_E | VRAM_BANK_F | VRAM_BANK_G;
-    object = CreateDisplaySettings(heap, &setup);
-    SetBg0Record(&object->mMainBgRecords, 1, 0, 0, 1, 5, 1, 0);
-    InitDisplayFromSettings(object);
+    InitDisplaySettingsDesc(&displayDesc);
+    displayDesc.mMainDisplayMask = DISPLAY_LAYER_BG0;
+    displayDesc.mDispMode = 1;
+    displayDesc.mMainBgMode = 0;
+    displayDesc.mBg0As = 0;
+    displayDesc.mBankForBG = VRAM_BANK_A | VRAM_BANK_B | VRAM_BANK_C | VRAM_BANK_D;
+    displayDesc.mBankForOBJ = VRAM_BANK_E | VRAM_BANK_F | VRAM_BANK_G;
+    display = CreateDisplaySettings(heap, &displayDesc);
+    SetBg0Record(&display->mMainBgRecords, 1, 0, 0, 1, 5, 1, 0);
+    InitDisplayFromSettings(display);
     WaitIrqAndTurnOnDisplays();
     StopPictoChatScan();
-    while (running != 0) {
+    while (running) {
         PrepareDisplayFrame();
         if (IsPictoChatScanStopped()) {
-            running = 0;
+            running = FALSE;
         }
         FinishDisplayFrame();
         RecordFrameTimes();
@@ -185,32 +173,29 @@ s32 RunScanStopScreen(void) {
     return 0;
 }
 
-void UpdateDogInfoFieldState(struct FieldControl *field) {
-    s32 phase;
-
-    phase = field->mStep;
-    switch (phase) {
+void UpdateDogInfoFieldState(struct FieldControl *control) {
+    switch (control->mStep) {
         case FIELD_STEP_ENTER:
             if (gConsole->mScene != SCENE_DOG_INFO) {
                 return;
             }
-            TryFinishFieldEnter(field);
+            TryFinishFieldEnter(control);
             return;
         case FIELD_STEP_MAIN:
-            if (TryLeaveIdleField(field)) {
+            if (TryLeaveIdleField(control)) {
                 return;
             }
             if (gConsole->mSavedDogInfoChoice != -1) {
                 return;
             }
-            RequestFieldState(field, FIELD_STATE_HOME);
-            StartFieldLeave(field, FIELD_LEAVE_NONE);
+            RequestFieldState(control, FIELD_STATE_HOME);
+            StartFieldLeave(control, FIELD_LEAVE_NONE);
             return;
         case FIELD_STEP_CHANGE_STATE:
             if (!IsSubBrightnessFadeFaded()) {
                 return;
             }
-            EnterNextFieldState(field);
+            EnterNextFieldState(control);
             return;
         case FIELD_STEP_END_FIELD:
         case FIELD_STEP_DOG_REACT:
@@ -219,19 +204,16 @@ void UpdateDogInfoFieldState(struct FieldControl *field) {
     }
 }
 
-void UpdateDogShowFieldState(struct FieldControl *field) {
-    s32 phase;
-
-    phase = field->mStep;
-    switch (phase) {
+void UpdateDogShowFieldState(struct FieldControl *control) {
+    switch (control->mStep) {
         case FIELD_STEP_ENTER:
-            TryFinishFieldEnter(field);
+            TryFinishFieldEnter(control);
             return;
         case FIELD_STEP_CHANGE_STATE:
-            if (!IsFieldLeaveDone(field)) {
+            if (!IsFieldLeaveDone(control)) {
                 return;
             }
-            EnterNextFieldState(field);
+            EnterNextFieldState(control);
             return;
         case FIELD_STEP_MAIN:
         default:
@@ -239,19 +221,16 @@ void UpdateDogShowFieldState(struct FieldControl *field) {
     }
 }
 
-void UpdateNoMainFieldState32(struct FieldControl *field) {
-    s32 phase;
-
-    phase = field->mStep;
-    switch (phase) {
+void UpdateNoMainFieldState32(struct FieldControl *control) {
+    switch (control->mStep) {
         case FIELD_STEP_ENTER:
-            TryFinishFieldEnter(field);
+            TryFinishFieldEnter(control);
             return;
         case FIELD_STEP_CHANGE_STATE:
-            if (!IsFieldLeaveDone(field)) {
+            if (!IsFieldLeaveDone(control)) {
                 return;
             }
-            EnterNextFieldState(field);
+            EnterNextFieldState(control);
             return;
         case FIELD_STEP_MAIN:
         case FIELD_STEP_END_FIELD:
@@ -261,19 +240,16 @@ void UpdateNoMainFieldState32(struct FieldControl *field) {
     }
 }
 
-void UpdateNoMainFieldState31(struct FieldControl *field) {
-    s32 phase;
-
-    phase = field->mStep;
-    switch (phase) {
+void UpdateNoMainFieldState31(struct FieldControl *control) {
+    switch (control->mStep) {
         case FIELD_STEP_ENTER:
-            TryFinishFieldEnter(field);
+            TryFinishFieldEnter(control);
             return;
         case FIELD_STEP_CHANGE_STATE:
-            if (!IsFieldLeaveDone(field)) {
+            if (!IsFieldLeaveDone(control)) {
                 return;
             }
-            EnterNextFieldState(field);
+            EnterNextFieldState(control);
             return;
         case FIELD_STEP_MAIN:
         case FIELD_STEP_END_FIELD:
@@ -286,10 +262,7 @@ void UpdateNoMainFieldState31(struct FieldControl *field) {
 void NopFieldMode11Work(void) {}
 
 void UpdateFieldMode11Work(struct FieldModeWork *work) {
-    s32 state;
-
-    state = work->mState;
-    switch (state) {
+    switch (work->mState) {
         default:
             return;
         case FIELD_WORK_STATE_START:
@@ -321,13 +294,11 @@ struct FieldModeWork *CreateFieldMode11Work(NNSFndHeapHandle heap) {
 
 u16 *GetFieldTagText(s32 tag, s32 which) {
     u16 *text;
-    u32 tagValue;
     struct DogObject *dog;
-    struct Trick *entry;
+    struct Trick *trick;
 
     text = gEmptyFieldTagText;
-    tagValue = tag;
-    switch (tagValue) {
+    switch ((u32) tag) {
         case 0x30000:
             text = GetOwnerName();
             break;
@@ -336,9 +307,9 @@ u16 *GetFieldTagText(s32 tag, s32 which) {
                 which != 0 ? GetKeyboardText() : GetDogSaveData(GetDogObject(gFieldControl->mTutorialDogIndex))->mName;
             break;
         case 0x3000d:
-            entry = &(GetDogSaveData(GetDogObject(gFieldControl->mTutorialDogIndex)))
+            trick = &(GetDogSaveData(GetDogObject(gFieldControl->mTutorialDogIndex)))
                          ->mTricks[gFieldControl->mTutorialTrickIndex];
-            text = entry->mName;
+            text = trick->mName;
             break;
         case 0x30005:
             dog = GetDogObject(gFieldControl->mTutorialDogIndex);
@@ -352,42 +323,42 @@ u16 *GetFieldTagText(s32 tag, s32 which) {
 
 // Picks the next tutorial step and dog by stage and dog states; TRUE when one starts
 BOOL TryStartTutorial(struct FieldControl *control) {
-    s32 started;
+    BOOL started;
     s32 stage;
     void *firstDog;
-    u32 dogState;
+    u32 progress;
     s32 timer;
     s32 newDog;
     s16 i;
     void *dog;
-    s32 stateTwoDog;
+    s32 resumeDog;
     s16 j;
     void *otherDog;
 
-    started = 0;
+    started = FALSE;
     stage = GetTutorialStage();
     if (gFieldSetup->mMode != FIELD_MODE_HOME) {
         return started;
     }
     if (stage < 1) {
-        firstDog = GetDogObject(started);
-        dogState = GetDogSettleProgress(firstDog);
-        if (dogState == DOG_SETTLE_STAGE_NONE) {
+        firstDog = GetDogObject(0);
+        progress = GetDogSettleProgress(firstDog);
+        if (progress == DOG_SETTLE_STAGE_NONE) {
             control->mTutorialStep = TUTORIAL_STEP_HOME_START;
             control->mTutorialEventKind = TUTORIAL_EVENT_NONE;
             control->mTutorialDogIndex = 0;
             RequestFieldState(control, FIELD_STATE_TUTORIAL);
-            StartFieldLeave(control, started);
-            started = 1;
-        } else if (dogState == 2) {
+            StartFieldLeave(control, FIELD_LEAVE_NONE);
+            started = TRUE;
+        } else if (progress == 2) {
             control->mTutorialStep = TUTORIAL_STEP_NAMING_START;
             control->mTutorialEventKind = TUTORIAL_EVENT_NAMING;
             control->mTutorialDogIndex = 0;
             control->mStep = FIELD_STEP_END_FIELD;
             control->mStateFrames = 0;
             control->mExitCode = FIELD_EXIT_EVENT_DOG;
-            started = 1;
-        } else if (dogState >= 3 && dogState <= 4) {
+            started = TRUE;
+        } else if (progress >= 3 && progress <= 4) {
             timer = control->mTutorialTimer;
             if (timer > 0) {
                 control->mTutorialTimer = timer - 1;
@@ -399,18 +370,18 @@ BOOL TryStartTutorial(struct FieldControl *control) {
                 control->mStep = FIELD_STEP_END_FIELD;
                 control->mStateFrames = 0;
                 control->mExitCode = FIELD_EXIT_EVENT_DOG;
-                started = 1;
+                started = TRUE;
                 SetDogSettleProgress(firstDog, 2);
                 ClearDogTrickSlot(firstDog, 0);
                 SetDogSavePending(firstDog);
-            } else if (dogState == 4) {
+            } else if (progress == 4) {
                 control->mTutorialStep = TUTORIAL_STEP_TRICK_LESSON_START;
                 control->mTutorialEventKind = TUTORIAL_EVENT_TRICK_LESSON;
                 control->mTutorialDogIndex = 0;
                 control->mStep = FIELD_STEP_END_FIELD;
                 control->mStateFrames = 0;
                 control->mExitCode = FIELD_EXIT_EVENT_DOG;
-                started = 1;
+                started = TRUE;
             }
         }
     } else {
@@ -429,29 +400,29 @@ BOOL TryStartTutorial(struct FieldControl *control) {
             control->mTutorialStep = TUTORIAL_STEP_HOME_START;
             control->mTutorialEventKind = TUTORIAL_EVENT_NONE;
             control->mTutorialDogIndex = newDog;
-            started = 1;
+            started = TRUE;
             RequestFieldState(control, FIELD_STATE_TUTORIAL);
             StartFieldLeave(control, FIELD_LEAVE_NONE);
         } else {
-            stateTwoDog = -1;
+            resumeDog = -1;
             for (j = 0; j < 3; j++) {
                 otherDog = GetDogObject(j);
                 if (otherDog != NULL) {
                     GetDogSaveData(otherDog);
                     if (GetDogSettleProgress(otherDog) == 2) {
-                        stateTwoDog = j;
+                        resumeDog = j;
                         break;
                     }
                 }
             }
-            if (stateTwoDog >= 0) {
+            if (resumeDog >= 0) {
                 control->mTutorialStep = TUTORIAL_STEP_NAMING_START;
                 control->mTutorialEventKind = TUTORIAL_EVENT_NAMING;
-                control->mTutorialDogIndex = stateTwoDog;
+                control->mTutorialDogIndex = resumeDog;
                 control->mStep = FIELD_STEP_END_FIELD;
                 control->mStateFrames = 0;
                 control->mExitCode = FIELD_EXIT_EVENT_DOG;
-                started = 1;
+                started = TRUE;
             }
         }
     }
@@ -459,52 +430,52 @@ BOOL TryStartTutorial(struct FieldControl *control) {
 }
 
 void AddStarterItems(void) {
-    struct DogSaveData *record;
-    struct ItemKey entry;
+    struct DogSaveData *dogData;
+    struct ItemKey item;
 
-    record = GetDogSaveData(GetDogObject(gFieldControl->mTutorialDogIndex));
-    entry.mKind = 0;
-    entry.mItemId = ITEM_KIND_RECORD_WHITE;
-    AddItem(&entry, 1);
-    entry.mKind = 0;
-    entry.mItemId = ITEM_KIND_VIDEO_1;
-    AddItem(&entry, 1);
-    entry.mKind = 0;
-    entry.mItemId = ITEM_KIND_VIDEO_2;
-    AddItem(&entry, 1);
-    entry.mKind = 0;
-    entry.mItemId = ITEM_KIND_VIDEO_3;
-    AddItem(&entry, 1);
-    entry.mKind = 0;
-    entry.mItemId = ITEM_KIND_VIDEO_4;
-    AddItem(&entry, 1);
-    entry.mKind = 0;
-    entry.mItemId = ITEM_KIND_VIDEO_5;
-    AddItem(&entry, 1);
-    entry.mKind = 0;
-    entry.mItemId = ITEM_KIND_VIDEO_6;
-    AddItem(&entry, 1);
-    entry.mKind = 0;
-    entry.mItemId = ITEM_KIND_WATER;
-    AddItem(&entry, 1);
-    entry.mKind = 0;
-    entry.mItemId = ITEM_KIND_FOOD_A;
-    AddItem(&entry, 1);
-    entry.mKind = 0;
-    entry.mItemId = ITEM_KIND_TENNIS_BALL;
-    AddItem(&entry, 1);
-    switch (record->mSex) {
+    dogData = GetDogSaveData(GetDogObject(gFieldControl->mTutorialDogIndex));
+    item.mKind = 0;
+    item.mItemId = ITEM_KIND_RECORD_WHITE;
+    AddItem(&item, 1);
+    item.mKind = 0;
+    item.mItemId = ITEM_KIND_VIDEO_1;
+    AddItem(&item, 1);
+    item.mKind = 0;
+    item.mItemId = ITEM_KIND_VIDEO_2;
+    AddItem(&item, 1);
+    item.mKind = 0;
+    item.mItemId = ITEM_KIND_VIDEO_3;
+    AddItem(&item, 1);
+    item.mKind = 0;
+    item.mItemId = ITEM_KIND_VIDEO_4;
+    AddItem(&item, 1);
+    item.mKind = 0;
+    item.mItemId = ITEM_KIND_VIDEO_5;
+    AddItem(&item, 1);
+    item.mKind = 0;
+    item.mItemId = ITEM_KIND_VIDEO_6;
+    AddItem(&item, 1);
+    item.mKind = 0;
+    item.mItemId = ITEM_KIND_WATER;
+    AddItem(&item, 1);
+    item.mKind = 0;
+    item.mItemId = ITEM_KIND_FOOD_A;
+    AddItem(&item, 1);
+    item.mKind = 0;
+    item.mItemId = ITEM_KIND_TENNIS_BALL;
+    AddItem(&item, 1);
+    switch (dogData->mSex) {
         case 1:
-            entry.mKind = 1;
-            entry.mItemId = ACCESSORY_ID_COLLER_F;
+            item.mKind = 1;
+            item.mItemId = ACCESSORY_ID_COLLER_F;
             break;
         default:
-            entry.mKind = 1;
-            entry.mItemId = ACCESSORY_ID_COLLER_E;
+            item.mKind = 1;
+            item.mItemId = ACCESSORY_ID_COLLER_E;
             break;
     }
-    AddItem(&entry, 1);
-    entry.mKind = 0;
-    entry.mItemId = ITEM_KIND_BUBBLE;
-    AddItem(&entry, 1);
+    AddItem(&item, 1);
+    item.mKind = 0;
+    item.mItemId = ITEM_KIND_BUBBLE;
+    AddItem(&item, 1);
 }

@@ -18,37 +18,32 @@
 
 // Runs the new puppy tutorial: naming the dog and teaching it its first trick.
 void UpdateTutorialStep(struct FieldControl *control) {
-    s32 tutorialStep;
     s32 frames;
     s32 trainResult;
     s32 laterResult;
     void *dog;
-    s32 outcome;
     u16 *text;
     s32 unusable;
     struct MessageWindow *window;
-    s32 choice;
     void *namedDog;
     struct DogSaveData *dogData;
     s32 savedIndex;
-    u16 trick;
-    s32 dogSlot;
+    u16 savedTrick;
+    s32 savedDogSlot;
     s32 waitFrames;
     struct DogObject *signalDog;
     struct DogObject *timeoutDog;
     struct DogObject *waitDog;
-    struct FieldControl *fieldControl;
-    s32 seen;
+    s32 performed;
     void *actionDog;
-    s32 action;
-    s32 sub;
+    s32 trickId;
+    s32 trickVariant;
     struct DogObject *retryDog;
     void *trainedDog;
-    u16 voiceTrick;
-    s32 voiceSlot;
+    u16 lessonTrick;
+    s32 lessonDogSlot;
 
-    tutorialStep = control->mTutorialStep;
-    switch (tutorialStep) {
+    switch (control->mTutorialStep) {
         case TUTORIAL_STEP_HOME_START:
             if (!gMessageWindow->mIsClosed) {
                 return;
@@ -148,8 +143,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             }
             dog = GetDogObject(control->mTutorialDogIndex);
             GetDogSaveData(dog);
-            outcome = control->mLessonResult;
-            switch (outcome) {
+            switch (control->mLessonResult) {
                 case 2:
                     control->mTutorialStep = TUTORIAL_STEP_NAMING_START_LESSON;
                     OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc35, NULL, GetFieldTagText, NULL);
@@ -228,8 +222,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             if (!window->mIsClosed) {
                 return;
             }
-            choice = window->mChoice;
-            switch (choice) {
+            switch (window->mChoice) {
                 default:
                     return;
                 case MESSAGE_CHOICE_FIRST:
@@ -261,10 +254,10 @@ void UpdateTutorialStep(struct FieldControl *control) {
             WriteSaveEntryFooter(SAVE_BLOCK_REGISTRY, 0, 0);
             StartSaveQueue();
             QueueSaveEntry(SAVE_BLOCK_REGISTRY, 0, 0, 1);
-            dogSlot = (u16) gFieldControl->mTutorialDogIndex;
-            QueueSaveEntry(SAVE_BLOCK_DOG, dogSlot, 0, 1);
-            for (trick = 0; trick < 0x14; trick++) {
-                QueueSaveEntry(SAVE_BLOCK_SOUND_COL, dogSlot, trick, 1);
+            savedDogSlot = (u16) gFieldControl->mTutorialDogIndex;
+            QueueSaveEntry(SAVE_BLOCK_DOG, savedDogSlot, 0, 1);
+            for (savedTrick = 0; savedTrick < 0x14; savedTrick++) {
+                QueueSaveEntry(SAVE_BLOCK_SOUND_COL, savedDogSlot, savedTrick, 1);
             }
             WaitSaveQueue();
             CloseMessageWindow();
@@ -411,8 +404,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             if (!gMessageWindow->mIsClosed) {
                 return;
             }
-            fieldControl = gFieldControl;
-            fieldControl->mFlags &= ~FIELD_FLAG_TOUCH;
+            gFieldControl->mFlags &= ~FIELD_FLAG_TOUCH;
             RequestFieldState(control, FIELD_STATE_TUTORIAL_PRACTICE);
             StartFieldLeave(control, FIELD_LEAVE_WIPE);
             control->mTutorialStep = TUTORIAL_STEP_VOICE_PRACTICE;
@@ -420,20 +412,20 @@ void UpdateTutorialStep(struct FieldControl *control) {
             EnableTrickVoice();
             return;
         case TUTORIAL_STEP_VOICE_PRACTICE:
-            seen = 0;
+            performed = 0;
             control->mStateFrames++;
             actionDog = GetDogObject(gFieldControl->mTutorialDogIndex);
-            action = GetDogTrickId(actionDog);
-            sub = GetDogTrickVariant(actionDog);
-            if (action != 0 && LookupActionTrick(action, sub)->mShowTrickCode == 1 &&
+            trickId = GetDogTrickId(actionDog);
+            trickVariant = GetDogTrickVariant(actionDog);
+            if (trickId != 0 && LookupActionTrick(trickId, trickVariant)->mShowTrickCode == 1 &&
                 (u32) GetDogTrickHeldFrames(actionDog) > 0x3c) {
                 RequestFieldState(control, FIELD_STATE_TUTORIAL);
                 StartFieldLeave(control, FIELD_LEAVE_WIPE);
                 control->mTutorialStep = TUTORIAL_STEP_VOICE_SUCCESS;
-                control->mStateFrames = seen;
-                seen = 1;
+                control->mStateFrames = performed;
+                performed = 1;
             }
-            if (seen == 0 && control->mStateFrames >= 0xe10) {
+            if (performed == 0 && control->mStateFrames >= 0xe10) {
                 RequestFieldState(control, FIELD_STATE_TUTORIAL);
                 StartFieldLeave(control, FIELD_LEAVE_WIPE);
                 control->mTutorialStep = TUTORIAL_STEP_VOICE_TIMEOUT;
@@ -480,10 +472,10 @@ void UpdateTutorialStep(struct FieldControl *control) {
             WriteSaveEntryFooter(SAVE_BLOCK_REGISTRY, 0, 0);
             StartSaveQueue();
             QueueSaveEntry(SAVE_BLOCK_REGISTRY, 0, 0, 1);
-            voiceSlot = (u16) gFieldControl->mTutorialDogIndex;
-            QueueSaveEntry(SAVE_BLOCK_DOG, voiceSlot, 0, 1);
-            for (voiceTrick = 0; voiceTrick < 0x14; voiceTrick++) {
-                QueueSaveEntry(SAVE_BLOCK_SOUND_COL, voiceSlot, voiceTrick, 1);
+            lessonDogSlot = (u16) gFieldControl->mTutorialDogIndex;
+            QueueSaveEntry(SAVE_BLOCK_DOG, lessonDogSlot, 0, 1);
+            for (lessonTrick = 0; lessonTrick < 0x14; lessonTrick++) {
+                QueueSaveEntry(SAVE_BLOCK_SOUND_COL, lessonDogSlot, lessonTrick, 1);
             }
             WaitSaveQueue();
             CloseMessageWindow();

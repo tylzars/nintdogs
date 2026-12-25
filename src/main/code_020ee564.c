@@ -14,25 +14,23 @@ enum TrickButtonAnswer { TRICK_BUTTON_REFUSED, TRICK_BUTTON_ALLOWED };
 
 BOOL IsKeepTrickButtonAllowed(void) {
     struct Console *console;
-    s32 kind;
-    enum TrickButtonAnswer zero;
+    s32 mode;
+    enum TrickButtonAnswer refused;
 
     console = gConsole;
-    zero = (enum TrickButtonAnswer)(0);
-    if (console->mKeep.mTrickButtonBlocked != 0) {
-        return zero;
+    refused = (enum TrickButtonAnswer)(0);
+    if (console->mKeep.mTrickButtonBlocked) {
+        return refused;
     }
-    kind = console->mMode;
-    if (kind != CONSOLE_MODE_DEFAULT && kind != CONSOLE_MODE_PARK_OR_NET_PLAY) {
+    mode = console->mMode;
+    if (mode != CONSOLE_MODE_DEFAULT && mode != CONSOLE_MODE_PARK_OR_NET_PLAY) {
         return FALSE;
     }
     return TRUE;
 }
 
-struct Console *CreateConsole(s32 kind, NNSFndHeapHandle heap) {
+struct Console *CreateConsole(s32 mode, NNSFndHeapHandle heap) {
     struct Console *console;
-    s32 kindSwitch;
-    s32 kindForScene;
     struct Console *first;
     struct Console *second;
     struct Console *third;
@@ -43,11 +41,10 @@ struct Console *CreateConsole(s32 kind, NNSFndHeapHandle heap) {
     fill = 0;
     gConsole = console;
     MIi_CpuClear16(*(u16 *) &fill, console, 0x1116c);
-    console->mMode = kind;
+    console->mMode = mode;
     InitConsoleArchives(console, heap);
     InitConsole(console);
-    kindSwitch = console->mMode;
-    switch (kindSwitch) {
+    switch (console->mMode) {
         case CONSOLE_MODE_TRAINING:
         case CONSOLE_MODE_WALK:
             break;
@@ -89,8 +86,7 @@ struct Console *CreateConsole(s32 kind, NNSFndHeapHandle heap) {
         InitKeep(&gConsole->mKeep, TRUE);
     }
     SetDebugMonitorCallback(0xe, CountObjTextBoxTilesWrapper);
-    kindForScene = console->mMode;
-    switch (kindForScene) {
+    switch (console->mMode) {
         case CONSOLE_MODE_OPENING:
             first = gConsole;
             if (!first->mUpdateBlocked) {
@@ -135,7 +131,7 @@ void InitConsole(struct Console *console) {
 
     console->mState = CONSOLE_STATE_NONE;
     console->mUpdateBlocked = 0;
-    console->mNextScene = 0xffffffff;
+    console->mNextScene = SCENE_NO_REQUEST;
     console->mScene = SCENE_NONE;
     console->mHandlers = gConsoleSceneHandlers[0];
     console->mMainOamBuffer = NULL;
@@ -168,7 +164,7 @@ void InitConsole(struct Console *console) {
     state = gConsole;
     dateTime = &state->mClock;
     dateTime->mChanged = FALSE;
-    state->mClock.mNow.mDateHour.mYear = 0;
+    dateTime->mNow.mDateHour.mYear = 0;
     dateTime->mNow.mDateHour.mMonth = 0;
     dateTime->mNow.mDateHour.mDay = 0;
     dateTime->mNow.mDateHour.mHour = 0;
@@ -266,23 +262,23 @@ void ChangeConsoleScene(s32 sceneId) {
 }
 
 void UpdateConsoleSceneChange(void) {
-    s32 left;
+    s32 released;
     struct Console *console;
     struct Console *leaving;
     struct Console *state;
     s32 requested;
     struct Console *current;
 
-    left = 0;
+    released = 0;
     console = gConsole;
     if (console->mState == CONSOLE_STATE_LEAVE) {
         if (console->mLeaveDone) {
-            console->mLeaveDone = left;
-            gConsole->mState = left;
+            console->mLeaveDone = released;
+            gConsole->mState = released;
             leaving = gConsole;
-            left = 1;
+            released = 1;
             leaving->mPrevScene = leaving->mScene;
-            gConsole->mScene = left;
+            gConsole->mScene = released;
             ReleaseConsoleArchives();
         }
     }
@@ -291,7 +287,7 @@ void UpdateConsoleSceneChange(void) {
     if (requested == SCENE_NO_REQUEST) {
         return;
     }
-    if (state->mScene == SCENE_NONE || left != 0) {
+    if (state->mScene == SCENE_NONE || released != 0) {
         if (requested < 0) {
             return;
         }
@@ -316,19 +312,17 @@ void UpdateConsoleSceneChange(void) {
 void UpdateConsoleScene(void) {
     struct Console *console;
     struct Console *state;
-    s32 phase;
     struct Console *enterStart;
     struct Console *enter;
-    struct Console *runStart;
-    struct Console *run;
+    struct Console *mainStart;
+    struct Console *main;
     struct Console *leaveStart;
     struct Console *leave;
 
     console = gConsole;
     console->mHandlers->mUpdate(&console->mSceneWork);
     state = gConsole;
-    phase = state->mState;
-    switch (phase) {
+    switch (state->mState) {
         default:
             return;
         case CONSOLE_STATE_ENTER:
@@ -343,11 +337,11 @@ void UpdateConsoleScene(void) {
         case CONSOLE_STATE_MAIN:
             if (state->mSetupMainPending) {
                 state->mSetupMainPending = FALSE;
-                runStart = gConsole;
-                runStart->mHandlers->mSetupMain(&runStart->mSceneWork);
+                mainStart = gConsole;
+                mainStart->mHandlers->mSetupMain(&mainStart->mSceneWork);
             }
-            run = gConsole;
-            run->mHandlers->mUpdateMain(&run->mSceneWork);
+            main = gConsole;
+            main->mHandlers->mUpdateMain(&main->mSceneWork);
             return;
         case CONSOLE_STATE_LEAVE:
             if (state->mSetupLeavePending) {

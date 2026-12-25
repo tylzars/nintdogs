@@ -8,21 +8,14 @@
 
 void ScoreDogShowHoldRound(struct DogShowModeWork *work, s32 frames) {
     s16 judge;
-    s16 thirdHoldLeft;
-    s32 thirdMissCount;
-    s16 secondHoldLeft;
     s16 overtime;
     s16 holdLeft;
     s16 *points;
-    s32 zero;
     s16 allowance;
     struct DogShowJudge *judgePoints;
-    s32 scaledFrames;
 
-    scaledFrames = frames << 2;
     judgePoints = work->mJudges;
-    allowance = scaledFrames / 5;
-    zero = 0;
+    allowance = (frames << 2) / 5;
     for (judge = 0; judge < 3; judge++) {
         points = &judgePoints->mRoundPoints[work->mRoundIndex];
         switch (judge) {
@@ -47,24 +40,23 @@ void ScoreDogShowHoldRound(struct DogShowModeWork *work, s32 frames) {
                 if (work->mMatchCount == 0) {
                     *points -= 0xc8;
                 } else {
-                    secondHoldLeft = work->mHoldFrameCount - work->mHoldFrames;
-                    if (secondHoldLeft < 0) {
-                        secondHoldLeft = 0;
+                    holdLeft = work->mHoldFrameCount - work->mHoldFrames;
+                    if (holdLeft < 0) {
+                        holdLeft = 0;
                     }
-                    *points -= secondHoldLeft / 0x3c * 0x14;
+                    *points -= holdLeft / 0x3c * 0x14;
                 }
                 break;
             case 2:
-                thirdMissCount = work->mMissCount;
-                *points -= thirdMissCount / 2 * 0xa;
+                *points -= work->mMissCount / 2 * 0xa;
                 if (work->mMatchCount == 0) {
                     *points -= 0xc8;
                 } else {
-                    thirdHoldLeft = work->mHoldFrameCount - work->mHoldFrames;
-                    if (thirdHoldLeft < 0) {
-                        thirdHoldLeft = 0;
+                    holdLeft = work->mHoldFrameCount - work->mHoldFrames;
+                    if (holdLeft < 0) {
+                        holdLeft = 0;
                     }
-                    *points -= thirdHoldLeft / 0x78 * 0x14;
+                    *points -= holdLeft / 0x78 * 0x14;
                 }
                 break;
         }
@@ -79,19 +71,19 @@ void ScoreDogShowHoldRound(struct DogShowModeWork *work, s32 frames) {
 void ScoreDogShowFreeRound(struct DogShowModeWork *work) {
     s16 i;
     s16 missing;
-    struct DogShowFreeTrick *find;
+    struct DogShowFreeTrick *freeTrick;
     s16 judge;
     s16 total;
     s16 *points;
     struct DogShowJudge *judgePoints;
 
     total = 0;
-    find = work->mFreeTricks;
+    freeTrick = work->mFreeTricks;
     for (i = 0; i < 3; i++) {
-        if (find->mTrickId != 0) {
-            total += find->mValue;
+        if (freeTrick->mTrickId != 0) {
+            total += freeTrick->mValue;
         }
-        find++;
+        freeTrick++;
     }
     judgePoints = work->mJudges;
     for (judge = 0; judge < 3; judge++) {
@@ -132,32 +124,30 @@ void ScoreDogShowFreeRound(struct DogShowModeWork *work) {
 void UpdateDogShowRound(struct DogShowModeWork *work) {
     const struct RoundInfo *round;
     void *dog;
-    s32 action;
-    s32 sub;
+    s32 trickId;
+    s32 trickVariant;
     struct ActionTrick *trick;
-    s32 textVariant;
+    s32 slot;
     struct Trick *tricks;
     struct ActionTrick *lastTrick;
-    s32 roundType;
     s32 goalRoundType;
     BOOL finished;
-    s32 endRoundType;
 
     round = &gDogShowRounds[work->mRoundIndex];
     dog = GetDogObject(gFieldSetup->mDogIndex);
-    action = GetDogTrickId(dog);
-    sub = GetDogTrickVariant(dog);
-    trick = LookupActionTrick(action, sub);
-    if ((action != work->mLastTrickId || sub != work->mLastTrickVariant) && (u32) GetDogTrickHeldFrames(dog) > 1) {
+    trickId = GetDogTrickId(dog);
+    trickVariant = GetDogTrickVariant(dog);
+    trick = LookupActionTrick(trickId, trickVariant);
+    if ((trickId != work->mLastTrickId || trickVariant != work->mLastTrickVariant) &&
+        (u32) GetDogTrickHeldFrames(dog) > 1) {
         work->mHoldFrames = 0;
-        if (action != 0) {
-            textVariant = GetDogCommandedSlot(dog);
+        if (trickId != 0) {
+            slot = GetDogCommandedSlot(dog);
             tricks = GetDogSaveData(dog)->mTricks;
-            AddDogShowTrick(work, round->mKind, action, sub, tricks[(s16) textVariant].mName);
+            AddDogShowTrick(work, round->mKind, trickId, trickVariant, tricks[(s16) slot].mName);
         } else {
             lastTrick = LookupActionTrick(work->mLastTrickId, work->mLastTrickVariant & 0xff);
-            roundType = round->mKind;
-            switch (roundType) {
+            switch (round->mKind) {
                 case 0:
                     ClearDogShowRequests();
                     break;
@@ -168,8 +158,8 @@ void UpdateDogShowRound(struct DogShowModeWork *work) {
                     break;
             }
         }
-        work->mLastTrickId = action;
-        work->mLastTrickVariant = sub;
+        work->mLastTrickId = trickId;
+        work->mLastTrickVariant = trickVariant;
     } else if (trick->mShowTrickCode != work->mHoldTrick) {
         work->mHoldFrames = 0;
     } else {
@@ -198,8 +188,7 @@ void UpdateDogShowRound(struct DogShowModeWork *work) {
     if (finished) {
         RequestDogShowRoundDone();
     }
-    endRoundType = round->mKind;
-    switch (endRoundType) {
+    switch (round->mKind) {
         case 0:
             ScoreDogShowListRound(work, round->mFrameCount);
             break;

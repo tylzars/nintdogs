@@ -2,18 +2,15 @@
 #include "main/code_020ec1ec.h"
 #include "main/code_02102e30.h"
 
-s32 FormatDecimal(u32 value, u16 *text) {
-    u32 digit;
-    u32 quotientInput;
-    s32 written;
+static inline s32 CountDecimalDigits_inline(u32 value) {
     s32 digitCount;
-    u16 *end;
     s32 rest;
-    s32 loopCount;
+    s32 i;
+    u32 quotientInput;
 
     rest = value;
     digitCount = 1;
-    for (loopCount = 0; loopCount < 0xa; loopCount++) {
+    for (i = 0; i < 0xa; i++) {
         quotientInput = rest;
         rest = quotientInput / 0xa;
         if (rest == 0) {
@@ -21,35 +18,33 @@ s32 FormatDecimal(u32 value, u16 *text) {
         }
         digitCount++;
     }
+    return digitCount;
+}
+
+s32 FormatDecimal(u32 value, u16 *text) {
+    u32 digit;
+    s32 written;
+    s32 digitCount;
+    u16 *end;
+
+    digitCount = CountDecimalDigits_inline(value);
     for (written = 0; written < digitCount; written++) {
         digit = value % 0xa;
         value /= 0xa;
         end = &text[digitCount];
-        (end - written)[-1] = (u16) digit + 0x30;
+        (end - written)[-1] = (u16) digit + '0';
     }
     text[digitCount] = 0;
     return digitCount;
 }
 
 s32 FormatDecimalWithPoint(u32 value, u16 *out, s32 decimals) {
-    s32 rest;
     s32 written;
-    s32 loopCount;
     s32 digitCount;
     u32 remaining;
     s32 pos;
-    u32 quotientInput;
 
-    rest = value;
-    digitCount = 1;
-    for (loopCount = 0; loopCount < 0xa; loopCount++) {
-        quotientInput = rest;
-        rest = quotientInput / 0xa;
-        if (rest == 0) {
-            break;
-        }
-        digitCount++;
-    }
+    digitCount = CountDecimalDigits_inline(value);
     if (value == 0) {
         digitCount = decimals + 1;
     } else if (digitCount <= decimals) {
@@ -58,16 +53,16 @@ s32 FormatDecimalWithPoint(u32 value, u16 *out, s32 decimals) {
     pos = digitCount;
     for (written = 0; written < digitCount; written++) {
         remaining = value;
-        out[pos] = (u16) (value % 0xa) + 0x30;
+        out[pos] = (u16) (value % 0xa) + '0';
         value = remaining / 0xa;
         pos--;
         decimals--;
         if (decimals == 0) {
-            out[pos] = 0x2e;
+            out[pos] = '.';
             pos--;
             if (value == 0) {
                 written = digitCount;
-                out[pos] = 0x30;
+                out[pos] = '0';
             }
         }
     }

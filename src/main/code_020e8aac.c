@@ -10,7 +10,7 @@ struct NetPartnerData *gNetPartnerData;
 
 s32 RunNetPlay(struct DogSelectArgs *args) {
     struct NetPartnerData *partner;
-    enum { func_020e8aac_enum } itemField;
+    enum { ITEM_ADDRESS_NONE } itemAddress;
     s32 result;
     struct HeapCall task;
     struct NetFieldArgs netArgs;
@@ -18,9 +18,9 @@ s32 RunNetPlay(struct DogSelectArgs *args) {
     InitNetFieldArgs(&netArgs);
     partner = HeapAlloc(GetHeap(GetCurrentHeapCall()), 0x2610);
     ResetNetPartnerData(partner);
-    itemField = (s32) &partner->mItem;
+    itemAddress = (s32) &partner->mItem;
     partner->mItem.mKind = -1;
-    ((struct ItemKey *) itemField)->mItemId = -1;
+    ((struct ItemKey *) itemAddress)->mItemId = -1;
     gNetPartnerData = partner;
     if (HasGiftableItem()) {
         SetupNetItemField(args->mDogIndex);

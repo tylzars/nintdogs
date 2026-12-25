@@ -20,7 +20,7 @@ static inline void UpdateConsoleTouchMarker(void) {
     }
 }
 
-static inline void DrawConsoleLayer3Cells(struct Console *console) {
+static inline void DrawSubLayerCells_inline(struct Console *console, s32 layer) {
     struct CellLayer *part;
     struct CellLayer *layers;
     void *oam;
@@ -29,28 +29,12 @@ static inline void DrawConsoleLayer3Cells(struct Console *console) {
     struct Console *state;
 
     layers = console->mLayers;
-    part = &layers[3];
+    part = &layers[layer];
     oam = console->mSubOamBuffer;
     if (IsConsoleHeapRecorded() && (cells = part->mImages) != NULL && (layout = part->mCellLayout) != NULL) {
         state = gConsole;
-        DrawCellLayout(cells, layout, oam, &((u8(*)[0x800]) & state->mCellStates)[3], state->mObjCharOffsets[3] >> 7);
-    }
-}
-
-static inline void DrawConsoleLayer2Cells(struct Console *console) {
-    struct CellLayer *part;
-    struct CellLayer *layers;
-    void *oam;
-    void *cells;
-    struct CellLayout *layout;
-    struct Console *state;
-
-    layers = console->mLayers;
-    part = &layers[2];
-    oam = console->mSubOamBuffer;
-    if (IsConsoleHeapRecorded() && (cells = part->mImages) != NULL && (layout = part->mCellLayout) != NULL) {
-        state = gConsole;
-        DrawCellLayout(cells, layout, oam, &((u8(*)[0x800]) & state->mCellStates)[2], state->mObjCharOffsets[2] >> 7);
+        DrawCellLayout(cells, layout, oam, &((u8(*)[0x800]) & state->mCellStates)[layer],
+                       state->mObjCharOffsets[layer] >> 7);
     }
 }
 
@@ -58,7 +42,6 @@ static inline void QueueConsoleSubUploads(struct CellLayer *layers) {
     struct CellLayer *layer2;
     struct CellLayer *layer3;
     struct BgImage *layer2Bg;
-    s32 sceneId;
 
     layer2 = &layers[2];
     layer3 = &layers[3];
@@ -66,8 +49,7 @@ static inline void QueueConsoleSubUploads(struct CellLayer *layers) {
     if (layers[3].mTransferPending) {
         QueueSubKeepObjTransfer(layer3);
     }
-    sceneId = gConsole->mScene;
-    switch (sceneId) {
+    switch (gConsole->mScene) {
         case SCENE_ITEM_2D:
         case SCENE_OPENING:
         case SCENE_TRAINING_IDLE:
@@ -98,18 +80,18 @@ void UpdateConsoleSceneAndSubLayers(void) {
     }
     if (sceneId == SCENE_WALK_IDLE) {
         UpdateConsoleScene();
-        DrawConsoleLayer3Cells(gConsole);
+        DrawSubLayerCells_inline(gConsole, 3);
         QueueConsoleSubUploads(gConsole->mLayers);
     } else if (sceneId == SCENE_ITEM_2D || sceneId == SCENE_TRAINING_IDLE) {
         UpdateConsoleTouchMarker();
         UpdateConsoleScene();
-        DrawConsoleLayer3Cells(gConsole);
+        DrawSubLayerCells_inline(gConsole, 3);
         QueueConsoleSubUploads(gConsole->mLayers);
     } else {
         UpdateConsoleTouchMarker();
         UpdateConsoleScene();
-        DrawConsoleLayer3Cells(gConsole);
-        DrawConsoleLayer2Cells(gConsole);
+        DrawSubLayerCells_inline(gConsole, 3);
+        DrawSubLayerCells_inline(gConsole, 2);
         QueueConsoleSubUploads(gConsole->mLayers);
         layers = gConsole->mLayers;
         layer2 = &layers[2];
@@ -134,18 +116,18 @@ void UpdateConsoleTouchEnabled(void) {
     BOOL mainOnTop;
     s32 powCnt;
     BOOL mainOnBottom;
-    BOOL mainBlocked;
-    BOOL gate1;
-    BOOL gate2;
-    BOOL gate3;
-    BOOL notBlocked;
+    BOOL hasTrickDog;
+    BOOL fadesClear;
+    BOOL lessonRunning;
+    BOOL dogAway;
+    BOOL windowClear;
     BOOL allowed;
-    struct FieldControl *record;
+    struct FieldControl *fieldControl;
     s32 sceneId;
-    BOOL covered;
-    struct MessageWindow *box;
-    BOOL coveredSub;
-    struct MessageWindow *boxSub;
+    BOOL covers;
+    struct MessageWindow *window;
+    BOOL coversSub;
+    struct MessageWindow *subWindow;
     BOOL canTouch;
     BOOL subTouch;
     BOOL mainTouch;
@@ -164,50 +146,50 @@ void UpdateConsoleTouchEnabled(void) {
     }
     powCnt = reg_GX_POWCNT;
     mainOnBottom = (powCnt & 0x8000) >> 0xf == 0;
-    gate1 = AreBrightnessFadesClear();
-    notBlocked = TRUE;
-    mainBlocked = FALSE;
-    gate2 = FALSE;
-    gate3 = FALSE;
+    fadesClear = AreBrightnessFadesClear();
+    windowClear = TRUE;
+    hasTrickDog = FALSE;
+    lessonRunning = FALSE;
+    dogAway = FALSE;
     allowed = TRUE;
     if (gFieldWork != NULL) {
-        record = gFieldControl;
-        if (record->mStep != FIELD_STEP_MAIN && record->mState != FIELD_STATE_IDLE) {
+        fieldControl = gFieldControl;
+        if (fieldControl->mStep != FIELD_STEP_MAIN && fieldControl->mState != FIELD_STATE_IDLE) {
             allowed = FALSE;
         }
     }
     if (gDogManager != NULL) {
-        gate2 = FALSE;
+        lessonRunning = FALSE;
         sceneId = gConsole->mScene;
         if (sceneId == SCENE_HOME || sceneId == SCENE_HOME_CLOCK || sceneId == SCENE_ITEM_2D) {
-            gate2 = GetTrickLessonResult() != TRICK_LESSON_RESULT_NONE;
+            lessonRunning = GetTrickLessonResult() != TRICK_LESSON_RESULT_NONE;
         }
-        mainBlocked = GetTrickDogIndex() >= 0;
-        gate3 = IsBringingDogAway();
+        hasTrickDog = GetTrickDogIndex() >= 0;
+        dogAway = IsBringingDogAway();
     }
     if (mainOnTop) {
-        covered = FALSE;
-        box = gMessageWindow;
-        if (box->mState != MESSAGE_WINDOW_STATE_CLOSED && !box->mIsMainScreen) {
-            covered = TRUE;
+        covers = FALSE;
+        window = gMessageWindow;
+        if (window->mState != MESSAGE_WINDOW_STATE_CLOSED && !window->mIsMainScreen) {
+            covers = TRUE;
         }
-        if (covered) {
-            notBlocked = FALSE;
+        if (covers) {
+            windowClear = FALSE;
         }
     } else {
-        coveredSub = FALSE;
-        boxSub = gMessageWindow;
-        if (boxSub->mState != MESSAGE_WINDOW_STATE_CLOSED && boxSub->mIsMainScreen) {
-            coveredSub = TRUE;
+        coversSub = FALSE;
+        subWindow = gMessageWindow;
+        if (subWindow->mState != MESSAGE_WINDOW_STATE_CLOSED && subWindow->mIsMainScreen) {
+            coversSub = TRUE;
         }
-        if (coveredSub) {
-            notBlocked = FALSE;
+        if (coversSub) {
+            windowClear = FALSE;
         }
     }
-    canTouch = allowed != FALSE && gate1 && notBlocked && !gate2 && gate3 == FALSE;
-    subTouch = canTouch != FALSE && mainOnTop != FALSE;
+    canTouch = allowed && fadesClear && windowClear && !lessonRunning && !dogAway;
+    subTouch = canTouch && mainOnTop;
     gConsole->mSubTouchEnabled = subTouch;
-    mainTouch = canTouch != FALSE && mainOnBottom && mainBlocked == FALSE;
+    mainTouch = canTouch && mainOnBottom && !hasTrickDog;
     gConsole->mMainTouchEnabled = mainTouch;
 }
 
@@ -225,6 +207,7 @@ void UpdateConsole(void) {
     }
     console = gConsole;
     console->mLastTick = now;
+// Frames since the last update, in 12-bit fixed point
     console->mElapsedTime = TO_FIXED12((u32) (elapsed * 64000 / 0x82ea * 60000 / 1000000)) / 1000;
     if (gConsole->mUpdateBlocked != 0) {
         return;

@@ -11,16 +11,16 @@
 struct Console *gConsole;
 
 s32 UpdateConsoleAfterTransfer(void) {
-    s32 gate;
+    s32 blocked;
     s32 sceneId;
     enum { TRANSFER_MASK_NONE } mask;
 
     if (gConsole == NULL) {
         return (s32) &gConsole;
     }
-    gate = gConsole->mUpdateBlocked;
-    if (gate != 0) {
-        return gate;
+    blocked = gConsole->mUpdateBlocked;
+    if (blocked != 0) {
+        return blocked;
     }
     ProcessCircleWipeRequest(&gConsole->mTextBoxPool.mCircleWipe);
     sceneId = gConsole->mScene;
@@ -58,29 +58,29 @@ static inline BOOL IsDateTimeDifferent(struct DateTime *now, struct DateTime *be
 
 void UpdateConsoleDateTime(void) {
     struct Console *console;
-    struct ClockAndTouch *rtc;
+    struct ClockAndTouch *clock;
     struct DateTime *previous;
-    struct ClockState *dateTime;
+    struct ClockState *clockState;
     struct RTCDate *date;
     struct RTCTime *time;
 
     console = gConsole;
-    rtc = gClockAndTouch;
-    dateTime = &console->mClock;
-    date = &rtc->mDate;
-    time = &rtc->mTime;
-    previous = &dateTime->mPrev;
-    dateTime->mNow.mDateHour.mYear = date->mYear + 2000;
-    dateTime->mNow.mDateHour.mMonth = date->mMonth;
-    dateTime->mNow.mDateHour.mDay = date->mDay;
-    dateTime->mNow.mDateHour.mHour = time->mHour;
-    dateTime->mNow.mMinute = time->mMinute;
-    if (IsDateTimeDifferent(&dateTime->mNow, previous)) {
-        dateTime->mChanged = TRUE;
+    clock = gClockAndTouch;
+    clockState = &console->mClock;
+    date = &clock->mDate;
+    time = &clock->mTime;
+    previous = &clockState->mPrev;
+    clockState->mNow.mDateHour.mYear = date->mYear + 2000;
+    clockState->mNow.mDateHour.mMonth = date->mMonth;
+    clockState->mNow.mDateHour.mDay = date->mDay;
+    clockState->mNow.mDateHour.mHour = time->mHour;
+    clockState->mNow.mMinute = time->mMinute;
+    if (IsDateTimeDifferent(&clockState->mNow, previous)) {
+        clockState->mChanged = TRUE;
     } else {
-        dateTime->mChanged = FALSE;
+        clockState->mChanged = FALSE;
     }
-    *previous = dateTime->mNow;
+    *previous = clockState->mNow;
 }
 
 u16 *CopyConsoleMessage(s32 layer, s32 fileIndex, s32 messageId, s32 args) {
@@ -112,19 +112,19 @@ BOOL LoadConsoleSubBg(s32 archiveId, char *paletteName, char *charName, char *sc
     s32 slot;
     struct BgImage *layerBg;
     NNSG2dBinaryFileHeader *palette;
-    NNSG2dBinaryFileHeader *charFile;
+    NNSG2dBinaryFileHeader *charsFile;
     struct NNSG2dCharacterData *chars;
     s32 screenData;
     NNSG2dBinaryFileHeader *screenFiles[5];
 
     layerBg = &GetConsoleLayer_inline(2)->mBgImage;
     palette = FindConsoleFile(archiveId, paletteName);
-    charFile = FindConsoleFile(archiveId, charName);
+    charsFile = FindConsoleFile(archiveId, charName);
     screenFiles[0] = NULL;
     screenFiles[1] = FindConsoleFile(archiveId, screenName1);
     screenFiles[2] = FindConsoleFile(archiveId, screenName2);
     screenFiles[3] = NULL;
-    chars = LoadNcgrData(charFile);
+    chars = LoadNcgrData(charsFile);
     layerBg->mChars = chars->mRawData;
     layerBg->mCharSize = chars->mSzByte;
     layerBg->mPalette = LoadNclrData(palette)->mRawData;
@@ -143,7 +143,7 @@ BOOL LoadConsoleSubBg(s32 archiveId, char *paletteName, char *charName, char *sc
 
 BOOL LoadConsoleMainBg(s32 archiveId, char *paletteName, char *charName, char *screenName1, char *screenName2) {
     NNSG2dBinaryFileHeader *palette;
-    NNSG2dBinaryFileHeader *charFile;
+    NNSG2dBinaryFileHeader *charsFile;
     struct NNSG2dCharacterData *chars;
     s32 slot;
     struct BgImage *layerBg;
@@ -153,10 +153,10 @@ BOOL LoadConsoleMainBg(s32 archiveId, char *paletteName, char *charName, char *s
 
     layerBg = &gConsole->mLayers[0].mBgImage;
     palette = FindConsoleFile(archiveId, paletteName);
-    charFile = FindConsoleFile(archiveId, charName);
+    charsFile = FindConsoleFile(archiveId, charName);
     screenFiles[0] = FindConsoleFile(archiveId, screenName1);
     screenFiles[1] = FindConsoleFile(archiveId, screenName2);
-    chars = LoadNcgrData(charFile);
+    chars = LoadNcgrData(charsFile);
     layerBg->mChars = chars->mRawData;
     layerBg->mCharSize = chars->mSzByte;
     layerBg->mPalette = LoadNclrData(palette)->mRawData;

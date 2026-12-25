@@ -14,7 +14,7 @@ static inline s32 FindObjTextBoxIndex(s32 key) {
     struct BgTextBoxData *parts;
 
     found = -1;
-    box = &gTextBoxPool->mBoxes;
+    box = gTextBoxPool->mBoxes;
     for (i = 0; i < 0x18; i++) {
         parts = &box->mData;
         if (box->mUsed && box->mIsObj && parts->mKey == key) {
@@ -47,7 +47,7 @@ s32 FindOrCreateObjTextBox(s32 layer, NceData *cells, struct CellLayout *cellLay
 
     found = -1;
     pool = gTextBoxPool;
-    boxes = &pool->mBoxes;
+    boxes = pool->mBoxes;
     box = boxes;
     for (count = 0; count < 0x18; count++) {
         if (box->mLayer == layer && box->mIsObj && box->mData.mKey == cellEntry) {
@@ -57,7 +57,7 @@ s32 FindOrCreateObjTextBox(s32 layer, NceData *cells, struct CellLayout *cellLay
         box++;
     }
     if (found < 0) {
-        freeBox = &pool->mBoxes;
+        freeBox = pool->mBoxes;
         found = -1;
         for (count = 0; count < 0x18; count++) {
             if (!freeBox->mUsed) {
@@ -68,7 +68,7 @@ s32 FindOrCreateObjTextBox(s32 layer, NceData *cells, struct CellLayout *cellLay
         }
         InitObjTextBox(&boxes[found], cells, cellLayout, cellEntry, layer, vramBase);
         count = 0;
-        freeBox = &gTextBoxPool->mBoxes;
+        freeBox = gTextBoxPool->mBoxes;
         for (i = 0; i < 0x18; i++) {
             if (freeBox->mUsed && freeBox->mIsObj) {
                 count += freeBox->mObjData.mTileCount;
@@ -85,7 +85,7 @@ void SetObjTextBoxPalette(s32 layer, s32 boxIndex, s32 palette) {
     struct ObjTextBoxData *parts;
     struct ObjRecord *record;
 
-    boxes = &gTextBoxPool->mBoxes;
+    boxes = gTextBoxPool->mBoxes;
     if (palette < 0 || palette > 0xf) {
         return;
     }
@@ -114,7 +114,7 @@ void QueueObjTextBoxUploads(void) {
     struct BgTextBoxData *parts;
     s32 layer;
 
-    box = &gTextBoxPool->mBoxes;
+    box = gTextBoxPool->mBoxes;
     for (i = 0; i < 0x18; i++) {
         parts = &box->mData;
         if (box->mUsed && box->mIsObj && parts->mUploadPending) {
@@ -139,7 +139,7 @@ s32 CountObjTextBoxTiles(void) {
     struct TextBox *box;
 
     tiles = 0;
-    box = &gTextBoxPool->mBoxes;
+    box = gTextBoxPool->mBoxes;
     for (i = 0; i < 0x18; i++) {
         if (box->mUsed && box->mIsObj) {
             tiles += box->mObjData.mTileCount;
@@ -153,7 +153,7 @@ void PrintBgTextBoxChar(s32 layer, s32 boxIndex, s32 posX, s32 posY, u16 code, s
     struct TextBox *box;
     struct Font *font;
 
-    box = &(&gTextBoxPool->mBoxes)[boxIndex];
+    box = &gTextBoxPool->mBoxes[boxIndex];
     font = gFont;
     SetFallbackChar(font, 0xe011);
     DrawChar(font, &box->mData.mCanvas, posX, posY, code, color);
@@ -168,7 +168,7 @@ s32 CreateBgTextBox(s32 layer, s32 key, u16 *screenMap, u16 col, u16 row, u16 wi
     struct BgTextBoxData *parts;
 
     found = -1;
-    box = &gTextBoxPool->mBoxes;
+    box = gTextBoxPool->mBoxes;
     for (i = 0; i < 0x18; i++) {
         if (!box->mUsed) {
             box->mUsed = TRUE;
@@ -240,7 +240,7 @@ void FillBgTextBox(s32 layer, s32 boxIndex, s32 color) {
 
     nibble = color & 0xf;
     pool = gTextBoxPool;
-    box = &(&pool->mBoxes)[boxIndex];
+    box = &pool->mBoxes[boxIndex];
     parts = &box->mData;
     size = box->mCharSize;
     pattern = 0;
@@ -262,7 +262,7 @@ void QueueBgTextBoxUploads(void) {
     struct TextBox *box;
     struct BgTextBoxData *parts;
 
-    box = &gTextBoxPool->mBoxes;
+    box = gTextBoxPool->mBoxes;
     for (i = 0; i < 0x18; i++) {
         if (box->mUsed && !box->mIsObj) {
             parts = &box->mData;
@@ -288,7 +288,7 @@ void ClearTextBoxByKey(s32 layer, s32 key) {
 static inline void PrepareTextBoxPrint(s32 layer, s32 key, struct LayoutLabel *label, struct TextBox **outBoxes,
                                        struct TextAnchor *alignX, struct TextAnchor *alignY) {
     alignX->mPosition = 0;
-    *outBoxes = &gTextBoxPool->mBoxes;
+    *outBoxes = gTextBoxPool->mBoxes;
     alignX->mBlockAlign = label->mBlockAlignX;
     alignX->mLineAlign = label->mLineAlignX;
     alignY->mPosition = 0;

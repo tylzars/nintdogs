@@ -37,7 +37,7 @@ struct DogShowModeWork {
     /* 06 */ s16 mStateFrames;
     /* 08 */ s16 mStartTimer;
     /* 0a */ u8 pad_0a[0x2];
-    /* 0c */ s32 mDone;
+    /* 0c */ BOOL mDone;
     /* 10 */ void (*mUpdateCallback)();
     /* 14 */ u8 pad_14[0x8];
     /* 1c */ struct CompeFieldArgs *mRanking;

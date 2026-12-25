@@ -16,24 +16,24 @@
 
 s32 GetDogShowRoundKind(void) {
     s32 kind;
-    struct Console *manager;
+    struct Console *console;
 
     kind = 0;
-    manager = gConsole;
-    if (manager->mScene == SCENE_SCRIPT) {
-        kind = manager->mScriptData.mRoundKind;
+    console = gConsole;
+    if (console->mScene == SCENE_SCRIPT) {
+        kind = console->mScriptData.mRoundKind;
     }
     return kind;
 }
 
 s32 GetDogShowLastRoundKind(void) {
     s32 kind;
-    struct Console *manager;
+    struct Console *console;
 
     kind = 0;
-    manager = gConsole;
-    if (manager->mScene == SCENE_SCRIPT) {
-        kind = manager->mScriptData.mLastRoundKind;
+    console = gConsole;
+    if (console->mScene == SCENE_SCRIPT) {
+        kind = console->mScriptData.mLastRoundKind;
     }
     return kind;
 }
@@ -43,13 +43,13 @@ u16 gScriptSlideObjectIds[6] = {3, 4, 5, 6, 0xffff};
 void InitScriptSlide(struct ScriptScene *script) {
     u16 *nextId;
     struct SlidingCell *slide;
-    s32 clearCount;
+    s32 i;
     s32 count;
     struct SlidingCell *entry;
     s32 objectId;
 
     entry = &script->mSlidingCells;
-    for (clearCount = 0; clearCount < 0x14; clearCount++) {
+    for (i = 0; i < 0x14; i++) {
         entry->mCell = 0xffff;
         entry++;
     }
@@ -71,7 +71,6 @@ void InitScriptSlide(struct ScriptScene *script) {
 void UpdateDcScript(struct ScriptScene *script) {
     struct ScriptData *params;
     s32 line;
-    s32 lineCase;
 
     params = &script->mScriptData;
     if (!script->mScript.mFinished) {
@@ -88,8 +87,7 @@ void UpdateDcScript(struct ScriptScene *script) {
         StartScriptLine(script, SCRIPT_LINE_DC_END);
         return;
     }
-    lineCase = params->mLineId - 9;
-    switch (lineCase) {
+    switch (params->mLineId - 9) {
         case 0:
             if ((u16) gFieldWork->mModeWork->mTimer != 0) {
                 params->mLineId = SCRIPT_LINE_DC_WAIT_TIME_UP;
@@ -130,24 +128,23 @@ s32 GetDogShowListIndex(void) {
 }
 
 void SetDogShowListCount(s32 count) {
-    struct Console *manager;
+    struct Console *console;
     struct ScriptScene *script;
 
-    manager = gConsole;
-    script = GetScriptSceneWork(manager);
-    if (manager->mScene == SCENE_SCRIPT) {
+    console = gConsole;
+    script = GetScriptSceneWork(console);
+    if (console->mScene == SCENE_SCRIPT) {
         script->mListNumber = 1;
         script->mListCount = count;
     }
 }
 
 void UpdateDogShowScript(struct ScriptScene *script) {
-    struct PanelState *windows;
-    s32 endTimer;
-    s32 waitFrames;
+    struct PanelState *panel;
+    s32 judgeTimer;
+    s32 held;
     s32 endRoundKind;
-    s32 idleFrames;
-    s32 step;
+    s32 waited;
     struct DogShowTrickResultRequest *trickRequest;
     struct DogShowRoundDoneRequest *doneRequest;
     s32 roundKind;
@@ -170,40 +167,39 @@ void UpdateDogShowScript(struct ScriptScene *script) {
         }
     }
     doneRequest = &script->mRoundDoneRequest;
-    if (script->mRoundDoneRequest.mEnabled && (doneRequest->mTimer = doneRequest->mTimer - 1) <= 0) {
+    if (script->mRoundDoneRequest.mEnabled && --doneRequest->mTimer <= 0) {
         SetDogShowPointBg(3);
         doneRequest->mEnabled = FALSE;
     }
     trickRequest = &script->mTrickResultRequest;
-    if (script->mTrickResultRequest.mEnabled && (trickRequest->mTimer = trickRequest->mTimer - 1) <= 0) {
+    if (script->mTrickResultRequest.mEnabled && --trickRequest->mTimer <= 0) {
         ProcessDogShowTrickResult();
         trickRequest->mEnabled = FALSE;
     }
-    step = params->mState;
-    switch (step) {
+    switch (params->mState) {
         case DS_SCRIPT_STATE_IDLE:
-            idleFrames = script->mWaitFrames;
-            script->mWaitFrames = idleFrames + 1;
-            if (idleFrames < 0x12c) {
+            waited = script->mWaitFrames;
+            script->mWaitFrames = waited + 1;
+            if (waited < 0x12c) {
                 return;
             }
-            if (idleFrames < 0x258) {
+            if (waited < 0x258) {
                 StartScriptLine(script, SCRIPT_LINE_DS_IDLE_FIRST);
                 return;
             }
-            if (idleFrames < 0x384) {
+            if (waited < 0x384) {
                 StartScriptLine(script, SCRIPT_LINE_DS_IDLE_SECOND);
                 return;
             }
-            if (idleFrames < 0x4b0) {
+            if (waited < 0x4b0) {
                 StartScriptLine(script, SCRIPT_LINE_DS_IDLE_THIRD);
                 return;
             }
-            if (idleFrames < 0x5dc) {
+            if (waited < 0x5dc) {
                 StartScriptLine(script, SCRIPT_LINE_DS_IDLE_FOURTH);
                 return;
             }
-            if (idleFrames >= 0x708) {
+            if (waited >= 0x708) {
                 return;
             }
             StartScriptLine(script, SCRIPT_LINE_DS_IDLE_FIFTH);
@@ -303,23 +299,23 @@ void UpdateDogShowScript(struct ScriptScene *script) {
             params->mState = DS_SCRIPT_STATE_HOLDING;
             return;
         case DS_SCRIPT_STATE_HOLDING:
-            waitFrames = script->mHoldFrames;
-            script->mHoldFrames = waitFrames + 1;
-            if (waitFrames >= (u32) (gPanel->mDogShowPointText.mHoldSeconds * 0x3c)) {
+            held = script->mHoldFrames;
+            script->mHoldFrames = held + 1;
+            if (held >= (u32) (gPanel->mDogShowPointText.mHoldSeconds * 0x3c)) {
                 return;
             }
-            if (waitFrames < 0x136) {
+            if (held < 0x136) {
                 return;
             }
-            if (waitFrames < 0x262) {
+            if (held < 0x262) {
                 StartScriptLine(script, SCRIPT_LINE_DS_HOLDING_FIRST);
                 return;
             }
-            if (waitFrames < 0x38e) {
+            if (held < 0x38e) {
                 StartScriptLine(script, SCRIPT_LINE_DS_HOLDING_SECOND);
                 return;
             }
-            if (waitFrames >= 0x4ba) {
+            if (held >= 0x4ba) {
                 return;
             }
             StartScriptLine(script, SCRIPT_LINE_DS_HOLDING_THIRD);
@@ -370,20 +366,20 @@ void UpdateDogShowScript(struct ScriptScene *script) {
             ClosePanel();
             return;
         case DS_SCRIPT_STATE_FREE_JUDGE_WAIT:
-            endTimer = script->mJudgeTimer;
-            if (endTimer > 0) {
-                script->mJudgeTimer = endTimer - 1;
+            judgeTimer = script->mJudgeTimer;
+            if (judgeTimer > 0) {
+                script->mJudgeTimer = judgeTimer - 1;
                 return;
             }
             params->mState = DS_SCRIPT_STATE_FREE_JUDGE;
             OpenDogShowJudge();
             return;
         case DS_SCRIPT_STATE_FREE_JUDGE:
-            windows = gPanel;
-            if (windows->mPanelId != PANEL_ID_DS_JUDGE) {
+            panel = gPanel;
+            if (panel->mPanelId != PANEL_ID_DS_JUDGE) {
                 return;
             }
-            if (windows->mState != 3) {
+            if (panel->mState != 3) {
                 return;
             }
             StartScriptLine(script, SCRIPT_LINE_DS_FREE_JUDGE);
@@ -410,11 +406,11 @@ struct SceneHandlers gScriptScene = {0,
                                      UpdateScriptSceneLeave};
 
 void ClearScriptText(void) {
-    s32 canvas;
+    s32 boxIndex;
 
-    canvas = FindObjTextBox(0, 4);
-    FillObjTextBox(canvas, 0);
-    SetObjTextBoxPalette(0, canvas, 0xe);
+    boxIndex = FindObjTextBox(0, 4);
+    FillObjTextBox(boxIndex, 0);
+    SetObjTextBoxPalette(0, boxIndex, 0xe);
 }
 
 // Shows the script cell that fits the kind of talk sound.
@@ -436,44 +432,43 @@ void ShowScriptTalkKindCell(s32 soundKind) {
     }
 }
 
-void InitScriptScene(struct ScriptScene *state) {
-    struct Console *manager;
+void InitScriptScene(struct ScriptScene *script) {
+    struct Console *console;
     BOOL lineChanged;
     NNSG2dBinaryFileHeader *rectFile;
     NNSG2dBinaryFileHeader *layoutFile;
     void *cellFile;
     NNSG2dBinaryFileHeader *paletteFile;
     NceData *cellData;
-    s32 canvas;
-    BOOL reloadBg;
-    s32 objectShown;
+    s32 boxIndex;
+    BOOL newLine;
+    s32 talkKind;
     s32 i;
     struct ScriptData *params;
-    s32 line;
     volatile u16 zero;
     volatile u16 zero2;
 
-    manager = gConsole;
-    params = &state->mScriptData;
-    if (manager->mMode == CONSOLE_MODE_DOG_SHOW) {
-        manager->mObjCharOffsets[0] = 0x2000;
+    console = gConsole;
+    params = &script->mScriptData;
+    if (console->mMode == CONSOLE_MODE_DOG_SHOW) {
+        console->mObjCharOffsets[0] = 0x2000;
     }
     LoadConsoleArchive(CONSOLE_ARCHIVE_SCRIPT);
-    state->mSlideLevel = 0;
-    state->mTalkKind = 0;
-    state->mTimeUpBlocked = FALSE;
-    state->mThrowCount = 0;
-    state->mDcPoints = 0;
-    state->mWatchTimeLimit = FALSE;
-    state->mWaitFrames = 0;
-    state->mHoldFrames = 0;
-    state->mUnk_24c = 0;
-    state->mJudgeTimer = 0;
-    state->mTimeUpLineStarted = FALSE;
+    script->mSlideLevel = 0;
+    script->mTalkKind = 0;
+    script->mTimeUpBlocked = FALSE;
+    script->mThrowCount = 0;
+    script->mDcPoints = 0;
+    script->mWatchTimeLimit = FALSE;
+    script->mWaitFrames = 0;
+    script->mHoldFrames = 0;
+    script->mUnk_24c = 0;
+    script->mJudgeTimer = 0;
+    script->mTimeUpLineStarted = FALSE;
     zero = 0;
-    MIi_CpuClear16(zero, &state->mTrickResultRequest, 0x14);
+    MIi_CpuClear16(zero, &script->mTrickResultRequest, 0x14);
     zero2 = 0;
-    MIi_CpuClear16(zero2, &state->mRoundDoneRequest, 8);
+    MIi_CpuClear16(zero2, &script->mRoundDoneRequest, 8);
     lineChanged = FALSE;
     if (params->mLineId != params->mNextLineId) {
         lineChanged = TRUE;
@@ -493,23 +488,23 @@ void InitScriptScene(struct ScriptScene *state) {
     ResetTextBoxes();
     cellData = GetLayerNceData(2);
     FindOrCreateObjTextBox(0, cellData, GetLayerCellLayout(2), 4, 0);
-    canvas = FindObjTextBox(0, 4);
-    FillObjTextBox(canvas, 0);
-    SetObjTextBoxPalette(0, canvas, 0xe);
-    reloadBg = FALSE;
+    boxIndex = FindObjTextBox(0, 4);
+    FillObjTextBox(boxIndex, 0);
+    SetObjTextBoxPalette(0, boxIndex, 0xe);
+    newLine = FALSE;
     if (params->mLineId != params->mNextLineId) {
-        reloadBg = TRUE;
+        newLine = TRUE;
     }
-    if (reloadBg) {
+    if (newLine) {
         gConsole->mTextBoxPool.mSubBgSetupKind = 1;
         gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
         LoadConsoleSubBg(CONSOLE_ARCHIVE_SCRIPT, "/script.NCLR", "/bg_script.NCGR", "", "/bg_script.NSCR");
     }
-    objectShown = state->mTalkKind;
+    talkKind = script->mTalkKind;
     for (i = 0; i < 2; i++) {
         SetCellVisible(CELL_LAYER_SUB, (u16) (i + 5), FALSE);
     }
-    switch (objectShown) {
+    switch (talkKind) {
         case 1:
             SetCellVisible(CELL_LAYER_SUB, 5, TRUE);
             break;
@@ -517,9 +512,8 @@ void InitScriptScene(struct ScriptScene *state) {
             SetCellVisible(CELL_LAYER_SUB, 6, TRUE);
             break;
     }
-    InitScriptSlide(state);
-    line = params->mNextLineId;
-    switch (line) {
+    InitScriptSlide(script);
+    switch (params->mNextLineId) {
         case 4:
         case 5:
         case SCRIPT_LINE_DC_START:
@@ -544,8 +538,8 @@ void InitScriptScene(struct ScriptScene *state) {
             OpenDogShowPoint();
             break;
     }
-    InitScriptMessage(&state->mScript);
-    StartScriptLine(state, params->mNextLineId);
+    InitScriptMessage(&script->mScript);
+    StartScriptLine(script, params->mNextLineId);
     params->mNextLineId = SCRIPT_LINE_NONE;
     SetKeepBackButtonVisible(FALSE);
 }
@@ -566,7 +560,6 @@ void NopSetupScriptSceneMain(void) {}
 void UpdateScriptSceneMain(struct ScriptScene *script) {
     struct ScriptData *params;
     s32 line;
-    s32 mode;
 
     params = &script->mScriptData;
     line = params->mNextLineId;
@@ -575,8 +568,7 @@ void UpdateScriptSceneMain(struct ScriptScene *script) {
         params->mNextLineId = SCRIPT_LINE_NONE;
     }
     UpdateScriptMessage(&script->mScript);
-    mode = gConsole->mMode;
-    switch (mode) {
+    switch (gConsole->mMode) {
         case CONSOLE_MODE_DISC_DOG_OR_COMPE_END:
             UpdateDcScript(script);
             return;

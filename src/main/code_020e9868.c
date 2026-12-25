@@ -30,8 +30,7 @@ u16 *GetNewItemMessageInsert(s32 tag, s32 variant) {
     s32 dogIndex;
     u16 *text;
     void *dog;
-    struct DogObject *trickDog;
-    s32 kind;
+    struct DogObject *sexDog;
     struct ItemKey *item;
 
     dogIndex = 0;
@@ -57,9 +56,9 @@ u16 *GetNewItemMessageInsert(s32 tag, s32 variant) {
             } else if (variant == 1) {
                 dogIndex = gFieldSetup->mGuestDogIndex;
             }
-            trickDog = GetDogObject(dogIndex);
-            if (trickDog != NULL) {
-                text = GetDogSexWord(GetDogSex(trickDog), variant);
+            sexDog = GetDogObject(dogIndex);
+            if (sexDog != NULL) {
+                text = GetDogSexWord(GetDogSex(sexDog), variant);
             }
             break;
         case 0x30006:
@@ -73,8 +72,7 @@ u16 *GetNewItemMessageInsert(s32 tag, s32 variant) {
             break;
         case 0x30015:
             item = &gFieldControl->mNewItem;
-            kind = FindItem(item->mKind, item->mItemId)->mCategory;
-            switch (kind) {
+            switch (FindItem(item->mKind, item->mItemId)->mCategory) {
                 case ITEM_CATEGORY_TOY:
                     text = GetMessageTextById(gMessageFiles->mMessages[3], MESSAGE_ID_ITEM_CATEGORIES, 1);
                     break;
@@ -128,7 +126,7 @@ u16 *GetUnlockMessageInsert(s32 tag, s32 variant) {
     return text;
 }
 
-BOOL TryStartNewItem(void *control) {
+BOOL TryStartNewItem(struct FieldControl *control) {
     BOOL started;
     BOOL triggered;
     void *dog;
@@ -171,9 +169,6 @@ BOOL TryShowNewUnlock(struct FieldControl *control) {
     BOOL found;
     struct UnlockEntry *unlock;
     const struct ItemKey *unlockItem;
-    s32 kind;
-    s32 itemKind;
-    s32 otherItemKind;
 
     found = FALSE;
     if (gFieldSetup->mMode == FIELD_MODE_HOME) {
@@ -182,12 +177,10 @@ BOOL TryShowNewUnlock(struct FieldControl *control) {
             unlockItem = GetUnlockItem(unlock);
             control->mUnlockItem = (struct Unk020ea1a0 *) unlockItem;
             control->mUnlock = unlock;
-            kind = unlock->mSource;
-            switch (kind) {
+            switch (unlock->mSource) {
                 case 1:
                     if (FindFriendByUnlock(gFieldControl->mUnlock) != NULL) {
-                        itemKind = unlockItem->mKind;
-                        switch (itemKind) {
+                        switch (unlockItem->mKind) {
                             case 3:
                                 OpenMessageWindow(MESSAGE_FILE_MAIN, 0xd23, 0, GetUnlockMessageInsert, FALSE);
                                 break;
@@ -198,8 +191,7 @@ BOOL TryShowNewUnlock(struct FieldControl *control) {
                     }
                     break;
                 case 2:
-                    otherItemKind = unlockItem->mKind;
-                    switch (otherItemKind) {
+                    switch (unlockItem->mKind) {
                         case 3:
                             OpenMessageWindow(MESSAGE_FILE_MAIN, 0xd2b, 0, GetUnlockMessageInsert, FALSE);
                             break;
@@ -219,7 +211,6 @@ BOOL TryShowNewUnlock(struct FieldControl *control) {
 // Picks the next state from a learned trick, a dog, a Keep button or the home result.
 void RequestHomeNextState(struct FieldControl *control) {
     s32 keepPress;
-    s32 homeResult;
 
     if (control->mLearnedDogIndex >= 0) {
         RequestFieldState(control, FIELD_STATE_TRICK_LEARNED);
@@ -243,8 +234,7 @@ void RequestHomeNextState(struct FieldControl *control) {
         StartFieldLeave(control, FIELD_LEAVE_NONE);
         return;
     }
-    homeResult = GetHomeResult();
-    switch (homeResult) {
+    switch (GetHomeResult()) {
         case HOME_CHOICE_MAIN_MENU:
             RequestFieldState(control, FIELD_STATE_MAIN_MENU);
             StartFieldLeave(control, FIELD_LEAVE_NONE);
@@ -298,12 +288,10 @@ static inline BOOL UpdateHomeFieldState_inline(struct FieldControl *control) {
 }
 
 void UpdateHomeFieldState(struct FieldControl *control) {
-    s32 phase;
     BOOL handled;
     BOOL requested;
 
-    phase = control->mStep;
-    switch (phase) {
+    switch (control->mStep) {
         case FIELD_STEP_ENTER:
             if (!TryFinishFieldEnter(control)) {
                 return;
@@ -362,12 +350,9 @@ void UpdateHomeFieldState(struct FieldControl *control) {
 }
 
 void UpdateSaveConfirmFieldState(struct FieldControl *control) {
-    s32 phase;
     struct MessageWindow *window;
-    s32 choice;
 
-    phase = control->mStep;
-    switch (phase) {
+    switch (control->mStep) {
         case FIELD_STEP_ENTER:
             TryFinishFieldEnter(control);
             return;
@@ -376,8 +361,7 @@ void UpdateSaveConfirmFieldState(struct FieldControl *control) {
             if (!window->mIsClosed) {
                 return;
             }
-            choice = window->mChoice;
-            switch (choice) {
+            switch (window->mChoice) {
                 default:
                     return;
                 case MESSAGE_CHOICE_FIRST:
@@ -406,13 +390,10 @@ void UpdateSaveConfirmFieldState(struct FieldControl *control) {
 }
 
 void UpdateLeaveConfirmFieldState(struct FieldControl *control) {
-    s32 phase;
     struct MessageWindow *window;
     s32 promptKind;
-    s32 answer;
 
-    phase = control->mStep;
-    switch (phase) {
+    switch (control->mStep) {
         case FIELD_STEP_ENTER:
             TryFinishFieldEnter(control);
             return;
@@ -422,10 +403,9 @@ void UpdateLeaveConfirmFieldState(struct FieldControl *control) {
                 return;
             }
             promptKind = window->mPromptKind;
-            answer = promptKind == MESSAGE_WINDOW_PROMPT_TWO_CHOICES || promptKind == MESSAGE_WINDOW_PROMPT_ONE_CHOICE
-                         ? window->mChoice
-                         : 0;
-            switch (answer) {
+            switch (promptKind == MESSAGE_WINDOW_PROMPT_TWO_CHOICES || promptKind == MESSAGE_WINDOW_PROMPT_ONE_CHOICE
+                        ? window->mChoice
+                        : 0) {
                 default:
                     return;
                 case 0:
@@ -456,7 +436,6 @@ void UpdateLeaveConfirmFieldState(struct FieldControl *control) {
 void UpdateTitleFieldState(struct FieldControl *control) {
     s32 phase;
     BOOL skip;
-    s32 frames;
     s32 elapsed;
     BOOL ready;
     struct Console *console;
@@ -471,9 +450,8 @@ void UpdateTitleFieldState(struct FieldControl *control) {
             control->mStateFrames = 0;
             return;
         case FIELD_STEP_MAIN:
-            frames = control->mStateFrames;
-            if (frames < 0xbb8) {
-                control->mStateFrames = frames + 1;
+            if (control->mStateFrames < 0xbb8) {
+                control->mStateFrames++;
             }
             elapsed = control->mStateFrames;
             if (elapsed >= 0x78) {
