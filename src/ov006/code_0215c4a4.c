@@ -55,13 +55,13 @@ static inline s32 func_ov006_0215f7d8_inline4(struct Unk0203b934_108 *a0, struct
 }
 
 static inline void func_ov006_0215f7d8_inline5(Vec3 *a0, s32 a1) {
-    *(Vec3 *) &gDogManager->mUnk_80 = gDogManager->mUnk_8c = *a0;
+    gDogManager->mUnk_80 = gDogManager->mUnk_8c = *a0;
     gDogManager->mUnk_8c.y = a1;
 }
 
 static inline void func_ov006_0215f7d8_inline6(Vec3 *a0, s32 a1, s32 a2) {
-    *(Vec3 *) &gDogManager->mUnk_80 = gDogManager->mUnk_8c = *a0;
-    gDogManager->mUnk_84 = a1;
+    gDogManager->mUnk_80 = gDogManager->mUnk_8c = *a0;
+    gDogManager->mUnk_80.y = a1;
     gDogManager->mUnk_8c.y = a2;
 }
 
@@ -122,8 +122,8 @@ static inline void func_ov006_0215f7d8_inline13(void) {
     if (!v2) {
         return;
     }
-    v3 = (Vec3 *) &v1->mUnk_80;
-    v2->mUnk_20.x = v1->mUnk_80 + v2->mUnk_18->mHeader->mPositionOffset.x;
+    v3 = &v1->mUnk_80;
+    v2->mUnk_20.x = v1->mUnk_80.x + v2->mUnk_18->mHeader->mPositionOffset.x;
     v2->mUnk_20.y = v3->y + v2->mUnk_18->mHeader->mPositionOffset.y;
     v2->mUnk_20.z = v3->z + v2->mUnk_18->mHeader->mPositionOffset.z;
 }
@@ -205,7 +205,7 @@ void func_ov006_0215f7d8(void) {
             VEC_Subtract(&b52, &gDogManager->mUnk_74, &b52);
             b52.y -= 0x4000;
             func_01ff89d0(&b52);
-            func_01ff832c(0x8000, &b52, &gDogManager->mUnk_74, (Vec3 *) &gDogManager->mUnk_80);
+            func_01ff832c(0x8000, &b52, &gDogManager->mUnk_74, &gDogManager->mUnk_80);
             gDogManager->mUnk_8c = gDogManager->mUnk_74;
             gDogManager->mUnk_8c.y = 0;
         } else if (v2->mState == 0x4ee) {
@@ -230,8 +230,8 @@ void func_ov006_0215f7d8(void) {
                         if (func_02009f80(&b64, &b76, 0x2000, &b100, v6, v14->mUnk_18, v14->mUnk_14, v14->mUnk_1c, 1)) {
                             b100.y -= 0x1c00;
                         }
-                        VEC_Add(&b64, &b100, (Vec3 *) &gDogManager->mUnk_80);
-                        gDogManager->mUnk_8c = *(Vec3 *) &gDogManager->mUnk_80;
+                        VEC_Add(&b64, &b100, &gDogManager->mUnk_80);
+                        gDogManager->mUnk_8c = gDogManager->mUnk_80;
                     }
                 }
             }
@@ -242,7 +242,7 @@ void func_ov006_0215f7d8(void) {
             struct DogManager *v15 = gDogManager;
             if (!v15->mUnk_9c) {
                 v15->mUnk_9c =
-                    SPLManager_CreateEmitter(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x61, (Vec3 *) &v15->mUnk_80);
+                    SPLManager_CreateEmitter(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x61, &v15->mUnk_80);
             }
         }
         {

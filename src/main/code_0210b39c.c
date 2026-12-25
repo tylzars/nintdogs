@@ -221,17 +221,17 @@ void func_0210c568(struct ItemObject *a0) {
     }
 }
 
-void func_0210c558(struct Unk020ab798 *a0, struct Unk020ab798B *a1) {
+void func_0210c558(struct ItemObject *a0, Vec3 *a1) {
     func_020b182c(a0, a1, -2);
 }
 
-void func_0210c4f0(struct ItemObject *a0, struct Unk020b114c *a1, struct Unk020b114cB *a2) {
+void func_0210c4f0(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2) {
     struct Unk020c3b7c *v1;
-    struct Unk020c3b7cB *v2;
+    struct Unk0214a3d0 *v2;
 
     v1 = a0->mWork;
     v2 = v1->mUnk_00;
-    func_020b114c(a0, a1, a2, v2->mUnk_04, v2->mUnk_10, 0);
+    func_020b114c(a0, a1, a2, v2->mUnk_00[1], v2->mUnk_00[4], 0);
     if (a0->mMotion.mVelocity.y >= 0x148) {
         return;
     }
@@ -241,8 +241,9 @@ void func_0210c4f0(struct ItemObject *a0, struct Unk020b114c *a1, struct Unk020b
     }
 }
 
-void func_0210c4d4(struct Unk020c3b60 *a0, Vec3 *a1) {
-    func_020b103c(a0, a1, (*a0->mUnk_214)->mUnk_08, 0);
+void func_0210c4d4(struct ItemObject *a0, Vec3 *a1) {
+    struct Unk020c3b60C **v1 = a0->mWork;
+    func_020b103c(a0, a1, (*v1)->mUnk_08, 0);
 }
 
 void func_0210c4b4(struct ItemObject *a0, s32 a1) {

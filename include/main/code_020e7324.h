@@ -2,14 +2,8 @@
 
 #include "types.h"
 
-struct Unk0203b8e8;
 struct Unk020e67e4;
 struct Unk02159eacB;
-
-struct Unk0203b8e8 {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u8 mUnk_02;
-};
 
 struct Unk02159eacB {
     /* 0 */ s16 mUnk_00;

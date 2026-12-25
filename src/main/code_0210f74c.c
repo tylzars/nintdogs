@@ -322,7 +322,7 @@ void func_0210f74c(struct ItemObject *a0, Vec3 *a1) {
     Vec3 b36;
 
     v1 = a0->mWork;
-    func_020b103c((struct Unk020c3b60 *) a0, a1, 0x333, 0);
+    func_020b103c(a0, a1, 0x333, 0);
     v3 = v1->mUnk_08;
     v1->mUnk_08 = v3 - (v3 >> 4);
     b36 = a0->mMotion.mPos;

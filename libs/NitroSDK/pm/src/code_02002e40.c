@@ -70,7 +70,7 @@ const u16 data_02124d10[10] = {0x40, 0x80, 0x20, 0x10, 0x400, 2, 0x800, 1, 0x200
 struct Unk02002e48 *data_0214cd58;
 struct Unk02002fe8Z data_0214cd5c;
 
-void func_02003250(struct Unk02003250Z *a0) {
+void func_02003250(struct Unk021540d0 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;

@@ -56,11 +56,11 @@ void func_0211c790(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mModelObject.mShpId = 0;
 }
 
-void func_0211c77c(struct Unk020ab798 *a0, Vec3 *a1) {
+void func_0211c77c(struct ItemObject *a0, Vec3 *a1) {
     func_020b15c0(a0, a1, 0xd9d);
 }
 
-void func_0211c5e4(struct ItemObject *a0, struct Unk020b1428 *a1) {
+void func_0211c5e4(struct ItemObject *a0, Vec3 *a1) {
     s32 v1;
     struct ItemManager *v2;
     s32 v3;
@@ -112,7 +112,7 @@ void func_0211c5e4(struct ItemObject *a0, struct Unk020b1428 *a1) {
     }
 }
 
-void func_0211c5cc(struct Unk020c3b60 *a0, Vec3 *a1) {
+void func_0211c5cc(struct ItemObject *a0, Vec3 *a1) {
     func_020b103c(a0, a1, 0xd9d, 0);
 }
 

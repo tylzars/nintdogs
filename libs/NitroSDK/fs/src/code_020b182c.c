@@ -26,11 +26,11 @@
 #include "itcm/code_01ffab98.h"
 #include "main/code_020dbb00.h"
 
-static inline s32 func_020b1ad0_inline2(Vec3 *a0, struct Unk020ab798 *a1) {
+static inline s32 func_020b1ad0_inline2(Vec3 *a0, struct ItemObject *a1) {
     s32 v1;
     s32 v2;
 
-    v1 = VEC_DotProduct(a0, &a1->mUnk_b0.mVelocity);
+    v1 = VEC_DotProduct(a0, &a1->mMotion.mVelocity);
     if (v1 < 0x19a) {
         return 0;
     }
@@ -38,19 +38,19 @@ static inline s32 func_020b1ad0_inline2(Vec3 *a0, struct Unk020ab798 *a1) {
         s32 b0[5][3] = {{0, 1, 1}, {0, 1, 2}, {1, 2, 2}, {1, 2, 3}, {3, 3, 4}};
 
         v2 = v1 < 0x4cd ? 0 : v1 < 0x800 ? 1 : 2;
-        return b0[func_020a6990(a1->mUnk_94)][v2];
+        return b0[func_020a6990(a1->mStatus.mKind)][v2];
     }
 }
 
-void func_020b1ad0(struct DogObject *a0, struct Unk020ab798 *a1) {
+void func_020b1ad0(struct DogObject *a0, struct ItemObject *a1) {
     Vec3 b0;
 
     func_02027658(a0, &b0);
-    VEC_Subtract(&b0, &a1->mUnk_b0.mPos, &b0);
+    VEC_Subtract(&b0, &a1->mMotion.mPos, &b0);
     if (func_020b0180_inline(&b0) == 0) {
         return;
     }
-    func_020b19f8((struct ItemObject *) a1, a0, func_020b1ad0_inline2(&b0, a1));
+    func_020b19f8(a1, a0, func_020b1ad0_inline2(&b0, a1));
 }
 
 void func_020b19f8(struct ItemObject *a0, struct DogObject *a1, s32 a2) {
@@ -84,79 +84,79 @@ void func_020b19f8(struct ItemObject *a0, struct DogObject *a1, s32 a2) {
     }
 }
 
-void func_020b182c(struct Unk020ab798 *a0, struct Unk020ab798B *a1, s32 a2) {
+void func_020b182c(struct ItemObject *a0, Vec3 *a1, s32 a2) {
     Vec3 *v1;
     s16 v2;
     void *v3;
     s32 v5;
     s32 v6;
     s32 v7;
-    struct Unk020b182cZ b0;
+    Vec3 b0;
     s32 v4;
 
-    b0.mUnk_00 = a1->mUnk_00;
-    if (b0.mUnk_00.mUnk_00 > 0x333) {
-        b0.mUnk_00.mUnk_00 = 0x333;
+    b0 = *a1;
+    if (b0.x > 0x333) {
+        b0.x = 0x333;
     }
-    if (b0.mUnk_00.mUnk_04 > 0x333) {
-        b0.mUnk_00.mUnk_04 = 0x333;
+    if (b0.y > 0x333) {
+        b0.y = 0x333;
     }
-    if (b0.mUnk_00.mUnk_08 > 0x333) {
-        b0.mUnk_00.mUnk_08 = 0x333;
+    if (b0.z > 0x333) {
+        b0.z = 0x333;
     }
-    if (b0.mUnk_00.mUnk_00 < -0x333) {
-        b0.mUnk_00.mUnk_00 = -0x333;
+    if (b0.x < -0x333) {
+        b0.x = -0x333;
     }
-    if (b0.mUnk_00.mUnk_04 < -0x333) {
-        b0.mUnk_00.mUnk_04 = -0x333;
+    if (b0.y < -0x333) {
+        b0.y = -0x333;
     }
-    if (b0.mUnk_00.mUnk_08 < -0x333) {
-        b0.mUnk_00.mUnk_08 = -0x333;
+    if (b0.z < -0x333) {
+        b0.z = -0x333;
     }
-    v1 = &a0->mUnk_b0.mPos;
-    VEC_Add(v1, (Vec3 *) (&b0), v1);
+    v1 = &a0->mMotion.mPos;
+    VEC_Add(v1, &b0, v1);
     for (v2 = 0; v2 < 3; v2++) {
-        if ((a0->mUnk_16c & (1 << v2 + 3)) != 0 && (v3 = func_01ffdb08(v2)) != 0) {
+        if ((a0->mContactFlags & (1 << v2 + 3)) != 0 && (v3 = func_01ffdb08(v2)) != 0) {
             func_020b1ad0(v3, a0);
         }
     }
-    if (a0->mUnk_a2 == 0) {
-        a0->mUnk_b0.mVelocity.x = a0->mUnk_b0.mVelocity.x + (a1->mUnk_00.mUnk_00 << a2);
-        a0->mUnk_b0.mVelocity.z = a0->mUnk_b0.mVelocity.z + (a1->mUnk_00.mUnk_08 << a2);
+    if (a0->mStatus.mContactTimer == 0) {
+        a0->mMotion.mVelocity.x = a0->mMotion.mVelocity.x + (a1->x << a2);
+        a0->mMotion.mVelocity.z = a0->mMotion.mVelocity.z + (a1->z << a2);
     }
-    if (a0->mUnk_b0.mVelocity.x > 0x99a) {
-        a0->mUnk_b0.mVelocity.x = 0x99a;
+    if (a0->mMotion.mVelocity.x > 0x99a) {
+        a0->mMotion.mVelocity.x = 0x99a;
     }
-    if (a0->mUnk_b0.mVelocity.y > 0x99a) {
-        a0->mUnk_b0.mVelocity.y = 0x99a;
+    if (a0->mMotion.mVelocity.y > 0x99a) {
+        a0->mMotion.mVelocity.y = 0x99a;
     }
-    if (a0->mUnk_b0.mVelocity.z > 0x99a) {
-        a0->mUnk_b0.mVelocity.z = 0x99a;
+    if (a0->mMotion.mVelocity.z > 0x99a) {
+        a0->mMotion.mVelocity.z = 0x99a;
     }
-    if (a0->mUnk_b0.mVelocity.x < -0x99a) {
-        a0->mUnk_b0.mVelocity.x = -0x99a;
+    if (a0->mMotion.mVelocity.x < -0x99a) {
+        a0->mMotion.mVelocity.x = -0x99a;
     }
-    if (a0->mUnk_b0.mVelocity.y < -0x99a) {
-        a0->mUnk_b0.mVelocity.y = -0x99a;
+    if (a0->mMotion.mVelocity.y < -0x99a) {
+        a0->mMotion.mVelocity.y = -0x99a;
     }
-    if (a0->mUnk_b0.mVelocity.z < -0x99a) {
-        a0->mUnk_b0.mVelocity.z = -0x99a;
+    if (a0->mMotion.mVelocity.z < -0x99a) {
+        a0->mMotion.mVelocity.z = -0x99a;
     }
-    if (a0->mUnk_90 != 1) {
+    if (a0->mStatus.mState != 1) {
         return;
     }
-    v4 = a0->mUnk_b0.mVelocity.y;
-    v5 = a0->mUnk_b0.mVelocity.x;
+    v4 = a0->mMotion.mVelocity.y;
+    v5 = a0->mMotion.mVelocity.x;
     if (v4 <= 0) {
         v4 = -v4;
     }
     if (v5 <= 0) {
         v5 = -v5;
     }
-    v6 = a0->mUnk_b0.mVelocity.z;
+    v6 = a0->mMotion.mVelocity.z;
     v7 = v5 + v4;
     if (v6 <= 0) {
         v6 = -v6;
     }
-    func_0208b948(&a0->mUnk_190, 2, v6 + v7);
+    func_0208b948(&a0->mSound, 2, v6 + v7);
 }

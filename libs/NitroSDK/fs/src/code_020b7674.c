@@ -176,7 +176,7 @@ void func_020b78d4(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, s32 a4, Vec3 *a5) {
             (MUL_FIXED12_ROUNDED(v8, a2->z) + (MUL_FIXED12_ROUNDED(v9, a0->z) + MUL_FIXED12_ROUNDED(v10, a1->z)));
 }
 
-void func_020b780c(struct Unk020b8774B *a0, Vec3 *a1, s32 a2, s32 a3, u16 a4) {
+void func_020b780c(Vec3 *a0, Vec3 *a1, s32 a2, s32 a3, u16 a4) {
     const s16 *v1;
     s32 v2;
     s32 v3;
@@ -188,11 +188,11 @@ void func_020b780c(struct Unk020b8774B *a0, Vec3 *a1, s32 a2, s32 a3, u16 a4) {
     v2 = v1[(a3 >> 4 << 1) + 1];
     v3 = MUL_FIXED12_ROUNDED(a2, v2);
     v4 = v1[a4 >> 4 << 1];
-    a0->mUnk_00.x = a1->x + MUL_FIXED12_ROUNDED(v3, v4);
+    a0->x = a1->x + MUL_FIXED12_ROUNDED(v3, v4);
     v5 = v1[a3 >> 4 << 1];
-    a0->mUnk_00.y = a1->y + MUL_FIXED12_ROUNDED(a2, v5);
+    a0->y = a1->y + MUL_FIXED12_ROUNDED(a2, v5);
     v6 = v1[(a4 >> 4 << 1) + 1];
-    a0->mUnk_00.z = a1->z + MUL_FIXED12_ROUNDED(v3, v6);
+    a0->z = a1->z + MUL_FIXED12_ROUNDED(v3, v6);
 }
 
 void func_020b777c(Vec3 *a0, Vec3 *a1, s32 *a2, struct Unk020b777cB *a3, u16 *a4) {

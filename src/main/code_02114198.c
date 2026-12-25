@@ -54,11 +54,11 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 
-void func_021143d8(struct Unk020ab798 *a0, Vec3 *a1) {
+void func_021143d8(struct ItemObject *a0, Vec3 *a1) {
     func_020b15c0(a0, a1, 0xc00);
 }
 
-void func_02114374(struct ItemObject *a0, struct Unk020b1428 *a1) {
+void func_02114374(struct ItemObject *a0, Vec3 *a1) {
     s32 v1;
 
     v1 = a0->mMotion.mVelocity.y;
@@ -72,7 +72,7 @@ void func_02114374(struct ItemObject *a0, struct Unk020b1428 *a1) {
     func_020b1428(a0, a1, 0xc00, 0xe66, 0);
 }
 
-void func_02114360(struct Unk020c3b60 *a0, Vec3 *a1) {
+void func_02114360(struct ItemObject *a0, Vec3 *a1) {
     func_020b103c(a0, a1, 0xc00, 0);
 }
 

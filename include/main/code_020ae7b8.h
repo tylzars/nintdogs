@@ -10,12 +10,6 @@ void func_020ae7b8(struct ItemObject *a0);
 
 #include "code_020aa218.h"
 
-struct Unk020b2188;
-
-struct Unk020b2188 {
-    /* 0 */ Vec3 mUnk_00;
-};
-
 extern s32 data_0213ebb0;
 extern s32 data_0213ebb4;
 

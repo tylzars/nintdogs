@@ -94,11 +94,12 @@ void func_020c3f1c(struct ItemObject *a0) {
     }
 }
 
-void func_020c3f04(struct Unk020ab798 *a0, Vec3 *a1) {
-    func_020b15c0(a0, a1, a0->mUnk_214->mUnk_00->mUnk_0c);
+void func_020c3f04(struct ItemObject *a0, Vec3 *a1) {
+    struct Unk0210d688 *v1 = a0->mWork;
+    func_020b15c0(a0, a1, v1->mUnk_00->mUnk_0c);
 }
 
-void func_020c3b7c(struct ItemObject *a0, struct Unk020b114c *a1, struct Unk020b114cB *a2) {
+void func_020c3b7c(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2) {
     struct Unk020c3b7c *v1;
     s32 v2;
     Vec3 b8;
@@ -160,6 +161,6 @@ void func_020c3b7c(struct ItemObject *a0, struct Unk020b114c *a1, struct Unk020b
         func_020ceeac(v1->mUnk_04);
         func_020afc54(a0);
     } else {
-        func_020b114c(a0, a1, a2, v1->mUnk_00->mUnk_04, v1->mUnk_00->mUnk_10, 0);
+        func_020b114c(a0, a1, a2, v1->mUnk_00->mUnk_00[1], v1->mUnk_00->mUnk_00[4], 0);
     }
 }

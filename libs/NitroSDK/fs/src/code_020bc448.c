@@ -95,7 +95,7 @@ void func_020bc574(struct Unk020b3b60 *a0) {
     a0->mUnk_28 = 0;
 }
 
-void func_020bc45c(struct Unk020b3b60 *a0, struct Unk020a561c *a1) {
+void func_020bc45c(struct Unk020b3b60 *a0, struct Unk021555f4 *a1) {
     struct ItemObject *v3;
     s32 v4;
     struct Unk020b8774B b8;

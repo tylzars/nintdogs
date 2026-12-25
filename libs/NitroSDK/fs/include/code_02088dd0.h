@@ -3,22 +3,17 @@
 #include "types.h"
 #include "code_020703a4.h"
 #include "main/code_020208f4.h"
+#include "code_020976e8.h"
 
-struct Unk020992dcB;
+struct Unk020978b8B;
 struct Unk020ca3a8;
 struct Unk02154228;
 struct NNSSndSeqPlayer;
 struct Unk0215422c;
 
-struct Unk020992dcB {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s8 mUnk_02;
-    /* 3 */ u8 pad_03[0x1];
-};
-
 struct Unk02154228 {
     /* 0000 */ s32 pad_00[3];
-    /* 000c */ struct Unk020992dcB mUnk_0c;
+    /* 000c */ struct Unk020978b8B mUnk_0c;
     /* 0010 */ s32 pad_10[5000];
     /* 4e30 */ s16 mUnk_4e30;
     /* 4e32 */ u8 pad_4e32[0x6];

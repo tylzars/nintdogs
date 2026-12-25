@@ -288,41 +288,41 @@ void func_0210d788(struct ItemObject *a0, s32 a1) {
     VEC_Add(v15, &b0, v15);
 }
 
-void func_0210d688(struct Unk020ab798 *a0, struct Unk020ab798B *a1) {
+void func_0210d688(struct ItemObject *a0, Vec3 *a1) {
     struct Unk0210d688 *v1;
     s32 v6;
     s32 v7;
     s32 v8;
 
-    v1 = a0->mUnk_214;
+    v1 = a0->mWork;
     func_020b182c(a0, a1, 0);
-    if (a0->mUnk_b0.mVelocity.x > 0x802) {
-        a0->mUnk_b0.mVelocity.x = 0x802;
+    if (a0->mMotion.mVelocity.x > 0x802) {
+        a0->mMotion.mVelocity.x = 0x802;
     }
-    if (a0->mUnk_b0.mVelocity.y > 0x802) {
-        a0->mUnk_b0.mVelocity.y = 0x802;
+    if (a0->mMotion.mVelocity.y > 0x802) {
+        a0->mMotion.mVelocity.y = 0x802;
     }
-    if (a0->mUnk_b0.mVelocity.z > 0x802) {
-        a0->mUnk_b0.mVelocity.z = 0x802;
+    if (a0->mMotion.mVelocity.z > 0x802) {
+        a0->mMotion.mVelocity.z = 0x802;
     }
-    if (a0->mUnk_b0.mVelocity.x < -0x802) {
-        a0->mUnk_b0.mVelocity.x = -0x802;
+    if (a0->mMotion.mVelocity.x < -0x802) {
+        a0->mMotion.mVelocity.x = -0x802;
     }
-    if (a0->mUnk_b0.mVelocity.y < -0x802) {
-        a0->mUnk_b0.mVelocity.y = -0x802;
+    if (a0->mMotion.mVelocity.y < -0x802) {
+        a0->mMotion.mVelocity.y = -0x802;
     }
-    if (a0->mUnk_b0.mVelocity.z < -0x802) {
-        a0->mUnk_b0.mVelocity.z = -0x802;
+    if (a0->mMotion.mVelocity.z < -0x802) {
+        a0->mMotion.mVelocity.z = -0x802;
     }
-    a0->mUnk_b0.mVelocity.y = a0->mUnk_b0.mVelocity.y + 0x29;
-    v6 = func_020208f4_inline8(a0->mUnk_b0.mVelocity.x) + func_020208f4_inline8(a0->mUnk_b0.mVelocity.y) +
-         func_020208f4_inline8(a0->mUnk_b0.mVelocity.z);
-    v7 = a0->mUnk_24;
+    a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y + 0x29;
+    v6 = func_020208f4_inline8(a0->mMotion.mVelocity.x) + func_020208f4_inline8(a0->mMotion.mVelocity.y) +
+         func_020208f4_inline8(a0->mMotion.mVelocity.z);
+    v7 = a0->mModelObject.mScale.x;
     v8 = MUL_FIXED12_ROUNDED(v6, v7);
     if (v1->mUnk_14 != 0) {
         return;
     }
-    func_0208b948(&a0->mUnk_190, 2, v8);
+    func_0208b948(&a0->mSound, 2, v8);
 }
 
 void func_0210d5dc(struct ItemObject *a0, Vec3 *a1) {

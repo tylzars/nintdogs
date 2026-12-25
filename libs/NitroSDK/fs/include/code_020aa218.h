@@ -17,16 +17,7 @@ void func_020aa218(struct ItemObject *a0);
 
 struct Unk02027418;
 struct Unk0207d42cB;
-struct Unk020ab3d4B;
 struct Unk020bcfb0;
-
-struct Unk020ab3d4B {
-    /* 00 */ u8 pad_00[0x1c];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ MtxFx43 mUnk_20;
-    /* 50 */ u8 pad_50[0x30];
-    /* 80 */ MtxFx43 mUnk_80;
-};
 
 extern const u8 data_0212bf6c[];
 extern const u8 data_0212bf7c[];
@@ -55,25 +46,8 @@ void func_020ab3d4(struct ItemObject *a0, Vec3 *a1);
 
 struct Motion;
 struct SoundEmitter;
-struct Unk020ab454D;
-struct Unk020ab798;
-struct Unk020ab798B;
-struct Unk020ab804;
-struct Unk020ab804Z;
-struct Unk020ab948C;
 struct Unk020ab968B;
-struct Unk020abaa4B;
-struct Unk020abb70;
-struct Unk020abb70B;
-struct Unk020ac82c;
-struct Unk020ac82cC;
-struct Unk020ac8bc;
-struct Unk020ac8bcB;
-struct Unk020ab418B;
 struct Unk020ac97c;
-struct Unk020b1314V;
-struct Unk020b182c;
-struct Unk020c3b60;
 struct Unk020c3b60C;
 struct Unk020c3f04;
 struct Unk0210d688;
@@ -81,119 +55,13 @@ struct Unk0213eaa8B;
 struct Unk02159e0c;
 struct Unk02081174;
 
-struct Unk020ab454D {
-    /* 00 */ struct ModelObject *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0x4];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14[1];
-};
-
-struct Unk020ab798 {
-    /* 000 */ u8 pad_00[0x24];
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ u8 pad_28[0x68];
-    /* 090 */ s16 mUnk_90;
-    /* 092 */ u8 pad_92[0x2];
-    /* 094 */ s16 mUnk_94;
-    /* 096 */ u8 pad_96[0xc];
-    /* 0a2 */ u16 mUnk_a2;
-    /* 0a4 */ u8 pad_a4[0xc];
-    /* 0b0 */ struct Motion mUnk_b0;
-    /* 0f8 */ u8 pad_f8[0x74];
-    /* 16c */ s32 mUnk_16c;
-    /* 170 */ u8 pad_170[0x20];
-    /* 190 */ struct SoundEmitter mUnk_190;
-    /* 1dc */ u8 pad_1dc[0x38];
-    /* 214 */ struct Unk0210d688 *mUnk_214;
-};
-
-struct Unk020b182c {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unk020ab798B {
-    /* 0 */ struct Unk020b182c mUnk_00;
-};
-
-struct Unk020ab804 {
-    /* 0 */ struct ModelObject *mUnk_00;
-    /* 4 */ u8 pad_04[0x8];
-    /* c */ s32 mUnk_0c;
-};
-
-struct Unk020ab804Z {
-    /* 0 */ Vec3 mUnk_00;
-    /* c */ s32 pad_0c[1];
-};
-
-struct Unk020ab948C {
-    /* 00 */ u8 pad_00[0x20];
-    /* 20 */ u16 mUnk_20;
-};
-
 struct Unk020ab968B {
-    /* 00 */ struct Unk020abb70B *mUnk_00;
+    /* 00 */ struct ModelObject *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14[1];
-};
-
-struct Unk020abaa4B {
-    /* 0 */ u8 pad_00[0x8];
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unk020abb70 {
-    /* 000 */ u8 pad_00[0x28];
-    /* 028 */ struct Unk0207d42cB **mUnk_28;
-    /* 02c */ u8 pad_2c[0x184];
-    /* 1b0 */ struct ItemObject *mUnk_1b0;
-    /* 1b4 */ u8 pad_1b4[0x8];
-    /* 1bc */ struct Unk020abb70B *mUnk_1bc;
-};
-
-struct Unk020abb70B {
-    /* 00 */ u8 pad_00[0x20];
-    /* 20 */ u16 mUnk_20;
-};
-
-struct Unk020ac82c {
-    /* 000 */ u8 pad_00[0xb0];
-    /* 0b0 */ s32 mUnk_b0;
-    /* 0b4 */ s32 mUnk_b4;
-    /* 0b8 */ s32 mUnk_b8;
-    /* 0bc */ Vec3 mUnk_bc;
-    /* 0c8 */ u8 pad_c8[0x14c];
-    /* 214 */ struct Unk020ac82cC *mUnk_214;
-};
-
-struct Unk020ac82cC {
-    /* 0 */ u8 pad_00[0xc];
-    /* c */ s32 mUnk_0c;
-};
-
-struct Unk020ac8bc {
-    /* 000 */ u8 pad_00[0xb0];
-    /* 0b0 */ s32 mUnk_b0;
-    /* 0b4 */ s32 mUnk_b4;
-    /* 0b8 */ s32 mUnk_b8;
-    /* 0bc */ Vec3 mUnk_bc;
-    /* 0c8 */ u8 pad_c8[0xc8];
-    /* 190 */ struct SoundEmitter mUnk_190;
-    /* 1dc */ u8 pad_1dc[0x38];
-    /* 214 */ struct Unk020ac8bcB *mUnk_214;
-};
-
-struct Unk020ac8bcB {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u8 pad_04[0x4];
-    /* 8 */ s16 mUnk_08;
 };
 
 struct Unk020ac97c {
@@ -203,16 +71,7 @@ struct Unk020ac97c {
     /* 0a */ u8 pad_0a[0x2];
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
-    /* 14 */ struct Unk020ab418B *mUnk_14;
-};
-
-struct Unk020ab418B {
-    /* 0 */ u8 pad_00[0x8];
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unk020b1314V {
-    /* 0 */ Vec3 mUnk_00;
+    /* 14 */ struct Unk0213eac0 *mUnk_14;
 };
 
 struct Unk0213eaa8B {
@@ -222,20 +81,6 @@ struct Unk0213eaa8B {
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
-};
-
-struct Unk020c3b60 {
-    /* 000 */ s32 pad_00[40];
-    /* 0a0 */ u16 mUnk_a0;
-    /* 0a2 */ u8 pad_a2[0xe];
-    /* 0b0 */ Vec3 mUnk_b0;
-    /* 0bc */ s32 mUnk_bc;
-    /* 0c0 */ s32 mUnk_c0;
-    /* 0c4 */ s32 mUnk_c4;
-    /* 0c8 */ s32 pad_c8[50];
-    /* 190 */ u8 mUnk_190[0x4];
-    /* 194 */ s32 pad_194[32];
-    /* 214 */ struct Unk020c3b60C **mUnk_214;
 };
 
 struct Unk020c3b60C {
@@ -262,7 +107,7 @@ void func_020ab454(struct ItemObject *a0);
 s32 func_020ab664(s32 a0, s32 a1);
 s32 func_020ab680(s32 *a0, Vec3 *a1);
 void func_020ab784(void *a0, Vec3 *a1);
-void func_020ab798(struct Unk020ab798 *a0, struct Unk020ab798B *a1);
+void func_020ab798(struct ItemObject *a0, Vec3 *a1);
 void func_020ab7a8(struct ItemObject *a0);
 void func_020ab804(struct ItemObject *a0);
 void func_020ab948(struct ItemObject *a0);
@@ -271,7 +116,7 @@ s32 func_020aba98(struct ItemObject *a0);
 void func_020abaa4(struct ItemObject *a0, s32 a1);
 s32 func_020abb3c(struct ItemObject *a0);
 void func_020abb48(s32 a0);
-void func_020abb70(struct Unk020abb70 *a0);
+void func_020abb70(struct Unk02159e0c *a0);
 void func_020abbcc(struct Unk02159e0c *a0);
 s32 func_020abcf0(s32 a0, s32 a1);
 void func_020abcfc(struct ItemObject *a0);
@@ -315,9 +160,9 @@ extern s16 data_02155608;
 extern s32 data_02155614;
 extern s32 data_02155618;
 
-void func_020ac82c(struct Unk020ac82c *a0, Vec3 *a1);
-void func_020ac8bc(struct Unk020ac8bc *a0, struct Unk020b1314V *a1);
-void func_020ac96c(struct Unk020ab798 *a0, struct Unk020ab798B *a1);
+void func_020ac82c(struct ItemObject *a0, Vec3 *a1);
+void func_020ac8bc(struct ItemObject *a0, Vec3 *a1);
+void func_020ac96c(struct ItemObject *a0, Vec3 *a1);
 void func_020ac97c(struct ItemObject *a0);
 void func_020acc6c(struct ItemObject *a0);
 void func_020acf4c(struct ItemObject *a0);
@@ -361,13 +206,7 @@ void func_020adde4(struct ItemObject *a0, struct Unk0207d42cB **a1);
 void func_020ade6c(struct ItemObject *a0, struct Unk0207d42cB **a1);
 void func_020adef0(struct ItemObject *a0, struct Motion *a1, Vec3 *a2, s32 a3, s32 a4);
 
-struct Unk020ae350Z;
 struct Unk020aef68B;
-
-struct Unk020ae350Z {
-    /* 0 */ Vec3 mUnk_00;
-    /* c */ s32 pad_0c[1];
-};
 
 struct Unk020aef68B {
     /* 000 */ Vec3 mUnk_00[11];

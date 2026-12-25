@@ -11,9 +11,6 @@
 struct Unk0214cf5cB;
 struct Unk020fbde0;
 struct ItemObject;
-struct Unk020ab798;
-struct Unk020b1428;
-struct Unk020c3b60;
 struct CellState;
 struct Unk02113760B;
 struct Unk02113840W;

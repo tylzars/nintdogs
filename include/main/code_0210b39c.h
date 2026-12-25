@@ -54,11 +54,7 @@ void func_0210b9e8(struct ItemObject *a0);
 void func_0210bcb8(struct ItemObject *a0);
 void func_0210bd2c(struct ItemObject *a0);
 
-struct Unk020ab798;
-struct Unk020ab798B;
-struct Unk020b114c;
 struct Unk020b114cB;
-struct Unk020c3b60;
 struct Unk0210c360;
 
 extern const u8 data_02131664[];
@@ -66,9 +62,9 @@ extern const u8 data_02131664[];
 void func_0210c014(struct ItemObject *a0);
 void func_0210c360(struct ItemObject *a0);
 void func_0210c4b4(struct ItemObject *a0, s32 a1);
-void func_0210c4d4(struct Unk020c3b60 *a0, Vec3 *a1);
-void func_0210c4f0(struct ItemObject *a0, struct Unk020b114c *a1, struct Unk020b114cB *a2);
-void func_0210c558(struct Unk020ab798 *a0, struct Unk020ab798B *a1);
+void func_0210c4d4(struct ItemObject *a0, Vec3 *a1);
+void func_0210c4f0(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2);
+void func_0210c558(struct ItemObject *a0, Vec3 *a1);
 void func_0210c568(struct ItemObject *a0);
 void func_0210c620(struct ItemObject *a0);
 void func_0210c6fc(struct ItemObject *a0);

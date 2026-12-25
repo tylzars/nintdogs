@@ -159,9 +159,9 @@ void func_020e6d60(struct Unk020e67e4 *a0) {
     void *v2;
     s32 v3;
     s32 v4;
-    u16 *v5;
+    struct Unk02023674B *v5;
     s32 v6;
-    u16 *v7;
+    struct Unk02023674B *v7;
     s32 v8;
     s32 v9;
     s32 v10;
@@ -185,7 +185,7 @@ void func_020e6d60(struct Unk020e67e4 *a0) {
                     func_020f8b98();
                     break;
                 case 1:
-                    if (*v7 == a0->mUnk_3e) {
+                    if (v7->mUnk_00 == a0->mUnk_3e) {
                         func_0210867c();
                     }
                     break;
@@ -193,7 +193,7 @@ void func_020e6d60(struct Unk020e67e4 *a0) {
         }
         a0->mUnk_24 = v3;
         a0->mUnk_26 = v4;
-    } else if (*v5 != a0->mUnk_3e) {
+    } else if (v5->mUnk_00 != a0->mUnk_3e) {
         a0->mUnk_28 = 0;
     } else {
         a0->mUnk_28 = func_02027478(v2);

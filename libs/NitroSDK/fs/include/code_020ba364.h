@@ -2,13 +2,13 @@
 
 #include "types.h"
 
-struct Unk020a561c;
+struct Unk021555f4;
 struct Unk020b8774B;
 struct Unk020bad7c;
 struct Unk0213eee8;
 struct Unk02155638;
 
-void func_020ba364(struct Unk020b8774B *a0, struct Unk020a561c *a1);
+void func_020ba364(struct Unk020b8774B *a0, struct Unk021555f4 *a1);
 s32 func_020ba418(void *a0, s32 a1);
 void func_020ba42c(struct Unk02155638 *a0, struct Unk020b8774B *a1);
 void func_020ba460(struct Unk02155638 *a0);

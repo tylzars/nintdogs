@@ -33,13 +33,13 @@ void func_020af02c(struct ItemObject *a0) {
     s32 v8;
     void *v9;
     s32 v14;
-    struct Unk020b2188 *v15;
+    Vec3 *v15;
     s32 v16;
     s32 v17;
     s32 v18;
     s32 v19;
     Vec3 b24;
-    struct Unk020b2188 b36;
+    Vec3 b36;
     Vec3 b48;
 
     v1 = a0;
@@ -66,7 +66,7 @@ void func_020af02c(struct ItemObject *a0) {
                 func_020275e0(v9, &b24);
                 v15 = &b36;
                 v16 = 0x800;
-                v15->mUnk_00 = *v13;
+                *v15 = *v13;
                 if (func_020b2188(&b24, v14, v15, v16) != 0) {
                     v17 = v11->x;
                     v13[11].x = (s32) ((((s64) v17 << 0xb) + 0x800) >> 12);

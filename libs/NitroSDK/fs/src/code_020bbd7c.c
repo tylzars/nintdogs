@@ -53,7 +53,7 @@ void func_020bc3a4(struct Unk02155638 *a0) {
     func_020bae1c(a0);
 }
 
-void func_020bc364(struct Unk02155638 *a0, struct Unk020a561c *a1) {
+void func_020bc364(struct Unk02155638 *a0, struct Unk021555f4 *a1) {
     struct Unk020b8774B b0;
 
     func_020bad7c(a0);

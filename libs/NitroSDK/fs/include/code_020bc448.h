@@ -4,9 +4,9 @@
 
 struct Unk020bcfb0;
 struct Unk020b3b60;
-struct Unk020a561c;
+struct Unk021555f4;
 void func_020bc5e8(struct Unk020bcfb0 *a0);
 void func_020bc580(struct Unk020bcfb0 *a0);
 void func_020bc574();
-void func_020bc45c(struct Unk020b3b60 *a0, struct Unk020a561c *a1);
+void func_020bc45c(struct Unk020b3b60 *a0, struct Unk021555f4 *a1);
 void func_020bc448(void *a0, s32 a1);

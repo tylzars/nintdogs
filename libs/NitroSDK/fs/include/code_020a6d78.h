@@ -11,26 +11,15 @@ struct ItemObject;
 struct Motion;
 struct SoundEmitter;
 struct Unk020a72f0;
-struct Unk020c38e4;
+struct Unk0214a3d0;
 struct Unk0210d178B;
 struct Unk0210dbb4;
 struct Unk0212c170;
 struct Unk0215a070;
 struct Unk027c0bbc;
 
-struct Unk020c38e4 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x44];
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ s32 mUnk_5c;
-};
-
 struct Unk0210d178B {
-    /* 00 */ struct Unk020c38e4 *mUnk_00;
+    /* 00 */ struct Unk0214a3d0 *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ u8 mUnk_08;
     /* 09 */ u8 pad_09[0x3];

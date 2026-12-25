@@ -45,9 +45,9 @@ void func_021108dc(struct ItemObject *a0) {
     }
 }
 
-void func_021108b8(struct Unk020ab798 *a0, struct Unk020ab798B *a1) {
+void func_021108b8(struct ItemObject *a0, Vec3 *a1) {
     func_020b182c(a0, a1, 3);
-    a0->mUnk_b0.mVelocity.y = a0->mUnk_b0.mVelocity.y + 0x52;
+    a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y + 0x52;
 }
 
 void func_021107c8(struct ItemObject *a0, Vec3 *a1, MtxFx43 *a2) {
@@ -75,7 +75,7 @@ void func_021107c8(struct ItemObject *a0, Vec3 *a1, MtxFx43 *a2) {
     a0->mMotion.mRotation = *a2;
 }
 
-void func_021107b4(struct Unk020c3b60 *a0, Vec3 *a1) {
+void func_021107b4(struct ItemObject *a0, Vec3 *a1) {
     func_020b103c(a0, a1, 0, 0);
 }
 

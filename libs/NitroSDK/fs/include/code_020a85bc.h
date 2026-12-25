@@ -6,35 +6,11 @@
 #include "code_02007de4.h"
 
 struct ItemObject;
-struct Unk020b114c;
 struct Unk020b114cB;
-struct Unk020b114cC;
-struct Unk020b1428;
-struct Unk020b1428B;
 struct Unk0213e90c;
-
-struct Unk020b114cC {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unk020b114c {
-    /* 0 */ struct Unk020b114cC mUnk_00;
-};
 
 struct Unk020b114cB {
     /* 0 */ MtxFx43 mUnk_00;
-};
-
-struct Unk020b1428B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unk020b1428 {
-    /* 0 */ struct Unk020b1428B mUnk_00;
 };
 
 struct Unk0213e90c {

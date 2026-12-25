@@ -798,7 +798,7 @@ void func_02043bbc(void) {
     v8->x = 0;
     v8->y = 0;
     v8->z = 0;
-    v9 = &gDogManager->mUnk_80;
+    v9 = &gDogManager->mUnk_80.x;
     v9[0] = 0;
     v9[1] = 0;
     v9[2] = 0;
@@ -3366,7 +3366,7 @@ static inline s16 func_0203d4b0_inline4(struct DogObject *a0, u16 a1, u8 a2) {
 
     for (i = 0; i < 0x14; i++) {
         v1 = func_020219c8_inline(a0, i);
-        if (v1 != 0 && v1->mUnk_00 == a1 && v1->mUnk_28 == a2) {
+        if (v1 != 0 && v1->mUnk_00 == a1 && v1->mUnk_28[0] == a2) {
             return i;
         }
     }
@@ -3405,10 +3405,10 @@ void func_0203d4b0(struct DogObject *a0, s16 a1, s32 a2) {
     if (func_0203d4b0_inline2(a0, v1) != 2) {
         return;
     }
-    if (a0->mUnk_a4 != 0 && a0->mUnk_f2B == v1->mUnk_00 && a0->mUnk_a6 == v1->mUnk_28) {
+    if (a0->mUnk_a4 != 0 && a0->mUnk_f2B == v1->mUnk_00 && a0->mUnk_a6 == v1->mUnk_28[0]) {
         return;
     }
-    if (func_0203d4b0_inline3(a0, v1->mUnk_00, v1->mUnk_28)) {
+    if (func_0203d4b0_inline3(a0, v1->mUnk_00, v1->mUnk_28[0])) {
         return;
     }
     if (a2 == 0) {
@@ -3427,7 +3427,7 @@ void func_0203d4b0(struct DogObject *a0, s16 a1, s32 a2) {
         switch (v1->mUnk_00) {
             case 9:
                 v2 = func_020219c8_inline(a0, func_0203d4b0_inline4(a0, a0->mUnk_f0 - 0xc, a0->mUnk_a5));
-                if (v2 != 0 && v2->mUnk_02 >= 0x7d0 && v2->mUnk_00 == 4 && v2->mUnk_28 == 1) {
+                if (v2 != 0 && v2->mUnk_02 >= 0x7d0 && v2->mUnk_00 == 4 && v2->mUnk_28[0] == 1) {
                     func_02028ca0(a0, 0x28, 1);
                     return;
                 }
@@ -3435,8 +3435,8 @@ void func_0203d4b0(struct DogObject *a0, s16 a1, s32 a2) {
             case 0x23:
                 v2 = func_020219c8_inline(a0, func_0203d4b0_inline4(a0, a0->mUnk_f0 - 0xc, a0->mUnk_a5));
                 if (v2 != 0 && v2->mUnk_02 >= 0x7d0) {
-                    if (v2->mUnk_00 == 9 && v2->mUnk_28 == 1) {
-                        switch (v1->mUnk_28) {
+                    if (v2->mUnk_00 == 9 && v2->mUnk_28[0] == 1) {
+                        switch (v1->mUnk_28[0]) {
                             case 1:
                             case 3:
                             case 5:
@@ -3464,7 +3464,7 @@ void func_0203d4b0(struct DogObject *a0, s16 a1, s32 a2) {
             case 0x25:
                 v2 = func_020219c8_inline(a0, func_0203d4b0_inline4(a0, a0->mUnk_f0 - 0xc, a0->mUnk_a5));
                 if (v2 != 0 && v2->mUnk_02 >= 0x7d0) {
-                    if (v2->mUnk_00 == 9 && v2->mUnk_28 == 2) {
+                    if (v2->mUnk_00 == 9 && v2->mUnk_28[0] == 2) {
                         func_02028ca0(a0, 0x2a, 1);
                         return;
                     }
@@ -3476,7 +3476,7 @@ void func_0203d4b0(struct DogObject *a0, s16 a1, s32 a2) {
                         func_02028ca0(a0, 0x2d, 2);
                         return;
                     }
-                    if (v2->mUnk_00 == 3 && v2->mUnk_28 == 1) {
+                    if (v2->mUnk_00 == 3 && v2->mUnk_28[0] == 1) {
                         func_02028ca0(a0, 0x2e, 1);
                         return;
                     }
@@ -3499,11 +3499,11 @@ void func_0203d4b0(struct DogObject *a0, s16 a1, s32 a2) {
             case 0x20:
                 v2 = func_020219c8_inline(a0, func_0203d4b0_inline4(a0, a0->mUnk_f0 - 0xc, a0->mUnk_a5));
                 if (v2 != 0 && v2->mUnk_02 >= 0x7d0 && v2->mUnk_00 == 0x20) {
-                    if (v1->mUnk_28 == 2 && v2->mUnk_28 == 1) {
+                    if (v1->mUnk_28[0] == 2 && v2->mUnk_28[0] == 1) {
                         func_02028ca0(a0, 0x2b, 1);
                         return;
                     }
-                    if (v1->mUnk_28 == 1 && v2->mUnk_28 == 2) {
+                    if (v1->mUnk_28[0] == 1 && v2->mUnk_28[0] == 2) {
                         func_02028ca0(a0, 0x2b, 2);
                         return;
                     }
@@ -3511,7 +3511,7 @@ void func_0203d4b0(struct DogObject *a0, s16 a1, s32 a2) {
                 break;
         }
     }
-    func_02028ca0(a0, (s16) (v1->mUnk_00 + 0xc), v1->mUnk_28);
+    func_02028ca0(a0, (s16) (v1->mUnk_00 + 0xc), v1->mUnk_28[0]);
     if (a2 != 0) {
         return;
     }
@@ -3978,7 +3978,7 @@ s32 func_0203b920(struct DogObject *a0) {
     return (u16) (a0->mUnk_f0 - 0xc);
 }
 
-void *func_0203b8e8(u32 a0, s32 a1) {
+struct Unk02023674B *func_0203b8e8(u32 a0, s32 a1) {
     if (a0 >= 0x4f && a0 < 0x63) {
         return data_02138ed4.mUnk_13c + a1;
     }
@@ -5764,7 +5764,7 @@ s32 func_02037130(struct DogObject *a0, s32 a1) {
     s32 v33;
     s32 v34;
     struct DogObject *v35;
-    struct Unk02037130Z *v36;
+    Vec3 *v36;
     s32 v37;
     s32 v38;
     s32 v39;
@@ -5773,7 +5773,7 @@ s32 func_02037130(struct DogObject *a0, s32 a1) {
     s32 b16;
     s32 b20;
     s32 b24;
-    struct Unk02037130Z b28;
+    Vec3 b28;
 
     v1 = 0;
     b20 = v1;
@@ -5917,10 +5917,10 @@ s32 func_02037130(struct DogObject *a0, s32 a1) {
                 v35 = func_020208f4_inline(v34);
                 if (v35) {
                     v36 = &b28;
-                    v36->mUnk_00 = v35->mPos;
-                    v37 = b28.mUnk_00.x - a0->mPos.x;
+                    (*v36) = v35->mPos;
+                    v37 = b28.x - a0->mPos.x;
                     v38 = a0->mFrontAxis.x;
-                    v39 = b28.mUnk_00.z - a0->mPos.z;
+                    v39 = b28.z - a0->mPos.z;
                     v40 = a0->mFrontAxis.z;
                     if (MUL_FIXED12_ROUNDED(v37, v38) + MUL_FIXED12_ROUNDED(v39, v40) >= 0) {
                         if (func_02039708_inline(4) != 0) {
@@ -6962,10 +6962,10 @@ void func_02034fc0(struct DogObject *a0) {
     const s16 *v2;
     s32 v3;
     struct ItemObject *v4;
-    struct Unk02034fc0Z b0;
+    Vec3 b0;
 
-    b0.mUnk_00 = data_02159e94->mUnk_1c->mUnk_00.mUnk_48;
-    v1 = FX_Atan2Idx(b0.mUnk_00.x, b0.mUnk_00.z) >> 4 << 1;
+    b0 = data_02159e94->mUnk_1c->mUnk_00.mUnk_48;
+    v1 = FX_Atan2Idx(b0.x, b0.z) >> 4 << 1;
     v2 = data_02124e64;
     a0->mPos.x = (s16) v2[v1] * (s16) 0xc + a0->mPos.x;
     a0->mPos.z = (s16) v2[v1 + 1] * (s16) 0xc + a0->mPos.z;
@@ -14358,7 +14358,7 @@ void func_0202405c(struct DogObject *a0, struct Unk020208f4K *a1) {
     a1->mUnk_02 = 0;
     a1->mUnk_00 = 0;
     for (v1 = 0; v1 < 0x14; v1++) {
-        (&a1->mUnk_28)[v1] = 0;
+        a1->mUnk_28[v1] = 0;
     }
     for (v2 = 0; v2 < 0xb; v2++) {
         a1->mUnk_12[v2] = 0;
@@ -14382,14 +14382,14 @@ static inline void func_02023e90_inline3(struct Unk020208f4K *a0) {
 
     if (a0 != 0) {
         for (v1 = 0; v1 < 0x14; v1++) {
-            (&a0->mUnk_28)[v1] = 0;
+            a0->mUnk_28[v1] = 0;
         }
     }
 }
 
 static inline void func_02023e90_inline4(struct Unk020208f4K *a0, s32 a1) {
     if (a0 != 0) {
-        (&a0->mUnk_28)[a1]++;
+        a0->mUnk_28[a1]++;
     }
 }
 
@@ -14560,13 +14560,13 @@ void func_020239a4(struct DogObject *a0, s32 a1) {
             v36 = 0;
             v37 = 0;
             for (v38 = 0; v38 < 0x14; v38++) {
-                v40 = (&v4->mUnk_28)[v38];
+                v40 = v4->mUnk_28[v38];
                 if (v37 < v40) {
                     v37 = v40;
                     v36 = v38;
                 }
             }
-            v4->mUnk_28 = v36;
+            v4->mUnk_28[0] = v36;
             if (v2 >= 0x1c && v2 <= 0x22) {
                 v0->mSaveDataPending = 1;
                 v0->mSaveData->mUnk_7e8[(s16) (v2 - 0x1c)] = v2;
@@ -14730,7 +14730,7 @@ s32 func_020234f8(struct DogObject *a0, s32 a1, s32 a2) {
 
     for (v1 = 0; v1 < 0x14; v1++) {
         v2 = func_020219c8_inline(a0, v1);
-        if (v2 && v2->mUnk_00 == a1 && v2->mUnk_28 == a2) {
+        if (v2 && v2->mUnk_00 == a1 && v2->mUnk_28[0] == a2) {
             return v1;
         }
     }
@@ -15010,7 +15010,7 @@ static inline s16 func_02022bac_inline3(struct DogObject *a0, u16 a1, u8 a2) {
 
     for (i = 0; i < 0x14; i++) {
         v1 = func_020219c8_inline(a0, i);
-        if (v1 && v1->mUnk_00 == a1 && v1->mUnk_28 == a2) {
+        if (v1 && v1->mUnk_00 == a1 && v1->mUnk_28[0] == a2) {
             return i;
         }
     }
@@ -15334,7 +15334,7 @@ static inline s16 func_020219c8_inline2(struct DogObject *a0, s32 a1, s32 a2) {
 
     for (v2 = 0; v2 < 0x14; v2++) {
         v1 = func_020219c8_inline(a0, v2);
-        if (v1 != 0 && v1->mUnk_00 == a1 && v1->mUnk_28 == a2) {
+        if (v1 != 0 && v1->mUnk_00 == a1 && v1->mUnk_28[0] == a2) {
             return v2;
         }
     }
@@ -15477,7 +15477,7 @@ static inline s32 func_020208f4_inline3(struct DogObject *v1, s32 v2, s32 v3) {
     for (i = 0; i < 20; i++) {
         struct Unk020208f4K *v4 = func_020208f4_inline2(v1, i);
 
-        if (v4 != NULL && v4->mUnk_00 == v2 && v4->mUnk_28 == v3) {
+        if (v4 != NULL && v4->mUnk_00 == v2 && v4->mUnk_28[0] == v3) {
             return i;
         }
     }

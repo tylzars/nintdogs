@@ -5,10 +5,7 @@
 
 struct Unk0207d42cB;
 struct ItemObject;
-struct Unk020ab798;
-struct Unk020b114c;
 struct Unk020b114cB;
-struct Unk020c3b60;
 struct Unk02111844W;
 struct Unk0213eaa8B;
 struct Unk0214a050;
@@ -42,9 +39,9 @@ void func_0211158c(struct ItemObject *a0);
 void func_02111638(struct ItemObject *a0);
 void func_02111654(struct ItemObject *a0);
 void func_02111724(struct ItemObject *a0, s32 a1);
-void func_02111730(struct Unk020c3b60 *a0, Vec3 *a1);
-void func_0211174c(struct ItemObject *a0, struct Unk020b114c *a1, struct Unk020b114cB *a2);
-void func_02111780(struct Unk020ab798 *a0, Vec3 *a1);
+void func_02111730(struct ItemObject *a0, Vec3 *a1);
+void func_0211174c(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2);
+void func_02111780(struct ItemObject *a0, Vec3 *a1);
 void func_02111798(struct ItemObject *a0);
 void func_02111838(struct ItemObject *a0);
 void func_02111844(struct ItemObject *a0, s32 *a1);

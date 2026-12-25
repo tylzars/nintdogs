@@ -87,7 +87,7 @@ s32 func_020cfcd4(struct Unk020cf098 *a0, struct RTCDate *a1, struct RTCTime *a2
                 v4 = 0;
                 v5 = a0->mUnk_90;
                 do {
-                    v6 = v5->mUnk_28;
+                    v6 = v5->mUnk_28[0];
                     v5++;
                     if (v6 != 0) {
                         v3++;
@@ -103,7 +103,7 @@ s32 func_020cfcd4(struct Unk020cf098 *a0, struct RTCDate *a1, struct RTCTime *a2
             v8 = 0;
             v9 = a0->mUnk_90;
             do {
-                v10 = v9->mUnk_28;
+                v10 = v9->mUnk_28[0];
                 v9++;
                 if (v10 != 0) {
                     v7++;

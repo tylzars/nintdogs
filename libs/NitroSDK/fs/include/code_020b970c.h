@@ -4,11 +4,10 @@
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 
-struct Unk020a561c;
+struct Unk021555f4;
 struct Unk020b8774B;
 struct Unk020b777cB;
 struct Unk0213eee8;
-struct Unk020ba0b0W;
 struct Unk020ba16cB;
 struct Unk02155638;
 struct Unk0215563c;
@@ -19,13 +18,6 @@ struct Unk020b777cB {
     /* 4 */ s32 mUnk_04;
 };
 
-struct Unk020ba0b0W {
-    /* 00 */ Vec3 mUnk_00;
-    /* 0c */ Vec3 mUnk_0c;
-    /* 18 */ struct Unk020b777cB mUnk_18;
-    /* 20 */ s32 mUnk_20;
-};
-
 struct Unk0213eee8 {
     /* 00 */ struct Unk020b8774B mUnk_00;
     /* 28 */ s32 mUnk_28;
@@ -34,9 +26,7 @@ struct Unk0213eee8 {
 struct Unk0215563c {
     /* 00 */ Vec3 mUnk_00;
     /* 0c */ Vec3 mUnk_0c;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
-    /* 1c */ s32 mUnk_1c;
+    /* 18 */ struct Unk020b777cB mUnk_18;
     /* 20 */ s32 mUnk_20;
 };
 
@@ -49,7 +39,7 @@ extern struct Unk0215563c data_0215563c;
 
 void func_020b970c();
 void func_020b9900(u8 *a0, s32 a1);
-void func_020b993c(u8 *a0, struct Unk020a561c *a1);
-void func_020b9954(struct Unk02155638 *a0, struct Unk020a561c *a1);
-void func_020b9d20(struct Unk02155638 *a0, struct Unk020a561c *a1);
+void func_020b993c(u8 *a0, struct Unk021555f4 *a1);
+void func_020b9954(struct Unk02155638 *a0, struct Unk021555f4 *a1);
+void func_020b9d20(struct Unk02155638 *a0, struct Unk021555f4 *a1);
 void func_020ba058();

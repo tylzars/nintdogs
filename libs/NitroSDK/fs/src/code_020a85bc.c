@@ -149,7 +149,7 @@ void func_020a85bc(struct ItemObject *a0) {
         if (func_020b1db4(&a0->mMotion.mPos, a0->mRadius, v16) == 0) {
             return;
         }
-        func_020b1428(a0, (struct Unk020b1428 *) (&b68), 0x333, 0x99a, -1);
+        func_020b1428(a0, &b68, 0x333, 0x99a, -1);
         return;
     }
     v11 = (Vec3 *) &b80;
@@ -160,5 +160,5 @@ void func_020a85bc(struct ItemObject *a0) {
     if (func_020b0180(a0, &a0->mHalfExtents, &a0->mFaceWeights, v15, b92) == 0) {
         return;
     }
-    func_020b114c(a0, (struct Unk020b114c *) (&b80), (struct Unk020b114cB *) b92, 0x333, 0x99a, -1);
+    func_020b114c(a0, &b80, (struct Unk020b114cB *) b92, 0x333, 0x99a, -1);
 }

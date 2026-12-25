@@ -37,8 +37,9 @@
 #include "main/code_020dbb00.h"
 #include "scan_text_random.h"
 
-void func_020c3b60(struct Unk020c3b60 *a0, Vec3 *a1) {
-    func_020b103c(a0, a1, (*a0->mUnk_214)->mUnk_08, 0);
+void func_020c3b60(struct ItemObject *a0, Vec3 *a1) {
+    struct Unk020c3b60C **v1 = a0->mWork;
+    func_020b103c(a0, a1, (*v1)->mUnk_08, 0);
 }
 
 void func_020c3b54(struct ItemObject *a0, s32 a1) {
@@ -60,9 +61,9 @@ void func_020c39f8(struct ItemObject *a0) {
 
     v1 = a0->mWork;
     v2 = &a0->mMotion.mPos;
-    a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y + v1->mUnk_00->mUnk_00;
+    a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y + v1->mUnk_00->mUnk_00[0];
     VEC_Add(v2, &a0->mMotion.mVelocity, v2);
-    func_020a7ea0(a0, v1->mUnk_00->mUnk_5c);
+    func_020a7ea0(a0, v1->mUnk_00->mUnk_30[11]);
     v3 = a0->mMotion.mRotation.mRows[0].z;
     v4 = a0->mMotion.mRotation.mRows[0].y;
     b24.x = a0->mMotion.mRotation.mRows[0].x;
@@ -96,7 +97,7 @@ void func_020c39f8(struct ItemObject *a0) {
 void func_020c38e4(struct ItemObject *a0) {
     s32 v1;
     struct Unk0210c990 *v2;
-    struct Unk020c38e4 *v3;
+    struct Unk0214a3d0 *v3;
     struct Unk0203b934_108 *v4;
     s32 v5;
     s32 v6;
@@ -112,7 +113,7 @@ void func_020c38e4(struct ItemObject *a0) {
         case 3:
             v2 = (struct Unk0210c990 *) a0->mWork;
             v3 = v2->mUnk_00;
-            func_020b26f0(a0, v3->mUnk_48, v3->mUnk_4c, v3->mUnk_50, v3->mUnk_54, v3->mUnk_58, 4);
+            func_020b26f0(a0, v3->mUnk_30[6], v3->mUnk_30[7], v3->mUnk_30[8], v3->mUnk_30[9], v3->mUnk_30[10], 4);
             func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
                           func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_020c3f04, 0, func_020c3b7c,
                           (s32(*)()) func_020c3b60, func_020c3b54);

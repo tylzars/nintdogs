@@ -133,7 +133,7 @@ void func_020c1ea0(struct Unk020b89fc *a0) {
 
 void func_020c1e9c(void) {}
 
-void func_020c1e3c(void *a0, struct Unk020a561c *a1) {
+void func_020c1e3c(void *a0, struct Unk021555f4 *a1) {
     s32 v1;
 
     v1 = func_020b29bc(-1);
@@ -163,7 +163,7 @@ void func_020c1de0(struct Unk020ba16cB *a0) {
     a0->mUnk_00.mUnk_24 = 0x14000;
 }
 
-void func_020c1d04(struct Unk020ba16cB *a0, struct Unk020a561c *a1) {
+void func_020c1d04(struct Unk020ba16cB *a0, struct Unk021555f4 *a1) {
     s32 v1;
     s32 v2;
     struct Unk020b8774B b8;

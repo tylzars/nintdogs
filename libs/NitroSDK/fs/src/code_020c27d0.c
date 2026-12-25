@@ -115,7 +115,7 @@ void func_020c2fec(struct Unk020c2d2c *a0, s32 a1) {
     }
 }
 
-void func_020c2ea8(struct Unk020c2d2c *a0, struct Unk020a561c *a1) {
+void func_020c2ea8(struct Unk020c2d2c *a0, struct Unk021555f4 *a1) {
     s32 v1;
     s32 v2;
 
@@ -157,7 +157,7 @@ void func_020c2ea8(struct Unk020c2d2c *a0, struct Unk020a561c *a1) {
     func_020c2fec(a0, v2);
 }
 
-void func_020c2d2c(struct Unk020c2d2c *a0, struct Unk020a561c *a1) {
+void func_020c2d2c(struct Unk020c2d2c *a0, struct Unk021555f4 *a1) {
     s32 v1;
     s32 v2;
     s32 v4;
@@ -218,7 +218,7 @@ void func_020c2d14(struct Unk020c2d2c *a0, s32 a1) {
 
 void func_020c2d10(void) {}
 
-void func_020c2ce4(void *a0, struct Unk020a561c *a1) {
+void func_020c2ce4(void *a0, struct Unk021555f4 *a1) {
     func_020b313c(a0);
     func_020ba364(a0, a1);
 }

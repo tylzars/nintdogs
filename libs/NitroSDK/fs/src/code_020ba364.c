@@ -398,21 +398,21 @@ s32 func_020ba418(void *a0, s32 a1) {
     return ((a1 + 1) & 0xff) + 3 & 0xff;
 }
 
-void func_020ba364(struct Unk020b8774B *a0, struct Unk020a561c *a1) {
-    struct Unk020b8774B *v1;
+void func_020ba364(struct Unk020b8774B *a0, struct Unk021555f4 *a1) {
+    Vec3 *v1;
     Vec3 *v2;
     s32 v3;
     u16 v4;
     const s16 *v5;
 
-    v1 = &a1->mUnk_30;
-    v1->mUnk_00 = a0->mUnk_00;
-    v2 = &a1->mUnk_30.mUnk_0c;
+    v1 = &a1->mUnk_00.mUnk_30;
+    *v1 = a0->mUnk_00;
+    v2 = &a1->mUnk_00.mUnk_3c;
     *v2 = a0->mUnk_0c;
-    func_020b758c(&a1->mUnk_60, (Vec3 *) &a1->mUnk_30.mUnk_24, &a1->mUnk_30.mUnk_18, v1, v2, &a0->mUnk_18);
+    func_020b758c(&a1->mUnk_00.mUnk_60, &a1->mUnk_00.mUnk_54, &a1->mUnk_00.mUnk_48, v1, v2, &a0->mUnk_18);
     v3 = a0->mUnk_24;
     v4 = DEG_TO_ANGLE(v3);
     v5 = data_02124e64;
-    a1->mUnk_6c = v5[v4 >> 4 << 1];
-    a1->mUnk_6e = v5[(v4 >> 4 << 1) + 1];
+    a1->mUnk_00.mUnk_6c = v5[v4 >> 4 << 1];
+    a1->mUnk_00.mUnk_6e = v5[(v4 >> 4 << 1) + 1];
 }

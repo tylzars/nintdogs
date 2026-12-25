@@ -102,11 +102,11 @@ void func_020992dc(struct Unk02097a2c *a0, struct Unk02154228 *a1, s32 a2, s32 a
         data_02154e3c = 1;
         func_02097b58((s32) a1, a0, 0, data_0213d1ac, 0);
     }
-    data_02154e24.mUnk_00 = ((struct Unk020992dcB *) q)->mUnk_00;
-    data_02154e24.mUnk_02 = ((struct Unk020992dcB *) q)->mUnk_02;
+    data_02154e24.mUnk_00 = ((struct Unk020978b8B *) q)->mUnk_00;
+    data_02154e24.mUnk_02 = ((struct Unk020978b8B *) q)->mUnk_02;
     func_020976e8(&data_02154e24, p[0]);
-    ((struct Unk020992dcB *) q)->mUnk_00 = data_02154e24.mUnk_00;
-    ((struct Unk020992dcB *) q)->mUnk_02 = data_02154e24.mUnk_02;
+    ((struct Unk020978b8B *) q)->mUnk_00 = data_02154e24.mUnk_00;
+    ((struct Unk020978b8B *) q)->mUnk_02 = data_02154e24.mUnk_02;
     q += 4;
     i = (u32) v1 / (data_0213d1ac / 0x28);
     data_02154e24 = data_02154e50[i];

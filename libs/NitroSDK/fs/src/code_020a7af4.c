@@ -434,6 +434,6 @@ void func_020a7af4(void) {
     b4.x = 0;
     b4.y = 0;
     b4.z = 0;
-    func_020b780c(&data_021555fc->mUnk_0c, &b4, data_0213e8f8 + data_02159e78->mUnk_0c, 0, v1->mUnk_00);
+    func_020b780c(&data_021555fc->mUnk_0c.mUnk_00, &b4, data_0213e8f8 + data_02159e78->mUnk_0c, 0, v1->mUnk_00);
     data_021555fc->mUnk_0c.mUnk_00.y = v1->mUnk_04;
 }

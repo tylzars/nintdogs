@@ -8,32 +8,12 @@
 #include "code_020aa218.h"
 
 struct ItemObject;
-struct Unk020ab798;
-struct Unk020b114c;
 struct Unk020b114cB;
-struct Unk020b114cC;
-struct Unk020b114cZ;
-struct Unk020b1314V;
-struct Unk020ac8bc;
-struct Unk020b1428;
-struct Unk020b1428B;
-struct Unk020b1428Z;
-struct Unk020c3b60;
-
-struct Unk020b114cZ {
-    /* 0 */ struct Unk020b114cC mUnk_00;
-    /* c */ s32 pad_0c[1];
-};
-
-struct Unk020b1428Z {
-    /* 0 */ struct Unk020b1428B mUnk_00;
-    /* c */ s32 pad_0c[1];
-};
 
 void func_020b0e44(struct ItemObject *a0, s32 a1);
 s32 func_020b0f74(struct ItemObject *a0, s32 a1);
-void func_020b103c(struct Unk020c3b60 *a0, Vec3 *a1, s32 a2, s32 a3);
-void func_020b114c(struct ItemObject *a0, struct Unk020b114c *a1, struct Unk020b114cB *a2, s32 a3, s32 a4, s32 a5);
-void func_020b1314(struct Unk020ac8bc *a0, struct Unk020b1314V *a1, s32 a2, s32 a3, s32 a4);
-void func_020b1428(struct ItemObject *a0, struct Unk020b1428 *a1, s32 a2, s32 a3, s32 a4);
-void func_020b15c0(struct Unk020ab798 *a0, Vec3 *a1, s32 a2);
+void func_020b103c(struct ItemObject *a0, Vec3 *a1, s32 a2, s32 a3);
+void func_020b114c(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2, s32 a3, s32 a4, s32 a5);
+void func_020b1314(struct ItemObject *a0, Vec3 *a1, s32 a2, s32 a3, s32 a4);
+void func_020b1428(struct ItemObject *a0, Vec3 *a1, s32 a2, s32 a3, s32 a4);
+void func_020b15c0(struct ItemObject *a0, Vec3 *a1, s32 a2);

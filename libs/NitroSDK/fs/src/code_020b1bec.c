@@ -100,7 +100,7 @@ void func_020b2274(struct ItemObject *a0) {
     func_0208b9c8(&a0->mSound, 6);
 }
 
-s32 func_020b2188(Vec3 *a0, s32 a1, struct Unk020b2188 *a2, s32 a3) {
+s32 func_020b2188(Vec3 *a0, s32 a1, Vec3 *a2, s32 a3) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -110,13 +110,13 @@ s32 func_020b2188(Vec3 *a0, s32 a1, struct Unk020b2188 *a2, s32 a3) {
     s32 v7;
 
     v1 = a1 + a3;
-    v2 = a0->y - a2->mUnk_00.y;
+    v2 = a0->y - a2->y;
     v3 = v2 > 0 ? v2 : -v2;
     if (v3 < v1) {
-        v4 = a0->x - a2->mUnk_00.x;
+        v4 = a0->x - a2->x;
         v5 = v4 > 0 ? v4 : -v4;
         if (v5 < v1) {
-            v6 = a0->z - a2->mUnk_00.z;
+            v6 = a0->z - a2->z;
             v7 = v6 > 0 ? v6 : -v6;
             if (v7 < v1 && MUL_FIXED12_ROUNDED(v6, v6) + (MUL_FIXED12_ROUNDED(v4, v4) + MUL_FIXED12_ROUNDED(v2, v2)) <
                                MUL_FIXED12_ROUNDED(v1, v1)) {
@@ -184,7 +184,7 @@ s32 func_020b1d6c(u32 a0, s32 a1) {
     return v5 + (0x3c - a0) * 0x199;
 }
 
-s32 func_020b1bec(Vec3 *a0, s32 a1, s32 a2, Vec3 *a3, struct Unk020b1becB *a4) {
+s32 func_020b1bec(Vec3 *a0, s32 a1, s32 a2, Vec3 *a3, Vec3 *a4) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -201,18 +201,18 @@ s32 func_020b1bec(Vec3 *a0, s32 a1, s32 a2, Vec3 *a3, struct Unk020b1becB *a4) {
         v5 = FX_Div(a2 - v4, v4);
         v6 = a0->x;
         if (v6 >= 0) {
-            if (a4->mUnk_00 <= 0) {
+            if (a4->x <= 0) {
                 a3->x = a3->x + MUL_FIXED12_ROUNDED(v6, v5);
             }
-        } else if (a4->mUnk_00 >= 0) {
+        } else if (a4->x >= 0) {
             a3->x = a3->x + MUL_FIXED12_ROUNDED(v6, v5);
         }
         v7 = a0->z;
         if (v7 >= 0) {
-            if (a4->mUnk_08 <= 0) {
+            if (a4->z <= 0) {
                 a3->z = a3->z + MUL_FIXED12_ROUNDED(v7, v5);
             }
-        } else if (a4->mUnk_08 >= 0) {
+        } else if (a4->z >= 0) {
             a3->z = a3->z + MUL_FIXED12_ROUNDED(v7, v5);
         }
         return 1;

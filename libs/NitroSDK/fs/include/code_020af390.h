@@ -7,20 +7,6 @@
 
 struct NNSG3dRS;
 struct ItemObject;
-struct Unk020af650B;
-struct Unk020b1becB;
-
-struct Unk020af650B {
-    /* 0 */ u8 pad_00[0xc];
-    /* c */ Vec3 mUnk_0c;
-};
-
-struct Unk020b1becB {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 pad_0c[1];
-};
 
 extern const u8 data_0212bfbc[];
 extern const u8 data_0212bfcc[];

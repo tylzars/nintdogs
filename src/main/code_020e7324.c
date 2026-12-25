@@ -243,7 +243,7 @@ void func_020e76f8(struct Unk020e67e4 *a0) {
 }
 
 void func_020e74d8(struct Unk020e67e4 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    struct Unk0203b8e8 *v1;
+    struct Unk02023674B *v1;
     s32 v2;
     s32 v3;
     s32 v4;

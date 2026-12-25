@@ -120,7 +120,6 @@ void func_020b382c(struct Unk020b8774B *a0, struct Motion *a1, s32 a2, s32 a3);
 void func_020b3a08(struct Unk020b8774B *a0, struct Motion *a1, s32 a2, s32 a3);
 void func_020b3b60(struct Unk020b8774B *a0, s32 a1, s32 a2);
 
-struct Unk020b3cd8W;
 struct Unk020b3cd8X;
 struct Unk020b3cd8Y;
 struct Unk020b3cd8Z;
@@ -129,12 +128,6 @@ struct Unk020b47fcW;
 struct Unk020b47fcX;
 struct Unk020b47fcY;
 struct Unk020b47fcZ;
-
-struct Unk020b3cd8W {
-    /* 0 */ s32 pad_00[1];
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 pad_08[1];
-};
 
 struct Unk020b3cd8Z {
     /* 0 */ s32 pad_00[3];

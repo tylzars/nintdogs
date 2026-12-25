@@ -3,7 +3,7 @@
 #include "types.h"
 #include "sound_archive_open_and_lookup.h"
 
-struct Unk02086b68 {
+struct FSDirEntry {
     /* 00 */ FileCommandData mUnk_00;
     /* 0c */ u32 mUnk_0c;
     /* 10 */ u32 mUnk_10;

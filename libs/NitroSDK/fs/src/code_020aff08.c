@@ -85,7 +85,7 @@ s32 func_020aff08(struct ItemObject *a0, s32 a1, void *a2, void *a3, s32 a4, voi
     }
     v16 = &b84;
     func_020afc84_inline2(v16, 0);
-    v17 = func_020b1bec(&a0->mMotion.mPos, a1, a4, v16, (struct Unk020b1becB *) (&b12));
+    v17 = func_020b1bec(&a0->mMotion.mPos, a1, a4, v16, &b12);
     if (v17 == 0) {
         return v17;
     }

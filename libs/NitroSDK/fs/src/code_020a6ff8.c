@@ -302,8 +302,8 @@ s32 func_020a73dc(struct ItemObject *a0) {
 
 void func_020a72f0(struct Unk020a72f0 *a0) {
     s32 (*v1)();
-    struct Unk020a72f0C *v2;
-    struct Unk020a72f0C *v3;
+    struct ItemObject *v2;
+    struct ItemObject *v3;
     struct Unk020a72f0B *v4;
 
     if (!a0) {
@@ -318,9 +318,9 @@ void func_020a72f0(struct Unk020a72f0 *a0) {
     a0->mUnk_01 = a0->mUnk_01 | 1;
     v2 = a0->mUnk_18c;
     if (v2) {
-        v2->mUnk_20 = v2->mUnk_20 | 1;
+        v2->mModelObject.mModelFlags = v2->mModelObject.mModelFlags | 1;
         v3 = a0->mUnk_18c;
-        v3->mUnk_01 = v3->mUnk_01 | 1;
+        v3->mModelObject.mNode.mListFlags = v3->mModelObject.mNode.mListFlags | 1;
     }
     a0->mUnk_90 = 0;
     a0->mUnk_8a = 0;

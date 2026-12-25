@@ -4,7 +4,7 @@
 #include "code_020bd3bc.h"
 
 struct Unk020b89fc;
-struct Unk020a561c;
+struct Unk021555f4;
 struct Unk020ba16cB;
 void func_020c1ce0(void);
 void func_020c20fc(void *a0);
@@ -17,9 +17,9 @@ void func_020c1fa4(struct Unk020b89fc *a0);
 void func_020c1ed8(struct Unk020b89fc *a0);
 void func_020c1ea0(struct Unk020b89fc *a0);
 void func_020c1e9c();
-void func_020c1e3c(void *a0, struct Unk020a561c *a1);
+void func_020c1e3c(void *a0, struct Unk021555f4 *a1);
 void func_020c1e28(void *a0, s32 a1);
 void func_020c1de0();
-void func_020c1d04(struct Unk020ba16cB *a0, struct Unk020a561c *a1);
+void func_020c1d04(struct Unk020ba16cB *a0, struct Unk021555f4 *a1);
 void func_020c1cf0(void *a0, s32 a1);
 void func_020c1ce0(void);

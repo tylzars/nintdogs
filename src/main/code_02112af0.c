@@ -63,14 +63,14 @@ void func_021136a0(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mModelObject.mShpId = 0;
 }
 
-void func_0211361c(struct Unk020ab798 *a0, struct Unk020ab798B *a1) {
+void func_0211361c(struct ItemObject *a0, Vec3 *a1) {
     s32 v3;
     s32 v2;
     s32 v1;
 
     func_020b182c(a0, a1, 0);
-    v1 = a0->mUnk_b0.mVelocity.z;
-    v2 = a0->mUnk_b0.mVelocity.x;
+    v1 = a0->mMotion.mVelocity.z;
+    v2 = a0->mMotion.mVelocity.x;
     if (v1 <= 0) {
         v1 = -v1;
     }
@@ -78,13 +78,13 @@ void func_0211361c(struct Unk020ab798 *a0, struct Unk020ab798B *a1) {
         v2 = -v2;
     }
     v3 = (v2 + v1 << 3) + 0x666;
-    a0->mUnk_b0.mVelocity.y = a0->mUnk_b0.mVelocity.y + MUL_FIXED12_ROUNDED(v3, 0xcd);
-    if (a0->mUnk_b0.mVelocity.y > 0x666) {
-        a0->mUnk_b0.mVelocity.y = 0x666;
+    a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y + MUL_FIXED12_ROUNDED(v3, 0xcd);
+    if (a0->mMotion.mVelocity.y > 0x666) {
+        a0->mMotion.mVelocity.y = 0x666;
     }
 }
 
-void func_021135b4(struct ItemObject *a0, struct Unk020b1428 *a1) {
+void func_021135b4(struct ItemObject *a0, Vec3 *a1) {
     s32 v1;
 
     v1 = a0->mMotion.mVelocity.y;
@@ -95,11 +95,11 @@ void func_021135b4(struct ItemObject *a0, struct Unk020b1428 *a1) {
     func_020b1428(a0, a1, 0xa40, 0xe6a, 0);
 }
 
-void func_02113570(struct Unk020c3b60 *a0, Vec3 *a1) {
+void func_02113570(struct ItemObject *a0, Vec3 *a1) {
     func_020b103c(a0, a1, 0xa40, 0);
-    a0->mUnk_b0.y = a0->mUnk_b0.y + 0x19a;
-    if (a0->mUnk_b0.y > 0x666) {
-        a0->mUnk_b0.y = 0x666;
+    a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y + 0x19a;
+    if (a0->mMotion.mVelocity.y > 0x666) {
+        a0->mMotion.mVelocity.y = 0x666;
     }
 }
 
@@ -305,21 +305,21 @@ void func_021130b0(struct ItemObject *a0) {
     }
 }
 
-void func_02113074(struct Unk020ab798 *a0, struct Unk02113074 *a1) {
-    struct Unk020ab798B *v1;
-    struct Unk020ab798B b0;
+void func_02113074(struct ItemObject *a0, Vec3 *a1) {
+    Vec3 *v1;
+    Vec3 b0;
 
     v1 = &b0;
-    v1->mUnk_00 = a1->mUnk_00;
-    b0.mUnk_00.mUnk_04 = 0;
+    *v1 = *a1;
+    b0.y = 0;
     func_020b182c(a0, v1, -3);
 }
 
-void func_02113048(struct ItemObject *a0, struct Unk020b114c *a1, struct Unk020b114cB *a2) {
+void func_02113048(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2) {
     func_020b114c(a0, a1, a2, 0x99c, 0x99c, 0);
 }
 
-void func_02113030(struct Unk020c3b60 *a0, Vec3 *a1) {
+void func_02113030(struct ItemObject *a0, Vec3 *a1) {
     func_020b103c(a0, a1, 0x99c, 0);
 }
 

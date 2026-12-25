@@ -9,7 +9,7 @@
 
 struct Unk02002e48;
 struct Unk02002fe8Z;
-struct Unk02003250Z;
+struct Unk021540d0;
 struct Unk0207d42cB;
 struct Unk0207d42cC;
 struct KeyState;
@@ -32,14 +32,6 @@ struct Unk02002fe8Z {
     /* 14 */ NNSFndHeapHandle mUnk_14;
     /* 18 */ struct Unk02002e48 mUnk_18;
     /* 34 */ NNSFndHeapHandle mUnk_34;
-};
-
-struct Unk02003250Z {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 mUnk_04[13];
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
 };
 
 struct Unk0207d42cC {
@@ -92,7 +84,7 @@ NNSFndHeapHandle func_02002ff8(void);
 void func_02003008(void (*a0)());
 void func_0200303c(void);
 void func_02003110(void);
-void func_02003250(struct Unk02003250Z *a0);
+void func_02003250(struct Unk021540d0 *a0);
 void func_0200313c(void);
 
 struct Unk02004f00;

@@ -756,13 +756,7 @@ s32 func_02034430(void *a0, struct ItemObject *a1, s32 a2);
 
 s32 func_020344e8(struct DogObject *a0);
 
-struct Unk02034fc0Z;
 struct Unk02139b78;
-
-struct Unk02034fc0Z {
-    /* 0 */ Vec3 mUnk_00;
-    /* c */ s32 pad_0c[1];
-};
 
 struct Unk02139b78 {
     /* 0 */ s16 mUnk_00;
@@ -851,13 +845,6 @@ void func_02036b54(struct DogObject *a0, s32 a1);
 
 s32 func_02036c18(void *a0, s32 a1, s32 a2);
 
-struct Unk02037130Z;
-
-struct Unk02037130Z {
-    /* 0 */ Vec3 mUnk_00;
-    /* c */ s32 pad_0c[1];
-};
-
 extern void (*data_02139cb4[])(struct DogObject *);
 extern s32 data_02139cfc[];
 extern s32 data_02139d18[];
@@ -937,7 +924,7 @@ void func_0203b3c4(struct DogObject *a0);
 void func_0203b40c(struct DogObject *a0);
 void func_0203b458(struct DogObject *a0);
 void func_0203b474(struct DogObject *a0);
-void *func_0203b8e8(u32 a0, s32 a1);
+struct Unk02023674B *func_0203b8e8(u32 a0, s32 a1);
 s32 func_0203b920(struct DogObject *a0);
 
 void func_ov003_021620c8(struct DogObject *a0);

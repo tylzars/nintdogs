@@ -9,7 +9,6 @@
 
 struct Motion;
 struct Unk0207d42cB;
-struct Unk020a561c;
 struct Unk020b8774B;
 struct Unk020b3b60;
 struct Unk020b777cB;
@@ -78,16 +77,16 @@ struct Unk020ba16cB {
     /* 2a */ u8 pad_2a[0x2];
 };
 
-struct Unk020a561c {
-    /* 000 */ s32 pad_00[9];
-    /* 024 */ u16 mUnk_24;
-    /* 026 */ u8 pad_26[0xa];
-    /* 030 */ struct Unk020b8774B mUnk_30;
-    /* 058 */ s32 pad_58[2];
-    /* 060 */ Vec3 mUnk_60;
-    /* 06c */ u16 mUnk_6c;
-    /* 06e */ u16 mUnk_6e;
-    /* 070 */ u8 pad_70[0x12];
+struct Unk020bad7c {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ u8 pad_04[0x1c];
+    /* 20 */ struct Unk0213eee8 mUnk_20[1];
+};
+
+struct Unk021555f4 {
+    /* 000 */ struct Unk020c9e1c mUnk_00;
+    /* 07c */ s32 mUnk_7c;
+    /* 080 */ u16 mUnk_80;
     /* 082 */ s16 mUnk_82;
     /* 084 */ s16 mUnk_84;
     /* 086 */ u16 mUnk_86;
@@ -104,39 +103,11 @@ struct Unk020a561c {
     /* 318 */ u8 mUnk_318[0x4];
 };
 
-struct Unk020bad7c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x1c];
-    /* 20 */ struct Unk0213eee8 mUnk_20[1];
-};
-
-struct Unk021555f4 {
-    /* 000 */ struct Unk020c9e1c mUnk_00;
-    /* 07c */ s32 mUnk_7c;
-    /* 080 */ u16 mUnk_80;
-    /* 082 */ u16 mUnk_82;
-    /* 084 */ s16 mUnk_84;
-    /* 086 */ u16 mUnk_86;
-    /* 088 */ struct Unk020b89fc mUnk_88;
-    /* 100 */ u8 mUnk_100[0x8];
-    /* 108 */ u8 mUnk_108[0x3c];
-    /* 144 */ struct Unk020b8774 mUnk_144;
-    /* 1b4 */ struct Unk02155638 mUnk_1b4;
-    /* 1f0 */ u8 mUnk_1f0[0x2c];
-    /* 21c */ struct Unk020bd200 mUnk_21c;
-    /* 27c */ struct Unk020c2d2c mUnk_27c;
-    /* 2c4 */ u8 mUnk_2c4[0x28];
-    /* 2ec */ u16 mUnk_2ec;
-    /* 2ee */ u8 pad_2ee[0x2];
-    /* 2f0 */ u8 mUnk_2f0[0x28];
-    /* 318 */ u8 mUnk_318[0x4];
-};
-
 extern u16 data_0213e718;
 extern struct Unk021555f4 *data_021555f4;
 
 void func_020a54c0(void);
-void func_020a561c(struct Unk020a561c *a0);
+void func_020a561c(struct Unk021555f4 *a0);
 void func_020a5828(void);
 void func_020a5844(void);
 void func_020a5860(void);
@@ -159,5 +130,5 @@ s32 func_020a5d54(void);
 s32 func_020a5dcc(void);
 void func_020a5de0(s32 a0);
 void func_020a5ec8(void);
-void func_020a561c(struct Unk020a561c *a0);
+void func_020a561c(struct Unk021555f4 *a0);
 void func_020a54c0(void);

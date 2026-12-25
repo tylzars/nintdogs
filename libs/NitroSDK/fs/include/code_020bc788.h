@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct Unk0207d42cB;
-struct Unk020a561c;
+struct Unk021555f4;
 struct Unk020bcfb0;
 struct Unk020b8774B;
 struct Unk020bd200;
@@ -30,4 +30,4 @@ void func_020bd064(void *a0, s32 a1, void *a2);
 void func_020bd080(struct Unk020bcfb0 *a0, Vec3 *a1);
 void func_020bd108(struct Unk020bcfb0 *a0, struct Unk0207d42cB **a1, s32 a2, s32 a3);
 void func_020bd1d8(struct Unk020bd200 *a0, s32 a1);
-void func_020bd200(struct Unk020bd200 *a0, struct Unk020a561c *a1);
+void func_020bd200(struct Unk020bd200 *a0, struct Unk021555f4 *a1);

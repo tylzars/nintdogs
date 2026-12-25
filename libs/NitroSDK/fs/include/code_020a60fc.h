@@ -7,7 +7,6 @@
 struct DogObject;
 struct Unk02089ccc;
 struct Unk020a72f0;
-struct Unk020a72f0C;
 struct ItemObject;
 struct ItemManager;
 
@@ -29,18 +28,11 @@ struct Unk020a72f0 {
     /* 09c */ s16 mUnk_9c;
     /* 09e */ u16 mUnk_9e;
     /* 0a0 */ u8 pad_a0[0xec];
-    /* 18c */ struct Unk020a72f0C *mUnk_18c;
+    /* 18c */ struct ItemObject *mUnk_18c;
     union {
         /* 190 */ struct DogSoundEmitter mUnk_190;
         /* 190 */ struct Unk02089ccc mUnk_190B;
     };
-};
-
-struct Unk020a72f0C {
-    /* 00 */ u8 pad_00[0x1];
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 pad_02[0x1e];
-    /* 20 */ u16 mUnk_20;
 };
 
 s32 func_020a60fc(s32 a0);

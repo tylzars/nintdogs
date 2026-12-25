@@ -116,7 +116,7 @@ s32 func_020afc84(struct ItemObject *a0, s32 a1, void *a2, void *a3, s32 a4, voi
     }
     v17 = &b84;
     func_020afc84_inline2(v17, 0);
-    v18 = func_020b1bec(&a0->mMotion.mPos, a1, a4, v17, (struct Unk020b1becB *) (&b12));
+    v18 = func_020b1bec(&a0->mMotion.mPos, a1, a4, v17, &b12);
     if (v18 == 0) {
         return v18;
     }
@@ -308,12 +308,12 @@ void func_020af668(struct NNSG3dRS *a0, MtxFx43 *a1) {
     func_020af708(a0, a1, 9);
 }
 
-static inline struct Unk020af650B *func_020af650_inline(struct ItemObject *a0) {
+static inline struct Unk020aef68B *func_020af650_inline(struct ItemObject *a0) {
     return a0->mWork;
 }
 
 void func_020af650(struct ItemObject *a0, Vec3 *a1) {
-    *a1 = func_020af650_inline(a0)->mUnk_0c;
+    *a1 = func_020af650_inline(a0)->mUnk_00[1];
 }
 
 void func_020af390(struct ItemObject *a0, s32 *a1) {

@@ -574,7 +574,7 @@ void func_020b410c(struct Unk020b8774B *a0, s32 a1) {
     v2 = data_0213ed0c;
     v3 = func_02028120(v1);
     v4 = (s64) v3 * v2;
-    func_020b780c(a0, &a0->mUnk_0c, (s32) ((v4 + 0x800) >> 12), 0, data_02155620);
+    func_020b780c(&a0->mUnk_00, &a0->mUnk_0c, (s32) ((v4 + 0x800) >> 12), 0, data_02155620);
     a0->mUnk_00.y = data_02155630;
     v5 = a0->mUnk_00.z;
     v6 = a0->mUnk_00.x;
@@ -707,7 +707,7 @@ void func_020b3cd8(void *a0, s32 a1, struct Unk020b3cd8Y *a2, s32 a3) {
     void *v1;
     s32 v2;
     struct Unk020b3cd8X *v3;
-    struct Unk020b3cd8W b20;
+    Vec3 b20;
     Vec3 b32;
     struct Unk020b3cd8X b44;
     Vec3 b56;
@@ -720,8 +720,8 @@ void func_020b3cd8(void *a0, s32 a1, struct Unk020b3cd8Y *a2, s32 a3) {
     b56.x = 0;
     b56.y = 0;
     b56.z = 0;
-    func_020b780c((struct Unk020b8774B *) (&b20), &b56, data_02159e78->mUnk_0c, 0, v2);
-    b20.mUnk_04 = data_02155624;
+    func_020b780c(&b20, &b56, data_02159e78->mUnk_0c, 0, v2);
+    b20.y = data_02155624;
     func_02027658(v1, &b32);
     v3 = &b44;
     v3->mUnk_00 = a2->mUnk_bc;
@@ -1155,7 +1155,7 @@ void func_020b2e1c(struct Unk020b8774B *a0, u16 a1) {
     b4.x = 0;
     b4.y = 0;
     b4.z = 0;
-    func_020b780c(a0, &b4, data_02159e78->mUnk_0c, 0, a1);
+    func_020b780c(&a0->mUnk_00, &b4, data_02159e78->mUnk_0c, 0, a1);
     a0->mUnk_00.y = 0x14000;
     v1 = a0->mUnk_00.z;
     a0->mUnk_0c.x = -a0->mUnk_00.x;
@@ -1173,7 +1173,7 @@ void func_020b2da0(struct Unk020b8774B *a0, u16 a1) {
     b4.x = 0;
     b4.y = 0;
     b4.z = 0;
-    func_020b780c(a0, &b4, data_02159e78->mUnk_0c, 0, a1);
+    func_020b780c(&a0->mUnk_00, &b4, data_02159e78->mUnk_0c, 0, a1);
     a0->mUnk_00.y = 0x1e000;
     a0->mUnk_0c.x = 0;
     a0->mUnk_0c.y = 0;
@@ -1190,7 +1190,7 @@ void func_020b2d2c(struct Unk020b8774B *a0, s32 a1, u16 a2, s32 a3) {
     b4.x = 0;
     b4.y = 0;
     b4.z = 0;
-    func_020b780c(a0, &b4, a1, 0, a2);
+    func_020b780c(&a0->mUnk_00, &b4, a1, 0, a2);
     a0->mUnk_00.y = a3;
     a0->mUnk_0c.x = 0;
     a0->mUnk_0c.y = 0;

@@ -1019,8 +1019,7 @@ struct Unk020208f4K {
     };
     /* 10 */ u8 pad_10[0x2];
     /* 12 */ u16 mUnk_12[0xb];
-    /* 28 */ u8 mUnk_28;
-    /* 29 */ u8 pad_29[0x13];
+    /* 28 */ u8 mUnk_28[0x14];
 };
 
 struct Unk020cd6bc {
@@ -1157,9 +1156,7 @@ struct DogManager {
     /* 0064 */ struct Unk0203b934_108 *mUnk_64;
     /* 0068 */ Vec3 mUnk_68;
     /* 0074 */ Vec3 mUnk_74;
-    /* 0080 */ s32 mUnk_80;
-    /* 0084 */ s32 mUnk_84;
-    /* 0088 */ s32 mUnk_88;
+    /* 0080 */ Vec3 mUnk_80;
     /* 008c */ Vec3 mUnk_8c;
     /* 0098 */ s32 mUnk_98;
     /* 009c */ void *mUnk_9c;
@@ -1204,13 +1201,6 @@ struct Unk02159e7cB {
 };
 
 extern struct Unk02159e7cB *data_02159e7c;
-
-struct Unk020aba98B;
-
-struct Unk020aba98B {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ s32 mUnk_10;
-};
 struct ParticleList;
 struct Unk02111fc4;
 struct Unk021444acB;

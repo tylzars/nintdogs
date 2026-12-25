@@ -439,7 +439,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
             v22 = func_01ffdb08(data_02159e94->mUnk_11c);
             v23 = func_02022d68(v22);
             v24 = func_02022d18(v22);
-            if (v23 != 0 && *(u16 *) func_0203b8e8(v23, v24) == 1 && (u32) func_02027478(v22) > 0x3c) {
+            if (v23 != 0 && func_0203b8e8(v23, v24)->mUnk_00 == 1 && (u32) func_02027478(v22) > 0x3c) {
                 func_020decd0(a0, 0x12);
                 func_020dec04(a0, 1);
                 a0->mUnk_118 = 0x1c;

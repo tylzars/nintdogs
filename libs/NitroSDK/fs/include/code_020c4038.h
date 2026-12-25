@@ -5,11 +5,8 @@
 
 struct Unk0207d42cB;
 struct ItemObject;
-struct Unk020ab798;
-struct Unk020b114c;
 struct Unk020b114cB;
 struct Unk020b89fc;
-struct Unk020c3b60;
 struct Unk0213eaa8B;
 
 extern s32 data_02140c14;
@@ -27,9 +24,9 @@ void func_020c454c(struct ItemObject *a0);
 void func_020c45c0(struct ItemObject *a0);
 void func_020c471c(struct ItemObject *a0);
 void func_020c48c4(struct ItemObject *a0, s32 a1);
-void func_020c48d0(struct Unk020c3b60 *a0, Vec3 *a1);
-void func_020c48ec(struct ItemObject *a0, struct Unk020b114c *a1, struct Unk020b114cB *a2);
-void func_020c4920(struct Unk020ab798 *a0, Vec3 *a1);
+void func_020c48d0(struct ItemObject *a0, Vec3 *a1);
+void func_020c48ec(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2);
+void func_020c4920(struct ItemObject *a0, Vec3 *a1);
 void func_020c4938(struct ItemObject *a0);
 void func_020c4ab0(struct ItemObject *a0);
 void func_020c4abc(struct ItemObject *a0, struct Unk0207d42cB **a1);

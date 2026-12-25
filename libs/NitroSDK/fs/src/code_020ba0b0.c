@@ -49,13 +49,13 @@ s32 func_020ba164(void *a0, s32 a1) {
 }
 
 void func_020ba108(struct Unk0215563c *a0, struct Unk020b8774B *a1) {
-    func_020b780c(a1, &a0->mUnk_00, a0->mUnk_1c, a0->mUnk_18, a0->mUnk_1a);
+    func_020b780c(&a1->mUnk_00, &a0->mUnk_00, a0->mUnk_18.mUnk_04, a0->mUnk_18.mUnk_00, a0->mUnk_18.mUnk_02);
     a1->mUnk_0c = a0->mUnk_00;
     a1->mUnk_18 = a0->mUnk_0c;
     a1->mUnk_24 = a0->mUnk_20;
 }
 
-void func_020ba0b0(struct Unk020b8774B *a0, struct Unk020ba0b0W *a1) {
+void func_020ba0b0(struct Unk020b8774B *a0, struct Unk0215563c *a1) {
     func_020b777c(&a0->mUnk_00, &a0->mUnk_0c, &a1->mUnk_18.mUnk_04, &a1->mUnk_18, &a1->mUnk_18.mUnk_02);
     a1->mUnk_00 = a0->mUnk_0c;
     a1->mUnk_0c = a0->mUnk_18;

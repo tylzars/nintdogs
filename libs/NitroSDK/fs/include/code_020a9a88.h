@@ -3,7 +3,6 @@
 #include "types.h"
 #include "main/code_020208f4.h"
 
-struct Unk0206ccdc;
 struct Unk020bcfb0;
 struct ItemObject;
 
@@ -17,9 +16,9 @@ struct Unk020bcfb0 {
     /* 16 */ u8 pad_16[0x2];
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
-    /* 20 */ struct Unk0206ccdc mUnk_20;
+    /* 20 */ MtxFx43 mUnk_20;
     /* 50 */ u8 pad_50[0x30];
-    /* 80 */ struct Unk0206ccdc mUnk_80;
+    /* 80 */ MtxFx43 mUnk_80;
 };
 
 extern s32 data_0213e9dc;

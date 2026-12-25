@@ -30,14 +30,14 @@ static inline void *func_020b89fc_inline(s32 a0) {
     return a0 < 0 || gItemManager->mItemCount <= a0 ? 0 : (void *) gItemManager->mItems[a0];
 }
 
-void func_020b89fc(struct Unk020b89fc *a0, struct Unk020a561c *a1) {
+void func_020b89fc(struct Unk020b89fc *a0, struct Unk021555f4 *a1) {
     s32 v2;
     s32 v3;
     s32 v4;
     s32 v5;
     s32 v6;
     s32 v8;
-    void *v11;
+    struct ItemObject *v11;
     s32 v12;
     struct Unk020b47fcV *v15;
     struct Unk020b3cd8Y *v18;
@@ -50,8 +50,8 @@ void func_020b89fc(struct Unk020b89fc *a0, struct Unk020a561c *a1) {
     s32 v29;
     s32 v30;
     s32 v38;
-    struct Unk020b89fcV b8;
-    struct Unk020b89fcX b48;
+    struct Unk020b8774B b8;
+    struct Unk020b8774B b48;
     Vec3 b88;
     Vec3 b100;
     Vec3 b112;
@@ -190,86 +190,86 @@ void func_020b89fc(struct Unk020b89fc *a0, struct Unk020a561c *a1) {
             a0->mUnk_48 = a0->mUnk_44;
         }
     }
-    b48.mUnk_00 = a0->mUnk_00;
+    b48 = a0->mUnk_00;
     v8 = a0->mUnk_34;
     switch (v8) {
         case 2:
             func_020a7dc0(&b88);
-            func_020b70e0(&b48.mUnk_00, &b88, func_020a5fcc()->mUnk_00.mUnk_70);
+            func_020b70e0(&b48, &b88, func_020a5fcc()->mUnk_00.mUnk_70);
             break;
         case 3:
             v11 = func_020b89fc_inline(data_02159e94->mUnk_7a);
             func_020a7dc0(&b100);
-            func_020b6a24(&b48.mUnk_00, &b100, func_020a5fcc()->mUnk_00.mUnk_70, v11);
+            func_020b6a24(&b48, &b100, func_020a5fcc()->mUnk_00.mUnk_70, v11);
             break;
         case 4:
             func_020a7dc0(&b112);
-            func_020b6964(&b48.mUnk_00, &b112, func_020a5d54());
+            func_020b6964(&b48, &b112, func_020a5d54());
             break;
         case 5:
             func_020a7dc0(&b124);
-            func_020b6740(&b48.mUnk_00, &b124, func_020a5d54());
+            func_020b6740(&b48, &b124, func_020a5d54());
             break;
         case 6:
             func_020a7dc0(&b136);
-            func_020b651c(&b48.mUnk_00, &b136, func_020a5d54());
+            func_020b651c(&b48, &b136, func_020a5d54());
             break;
         case 7:
             func_020a7dc0(&b148);
-            func_020b62f8(&b48.mUnk_00, &b148, func_020a5d54());
+            func_020b62f8(&b48, &b148, func_020a5d54());
             break;
         case 8:
             func_020a7dc0(&b160);
-            func_020b60d4(&b48.mUnk_00, &b160, func_020a5d54());
+            func_020b60d4(&b48, &b160, func_020a5d54());
             break;
         case 9:
             func_020a7dc0(&b172);
-            func_020b5eb0(&b48.mUnk_00, &b172, func_020a5d54());
+            func_020b5eb0(&b48, &b172, func_020a5d54());
             break;
         case 0xa:
             func_020a7dc0(&b184);
-            func_020b5c8c(&b48.mUnk_00, &b184, func_020a5d54());
+            func_020b5c8c(&b48, &b184, func_020a5d54());
             break;
         case 0xb:
             func_020a7dc0(&b196);
-            func_020b5a68(&b48.mUnk_00, &b196, func_020a5d54());
+            func_020b5a68(&b48, &b196, func_020a5d54());
             break;
         case 0xc:
             func_020a7dc0(&b208);
-            func_020b5844(&b48.mUnk_00, &b208, func_020a5d54());
+            func_020b5844(&b48, &b208, func_020a5d54());
             break;
         case 0xd:
             func_020a7dc0(&b220);
-            func_020b5620(&b48.mUnk_00, &b220, func_020a5d54());
+            func_020b5620(&b48, &b220, func_020a5d54());
             break;
         case 0xe:
             func_020a7dc0(&b232);
-            func_020b53fc(&b48.mUnk_00, &b232, func_020a5d54());
+            func_020b53fc(&b48, &b232, func_020a5d54());
             break;
         case 0xf:
             func_020a7dc0(&b244);
-            func_020b52f4(&b48.mUnk_00, &b244, func_020a5d54());
+            func_020b52f4(&b48, &b244, func_020a5d54());
             break;
         case 0x10:
             func_020a7dc0(&b256);
-            func_020b4754(&b48.mUnk_00, (struct Motion *) &b256);
+            func_020b4754(&b48, (struct Motion *) &b256);
             break;
         case 0x11:
             func_020a7dc0(&b268);
-            func_020b450c(&b48.mUnk_00, &b268, func_020a5fcc()->mUnk_00.mUnk_70);
+            func_020b450c(&b48, &b268, func_020a5fcc()->mUnk_00.mUnk_70);
             break;
         case 0x12:
             func_020a7dc0(&b280);
             v12 = func_020a5fcc()->mUnk_00.mUnk_70;
-            func_020b43d0(&b48.mUnk_00, &b280, v12, func_020a5d54());
+            func_020b43d0(&b48, &b280, v12, func_020a5d54());
             break;
         case 0x13:
             func_020a7dc0(&b292);
-            func_020b4310(&b48.mUnk_00, &b292, func_020a5d54());
+            func_020b4310(&b48, &b292, func_020a5d54());
             break;
         case 0x14:
             func_020a7dc0(&b304);
-            func_020b4754(&b48.mUnk_00, (struct Motion *) &b304);
+            func_020b4754(&b48, (struct Motion *) &b304);
             break;
         case 0x15:
             func_02044980(0);
@@ -284,29 +284,29 @@ void func_020b89fc(struct Unk020b89fc *a0, struct Unk020a561c *a1) {
             func_020b3cd8(&b48, func_020a5d54(), v18, v19);
             break;
         case 0x17:
-            func_020b410c(&b48.mUnk_00, func_020a5d54());
+            func_020b410c(&b48, func_020a5d54());
             break;
         case 0x18:
             a0->mUnk_74 = a0->mUnk_74 + 0x20;
-            func_020b2e1c(&b48.mUnk_00, a0->mUnk_74);
+            func_020b2e1c(&b48, a0->mUnk_74);
             break;
         case 0x19:
             func_020a7dc0(&b328);
             v20 = func_020a5fcc()->mUnk_00.mUnk_70;
-            func_020b3a08(&b48.mUnk_00, (struct Motion *) &b328, v20, func_020a5d54());
+            func_020b3a08(&b48, (struct Motion *) &b328, v20, func_020a5d54());
             break;
         case 0x1a:
             func_020a7dc0(&b340);
             v21 = func_020a5fcc()->mUnk_00.mUnk_70;
-            func_020b382c(&b48.mUnk_00, (struct Motion *) &b340, v21, func_020a5d54());
+            func_020b382c(&b48, (struct Motion *) &b340, v21, func_020a5d54());
             break;
         case 0x1b:
             v24 = func_020b89fc_inline(data_02159e94->mUnk_7a);
-            func_020b3708(&b48.mUnk_00, v24);
+            func_020b3708(&b48, v24);
             break;
         case 0x1c:
             v27 = func_020b89fc_inline(data_02159e94->mUnk_7a);
-            func_020b35b4(&b48.mUnk_00, v27);
+            func_020b35b4(&b48, v27);
             break;
     }
     a0->mUnk_50 = a0->mUnk_50 - 1;
@@ -316,38 +316,38 @@ void func_020b89fc(struct Unk020b89fc *a0, struct Unk020a561c *a1) {
     } else {
         v29 = 0x3c - v28;
         v30 = data_02134f84.mUnk_08((v29 << 0xc) / 0x3c);
-        b48.mUnk_00.mUnk_0c.x = func_020b89fc_inline2(a0->mUnk_54.x, b48.mUnk_00.mUnk_0c.x, v30);
-        b48.mUnk_00.mUnk_0c.y = func_020b89fc_inline2(a0->mUnk_54.y, b48.mUnk_00.mUnk_0c.y, v30);
-        b48.mUnk_00.mUnk_0c.z = func_020b89fc_inline2(a0->mUnk_54.z, b48.mUnk_00.mUnk_0c.z, v30);
+        b48.mUnk_0c.x = func_020b89fc_inline2(a0->mUnk_54.x, b48.mUnk_0c.x, v30);
+        b48.mUnk_0c.y = func_020b89fc_inline2(a0->mUnk_54.y, b48.mUnk_0c.y, v30);
+        b48.mUnk_0c.z = func_020b89fc_inline2(a0->mUnk_54.z, b48.mUnk_0c.z, v30);
     }
     if (a0->mUnk_48 == 0) {
         a0->mUnk_48 = func_020b9480(a0->mUnk_34);
     }
     if (a0->mUnk_4c == 1) {
-        a0->mUnk_00 = b48.mUnk_00;
+        a0->mUnk_00 = b48;
         a0->mUnk_4c = 0;
     } else {
         v38 = a0->mUnk_48;
         switch (v38) {
             case 1:
-                a0->mUnk_00 = b48.mUnk_00;
+                a0->mUnk_00 = b48;
                 break;
             case 2:
-                func_020ba16c(&a0->mUnk_00, &a0->mUnk_00, &b48.mUnk_00, 0x400, 0x400, 0x100);
+                func_020ba16c(&a0->mUnk_00, &a0->mUnk_00, &b48, 0x400, 0x400, 0x100);
                 break;
             case 3:
-                func_020ba16c(&a0->mUnk_00, &a0->mUnk_00, &b48.mUnk_00, 0x200, 0x200, 0x100);
+                func_020ba16c(&a0->mUnk_00, &a0->mUnk_00, &b48, 0x200, 0x200, 0x100);
                 break;
             case 4:
-                func_020ba16c(&a0->mUnk_00, &a0->mUnk_00, &b48.mUnk_00, 0x80, 0x80, 0x40);
+                func_020ba16c(&a0->mUnk_00, &a0->mUnk_00, &b48, 0x80, 0x80, 0x40);
                 break;
             case 5:
-                func_020ba16c(&a0->mUnk_00, &a0->mUnk_00, &b48.mUnk_00, 0x40, 0x40, 0x20);
+                func_020ba16c(&a0->mUnk_00, &a0->mUnk_00, &b48, 0x40, 0x40, 0x20);
                 break;
         }
     }
-    b8.mUnk_00 = a0->mUnk_00;
+    b8 = a0->mUnk_00;
     func_020b9384(&a0->mUnk_00, &b8);
-    func_020ba364(&b8.mUnk_00, a1);
+    func_020ba364(&b8, a1);
     a0->mUnk_76 = data_02159e94->mUnk_7c;
 }

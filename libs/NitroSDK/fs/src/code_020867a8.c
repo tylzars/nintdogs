@@ -9,14 +9,14 @@
 u8 data_0213ce50[] = ":/";
 
 s32 func_02086d84(FSFile *a0) {
-    struct Unk02086b68 *v1;
+    struct FSDirEntry *v1;
     s32 v2;
     s32 v3;
     u8 b0;
     u16 b2;
     SyncReadParam b4;
 
-    v1 = (struct Unk02086b68 *) a0->mArg.e.mEntry;
+    v1 = a0->mArg.e.mEntry;
     b4.mArc = a0->mArc;
     b4.mPos = a0->mProp.h.mPos;
     func_02087034(&b4, &b0, 1);
@@ -60,7 +60,7 @@ static inline int func_02086b68_inline(u32 a0) {
 
 s32 func_02086b68(FSFile *v1) {
     u32 v2;
-    struct Unk02086b68 v3;
+    struct FSDirEntry v3;
     const u8 *v4;
     u32 v5;
     s32 v6;
@@ -95,7 +95,7 @@ s32 func_02086b68(FSFile *v1) {
         if (v6 > FS_NAME_MAX) {
             return ARCHIVE_RESULT_FAILED;
         }
-        v1->mArg.e.mEntry = (struct FSDirEntry *) &v3;
+        v1->mArg.e.mEntry = &v3;
         v1->mArg.e.mSkipString = 0;
         do {
             if (func_020870e4(v1, ARCHIVE_COMMAND_LIST_DIR_ENTRY) != ARCHIVE_RESULT_SUCCESS) {
@@ -149,7 +149,7 @@ s32 func_020867a8(FSFile *a0) {
     s32 v8;
     u8 *v16;
     u32 v17;
-    struct Unk02086b68 b4;
+    struct FSDirEntry b4;
     FSFile b152;
 
     v1 = &a0->mArg;
@@ -172,7 +172,7 @@ s32 func_020867a8(FSFile *a0) {
                 if (v6 == 0) {
                     v7 = b152.mParentId;
                 }
-                b152.mArg.e.mEntry = (struct FSDirEntry *) &b4;
+                b152.mArg.e.mEntry = &b4;
                 b152.mArg.e.mSkipString = 1;
                 while (func_020870e4(&b152, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == 0) {
                     if (b4.mUnk_0c == 0 && b4.mUnk_00.d.mId.mFileId == v4) {
@@ -205,7 +205,7 @@ s32 func_020867a8(FSFile *a0) {
             SetFileDirectoryByNumber(&b152, v5);
             do {
                 SetFileDirectoryByNumber(&b152, b152.mParentId);
-                b152.mArg.e.mEntry = (struct FSDirEntry *) &b4;
+                b152.mArg.e.mEntry = &b4;
                 b152.mArg.e.mSkipString = 1;
                 while (func_020870e4(&b152, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == 0) {
                     if (b4.mUnk_0c != 0 && b4.mUnk_00.h.mOwnId == v9) {
@@ -236,7 +236,7 @@ s32 func_020867a8(FSFile *a0) {
     }
     SetFileDirectoryByNumber(&b152, v5);
     if (v4 != FS_NO_DIR) {
-        b152.mArg.e.mEntry = (struct FSDirEntry *) &b4;
+        b152.mArg.e.mEntry = &b4;
         b152.mArg.e.mSkipString = 0;
         while (func_020870e4(&b152, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == 0) {
             if (b4.mUnk_0c == 0 && b4.mUnk_00.d.mId.mFileId == v4) {
@@ -256,7 +256,7 @@ s32 func_020867a8(FSFile *a0) {
     if (v5 != 0) {
         do {
             SetFileDirectoryByNumber(&b152, b152.mParentId);
-            b152.mArg.e.mEntry = (struct FSDirEntry *) &b4;
+            b152.mArg.e.mEntry = &b4;
             b152.mArg.e.mSkipString = 0;
             (v16 + v17)[-1] = '/';
             v17--;

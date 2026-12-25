@@ -162,19 +162,21 @@ void func_020c4938(struct ItemObject *a0) {
     }
 }
 
-void func_020c4920(struct Unk020ab798 *a0, Vec3 *a1) {
-    func_020b15c0(a0, a1, a0->mUnk_214->mUnk_00->mUnk_0c);
+void func_020c4920(struct ItemObject *a0, Vec3 *a1) {
+    struct Unk0210d688 *v1 = a0->mWork;
+    func_020b15c0(a0, a1, v1->mUnk_00->mUnk_0c);
 }
 
-void func_020c48ec(struct ItemObject *a0, struct Unk020b114c *a1, struct Unk020b114cB *a2) {
-    struct Unk020c3b7cB *v1;
+void func_020c48ec(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2) {
+    struct Unk0214a3d0 *v1;
 
     v1 = func_020c48ec_inline(a0)->mUnk_00;
-    func_020b114c(a0, a1, a2, v1->mUnk_04, v1->mUnk_10, 0);
+    func_020b114c(a0, a1, a2, v1->mUnk_00[1], v1->mUnk_00[4], 0);
 }
 
-void func_020c48d0(struct Unk020c3b60 *a0, Vec3 *a1) {
-    func_020b103c(a0, a1, (*a0->mUnk_214)->mUnk_08, 0);
+void func_020c48d0(struct ItemObject *a0, Vec3 *a1) {
+    struct Unk020c3b60C **v1 = a0->mWork;
+    func_020b103c(a0, a1, (*v1)->mUnk_08, 0);
 }
 
 void func_020c48c4(struct ItemObject *a0, s32 a1) {
@@ -187,7 +189,7 @@ static inline void func_020c471c_inline2(s32 a0, Vec3 *a1, Vec3 *a2) {
 
 void func_020c471c(struct ItemObject *a0) {
     struct Unk0210d178B *v1;
-    struct Unk020c38e4 *v2;
+    struct Unk0214a3d0 *v2;
     s32 v5;
     struct Unk020c93d4 *v10;
     Vec3 b24;
@@ -196,7 +198,7 @@ void func_020c471c(struct ItemObject *a0) {
 
     v1 = a0->mWork;
     v2 = v1->mUnk_00;
-    func_020b26f0(a0, v2->mUnk_48, v2->mUnk_4c, v2->mUnk_50, v2->mUnk_54, v2->mUnk_58, 4);
+    func_020b26f0(a0, v2->mUnk_30[6], v2->mUnk_30[7], v2->mUnk_30[8], v2->mUnk_30[9], v2->mUnk_30[10], 4);
     func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
                   func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_020c4920, 0, func_020c48ec,
                   (s32(*)()) func_020c48d0, func_020c48c4);
@@ -238,9 +240,9 @@ void func_020c45c0(struct ItemObject *a0) {
 
     v1 = a0->mWork;
     v2 = &a0->mMotion.mPos;
-    a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y + v1->mUnk_00->mUnk_00;
+    a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y + v1->mUnk_00->mUnk_00[0];
     VEC_Add(v2, &a0->mMotion.mVelocity, v2);
-    func_020a7ea0(a0, v1->mUnk_00->mUnk_5c);
+    func_020a7ea0(a0, v1->mUnk_00->mUnk_30[11]);
     v3 = a0->mMotion.mRotation.mRows[0].z;
     v4 = a0->mMotion.mRotation.mRows[0].y;
     b24.x = a0->mMotion.mRotation.mRows[0].x;

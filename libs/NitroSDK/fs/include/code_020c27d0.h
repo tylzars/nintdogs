@@ -4,7 +4,7 @@
 #include "matrix_4x3_basic_2.h"
 
 struct DogObject;
-struct Unk020a561c;
+struct Unk021555f4;
 struct ItemObject;
 struct Unk020c2d2c;
 
@@ -38,9 +38,9 @@ s32 func_020c2b8c(s16 a0);
 void func_020c2be8(MtxFx43 *a0, const void *a1, s32 a2);
 void func_020c2c3c(Vec3 *a0, s32 a1);
 void func_020c2cd0(void *a0, s32 a1);
-void func_020c2ce4(void *a0, struct Unk020a561c *a1);
+void func_020c2ce4(void *a0, struct Unk021555f4 *a1);
 void func_020c2d10();
 void func_020c2d14(struct Unk020c2d2c *a0, s32 a1);
-void func_020c2d2c(struct Unk020c2d2c *a0, struct Unk020a561c *a1);
-void func_020c2ea8(struct Unk020c2d2c *a0, struct Unk020a561c *a1);
+void func_020c2d2c(struct Unk020c2d2c *a0, struct Unk021555f4 *a1);
+void func_020c2ea8(struct Unk020c2d2c *a0, struct Unk021555f4 *a1);
 void func_020c2fec(struct Unk020c2d2c *a0, s32 a1);

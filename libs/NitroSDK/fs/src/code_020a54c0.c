@@ -326,18 +326,18 @@ void func_020a587c(s32 a0) {
 }
 
 void func_020a5860(void) {
-    data_021555f4->mUnk_2ec = 0;
+    data_021555f4->mUnk_2c4.mUnk_28 = 0;
 }
 
 void func_020a5844(void) {
-    data_021555f4->mUnk_2ec = 1;
+    data_021555f4->mUnk_2c4.mUnk_28 = 1;
 }
 
 void func_020a5828(void) {
-    data_021555f4->mUnk_2ec = 2;
+    data_021555f4->mUnk_2c4.mUnk_28 = 2;
 }
 
-void func_020a561c(struct Unk020a561c *a0) {
+void func_020a561c(struct Unk021555f4 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -433,7 +433,7 @@ void func_020a54c0(void) {
             func_020b89d8(&v1->mUnk_88, 4);
             return;
         case 2:
-            func_020b83e8(v1->mUnk_100, 4);
+            func_020b83e8(&v1->mUnk_100, 4);
             return;
         case 3:
             func_020b9900(v1->mUnk_108, 4);
@@ -445,7 +445,7 @@ void func_020a54c0(void) {
             func_020bc328(&v1->mUnk_1b4, 4);
             return;
         case 6:
-            func_020bc448(v1->mUnk_1f0, 4);
+            func_020bc448(&v1->mUnk_1f0, 4);
             return;
         case 7:
             func_020bd1d8(&v1->mUnk_21c, 4);
@@ -454,7 +454,7 @@ void func_020a54c0(void) {
             func_020c2d14(&v1->mUnk_27c, 4);
             return;
         case 9:
-            func_020c1cf0(v1->mUnk_2c4, 4);
+            func_020c1cf0(&v1->mUnk_2c4, 4);
             return;
         case 0xa:
             func_020c2cd0(v1->mUnk_2f0, 4);
