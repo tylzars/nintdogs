@@ -7,20 +7,22 @@
 #include "main/code_020dbb00.h"
 #include "ov003/code_02172200.h"
 
-BOOL SetDogStateByLookHeight(struct DogObject *dog) {
-    s32 baseY;
-    s32 band;
-    s32 lookY;
+// 0 above twice the head height, else 4, 5 or 6 by how high the look target is
+static inline s32 GetDogLookBand_inline(struct DogObject *dog) {
+    s32 baseY = dog->mHeadPos.y;
+    s32 band = 0;
+    s32 lookY = dog->mLookTargetPos.y;
 
+    if (lookY <= MulFixedRoundedWide_inline(baseY, 0x2008)) {
+        band = lookY > dog->mChestOffsetPos.y + baseY ? 4 : lookY > dog->mChestPos.y ? 5 : 6;
+    }
+    return band;
+}
+
+BOOL SetDogStateByLookHeight(struct DogObject *dog) {
     switch (dog->mKind) {
         case 2:
-            baseY = dog->mHeadPos.y;
-            band = 0;
-            lookY = dog->mLookTargetPos.y;
-            if (lookY <= MulFixedRoundedWide_inline(baseY, 0x2008)) {
-                band = lookY > dog->mChestOffsetPos.y + baseY ? 4 : lookY > dog->mChestPos.y ? 5 : 6;
-            }
-            switch (band) {
+            switch (GetDogLookBand_inline(dog)) {
                 case 0:
                     SetDogState(dog, DOG_STATE_UP_G);
                     return TRUE;
@@ -35,13 +37,7 @@ BOOL SetDogStateByLookHeight(struct DogObject *dog) {
             break;
         case 0:
         case 1:
-            baseY = dog->mHeadPos.y;
-            band = 0;
-            lookY = dog->mLookTargetPos.y;
-            if (lookY <= MulFixedRoundedWide_inline(baseY, 0x2008)) {
-                band = lookY > dog->mChestOffsetPos.y + baseY ? 4 : lookY > dog->mChestPos.y ? 5 : 6;
-            }
-            switch (band) {
+            switch (GetDogLookBand_inline(dog)) {
                 case 0:
                     SetDogState(dog, DOG_STATE_JUMP_A);
                     return TRUE;
@@ -56,13 +52,7 @@ BOOL SetDogStateByLookHeight(struct DogObject *dog) {
             break;
         case 3:
         case 4:
-            baseY = dog->mHeadPos.y;
-            band = 0;
-            lookY = dog->mLookTargetPos.y;
-            if (lookY <= MulFixedRoundedWide_inline(baseY, 0x2008)) {
-                band = lookY > dog->mChestOffsetPos.y + baseY ? 4 : lookY > dog->mChestPos.y ? 5 : 6;
-            }
-            switch (band) {
+            switch (GetDogLookBand_inline(dog)) {
                 case 0:
                     SetDogState(dog, DOG_STATE_UP_A);
                     return TRUE;
@@ -112,17 +102,7 @@ BOOL PickDogCondition3State(struct DogObject *dog) {
 }
 
 static inline BOOL SetDogCondition1Or3LookState(struct DogObject *dog) {
-    s32 baseY;
-    s32 band;
-    s32 lookY;
-
-    baseY = dog->mHeadPos.y;
-    band = 0;
-    lookY = dog->mLookTargetPos.y;
-    if (lookY <= MulFixedRoundedWide_inline(baseY, 0x2008)) {
-        band = lookY > dog->mChestOffsetPos.y + baseY ? 4 : lookY > dog->mChestPos.y ? 5 : 6;
-    }
-    switch (band) {
+    switch (GetDogLookBand_inline(dog)) {
         case 0:
             SetDogState(dog, DOG_STATE_JUMP_A);
             return TRUE;

@@ -139,10 +139,7 @@ struct WalkMap {
     /* 33fc */ NNSG2dPaletteData *mObjPalette;
     /* 3400 */ struct NNSG2dCharacterData *mChars;
     /* 3404 */ NNSG2dPaletteData *mPalette;
-    /* 3408 */ struct ScreenMapData *mBlockScreenMap0;
-    /* 340c */ struct ScreenMapData *mBlockScreenMap1;
-    /* 3410 */ struct ScreenMapData *mBlockScreenMap2;
-    /* 3414 */ struct ScreenMapData *mBlockScreenMap3;
+    /* 3408 */ struct ScreenMapData *mBlockScreenMaps[4];
     /* 3418 */ struct ScreenMapData *mMarkScreenMap;
     /* 341c */ struct CellState mCellStates[42];
     /* 36bc */ void *mHeap;

@@ -4,10 +4,10 @@
 #include "ov003/code_02172200.h"
 
 BOOL SetDogStateByConditionKind(struct DogObject *dog) {
-    s32 choice;
+    s32 level;
 
-    choice = GetDogConditionLevel(dog);
-    switch (choice) {
+    level = GetDogConditionLevel(dog);
+    switch (level) {
         case 0:
             SetDogState(dog, DOG_STATE_TO_VIEW_SPOT_WALK);
             return TRUE;
@@ -26,10 +26,10 @@ BOOL SetDogStateByConditionKind(struct DogObject *dog) {
 }
 
 BOOL PickDogWeightedState(struct DogObject *dog) {
-    s32 choice;
+    s32 level;
 
-    choice = PickDogRandomLevel(dog);
-    switch (choice) {
+    level = PickDogRandomLevel(dog);
+    switch (level) {
         case 0:
             SetDogState(dog, DOG_STATE_TO_EDGE_WALK);
             break;
@@ -53,7 +53,6 @@ BOOL PickDogWeightedState(struct DogObject *dog) {
 
 BOOL SetDogPoseEndState(struct DogObject *dog, s32 pose) {
     s32 mode;
-    s32 choice;
 
     switch (pose) {
         case DOG_POSE_STAND:
@@ -62,8 +61,7 @@ BOOL SetDogPoseEndState(struct DogObject *dog, s32 pose) {
                 SetDogState(dog, DOG_STATE_SCATTERED_VIEW_SPOT_WALK);
                 return TRUE;
             }
-            choice = PickDogRandomLevel(dog);
-            switch (choice) {
+            switch (PickDogRandomLevel(dog)) {
                 case 0:
                     SetDogState(dog, DOG_STATE_SCATTERED_VIEW_SPOT_WALK);
                     return TRUE;

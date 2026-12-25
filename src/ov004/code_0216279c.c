@@ -1,4 +1,5 @@
 #include "ov004/code_0216279c.h"
+#include "ov004/dog_walk_road.h"
 #include "main/code_020208f4.h"
 #include "code_020681f8.h"
 #include "main/code_0211c830.h"
@@ -9,14 +10,7 @@
 static inline void UpdateDogWalkPulledDrag_inline(struct DogObject *dog) {
     Vec3 offset;
 
-    dog->mEventValue = 0;
-    dog->mPos.x = dog->mPos.x - dog->mEventValue;
-    dog->mAimPoints[0].x = dog->mAimPoints[0].x - dog->mEventValue;
-    dog->mAimPoints[1].x = dog->mAimPoints[1].x - dog->mEventValue;
-    dog->mStateCounter = dog->mStateCounter + 1;
-    if (IsRoadLoaded()) {
-        SetRoadScrollSpeed(dog->mEventValue);
-    }
+    HoldDogWalkRoad_inline(dog);
     offset = dog->mEventVector;
     SetDogMoveTargetToPos(dog);
     VEC_Add(&dog->mPos, &offset, &dog->mFaceTargetPos);
@@ -42,14 +36,7 @@ void UpdateDogWalkPulledKick(struct DogObject *dog) {
 void UpdateDogWalkPulledBellyUpLeftStartC(struct DogObject *dog) {
     Vec3 offset;
 
-    dog->mEventValue = 0;
-    dog->mPos.x -= dog->mEventValue;
-    dog->mAimPoints[0].x -= dog->mEventValue;
-    dog->mAimPoints[1].x -= dog->mEventValue;
-    dog->mStateCounter++;
-    if (IsRoadLoaded()) {
-        SetRoadScrollSpeed(dog->mEventValue);
-    }
+    HoldDogWalkRoad_inline(dog);
     offset = dog->mEventVector;
     SetDogMoveTargetToPos(dog);
     VEC_Add(&dog->mPos, &offset, &dog->mFaceTargetPos);
@@ -61,14 +48,7 @@ void UpdateDogWalkPulledBellyUpLeftStartC(struct DogObject *dog) {
 }
 
 BOOL IsWalkMapLoaded(void) {
-    BOOL loaded;
-
-    if (gWalkMap != NULL) {
-        loaded = TRUE;
-    } else {
-        loaded = FALSE;
-    }
-    return loaded;
+    return gWalkMap != NULL;
 }
 
 void ClearWalkMapPointer(void) {

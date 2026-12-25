@@ -1,4 +1,5 @@
 #include "ov004/code_02163850.h"
+#include "ov004/dog_walk_road.h"
 #include "code_02007de4.h"
 #include "main/code_020208f4.h"
 #include "main/code_0211c830.h"
@@ -12,74 +13,27 @@
 void UpdateDogWalkPoopRightEndB(struct DogObject *dog) {
     s32 moveScale;
     s32 moveScale2;
-    u16 coin;
-
     moveScale = GetDogBodySize(dog);
     AddDogFrontVelocityBetweenFrames(dog, 1, 0x17, MUL_FIXED12_ROUNDED(moveScale, 0xba));
     moveScale2 = GetDogBodySize(dog);
     AddDogSideVelocityBetweenFrames(dog, 3, 0x18, -MUL_FIXED12_ROUNDED(moveScale2, 0x3a));
-    dog->mEventValue = 0;
-    dog->mPos.x -= dog->mEventValue;
-    dog->mAimPoints[0].x -= dog->mEventValue;
-    dog->mAimPoints[1].x -= dog->mEventValue;
-    dog->mStateCounter++;
-    if (IsRoadLoaded()) {
-        SetRoadScrollSpeed(dog->mEventValue);
-    }
+    HoldDogWalkRoad_inline(dog);
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetMusicMode(MUSIC_MODE_WALK);
-    coin = PickRandomBelow_inline(2);
-    switch (coin) {
-        default:
-            return;
-        case 0:
-            SetDogState(dog, DOG_STATE_WALK_POOP_END_WAIT_E);
-            return;
-        case 1:
-            SetDogState(dog, DOG_STATE_WALK_POOP_END_POOP_C);
-            return;
-    }
+    EndDogWalkPoop_inline(dog);
 }
 
 void UpdateDogWalkPoopEndA(struct DogObject *dog) {
-    u16 coin;
-
-    dog->mEventValue = 0;
-    dog->mPos.x -= dog->mEventValue;
-    dog->mAimPoints[0].x -= dog->mEventValue;
-    dog->mAimPoints[1].x -= dog->mEventValue;
-    dog->mStateCounter++;
-    if (IsRoadLoaded()) {
-        SetRoadScrollSpeed(dog->mEventValue);
-    }
+    HoldDogWalkRoad_inline(dog);
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetMusicMode(MUSIC_MODE_WALK);
-    coin = PickRandomBelow_inline(2);
-    switch (coin) {
-        default:
-            return;
-        case 0:
-            SetDogState(dog, DOG_STATE_WALK_POOP_END_WAIT_E);
-            return;
-        case 1:
-            SetDogState(dog, DOG_STATE_WALK_POOP_END_POOP_C);
-            return;
-    }
+    EndDogWalkPoop_inline(dog);
 }
 
 void UpdateDogWalkPoopStartD(struct DogObject *dog) {
-    dog->mEventValue = 0;
-    dog->mPos.x -= dog->mEventValue;
-    dog->mAimPoints[0].x -= dog->mEventValue;
-    dog->mAimPoints[1].x -= dog->mEventValue;
-    dog->mStateCounter++;
-    if (IsRoadLoaded()) {
-        SetRoadScrollSpeed(dog->mEventValue);
-    }
+    HoldDogWalkRoad_inline(dog);
     UpdateDogRoadLookAtCamera(dog);
     if (!IsDogAnimAtEnd(dog)) {
         return;
@@ -88,35 +42,15 @@ void UpdateDogWalkPoopStartD(struct DogObject *dog) {
 }
 
 void UpdateDogWalkPoopD(struct DogObject *dog) {
-    s32 pendingAction;
 
-    dog->mEventValue = 0;
-    dog->mPos.x -= dog->mEventValue;
-    dog->mAimPoints[0].x -= dog->mEventValue;
-    dog->mAimPoints[1].x -= dog->mEventValue;
-    dog->mStateCounter++;
-    if (IsRoadLoaded()) {
-        SetRoadScrollSpeed(dog->mEventValue);
-    }
+    HoldDogWalkRoad_inline(dog);
     UpdateDogRoadLookAtCamera(dog);
     if (dog->mStateFrames == 0x50 && IsRoadLoaded()) {
         CreateRoadEffect(&dog->mWaistTailOffsetPos[1], GetDogScale(dog));
     }
     if (dog->mStateFrames == 0x50 && IsTakeWalkActive() && dog->mAction == DOG_ACTION_WALK_RANDOM_STOP) {
         ClearDogAction(dog);
-        pendingAction = dog->mWalkStopKindS;
-        switch (pendingAction) {
-            case WALK_STOP_OLD_MARK:
-                ResumeWalkFromOldMark();
-                break;
-            case WALK_STOP_NEW_MARK:
-                EndWalkMarkStop(TRUE);
-                break;
-            case WALK_STOP_RANDOM:
-                ResumeWalkFromRandomStop();
-                break;
-        }
-        dog->mWalkStopKind = 0;
+        ResumeDogWalkStop_inline(dog);
     }
     if (dog->mStateFrames != 0xa0) {
         return;
@@ -125,60 +59,30 @@ void UpdateDogWalkPoopD(struct DogObject *dog) {
 }
 
 void UpdateDogWalkPoopEndD(struct DogObject *dog) {
-    u16 coin;
-
-    dog->mEventValue = 0;
-    dog->mPos.x -= dog->mEventValue;
-    dog->mAimPoints[0].x -= dog->mEventValue;
-    dog->mAimPoints[1].x -= dog->mEventValue;
-    dog->mStateCounter++;
-    if (IsRoadLoaded()) {
-        SetRoadScrollSpeed(dog->mEventValue);
-    }
+    HoldDogWalkRoad_inline(dog);
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetMusicMode(MUSIC_MODE_WALK);
-    coin = PickRandomBelow_inline(2);
-    switch (coin) {
-        default:
-            return;
-        case 0:
-            SetDogState(dog, DOG_STATE_WALK_POOP_END_WAIT_E);
-            return;
-        case 1:
-            SetDogState(dog, DOG_STATE_WALK_POOP_END_POOP_C);
-            return;
-    }
+    EndDogWalkPoop_inline(dog);
 }
 
 void UpdateDogWalkSmellAround(struct DogObject *dog) {
     s32 step;
     s32 distanceSquared;
-    s32 size;
-    s32 size2;
-    s32 size3;
     s32 moveScale;
     s32 moveScale2;
     u32 frames;
     s32 queuedAction;
     s32 choice;
-    s32 pendingAction;
 
-    dog->mEventValue = 0;
-    dog->mPos.x -= dog->mEventValue;
-    dog->mAimPoints[0].x -= dog->mEventValue;
-    dog->mAimPoints[1].x -= dog->mEventValue;
-    dog->mStateCounter++;
-    if (IsRoadLoaded()) {
-        SetRoadScrollSpeed(dog->mEventValue);
-    }
+    HoldDogWalkRoad_inline(dog);
     dog->mLookTargetPos = dog->mMoveTargetPos;
     step = dog->mStep;
     switch (step) {
         case 0:
             SetDogFaceTargetAhead(dog);
-            distanceSquared = UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_DOGS_LIGHT | DOG_WALK_AVOID_POINTS);
+            distanceSquared = UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD |
+                                                             DOG_WALK_AVOID_DOGS_LIGHT | DOG_WALK_AVOID_POINTS);
             if (GetDogFrontDistanceSquared(dog, &dog->mLookTargetPos) < 0x3000) {
                 dog->mStep = 1;
                 dog->mStateValue = 0;
@@ -193,23 +97,7 @@ void UpdateDogWalkSmellAround(struct DogObject *dog) {
             }
             break;
         case 1:
-            size = GetDogScale(dog);
-            if (dog->mLookTargetPos.y > MUL_FIXED12_ROUNDED(size, 0x300c)) {
-                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x85);
-            } else {
-                size2 = GetDogScale(dog);
-                if (dog->mLookTargetPos.y > MUL_FIXED12_ROUNDED(size2, 0x2008)) {
-                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x86);
-                } else {
-                    SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x87);
-                }
-            }
-            size3 = GetDogScale(dog);
-            if (GetDogFrontDistanceSquared(dog, &dog->mLookTargetPos) < MUL_FIXED12_ROUNDED(size3, 0x300c)) {
-                dog->mLookMode = DOG_LOOK_NO_TWIST_FAST;
-            } else {
-                dog->mLookMode = DOG_LOOK_AT_POINT_FAST;
-            }
+            SniffDogWalkSpot_inline(dog);
             dog->mStateValue++;
             if (dog->mStateValue > 0x3c) {
                 dog->mStep = 2;
@@ -234,25 +122,18 @@ void UpdateDogWalkSmellAround(struct DogObject *dog) {
             dog->mMoveTargetPos = dog->mFaceTargetPos;
             dog->mStateValue++;
             if (dog->mStateValue > 0xf) {
-                dog->mStep = 0;
-                dog->mStateValue = 0;
-                dog->mLookMode = DOG_LOOK_AT_POINT;
-                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x12);
-                SetDogTrotMotion(dog);
+                ResumeDogWalkTrot_inline(dog);
             }
             break;
         case 3:
             dog->mStateValue++;
             if (dog->mStateValue > 0x1e) {
-                dog->mStep = 0;
-                dog->mStateValue = 0;
-                dog->mLookMode = DOG_LOOK_AT_POINT;
-                SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x12);
-                SetDogTrotMotion(dog);
+                ResumeDogWalkTrot_inline(dog);
             }
             break;
         case 4:
-            UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_DOGS_LIGHT | DOG_WALK_AVOID_POINTS);
+            UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_DOGS_LIGHT |
+                                           DOG_WALK_AVOID_POINTS);
             break;
     }
     if (dog->mStateFrames == 0x96) {
@@ -294,19 +175,7 @@ void UpdateDogWalkSmellAround(struct DogObject *dog) {
         case DOG_ACTION_WALK_OLD_MARK:
             ClearDogAction(dog);
             if (IsTakeWalkActive()) {
-                pendingAction = dog->mWalkStopKindS;
-                switch (pendingAction) {
-                    case WALK_STOP_OLD_MARK:
-                        ResumeWalkFromOldMark();
-                        break;
-                    case WALK_STOP_NEW_MARK:
-                        EndWalkMarkStop(TRUE);
-                        break;
-                    case WALK_STOP_RANDOM:
-                        ResumeWalkFromRandomStop();
-                        break;
-                }
-                dog->mWalkStopKind = 0;
+                ResumeDogWalkStop_inline(dog);
             }
             PickDogConditionStateForMode(dog);
             return;
@@ -322,14 +191,7 @@ void UpdateDogWalkSmellAround(struct DogObject *dog) {
 void UpdateDogWalkPoopEndWaitE(struct DogObject *dog) {
     BOOL animEnded;
 
-    dog->mEventValue = 0;
-    dog->mPos.x -= dog->mEventValue;
-    dog->mAimPoints[0].x -= dog->mEventValue;
-    dog->mAimPoints[1].x -= dog->mEventValue;
-    dog->mStateCounter++;
-    if (IsRoadLoaded()) {
-        SetRoadScrollSpeed(dog->mEventValue);
-    }
+    HoldDogWalkRoad_inline(dog);
     if (!IsDogAnimAtEnd(dog)) {
         animEnded = FALSE;
     } else {

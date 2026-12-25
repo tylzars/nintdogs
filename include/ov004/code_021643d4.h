@@ -9,11 +9,6 @@ struct DogEmitterOffsets {
     /* 0 */ Vec3 mOffsets[3];
 };
 
-struct CameraPosVec {
-    /* 0 */ Vec3 mPos;
-    /* c */ s32 pad_0c[1];
-};
-
 extern u16 gRoadWaitOrSitOddsByDogKind[5];
 
 extern u16 gRoadLookModeOddsByDogKind[5];
@@ -33,7 +28,7 @@ void UpdateDogMeetUpC(struct DogObject *dog);
 void UpdateDogWalkToDog(struct DogObject *dog, struct DogObject *otherDog);
 void UpdateDogMeetHopAtDog(struct DogObject *dog);
 void SetDogMeetCallRandomMotion(struct DogObject *dog);
-BOOL UpdateDogMeetCallMotion(struct DogObject *dog, void *otherDog);
+BOOL UpdateDogMeetCallMotion(struct DogObject *dog, struct DogObject *otherDog);
 void UpdateDogMeetCall(struct DogObject *dog);
 void UpdateDogMeetWaitC(struct DogObject *dog);
 void UpdateDogMeetStandToDown(struct DogObject *dog);
@@ -70,7 +65,7 @@ void UpdateDogWalkRoadJumpB(struct DogObject *dog);
 void UpdateDogWalkRoadJumpC(struct DogObject *dog);
 void UpdateDogWalkRoadJumpD(struct DogObject *dog);
 void UpdateDogWalkRoadJumpE(struct DogObject *dog);
-BOOL SetDogStateByItemDistance(void *dog, struct ItemObject *item, s32 distanceSquared, s32 itemRadius);
+BOOL SetDogStateByItemDistance(struct DogObject *dog, struct ItemObject *item, s32 distanceSquared, s32 itemRadius);
 void UpdateDogWalkItemChase(struct DogObject *dog);
 void UpdateDogWalkItemPulledCall(struct DogObject *dog);
 void UpdateDogWalkItemWalkBackward(struct DogObject *dog);

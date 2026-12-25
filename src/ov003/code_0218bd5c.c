@@ -3,10 +3,7 @@
 #include "ov003/code_02172200.h"
 
 BOOL PickDogCurrentKindState(struct DogObject *dog) {
-    s32 currentKind;
-
-    currentKind = dog->mCurrentKind;
-    switch (currentKind) {
+    switch (dog->mCurrentKind) {
         case 2:
             switch (PickRandomBelow_inline(5)) {
                 case 0:

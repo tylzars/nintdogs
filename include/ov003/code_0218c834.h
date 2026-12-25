@@ -14,11 +14,6 @@ struct DogQueueGaitTable {
     /* 0 */ struct DogGaitLevels mGaitLevels;
 };
 
-struct DogItemPosCopy {
-    /* 0 */ Vec3 mPos;
-    /* c */ s32 pad_0c[1];
-};
-
 extern struct DogQueueGaitTable gDogQueueGaitLevels;
 
 extern u16 gDogKindHoldFrameCounts[];
@@ -35,8 +30,8 @@ BOOL ShouldDogWaitForDraggedItem(struct DogObject *dog, struct ItemObject *item,
 BOOL TryPickDogTargetItemState(struct DogObject *dog);
 s32 GetDogItemHeightLevel(struct DogObject *dog, s32 height);
 s32 GetDogFallingItemHeightLevel(struct DogObject *dog, s32 height, s32 velocityY, struct ItemObject *item);
-BOOL TryStartDogNearItemState(struct DogObject *dog, s32 distanceSq, s32 radius, struct ItemObject *item);
-BOOL TryStartDogRandomItemState(struct DogObject *dog, s32 distanceSq, s32 radius, struct ItemObject *item);
+BOOL TryStartDogNearItemState(struct DogObject *dog, s32 distanceSquared, s32 radius, struct ItemObject *item);
+BOOL TryStartDogRandomItemState(struct DogObject *dog, s32 distanceSquared, s32 radius, struct ItemObject *item);
 BOOL TryPickDogSwingItemState(struct DogObject *dog, struct ItemObject *item);
 BOOL TryPickDogSwingItemAToCState(struct DogObject *dog, struct ItemObject *item);
 BOOL TryPickDogHeldItemState(struct DogObject *dog, struct ItemObject *item, s32 subPose);
