@@ -180,7 +180,7 @@ UpdateBrushEmitter112 kind:function(arm,size=0x1ec) addr:0x02165578
 UpdateBrushEmitter111 kind:function(arm,size=0x1e0) addr:0x02165764
 UpdateBrushEmitter55 kind:function(arm,size=0x16c) addr:0x02165944
 UpdateBrushEmitter87 kind:function(arm,size=0x140) addr:0x02165ab0
-AddBrushedDogStat7 kind:function(arm,size=0xf8) addr:0x02165bf0
+AddBrushedDogCleanliness kind:function(arm,size=0xf8) addr:0x02165bf0
 gBathPoint6RadiusScales kind:data(any) addr:0x02165ce8
 gBathPoint6Offsets kind:data(any) addr:0x02165d40
 gShowerWaterInName kind:data(any) addr:0x02165e48

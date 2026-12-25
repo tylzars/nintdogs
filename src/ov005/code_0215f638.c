@@ -15,13 +15,13 @@ void UpdateBathEmitter39(struct ParticleEmitter *emitter) {
     void *dog;
     struct BathEmitters *bathEmitters;
     s32 level;
-    s32 size;
-    s32 extent;
+    s32 scale;
+    s32 radius;
     Vec3 pos;
 
     dog = GetDogObject(gBathEmitters->mDogIndex);
     bathEmitters = gBathEmitters;
-    GetBathPartSphere(dog, 7, &pos, &extent);
+    GetBathPartSphere(dog, 7, &pos, &radius);
     emitter->mPosition.x = pos.x + emitter->mResource->mHeader->mPositionOffset.x;
     emitter->mPosition.y = pos.y + emitter->mResource->mHeader->mPositionOffset.y;
     emitter->mPosition.z = pos.z + emitter->mResource->mHeader->mPositionOffset.z;
@@ -33,65 +33,53 @@ void UpdateBathEmitter39(struct ParticleEmitter *emitter) {
         emitter->mEmitInterval = FROM_FIXED12(MUL_FIXED12_ROUNDED(level, -0x5a000)) + 0x64;
     }
     emitter->mSizeScale = (s16) GetDogScale(dog);
-    size = GetDogScale(dog);
-    emitter->mRadius = (s16) MUL_FIXED12_ROUNDED(size, 0x30a);
+    scale = GetDogScale(dog);
+    emitter->mRadius = (s16) MUL_FIXED12_ROUNDED(scale, 0x30a);
 }
 
 void UpdateBathEmitter55(struct ParticleEmitter *emitter) {
     void *dog;
-    s32 axisY;
-    s32 axisZ;
-    s32 size;
-    s32 size2;
-    s32 size3;
+    s32 scaleForEnd;
+    s32 scaleForStart;
+    s32 scaleForRadius;
     Vec3 center;
     Vec3 end;
     Vec3 start;
     MtxFx43 dogMtx;
-    Vec3 axis;
+    Vec3 frontAxis;
 
     dog = GetDogObject(gBathEmitters->mDogIndex);
     GetDogWaistPos(dog, &center);
     GetDogModelMtx(dog, &dogMtx);
-    axisY = dogMtx.mRows[2].y;
-    axis.x = dogMtx.mRows[2].x;
-    axisZ = dogMtx.mRows[2].z;
-    axis.y = axisY;
-    axis.z = axisZ;
-    size = GetDogScale(dog);
-    AddScaledVec3(MUL_FIXED12_ROUNDED(size, 0xe66), &axis, &center, &end);
-    size2 = GetDogScale(dog);
-    AddScaledVec3(MUL_FIXED12_ROUNDED(size2, -0xe66), &axis, &center, &start);
+    SetVec3_inline(&frontAxis, dogMtx.mRows[2].x, dogMtx.mRows[2].y, dogMtx.mRows[2].z);
+    scaleForEnd = GetDogScale(dog);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(scaleForEnd, 0xe66), &frontAxis, &center, &end);
+    scaleForStart = GetDogScale(dog);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(scaleForStart, -0xe66), &frontAxis, &center, &start);
     SPLUtil_SetCylinderEmitterDir(emitter, &end, &start);
-    size3 = GetDogScale(dog);
-    emitter->mRadius = MUL_FIXED12_ROUNDED(size3, 0xe66);
+    scaleForRadius = GetDogScale(dog);
+    emitter->mRadius = MUL_FIXED12_ROUNDED(scaleForRadius, 0xe66);
     emitter->mSizeScale = (s16) GetDogScale(dog);
 }
 
 void UpdateBathEmitter56And57(struct ParticleEmitter *emitter) {
     void *dog;
-    s32 axisY;
-    s32 axisZ;
-    s32 size;
-    s32 size2;
+    s32 scaleForEnd;
+    s32 scaleForStart;
     Vec3 center;
     Vec3 end;
     Vec3 start;
     MtxFx43 dogMtx;
-    Vec3 axis;
+    Vec3 frontAxis;
 
     dog = GetDogObject(gBathEmitters->mDogIndex);
     GetBathEmitterPoint(dog, BATH_POINT_BREED_OFFSET, &center);
     GetDogModelMtx(dog, &dogMtx);
-    axisY = dogMtx.mRows[2].y;
-    axis.x = dogMtx.mRows[2].x;
-    axisZ = dogMtx.mRows[2].z;
-    axis.y = axisY;
-    axis.z = axisZ;
-    size = GetDogScale(dog);
-    AddScaledVec3(MUL_FIXED12_ROUNDED(size, 0xc00), &axis, &center, &end);
-    size2 = GetDogScale(dog);
-    AddScaledVec3(MUL_FIXED12_ROUNDED(size2, -0xc00), &axis, &center, &start);
+    SetVec3_inline(&frontAxis, dogMtx.mRows[2].x, dogMtx.mRows[2].y, dogMtx.mRows[2].z);
+    scaleForEnd = GetDogScale(dog);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(scaleForEnd, 0xc00), &frontAxis, &center, &end);
+    scaleForStart = GetDogScale(dog);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(scaleForStart, -0xc00), &frontAxis, &center, &start);
     SPLUtil_SetCylinderEmitterDir(emitter, &end, &start);
     emitter->mRadius = (s16) GetDogScale(dog);
     emitter->mSizeScale = (s16) GetDogScale(dog);
@@ -106,8 +94,8 @@ static inline struct ParticleEmitter *CreateBathEmitter(s32 resourceId, Vec3 *po
 
 void CreateBathEmitters(s32 dogIndex) {
     void *dog;
-    s32 scale;
-    s32 size;
+    s32 particleScale;
+    s32 dogScale;
     Vec3 zeroPos;
     Vec3 *posPtr;
 
@@ -118,9 +106,9 @@ void CreateBathEmitters(s32 dogIndex) {
     dog = GetDogObject(dogIndex);
     gBathEmitters->mDogIndex = dogIndex;
     gBathEmitters->mFacesLeft = IsDogFacingLeft(dog);
-    scale = gBathParticleScale;
-    size = GetDogScale(dog);
-    gBathEmitters->mParticleScale = MUL_FIXED12_ROUNDED(size, scale);
+    particleScale = gBathParticleScale;
+    dogScale = GetDogScale(dog);
+    gBathEmitters->mParticleScale = MUL_FIXED12_ROUNDED(dogScale, particleScale);
     gBathEmitters->mEmitter42 = CreateBathEmitter(0x2a, &zeroPos);
     gBathEmitters->mEmitter42->mUpdateCallback = UpdateBathEmitter42;
     gBathEmitters->mEmitter43Part1 = CreateBathEmitter(0x2b, &zeroPos);
@@ -162,84 +150,63 @@ void CreateBathEmitters(s32 dogIndex) {
     gBathEmitters->mEmitter57->mFlags |= 2;
 }
 
+static inline void DeleteBathEmitter_inline(struct ParticleEmitter *emitter) {
+    struct EffectSystem *effects;
+
+    effects = gEffects;
+    SPLManager_DeleteEmitter(effects != NULL ? effects->mManager : NULL, emitter);
+}
+
 void DeleteBathEmitters(void) {
     s16 i;
-    struct ParticleEmitter *cleared;
-    struct ParticleEmitter *emitter;
-    struct EffectSystem *effects;
-    struct SPLManager *manager;
     s16 j;
-    struct ParticleEmitter *cleared2;
-    struct ParticleEmitter *emitter2;
-    struct EffectSystem *effects2;
-    struct SPLManager *manager2;
-    struct ParticleEmitter *emitter55;
-    struct EffectSystem *effects55;
-    struct SPLManager *manager55;
-    struct ParticleEmitter *emitter56;
-    struct EffectSystem *effects56;
-    struct SPLManager *manager56;
-    struct ParticleEmitter *emitter57;
-    struct EffectSystem *effects57;
-    struct SPLManager *manager57;
+    struct ParticleEmitter *emitter;
 
-    cleared = NULL;
     for (i = 0; i < 0xb; i++) {
         emitter = (&gBathEmitters->mEmitter42)[i];
         if (emitter != NULL) {
-            effects = gEffects;
-            manager = effects != NULL ? effects->mManager : NULL;
-            SPLManager_DeleteEmitter(manager, emitter);
-            (&gBathEmitters->mEmitter42)[i] = cleared;
+            DeleteBathEmitter_inline(emitter);
+            (&gBathEmitters->mEmitter42)[i] = NULL;
         }
     }
-    cleared2 = NULL;
     for (j = 0; j < 4; j++) {
-        emitter2 = (&gBathEmitters->mEmitter36)[j];
-        if (emitter2 != NULL) {
-            effects2 = gEffects;
-            manager2 = effects2 != NULL ? effects2->mManager : NULL;
-            SPLManager_DeleteEmitter(manager2, emitter2);
-            (&gBathEmitters->mEmitter36)[j] = cleared2;
+        emitter = (&gBathEmitters->mEmitter36)[j];
+        if (emitter != NULL) {
+            DeleteBathEmitter_inline(emitter);
+            (&gBathEmitters->mEmitter36)[j] = NULL;
         }
     }
-    emitter55 = gBathEmitters->mEmitter55;
-    if (emitter55 != NULL) {
-        effects55 = gEffects;
-        manager55 = effects55 != NULL ? effects55->mManager : NULL;
-        SPLManager_DeleteEmitter(manager55, emitter55);
+    emitter = gBathEmitters->mEmitter55;
+    if (emitter != NULL) {
+        DeleteBathEmitter_inline(emitter);
         gBathEmitters->mEmitter55 = NULL;
     }
-    emitter56 = gBathEmitters->mEmitter56;
-    if (emitter56 != NULL) {
-        effects56 = gEffects;
-        manager56 = effects56 != NULL ? effects56->mManager : NULL;
-        SPLManager_DeleteEmitter(manager56, emitter56);
+    emitter = gBathEmitters->mEmitter56;
+    if (emitter != NULL) {
+        DeleteBathEmitter_inline(emitter);
         gBathEmitters->mEmitter56 = NULL;
     }
-    emitter57 = gBathEmitters->mEmitter57;
-    if (emitter57 == NULL) {
+    emitter = gBathEmitters->mEmitter57;
+    if (emitter == NULL) {
         return;
     }
-    effects57 = gEffects;
-    manager57 = effects57 != NULL ? effects57->mManager : NULL;
-    SPLManager_DeleteEmitter(manager57, emitter57);
+    DeleteBathEmitter_inline(emitter);
     gBathEmitters->mEmitter57 = NULL;
 }
 
-s32 GetBathEmitterColor(s32 ratio) {
+s32 GetBathEmitterColor(s32 cleanRatio) {
     s32 blend;
 
-    if (ratio < 0xcd) {
+    if (cleanRatio < 0xcd) {
         return 0x3e32;
     }
-    if (ratio < 0x99a) {
-        blend = FX_Div(ratio - 0xcd, 0x8cd);
+    if (cleanRatio < 0x99a) {
+        blend = FX_Div(cleanRatio - 0xcd, 0x8cd);
         return (u16) (FROM_FIXED12(MUL_FIXED12_ROUNDED(blend, 0xd000)) + 0x12 & 0xff |
                       (FROM_FIXED12(MUL_FIXED12_ROUNDED(blend, 0xe000)) + 0x11 & 0xff) << 5 |
                       (FROM_FIXED12(MUL_FIXED12_ROUNDED(blend, 0x10000)) + 0xf & 0xff) << 0xa);
     }
-    return 0x7fff;
+    return COLOR15_WHITE;
 }
 
 void SetBathEmitter55Emitting(BOOL emitting) {
@@ -249,7 +216,7 @@ void SetBathEmitter55Emitting(BOOL emitting) {
     if (emitter == NULL) {
         return;
     }
-    emitter->mEmissionStopped = emitting == 0;
+    emitter->mEmissionStopped = !emitting;
 }
 
 void SetBathEmitters56And57Emitting(BOOL emitting) {
@@ -257,11 +224,11 @@ void SetBathEmitters56And57Emitting(BOOL emitting) {
 
     emitter = gBathEmitters->mEmitter56;
     if (emitter != NULL) {
-        emitter->mEmissionStopped = emitting == 0;
+        emitter->mEmissionStopped = !emitting;
     }
     emitter = gBathEmitters->mEmitter57;
     if (emitter == NULL) {
         return;
     }
-    emitter->mEmissionStopped = emitting == 0;
+    emitter->mEmissionStopped = !emitting;
 }

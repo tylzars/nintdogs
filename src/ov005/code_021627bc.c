@@ -185,7 +185,6 @@ struct Bath *GetBath(void) {
 
 struct Bath *InitBath(s32 *heap) {
     struct Bath *bath;
-    struct Bath *newBath;
     s16 i;
     FSArchive *archive;
     struct MatAnim *texAnim;
@@ -195,9 +194,9 @@ struct Bath *InitBath(s32 *heap) {
     if (bath != NULL) {
         return bath;
     }
-    newBath = HeapAlloc(heap, 0x90);
-    gBath = newBath;
-    InitGroupNode(newBath);
+    bath = HeapAlloc(heap, sizeof(struct Bath));
+    gBath = bath;
+    InitGroupNode(bath);
     SetNodeUpdateCallback(&gBath->mRootNode.mNode, UpdateBath);
     gBath->mDogIndex = -1;
     for (i = 0; i < 6; i++) {
@@ -210,7 +209,7 @@ struct Bath *InitBath(s32 *heap) {
     snprintf(path, 0x40, "%s:bath_steam.nsbta", "EBI");
     gBath->mSteamNsbta = GetFileEntryByIndex(ArchiveFileGetAddress(path), 0);
     ArchiveUnload(archive);
-    gBath->mSteamModel = CreateModelObject(heap, 0x88, gBath->mSteamModelRes);
+    gBath->mSteamModel = CreateModelObject(heap, sizeof(struct ModelObject), gBath->mSteamModelRes);
     AddChildNode(&gBath->mRootNode, &gBath->mSteamModel->mNode);
     SetAllMaterialPolyAttrMaskBits(gBath->mSteamModel->mModel->mRenderObj.mResMdl, TRUE, MATERIAL_POLY_ALPHA_MASK);
     SetAllMaterialPolyAttrMaskBits(gBath->mSteamModel->mModel->mRenderObj.mResMdl, TRUE, MATERIAL_POLY_ID_MASK);
@@ -275,8 +274,8 @@ void SetupBathForDog(s32 dogIndex, s32 shampooItemId) {
     for (i = 0; i < 6; i++) {
         gBath->mRinsed[i] = gBath->mWashed[i] * 20 / 100;
         gBath->mWashed[i] -= gBath->mRinsed[i];
-        (&gBath->mRinsed[6])[i] = gBath->mWashedMax[i] * 20 / 100;
-        gBath->mWashedMax[i] -= (&gBath->mRinsed[6])[i];
+        gBath->mRinsedMax[i] = gBath->mWashedMax[i] * 20 / 100;
+        gBath->mWashedMax[i] -= gBath->mRinsedMax[i];
     }
     gBath->mIsComplete = FALSE;
     gBath->mCompleteTimer = 0;

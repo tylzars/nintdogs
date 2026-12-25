@@ -6,33 +6,24 @@
 #include "ov005/code_02164b18.h"
 
 // Brushing raises the coat stat, twice as fast with the brush that suits the dog.
-void AddBrushedDogStat7(struct ItemObject *item, void *dog) {
+void AddBrushedDogCleanliness(struct ItemObject *item, void *dog) {
     struct BrushItemWork *work;
     s32 cleanliness;
-    s32 matchOrStrokes;
-    s32 oldCount;
-    s32 count;
+    BOOL isSuited;
 
     work = item->mWork;
     cleanliness = GetDogStat(dog, DOG_STAT_CLEANLINESS);
-    matchOrStrokes = (item->mStatus.mKind == ITEM_KIND_BRUSH_LONG && GetDogBrushType(dog) == 0)
-                         ? 1
-                         : item->mStatus.mKind == ITEM_KIND_BRUSH && GetDogBrushType(dog) == 1;
-    if (matchOrStrokes != 0 && cleanliness >= DOG_CLEAN_MAX) {
+    isSuited = (item->mStatus.mKind == ITEM_KIND_BRUSH_LONG && GetDogBrushType(dog) == 0)
+                   ? TRUE
+                   : item->mStatus.mKind == ITEM_KIND_BRUSH && GetDogBrushType(dog) == 1;
+    if (isSuited && cleanliness >= DOG_CLEAN_MAX) {
         return;
     }
-    if (matchOrStrokes == 0 && cleanliness >= 0x2328) {
+    if (!isSuited && cleanliness >= 0x2328) {
         return;
     }
-    oldCount = work->mRubFrames;
-    work->mRubFrames = oldCount + 1;
-    count = work->mRubFrames;
-    if (matchOrStrokes != 0) {
-        matchOrStrokes = 2;
-    } else {
-        matchOrStrokes = 4;
-    }
-    if (count >= matchOrStrokes) {
+    work->mRubFrames++;
+    if (work->mRubFrames >= (isSuited ? 2 : 4)) {
         cleanliness = (s16) (cleanliness + 1);
         work->mRubFrames = 0;
     }
@@ -44,7 +35,6 @@ void UpdateBrushEmitter87(struct ParticleEmitter *emitter) {
     void *dog;
     struct FieldControl *touch;
     s32 moveX;
-    Vec3s16 *axisRef;
     s32 moveY;
     Vec3s16 axis;
     Vec3 tipPos;
@@ -64,12 +54,11 @@ void UpdateBrushEmitter87(struct ParticleEmitter *emitter) {
         if (moveX == 0 && touch->mTouchMoveY == 0) {
             return;
         }
-        axisRef = &axis;
         moveY = touch->mTouchMoveY;
         axis.x = moveX;
         axis.y = moveY;
         axis.z = 0;
-        VEC_Fx16Normalize(axisRef, axisRef);
+        VEC_Fx16Normalize(&axis, &axis);
         emitter->mDirection = axis;
         return;
     }

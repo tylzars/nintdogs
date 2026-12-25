@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "code_02007de4.h"
+#include "code_020142a4.h"
 
 #define AGILITY_SKILL_HURDLE 0
 #define AGILITY_SKILL_TUNNEL 1
@@ -10,6 +11,13 @@
 
 struct DogObject;
 struct MapToolEntry;
+
+// what FinishAgilityDogObstacle returns
+#define AGILITY_OBSTACLE_NOT_SCORED 0
+#define AGILITY_OBSTACLE_IN_ORDER 1
+#define AGILITY_OBSTACLE_IN_LINKED_ORDER 2
+#define AGILITY_OBSTACLE_REPEATED 3
+#define AGILITY_OBSTACLE_OUT_OF_ORDER 4
 
 struct AgilitySeesawRangeTable {
     /* 0 */ s32 mRadii[6];
@@ -39,7 +47,7 @@ extern Vec3 gAgilityTouchPlanePoint;
 void UpdateAgilityTouch(void);
 void PickAgilityDogObstacle(struct DogObject *dog, s32 *bestDistance, BOOL skipRecent, BOOL setLookTarget);
 BOOL SetAgilityDogDoneOrRunState(struct DogObject *dog);
-s32 PickAgilityLeapState(void *dog);
+s32 PickAgilityLeapState(struct DogObject *dog);
 void UpdateDogAgilityReady(struct DogObject *dog);
 void UpdateDogAgilityDone(struct DogObject *dog);
 void BlendAgilityDogTargetWithSpot(struct DogObject *dog);
@@ -67,4 +75,21 @@ void UpdateDogAgilitySeesawApproach(struct DogObject *dog);
 
 static inline s32 GetAgilityPathCount(const struct MapToolPath *path) {
     return path->mPointCount;
+}
+
+static inline BOOL GetAgilityObstaclePath_inline(struct MapToolEntry *obstacle, struct MapToolEntry **outEntry,
+                                                 struct MapToolPath **outPath) {
+    struct MapToolEntry *entry;
+
+    if (obstacle != NULL) {
+        entry = GetMapToolEntry(obstacle->mKind, (s16) obstacle->mKindIndex);
+        *outEntry = entry;
+        if (entry != NULL) {
+            *outPath = &gMapToolData->mPaths[(s16) entry->mParam];
+            if (*outPath != NULL) {
+                return TRUE;
+            }
+        }
+    }
+    return FALSE;
 }

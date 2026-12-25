@@ -3,24 +3,25 @@
 #include "ov005/code_0215ee78.h"
 #include "code_02080f80.h"
 
-static inline void SetBathPartEmitter(struct ParticleEmitter *emitter, s32 part, s32 level, s32 scale, s32 base) {
+static inline void SetBathPartEmitter(struct ParticleEmitter *emitter, s32 part, s32 level, s32 intervalScale,
+                                      s32 intervalBase) {
     if (level == 0) {
-        emitter->mFlags = emitter->mFlags | 2;
+        emitter->mFlags |= 2;
     } else {
-        emitter->mFlags = emitter->mFlags & ~2;
-        emitter->mEmitInterval = FROM_FIXED12(MUL_FIXED12_ROUNDED_S64(level, scale)) + base;
+        emitter->mFlags &= ~2;
+        emitter->mEmitInterval = FROM_FIXED12(MUL_FIXED12_ROUNDED_S64(level, intervalScale)) + intervalBase;
     }
     emitter->mColor = gBathEmitters->mPartColors[part];
 }
 
-void UpdateBathPartEmitters(s32 part, s32 level, s32 ratio) {
+void UpdateBathPartEmitters(s32 part, s32 level, s32 cleanRatio) {
     u16 color;
     s32 blend;
     struct ParticleEmitter *emitter42;
     struct ParticleEmitter *emitter21;
     struct ParticleEmitter *emitter22;
-    struct ParticleEmitter *emitter43;
-    struct ParticleEmitter *emitter43b;
+    struct ParticleEmitter *emitter43Part1;
+    struct ParticleEmitter *emitter43Part2;
     struct ParticleEmitter *emitter23;
     struct ParticleEmitter *emitter24;
     struct ParticleEmitter *emitter25;
@@ -28,15 +29,15 @@ void UpdateBathPartEmitters(s32 part, s32 level, s32 ratio) {
     struct ParticleEmitter *emitter44;
     struct ParticleEmitter *emitter45;
 
-    if (ratio < 0xcd) {
+    if (cleanRatio < 0xcd) {
         color = 0x3e32;
-    } else if (ratio < 0x99a) {
-        blend = FX_Div(ratio - 0xcd, 0x8cd);
+    } else if (cleanRatio < 0x99a) {
+        blend = FX_Div(cleanRatio - 0xcd, 0x8cd);
         color = FROM_FIXED12(MUL_FIXED12_ROUNDED_S64(blend, 0xd000)) + 0x12 & 0xff |
                 (FROM_FIXED12(MUL_FIXED12_ROUNDED_S64(blend, 0xe000)) + 0x11 & 0xff) << 5 |
                 (FROM_FIXED12(MUL_FIXED12_ROUNDED(blend, 0x10000)) + 0xf & 0xff) << 0xa;
     } else {
-        color = 0x7fff;
+        color = COLOR15_WHITE;
     }
     gBathEmitters->mPartColors[part] = color;
     switch (part) {
@@ -56,18 +57,18 @@ void UpdateBathPartEmitters(s32 part, s32 level, s32 ratio) {
             SetBathPartEmitter(emitter22, part, level, -0x66000, 0xa7);
             return;
         case 1:
-            emitter43 = gBathEmitters->mEmitter43Part1;
-            if (emitter43 == NULL) {
+            emitter43Part1 = gBathEmitters->mEmitter43Part1;
+            if (emitter43Part1 == NULL) {
                 return;
             }
-            SetBathPartEmitter(emitter43, part, level, -0x6000, 0x19);
+            SetBathPartEmitter(emitter43Part1, part, level, -0x6000, 0x19);
             return;
         case 2:
-            emitter43b = gBathEmitters->mEmitter43Part2;
-            if (emitter43b == NULL) {
+            emitter43Part2 = gBathEmitters->mEmitter43Part2;
+            if (emitter43Part2 == NULL) {
                 return;
             }
-            SetBathPartEmitter(emitter43b, part, level, -0x8000, 0x19);
+            SetBathPartEmitter(emitter43Part2, part, level, -0x8000, 0x19);
             return;
         case 3:
             emitter23 = gBathEmitters->mEmitter23;

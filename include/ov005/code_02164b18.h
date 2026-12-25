@@ -59,31 +59,29 @@ static inline BOOL IsBrushItemAtIndex(s32 itemIndex) {
 }
 
 static inline BOOL IsNearBrushLine(struct DogObject *dog, void *point, Vec3 *lineStart, Vec3 *lineEnd, s32 factor) {
-    s32 sizeA;
-    s32 sizeB;
+    s32 scaleA;
+    s32 scaleB;
 
-    sizeA = GetDogScale(dog);
-    sizeB = GetDogScale(dog);
+    scaleA = GetDogScale(dog);
+    scaleB = GetDogScale(dog);
     return MeasureSquaredDistanceToLine(point, lineStart, lineEnd) <
-           MulFixedRoundedWide_inline(MUL_FIXED12_ROUNDED_S64(sizeB, sizeA), factor);
+           MulFixedRoundedWide_inline(MUL_FIXED12_ROUNDED_S64(scaleB, scaleA), factor);
 }
 
-static inline BOOL GetHeldStateItemLine(Vec3 *itemPos, Vec3 *linePoint) {
-    struct FieldControl *touchInput;
+static inline BOOL GetHeldBrushLine(Vec3 *brushTip, Vec3 *lineEnd) {
+    struct FieldControl *control;
     struct ItemObject *item;
     Vec3 cameraFront;
     s32 itemIndex;
-    s32 unused;
 
-    touchInput = gFieldControl;
-    itemIndex = touchInput->mItemIndex;
-    if (IsBrushItemAtIndex(itemIndex) && (touchInput->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
+    control = gFieldControl;
+    itemIndex = control->mItemIndex;
+    if (IsBrushItemAtIndex(itemIndex) && (control->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
         item = GetItemOrNull_inline2(itemIndex);
-        if (item != NULL && GetBrushTipPos(item, itemPos)) {
-            cameraFront.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
-            cameraFront.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
-            cameraFront.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
-            VEC_Add(itemPos, &cameraFront, linePoint);
+        if (item != NULL && GetBrushTipPos(item, brushTip)) {
+            SetVec3_inline(&cameraFront, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
+                           NNS_G3dGlb.mCameraMtx.mRows[2].z);
+            VEC_Add(brushTip, &cameraFront, lineEnd);
             return TRUE;
         }
     }

@@ -13,6 +13,10 @@ struct ParticleEmitter;
 #define AGILITY_KIND_SEESAW 4
 #define AGILITY_KIND_BAR_B 5
 // obstacle results the dog states leave for one frame
+#define AGILITY_RESULT_HURDLE_PASSED 1
+#define AGILITY_RESULT_HURDLE_FAILED 2
+#define AGILITY_RESULT_TUNNEL_PASSED 3
+#define AGILITY_RESULT_TUNNEL_FAILED 4
 #define AGILITY_RESULT_SEESAW_PASSED 5
 #define AGILITY_RESULT_SEESAW_FAILED 6
 #define AGILITY_RESULT_BAR_B_PASSED 7
@@ -36,7 +40,7 @@ void InitAgilityHurdleA(struct AgilityObstacle *obstacle, s32 *heap, struct MapT
 void CollideAgilityHurdleA(struct AgilityObstacle *obstacle);
 void UpdateAgilityHurdleA(struct AgilityObstacle *obstacle);
 BOOL IsAgilityHurdleAKnockedDown(s32 index);
-s32 GetAgilityObstacleRadius(s32 kind, s32 isWide);
+s32 GetAgilityObstacleRadius(s32 kind, BOOL isWide);
 s32 GetAgilityObstacleResult(void);
 s32 GetAgilityObstacleCount(void);
 s32 GetAgilityStartedOrder(void);

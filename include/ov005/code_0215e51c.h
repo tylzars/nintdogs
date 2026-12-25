@@ -4,4 +4,4 @@
 
 struct DogObject;
 
-BOOL SetDogStateByHeldItem(struct DogObject *dog, s32 stateSet);
+BOOL SetDogStateByHeldItem(struct DogObject *dog, s32 sitPose);

@@ -17,14 +17,14 @@
 char *gAgilityHurdleAPrefix = "NAG";
 
 static inline void ResetAgilityHurdleABar(struct AgilityHurdleA *hurdle) {
-    s32 groundHeight;
+    s32 bodySize;
     Vec3 *barOffset;
     Vec3 *barVelocity;
 
-    groundHeight = GetOwnDogBodySize();
+    bodySize = GetOwnDogBodySize();
     barOffset = &hurdle->mBarOffset;
     barOffset->x = 0;
-    barOffset->y = MUL_FIXED12_ROUNDED(groundHeight, 0x1800);
+    barOffset->y = MUL_FIXED12_ROUNDED(bodySize, 0x1800);
     barOffset->z = 0;
     VEC_Add(&hurdle->mHurdle->mPos, barOffset, &hurdle->mBar->mPos);
     barVelocity = &hurdle->mBarVelocity;
@@ -42,29 +42,28 @@ void InitAgilityHurdleA(struct AgilityObstacle *obstacle, s32 *heap, struct MapT
     struct ModelRes *hurdleRes;
     struct ModelRes *barRes;
     Vec3 *scale;
-    s32 sinIndex;
     char path[64];
 
     InitAgilityObstacle(obstacle);
     obstacle->mUpdateCallback = (s32(*)()) UpdateAgilityHurdleA;
     obstacle->mUnk_1c = 0;
     obstacle->mPlacement = placement;
-    obstacle->mWork = HeapAlloc(heap, 0x30);
+    obstacle->mWork = HeapAlloc(heap, sizeof(struct AgilityHurdleA));
     hurdle = obstacle->mWork;
     if (hurdle == NULL) {
         return;
     }
-    snprintf(path, 0x40, "%s:Ag_Hurdle_a.nsbmd", gAgilityHurdleAPrefix);
+    snprintf(path, sizeof(path), "%s:Ag_Hurdle_a.nsbmd", gAgilityHurdleAPrefix);
     hurdleRes = FindOrAddModelRes(heap, ArchiveFileGetAddress(path));
-    snprintf(path, 0x40, "%s:Ag_Bar_a.nsbmd", gAgilityHurdleAPrefix);
+    snprintf(path, sizeof(path), "%s:Ag_Bar_a.nsbmd", gAgilityHurdleAPrefix);
     barRes = FindOrAddModelRes(heap, ArchiveFileGetAddress(path));
-    hurdle->mHurdle = CreateModelObject(heap, 0x88, hurdleRes);
-    hurdle->mBar = CreateModelObject(heap, 0x88, barRes);
+    hurdle->mHurdle = CreateModelObject(heap, sizeof(struct ModelObject), hurdleRes);
+    hurdle->mBar = CreateModelObject(heap, sizeof(struct ModelObject), barRes);
     SetModelEmission(hurdle->mHurdle, 0x39ce);
-    SetModelDiffuse(hurdle->mHurdle, 0x7fff);
+    SetModelDiffuse(hurdle->mHurdle, COLOR15_WHITE);
     SetModelLightFlags(hurdle->mHurdle, 3);
     SetModelEmission(hurdle->mBar, 0x39ce);
-    SetModelDiffuse(hurdle->mBar, 0x7fff);
+    SetModelDiffuse(hurdle->mBar, COLOR15_WHITE);
     SetModelLightFlags(hurdle->mBar, 3);
     AddChildNode(&gAgilityObjects->mRootNode, &hurdle->mHurdle->mNode);
     AddChildNode(&gAgilityObjects->mRootNode, &hurdle->mBar->mNode);
@@ -72,8 +71,7 @@ void InitAgilityHurdleA(struct AgilityObstacle *obstacle, s32 *heap, struct MapT
     scale = &placement->mScale;
     hurdle->mHurdle->mScale = *scale;
     hurdle->mBar->mScale = *scale;
-    sinIndex = placement->mRotY >> 4 << 1;
-    MTX_RotY43_(&hurdle->mHurdle->mModelMtx, FX_SinCosTable_[sinIndex], FX_SinCosTable_[sinIndex + 1]);
+    MTX_RotY43_(&hurdle->mHurdle->mModelMtx, SIN_OF_ANGLE(placement->mRotY), COS_OF_ANGLE(placement->mRotY));
     hurdle->mBar->mModelMtx = hurdle->mHurdle->mModelMtx;
     ResetAgilityHurdleABar(obstacle->mWork);
 }
@@ -81,17 +79,13 @@ void InitAgilityHurdleA(struct AgilityObstacle *obstacle, s32 *heap, struct MapT
 // Pushes the bar off the hurdle when a paw or the body passes through it.
 void CollideAgilityHurdleA(struct AgilityObstacle *obstacle) {
     struct AgilityHurdleA *hurdle;
-    void *dog;
+    struct DogObject *dog;
     s16 dogSlot;
     Vec3 *pushStart;
-    s32 isHit;
-    s32 distX;
-    s32 distZ;
+    BOOL isHit;
     s16 pointIndex;
     s32 pointRadius;
-    Vec3 *barMtx;
-    s32 barAxisZ;
-    s32 barAxisX;
+    Vec3 *barRow;
     s32 along;
     s32 distance;
     Vec3 dogPos;
@@ -116,24 +110,16 @@ void CollideAgilityHurdleA(struct AgilityObstacle *obstacle) {
     if (dog == NULL) {
         return;
     }
-    isHit = 0;
+    isHit = FALSE;
     pushStart = (Vec3 *) &push.x;
     pushStart->x = 0;
     pushStart->y = 0;
-    pushStart->z = isHit;
+    pushStart->z = 0;
     GetDogPos(dog, &dogPos);
-    distX = dogPos.x - hurdle->mBar->mPos.x;
-    if (distX <= 0) {
-        distX = -distX;
-    }
-    if (distX > 0xa000) {
+    if (GetAbsValue_inline(dogPos.x - hurdle->mBar->mPos.x) > 0xa000) {
         return;
     }
-    distZ = dogPos.z - hurdle->mBar->mPos.z;
-    if (distZ <= 0) {
-        distZ = -distZ;
-    }
-    if (distZ > 0xa000) {
+    if (GetAbsValue_inline(dogPos.z - hurdle->mBar->mPos.z) > 0xa000) {
         return;
     }
     for (pointIndex = 0; pointIndex < 3; pointIndex++) {
@@ -151,13 +137,8 @@ void CollideAgilityHurdleA(struct AgilityObstacle *obstacle) {
                 GetDogTailOffsetPos(dog, &point);
                 break;
         }
-        barMtx = &hurdle->mBar->mModelMtx.mRows[0];
-        barAxisX = hurdle->mBar->mModelMtx.mRows[0].x;
-        barAxisZ = barMtx->z;
-        distance = barMtx->y;
-        barAxis.x = barAxisX;
-        barAxis.y = distance;
-        barAxis.z = barAxisZ;
+        barRow = &hurdle->mBar->mModelMtx.mRows[0];
+        SetVec3_inline(&barAxis, hurdle->mBar->mModelMtx.mRows[0].x, barRow->y, barRow->z);
         barPos = hurdle->mBar->mPos;
         VEC_Subtract(&point, &barPos, &fromBar);
         along = VEC_DotProduct(&fromBar, &barAxis);
@@ -165,7 +146,7 @@ void CollideAgilityHurdleA(struct AgilityObstacle *obstacle) {
         VEC_Subtract(&point, &nearest, &toPoint);
         distance = VEC_Mag(&toPoint);
         if (distance < pointRadius && along > -0x4000 && along < 0x4000) {
-            isHit = 1;
+            isHit = TRUE;
             if (distance > 0x29) {
                 VEC_Normalize(&toPoint, &normal);
                 AddScaledVec3(-pointRadius, &normal, &toPoint, &correction);
@@ -173,7 +154,7 @@ void CollideAgilityHurdleA(struct AgilityObstacle *obstacle) {
             }
         }
     }
-    if (isHit == 0) {
+    if (!isHit) {
         return;
     }
     GetDogVelocity(dog, &dogVelocity);
@@ -188,9 +169,10 @@ void CollideAgilityHurdleA(struct AgilityObstacle *obstacle) {
     if (hurdle->mSoundPlayed) {
         return;
     }
-    PlayAreaLevelSound(AREA_LEVEL_SOUND_HURDLE_BAR, FX_Sqrt(MUL_FIXED12_ROUNDED(hurdle->mBarVelocity.z, hurdle->mBarVelocity.z) +
-                                    (MUL_FIXED12_ROUNDED(hurdle->mBarVelocity.x, hurdle->mBarVelocity.x) +
-                                     MUL_FIXED12_ROUNDED(hurdle->mBarVelocity.y, hurdle->mBarVelocity.y))));
+    PlayAreaLevelSound(AREA_LEVEL_SOUND_HURDLE_BAR,
+                       FX_Sqrt(MUL_FIXED12_ROUNDED(hurdle->mBarVelocity.z, hurdle->mBarVelocity.z) +
+                               (MUL_FIXED12_ROUNDED(hurdle->mBarVelocity.x, hurdle->mBarVelocity.x) +
+                                MUL_FIXED12_ROUNDED(hurdle->mBarVelocity.y, hurdle->mBarVelocity.y))));
     hurdle->mSoundPlayed = TRUE;
 }
 
@@ -225,7 +207,7 @@ BOOL IsAgilityHurdleAKnockedDown(s32 index) {
     return hurdle->mKnockedDown;
 }
 
-s32 GetAgilityObstacleRadius(s32 kind, s32 isWide) {
+s32 GetAgilityObstacleRadius(s32 kind, BOOL isWide) {
     s32 radius;
 
     radius = 0;
@@ -246,7 +228,7 @@ s32 GetAgilityObstacleRadius(s32 kind, s32 isWide) {
             radius = 0x24000;
             break;
     }
-    if (isWide != 0 && radius < 0x40000) {
+    if (isWide && radius < 0x40000) {
         return 0x40000;
     }
     return radius;
@@ -274,7 +256,7 @@ void GetAgilityTouchPos(Vec3 *outPos) {
 
 s32 GetAgilityTimeLimit(void) {
     struct MapToolEntry *limits;
-    void *dog;
+    struct DogObject *dog;
     s32 dogClass;
 
     limits = GetMapToolEntry(MAP_GROUP_TIME_LIMITS, 0);

@@ -44,11 +44,15 @@ static inline void GetLeadCameraUpAxis(Vec3 *vec) {
 
 void UpdateLead(struct LeadObject *lead) {
     struct DogObject *dog;
-    struct FieldControl *touchInput;
-    s32 value;
-    s32 xValue;
+    struct FieldControl *fieldControl;
+    s32 collarId;
+    s32 maxOffset;
+    s32 distanceSquared;
+    s32 targetX;
+    s32 halfWidth;
+    s32 offsetX;
     s32 limit;
-    s32 maxSlack;
+    s32 maxSegmentLength;
     s32 moveX;
     s32 moveY;
     s32 j;
@@ -56,39 +60,39 @@ void UpdateLead(struct LeadObject *lead) {
     Vec3 collarPos;
 
     dog = GetLeadDogObject(lead->mDogIndex);
-    touchInput = GetFieldControl(0);
+    fieldControl = GetFieldControl(0);
     if ((lead->mModelObject.mModelFlags & MODEL_FLAG_HIDDEN) != 0) {
         return;
     }
     if (dog == NULL) {
         return;
     }
-    value = GetDogCollarId(dog);
-    if (value == -1) {
-        value = 0;
+    collarId = GetDogCollarId(dog);
+    if (collarId == -1) {
+        collarId = 0;
     }
-    GetDogCollarPos(&collarPos, dog, value);
+    GetDogCollarPos(&collarPos, dog, collarId);
     SetChainPointPos(lead->mChain, 8, &collarPos);
     if (lead->mIsHeld == TRUE) {
         Vec3 holdPlanePoint = {0, 0, 0x1000};
         Vec3 holdPlaneNormal = {0, 0, 0x1000};
 
-        GetTouchPointOnPlane(touchInput, &lead->mFreeEndPos, &holdPlanePoint, &holdPlaneNormal);
+        GetTouchPointOnPlane(fieldControl, &lead->mFreeEndPos, &holdPlanePoint, &holdPlaneNormal);
         if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) == 0 || !IsLeadTouchEnabled()) {
             lead->mIsHeld = FALSE;
         }
     } else if (!lead->mIsHeld) {
-        xValue = lead->mFreeEndPos.x;
-        limit = xValue - collarPos.x;
-        value = MulFixedRounded_inline(GetDogScale(dog), 0x99a) * 9;
-        if ((limit > 0 ? limit : -limit) > value) {
-            if (limit > 0) {
-                xValue = collarPos.x + value;
+        targetX = lead->mFreeEndPos.x;
+        offsetX = targetX - collarPos.x;
+        maxOffset = MulFixedRounded_inline(GetDogScale(dog), 0x99a) * 9;
+        if ((offsetX > 0 ? offsetX : -offsetX) > maxOffset) {
+            if (offsetX > 0) {
+                targetX = collarPos.x + maxOffset;
             } else {
-                xValue = collarPos.x - value;
+                targetX = collarPos.x - maxOffset;
             }
         }
-        lead->mFreeEndPos.x += (xValue - lead->mFreeEndPos.x) / 10;
+        lead->mFreeEndPos.x += (targetX - lead->mFreeEndPos.x) / 10;
         if (IsLeadTouchEnabled()) {
             Vec3 cameraPos;
             Vec3 cameraDir;
@@ -117,7 +121,7 @@ void UpdateLead(struct LeadObject *lead) {
             if (lead->mFreeEndPos.y > limit) {
                 lead->mFreeEndPos.y += (limit - lead->mFreeEndPos.y) / 10;
             }
-            xValue =
+            halfWidth =
                 MulFixedRounded_inline(FX_Div(GetFieldCamera()->mCamera.mFovSin, GetFieldCamera()->mCamera.mFovCos),
                                        GetFieldCamera()->mCamera.mAspect);
             eyePos = gFieldControl->mCamera->mCamera.mPos;
@@ -125,8 +129,8 @@ void UpdateLead(struct LeadObject *lead) {
             GetLeadCameraSideAxis(&cameraSide);
             NegateLeadVec3(&cameraSide);
             AddScaledVec3(0x1000, &eyeDir, &eyePos, &highEdge);
-            AddScaledVec3(xValue, &cameraSide, &highEdge, &lowEdge);
-            AddScaledVec3(-xValue, &cameraSide, &highEdge, &highEdge);
+            AddScaledVec3(halfWidth, &cameraSide, &highEdge, &lowEdge);
+            AddScaledVec3(-halfWidth, &cameraSide, &highEdge, &highEdge);
             SetVec3_inline(&edgePlanePoint, 0, 0, lead->mFreeEndPos.z);
             SetVec3_inline(&edgePlaneNormal, 0, 0, 0x1000);
             ComputeLinePlanePoint(&lowEdge, &eyePos, &lowEdge, &edgePlanePoint, &edgePlaneNormal);
@@ -141,7 +145,8 @@ void UpdateLead(struct LeadObject *lead) {
                 }
             }
         }
-        if (!lead->mIsSecondLead && IsLeadTouchEnabled() && IsTouchPressedNear(touchInput, &lead->mFreeEndPos, 0xccd)) {
+        if (!lead->mIsSecondLead && IsLeadTouchEnabled() &&
+            IsTouchPressedNear(fieldControl, &lead->mFreeEndPos, 0xccd)) {
             Vec3 soundPos;
 
             ComputeViewPos(GetFieldCamera(), &lead->mFreeEndPos, &soundPos);
@@ -184,7 +189,7 @@ void UpdateLead(struct LeadObject *lead) {
         Vec3 push;
         Vec3 apart;
 
-        maxSlack = MUL_FIXED12_ROUNDED(GetDogScale(dog), 0x99a);
+        maxSegmentLength = MUL_FIXED12_ROUNDED(GetDogScale(dog), 0x99a);
         moveX = gFieldControl->mTouchMoveX;
         moveY = gFieldControl->mTouchMoveY;
         GetLeadCameraSideAxis(&sideShift);
@@ -194,14 +199,14 @@ void UpdateLead(struct LeadObject *lead) {
         VEC_Add(&sideShift, &upShift, &sideShift);
         if (lead->mIsHeld == TRUE && VEC_DotProduct(&sideShift, &lead->mFrontAxis) < 0 &&
             moveX * moveX + moveY * moveY > 100) {
-            lead->mSegmentSlack = MulFixedRounded_inline(lead->mSegmentSlack, 0x400);
+            lead->mSegmentLength = MulFixedRounded_inline(lead->mSegmentLength, 0x400);
         } else {
-            lead->mSegmentSlack += maxSlack >> 5;
-            if (lead->mSegmentSlack > maxSlack) {
-                lead->mSegmentSlack = maxSlack;
+            lead->mSegmentLength += maxSegmentLength >> 5;
+            if (lead->mSegmentLength > maxSegmentLength) {
+                lead->mSegmentLength = maxSegmentLength;
             }
         }
-        lead->mSlackLength = lead->mSegmentSlack * 9;
+        lead->mSlackLength = lead->mSegmentLength * 9;
         GetDogHeadPos(dog, &bodyPoints[0]);
         GetDogChestPos(dog, &bodyPoints[1]);
         GetDogWaistOffsetPos(dog, &bodyPoints[2]);
@@ -224,10 +229,10 @@ void UpdateLead(struct LeadObject *lead) {
                 if (apart.z < 0) {
                     apart.z = -apart.z;
                 }
-                value = MulFixedRounded_inline(apart.x, apart.x) + MulFixedRounded_inline(apart.y, apart.y) +
-                        MulFixedRounded_inline(apart.z, apart.z);
-                if (value < radiiSquared[j]) {
-                    AddScaledVec3(FX_Div(radii[j], FX_Sqrt(value)), &apart, &push, &push);
+                distanceSquared = MulFixedRounded_inline(apart.x, apart.x) + MulFixedRounded_inline(apart.y, apart.y) +
+                                  MulFixedRounded_inline(apart.z, apart.z);
+                if (distanceSquared < radiiSquared[j]) {
+                    AddScaledVec3(FX_Div(radii[j], FX_Sqrt(distanceSquared)), &apart, &push, &push);
                 }
             }
             ScaleRopeVec_inline(&push, 0x200);

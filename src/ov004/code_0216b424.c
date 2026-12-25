@@ -5,7 +5,6 @@
 #include "code_02006fd8.h"
 
 void EnterDogWalkPoopA(struct DogObject *dog) {
-
     dog->mNextAnimIds[0] = DOG_ANIM_POOH_A;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);

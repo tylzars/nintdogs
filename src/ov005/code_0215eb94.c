@@ -1,47 +1,34 @@
 #include "ov005/code_0215eb94.h"
 #include "ov005/code_02164b18.h"
 #include "ov003/code_02172200.h"
+#include "ov005/code_0215b870_ov005.h"
 
 BOOL IsHeldItemRubbingDog(struct DogObject *dog) {
     s32 state;
-    BOOL nearItem;
-    struct FieldControl *touchInput;
-    s32 moveY;
-    s32 moveX;
-    Vec3 itemPos;
-    Vec3 linePoint;
+    BOOL isOnDog;
+    Vec3 brushTip;
+    Vec3 lineEnd;
 
     state = dog->mState;
-    nearItem = FALSE;
+    isOnDog = FALSE;
     if (state >= DOG_STATE_BRUSH_SIT_A && state <= DOG_STATE_BRUSH_AIM_LEFT_PAW) {
-        if (GetHeldStateItemLine(&itemPos, &linePoint)) {
-            if (IsNearBrushLine(dog, dog->mWaistTailOffsetPos, &itemPos, &linePoint,
+        if (GetHeldBrushLine(&brushTip, &lineEnd)) {
+            if (IsNearBrushLine(dog, dog->mWaistTailOffsetPos, &brushTip, &lineEnd,
                                 gDogBreedParams[dog->mSaveData->mBreed].mWaistRubRadiusSquared)) {
-                nearItem = TRUE;
+                isOnDog = TRUE;
             }
-            if (IsNearBrushLine(dog, &dog->mChestOffsetPos, &itemPos, &linePoint,
+            if (IsNearBrushLine(dog, &dog->mChestOffsetPos, &brushTip, &lineEnd,
                                 gDogBreedParams[dog->mSaveData->mBreed].mChestRubRadiusSquared)) {
-                nearItem = TRUE;
+                isOnDog = TRUE;
             }
-            if (IsNearBrushLine(dog, &dog->mHeadPos, &itemPos, &linePoint,
+            if (IsNearBrushLine(dog, &dog->mHeadPos, &brushTip, &lineEnd,
                                 gDogBreedParams[dog->mSaveData->mBreed].mHeadRubRadiusSquared)) {
-                nearItem = TRUE;
+                isOnDog = TRUE;
             }
         }
     }
-    if (nearItem) {
-        touchInput = gFieldControl;
-        moveY = touchInput->mTouchMoveY;
-        moveX = touchInput->mTouchMoveX;
-        if (moveY <= 0) {
-            moveY = -moveY;
-        }
-        if (moveX <= 0) {
-            moveX = -moveX;
-        }
-        if (moveX + moveY > 3) {
-            return TRUE;
-        }
+    if (isOnDog && SumStylusMove_inline(gFieldControl) > 3) {
+        return TRUE;
     }
     return FALSE;
 }

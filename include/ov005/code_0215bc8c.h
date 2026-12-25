@@ -4,4 +4,4 @@
 
 struct DogObject;
 
-BOOL SetDogStateByTouchPoint(struct DogObject *dog, BOOL testNearPoints);
+BOOL SetDogStateByTouchPoint(struct DogObject *dog, BOOL testHeld);

@@ -26,4 +26,4 @@ void EnterDogMeetSmellDog(struct DogObject *dog);
 void EnterDogMeetBumpedHop(struct DogObject *dog);
 void EnterDogMeetBumpedRun(struct DogObject *dog);
 void StartDogWalkStop(struct DogObject *dog, s32 stopKind);
-void EndDogWalkStop(struct DogObject *dog, s32 shouldMark);
+void EndDogWalkStop(struct DogObject *dog, BOOL shouldMark);

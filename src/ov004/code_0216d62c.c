@@ -5,16 +5,16 @@
 
 void ResetLoneDogLead(struct LeadObject *lead) {
     struct DogObject *dog;
-    s32 sizeX;
-    s32 sizeY;
+    s32 scaleForX;
+    s32 scaleForY;
     Vec3 startPos;
 
     dog = GetLeadDogObject(lead->mDogIndex);
     if (dog != NULL) {
-        sizeX = GetDogScale(dog);
-        startPos.x = MUL_FIXED12_ROUNDED(sizeX, -0x6000);
-        sizeY = GetDogScale(dog);
-        startPos.y = MUL_FIXED12_ROUNDED(sizeY, 0x6000);
+        scaleForX = GetDogScale(dog);
+        startPos.x = MUL_FIXED12_ROUNDED(scaleForX, -0x6000);
+        scaleForY = GetDogScale(dog);
+        startPos.y = MUL_FIXED12_ROUNDED(scaleForY, 0x6000);
         startPos.z = 0x1000;
     } else {
         startPos.x = -0x6000;

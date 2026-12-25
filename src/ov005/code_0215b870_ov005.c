@@ -8,61 +8,31 @@
 #include "main/code_020dc7dc.h"
 #include "code_020a60fc.h"
 
-static inline BOOL IsTouchCounterItemCategory10(s32 itemIndex) {
+void UpdateDogTouchMoveCounters(struct DogObject *dog, Vec3 *point, s32 radiusScale) {
     struct ItemObject *item;
-
-    item = GetItemOrNull_inline2(itemIndex);
-    if (item != NULL && item->mStatus.mCategory == ITEM_CLASS_SHOWER) {
-        return TRUE;
-    }
-    return FALSE;
-}
-
-void UpdateDogTouchMoveCounters(struct DogObject *dog, Vec3 *point, s32 factor) {
-    struct ItemObject *item;
-    s32 sizeA;
-    s32 sizeB;
-    struct FieldControl *touchInput;
-    s32 moveY;
-    s32 moveX;
-    s32 timer;
+    s32 scaleA;
+    s32 scaleB;
     Vec3 lineStart;
     Vec3 lineEnd;
 
-    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) == 0) {
-        dog->mCounters.mNoTouchFrames++;
-    } else {
-        dog->mCounters.mNoTouchFrames = 0;
-    }
+    CountDogNoTouchFrames_inline(dog);
     dog->mCounters.mOffPointFrames++;
-    if (IsTouchCounterItemCategory10(gFieldControl->mItemIndex)) {
+    if (IsShowerItemAtIndex_inline(gFieldControl->mItemIndex)) {
         item = GetItemOrNull_inline2(gFieldControl->mItemIndex);
         if (item != NULL && GetShowerSprayLine(item, &lineStart, &lineEnd)) {
-            sizeA = GetDogScale(dog);
-            sizeB = GetDogScale(dog);
+            scaleA = GetDogScale(dog);
+            scaleB = GetDogScale(dog);
             if (MeasureSquaredDistanceToLine(point, &lineStart, &lineEnd) <
-                MulFixedRounded_inline(MulFixedRounded_inline(sizeB, sizeA), factor)) {
+                MulFixedRounded_inline(MulFixedRounded_inline(scaleB, scaleA), radiusScale)) {
                 dog->mCounters.mOffPointFrames = 0;
             }
         }
     }
-    touchInput = gFieldControl;
-    moveY = touchInput->mTouchMoveY;
-    moveX = touchInput->mTouchMoveX;
-    if (moveY <= 0) {
-        moveY = -moveY;
-    }
-    if (moveX <= 0) {
-        moveX = -moveX;
-    }
-    if (moveX + moveY > 2) {
+    if (SumStylusMove_inline(gFieldControl) > 2) {
         dog->mCounters.mTouchMoveLevel++;
         return;
     }
-    timer = dog->mCounters.mTouchMoveLevel;
-    if (timer != 0) {
-        dog->mCounters.mTouchMoveLevel = timer - 1;
-    }
+    DecayDogTouchMoveLevel_inline(dog);
 }
 
 BOOL UpdateDogLookAndTouch(struct DogObject *dog) {
@@ -72,15 +42,11 @@ BOOL UpdateDogLookAndTouch(struct DogObject *dog) {
     BOOL stateSet;
 
     GetTouchTargetPos(gDogFieldControl, &dog->mLookTargetPos);
-    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) == 0) {
-        dog->mCounters.mNoTouchFrames++;
-    } else {
-        dog->mCounters.mNoTouchFrames = 0;
-    }
+    CountDogNoTouchFrames_inline(dog);
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     dog->mStateCounter++;
-    if (!IsTouchCounterItemCategory10(gFieldControl->mItemIndex) || (dog->mStep = dog->mStep + 1) > 0x12c) {
+    if (!IsShowerItemAtIndex_inline(gFieldControl->mItemIndex) || ++dog->mStep > 0x12c) {
         lookMode = dog->mLookMode;
         switch (lookMode) {
             case DOG_LOOK_AHEAD:

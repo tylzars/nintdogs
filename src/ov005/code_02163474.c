@@ -51,7 +51,7 @@ void InitSpongeItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterSpongeItemState;
     item->mUpdateStateCallback = UpdateSpongeItemState;
     item->mRemoveCallback = RemoveSpongeItem;
-    item->mWork = HeapAlloc(heap, 0xc);
+    item->mWork = HeapAlloc(heap, sizeof(struct SpongeWork));
     work = item->mWork;
     work->mDogIndex = -1;
     work->mEmitter = NULL;
@@ -62,7 +62,6 @@ void RemoveSpongeItem(struct ItemObject *item) {
     struct ParticleEmitter *emitter;
     struct EffectSystem *effects;
     struct SPLManager *splManager;
-    struct SPLManager *splManager2;
 
     work = item->mWork;
     HideItem(item);
@@ -75,8 +74,7 @@ void RemoveSpongeItem(struct ItemObject *item) {
     if (splManager == NULL) {
         return;
     }
-    splManager2 = effects != NULL ? effects->mManager : NULL;
-    SPLManager_DeleteEmitter(splManager2, emitter);
+    SPLManager_DeleteEmitter(effects != NULL ? effects->mManager : NULL, emitter);
     work->mEmitter = NULL;
 }
 
@@ -88,7 +86,6 @@ void EnterSpongeItemAwaitTouch(struct ItemObject *item) {
     struct SpongeWork *work;
     void *dog;
     struct SPLManager *splManager;
-    struct ParticleEmitter *emitter;
     Vec3 zeroPos;
     Vec3 *zeroPtr;
     s32 modelScale;
@@ -116,8 +113,7 @@ void EnterSpongeItemAwaitTouch(struct ItemObject *item) {
     }
     work->mEmitter = SPLManager_CreateEmitter(splManager, 0x28, &zeroPos);
     work->mEmitter->mUpdateCallback = UpdateSpongeEmitter40;
-    emitter = work->mEmitter;
-    emitter->mFlags |= 2;
+    work->mEmitter->mFlags |= 2;
 }
 
 void EnterSpongeItemState(struct ItemObject *item) {
@@ -159,14 +155,10 @@ void UpdateSpongeItemAwaitTouch(struct ItemObject *item) {
     GetCameraFacingMtx(item, &item->mMotion.mRotation);
     RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, 0x2aab);
     if (work->mFacesLeft) {
-        axis.x = 0;
-        axis.y = 0x1000;
-        axis.z = 0;
+        SetVec3_inline(&axis, 0, 0x1000, 0);
         RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, 0xeaab);
     } else {
-        axis.x = 0;
-        axis.y = 0x1000;
-        axis.z = 0;
+        SetVec3_inline(&axis, 0, 0x1000, 0);
         RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, 0x1555);
     }
 }
@@ -175,18 +167,15 @@ void UpdateSpongeItemDrag(struct ItemObject *item) {
     struct SpongeWork *work;
     void *dog;
     s32 scale;
-    s32 scale2;
+    s32 clampScale;
     struct FieldControl *control;
     s32 minMove;
     s32 partMask;
-    s32 scale3;
-    struct ParticleEmitter *emitter;
-    struct ParticleEmitter *emitter2;
-    struct FieldControl *control2;
+    s32 spraySideScale;
+    struct ParticleEmitter *placedEmitter;
+    struct FieldControl *moveControl;
     s32 moveY;
     s32 moveX;
-    struct ParticleEmitter *emitter3;
-    struct ParticleEmitter *emitter4;
     Vec3 planePoint;
     Vec3 planeNormal;
     Vec3 dogPos;
@@ -198,16 +187,14 @@ void UpdateSpongeItemDrag(struct ItemObject *item) {
     work = item->mWork;
     GetFieldControl(item->mStatus.mControlIndex);
     dog = GetDogObject(work->mDogIndex);
-    planeNormal.x = 0;
-    planeNormal.y = 0;
-    planeNormal.z = 0x1000;
+    SetVec3_inline(&planeNormal, 0, 0, 0x1000);
     GetDogPos(dog, &dogPos);
     AddScaledVec3(MUL_FIXED12_ROUNDED(gSpongePlaneOffset, GetDogScale(dog)), &planeNormal, &dogPos, &planePoint);
     GetTouchPointOnPlane(GetFieldControl(0), &item->mMotion.mPos, &planePoint, &planeNormal);
-    scale = GetDogScale(GetDogObject(GetGroomItemWork_inline(item)->mDogIndex));
+    scale = GetDogScale(GetDogObject(GetSpongeWork_inline(item)->mDogIndex));
     if (item->mMotion.mPos.y < MUL_FIXED12_ROUNDED(gSpongeHitRadius, scale)) {
-        scale2 = GetDogScale(GetDogObject(GetGroomItemWork_inline(item)->mDogIndex));
-        item->mMotion.mPos.y = MUL_FIXED12_ROUNDED(gSpongeHitRadius, scale2);
+        clampScale = GetDogScale(GetDogObject(GetSpongeWork_inline(item)->mDogIndex));
+        item->mMotion.mPos.y = MUL_FIXED12_ROUNDED(gSpongeHitRadius, clampScale);
     }
     if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_PRESSED) != 0) {
         PlayItemSound(&item->mSound, 5);
@@ -216,14 +203,10 @@ void UpdateSpongeItemDrag(struct ItemObject *item) {
     GetCameraFacingMtx(item, &item->mMotion.mRotation);
     RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, 0x2aab);
     if (work->mFacesLeft) {
-        axis.x = 0;
-        axis.y = 0x1000;
-        axis.z = 0;
+        SetVec3_inline(&axis, 0, 0x1000, 0);
         RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, 0xeaab);
     } else {
-        axis.x = 0;
-        axis.y = 0x1000;
-        axis.z = 0;
+        SetVec3_inline(&axis, 0, 0x1000, 0);
         RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, 0x1555);
     }
     control = gFieldControl;
@@ -236,28 +219,25 @@ void UpdateSpongeItemDrag(struct ItemObject *item) {
             WashBathParts(partMask);
             if (partMask != 0) {
                 emitterPos = gFieldControl->mCamera->mCamera.mForward;
-                scale3 = GetDogScale(GetDogObject(GetGroomItemWork_inline(item)->mDogIndex));
-                AddScaledVec3(MUL_FIXED12_ROUNDED(gSpongeHitRadius, scale3), &emitterPos, &item->mMotion.mPos,
+                spraySideScale = GetDogScale(GetDogObject(GetSpongeWork_inline(item)->mDogIndex));
+                AddScaledVec3(MUL_FIXED12_ROUNDED(gSpongeHitRadius, spraySideScale), &emitterPos, &item->mMotion.mPos,
                               &emitterPos);
-                emitter = work->mEmitter;
-                emitter->mFlags &= ~2;
-                emitter2 = work->mEmitter;
-                emitter2->mPosition.x = emitterPos.x + emitter2->mResource->mHeader->mPositionOffset.x;
-                emitter2->mPosition.y = emitterPos.y + emitter2->mResource->mHeader->mPositionOffset.y;
-                emitter2->mPosition.z = emitterPos.z + emitter2->mResource->mHeader->mPositionOffset.z;
-                control2 = gFieldControl;
-                moveY = control2->mTouchMoveY;
-                moveX = control2->mTouchMoveX;
+                work->mEmitter->mFlags &= ~2;
+                placedEmitter = work->mEmitter;
+                placedEmitter->mPosition.x = emitterPos.x + placedEmitter->mResource->mHeader->mPositionOffset.x;
+                placedEmitter->mPosition.y = emitterPos.y + placedEmitter->mResource->mHeader->mPositionOffset.y;
+                placedEmitter->mPosition.z = emitterPos.z + placedEmitter->mResource->mHeader->mPositionOffset.z;
+                moveControl = gFieldControl;
+                moveY = moveControl->mTouchMoveY;
+                moveX = moveControl->mTouchMoveX;
                 PlayItemSoundLoopValue(&item->mSound, 6, moveX * moveX + moveY * moveY);
                 return;
             }
-            emitter3 = work->mEmitter;
-            emitter3->mFlags |= 2;
+            work->mEmitter->mFlags |= 2;
             return;
         }
     }
-    emitter4 = work->mEmitter;
-    emitter4->mFlags |= 2;
+    work->mEmitter->mFlags |= 2;
 }
 
 void UpdateSpongeItemState(struct ItemObject *item) {

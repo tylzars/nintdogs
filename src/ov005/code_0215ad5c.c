@@ -14,26 +14,12 @@
 #include "ov003/code_02172200.h"
 
 void UpdateDogBathWaitA(struct DogObject *dog) {
-    s32 itemIndex;
-    struct ItemObject *item;
-    BOOL isShower;
     u16 roll;
 
     if (UpdateDogLookAndTouch(dog)) {
         return;
     }
-    itemIndex = gFieldControl->mItemIndex;
-    if (itemIndex < 0 || gItemManager->mItemCount <= itemIndex) {
-        item = NULL;
-    } else {
-        item = gItemManager->mItems[itemIndex];
-    }
-    if (item != NULL && item->mStatus.mCategory == ITEM_CLASS_SHOWER) {
-        isShower = TRUE;
-    } else {
-        isShower = FALSE;
-    }
-    if (isShower) {
+    if (IsShowerItemAtIndex_inline(gFieldControl->mItemIndex)) {
         return;
     }
     roll = PickRandomBelow_inline(0x64);
@@ -79,83 +65,39 @@ void UpdateDogBathWaitE(struct DogObject *dog) {
 
 void UpdateDogBathTouch(struct DogObject *dog, Vec3 *point, s32 radiusScale) {
     struct FieldControl *control;
-    s32 moveX;
-    s32 scale;
-    s32 scale2;
-    s32 scaleSquared;
-    struct FieldControl *control2;
-    s32 moveY2;
-    s32 moveX2;
-    s32 moveY;
-    s32 moveTimer;
-    u32 moveTimer2;
+    u32 level;
     s32 mouthAnimId;
     u32 awayFrames;
     s32 itemIndex;
-    struct ItemObject *item;
-    BOOL isSponge;
-    struct ItemObject *item2;
-    BOOL isShower;
-    s32 stat5;
+    s32 scaleSquared;
 
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
         control = gFieldControl;
         if ((control->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
-            moveY = control->mTouchMoveY;
-            moveX = control->mTouchMoveX;
-            if (moveY <= 0) {
-                moveY = -moveY;
-            }
-            if (moveX <= 0) {
-                moveX = -moveX;
-            }
-            if (moveX + moveY > 0xa) {
+            if (SumStylusMove_inline(control) > 0xa) {
                 AddDogStat(dog, 1, 0x1e);
                 AddDogStat(dog, DOG_STAT_SLEEPINESS, -3);
             } else {
-                dog->mTouchStillFrames++;
-                if (dog->mTouchStillFrames >= 0x3c) {
-                    dog->mTouchStillFrames = 0;
-                    AddDogCondition2Level(dog, -0x14);
-                }
-                AddDogStat(dog, 1, -0xa);
+                AddDogStillTouch_inline(dog);
                 AddDogStat(dog, 5, -0xa);
                 AddDogStat(dog, DOG_STAT_SLEEPINESS, 1);
             }
         }
     }
-    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) == 0) {
-        dog->mCounters.mNoTouchFrames++;
-    } else {
-        dog->mCounters.mNoTouchFrames = 0;
-    }
-    scale = GetDogScale(dog);
-    scale2 = GetDogScale(dog);
-    scaleSquared = MUL_FIXED12_ROUNDED(scale2, scale);
+    CountDogNoTouchFrames_inline(dog);
+    scaleSquared = GetDogScaleSquared_inline(dog);
     if (!IsTouchHeldNear(gDogFieldControl, point, MUL_FIXED12_ROUNDED(scaleSquared, radiusScale))) {
         dog->mCounters.mOffPointFrames++;
     } else {
         dog->mCounters.mOffPointFrames = 0;
     }
-    control2 = gFieldControl;
-    moveY2 = control2->mTouchMoveY;
-    moveX2 = control2->mTouchMoveX;
-    if (moveY2 <= 0) {
-        moveY2 = -moveY2;
-    }
-    if (moveX2 <= 0) {
-        moveX2 = -moveX2;
-    }
-    if (moveX2 + moveY2 > 2) {
+    if (SumStylusMove_inline(gFieldControl) > 2) {
         dog->mCounters.mTouchMoveLevel++;
     } else {
-        moveTimer = dog->mCounters.mTouchMoveLevel;
-        if (moveTimer != 0) {
-            dog->mCounters.mTouchMoveLevel = moveTimer - 1;
-        }
+        DecayDogTouchMoveLevel_inline(dog);
     }
-    moveTimer2 = dog->mCounters.mTouchMoveLevel;
-    if (moveTimer2 > 0x3c) {
+    level = dog->mCounters.mTouchMoveLevel;
+    if (level > 0x3c) {
         mouthAnimId = dog->mNextAnimIds[2];
         if (mouthAnimId != DOG_MOUTH_ANIM_NONE && mouthAnimId != DOG_MOUTH_ANIM_WAIT_A) {
             if (mouthAnimId == DOG_MOUTH_ANIM_MOUTH_B) {
@@ -166,7 +108,7 @@ void UpdateDogBathTouch(struct DogObject *dog, Vec3 *point, s32 radiusScale) {
         } else if (IsDogLayerAnimFrameAtLeast(dog, 2, 0xa)) {
             SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 4);
         }
-    } else if (moveTimer2 > 0x14) {
+    } else if (level > 0x14) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 4);
         dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
         dog->mSwingKind = DOG_SWING_BY_CONDITION;
@@ -181,40 +123,24 @@ void UpdateDogBathTouch(struct DogObject *dog, Vec3 *point, s32 radiusScale) {
         SetDogState(dog, DOG_STATE_BATH_WAIT_E);
         return;
     }
-    if (((gFieldControl->mTouch.mFlags & TOUCH_STATE_PRESSED) != 0 || awayFrames > 1) && SetDogStateByTouchPoint(dog, TRUE)) {
+    if (((gFieldControl->mTouch.mFlags & TOUCH_STATE_PRESSED) != 0 || awayFrames > 1) &&
+        SetDogStateByTouchPoint(dog, TRUE)) {
         return;
     }
     itemIndex = gFieldControl->mItemIndex;
-    if (itemIndex < 0 || gItemManager->mItemCount <= itemIndex) {
-        item = NULL;
-    } else {
-        item = gItemManager->mItems[itemIndex];
-    }
-    isSponge = item != NULL && item->mStatus.mCategory == ITEM_CLASS_SPONGE && item->mStatus.mState == ITEM_STATE_DRAG;
-    if (isSponge == FALSE) {
-        if (itemIndex < 0 || gItemManager->mItemCount <= itemIndex) {
-            item2 = NULL;
-        } else {
-            item2 = gItemManager->mItems[itemIndex];
-        }
-        isShower = item2 != NULL && item2->mStatus.mCategory == ITEM_CLASS_SHOWER;
-        if (isShower == FALSE) {
-            return;
-        }
+    if (!IsSpongeInUseAtIndex_inline(itemIndex) && !IsShowerItemAtIndex_inline(itemIndex)) {
+        return;
     }
     if (dog->mConditionKind != 2) {
         return;
     }
-    stat5 = GetDogStat(dog, 5);
-    if (stat5 <= GetDogStat5HighLimit(dog)) {
+    if (GetDogStat(dog, 5) <= GetDogStat5HighLimit(dog)) {
         return;
     }
     SetDogState(dog, DOG_STATE_BATH_WAIT_E);
 }
 
 void UpdateDogBathTouchHead(struct DogObject *dog) {
-    s32 sideY;
-    s32 sideZ;
     Vec3 cameraPos;
     Vec3 touchPos;
     Vec3 cameraSide;
@@ -222,11 +148,8 @@ void UpdateDogBathTouchHead(struct DogObject *dog) {
 
     cameraPos = gFieldControl->mCamera->mCamera.mPos;
     GetTouchPointFacingCamera(gDogFieldControl, &touchPos, &dog->mHeadPos);
-    sideY = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    sideZ = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    cameraSide.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    cameraSide.y = sideY;
-    cameraSide.z = sideZ;
+    SetVec3_inline(&cameraSide, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
+                   NNS_G3dGlb.mCameraMtx.mRows[2].x);
     VEC_Subtract(&touchPos, &dog->mHeadPos, &toTouch);
     AddScaledVec3(0x3000, &toTouch, &cameraPos, &dog->mLookTargetPos);
     dog->mLookTargetPos.y += toTouch.y * 3 - 0x6000;
@@ -239,13 +162,7 @@ void UpdateDogBathTouchHead(struct DogObject *dog) {
 }
 
 void UpdateDogBathTouchChest(struct DogObject *dog) {
-    s32 sideY;
-    s32 sideZ;
     struct FieldControl *control;
-    Vec3 *toTouchPtr;
-    struct FieldControl *control2;
-    struct ItemObject *item;
-    BOOL isSponge;
     s32 sector;
     Vec3 cameraPos;
     Vec3 cameraSide;
@@ -253,15 +170,11 @@ void UpdateDogBathTouchChest(struct DogObject *dog) {
     Vec3 toTouch;
 
     cameraPos = gFieldControl->mCamera->mCamera.mPos;
-    sideY = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    sideZ = NNS_G3dGlb.mCameraMtx.mRows[2].x;
     control = gDogFieldControl;
-    cameraSide.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    cameraSide.y = sideY;
-    cameraSide.z = sideZ;
+    SetVec3_inline(&cameraSide, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
+                   NNS_G3dGlb.mCameraMtx.mRows[2].x);
     GetTouchPointFacingCamera(control, &toTouch, &dog->mChestOffsetPos);
-    toTouchPtr = &toTouch;
-    VEC_Subtract(toTouchPtr, &dog->mChestOffsetPos, toTouchPtr);
+    VEC_Subtract(&toTouch, &dog->mChestOffsetPos, &toTouch);
     AddScaledVec3(0x7000, &toTouch, &cameraPos, &dog->mLookTargetPos);
     dog->mLookTargetPos.y += 0x8000;
     if (VEC_DotProduct(&toTouch, &cameraSide) > 0) {
@@ -269,17 +182,9 @@ void UpdateDogBathTouchChest(struct DogObject *dog) {
     } else {
         dog->mHeadTwistAngle = 0xf000;
     }
-    cameraFront.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
-    cameraFront.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
-    cameraFront.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
-    control2 = gFieldControl;
-    item = GetItemOrNull_inline2(control2->mItemIndex);
-    if (item != NULL && item->mStatus.mCategory == ITEM_CLASS_SPONGE && item->mStatus.mState == ITEM_STATE_DRAG) {
-        isSponge = TRUE;
-    } else {
-        isSponge = FALSE;
-    }
-    if (isSponge && dog->mStateFrames > 0x64) {
+    SetVec3_inline(&cameraFront, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
+                   NNS_G3dGlb.mCameraMtx.mRows[2].z);
+    if (IsSpongeInUseAtIndex_inline(gFieldControl->mItemIndex) && dog->mStateFrames > 0x64) {
         sector = GetFrontOrSideSector(&cameraFront, &dog->mFrontAxis, &dog->mSideAxis);
         switch (sector) {
             case 1:
@@ -297,51 +202,29 @@ void UpdateDogBathTouchChest(struct DogObject *dog) {
 }
 
 void UpdateDogBathTouchWaist(struct DogObject *dog) {
-    s32 sideY;
-    s32 sideZ;
     struct FieldControl *control;
-    Vec3 *toTouchPtr;
-    Vec3 *cameraPosPtr;
-    Vec3 *lookTarget;
-    struct FieldControl *control2;
-    struct ItemObject *item;
-    BOOL isSponge;
     s32 sector;
     Vec3 cameraSide;
     Vec3 cameraFront;
     Vec3 toTouch;
     Vec3 cameraPos;
 
-    sideY = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    sideZ = NNS_G3dGlb.mCameraMtx.mRows[2].x;
     control = gDogFieldControl;
-    cameraSide.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    cameraSide.y = sideY;
-    cameraSide.z = sideZ;
+    SetVec3_inline(&cameraSide, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
+                   NNS_G3dGlb.mCameraMtx.mRows[2].x);
     GetTouchPointFacingCamera(control, &toTouch, &dog->mChestPos);
-    toTouchPtr = &toTouch;
-    VEC_Subtract(toTouchPtr, &dog->mChestPos, toTouchPtr);
-    cameraPosPtr = &cameraPos;
-    lookTarget = &dog->mLookTargetPos;
-    *cameraPosPtr = gFieldControl->mCamera->mCamera.mPos;
-    AddScaledVec3(0x3000, &toTouch, cameraPosPtr, lookTarget);
+    VEC_Subtract(&toTouch, &dog->mChestPos, &toTouch);
+    cameraPos = gFieldControl->mCamera->mCamera.mPos;
+    AddScaledVec3(0x3000, &toTouch, &cameraPos, &dog->mLookTargetPos);
     dog->mLookTargetPos.y += 0xa000;
     if (VEC_DotProduct(&toTouch, &cameraSide) > 0) {
         dog->mHeadTwistAngle = 0x1000;
     } else {
         dog->mHeadTwistAngle = 0xf000;
     }
-    cameraFront.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
-    cameraFront.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
-    cameraFront.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
-    control2 = gFieldControl;
-    item = GetItemOrNull_inline2(control2->mItemIndex);
-    if (item != NULL && item->mStatus.mCategory == ITEM_CLASS_SPONGE && item->mStatus.mState == ITEM_STATE_DRAG) {
-        isSponge = TRUE;
-    } else {
-        isSponge = FALSE;
-    }
-    if (isSponge && dog->mStateFrames > 0x64) {
+    SetVec3_inline(&cameraFront, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
+                   NNS_G3dGlb.mCameraMtx.mRows[2].z);
+    if (IsSpongeInUseAtIndex_inline(gFieldControl->mItemIndex) && dog->mStateFrames > 0x64) {
         sector = GetFrontOrSideSector(&cameraFront, &dog->mFrontAxis, &dog->mSideAxis);
         switch (sector) {
             case 1:

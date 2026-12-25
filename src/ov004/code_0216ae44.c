@@ -152,7 +152,6 @@ void EnterDogMeetBumpedRun(struct DogObject *dog) {
 }
 
 void StartDogWalkStop(struct DogObject *dog, s32 stopKind) {
-
     switch (stopKind) {
         default:
             return;
@@ -175,7 +174,7 @@ void StartDogWalkStop(struct DogObject *dog, s32 stopKind) {
     }
 }
 
-void EndDogWalkStop(struct DogObject *dog, s32 shouldMark) {
+void EndDogWalkStop(struct DogObject *dog, BOOL shouldMark) {
     s32 stopKind;
 
     stopKind = dog->mWalkStopKindS;

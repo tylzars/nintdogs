@@ -13,10 +13,10 @@ struct Bath {
     /* 2e */ s16 mCleanMax;
     /* 30 */ s16 mWashed[6];
     /* 3c */ s16 mWashedMax[6];
-    // Entries 0..5 are the rinsed value of each part, 6..11 their maxima.
-    /* 48 */ s16 mRinsed[12];
+    /* 48 */ s16 mRinsed[6];
+    /* 54 */ s16 mRinsedMax[6];
     /* 60 */ s32 mFoam[6];
-    /* 78 */ s16 mState1088Frames;
+    /* 78 */ s16 mBathWaitEFrames;
     /* 7a */ u8 pad_7a[0x2];
     /* 7c */ struct ModelRes *mSteamModelRes;
     /* 80 */ void *mSteamNsbta;

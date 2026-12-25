@@ -22,9 +22,7 @@ const u8 gLeadJoint07Name[16] = "joint07";
 
 void SetLead01Mtx(struct NNSG3dRS *unused, MtxFx43 *mtx) {
     struct LeadObject *lead;
-    s32 posZ;
-    s32 posY;
-    u8 scaleMtx[52];
+    MtxFx43 scaleMtx;
 
     lead = (struct LeadObject *) gCurrentModelObject;
     mtx->mRows[0].x = lead->mSideAxis.x;
@@ -36,20 +34,16 @@ void SetLead01Mtx(struct NNSG3dRS *unused, MtxFx43 *mtx) {
     mtx->mRows[2].x = lead->mFrontAxis.x;
     mtx->mRows[2].y = lead->mFrontAxis.y;
     mtx->mRows[2].z = lead->mFrontAxis.z;
-    MTX_Scale43_(scaleMtx, 0x666, 0x666, 0x666);
-    ConcatMtx43(scaleMtx, mtx, mtx);
-    posZ = lead->mFreeEndPos.z;
-    posY = lead->mFreeEndPos.y;
-    mtx->mRows[3].x = lead->mFreeEndPos.x;
-    mtx->mRows[3].y = posY;
-    mtx->mRows[3].z = posZ;
+    MTX_Scale43_(&scaleMtx, 0x666, 0x666, 0x666);
+    ConcatMtx43(&scaleMtx, mtx, mtx);
+    SetVec3_inline(&mtx->mRows[3], lead->mFreeEndPos.x, lead->mFreeEndPos.y, lead->mFreeEndPos.z);
 }
 
 void SetLeadSegmentMtx(struct NNSG3dRS *unused, MtxFx43 *mtx, s32 segment) {
     struct LeadObject *lead;
     struct DogObject *dog;
     s32 length;
-    enum { LEAD_WIDTH_UNUSED } width;
+    enum { LEAD_WIDTH_NONE } width;
     u16 pitch;
     u16 yaw;
     s32 roll;
@@ -84,9 +78,9 @@ void SetLeadSegmentMtx(struct NNSG3dRS *unused, MtxFx43 *mtx, s32 segment) {
     } else {
         roll = yaw;
     }
-    MTX_RotX43_(&pitchMtx, FX_SinCosTable_[pitch >> 4 << 1], FX_SinCosTable_[(pitch >> 4 << 1) + 1]);
-    MTX_RotY43_(&yawMtx, FX_SinCosTable_[yaw >> 4 << 1], FX_SinCosTable_[(yaw >> 4 << 1) + 1]);
-    MTX_RotZ43_(&rollMtx, FX_SinCosTable_[(u16) roll >> 4 << 1], FX_SinCosTable_[((u16) roll >> 4 << 1) + 1]);
+    MTX_RotX43_(&pitchMtx, SIN_OF_ANGLE(pitch), COS_OF_ANGLE(pitch));
+    MTX_RotY43_(&yawMtx, SIN_OF_ANGLE(yaw), COS_OF_ANGLE(yaw));
+    MTX_RotZ43_(&rollMtx, SIN_OF_ANGLE((u16) roll), COS_OF_ANGLE((u16) roll));
     ConcatMtx43(&pitchMtx, &yawMtx, &rotMtx);
     ConcatMtx43(&rollMtx, &rotMtx, &rotMtx);
     MTX_Scale43_(&scaleMtx, width, width, MUL_FIXED12_ROUNDED_S64(length, 0x800));

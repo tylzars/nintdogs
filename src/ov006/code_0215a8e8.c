@@ -11,23 +11,6 @@
 #include "main/code_020dc7dc.h"
 #include "code_02006fd8.h"
 
-static inline BOOL GetAgilityBarBPath(struct MapToolEntry *obstacle, struct MapToolEntry **outPlacement,
-                                      struct MapToolPath **outPath) {
-    struct MapToolEntry *placement;
-
-    if (obstacle != NULL) {
-        placement = GetMapToolEntry(obstacle->mKind, (s16) obstacle->mKindIndex);
-        *outPlacement = placement;
-        if (placement != NULL) {
-            *outPath = &gMapToolData->mPaths[(s16) placement->mParam];
-            if (*outPath != NULL) {
-                return TRUE;
-            }
-        }
-    }
-    return FALSE;
-}
-
 static inline struct MapToolPoint *GetAgilityBarBPathPoint(struct MapToolPath *path, struct MapToolEntry *obstacle,
                                                            s16 index) {
     struct MapToolPoint *point;
@@ -50,7 +33,7 @@ static inline struct MapToolPoint *GetAgilityBarBPathPoint(struct MapToolPath *p
 void UpdateDogAgilityBarBWeave(struct DogObject *dog) {
     BOOL isDone;
     BOOL isOutside;
-    s32 stamina;
+    s32 skill;
     struct MapToolEntry *obstacle;
     struct MapToolEntry *placement;
     struct MapToolPath *path;
@@ -60,6 +43,7 @@ void UpdateDogAgilityBarBWeave(struct DogObject *dog) {
     struct MapToolPoint *barPoint;
     s16 j;
     s32 speed;
+    s32 bodySize;
     s32 gateDirX;
     s32 gateDirZ;
     s32 side;
@@ -73,10 +57,10 @@ void UpdateDogAgilityBarBWeave(struct DogObject *dog) {
 
     isDone = FALSE;
     isOutside = FALSE;
-    stamina = GetDogAgilitySkill(dog, AGILITY_SKILL_BAR_B);
+    skill = GetDogAgilitySkill(dog, AGILITY_SKILL_BAR_B);
     obstacle = GetDogTargetGroup9Entry(dog);
-    if (GetAgilityBarBPath(obstacle, &placement, &path)) {
-        if (stamina < 0x3e8) {
+    if (GetAgilityObstaclePath_inline(obstacle, &placement, &path)) {
+        if (skill < 0x3e8) {
             dog->mStateValue2 = 1;
         }
         switch (dog->mStateValue2) {
@@ -87,9 +71,10 @@ void UpdateDogAgilityBarBWeave(struct DogObject *dog) {
                 dog->mLookTargetPos = lastPoint->mPos;
                 dog->mMoveTargetPos = point->mPos;
                 dog->mFaceTargetPos = nextPoint->mPos;
-                speed = GetDogBodySize(dog);
-                if (AccelerateDogToTarget(dog, DOG_WALK_EASE_TURN, GetDogScoreLevelRow2(dog, GetDogAgilitySkill(dog, AGILITY_SKILL_BAR_B))) <
-                    MulFixedRounded_inline(speed, 0x1000)) {
+                bodySize = GetDogBodySize(dog);
+                if (AccelerateDogToTarget(dog, DOG_WALK_EASE_TURN,
+                                          GetDogScoreLevelRow2(dog, GetDogAgilitySkill(dog, AGILITY_SKILL_BAR_B))) <
+                    MulFixedRounded_inline(bodySize, 0x1000)) {
                     dog->mStep++;
                     if (dog->mStep >= path->mPointCount) {
                         isDone = TRUE;
@@ -102,8 +87,8 @@ void UpdateDogAgilityBarBWeave(struct DogObject *dog) {
                                              COS_OF_ANGLE(placement->mRotY), 0xa000, 0x32000)) {
                         dog->mStateValue2 = 1;
                     } else if (PickRandomBelow_inline(100) == 0) {
-                        if ((stamina < 5000 && stamina + 4000 < PickRandomBelow_inline(10000)) ||
-                            (stamina >= 5000 && stamina + 45000 < PickRandomBelow_inline(50000))) {
+                        if ((skill < 5000 && skill + 4000 < PickRandomBelow_inline(10000)) ||
+                            (skill >= 5000 && skill + 45000 < PickRandomBelow_inline(50000))) {
                             SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 8);
                             StopDogMotion(dog);
                             dog->mStateValue2 = 2;
@@ -127,7 +112,7 @@ void UpdateDogAgilityBarBWeave(struct DogObject *dog) {
                 dog->mLookTargetPos = dog->mMoveTargetPos;
                 dog->mFaceTargetPos = dog->mLookTargetPos;
                 UpdateDogWalkToTarget(dog, speed);
-                if (stamina < 500) {
+                if (skill < 500) {
                     SetDogBaseAnim(dog, 0);
                 } else {
                     SetDogBaseAnim(dog, 1);
@@ -207,9 +192,9 @@ void UpdateDogAgilityBarBWeave(struct DogObject *dog) {
     ClearDogAction(dog);
     if (isDone || isOutside) {
         switch (FinishAgilityDogObstacle(dog, obstacle, TRUE, TRUE)) {
-            case 0:
+            case AGILITY_OBSTACLE_NOT_SCORED:
                 break;
-            case 1:
+            case AGILITY_OBSTACLE_IN_ORDER:
                 if (dog->mStateValue3 == 0x124924) {
                     gDogManager->mObstacleResult = AGILITY_RESULT_BAR_B_PASSED;
                     dogManager = gDogManager;
@@ -225,14 +210,14 @@ void UpdateDogAgilityBarBWeave(struct DogObject *dog) {
                     SetAgPointBg(AG_POINT_BG_FAILED);
                 }
                 break;
-            case 2:
+            case AGILITY_OBSTACLE_IN_LINKED_ORDER:
                 gDogManager->mObstacleResult = AGILITY_RESULT_BAR_B_FAILED;
                 gDogManager->mClearStreak = 0;
                 SetAgPointBg(AG_POINT_BG_FAILED);
                 break;
-            case 3:
+            case AGILITY_OBSTACLE_REPEATED:
                 break;
-            case 4:
+            case AGILITY_OBSTACLE_OUT_OF_ORDER:
                 gDogManager->mObstacleResult = AGILITY_RESULT_WRONG_ORDER;
                 gDogManager->mClearStreak = 0;
                 SetAgPointBg(AG_POINT_BG_FAILED);

@@ -29,4 +29,4 @@ void InitAgilityHurdleB(struct AgilityObstacle *obstacle, s32 *heap, struct MapT
 void ResetAgilityHurdleBBar(struct AgilityObstacle *obstacle, s32 barIndex);
 void CollideAgilityHurdleB(struct AgilityObstacle *obstacle);
 void UpdateAgilityHurdleB(struct AgilityObstacle *obstacle);
-s32 IsAgilityHurdleBKnockedDown(s32 index, s32 barIndex);
+BOOL IsAgilityHurdleBKnockedDown(s32 index, s32 barIndex);

@@ -7,7 +7,7 @@ struct NNSG3dRS;
 struct LeadObject {
     /* 00 */ struct ModelObject mModelObject;
     /* 88 */ u8 mChain[0x18];
-    /* a0 */ s32 mSegmentSlack;
+    /* a0 */ s32 mSegmentLength;
     /* a4 */ u8 mIsHeld;
     /* a5 */ u8 pad_a5[0x3];
     /* a8 */ Vec3 mFreeEndPos;

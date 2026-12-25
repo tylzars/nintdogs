@@ -60,7 +60,7 @@ void InitShowerItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterShowerItemState;
     item->mUpdateStateCallback = UpdateShowerItemState;
     item->mRemoveCallback = RemoveShowerItem;
-    item->mWork = HeapAlloc(heap, 0x24);
+    item->mWork = HeapAlloc(heap, sizeof(struct ShowerWork));
     work = item->mWork;
     work->mDogIndex = -1;
     work->mSplashEmitter = NULL;
@@ -76,7 +76,6 @@ void RemoveShowerItem(struct ItemObject *item) {
     struct ParticleEmitter *emitter;
     struct EffectSystem *particleSys;
     struct SPLManager *splMgr;
-    struct SPLManager *splManager;
 
     work = item->mWork;
     emitter = work->mSplashEmitter;
@@ -88,8 +87,7 @@ void RemoveShowerItem(struct ItemObject *item) {
     if (splMgr == NULL) {
         return;
     }
-    splManager = particleSys != NULL ? particleSys->mManager : NULL;
-    SPLManager_DeleteEmitter(splManager, emitter);
+    SPLManager_DeleteEmitter(particleSys != NULL ? particleSys->mManager : NULL, emitter);
     work->mSplashEmitter = NULL;
 }
 
@@ -97,7 +95,8 @@ BOOL GetShowerSprayLine(struct ItemObject *item, Vec3 *outStart, Vec3 *outEnd) {
     struct ShowerWork *work;
 
     work = item->mWork;
-    if (GetFieldControl(item->mStatus.mControlIndex) != NULL && (gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
+    if (GetFieldControl(item->mStatus.mControlIndex) != NULL &&
+        (gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
         outStart->x = work->mSprayStart.x;
         outStart->y = work->mSprayStart.y;
         outStart->z = work->mSprayStart.z;
@@ -109,11 +108,8 @@ BOOL GetShowerSprayLine(struct ItemObject *item, Vec3 *outStart, Vec3 *outEnd) {
     return FALSE;
 }
 
-static inline s32 ScaleByDogSize2(s32 value, struct DogObject *dog) {
-    s32 dogSize;
-
-    dogSize = GetDogScale(dog);
-    return MUL_FIXED12_ROUNDED(dogSize, value);
+static inline struct ShowerWork *GetShowerWork(struct ItemObject *item) {
+    return item->mWork;
 }
 
 void EnterShowerItemState(struct ItemObject *item) {
@@ -132,9 +128,9 @@ void EnterShowerItemState(struct ItemObject *item) {
             work = item->mWork;
             ShowItem(item);
             work->mDogIndex = GetNextDogIndex(-1);
-            item->mHitRadius = MulFixedRounded_inline(
-                gShowerHitRadius, GetDogScale(GetDogObject(((struct ShowerWork *) item->mWork)->mDogIndex)));
-            scale = ScaleByDogSize2(gShowerScale, GetDogObject(work->mDogIndex));
+            item->mHitRadius =
+                MulFixedRounded_inline(gShowerHitRadius, GetDogScale(GetDogObject(GetShowerWork(item)->mDogIndex)));
+            scale = ScaleByDogSize(gShowerScale, GetDogObject(work->mDogIndex));
             item->mModelObject.mScale.x = scale;
             item->mModelObject.mScale.y = scale;
             item->mModelObject.mScale.z = scale;
@@ -154,36 +150,28 @@ void UpdateShowerItemAwaitTouch(struct ItemObject *item) {
     struct ShowerWork *work;
     void *dog;
     s32 distance;
-    Vec3 targetPos;
+    Vec3 cameraPos;
     Vec3 dogPos;
 
     work = item->mWork;
     GetFieldControl(item->mStatus.mControlIndex);
     dog = GetDogObject(work->mDogIndex);
     GetDogPos(dog, &dogPos);
-    targetPos = gFieldControl->mCamera->mCamera.mPos;
-    distance = VEC_Distance(&targetPos, &dogPos);
+    cameraPos = gFieldControl->mCamera->mCamera.mPos;
+    distance = VEC_Distance(&cameraPos, &dogPos);
     distance -= MulFixedRounded_inline(gShowerPlaneOffset, GetDogScale(dog));
     HoldItemAheadAtDistance(item, distance);
     {
         Vec3 axis = {0x1000, 0, 0};
 
         GetCameraFacingMtx(item, &item->mMotion.mRotation);
-        axis.x = 0x1000;
-        axis.y = 0;
-        axis.z = 0;
+        SetVec3_inline(&axis, 0x1000, 0, 0);
         RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, 0xc000);
-        axis.x = 0;
-        axis.y = 0;
-        axis.z = 0x1000;
+        SetVec3_inline(&axis, 0, 0, 0x1000);
         RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, 0x8000);
     }
     work->mWaterAlpha = 0;
     SetShowerWaterAlpha(item, work->mWaterAlpha);
-}
-
-static inline struct ShowerWork *GetShowerWork(struct ItemObject *item) {
-    return item->mWork;
 }
 
 // The pen moves and tilts the shower; touched parts are rinsed.
@@ -217,9 +205,7 @@ void UpdateShowerItemDrag(struct ItemObject *item) {
     work = item->mWork;
     GetFieldControl(item->mStatus.mControlIndex);
     dog = GetDogObject(work->mDogIndex);
-    planeNormal.x = 0;
-    planeNormal.y = 0;
-    planeNormal.z = 0x1000;
+    SetVec3_inline(&planeNormal, 0, 0, 0x1000);
     GetDogPos(dog, &dogPos);
     AddScaledVec3(MulFixedRounded_inline(gShowerPlaneOffset, GetDogScale(dog)), &planeNormal, &dogPos, &planePos);
     GetTouchPointOnPlane(GetFieldControl(0), &item->mMotion.mPos, &planePos, &planeNormal);
@@ -246,9 +232,7 @@ void UpdateShowerItemDrag(struct ItemObject *item) {
     axis.y = 0;
     RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, DEG_TO_ANGLE(roll));
     tilt = gShowerTiltMin + MulFixedRounded_inline(ratioY, gShowerTiltMax - gShowerTiltMin);
-    axis.x = 0x1000;
-    axis.y = 0;
-    axis.z = 0;
+    SetVec3_inline(&axis, 0x1000, 0, 0);
     RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, DEG_TO_ANGLE(tilt));
     if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
         SetVec3_inline(&frontAxis, item->mMotion.mRotation.mRows[2].x, item->mMotion.mRotation.mRows[2].y,
@@ -279,9 +263,7 @@ void UpdateShowerItemDrag(struct ItemObject *item) {
             work->mSplashEmitter->mFlags |= 2;
             return;
         }
-        splashNormal.x = 0;
-        splashNormal.y = 0;
-        splashNormal.z = 0x1000;
+        SetVec3_inline(&splashNormal, 0, 0, 0x1000);
         GetDogPos(dog, &splashPlanePos);
         splashPlanePos.z += MulFixedRounded_inline(gShowerSplashOffset, GetDogScale(dog));
         ComputeLinePlanePoint(&splashPos, sprayStart, sprayEnd, &splashPlanePos, &splashNormal);

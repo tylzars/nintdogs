@@ -19,7 +19,6 @@ void InitAgilityHurdleB(struct AgilityObstacle *obstacle, s32 *heap, struct MapT
     struct ModelRes *hurdleRes;
     struct ModelRes *barRes;
     Vec3 *scale;
-    s32 sinIndex;
     s32 barIndex;
     struct AgilityHurdleB *hurdle;
     char path[68];
@@ -28,7 +27,7 @@ void InitAgilityHurdleB(struct AgilityObstacle *obstacle, s32 *heap, struct MapT
     obstacle->mUpdateCallback = (s32(*)()) UpdateAgilityHurdleB;
     obstacle->mUnk_1c = 1;
     obstacle->mPlacement = placement;
-    obstacle->mWork = HeapAlloc(heap, 0x60);
+    obstacle->mWork = HeapAlloc(heap, sizeof(struct AgilityHurdleB));
     hurdle = obstacle->mWork;
     if (hurdle == NULL) {
         return;
@@ -38,20 +37,19 @@ void InitAgilityHurdleB(struct AgilityObstacle *obstacle, s32 *heap, struct MapT
     snprintf(path, 0x40, "%s:Ag_Bar_a.nsbmd", gAgilityHurdleBPrefix);
     barRes = FindOrAddModelRes(heap, ArchiveFileGetAddress(path));
     hurdle->mAngle = placement->mRotY;
-    hurdle->mHurdle = CreateModelObject(heap, 0x88, hurdleRes);
+    hurdle->mHurdle = CreateModelObject(heap, sizeof(struct ModelObject), hurdleRes);
     SetModelEmission(hurdle->mHurdle, 0x39ce);
-    SetModelDiffuse(hurdle->mHurdle, 0x7fff);
+    SetModelDiffuse(hurdle->mHurdle, COLOR15_WHITE);
     SetModelLightFlags(hurdle->mHurdle, 3);
     hurdle->mHurdle->mPos = placement->mPos;
     scale = &placement->mScale;
     hurdle->mHurdle->mScale = *scale;
-    sinIndex = placement->mRotY >> 4 << 1;
-    MTX_RotY43_(&hurdle->mHurdle->mModelMtx, FX_SinCosTable_[sinIndex], FX_SinCosTable_[sinIndex + 1]);
+    MTX_RotY43_(&hurdle->mHurdle->mModelMtx, SIN_OF_ANGLE(placement->mRotY), COS_OF_ANGLE(placement->mRotY));
     AddChildNode(&gAgilityObjects->mRootNode, &hurdle->mHurdle->mNode);
     for (barIndex = 0; barIndex < 2; barIndex++) {
-        hurdle->mBars[barIndex] = CreateModelObject(heap, 0x88, barRes);
+        hurdle->mBars[barIndex] = CreateModelObject(heap, sizeof(struct ModelObject), barRes);
         SetModelEmission(hurdle->mBars[barIndex], 0x39ce);
-        SetModelDiffuse(hurdle->mBars[barIndex], 0x7fff);
+        SetModelDiffuse(hurdle->mBars[barIndex], COLOR15_WHITE);
         SetModelLightFlags(hurdle->mBars[barIndex], 3);
         AddChildNode(&gAgilityObjects->mRootNode, &hurdle->mBars[barIndex]->mNode);
         hurdle->mBars[barIndex]->mScale = placement->mScale;
@@ -62,19 +60,19 @@ void InitAgilityHurdleB(struct AgilityObstacle *obstacle, s32 *heap, struct MapT
 
 void ResetAgilityHurdleBBar(struct AgilityObstacle *obstacle, s32 barIndex) {
     struct AgilityHurdleB *hurdle;
-    s32 sideDist;
+    s32 sideOffset;
     s32 offsetZ;
-    s32 groundHeight;
+    s32 bodySize;
 
     hurdle = obstacle->mWork;
-    sideDist = 0x2800;
+    sideOffset = 0x2800;
     if (barIndex == 0) {
-        sideDist = -sideDist;
+        sideOffset = -sideOffset;
     }
-    offsetZ = MUL_FIXED12_ROUNDED(sideDist, FX_SinCosTable_[(hurdle->mAngle >> 4 << 1) + 1]);
-    groundHeight = GetOwnDogBodySize();
-    hurdle->mBarOffsets[barIndex].x = MUL_FIXED12_ROUNDED(sideDist, FX_SinCosTable_[hurdle->mAngle >> 4 << 1]);
-    hurdle->mBarOffsets[barIndex].y = MUL_FIXED12_ROUNDED(groundHeight, 0x1800);
+    offsetZ = MUL_FIXED12_ROUNDED(sideOffset, COS_OF_ANGLE(hurdle->mAngle));
+    bodySize = GetOwnDogBodySize();
+    hurdle->mBarOffsets[barIndex].x = MUL_FIXED12_ROUNDED(sideOffset, SIN_OF_ANGLE(hurdle->mAngle));
+    hurdle->mBarOffsets[barIndex].y = MUL_FIXED12_ROUNDED(bodySize, 0x1800);
     hurdle->mBarOffsets[barIndex].z = offsetZ;
     VEC_Add(&hurdle->mHurdle->mPos, &hurdle->mBarOffsets[barIndex], &hurdle->mBars[barIndex]->mPos);
     hurdle->mBarVelocities[barIndex].x = 0;
@@ -88,19 +86,15 @@ void ResetAgilityHurdleBBar(struct AgilityObstacle *obstacle, s32 barIndex) {
 
 void CollideAgilityHurdleB(struct AgilityObstacle *obstacle) {
     struct AgilityHurdleB *hurdle;
-    void *dog;
+    struct DogObject *dog;
     s16 dogSlot;
     s16 barIndex;
     Vec3 *pushStart;
-    s32 isHit;
-    s32 distX;
-    s32 distZ;
+    BOOL isHit;
     s16 pointIndex;
     s32 pointRadius;
     struct ModelObject *bar;
     MtxFx43 *barMtx;
-    s32 barAxisZ;
-    s32 barAxisX;
     s32 along;
     s32 distance;
     Vec3 dogPos;
@@ -124,25 +118,17 @@ void CollideAgilityHurdleB(struct AgilityObstacle *obstacle) {
     }
     for (barIndex = 0; barIndex < 2; barIndex++) {
         if (dog != NULL) {
-            isHit = 0;
+            isHit = FALSE;
             pushStart = (Vec3 *) &push.x;
             pushStart->x = 0;
             pushStart->y = 0;
             pushStart->z = isHit;
             GetDogPos(dog, &dogPos);
             bar = hurdle->mBars[barIndex];
-            distX = dogPos.x - bar->mPos.x;
-            if (distX <= 0) {
-                distX = -distX;
-            }
-            if (distX >= 0xa000) {
+            if (GetAbsValue_inline(dogPos.x - bar->mPos.x) >= 0xa000) {
                 continue;
             }
-            distZ = dogPos.z - bar->mPos.z;
-            if (distZ <= 0) {
-                distZ = -distZ;
-            }
-            if (distZ >= 0xa000) {
+            if (GetAbsValue_inline(dogPos.z - bar->mPos.z) >= 0xa000) {
                 continue;
             }
             for (pointIndex = 0; pointIndex < 3; pointIndex++) {
@@ -161,12 +147,8 @@ void CollideAgilityHurdleB(struct AgilityObstacle *obstacle) {
                         break;
                 }
                 barMtx = &hurdle->mBars[barIndex]->mModelMtx;
-                barAxisX = hurdle->mBars[barIndex]->mModelMtx.mRows[0].x;
-                barAxisZ = barMtx->mRows[0].z;
-                distance = barMtx->mRows[0].y;
-                barAxis.x = barAxisX;
-                barAxis.y = distance;
-                barAxis.z = barAxisZ;
+                SetVec3_inline(&barAxis, hurdle->mBars[barIndex]->mModelMtx.mRows[0].x, barMtx->mRows[0].y,
+                               barMtx->mRows[0].z);
                 barPos = hurdle->mBars[barIndex]->mPos;
                 VEC_Subtract(&point, &barPos, &fromBar);
                 along = VEC_DotProduct(&fromBar, &barAxis);
@@ -174,7 +156,7 @@ void CollideAgilityHurdleB(struct AgilityObstacle *obstacle) {
                 VEC_Subtract(&point, &nearest, &toPoint);
                 distance = VEC_Mag(&toPoint);
                 if (distance < pointRadius && along > -0x4000 && along < 0x4000) {
-                    isHit = 1;
+                    isHit = TRUE;
                     if (distance > 0x29) {
                         VEC_Normalize(&toPoint, &normal);
                         AddScaledVec3(-pointRadius, &normal, &toPoint, &correction);
@@ -182,7 +164,7 @@ void CollideAgilityHurdleB(struct AgilityObstacle *obstacle) {
                     }
                 }
             }
-            if (isHit != 0) {
+            if (isHit) {
                 GetDogVelocity(dog, &dogVelocity.mVelocity);
                 VEC_Add(&hurdle->mBarOffsets[barIndex], &push, &hurdle->mBarOffsets[barIndex]);
                 hurdle->mBarVelocities[barIndex].x = dogVelocity.mVelocity.x >> 1;
@@ -194,12 +176,13 @@ void CollideAgilityHurdleB(struct AgilityObstacle *obstacle) {
                 hurdle->mFalling[barIndex] = TRUE;
                 hurdle->mResetTimers[barIndex] = 0x12c;
                 if (!hurdle->mSoundPlayed[barIndex]) {
-                    PlayAreaLevelSound(AREA_LEVEL_SOUND_HURDLE_BAR, FX_Sqrt(MUL_FIXED12_ROUNDED(hurdle->mBarVelocities[barIndex].z,
-                                                                        hurdle->mBarVelocities[barIndex].z) +
-                                                    (MUL_FIXED12_ROUNDED(hurdle->mBarVelocities[barIndex].x,
-                                                                         hurdle->mBarVelocities[barIndex].x) +
-                                                     MUL_FIXED12_ROUNDED(hurdle->mBarVelocities[barIndex].y,
-                                                                         hurdle->mBarVelocities[barIndex].y))));
+                    PlayAreaLevelSound(AREA_LEVEL_SOUND_HURDLE_BAR,
+                                       FX_Sqrt(MUL_FIXED12_ROUNDED(hurdle->mBarVelocities[barIndex].z,
+                                                                   hurdle->mBarVelocities[barIndex].z) +
+                                               (MUL_FIXED12_ROUNDED(hurdle->mBarVelocities[barIndex].x,
+                                                                    hurdle->mBarVelocities[barIndex].x) +
+                                                MUL_FIXED12_ROUNDED(hurdle->mBarVelocities[barIndex].y,
+                                                                    hurdle->mBarVelocities[barIndex].y))));
                     hurdle->mSoundPlayed[barIndex] = TRUE;
                 }
             }
@@ -232,7 +215,7 @@ void UpdateAgilityHurdleB(struct AgilityObstacle *obstacle) {
     }
 }
 
-s32 IsAgilityHurdleBKnockedDown(s32 index, s32 barIndex) {
+BOOL IsAgilityHurdleBKnockedDown(s32 index, s32 barIndex) {
     struct AgilityHurdleB *hurdle;
 
     GetMapToolEntry(AGILITY_KIND_HURDLE_B, index);

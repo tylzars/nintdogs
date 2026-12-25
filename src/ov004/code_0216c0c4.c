@@ -21,15 +21,14 @@ struct Leads *GetLeads(void) {
 
 struct Leads *CreateLeads(NNSFndHeapHandle heap) {
     struct Leads *leads;
-    struct Leads *newLeads;
 
     leads = gLeads;
     if (leads != NULL) {
         return leads;
     }
-    newLeads = HeapAlloc(heap, 0x48);
-    gLeads = newLeads;
-    InitGroupNode(&newLeads->mRootNode);
+    leads = HeapAlloc(heap, sizeof(struct Leads));
+    gLeads = leads;
+    InitGroupNode(&leads->mRootNode);
     gLeads->mFirstLead = NULL;
     gLeads->mFirstCollar = NULL;
     gLeads->mSecondLead = NULL;
@@ -70,7 +69,7 @@ void LoadLeadsAndCollars(NNSFndHeapHandle heap) {
     AddChildNode(&gLeads->mRootNode, &gLeads->mSecondCollar->mModelObject.mNode);
 }
 
-void AddLeadsToView3d(struct DogObject *view) {
+void AddLeadsToView3d(void *view) {
     AddView3dNode(view, &gLeads->mRootNode);
 }
 
@@ -80,30 +79,17 @@ void SetFirstLeadDog(s32 dogIndex) {
     gLeads->mFirstCollar->mDogIndex = dogIndex;
 }
 
-s32 SetSecondLeadDog(s32 dogIndex) {
+void SetSecondLeadDog(s32 dogIndex) {
     gLeads->mSecondDogIndex = dogIndex;
     gLeads->mSecondLead->mDogIndex = (s64) dogIndex;
     gLeads->mSecondCollar->mDogIndex = dogIndex;
-    return dogIndex;
 }
 
-s32 HideLeadsAndCollars(void) {
-    struct LeadObject *firstLead;
-    struct CollarObject *firstCollar;
-    struct LeadObject *secondLead;
-    struct CollarObject *secondCollar;
-    s32 flags;
-
-    firstLead = gLeads->mFirstLead;
-    firstLead->mModelObject.mModelFlags |= MODEL_FLAG_HIDDEN;
-    firstCollar = gLeads->mFirstCollar;
-    firstCollar->mModelObject.mModelFlags |= MODEL_FLAG_HIDDEN;
-    secondLead = gLeads->mSecondLead;
-    secondLead->mModelObject.mModelFlags |= MODEL_FLAG_HIDDEN;
-    secondCollar = gLeads->mSecondCollar;
-    flags = secondCollar->mModelObject.mModelFlags | MODEL_FLAG_HIDDEN;
-    secondCollar->mModelObject.mModelFlags = flags;
-    return flags;
+void HideLeadsAndCollars(void) {
+    gLeads->mFirstLead->mModelObject.mModelFlags |= MODEL_FLAG_HIDDEN;
+    gLeads->mFirstCollar->mModelObject.mModelFlags |= MODEL_FLAG_HIDDEN;
+    gLeads->mSecondLead->mModelObject.mModelFlags |= MODEL_FLAG_HIDDEN;
+    gLeads->mSecondCollar->mModelObject.mModelFlags |= MODEL_FLAG_HIDDEN;
 }
 
 void ResetAndShowLeads(void) {
@@ -164,9 +150,9 @@ struct DogObject *GetLeadDogObject(s32 dogIndex) {
 struct CollarObject *CreateCollar(NNSFndHeapHandle heap, void *modelRes) {
     struct CollarObject *collar;
 
-    collar = CreateModelObject(heap, 0x8c, modelRes);
+    collar = CreateModelObject(heap, sizeof(struct CollarObject), modelRes);
     SetModelEmission(&collar->mModelObject, 0x39ce);
-    SetModelDiffuse(&collar->mModelObject, 0x7fff);
+    SetModelDiffuse(&collar->mModelObject, COLOR15_WHITE);
     SetModelLightFlags(&collar->mModelObject, 3);
     SetNodeUpdateCallback(&collar->mModelObject.mNode, UpdateCollar);
     return collar;
@@ -246,7 +232,6 @@ void EnterDogWalkPoopStartA(struct DogObject *dog) {
 }
 
 void EnterDogWalkPoopLeftB(struct DogObject *dog) {
-
     dog->mNextAnimIds[0] = DOG_ANIM_POOHL_B;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
@@ -254,7 +239,6 @@ void EnterDogWalkPoopLeftB(struct DogObject *dog) {
 }
 
 void EnterDogWalkPoopRightB(struct DogObject *dog) {
-
     dog->mNextAnimIds[0] = DOG_ANIM_POOHR_B;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);

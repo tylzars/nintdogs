@@ -1,5 +1,6 @@
 #include "ov005/code_0215db2c.h"
 #include "itcm/code_01ff8058.h"
+#include "ov005/code_0215b870_ov005.h"
 #include "main/code_020dbb00.h"
 #include "ov005/code_0215e51c.h"
 #include "ov005/code_02164b18.h"
@@ -11,29 +12,16 @@ void UpdateDogBrushCounters(struct DogObject *dog, Vec3 *point, s32 radiusScale,
     s32 itemIndex;
     struct ItemObject *item;
     BOOL isBrush;
-    struct ItemObject *item2;
-    s32 axisY;
-    s32 axisZ;
+    struct ItemObject *heldItem;
     BOOL hasLine;
-    s32 scale;
-    s32 scale2;
     s32 scaleSquared;
-    s32 scale3;
-    s32 scale4;
     s32 scaleSquared2;
-    struct FieldControl *control2;
-    s32 moveY;
-    s32 moveX;
     u32 moveTimer;
     Vec3 lineStart;
     Vec3 lineEnd;
     Vec3 cameraFront;
 
-    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) == 0) {
-        dog->mCounters.mNoTouchFrames++;
-    } else {
-        dog->mCounters.mNoTouchFrames = 0;
-    }
+    CountDogNoTouchFrames_inline(dog);
     dog->mCounters.mOffPointFrames++;
     control = gFieldControl;
     itemIndex = control->mItemIndex;
@@ -44,12 +32,9 @@ void UpdateDogBrushCounters(struct DogObject *dog, Vec3 *point, s32 radiusScale,
         isBrush = FALSE;
     }
     if (isBrush && (control->mTouch.mFlags & TOUCH_STATE_DOWN) != 0 &&
-        (item2 = GetItemOrNull_inline(itemIndex)) != NULL && GetBrushTipPos(item2, &lineStart)) {
-        axisY = NNS_G3dGlb.mCameraMtx.mRows[1].z;
-        axisZ = NNS_G3dGlb.mCameraMtx.mRows[2].z;
-        cameraFront.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
-        cameraFront.y = axisY;
-        cameraFront.z = axisZ;
+        (heldItem = GetItemOrNull_inline(itemIndex)) != NULL && GetBrushTipPos(heldItem, &lineStart)) {
+        SetVec3_inline(&cameraFront, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
+                       NNS_G3dGlb.mCameraMtx.mRows[2].z);
         VEC_Add(&lineStart, &cameraFront, &lineEnd);
         hasLine = TRUE;
     } else {
@@ -57,34 +42,21 @@ void UpdateDogBrushCounters(struct DogObject *dog, Vec3 *point, s32 radiusScale,
     }
     if (hasLine) {
         if (point != NULL) {
-            scale = GetDogScale(dog);
-            scale2 = GetDogScale(dog);
-            scaleSquared = MUL_FIXED12_ROUNDED(scale2, scale);
+            scaleSquared = GetDogScaleSquared_inline(dog);
             if (MeasureSquaredDistanceToLine(point, &lineStart, &lineEnd) <
                 MUL_FIXED12_ROUNDED(scaleSquared, radiusScale)) {
                 dog->mCounters.mOffPointFrames = 0;
             }
         }
         if (point2 != NULL) {
-            scale3 = GetDogScale(dog);
-            scale4 = GetDogScale(dog);
-            scaleSquared2 = MUL_FIXED12_ROUNDED(scale4, scale3);
+            scaleSquared2 = GetDogScaleSquared_inline(dog);
             if (MeasureSquaredDistanceToLine(point2, &lineStart, &lineEnd) <
                 MUL_FIXED12_ROUNDED(scaleSquared2, radiusScale2)) {
                 dog->mCounters.mOffPointFrames = 0;
             }
         }
     }
-    control2 = gFieldControl;
-    moveY = control2->mTouchMoveY;
-    moveX = control2->mTouchMoveX;
-    if (moveY <= 0) {
-        moveY = -moveY;
-    }
-    if (moveX <= 0) {
-        moveX = -moveX;
-    }
-    if (moveX + moveY > 2) {
+    if (SumStylusMove_inline(gFieldControl) > 2) {
         dog->mCounters.mTouchMoveLevel++;
         return;
     }
@@ -159,13 +131,8 @@ BOOL UpdateDogBrushFace(struct DogObject *dog, s32 anim3Range, s32 pickRange, s3
 }
 
 void UpdateDogBrushSitA(struct DogObject *dog) {
-
     GetTouchTargetPos(gDogFieldControl, &dog->mLookTargetPos);
-    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) == 0) {
-        dog->mCounters.mNoTouchFrames++;
-    } else {
-        dog->mCounters.mNoTouchFrames = 0;
-    }
+    CountDogNoTouchFrames_inline(dog);
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     dog->mStateCounter++;
@@ -181,13 +148,8 @@ void UpdateDogBrushSitA(struct DogObject *dog) {
 }
 
 void UpdateDogBrushSitLeftB(struct DogObject *dog) {
-
     GetTouchTargetPos(gDogFieldControl, &dog->mLookTargetPos);
-    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) == 0) {
-        dog->mCounters.mNoTouchFrames++;
-    } else {
-        dog->mCounters.mNoTouchFrames = 0;
-    }
+    CountDogNoTouchFrames_inline(dog);
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     dog->mStateCounter++;
@@ -203,13 +165,8 @@ void UpdateDogBrushSitLeftB(struct DogObject *dog) {
 }
 
 void UpdateDogBrushSitRightB(struct DogObject *dog) {
-
     GetTouchTargetPos(gDogFieldControl, &dog->mLookTargetPos);
-    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) == 0) {
-        dog->mCounters.mNoTouchFrames++;
-    } else {
-        dog->mCounters.mNoTouchFrames = 0;
-    }
+    CountDogNoTouchFrames_inline(dog);
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     dog->mStateCounter++;
@@ -282,7 +239,6 @@ void UpdateDogBrushAfterAimToSitLeftC(struct DogObject *dog) {
 }
 
 void UpdateDogBrushSitLeftC(struct DogObject *dog) {
-
     if (dog->mStateFrames <= 0x3c) {
         return;
     }

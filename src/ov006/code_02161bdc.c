@@ -23,6 +23,7 @@ void InitAgilityBarB(struct AgilityObstacle *obstacle, s32 *heap, struct MapTool
     struct AgilityBarB *barB;
     s32 jointIndex;
     s32 sinIndex;
+    s32 mtx01;
     s32 mtx02;
     s32 mtx12;
     s32 along;
@@ -34,15 +35,16 @@ void InitAgilityBarB(struct AgilityObstacle *obstacle, s32 *heap, struct MapTool
     obstacle->mUpdateCallback = (s32(*)()) UpdateAgilityBarB;
     obstacle->mUnk_1c = 4;
     obstacle->mPlacement = placement;
-    obstacle->mWork = HeapAlloc(heap, 0xf8);
+    obstacle->mWork = HeapAlloc(heap, sizeof(struct AgilityBarB));
     barB = obstacle->mWork;
     if (barB == NULL) {
         return;
     }
-    snprintf(path, 0x40, "%s:Ag_Bar_b.nsbmd", gAgilityBarBPrefix);
-    barB->mModel = CreateModelObject(heap, 0x88, FindOrAddModelRes(heap, ArchiveFileGetAddress(path)));
+    snprintf(path, sizeof(path), "%s:Ag_Bar_b.nsbmd", gAgilityBarBPrefix);
+    barB->mModel =
+        CreateModelObject(heap, sizeof(struct ModelObject), FindOrAddModelRes(heap, ArchiveFileGetAddress(path)));
     SetModelEmission(barB->mModel, 0x39ce);
-    SetModelDiffuse(barB->mModel, 0x7fff);
+    SetModelDiffuse(barB->mModel, COLOR15_WHITE);
     SetModelLightFlags(barB->mModel, 3);
     AddChildNode(&gAgilityObjects->mRootNode, &barB->mModel->mNode);
     barB->mModel->mPos = placement->mPos;
@@ -50,13 +52,13 @@ void InitAgilityBarB(struct AgilityObstacle *obstacle, s32 *heap, struct MapTool
     sinIndex = placement->mRotY >> 4 << 1;
     MTX_RotY43_(&barB->mModel->mModelMtx, FX_SinCosTable_[sinIndex], FX_SinCosTable_[sinIndex + 1]);
     barB->mInvRotMtx = barB->mModel->mModelMtx;
-    sinIndex = barB->mInvRotMtx.mRows[0].y;
+    mtx01 = barB->mInvRotMtx.mRows[0].y;
     mtx02 = barB->mInvRotMtx.mRows[0].z;
     mtx12 = barB->mInvRotMtx.mRows[1].z;
     barB->mInvRotMtx.mRows[0].y = barB->mInvRotMtx.mRows[1].x;
     barB->mInvRotMtx.mRows[0].z = barB->mInvRotMtx.mRows[2].x;
     barB->mInvRotMtx.mRows[1].z = barB->mInvRotMtx.mRows[2].y;
-    barB->mInvRotMtx.mRows[1].x = sinIndex;
+    barB->mInvRotMtx.mRows[1].x = mtx01;
     barB->mInvRotMtx.mRows[2].x = mtx02;
     barB->mInvRotMtx.mRows[2].y = mtx12;
     for (jointIndex = 0; jointIndex < 8; jointIndex++) {
@@ -74,7 +76,7 @@ void InitAgilityBarB(struct AgilityObstacle *obstacle, s32 *heap, struct MapTool
         jointName[1] = 0;
         jointName[2] = 0;
         jointName[3] = 0;
-        snprintf(jointName, 0x10, gAgilityBarBJointNames[jointIndex]);
+        snprintf(jointName, sizeof(jointName), gAgilityBarBJointNames[jointIndex]);
         gAgilityBarBJointIds[jointIndex] = NNS_G3dGetResDictIdxByName(&resMdl->mNodeInfo, jointName);
         SetModelNodeCallback(barB->mModel, (s16) gAgilityBarBJointIds[jointIndex], SetAgilityBarBJointMtx);
     }
@@ -83,16 +85,15 @@ void InitAgilityBarB(struct AgilityObstacle *obstacle, s32 *heap, struct MapTool
 
 void CollideAgilityBarB(struct AgilityObstacle *obstacle) {
     struct AgilityBarB *barB;
-    void *dog;
+    struct DogObject *dog;
     s16 dogSlot;
-    s32 distX;
-    s32 distZ;
     s16 jointIndex;
     s16 pointIndex;
     s32 pointRadius;
     s32 along;
     s32 distance;
     s32 pushX;
+    s32 pushZ;
     MtxFx43 *swayMtx;
     Vec3 dogPos;
     Vec3 point;
@@ -102,7 +103,7 @@ void CollideAgilityBarB(struct AgilityObstacle *obstacle) {
     Vec3 toPoint;
     Vec3 barAxis;
     Vec3 normal;
-    Vec3 target;
+    Vec3 goal;
     Vec3 push;
 
     dog = NULL;
@@ -116,18 +117,10 @@ void CollideAgilityBarB(struct AgilityObstacle *obstacle) {
         return;
     }
     GetDogPos(dog, &dogPos);
-    distX = dogPos.x - barB->mModel->mPos.x;
-    if (distX <= 0) {
-        distX = -distX;
-    }
-    if (distX > 0x1e000) {
+    if (GetAbsValue_inline(dogPos.x - barB->mModel->mPos.x) > 0x1e000) {
         return;
     }
-    distZ = dogPos.z - barB->mModel->mPos.z;
-    if (distZ <= 0) {
-        distZ = -distZ;
-    }
-    if (distZ > 0x1e000) {
+    if (GetAbsValue_inline(dogPos.z - barB->mModel->mPos.z) > 0x1e000) {
         return;
     }
     swayMtx = gAgilityBarBMtxs;
@@ -160,8 +153,8 @@ void CollideAgilityBarB(struct AgilityObstacle *obstacle) {
                 barB->mSwayVelocities[jointIndex].z = 0;
                 if (distance > 0x29) {
                     VEC_Normalize(&toPoint, &normal);
-                    AddScaledVec3(-pointRadius, &normal, &point, &target);
-                    VEC_Subtract(&target, &nearest, &push);
+                    AddScaledVec3(-pointRadius, &normal, &point, &goal);
+                    VEC_Subtract(&goal, &nearest, &push);
                     if (push.x < -0x19a) {
                         push.x = -0x19a;
                     }
@@ -176,21 +169,21 @@ void CollideAgilityBarB(struct AgilityObstacle *obstacle) {
                     }
                     TransformPoint(&push, &barB->mInvRotMtx, &push);
                     pushX = swayMtx->mRows[1].x - push.x;
-                    along = swayMtx->mRows[1].z - push.z;
+                    pushZ = swayMtx->mRows[1].z - push.z;
                     if (pushX > 0x52) {
                         pushX = 0x52;
                     }
                     if (pushX < -0x52) {
                         pushX = -0x52;
                     }
-                    if (along > 0x52) {
-                        along = 0x52;
+                    if (pushZ > 0x52) {
+                        pushZ = 0x52;
                     }
-                    if (along < -0x52) {
-                        along = -0x52;
+                    if (pushZ < -0x52) {
+                        pushZ = -0x52;
                     }
                     swayMtx->mRows[1].x -= pushX;
-                    swayMtx->mRows[1].z -= along;
+                    swayMtx->mRows[1].z -= pushZ;
                     PlayAreaSound(0xf);
                 }
             }
@@ -208,27 +201,6 @@ void UpdateAgilityBarBSway(struct AgilityObstacle *obstacle) {
     s32 jointIndex;
     MtxFx43 *swayMtx;
     Vec3 *velocity;
-    s32 unusedFirst;
-    s32 unusedSecond;
-    s32 axisXz;
-    s32 axisXy;
-    s32 axisYx;
-    s32 axisYz;
-    s32 axisZz;
-    s32 axisZy;
-    s32 axisZComponent;
-    s32 velocityZ;
-    s32 axisZSign;
-    Vec3 *swayAxis;
-    s32 velX;
-    s32 velY;
-    s32 velZ;
-    s32 absAxisX;
-    s32 absVelX;
-    s32 absAxisZ;
-    s32 absVelZ;
-    Vec3 *axisYRef;
-    Vec3 *axisXRef;
     Vec3 axisX;
     Vec3 axisY;
     Vec3 axisZ;
@@ -236,72 +208,28 @@ void UpdateAgilityBarBSway(struct AgilityObstacle *obstacle) {
     barB = obstacle->mWork;
     swayMtx = gAgilityBarBMtxs;
     velocity = barB->mSwayVelocities;
-    unusedFirst = 0;
-    unusedSecond = 0;
     for (jointIndex = 0; jointIndex < 8; jointIndex++) {
-        axisXz = swayMtx->mRows[0].z;
-        axisXy = swayMtx->mRows[0].y;
-        axisX.x = swayMtx->mRows[0].x;
-        axisX.y = axisXy;
-        axisX.z = axisXz;
-        axisYz = swayMtx->mRows[1].z;
-        axisZz = swayMtx->mRows[1].y;
-        axisYx = swayMtx->mRows[1].x;
-        axisY.y = axisZz;
-        axisY.z = axisYz;
-        axisY.x = axisYx;
-        axisZz = swayMtx->mRows[2].z;
-        axisZy = swayMtx->mRows[2].y;
-        axisZ.x = swayMtx->mRows[2].x;
-        axisZ.y = axisZy;
-        axisZ.z = axisZz;
-        velocity->x -= MUL_FIXED12_ROUNDED_S64(axisYx, 0x29);
-        axisZComponent = axisY.z;
-        velocityZ = velocity->z;
-        axisZSign = axisZComponent >> 0x1f;
-        swayAxis = &axisY;
-        velocity->z = velocityZ - MUL_FIXED12_ROUNDED(axisZComponent, 0x29);
-        VEC_Add(velocity, swayAxis, swayAxis);
-        velX = velocity->x;
-        velocity->x = MUL_FIXED12_ROUNDED(velX, 0xe66);
-        velY = velocity->y;
-        velocity->y = MUL_FIXED12_ROUNDED(velY, 0xe66);
-        velZ = velocity->z;
-        velocity->z = MUL_FIXED12_ROUNDED(velZ, 0xe66);
-        absAxisX = axisY.x;
-        if (absAxisX <= 0) {
-            absAxisX = -absAxisX;
+        SetVec3_inline(&axisX, swayMtx->mRows[0].x, swayMtx->mRows[0].y, swayMtx->mRows[0].z);
+        SetVec3_inline(&axisY, swayMtx->mRows[1].x, swayMtx->mRows[1].y, swayMtx->mRows[1].z);
+        SetVec3_inline(&axisZ, swayMtx->mRows[2].x, swayMtx->mRows[2].y, swayMtx->mRows[2].z);
+        velocity->x -= MUL_FIXED12_ROUNDED_S64(axisY.x, 0x29);
+        velocity->z -= MUL_FIXED12_ROUNDED(axisY.z, 0x29);
+        VEC_Add(velocity, &axisY, &axisY);
+        velocity->x = MUL_FIXED12_ROUNDED(velocity->x, 0xe66);
+        velocity->y = MUL_FIXED12_ROUNDED(velocity->y, 0xe66);
+        velocity->z = MUL_FIXED12_ROUNDED(velocity->z, 0xe66);
+        if (GetAbsValue_inline(axisY.x) < 8 && GetAbsValue_inline(velocity->x) < 8) {
+            axisY.x = 0;
+            velocity->x = 0;
         }
-        if (absAxisX < 8) {
-            absVelX = velocity->x;
-            if (absVelX <= 0) {
-                absVelX = -absVelX;
-            }
-            if (absVelX < 8) {
-                axisY.x = 0;
-                velocity->x = 0;
-            }
-        }
-        absAxisZ = axisY.z;
-        if (absAxisZ <= 0) {
-            absAxisZ = -absAxisZ;
-        }
-        if (absAxisZ < 8) {
-            absVelZ = velocity->z;
-            if (absVelZ <= 0) {
-                absVelZ = -absVelZ;
-            }
-            if (absVelZ < 8) {
-                velocity->z = 0;
-                axisY.z = 0;
-            }
+        if (GetAbsValue_inline(axisY.z) < 8 && GetAbsValue_inline(velocity->z) < 8) {
+            velocity->z = 0;
+            axisY.z = 0;
         }
         if (((barB->mUpdateFrames - jointIndex) & 0x3f) == 0) {
-            axisYRef = &axisY;
-            VEC_Normalize(axisYRef, axisYRef);
+            VEC_Normalize(&axisY, &axisY);
             VEC_CrossProduct(&axisY, &axisZ, &axisX);
-            axisXRef = &axisX;
-            VEC_Normalize(axisXRef, axisXRef);
+            VEC_Normalize(&axisX, &axisX);
             VEC_CrossProduct(&axisX, &axisY, &axisZ);
         }
         swayMtx->mRows[0].x = axisX.x;
