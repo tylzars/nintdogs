@@ -103,7 +103,7 @@ void AdvanceShowerModePanel(struct ShowerModePanel *panel) {
     s32 selected;
     s32 palette;
 
-    isFinished = func_ov005_02162938();
+    isFinished = IsBathComplete();
     if (isFinished != 0) {
         console = gConsole;
         console->mTouchBlocked = 1;
@@ -172,7 +172,7 @@ void AdvanceShowerModePanelMain(struct ShowerModePanel *panel) {
     if (panel->mSelectedButton == 1) {
         panel->mPulsing = FALSE;
     } else if (panel->mPulsing == 0) {
-        if (func_ov005_0216297c()) {
+        if (AreAllBathPartsWashed()) {
             panel->mPulsing = TRUE;
         }
     }

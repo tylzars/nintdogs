@@ -160,7 +160,7 @@ void UpdateBath(void) {
         foam = foamWork->mUnk_60[foamPart];
         foamTotal += foam;
     }
-    if (func_ov005_0215c670(dog) != 0) {
+    if (IsDogInState1088(dog) != 0) {
         gBath->mUnk_78++;
     } else {
         gBath->mUnk_78 = 0;

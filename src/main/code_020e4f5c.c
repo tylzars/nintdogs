@@ -340,7 +340,7 @@ void UpdateBathFieldState(struct Unk0203b934_108 *control) {
                         control->mUnk_100 = 7;
                         return;
                     }
-                    if (func_ov005_0216294c() != 0) {
+                    if (IsBathCompleteTimerDone() != 0) {
                         control->mUnk_2a = 1;
                         control->mUnk_30 = 0;
                         OpenMessageWindow(2, 0xdba, 0, GetBathOrBrushingMessageInsert, 1);

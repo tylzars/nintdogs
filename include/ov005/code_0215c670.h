@@ -6,6 +6,6 @@
 
 struct DogObject;
 
-s32 func_ov005_0215c670(struct DogObject *a0);
-void func_ov005_0215c684(struct DogObject *a0);
-void func_ov005_0215c9ac(struct DogObject *a0);
+BOOL IsDogInState1088(struct DogObject *dog);
+void UpdateDogState1129(struct DogObject *dog);
+void UpdateDogState1128(struct DogObject *dog);

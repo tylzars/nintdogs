@@ -201,7 +201,7 @@ void InitLoadedItems(s16 unused) {
                                     InitTrophyGDItem,
                                     InitTrophySVItem,
                                     InitTrophyBRItem,
-                                    func_ov005_02164024,
+                                    InitSpongeItem,
                                     InitShowerItem,
                                     func_020c2a4c,
                                     func_020c2a3c,

@@ -111,8 +111,8 @@ void UpdateDogState1126(struct DogObject *dog) {
             AddDogStat(dog, 1, -0xa);
         }
     }
-    func_ov005_0215e288(dog, &dog->mHeadPos, 0x668, NULL, 0);
-    if (func_ov005_0215e07c(dog, 0x3c, 0xc, 0) == 0) {
+    UpdateDogBrushCounters(dog, &dog->mHeadPos, 0x668, NULL, 0);
+    if (UpdateDogBrushFace(dog, 0x3c, 0xc, 0) == 0) {
         SetDogFaceForCondition0(dog);
     }
     dog->mUnk_488++;
@@ -195,8 +195,8 @@ void UpdateDogState1127(struct DogObject *dog) {
             AddDogStat(dog, 1, -0xa);
         }
     }
-    func_ov005_0215e288(dog, &dog->mUnk_384, 0x802, dog->mUnk_348, 0x802);
-    if (func_ov005_0215e07c(dog, 0x3c, 0xc, 0) == 0) {
+    UpdateDogBrushCounters(dog, &dog->mUnk_384, 0x802, dog->mUnk_348, 0x802);
+    if (UpdateDogBrushFace(dog, 0x3c, 0xc, 0) == 0) {
         SetDogFaceForCondition0(dog);
     }
     dog->mUnk_488++;

@@ -27,439 +27,440 @@
 #include "ov005/code_02164b18.h"
 #include "code_020852e0.h"
 
-s16 data_ov005_02165f10 = 4;
-s32 data_ov005_02165f1c = 0x1000;
-s32 data_ov005_02165f18 = 0xb33;
-s32 data_ov005_02165f14 = 0x4cd;
-Vec3 data_ov005_02165f20 = {0x1000, 0, 0};
-Vec3 data_ov005_02165f2c = {0x1000, 0, 0};
+s16 gSpongeMinStylusMove = 4;
+s32 gSpongePlaneOffset = 0x1000;
+s32 gSpongeScale = 0xb33;
+s32 gSpongeHitRadius = 0x4cd;
+Vec3 gSpongeState2TiltAxis = {0x1000, 0, 0};
+Vec3 gSpongeState3TiltAxis = {0x1000, 0, 0};
 
-void func_ov005_021640a8(struct ItemObject *a0) {
-    s32 v1;
+void UpdateShowerItemState(struct ItemObject *item) {
+    s32 itemState;
 
-    v1 = a0->mStatus.mState;
-    if (v1 == 0) {
+    itemState = item->mStatus.mState;
+    if (itemState == 0) {
         return;
     }
-    switch (v1) {
+    switch (itemState) {
         default:
             return;
         case 2:
-            UpdateShowerItemState2(a0);
+            UpdateShowerItemState2(item);
             return;
         case 3:
-            UpdateShowerItemState3(a0);
+            UpdateShowerItemState3(item);
             return;
     }
 }
 
-void func_ov005_02164090(struct Unk02081174 *a0) {
-    a0->mUnk_5a = GetBathCleanColor();
+void UpdateSpongeEmitter40(struct Unk02081174 *emitter) {
+    emitter->mUnk_5a = GetBathCleanColor();
 }
 
-void func_ov005_02164024(struct ItemObject *a0, NNSFndHeapHandle a1) {
-    struct Unkov005_02163ebc *v1;
+void InitSpongeItem(struct ItemObject *item, NNSFndHeapHandle heap) {
+    struct SpongeWork *work;
 
-    InitItem(a0, 0x6e);
-    a0->mEnterStateCallback = func_ov005_02163e70;
-    a0->mUpdateStateCallback = func_ov005_02163980;
-    a0->mRemoveCallback = func_ov005_02163fc4;
-    a0->mWork = HeapAlloc(a1, 0xc);
-    v1 = a0->mWork;
-    v1->mUnk_00 = -1;
-    v1->mUnk_04 = 0;
+    InitItem(item, 0x6e);
+    item->mEnterStateCallback = EnterSpongeItemState;
+    item->mUpdateStateCallback = UpdateSpongeItemState;
+    item->mRemoveCallback = RemoveSpongeItem;
+    item->mWork = HeapAlloc(heap, 0xc);
+    work = item->mWork;
+    work->mDogIndex = -1;
+    work->mEmitter = 0;
 }
 
-void func_ov005_02163fc4(struct ItemObject *a0) {
-    struct Unkov005_02163ebc *v1;
-    struct Unk02081174 *v2;
-    struct Unk02111fc4 *v3;
-    struct Unk0215a070 *v4;
-    struct Unk0215a070 *v5;
+void RemoveSpongeItem(struct ItemObject *item) {
+    struct SpongeWork *work;
+    struct Unk02081174 *emitter;
+    struct Unk02111fc4 *effects;
+    struct Unk0215a070 *splManager;
+    struct Unk0215a070 *splManager2;
 
-    v1 = a0->mWork;
-    HideItem(a0);
-    v2 = v1->mUnk_04;
-    if (v2 == 0) {
+    work = item->mWork;
+    HideItem(item);
+    emitter = work->mEmitter;
+    if (emitter == NULL) {
         return;
     }
-    v3 = gEffects;
-    v4 = v3 ? v3->mUnk_00 : 0;
-    if (!v4) {
+    effects = gEffects;
+    splManager = effects ? effects->mUnk_00 : NULL;
+    if (!splManager) {
         return;
     }
-    v5 = v3 ? v3->mUnk_00 : 0;
-    SPLManager_DeleteEmitter(v5, v2);
-    v1->mUnk_04 = 0;
+    splManager2 = effects ? effects->mUnk_00 : NULL;
+    SPLManager_DeleteEmitter(splManager2, emitter);
+    work->mEmitter = NULL;
 }
 
-static inline struct Unkov005_02163ebc *func_ov005_02163ebc_inline(struct ItemObject *a0) {
+static inline struct SpongeWork *GetSpongeWork_inline(struct ItemObject *a0) {
     return a0->mWork;
 }
 
-void func_ov005_02163ebc(struct ItemObject *a0) {
-    struct Unkov005_02163ebc *v1;
-    void *v4;
-    struct Unk0215a070 *v8;
-    struct Unk02081174 *v12;
-    Vec3 b0;
-    Vec3 *v5;
-    s32 v9;
-    s32 v6;
+void EnterSpongeItemState2(struct ItemObject *item) {
+    struct SpongeWork *work;
+    void *dog;
+    struct Unk0215a070 *splManager;
+    struct Unk02081174 *emitter;
+    Vec3 zeroPos;
+    Vec3 *zeroPtr;
+    s32 modelScale;
+    s32 scale;
 
-    v1 = a0->mWork;
-    ShowItem(a0);
-    v1->mUnk_00 = func_020c2b8c(-1);
-    a0->mHitRadius =
-        MUL_FIXED12_ROUNDED(data_ov005_02165f14, GetDogScale(GetDogObject(func_ov005_02163ebc_inline(a0)->mUnk_00)));
-    v4 = GetDogObject(v1->mUnk_00);
-    v1->mUnk_08 = func_020c2b08(v4);
-    v6 = GetDogScale(v4);
-    v9 = MUL_FIXED12_ROUNDED(v6, data_ov005_02165f18);
-    a0->mModelObject.mScale.x = v9;
-    a0->mModelObject.mScale.y = v9;
-    a0->mModelObject.mScale.z = v9;
-    v8 = 0;
-    v5 = (Vec3 *) &b0.x;
-    v5->x = 0;
-    v5->y = 0;
-    v5->z = 0;
+    work = item->mWork;
+    ShowItem(item);
+    work->mDogIndex = func_020c2b8c(-1);
+    item->mHitRadius =
+        MUL_FIXED12_ROUNDED(gSpongeHitRadius, GetDogScale(GetDogObject(GetSpongeWork_inline(item)->mDogIndex)));
+    dog = GetDogObject(work->mDogIndex);
+    work->mFacesLeft = func_020c2b08(dog);
+    scale = GetDogScale(dog);
+    modelScale = MUL_FIXED12_ROUNDED(scale, gSpongeScale);
+    item->mModelObject.mScale.x = modelScale;
+    item->mModelObject.mScale.y = modelScale;
+    item->mModelObject.mScale.z = modelScale;
+    splManager = NULL;
+    zeroPtr = (Vec3 *) &zeroPos.x;
+    zeroPtr->x = 0;
+    zeroPtr->y = 0;
+    zeroPtr->z = 0;
     if (gEffects) {
-        v8 = gEffects->mUnk_00;
+        splManager = gEffects->mUnk_00;
     }
-    v1->mUnk_04 = SPLManager_CreateEmitter(v8, 0x28, &b0);
-    v1->mUnk_04->mUnk_6c = func_ov005_02164090;
-    v12 = v1->mUnk_04;
-    v12->mUnk_1c |= 2;
+    work->mEmitter = SPLManager_CreateEmitter(splManager, 0x28, &zeroPos);
+    work->mEmitter->mUnk_6c = UpdateSpongeEmitter40;
+    emitter = work->mEmitter;
+    emitter->mUnk_1c |= 2;
 }
 
-void func_ov005_02163e70(struct ItemObject *a0) {
-    s32 v1;
+void EnterSpongeItemState(struct ItemObject *item) {
+    s32 itemState;
 
-    v1 = a0->mStatus.mState;
-    if (v1 == 0) {
+    itemState = item->mStatus.mState;
+    if (itemState == 0) {
         return;
     }
-    switch (v1) {
+    switch (itemState) {
         case 3:
-            a0->mStatus.mMoveLevel = 0;
+            item->mStatus.mMoveLevel = 0;
             return;
         case 2:
-            func_ov005_02163ebc(a0);
+            EnterSpongeItemState2(item);
             return;
     }
 }
 
-void func_ov005_02163d34(struct ItemObject *a0) {
-    struct Unkov005_02163ebc *v1;
-    void *v2;
-    s32 v4;
-    s32 v6;
-    Vec3 b0;
-    Vec3 b12;
-    Vec3 b24;
+void UpdateSpongeItemState2(struct ItemObject *item) {
+    struct SpongeWork *work;
+    void *dog;
+    s32 distance;
+    s32 scale;
+    Vec3 cameraPos;
+    Vec3 dogPos;
+    Vec3 axis;
 
-    v1 = a0->mWork;
-    GetFieldControl(a0->mStatus.mUnk_10);
-    v2 = GetDogObject(v1->mUnk_00);
-    GetDogPos(v2, &b12);
-    b0 = data_02159e94->mUnk_1c->mCamera.mPos;
-    v4 = VEC_Distance(&b0, &b12);
-    v6 = GetDogScale(v2);
-    v4 -= MUL_FIXED12_ROUNDED(data_ov005_02165f1c, v6);
-    HoldItemAheadAtDistance(a0, v4);
-    b24 = data_ov005_02165f20;
-    GetCameraFacingMtx(a0, &a0->mMotion.mRotation);
-    func_020c2be8(&a0->mMotion.mRotation, &b24, 0x2aab);
-    if (v1->mUnk_08 != 0) {
-        b24.x = 0;
-        b24.y = 0x1000;
-        b24.z = 0;
-        func_020c2be8(&a0->mMotion.mRotation, &b24, 0xeaab);
+    work = item->mWork;
+    GetFieldControl(item->mStatus.mUnk_10);
+    dog = GetDogObject(work->mDogIndex);
+    GetDogPos(dog, &dogPos);
+    cameraPos = data_02159e94->mUnk_1c->mCamera.mPos;
+    distance = VEC_Distance(&cameraPos, &dogPos);
+    scale = GetDogScale(dog);
+    distance -= MUL_FIXED12_ROUNDED(gSpongePlaneOffset, scale);
+    HoldItemAheadAtDistance(item, distance);
+    axis = gSpongeState2TiltAxis;
+    GetCameraFacingMtx(item, &item->mMotion.mRotation);
+    func_020c2be8(&item->mMotion.mRotation, &axis, 0x2aab);
+    if (work->mFacesLeft != 0) {
+        axis.x = 0;
+        axis.y = 0x1000;
+        axis.z = 0;
+        func_020c2be8(&item->mMotion.mRotation, &axis, 0xeaab);
     } else {
-        b24.x = 0;
-        b24.y = 0x1000;
-        b24.z = 0;
-        func_020c2be8(&a0->mMotion.mRotation, &b24, 0x1555);
+        axis.x = 0;
+        axis.y = 0x1000;
+        axis.z = 0;
+        func_020c2be8(&item->mMotion.mRotation, &axis, 0x1555);
     }
 }
 
-void func_ov005_021639d8(struct ItemObject *a0) {
-    struct Unkov005_02163ebc *v1;
-    void *v2;
-    s32 v4;
-    s32 v5;
-    struct Unk0203b934_108 *v9;
-    s32 v10;
-    s32 v15;
-    s32 v18;
-    struct Unk02081174 *v19;
-    struct Unk02081174 *v20;
-    struct Unk0203b934_108 *v21;
-    s32 v22;
-    s32 v23;
-    struct Unk02081174 *v24;
-    struct Unk02081174 *v25;
-    Vec3 b0;
-    Vec3 b12;
-    Vec3 b24;
-    Vec3 b36;
-    Vec3 b48;
-    Vec3 b60;
-    Vec3 b72;
+void UpdateSpongeItemState3(struct ItemObject *item) {
+    struct SpongeWork *work;
+    void *dog;
+    s32 scale;
+    s32 scale2;
+    struct Unk0203b934_108 *control;
+    s32 minMove;
+    s32 partMask;
+    s32 scale3;
+    struct Unk02081174 *emitter;
+    struct Unk02081174 *emitter2;
+    struct Unk0203b934_108 *control2;
+    s32 moveY;
+    s32 moveX;
+    struct Unk02081174 *emitter3;
+    struct Unk02081174 *emitter4;
+    Vec3 planePoint;
+    Vec3 planeNormal;
+    Vec3 dogPos;
+    Vec3 axis;
+    Vec3 cameraPos;
+    Vec3 touchPoint;
+    Vec3 emitterPos;
 
-    v1 = a0->mWork;
-    GetFieldControl(a0->mStatus.mUnk_10);
-    v2 = GetDogObject(v1->mUnk_00);
-    b12.x = 0;
-    b12.y = 0;
-    b12.z = 0x1000;
-    GetDogPos(v2, &b24);
-    AddScaledVec3(MUL_FIXED12_ROUNDED(data_ov005_02165f1c, GetDogScale(v2)), &b12, &b24, &b0);
-    GetTouchPointOnPlane(GetFieldControl(0), &a0->mMotion.mPos, &b0, &b12);
-    v4 = GetDogScale(GetDogObject(GetGroomItemWork_inline(a0)->mUnk_00));
-    if (a0->mMotion.mPos.y < MUL_FIXED12_ROUNDED(data_ov005_02165f14, v4)) {
-        v5 = GetDogScale(GetDogObject(GetGroomItemWork_inline(a0)->mUnk_00));
-        a0->mMotion.mPos.y = MUL_FIXED12_ROUNDED(data_ov005_02165f14, v5);
+    work = item->mWork;
+    GetFieldControl(item->mStatus.mUnk_10);
+    dog = GetDogObject(work->mDogIndex);
+    planeNormal.x = 0;
+    planeNormal.y = 0;
+    planeNormal.z = 0x1000;
+    GetDogPos(dog, &dogPos);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(gSpongePlaneOffset, GetDogScale(dog)), &planeNormal, &dogPos, &planePoint);
+    GetTouchPointOnPlane(GetFieldControl(0), &item->mMotion.mPos, &planePoint, &planeNormal);
+    scale = GetDogScale(GetDogObject(GetGroomItemWork_inline(item)->mUnk_00));
+    if (item->mMotion.mPos.y < MUL_FIXED12_ROUNDED(gSpongeHitRadius, scale)) {
+        scale2 = GetDogScale(GetDogObject(GetGroomItemWork_inline(item)->mUnk_00));
+        item->mMotion.mPos.y = MUL_FIXED12_ROUNDED(gSpongeHitRadius, scale2);
     }
     if ((data_02159e94->mUnk_82.mFlags & 2) != 0) {
-        PlayItemSound(&a0->mSound, 5);
+        PlayItemSound(&item->mSound, 5);
     }
-    b36 = data_ov005_02165f2c;
-    GetCameraFacingMtx(a0, &a0->mMotion.mRotation);
-    func_020c2be8(&a0->mMotion.mRotation, &b36, 0x2aab);
-    if (v1->mUnk_08 != 0) {
-        b36.x = 0;
-        b36.y = 0x1000;
-        b36.z = 0;
-        func_020c2be8(&a0->mMotion.mRotation, &b36, 0xeaab);
+    axis = gSpongeState3TiltAxis;
+    GetCameraFacingMtx(item, &item->mMotion.mRotation);
+    func_020c2be8(&item->mMotion.mRotation, &axis, 0x2aab);
+    if (work->mFacesLeft != 0) {
+        axis.x = 0;
+        axis.y = 0x1000;
+        axis.z = 0;
+        func_020c2be8(&item->mMotion.mRotation, &axis, 0xeaab);
     } else {
-        b36.x = 0;
-        b36.y = 0x1000;
-        b36.z = 0;
-        func_020c2be8(&a0->mMotion.mRotation, &b36, 0x1555);
+        axis.x = 0;
+        axis.y = 0x1000;
+        axis.z = 0;
+        func_020c2be8(&item->mMotion.mRotation, &axis, 0x1555);
     }
-    v9 = data_02159e94;
-    if ((v9->mUnk_82.mFlags & 1) != 0) {
-        v10 = data_ov005_02165f10;
-        if (v9->mUnk_94 > v10 || v9->mUnk_98 > v10) {
-            b48 = data_02159e94->mUnk_1c->mCamera.mPos;
-            b60 = data_02159e94->mUnk_9c;
-            v15 = func_ov005_02162878(&b48, &b60);
-            func_ov005_021627bc(v15);
-            if (v15 != 0) {
-                b72 = data_02159e94->mUnk_1c->mCamera.mForward;
-                v18 = GetDogScale(GetDogObject(GetGroomItemWork_inline(a0)->mUnk_00));
-                AddScaledVec3(MUL_FIXED12_ROUNDED(data_ov005_02165f14, v18), &b72, &a0->mMotion.mPos, &b72);
-                v19 = v1->mUnk_04;
-                v19->mUnk_1c &= ~2;
-                v20 = v1->mUnk_04;
-                v20->mUnk_20.x = b72.x + v20->mUnk_18->mHeader->mPositionOffset.x;
-                v20->mUnk_20.y = b72.y + v20->mUnk_18->mHeader->mPositionOffset.y;
-                v20->mUnk_20.z = b72.z + v20->mUnk_18->mHeader->mPositionOffset.z;
-                v21 = data_02159e94;
-                v22 = v21->mUnk_98;
-                v23 = v21->mUnk_94;
-                PlayItemSoundLoopValue(&a0->mSound, 6, v23 * v23 + v22 * v22);
+    control = data_02159e94;
+    if ((control->mUnk_82.mFlags & 1) != 0) {
+        minMove = gSpongeMinStylusMove;
+        if (control->mUnk_94 > minMove || control->mUnk_98 > minMove) {
+            cameraPos = data_02159e94->mUnk_1c->mCamera.mPos;
+            touchPoint = data_02159e94->mUnk_9c;
+            partMask = GetBathPartsOnLine(&cameraPos, &touchPoint);
+            WashBathParts(partMask);
+            if (partMask != 0) {
+                emitterPos = data_02159e94->mUnk_1c->mCamera.mForward;
+                scale3 = GetDogScale(GetDogObject(GetGroomItemWork_inline(item)->mUnk_00));
+                AddScaledVec3(MUL_FIXED12_ROUNDED(gSpongeHitRadius, scale3), &emitterPos, &item->mMotion.mPos,
+                              &emitterPos);
+                emitter = work->mEmitter;
+                emitter->mUnk_1c &= ~2;
+                emitter2 = work->mEmitter;
+                emitter2->mUnk_20.x = emitterPos.x + emitter2->mUnk_18->mHeader->mPositionOffset.x;
+                emitter2->mUnk_20.y = emitterPos.y + emitter2->mUnk_18->mHeader->mPositionOffset.y;
+                emitter2->mUnk_20.z = emitterPos.z + emitter2->mUnk_18->mHeader->mPositionOffset.z;
+                control2 = data_02159e94;
+                moveY = control2->mUnk_98;
+                moveX = control2->mUnk_94;
+                PlayItemSoundLoopValue(&item->mSound, 6, moveX * moveX + moveY * moveY);
                 return;
             }
-            v24 = v1->mUnk_04;
-            v24->mUnk_1c |= 2;
+            emitter3 = work->mEmitter;
+            emitter3->mUnk_1c |= 2;
             return;
         }
     }
-    v25 = v1->mUnk_04;
-    v25->mUnk_1c |= 2;
+    emitter4 = work->mEmitter;
+    emitter4->mUnk_1c |= 2;
 }
 
-void func_ov005_02163980(struct ItemObject *a0) {
-    s32 v1;
+void UpdateSpongeItemState(struct ItemObject *item) {
+    s32 itemState;
 
-    v1 = a0->mStatus.mState;
-    if (v1 == 0) {
+    itemState = item->mStatus.mState;
+    if (itemState == 0) {
         return;
     }
-    switch (v1) {
+    switch (itemState) {
         default:
             return;
         case 2:
-            func_ov005_02163d34(a0);
+            UpdateSpongeItemState2(item);
             return;
         case 3:
-            func_ov005_021639d8(a0);
+            UpdateSpongeItemState3(item);
             return;
     }
 }
 
-void func_ov005_0216394c(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x2d;
-    a0->mLookMode = 5;
-    func_020264e4(a0);
-    func_02025594(a0);
+void EnterDogState1105(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x2d;
+    dog->mLookMode = 5;
+    func_020264e4(dog);
+    func_02025594(dog);
 }
 
-void func_ov005_02163918(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x2e;
-    a0->mLookMode = 5;
-    func_020264e4(a0);
-    func_02025594(a0);
+void EnterDogState1106(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x2e;
+    dog->mLookMode = 5;
+    func_020264e4(dog);
+    func_02025594(dog);
 }
 
-void func_ov005_021638e4(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x2f;
-    a0->mLookMode = 5;
-    func_020264e4(a0);
-    func_02025594(a0);
+void EnterDogState1107(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x2f;
+    dog->mLookMode = 5;
+    func_020264e4(dog);
+    func_02025594(dog);
 }
 
-void func_ov005_021638b8(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x21b;
-    func_020264e4(a0);
-    func_02025594(a0);
+void EnterDogState1108(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x21b;
+    func_020264e4(dog);
+    func_02025594(dog);
 }
 
-void func_ov005_02163890(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x21c;
-    func_020264e4(a0);
-    func_02025594(a0);
+void EnterDogState1109(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x21c;
+    func_020264e4(dog);
+    func_02025594(dog);
 }
 
-void func_ov005_02163864(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x223;
-    func_020264e4(a0);
-    func_02025594(a0);
+void EnterDogState1110(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x223;
+    func_020264e4(dog);
+    func_02025594(dog);
 }
 
-void func_ov005_02163838(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x225;
-    func_020264e4(a0);
-    func_02025594(a0);
+void EnterDogState1111(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x225;
+    func_020264e4(dog);
+    func_02025594(dog);
 }
 
-void func_ov005_0216380c(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x123;
-    StopDogMotion(a0);
-    func_020256ec(a0);
+void EnterDogState1112(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x123;
+    StopDogMotion(dog);
+    func_020256ec(dog);
 }
 
-void func_ov005_021637d8(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x1b4;
-    a0->mLookMode = 5;
-    func_020264e4(a0);
-    func_02025594(a0);
+void EnterDogState1113(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x1b4;
+    dog->mLookMode = 5;
+    func_020264e4(dog);
+    func_02025594(dog);
 }
 
-void func_ov005_021637ac(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x1c2;
-    func_020264e4(a0);
-    func_02025594(a0);
+void EnterDogState1114(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x1c2;
+    func_020264e4(dog);
+    func_02025594(dog);
 }
 
-void func_ov005_02163784(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x44;
-    StopDogMotion(a0);
-    func_02025a74(a0);
+void EnterDogState1115(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x44;
+    StopDogMotion(dog);
+    func_02025a74(dog);
 }
 
-void func_ov005_0216375c(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x40;
-    StopDogMotion(a0);
-    func_02025a74(a0);
+void EnterDogState1116(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x40;
+    StopDogMotion(dog);
+    func_02025a74(dog);
 }
 
-void func_ov005_02163734(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x48;
-    StopDogMotion(a0);
-    func_02025a74(a0);
+void EnterDogState1117(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x48;
+    StopDogMotion(dog);
+    func_02025a74(dog);
 }
 
-void func_ov005_0216370c(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x47;
-    StopDogMotion(a0);
-    func_02025a74(a0);
+void EnterDogState1118(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x47;
+    StopDogMotion(dog);
+    func_02025a74(dog);
 }
 
-void func_ov005_021636e4(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x43;
-    StopDogMotion(a0);
-    func_02025a74(a0);
+void EnterDogState1119(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x43;
+    StopDogMotion(dog);
+    func_02025a74(dog);
 }
 
-void func_ov005_021636bc(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x4b;
-    StopDogMotion(a0);
-    func_02025a74(a0);
+void EnterDogState1120(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x4b;
+    StopDogMotion(dog);
+    func_02025a74(dog);
 }
 
-void func_ov005_02163688(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x3b;
-    a0->mWinkKind = 1;
-    func_02026b9c(a0);
-    func_02025538(a0);
+void EnterDogState1121(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x3b;
+    dog->mWinkKind = 1;
+    func_02026b9c(dog);
+    func_02025538(dog);
 }
 
-void func_ov005_02163654(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x3d;
-    a0->mWinkKind = 1;
-    func_02026b9c(a0);
-    func_02025538(a0);
+void EnterDogState1122(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x3d;
+    dog->mWinkKind = 1;
+    func_02026b9c(dog);
+    func_02025538(dog);
 }
 
-void func_ov005_02163620(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x3f;
-    a0->mWinkKind = 1;
-    func_02026b9c(a0);
-    func_02025538(a0);
+void EnterDogState1123(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x3f;
+    dog->mWinkKind = 1;
+    func_02026b9c(dog);
+    func_02025538(dog);
 }
 
-void func_ov005_021635d0(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x2d;
-    a0->mNextAnimIds[2] = 0x10;
-    a0->mLookMode = 9;
-    a0->mSwingKind = 9;
-    a0->mWinkKind = 1;
-    func_020264e4(a0);
-    func_02025594(a0);
+void EnterDogState1126(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x2d;
+    dog->mNextAnimIds[2] = 0x10;
+    dog->mLookMode = 9;
+    dog->mSwingKind = 9;
+    dog->mWinkKind = 1;
+    func_020264e4(dog);
+    func_02025594(dog);
 }
 
-void func_ov005_02163588(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x2d;
-    a0->mLookMode = 9;
-    a0->mSwingKind = 9;
-    a0->mWinkKind = 3;
-    func_020264e4(a0);
-    func_02025594(a0);
+void EnterDogState1127(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x2d;
+    dog->mLookMode = 9;
+    dog->mSwingKind = 9;
+    dog->mWinkKind = 3;
+    func_020264e4(dog);
+    func_02025594(dog);
 }
 
-void func_ov005_02163544(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x2d;
-    a0->mNextAnimIds[1] = PickDogIyaiyaOrWaitSubAnim(a0);
-    a0->mWinkKind = 4;
-    func_020264e4(a0);
-    func_02025594(a0);
+void EnterDogState1124(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x2d;
+    dog->mNextAnimIds[1] = PickDogIyaiyaOrWaitSubAnim(dog);
+    dog->mWinkKind = 4;
+    func_020264e4(dog);
+    func_02025594(dog);
 }
 
-void func_ov005_02163500(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x2d;
-    a0->mNextAnimIds[1] = PickDogFungOrUpSubAnim(a0);
-    a0->mWinkKind = 4;
-    func_020264e4(a0);
-    func_02025594(a0);
+void EnterDogState1125(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x2d;
+    dog->mNextAnimIds[1] = PickDogFungOrUpSubAnim(dog);
+    dog->mWinkKind = 4;
+    func_020264e4(dog);
+    func_02025594(dog);
 }
 
-void func_ov005_021634c4(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x1b4;
-    a0->mLookMode = 5;
-    a0->mAimModes[0] = 5;
-    func_020264e4(a0);
-    func_02025594(a0);
+void EnterDogState1130(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x1b4;
+    dog->mLookMode = 5;
+    dog->mAimModes[0] = 5;
+    func_020264e4(dog);
+    func_02025594(dog);
 }
 
-void func_ov005_02163474(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x2d;
-    a0->mLookMode = 9;
-    a0->mEarDragModes[0] = GetDogBreedEarDragMode(a0);
-    a0->mWinkKind = 1;
-    func_020264e4(a0);
-    func_02025594(a0);
+void EnterDogState1128(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x2d;
+    dog->mLookMode = 9;
+    dog->mEarDragModes[0] = GetDogBreedEarDragMode(dog);
+    dog->mWinkKind = 1;
+    func_020264e4(dog);
+    func_02025594(dog);
 }

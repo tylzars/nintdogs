@@ -466,7 +466,7 @@ void *CreateFieldView3d(void *heap) {
             break;
     }
     if (gFieldSetup->mUnk_00 == 8) {
-        func_ov005_02162d60(heap);
+        InitBath(heap);
     }
     if (gFieldSetup->mUnk_00 == 3) {
         data_02159e74->mUnk_14 = CreateAgilityObjects(heap);
@@ -585,9 +585,9 @@ void *CreateFieldView3d(void *heap) {
     if (data_02159e74->mUnk_14 != 0) {
         func_ov006_0216278c(view);
     }
-    hasBathOverlay = *(&gLoadedOverlayIndex) == 0x17 ? func_ov005_02162f64() != NULL : 0;
+    hasBathOverlay = *(&gLoadedOverlayIndex) == 0x17 ? GetBath() != NULL : 0;
     if (hasBathOverlay != 0) {
-        func_ov005_02162d34(view);
+        AddBathView3dNode(view);
     }
     return view;
 }
@@ -608,9 +608,9 @@ void ReleaseField(void) {
         func_ov006_02163408();
         func_ov006_021627a8();
     }
-    hasBathOverlay = gLoadedOverlayIndex == 0x17 ? func_ov005_02162f64() != NULL : 0;
+    hasBathOverlay = gLoadedOverlayIndex == 0x17 ? GetBath() != NULL : 0;
     if (hasBathOverlay != 0) {
-        func_ov005_02162d4c();
+        ClearBathPointer();
     }
     hasWalkOverlay = gLoadedOverlayIndex == 0x16 ? GetLeads() != NULL : 0;
     if (hasWalkOverlay != 0) {
@@ -951,14 +951,14 @@ s32 LoadField(void *args) {
     }
     CreateEffects(heap);
     LoadEffectResources(0);
-    hasBathOverlay = gLoadedOverlayIndex == 0x17 ? func_ov005_02162f64() != NULL : 0;
+    hasBathOverlay = gLoadedOverlayIndex == 0x17 ? GetBath() != NULL : 0;
     if (hasBathOverlay != 0) {
         itemId = gFieldSetup->mUnk_10;
         item.mUnk_00 = 0;
         item.mUnk_02 = itemId;
         AddItem(&item, -1);
         bathSetup = gFieldSetup;
-        func_ov005_02162a24(bathSetup->mUnk_0e, bathSetup->mUnk_10);
+        SetupBathForDog(bathSetup->mUnk_0e, bathSetup->mUnk_10);
     }
     func_020034ac(heap);
     if ((gFieldSetup->mUnk_00 & 0x8000) == 0) {

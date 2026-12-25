@@ -5,26 +5,26 @@
 #include "code_02007de4.h"
 
 struct DogObject;
-struct Unkov005_0215aabcZ;
+struct CameraAxisVec;
 
-struct Unkov005_0215aabcZ {
-    /* 0 */ Vec3 mUnk_00;
+struct CameraAxisVec {
+    /* 0 */ Vec3 mAxis;
     /* c */ s32 pad_0c[1];
 };
 
-void func_ov005_0215a0a0(struct DogObject *a0);
-void func_ov005_0215a3e8(struct DogObject *a0);
-void func_ov005_0215a3f8(struct DogObject *a0);
-void func_ov005_0215a408(struct DogObject *a0, s16 a1);
-void func_ov005_0215a818(struct DogObject *a0);
-void func_ov005_0215a838(struct DogObject *a0);
-void func_ov005_0215a858(struct DogObject *a0);
-void func_ov005_0215a878(struct DogObject *a0);
-void func_ov005_0215a898(struct DogObject *a0);
-void func_ov005_0215a8b8(struct DogObject *a0);
-void func_ov005_0215a8d8(struct DogObject *a0);
-s32 func_ov005_0215a8f4(struct DogObject *a0, s32 a1);
-void func_ov005_0215aaa4(struct DogObject *a0);
-void func_ov005_0215aabc(struct DogObject *a0);
-void func_ov005_0215ab5c(struct DogObject *a0);
-void func_ov005_0215ab98(struct DogObject *a0, Vec3 *a1, s32 a2);
+void UpdateDogState1104(struct DogObject *dog);
+void UpdateDogState1103(struct DogObject *dog);
+void UpdateDogState1102(struct DogObject *dog);
+void UpdateDogEarDragState(struct DogObject *dog, s16 earIndex);
+void UpdateDogState1101(struct DogObject *dog);
+void UpdateDogState1100(struct DogObject *dog);
+void UpdateDogState1099(struct DogObject *dog);
+void UpdateDogState1098(struct DogObject *dog);
+void UpdateDogState1097(struct DogObject *dog);
+void UpdateDogState1096(struct DogObject *dog);
+void UpdateDogState1095(struct DogObject *dog);
+BOOL UpdateDogState1095To1101(struct DogObject *dog, s32 isDone);
+void UpdateDogState1094(struct DogObject *dog);
+void UpdateDogState1093(struct DogObject *dog);
+void UpdateDogState1092(struct DogObject *dog);
+void UpdateDogState1092To1094(struct DogObject *dog, Vec3 *point, s32 radiusScale);

@@ -77,7 +77,7 @@ void InitShowerItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 
     InitItem(item, 0x6f);
     item->mEnterStateCallback = EnterShowerItemState;
-    item->mUpdateStateCallback = func_ov005_021640a8;
+    item->mUpdateStateCallback = UpdateShowerItemState;
     item->mRemoveCallback = RemoveShowerItem;
     item->mWork = HeapAlloc(heap, 0x24);
     work = item->mWork;
@@ -289,7 +289,7 @@ void UpdateShowerItemState3(struct ItemObject *item) {
         sprayDir.z = upZ;
         sprayDir.z = -upZ;
         AddScaledVec3(0x1000, &sprayDir, sprayStart, sprayEnd);
-        hitParts = func_ov005_02162878(sprayStart, sprayEnd);
+        hitParts = GetBathPartsOnLine(sprayStart, sprayEnd);
         RinseBathParts(hitParts);
         work->mWaterAlpha += 2;
         if (work->mWaterAlpha > 0x1f) {

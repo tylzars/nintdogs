@@ -4,16 +4,16 @@
 
 struct DogObject;
 
-void func_ov005_0215db2c(struct DogObject *a0);
-void func_ov005_0215dbdc(struct DogObject *a0);
-void func_ov005_0215dc0c(struct DogObject *a0);
-void func_ov005_0215dc50(struct DogObject *a0);
-void func_ov005_0215dc80(struct DogObject *a0);
-void func_ov005_0215dcb0(struct DogObject *a0);
-void func_ov005_0215dce0(struct DogObject *a0);
-void func_ov005_0215dd10(struct DogObject *a0);
-void func_ov005_0215dd40(struct DogObject *a0);
-void func_ov005_0215de54(struct DogObject *a0);
-void func_ov005_0215df68(struct DogObject *a0);
-s32 func_ov005_0215e07c(struct DogObject *a0, s32 a1, s32 a2, s32 a3);
-void func_ov005_0215e288(struct DogObject *a0, Vec3 *a1, s32 a2, Vec3 *a3, s32 a4);
+void UpdateDogState1116(struct DogObject *dog);
+void UpdateDogState1114(struct DogObject *dog);
+void UpdateDogState1113(struct DogObject *dog);
+void UpdateDogState1112(struct DogObject *dog);
+void UpdateDogState1111(struct DogObject *dog);
+void UpdateDogState1110(struct DogObject *dog);
+void UpdateDogState1109(struct DogObject *dog);
+void UpdateDogState1108(struct DogObject *dog);
+void UpdateDogState1107(struct DogObject *dog);
+void UpdateDogState1106(struct DogObject *dog);
+void UpdateDogState1105(struct DogObject *dog);
+BOOL UpdateDogBrushFace(struct DogObject *dog, s32 anim3Range, s32 pickRange, s32 pickBase);
+void UpdateDogBrushCounters(struct DogObject *dog, Vec3 *point, s32 radiusScale, Vec3 *point2, s32 radiusScale2);
