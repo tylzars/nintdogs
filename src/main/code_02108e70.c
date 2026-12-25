@@ -104,20 +104,20 @@ void InitAgPoint(struct AgPointScreen *screen) {
     screen->mBgShowTimer = 0;
     screen->mUnk_184 = 0;
     if (gConsole->mMode == 8) {
-        func_0210350c(0, 0);
-        func_02103540(0, 0);
-        func_0210334c(0, 0);
-        func_021032f0(0, 0);
+        SetLayerRects(0, 0);
+        SetLayerCellLayout(0, 0);
+        SetLayerNceData(0, 0);
+        SetLayerPalette(0, 0);
         return;
     }
     rects = FindConsoleFile(0, "/ag_point.bnbl");
     layout = FindConsoleFile(0, "/ag_point.bncl");
     objBank = FindConsoleFile(0, "/ag_point_obj.nce.bncd");
     palette = FindConsoleFile(0, "/ag_point_obj.NCLR");
-    func_0210350c(0, rects);
-    func_02103540(0, layout);
-    func_0210334c(0, objBank);
-    func_021032f0(0, palette);
+    SetLayerRects(0, rects);
+    SetLayerCellLayout(0, layout);
+    SetLayerNceData(0, objBank);
+    SetLayerPalette(0, palette);
     func_020ecdcc(&screen->mUnk_18, 0, 0x18, 2, 2, screen->mUnk_b8, 0, 0);
     func_020ecdcc(&screen->mTimeDigits, 0, 0x18, 7, 4, screen->mTimeHundredths, 0, 0);
     func_020ecdcc(&screen->mUnk_68, 0, 0x18, 0xd, 4, screen->mUnk_c0, 0, 0);
@@ -130,7 +130,7 @@ void InitAgPoint(struct AgPointScreen *screen) {
     PlaceSlideOut(&screen->mUnk_e4);
     PlaceSlideIn(&screen->mUnk_124);
     PlaceSlideOut(&screen->mUnk_104);
-    func_02102c14(0, 0x2c, 0);
+    SetCellVisible(0, 0x2c, 0);
 }
 
 void AdvanceAgPoint(struct AgPointScreen *screen) {
@@ -182,7 +182,7 @@ void AdvanceAgPointMain(struct AgPointScreen *screen) {
     firstTimer = screen->mUnk_04;
     if (firstTimer > 0 && (screen->mUnk_04 = firstTimer - 1) == 0 && (mode = gConsole->mMode) == 7) {
         if (mode == 7) {
-            func_02102c14(0, 0, 0);
+            SetCellVisible(0, 0, 0);
         }
         StartSlideOut(&screen->mUnk_124);
     }
@@ -197,8 +197,8 @@ void AdvanceAgPointMain(struct AgPointScreen *screen) {
     if (gConsole->mMode != 7) {
         return;
     }
-    func_02102bc0(0, data_02147380, 0);
-    func_02102bc0(0, data_02147370, 1);
+    SetCellListVisible(0, data_02147380, 0);
+    SetCellListVisible(0, data_02147370, 1);
 }
 
 void SetupAgPointOpen(struct AgPointScreen *screen) {
@@ -210,14 +210,14 @@ void SetupAgPointOpen(struct AgPointScreen *screen) {
     }
     screen->mUnk_04 = 0x3c;
     if (gConsole->mMode == 7) {
-        func_02102c14(0, 0, 1);
+        SetCellVisible(0, 0, 1);
     }
     screen->mUnk_08 = 0x4c;
     if (gConsole->mMode != 7) {
         return;
     }
-    func_02102bc0(0, data_02147380, 1);
-    func_02102bc0(0, data_02147370, 0);
+    SetCellListVisible(0, data_02147380, 1);
+    SetCellListVisible(0, data_02147370, 0);
 }
 
 void AdvanceAgPointOpen(struct AgPointScreen *frames) {
@@ -236,5 +236,5 @@ void SetupAgPointClose(struct AgPointScreen *screen) {
     if (gConsole->mMode != 7) {
         return;
     }
-    func_02102c14(0, 0, 0);
+    SetCellVisible(0, 0, 0);
 }

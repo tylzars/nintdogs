@@ -7,48 +7,48 @@ struct HomeScene;
 #include "code_0209b160.h"
 
 struct NumberDisplay;
-struct Unk02104de0;
-struct Unk02105214;
+struct AnalogClockPanel;
+struct ShowerModePanel;
 struct SceneHandlers;
 struct PanelHandlers;
 
-struct Unk02104de0 {
+struct AnalogClockPanel {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct NumberDisplay mUnk_08;
-    /* 30 */ struct NumberDisplay mUnk_30;
+    /* 04 */ s32 mReloadPending;
+    /* 08 */ struct NumberDisplay mMonthNumber;
+    /* 30 */ struct NumberDisplay mDayNumber;
 };
 
-struct Unk02105214 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+struct ShowerModePanel {
+    /* 00 */ s32 mPressedButton;
+    /* 04 */ s32 mSelectedButton;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u16 mUnk_14;
+    /* 0c */ s32 mPressTimer;
+    /* 10 */ s32 mPulsing;
+    /* 14 */ u16 mPulseAngle;
     /* 16 */ u8 pad_16[0x2];
-    /* 18 */ s32 mUnk_18;
+    /* 18 */ s32 mButtonScale;
 };
 
-extern struct PanelHandlers data_02146390;
-extern struct PanelHandlers data_02146370;
-extern u16 data_02146358[];
-extern u16 data_02146364[];
+extern struct PanelHandlers gShowerModePanelHandlers;
+extern struct PanelHandlers gAnalogClockPanelHandlers;
+extern u16 gAnalogClockFaceCells[];
+extern u16 gAnalogClockDateCells[];
 
-void func_021049f0(void);
-void func_02104a9c(void);
-void func_02104aa0(void);
-void func_02104ab8(void);
-void func_02104b50(void);
-void func_02104c88(void);
-void func_02104c8c(struct Unk02104de0 *a0);
-void func_02104de0(struct Unk02104de0 *a0);
-s32 func_02104ec4(void);
-void func_02104ef4(void);
-void func_02104f0c(void);
-void func_02104f10(void);
-void func_02104f28(void);
-void func_02104f2c(struct Unk02105214 *a0);
-void func_0210515c(void);
-void func_02105160(struct Unk02105214 *a0);
-void func_02105214(struct Unk02105214 *a0);
+void AdvanceAnalogClockPanelClose(void);
+void NopSetupAnalogClockPanelClose(void);
+void AdvanceAnalogClockPanelOpen(void);
+void SetupAnalogClockPanelOpen(void);
+void AdvanceAnalogClockPanelMain(void);
+void NopSetupAnalogClockPanelMain(void);
+void AdvanceAnalogClockPanel(struct AnalogClockPanel *panel);
+void InitAnalogClockPanel(struct AnalogClockPanel *panel);
+s32 GetShowerModeButton(void);
+void AdvanceShowerModePanelClose(void);
+void NopSetupShowerModePanelClose(void);
+void AdvanceShowerModePanelOpen(void);
+void NopSetupShowerModePanelOpen(void);
+void AdvanceShowerModePanelMain(struct ShowerModePanel *panel);
+void NopSetupShowerModePanelMain(void);
+void AdvanceShowerModePanel(struct ShowerModePanel *panel);
+void InitShowerModePanel(struct ShowerModePanel *panel);

@@ -67,10 +67,10 @@ void InitDsJudge(struct DsJudgeScreen *screen) {
     layout = FindConsoleFile(0, "/ds_judge.bncl");
     objBank = FindConsoleFile(0, "/ds_judge_obj.nce.bncd");
     palette = FindConsoleFile(0, "/ds_judge_obj.NCLR");
-    func_0210350c(0, rects);
-    func_02103540(0, layout);
-    func_0210334c(0, objBank);
-    func_021032f0(0, palette);
+    SetLayerRects(0, rects);
+    SetLayerCellLayout(0, layout);
+    SetLayerNceData(0, objBank);
+    SetLayerPalette(0, palette);
     func_020ecdcc(&screen->mUnk_08, 0, 0x15, 4, 3, screen->mUnk_174.mUnk_00, 0, 0);
     func_020ecdcc(&screen->mUnk_30, 0, 0x15, 8, 3, values->mUnk_04, 0, 0);
     func_020ecdcc(&screen->mUnk_58, 0, 0x15, 0xc, 3, values->mUnk_08, 0, 0);

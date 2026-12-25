@@ -133,11 +133,11 @@ void InitTitleScene(struct TitleScene *scene) {
             palette = FindConsoleFile(fileGroup, "/ht_title_obj_02.NCLR");
             break;
     }
-    func_0210350c(2, rects);
-    func_02103540(2, cellLayout);
-    func_0210334c(2, objData);
-    func_021034d8(2, labelLayout);
-    func_021032f0(2, palette);
+    SetLayerRects(2, rects);
+    SetLayerCellLayout(2, cellLayout);
+    SetLayerNceData(2, objData);
+    SetLayerLabelLayout(2, labelLayout);
+    SetLayerPalette(2, palette);
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     bgVariant = scene->mVariant;
@@ -159,8 +159,8 @@ void InitTitleScene(struct TitleScene *scene) {
     PlaceSlideIn(&scene->mSlide);
     func_020f9a28();
     gConsole->mFadeEnabled = 0;
-    func_02102c14(2, 0, 1);
-    func_02102c14(2, 1, 1);
+    SetCellVisible(2, 0, 1);
+    SetCellVisible(2, 1, 1);
     func_020ecbf8(0);
 }
 
@@ -199,7 +199,7 @@ void UpdateTitleSceneMain(struct TitleScene *scene) {
             if (scene->mStateFrames >= 0x23) {
                 scene->mState = TITLE_STATE_BLEND;
                 scene->mStateFrames = 0;
-                func_02102c14(2, 1, 0);
+                SetCellVisible(2, 1, 0);
             }
             break;
         case TITLE_STATE_BLEND:
@@ -207,7 +207,7 @@ void UpdateTitleSceneMain(struct TitleScene *scene) {
             if (frames > 0x20) {
                 scene->mState = TITLE_STATE_HOLD;
                 scene->mStateFrames = 0;
-                func_02102c14(2, 0, 0);
+                SetCellVisible(2, 0, 0);
             } else if (frames <= 0x20) {
                 func_020ecbf8((u16) (frames + ((u32) frames >> 0x1f) >> 1));
             }

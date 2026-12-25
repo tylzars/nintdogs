@@ -75,10 +75,10 @@ void InitBestRecordsScene(struct BestRecordsScene *scene) {
     nceData = FindConsoleFile(0x17, "/fs_bestRecords_obj.nce.bncd");
     labelLayout = FindConsoleFile(0x17, "/bestRecords.bnll");
     palette = FindConsoleFile(0x17, "/fs_bestRecords_obj.NCLR");
-    func_0210350c(2, rects);
-    func_02103540(2, cellLayout);
-    func_0210334c(2, nceData);
-    func_021032f0(2, palette);
+    SetLayerRects(2, rects);
+    SetLayerCellLayout(2, cellLayout);
+    SetLayerNceData(2, nceData);
+    SetLayerPalette(2, palette);
     scene->mLabelLayout = labelLayout;
     ResetTextBoxes();
     for (i = 0; i < 4; i++) {
@@ -89,9 +89,9 @@ void InitBestRecordsScene(struct BestRecordsScene *scene) {
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
     LoadConsoleSubBg(0x17, "/fs_bestRecords_bg.NCLR", "/fs_bestRecords_bg.NCGR", "/fs_bestRecords_bg.NSCR",
                      "/fs_option_bg.NSCR");
-    scene->mTargetY = func_0210303c(2, 0x1b) << 0xc;
+    scene->mTargetY = GetCellLayoutY(2, 0x1b) << 0xc;
     for (i = 0; i < 3; i++) {
-        scene->mButtonY[i] = func_0210303c(2, gBestRecordsButtonCellIds[i]) << 0xc;
+        scene->mButtonY[i] = GetCellLayoutY(2, gBestRecordsButtonCellIds[i]) << 0xc;
         scene->mButtonYPerFrame[i] = (scene->mButtonY[i] - scene->mTargetY) / 20;
     }
     for (i = 0; i < 0x14; i++) {

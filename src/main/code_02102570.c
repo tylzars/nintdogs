@@ -9,93 +9,93 @@
 #include "main/code_020fc3f4.h"
 #include "main/code_020fbc5c.h"
 
-struct CellState *func_02102df4(s32 a0, s32 a1, s16 a2, s32 a3) {
-    struct CellState *v1;
+struct CellState *SetCellOffset(s32 layer, s32 cell, s16 x, s32 y) {
+    struct CellState *state;
 
-    v1 = &gConsole->mCellStates[a0][a1];
-    v1->mOffsetX = a2;
-    v1->mOffsetY = a3;
-    return v1;
+    state = &gConsole->mCellStates[layer][cell];
+    state->mOffsetX = x;
+    state->mOffsetY = y;
+    return state;
 }
 
-void func_02102dd4(s32 a0, s32 a1, s32 a2) {
-    gConsole->mCellStates[a0][a1].mPriority = a2;
+void func_02102dd4(s32 layer, s32 cell, s32 value) {
+    gConsole->mCellStates[layer][cell].mPriority = value;
 }
 
-struct ObjRecord *func_02102d24(s32 a0, s32 a1, s32 a2) {
-    struct CellLayer *v1;
-    s32 v2;
-    s32 v3;
-    struct ObjRecord *v4;
-    s32 v5;
-    s32 v6;
+struct ObjRecord *SetCellPalette(s32 layer, s32 cell, s32 palette) {
+    struct CellLayer *record;
+    s32 image;
+    s32 recordCount;
+    struct ObjRecord *attr;
+    s32 i;
+    s32 paletteBits;
 
-    v1 = &gConsole->mLayers[a0];
-    v2 = v1->mCellLayout->mCells[a1].mImage;
-    v3 = GetLayoutEntryRecordCount(v1->mImages, v2);
-    v4 = GetLayoutEntryFirstRecord(gConsole->mLayers[a0].mImages, v2);
-    v5 = 0;
-    if (v3 <= 0) {
-        return v4;
+    record = &gConsole->mLayers[layer];
+    image = record->mCellLayout->mCells[cell].mImage;
+    recordCount = GetLayoutEntryRecordCount(record->mImages, image);
+    attr = GetLayoutEntryFirstRecord(gConsole->mLayers[layer].mImages, image);
+    i = 0;
+    if (recordCount <= 0) {
+        return attr;
     }
-    v6 = a2 & 0xf;
-    v6 <<= 0xc;
+    paletteBits = palette & 0xf;
+    paletteBits <<= 0xc;
     do {
-        v5++;
-        v4->mAttr2 = ComputeCellPaletteAttr(v6, v4);
-        v4++;
-    } while (v5 < v3);
-    return v4;
+        i++;
+        attr->mAttr2 = ComputeCellPaletteAttr(paletteBits, attr);
+        attr++;
+    } while (i < recordCount);
+    return attr;
 }
 
-s32 func_02102cd0(s32 a0, s32 a1) {
-    struct CellLayer *v1;
-    struct ObjRecord *v2;
+s32 GetCellPalette(s32 layer, s32 cell) {
+    struct CellLayer *record;
+    struct ObjRecord *attr;
 
-    v1 = &gConsole->mLayers[a0];
-    v2 = GetLayoutEntryFirstRecord(v1->mImages, v1->mCellLayout->mCells[a1].mImage);
-    return (u32) (v2->mAttr2 << 0x10) >> 0x1c;
+    record = &gConsole->mLayers[layer];
+    attr = GetLayoutEntryFirstRecord(record->mImages, record->mCellLayout->mCells[cell].mImage);
+    return (u32) (attr->mAttr2 << 0x10) >> 0x1c;
 }
 
-void func_02102c34(s32 a0, s32 a1, s32 a2) {
-    s32 v2;
-    s32 v3;
-    struct ObjRecord *v4;
-    s32 v5;
-    struct CellLayer *v1;
+void func_02102c34(s32 layer, s32 cell, s32 bits) {
+    s32 image;
+    s32 recordCount;
+    struct ObjRecord *attr;
+    s32 i;
+    struct CellLayer *record;
 
-    v1 = &gConsole->mLayers[a0];
-    v2 = v1->mCellLayout->mCells[a1].mImage;
-    v3 = GetLayoutEntryRecordCount(v1->mImages, v2);
-    v4 = GetLayoutEntryFirstRecord(v1->mImages, v2);
-    v5 = 0;
-    if (v3 <= 0) {
+    record = &gConsole->mLayers[layer];
+    image = record->mCellLayout->mCells[cell].mImage;
+    recordCount = GetLayoutEntryRecordCount(record->mImages, image);
+    attr = GetLayoutEntryFirstRecord(record->mImages, image);
+    i = 0;
+    if (recordCount <= 0) {
         return;
     }
     do {
-        v4->mUnk_00_10 = a2;
-        v5++;
-        v4++;
-    } while (v5 < v3);
+        attr->mUnk_00_10 = bits;
+        i++;
+        attr++;
+    } while (i < recordCount);
 }
 
-void func_02102c14(s32 a0, s32 a1, s32 a2) {
-    gConsole->mCellStates[a0][a1].mVisible = a2;
+void SetCellVisible(s32 layer, s32 cell, s32 visible) {
+    gConsole->mCellStates[layer][cell].mVisible = visible;
 }
 
-s32 func_02102bc0(s32 a0, u16 *a1, s32 a2) {
-    s32 v1;
-    u16 *v5;
+s32 SetCellListVisible(s32 layer, u16 *cells, s32 visible) {
+    s32 next;
+    u16 *cursor;
 
-    v5 = a1;
-    if (*v5 == 0xffff) {
-        return a0;
+    cursor = cells;
+    if (*cursor == 0xffff) {
+        return layer;
     }
     do {
-        gConsole->mCellStates[a0][*(v5++)].mVisible = a2;
-        v1 = *v5;
-    } while (v1 != 0xffff);
-    return v1;
+        gConsole->mCellStates[layer][*(cursor++)].mVisible = visible;
+        next = *cursor;
+    } while (next != 0xffff);
+    return next;
 }
 
 enum func_02102aec_enum { func_02102aec_enum0 };
@@ -104,63 +104,63 @@ static inline Unk02085d14 *GetCellNceData(Unk02085d14 *const *a0) {
     return *a0;
 }
 
-void func_02102aec(s32 a0, u16 *a1, s32 a2) {
-    u16 *v1;
-    s32 v2;
-    struct CellLayer *v3;
-    s32 v4;
-    s32 v5;
-    struct ObjRecord *v6;
-    s32 v7;
-    enum func_02102aec_enum v8;
+void SetCellListPalette(s32 layer, u16 *cells, s32 palette) {
+    u16 *cursor;
+    s32 paletteBits;
+    struct CellLayer *record;
+    s32 recordCount;
+    s32 image;
+    struct ObjRecord *attr;
+    s32 i;
+    enum func_02102aec_enum cell;
 
-    if (*a1 == 0xffff) {
+    if (*cells == 0xffff) {
         return;
     }
-    v1 = a1;
-    v2 = a2 & 0xf;
-    v2 <<= 0xc;
+    cursor = cells;
+    paletteBits = palette & 0xf;
+    paletteBits <<= 0xc;
     do {
-        v3 = &gConsole->mLayers[a0];
-        v8 = *v1;
-        v5 = v3->mCellLayout->mCells[v8].mImage;
-        v4 = GetLayoutEntryRecordCount(v3->mImages, v5);
-        v6 = GetLayoutEntryFirstRecord(GetCellNceData(&gConsole->mLayers[a0].mImages), v5);
-        for (v7 = 0; v7 < v4; v7++) {
-            v6->mAttr2 = ComputeCellPaletteAttr(v2, v6);
-            v6++;
+        record = &gConsole->mLayers[layer];
+        cell = *cursor;
+        image = record->mCellLayout->mCells[cell].mImage;
+        recordCount = GetLayoutEntryRecordCount(record->mImages, image);
+        attr = GetLayoutEntryFirstRecord(GetCellNceData(&gConsole->mLayers[layer].mImages), image);
+        for (i = 0; i < recordCount; i++) {
+            attr->mAttr2 = ComputeCellPaletteAttr(paletteBits, attr);
+            attr++;
         }
-    } while (*++v1 != 0xffff);
+    } while (*++cursor != 0xffff);
 }
 
-void func_02102a8c(s32 a0, u16 *a1, s16 a2, s16 a3) {
-    struct CellState *v1;
-    u16 *v2;
+void SetCellListOffset(s32 layer, u16 *cells, s16 x, s16 y) {
+    struct CellState *state;
+    u16 *cursor;
 
-    if (*a1 == 0xffff) {
+    if (*cells == 0xffff) {
         return;
     }
-    v2 = a1;
+    cursor = cells;
     do {
-        v1 = &gConsole->mCellStates[a0][*v2];
-        v1->mOffsetX = a2;
-        v1->mOffsetY = a3;
-    } while (*++v2 != 0xffff);
+        state = &gConsole->mCellStates[layer][*cursor];
+        state->mOffsetX = x;
+        state->mOffsetY = y;
+    } while (*++cursor != 0xffff);
 }
 
-void func_02102a1c(s32 a0, u16 *a1, s32 a2, s32 a3) {
-    struct CellState *v1;
-    u16 *v2;
+void SetCellListShift(s32 layer, u16 *cells, s32 x, s32 y) {
+    struct CellState *state;
+    u16 *cursor;
 
-    if (*a1 == 0xffff) {
+    if (*cells == 0xffff) {
         return;
     }
-    v2 = a1;
+    cursor = cells;
     do {
-        v1 = &gConsole->mCellStates[a0][*v2];
-        v1->mShiftX = a2;
-        v1->mShiftY = a3;
-    } while (*++v2 != 0xffff);
+        state = &gConsole->mCellStates[layer][*cursor];
+        state->mShiftX = x;
+        state->mShiftY = y;
+    } while (*++cursor != 0xffff);
 }
 
 static inline s32 FindRectIndexAtPointFrom(RectTable *a0, s32 a1, s32 a2, s32 a3) {
@@ -182,24 +182,24 @@ static inline s32 FindRectIndexAtPointFrom(RectTable *a0, s32 a1, s32 a2, s32 a3
     return -1;
 }
 
-s32 func_021028e4(s32 a0, s32 a1, s32 a2, s32 a3) {
-    s32 v1;
-    s32 v2;
+s32 FindRectAtPointFrom(s32 layer, s32 start, s32 x, s32 y) {
+    s32 isEnabled;
+    s32 rectIndex;
 
-    v1 = 0;
-    switch (a0) {
+    isEnabled = 0;
+    switch (layer) {
         case 0:
         case 1:
-            v1 = gConsole->mMainTouchEnabled;
+            isEnabled = gConsole->mMainTouchEnabled;
             break;
         case 2:
         case 3:
-            v1 = gConsole->mSubTouchEnabled;
+            isEnabled = gConsole->mSubTouchEnabled;
             break;
     }
-    if (v1 != 0) {
-        v2 = FindRectIndexAtPointFrom(gConsole->mLayers[a0].mRects, a1, a2, a3);
-        return v2;
+    if (isEnabled != 0) {
+        rectIndex = FindRectIndexAtPointFrom(gConsole->mLayers[layer].mRects, start, x, y);
+        return rectIndex;
     }
     return -1;
 }
@@ -225,50 +225,50 @@ static inline s32 FindRectIndexAtPoint(RectTable *a0, s32 a1, s32 a2) {
     return -1;
 }
 
-s32 func_021027bc(s32 a0, s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
+s32 FindRectAtPoint(s32 layer, s32 x, s32 y) {
+    s32 isEnabled;
+    s32 rectIndex;
 
-    v1 = 0;
-    switch (a0) {
+    isEnabled = 0;
+    switch (layer) {
         case 0:
         case 1:
-            v1 = gConsole->mMainTouchEnabled;
+            isEnabled = gConsole->mMainTouchEnabled;
             break;
         case 2:
         case 3:
-            v1 = gConsole->mSubTouchEnabled;
+            isEnabled = gConsole->mSubTouchEnabled;
             break;
     }
-    if (v1 != 0) {
-        v2 = FindRectIndexAtPoint(gConsole->mLayers[a0].mRects, a1, a2);
+    if (isEnabled != 0) {
+        rectIndex = FindRectIndexAtPoint(gConsole->mLayers[layer].mRects, x, y);
     } else {
-        v2 = -1;
+        rectIndex = -1;
     }
-    return v2;
+    return rectIndex;
 }
 
-void func_02102770(s32 a0, s32 a1) {
-    struct Console *v1;
+void SetLayerVisible(s32 layer, s32 visible) {
+    struct Console *console;
 
-    v1 = gConsole;
-    SetCellLayoutVisible(v1->mLayers[a0].mCellLayout, v1->mCellStates[a0], a1);
+    console = gConsole;
+    SetCellLayoutVisible(console->mLayers[layer].mCellLayout, console->mCellStates[layer], visible);
 }
 
-void func_02102704(void) {
-    s32 v1;
-    struct CellState *v2;
-    s32 v3;
+void ClearAllCellStates(void) {
+    s32 layer;
+    struct CellState *state;
+    s32 i;
 
-    for (v1 = 0; v1 < 4; v1++) {
-        v2 = &gConsole->mCellStates[0][0] + ((u32) v1 << 7);
-        for (v3 = 0; v3 < 0x80; v3++, v2++) {
-            v2->mVisible = 0;
-            v2->mOffsetX = 0;
-            v2->mOffsetY = 0;
-            v2->mShiftX = 0;
-            v2->mShiftY = 0;
-            v2->mPriority = 0;
+    for (layer = 0; layer < 4; layer++) {
+        state = &gConsole->mCellStates[0][0] + ((u32) layer << 7);
+        for (i = 0; i < 0x80; i++, state++) {
+            state->mVisible = FALSE;
+            state->mOffsetX = 0;
+            state->mOffsetY = 0;
+            state->mShiftX = 0;
+            state->mShiftY = 0;
+            state->mPriority = 0;
         }
     }
 }
@@ -279,7 +279,7 @@ static inline void ClearLayerCellStates(s32 a0) {
 
     v2 = gConsole->mCellStates[a0];
     for (v1 = 0; v1 < 0x80; v1++, v2++) {
-        v2->mVisible = 0;
+        v2->mVisible = FALSE;
         v2->mOffsetX = 0;
         v2->mOffsetY = 0;
         v2->mShiftX = 0;
@@ -288,58 +288,58 @@ static inline void ClearLayerCellStates(s32 a0) {
     }
 }
 
-void func_021026b4(void) {
+void ClearSubCellStates(void) {
     ClearLayerCellStates(2);
 }
 
-void func_02102640(void) {
-    s32 v3;
-    s32 v1;
-    struct CellState *v4;
+void ClearAllCellOffsets(void) {
+    s32 i;
+    s32 layer;
+    struct CellState *state;
 
-    for (v1 = 0; v1 < 4; v1++) {
-        v4 = gConsole->mCellStates[v1];
-        for (v3 = 0; v3 < 0x80; v3++, v4++) {
-            v4->mOffsetX = 0;
-            v4->mOffsetY = 0;
-            v4->mShiftX = 0;
-            v4->mShiftY = 0;
+    for (layer = 0; layer < 4; layer++) {
+        state = gConsole->mCellStates[layer];
+        for (i = 0; i < 0x80; i++, state++) {
+            state->mOffsetX = 0;
+            state->mOffsetY = 0;
+            state->mShiftX = 0;
+            state->mShiftY = 0;
         }
     }
 }
 
-struct CellState *func_02102608(s32 a0, s16 a1) {
-    s32 v1;
-    struct CellState *v2;
+struct CellState *func_02102608(s32 layer, s16 value) {
+    s32 i;
+    struct CellState *state;
 
-    v2 = gConsole->mCellStates[a0];
-    for (v1 = 0; v1 < 0x80; v1++) {
-        v2->mPriority = a1;
-        v2++;
+    state = gConsole->mCellStates[layer];
+    for (i = 0; i < 0x80; i++) {
+        state->mPriority = value;
+        state++;
     }
-    return v2;
+    return state;
 }
 
-void func_02102570(s32 a0, s32 a1, s16 *a2, s16 *a3) {
-    enum { func_02102570_enum } v2;
-    struct LayoutCell *v3;
-    struct CellState *v4;
-    s16 v5;
-    s16 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
+void GetCellPos(s32 layer, s32 cell, s16 *outX, s16 *outY) {
+    enum { func_02102570_enum } record;
+    struct LayoutCell *entries;
+    struct CellState *state;
+    s16 baseX;
+    s16 baseY;
+    s32 x;
+    s32 y;
+    s32 temp;
 
-    v4 = &gConsole->mCellStates[a0][a1];
-    v2 = (s32) &gConsole->mLayers[a0];
-    v9 = a1 * (s32) sizeof(struct LayoutCell);
-    v3 = ((struct CellLayer *) v2)->mCellLayout->mCells;
-    v5 = *(s16 *) &((struct LayoutCell *) ((u8 *) v3 + v9))->mX << 0x14 >> 0x14;
-    v6 = *(s16 *) &((struct LayoutCell *) ((u8 *) v3 + v9))->mY << 0x14 >> 0x14;
-    v7 = v4->mOffsetX + v5;
-    v8 = v4->mOffsetY;
-    v8 += v6;
-    v9 = v4->mShiftY;
-    *a2 = v4->mShiftX + v7;
-    *a3 = v9 + v8;
+    state = &gConsole->mCellStates[layer][cell];
+    record = (s32) &gConsole->mLayers[layer];
+    temp = cell * (s32) sizeof(struct LayoutCell);
+    entries = ((struct CellLayer *) record)->mCellLayout->mCells;
+    baseX = *(s16 *) &((struct LayoutCell *) ((u8 *) entries + temp))->mX << 0x14 >> 0x14;
+    baseY = *(s16 *) &((struct LayoutCell *) ((u8 *) entries + temp))->mY << 0x14 >> 0x14;
+    x = state->mOffsetX + baseX;
+    y = state->mOffsetY;
+    y += baseY;
+    temp = state->mShiftY;
+    *outX = state->mShiftX + x;
+    *outY = temp + y;
 }

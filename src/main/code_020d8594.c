@@ -117,7 +117,7 @@ void func_020db9a8(void) {
     s32 v7;
     struct OamEntry b8;
 
-    if (data_02159e88->mUnk_08 == 0) {
+    if (data_02159e88->mSwapTimer == 0) {
         return;
     }
     for (v1 = 0, v2 = 0; v1 < 0xc0; v1 += 0x40, v2 += 8) {
@@ -129,20 +129,20 @@ void func_020db9a8(void) {
     }
 }
 
-void func_020db7fc(struct Unk02159e88B *a0) {
+void func_020db7fc(struct ScreenSwap *a0) {
     s32 v1;
 
-    v1 = a0->mUnk_06;
+    v1 = a0->mSwapped;
     func_020a5fcc()->mUnk_00.mUnk_26 = v1;
-    a0->mUnk_06 ^= 1;
-    if (a0->mUnk_06 == 0) {
+    a0->mSwapped ^= 1;
+    if (a0->mSwapped == 0) {
         reg_GX_POWCNT |= 0x8000;
         GX_SetBankForSubOBJ(8);
         GX_ResetBankForSubBG();
         GX_SetBankForLCDC(4);
         *(volatile s32 *) 0x4000064 = 0x80360010;
         GX_SetGraphicsMode(1, 0, 1);
-        reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (a0->mUnk_10 << 8);
+        reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (a0->mMainPlaneMask << 8);
         reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
         GXS_SetGraphicsMode(3);
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1000;
@@ -154,7 +154,7 @@ void func_020db7fc(struct Unk02159e88B *a0) {
     GX_SetBankForLCDC(8);
     *(volatile s32 *) 0x4000064 = 0x80370010;
     GX_SetGraphicsMode(1, 0, 1);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (a0->mUnk_10 << 8);
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (a0->mMainPlaneMask << 8);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
     GXS_SetGraphicsMode(3);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x800;
@@ -166,19 +166,19 @@ void func_020db7fc(struct Unk02159e88B *a0) {
 s32 func_020db69c(void) {
     s32 v2;
     s32 v3;
-    struct Unk02159e88B *v4;
+    struct ScreenSwap *v4;
     s32 v6;
     s32 v7;
     struct Unk021555f4 *v8;
 
-    if (data_02159e88->mUnk_08 != 0) {
+    if (data_02159e88->mSwapTimer != 0) {
         func_020db7fc(data_02159e88);
-        v6 = data_02159e88->mUnk_08;
+        v6 = data_02159e88->mSwapTimer;
         if (v6 <= 0) {
             return (s32) &data_02159e88;
         }
-        data_02159e88->mUnk_08 = v6 - 1;
-        v7 = data_02159e88->mUnk_08;
+        data_02159e88->mSwapTimer = v6 - 1;
+        v7 = data_02159e88->mSwapTimer;
         if (v7 != 0) {
             return v7;
         }
@@ -186,12 +186,12 @@ s32 func_020db69c(void) {
         v8->mUnk_00.mUnk_26 ^= 1;
         return (s32) v8;
     }
-    v2 = data_02159e88->mUnk_0a;
+    v2 = data_02159e88->mRestorePending;
     if (v2 == 0) {
         return v2;
     }
     GX_SetBankForSubOBJ(8);
-    v3 = data_02159e88->mUnk_0c;
+    v3 = data_02159e88->mRestoreMode;
     switch (v3) {
         case 1:
             reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1300;
@@ -206,22 +206,22 @@ s32 func_020db69c(void) {
     reg_G2S_DB_BG2CNT &= ~0x40;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0xf00;
     v4 = data_02159e88;
-    v4->mUnk_0a = 0;
+    v4->mRestorePending = 0;
     return (s32) v4;
 }
 
 void func_020db638(s32 a0) {
-    struct Unk02159e88B *v1;
+    struct ScreenSwap *v1;
     struct Unk021555f4 *v2;
 
-    data_02159e88->mUnk_0a = 1;
-    data_02159e88->mUnk_0c = a0;
+    data_02159e88->mRestorePending = 1;
+    data_02159e88->mRestoreMode = a0;
     v1 = data_02159e88;
-    if (v1->mUnk_06 != 1) {
-        v1->mUnk_08 = 1;
+    if (v1->mSwapped != 1) {
+        v1->mSwapTimer = 1;
         return;
     }
-    v1->mUnk_08 = 0;
+    v1->mSwapTimer = 0;
     v2 = func_020a5fcc();
     v2->mUnk_00.mUnk_26 ^= 1;
 }
@@ -229,7 +229,7 @@ void func_020db638(s32 a0) {
 void func_020db600(void) {
     struct Unk021555f4 *v1;
 
-    data_02159e88->mUnk_08 = -1;
+    data_02159e88->mSwapTimer = -1;
     v1 = func_020a5fcc();
     v1->mUnk_00.mUnk_26 ^= 1;
 }
@@ -1068,7 +1068,7 @@ void func_020d9d10(void) {
     }
 }
 
-struct Unk02159e88B *data_02159e88;
+struct ScreenSwap *data_02159e88;
 
 static inline void func_020d9cb4_inline(void) {
     s16 v2;

@@ -60,16 +60,16 @@ void InitScriptNext(struct ScriptNextScreen *screen) {
     layout = FindConsoleFile(9, "/script_next.bncl");
     objBank = FindConsoleFile(9, "/script.nce.bncd");
     palette = FindConsoleFile(9, "/script.NCLR");
-    func_0210350c(0, rects);
-    func_02103540(0, layout);
-    func_0210334c(0, objBank);
-    func_021032f0(0, palette);
+    SetLayerRects(0, rects);
+    SetLayerCellLayout(0, layout);
+    SetLayerNceData(0, objBank);
+    SetLayerPalette(0, palette);
     InitButton(&screen->mNextButton, 2, 0xffff, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
     screen->mNextButton.mReleaseCallback = (void (*)()) ClearScriptNextPressed;
-    func_02102c14(0, 0, 0);
-    func_02102c14(0, 3, 0);
-    func_02102c14(0, 1, 0);
-    func_02102c14(0, 2, 0);
+    SetCellVisible(0, 0, 0);
+    SetCellVisible(0, 3, 0);
+    SetCellVisible(0, 1, 0);
+    SetCellVisible(0, 2, 0);
 }
 
 void NopAdvanceScriptNext(void) {}
@@ -85,7 +85,7 @@ void AdvanceScriptNextMain(struct ScriptNextScreen *screen) {
     if (gConsole->mMainTouchEnabled != 0 && (gTouchState.mFlags & 2) != 0) {
         x = (s16) (s32) gTouchState.mX;
         y = (s16) (s32) gTouchState.mY;
-        if (func_021027bc(0, x, y) == 0 && PressButton(&screen->mNextButton, x, y) != 0) {
+        if (FindRectAtPoint(0, x, y) == 0 && PressButton(&screen->mNextButton, x, y) != 0) {
             screen->mNextPressed = 1;
             func_020f4b3c();
         }
@@ -99,29 +99,29 @@ void AdvanceScriptNextMain(struct ScriptNextScreen *screen) {
     }
     if (screen->mBlinkFrames > 0x32) {
         if (screen->mNextPressed != 0) {
-            func_02102c14(0, 0, 0);
-            func_02102c14(0, 3, 0);
-            func_02102c14(0, 1, 1);
-            func_02102c14(0, 2, 0);
+            SetCellVisible(0, 0, 0);
+            SetCellVisible(0, 3, 0);
+            SetCellVisible(0, 1, 1);
+            SetCellVisible(0, 2, 0);
             return;
         }
-        func_02102c14(0, 0, 1);
-        func_02102c14(0, 3, 0);
-        func_02102c14(0, 1, 0);
-        func_02102c14(0, 2, 0);
+        SetCellVisible(0, 0, 1);
+        SetCellVisible(0, 3, 0);
+        SetCellVisible(0, 1, 0);
+        SetCellVisible(0, 2, 0);
         return;
     }
     if (screen->mNextPressed != 0) {
-        func_02102c14(0, 0, 0);
-        func_02102c14(0, 3, 0);
-        func_02102c14(0, 1, 0);
-        func_02102c14(0, 2, 1);
+        SetCellVisible(0, 0, 0);
+        SetCellVisible(0, 3, 0);
+        SetCellVisible(0, 1, 0);
+        SetCellVisible(0, 2, 1);
         return;
     }
-    func_02102c14(0, 0, 0);
-    func_02102c14(0, 3, 1);
-    func_02102c14(0, 1, 0);
-    func_02102c14(0, 2, 0);
+    SetCellVisible(0, 0, 0);
+    SetCellVisible(0, 3, 1);
+    SetCellVisible(0, 1, 0);
+    SetCellVisible(0, 2, 0);
 }
 
 void NopSetupScriptNextOpen(void) {}
@@ -131,10 +131,10 @@ void AdvanceScriptNextOpen(void) {
 }
 
 void SetupScriptNextClose(void) {
-    func_02102c14(0, 0, 0);
-    func_02102c14(0, 3, 0);
-    func_02102c14(0, 1, 0);
-    func_02102c14(0, 2, 0);
+    SetCellVisible(0, 0, 0);
+    SetCellVisible(0, 3, 0);
+    SetCellVisible(0, 1, 0);
+    SetCellVisible(0, 2, 0);
 }
 
 void AdvanceScriptNextClose(void) {

@@ -13,118 +13,119 @@
 #include "main/code_020fbc5c.h"
 #include "sin_cos_table.h"
 
-void func_0210309c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, u16 a6, s32 a7, s32 a8) {
-    struct Unk02006cb4 *v1;
-    struct Unk0210309cZ *v2;
-    struct CellLayer *v3;
-    struct ObjRecord *v4;
-    struct Unk0206a3dc b0;
-    struct Unk0206a3dc b16;
-    struct Unk0206a3dc b32;
+void SetCellTransform(s32 layer, s32 cell, s32 x, s32 y, s32 scaleX, s32 scaleY, u16 angle, s32 affineIndex,
+                      s32 attrBits) {
+    struct Unk02006cb4 *oam;
+    struct Unk0210309cZ *affine;
+    struct CellLayer *record;
+    struct ObjRecord *attr;
+    struct Unk0206a3dc rotation;
+    struct Unk0206a3dc scale;
+    struct Unk0206a3dc matrix;
 
-    if (a7 < 0) {
+    if (affineIndex < 0) {
         return;
     }
-    if (a7 > 0x1f) {
+    if (affineIndex > 0x1f) {
         return;
     }
-    v1 = 0;
-    switch (a0) {
+    oam = 0;
+    switch (layer) {
         case 0:
         case 1:
-            v1 = gConsole->mMainOamBuffer;
+            oam = gConsole->mMainOamBuffer;
             break;
         case 2:
         case 3:
-            v1 = gConsole->mSubOamBuffer;
+            oam = gConsole->mSubOamBuffer;
             break;
     }
-    v2 = &((struct Unk0210309cY *) v1->mUnk_04)->mUnk_00[a7];
-    MTX_Rot22_(&b0, FX_SinCosTable_[a6 >> 4 << 1], FX_SinCosTable_[(a6 >> 4 << 1) + 1]);
-    func_0206670c(&b16, a4, a5);
-    func_02066724(&b0, &b16, &b32);
-    v3 = &gConsole->mLayers[a0];
-    v4 = GetLayoutEntryFirstRecord(v3->mImages, v3->mCellLayout->mCells[a1].mImage);
-    v4->mAttr01 = (v4->mAttr01 & 0xfe00ff00) | (a3 & 0xff) | (a2 & 0x1ff) << 0x10;
-    v2->mUnk_06 = b32.mUnk_00 >> 4;
-    v2->mUnk_0e = b32.mUnk_04 >> 4;
-    v2->mUnk_16 = b32.mUnk_08 >> 4;
-    v2->mUnk_1e = b32.mUnk_0c >> 4;
-    v4->mAttr01 = (v4->mAttr01 & 0xc1fffcff) | 0x300 | (a7 << 0x19);
-    v4->mUnk_04B = (v4->mUnk_04B & ~0xc00) | (a8 << 0xa);
+    affine = &((struct Unk0210309cY *) oam->mUnk_04)->mUnk_00[affineIndex];
+    MTX_Rot22_(&rotation, FX_SinCosTable_[angle >> 4 << 1], FX_SinCosTable_[(angle >> 4 << 1) + 1]);
+    func_0206670c(&scale, scaleX, scaleY);
+    func_02066724(&rotation, &scale, &matrix);
+    record = &gConsole->mLayers[layer];
+    attr = GetLayoutEntryFirstRecord(record->mImages, record->mCellLayout->mCells[cell].mImage);
+    attr->mAttr01 = (attr->mAttr01 & 0xfe00ff00) | (y & 0xff) | (x & 0x1ff) << 0x10;
+    affine->mUnk_06 = matrix.mUnk_00 >> 4;
+    affine->mUnk_0e = matrix.mUnk_04 >> 4;
+    affine->mUnk_16 = matrix.mUnk_08 >> 4;
+    affine->mUnk_1e = matrix.mUnk_0c >> 4;
+    attr->mAttr01 = (attr->mAttr01 & 0xc1fffcff) | 0x300 | (affineIndex << 0x19);
+    attr->mUnk_04B = (attr->mUnk_04B & ~0xc00) | (attrBits << 0xa);
 }
 
-s32 func_0210306c(s32 a0, s32 a1) {
-    return gConsole->mLayers[a0].mCellLayout->mCells[a1].mX.mPosition;
+s32 GetCellLayoutX(s32 layer, s32 cell) {
+    return gConsole->mLayers[layer].mCellLayout->mCells[cell].mX.mPosition;
 }
 
-s32 func_0210303c(s32 a0, s32 a1) {
-    return gConsole->mLayers[a0].mCellLayout->mCells[a1].mY.mPosition;
+s32 GetCellLayoutY(s32 layer, s32 cell) {
+    return gConsole->mLayers[layer].mCellLayout->mCells[cell].mY.mPosition;
 }
 
-s32 func_02102ff0(s32 a0, s32 a1) {
-    struct CellLayer *v1;
+s32 GetCellWidth(s32 layer, s32 cell) {
+    struct CellLayer *record;
 
-    v1 = &gConsole->mLayers[a0];
-    return ((struct ImageSize *) GetLayoutEntry(v1->mImages, v1->mCellLayout->mCells[a1].mImage))->mWidth;
+    record = &gConsole->mLayers[layer];
+    return ((struct ImageSize *) GetLayoutEntry(record->mImages, record->mCellLayout->mCells[cell].mImage))->mWidth;
 }
 
-s32 func_02102fa4(s32 a0, s32 a1) {
-    struct CellLayer *v1;
+s32 GetCellHeight(s32 layer, s32 cell) {
+    struct CellLayer *record;
 
-    v1 = &gConsole->mLayers[a0];
-    return ((struct ImageSize *) GetLayoutEntry(v1->mImages, v1->mCellLayout->mCells[a1].mImage))->mHeight;
+    record = &gConsole->mLayers[layer];
+    return ((struct ImageSize *) GetLayoutEntry(record->mImages, record->mCellLayout->mCells[cell].mImage))->mHeight;
 }
 
-s32 func_02102f08(struct CellLayer *a0) {
-    struct CellLayout *v1;
-    s32 v2;
-    s32 v3;
-    s32 v7;
-    struct LayoutCell *v8;
-    s32 v5;
-    s32 v4;
-    u16 v6;
-    s32 b0[128];
+s32 CountCellImages(struct CellLayer *layerData) {
+    struct CellLayout *cellLayout;
+    s32 i;
+    s32 j;
+    s32 cellCount;
+    struct LayoutCell *entry;
+    s32 image;
+    s32 isNew;
+    u16 imageCount;
+    s32 images[128];
 
-    v1 = a0->mCellLayout;
-    v7 = v1->mCount;
-    v6 = 0;
-    v8 = v1->mCells;
-    for (v2 = 0; v2 < v7; v2++, v8++) {
-        v4 = 1;
-        v5 = v8->mImage;
-        for (v3 = 0; v3 < v6; v3++) {
-            if (v5 == b0[v3]) {
-                v4 = 0;
+    cellLayout = layerData->mCellLayout;
+    cellCount = cellLayout->mCount;
+    imageCount = 0;
+    entry = cellLayout->mCells;
+    for (i = 0; i < cellCount; i++, entry++) {
+        isNew = TRUE;
+        image = entry->mImage;
+        for (j = 0; j < imageCount; j++) {
+            if (image == images[j]) {
+                isNew = FALSE;
                 break;
             }
         }
-        if (v4) {
-            b0[v6] = v5;
-            v6++;
+        if (isNew) {
+            images[imageCount] = image;
+            imageCount++;
         }
     }
-    return v6;
+    return imageCount;
 }
 
-s32 func_02102ecc(s32 a0, s32 a1, s32 a2, s32 a3) {
-    struct CellState *v1;
+s32 SetCellShift(s32 layer, s32 cell, s32 x, s32 y) {
+    struct CellState *state;
 
-    v1 = &gConsole->mCellStates[a0][a1];
-    v1->mShiftX = a2;
-    v1->mShiftY = a3;
-    return (s32) v1;
+    state = &gConsole->mCellStates[layer][cell];
+    state->mShiftX = x;
+    state->mShiftY = y;
+    return (s32) state;
 }
 
-s32 func_02102eac(s32 a0, s32 a1) {
-    return gConsole->mCellStates[a0][a1].mShiftY;
+s32 GetCellShiftY(s32 layer, s32 cell) {
+    return gConsole->mCellStates[layer][cell].mShiftY;
 }
 
-void func_02102e30(s32 a0, u16 a1, s32 a2, s32 a3) {
-    struct LayoutCell *v1;
+void SetCellLayoutPos(s32 layer, u16 cell, s32 x, s32 y) {
+    struct LayoutCell *entries;
 
-    v1 = gConsole->mLayers[a0].mCellLayout->mCells;
-    v1[a1].mX.mPosition = (s16) a2;
-    v1[a1].mY.mPosition = (s16) a3;
+    entries = gConsole->mLayers[layer].mCellLayout->mCells;
+    entries[cell].mX.mPosition = (s16) x;
+    entries[cell].mY.mPosition = (s16) y;
 }

@@ -86,7 +86,7 @@ void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
             } else if (scene->mIsCanceled != 0) {
                 buttonCell = 5;
             }
-            func_02102c14(2, buttonCell, 0);
+            SetCellVisible(2, buttonCell, 0);
             return;
         case 2:
             scene->mStateFrames++;
@@ -165,7 +165,7 @@ void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
                     pressedCell = scene->mSingleItem == 0   ? scene->mIsCanceled == 0 ? 9 : 0xc
                                   : scene->mIsCanceled == 0 ? 2
                                                             : 5;
-                    func_02102c14(2, pressedCell, 0);
+                    SetCellVisible(2, pressedCell, 0);
                     scene->mState = 0;
                     return;
             }
@@ -188,23 +188,23 @@ void SetupShopDetailSceneEnter(struct ShopDetailScene *scene) {
             return;
         case 0x17:
             func_02003db4(0xa);
-            func_02102080(0x14, scene->mTouchX, scene->mTouchY);
+            RequestCircleGrowWipe(0x14, scene->mTouchX, scene->mTouchY);
             return;
         case 0x1b:
-            func_02102080(0x14, scene->mTouchX, scene->mTouchY);
+            RequestCircleGrowWipe(0x14, scene->mTouchX, scene->mTouchY);
             return;
     }
 }
 
 void UpdateShopDetailSceneEnter(void) {
-    if (func_02101ff4() == 0) {
+    if (IsCircleWipeDone() == 0) {
         return;
     }
     if (func_020039e4() == 0) {
         return;
     }
     FinishConsoleSceneEnter();
-    func_02101fd8();
+    RequestCircleWipeEnd();
 }
 
 void SetupShopDetailSceneLeave(void) {

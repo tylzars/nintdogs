@@ -65,20 +65,20 @@ void InitCountNumberPanel(struct CountNumberPanel *countNumber) {
     cellLayout = FindConsoleFile(0, "/count_number.bncl");
     nceData = FindConsoleFile(0, "/count_number.nce.bncd");
     paletteData = FindConsoleFile(0, "/count_number.NCLR");
-    func_0210350c(0, 0);
-    func_02103540(0, cellLayout);
-    func_0210334c(0, nceData);
-    func_021032f0(0, paletteData);
+    SetLayerRects(0, 0);
+    SetLayerCellLayout(0, cellLayout);
+    SetLayerNceData(0, nceData);
+    SetLayerPalette(0, paletteData);
     isThree = (countNumber->mShownNumber == COUNT_NUMBER_THREE);
-    func_02102c14(0, 2, isThree);
+    SetCellVisible(0, 2, isThree);
     isTwo = (countNumber->mShownNumber == COUNT_NUMBER_TWO);
-    func_02102c14(0, 1, isTwo);
+    SetCellVisible(0, 1, isTwo);
     state = countNumber->mShownNumber;
     isOne = (state == COUNT_NUMBER_ONE);
-    func_02102c14(0, 0, isOne);
+    SetCellVisible(0, 0, isOne);
     isZero = (countNumber->mShownNumber == COUNT_NUMBER_ZERO);
-    func_02102c14(0, 3, isZero);
-    func_02102c14(0, 4, 0);
+    SetCellVisible(0, 3, isZero);
+    SetCellVisible(0, 4, 0);
 }
 
 void NopAdvanceCountNumberPanel(void) {}
@@ -134,15 +134,15 @@ void AdvanceCountNumberPanelMain(struct CountNumberPanel *countNumber) {
             break;
     }
     isThree = (countNumber->mShownNumber == COUNT_NUMBER_THREE);
-    func_02102c14(0, 2, isThree);
+    SetCellVisible(0, 2, isThree);
     isTwo = (countNumber->mShownNumber == COUNT_NUMBER_TWO);
-    func_02102c14(0, 1, isTwo);
+    SetCellVisible(0, 1, isTwo);
     state = countNumber->mShownNumber;
     isOne = (state == COUNT_NUMBER_ONE);
-    func_02102c14(0, 0, isOne);
+    SetCellVisible(0, 0, isOne);
     isZero = (countNumber->mShownNumber == COUNT_NUMBER_ZERO);
-    func_02102c14(0, 3, isZero);
-    func_02102c14(0, 4, 0);
+    SetCellVisible(0, 3, isZero);
+    SetCellVisible(0, 4, 0);
     if (countNumber->mShownNumber != COUNT_NUMBER_END) {
         return;
     }
@@ -183,13 +183,13 @@ void AdvanceCountNumberPanelClose(struct CountNumberPanel *countState) {
     if (countState->mShownNumber != COUNT_NUMBER_THREE) {
         isThree = 0;
     }
-    func_02102c14(0, 2, isThree);
+    SetCellVisible(0, 2, isThree);
     isTwo = (countState->mShownNumber == COUNT_NUMBER_TWO);
-    func_02102c14(0, 1, isTwo);
+    SetCellVisible(0, 1, isTwo);
     state = countState->mShownNumber;
     isOne = (state == COUNT_NUMBER_ONE);
-    func_02102c14(0, 0, isOne);
+    SetCellVisible(0, 0, isOne);
     isZero = (countState->mShownNumber == COUNT_NUMBER_ZERO);
-    func_02102c14(0, 3, isZero);
-    func_02102c14(0, 4, 0);
+    SetCellVisible(0, 3, isZero);
+    SetCellVisible(0, 4, 0);
 }

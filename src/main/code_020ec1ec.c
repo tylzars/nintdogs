@@ -48,8 +48,8 @@ void func_020ecdcc(struct NumberDisplay *a0, s32 a1, s32 a2, u16 a3, u16 a4, s32
     v1 = a2;
     a0->mHideLeadingZeros = a6;
     for (v2 = 0; v2 < 0xa; v2++) {
-        a0->mDigitCells[v2] = func_02103268(a1, (u16) v1);
-        func_02102c14(a1, (u16) (u32) v1, 0);
+        a0->mDigitCells[v2] = GetCellImage(a1, (u16) v1);
+        SetCellVisible(a1, (u16) (u32) v1, 0);
         v1++;
     }
     func_020ecc78(a0, a5);
@@ -82,8 +82,8 @@ void func_020ecc78(struct NumberDisplay *a0, u32 a1) {
                 v7 = 0;
                 v2 -= a0->mHiddenDigitShift;
             }
-            func_02103240(a0->mLayer, (u16) (a0->mFirstEntry + v3), a0->mDigitCells[v8]);
-            func_02102c14(a0->mLayer, (u16) (a0->mFirstEntry + v3), v7);
+            SetCellImage(a0->mLayer, (u16) (a0->mFirstEntry + v3), a0->mDigitCells[v8]);
+            SetCellVisible(a0->mLayer, (u16) (a0->mFirstEntry + v3), v7);
             v4 *= 0xa;
             v3++;
             v1 = a0->mDigitCount;
@@ -98,7 +98,7 @@ void func_020ecc78(struct NumberDisplay *a0, u32 a1) {
         return;
     }
     do {
-        func_02102df4(a0->mLayer, (u16) (a0->mFirstEntry + v10), v2, 0);
+        SetCellOffset(a0->mLayer, (u16) (a0->mFirstEntry + v10), v2, 0);
         v12 = a0->mDigitCount;
         v10++;
     } while (v10 < v12);

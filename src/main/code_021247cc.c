@@ -71,7 +71,7 @@ void UpdateBestRecordsRankCells(struct BestRecordsSceneView *scene) {
     cells = gBestRecordsRankCellIds;
     for (hideRow = 0; hideRow < 4; hideRow++) {
         for (i = 0; i < 3; i++) {
-            func_02102c14(2, cells->mIds[i], 0);
+            SetCellVisible(2, cells->mIds[i], 0);
         }
         cells++;
     }
@@ -83,7 +83,7 @@ void UpdateBestRecordsRankCells(struct BestRecordsSceneView *scene) {
     for (row = 0; row < 4; row++) {
         place = func_020cd92c(scene->mKind, *recordNumber)->mPlace;
         if (place >= 1 && place <= 3) {
-            func_02102c14(2, rowCells->mIds[place - 1], TRUE);
+            SetCellVisible(2, rowCells->mIds[place - 1], TRUE);
         }
         recordNumber++;
         rowCells++;
@@ -98,25 +98,25 @@ void UpdateBestRecordsCells(void *work) {
     scene = work;
     cellId = gBestRecordsButtonCellIds;
     for (i = 0; i < 3; i++) {
-        func_02102ecc(2, *cellId, (s16) (scene->mButtonShifts[i].mUnk_00 >> 12),
-                      (s16) (scene->mButtonShifts[i].mUnk_04 >> 12));
+        SetCellShift(2, *cellId, (s16) (scene->mButtonShifts[i].mUnk_00 >> 12),
+                     (s16) (scene->mButtonShifts[i].mUnk_04 >> 12));
         cellId++;
     }
     cellId = gBestRecordsCellIds;
     for (i = 0; i < 0x14; i++) {
         if ((u32) (scene->mState - BEST_RECORDS_STATE_OPEN_OBJ) <= 2) {
-            func_02102c14(2, *cellId, TRUE);
+            SetCellVisible(2, *cellId, TRUE);
         } else {
-            func_02102c14(2, *cellId, FALSE);
+            SetCellVisible(2, *cellId, FALSE);
         }
         cellId++;
     }
     cellId = gBestRecordsIconCellIds;
     for (i = 0; i < 4; i++) {
         if ((u32) (scene->mState - BEST_RECORDS_STATE_OPEN_OBJ) <= 2 && scene->mRowHasRecord[i] != 0) {
-            func_02102c14(2, *cellId, TRUE);
+            SetCellVisible(2, *cellId, TRUE);
         } else {
-            func_02102c14(2, *cellId, FALSE);
+            SetCellVisible(2, *cellId, FALSE);
         }
         cellId++;
     }

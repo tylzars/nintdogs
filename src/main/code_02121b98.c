@@ -47,7 +47,7 @@ void UpdateDogInfoSceneMain(struct DogInfoScene *scene) {
             }
             touchY = gTouchState.mY;
             touchX = gTouchState.mX;
-            rectId = func_021027bc(2, touchX, touchY);
+            rectId = FindRectAtPoint(2, touchX, touchY);
             if ((gTouchState.mFlags & 2) == 0) {
                 return;
             }

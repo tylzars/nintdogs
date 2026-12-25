@@ -4,12 +4,13 @@
 
 struct CellLayer;
 
-void func_02102e30(s32 a0, u16 a1, s32 a2, s32 a3);
-s32 func_02102eac(s32 a0, s32 a1);
-s32 func_02102ecc(s32 a0, s32 a1, s32 a2, s32 a3);
-s32 func_02102f08(struct CellLayer *a0);
-s32 func_02102fa4(s32 a0, s32 a1);
-s32 func_02102ff0(s32 a0, s32 a1);
-s32 func_0210303c(s32 a0, s32 a1);
-s32 func_0210306c(s32 a0, s32 a1);
-void func_0210309c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, u16 a6, s32 a7, s32 a8);
+void SetCellLayoutPos(s32 layer, u16 cell, s32 x, s32 y);
+s32 GetCellShiftY(s32 layer, s32 cell);
+s32 SetCellShift(s32 layer, s32 cell, s32 x, s32 y);
+s32 CountCellImages(struct CellLayer *layerData);
+s32 GetCellHeight(s32 layer, s32 cell);
+s32 GetCellWidth(s32 layer, s32 cell);
+s32 GetCellLayoutY(s32 layer, s32 cell);
+s32 GetCellLayoutX(s32 layer, s32 cell);
+void SetCellTransform(s32 layer, s32 cell, s32 x, s32 y, s32 scaleX, s32 scaleY, u16 angle, s32 affineIndex,
+                      s32 attrBits);

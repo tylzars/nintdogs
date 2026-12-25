@@ -65,10 +65,10 @@ static inline void ShowDogColorSelectDogs(void) {
         if (dog != NULL) {
             icon = func_020449ac(func_020276f8(dog));
             cell = cells.mUnk_00[dogIndex];
-            QueueCellImageUpload(2, cell, func_02102cd0(2, cell), icon->mUnk_88, icon->mUnk_8c, icon->mUnk_90, 1, 1);
+            QueueCellImageUpload(2, cell, GetCellPalette(2, cell), icon->mUnk_88, icon->mUnk_8c, icon->mUnk_90, 1, 1);
             isFirstShown = func_020280f0(dog) == 0 ? 1 : 0;
-            func_02102c14(2, (u16) firstCell, isFirstShown);
-            func_02102c14(2, (u16) secondCell, isFirstShown == 0 ? 1 : 0);
+            SetCellVisible(2, (u16) firstCell, isFirstShown);
+            SetCellVisible(2, (u16) secondCell, isFirstShown == 0 ? 1 : 0);
         }
     }
 }
@@ -94,11 +94,11 @@ void InitDogColorSelectScene(struct DogColorSelectScene *scene) {
     nceData = FindConsoleFile(0x2a, "/ht_shop_obj_00.nce.bncd");
     palette = FindConsoleFile(0x2a, "/ht_shop_obj_00.NCLR");
     labelLayout = FindConsoleFile(0x2a, "/ht_shopDogColorSelect_00.bnll");
-    func_0210350c(2, rects);
-    func_02103540(2, cellLayout);
-    func_0210334c(2, nceData);
-    func_021032f0(2, palette);
-    func_021034d8(2, labelLayout);
+    SetLayerRects(2, rects);
+    SetLayerCellLayout(2, cellLayout);
+    SetLayerNceData(2, nceData);
+    SetLayerPalette(2, palette);
+    SetLayerLabelLayout(2, labelLayout);
     LoadConsoleSubBg(0x2a, "/ht_shopDogColorSelect_bg_00.NCLR", "/ht_shopDogColorSelect_bg_00.NCGR", "",
                      "/ht_shopDogColorSelect_bg_00.NSCR");
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
@@ -118,10 +118,10 @@ void InitDogColorSelectScene(struct DogColorSelectScene *scene) {
     PrintTextBox(0, labelLayout, 1, 1, CopyConsoleMessage(2, 1, item->mMessageId, 1));
     PrintTextBox(0, labelLayout, 2, 2, CopyConsoleMessage(2, 1, 0x238e, 0));
     ShowDogColorSelectDogs();
-    func_02102c14(2, 6, 0);
-    func_02102c14(2, 7, 0);
-    func_02102c14(2, 8, 0);
-    func_02102c14(2, 0x12, 0);
+    SetCellVisible(2, 6, 0);
+    SetCellVisible(2, 7, 0);
+    SetCellVisible(2, 8, 0);
+    SetCellVisible(2, 0x12, 0);
     func_020a5bf0();
     func_020d2c38();
     ResetKeepButtons();
@@ -162,7 +162,7 @@ void UpdateDogColorSelectSceneMain(struct DogColorSelectScene *scene) {
             }
             touchY = gTouchState.mY;
             touchX = gTouchState.mX;
-            rect = func_021027bc(2, touchX, touchY);
+            rect = FindRectAtPoint(2, touchX, touchY);
             if ((gTouchState.mFlags & 2) == 0) {
                 return;
             }
@@ -190,13 +190,13 @@ void UpdateDogColorSelectSceneMain(struct DogColorSelectScene *scene) {
             scene->mStateFrames = 0;
             scene->mState = 1;
             func_0208ff8c(3);
-            func_02102c14(2, 0x12, 1);
-            func_02102c14(2, (u16) (*dogIndex + 3), 0);
-            func_02102c14(2, (u16) (*dogIndex + 6), 1);
-            func_02102df4(2, 0x12, gDogColorSelectPressCellX[*dogIndex], 0);
-            func_02102df4(2, (u16) (*dogIndex + 9), 2, 2);
-            func_02102df4(2, (u16) ((*dogIndex << 1) + 0xc), 2, 2);
-            func_02102df4(2, (u16) ((*dogIndex << 1) + 0xd), 2, 2);
+            SetCellVisible(2, 0x12, 1);
+            SetCellVisible(2, (u16) (*dogIndex + 3), 0);
+            SetCellVisible(2, (u16) (*dogIndex + 6), 1);
+            SetCellOffset(2, 0x12, gDogColorSelectPressCellX[*dogIndex], 0);
+            SetCellOffset(2, (u16) (*dogIndex + 9), 2, 2);
+            SetCellOffset(2, (u16) ((*dogIndex << 1) + 0xc), 2, 2);
+            SetCellOffset(2, (u16) ((*dogIndex << 1) + 0xd), 2, 2);
             scene->mTouchX = touchX;
             scene->mTouchY = touchY;
             SetKeepTouchEnabled(0);
@@ -208,12 +208,12 @@ void UpdateDogColorSelectSceneMain(struct DogColorSelectScene *scene) {
             }
             scene->mStateFrames = 0;
             scene->mState = 2;
-            func_02102c14(2, 0x12, 0);
-            func_02102c14(2, (u16) (*dogIndex + 3), 1);
-            func_02102c14(2, (u16) (*dogIndex + 6), 0);
-            func_02102df4(2, (u16) (*dogIndex + 9), 0, 0);
-            func_02102df4(2, (u16) ((*dogIndex << 1) + 0xc), 0, 0);
-            func_02102df4(2, (u16) ((*dogIndex << 1) + 0xd), 0, 0);
+            SetCellVisible(2, 0x12, 0);
+            SetCellVisible(2, (u16) (*dogIndex + 3), 1);
+            SetCellVisible(2, (u16) (*dogIndex + 6), 0);
+            SetCellOffset(2, (u16) (*dogIndex + 9), 0, 0);
+            SetCellOffset(2, (u16) ((*dogIndex << 1) + 0xc), 0, 0);
+            SetCellOffset(2, (u16) ((*dogIndex << 1) + 0xd), 0, 0);
             return;
         case 2:
             scene->mStateFrames++;
@@ -261,23 +261,23 @@ void SetupDogColorSelectSceneEnter(struct DogColorSelectScene *scene) {
             return;
         case 0x17:
             func_02003db4(0xa);
-            func_02102080(0x14, scene->mTouchX, scene->mTouchY);
+            RequestCircleGrowWipe(0x14, scene->mTouchX, scene->mTouchY);
             return;
         case 0x19:
-            func_02102030(0x14, scene->mTouchX, scene->mTouchY);
+            RequestCircleShrinkWipe(0x14, scene->mTouchX, scene->mTouchY);
             return;
     }
 }
 
 void UpdateDogColorSelectSceneEnter(void) {
-    if (func_02101ff4() == 0) {
+    if (IsCircleWipeDone() == 0) {
         return;
     }
     if (func_020039e4() == 0) {
         return;
     }
     FinishConsoleSceneEnter();
-    func_02101fd8();
+    RequestCircleWipeEnd();
 }
 
 void SetupDogColorSelectSceneLeave(void) {
@@ -362,7 +362,7 @@ struct ObjRecord *DrawShopRow(s32 slot, s32 itemIndex) {
         ownedText.mUnk_06 = 0;
         ownedText.mUnk_02 = tens % 0xa + 0x30;
         ownedText.mUnk_04 = ownedCount % 0xa + 0x30;
-        PrintTextBoxFixedPitch(0, func_02103290(2), nameCell, ownedLabel, &ownedText, 7);
+        PrintTextBoxFixedPitch(0, GetLayerLabelLayout(2), nameCell, ownedLabel, &ownedText, 7);
     }
     rowKind = params->mUnk_00;
     if (rowKind == 3) {
@@ -370,7 +370,7 @@ struct ObjRecord *DrawShopRow(s32 slot, s32 itemIndex) {
     }
     if (rowKind == 4) {
         return QueueCellImageUpload(
-            2, dogIconCell, func_02102cd0(2, dogIconCell), sceneData->mDogIcons[itemIndex].mCellLayout,
+            2, dogIconCell, GetCellPalette(2, dogIconCell), sceneData->mDogIcons[itemIndex].mCellLayout,
             sceneData->mDogIcons[itemIndex].mNceData, sceneData->mDogIcons[itemIndex].mPalette, 1, 1);
     }
     group = item->mCategory;

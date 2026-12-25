@@ -45,11 +45,11 @@
 #include "main/code_02108e70.h"
 #include "main/code_02109614.h"
 
-struct PanelHandlers *gPanels[14] = {&gEmptyPanelHandlers,    &gCountNumberPanelHandlers, &gDcPointPanelHandlers,
-                                     &gCountTxtPanelHandlers, &gCountTextFuncs,           &gDcEndPanelHandlers,
-                                     &data_02146370,          &gDigitalClockFuncs,        &data_02146390,
-                                     &gDsPointHandlers,       &gDsJudgeHandlers,          &gAgCountHandlers,
-                                     &gAgPointHandlers,       &gScriptNextHandlers};
+struct PanelHandlers *gPanels[14] = {&gEmptyPanelHandlers,       &gCountNumberPanelHandlers, &gDcPointPanelHandlers,
+                                     &gCountTxtPanelHandlers,    &gCountTextFuncs,           &gDcEndPanelHandlers,
+                                     &gAnalogClockPanelHandlers, &gDigitalClockFuncs,        &gShowerModePanelHandlers,
+                                     &gDsPointHandlers,          &gDsJudgeHandlers,          &gAgCountHandlers,
+                                     &gAgPointHandlers,          &gScriptNextHandlers};
 
 struct PanelState *gPanel;
 

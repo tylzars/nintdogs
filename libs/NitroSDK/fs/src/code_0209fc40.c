@@ -52,26 +52,26 @@ void UpdateScrollListSettle(struct ScrollList *list) {
     s32 slot;
     s32 cellIndex;
 
-    func_02102c14(2, (u16) list->mBarLayout.mFirstCell, 1);
-    func_02102c14(2, (u16) (list->mBarLayout.mFirstCell + 3), 1);
-    func_02102c14(2, (u16) (list->mBarLayout.mFirstCell + 2), 0);
-    func_02102c14(2, (u16) (list->mBarLayout.mFirstCell + 5), 0);
+    SetCellVisible(2, (u16) list->mBarLayout.mFirstCell, 1);
+    SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 3), 1);
+    SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 2), 0);
+    SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 5), 0);
     goal = list->mScrollGoal;
     if (goal == 0) {
-        func_02102c14(2, (u16) (list->mBarLayout.mFirstCell + 3), 0);
-        func_02102c14(2, (u16) (list->mBarLayout.mFirstCell + 5), 1);
+        SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 3), 0);
+        SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 5), 1);
     } else if (goal == list->mItemCount - list->mSlotCount + 2) {
-        func_02102c14(2, (u16) list->mBarLayout.mFirstCell, 0);
-        func_02102c14(2, (u16) (list->mBarLayout.mFirstCell + 2), 1);
+        SetCellVisible(2, (u16) list->mBarLayout.mFirstCell, 0);
+        SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 2), 1);
     }
     scroll = list->mScroll;
     range = list->mItemCount - list->mSlotCount + 2;
     firstCell = list->mBarLayout.mFirstCell;
     knobCell = (u16) (firstCell + 7);
     knobY = list->mBarLayout.mKnobMinY * (range - scroll) / range + list->mBarLayout.mKnobMaxY * scroll / range;
-    shiftY = knobY - func_0210303c(2, knobCell);
-    func_02102ecc(2, knobCell, 0, shiftY);
-    func_02102ecc(2, (u16) (firstCell + 8), 0, shiftY);
+    shiftY = knobY - GetCellLayoutY(2, knobCell);
+    SetCellShift(2, knobCell, 0, shiftY);
+    SetCellShift(2, (u16) (firstCell + 8), 0, shiftY);
     shift = list->mShiftY;
     if (shift > 5) {
         list->mShiftY = shift - 5;
@@ -87,7 +87,7 @@ void UpdateScrollListSettle(struct ScrollList *list) {
     }
     do {
         for (cellIndex = 0; cellIndex < list->mRowCellCount; cellIndex++) {
-            func_02102ecc(2, (u16) (slot + list->mRowCells[cellIndex]), 0, list->mShiftY);
+            SetCellShift(2, (u16) (slot + list->mRowCells[cellIndex]), 0, list->mShiftY);
         }
         slot++;
     } while (slot < list->mSlotCount);
@@ -138,42 +138,42 @@ void InitScrollList(struct ScrollList *list, void (*drawRow)(s32, s32), struct S
     range = list->mItemCount - list->mSlotCount + 2;
     knobCell = (u16) (firstCell + 7);
     knobY = list->mBarLayout.mKnobMinY * (range - top) / range + list->mBarLayout.mKnobMaxY * top / range;
-    shiftY = knobY - func_0210303c(2, knobCell);
-    func_02102ecc(2, knobCell, 0, shiftY);
-    func_02102ecc(2, (u16) (firstCell + 8), 0, shiftY);
+    shiftY = knobY - GetCellLayoutY(2, knobCell);
+    SetCellShift(2, knobCell, 0, shiftY);
+    SetCellShift(2, (u16) (firstCell + 8), 0, shiftY);
     for (slot = 0; slot < list->mSlotCount; slot++) {
         itemIndex = list->mScroll - 1 + slot;
         if (itemIndex >= 0 && itemIndex < list->mItemCount) {
             list->mDrawRowCallback(slot, itemIndex);
         }
     }
-    func_02102c14(2, (u16) (list->mBarLayout.mFirstCell + 1), 0);
-    func_02102c14(2, (u16) (list->mBarLayout.mFirstCell + 2), 0);
-    func_02102c14(2, (u16) (list->mBarLayout.mFirstCell + 4), 0);
-    func_02102c14(2, (u16) (list->mBarLayout.mFirstCell + 5), 0);
-    func_02102c14(2, (u16) (list->mBarLayout.mFirstCell + 8), 0);
-    func_02102c14(2, (u16) list->mBarLayout.mFirstCell, 1);
-    func_02102c14(2, (u16) (list->mBarLayout.mFirstCell + 3), 1);
-    func_02102c14(2, (u16) (list->mBarLayout.mFirstCell + 2), 0);
-    func_02102c14(2, (u16) (list->mBarLayout.mFirstCell + 5), 0);
+    SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 1), 0);
+    SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 2), 0);
+    SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 4), 0);
+    SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 5), 0);
+    SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 8), 0);
+    SetCellVisible(2, (u16) list->mBarLayout.mFirstCell, 1);
+    SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 3), 1);
+    SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 2), 0);
+    SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 5), 0);
     goal = list->mScrollGoal;
     if (goal == 0) {
-        func_02102c14(2, (u16) (list->mBarLayout.mFirstCell + 3), 0);
-        func_02102c14(2, (u16) (list->mBarLayout.mFirstCell + 5), 1);
+        SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 3), 0);
+        SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 5), 1);
     } else if (goal == list->mItemCount - list->mSlotCount + 2) {
-        func_02102c14(2, (u16) list->mBarLayout.mFirstCell, 0);
-        func_02102c14(2, (u16) (list->mBarLayout.mFirstCell + 2), 1);
+        SetCellVisible(2, (u16) list->mBarLayout.mFirstCell, 0);
+        SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 2), 1);
     }
     if (list->mItemCount <= list->mSlotCount - 2) {
         list->mState = SCROLL_LIST_STATE_FIXED;
-        func_02102c14(2, (u16) (list->mBarLayout.mFirstCell + 2), 1);
-        func_02102c14(2, (u16) (list->mBarLayout.mFirstCell + 5), 1);
-        func_02102c14(2, (u16) list->mBarLayout.mFirstCell, 0);
-        func_02102c14(2, (u16) (list->mBarLayout.mFirstCell + 3), 0);
-        func_02102c14(2, (u16) (list->mBarLayout.mFirstCell + 7), 0);
+        SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 2), 1);
+        SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 5), 1);
+        SetCellVisible(2, (u16) list->mBarLayout.mFirstCell, 0);
+        SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 3), 0);
+        SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 7), 0);
         for (hiddenSlot = list->mItemCount + 1; hiddenSlot < list->mSlotCount; hiddenSlot++) {
             for (cellIndex = 0; cellIndex < list->mRowCellCount; cellIndex++) {
-                func_02102c14(2, (u16) (hiddenSlot + list->mRowCells[cellIndex]), 0);
+                SetCellVisible(2, (u16) (hiddenSlot + list->mRowCells[cellIndex]), 0);
             }
         }
     } else {
@@ -245,14 +245,14 @@ void SetScrollListItemCount(struct ScrollList *list, s32 itemCount) {
         for (cellIndex = 0; cellIndex < list->mRowCellCount; cellIndex++) {
             cell = list->mRowCells[cellIndex];
             slotCount = list->mSlotCount;
-            firstY = func_0210303c(2, cell);
+            firstY = GetCellLayoutY(2, cell);
             for (slot = 0; slot < slotCount - 1; slot++) {
-                x = func_0210306c(2, (u16) (cell + slot));
-                func_02102e30(2, cell + slot, x, func_0210303c(2, (u16) (cell + slot + 1)));
+                x = GetCellLayoutX(2, (u16) (cell + slot));
+                SetCellLayoutPos(2, cell + slot, x, GetCellLayoutY(2, (u16) (cell + slot + 1)));
             }
             lastCell = cell + slotCount - 1;
-            x = func_0210306c(2, (u16) lastCell);
-            func_02102e30(2, lastCell, x, firstY);
+            x = GetCellLayoutX(2, (u16) lastCell);
+            SetCellLayoutPos(2, lastCell, x, firstY);
         }
         list->mTopSlot--;
         if (list->mTopSlot < 0) {

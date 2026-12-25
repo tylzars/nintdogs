@@ -33,8 +33,8 @@ static inline void StartScriptLineMessage(struct Unk020f4f70 *scene, s32 fileInd
     scene->mScript.mFinished = 0;
     scene->mScript.mMessageFileIndex = fileIndex;
     scene->mScript.mEnabled = 1;
-    func_02102c14(2, 3, 1);
-    func_02102c14(2, 4, 1);
+    SetCellVisible(2, 3, 1);
+    SetCellVisible(2, 4, 1);
 }
 
 void StartScriptLine(struct Unk020f4f70 *scene, s32 lineId) {

@@ -105,7 +105,7 @@ void UpdateRecycleGroupSceneMain(struct RecycleGroupScene *scene) {
             }
             touchY = gTouchState.mY;
             touchX = gTouchState.mX;
-            rect = func_021027bc(2, touchX, touchY);
+            rect = FindRectAtPoint(2, touchX, touchY);
             scene->mItemGroup = -1;
             if ((gTouchState.mFlags & 2) == 0) {
                 return;
@@ -146,7 +146,7 @@ void UpdateRecycleGroupSceneMain(struct RecycleGroupScene *scene) {
             scene->mTouchX = touchX;
             scene->mTouchY = touchY;
             scene->mState = 1;
-            func_02102c14(2, scene->mPressCell, 1);
+            SetCellVisible(2, scene->mPressCell, 1);
             func_0208ff8c(0x17);
             SetKeepTouchEnabled(0);
             return;
@@ -177,16 +177,16 @@ void SetupRecycleGroupSceneEnter(struct RecycleGroupScene *scene) {
     if (gConsole->mPrevScene != 0x17) {
         return;
     }
-    func_02102030(0x14, scene->mTouchX, scene->mTouchY);
+    RequestCircleShrinkWipe(0x14, scene->mTouchX, scene->mTouchY);
 }
 
 void UpdateRecycleGroupSceneEnter(void) {
     if (gConsole->mPrevScene == 0x17) {
-        if (func_02101ff4() == 0) {
+        if (IsCircleWipeDone() == 0) {
             return;
         }
         FinishConsoleSceneEnter();
-        func_02101fd8();
+        RequestCircleWipeEnd();
     } else {
         FinishConsoleSceneEnter();
     }

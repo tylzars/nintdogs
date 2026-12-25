@@ -238,11 +238,11 @@ void InitShopScene(struct ShopScene *scene) {
     labelLayout = FindConsoleFile(archive, "/ht_shop_00.bnll");
     nceData = FindConsoleFile(archive, "/ht_shop_obj_00.nce.bncd");
     palette = FindConsoleFile(archive, fileNames->mObjNclrName);
-    func_0210350c(2, rects);
-    func_02103540(2, cellLayout);
-    func_021034d8(2, labelLayout);
-    func_0210334c(2, nceData);
-    func_021032f0(2, palette);
+    SetLayerRects(2, rects);
+    SetLayerCellLayout(2, cellLayout);
+    SetLayerLabelLayout(2, labelLayout);
+    SetLayerNceData(2, nceData);
+    SetLayerPalette(2, palette);
     LoadConsoleSubBg(archive, fileNames->mBgNclrName, fileNames->mBgNcgrName, "/ht_shopMask_bg_00.NSCR",
                      "/ht_shopScroll_bg_00.NSCR");
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 6;
@@ -325,38 +325,38 @@ void InitShopScene(struct ShopScene *scene) {
             params->mGreetingShown = TRUE;
         }
     }
-    func_02102c14(2, 0x19, 0);
-    func_02102c14(2, 0x1a, 0);
-    func_02102c14(2, 0x2a, 0);
-    func_02102c14(2, 0x2b, 0);
+    SetCellVisible(2, 0x19, 0);
+    SetCellVisible(2, 0x1a, 0);
+    SetCellVisible(2, 0x2a, 0);
+    SetCellVisible(2, 0x2b, 0);
     cellKind = params->mShopKind;
     switch (cellKind) {
         case 4:
             scene->mPressCell = 0x2b;
             for (dogRow = 0; dogRow < 5; dogRow++) {
-                func_02102c14(2, (u16) (dogRow + 0x14), 0);
-                func_02102c14(2, (u16) (dogRow + 0x1b), 0);
-                func_02102c14(2, (u16) (dogRow + 5), 0);
-                func_02102c14(2, (u16) (dogRow + 0xf), 0);
-                func_02102c14(2, (u16) (dogRow + 0x25), 0);
-                func_02102df4(2, (u16) (dogRow + 0xa), 8, 0xb);
+                SetCellVisible(2, (u16) (dogRow + 0x14), 0);
+                SetCellVisible(2, (u16) (dogRow + 0x1b), 0);
+                SetCellVisible(2, (u16) (dogRow + 5), 0);
+                SetCellVisible(2, (u16) (dogRow + 0xf), 0);
+                SetCellVisible(2, (u16) (dogRow + 0x25), 0);
+                SetCellOffset(2, (u16) (dogRow + 0xa), 8, 0xb);
             }
             break;
         case 3:
             scene->mPressCell = 0x2a;
             for (reformRow = 0; reformRow < 5; reformRow++) {
-                func_02102c14(2, (u16) (reformRow + 0x14), 0);
-                func_02102c14(2, (u16) (reformRow + 0x1b), 0);
-                func_02102c14(2, (u16) (reformRow + 0x20), 0);
-                func_02102c14(2, (u16) reformRow, 0);
+                SetCellVisible(2, (u16) (reformRow + 0x14), 0);
+                SetCellVisible(2, (u16) (reformRow + 0x1b), 0);
+                SetCellVisible(2, (u16) (reformRow + 0x20), 0);
+                SetCellVisible(2, (u16) reformRow, 0);
             }
             break;
         default:
             scene->mPressCell = 0x2a;
             for (itemRow = 0; itemRow < 5; itemRow++) {
-                func_02102c14(2, (u16) (itemRow + 0x20), 0);
-                func_02102c14(2, (u16) itemRow, 0);
-                func_02102c14(2, (u16) (itemRow + 0x25), 0);
+                SetCellVisible(2, (u16) (itemRow + 0x20), 0);
+                SetCellVisible(2, (u16) itemRow, 0);
+                SetCellVisible(2, (u16) (itemRow + 0x25), 0);
             }
             break;
     }
@@ -431,7 +431,7 @@ void UpdateShopSceneMain(struct ShopScene *scene) {
             }
             touchY = gTouchState.mY;
             touchX = gTouchState.mX;
-            rect = func_021027bc(2, touchX, touchY);
+            rect = FindRectAtPoint(2, touchX, touchY);
             row = -1;
             if ((gTouchState.mFlags & 2) == 0) {
                 return;
@@ -461,9 +461,9 @@ void UpdateShopSceneMain(struct ShopScene *scene) {
             }
             slot = GetScrollListRowSlot(&scene->mList, row);
             func_0208ff8c(0x21);
-            func_02103240(2, slot + 0x14, func_02103268(2, 0x19));
-            func_02102df4(2, scene->mPressCell, 0, (s16) (row * 0x30));
-            func_02102c14(2, scene->mPressCell, 1);
+            SetCellImage(2, slot + 0x14, GetCellImage(2, 0x19));
+            SetCellOffset(2, scene->mPressCell, 0, (s16) (row * 0x30));
+            SetCellVisible(2, scene->mPressCell, 1);
             scene->mTouchX = touchX;
             scene->mTouchY = touchY;
             SetKeepTouchEnabled(0);
@@ -476,7 +476,7 @@ void UpdateShopSceneMain(struct ShopScene *scene) {
             if (scene->mStateFrames <= 0xa) {
                 return;
             }
-            func_02102c14(2, scene->mPressCell, 0);
+            SetCellVisible(2, scene->mPressCell, 0);
             scene->mStateFrames = 0;
             scene->mState = -1;
             shopKind = params->mShopKind;
@@ -567,12 +567,12 @@ void SetupShopSceneEnter(struct ShopScene *scene) {
     switch (gConsole->mPrevScene - 0x18) {
         case 0:
         case 2:
-            func_02102080(0x14, scene->mTouchX, scene->mTouchY);
+            RequestCircleGrowWipe(0x14, scene->mTouchX, scene->mTouchY);
             break;
         case 1:
         case 3:
             func_02003db4(0xa);
-            func_02102030(0x14, scene->mTouchX, scene->mTouchY);
+            RequestCircleShrinkWipe(0x14, scene->mTouchX, scene->mTouchY);
             break;
     }
 }
@@ -583,14 +583,14 @@ void UpdateShopSceneEnter(void) {
 
     switch (gConsole->mPrevScene - 0x18) {
         case 0:
-            if (func_02101ff4() == 0) {
+            if (IsCircleWipeDone() == 0) {
                 return;
             }
             FinishConsoleSceneEnter();
-            func_02101fd8();
+            RequestCircleWipeEnd();
             break;
         case 2:
-            if (func_02101ff4() == 0) {
+            if (IsCircleWipeDone() == 0) {
                 return;
             }
             isSliding = 1;
@@ -602,22 +602,22 @@ void UpdateShopSceneEnter(void) {
                 return;
             }
             FinishConsoleSceneEnter();
-            func_02101fd8();
+            RequestCircleWipeEnd();
             break;
         case 1:
         case 3:
-            if (func_02101ff4() == 0) {
+            if (IsCircleWipeDone() == 0) {
                 return;
             }
             if (func_020039e4() == 0) {
                 return;
             }
             FinishConsoleSceneEnter();
-            func_02101fd8();
+            RequestCircleWipeEnd();
             break;
         default:
             FinishConsoleSceneEnter();
-            func_02101fd8();
+            RequestCircleWipeEnd();
             break;
     }
 }
@@ -901,10 +901,10 @@ void InitShopDetailQuantity(struct ShopDetailScene *scene, Unk02085d14 *nceData,
                            scene->mTextBoxes[3].mLabel, &quantityText, 7);
     scene->mConfirmRect = 2;
     scene->mCancelRect = 3;
-    func_02102c14(2, 4, 0);
-    func_02102c14(2, 5, 0);
-    func_02102c14(2, 6, 0);
-    func_02102c14(2, 7, 0);
+    SetCellVisible(2, 4, 0);
+    SetCellVisible(2, 5, 0);
+    SetCellVisible(2, 6, 0);
+    SetCellVisible(2, 7, 0);
     shownParams = &scene->mShopParams;
     shownPrice = func_0209b034(FindItem(shownParams->mItemKind, shownParams->mItemId), scene->mShopParams.mShopKind);
     if (scene->mShopParams.mShopKind == 2) {
@@ -921,13 +921,13 @@ void InitShopDetailQuantity(struct ShopDetailScene *scene, Unk02085d14 *nceData,
         }
     }
     if (canAddMore == 0) {
-        func_02102c14(2, 6, 1);
+        SetCellVisible(2, 6, 1);
     }
     if (scene->mQuantity <= 0) {
-        func_02102c14(2, 7, 1);
+        SetCellVisible(2, 7, 1);
     }
-    func_02102c14(2, 9, 0);
-    func_02102c14(2, 0xa, 0);
-    func_02102c14(2, 0xc, 0);
-    func_02102c14(2, 0xd, 0);
+    SetCellVisible(2, 9, 0);
+    SetCellVisible(2, 0xa, 0);
+    SetCellVisible(2, 0xc, 0);
+    SetCellVisible(2, 0xd, 0);
 }

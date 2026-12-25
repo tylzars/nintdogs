@@ -41,10 +41,10 @@
 
 static inline void UpdateConsoleTouchMarker(void) {
     if ((gTouchState.mFlags & 1) != 0) {
-        func_02102298(gTouchState.mX, gTouchState.mY);
-        func_02102100(1);
+        SetTouchCursorPos(gTouchState.mX, gTouchState.mY);
+        UpdateTouchCursor(1);
     } else {
-        func_02102100(0);
+        UpdateTouchCursor(0);
     }
 }
 
@@ -88,7 +88,7 @@ static inline void QueueConsoleSubUploads(struct Unk020edfdc *layers) {
     layer3 = &layers->mUnk_7bc;
     layer2Bg = &layer2->mUnk_24;
     if (layers->mUnk_7bc.mTransferPending != 0) {
-        func_021041e0(layer3);
+        QueueSubKeepObjTransfer(layer3);
     }
     sceneId = gConsole->mScene;
     switch (sceneId) {
@@ -99,10 +99,10 @@ static inline void QueueConsoleSubUploads(struct Unk020edfdc *layers) {
             return;
         default:
             if (layer2->mUnk_00 != 0) {
-                func_02104164(layer2);
+                QueueSubObjTransfer(layer2);
             }
             if (layer2Bg->mTransferPending != 0) {
-                func_02103f64(layer2Bg);
+                QueueSubBg2Transfer(layer2Bg);
             }
             return;
     }
@@ -295,13 +295,13 @@ void UpdateConsoleBeforeTransfer(void) {
     mainLayer1 = &layers[1];
     mainBg = &console->mLayers[0].mBgImage;
     if (mainLayer1->mTransferPending != 0) {
-        func_021036b8(mainLayer1);
+        QueueMainKeepObjTransfer(mainLayer1);
     }
     if (layers->mTransferPending != 0) {
-        func_021037dc(layers);
+        QueueMainObjTransfer(layers);
     }
     if (mainBg->mTransferPending != 0) {
-        func_02103718(mainBg);
+        QueueMainBg2Transfer(mainBg);
     }
     if (gConsole->mFadeEnabled != 0) {
         switch (gConsole->mState) {
@@ -344,7 +344,7 @@ void UpdateConsoleBeforeTransfer(void) {
             return;
         }
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x300010) | 0x200010;
-        func_021041e0(onlyLayer3);
+        QueueSubKeepObjTransfer(onlyLayer3);
         return;
     }
     subLayers = (struct Unk020edfdc *) current->mLayers;
@@ -354,30 +354,30 @@ void UpdateConsoleBeforeTransfer(void) {
     layer2Bg = &layer2->mUnk_24;
     switch (gConsole->mTextBoxPool.mUnk_6b18.mUnk_838) {
         case 1:
-            func_02104024(layer2Bg);
+            InitSubScreenBg2(layer2Bg);
             break;
         case 2:
-            func_02103da8(layer2Bg);
+            SetupSubBg12Chars16Kb(layer2Bg);
             break;
         case 5:
-            func_02103fc8(layer2Bg);
+            InitSubScreenBg2And3(layer2Bg);
             break;
         case 6:
-            func_02103d4c(layer2Bg);
+            SetupSubBg123Chars16Kb(layer2Bg);
             break;
         case 3:
-            func_02103bc0(layer2Bg);
+            SetupSubBg2Chars32Kb(layer2Bg);
             break;
         case 4:
-            func_02103a04(layer2Bg);
+            SetupSubBg12Chars32Kb(layer2Bg);
             break;
         case 7:
-            func_02103848(layer2Bg);
+            SetupSubBg12Chars7Kb(layer2Bg);
             break;
     }
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 0;
     if (layer3->mTransferPending != 0) {
-        func_021041e0(layer3);
+        QueueSubKeepObjTransfer(layer3);
     }
     switch (gConsole->mScene) {
         case 0xa:
@@ -387,10 +387,10 @@ void UpdateConsoleBeforeTransfer(void) {
             return;
         default:
             if (layer2->mUnk_00 != 0) {
-                func_02104164(layer2);
+                QueueSubObjTransfer(layer2);
             }
             if (layer2Bg->mTransferPending != 0) {
-                func_02103f64(layer2Bg);
+                QueueSubBg2Transfer(layer2Bg);
             }
             gConsole->mHandlers->mBeforeTransfer(&gConsole->mSceneWork);
             break;

@@ -57,7 +57,7 @@ BOOL LoadKeepItemIcon(void) {
                 archiveId = GetItemIconArchiveId(FindItem(0, itemId)->mCategory);
                 LoadConsoleArchive(archiveId);
                 LoadCellImage(archiveId, 1, 0x1b, itemStem, 2);
-                func_02102d24(isDone, 0x1b, 2);
+                SetCellPalette(isDone, 0x1b, 2);
             }
         }
     }
@@ -79,11 +79,11 @@ void func_020f45a8(struct KeepState *a0) {
         if (gConsole->mScene == 1) {
             return;
         }
-        func_02102c14(1, 0x19, v1);
-        func_02102c14(1, 0x1a, v1);
-        func_02102c14(1, 0x1b, v1);
-        func_02102c14(1, 0x1d, v1);
-        func_02102c14(3, 0x1d, v1);
+        SetCellVisible(1, 0x19, v1);
+        SetCellVisible(1, 0x1a, v1);
+        SetCellVisible(1, 0x1b, v1);
+        SetCellVisible(1, 0x1d, v1);
+        SetCellVisible(3, 0x1d, v1);
         HideButton(&a0->mUnk_120);
         HideButton(&a0->mUnk_e4);
         return;
@@ -128,73 +128,73 @@ void func_020f45a8(struct KeepState *a0) {
         v4 = 0;
         v3 = 0;
     }
-    func_02102c14(1, 0x19, v3);
-    func_02102c14(1, 0x1a, v4);
-    func_02102c14(1, 0x1b, (a0->mItemIconVisible));
+    SetCellVisible(1, 0x19, v3);
+    SetCellVisible(1, 0x1a, v4);
+    SetCellVisible(1, 0x1b, (a0->mItemIconVisible));
     a0->mPrevItemIconVisible = a0->mItemIconVisible;
     v5 = a0->mTouchOnMain;
     v6 = a0->mUnk_120.mState;
     v7 = (v5 == 0);
     if (v6 == 4) {
-        func_02102c14(1, 0x1c, v5);
+        SetCellVisible(1, 0x1c, v5);
     } else {
         SetButtonVisible(&a0->mUnk_120, v5);
     }
     if (a0->mUnk_e4.mState == BUTTON_STATE_DISABLED) {
-        func_02102c14(3, 0x1c, v7);
+        SetCellVisible(3, 0x1c, v7);
     } else {
         SetButtonVisible(&a0->mUnk_e4, v7);
     }
     if (gConsole->mScene == 3) {
-        func_02102c14(1, 0x1d, 0);
-        func_02102c14(3, 0x1d, 0);
+        SetCellVisible(1, 0x1d, 0);
+        SetCellVisible(3, 0x1d, 0);
         return;
     }
-    func_02102c14(1, 0x1d, a0->mTouchOnMain);
+    SetCellVisible(1, 0x1d, a0->mTouchOnMain);
     v8 = (a0->mTouchOnMain == 0);
-    func_02102c14(3, 0x1d, v8);
+    SetCellVisible(3, 0x1d, v8);
 }
 
 void HideKeepCells(struct KeepState *a0) {
     s32 subIndex;
     s32 mainIndex;
 
-    func_02102c14(3, 0x19, 0);
-    func_02102c14(3, 0x1a, 0);
-    func_02102c14(3, 0x1b, 0);
-    func_02102c14(1, 0, 0);
-    func_02102c14(1, 1, 0);
-    func_02102c14(1, 2, 0);
-    func_02102c14(1, 3, 0);
-    func_02102c14(1, 4, 0);
-    func_02102c14(1, 5, 0);
-    func_02102c14(1, 6, 0);
-    func_02102c14(1, 7, 0);
-    func_02102c14(1, 8, 0);
-    func_02102c14(1, 9, 0);
-    func_02102c14(1, 0xb, 0);
-    func_02102c14(1, 0xc, 0);
-    func_02102c14(1, 0xa, 0);
-    func_02102c14(1, 0x1b, 0);
-    func_02102c14(3, 0x1f, 0);
-    func_02102c14(3, 0x20, 0);
-    func_02102c14(3, 0x22, 0);
-    func_02102c14(3, 0x21, 0);
-    func_02102c14(3, 0x18, 0);
-    func_02102c14(3, 0x24, 0);
-    func_02102c14(3, 0x25, 0);
+    SetCellVisible(3, 0x19, 0);
+    SetCellVisible(3, 0x1a, 0);
+    SetCellVisible(3, 0x1b, 0);
+    SetCellVisible(1, 0, 0);
+    SetCellVisible(1, 1, 0);
+    SetCellVisible(1, 2, 0);
+    SetCellVisible(1, 3, 0);
+    SetCellVisible(1, 4, 0);
+    SetCellVisible(1, 5, 0);
+    SetCellVisible(1, 6, 0);
+    SetCellVisible(1, 7, 0);
+    SetCellVisible(1, 8, 0);
+    SetCellVisible(1, 9, 0);
+    SetCellVisible(1, 0xb, 0);
+    SetCellVisible(1, 0xc, 0);
+    SetCellVisible(1, 0xa, 0);
+    SetCellVisible(1, 0x1b, 0);
+    SetCellVisible(3, 0x1f, 0);
+    SetCellVisible(3, 0x20, 0);
+    SetCellVisible(3, 0x22, 0);
+    SetCellVisible(3, 0x21, 0);
+    SetCellVisible(3, 0x18, 0);
+    SetCellVisible(3, 0x24, 0);
+    SetCellVisible(3, 0x25, 0);
     for (subIndex = 0; subIndex < 0xa; subIndex++) {
-        func_02102c14(3, (u16) (subIndex + 0xd), 0);
+        SetCellVisible(3, (u16) (subIndex + 0xd), 0);
     }
-    func_02102c14(1, 0x1f, 0);
-    func_02102c14(1, 0x20, 0);
-    func_02102c14(1, 0x22, 0);
-    func_02102c14(1, 0x21, 0);
-    func_02102c14(1, 0x18, 0);
-    func_02102c14(1, 0x24, 0);
-    func_02102c14(1, 0x25, 0);
+    SetCellVisible(1, 0x1f, 0);
+    SetCellVisible(1, 0x20, 0);
+    SetCellVisible(1, 0x22, 0);
+    SetCellVisible(1, 0x21, 0);
+    SetCellVisible(1, 0x18, 0);
+    SetCellVisible(1, 0x24, 0);
+    SetCellVisible(1, 0x25, 0);
     for (mainIndex = 0; mainIndex < 0xa; mainIndex++) {
-        func_02102c14(1, (u16) (mainIndex + 0xd), 0);
+        SetCellVisible(1, (u16) (mainIndex + 0xd), 0);
     }
 }
 
@@ -214,21 +214,21 @@ struct CellState *ShowKeepNumber(u32 value) {
 
     divisor = 1;
     for (index = 0; index < 9; index++) {
-        func_02102c14(3, digitCells[index], divisor);
+        SetCellVisible(3, digitCells[index], divisor);
     }
-    func_02102c14(3, 0xb, 1);
-    func_02102c14(3, 0xc, 1);
-    func_02102c14(3, 0xa, 1);
+    SetCellVisible(3, 0xb, 1);
+    SetCellVisible(3, 0xc, 1);
+    SetCellVisible(3, 0xa, 1);
     digitCount = func_0209afe4(value, 9);
     for (digitIndex = 0; digitIndex < digitCount; digitIndex++) {
-        func_02103240(3, digitCells[digitIndex], func_02103268(3, sourceCells[value / divisor % 10]));
+        SetCellImage(3, digitCells[digitIndex], GetCellImage(3, sourceCells[value / divisor % 10]));
         divisor *= 0xa;
     }
     padIndex = digitCount;
     if (digitCount < 9) {
         zeroCell = sourceCells[0];
         do {
-            func_02103240(3, digitCells[padIndex], func_02103268(3, zeroCell));
+            SetCellImage(3, digitCells[padIndex], GetCellImage(3, zeroCell));
             padIndex++;
         } while (padIndex < 9);
     }
@@ -236,35 +236,35 @@ struct CellState *ShowKeepNumber(u32 value) {
         digitCount = 3;
     }
     for (hideIndex = digitCount; hideIndex < 9; hideIndex++) {
-        func_02102c14(3, digitCells[hideIndex], 0);
+        SetCellVisible(3, digitCells[hideIndex], 0);
     }
-    func_02102c14(3, 0xc, 0);
+    SetCellVisible(3, 0xc, 0);
     if (value < 0x186a0) {
-        func_02102c14(3, 0xb, 0);
+        SetCellVisible(3, 0xb, 0);
     }
-    rightX = func_0210306c(3, 9);
-    shift = rightX - func_0210306c(3, digitCells[digitCount - 1]);
+    rightX = GetCellLayoutX(3, 9);
+    shift = rightX - GetCellLayoutX(3, digitCells[digitCount - 1]);
     for (moveIndex = 0; moveIndex < 9; moveIndex++) {
-        func_02102df4(3, digitCells[moveIndex], (s16) shift, 0);
+        SetCellOffset(3, digitCells[moveIndex], (s16) shift, 0);
     }
-    func_02102df4(3, 0xb, (s16) shift, 0);
-    func_02102df4(3, 0xc, (s16) shift, 0);
-    func_02102df4(3, 0xa, (s16) shift, 0);
+    SetCellOffset(3, 0xb, (s16) shift, 0);
+    SetCellOffset(3, 0xc, (s16) shift, 0);
+    SetCellOffset(3, 0xa, (s16) shift, 0);
 }
 
 void HideKeepNumber(void) {
-    func_02102c14(3, 1, 0);
-    func_02102c14(3, 2, 0);
-    func_02102c14(3, 3, 0);
-    func_02102c14(3, 4, 0);
-    func_02102c14(3, 5, 0);
-    func_02102c14(3, 6, 0);
-    func_02102c14(3, 7, 0);
-    func_02102c14(3, 8, 0);
-    func_02102c14(3, 9, 0);
-    func_02102c14(3, 0xb, 0);
-    func_02102c14(3, 0xc, 0);
-    func_02102c14(3, 0xa, 0);
+    SetCellVisible(3, 1, 0);
+    SetCellVisible(3, 2, 0);
+    SetCellVisible(3, 3, 0);
+    SetCellVisible(3, 4, 0);
+    SetCellVisible(3, 5, 0);
+    SetCellVisible(3, 6, 0);
+    SetCellVisible(3, 7, 0);
+    SetCellVisible(3, 8, 0);
+    SetCellVisible(3, 9, 0);
+    SetCellVisible(3, 0xb, 0);
+    SetCellVisible(3, 0xc, 0);
+    SetCellVisible(3, 0xa, 0);
 }
 
 void InitKeep(struct KeepState *keep, s32 isEnabled) {
@@ -316,6 +316,6 @@ void SetupKeep(struct KeepState *keep) {
         SetKeepBlink(0);
         return;
     }
-    func_02102770(1, 0);
-    func_02102770(3, 0);
+    SetLayerVisible(1, 0);
+    SetLayerVisible(3, 0);
 }

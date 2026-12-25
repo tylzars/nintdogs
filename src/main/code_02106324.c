@@ -113,11 +113,11 @@ void InitHomeScene(struct HomeScene *homeScene) {
     objBank = FindConsoleFile(0x1b, "/fs_home_obj.nce.bncd");
     palette = FindConsoleFile(0x1b, "/fs_home_obj.NCLR");
     labels = FindConsoleFile(0x1b, "/home.bnll");
-    func_0210350c(2, rects);
-    func_02103540(2, layout);
-    func_0210334c(2, objBank);
-    func_021032f0(2, palette);
-    func_021034d8(2, labels);
+    SetLayerRects(2, rects);
+    SetLayerCellLayout(2, layout);
+    SetLayerNceData(2, objBank);
+    SetLayerPalette(2, palette);
+    SetLayerLabelLayout(2, labels);
     system = gConsole;
     if (system->mPrevScene == 0x22) {
         system->mTextBoxPool.mUnk_6b18.mUnk_838 = 5;
@@ -141,9 +141,9 @@ void InitHomeScene(struct HomeScene *homeScene) {
     homeScene->mWindowResetPending = 1;
     InitHomeButtons(homeScene);
     ResetTextBoxes();
-    v11 = func_021032b0(2);
-    v12 = func_021032d0(2);
-    v14 = func_02103290(2);
+    v11 = GetLayerNceData(2);
+    v12 = GetLayerCellLayout(2);
+    v14 = GetLayerLabelLayout(2);
     for (v13 = 0; v13 < 3; v13++) {
         v18 = FindOrCreateObjTextBox(0, v11, v12, v13 + 0x17, gConsole->mUnk_4844);
         FillObjTextBox(v18, 0);
@@ -178,8 +178,8 @@ void InitHomeScene(struct HomeScene *homeScene) {
     PlaceSlideOut(&homeScene->mUnk_294);
     PlaceSlideOut(&homeScene->mUnk_2b4);
     PlaceSlideOut(&homeScene->mUnk_2d4);
-    func_02102c14(2, 9, 1);
-    func_02102c14(2, 0xa, 0);
+    SetCellVisible(2, 9, 1);
+    SetCellVisible(2, 0xa, 0);
     ShowHomeDogCells(homeScene);
     v27 = homeScene->mUnk_180;
     for (v26 = 0; v26 < 3; v26++) {
@@ -196,10 +196,10 @@ void InitHomeScene(struct HomeScene *homeScene) {
             }
         }
         if (v30 != 0) {
-            func_02102c14(2, (u16) (v26 + 0x1a), 0);
+            SetCellVisible(2, (u16) (v26 + 0x1a), 0);
         } else {
             HideButton(v27);
-            func_02102c14(2, (u16) (v26 + 0x17), 0);
+            SetCellVisible(2, (u16) (v26 + 0x17), 0);
         }
         v27++;
     }
@@ -215,19 +215,19 @@ void InitHomeScene(struct HomeScene *homeScene) {
         case 0:
             SetButtonVisible(&homeScene->mUnk_18, 0);
             gConsole->mKeep.mOtherButtonsHidden = 1;
-            func_02102c14(2, 0x11, 0);
+            SetCellVisible(2, 0x11, 0);
             SetButtonVisible(&homeScene->mUnk_54, 0);
             return;
         case 1:
             SetButtonVisible(&homeScene->mUnk_18, 1);
             gConsole->mKeep.mOtherButtonsHidden = 1;
-            func_02102c14(2, 0x11, 0);
+            SetCellVisible(2, 0x11, 0);
             SetButtonVisible(&homeScene->mUnk_54, 0);
             return;
         case 2:
             SetButtonVisible(&homeScene->mUnk_18, 1);
             gConsole->mKeep.mOtherButtonsHidden = 0;
-            func_02102c14(2, 0x11, 1);
+            SetCellVisible(2, 0x11, 1);
             SetButtonVisible(&homeScene->mUnk_54, 1);
             return;
     }
@@ -238,12 +238,12 @@ void ShowHomeDogCells(struct HomeScene *home) {
 
     for (slot = 0; slot < 3; slot++) {
         if (func_01ffdb08((s16) slot) != 0) {
-            func_02102bc0(2, gDogCellLists[slot], 1);
-            func_02102bc0(2, gNoDogCellLists[slot], 0);
+            SetCellListVisible(2, gDogCellLists[slot], 1);
+            SetCellListVisible(2, gNoDogCellLists[slot], 0);
             home->mHasDog[slot] = 1;
         } else {
-            func_02102bc0(2, gDogCellLists[slot], 0);
-            func_02102bc0(2, gNoDogCellLists[slot], 1);
+            SetCellListVisible(2, gDogCellLists[slot], 0);
+            SetCellListVisible(2, gNoDogCellLists[slot], 1);
             home->mHasDog[slot] = 0;
         }
     }
@@ -265,7 +265,7 @@ void UpdateSelectedDogMarks(s32 firstCell) {
         selectedFlags[selected] = 1;
     }
     for (slot = 0; slot < 3; slot++) {
-        func_02102c14(2, (u16) cell, selectedFlags[slot]);
+        SetCellVisible(2, (u16) cell, selectedFlags[slot]);
         cell++;
     }
 }

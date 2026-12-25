@@ -46,12 +46,12 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 
-static inline void func_021024a8_inline(struct CellState *a0, s32 a1) {
-    s32 v1;
+static inline void func_021024a8_inline(struct CellState *state, s32 value) {
+    s32 i;
 
-    for (v1 = 0; v1 < 0x80; v1++) {
-        a0->mPriority = a1;
-        a0++;
+    for (i = 0; i < 0x80; i++) {
+        state->mPriority = value;
+        state++;
     }
 }
 

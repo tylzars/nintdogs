@@ -81,11 +81,11 @@ void InitFriendListScene(struct FriendListScene *scene) {
     labelLayout = FindConsoleFile(0x43, "/friendList.bnll");
     nceData = FindConsoleFile(0x43, "/fs_friendList_obj.nce.bncd");
     palette = FindConsoleFile(0x43, "/fs_friendList_obj.NCLR");
-    func_0210350c(2, rects);
-    func_02103540(2, cellLayout);
-    func_021034d8(2, labelLayout);
-    func_0210334c(2, nceData);
-    func_021032f0(2, palette);
+    SetLayerRects(2, rects);
+    SetLayerCellLayout(2, cellLayout);
+    SetLayerLabelLayout(2, labelLayout);
+    SetLayerNceData(2, nceData);
+    SetLayerPalette(2, palette);
     LoadConsoleSubBg(0x43, "/fs_friendList_bg.NCLR", "/fs_friendList_bg.NCGR", "/fs_friendList_scroll_bg.NSCR",
                      "/fs_option_bg.NSCR");
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
@@ -127,12 +127,12 @@ void InitFriendListScene(struct FriendListScene *scene) {
             scene->mRowOffsetX[row] = 0;
         }
         rowX = scene->mRowOffsetX[row];
-        func_02102df4(2, (u16) (row + 0xd), rowX, 0);
-        func_02102df4(2, (u16) (row + 1), rowX, 0);
-        func_02102df4(2, (u16) (row + 7), rowX, 0);
+        SetCellOffset(2, (u16) (row + 0xd), rowX, 0);
+        SetCellOffset(2, (u16) (row + 1), rowX, 0);
+        SetCellOffset(2, (u16) (row + 7), rowX, 0);
     }
     for (barCell = 0; barCell < 9; barCell++) {
-        func_02102df4(2, (u16) (barCell + 0x12), 0x100, 0);
+        SetCellOffset(2, (u16) (barCell + 0x12), 0x100, 0);
     }
     func_020f97b8();
     func_020f9874();
@@ -167,7 +167,7 @@ static inline void OffsetFriendListScrollBar(s16 offsetX) {
     s32 cell;
 
     for (cell = 0; cell < 9; cell++) {
-        func_02102df4(2, (u16) (cell + 0x12), offsetX, 0);
+        SetCellOffset(2, (u16) (cell + 0x12), offsetX, 0);
     }
 }
 
@@ -227,9 +227,9 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
                     clampedX = -0x100;
                 }
                 offsetX = clampedX;
-                func_02102df4(2, (u16) (row + 0xd), offsetX, 0);
-                func_02102df4(2, (u16) (row + 1), offsetX, 0);
-                func_02102df4(2, (u16) (row + 7), offsetX, 0);
+                SetCellOffset(2, (u16) (row + 0xd), offsetX, 0);
+                SetCellOffset(2, (u16) (row + 1), offsetX, 0);
+                SetCellOffset(2, (u16) (row + 7), offsetX, 0);
                 if (offsetX == 0) {
                     isArrived = arrived;
                 } else {
@@ -258,7 +258,7 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
             if (console->mSubTouchEnabled == 0) {
                 return;
             }
-            rect = func_021027bc(2, gTouchState.mX, gTouchState.mY);
+            rect = FindRectAtPoint(2, gTouchState.mX, gTouchState.mY);
             if ((gTouchState.mFlags & 2) == 0) {
                 return;
             }
@@ -279,9 +279,9 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
             touchedRow = scene->mTouchedRow;
             if (touchedRow >= 0 && GetScrollListItemIndex(&scene->mScrollList, touchedRow) >= 0) {
                 slot = GetScrollListRowSlot(&scene->mScrollList, scene->mTouchedRow);
-                func_02102d24(2, (u16) (slot + 6), 2);
-                func_02102df4(2, (u16) (slot + 0xc), 2, 2);
-                func_02102df4(2, (u16) (u32) (slot + 6), 2, 2);
+                SetCellPalette(2, (u16) (slot + 6), 2);
+                SetCellOffset(2, (u16) (slot + 0xc), 2, 2);
+                SetCellOffset(2, (u16) (u32) (slot + 6), 2, 2);
                 func_0208ff8c(2);
                 *savedScroll = scene->mScrollList.mScroll;
                 scene->mState = FRIEND_LIST_STATE_FLASH;
@@ -296,9 +296,9 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
             }
             pressedSlot = GetScrollListRowSlot(&scene->mScrollList, scene->mTouchedRow);
             SetKeepTouchEnabled(FALSE);
-            func_02102d24(2, (u16) (pressedSlot + 6), 1);
-            func_02102df4(2, (u16) (pressedSlot + 0xc), 0, 0);
-            func_02102df4(2, (u16) (u32) (pressedSlot + 6), 0, 0);
+            SetCellPalette(2, (u16) (pressedSlot + 6), 1);
+            SetCellOffset(2, (u16) (pressedSlot + 0xc), 0, 0);
+            SetCellOffset(2, (u16) (u32) (pressedSlot + 6), 0, 0);
             scene->mStateFrames = 0;
             scene->mState = FRIEND_LIST_STATE_PICKED;
             return;
@@ -324,9 +324,9 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
             scene->mRowOffsetX[0] -= 0x10;
             leaveX = scene->mRowOffsetX[0];
             for (row = 0; row < 6; row++) {
-                func_02102df4(2, (u16) (row + 0xc), leaveX, 0);
-                func_02102df4(2, (u16) row, leaveX, 0);
-                func_02102df4(2, (u16) (row + 6), leaveX, 0);
+                SetCellOffset(2, (u16) (row + 0xc), leaveX, 0);
+                SetCellOffset(2, (u16) row, leaveX, 0);
+                SetCellOffset(2, (u16) (row + 6), leaveX, 0);
             }
             OffsetFriendListScrollBar(-leaveX / 8);
             if (scene->mRowOffsetX[0] == -0x100) {

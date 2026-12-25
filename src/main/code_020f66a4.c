@@ -69,10 +69,10 @@ void InitOpeningScene(struct Unk020f6becZ *opening) {
     cellLayout = FindConsoleFile(0, "/opening_d.bncl");
     cells = FindConsoleFile(0, "/opening_d.nce.bncd");
     palette = FindConsoleFile(0, "/opening_d.NCLR");
-    func_0210350c(0, rects);
-    func_02103540(0, cellLayout);
-    func_0210334c(0, cells);
-    func_021032f0(0, palette);
+    SetLayerRects(0, rects);
+    SetLayerCellLayout(0, cellLayout);
+    SetLayerNceData(0, cells);
+    SetLayerPalette(0, palette);
     opening->mStateFrames = 0;
     opening->mBounceCount = 0;
     opening->mOffsetY = 0;
@@ -119,7 +119,7 @@ void UpdateOpeningScene(struct Unk020f6becZ *opening) {
             }
             break;
     }
-    func_02102df4(0, 0, 0, opening->mOffsetY << 4 >> 0x10);
+    SetCellOffset(0, 0, 0, opening->mOffsetY << 4 >> 0x10);
 }
 
 void NopSetupOpeningSceneMain(void) {}

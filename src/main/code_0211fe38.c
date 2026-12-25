@@ -98,10 +98,10 @@ void InitOwnerIconScene(struct OwnerIconScene *scene) {
     buttonImages = FindConsoleFile(0x14, "/fs_ownerIcon_obj.nce.bncd");
     labelLayout = FindConsoleFile(0x14, "/ownerIcon.bnll");
     buttonPalette = FindConsoleFile(0x14, "/fs_ownerIcon_obj.NCLR");
-    func_0210350c(2, buttonRects);
-    func_02103540(2, buttonLayout);
-    func_0210334c(2, buttonImages);
-    func_021032f0(2, buttonPalette);
+    SetLayerRects(2, buttonRects);
+    SetLayerCellLayout(2, buttonLayout);
+    SetLayerNceData(2, buttonImages);
+    SetLayerPalette(2, buttonPalette);
     ResetTextBoxes();
     for (index = 0; index < 2; index++) {
         FindOrCreateObjTextBox(0, buttonImages, buttonLayout, gOwnerIconBoxIds[index], 0);
@@ -118,26 +118,26 @@ void InitOwnerIconScene(struct OwnerIconScene *scene) {
                              scene->mIconImages[index].mNceData, scene->mIconImages[index].mPalette, 0, 0);
     }
     for (index = 0; index < 8; index++) {
-        scene->mMarkerOffsets[index].mX = func_0210306c(2, gOwnerIconSlotCellIds[index]) - func_0210306c(2, 0x14);
-        scene->mMarkerOffsets[index].mY = func_0210303c(2, gOwnerIconSlotCellIds[index]) - func_0210303c(2, 0x14);
+        scene->mMarkerOffsets[index].mX = GetCellLayoutX(2, gOwnerIconSlotCellIds[index]) - GetCellLayoutX(2, 0x14);
+        scene->mMarkerOffsets[index].mY = GetCellLayoutY(2, gOwnerIconSlotCellIds[index]) - GetCellLayoutY(2, 0x14);
     }
     for (index = 0; index < 0x15; index++) {
-        func_02102c14(2, (u16) index, 0);
+        SetCellVisible(2, (u16) index, 0);
     }
     func_020f97b8();
     for (cellIndex = 0; cellIndex < 0x14; cellIndex++) {
-        func_02102c14(2, gOwnerIconSlideCellIds[cellIndex], 1);
-        func_02102ecc(2, gOwnerIconSlideCellIds[cellIndex], 0, scene->mSlideY << 4 >> 0x10);
+        SetCellVisible(2, gOwnerIconSlideCellIds[cellIndex], 1);
+        SetCellShift(2, gOwnerIconSlideCellIds[cellIndex], 0, scene->mSlideY << 4 >> 0x10);
     }
     iconNo = scene->mProfile.mIconNo;
     if (iconNo >= 1 && iconNo <= 8) {
-        func_02102c14(2, 0x14, 1);
+        SetCellVisible(2, 0x14, 1);
         marker = iconNo - 1;
-        func_02102ecc(2, 0x14, scene->mMarkerOffsets[marker].mX,
-                      (s16) (scene->mMarkerOffsets[marker].mY + (scene->mSlideY >> 0xc)));
-        func_02102ecc(2, gOwnerIconCellIds[marker], 2, (s16) ((scene->mSlideY >> 0xc) + 2));
+        SetCellShift(2, 0x14, scene->mMarkerOffsets[marker].mX,
+                     (s16) (scene->mMarkerOffsets[marker].mY + (scene->mSlideY >> 0xc)));
+        SetCellShift(2, gOwnerIconCellIds[marker], 2, (s16) ((scene->mSlideY >> 0xc) + 2));
     } else {
-        func_02102c14(2, 0x14, 0);
+        SetCellVisible(2, 0x14, 0);
     }
     func_0208ff8c(0x30);
 }
@@ -188,7 +188,7 @@ void UpdateOwnerIconSceneMain(struct OwnerIconScene *scene) {
             if (gConsole->mSubTouchEnabled != 0) {
                 touchX = gTouchState.mX;
                 touchY = gTouchState.mY;
-                rectId = func_021027bc(2, touchX, touchY);
+                rectId = FindRectAtPoint(2, touchX, touchY);
                 if ((gTouchState.mFlags & 2) != 0) {
                     if (rectId == 0) {
                         InitButton(&scene->mButton, 2, 0, 1, 4, 5, 0, 0, 0, 0xa, 0);
@@ -262,18 +262,18 @@ void UpdateOwnerIconSceneMain(struct OwnerIconScene *scene) {
             break;
     }
     for (cellIndex = 0; cellIndex < 0x14; cellIndex++) {
-        func_02102c14(2, gOwnerIconSlideCellIds[cellIndex], 1);
-        func_02102ecc(2, gOwnerIconSlideCellIds[cellIndex], 0, scene->mSlideY << 4 >> 0x10);
+        SetCellVisible(2, gOwnerIconSlideCellIds[cellIndex], 1);
+        SetCellShift(2, gOwnerIconSlideCellIds[cellIndex], 0, scene->mSlideY << 4 >> 0x10);
     }
     iconNo = scene->mProfile.mIconNo;
     if (iconNo >= 1 && iconNo <= 8) {
-        func_02102c14(2, 0x14, 1);
+        SetCellVisible(2, 0x14, 1);
         marker = iconNo - 1;
-        func_02102ecc(2, 0x14, scene->mMarkerOffsets[marker].mX,
-                      (s16) (scene->mMarkerOffsets[marker].mY + (scene->mSlideY >> 0xc)));
-        func_02102ecc(2, gOwnerIconCellIds[marker], 2, (s16) ((scene->mSlideY >> 0xc) + 2));
+        SetCellShift(2, 0x14, scene->mMarkerOffsets[marker].mX,
+                     (s16) (scene->mMarkerOffsets[marker].mY + (scene->mSlideY >> 0xc)));
+        SetCellShift(2, gOwnerIconCellIds[marker], 2, (s16) ((scene->mSlideY >> 0xc) + 2));
     } else {
-        func_02102c14(2, 0x14, 0);
+        SetCellVisible(2, 0x14, 0);
     }
 }
 

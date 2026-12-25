@@ -453,16 +453,16 @@ void func_020fa2b0(s32 a0) {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        func_02102c14(2, (u16) (i + 5), 0);
+        SetCellVisible(2, (u16) (i + 5), 0);
     }
     switch (a0) {
         default:
             return;
         case 1:
-            func_02102c14(2, 5, 1);
+            SetCellVisible(2, 5, 1);
             return;
         case 2:
-            func_02102c14(2, 6, 1);
+            SetCellVisible(2, 6, 1);
             return;
     }
 }
@@ -514,16 +514,16 @@ void InitScriptScene(struct Unk020f4f70 *state) {
         layoutFile = FindConsoleFile(9, "/script.bncl");
         cellFile = FindConsoleFile(9, "/script.nce.bncd");
         paletteFile = FindConsoleFile(9, "/script.NCLR");
-        func_0210350c(2, rectFile);
-        func_02103540(2, layoutFile);
-        func_0210334c(2, cellFile);
-        func_021032f0(2, paletteFile);
+        SetLayerRects(2, rectFile);
+        SetLayerCellLayout(2, layoutFile);
+        SetLayerNceData(2, cellFile);
+        SetLayerPalette(2, paletteFile);
     }
-    func_02102c14(2, 3, 0);
-    func_02102c14(2, 4, 0);
+    SetCellVisible(2, 3, 0);
+    SetCellVisible(2, 4, 0);
     ResetTextBoxes();
-    cellData = func_021032b0(2);
-    FindOrCreateObjTextBox(0, cellData, func_021032d0(2), 4, 0);
+    cellData = GetLayerNceData(2);
+    FindOrCreateObjTextBox(0, cellData, GetLayerCellLayout(2), 4, 0);
     canvas = FindObjTextBox(0, 4);
     FillObjTextBox(canvas, 0);
     SetObjTextBoxPalette(0, canvas, 0xe);
@@ -538,14 +538,14 @@ void InitScriptScene(struct Unk020f4f70 *state) {
     }
     objectShown = state->mUnk_08;
     for (i = 0; i < 2; i++) {
-        func_02102c14(2, (u16) (i + 5), 0);
+        SetCellVisible(2, (u16) (i + 5), 0);
     }
     switch (objectShown) {
         case 1:
-            func_02102c14(2, 5, 1);
+            SetCellVisible(2, 5, 1);
             break;
         case 2:
-            func_02102c14(2, 6, 1);
+            SetCellVisible(2, 6, 1);
             break;
     }
     InitScriptSlide(state);

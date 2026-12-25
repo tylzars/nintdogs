@@ -242,7 +242,7 @@ void InitConsole(struct Console *console) {
     gConsole->mUnk_4848 = 0x1e400;
     gConsole->mUnk_483c = 0;
     gConsole->mUnk_4844 = 0;
-    func_021020d0(&console->mTextBoxPool.mUnk_6b18.mUnk_840);
+    ClearCircleWipe(&console->mTextBoxPool.mUnk_6b18.mUnk_840);
     console->mUnk_48b0 = 0;
     state = gConsole;
     dateTime = &state->mClock;
@@ -263,8 +263,8 @@ void InitConsole(struct Console *console) {
     console->mCursorY = 0;
     console->mCursorVisible = 1;
     console->mMoney = func_020cef48();
-    func_02102704();
-    func_021026b4();
+    ClearAllCellStates();
+    ClearSubCellStates();
     console->mItemKind = -1;
     console->mItemId = -1;
     console->mKeepPress = 0;
@@ -309,7 +309,7 @@ void ChangeConsoleScene(s32 sceneId) {
     gConsole->mUnk_483c = 0;
     gConsole->mUnk_4844 = 0;
     console = gConsole;
-    func_021026b4();
+    ClearSubCellStates();
     console->mItemKind = -1;
     console->mItemId = -1;
     console->mKeepPress = 0;
@@ -333,10 +333,10 @@ void ChangeConsoleScene(s32 sceneId) {
     LoadConsoleArchive(0x18);
     state = gConsole;
     if (state->mMode != 1) {
-        func_02102340(0x18, state);
+        SetupKeepLayers(0x18, state);
         SetupKeep(&gConsole->mKeep);
     }
-    func_02103614(2);
+    ClearLayer(2);
     func_021024a8();
     gConsole->mLayers[0].mBgImage.mUnk_20 = 1;
     handlers->mInit(&gConsole->mSceneWork);
@@ -388,7 +388,7 @@ void UpdateConsoleSceneChange(void) {
     gConsole->mLeaveDone = 0;
     current = gConsole;
     if (current->mTextBoxPool.mUnk_6b18.mUnk_83c != 0) {
-        current->mTextBoxPool.mUnk_6b18.mUnk_840.mRequest = 1;
+        current->mTextBoxPool.mUnk_6b18.mUnk_840.mRequest = CIRCLE_WIPE_CAPTURE;
     }
 }
 

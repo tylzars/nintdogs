@@ -43,48 +43,48 @@ void UpdateOwnerInfoSceneCells(struct OwnerInfoScene *scene) {
 
     for (index = 0; index < 4; index++) {
         for (cell = 0; cell < gOwnerInfoButtonCellCounts[index]; cell++) {
-            func_02102c14(2, gOwnerInfoButtonCells[index].mCellIds[cell], 1);
-            func_02102ecc(2, gOwnerInfoButtonCells[index].mCellIds[cell], scene->mButtonOffsets[index].mX << 4 >> 0x10,
-                          scene->mButtonOffsets[index].mY << 4 >> 0x10);
+            SetCellVisible(2, gOwnerInfoButtonCells[index].mCellIds[cell], 1);
+            SetCellShift(2, gOwnerInfoButtonCells[index].mCellIds[cell], scene->mButtonOffsets[index].mX << 4 >> 0x10,
+                         scene->mButtonOffsets[index].mY << 4 >> 0x10);
         }
     }
     for (index = 0; index < 0xb; index++) {
-        func_02102c14(2, gOwnerInfoPageCellIds[index], 1);
-        func_02102ecc(2, gOwnerInfoPageCellIds[index], 0, scene->mPageSlideY << 4 >> 0x10);
+        SetCellVisible(2, gOwnerInfoPageCellIds[index], 1);
+        SetCellShift(2, gOwnerInfoPageCellIds[index], 0, scene->mPageSlideY << 4 >> 0x10);
     }
     dogCount = 0;
     for (index = 0; index < 3; index++) {
-        func_02102c14(2, gOwnerInfoDogCellIds[index], dogCount);
+        SetCellVisible(2, gOwnerInfoDogCellIds[index], dogCount);
         firstCell = gOwnerInfoDogMarkCells[index].mFirstCellId;
-        func_02102c14(2, firstCell, dogCount);
+        SetCellVisible(2, firstCell, dogCount);
         secondCell = gOwnerInfoDogMarkCells[index].mSecondCellId;
-        func_02102c14(2, secondCell, dogCount);
-        func_02102ecc(2, firstCell, dogCount, scene->mPageSlideY << 4 >> 0x10);
-        func_02102ecc(2, secondCell, dogCount, scene->mPageSlideY << 4 >> 0x10);
+        SetCellVisible(2, secondCell, dogCount);
+        SetCellShift(2, firstCell, dogCount, scene->mPageSlideY << 4 >> 0x10);
+        SetCellShift(2, secondCell, dogCount, scene->mPageSlideY << 4 >> 0x10);
     }
     for (index = 0; index < 3; index++) {
         dog = func_01ffdb08((s16) index);
         if (dog != NULL) {
-            func_02102c14(2, gOwnerInfoDogCellIds[dogCount], 1);
-            func_02102ecc(2, gOwnerInfoDogCellIds[dogCount], 0, scene->mPageSlideY << 4 >> 0x10);
+            SetCellVisible(2, gOwnerInfoDogCellIds[dogCount], 1);
+            SetCellShift(2, gOwnerInfoDogCellIds[dogCount], 0, scene->mPageSlideY << 4 >> 0x10);
             if (func_020280f0(dog) == 0) {
-                func_02102c14(2, gOwnerInfoDogMarkCells[dogCount].mFirstCellId, 1);
-                func_02102c14(2, gOwnerInfoDogMarkCells[dogCount].mSecondCellId, 0);
+                SetCellVisible(2, gOwnerInfoDogMarkCells[dogCount].mFirstCellId, 1);
+                SetCellVisible(2, gOwnerInfoDogMarkCells[dogCount].mSecondCellId, 0);
             } else {
-                func_02102c14(2, gOwnerInfoDogMarkCells[dogCount].mFirstCellId, 0);
-                func_02102c14(2, gOwnerInfoDogMarkCells[dogCount].mSecondCellId, 1);
+                SetCellVisible(2, gOwnerInfoDogMarkCells[dogCount].mFirstCellId, 0);
+                SetCellVisible(2, gOwnerInfoDogMarkCells[dogCount].mSecondCellId, 1);
             }
             dogCount++;
         }
     }
     cellIdPtr = (u8 *) &gOwnerInfoIconCellId;
-    func_02102c14(2, *cellIdPtr, 1);
-    func_02102ecc(2, *cellIdPtr, (s16) (scene->mIconOffsetX >> 0xc), (s16) (scene->mIconOffsetY >> 0xc));
+    SetCellVisible(2, *cellIdPtr, 1);
+    SetCellShift(2, *cellIdPtr, (s16) (scene->mIconOffsetX >> 0xc), (s16) (scene->mIconOffsetY >> 0xc));
     cellIdPtr = (u8 *) &gOwnerInfoEditButtonCellId;
-    func_02102c14(2, *cellIdPtr, 1);
-    func_02102ecc(2, *cellIdPtr, scene->mEditButtonSlideX << 4 >> 0x10, 0);
+    SetCellVisible(2, *cellIdPtr, 1);
+    SetCellShift(2, *cellIdPtr, scene->mEditButtonSlideX << 4 >> 0x10, 0);
     for (index = 0; index < 2; index++) {
-        func_02102c14(2, gOwnerInfoEditSlideCellIds[index], 1);
-        func_02102ecc(2, gOwnerInfoEditSlideCellIds[index], scene->mEditCellsSlideX << 4 >> 0x10, 0);
+        SetCellVisible(2, gOwnerInfoEditSlideCellIds[index], 1);
+        SetCellShift(2, gOwnerInfoEditSlideCellIds[index], scene->mEditCellsSlideX << 4 >> 0x10, 0);
     }
 }

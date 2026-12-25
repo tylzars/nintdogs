@@ -76,7 +76,7 @@ static inline void func_0211576c_inline3(struct Unk021153a0 *a0, struct Unk027c0
 
 void func_0211576c(struct Unk021153a0 *a0) {
     void *v2;
-    const struct Unk02115084W *v3;
+    const struct DogAccessory *v3;
     s32 v4;
     s32 v5;
     s32 v6;
@@ -89,8 +89,8 @@ void func_0211576c(struct Unk021153a0 *a0) {
         return;
     }
     v3 = &data_02132514[a0->mUnk_88];
-    v4 = v3->mUnk_02;
-    switch (v3->mUnk_00) {
+    v4 = v3->mJointIndex;
+    switch (v3->mKind) {
         case 0:
             break;
         case 1:
@@ -117,20 +117,20 @@ void func_0211576c(struct Unk021153a0 *a0) {
                    a0->mUnk_00.mModelMtx.mRows[1].z);
     SetVec3_inline(&b0[3], a0->mUnk_00.mModelMtx.mRows[2].x, a0->mUnk_00.mModelMtx.mRows[2].y,
                    a0->mUnk_00.mModelMtx.mRows[2].z);
-    v7 = v3->mUnk_01;
+    v7 = v3->mScaleTableIndex;
     if (v7 == 0) {
         a0->mUnk_00.mScale.x = v6;
         a0->mUnk_00.mScale.y = v6;
         a0->mUnk_00.mScale.z = v6;
     } else {
-        v8 = &data_02132260[v7].mUnk_00[v5];
-        a0->mUnk_00.mScale.x = MUL_FIXED12_ROUNDED(v8->mUnk_00, v6);
-        a0->mUnk_00.mScale.y = MUL_FIXED12_ROUNDED(v8->mUnk_02, v6);
-        a0->mUnk_00.mScale.z = MUL_FIXED12_ROUNDED(v8->mUnk_04, v6);
+        v8 = &data_02132260[v7].mBreedScales[v5];
+        a0->mUnk_00.mScale.x = MUL_FIXED12_ROUNDED(v8->mX, v6);
+        a0->mUnk_00.mScale.y = MUL_FIXED12_ROUNDED(v8->mY, v6);
+        a0->mUnk_00.mScale.z = MUL_FIXED12_ROUNDED(v8->mZ, v6);
     }
-    ScaleVec3_inline(&b0[1], v3->mUnk_04[v5].mUnk_00);
-    ScaleVec3_inline(&b0[2], v3->mUnk_04[v5].mUnk_02);
-    ScaleVec3_inline(&b0[3], v3->mUnk_04[v5].mUnk_04);
+    ScaleVec3_inline(&b0[1], v3->mBreedOffsets[v5].mX);
+    ScaleVec3_inline(&b0[2], v3->mBreedOffsets[v5].mY);
+    ScaleVec3_inline(&b0[3], v3->mBreedOffsets[v5].mZ);
     a0->mUnk_00.mPos.x = b0[0].x + MUL_FIXED12_ROUNDED(v6, b0[1].x + b0[2].x + b0[3].x);
     a0->mUnk_00.mPos.y = b0[0].y + MUL_FIXED12_ROUNDED(v6, b0[1].y + b0[2].y + b0[3].y);
     a0->mUnk_00.mPos.z = b0[0].z + MUL_FIXED12_ROUNDED(v6, b0[1].z + b0[2].z + b0[3].z);
@@ -302,7 +302,7 @@ s32 func_02115354(struct DogObject *a0) {
 void func_02115084(Vec3 *a0, void *a1, s32 a2) {
     s32 v2;
     s32 v3;
-    const struct Unk02115084W *v4;
+    const struct DogAccessory *v4;
     const struct Unk02115084X *v8;
     s32 v15;
     Vec3 b0[4];
@@ -318,15 +318,15 @@ void func_02115084(Vec3 *a0, void *a1, s32 a2) {
     SetVec3_inline(&b0[1], b80.mRows[0].x, b80.mRows[0].y, b80.mRows[0].z);
     SetVec3_inline(&b0[2], b80.mRows[1].x, b80.mRows[1].y, b80.mRows[1].z);
     SetVec3_inline(&b0[3], b80.mRows[2].x, b80.mRows[2].y, b80.mRows[2].z);
-    if (v4->mUnk_01 == 0) {
+    if (v4->mScaleTableIndex == 0) {
         v15 = v3;
     } else {
-        v8 = &data_02132260[v4->mUnk_01].mUnk_00[v2];
-        v15 = MUL_FIXED12_ROUNDED(v8->mUnk_02, v3);
+        v8 = &data_02132260[v4->mScaleTableIndex].mBreedScales[v2];
+        v15 = MUL_FIXED12_ROUNDED(v8->mY, v3);
     }
-    ScaleVec3_inline(&b0[1], v4->mUnk_04[v2].mUnk_00);
-    ScaleVec3_inline(&b0[2], v4->mUnk_04[v2].mUnk_02);
-    ScaleVec3_inline(&b0[3], v4->mUnk_04[v2].mUnk_04);
+    ScaleVec3_inline(&b0[1], v4->mBreedOffsets[v2].mX);
+    ScaleVec3_inline(&b0[2], v4->mBreedOffsets[v2].mY);
+    ScaleVec3_inline(&b0[3], v4->mBreedOffsets[v2].mZ);
     b56.x = b0[0].x + MUL_FIXED12_ROUNDED(v3, b0[1].x + b0[2].x + b0[3].x);
     b56.y = b0[0].y + MUL_FIXED12_ROUNDED(v3, b0[1].y + b0[2].y + b0[3].y);
     b56.z = b0[0].z + MUL_FIXED12_ROUNDED(v3, b0[1].z + b0[2].z + b0[3].z);

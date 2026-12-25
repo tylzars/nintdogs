@@ -123,7 +123,7 @@ void func_020f9a28(void) {
         return;
     }
     HideKeepNumber();
-    func_02102c14(3, 0, 0);
+    SetCellVisible(3, 0, 0);
 }
 
 void OpenClockWindow(void) {

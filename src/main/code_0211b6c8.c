@@ -102,10 +102,10 @@ void InitOptionSystemScene(struct OptionSystemScene *scene) {
     buttonImages = FindConsoleFile(0x12, "/optionSystem_obj.nce.bncd");
     labelLayout = FindConsoleFile(0x12, "/optionSystem.bnll");
     buttonPalette = FindConsoleFile(0x12, "/fs_optionSystem_obj.NCLR");
-    func_0210350c(2, buttonRects);
-    func_02103540(2, buttonLayout);
-    func_0210334c(2, buttonImages);
-    func_021032f0(2, buttonPalette);
+    SetLayerRects(2, buttonRects);
+    SetLayerCellLayout(2, buttonLayout);
+    SetLayerNceData(2, buttonImages);
+    SetLayerPalette(2, buttonPalette);
     ResetTextBoxes();
     for (loopIndex = 0; loopIndex < 2; loopIndex++) {
         FindOrCreateObjTextBox(0, buttonImages, buttonLayout, gOptionSystemBoxIds[loopIndex], 0);
@@ -118,12 +118,11 @@ void InitOptionSystemScene(struct OptionSystemScene *scene) {
     LoadConsoleSubBg(0x12, "/fs_optionSystem_bg.NCLR", "/fs_optionSystem_bg.NCGR", "/fs_optionSystem_bg.NSCR",
                      "/fs_option_bg.NSCR");
     for (index = 0; index < 0x12; index++) {
-        func_02102ecc(2, gOptionSystemRowCellIds[index], scene->mRowSlideX << 4 >> 0x10,
-                      scene->mRowSlideY << 4 >> 0x10);
+        SetCellShift(2, gOptionSystemRowCellIds[index], scene->mRowSlideX << 4 >> 0x10, scene->mRowSlideY << 4 >> 0x10);
     }
     for (loopIndex = 0; loopIndex < 4; loopIndex++) {
-        func_02102ecc(2, gOptionSystemExitSlideCellIds[loopIndex], scene->mExitSlideX << 4 >> 0x10,
-                      scene->mExitSlideY << 4 >> 0x10);
+        SetCellShift(2, gOptionSystemExitSlideCellIds[loopIndex], scene->mExitSlideX << 4 >> 0x10,
+                     scene->mExitSlideY << 4 >> 0x10);
     }
     func_020cefd4(&scene->mSettings);
     scene->mSavedSettings = scene->mSettings;
@@ -147,9 +146,9 @@ void InitOptionSystemScene(struct OptionSystemScene *scene) {
     for (index = 0; index < 4; index++) {
         for (choice = 0; choice < gOptionChoiceCounts[index]; choice++) {
             if (choice == scene->mRowChoices[index]) {
-                func_02102c14(2, (u16) gOptionChoiceCells[index].mCellIds[choice], 1);
+                SetCellVisible(2, (u16) gOptionChoiceCells[index].mCellIds[choice], 1);
             } else {
-                func_02102c14(2, (u16) gOptionChoiceCells[index].mCellIds[choice], 0);
+                SetCellVisible(2, (u16) gOptionChoiceCells[index].mCellIds[choice], 0);
             }
         }
     }
@@ -227,7 +226,7 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
             }
             touchX = gTouchState.mX;
             touchY = gTouchState.mY;
-            rectId = func_021027bc(2, touchX, touchY);
+            rectId = FindRectAtPoint(2, touchX, touchY);
             if ((gTouchState.mFlags & 2) == 0) {
                 break;
             }
@@ -292,9 +291,9 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
                 for (j = 0; j < 4; j++) {
                     for (choiceIndex = 0; choiceIndex < gOptionChoiceCounts[j]; choiceIndex++) {
                         if (choiceIndex == scene->mRowChoices[j]) {
-                            func_02102c14(2, (u16) gOptionChoiceCells[j].mCellIds[choiceIndex], 1);
+                            SetCellVisible(2, (u16) gOptionChoiceCells[j].mCellIds[choiceIndex], 1);
                         } else {
-                            func_02102c14(2, (u16) gOptionChoiceCells[j].mCellIds[choiceIndex], 0);
+                            SetCellVisible(2, (u16) gOptionChoiceCells[j].mCellIds[choiceIndex], 0);
                         }
                     }
                 }
@@ -412,11 +411,11 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
             break;
     }
     for (stepOrCell = 0; stepOrCell < 0x12; stepOrCell++) {
-        func_02102ecc(2, gOptionSystemRowCellIds[stepOrCell], scene->mRowSlideX << 4 >> 0x10,
-                      scene->mRowSlideY << 4 >> 0x10);
+        SetCellShift(2, gOptionSystemRowCellIds[stepOrCell], scene->mRowSlideX << 4 >> 0x10,
+                     scene->mRowSlideY << 4 >> 0x10);
     }
     for (i = 0; i < 4; i++) {
-        func_02102ecc(2, gOptionSystemExitSlideCellIds[i], scene->mExitSlideX << 4 >> 0x10,
-                      scene->mExitSlideY << 4 >> 0x10);
+        SetCellShift(2, gOptionSystemExitSlideCellIds[i], scene->mExitSlideX << 4 >> 0x10,
+                     scene->mExitSlideY << 4 >> 0x10);
     }
 }

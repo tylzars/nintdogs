@@ -61,10 +61,10 @@ void LoadDcPointDisplay(s32 archiveId, struct DcPointPanel *dcPoint) {
     cellLayout = FindConsoleFile(archiveId, "/dc_point.bncl");
     nceData = FindConsoleFile(archiveId, "/dc_point.nce.bncd");
     paletteData = FindConsoleFile(archiveId, "/dc_point.NCLR");
-    func_0210350c(0, rects);
-    func_02103540(0, cellLayout);
-    func_0210334c(0, nceData);
-    func_021032f0(0, paletteData);
+    SetLayerRects(0, rects);
+    SetLayerCellLayout(0, cellLayout);
+    SetLayerNceData(0, nceData);
+    SetLayerPalette(0, paletteData);
     distance = func_020dc900();
     framesLeft = data_02159e74->mUnk_04->mUnk_02;
     totalPoints = (u16) data_02159e94->mUnk_56;

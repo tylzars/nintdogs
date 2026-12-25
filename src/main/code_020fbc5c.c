@@ -65,13 +65,13 @@ void DrawClockHands(s32 screen, s32 hourCell, s32 minuteCell, s32 secondCell) {
     minuteAngle = (((u32) time->mMinute << 16) / 60);
     hourHandAngle = minuteAngle / 12 + hourAngle;
     if (hourCell != CLOCK_HAND_NONE) {
-        func_0210309c(screen, hourCell, -0x20, -0x20, 0x1000, 0x1000, hourHandAngle, 0x1f, 1);
+        SetCellTransform(screen, hourCell, -0x20, -0x20, 0x1000, 0x1000, hourHandAngle, 0x1f, 1);
     }
     if (minuteCell != CLOCK_HAND_NONE) {
-        func_0210309c(screen, minuteCell, -0x20, -0x20, 0x1000, 0x1000, minuteAngle, 0x1e, 1);
+        SetCellTransform(screen, minuteCell, -0x20, -0x20, 0x1000, 0x1000, minuteAngle, 0x1e, 1);
     }
     if (secondCell != CLOCK_HAND_NONE) {
-        func_0210309c(screen, secondCell, -0x20, -0x20, 0x1000, 0x1000, secondAngle, 0x1d, 1);
+        SetCellTransform(screen, secondCell, -0x20, -0x20, 0x1000, 0x1000, secondAngle, 0x1d, 1);
     }
 }
 

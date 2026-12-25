@@ -167,7 +167,7 @@ struct Unk0200562c *func_020daf08(struct Unk0207d42cB **a0);
 struct Unk02159e84 *func_020dae68(struct Unk0207d42cB **a0, s32 *a1);
 
 struct Unk020db208Z;
-struct Unk02159e88B;
+struct ScreenSwap;
 
 struct Unk020db208Z {
     /* 0 */ s16 mUnk_00;
@@ -180,7 +180,7 @@ s32 func_020db208(struct Unk02159e84 *a0);
 void func_020db600(void);
 void func_020db638(s32 a0);
 s32 func_020db69c(void);
-void func_020db7fc(struct Unk02159e88B *a0);
+void func_020db7fc(struct ScreenSwap *a0);
 void func_020db9a8(void);
 s32 func_020dba70(void);
 s32 func_020dbab8(void);

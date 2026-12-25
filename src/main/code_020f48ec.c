@@ -298,12 +298,12 @@ void UpdateKeepBackButton(struct KeepState *keep) {
         showSub = 1;
     }
     if (keep->mMainBackButton.mState == BUTTON_STATE_DISABLED) {
-        func_02102c14(1, 0x17, showMain);
+        SetCellVisible(1, 0x17, showMain);
     } else {
         SetButtonVisible(&keep->mMainBackButton, showMain);
     }
     if (keep->mMainBackButton.mState == BUTTON_STATE_DISABLED) {
-        func_02102c14(3, 0x17, showSub);
+        SetCellVisible(3, 0x17, showSub);
     } else {
         SetButtonVisible(&keep->mSubBackButton, showSub);
     }
@@ -316,6 +316,6 @@ void UpdateKeepBackButton(struct KeepState *keep) {
     if (useVariant == 0) {
         return;
     }
-    func_02102c14(1, 0x18, showMain);
-    func_02102c14(3, 0x18, showSub);
+    SetCellVisible(1, 0x18, showMain);
+    SetCellVisible(3, 0x18, showSub);
 }

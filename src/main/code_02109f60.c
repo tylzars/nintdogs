@@ -66,10 +66,10 @@ void InitDigitalClock(struct DigitalClock *clock) {
     struct ClockState *dateTime;
 
     files = &gConsole->mClock3d;
-    func_0210350c(0, 0);
-    func_02103540(0, files->mCellLayout);
-    func_0210334c(0, files->mImages);
-    func_021032f0(0, files->mPalette);
+    SetLayerRects(0, 0);
+    SetLayerCellLayout(0, files->mCellLayout);
+    SetLayerNceData(0, files->mImages);
+    SetLayerPalette(0, files->mPalette);
     dateTime = &gConsole->mClock;
     func_020ecdcc(&clock->mMonthNumber, 0, 2, 0xe, 2, dateTime->mNow.mDateHour.mMonth, 0, 0);
     func_020ecdcc(&clock->mDayNumber, 0, 2, 0x11, 2, dateTime->mNow.mDateHour.mDay, 0, 0);
@@ -96,10 +96,10 @@ void AdvanceDigitalClock(struct DigitalClock *clock) {
         }
         if (clock->mPrevPowCntBit15Clear == 1) {
             files = &gConsole->mClock3d;
-            func_0210350c(0, 0);
-            func_02103540(0, files->mCellLayout);
-            func_0210334c(0, files->mImages);
-            func_021032f0(0, files->mPalette);
+            SetLayerRects(0, 0);
+            SetLayerCellLayout(0, files->mCellLayout);
+            SetLayerNceData(0, files->mImages);
+            SetLayerPalette(0, files->mPalette);
             reloadTime = &gConsole->mClock;
             func_020ecdcc(&clock->mMonthNumber, 0, 2, 0xe, 2, reloadTime->mNow.mDateHour.mMonth, 0, 0);
             func_020ecdcc(&clock->mDayNumber, 0, 2, 0x11, 2, reloadTime->mNow.mDateHour.mDay, 0, 0);
@@ -117,40 +117,40 @@ void AdvanceDigitalClockMain(void) {
     s32 j;
 
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
-        func_02102bc0(0, gDigitalClockPal1Cells, 0);
-        func_02102bc0(0, gDigitalClockPal0Cells, 0);
-        func_02102aec(0, gDigitalClockPal1Cells, 1);
-        func_02102aec(0, gDigitalClockPal0Cells, 0);
+        SetCellListVisible(0, gDigitalClockPal1Cells, 0);
+        SetCellListVisible(0, gDigitalClockPal0Cells, 0);
+        SetCellListPalette(0, gDigitalClockPal1Cells, 1);
+        SetCellListPalette(0, gDigitalClockPal0Cells, 0);
         for (j = 0; j < 0xa; j++) {
-            func_02102c14(0, (u16) (j + 2), 0);
+            SetCellVisible(0, (u16) (j + 2), 0);
         }
-        func_02102c14(0, 0xc, 0);
-        func_02102c14(0, 0xd, 0);
+        SetCellVisible(0, 0xc, 0);
+        SetCellVisible(0, 0xd, 0);
         return;
     }
-    func_02102bc0(0, gDigitalClockPal1Cells, 1);
-    func_02102bc0(0, gDigitalClockPal0Cells, 1);
-    func_02102aec(0, gDigitalClockPal1Cells, 1);
-    func_02102aec(0, gDigitalClockPal0Cells, 0);
+    SetCellListVisible(0, gDigitalClockPal1Cells, 1);
+    SetCellListVisible(0, gDigitalClockPal0Cells, 1);
+    SetCellListPalette(0, gDigitalClockPal1Cells, 1);
+    SetCellListPalette(0, gDigitalClockPal0Cells, 0);
     for (i = 0; i < 0xa; i++) {
-        func_02102c14(0, (u16) (i + 2), 0);
+        SetCellVisible(0, (u16) (i + 2), 0);
     }
-    func_02102c14(0, 0xc, 0);
-    func_02102c14(0, 0xd, 0);
+    SetCellVisible(0, 0xc, 0);
+    SetCellVisible(0, 0xd, 0);
 }
 
 void SetupDigitalClockOpen(void) {
     s32 i;
 
-    func_02102bc0(0, gDigitalClockPal1Cells, 1);
-    func_02102bc0(0, gDigitalClockPal0Cells, 1);
-    func_02102aec(0, gDigitalClockPal1Cells, 1);
-    func_02102aec(0, gDigitalClockPal0Cells, 0);
+    SetCellListVisible(0, gDigitalClockPal1Cells, 1);
+    SetCellListVisible(0, gDigitalClockPal0Cells, 1);
+    SetCellListPalette(0, gDigitalClockPal1Cells, 1);
+    SetCellListPalette(0, gDigitalClockPal0Cells, 0);
     for (i = 0; i < 0xa; i++) {
-        func_02102c14(0, (u16) (i + 2), 0);
+        SetCellVisible(0, (u16) (i + 2), 0);
     }
-    func_02102c14(0, 0xc, 0);
-    func_02102c14(0, 0xd, 0);
+    SetCellVisible(0, 0xc, 0);
+    SetCellVisible(0, 0xd, 0);
 }
 
 void AdvanceDigitalClockOpen(void) {
@@ -162,14 +162,14 @@ void NopDigitalClockSetupClose(void) {}
 void AdvanceDigitalClockClose(void) {
     s32 i;
 
-    func_02102bc0(0, gDigitalClockPal1Cells, 0);
-    func_02102bc0(0, gDigitalClockPal0Cells, 0);
-    func_02102aec(0, gDigitalClockPal1Cells, 1);
-    func_02102aec(0, gDigitalClockPal0Cells, 0);
+    SetCellListVisible(0, gDigitalClockPal1Cells, 0);
+    SetCellListVisible(0, gDigitalClockPal0Cells, 0);
+    SetCellListPalette(0, gDigitalClockPal1Cells, 1);
+    SetCellListPalette(0, gDigitalClockPal0Cells, 0);
     for (i = 0; i < 0xa; i++) {
-        func_02102c14(0, (u16) (i + 2), 0);
+        SetCellVisible(0, (u16) (i + 2), 0);
     }
-    func_02102c14(0, 0xc, 0);
-    func_02102c14(0, 0xd, 0);
+    SetCellVisible(0, 0xc, 0);
+    SetCellVisible(0, 0xd, 0);
     gPanel->mCloseDone = 1;
 }

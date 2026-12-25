@@ -5,15 +5,15 @@
 #include "code_02005e68.h"
 #include "code_020033f8.h"
 
-struct Unk02104720Z;
-void func_02104720(struct Unk02104720Z *a0);
-void func_02104688(struct Unk02104720Z *a0);
-void func_0210467c(void);
-void func_02104630(void);
-void func_02104450(struct Unk02104720Z *a0);
-void func_0210444c(void);
-void func_02104448(void);
-void func_02104410(struct Unk02104720Z *a0);
-void func_021043d8(struct Unk02104720Z *a0);
-void func_021043c0(struct Unk02104720Z *a0);
-void func_02104380(struct Unk02104720Z *a0);
+struct CompeSelectScene;
+void InitCompeSelectScene(struct CompeSelectScene *scene);
+void UpdateCompeSelectScene(struct CompeSelectScene *scene);
+void SetupCompeSelectSceneMain(void);
+void ResetCompeSelectButtons(void);
+void UpdateCompeSelectSceneMain(struct CompeSelectScene *scene);
+void NopCompeSelectSceneBeforeTransfer(void);
+void NopCompeSelectSceneAfterTransfer(void);
+void SetupCompeSelectSceneEnter(struct CompeSelectScene *scene);
+void UpdateCompeSelectSceneEnter(struct CompeSelectScene *stateFrames);
+void SetupCompeSelectSceneLeave(struct CompeSelectScene *stateFrames);
+void UpdateCompeSelectSceneLeave(struct CompeSelectScene *stateFrames);

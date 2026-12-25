@@ -66,14 +66,14 @@ void InitCountText(struct CountText *text) {
     cellLayout = FindConsoleFile(0, "/count_txt.bncl");
     objData = FindConsoleFile(0, "/count_txt.nce.bncd");
     palette = FindConsoleFile(0, "/count_txt.NCLR");
-    func_0210350c(0, 0);
-    func_02103540(0, cellLayout);
-    func_0210334c(0, objData);
-    func_021032f0(0, palette);
-    func_02102c14(0, 1, 1);
-    func_02102c14(0, 0, 0);
-    func_02102640();
-    func_02102df4(0, 1, -0x100, 0);
+    SetLayerRects(0, 0);
+    SetLayerCellLayout(0, cellLayout);
+    SetLayerNceData(0, objData);
+    SetLayerPalette(0, palette);
+    SetCellVisible(0, 1, 1);
+    SetCellVisible(0, 0, 0);
+    ClearAllCellOffsets();
+    SetCellOffset(0, 1, -0x100, 0);
 }
 
 void NopCountTextAdvance(void) {}
@@ -95,11 +95,11 @@ void AdvanceCountTextOpen(struct CountText *text) {
         return;
     }
     offset = -(0xa - frames << 8);
-    func_02102df4(0, 1, (s16) (offset / 0xa), 0);
+    SetCellOffset(0, 1, (s16) (offset / 0xa), 0);
 }
 
 void SetupCountTextClose(void) {
-    func_02102c14(0, 1, 0);
+    SetCellVisible(0, 1, 0);
 }
 
 void AdvanceCountTextClose(void) {

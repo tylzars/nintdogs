@@ -96,10 +96,10 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
     buttonImages = FindConsoleFile(0x13, "/fs_ownerInfo_obj.nce.bncd");
     labelLayout = FindConsoleFile(0x13, "/ownerInfo.bnll");
     buttonPalette = FindConsoleFile(0x13, "/fs_ownerInfo_obj.NCLR");
-    func_0210350c(2, buttonRects);
-    func_02103540(2, buttonLayout);
-    func_0210334c(2, buttonImages);
-    func_021032f0(2, buttonPalette);
+    SetLayerRects(2, buttonRects);
+    SetLayerCellLayout(2, buttonLayout);
+    SetLayerNceData(2, buttonImages);
+    SetLayerPalette(2, buttonPalette);
     ResetTextBoxes();
     dogCount = 0;
     {
@@ -163,7 +163,7 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
         if (record != NULL) {
             icon = func_020449ac(func_020276f8(record));
             cellId = gOwnerInfoDogCellIds[markIndex];
-            QueueCellImageUpload(2, cellId, func_02102cd0(2, cellId), icon->mUnk_88, icon->mUnk_8c, icon->mUnk_90, 0,
+            QueueCellImageUpload(2, cellId, GetCellPalette(2, cellId), icon->mUnk_88, icon->mUnk_8c, icon->mUnk_90, 0,
                                  0);
             markIndex++;
         }
@@ -175,17 +175,17 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
         u8 rectPairs[4][2] = {{0, 0}, {2, 0x3c}, {1, 0x3d}, {3, 0x3e}};
 
         for (row = 0; row < 4; row++) {
-            bottomY = func_0210303c(2, rectPairs[row][1]);
-            shiftY = bottomY - func_0210303c(2, rectPairs[row][0]) << 0xc;
+            bottomY = GetCellLayoutY(2, rectPairs[row][1]);
+            shiftY = bottomY - GetCellLayoutY(2, rectPairs[row][0]) << 0xc;
             scene->mButtonShiftY[row] = shiftY;
         }
     }
-    endX = func_0210306c(2, 0x41);
-    scene->mIconShiftX = endX - func_0210306c(2, 7) << 0xc;
-    endY = func_0210303c(2, 0x41);
-    scene->mIconShiftY = endY - func_0210303c(2, 7) << 0xc;
+    endX = GetCellLayoutX(2, 0x41);
+    scene->mIconShiftX = endX - GetCellLayoutX(2, 7) << 0xc;
+    endY = GetCellLayoutY(2, 0x41);
+    scene->mIconShiftY = endY - GetCellLayoutY(2, 7) << 0xc;
     for (cellIndex = 0; cellIndex < 0x43; cellIndex++) {
-        func_02102c14(2, (u16) cellIndex, 0);
+        SetCellVisible(2, (u16) cellIndex, 0);
     }
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
@@ -378,7 +378,7 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
             }
             firstTouchX = gTouchState.mX;
             firstTouchY = gTouchState.mY;
-            if (func_021027bc(2, firstTouchX, firstTouchY) == 0) {
+            if (FindRectAtPoint(2, firstTouchX, firstTouchY) == 0) {
                 InitButton(&scene->mButton, 2, 0x20, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
                 PressButton(&scene->mButton, (s16) firstTouchX, (s16) firstTouchY);
                 scene->mChoice = -2;
@@ -408,7 +408,7 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
             }
             if (scene->mChoice == 0) {
                 InitButton(&scene->mButton, 2, 7, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
-                func_02102c14(2, 0x42, 1);
+                SetCellVisible(2, 0x42, 1);
             } else {
                 InitButton(&scene->mButton, 2, gOwnerInfoButtonCells[scene->mChoice].mCellIds[0], 1, 4, 5, 0, 0, 0, 0xa,
                            0xa);
@@ -550,7 +550,7 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
                 }
             }
             if (scene->mButton.mState == BUTTON_STATE_RELEASED) {
-                func_02102c14(2, 0x42, 0);
+                SetCellVisible(2, 0x42, 0);
             }
             break;
         case 8:

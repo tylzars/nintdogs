@@ -114,11 +114,11 @@ void InitTrickListScene(struct TrickListScene *scene) {
     labelLayout = FindConsoleFile(0x42, "/trickList.bnll");
     nceData = FindConsoleFile(0x42, "/fs_trickList_obj.nce.bncd");
     palette = FindConsoleFile(0x42, "/fs_trickList_obj.NCLR");
-    func_0210350c(2, rects);
-    func_02103540(2, cellLayout);
-    func_021034d8(2, labelLayout);
-    func_0210334c(2, nceData);
-    func_021032f0(2, palette);
+    SetLayerRects(2, rects);
+    SetLayerCellLayout(2, cellLayout);
+    SetLayerLabelLayout(2, labelLayout);
+    SetLayerNceData(2, nceData);
+    SetLayerPalette(2, palette);
     LoadConsoleSubBg(0x42, "/fs_trickList_bg.NCLR", "/fs_trickList_bg.NCGR", "/fs_trickList_mask_bg.NSCR",
                      "/fs_trickList_scroll_bg.NSCR");
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
@@ -163,7 +163,7 @@ void InitTrickListScene(struct TrickListScene *scene) {
     }
     if (func_020449c4((s16) params[0]) != 0) {
         for (hiddenCell = 0; hiddenCell < 6; hiddenCell++) {
-            func_02102c14(2, (u16) (hiddenCell + 9), 0);
+            SetCellVisible(2, (u16) (hiddenCell + 9), 0);
         }
         scene->mState = TRICK_LIST_STATE_VIEW_ONLY;
         messageArg = 1;
@@ -222,7 +222,7 @@ void UpdateTrickListSceneMain(struct TrickListScene *scene) {
             if (gConsole->mSubTouchEnabled == 0) {
                 return;
             }
-            rect = func_021027bc(2, gTouchState.mX, gTouchState.mY);
+            rect = FindRectAtPoint(2, gTouchState.mX, gTouchState.mY);
             if ((gTouchState.mFlags & 2) == 0) {
                 return;
             }
@@ -244,9 +244,9 @@ void UpdateTrickListSceneMain(struct TrickListScene *scene) {
             row = scene->mTouchedRow;
             if (row >= 0 && GetScrollListItemIndex(&scene->mScrollList, row) >= 0) {
                 slot = GetScrollListRowSlot(&scene->mScrollList, scene->mTouchedRow);
-                func_02102d24(2, (u16) (slot + 0xf), 2);
-                func_02102df4(2, (u16) (slot + 0x16), 2, 2);
-                func_02102df4(2, (u16) (u32) (slot + 0xf), 2, 2);
+                SetCellPalette(2, (u16) (slot + 0xf), 2);
+                SetCellOffset(2, (u16) (slot + 0x16), 2, 2);
+                SetCellOffset(2, (u16) (u32) (slot + 0xf), 2, 2);
                 func_0208ff8c(2);
                 SetKeepTouchEnabled(FALSE);
                 scene->mState = TRICK_LIST_STATE_FLASH;
@@ -260,9 +260,9 @@ void UpdateTrickListSceneMain(struct TrickListScene *scene) {
                 return;
             }
             pressedSlot = GetScrollListRowSlot(&scene->mScrollList, scene->mTouchedRow);
-            func_02102d24(2, (u16) (pressedSlot + 0xf), 1);
-            func_02102df4(2, (u16) (pressedSlot + 0x16), 0, 0);
-            func_02102df4(2, (u16) (u32) (pressedSlot + 0xf), 0, 0);
+            SetCellPalette(2, (u16) (pressedSlot + 0xf), 1);
+            SetCellOffset(2, (u16) (pressedSlot + 0x16), 0, 0);
+            SetCellOffset(2, (u16) (u32) (pressedSlot + 0xf), 0, 0);
             scene->mStateFrames = 0;
             scene->mState = TRICK_LIST_STATE_ASK;
             return;
@@ -495,7 +495,7 @@ void SetupHotelSelectDogs(struct HotelSelectScene *scene) {
             }
             func_020c6a7c(GetConsoleArchiveHeap(), homeDog->mUnk_00, homeDog->mUnk_02, &self->mHomeDogIcons[i]);
             QueueCellImageUpload(2, self->mHomeDogCells[i].mIconCellId,
-                                 func_02102cd0(2, self->mHomeDogCells[i].mIconCellId),
+                                 GetCellPalette(2, self->mHomeDogCells[i].mIconCellId),
                                  self->mHomeDogIcons[i].mCellLayout, self->mHomeDogIcons[i].mNceData,
                                  self->mHomeDogIcons[i].mPalette, sourceIndex, homePalette);
         }
@@ -521,7 +521,7 @@ void SetupHotelSelectDogs(struct HotelSelectScene *scene) {
             }
             func_020c6a7c(GetConsoleArchiveHeap(), hotelDog->mUnk_00, hotelDog->mUnk_02, &self->mHotelDogIcons[i]);
             QueueCellImageUpload(2, self->mHomeDogCells[entry].mIconCellId,
-                                 func_02102cd0(2, self->mHomeDogCells[entry].mIconCellId),
+                                 GetCellPalette(2, self->mHomeDogCells[entry].mIconCellId),
                                  self->mHotelDogIcons[i].mCellLayout, self->mHotelDogIcons[i].mNceData,
                                  self->mHotelDogIcons[i].mPalette, hotelSourceIndex, hotelPalette);
         }

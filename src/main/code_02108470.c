@@ -106,11 +106,11 @@ void InitDsPoint(struct DsPointScreen *screen) {
     labels = FindConsoleFile(0, "/ds_point.bnll");
     objBank = FindConsoleFile(0, "/ds_point_obj.nce.bncd");
     palette = FindConsoleFile(0, "/ds_point_obj.NCLR");
-    func_0210350c(0, rects);
-    func_02103540(0, layout);
-    func_021034d8(0, labels);
-    func_0210334c(0, objBank);
-    func_021032f0(0, palette);
+    SetLayerRects(0, rects);
+    SetLayerCellLayout(0, layout);
+    SetLayerLabelLayout(0, labels);
+    SetLayerNceData(0, objBank);
+    SetLayerPalette(0, palette);
     SetConsoleMessageFile(0, 0, 5);
     func_020ecdcc(&screen->mSecondsDigits, 0, 5, 0, 2, screen->mSeconds, 0, 0xc);
     screen->mUnk_34 = FindOrCreateObjTextBox(1, objBank, layout, 4, gConsole->mUnk_483c);
@@ -143,7 +143,7 @@ void AdvanceDsPoint(struct DsPointScreen *screen) {
         StartSlideOut(&screen->mLeftSlide);
         StartSlideOut(&screen->mTopSlide);
     } else if (text->mTextRequested != 0) {
-        font = func_02103290(0);
+        font = GetLayerLabelLayout(0);
         FillObjTextBox(screen->mUnk_34, 0);
         PrintTextBox(1, font, 4, 0, text->mText);
         text->mTextRequested = 0;

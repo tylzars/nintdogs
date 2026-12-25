@@ -87,9 +87,9 @@ void InitInfoScene(void) {
     rects = FindConsoleFile(0, "/consoleStat.bnbl");
     cellLayout = FindConsoleFile(0, "/consoleStat.bncl");
     cells = FindConsoleFile(0, "/consoleStat.nce.bncd");
-    func_0210350c(2, rects);
-    func_02103540(2, cellLayout);
-    func_0210334c(2, cells);
+    SetLayerRects(2, rects);
+    SetLayerCellLayout(2, cellLayout);
+    SetLayerNceData(2, cells);
 }
 
 void NopUpdateInfoScene(void) {}
@@ -103,7 +103,7 @@ void UpdateInfoSceneMain(void) {
     if ((gTouchState.mFlags & 2) == 0) {
         return;
     }
-    if (func_021027bc(2, gTouchState.mX, gTouchState.mY) != 0) {
+    if (FindRectAtPoint(2, gTouchState.mX, gTouchState.mY) != 0) {
         return;
     }
     RequestMainMenuScene();

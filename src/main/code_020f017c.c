@@ -86,7 +86,7 @@ void ResetItemListSelection(void) {
         return;
     }
     for (i = 0; i < 6; i++) {
-        func_02103240(2, i + 7, func_02103268(2, 0xe));
+        SetCellImage(2, i + 7, GetCellImage(2, 0xe));
     }
     GetItemListScene(gConsole)->mState = 0;
 }

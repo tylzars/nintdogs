@@ -156,11 +156,11 @@ void InitMapScene(struct MenuScene *work) {
     labelLayout = FindConsoleFile(0x2b, "/ht_map_00.bnll");
     cells = FindConsoleFile(0x2b, "/ht_map_obj_00.nce.bncd");
     palette = FindConsoleFile(0x2b, "/ht_map_obj_00.NCLR");
-    func_0210350c(2, rects);
-    func_02103540(2, cellLayout);
-    func_021034d8(2, labelLayout);
-    func_0210334c(2, cells);
-    func_021032f0(2, palette);
+    SetLayerRects(2, rects);
+    SetLayerCellLayout(2, cellLayout);
+    SetLayerLabelLayout(2, labelLayout);
+    SetLayerNceData(2, cells);
+    SetLayerPalette(2, palette);
     SetConsoleMessageFile(2, 0, 0);
     ResetTextBoxes();
     label = gMapLabels;
@@ -178,7 +178,7 @@ void InitMapScene(struct MenuScene *work) {
     }
     func_02102608(2, 2);
     ShowMoneyCounter();
-    func_02102bc0(2, gMapAllButtonCells, 0);
+    SetCellListVisible(2, gMapAllButtonCells, 0);
     InitButton(&work->mButton0, 2, 1, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
     InitButton(&work->mButton1, 2, 3, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
     InitButton(&work->mButton2, 2, 2, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
@@ -229,10 +229,10 @@ void UpdateMapSceneMain(struct MenuScene *work) {
         if ((gTouchState.mFlags & 2) != 0) {
             touchX = NarrowToS16(gTouchState.mX);
             touchY = NarrowToS16(gTouchState.mY);
-            switch (func_021027bc(2, touchX, touchY)) {
+            switch (FindRectAtPoint(2, touchX, touchY)) {
                 case 1:
                     if (PressButton(&work->mButton0, touchX, touchY) != 0) {
-                        func_02102bc0(2, gMapButtonCells1, 1);
+                        SetCellListVisible(2, gMapButtonCells1, 1);
                         func_020f4e00();
                         DisableOtherMapButtons(work, &work->mButton0);
                         SetKeepTouchEnabled(0);
@@ -240,7 +240,7 @@ void UpdateMapSceneMain(struct MenuScene *work) {
                     break;
                 case 3:
                     if (PressButton(&work->mButton1, touchX, touchY) != 0) {
-                        func_02102bc0(2, gMapButtonCells3, 1);
+                        SetCellListVisible(2, gMapButtonCells3, 1);
                         func_020f4e00();
                         DisableOtherMapButtons(work, &work->mButton1);
                         SetKeepTouchEnabled(0);
@@ -248,7 +248,7 @@ void UpdateMapSceneMain(struct MenuScene *work) {
                     break;
                 case 2:
                     if (PressButton(&work->mButton2, touchX, touchY) != 0) {
-                        func_02102bc0(2, gMapButtonCells2, 1);
+                        SetCellListVisible(2, gMapButtonCells2, 1);
                         func_020f4e00();
                         DisableOtherMapButtons(work, &work->mButton2);
                         SetKeepTouchEnabled(0);
@@ -256,7 +256,7 @@ void UpdateMapSceneMain(struct MenuScene *work) {
                     break;
                 case 0:
                     if (PressButton(&work->mButton3, touchX, touchY) != 0) {
-                        func_02102bc0(2, gMapButtonCells0, 1);
+                        SetCellListVisible(2, gMapButtonCells0, 1);
                         func_020f4e00();
                         DisableOtherMapButtons(work, &work->mButton3);
                         SetKeepTouchEnabled(0);
@@ -264,7 +264,7 @@ void UpdateMapSceneMain(struct MenuScene *work) {
                     break;
                 case 4:
                     if (PressButton(&work->mButton4, touchX, touchY) != 0) {
-                        func_02102bc0(2, gMapButtonCells4, 1);
+                        SetCellListVisible(2, gMapButtonCells4, 1);
                         func_020f4e00();
                         DisableOtherMapButtons(work, &work->mButton4);
                         SetKeepTouchEnabled(0);
@@ -298,7 +298,7 @@ void UpdateMapSceneEnter(struct MenuScene *frames) {
 }
 
 void SetupMapSceneLeave(struct MenuScene *frames) {
-    func_02101fd8();
+    RequestCircleWipeEnd();
     frames->mStateFrames = 0;
     func_02003c00(0x10);
 }

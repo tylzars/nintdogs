@@ -433,7 +433,7 @@ void *func_020dbe24(struct Unk0207d42cB **a0, s32 a1, s32 a2, void *a3) {
 }
 
 void func_020dbb00(void *a0) {
-    struct Unk02159e88B *v1;
+    struct ScreenSwap *v1;
     struct Unk02159e7cB *v2;
     s32 v3;
     s32 v5;
@@ -445,13 +445,13 @@ void func_020dbb00(void *a0) {
     v1 = func_020038a8(a0, 0x14);
     v1->mUnk_00 = 0;
     v1->mUnk_04 = 0;
-    v1->mUnk_06 = 0;
-    v1->mUnk_08 = -1;
-    v1->mUnk_0a = 0;
-    v1->mUnk_0c = 0;
-    v1->mUnk_10 = 3;
+    v1->mSwapped = 0;
+    v1->mSwapTimer = -1;
+    v1->mRestorePending = 0;
+    v1->mRestoreMode = 0;
+    v1->mMainPlaneMask = 3;
     if (data_02159e7c->mUnk_00 == 0xc002) {
-        v1->mUnk_10 = 0x13;
+        v1->mMainPlaneMask = 0x13;
     }
     func_02005e08(&b16);
     v2 = data_02159e7c;

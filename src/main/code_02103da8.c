@@ -42,150 +42,150 @@
 #include "registers.h"
 #include "main/data_02145a40.h"
 
-struct SceneHandlers data_02145a60 = {0,
-                                      'er--',
-                                      'WPap',
-                                      func_02104360,
-                                      func_0210435c,
-                                      func_02104358,
-                                      func_02104354,
-                                      func_02104350,
-                                      (s32(*)()) func_0210434c,
-                                      func_021042e4,
-                                      func_021042b8,
-                                      func_021042ac,
-                                      func_02104240};
+struct SceneHandlers gWallpaperSceneHandlers = {0,
+                                                'er--',
+                                                'WPap',
+                                                InitWallpaperScene,
+                                                NopUpdateWallpaperScene,
+                                                NopSetupWallpaperSceneMain,
+                                                NopUpdateWallpaperSceneMain,
+                                                NopWallpaperSceneBeforeTransfer,
+                                                (s32(*)()) NopWallpaperSceneAfterTransfer,
+                                                SetupWallpaperSceneEnter,
+                                                UpdateWallpaperSceneEnter,
+                                                SetupWallpaperSceneLeave,
+                                                UpdateWallpaperSceneLeave};
 
-void func_02104360(struct Unk02104240 *a0) {
+void InitWallpaperScene(struct WallpaperScene *stateFrames) {
     LoadConsoleArchive(0x10);
-    a0->mUnk_00 = 0;
+    stateFrames->mUnk_00 = 0;
 }
 
-void func_0210435c(void) {}
+void NopUpdateWallpaperScene(void) {}
 
-void func_02104358(void) {}
+void NopSetupWallpaperSceneMain(void) {}
 
-void func_02104354(void) {}
+void NopUpdateWallpaperSceneMain(void) {}
 
-void func_02104350(void) {}
+void NopWallpaperSceneBeforeTransfer(void) {}
 
-void func_0210434c(void) {}
+void NopWallpaperSceneAfterTransfer(void) {}
 
-void func_021042e4(void) {
+void SetupWallpaperSceneEnter(void) {
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 3;
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
     LoadConsoleSubBg(0x10, "/wallpaper.NCLR", "/wallpaper.NCGR", "", "/wallpaper.NSCR");
 }
 
-void func_021042b8(void) {
+void UpdateWallpaperSceneEnter(void) {
     if (func_020039c8() == 0) {
         return;
     }
     FinishConsoleSceneEnter();
 }
 
-void func_021042ac(struct Unk02104240 *a0) {
-    a0->mUnk_00 = 0;
+void SetupWallpaperSceneLeave(struct WallpaperScene *stateFrames) {
+    stateFrames->mUnk_00 = 0;
 }
 
-void func_02104240(struct Unk02104240 *a0) {
-    if (a0->mUnk_08 != 0) {
+void UpdateWallpaperSceneLeave(struct WallpaperScene *scene) {
+    if (scene->mUnk_08 != 0) {
         if (!func_02003a34()) {
             return;
         }
-        gConsole->mLeaveDone = 1;
+        gConsole->mLeaveDone = TRUE;
         return;
     }
-    gConsole->mLeaveDone = 1;
+    gConsole->mLeaveDone = TRUE;
 }
 
-void func_021041e0(struct CellLayer *a0) {
-    struct Console *v1;
+void QueueSubKeepObjTransfer(struct CellLayer *layer) {
+    struct Console *console;
 
-    v1 = gConsole;
-    if ((v1->mTransferMask & 0x10000000) == 0) {
+    console = gConsole;
+    if ((console->mTransferMask & 0x10000000) == 0) {
         return;
     }
-    NNS_GfdRegisterNewVramTransferTask(0x23, v1->mUnk_4848, a0->mChars, a0->mCharSize);
-    NNS_GfdRegisterNewVramTransferTask(0x1e, 0x1c0, a0->mPalette, 0x40);
-    a0->mTransferPending = 0;
+    NNS_GfdRegisterNewVramTransferTask(0x23, console->mUnk_4848, layer->mChars, layer->mCharSize);
+    NNS_GfdRegisterNewVramTransferTask(0x1e, 0x1c0, layer->mPalette, 0x40);
+    layer->mTransferPending = 0;
 }
 
-void func_02104164(struct Unk02104164 *a0) {
-    void *v1;
+void QueueSubObjTransfer(struct Unk02104164 *layer) {
+    void *chars;
 
-    if (a0->mUnk_10 == 0) {
+    if (layer->mUnk_10 == NULL) {
         return;
     }
-    v1 = a0->mUnk_14;
-    if (v1 == 0) {
+    chars = layer->mUnk_14;
+    if (chars == NULL) {
         return;
     }
     if ((gConsole->mTransferMask & 1) == 0) {
         return;
     }
-    NNS_GfdRegisterNewVramTransferTask(0x23, 0, v1, a0->mUnk_1c);
-    NNS_GfdRegisterNewVramTransferTask(0x1e, 0, a0->mUnk_10, 0x1c0);
-    a0->mUnk_00 = 0;
+    NNS_GfdRegisterNewVramTransferTask(0x23, 0, chars, layer->mUnk_1c);
+    NNS_GfdRegisterNewVramTransferTask(0x1e, 0, layer->mUnk_10, 0x1c0);
+    layer->mUnk_00 = FALSE;
 }
 
-void func_02104024(void) {
+void InitSubScreenBg2(void) {
     GXS_SetGraphicsMode(0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x504;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x604;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x708;
-    SetConsolePlanesVisible(2, 2, 0);
-    SetConsolePlanesVisible(2, 4, 1);
-    SetConsolePlanesVisible(2, 0x10, 1);
+    SetConsolePlanesVisible(2, 2, FALSE);
+    SetConsolePlanesVisible(2, 4, TRUE);
+    SetConsolePlanesVisible(2, 0x10, TRUE);
     reg_G2S_DB_WIN0H = 0xff;
     reg_G2S_DB_WIN0V = 0xbf;
     reg_G2S_DB_WIN1H = 0xff;
     reg_G2S_DB_WIN1V = 0xbf;
-    *(volatile s32 *) 0x4001014 = 0;
-    *(volatile s32 *) 0x4001018 = 0;
+    reg_G2S_DB_BG1OFS = 0;
+    reg_G2S_DB_BG2OFS = 0;
     reg_G2S_DB_BG1CNT &= ~0x40;
     reg_G2S_DB_BG2CNT &= ~0x40;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 3;
 }
 
-void func_02103fc8(void) {
-    func_02104024();
-    SetConsolePlanesVisible(2, 8, 1);
-    *(volatile s32 *) 0x400101c = 0;
+void InitSubScreenBg2And3(void) {
+    InitSubScreenBg2();
+    SetConsolePlanesVisible(2, 8, TRUE);
+    reg_G2S_DB_BG3OFS = 0;
     reg_G2S_DB_BG3CNT &= ~0x40;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
 }
 
-void func_02103f64(struct BgImage *a0) {
-    NNS_GfdRegisterNewVramTransferTask(0x1f, 0, a0->mPalette, 0xe0);
-    NNS_GfdRegisterNewVramTransferTask(data_02145a40[2], 0, a0->mChars, 0x4000);
-    NNS_GfdRegisterNewVramTransferTask(data_02145a50[2], 0, a0->mScreenMaps[2], 0x800);
-    a0->mTransferPending = 0;
+void QueueSubBg2Transfer(struct BgImage *image) {
+    NNS_GfdRegisterNewVramTransferTask(0x1f, 0, image->mPalette, 0xe0);
+    NNS_GfdRegisterNewVramTransferTask(gSubBgCharTransferTypes[2], 0, image->mChars, 0x4000);
+    NNS_GfdRegisterNewVramTransferTask(gSubBgScreenTransferTypes[2], 0, image->mScreenMaps[2], 0x800);
+    image->mTransferPending = FALSE;
 }
 
-void func_02103da8(struct BgImage *a0) {
+void SetupSubBg12Chars16Kb(struct BgImage *image) {
     GXS_SetGraphicsMode(0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x504;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x604;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x708;
-    SetConsolePlanesVisible(2, 2, 1);
-    SetConsolePlanesVisible(2, 4, 1);
-    SetConsolePlanesVisible(2, 0x10, 1);
-    NNS_GfdRegisterNewVramTransferTask(0x1f, 0, a0->mPalette, 0xe0);
-    NNS_GfdRegisterNewVramTransferTask(data_02145a40[1], 0, a0->mChars, 0x4000);
-    NNS_GfdRegisterNewVramTransferTask(data_02145a50[1], 0, a0->mScreenMaps[1], 0x800);
-    NNS_GfdRegisterNewVramTransferTask(data_02145a40[2], 0, a0->mChars, 0x4000);
-    NNS_GfdRegisterNewVramTransferTask(data_02145a50[2], 0, a0->mScreenMaps[2], 0x800);
+    SetConsolePlanesVisible(2, 2, TRUE);
+    SetConsolePlanesVisible(2, 4, TRUE);
+    SetConsolePlanesVisible(2, 0x10, TRUE);
+    NNS_GfdRegisterNewVramTransferTask(0x1f, 0, image->mPalette, 0xe0);
+    NNS_GfdRegisterNewVramTransferTask(gSubBgCharTransferTypes[1], 0, image->mChars, 0x4000);
+    NNS_GfdRegisterNewVramTransferTask(gSubBgScreenTransferTypes[1], 0, image->mScreenMaps[1], 0x800);
+    NNS_GfdRegisterNewVramTransferTask(gSubBgCharTransferTypes[2], 0, image->mChars, 0x4000);
+    NNS_GfdRegisterNewVramTransferTask(gSubBgScreenTransferTypes[2], 0, image->mScreenMaps[2], 0x800);
     reg_G2S_DB_WIN0H = 0xff;
     reg_G2S_DB_WIN0V = 0xbf;
     reg_G2S_DB_WIN1H = 0xff;
     reg_G2S_DB_WIN1V = 0xbf;
-    *(volatile s32 *) 0x4001014 = 0;
-    *(volatile s32 *) 0x4001018 = 0;
+    reg_G2S_DB_BG1OFS = 0;
+    reg_G2S_DB_BG2OFS = 0;
     reg_G2S_DB_BG1CNT &= ~0x40;
     reg_G2S_DB_BG2CNT &= ~0x40;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 3;
-    a0->mTransferPending = 0;
+    image->mTransferPending = FALSE;
 }

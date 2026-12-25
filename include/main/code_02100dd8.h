@@ -5,39 +5,47 @@
 #include "code_02005e68.h"
 #include "code_020033f8.h"
 
+// circle wipe request: copy the sub BG picture
+#define CIRCLE_WIPE_CAPTURE 1
+// circle wipe request: start the growing circle
+#define CIRCLE_WIPE_GROW 2
+// circle wipe request: start the shrinking circle
+#define CIRCLE_WIPE_SHRINK 3
+// circle wipe request: switch the windows off
+#define CIRCLE_WIPE_END 4
 struct ItemEntry;
 struct AccessoryListScene;
 struct AccessoryRowCells;
-struct Unk02101258W;
-struct Unk021018d0Y;
-struct Unk0210165cZ;
+struct TimesCountText;
+struct DogSelectScene;
+struct DogSelectPick;
 struct TouchButton;
 struct CellSlide;
 
-struct Unk02101258W {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
+struct TimesCountText {
+    /* 0 */ u16 mTimesSign;
+    /* 2 */ u16 mTens;
+    /* 4 */ u16 mOnes;
+    /* 6 */ u16 mEnd;
     /* 8 */ s32 pad_08[1];
 };
 
-extern struct SceneHandlers data_021458fc;
+extern struct SceneHandlers gDogSelectSceneHandlers;
 
-s32 func_02100dd8(struct AccessoryListScene *a0, s32 a1);
-void func_021010b8(struct AccessoryListScene *a0, s32 a1);
-void func_02101258(struct AccessoryListScene *a0, struct AccessoryRowCells *a1, struct ItemEntry *a2);
-void func_021013cc(struct AccessoryRowCells *a0, s32 a1);
-void func_02101448(struct Unk021018d0Y *a0);
-void func_02101478(struct Unk021018d0Y *a0);
-void func_021014a8(struct Unk021018d0Y *a0);
-s32 func_0210157c(struct Unk0210165cZ *a0);
-void func_021015f0(struct Unk021018d0Y *a0);
-void func_02101654(void);
-void func_02101658(void);
-void func_0210165c(struct Unk021018d0Y *a0);
-void func_02101840(void);
-void func_02101844(struct Unk021018d0Y *a0);
+BOOL TryToggleDogAccessory(struct AccessoryListScene *list, s32 row);
+void RefreshAccessoryRow(struct AccessoryListScene *list, s32 itemId);
+void PrintAccessoryRow(struct AccessoryListScene *list, struct AccessoryRowCells *cells, struct ItemEntry *item);
+void ComputeAccessoryRowCells(struct AccessoryRowCells *cells, s32 row);
+void UpdateDogSelectSceneLeave(struct DogSelectScene *stateFrames);
+void SetupDogSelectSceneLeave(struct DogSelectScene *scene);
+void UpdateDogSelectSceneEnter(struct DogSelectScene *stateFrames);
+BOOL TrySetOnlyDog(struct DogSelectPick *pick);
+void SetupDogSelectSceneEnter(struct DogSelectScene *scene);
+void NopDogSelectSceneAfterTransfer(void);
+void NopDogSelectSceneBeforeTransfer(void);
+void UpdateDogSelectSceneMain(struct DogSelectScene *screen);
+void NopSetupDogSelectSceneMain(void);
+void UpdateDogSelectScene(struct DogSelectScene *scene);
 
 #include "main/code_021081f0.h"
 #include "main/code_02108e44.h"
@@ -51,33 +59,33 @@ struct CellState;
 struct CircleWipe;
 struct SceneHandlers;
 
-struct Unk0210165cZ {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s16 mUnk_04;
+struct DogSelectPick {
+    /* 0 */ s32 mEnabled;
+    /* 4 */ s16 mDogIndex;
 };
 
-struct Unk021018d0Y {
-    /* 0000 */ s32 mUnk_00;
-    /* 0004 */ struct TouchButton mUnk_04[3];
-    /* 00b8 */ struct CellSlide mUnk_b8;
-    /* 00d8 */ struct CellSlide mUnk_d8;
-    /* 00f8 */ struct CellSlide mUnk_f8;
+struct DogSelectScene {
+    /* 0000 */ s32 mStateFrames;
+    /* 0004 */ struct TouchButton mDogButtons[3];
+    /* 00b8 */ struct CellSlide mDog0Slide;
+    /* 00d8 */ struct CellSlide mDog1Slide;
+    /* 00f8 */ struct CellSlide mDog2Slide;
     /* 0118 */ u8 pad_118[0x1b6c];
-    /* 1c84 */ struct Unk0210165cZ mUnk_1c84;
+    /* 1c84 */ struct DogSelectPick mPick;
 };
 
-extern u16 data_021458e4[];
-extern u16 data_021458ec[];
-extern u16 data_021458f4[];
+extern u16 gDogSelectDog1Cells[];
+extern u16 gDogSelectDog0Cells[];
+extern u16 gDogSelectDog2Cells[];
 
-void func_021018d0(struct Unk021018d0Y *a0);
-void func_02101b7c(void);
-void func_02101df8(struct CircleWipe *a0);
-void func_02101fd8(void);
-s32 func_02101ff4(void);
-void func_02102030(s32 a0, s32 a1, s32 a2);
-void func_02102080(s32 a0, s32 a1, s32 a2);
-void func_021020d0(struct CircleWipe *a0);
-void func_02102100(s32 a0);
-void func_02102298(s32 a0, s32 a1);
-void func_02102340(s32 a0, struct Console *a1);
+void InitDogSelectScene(struct DogSelectScene *scene);
+void PrintDogSelectText(void);
+void ProcessCircleWipeRequest(struct CircleWipe *wipe);
+void RequestCircleWipeEnd(void);
+BOOL IsCircleWipeDone(void);
+void RequestCircleShrinkWipe(s32 frameCount, s32 x, s32 y);
+void RequestCircleGrowWipe(s32 frameCount, s32 x, s32 y);
+void ClearCircleWipe(struct CircleWipe *wipe);
+void UpdateTouchCursor(s32 visible);
+void SetTouchCursorPos(s32 x, s32 y);
+void SetupKeepLayers(s32 archiveId, struct Console *console);

@@ -90,16 +90,16 @@ void InitItemGroupScene(struct ItemGroupScene *param) {
     labelLayout = FindConsoleFile(0xa, "/item_group.bnll");
     charData = FindConsoleFile(0xa, "/item_group_obj.nce.bncd");
     nceData = FindConsoleFile(0xa, "/item_group_obj.NCLR");
-    func_0210350c(2, rects);
-    func_02103540(2, cellLayout);
-    func_021034d8(2, labelLayout);
-    func_0210334c(2, charData);
-    func_021032f0(2, nceData);
+    SetLayerRects(2, rects);
+    SetLayerCellLayout(2, cellLayout);
+    SetLayerLabelLayout(2, labelLayout);
+    SetLayerNceData(2, charData);
+    SetLayerPalette(2, nceData);
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 5;
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     LoadConsoleSubBg(0xa, "/item_group_bg.NCLR", "/item_group_bg.NCGR", "", "/item_group_bg.NSCR");
     for (groupIndex = 0; groupIndex < 7; groupIndex++) {
-        func_02102c14(2, (u16) (groupIndex + 0xe), 0);
+        SetCellVisible(2, (u16) (groupIndex + 0xe), 0);
     }
     SetConsoleMessageFile(2, 0, 3);
     ResetTextBoxes();
@@ -150,7 +150,7 @@ void UpdateItemGroupSceneMain(struct ItemGroupScene *work) {
             }
             touchY = gTouchState.mY;
             touchX = gTouchState.mX;
-            rect = func_021027bc(2, touchX, touchY);
+            rect = FindRectAtPoint(2, touchX, touchY);
             if ((gTouchState.mFlags & 2) == 0) {
                 return;
             }
@@ -182,7 +182,7 @@ void UpdateItemGroupSceneMain(struct ItemGroupScene *work) {
             }
             work->mTouchX = touchX;
             work->mTouchY = touchY;
-            func_02102c14(2, (u16) (rect + 0xe), 1);
+            SetCellVisible(2, (u16) (rect + 0xe), 1);
             func_020f4df0();
             SetKeepTouchEnabled(0);
             work->mState = ITEM_GROUP_STATE_PICKED;
@@ -219,10 +219,10 @@ void SetupItemGroupSceneEnter(struct ItemGroupScene *work) {
         default:
             return;
         case 7:
-            func_02102030(0x14, work->mTouchX, work->mTouchY);
+            RequestCircleShrinkWipe(0x14, work->mTouchX, work->mTouchY);
             return;
         case 0xc:
-            func_02102030(0x14, work->mTouchX, work->mTouchY);
+            RequestCircleShrinkWipe(0x14, work->mTouchX, work->mTouchY);
             return;
         case 3:
             func_02003d80(0x14);
@@ -247,9 +247,9 @@ void UpdateItemGroupSceneEnter(struct ItemGroupScene *frames) {
             break;
         case 7:
         case 0xc:
-            if (func_02101ff4() != 0) {
+            if (IsCircleWipeDone() != 0) {
                 FinishConsoleSceneEnter();
-                func_02101fd8();
+                RequestCircleWipeEnd();
             }
             break;
     }

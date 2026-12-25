@@ -72,20 +72,20 @@ void InitKennelTopScene(void) {
     labelLayout = FindConsoleFile(0x29, "/ht_kennelTop_00.bnll");
     nceData = FindConsoleFile(0x29, "/ht_kennelTop_obj_00.nce.bncd");
     palette = FindConsoleFile(0x29, "/ht_kennelTop_obj_00.NCLR");
-    func_0210350c(2, rects);
-    func_02103540(2, cellLayout);
-    func_021034d8(2, labelLayout);
-    func_0210334c(2, nceData);
-    func_021032f0(2, palette);
+    SetLayerRects(2, rects);
+    SetLayerCellLayout(2, cellLayout);
+    SetLayerLabelLayout(2, labelLayout);
+    SetLayerNceData(2, nceData);
+    SetLayerPalette(2, palette);
     LoadConsoleSubBg(0x29, "/ht_kennelTop_bg_00.NCLR", "/ht_kennelTop_bg_00.NCGR", "", "/ht_kennelTop_bg_00.NSCR");
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 5;
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     func_02102c34(2, 0, 1);
     func_02102c34(2, 2, 1);
-    func_02102c14(2, 0, 0);
-    func_02102c14(2, 2, 0);
-    func_02102c14(2, 1, 0);
-    func_02102c14(2, 3, 0);
+    SetCellVisible(2, 0, 0);
+    SetCellVisible(2, 2, 0);
+    SetCellVisible(2, 1, 0);
+    SetCellVisible(2, 3, 0);
 }
 
 void NopUpdateKennelTopScene(void) {}
@@ -125,7 +125,7 @@ void UpdateKennelTopSceneMain(struct KennelTopScene *scene) {
             }
             touchY = gTouchState.mY;
             touchX = gTouchState.mX;
-            rect = func_021027bc(2, touchX, touchY);
+            rect = FindRectAtPoint(2, touchX, touchY);
             if ((gTouchState.mFlags & 2) == 0) {
                 return;
             }
@@ -135,7 +135,7 @@ void UpdateKennelTopSceneMain(struct KennelTopScene *scene) {
                 case 0:
                     scene->mTouchX = touchX;
                     scene->mTouchY = touchY;
-                    func_02102c14(2, 1, 1);
+                    SetCellVisible(2, 1, 1);
                     SetKeepTouchEnabled(0);
                     func_0208ff8c(0x22);
                     scene->mState = 3;
@@ -144,7 +144,7 @@ void UpdateKennelTopSceneMain(struct KennelTopScene *scene) {
                 case 1:
                     scene->mTouchX = touchX;
                     scene->mTouchY = touchY;
-                    func_02102c14(2, 3, 1);
+                    SetCellVisible(2, 3, 1);
                     SetKeepTouchEnabled(0);
                     func_0208ff8c(0x22);
                     scene->mState = 3;
@@ -157,8 +157,8 @@ void UpdateKennelTopSceneMain(struct KennelTopScene *scene) {
             if (scene->mStateFrames <= 0xa) {
                 return;
             }
-            func_02102c14(2, 1, 0);
-            func_02102c14(2, 3, 0);
+            SetCellVisible(2, 1, 0);
+            SetCellVisible(2, 3, 0);
             scene->mStateFrames = 0;
             scene->mState = 4;
             return;
@@ -216,7 +216,7 @@ void SetupKennelTopSceneEnter(struct KennelTopScene *scene) {
     scene->mState = 0;
     greetingShown = &scene->mGreetingShown;
     if (gConsole->mPrevScene == 0x17) {
-        func_02102030(0x14, scene->mTouchX, scene->mTouchY);
+        RequestCircleShrinkWipe(0x14, scene->mTouchX, scene->mTouchY);
     }
     if (*greetingShown == 0) {
         if (func_020d01f8() == 0 && gKennelIntroShown == 0) {
@@ -245,16 +245,16 @@ void UpdateKennelTopSceneEnter(struct KennelTopScene *scene) {
         scene->mState = 6;
         func_02102c34(2, 0, 0);
         func_02102c34(2, 2, 0);
-        func_02102c14(2, 0, 1);
-        func_02102c14(2, 2, 1);
+        SetCellVisible(2, 0, 1);
+        SetCellVisible(2, 2, 1);
         FinishConsoleSceneEnter();
         return;
     }
-    if (gConsole->mPrevScene == 0x17 && func_02101ff4() == 0) {
+    if (gConsole->mPrevScene == 0x17 && IsCircleWipeDone() == 0) {
         return;
     }
-    func_02101fd8();
-    func_02102c14(2, 2, 1);
+    RequestCircleWipeEnd();
+    SetCellVisible(2, 2, 1);
     state = scene->mState;
     switch (state) {
         default:
@@ -266,7 +266,7 @@ void UpdateKennelTopSceneEnter(struct KennelTopScene *scene) {
             }
             func_02102c34(2, 2, 0);
             func_02102c34(2, 0, 1);
-            func_02102c14(2, 0, 1);
+            SetCellVisible(2, 0, 1);
             scene->mFadeFrames = 0;
             scene->mState = 1;
             return;

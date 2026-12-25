@@ -96,10 +96,10 @@ void InitFriendInfoScene(struct FriendInfoScene *scene) {
     nceData = FindConsoleFile(0x16, "/fs_friendInfo_obj.nce.bncd");
     labelLayout = FindConsoleFile(0x16, "/friendInfo.bnll");
     palette = FindConsoleFile(0x16, "/fs_friendInfo_obj.NCLR");
-    func_0210350c(2, rects);
-    func_02103540(2, cellLayout);
-    func_0210334c(2, nceData);
-    func_021032f0(2, palette);
+    SetLayerRects(2, rects);
+    SetLayerCellLayout(2, cellLayout);
+    SetLayerNceData(2, nceData);
+    SetLayerPalette(2, palette);
     ResetTextBoxes();
     dogCount = 0;
     {
@@ -157,7 +157,7 @@ void InitFriendInfoScene(struct FriendInfoScene *scene) {
     func_020ecdcc(&self->mBirthDayText, 2, 0x2b, 0x18, 2, profile->mUnk_00.mBirthDay, 1, 0);
     func_020ecdcc(&self->mUnk_b4, 2, 0x1f, 0x1a, 5, profile->mUnk_00.mUnk_08, 1, 0);
     for (i = 0; i < 0x37; i++) {
-        func_02102c14(2, (u16) i, FALSE);
+        SetCellVisible(2, (u16) i, FALSE);
     }
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
@@ -254,7 +254,7 @@ void UpdateFriendInfoSceneMain(struct FriendInfoScene *scene) {
             } else if (console->mSubTouchEnabled != 0 && scene->mBackPressed == 0) {
                 touchX = gTouchState.mX;
                 touchY = gTouchState.mY;
-                rect = func_021027bc(2, touchX, touchY);
+                rect = FindRectAtPoint(2, touchX, touchY);
                 if ((gTouchState.mFlags & 2) != 0 && rect == 0) {
                     InitButton(&scene->mButton, 2, 0x37, 0, 0, 0, 1, 2, 2, 0xa, 0);
                     PressButton(&scene->mButton, (s16) touchX, (s16) touchY);

@@ -59,11 +59,11 @@ void InitRecycleGroupScene(struct RecycleGroupScene *scene) {
     labelLayout = FindConsoleFile(0x22, "/recycle_group.bnll");
     nceData = FindConsoleFile(0x22, "/item_group_obj.nce.bncd");
     palette = FindConsoleFile(0x22, "/item_group_obj.NCLR");
-    func_0210350c(2, rects);
-    func_02103540(2, cellLayout);
-    func_021034d8(2, labelLayout);
-    func_0210334c(2, nceData);
-    func_021032f0(2, palette);
+    SetLayerRects(2, rects);
+    SetLayerCellLayout(2, cellLayout);
+    SetLayerLabelLayout(2, labelLayout);
+    SetLayerNceData(2, nceData);
+    SetLayerPalette(2, palette);
     LoadConsoleSubBg(0x22, "/recycle_group_bg.NCLR", "/recycle_group_bg.NCGR", "", "/recycle_group.NSCR");
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 5;
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
@@ -80,7 +80,7 @@ void InitRecycleGroupScene(struct RecycleGroupScene *scene) {
         PrintTextBox(0, labelLayout, cell, cell, text);
     }
     for (hiddenCell = 0; hiddenCell < 7; hiddenCell++) {
-        func_02102c14(2, (u16) (hiddenCell + 0xe), 0);
+        SetCellVisible(2, (u16) (hiddenCell + 0xe), 0);
     }
     ResetKeepButtons();
     ShowMoneyCounter();

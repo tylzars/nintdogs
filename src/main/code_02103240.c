@@ -30,139 +30,140 @@
 #include "registers.h"
 #include "main/data_02145a40.h"
 
-void func_02103614(s32 a0) {
-    volatile u16 b0;
+void ClearLayer(s32 layer) {
+    volatile u16 zero;
 
-    b0 = 0;
-    MIi_CpuClear16(b0, &gConsole->mLayers[a0], sizeof(struct CellLayer));
+    zero = 0;
+    MIi_CpuClear16(zero, &gConsole->mLayers[layer], sizeof(struct CellLayer));
 }
 
-void func_02103540(s32 a0, void *a1) {
-    struct CellLayer *v1;
-    u16 v2;
+void SetLayerCellLayout(s32 layer, void *cellLayout) {
+    struct CellLayer *record;
+    u16 i;
 
-    v1 = &gConsole->mLayers[a0];
-    if (a1 == 0) {
-        v1->mCellLayout = 0;
-        v1->mTransferPending = 0;
-        v1->mCellCount = 0;
-        v1->mImageCount = 0;
+    record = &gConsole->mLayers[layer];
+    if (cellLayout == NULL) {
+        record->mCellLayout = NULL;
+        record->mTransferPending = FALSE;
+        record->mCellCount = 0;
+        record->mImageCount = 0;
         return;
     }
-    v1->mCellLayout = a1;
-    v1->mTransferPending = 1;
-    v1->mCellCount = v1->mCellLayout->mCount;
-    v1->mImageCount = func_02102f08(v1);
-    for (v2 = 0; v2 < (u32) v1->mCellCount; v2++) {
-        gConsole->mCellStates[a0][v2].mVisible = 1;
+    record->mCellLayout = cellLayout;
+    record->mTransferPending = TRUE;
+    record->mCellCount = record->mCellLayout->mCount;
+    record->mImageCount = CountCellImages(record);
+    for (i = 0; i < (u32) record->mCellCount; i++) {
+        gConsole->mCellStates[layer][i].mVisible = TRUE;
     }
 }
 
-void func_0210350c(s32 a0, void *a1) {
-    struct CellLayer *v1;
+void SetLayerRects(s32 layer, void *rects) {
+    struct CellLayer *record;
 
-    v1 = &gConsole->mLayers[a0];
-    if (a1 == 0) {
-        v1->mRects = 0;
+    record = &gConsole->mLayers[layer];
+    if (rects == NULL) {
+        record->mRects = NULL;
     } else {
-        v1->mRects = a1;
+        record->mRects = rects;
     }
 }
 
-void func_021034d8(s32 a0, void *a1) {
-    struct CellLayer *v1;
+void SetLayerLabelLayout(s32 layer, void *labelLayout) {
+    struct CellLayer *record;
 
-    v1 = &gConsole->mLayers[a0];
-    if (a1 == 0) {
-        v1->mLabelLayout = 0;
+    record = &gConsole->mLayers[layer];
+    if (labelLayout == NULL) {
+        record->mLabelLayout = NULL;
     } else {
-        v1->mLabelLayout = a1;
+        record->mLabelLayout = labelLayout;
     }
 }
 
-void func_0210334c(s32 a0, void *a1) {
-    struct CellLayer *v1;
-    u16 v2;
-    struct CellLayer *v3;
-    struct CellLayer *v5;
-    s32 v7;
-    s32 v6;
-    u32 v4;
-    struct ObjRecord *v8;
-    s32 v9;
-    s32 v10;
+void SetLayerNceData(s32 layer, void *nceData) {
+    struct CellLayer *record;
+    u16 i;
+    struct CellLayer *current;
+    struct CellLayer *source;
+    s32 recordCount;
+    s32 image;
+    u32 palette;
+    struct ObjRecord *attr;
+    s32 j;
+    s32 paletteBits;
 
-    v1 = &gConsole->mLayers[a0];
-    if (a1 == 0) {
-        v1->mImages = 0;
-        v1->mChars = 0;
-        v1->mCharSize = 0;
-        v1->mTransferPending = 0;
+    record = &gConsole->mLayers[layer];
+    if (nceData == NULL) {
+        record->mImages = NULL;
+        record->mChars = NULL;
+        record->mCharSize = 0;
+        record->mTransferPending = FALSE;
         return;
     }
-    v1->mImages = a1;
-    v1->mChars = GetLayoutObjData(a1);
-    v1->mCharSize = GetLayoutObjDataSize(a1);
-    v1->mTransferPending = 1;
-    if (a0 != 1 && a0 != 3) {
+    record->mImages = nceData;
+    record->mChars = GetLayoutObjData(nceData);
+    record->mCharSize = GetLayoutObjDataSize(nceData);
+    record->mTransferPending = TRUE;
+    if (layer != 1 && layer != 3) {
         return;
     }
-    for (v2 = 0; v2 < v1->mCellCount; v2++) {
-        v3 = &gConsole->mLayers[a0];
-        v4 = (u32) (((struct ObjRecord *) GetLayoutEntryFirstRecord(v3->mImages, v3->mCellLayout->mCells[v2].mImage))
-                        ->mAttr2
-                    << 0x10) >>
-             0x1c;
-        if (v4 <= 1) {
-            v5 = &gConsole->mLayers[a0];
-            v6 = v5->mCellLayout->mCells[v2].mImage;
-            v7 = GetLayoutEntryRecordCount(v5->mImages, v6);
-            v3 = &gConsole->mLayers[a0];
-            v8 = GetLayoutEntryFirstRecord(v3->mImages, v6);
-            v9 = 0;
-            if (v7 > 0) {
-                v10 = (v4 + 0xe) & 0xf;
-                v10 <<= 0xc;
+    for (i = 0; i < record->mCellCount; i++) {
+        current = &gConsole->mLayers[layer];
+        palette = (u32) (((struct ObjRecord *) GetLayoutEntryFirstRecord(current->mImages,
+                                                                         current->mCellLayout->mCells[i].mImage))
+                             ->mAttr2
+                         << 0x10) >>
+                  0x1c;
+        if (palette <= 1) {
+            source = &gConsole->mLayers[layer];
+            image = source->mCellLayout->mCells[i].mImage;
+            recordCount = GetLayoutEntryRecordCount(source->mImages, image);
+            current = &gConsole->mLayers[layer];
+            attr = GetLayoutEntryFirstRecord(current->mImages, image);
+            j = 0;
+            if (recordCount > 0) {
+                paletteBits = (palette + 0xe) & 0xf;
+                paletteBits <<= 0xc;
                 do {
-                    v9++;
-                    v8->mAttr2 = ComputeCellPaletteAttr(v10, v8);
-                    v8++;
-                } while (v9 < v7);
+                    j++;
+                    attr->mAttr2 = ComputeCellPaletteAttr(paletteBits, attr);
+                    attr++;
+                } while (j < recordCount);
             }
         }
     }
 }
 
-s32 func_021032f0(s32 a0, NNSG2dBinaryFileHeader *a1) {
-    struct CellLayer *v1;
+BOOL SetLayerPalette(s32 layer, NNSG2dBinaryFileHeader *paletteFile) {
+    struct CellLayer *record;
 
-    v1 = &gConsole->mLayers[a0];
-    if (a1 != 0) {
-        v1->mPalette = func_02006b68(a1)->mRawData;
-        v1->mTransferPending = 1;
-        return 1;
+    record = &gConsole->mLayers[layer];
+    if (paletteFile != NULL) {
+        record->mPalette = func_02006b68(paletteFile)->mRawData;
+        record->mTransferPending = TRUE;
+        return TRUE;
     }
-    v1->mPalette = 0;
-    v1->mTransferPending = 0;
-    return 0;
+    record->mPalette = NULL;
+    record->mTransferPending = FALSE;
+    return FALSE;
 }
 
-struct CellLayout *func_021032d0(s32 a0) {
-    return gConsole->mLayers[a0].mCellLayout;
+struct CellLayout *GetLayerCellLayout(s32 layer) {
+    return gConsole->mLayers[layer].mCellLayout;
 }
 
-Unk02085d14 *func_021032b0(s32 a0) {
-    return gConsole->mLayers[a0].mImages;
+Unk02085d14 *GetLayerNceData(s32 layer) {
+    return gConsole->mLayers[layer].mImages;
 }
 
-struct Unk02085ce8 *func_02103290(s32 a0) {
-    return gConsole->mLayers[a0].mLabelLayout;
+struct Unk02085ce8 *GetLayerLabelLayout(s32 layer) {
+    return gConsole->mLayers[layer].mLabelLayout;
 }
 
-s32 func_02103268(s32 a0, s32 a1) {
-    return gConsole->mLayers[a0].mCellLayout->mCells[a1].mImage;
+s32 GetCellImage(s32 layer, s32 cell) {
+    return gConsole->mLayers[layer].mCellLayout->mCells[cell].mImage;
 }
 
-void func_02103240(s32 a0, s32 a1, s32 a2) {
-    gConsole->mLayers[a0].mCellLayout->mCells[a1].mImage = a2;
+void SetCellImage(s32 layer, s32 cell, s32 image) {
+    gConsole->mLayers[layer].mCellLayout->mCells[cell].mImage = image;
 }

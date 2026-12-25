@@ -83,10 +83,10 @@ void InitMainMenuScene(struct MenuScene *scene) {
     cellLayout = FindConsoleFile(0xd, "/mainMenu.bncl");
     cells = FindConsoleFile(0xd, "/fs_mainMenu_obj.nce.bncd");
     palette = FindConsoleFile(0xd, "/fs_mainMenu_obj.NCLR");
-    func_0210350c(2, rects);
-    func_02103540(2, cellLayout);
-    func_0210334c(2, cells);
-    func_021032f0(2, palette);
+    SetLayerRects(2, rects);
+    SetLayerCellLayout(2, cellLayout);
+    SetLayerNceData(2, cells);
+    SetLayerPalette(2, palette);
     InitButton(&scene->mButton0, 2, 0, 1, 2, 3, 0, 0, 0, 0xa, 5);
     InitButton(&scene->mButton1, 2, 1, 1, 4, 5, 0, 0, 0, 0xa, 5);
     InitButton(&scene->mButton2, 2, 2, 1, 6, 7, 0, 0, 0, 0xa, 5);
@@ -120,7 +120,7 @@ void PressMainMenuButtons(struct MenuScene *scene) {
     }
     touchX = (s16) (s32) gTouchState.mX;
     touchY = (s16) (s32) gTouchState.mY;
-    rect = func_021027bc(2, touchX, touchY);
+    rect = FindRectAtPoint(2, touchX, touchY);
     switch (rect) {
         case 3:
             PressButton(&scene->mButton3, touchX, touchY);
@@ -182,8 +182,8 @@ void UpdateMainMenuScene(struct MenuScene *scene) {
         return;
     }
     scale = scene->mSelectedScale;
-    func_0210309c(2, cellPair->mFirstCellId, -0x20, -0x20, scale, scale, 0, 0x1f, 2);
-    func_0210309c(2, cellPair->mSecondCellId, -0x20, -0x20, scale, scale, 0, 0x1e, 2);
+    SetCellTransform(2, cellPair->mFirstCellId, -0x20, -0x20, scale, scale, 0, 0x1f, 2);
+    SetCellTransform(2, cellPair->mSecondCellId, -0x20, -0x20, scale, scale, 0, 0x1e, 2);
 }
 
 void NopSetupMainMenuSceneMain(void) {}
@@ -287,23 +287,23 @@ void UpdateMainMenuSceneLeave(struct MenuScene *scene) {
 void UpdateMapSceneButtons(struct MenuScene *scene) {
     if (UpdateButton(&scene->mButton0) != 0) {
         gConsole->mMapChoice = 1;
-        func_02102bc0(2, gMapButtonCells1, 0);
+        SetCellListVisible(2, gMapButtonCells1, 0);
     }
     if (UpdateButton(&scene->mButton1) != 0) {
         gConsole->mMapChoice = 2;
-        func_02102bc0(2, gMapButtonCells3, 0);
+        SetCellListVisible(2, gMapButtonCells3, 0);
     }
     if (UpdateButton(&scene->mButton2) != 0) {
         gConsole->mMapChoice = 3;
-        func_02102bc0(2, gMapButtonCells2, 0);
+        SetCellListVisible(2, gMapButtonCells2, 0);
     }
     if (UpdateButton(&scene->mButton3) != 0) {
         gConsole->mMapChoice = 4;
-        func_02102bc0(2, gMapButtonCells0, 0);
+        SetCellListVisible(2, gMapButtonCells0, 0);
     }
     if (UpdateButton(&scene->mButton4) == 0) {
         return;
     }
     gConsole->mMapChoice = 5;
-    func_02102bc0(2, gMapButtonCells4, 0);
+    SetCellListVisible(2, gMapButtonCells4, 0);
 }

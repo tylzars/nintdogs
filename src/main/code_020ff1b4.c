@@ -193,7 +193,7 @@ struct ObjRecord *QueueCellImageUpload(s32 screen, s32 cell, s32 cellPalette, NN
     gLastLayoutCell = destination;
     freeSlot->mCharIndex =
         ((struct ObjRecord *) GetLayoutEntryFirstRecord(screenWork->mImages, destination->mImage))->mCharIndex;
-    return func_02102d24(screen, cell, cellPalette);
+    return SetCellPalette(screen, cell, cellPalette);
 }
 
 struct ItemEntry *FindItem(s32 kind, s32 itemId) {

@@ -102,20 +102,20 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
     objBank = FindConsoleFile(0x1c, "/fs_home_clock_obj.nce.bncd");
     palette = FindConsoleFile(0x1c, "/fs_home_clock_obj.NCLR");
     labels = FindConsoleFile(0x1c, "/clock.bnll");
-    func_0210350c(2, rects);
-    func_02103540(2, layout);
-    func_0210334c(2, objBank);
-    func_021032f0(2, palette);
-    func_021034d8(2, labels);
+    SetLayerRects(2, rects);
+    SetLayerCellLayout(2, layout);
+    SetLayerNceData(2, objBank);
+    SetLayerPalette(2, palette);
+    SetLayerLabelLayout(2, labels);
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     LoadConsoleSubBg(0x1c, "/fs_home_bg.NCLR", "/fs_home_bg.NCGR", "", "/fs_home_bg.NSCR");
     func_02102608(2, 2);
     clockScene->mStateFrames = 0;
     ResetTextBoxes();
-    v7 = func_021032b0(2);
-    v8 = func_021032d0(2);
-    v10 = func_02103290(2);
+    v7 = GetLayerNceData(2);
+    v8 = GetLayerCellLayout(2);
+    v10 = GetLayerLabelLayout(2);
     for (v9 = 0; v9 < 3; v9++) {
         v14 = FindOrCreateObjTextBox(0, v7, v8, v9 + 0xa, gConsole->mUnk_4844);
         FillObjTextBox(v14, 0);
@@ -133,14 +133,14 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
     }
     for (v19 = 0; v19 < 3; v19++) {
         if (func_01ffdb08((s16) v19) != 0) {
-            func_02102bc0(2, gClockDogCellLists[v19], 1);
-            func_02102bc0(2, gClockNoDogCellLists[v19], 0);
+            SetCellListVisible(2, gClockDogCellLists[v19], 1);
+            SetCellListVisible(2, gClockNoDogCellLists[v19], 0);
             if (func_02106e6c(v19) != 0) {
-                func_02102d24(2, (u16) (v19 + 4), 2);
+                SetCellPalette(2, (u16) (v19 + 4), 2);
             }
         } else {
-            func_02102bc0(2, gClockDogCellLists[v19], 0);
-            func_02102bc0(2, gClockNoDogCellLists[v19], 1);
+            SetCellListVisible(2, gClockDogCellLists[v19], 0);
+            SetCellListVisible(2, gClockNoDogCellLists[v19], 1);
         }
     }
     v22 = gConsole;
@@ -151,11 +151,11 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
     func_020ecdcc(&clockScene->mDayDigits, 2, 0x15, 0x27, 2, v24->mNow.mDateHour.mDay, 0, 0);
     func_020ecdcc(&clockScene->mHourDigits, 2, 0x15, 0x29, 2, v24->mNow.mDateHour.mHour, 0, 0);
     func_020ecdcc(&clockScene->mMinuteDigits, 2, 0x15, 0x2c, 2, v24->mNow.mMinute, 0, 0);
-    func_02102c14(2, 0x1f, 0);
+    SetCellVisible(2, 0x1f, 0);
     v25 = IsClockStyleA();
-    func_02102bc0(2, gClockAnalogCells, v25);
+    SetCellListVisible(2, gClockAnalogCells, v25);
     v26 = v25 == 0;
-    func_02102bc0(2, gClockDigitalCells, v26);
+    SetCellListVisible(2, gClockDigitalCells, v26);
     ResetKeepButtons();
     HideMoneyCounter();
     v27 = gConsole;
@@ -204,8 +204,8 @@ void UpdateHomeClockScene(struct HomeClockScene *clock) {
     if (selected >= 0 && selected < 3) {
         flags->mUnk_00[selected] = 1;
     }
-    func_02102c14(2, 0xd, selectedDogs.mUnk_00[0]);
-    func_02102c14(2, 0xe, selectedDogs.mUnk_04);
-    func_02102c14(2, 0xf, selectedDogs.mUnk_08);
+    SetCellVisible(2, 0xd, selectedDogs.mUnk_00[0]);
+    SetCellVisible(2, 0xe, selectedDogs.mUnk_04);
+    SetCellVisible(2, 0xf, selectedDogs.mUnk_08);
     UpdateSelectedDogMarks(0xd);
 }

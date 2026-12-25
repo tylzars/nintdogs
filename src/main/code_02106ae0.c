@@ -61,32 +61,33 @@ void QueueHomeClockImages(void) {
         if (dog != 0) {
             cell = slot + 7;
             image = func_020449ac(func_020276f8(dog));
-            QueueCellImageUpload(2, cell, func_02102cd0(2, cell), image->mUnk_88, image->mUnk_8c, image->mUnk_90, 1, 1);
+            QueueCellImageUpload(2, cell, GetCellPalette(2, cell), image->mUnk_88, image->mUnk_8c, image->mUnk_90, 1,
+                                 1);
         }
     }
     v5 = &gConsole->mClock3d;
     v6 = func_02006b68(v5->mPalette);
     if (IsClockStyleA() != 0) {
-        v11 = func_02102cd0(2, 0x10);
-        v12 = func_02102cd0(2, 0x11);
-        v13 = func_02102cd0(2, 0x12);
-        v14 = func_02102cd0(2, 0x13);
+        v11 = GetCellPalette(2, 0x10);
+        v12 = GetCellPalette(2, 0x11);
+        v13 = GetCellPalette(2, 0x12);
+        v14 = GetCellPalette(2, 0x13);
         QueueCellImageUpload(2, 0x10, v11, v5->mCellLayout, v5->mImages, v6, 0, 1);
         QueueCellImageUpload(2, 0x11, v12, v5->mCellLayout, v5->mImages, v6, 1, 1);
         QueueCellImageUpload(2, 0x12, v13, v5->mCellLayout, v5->mImages, v6, 2, 1);
         QueueCellImageUpload(2, 0x13, v14, v5->mCellLayout, v5->mImages, v6, 3, 1);
-        func_02102c14(2, 0x10, 1);
-        func_02102c14(2, 0x11, 1);
-        func_02102c14(2, 0x12, 1);
-        func_02102c14(2, 0x13, 1);
+        SetCellVisible(2, 0x10, 1);
+        SetCellVisible(2, 0x11, 1);
+        SetCellVisible(2, 0x12, 1);
+        SetCellVisible(2, 0x13, 1);
         return;
     }
-    v7 = func_02102cd0(2, 0x10);
-    v8 = func_02102cd0(2, 0x15);
-    func_02102c14(2, 0x10, 1);
-    func_02102c14(2, 0x11, 0);
-    func_02102c14(2, 0x12, 0);
-    func_02102c14(2, 0x13, 0);
+    v7 = GetCellPalette(2, 0x10);
+    v8 = GetCellPalette(2, 0x15);
+    SetCellVisible(2, 0x10, 1);
+    SetCellVisible(2, 0x11, 0);
+    SetCellVisible(2, 0x12, 0);
+    SetCellVisible(2, 0x13, 0);
     QueueCellImageUpload(2, 0x10, v7, v5->mCellLayout, v5->mImages, v6, 0, 1);
     for (v9 = 0; v9 < 0xa; v9++) {
         QueueCellImageUpload(2, (u16) (v9 + 0x15), v8, v5->mCellLayout, v5->mImages, v6, (u16) (v9 + 2), 0);
@@ -131,10 +132,10 @@ void UpdateHomeUnlocks(struct HomeScene *home) {
     }
     if (level == 2) {
         gConsole->mKeep.mOtherButtonsHidden = 0;
-        func_02102c14(2, 0x11, 1);
+        SetCellVisible(2, 0x11, 1);
     } else {
         gConsole->mKeep.mOtherButtonsHidden = 1;
-        func_02102c14(2, 0x11, 0);
+        SetCellVisible(2, 0x11, 0);
     }
     if (level == 2) {
         SetButtonVisible(&home->mUnk_54, 1);
@@ -145,43 +146,43 @@ void UpdateHomeUnlocks(struct HomeScene *home) {
 }
 
 void OffsetHomeResult3Cells(void) {
-    func_02102a8c(2, data_02146e6c, 2, 2);
+    SetCellListOffset(2, data_02146e6c, 2, 2);
 }
 
 void ResetHomeResult3Cells(void) {
-    func_02102a8c(2, data_02146e6c, 0, 0);
+    SetCellListOffset(2, data_02146e6c, 0, 0);
 }
 
 void NopHomeResult3ButtonDone(void) {}
 
 void HideHomeResult3Cells(void) {
-    func_02102bc0(2, data_02146e6c, 0);
+    SetCellListVisible(2, data_02146e6c, 0);
 }
 
 void ShowHomeResult3Cells(void) {
-    func_02102bc0(2, data_02146e6c, 1);
+    SetCellListVisible(2, data_02146e6c, 1);
 }
 
 void ShowHomeResult2PressedCell(void) {
-    func_02102c14(2, 0xa, 1);
-    func_02102c14(2, 9, 0);
+    SetCellVisible(2, 0xa, 1);
+    SetCellVisible(2, 9, 0);
 }
 
 void ShowHomeResult2IdleCell(void) {
-    func_02102c14(2, 9, 1);
-    func_02102c14(2, 0xa, 0);
+    SetCellVisible(2, 9, 1);
+    SetCellVisible(2, 0xa, 0);
 }
 
 void NopHomeResult2ButtonDone(void) {}
 
 void HideHomeResult2Cells(void) {
-    func_02102c14(2, 9, 0);
-    func_02102c14(2, 0xa, 0);
+    SetCellVisible(2, 9, 0);
+    SetCellVisible(2, 0xa, 0);
 }
 
 void ShowHomeResult2Cells(void) {
-    func_02102c14(2, 9, 1);
-    func_02102c14(2, 0xa, 0);
+    SetCellVisible(2, 9, 1);
+    SetCellVisible(2, 0xa, 0);
 }
 
 static inline s32 IsNotOwnDog(s32 dogIndex) {
@@ -241,8 +242,8 @@ void InitHomeButtons(struct HomeScene *home) {
         if (IsNotOwnDog(i) != 0) {
             palette = 2;
             pressedPalette = 3;
-            func_02102d24(2, (u16) (i + 3), 2);
-            func_02102d24(2, (u16) (i + 0x14), 2);
+            SetCellPalette(2, (u16) (i + 3), 2);
+            SetCellPalette(2, (u16) (i + 0x14), 2);
         }
         InitButton(&home->mDogSelectButtons[i], 2, (u16) (i + 3), 1, palette, pressedPalette, 0, 0, 0, 0xa, 0xa);
         InitButton(&home->mUnk_180[i], 2, (u16) (i + 0x14), 1, palette, pressedPalette, 0, 0, 0, 0xa, 0xa);

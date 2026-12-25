@@ -158,7 +158,7 @@ void func_0211493c(void) {
     struct Unk02114698 *v5;
     struct ItemObject *v6;
     struct Unk02087e90 *v9;
-    const struct Unk02115084W *v7;
+    const struct DogAccessory *v7;
     struct Unk02087e90 *v3;
     struct Unk0215a074B *v8;
     char b8[0x40];
@@ -227,12 +227,12 @@ void func_0211493c(void) {
             v8 = data_0215a074;
             v9 = &v8->mUnk_30[v2];
             v7 = &data_02132514[v8->mUnk_184[v2].mUnk_00];
-            v9->mUnk_48 = (s32) v7->mUnk_90[v8->mUnk_184[v2].mUnk_03];
+            v9->mUnk_48 = (s32) v7->mArcNames[v8->mUnk_184[v2].mUnk_03];
             snprintf(b136, 0x40, data_0214a248, v9->mUnk_48);
             if (FS_OpenFile(&v9->mUnk_00, b136)) {
                 func_02087e80(v9, v9->mUnk_44 + 0x60, v9->mUnk_00.mProp.w.mUnk_08 - v9->mUnk_00.mProp.w.mUnk_04);
             }
-            data_0215a074->mUnk_12c[v2].mUnk_00 = v7->mUnk_9c[data_0215a074->mUnk_184[v2].mUnk_03];
+            data_0215a074->mUnk_12c[v2].mUnk_00 = v7->mModelNames[data_0215a074->mUnk_184[v2].mUnk_03];
             v5 = data_0215a074->mUnk_150;
             v5[v2].mUnk_00 = data_0215a074->mUnk_184[v2].mUnk_04;
             v5[v2].mUnk_04 = 0;

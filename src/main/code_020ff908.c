@@ -120,11 +120,11 @@ void InitAccessoryListScene(struct AccessoryListScene *list) {
     labelLayout = FindConsoleFile(0xe, "/item_list_accessories.bnll");
     nceData = FindConsoleFile(0xe, "/item_list_accessories.nce.bncd");
     paletteData = FindConsoleFile(0xe, "/item_list_accessories.NCLR");
-    func_0210350c(2, rects);
-    func_02103540(2, cellLayout);
-    func_021034d8(2, labelLayout);
-    func_0210334c(2, nceData);
-    func_021032f0(2, paletteData);
+    SetLayerRects(2, rects);
+    SetLayerCellLayout(2, cellLayout);
+    SetLayerLabelLayout(2, labelLayout);
+    SetLayerNceData(2, nceData);
+    SetLayerPalette(2, paletteData);
     LoadConsoleSubBg(0xe, "/item_list_accessories_bg.NCLR", "/item_list_accessories_bg.NCGR",
                      "/item_list_accessories_mask_bg.NSCR", "/item_list_accessories_scroll_bg.NSCR");
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 7;
@@ -163,9 +163,9 @@ void InitAccessoryListScene(struct AccessoryListScene *list) {
             zero6 = 0;
             do {
                 for (row = 0; row < 5; row++) {
-                    func_02102c14(2, (u16) (row + cells[0]), 0);
-                    func_02102c14(2, (u16) (row + cells[1]), 0);
-                    func_02102c14(2, (u16) (row + cells[2]), 0);
+                    SetCellVisible(2, (u16) (row + cells[0]), 0);
+                    SetCellVisible(2, (u16) (row + cells[1]), 0);
+                    SetCellVisible(2, (u16) (row + cells[2]), 0);
                 }
                 column++;
                 cells += 3;
@@ -184,7 +184,7 @@ void InitAccessoryListScene(struct AccessoryListScene *list) {
             if (dogModel != NULL) {
                 icon = func_020449ac(func_020276f8(dogModel));
                 iconCell = iconCells.mCells[dogSlot];
-                QueueCellImageUpload(2, iconCell, func_02102cd0(2, iconCell), icon->mUnk_88, icon->mUnk_8c,
+                QueueCellImageUpload(2, iconCell, GetCellPalette(2, iconCell), icon->mUnk_88, icon->mUnk_8c,
                                      icon->mUnk_90, 0, 0);
                 list->mWornItemIds[dogColumn] = func_020280c8(dogModel);
             }
@@ -200,12 +200,12 @@ void InitAccessoryListScene(struct AccessoryListScene *list) {
             list->mOtherWornItemIds[saveIndex] = -1;
         }
     }
-    func_02102c14(2, 5, 0);
-    func_02102c14(2, 6, 0);
-    func_02102c14(2, 0x11, 0);
-    func_02102c14(2, 0x12, 0);
-    func_02102c14(2, 0x28, 0);
-    func_02102c14(2, 0x29, 0);
+    SetCellVisible(2, 5, 0);
+    SetCellVisible(2, 6, 0);
+    SetCellVisible(2, 0x11, 0);
+    SetCellVisible(2, 0x12, 0);
+    SetCellVisible(2, 0x28, 0);
+    SetCellVisible(2, 0x29, 0);
     focusId = *focusItemId;
     if (focusId != -1 && (focusIndex = func_0209a558(list->mItems, list->mItemCount, focusId)) >= 0) {
         savedScroll->mScroll = focusIndex;
@@ -217,9 +217,9 @@ void InitAccessoryListScene(struct AccessoryListScene *list) {
         InitScrollList(&list->mList, SetupAccessoryRow, &area, rowCells.mCells, 0xd, 5, 0x30, list->mItemCount,
                        (s16) savedScroll->mScroll);
     }
-    func_02102df4(2, 0x18, -0xff, 0);
-    func_02102df4(2, 0x52, -0xff, 0);
-    func_02102df4(2, 0x53, -0xff, 0);
+    SetCellOffset(2, 0x18, -0xff, 0);
+    SetCellOffset(2, 0x52, -0xff, 0);
+    SetCellOffset(2, 0x53, -0xff, 0);
     SetKeepTouchEnabled(0);
     for (snapshotSlot = 0; snapshotSlot < 3; snapshotSlot++) {
         snapshotDog = func_01ffdb08((s16) snapshotSlot);
@@ -284,7 +284,7 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
             if (console->mSubTouchEnabled == 0) {
                 return;
             }
-            rect = func_021027bc(2, gTouchState.mX, gTouchState.mY);
+            rect = FindRectAtPoint(2, gTouchState.mX, gTouchState.mY);
             list->mButtonRow = -1;
             list->mButtonDog = -1;
             list->mIconRow = -1;
@@ -345,12 +345,12 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
                     return;
                 }
                 buttonRowCell = GetScrollListRowSlot(&list->mList, list->mButtonRow);
-                if (func_02100dd8(list, buttonRowCell) == 0) {
+                if (TryToggleDogAccessory(list, buttonRowCell) == 0) {
                     return;
                 }
-                func_02102df4(2, (u16) (buttonRowCell + gDogIconCells[list->mButtonDog]), 1, 1);
-                func_02102df4(2, (u16) (buttonRowCell + gWearButtonCells[list->mButtonDog]), 1, 1);
-                func_02102df4(2, (u16) (buttonRowCell + gWornMarkCells[list->mButtonDog]), 1, 1);
+                SetCellOffset(2, (u16) (buttonRowCell + gDogIconCells[list->mButtonDog]), 1, 1);
+                SetCellOffset(2, (u16) (buttonRowCell + gWearButtonCells[list->mButtonDog]), 1, 1);
+                SetCellOffset(2, (u16) (buttonRowCell + gWornMarkCells[list->mButtonDog]), 1, 1);
                 list->mState = ACCESSORY_STATE_PRESSED;
                 SetKeepTouchEnabled(0);
                 savedScroll->mScroll = list->mList.mScroll;
@@ -366,7 +366,7 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
             }
             iconRowCell = GetScrollListRowSlot(&list->mList, list->mIconRow);
             func_0208ff8c(0x18);
-            func_02103240(2, iconRowCell + 0xc, func_02103268(2, 0x11));
+            SetCellImage(2, iconRowCell + 0xc, GetCellImage(2, 0x11));
             savedScroll->mScroll = list->mList.mScroll;
             list->mState = ACCESSORY_STATE_PRESSED;
             SetKeepTouchEnabled(0);
@@ -379,9 +379,9 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
             releasedRow = list->mButtonRow;
             if (releasedRow >= 0) {
                 releasedRowCell = GetScrollListRowSlot(&list->mList, releasedRow);
-                func_02102df4(2, (u16) (releasedRowCell + gDogIconCells[list->mButtonDog]), 0, 0);
-                func_02102df4(2, (u16) (releasedRowCell + gWearButtonCells[list->mButtonDog]), 0, 0);
-                func_02102df4(2, (u16) (releasedRowCell + gWornMarkCells[list->mButtonDog]), 0, 0);
+                SetCellOffset(2, (u16) (releasedRowCell + gDogIconCells[list->mButtonDog]), 0, 0);
+                SetCellOffset(2, (u16) (releasedRowCell + gWearButtonCells[list->mButtonDog]), 0, 0);
+                SetCellOffset(2, (u16) (releasedRowCell + gWornMarkCells[list->mButtonDog]), 0, 0);
                 list->mWaitFrames = 0;
                 list->mState = ACCESSORY_STATE_INPUT;
                 SetKeepTouchEnabled(1);
@@ -392,7 +392,7 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
                 return;
             }
             releasedIconRowCell = GetScrollListRowSlot(&list->mList, releasedIconRow);
-            func_02103240(2, releasedIconRowCell + 0xc, func_02103268(2, 0x12));
+            SetCellImage(2, releasedIconRowCell + 0xc, GetCellImage(2, 0x12));
             list->mWaitFrames = 0;
             list->mState = ACCESSORY_STATE_OPEN_DETAIL;
             return;
@@ -404,10 +404,10 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
             item = &list->mItems[list->mEntryIndex];
             description = CopyConsoleMessage(2, 0, item->mMessageId, 2);
             FillBgTextBox(0, list->mDetailTextBox, 0xb);
-            PrintBgTextBox(0, func_02103290(2), list->mDetailTextBox, 0xb, description);
+            PrintBgTextBox(0, GetLayerLabelLayout(2), list->mDetailTextBox, 0xb, description);
             name = CopyConsoleMessage(2, 0, item->mMessageId, 0);
             ClearTextBoxByKey(0, 0x18);
-            PrintTextBox(0, func_02103290(2), 0x18, 0xa, name);
+            PrintTextBox(0, GetLayerLabelLayout(2), 0x18, 0xa, name);
             LoadCellImage(5, 2, 0x53, item->mIconName, 0xb);
             list->mWaitFrames = 0;
             list->mState = ACCESSORY_STATE_DETAIL_IN;
@@ -434,9 +434,9 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
             return;
         case ACCESSORY_STATE_DETAIL_IN:
             list->mDetailX += 0x20;
-            func_02102df4(2, 0x18, (s16) list->mDetailX, 0);
-            func_02102df4(2, 0x52, (s16) list->mDetailX, 0);
-            func_02102df4(2, 0x53, (s16) list->mDetailX, 0);
+            SetCellOffset(2, 0x18, (s16) list->mDetailX, 0);
+            SetCellOffset(2, 0x52, (s16) list->mDetailX, 0);
+            SetCellOffset(2, 0x53, (s16) list->mDetailX, 0);
             if (list->mDetailX <= 0) {
                 return;
             }
@@ -453,9 +453,9 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
             return;
         case ACCESSORY_STATE_DETAIL_OUT:
             list->mDetailX -= 0x20;
-            func_02102df4(2, 0x18, (s16) list->mDetailX, 0);
-            func_02102df4(2, 0x52, (s16) list->mDetailX, 0);
-            func_02102df4(2, 0x53, (s16) list->mDetailX, 0);
+            SetCellOffset(2, 0x18, (s16) list->mDetailX, 0);
+            SetCellOffset(2, 0x52, (s16) list->mDetailX, 0);
+            SetCellOffset(2, 0x53, (s16) list->mDetailX, 0);
             if (list->mDetailX < -0xff) {
                 list->mDetailX = -0xff;
                 list->mState = ACCESSORY_STATE_DETAIL_END;
@@ -555,17 +555,17 @@ void SetupAccessoryListSceneEnter(struct AccessoryListScene *list) {
     if (gConsole->mPrevScene != 0xb) {
         return;
     }
-    func_02102080(0x14, list->mTouchX, list->mTouchY);
+    RequestCircleGrowWipe(0x14, list->mTouchX, list->mTouchY);
 }
 
 void UpdateAccessoryListSceneEnter(struct AccessoryListScene *list) {
-    if (gConsole->mPrevScene == 0xb && func_02101ff4() == 0) {
+    if (gConsole->mPrevScene == 0xb && IsCircleWipeDone() == 0) {
         return;
     }
     FinishConsoleSceneEnter();
-    func_02101fd8();
+    RequestCircleWipeEnd();
     LoadConsoleSubScreenMap(0xe, "/item_detail_bg.NSCR", 3);
-    func_02103658(3, gConsole->mLayers[2].mBgImage.mScreenMaps[3], 0, 0x800);
+    QueueSubBgScreenTransfer(3, gConsole->mLayers[2].mBgImage.mScreenMaps[3], 0, 0x800);
     list->mDetailX = -0xff;
     list->mIsDetailBgPending = TRUE;
     list->mDetailTextBox =

@@ -100,46 +100,46 @@ void SetupKeyboardLayout(struct KeyboardScene *keyboard, s32 layout, s32 playSou
     cellLayout = FindConsoleFile(8, cellPath);
     nceData = FindConsoleFile(8, "soft_keyboard_obj.nce.bncd");
     paletteData = FindConsoleFile(8, "soft_keyboard_obj.NCLR");
-    func_021034d8(2, labelLayout);
-    func_0210350c(2, rects);
-    func_02103540(2, cellLayout);
-    func_0210334c(2, nceData);
-    func_021032f0(2, paletteData);
+    SetLayerLabelLayout(2, labelLayout);
+    SetLayerRects(2, rects);
+    SetLayerCellLayout(2, cellLayout);
+    SetLayerNceData(2, nceData);
+    SetLayerPalette(2, paletteData);
     keyboard->mAreLabelsPending = TRUE;
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 2;
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
-    func_02102d24(2, 0, 0);
-    func_02102d24(2, 1, 0);
-    func_02102d24(2, 2, 0);
-    func_02102d24(2, 3, 0);
-    func_02102d24(2, 4, 0);
-    func_02102d24(2, 0xb, 2);
-    func_02102d24(2, 0xc, 2);
-    func_02102d24(2, 0xd, 2);
-    func_02102d24(2, 0xe, 0);
+    SetCellPalette(2, 0, 0);
+    SetCellPalette(2, 1, 0);
+    SetCellPalette(2, 2, 0);
+    SetCellPalette(2, 3, 0);
+    SetCellPalette(2, 4, 0);
+    SetCellPalette(2, 0xb, 2);
+    SetCellPalette(2, 0xc, 2);
+    SetCellPalette(2, 0xd, 2);
+    SetCellPalette(2, 0xe, 0);
     switch (layout) {
         case KEYBOARD_LAYOUT_US:
         case KEYBOARD_LAYOUT_US_SHIFT:
         case KEYBOARD_LAYOUT_US_CAPS:
             LoadConsoleSubBg(8, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "", "/soft_keyboard_us_base.NSCR");
-            func_02102d24(2, 0, 1);
+            SetCellPalette(2, 0, 1);
             break;
         case KEYBOARD_LAYOUT_JP_3:
         case KEYBOARD_LAYOUT_JP_4:
             LoadConsoleSubBg(8, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "", "/soft_keyboard_jp_hiragana.NSCR");
-            func_02102d24(2, 1, 1);
+            SetCellPalette(2, 1, 1);
             break;
         case KEYBOARD_LAYOUT_EURO:
             LoadConsoleSubBg(8, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "", "/soft_keyboard_euro.NSCR");
-            func_02102d24(2, 2, 1);
+            SetCellPalette(2, 2, 1);
             break;
         case KEYBOARD_LAYOUT_MARK_6:
             LoadConsoleSubBg(8, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "", "/soft_keyboard_mark.NSCR");
-            func_02102d24(2, 3, 1);
+            SetCellPalette(2, 3, 1);
             break;
         case KEYBOARD_LAYOUT_MARK_7:
             LoadConsoleSubBg(8, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "", "/soft_keyboard_mark.NSCR");
-            func_02102d24(2, 4, 1);
+            SetCellPalette(2, 4, 1);
             break;
     }
     FillBgTextBox(0, keyboard->mKeyTextBox, 0);
@@ -165,16 +165,16 @@ void SetupKeyboardLayout(struct KeyboardScene *keyboard, s32 layout, s32 playSou
     }
     ShowKeyboardTextFrame(keyboard);
     canCancel = settings->mCanCancel;
-    func_02102c14(2, 5, canCancel);
-    func_02102c14(2, 7, canCancel);
-    func_02102c14(2, 6, canCancel);
-    func_02102c14(2, 8, canCancel);
+    SetCellVisible(2, 5, canCancel);
+    SetCellVisible(2, 7, canCancel);
+    SetCellVisible(2, 6, canCancel);
+    SetCellVisible(2, 8, canCancel);
     cannotCancel = (canCancel == 0);
-    func_02102c14(2, 9, cannotCancel);
-    func_02102c14(2, 0xa, cannotCancel);
-    func_02102d24(2, 5, 0);
-    func_02102d24(2, 6, 0);
-    func_02102d24(2, 9, 0);
+    SetCellVisible(2, 9, cannotCancel);
+    SetCellVisible(2, 0xa, cannotCancel);
+    SetCellPalette(2, 5, 0);
+    SetCellPalette(2, 6, 0);
+    SetCellPalette(2, 9, 0);
     cursorIndex = keyboard->mTextLength;
     maxIndex = keyboard->mTextCapacity - 2;
     if (cursorIndex >= maxIndex) {
@@ -183,8 +183,8 @@ void SetupKeyboardLayout(struct KeyboardScene *keyboard, s32 layout, s32 playSou
     charsPerRow = keyboard->mCharsPerRow;
     keyboard->mCursorX = (keyboard->mTextX << 3) + ((u16) (cursorIndex % charsPerRow) << 4);
     keyboard->mCursorY = (keyboard->mTextY << 3) + ((u16) (cursorIndex / charsPerRow) << 4) + 3;
-    func_02102e30(2, 0xe, 0, 0);
-    func_02102df4(2, 0xe, keyboard->mCursorX, keyboard->mCursorY);
+    SetCellLayoutPos(2, 0xe, 0, 0);
+    SetCellOffset(2, 0xe, keyboard->mCursorX, keyboard->mCursorY);
 }
 
 void InitKeyboardText(struct KeyboardScene *keyboard) {
@@ -238,19 +238,19 @@ void ShowKeyboardTextFrame(struct KeyboardScene *keyboard) {
     sizeKind = keyboard->mSettings.mSizeKind;
     switch (sizeKind) {
         case KEYBOARD_SIZE_SHORT:
-            func_02102c14(2, 0xb, 0);
-            func_02102c14(2, 0xc, 1);
-            func_02102c14(2, 0xd, 0);
+            SetCellVisible(2, 0xb, 0);
+            SetCellVisible(2, 0xc, 1);
+            SetCellVisible(2, 0xd, 0);
             break;
         case KEYBOARD_SIZE_MIDDLE:
-            func_02102c14(2, 0xb, 0);
-            func_02102c14(2, 0xc, 0);
-            func_02102c14(2, 0xd, 1);
+            SetCellVisible(2, 0xb, 0);
+            SetCellVisible(2, 0xc, 0);
+            SetCellVisible(2, 0xd, 1);
             break;
         case KEYBOARD_SIZE_LONG:
-            func_02102c14(2, 0xb, 1);
-            func_02102c14(2, 0xc, 0);
-            func_02102c14(2, 0xd, 0);
+            SetCellVisible(2, 0xb, 1);
+            SetCellVisible(2, 0xc, 0);
+            SetCellVisible(2, 0xd, 0);
             break;
     }
     func_02102dd4(2, 0xb, 3);
@@ -301,8 +301,8 @@ void InitKeyboardScene(struct KeyboardScene *keyboard) {
         keyboard->mTextLength = count;
         PrintKeyboardText(keyboard);
     }
-    nceData = func_021032b0(2);
-    cellLayout = func_021032d0(2);
+    nceData = GetLayerNceData(2);
+    cellLayout = GetLayerCellLayout(2);
     textColor = gConsole->mUnk_4844;
     keyboard->mConfirmTextBox = FindOrCreateObjTextBox(0, nceData, cellLayout, keyboard->mConfirmCell, textColor);
     FillObjTextBox(keyboard->mConfirmTextBox, 0);
@@ -311,16 +311,16 @@ void InitKeyboardScene(struct KeyboardScene *keyboard) {
     FillObjTextBox(keyboard->mCancelTextBox, 0);
     SetObjTextBoxPalette(0, keyboard->mCancelTextBox, 0xe);
     canCancel = settings->mCanCancel;
-    func_02102c14(2, 5, canCancel);
-    func_02102c14(2, 7, canCancel);
-    func_02102c14(2, 6, canCancel);
-    func_02102c14(2, 8, canCancel);
+    SetCellVisible(2, 5, canCancel);
+    SetCellVisible(2, 7, canCancel);
+    SetCellVisible(2, 6, canCancel);
+    SetCellVisible(2, 8, canCancel);
     canCancel = canCancel == 0;
-    func_02102c14(2, 9, canCancel);
-    func_02102c14(2, 10, canCancel);
-    func_02102d24(2, 5, 0);
-    func_02102d24(2, 6, 0);
-    func_02102d24(2, 9, 0);
+    SetCellVisible(2, 9, canCancel);
+    SetCellVisible(2, 10, canCancel);
+    SetCellPalette(2, 5, 0);
+    SetCellPalette(2, 6, 0);
+    SetCellPalette(2, 9, 0);
     cursorIndex = keyboard->mTextLength;
     maxIndex = keyboard->mTextCapacity - 2;
     if (cursorIndex >= maxIndex) {
@@ -329,6 +329,6 @@ void InitKeyboardScene(struct KeyboardScene *keyboard) {
     charsPerRow = keyboard->mCharsPerRow;
     keyboard->mCursorX = (keyboard->mTextX << 3) + ((u16) (cursorIndex % charsPerRow) << 4);
     keyboard->mCursorY = (keyboard->mTextY << 3) + ((u16) (cursorIndex / charsPerRow) << 4) + 3;
-    func_02102e30(2, 0xe, 0, 0);
-    func_02102df4(2, 0xe, keyboard->mCursorX, keyboard->mCursorY);
+    SetCellLayoutPos(2, 0xe, 0, 0);
+    SetCellOffset(2, 0xe, keyboard->mCursorX, keyboard->mCursorY);
 }

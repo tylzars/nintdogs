@@ -67,18 +67,18 @@ void InitOptionTopScene(struct OptionTopScene *scene) {
     buttonLayout = FindConsoleFile(0x11, "/optionTop.bncl");
     buttonImages = FindConsoleFile(0x11, "/optionTop_obj.nce.bncd");
     buttonPalette = FindConsoleFile(0x11, "/optionTop_obj.NCLR");
-    func_0210350c(2, buttonRects);
-    func_02103540(2, buttonLayout);
-    func_0210334c(2, buttonImages);
-    func_021032f0(2, buttonPalette);
+    SetLayerRects(2, buttonRects);
+    SetLayerCellLayout(2, buttonLayout);
+    SetLayerNceData(2, buttonImages);
+    SetLayerPalette(2, buttonPalette);
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     LoadConsoleSubBg(0x11, "/optionTop_bg.NCLR", "/optionTop_bg.NCGR", "", "/optionTop_bg.NSCR");
     scene->mUnk_04 = 0;
     scene->mState = 0;
-    scene->mTargetY = func_0210303c(2, 4);
+    scene->mTargetY = GetCellLayoutY(2, 4);
     for (i = 0; i < 4; i++) {
-        scene->mButtonBaseY[i] = func_0210303c(2, gOptionTopButtonCellIds[i]);
+        scene->mButtonBaseY[i] = GetCellLayoutY(2, gOptionTopButtonCellIds[i]);
     }
     if (gConsole->mPrevScene == 5) {
         *savedChoice = -2;
@@ -95,7 +95,7 @@ void InitOptionTopScene(struct OptionTopScene *scene) {
             scene->mButtonVelocities[i].mX = 0x10;
             scene->mButtonVelocities[i].mY = 0;
         }
-        func_02102df4(2, gOptionTopButtonCellIds[i], (s16) scene->mButtonOffsets[i].mX,
+        SetCellOffset(2, gOptionTopButtonCellIds[i], (s16) scene->mButtonOffsets[i].mX,
                       (s16) scene->mButtonOffsets[i].mY);
     }
     *savedChoice = -2;
@@ -138,7 +138,7 @@ void UpdateOptionTopSceneMain(struct OptionTopScene *scene) {
                 } else {
                     arrived = 0;
                 }
-                func_02102df4(2, gOptionTopButtonCellIds[i], (s16) scene->mButtonOffsets[i].mX,
+                SetCellOffset(2, gOptionTopButtonCellIds[i], (s16) scene->mButtonOffsets[i].mX,
                               (s16) scene->mButtonOffsets[i].mY);
             }
             if (arrived != 0) {
@@ -156,7 +156,7 @@ void UpdateOptionTopSceneMain(struct OptionTopScene *scene) {
             }
             touchY = gTouchState.mY;
             touchX = gTouchState.mX;
-            rectId = func_021027bc(2, touchX, touchY);
+            rectId = FindRectAtPoint(2, touchX, touchY);
             if ((gTouchState.mFlags & 2) == 0) {
                 return;
             }
@@ -232,7 +232,7 @@ void UpdateOptionTopSceneMain(struct OptionTopScene *scene) {
                         gone = 0;
                     }
                 }
-                func_02102df4(2, gOptionTopButtonCellIds[i], (s16) scene->mButtonOffsets[i].mX,
+                SetCellOffset(2, gOptionTopButtonCellIds[i], (s16) scene->mButtonOffsets[i].mX,
                               (s16) scene->mButtonOffsets[i].mY);
             }
             if (gone == 0) {

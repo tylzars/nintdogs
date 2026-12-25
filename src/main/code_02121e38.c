@@ -86,10 +86,10 @@ void InitDogInfoScene(struct DogInfoScene *scene) {
     buttonImages = FindConsoleFile(0x40, "/fs_dogInfo_obj.nce.bncd");
     labelLayout = FindConsoleFile(0x40, "/dogInfo.bnll");
     buttonPalette = FindConsoleFile(0x40, "/fs_dogInfo_obj.NCLR");
-    func_0210350c(2, buttonRects);
-    func_02103540(2, buttonLayout);
-    func_0210334c(2, buttonImages);
-    func_021032f0(2, buttonPalette);
+    SetLayerRects(2, buttonRects);
+    SetLayerCellLayout(2, buttonLayout);
+    SetLayerNceData(2, buttonImages);
+    SetLayerPalette(2, buttonPalette);
     ResetTextBoxes();
     for (i = 0; i < 0xe; i++) {
         FindOrCreateObjTextBox(0, buttonImages, buttonLayout, gDogInfoBoxIds[i], 0);
@@ -259,9 +259,9 @@ void InitDogInfoScene(struct DogInfoScene *scene) {
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
     LoadConsoleSubBg(0x40, "/fs_dogInfo_bg.NCLR", "/fs_dogInfo_bg.NCGR", "", "/fs_dogInfo_bg.NSCR");
     if (func_020280f0(dog) == 0) {
-        func_02102c14(2, 2, 0);
+        SetCellVisible(2, 2, 0);
     } else {
-        func_02102c14(2, 3, 0);
+        SetCellVisible(2, 3, 0);
     }
     SetKeepTouchEnabled(0);
 }

@@ -140,11 +140,11 @@ void InitItemListScene(struct ItemListScene *scene) {
     labelLayout = FindConsoleFile(0xb, "/item_list.bnll");
     cells = FindConsoleFile(0xb, "/item_list.nce.bncd");
     palette = FindConsoleFile(0xb, "/item_list.NCLR");
-    func_0210350c(2, rects);
-    func_02103540(2, cellLayout);
-    func_021034d8(2, labelLayout);
-    func_0210334c(2, cells);
-    func_021032f0(2, palette);
+    SetLayerRects(2, rects);
+    SetLayerCellLayout(2, cellLayout);
+    SetLayerLabelLayout(2, labelLayout);
+    SetLayerNceData(2, cells);
+    SetLayerPalette(2, palette);
     SetConsoleMessageFile(2, 0, 3);
     LoadConsoleSubBg(0xb, "/item_list_bg.NCLR", "/item_list_bg.NCGR", "/item_list_mask_bg.NSCR",
                      "/item_list_scroll_bg.NSCR");
@@ -184,14 +184,14 @@ void InitItemListScene(struct ItemListScene *scene) {
         InitScrollList(&scene->mList, DrawItemListRow, &listRect, cellBases, 4, 6, 0x24, scene->mUnk_938,
                        (s16) scrolls->mScrollByKind[request->mCategory]);
     }
-    func_02102c14(2, 0xd, 0);
-    func_02102c14(2, 0xe, 0);
-    func_02102c14(2, 0x1b, 0);
-    func_02102c14(2, 0x1c, 0);
-    func_02102c14(2, 0x1d, 0);
-    func_02102df4(2, 6, -0xff, 0);
-    func_02102df4(2, 0x27, -0xff, 0);
-    func_02102df4(2, 0x28, -0xff, 0);
+    SetCellVisible(2, 0xd, 0);
+    SetCellVisible(2, 0xe, 0);
+    SetCellVisible(2, 0x1b, 0);
+    SetCellVisible(2, 0x1c, 0);
+    SetCellVisible(2, 0x1d, 0);
+    SetCellOffset(2, 6, -0xff, 0);
+    SetCellOffset(2, 0x27, -0xff, 0);
+    SetCellOffset(2, 0x28, -0xff, 0);
     SetKeepTouchEnabled(0);
 }
 
@@ -251,7 +251,7 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
             if (console->mSubTouchEnabled == 0) {
                 return;
             }
-            rect = func_021027bc(2, gTouchState.mX, gTouchState.mY);
+            rect = FindRectAtPoint(2, gTouchState.mX, gTouchState.mY);
             scene->mTouchedRow = -1;
             scene->mTouchedDetailRow = -1;
             if ((gTouchState.mFlags & 2) == 0) {
@@ -292,9 +292,9 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
                 rowSlot = GetScrollListRowSlot(&scene->mList, scene->mTouchedRow);
                 item = &scene->mItems[scene->mTouchedItemIndex];
                 func_0208fd18(item->mKind, item->mId);
-                func_02102df4(2, 0x1d, 0, (s16) (scene->mTouchedRow * 0x24));
-                func_02102c14(2, 0x1d, 1);
-                func_02103240(2, rowSlot + 7, func_02103268(2, 0xd));
+                SetCellOffset(2, 0x1d, 0, (s16) (scene->mTouchedRow * 0x24));
+                SetCellVisible(2, 0x1d, 1);
+                SetCellImage(2, rowSlot + 7, GetCellImage(2, 0xd));
                 scrolls->mScrollByKind[*kind] = scene->mList.mScroll;
                 scene->mState = 1;
                 SetKeepTouchEnabled(0);
@@ -310,7 +310,7 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
             }
             detailSlot = GetScrollListRowSlot(&scene->mList, scene->mTouchedDetailRow);
             func_0208ff8c(0x18);
-            func_02103240(2, detailSlot + 0x15, func_02103268(2, 0x1b));
+            SetCellImage(2, detailSlot + 0x15, GetCellImage(2, 0x1b));
             scrolls->mScrollByKind[*kind] = scene->mList.mScroll;
             scene->mState = 1;
             SetKeepTouchEnabled(0);
@@ -324,7 +324,7 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
                 openItem = &scene->mItems[scene->mTouchedItemIndex];
                 scene->mStateFrames = 0;
                 scene->mState = -1;
-                func_02102c14(2, 0x1d, 0);
+                SetCellVisible(2, 0x1d, 0);
                 SetPickedItem(openItem->mKind, openItem->mId);
                 gConsole->mActionRequested = 2;
                 return;
@@ -334,7 +334,7 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
                 return;
             }
             detailButton = GetScrollListRowSlot(&scene->mList, pendingRow);
-            func_02103240(2, detailButton + 0x15, func_02103268(2, 0x1c));
+            SetCellImage(2, detailButton + 0x15, GetCellImage(2, 0x1c));
             scene->mStateFrames = 0;
             scene->mState = 2;
             return;
@@ -346,10 +346,10 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
             detailItem = &scene->mItems[scene->mTouchedItemIndex];
             description = CopyConsoleMessage(2, 0, detailItem->mMessageId, 2);
             FillBgTextBox(0, scene->mDetailTextBox, 0xb);
-            PrintBgTextBox(0, func_02103290(2), scene->mDetailTextBox, 0xd, description);
+            PrintBgTextBox(0, GetLayerLabelLayout(2), scene->mDetailTextBox, 0xd, description);
             name = CopyConsoleMessage(2, 0, detailItem->mMessageId, 0);
             ClearTextBoxByKey(0, 6);
-            PrintTextBox(0, func_02103290(2), 6, 0xc, name);
+            PrintTextBox(0, GetLayerLabelLayout(2), 6, 0xc, name);
             LoadCellImage(scene->mIconArchiveId, 2, 0x28, detailItem->mIconName, 7);
             scene->mStateFrames = 0;
             scene->mState = 4;
@@ -363,9 +363,9 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
             return;
         case 4:
             scene->mPanelScrollX += 0x20u;
-            func_02102df4(2, 6, (s16) scene->mPanelScrollX, 0);
-            func_02102df4(2, 0x27, (s16) scene->mPanelScrollX, 0);
-            func_02102df4(2, 0x28, (s16) scene->mPanelScrollX, 0);
+            SetCellOffset(2, 6, (s16) scene->mPanelScrollX, 0);
+            SetCellOffset(2, 0x27, (s16) scene->mPanelScrollX, 0);
+            SetCellOffset(2, 0x28, (s16) scene->mPanelScrollX, 0);
             if (scene->mPanelScrollX <= 0) {
                 return;
             }
@@ -382,9 +382,9 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
             return;
         case 6:
             scene->mPanelScrollX -= 0x20u;
-            func_02102df4(2, 6, (s16) scene->mPanelScrollX, 0);
-            func_02102df4(2, 0x27, (s16) scene->mPanelScrollX, 0);
-            func_02102df4(2, 0x28, (s16) scene->mPanelScrollX, 0);
+            SetCellOffset(2, 6, (s16) scene->mPanelScrollX, 0);
+            SetCellOffset(2, 0x27, (s16) scene->mPanelScrollX, 0);
+            SetCellOffset(2, 0x28, (s16) scene->mPanelScrollX, 0);
             if (scene->mPanelScrollX < -0xff) {
                 scene->mPanelScrollX = -0xff;
                 scene->mState = 7;
@@ -454,17 +454,17 @@ void SetupItemListSceneEnter(struct ItemListScene *scene) {
     if (gConsole->mPrevScene != 0xb) {
         return;
     }
-    func_02102080(0x14, scene->mTouchX, scene->mTouchY);
+    RequestCircleGrowWipe(0x14, scene->mTouchX, scene->mTouchY);
 }
 
 void UpdateItemListSceneEnter(struct ItemListScene *scene) {
-    if (gConsole->mPrevScene == 0xb && func_02101ff4() == 0) {
+    if (gConsole->mPrevScene == 0xb && IsCircleWipeDone() == 0) {
         return;
     }
     FinishConsoleSceneEnter();
-    func_02101fd8();
+    RequestCircleWipeEnd();
     LoadConsoleSubScreenMap(0xb, "/item_detail_bg.NSCR", 3);
-    func_02103658(3, gConsole->mLayers[2].mBgImage.mScreenMaps[3], 0, 0x800);
+    QueueSubBgScreenTransfer(3, gConsole->mLayers[2].mBgImage.mScreenMaps[3], 0, 0x800);
     scene->mPanelScrollX = -0xff;
     scene->mPanelSetupPending = 1;
     scene->mDetailTextBox =

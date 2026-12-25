@@ -91,7 +91,7 @@ void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
                 touchX = gTouchState.mX;
                 touchY = gTouchState.mY;
                 if ((gTouchState.mFlags & 2) != 0) {
-                    rect = func_021027bc(2, touchX, touchY);
+                    rect = FindRectAtPoint(2, touchX, touchY);
                     for (i = 0; i < 3; i++) {
                         if (rect == gBestRecordsButtonRectIds[i]) {
                             idlePalette = (u16) i;

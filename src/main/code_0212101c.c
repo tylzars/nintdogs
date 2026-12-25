@@ -59,23 +59,23 @@ void DrawOptionBirthScene(struct OptionBirthScene *scene) {
     s32 image;
 
     for (index = 0; index < 0xc; index++) {
-        func_02102c14(2, gOptionBirthSlideCellIds[index], 1);
-        func_02102ecc(2, gOptionBirthSlideCellIds[index], 0, scene->mSlideY << 4 >> 0x10);
+        SetCellVisible(2, gOptionBirthSlideCellIds[index], 1);
+        SetCellShift(2, gOptionBirthSlideCellIds[index], 0, scene->mSlideY << 4 >> 0x10);
     }
     for (field = 0; field < 2; field++) {
         for (direction = 0; direction < 2; direction++) {
             for (image = 0; image < 2; image++) {
                 if (image == 0 && scene->mArrowPressed[field][direction] != 0) {
-                    func_02102c14(2, gOptionBirthArrowCellIds[field][direction][image], 0);
+                    SetCellVisible(2, gOptionBirthArrowCellIds[field][direction][image], 0);
                 } else {
-                    func_02102c14(2, gOptionBirthArrowCellIds[field][direction][image], 1);
+                    SetCellVisible(2, gOptionBirthArrowCellIds[field][direction][image], 1);
                 }
                 if (direction == 0) {
-                    func_02102ecc(2, gOptionBirthArrowCellIds[field][direction][image], 0,
-                                  scene->mSlideY + scene->mArrowOffsetY << 4 >> 0x10);
+                    SetCellShift(2, gOptionBirthArrowCellIds[field][direction][image], 0,
+                                 scene->mSlideY + scene->mArrowOffsetY << 4 >> 0x10);
                 } else {
-                    func_02102ecc(2, gOptionBirthArrowCellIds[field][direction][image], 0,
-                                  scene->mSlideY - scene->mArrowOffsetY << 4 >> 0x10);
+                    SetCellShift(2, gOptionBirthArrowCellIds[field][direction][image], 0,
+                                 scene->mSlideY - scene->mArrowOffsetY << 4 >> 0x10);
                 }
             }
         }
@@ -176,10 +176,10 @@ void InitOptionBirthScene(struct OptionBirthScene *sceneArg) {
     buttonImages = FindConsoleFile(0x15, "/fs_optionBirth.nce.bncd");
     labelLayout = FindConsoleFile(0x15, "/birth.bnll");
     buttonPalette = FindConsoleFile(0x15, "/fs_optionBirth_obj.NCLR");
-    func_0210350c(2, buttonRects);
-    func_02103540(2, buttonLayout);
-    func_0210334c(2, buttonImages);
-    func_021032f0(2, buttonPalette);
+    SetLayerRects(2, buttonRects);
+    SetLayerCellLayout(2, buttonLayout);
+    SetLayerNceData(2, buttonImages);
+    SetLayerPalette(2, buttonPalette);
     ResetTextBoxes();
     boxId = gOptionBirthBoxIds;
     labelId = gOptionBirthLabelIds;
@@ -201,7 +201,7 @@ void InitOptionBirthScene(struct OptionBirthScene *sceneArg) {
     LoadConsoleSubBg(0x15, "/fs_optionBirth_bg.NCLR", "/fs_optionBirth_bg.NCGR", "/fs_optionBirth_bg.NSCR",
                      "/fs_option_bg.NSCR");
     for (cellIndex = 0; cellIndex < 0x20; cellIndex++) {
-        func_02102c14(2, (u16) cellIndex, 0);
+        SetCellVisible(2, (u16) cellIndex, 0);
     }
     func_020f97b8();
     DrawOptionBirthScene(sceneArg);

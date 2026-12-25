@@ -287,7 +287,7 @@ void RequestCompeSelectScene(void) {
 
 void ResetCompeSelection(void) {
     gConsole->mCompeChoice = -1;
-    func_02104630();
+    ResetCompeSelectButtons();
 }
 
 void RequestItemListScene(s32 category, s32 a1) {
@@ -435,7 +435,7 @@ void ConsoleRequestHomeClockScene(void) {
 }
 
 s32 GetShowerModeChoice(void) {
-    return func_02104ec4();
+    return GetShowerModeButton();
 }
 
 void func_020f8664(void) {
@@ -448,7 +448,7 @@ void ShowMoneyCounter(void) {
     if (!gConsole) {
         return;
     }
-    func_02102c14(3, 0, 1);
+    SetCellVisible(3, 0, 1);
     money = func_020cef48();
     gConsole->mMoney = money;
     ShowKeepNumber(money);
@@ -459,7 +459,7 @@ void HideMoneyCounter(void) {
         return;
     }
     HideKeepNumber();
-    func_02102c14(3, 0, 0);
+    SetCellVisible(3, 0, 0);
 }
 
 void RequestShopScene(s32 shopKind) {

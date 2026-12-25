@@ -24,7 +24,7 @@ void PressEuroOrMarkKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 
     struct KeyboardSettings *settings;
 
     settings = &keyboard->mSettings;
-    key = func_021027bc(2, touchX, touchY);
+    key = FindRectAtPoint(2, touchX, touchY);
     if (key < 0) {
         return;
     }
@@ -101,27 +101,27 @@ void PressEuroOrMarkKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 
             case 0x3a:
                 func_020f4e80();
                 keyboard->mResult = KEYBOARD_RESULT_CANCELLED;
-                func_02102df4(2, 5, 2, 2);
-                func_02102df4(2, 7, 2, 2);
+                SetCellOffset(2, 5, 2, 2);
+                SetCellOffset(2, 7, 2, 2);
                 keyboard->mButtonTimer = 5;
                 return;
             case 0x3b:
                 func_020f4e90();
                 keyboard->mResult = KEYBOARD_RESULT_CONFIRMED;
-                func_02102df4(2, 6, 2, 2);
-                func_02102df4(2, 8, 2, 2);
+                SetCellOffset(2, 6, 2, 2);
+                SetCellOffset(2, 8, 2, 2);
                 keyboard->mButtonTimer = 5;
                 return;
         }
         return;
     }
-    if (func_021028e4(2, 0x41, touchX, touchY) != 0x41) {
+    if (FindRectAtPointFrom(2, 0x41, touchX, touchY) != 0x41) {
         return;
     }
     func_020f4e90();
     keyboard->mResult = KEYBOARD_RESULT_CONFIRMED;
-    func_02102df4(2, 9, 2, 2);
-    func_02102df4(2, 0xa, 2, 2);
+    SetCellOffset(2, 9, 2, 2);
+    SetCellOffset(2, 0xa, 2, 2);
     keyboard->mButtonTimer = 5;
 }
 
@@ -131,7 +131,7 @@ void PressUsKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY) 
     struct KeyboardSettings *settings;
 
     settings = &keyboard->mSettings;
-    key = func_021027bc(2, touchX, touchY);
+    key = FindRectAtPoint(2, touchX, touchY);
     if (key < 0) {
         return;
     }
@@ -232,27 +232,27 @@ void PressUsKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY) 
             case 0x31:
                 func_020f4e80();
                 keyboard->mResult = KEYBOARD_RESULT_CANCELLED;
-                func_02102df4(2, 5, 2, 2);
-                func_02102df4(2, 7, 2, 2);
+                SetCellOffset(2, 5, 2, 2);
+                SetCellOffset(2, 7, 2, 2);
                 keyboard->mButtonTimer = 5;
                 return;
             case 0x32:
                 func_020f4e90();
                 keyboard->mResult = KEYBOARD_RESULT_CONFIRMED;
-                func_02102df4(2, 6, 2, 2);
-                func_02102df4(2, 8, 2, 2);
+                SetCellOffset(2, 6, 2, 2);
+                SetCellOffset(2, 8, 2, 2);
                 keyboard->mButtonTimer = 5;
                 return;
         }
         return;
     }
-    if (func_021028e4(2, 0x38, touchX, touchY) != 0x38) {
+    if (FindRectAtPointFrom(2, 0x38, touchX, touchY) != 0x38) {
         return;
     }
     func_020f4e90();
     keyboard->mResult = KEYBOARD_RESULT_CONFIRMED;
-    func_02102df4(2, 9, 2, 2);
-    func_02102df4(2, 0xa, 2, 2);
+    SetCellOffset(2, 9, 2, 2);
+    SetCellOffset(2, 0xa, 2, 2);
     keyboard->mButtonTimer = 5;
 }
 
@@ -279,7 +279,7 @@ void UpdateKeyboardSceneMain(struct KeyboardScene *keyboard, s32 unused1, s32 un
         flash++;
     }
     cursorShown = (keyboard->mBlinkFrames < 0x1e);
-    func_02102c14(2, 0xe, cursorShown);
+    SetCellVisible(2, 0xe, cursorShown);
     keyboard->mBlinkFrames++;
     if (keyboard->mBlinkFrames >= 0x3c) {
         keyboard->mBlinkFrames = 0;

@@ -99,11 +99,11 @@ void InitHotelSelectScene(struct HotelSelectScene *scene) {
     labelLayout = FindConsoleFile(0x2e, "/ht_dogHotelSelect_00.bnll");
     nceData = FindConsoleFile(0x2e, "/ht_dogHotelSelect_obj_00.nce.bncd");
     palette = FindConsoleFile(0x2e, "/ht_dogHotelSelect_obj_00.NCLR");
-    func_0210350c(2, rects);
-    func_02103540(2, cellLayout);
-    func_021034d8(2, labelLayout);
-    func_0210334c(2, nceData);
-    func_021032f0(2, palette);
+    SetLayerRects(2, rects);
+    SetLayerCellLayout(2, cellLayout);
+    SetLayerLabelLayout(2, labelLayout);
+    SetLayerNceData(2, nceData);
+    SetLayerPalette(2, palette);
     LoadConsoleSubBg(0x2e, "/ht_dogHotelSelect_bg_00.NCLR", "/ht_dogHotelSelect_bg_00.NCGR", "",
                      "/ht_dogHotelSelect_bg_00.NSCR");
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 5;
@@ -137,9 +137,9 @@ void InitHotelSelectScene(struct HotelSelectScene *scene) {
                 homeX = 0x80;
             }
             homeRow = row / 2;
-            func_02102df4(2, scene->mHomeDogCells[homeRow].mButtonCellId, (s16) homeX, 0);
-            func_02102df4(2, scene->mHomeDogCells[homeRow].mIconCellId, (s16) homeX, 0);
-            func_02102df4(2, scene->mHomeDogCells[homeRow].mNameCellId, (s16) homeX, 0);
+            SetCellOffset(2, scene->mHomeDogCells[homeRow].mButtonCellId, (s16) homeX, 0);
+            SetCellOffset(2, scene->mHomeDogCells[homeRow].mIconCellId, (s16) homeX, 0);
+            SetCellOffset(2, scene->mHomeDogCells[homeRow].mNameCellId, (s16) homeX, 0);
         }
         hotelX = scene->mRowSlides[row].mOffsetX;
         if (hotelX < -0x80) {
@@ -147,45 +147,45 @@ void InitHotelSelectScene(struct HotelSelectScene *scene) {
         } else if (hotelX > 0x80) {
             hotelX = 0x80;
         }
-        func_02102df4(2, scene->mHotelDogCells[row].mButtonCellId, (s16) hotelX, 0);
-        func_02102df4(2, scene->mHotelDogCells[row].mIconCellId, (s16) hotelX, 0);
-        func_02102df4(2, scene->mHotelDogCells[row].mNameCellId, (s16) hotelX, 0);
+        SetCellOffset(2, scene->mHotelDogCells[row].mButtonCellId, (s16) hotelX, 0);
+        SetCellOffset(2, scene->mHotelDogCells[row].mIconCellId, (s16) hotelX, 0);
+        SetCellOffset(2, scene->mHotelDogCells[row].mNameCellId, (s16) hotelX, 0);
     }
     for (row = scene->mHomeDogCount; row < 3; row++) {
-        func_02102c14(2, scene->mHomeDogCells[row].mButtonCellId, FALSE);
-        func_02102c14(2, scene->mHomeDogCells[row].mIconCellId, FALSE);
-        func_02102c14(2, scene->mHomeDogCells[row].mNameCellId, FALSE);
+        SetCellVisible(2, scene->mHomeDogCells[row].mButtonCellId, FALSE);
+        SetCellVisible(2, scene->mHomeDogCells[row].mIconCellId, FALSE);
+        SetCellVisible(2, scene->mHomeDogCells[row].mNameCellId, FALSE);
     }
     for (row = scene->mHotelDogCount; row < 5; row++) {
-        func_02102c14(2, scene->mHotelDogCells[row].mButtonCellId, FALSE);
-        func_02102c14(2, scene->mHotelDogCells[row].mIconCellId, FALSE);
-        func_02102c14(2, scene->mHotelDogCells[row].mNameCellId, FALSE);
+        SetCellVisible(2, scene->mHotelDogCells[row].mButtonCellId, FALSE);
+        SetCellVisible(2, scene->mHotelDogCells[row].mIconCellId, FALSE);
+        SetCellVisible(2, scene->mHotelDogCells[row].mNameCellId, FALSE);
     }
     shownAction = *action;
     switch (shownAction) {
         case HOTEL_ACTION_SWAP:
         case HOTEL_ACTION_BOARD:
             scene->mPickSource = PICK_SOURCE_HOME;
-            func_02102d24(2, 0, 0);
-            func_02102d24(2, 1, 0);
-            func_02102d24(2, 2, 0);
-            func_02102d24(2, 3, 2);
-            func_02102d24(2, 4, 2);
-            func_02102d24(2, 5, 2);
-            func_02102d24(2, 6, 2);
-            func_02102d24(2, 7, 2);
+            SetCellPalette(2, 0, 0);
+            SetCellPalette(2, 1, 0);
+            SetCellPalette(2, 2, 0);
+            SetCellPalette(2, 3, 2);
+            SetCellPalette(2, 4, 2);
+            SetCellPalette(2, 5, 2);
+            SetCellPalette(2, 6, 2);
+            SetCellPalette(2, 7, 2);
             LoadConsoleSubScreenMap(0x2e, "/ht_dogHotelSelect_bg_01.NSCR", 2);
             break;
         case HOTEL_ACTION_PICK_UP:
             scene->mPickSource = PICK_SOURCE_HOTEL;
-            func_02102d24(2, 0, 2);
-            func_02102d24(2, 1, 2);
-            func_02102d24(2, 2, 2);
-            func_02102d24(2, 3, 0);
-            func_02102d24(2, 4, 0);
-            func_02102d24(2, 5, 0);
-            func_02102d24(2, 6, 0);
-            func_02102d24(2, 7, 0);
+            SetCellPalette(2, 0, 2);
+            SetCellPalette(2, 1, 2);
+            SetCellPalette(2, 2, 2);
+            SetCellPalette(2, 3, 0);
+            SetCellPalette(2, 4, 0);
+            SetCellPalette(2, 5, 0);
+            SetCellPalette(2, 6, 0);
+            SetCellPalette(2, 7, 0);
             LoadConsoleSubScreenMap(0x2e, "/ht_dogHotelSelect_bg_02.NSCR", 2);
             break;
         case HOTEL_ACTION_ERASE:
@@ -324,7 +324,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
             if (console->mSubTouchEnabled == 0) {
                 return;
             }
-            rect = func_021027bc(2, gTouchState.mX, gTouchState.mY);
+            rect = FindRectAtPoint(2, gTouchState.mX, gTouchState.mY);
             if ((gTouchState.mFlags & 2) == 0) {
                 return;
             }
@@ -337,7 +337,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                         return;
                     }
                     SetKeepTouchEnabled(FALSE);
-                    func_02102d24(2, (u16) scene->mHomeDogIndex, 1);
+                    SetCellPalette(2, (u16) scene->mHomeDogIndex, 1);
                     func_020d2c38();
                     func_0208ff8c(3);
                     scene->mState = HOTEL_SELECT_STATE_FLASH;
@@ -347,7 +347,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                         return;
                     }
                     SetKeepTouchEnabled(FALSE);
-                    func_02102d24(2, (u16) (scene->mHotelDogIndex + 3), 1);
+                    SetCellPalette(2, (u16) (scene->mHotelDogIndex + 3), 1);
                     func_020d2c38();
                     func_0208ff8c(3);
                     scene->mState = HOTEL_SELECT_STATE_FLASH;
@@ -366,7 +366,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                             cell = hotelIndex + 3;
                         }
                     }
-                    func_02102d24(2, cell, 1);
+                    SetCellPalette(2, cell, 1);
                     func_020d2c38();
                     func_0208ff8c(3);
                     scene->mState = HOTEL_SELECT_STATE_FLASH;
@@ -396,7 +396,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                         }
                         break;
                 }
-                func_02102d24(2, pickedCell, 0);
+                SetCellPalette(2, pickedCell, 0);
             }
             if (gMessageWindow->mIsClosed == 0) {
                 return;
@@ -535,14 +535,14 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                 return;
             }
             scene->mState = HOTEL_SELECT_STATE_MAIN;
-            func_02102d24(2, 0, 2);
-            func_02102d24(2, 1, 2);
-            func_02102d24(2, 2, 2);
-            func_02102d24(2, 3, 0);
-            func_02102d24(2, 4, 0);
-            func_02102d24(2, 5, 0);
-            func_02102d24(2, 6, 0);
-            func_02102d24(2, 7, 0);
+            SetCellPalette(2, 0, 2);
+            SetCellPalette(2, 1, 2);
+            SetCellPalette(2, 2, 2);
+            SetCellPalette(2, 3, 0);
+            SetCellPalette(2, 4, 0);
+            SetCellPalette(2, 5, 0);
+            SetCellPalette(2, 6, 0);
+            SetCellPalette(2, 7, 0);
             LoadConsoleSubScreenMap(0x2e, "/ht_dogHotelSelect_bg_02.NSCR", 2);
             SetupHotelSelectDogs(scene);
             return;

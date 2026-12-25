@@ -63,7 +63,7 @@ void AdvanceSlide(struct CellSlide *slide, s32 x, s32 y) {
     s32 delay;
     s32 state;
 
-    func_02102a1c(slide->mLayer, slide->mCells, x, y);
+    SetCellListShift(slide->mLayer, slide->mCells, x, y);
     delay = slide->mDelayTimer;
     if (delay != 0) {
         slide->mDelayTimer = delay - 1;
@@ -145,10 +145,10 @@ BOOL PressButton(struct TouchButton *button, s16 x, s16 y) {
         cell = button->mCell;
         if (cell != 0xffff) {
             if (button->mChangesPalette != 0) {
-                func_02102d24(button->mLayer, cell, button->mPressedPalette);
+                SetCellPalette(button->mLayer, cell, button->mPressedPalette);
             }
             if (button->mMoves != 0) {
-                func_02102df4(button->mLayer, button->mCell, button->mMoveX, button->mMoveY);
+                SetCellOffset(button->mLayer, button->mCell, button->mMoveX, button->mMoveY);
             }
         }
         callback = button->mPressCallback;
@@ -179,10 +179,10 @@ BOOL UpdateButton(struct TouchButton *button) {
                     cell = button->mCell;
                     if (cell != 0xffff) {
                         if (button->mChangesPalette != 0) {
-                            func_02102d24(button->mLayer, cell, button->mPalette);
+                            SetCellPalette(button->mLayer, cell, button->mPalette);
                         }
                         if (button->mMoves != 0) {
-                            func_02102df4(button->mLayer, button->mCell, 0, 0);
+                            SetCellOffset(button->mLayer, button->mCell, 0, 0);
                         }
                     }
                     onRelease = button->mReleaseCallback;
@@ -224,10 +224,10 @@ void ResetButton(struct TouchButton *button) {
         cell = button->mCell;
         if (cell != 0xffff) {
             if (button->mChangesPalette != 0) {
-                func_02102d24(button->mLayer, cell, button->mPalette);
+                SetCellPalette(button->mLayer, cell, button->mPalette);
             }
             if (button->mMoves != 0) {
-                func_02102df4(button->mLayer, button->mCell, 0, 0);
+                SetCellOffset(button->mLayer, button->mCell, 0, 0);
             }
         }
         onRelease = button->mReleaseCallback;
@@ -257,7 +257,7 @@ void HideButton(struct TouchButton *button) {
     if (cell == 0xffff) {
         return;
     }
-    func_02102c14(button->mLayer, cell, 0);
+    SetCellVisible(button->mLayer, cell, 0);
 }
 
 void SetButtonVisible(struct TouchButton *button, s32 visible) {
@@ -278,7 +278,7 @@ void SetButtonVisible(struct TouchButton *button, s32 visible) {
         if (shownCell == 0xffff) {
             return;
         }
-        func_02102c14(button->mLayer, shownCell, 1);
+        SetCellVisible(button->mLayer, shownCell, 1);
     } else {
         if (button->mState != BUTTON_STATE_HIDDEN) {
             button->mState = BUTTON_STATE_HIDDEN;
@@ -291,6 +291,6 @@ void SetButtonVisible(struct TouchButton *button, s32 visible) {
         if (hiddenCell == 0xffff) {
             return;
         }
-        func_02102c14(button->mLayer, hiddenCell, 0);
+        SetCellVisible(button->mLayer, hiddenCell, 0);
     }
 }

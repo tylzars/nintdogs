@@ -57,554 +57,556 @@
 #include "main/code_02100c38.h"
 #include "main/code_02115084.h"
 
-u16 data_021458f4[4] = {2, 5, 9, 0xffff};
-u16 data_021458ec[4] = {0, 3, 7, 0xffff};
-u16 data_021458e4[4] = {1, 4, 8, 0xffff};
+u16 gDogSelectDog2Cells[4] = {2, 5, 9, 0xffff};
+u16 gDogSelectDog0Cells[4] = {0, 3, 7, 0xffff};
+u16 gDogSelectDog1Cells[4] = {1, 4, 8, 0xffff};
 
-void func_02102340(s32 a0, struct Console *a1) {
-    NNSG2dBinaryFileHeader *v1;
-    NNSG2dBinaryFileHeader *v2;
-    void *v3;
-    NNSG2dBinaryFileHeader *v4;
-    struct Unk02102340Z *v5;
-    struct Unk02102340Z *v6;
-    struct Unk02102340Z *v7;
-    struct Unk02102340Z *v8;
+void SetupKeepLayers(s32 archiveId, struct Console *console) {
+    NNSG2dBinaryFileHeader *rects;
+    NNSG2dBinaryFileHeader *cellLayout;
+    void *nceData;
+    NNSG2dBinaryFileHeader *paletteFile;
+    struct Unk02102340Z *subRectsLayer;
+    struct Unk02102340Z *subPaletteLayer;
+    struct Unk02102340Z *mainRectsLayer;
+    struct Unk02102340Z *mainPaletteLayer;
 
-    v1 = FindConsoleFile(a0, "/keep.bnbl");
-    v2 = FindConsoleFile(a0, "/keep.bncl");
-    v3 = FindConsoleFile(a0, "/keep.nce.bncd");
-    v4 = FindConsoleFile(a0, "/keep.NCLR");
-    v5 = (struct Unk02102340Z *) &((struct Unk020edfdc *) &gConsole->mLayers)->mUnk_7bc;
-    if (v1 == 0) {
-        v5->mUnk_04 = 0;
+    rects = FindConsoleFile(archiveId, "/keep.bnbl");
+    cellLayout = FindConsoleFile(archiveId, "/keep.bncl");
+    nceData = FindConsoleFile(archiveId, "/keep.nce.bncd");
+    paletteFile = FindConsoleFile(archiveId, "/keep.NCLR");
+    subRectsLayer = (struct Unk02102340Z *) &((struct Unk020edfdc *) &gConsole->mLayers)->mUnk_7bc;
+    if (rects == NULL) {
+        subRectsLayer->mUnk_04 = NULL;
     } else {
-        v5->mUnk_04 = v1;
+        subRectsLayer->mUnk_04 = rects;
     }
-    func_02103540(3, v2);
-    v6 = (struct Unk02102340Z *) &((struct Unk020edfdc *) &gConsole->mLayers)->mUnk_7bc;
-    if (v4 == 0) {
-        v6->mUnk_10 = 0;
-        v6->mUnk_00 = 0;
+    SetLayerCellLayout(3, cellLayout);
+    subPaletteLayer = (struct Unk02102340Z *) &((struct Unk020edfdc *) &gConsole->mLayers)->mUnk_7bc;
+    if (paletteFile == NULL) {
+        subPaletteLayer->mUnk_10 = NULL;
+        subPaletteLayer->mUnk_00 = FALSE;
     } else {
-        v6->mUnk_10 = func_02006b68(v4)->mRawData;
-        v6->mUnk_00 = 1;
+        subPaletteLayer->mUnk_10 = func_02006b68(paletteFile)->mRawData;
+        subPaletteLayer->mUnk_00 = TRUE;
     }
-    func_0210334c(3, v3);
-    v7 = (struct Unk02102340Z *) &((struct Unk020edfdc *) &gConsole->mLayers)->mUnk_294;
-    if (v1 == 0) {
-        v7->mUnk_04 = 0;
+    SetLayerNceData(3, nceData);
+    mainRectsLayer = (struct Unk02102340Z *) &((struct Unk020edfdc *) &gConsole->mLayers)->mUnk_294;
+    if (rects == NULL) {
+        mainRectsLayer->mUnk_04 = NULL;
     } else {
-        v7->mUnk_04 = v1;
+        mainRectsLayer->mUnk_04 = rects;
     }
-    func_02103540(1, v2);
-    v8 = (struct Unk02102340Z *) &((struct Unk020edfdc *) &gConsole->mLayers)->mUnk_294;
-    if (v4 == 0) {
-        v8->mUnk_10 = 0;
-        v8->mUnk_00 = 0;
+    SetLayerCellLayout(1, cellLayout);
+    mainPaletteLayer = (struct Unk02102340Z *) &((struct Unk020edfdc *) &gConsole->mLayers)->mUnk_294;
+    if (paletteFile == NULL) {
+        mainPaletteLayer->mUnk_10 = NULL;
+        mainPaletteLayer->mUnk_00 = FALSE;
     } else {
-        v8->mUnk_10 = func_02006b68(v4)->mRawData;
-        v8->mUnk_00 = 1;
+        mainPaletteLayer->mUnk_10 = func_02006b68(paletteFile)->mRawData;
+        mainPaletteLayer->mUnk_00 = TRUE;
     }
-    func_0210334c(1, v3);
+    SetLayerNceData(1, nceData);
 }
 
-void func_02102298(s32 a0, s32 a1) {
-    struct Console *v1;
-    s32 v2;
+void SetTouchCursorPos(s32 x, s32 y) {
+    struct Console *console;
+    s32 layer;
 
-    v1 = gConsole;
-    if (!v1) {
+    console = gConsole;
+    if (!console) {
         return;
     }
-    v1->mCursorX = a0;
-    gConsole->mCursorY = a1;
-    v2 = 4;
+    console->mCursorX = x;
+    gConsole->mCursorY = y;
+    layer = 4;
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
-        v2 = 3;
+        layer = 3;
     } else if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
-        v2 = 1;
+        layer = 1;
     }
-    if (v2 == 4) {
+    if (layer == 4) {
         return;
     }
-    func_02102e30(v2, 0x21, 0, 0);
-    func_02102ecc(v2, 0x21, a0, a1);
+    SetCellLayoutPos(layer, 0x21, 0, 0);
+    SetCellShift(layer, 0x21, x, y);
 }
 
-void func_02102100(s32 a0) {
-    struct Console *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    void *v6;
-    s32 v7;
-    s32 v8;
-    s16 v9;
-    s32 v10;
+void UpdateTouchCursor(s32 visible) {
+    struct Console *console;
+    s32 showSub;
+    s32 showMain;
+    s32 sourceCell;
+    s32 dogSlot;
+    void *dog;
+    s32 isState1;
+    s32 isState2;
+    s16 offset;
+    s32 image;
 
-    v1 = gConsole;
-    if (!v1) {
+    console = gConsole;
+    if (!console) {
         return;
     }
-    v2 = 0;
-    v3 = 0;
-    v1->mCursorVisible = a0;
-    if (a0 != 0) {
+    showSub = FALSE;
+    showMain = FALSE;
+    console->mCursorVisible = visible;
+    if (visible != 0) {
         if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
-            v2 = 1;
+            showSub = TRUE;
         } else if ((reg_GX_POWCNT & 0x8000) >> 0xf != 0) {
-            gConsole->mCursorVisible = v2;
+            gConsole->mCursorVisible = showSub;
         } else {
-            v3 = 1;
+            showMain = TRUE;
         }
     }
-    func_02102c14(3, 0x21, v2);
-    func_02102c14(1, 0x21, v3);
-    v4 = 0x22;
+    SetCellVisible(3, 0x21, showSub);
+    SetCellVisible(1, 0x21, showMain);
+    sourceCell = 0x22;
     if (gDogManager) {
-        v5 = func_02044958();
-        if (v5 < 0) {
+        dogSlot = func_02044958();
+        if (dogSlot < 0) {
             if (func_020a6468() != 0) {
-                v4 = 0x20;
+                sourceCell = 0x20;
             }
         } else {
-            v6 = func_01ffdb08(v5);
-            if (v6 != 0) {
-                v7 = 0;
-                if (func_02026da8(v6) == 1) {
-                    v7 = 1;
+            dog = func_01ffdb08(dogSlot);
+            if (dog != NULL) {
+                isState1 = FALSE;
+                if (func_02026da8(dog) == 1) {
+                    isState1 = TRUE;
                 }
-                if (v7 != 0) {
-                    v4 = 0x1f;
+                if (isState1 != 0) {
+                    sourceCell = 0x1f;
                 } else {
-                    v8 = 0;
-                    if (func_02026da8(v6) == 2) {
-                        v8 = 1;
+                    isState2 = FALSE;
+                    if (func_02026da8(dog) == 2) {
+                        isState2 = TRUE;
                     }
-                    if (v8 != 0) {
-                        v4 = 0x20;
+                    if (isState2 != 0) {
+                        sourceCell = 0x20;
                     }
                 }
             }
         }
     }
-    if (v4 == 0x22) {
-        func_02102c14(3, 0x21, 0);
-        func_02102c14(1, 0x21, 0);
+    if (sourceCell == 0x22) {
+        SetCellVisible(3, 0x21, FALSE);
+        SetCellVisible(1, 0x21, FALSE);
     }
-    v9 = 0;
-    v10 = func_02103268(1, v4);
-    func_02103240(1, 0x21, v10);
-    func_02103240(3, 0x21, v10);
-    if (v4 != 0x22) {
-        v9 = -8;
+    offset = 0;
+    image = GetCellImage(1, sourceCell);
+    SetCellImage(1, 0x21, image);
+    SetCellImage(3, 0x21, image);
+    if (sourceCell != 0x22) {
+        offset = -8;
     }
-    func_02102df4(1, 0x21, v9, v9);
-    func_02102df4(3, 0x21, v9, v9);
+    SetCellOffset(1, 0x21, offset, offset);
+    SetCellOffset(3, 0x21, offset, offset);
 }
 
-void func_021020d0(struct CircleWipe *a0) {
-    volatile u16 b0;
+void ClearCircleWipe(struct CircleWipe *wipe) {
+    volatile u16 zero;
 
-    b0 = 0;
-    MIi_CpuClear16(b0, a0, 0x48fc);
+    zero = 0;
+    MIi_CpuClear16(zero, wipe, 0x48fc);
 }
 
-void func_02102080(s32 a0, s32 a1, s32 a2) {
-    struct CircleWipe *v1;
+void RequestCircleGrowWipe(s32 frameCount, s32 x, s32 y) {
+    struct CircleWipe *wipe;
 
-    v1 = &gConsole->mTextBoxPool.mUnk_6b18.mUnk_840;
-    v1->mRequest = 2;
-    v1->mFrameCount = a0;
-    v1->mCenterX = a1;
-    v1->mCenterY = a2;
-    SetConsolePlanesVisible(2, 8, 1);
+    wipe = &gConsole->mTextBoxPool.mUnk_6b18.mUnk_840;
+    wipe->mRequest = CIRCLE_WIPE_GROW;
+    wipe->mFrameCount = frameCount;
+    wipe->mCenterX = x;
+    wipe->mCenterY = y;
+    SetConsolePlanesVisible(2, 8, TRUE);
 }
 
-void func_02102030(s32 a0, s32 a1, s32 a2) {
-    struct CircleWipe *v1;
+void RequestCircleShrinkWipe(s32 frameCount, s32 x, s32 y) {
+    struct CircleWipe *wipe;
 
-    v1 = &gConsole->mTextBoxPool.mUnk_6b18.mUnk_840;
-    v1->mRequest = 3;
-    v1->mFrameCount = a0;
-    v1->mCenterX = a1;
-    v1->mCenterY = a2;
-    SetConsolePlanesVisible(2, 8, 1);
+    wipe = &gConsole->mTextBoxPool.mUnk_6b18.mUnk_840;
+    wipe->mRequest = CIRCLE_WIPE_SHRINK;
+    wipe->mFrameCount = frameCount;
+    wipe->mCenterX = x;
+    wipe->mCenterY = y;
+    SetConsolePlanesVisible(2, 8, TRUE);
 }
 
-s32 func_02101ff4(void) {
+BOOL IsCircleWipeDone(void) {
     if (gConsole->mTextBoxPool.mUnk_6b18.mUnk_840.mRequest == 0 && data_0214d758.mUnk_04 == 2) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_02101fd8(void) {
-    gConsole->mTextBoxPool.mUnk_6b18.mUnk_840.mRequest = 4;
+void RequestCircleWipeEnd(void) {
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_840.mRequest = CIRCLE_WIPE_END;
 }
 
-void func_02101df8(struct CircleWipe *a0) {
-    s32 v1;
-    struct Console *v2;
-    s32 v3;
-    s32 v4;
+void ProcessCircleWipeRequest(struct CircleWipe *wipe) {
+    s32 request;
+    struct Console *console;
+    s32 mode;
+    s32 sceneId;
 
-    v1 = a0->mRequest;
-    v2 = gConsole;
-    switch (v1) {
-        case 1:
-            MIi_CpuCopyFast((void *) (HW_DB_BG_VRAM + 0x4000), a0->mChars, 0x4000);
-            MIi_CpuCopyFast((void *) (HW_DB_BG_VRAM + 0x3000), a0->mScreenMap, 0x800);
-            MIi_CpuCopy16((void *) HW_DB_BG_PLTT, a0->mPalette, 0xe0);
+    request = wipe->mRequest;
+    console = gConsole;
+    switch (request) {
+        case CIRCLE_WIPE_CAPTURE:
+            MIi_CpuCopyFast((void *) (HW_DB_BG_VRAM + 0x4000), wipe->mChars, 0x4000);
+            MIi_CpuCopyFast((void *) (HW_DB_BG_VRAM + 0x3000), wipe->mScreenMap, 0x800);
+            MIi_CpuCopy16((void *) HW_DB_BG_PLTT, wipe->mPalette, 0xe0);
             reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x708;
-            OffsetScreenPalette(a0->mScreenMap, 0x400, 7);
-            NNS_GfdRegisterNewVramTransferTask(0x1f, 0xe0, a0->mPalette, 0xe0);
-            func_02103688(3, a0->mChars, 0, 0x4000);
-            func_02103658(3, a0->mScreenMap, 0, 0x800);
+            OffsetScreenPalette(wipe->mScreenMap, 0x400, 7);
+            NNS_GfdRegisterNewVramTransferTask(0x1f, 0xe0, wipe->mPalette, 0xe0);
+            QueueSubBgCharTransfer(3, wipe->mChars, 0, 0x4000);
+            QueueSubBgScreenTransfer(3, wipe->mScreenMap, 0, 0x800);
             break;
-        case 2:
-            SetConsolePlanesVisible(2, 8, 1);
-            func_020075fc(a0->mFrameCount, a0->mCenterX, a0->mCenterY);
-            a0->mKind = 1;
+        case CIRCLE_WIPE_GROW:
+            SetConsolePlanesVisible(2, 8, TRUE);
+            func_020075fc(wipe->mFrameCount, wipe->mCenterX, wipe->mCenterY);
+            wipe->mKind = 1;
             break;
-        case 3:
-            SetConsolePlanesVisible(2, 8, 1);
-            func_020075e4(a0->mFrameCount, a0->mCenterX, a0->mCenterY);
-            a0->mKind = 2;
+        case CIRCLE_WIPE_SHRINK:
+            SetConsolePlanesVisible(2, 8, TRUE);
+            func_020075e4(wipe->mFrameCount, wipe->mCenterX, wipe->mCenterY);
+            wipe->mKind = 2;
             break;
-        case 4:
-            SetConsolePlanesVisible(2, 8, 0);
+        case CIRCLE_WIPE_END:
+            SetConsolePlanesVisible(2, 8, FALSE);
             reg_GXS_DB_DISPCNT &= ~0xe000;
-            a0->mKind = 0;
+            wipe->mKind = 0;
             break;
         case 0:
         default:
-            v3 = v2->mMode;
-            if (v3 != 1 && (v4 = v2->mScene) != 0xa && v4 != 3 && v4 != 0x2a && v3 != 0xb && a0->mKind == 0) {
-                SetConsolePlanesVisible(2, 8, 0);
+            mode = console->mMode;
+            if (mode != 1 && (sceneId = console->mScene) != 0xa && sceneId != 3 && sceneId != 0x2a && mode != 0xb &&
+                wipe->mKind == 0) {
+                SetConsolePlanesVisible(2, 8, FALSE);
             }
             break;
     }
-    a0->mRequest = 0;
+    wipe->mRequest = 0;
 }
 
 static inline void SetDogColumnVisible(s32 a0, s32 a1) {
-    func_02102c14(2, (u16) a0, a1);
-    func_02102c14(2, (u16) (a0 + 3), a1);
-    func_02102c14(2, (u16) (a0 + 7), a1);
+    SetCellVisible(2, (u16) a0, a1);
+    SetCellVisible(2, (u16) (a0 + 3), a1);
+    SetCellVisible(2, (u16) (a0 + 7), a1);
 }
 
-void func_02101b7c(void) {
-    Unk02085d14 *v1;
-    struct CellLayout *v2;
-    s16 v3;
-    struct Unk02085ce8 *v4;
-    s32 v7;
-    s32 v16;
-    void *v17;
-    struct Unk020e2080 *v18;
-    struct Unk020cb9f8 *v19;
-    s32 v20;
-    s32 v21;
-    s32 v22;
+void PrintDogSelectText(void) {
+    Unk02085d14 *nceData;
+    struct CellLayout *cellLayout;
+    s16 i;
+    struct Unk02085ce8 *labelLayout;
+    s32 charNo;
+    s32 textSlot;
+    void *dogName;
+    struct Unk020e2080 *record;
+    struct Unk020cb9f8 *messages;
+    s32 messageIndex;
+    s32 kind;
+    s32 messageSlot;
 
     ResetTextBoxes();
-    v1 = func_021032b0(2);
-    v2 = func_021032d0(2);
-    v4 = func_02103290(2);
-    v7 = gConsole->mUnk_4844;
-    for (v3 = 0; v3 < 3; v3++) {
-        v16 = FindOrCreateObjTextBox(0, v1, v2, v3 + 7, v7);
-        FillObjTextBox(v16, 0);
-        SetObjTextBoxPalette(0, v16, 0xe);
-        v17 = GetDogName(v3);
-        if (v17 != 0) {
-            PrintTextBox(0, v4, v3 + 7, v3 + 1, v17);
-            SetDogColumnVisible(v3, 1);
+    nceData = GetLayerNceData(2);
+    cellLayout = GetLayerCellLayout(2);
+    labelLayout = GetLayerLabelLayout(2);
+    charNo = gConsole->mUnk_4844;
+    for (i = 0; i < 3; i++) {
+        textSlot = FindOrCreateObjTextBox(0, nceData, cellLayout, i + 7, charNo);
+        FillObjTextBox(textSlot, 0);
+        SetObjTextBoxPalette(0, textSlot, 0xe);
+        dogName = GetDogName(i);
+        if (dogName != NULL) {
+            PrintTextBox(0, labelLayout, i + 7, i + 1, dogName);
+            SetDogColumnVisible(i, TRUE);
         } else {
-            SetDogColumnVisible(v3, 0);
+            SetDogColumnVisible(i, FALSE);
         }
     }
-    v19 = data_02159e30->mUnk_04[0];
-    v18 = data_02159e74->mUnk_04;
-    v20 = 0;
-    v21 = v18->mUnk_00 != 7 ? 0 : v18->mUnk_1c->mUnk_04;
-    switch (v21) {
+    messages = data_02159e30->mUnk_04[0];
+    record = data_02159e74->mUnk_04;
+    messageIndex = 0;
+    kind = record->mUnk_00 != 7 ? 0 : record->mUnk_1c->mUnk_04;
+    switch (kind) {
         case 0:
         case 6:
         case 7:
-            v20 = 0;
+            messageIndex = 0;
             break;
         case 1:
         case 2:
         case 3:
-            v20 = 1;
+            messageIndex = 1;
             break;
         case 4:
         case 5:
-            v20 = 2;
+            messageIndex = 2;
             break;
     }
-    func_020cbaf0(v19, 0x44c, v20, gConsole->mTextBuffer, 0x200);
-    v22 = FindOrCreateObjTextBox(0, v1, v2, 6, v7);
-    FillObjTextBox(v22, 0);
-    SetObjTextBoxPalette(0, v22, 0);
-    PrintTextBox(0, v4, 6, 0, gConsole->mTextBuffer);
+    func_020cbaf0(messages, 0x44c, messageIndex, gConsole->mTextBuffer, 0x200);
+    messageSlot = FindOrCreateObjTextBox(0, nceData, cellLayout, 6, charNo);
+    FillObjTextBox(messageSlot, 0);
+    SetObjTextBoxPalette(0, messageSlot, 0);
+    PrintTextBox(0, labelLayout, 6, 0, gConsole->mTextBuffer);
 }
 
-void func_021018d0(struct Unk021018d0Y *a0) {
-    NNSG2dBinaryFileHeader *v1;
-    NNSG2dBinaryFileHeader *v2;
-    NNSG2dBinaryFileHeader *v3;
-    void *v4;
-    NNSG2dBinaryFileHeader *v5;
-    struct Unk0210165cZ *v15;
-    s32 v6;
-    struct TouchButton *v7;
-    s16 v9;
-    s16 v10;
-    s16 v11;
-    s16 v12;
-    s16 v13;
-    s16 v14;
+void InitDogSelectScene(struct DogSelectScene *scene) {
+    NNSG2dBinaryFileHeader *rects;
+    NNSG2dBinaryFileHeader *cellLayout;
+    NNSG2dBinaryFileHeader *labelLayout;
+    void *nceData;
+    NNSG2dBinaryFileHeader *paletteFile;
+    struct DogSelectPick *pick;
+    s32 i;
+    struct TouchButton *button;
+    s16 startX0;
+    s16 startX1;
+    s16 startX2;
+    s16 startY0;
+    s16 startY1;
+    s16 startY2;
 
-    v15 = &a0->mUnk_1c84;
-    a0->mUnk_00 = 0;
-    v15->mUnk_00 = 1;
-    v15->mUnk_04 = -1;
+    pick = &scene->mPick;
+    scene->mStateFrames = 0;
+    pick->mEnabled = TRUE;
+    pick->mDogIndex = -1;
     LoadConsoleArchive(0xf);
-    v1 = FindConsoleFile(0xf, "/ht_dogSelect_00.bnbl");
-    v2 = FindConsoleFile(0xf, "/ht_dogSelect_00.bncl");
-    v3 = FindConsoleFile(0xf, "/ht_dogSelect_00.bnll");
-    v4 = FindConsoleFile(0xf, "/ht_dogSelect_obj_00.nce.bncd");
-    v5 = FindConsoleFile(0xf, "/ht_dogSelect_obj_00.NCLR");
-    func_0210350c(2, v1);
-    func_02103540(2, v2);
-    func_021034d8(2, v3);
-    func_0210334c(2, v4);
-    func_021032f0(2, v5);
+    rects = FindConsoleFile(0xf, "/ht_dogSelect_00.bnbl");
+    cellLayout = FindConsoleFile(0xf, "/ht_dogSelect_00.bncl");
+    labelLayout = FindConsoleFile(0xf, "/ht_dogSelect_00.bnll");
+    nceData = FindConsoleFile(0xf, "/ht_dogSelect_obj_00.nce.bncd");
+    paletteFile = FindConsoleFile(0xf, "/ht_dogSelect_obj_00.NCLR");
+    SetLayerRects(2, rects);
+    SetLayerCellLayout(2, cellLayout);
+    SetLayerLabelLayout(2, labelLayout);
+    SetLayerNceData(2, nceData);
+    SetLayerPalette(2, paletteFile);
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 3;
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
     LoadConsoleSubBg(0xf, "/ht_dogSelect_bg_00.NCLR", "/ht_dogSelect_bg_00.NCGR", "", "/ht_dogSelect_bg_00.NSCR");
-    v6 = 0;
-    v7 = a0->mUnk_04;
+    i = 0;
+    button = scene->mDogButtons;
     do {
-        InitButton(v7, 2, (u16) v6, 1, 0, 1, 0, 0, 0, 0xa, 0xa);
-        v6++;
-        v7++;
-    } while (v6 < 3);
-    v9 = func_0210306c(2, 3) + 0x80;
-    v10 = func_0210306c(2, 4) - 0x80;
-    v11 = func_0210306c(2, 5) + 0x80;
-    v12 = func_0210303c(2, 3);
-    v13 = func_0210303c(2, 4);
-    v14 = func_0210303c(2, 5);
-    InitSlide(&a0->mUnk_b8, 2, data_021458ec, 3, v9, v12, 0x14);
-    InitSlide(&a0->mUnk_d8, 2, data_021458e4, 4, v10, v13, 0x14);
-    InitSlide(&a0->mUnk_f8, 2, data_021458f4, 5, v11, v14, 0x14);
-    PlaceSlideOut(&a0->mUnk_b8);
-    PlaceSlideOut(&a0->mUnk_d8);
-    PlaceSlideOut(&a0->mUnk_f8);
+        InitButton(button, 2, (u16) i, 1, 0, 1, 0, 0, 0, 0xa, 0xa);
+        i++;
+        button++;
+    } while (i < 3);
+    startX0 = GetCellLayoutX(2, 3) + 0x80;
+    startX1 = GetCellLayoutX(2, 4) - 0x80;
+    startX2 = GetCellLayoutX(2, 5) + 0x80;
+    startY0 = GetCellLayoutY(2, 3);
+    startY1 = GetCellLayoutY(2, 4);
+    startY2 = GetCellLayoutY(2, 5);
+    InitSlide(&scene->mDog0Slide, 2, gDogSelectDog0Cells, 3, startX0, startY0, 0x14);
+    InitSlide(&scene->mDog1Slide, 2, gDogSelectDog1Cells, 4, startX1, startY1, 0x14);
+    InitSlide(&scene->mDog2Slide, 2, gDogSelectDog2Cells, 5, startX2, startY2, 0x14);
+    PlaceSlideOut(&scene->mDog0Slide);
+    PlaceSlideOut(&scene->mDog1Slide);
+    PlaceSlideOut(&scene->mDog2Slide);
 }
 
-struct SceneHandlers data_021458fc = {0,
-                                      'elct',
-                                      'DogS',
-                                      func_021018d0,
-                                      func_02101844,
-                                      func_02101840,
-                                      func_0210165c,
-                                      func_02101658,
-                                      (s32(*)()) func_02101654,
-                                      func_021015f0,
-                                      func_021014a8,
-                                      func_02101478,
-                                      func_02101448};
+struct SceneHandlers gDogSelectSceneHandlers = {0,
+                                                'elct',
+                                                'DogS',
+                                                InitDogSelectScene,
+                                                UpdateDogSelectScene,
+                                                NopSetupDogSelectSceneMain,
+                                                UpdateDogSelectSceneMain,
+                                                NopDogSelectSceneBeforeTransfer,
+                                                (s32(*)()) NopDogSelectSceneAfterTransfer,
+                                                SetupDogSelectSceneEnter,
+                                                UpdateDogSelectSceneEnter,
+                                                SetupDogSelectSceneLeave,
+                                                UpdateDogSelectSceneLeave};
 
-void func_02101844(struct Unk021018d0Y *a0) {
-    s32 v3;
-    struct Unk0210165cZ *v1;
-    struct TouchButton *v2;
+void UpdateDogSelectScene(struct DogSelectScene *scene) {
+    s32 i;
+    struct DogSelectPick *pick;
+    struct TouchButton *button;
 
-    v1 = &a0->mUnk_1c84;
-    UpdateSlide(&a0->mUnk_b8, 0);
-    UpdateSlide(&a0->mUnk_d8, 0);
-    UpdateSlide(&a0->mUnk_f8, 0);
-    if (v1->mUnk_04 >= 0) {
+    pick = &scene->mPick;
+    UpdateSlide(&scene->mDog0Slide, 0);
+    UpdateSlide(&scene->mDog1Slide, 0);
+    UpdateSlide(&scene->mDog2Slide, 0);
+    if (pick->mDogIndex >= 0) {
         return;
     }
-    v2 = a0->mUnk_04;
-    for (v3 = 0; v3 < 3; v3++) {
-        if (UpdateButton(v2) != 0 && func_01ffdb08((s16) v3) != 0) {
-            v1->mUnk_04 = v3;
+    button = scene->mDogButtons;
+    for (i = 0; i < 3; i++) {
+        if (UpdateButton(button) != 0 && func_01ffdb08((s16) i) != 0) {
+            pick->mDogIndex = i;
         }
-        v2++;
+        button++;
     }
 }
 
-void func_02101840(void) {}
+void NopSetupDogSelectSceneMain(void) {}
 
-void func_0210165c(struct Unk021018d0Y *a0) {
-    struct Unk0210165cZ *v1;
-    s16 v2;
-    s16 v3;
-    s32 v4;
+void UpdateDogSelectSceneMain(struct DogSelectScene *screen) {
+    struct DogSelectPick *pick;
+    s16 x;
+    s16 y;
+    s32 rectIndex;
 
-    v1 = &a0->mUnk_1c84;
+    pick = &screen->mPick;
     if (gConsole->mSubTouchEnabled == 0) {
         return;
     }
-    if (v1->mUnk_04 != -1) {
+    if (pick->mDogIndex != -1) {
         return;
     }
-    if (v1->mUnk_00 == 0) {
+    if (pick->mEnabled == 0) {
         return;
     }
     if ((gTouchState.mFlags & 2) == 0) {
         return;
     }
-    v2 = (s16) (s32) gTouchState.mX;
-    v3 = (s16) (s32) gTouchState.mY;
-    v4 = func_021027bc(2, v2, v3);
-    switch (v4) {
+    x = (s16) (s32) gTouchState.mX;
+    y = (s16) (s32) gTouchState.mY;
+    rectIndex = FindRectAtPoint(2, x, y);
+    switch (rectIndex) {
         case 0:
             if (func_01ffdb08(0) == 0) {
                 return;
             }
-            if (PressButton(&a0->mUnk_04[0], v2, v3) == 0) {
+            if (PressButton(&screen->mDogButtons[0], x, y) == 0) {
                 return;
             }
-            SetKeepTouchEnabled(0);
-            v1->mUnk_00 = 0;
+            SetKeepTouchEnabled(FALSE);
+            pick->mEnabled = FALSE;
             func_020f4de0();
             return;
         case 1:
             if (func_01ffdb08(1) == 0) {
                 return;
             }
-            if (PressButton(&a0->mUnk_04[1], v2, v3) == 0) {
+            if (PressButton(&screen->mDogButtons[1], x, y) == 0) {
                 return;
             }
-            SetKeepTouchEnabled(0);
-            v1->mUnk_00 = 0;
+            SetKeepTouchEnabled(FALSE);
+            pick->mEnabled = FALSE;
             func_020f4de0();
             return;
         case 2:
             if (func_01ffdb08(2) == 0) {
                 return;
             }
-            if (PressButton(&a0->mUnk_04[2], v2, v3) == 0) {
+            if (PressButton(&screen->mDogButtons[2], x, y) == 0) {
                 return;
             }
-            SetKeepTouchEnabled(0);
-            v1->mUnk_00 = 0;
+            SetKeepTouchEnabled(FALSE);
+            pick->mEnabled = FALSE;
             func_020f4de0();
             return;
         default:
-            v1->mUnk_04 = -1;
+            pick->mDogIndex = -1;
             return;
     }
 }
 
-void func_02101658(void) {}
+void NopDogSelectSceneBeforeTransfer(void) {}
 
-void func_02101654(void) {}
+void NopDogSelectSceneAfterTransfer(void) {}
 
-void func_021015f0(struct Unk021018d0Y *a0) {
-    a0->mUnk_00 = 0;
-    if (func_0210157c(&a0->mUnk_1c84) != 0) {
-        func_02102c14(2, 6, 0);
+void SetupDogSelectSceneEnter(struct DogSelectScene *scene) {
+    scene->mStateFrames = 0;
+    if (TrySetOnlyDog(&scene->mPick) != 0) {
+        SetCellVisible(2, 6, FALSE);
         return;
     }
     func_020f4afc();
-    StartSlideIn(&a0->mUnk_b8);
-    StartSlideIn(&a0->mUnk_d8);
-    StartSlideIn(&a0->mUnk_f8);
+    StartSlideIn(&scene->mDog0Slide);
+    StartSlideIn(&scene->mDog1Slide);
+    StartSlideIn(&scene->mDog2Slide);
 }
 
-s32 func_0210157c(struct Unk0210165cZ *a0) {
-    s16 v2;
-    s32 v1;
-    s32 v3;
+BOOL TrySetOnlyDog(struct DogSelectPick *pick) {
+    s16 i;
+    s32 isOnlyDog;
+    s32 foundIndex;
 
-    v1 = 0;
-    v3 = -1;
-    for (v2 = 0; v2 < 3; v2++) {
-        if (func_01ffdb08(v2) != 0) {
-            if (v3 < 0) {
-                v1 = 1;
-                v3 = v2;
+    isOnlyDog = FALSE;
+    foundIndex = -1;
+    for (i = 0; i < 3; i++) {
+        if (func_01ffdb08(i) != 0) {
+            if (foundIndex < 0) {
+                isOnlyDog = TRUE;
+                foundIndex = i;
             } else {
-                v1 = 0;
+                isOnlyDog = FALSE;
             }
         }
     }
-    if (v1 != 0 && v3 >= 0) {
-        a0->mUnk_04 = v3;
+    if (isOnlyDog != 0 && foundIndex >= 0) {
+        pick->mDogIndex = foundIndex;
     }
-    return v1;
+    return isOnlyDog;
 }
 
-void func_021014a8(struct Unk021018d0Y *a0) {
-    s32 v1;
-    s32 v2;
-    void *v3;
-    u16 v4;
-    struct Unk020c7c48W *v5;
+void UpdateDogSelectSceneEnter(struct DogSelectScene *stateFrames) {
+    s32 frame;
+    s32 i;
+    void *dog;
+    u16 cell;
+    struct Unk020c7c48W *icon;
 
-    v1 = a0->mUnk_00;
-    if (v1 == 1) {
-        func_02101b7c();
-    } else if (v1 == 2) {
-        for (v2 = 0; v2 < 3; v2++) {
-            v3 = func_01ffdb08((s16) v2);
-            if (v3 != 0) {
-                v4 = v2 + 3;
-                v5 = func_020449ac(func_020276f8(v3));
-                QueueCellImageUpload(2, v4, func_02102cd0(2, v4), v5->mUnk_88, v5->mUnk_8c, v5->mUnk_90, 1, 1);
+    frame = stateFrames->mStateFrames;
+    if (frame == 1) {
+        PrintDogSelectText();
+    } else if (frame == 2) {
+        for (i = 0; i < 3; i++) {
+            dog = func_01ffdb08((s16) i);
+            if (dog != NULL) {
+                cell = i + 3;
+                icon = func_020449ac(func_020276f8(dog));
+                QueueCellImageUpload(2, cell, GetCellPalette(2, cell), icon->mUnk_88, icon->mUnk_8c, icon->mUnk_90, 1,
+                                     1);
             }
         }
     }
-    a0->mUnk_00++;
-    if (a0->mUnk_00 <= 0x14) {
+    stateFrames->mStateFrames++;
+    if (stateFrames->mStateFrames <= 0x14) {
         return;
     }
     FinishConsoleSceneEnter();
 }
 
-void func_02101478(struct Unk021018d0Y *a0) {
-    a0->mUnk_00 = 0;
-    StartSlideOut(&a0->mUnk_b8);
-    StartSlideOut(&a0->mUnk_d8);
-    StartSlideOut(&a0->mUnk_f8);
+void SetupDogSelectSceneLeave(struct DogSelectScene *scene) {
+    scene->mStateFrames = 0;
+    StartSlideOut(&scene->mDog0Slide);
+    StartSlideOut(&scene->mDog1Slide);
+    StartSlideOut(&scene->mDog2Slide);
 }
 
-void func_02101448(struct Unk021018d0Y *a0) {
-    a0->mUnk_00++;
-    if (a0->mUnk_00 > 0x14) {
-        gConsole->mLeaveDone = 1;
+void UpdateDogSelectSceneLeave(struct DogSelectScene *stateFrames) {
+    stateFrames->mStateFrames++;
+    if (stateFrames->mStateFrames > 0x14) {
+        gConsole->mLeaveDone = TRUE;
     }
 }
 
-void func_021013cc(struct AccessoryRowCells *a0, s32 a1) {
+void ComputeAccessoryRowCells(struct AccessoryRowCells *cells, s32 row) {
 
-    a0->mIconCell = a1 + 7;
-    a0->mUnk_02 = a1;
-    a0->mNameCell = a1 + 0x13;
-    a0->mUnk_06 = a1 + 0xc;
-    a0->mWearButtonCells[0] = a1 + 0x23;
-    a0->mWearButtonCells[1] = a1 + 0x1e;
-    a0->mWearButtonCells[2] = a1 + 0x19;
-    a0->mWornMarkCells[0] = a1 + 0x35;
-    a0->mWornMarkCells[1] = a1 + 0x30;
-    a0->mWornMarkCells[2] = a1 + 0x2b;
-    a0->mDogIconCells[0] = a1 + 0x44;
-    a0->mDogIconCells[1] = a1 + 0x3f;
-    a0->mDogIconCells[2] = a1 + 0x3a;
-    a0->mCountLabel = a1 + 5;
-    a0->mNameLabel = a1;
+    cells->mIconCell = row + 7;
+    cells->mUnk_02 = row;
+    cells->mNameCell = row + 0x13;
+    cells->mUnk_06 = row + 0xc;
+    cells->mWearButtonCells[0] = row + 0x23;
+    cells->mWearButtonCells[1] = row + 0x1e;
+    cells->mWearButtonCells[2] = row + 0x19;
+    cells->mWornMarkCells[0] = row + 0x35;
+    cells->mWornMarkCells[1] = row + 0x30;
+    cells->mWornMarkCells[2] = row + 0x2b;
+    cells->mDogIconCells[0] = row + 0x44;
+    cells->mDogIconCells[1] = row + 0x3f;
+    cells->mDogIconCells[2] = row + 0x3a;
+    cells->mCountLabel = row + 5;
+    cells->mNameLabel = row;
 }
 
 static inline void ClearAccessoryCountText(u16 *a0) {
@@ -614,157 +616,157 @@ static inline void ClearAccessoryCountText(u16 *a0) {
     *a0 = 0;
 }
 
-void func_02101258(struct AccessoryListScene *a0, struct AccessoryRowCells *a1, struct ItemEntry *a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void PrintAccessoryRow(struct AccessoryListScene *list, struct AccessoryRowCells *cells, struct ItemEntry *item) {
+    s32 isWearing;
+    s32 ownedCount;
+    s32 freeCount;
+    s32 tens;
     s32 i;
-    s32 v5;
-    s32 v6;
-    struct Unk02101258W b8;
+    s32 wornCount;
+    s32 itemId;
+    struct TimesCountText countText;
 
-    v2 = a2->mCount;
-    ClearAccessoryCountText((u16 *) &b8);
-    v6 = a2->mId;
-    v5 = 0;
+    ownedCount = item->mCount;
+    ClearAccessoryCountText((u16 *) &countText);
+    itemId = item->mId;
+    wornCount = 0;
     for (i = 0; i < 3; i++) {
-        if (v6 == a0->mWornItemIds[i]) {
-            v1 = 1;
+        if (itemId == list->mWornItemIds[i]) {
+            isWearing = TRUE;
         } else {
-            v1 = 0;
+            isWearing = FALSE;
         }
-        v5 += v1;
-        if (v6 == a0->mOtherWornItemIds[i]) {
-            v1 = 1;
+        wornCount += isWearing;
+        if (itemId == list->mOtherWornItemIds[i]) {
+            isWearing = TRUE;
         } else {
-            v1 = 0;
+            isWearing = FALSE;
         }
-        v5 += v1;
+        wornCount += isWearing;
     }
-    v3 = v2 - v5;
-    ClearTextBoxByKey(0, a1->mNameCell);
-    PrintTextBox(0, gConsole->mLayers[2].mLabelLayout, a1->mNameCell, a1->mNameLabel,
-                 CopyConsoleMessage(2, 0, a2->mMessageId, 0));
-    b8.mUnk_00 = 0x78;
-    v4 = v3 / 0xa;
-    b8.mUnk_02 = v4 % 0xa + 0x30;
-    b8.mUnk_04 = v3 % 0xa + 0x30;
-    b8.mUnk_06 = 0;
-    PrintTextBoxFixedPitch(0, gConsole->mLayers[2].mLabelLayout, a1->mNameCell, a1->mCountLabel, &b8, 7);
+    freeCount = ownedCount - wornCount;
+    ClearTextBoxByKey(0, cells->mNameCell);
+    PrintTextBox(0, gConsole->mLayers[2].mLabelLayout, cells->mNameCell, cells->mNameLabel,
+                 CopyConsoleMessage(2, 0, item->mMessageId, 0));
+    countText.mTimesSign = 0x78;
+    tens = freeCount / 0xa;
+    countText.mTens = tens % 0xa + 0x30;
+    countText.mOnes = freeCount % 0xa + 0x30;
+    countText.mEnd = 0;
+    PrintTextBoxFixedPitch(0, gConsole->mLayers[2].mLabelLayout, cells->mNameCell, cells->mCountLabel, &countText, 7);
 }
 
-void func_021010b8(struct AccessoryListScene *a0, s32 a1) {
-    s32 v1;
-    struct ItemEntry *v2;
-    s32 v3;
-    s32 v5;
-    s32 v7;
-    s32 v9;
-    s32 v10;
-    struct ItemEntry *v4;
-    struct AccessoryRowCells b0;
+void RefreshAccessoryRow(struct AccessoryListScene *list, s32 itemId) {
+    s32 topRow;
+    struct ItemEntry *item;
+    s32 offset;
+    s32 foundOffset;
+    s32 itemIndex;
+    s32 rowSlot;
+    s32 dogColumn;
+    struct ItemEntry *cursor;
+    struct AccessoryRowCells cells;
 
-    v1 = a0->mList.mScroll;
-    v2 = 0;
-    v4 = &a0->mItems[v1] - 1;
-    v5 = -1;
-    for (v3 = 0; v3 < 5; v3++) {
-        v7 = (v1 - 1) + v3;
-        if (v7 >= 0 && v7 < a0->mItemCount) {
-            v2 = v4;
-            if (v4->mId == a1) {
-                v5 = v3;
+    topRow = list->mList.mScroll;
+    item = 0;
+    cursor = &list->mItems[topRow] - 1;
+    foundOffset = -1;
+    for (offset = 0; offset < 5; offset++) {
+        itemIndex = (topRow - 1) + offset;
+        if (itemIndex >= 0 && itemIndex < list->mItemCount) {
+            item = cursor;
+            if (cursor->mId == itemId) {
+                foundOffset = offset;
                 break;
             }
         }
-        v4++;
+        cursor++;
     }
-    if (v5 == -1) {
+    if (foundOffset == -1) {
         return;
     }
-    v9 = (a0->mList.mTopSlot + v5) % 5;
-    func_021013cc(&b0, v9);
-    func_02101258(a0, &b0, v2);
-    func_02103240(2, v9 + gWearButtonCells[a0->mButtonDog], func_02103268(2, 0x28));
-    func_02102c14(2, (u16) (v9 + gWornMarkCells[a0->mButtonDog]), 0);
-    v10 = 0;
-    if (a0->mDogCount <= 0) {
+    rowSlot = (list->mList.mTopSlot + foundOffset) % 5;
+    ComputeAccessoryRowCells(&cells, rowSlot);
+    PrintAccessoryRow(list, &cells, item);
+    SetCellImage(2, rowSlot + gWearButtonCells[list->mButtonDog], GetCellImage(2, 0x28));
+    SetCellVisible(2, (u16) (rowSlot + gWornMarkCells[list->mButtonDog]), FALSE);
+    dogColumn = 0;
+    if (list->mDogCount <= 0) {
         return;
     }
     do {
-        if (v2->mId != a0->mWornItemIds[func_0209a094(v10)]) {
-            func_02103240(2, v9 + gWearButtonCells[v10], func_02103268(2, 0x28));
+        if (item->mId != list->mWornItemIds[func_0209a094(dogColumn)]) {
+            SetCellImage(2, rowSlot + gWearButtonCells[dogColumn], GetCellImage(2, 0x28));
         }
-        v10++;
-    } while (v10 < a0->mDogCount);
+        dogColumn++;
+    } while (dogColumn < list->mDogCount);
 }
 
-s32 func_02100dd8(struct AccessoryListScene *a0, s32 a1) {
-    s32 v1;
-    s32 v2;
-    struct ItemEntry *v3;
-    s32 v4;
-    struct DogObject *v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    struct AccessoryRowCells b8;
+BOOL TryToggleDogAccessory(struct AccessoryListScene *list, s32 row) {
+    s32 isChanged;
+    s32 wornCount;
+    struct ItemEntry *item;
+    s32 dogIndex;
+    struct DogObject *dog;
+    s32 wornItemId;
+    s32 i;
+    s32 itemId;
+    s32 ownedCount;
+    s32 newWornCount;
+    s32 limit;
+    s32 column;
+    struct AccessoryRowCells cells;
 
-    v1 = 0;
-    v2 = 0;
-    v3 = &a0->mItems[a0->mEntryIndex];
-    v4 = func_0209a094(a0->mButtonDog);
-    v5 = func_02099ff0(a0->mButtonDog);
-    v6 = a0->mWornItemIds[v4];
-    func_021013cc(&b8, a1);
-    v8 = v3->mId;
-    for (v7 = 0; v7 < 3; v7++) {
-        v2 += v8 == a0->mWornItemIds[v7] ? 1 : 0;
-        v2 += v8 == a0->mOtherWornItemIds[v7] ? 1 : 0;
+    isChanged = FALSE;
+    wornCount = 0;
+    item = &list->mItems[list->mEntryIndex];
+    dogIndex = func_0209a094(list->mButtonDog);
+    dog = func_02099ff0(list->mButtonDog);
+    wornItemId = list->mWornItemIds[dogIndex];
+    ComputeAccessoryRowCells(&cells, row);
+    itemId = item->mId;
+    for (i = 0; i < 3; i++) {
+        wornCount += itemId == list->mWornItemIds[i] ? 1 : 0;
+        wornCount += itemId == list->mOtherWornItemIds[i] ? 1 : 0;
     }
-    if (v5 != 0 && a0->mButtonDog < a0->mDogCount) {
-        if (v8 == a0->mWornItemIds[v4]) {
-            func_02115428(v4);
-            func_020280b0(v5, -1);
-            func_02102c14(2, (u16) (a1 + gWornMarkCells[a0->mButtonDog]), 0);
-            func_02103240(2, a1 + gWearButtonCells[a0->mButtonDog], func_02103268(2, 0x28));
-            a0->mWornItemIds[v4] = -1;
+    if (dog != NULL && list->mButtonDog < list->mDogCount) {
+        if (itemId == list->mWornItemIds[dogIndex]) {
+            func_02115428(dogIndex);
+            func_020280b0(dog, -1);
+            SetCellVisible(2, (u16) (row + gWornMarkCells[list->mButtonDog]), FALSE);
+            SetCellImage(2, row + gWearButtonCells[list->mButtonDog], GetCellImage(2, 0x28));
+            list->mWornItemIds[dogIndex] = -1;
             func_0208ff8c(0x26);
-            func_021010b8(a0, v6);
-            func_020a5c0c(v4);
-            v1 = 1;
+            RefreshAccessoryRow(list, wornItemId);
+            func_020a5c0c(dogIndex);
+            isChanged = TRUE;
         } else {
-            v13 = v3->mCount;
-            if (v13 > v2) {
-                func_021154b4(v4, v8);
-                func_020280b0(v5, v3->mId);
-                func_0208e718(v3->mId);
-                func_02102c14(2, (u16) (a1 + gWornMarkCells[a0->mButtonDog]), 1);
-                func_02103240(2, a1 + gWearButtonCells[a0->mButtonDog], func_02103268(2, 0x29));
-                a0->mWornItemIds[v4] = v3->mId;
-                func_02101258(a0, &b8, v3);
-                v14 = v2 + 1;
-                v15 = v3->mCount;
-                if (v15 <= v14) {
-                    for (v16 = 0; v16 < a0->mDogCount; v16++) {
-                        if (v3->mId != a0->mWornItemIds[func_0209a094(v16)]) {
-                            func_02103240(2, a1 + gWearButtonCells[v16], func_02103268(2, 0x2a));
+            ownedCount = item->mCount;
+            if (ownedCount > wornCount) {
+                func_021154b4(dogIndex, itemId);
+                func_020280b0(dog, item->mId);
+                func_0208e718(item->mId);
+                SetCellVisible(2, (u16) (row + gWornMarkCells[list->mButtonDog]), TRUE);
+                SetCellImage(2, row + gWearButtonCells[list->mButtonDog], GetCellImage(2, 0x29));
+                list->mWornItemIds[dogIndex] = item->mId;
+                PrintAccessoryRow(list, &cells, item);
+                newWornCount = wornCount + 1;
+                limit = item->mCount;
+                if (limit <= newWornCount) {
+                    for (column = 0; column < list->mDogCount; column++) {
+                        if (item->mId != list->mWornItemIds[func_0209a094(column)]) {
+                            SetCellImage(2, row + gWearButtonCells[column], GetCellImage(2, 0x2a));
                         }
                     }
                 }
-                if (v6 != -1) {
-                    func_021010b8(a0, v6);
+                if (wornItemId != -1) {
+                    RefreshAccessoryRow(list, wornItemId);
                 }
                 func_0208ff8c(0x25);
-                func_020a5c0c(v4);
-                v1 = 1;
+                func_020a5c0c(dogIndex);
+                isChanged = TRUE;
             }
         }
     }
-    return v1;
+    return isChanged;
 }

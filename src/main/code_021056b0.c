@@ -61,10 +61,10 @@ void UpdateHomeScene(struct HomeScene *home) {
             return;
         case 4:
             system->mKeep.mOtherButtonsHidden = 0;
-            func_02102c14(2, 0x11, 1);
+            SetCellVisible(2, 0x11, 1);
             return;
         default:
-            func_02102c14(2, 0x11, 0);
+            SetCellVisible(2, 0x11, 0);
             return;
     }
 }
@@ -125,7 +125,7 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
     if (gConsole->mSubTouchEnabled != 0 && (gTouchState.mFlags & 2) != 0) {
         touchX = (s16) (s32) gTouchState.mX;
         touchY = (s16) (s32) gTouchState.mY;
-        rectIndex = func_021027bc(2, touchX, touchY);
+        rectIndex = FindRectAtPoint(2, touchX, touchY);
         switch (rectIndex) {
             case 8:
                 PressButton(&home->mUnk_90, touchX, touchY);
@@ -370,7 +370,8 @@ void SetupHomeSceneEnter(struct HomeScene *home) {
         if (dog != 0) {
             cell = slot + 6;
             image = func_020449ac(func_020276f8(dog));
-            QueueCellImageUpload(2, cell, func_02102cd0(2, cell), image->mUnk_88, image->mUnk_8c, image->mUnk_90, 1, 1);
+            QueueCellImageUpload(2, cell, GetCellPalette(2, cell), image->mUnk_88, image->mUnk_8c, image->mUnk_90, 1,
+                                 1);
         }
     }
 }

@@ -69,12 +69,12 @@ void KeyboardSceneBeforeTransfer(struct KeyboardScene *keyboard) {
     confirmText = CopyConsoleMessage(2, 0, 0xc9, 0);
     FillObjTextBox(keyboard->mConfirmTextBox, 0);
     if (confirmText) {
-        PrintTextBox(0, func_02103290(2), keyboard->mConfirmCell, 0, confirmText);
+        PrintTextBox(0, GetLayerLabelLayout(2), keyboard->mConfirmCell, 0, confirmText);
     }
     cancelText = CopyConsoleMessage(2, 0, 0xc9, 1);
     FillObjTextBox(keyboard->mCancelTextBox, 0);
     if (cancelText) {
-        PrintTextBox(0, func_02103290(2), keyboard->mCancelCell, 1, cancelText);
+        PrintTextBox(0, GetLayerLabelLayout(2), keyboard->mCancelCell, 1, cancelText);
     }
     QueueObjTextBoxUploads(0);
 }

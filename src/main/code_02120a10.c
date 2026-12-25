@@ -101,7 +101,7 @@ void UpdateOptionBirthSceneMain(struct OptionBirthScene *scene) {
             if (gConsole->mSubTouchEnabled != 0) {
                 touchX = gTouchState.mX;
                 touchY = gTouchState.mY;
-                rectId = func_021027bc(2, touchX, touchY);
+                rectId = FindRectAtPoint(2, touchX, touchY);
                 if ((gTouchState.mFlags & 2) != 0) {
                     if (rectId == 4) {
                         InitButton(&scene->mButton, 2, 0x1a, 1, 4, 5, 0, 0, 0, 0xa, 0);
@@ -165,7 +165,7 @@ void UpdateOptionBirthSceneMain(struct OptionBirthScene *scene) {
                 break;
             }
             if (gConsole->mSubTouchEnabled != 0) {
-                heldRect = func_021027bc(2, gTouchState.mX, gTouchState.mY);
+                heldRect = FindRectAtPoint(2, gTouchState.mX, gTouchState.mY);
                 if (IsOptionBirthArrowHeld(scene, heldRect) != 0) {
                     ChangeOptionBirthDate(heldRect, &scene->mProfile.mBirthMonth, &scene->mProfile.mBirthDay);
                     scene->mRepeatTimer = 0xa;
@@ -180,7 +180,7 @@ void UpdateOptionBirthSceneMain(struct OptionBirthScene *scene) {
         case 4:
             (scene->mRepeatTimer)--;
             if (gConsole->mSubTouchEnabled != 0) {
-                repeatRect = func_021027bc(2, gTouchState.mX, gTouchState.mY);
+                repeatRect = FindRectAtPoint(2, gTouchState.mX, gTouchState.mY);
                 if (IsOptionBirthArrowHeld(scene, repeatRect) != 0) {
                     if (scene->mRepeatTimer <= 0) {
                         ChangeOptionBirthDate(repeatRect, &scene->mProfile.mBirthMonth, &scene->mProfile.mBirthDay);

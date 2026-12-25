@@ -54,262 +54,263 @@
 #include "registers.h"
 #include "sin_cos_table.h"
 
-struct PanelHandlers data_02146390 = {
-    func_02105214, func_02105160, func_0210515c, func_02104f2c,
-    func_02104f28, func_02104f10, func_02104f0c, func_02104ef4,
+struct PanelHandlers gShowerModePanelHandlers = {
+    InitShowerModePanel,         AdvanceShowerModePanel,     NopSetupShowerModePanelMain,  AdvanceShowerModePanelMain,
+    NopSetupShowerModePanelOpen, AdvanceShowerModePanelOpen, NopSetupShowerModePanelClose, AdvanceShowerModePanelClose,
 };
 
-struct PanelHandlers data_02146370 = {
-    func_02104de0, func_02104c8c, func_02104c88, func_02104b50,
-    func_02104ab8, func_02104aa0, func_02104a9c, func_021049f0,
+struct PanelHandlers gAnalogClockPanelHandlers = {
+    InitAnalogClockPanel,      AdvanceAnalogClockPanel,     NopSetupAnalogClockPanelMain,  AdvanceAnalogClockPanelMain,
+    SetupAnalogClockPanelOpen, AdvanceAnalogClockPanelOpen, NopSetupAnalogClockPanelClose, AdvanceAnalogClockPanelClose,
 };
 
-u16 data_02146364[6] = {0x10, 0xf, 0x11, 0x13, 0x12, 0xffff};
+u16 gAnalogClockDateCells[6] = {0x10, 0xf, 0x11, 0x13, 0x12, 0xffff};
 
-u16 data_02146358[6] = {0, 1, 2, 3, 0xffff, 0};
+u16 gAnalogClockFaceCells[6] = {0, 1, 2, 3, 0xffff, 0};
 
-void func_02105214(struct Unk02105214 *a0) {
-    NNSG2dBinaryFileHeader *v1;
-    NNSG2dBinaryFileHeader *v2;
-    void *v3;
-    NNSG2dBinaryFileHeader *v4;
+void InitShowerModePanel(struct ShowerModePanel *panel) {
+    NNSG2dBinaryFileHeader *rects;
+    NNSG2dBinaryFileHeader *cellLayout;
+    void *nceData;
+    NNSG2dBinaryFileHeader *paletteFile;
 
-    a0->mUnk_08 = 0;
-    a0->mUnk_04 = 0;
-    a0->mUnk_10 = 0;
-    a0->mUnk_14 = 0;
-    a0->mUnk_18 = 0x1000;
-    v1 = FindConsoleFile(0x1a, "/showerMode.bnbl");
-    v2 = FindConsoleFile(0x1a, "/showerMode.bncl");
-    v3 = FindConsoleFile(0x1a, "/showerMode.nce.bncd");
-    v4 = FindConsoleFile(0x1a, "/showerMode_obj.NCLR");
-    func_0210350c(0, v1);
-    func_02103540(0, v2);
-    func_0210334c(0, v3);
-    func_021032f0(0, v4);
-    func_02102d24(0, 1, 1);
-    func_02102d24(0, 0, 1);
-    a0->mUnk_04 = 2;
-    a0->mUnk_00 = 2;
-    func_02102df4(0, 0, 2, 2);
-    func_02102d24(0, 0, 0);
-    a0->mUnk_0c = 0xa;
+    panel->mUnk_08 = 0;
+    panel->mSelectedButton = 0;
+    panel->mPulsing = FALSE;
+    panel->mPulseAngle = 0;
+    panel->mButtonScale = 0x1000;
+    rects = FindConsoleFile(0x1a, "/showerMode.bnbl");
+    cellLayout = FindConsoleFile(0x1a, "/showerMode.bncl");
+    nceData = FindConsoleFile(0x1a, "/showerMode.nce.bncd");
+    paletteFile = FindConsoleFile(0x1a, "/showerMode_obj.NCLR");
+    SetLayerRects(0, rects);
+    SetLayerCellLayout(0, cellLayout);
+    SetLayerNceData(0, nceData);
+    SetLayerPalette(0, paletteFile);
+    SetCellPalette(0, 1, 1);
+    SetCellPalette(0, 0, 1);
+    panel->mSelectedButton = 2;
+    panel->mPressedButton = 2;
+    SetCellOffset(0, 0, 2, 2);
+    SetCellPalette(0, 0, 0);
+    panel->mPressTimer = 0xa;
 }
 
-void func_02105160(struct Unk02105214 *a0) {
-    s32 v1;
-    struct Console *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+void AdvanceShowerModePanel(struct ShowerModePanel *panel) {
+    s32 isFinished;
+    struct Console *console;
+    s32 scale;
+    s32 selected;
+    s32 palette;
 
-    v1 = func_ov005_02162938();
-    if (v1 != 0) {
-        v2 = gConsole;
-        v2->mTouchBlocked = 1;
+    isFinished = func_ov005_02162938();
+    if (isFinished != 0) {
+        console = gConsole;
+        console->mTouchBlocked = 1;
     }
-    v3 = a0->mUnk_18;
-    func_0210309c(0, 1, -0x10, -0x10, v3, v3, 0, 0x1f, 1);
-    v4 = a0->mUnk_04;
-    v5 = 0;
-    switch (v4) {
+    scale = panel->mButtonScale;
+    SetCellTransform(0, 1, -0x10, -0x10, scale, scale, 0, 0x1f, 1);
+    selected = panel->mSelectedButton;
+    palette = 0;
+    switch (selected) {
         case 1:
             break;
         case 2:
         case 0:
-            v5 = 1;
+            palette = 1;
             break;
     }
-    if (a0->mUnk_10 != 0) {
-        v5 = 2;
-        if (a0->mUnk_14 < 0x8000) {
-            v5 = 1;
+    if (panel->mPulsing != 0) {
+        palette = 2;
+        if (panel->mPulseAngle < 0x8000) {
+            palette = 1;
         }
     }
-    func_02102d24(0, 1, v5);
+    SetCellPalette(0, 1, palette);
 }
 
-void func_0210515c(void) {}
+void NopSetupShowerModePanelMain(void) {}
 
 static inline s32 ComputeRoundedFx32(float a0) {
     return (s32) (a0 > 0 ? a0 * 4096.0f + 0.5f : a0 * 4096.0f - 0.5f);
 }
 
-void func_02104f2c(struct Unk02105214 *a0) {
-    s32 v1;
-    s32 v2;
+void AdvanceShowerModePanelMain(struct ShowerModePanel *panel) {
+    s32 rectIndex;
+    s32 isTouched;
 
-    v1 = func_021027bc(0, gTouchState.mX, gTouchState.mY);
-    v2 = (gTouchState.mFlags & 2) != 0;
-    a0->mUnk_00 = 0;
-    if (v2) {
-        switch (v1) {
+    rectIndex = FindRectAtPoint(0, gTouchState.mX, gTouchState.mY);
+    isTouched = (gTouchState.mFlags & 2) != 0;
+    panel->mPressedButton = 0;
+    if (isTouched) {
+        switch (rectIndex) {
             case 0:
-                a0->mUnk_04 = 2;
-                a0->mUnk_00 = 2;
-                func_02102df4(0, 0, 2, 2);
-                func_02102d24(0, 0, 0);
-                a0->mUnk_0c = 10;
+                panel->mSelectedButton = 2;
+                panel->mPressedButton = 2;
+                SetCellOffset(0, 0, 2, 2);
+                SetCellPalette(0, 0, 0);
+                panel->mPressTimer = 10;
                 func_020f4b2c();
                 break;
             case 1:
-                a0->mUnk_04 = 1;
-                a0->mUnk_00 = 1;
-                func_02102df4(0, 1, 2, 2);
-                func_02102d24(0, 0, 1);
-                a0->mUnk_0c = 10;
+                panel->mSelectedButton = 1;
+                panel->mPressedButton = 1;
+                SetCellOffset(0, 1, 2, 2);
+                SetCellPalette(0, 0, 1);
+                panel->mPressTimer = 10;
                 func_020f4b2c();
                 break;
         }
     }
-    if (a0->mUnk_0c > 0) {
-        a0->mUnk_0c--;
-        if (a0->mUnk_0c <= 0) {
-            func_02102df4(0, 0, 0, 0);
-            func_02102df4(0, 1, 0, 0);
+    if (panel->mPressTimer > 0) {
+        panel->mPressTimer--;
+        if (panel->mPressTimer <= 0) {
+            SetCellOffset(0, 0, 0, 0);
+            SetCellOffset(0, 1, 0, 0);
         }
     }
-    if (a0->mUnk_04 == 1) {
-        a0->mUnk_10 = 0;
-    } else if (a0->mUnk_10 == 0) {
+    if (panel->mSelectedButton == 1) {
+        panel->mPulsing = FALSE;
+    } else if (panel->mPulsing == 0) {
         if (func_ov005_0216297c()) {
-            a0->mUnk_10 = 1;
+            panel->mPulsing = TRUE;
         }
     }
-    if (a0->mUnk_10 != 0) {
-        a0->mUnk_18 = ComputeRoundedFx32(((float) SIN_OF_ANGLE(a0->mUnk_14) / 4096.0f + 4096.0f) / 2.0f) / 4 + 0x1000;
-        if (a0->mUnk_14 == 0x8000) {
+    if (panel->mPulsing != 0) {
+        panel->mButtonScale =
+            ComputeRoundedFx32(((float) SIN_OF_ANGLE(panel->mPulseAngle) / 4096.0f + 4096.0f) / 2.0f) / 4 + 0x1000;
+        if (panel->mPulseAngle == 0x8000) {
             func_020f4b1c();
         }
-        a0->mUnk_14 += 0x800;
+        panel->mPulseAngle += 0x800;
     } else {
-        a0->mUnk_18 = 0x1000;
-        a0->mUnk_14 = 0;
+        panel->mButtonScale = 0x1000;
+        panel->mPulseAngle = 0;
     }
 }
 
-void func_02104f28(void) {}
+void NopSetupShowerModePanelOpen(void) {}
 
-void func_02104f10(void) {
-    gPanel->mOpenDone = 1;
+void AdvanceShowerModePanelOpen(void) {
+    gPanel->mOpenDone = TRUE;
 }
 
-void func_02104f0c(void) {}
+void NopSetupShowerModePanelClose(void) {}
 
-void func_02104ef4(void) {
-    gPanel->mCloseDone = 1;
+void AdvanceShowerModePanelClose(void) {
+    gPanel->mCloseDone = TRUE;
 }
 
-s32 func_02104ec4(void) {
-    s32 v1;
+s32 GetShowerModeButton(void) {
+    s32 button;
 
-    v1 = 0;
+    button = 0;
     if (IsCurrentPanel(8) != 0) {
-        v1 = gPanel->mWork.mUnk_00;
+        button = gPanel->mWork.mUnk_00;
     }
-    return v1;
+    return button;
 }
 
-void func_02104de0(struct Unk02104de0 *a0) {
-    struct Clock3d *v1;
-    struct ClockState *v2;
+void InitAnalogClockPanel(struct AnalogClockPanel *panel) {
+    struct Clock3d *layout;
+    struct ClockState *time;
 
-    v1 = &gConsole->mClock3d;
-    func_0210350c(0, 0);
-    func_02103540(0, v1->mCellLayout);
-    func_0210334c(0, v1->mImages);
-    func_021032f0(0, v1->mPalette);
-    v2 = &gConsole->mClock;
-    func_020ecdcc(&a0->mUnk_08, 0, 4, 0xf, 2, v2->mNow.mDateHour.mMonth, 0, 0xc);
-    func_020ecdcc(&a0->mUnk_30, 0, 4, 0x12, 2, v2->mNow.mDateHour.mDay, 0, 0xc);
-    a0->mUnk_00 = 0;
-    a0->mUnk_04 = 1;
+    layout = &gConsole->mClock3d;
+    SetLayerRects(0, NULL);
+    SetLayerCellLayout(0, layout->mCellLayout);
+    SetLayerNceData(0, layout->mImages);
+    SetLayerPalette(0, layout->mPalette);
+    time = &gConsole->mClock;
+    func_020ecdcc(&panel->mMonthNumber, 0, 4, 0xf, 2, time->mNow.mDateHour.mMonth, 0, 0xc);
+    func_020ecdcc(&panel->mDayNumber, 0, 4, 0x12, 2, time->mNow.mDateHour.mDay, 0, 0xc);
+    panel->mUnk_00 = 0;
+    panel->mReloadPending = TRUE;
 }
 
-void func_02104c8c(struct Unk02104de0 *a0) {
-    s32 v1;
-    struct ClockState *v2;
-    struct Clock3d *v3;
-    struct ClockState *v4;
+void AdvanceAnalogClockPanel(struct AnalogClockPanel *panel) {
+    s32 isHidden;
+    struct ClockState *time;
+    struct Clock3d *layout;
+    struct ClockState *now;
 
-    v1 = (reg_GX_POWCNT & 0x8000) >> 0xf == 0;
-    if (v1 == 0) {
-        v2 = &gConsole->mClock;
-        if (v2->mChanged != 0) {
-            func_020ecc78(&a0->mUnk_08, v2->mNow.mDateHour.mMonth);
-            func_020ecc78(&a0->mUnk_30, v2->mNow.mDateHour.mDay);
+    isHidden = (reg_GX_POWCNT & 0x8000) >> 0xf == 0;
+    if (isHidden == 0) {
+        time = &gConsole->mClock;
+        if (time->mChanged != 0) {
+            func_020ecc78(&panel->mMonthNumber, time->mNow.mDateHour.mMonth);
+            func_020ecc78(&panel->mDayNumber, time->mNow.mDateHour.mDay);
         }
         DrawClockHands(0, 1, 2, CLOCK_HAND_NONE);
-        if (a0->mUnk_04 == 1) {
-            v3 = &gConsole->mClock3d;
-            func_0210350c(0, 0);
-            func_02103540(0, v3->mCellLayout);
-            func_0210334c(0, v3->mImages);
-            func_021032f0(0, v3->mPalette);
-            v4 = &gConsole->mClock;
-            func_020ecdcc(&a0->mUnk_08, 0, 4, 0xf, 2, v4->mNow.mDateHour.mMonth, 0, 0xc);
-            func_020ecdcc(&a0->mUnk_30, 0, 4, 0x12, 2, v4->mNow.mDateHour.mDay, 0, 0xc);
+        if (panel->mReloadPending == 1) {
+            layout = &gConsole->mClock3d;
+            SetLayerRects(0, NULL);
+            SetLayerCellLayout(0, layout->mCellLayout);
+            SetLayerNceData(0, layout->mImages);
+            SetLayerPalette(0, layout->mPalette);
+            now = &gConsole->mClock;
+            func_020ecdcc(&panel->mMonthNumber, 0, 4, 0xf, 2, now->mNow.mDateHour.mMonth, 0, 0xc);
+            func_020ecdcc(&panel->mDayNumber, 0, 4, 0x12, 2, now->mNow.mDateHour.mDay, 0, 0xc);
         }
     }
-    a0->mUnk_04 = v1;
+    panel->mReloadPending = isHidden;
 }
 
-void func_02104c88(void) {}
+void NopSetupAnalogClockPanelMain(void) {}
 
-void func_02104b50(void) {
-    s32 v1;
-    s32 v3;
+void AdvanceAnalogClockPanelMain(void) {
+    s32 shownIndex;
+    s32 hiddenIndex;
 
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
-        func_02102bc0(0, data_02146358, 0);
-        func_02102bc0(0, data_02146364, 0);
-        func_02102aec(0, data_02146358, 1);
-        func_02102aec(0, data_02146364, 0);
-        for (v3 = 0; v3 < 0xa; v3++) {
-            func_02102c14(0, (u16) (v3 + 4), 0);
+        SetCellListVisible(0, gAnalogClockFaceCells, FALSE);
+        SetCellListVisible(0, gAnalogClockDateCells, FALSE);
+        SetCellListPalette(0, gAnalogClockFaceCells, 1);
+        SetCellListPalette(0, gAnalogClockDateCells, 0);
+        for (hiddenIndex = 0; hiddenIndex < 0xa; hiddenIndex++) {
+            SetCellVisible(0, (u16) (hiddenIndex + 4), 0);
         }
-        func_02102c14(0, 0xe, 0);
+        SetCellVisible(0, 0xe, FALSE);
         return;
     }
-    func_02102bc0(0, data_02146358, 1);
-    func_02102bc0(0, data_02146364, 1);
-    func_02102aec(0, data_02146358, 1);
-    func_02102aec(0, data_02146364, 0);
-    for (v1 = 0; v1 < 0xa; v1++) {
-        func_02102c14(0, (u16) (v1 + 4), 0);
+    SetCellListVisible(0, gAnalogClockFaceCells, TRUE);
+    SetCellListVisible(0, gAnalogClockDateCells, TRUE);
+    SetCellListPalette(0, gAnalogClockFaceCells, 1);
+    SetCellListPalette(0, gAnalogClockDateCells, 0);
+    for (shownIndex = 0; shownIndex < 0xa; shownIndex++) {
+        SetCellVisible(0, (u16) (shownIndex + 4), 0);
     }
-    func_02102c14(0, 0xe, 0);
+    SetCellVisible(0, 0xe, FALSE);
 }
 
-void func_02104ab8(void) {
-    s32 v1;
+void SetupAnalogClockPanelOpen(void) {
+    s32 i;
 
-    func_02102bc0(0, data_02146358, 1);
-    func_02102bc0(0, data_02146364, 1);
-    func_02102aec(0, data_02146358, 1);
-    func_02102aec(0, data_02146364, 0);
-    for (v1 = 0; v1 < 0xa; v1++) {
-        func_02102c14(0, (u16) (v1 + 4), 0);
+    SetCellListVisible(0, gAnalogClockFaceCells, TRUE);
+    SetCellListVisible(0, gAnalogClockDateCells, TRUE);
+    SetCellListPalette(0, gAnalogClockFaceCells, 1);
+    SetCellListPalette(0, gAnalogClockDateCells, 0);
+    for (i = 0; i < 0xa; i++) {
+        SetCellVisible(0, (u16) (i + 4), FALSE);
     }
-    func_02102c14(0, 0xe, 0);
+    SetCellVisible(0, 0xe, FALSE);
 }
 
-void func_02104aa0(void) {
-    gPanel->mOpenDone = 1;
+void AdvanceAnalogClockPanelOpen(void) {
+    gPanel->mOpenDone = TRUE;
 }
 
-void func_02104a9c(void) {}
+void NopSetupAnalogClockPanelClose(void) {}
 
-void func_021049f0(void) {
-    s32 v1;
+void AdvanceAnalogClockPanelClose(void) {
+    s32 i;
 
-    func_02102bc0(0, data_02146358, 0);
-    func_02102bc0(0, data_02146364, 0);
-    func_02102aec(0, data_02146358, 1);
-    func_02102aec(0, data_02146364, 0);
-    for (v1 = 0; v1 < 0xa; v1++) {
-        func_02102c14(0, (u16) (v1 + 4), 0);
+    SetCellListVisible(0, gAnalogClockFaceCells, FALSE);
+    SetCellListVisible(0, gAnalogClockDateCells, FALSE);
+    SetCellListPalette(0, gAnalogClockFaceCells, 1);
+    SetCellListPalette(0, gAnalogClockDateCells, 0);
+    for (i = 0; i < 0xa; i++) {
+        SetCellVisible(0, (u16) (i + 4), FALSE);
     }
-    func_02102c14(0, 0xe, 0);
-    gPanel->mCloseDone = 1;
+    SetCellVisible(0, 0xe, FALSE);
+    gPanel->mCloseDone = TRUE;
 }

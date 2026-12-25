@@ -41,12 +41,12 @@ void SetupAccessoryRow(s32 row, s32 itemIndex) {
     index = itemIndex;
     list = (struct AccessoryListScene *) gConsole->mSceneWork;
     usedCount = 0;
-    func_021013cc((struct AccessoryRowCells *) rowCells, row);
+    ComputeAccessoryRowCells((struct AccessoryRowCells *) rowCells, row);
     if (index < 0 || index >= 0x46) {
         index = 0;
     }
     item = &list->mItems[index];
-    func_02101258(list, (struct AccessoryRowCells *) rowCells, item);
+    PrintAccessoryRow(list, (struct AccessoryRowCells *) rowCells, item);
     LoadCellImage(5, 2, rowCells[0], item->mIconName, row);
     itemId = item->mId;
     for (dogSlot = 0; dogSlot < 3; dogSlot++) {
@@ -72,8 +72,8 @@ void SetupAccessoryRow(s32 row, s32 itemIndex) {
                 buttonImage = 0x28;
             }
         }
-        func_02102c14(2, rowCells[dogNumber + 7], isWorn);
-        func_02103240(2, rowCells[dogNumber + 4], func_02103268(2, buttonImage));
+        SetCellVisible(2, rowCells[dogNumber + 7], isWorn);
+        SetCellImage(2, rowCells[dogNumber + 4], GetCellImage(2, buttonImage));
         dogNumber++;
     } while (dogNumber < list->mDogCount);
 }

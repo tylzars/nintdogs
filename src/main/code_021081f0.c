@@ -52,8 +52,8 @@ void InitSlide(struct CellSlide *slide, s32 layer, u16 *cells, s32 anchor, s16 s
     slide->mDelayFrameCount = 0;
     slide->mState = SLIDE_STATE_NONE;
     slide->mFrameIndex = 0;
-    slide->mHomeX = func_0210306c(layer, anchor);
-    slide->mHomeY = func_0210303c(layer, anchor);
+    slide->mHomeX = GetCellLayoutX(layer, anchor);
+    slide->mHomeY = GetCellLayoutY(layer, anchor);
     slide->mDelayTimer = slide->mDelayFrameCount;
 }
 
@@ -66,8 +66,8 @@ void InitSlideByOffset(struct CellSlide *slide, s32 layer, u16 *cells, s32 ancho
     slide->mDelayFrameCount = 0;
     slide->mState = SLIDE_STATE_NONE;
     slide->mFrameIndex = 0;
-    slide->mHomeX = func_0210306c(layer, anchor);
-    slide->mHomeY = func_0210303c(layer, anchor);
+    slide->mHomeX = GetCellLayoutX(layer, anchor);
+    slide->mHomeY = GetCellLayoutY(layer, anchor);
     slide->mStartX = slide->mHomeX + offsetX;
     slide->mStartY = slide->mHomeY + offsetY;
     slide->mDelayTimer = slide->mDelayFrameCount;

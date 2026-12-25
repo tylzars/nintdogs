@@ -63,10 +63,10 @@ void InitShopDetailSingle(struct ShopDetailScene *scene, Unk02085d14 *nceData, s
     scene->mQuantity = 1;
     scene->mConfirmRect = 0;
     scene->mCancelRect = 1;
-    func_02102c14(2, 2, 0);
-    func_02102c14(2, 3, 0);
-    func_02102c14(2, 5, 0);
-    func_02102c14(2, 6, 0);
+    SetCellVisible(2, 2, 0);
+    SetCellVisible(2, 3, 0);
+    SetCellVisible(2, 5, 0);
+    SetCellVisible(2, 6, 0);
 }
 
 void UpdateShopDetailButtons(struct ShopDetailScene *scene) {
@@ -87,7 +87,7 @@ void UpdateShopDetailButtons(struct ShopDetailScene *scene) {
     }
     touchY = gTouchState.mY;
     touchX = gTouchState.mX;
-    rect = func_021027bc(2, touchX, touchY);
+    rect = FindRectAtPoint(2, touchX, touchY);
     if ((gTouchState.mFlags & 2) == 0) {
         return;
     }
@@ -97,7 +97,7 @@ void UpdateShopDetailButtons(struct ShopDetailScene *scene) {
         }
         messageArg = 0;
         confirmCell = scene->mSingleItem == 0 ? scene->mIsCanceled == 0 ? 9 : 0xc : scene->mIsCanceled == 0 ? 2 : 5;
-        func_02102c14(2, confirmCell, 1);
+        SetCellVisible(2, confirmCell, 1);
         scene->mTouchX = touchX;
         scene->mTouchY = touchY;
         scene->mIsCanceled = FALSE;
@@ -131,7 +131,7 @@ void UpdateShopDetailButtons(struct ShopDetailScene *scene) {
     scene->mIsCanceled = TRUE;
     scene->mState = 1;
     cancelCell = scene->mSingleItem == 0 ? scene->mIsCanceled == 0 ? 9 : 0xc : scene->mIsCanceled == 0 ? 2 : 5;
-    func_02102c14(2, cancelCell, 1);
+    SetCellVisible(2, cancelCell, 1);
     func_0208ff8c(0x1e);
     scene->mTouchX = touchX;
     scene->mTouchY = touchY;
@@ -168,19 +168,19 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
 
     params = &scene->mShopParams;
     item = FindItem(params->mItemKind, params->mItemId);
-    rect = func_021027bc(2, gTouchState.mX, gTouchState.mY);
+    rect = FindRectAtPoint(2, gTouchState.mX, gTouchState.mY);
     pressedOrBlocked = gConsole->mSubTouchEnabled != 0 && (gTouchState.mFlags & 2) != 0;
     isHeld = gConsole->mSubTouchEnabled != 0 && (gTouchState.mFlags & 2) == 0;
     changed = 0;
-    func_02102c14(2, 4, 0);
-    func_02102c14(2, 5, 0);
-    func_02102c14(2, 6, 0);
-    func_02102c14(2, 7, 0);
+    SetCellVisible(2, 4, 0);
+    SetCellVisible(2, 5, 0);
+    SetCellVisible(2, 6, 0);
+    SetCellVisible(2, 7, 0);
     if (!CanAddShopQuantity(scene)) {
-        func_02102c14(2, 6, 1);
+        SetCellVisible(2, 6, 1);
     }
     if (scene->mQuantity <= 0) {
-        func_02102c14(2, 7, 1);
+        SetCellVisible(2, 7, 1);
     }
     switch (scene->mRepeatStep) {
         case SHOP_REPEAT_NONE:
@@ -190,7 +190,7 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
                         scene->mQuantity++;
                         changed = 1;
                         scene->mRepeatStep = SHOP_REPEAT_ADD;
-                        func_02102c14(2, 4, 1);
+                        SetCellVisible(2, 4, 1);
                     } else {
                         func_0208ff8c(0x20);
                         OpenShopLimitMessage(scene);
@@ -201,7 +201,7 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
                         scene->mQuantity--;
                         changed = 1;
                         scene->mRepeatStep = SHOP_REPEAT_SUBTRACT;
-                        func_02102c14(2, 5, 1);
+                        SetCellVisible(2, 5, 1);
                     } else {
                         func_0208ff8c(0x20);
                     }
@@ -225,7 +225,7 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
                         }
                     }
                 }
-                func_02102c14(2, 4, 1);
+                SetCellVisible(2, 4, 1);
             } else {
                 scene->mHeldFrames = 0;
                 scene->mRepeatStep = SHOP_REPEAT_NONE;
@@ -249,7 +249,7 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
                         }
                     }
                 }
-                func_02102c14(2, 5, 1);
+                SetCellVisible(2, 5, 1);
             } else {
                 scene->mHeldFrames = 0;
                 scene->mRepeatStep = SHOP_REPEAT_NONE;
@@ -266,7 +266,7 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
                         changed = one;
                     }
                 }
-                func_02102c14(2, 4, 1);
+                SetCellVisible(2, 4, 1);
             } else {
                 scene->mHeldFrames = 0;
                 scene->mRepeatStep = SHOP_REPEAT_NONE;
@@ -281,7 +281,7 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
                         changed = 1;
                     }
                 }
-                func_02102c14(2, 5, 1);
+                SetCellVisible(2, 5, 1);
             } else {
                 scene->mHeldFrames = 0;
                 scene->mRepeatStep = SHOP_REPEAT_NONE;
@@ -330,7 +330,7 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
         pressedOrBlocked |= scene->mMoney < func_0209b034(shownItem, params->mShopKind);
     }
     buttonCell = *singleItem == 0 ? 0xa : 3;
-    func_02102c14(2, buttonCell, pressedOrBlocked);
+    SetCellVisible(2, buttonCell, pressedOrBlocked);
 }
 
 struct DogMessageVariants {
@@ -523,11 +523,11 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
     labelLayout = FindConsoleFile(value, fileNames->mBnllName);
     nceData = FindConsoleFile(value, fileNames->mNceName);
     palette = FindConsoleFile(value, fileNames->mObjNclrName);
-    func_0210350c(2, rects);
-    func_02103540(2, cellLayout);
-    func_021034d8(2, labelLayout);
-    func_0210334c(2, nceData);
-    func_021032f0(2, palette);
+    SetLayerRects(2, rects);
+    SetLayerCellLayout(2, cellLayout);
+    SetLayerLabelLayout(2, labelLayout);
+    SetLayerNceData(2, nceData);
+    SetLayerPalette(2, palette);
     LoadConsoleSubBg(value, fileNames->mBgNclrName, fileNames->mBgNcgrName, "", fileNames->mBgNscrName);
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
@@ -661,7 +661,7 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
         value |= isShort;
     }
     buttonCell = *singleItemPtr == 0 ? 0xa : 3;
-    func_02102c14(2, buttonCell, value);
+    SetCellVisible(2, buttonCell, value);
     func_020f9a28();
     ShowMoneyCounter();
     gConsole->mLayers[0].mBgImage.mUnk_20 = 3;

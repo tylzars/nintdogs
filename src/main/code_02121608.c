@@ -116,10 +116,10 @@ void InitDogReportScene(struct DogReportScene *scene) {
     buttonImages = FindConsoleFile(0x41, "/fs_dogReport_obj.nce.bncd");
     labelLayout = FindConsoleFile(0x41, "/dogReport.bnll");
     buttonPalette = FindConsoleFile(0x41, "/fs_dogReport_obj.NCLR");
-    func_0210350c(2, buttonRects);
-    func_02103540(2, buttonLayout);
-    func_0210334c(2, buttonImages);
-    func_021032f0(2, buttonPalette);
+    SetLayerRects(2, buttonRects);
+    SetLayerCellLayout(2, buttonLayout);
+    SetLayerNceData(2, buttonImages);
+    SetLayerPalette(2, buttonPalette);
     ResetTextBoxes();
     entryBox = gDogReportEntryBoxIds;
     countBox = gDogReportCountBoxIds;
@@ -172,18 +172,18 @@ void InitDogReportScene(struct DogReportScene *scene) {
         rowEntry = entries[row];
         for (rank = 0; rank < 3; rank++) {
             if (rowEntry->mUnk_00 != -1 && rank + 1 == rowEntry->mUnk_02) {
-                func_02102c14(2, rankCells[rank], 1);
+                SetCellVisible(2, rankCells[rank], 1);
             } else {
-                func_02102c14(2, rankCells[rank], 0);
+                SetCellVisible(2, rankCells[rank], 0);
             }
         }
         countCell = gDogReportCountCellIds[row];
         for (cellNumber = 0; cellNumber < 2; cellNumber++) {
             rowKind = rowEntry->mUnk_00;
             if (rowKind != -1 && rowKind == 5 && rowEntry->mUnk_04 > 1) {
-                func_02102c14(2, *countCell, 1);
+                SetCellVisible(2, *countCell, 1);
             } else {
-                func_02102c14(2, *countCell, 0);
+                SetCellVisible(2, *countCell, 0);
             }
             countCell++;
         }

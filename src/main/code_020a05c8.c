@@ -21,13 +21,13 @@ static inline void RotateCellsToNextPlace(s32 layer, u16 cell, s32 count) {
     s32 slot;
     s32 value;
 
-    firstY = func_0210303c(layer, cell);
+    firstY = GetCellLayoutY(layer, cell);
     for (slot = 0; slot < count - 1; slot++) {
-        value = func_0210306c(layer, (u16) (cell + slot));
-        func_02102e30(layer, (u16) (u32) (cell + slot), value, func_0210303c(layer, (u16) (cell + slot + 1)));
+        value = GetCellLayoutX(layer, (u16) (cell + slot));
+        SetCellLayoutPos(layer, (u16) (u32) (cell + slot), value, GetCellLayoutY(layer, (u16) (cell + slot + 1)));
     }
     value = cell + count - 1;
-    func_02102e30(layer, (u16) value, func_0210306c(layer, (u16) (u32) value), firstY);
+    SetCellLayoutPos(layer, (u16) value, GetCellLayoutX(layer, (u16) (u32) value), firstY);
 }
 
 static inline void ApplyScrollListShift(struct ScrollList *list) {
@@ -36,7 +36,7 @@ static inline void ApplyScrollListShift(struct ScrollList *list) {
 
     for (slot = 0; slot < list->mSlotCount; slot++) {
         for (cellIndex = 0; cellIndex < list->mRowCellCount; cellIndex++) {
-            func_02102ecc(2, (u16) (slot + list->mRowCells[cellIndex]), 0, list->mShiftY);
+            SetCellShift(2, (u16) (slot + list->mRowCells[cellIndex]), 0, list->mShiftY);
         }
     }
 }
@@ -85,8 +85,8 @@ void UpdateScrollListDrag(struct ScrollList *list) {
     pressedCell = GetScrollBarCell(list, 8);
     touchX = gTouchState.mX;
     touchY = gTouchState.mY;
-    knobY = func_0210303c(2, knobCell);
-    shownKnobY = knobY + func_02102eac(2, knobCell);
+    knobY = GetCellLayoutY(2, knobCell);
+    shownKnobY = knobY + GetCellShiftY(2, knobCell);
     console = gConsole;
     if (console->mSubTouchEnabled != 0 && (gTouchState.mFlags & 1) != 0) {
         rect = RectTableGetEntry(console->mLayers[2].mRects, (u16) (list->mBarLayout.mFirstRect + 2));
@@ -124,8 +124,8 @@ void UpdateScrollListDrag(struct ScrollList *list) {
                 }
             }
             shiftY = touchY - knobY;
-            func_02102ecc(2, knobCell, 0, shiftY);
-            func_02102ecc(2, pressedCell, 0, shiftY);
+            SetCellShift(2, knobCell, 0, shiftY);
+            SetCellShift(2, pressedCell, 0, shiftY);
             list->mScrollGoal = GetScrollListRowAtKnob(list, touchY);
             scroll = list->mScroll;
             goal = list->mScrollGoal;
@@ -166,18 +166,18 @@ void UpdateScrollListDrag(struct ScrollList *list) {
                 -(rowHeight * (touchY - rowY) / (trackTop + knobRange * (scroll + 1) / range - rowY)) % rowHeight;
             ApplyScrollListShift(list);
             if (touchY == list->mBarLayout.mKnobMaxY) {
-                func_02102c14(2, (u16) list->mBarLayout.mFirstCell, 0);
-                func_02102c14(2, (u16) (list->mBarLayout.mFirstCell + 2), 1);
+                SetCellVisible(2, (u16) list->mBarLayout.mFirstCell, 0);
+                SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 2), 1);
             } else {
-                func_02102c14(2, (u16) list->mBarLayout.mFirstCell, 1);
-                func_02102c14(2, (u16) (list->mBarLayout.mFirstCell + 2), 0);
+                SetCellVisible(2, (u16) list->mBarLayout.mFirstCell, 1);
+                SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 2), 0);
             }
             if (touchY == list->mBarLayout.mKnobMinY) {
-                func_02102c14(2, (u16) (list->mBarLayout.mFirstCell + 3), 0);
-                func_02102c14(2, (u16) (list->mBarLayout.mFirstCell + 5), 1);
+                SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 3), 0);
+                SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 5), 1);
             } else {
-                func_02102c14(2, (u16) (list->mBarLayout.mFirstCell + 3), 1);
-                func_02102c14(2, (u16) (list->mBarLayout.mFirstCell + 5), 0);
+                SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 3), 1);
+                SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 5), 0);
             }
             return;
         }

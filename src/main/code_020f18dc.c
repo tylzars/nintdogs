@@ -289,7 +289,7 @@ void QueueBgTextBoxUploads(void) {
             parts = &box->mData;
             if (parts->mBgUploadPending != 0) {
                 parts->mBgUploadPending = 0;
-                func_02103688(parts->mKey, box->mChars, parts->mTileStart << 5, box->mCharSize);
+                QueueSubBgCharTransfer(parts->mKey, box->mChars, parts->mTileStart << 5, box->mCharSize);
             }
         }
         box++;

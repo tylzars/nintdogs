@@ -13,7 +13,7 @@ void NopHotelSelectSceneAfterTransfer(void) {}
 void SetupHotelSelectSceneEnter(struct HotelSelectScene *scene) {
     s32 choice;
 
-    func_02102080(0x14, scene->mTouchX, scene->mTouchY);
+    RequestCircleGrowWipe(0x14, scene->mTouchX, scene->mTouchY);
     choice = scene->mHotelAction;
     switch (choice) {
         case HOTEL_ACTION_SWAP:

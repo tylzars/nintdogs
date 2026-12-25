@@ -183,7 +183,7 @@ struct Unkov004_0216c680 *func_ov004_0216c550(struct Unk0207d42cB **a0, void *a1
 
 void func_ov004_0216c22c(struct Unkov004_0216c680 *a0) {
     struct DogObject *v1;
-    const struct Unk02115084W *v7;
+    const struct DogAccessory *v7;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -194,7 +194,7 @@ void func_ov004_0216c22c(struct Unkov004_0216c680 *a0) {
     v1 = func_ov004_0216c5a8((s16) a0->mUnk_88);
     if (v1 && func_02115354(v1) == -1) {
         v7 = data_02132514;
-        v2 = v7->mUnk_02;
+        v2 = v7->mJointIndex;
         v3 = func_02028108(v1);
         v4 = func_02028120(v1);
         if (v2 == 0xb) {
@@ -210,20 +210,20 @@ void func_ov004_0216c22c(struct Unkov004_0216c680 *a0) {
                        a0->mUnk_00.mModelMtx.mRows[1].z);
         SetVec3_inline(&b0[3], a0->mUnk_00.mModelMtx.mRows[2].x, a0->mUnk_00.mModelMtx.mRows[2].y,
                        a0->mUnk_00.mModelMtx.mRows[2].z);
-        v5 = v7->mUnk_01;
+        v5 = v7->mScaleTableIndex;
         if (v5 == 0) {
             a0->mUnk_00.mScale.x = v4;
             a0->mUnk_00.mScale.y = v4;
             a0->mUnk_00.mScale.z = v4;
         } else {
-            v6 = &data_02132260[v5].mUnk_00[v3];
-            a0->mUnk_00.mScale.x = MUL_FIXED12_ROUNDED(v6->mUnk_00, v4);
-            a0->mUnk_00.mScale.y = MUL_FIXED12_ROUNDED(v6->mUnk_02, v4);
-            a0->mUnk_00.mScale.z = MUL_FIXED12_ROUNDED(v6->mUnk_04, v4);
+            v6 = &data_02132260[v5].mBreedScales[v3];
+            a0->mUnk_00.mScale.x = MUL_FIXED12_ROUNDED(v6->mX, v4);
+            a0->mUnk_00.mScale.y = MUL_FIXED12_ROUNDED(v6->mY, v4);
+            a0->mUnk_00.mScale.z = MUL_FIXED12_ROUNDED(v6->mZ, v4);
         }
-        ScaleVec3_inline(&b0[1], v7->mUnk_04[v3].mUnk_00);
-        ScaleVec3_inline(&b0[2], v7->mUnk_04[v3].mUnk_02);
-        ScaleVec3_inline(&b0[3], v7->mUnk_04[v3].mUnk_04);
+        ScaleVec3_inline(&b0[1], v7->mBreedOffsets[v3].mX);
+        ScaleVec3_inline(&b0[2], v7->mBreedOffsets[v3].mY);
+        ScaleVec3_inline(&b0[3], v7->mBreedOffsets[v3].mZ);
         a0->mUnk_00.mPos.x = b0[0].x + MUL_FIXED12_ROUNDED(v4, b0[1].x + b0[2].x + b0[3].x);
         a0->mUnk_00.mPos.y = b0[0].y + MUL_FIXED12_ROUNDED(v4, b0[1].y + b0[2].y + b0[3].y);
         a0->mUnk_00.mPos.z = b0[0].z + MUL_FIXED12_ROUNDED(v4, b0[1].z + b0[2].z + b0[3].z);

@@ -42,124 +42,124 @@
 #include "registers.h"
 #include "main/data_02145a40.h"
 
-u16 data_02146294[2] = {0, 0xffff};
-u16 data_02146290[2] = {1, 0xffff};
-u16 data_0214628c[2] = {2, 0xffff};
+u16 gCompeSelectButton0Cells[2] = {0, 0xffff};
+u16 gCompeSelectButton1Cells[2] = {1, 0xffff};
+u16 gCompeSelectButton2Cells[2] = {2, 0xffff};
 
-struct SceneHandlers data_02146298 = {0,
-                                      'eSel',
-                                      'Comp',
-                                      func_02104720,
-                                      func_02104688,
-                                      func_0210467c,
-                                      func_02104450,
-                                      func_0210444c,
-                                      (s32(*)()) func_02104448,
-                                      func_02104410,
-                                      func_021043d8,
-                                      func_021043c0,
-                                      func_02104380};
+struct SceneHandlers gCompeSelectSceneHandlers = {0,
+                                                  'eSel',
+                                                  'Comp',
+                                                  InitCompeSelectScene,
+                                                  UpdateCompeSelectScene,
+                                                  SetupCompeSelectSceneMain,
+                                                  UpdateCompeSelectSceneMain,
+                                                  NopCompeSelectSceneBeforeTransfer,
+                                                  (s32(*)()) NopCompeSelectSceneAfterTransfer,
+                                                  SetupCompeSelectSceneEnter,
+                                                  UpdateCompeSelectSceneEnter,
+                                                  SetupCompeSelectSceneLeave,
+                                                  UpdateCompeSelectSceneLeave};
 
-void func_02104720(struct Unk02104720Z *a0) {
-    NNSG2dBinaryFileHeader *v1;
-    NNSG2dBinaryFileHeader *v2;
-    void *v3;
-    NNSG2dBinaryFileHeader *v4;
-    s16 v5;
-    s16 v6;
-    s16 v7;
-    s16 v8;
-    s16 v9;
-    s16 v10;
+void InitCompeSelectScene(struct CompeSelectScene *scene) {
+    NNSG2dBinaryFileHeader *rects;
+    NNSG2dBinaryFileHeader *cellLayout;
+    void *nceData;
+    NNSG2dBinaryFileHeader *paletteFile;
+    s16 startX0;
+    s16 startX1;
+    s16 startX2;
+    s16 startY0;
+    s16 startY1;
+    s16 startY2;
 
     LoadConsoleArchive(0x2c);
-    v1 = FindConsoleFile(0x2c, "/ht_map_01.bnbl");
-    v2 = FindConsoleFile(0x2c, "/ht_map_01.bncl");
-    v3 = FindConsoleFile(0x2c, "/ht_map_obj_01.nce.bncd");
-    v4 = FindConsoleFile(0x2c, "/ht_map_obj_01.NCLR");
-    func_0210350c(2, v1);
-    func_02103540(2, v2);
-    func_0210334c(2, v3);
-    func_021032f0(2, v4);
+    rects = FindConsoleFile(0x2c, "/ht_map_01.bnbl");
+    cellLayout = FindConsoleFile(0x2c, "/ht_map_01.bncl");
+    nceData = FindConsoleFile(0x2c, "/ht_map_obj_01.nce.bncd");
+    paletteFile = FindConsoleFile(0x2c, "/ht_map_obj_01.NCLR");
+    SetLayerRects(2, rects);
+    SetLayerCellLayout(2, cellLayout);
+    SetLayerNceData(2, nceData);
+    SetLayerPalette(2, paletteFile);
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 3;
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
     LoadConsoleSubBg(0x2c, "/ht_map_bg_01.NCLR", "/ht_map_bg_01.NCGR", "", "/ht_map_bg_01.NSCR");
-    a0->mUnk_00 = 0;
-    a0->mUnk_1cac = -1;
+    scene->mStateFrames = 0;
+    scene->mUnk_1cac = -1;
     ShowMoneyCounter();
-    InitButton(&a0->mUnk_08, 2, 0, 1, 0, 3, 0, 2, 2, 0xa, 0xa);
-    InitButton(&a0->mUnk_44, 2, 1, 1, 1, 4, 0, 2, 2, 0xa, 0xa);
-    InitButton(&a0->mUnk_80, 2, 2, 1, 2, 5, 0, 2, 2, 0xa, 0xa);
-    v5 = func_0210306c(2, 0) - 0x100;
-    v6 = func_0210306c(2, 1) + 0x100;
-    v7 = func_0210306c(2, 2) - 0x100;
-    v8 = func_0210303c(2, 0);
-    v9 = func_0210303c(2, 1);
-    v10 = func_0210303c(2, 2);
-    InitSlide(&a0->mUnk_bc, 2, data_02146294, 0, v5, v8, 0x10);
-    InitSlide(&a0->mUnk_dc, 2, data_02146290, 1, v6, v9, 0x10);
-    InitSlide(&a0->mUnk_fc, 2, data_0214628c, 2, v7, v10, 0x10);
-    PlaceSlideOut(&a0->mUnk_bc);
-    PlaceSlideOut(&a0->mUnk_dc);
-    PlaceSlideOut(&a0->mUnk_fc);
+    InitButton(&scene->mButton0, 2, 0, 1, 0, 3, 0, 2, 2, 0xa, 0xa);
+    InitButton(&scene->mButton1, 2, 1, 1, 1, 4, 0, 2, 2, 0xa, 0xa);
+    InitButton(&scene->mButton2, 2, 2, 1, 2, 5, 0, 2, 2, 0xa, 0xa);
+    startX0 = GetCellLayoutX(2, 0) - 0x100;
+    startX1 = GetCellLayoutX(2, 1) + 0x100;
+    startX2 = GetCellLayoutX(2, 2) - 0x100;
+    startY0 = GetCellLayoutY(2, 0);
+    startY1 = GetCellLayoutY(2, 1);
+    startY2 = GetCellLayoutY(2, 2);
+    InitSlide(&scene->mButton0Slide, 2, gCompeSelectButton0Cells, 0, startX0, startY0, 0x10);
+    InitSlide(&scene->mButton1Slide, 2, gCompeSelectButton1Cells, 1, startX1, startY1, 0x10);
+    InitSlide(&scene->mButton2Slide, 2, gCompeSelectButton2Cells, 2, startX2, startY2, 0x10);
+    PlaceSlideOut(&scene->mButton0Slide);
+    PlaceSlideOut(&scene->mButton1Slide);
+    PlaceSlideOut(&scene->mButton2Slide);
 }
 
-void func_02104688(struct Unk02104720Z *a0) {
-    if (UpdateButton(&a0->mUnk_08) != 0) {
+void UpdateCompeSelectScene(struct CompeSelectScene *scene) {
+    if (UpdateButton(&scene->mButton0) != 0) {
         gConsole->mCompeChoice = 0;
     }
-    if (UpdateButton(&a0->mUnk_44) != 0) {
+    if (UpdateButton(&scene->mButton1) != 0) {
         gConsole->mCompeChoice = 1;
     }
-    if (UpdateButton(&a0->mUnk_80) != 0) {
+    if (UpdateButton(&scene->mButton2) != 0) {
         gConsole->mCompeChoice = 2;
     }
-    UpdateSlide(&a0->mUnk_bc, 0);
-    UpdateSlide(&a0->mUnk_dc, 0);
-    UpdateSlide(&a0->mUnk_fc, 0);
+    UpdateSlide(&scene->mButton0Slide, 0);
+    UpdateSlide(&scene->mButton1Slide, 0);
+    UpdateSlide(&scene->mButton2Slide, 0);
 }
 
-void func_0210467c(void) {
+void SetupCompeSelectSceneMain(void) {
     func_020f4d40();
 }
 
-void func_02104630(void) {
-    struct Unk02104720Z *v2;
+void ResetCompeSelectButtons(void) {
+    struct CompeSelectScene *scene;
 
     if (gConsole->mScene != 0x16) {
         return;
     }
-    v2 = (struct Unk02104720Z *) (&gConsole->mSceneWork);
-    ResetButton(&v2->mUnk_08);
-    ResetButton(&v2->mUnk_44);
-    ResetButton(&v2->mUnk_80);
-    SetKeepTouchEnabled(1);
+    scene = (struct CompeSelectScene *) (&gConsole->mSceneWork);
+    ResetButton(&scene->mButton0);
+    ResetButton(&scene->mButton1);
+    ResetButton(&scene->mButton2);
+    SetKeepTouchEnabled(TRUE);
 }
 
-static inline void DisableOtherCompeButtons(struct Unk02104720Z *a0, struct TouchButton *a1) {
-    if (a1 != &a0->mUnk_08) {
-        DisableButton(&a0->mUnk_08);
+static inline void DisableOtherCompeButtons(struct CompeSelectScene *a0, struct TouchButton *a1) {
+    if (a1 != &a0->mButton0) {
+        DisableButton(&a0->mButton0);
     }
-    if (a1 != &a0->mUnk_44) {
-        DisableButton(&a0->mUnk_44);
+    if (a1 != &a0->mButton1) {
+        DisableButton(&a0->mButton1);
     }
-    if (a1 != &a0->mUnk_80) {
-        DisableButton(&a0->mUnk_80);
+    if (a1 != &a0->mButton2) {
+        DisableButton(&a0->mButton2);
     }
-    SetKeepTouchEnabled(0);
+    SetKeepTouchEnabled(FALSE);
 }
 
-void func_02104450(struct Unk02104720Z *a0) {
-    s16 v1;
-    s16 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+void UpdateCompeSelectSceneMain(struct CompeSelectScene *scene) {
+    s16 x;
+    s16 y;
+    s32 rectIndex;
+    s32 touchX;
+    s32 touchY;
 
     if (gConsole->mKeepPress == 1) {
-        DisableButton(&a0->mUnk_08);
-        DisableButton(&a0->mUnk_44);
-        DisableButton(&a0->mUnk_80);
+        DisableButton(&scene->mButton0);
+        DisableButton(&scene->mButton1);
+        DisableButton(&scene->mButton2);
         return;
     }
     if (gConsole->mSubTouchEnabled == 0) {
@@ -168,65 +168,65 @@ void func_02104450(struct Unk02104720Z *a0) {
     if ((gTouchState.mFlags & 2) == 0) {
         return;
     }
-    v4 = gTouchState.mX;
-    v5 = gTouchState.mY;
-    v1 = (s16) v4;
-    v2 = (s16) v5;
-    v3 = func_021027bc(2, v1, v2);
-    if (v3 < 0) {
+    touchX = gTouchState.mX;
+    touchY = gTouchState.mY;
+    x = (s16) touchX;
+    y = (s16) touchY;
+    rectIndex = FindRectAtPoint(2, x, y);
+    if (rectIndex < 0) {
         gConsole->mCompeChoice = -1;
         return;
     }
-    switch (v3) {
+    switch (rectIndex) {
         case 0:
-            if (PressButton(&a0->mUnk_08, v1, v2)) {
+            if (PressButton(&scene->mButton0, x, y)) {
                 func_020f4e10();
-                DisableOtherCompeButtons(a0, &a0->mUnk_08);
+                DisableOtherCompeButtons(scene, &scene->mButton0);
             }
             break;
         case 1:
-            if (PressButton(&a0->mUnk_44, v1, v2)) {
+            if (PressButton(&scene->mButton1, x, y)) {
                 func_020f4e10();
-                DisableOtherCompeButtons(a0, &a0->mUnk_44);
+                DisableOtherCompeButtons(scene, &scene->mButton1);
             }
             break;
         case 2:
-            if (PressButton(&a0->mUnk_80, v1, v2)) {
+            if (PressButton(&scene->mButton2, x, y)) {
                 func_020f4e10();
-                DisableOtherCompeButtons(a0, &a0->mUnk_80);
+                DisableOtherCompeButtons(scene, &scene->mButton2);
             }
             break;
     }
 }
 
-void func_0210444c(void) {}
+void NopCompeSelectSceneBeforeTransfer(void) {}
 
-void func_02104448(void) {}
+void NopCompeSelectSceneAfterTransfer(void) {}
 
-void func_02104410(struct Unk02104720Z *a0) {
-    a0->mUnk_00 = 0;
-    StartSlideIn(&a0->mUnk_bc);
-    StartSlideIn(&a0->mUnk_dc);
-    StartSlideIn(&a0->mUnk_fc);
+void SetupCompeSelectSceneEnter(struct CompeSelectScene *scene) {
+    scene->mStateFrames = 0;
+    StartSlideIn(&scene->mButton0Slide);
+    StartSlideIn(&scene->mButton1Slide);
+    StartSlideIn(&scene->mButton2Slide);
     func_02003d80(0x10);
 }
 
-void func_021043d8(struct Unk02104720Z *a0) {
-    a0->mUnk_00++;
+void UpdateCompeSelectSceneEnter(struct CompeSelectScene *stateFrames) {
+    stateFrames->mStateFrames++;
     if (func_020039c8() == 0) {
         return;
     }
     FinishConsoleSceneEnter();
 }
 
-void func_021043c0(struct Unk02104720Z *a0) {
-    a0->mUnk_00 = 0;
+void SetupCompeSelectSceneLeave(struct CompeSelectScene *stateFrames) {
+    stateFrames->mStateFrames = 0;
     func_02003c00(0x10);
 }
 
-void func_02104380(struct Unk02104720Z *a0) {
-    a0->mUnk_00++;
+void UpdateCompeSelectSceneLeave(struct CompeSelectScene *stateFrames) {
+    stateFrames->mStateFrames++;
     if (func_02003a34()) {
-        gConsole->mLeaveDone = 1;
+        gConsole->mLeaveDone = TRUE;
     }
 }

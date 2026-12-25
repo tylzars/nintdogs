@@ -127,7 +127,7 @@ void PlaceSlidingCells(s32 layer, struct Unk020ecc60 *table, s32 elapsed, s32 to
     }
     remaining = total - elapsed;
     do {
-        func_02102ecc(layer, cellId, entry->mUnk_08 * remaining / total, entry->mUnk_0c * remaining / total);
+        SetCellShift(layer, cellId, entry->mUnk_08 * remaining / total, entry->mUnk_0c * remaining / total);
         entry++;
         cellId = entry->mUnk_04;
     } while (cellId != 0xffff);

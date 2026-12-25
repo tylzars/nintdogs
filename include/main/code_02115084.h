@@ -3,31 +3,31 @@
 #include "types.h"
 
 struct DogObject;
-struct Unk02115084W;
+struct DogAccessory;
 struct Unk02115084X;
-struct Unk02115084_110;
+struct DogScaleTable;
 struct Unk021153a0;
 struct ItemObject;
 struct Unk0215a078B;
 
 struct Unk02115084X {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ s16 mUnk_04;
+    /* 0 */ s16 mX;
+    /* 2 */ s16 mY;
+    /* 4 */ s16 mZ;
 };
 
-struct Unk02115084W {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ struct Unk02115084X mUnk_04[23];
+struct DogAccessory {
+    /* 00 */ u8 mKind;
+    /* 01 */ u8 mScaleTableIndex;
+    /* 02 */ u16 mJointIndex;
+    /* 04 */ struct Unk02115084X mBreedOffsets[23];
     /* 8e */ u8 pad_8e[0x2];
-    /* 90 */ char *mUnk_90[3];
-    /* 9c */ char *mUnk_9c[3];
+    /* 90 */ char *mArcNames[3];
+    /* 9c */ char *mModelNames[3];
 };
 
-struct Unk02115084_110 {
-    /* 00 */ struct Unk02115084X mUnk_00[23];
+struct DogScaleTable {
+    /* 00 */ struct Unk02115084X mBreedScales[23];
 };
 
 extern struct Unk0215a078B *data_0215a078;

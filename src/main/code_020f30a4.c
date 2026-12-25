@@ -109,30 +109,30 @@ void func_020f3abc(struct KeepState *a0) {
     }
     switch (v1) {
         case 0:
-            func_02102c14(1, 0x1e, 0);
+            SetCellVisible(1, 0x1e, 0);
             break;
         case 1:
-            func_02102c14(1, 0x1e, 0);
+            SetCellVisible(1, 0x1e, 0);
             break;
         case 2:
-            func_02102c14(1, 0x1e, 1);
+            SetCellVisible(1, 0x1e, 1);
             break;
         case 3:
-            func_02102c14(1, 0x1e, 1);
+            SetCellVisible(1, 0x1e, 1);
             break;
     }
     switch (v2) {
         case 0:
-            func_02102c14(3, 0x1e, 0);
+            SetCellVisible(3, 0x1e, 0);
             break;
         case 1:
-            func_02102c14(3, 0x1e, 0);
+            SetCellVisible(3, 0x1e, 0);
             break;
         case 2:
-            func_02102c14(3, 0x1e, 1);
+            SetCellVisible(3, 0x1e, 1);
             break;
         case 3:
-            func_02102c14(3, 0x1e, 1);
+            SetCellVisible(3, 0x1e, 1);
             break;
     }
     a0->mUnk_5c = v1;
@@ -181,8 +181,8 @@ void func_020f39a4(struct KeepState *a0) {
             v2 = v1 = 0;
         }
     }
-    func_02102c14(3, 0x23, v1);
-    func_02102c14(1, 0x23, v2);
+    SetCellVisible(3, 0x23, v1);
+    SetCellVisible(1, 0x23, v2);
 }
 
 void PressKeepBackButton(s32 layout, struct KeepState *keep, s16 touchX, s16 touchY) {
@@ -240,9 +240,9 @@ void UpdateKeepTouch(struct KeepState *keep) {
     touchX = (s16) (s32) gTouchState.mX;
     touchY = (s16) (s32) gTouchState.mY;
     if (keep->mTouchOnMain != 0) {
-        mainHit = func_021027bc(1, touchX, touchY);
+        mainHit = FindRectAtPoint(1, touchX, touchY);
         isMainNotBack = otherHit;
-        if (func_021027bc(1, touchX, touchY) != 0) {
+        if (FindRectAtPoint(1, touchX, touchY) != 0) {
             isMainNotBack = 1;
         }
         switch (mainHit) {
@@ -286,9 +286,9 @@ void UpdateKeepTouch(struct KeepState *keep) {
         gConsole->mKeepPress = 5;
         return;
     }
-    subHit = func_021027bc(3, touchX, touchY);
+    subHit = FindRectAtPoint(3, touchX, touchY);
     isSubNotBack = 0;
-    if (func_021027bc(3, touchX, touchY) != 0) {
+    if (FindRectAtPoint(3, touchX, touchY) != 0) {
         isSubNotBack = 1;
     }
     switch (subHit) {
@@ -358,10 +358,10 @@ void UpdateKeepCells(struct KeepState *keep) {
         PlayKeepBlinkSound();
     }
     if (keep->mBlinkFrames < 0x1e) {
-        func_02102c14(keep->mBlinkLayer, keep->mBlinkCell, 1);
+        SetCellVisible(keep->mBlinkLayer, keep->mBlinkCell, 1);
         return;
     }
-    func_02102c14(keep->mBlinkLayer, keep->mBlinkCell, 0);
+    SetCellVisible(keep->mBlinkLayer, keep->mBlinkCell, 0);
 }
 
 void SetKeepBlink(s32 blinkKind) {
@@ -389,10 +389,10 @@ void SetKeepBlink(s32 blinkKind) {
     keep->mBlinkEnabled = isBlinking;
     keep->mBlinkLayer = layout;
     keep->mBlinkCell = cell;
-    func_02102c14(3, 0x24, 0);
-    func_02102c14(1, 0x24, 0);
-    func_02102c14(3, 0x25, 0);
-    func_02102c14(1, 0x25, 0);
+    SetCellVisible(3, 0x24, 0);
+    SetCellVisible(1, 0x24, 0);
+    SetCellVisible(3, 0x25, 0);
+    SetCellVisible(1, 0x25, 0);
 }
 
 static inline s32 FindGlyphIndexForNthDraw(struct Unk02085e88 *a0, u16 a1) {
