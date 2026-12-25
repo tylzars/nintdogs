@@ -124,15 +124,15 @@ void func_0209f304(struct Unk0209ef38 *a0) {
     func_02102c14(2, 0x12, 0);
     func_020a5bf0();
     func_020d2c38();
-    func_020f9aec();
-    func_020f860c();
-    func_020f9614(0);
+    ResetKeepButtons();
+    ShowMoneyCounter();
+    SetKeepTouchEnabled(0);
 }
 
 void func_0209f300(void) {}
 
 void func_0209f2e0(struct Unk0209ef38 *a0) {
-    func_020f9614(1);
+    SetKeepTouchEnabled(1);
     a0->mUnk_04 = 0;
 }
 
@@ -199,7 +199,7 @@ void func_0209ef38(struct Unk0209ef38 *a0) {
             func_02102df4(2, (u16) ((*v2 << 1) + 0xd), 2, 2);
             a0->mUnk_1c18 = v5;
             a0->mUnk_1c1a = v4;
-            func_020f9614(0);
+            SetKeepTouchEnabled(0);
             return;
         case 1:
             a0->mUnk_00 = a0->mUnk_00 + 1;
@@ -220,14 +220,14 @@ void func_0209ef38(struct Unk0209ef38 *a0) {
             if (a0->mUnk_00 <= 0xa) {
                 return;
             }
-            func_020f8490(1);
+            RequestShopDetailScene(1);
             func_020a5c0c(*v2);
             return;
         case 3:
             if (data_02159eb4->mKeepPressDone != 1) {
                 return;
             }
-            func_020f858c(4);
+            RequestShopScene(4);
             return;
         default:
             return;

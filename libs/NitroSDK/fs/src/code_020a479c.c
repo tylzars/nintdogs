@@ -155,7 +155,7 @@ void func_020a4fbc(struct Unk020a4f9c *a0) {
     } while (v23 < 9);
     func_020f97b8();
     func_020f9874();
-    func_020f9614(0);
+    SetKeepTouchEnabled(0);
     v25 = a0->mUnk_68;
     v26 = -1;
     if (v25 == 1) {
@@ -275,7 +275,7 @@ void func_020a4964(struct Unk020a4f9c *a0) {
             if (v38 == 0) {
                 return;
             }
-            func_020f9614(1);
+            SetKeepTouchEnabled(1);
             a0->mUnk_f0 = 2;
             return;
         case 2:
@@ -325,7 +325,7 @@ void func_020a4964(struct Unk020a4f9c *a0) {
                 return;
             }
             v27 = func_0209fe48(&a0->mUnk_00, a0->mUnk_6c);
-            func_020f9614(0);
+            SetKeepTouchEnabled(0);
             func_02102d24(2, (u16) (v27 + 6), 1);
             func_02102df4(2, (u16) (v27 + 0xc), 0, 0);
             func_02102df4(2, (u16) (u32) (v27 + 6), 0, 0);
@@ -337,7 +337,7 @@ void func_020a4964(struct Unk020a4f9c *a0) {
             if (a0->mUnk_70 <= 0xa) {
                 return;
             }
-            func_020f9614(0);
+            SetKeepTouchEnabled(0);
             func_020f9800();
             a0->mUnk_70 = 0;
             a0->mUnk_f0 = 6;
@@ -346,7 +346,7 @@ void func_020a4964(struct Unk020a4f9c *a0) {
             if (data_02159eb4->mKeepPressDone != 1) {
                 return;
             }
-            func_020f9614(0);
+            SetKeepTouchEnabled(0);
             func_020f9800();
             a0->mUnk_f0 = 6;
             return;
@@ -380,10 +380,10 @@ void func_020a4964(struct Unk020a4f9c *a0) {
             }
             v39 = a0->mUnk_6c;
             if (v39 >= 0) {
-                func_020f88b8(a0->mUnk_8c[func_0209fe74(&a0->mUnk_00, v39)]);
+                RequestFriendInfoScene(a0->mUnk_8c[func_0209fe74(&a0->mUnk_00, v39)]);
                 return;
             }
-            func_020f88f4();
+            RequestOptionTopScene();
             return;
         default:
             return;

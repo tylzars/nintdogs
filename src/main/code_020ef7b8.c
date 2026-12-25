@@ -104,7 +104,7 @@ void func_020efe44(struct Unk020efe44 *a0) {
     func_02108154(&a0->mUnk_1b0);
     data_02159eb4->mUnk_1ce0 = 6;
     data_02159eb4->mMainMenuChoice = 6;
-    func_020f9aec();
+    ResetKeepButtons();
 }
 
 void func_020efccc(struct Unk020efe44 *a0) {
@@ -236,7 +236,7 @@ void func_020efa04(struct Unk020efe44 *a0) {
         func_021080b8(&a0->mUnk_1b0);
     }
     func_02003d80(0x10);
-    func_020f860c();
+    ShowMoneyCounter();
 }
 
 void func_020ef9cc(struct Unk020efe44 *a0) {

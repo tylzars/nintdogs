@@ -26,9 +26,9 @@ static inline void func_020f4f70_inline(struct Unk020f4f70 *a0, s32 a1, s32 a2, 
     }
     if (v2 >= 0) {
         func_020f9b58(v2);
-        func_020f9b80(v2);
+        GetDogName(v2);
     }
-    func_020fa340();
+    ClearScriptText();
     func_020f7ba4(2, a1, a2, a3);
     a0->mUnk_0c.mUnk_0c = 0;
     a0->mUnk_0c.mUnk_20 = a1;

@@ -98,9 +98,9 @@ void func_0209f9c0(struct Unk0209f75c *a0) {
         func_02102c14(2, (u16) (v15 + 0xe), v16);
         v15++;
     } while (v15 < 7);
-    func_020f9aec();
-    func_020f860c();
-    func_020f9614(0);
+    ResetKeepButtons();
+    ShowMoneyCounter();
+    SetKeepTouchEnabled(0);
     if (*v1 == 0) {
         func_020d2c64(8, 0x2457, 0, 0, 1);
         *v1 = 1;

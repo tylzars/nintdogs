@@ -191,7 +191,7 @@ struct Unk020ff1b4X data_02146044[73] = {
 };
 
 struct SceneHandlers *data_02145f98[43] = {
-    &data_021447d8, &data_02144840, &data_02144eb0, &data_02146ee0, &data_02147000, &data_021449c8, &data_02144894,
+    &data_021447d8, &data_02144840, &gScriptScene,  &data_02146ee0, &data_02147000, &data_021449c8, &data_02144894,
     &data_02144b1c, &data_02144c2c, &data_02144a9c, &data_0214480c, &data_02145598, &data_0214575c, &data_021458fc,
     &data_02145a60, &data_0214b324, &data_0214b3e4, &data_0214b6a8, &data_0214b7e4, &data_0214b8d8, &data_0214bbbc,
     &data_0214bcbc, &data_02146298, &data_0213dd8c, &data_0213dfb0, &data_0213dad4, &data_0213d1d0, &data_0213de78,

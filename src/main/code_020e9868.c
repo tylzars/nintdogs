@@ -457,7 +457,7 @@ void func_020e99ac(struct Unk0203b934_108 *a0) {
                 case 1:
                     func_020decd0(a0, a0->mUnk_80);
                     func_020dec04(a0, 0);
-                    func_020f9aa8();
+                    ConsoleResetKeepButtons();
                     return;
             }
             break;
@@ -515,7 +515,7 @@ void func_020e9868(struct Unk0203b934_108 *a0) {
             a0->mUnk_30 = 0;
             func_0208df98(0x78);
             func_0208ff8c(0x40);
-            func_020f8a7c();
+            RequestHomeScene();
             return;
         case 4:
             if (func_020deb98(a0) == 0) {

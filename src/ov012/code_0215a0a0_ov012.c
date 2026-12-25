@@ -164,25 +164,25 @@ void func_ov012_0215a308(void) {
     v3 = data_ov012_0215a7c0->mUnk_08;
     switch (v3) {
         case 0:
-            func_020f959c();
+            RequestTestScene();
             break;
         case 1:
-            func_020f94a4(7, 1, 0);
+            RequestKeyboardScene(7, 1, 0);
             break;
         case 2:
-            func_020f8928(0, -1);
+            RequestItemListScene(0, -1);
             break;
         case 3:
-            func_020f8ad8();
+            RequestHomeClockScene();
             break;
         case 4:
-            func_020f8a40();
+            RequestMainMenuScene();
             break;
         case 5:
-            func_020f94a4(7, 1, data_ov012_0215a7a0);
+            RequestKeyboardScene(7, 1, data_ov012_0215a7a0);
             break;
         case 6:
-            func_020f95d8();
+            RequestOpeningScene();
             break;
     }
     func_020058f0();

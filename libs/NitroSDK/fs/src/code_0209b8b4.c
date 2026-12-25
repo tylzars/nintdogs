@@ -100,10 +100,10 @@ void func_0209ba74(struct Unk0209ba74 *a0) {
             }
             v6 = v3->mUnk_00;
             if (v6 == 4) {
-                func_020f8470();
+                RequestDogColorSelectScene();
                 return;
             }
-            func_020f858c(v6);
+            RequestShopScene(v6);
             return;
         case 3:
             if (data_02159e64->mUnk_a4 == 0) {
@@ -119,7 +119,7 @@ void func_0209ba74(struct Unk0209ba74 *a0) {
                 case 2:
                     func_020ceef8(a0->mUnk_04 * v8 + a0->mUnk_08);
                     func_020cf19c(&b4, (s16) -a0->mUnk_04);
-                    func_020f858c(v3->mUnk_00);
+                    RequestShopScene(v3->mUnk_00);
                     return;
                 case 4:
                     func_020ceef8(a0->mUnk_08 - a0->mUnk_04 * v8);
@@ -138,7 +138,7 @@ void func_0209ba74(struct Unk0209ba74 *a0) {
                 default:
                     func_020ceef8(a0->mUnk_08 - a0->mUnk_04 * v8);
                     func_020cf19c(&b4, (s16) a0->mUnk_04);
-                    func_020f858c(v3->mUnk_00);
+                    RequestShopScene(v3->mUnk_00);
                     return;
             }
             break;

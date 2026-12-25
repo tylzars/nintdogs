@@ -7,9 +7,9 @@ struct Unk020ecc60;
 struct Unk020f4f70;
 struct SceneHandlers;
 
-extern struct SceneHandlers data_02144eb0;
+extern struct SceneHandlers gScriptScene;
 
-void func_020f9bd4(s32 a0);
-void func_020f9c6c(void);
-s32 func_020f9c7c(void);
-void func_020f9c9c(void);
+void SetScriptNextOpen(s32 open);
+void RequestTitleScene(void);
+BOOL Is2DItemScene(void);
+void ProcessDsTrickResult(void);

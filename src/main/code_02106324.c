@@ -229,8 +229,8 @@ void func_02106454(struct Unk02106454X *a0) {
         v26++;
         v27++;
     } while (v26 < 3);
-    func_020f9aec();
-    func_020f85c8();
+    ResetKeepButtons();
+    HideMoneyCounter();
     if (data_02159eb4->mMode != 0) {
         return;
     }

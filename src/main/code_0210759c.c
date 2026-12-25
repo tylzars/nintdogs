@@ -139,7 +139,7 @@ void func_021076a4(struct Unk021076a4 *a0) {
     v16 = 0;
     v17 = 0;
     do {
-        v18 = func_020f9b80((s16) v15);
+        v18 = GetDogName((s16) v15);
         if (v18 != 0) {
             if (func_02106e6c(v15) != 0) {
                 func_020f1ba4(v17, v10, v15 + 0xa, v15 + 3, v18);
@@ -178,8 +178,8 @@ void func_021076a4(struct Unk021076a4 *a0) {
     func_02102bc0(2, data_02146fb0, v25);
     v26 = v25 == 0;
     func_02102bc0(2, data_02146ff4, v26);
-    func_020f9aec();
-    func_020f85c8();
+    ResetKeepButtons();
+    HideMoneyCounter();
     v27 = data_02159eb4;
     v28 = v27->mMode;
     if (v28 != 0) {

@@ -4,46 +4,46 @@
 
 struct Unk0203b934_108;
 
-struct Unk020f8f04 {
-    /* 0 */ s32 mUnk_00[3];
+struct DsTrickList {
+    /* 0 */ s32 mTricks[3];
 };
 
-struct Unk020e6fb0 {
-    /* 0 */ s16 mUnk_00[5];
+struct DsJudge {
+    /* 0 */ s16 mRoundPoints[5];
 };
 
-struct Unk020e6fb0B {
+struct DsFreeTrick {
     /* 0 */ u16 mUnk_00;
     /* 2 */ u8 mUnk_02;
-    /* 3 */ u8 mUnk_03;
+    /* 3 */ u8 mValue;
 };
 
-struct Unk020e67e4 {
+struct DogShowModeWork {
     /* 00 */ u16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
+    /* 02 */ s16 mTimer;
+    /* 04 */ u16 mState;
+    /* 06 */ s16 mStateFrames;
+    /* 08 */ s16 mStartTimer;
     /* 0a */ u8 pad_0a[0x2];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ void (*mUnk_10)();
+    /* 0c */ s32 mDone;
+    /* 10 */ void (*mUpdateCallback)();
     /* 14 */ u8 pad_14[0x8];
-    /* 1c */ struct Unk020d9b88 *mUnk_1c;
-    /* 20 */ s16 mUnk_20;
-    /* 22 */ s16 mUnk_22;
+    /* 1c */ struct Unk020d9b88 *mRanking;
+    /* 20 */ s16 mRoundIndex;
+    /* 22 */ s16 mMatchCount;
     /* 24 */ u16 mUnk_24;
     /* 26 */ u16 mUnk_26;
-    /* 28 */ s16 mUnk_28;
-    /* 2a */ s16 mUnk_2a;
-    /* 2c */ s16 mUnk_2c;
+    /* 28 */ s16 mHoldFrames;
+    /* 2a */ s16 mMissCount;
+    /* 2c */ s16 mListCount;
     /* 2e */ u8 pad_2e[0x2];
-    /* 30 */ struct Unk020f8f04 mUnk_30;
-    /* 3c */ s16 mUnk_3c;
-    /* 3e */ s16 mUnk_3e;
-    /* 40 */ s16 mUnk_40;
-    /* 42 */ struct Unk020e6fb0 mUnk_42[3];
-    /* 60 */ s16 mUnk_60[3];
-    /* 66 */ struct Unk020e6fb0B mUnk_66[3];
+    /* 30 */ struct DsTrickList mTrickList;
+    /* 3c */ s16 mHoldFrameCount;
+    /* 3e */ s16 mHoldTrick;
+    /* 40 */ s16 mValueLimit;
+    /* 42 */ struct DsJudge mJudges[3];
+    /* 60 */ s16 mJudgePenalties[3];
+    /* 66 */ struct DsFreeTrick mFreeTricks[3];
 };
 struct Unk020d9b88;
 

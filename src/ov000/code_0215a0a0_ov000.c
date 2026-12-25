@@ -135,13 +135,13 @@ void func_ov000_0215a328(s32 a0) {
     switch (a0) {
         case 0:
         case 3:
-            func_020f858c(a0);
+            RequestShopScene(a0);
             break;
         case 1:
-            func_020f84f0();
+            RequestShopKind1Scene();
             break;
         case 2:
-            func_020f84bc();
+            RequestRecycleGroupScene();
             break;
     }
     func_020893f8(3);

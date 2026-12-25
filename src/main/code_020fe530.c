@@ -137,14 +137,14 @@ void func_020fee80(struct Unk020fec8c *a0) {
         v9++;
     } while (v9 < 7);
     v1->mUnk_0c = -1;
-    func_020f9aec();
-    func_020f9614(0);
+    ResetKeepButtons();
+    SetKeepTouchEnabled(0);
 }
 
 void func_020fee7c(void) {}
 
 void func_020fee58(struct Unk020fec8c *a0) {
-    func_020f9614(1);
+    SetKeepTouchEnabled(1);
     a0->mUnk_08 = 0;
     a0->mUnk_00 = 0;
 }
@@ -206,7 +206,7 @@ void func_020fec8c(struct Unk020fec8c *a0) {
             a0->mUnk_1c1a = v3;
             func_02102c14(2, (u16) (v5 + 0xe), 1);
             func_020f4df0();
-            func_020f9614(0);
+            SetKeepTouchEnabled(0);
             a0->mUnk_08 = 1;
             return;
         case 1:
@@ -216,7 +216,7 @@ void func_020fec8c(struct Unk020fec8c *a0) {
             }
             a0->mUnk_00 = 0;
             a0->mUnk_08 = -1;
-            func_020f8928(a0->mUnk_0c, -1);
+            RequestItemListScene(a0->mUnk_0c, -1);
             return;
         case 2:
             v6 = data_02159eb4;

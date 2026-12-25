@@ -120,15 +120,15 @@ void func_020a1e88(void) {
     func_02102c14(2, 5, 0);
     func_02102c14(2, 6, 0);
     func_02102c14(2, 7, 0);
-    func_020f9aec();
-    func_020f9614(0);
+    ResetKeepButtons();
+    SetKeepTouchEnabled(0);
     data_02159eb4->mLayers[0].mBgImage.mUnk_20 = 3;
 }
 
 void func_020a1e84(void) {}
 
 void func_020a1e54(struct Unk020a1a3c *a0) {
-    func_020f9614(1);
+    SetKeepTouchEnabled(1);
     a0->mUnk_04 = 0;
     a0->mUnk_0c = 0;
     a0->mUnk_1cf4.mUnk_00 = -1;
@@ -154,10 +154,10 @@ void func_020a1a3c(struct Unk020a1a3c *a0) {
                 v3 = 0;
             }
             if (v3 != 0) {
-                func_020f9614(0);
+                SetKeepTouchEnabled(0);
                 return;
             }
-            func_020f9614(1);
+            SetKeepTouchEnabled(1);
             v5 = data_02159eb4;
             if (v5->mKeepPress == 1) {
                 a0->mUnk_10 = 6;
@@ -215,7 +215,7 @@ void func_020a1a3c(struct Unk020a1a3c *a0) {
                 return;
             }
             a0->mUnk_10 = 4;
-            func_020f9614(0);
+            SetKeepTouchEnabled(0);
             func_0208ff8c(0x22);
             a0->mUnk_1c18 = v6;
             a0->mUnk_1c1a = v7;
@@ -244,7 +244,7 @@ void func_020a1a3c(struct Unk020a1a3c *a0) {
                 *v2 = -1;
                 return;
             }
-            func_020f8450();
+            RequestDogHotelSelectScene();
             func_020d2c38();
             return;
         case 6:

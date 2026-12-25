@@ -191,7 +191,7 @@ void func_020ef4fc(struct Unk020efe44 *a0) {
         v8++;
     } while (v7 < 5);
     func_02102608(2, 2);
-    func_020f860c();
+    ShowMoneyCounter();
     func_02102bc0(2, data_02144888, 0);
     func_02107ebc(&v1->mUnk_04, 2, 1, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
     func_02107ebc(&v1->mUnk_40, 2, 3, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
@@ -222,7 +222,7 @@ void func_020ef498(void) {
     func_02107c74(&v2->mUnk_7c);
     func_02107c74(&v2->mUnk_b8);
     func_02107c74(&v2->mUnk_f4);
-    func_020f9614(1);
+    SetKeepTouchEnabled(1);
 }
 
 static inline s16 func_020ef118_inline2(s32 a0) {
@@ -251,7 +251,7 @@ void func_020ef118(struct Unk020efe44 *a0) {
                         func_02102bc0(2, data_02144878, 1);
                         func_020f4e00();
                         func_020ef118_inline(v1, &v1->mUnk_04);
-                        func_020f9614(0);
+                        SetKeepTouchEnabled(0);
                     }
                     break;
                 case 3:
@@ -259,7 +259,7 @@ void func_020ef118(struct Unk020efe44 *a0) {
                         func_02102bc0(2, data_02144880, 1);
                         func_020f4e00();
                         func_020ef118_inline(v1, &v1->mUnk_40);
-                        func_020f9614(0);
+                        SetKeepTouchEnabled(0);
                     }
                     break;
                 case 2:
@@ -267,7 +267,7 @@ void func_020ef118(struct Unk020efe44 *a0) {
                         func_02102bc0(2, data_02144884, 1);
                         func_020f4e00();
                         func_020ef118_inline(v1, &v1->mUnk_7c);
-                        func_020f9614(0);
+                        SetKeepTouchEnabled(0);
                     }
                     break;
                 case 0:
@@ -275,7 +275,7 @@ void func_020ef118(struct Unk020efe44 *a0) {
                         func_02102bc0(2, data_0214487c, 1);
                         func_020f4e00();
                         func_020ef118_inline(v1, &v1->mUnk_b8);
-                        func_020f9614(0);
+                        SetKeepTouchEnabled(0);
                     }
                     break;
                 case 4:
@@ -283,7 +283,7 @@ void func_020ef118(struct Unk020efe44 *a0) {
                         func_02102bc0(2, data_02144874, 1);
                         func_020f4e00();
                         func_020ef118_inline(v1, &v1->mUnk_f4);
-                        func_020f9614(0);
+                        SetKeepTouchEnabled(0);
                     }
                     break;
             }

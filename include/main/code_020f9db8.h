@@ -4,28 +4,28 @@
 #include "main/code_020ec1ec.h"
 
 struct Unk020f4f70;
-void func_020fa340(void);
+void ClearScriptText(void);
 void func_020fa2b0(s32 a0);
-void func_020f9f54(struct Unk020f4f70 *a0);
-void func_020f9f34(struct Unk020f4f70 *a0);
-void func_020f9f30(void);
-void func_020f9e90(struct Unk020f4f70 *a0);
-void func_020f9e8c(void);
-void func_020f9e88(void);
-void func_020f9e70(struct Unk020f4f70 *a0);
-void func_020f9e24(struct Unk020f4f70 *a0);
-void func_020f9e18(struct Unk020f4f70 *a0);
-void func_020f9db8(struct Unk020f4f70 *a0);
+void InitScriptScene(struct Unk020f4f70 *state);
+void UpdateScriptScene(struct Unk020f4f70 *script);
+void NopSetupScriptSceneMain(void);
+void UpdateScriptSceneMain(struct Unk020f4f70 *script);
+void NopScriptSceneBeforeTransfer(void);
+void NopScriptSceneAfterTransfer(void);
+void SetupScriptSceneEnter(struct Unk020f4f70 *script);
+void UpdateScriptSceneEnter(struct Unk020f4f70 *script);
+void SetupScriptSceneLeave(struct Unk020f4f70 *script);
+void UpdateScriptSceneLeave(struct Unk020f4f70 *script);
 
-void func_020fa374(struct Unk020f4f70 *a0);
+void UpdateDsScript(struct Unk020f4f70 *script);
 
 struct Unk02144f7cB;
 
-extern u16 data_02144ea4[6];
+extern u16 gScriptSlideObjectIds[6];
 
-void func_020faa90(s32 a0);
-s32 func_020faabc(void);
-void func_020faae0(struct Unk020f4f70 *a0);
-void func_020fac74(struct Unk020f4f70 *a0);
-s32 func_020fad20(void);
-s32 func_020fad44(void);
+void SetDsListCount(s32 count);
+s32 GetDsListIndex(void);
+void UpdateDcScript(struct Unk020f4f70 *script);
+void InitScriptSlide(struct Unk020f4f70 *script);
+s32 GetDsLastRoundKind(void);
+s32 GetDsRoundKind(void);

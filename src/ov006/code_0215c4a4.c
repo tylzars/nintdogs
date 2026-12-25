@@ -1265,28 +1265,28 @@ void func_ov006_0215d188(struct DogObject *a0) {
                     v47 = *v46;
                     v47->mUnk_2c = v47->mUnk_2c + 1;
                     if (v47->mUnk_2c >= 5) {
-                        func_020f91a8(3);
+                        SetAgPointBg(3);
                     } else {
-                        func_020f91a8(2);
+                        SetAgPointBg(2);
                     }
                 } else {
                     v48 = &gDogManager;
                     (*v48)->mUnk_2e = 2;
                     (*v48)->mUnk_2c = 0;
-                    func_020f91a8(1);
+                    SetAgPointBg(1);
                 }
                 break;
             case 2:
                 v49 = &gDogManager;
                 (*v49)->mUnk_2e = 2;
                 (*v49)->mUnk_2c = 0;
-                func_020f91a8(1);
+                SetAgPointBg(1);
                 break;
             case 4:
                 v50 = &gDogManager;
                 (*v50)->mUnk_2e = 9;
                 (*v50)->mUnk_2c = 0;
-                func_020f91a8(1);
+                SetAgPointBg(1);
                 break;
         }
     }
@@ -1617,25 +1617,25 @@ void func_ov006_0215c720(struct DogObject *a0) {
                     v33 = gDogManager;
                     v33->mUnk_2c = v33->mUnk_2c + 1;
                     if (v33->mUnk_2c >= 5) {
-                        func_020f91a8(3);
+                        SetAgPointBg(3);
                     } else {
-                        func_020f91a8(2);
+                        SetAgPointBg(2);
                     }
                 } else {
                     gDogManager->mUnk_2e = 4;
                     gDogManager->mUnk_2c = 0;
-                    func_020f91a8(1);
+                    SetAgPointBg(1);
                 }
                 break;
             case 2:
                 gDogManager->mUnk_2e = 4;
                 gDogManager->mUnk_2c = 0;
-                func_020f91a8(1);
+                SetAgPointBg(1);
                 break;
             case 4:
                 gDogManager->mUnk_2e = 9;
                 gDogManager->mUnk_2c = 0;
-                func_020f91a8(1);
+                SetAgPointBg(1);
                 break;
         }
     }

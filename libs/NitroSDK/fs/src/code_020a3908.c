@@ -181,7 +181,7 @@ void func_020a42e4(struct Unk020a3e2c *a0) {
         a0->mUnk_94 = v20;
     }
     func_020d2c64(2, 0xf6f, v20, func_020a4704, 1);
-    func_020f9614(0);
+    SetKeepTouchEnabled(0);
 }
 
 struct SceneHandlers data_0213e4f4 = {0,
@@ -201,7 +201,7 @@ struct SceneHandlers data_0213e4f4 = {0,
 void func_020a42e0(void) {}
 
 void func_020a42c0(struct Unk020a3e2c *a0) {
-    func_020f9614(1);
+    SetKeepTouchEnabled(1);
     a0->mUnk_90 = 0;
 }
 
@@ -257,7 +257,7 @@ void func_020a3e2c(struct Unk020a3e2c *a0) {
                 func_02102df4(2, (u16) (v6 + 0x16), 2, 2);
                 func_02102df4(2, (u16) (u32) (v6 + 0xf), 2, 2);
                 func_0208ff8c(2);
-                func_020f9614(0);
+                SetKeepTouchEnabled(0);
                 a0->mUnk_94 = 1;
                 return;
             }
@@ -288,7 +288,7 @@ void func_020a3e2c(struct Unk020a3e2c *a0) {
             if (data_02159eb4->mKeepPressDone != 1) {
                 return;
             }
-            func_020f888c(*v2);
+            RequestDogInfoScene(*v2);
             return;
         case 4:
             v8 = data_02159e64->mUnk_9a;
@@ -300,7 +300,7 @@ void func_020a3e2c(struct Unk020a3e2c *a0) {
                     a0->mUnk_94 = 5;
                     return;
                 case 1:
-                    func_020f9614(1);
+                    SetKeepTouchEnabled(1);
                     a0->mUnk_94 = 0;
                     return;
             }
@@ -309,7 +309,7 @@ void func_020a3e2c(struct Unk020a3e2c *a0) {
             if (data_02159e64->mUnk_a4 == 0) {
                 return;
             }
-            func_020f9614(1);
+            SetKeepTouchEnabled(1);
             v9 = func_0209fe74(&a0->mUnk_00, a0->mUnk_8c);
             func_020240d0(func_01ffdb08((s16) a0->mUnk_1d10[0]), a0->mUnk_68[v9]);
             if (v9 < a0->mUnk_88 - 1) {
@@ -329,7 +329,7 @@ void func_020a3e2c(struct Unk020a3e2c *a0) {
             if (data_02159eb4->mKeepPressDone != 1) {
                 return;
             }
-            func_020f888c(*v2);
+            RequestDogInfoScene(*v2);
             return;
         default:
             return;

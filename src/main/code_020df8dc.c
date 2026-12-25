@@ -423,7 +423,7 @@ void func_020dfb3c(struct Unk0203b934_108 *a0) {
                     return;
                 }
                 a0->mUnk_2a = 0;
-                func_020f8a18();
+                ResetMainMenuSelection();
                 return;
             }
             func_020dfbf0(a0);

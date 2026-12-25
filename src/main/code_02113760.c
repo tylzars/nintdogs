@@ -331,7 +331,7 @@ void func_02113840(struct ItemObject *a0) {
     v1 = a0->mStatus.mState;
     switch (v1) {
         case 2:
-            if (func_020f9c7c() == 0) {
+            if (Is2DItemScene() == 0) {
                 return;
             }
             v2 = a0->mWork;

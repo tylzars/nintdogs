@@ -66,7 +66,7 @@ struct SceneHandlers data_0213dfb0 = {0,
 void func_0209f9bc(void) {}
 
 void func_0209f998(struct Unk0209f75c *a0) {
-    func_020f9614(1);
+    SetKeepTouchEnabled(1);
     a0->mUnk_00 = 0;
     a0->mUnk_04 = 0;
 }
@@ -148,7 +148,7 @@ void func_0209f75c(struct Unk0209f75c *a0) {
             a0->mUnk_04 = 1;
             func_02102c14(2, a0->mUnk_0c, 1);
             func_0208ff8c(0x17);
-            func_020f9614(0);
+            SetKeepTouchEnabled(0);
             return;
         case 1:
             a0->mUnk_00 = a0->mUnk_00 + 1;
@@ -157,7 +157,7 @@ void func_0209f75c(struct Unk0209f75c *a0) {
             }
             a0->mUnk_00 = 0;
             a0->mUnk_04 = 0;
-            func_020f8540(a0->mUnk_08);
+            RequestRecycleShopScene(a0->mUnk_08);
             return;
         case 2:
             if (data_02159eb4->mKeepPressDone != 1) {

@@ -314,7 +314,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
             a0->mUnk_118 = 0x12;
             a0->mUnk_30 = 0;
             func_020f335c(2);
-            func_020f9614(0);
+            SetKeepTouchEnabled(0);
             func_020d2c64(2, 0xc4e, 2, func_020ec610, 0);
             return;
         case 0x12:
@@ -334,7 +334,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
             a0->mUnk_118 = 0x13;
             a0->mUnk_30 = 0;
             func_020f335c(0);
-            func_020f9614(1);
+            SetKeepTouchEnabled(1);
             return;
         case 0x13:
             if (data_02159e64->mUnk_a4 == 0) {

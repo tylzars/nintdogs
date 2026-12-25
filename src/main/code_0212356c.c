@@ -81,7 +81,7 @@ void func_0212375c(struct Unk0212375c *a0) {
             }
             break;
         case 1:
-            func_020f9614(1);
+            SetKeepTouchEnabled(1);
             v6 = data_02159eb4;
             if (v6->mKeepPress == 1) {
                 a0->mUnk_04 = 3;
@@ -100,7 +100,7 @@ void func_0212375c(struct Unk0212375c *a0) {
                             func_02107e14(&a0->mUnk_50, v7, v8);
                             a0->mUnk_0c = v3;
                             a0->mUnk_04 = 2;
-                            func_020f9614(0);
+                            SetKeepTouchEnabled(0);
                             func_0208ff8c(2);
                         }
                     }
@@ -185,12 +185,12 @@ void func_0212375c(struct Unk0212375c *a0) {
                 a0->mUnk_b8 = 0;
             }
             if (a0->mUnk_b8 != 0) {
-                func_020f9614(1);
+                SetKeepTouchEnabled(1);
             }
             if (data_02159eb4->mKeepPressDone == 1) {
                 a0->mUnk_04 = 8;
                 func_020f9800();
-                func_020f9614(0);
+                SetKeepTouchEnabled(0);
                 func_0208ff8c(0x3a);
             }
             break;

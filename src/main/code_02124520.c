@@ -100,7 +100,7 @@ void func_02124520(struct Unk0212375c *a0) {
     func_021247cc(a0);
     func_020f97b8();
     func_020f9874();
-    func_020f9614(0);
+    SetKeepTouchEnabled(0);
     NNS_FndRecordStateForFrmHeap(func_020ff0ac(), 0x4e464948);
     func_0208ff8c(0x38);
 }

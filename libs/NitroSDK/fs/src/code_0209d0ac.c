@@ -394,9 +394,9 @@ void func_0209e17c(struct Unk0209dc90W *a0) {
             } while (v42 < 5);
             break;
     }
-    func_020f9aec();
-    func_020f860c();
-    func_020f9614(0);
+    ResetKeepButtons();
+    ShowMoneyCounter();
+    SetKeepTouchEnabled(0);
     if (v2->mUnk_00 == 1) {
         v51 = data_02159eb4;
         if (v51->mPrevScene == 0) {
@@ -500,7 +500,7 @@ void func_0209dc90(struct Unk0209dc90W *a0) {
             func_02102c14(2, a0->mUnk_93c, 1);
             a0->mUnk_1c18 = v5;
             a0->mUnk_1c1a = v4;
-            func_020f9614(0);
+            SetKeepTouchEnabled(0);
             *(struct Unk0209dc90P *) &v2->mUnk_08 = *(struct Unk0209dc90P *) &a0->mUnk_68[v8];
             v2->mUnk_0c = a0->mUnk_00.mUnk_48;
             a0->mUnk_938 = 2;
@@ -518,17 +518,17 @@ void func_0209dc90(struct Unk0209dc90W *a0) {
                 case 0:
                 case 1:
                 case 2:
-                    func_020f8490(0);
+                    RequestShopDetailScene(0);
                     return;
                 case 3:
-                    func_020f8490(1);
+                    RequestShopDetailScene(1);
                     return;
                 case 4:
                     v14 = (u16) ((u32) ((u16) ((u32) OS_GetTick() * 0x10dcd + 1) * 3) >> 0x10);
                     for (v17 = 0; v17 < 3; v17++) {
                         a0->mUnk_1cea[v17] = (v14 + v17) % 3;
                     }
-                    func_020f8470();
+                    RequestDogColorSelectScene();
                     return;
             }
             break;
@@ -543,7 +543,7 @@ void func_0209dc90(struct Unk0209dc90W *a0) {
                     a0->mUnk_938 = -1;
                     return;
                 case 1:
-                    func_020f9aa8();
+                    ConsoleResetKeepButtons();
                     a0->mUnk_938 = 1;
                     return;
             }
@@ -555,10 +555,10 @@ void func_0209dc90(struct Unk0209dc90W *a0) {
             v18 = v2->mUnk_00;
             switch (v18) {
                 case 2:
-                    func_020f84bc();
+                    RequestRecycleGroupScene();
                     return;
                 case 4:
-                    func_020f8480();
+                    RequestKennelTopScene();
                     return;
                 default:
                     func_0208920c(0x1e);
@@ -575,7 +575,7 @@ void func_0209dc90(struct Unk0209dc90W *a0) {
             if (v19 != 0) {
                 return;
             }
-            func_020f9614(1);
+            SetKeepTouchEnabled(1);
             a0->mUnk_938 = 1;
             return;
         default:

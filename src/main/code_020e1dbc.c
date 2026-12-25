@@ -128,7 +128,7 @@ u16 *func_020e279c(s32 a0, s32 a1) {
 
     v1 = 0;
     if (a0 == 0x30002) {
-        v1 = func_0202816c(func_01ffdb08(func_020f87c0()))->mUnk_78;
+        v1 = func_0202816c(func_01ffdb08(GetPickedDogIndex()))->mUnk_78;
     }
     return v1;
 }
@@ -247,10 +247,10 @@ void func_020e2284(struct Unk0203b934_108 *a0) {
                 a0->mUnk_30 = 0;
                 return;
             }
-            if (func_020f87c0() < 0) {
+            if (GetPickedDogIndex() < 0) {
                 return;
             }
-            v2 = func_020e251c(func_020f87c0());
+            v2 = func_020e251c(GetPickedDogIndex());
             if (v2 != -1) {
                 v10 = &data_02144490[v2];
                 a0->mUnk_2a = 1;
@@ -259,7 +259,7 @@ void func_020e2284(struct Unk0203b934_108 *a0) {
                 a0->mUnk_2a = 2;
                 func_020d2c64(0, 0x44d, func_020e2080(data_02159e74->mUnk_04), func_020e279c, 0);
             }
-            func_020a5c0c(func_020f87c0());
+            func_020a5c0c(GetPickedDogIndex());
             return;
         case 1:
             if (data_02159e64->mUnk_a4 == 0) {
@@ -272,7 +272,7 @@ void func_020e2284(struct Unk0203b934_108 *a0) {
                 }
             }
             if (v3 > 1) {
-                func_020f87f4();
+                ResetDogSelection();
                 a0->mUnk_2a = 0;
                 func_020a5bf0();
                 return;
@@ -291,7 +291,7 @@ void func_020e2284(struct Unk0203b934_108 *a0) {
                 default:
                     return;
                 case 0:
-                    a0->mUnk_6c = func_020f87c0();
+                    a0->mUnk_6c = GetPickedDogIndex();
                     a0->mUnk_2e = 2;
                     a0->mUnk_30 = 0;
                     return;
@@ -303,7 +303,7 @@ void func_020e2284(struct Unk0203b934_108 *a0) {
                         }
                     }
                     if (v7 > 1) {
-                        func_020f87f4();
+                        ResetDogSelection();
                         a0->mUnk_2a = 0;
                         func_020a5bf0();
                         return;

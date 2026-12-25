@@ -135,14 +135,14 @@ void func_02105c24(struct Unk02106454X *a0) {
                 if (func_02107e14(&a0->mUnk_54, v1, v2) != 0) {
                     func_020f4da0();
                     func_02105c24_inline(a0, &a0->mUnk_54);
-                    func_020f9614(0);
+                    SetKeepTouchEnabled(0);
                 }
                 break;
             case 7:
                 if (func_02107e14(&a0->mUnk_18, v1, v2) != 0) {
                     func_020f4db0();
                     func_02105c24_inline(a0, &a0->mUnk_18);
-                    func_020f9614(0);
+                    SetKeepTouchEnabled(0);
                 }
                 break;
             case 1:
@@ -194,7 +194,7 @@ void func_02105c24(struct Unk02106454X *a0) {
                 if (v16 != 0 && func_02107e14(&a0->mUnk_180[0], v1, v2) != 0) {
                     func_020f4d80();
                     func_02105c24_inline(a0, &a0->mUnk_180[0]);
-                    func_020f9614(0);
+                    SetKeepTouchEnabled(0);
                 }
                 break;
             case 5:
@@ -213,7 +213,7 @@ void func_02105c24(struct Unk02106454X *a0) {
                 if (v27 != 0 && func_02107e14(&a0->mUnk_180[1], v1, v2) != 0) {
                     func_020f4d80();
                     func_02105c24_inline(a0, &a0->mUnk_180[1]);
-                    func_020f9614(0);
+                    SetKeepTouchEnabled(0);
                 }
                 break;
             case 6:
@@ -232,7 +232,7 @@ void func_02105c24(struct Unk02106454X *a0) {
                 if (v37 != 0 && func_02107e14(&a0->mUnk_180[2], v1, v2) != 0) {
                     func_020f4d80();
                     func_02105c24_inline(a0, &a0->mUnk_180[2]);
-                    func_020f9614(0);
+                    SetKeepTouchEnabled(0);
                 }
                 break;
         }

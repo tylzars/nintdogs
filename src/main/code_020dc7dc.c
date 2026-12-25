@@ -87,10 +87,10 @@ void func_020dece0(struct Unk0203b934_108 *a0, s32 a1, s32 a2) {
             data_02159e90 = a0->mUnk_26;
             return;
         case 0xc:
-            func_020f88f4();
+            RequestOptionTopScene();
             return;
         case 0xb:
-            func_020f888c(a2);
+            RequestDogInfoScene(a2);
             return;
         case 0x15:
             *(struct Unk020e85f4B *) &a0->mUnk_112 = *(struct Unk020e85f4B *) &a0->mUnk_10e;
@@ -882,53 +882,53 @@ struct ItemObject *func_020dcbf0(void *a0, s32 a1) {
             v1->mUnk_4c = func_020de630;
             if (data_02144478 != 0) {
                 v1->mUnk_26 = 1;
-                func_020f9c6c();
+                RequestTitleScene();
             } else {
                 switch (data_02159e7c->mUnk_0c) {
                     case 12:
                         v4 = func_020ff59c(0, data_02159e7c->mUnk_18);
                         v1->mUnk_26 = 5;
-                        func_020f8928(v4->mCategory, data_02159e7c->mUnk_18);
+                        RequestItemListScene(v4->mCategory, data_02159e7c->mUnk_18);
                         break;
                     case 4:
                     case 5:
                         if (func_020d8e58() >= 0) {
                             v1->mUnk_26 = 2;
-                            func_020f8a7c();
+                            RequestHomeScene();
                         } else {
                             v4 = func_020ff59c(0, data_02159e7c->mUnk_18);
                             v1->mUnk_26 = 5;
-                            func_020f8928(v4->mCategory, data_02159e7c->mUnk_18);
+                            RequestItemListScene(v4->mCategory, data_02159e7c->mUnk_18);
                         }
                         break;
                     case 8:
                     case 9:
                         v1->mUnk_26 = 7;
                         reg_GX_POWCNT |= 0x8000;
-                        func_020f8a08();
-                        func_020f9aec();
+                        RequestMapScene();
+                        ResetKeepButtons();
                         break;
                     case 10:
                     case 11:
                         if (data_02159e7c->mUnk_12 != 0) {
                             v1->mUnk_26 = 2;
-                            func_020f8a7c();
+                            RequestHomeScene();
                         } else {
                             v1->mUnk_26 = 7;
                             reg_GX_POWCNT |= 0x8000;
-                            func_020f8a08();
-                            func_020f9aec();
+                            RequestMapScene();
+                            ResetKeepButtons();
                         }
                         break;
                     case 7:
                         if (func_020ced04() != 0) {
                             v1->mUnk_26 = 2;
-                            func_020f8a7c();
+                            RequestHomeScene();
                         } else {
                             v1->mUnk_26 = 7;
                             reg_GX_POWCNT |= 0x8000;
-                            func_020f8a08();
-                            func_020f9aec();
+                            RequestMapScene();
+                            ResetKeepButtons();
                         }
                         break;
                     case 0:
@@ -936,29 +936,29 @@ struct ItemObject *func_020dcbf0(void *a0, s32 a1) {
                     case 2:
                         if (func_020d8e58() >= 0) {
                             v1->mUnk_26 = 2;
-                            func_020f8a7c();
+                            RequestHomeScene();
                         } else {
                             v1->mUnk_26 = 8;
                             reg_GX_POWCNT |= 0x8000;
-                            func_020f89d4();
-                            func_020f9aec();
+                            RequestCompeSelectScene();
+                            ResetKeepButtons();
                         }
                         break;
                     case 3:
                     case 6:
                         if (func_020d8e58() >= 0) {
                             v1->mUnk_26 = 2;
-                            func_020f8a7c();
+                            RequestHomeScene();
                         } else {
                             v1->mUnk_26 = 4;
                             reg_GX_POWCNT |= 0x8000;
-                            func_020f8a40();
-                            func_020f9aec();
+                            RequestMainMenuScene();
+                            ResetKeepButtons();
                         }
                         break;
                     default:
                         v1->mUnk_26 = 2;
-                        func_020f8a7c();
+                        RequestHomeScene();
                         break;
                 }
             }

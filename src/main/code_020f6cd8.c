@@ -173,23 +173,23 @@ void *func_020f72ec(s32 a0) {
     s32 v2;
 
     v1 = &data_0215a008->mUnk_160;
-    v2 = func_020fad44();
+    v2 = GetDsRoundKind();
     switch (v2) {
         case 1:
             if (a0 == 0) {
-                return func_020f75b0((&v1->mUnk_04)[func_020faabc()]);
+                return func_020f75b0((&v1->mUnk_04)[GetDsListIndex()]);
             }
             if (a0 == 0xa) {
-                return (void *) func_020f8c70();
+                return (void *) GetDsTrickText();
             }
             return func_020f75b0((&data_0215a008->mUnk_160.mUnk_04)[a0]);
         case 2:
             if (a0 == 0xa) {
-                return (void *) func_020f8c70();
+                return (void *) GetDsTrickText();
             }
             return func_020f75b0(v1->mUnk_04);
         case 3:
-            return (void *) func_020f8c70();
+            return (void *) GetDsTrickText();
         case 4:
             return (u8 *) L"[\x30a4\x30f3\x30bf\x30fc\x30d0\x30eb]";
         case 0:
@@ -294,7 +294,7 @@ void *func_020f6d34(s32 a0, s32 a1) {
                                  ((struct Unk020c69a0Z *) data_02131354)[func_020d5df4(a1, v2)->mUnk_02].mUnk_08, 1);
         case 0x30002:
             if (a1 == 0) {
-                return func_020f9b80(data_02159e7c->mUnk_0e);
+                return GetDogName(data_02159e7c->mUnk_0e);
             }
             if (data_02159e74->mUnk_34->mUnk_06 != 0 && a1 == 1) {
                 v2 = 1;

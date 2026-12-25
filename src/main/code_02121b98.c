@@ -36,7 +36,7 @@ void func_02121b98(struct Unk02121e38Z *a0) {
     v1 = a0->mUnk_00;
     switch (v1) {
         case 0:
-            func_020f9614(1);
+            SetKeepTouchEnabled(1);
             v2 = data_02159eb4;
             if (v2->mKeepPress == 1) {
                 a0->mUnk_04 = 2;
@@ -56,14 +56,14 @@ void func_02121b98(struct Unk02121e38Z *a0) {
                 func_02107e14(&a0->mUnk_0c, (s16) v4, (s16) v3);
                 a0->mUnk_48 = 0;
                 a0->mUnk_04 = 1;
-                func_020f9614(0);
+                SetKeepTouchEnabled(0);
                 func_0208ff8c(0x2a);
             } else if (v5 == 1) {
                 func_02107ebc(&a0->mUnk_0c, 2, 1, 1, 0, 1, 0, 0, 0, 0xa, 0xa);
                 func_02107e14(&a0->mUnk_0c, (s16) v4, (s16) v3);
                 a0->mUnk_48 = 1;
                 a0->mUnk_04 = 1;
-                func_020f9614(0);
+                SetKeepTouchEnabled(0);
                 func_0208ff8c(0x2a);
             }
             return;
@@ -92,10 +92,10 @@ void func_02121b98(struct Unk02121e38Z *a0) {
                 default:
                     return;
                 case 0:
-                    func_020f8424(v7[1]);
+                    RequestTrickListScene(v7[1]);
                     return;
                 case 1:
-                    func_020f8860(v7[1]);
+                    RequestDogReportScene(v7[1]);
                     return;
             }
             break;

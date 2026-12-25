@@ -372,7 +372,7 @@ void func_020e2ba4(struct Unk020e2ba4 *a0) {
         default:
             return;
         case 0x600:
-            if (func_020f93d0() == 0) {
+            if (IsDcScriptResultCue() == 0) {
                 return;
             }
             a0->mUnk_04 = 0x601;
@@ -400,7 +400,7 @@ void func_020e2ba4(struct Unk020e2ba4 *a0) {
                 SPLManager_CreateEmitter(v4, 6, &b0);
                 SPLManager_CreateEmitter(v4, 7, &b0);
             }
-            func_020f9294((s16) (data_02159e74->mUnk_34->mUnk_04 - 1));
+            OpenDcEndWindow((s16) (data_02159e74->mUnk_34->mUnk_04 - 1));
             v6 = 7;
             v7 = data_02159e74->mUnk_34->mUnk_04;
             if (v7 >= 1 && v7 <= 3) {
@@ -409,7 +409,7 @@ void func_020e2ba4(struct Unk020e2ba4 *a0) {
             func_0208d438(v6, 0x7f);
             return;
         case 0x602:
-            if (func_020f875c() != 0) {
+            if (IsScriptTextDone() != 0) {
                 a0->mUnk_04 = 1;
                 a0->mUnk_0c = 1;
             }
@@ -441,17 +441,17 @@ void func_020e2a94(struct Unk0203b934_108 *a0) {
             func_020dec84(a0);
             return;
         case 1:
-            if (func_020f875c() == 0) {
+            if (IsScriptTextDone() == 0) {
                 return;
             }
-            v2 = func_020f86dc();
+            v2 = GetScriptLine();
             switch (v2) {
                 case 1:
                     v3 = data_02159e94;
                     v3->mUnk_20 = v3->mUnk_20 | 2;
                     func_020decd0(a0, 4);
                     func_020dec04(a0, 0);
-                    func_020f8720();
+                    CloseScriptScene();
                     func_0208df28(0x4c);
                     return;
                 case 2:
@@ -461,7 +461,7 @@ void func_020e2a94(struct Unk0203b934_108 *a0) {
             }
             return;
         case 4:
-            if (func_020f8700() == 0) {
+            if (IsIdleScene() == 0) {
                 return;
             }
             func_020dedf8(a0);

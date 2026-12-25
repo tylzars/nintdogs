@@ -349,7 +349,7 @@ void func_020e5300(struct Unk0203b934_108 *a0) {
                         v5->mUnk_20 = v5->mUnk_20 & ~1;
                         return;
                     }
-                    v3 = func_020f8674();
+                    v3 = GetShowerModeChoice();
                     v4 = -1;
                     if (v3 != 1) {
                         if (v3 == 2) {

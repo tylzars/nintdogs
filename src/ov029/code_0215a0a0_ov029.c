@@ -101,7 +101,7 @@ void func_ov029_0215a2c4(void) {
     func_ov029_0215a388(v1, 3);
     func_020042d8(v2);
     func_020d44f4();
-    func_020f958c();
+    RequestLiveTestScene();
     func_020058f0();
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
 }

@@ -115,19 +115,19 @@ void func_020e6568(struct Unk020d9b88 *a0, s32 a1) {
     } while (v8 < 4);
 }
 
-static inline void func_020e6438_inline(struct Unk020e6fb0B *a0) {
+static inline void func_020e6438_inline(struct DsFreeTrick *a0) {
     s16 v1;
 
     for (v1 = 0; v1 < 3; v1++) {
         a0->mUnk_00 = 0;
         a0->mUnk_02 = 0;
-        a0->mUnk_03 = 0;
+        a0->mValue = 0;
         a0++;
     }
 }
 
 void *func_020e6438(void *a0, s32 a1, struct Unk020d9b88 *a2) {
-    struct Unk020e67e4 *v1;
+    struct DogShowModeWork *v1;
     struct Unk020d9b88 *v2;
     s16 v3;
     s16 v4;
@@ -136,34 +136,34 @@ void *func_020e6438(void *a0, s32 a1, struct Unk020d9b88 *a2) {
     v1 = (func_020038a8(a0, 0x74));
     func_020dc008(v1);
     v1->mUnk_00 = 6;
-    v1->mUnk_10 = func_020e67e4;
-    v1->mUnk_02 = 0;
-    v1->mUnk_08 = 0xb4;
-    v1->mUnk_1c = a2;
-    v2 = v1->mUnk_1c;
+    v1->mUpdateCallback = func_020e67e4;
+    v1->mTimer = 0;
+    v1->mStartTimer = 0xb4;
+    v1->mRanking = a2;
+    v2 = v1->mRanking;
     if (v2 != 0) {
         func_020e6568(v2, a1);
     }
-    v1->mUnk_20 = 0;
-    v1->mUnk_22 = 0;
+    v1->mRoundIndex = 0;
+    v1->mMatchCount = 0;
     v1->mUnk_24 = 0;
     v1->mUnk_26 = 0;
-    v1->mUnk_28 = 0;
-    v1->mUnk_2a = 0;
-    v1->mUnk_2c = 0;
+    v1->mHoldFrames = 0;
+    v1->mMissCount = 0;
+    v1->mListCount = 0;
     for (v3 = 0; v3 < 3; v3++) {
-        v1->mUnk_30.mUnk_00[v3] = 0;
+        v1->mTrickList.mTricks[v3] = 0;
     }
-    v1->mUnk_3c = 0;
-    v1->mUnk_3e = 0;
-    v1->mUnk_40 = 0;
+    v1->mHoldFrameCount = 0;
+    v1->mHoldTrick = 0;
+    v1->mValueLimit = 0;
     for (v4 = 0; v4 < 3; v4++) {
         for (v8 = 0; v8 < 5; v8++) {
-            v1->mUnk_42[v4].mUnk_00[v8] = 0xc8;
-            v1->mUnk_60[v4] = 0;
+            v1->mJudges[v4].mRoundPoints[v8] = 0xc8;
+            v1->mJudgePenalties[v4] = 0;
         }
     }
-    func_020e6438_inline(v1->mUnk_66);
+    func_020e6438_inline(v1->mFreeTricks);
     return v1;
 }
 
@@ -176,7 +176,7 @@ void func_020e63d4(void) {
     if (v1 >= 0) {
         func_0208e084(v1, 0x7f, 0);
     }
-    func_020f91d0();
+    OpenAgPoint();
     data_02159e94->mUnk_68 = 0;
 }
 

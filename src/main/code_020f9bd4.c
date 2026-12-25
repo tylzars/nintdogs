@@ -45,63 +45,63 @@
 #include "main/code_02103658.h"
 #include "screen_data_unpack.h"
 
-void func_020f9c9c(void) {
-    struct Console *v1;
-    struct Unk020f4f70 *v2;
-    struct Unk020f8c2c *v3;
-    s32 v4;
-    s32 v5;
+void ProcessDsTrickResult(void) {
+    struct Console *manager;
+    struct Unk020f4f70 *script;
+    struct Unk020f8c2c *request;
+    s32 text;
+    s32 kind;
 
-    v1 = data_02159eb4;
-    v2 = GetScriptSceneWork(v1);
-    v3 = &v2->mUnk_254;
-    if (v2->mUnk_240 == 0) {
+    manager = data_02159eb4;
+    script = GetScriptSceneWork(manager);
+    request = &script->mUnk_254;
+    if (script->mUnk_240 == 0) {
         return;
     }
-    v4 = v3->mUnk_10;
-    v1->mUnk_11164 = v3->mUnk_0c;
-    data_02159eb4->mUnk_11168 = v4;
-    v5 = v3->mUnk_08;
-    switch (v5) {
+    text = request->mUnk_10;
+    manager->mUnk_11164 = request->mUnk_0c;
+    data_02159eb4->mUnk_11168 = text;
+    kind = request->mUnk_08;
+    switch (kind) {
         default:
             return;
         case 0:
-            func_020f877c(0x1b);
+            SetScriptLine(0x1b);
             data_02159eb4->mScriptData.mUnk_10 = 0xa;
             return;
         case 1:
-            func_020f877c(0x1f);
+            SetScriptLine(0x1f);
             data_02159eb4->mScriptData.mUnk_10 = 0xf;
             func_020f4b4c();
             return;
         case 2:
-            func_020f877c(0x25);
+            SetScriptLine(0x25);
             data_02159eb4->mScriptData.mUnk_10 = 0x14;
-            if ((u32) func_020f8c88() < 4) {
-                func_020f8b70(2);
+            if ((u32) GetDsTrickValue() < 4) {
+                SetDsPointBg(2);
                 return;
             }
-            func_020f8b70(3);
+            SetDsPointBg(3);
             return;
     }
 }
 
-s32 func_020f9c7c(void) {
+BOOL Is2DItemScene(void) {
     return data_02159eb4->mScene == 0xa;
 }
 
-void func_020f9c6c(void) {
+void RequestTitleScene(void) {
     func_020eea98(0x22);
 }
 
-void func_020f9bd4(s32 a0) {
-    s32 v1;
+void SetScriptNextOpen(s32 open) {
+    s32 scene;
 
-    v1 = data_02159eb4->mScene;
-    if (v1 != 2 && v1 != 0x25) {
+    scene = data_02159eb4->mScene;
+    if (scene != 2 && scene != 0x25) {
         return;
     }
-    if (a0 != 0) {
+    if (open != 0) {
         if (data_0215a008->mPanelId == 0xd) {
             return;
         }

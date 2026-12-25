@@ -326,7 +326,7 @@ void func_ov001_0215ae1c(struct Unk0207d42cB **a0, s32 a1) {
         0xc, 0, (data_ov001_0215c540->mUnk_c16c + data_ov001_0215c244[data_ov001_0215c540->mUnk_00][0])[0], 0xc000);
     NNS_GfdRegisterNewVramTransferTask(
         0xf, 0, (data_ov001_0215c540->mUnk_c1a4 + data_ov001_0215c244[data_ov001_0215c540->mUnk_00][0])[0], 0x100);
-    func_020f9aec();
+    ResetKeepButtons();
 }
 
 struct Unkov001_0215c540 *data_ov001_0215c540;

@@ -80,19 +80,19 @@ void func_020dc688(s32 a0) {
     switch (v7) {
         case 0:
         case 1:
-            func_020f931c(3, v8);
+            ShowDcPoints(3, v8);
             func_0208f08c(8, b0);
             break;
         case 2:
-            func_020f931c(2, v8);
+            ShowDcPoints(2, v8);
             func_0208f08c(9, v8);
             break;
         case 3:
-            func_020f931c(1, v8);
+            ShowDcPoints(1, v8);
             func_0208f08c(0xa, v8);
             break;
     }
-    func_020f877c(9);
+    SetScriptLine(9);
 }
 
 s32 func_020dc654(void) {

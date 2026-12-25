@@ -48,7 +48,7 @@ void func_020e4110(struct Unk0203b934_108 *a0) {
                     return;
                 }
                 a0->mUnk_2a = 0;
-                func_020f89b0();
+                ResetCompeSelection();
                 return;
             }
             if (data_02159eb4->mKeepPressDone == 1) {

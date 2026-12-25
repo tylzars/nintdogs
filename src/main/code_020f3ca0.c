@@ -323,7 +323,7 @@ void func_020f3ca0(struct KeepState *a0) {
         a0->mItemIconPending = 0;
         func_020f434c(a0);
         func_020f4084(data_02159eb4->mMoney);
-        func_020f85c8();
+        HideMoneyCounter();
         data_02159eb4->mKeep.mOtherButtonsHidden = 1;
         func_02108378(&a0->mSubBackSlide, 3, data_02144ce0, 0x17, -0x40, 0, 0x10);
         func_02108378(&a0->mMainBackSlide, 1, data_02144ce0, 0x17, -0x40, 0, 0x10);

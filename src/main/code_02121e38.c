@@ -262,5 +262,5 @@ void func_02121e38(struct Unk02121e38Z *a0) {
     } else {
         func_02102c14(2, 3, 0);
     }
-    func_020f9614(0);
+    SetKeepTouchEnabled(0);
 }

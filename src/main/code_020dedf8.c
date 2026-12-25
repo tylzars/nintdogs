@@ -63,12 +63,12 @@ void func_020dedf8(struct Unk0203b934_108 *a0) {
     switch (v2) {
         case 2:
             reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
-            func_020f8a7c();
+            RequestHomeScene();
             break;
         case 4:
             reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
-            func_020f8a40();
-            func_020f9aec();
+            RequestMainMenuScene();
+            ResetKeepButtons();
             break;
         case 9:
             reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
@@ -168,7 +168,7 @@ void func_020dedf8(struct Unk0203b934_108 *a0) {
                     func_020d2c64(2, 0xc54, 0, func_020ec610, 0);
                     break;
                 case 0x19:
-                    func_020f87e4();
+                    RequestWallpaperScene();
                     break;
                 case 0x13:
                 case 0x14:
@@ -197,28 +197,28 @@ void func_020dedf8(struct Unk0203b934_108 *a0) {
             }
             break;
         case 0x13:
-            func_020f94a4(8, 0, 0);
+            RequestKeyboardScene(8, 0, 0);
             break;
         case 7:
             reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
-            func_020f8a08();
-            func_020f9aec();
+            RequestMapScene();
+            ResetKeepButtons();
             break;
         case 8:
             reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
-            func_020f89d4();
-            func_020f9aec();
+            RequestCompeSelectScene();
+            ResetKeepButtons();
             break;
         case 5:
             reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
-            func_020f8ab8();
+            RequestItemGroupScene();
             v7 = data_02159e7c->mUnk_00;
             if (v7 == 0xa || v7 == 0xb || v7 == 0x12) {
-                func_020f83fc(2);
+                SetItemListMode(2);
             } else {
-                func_020f83fc(0);
+                SetItemListMode(0);
             }
-            func_020f9aec();
+            ResetKeepButtons();
             break;
         case 6:
             if (v1 == 2) {
@@ -256,18 +256,18 @@ void func_020dedf8(struct Unk0203b934_108 *a0) {
             }
             if (v9 != 0) {
                 reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
-                func_020f9aec();
-                func_020f8ad8();
+                ResetKeepButtons();
+                RequestHomeClockScene();
             } else {
                 reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
-                func_020f9aec();
-                func_020f8ac8();
+                ResetKeepButtons();
+                Request2DItemScene();
             }
             gItemManager->mUnk_24 = 0;
             break;
         case 3:
             reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
-            func_020f8794(2);
+            RequestScriptScene(2);
             break;
         case 0xb:
             reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
@@ -277,19 +277,19 @@ void func_020dedf8(struct Unk0203b934_108 *a0) {
             break;
         case 0xd:
             reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
-            func_020f88e4();
+            RequestOwnerInfoScene();
             break;
         case 0xe:
             reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
-            func_020f94a4(0xb, 1, func_020ce86c());
+            RequestKeyboardScene(0xb, 1, func_020ce86c());
             break;
         case 0xf:
             reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
-            func_020f94a4(0x1b, 1, func_020ce7cc());
+            RequestKeyboardScene(0x1b, 1, func_020ce7cc());
             break;
         case 0x15:
             reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
-            func_020f94a4(0xb, 0, 0);
+            RequestKeyboardScene(0xb, 0, 0);
             break;
         case 0x19:
             func_020d2c64(2, 0xc20, 0, func_020eac04, 0);
@@ -341,11 +341,11 @@ void func_020dedf8(struct Unk0203b934_108 *a0) {
             func_ov006_02162a30(1);
             break;
         case 0x23:
-            func_020f87e4();
+            RequestWallpaperScene();
             break;
         case 0x24:
-            func_020f8ab8();
-            func_020f83fc(1);
+            RequestItemGroupScene();
+            SetItemListMode(1);
             break;
     }
     if (func_02003a6c() != 0) {

@@ -231,7 +231,7 @@ void func_020f67d8(struct Unk020f66a4 *a0, struct Unk020cbf5c *a1) {
     switch (v1) {
         case 2:
         case 3:
-            func_020fa340();
+            ClearScriptText();
             break;
         case 4:
             v2 = a1->mUnk_12;
@@ -276,11 +276,11 @@ void func_020f67d8(struct Unk020f66a4 *a0, struct Unk020cbf5c *a1) {
     if (a1->mUnk_00 != 3) {
         return;
     }
-    if (func_020f9ba8() == 0) {
+    if (IsScriptNextPressed() == 0) {
         return;
     }
     a1->mUnk_44 = 1;
-    func_020f9bd4(0);
+    SetScriptNextOpen(0);
 }
 
 void func_020f66a4(struct Unk020f66a4 *a0) {

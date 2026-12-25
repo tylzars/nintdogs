@@ -41,7 +41,7 @@ void func_ov003_0216e728(struct DogObject *a0) {
     if (v1 != 1) {
         return;
     }
-    func_020f8690(v1);
+    SetScriptLineByTimeLeft(v1);
 }
 
 void func_ov003_0216e6b0(struct DogObject *a0) {
@@ -59,7 +59,7 @@ void func_ov003_0216e6b0(struct DogObject *a0) {
     if (v1 != 1) {
         return;
     }
-    func_020f8690(v1);
+    SetScriptLineByTimeLeft(v1);
 }
 
 void func_ov003_0216e638(struct DogObject *a0) {
@@ -77,7 +77,7 @@ void func_ov003_0216e638(struct DogObject *a0) {
     if (v1 != 1) {
         return;
     }
-    func_020f8690(v1);
+    SetScriptLineByTimeLeft(v1);
 }
 
 void func_ov003_0216e5c0(struct DogObject *a0) {
@@ -95,7 +95,7 @@ void func_ov003_0216e5c0(struct DogObject *a0) {
     if (v1 != 1) {
         return;
     }
-    func_020f8690(v1);
+    SetScriptLineByTimeLeft(v1);
 }
 
 void func_ov003_0216e548(struct DogObject *a0) {
@@ -113,7 +113,7 @@ void func_ov003_0216e548(struct DogObject *a0) {
     if (v1 != 1) {
         return;
     }
-    func_020f8690(v1);
+    SetScriptLineByTimeLeft(v1);
 }
 
 void func_ov003_0216e4d0(struct DogObject *a0) {
@@ -131,7 +131,7 @@ void func_ov003_0216e4d0(struct DogObject *a0) {
     if (v1 != 1) {
         return;
     }
-    func_020f8690(v1);
+    SetScriptLineByTimeLeft(v1);
 }
 
 void func_ov003_0216e488(struct DogObject *a0) {

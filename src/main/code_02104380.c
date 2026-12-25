@@ -86,7 +86,7 @@ void func_02104720(struct Unk02104720Z *a0) {
     func_020ed458(0x2c, "/ht_map_bg_01.NCLR", "/ht_map_bg_01.NCGR", "", "/ht_map_bg_01.NSCR");
     a0->mUnk_00 = 0;
     a0->mUnk_1cac = -1;
-    func_020f860c();
+    ShowMoneyCounter();
     func_02107ebc(&a0->mUnk_08, 2, 0, 1, 0, 3, 0, 2, 2, 0xa, 0xa);
     func_02107ebc(&a0->mUnk_44, 2, 1, 1, 1, 4, 0, 2, 2, 0xa, 0xa);
     func_02107ebc(&a0->mUnk_80, 2, 2, 1, 2, 5, 0, 2, 2, 0xa, 0xa);
@@ -133,7 +133,7 @@ void func_02104630(void) {
     func_02107c74(&v2->mUnk_08);
     func_02107c74(&v2->mUnk_44);
     func_02107c74(&v2->mUnk_80);
-    func_020f9614(1);
+    SetKeepTouchEnabled(1);
 }
 
 static inline void func_02104450_inline(struct Unk02104720Z *a0, struct TouchButton *a1) {
@@ -146,7 +146,7 @@ static inline void func_02104450_inline(struct Unk02104720Z *a0, struct TouchBut
     if (a1 != &a0->mUnk_80) {
         func_02107c68(&a0->mUnk_80);
     }
-    func_020f9614(0);
+    SetKeepTouchEnabled(0);
 }
 
 void func_02104450(struct Unk02104720Z *a0) {

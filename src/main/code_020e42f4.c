@@ -419,7 +419,7 @@ void func_020e42f4(struct Unk0203b934_108 *a0) {
                     return;
                 }
                 a0->mUnk_2a = 0;
-                func_020f89e4();
+                ResetMapSelection();
                 return;
             }
             if (a0->mUnk_100 != 0) {

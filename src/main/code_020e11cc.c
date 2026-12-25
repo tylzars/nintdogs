@@ -225,12 +225,12 @@ void func_020e16d8(struct Unk020e16d8Z *a0) {
             }
             return;
         case 0x300:
-            if (func_020f93fc() == 0) {
+            if (IsDcScriptCountCue() == 0) {
                 return;
             }
             a0->mUnk_04 = 0x301;
             a0->mUnk_06 = 0;
-            func_020f9468();
+            OpenDcCountNumber();
             func_0208df98(0x78);
             func_0208f1fc(0, 0x28, 0x78);
             return;
@@ -269,7 +269,7 @@ void func_020e16d8(struct Unk020e16d8Z *a0) {
             v7->mUnk_20 = v7->mUnk_20 & ~1;
             v8 = data_02159e94;
             v8->mUnk_20 = v8->mUnk_20 & ~2;
-            func_020f9428();
+            OpenDcCountTxt();
             func_0208df98(0x3c);
             func_0208f1fc(0, 0x6e, 0x78);
             func_0208fd08(0x64);
@@ -291,7 +291,7 @@ void func_020e16d8(struct Unk020e16d8Z *a0) {
             a0->mUnk_06 = 0;
             return;
         case 0x305:
-            if (func_020f8ae8() != 0) {
+            if (IsScriptEndCue() != 0) {
                 a0->mUnk_04 = 1;
                 a0->mUnk_0c = 1;
             }

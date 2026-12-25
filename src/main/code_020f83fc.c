@@ -49,175 +49,175 @@
 #include "screen_data_unpack.h"
 #include "main/code_020f7694.h"
 
-void func_020f8e28(s32 a0, s32 a1) {
-    struct Console *v1;
-    s32 v2;
-    struct Unk020f9f54 *v3;
-    struct Unk020f8f04B *v4;
+void StartDsHoldRound(s32 trick, s32 seconds) {
+    struct Console *manager;
+    s32 kind;
+    struct Unk020f9f54 *kindState;
+    struct Unk020f8f04B *roundParams;
 
     if (data_02159eb4->mMode == 6 && data_0215a008->mPanelId != 9) {
         func_020fb044(9);
     }
     data_02159eb4->mScriptData.mUnk_10 = 0xe;
     func_020fb044(9);
-    v1 = data_02159eb4;
-    if (v1->mScene == 2) {
-        v1->mScriptData.mUnk_00 = 2;
-        v2 = v1->mScriptData.mUnk_00;
-        v3 = &v1->mScriptData;
-        if (v2 != 4) {
-            v3->mUnk_04 = v2;
+    manager = data_02159eb4;
+    if (manager->mScene == 2) {
+        manager->mScriptData.mUnk_00 = 2;
+        kind = manager->mScriptData.mUnk_00;
+        kindState = &manager->mScriptData;
+        if (kind != 4) {
+            kindState->mUnk_04 = kind;
         }
     }
     func_020f4bfc();
-    v4 = &data_0215a008->mUnk_160;
-    v4->mUnk_04 = a0;
-    v4->mUnk_18 = a1;
-    v4->mUnk_1c = func_020ed5e4(0, 0, 0x1af6, 0);
-    v4->mUnk_20 = 1;
+    roundParams = &data_0215a008->mUnk_160;
+    roundParams->mUnk_04 = trick;
+    roundParams->mUnk_18 = seconds;
+    roundParams->mUnk_1c = func_020ed5e4(0, 0, 0x1af6, 0);
+    roundParams->mUnk_20 = TRUE;
 }
 
-void func_020f8d5c(void) {
-    struct Console *v1;
-    s32 v2;
-    struct Unk020f9f54 *v3;
-    struct Unk020f8f04B *v4;
+void StartDsFreeRound(void) {
+    struct Console *manager;
+    s32 kind;
+    struct Unk020f9f54 *kindState;
+    struct Unk020f8f04B *roundParams;
 
     if (data_02159eb4->mMode == 6 && data_0215a008->mPanelId != 9) {
         func_020fb044(9);
     }
     data_02159eb4->mScriptData.mUnk_10 = 0x13;
     func_020fb044(9);
-    v1 = data_02159eb4;
-    if (v1->mScene == 2) {
-        v1->mScriptData.mUnk_00 = 3;
-        v2 = v1->mScriptData.mUnk_00;
-        v3 = &v1->mScriptData;
-        if (v2 != 4) {
-            v3->mUnk_04 = v2;
+    manager = data_02159eb4;
+    if (manager->mScene == 2) {
+        manager->mScriptData.mUnk_00 = 3;
+        kind = manager->mScriptData.mUnk_00;
+        kindState = &manager->mScriptData;
+        if (kind != 4) {
+            kindState->mUnk_04 = kind;
         }
     }
     func_020f4bfc();
-    v4 = &data_0215a008->mUnk_160;
-    v4->mUnk_1c = func_020ed5e4(0, 0, 0x1af7, 0);
-    v4->mUnk_20 = 1;
+    roundParams = &data_0215a008->mUnk_160;
+    roundParams->mUnk_1c = func_020ed5e4(0, 0, 0x1af7, 0);
+    roundParams->mUnk_20 = TRUE;
 }
 
-static inline s16 func_020f8ca0_inline(struct Unk020f6d34 *a0) {
-    if (a0) {
-        return a0->mUnk_12;
+static inline s16 GetFirstJudgeTotal(struct Unk020f6d34 *result) {
+    if (result) {
+        return result->mUnk_12;
     }
     return 0;
 }
 
-static inline s16 func_020f8ca0_inline2(struct Unk020f6d34 *a0) {
-    if (a0) {
-        return a0->mUnk_14;
+static inline s16 GetSecondJudgeTotal(struct Unk020f6d34 *result) {
+    if (result) {
+        return result->mUnk_14;
     }
     return 0;
 }
 
-static inline s16 func_020f8ca0_inline3(struct Unk020f6d34 *a0) {
-    if (a0) {
-        return a0->mUnk_16;
+static inline s16 GetThirdJudgeTotal(struct Unk020f6d34 *result) {
+    if (result) {
+        return result->mUnk_16;
     }
     return 0;
 }
 
-static inline s16 func_020f8ca0_inline4(struct Unk020f6d34 *a0) {
-    if (a0) {
-        return a0->mUnk_10;
+static inline s16 GetJudgeAverage(struct Unk020f6d34 *result) {
+    if (result) {
+        return result->mUnk_10;
     }
     return 0;
 }
 
-void func_020f8ca0(void) {
-    struct Unk020f8ca0 *v8;
-    struct PanelState *v7;
-    s32 v6;
-    u32 v5;
-    u32 v4;
-    u32 v3;
-    struct Unk020f6d34 *v1;
+void OpenDsJudge(void) {
+    struct Unk020f8ca0 *scores;
+    struct PanelState *windows;
+    s32 overall;
+    u32 thirdScore;
+    u32 secondScore;
+    u32 firstScore;
+    struct Unk020f6d34 *result;
 
-    v1 = data_02159e74->mUnk_34;
-    v3 = func_020f8ca0_inline(v1);
-    v4 = func_020f8ca0_inline2(v1);
-    v5 = func_020f8ca0_inline3(v1);
-    v6 = func_020f8ca0_inline4(v1);
+    result = data_02159e74->mUnk_34;
+    firstScore = GetFirstJudgeTotal(result);
+    secondScore = GetSecondJudgeTotal(result);
+    thirdScore = GetThirdJudgeTotal(result);
+    overall = GetJudgeAverage(result);
     if (data_02159eb4->mMode != 6) {
         return;
     }
-    v7 = data_0215a008;
-    v7->mUnk_184.mUnk_00 = v3 / 0xa;
-    v8 = &v7->mUnk_184;
-    v8->mUnk_04 = v4 / 0xa;
-    v8->mUnk_08 = v5 / 0xa;
-    v8->mUnk_0c = v6;
+    windows = data_0215a008;
+    windows->mUnk_184.mUnk_00 = firstScore / 0xa;
+    scores = &windows->mUnk_184;
+    scores->mUnk_04 = secondScore / 0xa;
+    scores->mUnk_08 = thirdScore / 0xa;
+    scores->mUnk_0c = overall;
     func_020fb044(0xa);
 }
 
-s32 func_020f8c88(void) {
+s32 GetDsTrickValue(void) {
     return data_02159eb4->mUnk_11164;
 }
 
-s32 func_020f8c70(void) {
+s32 GetDsTrickText(void) {
     return data_02159eb4->mUnk_11168;
 }
 
-void func_020f8c2c(s32 a0, s32 a1, s32 a2) {
-    struct Unk020f4f70 *v1;
-    struct Unk020f8c2c *v2;
+void RequestDsTrickResult(s32 kind, s32 value, s32 text) {
+    struct Unk020f4f70 *script;
+    struct Unk020f8c2c *request;
 
-    v1 = GetScriptSceneWork(data_02159eb4);
-    v2 = &v1->mUnk_254;
-    if (v1->mUnk_268.mUnk_00 != 0) {
+    script = GetScriptSceneWork(data_02159eb4);
+    request = &script->mUnk_254;
+    if (script->mUnk_268.mUnk_00 != 0) {
         return;
     }
-    v2->mUnk_00 = 1;
-    v2->mUnk_04 = 0x1e;
-    v2->mUnk_08 = a0;
-    v2->mUnk_0c = a1;
-    v2->mUnk_10 = a2;
+    request->mUnk_00 = TRUE;
+    request->mUnk_04 = 0x1e;
+    request->mUnk_08 = kind;
+    request->mUnk_0c = value;
+    request->mUnk_10 = text;
 }
 
-void func_020f8c04(void) {
-    struct Unk020f4f70 *v1;
-    struct Unk020fa374 *v2;
+void RequestDsRoundDone(void) {
+    struct Unk020f4f70 *script;
+    struct Unk020fa374 *request;
 
-    v1 = GetScriptSceneWork(data_02159eb4);
-    v2 = &v1->mUnk_268;
-    v2->mUnk_00 = 1;
-    v2->mUnk_04 = 0x1e;
+    script = GetScriptSceneWork(data_02159eb4);
+    request = &script->mUnk_268;
+    request->mUnk_00 = 1;
+    request->mUnk_04 = 0x1e;
 }
 
-void func_020f8bb8(s32 a0) {
+void ShowDsMiss(s32 text) {
     data_02159eb4->mScriptData.mUnk_10 = 2;
     if (data_02159eb4->mScene == 2) {
         data_0215a008->mUnk_48 = 1;
     }
-    data_02159eb4->mUnk_11168 = a0;
+    data_02159eb4->mUnk_11168 = text;
 }
 
-void func_020f8b98(void) {
-    struct Unk020f4f70 *v1;
+void ClearDsRequests(void) {
+    struct Unk020f4f70 *script;
 
-    v1 = GetScriptSceneWork(data_02159eb4);
-    v1->mUnk_254.mUnk_00 = 0;
-    v1->mUnk_268.mUnk_00 = 0;
+    script = GetScriptSceneWork(data_02159eb4);
+    script->mUnk_254.mUnk_00 = FALSE;
+    script->mUnk_268.mUnk_00 = FALSE;
 }
 
-void func_020f8b70(s32 a0) {
+void SetDsPointBg(s32 pointBg) {
     if (data_02159eb4->mScene == 2) {
-        data_0215a008->mUnk_48 = a0;
+        data_0215a008->mUnk_48 = pointBg;
     }
 }
 
-void func_020f8b08(void) {
-    s32 v1;
+void ShowDsRoundEnd(void) {
+    s32 kind;
 
-    v1 = func_020fad44();
-    switch (v1) {
+    kind = GetDsRoundKind();
+    switch (kind) {
         default:
             return;
         case 2:
@@ -229,200 +229,200 @@ void func_020f8b08(void) {
     }
 }
 
-s32 func_020f8ae8(void) {
-    s32 v1;
-    struct Console *v2;
+s32 IsScriptEndCue(void) {
+    s32 cue;
+    struct Console *manager;
 
-    v1 = 0;
-    v2 = data_02159eb4;
-    if (v2->mScene == 2) {
-        v1 = GetScriptSceneWork(v2)->mUnk_0c.mUnk_18;
+    cue = 0;
+    manager = data_02159eb4;
+    if (manager->mScene == 2) {
+        cue = GetScriptSceneWork(manager)->mUnk_0c.mUnk_18;
     }
-    return v1;
+    return cue;
 }
 
-void func_020f8ad8(void) {
+void RequestHomeClockScene(void) {
     func_020eea98(4);
 }
 
-void func_020f8ac8(void) {
+void Request2DItemScene(void) {
     func_020eea98(0xa);
 }
 
-void func_020f8ab8(void) {
+void RequestItemGroupScene(void) {
     func_020eea98(0xb);
 }
 
-void func_020f8a7c(void) {
+void RequestHomeScene(void) {
     if (data_02159eb4->mScene == 3) {
         return;
     }
     func_020eea98(3);
 }
 
-void func_020f8a40(void) {
+void RequestMainMenuScene(void) {
     if (data_02159eb4->mScene == 5) {
         return;
     }
     func_020eea98(5);
 }
 
-void func_020f8a18(void) {
+void ResetMainMenuSelection(void) {
     data_02159eb4->mUnk_1ce0 = 0;
     data_02159eb4->mMainMenuChoice = 0;
 }
 
-void func_020f8a08(void) {
+void RequestMapScene(void) {
     func_020eea98(6);
 }
 
-void func_020f89e4(void) {
+void ResetMapSelection(void) {
     data_02159eb4->mMapChoice = 0;
     func_020ef498();
 }
 
-void func_020f89d4(void) {
+void RequestCompeSelectScene(void) {
     func_020eea98(0x16);
 }
 
-void func_020f89b0(void) {
+void ResetCompeSelection(void) {
     data_02159eb4->mCompeChoice = -1;
     func_02104630();
 }
 
-void func_020f8928(s32 a0, s32 a1) {
-    s32 v1;
+void RequestItemListScene(s32 category, s32 a1) {
+    s32 mode;
 
-    v1 = data_02159eb4->mItemListMode;
-    if (a0 == 4 && v1 != 1) {
+    mode = data_02159eb4->mItemListMode;
+    if (category == 4 && mode != 1) {
         func_020eea98(0xc);
         data_02159eb4->mAccessoryFocusItemId = a1;
         return;
     }
     func_020eea98(7);
-    data_02159eb4->mItemListCategory = a0;
+    data_02159eb4->mItemListCategory = category;
     data_02159eb4->mItemListStartItemId = a1;
 }
 
-void func_020f8904(s32 a0, s32 a1) {
-    data_02159eb4->mItemKind = a0;
-    data_02159eb4->mItemId = a1;
+void SetPickedItem(s32 itemKind, s32 itemNumber) {
+    data_02159eb4->mItemKind = itemKind;
+    data_02159eb4->mItemId = itemNumber;
 }
 
-void func_020f88f4(void) {
+void RequestOptionTopScene(void) {
     func_020eea98(0xf);
 }
 
-void func_020f88e4(void) {
+void RequestOwnerInfoScene(void) {
     func_020eea98(0x11);
 }
 
-void func_020f88b8(s32 a0) {
+void RequestFriendInfoScene(s32 friendEntry) {
     func_020eea98(0x14);
-    data_02159eb4->mFriendIndex = a0;
+    data_02159eb4->mFriendIndex = friendEntry;
 }
 
-void func_020f888c(s32 a0) {
+void RequestDogInfoScene(s32 a0) {
     func_020eea98(0x1e);
     data_02159eb4->mDogInfoDogIndex = a0;
 }
 
-void func_020f8860(s32 a0) {
+void RequestDogReportScene(s32 a0) {
     func_020eea98(0x1f);
     data_02159eb4->mDogReportDogIndex = a0;
 }
 
-void func_020f8850(void) {
+void RequestDogSelectScene(void) {
     func_020eea98(0xd);
 }
 
-void func_020f87f4(void) {
-    struct Console *v1;
-    struct Unk020f87f4X *v4;
-    struct Console *v2;
-    struct KeepState *v3;
+void ResetDogSelection(void) {
+    struct Console *manager;
+    struct Unk020f87f4X *selection;
+    struct Console *reloadedManager;
+    struct KeepState *buttons;
 
-    v1 = data_02159eb4;
-    if (v1->mScene != 0xd) {
+    manager = data_02159eb4;
+    if (manager->mScene != 0xd) {
         return;
     }
-    v4 = &v1->mDogSelectPick;
-    v4->mEnabled = 1;
-    v4->mDogIndex = -1;
-    v2 = data_02159eb4;
-    v3 = &v2->mKeep;
-    if (v2->mKeep.mEnabled != 0) {
-        v3->mTouchEnabled = 1;
+    selection = &manager->mDogSelectPick;
+    selection->mEnabled = 1;
+    selection->mDogIndex = -1;
+    reloadedManager = data_02159eb4;
+    buttons = &reloadedManager->mKeep;
+    if (reloadedManager->mKeep.mEnabled != 0) {
+        buttons->mTouchEnabled = TRUE;
     }
 }
 
-void func_020f87e4(void) {
+void RequestWallpaperScene(void) {
     func_020eea98(0xe);
 }
 
-s32 func_020f87c0(void) {
-    s32 v1;
-    struct Console *v2;
+s32 GetPickedDogIndex(void) {
+    s32 slot;
+    struct Console *manager;
 
-    v1 = -1;
-    v2 = data_02159eb4;
-    if (v2->mScene == 0xd) {
-        v1 = v2->mDogSelectPick.mDogIndex;
+    slot = -1;
+    manager = data_02159eb4;
+    if (manager->mScene == 0xd) {
+        slot = manager->mDogSelectPick.mDogIndex;
     }
-    return v1;
+    return slot;
 }
 
-void func_020f8794(s32 a0) {
+void RequestScriptScene(s32 line) {
     func_020eea98(2);
-    data_02159eb4->mScriptData.mUnk_08 = a0;
+    data_02159eb4->mScriptData.mUnk_08 = line;
 }
 
-void func_020f877c(s32 a0) {
-    data_02159eb4->mScriptData.mUnk_08 = a0;
+void SetScriptLine(s32 line) {
+    data_02159eb4->mScriptData.mUnk_08 = line;
 }
 
-s32 func_020f875c(void) {
-    s32 v1;
-    struct Console *v2;
+s32 IsScriptTextDone(void) {
+    s32 done;
+    struct Console *manager;
 
-    v1 = 1;
-    v2 = data_02159eb4;
-    if (v2->mScene == 2) {
-        v1 = GetScriptSceneWork(v2)->mUnk_0c.mUnk_0c;
+    done = 1;
+    manager = data_02159eb4;
+    if (manager->mScene == 2) {
+        done = GetScriptSceneWork(manager)->mUnk_0c.mUnk_0c;
     }
-    return v1;
+    return done;
 }
 
-void func_020f8720(void) {
+void CloseScriptScene(void) {
     if (data_02159eb4->mScene != 2) {
         return;
     }
     func_020eea98(1);
 }
 
-s32 func_020f8700(void) {
-    s32 v1;
+BOOL IsIdleScene(void) {
+    s32 idle;
 
-    v1 = 0;
+    idle = FALSE;
     if (data_02159eb4->mScene == 1) {
-        v1 = 1;
+        idle = TRUE;
     }
-    return v1;
+    return idle;
 }
 
-s32 func_020f86dc(void) {
-    s32 v1;
-    struct Console *v2;
+s32 GetScriptLine(void) {
+    s32 line;
+    struct Console *manager;
 
-    v1 = 0;
-    v2 = data_02159eb4;
-    if (v2->mScene == 2) {
-        v1 = v2->mScriptData.mUnk_0c;
+    line = 0;
+    manager = data_02159eb4;
+    if (manager->mScene == 2) {
+        line = manager->mScriptData.mUnk_0c;
     }
-    return v1;
+    return line;
 }
 
-void func_020f8690(s32 a0) {
+void SetScriptLineByTimeLeft(s32 a0) {
     if ((u16) data_02159e74->mUnk_04->mUnk_02 != 0) {
         data_02159eb4->mScriptData.mUnk_08 = 0xa;
         return;
@@ -430,11 +430,11 @@ void func_020f8690(s32 a0) {
     data_02159eb4->mScriptData.mUnk_08 = 0xc;
 }
 
-void func_020f8680(void) {
+void ConsoleRequestHomeClockScene(void) {
     func_020eea98(4);
 }
 
-s32 func_020f8674(void) {
+s32 GetShowerModeChoice(void) {
     return func_02104ec4();
 }
 
@@ -442,19 +442,19 @@ void func_020f8664(void) {
     func_020eea98(4);
 }
 
-void func_020f860c(void) {
-    s32 v1;
+void ShowMoneyCounter(void) {
+    s32 money;
 
     if (!data_02159eb4) {
         return;
     }
     func_02102c14(3, 0, 1);
-    v1 = func_020cef48();
-    data_02159eb4->mMoney = v1;
-    func_020f4084(v1);
+    money = func_020cef48();
+    data_02159eb4->mMoney = money;
+    func_020f4084(money);
 }
 
-void func_020f85c8(void) {
+void HideMoneyCounter(void) {
     if (!data_02159eb4) {
         return;
     }
@@ -462,62 +462,62 @@ void func_020f85c8(void) {
     func_02102c14(3, 0, 0);
 }
 
-void func_020f858c(s32 a0) {
+void RequestShopScene(s32 shopKind) {
     func_020eea98(0x17);
-    data_02159eb4->mShopParams.mUnk_00 = a0;
+    data_02159eb4->mShopParams.mUnk_00 = shopKind;
     data_02159eb4->mExitRequested = 0;
 }
 
-void func_020f8540(s32 a0) {
+void RequestRecycleShopScene(s32 group) {
     func_020eea98(0x17);
     data_02159eb4->mShopParams.mUnk_00 = 2;
     data_02159eb4->mExitRequested = 0;
-    data_02159eb4->mShopParams.mUnk_04 = a0;
+    data_02159eb4->mShopParams.mUnk_04 = group;
 }
 
-void func_020f84f0(void) {
+void RequestShopKind1Scene(void) {
     func_020eea98(0x17);
     data_02159eb4->mShopParams.mUnk_00 = 1;
     data_02159eb4->mExitRequested = 0;
     data_02159eb4->mPriceRollRequested = 1;
 }
 
-void func_020f84bc(void) {
+void RequestRecycleGroupScene(void) {
     func_020eea98(0x18);
     data_02159eb4->mExitRequested = 0;
 }
 
-void func_020f8490(s32 a0) {
+void RequestShopDetailScene(s32 a0) {
     func_020eea98(0x19);
     data_02159eb4->mSingleItem = a0;
 }
 
-void func_020f8480(void) {
+void RequestKennelTopScene(void) {
     func_020eea98(0x1a);
 }
 
-void func_020f8470(void) {
+void RequestDogColorSelectScene(void) {
     func_020eea98(0x1b);
 }
 
-void func_020f8460(void) {
+void RequestDogHotelTopScene(void) {
     func_020eea98(0x1c);
 }
 
-void func_020f8450(void) {
+void RequestDogHotelSelectScene(void) {
     func_020eea98(0x1d);
 }
 
-void func_020f8424(s32 a0) {
+void RequestTrickListScene(s32 a0) {
     func_020eea98(0x20);
     data_02159eb4->mTrickListDogIndex = a0;
 }
 
-void func_020f8414(void) {
+void RequestFriendListScene(void) {
     func_020eea98(0x21);
 }
 
-s32 func_020f83fc(s32 a0) {
-    data_02159eb4->mItemListMode = a0;
-    return a0;
+s32 SetItemListMode(s32 mode) {
+    data_02159eb4->mItemListMode = mode;
+    return mode;
 }

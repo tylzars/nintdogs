@@ -91,7 +91,7 @@ void func_0209b748(void) {
 void func_0209b744(void) {}
 
 void func_0209b724(struct Unk0209b2ccZ *a0) {
-    func_020f9614(1);
+    SetKeepTouchEnabled(1);
     a0->mUnk_04 = 0;
 }
 
@@ -136,7 +136,7 @@ void func_0209b43c(struct Unk0209b2ccZ *a0) {
                     a0->mUnk_1c18 = v6;
                     a0->mUnk_1c1a = v5;
                     func_02102c14(2, 1, 1);
-                    func_020f9614(0);
+                    SetKeepTouchEnabled(0);
                     func_0208ff8c(0x22);
                     a0->mUnk_0c = 3;
                     a0->mUnk_10 = 0;
@@ -145,7 +145,7 @@ void func_0209b43c(struct Unk0209b2ccZ *a0) {
                     a0->mUnk_1c18 = v6;
                     a0->mUnk_1c1a = v5;
                     func_02102c14(2, 3, 1);
-                    func_020f9614(0);
+                    SetKeepTouchEnabled(0);
                     func_0208ff8c(0x22);
                     a0->mUnk_0c = 3;
                     a0->mUnk_10 = 1;
@@ -169,7 +169,7 @@ void func_0209b43c(struct Unk0209b2ccZ *a0) {
             }
             a0->mUnk_04 = 0;
             if (a0->mUnk_10 == 0) {
-                func_020f858c(4);
+                RequestShopScene(4);
                 func_020d2c38();
                 return;
             }
@@ -230,12 +230,12 @@ void func_0209b2cc(struct Unk0209b2ccZ *a0) {
         *v1 = 1;
     }
     if (func_020d01f8() != 0) {
-        func_020f9aec();
+        ResetKeepButtons();
     } else {
         func_020f9a28();
     }
-    func_020f860c();
-    func_020f9614(0);
+    ShowMoneyCounter();
+    SetKeepTouchEnabled(0);
 }
 
 void func_0209b160(struct Unk0209b2ccZ *a0) {

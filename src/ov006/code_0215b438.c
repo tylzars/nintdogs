@@ -411,25 +411,25 @@ void func_ov006_0215b438(struct DogObject *a0) {
                 v58 = gDogManager;
                 v58->mUnk_2c = v58->mUnk_2c + 1;
                 if (v58->mUnk_2c >= 5) {
-                    func_020f91a8(3);
+                    SetAgPointBg(3);
                 } else {
-                    func_020f91a8(2);
+                    SetAgPointBg(2);
                 }
             } else {
                 gDogManager->mUnk_2e = 6;
                 gDogManager->mUnk_2c = 0;
-                func_020f91a8(1);
+                SetAgPointBg(1);
             }
             break;
         case 2:
             gDogManager->mUnk_2e = 6;
             gDogManager->mUnk_2c = 0;
-            func_020f91a8(1);
+            SetAgPointBg(1);
             break;
         case 4:
             gDogManager->mUnk_2e = 9;
             gDogManager->mUnk_2c = 0;
-            func_020f91a8(1);
+            SetAgPointBg(1);
             break;
     }
     func_ov006_0215e870(a0, v10, 0, 0);

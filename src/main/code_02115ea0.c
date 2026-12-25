@@ -124,9 +124,9 @@ void func_02115ea0(struct ItemObject *a0) {
     }
     if (a0->mStatus.mKind == 0x64) {
         if (data_02159e64->mUnk_6c == 2 && func_02115ea0_inline()) {
-            func_020f9614(1);
+            SetKeepTouchEnabled(1);
         } else {
-            func_020f9614(0);
+            SetKeepTouchEnabled(0);
         }
     }
     if (!v1) {

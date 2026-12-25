@@ -664,7 +664,7 @@ void func_0209be50(struct Unk0209ba74 *a0) {
     v45 = *v39 == 0 ? 0xa : 3;
     func_02102c14(2, v45, v44);
     func_020f9a28();
-    func_020f860c();
+    ShowMoneyCounter();
     data_02159eb4->mLayers[0].mBgImage.mUnk_20 = 3;
 }
 

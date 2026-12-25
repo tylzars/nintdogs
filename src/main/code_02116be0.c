@@ -194,7 +194,7 @@ void func_02116be0(struct ItemObject *a0) {
     struct Unk02116be0 *v1;
     s32 v2;
 
-    if (func_020f9c7c() == 0) {
+    if (Is2DItemScene() == 0) {
         return;
     }
     v1 = a0->mWork;

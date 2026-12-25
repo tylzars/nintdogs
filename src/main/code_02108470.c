@@ -66,7 +66,7 @@ void func_0210885c(s32 a0, struct Unk021086a4Z *a1) {
             break;
         case 3:
             func_020ed370(a0, "/ds_point_bg.NCLR", "/ds_point_bg.NCGR", "/ds_point_bg_03.NSCR", "/ds_point_bg_03.NSCR");
-            v2 = func_020fad20();
+            v2 = GetDsLastRoundKind();
             switch (v2) {
                 case 1:
                 case 2:
@@ -119,7 +119,7 @@ void func_021086a4(struct Unk021086a4Z *a0) {
 
 void func_0210867c(void) {
     data_02159eb4->mScriptData.mUnk_10 = 0x11;
-    func_020f8b70(1);
+    SetDsPointBg(1);
 }
 
 void func_02108514(struct Unk021086a4Z *a0) {
@@ -135,7 +135,7 @@ void func_02108514(struct Unk021086a4Z *a0) {
     func_020ecc78(&a0->mUnk_08, a0->mUnk_30);
     func_02107f2c(&a0->mUnk_40, 1);
     func_02107f2c(&a0->mUnk_60, 1);
-    if (func_020fad44() == 4) {
+    if (GetDsRoundKind() == 4) {
         func_021081f0(&a0->mUnk_40);
         func_021081f0(&a0->mUnk_60);
     } else if (v1->mUnk_20 != 0) {

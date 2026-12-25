@@ -28,7 +28,7 @@ void func_ov001_0215a99c(void) {
             }
             break;
         case 1:
-            func_020f9614(1);
+            SetKeepTouchEnabled(1);
             if (data_02159eb4->mKeepPress == 1) {
                 data_ov001_0215c540->mUnk_04 = 5;
                 return;
@@ -45,8 +45,8 @@ void func_ov001_0215a99c(void) {
                 data_ov001_0215c540->mUnk_10 = data_ov001_0215c540->mUnk_0c - 1;
                 data_ov001_0215c540->mUnk_04 = 2;
                 func_020907d0(0x47, 2);
-                func_020f9614(0);
-                func_020f9614(0);
+                SetKeepTouchEnabled(0);
+                SetKeepTouchEnabled(0);
             }
             if (v2 == 0 && data_ov001_0215c540->mUnk_0c < data_ov001_0215c1dc[data_ov001_0215c540->mUnk_00] - 1) {
                 data_ov001_0215c540->mUnk_18 = 1;
@@ -54,8 +54,8 @@ void func_ov001_0215a99c(void) {
                 data_ov001_0215c540->mUnk_10 = data_ov001_0215c540->mUnk_0c + 1;
                 data_ov001_0215c540->mUnk_04 = 2;
                 func_020907d0(0x47, 3);
-                func_020f9614(0);
-                func_020f9614(0);
+                SetKeepTouchEnabled(0);
+                SetKeepTouchEnabled(0);
             }
             break;
         case 2:

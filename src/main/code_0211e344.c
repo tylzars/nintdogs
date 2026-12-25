@@ -284,7 +284,7 @@ void func_0211f270(struct Unk0211fa88 *a0) {
         a0->mUnk_44 = -0x100000;
         a0->mUnk_4c = 1;
         func_020f97b8();
-        func_020f9614(0);
+        SetKeepTouchEnabled(0);
         func_0208ff8c(0x2d);
     }
     a0->mUnk_04 = a0->mUnk_00;
@@ -403,7 +403,7 @@ void func_0211e344(struct Unk0211fa88 *a0) {
             }
             break;
         case 2:
-            func_020f9614(1);
+            SetKeepTouchEnabled(1);
             if (data_02159eb4->mKeepPress == 1) {
                 a0->mUnk_04 = 3;
                 return;
@@ -418,8 +418,8 @@ void func_0211e344(struct Unk0211fa88 *a0) {
                 func_02107e14(&a0->mUnk_54, (s16) v2, (s16) v3);
                 a0->mUnk_50 = -2;
                 a0->mUnk_04 = 7;
-                func_020f9614(0);
-                func_020f9614(0);
+                SetKeepTouchEnabled(0);
+                SetKeepTouchEnabled(0);
                 func_0208ff8c(0x2f);
                 return;
             }
@@ -450,7 +450,7 @@ void func_0211e344(struct Unk0211fa88 *a0) {
             func_02107e14(&a0->mUnk_54, (s16) v2, (s16) v3);
             v0->mUnk_04 = 1;
             a0->mUnk_04 = 7;
-            func_020f9614(0);
+            SetKeepTouchEnabled(0);
             func_0208ff8c(2);
             break;
         case 3:
@@ -537,7 +537,7 @@ void func_0211e344(struct Unk0211fa88 *a0) {
             }
             break;
         case 6:
-            func_020f9614(1);
+            SetKeepTouchEnabled(1);
             if (data_02159eb4->mKeepPress == 1) {
                 func_0208ff8c(0x41);
                 a0->mUnk_04 = 8;
@@ -570,7 +570,7 @@ void func_0211e344(struct Unk0211fa88 *a0) {
             func_02107e14(&a0->mUnk_54, (s16) v6, (s16) v7);
             v0->mUnk_04 = 0;
             a0->mUnk_04 = 7;
-            func_020f9614(0);
+            SetKeepTouchEnabled(0);
             func_0208ff8c(2);
             break;
         case 7:
@@ -589,7 +589,7 @@ void func_0211e344(struct Unk0211fa88 *a0) {
         case 8:
             if (data_02159eb4->mKeepPressDone == 1) {
                 a0->mUnk_04 = 0xb;
-                func_020f9614(0);
+                SetKeepTouchEnabled(0);
             }
             break;
         case 9:

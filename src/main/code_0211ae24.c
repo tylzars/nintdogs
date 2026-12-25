@@ -101,7 +101,7 @@ void func_0211b2d8(struct Unk0211ae3c *a0) {
     a0->mUnk_08 = -2;
     func_020f97b8();
     func_020f9874();
-    func_020f9614(0);
+    SetKeepTouchEnabled(0);
     func_0208ff8c(0x2b);
 }
 
@@ -144,7 +144,7 @@ void func_0211ae3c(struct Unk0211ae3c *a0) {
             }
             break;
         case 1:
-            func_020f9614(1);
+            SetKeepTouchEnabled(1);
             if (data_02159eb4->mKeepPress == 1) {
                 a0->mUnk_00 = 3;
                 return;
@@ -184,7 +184,7 @@ void func_0211ae3c(struct Unk0211ae3c *a0) {
             func_02107ebc(v7, 2, data_02131820[i], 1, (u16) (i * 2 + 1), (u16) (i * 2 + 2), 0, 0, 0, 0xa, 0xa);
             func_02107e14(v7, (s16) v4, (s16) v3);
             a0->mUnk_00 = 2;
-            func_020f9614(0);
+            SetKeepTouchEnabled(0);
             func_0208ff8c(0x14);
             break;
         case 2:
@@ -240,7 +240,7 @@ void func_0211ae3c(struct Unk0211ae3c *a0) {
                     func_020eea98(0x11);
                     break;
                 case 1:
-                    func_020f8414();
+                    RequestFriendListScene();
                     break;
                 case 2:
                     func_020eea98(0x15);

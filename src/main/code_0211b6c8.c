@@ -274,9 +274,9 @@ void func_0211b6c8(struct Unk0211bed4V *a0) {
                     case 2:
                         a0->mUnk_6c.mUnk_26 = v6;
                         if (v6 == 0) {
-                            func_020f9910();
+                            CloseClockWindow();
                         } else {
-                            func_020f9980();
+                            OpenClockWindow();
                         }
                         break;
                 }
@@ -398,9 +398,9 @@ void func_0211b6c8(struct Unk0211bed4V *a0) {
                 }
                 if (a0->mUnk_2a == 1) {
                     if (a0->mUnk_c0.mUnk_26 == 0) {
-                        func_020f9910();
+                        CloseClockWindow();
                     } else {
-                        func_020f9980();
+                        OpenClockWindow();
                     }
                 }
                 func_020eea98(0xf);

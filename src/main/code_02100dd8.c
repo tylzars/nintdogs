@@ -319,7 +319,7 @@ void func_02101b7c(void) {
         v16 = func_020f2314(0, v1, v2, v3 + 7, v7);
         func_020f2664(v16, 0);
         func_020f2254(0, v16, 0xe);
-        v17 = func_020f9b80(v3);
+        v17 = GetDogName(v3);
         if (v17 != 0) {
             func_020f1ba4(0, v4, v3 + 7, v3 + 1, v17);
             func_02101b7c_inline(v3, 1);
@@ -480,7 +480,7 @@ void func_0210165c(struct Unk021018d0Y *a0) {
             if (func_02107e14(&a0->mUnk_04[0], v2, v3) == 0) {
                 return;
             }
-            func_020f9614(0);
+            SetKeepTouchEnabled(0);
             v1->mUnk_00 = 0;
             func_020f4de0();
             return;
@@ -491,7 +491,7 @@ void func_0210165c(struct Unk021018d0Y *a0) {
             if (func_02107e14(&a0->mUnk_04[1], v2, v3) == 0) {
                 return;
             }
-            func_020f9614(0);
+            SetKeepTouchEnabled(0);
             v1->mUnk_00 = 0;
             func_020f4de0();
             return;
@@ -502,7 +502,7 @@ void func_0210165c(struct Unk021018d0Y *a0) {
             if (func_02107e14(&a0->mUnk_04[2], v2, v3) == 0) {
                 return;
             }
-            func_020f9614(0);
+            SetKeepTouchEnabled(0);
             v1->mUnk_00 = 0;
             func_020f4de0();
             return;

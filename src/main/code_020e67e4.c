@@ -29,7 +29,7 @@
 #include "code_02099660.h"
 #include "code_02099c68.h"
 
-s32 func_020e6cb4(struct Unk020e67e4 *a0) {
+s32 func_020e6cb4(struct DogShowModeWork *a0) {
     s16 v1;
     s16 v2;
     s16 v4;
@@ -39,9 +39,9 @@ s32 func_020e6cb4(struct Unk020e67e4 *a0) {
     for (v2 = 0; v2 < 3; v2++) {
         v3 = 0;
         for (v4 = 0; v4 < 5; v4++) {
-            v3 += a0->mUnk_42[v2].mUnk_00[v4];
+            v3 += a0->mJudges[v2].mRoundPoints[v4];
         }
-        v3 += a0->mUnk_60[v2];
+        v3 += a0->mJudgePenalties[v2];
         if (v3 < 0) {
             v3 = 0;
         }
@@ -90,7 +90,7 @@ s32 func_020e6be8(struct Unk020d9b88 *a0, s32 a1, s32 a2, s32 a3, s16 a4) {
     return v2;
 }
 
-void func_020e6a44(struct Unk020e67e4 *a0) {
+void func_020e6a44(struct DogShowModeWork *a0) {
     s16 v2;
     s32 v1;
     s32 v3;
@@ -113,73 +113,73 @@ void func_020e6a44(struct Unk020e67e4 *a0) {
         if (v4 < 0) {
             v4 = 0;
         }
-        a0->mUnk_60[v2] = -v4;
+        a0->mJudgePenalties[v2] = -v4;
         v2 = v6;
     } while (v2 < 3);
     v12 = 0;
     for (v5 = 0; v5 < 5; v5++) {
-        v12 += a0->mUnk_42[0].mUnk_00[v5];
+        v12 += a0->mJudges[0].mRoundPoints[v5];
     }
-    v12 += a0->mUnk_60[0];
+    v12 += a0->mJudgePenalties[0];
     if (v12 < 0) {
         v12 = 0;
     }
     v16 = 0;
     for (v5 = 0; v5 < 5; v5++) {
-        v16 += a0->mUnk_42[1].mUnk_00[v5];
+        v16 += a0->mJudges[1].mRoundPoints[v5];
     }
-    v16 += a0->mUnk_60[1];
+    v16 += a0->mJudgePenalties[1];
     if (v16 < 0) {
         v16 = 0;
     }
     v18 = 0;
     for (v5 = 0; v5 < 5; v5++) {
-        v18 += a0->mUnk_42[2].mUnk_00[v5];
+        v18 += a0->mJudges[2].mRoundPoints[v5];
     }
-    v18 += a0->mUnk_60[2];
+    v18 += a0->mJudgePenalties[2];
     if (v18 < 0) {
         v18 = 0;
     }
-    func_020e6be8(a0->mUnk_1c, func_020e6cb4(a0), v12, v16, v18);
-    func_020e198c(a0, a0->mUnk_1c);
-    a0->mUnk_04 = 0x807;
-    a0->mUnk_06 = 0;
+    func_020e6be8(a0->mRanking, func_020e6cb4(a0), v12, v16, v18);
+    func_020e198c(a0, a0->mRanking);
+    a0->mState = 0x807;
+    a0->mStateFrames = 0;
 }
 
-void func_020e67e4(struct Unk020e67e4 *a0) {
+void func_020e67e4(struct DogShowModeWork *a0) {
     struct Unk0203b934_108 *v3;
     void *v4;
 
-    switch (a0->mUnk_04) {
+    switch (a0->mState) {
         case 0:
             if (func_02003a00() != 0) {
-                a0->mUnk_04 = 0x800;
-                a0->mUnk_06 = 0;
+                a0->mState = 0x800;
+                a0->mStateFrames = 0;
             }
             return;
         case 0x800:
-            if (func_020f9070() == 0) {
+            if (IsDsScriptCountCue() == 0) {
                 return;
             }
-            a0->mUnk_04 = 0x801;
-            a0->mUnk_06 = 0;
-            func_020f9034();
+            a0->mState = 0x801;
+            a0->mStateFrames = 0;
+            OpenDsCountNumber();
             func_0208df98(0x78);
             func_0208f1fc(0, 0x3c, 0x78);
             return;
         case 0x801:
-            a0->mUnk_08 = a0->mUnk_08 - 1;
-            if (a0->mUnk_08 <= 0) {
-                a0->mUnk_04 = 0x802;
-                a0->mUnk_06 = 0;
+            a0->mStartTimer = a0->mStartTimer - 1;
+            if (a0->mStartTimer <= 0) {
+                a0->mState = 0x802;
+                a0->mStateFrames = 0;
             }
             return;
         case 0x802:
             if (data_0215a008->mPanelId != 9) {
                 return;
             }
-            a0->mUnk_04 = 0x803;
-            a0->mUnk_06 = 0;
+            a0->mState = 0x803;
+            a0->mStateFrames = 0;
             v3 = data_02159e94;
             v3->mUnk_20 = v3->mUnk_20 | 2;
             func_020a5c0c(data_02159e7c->mUnk_0e);
@@ -189,32 +189,32 @@ void func_020e67e4(struct Unk020e67e4 *a0) {
             func_020e6d60(a0);
             return;
         case 0x804:
-            a0->mUnk_06 = a0->mUnk_06 + 1;
-            if (a0->mUnk_06 < 0x78) {
+            a0->mStateFrames = a0->mStateFrames + 1;
+            if (a0->mStateFrames < 0x78) {
                 return;
             }
             v4 = func_01ffdb08(data_02159e7c->mUnk_0e);
-            a0->mUnk_04 = 0x805;
-            a0->mUnk_06 = 0;
-            func_020f8b08();
+            a0->mState = 0x805;
+            a0->mStateFrames = 0;
+            ShowDsRoundEnd();
             func_02029008(v4, 0x4c, 1);
             return;
         case 0x805:
-            a0->mUnk_06 = a0->mUnk_06 + 1;
-            if (a0->mUnk_06 < 0xb4) {
+            a0->mStateFrames = a0->mStateFrames + 1;
+            if (a0->mStateFrames < 0xb4) {
                 return;
             }
-            a0->mUnk_04 = 0x803;
-            a0->mUnk_06 = 0;
+            a0->mState = 0x803;
+            a0->mStateFrames = 0;
             func_020e76f8(a0);
             return;
         case 0x806:
             func_020e6a44(a0);
             return;
         case 0x807:
-            if (func_020f8ae8() != 0) {
-                a0->mUnk_04 = 1;
-                a0->mUnk_0c = 1;
+            if (IsScriptEndCue() != 0) {
+                a0->mState = 1;
+                a0->mDone = 1;
             }
             return;
         default:

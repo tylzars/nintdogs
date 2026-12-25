@@ -224,17 +224,17 @@ void func_020e3708(struct Unk020e3708 *a0) {
                 a0->mUnk_04 = 0x701;
             } else {
                 a0->mUnk_04 = 0x706;
-                func_020f91d0();
+                OpenAgPoint();
             }
             a0->mUnk_06 = 0;
             break;
         case 0x701:
-            if (func_020f9268() == 0) {
+            if (IsAgScriptCountCue() == 0) {
                 return;
             }
             a0->mUnk_04 = 0x702;
             a0->mUnk_06 = 0;
-            func_020f9214();
+            OpenAgiMapAndCountNumber();
             func_0208df98(0x78);
             func_0208f1fc(0, 0x28, 0x78);
             break;
@@ -287,13 +287,13 @@ void func_020e3708(struct Unk020e3708 *a0) {
             a0->mUnk_04 = 0x705;
             a0->mUnk_06 = 0;
             if (data_02159e94->mUnk_6a == 1) {
-                func_020f90f8();
+                ShowAgCourseDone();
             } else {
-                func_020f9150();
+                ShowAgTimeOut();
             }
             break;
         case 0x705:
-            if (func_020f8ae8() != 0) {
+            if (IsScriptEndCue() != 0) {
                 a0->mUnk_04 = 1;
                 a0->mUnk_0c = 1;
             }

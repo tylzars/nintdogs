@@ -106,7 +106,7 @@ void func_020f1214(void) {
     if (func_021027bc(2, gTouchState.mX, gTouchState.mY) != 0) {
         return;
     }
-    func_020f8a40();
+    RequestMainMenuScene();
 }
 
 void func_020f1210(void) {}

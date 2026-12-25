@@ -254,10 +254,10 @@ void func_020f7c7c(struct Unk020f8248Z *a0) {
     func_020f2664(func_020f21e4(0, 4), 0);
     func_020f2944(0, 4, 2, 2, 1, 3, v14, 1, func_020ed0ac);
     if (a0->mUnk_1c10 != 0) {
-        func_020f9bd4(1);
+        SetScriptNextOpen(1);
         return;
     }
-    func_020f9bd4(0);
+    SetScriptNextOpen(0);
 }
 
 void func_020f7c78(void) {}
@@ -296,7 +296,7 @@ void func_020f7ba4(s32 a0, s32 a1, s32 a2, s32 a3) {
 }
 
 void func_020f7b94(void) {
-    func_020f9bd4(1);
+    SetScriptNextOpen(1);
 }
 
 s32 func_020f7b14(void) {
@@ -397,7 +397,7 @@ s32 func_020f7694(s32 a0, s32 a1) {
             }
             break;
         case 0x13f0:
-            if (func_020f9390() != 0) {
+            if (IsDcCountTxtOpen() != 0) {
                 v1 = 0;
             } else {
                 v1 = 1;
@@ -475,7 +475,7 @@ s32 func_020f7694(s32 a0, s32 a1) {
             v1 = (u16) v19;
             break;
         case 0x1771:
-            v1 = func_020f8c88();
+            v1 = GetDsTrickValue();
             break;
         case 0x1772:
             v20 = data_0215a008;

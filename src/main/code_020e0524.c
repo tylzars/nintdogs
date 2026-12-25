@@ -107,7 +107,7 @@ void func_020e0e90(struct Unk020e0e90 *a0) {
             }
             a0->mUnk_04 = 0x103;
             a0->mUnk_06 = 0;
-            func_020f95d8();
+            RequestOpeningScene();
             return;
         case 0x103:
             func_020e10cc(a0);
@@ -198,7 +198,7 @@ void func_020e0cd8(struct Unk0203b934_108 *a0) {
             a0->mUnk_5c = 0;
             a0->mUnk_60 = 0;
             a0->mUnk_5e = 1;
-            func_020f877c(8);
+            SetScriptLine(8);
             return;
         case 4:
             if (func_020deb98(a0) == 0) {

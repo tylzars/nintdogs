@@ -46,385 +46,385 @@
 #include "main/code_02103658.h"
 #include "screen_data_unpack.h"
 
-s32 func_020fad44(void) {
-    s32 v1;
-    struct Console *v2;
+s32 GetDsRoundKind(void) {
+    s32 kind;
+    struct Console *manager;
 
-    v1 = 0;
-    v2 = data_02159eb4;
-    if (v2->mScene == 2) {
-        v1 = v2->mScriptData.mUnk_00;
+    kind = 0;
+    manager = data_02159eb4;
+    if (manager->mScene == 2) {
+        kind = manager->mScriptData.mUnk_00;
     }
-    return v1;
+    return kind;
 }
 
-s32 func_020fad20(void) {
-    s32 v1;
-    struct Console *v2;
+s32 GetDsLastRoundKind(void) {
+    s32 kind;
+    struct Console *manager;
 
-    v1 = 0;
-    v2 = data_02159eb4;
-    if (v2->mScene == 2) {
-        v1 = v2->mScriptData.mUnk_04;
+    kind = 0;
+    manager = data_02159eb4;
+    if (manager->mScene == 2) {
+        kind = manager->mScriptData.mUnk_04;
     }
-    return v1;
+    return kind;
 }
 
-u16 data_02144ea4[6] = {3, 4, 5, 6, 0xffff};
+u16 gScriptSlideObjectIds[6] = {3, 4, 5, 6, 0xffff};
 
-void func_020fac74(struct Unk020f4f70 *a0) {
-    u16 *v3;
-    struct Unk020ecc60 *v4;
-    s32 v2;
-    s32 v5;
-    s32 v6;
-    struct Unk020ecc60 *v1;
-    s32 v7;
+void InitScriptSlide(struct Unk020f4f70 *script) {
+    u16 *nextId;
+    struct Unk020ecc60 *slide;
+    s32 clearCount;
+    s32 count;
+    s32 offsetY;
+    struct Unk020ecc60 *entry;
+    s32 objectId;
 
-    v1 = &a0->mUnk_f0;
-    v2 = 0;
+    entry = &script->mUnk_f0;
+    clearCount = 0;
     do {
-        v2++;
-        v1->mUnk_04 = 0xffff;
-        v1++;
-    } while (v2 < 0x14);
-    v3 = data_02144ea4;
-    v4 = &a0->mUnk_f0;
-    v5 = 0;
-    v6 = 0;
+        clearCount++;
+        entry->mUnk_04 = 0xffff;
+        entry++;
+    } while (clearCount < 0x14);
+    nextId = gScriptSlideObjectIds;
+    slide = &script->mUnk_f0;
+    count = 0;
+    offsetY = 0;
     do {
-        v7 = *v3;
-        if (v7 == 0xffff) {
+        objectId = *nextId;
+        if (objectId == 0xffff) {
             break;
         }
-        func_020ecc60(2, v4, v7, 0x100, v6);
-        v5++;
-        v4++;
-        v3++;
-    } while (v5 < 0x14);
-    a0->mUnk_00 = 0;
-    func_020ece5c(2, &a0->mUnk_f0, a0->mUnk_00, 0x10);
+        func_020ecc60(2, slide, objectId, 0x100, offsetY);
+        count++;
+        slide++;
+        nextId++;
+    } while (count < 0x14);
+    script->mUnk_00 = 0;
+    func_020ece5c(2, &script->mUnk_f0, script->mUnk_00, 0x10);
 }
 
-void func_020faae0(struct Unk020f4f70 *a0) {
-    struct Unk020f9f54 *v1;
-    s32 v2;
-    s32 v3;
+void UpdateDcScript(struct Unk020f4f70 *script) {
+    struct Unk020f9f54 *params;
+    s32 line;
+    s32 lineCase;
 
-    v1 = &a0->mUnk_1c48;
-    if (a0->mUnk_0c.mUnk_0c == 0) {
+    params = &script->mUnk_1c48;
+    if (script->mUnk_0c.mUnk_0c == 0) {
         return;
     }
-    if (a0->mUnk_230 == 0 && data_02159e74->mUnk_04->mUnk_02 <= 0) {
-        v2 = v1->mUnk_0c;
-        if (v2 == 0xe) {
+    if (script->mUnk_230 == 0 && data_02159e74->mUnk_04->mUnk_02 <= 0) {
+        line = params->mUnk_0c;
+        if (line == 0xe) {
             return;
         }
-        if (v2 == 0xf) {
+        if (line == 0xf) {
             return;
         }
-        func_020f4f70(a0, 0xe);
+        func_020f4f70(script, 0xe);
         return;
     }
-    v3 = v1->mUnk_0c - 9;
-    switch (v3) {
+    lineCase = params->mUnk_0c - 9;
+    switch (lineCase) {
         case 0:
             if ((u16) data_02159e74->mUnk_04->mUnk_02 != 0) {
-                v1->mUnk_0c = 0xd;
+                params->mUnk_0c = 0xd;
                 return;
             }
-            if (a0->mUnk_23c != 0) {
+            if (script->mUnk_23c != 0) {
                 return;
             }
-            a0->mUnk_23c = 1;
-            func_020f4f70(a0, 0xc);
+            script->mUnk_23c = TRUE;
+            func_020f4f70(script, 0xc);
             return;
         case 4:
             if ((u16) data_02159e74->mUnk_04->mUnk_02 != 0) {
                 return;
             }
-            func_020f4f70(a0, 0xe);
+            func_020f4f70(script, 0xe);
             return;
         case 3:
-            func_020f4f70(a0, 0xe);
+            func_020f4f70(script, 0xe);
             return;
         case 1:
-            func_020f4f70(a0, 0xb);
+            func_020f4f70(script, 0xb);
             return;
         case 2:
-            v1->mUnk_0c = 0;
-            a0->mUnk_230 = 0;
+            params->mUnk_0c = 0;
+            script->mUnk_230 = FALSE;
             return;
         default:
-            v1->mUnk_0c = 0;
+            params->mUnk_0c = 0;
             return;
         case 5:
             return;
     }
 }
 
-s32 func_020faabc(void) {
+s32 GetDsListIndex(void) {
     return (s16) (GetScriptSceneWork(data_02159eb4)->mUnk_270 - 1);
 }
 
-void func_020faa90(s32 a0) {
-    struct Console *v1;
-    struct Unk020f4f70 *v2;
+void SetDsListCount(s32 count) {
+    struct Console *manager;
+    struct Unk020f4f70 *script;
 
-    v1 = data_02159eb4;
-    v2 = GetScriptSceneWork(v1);
-    if (v1->mScene == 2) {
-        v2->mUnk_270 = 1;
-        v2->mUnk_272 = a0;
+    manager = data_02159eb4;
+    script = GetScriptSceneWork(manager);
+    if (manager->mScene == 2) {
+        script->mUnk_270 = 1;
+        script->mUnk_272 = count;
     }
 }
 
-void func_020fa374(struct Unk020f4f70 *a0) {
-    struct PanelState *v11;
-    s32 v10;
-    s32 v9;
-    s32 v8;
-    s32 v7;
-    s32 v6;
-    struct Unk020f8c2c *v5;
-    struct Unk020fa374 *v4;
-    s32 v3;
-    s32 v2;
-    struct Unk020f9f54 *v1;
+void UpdateDsScript(struct Unk020f4f70 *script) {
+    struct PanelState *windows;
+    s32 endTimer;
+    s32 waitFrames;
+    s32 endRoundKind;
+    s32 idleFrames;
+    s32 step;
+    struct Unk020f8c2c *trickRequest;
+    struct Unk020fa374 *doneRequest;
+    s32 roundKind;
+    s32 roundedFrames;
+    struct Unk020f9f54 *params;
 
-    v1 = &a0->mUnk_1c48;
-    v2 = data_02159e74->mUnk_04->mUnk_02 + 0x3b;
-    a0->mUnk_274 = v2 / 0x3c;
-    if (a0->mUnk_240 != 0 && a0->mUnk_274 <= 0) {
-        v3 = v1->mUnk_00;
-        if (v3 == 3) {
-            v1->mUnk_10 = 0x17;
-            a0->mUnk_240 = 0;
-        } else if ((u32) (v3 - 1) <= 1) {
-            v1->mUnk_10 = 5;
+    params = &script->mUnk_1c48;
+    roundedFrames = data_02159e74->mUnk_04->mUnk_02 + 0x3b;
+    script->mUnk_274 = roundedFrames / 0x3c;
+    if (script->mUnk_240 != 0 && script->mUnk_274 <= 0) {
+        roundKind = params->mUnk_00;
+        if (roundKind == 3) {
+            params->mUnk_10 = 0x17;
+            script->mUnk_240 = FALSE;
+        } else if ((u32) (roundKind - 1) <= 1) {
+            params->mUnk_10 = 5;
             func_020fb044(3);
             func_020f4ea0();
-            a0->mUnk_240 = 0;
+            script->mUnk_240 = FALSE;
         }
     }
-    v4 = &a0->mUnk_268;
-    if (a0->mUnk_268.mUnk_00 != 0 && (v4->mUnk_04 = v4->mUnk_04 - 1) <= 0) {
-        func_020f8b70(3);
-        v4->mUnk_00 = 0;
+    doneRequest = &script->mUnk_268;
+    if (script->mUnk_268.mUnk_00 != 0 && (doneRequest->mUnk_04 = doneRequest->mUnk_04 - 1) <= 0) {
+        SetDsPointBg(3);
+        doneRequest->mUnk_00 = FALSE;
     }
-    v5 = &a0->mUnk_254;
-    if (a0->mUnk_254.mUnk_00 != 0 && (v5->mUnk_04 = v5->mUnk_04 - 1) <= 0) {
-        func_020f9c9c();
-        v5->mUnk_00 = 0;
+    trickRequest = &script->mUnk_254;
+    if (script->mUnk_254.mUnk_00 != 0 && (trickRequest->mUnk_04 = trickRequest->mUnk_04 - 1) <= 0) {
+        ProcessDsTrickResult();
+        trickRequest->mUnk_00 = FALSE;
     }
-    v6 = v1->mUnk_10;
-    switch (v6) {
+    step = params->mUnk_10;
+    switch (step) {
         case 1:
-            v7 = a0->mUnk_244;
-            a0->mUnk_244 = v7 + 1;
-            if (v7 < 0x12c) {
+            idleFrames = script->mUnk_244;
+            script->mUnk_244 = idleFrames + 1;
+            if (idleFrames < 0x12c) {
                 return;
             }
-            if (v7 < 0x258) {
-                func_020f4f70(a0, 0x15);
+            if (idleFrames < 0x258) {
+                func_020f4f70(script, 0x15);
                 return;
             }
-            if (v7 < 0x384) {
-                func_020f4f70(a0, 0x16);
+            if (idleFrames < 0x384) {
+                func_020f4f70(script, 0x16);
                 return;
             }
-            if (v7 < 0x4b0) {
-                func_020f4f70(a0, 0x17);
+            if (idleFrames < 0x4b0) {
+                func_020f4f70(script, 0x17);
                 return;
             }
-            if (v7 < 0x5dc) {
-                func_020f4f70(a0, 0x18);
+            if (idleFrames < 0x5dc) {
+                func_020f4f70(script, 0x18);
                 return;
             }
-            if (v7 >= 0x708) {
+            if (idleFrames >= 0x708) {
                 return;
             }
-            func_020f4f70(a0, 0x19);
+            func_020f4f70(script, 0x19);
             return;
         case 2:
-            func_020f4f70(a0, 0);
-            v1->mUnk_10 = 3;
+            func_020f4f70(script, 0);
+            params->mUnk_10 = 3;
             return;
         case 3:
-            func_020f4f70(a0, 0x1a);
-            v1->mUnk_10 = 4;
+            func_020f4f70(script, 0x1a);
+            params->mUnk_10 = 4;
             return;
         case 4:
-            if (a0->mUnk_0c.mUnk_0c == 0) {
+            if (script->mUnk_0c.mUnk_0c == 0) {
                 return;
             }
-            a0->mUnk_1c48.mUnk_10 = 1;
-            a0->mUnk_244 = 0;
+            script->mUnk_1c48.mUnk_10 = 1;
+            script->mUnk_244 = 0;
             return;
         case 5:
-            func_020f4f70(a0, 0x1e);
-            v1->mUnk_10 = 7;
+            func_020f4f70(script, 0x1e);
+            params->mUnk_10 = 7;
             return;
         case 6:
-            v8 = v1->mUnk_00;
-            if (v8 == 4) {
-                v1->mUnk_10 = 7;
+            endRoundKind = params->mUnk_00;
+            if (endRoundKind == 4) {
+                params->mUnk_10 = 7;
                 return;
             }
-            if (v8 == 1) {
-                func_020f4f70(a0, 0x1c);
-            } else if (v8 == 2) {
-                func_020f4f70(a0, 0x24);
+            if (endRoundKind == 1) {
+                func_020f4f70(script, 0x1c);
+            } else if (endRoundKind == 2) {
+                func_020f4f70(script, 0x24);
             }
-            v1->mUnk_10 = 7;
-            a0->mUnk_24c = 0;
+            params->mUnk_10 = 7;
+            script->mUnk_24c = 0;
             return;
         case 7:
-            v1->mUnk_00 = 4;
+            params->mUnk_00 = 4;
             return;
         case 8:
-            func_020f4f70(a0, 0x14);
-            a0->mUnk_240 = 1;
-            v1->mUnk_10 = 9;
+            func_020f4f70(script, 0x14);
+            script->mUnk_240 = TRUE;
+            params->mUnk_10 = 9;
             return;
         case 9:
-            if (a0->mUnk_0c.mUnk_0c == 0) {
+            if (script->mUnk_0c.mUnk_0c == 0) {
                 return;
             }
-            a0->mUnk_1c48.mUnk_10 = 1;
-            a0->mUnk_244 = 0;
+            script->mUnk_1c48.mUnk_10 = 1;
+            script->mUnk_244 = 0;
             return;
         case 0xa:
-            func_020f4f70(a0, 0x1b);
-            v1->mUnk_10 = 0xb;
-            if (a0->mUnk_270 < a0->mUnk_272) {
-                func_020f8b70(2);
+            func_020f4f70(script, 0x1b);
+            params->mUnk_10 = 0xb;
+            if (script->mUnk_270 < script->mUnk_272) {
+                SetDsPointBg(2);
             }
-            a0->mUnk_270 = a0->mUnk_270 + 1;
+            script->mUnk_270 = script->mUnk_270 + 1;
             return;
         case 0xb:
-            if (a0->mUnk_0c.mUnk_0c == 0) {
+            if (script->mUnk_0c.mUnk_0c == 0) {
                 return;
             }
-            if (a0->mUnk_270 <= a0->mUnk_272) {
-                v1->mUnk_10 = 0xc;
+            if (script->mUnk_270 <= script->mUnk_272) {
+                params->mUnk_10 = 0xc;
                 return;
             }
-            a0->mUnk_1c48.mUnk_10 = 1;
-            a0->mUnk_244 = 0;
+            script->mUnk_1c48.mUnk_10 = 1;
+            script->mUnk_244 = 0;
             return;
         case 0xc:
-            if (a0->mUnk_274 >= 4) {
-                func_020f4f70(a0, 0x1d);
+            if (script->mUnk_274 >= 4) {
+                func_020f4f70(script, 0x1d);
             }
-            a0->mUnk_1c48.mUnk_10 = 1;
-            a0->mUnk_244 = 0;
+            script->mUnk_1c48.mUnk_10 = 1;
+            script->mUnk_244 = 0;
             return;
         case 0xd:
-            if (a0->mUnk_0c.mUnk_0c == 0) {
+            if (script->mUnk_0c.mUnk_0c == 0) {
                 return;
             }
-            func_020f4f70(a0, 0x1c);
-            v1->mUnk_10 = 7;
+            func_020f4f70(script, 0x1c);
+            params->mUnk_10 = 7;
             return;
         case 0xe:
-            func_020f4f70(a0, 0x14);
-            a0->mUnk_240 = 1;
-            if (a0->mUnk_0c.mUnk_0c != 0) {
-                a0->mUnk_1c48.mUnk_10 = 1;
-                a0->mUnk_244 = 0;
+            func_020f4f70(script, 0x14);
+            script->mUnk_240 = TRUE;
+            if (script->mUnk_0c.mUnk_0c != 0) {
+                script->mUnk_1c48.mUnk_10 = 1;
+                script->mUnk_244 = 0;
             }
             return;
         case 0xf:
-            func_020f4f70(a0, 0x1f);
-            a0->mUnk_248 = 0;
-            v1->mUnk_10 = 0x10;
+            func_020f4f70(script, 0x1f);
+            script->mUnk_248 = 0;
+            params->mUnk_10 = 0x10;
             return;
         case 0x10:
-            v9 = a0->mUnk_248;
-            a0->mUnk_248 = v9 + 1;
-            if ((u32) v9 >= (u32) (data_0215a008->mUnk_160.mUnk_18 * 0x3c)) {
+            waitFrames = script->mUnk_248;
+            script->mUnk_248 = waitFrames + 1;
+            if ((u32) waitFrames >= (u32) (data_0215a008->mUnk_160.mUnk_18 * 0x3c)) {
                 return;
             }
-            if (v9 < 0x136) {
+            if (waitFrames < 0x136) {
                 return;
             }
-            if (v9 < 0x262) {
-                func_020f4f70(a0, 0x20);
+            if (waitFrames < 0x262) {
+                func_020f4f70(script, 0x20);
                 return;
             }
-            if (v9 < 0x38e) {
-                func_020f4f70(a0, 0x21);
+            if (waitFrames < 0x38e) {
+                func_020f4f70(script, 0x21);
                 return;
             }
-            if (v9 >= 0x4ba) {
+            if (waitFrames >= 0x4ba) {
                 return;
             }
-            func_020f4f70(a0, 0x22);
+            func_020f4f70(script, 0x22);
             return;
         case 0x11:
-            func_020f4f70(a0, 0x23);
+            func_020f4f70(script, 0x23);
             return;
         case 0x12:
-            func_020f4f70(a0, 0x24);
-            v1->mUnk_10 = 7;
+            func_020f4f70(script, 0x24);
+            params->mUnk_10 = 7;
             return;
         case 0x13:
-            a0->mUnk_240 = 1;
-            func_020f4f70(a0, 0x14);
-            if (a0->mUnk_0c.mUnk_0c == 0) {
+            script->mUnk_240 = TRUE;
+            func_020f4f70(script, 0x14);
+            if (script->mUnk_0c.mUnk_0c == 0) {
                 return;
             }
-            a0->mUnk_1c48.mUnk_10 = 1;
-            a0->mUnk_244 = 0;
+            script->mUnk_1c48.mUnk_10 = 1;
+            script->mUnk_244 = 0;
             return;
         case 0x14:
-            func_020f4f70(a0, 0x25);
-            v1->mUnk_10 = 0x15;
+            func_020f4f70(script, 0x25);
+            params->mUnk_10 = 0x15;
             return;
         case 0x15:
-            if (a0->mUnk_0c.mUnk_0c == 0) {
+            if (script->mUnk_0c.mUnk_0c == 0) {
                 return;
             }
-            if (a0->mUnk_274 >= 4) {
-                func_020f4f70(a0, 0x1d);
+            if (script->mUnk_274 >= 4) {
+                func_020f4f70(script, 0x1d);
             }
-            v1->mUnk_10 = 0x16;
+            params->mUnk_10 = 0x16;
             return;
         case 0x17:
-            a0->mUnk_240 = 0;
-            func_020f4f70(a0, 0x26);
+            script->mUnk_240 = FALSE;
+            func_020f4f70(script, 0x26);
             func_020fb044(3);
             func_020f4b5c();
-            v1->mUnk_10 = 0x18;
+            params->mUnk_10 = 0x18;
             return;
         case 0x18:
-            if (a0->mUnk_0c.mUnk_0c == 0) {
+            if (script->mUnk_0c.mUnk_0c == 0) {
                 return;
             }
-            v1->mUnk_10 = 0x19;
-            a0->mUnk_250 = 0x5a;
+            params->mUnk_10 = 0x19;
+            script->mUnk_250 = 0x5a;
             func_020f4bec();
             func_020fb008();
             return;
         case 0x19:
-            v10 = a0->mUnk_250;
-            if (v10 > 0) {
-                a0->mUnk_250 = v10 - 1;
+            endTimer = script->mUnk_250;
+            if (endTimer > 0) {
+                script->mUnk_250 = endTimer - 1;
                 return;
             }
-            v1->mUnk_10 = 0x1a;
-            func_020f8ca0();
+            params->mUnk_10 = 0x1a;
+            OpenDsJudge();
             return;
         case 0x1a:
-            v11 = data_0215a008;
-            if (v11->mPanelId != 0xa) {
+            windows = data_0215a008;
+            if (windows->mPanelId != 0xa) {
                 return;
             }
-            if (v11->mState != 3) {
+            if (windows->mState != 3) {
                 return;
             }
-            func_020f4f70(a0, 0x27);
+            func_020f4f70(script, 0x27);
             return;
         case 0:
         case 0x16:
@@ -433,38 +433,38 @@ void func_020fa374(struct Unk020f4f70 *a0) {
     }
 }
 
-struct SceneHandlers data_02144eb0 = {0,
-                                      'pt@@',
-                                      'Scri',
-                                      func_020f9f54,
-                                      func_020f9f34,
-                                      func_020f9f30,
-                                      func_020f9e90,
-                                      func_020f9e8c,
-                                      (s32(*)()) func_020f9e88,
-                                      func_020f9e70,
-                                      func_020f9e24,
-                                      func_020f9e18,
-                                      func_020f9db8};
+struct SceneHandlers gScriptScene = {0,
+                                     'pt@@',
+                                     'Scri',
+                                     InitScriptScene,
+                                     UpdateScriptScene,
+                                     NopSetupScriptSceneMain,
+                                     UpdateScriptSceneMain,
+                                     NopScriptSceneBeforeTransfer,
+                                     (s32(*)()) NopScriptSceneAfterTransfer,
+                                     SetupScriptSceneEnter,
+                                     UpdateScriptSceneEnter,
+                                     SetupScriptSceneLeave,
+                                     UpdateScriptSceneLeave};
 
-void func_020fa340(void) {
-    s32 v1;
+void ClearScriptText(void) {
+    s32 canvas;
 
-    v1 = func_020f21e4(0, 4);
-    func_020f2664(v1, 0);
-    func_020f2254(0, v1, 0xe);
+    canvas = func_020f21e4(0, 4);
+    func_020f2664(canvas, 0);
+    func_020f2254(0, canvas, 0xe);
 }
 
 void func_020fa2b0(s32 a0) {
-    s32 v1;
-    s32 v2;
+    s32 i;
+    s32 visible;
 
-    v1 = 0;
-    v2 = 0;
+    i = 0;
+    visible = 0;
     do {
-        func_02102c14(2, (u16) (v1 + 5), v2);
-        v1++;
-    } while (v1 < 2);
+        func_02102c14(2, (u16) (i + 5), visible);
+        i++;
+    } while (i < 2);
     switch (a0) {
         default:
             return;
@@ -477,84 +477,84 @@ void func_020fa2b0(s32 a0) {
     }
 }
 
-void func_020f9f54(struct Unk020f4f70 *a0) {
-    struct Console *v1;
-    s32 v3;
-    NNSG2dBinaryFileHeader *v4;
-    NNSG2dBinaryFileHeader *v5;
-    void *v6;
-    NNSG2dBinaryFileHeader *v7;
-    Unk02085d14 *v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    struct Unk020f9f54 *v2;
-    s32 v13;
-    s32 v14;
+void InitScriptScene(struct Unk020f4f70 *state) {
+    struct Console *manager;
+    s32 lineChanged;
+    NNSG2dBinaryFileHeader *rectFile;
+    NNSG2dBinaryFileHeader *layoutFile;
+    void *cellFile;
+    NNSG2dBinaryFileHeader *paletteFile;
+    Unk02085d14 *cellData;
+    s32 canvas;
+    s32 reloadBg;
+    s32 objectShown;
+    s32 i;
+    struct Unk020f9f54 *params;
+    s32 visible;
+    s32 line;
     volatile u16 b4;
     volatile u16 b6;
 
-    v1 = data_02159eb4;
-    v2 = &a0->mUnk_1c48;
-    if (v1->mMode == 6) {
-        v1->mUnk_483c = 0x2000;
+    manager = data_02159eb4;
+    params = &state->mUnk_1c48;
+    if (manager->mMode == 6) {
+        manager->mUnk_483c = 0x2000;
     }
     func_020ff1b4(9);
-    a0->mUnk_00 = 0;
-    a0->mUnk_08 = 0;
-    a0->mUnk_230 = 0;
-    a0->mUnk_234 = 0;
-    a0->mUnk_238 = 0;
-    a0->mUnk_240 = 0;
-    a0->mUnk_244 = 0;
-    a0->mUnk_248 = 0;
-    a0->mUnk_24c = 0;
-    a0->mUnk_250 = 0;
-    a0->mUnk_23c = 0;
+    state->mUnk_00 = 0;
+    state->mUnk_08 = 0;
+    state->mUnk_230 = FALSE;
+    state->mUnk_234 = 0;
+    state->mUnk_238 = 0;
+    state->mUnk_240 = FALSE;
+    state->mUnk_244 = 0;
+    state->mUnk_248 = 0;
+    state->mUnk_24c = 0;
+    state->mUnk_250 = 0;
+    state->mUnk_23c = FALSE;
     b4 = 0;
-    MIi_CpuClear16(b4, &a0->mUnk_254, 0x14);
+    MIi_CpuClear16(b4, &state->mUnk_254, 0x14);
     b6 = 0;
-    MIi_CpuClear16(b6, &a0->mUnk_268, 8);
-    v3 = 0;
-    if (v2->mUnk_0c != v2->mUnk_08) {
-        v3 = 1;
+    MIi_CpuClear16(b6, &state->mUnk_268, 8);
+    lineChanged = 0;
+    if (params->mUnk_0c != params->mUnk_08) {
+        lineChanged = 1;
     }
-    if (v3 != 0) {
-        v4 = func_020ff0dc(9, "/script.bnbl");
-        v5 = func_020ff0dc(9, "/script.bncl");
-        v6 = func_020ff0dc(9, "/script.nce.bncd");
-        v7 = func_020ff0dc(9, "/script.NCLR");
-        func_0210350c(2, v4);
-        func_02103540(2, v5);
-        func_0210334c(2, v6);
-        func_021032f0(2, v7);
+    if (lineChanged != 0) {
+        rectFile = func_020ff0dc(9, "/script.bnbl");
+        layoutFile = func_020ff0dc(9, "/script.bncl");
+        cellFile = func_020ff0dc(9, "/script.nce.bncd");
+        paletteFile = func_020ff0dc(9, "/script.NCLR");
+        func_0210350c(2, rectFile);
+        func_02103540(2, layoutFile);
+        func_0210334c(2, cellFile);
+        func_021032f0(2, paletteFile);
     }
     func_02102c14(2, 3, 0);
     func_02102c14(2, 4, 0);
     func_020f2774();
-    v8 = func_021032b0(2);
-    func_020f2314(0, v8, func_021032d0(2), 4, 0);
-    v9 = func_020f21e4(0, 4);
-    func_020f2664(v9, 0);
-    func_020f2254(0, v9, 0xe);
-    v10 = 0;
-    if (v2->mUnk_0c != v2->mUnk_08) {
-        v10 = 1;
+    cellData = func_021032b0(2);
+    func_020f2314(0, cellData, func_021032d0(2), 4, 0);
+    canvas = func_020f21e4(0, 4);
+    func_020f2664(canvas, 0);
+    func_020f2254(0, canvas, 0xe);
+    reloadBg = 0;
+    if (params->mUnk_0c != params->mUnk_08) {
+        reloadBg = 1;
     }
-    if (v10 != 0) {
+    if (reloadBg != 0) {
         data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
         data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
         func_020ed458(9, "/script.NCLR", "/bg_script.NCGR", "", "/bg_script.NSCR");
     }
-    v11 = a0->mUnk_08;
-    v12 = 0;
-    v13 = 0;
+    objectShown = state->mUnk_08;
+    i = 0;
+    visible = 0;
     do {
-        func_02102c14(2, (u16) (v12 + 5), v13);
-        v12++;
-    } while (v12 < 2);
-    switch (v11) {
+        func_02102c14(2, (u16) (i + 5), visible);
+        i++;
+    } while (i < 2);
+    switch (objectShown) {
         case 1:
             func_02102c14(2, 5, 1);
             break;
@@ -562,9 +562,9 @@ void func_020f9f54(struct Unk020f4f70 *a0) {
             func_02102c14(2, 6, 1);
             break;
     }
-    func_020fac74(a0);
-    v14 = v2->mUnk_08;
-    switch (v14) {
+    InitScriptSlide(state);
+    line = params->mUnk_08;
+    switch (line) {
         case 4:
         case 5:
         case 7:
@@ -586,47 +586,47 @@ void func_020f9f54(struct Unk020f4f70 *a0) {
             func_020ed59c(2, 2, 5);
             break;
         case 0x14:
-            func_020f909c();
+            OpenDsPoint();
             break;
     }
-    func_020f69e0(&a0->mUnk_0c);
-    func_020f4f70(a0, v2->mUnk_08);
-    v2->mUnk_08 = 0;
+    func_020f69e0(&state->mUnk_0c);
+    func_020f4f70(state, params->mUnk_08);
+    params->mUnk_08 = 0;
     func_020f98f8(0);
 }
 
-void func_020f9f34(struct Unk020f4f70 *a0) {
-    s32 v1;
-    struct Unk020f9f54 *v2;
+void UpdateScriptScene(struct Unk020f4f70 *script) {
+    s32 kind;
+    struct Unk020f9f54 *params;
 
-    v1 = a0->mUnk_1c48.mUnk_00;
-    v2 = &a0->mUnk_1c48;
-    if (v1 != 4) {
-        v2->mUnk_04 = v1;
+    kind = script->mUnk_1c48.mUnk_00;
+    params = &script->mUnk_1c48;
+    if (kind != 4) {
+        params->mUnk_04 = kind;
     }
 }
 
-void func_020f9f30(void) {}
+void NopSetupScriptSceneMain(void) {}
 
-void func_020f9e90(struct Unk020f4f70 *a0) {
-    struct Unk020f9f54 *v1;
-    s32 v2;
-    s32 v3;
+void UpdateScriptSceneMain(struct Unk020f4f70 *script) {
+    struct Unk020f9f54 *params;
+    s32 line;
+    s32 mode;
 
-    v1 = &a0->mUnk_1c48;
-    v2 = v1->mUnk_08;
-    if (v2 != 0) {
-        func_020f4f70(a0, v2);
-        v1->mUnk_08 = 0;
+    params = &script->mUnk_1c48;
+    line = params->mUnk_08;
+    if (line != 0) {
+        func_020f4f70(script, line);
+        params->mUnk_08 = 0;
     }
-    func_020f66a4(&a0->mUnk_0c);
-    v3 = data_02159eb4->mMode;
-    switch (v3) {
+    func_020f66a4(&script->mUnk_0c);
+    mode = data_02159eb4->mMode;
+    switch (mode) {
         case 5:
-            func_020faae0(a0);
+            UpdateDcScript(script);
             return;
         case 6:
-            func_020fa374(a0);
+            UpdateDsScript(script);
             return;
         case 0:
         case 1:
@@ -640,39 +640,39 @@ void func_020f9e90(struct Unk020f4f70 *a0) {
     }
 }
 
-void func_020f9e8c(void) {}
+void NopScriptSceneBeforeTransfer(void) {}
 
-void func_020f9e88(void) {}
+void NopScriptSceneAfterTransfer(void) {}
 
-void func_020f9e70(struct Unk020f4f70 *a0) {
-    a0->mUnk_00 = 0;
+void SetupScriptSceneEnter(struct Unk020f4f70 *script) {
+    script->mUnk_00 = 0;
     func_02003d80(0x10);
 }
 
-void func_020f9e24(struct Unk020f4f70 *a0) {
-    s32 v1;
+void UpdateScriptSceneEnter(struct Unk020f4f70 *script) {
+    s32 level;
 
-    a0->mUnk_00 = a0->mUnk_00 + 1;
-    v1 = a0->mUnk_00;
-    if (v1 > 0x10) {
+    script->mUnk_00 = script->mUnk_00 + 1;
+    level = script->mUnk_00;
+    if (level > 0x10) {
         func_020edc34();
         return;
     }
-    func_020ece5c(2, &a0->mUnk_f0, v1, 0x10);
+    func_020ece5c(2, &script->mUnk_f0, level, 0x10);
 }
 
-void func_020f9e18(struct Unk020f4f70 *a0) {
-    a0->mUnk_00 = 0x10;
+void SetupScriptSceneLeave(struct Unk020f4f70 *script) {
+    script->mUnk_00 = 0x10;
 }
 
-void func_020f9db8(struct Unk020f4f70 *a0) {
-    s32 v1;
+void UpdateScriptSceneLeave(struct Unk020f4f70 *script) {
+    s32 level;
 
-    a0->mUnk_00 = a0->mUnk_00 - 1;
-    v1 = a0->mUnk_00;
-    if (v1 < 0) {
-        data_02159eb4->mLeaveDone = 1;
+    script->mUnk_00 = script->mUnk_00 - 1;
+    level = script->mUnk_00;
+    if (level < 0) {
+        data_02159eb4->mLeaveDone = TRUE;
         return;
     }
-    func_020ece5c(2, &a0->mUnk_f0, v1, 0x10);
+    func_020ece5c(2, &script->mUnk_f0, level, 0x10);
 }

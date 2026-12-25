@@ -106,7 +106,7 @@ void func_021054e4(void) {
         v2++;
         v3++;
     } while (v4 < 3);
-    func_020f9614(1);
+    SetKeepTouchEnabled(1);
 }
 
 void func_021054c4(s32 *a0) {

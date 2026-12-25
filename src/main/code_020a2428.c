@@ -223,8 +223,8 @@ void func_020a322c(struct Unk020a2428 *a0) {
     func_020f1d00(0, 0x19);
     func_020f1ba4(0, v4, 0x19, 9, v29);
     func_020a3908(a0);
-    func_020f9aec();
-    func_020f9614(0);
+    ResetKeepButtons();
+    SetKeepTouchEnabled(0);
     v30 = 0;
     v31 = a0->mUnk_ec;
     data_02159eb4->mLayers[0].mBgImage.mUnk_20 = 3;
@@ -259,7 +259,7 @@ void func_020a322c(struct Unk020a2428 *a0) {
 void func_020a3228(void) {}
 
 void func_020a31f4(struct Unk020a2428 *a0) {
-    func_020f9614(1);
+    SetKeepTouchEnabled(1);
     a0->mUnk_00 = 0;
     a0->mUnk_20 = 0;
     a0->mUnk_10 = -1;
@@ -331,10 +331,10 @@ void func_020a2428(struct Unk020a2428 *a0, s32 a1) {
                 v3 = 0;
             }
             if (v3 != 0) {
-                func_020f9614(0);
+                SetKeepTouchEnabled(0);
                 return;
             }
-            func_020f9614(1);
+            SetKeepTouchEnabled(1);
             if (data_02159e64->mUnk_a4 != 0) {
                 func_020d2c64(8, a0->mUnk_14, 0, 0, 1);
                 return;
@@ -362,7 +362,7 @@ void func_020a2428(struct Unk020a2428 *a0, s32 a1) {
                     if (func_020a3c0c(a0, v7) == 0) {
                         return;
                     }
-                    func_020f9614(0);
+                    SetKeepTouchEnabled(0);
                     func_02102d24(2, (u16) a0->mUnk_0c, 1);
                     func_020d2c38();
                     func_0208ff8c(3);
@@ -372,7 +372,7 @@ void func_020a2428(struct Unk020a2428 *a0, s32 a1) {
                     if (func_020a3b78(a0, v7) == 0) {
                         return;
                     }
-                    func_020f9614(0);
+                    SetKeepTouchEnabled(0);
                     func_02102d24(2, (u16) (a0->mUnk_10 + 3), 1);
                     func_020d2c38();
                     func_0208ff8c(3);
@@ -382,7 +382,7 @@ void func_020a2428(struct Unk020a2428 *a0, s32 a1) {
                     if (func_020a3c0c(a0, v7) == 0 && func_020a3b78(a0, v7) == 0) {
                         return;
                     }
-                    func_020f9614(0);
+                    SetKeepTouchEnabled(0);
                     v9 = a0->mUnk_0c;
                     if (v9 >= 0) {
                         v10 = v9;
@@ -554,7 +554,7 @@ void func_020a2428(struct Unk020a2428 *a0, s32 a1) {
             if (data_02159eb4->mKeepPressDone != 1) {
                 return;
             }
-            func_020f8460();
+            RequestDogHotelTopScene();
             return;
         case 6:
             if (data_02159e64->mUnk_a4 == 0) {
