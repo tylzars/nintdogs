@@ -518,7 +518,7 @@ u16 *GetFieldMessageInsert(s32 tag, s32 index) {
         case 0x30000:
             if (index == 1) {
                 text =
-                    FindFriendByDogOwner(GetDogSaveData(GetDogObject(gFieldSetup->mGuestDogIndex)))->mUnk_00.mNickName;
+                    FindFriendByDogOwner(GetDogSaveData(GetDogObject(gFieldSetup->mGuestDogIndex)))->mProfile.mNickName;
             }
             break;
         case 0x30002:

@@ -183,7 +183,7 @@ struct LightNode *CreateLight(NNSFndHeapHandle heap, s32 lightId) {
     InitObjectNode(&light->mNode, 2);
     light->mNode.mUpdateCallback = (void (*)()) UpdateLight;
     light->mNode.mDrawCallback = NULL;
-    ClearListLink(&light->mUnk_1c);
+    ClearListLink(&light->mLink);
     light->mLightId = lightId;
     light->mColor = 0x7fff;
     light->mDirX = 0;
@@ -196,7 +196,7 @@ void InitLight(struct LightNode *light, s32 lightId) {
     InitObjectNode(&light->mNode, 2);
     light->mNode.mUpdateCallback = (void (*)()) UpdateLight;
     light->mNode.mDrawCallback = NULL;
-    ClearListLink(&light->mUnk_1c);
+    ClearListLink(&light->mLink);
     light->mLightId = lightId;
     light->mColor = 0x7fff;
     light->mDirX = 0;
@@ -214,7 +214,7 @@ void *CreateGroupNode(NNSFndHeapHandle heap) {
 
     group = HeapAlloc(heap, 0x24);
     InitObjectNode(&group->mNode, 4);
-    ClearListLink(&group->mUnk_1c);
+    ClearListLink(&group->mLink);
     return group;
 }
 
@@ -223,7 +223,7 @@ void InitGroupNode(void *node) {
 
     group = node;
     InitObjectNode(&group->mNode, 4);
-    ClearListLink(&group->mUnk_1c);
+    ClearListLink(&group->mLink);
 }
 
 void InitCamera(struct Camera *camera) {
@@ -233,7 +233,7 @@ void InitCamera(struct Camera *camera) {
     InitObjectNode(&camera->mNode, 1);
     camera->mNode.mUpdateCallback = (void (*)()) UpdateCamera;
     camera->mNode.mDrawCallback = NULL;
-    ClearListLink(&camera->mUnk_1c);
+    ClearListLink(&camera->mLink);
     camera->mDualScreen = 0;
     camera->mScreenHalfBits = 0;
     camera->mUnk_28 = 0;

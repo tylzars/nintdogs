@@ -23,7 +23,7 @@ struct DogAnmBuffer {
 struct ItemModelName {
     /* 0 */ char *mArcName;
     /* 4 */ char *mModelName;
-    /* 8 */ s32 mUnk_08;
+    /* 8 */ s32 mUsesPrefix;
 };
 
 extern char *gDogArcMountName;

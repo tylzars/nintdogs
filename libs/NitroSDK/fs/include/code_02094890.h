@@ -115,7 +115,7 @@ extern u32 gNoiseChunkCount;
 
 struct MicBlowResult;
 struct MicSampleBlock;
-struct Unk02158ac4;
+struct MicRecognizer;
 
 struct MicBlowResult {
     /* 0 */ s32 mShortEnded;

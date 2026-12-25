@@ -308,15 +308,15 @@ s32 UpdateSaveQueue(s32 noWait) {
     struct SaveData *endData;
 
     saveData = gSaveData;
-    if (saveData->mUnk_00 == 0) {
+    if (saveData->mQueueBusy == 0) {
         return 1;
     }
-    if (saveData->mUnk_06 > 0) {
-        writeState = saveData->mUnk_08;
+    if (saveData->mQueueCount > 0) {
+        writeState = saveData->mQueueState;
         switch (writeState) {
             case 0:
-                entry = &saveData->mUnk_0c[saveData->mUnk_04];
-                saveData->mUnk_08 = 1;
+                entry = &saveData->mQueue[saveData->mQueueIndex];
+                saveData->mQueueState = 1;
                 if (entry->mHasChecksum != 0) {
                     block = GetSaveBlock(0, 0);
                     WriteSaveBufferFooter(GetSaveEntryData(block, 0), block->mEntrySize, TRUE);
@@ -330,14 +330,14 @@ s32 UpdateSaveQueue(s32 noWait) {
                 }
                 if (isWritten != 0) {
                     advanceData = gSaveData;
-                    advanceData->mUnk_04++;
+                    advanceData->mQueueIndex++;
                     indexData = gSaveData;
-                    nextIndex = indexData->mUnk_04;
-                    if (nextIndex >= indexData->mUnk_06) {
-                        indexData->mUnk_08 = 2;
-                        gSaveData->mUnk_04 = 0;
+                    nextIndex = indexData->mQueueIndex;
+                    if (nextIndex >= indexData->mQueueCount) {
+                        indexData->mQueueState = 2;
+                        gSaveData->mQueueIndex = 0;
                         restartData = gSaveData;
-                        firstEntry = &restartData->mUnk_0c[restartData->mUnk_04];
+                        firstEntry = &restartData->mQueue[restartData->mQueueIndex];
                         if (firstEntry->mHasChecksum != 0) {
                             firstBlock = GetSaveBlock(0, 0);
                             WriteSaveBufferFooter(GetSaveMirrorData(firstBlock, 0), firstBlock->mEntrySize, TRUE);
@@ -345,7 +345,7 @@ s32 UpdateSaveQueue(s32 noWait) {
                         WriteSaveDataAsync(firstEntry->mOffset + 0x20000, firstEntry->mMirrorData, firstEntry->mSize, 0,
                                            0);
                     } else {
-                        nextEntry = &indexData->mUnk_0c[(s16) nextIndex];
+                        nextEntry = &indexData->mQueue[(s16) nextIndex];
                         if (nextEntry->mHasChecksum != 0) {
                             nextBlock = GetSaveBlock(0, 0);
                             WriteSaveBufferFooter(GetSaveEntryData(nextBlock, 0), nextBlock->mEntrySize, TRUE);
@@ -361,13 +361,13 @@ s32 UpdateSaveQueue(s32 noWait) {
                 }
                 if (isMirrorWritten != 0) {
                     mirrorAdvanceData = gSaveData;
-                    mirrorAdvanceData->mUnk_04++;
+                    mirrorAdvanceData->mQueueIndex++;
                     mirrorIndexData = gSaveData;
-                    mirrorIndex = mirrorIndexData->mUnk_04;
-                    if (mirrorIndex >= mirrorIndexData->mUnk_06) {
-                        mirrorIndexData->mUnk_08 = 3;
+                    mirrorIndex = mirrorIndexData->mQueueIndex;
+                    if (mirrorIndex >= mirrorIndexData->mQueueCount) {
+                        mirrorIndexData->mQueueState = 3;
                     } else {
-                        mirrorEntry = &mirrorIndexData->mUnk_0c[(s16) mirrorIndex];
+                        mirrorEntry = &mirrorIndexData->mQueue[(s16) mirrorIndex];
                         if (mirrorEntry->mHasChecksum != 0) {
                             mirrorBlock = GetSaveBlock(0, 0);
                             WriteSaveBufferFooter(GetSaveMirrorData(mirrorBlock, 0), mirrorBlock->mEntrySize, TRUE);
@@ -381,12 +381,12 @@ s32 UpdateSaveQueue(s32 noWait) {
                 break;
         }
     }
-    if (gSaveData->mUnk_08 == 3) {
+    if (gSaveData->mQueueState == 3) {
         CARD_UnlockBackup(gSaveLockId);
-        gSaveData->mUnk_00 = 0;
+        gSaveData->mQueueBusy = 0;
     }
     endData = gSaveData;
-    return endData->mUnk_04 == endData->mUnk_06;
+    return endData->mQueueIndex == endData->mQueueCount;
 }
 
 static inline u16 ComputeSeedRandom(s32 random, u16 range) {
@@ -481,15 +481,15 @@ void InitOwnerProfile(struct OwnerProfile *profile) {
     dateTime.mUnk_00B[0] = time->mSecond;
     dateTime.mUnk_00B[6] = nameIndex;
     dateTime.mUnk_00B[7] = nameIndex;
-    profile->mUnk_00B[0] = macLast;
-    profile->mUnk_00B[1] = macAddress[4];
-    profile->mUnk_00B[2] = macAddress[3];
+    profile->mProfileIdBytes[0] = macLast;
+    profile->mProfileIdBytes[1] = macAddress[4];
+    profile->mProfileIdBytes[2] = macAddress[3];
     hash = (dateTime.mUnk_00.mLowWord + dateTime.mUnk_00.mHighWord) * 0x10dcd + 1;
-    profile->mUnk_00B[3] = hash >> 8;
-    profile->mUnk_00B[4] = macAddress[2];
-    profile->mUnk_00B[5] = hash;
-    profile->mUnk_00B[6] = macAddress[1];
-    profile->mUnk_00B[7] = macAddress[0];
+    profile->mProfileIdBytes[3] = hash >> 8;
+    profile->mProfileIdBytes[4] = macAddress[2];
+    profile->mProfileIdBytes[5] = hash;
+    profile->mProfileIdBytes[6] = macAddress[1];
+    profile->mProfileIdBytes[7] = macAddress[0];
     for (nameIndex = 0; nameIndex < ownerInfo.mNickNameLength; nameIndex++) {
         if (nameIndex < 0xa) {
             profile->mNickName[nameIndex] = ownerInfo.mNickName[nameIndex];

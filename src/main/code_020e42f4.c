@@ -213,7 +213,7 @@ void ApplyNetPartnerData(struct NetConnectModeWork *work) {
     data = gFieldWork->mReceivedNetData;
     if (data->mUnk_26b8.mIsRecorded != 0) {
         voice = gPartnerVoice;
-        SetLastProfileId(&GetNetDataOwnerProfile(data)->mUnk_00.mUnk_00);
+        SetLastProfileId(&GetNetDataOwnerProfile(data)->mProfile.mProfileId);
         CopyNetDataVoice(voice, data);
         UsePartnerVoice();
     }
@@ -221,7 +221,7 @@ void ApplyNetPartnerData(struct NetConnectModeWork *work) {
     if (args) {
         args->mUnk_04 = data->mUnk_26b8.mIsRecorded;
     }
-    profile = &GetNetDataOwnerProfile(gFieldWork->mReceivedNetData)->mUnk_00.mUnk_00;
+    profile = &GetNetDataOwnerProfile(gFieldWork->mReceivedNetData)->mProfile.mProfileId;
     address = GetNetDataMacAddress(gFieldWork->mReceivedNetData);
     if (IsNewUnlockSender(profile, address) != 0) {
         dogKind = GetNetDataDog(gFieldWork->mReceivedNetData)->mBreed;
@@ -389,7 +389,7 @@ void UpdateNetConnectModeWork(struct NetConnectModeWork *work) {
             }
             work->mState = 1;
             work->mDone = 1;
-            if (gSystemFlags.mUnk_02 == 0) {
+            if (gSystemFlags.mPictoChatScanOn == 0) {
                 return;
             }
             StartPictoChatScan();

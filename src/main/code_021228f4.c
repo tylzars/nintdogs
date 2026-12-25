@@ -90,7 +90,7 @@ void InitFriendInfoScene(struct FriendInfoScene *scene) {
 
     self->mUnk_08 = 0;
     LoadConsoleArchive(0x16);
-    LoadOwnerIconImage(GetConsoleArchiveHeap(), profile->mUnk_00.mUnk_58B, &ownerIcon);
+    LoadOwnerIconImage(GetConsoleArchiveHeap(), profile->mProfile.mSignedIconNo, &ownerIcon);
     rects = FindConsoleFile(0x16, "/friendInfo.bnbl");
     cellLayout = FindConsoleFile(0x16, "/friendInfo.bncl");
     nceData = FindConsoleFile(0x16, "/fs_friendInfo_obj.nce.bncd");
@@ -124,12 +124,12 @@ void InitFriendInfoScene(struct FriendInfoScene *scene) {
                     }
                     break;
                 case 3:
-                    PrintTextBox(0, labelLayout, boxIds.mIds[i], labelIds.mIds[i], profile->mUnk_00.mNickName);
+                    PrintTextBox(0, labelLayout, boxIds.mIds[i], labelIds.mIds[i], profile->mProfile.mNickName);
                     break;
                 case 4:
-                    MIi_CpuCopy16(profile->mUnk_00.mComment, commentFirstLine, 0x1a);
+                    MIi_CpuCopy16(profile->mProfile.mComment, commentFirstLine, 0x1a);
                     commentFirstLine[13] = 0xa;
-                    MIi_CpuCopy16(profile->mUnk_00.mUnk_3c, commentSecondLine, 0x1a);
+                    MIi_CpuCopy16(profile->mProfile.mCommentSecondLine, commentSecondLine, 0x1a);
                     firstChar = commentSecondLine[0];
                     commentSecondLine[13] = 0;
                     if (firstChar == 0) {
@@ -139,8 +139,9 @@ void InitFriendInfoScene(struct FriendInfoScene *scene) {
                     break;
                 case 5:
                     messages = gMessageFiles->mMessages[11];
-                    PrintTextBox(0, labelLayout, boxIds.mIds[i], labelIds.mIds[i],
-                                 GetMessageTextById(messages, GetTrainerRank(profile->mUnk_00.mUnk_08) + 0x2f45, NULL));
+                    PrintTextBox(
+                        0, labelLayout, boxIds.mIds[i], labelIds.mIds[i],
+                        GetMessageTextById(messages, GetTrainerRank(profile->mProfile.mTrainerPoints) + 0x2f45, NULL));
                     break;
             }
         }
@@ -153,9 +154,9 @@ void InitFriendInfoScene(struct FriendInfoScene *scene) {
                                  dogIcon.mPalette, 0, 0);
         }
     }
-    InitNumberDisplay(&self->mBirthMonthText, 2, 0x2b, 0x15, 2, profile->mUnk_00.mBirthMonth, 1, 0);
-    InitNumberDisplay(&self->mBirthDayText, 2, 0x2b, 0x18, 2, profile->mUnk_00.mBirthDay, 1, 0);
-    InitNumberDisplay(&self->mUnk_b4, 2, 0x1f, 0x1a, 5, profile->mUnk_00.mUnk_08, 1, 0);
+    InitNumberDisplay(&self->mBirthMonthText, 2, 0x2b, 0x15, 2, profile->mProfile.mBirthMonth, 1, 0);
+    InitNumberDisplay(&self->mBirthDayText, 2, 0x2b, 0x18, 2, profile->mProfile.mBirthDay, 1, 0);
+    InitNumberDisplay(&self->mUnk_b4, 2, 0x1f, 0x1a, 5, profile->mProfile.mTrainerPoints, 1, 0);
     for (i = 0; i < 0x37; i++) {
         SetCellVisible(2, (u16) i, FALSE);
     }
@@ -235,7 +236,7 @@ void UpdateFriendInfoSceneMain(struct FriendInfoScene *scene) {
             }
             if (enterDone != 0) {
                 scene->mNextState = FRIEND_INFO_STATE_MAIN;
-                if (IsLastProfileId(&GetFriendRecord(*friendIndex)->mUnk_00.mUnk_00) != 0) {
+                if (IsLastProfileId(&GetFriendRecord(*friendIndex)->mProfile.mProfileId) != 0) {
                     PlayFriendInfoVoice();
                 }
             }

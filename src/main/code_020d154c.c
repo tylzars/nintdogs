@@ -23,24 +23,25 @@
 #include "reset_interrupts_halt_5.h"
 #include "main/data_021314d4.h"
 
-static char data_02143c10[] = "Dog";
-static char data_02143c14[] = "Voice";
-static char data_02143c34[] = "HotelDog";
-static char data_02143c28[] = "SoundCol";
-static char data_02143c40[] = "HotelSC ";
-static char data_02143c1c[] = "Friend  ";
-static char data_02143c4c[] = "Registory";
+static char gDogBlockName[] = "Dog";
+static char gVoiceBlockName[] = "Voice";
+static char gHotelDogBlockName[] = "HotelDog";
+static char gSoundColBlockName[] = "SoundCol";
+static char gHotelSCBlockName[] = "HotelSC ";
+static char gFriendBlockName[] = "Friend  ";
+static char gRegistryBlockName[] = "Registory";
 
-const struct BlockInfo gSaveBlockInfos[7] = {
-    {data_02143c4c, 0x6b0, 1}, {data_02143c10, 0x900, 1},    {data_02143c28, 0x188, 0x14}, {data_02143c14, 0x4e44, 1},
-    {data_02143c34, 0x900, 1}, {data_02143c40, 0x188, 0x14}, {data_02143c1c, 0x2014, 1}};
+const struct BlockInfo gSaveBlockInfos[7] = {{gRegistryBlockName, 0x6b0, 1},    {gDogBlockName, 0x900, 1},
+                                             {gSoundColBlockName, 0x188, 0x14}, {gVoiceBlockName, 0x4e44, 1},
+                                             {gHotelDogBlockName, 0x900, 1},    {gHotelSCBlockName, 0x188, 0x14},
+                                             {gFriendBlockName, 0x2014, 1}};
 
 static inline void SetStampClockOffset(struct OptionSettings *record, s64 clockValue) {
-    enum { func_020d1bd4_enum = -1 } mask;
+    enum { STAMP_WORD_MASK = -1 } mask;
     s32 low;
     s32 high;
 
-    mask = func_020d1bd4_enum;
+    mask = STAMP_WORD_MASK;
     low = (s32) clockValue & mask;
     high = (s32) (clockValue >> 32) & mask;
     record->mTimeStamp.mClockOffsetLow = low;
@@ -59,13 +60,13 @@ static inline void AddSaveEntry(s32 offset, void *data, void *mirrorData, s32 si
     struct SaveEntry *entry;
 
     saveData = gSaveData;
-    entry = &saveData->mUnk_0c[saveData->mUnk_06];
+    entry = &saveData->mQueue[saveData->mQueueCount];
     entry->mOffset = offset;
     entry->mData = data;
     entry->mMirrorData = mirrorData;
     entry->mSize = size;
     entry->mHasChecksum = hasChecksum;
-    gSaveData->mUnk_06++;
+    gSaveData->mQueueCount++;
 }
 
 static inline u16 ComputeSaveChecksum(u8 *data, u32 size) {
@@ -108,7 +109,7 @@ void InitOwnerProfileIfEmpty(void) {
     struct OwnerProfile *profileWords;
 
     profileWords = &gSaveData->mMainData->mOwnerID;
-    if (profileWords->mUnk_00.mFirstWord == 0 && profileWords->mUnk_00.mSecondWord == 0) {
+    if (profileWords->mProfileId.mFirstWord == 0 && profileWords->mProfileId.mSecondWord == 0) {
         InitOwnerProfile(profileWords);
     }
 }
@@ -123,7 +124,7 @@ void ResetSaveEntryData(struct SaveArea *block, s32 index) {
     s64 clockValue;
     s16 fillIndex;
     s32 startId;
-    struct Unk020ce174 *walkData;
+    struct StoredWalkData *walkData;
     struct WalkNpcEntry *walkRecord;
     struct UnlockEntry *unlock;
     s16 contestRow;
@@ -175,7 +176,7 @@ void ResetSaveEntryData(struct SaveArea *block, s32 index) {
             ownerStatus->mTimeStamp.mMonth = date.mMonth;
             ownerStatus->mTimeStamp.mYear = date.mYear;
             ownerStatus->mMoney = data_021314ec;
-            startId = data_021314e0;
+            startId = gStartInteriorId;
             ownerStatus->mInterior = startId;
             ownerStatus->mSelectedDisc = -1;
             ownerStatus->mOrderedInterior = 0xffff;
@@ -189,9 +190,9 @@ void ResetSaveEntryData(struct SaveArea *block, s32 index) {
             ownerStatus->pad_2b[0] = 0;
             walkData = &registry->mWalkData;
             for (fillIndex = 0; fillIndex < 4; fillIndex++) {
-                walkData->mUnk_00[fillIndex] = -1;
+                walkData->mBlockMapIndices[fillIndex] = -1;
             }
-            walkRecord = walkData->mUnk_04;
+            walkRecord = walkData->mNpcEntries;
             for (walkIndex = 0; walkIndex < 8; walkIndex++) {
                 walkRecord->mNpcDogIndex = -1;
                 walkRecord->mUnk_02 = 0;
@@ -216,16 +217,16 @@ void ResetSaveEntryData(struct SaveArea *block, s32 index) {
             item.mKind = 3;
             item.mItemId = startId;
             AddItem(&item, 2);
-            itemTotal = data_021314dc;
+            itemTotal = gStartOwnedInteriorCount;
             for (itemPos = 0; itemPos < itemTotal; itemPos++) {
-                itemId = data_021314f0[itemPos];
+                itemId = gStartOwnedInteriorIds[itemPos];
                 item.mKind = 3;
                 item.mItemId = itemId;
                 AddItem(&item, 1);
             }
-            otherTotal = data_021314d4;
+            otherTotal = gStartBreedCount;
             for (otherPos = 0; otherPos < otherTotal; otherPos++) {
-                otherId = data_021314f8[otherPos];
+                otherId = gStartBreedIds[otherPos];
                 item.mKind = 4;
                 item.mItemId = otherId;
                 AddItem(&item, 1);
@@ -376,14 +377,14 @@ s32 QueueSaveEntryWrite(struct SaveArea *block, s32 index, s32 hasChecksum) {
     s32 size;
     struct BlockFooter *footer;
     s32 offset;
-    enum { func_020d18ac_enum } result;
+    enum { SAVE_CHANGE_NOT_QUEUED } result;
 
     size = block->mEntrySize;
     offset = size * index;
     data = block->mBuffers[0] + offset;
     mirrorData = block->mBuffers[1] + offset;
     footer = data + size - 8;
-    result = func_020d18ac_enum;
+    result = SAVE_CHANGE_NOT_QUEUED;
     if (hasChecksum != 0) {
         AddSaveEntry(block->mCardOffset + offset, data, mirrorData, size, hasChecksum);
         return result;

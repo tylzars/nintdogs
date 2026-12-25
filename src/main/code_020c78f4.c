@@ -214,15 +214,15 @@ u32 OpenFileFastWrapper(FSFile *file, FSFileID fileId) {
 void *LoadFileToHeap(NNSFndHeapHandle heap, char *path) {
     void *data;
     u32 size;
-    struct Unk020c7020Z file;
+    struct PaddedFile file;
 
     data = NULL;
-    InitFile(&file.mUnk_00);
-    if (FS_OpenFile(&file.mUnk_00, path) != 0) {
-        size = file.mUnk_00.mProp.w.mUnk_08 - file.mUnk_00.mProp.w.mUnk_04;
+    InitFile(&file.mFile);
+    if (FS_OpenFile(&file.mFile, path) != 0) {
+        size = file.mFile.mProp.w.mUnk_08 - file.mFile.mProp.w.mUnk_04;
         data = HeapAlloc(heap, size);
-        FS_ReadFile(&file.mUnk_00, data, size);
-        FS_CloseFile(&file.mUnk_00);
+        FS_ReadFile(&file.mFile, data, size);
+        FS_CloseFile(&file.mFile);
     }
     return data;
 }
@@ -232,21 +232,21 @@ FSArchive *LoadArchiveToHeap(void *heap, void *mountName, char *path) {
     FSArchive *archive;
     u8 *block;
     s32 size;
-    struct Unk020c7020Z file;
+    struct PaddedFile file;
 
     archive = NULL;
-    InitFile(&file.mUnk_00);
-    if (FS_OpenFile(&file.mUnk_00, path) != 0) {
-        size = file.mUnk_00.mProp.w.mUnk_08 - file.mUnk_00.mProp.w.mUnk_04;
+    InitFile(&file.mFile);
+    if (FS_OpenFile(&file.mFile, path) != 0) {
+        size = file.mFile.mProp.w.mUnk_08 - file.mFile.mProp.w.mUnk_04;
         block = HeapAllocAligned(heap, ((size + 0xf) & ~0xf) + 0x60, 0x10);
         if (block != NULL) {
             header = (NNSiFndArchiveHeader *) (block + 0x60);
-            if (size == FS_ReadFile(&file.mUnk_00, header, size) &&
+            if (size == FS_ReadFile(&file.mFile, header, size) &&
                 ArchiveLoadFromMemory(block, mountName, header) != 0) {
                 archive = (FSArchive *) block;
             }
         }
-        FS_CloseFile(&file.mUnk_00);
+        FS_CloseFile(&file.mFile);
     }
     return archive;
 }

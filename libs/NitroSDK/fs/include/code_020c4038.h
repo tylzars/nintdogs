@@ -4,7 +4,7 @@
 #include "code_02071e20.h"
 #include "code_020aa218.h"
 
-struct Unk020c4abc;
+struct ToyBirdWork;
 struct ItemObject;
 struct RestRotation;
 struct DogCamera;
@@ -31,7 +31,7 @@ void BounceToyBirdOffDog(struct ItemObject *item, Vec3 *push);
 void EnterToyBirdState(struct ItemObject *ptr);
 void RemoveToyBirdItem(struct ItemObject *item);
 void InitToyBirdItem(struct ItemObject *item, NNSFndHeapHandle heap);
-struct Unk020c4abc {
-    /* 0 */ struct ItemPhysicsParams *mUnk_00;
-    /* 4 */ s32 mUnk_04;
+struct ToyBirdWork {
+    /* 0 */ struct ItemPhysicsParams *mPhysicsParams;
+    /* 4 */ s32 mRecordingPlayed;
 };

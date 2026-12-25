@@ -14,21 +14,21 @@ struct Font;
 
 struct OwnerProfile {
     union {
-        /* 00 */ struct ProfileId mUnk_00;
-        /* 00 */ u8 mUnk_00B[8];
+        /* 00 */ struct ProfileId mProfileId;
+        /* 00 */ u8 mProfileIdBytes[8];
     };
-    /* 08 */ s32 mUnk_08;
+    /* 08 */ s32 mTrainerPoints;
     /* 0c */ u16 mNickName[11];
     union {
         /* 22 */ u16 mComment[27];
         struct {
             /* 22 */ u16 pad_22[13];
-            /* 3c */ u16 mUnk_3c[13];
+            /* 3c */ u16 mCommentSecondLine[13];
         };
     };
     union {
         /* 58 */ u16 mIconNo;
-        /* 58 */ s16 mUnk_58B;
+        /* 58 */ s16 mSignedIconNo;
     };
     /* 5a */ u8 mBirthMonth;
     /* 5b */ u8 mBirthDay;
@@ -42,12 +42,12 @@ struct FriendDog {
 };
 
 struct FriendProfile {
-    /* 00 */ struct OwnerProfile mUnk_00;
+    /* 00 */ struct OwnerProfile mProfile;
     /* 5c */ u16 mMeetCount;
     /* 5e */ u16 mUnk_5e;
     union {
         /* 60 */ u8 mLastMetTime[0x8];
-        /* 60 */ struct DateTimeStamp mUnk_60D;
+        /* 60 */ struct DateTimeStamp mLastMetDateTime;
     };
     /* 68 */ struct FriendDog mDogs[3];
 };

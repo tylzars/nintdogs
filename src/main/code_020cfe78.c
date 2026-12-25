@@ -22,11 +22,11 @@
 void StartSaveQueue(void) {
     struct SaveData *save;
 
-    gSaveData->mUnk_00 = 1;
+    gSaveData->mQueueBusy = 1;
     save = gSaveData;
-    save->mUnk_04 = 0;
-    save->mUnk_06 = 0;
-    save->mUnk_08 = 0;
+    save->mQueueIndex = 0;
+    save->mQueueCount = 0;
+    save->mQueueState = 0;
     CARD_LockBackup(gSaveLockId);
 }
 
@@ -203,15 +203,15 @@ void ResetDog(s32 dogSlot) {
     block->mDirtyFlags |= 1;
 }
 
-enum func_020d03b4_inline_enum { func_020d03b4_inline_enum_0, func_020d03b4_inline_enum_1 };
+enum WornItemId { func_020d03b4_inline_enum_0, func_020d03b4_inline_enum_1 };
 
 void RemoveDogAccessory(s32 dogSlot) {
     struct HotelDogData *none;
     struct HotelDogData *block;
-    enum func_020d03b4_inline_enum noItem;
+    enum WornItemId noItem;
     none = NULL;
     block = gSaveData->mDogAndSoundColBlocks[(s16) dogSlot].mBuffers[0];
-    noItem = (enum func_020d03b4_inline_enum)(-1);
+    noItem = (enum WornItemId)(-1);
     block->mDog.mWornItemId = noItem;
     block->mDirtyFlags |= 1;
 }
@@ -240,23 +240,23 @@ void AddDog(struct DogSaveData *source, s32 dogSlot) {
     MIi_CpuCopy16(source, dog, 0x85c);
     tag = &dog->mOwnerTag;
     tick = OS_GetTick();
-    tag->mProfileId = gSaveData->mMainData->mOwnerID.mUnk_00;
+    tag->mProfileId = gSaveData->mMainData->mOwnerID.mProfileId;
     tag->mSerial = AllocDogSerial();
     tag->mRandomTag = tick * 0x10dcd + 1;
     block->mDirtyFlags |= 1;
 }
 
-enum func_020d0298_enum { func_020d0298_enum_0 };
+enum OwnDogResult { OWN_DOG_NO_OWNER };
 
 BOOL IsOwnDog(struct DogSaveData *dog) {
     struct OwnerProfile *ownId;
     struct RegistrySaveData *registry;
     BOOL hasOwner;
-    enum func_020d0298_enum none;
+    enum OwnDogResult none;
     struct ProfileId *ownerId;
     s32 owner;
 
-    none = func_020d0298_enum_0;
+    none = OWN_DOG_NO_OWNER;
     owner = dog->mOwnerID.mFirstWord;
     ownerId = &dog->mOwnerID;
     hasOwner = TRUE;
@@ -268,7 +268,7 @@ BOOL IsOwnDog(struct DogSaveData *dog) {
     }
     registry = gSaveData->mMainData;
     ownId = &registry->mOwnerID;
-    if (owner == registry->mOwnerID.mUnk_00.mFirstWord && ownerId->mSecondWord == ownId->mUnk_00.mSecondWord) {
+    if (owner == registry->mOwnerID.mProfileId.mFirstWord && ownerId->mSecondWord == ownId->mProfileId.mSecondWord) {
         return TRUE;
     }
     return FALSE;

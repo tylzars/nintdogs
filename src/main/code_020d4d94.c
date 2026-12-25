@@ -358,7 +358,7 @@ void UpdateSleep(void) {
         if (backlightOn != 0) {
             if (backlightOn == 1) {
                 if ((u16) (gKeyState.mDown & 0xcf3) != 0 || (gTouchState.mFlags & 1) != 0 ||
-                    gMicRecognizer->mUnk_10 != 0) {
+                    gMicRecognizer->mUnmatchedSound != 0) {
                     sleepState->mNoInputFrames = 0;
                 } else {
                     (sleepState->mNoInputFrames)++;
@@ -368,7 +368,7 @@ void UpdateSleep(void) {
                 }
             }
         } else if (((u16) (gKeyState.mDown & 0xcf3) != 0 || (gTouchState.mFlags & 1) != 0 ||
-                    gMicRecognizer->mUnk_10 != 0) &&
+                    gMicRecognizer->mUnmatchedSound != 0) &&
                    PM_SetBackLight(2, 1) == 0) {
             gSleepState->mBacklightOn = TRUE;
             gSleepState->mNoInputFrames = 0;

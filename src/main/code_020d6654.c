@@ -93,7 +93,7 @@ s32 UpdateField(void) {
     }
     G3i_LookAt_(&camera->mPos, &camera->mUp, &camera->mTarget, 1, &viewMatrix);
     DrawEffects(&viewMatrix);
-    if ((data_02159e88->mUnk_04 & 1) != 0) {
+    if ((gScreenSwap->mFlags & 1) != 0) {
         DrawSubScreenCaptureObjs();
     }
     keyBits = gKeyState.mPressed & 4;

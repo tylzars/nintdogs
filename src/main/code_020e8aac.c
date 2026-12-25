@@ -79,7 +79,7 @@ s32 RunNetPlay(struct DogSelectArgs *args) {
         InitHeapCall(&task, RunField);
         RunHeapCall(&task, &netArgs);
     }
-    if (gSystemFlags.mUnk_02 != 0) {
+    if (gSystemFlags.mPictoChatScanOn != 0) {
         InitHeapCall(&task, RunScanStopScreen);
         RunHeapCall(&task, NULL);
     }

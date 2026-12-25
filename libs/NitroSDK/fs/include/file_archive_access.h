@@ -128,14 +128,14 @@ struct BlockP2pWork {
 };
 
 extern u8 gWirelessSystemBuffer[];
-extern u16 data_02156ea0;
-extern u16 data_02156ea4;
-extern s16 data_02156ea8;
-extern s32 data_02156eac;
-extern s32 data_02156eb0;
-extern s32 data_02156eb4;
-extern s32 data_02156eb8;
-extern s32 data_02156ebc;
+extern u16 gPictoChatFoundTimer;
+extern u16 gPictoChatScanChannel;
+extern s16 gPictoChatScanTimer;
+extern s32 gPictoChatScanState;
+extern s32 gPictoChatDeinitPending;
+extern s32 gPictoChatScanEndPending;
+extern s32 gPictoChatWirelessState;
+extern s32 gPictoChatScanEnabled;
 
 BOOL FinishWirelessRelease(WirelessMessage *result);
 BOOL ReleaseWireless(void (*callback)(), void *error);

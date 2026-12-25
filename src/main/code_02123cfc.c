@@ -96,7 +96,7 @@ void PrintBestRecords(struct BestRecordsScene *scene) {
             PrintTextBox(0, scene->mLabelLayout, gBestRecordsNameCellIds[row], gBestRecordsNameLabelIds[row],
                          record->mDogName);
             scene->mRowHasRecord[row] = TRUE;
-            LoadDogIconImage(GetConsoleArchiveHeap(), record->mDogBreed, record->mUnk_02, &icon);
+            LoadDogIconImage(GetConsoleArchiveHeap(), record->mDogBreed, record->mDogVariant, &icon);
             QueueCellImageUpload(2, gBestRecordsIconCellIds[row], row + 9, icon.mCellLayout, icon.mNceData,
                                  icon.mPalette, 0, 0);
             switch (scene->mKind) {

@@ -38,11 +38,11 @@
 
 #define MIC_RECOGNIZER_WORK_SIZE 0xe800
 #define MIC_INPUT_TIMER_FRAMES 0xa
-struct Unk02158ac4 *gMicRecognizer;
+struct MicRecognizer *gMicRecognizer;
 
-struct Unk02158ac4 *InitMicRecognizer(NNSFndHeapHandle heap) {
-    struct Unk02158ac4 *work;
-    struct Unk02158ac4 *recognizer;
+struct MicRecognizer *InitMicRecognizer(NNSFndHeapHandle heap) {
+    struct MicRecognizer *work;
+    struct MicRecognizer *recognizer;
 
     work = HeapAlloc(heap, MIC_RECOGNIZER_WORK_SIZE);
     recognizer = HeapAlloc(heap, 0x14);
@@ -51,8 +51,8 @@ struct Unk02158ac4 *InitMicRecognizer(NNSFndHeapHandle heap) {
         recognizer->mLastResult = -1;
         recognizer->mResultSlot = -1;
         recognizer->mInputTimer = 0;
-        recognizer->mUnk_0c = NULL;
-        recognizer->mUnk_10 = 0;
+        recognizer->mBlowResult = NULL;
+        recognizer->mUnmatchedSound = 0;
         gMicRecognizer = recognizer;
         InitVoiceRecognizer(work, MIC_RECOGNIZER_WORK_SIZE, 0);
     }
@@ -62,13 +62,13 @@ struct Unk02158ac4 *InitMicRecognizer(NNSFndHeapHandle heap) {
 // Polls the recognition results and keeps the last one that was not empty.
 void UpdateMicRecognizer(void) {
     s32 detected;
-    struct Unk02158ac4 *recognizer;
+    struct MicRecognizer *recognizer;
     s32 timer;
-    struct Unk02158ac4 *recognizer2;
+    struct MicRecognizer *recognizer2;
     s16 slot;
     s32 result;
-    struct Unk02158ac4 *recognizer3;
-    struct Unk02158ac4 *recognizer4;
+    struct MicRecognizer *recognizer3;
+    struct MicRecognizer *recognizer4;
     s32 newResult;
 
     detected = DetectMicMidBandSound();
@@ -96,12 +96,12 @@ void UpdateMicRecognizer(void) {
             break;
         }
     }
-    gMicRecognizer->mUnk_10 = 0;
+    gMicRecognizer->mUnmatchedSound = 0;
     recognizer3 = gMicRecognizer;
     if (recognizer3->mResult < 0 && detected != 0) {
-        recognizer3->mUnk_10 = 1;
+        recognizer3->mUnmatchedSound = 1;
     }
-    gMicRecognizer->mUnk_0c = CheckMicBlow();
+    gMicRecognizer->mBlowResult = CheckMicBlow();
     recognizer4 = gMicRecognizer;
     newResult = recognizer4->mResult;
     if (newResult != -1) {

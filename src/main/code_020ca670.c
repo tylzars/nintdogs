@@ -254,7 +254,7 @@ void SetModelLightFlags(struct ModelObject *object, s32 lightFlags) {
 
 void InitView3d(struct View3d *view) {
     InitObjectNode(&view->mNode, 0);
-    view->mUnk_1c = 0;
+    view->mDrawCount = 0;
     view->mUnk_20 = 0;
     NNS_FndInitList(&view->mCameraList, 0x1c);
     NNS_FndInitList(&view->mLightList, 0x1c);

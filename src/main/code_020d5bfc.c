@@ -87,7 +87,7 @@ void UploadFieldFrame(void) {
     UploadDogAcceTexturesWrapper();
     NNS_GfdDoVramTransfer();
     UploadAllDogTextures();
-    if ((data_02159e88->mUnk_04 & 1) != 0) {
+    if ((gScreenSwap->mFlags & 1) != 0) {
         UpdateFieldCapture();
     }
     UpdateConsoleAfterTransfer();
@@ -124,7 +124,7 @@ s32 RunField(void *args) {
         UploadDogAcceTexturesWrapper();
         NNS_GfdDoVramTransfer();
         UploadAllDogTextures();
-        if ((data_02159e88->mUnk_04 & 1) != 0) {
+        if ((gScreenSwap->mFlags & 1) != 0) {
             UpdateFieldCapture();
         }
         UpdateConsoleAfterTransfer();

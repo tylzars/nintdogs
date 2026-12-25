@@ -130,16 +130,16 @@ void InitWalkMap(void *heap) {
              {data_ov004_0216ded8, data_ov004_0216dec8, data_ov004_0216df18, data_ov004_0216df10}}};
         u8 breedUsed[22];
         u8 npcUsed[32];
-        struct Unk020ce174 walkData;
+        struct StoredWalkData walkData;
 
         gWalkMap->mUnk_33d0 = LoadFileToHeap(gWalkMap->mUnk_36bc, "TakeWalk/Map2D/block_map_obj.bnbl");
         gWalkMap->mUnk_33d4 = LoadFileToHeap(gWalkMap->mUnk_36bc, "TakeWalk/Map2D/block_map_obj.bncl");
         gWalkMap->mUnk_33d8 = LoadFileToHeap(gWalkMap->mUnk_36bc, "TakeWalk/Map2D/block_map_obj.nce.bncd");
         gWalkMap->mUnk_33dc = LoadFileToHeap(gWalkMap->mUnk_36bc, "TakeWalk/Map2D/block_map_obj.NCLR");
         CopyWalkData(&walkData);
-        if (walkData.mUnk_00[0] == -1) {
+        if (walkData.mBlockMapIndices[0] == -1) {
             for (i = 0; i < 4; i++) {
-                walkData.mUnk_00[i] = InitWalkMap_inline(4);
+                walkData.mBlockMapIndices[i] = InitWalkMap_inline(4);
             }
             for (i = 0; i < 21; i++) {
                 breedUsed[i] = 0;
@@ -151,14 +151,14 @@ void InitWalkMap(void *heap) {
             for (entry = 0; entry < 8; entry++) {
                 found = 0;
                 if (entry == 7) {
-                    walkData.mUnk_04[entry].mNpcDogIndex = 0x1f;
+                    walkData.mNpcEntries[entry].mNpcDogIndex = 0x1f;
                 } else {
                     while (found == 0) {
                         pick = InitWalkMap_inline(0x1f);
                         if (npcUsed[pick] == 0 && breedUsed[((struct NpcDogEntry *) gNpcDogs)[pick].mBreed] == 0) {
                             npcUsed[pick] = 1;
                             breedUsed[((struct NpcDogEntry *) gNpcDogs)[pick].mBreed] = 1;
-                            walkData.mUnk_04[entry].mNpcDogIndex = pick;
+                            walkData.mNpcEntries[entry].mNpcDogIndex = pick;
                             found = 1;
                         }
                     }
@@ -167,7 +167,7 @@ void InitWalkMap(void *heap) {
             SetWalkData(&walkData);
         }
         for (i = 0; i < 4; i++) {
-            snprintf(path, 0x40, "TakeWalk/Map2D/block_map%s.NSCR", blockNames.mNames[i][walkData.mUnk_00[i]]);
+            snprintf(path, 0x40, "TakeWalk/Map2D/block_map%s.NSCR", blockNames.mNames[i][walkData.mBlockMapIndices[i]]);
             gWalkMap->mUnk_33e8[i] = LoadFileToHeap(gWalkMap->mUnk_36bc, path);
         }
     }

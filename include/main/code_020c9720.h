@@ -23,7 +23,7 @@ struct Model;
 
 struct Camera {
     /* 00 */ struct ObjectNode mNode;
-    /* 1c */ NNSFndLink mUnk_1c;
+    /* 1c */ NNSFndLink mLink;
     /* 24 */ u16 mDualScreen;
     /* 26 */ u16 mScreenHalfBits;
     /* 28 */ u16 mUnk_28;
@@ -51,7 +51,7 @@ struct OrbitCamera {
 
 struct LightNode {
     /* 00 */ struct ObjectNode mNode;
-    /* 1c */ NNSFndLink mUnk_1c;
+    /* 1c */ NNSFndLink mLink;
     /* 24 */ s32 mLightId;
     /* 28 */ u16 mColor;
     /* 2a */ s16 mDirX;
@@ -61,7 +61,7 @@ struct LightNode {
 
 struct GroupNode {
     /* 00 */ struct ObjectNode mNode;
-    /* 1c */ NNSFndLink mUnk_1c;
+    /* 1c */ NNSFndLink mLink;
 };
 
 extern s16 gDefaultBlendFrameCount;

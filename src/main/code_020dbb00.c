@@ -445,8 +445,8 @@ void CreateFieldDisplay(void *heap) {
     struct DisplaySettingsDesc params;
 
     fieldDisplay = HeapAlloc(heap, 0x14);
-    fieldDisplay->mUnk_00 = NULL;
-    fieldDisplay->mUnk_04 = 0;
+    fieldDisplay->mDisplaySettings = NULL;
+    fieldDisplay->mFlags = 0;
     fieldDisplay->mSwapped = 0;
     fieldDisplay->mSwapTimer = -1;
     fieldDisplay->mRestorePending = 0;
@@ -516,11 +516,11 @@ void CreateFieldDisplay(void *heap) {
     if ((flagMode & 0x8000) != 0 && (flagMode & 0x4000) != 0) {
         SetSubObjVRamModeBmp(display, 0x20);
     }
-    data_02159e88 = fieldDisplay;
-    fieldDisplay->mUnk_00 = display;
+    gScreenSwap = fieldDisplay;
+    fieldDisplay->mDisplaySettings = display;
     if ((gFieldSetup->mMode & 0x4000) != 0) {
-        fieldDisplay->mUnk_04 |= 1;
+        fieldDisplay->mFlags |= 1;
     } else {
-        fieldDisplay->mUnk_04 &= ~1;
+        fieldDisplay->mFlags &= ~1;
     }
 }

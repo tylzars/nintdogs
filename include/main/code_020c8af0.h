@@ -41,7 +41,7 @@ struct PolygonIdRangeTable {
 
 struct View3d {
     /* 00 */ struct ObjectNode mNode;
-    /* 1c */ s32 mUnk_1c;
+    /* 1c */ s32 mDrawCount;
     /* 20 */ s32 mUnk_20;
     /* 24 */ NNSFndList mCameraList;
     /* 30 */ NNSFndList mLightList;
@@ -50,7 +50,7 @@ struct View3d {
 
 struct SystemFlags {
     /* 0 */ u16 mPrintFlags;
-    /* 2 */ s16 mUnk_02;
+    /* 2 */ s16 mPictoChatScanOn;
     /* 4 */ u16 mUnk_04;
 };
 

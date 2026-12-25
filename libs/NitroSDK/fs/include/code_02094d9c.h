@@ -6,12 +6,12 @@
 #include "code_02001fb8.h"
 
 struct MicBlowResult;
-struct Unk02158ac4;
+struct MicRecognizer;
 struct VoiceResult;
 struct VoicePattern;
 s32 IsLoudSoundSustained(struct MicBlowResult *sound);
 s32 IsShortLoudSoundEnded(struct MicBlowResult *sound);
-void InitVoiceRecognizer(struct Unk02158ac4 *buffer, s32 size, s32 unused);
+void InitVoiceRecognizer(struct MicRecognizer *buffer, s32 size, s32 unused);
 void SetVoiceMicGain(s32 setting);
 void StartVoicePatternRecording(void);
 void StartVoiceListening(void);

@@ -64,7 +64,7 @@ u16 *GetNewItemMessageInsert(s32 tag, s32 variant) {
     text = gEmptyNewItemText;
     switch ((u32) tag) {
         case 0x30000:
-            text = FindFriendByDogOwner(GetDogSaveData(GetDogObject(gFieldSetup->mGuestDogIndex)))->mUnk_00.mNickName;
+            text = FindFriendByDogOwner(GetDogSaveData(GetDogObject(gFieldSetup->mGuestDogIndex)))->mProfile.mNickName;
             break;
         case 0x30002:
             if (variant == 0) {
@@ -140,7 +140,7 @@ u16 *GetUnlockMessageInsert(s32 tag, s32 a1) {
         case 0x30000:
             sender = FindFriendByUnlock(gFieldControl->mUnlock);
             if (sender) {
-                text = sender->mUnk_00.mNickName;
+                text = sender->mProfile.mNickName;
             }
             break;
         case 0x30003:
@@ -148,7 +148,7 @@ u16 *GetUnlockMessageInsert(s32 tag, s32 a1) {
             break;
         case 0x30006:
             text = GetMessageTextById(gMessageFiles->mMessages[0],
-                                      data_02130fb0[gFieldControl->mUnlockItem->mUnk_02].mUnk_00, NULL);
+                                      data_02130fb0[gFieldControl->mUnlockItem->mUnk_02].mNameMessageId, NULL);
             break;
     }
     return text;

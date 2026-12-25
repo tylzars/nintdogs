@@ -198,14 +198,14 @@ s32 GetFieldTapInput(void) {
     return result;
 }
 
-static inline s32 GetRecognizedIndex(struct Unk02158ac4 *recognizer) {
+static inline s32 GetRecognizedIndex(struct MicRecognizer *recognizer) {
     return recognizer ? recognizer->mResult : -1;
 }
 // Stores what was heard or tapped this frame; in a lesson, starts it or shows why not
 void UpdateHeardInput(struct FieldControl *control) {
     s32 keepTimer;
     struct Console *console;
-    struct Unk02158ac4 *voice;
+    struct MicRecognizer *voice;
     s32 dog;
     s32 dogIndex;
     void *dogData;
@@ -264,7 +264,7 @@ void UpdateHeardInput(struct FieldControl *control) {
             if (dog >= 0) {
                 control->mHeardDogMask |= (1 << dog);
             }
-        } else if (voice->mUnk_10 != 0) {
+        } else if (voice->mUnmatchedSound != 0) {
             control->mHeardIndex = -5;
             control->mHeardDogMask = 0xffff;
             control->mHeardReaction = 1;
@@ -472,7 +472,7 @@ void UpdateFieldControl(struct FieldControl *control) {
             }
         }
     }
-    micInput = gMicRecognizer->mUnk_0c;
+    micInput = gMicRecognizer->mBlowResult;
     control->mMicFlags = 0;
     if (IsShortLoudSoundEnded(micInput) != 0) {
         control->mMicFlags |= 1;

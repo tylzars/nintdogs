@@ -35,25 +35,25 @@ void LoadKennelDog(struct DogSaveData **dog, u8 (**info)[0x13c], s32 *heap, s32 
 struct ParticleEmitter;
 struct CameraPathData;
 struct DogLoader;
-struct Unk02130fb0;
+struct FieldTableEntry;
 
-struct Unk02130fb0 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ char *mUnk_04;
-    /* 08 */ char *mUnk_08;
-    /* 0c */ char *mUnk_0c;
-    /* 10 */ char *mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s8 mUnk_18;
-    /* 19 */ s8 mUnk_19;
-    /* 1a */ s16 mUnk_1a;
+struct FieldTableEntry {
+    /* 00 */ s32 mNameMessageId;
+    /* 04 */ char *mModelName;
+    /* 08 */ char *mVrModelName;
+    /* 0c */ char *mColName;
+    /* 10 */ char *mEndColName;
+    /* 14 */ s32 mRadius;
+    /* 18 */ s8 mScalesThrowBySwipe;
+    /* 19 */ s8 mHasNsbma;
+    /* 1a */ s16 mLightingMode;
 };
 
-struct Unk02158ac8 {
-    /* 00 */ struct FileManager *mUnk_00;
+struct FileManagerHolder {
+    /* 00 */ struct FileManager *mFileManager;
 };
 
-extern struct Unk02158ac8 gFileManager;
+extern struct FileManagerHolder gFileManager;
 extern char *gSceneDirMountNames[];
 extern char *gSceneDirArchiveNames[];
 

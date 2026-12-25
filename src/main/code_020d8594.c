@@ -91,7 +91,7 @@ struct Unk02159e80B *gWalkData;
 s32 ReleaseFieldDisplay(void) {
     s32 value;
 
-    data_02159e88 = NULL;
+    gScreenSwap = NULL;
     DisableAllBanksAndNullDisplaySettings();
     value = (reg_GX_POWCNT & 0x8000) >> 0xf;
     if (value == 0) {
@@ -104,7 +104,7 @@ s32 ReleaseFieldDisplay(void) {
 s32 ApplyFieldDisplay(void) {
     s32 disp3dControl;
 
-    InitDisplayFromSettings(data_02159e88->mUnk_00);
+    InitDisplayFromSettings(gScreenSwap->mDisplaySettings);
     disp3dControl = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
     reg_G3X_DISP3DCNT = disp3dControl;
     return disp3dControl;
@@ -117,7 +117,7 @@ void DrawSubScreenCaptureObjs(void) {
     s32 charCol;
     struct OamEntry obj;
 
-    if (data_02159e88->mSwapTimer == 0) {
+    if (gScreenSwap->mSwapTimer == 0) {
         return;
     }
     for (y = 0, charRow = 0; y < 0xc0; y += 0x40, charRow += 8) {
@@ -171,14 +171,14 @@ s32 UpdateFieldCapture(void) {
     s32 framesLeft;
     struct FieldCamera *camera;
 
-    if (data_02159e88->mSwapTimer != 0) {
-        ToggleFieldCaptureScreen(data_02159e88);
-        frames = data_02159e88->mSwapTimer;
+    if (gScreenSwap->mSwapTimer != 0) {
+        ToggleFieldCaptureScreen(gScreenSwap);
+        frames = gScreenSwap->mSwapTimer;
         if (frames <= 0) {
-            return (s32) &data_02159e88;
+            return (s32) &gScreenSwap;
         }
-        data_02159e88->mSwapTimer = frames - 1;
-        framesLeft = data_02159e88->mSwapTimer;
+        gScreenSwap->mSwapTimer = frames - 1;
+        framesLeft = gScreenSwap->mSwapTimer;
         if (framesLeft != 0) {
             return framesLeft;
         }
@@ -186,12 +186,12 @@ s32 UpdateFieldCapture(void) {
         camera->mCamera.mScreenHalfBits ^= 1;
         return (s32) camera;
     }
-    layerPending = data_02159e88->mRestorePending;
+    layerPending = gScreenSwap->mRestorePending;
     if (layerPending == 0) {
         return layerPending;
     }
     GX_SetBankForSubOBJ(8);
-    layout = data_02159e88->mRestoreMode;
+    layout = gScreenSwap->mRestoreMode;
     switch (layout) {
         case 1:
             reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1300;
@@ -205,7 +205,7 @@ s32 UpdateFieldCapture(void) {
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
     reg_G2S_DB_BG2CNT &= ~0x40;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0xf00;
-    doneDisplay = data_02159e88;
+    doneDisplay = gScreenSwap;
     doneDisplay->mRestorePending = 0;
     return (s32) doneDisplay;
 }
@@ -214,9 +214,9 @@ void StopFieldCapture(s32 layout) {
     struct ScreenSwap *fieldDisplay;
     struct FieldCamera *camera;
 
-    data_02159e88->mRestorePending = 1;
-    data_02159e88->mRestoreMode = layout;
-    fieldDisplay = data_02159e88;
+    gScreenSwap->mRestorePending = 1;
+    gScreenSwap->mRestoreMode = layout;
+    fieldDisplay = gScreenSwap;
     if (fieldDisplay->mSwapped != 1) {
         fieldDisplay->mSwapTimer = 1;
         return;
@@ -229,7 +229,7 @@ void StopFieldCapture(s32 layout) {
 void StartFieldCapture(void) {
     struct FieldCamera *camera;
 
-    data_02159e88->mSwapTimer = -1;
+    gScreenSwap->mSwapTimer = -1;
     camera = GetFieldCamera();
     camera->mCamera.mScreenHalfBits ^= 1;
 }
@@ -722,7 +722,7 @@ void UpdateBootScreen(void) {
             break;
         case 16:
             StartPictoChatScan();
-            gSystemFlags.mUnk_02 = 1;
+            gSystemFlags.mPictoChatScanOn = 1;
             screen->mState = 17;
             screen->mStateFrames = 0;
             break;
@@ -1069,7 +1069,7 @@ void RunGameLoop(void) {
     }
 }
 
-struct ScreenSwap *data_02159e88;
+struct ScreenSwap *gScreenSwap;
 
 static inline void ResetWalkDataFields(void) {
     s16 i;
@@ -1788,7 +1788,7 @@ void InitField(struct Field *field, s32 fieldKind, s32 dogClass) {
     field->mNsbma = NULL;
     field->mVrNsbca = NULL;
     field->mOffsetZ = 0;
-    field->mBaseRadius = GetFieldTableEntry(fieldIndex)->mUnk_14;
+    field->mBaseRadius = GetFieldTableEntry(fieldIndex)->mRadius;
     mode = gFieldSetup->mMode;
     switch (mode) {
         case 0xc:
@@ -1959,5 +1959,5 @@ s32 StartKennelFieldAnim(void) {
 }
 
 s32 DoesFieldScaleThrowBySwipe(void) {
-    return GetFieldTableEntry(gField->mFieldIndex)->mUnk_18;
+    return GetFieldTableEntry(gField->mFieldIndex)->mScalesThrowBySwipe;
 }

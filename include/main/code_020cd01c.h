@@ -35,8 +35,8 @@ struct SaveData;
 
 struct ContestRecord {
     /* 00 */ u16 mDogBreed;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
+    /* 02 */ u8 mDogVariant;
+    /* 03 */ u8 mDogSex;
     /* 04 */ u16 mDogName[8];
     /* 14 */ s16 mPlace;
     /* 16 */ s16 mScore;
@@ -84,22 +84,22 @@ struct RegistrySaveData {
     /* 002 */ u8 pad_02[0x2];
     /* 004 */ struct OwnerProfile mOwnerID;
     /* 060 */ struct OptionSettings mOwnerStatus;
-    /* 0b4 */ struct Unk020ce174 mWalkData;
+    /* 0b4 */ struct StoredWalkData mWalkData;
     /* 0f8 */ struct ContestRecord mContestRecords[3][4];
     /* 248 */ struct OwnedItem mItems[0xc8];
     /* 568 */ struct UnlockEntry mUnlocks[0x14];
-    /* 6a8 */ s32 mUnk_6a8;
+    /* 6a8 */ s32 mFooterMagic;
     /* 6ac */ u8 pad_6ac[0x2];
     /* 6ae */ u16 mDirtyFlags;
 };
 
 struct SaveData {
-    /* 0000 */ s32 mUnk_00;
-    /* 0004 */ s16 mUnk_04;
-    /* 0006 */ s16 mUnk_06;
-    /* 0008 */ s16 mUnk_08;
+    /* 0000 */ s32 mQueueBusy;
+    /* 0004 */ s16 mQueueIndex;
+    /* 0006 */ s16 mQueueCount;
+    /* 0008 */ s16 mQueueState;
     /* 000a */ u8 pad_0a[0x2];
-    /* 000c */ struct SaveEntry mUnk_0c[0x100];
+    /* 000c */ struct SaveEntry mQueue[0x100];
     union {
         /* 140c */ struct SaveArea mRegistryBlock;
         struct {

@@ -84,8 +84,8 @@ void SetBestContestRecord(struct DogSaveData *dog, s32 contest, s32 contestClass
         return;
     }
     record->mDogBreed = dog->mBreed;
-    record->mUnk_02 = dog->mVariant;
-    record->mUnk_03 = dog->mSex;
+    record->mDogVariant = dog->mVariant;
+    record->mDogSex = dog->mSex;
     for (i = 0; i < 8; i++) {
         record->mDogName[i] = 0;
     }

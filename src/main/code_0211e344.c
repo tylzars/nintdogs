@@ -90,7 +90,7 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
     CopyOwnerProfile(&scene->mProfile);
     scene->mRequest.mSavedChoice = -2;
     LoadConsoleArchive(0x13);
-    LoadOwnerIconImage(GetConsoleArchiveHeap(), scene->mProfile.mUnk_58B, &scene->mIconImage);
+    LoadOwnerIconImage(GetConsoleArchiveHeap(), scene->mProfile.mSignedIconNo, &scene->mIconImage);
     buttonRects = FindConsoleFile(0x13, "/ownerInfo.bnbl");
     buttonLayout = FindConsoleFile(0x13, "/ownerInfo.bncl");
     buttonImages = FindConsoleFile(0x13, "/fs_ownerInfo_obj.nce.bncd");
@@ -135,7 +135,7 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
                 case 0x14:
                     MIi_CpuCopy16(scene->mProfile.mComment, commentLine, 0x1a);
                     commentLine[13] = 0xa;
-                    MIi_CpuCopy16(scene->mProfile.mUnk_3c, secondLine, 0x1a);
+                    MIi_CpuCopy16(scene->mProfile.mCommentSecondLine, secondLine, 0x1a);
                     secondFirstChar = secondLine[0];
                     secondLine[13] = 0;
                     if (secondFirstChar == 0) {
@@ -145,8 +145,9 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
                     break;
                 case 0x15:
                     messages = gMessageFiles->mMessages[11];
-                    PrintTextBox(0, labelLayout, boxIds[box], labelIds[box],
-                                 GetMessageTextById(messages, GetTrainerRank(scene->mProfile.mUnk_08) + 0x2f45, zero3));
+                    PrintTextBox(
+                        0, labelLayout, boxIds[box], labelIds[box],
+                        GetMessageTextById(messages, GetTrainerRank(scene->mProfile.mTrainerPoints) + 0x2f45, zero3));
                     break;
                 case 0x3a:
                     PrintTextBox(0, labelLayout, boxIds[box], labelIds[box],
@@ -170,7 +171,7 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
     }
     InitNumberDisplay(&scene->mBirthMonthText, 2, 0x2d, 0x16, 2, scene->mProfile.mBirthMonth, 1, 0);
     InitNumberDisplay(&scene->mBirthDayText, 2, 0x2d, 0x19, 2, scene->mProfile.mBirthDay, 1, 0);
-    InitNumberDisplay(&scene->mUnk_e0, 2, 0x21, 0x1b, 5, scene->mProfile.mUnk_08, 1, 0);
+    InitNumberDisplay(&scene->mUnk_e0, 2, 0x21, 0x1b, 5, scene->mProfile.mTrainerPoints, 1, 0);
     {
         u8 rectPairs[4][2] = {{0, 0}, {2, 0x3c}, {1, 0x3d}, {3, 0x3e}};
 

@@ -27,19 +27,19 @@ void NopCompareMacAddress(struct TimeStamp *stamp, s32 unused, s32 unused2, u8 *
     }
 }
 
-void CopyWalkData(struct Unk020ce174 *outData) {
-    MIi_CpuCopy16(&gSaveData->mMainData->mWalkData, outData, sizeof(struct Unk020ce174));
+void CopyWalkData(struct StoredWalkData *outData) {
+    MIi_CpuCopy16(&gSaveData->mMainData->mWalkData, outData, sizeof(struct StoredWalkData));
 }
 
 struct WalkNpcEntry *GetWalkNpcEntry(s32 index) {
-    return &gSaveData->mMainData->mWalkData.mUnk_04[index];
+    return &gSaveData->mMainData->mWalkData.mNpcEntries[index];
 }
 
-void SetWalkData(struct Unk020ce174 *source) {
+void SetWalkData(struct StoredWalkData *source) {
     struct RegistrySaveData *data;
 
     data = gSaveData->mMainData;
-    MIi_CpuCopy16(source, &data->mWalkData, sizeof(struct Unk020ce174));
+    MIi_CpuCopy16(source, &data->mWalkData, sizeof(struct StoredWalkData));
     data->mDirtyFlags |= 1;
 }
 
@@ -131,14 +131,14 @@ static inline void WriteDateTimeBytes(u8 *bytes, struct RTCDate *date, struct RT
 static inline void WriteFriendRecord(struct FriendProfile *record, struct FriendProfile *profile) {
     s16 i;
 
-    if (record->mUnk_00.mUnk_00.mFirstWord == profile->mUnk_00.mUnk_00.mFirstWord &&
-        record->mUnk_00.mUnk_00.mSecondWord == profile->mUnk_00.mUnk_00.mSecondWord) {
-        record->mUnk_00 = profile->mUnk_00;
+    if (record->mProfile.mProfileId.mFirstWord == profile->mProfile.mProfileId.mFirstWord &&
+        record->mProfile.mProfileId.mSecondWord == profile->mProfile.mProfileId.mSecondWord) {
+        record->mProfile = profile->mProfile;
         if (record->mMeetCount < 0x63) {
             record->mMeetCount++;
         }
     } else {
-        record->mUnk_00 = profile->mUnk_00;
+        record->mProfile = profile->mProfile;
         record->mMeetCount = 1;
     }
     record->mUnk_5e = 0;
@@ -154,7 +154,7 @@ static inline s32 IsFriendRecordUsed(struct FriendProfile *record) {
     BOOL used;
 
     used = TRUE;
-    if (record->mUnk_00.mUnk_00.mFirstWord == 0 && record->mUnk_00.mUnk_00.mSecondWord == 0) {
+    if (record->mProfile.mProfileId.mFirstWord == 0 && record->mProfile.mProfileId.mSecondWord == 0) {
         used = FALSE;
     }
     return used;
@@ -178,15 +178,15 @@ void AddFriendRecord(struct FriendProfile *profile) {
     for (i = 0; i < 0x32; i++) {
         record = &data->mRecords[i];
         if (IsFriendRecordUsed(record) != 0) {
-            if (profile->mUnk_00.mUnk_00.mFirstWord == record->mUnk_00.mUnk_00.mFirstWord &&
-                profile->mUnk_00.mUnk_00.mSecondWord == record->mUnk_00.mUnk_00.mSecondWord) {
+            if (profile->mProfile.mProfileId.mFirstWord == record->mProfile.mProfileId.mFirstWord &&
+                profile->mProfile.mProfileId.mSecondWord == record->mProfile.mProfileId.mSecondWord) {
                 sameIndex = i;
                 break;
             }
             if ((oldestTime.mLowWord == 0 && oldestTime.mHighWord == 0) ||
-                IsDateTimeBefore(&record->mUnk_60D, &oldestTime) != 0) {
+                IsDateTimeBefore(&record->mLastMetDateTime, &oldestTime) != 0) {
                 oldestIndex = i;
-                oldestTime = record->mUnk_60D;
+                oldestTime = record->mLastMetDateTime;
             }
         } else if (freeIndex < 0) {
             freeIndex = i;

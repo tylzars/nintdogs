@@ -333,7 +333,7 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
                         if ((scene->mExitButtonIndex == 0 && scene->mSettings.mPictoChatSearch == 0) ||
                             (scene->mExitButtonIndex == 1 && scene->mSavedSettings.mPictoChatSearch == 0)) {
                             StopPictoChatScan();
-                            gSystemFlags.mUnk_02 = 0;
+                            gSystemFlags.mPictoChatScanOn = 0;
                         }
                         scene->mNextState = 7;
                         PlayCommonSound(0x3d);
@@ -349,7 +349,7 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
                     scene->mSettings.mPictoChatSearch = 0;
                 } else {
                     StartPictoChatScan();
-                    gSystemFlags.mUnk_02 = 1;
+                    gSystemFlags.mPictoChatScanOn = 1;
                 }
                 scene->mNextState = 7;
                 PlayCommonSound(0x3d);

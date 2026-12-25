@@ -6,8 +6,8 @@ struct DisplaySettings;
 struct ScreenSwap;
 
 struct ScreenSwap {
-    /* 00 */ struct DisplaySettings *mUnk_00;
-    /* 04 */ u16 mUnk_04;
+    /* 00 */ struct DisplaySettings *mDisplaySettings;
+    /* 04 */ u16 mFlags;
     /* 06 */ u16 mSwapped;
     /* 08 */ s16 mSwapTimer;
     /* 0a */ u16 mRestorePending;
@@ -26,6 +26,6 @@ extern u8 gFontTagName[];
 extern u8 gMsgwinTagName[];
 extern char gDbgfontNcgrPath[];
 extern char gDbgfontNclrPath[];
-extern struct ScreenSwap *data_02159e88;
+extern struct ScreenSwap *gScreenSwap;
 
 void InitGame(void);

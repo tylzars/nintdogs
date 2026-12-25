@@ -132,7 +132,7 @@ void InitDogInfoScene(struct DogInfoScene *scene) {
                     struct FriendProfile *owner = FindFriendByDogOwner(record);
 
                     if (owner != NULL) {
-                        PrintTextBox(0, labelLayout, gDogInfoBoxIds[i], gDogInfoLabelIds[i], owner->mUnk_00.mNickName);
+                        PrintTextBox(0, labelLayout, gDogInfoBoxIds[i], gDogInfoLabelIds[i], owner->mProfile.mNickName);
                     }
                 }
                 break;

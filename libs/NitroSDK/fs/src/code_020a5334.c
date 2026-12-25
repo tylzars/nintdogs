@@ -53,7 +53,7 @@ void PrintFriendListRow(s32 row, s32 listIndex) {
     u16 countText[4] = {0};
 
     ClearTextBoxByKey(0, row + 0xc);
-    PrintTextBoxAt(0, textBg, row + 0xc, row, 0, 2, record->mUnk_00.mNickName);
+    PrintTextBoxAt(0, textBg, row + 0xc, row, 0, 2, record->mProfile.mNickName);
     countText[0] = 0x78;
     countText[1] = timesCount / 10 % 10 + 0x30;
     countText[2] = timesCount % 10 + 0x30;

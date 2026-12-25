@@ -79,7 +79,7 @@ void InitSystemGlobals(void) {
 
     b0 = 0;
     gSystemFlags.mPrintFlags = 0;
-    gSystemFlags.mUnk_02 = 0;
+    gSystemFlags.mPictoChatScanOn = 0;
     gSystemFlags.mUnk_04 = 1;
     MIi_CpuClear16(b0, &gLastProfileId, 8);
     OS_GetOwnerInfo(&ownerInfo);

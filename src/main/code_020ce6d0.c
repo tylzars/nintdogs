@@ -47,11 +47,11 @@ struct FriendProfile *FindFriendByDogOwner(struct DogSaveData *dog) {
     entry = gSaveData->mRecordData->mRecords;
     for (i = 0; i < 0x32; i++, entry++) {
         used = TRUE;
-        if (entry->mUnk_00.mUnk_00.mFirstWord == 0 && entry->mUnk_00.mUnk_00.mSecondWord == 0) {
+        if (entry->mProfile.mProfileId.mFirstWord == 0 && entry->mProfile.mProfileId.mSecondWord == 0) {
             used = FALSE;
         }
-        if (used && entry->mUnk_00.mUnk_00.mFirstWord == ownerId->mFirstWord &&
-            entry->mUnk_00.mUnk_00.mSecondWord == ownerId->mSecondWord) {
+        if (used && entry->mProfile.mProfileId.mFirstWord == ownerId->mFirstWord &&
+            entry->mProfile.mProfileId.mSecondWord == ownerId->mSecondWord) {
             found = entry;
             break;
         }
@@ -69,11 +69,11 @@ struct FriendProfile *FindFriendByUnlock(struct UnlockEntry *unlock) {
     entry = gSaveData->mRecordData->mRecords;
     for (i = 0; i < 0x32; i++, entry++) {
         used = TRUE;
-        if (entry->mUnk_00.mUnk_00.mFirstWord == 0 && entry->mUnk_00.mUnk_00.mSecondWord == 0) {
+        if (entry->mProfile.mProfileId.mFirstWord == 0 && entry->mProfile.mProfileId.mSecondWord == 0) {
             used = FALSE;
         }
-        if (used && entry->mUnk_00.mUnk_00.mFirstWord == unlock->mSenderId.mFirstWord &&
-            entry->mUnk_00.mUnk_00.mSecondWord == unlock->mSenderId.mSecondWord) {
+        if (used && entry->mProfile.mProfileId.mFirstWord == unlock->mSenderId.mFirstWord &&
+            entry->mProfile.mProfileId.mSecondWord == unlock->mSenderId.mSecondWord) {
             found = entry;
             break;
         }
@@ -333,24 +333,24 @@ void AddTrainerPoints(s32 amount) {
     const struct ItemKey *key;
     struct UnlockEntry *unlock;
     struct ItemKey itemKey;
-    enum { func_020ce8e0_enum } sender;
+    enum { UNLOCK_SENDER_NONE } sender;
     u8 *mac;
 
     registry = gSaveData->mMainData;
     profile = &registry->mOwnerID;
-    oldPoints = profile->mUnk_08;
-    profile->mUnk_08 += amount;
-    if (profile->mUnk_08 > TRAINER_POINTS_MAX) {
-        profile->mUnk_08 = TRAINER_POINTS_MAX;
-    } else if (profile->mUnk_08 < 0) {
-        profile->mUnk_08 = 0;
+    oldPoints = profile->mTrainerPoints;
+    profile->mTrainerPoints += amount;
+    if (profile->mTrainerPoints > TRAINER_POINTS_MAX) {
+        profile->mTrainerPoints = TRAINER_POINTS_MAX;
+    } else if (profile->mTrainerPoints < 0) {
+        profile->mTrainerPoints = 0;
     }
     level = registry->mOwnerStatus.mPointsUnlockLevel;
     if (level < 0x14) {
         newLevel = 0;
-        points = profile->mUnk_08;
+        points = profile->mTrainerPoints;
         for (i = 0; i < 0x14; i++) {
-            limit = data_02131504[i];
+            limit = gUnlockPointThresholds[i];
             if (limit < 0 || points < limit) {
                 break;
             }
@@ -381,13 +381,13 @@ void AddTrainerPoints(s32 amount) {
             registry->mDirtyFlags |= 1;
         }
     }
-    if (oldPoints != profile->mUnk_08) {
+    if (oldPoints != profile->mTrainerPoints) {
         registry->mDirtyFlags |= 1;
     }
 }
 
 s32 GetTrainerPoints(void) {
-    return gSaveData->mMainData->mOwnerID.mUnk_08;
+    return gSaveData->mMainData->mOwnerID.mTrainerPoints;
 }
 
 s32 GetTrainerRank(s32 points) {

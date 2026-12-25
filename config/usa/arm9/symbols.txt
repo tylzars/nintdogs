@@ -6438,7 +6438,7 @@ gVolumeDecibelTable kind:data(any) addr:0x0212c608
 VolumeTable kind:data(any) addr:0x0212c708
 data_0212c9dc kind:data(any) addr:0x0212c9dc
 data_02130384 kind:data(any) addr:0x02130384
-data_021304b0 kind:data(any) addr:0x021304b0
+gItemModelNames kind:data(any) addr:0x021304b0
 gCharFrameCounts kind:data(any) addr:0x02130da4
 gPivotElementIndices kind:data(any) addr:0x02130dbc
 gDaysInMonth kind:data(any) addr:0x02130de0
@@ -6455,16 +6455,16 @@ gChoicePosY kind:data(any) addr:0x02130fac
 data_02130fb0 kind:data(any) addr:0x02130fb0
 gKennelDogs kind:data(any) addr:0x02131330
 gNpcDogs kind:data(any) addr:0x02131354
-data_021314d4 kind:data(any) addr:0x021314d4
-data_021314d8 kind:data(any) addr:0x021314d8
-data_021314dc kind:data(any) addr:0x021314dc
-data_021314e0 kind:data(any) addr:0x021314e0
-data_021314e4 kind:data(any) addr:0x021314e4
-data_021314e8 kind:data(any) addr:0x021314e8
+gStartBreedCount kind:data(any) addr:0x021314d4
+gSenderKind0UnlockItemId kind:data(any) addr:0x021314d8
+gStartOwnedInteriorCount kind:data(any) addr:0x021314dc
+gStartInteriorId kind:data(any) addr:0x021314e0
+gSenderKind2UnlockItemId kind:data(any) addr:0x021314e4
+gSenderKind1UnlockItemId kind:data(any) addr:0x021314e8
 data_021314ec kind:data(any) addr:0x021314ec
-data_021314f0 kind:data(any) addr:0x021314f0
-data_021314f8 kind:data(any) addr:0x021314f8
-data_02131504 kind:data(any) addr:0x02131504
+gStartOwnedInteriorIds kind:data(any) addr:0x021314f0
+gStartBreedIds kind:data(any) addr:0x021314f8
+gUnlockPointThresholds kind:data(any) addr:0x02131504
 data_02131554 kind:data(any) addr:0x02131554
 gCompePlacePoints kind:data(any) addr:0x021315a4
 gAgilityPrizes kind:data(any) addr:0x021315ac
@@ -8649,13 +8649,13 @@ gMessageFileNames kind:data(any) addr:0x02143b9c
 @4033 kind:data(any) addr:0x02143bf0 local
 @4034 kind:data(any) addr:0x02143c00 local
 gSaveCardOk kind:data(any) addr:0x02143c0c
-data_02143c10 kind:data(any) addr:0x02143c10 local
-data_02143c14 kind:data(any) addr:0x02143c14 local
-data_02143c1c kind:data(any) addr:0x02143c1c local
-data_02143c28 kind:data(any) addr:0x02143c28 local
-data_02143c34 kind:data(any) addr:0x02143c34 local
-data_02143c40 kind:data(any) addr:0x02143c40 local
-data_02143c4c kind:data(any) addr:0x02143c4c local
+gDogBlockName kind:data(any) addr:0x02143c10 local
+gVoiceBlockName kind:data(any) addr:0x02143c14 local
+gFriendBlockName kind:data(any) addr:0x02143c1c local
+gSoundColBlockName kind:data(any) addr:0x02143c28 local
+gHotelDogBlockName kind:data(any) addr:0x02143c34 local
+gHotelSCBlockName kind:data(any) addr:0x02143c40 local
+gRegistryBlockName kind:data(any) addr:0x02143c4c local
 gLoadedOverlayIndex kind:data(any) addr:0x02143c58
 gFontSArchiveName kind:data(any) addr:0x02143c5c
 gFontTArchiveName kind:data(any) addr:0x02143c60
@@ -10750,14 +10750,14 @@ gWirelessScanParam kind:bss addr:0x02155680
 gWirelessParentParam kind:bss addr:0x021556a0
 gWirelessScanResult kind:bss addr:0x021556e0
 gWirelessSystemBuffer kind:bss addr:0x021557a0
-data_02156ea0 kind:bss addr:0x02156ea0
-data_02156ea4 kind:bss addr:0x02156ea4
-data_02156ea8 kind:bss addr:0x02156ea8
-data_02156eac kind:bss addr:0x02156eac
-data_02156eb0 kind:bss addr:0x02156eb0
-data_02156eb4 kind:bss addr:0x02156eb4
-data_02156eb8 kind:bss addr:0x02156eb8
-data_02156ebc kind:bss addr:0x02156ebc
+gPictoChatFoundTimer kind:bss addr:0x02156ea0
+gPictoChatScanChannel kind:bss addr:0x02156ea4
+gPictoChatScanTimer kind:bss addr:0x02156ea8
+gPictoChatScanState kind:bss addr:0x02156eac
+gPictoChatDeinitPending kind:bss addr:0x02156eb0
+gPictoChatScanEndPending kind:bss addr:0x02156eb4
+gPictoChatWirelessState kind:bss addr:0x02156eb8
+gPictoChatScanEnabled kind:bss addr:0x02156ebc
 gBlockP2p kind:bss addr:0x02156ec0
 gBlockRequestTick kind:bss addr:0x02156ec4
 gBlockP2pPeerActive kind:bss addr:0x02156ecc
@@ -10808,7 +10808,7 @@ gField kind:bss addr:0x02159e78
 gFieldSetup kind:bss addr:0x02159e7c
 gWalkData kind:bss addr:0x02159e80
 gBootScreen kind:bss addr:0x02159e84
-data_02159e88 kind:bss addr:0x02159e88
+gScreenSwap kind:bss addr:0x02159e88
 gFieldModeWork kind:bss addr:0x02159e8c
 gItemListPrevState kind:bss addr:0x02159e90
 gFieldControl kind:bss addr:0x02159e94

@@ -160,14 +160,14 @@ s32 AddSenderKindUnlock(struct ProfileId *sender, u8 *mac, s32 senderKind, s32 s
     switch (senderKind) {
         default:
             if (senderKind == 2) {
-                itemId = data_021314e4;
+                itemId = gSenderKind2UnlockItemId;
             }
             break;
         case 0:
-            itemId = data_021314d8;
+            itemId = gSenderKind0UnlockItemId;
             break;
         case 1:
-            itemId = data_021314e8;
+            itemId = gSenderKind1UnlockItemId;
             break;
     }
     if (itemId != 0xffff) {

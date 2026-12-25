@@ -177,7 +177,7 @@ u16 *GetVoiceMessageInsert(s32 tag, s32 a1) {
 
     text = NULL;
     if (tag == 0x30000) {
-        text = FindFriendByDogOwner(GetDogSaveData(GetDogObject(gFieldSetup->mGuestDogIndex)))->mUnk_00.mNickName;
+        text = FindFriendByDogOwner(GetDogSaveData(GetDogObject(gFieldSetup->mGuestDogIndex)))->mProfile.mNickName;
     }
     return text;
 }

@@ -58,7 +58,7 @@ static inline void ResetToyBirdAnim_inline(struct AnimFrameState *anim) {
 }
 
 void InitToyBirdItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    struct Unk020c4abc *work;
+    struct ToyBirdWork *work;
     struct NsbcaAnim *jointAnim;
     struct MatAnim *patternAnim;
     void *file;
@@ -71,7 +71,7 @@ void InitToyBirdItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mRemoveCallback = RemoveToyBirdItem;
     item->mWork = HeapAlloc(heap, 8);
     work = item->mWork;
-    work->mUnk_00 = GetItemPhysicsParams(0x1f);
+    work->mPhysicsParams = GetItemPhysicsParams(0x1f);
     ApplyItemPhysicsParams(0x1f, item);
     CreateModelNsbcaAnims(&item->mModelObject, heap, 1);
     snprintf(jointPath, 0x40, "%s:Tbird.nsbca", item->mArcName);
@@ -94,7 +94,7 @@ void RemoveToyBirdItem(struct ItemObject *item) {
 void EnterToyBirdState(struct ItemObject *ptr) {
     struct ItemObject *item = ptr;
     struct MatAnim *patternAnim;
-    struct Unk020c4abc *work;
+    struct ToyBirdWork *work;
     s32 rowXz;
     s32 rowXy;
     s32 rowYz;
@@ -122,7 +122,7 @@ void EnterToyBirdState(struct ItemObject *ptr) {
             jointAnim = item->mModelObject.mNsbcaAnims;
             jointAnim->mFrameState.mFrameIndex = 0x1000;
             patternAnim->mPlayMode.mFrameIndex = 0x1000;
-            work->mUnk_04 = 0;
+            work->mRecordingPlayed = 0;
             StartItemMicRecording(&item->mSound);
             return;
         case 1:
@@ -189,7 +189,7 @@ static inline void OffsetToyBirdPos_inline(s32 distance, Vec3 *axis, Vec3 *pos) 
 
 // A dragged or thrown toy bird; plays the microphone recording back once.
 void UpdateDraggedToyBird(struct ItemObject *item) {
-    struct Unk020c4abc *work;
+    struct ToyBirdWork *work;
     struct ItemPhysicsParams *physics;
     s32 offsetY;
     struct MatAnim *patternAnim;
@@ -198,7 +198,7 @@ void UpdateDraggedToyBird(struct ItemObject *item) {
     struct NsbcaAnim *jointAnim;
 
     work = item->mWork;
-    physics = work->mUnk_00;
+    physics = work->mPhysicsParams;
     DragOrThrowItem(item, physics->mFaceThrowRollParams[6], physics->mFaceThrowRollParams[7],
                     physics->mFaceThrowRollParams[8], physics->mFaceThrowRollParams[9],
                     physics->mFaceThrowRollParams[10], 4);
@@ -216,7 +216,7 @@ void UpdateDraggedToyBird(struct ItemObject *item) {
         IsMicWaveRecording() != 0) {
         return;
     }
-    if (work->mUnk_04) {
+    if (work->mRecordingPlayed) {
         return;
     }
     patternAnim = item->mModelObject.mNsbtpAnims;
@@ -224,12 +224,12 @@ void UpdateDraggedToyBird(struct ItemObject *item) {
     jointAnim->mFrameState.mFrameIndex = 0;
     patternAnim->mPlayMode.mFrameIndex = 0;
     PlayItemSound(&item->mSound, 8);
-    work->mUnk_04 = 0x1;
+    work->mRecordingPlayed = 0x1;
     PlayItemMicRecording(&item->mSound);
 }
 
 void UpdateToyBirdFlight(struct ItemObject *item) {
-    struct Unk020c4abc *work;
+    struct ToyBirdWork *work;
     Vec3 *pos;
     s32 rowXz;
     s32 rowXy;
@@ -243,9 +243,9 @@ void UpdateToyBirdFlight(struct ItemObject *item) {
 
     work = item->mWork;
     pos = &item->mMotion.mPos;
-    item->mMotion.mVelocity.y += work->mUnk_00->mMotionParams[0];
+    item->mMotion.mVelocity.y += work->mPhysicsParams->mMotionParams[0];
     VEC_Add(pos, &item->mMotion.mVelocity, pos);
-    RollItem(item, work->mUnk_00->mFaceThrowRollParams[11]);
+    RollItem(item, work->mPhysicsParams->mFaceThrowRollParams[11]);
     rowXz = item->mMotion.mRotation.mRows[0].z;
     rowXy = item->mMotion.mRotation.mRows[0].y;
     axisX.x = item->mMotion.mRotation.mRows[0].x;

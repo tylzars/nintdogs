@@ -227,10 +227,10 @@ BOOL AddItemModelRequest(struct ModelLoader *loader, u16 itemId, s32 objectCount
     s16 objectIndex;
     struct ModelObjectSlot *object;
     char path[68];
-    enum func_020c83b8_enum { func_020c83b8_enum_0 } noPrefix;
+    enum ItemArcPrefix { ITEM_ARC_PREFIX_NONE } noPrefix;
 
     count = itemId;
-    itemModel = &data_021304b0[count];
+    itemModel = &gItemModelNames[count];
     count = loader->mArchiveCount;
     opened = 0;
     arcName = itemModel->mArcName;
@@ -247,7 +247,7 @@ BOOL AddItemModelRequest(struct ModelLoader *loader, u16 itemId, s32 objectCount
         slot = count;
         archive->mArcName = itemModel->mArcName;
         noPrefix = 0;
-        BuildItemArcPath(path, noPrefix, itemModel->mUnk_08, archive->mArcName);
+        BuildItemArcPath(path, noPrefix, itemModel->mUsesPrefix, archive->mArcName);
         if (FS_OpenFile(&archive->mFile, path) != 0) {
             fileSize = archive->mFile.mProp.w.mUnk_08 - archive->mFile.mProp.w.mUnk_04;
             block = HeapAllocAligned(loader->mHeap, ((fileSize + 0xf) & ~0xf) + 0x60, 0x10);

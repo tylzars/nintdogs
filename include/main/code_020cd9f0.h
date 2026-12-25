@@ -7,7 +7,7 @@
 
 struct FriendProfile;
 struct WalkNpcEntry;
-struct Unk020ce174;
+struct StoredWalkData;
 struct ProfileId;
 struct FriendDog;
 struct RegistrySaveData;
@@ -30,9 +30,9 @@ struct WalkNpcEntry {
     /* 4 */ s32 mUnk_04;
 };
 
-struct Unk020ce174 {
-    /* 0 */ s8 mUnk_00[4];
-    /* 4 */ struct WalkNpcEntry mUnk_04[8];
+struct StoredWalkData {
+    /* 0 */ s8 mBlockMapIndices[4];
+    /* 4 */ struct WalkNpcEntry mNpcEntries[8];
 };
 
 void AddFriendRecord(struct FriendProfile *profile);
@@ -44,7 +44,7 @@ void SetHotelDog(struct DogSaveData *dog, s32 slot);
 struct DogSaveData *GetHotelDog(s32 slot);
 void SetStoredVoice(struct VoiceClip *voice);
 void CopyStoredVoice(struct VoiceClip *outVoice);
-void SetWalkData(struct Unk020ce174 *source);
+void SetWalkData(struct StoredWalkData *source);
 struct WalkNpcEntry *GetWalkNpcEntry(s32 index);
-void CopyWalkData(struct Unk020ce174 *outData);
+void CopyWalkData(struct StoredWalkData *outData);
 void NopCompareMacAddress();

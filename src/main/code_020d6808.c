@@ -326,7 +326,7 @@ static inline u16 ComputeTickRandom(s32 range) {
 }
 
 void LoadFieldColFile(NNSFndHeapHandle heap, s32 mapIndex, s32 level) {
-    const struct Unk02130fb0 *mapInfo;
+    const struct FieldTableEntry *mapInfo;
     struct FieldSetup *setup;
     s32 kind;
     char *colName;
@@ -338,7 +338,7 @@ void LoadFieldColFile(NNSFndHeapHandle heap, s32 mapIndex, s32 level) {
     mapInfo = &data_02130fb0[mapIndex];
     setup = gFieldSetup;
     kind = setup->mMode;
-    colName = mapInfo->mUnk_0c;
+    colName = mapInfo->mColName;
     switch (kind) {
         case 3:
         case 0xc002:
@@ -378,7 +378,7 @@ void LoadFieldColFile(NNSFndHeapHandle heap, s32 mapIndex, s32 level) {
             snprintf(path, 0x40, "MapData/Brushing_col_tool.dmp");
             break;
         case 0x8003:
-            snprintf(path, 0x40, "MapData/%s_tool.dmp", mapInfo->mUnk_10);
+            snprintf(path, 0x40, "MapData/%s_tool.dmp", mapInfo->mEndColName);
             break;
         default:
             snprintf(path, 0x40, "MapData/%s_tool.dmp", colName);
@@ -469,7 +469,7 @@ void *CreateFieldView3d(void *heap) {
         gFieldWork->mAgilityObjects = CreateAgilityObjects(heap);
         func_ov006_0216341c(heap);
     }
-    SetLightingMode(GetFieldTableEntry(gField->mFieldIndex)->mUnk_1a);
+    SetLightingMode(GetFieldTableEntry(gField->mFieldIndex)->mLightingMode);
     InitView3dParams(&viewParams);
     viewParams.mCameraCallback = (struct ObjectNode * (*) ()) CreateFieldCamera;
     viewParams.mLightCount = 3;
@@ -930,7 +930,7 @@ s32 LoadField(void *args) {
     }
     ApplyFieldDisplay();
     UploadCompeLogo();
-    if ((data_02159e88->mUnk_04 & 1) != 0) {
+    if ((gScreenSwap->mFlags & 1) != 0) {
         gMessageWindow->mUnk_a8 = 0;
     } else {
         UploadMessageWindow();

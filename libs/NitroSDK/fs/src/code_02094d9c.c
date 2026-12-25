@@ -58,7 +58,7 @@ s32 IsShortLoudSoundEnded(struct MicBlowResult *sound) {
     return sound->mShortEnded;
 }
 
-void InitVoiceRecognizer(struct Unk02158ac4 *buffer, s32 size, s32 unused) {
+void InitVoiceRecognizer(struct MicRecognizer *buffer, s32 size, s32 unused) {
     u32 i;
 
     InitVoiceMatcher(buffer, size);

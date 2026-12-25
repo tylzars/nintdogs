@@ -42,7 +42,7 @@ struct View3d *gCurrentView3d;
 struct G3dManager *gG3dManager;
 
 static inline s32 GetDrawCount(const struct View3d *view) {
-    return view->mUnk_1c;
+    return view->mDrawCount;
 }
 
 // Runs the update and draw callbacks of the view's nodes and flushes the geometry commands
@@ -53,7 +53,7 @@ void DrawView3d(struct View3d *view) {
     RunChildNodeCallbacks(&view->mNode);
     NNS_G3dGeFlushBuffer();
     data_02159e24 = 0;
-    view->mUnk_1c = GetDrawCount(view) + 1;
+    view->mDrawCount = GetDrawCount(view) + 1;
     gCurrentView3d = NULL;
 }
 

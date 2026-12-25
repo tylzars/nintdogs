@@ -55,10 +55,10 @@ void InitSaveData(NNSFndHeapHandle heap) {
     struct SaveData *save;
 
     save = HeapAlloc(heap, 0x15d4);
-    save->mUnk_00 = 0;
-    save->mUnk_04 = 0;
-    save->mUnk_06 = 0;
-    save->mUnk_08 = 0;
+    save->mQueueBusy = 0;
+    save->mQueueIndex = 0;
+    save->mQueueCount = 0;
+    save->mQueueState = 0;
     ResetSaveBlocks(save);
     gSaveData = save;
 }
@@ -75,7 +75,7 @@ void InitSaveSystem(NNSFndHeapHandle heap) {
 }
 
 BOOL IsSaveQueueBusy(void) {
-    return gSaveData->mUnk_00;
+    return gSaveData->mQueueBusy;
 }
 
 BOOL IsSaveCardOk(void) {
@@ -83,7 +83,7 @@ BOOL IsSaveCardOk(void) {
 }
 
 static inline s32 AddSaveOffset(s32 base, s32 offset) {
-    enum { func_020d1164_enum } zero;
+    enum { SAVE_CARD_OFFSET_BASE } zero;
 
     zero = 0;
     return zero + base + offset;
@@ -154,7 +154,7 @@ BOOL IsRegistryValid(void) {
     BOOL valid;
 
     valid = FALSE;
-    if (gSaveData->mMainData->mUnk_6a8 == 0x444f473f) {
+    if (gSaveData->mMainData->mFooterMagic == 0x444f473f) {
         valid = TRUE;
     }
     return valid;
@@ -251,11 +251,11 @@ s32 QueueAllSaveData(s32 always) {
     struct BlockFooter *footer;
 
     registryInvalid = 0;
-    gSaveData->mUnk_00 = 1;
+    gSaveData->mQueueBusy = 1;
     save = gSaveData;
-    save->mUnk_04 = registryInvalid;
-    save->mUnk_06 = registryInvalid;
-    save->mUnk_08 = registryInvalid;
+    save->mQueueIndex = registryInvalid;
+    save->mQueueCount = registryInvalid;
+    save->mQueueState = registryInvalid;
     CARD_LockBackup(gSaveLockId);
     queued = 0;
     registry = GetSaveBlock(queued, queued);

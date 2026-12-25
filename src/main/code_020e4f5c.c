@@ -191,7 +191,7 @@ void BuildJoyTestNetData(struct Unk020e565c *data, s32 dogIndex) {
     if (dogData->mCameraTargetSeconds > 0xea5f) {
         dogData->mCameraTargetSeconds = 0xea5f;
     }
-    profileTestWords = &data->mUnk_2614.mUnk_00.mUnk_00.mFirstWord;
+    profileTestWords = &data->mUnk_2614.mProfile.mProfileId.mFirstWord;
     profileTestWords[0] = 0xbeef;
     profileTestWords[1] = 0xbeef;
     data->mUnk_74f0 = 2;
@@ -227,7 +227,7 @@ void BuildNetData(struct Unk020e565c *data, s32 dogIndex, struct ItemKey *item) 
         pattern++;
     }
     SetNetDataItem_inline(data, item);
-    CopyOwnerProfile(&data->mUnk_2614.mUnk_00);
+    CopyOwnerProfile(&data->mUnk_2614.mProfile);
     friendDog = data->mUnk_2614.mDogs;
     for (friendIndex = 0; friendIndex < 3; friendIndex++) {
         CopyToFriendDog(friendDog, GetDog(friendIndex));

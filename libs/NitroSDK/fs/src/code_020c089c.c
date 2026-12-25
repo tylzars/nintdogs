@@ -21,14 +21,14 @@
 #define PICTOCHAT_SCAN_FRAMES 0x3c
 #define PICTOCHAT_SCAN_WAIT_FRAMES 0x258
 #define PICTOCHAT_FOUND_FRAMES 2
-s16 data_02156ea8;
-u16 data_02156ea4;
-u16 data_02156ea0;
-s32 data_02156ebc;
-s32 data_02156eb0;
-s32 data_02156eac;
-s32 data_02156eb4;
-s32 data_02156eb8;
+s16 gPictoChatScanTimer;
+u16 gPictoChatScanChannel;
+u16 gPictoChatFoundTimer;
+s32 gPictoChatScanEnabled;
+s32 gPictoChatDeinitPending;
+s32 gPictoChatScanState;
+s32 gPictoChatScanEndPending;
+s32 gPictoChatWirelessState;
 
 // Returns the next free text line after the block link status lines.
 s32 PrintBlockP2pStatus(u8 line) {
@@ -48,25 +48,25 @@ s32 PrintBlockP2pStatus(u8 line) {
 
 void InitPictoChatScan(void) {
     ResetWirelessState();
-    data_02156eb4 = FALSE;
-    data_02156eb0 = FALSE;
-    data_02156ea4 = 0;
-    data_02156ea0 = 0;
+    gPictoChatScanEndPending = FALSE;
+    gPictoChatDeinitPending = FALSE;
+    gPictoChatScanChannel = 0;
+    gPictoChatFoundTimer = 0;
 }
 
 BOOL IsPictoChatFound(void) {
-    return data_02156ea0 != 0;
+    return gPictoChatFoundTimer != 0;
 }
 
 void ReceivePictoChatScanEnableReply(WirelessMessage *reply) {
     if (FinishWirelessEnable(reply) != 0) {
-        data_02156eb8 = PICTOCHAT_RADIO_ENABLED;
+        gPictoChatWirelessState = PICTOCHAT_RADIO_ENABLED;
     }
 }
 
 void ReceivePictoChatScanDisableReply(WirelessMessage *reply) {
     if (FinishWirelessDisable(reply) != 0) {
-        data_02156eb0 = TRUE;
+        gPictoChatDeinitPending = TRUE;
     }
 }
 
@@ -80,9 +80,9 @@ void ReceivePictoChatScanPowerOnReply(WirelessMessage *reply) {
     if (FinishWirelessPowerOn(reply) == 0) {
         return;
     }
-    SetWirelessScanParam(data_02156ea4);
-    data_02156ea4 = GetWirelessNextChannel(data_02156ea4);
-    GetWirelessScanParam()->mChannel = data_02156ea4;
+    SetWirelessScanParam(gPictoChatScanChannel);
+    gPictoChatScanChannel = GetWirelessNextChannel(gPictoChatScanChannel);
+    GetWirelessScanParam()->mChannel = gPictoChatScanChannel;
     params = GetWirelessScanParam();
     params->mMaxChannelTime = PickWirelessLongScanPeriod();
     isStarted = StartWirelessScan(ReceivePictoChatScanReply, scanBuf) != 0;
@@ -94,7 +94,7 @@ void ReceivePictoChatScanPowerOnReply(WirelessMessage *reply) {
 
 void ReceivePictoChatScanPowerOffReply(WirelessMessage *reply) {
     if (FinishWirelessPowerOff(reply) != 0) {
-        data_02156eb8 = PICTOCHAT_RADIO_ENABLED;
+        gPictoChatWirelessState = PICTOCHAT_RADIO_ENABLED;
     }
 }
 
@@ -107,26 +107,26 @@ void ReceivePictoChatScanReply(WirelessMessage *reply) {
     if (FinishWirelessStartScan(reply) == 0) {
         return;
     }
-    if (data_02156eb4 != 0) {
+    if (gPictoChatScanEndPending != 0) {
         StopWirelessScan(ReceivePictoChatScanEndReply, endScanBuf);
         return;
     }
     switch (reply->mReplyState) {
         case 5:
             if (IsScanGameInfoMatch(GetWirelessScanResult()) != 0) {
-                data_02156ea0 = PICTOCHAT_FOUND_FRAMES;
+                gPictoChatFoundTimer = PICTOCHAT_FOUND_FRAMES;
             }
             DC_InvalidateRange(GetWirelessScanResult(), 0xc0);
-            data_02156ea4 = GetWirelessNextChannel(data_02156ea4);
-            GetWirelessScanParam()->mChannel = data_02156ea4;
+            gPictoChatScanChannel = GetWirelessNextChannel(gPictoChatScanChannel);
+            GetWirelessScanParam()->mChannel = gPictoChatScanChannel;
             GetWirelessScanParam()->mMaxChannelTime = PickWirelessLongScanPeriod();
             if (StartWirelessScan(ReceivePictoChatScanReply, scanBuf) != 0) {
                 return;
             }
             break;
         case 4:
-            data_02156ea4 = GetWirelessNextChannel(data_02156ea4);
-            GetWirelessScanParam()->mChannel = data_02156ea4;
+            gPictoChatScanChannel = GetWirelessNextChannel(gPictoChatScanChannel);
+            GetWirelessScanParam()->mChannel = gPictoChatScanChannel;
             GetWirelessScanParam()->mMaxChannelTime = PickWirelessLongScanPeriod();
             StartWirelessScan(ReceivePictoChatScanReply, rescanBuf);
             break;
@@ -144,21 +144,21 @@ void ReceivePictoChatScanEndReply(WirelessMessage *reply) {
 
 void StartPictoChatScan(void) {
     ResetWirelessState();
-    data_02156eb4 = FALSE;
-    data_02156eb0 = FALSE;
-    data_02156ea4 = 0;
-    data_02156ea0 = 0;
-    data_02156ebc = TRUE;
-    data_02156eac = PICTOCHAT_SCAN_OFF;
-    data_02156ea8 = 0;
+    gPictoChatScanEndPending = FALSE;
+    gPictoChatDeinitPending = FALSE;
+    gPictoChatScanChannel = 0;
+    gPictoChatFoundTimer = 0;
+    gPictoChatScanEnabled = TRUE;
+    gPictoChatScanState = PICTOCHAT_SCAN_OFF;
+    gPictoChatScanTimer = 0;
 }
 
 void StopPictoChatScan(void) {
-    data_02156ebc = FALSE;
+    gPictoChatScanEnabled = FALSE;
 }
 
 BOOL IsPictoChatScanStopped(void) {
-    if (data_02156ebc == FALSE && data_02156eb8 == PICTOCHAT_RADIO_OFF) {
+    if (gPictoChatScanEnabled == FALSE && gPictoChatWirelessState == PICTOCHAT_RADIO_OFF) {
         return TRUE;
     }
     return FALSE;
@@ -171,59 +171,59 @@ void UpdatePictoChatScan(void) {
     u8 disableBuf[2];
     u8 powerOnBuf[2];
 
-    switch (data_02156eac) {
+    switch (gPictoChatScanState) {
         case PICTOCHAT_SCAN_OFF:
-            if (data_02156eb8 == PICTOCHAT_RADIO_OFF && data_02156ebc == TRUE) {
-                if (data_02156eb8 == PICTOCHAT_RADIO_OFF && InitWireless(2, enableBuf) != 0) {
+            if (gPictoChatWirelessState == PICTOCHAT_RADIO_OFF && gPictoChatScanEnabled == TRUE) {
+                if (gPictoChatWirelessState == PICTOCHAT_RADIO_OFF && InitWireless(2, enableBuf) != 0) {
                     EnableWireless(ReceivePictoChatScanEnableReply, enableBuf);
                 }
-                data_02156eac = PICTOCHAT_SCAN_WAIT;
+                gPictoChatScanState = PICTOCHAT_SCAN_WAIT;
             }
             break;
         case PICTOCHAT_SCAN_WAIT:
-            if (data_02156eb8 == PICTOCHAT_RADIO_ENABLED) {
-                if (data_02156ebc == FALSE) {
-                    if (data_02156eb8 == PICTOCHAT_RADIO_ENABLED) {
+            if (gPictoChatWirelessState == PICTOCHAT_RADIO_ENABLED) {
+                if (gPictoChatScanEnabled == FALSE) {
+                    if (gPictoChatWirelessState == PICTOCHAT_RADIO_ENABLED) {
                         DisableWireless(ReceivePictoChatScanDisableReply, disableBuf);
                     }
-                    data_02156eac = PICTOCHAT_SCAN_OFF;
+                    gPictoChatScanState = PICTOCHAT_SCAN_OFF;
                 } else {
-                    data_02156ea8--;
-                    if (data_02156ea8 <= 0) {
-                        data_02156ea8 = PICTOCHAT_SCAN_FRAMES;
-                        if (data_02156eb8 == PICTOCHAT_RADIO_ENABLED) {
-                            data_02156eb4 = FALSE;
+                    gPictoChatScanTimer--;
+                    if (gPictoChatScanTimer <= 0) {
+                        gPictoChatScanTimer = PICTOCHAT_SCAN_FRAMES;
+                        if (gPictoChatWirelessState == PICTOCHAT_RADIO_ENABLED) {
+                            gPictoChatScanEndPending = FALSE;
                             if (PowerOnWireless(ReceivePictoChatScanPowerOnReply, powerOnBuf) != 0) {
-                                data_02156eb8 = PICTOCHAT_RADIO_POWERED;
+                                gPictoChatWirelessState = PICTOCHAT_RADIO_POWERED;
                             }
                         }
-                        data_02156eac = PICTOCHAT_SCAN_ON;
+                        gPictoChatScanState = PICTOCHAT_SCAN_ON;
                     }
                 }
             }
             break;
         case PICTOCHAT_SCAN_ON:
-            if (data_02156eb8 == PICTOCHAT_RADIO_POWERED) {
-                if (data_02156ebc == FALSE) {
-                    data_02156eac = PICTOCHAT_SCAN_WAIT;
-                    data_02156eb4 = TRUE;
+            if (gPictoChatWirelessState == PICTOCHAT_RADIO_POWERED) {
+                if (gPictoChatScanEnabled == FALSE) {
+                    gPictoChatScanState = PICTOCHAT_SCAN_WAIT;
+                    gPictoChatScanEndPending = TRUE;
                 } else {
-                    data_02156ea8--;
-                    if (data_02156ea8 <= 0 || data_02156ea0 != 0) {
-                        data_02156ea8 = PICTOCHAT_SCAN_WAIT_FRAMES;
-                        data_02156eb4 = TRUE;
-                        data_02156eac = PICTOCHAT_SCAN_WAIT;
+                    gPictoChatScanTimer--;
+                    if (gPictoChatScanTimer <= 0 || gPictoChatFoundTimer != 0) {
+                        gPictoChatScanTimer = PICTOCHAT_SCAN_WAIT_FRAMES;
+                        gPictoChatScanEndPending = TRUE;
+                        gPictoChatScanState = PICTOCHAT_SCAN_WAIT;
                     }
                 }
             }
             break;
     }
-    if (data_02156eb0 == TRUE) {
+    if (gPictoChatDeinitPending == TRUE) {
         DeinitWireless(finishBuf);
-        data_02156eb0 = FALSE;
-        data_02156eb8 = PICTOCHAT_RADIO_OFF;
+        gPictoChatDeinitPending = FALSE;
+        gPictoChatWirelessState = PICTOCHAT_RADIO_OFF;
     }
-    if (data_02156ea0 != 0) {
-        data_02156ea0--;
+    if (gPictoChatFoundTimer != 0) {
+        gPictoChatFoundTimer--;
     }
 }
