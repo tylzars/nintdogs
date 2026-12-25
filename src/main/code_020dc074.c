@@ -5,7 +5,7 @@
 #include "code_020a6d78.h"
 #include "main/code_020df848.h"
 #include "main/code_020f83fc.h"
-#include "main/code_020f8f04.h"
+#include "Contest/contest_panel_cues.h"
 #include "code_02002e40.h"
 #include "main/code_020cf19c.h"
 

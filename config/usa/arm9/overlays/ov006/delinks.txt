@@ -25,62 +25,62 @@ src/ov006/code_0215b438.c:
     .text       start:0x0215b438 end:0x0215c4a4
 
 // provisional: file name and boundaries
-src/ov006/code_0215c4a4.c:
+src/Contest/agility_run_control.c:
     complete
     .text       start:0x0215c4a4 end:0x02160088
     .data       start:0x02163e40 end:0x02163eb4
 
 // provisional: file name and boundaries
-src/ov006/code_02160088.c:
+src/Contest/agility_obstacle_lookups.c:
     complete
     .text       start:0x02160088 end:0x02160264
 
 // provisional: file name and boundaries
-src/ov006/code_02160264.c:
+src/Contest/agility_single_bar_hurdle.c:
     complete
     .text       start:0x02160264 end:0x021609f4
     .data       start:0x02163eb4 end:0x02163ee8
 
 // provisional: file name and boundaries
-src/ov006/code_021609f4.c:
+src/Contest/agility_double_bar_hurdle.c:
     complete
     .text       start:0x021609f4 end:0x021612f0
     .data       start:0x02163ee8 end:0x02163f1c
 
 // provisional: file name and boundaries
-src/ov006/code_021612f0.c:
+src/Contest/agility_seesaw.c:
     complete
     .text       start:0x021612f0 end:0x02161bdc
     .data       start:0x02163f1c end:0x02163f54
 
 // provisional: file name and boundaries
-src/ov006/code_02161bdc.c:
+src/Contest/agility_weave_bars.c:
     complete
     .text       start:0x02161bdc end:0x021625d0
     .data       start:0x02163f54 end:0x02163fd0
     .bss        start:0x021640c0 end:0x02164260
 
 // provisional: file name and boundaries
-src/ov006/code_021625d0.c:
+src/Contest/agility_tunnel_obstacle.c:
     complete
     .text       start:0x021625d0 end:0x021627e8
     .data       start:0x02163fd0 end:0x02163ff0
     .bss        start:0x02164260 end:0x02164264
 
 // provisional: file name and boundaries
-src/ov006/code_021627e8.c:
+src/Contest/agility_course_objects.c:
     complete
     .text       start:0x021627e8 end:0x02162a30
     .data       start:0x02163ff0 end:0x02164024
 
 // provisional: file name and boundaries
-src/ov006/code_02162a30.c:
+src/Contest/agility_map_numbers.c:
     complete
     .text       start:0x02162a30 end:0x02162b8c
     .bss        start:0x02164264 end:0x02164280
 
 // provisional: file name and boundaries
-src/ov006/code_02162b8c.c:
+src/Contest/agility_course_map.c:
     complete
     .text       start:0x02162b8c end:0x02163600
     .rodata     start:0x02163d5c end:0x02163e24

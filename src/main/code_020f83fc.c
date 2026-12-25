@@ -2,7 +2,7 @@
 #include "main/code_020ee564.h"
 #include "main/code_020eeffc.h"
 #include "main/code_020f3ca0.h"
-#include "main/code_02104380.h"
+#include "Contest/contest_select_scene.h"
 #include "main/code_02104ec4.h"
 #include "main/code_020d6808.h"
 #include "main/code_020d8594.h"

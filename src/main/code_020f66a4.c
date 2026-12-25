@@ -6,7 +6,7 @@
 #include "main/code_020f6cd8.h"
 #include "main/code_020f7694.h"
 #include "main/code_020f94a4.h"
-#include "main/code_020f9bd4.h"
+#include "Contest/dog_show_trick_result.h"
 #include "main/code_020ee564.h"
 #include "main/code_020f6a4c.h"
 

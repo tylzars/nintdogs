@@ -2,7 +2,7 @@
 #include "code_02088dd0.h"
 #include "code_020a7924.h"
 #include "code_020af930.h"
-#include "main/code_020f9bd4.h"
+#include "Contest/dog_show_trick_result.h"
 #include "main/code_02115c1c.h"
 #include "main/code_02117310.h"
 #include "vram_transfer_queue.h"

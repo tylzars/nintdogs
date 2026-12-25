@@ -6,7 +6,7 @@
 #include "main/code_02102570.h"
 #include "main/code_02102e30.h"
 #include "cell_to_oam_conversion.h"
-#include "main/code_020fbc5c.h"
+#include "Contest/disc_end_panel.h"
 
 // Turns the three hand cells to the time of the clock
 void DrawClockHands(s32 screen, s32 hourCell, s32 minuteCell, s32 secondCell) {

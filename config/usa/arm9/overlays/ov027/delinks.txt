@@ -5,7 +5,7 @@
     .bss        start:0x0215a660 end:0x0215a680 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov027/code_0215a0a0_ov027.c:
+src/Contest/contest_text_screen.c:
     complete
     .text       start:0x0215a0a0 end:0x0215a600
     .rodata     start:0x0215a600 end:0x0215a608

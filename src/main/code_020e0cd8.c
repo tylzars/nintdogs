@@ -7,7 +7,7 @@
 #include "main/code_020cf19c.h"
 #include "main/code_020dedf8.h"
 #include "main/code_020df848.h"
-#include "main/code_020e11cc.h"
+#include "Contest/disc_contest_results.h"
 #include "main/code_020f94a4.h"
 #include "registers.h"
 #include "code_020a60fc.h"

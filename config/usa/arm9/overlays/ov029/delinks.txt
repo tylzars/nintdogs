@@ -3,7 +3,7 @@
     .bss        start:0x0215a540 end:0x0215a560 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov029/code_0215a0a0_ov029.c:
+src/Contest/contest_console_screen.c:
     complete
     .text       start:0x0215a0a0 end:0x0215a538
     .bss        start:0x0215a540 end:0x0215a560

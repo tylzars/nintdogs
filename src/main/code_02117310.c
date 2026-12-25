@@ -12,7 +12,7 @@
 #include "main/code_02116be0.h"
 #include "main/data_021317a8.h"
 #include "main/code_020d44f4.h"
-#include "main/code_020fbc5c.h"
+#include "Contest/disc_end_panel.h"
 #include "code_0208cc84.h"
 #include "main/code_020dc7dc.h"
 #include "code_0208c3e0.h"

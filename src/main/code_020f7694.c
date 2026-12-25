@@ -2,16 +2,16 @@
 #include "main/code_020f7be8.h"
 #include "code_020aa218.h"
 #include "main/code_020f8248.h"
-#include "main/code_020f8f04.h"
+#include "Contest/contest_panel_cues.h"
 #include "main/code_020f94a4.h"
-#include "main/code_020f9bd4.h"
+#include "Contest/dog_show_trick_result.h"
 #include "main/code_020ee564.h"
 #include "main/code_020d6808.h"
 #include "main/code_020e5be4.h"
 #include "main/code_020208f4.h"
 #include "main/code_020dc7dc.h"
 #include "code_020a60fc.h"
-#include "main/code_020f8b08.h"
+#include "Contest/dog_show_cues.h"
 
 #define SCRIPT_BRANCH_BREED 4
 #define SCRIPT_BRANCH_COMPE_CLASS 5

@@ -8,7 +8,7 @@
 #include "itcm/code_01ff8058.h"
 #include "Camera/show_and_meet_cameras.h"
 #include "main/code_0210e4ac.h"
-#include "ov006/code_02160088.h"
+#include "Contest/agility_obstacle_lookups.h"
 #include "sin_cos_table.h"
 #include "Camera/all_dogs_framing_view.h"
 #include "Camera/fixed_eye_dog_views.h"

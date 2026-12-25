@@ -13,7 +13,7 @@
 #include "main/code_020dedf8.h"
 #include "main/code_020e0524.h"
 #include "main/code_020f94a4.h"
-#include "main/code_0210531c.h"
+#include "Contest/agility_map_scene.h"
 #include "main/data_02130fb0.h"
 #include "main/code_020d44f4.h"
 #include "main/code_020ee564.h"

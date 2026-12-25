@@ -3895,37 +3895,37 @@ src/main/code_020e0cd8.c:
     .text       start:0x020e0cd8 end:0x020e11cc
 
 // provisional: file name and boundaries
-src/main/code_020e11cc.c:
+src/Contest/disc_contest_results.c:
     complete
     .text       start:0x020e11cc end:0x020e1dbc
     .rodata     start:0x021315a4 end:0x021315e8
     .data       start:0x02144484 end:0x02144490
 
 // provisional: file name and boundaries
-src/main/code_020e1dbc.c:
+src/Contest/dog_select_state.c:
     complete
     .text       start:0x020e1dbc end:0x020e27d8
     .data       start:0x02144490 end:0x021444ac
 
 // provisional: file name and boundaries
-src/main/code_020e27d8.c:
+src/Contest/contest_logo_effects.c:
     complete
     .text       start:0x020e27d8 end:0x020e2a94
 
 // provisional: file name and boundaries
-src/main/code_020e2a94.c:
+src/Contest/contest_logo_and_end.c:
     complete
     .text       start:0x020e2a94 end:0x020e328c
     .data       start:0x021444ac end:0x021445a8
     .bss        start:0x02159e9c end:0x02159ea0
 
 // provisional: file name and boundaries
-src/main/code_020e328c.c:
+src/Contest/agility_entrants.c:
     complete
     .text       start:0x020e328c end:0x020e3708
 
 // provisional: file name and boundaries
-src/main/code_020e3708.c:
+src/Contest/agility_ranking.c:
     complete
     .text       start:0x020e3708 end:0x020e3c30
 
@@ -3937,7 +3937,7 @@ src/main/code_020e3c30.c:
     .bss        start:0x02159ea0 end:0x02159ea8
 
 // provisional: file name and boundaries
-src/main/code_020e410c.c:
+src/Contest/contest_select_state.c:
     complete
     .text       start:0x020e410c end:0x020e42f4
 
@@ -3975,22 +3975,22 @@ src/main/code_020e5be4.c:
     .data       start:0x021445dc end:0x021445e0
 
 // provisional: file name and boundaries
-src/main/code_020e600c.c:
+src/Contest/agility_run_states.c:
     complete
     .text       start:0x020e600c end:0x020e67e4
 
 // provisional: file name and boundaries
-src/main/code_020e67e4.c:
+src/Contest/dog_show_result.c:
     complete
     .text       start:0x020e67e4 end:0x020e6d60
 
 // provisional: file name and boundaries
-src/main/code_020e6d60.c:
+src/Contest/dog_show_round_update.c:
     complete
     .text       start:0x020e6d60 end:0x020e7324
 
 // provisional: file name and boundaries
-src/main/code_020e7324.c:
+src/Contest/dog_show_trick_lists.c:
     complete
     .text       start:0x020e7324 end:0x020e7b6c
     .rodata     start:0x021315e8 end:0x02131644
@@ -4221,12 +4221,12 @@ src/main/code_020f83fc.c:
     .text       start:0x020f83fc end:0x020f8b08
 
 // provisional: file name and boundaries
-src/main/code_020f8b08.c:
+src/Contest/dog_show_cues.c:
     complete
     .text       start:0x020f8b08 end:0x020f8f04
 
 // provisional: file name and boundaries
-src/main/code_020f8f04.c:
+src/Contest/contest_panel_cues.c:
     complete
     .text       start:0x020f8f04 end:0x020f94a4
 
@@ -4236,7 +4236,7 @@ src/main/code_020f94a4.c:
     .text       start:0x020f94a4 end:0x020f9bd4
 
 // provisional: file name and boundaries
-src/main/code_020f9bd4.c:
+src/Contest/dog_show_trick_result.c:
     complete
     .text       start:0x020f9bd4 end:0x020f9db8
 
@@ -4260,31 +4260,31 @@ src/main/code_020fadd4.c:
     .bss        start:0x0215a008 end:0x0215a00c
 
 // provisional: file name and boundaries
-src/main/code_020fb160.c:
+src/Contest/start_countdown_panel.c:
     complete
     .text       start:0x020fb160 end:0x020fb538
     .data       start:0x02144fb4 end:0x02145014
 
 // provisional: file name and boundaries
-src/main/code_020fb538.c:
+src/Contest/time_up_panel.c:
     complete
     .text       start:0x020fb538 end:0x020fb634
     .data       start:0x02145014 end:0x02145068
 
 // provisional: file name and boundaries
-src/main/code_020fb634.c:
+src/Contest/disc_point_panel.c:
     complete
     .text       start:0x020fb634 end:0x020fbab8
     .data       start:0x02145068 end:0x02145088
 
 // provisional: file name and boundaries
-src/main/code_020fbab8.c:
+src/Contest/disc_point_panel_load.c:
     complete
     .text       start:0x020fbab8 end:0x020fbc5c
     .data       start:0x02145088 end:0x021450cc
 
 // provisional: file name and boundaries
-src/main/code_020fbc5c.c:
+src/Contest/disc_end_panel.c:
     complete
     .text       start:0x020fbc5c end:0x020fbde0
     .data       start:0x021450cc end:0x02145210
@@ -4411,7 +4411,7 @@ src/main/code_02103da8.c:
     .data       start:0x02145a60 end:0x02145ac8
 
 // provisional: file name and boundaries
-src/main/code_02104380.c:
+src/Contest/contest_select_scene.c:
     complete
     .text       start:0x02104380 end:0x021049f0
     .data       start:0x0214628c end:0x02146358
@@ -4429,7 +4429,7 @@ src/main/code_02104ec4.c:
     .data       start:0x021463b0 end:0x02146408
 
 // provisional: file name and boundaries
-src/main/code_0210531c.c:
+src/Contest/agility_map_scene.c:
     complete
     .text       start:0x0210531c end:0x02105578
     .data       start:0x02146dec end:0x02146e54
@@ -4477,30 +4477,30 @@ src/main/code_021081f0.c:
     .text       start:0x021081f0 end:0x02108470
 
 // provisional: file name and boundaries
-src/main/code_02108470.c:
+src/Contest/dog_show_point_panel.c:
     complete
     .text       start:0x02108470 end:0x02108968
     .data       start:0x021470cc end:0x02147260
 
 // provisional: file name and boundaries
-src/main/code_02108968.c:
+src/Contest/dog_show_judge_panel.c:
     complete
     .text       start:0x02108968 end:0x02108cbc
     .data       start:0x02147260 end:0x02147300
 
 // provisional: file name and boundaries
-src/main/code_02108cbc.c:
+src/Contest/agility_count_panel.c:
     complete
     .text       start:0x02108cbc end:0x02108e44
     .data       start:0x02147300 end:0x0214736c
 
 // provisional: file name and boundaries
-src/main/code_02108e44.c:
+src/Contest/agility_point_panel_close.c:
     complete
     .text       start:0x02108e44 end:0x02108e70
 
 // provisional: file name and boundaries
-src/main/code_02108e70.c:
+src/Contest/agility_point_panel.c:
     complete
     .text       start:0x02108e70 end:0x02109614
     .data       start:0x0214736c end:0x02147580
@@ -4536,7 +4536,7 @@ src/main/code_0210af18.c:
     .text       start:0x0210af18 end:0x0210b1c0
 
 // provisional: file name and boundaries
-src/main/code_0210b1c0.c:
+src/Contest/agility_finish_panel.c:
     complete
     .text       start:0x0210b1c0 end:0x0210b39c
     .data       start:0x02147998 end:0x021479ec
@@ -4943,7 +4943,7 @@ src/main/data_02130fb0.c:
     .data       start:0x02143dd0 end:0x0214427c
 
 // provisional: file name and boundaries
-src/main/data_021445f8.c:
+src/Contest/contest_prize_money.c:
     complete
     .data       start:0x021445f8 end:0x021446ac
 

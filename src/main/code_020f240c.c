@@ -1,7 +1,7 @@
 #include "main/code_020f240c.h"
 #include "main/code_020f2664.h"
 #include "main/code_020f18dc.h"
-#include "main/code_020fbc5c.h"
+#include "Contest/disc_end_panel.h"
 
 struct ObjShapeSize gObjShapeSizes[16] = {
     {8, 8},    {0x10, 0x10}, {0x20, 0x20}, {0x40, 0x40}, {0x10, 8}, {0x20, 8}, {0x20, 0x10}, {0x40, 0x20},

@@ -89,12 +89,10 @@ PATH_COMPILERS = {
     "src/main/code_020cab80.c": "1.2/b56",
     "src/main/code_020f18dc.c": "1.2/b56",
     "src/main/code_020f2664.c": "1.2/b56",
-    "src/main/code_020fbc5c.c": "1.2/b56",
     "src/main/code_020fbde0.c": "1.2/b56",
     "src/main/code_02102570.c": "1.2/b56",
     "src/main/code_02117310.c": "1.2/b56",
     "src/main/code_0211e344.c": "1.2/b56",
-    "src/ov027/code_0215a0a0_ov027.c": "1.2/b56",
     "libs/NitroSDK/fs/src/directory_path_lookup.c": "1.2/base",
     "libs/NitroSDK/init/src/autoload_callback.c": "1.2/sp2p3",
     "libs/NitroSDK/init/src/backward_decompress_and_autoload.s": "1.2/sp2p3",
@@ -113,6 +111,8 @@ PATH_COMPILERS = {
     "libs/NitroSystem/g2d/src/layout_rect_hit_test.c": "1.2/b56",
     "libs/msl/src/float_trap_dispatch.c": "1.2/b56",
     "libs/msl/src/number_text_format.c": "1.2/b56",
+    "src/Contest/contest_text_screen.c": "1.2/b56",
+    "src/Contest/disc_end_panel.c": "1.2/b56",
 }
 # Flags from CC_FLAGS that sources under these paths must not get.
 PATH_DROP_FLAGS = {

@@ -95,7 +95,7 @@
 #include "ov006/code_0215a8e8.h"
 #include "ov006/code_0215b404.h"
 #include "ov006/code_0215b438.h"
-#include "ov006/code_0215c4a4.h"
+#include "Contest/agility_run_control.h"
 #include "ov006/code_02163600.h"
 #include "code_02045414.h"
 #include "code_02045fb4.h"

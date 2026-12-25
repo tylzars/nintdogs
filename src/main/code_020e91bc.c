@@ -12,7 +12,7 @@
 #include "main/code_020e0524.h"
 #include "main/code_020e8aac.h"
 #include "main/code_020e9868.h"
-#include "main/code_0210531c.h"
+#include "Contest/agility_map_scene.h"
 #include "ov004/code_0215a0a0_ov004.h"
 #include "main/code_020d44f4.h"
 #include "code_020a60fc.h"

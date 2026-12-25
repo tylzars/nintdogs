@@ -3,7 +3,7 @@
 #include "graphics_init_and_modes.h"
 #include "color_blend_and_background_affine.h"
 #include "main/code_020d6808.h"
-#include "main/code_020fbc5c.h"
+#include "Contest/disc_end_panel.h"
 #include "main/code_020fbde0.h"
 #include "main/code_02115ea0.h"
 #include "main/code_02116be0.h"

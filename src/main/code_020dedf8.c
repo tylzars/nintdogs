@@ -14,7 +14,7 @@
 #include "main/code_020f94a4.h"
 #include "ov004/code_0215a0a0_ov004.h"
 #include "ov004/code_0216c22c.h"
-#include "ov006/code_02162a30.h"
+#include "Contest/agility_map_numbers.h"
 #include "registers.h"
 #include "main/code_020d44f4.h"
 #include "code_020a60fc.h"

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/code_020fbc5c.h"
+#include "Contest/disc_end_panel.h"
 #include "main/code_021081f0.h"
 
 // Steps of a panel from taking it to closing it

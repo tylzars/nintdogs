@@ -7,7 +7,7 @@
 #include "main/code_020ed8a0.h"
 #include "main/code_020f18dc.h"
 #include "main/code_020f8248.h"
-#include "main/code_020f9bd4.h"
+#include "Contest/dog_show_trick_result.h"
 #include "main/code_020ee564.h"
 
 void NopUpdateLiveTestScene(void) {}

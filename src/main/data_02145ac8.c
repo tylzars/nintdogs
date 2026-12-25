@@ -13,7 +13,7 @@
 #include "main/code_020eeffc.h"
 #include "main/code_0210759c.h"
 #include "main/code_02103da8.h"
-#include "main/code_02104380.h"
+#include "Contest/contest_select_scene.h"
 #include "main/code_0211ae24.h"
 #include "main/code_0211b6c8.h"
 #include "main/code_0211e344.h"
@@ -30,7 +30,7 @@
 #include "main/code_021099f4.h"
 #include "main/code_0210a4f4.h"
 #include "main/code_020fda08.h"
-#include "main/code_0210531c.h"
+#include "Contest/agility_map_scene.h"
 #include "main/code_020f7694.h"
 
 struct ArchiveName gConsoleArchiveNames[73] = {

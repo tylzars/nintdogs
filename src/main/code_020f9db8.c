@@ -2,11 +2,11 @@
 #include "main/code_020ece5c.h"
 #include "main/code_020f4f70.h"
 #include "main/code_020f48ec.h"
-#include "main/code_020f9bd4.h"
+#include "Contest/dog_show_trick_result.h"
 #include "main/code_020ed8a0.h"
 #include "main/code_020ee564.h"
 #include "main/code_020f18dc.h"
-#include "main/code_020f8f04.h"
+#include "Contest/contest_panel_cues.h"
 #include "main/code_020f94a4.h"
 #include "main/code_020ff0dc.h"
 #include "main/code_020d6808.h"
@@ -14,7 +14,7 @@
 #include "main/code_020dbb00.h"
 #include "main/code_020dc7dc.h"
 #include "main/code_020ec610.h"
-#include "main/code_020f8b08.h"
+#include "Contest/dog_show_cues.h"
 
 s32 GetDogShowRoundKind(void) {
     s32 kind;

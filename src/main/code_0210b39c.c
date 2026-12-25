@@ -19,7 +19,7 @@
 #include "itcm/code_01ff8058.h"
 #include "main/code_020a8df4.h"
 #include "main/code_020c9180.h"
-#include "main/code_0210b1c0.h"
+#include "Contest/agility_finish_panel.h"
 #include "main/code_0210c990.h"
 #include "main/code_02112af0.h"
 #include "main/code_0211a140.h"

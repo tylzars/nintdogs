@@ -1,0 +1,68 @@
+#include "Contest/agility_map_numbers.h"
+#include "Contest/agility_course_map.h"
+
+s32 GetAgiMapNumberCell(s32 number) {
+    switch (number) {
+        case 0:
+            return 0x14;
+        case 1:
+            return 0x15;
+        case 2:
+            return 0x16;
+        case 3:
+            return 0x17;
+        case 4:
+            return 0x18;
+        case 5:
+            return 0x19;
+        case 6:
+            return 0x1a;
+        case 7:
+            return 0x1b;
+        case 8:
+            return 0x1c;
+        case 9:
+            return 0x1d;
+        case 0xa:
+            return 0x1e;
+        case 0xb:
+            return 0x1f;
+        case 0xc:
+            return 0x20;
+        case 0xd:
+            return 0x21;
+        case 0xe:
+            return 0x22;
+        case 0xf:
+            return 0x23;
+        case 0x10:
+            return 0x24;
+        case 0x11:
+            return 0x25;
+        case 0x12:
+            return 0x26;
+        case 0x13:
+            return 0x27;
+        default:
+            return 0;
+    }
+}
+
+struct AgiMap *SetAgiMapVisible(BOOL isVisible) {
+    struct AgiMap *map;
+
+    map = gAgiMap;
+    if (!map->mVisible) {
+        if (isVisible) {
+            map->mGraphicsEnabled = TRUE;
+            SetupAgiMapMarks();
+        }
+    } else if (!isVisible) {
+        map->mGraphicsEnabled = FALSE;
+    }
+    map = gAgiMap;
+    map->mVisible = isVisible;
+    return map;
+}
+
+struct AgiMap *gAgiMap;
