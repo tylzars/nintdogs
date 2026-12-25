@@ -690,9 +690,9 @@ void func_020dd924(struct Unk0203b934_108 *a0) {
             s32 v7;
 
             v6 = FX_Atan2Idx(-b136.x, -b136.z);
-            b148.x = FX_SinCosTable_[(v6 >> 4) * 2];
+            b148.x = SIN_OF_ANGLE(v6);
             b148.y = 0;
-            b148.z = FX_SinCosTable_[(v6 >> 4) * 2 + 1];
+            b148.z = COS_OF_ANGLE(v6);
             b160.x = -b148.z;
             b160.y = 0;
             b160.z = b148.x;

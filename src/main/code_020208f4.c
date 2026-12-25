@@ -2100,9 +2100,9 @@ static inline void func_0203ec80_inline8(struct DogObject *a0, s32 a1, s32 a2) {
 
     if (v1 != NULL) {
         a0->mPos = v1->mUnk_08;
-        a0->mFrontAxis.x = FX_SinCosTable_[(v1->mUnk_04 >> 4) * 2];
+        a0->mFrontAxis.x = SIN_OF_ANGLE(v1->mUnk_04);
         a0->mFrontAxis.y = 0;
-        a0->mFrontAxis.z = FX_SinCosTable_[(v1->mUnk_04 >> 4) * 2 + 1];
+        a0->mFrontAxis.z = COS_OF_ANGLE(v1->mUnk_04);
     }
 }
 
@@ -4322,7 +4322,7 @@ void func_0203aa00(struct DogObject *a0) {
     v12 = v11->mRandomSeed * 0x10dcd + 1;
     v13 = (u16) (v12 & 0xfff);
     v11->mRandomSeed = v12;
-    a0->mUnk_29c = (s32) ((((s64) v13 << 0x10) + 0x800) >> 12);
+    a0->mUnk_29c = MUL_FIXED12_ROUNDED(v13, 0x10000);
     v14 = 0;
     if (a0->mUnk_f0 != 0x6f) {
         return;
@@ -5141,8 +5141,8 @@ void func_020387f0(struct DogObject *a0, s32 *a1, s32 *a2, s32 *a3, s32 a4, s32 
     if (a7 & 0x76) {
         v7 = FX_Atan2Idx(a4, a5);
         v1 = FX_Sqrt(a6);
-        v2 = FX_SinCosTable_[(v7 >> 4) * 2];
-        v3 = FX_SinCosTable_[(v7 >> 4) * 2 + 1];
+        v2 = SIN_OF_ANGLE(v7);
+        v3 = COS_OF_ANGLE(v7);
         if (a7 & 2) {
             for (i = 0; i < 3; i++) {
                 if (i == a0->mDogIndex) {
@@ -5188,8 +5188,8 @@ void func_020387f0(struct DogObject *a0, s32 *a1, s32 *a2, s32 *a3, s32 a4, s32 
         if (MUL_FIXED12_ROUNDED_S64(b1.x, b1.x) + MUL_FIXED12_ROUNDED_S64(b1.z, b1.z) >
             MUL_FIXED12_ROUNDED_S64(v6, v6)) {
             v7 = FX_Atan2Idx(b1.x, b1.z);
-            b1.x = MUL_FIXED12_ROUNDED_S64(v6, FX_SinCosTable_[(v7 >> 4) * 2]);
-            b1.z = MUL_FIXED12_ROUNDED_S64(v6, FX_SinCosTable_[(v7 >> 4) * 2 + 1]);
+            b1.x = MUL_FIXED12_ROUNDED_S64(v6, SIN_OF_ANGLE(v7));
+            b1.z = MUL_FIXED12_ROUNDED_S64(v6, COS_OF_ANGLE(v7));
         }
     }
     func_02038ce8(a0, &b1, a1, a2, a3);
@@ -13438,7 +13438,7 @@ void func_02026348(struct DogObject *a0) {
             a0->mSpeed = MUL_FIXED12_ROUNDED(v1, 0x118);
             break;
         case 1:
-            a0->mSpeed = (s32) ((((s64) v1 << 8) + 0x800) >> 12);
+            a0->mSpeed = MUL_FIXED12_ROUNDED(v1, 0x100);
             break;
         case 2:
             a0->mSpeed = MUL_FIXED12_ROUNDED(v1, 0xf0);
@@ -13464,7 +13464,7 @@ void func_0202614c(struct DogObject *a0) {
                 a0->mSpeed = MUL_FIXED12_ROUNDED(v4, 0x2d0);
                 break;
             case 1:
-                a0->mSpeed = (s32) ((((s64) v4 << 9) + 0x800) >> 12);
+                a0->mSpeed = MUL_FIXED12_ROUNDED(v4, 0x200);
                 break;
             case 2:
                 a0->mSpeed = MUL_FIXED12_ROUNDED(v4, 0x180);
@@ -13481,7 +13481,7 @@ void func_0202614c(struct DogObject *a0) {
                 a0->mSpeed = MUL_FIXED12_ROUNDED(v2, 0x160);
                 break;
             case 2:
-                a0->mSpeed = (s32) ((((s64) v2 << 8) + 0x800) >> 12);
+                a0->mSpeed = MUL_FIXED12_ROUNDED(v2, 0x100);
                 break;
         }
     }
@@ -13497,7 +13497,7 @@ void func_02026048(struct DogObject *a0) {
     v2 = v1 < 0xccd ? 0 : v1 <= 0x119a ? 1 : 2;
     switch (v2) {
         case 0:
-            a0->mSpeed = (s32) ((((s64) v1 << 7) + 0x800) >> 12);
+            a0->mSpeed = MUL_FIXED12_ROUNDED(v1, 0x80);
             break;
         case 1:
             a0->mSpeed = MUL_FIXED12_ROUNDED(v1, 0x70);
@@ -13566,7 +13566,7 @@ void func_02025ec4(struct DogObject *a0) {
     s32 v1;
 
     v1 = a0->mSaveData->mUnk_0c;
-    a0->mSpeed = (s32) ((((s64) v1 << 5) + 0x800) >> 12);
+    a0->mSpeed = MUL_FIXED12_ROUNDED(v1, 0x20);
     a0->mTurnSpeed = 0x200;
     a0->mDecayFactor = 0x99c;
 }
@@ -16949,19 +16949,19 @@ void func_01ffb34c(void *a0) {
             switch (v45->mUnk_98) {
                 case 1:
                     v14 = v45->mUnk_fe + v45->mDogIndex * 2;
-                    v17 = MulFixedRounded_inline2(FX_SinCosTable_[(((v14 % 24) * 0xaaa) >> 4) * 2], 0x2000);
+                    v17 = MulFixedRounded_inline2(SIN_OF_ANGLE((v14 % 24) * 0xaaa), 0x2000);
                     break;
                 case 2:
                     v14 = v45->mUnk_fe + v45->mDogIndex * 2;
-                    v17 = MulFixedRounded_inline2(FX_SinCosTable_[(((v14 % 16) << 12) >> 4) * 2], 0x3000);
+                    v17 = MulFixedRounded_inline2(SIN_OF_ANGLE((v14 % 16) << 12), 0x3000);
                     break;
                 case 3:
                     v14 = v45->mUnk_fe + v45->mDogIndex * 2;
-                    v17 = MulFixedRounded_inline2(FX_SinCosTable_[(((v14 % 8) << 13) >> 4) * 2], 0x4000);
+                    v17 = MulFixedRounded_inline2(SIN_OF_ANGLE((v14 % 8) << 13), 0x4000);
                     break;
                 case 4:
                     v14 = v45->mUnk_fe + v45->mDogIndex * 2;
-                    v7[0] = MulFixedRounded_inline2(FX_SinCosTable_[(((v14 % 32) << 11) >> 4) * 2], 0x1000);
+                    v7[0] = MulFixedRounded_inline2(SIN_OF_ANGLE((v14 % 32) << 11), 0x1000);
                     for (i = 1; i < 3; i++) {
                         v7[i] = v7[0];
                     }
@@ -16992,13 +16992,13 @@ void func_01ffb34c(void *a0) {
                             v16 = data_02139ba8[v45->mUnk_8d];
                             if (v15 > v16) {
                                 v14 = v45->mUnk_fe + v45->mDogIndex * 2;
-                                v17 = MulFixedRounded_inline2(FX_SinCosTable_[(((v14 % 16) << 12) >> 4) * 2], 0x3000);
+                                v17 = MulFixedRounded_inline2(SIN_OF_ANGLE((v14 % 16) << 12), 0x3000);
                             } else if (v15 > v16 >> 1) {
                                 v14 = v45->mUnk_fe + v45->mDogIndex * 2;
-                                v17 = MulFixedRounded_inline2(FX_SinCosTable_[(((v14 % 20) * 0xccc) >> 4) * 2], 0x280a);
+                                v17 = MulFixedRounded_inline2(SIN_OF_ANGLE((v14 % 20) * 0xccc), 0x280a);
                             } else if (v15 > v16 >> 2) {
                                 v14 = v45->mUnk_fe + v45->mDogIndex * 2;
-                                v17 = MulFixedRounded_inline2(FX_SinCosTable_[(((v14 % 24) * 0xaaa) >> 4) * 2], 0x2000);
+                                v17 = MulFixedRounded_inline2(SIN_OF_ANGLE((v14 % 24) * 0xaaa), 0x2000);
                             }
                             break;
                     }
@@ -17053,7 +17053,7 @@ void func_01ffb34c(void *a0) {
                 v23 = &v45->mModelObject.mNsbcaAnims[2];
                 v25 = MulFixedRounded_inline2(data_0213aa1c[v45->mSaveData->mUnk_00].mUnk_54, v45->mSaveData->mUnk_08);
                 for (j = 0, v26 = 0; j < 9; j++) {
-                    if (v24 <= MulFixedRounded_inline2(v25, FX_SinCosTable_[(v26 >> 4) * 2])) {
+                    if (v24 <= MulFixedRounded_inline2(v25, SIN_OF_ANGLE(v26))) {
                         break;
                     }
                     v26 += 0x4bd;

@@ -278,7 +278,7 @@ void func_ov005_02164100(struct ItemObject *a0) {
         v29 = &v1->mUnk_04;
         v30 = &v1->mUnk_10;
         v32 = ScaleByDogSize(data_ov005_02165f48, v2);
-        func_01ff832c((((s64) v32 << 0xc) + 0x800) >> 12, &b68, &a0->mMotion.mPos, v29);
+        func_01ff832c(MUL_FIXED12_ROUNDED(v32, 0x1000), &b68, &a0->mMotion.mPos, v29);
         v34 = a0->mMotion.mRotation.mRows[1].z;
         v33 = a0->mMotion.mRotation.mRows[1].y;
         v35 = a0->mMotion.mRotation.mRows[1].x;

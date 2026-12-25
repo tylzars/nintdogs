@@ -92,7 +92,7 @@ void func_ov005_02165944(struct Unk02081174 *a0) {
         b0.z += MUL_FIXED12_ROUNDED(func_02028120(v1), 0x99a);
         b12.z += MUL_FIXED12_ROUNDED(func_02028120(v1), 0x99a);
         SPLUtil_SetCylinderEmitterDir(a0, &b0, &b12);
-        a0->mUnk_44 = (s32) ((((s64) func_02028120(v1) << 0xb) + 0x800) >> 12);
+        a0->mUnk_44 = MUL_FIXED12_ROUNDED(func_02028120(v1), 0x800);
         a0->mUnk_54 = (s16) func_02028120(v1);
         if (func_02027f68(v1, 7) >= 0x2329) {
             a0->mUnk_1c &= ~2;

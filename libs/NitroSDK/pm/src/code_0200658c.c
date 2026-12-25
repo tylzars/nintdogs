@@ -77,7 +77,7 @@ s32 func_02006f88(s32 a0) {
     if (a0 >= 0x1000) {
         return 0x1000;
     }
-    return FX_SinCosTable_[((u16) (a0 << 2) >> 4) * 2];
+    return SIN_OF_ANGLE((u16) (a0 << 2));
 }
 
 s32 func_02006f44(s32 a0) {
@@ -99,8 +99,8 @@ s32 func_02006ed8(s32 a0) {
     if (a0 >= 0x1000) {
         return 0x1000;
     }
-    v1 = FX_SinCosTable_[((u16) ((a0 << 0xf >> 0xc) - 0x4000) >> 4) * 2];
-    return (s32) ((((s64) v1 << 0xb) + 0x800) >> 12) + 0x800;
+    v1 = SIN_OF_ANGLE((u16) ((a0 << 0xf >> 0xc) - 0x4000));
+    return MUL_FIXED12_ROUNDED(v1, 0x800) + 0x800;
 }
 
 s32 func_02006e70(s32 a0) {
@@ -113,7 +113,7 @@ s32 func_02006e70(s32 a0) {
         return 0x1000;
     }
     v1 = FX_SinCosTable_[((u16) (a0 << 3) >> 4 << 1) + 1];
-    return 0x800 - (s32) ((((s64) v1 << 0xb) + 0x800) >> 12);
+    return 0x800 - MUL_FIXED12_ROUNDED(v1, 0x800);
 }
 
 s32 func_02006e3c(s32 a0) {
@@ -162,10 +162,10 @@ s32 func_02006d24(s32 a0) {
         return 0x1000;
     }
     v1 = a0 - 0x800;
-    v2 = (s32) ((((s64) v1 << 0xd) + 0x800) >> 12);
+    v2 = MUL_FIXED12_ROUNDED(v1, 0x2000);
     v3 = MUL_FIXED12_ROUNDED(v2, v2);
     v4 = MUL_FIXED12_ROUNDED(v3, v2);
-    return (s32) ((((s64) v4 << 0xb) + 0x800) >> 12) + 0x800;
+    return MUL_FIXED12_ROUNDED(v4, 0x800) + 0x800;
 }
 
 struct Unk02006cb4 *func_02006cb4(struct Unk0207d42cB **a0, s32 a1) {

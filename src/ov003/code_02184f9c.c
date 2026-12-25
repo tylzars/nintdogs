@@ -112,7 +112,7 @@ s32 func_ov003_02185208(struct DogObject *a0, s32 a1, s32 a2) {
     func_01ff832c(-0x400, &b0, &a0->mTouchPoints[2] + v1, &b12);
     func_020dc53c(data_0214da80, &a0->mUnk_3f0[v1], &b12);
     v4 = func_02028120(a0);
-    func_01ff832c(((s64) v4 * -0x300c + 0x800) >> 12, &b0, &a0->mPos, &b12);
+    func_01ff832c(MUL_FIXED12_ROUNDED(v4, -0x300c), &b0, &a0->mPos, &b12);
     func_020dc53c(data_0214da80, &a0->mFaceTargetPos, &b12);
     func_02039128(a0);
     if (a1 <= 4) {
@@ -146,7 +146,7 @@ s32 func_ov003_02185208(struct DogObject *a0, s32 a1, s32 a2) {
         v10 = func_02028120(a0);
         v11 = func_02028120(a0);
         v12 = MUL_FIXED12_ROUNDED(v11, v10);
-        if (func_020dc448(data_0214da80, &a0->mTouchPoints[2] + v1, ((s64) v12 * 0x334 + 0x800) >> 12) != 0) {
+        if (func_020dc448(data_0214da80, &a0->mTouchPoints[2] + v1, MUL_FIXED12_ROUNDED(v12, 0x334)) != 0) {
             v9 = 1;
         }
     }

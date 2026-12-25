@@ -60,13 +60,13 @@ void ComputeNinlogoCameraVectors(struct NinlogoCamera *camera) {
     vectors = &camera->mLookAt.mVelocity;
     pitch = camera->mPitch;
     yaw = camera->mYaw;
-    cosPitch = FX_SinCosTable_[(pitch >> 4) * 2 + 1];
-    sinYaw = FX_SinCosTable_[(yaw >> 4) * 2];
-    cosYaw = FX_SinCosTable_[(yaw >> 4) * 2 + 1];
+    cosPitch = COS_OF_ANGLE(pitch);
+    sinYaw = SIN_OF_ANGLE(yaw);
+    cosYaw = COS_OF_ANGLE(yaw);
     upAngle = camera->mUpAngle;
     upIndex = (upAngle >> 4) * 2;
     vectors[0].x = (cosPitch * camera->mDistance) >> 12;
-    sine = FX_SinCosTable_[(pitch >> 4) * 2];
+    sine = SIN_OF_ANGLE(pitch);
     vectors[0].y = (sine * camera->mDistance) >> 12;
     vectors[0].z = (cosPitch * camera->mDistance) >> 12;
     vectors[0].x = (vectors[0].x * sinYaw + vectors[1].x) >> 12;

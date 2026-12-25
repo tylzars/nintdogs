@@ -246,7 +246,7 @@ void func_ov005_02161dec(void *a0, s32 a1, Vec3 *a2) {
             b48.x = b0.mRows[0].x;
             b48.y = b0.mRows[0].y;
             b48.z = b0.mRows[0].z;
-            func_01ff832c(((s64) data_ov005_02165eb4 * v1 + 0x800) >> 12, &b48, a2, a2);
+            func_01ff832c(MUL_FIXED12_ROUNDED(data_ov005_02165eb4, v1), &b48, a2, a2);
             return;
         case 1:
             v1 = func_02028120(a0);
@@ -255,7 +255,7 @@ void func_ov005_02161dec(void *a0, s32 a1, Vec3 *a2) {
             b108.x = b60.mRows[0].x;
             b108.y = b60.mRows[0].y;
             b108.z = b60.mRows[0].z;
-            func_01ff832c(((s64) data_ov005_02165eb0 * v1 + 0x800) >> 12, &b108, a2, a2);
+            func_01ff832c(MUL_FIXED12_ROUNDED(data_ov005_02165eb0, v1), &b108, a2, a2);
             return;
         case 2:
             v1 = func_02028120(a0);
@@ -270,9 +270,9 @@ void func_ov005_02161dec(void *a0, s32 a1, Vec3 *a2) {
             b372.y = b300.mRows[2].y;
             b372.z = b300.mRows[2].z;
             func_020275cc(a0, a2);
-            func_01ff832c(((s64) data_ov005_02165ea8 * v1 + 0x800) >> 12, &b348, a2, a2);
-            func_01ff832c(((s64) data_ov005_02165ea4 * v1 + 0x800) >> 12, &b360, a2, a2);
-            func_01ff832c(((s64) data_ov005_02165ea0 * v1 + 0x800) >> 12, &b372, a2, a2);
+            func_01ff832c(MUL_FIXED12_ROUNDED(data_ov005_02165ea8, v1), &b348, a2, a2);
+            func_01ff832c(MUL_FIXED12_ROUNDED(data_ov005_02165ea4, v1), &b360, a2, a2);
+            func_01ff832c(MUL_FIXED12_ROUNDED(data_ov005_02165ea0, v1), &b372, a2, a2);
             return;
         case 3:
             v1 = func_02028120(a0);
@@ -287,9 +287,9 @@ void func_ov005_02161dec(void *a0, s32 a1, Vec3 *a2) {
             b456.y = b384.mRows[2].y;
             b456.z = b384.mRows[2].z;
             func_020275cc(a0, a2);
-            func_01ff832c(((s64) -data_ov005_02165ea8 * v1 + 0x800) >> 12, &b432, a2, a2);
-            func_01ff832c(((s64) data_ov005_02165ea4 * v1 + 0x800) >> 12, &b444, a2, a2);
-            func_01ff832c(((s64) data_ov005_02165ea0 * v1 + 0x800) >> 12, &b456, a2, a2);
+            func_01ff832c(MUL_FIXED12_ROUNDED(-data_ov005_02165ea8, v1), &b432, a2, a2);
+            func_01ff832c(MUL_FIXED12_ROUNDED(data_ov005_02165ea4, v1), &b444, a2, a2);
+            func_01ff832c(MUL_FIXED12_ROUNDED(data_ov005_02165ea0, v1), &b456, a2, a2);
             return;
         case 4:
             v1 = func_02028120(a0);
@@ -298,7 +298,7 @@ void func_ov005_02161dec(void *a0, s32 a1, Vec3 *a2) {
             b168.y = b120.mRows[1].y;
             b168.z = b120.mRows[1].z;
             func_020275a4(a0, a2);
-            func_01ff832c(((s64) data_ov005_02165eac * v1 + 0x800) >> 12, &b168, a2, a2);
+            func_01ff832c(MUL_FIXED12_ROUNDED(data_ov005_02165eac, v1), &b168, a2, a2);
             return;
         case 5:
             v1 = func_02028120(a0);
@@ -307,7 +307,7 @@ void func_ov005_02161dec(void *a0, s32 a1, Vec3 *a2) {
             b228.y = b180.mRows[1].y;
             b228.z = b180.mRows[1].z;
             func_02027590(a0, a2);
-            func_01ff832c(((s64) data_ov005_02165eac * v1 + 0x800) >> 12, &b228, a2, a2);
+            func_01ff832c(MUL_FIXED12_ROUNDED(data_ov005_02165eac, v1), &b228, a2, a2);
             return;
         case 6:
             v1 = func_02028120(a0);
@@ -317,9 +317,9 @@ void func_ov005_02161dec(void *a0, s32 a1, Vec3 *a2) {
             b240.mRows[3].y = b288.y;
             b240.mRows[3].z = b288.z;
             b288 = data_ov005_02165d40[func_02028108(a0)];
-            b288.x = ((s64) b288.x * v1 + 0x800) >> 12;
-            b288.y = ((s64) b288.y * v1 + 0x800) >> 12;
-            b288.z = ((s64) b288.z * v1 + 0x800) >> 12;
+            b288.x = MUL_FIXED12_ROUNDED(b288.x, v1);
+            b288.y = MUL_FIXED12_ROUNDED(b288.y, v1);
+            b288.z = MUL_FIXED12_ROUNDED(b288.z, v1);
             func_01ff8058(&b288, &b240, a2);
             return;
         default:
@@ -375,19 +375,19 @@ void func_ov005_02161c68(void *a0, Vec3 *a1, s32 *a2) {
     func_020275cc(a0, &b12);
     v10 = data_ov005_02165ea8;
     v11 = &b12;
-    func_01ff832c(((s64) v10 * v1 + 0x800) >> 12, &b84, v11, v11);
+    func_01ff832c(MUL_FIXED12_ROUNDED(v10, v1), &b84, v11, v11);
     v12 = data_ov005_02165ea4;
     v13 = &b12;
-    func_01ff832c(((s64) v12 * v1 + 0x800) >> 12, &b96, v13, v13);
+    func_01ff832c(MUL_FIXED12_ROUNDED(v12, v1), &b96, v13, v13);
     v14 = data_ov005_02165ea0;
     v15 = &b12;
-    func_01ff832c(((s64) v14 * v1 + 0x800) >> 12, &b108, v15, v15);
+    func_01ff832c(MUL_FIXED12_ROUNDED(v14, v1), &b108, v15, v15);
     func_020275a4(a0, &b0);
     VEC_Subtract(&b0, &b12, &b24);
     func_01ff832c(0x800, &b24, &b12, a1);
     v17 = func_02028120(a0);
     v16 = data_ov005_02165e8c;
-    *a2 = ((s64) v16 * v17 + 0x800) >> 12;
+    *a2 = MUL_FIXED12_ROUNDED(v16, v17);
 }
 
 void func_ov005_02161ae0(void *a0, Vec3 *a1, s32 *a2) {
@@ -438,19 +438,19 @@ void func_ov005_02161ae0(void *a0, Vec3 *a1, s32 *a2) {
     func_020275cc(a0, &b12);
     v10 = -data_ov005_02165ea8;
     v11 = &b12;
-    func_01ff832c(((s64) v10 * v1 + 0x800) >> 12, &b84, v11, v11);
+    func_01ff832c(MUL_FIXED12_ROUNDED(v10, v1), &b84, v11, v11);
     v12 = data_ov005_02165ea4;
     v13 = &b12;
-    func_01ff832c(((s64) v12 * v1 + 0x800) >> 12, &b96, v13, v13);
+    func_01ff832c(MUL_FIXED12_ROUNDED(v12, v1), &b96, v13, v13);
     v14 = data_ov005_02165ea0;
     v15 = &b12;
-    func_01ff832c(((s64) v14 * v1 + 0x800) >> 12, &b108, v15, v15);
+    func_01ff832c(MUL_FIXED12_ROUNDED(v14, v1), &b108, v15, v15);
     func_02027590(a0, &b0);
     VEC_Subtract(&b0, &b12, &b24);
     func_01ff832c(0x800, &b24, &b12, a1);
     v17 = func_02028120(a0);
     v16 = data_ov005_02165e8c;
-    *a2 = ((s64) v16 * v17 + 0x800) >> 12;
+    *a2 = MUL_FIXED12_ROUNDED(v16, v17);
 }
 
 struct Unkov005_02165fa4 *data_ov005_02165fa4;
@@ -503,7 +503,7 @@ void func_ov005_02161768(void *a0, s32 a1, Vec3 *a2, s32 *a3) {
             b48.z = v7;
             func_020275cc(a0, a2);
             v8 = data_ov005_02165e84;
-            func_01ff832c(((s64) v8 * v5 + 0x800) >> 12, &b48, a2, a2);
+            func_01ff832c(MUL_FIXED12_ROUNDED(v8, v5), &b48, a2, a2);
             *a3 = MUL_FIXED12_ROUNDED(data_ov005_02165e94, func_02028120(a0));
             return;
         case 3:
@@ -717,16 +717,16 @@ void func_ov005_02161220(struct Unk02081174 *a0) {
     b84.y = v2;
     b84.z = v3;
     v4 = func_02028120(v1);
-    func_01ff832c((((s64) v4 << 0xb) + 0x800) >> 12, &b84, &b0, &b12);
+    func_01ff832c(MUL_FIXED12_ROUNDED(v4, 0x800), &b84, &b0, &b12);
     func_02027608(v1, &b24);
     v5 = func_02028120(v1);
-    b12.z = b12.z + (s32) ((((s64) v5 << 0xb) + 0x800) >> 12);
+    b12.z = b12.z + MUL_FIXED12_ROUNDED(v5, 0x800);
     v6 = func_02028120(v1);
-    b24.z = b24.z + (s32) ((((s64) v6 << 0xb) + 0x800) >> 12);
+    b24.z = b24.z + MUL_FIXED12_ROUNDED(v6, 0x800);
     SPLUtil_SetCylinderEmitterDir(a0, &b12, &b24);
     v7 = func_02028120(v1);
     v8 = data_ov005_02165ce8[func_02028108(v1)];
-    a0->mUnk_44 = ((s64) v8 * v7 + 0x800) >> 12;
+    a0->mUnk_44 = MUL_FIXED12_ROUNDED(v8, v7);
     a0->mUnk_54 = data_ov005_02165fa0->mUnk_08;
 }
 
@@ -756,18 +756,18 @@ void func_ov005_0216107c(struct Unk02081174 *a0) {
     b84.y = v2;
     b84.z = v3;
     v4 = func_02028120(v1);
-    func_01ff832c((((s64) v4 << 0xb) + 0x800) >> 12, &b84, &b0, &b12);
+    func_01ff832c(MUL_FIXED12_ROUNDED(v4, 0x800), &b84, &b0, &b12);
     v5 = func_02028120(v1);
     v6 = (1 - (s64) v5);
     func_01ff832c((s32) ((v6 << 11) >> 12), &b84, &b0, &b24);
     v7 = func_02028120(v1);
-    b12.z = b12.z + (s32) ((((s64) v7 << 0xb) + 0x800) >> 12);
+    b12.z = b12.z + MUL_FIXED12_ROUNDED(v7, 0x800);
     v8 = func_02028120(v1);
-    b24.z = b24.z + (s32) ((((s64) v8 << 0xb) + 0x800) >> 12);
+    b24.z = b24.z + MUL_FIXED12_ROUNDED(v8, 0x800);
     SPLUtil_SetCylinderEmitterDir(a0, &b12, &b24);
     v9 = func_02028120(v1);
     v10 = data_ov005_02165ce8[func_02028108(v1)];
-    a0->mUnk_44 = ((s64) v10 * v9 + 0x800) >> 12;
+    a0->mUnk_44 = MUL_FIXED12_ROUNDED(v10, v9);
     a0->mUnk_54 = data_ov005_02165fa0->mUnk_08;
 }
 
@@ -800,14 +800,14 @@ void func_ov005_02160ecc(struct Unk02081174 *a0) {
     v5 = (1 - (s64) v4);
     func_01ff832c((s32) ((v5 << 11) >> 12), &b84.mUnk_00, &b0, &b12);
     v6 = func_02028120(v1);
-    func_01ff832c(((s64) v6 * -0x1800 + 0x800) >> 12, &b84.mUnk_00, &b0, &b24);
+    func_01ff832c(MUL_FIXED12_ROUNDED(v6, -0x1800), &b84.mUnk_00, &b0, &b24);
     v7 = func_02028120(v1);
-    b12.z = b12.z + (s32) ((((s64) v7 << 0xb) + 0x800) >> 12);
+    b12.z = b12.z + MUL_FIXED12_ROUNDED(v7, 0x800);
     v8 = func_02028120(v1);
-    b24.z = b24.z + (s32) ((((s64) v8 << 0xb) + 0x800) >> 12);
+    b24.z = b24.z + MUL_FIXED12_ROUNDED(v8, 0x800);
     SPLUtil_SetCylinderEmitterDir(a0, &b12, &b24);
     v9 = func_02028120(v1);
     v10 = data_ov005_02165ce8[func_02028108(v1)];
-    a0->mUnk_44 = ((s64) v10 * v9 + 0x800) >> 12;
+    a0->mUnk_44 = MUL_FIXED12_ROUNDED(v10, v9);
     a0->mUnk_54 = data_ov005_02165fa0->mUnk_08;
 }

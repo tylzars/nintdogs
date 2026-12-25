@@ -99,7 +99,7 @@ void func_ov003_02186e50(struct DogObject *a0, s32 a1, s32 a2) {
         func_01ff832c(FX_Div(v15, FX_Sqrt(v13)), &b12, &a0->mUnk_2dc, &a0->mUnk_3c0[v5]);
     }
     v16 = func_02028120(a0);
-    func_01ff832c(((s64) v16 * -0x280a + 0x800) >> 12, &b0, &a0->mPos, &b12);
+    func_01ff832c(MUL_FIXED12_ROUNDED(v16, -0x280a), &b0, &a0->mPos, &b12);
     func_020dc53c(data_0214da80, &a0->mLookTargetPos, &b12);
     if ((reg_GX_POWCNT & 0x8000) >> 0xf != 0 ||
         func_020dc448(

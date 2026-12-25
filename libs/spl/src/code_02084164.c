@@ -85,8 +85,8 @@ void SPLEmitter_EmitParticles(struct Unk02081174 *a0, struct ParticleList *a1) {
                 s32 v14 = v5 / v4;
 
                 v5 += 0x10000;
-                v13.x = MultiplyEmitValue(FX_SinCosTable_[(v14 >> 4) * 2], a0->mUnk_44);
-                v13.y = MultiplyEmitValue(FX_SinCosTable_[(v14 >> 4) * 2 + 1], a0->mUnk_44);
+                v13.x = MultiplyEmitValue(SIN_OF_ANGLE(v14), a0->mUnk_44);
+                v13.y = MultiplyEmitValue(COS_OF_ANGLE(v14), a0->mUnk_44);
                 v13.z = 0;
                 SPLUtil_TiltCoordinates(&v9->mEmitterPosition, &v13, a0);
                 break;

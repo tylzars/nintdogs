@@ -1841,7 +1841,7 @@ void func_020d8abc(struct Unk02159e78B *a0, s32 a1, s32 a2) {
     }
     v3 = a0->mUnk_14;
     v4 = a0->mUnk_08;
-    a0->mUnk_0c = ((s64) v3 * v4 + 0x800) >> 12;
+    a0->mUnk_0c = MUL_FIXED12_ROUNDED(v3, v4);
 }
 
 struct Unk02159e78B *func_020d8a40(struct Unk0207d42cB **a0, s32 a1, s32 a2) {

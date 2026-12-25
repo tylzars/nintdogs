@@ -528,7 +528,7 @@ void func_ov003_0217bd18(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_02028114(a0);
-    func_02024e30(a0, 0xb, ((s64) v1 * 0x5d + 0x800) >> 12);
+    func_02024e30(a0, 0xb, MUL_FIXED12_ROUNDED(v1, 0x5d));
     func_020394f8(a0);
     if (func_0200f8d0(a0) != 0) {
         return;
@@ -558,7 +558,7 @@ void func_ov003_0217bc00(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_02028114(a0);
-    func_02024e30(a0, 0xb, ((s64) v1 * 0x5d + 0x800) >> 12);
+    func_02024e30(a0, 0xb, MUL_FIXED12_ROUNDED(v1, 0x5d));
     func_020394f8(a0);
     if (func_0200f8d0(a0) != 0) {
         return;

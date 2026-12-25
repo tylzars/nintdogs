@@ -1257,7 +1257,7 @@ void func_020b2b3c(s16 *a0, s16 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4) {
         if (v6 != 0 && func_02033edc(v6) == 0) {
             func_02027658(v6, &b16);
             v7 = func_02028120(v6);
-            b16.y = b16.y + (s32) ((((s64) v7 << 0xd) + 0x800) >> 12);
+            b16.y = b16.y + MUL_FIXED12_ROUNDED(v7, 0x2000);
             VEC_Subtract(&b16, a2, &b4);
             v8 = VEC_DotProduct(&b4, a4);
             v9 = FX_Div(v8, VEC_DotProduct(&b4, a3));

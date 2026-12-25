@@ -26,7 +26,7 @@
 #include "itcm/code_01ffab98.h"
 
 static inline s32 func_020b15c0_inline(Vec3 *a0, Vec3 *a1) {
-    if ((s64) a0->x * a0->x + (s64) a0->y * a0->y + (s64) a0->z * a0->z < data_02124d24) {
+    if (LENGTH_SQUARED(*a0) < data_02124d24) {
         return 0;
     }
     return func_02006a20(a0, a1);

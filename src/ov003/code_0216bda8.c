@@ -286,9 +286,9 @@ void func_ov003_0216c0e8(struct DogObject *a0) {
         return;
     }
     a0->mMoveTargetPos = v1->mUnk_08;
-    a0->mFaceTargetPos.x = FX_SinCosTable_[(v1->mUnk_04 >> 4) * 2] * 10 + v1->mUnk_08.x;
+    a0->mFaceTargetPos.x = SIN_OF_ANGLE(v1->mUnk_04) * 10 + v1->mUnk_08.x;
     a0->mFaceTargetPos.y = v1->mUnk_08.y;
-    a0->mFaceTargetPos.z = FX_SinCosTable_[(v1->mUnk_04 >> 4) * 2 + 1] * 10 + v1->mUnk_08.z;
+    a0->mFaceTargetPos.z = COS_OF_ANGLE(v1->mUnk_04) * 10 + v1->mUnk_08.z;
 }
 
 void func_ov003_0216bfc4(struct DogObject *a0) {

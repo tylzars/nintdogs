@@ -71,7 +71,7 @@ void func_020a7924(struct ItemObject *a0, s32 a1);
 void func_020a7af0();
 
 static inline s32 NormalizeVecUnlessTiny_inline(Vec3 *vec) {
-    if ((s64) vec->x * vec->x + (s64) vec->y * vec->y + (s64) vec->z * vec->z < data_02124d24) {
+    if (LENGTH_SQUARED(*vec) < data_02124d24) {
         return 0;
     }
     return func_02006a20(vec, vec);
@@ -82,13 +82,13 @@ static inline struct Unk020c3b7c *GetItemPhysicsWork_inline(struct ItemObject *i
 }
 
 static inline void NormalizeVecUnlessTiny_inline2(Vec3 *vec) {
-    if ((s64) vec->x * vec->x + (s64) vec->y * vec->y + (s64) vec->z * vec->z >= data_02124d24) {
+    if (LENGTH_SQUARED(*vec) >= data_02124d24) {
         func_02006a20(vec, vec);
     }
 }
 
 static inline s32 func_01ff89d0_inline(Vec3 *a0) {
-    if ((s64) a0->x * a0->x + (s64) a0->y * a0->y + (s64) a0->z * a0->z >= data_02124d24) {
+    if (LENGTH_SQUARED(*a0) >= data_02124d24) {
         return func_02006a20(a0, a0);
     }
     return 0;

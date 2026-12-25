@@ -66,12 +66,12 @@ void func_ov005_0215ffbc(struct Unk02081174 *a0) {
     b84.y = v2;
     b84.z = v3;
     v4 = func_02028120(v1);
-    func_01ff832c(((s64) v4 * 0xe66 + 0x800) >> 12, &b84, &b0, &b12);
+    func_01ff832c(MUL_FIXED12_ROUNDED(v4, 0xe66), &b84, &b0, &b12);
     v5 = func_02028120(v1);
-    func_01ff832c(((s64) v5 * -0xe66 + 0x800) >> 12, &b84, &b0, &b24);
+    func_01ff832c(MUL_FIXED12_ROUNDED(v5, -0xe66), &b84, &b0, &b24);
     SPLUtil_SetCylinderEmitterDir(a0, &b12, &b24);
     v6 = func_02028120(v1);
-    a0->mUnk_44 = ((s64) v6 * 0xe66 + 0x800) >> 12;
+    a0->mUnk_44 = MUL_FIXED12_ROUNDED(v6, 0xe66);
     a0->mUnk_54 = (s16) func_02028120(v1);
 }
 
@@ -96,9 +96,9 @@ void func_ov005_0215fe98(struct Unk02081174 *a0) {
     b84.y = v2;
     b84.z = v3;
     v4 = func_02028120(v1);
-    func_01ff832c(((s64) v4 * 0xc00 + 0x800) >> 12, &b84, &b0, &b12);
+    func_01ff832c(MUL_FIXED12_ROUNDED(v4, 0xc00), &b84, &b0, &b12);
     v5 = func_02028120(v1);
-    func_01ff832c(((s64) v5 * -0xc00 + 0x800) >> 12, &b84, &b0, &b24);
+    func_01ff832c(MUL_FIXED12_ROUNDED(v5, -0xc00), &b84, &b0, &b24);
     SPLUtil_SetCylinderEmitterDir(a0, &b12, &b24);
     a0->mUnk_44 = (s16) func_02028120(v1);
     a0->mUnk_54 = (s16) func_02028120(v1);
@@ -127,7 +127,7 @@ void func_ov005_0215f950(s32 a0) {
     data_ov005_02165fa0->mUnk_04 = func_020c2b08(v1);
     v2 = data_ov005_02165e80;
     v3 = func_02028120(v1);
-    data_ov005_02165fa0->mUnk_08 = ((s64) v3 * v2 + 0x800) >> 12;
+    data_ov005_02165fa0->mUnk_08 = MUL_FIXED12_ROUNDED(v3, v2);
     data_ov005_02165fa0->mUnk_0c = func_ov005_0215f950_inline(0x2a, &b0);
     data_ov005_02165fa0->mUnk_0c->mUnk_6c = func_ov005_02161220;
     data_ov005_02165fa0->mUnk_10 = func_ov005_0215f950_inline(0x2b, &b0);
@@ -248,7 +248,7 @@ s32 func_ov005_0215f6e4(s32 a0) {
         v1 = FX_Div(a0 - 0xcd, 0x8cd);
         return (u16) ((MUL_FIXED12_ROUNDED(v1, 0xd000) >> 0xc) + 0x12 & 0xff |
                       ((MUL_FIXED12_ROUNDED(v1, 0xe000) >> 0xc) + 0x11 & 0xff) << 5 |
-                      (((s32) ((((s64) v1 << 0x10) + 0x800) >> 12) >> 0xc) + 0xf & 0xff) << 0xa);
+                      ((MUL_FIXED12_ROUNDED(v1, 0x10000) >> 0xc) + 0xf & 0xff) << 0xa);
     }
     return 0x7fff;
 }

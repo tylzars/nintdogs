@@ -101,7 +101,7 @@ void func_02110104(struct ItemObject *a0) {
     }
     v13 = FX_Div(v1->mUnk_04 << 0xc, 0x32000);
     v14 = v2 << 1;
-    v1->mUnk_08 = (s32) ((((s64) v13 << 0xd) + 0x800) >> 12);
+    v1->mUnk_08 = MUL_FIXED12_ROUNDED(v13, 0x2000);
     v1->mUnk_0c = v1->mUnk_0c + v1->mUnk_08;
     v15 = MUL_FIXED12_ROUNDED_S64(v14, 0x29);
     if (v15 > 0x29) {

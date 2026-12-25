@@ -111,8 +111,7 @@ void func_ov005_02163ebc(struct ItemObject *a0) {
     func_020a7470(a0);
     v1->mUnk_00 = func_020c2b8c(-1);
     a0->mHitRadius =
-        ((s64) data_ov005_02165f14 * func_02028120(func_01ffdb08(func_ov005_02163ebc_inline(a0)->mUnk_00)) + 0x800) >>
-        12;
+        MUL_FIXED12_ROUNDED(data_ov005_02165f14, func_02028120(func_01ffdb08(func_ov005_02163ebc_inline(a0)->mUnk_00)));
     v4 = func_01ffdb08(v1->mUnk_00);
     v1->mUnk_08 = func_020c2b08(v4);
     v6 = func_02028120(v4);
@@ -216,12 +215,12 @@ void func_ov005_021639d8(struct ItemObject *a0) {
     b12.y = 0;
     b12.z = 0x1000;
     func_02027658(v2, &b24);
-    func_01ff832c(((s64) data_ov005_02165f1c * func_02028120(v2) + 0x800) >> 12, &b12, &b24, &b0);
+    func_01ff832c(MUL_FIXED12_ROUNDED(data_ov005_02165f1c, func_02028120(v2)), &b12, &b24, &b0);
     func_020dc4bc(func_02044980(0), &a0->mMotion.mPos, &b0, &b12);
     v4 = func_02028120(func_01ffdb08(GetGroomItemWork_inline(a0)->mUnk_00));
     if (a0->mMotion.mPos.y < MUL_FIXED12_ROUNDED(data_ov005_02165f14, v4)) {
         v5 = func_02028120(func_01ffdb08(GetGroomItemWork_inline(a0)->mUnk_00));
-        a0->mMotion.mPos.y = ((s64) data_ov005_02165f14 * v5 + 0x800) >> 12;
+        a0->mMotion.mPos.y = MUL_FIXED12_ROUNDED(data_ov005_02165f14, v5);
     }
     if ((data_02159e94->mUnk_82.mFlags & 2) != 0) {
         func_0208b9c8(&a0->mSound, 5);
@@ -251,7 +250,7 @@ void func_ov005_021639d8(struct ItemObject *a0) {
             if (v15 != 0) {
                 b72 = data_02159e94->mUnk_1c->mUnk_00.mUnk_48;
                 v18 = func_02028120(func_01ffdb08(GetGroomItemWork_inline(a0)->mUnk_00));
-                func_01ff832c(((s64) data_ov005_02165f14 * v18 + 0x800) >> 12, &b72, &a0->mMotion.mPos, &b72);
+                func_01ff832c(MUL_FIXED12_ROUNDED(data_ov005_02165f14, v18), &b72, &a0->mMotion.mPos, &b72);
                 v19 = v1->mUnk_04;
                 v19->mUnk_1c = v19->mUnk_1c & ~2;
                 v20 = v1->mUnk_04;

@@ -119,8 +119,8 @@ void func_ov006_02161858(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
     v24 = v1->mUnk_14;
     b88.y = v24;
     v18 = FX_Sqrt(0x1000 - MUL_FIXED12_ROUNDED(v24, v24));
-    b88.x = ((s64) b88.x * v18 + 0x800) >> 12;
-    b88.z = ((s64) b88.z * v18 + 0x800) >> 12;
+    b88.x = MUL_FIXED12_ROUNDED(b88.x, v18);
+    b88.z = MUL_FIXED12_ROUNDED(b88.z, v18);
     VEC_CrossProduct(&b88, &b64, &b76);
     v8->mModelMtx.mRows[0].x = b64.x;
     v9->mRows[0].y = b64.y;
@@ -226,7 +226,7 @@ void func_ov006_021613b4(struct Unkov006_02160774_109 *a0) {
                 func_01ff832c(v13, &b24, &b60, &b48);
                 v14 = MUL_FIXED12_ROUNDED(v12, v12);
                 v15 = MUL_FIXED12_ROUNDED(v13, 0xc);
-                v16 = -FX_Div(((s64) v14 * v15 + 0x800) >> 12, 0xf000);
+                v16 = -FX_Div(MUL_FIXED12_ROUNDED(v14, v15), 0xf000);
                 v1->mUnk_1c = v1->mUnk_1c + v16;
             }
             if (v1->mUnk_1c < -0x29) {
@@ -237,7 +237,7 @@ void func_ov006_021613b4(struct Unkov006_02160774_109 *a0) {
             }
         }
     }
-    v20 = FX_Sqrt(((s64) v1->mUnk_1c * v1->mUnk_1c + 0x800) >> 12);
+    v20 = FX_Sqrt(MUL_FIXED12_ROUNDED(v1->mUnk_1c, v1->mUnk_1c));
     v17 = b24.y;
     v18 = v17 + v1->mUnk_1c;
     v21 = 0x1000 - MUL_FIXED12_ROUNDED(v17, v17);
@@ -275,8 +275,8 @@ void func_ov006_021613b4(struct Unkov006_02160774_109 *a0) {
     }
     v22 = b24.y;
     v23 = FX_Sqrt(FX_Div(0x1000 - MUL_FIXED12_ROUNDED(v22, v22), v21));
-    b24.x = ((s64) b24.x * v23 + 0x800) >> 12;
-    b24.z = ((s64) b24.z * v23 + 0x800) >> 12;
+    b24.x = MUL_FIXED12_ROUNDED(b24.x, v23);
+    b24.z = MUL_FIXED12_ROUNDED(b24.z, v23);
     VEC_CrossProduct(&b24, &b0, &b12);
     v4->mRows[0].x = b0.x;
     v4->mRows[0].y = b0.y;

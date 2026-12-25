@@ -82,13 +82,13 @@ void func_020a83c0(struct ItemObject *a0) {
         a0->mHoldEaseTimer = v3 - 1;
         v4 = a0->mPrevPos.x;
         v5 = b0.x - v4;
-        a0->mMotion.mPos.x = v4 + (s32) ((((s64) v5 << 0xa) + 0x800) >> 12);
+        a0->mMotion.mPos.x = v4 + MUL_FIXED12_ROUNDED(v5, 0x400);
         v6 = a0->mPrevPos.y;
         v7 = b0.y - v6;
-        a0->mMotion.mPos.y = v6 + (s32) ((((s64) v7 << 0xa) + 0x800) >> 12);
+        a0->mMotion.mPos.y = v6 + MUL_FIXED12_ROUNDED(v7, 0x400);
         v8 = a0->mPrevPos.z;
         v9 = b0.z - v8;
-        a0->mMotion.mPos.z = v8 + (s32) ((((s64) v9 << 0xa) + 0x800) >> 12);
+        a0->mMotion.mPos.z = v8 + MUL_FIXED12_ROUNDED(v9, 0x400);
         return;
     }
     a0->mMotion.mPos = b0;

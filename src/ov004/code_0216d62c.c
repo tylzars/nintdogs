@@ -14,9 +14,9 @@ void func_ov004_0216d6c0(struct Unkov004_0216d678 *a0) {
     v1 = func_ov004_0216c5a8(a0->mUnk_dc);
     if (v1 != 0) {
         v2 = func_02028120(v1);
-        b0.x = ((s64) v2 * -0x6000 + 0x800) >> 12;
+        b0.x = MUL_FIXED12_ROUNDED(v2, -0x6000);
         v3 = func_02028120(v1);
-        b0.y = ((s64) v3 * 0x6000 + 0x800) >> 12;
+        b0.y = MUL_FIXED12_ROUNDED(v3, 0x6000);
         b0.z = 0x1000;
     } else {
         b0.x = -0x6000;

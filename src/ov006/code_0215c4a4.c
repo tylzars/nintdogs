@@ -1184,10 +1184,10 @@ void func_ov006_0215d188(struct DogObject *a0) {
             b64.mUnk_00 = gDogManager->mUnk_74;
             v7 = a0->mMoveTargetPos.x;
             v8 = b64.mUnk_00.x - v7;
-            a0->mMoveTargetPos.x = v7 + (s32) ((((s64) v8 << 8) + 0x800) >> 12);
+            a0->mMoveTargetPos.x = v7 + MUL_FIXED12_ROUNDED(v8, 0x100);
             v9 = a0->mMoveTargetPos.z;
             v10 = b64.mUnk_00.z - v9;
-            a0->mMoveTargetPos.z = v9 + (s32) ((((s64) v10 << 8) + 0x800) >> 12);
+            a0->mMoveTargetPos.z = v9 + MUL_FIXED12_ROUNDED(v10, 0x100);
         }
         func_0203910c(a0);
         func_02037130(a0, 0x300);
@@ -1306,7 +1306,7 @@ void func_ov006_0215d0fc(struct DogObject *a0) {
     }
     if (func_0203547c(a0, 1) != 0) {
         v1 = func_02028114(a0);
-        a0->mGravity = ((s64) v1 * -0x20 + 0x800) >> 12;
+        a0->mGravity = MUL_FIXED12_ROUNDED(v1, -0x20);
         a0->mVelocity.y = a0->mGravity * -0xc;
     }
     func_ov006_0215d188(a0);
@@ -1320,7 +1320,7 @@ void func_ov006_0215d070(struct DogObject *a0) {
     }
     if (func_0203547c(a0, 0xa) != 0) {
         v1 = func_02028114(a0);
-        a0->mGravity = ((s64) v1 * -0x70 + 0x800) >> 12;
+        a0->mGravity = MUL_FIXED12_ROUNDED(v1, -0x70);
         a0->mVelocity.y = a0->mGravity * -0xe;
     }
     func_ov006_0215d188(a0);
@@ -1334,7 +1334,7 @@ void func_ov006_0215cfe4(struct DogObject *a0) {
     }
     if (func_0203547c(a0, 0xa) != 0) {
         v1 = func_02028114(a0);
-        a0->mGravity = ((s64) v1 * -0xa0 + 0x800) >> 12;
+        a0->mGravity = MUL_FIXED12_ROUNDED(v1, -0xa0);
         a0->mVelocity.y = -(a0->mGravity << 4);
     }
     func_ov006_0215d188(a0);
@@ -1374,8 +1374,8 @@ void func_ov006_0215cdc8(struct DogObject *a0) {
     v5 = 0;
     if (v2 != 0) {
         v7 = v2->mUnk_04;
-        v9 = FX_SinCosTable_[(v7 >> 4) * 2];
-        v8 = FX_SinCosTable_[(v7 >> 4) * 2 + 1];
+        v9 = SIN_OF_ANGLE(v7);
+        v8 = COS_OF_ANGLE(v7);
         v10 = &v2->mUnk_08;
         v11 = func_ov006_0215cdc8_inline(a0);
         v4 = MUL_FIXED12_ROUNDED(v11, v11);
@@ -1448,7 +1448,7 @@ static inline s32 func_ov006_0215c720_inline5(void *a0) {
     s32 v1;
 
     v1 = func_02028114(a0);
-    if (func_02036c18(a0, 0x100, func_020384a0(a0, func_02027e3c(a0, 1))) < (s32) ((((s64) v1 << 0xc) + 0x800) >> 12)) {
+    if (func_02036c18(a0, 0x100, func_020384a0(a0, func_02027e3c(a0, 1))) < MUL_FIXED12_ROUNDED(v1, 0x1000)) {
         return 1;
     }
     return 0;

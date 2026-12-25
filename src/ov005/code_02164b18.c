@@ -384,7 +384,7 @@ void func_ov005_02164d60(struct ItemObject *a0) {
     b12.x = 0;
     b12.y = 0;
     func_02027658(v2, &b24);
-    func_01ff832c(((s64) data_ov005_02165f7c * func_02028120(v2) + 0x800) >> 12, &b12, &b24, &b0);
+    func_01ff832c(MUL_FIXED12_ROUNDED(data_ov005_02165f7c, func_02028120(v2)), &b12, &b24, &b0);
     func_020dc4bc(func_02044980(0), &a0->mMotion.mPos, &b0, &b12);
     v5 = func_01ffdb08(GetGroomItemWork_inline(a0)->mUnk_00);
     v6 = a0->mStatus.mKind;
@@ -403,7 +403,7 @@ void func_ov005_02164d60(struct ItemObject *a0) {
             v11 = data_ov005_02165f84;
         }
         v12 = func_02028120(v9);
-        a0->mMotion.mPos.y = ((s64) v11 * v12 + 0x800) >> 12;
+        a0->mMotion.mPos.y = MUL_FIXED12_ROUNDED(v11, v12);
     }
     if ((data_02159e94->mUnk_82.mFlags & 2) != 0) {
         func_0208b9c8(&a0->mSound, 5);
@@ -451,7 +451,7 @@ void func_ov005_02164c20(struct ItemObject *a0) {
                 v6 = data_ov005_02165f84;
             }
             v7 = func_02028120(v4);
-            a0->mHitRadius = ((s64) v6 * v7 + 0x800) >> 12;
+            a0->mHitRadius = MUL_FIXED12_ROUNDED(v6, v7);
             func_02027658(v3, &b12);
             b0 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
             v9 = VEC_Distance(&b0, &b12);

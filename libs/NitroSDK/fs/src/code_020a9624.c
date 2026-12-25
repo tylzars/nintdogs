@@ -135,7 +135,7 @@ void func_020a9624(Vec3 *a0, Vec3 *a1, s32 a2, Vec3 *a3) {
     Vec3 b0;
     s32 v1;
 
-    if ((s64) a1->x * a1->x + (s64) a1->y * a1->y + (s64) a1->z * a1->z < data_02124d24) {
+    if (LENGTH_SQUARED(*a1) < data_02124d24) {
         *a3 = *a0;
     }
     b0.x = -a1->x;

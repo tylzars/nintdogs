@@ -87,15 +87,11 @@ static inline void func_01ff86bc_inline3(MtxFx33 *a0) {
     s64 v2;
 
     v2 = data_02124d24;
-    if ((s64) a0->mRows[0].x * a0->mRows[0].x + (s64) a0->mRows[0].y * a0->mRows[0].y +
-            (s64) a0->mRows[0].z * a0->mRows[0].z >=
-        v2) {
+    if (LENGTH_SQUARED(a0->mRows[0]) >= v2) {
         func_02006a20(&a0->mRows[0], &a0->mRows[0]);
     }
     VEC_CrossProduct(&a0->mRows[0], &a0->mRows[1], &a0->mRows[2]);
-    if ((s64) a0->mRows[2].x * a0->mRows[2].x + (s64) a0->mRows[2].y * a0->mRows[2].y +
-            (s64) a0->mRows[2].z * a0->mRows[2].z >=
-        v2) {
+    if (LENGTH_SQUARED(a0->mRows[2]) >= v2) {
         func_02006a20(&a0->mRows[2], &a0->mRows[2]);
     }
     VEC_CrossProduct(&a0->mRows[2], &a0->mRows[0], &a0->mRows[1]);

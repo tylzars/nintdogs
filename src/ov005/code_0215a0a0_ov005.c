@@ -274,7 +274,7 @@ void func_ov005_0215a0a0(struct DogObject *a0) {
     v1 = func_02028120(a0);
     v2 = func_02028120(a0);
     v3 = MUL_FIXED12_ROUNDED(v2, v1);
-    if (func_020dc448(data_0214da80, &a0->mUnk_360, ((s64) v3 * 0x802 + 0x800) >> 12) != 0) {
+    if (func_020dc448(data_0214da80, &a0->mUnk_360, MUL_FIXED12_ROUNDED(v3, 0x802)) != 0) {
         a0->mUnk_474 = 0;
         a0->mUnk_478 = a0->mUnk_478 + 1;
         a0->mUnk_47c += GetAbsValue_inline(data_02159e94->mUnk_94);

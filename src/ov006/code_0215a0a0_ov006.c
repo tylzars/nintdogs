@@ -153,8 +153,8 @@ void func_ov006_0215a130(struct DogObject *a0) {
 
     v1 = 0;
     v2 = func_02028114(a0);
-    if (func_0202507c(a0, 0x4d, 0x60, ((s64) v2 * 0x81 + 0x800) >> 12) != 0 ||
-        func_0202507c(a0, 0x74, 0x87, ((s64) func_02028114(a0) * 0x81 + 0x800) >> 12) != 0) {
+    if (func_0202507c(a0, 0x4d, 0x60, MUL_FIXED12_ROUNDED(v2, 0x81)) != 0 ||
+        func_0202507c(a0, 0x74, 0x87, MUL_FIXED12_ROUNDED(func_02028114(a0), 0x81)) != 0) {
         v1 = 1;
     }
     v4 = 0;

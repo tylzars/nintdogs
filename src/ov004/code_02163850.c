@@ -16,7 +16,7 @@ void func_ov004_02164254(struct DogObject *a0) {
     u16 v5;
 
     v1 = func_02028114(a0);
-    func_0202507c(a0, 1, 0x17, ((s64) v1 * 0xba + 0x800) >> 12);
+    func_0202507c(a0, 1, 0x17, MUL_FIXED12_ROUNDED(v1, 0xba));
     v2 = func_02028114(a0);
     func_02024d30(a0, 3, 0x18, -MUL_FIXED12_ROUNDED(v2, 0x3a));
     a0->mUnk_484 = 0;
@@ -217,7 +217,7 @@ void func_ov004_021638e0(struct DogObject *a0) {
                 a0->mUnk_468 = 0;
                 if (PickRandomBelow_inline(2) != 0) {
                     v8 = func_02028114(a0);
-                    a0->mUnk_46c = ((s64) v8 * 0x120 + 0x800) >> 12;
+                    a0->mUnk_46c = MUL_FIXED12_ROUNDED(v8, 0x120);
                 } else {
                     v9 = func_02028114(a0);
                     a0->mUnk_46c = -MUL_FIXED12_ROUNDED(v9, 0x120);

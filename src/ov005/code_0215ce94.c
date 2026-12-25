@@ -133,8 +133,7 @@ void func_ov005_0215d444(struct DogObject *a0) {
 
     func_01ff832c(func_02028120(a0) << 1, &a0->mFrontAxis, &a0->mUnk_2dc, &a0->mLookTargetPos);
     v1 = func_02028120(a0);
-    a0->mLookTargetPos.y =
-        (a0->mCounters.mUnk_1e - 0xa) * (s32) ((((s64) v1 << 6) + 0x800) >> 12) + a0->mLookTargetPos.y;
+    a0->mLookTargetPos.y = (a0->mCounters.mUnk_1e - 0xa) * MUL_FIXED12_ROUNDED(v1, 0x40) + a0->mLookTargetPos.y;
     v2 = a0->mNextAnimIds[0];
     switch (v2) {
         case 0x2d:

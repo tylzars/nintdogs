@@ -1933,7 +1933,7 @@ void func_ov003_021934f4(struct DogObject *a0) {
     func_02014188(a0, 1);
     if (v2 && v2->mState == 0x3de) {
         v5 = func_02028114(a0);
-        func_0202507c(a0, 5, 0x11, ((s64) v5 * -0x276 + 0x800) >> 12);
+        func_0202507c(a0, 5, 0x11, MUL_FIXED12_ROUNDED(v5, -0x276));
     }
     a0->mUnk_488 = a0->mUnk_488 + 1;
     if (func_ov003_0218d07c_inline2(a0, v1) != 0) {
@@ -2034,7 +2034,7 @@ void func_ov003_02193260(struct DogObject *a0) {
     }
     if (func_0203547c(a0, 0x18) != 0) {
         v1 = func_02028114(a0);
-        a0->mGravity = ((s64) v1 * -0x50 + 0x800) >> 12;
+        a0->mGravity = MUL_FIXED12_ROUNDED(v1, -0x50);
         a0->mVelocity.y = -(a0->mGravity << 4);
     }
     v2 = func_020361ac(a0);
@@ -2062,7 +2062,7 @@ void func_ov003_02193124(struct DogObject *a0) {
     }
     if (func_0203547c(a0, 0xa) != 0) {
         v1 = func_02028114(a0);
-        a0->mGravity = ((s64) v1 * -0x41 + 0x800) >> 12;
+        a0->mGravity = MUL_FIXED12_ROUNDED(v1, -0x41);
         a0->mVelocity.y = a0->mGravity * -0x11;
     }
     v2 = func_020361ac(a0);
@@ -2090,7 +2090,7 @@ void func_ov003_02192fe8(struct DogObject *a0) {
     }
     if (func_0203547c(a0, 0xa) != 0) {
         v1 = func_02028114(a0);
-        a0->mGravity = ((s64) v1 * -0x40 + 0x800) >> 12;
+        a0->mGravity = MUL_FIXED12_ROUNDED(v1, -0x40);
         a0->mVelocity.y = -(a0->mGravity << 4);
     }
     v2 = func_020361ac(a0);
@@ -2118,7 +2118,7 @@ void func_ov003_02192eac(struct DogObject *a0) {
     }
     if (func_0203547c(a0, 0x18) != 0) {
         v1 = func_02028114(a0);
-        a0->mGravity = ((s64) v1 * -0x50 + 0x800) >> 12;
+        a0->mGravity = MUL_FIXED12_ROUNDED(v1, -0x50);
         a0->mVelocity.y = -(a0->mGravity << 4);
     }
     v2 = func_020361ac(a0);
@@ -2146,7 +2146,7 @@ void func_ov003_02192d70(struct DogObject *a0) {
     }
     if (func_0203547c(a0, 0xa) != 0) {
         v1 = func_02028114(a0);
-        a0->mGravity = ((s64) v1 * -0x41 + 0x800) >> 12;
+        a0->mGravity = MUL_FIXED12_ROUNDED(v1, -0x41);
         a0->mVelocity.y = a0->mGravity * -0x11;
     }
     v2 = func_020361ac(a0);
@@ -2174,7 +2174,7 @@ void func_ov003_02192c34(struct DogObject *a0) {
     }
     if (func_0203547c(a0, 0xa) != 0) {
         v1 = func_02028114(a0);
-        a0->mGravity = ((s64) v1 * -0x40 + 0x800) >> 12;
+        a0->mGravity = MUL_FIXED12_ROUNDED(v1, -0x40);
         a0->mVelocity.y = -(a0->mGravity << 4);
     }
     v2 = func_020361ac(a0);
@@ -2202,7 +2202,7 @@ void func_ov003_02192af8(struct DogObject *a0) {
     }
     if (func_0203547c(a0, 0xb) != 0) {
         v1 = func_02028114(a0);
-        a0->mGravity = ((s64) v1 * -0x42 + 0x800) >> 12;
+        a0->mGravity = MUL_FIXED12_ROUNDED(v1, -0x42);
         a0->mVelocity.y = a0->mGravity * -0x15;
     }
     v2 = func_020361ac(a0);
@@ -2227,9 +2227,9 @@ void func_ov003_0219299c(struct DogObject *a0) {
 
     v1 = a0->mMoveState == 0 ? 0x100 : func_02035424(a0, 0xa) != 0 ? 0x112 : 0x100;
     v2 = func_02028114(a0);
-    if (func_0202517c(a0, 0x12, ((s64) v2 * 0x500 + 0x800) >> 12) == 0) {
+    if (func_0202517c(a0, 0x12, MUL_FIXED12_ROUNDED(v2, 0x500)) == 0) {
         v3 = func_02028114(a0);
-        func_0202517c(a0, 0x22, ((s64) v3 * 0x140 + 0x800) >> 12);
+        func_0202517c(a0, 0x22, MUL_FIXED12_ROUNDED(v3, 0x140));
     }
     v4 = func_020361ac(a0);
     if (v4) {
@@ -2544,7 +2544,7 @@ void func_ov003_02191bcc(struct DogObject *a0) {
     }
     if (func_0203547c(a0, 1) != 0) {
         v1 = func_02028114(a0);
-        a0->mGravity = ((s64) v1 * -0x9a + 0x800) >> 12;
+        a0->mGravity = MUL_FIXED12_ROUNDED(v1, -0x9a);
         a0->mVelocity.y = a0->mGravity * -0xb;
     }
     v2 = func_020361ac(a0);
@@ -2698,7 +2698,7 @@ void func_ov003_021913c4(struct DogObject *a0) {
     struct ItemObject *v2;
 
     v1 = func_02028114(a0);
-    func_02025254(a0, 9, ((s64) v1 * 0x200 + 0x800) >> 12);
+    func_02025254(a0, 9, MUL_FIXED12_ROUNDED(v1, 0x200));
     v2 = func_020361ac(a0);
     if (v2 != 0) {
         if (IsItemUnavailable_inline(v2) == 0) {
@@ -2726,9 +2726,9 @@ void func_ov003_02191184(struct DogObject *a0) {
     struct ItemObject *v5;
 
     v1 = func_02028114(a0);
-    if (func_0202507c(a0, 0xf, 0x1e, ((s64) v1 * 0xb8 + 0x800) >> 12) == 0) {
+    if (func_0202507c(a0, 0xf, 0x1e, MUL_FIXED12_ROUNDED(v1, 0xb8)) == 0) {
         v3 = func_02028114(a0);
-        func_0202507c(a0, 0x29, 0x38, ((s64) v3 * -0xb8 + 0x800) >> 12);
+        func_0202507c(a0, 0x29, 0x38, MUL_FIXED12_ROUNDED(v3, -0xb8));
     }
     v5 = func_020361ac(a0);
     if (v5 != 0) {
@@ -2756,7 +2756,7 @@ void func_ov003_02190f8c(struct DogObject *a0) {
     struct ItemObject *v3;
 
     v1 = func_02028114(a0);
-    func_0202507c(a0, 5, 0x11, ((s64) v1 * -0x276 + 0x800) >> 12);
+    func_0202507c(a0, 5, 0x11, MUL_FIXED12_ROUNDED(v1, -0x276));
     v3 = func_020361ac(a0);
     if (v3 != 0) {
         if (IsItemUnavailable_inline(v3) == 0) {
@@ -2783,7 +2783,7 @@ void func_ov003_02190d98(struct DogObject *a0) {
     struct ItemObject *v3;
 
     v1 = func_02028114(a0);
-    func_02024f08(a0, 1, ((s64) v1 * 0x1eb + 0x800) >> 12);
+    func_02024f08(a0, 1, MUL_FIXED12_ROUNDED(v1, 0x1eb));
     v3 = func_020361ac(a0);
     if (v3 != 0) {
         if (IsItemUnavailable_inline(v3) == 0) {
@@ -2947,7 +2947,7 @@ void func_ov003_02190550(struct DogObject *a0) {
             if (v3 < (s32) ((v7 + 0x800) >> 12)) {
                 a0->mStep = 0;
                 v8 = func_02028114(a0);
-                a0->mSpeed = ((s64) v8 * -0x4c + 0x800) >> 12;
+                a0->mSpeed = MUL_FIXED12_ROUNDED(v8, -0x4c);
                 func_0203e5ac(a0, 0, 0x8e);
                 func_0203e5ac(a0, 1, 0);
                 a0->mLookMode = 2;
@@ -3089,7 +3089,7 @@ void func_ov003_0218ffd0(struct DogObject *a0, s32 a1) {
     }
     if (a0->mStep != 0 && func_02035450(a0, 0x32) != 0) {
         v8 = func_02028120(a0);
-        a0->mCollisionRadiusTarget = ((s64) v8 * 0x233c + 0x800) >> 12;
+        a0->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(v8, 0x233c);
     }
     v9 = func_020361ac(a0);
     if (func_02028714(a0, 0, 1) != 0) {
@@ -3223,7 +3223,7 @@ static inline s32 func_ov003_0218e274_inline3(struct DogObject *a0) {
     v1 = func_02028120(a0);
     v2 = func_02028120(a0);
     v3 = MUL_FIXED12_ROUNDED(v2, v1);
-    return func_020dc448(data_0214da80, &a0->mUnk_378, ((s64) v3 * 0x1004 + 0x800) >> 12);
+    return func_020dc448(data_0214da80, &a0->mUnk_378, MUL_FIXED12_ROUNDED(v3, 0x1004));
 }
 
 static inline s32 func_ov003_0218f8c0_inline4(void) {
@@ -3409,7 +3409,7 @@ void func_ov003_0218f30c(struct DogObject *a0, s32 a1) {
     if (a1 != 0) {
         if (func_0203547c(a0, 7) != 0) {
             v38 = func_02028114(a0);
-            a0->mGravity = ((s64) v38 * -0xf + 0x800) >> 12;
+            a0->mGravity = MUL_FIXED12_ROUNDED(v38, -0xf);
             a0->mVelocity.y = a0->mGravity * -9;
         }
         if (func_02035450(a0, 7) != 0 && func_02035424(a0, 0x19) != 0) {
@@ -3546,17 +3546,17 @@ void func_ov003_0218ed04(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     b72.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
     b72.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
     v12 = VEC_DotProduct(&b48, &b0);
-    b12.x = ((s64) b48.x * v12 + 0x800) >> 12;
-    b12.y = ((s64) b48.y * v12 + 0x800) >> 12;
-    b12.z = ((s64) b48.z * v12 + 0x800) >> 12;
+    b12.x = MUL_FIXED12_ROUNDED(b48.x, v12);
+    b12.y = MUL_FIXED12_ROUNDED(b48.y, v12);
+    b12.z = MUL_FIXED12_ROUNDED(b48.z, v12);
     v16 = VEC_DotProduct(&b60, &b0);
-    b24.x = ((s64) b60.x * v16 + 0x800) >> 12;
-    b24.y = ((s64) b60.y * v16 + 0x800) >> 12;
-    b24.z = ((s64) b60.z * v16 + 0x800) >> 12;
+    b24.x = MUL_FIXED12_ROUNDED(b60.x, v16);
+    b24.y = MUL_FIXED12_ROUNDED(b60.y, v16);
+    b24.z = MUL_FIXED12_ROUNDED(b60.z, v16);
     v20 = VEC_DotProduct(&b72, &b0);
-    b36.x = ((s64) b72.x * v20 + 0x800) >> 12;
-    b36.y = ((s64) b72.y * v20 + 0x800) >> 12;
-    b36.z = ((s64) b72.z * v20 + 0x800) >> 12;
+    b36.x = MUL_FIXED12_ROUNDED(b72.x, v20);
+    b36.y = MUL_FIXED12_ROUNDED(b72.y, v20);
+    b36.z = MUL_FIXED12_ROUNDED(b72.z, v20);
     func_01ff832c(0x2008, &b12, &a0->mUnk_2c4, &a0->mLookTargetPos);
     v24 = &a0->mLookTargetPos;
     func_01ff832c(0x300c, &b24, v24, v24);
@@ -3566,7 +3566,7 @@ void func_ov003_0218ed04(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     v26 = VEC_DotProduct(&b48, &b0);
     if (a2 != 0) {
         v27 = func_02028114(a0);
-        a0->mGravity = ((s64) v27 * -0xf + 0x800) >> 12;
+        a0->mGravity = MUL_FIXED12_ROUNDED(v27, -0xf);
         a0->mVelocity.y = a0->mGravity * -9;
     }
     if (a3 != 0) {
@@ -3575,17 +3575,17 @@ void func_ov003_0218ed04(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
         v29 = b72.x;
         v30 = b72.y;
         v31 = b72.z;
-        b96.x = ((s64) v29 * v28 + 0x800) >> 12;
-        b96.y = ((s64) v30 * v28 + 0x800) >> 12;
-        b96.z = ((s64) v31 * v28 + 0x800) >> 12;
+        b96.x = MUL_FIXED12_ROUNDED(v29, v28);
+        b96.y = MUL_FIXED12_ROUNDED(v30, v28);
+        b96.z = MUL_FIXED12_ROUNDED(v31, v28);
         if (v26 > 0) {
             v32 = func_02028120(a0);
             v33 = &b96;
-            func_01ff832c(((s64) v32 * -0x300c + 0x800) >> 12, &b48, v33, v33);
+            func_01ff832c(MUL_FIXED12_ROUNDED(v32, -0x300c), &b48, v33, v33);
         } else {
             v34 = func_02028120(a0);
             v35 = &b96;
-            func_01ff832c(((s64) v34 * 0x300c + 0x800) >> 12, &b48, v35, v35);
+            func_01ff832c(MUL_FIXED12_ROUNDED(v34, 0x300c), &b48, v35, v35);
         }
         a0->mVelocity.x = b96.x - a0->mPos.x >> 4;
         a0->mVelocity.z = b96.z - a0->mPos.z >> 4;
@@ -3924,7 +3924,7 @@ void func_ov003_0218ded0(struct DogObject *a0) {
     v8 = func_02028120(a0);
     v9 = func_02028120(a0);
     v10 = MUL_FIXED12_ROUNDED(v9, v8);
-    if (func_020dc448(data_0214da80, &a0->mUnk_378, ((s64) v10 * 0x1004 + 0x800) >> 12) == 0) {
+    if (func_020dc448(data_0214da80, &a0->mUnk_378, MUL_FIXED12_ROUNDED(v10, 0x1004)) == 0) {
         a0->mStep = a0->mStep + 1;
     } else {
         a0->mStep = 0;
@@ -4235,10 +4235,10 @@ void func_ov003_0218d4b4(struct DogObject *a0) {
 
     v1 = a0->mVelocity.x;
     v2 = a0->mCurrentDecayFactor;
-    a0->mVelocity.x = ((s64) v1 * v2 + 0x800) >> 12;
+    a0->mVelocity.x = MUL_FIXED12_ROUNDED(v1, v2);
     v3 = a0->mVelocity.z;
     v4 = a0->mCurrentDecayFactor;
-    a0->mVelocity.z = ((s64) v3 * v4 + 0x800) >> 12;
+    a0->mVelocity.z = MUL_FIXED12_ROUNDED(v3, v4);
     func_ov003_0218d548(a0, 0, -1);
 }
 
@@ -4250,10 +4250,10 @@ void func_ov003_0218d450(struct DogObject *a0) {
 
     v1 = a0->mVelocity.x;
     v2 = a0->mCurrentDecayFactor;
-    a0->mVelocity.x = ((s64) v1 * v2 + 0x800) >> 12;
+    a0->mVelocity.x = MUL_FIXED12_ROUNDED(v1, v2);
     v3 = a0->mVelocity.z;
     v4 = a0->mCurrentDecayFactor;
-    a0->mVelocity.z = ((s64) v3 * v4 + 0x800) >> 12;
+    a0->mVelocity.z = MUL_FIXED12_ROUNDED(v3, v4);
     func_ov003_0218d548(a0, 0, -1);
 }
 

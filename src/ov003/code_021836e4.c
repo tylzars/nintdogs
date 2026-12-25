@@ -92,7 +92,7 @@ static inline s32 func_ov003_02183c34_inline(struct DogObject *a0) {
     v10 = func_02028120(a0);
     v11 = func_02028120(a0);
     v12 = MUL_FIXED12_ROUNDED(v11, v10);
-    return func_020dc448(data_0214da80, &a0->mUnk_360, ((s64) v12 * 0x802 + 0x800) >> 12);
+    return func_020dc448(data_0214da80, &a0->mUnk_360, MUL_FIXED12_ROUNDED(v12, 0x802));
 }
 
 static inline s32 func_ov003_02183c34_inline3(struct DogObject *a0) {

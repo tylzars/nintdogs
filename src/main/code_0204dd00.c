@@ -73,9 +73,9 @@ void func_0204dd00(struct DogObject *a0, void *a1, s32 a2, s32 a3, s32 a4) {
             if (v3 > v5) {
                 v6 = FX_Atan2Idx(v1, v2);
                 a0->mVelocity.x += MulFixedRounded_inline(
-                    MulFixedRounded_inline((FX_SinCosTable_[(v6 >> 4) * 2] * (s16) 3), func_02028114(a0)), 0x29);
+                    MulFixedRounded_inline((SIN_OF_ANGLE(v6) * (s16) 3), func_02028114(a0)), 0x29);
                 a0->mVelocity.z += MulFixedRounded_inline(
-                    MulFixedRounded_inline((FX_SinCosTable_[(v6 >> 4) * 2 + 1] * (s16) 3), func_02028114(a0)), 0x29);
+                    MulFixedRounded_inline((COS_OF_ANGLE(v6) * (s16) 3), func_02028114(a0)), 0x29);
             } else {
                 a0->mVelocity.x += MulFixedRounded_inline(v1, 0x29);
                 a0->mVelocity.z += MulFixedRounded_inline(v2, 0x29);

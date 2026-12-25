@@ -53,7 +53,7 @@ void func_020a8ac8(struct ItemObject *a0, void *a1, void *a2) {
     v6 = func_02028120(a1);
     v7 = func_02027438(a1);
     v8 = MUL_FIXED12_ROUNDED(v7, v6);
-    v9 = (s32) ((((s64) v8 << 0xb) + 0x800) >> 12);
+    v9 = MUL_FIXED12_ROUNDED(v8, 0x800);
     v10 = a0->mGripOffsetKind;
     switch (v10) {
         case 0:
@@ -65,14 +65,13 @@ void func_020a8ac8(struct ItemObject *a0, void *a1, void *a2) {
         case 1:
             v13 = a0->mGripLength;
             v14 = a0->mGripThickness;
-            func_01ff832c(-((s32) ((((s64) v14 << 0xb) + 0x800) >> 12) + MUL_FIXED12_ROUNDED(v13, 0x333)), &b72, &b48,
-                          a2);
+            func_01ff832c(-(MUL_FIXED12_ROUNDED(v14, 0x800) + MUL_FIXED12_ROUNDED(v13, 0x333)), &b72, &b48, a2);
             v15 = a0->mGripLength;
             func_01ff832c(MUL_FIXED12_ROUNDED(v15, 0xccd), &b60, a2, a2);
             return;
         case 2:
             v16 = a0->mGripThickness;
-            func_01ff832c(-(s32) ((((s64) v16 << 0xb) + 0x800) >> 12), &b72, &b48, a2);
+            func_01ff832c(-MUL_FIXED12_ROUNDED(v16, 0x800), &b72, &b48, a2);
             func_01ff832c(a0->mGripLength - v9, &b60, a2, a2);
             return;
         case 3:

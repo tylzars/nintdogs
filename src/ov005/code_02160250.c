@@ -20,7 +20,7 @@ void func_ov005_02160e24(struct Unk02081174 *a0) {
     func_ov005_02161dec(v1, 1, &b12);
     SPLUtil_SetCylinderEmitterDir(a0, &b0, &b12);
     v2 = func_02028120(v1);
-    a0->mUnk_44 = ((s64) v2 * 0xa66 + 0x800) >> 12;
+    a0->mUnk_44 = MUL_FIXED12_ROUNDED(v2, 0xa66);
     a0->mUnk_54 = data_ov005_02165fa0->mUnk_08;
 }
 
@@ -44,7 +44,7 @@ void func_ov005_02160d18(struct Unk02081174 *a0) {
     v4 = b0.mRows[3].z;
     func_ov005_02160be8_inline(a0, v3, v2, v4 + MUL_FIXED12_ROUNDED(func_02028120(v1), 0x333));
     v7 = func_02028120(v1);
-    a0->mUnk_44 = ((s64) v7 * 0x3ae + 0x800) >> 12;
+    a0->mUnk_44 = MUL_FIXED12_ROUNDED(v7, 0x3ae);
     a0->mUnk_54 = data_ov005_02165fa0->mUnk_08;
 }
 
@@ -90,7 +90,7 @@ void func_ov005_02160b00(struct Unk02081174 *a0) {
     a0->mUnk_20.y = v3 + a0->mUnk_18->mHeader->mPositionOffset.y;
     a0->mUnk_20.z = v2 + a0->mUnk_18->mHeader->mPositionOffset.z;
     v4 = func_02028120(v1);
-    a0->mUnk_44 = (((s64) v4 << 0xb) + 0x800) >> 12;
+    a0->mUnk_44 = MUL_FIXED12_ROUNDED(v4, 0x800);
     a0->mUnk_54 = data_ov005_02165fa0->mUnk_08;
 }
 
@@ -158,7 +158,7 @@ void func_ov005_0216076c(struct Unk02081174 *a0) {
     a0->mUnk_20.y = b0.y + a0->mUnk_18->mHeader->mPositionOffset.y;
     a0->mUnk_20.z = b0.z + a0->mUnk_18->mHeader->mPositionOffset.z;
     v3 = func_02028120(v1);
-    a0->mUnk_44 = ((s64) v3 * 0x59a + 0x800) >> 12;
+    a0->mUnk_44 = MUL_FIXED12_ROUNDED(v3, 0x59a);
     a0->mUnk_54 = data_ov005_02165fa0->mUnk_08;
 }
 
@@ -180,7 +180,7 @@ void func_ov005_02160640(struct Unk02081174 *a0) {
     a0->mUnk_20.y = b0.y + a0->mUnk_18->mHeader->mPositionOffset.y;
     a0->mUnk_20.z = b0.z + a0->mUnk_18->mHeader->mPositionOffset.z;
     v3 = func_02028120(v1);
-    a0->mUnk_44 = ((s64) v3 * 0x4cd + 0x800) >> 12;
+    a0->mUnk_44 = MUL_FIXED12_ROUNDED(v3, 0x4cd);
     a0->mUnk_54 = data_ov005_02165fa0->mUnk_08;
 }
 

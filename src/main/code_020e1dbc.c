@@ -62,7 +62,7 @@ void func_020e2924(void) {
     v7 = MUL_FIXED12_ROUNDED(v3, 0x17000) + 0xc000;
     v8 = FX_SinCosTable_[(u16) (v2 * 0x10dcd + 1) >> 4 << 1];
     v9 = FX_SinCosTable_[((u16) (v2 * 0x10dcd + 1) >> 4 << 1) + 1];
-    SetVec3_inline(&b0, MUL_FIXED12_ROUNDED(v7, v8), (s32) ((((s64) v4 << 0x10) + 0x800) >> 12) + 0x16000,
+    SetVec3_inline(&b0, MUL_FIXED12_ROUNDED(v7, v8), MUL_FIXED12_ROUNDED(v4, 0x10000) + 0x16000,
                    MUL_FIXED12_ROUNDED(v7, v9));
     v5 = func_020e2924_inline2();
     SPLManager_CreateEmitter(v5, 0xc, &b0);

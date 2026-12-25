@@ -315,7 +315,7 @@ void func_020ae298(s32 a0, struct ItemObject *a1) {
     a1->mHalfExtents.y = v3;
     a1->mHalfExtents.z = v2;
     v4 = v1->mUnk_08;
-    a1->mHitRadius = (s32) ((((s64) v4 << 0xb) + 0x800) >> 12);
+    a1->mHitRadius = MUL_FIXED12_ROUNDED(v4, 0x800);
     a1->mFaceWeights[0] = 0x29;
     a1->mFaceWeights[1] = 0x29;
     a1->mFaceWeights[2] = 0x29;
@@ -709,7 +709,7 @@ void func_020ad578(struct ItemObject *a0) {
     b24.y = v4;
     b24.z = v3;
     VEC_CrossProduct(&b12, &b24, &b0);
-    if ((s64) b0.x * b0.x + (s64) b0.y * b0.y + (s64) b0.z * b0.z >= data_02124d24) {
+    if (LENGTH_SQUARED(b0) >= data_02124d24) {
         func_02006a20(&b0, &b0);
     }
     VEC_CrossProduct(&b0, &b12, &b24);
@@ -1594,7 +1594,7 @@ void func_020ab968(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     v5 = v1 << 0xc;
     v2->mUnk_04 = v5;
     v6 = FX_Sqrt(v5);
-    v2->mUnk_0c = (s32) ((((s64) v6 << 0xc) + 0x800) >> 12);
+    v2->mUnk_0c = MUL_FIXED12_ROUNDED(v6, 0x1000);
     v7 = v2->mUnk_0c;
     a0->mModelObject.mScale.x = v7;
     a0->mModelObject.mScale.y = v7;
@@ -1858,7 +1858,7 @@ void func_020ab154(struct NNSG3dRS *a0, MtxFx43 *a1) {
         func_020bd064(v3, 0, &b84);
         func_020bd064(v3, 1, &b96);
         VEC_Subtract(&b96, &b84, &b108);
-        if ((s64) b108.x * b108.x + (s64) b108.y * b108.y + (s64) b108.z * b108.z >= data_02124d24) {
+        if (LENGTH_SQUARED(b108) >= data_02124d24) {
             func_02006a20(&b108, &b108);
         }
         func_01ff832c(-0x666, &b108, &b84, &b120);

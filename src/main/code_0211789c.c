@@ -115,7 +115,7 @@ void func_02117e08(struct ItemObject *a0) {
 }
 
 static inline void func_02117c60_inline(Vec3 *a0, s64 a1) {
-    if ((s64) a0->x * a0->x + (s64) a0->y * a0->y + (s64) a0->z * a0->z >= a1) {
+    if (LENGTH_SQUARED(*a0) >= a1) {
         func_02006a20(a0, a0);
     }
 }

@@ -69,11 +69,11 @@ void func_020af02c(struct ItemObject *a0) {
                 *v15 = *v13;
                 if (func_020b2188(&b24, v14, v15, v16) != 0) {
                     v17 = v11->x;
-                    v13[11].x = (s32) ((((s64) v17 << 0xb) + 0x800) >> 12);
+                    v13[11].x = MUL_FIXED12_ROUNDED(v17, 0x800);
                     v18 = v11->y;
-                    v13[11].y = (s32) ((((s64) v18 << 0xb) + 0x800) >> 12);
+                    v13[11].y = MUL_FIXED12_ROUNDED(v18, 0x800);
                     v19 = v11->z;
-                    v13[11].z = (s32) ((((s64) v19 << 0xb) + 0x800) >> 12);
+                    v13[11].z = MUL_FIXED12_ROUNDED(v19, 0x800);
                     func_02027540(v9, &b48);
                     b48.y = v7;
                     b48.x = b48.x >> 2;

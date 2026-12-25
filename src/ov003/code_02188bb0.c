@@ -219,7 +219,7 @@ void func_ov003_02188bb0(struct DogObject *a0, s32 a1, s32 a2, Vec3 *a3, s32 a4,
     v2 = func_02028120(a0);
     v3 = func_02028120(a0);
     v4 = MUL_FIXED12_ROUNDED(v3, v2);
-    if (func_020dc448(data_0214da80, a3, ((s64) v4 * a4 + 0x800) >> 12) == 0) {
+    if (func_020dc448(data_0214da80, a3, MUL_FIXED12_ROUNDED(v4, a4)) == 0) {
         a0->mCounters.mUnk_1c = a0->mCounters.mUnk_1c + 1;
     } else {
         a0->mCounters.mUnk_1c = 0;

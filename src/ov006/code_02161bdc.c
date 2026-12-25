@@ -294,11 +294,11 @@ void func_ov006_02161c90(struct Unkov006_02160774_109 *a0) {
         v5->z = v16 - MUL_FIXED12_ROUNDED(v15, 0x29);
         VEC_Add(v5, v18, v18);
         v19 = v5->x;
-        v5->x = ((s64) v19 * 0xe66 + 0x800) >> 12;
+        v5->x = MUL_FIXED12_ROUNDED(v19, 0xe66);
         v20 = v5->y;
-        v5->y = ((s64) v20 * 0xe66 + 0x800) >> 12;
+        v5->y = MUL_FIXED12_ROUNDED(v20, 0xe66);
         v21 = v5->z;
-        v5->z = ((s64) v21 * 0xe66 + 0x800) >> 12;
+        v5->z = MUL_FIXED12_ROUNDED(v21, 0xe66);
         v22 = b28.x;
         if (v22 <= 0) {
             v22 = -v22;
