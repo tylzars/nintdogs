@@ -11,7 +11,7 @@ void ResetLoneDogLead(struct Unkov004_0216d678 *lead) {
     s32 sizeY;
     Vec3 startPos;
 
-    dog = func_ov004_0216c5a8(lead->mUnk_dc);
+    dog = GetLeadDogObject(lead->mUnk_dc);
     if (dog != NULL) {
         sizeX = GetDogScale(dog);
         startPos.x = MUL_FIXED12_ROUNDED(sizeX, -0x6000);

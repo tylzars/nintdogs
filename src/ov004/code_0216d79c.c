@@ -80,7 +80,7 @@ void SetLeadSegmentMtx(struct NNSG3dRS *unused, MtxFx43 *mtx, s32 segment) {
     MtxFx43 rollMtx;
 
     lead = (struct Unkov004_0216d678 *) data_027c0b64;
-    dog = func_ov004_0216c5a8(lead->mUnk_dc);
+    dog = GetLeadDogObject(lead->mUnk_dc);
     func_020bd064(&lead->mUnk_88, segment, &start);
     func_020bd064(&lead->mUnk_88, segment + 1, &end);
     VEC_Subtract(&end, &start, &dir);

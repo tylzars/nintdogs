@@ -439,30 +439,30 @@ void *CreateFieldView3d(void *heap) {
     kind = gFieldSetup->mUnk_00;
     switch (kind) {
         case 9:
-            func_ov004_0216ca44(heap);
-            func_ov004_0216c85c(heap);
-            func_ov004_0216c814(gWalkRun->mUnk_02);
-            func_ov004_0216c7e8(-1);
+            CreateLeads(heap);
+            LoadLeadsAndCollars(heap);
+            SetFirstLeadDog(gWalkRun->mUnk_02);
+            SetSecondLeadDog(-1);
             if (gWalkRun->mUnk_00 != 0) {
-                func_ov004_0216c78c();
+                HideLeadsAndCollars();
             } else {
-                func_ov004_0216c680();
+                ResetAndShowLeads();
             }
             break;
         case 0xc:
-            func_ov004_0216ca44(heap);
-            func_ov004_0216c85c(heap);
-            func_ov004_0216c814(gWalkRun->mUnk_02);
+            CreateLeads(heap);
+            LoadLeadsAndCollars(heap);
+            SetFirstLeadDog(gWalkRun->mUnk_02);
             dogSlot = gFieldSetup->mUnk_20;
             for (slotIndex = 0; slotIndex < 3; slotIndex++) {
                 slotFlags = dogSlot->mUnk_00;
                 if ((slotFlags & 1) != 0 && (slotFlags & 2) != 0) {
-                    func_ov004_0216c7e8(slotIndex);
+                    SetSecondLeadDog(slotIndex);
                     break;
                 }
                 dogSlot++;
             }
-            func_ov004_0216c680();
+            ResetAndShowLeads();
             break;
     }
     if (gFieldSetup->mUnk_00 == 8) {
@@ -575,9 +575,9 @@ void *CreateFieldView3d(void *heap) {
     LoadDogModels(view);
     AddItemsToView3d(view);
     AddDogAcceDrawListWrapper(view);
-    hasWalkOverlay = *(&gLoadedOverlayIndex) == 0x16 ? func_ov004_0216cadc() != NULL : 0;
+    hasWalkOverlay = *(&gLoadedOverlayIndex) == 0x16 ? GetLeads() != NULL : 0;
     if (hasWalkOverlay != 0) {
-        func_ov004_0216c840(view);
+        AddLeadsToView3d(view);
     }
     groupNode = CreateGroupNode(heap);
     AddView3dNode(view, groupNode);
@@ -612,9 +612,9 @@ void ReleaseField(void) {
     if (hasBathOverlay != 0) {
         func_ov005_02162d4c();
     }
-    hasWalkOverlay = gLoadedOverlayIndex == 0x16 ? func_ov004_0216cadc() != NULL : 0;
+    hasWalkOverlay = gLoadedOverlayIndex == 0x16 ? GetLeads() != NULL : 0;
     if (hasWalkOverlay != 0) {
-        func_ov004_0216ca30();
+        ClearLeadsPointer();
     }
     ReleaseWornAccessories();
     ReleaseItemManager();

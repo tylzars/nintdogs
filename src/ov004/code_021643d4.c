@@ -30,6 +30,7 @@
 #include "ov003/code_0218c834.h"
 #include "ov004/code_0215a0a0_ov004.h"
 #include "sin_cos_table.h"
+#include "ov004/code_0216ae44.h"
 
 u16 gRoadWaitOrSitOddsByDogKind[5] = {100, 5, 100, 10, 5};
 u16 gRoadLookModeOddsByDogKind[5] = {0x50, 0x64, 0xa, 0xa, 0x3c};
@@ -392,8 +393,8 @@ BOOL SetDogRandomRoadGait(struct DogObject *dog) {
     oddsByKind[2] = gRoadWaitOrSitOddsByDogKind[2];
     oddsByKind[3] = gRoadWaitOrSitOddsByDogKind[3];
     oddsByKind[4] = gRoadWaitOrSitOddsByDogKind[4];
-    if (func_ov004_0216cadc() != NULL) {
-        func_ov004_0216c5f4(1);
+    if (GetLeads() != NULL) {
+        SetLeadTouchEnabled(TRUE);
     }
     SetWalkCameraDogView();
     if (PickRandomBelow_inline(oddsByKind[dog->mKind]) == 0) {
@@ -1281,7 +1282,7 @@ void UpdateDogRoadLookAtCamera(struct DogObject *dog) {
     s32 subPose;
     struct CameraPosVec cameraPos;
 
-    if (func_ov004_0216c608() == 0 && (data_02159e94->mUnk_82.mFlags & 2) != 0) {
+    if (IsFirstLeadHeld() == 0 && (data_02159e94->mUnk_82.mFlags & 2) != 0) {
         dog->mUnk_488 = 0;
     }
     if (dog->mUnk_488 < 0x64) {
@@ -1334,8 +1335,8 @@ static inline void SetState1213RandomGait_inline(struct DogObject *dog) {
     oddsByKind[2] = gRoadWaitOrSitOddsByDogKind[2];
     oddsByKind[3] = gRoadWaitOrSitOddsByDogKind[3];
     oddsByKind[4] = gRoadWaitOrSitOddsByDogKind[4];
-    if (func_ov004_0216cadc() != 0) {
-        func_ov004_0216c5f4(1);
+    if (GetLeads() != 0) {
+        SetLeadTouchEnabled(TRUE);
     }
     SetWalkCameraDogView();
     if (PickRandomBelow_inline(oddsByKind[dog->mKind]) == 0) {
@@ -1592,7 +1593,7 @@ void UpdateDogState1208(struct DogObject *dog) {
     s32 bodySize;
 
     SetDogFaceForCondition1(dog);
-    if (func_ov004_0216c608() == 0) {
+    if (IsFirstLeadHeld() == 0) {
         dog->mStep = 1;
     }
     if (dog->mStep == 0) {
@@ -1863,8 +1864,8 @@ void UpdateDogState1214(struct DogObject *dog) {
         oddsByKind[2] = gRoadWaitOrSitOddsByDogKind[2];
         oddsByKind[3] = gRoadWaitOrSitOddsByDogKind[3];
         oddsByKind[4] = gRoadWaitOrSitOddsByDogKind[4];
-        if (func_ov004_0216cadc() != NULL) {
-            func_ov004_0216c5f4(1);
+        if (GetLeads() != NULL) {
+            SetLeadTouchEnabled(TRUE);
         }
         SetWalkCameraDogView();
         if (PickRandomBelow_inline(oddsByKind[dog->mKind]) == 0) {
@@ -1929,8 +1930,8 @@ void UpdateDogState1215(struct DogObject *dog) {
         oddsByKind[2] = gRoadWaitOrSitOddsByDogKind[2];
         oddsByKind[3] = gRoadWaitOrSitOddsByDogKind[3];
         oddsByKind[4] = gRoadWaitOrSitOddsByDogKind[4];
-        if (func_ov004_0216cadc() != NULL) {
-            func_ov004_0216c5f4(1);
+        if (GetLeads() != NULL) {
+            SetLeadTouchEnabled(TRUE);
         }
         SetWalkCameraDogView();
         if (PickRandomBelow_inline(oddsByKind[dog->mKind]) == 0) {
@@ -1997,8 +1998,8 @@ void UpdateDogState1217And1218(struct DogObject *dog, s32 walkFlags) {
         oddsByKind[2] = gRoadWaitOrSitOddsByDogKind[2];
         oddsByKind[3] = gRoadWaitOrSitOddsByDogKind[3];
         oddsByKind[4] = gRoadWaitOrSitOddsByDogKind[4];
-        if (func_ov004_0216cadc() != NULL) {
-            func_ov004_0216c5f4(1);
+        if (GetLeads() != NULL) {
+            SetLeadTouchEnabled(TRUE);
         }
         SetWalkCameraDogView();
         if (PickRandomBelow_inline(oddsByKind[dog->mKind]) == 0) {
@@ -2102,8 +2103,8 @@ void UpdateDogState1216(struct DogObject *dog) {
         oddsByKind[2] = gRoadWaitOrSitOddsByDogKind[2];
         oddsByKind[3] = gRoadWaitOrSitOddsByDogKind[3];
         oddsByKind[4] = gRoadWaitOrSitOddsByDogKind[4];
-        if (func_ov004_0216cadc() != NULL) {
-            func_ov004_0216c5f4(1);
+        if (GetLeads() != NULL) {
+            SetLeadTouchEnabled(TRUE);
         }
         SetWalkCameraDogView();
         if (PickRandomBelow_inline(oddsByKind[dog->mKind]) == 0) {
@@ -2309,8 +2310,8 @@ void UpdateDogState1220(struct DogObject *dog) {
         oddsByKind[2] = gRoadWaitOrSitOddsByDogKind[2];
         oddsByKind[3] = gRoadWaitOrSitOddsByDogKind[3];
         oddsByKind[4] = gRoadWaitOrSitOddsByDogKind[4];
-        if (func_ov004_0216cadc() != NULL) {
-            func_ov004_0216c5f4(1);
+        if (GetLeads() != NULL) {
+            SetLeadTouchEnabled(TRUE);
         }
         SetWalkCameraDogView();
         if (PickRandomBelow_inline(oddsByKind[dog->mKind]) == 0) {
@@ -2389,8 +2390,8 @@ void UpdateDogState1223To1225(struct DogObject *dog) {
     if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
-    if (func_ov004_0216cadc() != NULL) {
-        func_ov004_0216c5f4(0);
+    if (GetLeads() != NULL) {
+        SetLeadTouchEnabled(FALSE);
     }
     HoldWalkCamera();
     SetDogState(dog, 0x4ca);
@@ -2502,13 +2503,13 @@ void UpdateDogState1155To1157(struct DogObject *dog, s32 placeIndex) {
         ClearDogAction(dog);
         stopKind = (s8) dog->mUnk_b7;
         switch (stopKind) {
-            case 1:
+            case WALK_STOP_OLD_MARK:
                 ResumeWalkFromOldMark();
                 break;
-            case 2:
+            case WALK_STOP_NEW_MARK:
                 EndWalkMarkStop(1);
                 break;
-            case 3:
+            case WALK_STOP_RANDOM:
                 ResumeWalkFromRandomStop();
                 break;
         }

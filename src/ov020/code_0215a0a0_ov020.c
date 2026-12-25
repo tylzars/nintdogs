@@ -87,8 +87,8 @@ struct View3d *CreateAccessoryViewerView3d(NNSFndHeapHandle heap) {
     gAccessoryViewer->mWaitAnm = LoadDogAnm(heap, 0);
     gAccessoryViewer->mWalkAnm = LoadDogAnm(heap, 4);
     gAccessoryViewer->mSitAnm = LoadDogAnm(heap, 0x7b);
-    func_ov004_0216ca44(heap);
-    func_ov004_0216c85c(heap);
+    CreateLeads(heap);
+    LoadLeadsAndCollars(heap);
     SetupModelResList();
     InitView3dParams(&params);
     params.mCameraCallback = (struct ObjectNode * (*) ()) CreateAccessoryViewerCamera;
@@ -105,7 +105,7 @@ struct View3d *CreateAccessoryViewerView3d(NNSFndHeapHandle heap) {
     SetModelNsbtpAnim(&dog->mUnk_00, FindDogKeepEntry(gAccessoryViewerWinkNsbtpName));
     dog->mUnk_00.mNsbtpAnims->mUnk_00 = 0;
     SetNodeUpdateCallback(&dog->mUnk_00.mNode, UpdateAccessoryViewerDogAnims);
-    func_ov004_0216c840(view3d);
+    AddLeadsToView3d(view3d);
     return view3d;
 }
 

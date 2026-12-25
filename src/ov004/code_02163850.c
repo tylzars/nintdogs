@@ -9,6 +9,7 @@
 #include "main/code_0211e104.h"
 #include "ov004/code_0215a0a0_ov004.h"
 #include "ov004/code_021643d4.h"
+#include "ov004/code_0216ae44.h"
 
 void UpdateDogState1159(struct DogObject *dog) {
     s32 moveScale;
@@ -107,13 +108,13 @@ void UpdateDogState1162(struct DogObject *dog) {
         ClearDogAction(dog);
         pendingAction = dog->mUnk_b7B;
         switch (pendingAction) {
-            case 1:
+            case WALK_STOP_OLD_MARK:
                 ResumeWalkFromOldMark();
                 break;
-            case 2:
+            case WALK_STOP_NEW_MARK:
                 EndWalkMarkStop(1);
                 break;
-            case 3:
+            case WALK_STOP_RANDOM:
                 ResumeWalkFromRandomStop();
                 break;
         }
@@ -297,13 +298,13 @@ void UpdateDogState1164(struct DogObject *dog) {
             if (IsTakeWalkActive() != 0) {
                 pendingAction = dog->mUnk_b7B;
                 switch (pendingAction) {
-                    case 1:
+                    case WALK_STOP_OLD_MARK:
                         ResumeWalkFromOldMark();
                         break;
-                    case 2:
+                    case WALK_STOP_NEW_MARK:
                         EndWalkMarkStop(1);
                         break;
-                    case 3:
+                    case WALK_STOP_RANDOM:
                         ResumeWalkFromRandomStop();
                         break;
                 }

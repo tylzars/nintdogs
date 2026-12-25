@@ -2,24 +2,27 @@
 
 #include "types.h"
 
+#define WALK_STOP_OLD_MARK 1
+#define WALK_STOP_NEW_MARK 2
+#define WALK_STOP_RANDOM 3
 struct DogObject;
 
-void func_ov004_0216ae44(struct DogObject *a0, s32 a1);
-void func_ov004_0216ae98(struct DogObject *a0, s32 a1);
-void func_ov004_0216af88(struct DogObject *a0);
-void func_ov004_0216afd0(struct DogObject *a0);
-void func_ov004_0216b010(struct DogObject *a0);
-void func_ov004_0216b044(struct DogObject *a0);
-void func_ov004_0216b084(struct DogObject *a0);
-void func_ov004_0216b0c8(struct DogObject *a0);
-void func_ov004_0216b0fc(struct DogObject *a0);
-void func_ov004_0216b134(struct DogObject *a0);
-void func_ov004_0216b174(struct DogObject *a0);
-void func_ov004_0216b1a8(struct DogObject *a0);
-void func_ov004_0216b1ec(struct DogObject *a0);
-void func_ov004_0216b220(struct DogObject *a0);
-void func_ov004_0216b258(struct DogObject *a0);
-void func_ov004_0216b28c(struct DogObject *a0);
-void func_ov004_0216b36c(struct DogObject *a0);
-void func_ov004_0216b3a0(struct DogObject *a0);
-void func_ov004_0216b3e4(struct DogObject *a0);
+void EndDogWalkStop(struct DogObject *dog, s32 shouldMark);
+void StartDogWalkStop(struct DogObject *dog, s32 stopKind);
+void EnterDogState1234(struct DogObject *dog);
+void EnterDogState1233(struct DogObject *dog);
+void EnterDogState1232(struct DogObject *dog);
+void EnterDogState1231(struct DogObject *dog);
+void EnterDogState1230(struct DogObject *dog);
+void EnterDogState1229(struct DogObject *dog);
+void EnterDogState1228(struct DogObject *dog);
+void EnterDogState1227(struct DogObject *dog);
+void EnterDogState1226(struct DogObject *dog);
+void EnterDogState1225(struct DogObject *dog);
+void EnterDogState1224(struct DogObject *dog);
+void EnterDogState1223(struct DogObject *dog);
+void EnterDogState1221(struct DogObject *dog);
+void EnterDogState1220(struct DogObject *dog);
+void EnterDogState1219(struct DogObject *dog);
+void EnterDogState1217(struct DogObject *dog);
+void EnterDogState1216(struct DogObject *dog);

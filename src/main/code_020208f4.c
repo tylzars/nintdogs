@@ -1445,7 +1445,7 @@ void UpdateDogManager(void) {
     if (gFieldSetup->mUnk_00 == 3) {
         func_ov006_0215f7d8();
     }
-    if (gFieldSetup->mUnk_00 == 0xc && func_ov004_0216c608() != 0) {
+    if (gFieldSetup->mUnk_00 == 0xc && IsFirstLeadHeld() != 0) {
         dog = GetVoiceDog_inline(gDogManager->mOwnDogIndex);
         if (dog) {
             dog->mCollisionMask &= ~2;
@@ -11171,7 +11171,7 @@ void ProcessDogEvent6(struct DogObject *dog) {
             break;
     }
     if (IsTakeWalkActive() != 0 && gFieldSetup->mUnk_00 == 9) {
-        func_ov004_0216ae44(dog, 0);
+        EndDogWalkStop(dog, FALSE);
         switch (dog->mAction) {
             case 0x4d:
             case 0x4e:
@@ -12239,7 +12239,7 @@ void PullDogByLead(struct DogObject *dog) {
     Vec3 toLead;
     Vec3 leadEnd;
 
-    lead = func_ov004_0216c650(dog->mDogIndex);
+    lead = GetDogLead(dog->mDogIndex);
     if (!CanLeadPullDog_inline(dog)) {
         return;
     }

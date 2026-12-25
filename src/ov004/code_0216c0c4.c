@@ -22,247 +22,250 @@
 #include "main/data_02132260.h"
 #include "code_020142a4.h"
 
-struct Unkov004_0216e3c4B *data_ov004_0216e3c4;
+struct Unkov004_0216e3c4B *gLeads;
 
-struct Unkov004_0216e3c4B *func_ov004_0216cadc(void) {
-    return data_ov004_0216e3c4;
+struct Unkov004_0216e3c4B *GetLeads(void) {
+    return gLeads;
 }
 
-struct Unkov004_0216e3c4B *func_ov004_0216ca44(NNSFndHeapHandle a0) {
-    struct Unkov004_0216e3c4B *v1;
-    struct Unkov004_0216e3c4B *v2;
+struct Unkov004_0216e3c4B *CreateLeads(NNSFndHeapHandle heap) {
+    struct Unkov004_0216e3c4B *leads;
+    struct Unkov004_0216e3c4B *newLeads;
 
-    v1 = data_ov004_0216e3c4;
-    if (v1) {
-        return v1;
+    leads = gLeads;
+    if (leads) {
+        return leads;
     }
-    v2 = HeapAlloc(a0, 0x48);
-    data_ov004_0216e3c4 = v2;
-    InitGroupNode(&v2->mUnk_1c);
-    data_ov004_0216e3c4->mUnk_00 = 0;
-    data_ov004_0216e3c4->mUnk_04 = 0;
-    data_ov004_0216e3c4->mUnk_08 = 0;
-    data_ov004_0216e3c4->mUnk_0c = 0;
-    data_ov004_0216e3c4->mUnk_40 = 1;
-    data_ov004_0216e3c4->mUnk_44 = -1;
-    data_ov004_0216e3c4->mUnk_46 = -1;
-    return data_ov004_0216e3c4;
+    newLeads = HeapAlloc(heap, 0x48);
+    gLeads = newLeads;
+    InitGroupNode(&newLeads->mUnk_1c);
+    gLeads->mUnk_00 = NULL;
+    gLeads->mUnk_04 = NULL;
+    gLeads->mUnk_08 = NULL;
+    gLeads->mUnk_0c = NULL;
+    gLeads->mUnk_40 = TRUE;
+    gLeads->mUnk_44 = -1;
+    gLeads->mUnk_46 = -1;
+    return gLeads;
 }
 
-struct Unkov004_0216e3c4B **func_ov004_0216ca30(void) {
-    data_ov004_0216e3c4 = 0;
-    return &data_ov004_0216e3c4;
+struct Unkov004_0216e3c4B **ClearLeadsPointer(void) {
+    gLeads = NULL;
+    return &gLeads;
 }
 
-void func_ov004_0216c85c(NNSFndHeapHandle a0) {
-    FSArchive *v1;
-    char b0[0x40];
-    char b1[0x40];
+void LoadLeadsAndCollars(NNSFndHeapHandle heap) {
+    FSArchive *archive;
+    char leadPath[0x40];
+    char collarPath[0x40];
 
-    v1 = LoadArchiveToHeap(a0, "EBI", "/DogAcce/Lead.narc");
-    snprintf(b0, 0x40, "%s:lead_a.nsbmd", "EBI");
-    data_ov004_0216e3c4->mUnk_10 = FindOrAddModelRes(a0, ArchiveFileGetAddress(b0));
-    snprintf(b0, 0x40, "%s:lead_b.nsbmd", "EBI");
-    data_ov004_0216e3c4->mUnk_14 = FindOrAddModelRes(a0, ArchiveFileGetAddress(b0));
-    ArchiveUnload(v1);
-    v1 = LoadArchiveToHeap(a0, "EBI", "/DogAcce/CollerA.narc");
-    snprintf(b1, 0x40, "%s:coller_a.nsbmd", "EBI");
-    data_ov004_0216e3c4->mUnk_18 = FindOrAddModelRes(a0, ArchiveFileGetAddress(b1));
-    ArchiveUnload(v1);
-    data_ov004_0216e3c4->mUnk_00 = CreateLead(a0, data_ov004_0216e3c4->mUnk_10);
-    AddChildNode(&data_ov004_0216e3c4->mUnk_1c, &data_ov004_0216e3c4->mUnk_00->mUnk_00.mNode);
-    data_ov004_0216e3c4->mUnk_04 = func_ov004_0216c550(a0, data_ov004_0216e3c4->mUnk_18);
-    AddChildNode(&data_ov004_0216e3c4->mUnk_1c, &data_ov004_0216e3c4->mUnk_04->mUnk_00.mNode);
-    data_ov004_0216e3c4->mUnk_08 = CreateLead(a0, data_ov004_0216e3c4->mUnk_14);
-    AddChildNode(&data_ov004_0216e3c4->mUnk_1c, &data_ov004_0216e3c4->mUnk_08->mUnk_00.mNode);
-    data_ov004_0216e3c4->mUnk_0c = func_ov004_0216c550(a0, data_ov004_0216e3c4->mUnk_18);
-    AddChildNode(&data_ov004_0216e3c4->mUnk_1c, &data_ov004_0216e3c4->mUnk_0c->mUnk_00.mNode);
+    archive = LoadArchiveToHeap(heap, "EBI", "/DogAcce/Lead.narc");
+    snprintf(leadPath, 0x40, "%s:lead_a.nsbmd", "EBI");
+    gLeads->mUnk_10 = FindOrAddModelRes(heap, ArchiveFileGetAddress(leadPath));
+    snprintf(leadPath, 0x40, "%s:lead_b.nsbmd", "EBI");
+    gLeads->mUnk_14 = FindOrAddModelRes(heap, ArchiveFileGetAddress(leadPath));
+    ArchiveUnload(archive);
+    archive = LoadArchiveToHeap(heap, "EBI", "/DogAcce/CollerA.narc");
+    snprintf(collarPath, 0x40, "%s:coller_a.nsbmd", "EBI");
+    gLeads->mUnk_18 = FindOrAddModelRes(heap, ArchiveFileGetAddress(collarPath));
+    ArchiveUnload(archive);
+    gLeads->mUnk_00 = CreateLead(heap, gLeads->mUnk_10);
+    AddChildNode(&gLeads->mUnk_1c, &gLeads->mUnk_00->mUnk_00.mNode);
+    gLeads->mUnk_04 = CreateCollar(heap, gLeads->mUnk_18);
+    AddChildNode(&gLeads->mUnk_1c, &gLeads->mUnk_04->mUnk_00.mNode);
+    gLeads->mUnk_08 = CreateLead(heap, gLeads->mUnk_14);
+    AddChildNode(&gLeads->mUnk_1c, &gLeads->mUnk_08->mUnk_00.mNode);
+    gLeads->mUnk_0c = CreateCollar(heap, gLeads->mUnk_18);
+    AddChildNode(&gLeads->mUnk_1c, &gLeads->mUnk_0c->mUnk_00.mNode);
 }
 
-void func_ov004_0216c840(struct DogObject *a0) {
-    AddView3dNode(a0, &data_ov004_0216e3c4->mUnk_1c);
+void AddLeadsToView3d(struct DogObject *view) {
+    AddView3dNode(view, &gLeads->mUnk_1c);
 }
 
-void func_ov004_0216c814(s32 a0) {
-    data_ov004_0216e3c4->mUnk_44 = a0;
-    data_ov004_0216e3c4->mUnk_00->mUnk_dc = (s64) a0;
-    data_ov004_0216e3c4->mUnk_04->mUnk_88 = a0;
+void SetFirstLeadDog(s32 dogIndex) {
+    gLeads->mUnk_44 = dogIndex;
+    gLeads->mUnk_00->mUnk_dc = (s64) dogIndex;
+    gLeads->mUnk_04->mUnk_88 = dogIndex;
 }
 
-s32 func_ov004_0216c7e8(s32 a0) {
-    data_ov004_0216e3c4->mUnk_46 = a0;
-    data_ov004_0216e3c4->mUnk_08->mUnk_dc = (s64) a0;
-    data_ov004_0216e3c4->mUnk_0c->mUnk_88 = a0;
-    return a0;
+s32 SetSecondLeadDog(s32 dogIndex) {
+    gLeads->mUnk_46 = dogIndex;
+    gLeads->mUnk_08->mUnk_dc = (s64) dogIndex;
+    gLeads->mUnk_0c->mUnk_88 = dogIndex;
+    return dogIndex;
 }
 
-s32 func_ov004_0216c78c(void) {
-    struct Unkov004_0216d678 *v1;
-    struct Unkov004_0216c680 *v2;
-    struct Unkov004_0216d678 *v3;
-    struct Unkov004_0216c680 *v4;
-    s32 v5;
+s32 HideLeadsAndCollars(void) {
+    struct Unkov004_0216d678 *firstLead;
+    struct Unkov004_0216c680 *firstCollar;
+    struct Unkov004_0216d678 *secondLead;
+    struct Unkov004_0216c680 *secondCollar;
+    s32 flags;
 
-    v1 = data_ov004_0216e3c4->mUnk_00;
-    v1->mUnk_00.mModelFlags |= 1;
-    v2 = data_ov004_0216e3c4->mUnk_04;
-    v2->mUnk_00.mModelFlags |= 1;
-    v3 = data_ov004_0216e3c4->mUnk_08;
-    v3->mUnk_00.mModelFlags |= 1;
-    v4 = data_ov004_0216e3c4->mUnk_0c;
-    v5 = v4->mUnk_00.mModelFlags | 1;
-    v4->mUnk_00.mModelFlags = v5;
-    return v5;
+    firstLead = gLeads->mUnk_00;
+    firstLead->mUnk_00.mModelFlags |= 1;
+    firstCollar = gLeads->mUnk_04;
+    firstCollar->mUnk_00.mModelFlags |= 1;
+    secondLead = gLeads->mUnk_08;
+    secondLead->mUnk_00.mModelFlags |= 1;
+    secondCollar = gLeads->mUnk_0c;
+    flags = secondCollar->mUnk_00.mModelFlags | 1;
+    secondCollar->mUnk_00.mModelFlags = flags;
+    return flags;
 }
 
-void func_ov004_0216c680(void) {
-    if (data_ov004_0216e3c4->mUnk_46 == -1) {
-        data_ov004_0216e3c4->mUnk_00->mUnk_00.mModelFlags &= ~1;
-        data_ov004_0216e3c4->mUnk_04->mUnk_00.mModelFlags &= ~1;
-        ResetLoneDogLead(data_ov004_0216e3c4->mUnk_00);
-        data_ov004_0216e3c4->mUnk_08->mUnk_00.mModelFlags |= 1;
-        data_ov004_0216e3c4->mUnk_0c->mUnk_00.mModelFlags |= 1;
-        ResetSecondDogLead(data_ov004_0216e3c4->mUnk_08);
+void ResetAndShowLeads(void) {
+    if (gLeads->mUnk_46 == -1) {
+        gLeads->mUnk_00->mUnk_00.mModelFlags &= ~1;
+        gLeads->mUnk_04->mUnk_00.mModelFlags &= ~1;
+        ResetLoneDogLead(gLeads->mUnk_00);
+        gLeads->mUnk_08->mUnk_00.mModelFlags |= 1;
+        gLeads->mUnk_0c->mUnk_00.mModelFlags |= 1;
+        ResetSecondDogLead(gLeads->mUnk_08);
     } else {
-        data_ov004_0216e3c4->mUnk_00->mUnk_00.mModelFlags &= ~1;
-        data_ov004_0216e3c4->mUnk_04->mUnk_00.mModelFlags &= ~1;
-        ResetFirstDogLead(data_ov004_0216e3c4->mUnk_00);
-        data_ov004_0216e3c4->mUnk_08->mUnk_00.mModelFlags &= ~1;
-        data_ov004_0216e3c4->mUnk_0c->mUnk_00.mModelFlags &= ~1;
-        ResetSecondDogLead(data_ov004_0216e3c4->mUnk_08);
+        gLeads->mUnk_00->mUnk_00.mModelFlags &= ~1;
+        gLeads->mUnk_04->mUnk_00.mModelFlags &= ~1;
+        ResetFirstDogLead(gLeads->mUnk_00);
+        gLeads->mUnk_08->mUnk_00.mModelFlags &= ~1;
+        gLeads->mUnk_0c->mUnk_00.mModelFlags &= ~1;
+        ResetSecondDogLead(gLeads->mUnk_08);
     }
 }
 
-struct Unkov004_0216d678 *func_ov004_0216c650(s32 a0) {
-    struct Unkov004_0216e3c4B *v1;
+struct Unkov004_0216d678 *GetDogLead(s32 dogIndex) {
+    struct Unkov004_0216e3c4B *leads;
 
-    v1 = data_ov004_0216e3c4;
-    if (a0 == v1->mUnk_44) {
-        return v1->mUnk_00;
+    leads = gLeads;
+    if (dogIndex == leads->mUnk_44) {
+        return leads->mUnk_00;
     }
-    return a0 == v1->mUnk_46 ? v1->mUnk_08 : 0;
+    return dogIndex == leads->mUnk_46 ? leads->mUnk_08 : NULL;
 }
 
-s32 func_ov004_0216c608(void) {
-    struct Unkov004_0216e3c4B *v1;
-    struct Unkov004_0216d678 *v2;
+BOOL IsFirstLeadHeld(void) {
+    struct Unkov004_0216e3c4B *leads;
+    struct Unkov004_0216d678 *lead;
 
-    v1 = data_ov004_0216e3c4;
-    if (v1 && (v2 = v1->mUnk_00)) {
-        return IsLeadHeld(v2);
+    leads = gLeads;
+    if (leads && (lead = leads->mUnk_00)) {
+        return IsLeadHeld(lead);
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_ov004_0216c5f4(s32 a0) {
-    data_ov004_0216e3c4->mUnk_40 = a0;
-    return a0;
+BOOL SetLeadTouchEnabled(s32 isEnabled) {
+    gLeads->mUnk_40 = isEnabled;
+    return isEnabled;
 }
 
-s32 func_ov004_0216c5e0(void) {
-    return data_ov004_0216e3c4->mUnk_40;
+BOOL IsLeadTouchEnabled(void) {
+    return gLeads->mUnk_40;
 }
 
-struct DogObject *func_ov004_0216c5a8(s32 a0) {
+struct DogObject *GetLeadDogObject(s32 dogIndex) {
     if (!gDogManager) {
-        return 0;
+        return NULL;
     }
-    return GetDogObject(a0);
+    return GetDogObject(dogIndex);
 }
 
-struct Unkov004_0216c680 *func_ov004_0216c550(NNSFndHeapHandle a0, void *a1) {
-    struct Unkov004_0216c680 *v1;
+struct Unkov004_0216c680 *CreateCollar(NNSFndHeapHandle heap, void *modelRes) {
+    struct Unkov004_0216c680 *collar;
 
-    v1 = CreateModelObject(a0, 0x8c, a1);
-    SetModelEmission(&v1->mUnk_00, 0x39ce);
-    SetModelDiffuse(&v1->mUnk_00, 0x7fff);
-    SetModelLightFlags(&v1->mUnk_00, 3);
-    SetNodeUpdateCallback(&v1->mUnk_00.mNode, func_ov004_0216c22c);
-    return v1;
+    collar = CreateModelObject(heap, 0x8c, modelRes);
+    SetModelEmission(&collar->mUnk_00, 0x39ce);
+    SetModelDiffuse(&collar->mUnk_00, 0x7fff);
+    SetModelLightFlags(&collar->mUnk_00, 3);
+    SetNodeUpdateCallback(&collar->mUnk_00.mNode, UpdateCollar);
+    return collar;
 }
 
-void func_ov004_0216c22c(struct Unkov004_0216c680 *a0) {
-    struct DogObject *v1;
-    const struct DogAccessory *v7;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    const struct BreedVec *v6;
-    Vec3 b0[4];
+void UpdateCollar(struct Unkov004_0216c680 *collar) {
+    struct DogObject *dog;
+    const struct DogAccessory *accessory;
+    s32 jointIndex;
+    s32 breed;
+    s32 dogScale;
+    s32 scaleTableIndex;
+    const struct BreedVec *breedScale;
+    Vec3 posAndAxes[4];
 
-    v1 = func_ov004_0216c5a8((s16) a0->mUnk_88);
-    if (v1 && GetDogCollarId(v1) == -1) {
-        v7 = data_02132514;
-        v2 = v7->mJointIndex;
-        v3 = GetDogBreed(v1);
-        v4 = GetDogScale(v1);
-        if (v2 == 0xb) {
-            GetDogNeckPos(v1, &b0[0]);
+    dog = GetLeadDogObject((s16) collar->mUnk_88);
+    if (dog && GetDogCollarId(dog) == -1) {
+        accessory = data_02132514;
+        jointIndex = accessory->mJointIndex;
+        breed = GetDogBreed(dog);
+        dogScale = GetDogScale(dog);
+        if (jointIndex == 0xb) {
+            GetDogNeckPos(dog, &posAndAxes[0]);
         }
-        if (v2 == 0xc) {
-            GetDogHeadPos(v1, &b0[0]);
+        if (jointIndex == 0xc) {
+            GetDogHeadPos(dog, &posAndAxes[0]);
         }
-        GetDogJointRotation(v1, &a0->mUnk_00.mModelMtx, v2);
-        SetVec3_inline(&b0[1], a0->mUnk_00.mModelMtx.mRows[0].x, a0->mUnk_00.mModelMtx.mRows[0].y,
-                       a0->mUnk_00.mModelMtx.mRows[0].z);
-        SetVec3_inline(&b0[2], a0->mUnk_00.mModelMtx.mRows[1].x, a0->mUnk_00.mModelMtx.mRows[1].y,
-                       a0->mUnk_00.mModelMtx.mRows[1].z);
-        SetVec3_inline(&b0[3], a0->mUnk_00.mModelMtx.mRows[2].x, a0->mUnk_00.mModelMtx.mRows[2].y,
-                       a0->mUnk_00.mModelMtx.mRows[2].z);
-        v5 = v7->mScaleTableIndex;
-        if (v5 == 0) {
-            a0->mUnk_00.mScale.x = v4;
-            a0->mUnk_00.mScale.y = v4;
-            a0->mUnk_00.mScale.z = v4;
+        GetDogJointRotation(dog, &collar->mUnk_00.mModelMtx, jointIndex);
+        SetVec3_inline(&posAndAxes[1], collar->mUnk_00.mModelMtx.mRows[0].x, collar->mUnk_00.mModelMtx.mRows[0].y,
+                       collar->mUnk_00.mModelMtx.mRows[0].z);
+        SetVec3_inline(&posAndAxes[2], collar->mUnk_00.mModelMtx.mRows[1].x, collar->mUnk_00.mModelMtx.mRows[1].y,
+                       collar->mUnk_00.mModelMtx.mRows[1].z);
+        SetVec3_inline(&posAndAxes[3], collar->mUnk_00.mModelMtx.mRows[2].x, collar->mUnk_00.mModelMtx.mRows[2].y,
+                       collar->mUnk_00.mModelMtx.mRows[2].z);
+        scaleTableIndex = accessory->mScaleTableIndex;
+        if (scaleTableIndex == 0) {
+            collar->mUnk_00.mScale.x = dogScale;
+            collar->mUnk_00.mScale.y = dogScale;
+            collar->mUnk_00.mScale.z = dogScale;
         } else {
-            v6 = &data_02132260[v5].mBreedScales[v3];
-            a0->mUnk_00.mScale.x = MUL_FIXED12_ROUNDED(v6->mX, v4);
-            a0->mUnk_00.mScale.y = MUL_FIXED12_ROUNDED(v6->mY, v4);
-            a0->mUnk_00.mScale.z = MUL_FIXED12_ROUNDED(v6->mZ, v4);
+            breedScale = &data_02132260[scaleTableIndex].mBreedScales[breed];
+            collar->mUnk_00.mScale.x = MUL_FIXED12_ROUNDED(breedScale->mX, dogScale);
+            collar->mUnk_00.mScale.y = MUL_FIXED12_ROUNDED(breedScale->mY, dogScale);
+            collar->mUnk_00.mScale.z = MUL_FIXED12_ROUNDED(breedScale->mZ, dogScale);
         }
-        ScaleVec3_inline(&b0[1], v7->mBreedOffsets[v3].mX);
-        ScaleVec3_inline(&b0[2], v7->mBreedOffsets[v3].mY);
-        ScaleVec3_inline(&b0[3], v7->mBreedOffsets[v3].mZ);
-        a0->mUnk_00.mPos.x = b0[0].x + MUL_FIXED12_ROUNDED(v4, b0[1].x + b0[2].x + b0[3].x);
-        a0->mUnk_00.mPos.y = b0[0].y + MUL_FIXED12_ROUNDED(v4, b0[1].y + b0[2].y + b0[3].y);
-        a0->mUnk_00.mPos.z = b0[0].z + MUL_FIXED12_ROUNDED(v4, b0[1].z + b0[2].z + b0[3].z);
+        ScaleVec3_inline(&posAndAxes[1], accessory->mBreedOffsets[breed].mX);
+        ScaleVec3_inline(&posAndAxes[2], accessory->mBreedOffsets[breed].mY);
+        ScaleVec3_inline(&posAndAxes[3], accessory->mBreedOffsets[breed].mZ);
+        collar->mUnk_00.mPos.x =
+            posAndAxes[0].x + MUL_FIXED12_ROUNDED(dogScale, posAndAxes[1].x + posAndAxes[2].x + posAndAxes[3].x);
+        collar->mUnk_00.mPos.y =
+            posAndAxes[0].y + MUL_FIXED12_ROUNDED(dogScale, posAndAxes[1].y + posAndAxes[2].y + posAndAxes[3].y);
+        collar->mUnk_00.mPos.z =
+            posAndAxes[0].z + MUL_FIXED12_ROUNDED(dogScale, posAndAxes[1].z + posAndAxes[2].z + posAndAxes[3].z);
     } else {
-        a0->mUnk_00.mModelFlags |= 1;
+        collar->mUnk_00.mModelFlags |= 1;
     }
-    UpdateModelAnims(a0);
+    UpdateModelAnims(collar);
 }
 
-void func_ov004_0216c204(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x12c;
-    func_02026b9c(a0);
-    func_02025538(a0);
+void EnterDogState1152(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x12c;
+    func_02026b9c(dog);
+    func_02025538(dog);
 }
 
-void func_ov004_0216c1d8(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x12d;
-    func_02026b9c(a0);
-    func_02025538(a0);
+void EnterDogState1153(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x12d;
+    func_02026b9c(dog);
+    func_02025538(dog);
 }
 
-void func_ov004_0216c1ac(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x132;
-    func_02026b9c(a0);
-    func_02025538(a0);
+void EnterDogState1154(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x132;
+    func_02026b9c(dog);
+    func_02025538(dog);
 }
 
-void func_ov004_0216c138(struct DogObject *a0) {
+void EnterDogState1155(struct DogObject *dog) {
 
-    a0->mNextAnimIds[0] = 0x12e;
-    func_02026b9c(a0);
-    func_02025538(a0);
-    a0->mStateValue2 = PickRandomBelow_inline(0x65) + 0x64;
+    dog->mNextAnimIds[0] = 0x12e;
+    func_02026b9c(dog);
+    func_02025538(dog);
+    dog->mStateValue2 = PickRandomBelow_inline(0x65) + 0x64;
 }
 
-void func_ov004_0216c0c4(struct DogObject *a0) {
+void EnterDogState1156(struct DogObject *dog) {
 
-    a0->mNextAnimIds[0] = 0x12f;
-    func_02026b9c(a0);
-    func_02025538(a0);
-    a0->mStateValue2 = PickRandomBelow_inline(0x65) + 0x64;
+    dog->mNextAnimIds[0] = 0x12f;
+    func_02026b9c(dog);
+    func_02025538(dog);
+    dog->mStateValue2 = PickRandomBelow_inline(0x65) + 0x64;
 }

@@ -69,7 +69,7 @@ void UpdateLead(struct Unkov004_0216d678 *lead) {
     s32 i;
     Vec3 collarPos;
 
-    dog = func_ov004_0216c5a8(lead->mUnk_dc);
+    dog = GetLeadDogObject(lead->mUnk_dc);
     touchInput = GetFieldControl(0);
     if ((lead->mUnk_00.mModelFlags & 1) != 0) {
         return;
@@ -88,7 +88,7 @@ void UpdateLead(struct Unkov004_0216d678 *lead) {
         Vec3 holdPlaneNormal = {0, 0, 0x1000};
 
         GetTouchPointOnPlane(touchInput, &lead->mUnk_a8, &holdPlanePoint, &holdPlaneNormal);
-        if ((data_02159e94->mUnk_82.mFlags & 1) == 0 || func_ov004_0216c5e0() == 0) {
+        if ((data_02159e94->mUnk_82.mFlags & 1) == 0 || IsLeadTouchEnabled() == 0) {
             lead->mUnk_a4 = FALSE;
         }
     } else if (lead->mUnk_a4 == FALSE) {
@@ -103,7 +103,7 @@ void UpdateLead(struct Unkov004_0216d678 *lead) {
             }
         }
         lead->mUnk_a8.x += (xValue - lead->mUnk_a8.x) / 10;
-        if (func_ov004_0216c5e0() != 0) {
+        if (IsLeadTouchEnabled() != 0) {
             Vec3 cameraPos;
             Vec3 cameraDir;
             Vec3 cameraUp;
@@ -155,7 +155,7 @@ void UpdateLead(struct Unkov004_0216d678 *lead) {
                 }
             }
         }
-        if (lead->mUnk_e0 == FALSE && func_ov004_0216c5e0() != 0 &&
+        if (lead->mUnk_e0 == FALSE && IsLeadTouchEnabled() != 0 &&
             IsTouchPressedNear(touchInput, &lead->mUnk_a8, 0xccd) != 0) {
             Vec3 soundPos;
 
@@ -248,7 +248,7 @@ void UpdateLead(struct Unkov004_0216d678 *lead) {
             ScaleRopeVec_inline(&push, 0x200);
             func_020bd018((struct PointChain *) lead->mUnk_88, i, &push);
         }
-        if (lead->mUnk_e0 == FALSE && func_ov004_0216c5e0() != 0) {
+        if (lead->mUnk_e0 == FALSE && IsLeadTouchEnabled() != 0) {
             PullDogByLead(dog);
         }
     }

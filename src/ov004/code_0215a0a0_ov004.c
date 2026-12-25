@@ -2402,7 +2402,7 @@ void UpdateWalkAlongRoute(void) {
         if (handled == 0) {
             for (i = 0; i < 7; i++) {
                 if (gWalkMap->mUnk_36c4->mUnk_2264 == gWalkMap->mUnk_36c4->mUnk_22a8[i]) {
-                    func_ov004_0216ae98(dog, 2);
+                    StartDogWalkStop(dog, WALK_STOP_NEW_MARK);
                     gWalkMap->mUnk_36c4->mUnk_22c4 = i;
                     gWalkMap->mUnk_36c4->mUnk_2315 = 1;
                     StopRoadProgress();
@@ -2415,7 +2415,7 @@ void UpdateWalkAlongRoute(void) {
         if (handled == 0) {
             for (i = 0; i < 3; i++) {
                 if (gWalkMap->mUnk_36c4->mUnk_2264 == gWalkMap->mUnk_36c4->mUnk_2308[i]) {
-                    func_ov004_0216ae98(dog, 3);
+                    StartDogWalkStop(dog, WALK_STOP_RANDOM);
                     gWalkMap->mUnk_36c4->mUnk_2315 = 1;
                     StopRoadProgress();
                     handled = 1;
@@ -2429,7 +2429,7 @@ void UpdateWalkAlongRoute(void) {
             u16 markTile = gWalkMap->mUnk_1394[screenIndex];
             for (i = 1; i < 4; i++) {
                 if (markTile == gWalkMap->mUnk_1384[i]) {
-                    func_ov004_0216ae98(dog, 1);
+                    StartDogWalkStop(dog, WALK_STOP_OLD_MARK);
                     gWalkMap->mUnk_36c4->mUnk_2315 = 1;
                     StopRoadProgress();
                     i = 4;
