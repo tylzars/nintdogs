@@ -1,8 +1,8 @@
 #pragma once
 
-#include "main/code_020cd9f0.h"
-#include "main/code_020cf19c.h"
-#include "main/data_021314d4.h"
+#include "Save/walk_hotel_friend_records.h"
+#include "Save/trick_and_item_records.h"
+#include "Save/starting_items_and_unlocks.h"
 
 struct FieldControl;
 struct WalkModeWork;

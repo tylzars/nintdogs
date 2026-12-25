@@ -4,7 +4,7 @@
 #include "Camera/field_camera_creation.h"
 #include "DogCamera/dog_camera_requests.h"
 #include "Item/item_box_opening.h"
-#include "main/code_020d0928.h"
+#include "Save/save_block_loading.h"
 #include "main/code_020d2aa8.h"
 #include "Field/field_loading.h"
 #include "Field/field_state_control.h"

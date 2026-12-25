@@ -1,7 +1,7 @@
 #pragma once
 
 #include "sound_archive_setup.h"
-#include "main/code_020d154c.h"
+#include "Save/save_checksum_footers.h"
 
 #define SAVE_WRITE_STATE_START 0
 #define SAVE_WRITE_STATE_DATA 1

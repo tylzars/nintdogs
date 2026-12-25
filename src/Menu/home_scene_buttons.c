@@ -1,7 +1,7 @@
 #include "Menu/home_scene_buttons.h"
 #include "Graphics/oam_cell_loading.h"
 #include "Dog/dog_manager_and_behavior.h"
-#include "main/code_020ce1d4.h"
+#include "Save/unlock_reward_records.h"
 #include "Menu/kept_button_slides.h"
 #include "Dog/dog_anim_buffer_pool.h"
 #include "Menu/console_scene_switching.h"

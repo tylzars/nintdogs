@@ -1,7 +1,7 @@
 #pragma once
 
-#include "main/code_020cfe78.h"
-#include "main/data_021314d4.h"
+#include "Save/dog_save_records.h"
+#include "Save/starting_items_and_unlocks.h"
 
 struct DogSelectArgs;
 

@@ -1,8 +1,8 @@
 #pragma once
 
-#include "main/code_020cd9f0.h"
-#include "main/code_020ce1d4.h"
-#include "main/code_020cf19c.h"
+#include "Save/walk_hotel_friend_records.h"
+#include "Save/unlock_reward_records.h"
+#include "Save/trick_and_item_records.h"
 
 struct RTCDate;
 struct RTCTime;

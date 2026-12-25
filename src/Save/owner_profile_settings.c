@@ -1,10 +1,10 @@
 #include "code_02006fd8.h"
 #include "clock_offset_getter.h"
 #include "mac_address_getter.h"
-#include "main/code_020cd01c.h"
+#include "Save/save_time_stamps.h"
 #include "owner_info_getter.h"
-#include "main/data_021314d4.h"
-#include "main/code_020d0928.h"
+#include "Save/starting_items_and_unlocks.h"
+#include "Save/save_block_loading.h"
 
 #define TRAINER_POINTS_MAX 99999
 #define INTERIOR_ORDER_SECONDS SECONDS_PER_DAY

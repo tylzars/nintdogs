@@ -1,4 +1,4 @@
-#include "main/data_021314d4.h"
+#include "Save/starting_items_and_unlocks.h"
 
 const u16 gSenderKind2UnlockItemId = 4;
 

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Dog/State/dog_state_pose_changes.h"
-#include "main/code_020cfe78.h"
+#include "Save/dog_save_records.h"
 #include "main/code_020d8594.h"
 #include "code_02089c24.h"
 #include "code_02093754.h"

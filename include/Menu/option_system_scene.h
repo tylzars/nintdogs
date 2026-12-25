@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/code_020ce6d0.h"
+#include "Save/owner_profile_settings.h"
 #include "Menu/touch_button_and_slide.h"
 
 #define OPTION_SYSTEM_STATE_SLIDE_IN 0

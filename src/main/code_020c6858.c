@@ -13,7 +13,7 @@
 #include "Dog/dog_breed_table.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
-#include "main/code_020cfe78.h"
+#include "Save/dog_save_records.h"
 #include "Dog/npc_dog_table.h"
 #include "Dog/dog_animation_table.h"
 

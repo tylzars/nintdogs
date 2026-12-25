@@ -1,7 +1,7 @@
 #pragma once
 
 #include "code_0209a5a0.h"
-#include "main/code_020ce6d0.h"
+#include "Save/owner_profile_settings.h"
 #include "Item/item_icons_and_counts.h"
 #include "Menu/console_scene_requests.h"
 #include "ov000/code_0215a0a0_ov000.h"

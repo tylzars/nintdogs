@@ -1,7 +1,7 @@
 #include "Menu/console_scene_switching.h"
 #include "code_020033f8.h"
 #include "code_0200658c.h"
-#include "main/code_020ce6d0.h"
+#include "Save/owner_profile_settings.h"
 #include "main/code_020f18dc.h"
 #include "Menu/keep_item_display.h"
 #include "main/code_020f6cd8.h"

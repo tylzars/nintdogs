@@ -13,7 +13,7 @@
 #include "Input/mic_and_key_input.h"
 #include "main/code_020c6858.h"
 #include "main/code_020cbdac.h"
-#include "main/code_020d0928.h"
+#include "Save/save_block_loading.h"
 #include "main/code_020d2aa8.h"
 #include "Menu/message_window_slides.h"
 #include "main/code_020d4d94.h"

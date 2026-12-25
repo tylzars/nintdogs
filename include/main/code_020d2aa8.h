@@ -1,7 +1,7 @@
 #pragma once
 
 #include "sound_archive_setup.h"
-#include "main/code_020d21e4.h"
+#include "Save/new_game_defaults.h"
 
 extern const struct OverlayEntry gOverlayEntries[30];
 extern s32 gLoadedOverlayIndex;

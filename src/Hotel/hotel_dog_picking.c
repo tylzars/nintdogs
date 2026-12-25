@@ -4,7 +4,7 @@
 #include "Dog/dog_slot_lookup.h"
 #include "Menu/console_scene_switching.h"
 #include "layout_label_position.h"
-#include "main/code_020cfe78.h"
+#include "Save/dog_save_records.h"
 #include "Item/item_icons_and_counts.h"
 
 u16 *GetHotelSelectTagText(s32 tag, s32 occurrence) {

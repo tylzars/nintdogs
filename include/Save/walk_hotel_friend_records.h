@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/code_020ce6d0.h"
+#include "Save/owner_profile_settings.h"
 #include "code_02088dd0.h"
 
 struct HotelDogData {

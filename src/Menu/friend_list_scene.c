@@ -2,7 +2,7 @@
 #include "Menu/friend_list_row_text.h"
 #include "code_0200658c.h"
 #include "code_0208e824.h"
-#include "main/code_020cd76c.h"
+#include "Save/friend_contest_records.h"
 #include "main/code_020f18dc.h"
 #include "Menu/kept_button_slides.h"
 #include "Menu/console_file_lookup.h"
@@ -10,7 +10,7 @@
 #include "Menu/console_frame_update.h"
 #include "registers.h"
 #include "Menu/console_scene_switching.h"
-#include "main/code_020cd9f0.h"
+#include "Save/walk_hotel_friend_records.h"
 
 #define FRIEND_LIST_NO_ROW (-1)
 

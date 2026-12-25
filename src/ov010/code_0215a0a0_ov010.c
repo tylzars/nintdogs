@@ -4,7 +4,7 @@
 #include "Input/key_state_and_streams.h"
 #include "code_0200658c.h"
 #include "Graphics/material_animation_setup.h"
-#include "main/code_020cfe78.h"
+#include "Save/dog_save_records.h"
 #include "ov010/code_0215a190.h"
 #include "ov010/code_0215b37c.h"
 #include "background_character_loading.h"

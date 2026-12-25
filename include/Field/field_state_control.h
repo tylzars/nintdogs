@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Graphics/view_node_tree.h"
-#include "main/data_021314d4.h"
+#include "Save/starting_items_and_unlocks.h"
 #include "code_0200658c.h"
 
 #define AGILITY_END_NONE 0

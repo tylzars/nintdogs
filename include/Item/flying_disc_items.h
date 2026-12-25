@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/data_021314d4.h"
+#include "Save/starting_items_and_unlocks.h"
 #include "Item/item_object_init.h"
 
 struct ModelLoader;

@@ -1,10 +1,10 @@
 #include "main/code_021232d0.h"
-#include "main/code_020cd76c.h"
+#include "Save/friend_contest_records.h"
 #include "Graphics/cell_state_and_picking.h"
 #include "Graphics/cell_layout_geometry.h"
 #include "main/code_021228f4.h"
 #include "Menu/cell_slide_start.h"
-#include "main/code_020cd9f0.h"
+#include "Save/walk_hotel_friend_records.h"
 
 const u8 gFriendInfoButtonCellId[4] = {0x37, 0, 0, 0};
 const u8 gFriendDogCellIds[4] = {6, 7, 8, 0};

@@ -5,7 +5,7 @@
 #include "Dog/dog_manager_and_behavior.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
-#include "main/code_020cf19c.h"
+#include "Save/trick_and_item_records.h"
 #include "main/code_020d2aa8.h"
 #include "Menu/message_window_slides.h"
 #include "Field/field_state_control.h"

@@ -1,8 +1,8 @@
-#include "main/code_020d25ac.h"
+#include "Save/save_write_queue.h"
 #include "card_backup_lock.h"
 #include "card_enable_and_result.h"
 #include "card_rom_backup_access.h"
-#include "main/code_020d0928.h"
+#include "Save/save_block_loading.h"
 
 enum EndWaitTimer { END_WAIT_TIMER_NONE };
 

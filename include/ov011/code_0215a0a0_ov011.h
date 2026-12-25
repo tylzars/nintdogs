@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Graphics/model_object_setup.h"
-#include "main/code_020cfe78.h"
+#include "Save/dog_save_records.h"
 #include "code_02089c24.h"
 
 struct DogLoader;

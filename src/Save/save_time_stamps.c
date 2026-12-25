@@ -1,9 +1,9 @@
-#include "main/code_020cd01c.h"
+#include "Save/save_time_stamps.h"
 #include "code_02006fd8.h"
 #include "clock_offset_getter.h"
 #include "mac_address_getter.h"
 #include "owner_info_getter.h"
-#include "main/code_020d0928.h"
+#include "Save/save_block_loading.h"
 
 const s32 gDaysInMonth[13] = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
 

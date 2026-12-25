@@ -5,12 +5,12 @@
 #include "card_rom_backup_access.h"
 #include "clock_offset_getter.h"
 #include "mac_address_getter.h"
-#include "main/code_020cd01c.h"
-#include "main/code_020d0928.h"
-#include "main/code_020d21e4.h"
-#include "main/code_020d25ac.h"
+#include "Save/save_time_stamps.h"
+#include "Save/save_block_loading.h"
+#include "Save/new_game_defaults.h"
+#include "Save/save_write_queue.h"
 #include "owner_info_getter.h"
-#include "main/data_021314d4.h"
+#include "Save/starting_items_and_unlocks.h"
 
 #define SAVE_FOOTER_FLAG_NEEDS_FOOTER 1
 #define SAVE_FOOTER_FLAG_NEEDS_WRITE 2

@@ -6,7 +6,7 @@
 #include "vector_multiply_add.h"
 #include "code_0208e824.h"
 #include "Camera/field_camera_creation.h"
-#include "main/code_020cd76c.h"
+#include "Save/friend_contest_records.h"
 #include "Field/field_frame_loop.h"
 #include "Field/kennel_intro_states.h"
 #include "Contest/dog_select_state.h"
@@ -17,7 +17,7 @@
 #include "Field/field_loading.h"
 #include "Field/field_state_control.h"
 #include "global_camera_base_transform.h"
-#include "main/code_020ce6d0.h"
+#include "Save/owner_profile_settings.h"
 #include "code_0208cc84.h"
 
 const u16 gCompePlacePoints[4] = {0x64, 0x46, 0x32, 0x1e};

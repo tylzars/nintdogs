@@ -1,9 +1,9 @@
-#include "main/code_020d21e4.h"
+#include "Save/new_game_defaults.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "mac_address_getter.h"
 #include "owner_info_getter.h"
 #include "Dog/dog_breed_table.h"
-#include "main/code_020ce6d0.h"
+#include "Save/owner_profile_settings.h"
 #include "code_02006fd8.h"
 
 enum EndWaitTimer { END_WAIT_TIMER_NONE };

@@ -1,7 +1,7 @@
 #include "card_backup_lock.h"
-#include "main/code_020cd01c.h"
-#include "main/code_020d0928.h"
-#include "main/code_020d25ac.h"
+#include "Save/save_time_stamps.h"
+#include "Save/save_block_loading.h"
+#include "Save/save_write_queue.h"
 #include "tick_counter_timer_reservation.h"
 
 #define WIN_STREAK_MAX 0x63

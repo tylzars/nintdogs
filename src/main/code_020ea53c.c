@@ -1,6 +1,6 @@
 #include "main/code_020ea53c.h"
-#include "main/code_020cf19c.h"
-#include "main/code_020d0928.h"
+#include "Save/trick_and_item_records.h"
+#include "Save/save_block_loading.h"
 #include "main/code_020d2aa8.h"
 #include "Field/field_state_control.h"
 #include "Field/field_state_entry.h"

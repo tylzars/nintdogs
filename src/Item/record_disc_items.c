@@ -7,7 +7,7 @@
 #include "Item/record_item_setup.h"
 #include "vram_transfer_queue.h"
 #include "character_data_unpack.h"
-#include "main/data_021314d4.h"
+#include "Save/starting_items_and_unlocks.h"
 #include "code_0208c3e0.h"
 
 const u16 gRecordDiscColors[4][4] = {{0x14a5, 0x398c, 0x199a, 0x199a},

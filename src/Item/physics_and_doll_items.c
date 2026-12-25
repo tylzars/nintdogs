@@ -14,7 +14,7 @@
 #include "bounded_string_print.h"
 #include "Item/doll_swing.h"
 #include "Graphics/scene_node_objects.h"
-#include "main/data_021314d4.h"
+#include "Save/starting_items_and_unlocks.h"
 
 struct ItemPhysicsParams gPhotoFramePhysicsParams[1] = {
     {{-0x52, 0x666, 0x666, 0x800, 0x99a},

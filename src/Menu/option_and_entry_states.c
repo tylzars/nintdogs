@@ -2,7 +2,7 @@
 #include "code_020033f8.h"
 #include "Graphics/brightness_fades.h"
 #include "Graphics/display_settings_setup.h"
-#include "main/code_020ce6d0.h"
+#include "Save/owner_profile_settings.h"
 #include "main/code_020d2aa8.h"
 #include "Menu/message_window_slides.h"
 #include "Field/field_state_control.h"

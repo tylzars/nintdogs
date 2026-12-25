@@ -1,6 +1,6 @@
 #include "Dog/dog_manager_and_behavior.h"
-#include "main/code_020ce6d0.h"
-#include "main/code_020cf19c.h"
+#include "Save/owner_profile_settings.h"
+#include "Save/trick_and_item_records.h"
 #include "Field/field_state_control.h"
 #include "Field/tutorial_start_states.h"
 

@@ -8,7 +8,7 @@
 #include "Menu/console_file_lookup.h"
 #include "Menu/dog_info_input.h"
 #include "Menu/dog_info_fades.h"
-#include "main/code_020cd9f0.h"
+#include "Save/walk_hotel_friend_records.h"
 #include "Menu/console_scene_switching.h"
 #include "Item/item_table.h"
 #include "Item/item_icons_and_counts.h"

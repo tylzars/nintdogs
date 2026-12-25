@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/code_020cfe78.h"
+#include "Save/dog_save_records.h"
 
 struct MessageWindow;
 

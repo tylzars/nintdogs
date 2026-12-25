@@ -2,7 +2,7 @@
 
 #include "main/code_020c6858.h"
 #include "Field/tutorial_start_states.h"
-#include "main/code_020ce6d0.h"
+#include "Save/owner_profile_settings.h"
 #include "Menu/touch_button_and_slide.h"
 
 #define OWNER_INFO_STATE_SLIDE_IN 0

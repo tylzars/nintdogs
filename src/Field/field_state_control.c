@@ -36,7 +36,7 @@
 #include "Contest/dog_show_trick_result.h"
 #include "Contest/agility_map_numbers.h"
 #include "sin_cos_table.h"
-#include "main/code_020ce1d4.h"
+#include "Save/unlock_reward_records.h"
 #include "Menu/message_window_slides.h"
 #include "Field/field_loading.h"
 #include "Menu/console_scene_switching.h"

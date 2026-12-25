@@ -1,6 +1,6 @@
-#include "main/code_020cd76c.h"
-#include "main/code_020cd01c.h"
-#include "main/code_020d0928.h"
+#include "Save/friend_contest_records.h"
+#include "Save/save_time_stamps.h"
+#include "Save/save_block_loading.h"
 
 struct FriendProfile *GetFriendRecord(s32 index) {
     return &gSaveData->mRecordData->mRecords[(s16) index];

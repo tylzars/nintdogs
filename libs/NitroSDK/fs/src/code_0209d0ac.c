@@ -12,7 +12,7 @@
 #include "code_0208e824.h"
 #include "tick_counter_timer_reservation.h"
 #include "Dog/dog_manager_and_behavior.h"
-#include "main/code_020cf19c.h"
+#include "Save/trick_and_item_records.h"
 #include "Field/field_frame_loop.h"
 #include "Menu/console_frame_update.h"
 #include "registers.h"

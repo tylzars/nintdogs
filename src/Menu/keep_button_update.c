@@ -2,7 +2,7 @@
 #include "Camera/field_camera_control.h"
 #include "code_020c089c.h"
 #include "code_020c0ec0.h"
-#include "main/code_020ce6d0.h"
+#include "Save/owner_profile_settings.h"
 #include "Menu/console_scene_switching.h"
 #include "Menu/keep_item_display.h"
 #include "main/code_020f48ec.h"

@@ -4,7 +4,7 @@
 #include "Item/item_object_init.h"
 #include "Item/item_mouth_grip.h"
 #include "Item/ball_state_update.h"
-#include "main/data_021314d4.h"
+#include "Save/starting_items_and_unlocks.h"
 #include "Item/jerky_treat_item.h"
 
 void InitBallAItem(struct ItemObject *item, NNSFndHeapHandle heap) {

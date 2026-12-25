@@ -1,6 +1,6 @@
 #include "code_0209a5a0.h"
-#include "main/code_020ce6d0.h"
-#include "main/code_020cf19c.h"
+#include "Save/owner_profile_settings.h"
+#include "Save/trick_and_item_records.h"
 #include "Item/item_table.h"
 #include "Menu/console_scene_switching.h"
 #include "main/code_020fe530.h"

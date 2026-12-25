@@ -4,7 +4,7 @@
 #include "Input/key_state_and_streams.h"
 #include "code_0208e824.h"
 #include "Camera/field_camera_control.h"
-#include "main/code_020cf19c.h"
+#include "Save/trick_and_item_records.h"
 #include "Field/field_state_entry.h"
 #include "Field/field_item_load_request.h"
 #include "Contest/disc_contest_results.h"

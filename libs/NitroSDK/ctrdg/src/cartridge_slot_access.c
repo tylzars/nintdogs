@@ -2,7 +2,7 @@
 #include "cartridge_library_init.h"
 #include "console_type_detection.h"
 #include "registers.h"
-#include "main/code_020d0928.h"
+#include "Save/save_block_loading.h"
 #include "card_enable_and_result.h"
 #include "cartridge_lock.h"
 #include "terminate_by_endless_halt.h"

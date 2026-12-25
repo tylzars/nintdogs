@@ -1,12 +1,12 @@
 #include "Menu/friend_list_row_text.h"
 #include "Menu/friend_list_scene.h"
 #include "Dog/dog_slot_lookup.h"
-#include "main/code_020cd76c.h"
+#include "Save/friend_contest_records.h"
 #include "main/code_020f130c.h"
 #include "main/code_020f18dc.h"
 #include "Menu/console_scene_switching.h"
 #include "layout_label_position.h"
-#include "main/code_020cd9f0.h"
+#include "Save/walk_hotel_friend_records.h"
 
 static inline struct FriendListScene *GetFriendListScene_inline(struct Console *console) {
     return (struct FriendListScene *) console->mSceneWork;

@@ -4,7 +4,7 @@
 #include "color_blend_and_background_affine.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
-#include "main/code_020cd76c.h"
+#include "Save/friend_contest_records.h"
 #include "main/code_020d2aa8.h"
 #include "Menu/console_frame_update.h"
 #include "main/code_020f18dc.h"
@@ -17,7 +17,7 @@
 #include "Menu/console_scene_switching.h"
 #include "Field/field_state_control.h"
 #include "main/code_020c8c80.h"
-#include "main/code_020cd9f0.h"
+#include "Save/walk_hotel_friend_records.h"
 #include "Field/field_info_states.h"
 #include "Item/item_icons_and_counts.h"
 

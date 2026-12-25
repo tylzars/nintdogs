@@ -6,7 +6,7 @@
 #include "main/code_020e5504.h"
 #include "Field/field_info_states.h"
 #include "main/code_020c8c80.h"
-#include "main/code_020cf19c.h"
+#include "Save/trick_and_item_records.h"
 
 struct NetPartnerData *gNetPartnerData;
 

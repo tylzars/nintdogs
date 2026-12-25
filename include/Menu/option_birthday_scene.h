@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/code_020ce6d0.h"
+#include "Save/owner_profile_settings.h"
 #include "Field/tutorial_start_states.h"
 #include "Menu/touch_button_and_slide.h"
 

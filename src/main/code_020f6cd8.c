@@ -1,6 +1,6 @@
 #include "main/code_020f6cd8.h"
 #include "Dog/dog_manager_and_behavior.h"
-#include "main/code_020ce6d0.h"
+#include "Save/owner_profile_settings.h"
 #include "Contest/disc_contest_results.h"
 #include "Menu/kept_button_slides.h"
 #include "main/code_020cba04.h"

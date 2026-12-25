@@ -1,7 +1,7 @@
 #pragma once
 
-#include "main/code_020cf19c.h"
-#include "main/code_020cfe78.h"
+#include "Save/trick_and_item_records.h"
+#include "Save/dog_save_records.h"
 
 #define CONTEST_CLASS_NONE 0
 

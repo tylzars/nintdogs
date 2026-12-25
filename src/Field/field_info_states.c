@@ -7,7 +7,7 @@
 #include "Dog/dog_manager_and_behavior.h"
 #include "code_020c089c.h"
 #include "color_blend_and_background_affine.h"
-#include "main/code_020ce6d0.h"
+#include "Save/owner_profile_settings.h"
 #include "Field/field_state_control.h"
 #include "Field/field_state_entry.h"
 #include "Menu/keyboard_scene_fades.h"

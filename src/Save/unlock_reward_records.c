@@ -1,7 +1,7 @@
 #include "code_02006fd8.h"
-#include "main/code_020cd01c.h"
-#include "main/data_021314d4.h"
-#include "main/code_020d0928.h"
+#include "Save/save_time_stamps.h"
+#include "Save/starting_items_and_unlocks.h"
+#include "Save/save_block_loading.h"
 
 s32 GetHomeUnlockLevel(void) {
     return gSaveData->mMainData->mOwnerStatus.mHomeUnlockLevel;

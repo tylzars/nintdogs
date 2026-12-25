@@ -3,7 +3,7 @@
 #include "bounded_string_print.h"
 #include "Field/field_state_control.h"
 #include "Item/item_table.h"
-#include "main/code_020cf19c.h"
+#include "Save/trick_and_item_records.h"
 #include "Menu/console_scene_switching.h"
 #include "main/code_020fe530.h"
 #include "Graphics/oam_cell_loading.h"

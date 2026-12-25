@@ -1,5 +1,5 @@
 #include "Contest/contest_select_state.h"
-#include "main/code_020cf19c.h"
+#include "Save/trick_and_item_records.h"
 #include "main/code_020d2aa8.h"
 #include "Field/field_state_control.h"
 #include "Field/field_state_entry.h"

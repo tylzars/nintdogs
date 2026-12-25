@@ -2,7 +2,7 @@
 
 #include "palette_data_unpack.h"
 #include "Graphics/model_object_setup.h"
-#include "main/data_021314d4.h"
+#include "Save/starting_items_and_unlocks.h"
 
 struct NetPartnerData;
 struct GroupNode;
